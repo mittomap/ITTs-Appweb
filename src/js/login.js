@@ -3,12 +3,12 @@
 (function (A) {
   /* Dòng "bản demo, bấm là điền" dùng chung cho mọi form (đăng nhập app, quản trị, Cổng Mentor, mã tài trợ): L = [{ t: chữ trên nút, f: { '#ô': giá trị } }].
      Bấm là điền vào các ô rồi đưa con trỏ tới nút chính của form (anh 22/12/2026) */
-  A.demoFill = (label, L) => `<div class="lg-hint demo-fill"><span>${A.esc(label)}</span>${L.map((x) => `<button type="button" class="demo-b" data-demofill="${A.esc(JSON.stringify(x.f))}">${A.esc(x.t)}</button>`).join('')}</div>`;
+  A.demoFill = (label, L, go) => `<div class="lg-hint demo-fill"><span>${A.esc(label)}</span>${L.map((x) => `<button type="button" class="demo-b" ${go ? ' data-demogo' : ''} data-demofill="${A.esc(JSON.stringify(x.f))}">${A.esc(x.t)}</button>`).join('')}</div>`;
   /* Câu gợi ý viết trong admin dạng "Bản demo: tài khoản demo / 12345": phần cuối là giá trị cần điền, chữ trước là nhãn. Không đúng dạng thì hiện chữ thường */
-  A.demoHint = (h, ids) => { const m = String(h || '').trim().match(ids.length > 1 ? /^(.*?)\s*(\S+)\s*\/\s*(\S+)$/ : /^(.*?)\s*(\S+)$/); if (!m || !m[1]) return ''; const f = {}; ids.forEach((id, i) => { f[id] = m[2 + i]; }); return A.demoFill(m[1], [{ t: m.slice(2).join(' / '), f }]); };
+  A.demoHint = (h, ids) => { const m = String(h || '').trim().match(ids.length > 1 ? /^(.*?)\s*(\S+)\s*\/\s*(\S+)$/ : /^(.*?)\s*(\S+)$/); if (!m || !m[1]) return ''; const f = {}; ids.forEach((id, i) => { f[id] = m[2 + i]; }); return A.demoFill(m[1], [{ t: m.slice(2).join(' / '), f }], ids.length > 1); }; /* có đủ tài khoản + mật khẩu: bấm là đăng nhập luôn. Tắt khi bán thật: xóa trống câu gợi ý trong admin */
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-demofill]'); if (!b) return; e.preventDefault(); e.stopPropagation(); let f = {}, last = null; try { f = JSON.parse(b.dataset.demofill); } catch (er) { return; }
     const box = b.closest('.dlg, .card, form') || document; Object.keys(f).forEach((k) => { const i = box.querySelector(k) || document.querySelector(k); if (!i) return; i.value = f[k]; i.dispatchEvent(new Event('input', { bubbles: true })); last = i; });
-    const go = last && last.form && last.form.querySelector('button[type=submit], button:not([type])'); if (go) go.focus({ preventScroll: true }); }, true);
+    const go = last && last.form && last.form.querySelector('button[type=submit], button:not([type])'); if (go && b.dataset.demogo != null) go.click(); else if (go) go.focus({ preventScroll: true }); }, true);
   if (window.ITTS_ADMIN) return;
   const T = (k, d) => { const v = (A.UI_TEXT || {})[k]; return v != null && v !== '' ? String(v) : d || ''; };
   const esc = (s) => A.esc(s);
@@ -94,9 +94,10 @@
   /* Hộp Đổi mật khẩu (Hồ sơ): nút có data-passdlg */
   A.passDlg = () => {
     const f = (id, l, ac) => `<div class="field"><label for="pw-${id}">${esc(l)}</label><input id="pw-${id}" type="password" autocomplete="${ac}"><p class="er-err" role="alert" hidden></p></div>`;
-    A.dialog({ title: esc(T('passT', 'Đổi mật khẩu')), cls: 'dlg-hub', html: `<form class="stack lg-form" data-passform novalidate>${f('old', T('passOld', 'Mật khẩu hiện tại'), 'current-password')}${f('new', T('passNew', 'Mật khẩu mới (ít nhất 5 ký tự)'), 'new-password')}<button type="submit" class="btn b-r">${esc(T('passBtn', 'Đổi mật khẩu'))}</button></form>` });
+    A.dialog({ title: esc(T('passT', 'Đổi mật khẩu')), cls: 'dlg-hub', html: `<form class="stack lg-form" data-passform novalidate>${f('old', T('passOld', 'Mật khẩu hiện tại'), 'current-password')}${f('new', T('passNew', 'Mật khẩu mới (ít nhất 5 ký tự)'), 'new-password')}<label class="row" style="justify-content:flex-start;gap:8px"><input type="checkbox" data-passshow><span>${esc(T('passShow', 'Hiện mật khẩu'))}</span></label><button type="submit" class="btn b-r">${esc(T('passBtn', 'Đổi mật khẩu'))}</button></form>` });
     setTimeout(() => { const i = document.getElementById('pw-old'); if (i) i.focus(); }, 0);
   };
+  document.addEventListener('change', (e) => { const t = e.target; if (t.dataset && t.dataset.passshow != null) t.form.querySelectorAll('#pw-old,#pw-new').forEach((i) => { i.type = t.checked ? 'text' : 'password'; }); });
   document.addEventListener('submit', (e) => { const f = e.target; if (!f.matches || !f.matches('[data-passform]')) return; e.preventDefault(); e.stopPropagation();
     const v = (id) => f.querySelector('#pw-' + id), r = A.auth.changePass(v('old').value, v('new').value);
     f.querySelectorAll('.er-err').forEach((x) => { x.hidden = true; }); if (r) { const p = v(r.f).parentElement.querySelector('.er-err'); p.textContent = r.m; p.hidden = false; v(r.f).focus(); return; }

@@ -235,7 +235,6 @@ Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Ment
 - Lúc đang tải dữ liệu quyết định giao diện (vd. dòng gợi ý token dùng thử ở thẻ đăng nhập Cổng Mentor), chỉ hiện màn chờ; không hiện bản tạm rồi mới đổi (giao diện nhảy, người dùng tưởng sai cài đặt).
 - **Màn đăng nhập là một cổng riêng (anh 18/12/2026, Cổng Mentor):** trang quản trị và Cổng Mentor dùng chung một khuôn thẻ giữa trang (`.mp-login-card`: logo, nhãn "Dành cho …", tiêu đề, ô nhập, nút chính, dòng nhỏ, dòng gợi ý tài khoản/token dùng thử ở cuối), không menu, không khối nào của trang bên trong. Thoát (Đăng xuất, kết thúc ca ở Cổng Mentor) là về thẻ này ngay, không để người dùng ở lại trang cũ. Dòng gợi ý dùng thử đặt dưới nút, chữ nhỏ, sửa được trong admin, để trống là ẩn; giá trị cần gõ (token) bấm vào là điền.
 
-
 ## 22. Thông báo nổi (toast): phân loại, vị trí, thời gian (17/12/2026, anh góp ý "thông báo Mentor không nên chỉ là dải đen bên dưới")
 
 Lỗi gốc: mọi thông báo là một dải đen giữa đáy màn, cùng một kiểu cho "đã lưu" lẫn "sắp hết lượt", tự tắt sau 2,6 giây, nằm đè vùng thanh tab, nút Nộp bài, Bé Cam và video nổi góc dưới. Anh xem 3 phương án (ảnh: `/mnt/project-files/thong-bao-mentor/`): A thẻ nền nhạt góc trên (chọn), B thẻ nền nhạt ở đáy như cũ (vẫn đè thanh tab, nút chính, bé, video), C dải ngang sát đầu trang (chỉ hiện được một cái, dễ lẫn với thanh đầu trang).
@@ -313,9 +312,6 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 - **Nói rõ:** khôi phục thì báo một dòng; ô có nháp ghi nhỏ "Nháp đã lưu trên máy này". Không hỏi "Rời khỏi trang?" trừ khi không cất được nháp.
 - Đang dùng: Cổng Mentor (ghi chú, bài về nhà, trả lời phản hồi: `mqNdKeep`, `mqAnsGet` trong `src/admin/admin.js`), trang quản trị (`admStash`), trình soạn (nháp riêng sẵn có).
 
-
-
-
 ## 26. Dãy số hoạt động dài: gọn một dòng, trượt theo số đang làm (17/12/2026, anh: "số trang nhiều thì ẩn bớt, bấm gần tới thì hiện tuần tự, ẩn cái đã qua, gọn trên 1 dòng")
 
 - **Khi nào:** dãy ô số đi tuần tự (ô hoạt động trong buổi học, phần dài 20–40 hoạt động) không được xuống hai dòng. Thành phần chung: `A.sqFit` (`src/js/util.js`); khung `[data-sqfit]`, ô số `[data-sqi]` (ô đang làm `aria-current="step"`), hai nút "…" `[data-sqmv]`.
@@ -346,7 +342,6 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 - **Khung nổi không được che nội dung cuối trang:** chừa chỗ dưới vùng nội dung bằng đúng chiều cao khung; không đệm vào `body` (menu dính theo khung trang sẽ hụt).
 - **Số đỏ trên menu:** đếm từ CÙNG nguồn dữ liệu với trang nó dẫn tới (không đọc bản lưu thử trên máy), tự cập nhật ở mọi trang, rê chuột thấy số đó gồm những gì. Một số gộp hai loại thì chú thích phải tách từng loại.
 
-
 ## 30. Nội dung mới không giành chỗ của người dùng; thứ tự cột theo việc đang diễn ra (17/12/2026, anh: "chỗ hôm nay phải là phòng chờ…", duyệt cột công cụ trong phòng)
 
 - Khi có nội dung mới (tài liệu Mentor gửi, tin nhắn…) mà người dùng đang gõ hoặc đang xem thẻ khác: chỉ chấm báo, không tự chuyển thẻ, không gỡ ô đang gõ. Chỉ tự chuyển khi người dùng không thao tác gì.
@@ -365,7 +360,6 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 - Hành động chung cho cả lộ trình (Trọn bộ) đặt ở chân khối, nền nhạt màu nhấn, là điểm nhấn duy nhất của khối.
 - Trước khi gửi phác thảo giao diện mới: đưa 2–3 phương án chụp thật, có người duyệt độc lập chấm, rồi mới gửi anh chọn.
 
-
 - **Bổ sung (17/12/2026 chiều):** khi bày nhiều con đường tới cùng một đầu ra, mỗi đường phải nói *khác nhau ở đâu* bằng cùng một kiểu dòng (Cách học: có học nền không, tự học, thi thử, chấm bài; số tuần; giá), đặt cùng chỗ trong mọi thẻ; không mời đường đi qua khóa thấp hơn chỗ học viên đã tới, không mời Trọn bộ khi phần còn lại chỉ một khóa.
 
 ## 32. "Buổi" là buổi của khóa; số phút trên app luôn ghi "trên app" (18/12/2026, anh hỏi phương án tốt nhất khi "Mỗi buổi 2 giờ" nằm cạnh "55 phút")
@@ -373,7 +367,6 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 - Khóa tính cố định thời lượng buổi (trường `mins` của khóa, vd 2 giờ): chỗ nào ghi số phút của bài trên app thì kèm nhãn `UI_TEXT.appPart` ("trên app"): danh sách buổi trong bài học, việc "Học Buổi N" ở Lộ trình. Trang chủ dùng `UI_TEXT.heroNoteFixed` ("Mỗi buổi 2 giờ theo khóa; phần học trên app khoảng 55 phút..."). Thẻ buổi ở trang khóa không ghi số phút (mục 19, `fixedMins`).
 - Khóa tự học (không có `mins`, vd APTIS): số phút là thời lượng cả buổi, không cần nhãn.
 - Web giới thiệu không dùng khẩu hiệu "mỗi ngày một buổi" (VSTEP học 3 buổi/tuần theo chính sách); nói "học đều theo lộ trình".
-
 
 ## 33. Đã mua thì đổi trạng thái, không ẩn (anh 18/12/2026)
 
@@ -443,9 +436,23 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Liệt kê người mở trước: khách, có tài khoản nhưng chưa đăng nhập, đang đăng nhập, đang có gói, tài khoản mẫu, vào nhầm trang, mã sai / hết hạn / đã dùng. Mỗi tình huống một màn, một nút chính, nói rõ bước tiếp theo.
 - Bắt đăng nhập giữa chừng thì xong phải quay lại đúng chỗ, không mất thứ vừa nhập. Nút Quay lại khi hộp đang mở chỉ đóng hộp.
 - Form còn ở bản demo thì có dữ liệu demo ngay dưới, bấm là điền (`A.demoFill`), có công tắc tắt.
+- **Màn nhập mã, đăng nhập chỉ có đúng cái form** (anh 22/12/2026: "đăng nhập chắc chỉ cần hiện đúng cái form thôi nhỉ"): logo, tên trang, một dòng, ô nhập, nút tô đậm, dữ liệu thử, một dòng liên hệ, trong một thẻ giữa màn hình (`bare: true`, `.one-card`, `.mp-login-card`). Không menu, không khối các bước, không thẻ tiêu đề riêng.
 - Việc nhiều bước có khối các bước theo tiến độ thật, bấm được, xong thì tự thu gọn. Không thêm chữ giải thích khi nút đã nói đủ.
 
-## 42. Nút mang theo điều đang nói, mở xong thì báo (22/12/2026, anh: "bấm xem học phí toeic mà nhảy vstep à")
+## 42. Màn hai cột: hai bên luôn đi cùng nhau (22/12/2026, anh: "bên trái lệch bên phải", "tick dính bên trái khi kéo")
+- Cột đề bài (bài đọc, bài nghe, hình, lý thuyết) dính theo khi cuộn, cao tối đa gần một màn; bài dài thì cuộn riêng bên trong. Cột ngắn cũng dính, cao vừa nội dung.
+- Thanh số câu dính trên cột câu hỏi, không nằm chung hàng với bài đọc.
+- Bấm "Đoạn 3" thì chỉ cột trái cuộn tới và sáng đoạn đó, cột phải đứng yên.
+- Màn hẹp (một cột): hai thẻ "Bài đọc" / "Câu hỏi" dính trên đầu, mỗi thẻ nhớ chỗ đang xem để quay lại đúng câu.
+- Dùng khung có sẵn: `.q-body.has-side` (buổi học), `.exam` + `.sticky.rl-col-p` + `.rl-col-q` (Luyện tập, Thi thử). Không đặt `overflow:hidden` ở thẻ bọc ngoài vì sẽ mất dính. Kiểm: `node scripts/ux-test.js`.
+
+## 43. Chỉ báo "đã gửi" khi thật sự có người nhận (22/12/2026)
+- Chưa có máy chủ nhận thì ghi "đã lưu" và đưa ngay cách gửi thật (nhắn Zalo kèm sẵn nội dung, `A.zaloGo`). Không gửi kèm số CCCD, ảnh giấy tờ.
+- Bài đang làm không bấm giờ thì tự lưu, thẻ đề ghi "Đang làm n/N" và nút "Làm tiếp"; không hỏi khi thoát.
+- Biểu mẫu báo lỗi thì đưa con trỏ tới ô sai đầu tiên. Đã biết tên, số điện thoại, kỳ thi thì điền sẵn.
+- Tài khoản thử ghi trong khung đăng nhập là nút bấm là vào.
+
+## 44. Nút mang theo điều đang nói, mở xong thì báo (22/12/2026, anh: "bấm xem học phí toeic mà nhảy vstep à")
 
 - Nút dẫn sang trang khác phải mang theo kỳ thi, đầu ra, chặng đang nói tới, và nhãn nút ghi rõ ("Xem học phí TOEIC"). Trang đích đang mở sẵn ở kỳ thi khác thì phải đổi theo.
 - Chưa biết kỳ thi thì hỏi lại. Kỳ thi app đặt sẵn không phải là lựa chọn của người dùng.

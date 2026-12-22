@@ -117,7 +117,7 @@ const ui = async () => {
   check(await wait(a, 'Mã chỉ hiện một lần'), 'admin: tạo trưởng nhóm, hiện mã một lần'); const TOK = (await a.locator('.afa-tok').innerText()).trim(); await a.click('[data-afa=copytok]'); const lm = await a.evaluate(() => window.__clip); check(lm.includes(TOK) && lm.includes('/#/thanh-vien-dac-biet/truong-nhom'), 'admin: lời nhắn có link và mã', lm); await shot(a, 'admin-truong-nhom');
 
   /* Trưởng nhóm (điện thoại) */
-  const t = await ctx(390, ''); await t.goto(ORIGIN + 'index.html#/thanh-vien-dac-biet/truong-nhom'); check(await wait(t, 'Mã trưởng nhóm') && await has(t, 'Nhắn Zalo trung tâm') && await has(t, 'Bước 1/4'), 'trưởng nhóm: màn nhập mã, nói rõ chưa có mã thì hỏi ai'); await shot(t, 'dt-truong-nhom-dang-nhap');
+  const t = await ctx(390, ''); await t.goto(ORIGIN + 'index.html#/thanh-vien-dac-biet/truong-nhom'); check(await wait(t, 'Mã trưởng nhóm') && await has(t, 'Nhắn Zalo trung tâm') && await t.evaluate(() => !document.querySelector('.afi-st, .g-tnav, .chip-login') && getComputedStyle(document.querySelector('.tabbar')).display === 'none'), 'trưởng nhóm: màn nhập mã, nói rõ chưa có mã thì hỏi ai'); await shot(t, 'dt-truong-nhom-dang-nhap');
   await t.fill('#afi-tok', 'TN-AAAA-AAAA-AAAA'); await t.click('[data-afiform=tok] button'); check(await wait(t, 'chưa đúng'), 'trưởng nhóm: mã sai');
   await t.fill('#afi-tok', TOK); await t.click('[data-afiform=tok] button'); check(await wait(t, 'suất còn lại'), 'trưởng nhóm: vào trang'); await shot(t, 'dt-truong-nhom-trong');
   await t.fill('#afi-num', '9'); await t.click('.afi-go'); check(await wait(t, 'giảm số mã'), 'trưởng nhóm: quá số suất thì báo');
@@ -189,7 +189,7 @@ const ui = async () => {
   /* Đổi đường dẫn, tắt trang, mất mạng */
   await d.goto(ORIGIN + 'index.html#/'); await d.evaluate(() => { App.AFI.slug = 'Đại sứ CLB'; location.hash = '#/dai-su-clb'; }); check(await d.waitForSelector('#afi-code').then(() => true, () => false), 'đổi đường dẫn thì chạy theo'); await d.evaluate(() => { location.hash = '#/thanh-vien-dac-biet/truong-nhom'; }); check(await wait(d, 'Mã trưởng nhóm'), 'đường dẫn gốc vẫn mở được');
   await d.evaluate(() => { App.AFI.on = false; location.hash = '#/dai-su-clb'; }); check(await wait(d, 'tạm nghỉ'), 'tắt trang');
-  down = true; await t.goto(ORIGIN + 'index.html#/thanh-vien-dac-biet/' + C2); await t.reload(); check(await wait(t, 'Chưa kết nối được máy chủ'), 'mất mạng: báo rõ'); await shot(t, 'dt-mat-mang'); down = false; await t.click('[data-afi=reload]'); check(await wait(t, 'gửi bạn'), 'thử lại được');
+  down = true; await t.goto(ORIGIN + 'index.html#/thanh-vien-dac-biet/' + C2); await t.reload(); check(await wait(t, 'Chưa kết nối được máy chủ'), 'mất mạng: báo rõ'); await shot(t, 'dt-mat-mang'); down = false; await t.click('[data-afi=reload]'); { const ok = await wait(t, 'Mã đã có người dùng'); /* mã C2 đã dùng ở máy khác */ check(ok, 'thử lại được', ok ? '' : await t.evaluate(() => document.getElementById('view').innerText)); };
   await demoUi(ctx, wait, has, shot, (v) => { down = v; });
   check(!errs.length, 'không lỗi JS', errs); await b.close();
 };

@@ -21,7 +21,7 @@
     let T = tid ? A.vtopic(tid) : null;
     if (tid && !T) return A.views.notFound();
     const lk = (t) => A.modLocked('vocab', A.VTOPICS.indexOf(t));
-    if (T && lk(T)) { setTimeout(() => A.showModule('vocab'), 50); T = null; }
+    if (T && lk(T)) { A.lockedLink('vocab'); T = null; }
     const MC = ['Module khác', '#/module'];
     function list() {
       const nb = Object.keys(NB()).length;

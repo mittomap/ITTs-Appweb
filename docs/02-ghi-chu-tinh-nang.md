@@ -58,6 +58,11 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 - **Luyện tập:** xem lại bài đã nộp (`…/ket-qua`); giữ kỳ thi đang chọn giữa Luyện tập, Thi thử, Tiến độ. Bài trong buổi thoát giữa chừng không mất câu đã làm.
 - **Điện thoại:** thanh dưới có "Thêm"; dấu hỏi mở bảng trợ giúp.
 - **Admin:** "Đang chờ xử lý" đầu Tổng quan, Đơn chuyển khoản nằm ở Việc cần xử lý, tìm theo tên, số điện thoại, mã đơn, giá tháng ở đầu Bảng giá, nút "Xuất bản n" ở mọi trang. **Cổng Mentor:** gọn trên điện thoại.
+- **Màn hai cột** (docs/10 mục 42): bài đọc dính theo khi cuộn ở buổi học, Luyện tập, Thi thử, xem lại bài; điện thoại có thẻ Bài đọc / Câu hỏi nhớ chỗ (`rl.js`, `app.css`).
+- **Đăng ký thi, Phản ánh** (docs/10 mục 43): lưu trên máy rồi mở Zalo kèm tóm tắt (`A.zaloGo`, không kèm số CCCD, ảnh). Hồ sơ mới có trạng thái `new` "Chờ bạn gửi"; quản trị đổi sang "Đã nhận hồ sơ" khi nhận Zalo.
+- **Luyện tập không bấm giờ:** bài làm dở lưu `localStorage itts-exam-<đề>-l` theo tài khoản (`A.practiceDraft`), thẻ đề ghi "Đang làm n/N", nút Làm tiếp. Có bộ đếm thì chỉ giữ trong tab.
+- **Sổ câu sai Luyện tập, Thi thử:** ẩn đáp án tới khi bấm Xem đáp án. **Thi thử:** bảng cấu trúc đề gập lại. **Nhắc hết hạn:** từ 14 ngày cuối.
+- **Tài khoản thử:** cặp "tài khoản / mật khẩu" trong `UI_TEXT.loginHint` là nút bấm vào luôn; để trống ô này trong admin là tắt (phải tắt trước khi bán thật).
 - **Giới hạn:** nút Xuất bản vẫn tải file, người quản trị tự chép lên (docs/04). Đếm đơn chờ cần máy chủ đơn đã kết nối.
 
 ### 1. Khóa học, buổi, phần
@@ -1113,6 +1118,7 @@ Anh: "vẫn phải hiện đủ khoá, mà đổi trạng thái thành đã sở
 Anh giao: trưởng câu lạc bộ được cấp khóa học cho thành viên trong số suất tối đa; quản trị toàn quyền mức giảm, khóa, thời hạn; đặt trên app, link `/thanh-vien-dac-biet` đổi được. Luật, file, cách đổi đường dẫn: `docs/luong/afi.md`.
 
 - **Làm lại ba trang (22/12/2026, anh thử và chê chưa kỹ):** mã demo và tài khoản demo bấm là điền; khối các bước có tiến độ thật; trang thành viên là một tấm voucher với một nút, đủ các trạng thái; tài trợ theo lộ trình thay cho khóa; gửi nhiều voucher một lần. Bảng trạng thái, mã demo: `docs/luong/afi.md`.
+- **Màn nhập mã chỉ còn đúng cái form (22/12/2026):** trang trưởng nhóm và trang thành viên bỏ menu bán hàng, gộp tiêu đề vào thẻ form giữa màn hình, cùng khung với đăng nhập admin và Cổng Mentor; nút chính ở các màn này, voucher, hộp Đăng nhập / Tạo tài khoản tô đậm sẵn (docs/10 mục 41).
 - Số suất giữ ở máy chủ (`afi.gs`), không ở trình duyệt, để trưởng nhóm không tự nới trần. Dùng chung máy chủ, mật khẩu với Hỏi Mentor.
 - **Đổi cách cấp (22/12/2026, anh: "cấp suất nên gọn, đưa mã, rồi người ta tự tạo tài khoản với mã là tự vào"):** trưởng nhóm chỉ chọn số lượng rồi lấy mã; hộp Tạo tài khoản có ô mã, tạo xong khóa tự mở; ô mã ở trang thanh toán và Hồ sơ cũng nhận mã này. Bỏ nhập tên, số điện thoại, bỏ luật một số một suất. Góp ý đã sửa: rớt mạng bấm lại bị trừ suất hai lần, tài khoản mẫu nuốt mã, gõ nhầm số bị kẹt, thêm đánh dấu mã chưa gửi (chuyên gia phân phối mã); lỗi mã nằm xa ô, hứa "khóa tự mở" với mã giảm một phần (người duyệt giao diện).
 - **Voucher (22/12/2026, anh hỏi mã gửi đi dạng gì):** ảnh có QR quét được, chia sẻ thẳng hoặc tải về, tải cả loạt .zip; `src/js/voucher.js`, `src/js/qr.js`. Góp ý đã sửa (chuyên gia thiết kế voucher): thêm địa chỉ app và "bấm link trong tin nhắn" vì người nhận khó tự quét ảnh trên chính máy mình, ghi "Đã gồm học phí", chữ bước to hơn, nhắc dán lời nhắn sau khi chia sẻ.

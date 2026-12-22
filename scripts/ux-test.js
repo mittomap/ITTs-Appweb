@@ -20,7 +20,7 @@ let fail = 0; const check = (ok, t) => { console.log((ok ? 'OK  ' : 'LỖI ') + 
       const p = await open(who, w), r = await p.evaluate(() => { const a = document.querySelector('.bd-hero .acts .b-r'), R = a && a.getBoundingClientRect(); return { y: R ? R.bottom : 9999, h: innerHeight, over: document.documentElement.scrollWidth > innerWidth + 1, two: [...document.querySelectorAll('.bd-hero .acts a')].map((x) => x.textContent.trim()) }; });
       check(r.y < r.h - 70 && !r.over, `${w}px ${who}: việc chính ở màn đầu Trang chủ (${r.two.join(' | ')})`);
       if (who === 'hai') check(/^(APTIS|VSTEP): Buổi/.test(r.two[1] || ''), `${w}px hai kỳ thi: Trang chủ có lối vào cả hai`);
-      if (who === 'het') check(await p.locator('.exp-note [data-renew]').first().evaluate((e) => e.getBoundingClientRect().bottom < innerHeight), `${w}px hết hạn: nút Gia hạn ở màn đầu`);
+      if (who === 'het') check(await p.locator('.bd-hero [data-renew]').first().evaluate((e) => e.getBoundingClientRect().bottom < innerHeight) && await p.locator('#view [data-renew]').count() < 3, `${w}px hết hạn: nút Gia hạn ở màn đầu, không lặp`);
       /* 2) Trợ giúp: một lần bấm thấy Zalo, hotline, hướng dẫn */
       await p.click('[data-hub=help]'); check(await p.locator('.dlg-hub [data-dlg=zalo], .dlg-hub a[href^="tel:"], .dlg-hub [data-dlg=tour]').count() >= 3, `${w}px ${who}: nút ? có hướng dẫn, Zalo, hotline`); await p.keyboard.press('Escape');
       /* 3) Điện thoại: mọi trang chính cách tối đa 2 lần bấm */
@@ -43,6 +43,17 @@ let fail = 0; const check = (ok, t) => { console.log((ok ? 'OK  ' : 'LỖI ') + 
     await p.evaluate(() => { for (let k = 0; k < 40; k++) { const q = [...document.querySelectorAll('.eq')].find((x) => !x.dataset.dd && x.querySelector('.opt')); if (!q) break; q.dataset.dd = 1; q.querySelectorAll('.opt')[1].click(); } [...document.querySelectorAll('button')].find((x) => /^(Nộp|Xem kết quả)/.test(x.textContent.trim())).click(); });
     await p.waitForTimeout(300); const d = await p.$('.dlg [data-dlg="1"]'); if (d) await d.click(); await p.waitForTimeout(200);
     await p.to('#/tien-do'); const h = await p.locator('.hist a').first().getAttribute('href').catch(() => ''); await p.to(h || '#/'); check(/ket-qua$/.test(h || '') && /Kết quả/i.test(await p.innerText('#app')), `${w}px Tiến độ: bấm lịch sử mở lại bài đã nộp`);
+    /* 9) Màn hai cột (docs/10 mục 42): máy tính cột bài đọc dính khi cuộn; điện thoại xem Bài đọc rồi về đúng chỗ cũ */
+    for (const u2 of ['#/khoa-hoc/vstep-b1/buoi-1/phan-12', await p.evaluate(() => App.url.exam(App.PRACTICE.find((x) => x.skill === 'reading' && x.passage).id, true))]) {
+      await p.to(u2); const re = p.locator('button:has-text("Làm lại cả phần")'); if (await re.count()) { await re.first().click(); await p.click('.dlg [data-dlg="1"]'); await p.waitForTimeout(250); }
+      await p.evaluate(() => scrollTo(0, 900)); await p.waitForTimeout(200);
+      if (w > 1100) check(await p.evaluate(() => { const r = document.querySelector('.rl-col-p').getBoundingClientRect(); return r.top > 40 && r.top < 130 && r.bottom <= innerHeight; }), `${w}px ${u2}: cột bài đọc dính theo khi cuộn`);
+      else { await p.locator('[data-rltab=p]').click(); await p.waitForTimeout(150); await p.locator('[data-rltab=q]').click(); await p.waitForTimeout(150); check(await p.evaluate(() => Math.abs(scrollY - 900) < 40), `${w}px ${u2}: xem Bài đọc rồi về đúng câu đang làm`); }
+    }
+    /* 10) Bài luyện không bấm giờ làm dở: đóng tab mở lại vẫn còn, thẻ đề có Làm tiếp */
+    const id2 = await p.evaluate(() => App.PRACTICE.filter((x) => x.skill === 'listening')[0].id); await p.to(await p.evaluate((i) => App.url.exam(i, true), id2)); await p.locator('.opt').nth(1).click(); await p.waitForTimeout(150);
+    await p.evaluate(() => { const v = sessionStorage.getItem('itts-login'); sessionStorage.clear(); sessionStorage.setItem('itts-login', v); }); await p.to('#/luyen-tap');
+    check(await p.locator('.test-card:has(.tc-st.on) [data-start]').count() > 0, `${w}px Luyện tập: đề làm dở có nhãn và nút Làm tiếp`);
     /* 8) Bài thầy giao: khi chưa có bài thì nói rõ và có việc để làm tiếp */
     await p.to('#/bai-giao'); check(await p.locator('#view .btn, #view .hb-row').count() > 0, `${w}px Bài thầy giao: không phải trang cụt`);
     check(!p.errs.length, `${w}px không lỗi JS ${p.errs[0] || ''}`); await p.context().close();
