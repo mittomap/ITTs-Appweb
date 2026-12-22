@@ -33,6 +33,8 @@ r = run([G0[0], part('m', 4), G0[1], G0[2]]); ok('bài mới chèn giữa: thêm
 rp = repo0(); rp.R.k[0].parts.splice(1, 1); r = run([G0[0], b2, G0[2]], { repo: rp }); ok('app đã bớt phần bằng tay: không thêm lại, có báo', S(r).parts.length === 2 && has(r.giu, /bớt phần/), r.giu);
 const m = part('m', 4); m.pages[0] = q(1, { p: 'Nhìn tranh và chọn từ đúng.' }); m.pages[1] = q(2, { p: 'Nghe và chọn đáp án.' }); m.pages[2] = q(3, { a: 9 });
 r = run(G0.concat(m)); ok('thiếu tranh, thiếu file nghe, sai đáp án: bỏ đúng hoạt động đó, có báo', S(r).parts[3].pages.length === 1 && r.giu.length === 3 && has(r.giu, /tranh/) && has(r.giu, /file nghe/) && has(r.giu, /ngoài phương án/), r.giu);
+{ const t = part('t', 4); t.pages[0] = { kind: 'order', p: 'Xếp các câu thành bài tả ảnh theo 4 bước.', items: ['A b.', 'C d.'] }; t.pages[1] = q(1, { p: 'Bạn của bạn tả tranh B. Chọn việc đúng.', audio: 'x.mp3' }); t.pages[2] = q(2, { p: 'Nhìn tranh phòng khách (mô tả ở trên).' });
+  const x = run(G0.concat(t)); ok('chữ "tranh, ảnh" chỉ là loại bài, có file nghe hoặc tranh tả bằng lời: không giữ nhầm', S(x).parts[3].pages.length === 4 && !x.giu.length, x.giu); }
 const moi = (n, trong) => ({ no: 2, _so: 4, _trong: trong, parts: ['x', 'y', 'z', 't'].slice(0, n).map((i) => part(i, 3)) });
 r = run(G0, { them: [moi(4, 0)] }); ok('buổi mới đủ bài: thay bài cũ của app, giữ tên, bảng tự đánh giá đặt theo tên bài', S(r, 1).src === 'olms' && S(r, 1).parts.length === 4 && S(r, 1).title === 'Hai' && S(r, 1).self.length === 4 && !!S(r, 1).r, r.doi);
 r = run(G0, { them: [moi(2, 2)] }); ok('buổi đang nhập dở: chưa đưa lên, có báo', !r.doi.length && S(r, 1).parts[0].title === 'cu' && has(r.giu, /nhập dở/), r.giu);
@@ -50,6 +52,17 @@ r = run([part('x', 5)], { them: [{ no: 2, _so: 4, _trong: 0, parts: [part('b', 5
 r = merge({ gen: { R: { k: [{ no: 1, _so: 1, _an: 2, _trong: 0, parts: [part('moi', 15)] }] }, P: [T0] }, repo: repo0(), moc: { ...moc0(), buoi: { 'k/1': ['a', 'b', 'c'] } }, fixed: new Set(), err }); ok('tài khoản không thấy vài bài của buổi: giữ nguyên buổi, báo chưa được mở', !r.doi.length && (has(r.giu, /không thấy 2\/3 bài/) || has(r.giu, /không thấy đủ khóa/)), r.giu);
 r = run([part('n1', 60)], { them: [moi(4, 0)] }); ok('nhập lại buổi mà số bài chưa tới nửa: giữ buổi cũ dù đủ câu', S(r).parts.length === 3 && has(r.giu, /mới có 1 bài/), [r.doi, r.giu]);
 r = run([G0[0], part('b9', 6, 'r9', { title: 'b bản mới' }), G0[2]]); ok('đổi mã, đổi cả tên nhưng cùng chỗ, cùng loại: thay tại chỗ, không nhân đôi', S(r).parts.length === 3 && r.moc.buoi['k/1'].join() === 'a,b9,c', [r.doi, r.giu]);
+r = run([G0[0], part('b', 6, 'r2', { _hong: 'dạng bài mới “kéo thả”' }), G0[2]]); ok('gặp dạng lạ: giữ bản đang có và báo đúng tên dạng', !r.doi.length && S(r).parts[1].pages.length === 5 && has(r.giu, /kéo thả/), r.giu);
+{
+  const { la, K } = require('./khung.js'), chu = (o) => ({ root: { type: 'root', children: [{ type: 'paragraph', children: [{ type: 'text', text: 'a', format: 0, ...o }] }] } }), bai = (b, o) => ({ id: 'x', title: 't', duration: '05:00', content: [b], ...o });
+  const mc = { blockType: 'multipleChoice', questions: [{ question: 'a', answer: [{ answer: 'b', correctAnswer: true }], explanation: 'c' }] };
+  ok('bài toàn thứ đã biết: không báo gì', !la(bai(mc)).length && !la(bai({ blockType: 'theory', title: 'a', content: { editor: JSON.stringify(chu({ format: 1 })) }, exercises: [mc] })).length, [la(bai(mc))]);
+  ok('dạng bài mới: báo một dòng, đúng tên', la(bai({ blockType: 'dragToImage', points: [{ x: 1 }] })).join() === 'dạng bài mới “dragToImage”', la(bai({ blockType: 'dragToImage', points: [{ x: 1 }] })));
+  ok('dạng mới nằm trong bài giảng cũng bắt được', has(la(bai({ blockType: 'theory', title: 'a', exercises: [{ blockType: 'dragToImage' }] })), /dragToImage/));
+  ok('trường mới, kiểu mới: báo tên', has(la(bai({ ...mc, questions: [{ ...mc.questions[0], videoHint: 'x' }] })), /videoHint/) && has(la(bai({ blockType: 'matching', questions: [{ question: 'a', matchMode: 'image_to_text', pairs: [] }] })), /image_to_text/));
+  ok('kiểu chữ mới (gạch ngang, danh sách): báo tên', has(la(bai({ blockType: 'theory', content: { editor: JSON.stringify(chu({ format: 4 })) } })), /gạch ngang/) && has(la(bai({ blockType: 'theory', content: { editor: JSON.stringify({ root: { type: 'root', children: [{ type: 'list', listType: 'bullet', children: [] }] } }) } })), /list/));
+  ok('bài có video: báo, không lặng lẽ bỏ', has(la(bai(mc, { videoUrl: 'https://x' })), /videoUrl/) && !!K.chua['bài › videoUrl']);
+}
 /* Chỉ đọc OLMS: mọi lệnh gọi mạng nằm ở goi.sh, goi.sh từ chối mọi thứ ngoài đăng nhập và đọc bài học (từ chối trước khi gọi mạng) */
 {
   const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');

@@ -157,7 +157,7 @@
     function body() {
       if (T.skill === 'reading' && T.passage) {
         const marks = T.qs.map((q, i) => (done || (pm && shown(q, i))) ? Object.assign({ n: i, on: evOn === i }, A.qEvidence(T, q) || { para: -1 }) : null).filter((x) => x && x.text);
-        return `<div class="exam rl-exam" ${A.rl.wrap(K)}>${A.rl.tabs(K, nAns(), T.qs.length)}<div class="sticky rl-col-p">${A.rl.passage({ key: K, title: T.passage.title, paras: T.passage.text, html: (t, k) => A.markIn(t, marks.filter((m) => m.para === k)) })}</div>
+        return `<div class="exam rl-exam" ${A.rl.wrap(K)}>${A.rl.tabs(K, nAns(), T.qs.length)}<div class="sticky rl-col-p">${A.rl.passage({ key: K, title: T.passage.title, paras: T.passage.text, html: A.rl.html(A.rl.asked(T.passage.text, T.qs.map((q) => q.p)), marks) })}</div>
           <div class="stack rl-col-q">${result()}${qnav()}${T.qs.map(mcq).join('')}${done ? A.vocabChips(T) + (host ? host.foot() : '') : `<button class="btn b-r" data-act="submit">${doneL}</button>`}</div></div>`;
       }
       if (T.qs) {

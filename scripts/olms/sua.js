@@ -110,8 +110,8 @@ module.exports = (R, log) => {
     if (m && (m[1].match(/\(/g) || []).length === (m[1].match(/\)/g) || []).length) { g.p = m[1].trim(); q.p = m[2].trim(); }
   }));
   /* 1b3. câu có hai đáp án đúng: đổi lựa chọn gây nhiễu */
-  const DOI = [[/give me a ___ to the station/, 'ride', 'walk'], [/heard about the accident ___ the news/, 'in', 'to']];
-  each((p) => p.pages.forEach((g) => [g, ...(g.qs || [])].forEach((q) => DOI.forEach(([re, x, y]) => { if (q.opts && re.test(q.p || '') && q.opts[q.a] !== x) q.opts = q.opts.map((o) => (o === x ? y : o)); }))));
+  const DOI = [[/không đọc\? Từ: hour$/, 'h', 'r', 'u'], [/give me a ___ to the station/, 'ride', 'walk'], [/heard about the accident ___ the news/, 'in', 'to']];
+  each((p) => p.pages.forEach((g) => [g, ...(g.qs || [])].forEach((q) => DOI.forEach(([re, x, y, z]) => { if (q.opts && re.test(q.p || '') && q.opts[q.a] !== x) q.opts = q.opts.map((o) => (z ? (o === y ? z : o) : o === x ? y : o)); }))));
   each((p) => p.pages.forEach((g, i) => {
     /* bài chọn tiêu đề có câu mở đầu: app đánh số cả câu mở đầu nên lệch với "paragraph [1]" → đưa câu mở đầu lên lời dẫn */
     if (g.text && g.text.length > 2 && !/^____/.test(g.text[0]) && g.text.slice(1).every((x) => /^____/.test(x)) && (g.qs || []).some((q) => /paragraph \[1\]/.test(q.p))) g.p = [g.p || 'Đọc bài rồi trả lời các câu hỏi.', `Câu mở đầu của bài: “${g.text.shift()}”`].filter(Boolean).join(' ');
@@ -122,7 +122,7 @@ module.exports = (R, log) => {
   each((p, key, s) => {
     if (!/^(Mini Test|Exam practice)/.test(p.name) || p.pages.filter((g) => g.qs && g.qs.length).length < 2) return;
     if (!s.parts.slice(s.parts.indexOf(p) + 1).some((x) => x.key !== 'homework' && /\((?:câu|Câu) \d+\)|(?:Nghe|Đọc) \d+, \d+|🪤 Câu \d+/.test(JSON.stringify(x.pages)))) return;
-    let n = 0; p.pages.forEach((g) => (g.qs || []).forEach((q) => { n++; if (q.p && g !== p.pages[0] && !/^\(Câu/.test(q.p)) q.p = `(Câu ${n}) ${q.p}`; }));
+    let n = 0; p.pages.forEach((g) => (g.qs || (/^(theory|cards|speak|write)$/.test(g.kind) ? [] : [g])).forEach((q) => { n++; if (q.p && !/^\(Câu/.test(q.p)) q.p = `(Câu ${n}) ${q.p}`; }));
   });
   /* 1c. gợi ý "Câu 3: ..." nằm trên trang câu hỏi làm lộ đáp án → bỏ khỏi trang; câu chưa có lời giải thì thành lời giải của đúng câu đó */
   each((p) => p.pages.forEach((g) => {
@@ -221,12 +221,14 @@ module.exports = (R, log) => {
   /* câu 8–9 dùng chung danh sách câu trả lời a–i với trang trước */
   each((p) => p.pages.forEach((g, i) => { if (/cùng các câu trả lời a–i ở trên/.test(g.p || '') && p.pages[i - 1]) { const m = (p.pages[i - 1].p || '').match(/Câu trả lời:\s*(a [\s\S]*?\bi [^\n]*)/); if (m) g.p = 'Tiếp tục câu 8–9. Câu trả lời: ' + m[1].trim(); } }));
   /* 6. đề nhắc tranh mà OLMS chưa có tranh */
+  /* Bóng nói có file nghe riêng thì nghe là điền được, không cần tranh: bỏ chữ "Nhìn tranh và" rồi giữ lại */
+  each((p) => p.pages.forEach((g) => { if (/^Nhìn tranh và nghe\. Điền vào bóng nói/.test(g.p || '') && !g.img && (g.audio || (g.qs || []).some((q) => q.audio))) g.p = g.p.replace('Nhìn tranh và nghe', 'Nghe'); }));
   each((p, key) => { const n = p.pages.length; if (TR[key] && cuBai(p, key)) { p.pages = p.pages.filter((g) => !TR[key].test(g.p || '')); log('bỏ trang thiếu tranh hoặc file nghe', key + ' (theo chữ đề) ' + (n - p.pages.length)); } });
   each((p, key, s) => { s.parts = s.parts.filter((x) => x.pages.length); s.mins = s.parts.reduce((n, x) => n + x.mins, 0); });
   each((p) => p.pages.forEach((g) => { if (g.qs && !g.p && g.qs[0] && /person which teaches/.test(g.qs[0].p)) g.p = 'Mỗi câu có một lỗi. Viết lại phần sai.'; }));
   each((p) => { delete p._n; });
   Object.keys(R).forEach((c) => walk(R[c], (x) => CUOI.reduce((t, [re, y]) => t.replace(re, y), x.replace(/\u2060/g, ''))));
-  require('./sua-cau.js')(R, walk, log);
+  require('./sua-cau.js')(R, walk, log); const SOMAU = { duoc: 0, rot: 0 };
   /* Bài nghe mà OLMS chưa gắn file nghe: chỉ có trang "Trước khi nghe" và câu hỏi thì chưa làm được, giữ lại chờ file (cap-nhat.js báo mỗi lượt). Số "Phần N" trong buổi, và "Buổi X, Phần N", dời theo.
      Bài nghe có lời thoại trong lời giải ("Lời nghe: ...") thì máy đọc tạm cho tới khi có file thật */
   const doiP = {};
@@ -245,6 +247,15 @@ module.exports = (R, log) => {
     let b = 0; /* "Buổi 5, Phần 5 và Phần 9": cả hai số đều của Buổi 5 */
     return x.replace(/Buổi (\d+)(?=,? Phần)|\n|\||Phần (\d+)(?:–(\d+))?/g, (t, bu, a, z, i) => { if (bu) { b = +bu; return t; } if (!a) { b = 0; return t; } const m = doiP[c + '/' + (b || s.no)]; return !m || KN.test(x.slice(0, i)) || !m[a] ? t : `Phần ${m[a]}${z ? '–' + (m[z] || z) : ''}`; });
   }))));
+  /* gắn dấu {-chỗ sai-} {+chỗ đúng+} theo chữ tô màu trên OLMS (chuyen.js ghi ở _mau). Tìm theo cả chữ đứng trước, đứng sau; đoạn đã bị luật nào sửa lại thì bỏ màu chỗ đó */
+  Object.keys(R).forEach((c) => R[c].forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => {
+    const M = g._mau; delete g._mau; if (!M || !g.text) return;
+    const gon = (x) => x.replace(/\*\*/g, '').replace(/\|/g, '/').replace(/[\s\u00a0]+/g, ' ');
+    M.forEach(([t, x, d, k]) => { const a = gon(t).slice(-24), z = gon(d).slice(0, 24), chu = gon(x).trim(), e = (y) => y.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+'), noi = (y) => [...y].map((h) => (h === ' ' ? '\\s*' : e(h))).join('(?:\\*\\*|\\{[-+]|[-+]\\})*');
+      const re = new RegExp('(' + noi(a.trim()) + '[\\s*{}+-]*)(' + noi(chu) + ')(?=[\\s*{}+-]*' + (z.trim() ? noi(z.trim()) : a.trim() ? '\\s*(?:\\||$|\\n|·)' : '\\s*\\|') + ')'); let xong = 0;
+      g.text = g.text.map((l) => (xong ? l : l.replace(re, (m, q, w, vt) => { if (/\{[-+]/.test(w) || (!a.trim() && vt > 0 && !/[|·\n]\s*(?:\*\*)?$/.test(l.slice(0, vt))) || l.slice(Math.max(0, vt + q.length - 2), vt + q.length).match(/\{[-+]/)) return m; xong = 1; const b = (w.match(/\*\*/g) || []).length % 2; return b ? m : `${q}{${k}${w}${k}}`; }))); if (!xong) SOMAU.rot++; else SOMAU.duoc++; });
+  }))));
+  if (SOMAU.duoc) log('chữ tô màu đã gắn ' + SOMAU.duoc + ' chỗ, chỗ không khớp', SOMAU.rot + ' chỗ (đoạn đã sửa hoặc lặp), không ảnh hưởng bài học');
   return R;
 };
 module.exports.clean = clean;

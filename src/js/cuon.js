@@ -6,10 +6,10 @@
    4. Trang vẽ lại (chọn đáp án, đánh dấu) thay khung mới: trả lại đúng chỗ đang đọc. */
 (function () {
   const A = (window.App = window.App || {});
-  A.CUON = '.passage,.l-panel,.side,.gb-toc,.dlg-back .dlg,.q-body.has-side>*,.exam .sticky,.ws-ctx-b,.sn-read,.qtr-side,.nt-body,.mqs-today';
+  A.CUON = '.passage,.l-panel,.side,.gb-toc,.dlg-back .dlg,.q-body.has-side>*,.exam .sticky,.ws-ctx-b,.sn-read,.qtr-side,.nt-body,.mqs-today,.transcript';
   A.TREO = '.co-sum,.gl-res,.gx-pcol,.gx-buyc';
-  const CHU = '.passage,.dlg-back .dlg,.q-body.has-side>*,.exam .sticky,.ws-ctx-b,.sn-read';
-  const COT = '.q-body.has-side>*,.exam .sticky', DOC = '.passage,' + COT + ',.ws-ctx-b,.sn-read';
+  const CHU = '.passage,.dlg-back .dlg,.q-body.has-side>*,.exam .sticky,.ws-ctx-b,.sn-read,.transcript';
+  const COT = '.q-body.has-side>*,.exam .sticky', DOC = '.passage,' + COT + ',.ws-ctx-b,.sn-read,.transcript';
   const chu = () => (A.UI_TEXT || {}).cuonTiep || 'Xem tiếp bên dưới';
   const gan = (el, k, v) => { if (v == null) { if (el.hasAttribute(k)) el.removeAttribute(k); } else if (el.getAttribute(k) !== v) el.setAttribute(k, v); };
   const tuCuon = (el) => /auto|scroll/.test(getComputedStyle(el).overflowY);

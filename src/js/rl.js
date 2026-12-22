@@ -54,6 +54,26 @@
   rl.evText = (text, ex, ev) => { const t = norm(text), c = [].concat(ev ? [ev] : [], (norm(ex).match(/"([^"]{4,})"/g) || []).map((x) => x.slice(1, -1).split(/\s*(?:…|\.\.\.)\s*/)[0])); for (const x of c) { const y = norm(x).replace(/[\s.,;:!?]+$/, ''); const i = t.indexOf(y); if (y.length >= 4 && i >= 0) { const r = String(text).replace(/\s+/g, ' ').trim(); return r.length === t.length ? r.slice(i, i + y.length) : y; } } return null; };
   rl.label = (list) => (list == null ? '' : list.length ? 'Đoạn ' + list.map((x) => x + 1).join(', ') : 'Cả bài');
 
+  /* Từ, cụm từ được hỏi (“The word “dense” in paragraph 4…”): chỗ của nó trong bài, để gạch chân sẵn cho dễ tìm.
+     Câu hỏi có kèm ngữ cảnh trong ngoặc thì tìm theo ngữ cảnh; từ lặp lại nhiều lần mà không có ngữ cảnh thì không đoán. */
+  rl.asked = (paras, qs) => {
+    const out = [], P = (paras || []).map((t) => String(t || '').replace(/[’‘]/g, "'"));
+    (qs || []).forEach((q) => {
+      const s = String(q || '').replace(/[’‘]/g, "'"), m = /\b(?:words?|phrase|expression|pronoun)\s+[“"]([^”"]{1,40})[”"]/i.exec(s); if (!m) return;
+      const w = m[1].trim(), rx = (x) => new RegExp('(?<![\\w])' + x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w])', 'gi');
+      const n = /paragraph (\d+)/i.exec(s), last = /last paragraph/i.test(s), only = n ? +n[1] - 1 : last ? P.length - 1 : /first paragraph/i.test(s) ? 0 : null;
+      const c = /[”"][^“"(]*\([“"]([^”"]+)[”"]\)/.exec(s), ctx = c ? c[1].replace(/\s*(…|\.\.\.)\s*$/, '').trim() : '';
+      const hits = [];
+      P.forEach((t, i) => { if (only != null && i !== only) return;
+        if (ctx) { const j = t.toLowerCase().indexOf(ctx.toLowerCase()); if (j < 0) return; const k = rx(w).exec(ctx); if (k) hits.push({ para: i, at: j + k.index, text: t.substr(j + k.index, w.length) }); return; }
+        for (const k of t.matchAll(rx(w))) hits.push({ para: i, at: k.index, text: k[0] }); });
+      if (hits.length === 1 && !out.some((x) => x.para === hits[0].para && x.at < hits[0].at + w.length && hits[0].at < x.at + x.text.length)) out.push({ ask: true, para: hits[0].para, at: hits[0].at, text: String(paras[hits[0].para]).substr(hits[0].at, w.length) });
+    });
+    return out;
+  };
+  /* Đoạn văn i đã gạch chân từ được hỏi và tô câu chứa đáp án (marks: [{ para, text, n, on }]). Từ được hỏi đặt trước, từ cuối đoạn lên đầu đoạn để vị trí không xê dịch */
+  rl.html = (asked, marks) => (t, i) => A.markIn(t, (asked || []).filter((m) => m.para === i).sort((a, b) => b.at - a.at).concat((marks || []).filter((m) => m.para === i)));
+
   /* Bài đọc: o = { key, title, paras, num (mặc định có số đoạn), html(text, i) để tô câu trích } */
   rl.passage = (o) => {
     const s = st(o.key);
@@ -61,6 +81,8 @@
   };
   /* Thẻ câu hỏi: thêm vào thẻ article. list = đoạn liên quan (null: không gợi ý) */
   rl.q = (key, i, list) => `data-rlq="${i}"${list ? ` data-rlp="${list.join(',')}"` : ''} tabindex="-1"`;
+  rl.start = (key, tab) => { if (!ST[key]) st(key).tab = tab; }; /* thẻ mở đầu trên điện thoại (bài giảng: đọc trước) */
+  rl.on = (key, i) => String(st(key).q) === String(i);
   rl.cur = (key, i) => (String(st(key).q) === String(i) ? ' rl-cur' : '');
   rl.chip = (list) => (list == null ? '' : `<button type="button" class="rl-chip" data-rlgo title="Xem ${esc(rl.label(list).toLowerCase())} trong bài đọc">${icon.read(14)} ${esc(rl.label(list))}</button>`);
   /* Khung chứa bài + câu hỏi; trên điện thoại hiện một trong hai theo tab */

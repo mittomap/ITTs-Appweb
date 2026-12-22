@@ -1,8 +1,8 @@
 /* Bài giảng dạng chữ có đánh dấu nhẹ (nội dung nhập trên OLMS, hoặc gõ trong trình soạn):
-   "## " tiêu đề nhỏ, "- " gạch đầu dòng, "| a | b |" bảng (dòng đầu là tên cột), "**chữ**" in đậm. Mỗi phần tử của mảng là một đoạn.
+   "## " tiêu đề nhỏ, "- " gạch đầu dòng, "| a | b |" bảng (dòng đầu là tên cột), "**chữ**" in đậm, "{-chữ-}" chữ đỏ (chỗ sai), "{+chữ+}" chữ xanh (chỗ đúng). Mỗi phần tử của mảng là một đoạn.
    Dùng: A.rich(mảng đoạn) trả về HTML. Kiểu chữ: .rich trong app.css. */
 (function (A) {
-  const inl = (t) => A.esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  const inl = (t) => A.esc(t).replace(/\{([-+])([\s\S]+?)\1\}/g, (m, k, x) => `<span class="${k === '-' ? 'r-sai' : 'r-dung'}">${x}</span>`).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
   const isRow = (l) => /^\|.*\|$/.test(l.trim());
   const cells = (l) => l.trim().slice(1, -1).split(/\s\|\s|^\|\s?|\s?\|$/).map((x) => x.trim());
   const table = (L) => {
@@ -22,5 +22,5 @@
   }).join('');
   A.richWide = (paras) => (paras || []).some((p) => String(p || '').split('\n').some((l) => isRow(l) && cells(l).length > 3));
   /* Bản chữ trơn để đọc to, tìm kiếm */
-  A.richText = (paras) => (paras || []).join('\n').replace(/\*\*|^##\s+/gm, '').replace(/^\|\s*|\s*\|$/gm, '').replace(/\s\|\s/g, ' · ');
+  A.richText = (paras) => (paras || []).join('\n').replace(/\*\*|\{[-+]|[-+]\}|^##\s+/gm, '').replace(/^\|\s*|\s*\|$/gm, '').replace(/\s\|\s/g, ' · ');
 })(window.App);

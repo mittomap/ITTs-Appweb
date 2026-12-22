@@ -4401,3 +4401,18 @@ html:has(.g-top) .shell:has(.co-grid){background:var(--gxP)}
 /* Thanh toán của khách: nút đi tiếp đặc như nút chính các trang khách, thanh dính nền đặc */
 html:has(.g-top) .co-bar .btn.b-r{background:var(--ac);color:#fff;border:0;box-shadow:0 4px 0 var(--acD);white-space:nowrap}
 @media (max-width:600px){html:has(.g-top) .co-bar .btn{min-width:0}}
+/* Bài lấy từ OLMS: chữ đỏ chỗ sai, chữ xanh chỗ đúng trong bài giảng; phiên âm trên thẻ từ; từ được hỏi gạch chân sẵn trong bài đọc */
+.r-sai{color:var(--redI)}.r-dung{color:var(--grnI);font-weight:600}
+.fc .fc-ipa{font-size:13px;color:var(--ink2);line-height:1.35}
+.rl-ask{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.qt-tc{font-size:14px;color:var(--ink2);margin:0}.qt-tc ul{margin:4px 0 0;padding-left:20px;display:grid;gap:3px}
+.note p{margin:2px 0 0}
+/* Lời thoại dài: tự cuộn trong khung để câu hỏi không bị đẩy khỏi màn */
+.transcript{max-height:calc(44vh * var(--vf, 1));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.mk-tr .transcript{max-height:none}
+@media (max-width:900px){.au-top .transcript{max-height:calc(34vh * var(--vf, 1))}}
+.transcript[data-con]::after{margin-inline:-14px;bottom:-12px}
+/* Thẻ từ có tranh riêng: hiện trọn tranh (không cắt), không chồng hình mờ lên; từ đang học đậm trong câu ví dụ */
+.fc.fc-img::after{content:none}
+.fc.fc-img .fc-pic img{height:clamp(110px,15vw,150px);object-fit:contain}
+.fc i b,.fc.fc-art i b{font-size:inherit;color:inherit;font-weight:700}
