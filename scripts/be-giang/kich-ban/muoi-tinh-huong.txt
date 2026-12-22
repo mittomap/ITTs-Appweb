@@ -1,0 +1,97 @@
+# TOEIC 450, Buổi 1 phần 2: một video dài, dừng 10 lần. Lời giải thích từng đáp án hiện bằng chữ (whyBy trong bài học).
+video: be-muoi-tinh-huong
+giảng viên: dâu
+
+== g1 | Ai gửi báo cáo?
+bảng: Nghe từ đầu tiên của câu hỏi
+hình: 👂
+dâu chào: Bé Dâu đây! Hôm nay mình có mười tình huống ở công ty. Nghe cho kỹ nha.
++ {k:Who} ai   {k:Where} ở đâu   {k:When} khi nào
+dâu: Từ đầu tiên cho bạn biết người ta hỏi gì. Bắt đầu nè.
+cảnh: văn phòng
+cam: [[Who sent this report?]] = Ai đã gửi báo cáo này?
+đào: [[Ms. Park sent it this morning.]] = Cô Park gửi sáng nay.
+cảnh: lớp
+bảng: Tình huống 1
+dâu nghĩ: Cam hỏi ai, hỏi ở đâu, hay hỏi khi nào?
+
+== g2 | Phòng họp ở đâu?
+cảnh: văn phòng
+đào: [[Where is the meeting room?]] = Phòng họp ở đâu?
+cam: [[It's on the second floor, next to the elevator.]] = Ở tầng hai, cạnh thang máy.
+cảnh: lớp
+bảng: Tình huống 2
+hình: 🏢 🛗
+dâu nghĩ: Câu trả lời của Cam nói gì? Bạn chọn câu đúng.
+
+== g3 | Khi nào hàng tới?
+cảnh: quầy
+cam: [[When will the new chairs arrive?]] = Khi nào ghế mới tới?
+đào: [[They will be here on Thursday.]] = Thứ Năm ghế sẽ tới.
+cảnh: lớp
+bảng: Tình huống 3
+hình: 🪑 🚚
+dâu nghĩ: Bạn chạm vào từ cho biết thời gian nhé.
+
+== g4 | Vì sao đi muộn?
+cảnh: nhà ga
+đào: [[Why is the train late?]] = Vì sao tàu trễ?
+cam buồn: [[Because of the heavy rain.]] = Vì mưa lớn.
+cảnh: lớp
+bảng: Tình huống 4
+hình: 🚆 🌧️
+dâu nghĩ: Tàu trễ vì hỏng máy. Câu này đúng hay sai?
+
+== g5 | Đi bằng gì?
+cảnh: văn phòng
+cam: [[How do you get to work?]] = Bạn đi làm bằng gì?
+đào vui: [[I usually take the bus.]] = Mình hay đi xe buýt.
+cảnh: lớp
+bảng: Tình huống 5
+hình: 🚌
+dâu nghĩ: Bạn gõ một từ tiếng Anh: Đào đi làm bằng gì?
+
+== g6 | Bao nhiêu tiền?
+cảnh: quầy
+đào: [[How much is this notebook?]] = Quyển sổ này bao nhiêu tiền?
+cam: [[It's four dollars, but you get two for seven.]] = Bốn đô, nhưng mua hai quyển thì bảy đô.
+cảnh: lớp
+bảng: Tình huống 6
+hình: 📓 💵
+dâu nghĩ: Dâu có hai ô trống. Bạn chọn số tiền cho đúng nha.
+
+== g7 | Nhờ giúp một tay
+cảnh: văn phòng
+cam: [[Could you help me with these boxes?]] = Bạn giúp mình mấy cái thùng này được không?
+đào: [[Sure. Where do you want them?]] = Được chứ. Bạn muốn để ở đâu?
+cảnh: lớp
+bảng: Tình huống 7
+hình: 📦 📦
+dâu nghĩ: Đào có đồng ý giúp không? Bạn chọn những ý đúng.
+
+== g8 | Rủ đi ăn trưa
+cảnh: văn phòng
+đào vui: [[Why don't we have lunch together?]] = Mình đi ăn trưa cùng nhau nhé?
+cam: [[Sorry, I have a meeting at noon.]] = Tiếc quá, mười hai giờ mình có cuộc họp.
+cảnh: lớp
+bảng: Tình huống 8
+hình: 🍜 📅
+dâu nghĩ: Đây là một lời rủ. Vậy Cam trả lời thế nào?
+
+== g9 | Đổi giờ họp
+cảnh: văn phòng
+cam: [[Is the meeting still at two?]] = Cuộc họp vẫn lúc hai giờ chứ?
+đào: [[No, it was moved to three thirty.]] = Không, dời sang ba giờ rưỡi rồi.
+cảnh: lớp
+bảng: Tình huống 9
+hình: 🕑 🕞
+dâu nghĩ: Bạn điền lại tin nhắn cho đồng nghiệp nhé.
+
+== g10 | Tình huống cuối
+cảnh: nhà ga
+đào: [[Which platform does the Da Nang train leave from?]] = Tàu đi Đà Nẵng ở đường ray số mấy?
+cam: [[Platform five. Hurry, it leaves in ten minutes!]] = Số năm. Nhanh lên, mười phút nữa tàu chạy!
+cảnh: lớp
+bảng: Tình huống 10
+hình: 🚆 5️⃣
+dâu vui: Câu cuối rồi đó. Tàu đi Đà Nẵng ở đường ray số mấy?

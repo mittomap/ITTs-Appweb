@@ -1,0 +1,100 @@
+# TOEIC 550, Buổi 1: hòa hợp chủ ngữ và động từ (Part 5).
+video: be-hoa-hop
+giảng viên: cam
+
+== h1 | Tìm chủ ngữ thật
+bảng: Tìm chủ ngữ thật
+hình: 📋 📦
+cam chào: Chào bạn, Bé Cam đây. Đề hay lừa mình bằng một chủ ngữ rất dài.
++ {n:The list} of new products {v:is} on the desk.
+cam: [[The list of new products is on the desk.]]
+cam: Cái gì nằm trên bàn? Danh sách, không phải sản phẩm. Vì vậy động từ là [[is.]]
++ {n:danh từ chính} + of ... + {v:động từ}
+cam: Gặp chữ [[of,]] bạn nhìn danh từ đứng trước nó.
+cam nghĩ: Câu này thì chọn động từ nào?
+
+== h1a | Results mới là chủ ngữ | no | Chưa đúng động từ
+bảng: Results mới là chủ ngữ
++ {n:The results} of the survey
+cam buồn: Dính bẫy rồi! [[Survey]] đứng sát động từ, nhưng nó không phải chủ ngữ.
++v {n:The results} ... {v:were} surprising.
+cam vui: Chủ ngữ là [[the results,]] số nhiều, nên động từ là [[were.]]
+
+== h1b | Bạn tìm đúng chủ ngữ | ok | Bạn chọn were
+bảng: Bạn tìm đúng chủ ngữ
++v {n:The results} ... {v:were} surprising.
+cam mừng: Đỉnh! Chủ ngữ là [[the results,]] số nhiều, nên động từ là [[were.]]
+
+== h2 | Each, every luôn là số ít
+bảng: Each, every luôn là số ít
++ {n:Each} of the employees {v:has} a locker.
+cam: [[Each of the employees has a locker.]] Mỗi nhân viên có một tủ đồ.
++ {n:Every} order {v:is} checked twice.
+cam: [[Every order is checked twice.]] Đơn hàng nào cũng được kiểm tra hai lần.
+cam: Có [[each]] hoặc [[every]] thì động từ chia số ít, dù phía sau có bao nhiêu người đi nữa.
+cam nghĩ: Bạn tìm từ sai trong câu sau nhé.
+
+== h2a | Every ... has to | no | Bạn chạm chưa đúng từ
+bảng: Every đi với has
++x Every manager and every assistant {v:have} to
+cam buồn: Từ đó không sai đâu. Bạn nhìn động từ nhé.
++v Every manager and every assistant {v:has} to
+cam vui: Hai người nối bằng [[and,]] nhưng có [[every]] nên vẫn chia số ít: [[has to attend.]]
+
+== h2b | Đúng, phải là has | ok | Bạn chạm vào have
+bảng: Every đi với has
++v Every manager and every assistant {v:has} to
+cam mừng: Tinh mắt ghê! Có [[every]] nên chia số ít: [[has to attend.]]
+
+== h3 | Either ... or, neither ... nor
+bảng: Nhìn chủ ngữ gần động từ nhất
++ Either Ms. Cho or {n:the interns} {v:are} ...
+cam: Với [[either, or]] và [[neither, nor,]] động từ đi theo chủ ngữ đứng gần nó nhất.
+cam: [[Either Ms. Cho or the interns are preparing the room.]] Gần nhất là [[the interns,]] nên dùng [[are.]]
++ Either the interns or {n:Ms. Cho} {v:is} ...
+cam: Đổi chỗ hai người: [[Either the interns or Ms. Cho is preparing the room.]]
+cam nghĩ: Bạn chọn động từ cho hai câu sau.
+
+== h3a | Lấy chủ ngữ gần nhất | no | Có ô chưa đúng
+bảng: Lấy chủ ngữ gần nhất
++ nor {n:the assistants} {v:are}
+cam buồn: Có ô chưa đúng rồi. Câu một, gần động từ nhất là [[the assistants,]] nên dùng [[are.]]
++ or {n:Mr. Diaz} {v:is}
+cam vui: Câu hai, gần nhất là [[Mr. Diaz,]] một người, nên dùng [[is.]]
+
+== h3b | Đúng cả hai câu | ok | Cả hai ô đều đúng
+bảng: Đúng cả hai câu
++v nor {n:the assistants} {v:are}
++v or {n:Mr. Diaz} {v:is}
+cam mừng: Chuẩn không cần chỉnh! Bạn chỉ cần nhìn người đứng gần động từ nhất.
+
+== h4 | Bỏ qua phần chen giữa
+bảng: Bỏ qua phần chen giữa
++ {n:The clerk} who checks the orders {v:is} ...
+cam: Đôi khi giữa chủ ngữ và động từ có cả một mệnh đề chen vào.
+cam: [[The clerk who checks the orders is on vacation.]]
+cam: Bạn che phần [[who checks the orders]] đi. Còn lại: [[The clerk is on vacation.]]
+cam nghĩ: Câu cuối, bạn tự gõ động từ nhé.
+
+== h4a | Che phần chen giữa đi | no | Chưa đúng dạng
+bảng: Che phần chen giữa đi
++ {n:The engineer} ... {v:needs} ...
+cam buồn: Chưa đúng dạng rồi. Bạn che đoạn [[who repairs the machines]] đi.
++v {n:The engineer} {v:needs} a new helmet.
+cam vui: Còn lại [[the engineer,]] một người, nên thêm s: [[needs.]]
+
+== h4b | Engineer đi với needs | ok | Bạn viết needs
+bảng: Engineer đi với needs
++v {n:The engineer} {v:needs} a new helmet.
+cam mừng: Đúng rồi! Che đoạn chen giữa đi là thấy ngay: [[The engineer needs a new helmet.]]
+
+== h5 | Ba bước chọn động từ
+bảng: Ba bước chọn động từ
+hình: 🔍
++ 1. Che cụm {k:of ...} và {k:who, which ...}
+cam: Tóm lại nhé. Một, che cụm bắt đầu bằng [[of, who]] hoặc [[which.]]
++ 2. Có {k:each, every} thì số ít
+cam: Hai, có [[each, every]] thì chia số ít.
++ 3. {k:or, nor}: lấy chủ ngữ gần nhất
+cam: Ba, có [[or, nor]] thì nhìn chủ ngữ gần động từ nhất.
+cam chào: Giờ bạn sang phần luyện tập nha!

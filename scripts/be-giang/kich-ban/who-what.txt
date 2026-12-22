@@ -1,0 +1,96 @@
+# TOEIC 450, Buổi 6: Part 2, câu hỏi Who, What.
+video: be-who-what
+giảng viên: dâu
+
+== w1 | Who thì tìm người
+bảng: Who thì tìm người
+hình: 🧑‍💼 🏢
+dâu chào: Bé Dâu đây. [[Part two]] không in câu hỏi ra giấy, nên bạn phải nghe từ đầu tiên.
++ {k:Who} is leading the project?
+dâu: [[Who is leading the project?]] Ai phụ trách dự án?
++ Ms. Kim.   The sales team.
+dâu: Trả lời có thể là tên người, [[Ms. Kim,]] hoặc một phòng ban, [[the sales team.]]
+dâu nghĩ: Giờ nghe Cam hỏi rồi chọn câu trả lời.
+cảnh: văn phòng
+cam: [[Who ordered these desks?]] = Ai đã đặt mấy cái bàn này?
+dâu: [[A. By Friday. B. The office manager. C. In the storage room.]]
+cảnh: lớp
+bảng: Bạn chọn câu nào?
+dâu: Câu A, B hay C?
+
+== w1a | By Friday trả lời cho When | no | Bạn chọn câu A
+bảng: By Friday trả lời cho When
++x By Friday
+dâu buồn: Trật rồi. [[By Friday]] là trước thứ Sáu, dùng để trả lời câu hỏi [[When.]]
++v The office manager
+dâu vui: Hỏi [[Who]] thì tìm người: [[The office manager.]]
+
+== w1b | Who trả lời bằng người | ok | Bạn chọn câu B
+bảng: Who trả lời bằng người
++v The office manager
+dâu mừng: Được đó! Hỏi [[Who,]] trả lời bằng người: [[The office manager.]]
+
+== w1c | In the storage room trả lời cho Where | no | Bạn chọn câu C
+bảng: Câu này trả lời cho Where
++x In the storage room
+dâu buồn: Trật rồi. [[In the storage room]] là nơi chốn, dùng để trả lời câu hỏi [[Where.]]
++v The office manager
+dâu vui: Hỏi [[Who]] thì tìm người: [[The office manager.]]
+
+== w2 | What phải nghe thêm từ thứ hai
+bảng: What: nghe thêm từ thứ hai
+hình: 🕒 🎨 💬
+dâu: Với [[What,]] một từ là chưa đủ. Bạn nghe luôn từ đứng sau nó.
++ {k:What time} mấy giờ
+dâu: [[What time]] hỏi mấy giờ.
++ {k:What color} màu gì
+dâu: [[What color]] hỏi màu gì.
++ {k:What do you think} ý kiến
+dâu: Còn [[What do you think]] là hỏi ý kiến.
+dâu nghĩ: Bạn nối từng câu hỏi với câu trả lời nha.
+
+== w2a | Ghép lại cho đúng | no | Có câu ghép chưa đúng
+bảng: Hỏi gì, trả lời nấy
++ {k:What time} → At nine thirty.
+dâu buồn: Có câu ghép chưa đúng. [[What time]] thì trả lời bằng giờ.
++ {k:What color} → Dark blue.
++ {k:What do you think} → It looks great.
+dâu vui: [[What color]] trả lời bằng màu. [[What do you think]] trả lời bằng lời nhận xét.
+
+== w2b | Hỏi gì, trả lời nấy | ok | Bạn ghép đúng hết
+bảng: Hỏi gì, trả lời nấy
+hình: 🕒 🎨 💬
+dâu mừng: Đúng hết luôn! Bắt được hai từ đầu là gần như biết đáp án rồi.
+
+== w3 | Bẫy nghe giống nhau
+bảng: Bẫy nghe giống nhau
+hình: 📋 ☕
++ {k:copy} bản sao   {k:coffee} cà phê
+dâu: Đề rất thích dùng từ nghe na ná nhau. [[Copy, coffee.]]
+dâu ngạc nhiên: Người ta hỏi về bản sao mà đáp án nói cà phê, là bẫy đó.
+cảnh: văn phòng
+đào: [[What did you copy for the meeting?]] = Bạn đã sao tài liệu gì cho cuộc họp?
+cam: [[A. The sales report. B. Yes, a large coffee.]]
+cảnh: lớp
+bảng: Câu nào đúng?
+dâu nghĩ: Câu A hay câu B?
+
+== w3a | Coffee là bẫy âm | no | Bạn chọn câu B
+bảng: Coffee là bẫy âm
++x Yes, a large coffee.
+dâu buồn: Dính bẫy rồi nha. [[Coffee]] chỉ nghe giống [[copy]] thôi. Với lại câu hỏi [[What]] không trả lời bằng [[yes.]]
++v The sales report.
+dâu vui: Câu đúng là: [[The sales report.]]
+
+== w3b | Không dính bẫy | ok | Bạn chọn câu A
+bảng: Không dính bẫy
++v The sales report.
+dâu mừng: Khá đó! Không dính bẫy. Sao cái gì? [[The sales report.]]
+
+== w4 | Hai việc cần nhớ
+bảng: Hai việc cần nhớ
++ 1. Nghe hai từ đầu tiên
+dâu: Nhớ hai việc thôi. Một, nghe thật kỹ hai từ đầu tiên của câu hỏi.
++ 2. {k:Who, What} không đi với {k:Yes / No}
+dâu: Hai, hỏi [[Who, What]] mà đáp án bắt đầu bằng [[Yes]] hoặc [[No]] thì loại ngay.
+dâu vui: Xong rồi đó. Qua phần luyện tập, đừng làm Dâu thất vọng nha.

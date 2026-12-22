@@ -1,0 +1,40 @@
+# TOEIC 450, Buổi 3 phần 1: trả lời đúng hết thì về đích sớm.
+video: be-mao-tu
+giảng viên: đào
+
+== e1 | Lần đầu dùng a / an, nhắc lại dùng the
+bảng: Lần đầu: a / an. Nhắc lại: the
+hình: 🖨️
+đào chào: Chào bạn, mình là Bé Đào. Mình vừa mua một cái máy in nè.
++ I bought {k:a} {n:printer}.
+đào: [[I bought a printer.]] Lần đầu nhắc tới, bạn chưa biết máy nào, nên mình dùng [[a.]]
++ {k:The} {n:printer} is very fast.
+đào vui: [[The printer is very fast.]] Giờ cả hai đã biết máy nào rồi, nên mình dùng [[the.]]
+đào nghĩ: Bạn chọn từ cho hai ô nhé.
+
+== e2 | Xem lại: a hay an? | no | Có ô chưa đúng
+bảng: a hay an?
+đào buồn: Chưa đúng rồi, không sao đâu. Mình xem lại một chút nhé.
++ {k:an} office   {k:an} hour
+đào: Âm đầu là nguyên âm thì dùng [[an.]] Ví dụ: [[an office, an hour.]]
++ {k:a} report   {k:a} uniform
+đào vui: Âm đầu là phụ âm thì dùng [[a.]] Ví dụ: [[a report, a uniform.]]
+đào: Bạn nghe âm đầu, đừng nhìn chữ cái đầu.
+
+== e3 | Danh từ không đếm được
+bảng: Danh từ không đếm được
+hình: 💻 📠 💡
++ {n:information}   {n:equipment}   {n:advice}
+đào: Ba từ này không đếm được: [[information, equipment, advice.]]
++x {k:an} {n:information}   {n:informations}
+đào: Vì vậy mình không thêm [[a]] hay [[an,]] và cũng không thêm s ở cuối.
++v We need some {n:information}.
+đào nghĩ: Bạn viết dạng đúng của từ trong câu sau nhé.
+
+== e5 | Tóm tắt | no | Giảng lại
+bảng: Hai điều cần nhớ
+đào: Mình tóm tắt lại cho dễ nhớ nhé.
++ Đếm được, số ít: {k:a / an / the}
+đào: Danh từ đếm được, số ít thì cần [[a, an]] hoặc [[the]] đứng trước.
++ Không đếm được: không a / an, không s
+đào vui: Danh từ không đếm được thì không dùng [[a]] hay [[an,]] cũng không thêm s.

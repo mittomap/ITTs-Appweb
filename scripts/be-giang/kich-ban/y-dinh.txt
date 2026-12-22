@@ -1,0 +1,122 @@
+# TOEIC 750, Buổi 1: câu hỏi về ý định người nói (Part 3, 4).
+video: be-y-dinh
+giảng viên: đào
+
+== i1 | Nói một đằng, ý một nẻo
+cảnh: văn phòng
+dâu: [[Can you cover the front desk for an hour?]] = Bạn trực quầy lễ tân giúp mình một tiếng nhé?
+cam ngạc nhiên: [[Well, my client is already here.]] = À, khách của mình tới rồi.
+cảnh: lớp
+bảng: Ý định người nói
+đào chào: Chào bạn, Bé Đào đây. Cam không trả lời có, cũng không trả lời không.
++ Câu nói: My client is {k:already here}.
+đào: Cam chỉ nói: [[My client is already here.]]
++ Câu hỏi: What does he {v:mean}?
+đào: Đề sẽ hỏi: khi nói vậy, Cam muốn nói gì?
+đào nghĩ: Theo bạn thì sao?
+
+== i1a | Cam đang bận | ok | Bạn chọn câu A
+bảng: Cam đang bận
++ My client is already here.
++v = I {k:can't} help you right now.
+đào mừng: Giỏi quá! Khách tới rồi thì Cam phải tiếp khách, nên không trực giúp được. Đó là một lời từ chối khéo.
+
+== i1b | Cam đâu có mời khách ra quầy | no | Bạn chọn câu B
+bảng: Đặt câu nói vào tình huống
++x The client should wait at the desk.
+đào buồn: Chưa đúng rồi. Câu này có khách, có quầy, nhưng không trả lời lời nhờ của Dâu.
++v = I {k:can't} help you right now.
+đào vui: Dâu đang nhờ giúp. Cam nói khách tới rồi, tức là đang bận.
+
+== i1c | Đừng hiểu theo nghĩa đen | no | Bạn chọn câu C
+bảng: Đừng hiểu theo nghĩa đen
++x He wants to {v:introduce} his client.
+đào buồn: Chưa đúng rồi. Trong đoạn này không ai nhắc tới chuyện giới thiệu khách.
++v = I {k:can't} help you right now.
+đào vui: Dâu đang nhờ giúp. Cam nói khách tới rồi, tức là đang bận.
+
+== i2 | Nghe câu đứng ngay trước
+bảng: Nghe câu đứng ngay trước
+hình: 👂 ⬅️
++ Câu trước: hỏi, nhờ, hay than phiền?
+đào: Bí quyết là câu đứng ngay trước. Người kia đang hỏi, đang nhờ, hay đang than phiền?
+đào: Mình nghe thử một đoạn nữa nha.
+cảnh: văn phòng
+đào buồn: [[Will the projector be working by noon? The board meeting starts at one.]] = Trưa nay máy chiếu chạy được chưa? Một giờ là họp ban giám đốc rồi.
+dâu vui: [[The technician just walked in.]] = Kỹ thuật viên vừa bước vào.
+cảnh: lớp
+bảng: Dâu muốn nói gì?
+đào nghĩ: Bạn chọn một câu nhé.
+
+== i2a | Dâu đang trấn an | ok | Bạn chọn câu B
+bảng: Dâu đang trấn an
++ The technician just walked in.
++v = It should be {v:fixed} {k:in time}.
+đào mừng: Đúng rồi! Người sửa đã tới, nên máy chiếu chắc sẽ kịp chạy.
+
+== i2b | Câu trước là một lời lo lắng | no | Chưa đúng ý
+bảng: Câu trước là lời lo lắng
++ {k:Will} the projector be working by noon?
+đào buồn: Chưa đúng ý rồi. Mình nghe lại câu trước nhé. Đào đang lo máy chiếu không kịp.
++v = It should be {v:fixed} {k:in time}.
+đào vui: Dâu nói kỹ thuật viên vừa tới, tức là đừng lo, sẽ kịp thôi.
+
+== i3 | Câu nói vòng khi không đồng ý
+bảng: Không đồng ý, nhưng nói vòng
+đào: Người ta cũng hay nói vòng khi không đồng ý.
+cảnh: quầy
+cam vui: [[Let's launch the new menu this Friday.]] = Thứ Sáu này mình ra thực đơn mới đi.
+dâu: [[The posters aren't even printed yet.]] = Áp phích còn chưa in xong mà.
+cảnh: lớp
+bảng: Dâu nghĩ gì về thứ Sáu?
+hình: 📅 🖨️
+đào nghĩ: Bạn điền hai chỗ trống để nói lại ý của Dâu nhé.
+
+== i3a | Dâu thấy còn quá sớm | no | Có chỗ trống chưa đúng
+bảng: Dâu thấy còn quá sớm
++ {k:even}, {k:yet}: chưa sẵn sàng
+đào buồn: Có chỗ chưa đúng rồi. Bạn để ý [[even]] và [[yet.]] Hai từ này cho thấy mọi thứ chưa sẵn sàng.
++v It is {k:too early}. They are not {a:ready}.
+đào vui: Vậy ý của Dâu là: [[It is too early, because they are not ready.]]
+
+== i3b | Đúng ý của Dâu | ok | Cả hai chỗ đều đúng
+bảng: Đúng ý của Dâu
++v It is {k:too early}. They are not {a:ready}.
+đào mừng: Tuyệt vời! [[Even]] và [[yet]] cho thấy mọi thứ chưa sẵn sàng, nên Dâu thấy còn quá sớm.
+
+== i4 | Cùng một câu, hai ý khác nhau
+bảng: Cùng một câu, hai ý
++ My afternoon is {k:wide open}.
+đào: [[My afternoon is wide open.]] Chiều nay mình rảnh.
++ Khi có người {v:nhờ}: để mình giúp
+đào: Nếu có người đang nhờ, câu này nghĩa là: để mình giúp cho.
++ Khi có người {v:hẹn}: giờ nào cũng được
+đào: Nếu có người đang hẹn giờ, câu này nghĩa là: giờ nào cũng được.
+cảnh: văn phòng
+cam: [[I need someone to show the visitors around.]] = Mình cần người dẫn khách đi tham quan.
+dâu: [[My afternoon is wide open.]] = Chiều nay mình rảnh lắm.
+cảnh: lớp
+bảng: Lần này là ý nào?
+đào nghĩ: Dâu đang đề nghị giúp. Câu này đúng hay sai?
+
+== i4a | Dâu nhận lời giúp | no | Bạn chọn Sai
+bảng: Dâu nhận lời giúp
++ I {v:need someone} to ...
+đào buồn: Bạn nghe lại câu trước nhé. Cam nói: [[I need someone,]] tức là đang nhờ.
++v = I can {v:do it}.
+đào vui: Dâu nói chiều nay rảnh, nghĩa là để mình làm cho.
+
+== i4b | Bạn đã nghe câu trước | ok | Bạn chọn Đúng
+bảng: Bạn đã nghe câu trước
++v I need someone ... → I can {v:do it}.
+đào mừng: Đúng rồi! Cam đang nhờ, nên Dâu nói rảnh nghĩa là nhận lời giúp.
+
+== i5 | Ba bước cho câu hỏi ý định
+bảng: Ba bước làm bài
++ 1. Đọc trước câu in trong {k:ngoặc kép}
+đào: Mình tóm lại nha. Một, trước khi nghe, đọc câu in trong ngoặc kép.
++ 2. Bắt câu đứng {k:ngay trước} nó
+đào: Hai, lúc nghe, bắt cho được câu đứng ngay trước.
++ 3. Bỏ đáp án chỉ {k:lặp từ}
+đào: Ba, bỏ những đáp án chỉ lặp lại từ trong bài.
+đào chào: Bạn học giỏi lắm! Sang phần luyện tập với Đào nha.

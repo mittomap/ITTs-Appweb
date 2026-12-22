@@ -1,0 +1,89 @@
+# TOEIC 450, Buổi 5: đại từ (Part 5).
+video: be-dai-tu
+giảng viên: đào
+
+== d1 | He, him, his khác nhau chỗ nào?
+cảnh: văn phòng
+cam: [[Is this Tom's phone?]] = Đây là điện thoại của Tom à?
+dâu: [[Yes, it's his. Please give it to him.]] = Ừ, của anh ấy. Đưa cho anh ấy giúp mình.
+cảnh: lớp
+bảng: He, him, his
+đào chào: Chào bạn, Bé Đào đây. Cùng nói về Tom mà lúc thì [[his,]] lúc thì [[him.]]
++ {n:He} {v:called} the client.
+đào: Đứng trước động từ thì dùng [[he.]] [[He called the client.]]
++ I {v:called} {n:him}.
+đào: Đứng sau động từ thì dùng [[him.]] [[I called him.]]
+đào nghĩ: Bạn chọn từ cho câu sau nhé.
+
+== d1a | They đứng trước động từ | no | Bạn chọn they
+bảng: They đứng trước động từ
++ {n:They} {v:arrived}.
+đào buồn: Chưa đúng rồi. [[They]] đứng trước động từ, ví dụ: [[They arrived.]]
++v Please {v:help} {n:them}.
+đào vui: Ở đây chỗ trống nằm sau động từ [[help,]] nên mình dùng [[them.]]
+
+== d1b | Sau động từ dùng them | ok | Bạn chọn them
+bảng: Sau động từ dùng them
++v Please {v:help} {n:them}.
+đào mừng: Giỏi quá! Chỗ trống nằm sau động từ [[help,]] nên dùng [[them.]]
+
+== d1c | Their cần danh từ theo sau | no | Bạn chọn their
+bảng: Their cần danh từ theo sau
++ {a:their} {n:office}
+đào buồn: Gần đúng rồi. [[Their]] cần một danh từ theo sau, ví dụ: [[their office.]]
++v Please {v:help} {n:them}.
+đào vui: Sau chỗ trống không có danh từ nào, nên mình dùng [[them.]]
+
+== d2 | My hay mine?
+bảng: My hay mine?
+hình: 🔑 📓
++ This is {a:my} {n:desk}.
+đào: Có danh từ theo sau thì dùng [[my.]] [[This is my desk.]]
++ This desk is {n:mine}.
+đào: Không có danh từ theo sau thì dùng [[mine.]] [[This desk is mine.]]
+đào: Tương tự, bạn có [[your]] và [[yours, her]] và [[hers.]]
+đào nghĩ: Bạn tìm từ dùng sai trong câu sau nhé.
+
+== d2a | Nhìn xem sau đó có danh từ không | no | Bạn chạm chưa đúng từ
+bảng: Sau đó có danh từ không?
++x {n:hers} {n:laptop}
+đào buồn: Từ đó đúng rồi bạn. Bạn nhìn chỗ trước [[laptop.]]
++v {a:her} {n:laptop}
+đào vui: Có danh từ [[laptop]] theo sau, nên phải là [[her laptop.]]
+
+== d2b | Her đi với laptop | ok | Bạn chạm vào hers
+bảng: Her đi với laptop
++v {a:her} {n:laptop}
+đào mừng: Đúng rồi! Có danh từ [[laptop]] theo sau, nên phải là [[her laptop.]]
+
+== d3 | Tự mình làm: himself, herself
+bảng: Tự mình làm
+hình: 🙋 💪
++ Ms. Lan wrote it {n:herself}.
+đào: Khi ai đó tự làm một việc, mình thêm [[herself, himself]] hoặc [[themselves.]]
+đào: [[Ms. Lan wrote it herself.]] Cô Lan tự viết.
++ by {n:himself} = một mình
+đào: Còn [[by himself]] nghĩa là một mình, không ai giúp.
+đào nghĩ: Câu này bạn tự gõ nhé.
+
+== d3a | Mr. Park đi với himself | no | Chưa đúng từ
+bảng: Mr. Park đi với himself
++ {n:Mr.} himself   {n:Ms.} herself
+đào buồn: Chưa đúng rồi. [[Mr.]] là đàn ông, nên từ cần tìm là [[himself.]]
++v Mr. Park fixed it {n:himself}.
+đào vui: [[Mr. Park fixed it himself.]] Anh Park tự sửa.
+
+== d3b | Đúng, Mr. Park tự sửa | ok | Bạn viết himself
+bảng: Mr. Park tự sửa
++v Mr. Park fixed it {n:himself}.
+đào mừng: Đúng rồi! [[Mr. Park fixed it himself.]] Anh Park tự sửa.
+
+== d4 | Nhìn hai bên chỗ trống
+bảng: Nhìn hai bên chỗ trống
++ Trước động từ: {n:he, she, they}
+đào: Mình ôn lại nhé. Trước động từ là [[he, she, they.]]
++ Sau động từ: {n:him, her, them}
+đào: Sau động từ là [[him, her, them.]]
++ Trước danh từ: {a:his, her, their}
+đào: Trước danh từ là [[his, her, their.]]
+đào chào: Bạn làm tốt lắm. Sang phần luyện tập với Đào nha!
