@@ -523,7 +523,18 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Chuyển động:** thẻ kết quả trồi lên 0,45 giây, bé nhún nhẹ, thẻ nổi lên khi rê chuột; tất cả tắt khi `prefers-reduced-motion`.
 - **Phần dưới đầu trang:** "Mở app ra là thấy gì" 3 ô clip (bấm sang Trải nghiệm) + dải nền nhạt "Xem app của một bạn đang học". Không thẻ làm thử một câu.
 
-## 50. Lựa chọn đã chọn vẫn phải thấy đủ (22/12/2026, anh: "chỗ này là chọn khoá học quan tâm hả, sao ko hiện hết ra và làm nổi bật lên")
+## 50. Chọn trước, kết quả sau; mở đầu trang học viên (22/12/2026, anh: "chọn thường ở trên, tổng kết thường ở dưới", "để ở góc người ta không thấy")
+
+- **Thứ tự:** chỗ chọn đứng trên hoặc bên trái, thứ đổi theo nằm dưới hoặc bên phải. Chưa chọn thì không hiện con số kết quả to. Hàng chọn kỳ thi đứng trên cùng vì nó đổi cả trang.
+- **Không đặt chỗ chọn ở góc phải** của tiêu đề, của thẻ. Màn rộng, người ta đọc từ trái, không nhìn tới.
+- **Bấm là thấy đổi trong màn.** Phần đổi nằm quá dưới thì kéo nó lên gần chỗ chọn, đừng tự cuộn trang.
+- **Mở đầu trang học viên** dùng `A.hz({...})` (`util.js`, CSS `.hz`): một câu nói việc tiếp theo của chính người đó, một nút chính, bé đứng bên phải. Trang mà nội dung là danh sách để bấm ngay thì không cần, dùng `A.pageHead`. Mỗi trang chỉ một trong hai.
+- **Con đường đã đi, còn đi** dùng `A.hzRoad`; các bước trong một buổi dùng `A.hzSteps`. Bấm vào chặng là mở đúng buổi đó.
+- Cùng hệ hình ảnh với khách (mục 49): nút chính đặc màu có bóng dưới, nền giấy ấm, quầng màu của bé, chữ to ít bậc.
+- **Trong admin:** việc cần làm và danh sách đứng đầu, phần kỹ thuật (máy chủ, mã, link) gập ở cuối. Cột đầu của bảng là tên người đọc hiểu, mã để cột cuối.
+- Kiểm bằng `node scripts/bo-cuc.js` và người chấm chỉ nhìn ảnh (docs/14 mục 4).
+
+## 51. Lựa chọn đã chọn vẫn phải thấy đủ (22/12/2026, anh: "chỗ này là chọn khoá học quan tâm hả, sao ko hiện hết ra và làm nổi bật lên")
 
 - Câu đã trả lời không thu thành một viên nhỏ có bút chì ("Thi TOEIC ✎"): người lướt không nhận ra đó là chỗ chọn, không biết còn lựa chọn khác.
 - Thay vào đó giữ đủ lựa chọn trên một hàng gọn (nhãn ngắn bên trái, các lựa chọn dạng viên), lựa chọn đang chọn nổi hẳn: nền màu chính, chữ trắng, dấu chọn. Bấm lựa chọn khác là đổi ngay, kết quả tính lại tại chỗ (`row` trong `openView`, CSS `.gx-orow2`, `.gx-pills`).

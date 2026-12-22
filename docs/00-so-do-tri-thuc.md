@@ -47,6 +47,7 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 | `src/js/views/checkout.js` | Trang bán | Luồng [afi] giữ các dòng có `afi` (gói tài trợ) |
 | `scripts/apps-script/mentor.gs` | Hỏi Mentor | Luồng [bán khóa] giữ đoạn rẽ `mentor_ord_` (đơn chuyển khoản, `order.gs`), luồng bài nộp giữ hai đoạn rẽ `mentor_bai_` (`bai.gs`), luồng trợ lý bé giữ đoạn rẽ `mentor_hoi_` (`hoi.gs`). Luồng [afi] chỉ giữ hai đoạn rẽ `mentor_afi_` trong `mentorRoute`; `afi.gs` nay chỉ chuyển tiếp sang web |
 | `scripts/smoke-test.js` | Nền chung | Thêm bước của luồng mình |
+| `scripts/dong-bo-chung.js` | Nền chung | Đổi tên gọi thì thêm dòng vào `TEN_CU`, thêm màn thì thêm dòng vào `MAN` |
 | `index.html`, `mentor.html`, `version.json`, `dist/` | Không ai: SINH RA | Xung đột thì lấy bản nào cũng được rồi chạy lại `build.sh` |
 
 ## 4. Quy ước giữa các luồng

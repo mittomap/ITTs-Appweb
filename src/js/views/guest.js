@@ -283,7 +283,7 @@
     const nowName = (v) => (NL.find((x) => x[0] === v) || [])[2] || v;
     /* Câu đang hỏi: thẻ to (chữ lớn là mức, dòng nhỏ là nghĩa của mức). Câu đã trả lời thu thành chip ở trên, bấm chip là hỏi lại câu đó */
     const tiles = (k, L, lab) => `<p class="gx-oq">${esc(lab)}</p><div class="gx-big${L.length > 4 ? ' n5' : L.length > 3 ? ' n4' : ''}" role="radiogroup" aria-label="${esc(lab)}">${L.map((x) => `<button type="button" role="radio" aria-checked="false" data-${k}="${esc(x[0])}"><b>${esc(x[1])}</b>${x[2] ? `<span>${esc(x[2])}</span>` : ''}</button>`).join('')}</div>`;
-    /* Câu đã trả lời: vẫn hiện đủ lựa chọn trên một hàng gọn, lựa chọn đang chọn nổi hẳn (nền đậm, dấu chọn), bấm cái khác là đổi ngay và tính lại (docs/10 mục 50) */
+    /* Câu đã trả lời: vẫn hiện đủ lựa chọn trên một hàng gọn, lựa chọn đang chọn nổi hẳn (nền đậm, dấu chọn), bấm cái khác là đổi ngay và tính lại (docs/10 mục 51) */
     const row = (k, L, lab, cur) => `<div class="gx-orow2"><span class="gx-oq2">${esc(lab)}</span><div class="gx-pills" role="radiogroup" aria-label="${esc(lab)}">${L.map((x) => { const on = String(x[0]) === String(cur); return `<button type="button" role="radio" aria-checked="${on}" data-${k}="${esc(x[0])}">${on ? icon.check(14) : ''}${esc(x[1])}</button>`; }).join('')}</div></div>`;
     const ans = (XS.length > 1 && ex ? row('gxoex', XS.map((e) => [e, e]), U('gxRowEx', 'Kỳ thi'), ex) : '')
       + (goal && GL.length > 1 ? row('gxog', GL.map((g) => [g[0], g[0]]), U('gxRowGoal', 'Cần đạt'), goal) : '')
