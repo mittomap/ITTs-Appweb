@@ -14,7 +14,7 @@
   /* Gọi từ cuối gói nội dung */
   A.sessionsArrive = (full) => {
     const C = A.COURSE_SESSIONS || (A.COURSE_SESSIONS = {});
-    Object.keys(full || {}).forEach((k) => { if (C[k] && C[k].__stub) { C[k] = full[k]; if (A.qt) A.qt.migrateAll({ COURSE_SESSIONS: { [k]: full[k] } }); } });
+    Object.keys(full || {}).forEach((k) => { if (C[k] && C[k].__stub) { const goi = C[k].__goi; if (A.qt) A.qt.migrateAll({ COURSE_SESSIONS: { [k]: full[k] } }); C[k] = goi ? A.draftJoin(goi, full[k]) : full[k]; /* bản nháp chỉ giữ buổi đã sửa: ghép với nội dung thật (content.js) */ } });
     state = 'ok'; done();
     const h = (location.hash || '').split('?')[0], m = h.match(/^#\/khoa-hoc\/([\w-]+)/);
     if (m && m[1] !== A.MAIN_COURSE && A.rerenderView && !document.querySelector('.ss-wait')) A.rerenderView();

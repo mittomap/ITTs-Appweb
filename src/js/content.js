@@ -32,6 +32,17 @@
   const mig = () => { if (A.qt) A.qt.migrateAll(A); };
   mig();
   if (window.ITTS_ADMIN) { A.CONTENT_DEFAULTS = {}; KEYS.forEach((k) => { if (A[k] !== undefined) A.CONTENT_DEFAULTS[k] = clone(A[k]); }); }
+  /* Bản nháp chỉ giữ buổi đã sửa: buổi giống nội dung gốc cất bằng dấu { _g: mã buổi }, khóa giống hết thì cất '='. Nội dung các khóa hơn 5 triệu ký tự,
+     cất nguyên thì vượt bộ nhớ trình duyệt và không lưu được gì. Buổi không sửa vì thế cũng tự theo nội dung gốc mới (vd bài vừa kéo từ OLMS).
+     Mở trong app khi nội dung gốc còn là khung (__stub) thì ghép tạm bằng khung, gói nội dung tới thì ghép lại (sessionsload.js) */
+  const BGOC = window.ITTS_ADMIN ? A.CONTENT_DEFAULTS : { VSTEP_SESSIONS: A.VSTEP_SESSIONS, COURSE_SESSIONS: Object.assign({}, A.COURSE_SESSIONS) };
+  const goiL = (L, B) => { if (!isA(L) || !isA(B)) return L; const M = {}; B.forEach((s) => { M[s.id] = JSON.stringify(s); }); const r = L.map((s) => (isO(s) && M[s.id] && M[s.id] === JSON.stringify(s) ? { _g: s.id } : s)); return r.length === B.length && r.every((s, i) => s._g && s._g === B[i].id) ? '=' : r; };
+  const moL = (L, B) => { if (L === '=') return B; if (!isA(L) || !L.some((s) => isO(s) && s._g)) return L; const r = L.map((s) => (isO(s) && s._g ? (B || []).find((b) => b.id === s._g) : s)).filter(Boolean); if (B && B.__stub) { Object.defineProperty(r, '__stub', { value: true }); Object.defineProperty(r, '__goi', { value: L }); } return r; };
+  const quaBuoi = (f) => (d) => { if (!isO(d)) return d; const o = Object.assign({}, d), G = BGOC || {};
+    if ('VSTEP_SESSIONS' in o) o.VSTEP_SESSIONS = f(o.VSTEP_SESSIONS, G.VSTEP_SESSIONS);
+    if (isO(o.COURSE_SESSIONS)) { const C = o.COURSE_SESSIONS, g = G.COURSE_SESSIONS || {}, r = {}; Object.keys(C).forEach((k) => { const v = f(C[k], g[k]); if (v !== undefined) r[k] = v; }); o.COURSE_SESSIONS = r; }
+    return o; };
+  A.draftPack = quaBuoi(goiL); A.draftOpen = quaBuoi(moL); A.draftJoin = moL;
   const pub = window.ITTS_CONTENT || {};
   let draft = {};
   try { draft = JSON.parse(localStorage.getItem('itts-admin-draft') || '{}') || {}; if (!isO(draft)) draft = {}; } catch (e) { draft = {}; }
@@ -169,7 +180,7 @@
     const N = moiTheoMa(k), idOf = (o) => o && typeof o === 'object' && (o.id || o.key), nhan = (d, r, x) => (Array.isArray(d) && idOf(x[r]) ? d.find((y) => idOf(y) === idOf(x[r])) : d && typeof d === 'object' ? d[r] : undefined);
     const go = (x, d) => { if (typeof x === 'string') { if (x === d) return x; const h = M[maCau(x)], m = h ? N[h] : undefined; return m === undefined ? x : typeof d === 'string' ? (m === d ? m : x) : dangDung(k)[maCau(x)] ? x : m; } if (x && typeof x === 'object') Object.keys(x).forEach((r) => { x[r] = go(x[r], nhan(d, r, x)); }); return x; };
     return go(clone(v), GOC[k]); };
-  const apply = (src) => Object.keys(src).forEach((k) => { if (KEYS.includes(k) && A.contentOK(k, src[k])) A[k] = A.contentFill(k, src[k], undefined, isO(src._mv) ? src._mv[k] : 0); });
+  const apply = (src0) => { const src = A.draftOpen(src0); Object.keys(src).forEach((k) => { if (KEYS.includes(k) && A.contentOK(k, src[k])) A[k] = A.contentFill(k, src[k], undefined, isO(src._mv) ? src._mv[k] : 0); }); };
   /* Khóa đã bỏ (IELTS): bản nháp / bản xuất bản cũ còn giữ thì lọc đi */
   const GONE = (id) => /^ielts-|^vstep-ld$/.test(String(id || '')); /* vstep-ld: khóa Luyện đề cấp tốc, sale bỏ 17/12/2026 (thay bằng VSTEP B1 Cấp tốc) */
   const prune = () => { if (Array.isArray(A.COURSES)) A.COURSES = A.COURSES.filter((c) => !(c && (GONE(c.id) || c.exam === 'IELTS'))); ['SYLLABUS', 'COURSE_INFO', 'COURSE_SESSIONS'].forEach((k) => { const o = A[k]; if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).forEach((id) => { if (GONE(id)) delete o[id]; }); }); if (A.EXAMS && A.EXAMS.IELTS) delete A.EXAMS.IELTS; if (A.PATHS && A.PATHS.IELTS) delete A.PATHS.IELTS; if (A.PATHS) Object.keys(A.PATHS).forEach((e) => { if (Array.isArray(A.PATHS[e])) A.PATHS[e] = A.PATHS[e].filter((id) => !GONE(id)); }); };

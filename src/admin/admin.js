@@ -11,7 +11,7 @@
   const DK = 'itts-admin-draft', LK = 'itts-admin-log', PK = 'itts-admin-preview';
   const KEYS = A.CONTENT_KEYS, DEF = A.CONTENT_DEFAULTS;
   /* Bản đã xuất bản: file content-data.js trên website, cộng mốc “đã xuất bản” ghi trên máy này */
-  const PUB = Object.assign({}, (() => { try { return JSON.parse(localStorage.getItem('itts-admin-pub') || '{}'); } catch (e) { return {}; } })(), A.CONTENT_PUBLISHED || {});
+  const PUB = Object.assign({}, (() => { try { return A.draftOpen(JSON.parse(localStorage.getItem('itts-admin-pub') || '{}')) || {}; } catch (e) { return {}; } })(), A.CONTENT_PUBLISHED || {});
   /* Trang admin độc lập (artifact riêng) đặt window.ITTS_APP_URL là link app học viên; chạy cạnh app thì dùng index.html. */
   const APP_URL = window.ITTS_APP_URL || '';
   /* Cổng Mentor (mentor.html): cùng mã trang quản trị nhưng chỉ còn các trang của Mentor */
@@ -20,7 +20,7 @@
   const appTarget = APP_URL ? ' target="_blank" rel="noopener"' : '';
   /* Đọc dữ liệu lưu trên máy, sai kiểu (dữ liệu cũ, bị sửa tay) thì dùng mặc định để trang không hỏng */
   const readJSON = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || ''); if (Array.isArray(d)) return Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : d; return v && typeof v === 'object' && !Array.isArray(v) ? v : d; } catch (e) { return d; } };
-  let DRAFT = readJSON(DK, {});
+  let DRAFT = A.draftOpen(readJSON(DK, {})); /* bản nháp cất gọn: content.js, draftPack */
   /* Question template: bản nháp, bản xuất bản kiểu cũ được chuyển sang dạng theo đặc tả (giống app) để không báo “có thay đổi” giả */
   if (A.qt) { A.qt.migrateAll(DRAFT); A.qt.migrateAll(PUB); }
   const ok = (k, v) => !A.contentOK || A.contentOK(k, v);
@@ -37,14 +37,14 @@
     /* Mảng không có id: chỉ ghép theo vị trí khi mỗi vị trí nhiều nhất một bên sửa; cùng sửa một chỗ (hoặc bên kia chèn, đổi thứ tự) thì giữ nguyên bản đang lưu, không lai câu này với đáp án câu kia */
     return a.length === b.length && a.length === o.length && a.every((x, i) => same(x, o[i]) || same(b[i], o[i]) || same(x, b[i])) ? a.map((x, i) => (same(x, o[i]) ? b[i] : x)) : a;
   };
-  const readDraft = () => { const d = readJSON(DK, {}); if (A.qt) A.qt.migrateAll(d); return d; };
+  const readDraft = () => { const d = A.draftOpen(readJSON(DK, {})); if (A.qt) A.qt.migrateAll(d); return d; };
   /* Ghi bản nháp: đọc lại bản trên máy trước (tab khác, Sửa trực tiếp trên app có thể vừa lưu), chỉ thay các khóa đang sửa. Trả false nếu máy hết bộ nhớ */
   function putDraft(keys) {
     const cur = readDraft(), clean = KEYS.filter((k) => !keys.includes(k) && same(W[k], saved(k))), mv = Object.assign({}, cur._mv), next = {};
     keys.forEach((k) => { const o = k in DRAFT ? DRAFT[k] : undefined, t = k in cur ? cur[k] : undefined; if (!same(o, t)) next[k] = merge3(saved(k), W[k], t !== undefined && ok(k, t) ? fill(k, t, cur) : base(k)); });
     keys.forEach((k) => { const v = k in next ? next[k] : W[k]; if (same(v, base(k))) { delete cur[k]; delete mv[k]; } else { cur[k] = clone(v); if (A.contentStamp) mv[k] = A.contentStamp(k); } });
     cur._mv = mv;
-    try { localStorage.setItem(DK, JSON.stringify(cur)); } catch (e) { A.toast('Chưa lưu được vì bộ nhớ trình duyệt đã đầy. Bạn thay ảnh tải lên bằng link ảnh, hoặc xuất bản rồi thử lại.', { type: 'err', sticky: true, key: 'draft-full' }); return false; }
+    try { localStorage.setItem(DK, JSON.stringify(A.draftPack(cur))); } catch (e) { A.toast('Chưa lưu được vì bộ nhớ trình duyệt đã đầy. Bạn thay ảnh tải lên bằng link ảnh, hoặc xuất bản rồi thử lại.', { type: 'err', sticky: true, key: 'draft-full' }); return false; }
     Object.keys(next).forEach((k) => { W[k] = clone(next[k]); }); const old = DRAFT; DRAFT = cur;
     clean.forEach((k) => { if (!same(old[k], cur[k])) W[k] = clone(saved(k)); });
     return true;
@@ -2449,7 +2449,7 @@
     if (a === 'reset') { A.dialog({ title: 'Đưa về nội dung gốc?', html: `<p class="muted">${esc(KEY_NAME[b.dataset.k])} sẽ quay về nội dung gốc trong code. Bạn vẫn cần bấm Lưu thay đổi.</p>`, ok: 'Đưa về gốc', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { W[b.dataset.k] = clone(DEF[b.dataset.k]); rerender(); } }); return; }
     if (a === 'dlpub' && A.studio && A.studio.errors().length && !b.dataset.force) { A.studio.blockPublish(b); return; }
     if (a === 'dlpub') { const m = merged(); dl('content-data.js', '/* Nội dung đã xuất bản từ trang quản trị The Tutors · ' + new Date().toLocaleString('vi-VN') + ' */\nwindow.ITTS_CONTENT = ' + JSON.stringify(m) + ';\n', 'text/javascript'); log('Tải file xuất bản (' + nKeys(m) + ' mục)'); return; }
-    if (a === 'markpub') { A.dialog({ title: 'Đánh dấu đã xuất bản?', html: '<p class="muted">Chỉ dùng sau khi đã thay file content-data.js trên website. Bản nháp sẽ được coi là bản đã xuất bản trên trình duyệt này.</p>', ok: 'Đã đưa lên website', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; Object.assign(PUB, merged()); localStorage.setItem('itts-admin-pub', JSON.stringify(PUB)); DRAFT = {}; localStorage.setItem(DK, '{}'); log('Đánh dấu đã xuất bản'); rerender(); }); return; }
+    if (a === 'markpub') { A.dialog({ title: 'Đánh dấu đã xuất bản?', html: '<p class="muted">Chỉ dùng sau khi đã thay file content-data.js trên website. Bản nháp sẽ được coi là bản đã xuất bản trên trình duyệt này.</p>', ok: 'Đã đưa lên website', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; Object.assign(PUB, merged()); localStorage.setItem('itts-admin-pub', JSON.stringify(A.draftPack(PUB))); DRAFT = {}; localStorage.setItem(DK, '{}'); log('Đánh dấu đã xuất bản'); rerender(); }); return; }
     if (a === 'backup') { dl('the-tutors-noi-dung-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ app: 'the-tutors', at: new Date().toISOString(), content: merged() }, null, 1), 'application/json'); return; }
     if (a === 'dropdraft') { A.dialog({ title: 'Bỏ toàn bộ bản nháp?', html: '<p class="muted">Mọi thay đổi chưa xuất bản sẽ mất. Không hoàn tác được.</p>', ok: 'Bỏ bản nháp', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; DRAFT = {}; localStorage.setItem(DK, '{}'); KEYS.forEach((k) => { W[k] = clone(saved(k)); }); log('Bỏ toàn bộ bản nháp'); rerender(); }); return; }
     const c = ctx(b); if (!c) return;
