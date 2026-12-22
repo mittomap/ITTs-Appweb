@@ -101,7 +101,7 @@
     if (MO ? !(mp > 0) : price == null && pf == null) return null; /* chưa điền giá nào: không có gì để giảm, không hiện dải */
     const gia = price != null ? (price ? A.money(price) : '0đ') : '', giatb = pf != null ? (pf ? A.money(pf) : '0đ') : '';
     /* Ô giá nào để trống (giữ giá thường) thì bỏ vế câu nói về giá đó, không ghi "Khóa lẻ còn <giá thường>" như thể đang giảm */
-    const fill = (x) => (MO ? A.ebDrop(A.ebDrop(String(x || ''), '{gia}'), '{giatb}') : A.ebDrop(A.ebDrop(String(x || ''), price == null && '{gia}'), pf == null && '{giatb}').replace(/\{gia\}/g, gia).replace(/\{giatb\}/g, giatb).replace(/\{gio\}/g, h)).replace(/\{pt\}/g, mp).replace(/\{gio\}/g, h);
+    const fill = (x) => (MO ? A.ebDrop(A.ebDrop(String(x || ''), '{gia}'), '{giatb}') : A.ebDrop(A.ebDrop(String(x || ''), price == null && '{gia}'), pf == null && '{giatb}').replace(/\{gia\}/g, gia).replace(/\{giatb\}/g, giatb).replace(/\{gio\}/g, h)).replace(/\{pt\}/g, String(mp).replace(".", ",")).replace(/\{gio\}/g, h);
     return { start: t0, end, price: MO ? null : price, priceFull: MO ? null : pf, moPct: MO ? mp : 0, label: fill(E.label) || 'Early bird', title: fill(E.title), text: fill(MO ? E.textMo || 'Gói tháng giảm thêm {pt}%. Hết giờ là giá về như cũ.' : E.text), btn: fill(E.btn) || 'Chọn khóa', other: MO ? '' : (() => { const X = A.examList().filter((e) => (A.APP_PLANS || []).some((p) => A.planFor(p, e) !== p)); return X.length ? String((A.UI_TEXT || {}).earlyOther || 'Khóa {kythi} được giảm cùng số tiền này.').replace(/\{kythi\}/g, X.join(', ')) : ''; })() };
   };
   /* Giá Early bird của một gói khi mua mới (null = không áp). owned: đã có khóa này (Khóa lẻ) hoặc đã có khóa cùng kỳ thi (Trọn bộ) */
