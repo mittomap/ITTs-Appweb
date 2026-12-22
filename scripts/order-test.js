@@ -45,6 +45,10 @@ check(api('drop', { id: 'ABC123', tok: tok() }).error === 'id' && api('drop', { 
   const r = api('refund', Object.assign({ by: 'Hoa' }, K)).o; api('refund', K); const q = api('list', { key: KEY }).list[0];
   check(r.refunded === 229000 && r.refundBy === 'Hoa' && r.refundAt > 0 && q.refunded === 229000 && q.refundBy === 'Hoa' && !q.got && me().refunded === 229000, 'hoàn tiền: giữ số tiền, giờ, tên; bấm hai lần không cộng dồn', q);
   api('back', K); check(!me().canceled && !me().why, 'mở lại đơn: thôi báo hủy'); api('drop', { id: 'ABC123', tok: T }); check(me().st === 'off' && !me().canceled, 'học viên tự đổi đơn: không báo trung tâm hủy'); api('back', K); }
+{ const K = { key: KEY, id: 'ABC123' }; /* khách đã chuyển ĐỦ tiền mà đơn phải hủy: khoản hoàn ghi được ngay lúc hủy */
+  const x = api('off', Object.assign({ got: 805000 }, K)).o; check(x.got === 805000 && x.st === 'off' && api('get', { id: 'ABC123', tok: T }).o.got === 805000, 'hủy đơn đã nhận đủ tiền: giữ số phải hoàn', x);
+  check(api('refund', K).o.refunded === 805000 + 229000 && !api('list', K).list[0].got, 'hoàn đủ tiền: ghi số đã hoàn, hết cần hoàn'); api('back', K);
+  check(api('off', Object.assign({ got: 'abc' }, K)).error === 'bad' && api('off', Object.assign({ got: 0 }, K)).o.got === 0, 'hủy đơn: số lạ thì từ chối, 0 là chưa nhận đồng nào'); api('back', K); }
 { const h = (a, x) => JSON.parse(gas(Object.assign({ action: 'mentor_hoi_' + a }, x))), o = { id: 'r1', where: 'Buổi 1 · Câu 2', key: 'VSTEP_SESSIONS', path: [0, 'parts', 1], link: '#/a" onx="1', ed: '#/soan/khoa-hoc/vstep-b1/0/1/2', reason: 'Đáp án chưa đúng', text: '<b>sai</b>', name: 'An', phone: '0912345678' };
   check(h('rpadd', { o: JSON.stringify(o) }).ok && h('rpadd', { o: JSON.stringify(o) }).ok && h('rplist', { key: 'sai' }).error === 'key', 'phản ánh: học viên gửi được, đọc cần mật khẩu');
   const l = h('rplist', { key: KEY }).list; check(l.length === 1 && l[0].link === '' && l[0].ed === o.ed && !/[<>]/.test(l[0].text) && l[0].phone === o.phone, 'phản ánh: không trùng, lọc link lạ và thẻ HTML', l);

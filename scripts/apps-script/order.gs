@@ -32,7 +32,7 @@ function ordRoute(p) {
     if (act === 'list') { var all = ordRows(), cut = all.length - 300; return { ok: true, list: all.filter(function (x, i) { return i >= cut || x.st === 'wait'; }).reverse().map(ordAdm) }; }
     o = ordGet(ordId(p.id)); if (!o) return ordErr('id');
     if (act === 'paid') { if (o.st === 'paid') return { ok: true, o: ordAdm(o) }; o.st = 'paid'; o.got = 0; o.doneAt = now; o.by = ordStr(p.by, 60) || 'Quản trị'; }
-    else if (act === 'off') { if (o.st === 'paid') return ordErr('paid'); o.st = 'off'; o.doneAt = now; o.by = ordStr(p.by, 60) || 'Quản trị'; o.why = ordStr(p.why, 160); }
+    else if (act === 'off') { if (o.st === 'paid') return ordErr('paid'); o.st = 'off'; o.doneAt = now; o.by = ordStr(p.by, 60) || 'Quản trị'; o.why = ordStr(p.why, 160); /* got: số khách đã chuyển, kể cả đủ tiền, để nhớ hoàn */ if (String(p.got == null ? '' : p.got) !== '') { var rec = Math.round(+p.got); if (!(rec >= 0) || rec > 100000000) return ordErr('bad'); o.got = rec; } }
     /* Khách chuyển thiếu: ghi số đã nhận (0 = xóa ghi chú). Đơn đã hủy vẫn giữ số này để nhớ hoàn tiền, hoàn xong thì ghi 0 */
     else if (act === 'lack') { var got = Math.round(+p.got); if (o.st === 'paid' || !(got >= 0) || got > 100000000) return ordErr('bad'); o.got = got; }
     /* Đã hoàn tiền đơn hủy: giữ lại số tiền, giờ, người hoàn để tra sau này. Bấm hai lần không cộng hai lần */

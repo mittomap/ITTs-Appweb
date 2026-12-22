@@ -479,11 +479,11 @@
   const keyWhy = () => 'Phần này có tên, số điện thoại và tiền của học viên nên cần thêm mật khẩu máy chủ, khác mật khẩu bạn vừa đăng nhập. Bạn nhập một lần, máy này nhớ cho mọi mục.';
   const keyAsk = () => { const w = techWho(), z = A.zaloNum ? A.zaloNum() : ''; return w ? `Chưa có mật khẩu thì hỏi <b>${esc(w)}</b>.` : `Chưa có mật khẩu thì hỏi người quản lý trung tâm${z ? ` hoặc <a href="https://zalo.me/${esc(z)}" target="_blank" rel="noopener">nhắn Zalo trung tâm</a>` : ''}. Quản lý ghi tên người giữ mật khẩu ở <a href="${secHref('CONTACT')}">Thông tin trung tâm</a> để lần sau ai cũng biết.`; };
   /* Số việc đang chờ của từng mục (số đỏ ở menu, khối Đang chờ xử lý ở Tổng quan) */
-  const TODO = { orders: () => (A.ordAdmin ? A.ordAdmin.waiting() : 0), consults: () => A.consults().filter((r) => r.status === 'new').length, baitap: () => (A.hwAdmin ? A.hwAdmin.waiting() : 0), reports: () => rpAll().filter((r) => r.status === 'new').length,
+  const TODO = { orders: () => (A.ordAdmin ? A.ordAdmin.waiting() : 0), refund: () => (A.ordAdmin ? A.ordAdmin.refunds().length : 0), consults: () => A.consults().filter((r) => r.status === 'new').length, baitap: () => (A.hwAdmin ? A.hwAdmin.waiting() : 0), reports: () => rpAll().filter((r) => r.status === 'new').length,
     examregs: () => A.examRegs.all().filter((r) => ['new', 'received'].includes(r.status)).length, mtiss: () => (typeof TEAMISS !== 'undefined' ? TEAMISS.filter((x) => x.st !== 'done').length : 0) };
   /* Hàng chờ gặp Mentor và tin nhắn hỏi Mentor: đọc từ máy chủ, chỉ khi máy này đã nhập mật khẩu máy chủ */
   const mqN = (k) => { if (PORTAL || !A.mq || !A.mq.api() || !localStorage.getItem(A.mq.AKEY)) return 0; const d = A.mq.read(false); return k === 'ask' ? d.asks.filter((x) => x.status === 'new').length : d.list.filter((x) => x.status === 'wait' || x.status === 'call').length; };
-  const TODO_N = { mqWait: 'Học viên đang chờ gặp Mentor', mqAsk: 'Tin nhắn hỏi Mentor chưa trả lời', orders: 'Đơn chưa xác nhận tiền', consults: 'Yêu cầu tư vấn mới', baitap: 'Bài đang chờ chấm', reports: 'Phản ánh mới', examregs: 'Đăng ký thi mới', mtiss: 'Sự cố Mentor báo chưa xử lý' };
+  const TODO_N = { mqWait: 'Học viên đang chờ gặp Mentor', mqAsk: 'Tin nhắn hỏi Mentor chưa trả lời', orders: 'Đơn chưa xác nhận tiền', refund: 'Đơn hủy cần hoàn tiền', consults: 'Yêu cầu tư vấn mới', baitap: 'Bài đang chờ chấm', reports: 'Phản ánh mới', examregs: 'Đăng ký thi mới', mtiss: 'Sự cố Mentor báo chưa xử lý' };
   /* Bán theo tháng thì mục gợi ý, nâng cấp khóa lẻ không có tác dụng nên không hiện ở menu; tắt bán theo tháng là hiện lại */
   const shown = (s) => !s.hidden && !(s.id === 'UPSELL' && (W.GOAL || {}).mOn !== false && !navOn(s));
   const nav = () => { const dk = dirtyKeys(), drk = draftKeys(); return SECTIONS.filter((g) => !g.hidden).map((g, gi) => { let nrSum = 0, chSum = 0; const items = g.items.filter(shown).map((s) => {
@@ -529,7 +529,7 @@
       <div class="qtr-main"><header class="qtr-top"><button class="qtr-ib qtr-menu" data-a="menu" data-tour-at="nav" aria-label="Mở menu">${IC.menu}</button>
         <label class="qtr-search" data-tour-at="search">${IC.search}<input id="qtr-q" type="search" placeholder="Tìm học viên, đơn, trang, nội dung…" value="${esc(q)}" autocomplete="off" aria-label="Tìm học viên, đơn, trang, nội dung"></label>
         ${APP_URL ? '' : `<label class="qtr-prev" data-tour-at="preview" title="Bật để app trên máy này dùng bản nháp"><input type="checkbox" data-a="preview" ${localStorage.getItem(PK) !== '0' ? 'checked' : ''}><span>Xem trước bản nháp</span><span class="qtr-s-m">Bản nháp</span></label>`}
-        ${draftKeys().length ? `<a class="qtr-btn pri" href="${secHref('publish')}" title="Nội dung đã lưu nháp, học viên chưa thấy. Bấm để xem các bước xuất bản"><span class="qtr-s-w">Gửi đi xuất bản</span><span class="qtr-s-m">Gửi đi</span> <small>${draftKeys().length}</small></a>` : ''}<a class="qtr-btn ghost" data-tour-at="openapp" href="${appHref('')}"${appTarget}>${IC.ext} Mở app</a>${A.admTourBtn ? A.admTourBtn() : ''}${A.auth && A.auth.isAdmin ? `<button class="qtr-btn ghost qtr-out" data-a="admlogout" title="Đăng xuất tài khoản quản trị trên tab này" aria-label="Đăng xuất">${IC.logout} Đăng xuất</button>` : ''}</header>
+        ${draftKeys().length ? `<a class="qtr-btn pri" href="${secHref('publish')}" title="Nội dung đã lưu nháp, học viên chưa thấy. Bấm để xem các bước xuất bản"><span class="qtr-s-w">Tải file xuất bản</span><span class="qtr-s-m">Tải file</span> <small>${draftKeys().length}</small></a>` : ''}<a class="qtr-btn ghost" data-tour-at="openapp" href="${appHref('')}"${appTarget}>${IC.ext} Mở app</a>${A.admTourBtn ? A.admTourBtn() : ''}${A.auth && A.auth.isAdmin ? `<button class="qtr-btn ghost qtr-out" data-a="admlogout" title="Đăng xuất tài khoản quản trị trên tab này" aria-label="Đăng xuất">${IC.logout} Đăng xuất</button>` : ''}</header>
         <main class="qtr-content" id="qtr-content">${/^e\//.test(route) ? A.rpPin() : ''}${main}</main>
         ${dk.length ? `<div class="qtr-save" data-tour-at="savebar" role="region" aria-label="Thay đổi chưa lưu"><span><b>${dk.length}</b> mục có thay đổi chưa lưu: ${dk.map((k) => esc(KEY_NAME[k] || k)).join(', ')}</span><div><button class="qtr-btn ghost" data-a="revert">${IC.undo} Hoàn tác</button><button class="qtr-btn pri" data-a="save">Lưu thay đổi</button></div></div>` : ''}
       </div>`;
@@ -783,7 +783,9 @@
   const courseList = () => (Array.isArray(W.COURSES) ? W.COURSES : []);
   const cName0 = (c) => ((c.exam || '') + ' ' + (c.target || '') + (c.targetName ? ' · ' + c.targetName : '')).trim();
   /* Hai khóa cùng mục tiêu (bản thường, bản cấp tốc): thêm tên riêng của khóa để phân biệt */
-  const courseName = (c) => (c ? cName0(c) + (c.altOf ? ' (cấp tốc)' : courseList().some((x) => x.id !== c.id && !x.altOf && cName0(x) === cName0(c)) ? ' (' + (c.title || c.id) + ')' : '') : '');
+  /* Tên chặng như học viên thấy (A.courseName, mẫu chữ UI_TEXT.stageName) */
+  const cSeen = (c) => { try { return A.courseName(c) || cName0(c); } catch (e) { return cName0(c); } };
+  const courseName = (c) => (c ? cSeen(c) + (courseList().some((x) => x.id !== c.id && cSeen(x) === cSeen(c)) ? ' (' + (c.title || c.id) + ')' : '') : '');
   const courseTabs = (cid) => { const i = courseList().findIndex((c) => c.id === cid); return [['Buổi học', '#/khoa-hoc/' + encodeURIComponent(cid), 'ses'], ['Trang giới thiệu', enc('COURSE_INFO', [cid]), 'info'], ['Đề của khóa', '#/khoa-hoc/' + encodeURIComponent(cid) + '/de', 'tests'], ['Thông tin', i >= 0 ? enc('COURSES', [i]) : enc('COURSES', []), 'meta']]; };
   const TAB_OF = {}; SECTIONS.forEach((g) => g.items.forEach((s) => (s.tabs || []).forEach(([l, t]) => { TAB_OF[t] = s; })));
   /* Trang đang mở thuộc mục menu nào, có thanh thẻ không. Trả null nếu là trang thường. */
@@ -877,16 +879,17 @@
   /* Vài việc mới nhất nêu rõ tên, số tiền, nội dung để làm ngay; đơn chờ lâu nhất đứng trước */
   const todoRows = () => {
     const row = (t, sub, href, btn, attr) => `<li><span><b>${esc(t)}</b><br><span class="qtr-mute">${esc(sub)}</span></span><a class="qtr-btn ghost sm" href="${href}"${attr || ''}>${btn}</a></li>`, cut = (t) => { t = String(t || '').trim(); return t.length > 90 ? t.slice(0, 88) + '…' : t; };
-    const od = ((A.ordAdmin && A.ordAdmin.list()) || []).filter((o) => o.st === 'wait').sort((a, b) => a.at - b.at).slice(0, 3).map((o) => row(o.name + ' · ' + A.money(o.total), 'Khách đặt đơn lúc ' + dtx(o.at) + ', chưa xác nhận tiền', secHref('orders'), 'Xem đơn', ` data-ordq="${esc(o.ref || o.id)}"`));
+    const od = ((A.ordAdmin && A.ordAdmin.list()) || []).filter((o) => o.st === 'wait').sort((a, b) => (b.said ? 1 : 0) - (a.said ? 1 : 0) || a.at - b.at).slice(0, 3).map((o) => row(o.name + ' · ' + A.money(o.total), o.said ? 'Học viên báo đã chuyển lúc ' + dtx(o.said) : 'Đặt đơn lúc ' + dtx(o.at) + ', chưa báo đã chuyển', secHref('orders'), 'Xem đơn', ` data-ordq="${esc(o.ref || o.id)}"`));
     const is = TEAMISS.filter((x) => x.st !== 'done').slice(-3).reverse().map((x) => row('Sự cố: ' + x.kind, x.by + ' báo lúc ' + dtx(x.at) + '. ' + cut(x.text), secHref('mtiss'), 'Xử lý'));
     const rp = rpAll().filter((r) => r.status === 'new').slice(-3).reverse().map((r) => row('Phản ánh: ' + r.reason, dtx(r.at) + ' · ' + cut(r.where + (r.text ? '. ' + r.text : '')), secHref('reports'), 'Xử lý'));
-    const L = is.concat(od, rp); return L.length ? `<ul class="qtr-ul mb-ul qtr-now">${L.join('')}</ul>` : '';
+    const rf = (A.ordAdmin ? A.ordAdmin.refunds() : []).slice(0, 3).map((o) => row('Hoàn ' + A.money(A.ordAdmin.gotOf(o)) + ' cho ' + o.name, 'Đơn ' + (o.ref || o.id) + ' đã hủy' + (o.doneAt ? ' lúc ' + dtx(o.doneAt) : ''), secHref('orders'), 'Xem đơn', ` data-ordq="${esc(o.ref || o.id)}"`));
+    const L = is.concat(rf, od, rp); return L.length ? `<ul class="qtr-ul mb-ul qtr-now">${L.join('')}</ul>` : '';
   };
-  const todoCard = () => { const HR = { mqWait: 'mentorq', mqAsk: 'mentorq' }, L = [['mqWait', mqN('wait')]].concat(['orders', 'mtiss', 'reports'].map((id) => [id, TODO[id]()]), [['mqAsk', mqN('ask')]], ['consults', 'baitap', 'examregs'].map((id) => [id, TODO[id]()])).filter((x) => x[1]);
+  const todoCard = () => { const HR = { mqWait: 'mentorq', mqAsk: 'mentorq', refund: 'orders' }, L = [['mqWait', mqN('wait')]].concat(['orders', 'refund', 'mtiss', 'reports'].map((id) => [id, TODO[id]()]), [['mqAsk', mqN('ask')]], ['consults', 'baitap', 'examregs'].map((id) => [id, TODO[id]()])).filter((x) => x[1]);
     /* Số từ máy chủ: mở trang là tải; chưa có số mới thì không được nói "không có việc" */
     const O = A.ordAdmin ? (A.ordAdmin.fresh(), A.ordAdmin.state()) : {}, mqW = !!(A.mq && A.mq.api() && localStorage.getItem(A.mq.AKEY) && A.mq.srv() === 'wait'), busy = O.busy || mqW;
     const upd = O.need || (!O.at && !busy) ? '' : `<span class="qtr-mute" role="status">${busy ? 'Đang cập nhật…' : 'Cập nhật lúc ' + A.mq.when(O.at).slice(0, 5)}</span><button type="button" class="qtr-btn ghost sm" data-oda="reload"${busy ? ' disabled' : ''}>Tải lại</button>`;
-    return `<section class="qtr-card" data-tour-at="dash-todo"><div class="qtr-ch"><h2>Đang chờ xử lý</h2>${upd ? `<div class="qtr-ra">${upd}</div>` : ''}</div>${O.err ? `<p class="mq-err" role="alert">Chưa đọc được đơn chuyển khoản. ${esc(O.err)}</p>` : ''}${L.length ? `<div class="qtr-stats qtr-todo">${L.map(([id, n]) => `<a class="qtr-stat" href="${secHref(HR[id] || id)}"><small>${esc(TODO_N[id])}</small><b>${n}</b></a>`).join('')}</div>${todoRows()}` : busy ? qtrBusy('Đang tải việc cần làm…') : O.need ? '<p class="qtr-mute">Không có việc nào trong phần máy này đọc được.</p>' : O.err ? '' : '<p class="qtr-mute">Không có việc nào đang chờ.</p>'}${!O.need && RP.err && A.zaloNum && A.zaloNum() ? '<p class="qtr-help">Chưa đọc được phản ánh trên máy chủ. Phản ánh gửi qua Zalo thì bạn xem ở Zalo của trung tâm.</p>' : ''}${O.need ? `<div class="exp-note warn qtr-need"><span class="exp-ic" aria-hidden="true">${A.icon && A.icon.info ? A.icon.info(18) : ''}</span><p>${O.bad ? '<b>Mật khẩu máy chủ chưa đúng, bạn nhập lại nhé.</b> ' : ''}Nhập mật khẩu máy chủ để máy này thấy đơn chuyển khoản, phản ánh, bài nộp và câu hỏi Mentor. ${keyAsk()}</p>${keyForm()}</div>` : ''}</section>`; };
+    return `<section class="qtr-card" data-tour-at="dash-todo"><div class="qtr-ch"><h2>Đang chờ xử lý</h2>${upd ? `<div class="qtr-ra">${upd}</div>` : ''}</div>${O.err ? `<p class="mq-err" role="alert">Chưa đọc được đơn chuyển khoản. ${esc(O.err)}</p>` : ''}${L.length ? `<div class="qtr-stats qtr-todo">${L.map(([id, n]) => `<a class="qtr-stat" href="${secHref(HR[id] || id)}"${id === 'refund' ? ' data-ordf="due"' : id === 'orders' ? ' data-ordf="wait"' : ''}><small>${esc(TODO_N[id])}</small><b>${n}</b></a>`).join('')}</div>${todoRows()}` : busy ? qtrBusy('Đang tải việc cần làm…') : O.need ? '<p class="qtr-mute">Không có việc nào trong phần máy này đọc được.</p>' : O.err ? '' : '<p class="qtr-mute">Không có việc nào đang chờ.</p>'}${!O.need && RP.err && A.zaloNum && A.zaloNum() ? '<p class="qtr-help">Chưa đọc được phản ánh trên máy chủ. Phản ánh gửi qua Zalo thì bạn xem ở Zalo của trung tâm.</p>' : ''}${O.need ? `<div class="exp-note warn qtr-need"><span class="exp-ic" aria-hidden="true">${A.icon && A.icon.info ? A.icon.info(18) : ''}</span><p>${O.bad ? '<b>Mật khẩu máy chủ chưa đúng, bạn nhập lại nhé.</b> ' : ''}Nhập mật khẩu máy chủ để máy này thấy đơn chuyển khoản, phản ánh, bài nộp và câu hỏi Mentor. ${keyAsk()}</p>${keyForm()}</div>` : ''}</section>`; };
   function dash() {
     const SC = A.studio && A.studio.course ? courseList().map((c) => A.studio.course(c.id)) : []; /* đếm cả mọi khóa, khớp trang Khóa học (trước đây chỉ đếm VSTEP B1 cạnh ô "Khóa học 13") */
     const S = [
@@ -900,7 +903,7 @@
     return `<div class="qtr-ph"><div><h1>Tổng quan</h1></div></div>
       ${todoCard()}
       <div class="qtr-cols"><section class="qtr-card" data-tour-at="dash-draft"><div class="qtr-ch"><h2>Thay đổi chưa xuất bản</h2>${dr.length ? `<span class="qtr-tag amb">Học viên chưa thấy</span><a class="qtr-btn pri sm" href="${secHref('publish')}">Xem các bước xuất bản</a>` : ''}</div>
-        ${dr.length ? `<ul class="qtr-ul">${dr.map((k) => `<li><a href="${enc(k, [])}">${esc(KEY_NAME[k] || k)}</a><span class="qtr-mute">${esc((secOfKey(k) || {}).g || '')}</span></li>`).join('')}</ul><p class="qtr-help">Bản nháp chỉ lưu trên máy này. ${localStorage.getItem(PK) !== '0' ? 'App trên máy này đang hiển thị bản nháp.' : 'Bạn bật “Xem trước bản nháp” để xem trong app.'}</p>` : '<p class="qtr-mute">Máy này không có bản nháp nào chờ xuất bản. Bản nháp ở máy khác không hiện ở đây.</p>'}</section>
+        ${dr.length ? `<ul class="qtr-ul">${dr.map((k) => `<li><a href="${enc(k, [])}">${esc(drName(k))}</a><span class="qtr-mute">${esc((secOfKey(k) || {}).g || '')}</span></li>`).join('')}</ul><p class="qtr-help">Bản nháp chỉ lưu trên máy này. ${localStorage.getItem(PK) !== '0' ? 'App trên máy này đang hiển thị bản nháp.' : 'Bạn bật “Xem trước bản nháp” để xem trong app.'}</p>` : '<p class="qtr-mute">Máy này không có bản nháp nào chờ xuất bản. Bản nháp ở máy khác không hiện ở đây.</p>'}</section>
         <section class="qtr-card"><div class="qtr-ch"><h2>Hoạt động gần đây</h2><a class="qtr-btn ghost sm" href="${secHref('history')}">Xem tất cả</a></div>${log.length ? `<ul class="qtr-ul">${log.map((x) => `<li><span>${esc(x.what)}</span><span class="qtr-mute">${esc(dtx(x.at))}</span></li>`).join('')}</ul>` : '<p class="qtr-mute">Chưa có thay đổi nào.</p>'}</section></div>
       <div class="qtr-stats" data-tour-at="dash-stats">${S.map((s) => `<a class="qtr-stat" href="${s[2][0] === '#' ? s[2] : STUDIO_KEYS.includes(s[2]) ? studioHash(s[2], []) : enc(s[2], [])}"><small>${s[0]}</small><b>${s[1]}</b></a>`).join('')}</div>
       <section class="qtr-card" data-tour-at="dash-quick"><h2>Đi nhanh tới</h2><div class="qtr-quick">${SECTIONS.slice(1, -1).filter((g) => !g.hidden).map((g) => `<div><h3>${IC[g.ic]} ${g.g}</h3>${g.items.filter(shown).map((s) => `<a href="${secHref(s.id)}">${s.name}</a>`).join('')}</div>`).join('')}</div></section>`;
@@ -939,14 +942,22 @@
   /* ---------------- Xuất bản & sao lưu ---------------- */
   const merged = () => { const o = {}; KEYS.forEach((k) => { const v = saved(k); if (!same(v, DEF[k])) { o[k] = v; if (A.contentStamp) (o._mv = o._mv || {})[k] = A.contentStamp(k); } }); return o; };
   const nKeys = (m) => Object.keys(m).filter((k) => KEYS.includes(k)).length;
+  /* Tên mục nháp: buổi học thì nêu đúng khóa đã sửa, không gọi chung "các khóa khác" */
+  function drName(k) {
+    const nm = (id) => { const c = courseList().find((x) => x.id === id); return c ? courseName(c) : id; };
+    if (k === 'VSTEP_SESSIONS') return 'Buổi học ' + nm(A.MAIN_COURSE || 'vstep-b1');
+    if (k === 'COURSE_SESSIONS' || k === 'SYLLABUS' || k === 'COURSE_INFO') { const a = saved(k) || {}, b = (k in PUB ? PUB[k] : DEF[k]) || {}, L = [...new Set(Object.keys(a).concat(Object.keys(b)))].filter((id) => !same(a[id], b[id])).map(nm);
+      if (L.length) return (k === 'COURSE_SESSIONS' ? 'Buổi học ' : k === 'SYLLABUS' ? 'Lộ trình ' : 'Trang giới thiệu ') + L.slice(0, 3).join(', ') + (L.length > 3 ? ` và ${L.length - 3} khóa nữa` : ''); }
+    return KEY_NAME[k] || k;
+  }
   function publish() {
     const dr = draftKeys(), m = merged();
     return `<div class="qtr-ph"><div><h1>Xuất bản & sao lưu</h1><p class="qtr-mute">Nội dung bạn lưu mới là bản nháp trên máy này. Học viên thấy sau khi ${techWho() ? '<b>' + esc(techWho()) + '</b>' : 'người phụ trách kỹ thuật'} đưa file lên app.</p></div></div>
-      ${dr.length ? `<div class="exp-note warn" role="status"><span class="exp-ic" aria-hidden="true">${A.icon.info(18)}</span><p><b>Học viên chưa thấy ${dr.length} mục bạn đã sửa:</b> ${esc(dr.map((k) => KEY_NAME[k] || k).join(', '))}.</p></div>` : `<div class="exp-note" role="status"><span class="exp-ic" aria-hidden="true">${A.icon.check(18)}</span><p>Không còn mục nào chờ xuất bản.</p></div>`}
+      ${dr.length ? `<div class="exp-note warn" role="status"><span class="exp-ic" aria-hidden="true">${A.icon.info(18)}</span><p><b>Học viên chưa thấy ${dr.length} mục bạn đã sửa:</b> ${esc(dr.map(drName).join(', '))}. Các mục này chỉ có trên máy này, máy khác không thấy.</p></div>` : `<div class="exp-note" role="status"><span class="exp-ic" aria-hidden="true">${A.icon.check(18)}</span><p>Không còn mục nào chờ xuất bản.</p></div>`}
       <section class="qtr-card" data-tour-at="pub-preview"><h2>1. Xem trước</h2><p>Bạn bật “Xem trước bản nháp” ở thanh trên rồi bấm “Mở app”. Chỉ app trên máy này dùng bản nháp, học viên khác chưa bị ảnh hưởng.</p></section>
-      <section class="qtr-card" data-tour-at="pub-file"><h2>2. Gửi đi xuất bản</h2>
-        <ol class="qtr-ol"><li>Tải file nội dung bên dưới. File có mọi thứ bạn đã sửa trên máy này.</li><li>Gửi file cho ${techWho() ? `<b>${esc(techWho())}</b>` : `người phụ trách kỹ thuật (chưa ghi tên, <a href="${secHref('CONTACT')}">điền ở Thông tin trung tâm</a>)`}, kèm lời nhắn “Nhờ đưa file này lên app”.</li><li>Khoảng 10 phút sau khi file được đưa lên, học viên mở app là thấy.</li></ol>
-        <div class="qtr-row"><button class="qtr-btn pri" data-a="dlpub">Tải file để gửi</button><button class="qtr-btn ghost" data-a="markpub">Đánh dấu đã xuất bản</button></div>
+      <section class="qtr-card" data-tour-at="pub-file"><h2>2. Tải file và nhờ đưa lên app</h2>
+        <ol class="qtr-ol"><li>Tải file nội dung bên dưới. File có mọi thứ bạn đã sửa trên máy này.</li><li>Gửi file cho ${techWho() ? `<b>${esc(techWho())}</b>` : `người quản lý trung tâm${A.zaloNum && A.zaloNum() ? ` (<a href="https://zalo.me/${esc(A.zaloNum())}" target="_blank" rel="noopener">nhắn Zalo</a>)` : ''}`}, kèm lời nhắn “Nhờ đưa file này lên app”.${techWho() ? '' : ` Quản lý ghi tên người đưa file lên app ở <a href="${secHref('CONTACT')}">Thông tin trung tâm</a> để lần sau gửi thẳng.`}</li><li>Khoảng 10 phút sau khi file được đưa lên, học viên mở app là thấy.</li></ol>
+        <div class="qtr-row"><button class="qtr-btn pri" data-a="dlpub">Tải file xuất bản</button><button class="qtr-btn ghost" data-a="markpub">Đánh dấu đã xuất bản</button></div>
         <p class="qtr-help">Chỉ khi app đã được đăng lại, bạn mới bấm “Đánh dấu đã xuất bản”. Nút này chỉ tắt lời nhắc ở trang quản trị, không đưa nội dung tới học viên.</p></section>
       <section class="qtr-card" data-tour-at="pub-backup"><h2>3. Sao lưu và khôi phục</h2><div class="qtr-row"><button class="qtr-btn ghost" data-a="backup">Tải bản sao lưu (.json)</button><label class="qtr-btn ghost">Nhập từ file sao lưu<input type="file" accept=".json,application/json" data-a="import" hidden></label><button class="qtr-btn ghost danger" data-a="dropdraft">Bỏ toàn bộ bản nháp</button></div>
         <p class="qtr-help">Bản sao lưu có mọi nội dung bạn đã sửa so với nội dung gốc. Khi bạn nhập file, nội dung được đưa vào bản nháp để xem lại trước khi xuất bản.</p></section>`;
@@ -966,7 +977,7 @@
   function rpLoad(force) {
     if (PORTAL || EMBED || RP.busy || !rpApi() || !rpKey() || (!force && Date.now() - RP.at < 30000)) return;
     RP.busy = true; rpSend('rplist').then((r) => { const s0 = JSON.stringify(RP.list) + RP.err; RP.busy = false; RP.at = Date.now(); if (r && r.ok) { RP.list = r.list || []; RP.err = ''; } else RP.err = (r && r.error) || 'net';
-      if (JSON.stringify(RP.list) + RP.err === s0) return; navRedraw(); if ((route === 'reports' || route === 'dash') && !/INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName || '') && !document.querySelector('.dlg-back')) rerender(); });
+      if (JSON.stringify(RP.list) + RP.err === s0 && route !== 'reports') return; navRedraw(); if ((route === 'reports' || route === 'dash') && !/INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName || '') && !document.querySelector('.dlg-back')) rerender(); });
   }
   function rpSet(id, st) {
     const r = rpAll().find((x) => x.id === id); if (!r) return Promise.resolve(false);
@@ -981,7 +992,7 @@
   document.addEventListener('click', (e) => { const t = e.target.closest && e.target.closest('[data-rpgo],[data-rpfix],[data-rpunpin]'); if (!t) return;
     if (t.dataset.rpgo) { sessionStorage.setItem(PIN, JSON.stringify({ id: t.dataset.rpgo, at: pinAt(t.getAttribute('href')), r: rpAll().find((x) => x.id === t.dataset.rpgo) })); return; }
     if ('rpunpin' in t.dataset) { sessionStorage.removeItem(PIN); t.closest('.qtr-pin').remove(); return; }
-    A.busyBtn(rpSet(t.dataset.rpfix, 'fixed').then((ok) => { if (!ok) return; const box = document.querySelector('.qtr-pin'); if (box) { box.outerHTML = A.rpPin(); } A.toast(draftKeys().length ? 'Đã ghi là đã sửa. Học viên thấy bản mới sau khi bạn gửi đi xuất bản.' : 'Đã ghi là đã sửa.', 'ok'); }), t); });
+    A.busyBtn(rpSet(t.dataset.rpfix, 'fixed').then((ok) => { if (!ok) return; const box = document.querySelector('.qtr-pin'); if (box) { box.outerHTML = A.rpPin(); } A.toast(draftKeys().length ? 'Đã ghi là đã sửa. Học viên thấy bản mới sau khi file xuất bản được đưa lên app.' : 'Đã ghi là đã sửa.', 'ok'); }), t); });
   /* Phản ánh → đúng chỗ trong trình soạn: vị trí trang lúc gửi (r.ed) + số câu học viên ghi (r.q) */
   function rpEdit(r) {
     const n = parseInt(String(r.q || '').replace(/\D+/g, ' ').trim().split(' ')[0], 10);
@@ -1009,8 +1020,9 @@
   function reports() {
     rpLoad(); const all = rpAll().reverse(), cnt = (k) => all.filter((r) => r.status === k).length;
     const list = rpFilter === 'all' ? all : all.filter((r) => r.status === rpFilter), P = A.pager('reports', list, { admin: true, key: rpFilter });
-    return `<div class="qtr-ph"><div><h1>Phản ánh của học viên</h1><p class="qtr-mute">Đây là phản ánh học viên gửi từ từng câu, hoạt động hoặc bài thi. Bạn bấm Sửa câu này để mở đúng chỗ. ${RP.list ? 'Danh sách và trạng thái dùng chung cho mọi máy quản trị.' : ''}</p></div></div>${rpNote()}
+    return `<div class="qtr-ph"><div><h1>Phản ánh của học viên</h1><p class="qtr-mute">Đây là phản ánh học viên gửi từ từng câu, hoạt động hoặc bài thi. Bạn bấm Sửa câu này để mở đúng chỗ. ${RP.list ? 'Danh sách và trạng thái dùng chung cho mọi máy quản trị.' : ''}</p></div>${rpApi() && rpKey() ? `<div class="qtr-ra"><span class="qtr-mute" role="status">${RP.busy ? 'Đang cập nhật…' : RP.at ? 'Cập nhật lúc ' + dtx(RP.at) : ''}</span><button type="button" class="qtr-btn ghost" data-a="rpreload"${RP.busy ? ' disabled' : ''}>Tải lại</button></div>` : ''}</div>${rpNote()}
       <div class="qtr-chips" data-tour-at="rp-filter" role="group" aria-label="Lọc theo trạng thái">${[['all', 'Tất cả', all.length]].concat(RST.map((x) => [x[0], x[1], cnt(x[0])])).map((x) => `<button class="qtr-chip" data-a="rpf" data-f="${x[0]}" aria-pressed="${rpFilter === x[0]}">${x[1]} <small>${x[2]}</small></button>`).join('')}</div>
+      ${rpFilter !== 'all' && all.length > list.length ? `<p class="qtr-mute" role="status">Đang lọc: <b>${RST.find((x) => x[0] === rpFilter)[1]}</b> · ${list.length} trong ${all.length} phản ánh. <button type="button" class="qtr-btn ghost sm" data-a="rpf" data-f="all">Xem tất cả</button></p>` : ''}
       <section class="qtr-card flush" data-pgl="reports"><div class="qtr-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="qtr-tbl xep qtr-rp" data-tour-at="rp-table"><thead><tr><th>Thời gian</th><th>Vị trí</th><th>Loại phản hồi</th><th>Mô tả của học viên</th><th>Trạng thái</th><th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
       ${P.rows.map((r) => `<tr><td class="qtr-nowrap">${esc(dtx(r.at))}</td>
         <td>${rpCourse(r) ? `<small class="qtr-mute">${esc(rpCourse(r))}</small><br>` : ''}<b>${esc(r.where)}</b>${r.q ? `<br><small class="qtr-mute">Câu ${esc(r.q)}</small>` : ''}</td><td>${esc(r.reason)}</td><td>${r.text ? esc(r.text) : '<span class="qtr-mute">(không có)</span>'}${r.name || r.phone ? `<br><small class="qtr-mute">${esc(r.name || 'Học viên')} gửi${r.phone ? ` · <a href="https://zalo.me/${esc(r.phone)}" target="_blank" rel="noopener" title="Nhắn Zalo">${esc(r.phone)}</a>` : ''}</small>` : ''}</td>
@@ -1252,7 +1264,7 @@
         <p class="mqc-sub">${wait.length ? `<b>${wait.length}</b> học viên đang chờ` : 'Chưa có học viên chờ'} · ${free.length ? `còn ${free.length}/${R.length} phòng trống` : R.length ? 'các phòng đều đã có Mentor' : 'chưa có phòng nào nối Zoom'}</p>
         ${PORTAL ? '' : `<label class="mqc-name"><span>Tên học viên thấy</span><input id="mq-by" class="qtr-in" maxlength="60" placeholder="Thầy Danh" value="${esc(myBy)}"></label>`}
         <button class="qtr-btn pri mqc-go" data-a="mqgo" ${can ? '' : 'disabled'}>${A.icon && A.icon.video ? A.icon.video(20) : ''} Vào trực</button>
-        ${mqShiftNote()}
+        ${mqShiftNote()}${mqOffNote()}
         <p class="qtr-mute mqc-hint">${!R.length ? esc(A.mq.tx(PORTAL ? 'mpNoZoom' : 'mpNoZoomQt')) : !free.length ? esc(A.mq.tx('mpFullShort')) : !demo && !live ? 'Đang kết nối máy chủ…' : !demo && !key ? 'Nhập mật khẩu máy chủ ở trên để vào trực.' : 'App tự vào phòng còn trống và mở phòng Mentor ngay trong trang.'}</p>
         ${roomsList}${devLine}</section>`;
     }
@@ -1686,7 +1698,7 @@
     const todo = [asksNew ? `<li><a href="${secHref('mentorq')}" data-a="mqtoasks">${asksNew} tin nhắn hỏi chờ trả lời</a></li>` : '', unnoted.length ? `<li><a href="${secHref('mstud')}">${unnoted.length} lượt tuần này chưa ghi chú</a></li>` : '', myIss ? `<li><a href="${secHref('missue')}">${myIss} sự cố bạn báo đang chờ quản trị xử lý</a></li>` : ''].filter(Boolean).join('');
     return `<div class="qtr-ph"><div><h1>${hi}, ${esc(ME.name)}</h1><p class="qtr-mute">${esc(WD[new Date(Date.now() + 7 * 3600e3).getUTCDay()])}, ${new Date().toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })} · Giờ trực chung hôm nay: ${esc(A.mq.todaySlots().join(', ') || 'chưa có')}</p></div></div>
       ${mpDemoNote()}
-      ${lv ? '' : mqShiftNote()}<div class="mp-grid"><section class="qtr-card mp-hero" data-tour-at="mp-now">${hero}</section>
+      ${lv ? '' : mqShiftNote() + mqOffNote()}<div class="mp-grid"><section class="qtr-card mp-hero" data-tour-at="mp-now">${hero}</section>
           <section class="qtr-card" data-tour-at="mp-todo"><h3>Việc cần làm</h3>${todo ? `<ul class="mp-todo">${todo}</ul>` : '<p class="qtr-mute">Không có việc tồn. Tốt lắm!</p>'}</section>
       </div>
       <div class="mp-grid">
@@ -2130,6 +2142,11 @@
   function mqShiftMark(v) { mqLS(MQK('was'), null); mqLS(MQK('autoend'), v ? Object.assign({ by: A.mq.myName() }, v) : null); }
   function mqShiftClear() { mqLS(MQK('was'), null); mqLS(MQK('autoend'), null); }
   /* Dòng báo ca trước tự kết thúc: màn đăng nhập cổng (ghi tên Mentor), Tổng quan và màn Vào trực (chỉ của đúng tài khoản). Khai báo function để gọi được cả lúc vẽ lần đầu */
+  /* Chưa tới giờ trực chung: vẫn vào trực được, nhưng nói rõ để Mentor không ngồi chờ nhầm giờ */
+  function mqOffNote() {
+    if (!A.mq || A.mq.hoursNow() || !A.mq.rooms().length) return ''; const t = A.mq.tx('mOffHrs', { next: A.mq.nextTxt() }); if (!t) return '';
+    return `<div class="exp-note mqc-autoend" role="note"><span class="exp-ic" aria-hidden="true">${A.icon && A.icon.clock ? A.icon.clock(18) : ''}</span><p>${esc(t)}</p></div>`;
+  }
   function mqShiftNote() {
     const a = mqLS(MQK('autoend')), w = mqLS(MQK('was')), now = Date.now(), L = A.mq.liveMs ? A.mq.liveMs() : 3 * 60000;
     const v = a && now - a.at < 12 * 36e5 ? { k: a.why === 'idle' ? 'mAutoIdle' : 'mAutoConn', at: a.at, by: a.by } : w && now - w.at > L && now - w.at < 12 * 36e5 ? { k: 'mAutoConn', at: w.at + L, by: w.by } : null; /* máy chủ tắt phòng khoảng 3 phút sau lần cuối trang báo còn trực */
@@ -2537,6 +2554,7 @@
     if (a === 'mqans') { const t = root.querySelector(`[data-mqans="${CSS.escape(b.dataset.id)}"]`), v = t ? t.value.trim() : ''; if (!v) { A.toast('Gõ câu trả lời trước khi gửi', 'warn'); return; } delete mqAnsD[b.dataset.id]; dkSet('a:' + b.dataset.id, null); A.mq.answer(b.dataset.id, v, 'Mentor'); log('Trả lời câu hỏi Mentor'); (A.mq.api() ? A.mq.sent() : Promise.resolve(true)).then((ok) => { A.toast(ok ? 'Đã gửi trả lời, học viên thấy ngay trong app' : 'Câu này chưa gửi được: có thể Mentor khác vừa trả lời rồi. Bạn xem lại danh sách nhé.', ok ? 'ok' : 'warn'); }); return rerender(); }
     if (a === 'csf') { csFilter = b.dataset.f; return rerender(); }
     if (a === 'csdel') { A.dialog({ title: 'Xóa yêu cầu này?', html: '<p class="muted">Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.saveConsults(A.consults().filter((x) => x.id !== b.dataset.id)); rerender(); } }); return; }
+    if (a === 'rpreload') { rpLoad(true); return rerender(); }
     if (a === 'rpf') { rpFilter = b.dataset.f; return rerender(); }
     if (a === 'erf') { erFilter = b.dataset.f; return rerender(); }
     if (a === 'erid') { erShowId = !erShowId; return rerender(); }

@@ -1389,7 +1389,7 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Tổng quan:** nhập mật khẩu máy chủ ngay tại chỗ. Số đỏ trên menu tự cập nhật mỗi phút.
 - **Sự cố Mentor báo:** ghi giờ và tên người xử lý, xem lại và mở lại được ở cuối trang.
 - **Ô tìm trên cùng:** bấm kết quả ở đúng trang đang mở vẫn mở ra đơn đó. Sang trang khác thì ô tìm trống lại.
-- **Trình soạn:** nút "Gửi đi xuất bản"; Xóa toàn bộ hoạt động nằm trong "Mẹo & việc khác".
+- **Trình soạn:** nút "Tải file xuất bản"; Xóa toàn bộ hoạt động nằm trong "Mẹo & việc khác".
 - **Phòng Mentor mở lỗi:** trang của Mentor báo `zx`, máy chủ trả `fix` theo phòng, học viên đang chờ thấy "Mentor đang sửa phòng" (`wlFix`, `wlEtaFix`).
 - **Kết thúc ca:** có màn tổng kết (giờ, số lượt đã gặp, người đang chờ ra sao) trước khi về ô nhập mã. Chữ sửa ở `mBye*`, `mEndAskNo`, `mEndAskMix`.
 
@@ -1405,3 +1405,14 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Số tuần trang chặng** ghi thêm số tuần luyện đề (`A.goalMockWeeks`), cùng công thức với Tư vấn. Mức giờ học ở Lộ trình trùng Tư vấn (`planMins`: 30, 60, 90, 120, 180 phút).
 - **Trang chủ:** đang dở phần nào và còn mấy câu sai (`heroPart`, `heroWrong`); chưa đặt ngày thi mà đã trả lời tư vấn thì mời xác nhận ngày đó (`plAskT`); tài khoản mới có tiêu đề "Bắt đầu từ mục tiêu của bạn" (`heroNewT`); cảnh báo chưa kịp nằm trên việc hôm nay.
 - **Tên gọi khách:** mục "Học thử" (trước là Trải nghiệm); nút quay lại từ trang chặng ghi "Học phí". Tư vấn: bấm nhãn câu nào mở đúng câu đó, khi bỏ qua câu đã biết thì ghi "Còn n câu".
+
+## Quản trị và Cổng Mentor, vòng 4 (23/12/2026)
+- **Hủy đơn đã nhận tiền:** hộp Hủy hỏi "Khách đã chuyển bao nhiêu?" (kể cả đủ tiền, có nút điền nhanh). Số này gửi cùng lúc hủy (`off` nhận `got`, `order.gs`). Đơn vào bộ lọc Cần hoàn tiền và ô "Đơn hủy cần hoàn tiền" ở Tổng quan cho tới khi bấm Đã hoàn tiền.
+- **Đơn chuyển thiếu:** hộp xác nhận hỏi đúng khoản còn lại, không hỏi lại cả số tiền đơn.
+- **Tổng quan:** đơn học viên đã báo chuyển đứng trước, ghi rõ giờ báo.
+- **Tên khóa trong quản trị** theo tên học viên thấy (`A.courseName`), kể cả trình soạn. Mục nháp buổi học ghi đúng khóa đã sửa (`drName`).
+- **Tải file xuất bản:** một tên nút ở mọi nơi. Chưa ghi người phụ trách kỹ thuật thì mời gửi file cho người quản lý qua Zalo.
+- **Phản ánh:** tự tải khi đứng ở trang, có giờ cập nhật, nút Tải lại, dòng Đang lọc.
+- **Tin hỏi Mentor** kèm các phương án, đáp án đúng, nút Mở câu này (`ctx.opts`, `ctx.key`, `ctx.link`; vẽ ở `A.mq.ctxMore`, chỉ phía Mentor).
+- **Vào trực ngoài giờ:** có dòng nhắc giờ trực chung kế tiếp (`mOffHrs`).
+- **Tour quản trị** không tự chạy khi đang ở ô nhập hoặc trang còn hỏi mật khẩu máy chủ; Cổng Mentor không tự chạy tour trong giờ trực.

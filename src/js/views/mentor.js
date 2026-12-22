@@ -63,7 +63,7 @@
   A.mentorAsk = (x) => {
     if (A.auth && A.auth.guest) { A.loginDlg('mentor'); return Promise.resolve(false); } /* khách: hỏi Mentor (kể cả câu thử) phải đăng nhập, lượt thử tính theo tài khoản */
     x = x || {};
-    const C = C0(), ctx = { where: x.where || '', q: String(x.q || '').replace(/\s+/g, ' ').trim().slice(0, 300), mine: x.mine || '', right: x.right || '' };
+    const C = C0(), ctx = { where: x.where || '', q: String(x.q || '').replace(/\s+/g, ' ').trim().slice(0, 300), mine: x.mine || '', right: x.right || '', opts: (Array.isArray(x.opts) ? x.opts : []).slice(0, 6).map((o) => String(o == null ? '' : o).slice(0, 160)), key: x.key == null ? '' : String(x.key).slice(0, 200), link: x.where && A.loc ? String(A.loc.hash || '').slice(0, 200) : '' }; /* opts, key, link: cho Mentor thấy đủ phương án, đáp án và mở đúng câu (ctxHTML 'qtr'); phía học viên không hiện key */
     let skill = x.skill || skillOf(x.part); const R = A.mq.right(), free = A.mq.freeLeft(), d = A.mq.read(), queued = !!A.mq.mine(d);
     const zoom = R.ok && C.on !== false && !!A.mq.nowSlot() && !queued && !A.mq.late(''), trial = !R.text, canSend = R.text || free > 0;
     let text = '';

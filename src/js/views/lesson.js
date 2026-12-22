@@ -809,7 +809,7 @@
           /* Hỏi Mentor câu này: kèm sẵn chỗ học, đề câu, đáp án học viên đã chọn (và đáp án đúng nếu đã kiểm tra) */
           const opt = (i) => (q.opts && i != null && q.opts[i] != null ? 'ABCD'[i] + '. ' + q.opts[i] : '');
           const mine = A.qt && A.qt.owns(q.kind) ? (G.checked ? A.qt.userText(q, G.x) : '') : q.opts ? opt(G.picked) : q.kind === 'type' ? G.typed : q.kind === 'order' && q.bank ? G.sel.map((i) => q.bank[i]).join(' ') : '';
-          A.mentorAsk({ where: `Buổi ${S.no} · Phần ${L.part + 1} (${part().name}) · Hoạt động ${ps.qi + 1}`, part: q.audio ? 'listen' : part().name, q: [q.p || q.instr || '', q.s || q.ctx || ''].filter(Boolean).join(' · '), mine: String(mine || '').trim(), right: G.checked && q.opts && q.a != null ? opt(q.a) : '' });
+          A.mentorAsk({ where: `Buổi ${S.no} · Phần ${L.part + 1} (${part().name}) · Hoạt động ${ps.qi + 1}`, part: q.audio ? 'listen' : part().name, q: [q.p || q.instr || '', q.s || q.ctx || ''].filter(Boolean).join(' · '), mine: String(mine || '').trim(), right: G.checked && q.opts && q.a != null ? opt(q.a) : '', opts: q.opts, key: q.opts && typeof q.a === 'number' ? opt(q.a) : A.qt && A.qt.owns(q.kind) ? A.qt.answerText(q) : '' });
           return;
         }
         else return;
