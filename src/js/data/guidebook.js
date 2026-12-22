@@ -133,7 +133,7 @@
           I('Số câu đúng', 'Bài nói, bài viết bạn tự chấm nên không tính vào đây. Khi đạt {pct}%, phần sau tự mở.', 'css:.end h3'),
           I('Làm lại câu sai', 'Chỉ làm lại đúng những câu còn sai. Câu đã đúng được giữ nguyên.', 'css:.done-acts [data-act=redo]'),
           I('Làm lại cả phần', 'Bạn làm lại từ hoạt động 1. Kết quả cũ vẫn được giữ trong lúc làm lại. Làm xong, bạn xem điểm của hai lần rồi chọn dùng kết quả nào. Nếu muốn dừng giữa chừng, bạn chọn Bỏ lượt làm lại. Sổ câu sai và XP đã nhận vẫn được giữ.', 'text:Làm lại cả phần'),
-          I('Mở phần tiếp', 'Nếu chưa đủ mốc, bạn vẫn đi tiếp được sau khi bé hỏi lại một lần.', 'text:Mở phần tiếp'),
+          I('Sang phần sau', 'Nếu chưa đủ mốc, bạn vẫn đi tiếp được sau khi bé hỏi lại một lần.', 'text:Sang phần'),
           I('Lời gợi ý của bé', 'Bé cho biết phần này cần đúng bao nhiêu và bạn nên làm gì tiếp.', 'css:.hint-tip, .res-note, [class*=note]')
         ], '', '#/khoa-hoc/vstep-b1/buoi-4'),
       P(H, 'Khóa học và buổi học', 'so-tay-buoi', 'Sổ tay của buổi',

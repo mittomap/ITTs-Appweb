@@ -333,7 +333,7 @@
       }
       if (q.kind === 'speak') {
         const lim = q.lim || 30, time = G.time == null ? lim : G.time;
-        return `<div class="q-body">${VN.test(q.q) ? `<div class="prompt-box">${esc(q.q)}</div>` : `<div class="ask"><span class="bub">${icon.chat()}</span><span class="who">Giám khảo hỏi</span><div class="say">“${esc(q.q)}”</div></div>`}${q.audio ? audioBox(q.audio, 'Nghe câu hỏi') : ''}${(q.hints || []).length ? `<div class="note"><b>${esc(UT('lsHints', 'Gợi ý triển khai'))}</b><ul>${q.hints.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+        return `<div class="q-body">${VN.test(q.q) ? `<div class="prompt-box">${esc(q.q)}</div>` : `<div class="ask"><span class="bub">${icon.chat()}</span><span class="who">Giám khảo hỏi</span><div class="say${/^1\. .+ 2\. /.test(q.q) ? ' say-ds' : ''}">${/^1\. .+ 2\. /.test(q.q) ? esc(q.q).split(/ (?=[2-6]\. \S)/).map((x) => `<p>${x}</p>`).join('') : `“${esc(q.q)}”`}</div></div>`}${q.audio ? audioBox(q.audio, 'Nghe câu hỏi') : ''}${(q.hints || []).length ? `<div class="note"><b>${esc(UT('lsHints', 'Gợi ý triển khai'))}</b><ul>${q.hints.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
           ${c ? '' : A.sn.html(SN(q))}
           <div><span class="pill">Nói trong ${A.fmt(lim)}</span></div>
           <div class="rec"><button class="btn btn-sm ${G.running ? 'b-dark' : 'b-r'}" data-act="rec" ${c && !G.wrote ? 'disabled' : ''}>${icon.mic()} ${G.running ? 'Dừng' : time <= 0 ? 'Nói lại' : time < lim ? (c ? 'Nói lại' : esc(UT('lsRecGo', 'Nói tiếp'))) : 'Bắt đầu nói'}</button>
@@ -466,7 +466,7 @@
       const nhan = q.kind === 'mw' ? UT('lsWriteTag', 'Bài viết') : cung ? A.qt.name(q.qs[0].kind) : label;
       const hk = q.kind === 'passage' && (q.plain || !(q.text || []).length) ? ((q.qs || [])[0] || {}).kind || '' : q.kind; /* mẹo theo dạng câu: bài giảng, bộ câu hỏi lấy mẹo của câu con */
       const prompt = q.kind === 'cards' ? q.instr : q.kind === 'theory' ? q.instr : q.kind === 'dialogue' ? q.instr : q.kind === 'speak' || q.kind === 'write' ? q.instr : q.plain && q.title ? q.title : q.p || q.instr || (q.kind === 'passage' && (q.text || []).length ? UT('lsReadAsk', 'Bạn đọc bài rồi trả lời các câu hỏi.') : '') || q.title || (q.kind === 'passage' ? UT('lsSetAsk', 'Làm các câu sau.') : '');
-      const [de, ghi] = A.deBai(A.qt.boHinh ? A.qt.boHinh(prompt) : prompt), phu = (t) => { const [x, y] = A.deBai(t); return `<p class="q-sub">${esc(x)}</p>${y}`; }; /* câu lệnh / khung từ, ví dụ, gợi ý */
+      const [de, ghi] = A.deBai(A.qt.boHinhT ? A.qt.boHinhT(prompt) : prompt), phu = (t) => { const [x, y] = A.deBai(t); return `<p class="q-sub">${esc(x)}</p>${y}`; }; /* câu lệnh / khung từ, ví dụ, gợi ý */
       const psub = q.kind === 'passage' && q.plain && q.p && q.p !== prompt ? phu(q.p) : '';
       const sub = psub || (q.kind === 'tvideo' && A.tv ? `<p class="q-sub">${esc(A.tv.desc(q))}</p>` : (['mc', 'type', 'order', 'match'].includes(q.kind) || QT(q.kind)) && q.instr && q.instr !== prompt ? phu(q.instr) : '');
       const showS = q.s && !(A.qt && A.qt.ownsS(q.kind));

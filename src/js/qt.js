@@ -566,6 +566,8 @@
   /* Bài đọc / nghe: đoạn gốc + câu hỏi con, bấm câu thì đoạn liên quan sáng lên, thanh số câu */
   /* Hình trang trí đứng đầu câu lệnh, câu hỏi (✏️, 🎯, 🧭…) không mang nghĩa: bỏ khi vẽ. Hình là nội dung câu hỏi (🍎 = ?) thì giữ */
   const boHinh = (t) => String(t || '').replace(/^(?:(?:✏️?|🎯|🧭|🎤|🃏|📘|📖|📝|⏱️?|🔍|🚨|🩺|🔊|👂|🚫✅|⚠️?|🙏|😤|🕘|🕙|◷|💡|📌|✅|🎧|💬|🗣️?|🛠️?|🏨|👯|🌧️?)\s*)+(?=[\p{L}\d“"(])/u, '');
+  /* Tiêu đề hoạt động: mọi hình đứng đầu đều là trang trí (🔎 Đọc manh mối, 🪜 Bậc 1) */
+  const boHinhT = (t) => boHinh(t).replace(/^(?:\p{Extended_Pictographic}[\uFE0F\u200D\p{Extended_Pictographic}]*\s*)+(?=[\p{L}\d“"(])/u, '');
   function passage(q, s, o) {
     const A = root.App, { esc, icon, rl } = A, c = !!o.checked, K = o.key || 'qt', all0 = (q.text || []).some((t) => String(t || '').trim()) ? q.text : [], plain = !!q.plain, sc = scriptOf(q), Q0 = q.qs || []; /* chỉ có đoạn nghe: không vẽ ô bài đọc trống; plain = bài giảng, vẽ bằng A.rich */
     /* Bài giảng có in cả bài đọc ("[1] …", "[2] …"): phần đó thành bài đọc thật (nút Đoạn, gạch chân từ được hỏi, tô câu chứa đáp án), lời dặn còn lại nằm trên đầu */
@@ -662,7 +664,7 @@
     /* Câu cho sẵn (s) đã nằm trong phần làm bài, không in thêm ở đầu thẻ */
     ownsS: (k) => k === 'rd' || ['fill', 'dd', 'hot', 'ar'].includes(k),
     migrate, migrateAll, migrateSessions, fromSpec, fromSpecList, toSpec, toSpecList,
-    noText, exText, boHinh, laDe, khoaBtn, navGo, refocus, err, fresh, done, grade, partial, raw, points, partOn, filled, gapW, mockKinds, soft, ngan, haiThe, tenGiang, isUrl, scriptOf, answerText, userText, est, body, click, input, stop,
+    noText, exText, boHinh, boHinhT, laDe, khoaBtn, navGo, refocus, err, fresh, done, grade, partial, raw, points, partOn, filled, gapW, mockKinds, soft, ngan, haiThe, tenGiang, isUrl, scriptOf, answerText, userText, est, body, click, input, stop,
     tokens, gapCount, ddOpts, fillChips, catItems, orderItems, sayScore, mix, norm
   };
   if (typeof module !== 'undefined' && module.exports) { module.exports = qt; require('./qt-them.js')(qt); }

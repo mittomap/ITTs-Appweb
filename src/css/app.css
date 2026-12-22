@@ -4862,3 +4862,5 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 @media (max-height:820px){.side-course{display:none}}
 @media (max-width:759px){.od-w{grid-template-columns:auto 1fr}.od-w .od-a{grid-column:1/-1;justify-content:stretch}.od-w .od-a .btn{flex:1 1 auto;min-height:44px}
   .tabbar a>span,.tabbar button.tab>span{white-space:nowrap;letter-spacing:-.02em}.tabbar a,.tabbar button.tab{font-size:10.5px}}
+.say-ds{text-align:left;font-size:18px;line-height:1.5}.say-ds p{margin:0 0 8px;padding-left:24px;text-indent:-24px}
+@media (max-width:759px){.card.quiz>.fb-bar.bo>.btn{white-space:nowrap;padding-inline:8px}}
