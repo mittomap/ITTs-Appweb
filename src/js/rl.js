@@ -180,7 +180,7 @@
     const t = e.target.closest && e.target.closest('[data-rltab],[data-rlgo],[data-rlnav],[data-rlq]'); if (!t) return;
     const wrap = t.closest('[data-rlwrap]'); if (!wrap) return;
     topVar();
-    if (t.dataset.rltab) { const s = st(wrap.dataset.rlwrap), to = t.dataset.rltab; if (to === s.tab) return; const y = s.tab === 'q' ? s.y2 : s.y; s[s.tab === 'q' ? 'y' : 'y2'] = scrollY; setTab(wrap, to); if (y != null) { scrollTo(0, y); return; } /* mỗi thẻ nhớ chỗ đang xem, mở bài đọc rồi quay lại đúng câu đang làm */ const top = wrap.getBoundingClientRect().top; if (top < 0) wrap.scrollIntoView({ block: 'start' }); return; }
+    if (t.dataset.rltab) { const s = st(wrap.dataset.rlwrap), to = t.dataset.rltab; if (to === s.tab) return; const y = s.tab === 'q' ? s.y2 : s.y; s[s.tab === 'q' ? 'y' : 'y2'] = scrollY; const troi = wrap.getBoundingClientRect().top < 0; setTab(wrap, to); if (y != null) { const bar = wrap.querySelector('.rl-tabs'), dau = scrollY + wrap.getBoundingClientRect().top - (bar ? parseFloat(getComputedStyle(bar).top) || 0 : 0); scrollTo(0, troi ? Math.max(y, dau) : y); return; } /* đang cuộn sâu thì hai thẻ vẫn dính trên đầu, không văng về đầu trang */ /* mỗi thẻ nhớ chỗ đang xem, mở bài đọc rồi quay lại đúng câu đang làm */ const top = wrap.getBoundingClientRect().top; if (top < 0) wrap.scrollIntoView({ block: 'start' }); return; }
     if (t.dataset.rlnav != null) { rl.jump(wrap, t.dataset.rlnav); return; }
     if (t.dataset.rlgo != null) { const q = t.closest('[data-rlq]'); if (q) pick(q); if (mobile(wrap)) { const s = st(wrap.dataset.rlwrap); s.y = scrollY; setTab(wrap, 'p'); } scrollPass(wrap, true); return; }
     pick(t);
