@@ -4356,7 +4356,7 @@ a.ws-chip{text-decoration:none}
 .gx-ofee{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:12px;font-size:15px}.gx-ofee b{font-size:24px;letter-spacing:-.02em}
 .gx-oacts{display:flex;flex-direction:column;align-items:stretch;gap:6px}.gx-oacts .btn.gx-solid{justify-content:center;padding-block:14px;font-size:16px}.gx-oacts .b-link{align-self:center}
 .gx-onote{margin:0;font-size:15px;color:var(--ink2)}
-.gx-ostage{display:flex;flex-direction:column;gap:12px;min-width:0;position:sticky;top:calc(var(--dinh,72px) + 12px)}
+.gx-ostage{display:flex;flex-direction:column;gap:12px;min-width:0}
 .gx-dev{background:#1B1D22;border-radius:18px;padding:9px 9px 13px;box-shadow:0 30px 60px -22px rgba(40,20,0,.4)}
 .gx-dev video,.gx-dev img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px;background:#fff}
 .gx-dev.ph{border-radius:34px;padding:9px;max-width:250px;margin:0 auto}.gx-dev.ph video,.gx-dev.ph img{aspect-ratio:9/16;border-radius:26px}
@@ -4404,3 +4404,5 @@ a.ws-chip{text-decoration:none}
 .gx-thu.gx-demo{margin-top:0}
 .gx-showt .gx-dev.ph{height:clamp(150px,14vw,188px)}
 @media (max-width:900px){.gx-showt .gx-dev.ph{height:128px}}
+.gx-olegs li{min-width:128px}.gx-olegs span{white-space:nowrap}
+@media (max-width:759px){body:has(.gx-ostage,.gx-fside) .tutor-cam{width:52px;height:52px}body:has(.gx-ostage,.gx-fside) .tutor-cam svg{width:44px;height:44px}body:has(.gx-ostage,.gx-fside) .tutor-fab{right:8px}} /* trang khách đã có bé sân khấu: bé nổi nhỏ lại, ít che thẻ */
