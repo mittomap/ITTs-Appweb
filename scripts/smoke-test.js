@@ -241,7 +241,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       }
     }
     await p.goto('about:blank'); await p.goto(BASE + '#/dang-ky-thi'); await p.waitForTimeout(300);
-    await p.click('[data-tour-open]'); await p.waitForTimeout(700);
+    await p.click('[data-hub=help]'); await p.click('.dlg-hub [data-dlg=tour]'); await p.waitForTimeout(700);
     check(await p.evaluate(() => location.hash) === '#/' && await p.locator('.tour .tour-card .tour-pick').count() === 1, `tour ${vp.width}px: nút dấu hỏi ở trang không có tour riêng mở tour chính (mở đầu bằng màn chọn bé)`);
     /* Đang chạy tour: trang khóa cuộn, khung tô không chạy theo */
     { const y0 = await p.evaluate(() => scrollY); await p.mouse.move(vp.width / 2, 300); await p.mouse.wheel(0, 700); await p.keyboard.press('PageDown'); await p.evaluate(() => scrollBy(0, 400)); await p.waitForTimeout(400);
@@ -250,7 +250,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     check(await p.locator('.tour').count() === 0, `tour ${vp.width}px: Esc đóng tour`);
     check(!(await p.evaluate(() => document.documentElement.classList.contains('tour-lock'))), `tour ${vp.width}px: đóng tour thì mở khóa cuộn`);
     await p.goto('about:blank'); await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(300);
-    await p.click('[data-tour-open]'); await p.waitForTimeout(700);
+    await p.click('[data-hub=help]'); await p.click('.dlg-hub [data-dlg=tour]'); await p.waitForTimeout(700);
     check(await p.evaluate(() => location.hash) === '#/luyen-tap' && /Luyện nhanh/.test(await p.locator('.tour-card').innerText()), `tour ${vp.width}px: nút dấu hỏi ở Luyện tập mở tour của Luyện tập`);
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     /* Mẹo lần đầu: mọi dạng câu hỏi (kể cả dạng câu trong đề thi thử, mã de:…) (question template trong qt.js, dạng trang của buổi học, dạng đang có trong dữ liệu) và mọi loại phần học
@@ -567,6 +567,8 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
   { console.log('\nSoạn bài trước khi nói…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'soan-noi-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'soạn bài trước khi nói (soan-noi-test.js) qua hết'); }
   { console.log('\nGộp nội dung OLMS…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'olms/cap-nhat-test.js')], { stdio: 'inherit' }); check(r.status === 0, 'luật gộp nội dung OLMS (olms/cap-nhat-test.js) qua hết'); }
   { console.log('\nTài liệu, bài thầy giao…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'homework-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { ORIGIN: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'tài liệu, bài thầy giao: đạt hết (homework-test.js)'); }
+  /* Việc hằng ngày tìm thấy trong 1-2 lần bấm, không mất bài dở, xem lại được bài đã nộp (scripts/ux-test.js, ~30 giây) */
+  { console.log('\nViệc hằng ngày của học viên…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'ux-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); check(r.status === 0, 'ux-test'); }
   { console.log('\nCông tắc ẩn kỳ thi…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'exam-off-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'công tắc ẩn kỳ thi (exam-off-test.js) qua hết'); }
   /* Bộ kiểm hai phía buổi Mentor (scripts/mentor-e2e.js, ~8 phút, máy chủ giả + Zoom giả, không gọi máy chủ thật). Chạy khi có đổi phần Mentor so với main
      (hoặc MENTOR_E2E=1); CI (ci.yml) luôn chạy ở job riêng. MENTOR_E2E=0 để bỏ qua */

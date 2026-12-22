@@ -46,7 +46,7 @@
           I('Chọn bé đồng hành', 'Đổi bé học cùng ngay tại đây. Màu nút và mục đang chọn của app đổi theo màu bé.', 'buddy'),
           I('Menu các khu', 'Khóa học, Luyện tập, Thi thử, Module khác, Đăng ký thi, Tiến độ, Hồ sơ và Sổ tay hướng dẫn này.', 'nav'),
           I('Chuỗi ngày và XP', 'Ngọn lửa là số ngày học liền nhau, tia sét là tổng XP. Bấm vào để xem lịch chuỗi và XP từng ngày.', 'stats'),
-          I('Nút xem lại hướng dẫn', 'Trang nào cũng có nút dấu hỏi này: bấm để bé dẫn lại các chỗ cần biết của trang đang xem.', 'help'),
+          I('Nút dấu hỏi', 'Trang nào cũng có. Bấm để xem lại hướng dẫn của trang, mở Sổ tay này, hoặc nhắn, gọi trung tâm.', 'help'),
           I('Hỏi Mentor qua bé', 'Vướng chỗ nào thì bấm bé ở góc dưới để hỏi Mentor.', 'tutor')
         ], 'Bận quá thì ít nhất làm Luyện nhanh 5 phút để giữ chuỗi ngày học.', '#/'),
       P(H, 'Bắt đầu', 'chuoi-ngay', 'Chuỗi ngày học, XP và lượt giữ chuỗi',
@@ -58,11 +58,11 @@
         ], 'Một ngày được tính là có học khi bạn làm xong ít nhất một hoạt động có chấm điểm, Luyện nhanh 5 phút là cách nhanh nhất.', '#/'),
       P(H, 'Bắt đầu', 'tren-dien-thoai', 'Dùng app trên điện thoại',
         'Trên điện thoại, menu chuyển xuống thanh dưới cùng, các nút nhỏ gom lên thanh trên. Mọi tính năng vẫn đủ như trên máy tính.', [
-          I('Thanh dưới cùng', 'Trang chủ, Khóa học, Luyện tập, Thi thử, Module, Đăng ký: chạm để chuyển khu. Có gói Mentor thì tab Mentor thay chỗ Đăng ký (Đăng ký thi mở ở Hồ sơ).', 'nav'),
+          I('Thanh dưới cùng', 'Trang chủ, Khóa học, Luyện tập, Thi thử (và Mentor khi bạn có gói). Chạm Thêm để mở Module, Đăng ký thi, Tiến độ, Sổ tay hướng dẫn.', 'nav'),
           I('Chuỗi ngày và XP', 'Chạm để xem lịch chuỗi và XP.', 'stats'),
           I('Giỏ hàng', 'Khóa đã chọn mua nằm ở đây, thanh toán một lần cho nhiều khóa.', 'cart'),
-          I('Hướng dẫn', 'Chạm để bé dẫn lại trang đang xem.', 'help'),
-          I('Hồ sơ', 'Hồ sơ, danh hiệu, thời hạn khóa, Tiến độ và Sổ tay hướng dẫn nằm trong này.', 'profile')
+          I('Nút dấu hỏi', 'Xem lại hướng dẫn của trang, mở Sổ tay, nhắn hoặc gọi trung tâm.', 'help'),
+          I('Hồ sơ', 'Mục tiêu, thời hạn khóa, đơn hàng, đổi mật khẩu, danh hiệu và cài đặt nằm trong này.', 'profile')
         ], 'Nên dùng tai nghe khi làm bài nghe và cho phép micro khi luyện nói.', '#/'),
 
       P(H, 'Khóa học và buổi học', 'khoa-hoc', 'Trang Khóa học: mục tiêu của bạn và chọn lộ trình',
@@ -104,7 +104,6 @@
         'Buổi VSTEP, APTIS chia thành nhiều phần ngắn: ôn buổi trước, từ vựng, ngữ pháp, đọc, nghe, nói, viết, luyện dạng đề, bài về nhà; buổi TOEIC gồm video tương tác và bài luyện. Mỗi trang đúng một hoạt động, làm xong bấm Tiếp tục.', [
           I('Danh sách buổi và phần', 'Buổi và phần của khóa, chấm màu cho biết đang làm, đúng, sai, chưa làm. Bấm để chuyển phần.', 'lesson-nav'),
           I('Tiến trình phần', 'Mỗi ô là một hoạt động của phần: xanh là đúng, hồng là sai, ô đang làm có màu nhấn. Phần dài thì dãy số chỉ gọn một dòng, tự trượt theo hoạt động đang làm; bấm … để xem số trước hoặc sau, dải màu mảnh bên dưới cho thấy cả phần.', 'lesson-prog'),
-          I('Bạn đồng hành', 'Đổi bé ngay trong bài, lời nhắc đổi theo tính cách bé.', 'text:Bạn đồng hành'),
           I('Tim và combo', 'Mỗi phần có 5 tim, sai mất một tim. Đúng liền từ 3 câu được combo, cộng thêm XP.', 'css:.qtop'),
           I('Hỏi Mentor câu này, Phản ánh', 'Hỏi Mentor khi đọc giải thích vẫn chưa hiểu: câu hỏi tự kèm buổi, câu và đáp án bạn chọn. Phản ánh khi thấy câu sai đề, sai đáp án.', 'ask-mentor'),
           I('Sổ tay, Câu sai', 'Từ mới, ngữ pháp và câu sai của buổi gom ở đây để ôn.', 'lesson-notes'),
@@ -112,9 +111,9 @@
         ], 'Lần đầu gặp một dạng câu mới, bé nói cách làm ngay trên câu đó. Bấm Đã hiểu để ẩn.', '#/khoa-hoc/vstep-b1/buoi-4'),
       P(H, 'Khóa học và buổi học', 'dang-hoat-dong', 'Các dạng hoạt động trong buổi học',
         'Mỗi trang là một dạng hoạt động. Câu hỏi luôn ghi rõ cần làm gì; lần đầu gặp dạng mới, bé có lời hướng dẫn ngay trên câu.', [
-          I('Nhãn dạng câu', 'Cho biết dạng hoạt động. Bấm dấu hỏi cạnh nhãn để xem lại cách làm.', 'text:Lời thoại'),
-          I('Lời thoại, bài nghe', 'Bấm nút phát để nghe, đổi tốc độ 1x, 0.75x. Luyện thì nghe lại nhiều lần được.', 'text:Bấm để nghe'),
-          I('Chọn đáp án', 'Bấm một phương án, app chấm ngay và hiện giải thích.', 'box:Tàu hỏa'),
+          I('Nhãn dạng câu', 'Cho biết dạng hoạt động. Bấm dấu hỏi cạnh nhãn để xem lại cách làm.', 'text:Bài tập'),
+          I('Lời thoại, bài nghe', 'Bấm nút phát để nghe, đổi tốc độ 1x, 0.75x. Luyện thì nghe lại nhiều lần được.', ''),
+          I('Bài nhiều câu', 'Chọn đáp án cho từng câu, bấm số để nhảy tới câu đó. Thoát giữa chừng thì câu đã chọn vẫn còn. Bấm Kiểm tra để chấm và xem giải thích.', 'text:Bấm số câu'),
           I('Thẻ từ, lý thuyết, gõ, nối, sắp xếp', 'Thẻ từ bấm để lật xem nghĩa. Lý thuyết đọc xong có câu kiểm tra. Gõ đáp án, nối cặp, sắp xếp câu đều chấm ngay.', ''),
           I('Speaking, Writing', 'Speaking có chỗ soạn bài trước khi nói (không bắt buộc, không tính giờ), có đồng hồ, ghi âm nếu trình duyệt cho phép, tự chấm theo tiêu chí. Writing đếm số từ, có bài mẫu và tiêu chí tự chấm.', '')
         ], 'Bấm Hỏi Mentor câu này ở góc câu hỏi nếu đọc giải thích vẫn chưa hiểu.', '#/khoa-hoc/vstep-b1/buoi-4'),
@@ -138,18 +137,19 @@
       P(H, 'Khóa học và buổi học', 'so-tay-buoi', 'Sổ tay của buổi',
         'Bấm Sổ tay ở thanh trên của buổi học: từ mới, ngữ pháp và câu sai của đúng buổi đó hiện bên phải, không phải rời bài.', [
           I('Ba ngăn', 'Sổ từ vựng, Sổ ngữ pháp, Sổ câu sai của buổi.', 'text:Sổ ngữ pháp'),
-          I('Từ mới kèm ví dụ', 'Từ, nghĩa và câu ví dụ trong bài. Bấm để nghe đọc.', 'box:boarding pass'),
+          I('Từ mới kèm ví dụ', 'Từ, nghĩa và câu ví dụ trong bài. Bấm để nghe đọc.', 'box:go abroad'),
           I('Đã thuộc?', 'Đánh dấu từ đã thuộc để lần sau chỉ ôn từ còn lại.', 'text:Đã thuộc?'),
-          I('Sổ tay của tôi', 'Mở sổ tay đầy đủ, gom từ của mọi buổi và các chủ đề.', 'text:Mở toàn bộ Sổ tay')
+          I('Sổ tay của tôi', 'Mở sổ tay đầy đủ, gom từ của mọi buổi và các chủ đề.', '')
         ], '', '#/khoa-hoc/vstep-b1/buoi-4'),
       P(H, 'Khóa học và buổi học', 'so-cau-sai', 'Sổ câu sai',
         'Mọi câu bạn làm sai trong các buổi học đều nằm ở đây, kèm đáp án đúng và giải thích. Làm lại tới khi đúng để nhớ lâu.', [
+          I('Ba sổ câu sai', 'Câu sai trong buổi học, khi luyện tập và khi thi thử. Bấm để chuyển sổ.', 'css:.ws-books'),
           I('Lọc theo buổi', 'Xem câu sai của mọi buổi hoặc một buổi.', 'text:Mọi buổi'),
           I('Còn sai, đã xong', 'Câu còn sai cần làm lại; câu đã làm đúng hoặc đã hiểu chuyển sang Đã xong.', 'text:Còn sai'),
-          I('Lọc theo phần', 'Chỉ xem câu sai ở Vocabulary, Grammar, phần kỳ thi...', 'text:Noticing'),
-          I('Bạn chọn và đáp án', 'Câu trả lời của bạn (gạch đỏ) và đáp án đúng kèm giải thích.', 'text:Bạn chọn'),
+          I('Lọc theo phần', 'Chỉ xem câu sai ở Vocabulary, Grammar, phần kỳ thi... Hiện khi có câu sai ở nhiều phần.', ''),
+          I('Bạn chọn và đáp án', 'Câu trả lời của bạn (gạch đỏ) và đáp án đúng kèm giải thích.', 'text:Đáp án'),
           I('Làm lại, Đã hiểu, Hỏi Mentor câu này', 'Làm lại câu này để chấm lại. Đã hiểu khi chỉ cần đọc giải thích. Hỏi Mentor câu này khi vẫn thắc mắc.', 'text:Làm lại câu này')
-        ], 'Luyện tập và Thi thử cũng có Sổ câu sai riêng, mở bằng nút Sổ câu sai ở đầu mỗi trang.', '#/khoa-hoc/vstep-b1/so-cau-sai'),
+        ], 'Mở nhanh từ nút Sổ câu sai ở trang khóa học, Luyện tập, Thi thử.', '#/khoa-hoc/vstep-b1/so-cau-sai'),
 
       P(H, 'Luyện tập', 'luyen-tap', 'Trang Luyện tập',
         'Đề rút gọn theo đúng dạng bài thi: luyện riêng từng kỹ năng, hoặc làm đề Tổng hợp trộn nhiều dạng bài. Đọc và Nghe chấm ngay, quy đổi thang 10; Viết và Nói có bài mẫu, tiêu chí tự chấm. Đề của kỳ thi nào mở hết khi bạn có khóa còn hạn của kỳ thi đó; chưa có thì làm được vài đề thử, đề đã làm vẫn mở lại được.', [
@@ -226,7 +226,7 @@
         'Nhìn câu mẫu chép lại (Luyện gõ nhanh) hoặc nghe rồi chép (Nghe chép chính tả). Tăng tốc độ gõ, nhớ chính tả và mẫu câu.', [
           I('Mức bài', 'Câu ngắn, Đoạn văn, Bài viết.', 'css:.filters'),
           I('Dùng thử', 'Số bài miễn phí và nút mua module.', 'text:Mua module'),
-          I('Một bài', 'Câu mẫu và buổi học có câu đó. Bài khóa có nhãn Mua để mở.', 'box:grow up')
+          I('Một bài', 'Câu mẫu và buổi học có câu đó. Bài khóa có nhãn Mua để mở.', 'box:warm, sunny')
         ], 'Gõ đúng tới đâu chữ tô xanh tới đó, sai tô vàng. Đồng hồ chạy khi bạn bắt đầu gõ.', '#/module/luyen-go'),
       P(H, 'Module khác', 'nhin-tranh', 'Nhìn tranh gõ từ, Shadowing, Câu mẫu Writing',
         'Ba module luyện kỹ năng ngắn, mỗi bài vài phút.', [
@@ -262,10 +262,10 @@
         ], 'Đây là ước đoán để tham khảo, không phải kết quả thi. Cần làm ít nhất vài bài có chấm điểm thì bé mới đoán.', '#/'),
 
       P(H, 'Hồ sơ và mua khóa', 'ho-so', 'Hồ sơ của bạn',
-        'Tên, mục tiêu, danh hiệu, thời hạn các khóa và lịch sử mua.', [
+        'Tên, mục tiêu, thời hạn các khóa, đơn hàng, đổi mật khẩu và cài đặt.', [
           I('Tên và mục tiêu', 'Mục tiêu, tổng XP và tài khoản đang dùng.', 'css:.pf-head h2'),
           I('Cập nhật thông tin, Đăng xuất', 'Cập nhật thông tin mở form tên, số điện thoại, email, mục tiêu, ngày thi ngay bên dưới. Đăng xuất nằm bên cạnh.', 'css:.pf-acts'),
-          I('Danh hiệu', 'Danh hiệu đang đeo và số danh hiệu đã sưu tầm. Xem bộ sưu tập để đổi.', 'text:Xem bộ sưu tập'),
+          I('Cài đặt và hỗ trợ', 'Danh hiệu, bé đồng hành, giao diện, liên hệ trung tâm. Bấm từng dòng để mở.', 'text:Cài đặt và hỗ trợ'),
           I('Thời hạn', 'Mỗi khóa, gói Mentor còn bao nhiêu ngày, bao nhiêu buổi.', 'text:Tài khoản của tôi'),
           I('Gia hạn', 'Gia hạn sớm để học liền mạch, hạn mới cộng nối tiếp hạn cũ.', 'text:Gia hạn')
         ], 'Mỗi khóa có hạn riêng tính từ ngày mua khóa đó; khóa đang mở dần (TOEIC) tính từ ngày mở đủ bài. Module đã mua là của bạn vĩnh viễn, dùng được khi còn ít nhất một khóa còn hạn.', '#/ho-so'),
@@ -309,11 +309,12 @@
 
       /* ============ SỔ TAY QUẢN TRỊ ============ */
       P(Q, 'Làm quen trang quản trị', 'bang-dieu-khien', 'Tổng quan và menu',
-        'Mở trang quản trị là vào Tổng quan: nội dung đang có, thay đổi chưa xuất bản và lối đi nhanh tới mọi mục.', [
+        'Mở trang quản trị là vào Tổng quan: việc đang chờ xử lý ở trên cùng, rồi tới nội dung đang có và thay đổi chưa xuất bản.', [
+          I('Đang chờ xử lý', 'Đơn chờ nhận tiền, yêu cầu tư vấn, phản ánh, hồ sơ thi còn chưa làm. Bấm một dòng để vào đúng chỗ.', 'dash-todo'),
           I('Menu các mục', 'Xếp theo việc bạn làm: Hôm nay, Việc cần xử lý, Nội dung học (khóa học, luyện tập, thi thử, module), Kỳ thi, Bán hàng, Mentor, Trải nghiệm học viên, Hướng dẫn, Cài đặt. Mỗi khóa, mỗi module có trang riêng chia thẻ. Chấm màu cạnh tên là mục có thay đổi chưa xuất bản.', 'nav'),
           I('Hướng dẫn', 'Hai nhóm: Hướng dẫn học viên (Tour học viên, Mẹo lần đầu: những gì học viên thấy trong app) và Hướng dẫn nhân sự (Hướng dẫn sử dụng có nút Chỉ tôi làm, Tour quản trị & Mentor, Sổ tay bằng ảnh là cuốn bạn đang đọc). Nút dấu hỏi trên thanh trên cùng mở hướng dẫn của trang đang xem.', 'help'),
-          I('Việc cần xử lý', 'Yêu cầu tư vấn, Phản ánh của học viên, Hồ sơ đăng ký thi, Sự cố Mentor báo, Câu học viên hay vấp; số đỏ là việc mới chưa xử lý.', 'm-consults'),
-          I('Tìm nhanh', 'Gõ một từ, một câu hay tên đề để nhảy thẳng tới chỗ cần sửa.', 'search'),
+          I('Việc cần xử lý', 'Đơn chuyển khoản, Yêu cầu tư vấn, Phản ánh của học viên, Hồ sơ đăng ký thi, Sự cố Mentor báo, Câu học viên hay vấp; số đỏ là việc mới chưa xử lý.', 'm-consults'),
+          I('Tìm nhanh', 'Gõ tên, số điện thoại học viên, mã đơn, một câu hay tên đề để nhảy thẳng tới chỗ đó.', 'search'),
           I('Xem trước bản nháp', 'Bật rồi bấm Mở app: app trên máy này hiện đúng bản đang sửa.', 'preview'),
           I('Mở app', 'Mở app học viên ở thẻ mới.', 'openapp'),
           I('Nội dung đang có', 'Số khóa, buổi, câu, đề, từ vựng. Bấm một ô để mở mục đó.', 'dash-stats'),

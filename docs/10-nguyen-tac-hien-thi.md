@@ -421,3 +421,16 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Thẻ đầu trang còn trống bên phải thì đặt hành động của trang ở đó (vd Hồ sơ: Cập nhật thông tin, Đăng xuất), không để học viên cuộn hết trang mới thấy. Điện thoại: xuống một hàng ngay dưới tên.
 - Một nút phụ (`b-o`) và một nút chữ nhẹ hơn (`b-link`, màu chữ phụ). Việc không khôi phục được (xóa tiến độ, xóa tài khoản) vẫn để cuối trang.
 - Nút trên thanh admin phải có icon: điện thoại giấu chữ, thiếu icon là thành ô trống.
+
+## 40. Việc cần làm ở đầu, bỏ bớt trước khi thêm (22/12/2026, anh: "UX tệ nha, kiểm toàn diện"; "mọi thứ phải thực sự dễ dùng, đừng làm phức tạp hóa, mà phải đẹp")
+
+- **Kiểm theo việc, không theo trang.** Mỗi trang trả lời được: người vào đây muốn làm gì, việc đó có ở màn đầu trên điện thoại không, mất mấy lần bấm. Học viên: học tiếp, xem hạn, đổi mật khẩu, đăng xuất, hỏi người. Nhân viên: đơn chờ, yêu cầu mới.
+- **Bỏ bớt trước khi thêm.** Sửa một màn thì sau khi sửa màn đó ít thứ hơn hoặc ít bước hơn. Hai khối nói cùng một ý thì giữ một. Muốn thêm khối mới thì chỉ ra khối nào được bỏ hay gập.
+- **Mục ít dùng thì gập một dòng**, giữ tên rõ ràng (`.pf-sec`, `.hb-row`, `<details>`), không trải hết ra trang.
+- **Danh sách dài mở đúng chỗ đang làm**, phần còn lại sau nút "Xem đủ" (danh sách buổi, module đã mua).
+- **Bài đã nộp luôn xem lại được** (đáp án, giải thích, bài viết), kể cả hôm sau: `A.lastResult`, `…/ket-qua`. Thoát giữa chừng không mất câu đã làm (`L.dr`, `drFlush`).
+- **Một thứ một chỗ vào, các chỗ liên quan nối nhau:** ba sổ câu sai chung một hàng thẻ (`A.wrongTabs`); mọi bài thầy giao gom ở `#/bai-giao`.
+- **Lựa chọn đi theo người học:** chọn VSTEP hay APTIS ở một trang thì trang khác giữ (`A.pickExam`).
+- **Không có trang cụt:** link sai, link của tài khoản khác, chưa đăng nhập đều nói vì sao và có nút đi tiếp (`A.views.notFound`, `GUEST_WALL`).
+- **Thanh dưới điện thoại tối đa 6 mục**, mục cuối là "Thêm" chứa đủ các khu còn lại; dấu hỏi trên thanh trên cùng gom hướng dẫn, Sổ tay, liên hệ.
+- Kiểm tự động: `scripts/ux-test.js`.

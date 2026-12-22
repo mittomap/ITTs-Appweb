@@ -14,6 +14,8 @@ Buổi học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTE
 | `#/luyen-tap`, `#/luyen-tap/<doc\|nghe\|viet\|noi\|core>/<đề>[/khong-bam-gio]` | `practice`, `exam` | `views/practice.js` |
 | `#/luyen-tap/tong-hop/<đề>` | `mix` | `views/mix.js` (mỗi phần chạy bằng `A.examRun` ở `practice.js`) |
 | `#/luyen-tap/luyen-nhanh`, `/dang-cau/<dạng>`, `/bai-mentor/<mã>` | `drill` | `views/qbank.js` (cả `A.QTYPES` dạng câu) |
+| `#/luyen-tap/<kỹ năng>/<đề>/ket-qua` | `practice` (xem lại bài đã nộp) | `views/practice.js`, `A.lastResult` |
+| Hàng thẻ nối ba sổ câu sai | `A.wrongTabs` | `views/hub.js` |
 | `#/luyen-tap/so-cau-sai`, `#/thi-thu/so-cau-sai` | `wbook` | `views/wbook.js` |
 | `#/thi-thu`, `#/thi-thu/<đề>` | `mocks`, `mock` | `views/mock.js` (đề nhiều phần A2, APTIS: `views/mock-a2.js`) |
 | `#/module` | `more` | `views/modules.js` |

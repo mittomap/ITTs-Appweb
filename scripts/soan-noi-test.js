@@ -49,10 +49,10 @@ const TXT = 'I think technology has made our daily lives better because we can t
     await q.click('[data-qa=rrec]'); await q.waitForSelector('[data-qxclk]'); if (await q.$('#sn-t')) await q.click('[data-qa=rrec]');
     ok(await q.$('.sn-run .sn-read'), N + 'Tả tranh: đang nói vẫn thấy bài soạn');
     const sp = await q.evaluate(() => App.PRACTICE.find((t) => t.skill === 'speaking' && App.examOf(t) === 'VSTEP').id);
-    const go = (pm) => q.evaluate(([id, pm]) => { location.hash = App.url.exam(id, pm); }, [sp, pm]);
+    const go = (pm) => q.evaluate(([id, pm]) => { App._skipGuard = true; location.hash = App.url.exam(id, pm); }, [sp, pm]);
     await go(true); await q.waitForSelector('[data-act=spk]'); await q.click('[data-sn=open]'); await q.fill('#sn-t', TXT); await q.click('[data-act=spk]');
     ok(await q.$('.sn-run .sn-read'), N + 'Luyện tập: soạn rồi nói'); await q.click('[data-act=snext]'); ok(await q.$('.sn-row') && !(await q.$('#sn-t')), N + 'Luyện tập: câu sau có ô soạn riêng');
-    await go(false); await q.waitForFunction(() => !/khong-bam-gio/.test(location.hash)); await q.waitForTimeout(900); await q.waitForSelector('[data-act=spk]'); ok(!(await q.$('.sn')), N + 'Luyện tập có Bộ đếm: không có chỗ soạn');
+    await go(false); await q.waitForFunction(() => !/khong-bam-gio/.test(location.hash)); await q.waitForTimeout(400); await q.waitForSelector('[data-act=spk]'); ok(!(await q.$('.sn')), N + 'Luyện tập có Bộ đếm: không có chỗ soạn');
     ok(await q.evaluate(() => { App.RULES.spkDraft = false; App.reroute(); return true; }), ''); await go(true); await q.waitForSelector('[data-act=spk]'); ok(!(await q.$('.sn')), N + 'tắt trong admin thì ẩn hết');
     ok(!er2.length, N + 'không lỗi JS (học viên)', er2); await c2.close();
   };
