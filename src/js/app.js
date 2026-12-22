@@ -17,8 +17,8 @@
   /* Khách (chưa đăng nhập, anh 22/12/2026 "thiết kế lại toàn bộ phần chưa đăng nhập"): ba mục Tìm lộ trình (Trang chủ, views/guest.js),
      Học thử (#/hoc-thu), Học phí (#/khoa-hoc bản khách). Tên sửa ở admin › Chữ trên app (gNav*) */
   const GNAV = () => { const U = (k, d) => String((A.UI_TEXT || {})[k] || d); return [
-    ['#/', U('gNavFind', 'Tìm lộ trình'), 'sparkle', /^#\/?$/],
-    ['#/hoc-thu', U('gNavTry', 'Học thử'), 'play', /^#\/(hoc-thu|luyen-tap|thi-thu|module)/],
+    ['#/', U('gNavFind', 'Tư vấn lộ trình'), 'sparkle', /^#\/?$/],
+    ['#/hoc-thu', U('gNavTry', 'Trải nghiệm'), 'play', /^#\/(hoc-thu|luyen-tap|thi-thu|module)/],
     ['#/khoa-hoc', U('gNavFee', 'Học phí'), 'wallet', /^#\/(khoa-hoc|chon-lo-trinh|kiem-tra-dau-vao)/]
   ]; };
   /* Sơ đồ URL: xem src/js/routes.js (tạo link bằng A.url.*). Link cũ (#/learn/v1, #/exam-reg...) tự chuyển sang link mới. */
@@ -58,7 +58,7 @@
     [/^#\/module\/cau-mau(?:\/([^/]+))?$/, (m) => A.views.phrases(m[1] && D(m[1]))],
     [/^#\/tien-do$/, () => A.views.progress()],
     [/^#\/so-tay(?:\/([\w-]+))?$/, (m) => A.views.guidebook(m[1] && D(m[1]))],
-    [/^#\/ho-so(?:\/ban-dong-hanh)?$/, () => A.views.profile()],
+    [/^#\/ho-so(?:\/(?:ban-dong-hanh|thong-tin))?$/, () => A.views.profile()],
     [/^#\/ho-so\/danh-hieu$/, () => A.views.titles()],
     [/^#\/gio-hang$/, () => A.views.cart()],
     [/^#\/thanh-toan\/don-hang\/([\w-]+)$/, (m) => A.views.order(m[1])],
@@ -93,11 +93,12 @@
     const G = A.auth && A.auth.guest; /* khách (chưa đăng nhập, auth.js): bỏ các mục cần tài khoản */
     const mOn = !G && !!A.mentor && !(A.MENTOR_ROOM && A.MENTOR_ROOM.on === false) && (() => { const M = A.mentor(); return (M.unl && M.uLeft > 0) || M.left > 0 || !!M.pend; })(); /* M.pend: Mentor tháng đã mua, chưa bấm Bắt đầu */
     const navLinks = (cls) => (G && A.views.guestFind && A.goalState && A.goalState.on() ? GNAV() : NAV.filter((n) => !G || /^#\/(luyen-tap|thi-thu)?$/.test(n[0]))) /* khách: Tìm lộ trình, Học thử, Học phí (22/12/2026); tắt trang chọn lộ trình thì về Trang chủ, Luyện tập, Thi thử */.filter((n) => cls === 'nav-a' || !/^#\/(tien-do|ho-so|so-tay)$/.test(n[0])).filter((n) => cls === 'nav-a' || (n[0] === '#/hoi-mentor' ? mOn : n[0] === '#/dang-ky-thi' ? !mOn : true)) /* thanh tab điện thoại 6 mục: người có gói Mentor dùng được thì tab Mentor thay chỗ Đăng ký (chuyên gia 18/12/2026; Đăng ký thi vẫn vào từ Trang chủ, Hồ sơ, Sổ tay) */.map((n) => `<a class="${cls}" href="${n[0]}"${TA[n[0]] ? ` data-tour-at="${TA[n[0]]}"` : ''} aria-label="${n[1]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${cls === 'nav-a' ? n[1] : n[4] || n[1]}</span>${n[0] === '#/luyen-tap' && hwN ? `<i class="nav-n" title="${A.uiTx ? A.uiTx('hwBadge', { n: hwN }) : hwN}">${hwN}</i>` : ''}</a>`).join('');
-    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797923099" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1797923099" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
+    const gTop = G && A.views.guestFind && A.goalState && A.goalState.on(); /* khách: khung riêng, thanh trên có 3 mục, không menu trái (thiết kế lại 22/12/2026) */
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797923741" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1797923741" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px" data-tour-at="nav">${navLinks('nav-a')}</nav>
         ${sideResume()}</aside>
-      <div class="page"><header class="topbar${v.crumb ? ' has-crumb' : ''}">${brand}${v.crumb ? `<div class="crumb"><a class="ib" href="${v.crumb[0]}" aria-label="Quay lại ${v.crumb[1]}">${icon.back()}</a><nav aria-label="Đường dẫn"><a href="${v.crumb[0]}">${v.crumb[1]}</a><span aria-hidden="true">›</span><h1>${v.title}</h1></nav></div>` : `<h1>${v.title}</h1>`}
+      <div class="page"><header class="topbar${v.crumb ? ' has-crumb' : ''}${gTop ? ' g-top' : ''}">${brand}${gTop ? `<nav class="g-tnav" aria-label="Điều hướng khách">${navLinks('g-tn')}</nav>` : ''}${v.crumb ? `<div class="crumb"><a class="ib" href="${v.crumb[0]}" aria-label="Quay lại ${v.crumb[1]}">${icon.back()}</a><nav aria-label="Đường dẫn"><a href="${v.crumb[0]}">${v.crumb[1]}</a><span aria-hidden="true">›</span><h1>${v.title}</h1></nav></div>` : `<h1>${v.title}</h1>`}
         ${A.adminToggle ? A.adminToggle() : A.SHOW_ADMIN_LINK ? `<a class="chip-stat chip-adm" href="admin.html" data-tour-at="admin" aria-label="Trang quản trị" title="Trang quản trị">${icon.gear(18)}<span class="chip-adm-l">Quản trị</span></a>` : ''}<div class="stats">${G ? `${A.cartChip ? A.cartChip() : ''}${A.tourBtn ? A.tourBtn() : ''}<button type="button" class="chip-stat chip-btn chip-login" data-login="">${icon.user(18)}<span>${A.esc((A.UI_TEXT || {}).loginTitle || 'Đăng nhập')}</span></button>` : `<button type="button" class="chip-stat chip-btn chip-streak" data-streak data-tour-at="stats" title="Xem lịch chuỗi ngày học" aria-haspopup="dialog">${icon.flame()}<span class="vh">Chuỗi ngày học, xem lịch</span>${store.streak()}</button><button type="button" class="chip-stat chip-btn chip-xp" data-xp data-tour-at="stats" title="Xem điểm kinh nghiệm" aria-haspopup="dialog">${icon.bolt()}<span class="vh">Tổng XP, xem chi tiết</span>${store.get().xp}</button>${A.cartChip ? A.cartChip() : ''}${A.tourBtn ? A.tourBtn() : ''}<a class="chip-stat" href="#/ho-so" data-tour-at="profile" style="text-decoration:none;color:var(--ink)">${icon.user(18)}<span class="vh">Hồ sơ</span></a>`}</div></header>
         <main class="content" id="view">${v.html()}</main></div>
       <nav class="tabbar" data-tour-at="nav" aria-label="Điều hướng chính">${navLinks('tab')}</nav></div>`;
@@ -159,7 +160,7 @@
     /* Khách mở link bài kiểm tra đầu vào cũ: làm ngay trong khung Tìm lộ trình ở Trang chủ (anh 22/12/2026: không mở trang mới) */
     const kt = G0 && A.views.guestFind && A.gfStartTest && A.goalState && A.goalState.on() && hash.match(/^#\/kiem-tra-dau-vao(?:\/([\w-]+))?$/);
     if (kt) { A.gfStartTest(kt[1] ? kt[1].toUpperCase() : ''); v = A.views.guestFind(); history.replaceState(history.state, '', location.pathname + location.search + '#/'); }
-    else if (G0 && A.views.tryHub && A.goalState && A.goalState.on() && /^#\/(khoa-hoc|module)\/?$/.test(hash)) { if (/khoa-hoc/.test(hash)) v = A.views.guestHome(true); else { v = A.views.tryHub(); gGo = 'g-mods'; history.replaceState(history.state, '', location.pathname + location.search + '#/hoc-thu'); } }
+    else if (G0 && A.views.tryHub && A.goalState && A.goalState.on() && /^#\/(khoa-hoc|module)\/?$/.test(hash)) { if (/khoa-hoc/.test(hash)) v = A.views.guestFee ? A.views.guestFee() : A.views.guestHome(true); else { v = A.views.tryHub(); gGo = 'g-mods'; history.replaceState(history.state, '', location.pathname + location.search + '#/hoc-thu'); } }
     else if (G0) { const g = [[/^#\/khoa-hoc\/?$/, 'g-cmp'], [/^#\/module\/?$/, 'g-mods']].find((x) => x[0].test(hash)); if (g) { if (g[1] === 'g-cmp' && A.guestExam && !A.examList().includes(A.guestExam())) { A.store.get().gExam = 'VSTEP'; A.store.save(); } v = A.views.home(); gGo = g[1]; history.replaceState(history.state, '', location.pathname + location.search + '#/'); } }
     v = v || A.views.notFound();
     cur = v;
