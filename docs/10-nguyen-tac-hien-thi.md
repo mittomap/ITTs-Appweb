@@ -445,4 +445,5 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Liệt kê người mở trước: khách, có tài khoản nhưng chưa đăng nhập, đang đăng nhập, đang có gói, tài khoản mẫu, vào nhầm trang, mã sai / hết hạn / đã dùng. Mỗi tình huống một màn, một nút chính, nói rõ bước tiếp theo.
 - Bắt đăng nhập giữa chừng thì xong phải quay lại đúng chỗ, không mất thứ vừa nhập. Nút Quay lại khi hộp đang mở chỉ đóng hộp.
 - Form còn ở bản demo thì có dữ liệu demo ngay dưới, bấm là điền (`A.demoFill`), có công tắc tắt.
+- **Màn nhập mã, đăng nhập chỉ có đúng cái form** (anh 22/12/2026: "đăng nhập chắc chỉ cần hiện đúng cái form thôi nhỉ"): logo, tên trang, một dòng, ô nhập, nút tô đậm, dữ liệu thử, một dòng liên hệ, trong một thẻ giữa màn hình (`bare: true`, `.one-card`, `.mp-login-card`). Không menu, không khối các bước, không thẻ tiêu đề riêng.
 - Việc nhiều bước có khối các bước theo tiến độ thật, bấm được, xong thì tự thu gọn. Không thêm chữ giải thích khi nút đã nói đủ.
