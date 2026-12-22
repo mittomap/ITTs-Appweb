@@ -80,13 +80,13 @@
       setTimeout(() => { if (R === r && !going) go(); }, 8000); /* bỏ lơ hộp hỏi quyền, trình duyệt trong app khác không trả lời: vẫn làm được bài */
     }
     function stopRun() { const r = R; R = null; if (!r) return; clearInterval(r.t); if (r.m && r.m.state === 'recording') { r.m.onstop = null; r.m.stop(); } offMic(r.st); r.s.ph = r.s.ph === 'go' ? 'end' : ''; }
-    function recBar(q, s, c, qi) {
+    function recBar(q, s, c, qi, sn) { /* sn: khối bài soạn (soan-noi.js) */
       const A = root.App, { icon, fmt } = A, ph = s.ph || '', lim = +q.lim || 45, prep = +q.prep || 0;
       const lbl = ph === 'ask' ? T('qxAsk', 'Đang mở micro…') : ph === 'prep' ? T('qxSkip', 'Nói luôn') : ph === 'go' ? T('qxStop', 'Dừng') : ph === 'end' ? T('qxAgain', 'Làm lại') : T('qxStart', 'Bắt đầu');
       const hint = ph === 'ask' ? T('qxAskX', 'Trình duyệt hỏi quyền dùng micro thì bấm Cho phép.') : ph === 'prep' ? T('qxPrepX', 'Đang chuẩn bị, hết giờ app tự chuyển sang phần nói.') : ph === 'go' ? (s.err ? T('qxGoN', 'Bạn nói to nhé, đồng hồ đang chạy.') : T('qxGoX', 'Đang ghi âm, bạn nói to nhé.')) : ph === 'end' && tooShort(q, s) ? T('qxShort', 'Bạn mới nói rất ngắn. Bấm Làm lại để nói tiếp nhé.') : ph === 'end' && s.err ? T('qxEndN', 'Hết giờ. Bạn tự chấm theo các ý dưới đây.') : ph === 'end' ? T('qxEndX', 'Nghe lại bài của bạn, tự chấm theo các ý dưới đây.') : prep ? T('qxIdleP', 'Có {a} chuẩn bị, rồi {b} để nói.', { a: fmt(prep), b: fmt(lim) }) : T('qxIdle', 'Bạn có {b} để nói.', { b: fmt(lim) });
       const au = s.url && ph !== 'go' && ph !== 'prep' ? `<audio class="qx-audio" controls src="${s.url}"></audio>` : '';
-      if (c) return au; /* đã nộp: chỉ còn nghe lại */
-      return `<div class="rec"><button class="btn btn-sm ${ph === 'go' ? 'b-dark' : ph === 'end' ? 'b-o' : 'b-r'}" ${at(qi, 'rrec')} ${c || ph === 'ask' ? 'disabled' : ''}>${icon.mic()} ${A.esc(lbl)}</button><span class="hint">${A.esc(hint)}</span><span class="clock${ph === 'go' && s.left <= 5 ? ' low' : ''}" ${ph === 'prep' || ph === 'go' ? 'data-qxclk' : ''} role="timer">${fmt(ph === 'prep' || ph === 'go' ? s.left : ph === 'end' ? 0 : prep || lim)}</span></div>
+      if (c) return au + (sn || ''); /* đã nộp: chỉ còn nghe lại */
+      return `${sn || ''}<div class="rec"><button class="btn btn-sm ${ph === 'go' ? 'b-dark' : ph === 'end' ? 'b-o' : 'b-r'}" ${at(qi, 'rrec')} ${c || ph === 'ask' ? 'disabled' : ''}>${icon.mic()} ${A.esc(lbl)}</button><span class="hint">${A.esc(hint)}</span><span class="clock${ph === 'go' && s.left <= 5 ? ' low' : ''}" ${ph === 'prep' || ph === 'go' ? 'data-qxclk' : ''} role="timer">${fmt(ph === 'prep' || ph === 'go' ? s.left : ph === 'end' ? 0 : prep || lim)}</span></div>
         ${au}${s.err && ph !== 'end' ? `<p class="muted qx-err">${A.esc(s.err)}</p>` : ''}`;
     }
     const recClick = (q, s, d, redraw) => {
@@ -117,8 +117,8 @@
         err(q, e) { const L = q.list || [], I = q.items || []; if (L.filter((x) => !blank(x)).length < 2) e.push('danh sách cần ít nhất 2 mục'); if (L.some(blank)) e.push('danh sách có mục để trống'); if (L.length > LET.length) e.push('danh sách tối đa ' + LET.length + ' mục'); if (!I.length) e.push('chưa có câu cần ghép'); I.forEach((x, i) => { if (blank(x[0])) e.push('câu ' + (i + 1) + ' còn trống'); if (!(x[1] >= 0 && x[1] < L.length)) e.push('câu ' + (i + 1) + ' chưa chọn mục đúng'); }); const on = I.map((x) => x[1]).filter((x) => x >= 0); if (!q.reuse && new Set(on).size !== on.length) e.push('hai câu cùng một mục đúng, hãy bật “Một mục dùng được nhiều lần”'); },
         body(q, s, o, qi) {
           const { esc } = root.App, c = !!o.checked, used = new Set(q.items.map((x, i) => s.vals[i]).filter((v) => v != null && v !== '').map(Number));
-          return `<div class="qx-lm"><ol class="qx-list" aria-label="Danh sách">${q.list.map((x, i) => `<li${!q.reuse && !c && used.has(i) ? ' class="used"' : ''}><b>${LET[i]}</b><span>${esc(x)}</span></li>`).join('')}</ol>
-            <div class="qx-rows">${q.reuse && !c ? `<p class="qt-hint">${esc(T('qxReuse', 'Một mục có thể dùng nhiều lần.'))}</p>` : ''}${q.items.map((x, i) => { const v = s.vals[i] == null ? '' : s.vals[i], ok = c && v !== '' && +v === x[1]; return `<div class="qx-row"><span class="qx-n">${i + 1}</span><span class="qx-t">${esc(x[0])}</span><span class="qt-ddw"><select class="qt-dd${c ? (ok ? ' good' : ' bad') : v !== '' ? ' on' : ''}" data-qin="lm" data-qi="${qi}" data-qb="${i}" aria-label="Câu ${i + 1}, chọn mục trong danh sách" ${c ? 'disabled' : ''}><option value="">Chọn…</option>${q.list.map((l, j) => `<option value="${j}"${v !== '' && +v === j ? ' selected' : ''}>${LET[j]}. ${esc(String(l).length > 48 ? String(l).slice(0, 46) + '…' : l)}</option>`).join('')}</select>${c && !ok ? `<em class="qt-fix">${LET[x[1]] || '?'}</em>` : ''}</span></div>`; }).join('')}</div></div>`;
+          return `<div class="qx-lm"><ol class="qx-list${q.list.length > 5 && q.list.every((x) => String(x).length <= 14) ? ' sh' : ''}" aria-label="Danh sách">${q.list.map((x, i) => `<li${!q.reuse && !c && used.has(i) ? ' class="used"' : ''}><b>${LET[i]}</b><span>${esc(x)}</span></li>`).join('')}</ol>
+            <div class="qx-rows">${q.reuse && !c ? `<p class="qt-hint">${esc(T('qxReuse', 'Một mục có thể dùng nhiều lần.'))}</p>` : ''}${q.items.map((x, i) => { const v = s.vals[i] == null ? '' : s.vals[i], ok = c && v !== '' && +v === x[1]; return `<div class="qx-row"><span class="qx-n">${(o.n0 || 0) + i + 1}</span><span class="qx-t">${esc(x[0])}</span><span class="qt-ddw"><select class="qt-dd${c ? (ok ? ' good' : ' bad') : v !== '' ? ' on' : ''}" data-qin="lm" data-qi="${qi}" data-qb="${i}" aria-label="Câu ${i + 1}, chọn mục trong danh sách" ${c ? 'disabled' : ''}><option value="">Chọn…</option>${q.list.map((l, j) => `<option value="${j}"${v !== '' && +v === j ? ' selected' : ''}>${LET[j]}. ${esc(String(l).length > 48 ? String(l).slice(0, 46) + '…' : l)}</option>`).join('')}</select>${c && !ok ? `<em class="qt-fix">${LET[x[1]] || '?'}</em>` : ''}</span></div>`; }).join('')}</div></div>`;
         },
         input(q, s, t) { if (t.dataset.qin !== 'lm') return false; const i = +t.dataset.qb; s.vals[i] = t.value; /* mỗi mục một lần: chọn lại mục đã dùng thì bỏ ở câu cũ */ if (!q.reuse && t.value !== '') q.items.forEach((x, j) => { if (j !== i && s.vals[j] === t.value) s.vals[j] = ''; }); sync(t, q, s); return true; },
         toSpec(q, P) { P.options = q.list.map((x, i) => ({ id: LET[i], text: x })); P.items = q.items.map((x) => ({ text: x[0], correct_id: LET[x[1]] })); P.reusable = !!q.reuse; },
@@ -136,8 +136,8 @@
           const gap = () => {
             const i = n++, b = B[i] || ['', [], []], v = s.vals[i] || '', ok = c && okText(v, b[0], b[1]), cls = c ? (ok ? ' good' : ' bad') : '', fix = c && !ok ? `<em class="qt-fix">${esc(b[0])}</em>` : '';
             const g = chips ? `<button class="qt-slot${v ? ' on' : ''}${!c && s.at === i ? ' cur' : ''}${cls}" ${at(qi, 'slot', i)} ${c ? 'disabled' : ''} aria-label="Chỗ trống ${i + 1}${v ? ': ' + esc(v) : ''}">${v ? esc(v) : '&nbsp;'}</button>`
-              : `<input class="inp qt-gap${cls}"${o.main && i === 0 ? ' id="ans"' : ''} data-qin="fill" data-qi="${qi}" data-qb="${i}" style="--w:${Math.max(6, Math.min(20, String(b[0]).length + 3))}ch" value="${esc(v)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Chỗ trống ${i + 1}" ${c ? 'disabled' : ''}>`;
-            return `<span class="qx-gap"><sup>${i + 1}</sup>${g}${fix}</span>`;
+              : `<input class="inp qt-gap${cls}"${o.main && i === 0 ? ' id="ans"' : ''} data-qin="fill" data-qi="${qi}" data-qb="${i}" style="--w:${qt.gapW(b[0], v)}ch" value="${esc(v)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Chỗ trống ${i + 1}" ${c ? 'disabled' : ''}>`;
+            return `<span class="qx-gap"><sup>${(o.n0 || 0) + i + 1}</sup>${g}${fix}</span>`;
           };
           const cell = (t) => String(t || '').split(/(\{\{[^}]*\}\})/).map((x) => (/^\{\{[^}]*\}\}$/.test(x) ? gap() : esc(x))).join('');
           const ti = q.title ? `<h4 class="qx-ti">${esc(q.title)}</h4>` : '';
@@ -207,7 +207,7 @@
         migrate(q) { q.pics = strs(q.pics).slice(0, 2); q.checks = strs(q.checks); },
         done: (q, s) => s.ph === 'end' && !tooShort(q, s), grade: () => true, answer: (q) => q.sample || '', user: () => '', est: (q) => 10 + (+q.prep || 0) + (+q.lim || 45),
         err(q, e) { if (!strs(q.pics).length) e.push('chưa có tranh'); if (blank(q.q)) e.push('chưa có yêu cầu'); secErr(q, e); if (blank(q.sample)) e.push('chưa có bài mẫu'); },
-        body(q, s, o, qi) { const { esc } = root.App; return `<div class="qx-pics n${q.pics.length}">${q.pics.map((p, i) => `<figure>${picHTML(p)}${q.pics.length > 1 ? `<figcaption>${esc(T('qxPicN', 'Tranh {n}', { n: i + 1 }))}</figcaption>` : ''}</figure>`).join('')}</div><div class="qx-ask">${esc(q.q)}</div>${recBar(q, s, !!o.checked, qi)}${checksHTML(q, s, qi)}`; },
+        body(q, s, o, qi) { const { esc } = root.App; return `<div class="qx-pics n${q.pics.length}">${q.pics.map((p, i) => `<figure>${picHTML(p)}${q.pics.length > 1 ? `<figcaption>${esc(T('qxPicN', 'Tranh {n}', { n: i + 1 }))}</figcaption>` : ''}</figure>`).join('')}</div><div class="qx-ask">${esc(q.q)}</div>${recBar(q, s, !!o.checked && !o.again, qi, o.sn)}${checksHTML(q, s, qi)}`; },
         click: recClick,
         toSpec(q, P) { P.images = q.pics; P.instruction = q.q; P.prep_seconds = +q.prep || 0; P.speak_seconds = +q.lim || 0; P.sample_answer = q.sample || ''; P.criteria = q.checks; },
         fromSpec(P, out) { out.pics = P.images; out.q = P.instruction || ''; out.prep = +P.prep_seconds || 0; out.lim = +P.speak_seconds || 45; out.sample = P.sample_answer || ''; out.checks = P.criteria; } },
@@ -216,7 +216,7 @@
         migrate(q) { q.checks = strs(q.checks); },
         done: (q, s) => s.ph === 'end' && !tooShort(q, s), grade: () => true, answer: (q) => q.s || '', user: () => '', est: (q) => 10 + (+q.prep || 0) + (+q.lim || 45),
         err(q, e) { if (blank(q.s)) e.push('chưa có đoạn văn'); secErr(q, e); },
-        body(q, s, o, qi) { const A = root.App, { esc, icon } = A, run = s.ph === 'go' || s.ph === 'ask'; return `<div class="qx-read">${esc(q.s)}</div><div class="row qx-mau"><button class="btn btn-sm b-o" ${at(qi, 'arplay')} ${run ? 'disabled' : ''}>${s.playing ? icon.stop(16) : icon.play(16)} ${s.playing ? 'Dừng' : 'Nghe mẫu'}</button>${A.tts.ok ? A.tts.speedBtn() : ''}</div>${recBar(q, s, !!o.checked, qi)}${checksHTML(q, s, qi)}`; },
+        body(q, s, o, qi) { const A = root.App, { esc, icon } = A, run = s.ph === 'go' || s.ph === 'ask'; return `<div class="qx-read">${esc(q.s)}</div>${o.exam ? '' : `<div class="row qx-mau"><button class="btn btn-sm b-o" ${at(qi, 'arplay')} ${run ? 'disabled' : ''}>${s.playing ? icon.stop(16) : icon.play(16)} ${s.playing ? 'Dừng' : 'Nghe mẫu'}</button>${A.tts.ok ? A.tts.speedBtn() : ''}</div>`}${recBar(q, s, !!o.checked, qi)}${checksHTML(q, s, qi)}`; },
         click: recClick,
         toSpec(q, P) { P.passage = q.s || ''; P.prep_seconds = +q.prep || 0; P.read_seconds = +q.lim || 0; P.criteria = q.checks; },
         fromSpec(P, out) { out.s = P.passage || ''; out.prep = +P.prep_seconds || 0; out.lim = +P.read_seconds || 45; out.checks = P.criteria; } }

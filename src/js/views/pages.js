@@ -10,7 +10,7 @@
     s.parts.forEach((p, i) => {
       const br = A.bestRes(parts[i]); /* lần tốt nhất, kể cả trước khi làm lại cả phần */
       total += p.pages.length;
-      right += Object.values(br).filter(Boolean).length;
+      right += A.resPts(parts[i]); /* có thể lẻ: hoạt động đúng một phần (A.ptOf) */
       doneN += Object.keys(br).length;
     });
     return { total, right, doneN, pct: total ? right / total : 0, done: !!L.done, started: doneN > 0 };
@@ -78,7 +78,7 @@
   /* Buổi có free = '1' (trình soạn › Thông tin buổi › Ai được học): mở cho mọi người, không cần mua khóa hay học theo thứ tự. Đang dùng cho 3 buổi mẫu TOEIC 450 */
   A.sesForAll = (sid) => { const c = A.courseOfSession ? A.courseOfSession(sid) : '', x = c && A.sessionsOf(c).find((y) => y.id === sid); return !!(x && +x.free); };
   A.sessionOpen = (cid, sid) => {
-    if (A.sesForAll(sid)) return true;
+    if (A.sesForAll(sid) || A._demoSid === sid) return true; /* _demoSid: link câu mẫu (soan-noi.js) */
     if (A.PV || (A.adminMode && A.adminMode()) || A.courseAccess(cid) === 'on') return true;
     const i = A.sessionsOf(cid).findIndex((x) => x.id === sid); return i >= 0 && i < Math.max(0, A.rule('trialSes'));
   };
@@ -88,7 +88,7 @@
     return { title: 'Buổi ' + S.no + ' · ' + S.title, crumb: ['#/khoa-hoc/' + cid, nm], edit: () => '#/quy-tac-hoc',
       html: () => `<div class="card empty les-lock">${A.cam('think', 88)}<h2>${esc(R(exp ? 'lockExpTitle' : part ? 'lockPartTitle' : 'lockNoneTitle'))}</h2><p class="muted">${esc(R(exp ? 'lockExpText' : part ? 'lockPartText' : 'lockNoneText'))}</p><div class="row" style="justify-content:center;gap:10px">${exp ? `<button class="btn b-r" data-checkout="${esc(cid)}">${icon.cart(18)} ${esc(R('lockExpBtn'))}</button>` : `<a class="btn b-r" href="${A.url.goal ? A.url.goal(c.exam) : '#/khoa-hoc'}">${esc(R('lockNoneBtn'))}</a>`}<a class="btn b-o" href="#/khoa-hoc/${esc(cid)}">Về trang khóa</a></div></div>` };
   };
-  A.sesFree = (id) => { const st = store.get(); return !!st.unlockAll || !!(id && (st.openSes || {})[id]) || A.sesForAll(id); };
+  A.sesFree = (id) => { const st = store.get(); return !!st.unlockAll || !!(id && A._demoSid === id) || !!(id && (st.openSes || {})[id]) || A.sesForAll(id); };
   A.sessionUnlocked = (i, S) => { S = S || A.VSTEP_SESSIONS; return !!store.get().unlockAll || i === 0 || !S[i - 1] || A.sesFree(S[i] && S[i].id) || A.sessionStats(S[i - 1]).pct >= A.pass(); };
   /* Lời nhắc khi mở trước (admin › Quy tắc học, sửa trực tiếp được): {s} = buổi/phần định mở, {prev} = buổi/phần nên học trước, {pct} = mốc gợi ý, {be} = tên bé đang chọn */
   A.skipText = (k, v) => String(A.rule(k) || '').replace(/\{(s|prev|pct|be)\}/g, (_, x) => (x === 'pct' ? A.passPct() : x === 'be' ? (A.bName ? A.bName() : 'Bé') : v[x] || ''));
@@ -106,7 +106,7 @@
       const L = store.get().lessons[s.id] || {}, parts = L.parts || {};
       s.parts.forEach((p, pi) => p.pages.forEach((q, gi) => {
         const k = map(q); out[k][1]++;
-        if (A.bestRes(parts[pi])[gi]) out[k][0]++;
+        out[k][0] += A.ptOf(A.bestRes(parts[pi])[gi], A.bestPt(parts[pi])[gi]);
       }));
     });
     store.get().tests.forEach((t) => { if (out[t.skill] && t.score10 != null) { out[t.skill][0] += t.score10 / 10 * 5; out[t.skill][1] += 5; } });
@@ -610,7 +610,7 @@
   const lessonSkill = (sessions) => {
     const out = { listening: [0, 0], reading: [0, 0], writing: [0, 0], speaking: [0, 0] };
     const map = (q) => A.qt && (A.qt.EXT[q.kind] || {}).skill ? A.qt.EXT[q.kind].skill : q.kind === 'speak' || q.kind === 'ar' ? 'speaking' : q.kind === 'write' ? 'writing' : q.audio || q.kind === 'dialogue' ? 'listening' : 'reading';
-    sessions.forEach((s) => { const L = store.get().lessons[s.id] || {}, parts = L.parts || {}; s.parts.forEach((p, pi) => p.pages.forEach((q, gi) => { const k = map(q); out[k][1]++; if (A.bestRes(parts[pi])[gi]) out[k][0]++; })); });
+    sessions.forEach((s) => { const L = store.get().lessons[s.id] || {}, parts = L.parts || {}; s.parts.forEach((p, pi) => p.pages.forEach((q, gi) => { const k = map(q); out[k][1]++; out[k][0] += A.ptOf(A.bestRes(parts[pi])[gi], A.bestPt(parts[pi])[gi]); })); });
     return out;
   };
   /* Dòng lịch sử mở lại được bài: đề luyện có bài đã nộp (chỉ lần gần nhất của đề), đề thi thử, đề Tổng hợp mở màn kết quả của đề */

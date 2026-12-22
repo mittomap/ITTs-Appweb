@@ -82,6 +82,10 @@ Bộ phận học thuật gọi các dạng bài là **Question template**. App 
 | vstepReading | `passage` |
 | trueFalseNotGiven, yesNoNotGiven | `tn` |
 | matchingHeading, matchingParagraphInfo, matchingSentenceEnding | `lm` |
+| matchingInfo, matchingName | `lm` |
+| planMapDiagramLabeling | `lb` |
+| Pick from a list | `ms` |
+| Note completion, Form completion | `tb`, `fill` |
 | tableCompletion, flowChartCompletion | `tb` |
 | digramCompletion (diagram) | `lb`; sơ đồ toàn chữ thì `tb` kiểu các bước |
 | aptisWritingPart1, 3, 4 | `mw` (Part 2: `write`) |
@@ -98,7 +102,22 @@ Trang học không thuộc đặc tả vẫn giữ: `cards` (Flashcard), `theory
 
 **Chấm Đọc to:** dùng nhận giọng nói của trình duyệt (Chrome, Edge), so tỉ lệ từ khớp với câu chuẩn, từ 70% là đạt. Trình duyệt không hỗ trợ hoặc không nghe được thì học viên bấm "Tôi đã đọc xong", câu không chấm đúng/sai (giống Luyện nói).
 
-**Luyện tập:** câu trong `PRACTICE[đề].qs` có thể thêm `kind` (tf, ms, fill, dd, open, hot, tn, lm, tb, lb, seq) với cùng trường như trên. Không có `kind` = trắc nghiệm như cũ. Thi thử giữ đúng dạng đề thật (trắc nghiệm, điền form), không thêm template khác.
+**Luyện tập:** câu trong `PRACTICE[đề].qs` có thể thêm `kind` (tf, ms, fill, dd, open, hot, tn, lm, tb, lb, seq) với cùng trường như trên. Không có `kind` = trắc nghiệm như cũ.
+
+**Thi thử:** đề nhiều phần (`secs`) có loại phần `{ type: 'qt', title, note, text, audio, qs: [câu theo bảng trên] }`. Trình soạn nhắc khi thêm dạng không có trong đề thật (`FIT` trong `src/admin/studio.js`), không chặn. Đối chiếu đề thật:
+
+| Dạng | APTIS | VSTEP | TOEIC |
+|---|---|---|---|
+| `lm` Ghép danh sách | Có: Từ vựng, Đọc Part 3, 4, Nghe Part 2, 3 | Không: bậc 3–5 chỉ trắc nghiệm 4 đáp án | Không: Nghe, Đọc chỉ trắc nghiệm |
+| `seq` Sắp xếp đoạn | Có: Đọc Part 2 | Không | Không |
+| `mw` Viết nhiều ô | Có: Viết Part 1–4 | Không: viết thư, viết luận | Không |
+| `pic` Tả tranh | Có: Nói Part 2, 3 | Không | Có: TOEIC Speaking (app chưa có đề thi thử TOEIC) |
+| `rd` Đọc đoạn văn | Không | Không | Có: TOEIC Speaking |
+| `tb` Điền bảng | Không | Đề A2 có điền thông tin, đã có loại phần `fill` | Không |
+| `tn` Đúng / Sai / Không có thông tin | Không, dạng của IELTS | Không | Không |
+| `lb` Điền nhãn trên hình | Không, dạng của IELTS | Không | Không |
+
+Nguồn khung APTIS: tài liệu Aptis General của British Council (test format overview 2023).
 
 **Trường thêm từ 22/12/2026** (nội dung OLMS dùng, trình soạn sửa được):
 

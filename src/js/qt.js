@@ -149,6 +149,7 @@
     if (!W || typeof W !== 'object') return W;
     try {
       if (Array.isArray(W.VSTEP_SESSIONS)) migrateSessions(W.VSTEP_SESSIONS);
+      if (Array.isArray(W.MOCKS)) W.MOCKS.forEach((M) => arr(M && M.secs).forEach((S) => arr(S && S.parts).forEach((P) => { if (P && P.type === 'qt') { P.qs = arr(P.qs).filter((q) => q && typeof q === 'object'); P.qs.forEach(migrate); } })));
       if (W.COURSE_SESSIONS && typeof W.COURSE_SESSIONS === 'object') Object.values(W.COURSE_SESSIONS).forEach(migrateSessions);
       if (Array.isArray(W.PRACTICE)) W.PRACTICE.forEach((P) => { if (P) [P].concat(Array.isArray(P.blocks) ? P.blocks : []).forEach((T) => { if (T && Array.isArray(T.qs)) T.qs.forEach((q) => { if (q && q.kind) migrate(q); }); }); });
     } catch (e) { /* dữ liệu lạ: để nguyên */ }
@@ -326,6 +327,33 @@
   }
   /* Bài đọc/nghe: số câu con đúng */
   const partial = (q, s) => (X(q) ? (X(q).partial ? X(q).partial(q, s) : null) : q.kind === 'tvideo' ? TV().partial(q, s) : q.kind === 'passage' ? { right: (q.qs || []).filter((c, i) => grade(c, s.sub[i])).length, total: (q.qs || []).length } : null);
+  /* Chấm từng phần (docs/02 mục Chấm từng phần). raw: mỗi ý đúng một điểm, không phụ thuộc công tắc: { r: số ý đúng, n: tổng ý }.
+     Chọn nhiều, tô từ: ý đúng trừ ý chọn thừa (không dưới 0); bấm hết mọi ô thì 0 điểm, kể cả khi đáp án đúng chiếm quá nửa. Dạng một đáp án: 1 ý. Câu tự chấm: n = 0.
+     points: theo công tắc admin › Quy tắc học › Chấm từng phần (RULES.partial). Tắt thì cả câu là 1 điểm, đúng hết mới được. */
+  function raw(q, s) {
+    if (!q || soft(q, s)) return { r: 0, n: 0 };
+    s = s || fresh(q);
+    if (q.kind === 'passage') return (q.qs || []).reduce((t, c, i) => { const p = raw(c, (s.sub || [])[i]); return { r: t.r + p.r, n: t.n + p.n }; }, { r: 0, n: 0 });
+    const L = (a, f) => ({ r: a.filter(f).length, n: a.length }), pick = (want, got, all) => { const r = got.filter((i) => want.includes(i)).length; return { r: got.length >= all && want.length < all ? 0 : Math.max(0, r - (got.length - r)), n: want.length }; };
+    switch (q.kind) {
+      case 'fill': return L(q.blanks || [], (b, i) => okText(s.vals[i], b[0], b[1]));
+      case 'dd': return L(q.blanks || [], (b, i) => norm(s.vals[i]) === norm(b[0]));
+      case 'cat': return L(catItems(q), (x, i) => s.place[i] === x.g);
+      case 'ms': return pick(arr(q.a), s.picks, (q.opts || []).length);
+      case 'hot': return pick(tokens(q.s).map((x, i) => (x.ans ? i : -1)).filter((i) => i >= 0), s.sel, tokens(q.s).length);
+      default: { const p = partial(q, s); return p && p.total ? { r: p.right, n: p.total } : { r: grade(q, s) ? 1 : 0, n: 1 }; }
+    }
+  }
+  /* Số ý đã trả lời (thanh số câu, đếm câu bỏ trống khi thi) */
+  function filled(q, s) {
+    const n = raw(q, null).n; if (!s || !n) return 0; if (done(q, s)) return n;
+    const k = q.kind; if (k === 'cat') return Object.keys(s.place || {}).filter((i) => s.place[i] != null).length;
+    return Math.min(n, k === 'seq' ? s.sel.length : ['fill', 'dd', 'lm', 'tb', 'lb'].includes(k) ? (s.vals || []).filter((v) => !blank(v)).length : 0);
+  }
+  /* Dạng dùng được trong một phần thi thử (loại phần "Dạng câu khác", views/mock-a2.js): không gồm trang nhiều câu, video và Đọc to nhận giọng nói (cần mạng, trình duyệt hỗ trợ) */
+  const mockKinds = () => SUB.concat('cat', Object.keys(EXT));
+  const partOn = () => !root.App || !root.App.rule || root.App.rule('partial') !== false;
+  const points = (q, s) => { const p = raw(q, s); return partOn() || !p.n ? p : { r: s && grade(q, s) ? 1 : 0, n: 1 }; };
   /* Không chấm đúng/sai (đọc to khi trình duyệt không nhận được giọng nói: học viên tự chấm) */
   const soft = (q, s) => (X(q) ? !!X(q).soft : q.kind === 'ar' && (!s || s.said == null));
   const fillLine = (q, f) => { let i = 0; return String(q.s || '').replace(GAP, () => f(i++)); };
@@ -410,7 +438,7 @@
         const b = B[i] || ['', [], []], v = s.vals[i] || '', ok = c && okText(v, b[0], b[1]), cls = c ? (ok ? ' good' : ' bad') : '';
         const fix = c && !ok ? `<em class="qt-fix">${esc(b[0])}</em>` : '';
         if (chips) return `<button class="qt-slot${v ? ' on' : ''}${!c && s.at === i ? ' cur' : ''}${cls}" ${at('slot', i)} ${c ? 'disabled' : ''} aria-label="Chỗ trống ${i + 1}${v ? ': ' + esc(v) : ''}">${v ? esc(v) : '&nbsp;'}</button>${fix}`;
-        const w = Math.max(4, Math.min(22, String(b[0]).length + 2));
+        const w = Math.max(4, Math.min(22, String(b[0]).length + 2), Math.min(40, String(v).length + 3));
         return `<input class="inp qt-gap${cls}"${o.main && i === 0 ? ' id="ans"' : ''} data-qin="fill" data-qi="${qi}" data-qb="${i}" style="--w:${w}ch" value="${esc(v)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Chỗ trống ${i + 1}" ${c ? 'disabled' : ''}>${fix}`;
       };
       const line = P.map((t, i) => esc(t) + (i < P.length - 1 ? gap(i) : '')).join('');
@@ -455,8 +483,9 @@
   }
   /* Dòng báo sai: dạng đã ghi đáp án ngay cạnh chỗ sai (EXT có partial) thì báo số câu đúng, khỏi lặp cả danh sách đáp án */
   function noText(q, s) {
-    const { esc } = root.App, p = EXT[q.kind] && s && partial(q, s);
-    return p ? `<span>Bạn đúng <b>${p.right}/${p.total}</b> câu. ${esc((root.App.UI_TEXT || {}).qxFix || 'Đáp án đúng ghi ngay cạnh chỗ sai.')}</span>` : `<span>Đáp án đúng: <b>${esc((q.kind === 'dd' || q.kind === 'fill') && (q.blanks || []).length === 1 ? q.blanks[0][0] : answerText(q))}</b></span>`;
+    const { esc } = root.App, p = EXT[q.kind] && s && partial(q, s), w = s && !p && partOn() ? raw(q, s) : null;
+    if (w && w.r > 0 && w.n > 1) return `<span>${esc(root.App.uiTx('ptNo', { dung: w.r, tong: w.n }))} Đáp án đúng: <b>${esc(answerText(q))}</b></span>`;
+    return p ? `<span>Bạn đúng <b>${p.right}/${p.total}</b> ý. ${esc((root.App.UI_TEXT || {}).qxFix || 'Đáp án đúng ghi ngay cạnh chỗ sai.')}</span>` : `<span>Đáp án đúng: <b>${esc((q.kind === 'dd' || q.kind === 'fill') && (q.blanks || []).length === 1 ? q.blanks[0][0] : answerText(q))}</b></span>`;
   }
   /* Vẽ lại xong thì trả con trỏ bàn phím về đúng nút (câu vừa dời đi theo vị trí mới, ô vừa dùng thì sang ô kế) */
   function refocus(box, d) {
@@ -533,10 +562,12 @@
     return true;
   }
   /* Gõ / chọn trong ô: t = phần tử có data-qin */
+  /* Bề ngang ô gõ (ch): theo đáp án (tối đa 20) hoặc theo chữ đang gõ nếu dài hơn; CSS chặn ở bề ngang khung */
+  const gapW = (a, v) => Math.max(6, Math.min(20, String(a || '').length + 3), Math.min(40, String(v || '').length + 3));
   function input(q0, s0, t) {
     const [q, s] = subOf(q0, s0, t.dataset.qi); if (!q || !s) return false;
     if (X(q) && X(q).input && X(q).input(q, s, t)) return true;
-    if (t.dataset.qin === 'fill' || t.dataset.qin === 'dd') { s.vals[+t.dataset.qb] = t.value; return true; }
+    if (t.dataset.qin === 'fill' || t.dataset.qin === 'dd') { s.vals[+t.dataset.qb] = t.value; if (t.classList && t.classList.contains('qt-gap') && t.value.length + 3 > (parseInt(t.style.getPropertyValue('--w'), 10) || 0)) t.style.setProperty('--w', gapW('', t.value) + 'ch'); /* gõ dài hơn đáp án: ô nở theo, không cắt chữ */ return true; }
     if (t.dataset.qin === 'open') { s.text = t.value; return true; }
     return false;
   }
@@ -550,7 +581,7 @@
     /* Câu cho sẵn (s) đã nằm trong phần làm bài, không in thêm ở đầu thẻ */
     ownsS: (k) => k === 'rd' || ['fill', 'dd', 'hot', 'ar'].includes(k),
     migrate, migrateAll, migrateSessions, fromSpec, fromSpecList, toSpec, toSpecList,
-    noText, refocus, err, fresh, done, grade, partial, soft, isUrl, scriptOf, answerText, userText, est, body, click, input, stop,
+    noText, refocus, err, fresh, done, grade, partial, raw, points, partOn, filled, gapW, mockKinds, soft, isUrl, scriptOf, answerText, userText, est, body, click, input, stop,
     tokens, gapCount, ddOpts, fillChips, catItems, orderItems, sayScore, mix, norm
   };
   if (typeof module !== 'undefined' && module.exports) { module.exports = qt; require('./qt-them.js')(qt); }
