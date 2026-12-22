@@ -45,6 +45,10 @@ Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.htm
 4. Cùng lần đẩy: cập nhật docs/ (02 tính năng, 03 vận hành, 04 việc dev còn làm), tour (`src/js/tour.js`, `TOUR` trong settings), Sổ tay nếu đổi giao diện; **đổi cấu trúc (thêm/bỏ/đổi tên file, thư mục, trang, mục admin) thì sửa luôn file luồng trong docs/luong/ (và docs/00, file này nếu đổi luồng, file chung)**.
 5. Đổi tính năng / giao diện học viên → kiểm web giới thiệu có phải sửa theo không (repo web đọc `index.html` đã build của app, ảnh chụp; docs/luong/lien-ket-web.md). Báo cáo có mục "Web giới thiệu" và danh sách file docs/ đã sửa.
 
+**Hiệu quả trước, tiết kiệm sau (anh dặn 22/12/2026):**
+- Anh nhớ đâu gõ đó, góp ý tới lẻ tẻ: thread tự ghi từng ý vào checklist để không sót, gom các ý cùng một màn vào một lần sửa, một lần kiểm, một lần đẩy. Tin tới giữa lúc đang làm thì gộp luôn vào lượt đó. Hết ý đang có thì đẩy, không ngồi chờ thêm; lỗi đang làm hỏng app, web thật thì sửa và đẩy ngay.
+- Luật tiết kiệm nào làm giảm chất lượng việc đang làm thì không áp dụng cứng: chọn cách tốt hơn, ghi một dòng lý do trong báo cáo. Điều anh đã yêu cầu rõ thì nêu đề xuất để anh quyết, không tự bỏ.
+
 ## Mời người duyệt: chuẩn mà ít tốn token (anh dặn 22/12/2026)
 
 1. **Mô hình:** audit, tư vấn, kiểm tra chéo dùng Fable (`Agent`, `model: "fable"`), phần làm giữ mô hình của thread. Chỉ dùng người duyệt mô hình mặc định khi sửa rất nhỏ, không đụng logic, con số, giá, lời hứa với học viên; phân vân thì Fable.
