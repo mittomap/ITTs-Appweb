@@ -79,6 +79,7 @@ const Q = require('../src/js/qt.js');
       await p.goto(BASE + 'index.html#/luyen-tap'); await p.waitForFunction(() => window.App && App.PRACTICE);
       await p.evaluate(() => { App.PRACTICE.push({ id: 'thu-pt', course: 'vstep-b1', skill: 'reading', title: 'Đề thử', mins: 10, level: 'B1', desc: '', passage: { title: 'Bài thử', text: ['One.', 'Two.'], vocab: [] }, qs: [
         { kind: 'lm', p: 'Ghép', list: ['a', 'b', 'c', 'd'], items: [['one', 0], ['two', 1], ['three', 2]], ex: 'x' }, { p: 'Chọn', opts: ['a', 'b', 'c', 'd'], a: 0, ex: 'y' }] }); location.hash = App.url.exam('thu-pt', true); });
+      if (await p.locator('.rl-tabs [data-rltab=q]').isVisible()) await p.click('.rl-tabs [data-rltab=q]'); /* điện thoại mở ở thẻ Bài đọc */
       await p.waitForSelector('select[data-qin=lm]'); for (const [i, v] of [[0, '0'], [1, '1'], [2, '3']]) await p.locator('select[data-qin=lm]').nth(i).selectOption(v);
       await p.click('[data-pchk="0"]'); ok(await p.locator('.fb.some').count() === 1 && /2\/3 ý/.test(await p.innerText('.fb.some')), N + 'câu đúng một phần báo 2/3 ý');
       await p.click('[data-q="1:0"]'); await p.click('[data-act=submit]'); const t = await p.innerText('.rl-score'); ok(/3\/4 ý/.test(t) && /7\.5/.test(t), N + 'điểm = ý đúng / tổng ý', t);

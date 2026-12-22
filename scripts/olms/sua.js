@@ -24,6 +24,12 @@ const VI = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếề�
 const viet = (t) => { const w = String(t).split(/\s+/).length, n = (String(t).match(VI) || []).length; return n / Math.max(1, w) > 0.45; };
 /* Dọn ở bước cuối, cho mọi chữ kể cả lựa chọn trả lời và mẹo */
 const CUOI = [
+  [/🖍️? Tô 3 màu trước, trả lời sau:/gu, 'Đọc một lượt, để ý từ chỉ thái độ trước rồi mới trả lời:'], [/ Bài luyện này được nghe 2 lần\./g, ' Bạn thử nghe tối đa 2 lần như lúc luyện thi.'],
+  [/lần 2 làm các câu ở trang sau\. Chấm xong mới mở transcript\./g, 'lần 2 kiểm lại rồi mới chấm.'],
+  [/Bấm nghe ◀ Đoạn ghi âm ở trên/g, 'Bấm nghe đoạn ghi âm ở trên'],
+  /* App không có đồng hồ ở các trang này và không có "Bước N" của OLMS: ghi thành thời gian cần đạt */
+  [/(?:[🎬🕘✍️⏱◷]\uFE0F?\s*)?Bấm giờ:?\s*((?:Core|Part \d|Writing)[^.\n]*? = \d+ phút[^.\n]*)\./gu, (m, x) => 'Thời gian: ' + x.replace(/ = /g, ' ') + '.'],
+  [/(?:[🎬🕘✍️⏱◷]\uFE0F?\s*)?(?:Tự b|B)ấm giờ (?=\d+ phút)/gu, 'Làm trong '], [/(?<=[,.] )bấm giờ (?=\d+ phút)/g, 'trong '], [/không nhìn lại Bước \d+/g, 'không xem lại bài trước'],
   /* 22/12/2026, B1 buổi 9–27, B2 buổi 13–24: người học tự học, không có giáo viên chấm, không có giấy, không có giao diện OLMS */
   [/ Viết và Nói còn được giáo viên chấm lại\./g, ''], [/\*\*Nộp cho giáo viên:\*\*/g, '**Lưu lại để so với lần sau:**'], [/- Nộp cho giáo viên:/g, '- Lưu lại để xem trước ngày thi:'], [/- Nộp ba mở bài này cho giáo viên\./g, '- Để một lát rồi đọc lại, tự sửa ba mở bài này.'], [/, rồi nộp cho giáo viên chấm\./g, ', rồi tự chấm theo tiêu chí.'], [/- Tự chấm trước, rồi nộp cho giáo viên chấm lại\./g, '- Tự chấm, rồi chấm lại sau 1 ngày.'], [/ rồi nộp bản viết lại cho giáo viên\./g, ' rồi so với bài mẫu.'],
   [/hỏi giáo viên lộ trình riêng/g, 'hỏi Mentor lộ trình riêng'], [/ghi câu hỏi để hỏi giáo viên ở Buổi 19/g, 'ghi câu hỏi để hỏi Mentor'], [/; giáo viên chấm lại ở Buổi 19\./g, '; Buổi 19 sẽ hướng dẫn chữa lại.'], [/để nộp trước Buổi 19/g, 'để chữa ở Buổi 19'], [/để tự chấm và nộp cho giáo viên/g, 'để tự chấm'], [/- Mang (kế hoạch, bài Viết Mock 1, file ghi âm) và 2 câu hỏi cho giáo viên đến buổi chữa 1-1\./g, '- Giữ $1. Còn thắc mắc thì hỏi Mentor.'], [/bạn muốn giáo viên trả lời ở buổi chữa 1-1/g, 'bạn muốn hỏi Mentor'],
@@ -110,8 +116,8 @@ module.exports = (R, log) => {
     if (m && (m[1].match(/\(/g) || []).length === (m[1].match(/\)/g) || []).length) { g.p = m[1].trim(); q.p = m[2].trim(); }
   }));
   /* 1b3. câu có hai đáp án đúng: đổi lựa chọn gây nhiễu */
-  const DOI = [[/give me a ___ to the station/, 'ride', 'walk'], [/heard about the accident ___ the news/, 'in', 'to']];
-  each((p) => p.pages.forEach((g) => [g, ...(g.qs || [])].forEach((q) => DOI.forEach(([re, x, y]) => { if (q.opts && re.test(q.p || '') && q.opts[q.a] !== x) q.opts = q.opts.map((o) => (o === x ? y : o)); }))));
+  const DOI = [[/không đọc\? Từ: hour$/, 'h', 'r', 'u'], [/give me a ___ to the station/, 'ride', 'walk'], [/heard about the accident ___ the news/, 'in', 'to']];
+  each((p) => p.pages.forEach((g) => [g, ...(g.qs || [])].forEach((q) => DOI.forEach(([re, x, y, z]) => { if (q.opts && re.test(q.p || '') && q.opts[q.a] !== x) q.opts = q.opts.map((o) => (z ? (o === y ? z : o) : o === x ? y : o)); }))));
   each((p) => p.pages.forEach((g, i) => {
     /* bài chọn tiêu đề có câu mở đầu: app đánh số cả câu mở đầu nên lệch với "paragraph [1]" → đưa câu mở đầu lên lời dẫn */
     if (g.text && g.text.length > 2 && !/^____/.test(g.text[0]) && g.text.slice(1).every((x) => /^____/.test(x)) && (g.qs || []).some((q) => /paragraph \[1\]/.test(q.p))) g.p = [g.p || 'Đọc bài rồi trả lời các câu hỏi.', `Câu mở đầu của bài: “${g.text.shift()}”`].filter(Boolean).join(' ');
@@ -122,7 +128,7 @@ module.exports = (R, log) => {
   each((p, key, s) => {
     if (!/^(Mini Test|Exam practice)/.test(p.name) || p.pages.filter((g) => g.qs && g.qs.length).length < 2) return;
     if (!s.parts.slice(s.parts.indexOf(p) + 1).some((x) => x.key !== 'homework' && /\((?:câu|Câu) \d+\)|(?:Nghe|Đọc) \d+, \d+|🪤 Câu \d+/.test(JSON.stringify(x.pages)))) return;
-    let n = 0; p.pages.forEach((g) => (g.qs || []).forEach((q) => { n++; if (q.p && g !== p.pages[0] && !/^\(Câu/.test(q.p)) q.p = `(Câu ${n}) ${q.p}`; }));
+    let n = 0; p.pages.forEach((g) => (g.qs || (/^(theory|cards|speak|write)$/.test(g.kind) ? [] : [g])).forEach((q) => { n++; if (q.p && !/^\(Câu/.test(q.p)) q.p = `(Câu ${n}) ${q.p}`; }));
   });
   /* 1c. gợi ý "Câu 3: ..." nằm trên trang câu hỏi làm lộ đáp án → bỏ khỏi trang; câu chưa có lời giải thì thành lời giải của đúng câu đó */
   each((p) => p.pages.forEach((g) => {
@@ -221,14 +227,32 @@ module.exports = (R, log) => {
   /* câu 8–9 dùng chung danh sách câu trả lời a–i với trang trước */
   each((p) => p.pages.forEach((g, i) => { if (/cùng các câu trả lời a–i ở trên/.test(g.p || '') && p.pages[i - 1]) { const m = (p.pages[i - 1].p || '').match(/Câu trả lời:\s*(a [\s\S]*?\bi [^\n]*)/); if (m) g.p = 'Tiếp tục câu 8–9. Câu trả lời: ' + m[1].trim(); } }));
   /* 6. đề nhắc tranh mà OLMS chưa có tranh */
+  /* Bài điền sơ đồ: dòng có chỗ trống (1) phải đứng trước bảng chứa các chỗ trống sau */
+  each((p) => p.pages.forEach((g) => { if (!g.plain || !g.text) return; const b = g.text.findIndex((x) => /^\|/.test(x) && /\([2-9]\) ?_{2,}/.test(x) && !/\(1\) ?_{2,}/.test(x)), d = g.text.findIndex((x, i) => i > b && !/^\|/.test(x) && /\(1\) ?_{2,}/.test(x)); if (b >= 0 && d > b) g.text.splice(b, 0, g.text.splice(d, 1)[0]); }));
+  /* Bóng nói có file nghe riêng thì nghe là điền được, không cần tranh: bỏ chữ "Nhìn tranh và" rồi giữ lại */
+  each((p) => p.pages.forEach((g) => { if (/^Nhìn tranh và nghe\. Điền vào bóng nói/.test(g.p || '') && !g.img && (g.audio || (g.qs || []).some((q) => q.audio))) g.p = g.p.replace('Nhìn tranh và nghe', 'Nghe'); }));
   each((p, key) => { const n = p.pages.length; if (TR[key] && cuBai(p, key)) { p.pages = p.pages.filter((g) => !TR[key].test(g.p || '')); log('bỏ trang thiếu tranh hoặc file nghe', key + ' (theo chữ đề) ' + (n - p.pages.length)); } });
   each((p, key, s) => { s.parts = s.parts.filter((x) => x.pages.length); s.mins = s.parts.reduce((n, x) => n + x.mins, 0); });
   each((p) => p.pages.forEach((g) => { if (g.qs && !g.p && g.qs[0] && /person which teaches/.test(g.qs[0].p)) g.p = 'Mỗi câu có một lỗi. Viết lại phần sai.'; }));
   each((p) => { delete p._n; });
   Object.keys(R).forEach((c) => walk(R[c], (x) => CUOI.reduce((t, [re, y]) => t.replace(re, y), x.replace(/\u2060/g, ''))));
-  require('./sua-cau.js')(R, walk, log);
+  require('./sua-cau.js')(R, walk, log); const SOMAU = { duoc: 0, rot: 0 };
   /* Bài nghe mà OLMS chưa gắn file nghe: chỉ có trang "Trước khi nghe" và câu hỏi thì chưa làm được, giữ lại chờ file (cap-nhat.js báo mỗi lượt). Số "Phần N" trong buổi, và "Buổi X, Phần N", dời theo.
      Bài nghe có lời thoại trong lời giải ("Lời nghe: ...") thì máy đọc tạm cho tới khi có file thật */
+  /* Câu nghe viết mà OLMS chưa gắn file nghe nhưng chữ người đọc đã có sẵn: máy đọc tạm cả bài, trước mỗi câu đọc số câu; có file thật thì dùng file.
+     - lời giải mở đầu bằng "Lời nghe: ...": đọc đúng phần tiếng Anh, bỏ phần dịch và giải thích phía sau
+     - "Nghe lại và điền" một đoạn thoại: đọc câu thoại đã điền đủ, bỏ tên người nói */
+  const phanAnh = (x) => { const t = x.split('\n')[0].replace(/ \(.*$/, ''), S = t.match(/[^.?!]+[.?!]*(?:\s|$)/g) || [t], i = S.findIndex((c, k) => k && (/^\s*\p{Ll}/u.test(c) || /(?:nhấn|nối âm|đọc|nghĩa là)/i.test(c))); return (i < 0 ? S : S.slice(0, i)).join('').trim(); };
+  const doc = (g, L) => { g.audio = L.map((x, k) => `Number ${k + 1}. ${x}`).join('\n'); g.script = L.map((x, k) => `${k + 1}. ${x}`).join('\n'); if (g.p === 'Nghe và trả lời.') g.p = 'Nghe rồi viết câu trả lời. Số đọc ở đầu mỗi câu là số câu hỏi.'; };
+  each((p) => p.pages.forEach((g) => { if (g.qs && g.qs.length > 1) g.p = (g.p || '').replace(/^Câu 1\. (?=\p{Lu})/u, ''); }));
+  /* lời dặn tiếng Việt dính liền đề tiếng Anh: đề xuống dòng riêng */
+  each((p) => p.pages.forEach((g) => ['p', 'q', 'prompt', 'instr', 'sit'].forEach((k) => { if (typeof g[k] === 'string') g[k] = g[k].replace(/^(Làm trong \d+ phút[^.\n]*\.) (?=[A-Z][a-z’]+ [a-z]+ (?:[a-z]+|[A-Z]))/, (m, a, i, t) => (/[à-ỹđ]/i.test(t.slice(a.length, a.length + 60)) ? m : a + '\n')); })));
+  const boTen = (x) => x.replace(/^\d+ · [^.]*\. (?=\p{Lu}[\p{L}]*: )/u, '').replace(/(^|[.?!] )\p{Lu}[\p{L}]*: /gu, '$1').trim();
+  each((p) => p.pages.forEach((g, i) => {
+    const Q = g.qs || []; if (g.audio || !Q.length || Q.some((q) => q.audio)) return;
+    if (Q.every((q) => /^Lời nghe: /.test(q.ex || ''))) doc(g, Q.map((q) => phanAnh(q.ex.replace('Lời nghe: ', ''))));
+    else if (/^(?:🎧 )?Nghe (?:lại )?và điền/.test(g.p || '') && !p.pages.slice(0, i).some((x) => x.audio) && Q.every((q) => q.kind === 'fill' && /\p{Lu}[\p{L}]*: /u.test(q.s || ''))) doc(g, Q.map((q) => boTen(q.s.replace(/\{\{(\d+)\}\}/g, (m, n) => q.blanks[n - 1][0]))));
+  }));
   const doiP = {};
   Object.keys(R).forEach((c) => R[c].forEach((s) => {
     const coTieng = (p) => p.pages.some((g) => g.audio || (g.qs || []).some((q) => q.audio)), m = {}; let n = 0;
@@ -245,6 +269,16 @@ module.exports = (R, log) => {
     let b = 0; /* "Buổi 5, Phần 5 và Phần 9": cả hai số đều của Buổi 5 */
     return x.replace(/Buổi (\d+)(?=,? Phần)|\n|\||Phần (\d+)(?:–(\d+))?/g, (t, bu, a, z, i) => { if (bu) { b = +bu; return t; } if (!a) { b = 0; return t; } const m = doiP[c + '/' + (b || s.no)]; return !m || KN.test(x.slice(0, i)) || !m[a] ? t : `Phần ${m[a]}${z ? '–' + (m[z] || z) : ''}`; });
   }))));
+  /* gắn dấu {-chỗ sai-} {+chỗ đúng+} theo chữ tô màu trên OLMS (chuyen.js ghi ở _mau). Tìm theo cả chữ đứng trước, đứng sau; đoạn đã bị luật nào sửa lại thì bỏ màu chỗ đó */
+  Object.keys(R).forEach((c) => R[c].forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => {
+    const M = g._mau; delete g._mau; if (!M || !g.text) return;
+    const gon = (x) => x.replace(/\*\*/g, '').replace(/\|/g, '/').replace(/[\s\u00a0]+/g, ' ');
+    M.forEach(([t, x, d, k]) => { const a = gon(t).slice(-24), z = gon(d).slice(0, 24), chu = gon(x).trim(), e = (y) => y.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+'), noi = (y) => [...y].map((h) => (h === ' ' ? '\\s*' : e(h))).join('(?:\\*\\*|\\{[-+]|[-+]\\})*');
+      const re = new RegExp('(' + noi(a.trim()) + '[\\s*{}+-]*)(' + noi(chu) + ')(?=[\\s*{}+-]*' + (z.trim() ? noi(z.trim()) : a.trim() ? '\\s*(?:\\||$|\\n|·)' : '\\s*\\|') + ')'); let xong = 0;
+      g.text = g.text.map((l) => (xong ? l : l.replace(re, (m, q, w, vt) => { if (/\{[-+]/.test(w) || (!a.trim() && vt > 0 && !/[|·\n]\s*(?:\*\*)?$/.test(l.slice(0, vt))) || l.slice(Math.max(0, vt + q.length - 2), vt + q.length).match(/\{[-+]/)) return m; xong = 1; const b = (w.match(/\*\*/g) || []).length % 2; return b ? m : `${q}{${k}${w}${k}}`; }))); if (!xong) SOMAU.rot++; else SOMAU.duoc++; });
+  }))));
+  if (SOMAU.duoc) log('chữ tô màu đã gắn ' + SOMAU.duoc + ' chỗ, chỗ không khớp', SOMAU.rot + ' chỗ (đoạn đã sửa hoặc lặp), không ảnh hưởng bài học');
+  require('./loi-giai.js').gan(R, log); /* lời giải, bài mẫu, mẹo soạn thêm: sau mọi luật sửa chữ, vì khóa tính theo chữ cuối cùng */
   return R;
 };
 module.exports.clean = clean;

@@ -1270,3 +1270,13 @@ Quy tắc: docs/10 mục 50. Cách soi: docs/14 mục 4. Bài kiểm: `bo-cuc-te
 - **Tư vấn đạt mục tiêu (`goal.js`):** chưa chọn mức cần đạt và trình độ thì cột phải chỉ mời chọn, không hiện con số tính sẵn. Số tháng và phần thêm chuyển sang cột câu hỏi (câu 8, 9), cột kết quả chỉ để xem và mua. `A.goalNeed` không tính trình độ app tạm điền là của học viên. Chữ sửa ở admin › Tư vấn đạt mục tiêu (`waitT`, `waitNow`, `waitGoal`, `waitBoth`, `planTitle`, `addTitle`).
 - **Sửa lỗi trắng trang:** Luyện nhanh, Shadowing, Câu mẫu, Nhìn tranh bị trắng khi app vẽ lại khung giữa chừng (nhận danh hiệu, đồng bộ xong). `app.js` vẽ lại ruột sau khi vẽ khung.
 - **Quản trị:** Tổng quan đưa việc cần làm lên đầu; Tài khoản Mentor, Khung giờ & phòng đưa danh sách lên trước, phần kỹ thuật gập ở cuối; Chữ giao diện: ô nào chưa có tên thì hiện nhóm và câu gốc, không hiện mã.
+
+## Bài lấy từ OLMS: giữ đủ và trình bày lại (22/12/2026, đêm)
+
+Đối chiếu từng dạng bài, từng thuộc tính của OLMS với app (bảng ở docs/06 mục "Nội dung lấy từ OLMS"), mở bài hai bên đặt cạnh nhau. Quy tắc trình bày: docs/10 mục 52.
+
+- **Thêm vào app:** phiên âm và tranh trọn trên thẻ từ, chữ đỏ chữ xanh trong bài giảng (`rich.js`), lưu ý sau bài mẫu, tiêu chí tự nghe lại của bài đọc to, câu dẫn chứng (`ev`) tô trong bài đọc và lời thoại sau khi chấm, số câu theo đề, từ được hỏi gạch chân sẵn (`rl.asked`), tên đoạn A, B, C (`rl.ten`).
+- **Dạng mới nhận được:** aptisWritingPart4, tableCompletion, sentenceCompletion.
+- **Công cụ kéo bài:** gặp thứ lạ thì giữ bài và báo tên (`scripts/olms/khung.js`, `khung.json`). Sửa luật xong chạy `LUAT_MOI=1` thì cả các phần có luật theo số trang cũng được dọn lại.
+- **Sửa được trong admin:** Studio › thẻ từ (cột Phiên âm, Lưu ý), Đọc to (tiêu chí, lưu ý), Nói, Viết (lưu ý kèm bài mẫu), câu con của bài đọc (câu chứa đáp án); ba chữ giao diện ở Chữ giao diện.
+- **Bổ sung 23/12/2026:** đề dài tách câu lệnh, khung từ, ví dụ, gợi ý; bảng lặp cặp cột gộp một bảng trên điện thoại; nối câu dài xếp một cột, ô đang chọn đứng yên trên đầu; lời dặn trước bài đọc gập lại trên điện thoại; đổi thẻ Bài đọc, Câu hỏi không văng về đầu trang; số câu trong bài là hình tròn, số hoạt động là ô vuông. Lời giải, bài mẫu và mẹo soạn thêm: docs/06 (`scripts/olms/loi-giai.json`). Chữ sửa ở Quản trị app, Chữ giao diện: `lsMatchBtn`, `lsMatchA`, `lsMatchB`, `lsHintLine`, `lsWriteTag`.

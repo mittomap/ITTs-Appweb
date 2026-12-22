@@ -18,7 +18,8 @@ const hash = (p) => H(core(p));
 const nx = (s) => String(s || '');
 /* Trang nhắc tới tranh, đoạn nghe mà không có: chưa làm được, chưa cho hiện */
 const says = (g) => [g.p, g.instr, g.prompt, g.q].map(nx).join('\n');
-const noPic = (g, before) => /nhìn (?:vào )?(?:các )?(?:\d+ |hai )?(?:tranh|hình|ảnh)|look at the (?:picture|photo)|(?:tả|describe) (?:the |this |bức )?(?:tranh|ảnh|picture|photo)(?! bạn)/i.test(says(g)) && !g.img && !g.pic && !g.pics && !before.some((x) => x.img || x.pic) && !JSON.stringify(g).includes('"img"');
+/* "Xếp các câu thành bài tả ảnh" chỉ nói loại bài, làm được không cần tranh; bài nghe người khác tả tranh cũng vậy */
+const noPic = (g, before) => !/mô tả ở trên|Tranh(?: [A-D\d])?: \S/.test(says(g)) && !((g.kind !== 'speak' || g.audio) && !/nhìn|look at/i.test(says(g))) && /nhìn (?:vào )?(?:các )?(?:\d+ |hai )?(?:tranh|hình|ảnh)|look at the (?:picture|photo)|(?:tả|describe) (?:the |this |bức )?(?:tranh|ảnh|picture|photo)(?! bạn)/i.test(says(g)) && !g.img && !g.pic && !g.pics && !before.some((x) => x.img || x.pic) && !JSON.stringify(g).includes('"img"');
 const noAudio = (g, before) => /(?:^|\n)\s*(?:\d+[.)]\s*)?(?:nghe (?!lại|\d)|listen\b)/i.test([g.p, g.instr].map(nx).join('\n')) && !['ar', 'speak', 'write'].includes(g.kind) && !g.audio && !(g.qs || []).some((q) => q.audio) && !before.some((x) => x.audio);
 
 function merge({ gen, repo, moc, fixed, err }) {
@@ -67,7 +68,7 @@ function merge({ gen, repo, moc, fixed, err }) {
       if (!ids) { /* buổi mới */
         if (g._an) { giu.push(`${w}: tài khoản OLMS không thấy ${g._an}/${g._so + g._an} bài của buổi này, chưa đưa lên`); return; }
         if (g._trong > Math.max(1, g._so * 0.2)) { giu.push(`${w}: OLMS đang nhập dở (${g._trong}/${g._so} bài chưa có nội dung), chưa đưa lên`); return; }
-        g.parts.forEach((p) => { if (p._hong) giu.push(`${w} · ${name(p)}: nhập kiểu lạ, công cụ chưa đọc được`); });
+        g.parts.forEach((p) => { if (p._hong) giu.push(`${w} · ${name(p)}: ${typeof p._hong === 'string' ? 'gặp ' + p._hong + ', giữ bản đang có tới khi làm thêm vào app' : 'nhập kiểu lạ, công cụ chưa đọc được'}`); });
         const parts = g.parts.filter((p) => !p._hong).map((p) => check(p, w)).filter((p) => p.pages.length), n = parts.reduce((k, p) => k + p.pages.length, 0);
         if (parts.length < 3 || n < 8) { giu.push(`${w}: mới có ${n} hoạt động làm được, chưa đưa lên`); return; }
         parts.forEach((p) => { placed.add(p._id); const goc = g.parts.find((x) => x._id === p._id); N.bai[p._id] = { raw: goc._raw, out: hash(p) }; });
@@ -78,7 +79,7 @@ function merge({ gen, repo, moc, fixed, err }) {
       let ch = 0; const parts = [];
       g.parts.forEach((p) => {
         const m = moc.bai[p._id], r = pool[p._id], keep = () => parts.push({ ...r, key: p.key, _id: p._id });
-        if (p._hong) { if (!m || m.raw !== p._raw) giu.push(`${w} · ${name(p)}: nhập kiểu lạ, công cụ chưa đọc được`); if (r) keep(); return; }
+        if (p._hong) { if (!m || m.raw !== p._raw) giu.push(`${w} · ${name(p)}: ${typeof p._hong === 'string' ? 'gặp ' + p._hong + ', giữ bản đang có tới khi làm thêm vào app' : 'nhập kiểu lạ, công cụ chưa đọc được'}`); if (r) keep(); return; }
         if (!r) {
           if (m && !m.giu) { return; } /* đã từng có trong app rồi bị bỏ bằng tay: không thêm lại */
           if (m && m.raw === p._raw) return; /* đã báo lần trước, OLMS chưa sửa */
@@ -94,9 +95,9 @@ function merge({ gen, repo, moc, fixed, err }) {
           N.bai[p._id] = { raw: p._raw, out: hash(q) }; parts.push(q); ch = 1; if (!thay) doi.push(`${w}: thêm ${name(q)}`); return;
         }
         if (!m || (m.raw === p._raw && !process.env.LUAT_MOI)) return keep(); /* LUAT_MOI=1: vừa sửa luật trong sua.js, dọn lại cả bài OLMS không đổi */
-        if (m.raw === p._raw) { const q = check(p, '', 1); if (hash(r) !== m.out || fixed.has(c + '/' + g.no + '/' + p.key, p._id) || q.pages.length < r.pages.length || hash(q) === hash(r)) return keep(); }
+        if (m.raw === p._raw) { const q = check(p, '', 1); check(p, w); /* chỉ để nhắc lại chỗ đang giữ */ if (hash(r) !== m.out || q.pages.length < r.pages.length || hash(q) === hash(r)) return keep(); }
         if (hash(r) !== m.out) { giu.push(`${w} · ${name(r)}: OLMS có bản mới nhưng app đã sửa tay, giữ bản trong app`); return keep(); }
-        if (fixed.has(c + '/' + g.no + '/' + p.key, p._id)) { giu.push(`${w} · ${name(r)}: OLMS có bản mới nhưng phần này được chỉnh theo từng trang (scripts/olms/sua.js), giữ bản trong app`); return keep(); }
+        if (m.raw !== p._raw && fixed.has(c + '/' + g.no + '/' + p.key, p._id)) { giu.push(`${w} · ${name(r)}: OLMS có bản mới nhưng phần này được chỉnh theo từng trang (scripts/olms/sua.js), giữ bản trong app`); return keep(); }
         const q = check(p, w), n = (x) => x.pages.reduce((k, a) => k + (a.qs ? a.qs.length : 1), 0);
         if (n(q) < n(r) * 0.8) { giu.push(`${w} · ${name(r)}: bản mới ngắn hẳn (${n(q)} câu, đang có ${n(r)}), có thể đang sửa dở, giữ bản trong app`); return keep(); }
         N.bai[p._id] = { raw: p._raw, out: hash(q) }; if (hash(q) === hash(r)) return keep();
@@ -174,12 +175,12 @@ const repo = { R: { ...A.COURSE_SESSIONS, 'vstep-b1': A.VSTEP_SESSIONS }, P: A.P
 const cu = JSON.parse(JSON.stringify(repo));
 Object.values(repo.R).forEach((L) => L.forEach((s) => { if (s.src === 'olms' && !s.r) { s.r = dau(s.parts); thieuDau = 1; } }));
 const R = merge({ gen, repo: JSON.parse(JSON.stringify(repo)), moc, fixed, err: (g) => { try { return QT.owns(g.kind) || ['mc', 'match', 'order'].includes(g.kind) ? QT.err(g, {}) : []; } catch (e) { return ['sai cấu trúc']; } } });
-R.giu.unshift(...(gen.chua || []));
+R.giu = [...(gen.chua || []), ...new Set(R.giu)];
 /* Bài đang giữ được nhắc lại mỗi lượt tới khi OLMS sửa: hoạt động thiếu tranh, thiếu tiếng chỉ phát hiện ở lượt bài đổi, nên nhớ theo mã bài */
 {
   const con = {}, cu = moc.giu || {}, ten = {}; Object.values(gen.R).forEach((L) => L.forEach((s) => s.parts.forEach((p) => { ten[p._id] = p._raw; })));
   Object.keys(R.nho).forEach((id) => { con[id] = { raw: ten[id], ly: R.nho[id] }; });
-  Object.keys(cu).forEach((id) => { if (!con[id] && ten[id] === cu[id].raw) { con[id] = cu[id]; cu[id].ly.forEach((x) => { if (!R.giu.includes(x)) R.giu.push(x); }); } });
+  if (!process.env.LUAT_MOI) Object.keys(cu).forEach((id) => { if (!con[id] && ten[id] === cu[id].raw) { con[id] = cu[id]; cu[id].ly.forEach((x) => { if (!R.giu.includes(x)) R.giu.push(x); }); } });
   R.moc.giu = con;
 }
 R.moc.giuBam = H(R.giu);
