@@ -84,9 +84,7 @@
 
   /* Bài kiểm tra đầu vào làm ngay trong trang chọn lộ trình (anh 22/12/2026: "tận dụng khung bên phải làm kiểm tra luôn"): máy tính ở khung kết quả bên phải,
      điện thoại ngay dưới câu 3. Nhiều đề, mỗi lần lấy ngẫu nhiên một đề của kỳ thi đang chọn (GOAL.test.sets; exam trống = mọi kỳ thi). Bài đang làm nhớ trong phiên (TKEY) */
-  const ptSets = (ex) => { const T = G().test || {}; let L = (Array.isArray(T.sets) ? T.sets : A.GOAL_TEST_SETS || []).filter((x) => x && Array.isArray(x.questions) && x.questions.some((q) => q && q.q && Array.isArray(q.o)));
-    if (!L.length && Array.isArray(T.questions)) L = [{ id: 'mau', exam: '', name: 'Đề mẫu', questions: T.questions }];
-    const up = (x) => String(x || '').trim().toUpperCase(), M = L.filter((x) => up(x.exam) === up(ex)), all = L.filter((x) => !up(x.exam)); return M.length ? M : all.length ? all : L; };
+  const ptSets = (ex) => A.goalTestSets(G(), ex);
   /* Lưu theo từng kỳ thi: đổi kỳ thi giữa chừng rồi quay lại vẫn còn bài đang làm */
   const ptAll = () => { let m = null; try { m = JSON.parse(sessionStorage.getItem(TKEY) || 'null'); } catch (e) { m = null; } return m && typeof m === 'object' && !m.ans ? m : {}; };
   const ptSave = (v) => { const m = ptAll(); m[v.ex] = v; try { sessionStorage.setItem(TKEY, JSON.stringify(m)); } catch (e) { /* bỏ qua */ } };
@@ -97,7 +95,7 @@
   const ptSet = (v) => ptSets(v.ex).find((x) => x.id === v.set) || {};
   const ptQs = (v) => (ptSet(v).questions || []).filter((q) => q && q.q && Array.isArray(q.o));
   const ptScore = (v) => ptQs(v).filter((q, i) => v.ans[i] === +q.a).length;
-  const ptLevel = (v) => { const T = G().test || {}, LD = A.goalLadder(G(), A.goalData(), v.ex), n = ptQs(v).length, r = ptScore(v) / Math.max(1, n) * 100, c = T.cut || [40, 75]; return r < c[0] ? LD[0] : r < c[1] ? LD[1] || LD[0] : LD[2] || LD[LD.length - 1]; };
+  const ptLevel = (v) => A.goalTestLevel(G(), A.goalData(), v.ex, ptSet(v), v.ans).L;
   const ptHtml = (v, page) => {
     const T = G().test || {}, QS = ptQs(v), n = Object.keys(v.ans).length, SS = ptSets(v.ex), nS = SS.length, own = String(ptSet(v).exam || '').toUpperCase() === String(v.ex).toUpperCase();
     if (v.done) { const L = ptLevel(v); return `<div class="gl-tres"><span class="tag t-grn">${icon.check(13)} Đúng ${ptScore(v)}/${QS.length} câu</span><h3>${esc(fill(T.resTitle || 'Điểm bắt đầu gợi ý: {muc}', { muc: L[1] }))}</h3><p class="muted">${esc(T.resNote || 'Ước tính từ bài ngắn ngữ pháp, từ vựng, đọc; chưa kiểm nghe, nói, viết. Muốn chắc hơn, làm một đề Thi thử đủ 4 kỹ năng.')}</p><div class="gl-acts"><button type="button" class="btn b-r" data-gtuse="${esc(L[0])}">${esc(T.useBtn || 'Dùng kết quả này')}</button>${nS > 1 ? `<button type="button" class="btn b-o" data-gtredo>${esc(T.redoBtn || 'Làm đề khác')}</button>` : `<button type="button" class="btn b-o" data-gtredo>${esc(T.redoOne || 'Làm lại')}</button>`}</div></div>`; }
@@ -255,8 +253,9 @@
   A.goalUI = (examPick) => {
     let S = S0();
     if (examPick) { const e = exams().find((x) => x.toLowerCase() === String(examPick).toLowerCase()); if (e && e !== S.exam) { S.exam = e; S.goal = mineOf(e); S.now = ''; S.picks = null; S.plan = null; } }
-    const ans = () => ({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), hpd: +S.hpd, pace: S.pace, focus: S.focus, picks: S.picks, plan: S.plan });
-    const calc = () => { const R = A.goalRun(ans()); if (R.ok) { S.exam = R.exam; S.goal = R.goal; if (S.nowMode !== 'test') S.now = R.now; } return R; };
+    /* gw = đầu ra học viên muốn, gOut = đầu ra công thức vừa trả. Trình độ cao thì công thức đẩy đầu ra lên; trình độ về thấp thì phải về đúng mức học viên muốn (Fable bắt được ở form web 22/12/2026) */
+    const ans = () => ({ exam: S.exam, goal: S.gOut && S.goal === S.gOut ? S.gw : S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), hpd: +S.hpd, pace: S.pace, focus: S.focus, picks: S.picks, plan: S.plan });
+    const calc = () => { const a = ans(), R = A.goalRun(a); if (R.ok) { S.exam = R.exam; S.gw = a.goal; S.goal = S.gOut = R.goal; if (S.nowMode !== 'test') S.now = R.now; } return R; };
     const ui = {
       html() {
         const R = calc(); if (!R.ok) return '<div class="card pad">Chưa có khóa nào để gợi ý.</div>';
@@ -270,7 +269,7 @@
       },
       click(b) {
         if (b.dataset.gq) {
-          const q = b.dataset.gq, v = b.dataset.gv; S[q] = /^(hpd|when)$/.test(q) ? +v : v; S.undo = null; /* đổi câu hỏi: hoàn tác cũ không còn nghĩa */
+          const q = b.dataset.gq, v = b.dataset.gv; S[q] = /^(hpd|when)$/.test(q) ? +v : v; S.undo = null; if (q === 'exam' || q === 'goal') S.gOut = ''; /* đổi câu hỏi: hoàn tác cũ không còn nghĩa */
           S.tk = Object.assign({}, S.tk, { [q === 'whenMode' ? 'when' : q === 'nowMode' ? 'nowMode' : q]: 1 }); if (q === 'exam') { delete S.tk.goal; delete S.tk.now; }
           if (/^(exam|goal|now|nowMode|focus)$/.test(q)) { S.picks = null; S.plan = null; }
           if (q === 'exam') { S.goal = mineOf(v); S.now = ''; S.tested = ''; S.tOpen = false; }
