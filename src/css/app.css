@@ -4884,3 +4884,12 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 .gt-wrong{margin:10px 0;text-align:left}.gt-wrong summary{cursor:pointer;font-weight:600;padding:8px 0}.gt-wrong ol{margin:4px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:12px;font-size:14px}.gt-wrong p{margin:2px 0}
 .mq-tre{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--acT);border-radius:12px;padding:10px 12px;margin-top:8px}.mq-tre p{margin:0;flex:1 1 200px}
 @media (max-width:759px){.co-how-d{display:none}.co-how-m{display:inline}.co-pay{flex-direction:column}.co-pay .co-kv{order:-1;width:100%}.co-pay .co-qr{align-self:center}body:has(.od-w) .toasts,body:has(.co-pay) .toasts{top:auto;bottom:calc(var(--tabh,68px) + 14px)}}
+/* Vòng chấm 4: thanh chấm bài trên điện thoại tối đa hai nút (Xem câu sai, Tiếp tục), Làm lại là chữ nhẹ ở góc; dãy số câu xuống hàng, dãy dài thì mờ mép phải để biết còn nữa */
+@media (max-width:759px){
+  .card.quiz>.fb-bar>.btn.fb-lai{position:absolute;top:6px;right:8px;flex:none;width:auto;min-height:44px;padding:0 8px;background:none;border-color:transparent;box-shadow:none;color:inherit;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+  .card.quiz>.fb-bar:has(.fb-lai) .m strong{padding-right:84px}.card.quiz>.fb-bar.mini>.btn.fb-lai{display:none}
+  .lesson .rl-navw:not(.rl-sticky) .mk-nav{flex-wrap:wrap}
+  .lesson .rl-navw:not(.rl-sticky) .mk-nav:has(.mk-q:nth-child(15)){flex-wrap:nowrap;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:30px}
+}
+/* Nút biểu tượng đầu màn học trên điện thoại có nhãn ngắn dưới biểu tượng (Sổ tay, Câu sai) */
+@media (max-width:640px){.l-top .l-notes{flex-direction:column;gap:1px;padding:4px 6px;min-width:50px;line-height:1.1}.l-top .l-notes>span{display:block;font-size:11px;white-space:nowrap}.l-top .l-wrong{position:relative}.l-top .l-wrong i{position:absolute;top:-6px;right:-6px;font-size:11px;min-width:18px;height:18px;padding:0 4px}}

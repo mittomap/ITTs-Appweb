@@ -398,6 +398,7 @@
     return usable(steps(pg)).length ? 'all' : null;
   };
   A.tourPlan = plan;
+  A.tourWait = () => { if (A.ordSaid && A.ordSaid()) return true; if (A.ordOffs && A.ordOffs().length) return true; const S = A.store.get(), o = (S.orders || [])[0]; return !!(o && Date.now() - (+o.at || 0) < 2 * 864e5 && !Object.values(S.lessons || {}).some((L) => Object.values((L && L.parts) || {}).some((p) => p && p.res && Object.keys(p.res).length))); };
   const CHUA = '.mp-login, .mp-boot';
   let tapAt = 0; if (ADM) ['pointerdown', 'keydown'].forEach((k) => addEventListener(k, () => { tapAt = Date.now(); }, true));
   const auto = () => {
@@ -405,6 +406,8 @@
     if (root || !pg) return;
     if ((MP || ADM) && document.querySelector(CHUA)) return; /* Cổng Mentor, trang quản trị: chưa đăng nhập thì chưa chạy tour */
     if (!ADM && !MP && !force && A.auth && A.auth.guest) return; /* khách (chưa đăng nhập): màn khách gọn, không tự chạy tour; đăng nhập rồi mới chạy */
+    /* Đơn đang chờ xác nhận hoặc vừa mua (2 ngày) mà chưa học bài nào: để học viên lo xong đơn, vào học rồi tour mới chạy */
+    if (!ADM && !MP && !force && A.tourWait && A.tourWait()) return;
     if (navigator.webdriver && !Q.has('tour')) return;
     const t0 = Date.now();
     setTimeout(() => {

@@ -198,12 +198,14 @@
   A.planCard = () => {
     const days = A.examDays();
     if (days < 0 && days != null) return A.examAsk();
+    const aD = days == null ? askDate() : '';
+    if (aD) return `<section class="card pad pl-cta" data-tour-at="today">${cam('hi', 64)}<div><h3>${esc(A.uiTx('plAskT', { ngay: full(parse(aD)) }))}</h3><p class="muted">${esc(A.uiTx('plAskS'))}</p></div><a class="btn b-r" href="#/lo-trinh">${esc(A.uiTx('plAskBtn'))} ${icon.next(16)}</a></section>`;
     if (days == null) return `<section class="card pad pl-cta" data-tour-at="today">${cam('hi', 64)}<div><div class="eyebrow">Lộ trình đến ngày thi</div><h3>Đặt ngày thi để có lộ trình học riêng</h3><p class="muted">App chia sẵn việc cần làm mỗi ngày cho đến hôm thi, gồm buổi học, đề luyện cho kỹ năng còn yếu và thi thử. Nếu bạn lỡ một hôm, việc hôm đó được dời sang hôm sau.</p></div><a class="btn b-r" href="#/lo-trinh">Lập lộ trình ${icon.next(16)}</a></section>`;
     if (days === 0) return `<section class="card pad pl-cta" data-tour-at="today">${cam('happy', 64)}<div><div class="eyebrow">Hôm nay thi</div><h3>Chúc bạn thi thật tốt!</h3><p class="muted">Bạn nhớ ăn sáng, mang giấy tờ tùy thân và đến sớm 30 phút nhé. Bạn đã chuẩn bị rồi, tự tin lên!</p></div></section>`;
     const T = todayTasks(), n = T.filter(isDone).length, all = n === T.length;
     return `<section class="card pad pl-home" data-tour-at="today"><a class="pl-count" href="#/lo-trinh" aria-label="${days} ngày đến ngày thi, xem lộ trình"><b>${days}</b><small>ngày đến <br>ngày thi</small></a>
       <div class="pl-today"><div class="row"><div><div class="eyebrow">Hôm nay · ${short(parse(A.today()))}</div><h3>${all ? 'Xong hết việc hôm nay rồi!' : `Việc hôm nay (${n}/${T.length})`}</h3></div><a class="btn b-link" href="#/lo-trinh">Xem cả lộ trình ›</a></div>
-      <ul class="pl-list">${T.map((t) => taskRow(t, true)).join('')}</ul>${lateNote()}${missNote()}</div>${oddsBlock()}</section>`;
+      ${lateNote()}<ul class="pl-list">${T.map((t) => taskRow(t, true)).join('')}</ul>${missNote()}</div>${oddsBlock()}</section>`;
   };
 
   /* Bấm Đánh dấu xong cho việc không tự nhận biết được */
@@ -223,15 +225,18 @@
   }
 
   /* D: những gì đang chọn mà chưa bấm Lưu. Chỉ ghi vào lộ trình khi bấm nút (22/12/2026: trước đây chạm vào là lưu luôn) */
+  /* Hạn thi học viên đã trả lời lúc tư vấn (ngày cụ thể, hoặc số tuần tính từ hôm nay); chưa trả lời thì trống */
+  const askDate = () => { const S = A.goalState ? A.goalState.saved() : {}; if (!S || !S.exam) return ''; if (S.whenMode === 'date') return S.date > A.today() ? S.date : ''; return S.whenMode === 'range' && ((S.gf || {}).when || (S.tk || {}).when) && +S.when > 0 ? A.dayKey(addD(parse(A.today()), +S.when * 7)) : ''; };
+  const MINS = () => (A.rule('planMins') || [60]).map(Number); /* mặc định trùng các mức của Tư vấn (HPD, guest.js) */
   function settings(first, D) {
-    const p = prof(), pl = P(), mins = D.mins || minsOf(pl), wd = D.wd || pl.wd, S = A.goalState ? A.goalState.saved() : {};
-    if (first && D.examDate == null) { /* lấy sẵn hạn đã trả lời lúc tư vấn */ const w = S.exam && S.whenMode === 'range' && ((S.gf || {}).when || (S.tk || {}).when) ? +S.when : 0; const g = S.exam && S.whenMode === 'date' && S.date > A.today() ? S.date : w > 0 ? A.dayKey(addD(parse(A.today()), w * 7)) : ''; if (g) { D.examDate = g; D.goi = 1; } }
+    const p = prof(), pl = P(), mins = D.mins || minsOf(pl), wd = D.wd || pl.wd;
+    if (first && D.examDate == null) { /* lấy sẵn hạn đã trả lời lúc tư vấn */ const g = askDate(); if (g) { D.examDate = g; D.goi = 1; } }
     return `<section class="card pad stack" id="pl-set"><h2 style="font-size:18px">${first ? 'Lập lộ trình của bạn' : 'Cài đặt lộ trình'}</h2>
       <div class="form">
         <div class="field"><label for="pl-date">Ngày thi</label><input id="pl-date" type="date" data-pf="examDate" min="${A.today()}" value="${esc(D.examDate != null ? D.examDate : first ? '' : p.examDate)}">${D.goi ? `<small class="muted">${esc(A.uiTx('plFromAsk'))}</small>` : ''}</div>
         ${A.targetInputs('pl-target', 'data-pf', 'Mục tiêu', D)}
       </div>
-      <div class="field"><span class="pl-lb">Thời gian học mỗi ngày</span><div class="seg" role="group" aria-label="Thời gian học mỗi ngày">${[...new Set((A.rule('planMins') || [60]).map(Number).concat(mins))].sort((a, b) => a - b).map((m) => `<button data-dmins="${m}" aria-pressed="${mins === m}">${hm(m)}</button>`).join('')}</div></div>
+      <div class="field"><span class="pl-lb">Thời gian học mỗi ngày</span><div class="seg" role="group" aria-label="Thời gian học mỗi ngày">${[...new Set(MINS().concat(mins))].sort((a, b) => a - b).map((m) => `<button data-dmins="${m}" aria-pressed="${mins === m}">${hm(m)}</button>`).join('')}</div></div>
       <div class="field"><span class="pl-lb">Ngày học trong tuần</span><div class="seg pl-wd" role="group" aria-label="Ngày học trong tuần">${[1, 2, 3, 4, 5, 6, 0].map((d) => `<button data-dwd="${d}" aria-pressed="${wd.includes(d)}">${DOW[d]}</button>`).join('')}</div></div>
       <div><button type="button" class="btn b-r" data-plsave${first || Object.keys(D).length ? '' : ' disabled'}>${esc(A.uiTx('plSave'))}</button></div></section>`;
   }
@@ -254,7 +259,7 @@
       /* xếp thử với từng mức rồi mới gợi ý, để bấm là kịp thật */
       const thu = (m) => { const m0 = pl.mins; pl.mins = m; const r = project(td); if (m0 == null) delete pl.mins; else pl.mins = m0; return r.over.some((k) => /^s:/.test(k)) ? 0 : r.have >= r.need ? 2 : 1; };
       /* tight: các buổi xếp vừa nhưng chưa đủ giờ làm bài tập, thi thử theo công thức lúc tư vấn */
-      const tight = !sesOver && pj.have < pj.need, OP = !sesOver && !tight ? [] : (A.rule('planMins') || []).map(Number).sort((a, b) => a - b).filter((m) => m > minsOf(pl)).map((m) => [m, thu(m)]), up = (OP.find((x) => x[1] === 2) || (sesOver ? OP.find((x) => x[1]) : 0) || [0])[0], more = pl.wd.length < 7;
+      const tight = !sesOver && pj.have < pj.need, OP = !sesOver && !tight ? [] : MINS().sort((a, b) => a - b).filter((m) => m > minsOf(pl)).map((m) => [m, thu(m)]), up = (OP.find((x) => x[1] === 2) || (sesOver ? OP.find((x) => x[1]) : 0) || [0])[0], more = pl.wd.length < 7;
       /* chưa hỏi học từ chặng nào thì hỏi trước, chưa đếm quá tải của những chặng có thể không học */
       const need = !!(ex0 && A.startNeed && A.startNeed(ex0));
       const status = need ? '' : tight && up ? `<div class="pl-warn">${icon.bulb(15)}<div><span>${U('plTight')} ${U('plOverUp', { gio: hm(up) })}</span><div class="pl-fix"><button type="button" class="btn btn-sm b-o" data-pmins="${up}">${U('plFixMins', { gio: hm(up) })}</button></div></div></div>` : sesOver

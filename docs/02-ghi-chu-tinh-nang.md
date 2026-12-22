@@ -1392,3 +1392,16 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Trình soạn:** nút "Gửi đi xuất bản"; Xóa toàn bộ hoạt động nằm trong "Mẹo & việc khác".
 - **Phòng Mentor mở lỗi:** trang của Mentor báo `zx`, máy chủ trả `fix` theo phòng, học viên đang chờ thấy "Mentor đang sửa phòng" (`wlFix`, `wlEtaFix`).
 - **Kết thúc ca:** có màn tổng kết (giờ, số lượt đã gặp, người đang chờ ra sao) trước khi về ô nhập mã. Chữ sửa ở `mBye*`, `mEndAskNo`, `mEndAskMix`.
+
+## Phần học viên: sửa sau vòng chấm 4 (23/12/2026)
+
+- **Đơn chuyển thiếu:** ô số tiền, nút Chép, mã QR, ảnh QR lưu về và thanh đáy đều là số còn thiếu (`due`, checkout.js). Thẻ đơn hủy ghi lý do và số tiền đã hoàn (`A.ordOffMore`, chữ `ordOffWhy`, `ordOffBack`).
+- **Tour tự chạy** đợi tới khi học viên đã làm bài đầu tiên nếu có đơn đang chờ hoặc vừa mua trong 2 ngày (`A.tourWait`).
+- **Sổ câu sai:** làm lại đúng ngay trong buổi học thì câu chuyển sang Đã xong dù bài còn câu trống; câu sai mà lượt làm lại bỏ trống vẫn là câu sai.
+- **Câu chưa làm nói riêng:** "Đúng 2/3 câu đã làm, còn 7 câu chưa làm" (`lsSoBo`). Đề nộp trắng không có điểm, không vào điểm trung bình (`trang: 1`).
+- **Thanh chấm bài trên điện thoại:** tối đa hai nút, Tiếp tục là nút chính; Làm lại là chữ nhẹ ở góc. Dãy số câu xuống hàng, từ 15 câu thì mờ mép. Sổ tay, Câu sai có nhãn dưới biểu tượng.
+- **Kiểm tra đầu khóa:** nhận cả hai kiểu viết "khóa", "khoá" (`A.lessonIsEntry`), nên không còn khuyên 90%. Bé không nói "Lần đầu gặp" ở lượt làm lại.
+- **Gia hạn:** số tháng đặt sẵn tính theo phần lộ trình chưa học và hạn đang còn (`conLai`, account.js); đầu hộp ghi "Lộ trình APTIS · còn 92 ngày". Đang ở chặng cao nhất thì không mời học lên.
+- **Số tuần trang chặng** ghi thêm số tuần luyện đề (`A.goalMockWeeks`), cùng công thức với Tư vấn. Mức giờ học ở Lộ trình trùng Tư vấn (`planMins`: 30, 60, 90, 120, 180 phút).
+- **Trang chủ:** đang dở phần nào và còn mấy câu sai (`heroPart`, `heroWrong`); chưa đặt ngày thi mà đã trả lời tư vấn thì mời xác nhận ngày đó (`plAskT`); tài khoản mới có tiêu đề "Bắt đầu từ mục tiêu của bạn" (`heroNewT`); cảnh báo chưa kịp nằm trên việc hôm nay.
+- **Tên gọi khách:** mục "Học thử" (trước là Trải nghiệm); nút quay lại từ trang chặng ghi "Học phí". Tư vấn: bấm nhãn câu nào mở đúng câu đó, khi bỏ qua câu đã biết thì ghi "Còn n câu".

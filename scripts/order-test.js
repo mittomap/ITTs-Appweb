@@ -83,6 +83,11 @@ check(api('new', Object.assign({}, base, { id: 'ZZZ999', tok: tok() })).error ==
   const h1 = await p.evaluate(() => ({ the: !!document.querySelector('.od-w'), chua: /chưa mua khóa nào/i.test(document.body.innerText), ma: (document.querySelector('.od-w') || {}).innerText }));
   check(/đã chuyển/i.test(said || '') && h1.the && !h1.chua && /xác nhận/.test(h1.ma || ''), 'bấm Tôi đã chuyển khoản: Trang chủ có thẻ đơn (mã, ai xác nhận), không còn "chưa mua khóa nào"', { said, h1 });
   check(api('list', { key: KEY }).list[0].said > 0, 'quản trị thấy học viên đã báo chuyển');
+  /* Chuyển thiếu: mở lại đơn thì ô số tiền, nút Chép, mã QR, thanh đáy đều là số CÒN THIẾU */
+  { const d = L2.list[0], thieu = 29000; api('lack', { key: KEY, id: d.id, got: d.total - thieu }); await p.evaluate(() => App.ordPoll()); await p.waitForTimeout(1200);
+    const the = await p.evaluate(() => (document.querySelector('.od-w') || {}).innerText); await p.click('[data-ordwait]'); await p.waitForTimeout(800);
+    const m = await p.evaluate(() => ({ chep: document.querySelector('.co-kv [data-copy]').dataset.copy, o: document.querySelector('.co-kv-r').innerText, qr: document.querySelector('.co-qr img').src, luu: document.querySelector('[data-qrsave]').dataset.qrsave, day: document.querySelector('.co-bar b').textContent }));
+    check(/29\.000đ/.test(the || '') && m.chep === '29000' && /29\.000đ/.test(m.o) && /amount=29000\b/.test(m.qr) && m.luu === m.qr && /29\.000đ/.test(m.day), 'chuyển thiếu: xem lại đơn thấy đúng số còn thiếu ở mọi chỗ', { the, m }); await p.evaluate(() => { App.loc.hash = '#/'; }); await p.waitForTimeout(500); }
   api('paid', { key: KEY, id: L2.list[0].id });
   await p.waitForTimeout(9500);
   const done = await p.evaluate(() => ({ hash: App.loc.hash, own: window.App.COURSES.filter((c) => c.exam === 'VSTEP' && c.owned).length }));
@@ -90,9 +95,9 @@ check(api('new', Object.assign({}, base, { id: 'ZZZ999', tok: tok() })).error ==
   /* Đơn bị hủy: app nói rõ, cho đặt đơn mới. Quản trị mở lại đơn cũ rồi nhận tiền: vẫn mở được khóa */
   await p.evaluate(() => window.App.checkout({ cid: 'aptis-b2', plan: 'mo:2' })); await p.waitForTimeout(600); await p.evaluate(() => { const b = document.querySelector('[data-pay="bank"]'); if (b) b.click(); }); await p.waitForTimeout(200); await p.click('.co-bar .btn.b-r'); await p.waitForTimeout(1500);
   const o2 = api('list', { key: KEY }).list.find((x) => x.st === 'wait'); check(!!o2, 'đơn thứ hai vào máy chủ'); if (o2) {
-    api('off', { key: KEY, id: o2.id }); await p.waitForTimeout(9500);
-    const off = await p.evaluate(() => ({ bao: /đã được hủy/.test(document.body.innerText), qr: !!document.querySelector('.co-qr img'), nut: (document.querySelector('.co-bar .btn.b-r') || {}).innerText }));
-    check(off.bao && !off.qr && /Đặt đơn mới/.test(off.nut || ''), 'đơn bị hủy: báo rõ, cất mã QR, có nút Đặt đơn mới', off);
+    api('off', { key: KEY, id: o2.id, why: 'Khách đổi gói' }); await p.waitForTimeout(9500);
+    const off = await p.evaluate(() => ({ tx: document.body.innerText, bao: /đã được hủy/.test(document.body.innerText), qr: !!document.querySelector('.co-qr img'), nut: (document.querySelector('.co-bar .btn.b-r') || {}).innerText }));
+    check(off.bao && /Lý do: Khách đổi gói\./.test(off.tx) && !off.qr && /Đặt đơn mới/.test(off.nut || ''), 'đơn bị hủy: báo rõ, cất mã QR, có nút Đặt đơn mới', off);
     api('back', { key: KEY, id: o2.id }); await p.evaluate(() => { location.hash = '#/'; }); await p.reload(); await p.waitForTimeout(1500); await p.evaluate((x) => { window.App.MENTOR_ROOM.api = x; }, API);
     const k1 = await p.evaluate(() => ({ minh: !!document.querySelector('.od-w') || !!(window.App.ordWaits && window.App.ordWaits().length) || Object.keys(localStorage).filter((k) => /^itts-ord-wait/.test(k)).map((k) => localStorage[k]).join('').length > 5 })); check(k1.minh, 'tải lại trang: đơn đang chờ vẫn còn', k1);
     api('paid', { key: KEY, id: o2.id }); await p.waitForTimeout(12000); const own = await p.evaluate(() => window.App.COURSES.filter((c) => c.exam === 'APTIS' && c.owned).length); check(own >= 1, 'mở lại đơn rồi nhận tiền: khóa tự mở dù học viên đã rời trang thanh toán', own); }

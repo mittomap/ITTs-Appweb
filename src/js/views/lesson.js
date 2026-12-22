@@ -372,7 +372,7 @@
       }
       const soft = ['cards', 'speak', 'write'].includes(q.kind) || (QT(q.kind) && A.qt.soft(q, QX())) || readOnly(q);
       const pp = QT(q.kind) ? A.qt.partial(q, QX()) : null, ex1 = A.qt.exText ? A.qt.exText(q) : q.ex || '', mat = G.lost && !G.cu ? '<span class="xp-pill" style="background:#E03131">−1 tim</span>' : ''; /* ex1: lời giải không nhắc lại đáp án đã ghi. mat: Mini-test không trừ tim */
-      const lai = G.cu || (!soft && G.res !== true) || (pp && pp.right < pp.total) ? `<button class="btn b-o" data-act="lamlai">${icon.redo(16)} ${esc(UT('lsLamLai', 'Làm lại'))}</button>` : '';
+      const lai = G.cu || (!soft && G.res !== true) || (pp && pp.right < pp.total) ? `<button class="btn b-o${badQ(q).length ? ' fb-lai' : ''}" data-act="lamlai">${icon.redo(16)} ${esc(UT('lsLamLai', 'Làm lại'))}</button>` : '';
       if (G.rv) return `<div class="fb-bar ok"><div class="m">${cam('ok')}<div><strong>${esc((A.UI_TEXT || {}).tvRv || 'Ôn xong video!')}</strong><p>${pp.total ? `Lần này đúng ${pp.right}/${pp.total} câu. ` : ''}${esc((A.UI_TEXT || {}).tvRvX || 'Kết quả ghi nhận vẫn là lần làm đầu.')}</p></div></div>${lai}<button class="btn b-g" data-act="next">Tiếp tục</button></div>`;
       if (G.res === true) {
         const combo = ps.streak >= 3 && !soft;
@@ -413,15 +413,14 @@
       const h = footer(q, ps); if (!G.checked) return h;
       const pp = QT(q.kind) ? A.qt.partial(q, QX()) : null, bad = badQ(q).length, see = bad ? `<button type="button" class="btn b-o fb-see" data-act="seewrong">${esc(UT('lsSeeWrong', 'Xem câu sai'))}</button>` : '';
       const one = G.pt && (!pp || pp.total < 2) ? UT('ptTitle', 'Đúng {dung}/{tong} ý').replace(/ ý(?=[ .,]|$)/, ' ' + dv(q)).replace('{dung}', G.pt[0]).replace('{tong}', G.pt[1]) : pp && pp.total > 1 ? UT('lsFbQ', 'Đúng {dung}/{tong}').replace('{dung}', pp.right).replace('{tong}', pp.total) : A.selfMark(q) ? UT('lsFbDone', 'Đã làm xong') : G.res === true ? UT('lsFbOk', 'Đúng rồi') : UT('lsFbNo', 'Chưa đúng');
-      const yeu = bad && pp && pp.total > 1 && pp.right / pp.total < .5; /* đúng chưa tới nửa: nút chính là xem câu sai */
-      return h.replace('<div class="m">', () => `<button type="button" class="fb-1" data-act="fbopen" aria-label="${esc(one)}. ${esc(UT('lsFbMore', 'Mở lại nhận xét'))}">${esc(one)}</button><div class="m">`).replace(/(<button class="btn [^>]*data-act="next">)/, (m) => (yeu ? see.replace('b-o', 'b-r') + m.replace(/\bb-[rg]\b/, 'b-o') : see + m));
+      return h.replace('<div class="m">', () => `<button type="button" class="fb-1" data-act="fbopen" aria-label="${esc(one)}. ${esc(UT('lsFbMore', 'Mở lại nhận xét'))}">${esc(one)}</button><div class="m">`).replace(/(<button class="btn [^>]*data-act="next">)/, (m) => see + m);
     }
     function quiz() {
       const p = part(), ps = PS(L.part), T = p.pages.length;
       const head = '';
       if (ps.qi >= T) {
         const score = A.ptSum(ps.res, ps.pt), r = score / T, last = L.part === NP - 1, pass = r >= PASS - EPS, passB = scoreOf(L.part) >= PASS - EPS; /* passB: kết quả đang ghi nhận đã đạt mốc */
-        const t = A.partTally(p, ps, true), rate = t.n ? (t.ok + t.pt) / t.n : 1, bad = t.n - t.ok, dung = (x) => esc(UT('lsSo', 'Bạn đúng {dung}/{tong} câu').replace('{dung}', x.ok).replace('{tong}', x.n));
+        const t = A.partTally(p, ps, true), rate = t.n ? (t.ok + t.pt) / t.n : 1, bad = t.n - t.ok, dung = (x) => (x.skip ? esc(A.uiTx('lsSoBo', { dung: x.ok, lam: x.n - x.skip, con: x.skip })) : esc(UT('lsSo', 'Bạn đúng {dung}/{tong} câu').replace('{dung}', x.ok).replace('{tong}', x.n))); /* câu để trống nói riêng, không nằm trong mẫu số */
         const chips = `${ps.xp ? `<span style="color:#9A5B00;background:#FFF4E0">+${ps.xp} XP</span>` : ''}${ps.best > 1 ? `<span style="color:#B03A0A;background:#FFE8DC">Đúng ${ps.best} lần liền</span>` : ''}`;
         if (ps.top) {
           /* Đang có lượt làm lại (docs/10 mục 27): chưa có danh hiệu, lời khen/chê; làm hết mọi hoạt động thì hỏi ghi nhận lần nào, còn sót thì mời làm tiếp hoặc bỏ lượt */
@@ -443,15 +442,15 @@
         if (isNew && !had[rk.title]) { had[rk.title] = key; store.save(); }
         /* Bài kiểm tra đầu khóa đo sức học lúc vào: giữ điểm lần đầu, không khuyên 90%, không trao danh hiệu; dưới một nửa thì gợi ý chặng dưới */
         const dau = A.lessonIsEntry(p), chuaLam = t.skip || 0;
-        if (dau && !ps.first && t.n && !t.todo) { ps.first = [t.ok, t.n]; store.save(); }
+        if (dau && !ps.first && t.n > chuaLam && !t.todo) { ps.first = [t.ok, t.n - chuaLam]; store.save(); }
         const F1 = dau && ps.first, yeu = F1 && F1[0] / F1[1] < .5, duoi = yeu ? A.lowerCourse(CID) : null, sai = Math.max(0, bad - chuaLam);
-        const say = t.todo ? UT('lsTodoX', 'Bạn làm nốt để biết mình nắm phần này tới đâu nhé.') : dau ? (yeu ? (duoi ? UT('lsDauYeu', 'Bạn nên xem qua khóa {khoa} trước, học khóa này sẽ đỡ hụt hơn.').replace('{khoa}', A.courseName(duoi)) : UT('lsDauYeu0', 'Đây là mức lúc bắt đầu. Bạn học chậm các buổi đầu và xem kỹ lời giải nhé.')) : UT('lsDau', 'Đây là mức lúc bắt đầu. Học hết khóa, bạn so lại để thấy mình tiến tới đâu.')) : !t.n ? UT('lsSelfDone', 'Phần này bạn tự chấm nên app không tính câu đúng, sai.') : !bad ? '' : !sai ? UT('lsBoDung', 'Các câu đã làm đều đúng. Còn {n} câu chưa làm.').replace('{n}', chuaLam) : pass || passB ? UT('lsSome', 'Bạn đạt mốc rồi. Vẫn còn {n} câu sai, làm lại cho chắc nhé.').replace('{n}', sai) : UT('lsNeed', 'Bạn nên làm đúng từ {pct}% rồi hãy sang phần sau. Muốn học tiếp ngay cũng được.').replace('{be}', A.bName ? A.bName() : 'Bé').replace('{pct}', A.passPct());
+        const say = t.todo ? UT('lsTodoX', 'Bạn làm nốt để biết mình nắm phần này tới đâu nhé.') : dau ? (yeu ? (duoi ? UT('lsDauYeu', 'Đây là mức bạn đang có. Bạn xem qua khóa {khoa} trước thì học khóa này đỡ hụt hơn.').replace('{khoa}', A.courseName(duoi)) : UT('lsDauYeu0', 'Đây là mức bạn đang có. Bạn học chậm các buổi đầu và xem kỹ lời giải nhé.')) : UT('lsDau', 'Đây là mức bạn đang có. Học hết khóa, bạn so lại để thấy mình tiến tới đâu.')) : !t.n ? UT('lsSelfDone', 'Phần này bạn tự chấm nên app không tính câu đúng, sai.') : !bad ? '' : !sai ? UT('lsBoDung', 'Các câu đã làm đều đúng. Còn {n} câu chưa làm.').replace('{n}', chuaLam) : pass || passB ? UT('lsSome', 'Bạn đạt mốc rồi. Vẫn còn {n} câu sai, làm lại cho chắc nhé.').replace('{n}', sai) : UT('lsNeed', 'Bạn nên làm đúng từ {pct}% rồi hãy sang phần sau. Muốn học tiếp ngay cũng được.').replace('{be}', A.bName ? A.bName() : 'Bé').replace('{pct}', A.passPct());
         const title = t.todo ? esc(UT('lsTodo', 'Bạn còn {n} hoạt động chưa làm').replace('{n}', t.todo)) : t.n ? dung(t) : esc(UT('lsPartDone', 'Bạn đã làm xong phần này'));
         const nextB = (cls) => `<button class="btn ${cls}" data-act="nextpart">${last ? 'Sang Tự đánh giá' : 'Sang phần ' + (L.part + 2)}</button>`;
         const redoB = (cls) => (bad ? `<button class="btn ${cls}" data-act="redo">${icon.redo(16)} ${esc(!chuaLam ? UT('lsRedoN', 'Làm lại {n} câu sai').replace('{n}', sai) : !sai ? UT('lsRedoBo', 'Làm nốt {n} câu').replace('{n}', chuaLam) : UT('lsRedoCa', 'Làm {n} câu sai và chưa làm').replace('{n}', bad))}</button>` : '');
         const main = t.todo ? 'todo' : pass || !bad || dau ? 'next' : 'redo', phuT = main === 'next' ? redoB('b-o') : nextB('b-o'); /* một nút chính, một nút phụ, còn lại là chữ nhẹ */
-        return head + `<div class="card quiz"><div class="end">${cam(t.todo || (dau && yeu) ? 'think' : pass ? (bad ? 'happy' : 'win') : rate >= 0.5 ? 'think' : 'sad', 96)}<h3>${title}</h3>${t.todo && t.n ? `<p>${dung(t)} đã làm.</p>` : ''}
-          ${F1 && (F1[0] !== t.ok || F1[1] !== t.n) ? `<p class="muted">${esc(UT('lsDau1', 'Lần đầu bạn đúng {a}/{b} câu.').replace('{a}', F1[0]).replace('{b}', F1[1]))}</p>` : ''}
+        return head + `<div class="card quiz"><div class="end">${cam(t.todo || (dau && yeu) ? 'think' : pass ? (bad ? 'happy' : 'win') : rate >= 0.5 ? 'think' : 'sad', 96)}<h3>${title}</h3>${t.todo && t.n ? `<p>${dung(t)}${t.skip ? '' : ' đã làm'}.</p>` : ''}
+          ${F1 && (F1[0] !== t.ok || F1[1] !== t.n - chuaLam) ? `<p class="muted">${esc(UT('lsDau1', 'Lần đầu bạn đúng {a}/{b} câu.').replace('{a}', F1[0]).replace('{b}', F1[1]))}</p>` : ''}
           ${isNew && !dau ? `<p class="end-rank">${icon.award ? icon.award(16) : ''} ${esc(UT('lsRank', 'Xếp loại phần này'))}: <b>${esc(rk.title)}</b></p>` : ''}
           <div class="bd-say end-say"><p>${A.buddyName()}: ${say ? esc(say) : A.line('win', t.ok)}</p></div>
           ${t.n ? `<div class="bar" style="width:min(100%,480px);height:12px"><i style="width:${Math.floor(rate * 100)}%"></i></div>` : ''}${chips ? `<div class="chips">${chips}</div>` : ''}
@@ -475,7 +474,7 @@
       const redoTag = L.redoN ? `<span class="tag t-amb q-redo">Làm lại câu sai${L.redoN > 1 ? ` ${L.redoAt}/${L.redoN}` : ''}</span>` : ps.redo && ps.redo.includes(ps.qi) ? `<span class="tag t-amb q-redo">Làm lại câu sai${ps.redo.length > 1 ? ` ${ps.redo.indexOf(ps.qi) + 1}/${ps.redo.length}` : ''}</span>` : '';
       const actB = `<div class="qb-acts">${A.askBtn('data-act="askmentor"')}${A.reportBtn({ where: `Buổi ${S.no} · Phần ${L.part + 1} (${part().name}) · Hoạt động ${ps.qi + 1}`, key: CID === A.MAIN_COURSE ? 'VSTEP_SESSIONS' : 'COURSE_SESSIONS', path: (CID === A.MAIN_COURSE ? [] : [CID]).concat([SS.indexOf(S), 'parts', L.part, 'pages', ps.qi]) })}</div>`;
       const acts = ph ? `<div class="q-more">${kindTag}${actB}</div>` : '';
-      const meo = A.lessonTips(p, q, G.checked).length > 0, bub = G.checked || meo ? '' : (A.hintSay ? A.hintSay((ps.qi === 0 && (noHeart(p) || (!/[,&]/.test(p.name || '') /* phần gộp nhiều kỹ năng: nói theo dạng bài đang mở */ && hopKyNang((A.HINTS || []).find((h) => h && h.id === 'part:' + partKey(p)), q))) ? ['part:' + partKey(p)] : []).concat(hk && !noHeart(p) && !(ph && q.kind === 'passage' && A.qt.haiThe(q)) ? 'kind:' + hk : []), /* lời theo dạng câu có nói mất tim, không đúng ở Mini-test */ sid + ':' + L.part + ':' + ps.qi, p.name) : '') || (ph ? '' : A.buddySay('think', ps.qi + L.part));
+      const meo = A.lessonTips(p, q, G.checked).length > 0, bub = G.checked || meo || ps.again || ps.redo || L.redoN ? '' : (A.hintSay ? A.hintSay((ps.qi === 0 && (noHeart(p) || (!/[,&]/.test(p.name || '') /* phần gộp nhiều kỹ năng: nói theo dạng bài đang mở */ && hopKyNang((A.HINTS || []).find((h) => h && h.id === 'part:' + partKey(p)), q))) ? ['part:' + partKey(p)] : []).concat(hk && !noHeart(p) && !(ph && q.kind === 'passage' && A.qt.haiThe(q)) ? 'kind:' + hk : []), /* lời theo dạng câu có nói mất tim, không đúng ở Mini-test */ sid + ':' + L.part + ':' + ps.qi, p.name) : '') || (ph ? '' : A.buddySay('think', ps.qi + L.part));
       return head + `<div class="card quiz">
         <div class="qtop"><a class="nav q-exit" href="#/khoa-hoc/${CID}" aria-label="${esc((A.UI_TEXT || {}).lsExit || 'Thoát về trang khóa học, kết quả vẫn được giữ')}" title="${esc((A.UI_TEXT || {}).lsExit || 'Thoát về trang khóa học, kết quả vẫn được giữ')}">${X}<span aria-hidden="true">${esc((A.UI_TEXT || {}).lsExitShort || 'Thoát')}</span></a>
           <div class="bar big" role="progressbar" aria-label="Tiến trình phần" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
@@ -545,19 +544,21 @@
       if (pt) ps.pt[ps.qi] = pt; else delete ps.pt[ps.qi]; /* theo lần làm mới nhất, cùng cách với ps.res */
       ps.res[ps.qi] = right; G.checked = true; G.res = right; G.pt = pt; drClear(tvKey());
       /* Đếm theo câu (A.partTally): số câu đúng, câu nào sai, hoạt động tự chấm. Đang làm lại riêng câu sai thì gộp với các câu đã đúng từ trước */
-      const F = full(), pq = !soft && q.kind !== 'passage' && A.qt.owns(q.kind) ? A.qt.partial(q, QX()) : null, idx = q._o || (q.qs || []).map((_, i) => i), trong = (k) => !A.qt.filled(q.qs[k], QX().sub[k]) && !A.qt.done(q.qs[k], QX().sub[k]), P = q.kind === 'passage' && !soft, bad = P ? idx.filter((_, k) => !A.qt.grade(q.qs[k], QX().sub[k]) && !trong(k)) : [], bo = P ? idx.filter((_, k) => trong(k)).concat(q._o && (ps.qb || {})[ps.qi] ? ps.qb[ps.qi].filter((i) => !q._o.includes(i)) : []).sort((a, b) => a - b) : []; /* bo: câu để trống, đếm riêng là chưa làm, không vào Sổ câu sai, không trừ tim */
+      const F = full(), pq = !soft && q.kind !== 'passage' && A.qt.owns(q.kind) ? A.qt.partial(q, QX()) : null, idx = q._o || (q.qs || []).map((_, i) => i), trong = (k) => !A.qt.filled(q.qs[k], QX().sub[k]) && !A.qt.done(q.qs[k], QX().sub[k]), P = q.kind === 'passage' && !soft, saiCu = q._o ? ((ps.qw || {})[ps.qi] || []).slice() : [], con = (k) => trong(k) && saiCu.includes(idx[k]), moi = P && idx.some((_, k) => !A.qt.grade(q.qs[k], QX().sub[k]) && !trong(k)), bad = P ? idx.filter((_, k) => con(k) || (!A.qt.grade(q.qs[k], QX().sub[k]) && !trong(k))) : [], bo = P ? idx.filter((_, k) => trong(k) && !con(k)).concat(q._o && (ps.qb || {})[ps.qi] ? ps.qb[ps.qi].filter((i) => !q._o.includes(i)) : []).sort((a, b) => a - b) : []; /* con: câu sai từ lượt trước mà lượt làm lại này để trống thì vẫn là câu sai. bo: câu để trống, đếm riêng là chưa làm, không vào Sổ câu sai, không trừ tim */
       ['qn', 'qw', 'qb', 'sf'].forEach((k) => { ps[k] = ps[k] || {}; delete ps[k][ps.qi]; });
       if (soft) ps.sf[ps.qi] = 1; else ps.qn[ps.qi] = q.kind === 'passage' ? [F.qs.length - bad.length - bo.length, F.qs.length] : q.kind === 'tvideo' && pq && pq.total ? [pq.right, pq.total] : [right ? 1 : 0, 1];
       if (bad.length) ps.qw[ps.qi] = bad;
       if (bo.length) ps.qb[ps.qi] = bo; G.bo = P ? q.qs.filter((_, k) => trong(k)).length : 0;
       let g = G; /* làm lại riêng câu sai: ghép với các câu đã đúng trước đó, để sổ câu sai và lần mở lại đều đủ cả bài */
       if (!soft) {
-        if (q._o) { const e = (L.wrong || {})[L.part + ':' + ps.qi], old = e && Array.isArray(e.x) && e.x.length === F.qs.length ? JSON.parse(JSON.stringify(e.x)) : A.qt.fresh(F).sub; q._o.forEach((i, k) => { old[i] = QX().sub[k]; }); g = Object.assign({}, G, { x: Object.assign({}, G.x, { sub: old }) }); }
-        if (A.mistakes && !(P && !bad.length && bo.length)) A.mistakes.record(sid, L.part, ps.qi, F, right || (P && !bad.length), g, P ? bad.length > 0 : some, pt); /* chỉ còn câu để trống: chưa làm, không ghi vào sổ */
+        if (q._o) { const e = (L.wrong || {})[L.part + ':' + ps.qi], old = e && Array.isArray(e.x) && e.x.length === F.qs.length ? JSON.parse(JSON.stringify(e.x)) : A.qt.fresh(F).sub; q._o.forEach((i, k) => { if (!con(k)) old[i] = QX().sub[k]; }); g = Object.assign({}, G, { x: Object.assign({}, G.x, { sub: old }) }); }
+        const so = (L.wrong || {})[L.part + ':' + ps.qi], lan = so && so.n; /* làm lại đúng hết câu sai thì sổ chuyển sang Đã xong dù còn câu để trống */
+        if (A.mistakes && !(P && !bad.length && bo.length && !(so && so.st === 'open'))) A.mistakes.record(sid, L.part, ps.qi, F, right || (P && !bad.length), g, P ? bad.length > 0 : some, pt); /* chỉ còn câu để trống: chưa làm, không ghi vào sổ */
+        if (P && lan && bad.length && !moi) L.wrong[L.part + ':' + ps.qi].n = lan; /* lượt này không sai thêm câu nào */
       }
       kqSave(F, g);
       if (!soft) { ps.streak = right ? ps.streak + 1 : 0; ps.best = Math.max(ps.best, ps.streak); }
-      const lam = P && bo.length ? q.qs.reduce((t, x, k) => { if (trong(k)) return t; const z = A.qt.raw(x, QX().sub[k]); return [t[0] + z.r, t[1] + z.n]; }, [0, 0]) : pt; /* mất tim xét trên các câu đã làm */
+      const lam = P && q.qs.some((_, k) => trong(k)) ? q.qs.reduce((t, x, k) => { if (trong(k)) return t; const z = A.qt.raw(x, QX().sub[k]); return [t[0] + z.r, t[1] + z.n]; }, [0, 0]) : pt; /* mất tim xét trên các câu đã làm */
       G.lost = !right && !noHeart(part()) && !(P && !bad.length) && !(lam && lam[1] && lam[0] / lam[1] * 100 >= A.rule('partialKeep') - 1e-6);
       G.gain = right && was ? 0 : right ? (gain != null ? gain : A.xpRule('right') + (ps.streak >= 3 ? A.xpRule('combo') : 0)) : pt && first && !G.lost ? Math.floor((gain != null ? gain : A.xpRule('right')) * pt[0] / pt[1]) : 0; /* đúng một phần: XP theo phần, chỉ lần làm đầu và khi đạt mốc giữ tim (không vừa thưởng vừa trừ tim). Hoạt động đã từng đúng thì làm lại không cộng XP nữa */
       ps.xp += G.gain; store.addXP(G.gain);
