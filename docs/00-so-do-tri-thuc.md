@@ -62,21 +62,17 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 
 ## 6. Docs dùng cho mọi luồng
 
+Docs riêng của luồng ghi ở cuối file luồng.
+
 | Loại việc | Đọc |
 |---|---|
 | **Trước khi báo xong mọi việc** | **docs/checklist-dong-bo.md** (Danh sách việc kèm theo: đổi X → làm kèm Y → kiểm bằng Z, mẫu báo cáo; web, fanpage ở file cùng tên của repo web) |
 | Mọi việc giao diện (app, admin, Cổng Mentor) | docs/10 (nguyên tắc), docs/09 (cách audit, `float-audit.js`) |
-| Buổi Mentor qua Zoom: trạng thái, chữ, nút, đồng hồ, thông báo hai phía (Cổng Mentor + Hỏi Mentor) | **docs/11-ma-tran-buoi-mentor.md** (ma trận tình huống × thành phần × hai phía, nguồn trạng thái, độ trễ), docs/10 mục 24 (thông báo), docs/07 (đặc tả) |
 | Viết, sửa chữ (app, admin, tour, Sổ tay) | docs/10 mục 19 (giọng văn The Tutors) + `docs/giong-van.md` của repo web |
 | Tìm một tính năng đã làm, lý do, file | docs/02 (`grep -n` theo tên tính năng) |
 | Build, test, đẩy, artifact, CI, sự cố trang trắng, `localStorage` | docs/03 (mục 3, 4, 5, 5a, 8, 9) |
-| Tour, mẹo lần đầu; hướng dẫn quản trị; danh hiệu | docs/03 mục 11, 12, 13 |
 | Việc dev còn phải triển khai (máy chủ, thanh toán, đăng nhập... theo mức P0 đến P3) | `docs/04-viec-can-trien-khai.md`; việc dở ghi nhanh 17-18/12 (chờ anh chốt kiểu trang Khóa học, đăng nhập demo...) ở `docs/04-viec-dev-con-lam.md` |
-| Nhập nội dung từ Word / Excel / PDF | docs/05 + skill `itts-import-noi-dung` |
-| Soạn / sửa nội dung buổi các khóa | docs/06, `node scripts/check-sessions.js` |
-| Hỏi Mentor qua Zoom | docs/07 (đặc tả), docs/08 (nối Zoom, Apps Script) |
 | Trạng thái bàn giao, nơi đang chạy | docs/01 |
-| Sale gửi chính sách khóa học mới; đổi thông tin khóa | `docs/chinh-sach-khoa-hoc.md` + `docs/checklist-dong-bo.md` dòng "Sale gửi chính sách khóa học mới" |
 
 ## 7. Tiền tố class
 
