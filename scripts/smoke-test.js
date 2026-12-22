@@ -405,6 +405,24 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     check(ok && !bad.length, `${vp.width}px Luyện tập, Tiến độ: Điểm mạnh, yếu ở Tiến độ (${rows} dạng) không đè, không tràn, chưa đủ câu không hiện %; Luyện tập thanh lọc sát danh sách (${lt.next}), bấm Nghe thì lọc đúng (${after.nghe}) và trang đứng yên (${after.still}) ${bad.slice(0, 4).join(' | ')}`);
     await p.close();
   }
+  /* Đề luyện Tổng hợp (22/12/2026): mục lọc thấy được trên mọi cỡ màn, làm hết một đề, bài dở còn sau khi tải lại, câu sai vào sổ, không trùng câu với Thi thử */
+  for (const vp of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+    const p = await b.newPage({ viewport: vp }), er = []; p.on('pageerror', (e) => er.push(e.message)); await p.route(/script\.google\.com/, () => {});
+    await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(700);
+    const chip = await p.evaluate(() => { const r = document.querySelector('#pr-filter [data-filter="mixed"]'), q = r && r.getBoundingClientRect(); return !!q && q.left >= 0 && q.right <= innerWidth; });
+    const dup = await p.evaluate(() => { const all = JSON.stringify(App.MOCKS); return App.PRACTICE.filter((t) => t.skill === 'mixed').reduce((o, t) => o.concat(t.blocks.reduce((x, B) => x.concat((B.qs || []).map((q) => q.audio), (B.passage || {}).text, B.prompt), [])), []).filter((x) => x && x.length > 40 && all.includes(JSON.stringify(x).slice(1, -1))).length; });
+    const T = await p.evaluate(() => { const t = App.PRACTICE.find((x) => x.skill === 'mixed' && App.examOf(x) === 'VSTEP' && App.courseOfT(x) === 'vstep-b1'); return { id: t.id, url: App.url.exam(t.id, true), n: t.blocks.length }; });
+    await p.goto(BASE + T.url); await p.waitForTimeout(500);
+    await p.evaluate(() => document.querySelector('.mx-list [data-mix="0"]').click()); await p.evaluate(() => { const q = App.PRACTICE.find((x) => x.skill === 'mixed' && App.courseOfT(x) === 'vstep-b1').blocks[0].qs[0]; document.querySelectorAll('.opts')[0].children[(q.a + 1) % 4].click(); });
+    await p.waitForTimeout(600); await p.reload(); await p.waitForTimeout(700);
+    const stay = await p.evaluate(() => !!document.querySelector('.mx-run .opts')); await p.goBack(); await p.waitForTimeout(400); /* F5 ở lại đúng phần; Quay lại của trình duyệt về danh sách phần */
+    const kept = stay && await p.evaluate(() => /Đang làm/.test(document.querySelector('.mx-list [data-mix="0"]').innerText));
+    for (let i = 0; i < T.n; i++) { await p.evaluate((i) => document.querySelector('.mx-list [data-mix="' + i + '"], .mx-bar [data-mix="' + i + '"]').click(), i); await p.evaluate(() => { for (let k = 0; k < 9; k++) { const s = document.querySelector('[data-act="snext"], [data-act="submit"]'); if (s) s.click(); } }); await p.waitForTimeout(150); }
+    await p.evaluate(() => document.querySelector('.mx-foot [data-mix="-1"]').click()); await p.waitForTimeout(200);
+    const fin = await p.evaluate((id) => ({ t: App.store.get().tests.filter((x) => x.id === id && x.skill === 'mixed' && x.score10 != null).length, w: App.wbook.count('p', id) }), T.id);
+    check(chip && !dup && kept && fin.t === 1 && fin.w >= 1 && !er.length, `${vp.width}px đề Tổng hợp: nút lọc trong màn (${chip}), không trùng câu Thi thử (${dup}), giữ bài dở (${kept}), xong đề ghi 1 kết quả (${fin.t}), câu sai vào sổ (${fin.w}) ${er.slice(0, 2).join(' | ')}`);
+    await p.close();
+  }
   /* Cổng Mentor: màn đăng nhập căn giữa ở mọi cỡ màn (lỗi 16/12/2026: dồn vào cột 260px bên trái), máy chủ treo thì sau 6 giây vẫn hiện ô nhập token */
   for (const vp of [{ width: 1280, height: 800 }, { width: 1920, height: 1080 }, { width: 390, height: 844 }]) {
     const p = await b.newPage({ viewport: vp }); await p.route(/script\.google\.com/, () => {});

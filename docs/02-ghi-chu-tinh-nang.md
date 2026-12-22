@@ -71,10 +71,21 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Mô tả:** Đề rút gọn Đọc, Nghe, Viết, Nói (APTIS thêm **Core**: ngữ pháp, từ vựng); làm có bấm giờ hoặc không bấm giờ (`/khong-bam-gio`); Nghe nghe một lần khi bấm giờ (APTIS ghi chú được nghe tối đa 2 lần); Viết có tiêu chí và bài mẫu; Nói có đồng hồ chuẩn bị / nói và câu trả lời mẫu (trường `sample` của từng phần).
 - **Chia theo kỳ thi và khóa:** hàng nút VSTEP / APTIS (mặc định theo kỳ thi của khóa đang học), rồi lọc kỹ năng; đề xếp thành nhóm theo khóa (trường `course`, thiếu thì suy theo kỳ thi + trình độ, giống trang soạn), khóa đang học lên đầu. Đề APTIS và VSTEP A2 không quy đổi bậc VSTEP, không tính vào thống kê dạng câu và Luyện nhanh (`A.isV35`).
 - **Gọn trên điện thoại (16/12/2026):** ở bộ lọc Tất cả, mỗi khóa chỉ hiện vài đề đầu (điện thoại 3, máy tính 6), nút **Xem đủ N đề** / **Thu gọn** như danh sách buổi ở trang khóa học. Lọc theo một kỹ năng thì hiện hết.
-- **Hiện có:** VSTEP B1 15 đề, B2 6, Luyện đề 8, A2 7; APTIS A2 10, B1 11, B2 11 (khóa B1 Fast Track dùng chung bộ B1). Đường dẫn Core: `#/luyen-tap/core/<mã đề>`.
+- **Hiện có (chưa tính Tổng hợp):** VSTEP B1 15 đề, B2 14, A2 7; APTIS A2 10, B1 11, B2 11 (khóa B1 Fast Track dùng chung bộ B1). Đường dẫn Core: `#/luyen-tap/core/<mã đề>`.
 - **File chính:** `src/js/views/practice.js`, dữ liệu `src/js/data/practice.js`, `practice2.js`, `extra.js`, `practice-aptis.js` (APTIS + VSTEP A2).
 - **Dữ liệu:** bài làm dở `localStorage['itts-exam-<mã đề>']` (thêm `-l` khi không bấm giờ), lựa chọn bấm giờ `itts-timer-per`, kết quả `S.tests` (50 bài gần nhất).
 - **Giới hạn:** chấm Viết/Nói chưa có giáo viên hoặc AI.
+
+### 3b. Đề luyện Tổng hợp (22/12/2026, anh: "thiếu luyện tập tổng hợp, tức là các dạng đề luyện"; "đề luyện khác đề thi thử")
+- **Mô tả:** mục **Tổng hợp** cuối hàng lọc ở Luyện tập. Một đề trộn nhiều dạng bài (Nghe, Đọc, Viết, Nói; APTIS thêm Core) quanh một chủ đề, làm từng phần theo thứ tự tùy ý.
+- **Khác Thi thử:** không bấm giờ (thẻ không có ô Bộ đếm), xem đáp án ngay từng câu, không đủ số câu như đề thật, không khóa phần đã làm. Câu hỏi không lấy từ `A.MOCKS`. Không bán riêng, quyền mở như mọi đề luyện (`A.guestCan('p', ...)`).
+- **Bộ mẫu:** 8 đề (VSTEP A2 1, B1 2, B2 2; APTIS A2, B1, B2 mỗi bậc 1) ở `src/js/data/practice-mix.js`, trung tâm nên đọc lại trước khi dùng chính thức.
+- **Dữ liệu:** `{ skill: 'mixed', blocks: [{ skill, title, note, ...như đề một kỹ năng }] }`. Bài làm giữ trong hồ sơ học viên `S.mix[<đề>] = { p, fin }`; xong mọi phần mới ghi một kết quả vào `S.tests` (điểm thang 10 theo câu máy chấm được). Câu sai vào Sổ câu sai Luyện tập, khóa `<đề>~<phần>:<câu>` (`A.practiceOf` tìm lại phần). Câu Đọc, Nghe VSTEP tính vào thống kê dạng câu; chưa vào ngân hàng Luyện nhanh.
+- **Làm lại, làm dở:** làm lại một phần hay cả đề đều hỏi trước; xong thì ghi thêm một kết quả, kết quả cũ giữ trong lịch sử. Đề đang làm dở lên đầu nhóm ngoài danh sách; khóa hết hạn vẫn mở lại được đề đã làm dở (`A.testDone`). Quay lại từ đề về đúng bộ lọc cũ. Phần Viết, Nói để trống ghi "Bỏ qua". Màn kết quả chỉ ra phần đúng thấp nhất.
+- **Kèm theo cho mọi bài Nói ở Luyện tập:** xong phần Nói xem lại được từng câu hỏi và câu mẫu; bỏ câu "nghe lại phần ghi âm" vì màn này không ghi âm (`UI_TEXT.spkDone`).
+- **Lộ trình đến ngày thi:** xếp đề Tổng hợp sau mỗi vòng đủ 4 kỹ năng.
+- **Admin:** trình soạn › Luyện tập › khóa › Tổng hợp (`#/soan/luyen-tap/mixed/<đề>/<phần>/<câu>`). Chữ ở `UI_TEXT.mix*`, `prIntro*`. Nháp cũ chưa có đề Tổng hợp nào thì tự thêm bộ mẫu (xóa hết thì bộ mẫu hiện lại, nên giữ ít nhất một đề).
+- **File chính:** `src/js/views/mix.js`, `A.examRun` trong `practice.js`.
 
 ### 4. Luyện nhanh 5 phút và luyện theo dạng câu
 - **Mô tả:** Ngân hàng câu Đọc/Nghe gắn dạng câu (ý chính, chi tiết, suy luận…), thống kê điểm yếu theo dạng, tô sáng chỗ chứa đáp án; Luyện nhanh 5 phút mỗi ngày và luyện riêng từng dạng.

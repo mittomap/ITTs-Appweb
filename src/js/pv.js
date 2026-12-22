@@ -69,7 +69,7 @@ window.ITTS_LINK = function (post) {
       L.part = go.lesson.pi; L.parts = ps; L.redoN = 0; delete L.tv; /* video tương tác: sửa bài xong thử lại từ đầu */
     }
     if (go.mock) delete mem['itts-mock-' + go.mock.id];
-    if (go.exam) { delete mem['itts-exam-' + go.exam]; delete mem['itts-exam-' + go.exam + '-l']; }
+    if (go.exam) { delete mem['itts-exam-' + go.exam]; delete mem['itts-exam-' + go.exam + '-l']; if (st.mix) delete st.mix[go.exam]; }
     if (go.hash && location.hash !== go.hash) history.replaceState(null, '', go.hash);
     A.reroute();
     LK.reset();

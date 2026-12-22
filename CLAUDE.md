@@ -45,6 +45,18 @@ Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.htm
 4. Cùng lần đẩy: cập nhật docs/ (02 tính năng, 03 vận hành, 04 việc dev còn làm), tour (`src/js/tour.js`, `TOUR` trong settings), Sổ tay nếu đổi giao diện; **đổi cấu trúc (thêm/bỏ/đổi tên file, thư mục, trang, mục admin) thì sửa luôn file luồng trong docs/luong/ (và docs/00, file này nếu đổi luồng, file chung)**.
 5. Đổi tính năng / giao diện học viên → kiểm web giới thiệu có phải sửa theo không (repo web đọc `index.html` đã build của app, ảnh chụp; docs/luong/lien-ket-web.md). Báo cáo có mục "Web giới thiệu" và danh sách file docs/ đã sửa.
 
+**Hiệu quả trước, tiết kiệm sau (anh dặn 22/12/2026):**
+- Anh nhớ đâu gõ đó, góp ý tới lẻ tẻ: thread tự ghi từng ý vào checklist để không sót, gom các ý cùng một màn vào một lần sửa, một lần kiểm, một lần đẩy. Tin tới giữa lúc đang làm thì gộp luôn vào lượt đó. Hết ý đang có thì đẩy, không ngồi chờ thêm; lỗi đang làm hỏng app, web thật thì sửa và đẩy ngay.
+- Luật tiết kiệm nào làm giảm chất lượng việc đang làm thì không áp dụng cứng: chọn cách tốt hơn, ghi một dòng lý do trong báo cáo. Điều anh đã yêu cầu rõ thì nêu đề xuất để anh quyết, không tự bỏ.
+
+## Mời người duyệt: chuẩn mà ít tốn token (anh dặn 22/12/2026)
+
+1. **Mô hình:** audit, tư vấn, kiểm tra chéo dùng Fable (`Agent`, `model: "fable"`), phần làm giữ mô hình của thread. **Sửa rất nhỏ** (một chữ, một màu, một khoảng cách; không đụng giá, con số, công thức, luồng dùng, lời hứa với học viên) thì không mời ai, không cần ảnh trước / sau: tự kiểm, báo một dòng (anh đồng ý 22/12/2026). Phân vân thì mời Fable.
+2. **Đúng lúc:** luồng mới, công thức, cách bán thì hỏi Fable phương án một lượt ngắn (dưới 15 dòng) trước khi làm. Còn lại gom xong cả màn hay cả luồng, tự xem ảnh, test qua, rồi mời duyệt một lượt. Một người đóng được nhiều vai (UX, sale, học viên); chỉ thêm người khi cần chuyên môn khác hẳn.
+3. **Đưa đủ, không thừa:** yêu cầu gốc của anh, đường dẫn ảnh màn đã đổi (máy tính + điện thoại; không có giao diện thì ca vào / ra mong đợi), lệnh `git diff <mốc> -- <file nguồn>` để người duyệt tự chạy (không dán diff, bỏ file sinh ra), số mục nguyên tắc liên quan của docs/10. Không đưa kết luận của mình. Dặn: không sửa file, không đọc cả repo, không chạy lại bộ test; riêng giá, công thức, quyền thì tự thử 2 đến 3 ca, có ca biên.
+4. **Trả về ngắn:** tối đa 10 lỗi, nặng trước, mỗi lỗi có chỗ sai, bằng chứng, cách sửa; dòng cuối ghi phần chưa kiểm được. Lỗi nặng (sai tiền, quyền, mất dữ liệu, học viên kẹt, hứa điều app không có) thì báo hết. Chỉ mời lượt sau khi có lỗi nặng, và chỉ kiểm phần vừa sửa; qua 2 lượt vẫn còn thì đổi cách làm, không lặp tiếp.
+5. **Lỗi có thể lặp lại** thì viết thành bài kiểm tự động (`smoke-test.js`...), lần sau không nhờ người dò tay.
+
 ## Nguyên tắc tóm tắt (đầy đủ: docs/10)
 
 - Dùng lại thành phần sẵn có (nút, popup, thẻ, `A.pageHead`, `.sh-seg`, line icon `A.icon`); không tạo kiểu mới khi đã có mẫu.
@@ -53,5 +65,5 @@ Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.htm
 - Không class/id bắt đầu bằng `ad-`, `ads`, `banner`... (tiện ích chặn quảng cáo ẩn mất). Trang quản trị, Cổng Mentor dùng `qtr-`, trình soạn `st-`; `qt-` là của dạng câu hỏi (docs/00 mục 7).
 - Mọi chữ / nội dung mới phải sửa được trong admin (thêm vào `src/js/data/settings.js` hoặc dữ liệu tương ứng + ô trong `src/admin/admin.js`), không code cứng. Nháp cũ phải mở được: thiếu khóa mới thì tự điền mặc định.
 - Giao diện hợp từng loại học viên (chỉ một kỳ thi VSTEP / APTIS / TOEIC, nhiều kỳ thi, chưa mua gì).
-- Thay đổi giao diện / luồng: người duyệt độc lập (subagent mới) soát trước khi báo; tự chụp ảnh máy tính + điện thoại.
+- Thay đổi giao diện / luồng: người duyệt độc lập soát (trừ sửa rất nhỏ, mục "Mời người duyệt") trước khi báo; tự chụp ảnh máy tính + điện thoại.
 - Không dùng công cụ remote-browser; kiểm bằng Playwright headless. Video giới thiệu (`scripts/demo-video/`) đang TẠM DỪNG.

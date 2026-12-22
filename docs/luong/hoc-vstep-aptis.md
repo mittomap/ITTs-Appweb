@@ -12,6 +12,7 @@ Buổi học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTE
 | `#/khoa-hoc/<mã>/so-cau-sai` | `mistakes` | `views/mistakes.js` |
 | `#/lo-trinh` | `plan` | `views/plan.js` |
 | `#/luyen-tap`, `#/luyen-tap/<doc\|nghe\|viet\|noi\|core>/<đề>[/khong-bam-gio]` | `practice`, `exam` | `views/practice.js` |
+| `#/luyen-tap/tong-hop/<đề>` | `mix` | `views/mix.js` (mỗi phần chạy bằng `A.examRun` ở `practice.js`) |
 | `#/luyen-tap/luyen-nhanh`, `/dang-cau/<dạng>`, `/bai-mentor/<mã>` | `drill` | `views/qbank.js` (cả `A.QTYPES` dạng câu) |
 | `#/luyen-tap/so-cau-sai`, `#/thi-thu/so-cau-sai` | `wbook` | `views/wbook.js` |
 | `#/thi-thu`, `#/thi-thu/<đề>` | `mocks`, `mock` | `views/mock.js` (đề nhiều phần A2, APTIS: `views/mock-a2.js`) |
@@ -38,7 +39,7 @@ Kỳ thi, khóa của một đề: `A.examOf`, `A.courseOfT` (`data/courses.js`)
 |---|---|
 | Nội dung buổi khóa chính `A.VSTEP_SESSIONS` (vstep-b1) | `vstep.js` + `sessions-vstep-b1.js` |
 | Nội dung buổi khóa phụ `A.COURSE_SESSIONS[<mã>]` (tải sau ở bản đóng gói) | `sessions-vstep-{a2,b2}.js`, `sessions-aptis-{a2,b1,b1ft,b2}.js`. Khóa `vstep-b1ct`, `vstep-b2ct` (Cấp tốc) chưa có file nội dung buổi, chỉ có lộ trình trong `roadmap.js`. `vstep-ld` (Luyện đề) đã bỏ 17/12, `content.js` (`GONE`) tự lọc khỏi nháp cũ |
-| Đề luyện `A.PRACTICE` | `practice.js`, `practice2.js`, `extra.js`, `practice-aptis.js` |
+| Đề luyện `A.PRACTICE` | `practice.js`, `practice2.js`, `extra.js`, `practice-aptis.js`; đề Tổng hợp (`skill: 'mixed'`, `blocks`): `practice-mix.js` |
 | Đề thi thử `A.MOCKS` | `mock1.js` … `mock5.js`, `mock-aptis.js` |
 | Từ vựng | `vtopics.js` (Topic), `extra.js` (`VOCAB_TOPICS`), `wordpics.js` (hình flashcard) |
 

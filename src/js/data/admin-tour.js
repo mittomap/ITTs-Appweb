@@ -49,7 +49,7 @@
     S('soan', 'st-publish', 'Xuất bản', 'Xong thì bấm đây để đưa bản mới tới mọi học viên.', 'win'),
 
     /* Trình soạn: Luyện tập */
-    S('soan-lt', 'st-tree', 'Chọn khóa và kỹ năng', 'Đề luyện xếp theo khóa, rồi theo kỹ năng Nghe, Đọc, Viết, Nói. Bấm một đề ở cây để sửa.', 'hi'),
+    S('soan-lt', 'st-tree', 'Chọn khóa và kỹ năng', 'Đề luyện xếp theo khóa, rồi theo kỹ năng Nghe, Đọc, Viết, Nói; mục Tổng hợp là đề trộn nhiều dạng bài. Bấm một đề ở cây để sửa.', 'hi'),
     S('soan-lt', 'st-meta', 'Thông tin đề', 'Tên đề, trình độ, thời gian làm bài và khóa mà đề thuộc về. Đổi Thuộc khóa là đề chuyển sang khóa khác. Mã đề dùng để lưu kết quả, hạn chế đổi.'),
     S('soan-lt', 'st-strip', 'Các câu của đề', 'Bấm số để sửa câu, kéo để đổi thứ tự, ô + để thêm câu.'),
     S('soan-lt', 'st-import', 'Nhập nhiều câu', 'Dán cả bộ câu hỏi từ Word hoặc Excel, app tự tách câu, phương án và đáp án.', 'think'),
@@ -182,6 +182,8 @@
       'Trong trình soạn chọn khóa, rồi buổi còn trống.', 'Bấm Thêm phần, hoặc Tạo khung 5 phần (Vocabulary, Noticing, Grammar, Practice, phần kỳ thi). Khóa TOEIC thì bấm Tạo khung Video + Bài luyện.', 'Đổi tên phần, số phút cho đúng handout.', 'Thêm câu cho từng phần bằng ô + hoặc Nhập nhiều câu.'], '#/soan/khoa-hoc', 'soan'),
     G('Soạn nội dung', 'Soạn đề luyện tập', 'Khi thêm đề luyện Nghe, Đọc, Viết, Nói cho một khóa.', [
       'Mở Nội dung học › Luyện tập.', 'Chọn khóa và kỹ năng ở cây bên trái, mở đề hoặc thêm đề.', 'Điền Thông tin đề: tên, trình độ, thời gian, Thuộc khóa.', 'Thêm câu bằng ô + hoặc Nhập nhiều câu; đề nghe cần lời đọc hoặc link file mp3.', 'Xem trước để thử bấm giờ và chấm điểm.'], '#/soan/luyen-tap', 'soan-lt'),
+    G('Soạn nội dung', 'Soạn đề luyện Tổng hợp', 'Khi muốn một đề luyện trộn nhiều dạng bài. Đây là đề luyện: không bấm giờ, xem đáp án ngay, khác đề thi thử.', [
+      'Mở Nội dung học › Luyện tập, chọn khóa rồi mục Tổng hợp ở cây bên trái, bấm Thêm đề (có sẵn 4 phần Nghe, Đọc, Viết, Nói).', 'Ở dải Các phần của đề: ô + để thêm phần và chọn kỹ năng, kéo để đổi thứ tự, Xóa để bỏ phần.', 'Mỗi phần điền Dạng bài và Gợi ý cách làm, rồi soạn câu như đề một kỹ năng (dán nhiều câu cũng được).', 'Đừng lấy lại câu của đề thi thử, để lúc thi thử học viên gặp câu mới.', 'Xem trước để thử từng phần. Xóa hết đề Tổng hợp thì app hiện lại bộ đề mẫu, nên giữ ít nhất một đề.'], '#/soan/luyen-tap/mixed', 'soan-lt'),
     G('Soạn nội dung', 'Soạn đề thi thử', 'Khi thêm đề thi thử đủ kỹ năng.', [
       'Mở Nội dung học › Thi thử, bấm Thêm đề và chọn dạng (VSTEP, A2, APTIS), hoặc nhân bản một đề có sẵn.', 'Đi lần lượt từng kỹ năng, phần, bài, câu.', 'Bài đọc, bài nghe soạn một lần, các câu con dùng chung.', 'Không còn lỗi mới xuất bản được.'], '#/soan/thi-thu', 'soan-tt'),
     G('Soạn nội dung', 'Sửa ngay trên app học viên', 'Khi đang xem app và thấy chỗ cần sửa, không muốn đi tìm trong trang quản trị.', [
