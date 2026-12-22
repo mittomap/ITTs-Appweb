@@ -3605,9 +3605,15 @@ button.afi-prog{cursor:pointer}
 .afi-ag{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer}
 .afi-ag input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--red)}
 .afi-new li>.afi-vr{flex-direction:row;align-items:center;flex:none;gap:6px;flex-wrap:nowrap}
-.afi-fr{margin-bottom:10px}
+.afi-fr{margin-bottom:10px;justify-content:flex-start;gap:8px;flex-wrap:wrap}
+.afi-all{justify-content:flex-start;gap:8px;flex-wrap:wrap}
+.vc-dlg{display:flex;flex-direction:column;gap:12px;max-width:460px}
+.vc-img{display:block;width:auto;max-width:100%;height:auto;max-height:56vh;margin:0 auto;border-radius:14px}
+.vc-act{display:flex;gap:8px;flex-wrap:wrap}
+.vc-act .btn{flex:1 1 auto}
 .afi-code{letter-spacing:.04em;white-space:nowrap}
 .afi-new .afi-code{font-size:17px;user-select:all}
+@media (max-width:480px){.afi-new li:has(.afi-code){flex-wrap:wrap}.afi-new li:has(.afi-code)>.afi-vr{width:100%}.afi-new li:has(.afi-code) .btn{flex:1}}
 /* ---------- Video tương tác (TOEIC, src/js/views/tvideo.js), tiền tố tv- ----------
    Khung cao cố định để trang không nhảy. Câu hỏi trượt lên ở vùng dưới, video thu nhỏ lại; không phủ gì lên trình phát YouTube đang mở. */
 .quiz:has(.tv){overflow:clip} /* để hàng nút của câu hỏi dính được ở đáy màn hình */

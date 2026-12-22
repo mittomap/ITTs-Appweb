@@ -184,7 +184,7 @@ function afiAdmin(act, p, now) {
     afiSave(D, 'G', x);
   } else if (act === 'vidset') { /* duyệt video review: ok dùng được, no cần quay lại, new chưa xem */
     x = afiGet(D.L, p.id); var vd = x && afiGet(x.vids || [], p.vid); if (!vd) return afiErr('Không tìm thấy video này. Bạn bấm Tải lại nhé.');
-    vd.st = /^(ok|no|new)$/.test(p.st) ? p.st : 'new'; afiSave(D, 'L', x);
+    vd.st = /^(ok|no|new)$/.test(p.st) ? p.st : 'new'; vd.why = vd.st === 'no' ? afiStr(p.why, 200) : ''; afiSave(D, 'L', x);
   } else if (act === 'compay') { /* đã chuyển hoa hồng cho trưởng nhóm: sum là số quản trị đang thấy, lệch thì không ghi */
     x = afiGet(D.L, p.id); if (!x) return afiErr('Không tìm thấy trưởng nhóm này.'); if (D.bad) return afiErr(afiBad(D));
     var due = afiComSum(D, x.id).left; if (due <= 0) return afiErr('Không còn hoa hồng chờ chi cho trưởng nhóm này.'); if (due !== +p.sum) return afiErr('Số tiền vừa thay đổi. Bạn bấm Tải lại rồi kiểm tra lại nhé.');
@@ -205,7 +205,7 @@ function afiDel(tab, head, id) { var sh = mqTab(tab, head), f = sh.getRange('A:A
 
 function afiLeaderView(D, l, now) {
   var C = afiCom();
-  return { ok: true, now: now, batch: AFI_BATCH, com: C.on ? (function (s) { s.pct = l.com === '' || l.com == null ? C.pct : l.com; return s; })(afiComSum(D, l.id)) : null, me: { id: l.id, club: l.club, name: l.name, until: l.until || '', vn: l.vn || 0, vdue: l.vdue || '', vids: (l.vids || []).map(function (y) { return { id: y.id, u: y.u, at: y.at, st: y.st }; }) },
+  return { ok: true, now: now, batch: AFI_BATCH, com: C.on ? (function (s) { s.pct = l.com === '' || l.com == null ? C.pct : l.com; return s; })(afiComSum(D, l.id)) : null, me: { id: l.id, club: l.club, name: l.name, until: l.until || '', vn: l.vn || 0, vdue: l.vdue || '', vids: (l.vids || []).map(function (y) { return { id: y.id, u: y.u, at: y.at, st: y.st, why: y.why || '' }; }) },
     progs: D.P.filter(function (q) { return (l.caps || {})[q.id] > 0; }).map(function (q) {
       var o = afiProgPub(q), used = afiUsed(D, q.id, l.id, now), left = Math.max(0, l.caps[q.id] - used);
       /* Tổng số suất của cả chương trình (cap) có thể hết trước trần riêng của trưởng nhóm */
