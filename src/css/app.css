@@ -4421,7 +4421,7 @@ a.ws-chip{text-decoration:none}
 .gx-showt .gx-dev.ph{height:300px;padding:0;display:block;border-radius:0;background:#EDEAE5}.gx-showt .gx-dev.ph video,.gx-showt .gx-dev.ph img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 30%;border-radius:0}
 @media (max-width:900px){.gx-showt{flex-direction:column}.gx-showt .gx-dev.ph,.gx-showt .gx-dev{width:100%;height:240px}.gx-showt .gx-dev.ph video,.gx-showt .gx-dev.ph img{height:100%}}
 @media (max-width:759px){.gx-stg{grid-template-columns:minmax(0,1fr) 188px;gap:8px}.gx-stg .gx-dev.ph{width:188px;padding:6px;border-radius:28px}.gx-stg .gx-dev.ph video,.gx-stg .gx-dev.ph img{border-radius:22px}.gx-stbe{padding-bottom:12px}.gx-stbe .gx-obub{font-size:14px;padding:10px 12px}.gx-stbe .gx-oart{margin-right:6px}.gx-stbe .gx-oart svg{width:68px;height:68px}.gx-ostage .gx-ocap{text-align:left}}
-html.gx-stg-in .tutor-fab{opacity:0;visibility:hidden;transform:scale(.8);transition:opacity .2s,visibility .2s,transform .2s}
+html.gx-stg-in:not(:has(.as-box)) .tutor-fab.quiet{opacity:0;visibility:hidden;transform:scale(.8);transition:opacity .2s,visibility .2s,transform .2s}
 .tutor-fab{transition:opacity .2s,visibility .2s,transform .2s}
 /* Đăng nhập theo hình ảnh khách (docs/10 mục 49): đầu hộp có bé và nền ấm màu bé, bo như thẻ khách */
 .lg-dlg{border-radius:22px;border:0}
@@ -4433,3 +4433,9 @@ html:has(.g-top) .co-grid .card{border:0;border-radius:22px;box-shadow:0 18px 40
 html:has(.g-top) .co-grid h2{letter-spacing:-.01em}
 html:has(.g-top) .co-grid .co-tot b,html:has(.g-top) .co-grid .co-sumrow b{letter-spacing:-.02em}
 html:has(.g-top) .shell:has(.co-grid){background:var(--gxP)}
+
+/* Bé trên sân khấu cũng là bé trợ lý: bấm để hỏi (bé nổi ẩn khi sân khấu trong tầm mắt) */
+.gx-stbe{cursor:pointer}
+/* Thanh toán của khách: nút đi tiếp đặc như nút chính các trang khách, thanh dính nền đặc */
+html:has(.g-top) .co-bar .btn.b-r{background:var(--ac);color:#fff;border:0;box-shadow:0 4px 0 var(--acD);white-space:nowrap}
+@media (max-width:600px){html:has(.g-top) .co-bar .btn{min-width:0}}

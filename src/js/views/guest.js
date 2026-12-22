@@ -405,8 +405,8 @@
   });
 
   /* Số tháng của gói gợi ý (đã trả lời đủ, cùng kỳ thi): thanh trượt Học phí đặt sẵn ở số này */
-  A.gfPlanNeed = (ex) => { if (!GS() || !GS().on()) return null; const X = state(); if (X.ex !== ex || !X.goal || X.when === '' || !X.now) return null;
-    const R = runOf(X), gm = R.ok && !R.cls && R.plan ? +(R.plan.months || R.plan.mo || 0) : 0; return gm ? Object.assign(A.moNeedOf(R), { gm }) : null; };
+  A.gfPlanNeed = (ex) => { if (!GS() || !GS().on()) return null; const X = state(); if (X.ex !== ex || !X.goal || !X.now) return null; /* màn mở đầu không hỏi ngày thi: chọn đủ kỳ thi, mức cần đạt, mức đang có là đã có số tháng (cùng nguồn số với màn mở đầu) */
+    const R = runOf(X), gm = R.ok && !R.cls ? +(R.needMonths || (R.plan || {}).months || (R.plan || {}).mo || 0) : 0; return gm ? Object.assign(A.moNeedOf(R), { gm }) : null; };
   A.gfPlanMonths = (ex) => (A.gfPlanNeed(ex) || {}).gm || 0;
 
   /* Vừa đăng nhập, chưa mua gì: lộ trình đã tìm lúc là khách hiện ở đầu Trang chủ (pages.js) */
@@ -454,6 +454,8 @@
   });
 
   /* ---------- Học phí (#/khoa-hoc): xem ngay, không cần trả lời câu nào ---------- */
+  /* gxStbeAsk: bấm bé trên sân khấu mở trợ lý, như bấm bé nổi */
+  if (!A._gxStbe) { A._gxStbe = 1; document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.gx-stbe') && A.assistOpen) A.assistOpen(); }); }
   A.views.guestFee = () => ({
     title: U('gfFeeT', 'Học phí'), edit: () => '#/chu-giao-dien',
     html() {
@@ -467,7 +469,7 @@
           <span class="gx-lc-s">${s ? `<a href="${A.url.lesson(s.id)}">${icon.play(14)} ${esc(U('gxTry1', 'Học thử Buổi 1'))}</a>` : esc(U('gxSoon1', 'Đang soạn bài'))} · <a href="${A.url.course(c.id)}">${esc(U('gCcMoreMo', 'Xem chi tiết chặng'))}</a></span></div>`; }).join('');
       const incl = (() => { const TC = A.tryCount ? A.tryCount(ex) : { p: Math.max(0, A.rule('guestPractice')), m: Math.max(0, A.rule('guestMocks')) }; return TC.m ? U('gxIncl', 'Trước khi mua, bạn học thử miễn phí Buổi 1 mỗi chặng, {luyen} đề luyện và {thithu} đề thi thử.', { thithu: TC.m, luyen: TC.p }) : U('gxInclP', 'Trước khi mua, bạn học thử miễn phí Buổi 1 mỗi chặng và {luyen} đề luyện.', { luyen: TC.p }); })();
       return `${A.earlyBanner ? A.earlyBanner() : ''}<section class="gx-paper gx-bleed gx-fhero"><div class="gx-in"><div class="gx-sech"><div>${(A.UI_TEXT || {}).gxFeeEb ? `<div class="gx-eb">${esc(A.UI_TEXT.gxFeeEb)}</div>` : ''}<h1 class="gx-h1">${esc(U('gxFeeH', 'Học phí {kythi}', { kythi: ex }))}</h1><p class="gx-lead">${esc(U('gxFeeS', 'Học được mọi chặng của kỳ thi. Trả một lần, hết hạn không tự trừ tiền.'))}</p></div></div>
-          <div class="gx-feeg gx-feeg2"><div class="gx-card">${XS.length > 1 ? `<div class="gx-fex"><b>${esc(U('gExamQ', 'Bạn thi gì?'))}</b>${seg}</div>` : ''}${A.monthPlan && A.glSlider ? moBox(ex, gm, path.length, null, '', true) : ''}
+          <div class="gx-feeg gx-feeg2"><div class="gx-card">${XS.length > 1 ? `<div class="gx-fex"><b>${esc(U('gExamQ', 'Bạn thi gì?'))}</b>${seg}</div>` : ''}${A.monthPlan && A.glSlider ? moBox(ex, gm, path.length, gm ? A.gfPlanNeed(ex) : null, '', true) : ''}
           ${A.zaloNo() ? `<p class="gx-fzalo"><button type="button" class="btn b-link" data-gzalo>${esc(U('gAsk', 'Hỏi tư vấn viên qua Zalo'))}</button></p>` : ''}</div>
           <aside class="gx-fside">${stageOf('so-cau-sai', '', '', 80)}<ul class="gx-get">${[['gxGet1', 'Mọi chặng {kythi}', 'Học chặng nào cũng được trong thời gian đã mua.'], ['gxGet2', 'Đề luyện, đề thi thử', 'Đủ các phần, có bấm giờ.'], ['gxGet3', 'Sổ câu sai', 'Câu nào sai, app gom lại cho bạn ôn.'], ['gxGet4', 'Bé kèm từng câu', 'Bí chỗ nào, bấm bé để hỏi.']].map(([k, t, d]) => `<li><b>${esc(U(k + 'T', t, { kythi: ex }))}</b><span>${esc(U(k + 'S', d))}</span></li>`).join('')}</ul></aside></div></div></section>
         <section class="gx-sec" aria-labelledby="gx-legs-h"><div class="gx-sech"><h2 id="gx-legs-h" class="gx-h2">${esc(U('gCcTitleMo', 'Các chặng {kythi}', { kythi: ex }))}</h2><span class="muted">${esc(U('gCcWkNote', 'Số tuần tính khi học {gio} giờ mỗi ngày', { gio: nf(hpd) }))}</span></div><div class="gx-legc">${legs}</div></section>
