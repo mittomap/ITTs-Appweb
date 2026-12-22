@@ -102,6 +102,16 @@
       if (isO(v.q) && v.q.hpd === 'Mỗi ngày bạn có tối đa bao lâu?') v.q.hpd = def.q.hpd;
       if (isO(v.hint) && /^Chọn khoảng thì/.test(v.hint.when || '')) v.hint.when = def.hint.when; if (isO(v.hint) && /^Thời gian tối đa bạn dành được/.test(v.hint.hpd || '')) v.hint.hpd = def.hint.hpd;
       if (isA(v.hpdOptions) && v.hpdOptions.join() === '0.5,1,1.5,2,3') v.hpdOptions = clone(def.hpdOptions); delete v.whenOptions; delete v.on; } /* thanh trượt thay nút chọn */
+    /* 22/12/2026 (anh: tên tùy ngữ cảnh, "Tư vấn đạt mục tiêu"): chữ mặc định cũ trong nháp đổi sang tên mới; chữ đã tự sửa thì giữ */
+    { const REN = { 'Theo mục tiêu': 'Tư vấn đạt mục tiêu', 'Chọn lộ trình theo mục tiêu': 'Tư vấn đạt mục tiêu', 'Chọn theo mục tiêu': 'Tư vấn đạt mục tiêu', 'Chưa chắc khóa này hợp? Chọn theo mục tiêu, app gợi ý khóa và gói cho bạn': 'Chưa chắc khóa này hợp? Tư vấn đạt mục tiêu: app gợi ý lộ trình và gói cho bạn', 'Mục tiêu của tôi là lộ trình bạn đang học. Theo mục tiêu giúp bạn chọn đầu ra, số tháng học từ ngày thi và thời gian bạn có.': 'Mục tiêu của tôi là lộ trình bạn đang học. Tư vấn đạt mục tiêu giúp bạn chọn đầu ra, số tháng học từ ngày thi và thời gian bạn có.' };
+      const ren = (o, ks) => ks.forEach((x) => { if (o && typeof o[x] === 'string' && REN[o[x]]) o[x] = x === 'shopGoalLink' ? 'Tư vấn đạt mục tiêu mới' : x === 'gMoBtn' ? 'Tư vấn lộ trình cho bạn' : REN[o[x]]; });
+      if (k === 'GOAL' && isO(v)) ren(v, ['tabName', 'title']);
+      if (k === 'GOAL' && isO(v) && isO(v.ladders)) Object.values(v.ladders).forEach((L) => isA(L) && L.forEach((l) => { if (isA(l) && l[1] === 'Mất gốc, A1') l[1] = 'Mới bắt đầu (A1)'; })); /* tránh từ "mất gốc" với khách (chuyên gia tuyển sinh 22/12/2026) */
+      if (k === 'UI_TEXT' && isO(v)) ren(v, ['gMoBtn', 'shopGoalLink', 'cdGoal']);
+      if (k === 'TOUR' && isA(v)) v.forEach((st) => ren(st, ['title', 'text'])); }
+    /* 22/12/2026: bài kiểm tra từ một bộ câu (test.questions) thành nhiều đề (test.sets). Nháp còn bộ câu mẫu cũ thì nhận các đề mới; bộ câu đã sửa thì giữ thành một đề dùng cho mọi kỳ thi */
+    if (k === 'GOAL' && isO(v) && isO(v.test) && !isA(v.test.sets) && isA(v.test.questions)) { const Q = v.test.questions, mau = Q.length === 12 && /^She ___ a nurse/.test((Q[0] || {}).q || '') && /put off/.test(JSON.stringify(Q[11] || {})); /* bộ 12 câu mẫu cũ */ if (!mau) v.test.sets = [{ id: 'mau', exam: '', name: 'Đề mẫu', questions: v.test.questions }]; delete v.test.questions; }
+    if (k === 'GOAL' && isO(v) && isO(v.test) && typeof v.test.intro === 'string') v.test.intro = v.test.intro.replace('Xong bài, app xếp trình độ và mang kết quả về trang chọn lộ trình.', 'Xong bài, app xếp trình độ và gợi ý lộ trình ngay.');
     if (k === 'GOAL' && isO(v) && isO(def)) ['q', 'hint', 'odds', 'text', 'auto', 'order', 'test', 'ladders', 'goals'].forEach((r) => { if (isO(v[r]) && isO(def[r])) Object.keys(def[r]).forEach((x) => { if (v[r][x] == null) v[r][x] = clone(def[r][x]); }); });
     /* Chữ trên trang Hỏi Mentor: bản đã lưu thiếu dòng mới thì lấy chữ mặc định */
     if (k === 'MENTOR_ROOM' && !String(v.api || '').trim() && def.api) v.api = def.api;

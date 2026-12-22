@@ -89,7 +89,15 @@
     notePh: 'Ví dụ: nên học mấy tháng, có cần Mentor không',
     ok: 'Gửi yêu cầu tư vấn',
     doneTitle: 'Đã gửi yêu cầu tư vấn',
-    doneText: 'Trung tâm sẽ nhắn Zalo cho bạn trong giờ làm việc (chưa thấy bạn trên Zalo thì gọi điện). Bạn cứ học tiếp nhé!'
+    doneText: 'Trung tâm sẽ nhắn Zalo cho bạn trong giờ làm việc (chưa thấy bạn trên Zalo thì gọi điện). Bạn cứ học tiếp nhé!',
+    /* Tư vấn qua Zalo (anh 22/12/2026: "chỗ này bay qua zalo nhé, các chỗ cần tư vấn trước khác cũng như vậy, gửi kèm bản tóm tắt thứ học viên chọn"):
+       mode 'zalo' = mọi nút tư vấn mở Zalo trung tâm, bản tóm tắt chép sẵn để dán; 'form' = hộp để lại số điện thoại như cũ. zalo trống = số Zalo ở Thông tin trung tâm */
+    mode: 'zalo', zalo: '',
+    zaloMsg: 'Chào The Tutors, mình cần tư vấn: {chude}\n{tomtat}',
+    zaloIntro: 'Bấm nút bên dưới để mở Zalo của trung tâm. App chép sẵn bản tóm tắt lựa chọn của bạn, chỉ cần dán vào khung chat rồi gửi.',
+    zaloBtn: 'Nhắn Zalo tư vấn',
+    zaloToast: 'Đã chép bản tóm tắt. Dán vào khung chat Zalo rồi gửi nhé.',
+    zaloDone: 'Zalo đã mở trong thẻ mới (hoặc ứng dụng Zalo). Bản tóm tắt đã chép sẵn, dán vào khung chat rồi gửi; chưa thấy Zalo mở thì nhắn số {zalo}.'
   };
   /* Hỏi Mentor qua Zoom (trang #/hoi-mentor, src/js/mentorq.js, src/js/views/mentor.js): mỗi ngày có các khung giờ trực, mỗi phòng Zoom một mentor.
      Học viên có gói Mentor ghi câu hỏi rồi xếp hàng; ai xếp trước vào trước. Mentor bấm mời người kế tiếp ở trang quản trị › Điều hành buổi.
@@ -659,12 +667,13 @@
   /* Chữ trên giao diện: lời chào Trang chủ, nhãn gói nên chọn (trang mua, gia hạn) */
   A.UI_TEXT = {
     /* Bán theo tháng, thẻ Mục tiêu của tôi, thanh toán chuyển khoản (22/12/2026) */
+    shopMoPer: '{gia} mỗi tháng', shopMoOff: 'Tiết kiệm {pt}%',
     shopMoNote: 'Gói tháng mở cả lộ trình của kỳ thi. Số tháng mua được cộng vào hạn hiện tại; mua càng nhiều tháng càng rẻ.',
     gMoTitle: 'Học cả lộ trình {kythi} theo tháng',
     gMoSub: 'Một gói mở mọi chặng tới đầu ra. Mua càng nhiều tháng càng rẻ.',
     gMoSave: 'tiết kiệm {pt}%',
     gMoBase: 'giá gốc mỗi tháng',
-    gMoBtn: 'Chọn lộ trình theo mục tiêu',
+    gMoBtn: 'Tư vấn lộ trình cho bạn',
     gMoNote: 'Trả lời vài câu (đầu ra, ngày thi, giờ học mỗi ngày), app gợi ý số tháng hợp với bạn.',
     gtT3m: 'Từ {gia} mỗi tháng',
     gtT3mo: 'Khi mua gói tháng',
@@ -775,8 +784,8 @@
     bestLabel: 'Nên chọn',
     tabOwned: 'Đã sở hữu', tabsAria: 'Nhóm khóa học', /* trang Khóa học: tab đầu (chỉ hiện khi đã có khóa) và tên thanh tab cho trình đọc màn hình */
     mapSelf: '{buoi} buổi tự học', mapExp: 'Đã hết hạn', mapRenew: 'Gia hạn', /* thẻ khóa ở Trang chủ khách và tab Đã sở hữu (các chữ của sơ đồ lộ trình cũ đã gỡ 22/12/2026) */
-    cdGoal: 'Chưa chắc khóa này hợp? Chọn theo mục tiêu, app gợi ý khóa và gói cho bạn', /* trang một khóa chưa mua: lối sang trang chọn lộ trình */
-    shopNoCourse: 'Bạn chưa có khóa nào. Trả lời vài câu (đầu ra, ngày thi, giờ học mỗi ngày), app gợi ý khóa và gói hợp với bạn.', shopGoalBtn: 'Chọn lộ trình', shopGoalUp: 'Muốn học lên đầu ra cao hơn?', shopGoalLink: 'Chọn lộ trình theo mục tiêu', /* hộp Mua thêm, tab Gói app */
+    cdGoal: 'Chưa chắc khóa này hợp? Tư vấn đạt mục tiêu: app gợi ý lộ trình và gói cho bạn', /* trang một khóa chưa mua: lối sang trang chọn lộ trình */
+    shopNoCourse: 'Bạn chưa có khóa nào. Trả lời vài câu (đầu ra, ngày thi, giờ học mỗi ngày), app gợi ý khóa và gói hợp với bạn.', shopGoalBtn: 'Chọn lộ trình', shopGoalUp: 'Muốn học lên đầu ra cao hơn?', shopGoalLink: 'Tư vấn đạt mục tiêu mới', /* hộp Mua thêm, tab Gói app */
     cIndexT: 'Xem thông tin từng khóa', cIndexS: 'Nội dung, số buổi, đầu ra của mỗi khóa', /* trang Khóa học: danh sách gọn dưới bộ câu hỏi Theo mục tiêu */
     priceLe: '/ khóa · học trong {thang} tháng', priceLeOr: 'hoặc {gia} nếu học trong {thang} tháng', priceGoi: '/ cả lộ trình · học trong {thang} tháng', priceUp: 'trả thêm', /* chữ nhỏ sau giá: trả một lần, {thang} = thời hạn học */
     cartEmptyTitle: 'Giỏ còn trống, chọn khóa đi bạn',
@@ -818,8 +827,8 @@
     { page: 'home', at: 'home-mentor', title: 'Hỏi Mentor', text: 'Dòng này báo Mentor đang trực hay khi nào trực lại. Bấm để xếp hàng gặp Mentor qua Zoom, hoặc nhắn câu hỏi khi gói của bạn có phần nhắn hỏi.', mood: 'combo', on: true },
     { page: 'home', at: 'help', title: 'Xem lại hướng dẫn', text: 'Trang nào cũng có nút này để xem lại hướng dẫn của trang đó. Muốn xem kỹ từng màn hình có ảnh thì mở Sổ tay hướng dẫn ở menu (trên điện thoại: trong Hồ sơ). Chúc bạn học vui!', mood: 'win', on: true },
 
-    { page: 'courses', at: 'ctabs', title: 'Hai tab', text: 'Mục tiêu của tôi là lộ trình bạn đang học. Theo mục tiêu giúp bạn chọn đầu ra, số tháng học từ ngày thi và thời gian bạn có.', mood: 'think', on: true },
-    { page: 'courses', at: 'goalplan', title: 'Chọn theo mục tiêu', text: 'Trả lời vài câu: đầu ra, trình độ, ngày thi, giờ học mỗi ngày. App tính số giờ, khả năng đạt và gói nên chọn; bạn giữ gợi ý hoặc tự chọn.', mood: 'ok', on: true },
+    { page: 'courses', at: 'ctabs', title: 'Hai tab', text: 'Mục tiêu của tôi là lộ trình bạn đang học. Tư vấn đạt mục tiêu giúp bạn chọn đầu ra, số tháng học từ ngày thi và thời gian bạn có.', mood: 'think', on: true },
+    { page: 'courses', at: 'goalplan', title: 'Tư vấn đạt mục tiêu', text: 'Trả lời vài câu: đầu ra, trình độ, ngày thi, giờ học mỗi ngày. App tính số giờ, khả năng đạt và gói nên chọn; bạn giữ gợi ý hoặc tự chọn.', mood: 'ok', on: true },
     { page: 'courses', at: 'owned', title: 'Mục tiêu của bạn', text: 'Mỗi thẻ là một mục tiêu đầu ra bạn đang học: tiến độ cả lộ trình, hạn dùng và buổi nên học tiếp. Các chặng bên dưới mở được từng phần.', mood: 'ok', on: true },
     { page: 'courses', at: 'early', title: 'Early bird', text: 'Dải này chỉ hiện trong thời gian ưu đãi chung của trung tâm. Đồng hồ cho biết còn bao lâu, mua mới trong lúc này là được giá ưu đãi.', mood: 'combo', on: true },
     { page: 'courses', at: 'goal-more', title: 'Gia hạn, nâng đầu ra', text: 'Học theo tháng: bấm Gia hạn thêm tháng để cộng tháng vào hạn của cả lộ trình. Muốn lên đầu ra cao hơn thì bấm Nâng đầu ra, app tính lại lộ trình cho bạn.', mood: 'combo', on: true },

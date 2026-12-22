@@ -66,11 +66,11 @@
         ], 'Nên dùng tai nghe khi làm bài nghe và cho phép micro khi luyện nói.', '#/'),
 
       P(H, 'Khóa học và buổi học', 'khoa-hoc', 'Trang Khóa học: mục tiêu của bạn và chọn lộ trình',
-        'Trang có hai tab: Mục tiêu của tôi (lộ trình bạn đang học, kèm tiến độ và hạn) và Theo mục tiêu. Bạn không cần biết có bao nhiêu khóa: chỉ cần trả lời đầu ra, ngày thi, giờ học mỗi ngày, app gợi ý lộ trình, số tháng học và cho biết khả năng đạt.', [
-          I('Hai tab', 'Mục tiêu của tôi chỉ hiện khi bạn đã có khóa. Chưa có khóa thì trang mở thẳng vào Theo mục tiêu.', 'ctabs'),
+        'Trang có hai tab: Mục tiêu của tôi (lộ trình bạn đang học, kèm tiến độ và hạn) và Tư vấn đạt mục tiêu. Bạn không cần biết có bao nhiêu khóa: chỉ cần trả lời đầu ra, ngày thi, giờ học mỗi ngày, app gợi ý lộ trình, số tháng học và cho biết khả năng đạt.', [
+          I('Hai tab', 'Mục tiêu của tôi chỉ hiện khi bạn đã có khóa. Chưa có khóa thì trang mở thẳng vào Tư vấn đạt mục tiêu.', 'ctabs'),
           I('Mục tiêu của bạn', 'Mỗi kỳ thi một thẻ: đầu ra bạn đang học, hạn dùng, số buổi cả lộ trình, tiến độ, buổi nên học tiếp và các chặng đã có (bấm để xem từng chặng). Bấm Học tiếp để vào bài.', 'owned'),
           I('Gia hạn, nâng đầu ra', 'Gia hạn thêm tháng cộng tháng vào hạn cả lộ trình, mua càng nhiều tháng càng rẻ. Nâng đầu ra mở trang chọn lộ trình cho đầu ra cao hơn.', 'goal-more'),
-          I('Theo mục tiêu', 'Trả lời vài câu: kỳ thi, đầu ra, trình độ (tự chọn hoặc làm bài kiểm tra đầu vào), ngày thi, giờ học tối đa mỗi ngày, nhịp học, cách học. App tính số giờ, số tuần, khả năng đạt và gói nên chọn.', '2|goalplan'),
+          I('Tư vấn đạt mục tiêu', 'Trả lời vài câu: kỳ thi, đầu ra, trình độ (tự chọn, hoặc làm bài kiểm tra đầu vào ngay trong trang: máy tính ở khung bên phải, điện thoại ngay dưới câu hỏi; mỗi lần một đề ngẫu nhiên), ngày thi, giờ học tối đa mỗi ngày, nhịp học, cách học. App tính số giờ, số tuần, khả năng đạt và gói nên chọn.', '2|goalplan'),
           I('Tăng khả năng đạt', 'Thêm Mentor, chấm Mock test... thì khả năng đạt tăng và thời gian rút ngắn. Tích hay bỏ tùy bạn, số tiền và thời gian đổi theo. Khóa bạn đã có không tính tiền lại.', '2|text:Cách tăng khả năng đạt'),
           I('Gói học, Mua theo gợi ý', 'Cuối phần gợi ý là gói học và tổng tiền. Nút Mua theo gợi ý đưa bạn tới trang thanh toán với đủ khóa, gói và phần thêm đã chọn; đã có đủ khóa thì nút là Vào học. Muốn hỏi trước thì bấm Được tư vấn trước.', '2|text:Gói học'),
           I('Thông tin từng khóa', 'Muốn xem kỹ một khóa (nội dung, số buổi, đầu ra) thì mở danh sách này rồi bấm tên khóa.', '3|cindex')

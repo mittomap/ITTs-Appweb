@@ -16,7 +16,7 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 
 | Chỗ | Hàm | File |
 |---|---|---|
-| `#/chon-lo-trinh[/<kỳ thi>]`, tab Theo mục tiêu ở `#/khoa-hoc`, `#/kiem-tra-dau-vao[/<kỳ thi>]` | `A.views.goal`, `A.goalUI` (dùng chung trang riêng và tab), `A.views.placement`; tính: `A.goalCalc(ans, G, D)` / `A.goalRun(ans)`, `A.goalExams`, `A.goalLadder`, `A.goalGoals` (hàm thuần, web chép nguyên file) | `views/goal.js`, `goal-calc.js` |
+| `#/chon-lo-trinh[/<kỳ thi>]`, tab Theo mục tiêu ở `#/khoa-hoc`, `#/kiem-tra-dau-vao[/<kỳ thi>]` | `A.views.goal`, `A.goalUI` (dùng chung trang riêng và tab; bài kiểm tra làm ngay trong trang), `A.placementUI` (bài kiểm tra vẽ được ở chỗ khác, nhiều đề `GOAL.test.sets` ngẫu nhiên), `A.views.placement` (trang riêng cho link cũ); tính: `A.goalCalc(ans, G, D)` / `A.goalRun(ans)`, `A.goalExams`, `A.goalLadder`, `A.goalGoals` (hàm thuần, web chép nguyên file) | `views/goal.js`, `goal-calc.js` |
 | `#/khoa-hoc`, `#/khoa-hoc/<mã>` | `A.views.courses` (tab Đã sở hữu + Theo mục tiêu, danh sách gọn `A.courseIndex`; sơ đồ lộ trình A/D/E đã bỏ 22/12/2026), `A.views.course`, thẻ `A.courseCard`, chi tiết `A.courseDetail`, giá trên thẻ `A.planPrice` | `views/pages.js` |
 | Trang chủ khách (tư vấn 2 câu kỳ thi + đầu ra, gợi ý rút gọn, chữ `gAdv*`) | `A.views.guestHome`, `A.guestExam`, `A.trialCourse`; câu trả lời chung với trang chọn lộ trình: `A.goalState` (`views/goal.js`) | `views/pages.js` |
 | Khung thử module ngay trên Trang chủ (khách, tài khoản chưa mua), dải 4 lối thử, khối 3 mức | `A.gTryMini`, `A.gModCard`, `A.gModsSection`, `A.gTryStrip`, `A.gTiers` | `views/gtry.js` |
@@ -36,7 +36,7 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 
 | File | Việc |
 |---|---|
-| `account.js` | Khóa đã mua, thời hạn, `A.APP_PLANS` (gói Khóa lẻ / Trọn bộ, giá), `A.EARLY` (Early bird), `A.PROMOS` (mã giới thiệu), `A.UPSELL`, `A.MENTOR`, `A.MENTOR_PRICE`, `A.MENTOR_MONTHLY` |
+| `account.js` | Khóa đã mua, thời hạn, `A.APP_PLANS` (gói Khóa lẻ / Trọn bộ, giá), `A.EARLY` (Early bird; bán theo tháng: `moPct` % giảm gói tháng), `A.PROMOS` (mã giới thiệu), `A.UPSELL`, `A.MENTOR`, `A.MENTOR_PRICE`, `A.MENTOR_MONTHLY` |
 
 Module: `A.MODULES`, `A.MODULE_PRICE` ở `views/modules.js`. Được tư vấn trước `A.CONSULT`, thanh toán `A.PAYMENT`: `data/settings.js`.
 
@@ -54,6 +54,34 @@ Mặc định hạn tính từ ngày mua. Kỳ thi ghi trong `A.RULES.termOpenEx
 **Giá riêng theo kỳ thi (22/12/2026):** mỗi gói trong `A.APP_PLANS` có thể có `priceBy: { TOEIC: 790000 }`; kỳ thi không ghi thì theo `price`. Luôn lấy gói qua `A.coursePlans(exam)`, `A.bundlePlans(exam)`, `A.planOf(id, exam)`, `A.planFor(P, exam)`, không đọc thẳng `A.APP_PLANS[i].price`; gói trả về là bản sao nên so bằng `id`. `A.bundleQuote(P, exam)` tự đổi sang giá của kỳ thi. Early bird của kỳ thi có giá riêng: giảm cùng số tiền. Bên web: `sync-from-app.js` + `render.js` phải đọc `priceBy`.
 
 Giá mua mới, nâng cấp trả chênh lệch, gia hạn đều tính trong `account.js` + `checkout.js`; không viết tay số tiền ở chữ. Sửa số ở admin › Bán hàng › Bảng giá. Web lấy giá theo: đổi xong phải đồng bộ web (`luong/lien-ket-web.md`).
+
+## Điểm chạm bán hàng (đổi cách bán thì đi hết bảng này)
+
+Lập 22/12/2026 sau lần sót popup Mua thêm còn nút 1/3/6/12 tháng. Đổi giá, gói, cách chọn số tháng, tên gọi, Early bird hay nút tư vấn: mở từng dòng, sửa, chụp ảnh máy tính + điện thoại. Smoke-test có bài "điểm chạm bán hàng" chặn kiểu cũ (xem cuối bảng).
+
+| # | Điểm chạm | File, hàm | Bán theo tháng phải là |
+|---|---|---|---|
+| 1 | Trang chọn lộ trình `#/chon-lo-trinh`, tab Tư vấn đạt mục tiêu | `views/goal.js` `A.goalUI` (planBox, addons, gl-total, nút mua / tư vấn) | thanh trượt số tháng `A.glSlider('months')`, giá có Early bird |
+| 2 | Tính gói, giá | `goal-calc.js` `plansFor`, `A.goalMonthPrice`; `account.js` `A.monthPlan` | mo:1..mMax; Early bird qua `A.earlyBundle` |
+| 3 | Popup Mua thêm, tab Gói app | `account.js` `A.showShop` → `moPick` | thanh trượt `A.glSlider('shm')` 1..mMax + giá mỗi tháng, tiết kiệm |
+| 4 | Popup Mua thêm, tab Mentor, Module | `account.js` `A.showShop` (`A.MENTOR`, `A.MENTOR_MONTHLY`, `A.MODULES`) | không nhắc Trọn bộ / Khóa lẻ |
+| 5 | Popup Mua thêm, lựa chọn Được tư vấn trước | `account.js` `cOpt`, `cForm`, `A.zaloGo` | mở Zalo + chép tóm tắt (CONSULT.mode zalo) |
+| 6 | Trang thanh toán, bước chọn gói | `views/checkout.js` `A.checkout` (nhánh `/^mo:/`) | thanh trượt `A.glSlider('cos')` |
+| 7 | Tính tiền đơn | `views/checkout.js` `A.orderCalc` | mo: không trừ tiền khóa cũ; Early bird theo % |
+| 8 | Giỏ hàng `#/gio-hang` | `views/checkout.js` `A.views.cart`, `cartRow` | bán theo tháng không thêm vào giỏ (đi qua trang chọn lộ trình) |
+| 9 | Trang Khóa học, tab Mục tiêu của tôi | `views/pages.js` `A.goalOwnCard` (Gia hạn thêm tháng → Mua thêm) | không còn thẻ gợi ý Trọn bộ |
+| 10 | Trang một khóa | `views/pages.js` (giá, `cdGoal`, `cdMonthBtn`) | "Từ X mỗi tháng", lối sang Tư vấn đạt mục tiêu |
+| 11 | Trang chủ khách, Học phí | `views/pages.js` guestHome / `views/guest.js` (thread Trang chủ khách), `A.gMoInfo` | thanh trượt dùng chung |
+| 12 | Khung học thử | `views/gtry.js` `gTiers` | "Khi mua gói tháng" |
+| 13 | Dải Early bird | `account.js` `A.earlyBanner`, `A.early` | chữ `EARLY.textMo`, nút mở trang chọn lộ trình |
+| 14 | Gợi ý nâng cấp | `account.js` `A.upsellFor`, `A.upsellCard` | tắt (null) |
+| 15 | Mentor, Module mua ở trang riêng | `views/mentor.js`, `views/modules.js` | không nhắc Trọn bộ |
+| 16 | Tài trợ thành viên | `views/afi.js`, `afi.js` (gói `mo:N`) | theo gói tháng |
+| 17 | Admin | `src/admin/admin.js` nhóm Trang chọn lộ trình › Bán theo tháng, Early bird, Được tư vấn trước, Đơn chuyển khoản | ô mới đủ nhãn |
+| 18 | Tour, Sổ tay | `settings.js` `A.TOUR` (courses), `data/guidebook.js` (khoa-hoc, thanh-toan) | chữ theo tên mới |
+| 19 | Web giới thiệu | repo web: `scripts/sync-from-app.js`, `render.js` (bảng giá, Early bird, nút Zalo) | đọc cùng ô của app |
+
+**Bài kiểm tự động** (`scripts/smoke-test.js`, "điểm chạm bán hàng"): khi bán theo tháng, mở trang Khóa học, trang chọn lộ trình (VSTEP, TOEIC), Trang chủ, popup Mua thêm (3 tab), trang thanh toán gói tháng; báo lỗi nếu chữ hiện ra còn "Trọn bộ", "Khóa lẻ", "Fast Track", "Cấp tốc", hoặc chỗ chọn số tháng không có thanh trượt `.gl-range` mà còn nút chọn tháng kiểu cũ.
 
 ## Docs và test
 
