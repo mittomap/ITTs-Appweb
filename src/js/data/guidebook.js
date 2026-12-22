@@ -280,9 +280,9 @@
           I('Gói tháng', 'Gói mở cả lộ trình của kỳ thi trong số tháng bạn chọn ở trang chọn lộ trình; mua nhiều tháng thì giá mỗi tháng rẻ hơn.', 'text:Lộ trình VSTEP'),
           I('Người mua', 'Thông tin tài khoản dùng cho đơn. Bấm Sửa nếu cần đổi.', 'text:Người mua'),
           I('Mã giới thiệu', 'Nhập mã rồi bấm Áp dụng, tổng tiền giảm ngay.', 'text:Mã giới thiệu'),
-          I('Cách thanh toán', 'Chuyển khoản, ví điện tử.', 'text:Thanh toán bằng'),
+          I('Cách thanh toán', 'Chuyển khoản bằng mã QR.', 'text:Thanh toán bằng'),
           I('Đơn hàng', 'Gói, hạn mới và tổng thanh toán.', 'text:Tổng thanh toán')
-        ], 'Bản demo không trừ tiền thật. Khi có cổng thanh toán, bạn trả tiền trên trang của ngân hàng hoặc ví.', '#/thanh-toan/vstep-a2'),
+        ], 'Sau khi bạn chuyển khoản, trung tâm kiểm tra và xác nhận đơn, rồi khóa học tự mở trong tài khoản của bạn.', '#/thanh-toan/vstep-a2'),
 
       P(H, 'Đăng ký thi và hỗ trợ', 'dang-ky-thi', 'Đăng ký thi VSTEP, APTIS',
         'Điền hồ sơ một lần, trung tâm nộp hộ và cập nhật từng bước tới khi bạn nhận bằng.', [
@@ -387,7 +387,7 @@
         'Khi đổi tên khóa, ảnh bìa, mô tả, phần dành cho ai, học xong làm được gì.', [
           I('Các khóa', 'Menu Nội dung học › Khóa học: mỗi khóa một thẻ, kèm số buổi đã có nội dung và số đề. Bấm thẻ để mở trang riêng của khóa; nút Soạn buổi học vào thẳng trình soạn.', 'course-list'),
           I('Thêm, xếp lại khóa', 'Mở bảng các khóa để thêm khóa mới hoặc đổi thứ tự.', 'text:Thêm hoặc xếp lại khóa'),
-          I('Trang riêng của khóa', 'Thẻ Buổi học mở trình soạn, Trang giới thiệu (dành cho ai, trọng tâm, học xong làm được gì), Đề của khóa, Thông tin (tên, mục tiêu, số buổi, ảnh bìa). Giá khóa theo gói, ở Bán hàng › Bảng giá.', '')
+          I('Trang riêng của khóa', 'Thẻ Buổi học mở trình soạn, Trang giới thiệu (dành cho ai, trọng tâm, học xong làm được gì), Đề của khóa, Thông tin (tên, mục tiêu, số buổi, ảnh bìa). Giá gói tháng đặt ở Bán hàng › Trang chọn lộ trình.', '')
         ], 'Lưu xong mở app để xem trước rồi mới xuất bản.', '#/khoa-hoc'),
       P(Q, 'Soạn nội dung', 'sua-module', 'Sửa nội dung và giá một module',
         'Khi thêm topic, bài chép, bài nói, câu mẫu, hoặc đổi giá, số bài dùng thử của một module.', [
@@ -396,11 +396,11 @@
         ], 'Giảm khi mua từ 2 module và giá cả bộ sửa ở Bán hàng › Bảng giá › thẻ Module.', '#/module'),
 
       P(Q, 'Bán hàng', 'doi-gia', 'Đổi giá gói học',
-        'App đang bán theo tháng: giá 1 tháng và mức giảm đặt ở Bán hàng › Trang chọn lộ trình. Bảng giá này giữ giá Mentor, module và các gói cũ (Khóa lẻ, Trọn bộ).', [
-          I('Các gói', 'Bấm gói để đổi tên, giá, số tháng, quà tặng, dòng mô tả dưới giá.', 'ed-row'),
-          I('Thêm gói', 'Bật Trọn bộ để gói mở cả lộ trình; điền Tháng Mentor để gói kèm Mentor.', 'ed-add'),
-          I('Các thẻ của Bảng giá', 'Thẻ Mentor: giá Mentor. Thẻ Module: giảm khi mua từ 2 module, giá cả bộ. Giá từng module sửa ở trang của module đó.', 'tabs')
-        ], 'Sau khi lưu, mở app xem trang thanh toán rồi xuất bản.', '#/goi-app'),
+        'App bán theo tháng. Bạn đặt giá 1 tháng và mức giảm ở Bán hàng › Trang chọn lộ trình, app tự tính giá cho mọi số tháng.', [
+          I('Giá 1 tháng', 'Đặt giá 1 tháng cho từng kỳ thi.', 'css:.qtr-f:has([data-p=\'GOAL:["mPrice","VSTEP"]\'])'),
+          I('Mỗi tháng thêm giảm thêm', 'Học viên mua nhiều tháng thì giá mỗi tháng thấp hơn. Ô bên cạnh là mức giảm tối đa.', 'css:.qtr-f:has([data-p=\'GOAL:["mStep"]\'])'),
+          I('Giá Mentor, module', 'Sửa ở Bán hàng › Bảng giá, thẻ Mentor và thẻ Module. Giá từng module sửa ở trang của module đó.', '')
+        ], 'Sau khi lưu, mở app xem trang thanh toán rồi xuất bản.', '#/chon-lo-trinh'),
       P(Q, 'Bán hàng', 'ma-gioi-thieu', 'Tạo mã giới thiệu',
         'Khi chạy ưu đãi hoặc cho học viên nội bộ.', [
           I('Các mã', 'Giảm % tính trên tổng đơn (100 là miễn phí), Giảm thêm là số tiền trừ thêm, Hạn dùng dạng năm-tháng-ngày.', 'ed-row'),

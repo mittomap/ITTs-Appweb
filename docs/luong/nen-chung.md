@@ -23,7 +23,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `scripts/demo-video/` | Quay video giới thiệu: **TẠM DỪNG**, không đụng |
 | `huong-dan/` | Sổ tay bằng ảnh bản in, SINH RA |
 | `assets/` | Logo, favicon; `mentor/` = âm thanh phòng Mentor (chuông, câu gọi, báo tới lượt) + ảnh Mentor mẫu `mentor-1.png`, `mentor-2.png` |
-| `.github/workflows/` | `ci.yml` (smoke test → đưa `main` sang nhánh Pages `claude/project-thread-hwxu91`), `apps-script.yml` (đẩy `mentor.gs` + file nhận form của repo web lên Apps Script) |
+| `.github/workflows/` | `ci.yml` (smoke test → đưa `main` sang nhánh Pages `claude/project-thread-hwxu91`), `apps-script.yml` (đẩy `mentor.gs` + file nhận form của repo web lên Apps Script), `olms.yml` (4:17 sáng lấy nội dung mới từ OLMS, `scripts/olms/chay.sh`, docs/06) |
 
 ## Lõi `src/js/`
 
