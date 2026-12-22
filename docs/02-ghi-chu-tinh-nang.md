@@ -58,6 +58,11 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 - **Luyện tập:** xem lại bài đã nộp (`…/ket-qua`); giữ kỳ thi đang chọn giữa Luyện tập, Thi thử, Tiến độ. Bài trong buổi thoát giữa chừng không mất câu đã làm.
 - **Điện thoại:** thanh dưới có "Thêm"; dấu hỏi mở bảng trợ giúp.
 - **Admin:** "Đang chờ xử lý" đầu Tổng quan, Đơn chuyển khoản nằm ở Việc cần xử lý, tìm theo tên, số điện thoại, mã đơn, giá tháng ở đầu Bảng giá, nút "Xuất bản n" ở mọi trang. **Cổng Mentor:** gọn trên điện thoại.
+- **Màn hai cột** (docs/10 mục 42): bài đọc dính theo khi cuộn ở buổi học, Luyện tập, Thi thử, xem lại bài; điện thoại có thẻ Bài đọc / Câu hỏi nhớ chỗ (`rl.js`, `app.css`).
+- **Đăng ký thi, Phản ánh** (docs/10 mục 43): lưu trên máy rồi mở Zalo kèm tóm tắt (`A.zaloGo`, không kèm số CCCD, ảnh). Hồ sơ mới có trạng thái `new` "Chờ bạn gửi"; quản trị đổi sang "Đã nhận hồ sơ" khi nhận Zalo.
+- **Luyện tập không bấm giờ:** bài làm dở lưu `localStorage itts-exam-<đề>-l` theo tài khoản (`A.practiceDraft`), thẻ đề ghi "Đang làm n/N", nút Làm tiếp. Có bộ đếm thì chỉ giữ trong tab.
+- **Sổ câu sai Luyện tập, Thi thử:** ẩn đáp án tới khi bấm Xem đáp án. **Thi thử:** bảng cấu trúc đề gập lại. **Nhắc hết hạn:** từ 14 ngày cuối.
+- **Tài khoản thử:** cặp "tài khoản / mật khẩu" trong `UI_TEXT.loginHint` là nút bấm vào luôn; để trống ô này trong admin là tắt (phải tắt trước khi bán thật).
 - **Giới hạn:** nút Xuất bản vẫn tải file, người quản trị tự chép lên (docs/04). Đếm đơn chờ cần máy chủ đơn đã kết nối.
 
 ### 1. Khóa học, buổi, phần
@@ -1053,7 +1058,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - Nguồn và bảng đối chiếu: [chinh-sach-khoa-hoc.md](chinh-sach-khoa-hoc.md).
 
 ### Sửa sau vòng audit toàn diện 17/12/2026
-- Nút Học tiếp (Trang chủ, thẻ Tiếp tục học): khi không còn buổi nào vừa mở vừa chưa xong (vd xong Buổi 1 nhưng chưa đạt để mở Buổi 2) thì về buổi đã mở xa nhất, không nhảy tới buổi cuối khóa (`nextSession`, `views/pages.js`).
+- Nút Học tiếp (Trang chủ, thẻ Tiếp tục học): tới buổi đầu tiên chưa học xong (`nextSession`, `views/pages.js`). Học xong một buổi (kể cả điểm dưới mốc) là buổi sau mở luôn, từ 22/12/2026; trước đó Trang chủ kẹt mãi ở buổi cũ.
 - Thẻ buổi ở trang khóa có thêm trạng thái "Đã học xong · x% đúng" (đã bấm Hoàn thành nhưng chưa đạt mức mở buổi sau), nút "Ôn lại"; bỏ viền màu `.sess.doing/.passed` theo docs/10.
 - Bấm buổi đang khóa ở khóa chưa mua / hết hạn (ngoài buổi học thử): đi thẳng trang mở khóa của buổi, không hiện câu "Bạn đã mua khóa nên vẫn mở được" (`A.sessionOpen`).
 - Hồ sơ: "Mục tiêu <kỳ thi của khóa đang học> <bậc>" thay cho "Mục tiêu VSTEP" viết cứng.
@@ -1197,3 +1202,11 @@ Anh yêu cầu rà toàn bộ xem chỗ nào còn theo cách cũ. Phần học c
 - Bấm bé ở góc dưới mở khung chat: trả lời về khóa, học phí, cách học, hạn gói của chính học viên, cách dùng app. Khách cũng dùng được. Có câu gợi ý theo trang, nút dẫn đúng chỗ, "Chưa đúng ý?" và Nhắn tư vấn viên (Zalo kèm câu vừa hỏi).
 - Không dùng AI, API: câu trả lời lấy từ Thư viện kiến thức trợ lý và dữ liệu đang chạy. Không chắc thì đưa câu để chọn hoặc chuyển người.
 - Admin › Trải nghiệm học viên › Thư viện kiến thức trợ lý: thử hỏi, thêm, sửa, tắt câu, nhập Excel, xử lý câu bé chưa trả lời được. Luật, file, dữ liệu: `docs/luong/tro-ly-be.md`.
+
+## Kiểm logic toàn app (22/12/2026)
+
+- **Tiến độ khóa** là số buổi học xong trên tổng số buổi, một hàm `A.courseProgress` (`views/pages.js`) cho Trang chủ, Khóa học, trang khóa, Tiến độ, Mentor. Trước đó Trang chủ và trang khóa tính theo % câu đúng nên ghi 16% cạnh "3/27 buổi" (11%).
+- **Lộ trình đến ngày thi** (`views/plan.js` `legs`) tính mọi chặng đã mua từ chặng đang học tới đầu ra đã chọn. Trước đó mục tiêu B2 mà chỉ đếm 24 buổi của chặng B1.
+- **Người chỉ học TOEIC**: Sổ câu sai mở đúng khóa TOEIC, không thấy mục Đăng ký thi VSTEP, APTIS (`A.examRegFor`; đã có hồ sơ thì vẫn thấy).
+- **Admin**: Tổng quan đếm buổi, câu của mọi khóa (trước chỉ VSTEP B1); trang từng khóa không còn ghi "0 buổi đã có nội dung" khi mở thẳng bằng link.
+- **Gộp main không còn làm rơi file**: `scripts/kiem-the-script.js` (build.sh gọi) thêm lại thẻ `<script>` bị rơi trong `admin.html`, dừng build khi `dev.html` thiếu.

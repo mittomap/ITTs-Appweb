@@ -60,7 +60,7 @@
       html() {
         const all = A.vocabList(), k = all.filter((v) => known()[v.w]).length, pct = all.length ? Math.round(k / all.length * 100) : 0;
         return `${A.vcrumb([['Module khác', '#/module'], ['Bộ sưu tập từ vựng', '#/module/tu-vung'], ['Sổ tay của tôi']])}${A.pageHead({ lead: `<div class="ring" style="--p:${pct}"><span>${pct}%</span></div>`, eyebrow: 'Từ vựng của bạn', title: `${k}/${all.length} từ đã thuộc`, sub: 'Từ các buổi học và chủ đề hay gặp trong đề. Bấm loa để nghe, đánh dấu từ đã thuộc để ôn phần còn lại.' })}
-          ${A.mistakes ? (() => { const w = A.mistakes.total(); return `<a class="card ws-nudge ws-nb" href="${A.url.mistakes()}"><span class="ico">${icon.redo(20)}</span><div><b>Sổ câu sai${w ? ` · còn ${w} câu` : ''}</b><p class="muted">Câu làm sai trong các buổi học, kèm đáp án đúng và giải thích. Lọc theo buổi, kỹ năng.</p></div><span class="btn btn-sm b-o">Mở sổ ${icon.next(14)}</span></a>`; })() : ''}
+          ${A.mistakes ? (() => { const [, , to, w] = A.wrongBooks()[0]; return `<a class="card ws-nudge ws-nb" href="${to}"><span class="ico">${icon.redo(20)}</span><div><b>Sổ câu sai${w ? ` · còn ${w} câu` : ''}</b><p class="muted">Câu làm sai trong các buổi học, kèm đáp án đúng và giải thích. Lọc theo buổi, kỹ năng.</p></div><span class="btn btn-sm b-o">Mở sổ ${icon.next(14)}</span></a>`; })() : ''}
           <div class="row v-tools">
             <div class="filters" role="group" aria-label="Lọc">${[['all', 'Tất cả', all.length], ['learning', 'Đang học', all.length - k], ['known', 'Đã thuộc', k]].map((f) => `<button data-filter="${f[0]}" aria-pressed="${filter === f[0]}">${f[1]} <small>${f[2]}</small></button>`).join('')}</div>
             <div class="row" style="gap:10px"><select class="v-search v-src-sel" data-src aria-label="Nguồn từ">${['all', ...new Set(all.map(srcName))].map((x) => `<option value="${esc(x)}" ${src === x ? 'selected' : ''}>${x === 'all' ? 'Tất cả nguồn' : esc(x)}</option>`).join('')}</select><input class="v-search" data-q placeholder="Tìm từ hoặc nghĩa..." value="${esc(q)}" aria-label="Tìm từ">
@@ -101,7 +101,7 @@
     const MID = h0 === 'dict' ? 'dict' : 'type';
     const isLk = (x) => x && A.modLocked(MID, A.copyTexts().filter((y) => y.lv === x.lv).findIndex((y) => y.id === x.id));
     let how = h0 === 'dict' ? 'dict' : 'copy', cur = id0 ? A.copyTexts().find((x) => x.id === id0) || null : null;
-    if (isLk(cur)) { setTimeout(() => A.showModule(MID), 50); cur = null; }
+    if (isLk(cur)) { A.lockedLink(MID); cur = null; }
     let
       lv = cur ? cur.lv : (sessionStorage.getItem('itts-write-lv') || 'short'), reveal = 0, hints = 0, shown = false, t0 = 0, secs = 0, timer = null, done = null;
     const best = () => (store.get().copyBest = store.get().copyBest || {});
