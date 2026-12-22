@@ -67,7 +67,7 @@ const ADMIN_OLD = { '#/s/dash': '#/tong-quan', '#/e/VSTEP_SESSIONS/0': '#/soan/k
   check(!errs.length, 'không lỗi JS ' + errs.join(' | ')); errs.length = 0;
   /* Đang làm dở mà bấm Back trình duyệt hoặc nút quay lại trong app: phải hỏi trước khi thoát */
   for (const [start, how] of [['#/luyen-tap/luyen-nhanh', 'back'], ['#/luyen-tap/luyen-nhanh', 'app'], ['#/luyen-tap/doc/de-1', 'back'], ['#/luyen-tap/doc/de-1', 'app']]) {
-    await open(BASE + 'index.html#/luyen-tap'); await p.evaluate((h) => { location.hash = h; }, start); await p.waitForTimeout(300);
+    await open(BASE + 'index.html#/luyen-tap'); await p.evaluate((h) => { localStorage.removeItem('itts-exam-nhanh-daily'); location.hash = h; }, start); /* lượt Luyện nhanh dở được giữ lại: bỏ đi để bắt đầu từ câu 1 */ await p.waitForTimeout(300);
     if (await p.locator('.clk-intro [data-act="begin"]').count()) { await p.click('.clk-intro [data-act="begin"]'); await p.waitForTimeout(200); } /* màn chờ Bắt đầu */
     if (/luyen-nhanh/.test(start)) { await p.click('#view .opt'); await p.waitForTimeout(150); } /* Luyện nhanh chỉ hỏi khi đã chọn đáp án */
     if (how === 'back') await p.goBack(); else await p.click('.crumb a.ib, .exam-bar a.ib');

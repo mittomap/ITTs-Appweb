@@ -12,25 +12,16 @@
   const F = (key, path) => `.qtr-f:has([data-p='${key}:${JSON.stringify(path)}'])`;
   /* Như A.TOUR_NEW của app: trang mới tự chạy hướng dẫn kể cả khi đã bỏ qua tour chính; bước mới được thêm vào bản đã lưu */
   /* 16/12/2026 gộp admin Mentor: các bước này đã bỏ (admin không vào trực nữa), bản tour đã lưu trong admin cũng bỏ theo; bước RESET lấy lại chữ mới */
-  A.ADMIN_TOUR_GONE = ['main:m-mteam', 'mentorq:mqh-zoom', 'mentorq:mqh-shift', 'mentorq:mqh-rooms', 'mentorq:mqh-room', 'mentorq:mqh-next', 'mentorq:mqh-today', 'mentorq:mqh-student', 'mentorq:mqh-note', 'mentorq:mqh-ctl', 'mentorq:mqh-dev', 'mentorq:mq-wait', 'mentorq:mq-asks'];
-  A.ADMIN_TOUR_RESET = ['main:m-mentorq', 'mentorq:mq-server'];
-  A.ADMIN_TOUR_NEW = ['baitap', 'main:m-courses', 'courses', 'course', 'modhub', 'mtiss', 'demo', 'edit:tabs', 'tourcfg:tabs', 'mteam', 'main:m-consults', 'main:m-RULES', 'mentorq', 'main:m-mentorq', 'mentorq:mq-server', 'mentorq:mq-turns', 'mentorq:mq-rooms', 'mentorcfg'];
+  A.ADMIN_TOUR_GONE = ['main:m-mteam', 'main:m-guide', 'main:m-sotay', 'main:dash-stats', 'main:m-courses', 'main:m-consults', 'main:m-mentorq', 'main:m-RULES', 'main:preview', 'main:dash-draft', 'mentorq:mqh-zoom', 'mentorq:mqh-shift', 'mentorq:mqh-rooms', 'mentorq:mqh-room', 'mentorq:mqh-next', 'mentorq:mqh-today', 'mentorq:mqh-student', 'mentorq:mqh-note', 'mentorq:mqh-ctl', 'mentorq:mqh-dev', 'mentorq:mq-wait', 'mentorq:mq-asks'];
+  A.ADMIN_TOUR_RESET = ['mentorq:mq-server'];
+  A.ADMIN_TOUR_NEW = ['baitap', 'courses', 'course', 'modhub', 'mtiss', 'demo', 'edit:tabs', 'tourcfg:tabs', 'mteam', 'mentorq', 'mentorq:mq-server', 'mentorq:mq-turns', 'mentorq:mq-rooms', 'mentorcfg'];
   A.ADMIN_TOUR = [
     /* Tour chính: Tổng quan */
-    S('main', 'center', 'Chào bạn, đây là trang quản trị', 'Ở đây bạn soạn và sửa mọi thứ học viên thấy trong app mà không cần biết code. Mình dẫn bạn đi một vòng khoảng 2 phút nhé. Sau đó, mỗi trang bạn mở lần đầu sẽ có hướng dẫn riêng.', 'hi'),
-    S('main', 'nav', 'Menu các mục', 'Các mục được xếp theo việc bạn hay làm, từ Hôm nay, Việc cần xử lý, Nội dung học cho tới Bán hàng, Mentor và Cài đặt. Mỗi khóa và mỗi module có một trang riêng. Chấm màu cạnh tên nghĩa là mục đó có thay đổi chưa xuất bản.'),
-    S('main', 'm-guide', 'Sổ tay công việc', 'Khi không nhớ cách làm một việc, bạn mở Hướng dẫn sử dụng. Ở đó có các bước cụ thể và nút Chỉ tôi làm để mình dẫn tới tận nơi.', 'think'),
-    S('main', 'm-sotay', 'Sổ tay bằng ảnh', 'Hai cuốn sổ tay có ảnh chụp từng màn hình và đánh số chỗ cần bấm. Cuốn quản trị dành cho bạn, cuốn học viên giúp bạn trả lời câu hỏi của học viên. Bạn in ra PDF cũng được.'),
-    S('main', 'dash-todo', 'Đang chờ xử lý', 'Đơn chờ nhận tiền, yêu cầu tư vấn, phản ánh và hồ sơ thi chưa xử lý đều hiện ở đây. Mỗi ngày bạn nên xem khung này trước, rồi bấm một dòng để tới đúng chỗ.'),
-    S('main', 'dash-stats', 'Nội dung đang có', 'Ở đây có số khóa, buổi, câu hỏi, đề luyện, đề thi thử và từ vựng. Bạn bấm vào một ô để mở thẳng mục đó.'),
-    S('main', 'm-courses', 'Khóa học, Luyện tập, Thi thử, Module', 'Khóa học mở danh sách khóa, mỗi khóa có trang riêng gồm Buổi học, Trang giới thiệu, Đề của khóa và Thông tin. Luyện tập và Thi thử mở thẳng trình soạn đề. Mỗi module cũng có trang riêng để sửa nội dung, thông tin và giá.'),
-    S('main', 'm-consults', 'Việc cần xử lý', 'Đây là những việc cần bạn xử lý, như yêu cầu tư vấn, phản ánh của học viên, hồ sơ đăng ký thi và sự cố Mentor báo. Số màu đỏ là số việc mới, bạn nên xem mỗi ngày.', 'think'),
-    S('main', 'm-mentorq', 'Mới: Mentor gộp một chỗ', 'Mọi việc về Mentor nằm ở đây. Thẻ Đang trực để theo dõi các phòng và cộng bù, thẻ Tài khoản để cấp token đăng nhập, thẻ Khung giờ & phòng để cài đặt. Mentor gọi video, ghi chú và trả lời tin nhắn ở Cổng Mentor.', 'combo'),
-    S('main', 'm-RULES', 'Cài đặt', 'Ở đây có thông tin trung tâm, quy tắc học, điểm XP, tài khoản mẫu, cỡ hiển thị, xuất bản và sao lưu. Số tài khoản nhận tiền và giá nằm ở mục Bán hàng.'),
-    S('main', 'search', 'Tìm nhanh', 'Bạn gõ một từ, một câu hay tên đề để tới thẳng chỗ cần sửa, kể cả câu nằm sâu trong một buổi học.'),
-    S('main', 'preview', 'Xem trước bản nháp', 'Bạn bật ô này rồi bấm Mở app để xem đúng bản đang sửa. Trong app còn có công tắc Sửa trực tiếp để sửa ngay trên trang học viên.'),
-    S('main', 'dash-draft', 'Thay đổi chưa xuất bản', 'Những mục đã lưu nháp mà học viên chưa thấy sẽ hiện ở đây, kèm nút Xuất bản.'),
-    S('main', 'm-publish', 'Lưu, xuất bản, sao lưu', 'Khi bạn bấm Lưu, nội dung thành bản nháp và chỉ máy này thấy. Học viên thấy sau khi bạn xuất bản. Vì bản nháp nằm trong trình duyệt, bạn nên tải bản sao lưu sau mỗi buổi làm việc.', 'sad'),
+    S('main', 'center', 'Chào bạn, đây là trang quản trị', 'Mình chỉ nhanh 5 chỗ bạn dùng nhiều nhất nhé. Các trang khác có hướng dẫn riêng khi bạn mở lần đầu.', 'hi'),
+    S('main', 'dash-todo', 'Đang chờ xử lý', 'Mỗi ngày bạn xem khung này trước. Học viên đang chờ Mentor, đơn chưa nhận tiền, phản ánh và sự cố đều hiện ở đây. Bạn bấm một dòng để tới đúng chỗ.'),
+    S('main', 'nav', 'Menu các mục', 'Các mục xếp theo việc bạn hay làm. Chấm màu cạnh tên nghĩa là mục đó có thay đổi học viên chưa thấy.'),
+    S('main', 'search', 'Tìm nhanh', 'Bạn gõ tên hoặc số điện thoại học viên, mã đơn, tên đề hay một câu cần sửa để tới thẳng chỗ đó.'),
+    S('main', 'm-publish', 'Lưu xong, học viên chưa thấy', 'Khi bạn bấm Lưu, nội dung chỉ nằm trên máy này. Muốn học viên thấy, bạn vào đây để xuất bản và tải bản sao lưu.', 'sad'),
     S('main', 'help', 'Cần xem lại?', 'Khi cần xem lại hướng dẫn của trang đang mở, bạn bấm nút dấu hỏi. Chúc bạn làm việc suôn sẻ!', 'win'),
 
     /* Sổ tay công việc */
@@ -160,7 +151,7 @@
 
     /* Xuất bản & sao lưu */
     S('publish', 'pub-preview', 'Bước 1: xem trước', 'Bạn bật Xem trước bản nháp rồi mở app trên máy này để kiểm tra. Học viên khác chưa bị ảnh hưởng.', 'hi'),
-    S('publish', 'pub-file', 'Bước 2: xuất bản', 'Bạn tải file content-data.js và đưa lên website, thường là nhờ người phụ trách kỹ thuật. Sau đó, bạn bấm Đánh dấu đã xuất bản. Học viên đang mở app sẽ được báo có bản mới.', 'think'),
+    S('publish', 'pub-file', 'Bước 2: xuất bản', 'Bạn tải file content-data.js và đưa lên website, thường là nhờ người phụ trách kỹ thuật. File lên xong, bạn bấm Đánh dấu đã xuất bản. Trước đó học viên vẫn thấy bản cũ.', 'think'),
     S('publish', 'pub-backup', 'Nhớ sao lưu', 'Bản nháp chỉ nằm trong trình duyệt này, nên sẽ mất nếu bạn xóa dữ liệu duyệt web hoặc đổi máy. Bạn nên tải bản sao lưu sau mỗi buổi làm việc. Khi sang máy khác, bạn chọn Nhập từ file sao lưu.', 'sad'),
 
     /* Nội dung cần xem lại */

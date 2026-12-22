@@ -23,7 +23,7 @@
   ]; };
   /* Sơ đồ URL: xem src/js/routes.js (tạo link bằng A.url.*). Link cũ (#/learn/v1, #/exam-reg...) tự chuyển sang link mới. */
   const ID = A.routeIds, D = A.decURI;
-  /* Bản đóng gói tải sau nội dung buổi của các khóa phụ (src/js/sessionsload.js): chưa tới thì hiện màn chờ */
+  /* Câu mẫu: chưa biết câu thuộc khóa nào tới khi có mã, nên chờ nội dung khóa ở đây. Các trang khác chờ gói ở cho() bên dưới */
   const waitV = (cid) => { const h = A.sessionsWait && A.sessionsWait(cid); return h ? { title: (A.UI_TEXT || {}).lessonLoading || 'Đang mở bài học…', html: () => h } : null; };
   const routes = [
     [/^#\/?$/, () => A.views.home()],
@@ -32,10 +32,9 @@
     [/^#\/hoc-thu$/, () => (A.views.tryHub ? A.views.tryHub() : null)],
     [/^#\/chon-lo-trinh(?:\/([\w-]+))?$/, (m) => A.views.goal(m[1])],
     [/^#\/kiem-tra-dau-vao(?:\/([\w-]+))?$/, (m) => A.views.placement(m[1])],
-    [/^#\/khoa-hoc\/([\w-]+)\/so-cau-sai$/, (m) => waitV(m[1]) || (A.sessionsOf(m[1]).length ? A.views.mistakes(m[1]) : null)],
+    [/^#\/khoa-hoc\/([\w-]+)\/so-cau-sai$/, (m) => (A.sessionsOf(m[1]).length ? A.views.mistakes(m[1]) : null)],
     [/^#\/khoa-hoc\/([\w-]+)$/, (m) => A.views.course(m[1])],
     [/^#\/khoa-hoc\/([\w-]+)\/buoi-(\d+)(?:\/(?:phan-(\d+)|(tu-danh-gia)))?$/, (m) => {
-      const w = waitV(m[1]); if (w) return w;
       const sid = ID.session(m[2], m[1]); if (!sid) return null;
       return A.views.lesson(sid, m[4] ? A.findSession(sid).parts.length : m[3] ? +m[3] - 1 : null);
     }],
@@ -97,7 +96,7 @@
     const navLinks = (cls) => (G && A.views.guestFind && A.goalState && A.goalState.on() ? GNAV() : NAV.filter((n) => !G || /^#\/(luyen-tap|thi-thu)?$/.test(n[0]))) /* khách: Tìm lộ trình, Học thử, Học phí (22/12/2026); tắt trang chọn lộ trình thì về Trang chủ, Luyện tập, Thi thử */.filter((n) => n[0] !== '#/dang-ky-thi' || !A.examRegFor || A.examRegFor()).filter((n) => cls === 'nav-a' || !/^#\/(tien-do|ho-so|so-tay|module|dang-ky-thi)$/.test(n[0])).filter((n) => cls === 'nav-a' || (n[0] === '#/hoi-mentor' ? mOn : true)) /* thanh dưới điện thoại: bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm (A.moreSheet, views/hub.js; 22/12/2026) */.map((n) => `<a class="${cls}" href="${n[0]}"${TA[n[0]] ? ` data-tour-at="${TA[n[0]]}"` : ''} aria-label="${n[1]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${cls === 'nav-a' ? n[1] : n[4] || n[1]}</span>${n[0] === '#/luyen-tap' && hwN ? `<i class="nav-n" title="${A.uiTx ? A.uiTx('hwBadge', { n: hwN }) : hwN}">${hwN}</i>` : ''}</a>`).join('');
     const bare = !!v.bare; /* màn một việc (nhập mã, voucher, trang trưởng nhóm): thanh trên chỉ có logo, không menu bán hàng, không thanh dưới (anh 22/12/2026) */
     const gTop = !bare && G && A.views.guestFind && A.goalState && A.goalState.on(); /* khách: khung riêng, thanh trên có 3 mục, không menu trái (thiết kế lại 22/12/2026) */
-    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797968376" alt="The Tutors – You deserve better" width="160" height="82"></span></a>`;
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797969366" alt="The Tutors – You deserve better" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px" data-tour-at="nav">${navLinks('nav-a')}</nav>
         ${sideResume()}</aside>
@@ -116,7 +115,7 @@
   /* Màn hình tự đổi trạng thái bên trong (vd. chuyển phần trong buổi học) thì cập nhật URL theo, không thêm mục lịch sử */
   const syncPath = () => {
     const p = cur && cur.path && cur.path(); if (!p || p === A.loc.hash || A.loc.hash !== shown) return; /* đang chuyển trang thì thôi */
-    history.replaceState(null, '', p); if (trail[trail.length - 1] === shown) trail[trail.length - 1] = p; shown = p;
+    history.replaceState(history.state, '', p); if (trail[trail.length - 1] === shown) trail[trail.length - 1] = p; shown = p;
   };
   A.syncPath = syncPath;
   let shown = canon();
@@ -135,6 +134,13 @@
     parts.forEach(([o, n], i) => { if (i === 3) { o.replaceWith(n); return; } for (const a of [...o.attributes]) if (!n.hasAttribute(a.name)) o.removeAttribute(a.name); for (const a of [...n.attributes]) if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value); A.morph(o, n.innerHTML); });
   }
   let lastRi = null;
+  /* Bản đóng gói: trang cần gói chưa tải (sessionsload.js) thì hiện màn chờ, gói tới tự vẽ lại. Đường dẫn lạ (trang voucher [afi] đổi tên được) thì màn chờ không có menu, để khỏi nháy menu rồi mất.
+     Tài khoản mẫu cần dựng dữ liệu từ nội dung thật (demo.js): chờ đủ gói rồi mới dựng */
+  const cho = (hash) => {
+    const ks = (A.goiCan ? A.goiCan(hash) : []).concat((A.demo && A.demo.can) || []), h = ks.length ? A.goiCho(ks) : null;
+    if (h == null) { if (A.demo && A.demo.can) A.demo.dung(); return null; }
+    return { title: (A.UI_TEXT || {}).lessonLoading || 'Đang mở bài học…', bare: !NAV.some((n) => n[3].test(hash)) && !routes.some((r) => r[0].test(hash)), html: () => h };
+  };
   function render() {
     if (A.applyBuddyTheme) A.applyBuddyTheme(); /* màu nhấn theo bé, sau khi nội dung từ admin đã nạp */
     if (A.applyUiZoom) A.applyUiZoom(); /* cỡ hiển thị trên máy tính (admin: Cài đặt › Cỡ hiển thị) */
@@ -157,8 +163,10 @@
     if (cur && cur.unmount) cur.unmount();
     if (A.tts) A.tts.stop(); /* rời màn hình nào thì tắt tiếng đang đọc */
     let v = null, ri = -1;
-    for (let i = 0; i < routes.length; i++) { const m = hash.match(routes[i][0]); if (m) { v = routes[i][1](m); ri = i; break; } }
-    if (!v && A.afiRoute) v = A.afiRoute(hash); /* luồng [afi]: đường dẫn đổi được trong admin (A.AFI.slug) */
+    const wall = G0 && A.loginWall && GUEST_WALL.some((x) => x[0].test(hash)); /* thẻ mời đăng nhập có sẵn ở gói mở đầu, khỏi chờ */
+    const w8 = wall ? null : cho(hash); if (w8) v = w8;
+    for (let i = 0; !v && !wall && i < routes.length; i++) { const m = hash.match(routes[i][0]); if (m) { v = routes[i][1](m); ri = i; break; } }
+    if (!v && !wall && A.afiRoute) v = A.afiRoute(hash); /* luồng [afi]: đường dẫn đổi được trong admin (A.AFI.slug) */
     /* Khách mở trang cần tài khoản (link cũ, gõ tay): thẻ mời đăng nhập thay cho trang */
     if (A.auth && A.auth.trial && /^#\/(gio-hang|thanh-toan)/.test(hash) && A.tryLeaveBuy) { A.tryLeaveBuy().then((ok) => { if (!ok) A.loc.hash = '#/'; }); return; } /* dùng thử: không thanh toán giả */
     if (G0 && A.loginWall) { const w = GUEST_WALL.find((x) => x[0].test(hash)); if (w) v = A.loginWall(w[1], w[2]); }
@@ -255,4 +263,6 @@
   window.addEventListener('hashchange', render);
   window.addEventListener('pagehide', () => { if (A.tts) A.tts.stop(); });
   render();
+  /* Khách bấm nút trên màn mở đầu có sẵn trong index.html lúc app chưa tới (scripts/trang-goi.js): app vẽ xong thì bấm giúp đúng nút đó */
+  if (window.__bamNghe) { document.removeEventListener('click', window.__bamNghe, true); const b = window.__bamSom >= 0 && app.querySelectorAll('button')[window.__bamSom]; if (b) setTimeout(() => b.click(), 0); }
 })(window.App);

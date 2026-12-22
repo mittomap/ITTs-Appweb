@@ -100,6 +100,8 @@
   const tod = () => { const h = new Date().getHours(); return h >= 23 || h < 5 ? 'late' : h < 11 ? 'morning' : h < 14 ? 'noon' : h < 18 ? 'afternoon' : 'evening'; };
   const daysIdle = () => { const k = Object.keys(store.get().activity || {}).sort().pop(); return k ? Math.floor((Date.now() - new Date(k + 'T00:00:00').getTime()) / 864e5) : null; };
 
+  A.awayDays = () => (store.todayXP() ? 0 : Math.max(0, daysIdle() || 0)); /* số ngày chưa học, tính tới hôm nay; hôm nay đã học thì 0 */
+
   /* Báo sự kiện cho bé: kind = wrongStreak | lowHeart | combo | sessionDone | weak | rush | slowWrong | slowOk (nhịp học, pace.js) */
   A.buddyEvent = (kind, data) => {
     A.buddyEventAt = Date.now();
@@ -128,6 +130,8 @@
       const a = A.account(), s = a.soon && a.soon.slice().sort((x, y) => x.left - y.left)[0];
       if (s) { ctx = 'expiry'; vars.c = s.short; vars.d = s.left; seen.expiry = 1; }
     }
+    /* Hết hạn hẳn: bé không rủ học vui vẻ như bình thường */
+    if (!ev && A.account && !(A.auth && (A.auth.guest || A.auth.trial)) && ['home', 'profile', 'course', 'lesson'].includes(pg)) { const a = A.account(); if (a.items.length && !a.active.length) return { text: A.uiTx('hzExpSay'), ctx: 'expired', ev: false }; }
     if (!ctx && !seen.back) { const d = daysIdle(); if (d != null && d >= 3) { ctx = 'back'; seen.back = 1; } }
     if (!ctx) {
       const n = store.streak ? store.streak() : 0, opts = [];

@@ -176,11 +176,19 @@
   };
 
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  /* Mức câu của Luyện nhanh theo chặng đang học (chưa có khóa: theo trình độ trả lời lúc tư vấn): A1, A2 chỉ gặp câu A2; mới vào chặng B1 thì phần lớn là câu A2, rồi tới B1; không đưa câu cao hơn chặng */
+  function dailyPool() {
+    const st = A.stageOf('VSTEP'), S = A.goalState ? A.goalState.saved() : {}, now = S.exam === 'VSTEP' ? String(S.tested || S.now || '') : '', c = st && A.findCourse(A.myCourse()), lv = st || (/^(0|A1|A2)$/.test(now) ? (now === 'A2' ? 'B1' : 'A2') : '');
+    const early = lv === 'B1' && (st ? A.courseDoneN(c) < A.courseTotalN(c) / 3 && (!now || /^(0|A)/.test(now)) : true), v35 = A.openQs(), top = { A2: 0, B1: 1, B2: 2 }[lv] ?? 3;
+    const a2 = lv === 'A2' || early ? [].concat(...A.PRACTICE.filter((T) => A.examOf(T) === 'VSTEP' && !A.isV35(T) && A.courseOfT(T) === 'vstep-a2' && A.guestCan('p', T.id) && /^(reading|listening)$/.test(T.skill)).map((T) => (T.qs || []).map((q, i) => ({ T, q, i, t: A.qtype(T, q), k: T.id + ':' + i })))).filter((x) => !A.qIsT(x.q) && x.q.p && x.q.opts && (x.T.skill === 'reading' ? x.T.passage && Array.isArray(x.T.passage.text) : x.q.audio)) : [];
+    const hi = v35.filter((x) => A.diff(x.T.level).n <= Math.max(1, top)); /* chưa đủ câu A2 (tài khoản dùng thử) thì bù bằng câu dễ nhất đang mở */
+    return a2.length >= 5 && lv === 'A2' ? { all: a2, easy: [] } : { all: hi.length ? hi : v35, easy: early || lv === 'A2' ? a2 : [] };
+  }
   function pickDaily() {
-    const all = A.openQs(), seen = ST().qseen, W = A.weakTypes().map((x) => x.t);
+    const { all, easy } = dailyPool(), seen = ST().qseen, W = A.weakTypes().map((x) => x.t);
     const fresh = (x) => seen[x.k] !== 1;
-    const out = [];
-    [W[0], W[1], W[0], W[2], W[1]].forEach((t) => { const c = shuffle(all.filter((x) => x.t === t && fresh(x) && !out.includes(x))); if (c[0]) out.push(c[0]); });
+    const out = shuffle(easy.filter(fresh)).slice(0, 3);
+    [W[0], W[1], W[0], W[2], W[1]].forEach((t) => { const c = shuffle(all.filter((x) => x.t === t && fresh(x) && !out.includes(x))); if (c[0] && out.length < 5) out.push(c[0]); });
     shuffle(all.filter((x) => !out.includes(x))).forEach((x) => { if (out.length < 5) out.push(x); });
     return out;
   }
@@ -200,6 +208,12 @@
     let combo = 0, best = 0, xp = 0, fx = false, started = true; /* đã bấm Bắt đầu ở trang trước thì vào thẳng câu 1, không bắt đọc nội quy (người duyệt 22/12/2026) */
     const left = () => Math.max(0, 300 - Math.floor((performance.now() - t0) / 1000));
     let run = Date.now().toString(36);
+    /* Lượt đang dở giữ trên máy trong ngày: tải lại trang, điện thoại tắt tab, thoát ra rồi vào lại đều làm tiếp đúng câu đó */
+    const SK = 'itts-exam-nhanh-' + (hwKey ? 'hw' : kind), keep = () => { try { if (qi >= Q.length || !res.length) localStorage.removeItem(SK); else localStorage.setItem(SK, JSON.stringify({ d: A.today(), h: hwKey || '', ks: Q.map((x) => x.k), qi, pick, res, combo, best, xp, run, s: Math.round((performance.now() - t0) / 1000) })); } catch (e) { /* đầy bộ nhớ: bỏ qua */ } };
+    let resumed = false;
+    { let v = null; try { v = JSON.parse(localStorage.getItem(SK) || 'null'); } catch (e) { v = null; }
+      if (v && v.d === A.today() && v.h === (hwKey || '') && Array.isArray(v.ks) && Array.isArray(v.res) && v.qi < v.ks.length) { const L = v.ks.map((k) => { const [id, i] = [k.slice(0, k.lastIndexOf(':')), +k.slice(k.lastIndexOf(':') + 1)], T = A.PRACTICE.find((x) => x.id === id), q = T && (T.qs || [])[i]; return q ? { T, q, i, t: A.qtype(T, q), k } : null; });
+        if (L.every(Boolean)) { Q = L; qi = v.qi; pick = v.pick; res = v.res; combo = v.combo || 0; best = v.best || 0; xp = v.xp || 0; run = v.run || run; t0 = performance.now() - (v.s || 0) * 1000; resumed = true; } } }
     /* Nhịp học: đo từ lúc câu hiện tới lúc chọn đáp án (chỉ thời gian thao tác thật) */
     const track = () => { if (!A.pace) return; if (!started || qi >= Q.length) return A.pace.leave(); if (pick == null) { const c = Q[qi]; A.pace.start('q:' + c.k + ':' + run + qi, { kd: 'q.' + c.t, sk: c.T.skill, e: A.pace.est.drill(c.T, c.q), rd: ST().qseen[c.k] != null }); } };
     const draw = () => { if (!root) return; root.innerHTML = qi >= Q.length ? end() : one(); fx = false; track(); };
@@ -230,15 +244,15 @@
         ${pick != null ? A.qExplain(T, q, pick) + `<div class="chips dr-next"><button class="btn b-r" data-act="next">${qi + 1 < Q.length ? 'Câu tiếp' : 'Xem kết quả'} ${icon.next(16)}</button></div>` : ''}</section>`;
     }
     function end() {
-      const r = res.filter(Boolean).length, n = Q.length, k = r >= n - 1 ? 'win' : r >= n / 2 ? 'ok' : 'meh';
+      const r = res.filter(Boolean).length, n = Q.length, k = r >= n - 1 ? 'win' : r >= n * 0.7 ? 'ok' : r >= n / 2 ? 'mid' : 'meh';
       const sec = Math.round(((tEnd || performance.now()) - t0) / 1000);
       const conf = k === 'win' ? `<div class="confetti" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 5) * 0.12}s;--r:${(i * 53) % 360}deg"></i>`).join('')}</div>` : '';
       const tile = (v, l, c) => `<div class="dr-tile ${c}"><b>${v}</b><small>${l}</small></div>`;
       return `<section class="card dr-end">
-        <div class="dr-end-hero">${conf}${A.buddyArt(k === 'win' ? 'win' : k === 'ok' ? 'ok' : 'sad', 104)}
+        <div class="dr-end-hero">${conf}${A.buddyArt(k === 'win' ? 'win' : k === 'ok' ? 'ok' : k === 'mid' ? 'think' : 'sad', 104)}
           <div class="eyebrow">${daily ? 'Luyện nhanh 5 phút' : 'Luyện dạng ' + esc(A.QTYPES[kind].name)}</div>
-          <h2>${k === 'win' ? 'Xuất sắc!' : k === 'ok' ? 'Làm tốt lắm!' : 'Cố thêm chút nữa nhé!'}</h2>
-          <p class="dr-end-say">${A.buddyName()}: ${A.line(k, r)}</p></div>
+          <h2>${k === 'win' ? 'Xuất sắc!' : k === 'ok' ? 'Làm tốt lắm!' : k === 'mid' ? esc(A.uiTx('drMidT', { r, n })) : 'Cố thêm chút nữa nhé!'}</h2>
+          <p class="dr-end-say">${A.buddyName()}: ${k === 'mid' ? esc(A.uiTx('drMidS')) : A.line(k, r)}</p></div>
         <div class="dr-end-body">
           ${dots()}
           <div class="dr-tiles">${tile(`${r}/${n}`, 'Câu đúng', 'g')}${tile('+' + xp, 'XP nhận', 'x')}${tile('x' + best, 'Combo cao nhất', 'c')}${tile(A.fmt(sec), 'Thời gian', 't')}</div>
@@ -251,10 +265,10 @@
       crumb: ['#/luyen-tap', 'Luyện tập'],
       html: () => `<div id="dr-root" class="stack dr-wrap"></div>`,
       mount() {
-        root = document.getElementById('dr-root'); draw();
+        root = document.getElementById('dr-root'); draw(); if (resumed) A.toast(A.uiTx('drGo'));
         if (daily) tick = setInterval(() => { if (!started) return; const el = document.getElementById('dr-t'); if (!el) return; const L = left(); el.lastElementChild.textContent = A.fmt(L); el.classList.toggle('low', L < 60); }, 1000);
       },
-      guard: () => (started && qi < Q.length && (qi > 0 || pick != null) ? 'Bạn đang làm dở lượt luyện này. Nếu thoát ra, các câu đã làm vẫn được tính nhưng lượt này chưa hoàn thành.' : null),
+      guard: () => (started && qi < Q.length && (qi > 0 || pick != null) ? 'Bạn đang làm dở lượt luyện này. Nếu thoát ra, hôm nay vào lại là làm tiếp từ câu này.' : null),
       unmount() { if (tick) clearInterval(tick); A.tts.stop(); if (A.pace) A.pace.pause(); },
       onClick(b) {
         const d = b.dataset, cur = Q[qi];
@@ -265,7 +279,7 @@
           if (A.pace) A.pace.after(A.pace.answer('q:' + cur.k + ':' + run + qi, ok)); xp += ok ? A.xpRule('practiceQ') : A.xpRule('drillWrong');
           /* Bài đọc đang thu gọn mà nay mở ra để thấy bằng chứng: giữ đáp án vừa bấm đứng yên trên màn (bù phần bài đọc cao thêm) */
           const y0 = b.getBoundingClientRect().top;
-          combo = ok ? combo + 1 : 0; best = Math.max(best, combo); fx = true; draw();
+          combo = ok ? combo + 1 : 0; best = Math.max(best, combo); fx = true; keep(); draw();
           const nb = root.querySelector(`[data-pk="${pick}"]`); if (nb) window.scrollBy(0, nb.getBoundingClientRect().top - y0);
           if (qi + 1 >= Q.length) A.weakNudge();
           const m = root.querySelector('mark.ev'), pv = m && m.closest('.passage'); if (pv) pv.scrollTo({ top: Math.max(0, m.offsetTop - pv.offsetTop - 40), behavior: 'smooth' });
@@ -274,7 +288,7 @@
         if (d.act === 'ptoggle') { const now = !root.querySelector('.dr .passage'); if (pick != null) qOpen = now; else showP = now; pTog = now; draw(); const t = root.querySelector('[data-act=ptoggle]'); if (t) t.focus({ preventScroll: true }); return; }
         if (d.act === 'play') { if (playing) { A.tts.stop(); playing = false; } else if (A.tts.play(cur.q.audio, () => { playing = false; draw(); })) playing = true; else A.toast('Trình duyệt này chưa hỗ trợ đọc to.'); draw(); return; }
         if (d.act === 'next') {
-          qi++; pick = null; qOpen = null;
+          qi++; pick = null; qOpen = null; keep();
           if (qi >= Q.length && daily) { const s = ST(), r = res.filter(Boolean).length, p = s.daily[A.today()]; s.daily[A.today()] = { r: Math.max(r, p ? p.r : 0), n: Q.length }; store.addXP(A.xpRule('drillBonus')); xp += A.xpRule('drillBonus'); }
           if (qi >= Q.length) { tEnd = performance.now(); if (H) { H.res = { r: res.filter(Boolean).length, n: Q.length, at: Date.now() }; store.save(); } }
           draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;

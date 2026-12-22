@@ -71,7 +71,7 @@
         'Trang này có hai tab. Mục tiêu của tôi là lộ trình bạn đang học, kèm tiến độ và thời hạn. Tư vấn đạt mục tiêu giúp bạn chọn lộ trình mới. Bạn chỉ cần cho biết mức cần đạt, ngày thi và giờ học mỗi ngày, app sẽ gợi ý lộ trình, số tháng nên học và khả năng đạt.', [
           I('Hai tab', 'Tab Mục tiêu của tôi chỉ hiện khi bạn đã có khóa. Nếu chưa có khóa, trang mở thẳng vào Tư vấn đạt mục tiêu.', 'ctabs'),
           I('Mục tiêu của bạn', 'Mỗi kỳ thi có một thẻ, ghi mức bạn cần đạt, thời hạn, tiến độ và buổi nên học tiếp. Bạn bấm Học tiếp để vào bài, hoặc bấm vào từng chặng để xem kỹ hơn.', 'owned'),
-          I('Gia hạn, chọn mục tiêu cao hơn', 'Bấm Gia hạn thêm tháng thì số tháng mới được cộng vào thời hạn đang có. Dưới thanh trượt, app cho biết số tháng bạn chọn vừa, thiếu hay dư so với lộ trình của bạn. Muốn học lên mức cao hơn, bạn bấm Chọn mục tiêu cao hơn.', 'goal-more'),
+          I('Gia hạn, chọn mục tiêu cao hơn', 'Bấm Gia hạn thì số tháng mới được cộng vào thời hạn đang có. Dưới thanh trượt, app cho biết số tháng bạn chọn vừa, thiếu hay dư so với lộ trình của bạn. Muốn học lên mức cao hơn, bạn bấm Chọn mục tiêu cao hơn.', 'goal-more'),
           I('Tư vấn đạt mục tiêu', 'Bạn trả lời vài câu về kỳ thi, mức cần đạt, trình độ, ngày thi, giờ học mỗi ngày và cách học. Nếu chưa rõ trình độ, bạn làm bài kiểm tra ngay trong trang. App sẽ tính số giờ, số tuần, khả năng đạt và gói nên chọn.', '2|goalplan'),
           I('Học thêm với Mentor', 'Câu này hiện sau khi bạn chọn trình độ. Khi thêm Mentor hoặc chấm Mock test, khả năng đạt tăng lên và thời gian học ngắn lại. Bạn tích hoặc bỏ tùy ý, số tiền và thời gian sẽ đổi theo. Khóa bạn đã có thì không tính tiền lại.', '2|text:Bạn muốn thêm gì không?'),
           I('Số tháng, Mua theo gợi ý', 'App chọn sẵn số tháng vừa với lộ trình, bạn kéo thanh để đổi. Tổng tiền nằm ở khung kết quả. Bạn bấm Mua theo gợi ý để tới trang thanh toán với đúng những gì đã chọn. Nếu bạn đã có đủ khóa, nút này là Vào học. Muốn hỏi thêm trước khi mua, bạn bấm Nhắn Zalo tư vấn.', '2|text:Bạn học mấy tháng?'),
@@ -106,7 +106,7 @@
         'Buổi học VSTEP, APTIS được chia thành nhiều phần ngắn như ôn buổi trước, từ vựng, ngữ pháp, 4 kỹ năng, luyện dạng đề và bài về nhà. Buổi TOEIC gồm video tương tác và bài luyện. Mỗi trang có một hoạt động, làm xong bạn bấm Tiếp tục.', [
           I('Danh sách buổi và phần', 'Đây là các buổi và phần của khóa. Chấm màu cho biết phần nào đang làm, đúng, đúng một phần, sai hay chưa làm.', 'lesson-nav'),
           I('Tiến trình phần', 'Mỗi ô là một hoạt động (trên điện thoại, bấm số như 2/6 để mở các ô). Màu xanh là đúng, vàng là đúng một phần, hồng là sai. Với phần dài, bạn bấm … để xem các số khác.', 'lesson-prog'),
-          I('Tim và combo', 'Mỗi phần có 5 tim, mỗi lần sai mất một tim. Câu có nhiều ý mà đúng phần lớn thì vẫn giữ tim và được điểm từng ý. Đúng liền 3 câu, bạn được combo và cộng thêm XP.', 'css:.qtop'),
+          I('Tim và combo', 'Mỗi phần có 5 tim, mỗi lần sai mất một tim. Câu có nhiều ý mà đúng phần lớn thì vẫn giữ tim và được điểm từng ý. Đúng liền 3 câu, bạn được combo và cộng thêm XP. Mini-test và bài kiểm tra không trừ tim.', 'css:.qtop'),
           I('Hỏi Mentor câu này, Phản ánh', 'Nếu đọc giải thích mà vẫn chưa hiểu, bạn bấm Hỏi Mentor. App gửi kèm câu đang làm và đáp án bạn chọn. Nếu thấy đề hoặc đáp án bị sai, bạn bấm Phản ánh.', 'ask-mentor'),
           I('Sổ tay, Câu sai', 'Từ mới, ngữ pháp và câu sai của buổi nằm ở đây để bạn ôn lại.', 'lesson-notes'),
           I('Tiến độ buổi', 'Số hoạt động đã làm trên tổng số của buổi.', 'text:hoạt động đã làm')
@@ -128,10 +128,10 @@
         ], 'Khi thầy chấm xong, app sẽ báo lúc bạn mở lại. Điểm và nhận xét nằm ngay ở bài đó.', '#/khoa-hoc/toeic-450/buoi-1/tu-danh-gia'),
       P(H, 'Khóa học và buổi học', 'het-phan', 'Hết một phần: kết quả và mở phần sau',
         'Khi bạn làm hết một phần, app cho biết bạn đúng bao nhiêu, nhận được bao nhiêu XP và nên làm lại hay đi tiếp.', [
-          I('Danh hiệu cuối phần', 'Lời nhận xét theo tỷ lệ đúng của phần vừa làm.', 'css:h3'),
-          I('XP và combo', 'XP cộng thêm của phần và combo dài nhất bạn đạt.', 'text:Combo cao nhất'),
-          I('Số hoạt động đúng', 'Thanh xanh là tỷ lệ đúng. Khi đạt {pct}%, phần sau tự mở.', 'text:Bạn làm đúng'),
-          I('Làm lại câu sai', 'Chỉ làm lại những trang chưa đúng, nhanh hơn làm cả phần.', 'css:.done-acts [data-act=redo]'),
+          I('Việc nên làm tiếp', 'Nút đậm là việc app gợi ý: làm lại các câu sai, hoặc sang phần sau khi bạn đã đạt mốc.', 'css:.end .done-acts'),
+          I('XP', 'XP cộng thêm của phần và số lần bạn làm đúng liền nhau.', 'css:.end .chips'),
+          I('Số câu đúng', 'Bài nói, bài viết bạn tự chấm nên không tính vào đây. Khi đạt {pct}%, phần sau tự mở.', 'css:.end h3'),
+          I('Làm lại câu sai', 'Chỉ làm lại đúng những câu còn sai. Câu đã đúng được giữ nguyên.', 'css:.done-acts [data-act=redo]'),
           I('Làm lại cả phần', 'Bạn làm lại từ hoạt động 1. Kết quả cũ vẫn được giữ trong lúc làm lại. Làm xong, bạn xem điểm của hai lần rồi chọn dùng kết quả nào. Nếu muốn dừng giữa chừng, bạn chọn Bỏ lượt làm lại. Sổ câu sai và XP đã nhận vẫn được giữ.', 'text:Làm lại cả phần'),
           I('Mở phần tiếp', 'Nếu chưa đủ mốc, bạn vẫn đi tiếp được sau khi bé hỏi lại một lần.', 'text:Mở phần tiếp'),
           I('Lời gợi ý của bé', 'Bé cho biết phần này cần đúng bao nhiêu và bạn nên làm gì tiếp.', 'css:.hint-tip, .res-note, [class*=note]')
@@ -310,7 +310,7 @@
       /* ============ SỔ TAY QUẢN TRỊ ============ */
       P(Q, 'Làm quen trang quản trị', 'bang-dieu-khien', 'Tổng quan và menu',
         'Khi mở trang quản trị, bạn vào Tổng quan đầu tiên. Việc đang chờ xử lý ở trên cùng, bên dưới là nội dung đang có và các thay đổi chưa xuất bản.', [
-          I('Đang chờ xử lý', 'Gồm đơn chờ nhận tiền, yêu cầu tư vấn, phản ánh và hồ sơ thi chưa xử lý. Bạn bấm một dòng để tới đúng chỗ.', 'dash-todo'),
+          I('Đang chờ xử lý', 'Gồm học viên đang chờ Mentor, đơn chưa xác nhận tiền, sự cố, phản ánh, yêu cầu tư vấn và hồ sơ thi. Bạn bấm một dòng để tới đúng chỗ.', 'dash-todo'),
           I('Menu các mục', 'Các mục được xếp theo việc bạn hay làm, từ Hôm nay, Việc cần xử lý, Nội dung học cho tới Bán hàng, Mentor và Cài đặt. Mỗi khóa, mỗi module có một trang riêng. Chấm màu cạnh tên nghĩa là mục đó có thay đổi chưa xuất bản.', 'nav'),
           I('Hướng dẫn', 'Nhóm Hướng dẫn học viên có Tour học viên và Mẹo lần đầu, là những gì học viên thấy trong app. Nhóm Hướng dẫn nhân sự có Hướng dẫn sử dụng, Tour quản trị & Mentor và Sổ tay bằng ảnh bạn đang đọc. Muốn xem hướng dẫn của trang đang mở, bạn bấm nút dấu hỏi trên thanh trên cùng.', 'help'),
           I('Việc cần xử lý', 'Ở đây có đơn chuyển khoản, yêu cầu tư vấn, phản ánh của học viên, hồ sơ đăng ký thi, sự cố Mentor báo và câu học viên hay vấp. Số đỏ là số việc mới chưa xử lý.', 'm-consults'),
@@ -323,7 +323,7 @@
       P(Q, 'Làm quen trang quản trị', 'nhap-xuat-ban', 'Lưu nháp, xem trước và xuất bản',
         'Mọi thay đổi đều đi qua ba bước dưới đây. Nếu bạn đã sửa mà học viên chưa thấy, thường là do còn thiếu bước xuất bản.', [
           I('Bước 1: Xem trước', 'Bạn bật Xem trước bản nháp ở thanh trên rồi mở app trên máy này để kiểm tra. Học viên khác chưa bị ảnh hưởng.', 'pub-preview'),
-          I('Bước 2: Xuất bản', 'Bạn tải file content-data.js và đưa lên website, thường là nhờ người phụ trách kỹ thuật, rồi bấm Đánh dấu đã xuất bản.', 'pub-file'),
+          I('Bước 2: Xuất bản', 'Bạn tải file content-data.js và đưa lên website, thường là nhờ người phụ trách kỹ thuật, rồi bấm Đánh dấu đã xuất bản. Trước đó học viên vẫn thấy bản cũ.', 'pub-file'),
           I('Bước 3: Sao lưu', 'Bản nháp chỉ nằm trong trình duyệt này nên bạn nên tải bản sao lưu sau mỗi buổi làm việc. Khi sang máy khác, bạn chọn Nhập từ file sao lưu.', 'pub-backup'),
           I('Mục có thay đổi', 'Chấm màu trên menu cho biết mục nào đang có bản nháp.', 'm-publish')
         ], 'Khi bạn bấm Lưu thay đổi, nội dung thành bản nháp và chỉ máy này thấy. Học viên thấy sau khi bạn xuất bản.', '#/xuat-ban'),
@@ -448,7 +448,7 @@
       P(Q, 'Học viên và kỳ thi', 'hang-cho-mentor', 'Cổng Mentor: Điều hành buổi (việc của Mentor)',
         'Phần này giúp bạn hướng dẫn Mentor mới. Trong một ca trực, Mentor làm mọi việc trên cùng một trang, gồm gọi video, xem hàng chờ và hồ sơ học viên.', [
           I('Vào trực', 'Bạn bấm Vào trực, app sẽ xếp bạn vào phòng còn trống và bật âm thanh để gọi bạn. Khi chưa có học viên, bạn cứ để trang mở. Nếu bạn đóng trang, máy ngủ hoặc mất mạng quá 3 phút, ca trực tự kết thúc và người đang chờ được chuyển sang Mentor khác hoặc sang tin nhắn hỏi.', 'mqh-shift'),
-          I('Hết giờ trực', 'Khi còn 10 phút, app báo trước cho bạn. Nếu hết giờ mà vẫn có người chờ, bạn có thể tiếp nốt hoặc bấm Kết thúc ca. Nếu phòng không có ai trong 5 phút, app đếm ngược khoảng 60 giây rồi tự kết thúc ca. Muốn ở lại, bạn bấm Vẫn trực. Số phút này được sửa ở Mentor › Khung giờ & phòng.', 'mqh-shift'),
+          I('Hết giờ trực', 'Khi còn 10 phút, app báo trước cho bạn. Nếu hết giờ mà vẫn có người chờ, bạn có thể tiếp nốt hoặc bấm Kết thúc ca. App hỏi lại và cho biết còn bao nhiêu người chờ. Nếu phòng không có ai trong 5 phút, app đếm ngược khoảng 60 giây rồi tự kết thúc ca. Muốn ở lại, bạn bấm Vẫn trực. Số phút này được sửa ở Mentor › Khung giờ & phòng.', 'mqh-shift'),
           I('Các phòng', 'Mỗi dòng cho biết phòng nào đang có Mentor trực.', 'mqh-rooms'),
           I('Thanh điều khiển', 'Ở đây có tên phòng, tình trạng kết nối, đồng hồ của lượt và các nút điều khiển. Khi gặp xong một học viên, bạn bấm Xong lượt, mời tiếp. Nếu cần nghỉ, bạn bấm Xong lượt, tạm nghỉ 30s, hết 30 giây app tự mời người kế tiếp. Đồng hồ chỉ chạy khi cả bạn và học viên cùng ở trong phòng.', '2|mqh-room'),
           I('Phòng Mentor ngay trong trang', 'Khi có học viên vào hàng, app gọi bạn, đổ chuông và tự mở phòng ngay trong trang. App chỉ gọi học viên sau khi phòng đã mở xong, nên thời gian chờ không tính vào lượt. Nếu có người lạ vào phòng, app cảnh báo và mời ra sau 20 giây. Nếu đó đúng là học viên của bạn, bạn bấm Đúng học viên. Khi trình duyệt tắt tiếng, bạn bấm Bật âm thanh.', '2|mqh-zoom'),

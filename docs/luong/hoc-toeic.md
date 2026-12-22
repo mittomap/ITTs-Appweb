@@ -79,7 +79,7 @@ Admin › Kỳ thi › Thông tin kỳ thi › cột **Hiện trên app, trang b
 - Giá riêng: trường `priceBy: { TOEIC: ... }` trong từng gói của `A.APP_PLANS`. Lấy gói qua `A.coursePlans(exam)`, `A.bundlePlans(exam)`, `A.planOf(id, exam)`, `A.planFor(P, exam)`; gói trả về là bản sao nên so bằng `id`. Early bird: kỳ thi có giá riêng được giảm cùng số tiền. Sửa ở admin › Bán hàng › Bảng giá.
 - Nháp admin cũ thiếu TOEIC, `priceBy`: `A.contentFill` tự điền.
 - Đăng ký thi (`views/examreg.js`) mới có VSTEP, APTIS (luật hồ sơ, lệ phí viết riêng); TOEIC chưa có trung tâm thi trong app.
-- `sessions-*.js` bị `split-sessions.js` tách sang gói tải sau: trang học đợi `A.sessionsWait()`; luôn thử cả bản đã build.
+- `sessions-*.js` bị `chia-goi.js` tách sang gói tải sau: trang học đợi gói qua `A.goiCan` (`sessionsload.js`); luôn thử cả bản đã build.
 
 ## Dùng lại, không làm mới
 
