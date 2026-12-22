@@ -253,7 +253,7 @@
       </div>
       <div class="gx-ocard">${seg}${q}</div>
     </div>
-    ${cont ? `<div class="gx-in gx-ofoot">${cont}<button type="button" class="btn b-link" data-gfreset>${esc(U('gfReset', 'Làm lại từ đầu'))}</button></div>` : pick == null ? `<div class="gx-in gx-ofoot gx-ofast"><span>${esc(U('gxOpenFast', 'Đã biết mình cần gì?'))}</span><button type="button" class="btn b-link" data-gxstep="exam">${esc(U('gxOpenFastFind', 'Tìm lộ trình'))}</button><a class="btn b-link" href="#/khoa-hoc">${esc(U('gxSkipFee', 'Xem học phí'))}</a><a class="btn b-link" href="#/hoc-thu">${esc(U('gxSkipTry', 'Vào Trải nghiệm'))}</a></div>` : ''}</section>`;
+    ${cont ? `<div class="gx-in gx-ofoot">${cont}<button type="button" class="btn b-link" data-gfreset>${esc(U('gfReset', 'Làm lại từ đầu'))}</button></div>` : pick == null ? `<div class="gx-in gx-ofoot gx-ofast"><span>${esc(U('gxOpenFast', 'Đã biết mình cần gì?'))}</span><button type="button" class="btn b-link" data-gxstep="exam">${esc(U('gxOpenFastFind', 'Tìm lộ trình'))}</button><a class="btn b-link" href="#/khoa-hoc">${esc(U('gxSkipFee', 'Xem học phí'))}</a><a class="btn b-link" href="#/hoc-thu">${esc(U('gxSkipTry', 'Vào Trải nghiệm'))}</a>${A.tryCan && A.tryCan() ? `<button type="button" class="btn b-link" data-trystart>${esc(U('tryOpenLink', 'Xem app của một bạn đang học'))}</button>` : ''}</div>` : ''}</section>`;
   }
 
   A.views.guestFind = (mode) => ({ /* mode 'ask' = #/tu-van (tư vấn); không có = #/ trang chủ khách (màn mở đầu) */
@@ -360,7 +360,8 @@
       const MD = A.MODULES ? Object.values(A.MODULES) : [], mAll = (() => { try { return sessionStorage.getItem('itts-gx-mall') === '1'; } catch (e) { return false; } })();
       const mods = A.gModsSection ? `<div class="gx-mods">${A.gModsSection(mAll ? MD : MD.slice(0, 3), U('gModsTry', 'Thử ngay module luyện thêm'), U('gxModsS', 'Bạn làm thử ngay trong thẻ, chưa cần tài khoản.'))}${!mAll && MD.length > 3 ? `<button type="button" class="btn b-o gx-more" data-gxmall>${esc(U('gxModsMore', 'Xem thêm {n} module', { n: MD.length - 3 }))}</button>` : ''}</div>` : '';
       const end = `<section class="gx-night gx-bleed"><div class="gx-in gx-endg"><div><h2 class="gx-h2">${esc(U('gtHubFindT', 'Muốn biết mình cần học gì?'))}</h2><p class="gx-lead">${esc(U('gtHubFindS', 'Bạn trả lời 5 câu, app gợi ý lộ trình và học phí.'))}</p></div><a class="btn b-r gx-solid" href="#/tu-van">${esc(U('gtHubFind', 'Tìm lộ trình'))} ${icon.next(16)}</a></div></section>`;
-      return `${hero}${ses}${tests}${mods}${end}`;
+      const tryC = A.tryCan && A.tryCan() ? `<section class="gx-sec" aria-labelledby="gt-thu-h"><div class="gx-card gx-thu"><div class="gx-thu-art">${cam('yay', 64)}</div><div><h2 id="gt-thu-h" class="gx-h2">${esc(U('tryCardT', 'Xem app của một bạn đang học'))}</h2><p class="muted">${esc(U('tryCardS', 'Bạn dùng app như một học viên mẫu đang học: tiến độ, lộ trình hôm nay, sổ câu sai, kết quả thi thử, Hỏi Mentor. Không cần tài khoản.'))}</p></div><button type="button" class="btn b-r gx-solid" data-trystart>${esc(U('tryCardBtn', 'Xem thử'))} ${icon.next(16)}</button></div></section>` : '';
+      return `${hero}${tryC}${ses}${tests}${mods}${end}`;
     },
     onClick(b) {
       if (b.dataset.gtex) { A.setGuestExam(b.dataset.gtex); return true; }
@@ -407,4 +408,37 @@
     GS().set({ exam: ex, goal, now, nowMode: 'self', tested: '', whenMode: w > 0 ? 'range' : 'none', when: w > 0 ? Math.min(52, w) : 10, hpd: h >= 0.5 && h <= 4 ? h : 1.5, gf: { goal: 1, when: 1, now: 1, hpd: h ? 1 : 0, unsure: 0 } });
     ['dau', 'nen', 'tuan', 'gio'].forEach((k) => q.delete(k)); history.replaceState(history.state, '', location.pathname + (q.toString() ? '?' + q : '') + (A.auth && A.auth.guest && /^#?\/?$/.test(location.hash) ? '#/tu-van' : location.hash)); /* từ web sang: vào thẳng lộ trình, không dừng ở màn mở đầu */
   } catch (e) { /* bỏ qua */ } })();
+
+  /* ---------- Dùng thử như học viên (22/12/2026, anh: "thực ra họ cũng ko có trải nghiệm được toàn vẹn nhỉ??? e có cách nào ko").
+     Khách bấm một nút là thành học viên mẫu riêng (auth.js 'thu', dữ liệu đuôi ~thu do demo.js dựng mới), dùng app như người đã mua:
+     Trang chủ, tiến độ, sổ câu sai, kết quả thi thử, Hỏi Mentor (Mentor trả lời mẫu). Quyền mở giữ mức khách: buổi học thử, buổi đã học
+     trong dữ liệu mẫu và buổi kế tiếp (A.sessionOpen), đề theo mức khách (A.examOn). Bấm mua: thoát dùng thử rồi sang học phí thật.
+     Thanh "Bạn đang dùng thử" luôn ở đầu trang, có 3 chỗ nên xem và nút Thoát. Thoát: xóa dữ liệu ~thu, về Trải nghiệm.
+     Tắt: admin › Cài đặt › Tài khoản mẫu (RULES.demoAccount) thì nút vào cũng ẩn. ---------- */
+  A.tryCan = () => !!(A.auth && A.auth.guest && A.auth.tryStart && (A.RULES || {}).demoAccount !== false);
+  const STOPS = () => [['#/', 'home', U('tryStop1', 'Trang chủ'), U('tryStop1S', 'Hôm nay học gì, còn bao nhiêu ngày tới kỳ thi.'), /^#\/?$/],
+    ['#/luyen-tap/so-cau-sai', 'book', U('tryStop2', 'Sổ câu sai'), U('tryStop2S', 'App gom câu bạn làm sai để ôn lại.'), /so-cau-sai/],
+    ['#/hoi-mentor', 'mentor', U('tryStop3', 'Hỏi Mentor'), U('tryStop3S', 'Bí chỗ nào thì hỏi Mentor. Ở bản dùng thử, Mentor trả lời mẫu.'), /^#\/hoi-mentor/]];
+  A.tryBar = (hash) => { if (!(A.auth && A.auth.trial)) return ''; const h = hash || location.hash || '#/', S = STOPS(), at = S.find((x) => x[4].test(h));
+    return `<div class="try-bar" role="region" aria-label="${esc(U('tryBarT', 'Bạn đang dùng thử'))}"><div class="try-r1"><span class="try-dot" aria-hidden="true"></span><p><b>${esc(U('tryBarT', 'Bạn đang dùng thử'))}</b> <span class="try-s">${esc(U('tryBarS', 'với dữ liệu của một học viên mẫu. Phần bạn làm ở đây không được lưu.'))}</span></p>
+      <button type="button" class="btn btn-sm b-o try-su" data-login="save" data-login-tab="signup">${esc(U('trySignup', 'Tạo tài khoản'))}</button><button type="button" class="btn btn-sm b-link try-x" data-tryend>${icon.x(14)} ${esc(U('tryExit', 'Thoát dùng thử'))}</button></div>
+      <div class="try-r2"><span class="try-l">${esc(U('tryStops', 'Nên xem:'))}</span>${S.map((x, i) => `<a class="try-c${x === at ? ' on' : ''}" href="${x[0]}"${x === at ? ' aria-current="page"' : ''}><i>${i + 1}</i>${esc(x[2])}</a>`).join('')}${at ? `<span class="try-h">${esc(at[3])}</span>` : ''}</div></div>`; };
+  if (A.auth && A.auth.trial) window.addEventListener('hashchange', () => setTimeout(() => { const o = document.querySelector('.try-bar'); if (o) o.outerHTML = A.tryBar(location.hash); }, 0)); /* khung app không vẽ lại mỗi trang: đổi chỗ đang xem trên thanh */
+  /* Buổi chưa mở trong bản dùng thử */
+  A.tryLockView = (title, crumb) => ({ title, crumb, html: () => `<div class="card empty les-lock">${cam('think', 88)}<h2>${esc(U('tryLockT', 'Bản dùng thử mở tới đây'))}</h2><p class="muted">${esc(U('tryLockS', 'Các buổi sau mở khi bạn mua lộ trình. Bạn thoát dùng thử để tìm lộ trình hợp với mình.'))}</p>
+    <div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap"><button type="button" class="btn b-r gx-solid" data-tryend="#/tu-van">${esc(U('tryLockFind', 'Tìm lộ trình hợp với bạn'))}</button><button type="button" class="btn b-o" data-tryend="#/khoa-hoc">${esc(U('tryLockFee', 'Xem học phí'))}</button></div></div>` });
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest && e.target.closest('[data-trystart],[data-tryend]'); if (!t) return; e.preventDefault(); e.stopPropagation();
+    if (t.hasAttribute('data-trystart')) A.auth.tryStart('#/'); else A.auth.tryEnd(t.dataset.tryend || '#/hoc-thu');
+  }, true);
+  /* Bấm mua trong bản dùng thử: thoát rồi sang học phí thật (không làm thanh toán giả) */
+  const leaveBuy = () => (A.dialog ? A.dialog({ title: esc(U('tryBuyT', 'Thoát dùng thử để xem học phí thật?')), html: `<p class="muted">${esc(U('tryBuyS', 'Phần bạn làm trong bản dùng thử sẽ không được giữ lại.'))}</p>`, ok: esc(U('tryBuyOk', 'Xem học phí')), cancel: esc(U('tryBuyNo', 'Ở lại dùng thử')) }) : Promise.resolve(true))
+    .then((ok) => { if (!ok) return false; try { sessionStorage.setItem('itts-thu-left', 'buy'); } catch (e) { /* bỏ qua */ } A.auth.tryEnd('#/khoa-hoc'); return true; });
+  A.tryLeaveBuy = leaveBuy;
+  if (A.auth && A.auth.trial) window.addEventListener('DOMContentLoaded', () => { if ((A.RULES || {}).demoAccount === false) return A.auth.tryEnd(); /* admin tắt Tài khoản mẫu */
+    ['showShop', 'checkout'].forEach((k) => { if (typeof A[k] === 'function') A[k] = leaveBuy; });
+    /* Nút nổi luôn thấy (thanh trên cuộn theo trang): Đang dùng thử · Thoát */
+    const pill = document.createElement('div'); pill.className = 'try-pill'; pill.innerHTML = `<span class="try-dot" aria-hidden="true"></span><span>${esc(U('tryPill', 'Đang dùng thử'))}</span><button type="button" class="btn btn-sm b-link" data-tryend>${esc(U('tryPillX', 'Thoát'))}</button>`; document.body.appendChild(pill); });
+  if (A.auth && A.auth.guest) window.addEventListener('load', () => { let w = ''; try { w = sessionStorage.getItem('itts-thu-left') || ''; sessionStorage.removeItem('itts-thu-left'); } catch (e) { /* bỏ qua */ }
+    if (w && A.toast) A.toast(U('tryLeftBuy', 'Bạn đã thoát bản dùng thử. Đây là học phí thật.')); });
 })(window.App);

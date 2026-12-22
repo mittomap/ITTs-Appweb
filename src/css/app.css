@@ -4271,3 +4271,18 @@ a.ws-chip{text-decoration:none}
 @media (min-width:901px){.exam .sticky{--tru:100px}.mk-read .sticky,.rl-exam .sticky{--tru:184px}.exam .sticky,.exam .sticky .passage{max-height:min(calc(100vh * var(--vf, 1) - var(--tru)),var(--cao,9999px))}} /* --cao: cuon.js, phần màn còn thấy khi cột chưa dính */
 /* Màn hẹp: lộ trình → nút Học thử + học phí → 2 lối tiếp (nút chính không bị đẩy xuống dưới) */
 @media (max-width:900px){.gx-resl{display:contents}.gx-resl .gx-after{grid-template-columns:1fr;order:2}.gx-resg>.gx-buyc{order:1}}
+
+/* Dùng thử như học viên (guest.js A.tryBar, A.tryLockView; Trải nghiệm .gx-thu): thanh luôn ở đầu trang, nền nhạt, một nút chính */
+.try-bar{background:color-mix(in srgb,var(--bac,#C2410C) 10%,var(--card));padding:8px clamp(12px,2vw,24px);display:flex;flex-direction:column;gap:6px;font-size:14px}
+.try-r1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.try-r1 p{margin:0;flex:1 1 260px;line-height:1.4}
+.try-dot{width:8px;height:8px;border-radius:50%;background:var(--bac,#C2410C);flex:none}
+.try-r2{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.try-l{color:var(--ink2);font-size:13px}
+.try-c{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--card);color:var(--ink);font-weight:600;font-size:13px;text-decoration:none}
+.try-c i{font-style:normal;font-size:11px;width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;background:var(--soft2)}
+.try-c.on{background:var(--ink);color:var(--card)}.try-c.on i{background:var(--bac,#C2410C);color:#fff}
+.try-h{color:var(--ink2);font-size:13px}
+.gx-thu{display:flex;align-items:center;gap:18px}.gx-thu>div:nth-child(2){flex:1}.gx-thu .gx-h2{margin:0 0 4px}.gx-thu p{margin:0}
+.try-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:60;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border-radius:999px;background:var(--card);box-shadow:0 8px 24px -10px rgba(0,0,0,.35);font-size:14px;font-weight:600}
+.try-pill .btn{min-height:32px}
+@media (max-width:759px){.try-pill{left:12px;transform:none;bottom:calc(var(--tabh,68px) + 10px)}.try-x{display:none}.try-bar{padding:8px 12px;gap:6px}.try-su{display:none}.try-r1 p{flex:1 1 auto}.try-h,.try-l{display:none}.try-r2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.try-c{flex:none}
+  .gx-thu{flex-direction:column;align-items:flex-start}.gx-thu .btn{width:100%;justify-content:center}.gx-thu-art{display:none}}

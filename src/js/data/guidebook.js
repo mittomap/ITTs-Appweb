@@ -27,6 +27,7 @@
           I('Chưa chắc trình độ? Làm bài 10 câu', 'Ở câu hỏi về trình độ, bạn bấm Làm bài 10 câu và làm ngay tại đó. Đề được lấy ngẫu nhiên, không trùng đề bạn đã làm. Khi bạn làm xong, app tự điền trình độ ước lượng.', '2|css:.gx-test'),
           I('Lộ trình của bạn', 'Màn kết quả cho biết bạn cần học bao nhiêu tuần, mỗi chặng mất khoảng bao lâu và có kịp ngày bạn cần không. Bạn học thử được ngay Buổi 1 của chặng đầu, hoặc kéo thanh trượt chọn số tháng để xem giá.', '3|css:.gx-res'),
           I('Trải nghiệm', 'Mục Trải nghiệm bắt đầu bằng một câu hỏi thật trong buổi học. Phía dưới có Buổi 1 của từng chặng, đề luyện, đề thi thử và các module để bạn làm thử.', '4|css:.gx-thero'),
+          I('Xem app của một bạn đang học', 'Ở Trải nghiệm, bạn bấm Xem thử để dùng app như một học viên mẫu đang học: Trang chủ, sổ câu sai, kết quả thi thử, Hỏi Mentor. Thanh trên cùng ghi Bạn đang dùng thử. Bấm Thoát là về lại, phần bạn làm lúc dùng thử không được giữ.', '4|css:.gx-thu'),
           I('Đăng nhập', 'Nút này ở trên cùng bên phải. Nếu đã có tài khoản, bạn đăng nhập bằng số điện thoại và mật khẩu. Sau khi đăng nhập, lộ trình bạn đã tìm hiện ở đầu Trang chủ.', 'css:.chip-login'),
           I('Đăng nhập hoặc tạo tài khoản', 'Bạn chọn một trong hai thẻ để đăng nhập, hoặc tạo tài khoản mới bằng họ tên, số điện thoại và mật khẩu.', '5|css:.lg-seg')
         ], 'Câu trả lời được lưu trên máy của bạn. Lần sau mở app, bạn làm tiếp câu đang dở hoặc xem lại lộ trình.', '#/'),

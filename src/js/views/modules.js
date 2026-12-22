@@ -12,7 +12,7 @@
   };
   const owned = (id) => !!((store.get().modules || {})[id]);
   A.modOwned = owned;
-  A.modLocked = (id, idx) => idx >= A.MODULES[id].trial && (!owned(id) || (A.appActive && !A.appActive()));
+  A.modLocked = (id, idx) => idx >= A.MODULES[id].trial && ((A.auth && A.auth.trial) || !owned(id) || (A.appActive && !A.appActive()));
   A.lockTag = () => `<span class="tag t-gray mod-lock">${icon.lock(12)} Mua để mở</span>`;
   /* A.showModule (mua module): account.js, theo quy tắc chỉ bán khi có khóa còn hạn hoặc mua kèm khóa */
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-buymod]'); if (b) { e.preventDefault(); e.stopPropagation(); A.showModule(b.dataset.buymod); } }, true);
