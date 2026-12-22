@@ -89,7 +89,7 @@ function afiMember(D, g, dev, now) {
 }
 
 /* ---------- Xử lý từng yêu cầu ---------- */
-var AFI_ADM = /^(admin|prog|progdel|lead|leadtok|leaddel|leadoff|revoke|resetdev|com|recv|compay)$/;
+var AFI_ADM = /^(admin|prog|progdel|lead|leadtok|leaddel|leadoff|revoke|resetdev|com|recv|compay|vidset)$/;
 function afiAdminOk(k) { var K = mqProp('MENTOR_KEY'); return K.length >= 8 && String(k || '') === K; }
 /* Chạy TRƯỚC khi lấy khóa ghi (mentorRoute gọi): trả kết quả nếu xong được ngay, null nếu cần khóa.
    Mật khẩu sai thì chờ 1,2 giây ở đây chứ không chờ trong lúc giữ khóa; mã sai khuôn hoặc vừa hỏi thấy không có thì khỏi đọc Sheet */
@@ -101,7 +101,7 @@ function afiQuick(p) {
     c = afiCode(p.code); if (!new RegExp('^[' + AFI_ABC + ']{8}$').test(c)) return afiErr('code');
     if (CacheService.getScriptCache().get('afi_no_' + c)) return afiErr('code');
   }
-  if (/^(me|give|drop|sent)$/.test(act) && !/^TN(-[A-Z0-9]{4}){3}$/.test(String(p.tok || '').trim().toUpperCase())) return afiErr('tok');
+  if (/^(me|give|drop|sent|vid|viddel)$/.test(act) && !/^TN(-[A-Z0-9]{4}){3}$/.test(String(p.tok || '').trim().toUpperCase())) return afiErr('tok');
   if (/^(admin|me|look|check)$/.test(act) && SpreadsheetApp.getActiveSpreadsheet().getSheetByName(AFI_TAB_G) && SpreadsheetApp.getActiveSpreadsheet().getSheetByName(AFI_TAB_L)) return afiRun(p);
   return null;
 }
@@ -110,7 +110,7 @@ function afiRun(p) {
   var act = String(p.action || '').replace(/^mentor_afi_/, ''), now = Date.now();
   if (act === 'ping') return { ok: true, afi: 1, key: mqProp('MENTOR_KEY').length >= 8 };
   if (AFI_ADM.test(act)) return afiAdminOk(p.key) ? afiAdmin(act, p, now) : afiErr('key');
-  if (/^(me|give|drop|sent)$/.test(act)) return afiLeader(act, p, now);
+  if (/^(me|give|drop|sent|vid|viddel)$/.test(act)) return afiLeader(act, p, now);
   if (/^(look|act|paid|check)$/.test(act)) return afiUse(act, p, now);
   return afiErr('action');
 }
@@ -153,7 +153,7 @@ function afiAdmin(act, p, now) {
     if (who.length < 2) return afiErr('Nhập tên trưởng nhóm.');
     if (String(v.phone || '').trim() && !ph) return afiErr('Số điện thoại cần 10 số, bắt đầu bằng 0.');
     var fresh = !x; if (fresh) { x = { id: 'l' + afiRand(6).toLowerCase(), at: now, h: '' }; D.L.push(x); }
-    x.club = club; x.name = who; x.phone = ph; x.on = v.on !== false; x.until = afiDay(v.until); x.com = v.com === '' || v.com == null ? '' : afiInt(v.com, 0, 100, ''); x.caps = {};
+    x.club = club; x.name = who; x.phone = ph; x.on = v.on !== false; x.until = afiDay(v.until); x.com = v.com === '' || v.com == null ? '' : afiInt(v.com, 0, 100, ''); x.vn = afiInt(v.vn, 0, 10, 0); x.vdue = afiDay(v.vdue); x.caps = {};
     D.P.forEach(function (q) { var n = afiInt((v.caps || {})[q.id], 0, 100000, 0); if (n > 0) x.caps[q.id] = n; });
     var tok = ''; if (fresh) { tok = afiTok(); x.h = mqHash('afi|' + tok); x.tokAt = now; }
     afiSave(D, 'L', x); v = afiAdminView(D, now); v.id = x.id; if (tok) v.tok = tok; return v;
@@ -182,6 +182,9 @@ function afiAdmin(act, p, now) {
       var C = afiCom(), l0 = afiGet(D.L, x.l) || {}; x.rec = a; x.recAt = now; x.cp = C.on ? (l0.com === '' || l0.com == null ? C.pct : l0.com) : 0;
     }
     afiSave(D, 'G', x);
+  } else if (act === 'vidset') { /* duyệt video review: ok dùng được, no cần quay lại, new chưa xem */
+    x = afiGet(D.L, p.id); var vd = x && afiGet(x.vids || [], p.vid); if (!vd) return afiErr('Không tìm thấy video này. Bạn bấm Tải lại nhé.');
+    vd.st = /^(ok|no|new)$/.test(p.st) ? p.st : 'new'; vd.why = vd.st === 'no' ? afiStr(p.why, 200) : ''; afiSave(D, 'L', x);
   } else if (act === 'compay') { /* đã chuyển hoa hồng cho trưởng nhóm: sum là số quản trị đang thấy, lệch thì không ghi */
     x = afiGet(D.L, p.id); if (!x) return afiErr('Không tìm thấy trưởng nhóm này.'); if (D.bad) return afiErr(afiBad(D));
     var due = afiComSum(D, x.id).left; if (due <= 0) return afiErr('Không còn hoa hồng chờ chi cho trưởng nhóm này.'); if (due !== +p.sum) return afiErr('Số tiền vừa thay đổi. Bạn bấm Tải lại rồi kiểm tra lại nhé.');
@@ -202,7 +205,7 @@ function afiDel(tab, head, id) { var sh = mqTab(tab, head), f = sh.getRange('A:A
 
 function afiLeaderView(D, l, now) {
   var C = afiCom();
-  return { ok: true, now: now, batch: AFI_BATCH, com: C.on ? (function (s) { s.pct = l.com === '' || l.com == null ? C.pct : l.com; return s; })(afiComSum(D, l.id)) : null, me: { id: l.id, club: l.club, name: l.name, until: l.until || '' },
+  return { ok: true, now: now, batch: AFI_BATCH, com: C.on ? (function (s) { s.pct = l.com === '' || l.com == null ? C.pct : l.com; return s; })(afiComSum(D, l.id)) : null, me: { id: l.id, club: l.club, name: l.name, until: l.until || '', vn: l.vn || 0, vdue: l.vdue || '', vids: (l.vids || []).map(function (y) { return { id: y.id, u: y.u, at: y.at, st: y.st, why: y.why || '' }; }) },
     progs: D.P.filter(function (q) { return (l.caps || {})[q.id] > 0; }).map(function (q) {
       var o = afiProgPub(q), used = afiUsed(D, q.id, l.id, now), left = Math.max(0, l.caps[q.id] - used);
       /* Tổng số suất của cả chương trình (cap) có thể hết trước trần riêng của trưởng nhóm */
@@ -232,6 +235,17 @@ function afiLeader(act, p, now) {
       return { id: 'g' + c.toLowerCase(), c: c, l: l.id, p: q.id, n: '', ph: '', nt: nt, rid: rid, at: now, snap: { pct: q.pct, cids: q.cids, pick: q.pick, months: q.months, devs: q.devs, until: until } }; })());
     afiAppend(D, add); D.G = D.G.concat(add);
     var r = afiLeaderView(D, l, now); r.added = add.map(function (g) { return g.id; }); return r;
+  }
+  if (act === 'vid') { /* link video review câu lạc bộ gửi lại cho trung tâm làm tư liệu; bắt buộc có đồng ý, không ảnh hưởng quyền lấy mã */
+    var u = String(p.url || '').trim(); l.vids = l.vids || [];
+    if (!/^https:\/\/[^\s"'<>\\]{4,400}$/i.test(u)) return afiErr('Link cần bắt đầu bằng https:// nhé.');
+    if (p.agree !== '1') return afiErr('Bạn cần đồng ý cho trung tâm dùng video trước khi gửi.');
+    if (l.vids.some(function (y) { return y.u === u; })) return afiErr('Link này đã được gửi rồi.'); if (l.vids.length >= 10) return afiErr('Mỗi nhóm gửi tối đa 10 video. Bạn xóa bớt link chưa duyệt nhé.');
+    l.vids.push({ id: 'v' + afiRand(6).toLowerCase(), u: u, at: now, okAt: now, st: 'new' }); afiSave(D, 'L', l);
+  }
+  if (act === 'viddel') {
+    var vx = afiGet(l.vids || [], p.vid); if (!vx) return afiErr('Không tìm thấy video này.'); if (vx.st === 'ok') return afiErr('Video đã duyệt thì bạn liên hệ trung tâm để gỡ nhé.');
+    l.vids = l.vids.filter(function (y) { return y !== vx; }); afiSave(D, 'L', l);
   }
   if (act === 'sent') { /* đã chép để gửi: để trưởng nhóm biết mã nào chưa giao cho ai */
     var ids = String(p.ids || '').split(',').slice(0, AFI_BATCH); D.G.forEach(function (x) { if (x.l === l.id && !x.sent && ids.indexOf(x.id) >= 0) { x.sent = now; afiSave(D, 'G', x); } });
