@@ -38,12 +38,12 @@
      Không nói tiết kiệm, không gạch giá do mua dài; chỉ nói số tháng đang chọn vừa, thiếu hay dư so với lộ trình. Chữ: UI_TEXT.moFit*, moTier */
   /* Vạch dưới thanh trượt số tháng: MỘT bộ cho mọi nơi (vòng chấm 1: mỗi nơi một kiểu 1 3 6 9 12 / 1 3 4 6 12 / 1 3 6 12). Mốc ở admin › Chọn lộ trình (GOAL.mMarks), thêm 1 và số tháng lớn nhất */
   A.moMarks = (ST, unit) => { const MX = Math.max(...ST), MK = String((A.GOAL || {}).mMarks || '1, 3, 6, 12').split(',').map((x) => Math.round(+x)); return ST.filter((m) => m === 1 || m === MX || MK.includes(m)).map((m) => [m, m === MX ? m + ' ' + (unit || 'tháng') : String(m)]); };
-  A.moNeedOf = (R) => ({ gm: R.needMonths || (R.plan && R.plan.months) || 0, nw: R.needW || 0, have: R.haveD || 0, buy: !!R.byMonth, W: R.W || 0, hpd: R.hpd || 0, sig: [R.exam, R.goal, R.now, R.W, R.hpd].join('|'), late: /^(late|hopeless|classLate)$/.test(R.kind) });
+  A.moNeedOf = (R) => ({ gm: R.needMonths || (R.plan && R.plan.months) || 0, nw: R.needW || 0, nd: R.needD || 0, have: R.haveD || 0, buy: !!R.byMonth, W: R.W || 0, hpd: R.hpd || 0, sig: [R.exam, R.goal, R.now, R.W, R.hpd].join('|'), late: /^(late|hopeless|classLate)$/.test(R.kind) });
   A.moNeed = (exam) => (A.goalNeed && A.goalNeed(exam)) || (A.gfPlanNeed && A.gfPlanNeed(exam)) || null;
   A.moFit = (m, N) => { const U = A.UI_TEXT || {}, f = (k, d, V) => String(U[k] || d).replace(/\{(\w+)\}/g, (x, y) => (y in V ? V[y] : x)); if (!N || !(+N.nw > 0)) return ''; /* chưa có số tuần thì không nói vừa hay thiếu */
     /* N (A.moNeedOf): gm = số tháng gợi ý, nw = số tuần lộ trình (đúng số tuần hiện trên màn), have = số ngày còn hạn, buy = còn chặng phải mua, late = không kịp ngày thi, W = số tuần tới ngày thi.
        Tính bằng ngày thật của tháng lịch (A.moDays, goal-calc.js), cùng quy tắc với số tháng gợi ý: số gợi ý luôn là số nhỏ nhất "vừa" */
-    const nw = +N.nw || 0, need = nw * 7, have = +N.have || 0, days = (A.moDays ? A.moDays(m) : m * 30) + have, end = A.moEnd ? A.moEnd(m) : null;
+    const nw = +N.nw || 0, need = Math.max(nw * 7, +N.nd || 0), have = +N.have || 0, days = (A.moDays ? A.moDays(m) : m * 30) + have, end = A.moEnd ? A.moEnd(m) : null;
     const V = { gio: N.hpd ? String(Math.round(+N.hpd * 100) / 100).replace('.', ',') + ' giờ' : '', thang: m, tuan: nw, ngay: have, du: Math.max(1, Math.round((days - need) / 30)), duT: days - need < 60 ? Math.max(1, Math.round((days - need) / 7)) + ' tuần' : Math.round((days - need) / 30) + ' tháng', goi: +N.gm || 0, het: end ? A.fmtDate(end) : '', truoc: N.W ? Math.max(1, Math.round((N.W * 7 - days) / 30)) : 0 };
     if (need && have >= need && !N.buy) return f('moFitEnough', 'Hạn bạn đang có ({ngay} ngày) đã đủ cho lộ trình {tuan} tuần. Bạn chưa cần mua thêm; {thang} tháng này là thời gian dư để ôn lại.', V);
     if (need && days < need) return f('moFitShort', '{thang} tháng chưa đủ cho lộ trình {tuan} tuần của bạn (học {gio} mỗi ngày). Bạn có thể học trước rồi gia hạn thêm khi cần.', V);
@@ -249,7 +249,7 @@
     if (!demo && st.account.items.some((x) => x.demo)) { st.account.items = st.account.items.filter((x) => !x.demo); store.save(); }
     const now = d0(Date.now());
     const items = st.account.items.slice().sort((a, b) => a.at - b.at).map((x) => {
-      const mo = x.months + (x.ext || 0), TI = mo ? A.termInfo(x.cid || CID[x.name], x.bundle, x.at, x.bundle && st.account.items.filter((i) => i.bundle === x.bundle).map((i) => i.cid)) : { start: x.at, wait: false }, end = new Date(+addM(TI.start, mo) + (+x.extD || 0) * DAY), left = mo || +x.extD > 0 ? leftOf(end, TI.wait ? TI.start : now) : 0 /* 0 tháng: suất đã thu hồi */, total = Math.round((end - TI.start) / DAY);
+      const mo = x.months + (x.ext || 0), TI = mo ? A.termInfo(x.cid || CID[x.name], x.bundle, x.at, x.bundle && st.account.items.filter((i) => i.bundle === x.bundle).map((i) => i.cid)) : { start: x.at, wait: false }, end = new Date(+(A.moAdd || addM)(TI.start, mo) + (+x.extD || 0) * DAY), left = mo || +x.extD > 0 ? leftOf(end, TI.wait ? TI.start : now) : 0 /* 0 tháng: suất đã thu hồi */, total = Math.round((end - TI.start) / DAY);
       return Object.assign({}, x, { start: TI.start, wait: TI.wait, known: TI.known, cid: x.cid || CID[x.name], short: ((c) => c && A.stageRange(c) ? A.courseName(c) : x.name.replace(/^Khóa /, ''))(A.findCourse(x.cid || CID[x.name])), end, left, total, pct: Math.round(left / Math.max(total, 1) * 100) });
     });
     const active = items.filter((x) => x.left > 0), last = items.reduce((m, x) => (!m || x.end > m.end ? x : m), null);
