@@ -462,7 +462,7 @@
       store.save();
     }
     function goPart(pi) {
-      if (A._demoSid === sid && pi !== A._demoPi) { location.hash = A.url.lesson(sid, Math.min(NP, pi)); return; } /* link câu mẫu chỉ mở phần đó (soan-noi.js) */
+      if (A._demoSid === sid && pi !== A._demoPi) { A.loc.hash = A.url.lesson(sid, Math.min(NP, pi)); return; } /* link câu mẫu chỉ mở phần đó (soan-noi.js) */
       stopAll(); if (A.pace) A.pace.leave(); L.part = Math.max(0, Math.min(NP, pi)); G = fresh(); ansKey = null;
       if (L.part < NP) { const ps = PS(L.part); if (ps.qi >= part().pages.length && !ps.done) ps.qi = 0; G = drLoad(); }
       L.last = Date.now(); store.get().lastLesson = sid; store.save();
@@ -525,7 +525,7 @@
         if (d.act === 'navtoggle') { navOpen = !navOpen; return draw(); }
         if (d.act === 'unlockall') { const st = store.get(); st.unlockAll = !st.unlockAll; store.save(); A.toast(st.unlockAll ? 'Đã mở khóa toàn bộ buổi và phần' : 'Đã bật lại học lần lượt (gợi ý đúng từ ' + A.passPct() + '%)'); if (!st.unlockAll) { while (L.part > 0 && !unlocked(L.part)) L.part--; G = fresh(); } return draw(); }
         if (d.ses) { const si = SS.findIndex((x) => x.id === d.ses); if (!A.sessionUnlocked(si, SS)) return skip(SS[si].id, 'Buổi ' + SS[si].no, 'Buổi ' + si, () => { openSes.add(SS[si].id); draw(); }); if (openSes.has(d.ses)) openSes.delete(d.ses); else openSes.add(d.ses); return draw(); }
-        if (d.goto) { const [gs, gp] = d.goto.split(':'); const os = A.findSession(gs), si = SS.indexOf(os); if (!partOpen(os, si, +gp)) return skip(gs, 'Buổi ' + os.no, A.sessionUnlocked(si, SS) ? 'phần ' + gp : 'Buổi ' + si, () => { store.lesson(gs).part = +gp; store.save(); location.hash = A.url.lesson(gs, +gp); }); store.lesson(gs).part = +gp; store.save(); location.hash = A.url.lesson(gs, +gp); return; }
+        if (d.goto) { const [gs, gp] = d.goto.split(':'); const os = A.findSession(gs), si = SS.indexOf(os); if (!partOpen(os, si, +gp)) return skip(gs, 'Buổi ' + os.no, A.sessionUnlocked(si, SS) ? 'phần ' + gp : 'Buổi ' + si, () => { store.lesson(gs).part = +gp; store.save(); A.loc.hash = A.url.lesson(gs, +gp); }); store.lesson(gs).part = +gp; store.save(); A.loc.hash = A.url.lesson(gs, +gp); return; }
         const lockedMsg = (pi) => skip(sid, pi === NP ? 'Tự đánh giá' : 'phần ' + (pi + 1), 'phần ' + pi, () => { if (d.jump) { const [p, g] = d.jump.split(':').map(Number); goPart(p); go(g); } else { goPart(pi); navOpen = false; } draw(); });
         if ((d.part != null || d.jump || d.act === 'redo' || d.act === 'prev') && L.redoN) endRedo();
         if (d.part != null) { if (!unlocked(+d.part)) return lockedMsg(+d.part); goPart(+d.part); navOpen = false; return draw(); }

@@ -1,5 +1,5 @@
 /* Kiểm tra bìa thẻ khóa: bìa mặc định không chữ, thân thẻ không lặp logo/huy hiệu, ảnh bìa từ admin hiển thị, link hỏng không vỡ.
-   Chạy: python3 -m http.server 8765 (ở thư mục gốc), rồi node scripts/cover-test.js */
+   Chạy: python3 scripts/may-chu.py (ở thư mục gốc), rồi node scripts/cover-test.js */
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch(); const errs = []; let fail = 0;

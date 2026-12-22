@@ -29,7 +29,7 @@
   const setDraft = (k, v) => { const d = drafts(); if (v && (v.text || v.q || v.reason)) d[k] = v; else delete d[k]; try { localStorage.setItem(DK, JSON.stringify(d)); } catch (e) { /* đầy */ } };
   let curKey = '';
   function open(o) {
-    curKey = o.where + '|' + (o.link || location.hash);
+    curKey = o.where + '|' + (o.link || A.loc.hash);
     const dr = drafts()[curKey] || {};
     last = { reason: dr.reason || 0, q: dr.q || '', text: dr.text || '' };
     const reasons = A.REPORT_REASONS.map((r, i) => `<label class="rp-r"><input type="radio" name="rp-r" value="${i}" ${i === (last.reason || 0) ? 'checked' : ''}><span>${A.esc(r)}</span></label>`).join('');
@@ -48,7 +48,7 @@
       /* Vị trí trong trình soạn (#/soan/...) của trang đang xem, để admin bấm "Sửa nội dung" là mở đúng hoạt động / kỹ năng */
       let edAt = null; try { const cv = A.curView && A.curView(); edAt = cv && cv.edit ? cv.edit() : null; } catch (e) { edAt = null; }
       const list = A.reports();
-      list.push({ id: 'r' + Date.now().toString(36), at: Date.now(), where: o.where, key: o.key || null, path: o.path || null, link: o.link || location.hash, reason: A.REPORT_REASONS[v.reason] || A.REPORT_REASONS[0], q: v.q || '', text: v.text || '', status: 'new', ed: edAt });
+      list.push({ id: 'r' + Date.now().toString(36), at: Date.now(), where: o.where, key: o.key || null, path: o.path || null, link: o.link || A.loc.hash, reason: A.REPORT_REASONS[v.reason] || A.REPORT_REASONS[0], q: v.q || '', text: v.text || '', status: 'new', ed: edAt });
       save(list); setDraft(curKey, null);
       if (A.zaloNum()) A.zaloGo(A.uiTx('rpTopic'), [o.where + (v.q ? ' · Câu ' + v.q : ''), A.REPORT_REASONS[v.reason] || A.REPORT_REASONS[0], v.text || ''].filter(Boolean), '', { title: A.uiTx('rpTitle'), intro: A.uiTx('rpIntro'), closed: () => A.toast(A.uiTx('rpSaved')) }); else A.toast(A.uiTx('rpSaved'));
     });

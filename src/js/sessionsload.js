@@ -26,7 +26,7 @@
     Object.keys(c || {}).forEach((k) => { ks.push(k); if (khung(k)) { if (A.qt) A.qt.migrateAll({ COURSE_SESSIONS: { [k]: c[k] } }); C[k] = thay(C[k], c[k], k); } });
     ks.forEach(A.goiXong);
     /* đang ở trang khóa vừa tới (không phải màn chờ, không phải đang học): vẽ lại cho đủ nút sổ từ, ngữ pháp */
-    const m = (location.hash || '').split('?')[0].match(/^#\/khoa-hoc\/([\w-]+)$/);
+    const m = (A.loc.hash || '').split('?')[0].match(/^#\/khoa-hoc\/([\w-]+)$/);
     if (m && ks.includes(ten(m[1])) && A.rerenderView && !document.querySelector('.ss-wait')) A.rerenderView();
   };
 
@@ -37,7 +37,7 @@
     const bao = () => { failed = w.some((x) => x.ve); w.filter((x) => x.ve).forEach((x) => x.f()); failed = false; if (w.some((x) => !x.ve) && A.toast) A.toast(T('lessonLoadFail', 'Chưa tải được bài học. Kiểm tra mạng rồi thử lại.')); };
     const run = ((document.querySelector('meta[name="app-version"]') || {}).content || '').replace(/^\?v=/, '');
     if (!w.length || !window.fetch) return bao();
-    fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => { if (j && j.v && String(j.v) !== run && !/[?&]r=/.test(location.search)) location.replace(location.pathname + '?r=' + Date.now() + location.hash); else bao(); }).catch(bao);
+    fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => { if (j && j.v && String(j.v) !== run && !/[?&]r=/.test(location.search)) location.replace(location.pathname + '?r=' + Date.now() + A.loc.hash); else bao(); }).catch(bao);
   };
   A.goiTai = (ks) => [].concat(ks).forEach((k) => {
     if (co(k) || st[k] === 'loading' || !G[k]) return;

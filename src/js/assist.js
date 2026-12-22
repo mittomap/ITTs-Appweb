@@ -70,7 +70,7 @@
   let going = 0, el = null, L = [], back = null, key = '', busy = 0;
   const KEY = () => 'itts-as-chat-' + (guest() ? 'khach' : (A.auth && A.auth.who) || '');
   const save = () => { try { sessionStorage.setItem(key, JSON.stringify(L.slice(-40))); } catch (x) { /* bỏ qua */ } };
-  const examNow = () => ['exam', 'mockTest'].includes(A.routeArea(location.hash));
+  const examNow = () => ['exam', 'mockTest'].includes(A.routeArea(A.loc.hash));
   const phone = () => matchMedia('(max-width: 759px)').matches;
   /* Kỳ thi, đầu ra, chặng đang nói tới: đọc lùi trong đoạn chat, "Xóa đoạn chat" là quên. Nhắc nhiều kỳ thi một lúc thì coi như chưa rõ */
   const ctx = () => { const last = (L.filter((m) => m.id0).pop() || {}).id0 || ''; for (let i = L.length - 1; i >= 0; i--) { const m = L[i]; if (m.me) continue; if (m.clr) return { last, clr: 1 }; if (m.said) return { said: 1, ex: m.ex, goal: m.goal, cid: m.cid, last }; } return { last }; };
@@ -91,7 +91,7 @@
     const B = [m.link ? `<button class="btn b-r btn-sm" data-as="go" data-g="link" data-i="${i}">${esc(m.link[0])}</button>` : ''].concat(A.assistBtns(m.go, m).map((b) => goBtn(b, i))).filter(Boolean).slice(0, 2).join('');
     return `<div class="as-m"><p>${esc(m.t)}</p>${m.pick ? `<div class="as-chips">${m.pick.map(chip).join('')}${m.soft ? '' : `<button class="as-chip as-no" data-as="none" data-i="${i}">${esc(T('maybeNo'))}</button>`}</div>` : ''}${m.exams ? `<div class="as-chips">${m.exams.map((e) => `<button class="as-chip" data-as="go" data-g="${esc(m.for)}" data-ex="${esc(e)}" data-i="${i}">${esc(e)}</button>`).join('')}</div>` : ''}${B ? `<div class="as-go">${B}</div>` : ''}${m.id && i === L.length - 1 ? `<button class="as-bad" data-as="bad" data-i="${i}">${esc(T('bad'))}</button>` : ''}</div>`;
   };
-  const chips = () => { const h = location.hash, seg = /\/buoi-/.test(h) ? 'buoi' : (h.match(/^#\/([\w-]+)/) || [])[1], at = (S().chipsAt || {})[seg]; if (examNow()) return list(S().chipsExam); if (at) return list(at).filter((id) => !guest() || !(byId(id) || {}).my); return list(guest() ? S().chipsGuest : A.units().length ? S().chipsOwn : S().chipsNew); };
+  const chips = () => { const h = A.loc.hash, seg = /\/buoi-/.test(h) ? 'buoi' : (h.match(/^#\/([\w-]+)/) || [])[1], at = (S().chipsAt || {})[seg]; if (examNow()) return list(S().chipsExam); if (at) return list(at).filter((id) => !guest() || !(byId(id) || {}).my); return list(guest() ? S().chipsGuest : A.units().length ? S().chipsOwn : S().chipsNew); };
   const paint = () => {
     if (!el) return; const ex = examNow(), box = el.querySelector('.as-log');
     box.innerHTML = `<div class="as-m"><p>${esc(T(ex ? 'exam' : guest() ? 'hiGuest' : 'hi'))}</p></div>${L.length && !ex ? '' : `<div class="as-chips">${chips().slice(0, 4).map(chip).join('')}</div>`}` + L.map(msg).join('') + (busy ? '<div class="as-m as-wait" aria-hidden="true"><p><i></i><i></i><i></i></p></div>' : '');

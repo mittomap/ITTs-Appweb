@@ -81,7 +81,7 @@ Tên file mang số phiên bản để không trình duyệt / CDN nào dùng l�
 Cần Playwright + Chromium. Mở máy chủ tĩnh ở cổng 8765 rồi chạy:
 
 ```bash
-python3 -m http.server 8765 &
+python3 scripts/may-chu.py &
 node scripts/smoke-test.js         # bắt buộc trước khi đăng
 node scripts/url-test.js           # khi sửa URL / điều hướng
 node scripts/mentor-e2e.js         # khi sửa Hỏi Mentor / Cổng Mentor / mentor.gs: học viên + Mentor cùng lúc, máy chủ giả, Zoom giả (~8 phút; smoke-test tự gọi khi có đổi phần Mentor)
@@ -120,6 +120,7 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | Script | Kiểm tra |
 |---|---|
 | `adblock-lists.js` | Làm mới `scripts/fixtures/adblock-generic.txt` (quy tắc ẩn chung của các danh sách chặn quảng cáo) cho smoke test. Chạy vài tháng một lần, cần mạng. |
+| `dong-bo-test.js` | Đổi một nơi thì mọi nơi đổi theo: tour và hướng dẫn admin chỉ vào chỗ còn thật, link chết trong app (đã đăng nhập và khách), tên gọi cũ ở tour, Sổ tay, trợ lý bé, link sang web, sơ đồ tri thức nhắc file không còn, ảnh Sổ tay cũ hơn màn hình (`huong-dan/chup.json` ghi lúc chụp). Repo web đặt cạnh thì soi luôn phía web. `--chat`: chạy trước khi báo xong, ảnh cũ và số liệu web lệch cũng tính là lỗi. Phần chung (tên cũ, màn nào do file nào vẽ): `dong-bo-chung.js`. smoke-test tự gọi |
 | `smoke-test.js` | Mở các trang chính ở 1280px và 390px không lỗi JS; không nút/khung nào bị tiện ích chặn quảng cáo ẩn (14.644 quy tắc EasyList, ABPVN, AdGuard, Fanboy, uBlock; docs/10 mục 15); chơi một lượt Luyện nhanh (màn chờ Bắt đầu/Hủy, chơi lại về 0 XP); `index.html`, `admin.html` trỏ tới file có thật; trang quản trị (cả bản chạy riêng `flag-standalone.js`) không trắng, không hiện bảng lỗi |
 | `mentor-e2e.js` | Buổi Mentor hai phía (docs/11 mục 5), luôn chạy như lúc 10:00 sáng giờ VN để không lệch theo giờ CI (`CLOCK=11:48` để thử sát giờ hết ca): xếp hàng, gọi 1/2 2/2, bỏ lượt, vào phòng, F5 mỗi bên, đóng tab rồi mở lại, mất mạng, Chờ thêm, Xong lượt (cờ lost), giải lao 30 giây, rời hàng, Kết thúc ca (tự đăng xuất về thẻ token) rồi F5; đăng nhập bằng token dùng thử, token riêng, token sai; so chữ, đồng hồ, chấm, nút hai bên; mọi thông báo Mentor là bong bóng; camera Mentor tự tắt khi hết lượt. Chạy `mentor.gs` thật trong Node, không gọi máy chủ thật. CI chạy ở job riêng |
 | `homework-test.js` | Tài liệu thầy gửi, bài thầy giao: quyền xem, nộp, nộp lại, ảnh, chấm trùng, mất mạng; học viên, admin, trang soạn, Cổng Mentor |
@@ -143,12 +144,13 @@ Quy trình hiện tại (nhiều người / nhiều đợt sửa song song):
 git checkout main && git pull origin main      # luôn kéo main ngay trước khi đẩy
 # ... gộp thay đổi ...
 ./scripts/build.sh
-python3 -m http.server 8765 & node scripts/smoke-test.js
+python3 scripts/may-chu.py & node scripts/smoke-test.js
 git add -A && git commit -m "..."
 git push origin main
 git push origin main:claude/project-thread-hwxu91   # không bắt buộc nữa: CI tự đưa sau khi smoke test qua (mục 5a)
 ```
 
+- **`.nojekyll` ở gốc repo** (22/12/2026): GitHub Pages đăng nguyên file, không chạy Jekyll. Trước đó một lượt đăng hỏng vì Jekyll gọi API GitHub đúng lúc máy chủ của họ lỗi. Đừng xóa file này.
 - **File đóng gói phải đi cùng trang HTML** (16/12/2026: một lần đẩy chỉ commit `admin.html`, `index.html`, `mentor.html` mà quên `dist/`, trang thật trỏ tới file không có, admin hiện "Trang quản trị chưa mở được" cho mọi người). Nay `build.sh` tự `git add` file đóng gói mới cùng các trang HTML; `smoke-test.js` báo FAIL nếu trang trỏ tới file `dist/` chưa có trong git. Nếu gộp main bị xung đột ở `admin.html`, `index.html`, `mentor.html`, `dev.html`, `version.json`: lấy bản nào cũng được rồi chạy lại `build.sh` (riêng `dev.html`, `admin.html`, `mentor.html` giữ danh sách `<script src="src/...">`: lấy bản có ĐỦ file mới của cả hai bên, thường là bản `main`, rồi thêm file của mình; lấy nhầm bản thiếu thì trang mới trắng).
 - **Bản nháp cũ phải mở được:** `smoke-test.js` mở admin với bản nháp lưu từ bản 15/12 (`scripts/fixtures/admin-draft-15-12.json`) và nhóm menu tên cũ. Không bao giờ hướng dẫn người dùng xóa nháp để sửa lỗi; thêm cài đặt mới thì code phải tự điền giá trị mặc định khi nháp cũ thiếu.
 - **GitHub Pages**: Settings › Pages › Deploy from branch `claude/project-thread-hwxu91`, thư mục gốc. Pages cho đệm khoảng 10 phút.
@@ -203,7 +205,22 @@ Thay nội dung lớn bằng code (thêm buổi mới): khóa chính (B1) thêm 
 
 ## 7. Sơ đồ URL
 
-App học viên (hash route, tiếng Việt không dấu; tạo link bằng `A.url.*` trong `src/js/routes.js`, link cũ tự chuyển):
+**Địa chỉ không có dấu # (22/12/2026, anh: "có dấu # hơi kỳ").** Cột URL ở bảng dưới là *khóa* viết trong code; địa chỉ người dùng thấy bỏ `#/` và thêm `/` cuối:
+
+| Trong code | Thanh địa chỉ |
+|---|---|
+| app `#/luyen-tap/nghe/de-4` | `https://mittomap.github.io/ITTs-Appweb/luyen-tap/nghe/de-4/` |
+| quản trị app `#/khoa-hoc` | `…/ITTs-Appweb/admin/khoa-hoc/` |
+| Cổng Mentor `#/lich-ca` | `…/ITTs-Appweb/mentor/lich-ca/` |
+
+- **Một nơi lo hết: `src/js/duong-dan.js`** (nạp đầu tiên). Viết link, route vẫn là `'#/...'`. Đọc trang đang mở bằng `A.loc.hash`, chuyển trang `A.loc.hash = '#/...'`, thay trang không thêm lịch sử `A.loc.replace('#/...')`, link gửi ra ngoài (sao chép, QR, tin nhắn) `A.loc.link('#/...')`. Không đọc `location.hash` (nay luôn trống): `scripts/link-test.js` chặn. Sự kiện `hashchange` vẫn có như cũ, kể cả khi bấm Back.
+- **Link cũ có #** (voucher, QR, tin nhắn, bài fanpage, `admin.html#/...`, `mentor.html`) tự đổi sang địa chỉ mới, giữ mã và tham số.
+- **Mở thẳng, tải lại:** `scripts/trang-tinh.js` (build gọi) sinh `<trang>/index.html` cho trang chính, khóa, đề luyện, đề thi thử (mã 200, có tiêu đề và ảnh khi dán vào Zalo, Facebook); địa chỉ sâu khác (buổi học, đơn hàng, mã voucher) do `404.html` đỡ: trang vẫn mở đúng nhưng máy chủ báo mã 404 nên dán link không có ảnh. Các file này không mang số phiên bản, chỉ đổi khi thêm bớt khóa, đề, sửa tiêu đề. Đừng sửa tay.
+- **Đổi tên miền:** sửa `goc` trong `src/dia-chi.json` rồi build. Tiêu đề, mô tả khi chia sẻ cũng ở file này.
+- **Vẫn còn #:** artifact trên claude.ai, khung xem trước trong trang quản trị, `dev.html` (không đổi được địa chỉ ở đó).
+- **Chạy trong máy:** `python3 scripts/may-chu.py` thay cho `http.server` (biết trả `404.html` như GitHub Pages). Thêm trang mới: thêm route ở `app.js`, thêm dòng tiêu đề vào `src/dia-chi.json`.
+
+App học viên (tiếng Việt không dấu; tạo link bằng `A.url.*` trong `src/js/routes.js`, link cũ tự chuyển):
 
 | URL | Trang |
 |---|---|

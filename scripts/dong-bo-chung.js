@@ -1,0 +1,68 @@
+/* Phần dùng chung của hai bài kiểm "đổi một nơi thì mọi nơi phải đổi theo" (docs/checklist-dong-bo.md, bảng đầu file):
+     repo app: scripts/dong-bo-test.js      repo web: scripts/kiem-tra-dong-bo.js (gọi file này từ thư mục app)
+   Đổi tên gọi thì thêm một dòng vào TEN_CU. Thêm màn mới thì thêm một dòng vào MAN. */
+const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
+
+/* [tên cũ, tên đang dùng]. Chỉ soi chữ người đọc thấy ở cách bán đang bật; phần "cách bán cũ" trong admin được giữ tên cũ */
+const TEN_CU = [
+  [/Trọn bộ|Khóa lẻ/, 'lộ trình theo mục tiêu, gói theo tháng'],
+  [/Fast ?Track|\bCấp tốc/, 'chặng + tốc độ học'],
+  [/bản đồ tuyến|bảng lộ trình(?! học)/i, 'chọn lộ trình theo mục tiêu'],
+  [/tab (?:“|")?Đã sở hữu|tab (?:“|")?Theo mục tiêu/, 'tab Mục tiêu của tôi, tab Tư vấn đạt mục tiêu'],
+  [/Chơi thử/, 'Học thử'],
+  [/(giao diện|nền|chế độ|chọn) (tối|sáng \/ tối|sáng hay tối)(?! đa)/i, 'app, web luôn nền sáng, không còn nút đổi'],
+  [/tiết kiệm \d+ ?%/i, 'không nhắc mức tiết kiệm khi mua nhiều tháng']
+];
+const tenCu = (t) => TEN_CU.filter(([re]) => re.test(t)).map(([re, moi]) => `"${(t.match(re) || [''])[0]}" → ${moi}`);
+
+/* Màn nào do file nào vẽ (đường dẫn từ src/). Dùng để biết ảnh, clip, video có cũ hơn màn nó chụp không */
+const MAN = [
+  [/buoi-\d+\/phan-\d+.*tvideo|toeic-\d+\/buoi/, ['js/views/tvideo.js', 'js/data/sessions-toeic-450.js']],
+  [/\/so-cau-sai/, ['js/views/mistakes.js']],
+  [/\/buoi-/, ['js/views/lesson.js', 'js/qt.js']],
+  [/khoa-hoc|\/tu-van|hoc-thu/, ['js/views/pages.js', 'js/views/goal.js', 'js/views/guest.js']],
+  [/lo-trinh/, ['js/views/plan.js']],
+  [/luyen-tap/, ['js/views/practice.js']],
+  [/thi-thu/, ['js/views/mock.js', 'js/views/mock-a2.js']],
+  [/thanh-toan|gio-hang/, ['js/views/checkout.js']],
+  [/hoi-mentor/, ['js/views/mentor.js', 'js/mentorq.js']],
+  [/module/, ['js/views/modules.js', 'js/views/modules2.js']],
+  [/dang-ky-thi/, ['js/views/examreg.js']],
+  [/so-tay/, ['js/guidebook.js']],
+  [/bai-giao/, ['js/homework.js']],
+  [/^#\/$/, ['js/views/pages.js', 'js/buddy.js']]
+];
+const fileCua = (route) => ((MAN.find(([re]) => re.test(route)) || [])[1] || []).map((f) => 'src/' + f);
+
+/* Lần sửa gần nhất (giây) của các file trong một repo. Bản tải nông thì không đủ lịch sử: trả null, bên gọi bỏ qua */
+const git = (repo, a) => { try { return execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch (e) { return ''; } };
+const suaLuc = (repo, files) => { if (!files.length) return null; const t = +git(repo, ['log', '-1', '--format=%ct', '--', ...files]); if (!t) return null;
+  const bien = git(repo, ['log', '-1', '--format=%H', '--', ...files]), nong = path.join(git(repo, ['rev-parse', '--absolute-git-dir']), 'shallow');
+  return fs.existsSync(nong) && fs.readFileSync(nong, 'utf8').includes(bien) ? null : t; };
+const gio = (t) => new Date((t + 7 * 3600) * 1000).toISOString().slice(5, 16).replace(/^(\d+)-(\d+)T/, '$2/$1 ');
+
+/* Mở từng link #/... trong app đang mở ở trang p, trả về link rơi vào màn "không tìm thấy". Chạy được khi app đổi dạng link: link # cũ vẫn phải mở được */
+/* Link hỏng đã giao luồng khác sửa, bỏ qua tạm. Sửa xong thì xóa dòng */
+const CHO_SUA = []; /* đường dẫn đang chờ luồng khác sửa, vd ['#/ten-trang'] */
+const linkChet = async (p, base, ds) => {
+  const chet = [];
+  /* link chuyển hẳn sang web (trang câu lạc bộ): cho mở trang trống để không vào trang lỗi của trình duyệt */
+  await p.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (r) => r.request().isNavigationRequest() ? r.fulfill({ contentType: 'text/html', body: 'ngoai' }) : r.abort());
+  for (const h of [...new Set(ds)]) {
+    const kq = await p.evaluate(async (h) => {
+      const A = window.App; if (!A._kiemLink) { A._kiemLink = 1; const cu = A.views.notFound; A.views.notFound = (...a) => { A._mat = 1; return cu(...a); }; }
+      A._mat = 0; A._skipGuard = true; location.hash = h; await new Promise((r) => setTimeout(r, 70)); return { mat: A._mat, co: !!document.querySelector('#view, #full') };
+    }, h).catch(async () => { await p.waitForTimeout(300); await p.goto(base + 'index.html'); await p.waitForTimeout(500); return null; });
+    if (!kq) { await p.goto('about:blank'); await p.goto(base + 'index.html' + h); await p.waitForTimeout(500); if (!(await p.$('#view, #full')) && /index\.html/.test(p.url())) chet.push(h + ' (không mở được)'); } else if (kq.mat || !kq.co) chet.push(h);
+  } return chet.filter((h) => !CHO_SUA.includes(h.split(' ')[0]));
+};
+
+/* File nhắc trong sơ đồ tri thức mà không còn. gốc: các thư mục được phép tính đường dẫn từ đó */
+const docsLech = (repo, files, goc) => {
+  const lech = [];
+  files.forEach((f) => { const s = fs.readFileSync(path.join(repo, f), 'utf8').replace(/~~.*?~~/g, '');
+    s.split('\n').forEach((l, i) => { if (/đã (xóa|bỏ|gỡ)|không còn|trước đây|thay (bằng|bộ cũ)|\/mnt\/project-files/i.test(l)) return;
+      for (const m of l.matchAll(/`((?:[\w.-]+\/)*[\w-]+\.(?:js|md|css|html|yml|sh|gs|json))`/g)) if (!goc.some((g) => fs.existsSync(path.join(g, m[1]))) && !(l.match(/`[\w./-]+\//g) || []).some((d) => goc.some((g) => fs.existsSync(path.join(g, d.slice(1), m[1]))))) lech.push(`${f}:${i + 1} ${m[1]}`); }); });
+  return [...new Set(lech)];
+};
+module.exports = { TEN_CU, tenCu, MAN, fileCua, suaLuc, gio, linkChet, docsLech, git };

@@ -100,7 +100,7 @@
   const what = () => { try { return A.account().active.map((x) => x.name).slice(0, 6).join(', '); } catch (e) { return ''; } };
   const app = () => raw.getItem.call(L, 'itts-app-v1' + sfx(au.who));
   /* Đang làm bài thì chưa vẽ lại dưới tay học viên: dữ liệu đã ghi, rời bài là thấy */
-  const inWork = () => /\/buoi-\d+|\/thi-thu\/|\/luyen-tap\/./.test(location.hash) || !!(A.guardMsg && A.guardMsg());
+  const inWork = () => /\/buoi-\d+|\/thi-thu\/|\/luyen-tap\/./.test(A.loc.hash) || !!(A.guardMsg && A.guardMsg());
   const adopt = (D, both, m) => {
     const now = J(app());
     const own0 = JSON.stringify(now.ownedCourses || []); ghep(au.who, D.k || {}, m, both); A.store.reload();

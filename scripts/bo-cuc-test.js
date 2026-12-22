@@ -1,6 +1,6 @@
 /* Bố cục theo mắt người lướt (docs/14 mục 4): chỗ chọn đứng trước kết quả, không nằm ở góc, bấm thấy ngay; vẽ lại màn không trắng trang; ô chữ trong admin không hiện mã.
    Bản gọn của bo-cuc.js: vài loại người dùng, hai cỡ màn. Bản đủ mọi loại, mọi cỡ: node scripts/bo-cuc.js.
-   Chạy: python3 -m http.server 8765 & node scripts/bo-cuc-test.js */
+   Chạy: python3 scripts/may-chu.py & node scripts/bo-cuc-test.js */
 const { chromium } = require('playwright'), path = require('path'), { spawnSync } = require('child_process');
 const B = (process.env.BASE || 'http://localhost:8765/index.html').replace(/[^/]*$/, '');
 let loi = 0; const kiem = (ok, t) => { console.log((ok ? 'ok    ' : 'FAIL  ') + t); if (!ok) loi++; };

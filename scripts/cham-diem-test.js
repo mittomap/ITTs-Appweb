@@ -1,5 +1,5 @@
 /* Kiểm chấm từng phần (RULES.partial) và loại phần 'qt' trong Thi thử. ~50 giây.
-   python3 -m http.server 8765 &  node scripts/cham-diem-test.js     (smoke-test.js tự gọi)
+   python3 scripts/may-chu.py &  node scripts/cham-diem-test.js     (smoke-test.js tự gọi)
    Công thức A.qt.points · buổi học (tim, XP, %, làm lại, tắt công tắc) · Luyện tập + sổ câu sai làm lại đúng dạng · đề APTIS B1 số 2 từ lúc thi tới xem lại · trình soạn. SHOT=<thư mục> để chụp ảnh. */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765/', SHOT = process.env.SHOT || '';

@@ -93,7 +93,7 @@
   {
     const sp = new URLSearchParams(location.search), hl = sp.get('hl');
     if (hl) {
-      sp.delete('hl'); history.replaceState(null, '', location.pathname + (sp.toString() ? '?' + sp : '') + location.hash);
+      sp.delete('hl'); history.replaceState(null, '', location.pathname + (sp.toString() ? '?' + sp : '') + A.loc.hash);
       if (!document.getElementById('itts-link-css')) { const css = document.createElement('style'); css.id = 'itts-link-css'; css.textContent = '.itts-pv-hl{outline:3px solid #2563EB!important;outline-offset:3px;border-radius:6px;background-color:rgba(37,99,235,.08)!important}'; document.head.appendChild(css); }
       let k = 0; const tick = () => { if (A.leFind(hl) || ++k > 12) return A.leShow(hl); setTimeout(tick, 250); }; setTimeout(tick, 400);
     }
@@ -120,7 +120,7 @@
   const tplRe = (v) => { const parts = norm(v).split(/\{[\w.]+\}/); if (parts.length < 2) return null; const lit = parts.join('').replace(/\s/g, ''); if (lit.length < 6) return null; try { return new RegExp('^' + parts.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.{0,60}?') + '$'); } catch (e) { return null; } };
   /* Tìm nguồn của chữ vừa chọn: khớp đúng cả chữ, khớp mẫu có {biến}, rồi tới chữ dài nằm trong khối */
   /* Chữ ngắn trùng với nội dung của trang khác (vd. "Luyện tập" vừa là tên menu vừa là tên chương Sổ tay) thì không tính là nguồn */
-  const here = (l) => { const r = A.editRoute(l.key, l.path), h = (location.hash || '#/').split('?')[0]; return r === '#/' || h === r || h.startsWith(r + '/') || r.startsWith(h + '/') || !['GUIDEBOOK', 'GUIDEBOOK_BOOKS', 'TOUR', 'VSTEP_SESSIONS', 'COURSE_SESSIONS', 'PRACTICE', 'MOCKS', 'VOCAB_TOPICS', 'VTOPICS', 'SYLLABUS', 'COPY_EXTRA', 'SHADOW', 'PHRASES', 'PIC_SETS', 'EXAM_CENTERS', 'EXAM_SESSIONS'].includes(l.key); };
+  const here = (l) => { const r = A.editRoute(l.key, l.path), h = (A.loc.hash || '#/').split('?')[0]; return r === '#/' || h === r || h.startsWith(r + '/') || r.startsWith(h + '/') || !['GUIDEBOOK', 'GUIDEBOOK_BOOKS', 'TOUR', 'VSTEP_SESSIONS', 'COURSE_SESSIONS', 'PRACTICE', 'MOCKS', 'VOCAB_TOPICS', 'VTOPICS', 'SYLLABUS', 'COPY_EXTRA', 'SHADOW', 'PHRASES', 'PIC_SETS', 'EXAM_CENTERS', 'EXAM_SESSIONS'].includes(l.key); };
   function sources(texts, img) {
     const L = leaves(), found = [], seen = new Set();
     const add = (l, how) => { const id = l.key + JSON.stringify(l.path); if (seen.has(id) || (norm(l.v).length < 30 && !here(l))) return; seen.add(id); found.push(Object.assign({ how }, l)); };
@@ -187,7 +187,7 @@
       const a = b.dataset.le;
       if (a === 'x') return close();
       if (a === 'src') { close(); openSource(o.srcs[+b.dataset.i]); return; }
-      const at = location.hash || '#/';
+      const at = A.loc.hash || '#/';
       if (a === 'undo') { saveUi(o.img ? 'img' : 'text', { from: o.from, attr: o.attr || undefined, to: null }); close(); A.toast('Đã trả về như gốc (trong bản nháp)'); return; }
       if (o.img) { const to = upData || back.querySelector('#le-url').value.trim(); if (!to) return; if (saveUi('img', { from: o.from, to, at }) === false) return; }
       else { const to = back.querySelector('#le-to').value.replace(/\s+$/, ''); if (!to.trim()) { back.querySelector('#le-to').focus(); return; } const row = { from: o.from, to, at }; if (o.attr) row.attr = o.attr; if (saveUi('text', row) === false) return; }

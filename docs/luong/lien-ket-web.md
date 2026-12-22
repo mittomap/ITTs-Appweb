@@ -4,7 +4,7 @@
 
 Repo web: `itts-app-web-info`. Đọc file này khi đổi khóa, giá, route, class hay giao diện mà web dùng lại.
 
-- Dữ liệu chảy **app → web**; code web không ghi gì vào repo này. Workflow `dong-bo-app.yml` của repo web (mỗi sáng 8:00 giờ VN khi `main` app có commit mới, hoặc bấm tay) lấy `main` của repo này, chạy `scripts/sync-from-app.js` bên web: mở **`index.html` đã build** trong Chromium, đọc `window.App` (khóa, giá `APP_PLANS`, `EARLY`, `CONTACT`, `CONSULT`, `BUDDIES`, `VSTEP_FORMAT`... kể cả phần admin đã xuất bản trong `content-data.js`) vào `src/app-data.json` của web, chụp ảnh app (`SHOTS`, ẩn phần tử theo `HIDE`), chép `src/admin/admin.css` sang `assets/admin/admin.css` của web. `record-clips.js`, `og-image.js` bên web cũng mở app. ⇒ Sửa `src/` mà chưa `build.sh` thì web không thấy.
+- Dữ liệu chảy **app → web**; code web không ghi gì vào repo này. Workflow `dong-bo-app.yml` của repo web (8:00, 13:00, 20:00 mỗi ngày, giờ VN khi `main` app có commit mới, hoặc bấm tay) lấy `main` của repo này, chạy `scripts/sync-from-app.js` bên web: mở **`index.html` đã build** trong Chromium, đọc `window.App` (khóa, giá `APP_PLANS`, `EARLY`, `CONTACT`, `CONSULT`, `BUDDIES`, `VSTEP_FORMAT`... kể cả phần admin đã xuất bản trong `content-data.js`) vào `src/app-data.json` của web, chụp ảnh app (`SHOTS`, ẩn phần tử theo `HIDE`), chép `src/admin/admin.css` sang `assets/admin/admin.css` của web. `record-clips.js`, `og-image.js` bên web cũng mở app. ⇒ Sửa `src/` mà chưa `build.sh` thì web không thấy.
 - Trang web còn đọc trực tiếp `content-data.js` đang chạy của app (Early bird) qua `appUrl`.
 - Vì vậy: đổi tên biến dữ liệu trên, đổi route hay class mà `sync-from-app.js` / `record-clips.js` dùng (vd. `#/luyen-tap/doc/<đề>/khong-bam-gio`, `.adm-menu`, `.chip-adm`, `.tutor-fab`), đổi `admin.css` → kiểm repo web có hỏng theo không.
 - **Video hướng dẫn trong app** (`xem-video.js`): app lấy video từ web, `https://thetutors.edu.vn/assets/vd/<phim>-<ngang|doc>.mp4`. Web đổi tên miền thì sửa khóa `vdGoc` (admin › Chữ trên app).
@@ -19,3 +19,5 @@ Repo web: `itts-app-web-info`. Đọc file này khi đổi khóa, giá, route, c
 - Ẩn cả một kỳ thi: `EXAMS[kỳ thi].on === false` (admin app › Thông tin kỳ thi). `A.COURSES`, `A.PATHS` vẫn chứa đủ, nên web phải tự lọc theo `A.EXAMS[ex].on` khi đồng bộ (khóa, giá, trang kỳ thi, form).
 
 **Bài kiểm tra trình độ trên web (22/12/2026):** web chép `GOAL.test.sets` (qua `sync-from-app.js`) và dùng `A.goalTestSets`, `A.goalTestLevel` trong `goal-calc.js`. Đổi đề, mốc xếp bậc ở app thì web tự theo sau lần đồng bộ; đổi tên hai hàm này thì báo thread web.
+
+**Link web trỏ sang app (22/12/2026):** không có dấu #, dạng `<appUrl>hoc-thu/?ky=vstep` (`appLink` trong `render.js`), voucher `<appUrl>thanh-vien-dac-biet/TV-…/`, quản trị `<appUrl>admin/<mục>/`. Trang mới phải lên app trước, web trỏ tới sau.

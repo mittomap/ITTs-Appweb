@@ -1,5 +1,5 @@
 /* Kiểm tra bài Đọc / Nghe sinh động (src/js/rl.js): đoạn liên quan sáng lên, thanh số câu, đánh dấu, tab điện thoại, màn kết quả, thi thử.
-   Chạy: python3 -m http.server 8765 (ở thư mục gốc), rồi node scripts/rl-test.js  (cần Playwright) */
+   Chạy: python3 scripts/may-chu.py (ở thư mục gốc), rồi node scripts/rl-test.js  (cần Playwright) */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765/index.html';
 (async () => {

@@ -1,6 +1,6 @@
 /* Logic đúng trước, đẹp sau (docs/10, Nguyên tắc số một). Đi hết link của từng loại người dùng và hỏi 4 câu:
    vào được không, có lối ra không (Back về đúng trang cũ), nút có tới đúng chỗ nút nói không, các con số có khớp nhau giữa các màn không.
-   Chạy: python3 -m http.server 8765 & node scripts/logic-test.js [loại]   (smoke-test.js tự gọi, ~1 phút). Không gọi máy chủ thật.
+   Chạy: python3 scripts/may-chu.py & node scripts/logic-test.js [loại]   (smoke-test.js tự gọi, ~1 phút). Không gọi máy chủ thật.
    Dòng LỖI ghi rõ: đang ở đâu, bấm gì, tới đâu. Thêm trang mới thì không phải sửa bài này: link nào thấy được là đi. */
 const { chromium } = require('playwright');
 const B = process.env.BASE || 'http://localhost:8765/index.html', DAY = 864e5, ONLY = process.argv[2];
@@ -25,7 +25,7 @@ const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').
     /* Học xong n buổi đầu nhưng điểm thấp: trường hợp dễ lộ lỗi nhất */
     if (done) { await p.evaluate((n) => { const A = App, S = A.store.get(); A.sessionsOf(S.course).slice(0, n).forEach((s) => { A.store.lesson(s.id).done = true; }); A.store.save(); }, done); await p.reload(); await p.waitForTimeout(400); }
     p.shut = async () => { for (let i = 0; i < 3 && await p.$('.dlg-back'); i++) { await p.keyboard.press('Escape'); await p.waitForTimeout(90); } };
-    p.at = () => p.evaluate(() => location.hash || '#/');
+    p.at = async () => { await p.waitForFunction(() => window.App && App.loc && App.curView && App.curView()); return p.evaluate(() => App.loc.hash || '#/'); };
     p.hop = async (h) => { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(130); await p.shut(); };
     await p.shut(); return p;
   };
@@ -73,7 +73,7 @@ const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').
     let mine = 0; const check = (ok, t) => { if (!say(ok, t)) mine++; }, O = B.replace(/index\.html.*$/, ''), c = await b.newContext({ viewport: { width: w, height: 844 } }), p = await c.newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(e.message));
     await p.route(/script\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true}' }));
     await p.goto(O + pg); await p.evaluate(() => { localStorage.setItem('itts-mp-key', 'mentor-12345'); ['itts-tour-off', 'itts-admin-tour-off'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('itts-admtour-state', JSON.stringify({ done: 1, off: 1 })); }); await p.goto('about:blank'); await p.goto(O + pg); await p.waitForTimeout(900);
-    const at = () => p.evaluate(() => location.hash), h1 = () => p.evaluate(() => [...document.querySelectorAll('main h1, main h2, #admin h1')].map((x) => x.innerText).join(' | '));
+    const at = () => p.evaluate(() => App.loc.hash), h1 = () => p.evaluate(() => [...document.querySelectorAll('main h1, main h2, #admin h1')].map((x) => x.innerText).join(' | '));
     const M = await p.$$eval('nav a[href^="#/"]', (a) => [...new Map(a.map((x) => [x.getAttribute('href'), x.textContent.replace(/\s+/g, ' ').trim()]))]); let n = 0;
     for (const [h, t] of M) { const a0 = await at(); if (a0 === h) continue; n++; await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(140); const H = await h1();
       check(H.length > 2 && !(/Đang chờ xử lý/.test(H) && !/Tổng quan/.test(t)), `· ${pg}: mục "${t}" (${h}) mở nhầm trang hoặc trống: ${H.slice(0, 80)}`); check(!await p.locator('.qtr-crash').count() && !p.errs.length, `· ${pg}: mục "${t}" lỗi ${p.errs.splice(0)[0] || ''}`);

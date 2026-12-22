@@ -1,6 +1,6 @@
 /* Bộ kiểm luồng [afi] phía app (docs/luong/afi.md): người từ web sang tạo tài khoản, nhập mã khi đã đăng nhập, mức tài trợ dưới 100%, thu hồi, và Apps Script chuyển dữ liệu cũ sang web.
    Luật của danh sách mã (trần, phân công, quyền) kiểm ở repo itts-app-web-info: node scripts/tai-tro-test.js. Ở đây web là bản giả (scripts/web-tai-tro-gia.js), không gọi mạng thật.
-   Chạy: python3 -m http.server 8765 & node scripts/afi-test.js. Biến môi trường: ORIGIN, SHOT=thư mục lưu ảnh. */
+   Chạy: python3 scripts/may-chu.py & node scripts/afi-test.js. Biến môi trường: ORIGIN, SHOT=thư mục lưu ảnh. */
 const fs = require('fs'), vm = require('vm'), crypto = require('crypto'), path = require('path');
 const ORIGIN = process.env.ORIGIN || 'http://localhost:8765/', SHOT = process.env.SHOT || '', KEY = 'test-key-123';
 let fails = 0; const check = (ok, name, info) => { if (!ok) fails++; console.log((ok ? 'ok   ' : 'FAIL ') + name + (!ok && info !== undefined ? '  ·  ' + JSON.stringify(info).slice(0, 400) : '')); };
@@ -60,7 +60,7 @@ const ui = async () => {
   await m.click('.lg-dlg .dlg-x'); check(await wait(m, 'Lộ trình APTIS') && !(await has(m, 'Lộ trình VSTEP')) && !(await m.locator('[name=afi-cid]').count()), 'đóng hộp: voucher ghi đúng khóa đã chọn, không hỏi lại'); await shot(m, 'dt-dong-hop'); await m.click('[data-login=afi].b-r');
   await dien(m, 'Nguyễn Văn An'); await tao(m); check(await wait(m, 'Đã mở lộ trình APTIS'), 'tạo tài khoản xong là khóa tự mở, không nhập lại mã, không chọn lại'); await shot(m, 'dt-da-mo');
   check(await m.evaluate(() => { const L = App.account().items; return L.length > 0 && L.every((i) => i.left > 0 && App.findCourse(i.cid).exam === 'APTIS') && App.store.get().orders[0].total === 0; }), 'mở cả lộ trình đã chọn'); check(web.G[C1].n === 'Nguyễn Văn An' && web.G[C1].got[0] === 'lt-APTIS', 'máy chủ ghi đúng người, đúng khóa');
-  await m.reload(); await wait(m, 'Đã mở'); check(await m.evaluate(() => App.account().items.every((i) => i.left < 200)), 'tải lại không cộng thêm'); await m.click('.afi-pg a.b-r'); await m.waitForTimeout(600); check(/khoa-hoc$/.test(m.url()), 'Vào học tới Khóa học', m.url());
+  await m.reload(); await wait(m, 'Đã mở'); check(await m.evaluate(() => App.account().items.every((i) => i.left < 200)), 'tải lại không cộng thêm'); await m.click('.afi-pg a.b-r'); await m.waitForTimeout(600); check(/khoa-hoc\/$/.test(m.url()), 'Vào học tới Khóa học', m.url());
   await m.goto(ORIGIN + 'index.html#/khoa-hoc/vstep-b1'); check(await wait(m, 'không áp dụng cho VSTEP'), 'xem kỳ thi ngoài voucher: nói rõ, giá như bình thường');
 
   /* Gõ nhầm số trên web, sửa lúc tạo tài khoản */

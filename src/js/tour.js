@@ -123,8 +123,8 @@
   const narrow = () => innerWidth < 640;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
-  const isHome = () => PAGES()[HOME].re.test(location.hash || '#/');
-  const pageNow = () => { const h = location.hash || '#/', P = PAGES(); return Object.keys(P).find((k) => P[k].re.test(h)) || null; };
+  const isHome = () => PAGES()[HOME].re.test(A.loc.hash || '#/');
+  const pageNow = () => { const h = A.loc.hash || '#/', P = PAGES(); return Object.keys(P).find((k) => P[k].re.test(h)) || null; };
   A.tourHere = () => !!pageNow(); /* trang đang mở có tour riêng không (hộp Trợ giúp ghi tên nút theo đó) */
   /* Trạng thái tour trên máy này (localStorage 'itts-tour-state'):
      pages[pg] = { done: đã xem xong hoặc đã đóng, ids: mã các bước đã gặp, tries: số lần tự chạy mà bị cắt ngang }, quiet: đã bỏ qua tour chính.
@@ -361,7 +361,7 @@
     if (!steps(pg).length) return;
     prevFocus = document.activeElement;
     if (pg === HOME && !isHome()) {
-      ownNav = true; location.hash = PAGES()[HOME].go();
+      ownNav = true; A.loc.hash = PAGES()[HOME].go();
       await wait(60); ownNav = false;
       if (!isHome()) return; /* học viên chọn ở lại bài đang làm */
     }

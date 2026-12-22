@@ -1,6 +1,6 @@
 /* Bộ kiểm đơn chuyển khoản QR (order.gs, docs/luong/ban-khoa.md). Máy chủ = mentor.gs + order.gs THẬT chạy trong Node (vm, giả Sheet).
    Phần 1 gọi thẳng máy chủ: tạo đơn, đọc bằng tok, sai tok, quản trị xác nhận / hủy / mở lại, sai mật khẩu, chặn gửi dồn.
-   Phần 2 (trình duyệt, cần python3 -m http.server 8765): trang thanh toán chuyển khoản gửi đơn, quản trị bấm Đã nhận tiền, app tự mở khóa.
+   Phần 2 (trình duyệt, cần python3 scripts/may-chu.py): trang thanh toán chuyển khoản gửi đơn, quản trị bấm Đã nhận tiền, app tự mở khóa.
    Chạy: node scripts/order-test.js (CHI_MAY_CHU=1: chỉ phần 1). KHÔNG gọi máy chủ thật. */
 const fs = require('fs'), vm = require('vm'), crypto = require('crypto'), path = require('path'), http = require('http');
 const ORIGIN = process.env.ORIGIN || 'http://localhost:8765/', KEY = 'test-key-123';
@@ -59,7 +59,7 @@ check(api('new', Object.assign({}, base, { id: 'ZZZ999', tok: tok() })).error ==
   const L2 = api('list', { key: KEY }); check(L2.list.length === 1 && L2.list[0].st === 'wait' && L2.list[0].total > 0, 'đơn đã vào máy chủ (admin thấy) với số tiền ' + t0, L2);
   api('paid', { key: KEY, id: L2.list[0].id });
   await p.waitForTimeout(9500);
-  const done = await p.evaluate(() => ({ hash: location.hash, own: window.App.COURSES.filter((c) => c.exam === 'VSTEP' && c.owned).length }));
+  const done = await p.evaluate(() => ({ hash: App.loc.hash, own: window.App.COURSES.filter((c) => c.exam === 'VSTEP' && c.owned).length }));
   check(/don-hang/.test(done.hash) && done.own >= 2, 'quản trị bấm Đã nhận tiền: app tự mở cả lộ trình VSTEP, sang biên nhận', done);
   /* Đơn bị hủy: app nói rõ, cho đặt đơn mới. Quản trị mở lại đơn cũ rồi nhận tiền: vẫn mở được khóa */
   await p.evaluate(() => window.App.checkout({ cid: 'aptis-b2', plan: 'mo:2' })); await p.waitForTimeout(600); await p.evaluate(() => { const b = document.querySelector('[data-pay="bank"]'); if (b) b.click(); }); await p.waitForTimeout(200); await p.click('.co-bar .btn.b-r'); await p.waitForTimeout(1500);

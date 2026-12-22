@@ -1,5 +1,5 @@
 /* Kiểm chỗ soạn bài trước khi nói (src/js/soan-noi.js) và link câu mẫu #/cau-mau. ~25 giây.
-   python3 -m http.server 8765 &  node scripts/soan-noi-test.js     (smoke-test.js tự gọi) */
+   python3 scripts/may-chu.py &  node scripts/soan-noi-test.js     (smoke-test.js tự gọi) */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765/';
 let fail = 0; const ok = (c, n, x) => { if (!c) fail++; console.log((c ? 'ok   ' : 'FAIL ') + n + (c || x === undefined ? '' : '  ·  ' + JSON.stringify(x))); };
@@ -29,7 +29,7 @@ const TXT = 'I think technology has made our daily lives better because we can t
     await p.click('[data-sn=hide]'); ok(!(await p.$('.sn-read')), N + 'ẩn bài soạn để tự nói'); await p.click('[data-sn=hide]');
     await p.click('[data-act=rec]'); await p.waitForSelector('.rec audio'); await p.click('[data-act=check]');
     ok(await p.$('.sn-done') && /Bài mẫu/.test(await p.textContent('.fb-bar')), N + 'xong thì có bài mẫu và bài soạn để so');
-    ok(await p.evaluate(() => location.hash === '#/cau-mau' && document.documentElement.scrollWidth <= innerWidth), N + 'giữ link, không tràn ngang');
+    ok(await p.evaluate(() => App.loc.hash === '#/cau-mau' && document.documentElement.scrollWidth <= innerWidth), N + 'giữ link, không tràn ngang');
     /* Chỉ viết rồi nói sau */
     await p.reload(); await p.waitForSelector('#sn-t'); await p.click('[data-act=check]');
     ok(/chưa ghi âm/.test(await p.textContent('.fb-bar')), N + 'chỉ viết: nhắc còn chưa nói'); await p.click('[data-act=rec]'); await p.waitForTimeout(300);
@@ -37,7 +37,7 @@ const TXT = 'I think technology has made our daily lives better because we can t
     ok(await p.evaluate(() => !App.store.get().lessons['vb2-8'] || !Object.keys(App.store.get().lessons['vb2-8'].parts || {}).length), N + 'câu mẫu không ghi vào tiến độ thật');
     ok(await p.evaluate(() => !App.store.get().xp && !Object.keys(App.store.get().activity).length), N + 'câu mẫu không cộng XP, không tính ngày học');
     await p.evaluate(() => { const x = document.createElement('button'); x.dataset.part = '1'; document.querySelector('.lesson').append(x); x.click(); }); await p.waitForTimeout(400);
-    ok(!(await p.$('.quiz')) && /phan-2$/.test(p.url()), N + 'link câu mẫu: phần khác của buổi vẫn khóa', p.url());
+    ok(!(await p.$('.quiz')) && /phan-2\/$/.test(p.url()), N + 'link câu mẫu: phần khác của buổi vẫn khóa', p.url());
     await p.evaluate(() => { location.hash = '#/khoa-hoc/vstep-b2/buoi-8/phan-11'; }); await p.waitForTimeout(300);
     ok(!(await p.$('.sn, .quiz')), N + 'link câu mẫu không mở khóa buổi thật'); ok(!errs.length, N + 'không lỗi JS', errs); await c.close();
 
@@ -52,7 +52,7 @@ const TXT = 'I think technology has made our daily lives better because we can t
     const go = (pm) => q.evaluate(([id, pm]) => { App._skipGuard = true; location.hash = App.url.exam(id, pm); }, [sp, pm]);
     await go(true); await q.waitForSelector('[data-act=spk]'); await q.click('[data-sn=open]'); await q.fill('#sn-t', TXT); await q.click('[data-act=spk]');
     ok(await q.$('.sn-run .sn-read'), N + 'Luyện tập: soạn rồi nói'); await q.click('[data-act=snext]'); ok(await q.$('.sn-row') && !(await q.$('#sn-t')), N + 'Luyện tập: câu sau có ô soạn riêng');
-    await go(false); await q.waitForFunction(() => !/khong-bam-gio/.test(location.hash)); await q.waitForTimeout(400); await q.waitForSelector('[data-act=spk]'); ok(!(await q.$('.sn')), N + 'Luyện tập có Bộ đếm: không có chỗ soạn');
+    await go(false); await q.waitForFunction(() => !/khong-bam-gio/.test(App.loc.hash)); await q.waitForTimeout(400); await q.waitForSelector('[data-act=spk]'); ok(!(await q.$('.sn')), N + 'Luyện tập có Bộ đếm: không có chỗ soạn');
     ok(await q.evaluate(() => { App.RULES.spkDraft = false; App.reroute(); return true; }), ''); await go(true); await q.waitForSelector('[data-act=spk]'); ok(!(await q.$('.sn')), N + 'tắt trong admin thì ẩn hết');
     ok(!er2.length, N + 'không lỗi JS (học viên)', er2); await c2.close();
   };

@@ -49,15 +49,17 @@ done
 rm -rf "$GOI_TMP"
 $ESB src/css/app.css --minify --log-level=warning --outfile=dist/app-$V.css
 rm dist/app.src.js
-node scripts/trang-goi.js $V
-# Màn mở đầu có sẵn trong index.html: chụp lại từ app vừa dựng, khác bản cũ thì ghi lại trang (không có Playwright thì giữ bản đã lưu)
-[ "$(node scripts/man-dau.js)" = "đổi" ] && node scripts/trang-goi.js $V || true
-rm dist/goi.json
 printf '{"v":"%s"}\n' "$V" > version.json
+node scripts/trang-goi.js $V
+# Trang tĩnh cho đường dẫn không dấu # (luyen-tap/index.html, admin/, 404.html...) và thẻ chia sẻ của index.html
+node scripts/trang-tinh.js
+# Màn mở đầu có sẵn trong index.html: chụp lại từ app vừa dựng, khác bản cũ thì ghi lại trang (không có Playwright thì giữ bản đã lưu)
+[ "$(node scripts/man-dau.js)" = "đổi" ] && node scripts/trang-goi.js $V && node scripts/trang-tinh.js || true
+rm dist/goi.json
 echo "build $V: $(wc -c < dist/hv-$V.js) B js học viên (+ $(cat dist/hoc-$V.js dist/sau-$V.js dist/de-$V.js dist/bai-*-$V.js | wc -c) B tải sau), $(wc -c < dist/app-$V.js) B js admin, $(wc -c < dist/app-$V.css) B css"
 # Đưa ngay file đóng gói mới vào git (16/12/2026: một lần đẩy chỉ commit các trang HTML mà quên dist/,
 # trang thật trỏ tới file không có trên GitHub, admin hiện "Trang quản trị chưa mở được").
 # smoke-test.js kiểm lại: mọi file trang HTML trỏ tới phải nằm trong git.
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  git add -A dist/ 2>/dev/null; git add dist/app-$V.js dist/app-$V.css index.html admin.html mentor.html dev.html version.json src/man-dau.html src/js/app.js 2>/dev/null || true
+  git add -A dist/ 2>/dev/null; git add dist/app-$V.js dist/app-$V.css index.html admin.html mentor.html dev.html version.json 404.html $(node -p "require('./dist/trang-tinh.json').join(' ')") src/man-dau.html src/js/app.js 2>/dev/null || true
 fi

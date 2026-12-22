@@ -1,5 +1,5 @@
 /* Mục tiêu, giờ học mỗi ngày trả lời ở trang chọn lộ trình phải đi theo vào Hồ sơ, Lộ trình, dự đoán đậu, nhóm đề (A.targetField, A.testGroups ở views/pages.js; toProfile ở views/goal.js).
-   Chạy: python3 -m http.server 8765 & node scripts/muc-tieu-test.js (~15 giây) */
+   Chạy: python3 scripts/may-chu.py & node scripts/muc-tieu-test.js (~15 giây) */
 const { chromium } = require('playwright');
 const URL0 = `http://127.0.0.1:${process.env.PORT || 8765}/index.html`, DAY = 864e5;
 const item = (cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - DAY, months: 6, price: 1, paid: 1 });

@@ -74,9 +74,9 @@
       unmount() { stopAll(); if (myURL) URL.revokeObjectURL(myURL); },
       onClick(b) {
         const d = b.dataset;
-        if (d.go) { location.hash = d.go; return; }
+        if (d.go) { A.loc.hash = d.go; return; }
         if (d.diff) { sDiff = d.diff; draw(); return; }
-        if (d.act === 'back') { stopAll(); location.hash = '#/module/shadowing'; return; }
+        if (d.act === 'back') { stopAll(); A.loc.hash = '#/module/shadowing'; return; }
         if (d.act === 'hide') { hide = !hide; draw(); return; }
         if (d.act === 'listen') { stopAll(); phase = 'model'; draw(); if (!say(S.s[qi], () => { phase = 'idle'; draw(); })) { phase = 'idle'; draw(); } return; }
         if (d.act === 'rec') { record(); return; }
@@ -89,7 +89,7 @@
           draw(); return;
         }
         if (d.act === 'again') { qi = 0; rate = []; draw(); return; }
-        if (d.act === 'nextset') { if (A.modLocked('shadow', si + 1)) return A.showModule('shadow'); location.hash = '#/module/shadowing/' + A.SHADOW[si + 1].id; }
+        if (d.act === 'nextset') { if (A.modLocked('shadow', si + 1)) return A.showModule('shadow'); A.loc.hash = '#/module/shadowing/' + A.SHADOW[si + 1].id; }
       }
     };
   };
@@ -197,12 +197,12 @@
       unmount() { A.tts.stop(); },
       onClick(b) {
         const d = b.dataset;
-        if (d.go) { location.hash = d.go; return; }
+        if (d.go) { A.loc.hash = d.go; return; }
         if (d.say) { A.tts.play(d.say); return; }
-        if (d.act === 'back') { location.hash = '#/module/cau-mau'; return; }
+        if (d.act === 'back') { A.loc.hash = '#/module/cau-mau'; return; }
         if (d.act === 'learn') { mode = 'learn'; draw(); return; }
         if (d.act === 'ex') { mode = 'ex'; ex = newEx(); draw(); return; }
-        if (d.act === 'nextset') { if (A.modLocked('phrase', gi + 1)) return A.showModule('phrase'); location.hash = '#/module/cau-mau/' + A.PHRASES[gi + 1].id; return; }
+        if (d.act === 'nextset') { if (A.modLocked('phrase', gi + 1)) return A.showModule('phrase'); A.loc.hash = '#/module/cau-mau/' + A.PHRASES[gi + 1].id; return; }
         const q = ex && ex.Q[ex.i]; if (!q) return;
         if (d.pick != null) q.built.push(+d.pick);
         else if (d.un != null) q.built.splice(+d.un, 1);

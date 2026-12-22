@@ -143,8 +143,8 @@
       const a = b.dataset.er;
       if (a === 'zalo') { zaloReg(r); return; }
       if (a === 'setdate') { A.store.get().profile.examDate = A.regExamDate(r); A.store.save(); A.toast('Lộ trình đã được tính theo ngày thi này'); return true; }
-      if (a === 'cancel') { A.dialog({ title: 'Hủy đăng ký kỳ thi này?', html: '<p class="muted">Trung tâm sẽ dừng nộp hồ sơ. Nếu lệ phí đã được nộp cho đơn vị tổ chức, việc hoàn phí sẽ theo quy định của đơn vị đó.</p>', ok: 'Hủy đăng ký', cancel: 'Giữ lại', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; r.status = 'cancelled'; r.hist.push({ s: 'cancelled', at: Date.now(), note: 'Học viên hủy' }); put(r); location.hash = '#/dang-ky-thi/' + r.id; A.rerenderView && A.rerenderView(); }); return; }
-      if (a === 'del') { A.dialog({ title: 'Xóa hồ sơ khỏi máy này?', html: '<p class="muted">Thông tin và ảnh giấy tờ sẽ bị xóa khỏi trình duyệt này và không lấy lại được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; saveAll(all().filter((x) => x.id !== id)); location.hash = '#/dang-ky-thi'; }); }
+      if (a === 'cancel') { A.dialog({ title: 'Hủy đăng ký kỳ thi này?', html: '<p class="muted">Trung tâm sẽ dừng nộp hồ sơ. Nếu lệ phí đã được nộp cho đơn vị tổ chức, việc hoàn phí sẽ theo quy định của đơn vị đó.</p>', ok: 'Hủy đăng ký', cancel: 'Giữ lại', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; r.status = 'cancelled'; r.hist.push({ s: 'cancelled', at: Date.now(), note: 'Học viên hủy' }); put(r); A.loc.hash = '#/dang-ky-thi/' + r.id; A.rerenderView && A.rerenderView(); }); return; }
+      if (a === 'del') { A.dialog({ title: 'Xóa hồ sơ khỏi máy này?', html: '<p class="muted">Thông tin và ảnh giấy tờ sẽ bị xóa khỏi trình duyệt này và không lấy lại được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; saveAll(all().filter((x) => x.id !== id)); A.loc.hash = '#/dang-ky-thi'; }); }
     }
   });
 
@@ -264,7 +264,7 @@
       if (s && F.useDate) { A.store.get().profile.examDate = s.date; A.store.save(); }
       if (old || !A.zaloNum()) A.toast(old ? 'Đã cập nhật hồ sơ' : A.uiTx('erSaved'));
       if (r.status === 'new' && !r.zalo && A.zaloNum()) setTimeout(() => zaloReg(r), 350);
-      location.hash = A.url.examReg(r.id);
+      A.loc.hash = A.url.examReg(r.id);
     };
     const BODY = [stepExam, stepCenter, stepInfo, stepDocs, stepReview];
     const TIPS = ['Bạn muốn đăng ký kỳ thi nào?', 'Bạn chọn đơn vị tổ chức và ngày thi còn nhận hồ sơ. Lịch có thể thay đổi nên trung tâm sẽ xác nhận lại với bạn.', 'Bạn điền đúng như trên giấy tờ tùy thân nhé, vì thông tin này được in trên chứng chỉ.', () => F.exam === 'VSTEP' ? 'Đơn vị tổ chức VSTEP yêu cầu ảnh chân dung và ảnh 2 mặt CCCD.' : 'Aptis không bắt buộc ảnh, nhưng có ảnh CCCD giúp trung tâm đối chiếu nhanh hơn.', 'Bạn kiểm tra lại, lưu hồ sơ rồi nhắn Zalo cho trung tâm nhé.'];
