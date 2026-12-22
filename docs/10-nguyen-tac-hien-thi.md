@@ -447,3 +447,16 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Form còn ở bản demo thì có dữ liệu demo ngay dưới, bấm là điền (`A.demoFill`), có công tắc tắt.
 - **Màn nhập mã, đăng nhập chỉ có đúng cái form** (anh 22/12/2026: "đăng nhập chắc chỉ cần hiện đúng cái form thôi nhỉ"): logo, tên trang, một dòng, ô nhập, nút tô đậm, dữ liệu thử, một dòng liên hệ, trong một thẻ giữa màn hình (`bare: true`, `.one-card`, `.mp-login-card`). Không menu, không khối các bước, không thẻ tiêu đề riêng.
 - Việc nhiều bước có khối các bước theo tiến độ thật, bấm được, xong thì tự thu gọn. Không thêm chữ giải thích khi nút đã nói đủ.
+
+## 42. Màn hai cột: hai bên luôn đi cùng nhau (22/12/2026, anh: "bên trái lệch bên phải", "tick dính bên trái khi kéo")
+- Cột đề bài (bài đọc, bài nghe, hình, lý thuyết) dính theo khi cuộn, cao tối đa gần một màn; bài dài thì cuộn riêng bên trong. Cột ngắn cũng dính, cao vừa nội dung.
+- Thanh số câu dính trên cột câu hỏi, không nằm chung hàng với bài đọc.
+- Bấm "Đoạn 3" thì chỉ cột trái cuộn tới và sáng đoạn đó, cột phải đứng yên.
+- Màn hẹp (một cột): hai thẻ "Bài đọc" / "Câu hỏi" dính trên đầu, mỗi thẻ nhớ chỗ đang xem để quay lại đúng câu.
+- Dùng khung có sẵn: `.q-body.has-side` (buổi học), `.exam` + `.sticky.rl-col-p` + `.rl-col-q` (Luyện tập, Thi thử). Không đặt `overflow:hidden` ở thẻ bọc ngoài vì sẽ mất dính. Kiểm: `node scripts/ux-test.js`.
+
+## 43. Chỉ báo "đã gửi" khi thật sự có người nhận (22/12/2026)
+- Chưa có máy chủ nhận thì ghi "đã lưu" và đưa ngay cách gửi thật (nhắn Zalo kèm sẵn nội dung, `A.zaloGo`). Không gửi kèm số CCCD, ảnh giấy tờ.
+- Bài đang làm không bấm giờ thì tự lưu, thẻ đề ghi "Đang làm n/N" và nút "Làm tiếp"; không hỏi khi thoát.
+- Biểu mẫu báo lỗi thì đưa con trỏ tới ô sai đầu tiên. Đã biết tên, số điện thoại, kỳ thi thì điền sẵn.
+- Tài khoản thử ghi trong khung đăng nhập là nút bấm là vào.

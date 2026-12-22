@@ -2,6 +2,8 @@
 (function (A) {
   const { esc, icon, cam, store } = A;
   A.MODULE_PRICE = 300000;
+  /* Mở thẳng link một mục đang khóa: thay mục lịch sử bằng trang danh sách rồi mới hiện chỗ mua, để nút Back không quay lại mục khóa và bị đẩy đi lần nữa */
+  A.lockedLink = (id) => { const at = location.hash; setTimeout(() => { if (location.hash !== at) return; location.replace((A.MODULES[id] || {}).href || '#/module'); setTimeout(() => A.showModule(id), 80); }, 50); };
   A.MODULES = {
     vocab: { id: 'vocab', name: 'Bộ sưu tập từ vựng', unit: 'topic', href: '#/module/tu-vung', price: A.MODULE_PRICE, trial: 3, desc: 'Từ vựng theo topic có hình, phiên âm, nghĩa Anh, Việt và câu ví dụ.', color: '#C2410C', tint: '#FFF1E4' },
     type: { id: 'type', name: 'Luyện gõ nhanh', href: '#/module/luyen-go', price: A.MODULE_PRICE, trial: 3, desc: 'Bạn nhìn câu mẫu và chép lại, app tính số từ mỗi phút.', color: '#1D4ED8', tint: '#E8F0FE' },
@@ -30,7 +32,7 @@
 
   A.views.pic = (sid) => {
     const si = sid ? A.PIC_SETS.findIndex((s) => s.id === sid) : -1, S = A.PIC_SETS[si];
-    if (S && A.modLocked('pic', si)) { setTimeout(() => A.showModule('pic'), 50); return A.views.pic(); }
+    if (S && A.modLocked('pic', si)) { A.lockedLink('pic'); return A.views.pic(); }
     let qi = 0, typed = '', res = [], hint = 0, state = null, root;
     const norm = (x) => x.trim().toLowerCase().replace(/\s+/g, ' ');
     function list() {

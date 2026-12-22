@@ -39,8 +39,8 @@
         <fieldset class="rp-rs"><legend>Bạn muốn phản hồi nội dung gì?</legend>${reasons}</fieldset>
         ${o.ask ? `<label class="rp-f"><span>Câu số (nếu có)</span><input id="rp-q" inputmode="numeric" maxlength="6" autocomplete="off" value="${A.esc(last.q || '')}"></label>` : ''}
         <label class="rp-f"><span>Mô tả thêm (không bắt buộc)</span><textarea id="rp-t" rows="3" maxlength="600" placeholder="Ví dụ: đáp án đúng phải là C vì…">${A.esc(last.text || '')}</textarea></label>
-        <p class="rp-note">Phản ánh được gửi tới đội nội dung kèm vị trí bài và không có thông tin cá nhân của bạn.</p>`,
-      ok: 'Gửi phản ánh', cancel: 'Hủy'
+        <p class="rp-note">${A.esc(A.uiTx(A.zaloNum() ? 'rpNote' : 'rpNoteLocal'))}</p>`,
+      ok: A.zaloNum() ? A.esc(A.uiTx('rpSend')) : 'Lưu phản ánh', cancel: 'Hủy'
     }).then((ok) => {
       if (!ok) return;
       /* hộp thoại đã đóng: dùng giá trị đã ghi lại trong lúc mở */
@@ -50,7 +50,7 @@
       const list = A.reports();
       list.push({ id: 'r' + Date.now().toString(36), at: Date.now(), where: o.where, key: o.key || null, path: o.path || null, link: o.link || location.hash, reason: A.REPORT_REASONS[v.reason] || A.REPORT_REASONS[0], q: v.q || '', text: v.text || '', status: 'new', ed: edAt });
       save(list); setDraft(curKey, null);
-      A.toast('Cảm ơn bạn! Đội nội dung sẽ kiểm tra và sửa sớm.');
+      if (A.zaloNum()) A.zaloGo(A.uiTx('rpTopic'), [o.where + (v.q ? ' · Câu ' + v.q : ''), A.REPORT_REASONS[v.reason] || A.REPORT_REASONS[0], v.text || ''].filter(Boolean), '', { title: A.uiTx('rpTitle'), intro: A.uiTx('rpIntro'), closed: () => A.toast(A.uiTx('rpSaved')) }); else A.toast(A.uiTx('rpSaved'));
     });
   }
   /* Ghi lại lựa chọn trong lúc hộp thoại còn mở */

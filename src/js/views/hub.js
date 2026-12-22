@@ -36,7 +36,7 @@
       const row = (r, right, ic) => `<button type="button" class="hb-row" data-hbhw="${esc(r.S.id)}"><span class="hw-ic" aria-hidden="true">${ic}</span><span class="hb-tx"><b>${esc(r.t.name)}</b><small>${where(r)}</small></span>${right}${icon.next(16)}</button>`;
       const sec = (t, L) => (L.length ? `<section class="stack hb-g"><h3 class="pg-h3">${t} <small class="muted">${L.length}</small></h3><div class="hb-l">${L.join('')}</div></section>` : '');
       const score = (x) => (x && x.gat && x.sc != null ? `<b class="hb-sc">${esc(A.hw.num(x.sc))}/${esc(A.hw.num(x.max))}</b>` : '');
-      if (!R.tasks.length && !R.docs.length) return `<div class="card empty">${A.cam('happy', 72)}<p class="muted">${T('hbHwNone')}</p><a class="btn b-r" href="${A.heroCta().href}">${esc(A.heroCta().btn)}</a></div>`;
+      if (!R.tasks.length && !R.docs.length) return `${A.pageHead({ lead: '', title: T('hbHwT') })}<div class="card empty">${A.cam('happy', 72)}<p class="muted">${T('hbHwNone')}</p><a class="btn b-r" href="${A.heroCta().href}">${esc(A.heroCta().btn)}</a></div>`;
       return `${A.pageHead({ mood: 'happy', title: T('hbHwT'), sub: T('hbHwS') })}<div class="card pad stack">
         ${G.map((g, i) => sec(T(GN[i]), R.tasks.filter((r) => g.includes(r.st[0])).sort((a, b) => g.indexOf(a.st[0]) - g.indexOf(b.st[0])).map((r) => row(r, score(r.x) || A.hw.tag(r.st), icon.pen(18))))).join('')}
         ${sec(esc(A.hw.tx('docs')), R.docs.map((r) => row(r, A.hw.tag(r.x ? ['', 'grn', A.hw.tx('docGot')] : ['', 'amb', A.hw.tx('docTodo')]), icon.book(18))))}</div>`;

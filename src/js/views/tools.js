@@ -101,7 +101,7 @@
     const MID = h0 === 'dict' ? 'dict' : 'type';
     const isLk = (x) => x && A.modLocked(MID, A.copyTexts().filter((y) => y.lv === x.lv).findIndex((y) => y.id === x.id));
     let how = h0 === 'dict' ? 'dict' : 'copy', cur = id0 ? A.copyTexts().find((x) => x.id === id0) || null : null;
-    if (isLk(cur)) { setTimeout(() => A.showModule(MID), 50); cur = null; }
+    if (isLk(cur)) { A.lockedLink(MID); cur = null; }
     let
       lv = cur ? cur.lv : (sessionStorage.getItem('itts-write-lv') || 'short'), reveal = 0, hints = 0, shown = false, t0 = 0, secs = 0, timer = null, done = null;
     const best = () => (store.get().copyBest = store.get().copyBest || {});

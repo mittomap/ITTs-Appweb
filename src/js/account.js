@@ -306,7 +306,7 @@
     const a = A.account(), mods = Object.keys(store.get().modules || {}).filter((k) => store.get().modules[k]).length;
     if (!a.items.length) return `<div class="exp-note warn"><span class="exp-ic" aria-hidden="true">${icon.book(20)}</span><p>${UT('expNone', 'Bạn chưa mua khóa nào.')}</p><a class="btn btn-sm b-r" href="${A.url.goal ? A.url.goal(A.startExam()) : '#/khoa-hoc'}">${UT('heroPickBtn', 'Chọn lộ trình')}</a></div>`;
     if (!a.active.length) return `<div class="exp-note bad"><span class="exp-ic" aria-hidden="true">${icon.lock(20)}</span><p>Tất cả khóa học của bạn đã hết hạn.${mods ? ' Các module đã mua đang tạm khóa. Bạn gia hạn một khóa bất kỳ là dùng lại được, không cần mua lại module.' : ''}</p><button class="btn btn-sm b-r" data-renew="${a.items[a.items.length - 1].cid}">Gia hạn</button></div>`;
-    return A.units().filter((u) => !u.wait && u.left > 0 && u.left <= 30).map((c) => `<div class="exp-note warn"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p><b>${esc(c.short)}</b> còn <b>${c.left} ngày</b> (hết hạn ${A.fmtDate(c.end)}). ${mods && !a.active.some((x) => !c.cids.includes(x.cid)) ? ' Đây là khóa cuối cùng còn hạn, nên khi khóa hết hạn thì module cũng tạm khóa.' : ''}</p><button class="btn btn-sm b-r" data-renew="${c.cid}">Gia hạn</button></div>`).join('');
+    return A.units().filter((u) => !u.wait && u.left > 0 && u.left <= 14).map((c) => `<div class="exp-note warn"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p><b>${esc(c.short)}</b> còn <b>${c.left} ngày</b> (hết hạn ${A.fmtDate(c.end)}). ${mods && !a.active.some((x) => !c.cids.includes(x.cid)) ? ' Đây là khóa cuối cùng còn hạn, nên khi khóa hết hạn thì module cũng tạm khóa.' : ''}</p><button class="btn btn-sm b-r" data-renew="${c.cid}">Gia hạn</button></div>`).join('');
   };
   /* Khung trong trang module: dùng thử (chưa mua) hoặc tạm khóa (đã mua nhưng App hết hạn) */
   A.modBanner = (id, trialHTML) => {
@@ -353,7 +353,7 @@
       .concat(M.pend ? [['Mentor không giới hạn ' + M.pend + ' tháng', 'Mua kèm Trọn bộ · chưa bắt đầu', 'Bạn bấm Bắt đầu Mentor khi cần', icon.chat(20)]] : [])
       .concat(M.buys.map((x) => [x.name, 'Mua ' + A.fmtDate(x.at), 'Còn ' + M.left + '/' + M.total + ' buổi', icon.mentor(20)]))
       .concat(Object.keys(mods).filter((k) => mods[k] && A.MODULES[k]).map((k) => ['Module ' + A.MODULES[k].name, 'Mua ' + A.fmtDate(mods[k]), a.left > 0 ? 'Đã sở hữu · dùng được khi có 1 khóa còn hạn' : 'Tạm khóa · gia hạn 1 khóa để mở', icon.grid(20)]));
-    return `<section class="card pad stack" id="account"><div class="row"><h2 style="font-size:18px">Tài khoản của tôi</h2><button class="btn btn-sm b-r" data-renew>${plusSvg(16)} Mua thêm</button></div>
+    return `<section class="card pad stack" id="account"><div class="row"><h2 style="font-size:18px">Tài khoản của tôi</h2>${a.active.length ? `<button class="btn btn-sm b-r" data-renew>${plusSvg(16)} Mua thêm</button>` : ''}</div>
       ${A.expiryNote()}${limsGrid(own.length > 0)}${own.length ? `<details class="pf-sec"><summary class="hb-row"><span class="hb-tx"><b>${UT('accMore', 'Chi tiết từng gói đã mua')}</b></span>${icon.next(16)}</summary><div class="stack pf-body">` : ''}${Object.keys(mods).length ? `<p class="acc-rule">${A.monthsOn() ? `Mỗi kỳ thi có thời hạn riêng, tính từ ngày mua${UT('termRuleOpen', ' (khóa đang mở dần thì tính từ ngày mở đủ bài)')}. Khi bạn mua thêm, số tháng mới được cộng tiếp vào thời hạn đang có.` : `Mỗi khóa lẻ có thời hạn riêng, tính từ ngày mua khóa đó${UT('termRuleOpen', ' (khóa đang mở dần thì tính từ ngày mở đủ bài)')}. Các khóa trong Trọn bộ dùng chung một thời hạn.`} Module đã mua là của bạn vĩnh viễn và dùng được khi bạn còn ít nhất 1 khóa còn hạn.</p>` : ''}
       <div class="acc-own">${own.map((x) => `<div class="acc-item"><span class="acc-ic" aria-hidden="true">${x[3]}</span><div><b>${esc(x[0])}</b><small>${x[1]}</small></div><span class="acc-end">${x[2]}${x[4] ? `<button class="btn btn-sm b-o acc-renew" data-renew="${x[4]}">Gia hạn</button>` : ''}</span></div>`).join('')}</div>${own.length ? '</div></details>' : ''}</section>`;
   };
@@ -380,17 +380,18 @@
     const Z = zaloCur, CS = A.consultCfg();
     A.copyText(Z.msg);
     if (t.hasAttribute('data-zcopy')) { e.preventDefault(); A.toast(CS.zaloToast || 'Đã chép tin nhắn cho bạn.'); return; }
-    if (!Z.saved) { Z.saved = true; const pf = (A.store.get().profile || {}), L = A.consults(); L.push({ id: 'tv' + Date.now().toString(36), at: Date.now(), name: pf.fullName || pf.name || '', phone: pf.phone || '', note: Z.msg, topic: Z.topic || '', tab: Z.tab || '', via: 'zalo', status: 'new' }); A.saveConsults(L); }
+    if (!Z.saved) { Z.saved = true; const pf = (A.store.get().profile || {}), L = A.consults(); L.push({ id: 'tv' + Date.now().toString(36), at: Date.now(), name: pf.fullName || pf.name || '', phone: pf.phone || '', note: Z.msg, topic: Z.topic || '', tab: Z.tab || '', via: 'zalo', status: 'new' }); A.saveConsults(L); if (Z.opened) Z.opened(); }
     setTimeout(() => { const x = document.querySelector('.dlg-zalo [data-dlg="0"]'); if (x) x.click(); }, 0);
   }, true);
-  A.zaloGo = (topic, lines, tab) => {
-    const CS = A.consultCfg(), msg = A.zaloMsg(topic, lines), num = A.zaloNum(), esc = A.esc;
+  /* o: { title, intro: câu mở đầu thay cho "mình cần tư vấn", opened: gọi khi bấm Mở Zalo, closed: đóng mà chưa mở } */
+  A.zaloGo = (topic, lines, tab, o = {}) => {
+    const CS = A.consultCfg(), m0 = A.zaloMsg(topic, lines), msg = o.intro ? o.intro + m0.slice(m0.indexOf('\n')) : m0, num = A.zaloNum(), esc = A.esc;
     const touch = window.matchMedia && matchMedia('(pointer: coarse)').matches, mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
     const how = touch ? (CS.zaloHowMb || 'Bạn bấm "Mở Zalo". Trong khung chat, bạn nhấn giữ ô nhập tin, chọn Dán rồi gửi.') : String(CS.zaloHowPc || 'Bạn bấm "Mở Zalo". Trong khung chat, bạn bấm vào ô nhập tin, nhấn {phim} để dán rồi gửi.').replace(/\{phim\}/g, mac ? '⌘ + V' : 'Ctrl + V');
-    zaloCur = { msg, topic, tab, saved: false };
+    const Z0 = zaloCur = { msg, topic, tab, saved: false, opened: o.opened };
     A.copyText(msg); /* chép sẵn nếu trình duyệt cho; bấm Mở Zalo sẽ chép lại */
-    A.dialog({ cls: 'dlg-sm dlg-zalo', title: esc(CS.zaloTitle || 'Gửi các lựa chọn của bạn cho tư vấn viên'),
-      html: `<p class="muted">${esc(how)}</p><pre class="z-sum">${esc(msg)}</pre><div class="dlg-acts z-acts"><button type="button" class="btn b-o" data-zcopy>${esc(CS.zaloCopy || 'Chép lại')}</button><a class="btn b-r" href="https://zalo.me/${esc(num)}" target="_blank" rel="noopener" data-zopen>${A.icon.chat ? A.icon.chat(18) + ' ' : ''}${esc(CS.zaloOpen || 'Mở Zalo')}</a></div>` });
+    A.dialog({ cls: 'dlg-sm dlg-zalo', title: esc(o.title || CS.zaloTitle || 'Gửi các lựa chọn của bạn cho tư vấn viên'),
+      html: `<p class="muted">${esc(how)}</p><pre class="z-sum">${esc(msg)}</pre><div class="dlg-acts z-acts"><button type="button" class="btn b-o" data-zcopy>${esc(CS.zaloCopy || 'Chép lại')}</button><a class="btn b-r" href="https://zalo.me/${esc(num)}" target="_blank" rel="noopener" data-zopen>${A.icon.chat ? A.icon.chat(18) + ' ' : ''}${esc(CS.zaloOpen || 'Mở Zalo')}</a></div>` }).then(() => { if (!Z0.saved && o.closed) o.closed(); });
     return msg;
   };
 
