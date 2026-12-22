@@ -41,9 +41,7 @@
   const tGet = () => { try { return JSON.parse(sessionStorage.getItem(TKEY) || 'null'); } catch (e) { return null; } };
   const tSet = (t) => { try { if (t) sessionStorage.setItem(TKEY, JSON.stringify(t)); else sessionStorage.removeItem(TKEY); } catch (e) { /* bỏ qua */ } };
   /* Đề: A.GOAL.test.sets = [{ id, exam (trống = mọi kỳ thi), name, cut?, questions: [{q,o,a}] }]. Còn đọc dạng cũ (mảng các mảng câu, test.questions) */
-  const setsRaw = (ex) => { const T = G().test || {}, L0 = Array.isArray(T.sets) && T.sets.length ? T.sets : T.questions ? [T.questions] : [];
-    const L = L0.map((x) => (Array.isArray(x) ? { questions: x } : x || {})).filter((x) => !x.exam || x.exam === ex), own = L.filter((x) => x.exam === ex);
-    return (own.length ? own : L).map((x) => Object.assign({}, x, { questions: (x.questions || []).filter((q) => q && q.q && Array.isArray(q.o)) })).filter((x) => x.questions.length); };
+  const setsRaw = (ex) => A.goalTestSets(G(), ex);
   const sets = (ex) => setsRaw(ex).map((x) => x.questions);
   const mix = (n) => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   /* Không lặp đề: nhớ các đề đã làm của từng kỳ thi (localStorage 'itts-gf-used'), lấy ngẫu nhiên trong các đề chưa làm; làm hết thì xoay vòng, trừ đề vừa làm.
@@ -54,11 +52,8 @@
     const k = pool[Math.floor(Math.random() * pool.length)]; U0[ex] = (pool.length === L.length ? [] : U0[ex] || used).concat(idOf(k)); try { localStorage.setItem(UKEY, JSON.stringify(U0)); } catch (e) { /* bỏ qua */ }
     const t = { ex, set: k, i: 0, ans: {}, perm: L[k].map((q) => mix(q.o.length)) }; tSet(t); return t; };
   A.gfStartTest = (ex) => { const X = GS() && GS().get(); if (ex && X && X.exam !== ex) GS().set({ exam: ex, goal: '', now: '', tested: '', nowMode: 'self', gf: Object.assign({}, X.gf || {}, { unsure: 0, goal: 0, now: 0 }) }); const t = tStart(ex || (X && X.exam)); if (t) stepSet('now'); return t; };
-  /* Xếp bậc: cut của đề (mỗi mốc % một bậc) nếu có; không thì test.cut cho thang 3 bậc; thang dài hơn (TOEIC) chia đều 40..95% (Fable duyệt chéo 22/12/2026) */
-  const tLevel = (t) => { const QS = sets(t.ex)[t.set] || [], ok = QS.filter((q, i) => t.ans[i] === +q.a).length, T = G().test || {}, by = setsRaw(t.ex)[t.set] || {};
-    const LD = GS().ladder(t.ex), r = ok / Math.max(1, QS.length) * 100;
-    const c = Array.isArray(by.cut) ? by.cut : LD.length > 3 ? LD.slice(1).map((x, i) => Math.round(40 + i * 55 / (LD.length - 1))) : (T.cut || [40, 75]);
-    const k = Math.min(LD.length - 1, c.filter((x) => r >= x).length); return { ok, n: QS.length, L: LD[k] || LD[0] }; };
+  /* Xếp bậc: A.goalTestLevel (goal-calc.js), chung với trang Chọn lộ trình và web */
+  const tLevel = (t) => A.goalTestLevel(G(), A.goalData(), t.ex, setsRaw(t.ex)[t.set], t.ans);
   const tLen = (ex) => (sets(ex)[0] || []).length, tMin = (ex) => ((A.GOAL || {}).test || {}).minutes || 5;
   function testPanel(t) {
     const QS = sets(t.ex)[t.set] || [], q = QS[t.i];
@@ -363,4 +358,11 @@
       return undefined;
     }
   });
+  /* Khách đã trả lời Chọn lộ trình ở web rồi bấm sang app (?ky=vstep&dau=B1&nen=A2&tuan=10&gio=1.5, tuan=0: chưa có ngày thi): điền sẵn, không hỏi lại. Đọc một lần rồi bỏ khỏi địa chỉ */
+  (() => { try {
+    const q = new URLSearchParams(location.search), ex = String(q.get('ky') || '').toUpperCase(), goal = q.get('dau') || '', now = q.get('nen') || '', w = +q.get('tuan'), h = +q.get('gio');
+    if (!goal || !now || !GS() || !A.goalExams(G(), A.goalData()).includes(ex) || !GS().goals(ex).some((x) => x[0] === goal) || !GS().ladder(ex).some((x) => x[0] === now)) return;
+    GS().set({ exam: ex, goal, now, nowMode: 'self', tested: '', whenMode: w > 0 ? 'range' : 'none', when: w > 0 ? Math.min(52, w) : 10, hpd: h >= 0.5 && h <= 4 ? h : 1.5, gf: { goal: 1, when: 1, now: 1, hpd: h ? 1 : 0, unsure: 0 } });
+    ['dau', 'nen', 'tuan', 'gio'].forEach((k) => q.delete(k)); history.replaceState(history.state, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+  } catch (e) { /* bỏ qua */ } })();
 })(window.App);
