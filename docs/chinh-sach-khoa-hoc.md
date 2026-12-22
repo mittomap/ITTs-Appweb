@@ -22,7 +22,7 @@ Tour, Sổ tay chỉ giới thiệu cách dùng, không ghi số buổi, giá ha
 |---|---|---|---|
 | Bảng "ITTs App - Bảng sản phẩm, giá và chính sách bán" | anh chốt 15/12/2026 | Giá, gói, thời hạn, Mentor, đổi khóa | **Đang dùng** cho giá, gói, thời hạn, Mentor (Sheet 17/12 không nói tới các mục này) |
 | Sheet sale "[ITTs] Lộ trình VSTEP" | anh gửi 17/12/2026 | Lộ trình VSTEP 4 khóa: số buổi, thời lượng, học liệu, đầu vào, đầu ra, kiểm tra, điều kiện chuyển khóa, từng buổi | **Đang dùng** cho nội dung khóa VSTEP. Còn thiếu tab B2 cấp tốc (anh gửi sau) |
-| TOEIC | 22/12/2026, app đề xuất | 4 khóa 450, 550, 650, 750: số buổi 20, 20, 24, 24; giá 790.000, 1.190.000, 1.990.000, 2.690.000đ theo giá thị trường | **Tạm dùng, chờ trung tâm chốt** (`src/js/data/toeic.js`, `priceBy` trong `account.js`) |
+| TOEIC | 22/12/2026, app đề xuất | 4 khóa 450, 550, 650, 750: số buổi 20, 20, 24, 24; giá 790.000, 1.190.000, 1.990.000, 2.690.000đ theo giá thị trường ; thời hạn tính từ ngày mở đủ bài (`openDate`, `RULES.termOpenEx`) | **Tạm dùng, chờ trung tâm chốt** (`src/js/data/toeic.js`, `priceBy` trong `account.js`) |
 | APTIS | chưa có chính sách mới | | **Đang dùng bản cũ** trong code |
 
 Bản chụp đầy đủ (bản cũ trước khi sửa, bản Sheet chép lại kèm link) lưu ở thư mục dự án `chinh-sach-khoa-hoc/` (ngoài repo, vì repo công khai, không ghi link Sheet vào đây).

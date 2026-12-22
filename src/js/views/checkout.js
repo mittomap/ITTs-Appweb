@@ -8,6 +8,7 @@
   const { esc, icon, store } = A;
   const DAY = 864e5, KEY = 'itts-checkout';
   const d0 = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
+  const term = (cid, bundle, m) => { const I = A.termInfo(cid, bundle, +d0(Date.now())); return Object.assign({ end: addM(I.start, m) }, I); }; /* hạn của gói mua mới: từ hôm nay, hoặc từ ngày khóa mở đủ bài */
   const addM = (d, m) => { const x = new Date(d), day = x.getDate(); x.setDate(1); x.setMonth(x.getMonth() + m); x.setDate(Math.min(day, new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate())); return x; };
 
   /* Khóa đã mua qua trang thanh toán: ghi trong S.ownedCourses, áp lên A.COURSES (kể cả sau khi admin áp nội dung mới) */
@@ -102,11 +103,12 @@
         if (done.has(c.exam) || pickB[c.exam].id !== P.id) return; done.add(c.exam);
         const Q = A.bundleQuote(P, c.exam); if (Q.has) return;
         /* Nâng cấp không rút ngắn hạn: hạn chung lấy mốc xa hơn giữa hôm nay + số tháng gói và hạn dài nhất của khóa lẻ đang có (ext = tháng cộng thêm) */
-        const keepEnd = Math.max(0, ...Q.from.map((x) => +x.end || 0)); let ext = 0; while (+addM(d0(Date.now()), P.months + ext) < +d0(keepEnd || 0) && ext < 240) ext++;
+        const keepEnd = Math.max(0, ...Q.from.map((x) => +x.end || 0)); const from0 = Math.max(+A.termInfo(c.id, c.exam, +d0(Date.now())).start, ...Q.from.map((x) => +x.start || 0)); /* khóa lẻ đang chờ mở bài: so từ cùng mốc bắt đầu, không cộng dư tháng */
+        let ext = 0; while (+addM(d0(from0), P.months + ext) < +d0(keepEnd || 0) && ext < 240) ext++;
         if (P.mentorMonths) combo = true;
         const eb = Q.early, nm = A.planName(P, c.exam), T = A.UI_TEXT || {};
         const sub = Q.from.length ? 'Nâng cấp từ khóa ' + Q.from.map((x) => x.short).join(', ') + (eb ? ' · ' + String(T.upEarly || '{label}: giá như người mới').replace('{label}', A.early().label) : ' · đã trừ ' + A.money(Q.credit) + (Q.extra ? ' và ưu đãi ' + A.money(Q.extra) : '')) : `Cả ${Q.path.length} khóa ${c.exam}, một hạn chung` + (eb ? ` · ${A.early().label}` : '');
-        L.push({ k: 'app', id: P.id, name: nm, sub, price: Q.price, full: eb || Q.credit || Q.extra ? P.price : 0, early: eb, months: P.months, mentorMonths: P.mentorMonths || 0, giftMentor: +P.giftMentor || 0, giftModule: +P.giftModule || 0, cid: c.id, course: 'Trọn bộ ' + c.exam, bundle: c.exam, cids: Q.path, upgrade: Q.from.length > 0, ext, end: addM(d0(Date.now()), P.months + ext) });
+        L.push({ k: 'app', id: P.id, name: nm, sub, price: Q.price, full: eb || Q.credit || Q.extra ? P.price : 0, early: eb, months: P.months, mentorMonths: P.mentorMonths || 0, giftMentor: +P.giftMentor || 0, giftModule: +P.giftModule || 0, cid: c.id, course: 'Trọn bộ ' + c.exam, bundle: c.exam, cids: Q.path, upgrade: Q.from.length > 0, ext, ...term(c.id, c.exam, P.months + ext) });
         return;
       }
       if (bundleEx.has(c.exam) && !(item && item.bundle)) return;
@@ -118,7 +120,7 @@
       /* Early bird: gia hạn khóa còn hạn (và gia hạn cả Trọn bộ) giữ giá thường; khóa lẻ đã hết hạn mua lại như người mới (docs/02, audit 4) */
       const live = !!(unit && (unit.left > 0 || unit.bundle)), ep = P.afi ? null : A.earlyPrice(P, live), eb = ep != null && ep < P.price;
       const nm = unit && unit.bundle ? 'Gia hạn ' + unit.title + ' ' + P.months + ' tháng' : item && live ? 'Gia hạn ' + P.months + ' tháng' : item ? 'Mua lại ' + P.months + ' tháng' : P.name;
-      L.push({ k: 'app', id: P.id, name: nm, sub: (unit && unit.bundle ? unit.sub : (item && live ? 'Gia hạn khóa ' : 'Khóa ') + A.courseName(c)) + (eb ? ` · ${A.early().label}` : ''), price: eb ? ep : P.price, full: eb ? P.price : P.afi ? P.full : 0, afi: P.afi || '', early: eb, months: P.months, mentorMonths: 0, cid: c.id, course: unit && unit.bundle ? unit.title : A.courseName(c), bundle: unit && unit.bundle ? unit.bundle : '', cids: unit && unit.bundle ? unit.cids : [c.id], renew: live, end: addM(from, P.months) });
+      L.push({ k: 'app', id: P.id, name: nm, sub: (unit && unit.bundle ? unit.sub : (item && live ? 'Gia hạn khóa ' : 'Khóa ') + A.courseName(c)) + (eb ? ` · ${A.early().label}` : ''), price: eb ? ep : P.price, full: eb ? P.price : P.afi ? P.full : 0, afi: P.afi || '', early: eb, months: P.months, mentorMonths: 0, cid: c.id, course: unit && unit.bundle ? unit.title : A.courseName(c), bundle: unit && unit.bundle ? unit.bundle : '', cids: unit && unit.bundle ? unit.cids : [c.id], renew: live, ...(unit && unit.left > 0 ? { end: addM(from, P.months), wait: unit.wait, known: unit.known, start: unit.start } : term(c.id, unit && unit.bundle ? unit.bundle : '', P.months)) });
     });
     const MM = (A.MENTOR_MONTHLY || []).find((m) => m.id === S.mentor), MS = (A.MENTOR || []).find((m) => m.id === S.mentor && m.id !== 'combo');
     if (MM && !combo) L.push({ k: 'mentorM', id: MM.id, name: 'Mentor ' + MM.name.toLowerCase(), sub: A.priceSub(MM), price: MM.price, months: +(MM.id.replace(/\D/g, '')) || 1 });
@@ -166,7 +168,7 @@
     const k = A.findCourse(it.cid), own = A.account().items.find((x) => x.cid === k.id), Ln = lineOf(k.id, it.plan) || {};
     /* Khóa cùng kỳ thi với một Trọn bộ trong cùng đơn: đã nằm trong Trọn bộ, không tính tiền riêng */
     const planOf = (id) => A.planOf(id, k.exam), inTb = !A.isBundle(planOf(it.plan)) && (list || []).some((o) => o !== it && A.isBundle(planOf(o.plan)) && (A.findCourse(o.cid) || {}).exam === k.exam);
-    return `<div class="co-item"><a class="co-it-n" href="${A.url.course(k.id)}">${A.levelBadge ? A.levelBadge(k) : ''}<span><b>${esc(A.courseName(k))}</b><small>${own && own.left > 0 ? 'Gia hạn · đang có đến ' + A.fmtDate(own.end) : own ? 'Đã hết hạn ' + A.fmtDate(own.end) + ' · mua lại' : esc(k.targetName) + ' · ' + k.sessions + ' buổi'}</small></span></a>
+    return `<div class="co-item"><a class="co-it-n" href="${A.url.course(k.id)}">${A.levelBadge ? A.levelBadge(k) : ''}<span><b>${esc(A.courseName(k))}</b><small>${own && own.left > 0 ? (own.wait ? 'Gia hạn · hạn ' : 'Gia hạn · đang có đến ') + A.endTx(own) : own ? 'Đã hết hạn ' + A.fmtDate(own.end) + ' · mua lại' : esc(k.targetName) + ' · ' + k.sessions + ' buổi'}</small></span></a>
       <div class="field co-it-p"><label for="${pre}-p-${k.id}" class="vh">Gói cho ${esc(A.courseName(k))}</label><select id="${pre}-p-${k.id}" data-${pre}plan="${k.id}">${plansFor(k).map((p) => `<option value="${p.id}" ${p.id === it.plan ? 'selected' : ''}>${esc(own && own.bundle ? 'Gia hạn Trọn bộ ' + p.months + ' tháng' : A.planName(p, k.exam))} · ${A.money(p.price)}</option>`).join('')}</select></div>
       <b class="co-it-pr">${inTb ? `<small class="co-intb">${esc((A.UI_TEXT || {}).inBundle || 'Đã gồm trong Trọn bộ')}</small>` : `${Ln.full ? `<s class="co-was">${A.money(Ln.full)}</s>` : ''}${A.money(Ln.price || 0)}`}</b><button class="ib co-it-x" data-${pre}rm="${k.id}" aria-label="Bỏ ${esc(A.courseName(k))}" title="Bỏ khỏi ${pre === 'co' ? 'đơn' : 'giỏ'}">${icon.x(18)}</button></div>`;
   };
@@ -225,7 +227,7 @@
     const mode = c ? (item ? 'renew' : 'buy') : S.fromCart ? 'cart' : 'extra';
 
     const summary = (O) => `<aside class="card pad stack co-sum co-sum-co" aria-label="Tóm tắt đơn hàng"><h2 style="font-size:18px">Đơn hàng</h2>
-      ${O.lines.length ? `<div class="co-lines">${O.lines.map((x) => `<div class="co-line"><div><b>${esc(x.name)}</b><small>${esc(x.sub || '')}${x.end ? ` · hạn mới ${A.fmtDate(x.end)}` : ''}</small></div><span>${x.full ? `<s class="co-was">${A.money(x.full)}</s>` : ''}${A.money(x.price)}</span></div>`).join('')}</div>` : '<p class="muted" style="font-size:14px">Chưa chọn gói nào.</p>'}
+      ${O.lines.length ? `<div class="co-lines">${O.lines.map((x) => `<div class="co-line"><div><b>${esc(x.name)}</b><small>${esc(x.sub || '')}${x.end ? ` · ${x.wait ? 'hạn' : 'hạn mới'} ${A.endTx(x)}` : ''}</small></div><span>${x.full ? `<s class="co-was">${A.money(x.full)}</s>` : ''}${A.money(x.price)}</span></div>`).join('')}</div>` : '<p class="muted" style="font-size:14px">Chưa chọn gói nào.</p>'}
       <div class="co-tot">${O.modOff ? `<div><span>${esc(O.modOffLabel)}</span><span>−${A.money(O.modOff)}</span></div>` : ''}${O.promo && O.promoOff ? `<div class="co-promo-ok"><span>Mã ${esc(O.promo.code)}${O.promo.name ? ' · ' + esc(O.promo.name) : ''}</span><span>−${A.money(O.promoOff)}</span></div>` : ''}
         <div class="co-sumrow"><span>Tổng thanh toán</span><b>${A.money(O.total)}</b></div>${whyOff(O)}</div>
       <p class="er-priv">${icon.lock(13)} Bản demo không lưu thông tin thẻ. Khi có cổng thật, bạn trả tiền trên trang của ngân hàng hoặc ví.</p></aside>`;
@@ -242,13 +244,13 @@
         const tbFirst = all.some((p) => p.id === its[0].plan), upTb = tbFirst && A.bundleQuote(all.find((p) => p.id === its[0].plan), k.exam).from.length > 0;
         /* Vào từ suất tài trợ thành viên: chỉ hiện mức tài trợ, gói khác thu gọn */
         if (/^afi:/.test(its[0].plan)) h += `<section class="stack"><h2 style="font-size:18px">Khóa ${esc(A.courseName(k))}</h2><div class="sh-list">${one.filter((p) => p.afi).map(row).join('')}</div><details class="co-more"><summary>Xem gói khác</summary><div class="sh-list" style="margin-top:10px">${one.filter((p) => !p.afi).concat(all).map(row).join('')}</div></details>${noRefund()}</section>`;
-        else h += `<section class="stack"><div><h2 style="font-size:18px">${inB ? 'Gia hạn ' + esc(unit.title) : upTb ? 'Nâng lên Trọn bộ ' + esc(k.exam) : (it0 ? 'Gia hạn khóa ' : 'Khóa ') + esc(A.courseName(k)) + (!it0 && all.length ? ' hoặc Trọn bộ ' + esc(k.exam) : '')}</h2><p class="muted" style="font-size:14px">${upTb ? 'Bạn đã có ' + esc(A.bundleQuote(all.find((p) => p.id === its[0].plan), k.exam).from.map((x) => x.short).join(', ')) + '. Lên Trọn bộ là đủ cả lộ trình, chung một hạn.' : unit ? (unit.left > 0 ? `Đang có đến ${A.fmtDate(unit.end)}, gói mới cộng thêm vào hạn này.` : `Đã hết hạn từ ${A.fmtDate(unit.end)}, gói mới tính từ hôm nay.`) : `${esc(k.targetName)} · ${k.sessions} buổi · hạn tính từ ngày mua`}</p></div>
+        else h += `<section class="stack"><div><h2 style="font-size:18px">${inB ? 'Gia hạn ' + esc(unit.title) : upTb ? 'Nâng lên Trọn bộ ' + esc(k.exam) : (it0 ? 'Gia hạn khóa ' : 'Khóa ') + esc(A.courseName(k)) + (!it0 && all.length ? ' hoặc Trọn bộ ' + esc(k.exam) : '')}</h2><p class="muted" style="font-size:14px">${upTb ? 'Bạn đã có ' + esc(A.bundleQuote(all.find((p) => p.id === its[0].plan), k.exam).from.map((x) => x.short).join(', ')) + '. Lên Trọn bộ là đủ cả lộ trình, chung một hạn.' : unit ? (unit.wait ? `Hạn ${A.endTx(unit)}, gói mới cộng thêm vào thời hạn đang có.` : unit.left > 0 ? `Đang có đến ${A.fmtDate(unit.end)}, gói mới cộng thêm vào hạn này.` : `Đã hết hạn từ ${A.fmtDate(unit.end)}, gói mới tính từ hôm nay.`) : `${esc(k.targetName)} · ${k.sessions} buổi · ${A.termNote(k.exam)}`}</p></div>
           ${(() => { const g1 = `${all.length ? `<div class="eyebrow co-q">${inB ? '' : upTb ? 'Hoặc chỉ mua khóa ' + esc(A.courseName(k)) : 'Chỉ khóa này'}</div>` : ''}<div class="sh-list">${one.map(row).join('')}</div>`,
             g2 = all.length ? `<div class="eyebrow co-q">Cả lộ trình ${esc(k.exam)} · ${A.pathOf(k.exam).length} khóa</div>${A.bundleInc(k.exam, all[0])}<div class="sh-list">${all.map(row).join('')}</div>` : '';
             return tbFirst ? g2 + g1 : g1 + g2; })()}
           ${!it0 && sw !== '' ? `<p class="sh-note">${esc(sw || 'Chọn nhầm bậc? Được đổi sang khóa khác cùng giá trong 7 ngày đầu, nếu chưa học quá 3 buổi. Học phí không hoàn lại.')}</p>` : noRefund()}</section>`;
       } else if (its.length > 1) {
-        h += `<section class="stack"><div><h2 style="font-size:18px">${its.length} khóa học</h2><p class="muted" style="font-size:14px">Chọn gói cho từng khóa. Mỗi khóa có hạn riêng, tính từ ngày mua.</p></div>
+        h += `<section class="stack"><div><h2 style="font-size:18px">${its.length} khóa học</h2><p class="muted" style="font-size:14px">Chọn gói cho từng khóa. ${its.some((x) => A.termByOpen((A.findCourse(x.cid) || {}).exam)) ? 'Mỗi khóa có hạn riêng, tính từ ngày mua; khóa đang mở dần tính từ ngày mở đủ bài.' : 'Mỗi khóa có hạn riêng, tính từ ngày mua.'}</p></div>
           <div class="co-items">${its.map((it) => cartRow(it, 'co', its)).join('')}</div>${noRefund(true)}</section>`;
       }
       const combo = O.lines.some((x) => x.mentorMonths);
@@ -329,7 +331,7 @@
             else its.push({ name: 'Khóa ' + x.course, cid: x.cid, kind: 'Khóa học', at: now0, months: x.months, price: x.price, paid: x.price });
           }
           st.ownedCourses = [...new Set((st.ownedCourses || []).concat(x.cids || [x.cid]))];
-          const e = A.account().items.find((i) => i.cid === x.cid); if (e) { x.endAt = +e.end; ends.unshift((x.bundle ? x.course : 'Khóa ' + x.course) + ' đến ' + A.fmtDate(e.end)); }
+          const e = A.account().items.find((i) => i.cid === x.cid); if (e) { x.endAt = e.wait ? 0 : +e.end; x.waitTx = e.wait ? A.endTx(e) : ''; ends.unshift((x.bundle ? x.course : 'Khóa ' + x.course) + (e.wait ? ': hạn ' + A.endTx(e) : ' đến ' + A.fmtDate(e.end))); }
         }
         if (x.k === 'mentorM') {
           const M = A.mentor(), U = st.mentor.unl;
@@ -341,7 +343,7 @@
         if (x.k === 'mod') { st.modules = st.modules || {}; st.modules[x.id] = at; if (x.gift) st.giftMods = Math.max(0, (+st.giftMods || 0) - 1); }
       });
       const id = 'DH' + at.toString(36).toUpperCase().slice(-6);
-      const order = { id, at, lines: O.lines.map((x) => ({ k: x.k, id: x.id, name: x.name, sub: x.sub, price: x.price, cid: x.cid || '', course: x.course || '', months: x.months || 0, endAt: x.endAt || x.mentorEnd || 0, renew: !!x.renew, bundle: x.bundle || '', cids: x.cids || [], mentorMonths: x.mentorMonths || 0, giftModule: x.giftModule || 0, giftMentor: x.giftMentor || 0 })),
+      const order = { id, at, lines: O.lines.map((x) => ({ k: x.k, id: x.id, name: x.name, sub: x.sub, price: x.price, cid: x.cid || '', course: x.course || '', months: x.months || 0, endAt: x.endAt || x.mentorEnd || 0, waitTx: x.waitTx || '', renew: !!x.renew, bundle: x.bundle || '', cids: x.cids || [], mentorMonths: x.mentorMonths || 0, giftModule: x.giftModule || 0, giftMentor: x.giftMentor || 0 })),
         sub: O.sub, modOff: O.modOff, modOffLabel: O.modOffLabel || '', promo: O.promo ? O.promo.code : '', promoOff: O.promoOff, total: O.total, pay: O.total > 0 ? S.pay : 'free', ref: REF(S.oid),
         buyer: { name: S.buyer.name.trim(), phone: S.buyer.phone.replace(/\s/g, ''), email: S.buyer.email.trim() }, status: 'paid', demo: true };
       if (A.afi && O.lines.some((x) => x.afi)) A.afi.paid(O.lines, id);
@@ -432,7 +434,7 @@
     return {
       title: 'Đơn ' + o.id, edit: () => '#/thanh-toan', crumb: [A.url.profile(), 'Hồ sơ'],
       html: () => `<div class="co-grid"><section class="card pad stack co-main">${stepsBar(4)}
-        <div class="row co-done" style="justify-content:flex-start;gap:16px;flex-wrap:nowrap">${A.cam('win', 80)}<div><h2 style="font-size:22px">${o.total > 0 ? 'Thanh toán thành công' : 'Đã xác nhận đơn 0đ'}</h2><p class="muted" style="font-size:14px">${o.lines.filter((x) => x.endAt).map((x) => `${esc(x.k === 'app' ? (x.bundle ? x.course : 'Khóa ' + x.course) : 'Mentor không giới hạn')} dùng đến <b>${A.fmtDate(x.endAt)}</b>`).join(' · ') || 'Gói đã được thêm vào tài khoản của bạn.'}</p></div></div>
+        <div class="row co-done" style="justify-content:flex-start;gap:16px;flex-wrap:nowrap">${A.cam('win', 80)}<div><h2 style="font-size:22px">${o.total > 0 ? 'Thanh toán thành công' : 'Đã xác nhận đơn 0đ'}</h2><p class="muted" style="font-size:14px">${o.lines.filter((x) => x.endAt || x.waitTx).map((x) => { /* chờ mở bài: đọc lại từ tài khoản, vì khóa có thể đã mở sau khi mua */ const e = x.waitTx && A.account().items.find((i) => i.cid === x.cid); return e ? Object.assign({}, x, { endAt: +e.end, waitTx: e.wait ? A.endTx(e) : '' }) : x; }).map((x) => x.waitTx ? `${esc(x.bundle ? x.course : 'Khóa ' + x.course)}: hạn <b>${esc(x.waitTx)}</b>` : `${esc(x.k === 'app' ? (x.bundle ? x.course : 'Khóa ' + x.course) : 'Mentor không giới hạn')} dùng đến <b>${A.fmtDate(x.endAt)}</b>`).join(' · ') || 'Gói đã được thêm vào tài khoản của bạn.'}</p></div></div>
         ${o.lines.some((x) => x.giftMentor || x.giftModule || x.mentorMonths) ? `<div class="mup-ok co-gifts"><span>${icon.sparkle(16)} ${[o.lines.some((x) => x.giftMentor) ? 'Quà tặng: ' + (o.lines.find((x) => x.giftMentor) || {}).giftMentor + ' buổi Mentor định hướng (đã cộng vào số buổi Mentor)' : '', A.giftMods() ? A.giftMods() + ' module tự chọn, chọn lúc nào cũng được' : '', A.mentor().pend ? 'Mentor ' + A.mentor().pend + ' tháng chưa bắt đầu, bấm Bắt đầu Mentor khi bạn cần' : ''].filter(Boolean).join('. ')}.</span><span class="row" style="gap:8px">${A.giftMods() ? '<button class="btn btn-sm b-o" data-shop="module">Chọn module</button>' : ''}${A.mentor().pend ? '<button class="btn btn-sm b-r" data-mentorstart>Bắt đầu Mentor</button>' : ''}</span></div>` : ''}
         <div class="er-kv">${kv('Mã đơn', esc(o.id))}${kv('Ngày mua', A.fmtDate(o.at))}${kv('Người mua', esc(o.buyer.name))}${kv('Biên nhận gửi tới', esc(o.buyer.email))}${kv('Phương thức', esc(payName(o.pay)))}${o.promo ? kv('Mã giới thiệu', esc(o.promo)) : ''}</div>
         <p class="sh-note">${o.demo ? 'Đơn mô phỏng trong bản demo, không có tiền thật được chuyển. ' : ''}Khi có cổng thanh toán thật, biên nhận và hóa đơn điện tử sẽ gửi qua email.</p>
@@ -452,16 +454,16 @@
       const it = x.k === 'app' && a.items.find((y) => y.cid === x.cid);
       const end = it ? it.end : x.endAt ? new Date(x.endAt) : null;
       const paid = o.lines.length === 1 ? o.total : Math.round(x.price * (o.sub ? o.total / o.sub : 0));
-      rows.push({ at: o.at, what: x.k === 'app' ? (x.bundle ? x.course : 'Khóa ' + x.course) : x.name, pkg: x.k === 'app' ? x.name + (x.renew ? ' · gia hạn' : '') : x.sub || '', paid, code: o.promo, end, st: state(end), id: o.id, pay: o.pay, span: i === 0 ? o.lines.length : 0, total: o.total, n: o.lines.length });
+      rows.push({ at: o.at, what: x.k === 'app' ? (x.bundle ? x.course : 'Khóa ' + x.course) : x.name, pkg: x.k === 'app' ? x.name + (x.renew ? ' · gia hạn' : '') : x.sub || '', paid, code: o.promo, end, wait: it && it.wait ? A.endTx(it) : '', st: it && it.wait ? ['t-grn', 'Đang dùng'] : state(end), id: o.id, pay: o.pay, span: i === 0 ? o.lines.length : 0, total: o.total, n: o.lines.length });
     }));
-    a.items.forEach((x) => { if (!O.some((o) => o.lines.some((l) => l.cid === x.cid || (l.cids || []).includes(x.cid)))) rows.push({ at: x.at, what: x.name, pkg: 'Khóa lẻ ' + x.months + ' tháng', paid: x.price, code: '', end: x.end, st: state(x.end), id: '', sample: true }); });
+    a.items.forEach((x) => { if (!O.some((o) => o.lines.some((l) => l.cid === x.cid || (l.cids || []).includes(x.cid)))) rows.push({ at: x.at, what: x.name, pkg: 'Khóa lẻ ' + x.months + ' tháng', paid: x.price, code: '', end: x.end, wait: x.wait ? A.endTx(x) : '', st: x.wait ? ['t-grn', 'Đang dùng'] : state(x.end), id: '', sample: true }); });
     rows.sort((p, q) => q.at - p.at);
     /* Chia trang theo đơn (đơn nhiều mục là một nhóm dòng gộp ô ngày mua), không cắt đôi một đơn */
     const G = []; rows.forEach((r) => { if (r.span || !r.id || !G.length) G.push([r]); else G[G.length - 1].push(r); });
     const PO = A.pager('orders', G, { rangeT: (A.UI_TEXT || {}).pgRangeOrders || 'Đơn {a}–{b} trong {n}' }), shownRows = PO.rows.flat();
     return `<section class="card pad stack" id="lich-su-mua"><div class="row"><h2 style="font-size:18px">Lịch sử mua</h2><span class="row" style="gap:8px">${A.afi && A.afi.cfg().on !== false ? `<a class="btn btn-sm b-o" href="${A.url.afi()}">${esc(A.afi.tx('profLink'))}</a>` : ''}<a class="btn btn-sm b-o" href="${A.url.courses()}">Mua khóa học</a></span></div>
       ${rows.length ? `<div class="table-wrap" data-pgl="orders"><table class="format co-hist"><thead><tr><th>Ngày mua</th><th>Sản phẩm</th><th>Gói</th><th>Đã trả</th><th>Mã giới thiệu</th><th>Hạn dùng</th><th>Trạng thái</th></tr></thead><tbody>${shownRows.map((r) => `<tr>
-        ${r.span || !r.id ? `<td${r.span > 1 ? ` rowspan="${r.span}" class="co-ord"` : ''}>${A.fmtDate(r.at)}${r.id ? `<br><a href="${A.url.order(r.id)}" class="co-oid">Đơn ${esc(r.id)}</a>${r.n > 1 ? `<br><small class="muted">${r.n} mục · ${A.money(r.total)}</small>` : ''}` : ''}</td>` : ''}<td><b>${esc(r.what)}</b></td><td data-l="Gói">${esc(r.pkg)}</td><td data-l="Đã trả">${A.money(r.paid)}</td>${r.span || !r.id ? `<td data-l="Mã giới thiệu"${r.span > 1 ? ` rowspan="${r.span}"` : ''} class="${r.span > 1 ? 'co-ord' : ''}${r.code ? '' : ' co-none'}">${r.code ? esc(r.code) : '–'}</td>` : ''}<td data-l="Hạn dùng">${r.end ? A.fmtDate(r.end) : 'Không giới hạn'}</td>
+        ${r.span || !r.id ? `<td${r.span > 1 ? ` rowspan="${r.span}" class="co-ord"` : ''}>${A.fmtDate(r.at)}${r.id ? `<br><a href="${A.url.order(r.id)}" class="co-oid">Đơn ${esc(r.id)}</a>${r.n > 1 ? `<br><small class="muted">${r.n} mục · ${A.money(r.total)}</small>` : ''}` : ''}</td>` : ''}<td><b>${esc(r.what)}</b></td><td data-l="Gói">${esc(r.pkg)}</td><td data-l="Đã trả">${A.money(r.paid)}</td>${r.span || !r.id ? `<td data-l="Mã giới thiệu"${r.span > 1 ? ` rowspan="${r.span}"` : ''} class="${r.span > 1 ? 'co-ord' : ''}${r.code ? '' : ' co-none'}">${r.code ? esc(r.code) : '–'}</td>` : ''}<td data-l="Hạn dùng">${r.wait ? esc(r.wait.replace(/^./, (c) => c.toUpperCase())) : r.end ? A.fmtDate(r.end) : 'Không giới hạn'}</td>
         <td data-l="Trạng thái"><span class="tag ${r.st[0]}">${r.st[1]}</span>${r.sample ? '<br><small class="muted">Tài khoản mẫu</small>' : ''}</td></tr>`).join('')}</tbody></table></div>${PO.html}` : `<p class="muted">Bạn chưa mua gói nào.</p>`}</section>`;
   };
 })(window.App);
