@@ -38,7 +38,7 @@
     A.store.save(); };
   /* Số tháng gợi ý theo lần tư vấn đã lưu của học viên (A.moNeed, account.js): hộp Mua thêm, Thanh toán nói số tháng đang chọn vừa / thiếu / dư so với lộ trình */
   A.goalNeed = (ex) => { const S = load(); if (!S.exam || S.exam !== ex || !S.goal || !(S.now || S.tested)) return null; try { const R = A.goalRun({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), hpd: +S.hpd || 1.5, pace: S.pace, focus: S.focus, picks: S.picks, plan: S.plan });
-    return R && R.ok && R.byMonth && !R.cls && R.needMonths ? { gm: R.needMonths, wk: R.weeks, have: R.haveD || 0 } : null; } catch (e) { return null; } };
+    return R && R.ok && !R.cls && (R.byMonth ? R.needMonths : R.haveD) ? A.moNeedOf(R) : null; /* đã có đủ hạn (không cần mua): vẫn trả để Mua thêm nói "chưa cần mua thêm" */ } catch (e) { return null; } };
   const weeksOf = (S) => {
     if (S.whenMode === 'none') return 0;
     if (S.whenMode !== 'date') return +S.when || 0;
@@ -187,7 +187,7 @@
     const planBox = R.byMonth && !R.cls
       ? `${ownC.length ? `<p class="gl-note" style="margin:0 0 8px">Bạn đã có phần lộ trình ${esc(ownC.join(', '))}: gói tháng mở cả lộ trình, hạn đang có được cộng thêm tháng.</p>` : ''}
         ${slider('months', MS, P.months || R.needMonths, fmtM, 'Số tháng học', MS.filter((m) => m === 1 || m === MX || String(G().mMarks || '1, 3, 6, 12').split(',').map((x) => +x).includes(m)).map((m) => [m, m === MX ? m + ' tháng' : String(m)]), R.needMonths)}
-        <p class="gl-note">${esc(A.moFit(P.months || R.needMonths, { gm: R.needMonths, wk: R.weeks, have: R.haveD || 0 }) || A.moTier())}${P.early && A.early() ? ` <b>${esc(A.early().label)}: giảm thêm ${A.early().moPct}% (${esc(A.money(P.pre))} còn ${esc(A.money(P.price))}).</b>` : ''}</p>`
+        <p class="gl-note">${esc(A.moFit(P.months || R.needMonths, A.moNeedOf(R)) || A.moTier())}${P.early && A.early() ? ` <b>${esc(A.early().label)}: giảm thêm ${A.early().moPct}% (${esc(A.money(P.pre))} còn ${esc(A.money(P.price))}).</b>` : ''}</p>`
       : R.cls
       ? `<div class="sh-list"><div class="sh-opt on"><span class="sh-tx"><b>Lớp có giáo viên ${esc(lvl(R.cls.cid))}</b><small>${R.courses[0].sessions} buổi trực tuyến có giáo viên, ${R.perWeek} buổi mỗi tuần, tự học thêm ${R.cls.selfMin} phút mỗi ngày</small></span><span class="sh-price">${R.cls.fee ? A.money(R.cls.fee) : 'Được tư vấn'}</span></div></div>`
       : !R.plans.length ? `<p class="gl-note">Bạn đã có đủ phần lộ trình ${esc(ownC.join(', '))}, không cần mua thêm. Thêm cách rút ngắn ở trên nếu muốn.</p>`

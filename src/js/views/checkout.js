@@ -21,7 +21,7 @@
 
   A.url.checkout = (cid) => '#/thanh-toan' + (cid ? '/' + cid : '');
   A.url.order = (id) => '#/thanh-toan/don-hang/' + id;
-  const P0 = (cid) => (A.monthsOn && A.monthsOn() ? 'mo:' + Math.max(1, Math.round(((A.moNeed && cid ? A.moNeed((A.findCourse(cid) || {}).exam) : null) || {}).gm || +(A.GOAL || {}).mBest || 1)) : ((A.APP_PLANS || []).find((p) => p.id === 'pkg01') || (A.APP_PLANS || [])[0] || {}).id); /* bán theo tháng: mở thẳng trang thanh toán thì chọn sẵn mốc Nên chọn */
+  const P0 = (cid) => (A.monthsOn && A.monthsOn() ? 'mo:' + Math.max(1, Math.round(((A.moNeed && cid ? A.moNeed((A.findCourse(cid) || {}).exam) : null) || {}).gm || +(A.GOAL || {}).mBest || 1)) : ((A.APP_PLANS || []).find((p) => p.id === 'pkg01') || (A.APP_PLANS || [])[0] || {}).id); /* bán theo tháng: chọn sẵn số tháng gợi ý theo lộ trình đã tư vấn (A.moNeed), chưa tư vấn thì GOAL.mBest */
   /* Mở trang thanh toán với đơn chọn sẵn: { cid, plan } (1 khóa) hoặc { items: [{cid, plan}], fromCart }, kèm { mentor, qty, grade, mods } */
   A.checkout = (cart) => {
     const c = Object.assign({}, cart || {});
