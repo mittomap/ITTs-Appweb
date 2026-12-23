@@ -228,7 +228,9 @@
     let xp = 0;
     if (O.includes('VSTEP')) try { xp += seedLessons(S0); } catch (e) { console.warn('Dữ liệu mẫu: buổi học', e); }
     /* Đủ mọi kỳ thi (RULES.demoAll): mỗi kỳ thi khác học dở chặng đầu có bài (APTIS 2 buổi xong, TOEIC 1 buổi), để không toàn 0% */
-    ['APTIS', 'TOEIC'].forEach((ex, j) => { if (!O.includes(ex)) return; /* kỳ thi đang sở hữu (A.demoOwn đã bỏ kỳ thi admin tắt) */ try { const id = (A.pathOf ? A.pathOf(ex) : []).find((c) => A.sessionsOf(c).some((s) => s.parts && s.parts.some((p) => (p.pages || []).length))); if (id) xp += seedLessons(S0, id, j ? 1 : 2, V ? (j ? [-5] : [-10, -6]) : (j ? [-1] : [-2, -1])); } catch (e) { console.warn('Dữ liệu mẫu: buổi học ' + ex, e); } });
+    const ownC = () => O.includes((A.findCourse(S0.course) || {}).exam); /* khóa đang chọn (store.course) phải thuộc kỳ thi đang sở hữu, không để VSTEP B1 mặc định */
+    if (V && !ownC()) S0.course = A.MAIN_COURSE;
+    ['APTIS', 'TOEIC'].forEach((ex, j) => { if (!O.includes(ex)) return; /* kỳ thi đang sở hữu (A.demoOwn đã bỏ kỳ thi admin tắt) */ try { const id = (A.pathOf ? A.pathOf(ex) : []).find((c) => A.sessionsOf(c).some((s) => s.parts && s.parts.some((p) => (p.pages || []).length))); if (id && !ownC()) S0.course = id; if (id) xp += seedLessons(S0, id, j ? 1 : 2, V ? (j ? [-5] : [-10, -6]) : (j ? [-1] : [-2, -1])); } catch (e) { console.warn('Dữ liệu mẫu: buổi học ' + ex, e); } });
     if (O.includes('VSTEP')) try { xp += seedPractice(S0); } catch (e) { console.warn('Dữ liệu mẫu: luyện tập', e); }
     if (V) try { seedShop(S0); } catch (e) { console.warn('Dữ liệu mẫu: đơn mua', e); } /* Module, đơn mua, Mentor mẫu đi cùng bộ VSTEP (học lâu nhất); chỉ APTIS / TOEIC = có khóa, chưa mua thêm gì */
     if (O.includes('VSTEP')) try { seedShared(S0); } catch (e) { console.warn('Dữ liệu mẫu: hồ sơ thi, phản ánh', e); }
