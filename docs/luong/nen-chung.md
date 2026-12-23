@@ -37,7 +37,8 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `login.js` | Hộp Đăng nhập / Tạo tài khoản (`A.loginDlg`), trang cần đăng nhập (`A.loginWall`), khách làm thử (`A.guestCan`) |
 | `app.js` | Định tuyến theo khóa `#/...` (bảng route ở đầu file = nguồn đúng nhất cho URL), khung app, vẽ lại trang |
 | `routes.js` | Tạo link `A.url.*`, đọc link, đổi link cũ → mới |
-| `util.js` | `A.icon` (bộ line icon), `A.pageHead` (khối đầu trang), `A.hz`, `A.hzRoad`, `A.hzSteps` (khối mở đầu lớn, con đường, các bước; docs/10 mục 50), linh vật, đọc to |
+| `util.js` | `A.icon` (bộ line icon), `A.pageHead` (khối đầu trang), `A.hz`, `A.hzStair` (khối mở đầu lớn, con đường, các bước; docs/10 mục 50), linh vật, đọc to |
+| `duong-buoi.js` | Đường buổi học: `A.hzRoad` (thẻ khóa, mở ra thu lại), `A.hzSteps` (đường nhỏ), khung thông tin buổi `.rd-tip` |
 | `store.js` | Tiến độ học trong `localStorage 'itts-app-v1'` |
 | `tour.js` | Tour hướng dẫn, mẹo lần đầu (dữ liệu `A.TOUR` trong `data/settings.js`, `A.ADMIN_TOUR` trong `data/admin-tour.js`) |
 | `guidebook.js` | Sổ tay hướng dẫn bằng ảnh (`#/so-tay`, admin) |
