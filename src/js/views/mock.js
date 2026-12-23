@@ -161,7 +161,7 @@
     function speaking() {
       const s = T.S[D.st], ph = sp ? sp.phase : (s.prep ? 'prep' : 'ready'), tm = sp ? sp.time : (s.prep || s.lim);
       return `<div class="exam" style="grid-template-columns:minmax(0,820px);justify-content:center"><div class="card q-card">
-        <div class="q-head"><span class="tag t-red">${esc(s.part)}</span><span class="muted" style="font-size:14px">Chuẩn bị ${s.prep ? A.fmt(s.prep) : 'không có'} · Nói ${A.fmt(s.lim)}</span></div>
+        <div class="q-head"><span class="tag t-red">${esc(s.part)}</span><span class="muted" style="font-size:14px">${s.prep ? 'Chuẩn bị ' + A.fmt(s.prep) : 'Nói ngay, không có giờ chuẩn bị'} · Nói ${A.fmt(s.lim)}</span></div>
         <div class="q-stage"><div class="ask"><span class="bub">${icon.chat()}</span><span class="who">${s.mind ? 'Chủ đề' : s.options ? 'Tình huống' : 'Giám khảo hỏi'}</span><div class="say">“${esc(s.q)}”</div>
           ${s.options ? `<div class="options3">${s.options.map((o, i) => `<div><b>${i + 1}.</b> ${esc(o)}</div>`).join('')}</div><p class="muted" style="font-size:14px">Bạn chọn giải pháp tốt nhất, giải thích lý do chọn và lý do không chọn hai giải pháp còn lại.</p>` : ''}
           ${s.mind ? `<div class="mind"><div class="mind-h">Gợi ý triển khai</div>${s.mind.map((x, i) => `<div class="n"><span>${i + 1}</span>${esc(x)}</div>`).join('')}</div>${s.follow ? `<div class="mk-follow"><b>Câu hỏi mở rộng (giám khảo có thể hỏi thêm)</b><ul>${s.follow.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}` : ''}</div></div>
@@ -280,7 +280,7 @@
         }
         else if (d.act === 'submitsec') {
           const miss = D.sec === 0 ? LI.length - Object.keys(D.pL).length : D.sec === 1 ? RI.length - Object.keys(D.pR).length : 1;
-          if (!sure && miss > 0) { sure = true; draw(); return; }
+          if (!sure && miss > 0) { const L = D.sec === 0 ? LI : D.sec === 1 ? RI : null; if (L) { const sec0 = D.sec, ds = L.map((x, i) => i).filter((i) => !(i in (D.sec ? D.pR : D.pL))).map((i) => i + 1); A.hoiTrong(ds, A.uiTx('lsTrongNop')).then((v) => { if (v && root && D.sec === sec0) nextSec(); }); return; } sure = true; draw(); return; }
           return nextSec();
         }
         else if (d.act === 'spk') return spk();

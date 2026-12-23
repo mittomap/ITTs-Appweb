@@ -215,7 +215,7 @@
       }
       const tips = [];
       tips.push(S.R <= 0.8 ? 'Bạn làm bài nhanh hơn dự kiến. Bạn dùng thời gian còn lại để đọc kỹ giải thích và làm lại câu sai nhé.'
-        : S.R <= 1.25 ? 'Tốc độ làm bài của bạn đúng như dự kiến, bạn cứ giữ đều như vậy nhé.'
+        : S.R <= 1.25 ? f === 1 ? 'Tốc độ làm bài của bạn đúng như dự kiến, bạn cứ giữ đều như vậy nhé.' : 'Bạn làm bài đều tay, gần sát dự kiến.'
         : 'Bạn cần nhiều thời gian hơn dự kiến một chút. Không sao cả, lộ trình đã tính thêm thời gian cho bạn.');
       if (f !== 1) tips.push(`Lộ trình đã được chỉnh theo tốc độ học thật của bạn, mỗi buổi khoảng <b>${pace.mins(A.sesMins ? A.sesMins(A.myCourse() || A.MAIN_COURSE) : 120)} phút</b> thay vì ${A.sesMins ? A.sesMins(A.myCourse() || A.MAIN_COURSE) : 120} phút. <a href="#/lo-trinh">Xem lộ trình</a>`);
       const slow = S.kinds.filter((k) => k.slow).sort((a, b) => b.Rk - a.Rk).slice(0, 2), rushy = S.kinds.filter((k) => k.rushy && !k.slow).slice(0, 1);
