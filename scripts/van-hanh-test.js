@@ -42,6 +42,10 @@ let fail = 0; const check = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') +
     await p.evaluate(() => { Object.keys(localStorage).filter((k) => /goal/.test(k)).forEach((k) => localStorage.removeItem(k)); }); await di(p, '#/khoa-hoc');
     const ask = await p.$$eval('[data-ststage]', (L) => L.map((x) => x.innerText)); check(ask.length === 3, 'chưa rõ trình độ: trang Khóa học hỏi bắt đầu từ chặng nào', ask);
     if (ask.length) { await p.click('[data-ststage$="vstep-b2"]'); await p.waitForTimeout(300); check(!(await p.$('[data-ststage]')) && await p.evaluate(() => App.myCourse()) === 'vstep-b2', 'chọn xong thì học đúng chặng đó, không hỏi lại'); }
+    /* Có gói chung mà chưa theo kỳ thi nào (được tặng): chọn được APTIS, không mặc định VSTEP */
+    await p.evaluate(() => { const P = App.store.get().profile; P.starts = null; P.focus = null; P.goals = {}; App.store.save(); App.rerenderView(); }); await p.waitForTimeout(300);
+    const kt = await p.$$eval('[data-stex]', (L) => L.map((x) => x.dataset.stex)); check(kt.join() === 'VSTEP,APTIS', 'gói chung chưa theo kỳ thi nào: hỏi học VSTEP hay APTIS trước', kt);
+    if (kt.length) { await p.click('[data-stex=APTIS]'); await p.waitForTimeout(200); await p.click('[data-ststage^="APTIS|"]'); await p.waitForTimeout(300); check(!(await p.$('[data-ststage]')) && await p.evaluate(() => App.focusExam()) === 'APTIS', 'chọn APTIS thì vào APTIS, không hỏi lại VSTEP'); }
   };
 
   const khach = async () => {
