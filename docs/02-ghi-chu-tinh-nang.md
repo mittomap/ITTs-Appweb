@@ -1494,7 +1494,7 @@ Tên theo biên bản họp 21/12/2026, anh duyệt áp dụng 23/12. Thay bộ 
 
 ### Mỗi tốc độ một chương trình riêng (anh chốt 23/12/2026)
 
-- **Học viên, khách:** nút "Xem N buổi học" ở từng chặng và "So sánh chương trình từng tốc độ" dưới 3 thẻ tốc độ, trang chặng. Hộp có thanh đổi tốc độ, mỗi tốc độ hiện số buổi, số tuần, số buổi học mới / ôn / kiểm tra, đầu vào, từng giai đoạn, từng buổi. Chọn tốc độ ngay trong hộp (vẫn qua câu hỏi đầu vào). Mã: `src/js/toc-do.js` (`A.curList`, `A.curBtn`, `A.curCmp`, `A.curOpen`, `A.curStages`), `A.speedOf`, `A.curReady` ở `data/courses.js`.
+- **Học viên, khách:** nút "Xem N bài học" ở từng chặng và "So sánh chương trình từng tốc độ" dưới 3 thẻ tốc độ, trang chặng. Hộp có thanh đổi tốc độ, mỗi tốc độ hiện số buổi, số tuần, số buổi học mới / ôn / kiểm tra, đầu vào, từng giai đoạn, từng buổi. Chọn tốc độ ngay trong hộp (vẫn qua câu hỏi đầu vào). Mã: `src/js/toc-do.js` (`A.curList`, `A.curBtn`, `A.curCmp`, `A.curOpen`, `A.curStages`), `A.speedOf`, `A.curReady` ở `data/courses.js`.
 - **Mỗi tốc độ hợp với nhu cầu nào** (anh 23/12/2026): Bình thường học chắc từ gốc; Nhanh cân bằng kiến thức và luyện đề; Cấp tốc cho người sắp thi, thiên về luyện đề, mẹo. Một nguồn là `GOAL.paceWhy` (admin › Trang chọn lộ trình), đọc qua `A.paceWhy(c)` và `R.speeds[].why`. Khóa có chương trình khác câu chung thì ghi ô `why` của khóa: APTIS B1 Nhanh đang có vì 14 trên 16 buổi là dạng đề, chưa cân bằng.
 - **Form nút mốc, chọn tốc độ ở kết quả** (anh chọn 23/12/2026 theo góp ý của ACA: thanh kéo theo tuần làm tưởng mỗi tuần một chương trình). App học viên, app khách và web giống nhau:
   - Câu hỏi: ngày thi là nút 1, 2, 3, 6 tháng, Chọn ngày, Chưa có lịch (`GOAL.whenWeeks` tính bằng tuần, `whenDate`, `whenNone`); giờ học là 5 nút (`GOAL.hpdOptions`); dưới câu trình độ luôn có thẻ "Chưa chắc trình độ?" mở bài kiểm tra tại chỗ, xong tự điền. Chỉ chào mức trình độ thấp hơn đầu ra.
@@ -1554,7 +1554,6 @@ Tên theo biên bản họp 21/12/2026, anh duyệt áp dụng 23/12. Thay bộ 
 - **Cổng Mentor:** bấm Kết thúc ca luôn hỏi lại, kể cả khi không ai chờ, vì kết thúc ca là đăng xuất (`mEndAsk0`).
 - **Biểu đồ XP 7 ngày** cột cao đúng tỉ lệ. **Quản trị:** nút trên đầu trang ghi "Bản nháp" kèm số mục, vì bấm vào chỉ mở các bước đưa lên app.
 
-<<<<<<< HEAD
 ## 23/12/2026: người đã mua đổi mục tiêu trong form tư vấn, khối mua thêm ở màn khách
 
 Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng thời gian còn lại không đủ thì chỗ tư vấn phải báo rõ để gia hạn thêm.
@@ -1565,8 +1564,12 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
 - **Màn khách** (`guest.js`, kết quả Tư vấn lộ trình): khối Bạn muốn thêm gì không vẽ bằng đúng khối của tab Tư vấn đạt mục tiêu (`A.goalUI().addonsOf`), nên giá và mục sửa một chỗ. Chọn thêm thì hiện dòng Tổng cộng, và lựa chọn theo tới đăng ký, thanh toán.
 - **Chữ:** `GOAL.text.left*`, `addSum`, `addAll` (admin › Trang chọn lộ trình › Chữ kết quả).
 - **Kiểm:** `node scripts/da-mua-test.js` (`--khach` chỉ chạy phần khách).
+- **Giờ cần học trên từng thẻ tốc độ** (anh 23/12/2026): mỗi chặng ở mỗi tốc độ có tổng giờ thiết kế (`COURSES[].hours`, admin › Soạn › khóa › Tổng số giờ thiết kế; trống thì lấy số bài nhân giờ mỗi bài). Có ngày thi thì thẻ ghi cần học mấy giờ mỗi ngày (`speeds[].needH`); chưa có ngày thi thì ghi xong sau mấy tuần. App khuyên tốc độ gần số giờ học viên học được nhất. `perDay` là nhịp chương trình khuyên. Chữ `GOAL.text.per*`.
+- **Khả năng đạt** (anh 23/12/2026): `A.goalOdds(R, G, real)`, số ở `GOAL.odds` (admin › Trang chọn lộ trình): chỉ học app 75, gói Mentor cộng thêm. Đều là SỐ TẠM. Đang bán thật mà `tam` còn bật thì chế độ `help`: chỉ nêu gói giúp gì. Web nhận cờ `real` qua `sync-from-app.js`.
+- **Số bài học thay số buổi** ở kết quả tư vấn: "72 bài học, 4 đề thi thử, tối thiểu 156 giờ". Lớp có giáo viên vẫn ghi buổi.
+- **Mời lên mức cao hơn** chỉ khi học được `RULES.askUpPct` (70%) chương trình; khóa hết hạn thì nút chính là Gia hạn; khóa còn hạn xếp trước.
+- **Icon Zalo** `A.icon.zalo` (util.js), cùng hình với web. **Đơn đang chọn dở** giữ cả gói Mentor, chấm bài, module (`coDraft`).
 
-=======
 ## Cách bán 23/12/2026 (anh chốt)
 
 - **Khóa app theo tháng:** tháng đầu 199.000đ (VSTEP, APTIS), 229.000đ (TOEIC). Mỗi tháng mua thêm giảm thêm 4% trên cả tổng, nhiều nhất 45%. 1 đến 12 tháng: 199, 382, 549, 700, 836, 955, 1.059, 1.146, 1.218, 1.274, 1.313, 1.337 nghìn. Làm tròn tới nghìn đồng; mua nhiều tháng không bao giờ thấp tiền hơn mua ít.
@@ -1582,4 +1585,3 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
 - **Mentor theo ngày, tuần, tháng** (`A.MENTOR_UNITS`, GIÁ TẠM): giá đơn vị đầu và mức giảm cho mỗi đơn vị mua thêm. "Theo buổi" đổi thành "theo ngày" ở mọi chỗ vì app trừ theo ngày.
 - **Học 1-1** (`A.TUTOR`, SỐ TẠM): giá theo từng đầu ra, có cam kết đầu ra, kèm ngày hỏi Mentor ngoài giờ, tặng app. Nút là nhắn tư vấn viên.
 - Kiểm: `scripts/ban-test.js` (giá, ngày đầu, ngày cuối, ngày sau chiến dịch, khóa giá đơn, gói chung, tài khoản cũ, gia hạn).
->>>>>>> origin/main

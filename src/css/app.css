@@ -5150,3 +5150,5 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .gl-or{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline;margin-top:10px;font-size:14px}.gl-or>b{font-size:17px}.gl-or.on>b{font-size:22px;color:var(--grnI)}.gl-or .gl-meter{grid-column:1/-1;display:block;height:8px;margin:0;border-radius:99px;background:var(--line);overflow:hidden}.gl-or .gl-meter b{display:block;height:100%;border-radius:99px;background:var(--faint)}.gl-or.on .gl-meter b{background:var(--grnI)}
 .gl-odds ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;line-height:1.5}.gl-odds li{display:flex;gap:8px}.gl-odds li svg{flex:none;margin-top:3px;color:var(--grnI)}.gl-odds .gl-hint{font-size:13px;margin-top:10px}
 .gl-paces .gl-per{color:var(--ink)!important;font-weight:600}
+/* Hàng nút ở kết quả tư vấn: mọi nút cao bằng nhau, kể cả khi xuống dòng (anh 23/12/2026) */
+.gl-res .gl-buy .gl-acts>.btn{min-height:50px}

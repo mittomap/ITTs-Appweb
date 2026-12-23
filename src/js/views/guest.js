@@ -357,7 +357,7 @@
     },
     mount() { try { const st = state().step; if (!history.state || history.state.gx !== st) history.replaceState(Object.assign({}, history.state, { gx: st }), ''); } catch (e) { /* bỏ qua */ } removeEventListener('popstate', gxPop); addEventListener('popstate', gxPop); },
     unmount() { removeEventListener('popstate', gxPop); },
-    onChange(e) { if (!e.target.dataset || !e.target.dataset.gadd) return undefined; const ui = A.goalUI(), r = ui.change(e); ui.keep(); return r; }, /* khối Bạn muốn thêm gì không */
+    onChange(e) { if (!e.target.dataset || !(e.target.dataset.gadd || e.target.dataset.gr === 'gmq')) return undefined; const ui = A.goalUI(), r = ui.change(e); ui.keep(); return r; }, /* khối Bạn muốn thêm gì không */
     onInput: moInput,
     onClick(b) {
       const top = () => { const el = document.querySelector('.gx-qcol, .gx-res'); if (el && el.getBoundingClientRect().top < 0) scrollTo({ top: 0 }); };

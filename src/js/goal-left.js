@@ -15,7 +15,8 @@
     /* Học nhanh hơn cho kịp hạn: mức giờ nhỏ nhất trong các nút chọn đủ để xong trong số ngày còn lại; không có mức nào thì không nói */
     const du = R.days || 6, tuan = Math.floor(con / 7), stops = ((A.GOAL || {}).hpdOptions || [0.5, 1, 1.5, 2, 3]).map(Number).filter((x) => x > +R.hpd).sort((a, b) => a - b), tong = (R.ownW || R.weeks) * du * R.hpd;
     const gio = thieu && tuan > 0 ? stops.find((h) => Math.ceil(tong / (h * du) - 1e-9) <= tuan) || 0 : 0;
+    const tre = +R.W > 0 && (R.ownW || R.weeks) > +R.W; /* xong sau ngày thi: chọn đủ giờ hoặc dời ngày thi trước, chưa vội nói đủ hạn hay mời gia hạn */
     const st = !con ? 'het' : thieu ? 'thieu' : 'du', V = { con, can, thieu, thang, kythi: R.exam, gio: gio ? A.goalHm(gio) : '' };
-    return { st, du: st === 'du', conNgay: con, canNgay: can, thieuNgay: thieu, thang, gio, cau: A.goalLeftTx(st, V), nhanh: gio ? A.goalLeftTx('nhanh', V) : '' };
+    return { st, du: st === 'du', conNgay: con, canNgay: can, thieuNgay: thieu, thang, gio, tre, cau: A.goalLeftTx(tre && st !== 'het' ? 'tre' : st, V), nhanh: gio && !tre ? A.goalLeftTx('nhanh', V) : '' };
   };
 })(window.App);
