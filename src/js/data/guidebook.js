@@ -109,13 +109,13 @@
           I('Tim và combo', 'Mỗi phần có 5 tim, mỗi lần sai mất một tim. Câu có nhiều ý mà đúng phần lớn thì vẫn giữ tim và được điểm từng ý. Đúng liền 3 câu, bạn được combo và cộng thêm XP. Mini-test và bài kiểm tra không trừ tim.', 'css:.qtop'),
           I('Hỏi Mentor câu này, Phản ánh', 'Nếu đọc giải thích mà vẫn chưa hiểu, bạn bấm Hỏi Mentor. App gửi kèm câu đang làm và đáp án bạn chọn. Nếu thấy đề hoặc đáp án bị sai, bạn bấm Phản ánh.', 'ask-mentor'),
           I('Sổ tay, Câu sai', 'Từ mới, ngữ pháp và câu sai của bài học nằm ở đây để bạn ôn lại.', 'lesson-notes'),
-          I('Tiến độ bài học', 'Số phần đã xong trên tổng số phần của bài học. Vòng tròn là phần trăm câu đã làm.', 'text:Xong ')
+          I('Tiến độ bài học', 'Số phần đã xong trên tổng số phần của bài học. Vòng tròn là phần trăm câu đã làm.', 'css:.l-top .ring')
         ], 'Khi bạn gặp một dạng câu lần đầu, bé sẽ chỉ cách làm ngay trên câu đó. Bấm Đã hiểu để ẩn.', '#/khoa-hoc/vstep-b1/buoi-4'),
       P(H, 'Khóa học và bài học', 'dang-hoat-dong', 'Các dạng câu trong bài học',
         'Mỗi màn là một câu và luôn ghi rõ bạn cần làm gì. Lần đầu gặp dạng mới, bạn sẽ thấy lời hướng dẫn của bé ngay trên câu.', [
           I('Nhãn dạng câu', 'Cho biết dạng câu. Bấm dấu hỏi cạnh nhãn để xem lại cách làm.', 'css:.qb .tag.up'),
           I('Lời thoại, bài nghe', 'Bạn bấm nút phát để nghe và đổi tốc độ 1x, 0.75x nếu cần. Khi luyện, bạn nghe lại bao nhiêu lần cũng được.', ''),
-          I('Bài nhiều câu', 'Bạn chọn đáp án cho từng câu và bấm số để chuyển câu. Nếu thoát giữa chừng, các câu đã chọn vẫn còn. Làm xong, bạn bấm Kiểm tra để chấm bài và xem giải thích.', 'text:Bấm số câu'),
+          I('Dãy số câu', 'Bấm một số để sang câu đó. Bài đọc, bài nghe có nhiều câu thì bài luôn nằm cạnh từng câu. Bạn thoát giữa chừng, các câu đã làm vẫn còn.', 'css:.sq'),
           I('Thẻ từ, lý thuyết, gõ, nối, sắp xếp', 'Với thẻ từ, bạn bấm để lật xem nghĩa. Sau phần lý thuyết có câu kiểm tra. Các bài gõ đáp án, nối cặp, sắp xếp câu đều được chấm ngay.', ''),
           I('Speaking, Writing', 'Speaking có chỗ soạn bài trước khi nói (không bắt buộc, không tính giờ), có đồng hồ, ghi âm nếu trình duyệt cho phép, tự chấm theo tiêu chí. Writing đếm số từ, có bài mẫu và tiêu chí tự chấm.', '')
         ], 'Nếu đọc giải thích mà vẫn chưa hiểu, bạn bấm Hỏi Mentor câu này ở góc câu hỏi.', '#/khoa-hoc/vstep-b1/buoi-4'),

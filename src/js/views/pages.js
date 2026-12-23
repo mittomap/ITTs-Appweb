@@ -83,7 +83,7 @@
   document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('.side a, .tabbar a'); if (!a || !/khoa-hoc\/?$/.test(a.getAttribute('href') || '') || !A.loc || A.loc.hash !== '#/khoa-hoc') return; const t = document.querySelector('[data-ctab="own"]'); if (t && A.COURSES.some((c) => c.owned)) t.click(); }, true);
   /* Mở bộ tư vấn từ khối trên cùng thì thêm một mục lịch sử: nút Quay lại (trình duyệt, điện thoại) đóng bộ tư vấn, về các khóa đang học */
   window.addEventListener('popstate', () => { if (A.loc && A.loc.hash === '#/khoa-hoc' && A.reroute && document.querySelector('#view [data-ctab]')) { const want = (history.state || {}).ctab === 'goal', on = !!document.querySelector('#view [data-ctab="own"]'); if (want !== on) A.reroute(); if (A._veDau) { A._veDau = 0; scrollTo(0, 0); setTimeout(() => scrollTo(0, 0), 60); } } }); /* _veDau: vừa nhận lộ trình, về đầu trang để thấy đúng thẻ khóa mới (trình duyệt tự trả chỗ cuộn cũ nên làm lại sau 60ms) */
-  A.didSes = (id) => { const L = store.get().lessons[id] || {}; return !!L.done || Object.values(L.parts || {}).some(A.daLam); };
+  A.didSes = (id) => { const L = store.get().lessons[id] || {}; return !!L.done || Object.values(L.parts || {}).some(A.phanCoBai); };
   A.lastWork = () => {
     const st = store.get(), ls = st.lastLesson, of = (id) => (A.courseOfSession ? A.courseOfSession(id) : ''); if (!ls) return '';
     const on = A.didSes, D = Object.keys(st.lessons).filter((id) => (st.lessons[id] || {}).did && of(id)).sort((a, b) => st.lessons[b].did - st.lessons[a].did)[0];
@@ -744,7 +744,7 @@
   const lessonSkill = (sessions) => {
     const out = { listening: [0, 0], reading: [0, 0], writing: [0, 0], speaking: [0, 0] };
     const map = (q) => A.qt && (A.qt.EXT[q.kind] || {}).skill ? A.qt.EXT[q.kind].skill : q.kind === 'speak' || q.kind === 'ar' ? 'speaking' : q.kind === 'write' ? 'writing' : q.audio || q.kind === 'dialogue' ? 'listening' : 'reading';
-    sessions.forEach((s) => { const L = store.get().lessons[s.id] || {}, parts = L.parts || {}; s.parts.forEach((p, pi) => p.pages.forEach((q, gi) => { if (A.bestRes(parts[pi])[gi] == null) return; /* chỉ tính câu đã làm: chưa học tới thì không kéo % xuống */ const k = map(q); out[k][1]++; out[k][0] += A.ptOf(A.bestRes(parts[pi])[gi], A.bestPt(parts[pi])[gi]); })); });
+    sessions.forEach((s) => { const L = store.get().lessons[s.id] || {}, parts = L.parts || {}; s.parts.forEach((p, pi) => p.pages.forEach((q, gi) => { const ps = parts[pi], k = map(q); if (A.bestRes(ps)[gi] == null) { /* chỉ tính câu đã làm: chưa học tới thì không kéo % xuống; bài nhiều câu làm dở tính theo phần đã làm */ const z = A.nhieuCau(q) && ((ps || {}).qn || {})[gi]; if (z) { out[k][1] += (z[1] - ((ps.qb || {})[gi] || []).length) / z[1]; out[k][0] += z[0] / z[1]; } return; } out[k][1]++; out[k][0] += A.ptOf(A.bestRes(parts[pi])[gi], A.bestPt(parts[pi])[gi]); })); });
     return out;
   };
   /* Dòng lịch sử mở lại được bài: đề luyện có bài đã nộp (chỉ lần gần nhất của đề), đề thi thử, đề Tổng hợp mở màn kết quả của đề */
@@ -773,7 +773,7 @@
           const mocks = st.tests.filter((t) => { if (t.skill !== 'mock' || t.score10 == null || t.phan) return false; const M = A.MOCKS.find((x) => x.id === t.id); return M ? A.examOf(M) === c.exam : c.exam === 'VSTEP'; });
           kC = `<div class="card kpi"><small>Hoàn thành ${esc(A.courseName(c))}</small><b>${pct}%</b><div class="bar"><i style="width:${pct}%"></i></div><small>${done}/${tot} bài${S.length ? '' : ' · bài học đang soạn'}</small></div>`;
           if (hasM) kM = `<div class="card kpi"><small>Thi thử ${c.exam} gần nhất</small><b>${mocks.length ? A.num1(mocks[0].score10) : '—'}</b><small>${mocks.length ? mocks.length + ' lần thi' : esc(A.uiTx(st.tests.some((t) => { const M = t.skill === 'mock' && t.phan && A.MOCKS.find((x) => x.id === t.id); return M && A.examOf(M) === c.exam; }) ? 'kpMkPhan' : 'kpMk0'))}</small></div>`;
-          skills = `<section class="card pad stack pg-sk"><h3 class="pg-h3">Kỹ năng trong bài học ${esc(A.courseName(c))}</h3><p class="muted pg-note">Tỷ lệ đúng trong những hoạt động bạn đã làm.</p>${S.length ? skillRows(lessonSkill(S)) : '<p class="muted">Chặng này chưa mở bài nào. Số liệu sẽ hiện khi bạn bắt đầu học.</p>'}</section>`;
+          skills = `<section class="card pad stack pg-sk"><h3 class="pg-h3">Kỹ năng trong bài học ${esc(A.courseName(c))}</h3><p class="muted pg-note">Tỷ lệ đúng trong những câu bạn đã làm.</p>${S.length ? skillRows(lessonSkill(S)) : '<p class="muted">Chặng này chưa mở bài nào. Số liệu sẽ hiện khi bạn bắt đầu học.</p>'}</section>`;
         }
         const kP = !hasP || (c && avg == null) ? '' : `<div class="card kpi"><small>Điểm luyện tập ${esc(exP)} trung bình</small><b>${avg == null ? '—' : A.num1(avg)}</b><small>${avg == null ? 'Chưa làm đề nào' : /* đề luyện từng kỹ năng, đề rút gọn: chỉ nói điểm, không quy ra bậc cả bài thi */ pt.length + ' đề'}</small></div>`;
         /* Tỷ lệ đậu chỉ tính cho VSTEP (A.passOdds): khóa APTIS thì không hiện. Tab khóa nằm ngay trên các ô nó điều khiển, tách khỏi ô tỷ lệ đậu (theo trình độ mục tiêu ở Hồ sơ) */

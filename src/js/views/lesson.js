@@ -169,7 +169,7 @@
     const scoreOf = (pi) => { const ps = PS(pi), T = S.parts[pi].pages.length; return A.resPts(ps) / T; };
     const EPS = 1e-9; /* cộng phân số của câu đúng một phần có thể lệch vài phần tỷ */
     /* Phần đã làm rồi thì không bao giờ hiện khóa, dù phần trước chưa đạt mốc */
-    const touched = (pi) => pi < NP && A.daLam(L.parts[pi]);
+    const touched = (pi) => pi < NP && A.phanCoBai(L.parts[pi]);
     const unlocked = (pi) => A.sesFree(sid) || pi === 0 || scoreOf(pi - 1) >= PASS - EPS || touched(pi) || (pi === NP && !!L.done);
     /* Sidebar dạng cây: các buổi › từng phần › thanh tiến trình chia theo trang */
     const openSes = new Set([sid]);

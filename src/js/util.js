@@ -60,7 +60,7 @@ window.App = window.App || {};
   /* Kết quả đang ghi nhận của một phần buổi học. Đang "Làm lại cả phần" thì kết quả cũ cất ở ps.top và vẫn là kết quả ghi nhận
      cho mở khóa phần sau, tiến độ buổi/khóa, trang Tiến độ; làm xong lượt mới học viên chọn dùng kết quả nào (docs/10 mục 27). */
   /* Phần đã làm ít nhất một câu, kể cả bài nhiều câu mới làm dở (chưa có ps.res) */
-  A.daLam = (ps) => !!ps && (Object.keys(A.bestRes(ps)).length > 0 || Object.keys(ps.qn || {}).length > 0);
+  A.phanCoBai = (ps) => !!ps && (Object.keys(A.bestRes(ps)).length > 0 || Object.keys(ps.qn || {}).length > 0);
   A.bestRes = (ps) => (!ps ? {} : (A.rsMig(ps), ps.top || ps.res || {}));
   /* Chấm từng phần (docs/02): hoạt động chưa đúng hết cất số ý đúng ở ps.pt[gi] = [đúng, tổng ý] (lần cũ khi đang làm lại: ps.topPt); ps.res vẫn chỉ đúng / sai.
      bestPt = phần điểm từng phần của kết quả đang ghi nhận. ptOf = điểm một hoạt động 0..1. resPts = tổng điểm một phần. ptTxt = in ra: bỏ số lẻ thừa, làm tròn xuống, dấu phẩy.
@@ -79,7 +79,7 @@ window.App = window.App || {};
   /* Số thứ tự màn (câu) trong phần, đếm từ 1: số học viên thấy trên dãy ô */
   A.sttMan = (p, gi, i) => p.pages.slice(0, gi).reduce((t, q) => t + A.soMan(q), 0) + (i || 0) + 1;
   /* Số câu trong một hoạt động; nq: nội dung chưa tải về (scripts/chia-goi.js) */
-  A.qCount = (q) => (q.kind === 'tvideo' ? A.tvCount(q) : q.kind !== 'passage' ? 1 : q.qs ? q.qs.length : q.nq || 0);
+  A.qCount = (q) => (q.kind === 'tvideo' ? A.tvCount(q) : q.kind !== 'passage' ? 1 : (q.qs && q.qs.length) || q.nq || 0); /* chưa tải: qs rỗng, nq vẫn có */
   /* Bài giảng video: số lần dừng hỏi trên mạch chính (trả lời đúng hết). Cùng đường đi với main() của views/tvideo.js, để ở đây vì Trang chủ, Lộ trình đếm câu khi chưa tải trình phát */
   A.tvCount = (q) => {
     const S = Array.isArray(q.segs) ? q.segs : null, seen = new Set(); if (!S) return q.nq || 1;
