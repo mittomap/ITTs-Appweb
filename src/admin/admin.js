@@ -791,7 +791,7 @@
   }
   /* Bảng giá: đang bán theo tháng thì giá thật nằm ở Trang chọn lộ trình; hiện ngay giá đang bán và nút tới đúng ô */
   /* Việc hay gặp của nhân viên: [tên việc, đường dẫn, nằm ở đâu, các cách gọi khác]. Dùng ở Tổng quan và ô tìm */
-  const VIEC = () => [['Học viên quên mật khẩu', secHref('orders'), 'Đơn chuyển khoản, cuối trang', ['Cấp mật khẩu tạm']], ['Xác nhận đơn chuyển khoản', secHref('orders'), 'Bán hàng', ['đã nhận tiền', 'mở khóa cho học viên']],
+  const VIEC = () => [['Học viên quên mật khẩu', secHref('orders'), 'Đơn chuyển khoản, cuối trang', ['Cấp mật khẩu tạm']], ['Cấp khóa cho học viên học 1-1', secHref('orders'), 'Đơn chuyển khoản, cuối trang', ['cấp ngày Mentor', 'học bổng', 'đền bù', 'tặng khóa']], ['Xác nhận đơn chuyển khoản', secHref('orders'), 'Bán hàng', ['đã nhận tiền', 'mở khóa cho học viên']],
     ['Sửa giá', enc('GOAL', ['mPrice']), 'Giá theo tháng', ['đổi giá', 'học phí', 'bảng giá']], ['Đặt chiến dịch ưu đãi', secHref('CAMPS'), 'Bán hàng', ['khuyến mãi', 'giảm giá', 'ưu đãi 3, 6, 12 tháng']], ['Sửa giá Mentor', secHref('mentor'), 'Bảng giá', ['giá mentor theo ngày, tuần, tháng']], ['Sửa giá học 1-1', secHref('TUTOR'), 'Bảng giá', ['cam kết đầu ra', 'lớp 1-1']], ['Sửa chữ trên app', secHref('uitext'), 'Trải nghiệm học viên', ['sửa chữ', 'đổi chữ', 'sửa câu chữ']],
     ['Xem ai đã sửa gì', secHref('history'), 'Lịch sử thay đổi', ['quay về bản trước', 'hoàn tác', 'lịch sử']], ['Đưa bản nháp lên app', secHref('publish'), 'Xuất bản', ['xuất bản', 'đăng lên app']]];
   const moPrice = () => { const G = W.GOAL || {}, P = G.mPrice || {}; if (G.mOn === false || !Object.keys(P).length) return '';
