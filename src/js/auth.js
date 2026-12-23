@@ -102,7 +102,7 @@
      Lưu trên máy (itts-demo-own); admin, dùng thử giữ như cũ: đủ mọi kỳ thi (RULES.demoAll), tắt demoAll thì chỉ VSTEP */
   const EXS = ['VSTEP', 'APTIS', 'TOEIC'], OWNK = 'itts-demo-own';
   A.demoOwnSaved = () => { try { const v = JSON.parse(lg(OWNK)); return Array.isArray(v) ? EXS.filter((x) => v.includes(x)) : null; } catch (e) { return null; } };
-  A.demoOwn = () => { if (!sample) return []; const all = A.rule && A.rule('demoAll') === false ? ['VSTEP'] : EXS.slice(), v = who === 'demo' ? A.demoOwnSaved() : null; return (v || all).filter((x) => ((A.EXAMS || {})[x] || {}).on !== false); };
+  A.demoOwn = () => { if (!sample) return []; const all = A.rule && A.rule('demoAll') === false ? ['VSTEP'] : EXS.slice(), v = who === 'demo' ? A.demoOwnSaved() : null; return (v ? (A.goalPack && all.length > 1 ? [...new Set([].concat(...v.map((x) => A.goalPack(A.GOAL, x))))] : v) : all).filter((x) => ((A.EXAMS || {})[x] || {}).on !== false); };
   A.demoWait = () => who === 'demo' && sg(DT) === 'hoi' && !window.ITTS_ADMIN; /* đăng nhập demo rồi mà chưa chọn khóa */
   A.demoWaitEnd = () => sset(DT, 'xong');
   A.demoOwnSet = (L) => ls(OWNK, JSON.stringify(EXS.filter((x) => (L || []).includes(x))));

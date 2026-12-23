@@ -12,7 +12,9 @@ const TEN_CU = [
   [/Chấm Mock test/i, 'Chấm, chữa đề thi thử 1-1'],
   [/Chơi thử/, 'Học thử'],
   [/(giao diện|nền|chế độ|chọn) (tối|sáng \/ tối|sáng hay tối)(?! đa)/i, 'app, web luôn nền sáng, không còn nút đổi'],
-  [/tiết kiệm \d+ ?%/i, 'không nhắc mức tiết kiệm khi mua nhiều tháng']
+  [/tiết kiệm \d+ ?%/i, 'không nhắc mức tiết kiệm khi mua nhiều tháng'],
+  [/Mentor theo buổi|[Cc]ombo \d+ buổi/, 'Mentor theo ngày, tuần, tháng'],
+  [/đổi trong 7 ngày|Lộ trình (?:VSTEP|APTIS) \d+ tháng|gói của một kỳ thi/, 'một học phí học được cả VSTEP và APTIS (Gói VSTEP và APTIS), đổi mục tiêu lúc nào cũng được']
 ];
 const tenCu = (t) => TEN_CU.filter(([re]) => re.test(t)).map(([re, moi]) => `"${(t.match(re) || [''])[0]}" → ${moi}`);
 

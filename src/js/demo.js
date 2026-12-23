@@ -297,10 +297,10 @@
   const MOI = 'moi';
   A.demoOwnAsk = (must) => {
     if (!A.auth || A.auth.who !== 'demo' || !A.dialog) return;
-    const tx = (k) => A.uiTx(k, {}), esc = A.esc, EX = ['VSTEP', 'APTIS', 'TOEIC'].filter((x) => ((A.EXAMS || {})[x] || {}).on !== false), cur = own();
-    let pick = must ? [] : cur.length ? cur.slice() : [MOI];
+    const tx = (k) => A.uiTx(k, {}), esc = A.esc, ON = ['VSTEP', 'APTIS', 'TOEIC'].filter((x) => ((A.EXAMS || {})[x] || {}).on !== false), nhom = (x) => ON.filter((y) => A.packSame(x, y)), EX = ON.filter((x) => nhom(x)[0] === x) /* mỗi gói một thẻ: VSTEP và APTIS chung */, cur = own();
+    let pick = must ? [] : cur.length ? EX.filter((x) => nhom(x).some((y) => cur.includes(y))) : [MOI];
     const mau = (x) => { const c = String(((A.EXAMS || {})[x] || {}).color || ''); return /^#[0-9a-f]{3,8}$/i.test(c) ? c : 'var(--ink2)'; };
-    const card = (x) => `<button type="button" class="card pad er-opt do-opt" data-doex="${x}" style="--ex:${mau(x)}" aria-pressed="${pick.includes(x)}"><span class="do-ck" aria-hidden="true">${A.icon.check(16)}</span><b>${x === MOI ? esc(tx('demoOwnMoiT')) : x}</b><span class="muted">${esc(tx(x === MOI ? 'demoOwnMoi' : 'demoOwn' + x))}</span></button>`;
+    const card = (x) => `<button type="button" class="card pad er-opt do-opt" data-doex="${x}" style="--ex:${mau(x)}" aria-pressed="${pick.includes(x)}"><span class="do-ck" aria-hidden="true">${A.icon.check(16)}</span><b>${x === MOI ? esc(tx('demoOwnMoiT')) : esc(A.packName(x))}</b><span class="muted">${esc(x === MOI ? tx('demoOwnMoi') : nhom(x).map((y) => (nhom(x).length > 1 ? y + ': ' : '') + tx('demoOwn' + y).replace(/^./, (c) => (nhom(x).length > 1 ? c.toLowerCase() : c))).join('. '))}</span></button>`;
     const nut = () => { const ok = document.querySelector('.dlg-do [data-dlg="1"]'); if (ok) ok.disabled = !pick.length; };
     const tg = (e) => { const b = e.target.closest && e.target.closest('[data-doex]'); if (!b) return; const x = b.dataset.doex;
       pick = pick.includes(x) ? pick.filter((y) => y !== x) : x === MOI ? [MOI] : pick.filter((y) => y !== MOI).concat(x);
@@ -312,8 +312,8 @@
       document.removeEventListener('click', tg, true);
       if (r === 'out') return A.auth.logout();
       if (r !== true || !pick.length) return; /* mở từ Hồ sơ rồi đóng: giữ lựa chọn đang có */
-      const L = pick.filter((x) => x !== MOI);
-      A.demoOwnSet(L.concat(L.length ? (A.demoOwnSaved() || []).filter((x) => !EX.includes(x)) : [])); /* giữ kỳ thi admin đang tắt, bật lại thì có lại */
+      const L = [].concat(...pick.filter((x) => x !== MOI).map(nhom));
+      A.demoOwnSet(L.concat(L.length ? (A.demoOwnSaved() || []).filter((x) => !ON.includes(x)) : [])); /* giữ kỳ thi admin đang tắt, bật lại thì có lại */
       A.demoWaitEnd();
       /* Khung hỏi "sở hữu khóa nào" thì vào app phải đúng như vậy: đổi lựa chọn, hoặc lần trước đã mua thử thêm khóa, thì dựng lại từ đầu, bỏ cả câu trả lời tư vấn và bài làm dở */
       const S = store.get(), doi = own().join('.') !== cur.join('.'), muaThu = must && ((S.ownedCourses || []).length || ((S.account || {}).items || []).some((x) => !x.demo));

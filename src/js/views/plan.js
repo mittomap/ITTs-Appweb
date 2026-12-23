@@ -276,7 +276,7 @@
         : soonN() ? `<p class="pl-ok">${icon.info ? icon.info(15) : icon.check(15)}<span>${U('plSoon')}</span></p>`
         : `<p class="pl-ok">${icon.check(15)}<span>Kịp lộ trình với ${hm(minsOf(pl))} mỗi ngày, ${pl.wd.length} ngày một tuần.${pj.over.length ? ' ' + U('plOverTest') : ''}</span></p>`;
       /* Khóa hết hạn trước ngày thi: báo từ bây giờ, không đợi tới lúc hết hạn */
-      const uE = A.units().filter((u) => !u.wait && u.left > 0 && (u.bundle || (A.findCourse(u.cid) || {}).exam) === ex0).sort((a, b) => b.end - a.end)[0], lack = uE ? Math.ceil((+exam - +uE.end) / 864e5) : 0;
+      const uE = A.units().filter((u) => !u.wait && u.left > 0 && (u.exams || []).includes(ex0)).sort((a, b) => b.end - a.end)[0], lack = uE ? Math.ceil((+exam - +uE.end) / 864e5) : 0;
       const lackNote = lack > 0 ? `<p class="pl-warn pl-exp">${icon.clock(15)}<span>${U('plLack', { ngay: A.fmtDate(uE.end), n: lack })}</span><button class="btn btn-sm b-o" data-renew="${esc(uE.cid || 'app')}">${U('plExpBtn')}</button></p>` : '';
       /* Thời lượng buổi học đã chỉnh theo nhịp học thật (xem pace.js) */
       const pf = A.pace ? A.pace.factor() : 1;

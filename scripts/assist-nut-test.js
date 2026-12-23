@@ -44,7 +44,7 @@ const grid = async (b, opt, who, K, Qs) => {
 const flow = async (b, opt, who) => {
   const U = await mk(b, opt, who), g = who === 'khách'; let r, s;
   /* Câu nối tiếp không nhắc tên kỳ thi */
-  await U.fresh(g ? '#/khoa-hoc' : '#/'); await U.ask('Lộ trình TOEIC gồm những chặng nào?'); r = await U.ask('còn học phí thì sao?'); check(/TOEIC/.test(r.t) && !/VSTEP|APTIS/.test(r.t), U.T + 'hỏi tiếp học phí vẫn là TOEIC', r); s = await U.press('.as-go button >> nth=0'); land(U, s, 'TOEIC', 'câu nối tiếp học phí');
+  await U.fresh(g ? '#/khoa-hoc' : '#/'); await U.ask('Lộ trình TOEIC gồm những chặng nào?'); r = await U.ask('còn học phí thì sao?'); check(/^Học phí TOEIC/.test(r.t) && !/VSTEP và APTIS:/.test(r.t), U.T + 'hỏi tiếp học phí vẫn là TOEIC', r); s = await U.press('.as-go button >> nth=0'); land(U, s, 'TOEIC', 'câu nối tiếp học phí');
   r = await U.ask('3 tháng thì sao'); check(/TOEIC 3 tháng/.test(r.t), U.T + 'hỏi tiếp 3 tháng vẫn là TOEIC', r); r = await U.ask('có học thử không'); check(/TOEIC/.test(r.t), U.T + 'hỏi tiếp học thử vẫn là TOEIC', r); s = await U.press('.as-go button >> nth=0'); land(U, s, 'TOEIC', 'câu nối tiếp học thử');
   r = await U.ask('còn aptis thì sao'); check(/APTIS/.test(r.t) && !/TOEIC/.test(r.t), U.T + 'đổi sang APTIS thì theo APTIS', r);
   /* Đang đứng sẵn đúng trang */
@@ -55,7 +55,7 @@ const flow = async (b, opt, who) => {
   /* Tự bấm đổi tab kỳ thi rồi hỏi tiếp: theo tab vừa bấm; bấm lại nút cũ vẫn mở được; câu mơ hồ không đoán bừa (người duyệt 22/12/2026) */
   await U.fresh('#/'); await U.ask('học phí TOEIC'); await U.press('.as-go button >> nth=0'); if (U.ph) await U.p.waitForTimeout(100); await U.p.evaluate(() => document.querySelector('[data-gtex=APTIS],[data-gq=exam][data-gv=APTIS]').click()); await U.open();
   await U.p.locator('.as-go button[data-g=gia]').first().click(); await U.p.waitForTimeout(500); s = await U.see(); land(U, s, 'TOEIC', 'tự đổi tab rồi bấm lại nút của bé'); await U.p.evaluate(() => document.querySelector('[data-gtex=APTIS],[data-gq=exam][data-gv=APTIS]').click());
-  r = await U.ask('3 tháng bao nhiêu'); check(/APTIS 3 tháng/.test(r.t), U.T + 'tự đổi tab APTIS rồi hỏi giá: theo APTIS', r); r = await U.ask('cái này bao nhiêu'); check(/^Học phí APTIS/.test(r.t), U.T + 'cái này bao nhiêu = học phí kỳ thi đang nói', r); r = await U.ask('còn cái kia thì sao'); check(!/^Bài thi|^Học phí/.test(r.t), U.T + 'câu mơ hồ thì không đoán', r);
+  r = await U.ask('3 tháng bao nhiêu'); check(/APTIS 3 tháng/.test(r.t), U.T + 'tự đổi tab APTIS rồi hỏi giá: theo APTIS', r); r = await U.ask('cái này bao nhiêu'); check(/^Học phí VSTEP và APTIS/.test(r.t), U.T + 'cái này bao nhiêu = học phí kỳ thi đang nói', r); r = await U.ask('còn cái kia thì sao'); check(!/^Bài thi|^Học phí/.test(r.t), U.T + 'câu mơ hồ thì không đoán', r);
   if (!g) { await U.fresh('#/chon-lo-trinh/vstep'); await U.p.locator('[data-gq=exam][data-gv=APTIS]').click(); r = await U.ask('1 tháng bao nhiêu'); check(/APTIS 1 tháng/.test(r.t) && r.b.every((x) => /APTIS/.test(x[1])), U.T + 'chat trống, tab APTIS đang sáng: giá và nút theo APTIS', r);
     r = await U.p.evaluate(() => App.assistReply('học thử VSTEP').text); check(!/\d+ đề luyện/.test(r), U.T + 'đã có gói thì không nói số đề học thử', r);
     await U.fresh('#/chon-lo-trinh/vstep'); await U.ask('học phí vstep b2'); s = await U.press('.as-go button >> nth=0'); check(s.goal === 'B2', U.T + 'đang ở trang tư vấn, hỏi B2 thì chọn B2', s); }
