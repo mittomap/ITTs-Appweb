@@ -65,6 +65,9 @@ function mentorRoute(e) {
   if ((/^mentor_ord_(list|paid|off|back|lack|refund)$/.test(act0) || /^mentor_hoi_(list|del|clear|rplist|rpset|rpdel)$/.test(act0)) && !(typeof afiAdminOk === 'function' ? afiAdminOk(p.key) : (mqProp('MENTOR_KEY').length >= 8 && String(p.key || '') === mqProp('MENTOR_KEY')))) { Utilities.sleep(1200); return mqOut({ ok: false, error: 'key' }); }
   /* Mở app: đọc tài khoản học viên không cần giữ khóa ghi (tk.gs); trả null khi phải ghi */
   if (act0 === 'mentor_tk_get' && typeof tkQuick === 'function') { try { var tq = tkQuick(p); if (tq) return mqOut(tq); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
+  /* Hỏi thử máy chủ và xem hàng chờ mà không có gì phải ghi: trả lời ngay, không xếp hàng chờ khóa ghi. Trước đây mọi máy đang mở app đều chờ chung một khóa,
+     đông người là quá 12 giây, app học viên tưởng mất máy chủ (anh báo 23/12/2026) */
+  if (act0 === 'mentor_ping' || act0 === 'mentor_state') { try { var mq0 = act0 === 'mentor_ping' ? mqHandle(p) : mqStateQuick(p); if (mq0) return mqOut(mq0); } catch (err) { /* lỗi lúc đọc nhanh: đi đường thường bên dưới */ } }
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return mqOut({ ok: false, error: 'busy' });
   try {
@@ -645,6 +648,18 @@ function mqHandle(p) {
   /* Nhận lượt cuối: lj.ok = người này còn vào hàng chờ được; lj.was = đã bị từ chối trước đó (để báo khi có chỗ) */
   if (!admin && owner) { var lN = mqLateRoom(S, C, now); mqLateTidy(S, now, lN); res.lj = { ok: mqLateCan(S, owner, lN), was: (S.late || []).some(function (x) { return x.owner === owner; }), end: mqHoursEnd(C, now) }; }
   mqSave(S, ch);
+  return mqRes(res, S, C, now, owner, admin);
+}
+/* Học viên xem hàng chờ (mentor_state): chỉ đọc bộ nhớ đệm. Có việc phải ghi (qua ngày, tới giờ gọi, hết lượt, học viên đang trong phòng báo có mặt, danh sách bị từ chối cuối ca)
+   hoặc bộ nhớ đệm trống thì trả null để đi đường có khóa */
+function mqStateQuick(p) {
+  var owner = mqOwner(p.uid), c = CacheService.getScriptCache().get('mq_state'); if (!owner || p.here || !c) return null;
+  var S = JSON.parse(c), C = mqCfg(), now = Date.now(), ch = {}; S.live = S.live || {}; MQ_LIVE = S.live;
+  if (S.fresh || S.day !== mqDay(now) || (S.late || []).length) return null;
+  mqTick(S, C, ch); if (Object.keys(ch).length) return null;
+  return mqRes({ ok: true, lj: { ok: mqLateCan(S, owner, mqLateRoom(S, C, now)), was: false, end: mqHoursEnd(C, now) } }, S, C, now, owner, false);
+}
+function mqRes(res, S, C, now, owner, admin) {
   res.state = mqView(S, owner, admin);
   res.now = now;
   res.open = !!mqNowSlot(C, now);

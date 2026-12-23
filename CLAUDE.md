@@ -2,6 +2,8 @@
 
 > **LUÔN GIỮ (anh, 22/12/2026): đổi một nơi thì mọi nơi liên quan đổi theo trong cùng đợt** (app, admin, Cổng Mentor, web, Quản trị web, video, tour, Sổ tay, trợ lý bé, docs, sơ đồ tri thức, trang gom link, voucher và QR). Tra bảng "Đổi cái này, phải xem những nơi này" ở đầu [docs/checklist-dong-bo.md](docs/checklist-dong-bo.md), chạy `node scripts/dong-bo-test.js --chat`. Còn sót thì chưa báo xong.
 
+> **GitHub không gửi mail cho anh (anh dặn 23/12/2026):** lượt chạy hỏng vẫn xanh, lỗi ghi ở commit. Đẩy xong, đợi lượt chạy xong rồi tự đọc: `node scripts/bao-loi.js xem`; có ✗ của mình thì sửa. Không hủy tay lượt chạy, không tạo issue, bình luận, không để workflow mới đỏ.
+
 > **Repo này = [app]**: app học viên (`index.html`), trang quản trị app (`admin.html`), Cổng Mentor (`mentor.html`).
 > **KHÔNG phải** web giới thiệu thetutors.edu.vn: web nằm ở repo **mittomap/itts-app-web-info** ([web], có `CLAUDE.md` riêng).
 > "Web" anh nói mặc định là web giới thiệu. "Quản trị web" là admin của web giới thiệu, không phải `admin.html` ở đây.
@@ -60,6 +62,7 @@ node scripts/tk-test.js                                  # khi đụng tài kho�
 node scripts/dong-vai.js                                 # đóng vai người thật từng bước, nhiều người chung một máy chủ giả (cách dùng: đầu file, docs/14 mục 3)
 node scripts/order-test.js                               # khi đụng chuyển khoản QR (checkout.js, order.gs, admin Đơn chuyển khoản): máy chủ giả + trình duyệt
 node scripts/mentor-e2e.js                               # khi đụng Hỏi Mentor / Cổng Mentor / mentor.gs: học viên + Mentor cùng lúc, máy chủ giả (~8 phút; smoke-test tự gọi khi có đổi phần Mentor, CI chạy riêng)
+node scripts/mentor-noi-test.js                          # khi đụng mentorq.js, mentor.js, mentor.gs: máy chủ chậm, mất mạng thì không được chạy hàng chờ mẫu; phòng Mentor luôn trên câu hỏi cũ (~1 phút); smoke-test tự gọi
 node scripts/olms/cap-nhat-test.js                        # khi đụng scripts/olms/ (tự lấy nội dung OLMS mỗi sáng, docs/06); smoke-test tự gọi
 node scripts/olms/hien-thi-test.js                       # khi đụng bài đọc, bài nghe, bảng trong bài (qt.js, rl.js, rich.js; docs/10 mục 52); smoke-test tự gọi
 ```

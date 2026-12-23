@@ -4904,6 +4904,8 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 .cd-fast{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.cd-fast>span{font-size:14px;color:var(--mute)}
 .hist>*{grid-template-columns:minmax(0,1fr) 84px 84px}.hist a>b{flex-wrap:wrap}.hist b small{flex:0 0 100%;display:block;font-weight:500;text-align:right;white-space:nowrap}
 .gt-wrong{margin:10px 0;text-align:left}.gt-wrong summary{cursor:pointer;font-weight:600;padding:8px 0}.gt-wrong ol{margin:4px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:12px;font-size:14px}.gt-wrong p{margin:2px 0}
+@media (max-width:760px){.mq-head .mq-gon{display:none}} /* Mentor đang trực: điện thoại bỏ câu giới thiệu để phòng Mentor lên cao */
+.mq-nb{display:flex;align-items:center;gap:10px;padding:10px 14px}.mq-nb b{flex:1;min-width:0;font-size:15px}.mq-nb .btn{flex:none}.mq-nb-i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--acT);color:var(--ac);flex:none}
 .mq-tre{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--acT);border-radius:12px;padding:10px 12px;margin-top:8px}.mq-tre p{margin:0;flex:1 1 200px}
 @media (max-width:759px){.co-how-d{display:none}.co-how-m{display:inline}.co-pay{flex-direction:column}.co-pay .co-kv{width:100%}.co-pay .co-qr{align-self:center}body:has(.od-w) .toasts,body:has(.co-pay) .toasts{top:auto;bottom:calc(var(--tabh,68px) + 14px)}}
 /* Vòng chấm 4: thanh chấm bài trên điện thoại tối đa hai nút (Xem câu sai, Tiếp tục), Làm lại là chữ nhẹ ở góc; dãy số câu xuống hàng, dãy dài thì mờ mép phải để biết còn nữa */
