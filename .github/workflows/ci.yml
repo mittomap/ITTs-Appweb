@@ -73,7 +73,8 @@ jobs:
           # Máy GitHub chậm, có bài kiểm lỡ nhịp: hỏng thì chạy lại một lần. Qua ở lần hai thì ghi cảnh báo kèm tên bài
           hai() { "$@" 2>&1 | tee /tmp/lan1.txt && return 0; echo "Hỏng lần 1, chạy lại"; "$@" || return 1
             echo "::warning::Lần 1 hỏng, chạy lại thì đạt: $(grep -E '^ *FAIL' /tmp/lan1.txt | head -3 | cut -c1-160 | tr '\n' ';')"; }
-          hai timeout 45m env MENTOR_E2E=0 node scripts/smoke-test.js
+          # Song song 3 bài một lúc, chỉ chạy lại bài hỏng. Chạy lần lượt từng mất 41 phút, sát hạn 45 (24/12/2026)
+          timeout 90m env LAI=1 ./scripts/kiem-nhanh.sh
           hai node scripts/afi-test.js
 
       - id: dat

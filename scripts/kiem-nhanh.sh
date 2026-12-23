@@ -6,4 +6,14 @@ export SMOKE_CHINH=1
 # Danh sách bài con lấy thẳng từ smoke-test.js, thêm bài ở đó là ở đây tự có
 L="smoke-test.js $(grep -o "'[a-z/-]*-test\.js'" scripts/smoke-test.js | tr -d "'" | sort -u | grep -v '^smoke-test')"
 printf '%s\n' $L | xargs -P 3 -I{} sh -c 'n=$(echo {} | tr / -); node scripts/{} > /tmp/kiem/$n.log 2>&1 && echo "đạt  {}" || echo "LỖI  {}  (/tmp/kiem/$n.log)"' | tee /tmp/kiem/tong.txt
-! grep -q '^LỖI' /tmp/kiem/tong.txt
+H=$(sed -n 's/^LỖI  \([^ ]*\) .*/\1/p' /tmp/kiem/tong.txt); [ -z "$H" ] && exit 0
+[ "${LAI:-}" = 1 ] || exit 1
+# LAI=1 (CI dùng): bài hỏng chạy lại một mình, một lần; vẫn hỏng mới tính là lỗi và in nhật ký
+kq=0; qua=
+for t in $H; do
+  n=$(echo "$t" | tr / -)
+  if node "scripts/$t" > "/tmp/kiem/$n.lai.log" 2>&1; then echo "đạt lần 2  $t"; qua="$qua $t"
+  else echo "FAIL $t (hỏng cả hai lần)"; grep -E 'FAIL|LỖI' "/tmp/kiem/$n.lai.log" | head -20; tail -15 "/tmp/kiem/$n.lai.log"; kq=1; fi
+done
+[ -n "$qua" ] && echo "::warning::Lần 1 hỏng, chạy lại thì đạt:$qua"
+exit $kq

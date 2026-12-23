@@ -91,7 +91,7 @@ node scripts/homework-test.js      # khi sửa tài liệu, bài thầy giao, me
 node scripts/assist-test.js          # khi sửa trợ lý bé, giá, chặng, Sổ tay: chấm bằng bộ câu hỏi mẫu, trả lời sai phải bằng 0 (~5 giây)
 node scripts/assist-ui-test.js       # khung chat trợ lý bé + máy chủ hoi.gs giả (~20 giây)
 node scripts/assist-nut-test.js      # mọi nút của trợ lý bé mở đúng kỳ thi, đúng đầu ra và có câu báo (VSTEP, APTIS, TOEIC × khách, học viên, chưa mua × máy tính, iPhone; ~1 phút, --loi chỉ in lỗi)
-./scripts/kiem-nhanh.sh             # trọn bộ kiểm, chạy song song
+./scripts/kiem-nhanh.sh             # trọn bộ kiểm, chạy song song (GitHub cũng chạy bằng lệnh này, LAI=1: bài hỏng tự chạy lại một lần)
 node scripts/tk-test.js            # tài khoản, đăng nhập, đồng bộ nhiều máy (tk.gs thật trong Node)
 node scripts/bo-cuc-test.js        # chỗ chọn trước kết quả, không ở góc, không trắng trang (docs/14 mục 4); bản đủ: bo-cuc.js; smoke-test tự gọi
 node scripts/van-hanh-test.js      # chuyện ngoài đời (docs/14)
