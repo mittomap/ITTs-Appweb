@@ -5159,3 +5159,4 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .qt-pass .eq .au-cau .au-lt{flex:none;margin-left:auto}.qt-pass .eq .au-cau .au-seek{left:0;right:84px;width:calc(100% - 84px);bottom:-10px}.qt-pass .eq .au-cau .au-t{top:auto;bottom:-4px;right:0}
 .qt-pass .eq.no-p:has(.au-cau):has(.qt-line):not(:has(.rl-acts)){display:block}
 .qt-pass .eq .au-cau+.transcript{margin:0 0 12px}
+@media (max-width:759px){.gl-res .gl-buy .gl-acts>.btn{flex:1 1 auto}}
