@@ -16,7 +16,7 @@ const W = 360, H = 640, DSF = 1.5;
 const CANH = {
   /* Chọn đáp án, app chấm và giải thích ngay, bé phản ứng */
   'be-cau': { vai: 'hoc-vien', duong: '#/khoa-hoc',
-    chuanBi: ["App.findCourse('aptis-b1').owned=true;const s=App.store.get();s.unlockAll=true;App.store.save()", "location.hash='#/khoa-hoc/aptis-b1/buoi-1/phan-4'"], /* mở khóa thẳng trong dữ liệu: nút mở khóa đã rời trang buổi; mỗi màn một câu (docs/10 mục 57) */
+    chuanBi: ["App.findCourse('aptis-b1').owned=true;const s=App.store.get();s.unlockAll=true;App.store.save()", "location.hash='#/khoa-hoc/aptis-b1/buoi-1/phan-4'", "0", "document.querySelector('.f-sang')&&document.querySelector('.f-sang').click()", "0"], /* mở khóa thẳng trong dữ liệu: nút mở khóa đã rời trang buổi; mỗi màn một câu (docs/10 mục 57) */
     an: '.toasts,.tutor-fab', toi: '.quiz .opt', toiVi: 230,
     buoc: [['cho', 1.4], ['cham', '.quiz .opt >> nth=1', 0.8], ['cham', '[data-act=check]', 3.2], ['cham', '.fb-bar [data-act=next]', 1.2], ['cham', '.quiz .opt >> nth=1', 0.8], ['cham', '[data-act=check]', 3]] },
   /* Video bài giảng dừng lại hỏi */
@@ -24,7 +24,7 @@ const CANH = {
     buoc: [['cho', 0.8], ['cham', '.tv-cover .tv-go', 1.6], ['doi', '.tv-ask:not([hidden]) .opt', 45], ['cho', 1.6], ['cham', '.tv-ask .opt >> nth=1', 0.8], ['cham', '[data-tv-a=send]', 2.6]] },
   /* Câu sai nằm trong sổ, bấm làm lại */
   'so-cau-sai': { vai: 'hoc-vien', duong: '#/khoa-hoc/vstep-b1/so-cau-sai', an: '.toasts,.tutor-fab,.wb-chip,.ws-f', toi: '.card:has(.ws-card)', toiVi: 70,
-    buoc: [['cho', 2.4], ['cham', '[data-mk^=redo]', 1.4], ['cuon', 'main .card.quiz'], ['cho', 0.6], ['cham', '.quiz [data-qi="0"][data-qv="0"]', 0.6], ['cuon', '.quiz [data-qi="1"][data-qv="0"]', 160], ['cham', '.quiz [data-qi="1"][data-qv="2"]', 0.6], ['cuon', '.quiz [data-qi="2"][data-qv="0"]', 160], ['cham', '.quiz [data-qi="2"][data-qv="0"]', 0.6], ['cham', '[data-act=check]', 2.8]] },
+    buoc: [['cho', 2.4], ['cham', '[data-mk^=redo]', 1.4], ['cuon', 'main .card.quiz'], ['cho', 0.8], ['cham', '.card.quiz .opt >> nth=2', 1], ['cham', '[data-act=check]', 3.6]] },
   /* Lộ trình đến ngày thi: hôm nay làm gì */
   'lo-trinh': { vai: 'hoc-vien', duong: '#/lo-trinh', vuaSuc: true, an: '.toasts,.tutor-fab,.pl-hero .pl-miss', toi: '.pl-hero',
     buoc: [['cho', 2.2], ['cuon', '.pl-list'], ['cho', 3]] },
