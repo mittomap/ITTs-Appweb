@@ -1585,3 +1585,12 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
 - **Mentor theo ngày, tuần, tháng** (`A.MENTOR_UNITS`, GIÁ TẠM): giá đơn vị đầu và mức giảm cho mỗi đơn vị mua thêm. "Theo buổi" đổi thành "theo ngày" ở mọi chỗ vì app trừ theo ngày.
 - **Học 1-1** (`A.TUTOR`, SỐ TẠM): giá theo từng đầu ra, có cam kết đầu ra, kèm ngày hỏi Mentor ngoài giờ, tặng app. Nút là nhắn tư vấn viên.
 - Kiểm: `scripts/ban-test.js` (giá, ngày đầu, ngày cuối, ngày sau chiến dịch, khóa giá đơn, gói chung, tài khoản cũ, gia hạn).
+
+## Ai thấy khối nào (23/12/2026)
+
+- App chia học viên thành bốn loại: khách, chưa mua, còn khóa, hết hạn (`A.loaiHV()`, `src/js/loai-hv.js`). Bảng đầy đủ: docs/16.
+- **Chưa mua:** Trang chủ còn nút Chọn lộ trình, 3 ô học thử, một hàng module gọn. Lộ trình ẩn, Tiến độ hiện sau bài đầu tiên. Đăng nhập rồi mà mở `#/hoc-thu` thì về Trang chủ.
+- **Hết hạn:** một nút Gia hạn, khối "Bạn vẫn làm được", "Chặng đã học". Thẻ khóa ghi Xem lại.
+- **Một gói hết, một gói còn:** gói còn hạn đứng trước ở mọi màn, gói đã hết có nút Gia hạn tại ô.
+- **TOEIC còn bài chưa mở:** Lộ trình không ghi "Kịp", nói lịch tính theo các bài đã mở.
+- Chữ sửa ở admin › Chữ giao diện (`fHome...`, `gmRow...`, `homeMineExp`, `plLock...`, `plSoon`, `erNo...`, `limModNo`, `modNoCourse`).

@@ -5152,6 +5152,10 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .gl-paces .gl-per{color:var(--ink)!important;font-weight:600}
 /* Hàng nút ở kết quả tư vấn: mọi nút cao bằng nhau, kể cả khi xuống dòng (anh 23/12/2026) */
 .gl-res .gl-buy .gl-acts>.btn{min-height:50px}
+/* Hàng module gọn ở Trang chủ người chưa mua, đã hết hạn (A.gModsRow) */
+.gm-row .sec-h{margin-bottom:10px}.gm-row .sec-h h2{margin:0}.gm-row .f-open-g{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+@media (max-width:860px){.gm-row .f-open-g{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.gm-row .gt-s{flex-direction:row;align-items:center}.gm-row .gt-s b{font-size:14px}}
 /* Câu có đoạn nghe riêng trong bài nhiều câu: nút nghe đứng đầu câu, thanh tua có chỗ chờ sẵn nên bấm nghe không đẩy các lựa chọn */
 .au-chung{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute)}
 .qt-pass .eq .au-cau{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:12px;padding:0 0 12px;border:0;background:none;border-radius:0;margin-bottom:0}

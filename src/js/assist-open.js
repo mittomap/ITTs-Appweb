@@ -45,6 +45,7 @@
       if (g === 'khoa-hoc' && (o.cid || (o.said && ex) || guest())) g = o.cid ? 'chang' : 'hoc-thu'; /* đang nói về một kỳ thi: vào thẳng chặng của kỳ thi đó; khách không có trang Khóa học riêng */
       const P = PAGE[g]; if (P && P.has && ex && !P.has(ex)) { if (o.said && !out.some((b) => b.g === 'hoc-thu') && !go.includes('hoc-thu')) out.push({ g: 'hoc-thu', t: fill((S().btn || {})['hoc-thu'], { ex }) }); return; } /* kỳ thi chưa có đề, hoặc học viên không mở được đề kỳ thi đó: đưa buổi học thử */
       if (!P && (!G[g] || (guest() && G[g][2] === 'login'))) return;
+      if (!guest() && A.hien && ((g === 'lo-trinh' && !A.hien('lotrinh')) || (g === 'tien-do' && !A.hien('tiendo')))) return; /* chưa có khóa còn hạn, chưa làm bài: trang đó chưa có gì để xem (loai-hv.js) */
       if (!out.some((b) => b.g === g)) out.push({ g, t: P ? fill((S().btn || {})[g] || G[g][0], Object.assign({}, o, { ex })) : G[g][0], ask: P && P.ask && !ex ? 1 : 0 });
     });
     return out;

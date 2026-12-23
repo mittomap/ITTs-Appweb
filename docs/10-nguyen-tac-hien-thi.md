@@ -637,3 +637,10 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Đoạn nghe đọc luôn đáp án ("rồi nghe để kiểm tra") thì dòng nhắc nói rõ: tự làm trước, nghe sau.
 - Làm ở `passage()` trong `src/js/qt.js`; kiểm: `scripts/olms/hien-thi-test.js`, `cap-nhat-test.js`.
 - Sổ câu sai: câu không có chữ riêng ghi "Câu 3", không in dòng ô trống; bấm Xem đáp án có cả lời thoại của câu đó (`mistakes.js`).
+
+
+## 58. Khối nào cũng phải hỏi: loại học viên này có dùng tới không (23/12/2026, anh: "hiển thị rất nhiều thứ", "thấy gì, ko thấy gì... phải cân nhắc kỹ cho logic")
+
+- Khối chỉ có nghĩa với người còn khóa thì ẩn với người chưa mua, người đã hết hạn. Ẩn khỏi màn, còn địa chỉ gõ thẳng thì vẫn mở ra một trang nói rõ vì sao và có một nút đi tiếp.
+- Người chưa mua không được thấy nhiều nút mua hơn người đã mua. Mỗi màn một lời mời.
+- Sở hữu khác còn hạn. Bảng ai thấy gì: docs/16. Máy kiểm: `scripts/loai-hv-test.js`.

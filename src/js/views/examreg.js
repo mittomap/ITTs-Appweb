@@ -93,7 +93,9 @@
     <p><b>APTIS:</b> đề và chứng chỉ của British Council. Các công ty liên kết được Bộ GD&ĐT phê duyệt (VTED, ECOMS, ETE, TEDT, EPIVN, Atlantic Link) tổ chức thi. Thí sinh đăng ký chung qua aptistests.vn, chậm nhất 11 ngày trước ngày thi.</p>
     <p class="muted">Lịch trong app được lấy từ thông báo của đơn vị tổ chức, có ghi nguồn và ngày cập nhật. Lịch có thể thay đổi nên trung tâm sẽ xác nhận lại khi đăng ký giúp bạn.</p></div></details>`;
 
-  A.views.examReg = () => ({
+  /* Chỉ học (hay đang chọn) TOEIC mà mở thẳng địa chỉ này: nói rõ trung tâm nhận kỳ thi nào, không bày hồ sơ */
+  const regNo = () => ({ title: 'Đăng ký thi', edit: () => '#/chu-giao-dien', html: () => `<div class="card empty les-lock">${A.cam('think', 88)}<h2>${esc(A.uiTx('erNoT'))}</h2><p class="muted">${esc(A.uiTx('erNoS'))}</p><div class="row" style="justify-content:center;gap:10px"><a class="btn b-r" href="#/">${esc(A.uiTx('nfUp', { trang: 'Trang chủ' }))}</a><a class="btn b-o" href="${A.url.examRegNew()}">${esc(A.uiTx('erNoGo'))}</a></div></div>` });
+  A.views.examReg = () => (!A.examRegFor() ? regNo() : {
     title: 'Đăng ký thi', edit: () => '#/don-vi-thi',
     html() {
       const L = all().slice().reverse(), act = L.filter((r) => !['cert', 'cancelled'].includes(r.status)), old = L.filter((r) => ['cert', 'cancelled'].includes(r.status));
@@ -310,7 +312,7 @@
 /* Thẻ "Đăng ký thi" ở trang Hồ sơ */
 (function (A) {
   /* Học viên chỉ học TOEIC thì không hiện Đăng ký thi VSTEP, APTIS (trừ khi đã có hồ sơ); chưa mua gì thì vẫn hiện */
-  A.examRegFor = () => { const own = (A.COURSES || []).filter((c) => c && c.owned).map((c) => c.exam); return A.rule('ownExamsOnly') === false || !own.length || own.some((e) => e !== 'TOEIC') || A.examRegs.all().length > 0; };
+  A.examRegFor = () => { const own = (A.COURSES || []).filter((c) => c && c.owned).map((c) => c.exam); return A.rule('ownExamsOnly') === false || (!own.length && A.hien('dangkythi')) || own.some((e) => e !== 'TOEIC') || A.examRegs.all().length > 0; };
   A.examRegCard = () => {
     if (!A.examRegFor()) return '';
     const L = A.examRegs.all().filter((r) => !['cert', 'cancelled'].includes(r.status)), st = {}; A.REG_STATUS.forEach((s) => { st[s.id] = s.name; });
