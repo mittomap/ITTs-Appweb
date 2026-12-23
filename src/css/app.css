@@ -4362,12 +4362,14 @@ a.ws-chip{text-decoration:none}
 .gx-feeg.gx-feeg2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .gx-feeg2>.gx-card{border-radius:22px;box-shadow:0 24px 44px -26px rgba(60,30,12,.45),0 2px 6px rgba(60,30,12,.06)}
 .gx-fside{display:flex;flex-direction:column;gap:14px;min-width:0}
-.gx-get{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.gx-get li{background:var(--card);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--ink2)}.gx-get b{display:block;color:var(--ink);font-size:15px}
+.gx-one{margin:0 0 14px;color:var(--ink2);font-size:15px}.gx-one b{font-size:30px;line-height:1.15;color:var(--ink);margin-right:4px}
+.gx-gets>b{font-size:15px}.gx-gets ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:7px}.gx-gets li{display:flex;gap:8px;font-size:14px;line-height:1.45;color:var(--ink2)}.gx-gets li svg{flex:none;margin-top:2px;color:var(--grn,#15803D)}.gx-gets li b{color:var(--ink)}
+.gx-ask1{display:flex;flex-direction:column;gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.gx-ask1>p{margin:0;font-size:14.5px;color:var(--ink2)}.gx-ask1>p b{color:var(--ink)}.gx-ask1>.btn{justify-content:center}.gx-ask1>.gx-solid{padding-block:14px;font-size:16px}.gx-ask1>.b-link{align-self:center}.gx-selfo{padding:4px 0 6px}
+.gx-mop small{display:block;font-size:13px;color:var(--mute);text-align:right}.gx-atry{margin:4px 0 0;text-align:center}.gx-mine{margin-bottom:14px}.gx-mine>b{display:block;font-size:17px;margin-bottom:8px}.gx-mine .gx-picks{margin-bottom:0}
 .gx-mo .gl-slh{display:flex;align-items:center;gap:10px}.gx-mo .gl-slv{font-size:20px;font-weight:700;min-width:5.2em;text-align:center}
 .gx-mo .gx-pm{width:36px;height:36px;border-radius:50%;flex:none}
 .gx-mo .gx-buy.gx-solid{width:100%;justify-content:center;padding-block:14px;font-size:16px}
 @media (max-width:900px){.gx-feeg.gx-feeg2{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:759px){.gx-get{grid-template-columns:1fr 1fr}.gx-get li{padding:10px 12px;font-size:13px}}
 .gx-pclip{margin:16px 0 0}.gx-pclip figcaption{font-size:13px;color:var(--mute);margin-top:8px}
 @media (max-width:900px){.gx-pclip{display:none}}
 .gx-thero{background:radial-gradient(1000px 420px at 90% 0%,color-mix(in srgb,var(--bac,#C2410C) 16%,transparent) 0%,transparent 62%),var(--gxP)}
