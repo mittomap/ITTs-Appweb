@@ -33,6 +33,7 @@ Buổi học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTE
 | `qt.js` | Dạng bài tập (question templates), dùng tiền tố class `qt-` |
 | `util.js` | Con số của một phần, một buổi: `A.partTally(p, ps)` (đếm theo câu), `A.tallyPct`, `A.selfMark` (câu tự chấm); cả buổi: `A.sessionStats` (`pages.js`). Màn nào cần số thì gọi các hàm này |
 | Mẹo trong bài (`A.lessonTips`, `A.tipLeaks` ở `lesson.js`), Mini-test (`A.lessonIsTest`) | Lọc mẹo có sẵn đáp án, đúng kỹ năng, không hiện ở bài kiểm tra; kiểm `scripts/meo-test.js` |
+| Bấm nhanh hai lần (`bamT` ở `util.js`, `data-mot`), nút chuyển trang đứng yên, chỗ đặt mẹo (`tipBar`) | docs/10 mục 56; kiểm `scripts/bam-test.js` |
 | Mở tiếp chỗ đang dở (`toResume`), Nối cặp (`G.mp`), đơn vị đếm (`dv`) ở `lesson.js` | Bài kiểm `scripts/hoc-test.js` |
 | `dialog.js` (`A.backLayer`) | Nút Quay lại chỉ đóng hộp thoại, tour, ngăn sổ tay đang mở |
 | `rich.js` | Bài giảng dạng chữ (`A.rich`: tiêu đề, gạch đầu dòng, bảng) cho trang `passage` có `plain` |

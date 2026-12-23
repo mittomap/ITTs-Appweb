@@ -69,7 +69,7 @@
 
       P(H, 'Khóa học và buổi học', 'khoa-hoc', 'Trang Khóa học: mục tiêu của bạn và chọn lộ trình',
         'Trang này có mỗi kỳ thi một thẻ: lộ trình bạn đang học, kèm tiến độ và thời hạn. Khối Tư vấn đạt mục tiêu mới ở trên cùng giúp bạn chọn lộ trình mới. Bạn chỉ cần cho biết mức cần đạt, ngày thi và giờ học mỗi ngày, app sẽ gợi ý lộ trình, số tháng nên học và khả năng đạt.', [
-          I('Tư vấn đạt mục tiêu mới', 'Khi đã có khóa, khối này nằm trên cùng. Bấm Bắt đầu tư vấn để mở bộ câu hỏi, bấm Về khóa đang học để quay lại. Nếu chưa có khóa, trang mở thẳng vào bộ tư vấn.', 'ctabs'),
+          I('Tư vấn đạt mục tiêu mới', 'Khi đã có khóa, thanh này luôn nằm trên cùng, cuộn trang vẫn thấy, kèm một câu gợi ý theo mục tiêu của bạn. Bấm nút trên thanh để mở bộ câu hỏi, bấm Về khóa đang học để quay lại. Nếu chưa có khóa, trang mở thẳng vào bộ tư vấn.', 'ctabs'),
           I('Mục tiêu của bạn', 'Mỗi kỳ thi có một thẻ, ghi mức bạn cần đạt, thời hạn, tiến độ và buổi nên học tiếp. Trên đường đi, mỗi ô là một buổi, chọn một ô để xem buổi đó học gì. Bấm ô có dấu + để xem hết các buổi. Bạn bấm Học tiếp để vào bài, hoặc bấm vào từng chặng để xem kỹ hơn.', 'owned'),
           I('Gia hạn, chọn mục tiêu cao hơn', 'Bấm Gia hạn thì số tháng mới được cộng vào thời hạn đang có. Dưới thanh trượt, app cho biết số tháng bạn chọn vừa, thiếu hay dư so với lộ trình của bạn. Muốn học lên mức cao hơn, bạn bấm Chọn mục tiêu cao hơn.', 'goal-more'),
           I('Tư vấn đạt mục tiêu', 'Bạn trả lời vài câu về kỳ thi, mức cần đạt, trình độ, ngày thi, giờ học mỗi ngày và cách học. Kết quả nêu số buổi, số giờ của chương trình rồi tới thẻ chọn tốc độ. Nếu chưa rõ trình độ, bạn làm bài kiểm tra ngay trong trang. App tính luôn ngày học xong và gói nên chọn.', '2|goalplan'),

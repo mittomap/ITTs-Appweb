@@ -5,7 +5,7 @@ body.st-on #admin{display:block;min-height:0}
 .st *{box-sizing:border-box}
 .st-top{flex:none;display:flex;align-items:center;gap:10px;height:56px;padding:0 14px;background:var(--card);border-bottom:1px solid var(--line);min-width:0}
 .st-brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:700;white-space:nowrap;padding-right:10px;border-right:1px solid var(--line)}
-.st-brand img{height:24px}.st-brand svg{color:var(--faint)}.st-brand:hover svg{color:var(--red)}
+.st-brand img{height:34px}.st-brand svg{color:var(--faint)}.st-brand:hover svg{color:var(--red)}
 .st-tabs{display:flex;gap:2px;background:var(--soft2);border-radius:10px;padding:3px;flex:none}
 .st-tabs a{padding:6px 12px;border-radius:8px;text-decoration:none;color:var(--ink2);font-weight:600;font-size:13.5px;white-space:nowrap}
 .st-tabs a.on{background:var(--card);color:var(--red);box-shadow:0 1px 3px rgba(0,0,0,.08)}

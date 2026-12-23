@@ -113,7 +113,7 @@ Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không 
   - viền đáp án đúng/sai khi chấm;
   - ô nhập báo lỗi;
   - ô đáp án học viên đang chọn trong bài làm, trò chơi (`.opt.sel`, `.tile.sel`, dạng câu `qt-*`): là thao tác làm bài, giống viền đáp án khi chấm;
-  - vòng focus bàn phím.
+  - vòng focus bàn phím: chỉ hiện khi đi bằng phím Tab, mũi tên, Enter. Vừa bấm chuột hay chạm (`html.by-ptr`, util.js; web: site.js) thì không hiện, kể cả khi gõ Shift để chụp màn hình; ô nhập giữ nguyên.
 - **Còn phải rà (16/12/2026), từng chỗ đổi sang nền nhạt, chấm hoặc nhãn:**
   - app.css:
     - `.sess.passed`, `.sess.doing`
@@ -603,7 +603,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Hai thẻ cạnh nhau cao bằng nhau thì thẻ nào cũng phải có nội dung đủ đầy: không để một thẻ cao vì chữ vỡ dòng, thẻ kia trống gần hết.
 - Học viên có từ 2 kỳ thi: mỗi kỳ thi một nền nhạt và họa tiết riêng theo màu kỳ thi (`A.EXAMS[ex].color`, sửa ở admin), tên kỳ thi là nhãn nền nhạt chữ màu kỳ thi ở đầu thẻ; khối thông tin đi kèm cùng màu. Một kỳ thi thì giữ nền theo màu bé. Không dùng viền màu.
 - Việc có hạn mà đã qua hạn ghi rõ "Quá hạn {ngày}", không chỉ đổi màu chữ.
-- **Việc quan trọng không để ở nút chuyển nhỏ** (23/12/2026, anh: "dễ bị bỏ qua lắm"): lối vào một việc chính (vd Tư vấn đạt mục tiêu mới) là một khối riêng trên cùng, gọn một hàng, không lấn nút Học tiếp. Mở ra thì có nút quay về và nút Quay lại của máy cũng về.
+- **Việc quan trọng không để ở nút chuyển nhỏ** (23/12/2026, anh: "dễ bị bỏ qua lắm"): lối vào một việc chính (vd Tư vấn đạt mục tiêu mới) là một khối riêng trên cùng, gọn một hàng, không lấn nút Học tiếp. Mở ra thì có nút quay về và nút Quay lại của máy cũng về. Từ 23/12 chiều khối này ghim dưới đầu trang khi cuộn (anh: "treo lên luôn để luôn thấy"), một dòng mỏng, kèm một câu hỏi đúng tình huống học viên (`A.goalAsk`); người đã mua thì là đổi mục tiêu, không nói chuyện mua.
 - **"Làm gọn" là thu nhỏ cỡ, không cắt nội dung** (anh, 23/12/2026: "làm gọn chứ đâu phải thay đổi cả thiết kế"): giữ đủ thành phần và cách trình bày, chỉ giảm chữ, ô, khoảng cách. Muốn bỏ hay gộp thành phần thì hỏi anh trước. Phần dài thì thu vào ô "+N", bấm là trượt mở ngay tại chỗ, có nút Thu gọn, không đẩy sang trang khác. Thông tin khi rê chuột dùng khung `.rd-tip`, không dùng `title` của trình duyệt. Ô nhỏ hơn 44px thì nới vùng chạm bằng `::after`.
 - **Khung mà phải chọn mới đi tiếp thì không cho đóng khi chưa chọn** (23/12/2026, anh: "cái khung đó a có thể tắt đi khi chưa chọn à"): dùng `A.dialog({ must: true })`, không tích sẵn, nút chính khóa tới khi có lựa chọn, che dữ liệu cũ phía sau, luôn có một lối ra nhỏ (vd Đăng xuất). Tên kỳ thi trong khung dùng đúng màu kỳ thi, không nhận màu chữ của thành phần trùng tên class.
 - **Khối dẫn sang việc khác chỉ cần một dòng** (tên và nút) khi việc chính của trang nằm ngay dưới.
@@ -616,3 +616,10 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Đuôi ảnh mờ dần từ khoảng 72%**, không cụt ngang chữ hay nút. Dùng `mask-image`, không dùng dải màu đè lên (hở vạch đen ở đáy).
 - **Cùng một hàng thì cùng tỉ lệ, cùng khung, cùng lề.** Ảnh phải đúng kỳ thi đang chọn.
 - Chụp lại: `node scripts/anh-khach.js` (ảnh trang Học thử), `node scripts/clip-khach.js` (clip trang chủ khách); web: `node scripts/sync-from-app.js ../itts-appweb --chi-the`. Kiểm: `scripts/bo-cuc-test.js`.
+
+## 56. Bấm nhanh không được mất bước, nút không chạy khỏi con trỏ (23/12/2026, anh gửi video: "bấm kiểm tra mà nó nhảy lung tung phải ko")
+
+- Người thật bấm đúp, bấm vội. Lần bấm thứ hai rơi vào nút vừa hiện ra dưới con trỏ thì app bỏ qua trong 0,4 giây tính từ lúc màn mới vẽ xong (`bamT` ở `util.js`, áp cho cả app). Bấm liên tục cùng một nút (mũi tên, cộng trừ) vẫn ăn đủ. Nút đổi sang bước khác mà bấm hai lần sẽ mất một bước (Kiểm tra, Tiếp tục, Bỏ qua) thì gắn thêm `data-mot`; nút chấm bài gắn `data-mot="750"` để kịp thấy đáp án.
+- Nút chuyển trang đứng yên ở mọi hoạt động. Thứ lúc có lúc không (mẹo, lời bé, nhãn) đặt DƯỚI hàng nút đó, không đặt trên.
+- Chấm xong thì câu hỏi và lựa chọn ở nguyên chỗ, kết quả hiện thêm bên dưới. Thứ không còn dùng (Bấm giờ) thì ẩn mà giữ chỗ. Nút hiện thêm ở thanh đầu trang không được làm thanh đó cao lên.
+- Máy kiểm: `scripts/bam-test.js`.

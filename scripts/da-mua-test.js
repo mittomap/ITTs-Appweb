@@ -1,7 +1,7 @@
 /* Form tư vấn với người ĐÃ MUA (anh 23/12/2026: đổi VSTEP ↔ APTIS, đổi đầu ra được, thiếu thời gian thì báo rõ để gia hạn) và khối "Bạn muốn thêm gì không?" ở màn khách.
    Chạy: node scripts/da-mua-test.js (máy chủ 8765). ANH=<thư mục> thì chụp ảnh từng ca */
 const { chromium } = require('playwright'); const fs = require('fs');
-const BASE = process.env.BASE || 'http://localhost:8765/', PAGE = process.env.TRANG || 'index.html', ANH = process.env.ANH || '';
+const BASE = (process.env.BASE || 'http://localhost:8765/').replace(/index\.html.*$/, ''), PAGE = process.env.TRANG || 'index.html', ANH = process.env.ANH || '';
 let bad = 0; const check = (ok, m) => { if (!ok) { bad++; console.log('  ✗ ' + m); } else console.log('  ✓ ' + m); };
 (async () => {
   const b = await chromium.launch();
