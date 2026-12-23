@@ -46,9 +46,11 @@
 
   /* ---------- Trang chủ: việc của bạn ---------- */
   A.todoTiles = (mentor) => { if (guest()) return ''; /* mentor: ô Hỏi Mentor (A.homeMentor) nằm chung hàng */ const W = wrongTop(), H = A.hwSum(), L = [];
+    const F = A.hw && A.hw.fresh ? A.hw.fresh()[0] : null;
+    if (F) L.push(['#/bai-giao', 'check', T(F.again ? 'hbHwBack' : 'hbHwNew', { ai: F.by || 'The Tutors' }), esc(F.tt || '') + (F.sc != null ? ' · ' + esc(A.hw.num(F.sc)) + '/' + esc(A.hw.num(F.max)) : ''), F.sid]);
     if (H.todo || H.sent) L.push(['#/bai-giao', 'pen', T('hbHwT'), hwText(H)]);
     if (W.n) L.push([W.url, 'redo', T('hbWrongT'), T('hbWrongN', { n: W.n })]);
-    return L.length || mentor ? `<div class="f-open-g hb-todo">${L.map((x) => `<a class="card gt-s hm-m" href="${x[0]}"><span class="gt-s-ic">${icon[x[1]](20)}</span><span><b>${x[2]}</b><small>${x[3]}</small></span>${icon.next(16)}</a>`).join('')}${mentor || ''}</div>` : ''; };
+    return L.length || mentor ? `<div class="f-open-g hb-todo">${L.map((x) => `<a class="card gt-s hm-m" href="${x[0]}"${x[4] ? ` data-hwgo="${esc(x[4])}"` : ''}><span class="gt-s-ic">${icon[x[1]](20)}</span><span><b>${x[2]}</b><small>${x[3]}</small></span>${icon.next(16)}</a>`).join('')}${mentor || ''}</div>` : ''; };
 
   /* ---------- Đơn đã báo chuyển khoản, chờ trung tâm xác nhận (Trang chủ, Khóa học, Hồ sơ) ----------
      Quá một ngày thì nói thẳng là lâu hơn thường lệ và đưa đủ hai lối hỏi: Zalo kèm mã đơn, gọi hotline. Giờ xác nhận đơn: admin › Thông tin trung tâm (CONTACT.hours), trống thì không ghi giờ */
@@ -59,7 +61,7 @@
     const x = off && !w ? box(off, T('ordOffT'), +off.back > 0 || +off.got > 0 ? esc(A.ordOffMore(off).trim()) : T('ordOffS') + esc(A.ordOffMore(off)), `${zalo(off, 1)}${call}<button type="button" class="btn btn-sm b-link" data-ordhid="${esc(off.oid)}">${T('ordOffX')}</button>`) : '';
     if (!w) return x;
     const d = new Date(w.said), late = Date.now() - w.said > 864e5, see = `<button type="button" class="btn btn-sm b-link" data-ordwait="${esc(w.oid)}">${T('ordSee')}</button>`, thieu = +w.got > 0 && w.tot > w.got ? w.tot - w.got : 0;
-    if (thieu) return box(w, T('ordLackT', { tien: A.money(thieu) }), T('ordLackS', { co: A.money(w.got), tien: A.money(thieu) }), zalo(w, 1) + see);
+    if (thieu && !(w.said > (+w.gotAt || 0))) return box(w, T('ordLackT', { tien: A.money(thieu) }), T('ordLackS', { co: A.money(w.got), tien: A.money(thieu) }), `<button type="button" class="btn btn-sm b-r" data-ordwait="${esc(w.oid)}">${T('ordLackGo')}</button>` + zalo(w));
     return box(w, T(late ? 'ordLateT' : 'ordWaitTitle'), `${T('ordSaidAt', { gio: p(d.getHours()) + ':' + p(d.getMinutes()), ngay: p(d.getDate()) + '/' + p(d.getMonth() + 1) })} ${late ? T('ordLateS') : esc(A.ordWhen())}`, `${zalo(w, late)}${late ? call : ''}${see}`); };
 
   /* ---------- Hộp Trợ giúp, hộp Thêm ---------- */

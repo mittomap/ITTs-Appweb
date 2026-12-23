@@ -1389,7 +1389,7 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Tổng quan:** nhập mật khẩu máy chủ ngay tại chỗ. Số đỏ trên menu tự cập nhật mỗi phút.
 - **Sự cố Mentor báo:** ghi giờ và tên người xử lý, xem lại và mở lại được ở cuối trang.
 - **Ô tìm trên cùng:** bấm kết quả ở đúng trang đang mở vẫn mở ra đơn đó. Sang trang khác thì ô tìm trống lại.
-- **Trình soạn:** nút "Tải file xuất bản"; Xóa toàn bộ hoạt động nằm trong "Mẹo & việc khác".
+- **Trình soạn:** nút "Xuất bản" (sang trang Xuất bản & sao lưu, ở đó mới có nút Tải file xuất bản); Xóa toàn bộ hoạt động nằm trong "Mẹo & việc khác".
 - **Phòng Mentor mở lỗi:** trang của Mentor báo `zx`, máy chủ trả `fix` theo phòng, học viên đang chờ thấy "Mentor đang sửa phòng" (`wlFix`, `wlEtaFix`).
 - **Kết thúc ca:** có màn tổng kết (giờ, số lượt đã gặp, người đang chờ ra sao) trước khi về ô nhập mã. Chữ sửa ở `mBye*`, `mEndAskNo`, `mEndAskMix`.
 

@@ -348,8 +348,8 @@
           I('Sửa câu', 'Bạn điền đề, phương án và lời giải thích, rồi bấm chữ cái để chọn đáp án đúng. Câu nào thiếu thông tin sẽ có cảnh báo màu đỏ.', '2|st-form'),
           I('Xem trước như học viên', 'Khung bên phải chạy đúng app của học viên, bạn sửa tới đâu là thấy tới đó.', '2|st-pv'),
           I('Tự lưu nháp, Hoàn tác', 'Trình soạn tự lưu nháp. Nếu lỡ tay, bạn bấm Hoàn tác (Ctrl+Z).', '2|st-status'),
-          I('Tải file xuất bản', 'Khi không còn lỗi, bạn bấm đây để tải file và gửi cho người phụ trách kỹ thuật.', '2|st-publish')
-        ], 'Bấm số lỗi cạnh nút Tải file xuất bản để nhảy tới từng câu còn thiếu.', '#/soan/khoa-hoc'),
+          I('Xuất bản', 'Khi không còn lỗi, bạn bấm đây để sang trang Xuất bản, tải file và gửi cho người phụ trách kỹ thuật.', '2|st-publish')
+        ], 'Bấm số lỗi cạnh nút Xuất bản để nhảy tới từng câu còn thiếu.', '#/soan/khoa-hoc'),
       P(Q, 'Soạn nội dung', 'dan-handout', 'Dán nhanh cả bài từ handout Word, Excel',
         'Khi đã có handout và muốn đưa vào app thay vì gõ từng câu.', [
           I('Mở đúng phần', 'Trong trình soạn chọn buổi và phần cần thêm.', '1|st-tree'),

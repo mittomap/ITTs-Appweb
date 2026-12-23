@@ -416,7 +416,7 @@
     setTimeout(() => {
       if (ADM && !force && (/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '') || document.querySelector('#oda-key'))) return; /* đang gõ, hoặc trang còn hỏi mật khẩu máy chủ: để người dùng làm xong đã */
       if (MP && !force && A.mq && A.mq.hoursNow && A.mq.hoursNow()) return; /* đang giờ trực: không che nút Vào trực, hướng dẫn để ngoài giờ hoặc bấm nút Hướng dẫn */
-      if (ADM && !force && tapAt > t0) return; /* người dùng đã bắt tay làm: không chen ngang, lần mở sau mới chạy */
+      if (ADM && !force && tapAt > (MP ? t0 - 1500 : t0)) return; /* Cổng Mentor: cú bấm vừa mở trang này (Vào trực, đổi mục) cũng tính, không phủ lên việc đang làm */ /* người dùng đã bắt tay làm: không chen ngang, lần mở sau mới chạy */
       if (root || pageNow() !== pg || ((MP || ADM) && document.querySelector(CHUA)) || document.querySelector('.dlg-back') || document.body.classList.contains('adm-drawer-on') || document.querySelector('.st-modal') || picking) return;
       const how = force ? 'all' : plan(pg); if (!how) return;
       if (force) forced.v = null;

@@ -71,7 +71,7 @@
     /* Kỳ thi: theo buổi có làm bài gần nhất (chỉ mở xem thì không tính, A.lastWork), rồi kỳ thi của khóa chính. Trong một kỳ thi: chặng sớm nhất của lộ trình (A.goalLegs) còn buổi chưa xong,
        nên Trang chủ, Khóa học, Tiến độ, Lộ trình luôn nói cùng một buổi (22/12/2026) */
     const lx = (A.findCourse(A.lastWork()) || {}).exam, main = (A.findCourse(A.MAIN_COURSE) || {}).exam, EX = [...new Set([lx, main].concat(pool.map((c) => c.exam)).filter(Boolean))].filter((e) => pool.some((c) => c.exam === e));
-    const order = (e) => { const L = A.goalLegs(e).L.filter((c) => pool.includes(c)); return L.concat(pool.filter((c) => c.exam === e && !L.includes(c) && A.pathOf(e).indexOf(c.id) > A.pathOf(e).indexOf((L[0] || {}).id))); };
+    const order = (e) => { const L = A.goalLegs(e).L.filter((c) => pool.includes(c)); return L.concat(pool.filter((c) => c.exam === e && !L.includes(c) && A.pathOf(e).indexOf(c.id) > A.pathOf(e).indexOf((L[0] || {}).altOf || (L[0] || {}).id))); };
     const m = EX.map((e) => order(e).find(left)).find(Boolean) || EX.map((e) => order(e).filter((c) => A.courseHasLessons(c)).pop()).find(Boolean) || pool.find((c) => A.courseHasLessons(c)) || pool[0];
     if (m.altOf && !A.courseHasLessons(m) && A.courseAccess(m.altOf) === 'on') return m.altOf; /* khóa nhịp nhanh cũ chưa có bài: học chặng gốc */
     return m.id;
@@ -408,7 +408,7 @@
   A.goalLegs = (ex) => {
     const did = (c) => A.sessionsOf(c.id).some((s) => A.didSes(s.id));
     const own = A.COURSES.filter((c) => c.owned && c.exam === ex), on = own.filter((c) => A.courseAccess(c.id) === 'on'), P = A.pathOf ? A.pathOf(ex) : [], rk = (c) => { const i = P.indexOf(c.id); return i >= 0 ? i : c.altOf && P.includes(c.altOf) ? P.indexOf(c.altOf) + 0.5 : 99; };
-    const L = (on.length ? on : own).sort((a, b) => rk(a) - rk(b)).filter((c, i, all) => !(c.altOf && all.some((x) => x.id === c.altOf)));
+    const L = (on.length ? on : own).sort((a, b) => rk(a) - rk(b)).filter((c, i, all) => (c.id === (A.startOf ? A.startOf(ex) : '') ? true : !(c.altOf && all.some((x) => x.id === c.altOf)) && !all.some((x) => x.altOf === c.id && A.startOf && A.startOf(ex) === x.id))); /* đang học nhịp nhanh thì bỏ chặng gốc cùng đoạn, còn lại bỏ nhịp nhanh */
     { const s0 = (A.startOf ? A.startOf(ex) : '') || (L.length > 1 && !did(L[0]) ? (L.find(did) || {}).id : '') /* chưa chọn chặng bắt đầu, đã làm bài ở chặng trên mà chưa động tới chặng dưới: tính từ chặng đang học */, i0 = L.findIndex((c) => c.id === s0); if (i0 > 0) L.splice(0, i0); } /* chặng thấp hơn chỗ bắt đầu: vẫn mở được, không tính vào lộ trình */
     const g = String((A.targetField ? A.targetField(ex).val : '') || ''), k = L.findIndex((c) => String(c.target) === g), cut = k < 0 ? L : L.slice(0, k + 1);
     const met = k >= 0 && k < L.length - 1 && cut.every((c) => A.courseHasLessons(c) && A.courseDoneN(c) >= A.courseTotalN(c));

@@ -18,7 +18,7 @@
   const G = () => A.GOAL || {};
   const GS = () => A.goalState;
   const nf = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
-  const stg = (id) => { const c = A.findCourse(id), I = (A.COURSE_INFO || {})[id]; return !c ? id : I && I.from && I.to ? I.from + ' → ' + I.to : c.exam + ' ' + c.target; };
+  const stg = (id) => { const c = A.findCourse(id), I = (A.COURSE_INFO || {})[id]; return !c ? id : c.altOf && A.stageRange(c) ? A.stageRange(c) + ' ' + ((A.UI_TEXT || {}).stageFast || 'nhịp nhanh') /* cùng cách gọi với sau khi mua */ : I && I.from && I.to ? I.from + ' → ' + I.to : c.exam + ' ' + c.target; };
   const firstLesson = (cids) => { const c = cids.map(A.findCourse).find((x) => x && A.courseHasLessons(x)); const s = c ? A.sessionsOf(c.id)[0] : null; return s ? { c, s, done: !!A.sessionStats(s).done } : null; };
   /* Ảnh chụp app thật (assets/gioi-thieu/, chép từ ảnh web giới thiệu chụp app). Đổi ảnh: admin › Chữ trên app, khóa gxImg_<tên> = đường dẫn ảnh */
   const img = (n, alt) => `<img src="${esc(U('gxImg_' + n.replace(/-/g, '_'), 'assets/gioi-thieu/' + n + '.webp'))}" alt="${esc(alt || '')}" loading="lazy" decoding="async">`;
@@ -203,7 +203,8 @@
       : late ? U('gxVLate', 'Nếu học {gio} mỗi ngày, bạn chưa kịp trong {han}. Bạn có thể tăng giờ học, hoặc chọn ngày thi muộn hơn.', { gio: hpdLbl(R.hpd), han })
       : tight ? U('gxVTight', 'Nếu học {gio} mỗi ngày, bạn vừa kịp trong {han}. Bạn nên học đều và hạn chế nghỉ.', { gio: hpdLbl(R.hpd), han }) : U('gxVOk', 'Nếu học {gio} mỗi ngày, bạn sẽ kịp trong {han}.', { gio: hpdLbl(R.hpd), han });
     const I0 = (A.COURSE_INFO || {})[R.courses[0].id] || {}, kN = X.LD.findIndex((l) => l[0] === X.now), kF = X.LD.findIndex((l) => l[0] === String(I0.from || ''));
-    const notes = [kN >= 0 && kF > kN ? U('gfBelow', 'Chặng đầu tiên dành cho người ở mức {muc} nên vài buổi đầu có thể hơi khó. Bạn học thử Buổi 1 trước nhé.', { muc: X.LD[kF][1] }) : '',
+    const FC = R.courses.map((c) => A.findCourse(c.id)).find((c) => c && c.altOf), FB = FC && A.findCourse(FC.altOf);
+    const notes = [FB ? U('gfFast', 'Nhịp nhanh có {n} buổi thay vì {m}, vào thẳng dạng đề và học ít phần nền hơn.', { n: FC.sessions, m: FB.sessions }) : kN >= 0 && kF > kN ? U('gfBelow', 'Chặng đầu tiên dành cho người ở mức {muc} nên vài buổi đầu có thể hơi khó. Bạn học thử Buổi 1 trước nhé.', { muc: X.LD[kF][1] }) : '',
       R.courses.some((c) => !A.courseHasLessons(A.findCourse(c.id) || {})) ? U('gfSoon', 'Lộ trình này có chặng đang soạn bài và sẽ mở dần theo lịch.') : '',
       X.S.nowMode === 'test' && X.S.tested ? U('gfTestHint', 'Bài này chưa kiểm tra Nghe, Nói, Viết. Bạn nên học thử Buổi 1 để xem có vừa sức không.') : ''].filter(Boolean);
     const L1 = firstLesson(ids), gm = R.cls ? 0 : +(R.needMonths || (R.plan || {}).months || (R.plan || {}).mo || 0);
