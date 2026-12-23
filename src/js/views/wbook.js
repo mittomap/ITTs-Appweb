@@ -134,13 +134,13 @@
           if (qx) {
             const t = tries[id] || {}, s = t.s; if (!s || !A.qt.done(qx, s)) return;
             const p = A.qPts(qx, s); ok = A.qt.grade(qx, s); A.qt.stop();
-            tries[id] = { s, res: ok, pt: !ok && p.r > 0 && p.n > 1 ? [p.r, p.n] : null };
+            tries[id] = { s, res: ok, pt: !ok && p.r > 0 && p.n > 1 ? [p.r, p.n] : null }; A.tieng(ok ? 'ok' : tries[id].pt ? 'some' : 'no');
             if (ok) { r.st = 'fixed'; r.t = Date.now(); delete r.pr; } else { r.n = (r.n || 1) + 1; r.u = A.qt.userText(qx, s); if (tries[id].pt) r.pr = tries[id].pt; else delete r.pr; }
             store.save(); return true;
           }
           if (r.opts) ok = +v === r.a;
           else { const inp = document.querySelector(`[data-wbin="${CSS.escape(id)}"]`), val = inp ? inp.value : ''; if (!val.trim()) return A.toast('Gõ đáp án trước nhé.'); ok = (r.ans || []).some((x) => norm(x) === norm(val)); }
-          tries[id] = { v: r.opts ? +v : null, res: ok };
+          tries[id] = { v: r.opts ? +v : null, res: ok }; A.tieng(ok ? 'ok' : 'no');
           if (ok) { r.st = 'fixed'; r.t = Date.now(); A.toast(A.uiTx('wbOk'), 'ok'); } else r.n = (r.n || 1) + 1;
           store.save(); return true;
         }

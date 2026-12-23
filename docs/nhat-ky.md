@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 23/12/2026
 
+- Thêm tiếng báo đúng, sai ở mọi chỗ chấm từng câu, có công tắc tắt. docs/02.
 - Mục cuối buổi học đổi tên theo thứ có bên trong (Bài tập và tài liệu, không thì Tự đánh giá), còn bài chưa nộp thì không hiện đã xong. Bài video đếm đủ số câu. `docs/luong/bai-nop.md`.
 
 ## 22/12/2026 (tới sáng 23/12)

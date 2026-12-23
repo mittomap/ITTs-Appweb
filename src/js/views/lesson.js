@@ -206,7 +206,7 @@
         <div class="l-panel">
           <div class="h"><div class="l-hd"><b>Khóa ${esc(CNAME)}</b></div><small>${A.auth && A.auth.guest ? esc(A.uiTx ? A.uiTx('guestLessonSub') || 'Học thử Buổi 1, chưa cần tài khoản' : '') : `${SS.length + UP.length} buổi · ${SS.length} buổi đang mở`}</small></div>
           ${sesHtml}${up}
-          <div class="l-foot">${A.auth && A.auth.guest ? '' : `<button class="switch" role="switch" data-act="unlockall" aria-checked="${!!store.get().unlockAll}" title="Mở khóa toàn bộ các buổi và phần"><span class="sw-l">Mở khóa toàn bộ</span><span class="sw" aria-hidden="true"><i></i></span></button>`}<div class="legend"><span><i style="background:var(--red)"></i>Đang làm</span><span><i style="background:var(--grn)"></i>Đúng</span>${A.rule('partial') !== false ? '<span><i style="background:#F5C26B"></i>Đúng một phần</span>' : ''}<span><i style="background:#F4A6AC"></i>Sai</span><span><i style="background:var(--soft);border:1px solid var(--line2)"></i>Chưa làm</span></div></div>
+          <div class="l-foot">${A.tiengSw()}${A.auth && A.auth.guest ? '' : `<button class="switch" role="switch" data-act="unlockall" aria-checked="${!!store.get().unlockAll}" title="Mở khóa toàn bộ các buổi và phần"><span class="sw-l">Mở khóa toàn bộ</span><span class="sw" aria-hidden="true"><i></i></span></button>`}<div class="legend"><span><i style="background:var(--red)"></i>Đang làm</span><span><i style="background:var(--grn)"></i>Đúng</span>${A.rule('partial') !== false ? '<span><i style="background:#F5C26B"></i>Đúng một phần</span>' : ''}<span><i style="background:#F4A6AC"></i>Sai</span><span><i style="background:var(--soft);border:1px solid var(--line2)"></i>Chưa làm</span></div></div>
           <p class="l-rule">${icon.bulb(13)} ${store.get().unlockAll ? 'Các buổi và phần đang mở hết. Bạn tắt nút gạt nếu muốn học theo thứ tự (cần đạt ' + A.passPct() + '%).' : 'Bạn nên học lần lượt và làm đúng từ ' + A.passPct() + '% rồi sang phần sau. Nếu muốn học trước phần nào, bạn bấm vào phần đó để mở.'}</p>
         </div>
       </nav>`;
@@ -587,7 +587,7 @@
       G.gain = right && was ? 0 : right ? (gain != null ? gain : A.xpRule('right') + (ps.streak >= 3 ? A.xpRule('combo') : 0)) : pt && first && !G.lost ? Math.floor((gain != null ? gain : A.xpRule('right')) * pt[0] / pt[1]) : 0; /* đúng một phần: XP theo phần, chỉ lần làm đầu và khi đạt mốc giữ tim (không vừa thưởng vừa trừ tim). Hoạt động đã từng đúng thì làm lại không cộng XP nữa */
       ps.xp += G.gain; store.addXP(G.gain);
       if (G.lost) ps.hearts = Math.max(0, ps.hearts - 1);
-      G.pop = right && !soft; store.save();
+      G.pop = right && !soft; store.save(); if (!soft && q.kind !== 'tvideo') A.tieng(right ? 'ok' : pt || some ? 'some' : 'no'); /* video đã kêu ở từng câu (tvideo.js) */
       /* Cho bé ở góc phải phản ứng với tình huống đặc biệt */
       if (!soft && A.buddyEvent) {
         ps.wrongRun = right ? 0 : (ps.wrongRun || 0) + (G.lost ? 1 : 0);
