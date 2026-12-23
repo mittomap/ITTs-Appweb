@@ -17,6 +17,8 @@
   A.mentorPk = (id) => { const [p, q] = A.mentorId(id).split(':'), k = PRE[p], X = k && unit(k); if (!X || X.on === false || !(+X.price > 0)) return undefined;
     const n = Math.min(A.unitMax(X), Math.max(1, Math.round(+q) || 1)), f = (t) => String(t || '').replace(/\{n\}/g, n).replace(/\{hanMentor\}/g, A.MENTOR_VALID);
     return { id: p + ':' + n, unit: k, n, name: f(X.name), sub: f(X.sub), price: A.unitPrice(X, n), tam: !!X.tam, days: k === 'week' ? n * 7 : 0, months: k === 'month' ? n : 0 }; };
+  /* Tên gói Mentor đang có (tuần và tháng mua nối tiếp dồn vào một hạn): gọi đúng cách mua như ở chỗ bán. Bản lưu trước 23/12/2026 còn tên "Mentor không giới hạn" cũng đổi theo */
+  A.mentorGoi = (u) => { const low = (x) => x.charAt(0).toLowerCase() + x.slice(1), w = +(u || {}).days > 0, m = +(u || {}).months > 0 || !w; return 'Mentor ' + low(w && m ? U('mtMix', 'Theo tuần, tháng') : w ? U('mtWeek', 'Theo tuần') : U('mtMonth', 'Theo tháng')); };
   A.tamMark = (m) => (m && m.tam ? ` <i class="tag t-amb sh-tam">${esc(U('giaTam', 'Giá tạm'))}</i>` : '');
   /* Thanh chọn cách mua + thanh trượt số lượng. o: { k: cách mua đang xem, n, sl: mã thanh trượt (data-gr), attr: thuộc tính nút (data-...), on: cách mua đang chọn ở thẻ khác } */
   A.mentorSeg = (k, attr, cls, on, onTx) => { const M = A.mentorModes(); return M.length > 1 ? `<div class="sh-seg${cls ? ' ' + cls : ''}" role="radiogroup" aria-label="${esc(U('mtHow', 'Cách mua Mentor'))}">${M.map((m) => `<button type="button" role="radio" ${attr}="${m[0]}" aria-checked="${m[0] === k}">${on && on === m[0] && m[0] !== k ? `<i role="img" title="${esc(onTx || 'đang chọn')}" aria-label="${esc(onTx || 'đang chọn')}">${A.icon.check(14)}</i>` : ''}${esc(m[1])}</button>`).join('')}</div>` : ''; };
