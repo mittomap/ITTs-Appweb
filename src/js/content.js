@@ -130,7 +130,7 @@
     if (k === 'MENTOR' && isA(v)) v = v.filter((x) => !(isO(x) && (x.id === 'mt1' || x.id === 'mt5')));
     if (k === 'MENTOR_UNITS' && isO(v)) Object.keys(def).forEach((u) => { v[u] = Object.assign(clone(def[u]), isO(v[u]) ? v[u] : {}); });
     if (k === 'GOAL' && isO(v) && isO(v.mPrice) && isO(def) && +v.mStep === 2 && +v.mMaxOff === 30 && Object.keys(v.mPrice).every((e) => +v.mPrice[e] === (e === 'TOEIC' ? 229000 : 149000))) { v = clone(v); v.mPrice = clone(def.mPrice); v.mStep = def.mStep; v.mMaxOff = def.mMaxOff; }
-    if (k === 'GOAL' && isO(v) && +v.mBest === 6) { v = clone(v); v.mBest = 3; } /* 22/12/2026: mBest đổi nghĩa thành số tháng đặt sẵn khi chưa tư vấn (không còn nhãn Nên chọn), mặc định cũ 6 → 3 */
+    if (k === 'GOAL' && isO(v) && 'mBest' in v) { v = clone(v); delete v.mBest; } /* 23/12/2026: ô cũ (đặt sẵn 3 tháng khi chưa tư vấn, khách không hiểu số đó ở đâu ra) thay bằng mStart, mặc định 1 */
     if (k === 'GOAL' && isO(v)) { if (isA(v.paceOptions)) v.paceOptions.forEach((o) => { if (isA(o) && (o[2] === '{buoi} buổi, học đủ cả phần nền' || o[2] === '{buoi} buổi, học ít phần nền hơn')) o[2] = '{buoi} buổi'; }); if (isO(v.text)) Object.keys(v.text).forEach((x) => { if (typeof v.text[x] === 'string') v.text[x] = v.text[x].replace(/\{(can|co)\} giờ/g, '{$1}'); }); /* 22/12/2026: {can} {co} đã gồm đơn vị (2 giờ 15 phút) */
       if (isO(v.q) && v.q.hpd === 'Mỗi ngày bạn có tối đa bao lâu?') v.q.hpd = def.q.hpd;
       if (isO(v.hint) && /^Chọn khoảng thì/.test(v.hint.when || '')) v.hint.when = def.hint.when; if (isO(v.hint) && /^Thời gian tối đa bạn dành được/.test(v.hint.hpd || '')) v.hint.hpd = def.hint.hpd;

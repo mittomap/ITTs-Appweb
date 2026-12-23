@@ -6,7 +6,7 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 
 > **Bán theo đầu ra (lên 22/12/2026):** trang chọn lộ trình theo mục tiêu, tab Theo mục tiêu ở trang Khóa học, bài Kiểm tra đầu vào. Chi tiết, mặc định và lý do: docs/02 mục "Chọn lộ trình theo mục tiêu".
 
-> **Đợt 2 (22/12/2026): bán theo tháng, chuyển khoản QR, bỏ tên khóa khi bán.** Bật `A.GOAL.mOn` (mặc định bật) thì không còn bán Khóa lẻ / Trọn bộ: một gói N tháng (`plan id 'mo:N'`, tên "Gói VSTEP và APTIS N tháng") mở mọi chặng của các kỳ thi trong gói (đợt 3); số tháng mua cộng sau hạn dài nhất đang có. Giá: `A.goalMonthPrice(G, n, exam, goal)` ở `goal-calc.js` (dữ liệu `GOAL.mPrice/mStep/mMaxOff/mMax/mMarks/mBest/mName/mSub`). Trang chọn lộ trình dùng thanh kéo số tháng; Mua thêm gom khóa đã có theo kỳ thi (`examUnits` trong `A.showShop`); tab "Mục tiêu của tôi" ở `#/khoa-hoc` là `A.goalOwnCard(exam)` (`views/pages.js`); trang chủ khách thay khối Trọn bộ bằng bảng giá tháng (`moPlans`), ẩn nhóm khóa cấp tốc. Tắt `mOn` thì quay về cách bán cũ (giữ code cho đơn cũ).
+> **Đợt 2 (22/12/2026): bán theo tháng, chuyển khoản QR, bỏ tên khóa khi bán.** Bật `A.GOAL.mOn` (mặc định bật) thì không còn bán Khóa lẻ / Trọn bộ: một gói N tháng (`plan id 'mo:N'`, tên "Gói VSTEP và APTIS N tháng") mở mọi chặng của các kỳ thi trong gói (đợt 3); số tháng mua cộng sau hạn dài nhất đang có. Giá: `A.goalMonthPrice(G, n, exam, goal)` ở `goal-calc.js` (dữ liệu `GOAL.mPrice/mStep/mMaxOff/mMax/mMarks/mStart/mName/mSub`). Trang chọn lộ trình dùng thanh kéo số tháng; Mua thêm gom khóa đã có theo kỳ thi (`examUnits` trong `A.showShop`); tab "Mục tiêu của tôi" ở `#/khoa-hoc` là `A.goalOwnCard(exam)` (`views/pages.js`); trang chủ khách thay khối Trọn bộ bằng bảng giá tháng (`moPlans`), ẩn nhóm khóa cấp tốc. Tắt `mOn` thì quay về cách bán cũ (giữ code cho đơn cũ).
 > **Chuyển khoản QR:** `views/checkout.js` (`A.payLive`, `ordSend`, `pollWaits`, đơn chờ ở localStorage `itts-ord-wait`), máy chủ `scripts/apps-script/order.gs` (rẽ `mentor_ord_*` trong `mentorRoute`), admin › Việc cần xử lý › Đơn chuyển khoản `src/admin/orders.js`. Test: `node scripts/order-test.js` (`CHI_MAY_CHU=1` chỉ phần máy chủ).
 > **Ẩn kỳ thi:** công tắc `EXAMS[kỳ thi].on` (`A.examOff`, docs/luong/hoc-toeic.md); `A.examList()` đã bỏ kỳ tắt.
 
@@ -81,10 +81,10 @@ Lập 22/12/2026 sau lần sót popup Mua thêm còn nút 1/3/6/12 tháng. Đổ
 | 5 | Popup Mua thêm, lựa chọn Được tư vấn trước | `account.js` `cOpt`, `cForm`, `A.zaloGo` | khung tin viết sẵn (`A.zaloMsg`, docs/02 mục Tin nhắn gửi tư vấn viên) rồi mở Zalo |
 | 6 | Trang thanh toán, bước chọn gói | `views/checkout.js` `A.checkout` (nhánh `/^mo:/`) | thanh trượt `A.glSlider('cos')` + câu `A.moFit`; giá gạch chỉ khi Early bird |
 | 7 | Tính tiền đơn | `views/checkout.js` `A.orderCalc` | mo: không trừ tiền khóa cũ; Early bird theo % |
-| 8 | Giỏ hàng `#/gio-hang` | `views/checkout.js` `A.views.cart`, `cartRow` | bán theo tháng không thêm vào giỏ (đi qua trang chọn lộ trình) |
+| 8 | Giỏ hàng `#/gio-hang` (trống: khách thấy Tư vấn lộ trình, Xem học phí) | `views/checkout.js` `A.views.cart`, `cartRow` | bán theo tháng không thêm vào giỏ (đi qua trang chọn lộ trình) |
 | 9 | Trang Khóa học, thẻ mục tiêu (khối Tư vấn đạt mục tiêu mới trên cùng) | `views/pages.js` `A.goalOwnCard` (Gia hạn thêm tháng → Mua thêm) | không còn thẻ gợi ý Trọn bộ |
 | 10 | Trang một khóa | `views/pages.js` (giá, `cdGoal`, `cdMonthBtn`) | "Từ X mỗi tháng", lối sang Tư vấn đạt mục tiêu |
-| 11 | Trang chủ khách, Học phí | `views/pages.js` guestHome / `views/guest.js` (thread Trang chủ khách), `A.gMoInfo` | thanh trượt dùng chung |
+| 11 | Trang chủ khách, Học phí | `views/pages.js` guestHome / `views/guest.js` `A.views.guestFee`, `A.gMoInfo` | chưa tư vấn: giá 1 tháng, học phí gồm gì, nút chính Tư vấn lộ trình, thanh trượt mở bằng Tự chọn số tháng; đã tư vấn: lựa chọn, lý do, nút Mua (docs/10 mục 47) |
 | 12 | Khung học thử | `views/gtry.js` `gTiers` | "Khi mua gói tháng" |
 | 13 | Dải Early bird | `account.js` `A.earlyBanner`, `A.early` | chữ `EARLY.textMo`, nút mở trang chọn lộ trình |
 | 14 | Gợi ý nâng cấp | `account.js` `A.upsellFor`, `A.upsellCard` | tắt (null) |

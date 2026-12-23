@@ -291,24 +291,39 @@
     if (n) { S0.sesR = seen; if (S0.demo) S0.demo = 'cu'; store.save(); }
   }
   A.demo.ensure();
-  /* Tài khoản demo chọn khóa đang sở hữu (anh 23/12/2026): hỏi ngay sau khi đăng nhập demo (auth.js đặt itts-demo-ask), một lần mỗi lần đăng nhập, tải lại trang không hỏi;
-     Hồ sơ có dòng Đổi mở lại popup. Đổi lựa chọn thì dựng lại dữ liệu mẫu (stamp có danh sách kỳ thi) rồi tải lại trang */
-  A.demoOwnAsk = (first) => {
+  /* Tài khoản demo chọn khóa đang sở hữu (anh 23/12/2026: "luôn hỏi mỗi lần"). must = vừa đăng nhập demo: chưa thẻ nào được chọn sẵn, phải chọn mới vào được app (không Esc, không bấm ra ngoài,
+     không Quay lại; tải lại trang thì hỏi tiếp), lối ra duy nhất là Đăng xuất. Hồ sơ có dòng Đổi mở lại khung, lúc đó đóng được.
+     Thẻ "Học viên chưa mua khóa nào" (MOI) và các thẻ kỳ thi loại trừ nhau. Đổi lựa chọn thì tải lại trang, ensure() dựng lại dữ liệu mẫu (stamp có danh sách kỳ thi) */
+  const MOI = 'moi';
+  A.demoOwnAsk = (must) => {
     if (!A.auth || A.auth.who !== 'demo' || !A.dialog) return;
-    const tx = (k) => A.uiTx(k, {}), esc = A.esc, ON = ['VSTEP', 'APTIS', 'TOEIC'].filter((x) => ((A.EXAMS || {})[x] || {}).on !== false), nhom = (x) => ON.filter((y) => A.packSame(x, y)), EX = ON.filter((x) => nhom(x)[0] === x) /* mỗi gói một thẻ: VSTEP và APTIS chung */, cur = own(), pick = EX.filter((x) => nhom(x).some((y) => cur.includes(y)));
-    const card = (x) => `<button type="button" class="card pad er-opt do-opt" data-doex="${x}" aria-pressed="${pick.includes(x)}"><span class="do-ck" aria-hidden="true">${A.icon.check(16)}</span><b>${esc(A.packName(x))}</b><span class="muted">${esc(nhom(x).map((y) => (nhom(x).length > 1 ? y + ': ' : '') + tx('demoOwn' + y).replace(/^./, (c) => (nhom(x).length > 1 ? c.toLowerCase() : c))).join('. '))}</span></button>`;
-    const okT = () => tx(pick.length ? 'demoOwnGo' : 'demoOwnNew');
-    const tg = (e) => { const b = e.target.closest && e.target.closest('[data-doex]'); if (!b) return; const x = b.dataset.doex, i = pick.indexOf(x); if (i >= 0) pick.splice(i, 1); else pick.push(x); b.setAttribute('aria-pressed', i < 0); const ok = document.querySelector('.dlg-do [data-dlg="1"]'); if (ok) ok.textContent = okT(); };
+    const tx = (k) => A.uiTx(k, {}), esc = A.esc, ON = ['VSTEP', 'APTIS', 'TOEIC'].filter((x) => ((A.EXAMS || {})[x] || {}).on !== false), nhom = (x) => ON.filter((y) => A.packSame(x, y)), EX = ON.filter((x) => nhom(x)[0] === x) /* mỗi gói một thẻ: VSTEP và APTIS chung */, cur = own();
+    let pick = must ? [] : cur.length ? EX.filter((x) => nhom(x).some((y) => cur.includes(y))) : [MOI];
+    const mau = (x) => { const c = String(((A.EXAMS || {})[x] || {}).color || ''); return /^#[0-9a-f]{3,8}$/i.test(c) ? c : 'var(--ink2)'; };
+    const card = (x) => `<button type="button" class="card pad er-opt do-opt" data-doex="${x}" style="--ex:${mau(x)}" aria-pressed="${pick.includes(x)}"><span class="do-ck" aria-hidden="true">${A.icon.check(16)}</span><b>${x === MOI ? esc(tx('demoOwnMoiT')) : esc(A.packName(x))}</b><span class="muted">${esc(x === MOI ? tx('demoOwnMoi') : nhom(x).map((y) => (nhom(x).length > 1 ? y + ': ' : '') + tx('demoOwn' + y).replace(/^./, (c) => (nhom(x).length > 1 ? c.toLowerCase() : c))).join('. '))}</span></button>`;
+    const nut = () => { const ok = document.querySelector('.dlg-do [data-dlg="1"]'); if (ok) ok.disabled = !pick.length; };
+    const tg = (e) => { const b = e.target.closest && e.target.closest('[data-doex]'); if (!b) return; const x = b.dataset.doex;
+      pick = pick.includes(x) ? pick.filter((y) => y !== x) : x === MOI ? [MOI] : pick.filter((y) => y !== MOI).concat(x);
+      document.querySelectorAll('.dlg-do [data-doex]').forEach((c) => c.setAttribute('aria-pressed', pick.includes(c.dataset.doex))); nut(); };
     document.addEventListener('click', tg, true);
-    A.dialog({ title: esc(tx('demoOwnT')), html: `<p class="muted do-sub">${esc(tx('demoOwnS'))}</p><div class="do-pick">${EX.map(card).join('')}</div>`, ok: esc(okT()), cls: 'dlg-do', close: !first }).then((ok) => {
+    const hoi = A.dialog({ title: esc(tx('demoOwnT')), html: `<p class="muted do-sub">${esc(tx(must ? 'demoOwnS' : 'demoOwnS2'))}</p><div class="do-pick">${EX.concat(MOI).map(card).join('')}</div>`, ok: esc(tx('demoOwnGo')), cancel: must ? esc(tx('demoOwnOut')) : '', cancelV: 'out', cls: 'dlg-do' + (must ? ' do-must' : ''), must });
+    nut(); if (must) { const f = document.querySelector('.dlg-do [data-doex]'); if (f) f.focus({ preventScroll: true }); } /* nút chính đang khóa: bàn phím bắt đầu từ thẻ đầu tiên */
+    hoi.then((r) => {
       document.removeEventListener('click', tg, true);
-      if (!ok) return; /* bấm ra ngoài, Esc, ×: giữ nguyên lựa chọn đang có (lần đầu là đủ mọi kỳ thi) */
-      A.demoOwnSet([].concat(...pick.map(nhom)).concat((A.demoOwnSaved() || []).filter((x) => !ON.includes(x)))); /* giữ kỳ thi admin đang tắt, bật lại thì có lại */
-      if (own().join('.') !== cur.join('.') || cu()) { A.demo.seed(); setTimeout(() => location.reload(), 80); } /* hộp thoại đóng còn lùi một mục lịch sử (dialog.js): tải lại ngay thì hai việc giẫm nhau */
+      if (r === 'out') return A.auth.logout();
+      if (r !== true || !pick.length) return; /* mở từ Hồ sơ rồi đóng: giữ lựa chọn đang có */
+      const L = [].concat(...pick.filter((x) => x !== MOI).map(nhom));
+      A.demoOwnSet(L.concat(L.length ? (A.demoOwnSaved() || []).filter((x) => !ON.includes(x)) : [])); /* giữ kỳ thi admin đang tắt, bật lại thì có lại */
+      A.demoWaitEnd();
+      /* Khung hỏi "sở hữu khóa nào" thì vào app phải đúng như vậy: đổi lựa chọn, hoặc lần trước đã mua thử thêm khóa, thì dựng lại từ đầu, bỏ cả câu trả lời tư vấn và bài làm dở */
+      const S = store.get(), doi = own().join('.') !== cur.join('.'), muaThu = must && ((S.ownedCourses || []).length || ((S.account || {}).items || []).some((x) => !x.demo));
+      if (doi || muaThu) { S.demo = 'cu'; store.save(); if (A.clearStudy) A.clearStudy(); ['itts-goal', 'itts-courses-goal', 'itts-gtry'].forEach((k) => { try { localStorage.removeItem(k); } catch (e) { /* bỏ qua */ } }); }
+      if (must || doi || cu()) setTimeout(() => location.reload(), 80); /* hộp thoại đóng còn lùi một mục lịch sử (dialog.js): tải lại ngay thì hai việc giẫm nhau */
     });
   };
-  if (!window.ITTS_ADMIN && A.auth && A.auth.who === 'demo') { let ask = null; try { ask = sessionStorage.getItem('itts-demo-ask'); if (ask) sessionStorage.removeItem('itts-demo-ask'); } catch (e) { /* bỏ qua */ }
-    if (ask === '1') window.addEventListener('load', () => setTimeout(() => A.demoOwnAsk(true), 300)); }
+  /* Dữ liệu mẫu chung cho cả máy: tab demo khác vừa đổi khóa thì tab này tải lại theo, kẻo nửa cũ nửa mới và ghi đè nhau */
+  if (!window.ITTS_ADMIN && A.auth && A.auth.who === 'demo') window.addEventListener('storage', (e) => { if (e.key === 'itts-demo-own' && e.newValue !== e.oldValue && !A.demoWait()) setTimeout(() => location.reload(), 600); });
+  if (A.demoWait && A.demoWait()) { const mo = () => { if (A.demoWait() && !document.querySelector('.dlg-do')) A.demoOwnAsk(true); }; if (document.readyState === 'complete') setTimeout(mo, 0); else window.addEventListener('load', () => setTimeout(mo, 0)); }
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-demoown]'); if (b) { e.preventDefault(); A.demoOwnAsk(false); } });
   /* Để tab mở qua đêm: quay lại tab khi đã sang ngày mới thì dựng lại và tải lại trang */
   if (!window.ITTS_ADMIN) document.addEventListener('visibilitychange', () => { if (!document.hidden && on() && cu()) { A.demo.seed(); location.reload(); } });

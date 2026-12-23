@@ -109,6 +109,8 @@ window.App = window.App || {};
     const c = {}; (p.pages || []).forEach((q) => { const k = q.kind === 'cards' ? 'Từ vựng' : ['speak', 'pic', 'ar', 'rd'].includes(q.kind) ? 'Nói' : ['write', 'mw'].includes(q.kind) ? 'Viết' : q.audio || q.kind === 'dialogue' ? 'Nghe' : q.kind === 'theory' || q.plain ? 'Bài giảng' : q.kind === 'passage' && (q.text || []).some((t) => String(t || '').trim()) ? 'Đọc' : ''; if (k) c[k] = (c[k] || 0) + Math.max(1, A.selfMark(q) ? 1 : A.qCount(q)); });
     const top = Object.keys(c).sort((a, b) => c[b] - c[a])[0]; return top && c[top] * 2 >= (p.pages || []).reduce((t, q) => t + Math.max(1, A.selfMark(q) ? 1 : A.qCount(q)), 0) ? top : '';
   };
+  /* Khung quanh nút chỉ hiện khi đi bằng bàn phím (app.css: html.by-ptr) */
+  { const H = document.documentElement; addEventListener('pointerdown', () => H.classList.add('by-ptr'), true); addEventListener('keydown', (e) => { if (/^(Tab|Arrow\w+|Enter|Escape|Home|End| )$/.test(e.key)) H.classList.remove('by-ptr'); }, true); }
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-pictai]'); if (!b) return; const h = b.closest('.pic-img'), m = h.querySelector('img'), u = m.getAttribute('src'); b.closest('.pic-loi').remove(); m.hidden = false; m.removeAttribute('src'); m.loading = 'eager'; m.src = u; });
   /* Hộp hỏi khi còn câu trống, dùng chung cho buổi học và đề luyện: trả true nếu vẫn chấm, nộp */
   A.hoiTrong = (ds, ok) => A.dialog({ title: A.esc(A.uiTx('lsTrongT', { n: ds.length })), html: `<p class="muted">${A.esc(A.uiTx('lsTrongX', { ds: ds.length > 12 ? ds.slice(0, 12).join(', ') + '…' : ds.join(', ') }).replace('….', '…'))}</p>`, ok: A.esc(A.uiTx('lsTrongNo')), cancel: A.esc(ok), cancelV: 'cham', cls: 'dlg-dam' }).then((v) => v === 'cham');
@@ -465,6 +467,18 @@ window.App = window.App || {};
     else { el.removeAttribute('aria-busy'); el.removeAttribute('aria-disabled'); el.classList.remove('is-busy', 'is-spin'); el._busy = null; }
   };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.is-busy'); if (b && b._busy) { /* chỉ nút app đang khóa (A.busyBtn), không đụng aria-busy của vùng tải hay của Zoom */ e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  /* Bấm đúp, bấm nhanh hai lần cùng một chỗ (anh gửi video 23/12/2026): lần đầu đổi màn, lần hai rơi trúng nút khác vừa hiện dưới con trỏ
+     (Kiểm tra → Tiếp tục nên không kịp thấy đáp án, mũi tên → Phản ánh). Lần hai chỉ bị bỏ qua khi: cùng chỗ, nút đã khác, và chưa quá 0,4 giây từ lúc màn mới VẼ XONG
+     (tính từ lúc vẽ xong nên máy chậm cũng đúng). Bấm liên tục cùng một nút (mũi tên, cộng trừ) vẫn ăn đủ; nút đổi màn có data-mot thì bấm lại cũng bỏ qua (data-mot="750": chờ lâu hơn, vd vừa chấm xong thì phải kịp thấy đáp án). Bàn phím không đụng */
+  let bamT = null, bamCham = false; addEventListener('pointerdown', (e) => { bamCham = e.pointerType === 'touch'; }, true); /* Safari không ghi pointerType ở click */
+  const bamSig = (b) => (b.dataset && Object.keys(b.dataset).length ? b.tagName + JSON.stringify(b.dataset) : b.tagName + (b.textContent || '').trim()).replace(/\d+/g, '#');
+  addEventListener('click', (e) => {
+    if (!e.detail || !e.target.closest) return;
+    const b = e.target.closest('button,a,summary,[role="button"]') || (e.target.matches('.dlg-back') ? e.target : null), T = bamT; if (!b) return;
+    if (T && b !== T.b && e.timeStamp < T.ve + (T.cho || 400) && Math.hypot(e.clientX - T.x, e.clientY - T.y) <= (bamCham ? 20 : 8) && !b.matches('[data-add],[data-rm],[data-qa]') && (b.dataset.mot != null || bamSig(b) !== T.sig)) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    const me = bamT = { b, x: e.clientX, y: e.clientY, sig: bamSig(b), ve: Infinity, cho: +b.dataset.mot }, xong = () => { if (me.ve === Infinity) me.ve = performance.now(); };
+    requestAnimationFrame(() => setTimeout(xong, 0)); setTimeout(xong, 1500); /* tab ẩn thì không có khung vẽ */
+  }, true);
   document.addEventListener('touchstart', () => {}, { passive: true }); /* iOS Safari chỉ bật :active khi trang có trình nghe touchstart */
   /* html.kbd: đang đi bằng phím Tab / mũi tên (bấm chuột, chạm thì bỏ). Dòng chọn trong danh sách chỉ hiện vòng focus khi đang dùng phím */
   document.addEventListener('keydown', (e) => { if (/^(Tab|Arrow)/.test(e.key)) document.documentElement.classList.add('kbd'); }, true);
