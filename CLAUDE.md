@@ -45,6 +45,7 @@ node scripts/goi-test.js                                  # khi đụng gói t�
 node scripts/van-hanh-test.js                            # chuyện chạy đúng mà ngoài đời không ổn (docs/14): chặng bắt đầu, lời khuyên lộ trình, bán thật, ghi âm, lưu nháp; smoke-test tự gọi
 node scripts/hoc-test.js                                 # khi đụng màn học, menu Thêm, Nối cặp, Luyện nhanh, sw.js (mất mạng): đi như học viên, điện thoại + máy tính; smoke-test tự gọi
 node scripts/bam-test.js                                 # khi đụng màn học, nút, hộp thoại: bấm nhanh hai lần, nút đứng yên (mọi dạng câu, 7 khóa, ~2 phút); smoke-test tự gọi
+node scripts/mot-cau-test.js                              # NGUYÊN TẮC CỨNG: màn học luôn một câu mỗi màn (docs/10 mục 57), quét mọi bài mọi khóa (~5 phút; chỉ một khóa: thêm mã khóa); smoke-test tự gọi
 node scripts/meo-test.js                                 # khi đụng màn học (lesson.js), mẹo (lộ đáp án), Mini-test, đếm câu, nút Quay lại (dialog.js); smoke-test tự gọi
 node scripts/khuyen-nghi-test.js                         # khi đụng gợi ý tốc độ, số giờ ít nhất, câu chưa kịp (goal-calc.js: R.adv, A.goalSay): quét mọi tổ hợp, so app với web (~30 giây); smoke-test tự gọi
 node scripts/ban-test.js                                 # khi đụng giá tháng, chiến dịch ưu đãi, gói Mentor, học 1-1, gói chung VSTEP + APTIS (goal-calc.js, ban.js, account.js, checkout.js, afi.js) (~20 giây); smoke-test tự gọi
@@ -93,6 +94,7 @@ Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.htm
 ## Nguyên tắc tóm tắt (đầy đủ: docs/10)
 
 - **Số một: logic đúng trước, đẹp sau.** Mỗi màn hỏi: vào từ đâu, ra bằng cách nào, nút có tới đúng chỗ nút nói, các con số có khớp nhau và khớp màn trước.
+- **Màn học luôn một câu mỗi màn** (anh chốt 23/12/2026), mọi khóa, mọi bài kéo về: docs/10 mục 57. Không gom câu.
 - Dùng lại thành phần sẵn có (nút, popup, thẻ, `A.pageHead`, `.sh-seg`, line icon `A.icon`); không tạo kiểu mới khi đã có mẫu.
 - Không viền màu / vạch màu để nhấn; dùng nền nhạt, chấm màu, nhãn chữ. Mỗi vùng một điểm nhấn.
 - Chữ viết đọc to phải nghe như người nói (docs/12, `node scripts/cau-chu-test.js`), theo giọng văn The Tutors (docs/10 mục 19): tên thương hiệu là **The Tutors** (câu nguồn gốc "đội ngũ IELTS The Tutors" là cố ý, giữ); xưng "bạn"; không hứa chắc, không thúc ép; phòng Mentor gọi "Mentor", không "Thầy".

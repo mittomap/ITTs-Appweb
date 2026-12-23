@@ -6,16 +6,16 @@
   /* ---------- Thống kê theo buổi ---------- */
   A.sessionStats = (s) => {
     const L = store.get().lessons[s.id] || {}, parts = L.parts || {};
-    let total = 0, right = 0, doneN = 0; const T = { ok: 0, n: 0, pt: 0 };
+    let total = 0, right = 0, doneN = 0, nHD = 0, pXong = 0; const T = { ok: 0, n: 0, pt: 0 };
     s.parts.forEach((p, i) => {
-      const br = A.bestRes(parts[i]); /* lần tốt nhất, kể cả trước khi làm lại cả phần */
-      total += p.pages.length;
+      nHD += p.pages.length; total += p.pages.reduce((n, q) => n + A.soMan(q), 0); /* mỗi câu một màn */
+      if (p.pages.length && A.partFull(p, parts[i])) pXong++;
       right += A.resPts(parts[i]); /* có thể lẻ: hoạt động đúng một phần (A.ptOf) */
-      doneN += p.pages.reduce((n, _, gi) => n + (br[gi] != null ? 1 : 0), 0);
+      doneN += A.manXong(p, parts[i]);
       const t = A.partTally(p, parts[i]); T.ok += t.ok; T.n += t.n; T.pt += t.pt;
     });
-    /* pct: điểm để mở buổi sau (câu tự chấm làm xong là đủ). Số HIỆN cho học viên: prog = % hoạt động đã làm (vòng tròn, thanh tiến độ ở mọi màn), qOk / qN = câu đúng, acc = % đúng (null: chưa có câu nào chấm được) */
-    return { total, right, doneN, pct: total ? right / total : 0, prog: total ? Math.floor(doneN / total * 100) : 0, qOk: T.ok, qN: T.n, acc: A.tallyPct(T), done: !!L.done, started: doneN > 0 };
+    /* pct: điểm để mở buổi sau (câu tự chấm làm xong là đủ). Số HIỆN cho học viên: prog = % câu, hoạt động đã làm (vòng tròn, thanh tiến độ ở mọi màn), pXong / pTong = số phần đã xong (con số học viên thấy: đếm theo phần cho khỏi ngợp), qOk / qN = câu đúng, acc = % đúng (null: chưa có câu nào chấm được) */
+    return { total, right, doneN, pXong, pTong: s.parts.length, pct: nHD ? right / nHD : 0, prog: total ? Math.floor(doneN / total * 100) : 0, qOk: T.ok, qN: T.n, acc: A.tallyPct(T), done: !!L.done, started: doneN > 0 };
   };
   /* Buổi sau mở khi buổi trước đạt mốc mở khóa (admin › Cài đặt › Quy tắc học, mặc định 90%).
      Mốc này chỉ là gợi ý tiến độ: học viên đã mua khóa có quyền mở bất kỳ buổi nào (nút Mở buổi này trên thẻ buổi, lưu ở store.openSes)
@@ -83,7 +83,7 @@
   document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('.side a, .tabbar a'); if (!a || !/khoa-hoc\/?$/.test(a.getAttribute('href') || '') || !A.loc || A.loc.hash !== '#/khoa-hoc') return; const t = document.querySelector('[data-ctab="own"]'); if (t && A.COURSES.some((c) => c.owned)) t.click(); }, true);
   /* Mở bộ tư vấn từ khối trên cùng thì thêm một mục lịch sử: nút Quay lại (trình duyệt, điện thoại) đóng bộ tư vấn, về các khóa đang học */
   window.addEventListener('popstate', () => { if (A.loc && A.loc.hash === '#/khoa-hoc' && A.reroute && document.querySelector('#view [data-ctab]')) { const want = (history.state || {}).ctab === 'goal', on = !!document.querySelector('#view [data-ctab="own"]'); if (want !== on) A.reroute(); if (A._veDau) { A._veDau = 0; scrollTo(0, 0); setTimeout(() => scrollTo(0, 0), 60); } } }); /* _veDau: vừa nhận lộ trình, về đầu trang để thấy đúng thẻ khóa mới (trình duyệt tự trả chỗ cuộn cũ nên làm lại sau 60ms) */
-  A.didSes = (id) => { const L = store.get().lessons[id] || {}; return !!L.done || Object.values(L.parts || {}).some((p) => p && Object.keys(A.bestRes(p)).length); };
+  A.didSes = (id) => { const L = store.get().lessons[id] || {}; return !!L.done || Object.values(L.parts || {}).some(A.daLam); };
   A.lastWork = () => {
     const st = store.get(), ls = st.lastLesson, of = (id) => (A.courseOfSession ? A.courseOfSession(id) : ''); if (!ls) return '';
     const on = A.didSes, D = Object.keys(st.lessons).filter((id) => (st.lessons[id] || {}).did && of(id)).sort((a, b) => st.lessons[b].did - st.lessons[a].did)[0];

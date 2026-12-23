@@ -575,7 +575,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Mẹo hiện trước khi làm** thì không nêu đáp án của câu nào trong phần; lời giải phải nói vì sao, không chép lại đáp án.
 - Bài giảng dài ở cột trái máy tính: trượt cùng trang tới hết rồi mới đứng yên (`.ls-gi`, `--dinh` trong `cuon.js`), không cuộn lồng, không mờ dần. Bài đọc nhiều đoạn vẫn cuộn riêng vì nút "Đoạn" phải nhảy tới đúng đoạn.
 - Trang chữ là đề bài, thư cần sửa, quiz thì gọi "Đề bài" (`A.qt.tenGiang`), không gọi "Bài giảng". Cột câu sai trong bảng lỗi không in đậm.
-- Hộp "Còn n câu chưa làm": nút chính là Làm nốt, ghi rõ câu số mấy; đóng hộp thì không chấm. Phần chỉ có một hoạt động thì không hiện 1/1 cạnh bài có nhiều câu.
+- Còn câu chưa làm: màn cuối phần ghi "Bạn còn n câu chưa làm", nút chính là Làm nốt, bấm là tới đúng câu đó.
 - **Lời dặn phải làm được ngay trên màn (23/12/2026).** Lời dặn có số phút ("Làm trong 8 phút", "Thời gian gợi ý: 10 phút") thì có nút **Bấm giờ** tại chỗ; đồng hồ chỉ nhắc, hết giờ không khóa bài. Câu hỏi về đoạn vừa nghe mà OLMS tách sang trang sau thì trang đó phải có nút nghe (`NGHE_TIEP` trong `scripts/olms/sua.js`).
 - **Điện thoại: bài giảng dài kèm câu hỏi, dù chỉ một câu, đều chia thẻ** Bài giảng / Câu hỏi, để người lướt biết còn câu phải làm.
 - **Câu để trống gọi là "Chưa làm" ở mọi màn, không tính là sai**, không trừ tim, không vào sổ. Việc làm lại câu sai chỉ có một tên: "Làm lại câu sai".
@@ -634,14 +634,14 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Chấm xong thì câu hỏi và lựa chọn ở nguyên chỗ, kết quả hiện thêm bên dưới. Thứ không còn dùng (Bấm giờ) thì ẩn mà giữ chỗ. Nút hiện thêm ở thanh đầu trang không được làm thanh đó cao lên.
 - Máy kiểm: `scripts/bam-test.js`.
 
-## 57. Câu nghe lẻ cùng yêu cầu nằm chung một trang (23/12/2026, anh chọn khi thấy một bài 191 hoạt động)
+## 57. NGUYÊN TẮC CỨNG: màn học luôn một câu mỗi màn (23/12/2026, anh: "cách học của app này, luôn là 1 câu mỗi màn")
 
-- Nhiều câu ngắn cùng một câu lệnh, mỗi câu một đoạn nghe: chung một trang, câu lệnh và ví dụ nói một lần ở đầu. Câu lệnh phải đọc xuôi cho cả nhóm ("trong mỗi đoạn", không "trong đoạn này").
-- Nút nghe đứng đầu từng câu; mỗi lúc phát một đoạn. Tốc độ đọc chỉ một nút cho cả trang. Thanh tua có chỗ chờ sẵn, bấm nghe không đẩy lựa chọn. Chấm xong mới có nút Lời thoại ở câu đó.
-- Đoạn nghe đọc luôn đáp án ("rồi nghe để kiểm tra") thì dòng nhắc nói rõ: tự làm trước, nghe sau.
-- Làm ở `passage()` trong `src/js/qt.js`; kiểm: `scripts/olms/hien-thi-test.js`, `cap-nhat-test.js`.
-- Sổ câu sai: câu không có chữ riêng ghi "Câu 3", không in dòng ô trống; bấm Xem đáp án có cả lời thoại của câu đó (`mistakes.js`).
-
+- **Mọi khóa, mọi dạng câu, mọi bài kéo về sau này:** mỗi màn đúng một câu, chấm và giải thích ngay câu đó rồi mới sang câu kế, đi từng bước nhỏ như OLMS. Không gom câu để giảm số lượng. Đổi điều này phải hỏi anh. (Thay cho cách gộp câu nghe lẻ chiều 23/12.)
+- **Bài đọc, bài giảng, bài nghe có nhiều câu:** bài vẫn ở cạnh từng câu (máy tính: cột trái; điện thoại: thẻ Bài đọc / Câu hỏi; nghe: nút phát đứng trên câu). Bài mới thì điện thoại mở thẻ bài đọc trước, câu sau của cùng bài thì ở luôn thẻ câu hỏi. Lời thoại mở khi mọi câu của đoạn nghe đã chấm.
+- **Một câu có nhiều ô trống, nhiều cặp nối** vẫn là một câu, theo đúng cách OLMS tách.
+- **Con số cho học viên:** trong một phần thì đếm câu ("4/21"); cả bài học thì đếm phần ("Xong 2/12 phần"), không hiện tổng mấy trăm câu của bài. Số trên ô, ở Sổ câu sai và ở admin là cùng một số (`A.sttMan`).
+- **Không áp dụng:** Thi thử và đề Luyện tập giữ đúng dạng đề thi thật.
+- Làm ở `src/js/views/lesson.js` (`mot`, `siNow`, `keCau`, `ttCau`); dữ liệu vẫn giữ bài và các câu của nó chung một chỗ (`passage` có `qs`). Kiểm: `node scripts/mot-cau-test.js` mở từng câu của mọi bài, mọi khóa, có màn hai câu là trượt; smoke-test tự gọi nên không đẩy lên được.
 
 ## 58. Khối nào cũng phải hỏi: loại học viên này có dùng tới không (23/12/2026, anh: "hiển thị rất nhiều thứ", "thấy gì, ko thấy gì... phải cân nhắc kỹ cho logic")
 

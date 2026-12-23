@@ -14,9 +14,9 @@ const W = 360, H = 640, DSF = 1.5;
 const CANH = {
   /* Chọn đáp án, app chấm và giải thích ngay, bé phản ứng */
   'be-cau': { vai: 'hoc-vien', duong: '#/khoa-hoc',
-    chuanBi: ["App.findCourse('aptis-b1').owned=true;const s=App.store.get();s.unlockAll=true;App.store.save()", "location.hash='#/khoa-hoc/aptis-b1/buoi-1/phan-4'"], /* mở khóa thẳng trong dữ liệu: nút mở khóa đã rời trang buổi; phần 4 = 3 câu, trả lời đủ mới bấm Kiểm tra (giao diện buổi học 22/12/2026) */
+    chuanBi: ["App.findCourse('aptis-b1').owned=true;const s=App.store.get();s.unlockAll=true;App.store.save()", "location.hash='#/khoa-hoc/aptis-b1/buoi-1/phan-4'"], /* mở khóa thẳng trong dữ liệu: nút mở khóa đã rời trang buổi; mỗi màn một câu (docs/10 mục 57) */
     an: '.toasts,.tutor-fab', toi: '.quiz .opt', toiVi: 230,
-    buoc: [['cho', 1.2], ['cham', '.quiz .opt >> nth=1', 0.7], ['cuon', '.quiz .opt >> nth=4', 200], ['cham', '.quiz .opt >> nth=4', 0.7], ['cuon', '.quiz .opt >> nth=6', 200], ['cham', '.quiz .opt >> nth=6', 0.7], ['cuon', '[data-act=check]', 300], ['cham', '[data-act=check]', 1.4], ['cuon', '.quiz .opt >> nth=0', 150], ['cho', 3.4]] },
+    buoc: [['cho', 1.4], ['cham', '.quiz .opt >> nth=1', 0.8], ['cham', '[data-act=check]', 3.2], ['cham', '.fb-bar [data-act=next]', 1.2], ['cham', '.quiz .opt >> nth=1', 0.8], ['cham', '[data-act=check]', 3]] },
   /* Video bài giảng dừng lại hỏi */
   'video-hoi': { vai: 'hoc-vien', duong: '#/khoa-hoc', chuanBi: ["const s=App.store.get();for(const k of Object.keys(s.lessons||{}))if(/^t45/.test(k))delete s.lessons[k];App.store.save()", "location.hash='#/khoa-hoc/toeic-450/buoi-1/phan-1'"], /* tài khoản demo có sẵn tiến độ TOEIC: xóa để thấy màn bắt đầu */ an: '.toasts,.tutor-fab,.tv-tt,.tv-top,.l-top', toi: '.tv-stage', toiVi: 14,
     buoc: [['cho', 0.8], ['cham', '.tv-cover .tv-go', 1.6], ['doi', '.tv-ask:not([hidden]) .opt', 45], ['cho', 1.6], ['cham', '.tv-ask .opt >> nth=1', 0.8], ['cham', '[data-tv-a=send]', 2.6]] },

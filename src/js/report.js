@@ -37,7 +37,7 @@
       cls: 'dlg-sm dlg-rp', title: 'Phản ánh lỗi nội dung',
       html: `<p class="muted rp-where">${FLAG(14)} ${A.esc(o.where)}</p>
         <fieldset class="rp-rs"><legend>Bạn muốn phản hồi nội dung gì?</legend>${reasons}</fieldset>
-        ${o.nq > 1 ? `<label class="rp-f"><span>${A.esc(A.uiTx('rpWhich'))}</span><select id="rp-q">${['', ...Array.from({ length: o.nq }, (_, i) => String(i + 1))].map((n) => `<option value="${n}"${String(last.q || '') === n ? ' selected' : ''}>${A.esc(n ? 'Câu ' + n : A.uiTx('rpWhole'))}</option>`).join('')}</select></label>` : o.ask ? `<label class="rp-f"><span>Câu số (nếu có)</span><input id="rp-q" inputmode="numeric" maxlength="6" autocomplete="off" value="${A.esc(last.q || '')}"></label>` : ''}
+        ${o.ask ? `<label class="rp-f"><span>Câu số (nếu có)</span><input id="rp-q" inputmode="numeric" maxlength="6" autocomplete="off" value="${A.esc(last.q || '')}"></label>` : ''}
         <label class="rp-f"><span>Mô tả thêm (không bắt buộc)</span><textarea id="rp-t" rows="3" maxlength="600" placeholder="Ví dụ: đáp án đúng phải là C vì…">${A.esc(last.text || '')}</textarea></label>
         <p class="rp-note">${A.esc(A.uiTx(A.zaloNum() ? 'rpNote' : 'rpNoteLocal'))}</p>`,
       ok: A.zaloNum() ? A.esc(A.uiTx('rpSend')) : 'Lưu phản ánh', cancel: 'Hủy'
@@ -47,7 +47,7 @@
       const v = last;
       /* Vị trí trong trình soạn (#/soan/...) của trang đang xem, để admin bấm "Sửa câu này" là mở đúng hoạt động / kỹ năng */
       let edAt = null; try { const cv = A.curView && A.curView(); edAt = cv && cv.edit ? cv.edit() : null; } catch (e) { edAt = null; }
-      const list = A.reports(), me = (A.auth && A.auth.user && A.auth.user()) || {}, rec = { id: 'r' + Date.now().toString(36), at: Date.now(), where: o.where, key: o.key || null, path: o.path || null, link: o.link || A.loc.hash, reason: A.REPORT_REASONS[v.reason] || A.REPORT_REASONS[0], q: v.q || '', text: v.text || '', status: 'new', nq: o.nq || null, ed: edAt, name: me.name || '', phone: me.phone || '' };
+      const list = A.reports(), me = (A.auth && A.auth.user && A.auth.user()) || {}, rec = { id: 'r' + Date.now().toString(36), at: Date.now(), where: o.where, key: o.key || null, path: o.path || null, link: o.link || A.loc.hash, reason: A.REPORT_REASONS[v.reason] || A.REPORT_REASONS[0], q: v.q || o.q || '', text: v.text || '', status: 'new', ed: edAt, name: me.name || '', phone: me.phone || '' };
       list.push(rec); save(list); setDraft(curKey, null);
       const viaZalo = () => { if (A.zaloNum()) A.zaloGo(A.uiTx('rpTopic'), [A.uiTx('rpZaloAt', { cho: String(o.where).replace(/\s*·\s*/g, ', ') + (v.q ? ', câu ' + v.q : '') }), v.reason === A.REPORT_REASONS.length - 1 && v.text ? '' : '+' + A.lowF(A.REPORT_REASONS[v.reason] || A.REPORT_REASONS[0]), v.text || ''], '', { title: A.uiTx('rpTitle'), ask: A.uiTx('rpIntro'), end: A.uiTx('rpZaloEnd'), closed: () => A.toast(A.uiTx('rpSaved')) }); else A.toast(A.uiTx('rpSaved')); };
       const u = !(A.auth && A.auth.sample) && A.hw && A.hw.api ? A.hw.api() : ''; if (!u) return viaZalo(); /* tài khoản mẫu: không gửi lên máy chủ */
