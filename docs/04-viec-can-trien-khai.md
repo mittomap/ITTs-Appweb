@@ -247,3 +247,35 @@ Hiện bài thầy giao nằm trong nội dung buổi học (`S.tasks`), phải 
 2. `src/js/homework.js`: `tasks(S)` ghép bài trong nội dung với bài từ máy chủ, giữ bản tải gần nhất trên máy để mất mạng vẫn thấy; trang gom bài và số trên mục lục dùng chung hàm này.
 3. `src/admin/homework.js`: nút Giao bài ở Bài học viên nộp (chọn khóa, buổi, tên, đề), có ở cả quản trị và Cổng Mentor; gỡ bài đã có người nộp thì chỉ ẩn, không xóa bài nộp.
 4. Quyết trước khi làm: giao cho cả khóa hay từng nhóm học viên (app chưa có lớp), và bài giao muộn có hiện ở buổi đã học xong không.
+
+## Còn lại sau vòng chấm 10 (23/12/2026)
+
+Điểm từng vòng ở docs/15. Lỗi nặng đã sửa (docs/02 "Sửa sau vòng chấm 10"). Các mục dưới gom lại làm một lượt, sửa xong mới chấm tiếp.
+
+**App**
+- Thi thử VSTEP: ô tự chấm Viết, Nói đứng trước bài mẫu, nên để sau.
+- Trang chặng TOEIC trên máy tính: ba nút cùng hàng bị tràn.
+- Số câu sai ở Trang chủ và trong Sổ câu sai lệch nhau, bấm vào mở sai thẻ.
+- Khả năng đạt: nói rõ mới tính từ Nghe và Đọc.
+- Khách quay lại chưa được mời học tiếp buổi học thử đang dở.
+- Trạng thái Mentor còn hai cách nói.
+- Tranh trong thi thử không tải được thì chưa có nút Tải lại như trong buổi học.
+- Ngưỡng xếp trình độ đầu vào (5/10 là A2) cần giáo viên xem lại.
+
+**Quản trị**
+- Yêu cầu tư vấn chỉ nằm trên máy khách, chưa về máy chủ.
+- "Xem trên app" với chữ dành cho khách mở nhầm màn đã đăng nhập.
+- Lịch sử thay đổi chưa ghi tên ô đã sửa. Cấp mật khẩu tạm chưa hỏi lại tên học viên.
+
+**Cổng Mentor**
+- Phòng khác chưa nhận được hàng chờ của phòng đang hỏng.
+- Tin nhắn hỏi chưa hiện hạn trả lời.
+- Sắp hết ca mà vẫn còn ca sau thì lời nhắn cho học viên nên nói ca sau.
+
+**Web**
+- "Xem giá và chọn số tháng" nhìn như ô tích, nên đổi thành dòng bấm.
+- Thi gấp mà không kịp thì nút chính vẫn đăng ký lộ trình dài.
+- Đầu trang chủ trên máy tính chưa có Học thử.
+- TOEIC: tin nhắn Zalo và câu về bài kiểm trình độ chưa hợp với kỳ thi chỉ Nghe, Đọc.
+
+**Cần người thật, việc thật** (chưa có thì điểm Tin cậy khó lên 9): người và giờ xác nhận đơn, giá và tài khoản nhận tiền chính thức, chính sách hoàn tiền, người trực Mentor, người chấm Viết và Nói kèm hạn trả bài, người đưa bản nháp quản trị lên app, đủ bài TOEIC, bằng chứng của giáo viên, lời học viên thật, thử ghi âm trên iPhone.
