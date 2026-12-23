@@ -603,6 +603,10 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Học viên có từ 2 kỳ thi: mỗi kỳ thi một nền nhạt và họa tiết riêng theo màu kỳ thi (`A.EXAMS[ex].color`, sửa ở admin), tên kỳ thi là nhãn nền nhạt chữ màu kỳ thi ở đầu thẻ; khối thông tin đi kèm cùng màu. Một kỳ thi thì giữ nền theo màu bé. Không dùng viền màu.
 - Việc có hạn mà đã qua hạn ghi rõ "Quá hạn {ngày}", không chỉ đổi màu chữ.
 - **Việc quan trọng không để ở nút chuyển nhỏ** (23/12/2026, anh: "dễ bị bỏ qua lắm"): lối vào một việc chính (vd Tư vấn đạt mục tiêu mới) là một khối riêng trên cùng, gọn một hàng, không lấn nút Học tiếp. Mở ra thì có nút quay về và nút Quay lại của máy cũng về.
+- **"Làm gọn" là thu nhỏ cỡ, không cắt nội dung** (anh, 23/12/2026: "làm gọn chứ đâu phải thay đổi cả thiết kế"): giữ đủ thành phần và cách trình bày, chỉ giảm chữ, ô, khoảng cách. Muốn bỏ hay gộp thành phần thì hỏi anh trước. Phần dài thì thu vào ô "+N", bấm là trượt mở ngay tại chỗ, có nút Thu gọn, không đẩy sang trang khác. Thông tin khi rê chuột dùng khung `.rd-tip`, không dùng `title` của trình duyệt. Ô nhỏ hơn 44px thì nới vùng chạm bằng `::after`.
+- **Khối dẫn sang việc khác chỉ cần một dòng** (tên và nút) khi việc chính của trang nằm ngay dưới.
+- **Khung nổi đặt theo số đo màn hình** (`getBoundingClientRect`) phải chia cho `A.zf()`: app thu 90% trên máy tính, quên chia là khung lệch sang ô bên cạnh.
+
 - **Thẻ lặp theo kỳ thi phải gọn** (anh: "ko nhất thiết phải bự"): tiêu đề một dòng, chỉ hiện đoạn quanh chỗ đang học, phần còn lại thu vào ô "+N" bấm được; bỏ hình trùng ý với hàng bên dưới. Đích: 3 thẻ không phải cuộn quá 1,5 màn hình máy tính.
 
 ## 55. Bấm nhanh không được mất bước, nút không chạy khỏi con trỏ (23/12/2026, anh gửi video: "bấm kiểm tra mà nó nhảy lung tung phải ko")

@@ -34,6 +34,8 @@ const pairs = (o, n, out) => {
   await br.close();
   let n = 0;
   olds.forEach((o) => Object.keys(o).forEach((k) => { const out = []; pairs(o[k], now[k], out); if (!out.length) return; const m = map[k] = map[k] || {}, h = {}; out.forEach(([a, b]) => { const x = hash(a); if (h[x] !== undefined && h[x] !== b) h[x] = null; else if (h[x] !== null) h[x] = b; }); /* một câu cũ thành hai câu mới khác nhau thì bỏ, không đoán */ Object.keys(h).forEach((x) => { if (h[x] === null) delete m[x]; else { m[x] = hash(h[x]); n++; } }); }));
+  /* Quay lại câu từng dùng: câu đang là mặc định thì không được đổi sang câu khác */
+  olds.forEach((o) => Object.keys(o).forEach((k) => { const out = []; pairs(o[k], now[k], out); out.forEach(([, b]) => { if (map[k]) delete map[k][hash(b)]; }); }));
   /* Đổi nhiều đợt: câu cũ → câu giữa → câu mới */
   Object.values(map).forEach((m) => Object.keys(m).forEach((x) => { let v = m[x], i = 0; while (m[v] && i++ < 20) v = m[v]; if (v === x) delete m[x]; else m[x] = v; }));
   fs.writeFileSync(OUT, '/* FILE SINH RA (scripts/chu-cu.js): mã câu mặc định cũ → mã câu mặc định mới, theo khóa nội dung. content.js dùng để bản nháp, bản đã xuất bản còn đúng câu cũ thì lấy câu mới; câu đã tự sửa giữ nguyên */\nwindow.App.CHU_CU = ' + JSON.stringify(map).replace(/\},"/g, '},\n"') + ';\n');
