@@ -4683,7 +4683,8 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 }
 
 /* Mẹo làm bài: đứng trên câu hỏi, thu gọn còn một dòng (views/lesson.js, tipBar) */
-.ls-tip{padding:0;background:var(--ambT);border-color:transparent;box-shadow:none}
+.ls-tip{margin:10px 24px 0;border-radius:12px;background:var(--ambT)}.ls-tip+.foot,.ls-tip+.fb-bar,.q-more+.ls-tip{margin-top:12px}.ls-tip:has(+.fb-bar){margin-bottom:12px}
+@media (max-width:759px){.ls-tip{margin-inline:14px}}
 .ls-tip>summary{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 16px;cursor:pointer;list-style:none}
 .ls-tip>summary::-webkit-details-marker{display:none}
 .ls-tip-h{display:inline-flex;align-items:center;gap:6px;flex:none;font-weight:700;font-size:15px;color:var(--amb)}
@@ -4923,7 +4924,7 @@ p.ls-ans0{font-size:14px;text-decoration:none}
   .lesson .rl-navw:not(.rl-sticky) .mk-nav:has(.mk-q:nth-child(15)){flex-wrap:nowrap;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:30px}
 }
 /* Nút biểu tượng đầu màn học trên điện thoại có nhãn ngắn dưới biểu tượng (Sổ tay, Câu sai) */
-@media (max-width:640px){.l-top .l-notes{flex-direction:column;gap:1px;padding:4px 6px;min-width:50px;line-height:1.1}.l-top .l-notes>span{display:block;font-size:11px;white-space:nowrap}.l-top .l-wrong{position:relative}.l-top .l-wrong i{position:absolute;top:-6px;right:-6px;font-size:11px;min-width:18px;height:18px;padding:0 4px}}
+@media (max-width:640px){.l-top{min-height:66px;box-sizing:border-box}/* đủ chỗ cho tên buổi hai dòng: câu sai đầu tiên làm hiện nút Câu sai, tên xuống dòng, cả trang không được tụt 9px */.l-top .l-notes{flex-direction:column;gap:1px;padding:4px 6px;min-width:50px;line-height:1.1}.l-top .l-notes>span{display:block;font-size:11px;white-space:nowrap}.l-top .l-wrong{position:relative}.l-top .l-wrong i{position:absolute;top:-6px;right:-6px;font-size:11px;min-width:18px;height:18px;padding:0 4px}}
 .co-said{align-items:flex-start;font-weight:500}.co-said>svg{flex:none;margin-top:1px}
 .co-gon .row{justify-content:space-between;align-items:flex-start;gap:12px}
 /* Tài khoản demo chọn khóa đang sở hữu (demo.js A.demoOwnAsk, anh 23/12/2026): dùng lại thẻ chọn .er-opt, tích nhiều; dòng trong Hồ sơ dùng .hb-row */

@@ -604,3 +604,10 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Việc có hạn mà đã qua hạn ghi rõ "Quá hạn {ngày}", không chỉ đổi màu chữ.
 - **Việc quan trọng không để ở nút chuyển nhỏ** (23/12/2026, anh: "dễ bị bỏ qua lắm"): lối vào một việc chính (vd Tư vấn đạt mục tiêu mới) là một khối riêng trên cùng, gọn một hàng, không lấn nút Học tiếp. Mở ra thì có nút quay về và nút Quay lại của máy cũng về.
 - **Thẻ lặp theo kỳ thi phải gọn** (anh: "ko nhất thiết phải bự"): tiêu đề một dòng, chỉ hiện đoạn quanh chỗ đang học, phần còn lại thu vào ô "+N" bấm được; bỏ hình trùng ý với hàng bên dưới. Đích: 3 thẻ không phải cuộn quá 1,5 màn hình máy tính.
+
+## 55. Bấm nhanh không được mất bước, nút không chạy khỏi con trỏ (23/12/2026, anh gửi video: "bấm kiểm tra mà nó nhảy lung tung phải ko")
+
+- Người thật bấm đúp, bấm vội. Lần bấm thứ hai rơi vào nút vừa hiện ra dưới con trỏ thì app bỏ qua trong 0,4 giây tính từ lúc màn mới vẽ xong (`bamT` ở `util.js`, áp cho cả app). Bấm liên tục cùng một nút (mũi tên, cộng trừ) vẫn ăn đủ. Nút đổi sang bước khác mà bấm hai lần sẽ mất một bước (Kiểm tra, Tiếp tục, Bỏ qua) thì gắn thêm `data-mot`.
+- Nút chuyển trang đứng yên ở mọi hoạt động. Thứ lúc có lúc không (mẹo, lời bé, nhãn) đặt DƯỚI hàng nút đó, không đặt trên.
+- Chấm xong thì câu hỏi và lựa chọn ở nguyên chỗ, kết quả hiện thêm bên dưới. Thứ không còn dùng (Bấm giờ) thì ẩn mà giữ chỗ. Nút hiện thêm ở thanh đầu trang không được làm thanh đó cao lên.
+- Máy kiểm: `scripts/bam-test.js`.

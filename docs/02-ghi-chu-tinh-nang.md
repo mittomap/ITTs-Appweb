@@ -1309,7 +1309,7 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Đếm theo câu** (`A.partTally`): màn hết phần ghi "Bạn đúng 4/10 câu". "Làm lại 6 câu sai" chỉ hỏi lại đúng những câu còn sai, câu đã đúng giữ nguyên. Bài nói, bài viết tự chấm không tính vào số câu đúng. Danh sách buổi, trang khóa, Tiến độ dùng chung `A.sessionStats`. Dữ liệu mới trong `S.lessons[..].parts[..]`: `qn` (đúng, tổng), `qw` (câu sai), `sf` (tự chấm); bài cũ không có thì suy từ `res`, `pt`.
 - **Hết phần:** một nút chính (làm nốt, làm lại câu sai hoặc sang phần sau). Danh hiệu chỉ hiện khi đạt mốc và nhận lần đầu (`S.lsRank`). **Hết buổi:** nút chính Sang Buổi kế tiếp, nút phụ Về Trang chủ.
 - **Mini-test, bài kiểm tra** (`A.lessonIsTest`): không trừ tim, không hiện mẹo.
-- **Mẹo:** nằm trên câu hỏi, gập một dòng. Mẹo có sẵn đáp án của câu đang làm thì ẩn (`A.tipLeaks`), mẹo khác kỹ năng cũng ẩn.
+- **Mẹo:** nằm trong thẻ câu hỏi, ngay dưới hàng nút chuyển trang, gập một dòng (23/12: trước đây nằm trên thẻ nên nút bị đẩy lên xuống). Mẹo chỉ mở sau khi chấm thì hiện dưới phần trả lời. Mẹo có sẵn đáp án của câu đang làm thì ẩn (`A.tipLeaks`), mẹo khác kỹ năng cũng ẩn.
 - **Thanh kết quả:** trên điện thoại cuộn lên thì gập một dòng; Xem câu sai tới câu sai đầu tiên; "Còn 1 câu chưa làm" bấm được. Lời thoại mở sau khi kiểm tra.
 - **Điện thoại:** trên câu hỏi chỉ còn thanh đầu trang và một hàng số. Nhãn dạng câu, Hỏi Mentor, Phản ánh nằm dưới câu hỏi.
 - **Nút Quay lại của trình duyệt** (`A.backLayer`): đang mở hộp thoại, tour, ngăn sổ tay, khung chat bé (điện thoại) thì chỉ đóng lớp đó. Lớp mới che cả màn thì gọi hàm này.
