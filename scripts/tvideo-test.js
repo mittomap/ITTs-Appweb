@@ -151,7 +151,7 @@ const LK = 'https://youtu.be/dQw4w9WgXcQ', FIX = '\n;' + require('fs').readFileS
       await p.fill('[data-tvlink="0"]', 'https://www.youtube.com/watch?list=x&v=dQw4w9WgXcQ&t=3'); ok((await p.textContent('[data-tvlinkm]')).includes('dQw4w9WgXcQ'), N + 'dán link YouTube: nhận đúng mã');
       await p.click('[data-tva=open] >> nth=0'); await p.click('[data-tva=panel]'); await p.waitForTimeout(500); await p.evaluate(() => window.__yt.seekTo(12.3)); await p.waitForTimeout(250); await p.click('.st-tvs.on [data-tva=stamp] >> nth=1');
       let q = await Q(); ok(q.segs[0].to >= 12.3 && q.segs[0].to < 14 && q.segs[1].from === q.segs[0].to, N + 'Lấy mốc: ghi giờ đang xem, đoạn kế nối theo', q.segs.slice(0, 2).map((g) => [g.from, g.to])); ok(!!(await p.$('.st-tvp')), N + 'khung video không mất khi form vẽ lại');
-      await p.fill('.st-tvs.on [data-tvt] >> nth=1', '1:05'); await p.keyboard.press('Tab'); q = await Q(); ok(q.segs[0].to === 65, N + 'gõ giờ 1:05');
+      await p.fill('.st-tvs.on [data-tvt] >> nth=1', '1:05'); await p.keyboard.press('Tab'); for (let i = 0; i < 20; i++) { q = await Q(); if (q.segs[0].to === 65) break; await p.waitForTimeout(100); } /* máy chậm: chờ ô ghi xong */ ok(q.segs[0].to === 65, N + 'gõ giờ 1:05');
       await p.click('.st-tvs.on [data-sa=rmopt] >> nth=0'); q = await Q(); ok(JSON.stringify(q.segs[0].goBy) === '["m1b","m1c","m1d"]', N + 'xóa phương án A: đường rẽ B, C không lệch', q.segs[0].goBy);
       await p.selectOption('.st-tvs.on [data-tvgo] >> nth=1', '@het'); q = await Q(); ok(q.segs[0].goNo === '@het', N + 'đặt nhánh khi trả lời sai');
       await p.click('.st-tvs [data-tva=rm] >> nth=3'); q = await Q(); ok(q.segs.length === 23 && q.segs[0].goBy[1] === '', N + 'xóa đoạn: gỡ luôn các nhánh trỏ tới đoạn đó');
