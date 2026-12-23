@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 23/12/2026
 
+- **Học phí cho khách mới:** khách chưa tư vấn thấy giá 1 tháng, học phí gồm gì, nút chính là Tư vấn lộ trình; tự chọn số tháng bắt đầu từ 1, không còn để sẵn 3. Đã tư vấn thì nhắc lựa chọn và lý do ra số tháng. Thanh toán, giỏ hàng, Mua thêm, landing Học phí theo cùng cách. docs/02, docs/10 mục 47.
 - **Đường buổi học:** thẻ khóa hiện một hàng quanh buổi đang học, bấm +N thì mở đủ mọi buổi; rê hay chạm vào buổi có khung thông tin; Trang chủ, trang chặng, Tiến độ dùng đường nhỏ cùng kiểu. docs/02.
 - **Khuyến nghị tốc độ:** app, web gợi ý tốc độ theo ngày thi và giờ học, nêu tổng số giờ của chương trình; chưa kịp thì nêu số giờ ít nhất mỗi ngày và nút nhận mức đó, quá gần ngày thi thì khuyên dời. Mỗi tốc độ có câu hợp với nhu cầu nào. Còn chờ ACA: chương trình Nhanh cân bằng hơn, đầu vào lớp cấp tốc B1. docs/02.
 - **Sắp thi thì gợi ý cấp tốc:** khi còn khoảng 2 tháng mà lớp cấp tốc vẫn kịp, app và web gợi ý Cấp tốc, kèm học phí, đầu vào, số giờ mỗi ngày, và nói rõ khi tự học vẫn kịp.

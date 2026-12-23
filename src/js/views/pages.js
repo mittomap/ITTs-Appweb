@@ -302,7 +302,7 @@
       /* Bán theo tháng (anh 22/12/2026): thay khối Trọn bộ bằng bảng giá theo tháng của cả lộ trình, số tháng chọn ở trang chọn lộ trình (mốc GOAL.mMarks) */
       /* Gói tháng: thanh trượt 1–mMax tháng, thông tin ngay bên dưới (anh 22/12/2026: "bán theo tháng thì cứ thanh trượt từ 1-12, hiện thông tin bên dưới").
          Kéo là đổi chữ ngay (onInput, A.gMoInfo), số tháng nhớ trong sessionStorage 'itts-g-mo'. Nút mua: gói mo:N cho chặng đầu của kỳ thi (gói mở cả lộ trình) */
-      const moPlans = MO && exam && A.monthPlan ? (() => { const G = A.GOAL || {}, mM = Math.max(1, Math.round(+G.mMax || 12)), gm = Math.min(mM, (A.moNeed ? (A.moNeed(exam) || {}).gm : 0) || 0), m0 = gm || Math.min(mM, Math.max(1, +(sessionStorage.getItem('itts-g-mo') || G.mBest || 3) || 3));
+      const moPlans = MO && exam && A.monthPlan ? (() => { const G = A.GOAL || {}, mM = Math.max(1, Math.round(+G.mMax || 12)), gm = Math.min(mM, (A.moNeed ? (A.moNeed(exam) || {}).gm : 0) || 0), m0 = gm || Math.min(mM, Math.max(1, +(sessionStorage.getItem('itts-g-mo') || G.mStart || 3) || 3));
         return `<section class="stack" id="g-plans" aria-labelledby="g-plans-h"><div class="sec-h"><h2 id="g-plans-h">${esc(T('gMoTitle', 'Học cả lộ trình {kythi} theo tháng', { kythi: exam }))}</h2><span class="muted" style="font-size:14px">${esc(T('gMoSub', 'Với một gói, bạn học được mọi chặng của lộ trình.'))}</span></div>
         <div class="card pad g-mos">${A.glSlider ? (() => { const ST = Array.from({ length: mM }, (x, k) => k + 1); A.glFmt.gmo = (m) => m + ' ' + T('gCcMonth', 'tháng') + ' · ' + A.money(A.monthPlan(m, exam).price);
             return A.glSlider('gmo', ST, m0, A.glFmt.gmo, T('gMoPick', 'Kéo để chọn số tháng'), A.moMarks(ST, T('gCcMonth', 'tháng')), null); })() : ''}

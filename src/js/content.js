@@ -125,7 +125,7 @@
     if ((k === 'AFI' || k === 'HOMEWORK') && isO(def.text)) { if (!isO(v.text)) v.text = {}; Object.keys(def.text).forEach((r) => { if (v.text[r] == null) v.text[r] = def.text[r]; }); }
     /* Trang chọn lộ trình: điền cả ô thiếu trong các nhóm con (câu hỏi, chữ, khả năng đạt, bài kiểm tra) khi nháp cũ thiếu ô mới */
     /* Câu giờ học đổi chữ 22/12/2026 (anh): nháp còn chữ cũ thì lấy chữ mới */
-    if (k === 'GOAL' && isO(v) && +v.mBest === 6) { v = clone(v); v.mBest = 3; } /* 22/12/2026: mBest đổi nghĩa thành số tháng đặt sẵn khi chưa tư vấn (không còn nhãn Nên chọn), mặc định cũ 6 → 3 */
+    if (k === 'GOAL' && isO(v) && 'mBest' in v) { v = clone(v); delete v.mBest; } /* 23/12/2026: ô cũ (đặt sẵn 3 tháng khi chưa tư vấn, khách không hiểu số đó ở đâu ra) thay bằng mStart, mặc định 1 */
     if (k === 'GOAL' && isO(v)) { if (isA(v.paceOptions)) v.paceOptions.forEach((o) => { if (isA(o) && (o[2] === '{buoi} buổi, học đủ cả phần nền' || o[2] === '{buoi} buổi, học ít phần nền hơn')) o[2] = '{buoi} buổi'; }); if (isO(v.text)) Object.keys(v.text).forEach((x) => { if (typeof v.text[x] === 'string') v.text[x] = v.text[x].replace(/\{(can|co)\} giờ/g, '{$1}'); }); /* 22/12/2026: {can} {co} đã gồm đơn vị (2 giờ 15 phút) */
       if (isO(v.q) && v.q.hpd === 'Mỗi ngày bạn có tối đa bao lâu?') v.q.hpd = def.q.hpd;
       if (isO(v.hint) && /^Chọn khoảng thì/.test(v.hint.when || '')) v.hint.when = def.hint.when; if (isO(v.hint) && /^Thời gian tối đa bạn dành được/.test(v.hint.hpd || '')) v.hint.hpd = def.hint.hpd;
