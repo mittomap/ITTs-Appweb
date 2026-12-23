@@ -19,10 +19,10 @@
 
   /* ---------- Bài thầy giao, tài liệu ---------- */
   const rows = () => { const out = { docs: [], tasks: [] }; if (!A.hw || guest()) return out;
-    A.COURSES.filter((c) => A.courseAccess(c.id) === 'on').forEach((c) => A.sessionsOf(c.id).forEach((S) => { if (!A.hw.has(S)) return;
-      const on = A.sessionStats(S).started; /* buổi chưa học thì bài chưa tới lượt, không giục */
-      A.hw.tasks(S).forEach((t) => { const x = A.hw.rec(S.id, t.id); if (x || on) out.tasks.push({ c, S, t, x, st: A.hw.state(x) }); });
-      A.hw.docs(S).forEach((d) => { const x = A.hw.rec(S.id, d.id); if (x || on) out.docs.push({ c, S, t: d, x }); }); }));
+    A.COURSES.forEach((c) => { const co = A.courseAccess(c.id) === 'on'; A.sessionsOf(c.id).forEach((S) => { if (!A.hw.has(S)) return; /* khóa hết hạn hoặc bài học mở cho mọi người: bài đã nộp vẫn phải thấy, để xem điểm */
+      const mo = A.sessionOpen(c.id, S.id), on = co && A.sessionStats(S).started; /* buổi chưa học thì bài chưa tới lượt, không giục */
+      A.hw.tasks(S).forEach((t) => { const x = A.hw.rec(S.id, t.id); if (x || on) out.tasks.push({ c, S, t, x, st: A.hw.state(x && x.again && !mo ? Object.assign({}, x, { again: 0 }) : x) }); /* đang khóa thì không giục nộp lại */ });
+      A.hw.docs(S).forEach((d) => { const x = A.hw.rec(S.id, d.id); if (mo && (x || on)) out.docs.push({ c, S, t: d, x }); }); }); });
     return out; };
   const G = [['again', 'todo'], ['sent'], ['done']], GN = ['hbHwTodo', 'hbHwSent', 'hbHwDone'];
   A.hwSum = () => { const R = rows(), n = (L) => R.tasks.filter((r) => L.includes(r.st[0])).length; return { any: R.tasks.length + R.docs.length > 0, todo: n(G[0]), again: n(['again']), sent: n(G[1]), done: n(G[2]) }; };
@@ -30,10 +30,10 @@
   A.views.homework = () => ({
     title: A.uiTx('hbHwT'), edit: () => '#/chu-giao-dien',
     html() {
-      if (!A.sessionsFull()) { const own = A.COURSES.find((c) => c.owned && !A.sessionsFull(c.id)), h = own && A.sessionsWait(own.id); if (h) return h; }
+      if (!A.sessionsFull()) { const nop = A.hw.cids(), own = A.COURSES.find((c) => (c.owned || nop.includes(c.id)) && !A.sessionsFull(c.id)), h = own && A.sessionsWait(own.id); if (h) return h; }
       setTimeout(() => A.hw.pull(true), 0);
       const R = rows(), many = new Set(R.tasks.concat(R.docs).map((r) => r.c.id)).size > 1, where = (r) => `${many ? esc(A.courseName(r.c)) + ' · ' : ''}Bài ${r.S.no} · ${esc(r.S.title)}`;
-      const row = (r, right, ic) => `<button type="button" class="hb-row" data-hbhw="${esc(r.S.id)}"><span class="hw-ic" aria-hidden="true">${ic}</span><span class="hb-tx"><b>${esc(r.t.name)}</b><small>${where(r)}</small></span>${right}${icon.next(16)}</button>`;
+      const row = (r, right, ic) => `<button type="button" class="hb-row" data-hbhw="${esc(r.S.id)}" data-hbt="${esc(r.t.id)}"><span class="hw-ic" aria-hidden="true">${ic}</span><span class="hb-tx"><b>${esc(r.t.name)}</b><small>${where(r)}</small></span>${right}${icon.next(16)}</button>`;
       const sec = (t, L) => (L.length ? `<section class="stack hb-g"><h3 class="pg-h3">${t} <small class="muted">${L.length}</small></h3><div class="hb-l">${L.join('')}</div></section>` : '');
       const score = (x) => (x && x.gat && x.sc != null ? `<b class="hb-sc">${esc(A.hw.num(x.sc))}/${esc(A.hw.num(x.max))}</b>` : '');
       if (!R.tasks.length && !R.docs.length) return `${A.pageHead({ lead: '', title: T('hbHwT') })}<div class="card empty">${A.cam('happy', 72)}<p class="muted">${T('hbHwNone')}</p><a class="btn b-r" href="${A.heroCta().href}">${esc(A.heroCta().btn)}</a></div>`;
@@ -41,16 +41,16 @@
         ${G.map((g, i) => sec(T(GN[i]), R.tasks.filter((r) => g.includes(r.st[0])).sort((a, b) => g.indexOf(a.st[0]) - g.indexOf(b.st[0])).map((r) => row(r, score(r.x) || A.hw.tag(r.st), icon.pen(18))))).join('')}
         ${sec(esc(A.hw.tx('docs')), R.docs.map((r) => row(r, A.hw.tag(r.x ? ['', 'grn', A.hw.tx('docGot')] : ['', 'amb', A.hw.tx('docTodo')]), icon.book(18))))}</div>`;
     },
-    onClick(b) { if (b.dataset.hbhw) A.hw.go(b.dataset.hbhw); }
+    onClick(b) { if (!b.dataset.hbhw) return; const S = A.findSession(b.dataset.hbhw), t = S && A.hw.tasks(S).find((x) => x.id === b.dataset.hbt); if (t && !A.sessionOpen(A.courseOfSession(S.id), S.id)) return A.hw.xem(S, t); A.hw.go(b.dataset.hbhw); }
   });
 
   /* ---------- Trang chủ: việc của bạn ---------- */
   A.todoTiles = (mentor) => { if (guest()) return ''; /* mentor: ô Hỏi Mentor (A.homeMentor) nằm chung hàng */ const W = wrongTop(), H = A.hwSum(), L = [];
     const F = A.hw && A.hw.fresh ? A.hw.fresh()[0] : null;
-    if (F) L.push(['#/bai-giao', 'check', T(F.again ? 'hbHwBack' : 'hbHwNew', { ai: F.by || 'The Tutors' }), esc(F.tt || '') + (F.sc != null ? ' · ' + esc(A.hw.num(F.sc)) + '/' + esc(A.hw.num(F.max)) : ''), F.sid]);
+    if (F) L.push(['#/bai-giao', 'check', T(F.again ? 'hbHwBack' : 'hbHwNew', { ai: F.by || 'The Tutors' }), esc(F.tt || '') + (F.sc != null ? ' · ' + esc(A.hw.num(F.sc)) + '/' + esc(A.hw.num(F.max)) : ''), F.sid, F.tid]);
     if (H.todo || H.sent) L.push(['#/bai-giao', 'pen', T('hbHwT'), hwText(H)]);
     if (W.n) L.push([W.url, 'redo', T('hbWrongT'), T('hbWrongN', { n: W.n })]);
-    return L.length || mentor ? `<div class="f-open-g hb-todo">${L.map((x) => `<a class="card gt-s hm-m" href="${x[0]}"${x[4] ? ` data-hwgo="${esc(x[4])}"` : ''}><span class="gt-s-ic">${icon[x[1]](20)}</span><span><b>${x[2]}</b><small>${x[3]}</small></span>${icon.next(16)}</a>`).join('')}${mentor || ''}</div>` : ''; };
+    return L.length || mentor ? `<div class="f-open-g hb-todo">${L.map((x) => `<a class="card gt-s hm-m" href="${x[0]}"${x[4] ? ` data-hwgo="${esc(x[4])}" data-hwt="${esc(x[5] || '')}"` : ''}><span class="gt-s-ic">${icon[x[1]](20)}</span><span><b>${x[2]}</b><small>${x[3]}</small></span>${icon.next(16)}</a>`).join('')}${mentor || ''}</div>` : ''; };
 
   /* ---------- Đơn đã báo chuyển khoản, chờ trung tâm xác nhận (Trang chủ, Khóa học, Hồ sơ) ----------
      Quá một ngày thì nói thẳng là lâu hơn thường lệ và đưa đủ hai lối hỏi: Zalo kèm mã đơn, gọi hotline. Giờ xác nhận đơn: admin › Thông tin trung tâm (CONTACT.hours), trống thì không ghi giờ */

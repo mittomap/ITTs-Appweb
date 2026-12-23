@@ -18,7 +18,7 @@
       send: 'Nộp bài', resend: 'Nộp lại', edit: 'Sửa bài đã nộp', cancel: 'Thôi', openTask: 'Mở đề bài', seeMine: 'Xem bài bạn đã nộp',
       privacy: 'Tên và bài làm của bạn được gửi tới giáo viên chấm bài của The Tutors.',
       sentAt: 'Đã nộp lúc {luc}', gradedBy: '{ai} chấm lúc {luc}', score: '{diem}/{max} điểm', noteOf: 'Nhận xét', oldTry: 'Lần trước: {diem}/{max} điểm',
-      sentOk: 'Bạn đã nộp bài. Khi thầy chấm xong, điểm sẽ hiện ở đây.', gradedNew: 'Bài "{ten}" đã được chấm.', againNew: 'Thầy nhắn bạn nộp lại bài "{ten}".', view: 'Xem',
+      sentOk: 'Bạn đã nộp bài. Khi thầy chấm xong, điểm sẽ hiện ở đây.', gradedNew: 'Bài "{ten}" đã được chấm.', againNew: 'Thầy nhắn bạn nộp lại bài "{ten}".', view: 'Xem', dong: 'Đóng', againLock: 'Thầy nhắn bạn nộp lại bài này. Khóa học đã hết hạn, bạn gia hạn rồi vào bài học để nộp lại nhé.',
       guest: 'Bạn cần tạo tài khoản để nhận tài liệu và nộp bài.',
       sample: 'Xem mẫu một bài đã chấm', sampleText: '1. She speaks English clearly.\n2. He drives careful every day.', sampleScore: '8', sampleNote: 'Câu 1 đúng. Câu 2: sau động từ drives cần trạng từ carefully.', sampleBy: 'Giáo viên The Tutors',
       eEmpty: 'Bạn chưa viết gì. Hãy viết bài, dán link hoặc chọn ảnh rồi nộp nhé.', eSame: 'Bạn chưa sửa gì so với lần trước. Hãy sửa bài theo nhận xét rồi nộp lại nhé.', eLost: 'Thầy vừa chấm bài này nên bản sửa dưới đây chưa được gửi. Bạn chép lại nếu cần.', lostOk: 'Đã hiểu',
