@@ -1607,3 +1607,8 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
 - **Sửa ở máy chủ (`mentor.gs`):** `mentor_ping` và `mentor_state` không có gì phải ghi thì trả lời ngay (`mqStateQuick`), không chờ khóa ghi chung.
 - **Bản demo** còn chạy khi: không điền địa chỉ máy chủ, khách bấm Dùng thử, hoặc máy chủ trả lời mà chưa có mentor.gs.
 - Kiểm: `scripts/mentor-noi-test.js` (chậm 15 giây, đứt mạng, gửi sớm, gửi bù, thứ tự khối, khóa bận).
+
+## Màn học: mũi tên sang trang đứng yên khi đang ở đầu trang (23/12/2026)
+
+- Sang hoạt động mới, `goTop` (`views/lesson.js`) đưa thẻ câu hỏi lên dưới thanh trên cùng nếu thẻ nằm thấp hơn 30% màn. Đang ở đầu trang thì mốc này là 45%, nên máy hiện phần đầu trang cao hơn vài dòng (máy GitHub, máy phóng chữ) cũng không cuộn, mũi tên ở nguyên dưới con trỏ.
+- Kiểm: `node scripts/bam-test.js`; giả phần đầu trang cao hơn: thêm `CAO=60` (px).
