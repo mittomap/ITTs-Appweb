@@ -4453,7 +4453,7 @@ th .r-sai,th .r-dung{color:inherit;font-weight:inherit}
 .hz{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;border-radius:28px;background:radial-gradient(760px 420px at 88% 20%,color-mix(in srgb,var(--ac) 30%,transparent) 0%,transparent 72%),color-mix(in srgb,var(--ac) 7%,var(--gxP));min-height:248px}
 .hz-tx{padding:32px 0 32px 36px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;min-width:0}
 .hz-k{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-weight:700;font-size:15px;color:var(--acI)}
-.hz-t{margin:0;font-size:clamp(32px,calc(3.6vw * var(--vf,1)),48px);line-height:1.14;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
+.hz-t{margin:0;font-size:clamp(32px,calc(3.6vw * var(--vf,1)),48px);font-size:clamp(26px,4.6cqi,48px);line-height:1.14;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
 .hz-t small{font-size:.62em;font-weight:700;color:var(--ink2)}
 .hz-s{margin:0;font-size:16px;color:var(--ink2);max-width:52ch}
 .hz-a{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:6px}
@@ -4946,3 +4946,29 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 @media (max-width:759px){.mk-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding:2px 4px}.mk-tabs button{flex:none}.topbar.has-crumb .brand{display:none}}
 .dr-next{position:sticky;bottom:0;z-index:5;margin:0 -8px;padding:10px 8px;background:var(--card);border-radius:12px}
 @media (max-width:759px){.dr-next{bottom:calc(66px + env(safe-area-inset-bottom))}}
+/* Khóa học khi có từ 2 kỳ thi (pages.js A.goalOwnCard, anh 23/12/2026): mỗi kỳ thi một nền nhạt và họa tiết riêng theo màu kỳ thi (--ex = A.EXAMS[ex].color, sửa ở admin),
+   tên kỳ thi là nhãn nền nhạt chữ màu kỳ thi ở đầu thẻ (không tranh điểm nhấn với nút Học tiếp). Một kỳ thi thì giữ nền theo màu bé. Không dùng viền màu */
+.ex-on{--exa:30%;--exm:radial-gradient(circle,color-mix(in srgb,var(--ex) var(--exa),transparent) 2.5px,transparent 3px);--exs:26px 26px;--ext:7%;gap:8px}
+.g-own1.ex-on+.g-own1.ex-on{margin-top:16px}
+.ex-on[data-ex=APTIS]{--exm:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ex) calc(var(--exa) * .75),transparent) 0 3px,transparent 3px 18px);--exs:auto}
+.ex-on[data-ex=TOEIC]{--exm:linear-gradient(color-mix(in srgb,var(--ex) calc(var(--exa) * .7),transparent) 2px,transparent 2px),linear-gradient(90deg,color-mix(in srgb,var(--ex) calc(var(--exa) * .7),transparent) 2px,transparent 2px);--exs:28px 28px}
+.ex-on .hz{background:radial-gradient(760px 420px at 88% 20%,color-mix(in srgb,var(--ex) 22%,transparent) 0%,transparent 72%),color-mix(in srgb,var(--ex) var(--ext),#fff)}
+.ex-on .hz-be::before{background-image:var(--exm);background-size:var(--exs);opacity:1}
+.ex-on .hz-k{color:var(--ink)}
+.ex-chip{display:inline-flex;align-items:center;padding:3px 12px;border-radius:999px;background:color-mix(in srgb,var(--ex) 16%,#fff);color:color-mix(in srgb,var(--ex) 70%,#000);font-size:17px;font-weight:800;letter-spacing:.03em;line-height:1.5}
+.ex-on .g-own-info{background:color-mix(in srgb,var(--ex) 10%,var(--card))}
+@media (max-width:759px){
+  .ex-on{--ext:12%;--exa:10%}
+  .ex-on .hz{background:var(--exm),radial-gradient(500px 300px at 90% 0%,color-mix(in srgb,var(--ex) 24%,transparent) 0%,transparent 72%),color-mix(in srgb,var(--ex) var(--ext),#fff);background-size:var(--exs),auto,auto}
+}
+/* Khối mở đầu lớn khi bị thu còn nửa cột (anh 23/12/2026: Luyện tập có Bài Mentor giao bên cạnh, tiêu đề vỡ 5 dòng): .hz đo theo bề ngang của chính nó (container),
+   cỡ tiêu đề theo cqi, hẹp dưới 700px thì bé thu nhỏ vào góc trên như điện thoại. Thẻ có bậc thang (.hz-r) giữ nguyên */
+.hz{container:hz/inline-size}
+@media (min-width:641px){@container hz (max-width:700px){
+  .hz:not(.hz-r) .hz-be{position:absolute;right:0;top:0;padding:0;width:120px;height:112px;align-items:flex-start;justify-content:flex-end}
+  .hz:not(.hz-r) .hz-be>.mascot{width:92px;height:92px;margin:14px 10px 0 0}
+  .hz:not(.hz-r) .hz-say{display:none}
+  .hz:not(.hz-r) .hz-tx{padding:24px 24px 24px 26px}
+  .hz:not(.hz-r) .hz-t{padding-right:84px}
+  .hz:not(.hz-r) .hz-k{padding-right:88px}
+}}

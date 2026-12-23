@@ -594,3 +594,10 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 
 - Mục trong hộp thoại, ngăn kéo mà là đường dẫn thì bấm phải tới trang đó: hộp thoại không được chặn cú bấm của thẻ `a`. Đã có lần cả menu Thêm trên điện thoại bấm không đi đâu.
 - Chọn rồi mới Kiểm tra, ở mọi màn có câu hỏi. Đếm bằng đúng thứ người học thấy trên màn (câu, ô, cặp), không đổi ra phần trăm.
+
+## 54. Thành phần lớn phải tự co theo chỗ nó đứng, và nhiều kỳ thi phải nhìn ra ngay (23/12/2026, anh: "lỗi thiết kế hả???", "background giống nhau nên nhìn ko phân biệt được đâu là khoá nào")
+
+- Khối mở đầu lớn (`A.hz`) đo theo bề ngang của chính nó (CSS container `hz`), không theo bề ngang màn hình: đặt vào nửa cột (Luyện tập có Bài Mentor giao bên cạnh) thì tiêu đề nhỏ lại theo `cqi`, bé thu vào góc trên như trên điện thoại. Thành phần mới có chữ to hay hình lớn cũng làm vậy: không dùng `vw` cho cỡ chữ của thứ có thể bị đặt vào cột hẹp.
+- Hai thẻ cạnh nhau cao bằng nhau thì thẻ nào cũng phải có nội dung đủ đầy: không để một thẻ cao vì chữ vỡ dòng, thẻ kia trống gần hết.
+- Học viên có từ 2 kỳ thi: mỗi kỳ thi một nền nhạt và họa tiết riêng theo màu kỳ thi (`A.EXAMS[ex].color`, sửa ở admin), tên kỳ thi là nhãn nền nhạt chữ màu kỳ thi ở đầu thẻ; khối thông tin đi kèm cùng màu. Một kỳ thi thì giữ nền theo màu bé. Không dùng viền màu.
+- Việc có hạn mà đã qua hạn ghi rõ "Quá hạn {ngày}", không chỉ đổi màu chữ.
