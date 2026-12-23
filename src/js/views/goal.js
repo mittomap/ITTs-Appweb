@@ -234,13 +234,13 @@
       const T = S.tk || {}, X = A.uiTx, on = R.addons.filter((a) => a.on).map((a) => A.lowF(a.name)).join(', '), price = (n) => X('zmPrice', { gia: A.money(n) });
       const PACE = { fast: 'nhanh', mid: 'vừa phải', slow: 'chậm mà chắc' }, FOC = { app: 'tự học trên app', mix: 'học trên app, có người kèm', class: 'học lớp có giáo viên' };
       /* Chỉ kể điều học viên đã tự trả lời (T); phần app tính ghi là app gợi ý */
-      const L = [T.now ? X('zsNow', { v: A.lowF(nowL) }) + (S.nowMode === 'test' && S.tested ? ' ' + X('zmTested') : '') : '',
+      const L = [T.now ? A.zmNow(nowL) + (S.nowMode === 'test' && S.tested ? ' ' + X('zmTested') : '') : '',
         T.hpd ? (T.now ? '+' : 'mình ') + X('zsHpd', { v: hm(+S.hpd) }) : '',
         T.when ? (T.now || T.hpd ? '+' : 'mình ') + (S.whenMode === 'date' && S.date ? X('zmDay', { ngay: S.date.split('-').reverse().join('/') }) : S.whenMode === 'none' ? X('zsWhenNo') : X('zmWeeks', { tuan: R.W || S.when })) : '',
         T.focus && FOC[R.focus] ? X('zmFocus', { cach: FOC[R.focus] }) : '',
-        T.pace && PACE[R.pace] ? (T.focus && FOC[R.focus] ? '+' : 'mình muốn học ') + X('zmPace', { nhip: PACE[R.pace] }) : '',
+        T.pace && PACE[R.pace] ? X('zmPace', { nhip: PACE[R.pace] }) : '',
         X('zsLegs', { chang: stgs(R.courses, R.nowFrom) }), '+' + X('zsWeeks', { tuan: R.weeks }), PCT() ? '+' + X('zmPct', { pt: R.pct }) : '',
-        R.cls ? X('zmCls', { lop: lvl(R.cls.cid) }) + (R.cls.fee ? ', ' + price(R.cls.fee) : '') : P.months ? (S.plan ? X('zsMo', { thang: P.months, gia: A.money(P.price) }) : '+' + X('zmPlan', { thang: P.months }) + ', ' + price(P.price)) : '',
+        R.cls ? (o ? (R.cls.fee ? X('zmFee', { gia: A.money(R.cls.fee) }) : '') : X('zmCls', { lop: lvl(R.cls.cid) }) + (R.cls.fee ? ', ' + price(R.cls.fee) : '')) : P.months && (S.plan || (R.focus !== 'class' && !A.COURSES.some((c) => c && c.owned && c.exam === R.exam))) ? (S.plan ? X('zsMo', { thang: P.months, gia: A.money(P.price) }) : '+' + X('zmPlan', { thang: P.months }) + ', ' + price(P.price)) : '',
         on ? '+' + X('zmAdd', { them: on }) : '', on && R.totalPrice ? '+' + X('zmTotal', { gia: A.money(R.totalPrice) }) : ''];
       A.zaloGo(topic, L, 'lo-trinh', o);
       return;

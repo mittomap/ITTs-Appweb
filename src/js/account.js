@@ -410,7 +410,8 @@
   A.consultZalo = () => A.consultCfg().mode !== 'form' && !!A.zaloNum();
   /* Tin viết như người thật nhắn (anh 23/12/2026: "không ai nhắn vậy cho tư vấn viên đâu"): lời chào + câu hỏi chính, các câu sau thành một đoạn, câu nhờ ở cuối. Không nhãn, không gạch đầu dòng.
      lines: mỗi phần tử một mệnh đề; bắt đầu bằng "+" là vế nối vào câu trước (thành câu riêng thì tự thêm "mình"). o.ask: câu hỏi chính thay cho "mình muốn hỏi về {chude}"; o.quote: lời học viên tự gõ, để nguyên, mỗi câu một dòng; o.end: câu nhờ */
-  A.lowF = (x) => String(x || '').trim().replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase());
+  A.lowF = (x) => String(x || '').trim().replace(/^(?!Mentor)\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase());
+  A.zmNow = (t) => A.uiTx('zsNow', { v: A.lowF(t).replace(/(\d{3})$/, '$1 ' + A.uiTx('zmToeic')) }); /* trình độ hiện tại; mức điểm TOEIC thêm đơn vị */
   A.zaloMsg = (topic, lines, o = {}) => {
     const CS = A.consultCfg(), S = [o.ask || String(CS.zaloAsk || 'mình muốn hỏi về {chude}').replace(/\{chude\}/g, () => A.lowF(topic))], dot = (x) => (/[.?!…:]$/.test(x) ? x : x + '.'), up = (x) => x.charAt(0).toUpperCase() + x.slice(1);
     (lines || []).filter(Boolean).forEach((x) => { if (x[0] === '+') S[S.length - 1] += ', ' + x.slice(1); else S.push(x); });

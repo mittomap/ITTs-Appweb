@@ -167,7 +167,7 @@
     if (!X.ex) return { ask: U('zsExamNo', 'mình chưa biết nên thi gì') };
     const L = [], now = lbl(X.LD, X.now);
     if (X.when !== '') L.push('+' + (X.when === 'none' ? U('zsWhenNo', 'chưa có ngày thi') : U('zsWhen', 'cần có chứng chỉ trong {v}', { v: lbl(WHEN(), X.when).replace(/^Trong /, '') })));
-    if (X.now) L.push(U('zsNow', 'hiện mình {v}', { v: A.lowF(now) }) + (X.S.nowMode === 'test' && X.f.score ? ' ' + U('zsTest', '(bài kiểm tra trên app đúng {d} câu)', { d: X.f.score }) : ''));
+    if (X.now) L.push(A.zmNow(now) + (X.S.nowMode === 'test' && X.f.score ? ' ' + U('zsTest', '(bài kiểm tra trên app đúng {d} câu)', { d: X.f.score }) : ''));
     if (X.hpd) L.push((X.now ? '+' : 'mình ') + U('zsHpd', 'mỗi ngày học được khoảng {v}', { v: hpdLbl(X.hpd) }));
     if (X.goal && X.now) { const R = runOf(X);
       if (R.ok && R.courses.length) { L.push(U('zsLegs', 'app gợi ý mình học chặng {chang}', { chang: [...new Set(R.courses.map((c) => c.id))].map((id) => stg(id)).join(', ') })); if (X.hpd && !R.cls) L.push('+' + U('zsWeeks', 'khoảng {tuan} tuần', { tuan: R.ownW || R.weeks })); /* cùng số tuần trên màn */ }

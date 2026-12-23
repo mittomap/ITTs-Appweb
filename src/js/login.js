@@ -74,7 +74,7 @@
       const b = e.target.closest('[data-lg]'); if (!b) return;
       const v = b.dataset.lg; if (v === 'x') return end();
       /* Quên mật khẩu: nhắn Zalo kèm số điện thoại, nhân viên đặt lại ở admin › Tài khoản học viên rồi gửi mật khẩu tạm */
-      if (v === 'forgot') { const u = ((el.querySelector('#lg-u') || {}).value || '').trim(); end(); setTimeout(() => A.zaloGo(T('forgotTopic', 'đặt lại mật khẩu'), [T('forgotLine', 'số điện thoại tài khoản của mình là {sdt}').replace('{sdt}', u || '…')], '', { ask: T('forgotAsk', 'mình quên mật khẩu đăng nhập app'), end: T('forgotEnd', 'Trung tâm đặt lại giúp mình nhé.') }), 60); return; }
+      if (v === 'forgot') { const u = ((el.querySelector('#lg-u') || {}).value || '').trim(); end(); setTimeout(() => A.zaloGo(T('forgotTopic', 'đặt lại mật khẩu'), [u ? T('forgotLine', 'số điện thoại tài khoản của mình là {sdt}').replace('{sdt}', u) : T('forgotNo', 'mình gửi số điện thoại tài khoản ngay sau tin này')], '', { ask: T('forgotAsk', 'mình quên mật khẩu đăng nhập app'), end: T('forgotEnd', 'Trung tâm đặt lại giúp mình nhé.') }), 60); return; }
       if (v !== mode) { mode = v; err = ''; paint(); }
     });
     el.addEventListener('submit', (e) => {
