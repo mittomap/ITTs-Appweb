@@ -68,6 +68,10 @@ Tốc độ đo bằng máy (`node scripts/toc-do.js`: máy chậm 4 lần, mạ
 | 9, web | cùng lúc | 8,5 | 8 | 8 | 8 | 8,5 | 7,5 | 8,5 | | | 8 |
 | 9, quản trị | cùng lúc | 7,5 | 7 | | 8 | 7,5 | 6 | | | | |
 | 9, Cổng Mentor | cùng lúc | 8,5 | 7,5 | | 8 | 8 | 7,5 | | | | |
+| 10, app (11:25 sáng 23/12) | `93b429a5` | 8 | 7,5 | 8 | 7 | 7,5 | 6 | 8 | | 7 | 8 |
+| 10, web | cùng lúc | 8,5 | 8 | 8 | 8 | 8,5 | 8 | 8 | | | 8 |
+| 10, quản trị | cùng lúc | 8 | 7 | | 7,5 | 7,5 | 6,5 | | | | |
+| 10, Cổng Mentor | cùng lúc | 8,5 | 7 | | 8 | 8 | 7 | | | | |
 
 Ô trống: vòng đó không chấm. Vòng 3 đến 5, web, quản trị, Cổng Mentor và mục Đẹp của app chỉ có một người chấm, nên số này yếu hơn các ô có hai người. Phần lớn lỗi mỗi vòng là lỗi mới vì người mới đi đường mới; vài lỗi sửa chưa hết nên bị nêu lại (lời khuyên 90% ở bài kiểm tra đầu khóa, tên gọi học thử, tên chặng ở quản trị).
 
@@ -84,3 +88,5 @@ Tốc độ đo lại 07:45 sáng 23/12 (máy chậm 4 lần, 3G nhanh; máy đo
 **Chưa lên được 9 nếu thiếu thứ thật:** 6 Tin cậy (người và giờ xác nhận đơn, tài khoản nhận tiền, giá chính thức, bằng chứng VSTEP, APTIS, TOEIC của giáo viên, lời học viên, ngày mở TOEIC); 9 Bài (video giáo viên và bài TOEIC, ảnh và đề đủ độ dài APTIS, đoạn đọc và bài mẫu VSTEP); 7 Điện thoại (ghi âm trên iPhone thật).
 
 Vòng 1: 10 người chấm. Một người cho bản mốc điểm ngang bản mới ở mục 1 và cao hơn ở mục 6 nên điểm hai mục đó của người này không tính. Bản mốc 21:19 do cùng người chấm: đẹp 6, bản mới 7 đến 8.
+
+Vòng 9 và 10 gần ngang nhau. Chưa hạng mục nào đạt 9. Phần còn chặn điểm cần người thật: người xác nhận đơn, giá và tài khoản nhận tiền chính thức, chính sách hoàn tiền, người trực Mentor, người chấm Viết và Nói, bài TOEIC đủ buổi. Lỗi vòng 10 đã sửa sau khi chấm, chưa chấm lại.

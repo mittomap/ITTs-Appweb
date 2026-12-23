@@ -122,7 +122,7 @@ window.App = window.App || {};
   A.qnOf = (q, z) => (z && q && q.kind === 'tvideo' && q.fast ? [z[0], Math.max(z[1], A.qCount(q))] : z);
   /* Ảnh thẻ từ không tải được (mất mạng, máy chủ ảnh nghẽn): bỏ khung ảnh, chữ vẫn học được. Nhớ địa chỉ hỏng để lần vẽ lại không nháy */
   const HONG = new Set();
-  document.addEventListener('error', (e) => { const m = e.target; if (!m || m.tagName !== 'IMG' || !m.closest('.fc-pic')) return; HONG.add(m.getAttribute('src')); const c = m.closest('.fc'); if (c) c.classList.add('no-pic'); }, true);
+  document.addEventListener('error', (e) => { const m = e.target; if (!m || m.tagName !== 'IMG') return; const bi = m.closest('.pic-img'); if (bi && !bi.querySelector('.pic-loi')) { /* tranh của câu hỏi không tải được: nói ra và cho tải lại, không để trống */ m.hidden = true; bi.insertAdjacentHTML('beforeend', `<p class="pic-loi muted">${A.esc(A.uiTx('picLoi'))} <button type="button" class="b-link" data-pictai>${A.esc(A.uiTx('picTai'))}</button></p>`); return; } if (!m.closest('.fc-pic')) return; HONG.add(m.getAttribute('src')); const c = m.closest('.fc'); if (c) c.classList.add('no-pic'); }, true);
   A.picBad = (u) => HONG.has(u);
   /* Kết quả một phần đếm theo CÂU, một cách tính cho mọi màn: { ok, n: câu đúng / câu có chấm đã làm, pt: điểm lẻ của câu đúng một phần, some: số câu đúng một phần, todo: hoạt động chưa làm, done, total: hoạt động }.
      ps.qn[gi] = [câu đúng, tổng câu] ghi lúc kiểm tra (lesson.js); bài làm trước 22/12/2026 không có thì suy từ ps.res, ps.pt. now: tính lượt đang làm thay cho kết quả đang ghi nhận */
@@ -148,6 +148,7 @@ window.App = window.App || {};
     const c = {}; (p.pages || []).forEach((q) => { const k = q.kind === 'cards' ? 'Từ vựng' : ['speak', 'pic', 'ar', 'rd'].includes(q.kind) ? 'Nói' : ['write', 'mw'].includes(q.kind) ? 'Viết' : q.audio || q.kind === 'dialogue' ? 'Nghe' : q.kind === 'theory' || q.plain ? 'Bài giảng' : q.kind === 'passage' && (q.text || []).some((t) => String(t || '').trim()) ? 'Đọc' : ''; if (k) c[k] = (c[k] || 0) + Math.max(1, A.selfMark(q) ? 1 : A.qCount(q)); });
     const top = Object.keys(c).sort((a, b) => c[b] - c[a])[0]; return top && c[top] * 2 >= (p.pages || []).reduce((t, q) => t + Math.max(1, A.selfMark(q) ? 1 : A.qCount(q)), 0) ? top : '';
   };
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-pictai]'); if (!b) return; const h = b.closest('.pic-img'), m = h.querySelector('img'), u = m.getAttribute('src'); b.closest('.pic-loi').remove(); m.hidden = false; m.removeAttribute('src'); m.loading = 'eager'; m.src = u; });
   /* Hộp hỏi khi còn câu trống, dùng chung cho buổi học và đề luyện: trả true nếu vẫn chấm, nộp */
   A.hoiTrong = (ds, ok) => A.dialog({ title: A.esc(A.uiTx('lsTrongT', { n: ds.length })), html: `<p class="muted">${A.esc(A.uiTx('lsTrongX', { ds: ds.length > 12 ? ds.slice(0, 12).join(', ') + '…' : ds.join(', ') }).replace('….', '…'))}</p>`, ok: A.esc(A.uiTx('lsTrongNo')), cancel: A.esc(ok), cancelV: 'cham', cls: 'dlg-dam' }).then((v) => v === 'cham');
   /* Hộp hỏi trước khi nộp phần Viết, Nói của đề thi thử: thieu = các dòng còn thiếu; trả true nếu vẫn nộp */

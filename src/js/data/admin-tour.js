@@ -158,7 +158,7 @@
     S('pace', 'center', 'Câu nên sửa trước', 'Ở đây có những câu học viên làm lâu bất thường hoặc hay sai, kèm gợi ý nên sửa gì. Khi chưa đủ số liệu thật, bảng dùng số liệu mẫu và có ghi rõ.', 'think'),
 
     /* Lịch sử */
-    S('history', 'center', 'Lịch sử thay đổi', 'Đây là 50 lần lưu gần nhất trên trình duyệt này để bạn biết đã sửa gì, lúc nào. Muốn quay lại bản trước, bạn dùng Về nội dung gốc ở từng mục hoặc nhập lại file sao lưu.', 'think')
+    S('history', 'center', 'Lịch sử thay đổi', 'Đây là 50 lần lưu gần nhất trên trình duyệt này để bạn biết đã sửa gì, lúc nào. Muốn quay lại bản trước, bạn bấm Quay về bản trước ở lần lưu đó.', 'think')
   ];
 
   /* Sổ tay công việc (trang Hướng dẫn sử dụng): việc người quản trị hay làm, các bước bằng lời thường.
@@ -380,7 +380,7 @@
     S('mpq', 'mq-wait', 'Người đang chờ', 'Xếp theo ai đến trước. Phòng trống thì bấm Mời vào.'),
     S('mpq', 'mq-asks', 'Tin nhắn hỏi Mentor', 'Câu hỏi học viên nhắn khi chưa có Mentor trực. Trả lời ở đây, học viên thấy ngay trong app.'),
     S('mpstud', 'mp-stud', 'Học viên đã gặp', 'Mỗi học viên một thẻ: số lượt, lần gặp gần nhất, ghi chú và đánh giá. Gõ tên để tìm, bấm Sửa để thêm ghi chú.'),
-    S('mpissue', 'mp-issue', 'Báo sự cố', 'Chọn loại sự cố, phòng, viết ngắn chuyện gì xảy ra rồi gửi. Quản trị thấy ngay và báo lại khi đã xử lý.')
+    S('mpissue', 'mp-issue', 'Báo sự cố', 'Chọn loại sự cố, phòng, viết ngắn chuyện gì xảy ra rồi gửi. Quản trị thấy sau khoảng 1 phút, xử lý xong sẽ báo lại bạn.')
   ];
   A.MENTOR_TOUR_AT = {
     center: { name: 'Giữa màn hình (không chỉ vào đâu)' },
