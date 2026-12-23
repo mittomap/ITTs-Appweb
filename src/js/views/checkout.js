@@ -89,7 +89,8 @@
   const ordSend = (act, p) => {
     const u = ordApi(); if (!u) return Promise.resolve({ ok: false, error: 'net' });
     const body = new URLSearchParams({ action: 'mentor_ord_' + act }); Object.keys(p).forEach((k) => body.set(k, String(p[k] == null ? '' : p[k])));
-    return fetch(u, { method: 'POST', body }).then((r) => r.json()).catch(() => ({ ok: false, error: 'net' }));
+    /* quá 45 giây coi như mất mạng: không có mốc này thì một lần hỏi bị treo là app thôi hỏi đơn, không tự mở khóa tới khi tải lại trang */
+    return fetch(u, { method: 'POST', body, signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(45000) : undefined }).then((r) => r.json()).catch(() => ({ ok: false, error: 'net' }));
   };
   /* Đơn đang chờ trung tâm xác nhận, lưu trên máy (kể cả khi đóng trang): [{ oid, tok, at, snap }] */
   const WK = 'itts-ord-wait';
