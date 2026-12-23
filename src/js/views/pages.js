@@ -592,13 +592,29 @@
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-gomine]')) try { sessionStorage.removeItem('itts-courses-tab'); } catch (x) { /* bỏ qua */ } }, true);
   /* Nút phụ "Mua N tháng · giá" cho người đã tư vấn: số tháng của lộ trình (A.moNeed), giá đúng như trang thanh toán (A.orderCalc). Chưa tư vấn thì không có nút */
   A.buyMoBtn = (c, cls) => { const W = c && A.ordFor ? A.ordFor(c.exam) : null; if (W) return `<button type="button" class="btn ${cls || 'b-o'}" data-ordwait="${esc(W.oid)}">${esc(A.uiTx('ordSee'))}</button>`; /* đơn của kỳ thi này đã báo chuyển khoản: không mời mua lại */ const N = c && A.monthsOn && A.monthsOn() && A.moNeed ? A.moNeed(c.exam) : null, m = N ? +N.gm || 0 : 0; if (!m || !A.orderCalc) return ''; const x = (A.orderCalc({ items: [{ cid: c.id, plan: 'mo:' + m }] }).lines || [])[0]; return x ? `<button type="button" class="btn ${cls || 'b-o'}" data-checkout="${esc(c.id)}" data-plan="mo:${m}">${esc(A.uiTx('buyMo', { thang: m, gia: A.money(x.price) }))}</button>` : ''; };
+  /* Câu hỏi trên thanh tư vấn của người đã có khóa: mời đích kế tiếp của kỳ thi đang học. Trả { q, ex, goal, up } để bộ tư vấn mở sẵn đúng đích đó (goal '' = để học viên tự chọn).
+     Mua là học được mọi đầu ra của VSTEP và APTIS nên câu hỏi chỉ mời đổi mục tiêu; TOEIC bán riêng nên không tự mời người chưa có. Khóa hết hạn thì hỏi học tiếp */
+  A.goalAsk = () => {
+    const c = A.findCourse(A.myCourse()); if (!c || !A.goalState || !A.goalState.on()) return null;
+    const ex = c.exam, lv = (e) => A.goalState.goals(e).map((x) => String(x[0])), L = lv(ex), GL = A.goalLegs(ex), i = L.indexOf(A.goalState.fit(ex, GL.goal)), diem = (e) => !!((A.EXAMS || {})[e] || {}).scored, nhieu = new Set(A.COURSES.filter((x) => x.owned).map((x) => x.exam)).size > 1, ten = (e, g) => (diem(e) || nhieu ? e + ' ' + g : g); /* có từ 2 kỳ thi thì ghi rõ "VSTEP B2" */
+    const other = { q: T_('goalAskAny', 'Bạn có muốn đổi mục tiêu không?'), ex, goal: L[i] || '' }; /* mở form ở đúng đích đang học */
+    if (A.COURSES.some((x) => x.exam === ex && x.owned) && !A.COURSES.some((x) => x.exam === ex && x.owned && A.courseAccess(x.id) === 'on')) return { q: String(T_('goalAskExp', 'Khóa {kythi} đã hết hạn. Bạn có muốn học tiếp không?')).replace('{kythi}', ex), ex, goal: L[i] || '' };
+    if (A.startNeed && A.startNeed(ex)) return other; /* còn chưa chọn chặng bắt đầu */
+    if (i >= 0 && i < L.length - 1) return { q: String(T_('goalAskUp', 'Bạn có muốn học tiếp lên {daura} không?')).replace('{daura}', ten(ex, L[i + 1])), ex, goal: L[i + 1], up: 1 };
+    /* Đích cao nhất: học xong rồi mới mời kỳ thi khác, ưu tiên kỳ thi đang có quyền học; còn đang học dở thì chỉ hỏi có đổi mục tiêu không */
+    if (!GL.L.length || !GL.L.every((x) => A.courseTotalN(x) && A.courseDoneN(x) >= A.courseTotalN(x))) return other;
+    const co = (e) => A.COURSES.some((x) => x.exam === e && x.owned && A.courseAccess(x.id) === 'on'), done = (e) => { const G2 = A.goalLegs(e).L; return G2.length && G2.every((x) => A.courseTotalN(x) && A.courseDoneN(x) >= A.courseTotalN(x)); };
+    const e2 = A.examList().filter((e) => e !== ex && lv(e).length && (co(e) || diem(e) === diem(ex)) && !(co(e) && done(e))).sort((a, b) => co(b) - co(a))[0]; if (!e2) return other;
+    return { q: String(T_('goalAskEx', 'Bạn có muốn thi thêm {kythi} không?')).replace('{kythi}', e2), ex: e2, goal: A.targetField(e2).mine ? A.goalState.fit(e2, A.targetField(e2).mine) : '' };
+  };
   A.views.courses = () => { const own1 = A.COURSES.some((c) => c.owned) ? 1 : 0; let doi = false, tab = String(sessionStorage.getItem('itts-courses-tab') || '').split('|').reduce((t, o) => (o == null || +o === own1 ? t : ''));
     /* Đã có khóa: lần nào vào Khóa học cũng mở Mục tiêu của tôi. Tab Tư vấn chỉ giữ theo mục lịch sử (tải lại, bấm Back) và khi vào bằng link /tu-van/ */
-    if (own1) { try { sessionStorage.removeItem('itts-courses-tab'); } catch (e) { /* bỏ qua */ } if (tab) history.replaceState(Object.assign({}, history.state, { ctab: tab }), ''); else tab = (history.state || {}).ctab || ''; } /* tab đã chọn lúc chưa có khóa không giữ sang lúc đã có: vừa mua hay vừa được tặng thì mở Mục tiêu của tôi */ const gui = A.goalUI ? A.goalUI() : null; return { edit: () => (tab === 'goal' ? '#/chon-lo-trinh' : '#/soan/khoa-hoc'),
+    if (own1) { try { sessionStorage.removeItem('itts-courses-tab'); } catch (e) { /* bỏ qua */ } if (tab) history.replaceState(Object.assign({}, history.state, { ctab: tab }), ''); else tab = (history.state || {}).ctab || ''; } /* tab đã chọn lúc chưa có khóa không giữ sang lúc đã có: vừa mua hay vừa được tặng thì mở Mục tiêu của tôi */ let gui = A.goalUI ? A.goalUI() : null; return { edit: () => (tab === 'goal' ? '#/chon-lo-trinh' : '#/soan/khoa-hoc'),
     title: 'Khóa học',
     onChange(e) { return tab === 'goal' && gui ? gui.change(e) : undefined; },
     onClick(b) { if (tab === 'goal' && gui && !b.dataset.ctab) { const r = gui.click(b); if (r !== undefined) return r; }
       if (b.hasAttribute('data-gdoi')) { doi = !doi; return true; }
+      if (b.dataset.gaex && A.goalState) { const S = A.goalState.get(), ex = b.dataset.gaex, g = b.dataset.gagoal || ''; if (S.exam !== ex || (g && String(S.goal) !== g)) A.goalState.set(Object.assign(S.exam === ex ? {} : { now: '', tested: '', nowMode: 'self', goal: '' }, { exam: ex }, g ? { goal: g } : {}, 'gaup' in b.dataset && S.whenMode === 'date' ? { whenMode: 'none' } : {}), true); gui = A.goalUI(); if ('gaup' in b.dataset && innerWidth < 900) setTimeout(() => { const e = document.querySelector('#gl-res, .gl-res'); if (e) scrollTo(0, e.getBoundingClientRect().top + scrollY - 76); }, 60); } /* ngày thi đang có là của đích cũ nên đích cao hơn để Chưa có lịch; điện thoại thì cuộn tới phần gợi ý */ /* mở sẵn đúng kỳ thi, đầu ra trên thanh; mục tiêu đang học chưa đổi cho tới khi học viên nhận lộ trình mới */
       if (b.dataset.ctab) { const to = b.dataset.ctab; if (own1 && to === 'own' && (history.state || {}).ctabP && !A._ctabQuiet) { history.back(); return true; } tab = to; if (own1 && to === 'goal' && !A._ctabQuiet) history.pushState(Object.assign({}, history.state, { ctab: tab, ctabP: 1 }), ''); else if (own1) history.replaceState(Object.assign({}, history.state, { ctab: tab, ctabP: 0 }), ''); else sessionStorage.setItem('itts-courses-tab', tab + '|' + own1); return true; } },
     html() {
       const mine = A.COURSES.filter((c) => c.owned);
@@ -608,9 +624,9 @@
       if (!tabs.some((t) => t[0] === tab)) tab = tabs.length ? tabs[0][0] : '';
       /* Đã có khóa (23/12/2026, anh: hai nút chuyển nhỏ dễ bị bỏ qua): không còn thanh tab. Tư vấn đạt mục tiêu mới là một khối trên cùng, đúng một dòng: tên và nút,
          bấm vào thì trang hiện bộ tư vấn, có nút quay về các khóa đang học. Người chưa có khóa vẫn mở thẳng vào bộ tư vấn (đó là việc chính của họ) */
-      const two = tabs.length > 1;
+      const two = tabs.length > 1, ask = two && tab !== 'goal' ? A.goalAsk() : null;
       const bar = !two ? '' : tab === 'goal' ? `<button type="button" class="btn b-link co-back" data-ctab="own">${icon.back(16)} ${esc(new Set(mine.map((c) => c.exam)).size > 1 ? T_('goalBackN', 'Về các khóa đang học') : T_('goalBack', 'Về khóa đang học'))}</button>`
-        : `<div class="exp-note gn-note" data-tour-at="ctabs"><span class="exp-ic" aria-hidden="true">${icon.sparkle(20)}</span><p><b>${esc(T_('goalNewT', 'Tư vấn đạt mục tiêu mới'))}</b></p><button type="button" class="btn btn-sm b-r" data-ctab="goal">${esc(T_('goalNewBtn', 'Bắt đầu tư vấn'))}</button></div>`;
+        : `<div class="exp-note gn-note" data-tour-at="ctabs"><span class="exp-ic" aria-hidden="true">${icon.sparkle(20)}</span><p><b>${esc(T_('goalNewT', 'Tư vấn đạt mục tiêu mới'))}</b>${ask ? `<span>${esc(ask.q)}</span>` : ''}</p><button type="button" class="btn btn-sm b-r" data-ctab="goal"${ask ? ` data-gaex="${esc(ask.ex)}" data-gagoal="${esc(ask.goal)}"${ask.up ? ' data-gaup' : ''}` : ''}>${esc(ask && ask.up ? T_('goalAskBtn', 'Xem lộ trình') : T_('goalNewBtn', 'Bắt đầu tư vấn'))}</button></div>`;
       const pk = A.afiPickNote ? A.afiPickNote() : '';
       /* Chưa mua nhưng đã tư vấn, đã đặt đơn hay đang học thử (A.planned): chặng đang học thử và nút Học tiếp nằm trên, bộ câu hỏi thu vào nút Đổi mục tiêu (vòng 3) */
       const PL = tab === 'goal' && !own1 && gui && !(A.auth && A.auth.guest) && A.planned ? A.planned() : {}, H = PL.cid ? A.heroCta() : null, tr = H && H.s ? H : null;
