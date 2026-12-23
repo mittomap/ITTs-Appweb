@@ -147,7 +147,7 @@
     const end = (A.moEnd ? A.moEnd(m) : new Date(Date.now() + m * 30 * 864e5)).toLocaleDateString('vi-VN'); /* tháng lịch, như hạn thật khi mua (checkout.js) */
     return `<div class="gx-moi"><div>
       <p>${esc(A.endLine(ex, m, U('gxMoEnd', 'Học tới {ngay}.', { kythi: ex, ngay: end })))}</p>
-      <p class="gx-fit">${gm && A.moFit ? esc(A.moFit(m, N || { gm })) : ''}${gm && m !== gm ? ` <button type="button" class="b-link gx-mo-back" data-gxmo-to="${gm}">${esc(U('gxMoBack', 'Về {thang} tháng', { thang: gm }))}</button>` : ''}</p>${A.campLine(m, ex, (x) => A.monthPlan(x, ex).price, 'gxmo', '', true)}</div>
+      <p class="gx-fit">${gm && A.moFit ? esc(A.moFit(m, N || { gm })) : ''}${gm && m !== gm ? ` <button type="button" class="b-link gx-mo-back" data-gxmo-to="${gm}">${esc(U('gxMoBack', 'Về {thang} tháng', { thang: gm }))}</button>` : ''}</p>${A.campLine(m, ex, (x) => A.monthPlan(x, ex).price, 'gxmo', '', true, (N || {}).gm)}</div>
       <div class="gx-mop">${gm ? '' : `<small>${esc(U('gxMoSum', 'Tổng {thang} tháng', { thang: m }))}</small>`}${A.campWas(m, ex, P.price)}<b>${A.money(P.price)}</b></div></div>`; };
   const moBox = (ex, gm, legsN, N, lbl, solid) => { const mM = mMax(), m = moGet(ex, gm, (N || {}).sig), ST = Array.from({ length: mM }, (x, k) => k + 1);
     A.glFmt.gxmo = (v) => v + ' ' + U('gCcMonth', 'tháng');
@@ -200,7 +200,7 @@
     const notes = [!FC && kN >= 0 && kF > kN ? U('gfBelow', 'Chặng đầu tiên dành cho người ở mức {muc} nên vài buổi đầu có thể hơi khó. Bạn học thử Buổi 1 trước nhé.', { muc: X.LD[kF][1] }) : '',
       !R.cls && !HE.open && R.courses.some((c) => !A.courseHasLessons(A.findCourse(c.id) || {})) ? U('gfSoon', 'Lộ trình này có chặng đang soạn bài và sẽ mở dần theo lịch.') : '',
       !R.cls && X.S.nowMode === 'test' && X.S.tested ? U('gfTestHint', 'Bài này chưa kiểm tra Nghe, Nói, Viết. Bạn nên học thử Buổi 1 để xem có vừa sức không.') : ''].filter(Boolean);
-    const L1 = firstLesson(ids), gm = R.cls ? 0 : +(R.needMonths || (R.plan || {}).months || (R.plan || {}).mo || 0);
+    const L1 = firstLesson(ids), gm = R.cls ? 0 : +(R.sugMonths || (R.plan || {}).months || (R.plan || {}).mo || 0);
     const hpdSeg = `<div class="gx-hpd"><span>${esc(U('gfHpdQ', 'Mỗi ngày bạn học được bao lâu?'))}</span><div class="sh-seg" role="radiogroup">${HPD().concat(HPD().some((x) => +x[0] === +R.hpd) ? [] : [[+R.hpd]]).sort((a, b) => a[0] - b[0]).map(([h]) => `<button type="button" role="radio" data-gf="hpd" data-gv="${h}" aria-checked="${+R.hpd === h}">${esc(A.goalHpdTx(h))}</button>`).join('')}</div></div>`;
     const left = `<div class="gx-card gx-route"><div class="gx-eb">${esc(U('gfResT', 'Lộ trình {kythi} {dau} của bạn', { kythi: R.exam, dau: R.goal }))}</div>
       <div class="gx-big">${esc(HE.big)}</div><p class="gl-sub">${esc(HE.sub)}</p>
@@ -212,7 +212,7 @@
       : `<button type="button" class="btn b-r gx-cta gx-solid" data-login="save" data-login-tab="signup">${esc(U('gfSave', 'Tạo tài khoản để lưu lộ trình'))}</button><p class="gx-sm">${!L1 ? '' /* chưa có bài để học thử thì không nói đã học */ : `<span class="tag t-grn">${icon.check(13)} ${esc(U('gfTried', 'Bạn đã học thử Buổi 1'))}</span> `}<a href="#/hoc-thu">${esc(U('gfTryMore', 'Thử thêm đề luyện và module'))}</a></p>`;
     const right = `<div class="gx-card gx-buyc">${tryBtn}
       ${R.cls ? `<div class="gx-cls"><b>${esc(U('gfClsT', 'Lớp cấp tốc'))} ${esc(X.ex)} ${esc(R.goal)}</b><p class="muted">${esc(R.cls.fee ? U('gfFeeCls1', 'Học phí lớp {gia}. Tư vấn viên sẽ báo lịch học.', { gia: A.money(R.cls.fee) }) : U('gfFeeCls', 'Tư vấn viên sẽ báo riêng học phí và lịch lớp.'))}</p></div>`
-        : `<div class="gx-sep"></div>${moBox(R.exam, gm, ids.length, gm ? Object.assign(A.moNeedOf(R), { gm }) : null, U('gxFeeT', 'Học phí'))}<p class="gx-sm">${esc(U('gxFeeNote', 'Chưa gồm lệ phí thi.'))}</p>${A.zaloNo() ? `<button type="button" class="btn b-link" data-gfzalo>${esc(late ? U('gfLateZalo', 'Nhờ tư vấn viên tìm cách kịp ngày thi') : U('gxZalo', 'Hỏi thêm tư vấn viên qua Zalo'))}</button>` : ''}`}</div>`;
+        : `<div class="gx-sep"></div>${moBox(R.exam, gm, ids.length, gm ? A.moNeedOf(R) : null, U('gxFeeT', 'Học phí'))}<p class="gx-sm">${esc(U('gxFeeNote', 'Chưa gồm lệ phí thi.'))}</p>${A.zaloNo() ? `<button type="button" class="btn b-link" data-gfzalo>${esc(late ? U('gfLateZalo', 'Nhờ tư vấn viên tìm cách kịp ngày thi') : U('gxZalo', 'Hỏi thêm tư vấn viên qua Zalo'))}</button>` : ''}`}</div>`;
     return wrap(`<div class="gx-resg"><div class="gx-resl">${left}
       <div class="gx-after"><a class="gx-tile" href="#/hoc-thu"><span class="gx-tile-ic">${icon.play(20)}</span><span><b>${esc(U('gxAfterTry', 'Thử thêm đề luyện và thi thử'))}</b><small>${esc(U('gxAfterTryS', 'Vẫn chưa cần tài khoản'))}</small></span>${icon.next(16)}</a>
         <button type="button" class="gx-tile" data-login="save" data-login-tab="signup"><span class="gx-tile-ic">${icon.user(20)}</span><span><b>${esc(U('gfSaveLink', 'Tạo tài khoản miễn phí'))}</b><small>${esc(U('gfSaveHint', 'Lộ trình và phần đã học thử được giữ lại'))}</small></span>${icon.next(16)}</button></div></div>${right}</div>${R.cls ? '' : A.tutorCard(R.exam, R.goal)}
@@ -275,7 +275,7 @@
     /* Một nguồn số với Tư vấn: số tuần ở đúng số giờ đang chọn (R.ownW), chặng chia theo số đó, số tháng = số gợi ý chung (R.needMonths) */
     const RW = R.ok ? (R.cls ? R.weeks : (R.ownW || R.weeks)) : 0;
     const ids = R.ok ? [...new Set(R.courses.map((c) => c.id))] : [], SP = R.ok && A.goalSplit ? A.goalSplit(Object.assign({}, R, { weeks: RW })) : [], wk = (id) => (SP.find((x) => x.id === id) || {}).weeks;
-    const gm = R.ok && !R.cls ? +(R.needMonths || (R.plan || {}).months || 0) : 0, P = gm ? (R.plan && +R.plan.months === gm ? R.plan : A.monthPlan ? A.monthPlan(gm, ex) : null) : null, /* giá đúng gói của R (theo đầu ra, có Early bird) như Tư vấn */ L1 = R.ok ? firstLesson(ids) : null;
+    const gm = R.ok && !R.cls ? +(R.sugMonths || (R.plan || {}).months || 0) : 0, P = gm ? (R.plan && +R.plan.months === gm ? R.plan : A.monthPlan ? A.monthPlan(gm, ex) : null) : null, /* giá đúng gói của R (theo đầu ra, có Early bird) như Tư vấn */ L1 = R.ok ? firstLesson(ids) : null;
     const stgF = (id, i) => { const I = (A.COURSE_INFO || {})[id]; return i === 0 && R.nowFrom && I && I.to ? R.nowFrom + ' → ' + I.to : stg(id); }; /* chặng đầu bắt đầu từ mức đang có (TOEIC 300 → 450), cùng cách ghi với Tư vấn */
     const short = (t) => { const v = String(t).replace(/^(Mới bắt đầu, |Khoảng |Đã có )/, ''); return v.charAt(0).toUpperCase() + v.slice(1); };
     const nowName = (v) => (NL.find((x) => x[0] === v) || [])[2] || v;
@@ -409,8 +409,8 @@
 
   /* Số tháng của gói gợi ý (đã trả lời đủ, cùng kỳ thi): thanh trượt Học phí đặt sẵn ở số này */
   A.gfPlanNeed = (ex) => { if (!GS() || !GS().on()) return null; const X = state(); if (X.ex !== ex || !X.goal || !X.now) return null; /* màn mở đầu không hỏi ngày thi: chọn đủ kỳ thi, mức cần đạt, mức đang có là đã có số tháng (cùng nguồn số với màn mở đầu) */
-    const R = runOf(X.f.when ? X : Object.assign({}, X, { S: Object.assign({}, X.S, { whenMode: 'none' }) })), gm = R.ok && !R.cls ? /* chưa trả lời ngày thi: không tính theo ngày thi mặc định (vòng chấm 1: "ngày thi bạn chọn" khi chưa chọn) */ +(R.needMonths || (R.plan || {}).months || (R.plan || {}).mo || 0) : 0; return gm ? Object.assign(A.moNeedOf(R), { gm }) : null; };
-  A.gfPlanMonths = (ex) => (A.gfPlanNeed(ex) || {}).gm || 0;
+    const R = runOf(X.f.when ? X : Object.assign({}, X, { S: Object.assign({}, X.S, { whenMode: 'none' }) })), gm = R.ok && !R.cls ? /* chưa trả lời ngày thi: không tính theo ngày thi mặc định (vòng chấm 1: "ngày thi bạn chọn" khi chưa chọn) */ +(R.needMonths || (R.plan || {}).months || (R.plan || {}).mo || 0) : 0; return gm ? A.moNeedOf(R) : null; };
+  A.gfPlanMonths = (ex) => A.moSug(A.gfPlanNeed(ex));
 
   /* Vừa đăng nhập, chưa mua gì: lộ trình đã tìm lúc là khách hiện ở đầu Trang chủ (pages.js) */
   A.gfHomeCard = () => { if (!GS() || !GS().on() || (A.auth && A.auth.guest)) return ''; const X = state(); if (!X.ex || !X.goal || !X.now) return '';
@@ -471,7 +471,7 @@
     html() {
       cuBack(); const XS = A.goalExams(G(), A.goalData()), g = A.guestExam ? A.guestExam() : '', ex = XS.includes(g) ? g : (GS() && XS.includes(GS().get().exam) ? GS().get().exam : XS[0]);
       const seg = `<div class="sh-seg" role="radiogroup" aria-label="${esc(U('gExamQ', 'Bạn thi gì?'))}">${XS.map((e) => `<button type="button" role="radio" data-gtex="${e}" aria-checked="${e === ex}">${esc(e)}</button>`).join('')}</div>`;
-      const path = (A.pathOf ? A.pathOf(ex) : []).map(A.findCourse).filter(Boolean), NE = A.gfPlanNeed(ex), gm = (NE || {}).gm || 0, hpd = (GS() && +GS().get().hpd) || 1.5;
+      const path = (A.pathOf ? A.pathOf(ex) : []).map(A.findCourse).filter(Boolean), NE = A.gfPlanNeed(ex), gm = A.moSug(NE), hpd = (GS() && +GS().get().hpd) || 1.5;
       const X = GS() ? state() : null, fit = X && X.ex === ex && X.goal && X.now ? (() => { const R = runOf(X); return R.ok ? R.courses.map((c) => c.id) : []; })() : [], did = !!(X && X.ex === ex && X.goal && X.now); /* did: đã đủ câu trả lời để có lộ trình của kỳ thi đang xem */
       const legs = path.map((c, i) => { const I = (A.COURSE_INFO || {})[c.id] || {}, s = A.courseHasLessons(c) ? A.sessionsOf(c.id)[0] : null, w = A.goalLegWeeks ? A.goalLegWeeks(c.id, hpd) : 0;
         return `<div class="gx-lc${fit.includes(c.id) ? ' fit' : ''}"><span class="gx-lc-n">${i + 1}</span><b>${esc(U('gfLeg', 'Chặng {ten}', { ten: stg(c.id) }))}</b>${fit.includes(c.id) ? `<span class="tag t-grn">${esc(U('gtFit', 'Trong lộ trình của bạn'))}</span>` : ''}
