@@ -92,6 +92,7 @@
     ses.forEach((s, n) => { const M = raw(s); if (!M) { if (!sk.has('s:' + s.id)) U.push({ s, i: -1, m: lenOf(s), n }); return; } M.forEach((m, i) => { if (!skipPart(s.id, i) && !partsDone(s, i, i)) U.push({ s, i, m, n }); }); });
     const mkAll = vOn() ? A.MOCKS.filter((T) => !T.secs && !tested(T.id) && A.guestCan('m', T.id)) : [], mkN = deCan(), mk = mkAll.slice(0, mkN), pr = practiceOrder().filter((T) => !sk.has('p:' + T.id));
     const sesM = U.reduce((t, x) => t + x.m, 0), need = sesM + mkN * MOCKM(), have = N * cap;
+    if (opt.sum) return { days: [], over: [], N, need, have, sesM }; /* chỉ cần số giờ, không xếp ngày */
     /* Còn dư giờ thì cứ vài buổi xen một đề luyện, không dồn hết đề về cuối */
     const mixN = opt.lax ? 0 : Math.min(pr.length, Math.floor(ses.length / 3), Math.max(0, Math.floor((have - need) / 2 / 45))), step = mixN ? Math.max(3, Math.floor(ses.length / mixN)) : 0, line = [];
     { let k = 0; U.forEach((x, i) => { line.push(x); if (step && k < mixN && x.n % step === step - 1 && (U[i + 1] || {}).n !== x.n) { const t = task('p:' + pr[k].id); if (t && !t.done()) line.push({ key: t.key, m: t.mins }); k++; } }); pr.splice(0, k); }
@@ -132,7 +133,7 @@
   const examOn = () => A.findCourse(A.myCourse() || '');
   /* Số liệu thật của học viên đang học, đưa vào goalCalc (ans.mine) để Tư vấn và Lộ trình tính cùng một đề bài */
   A.goalMine = (ans) => { try { const c = examOn(); if (!c || !ans || (A.auth && A.auth.guest)) return null; const pl = P(); if (c.exam !== ans.exam) return { rate: pf(), wd: pl.wd.slice(), dpw: pl.wd.length || 6 }; /* hỏi kỳ thi khác: vẫn là người này, nên giữ nhịp học, số ngày học */ const r = { rate: pf(), wd: pl.wd.slice(), dpw: pl.wd.length || 6, goal: A.targetField(c.exam).val, legs: legs() };
-    if (!soonN() && MS().every((s) => A.sessionOpen(A.courseOfSession(s.id), s.id))) { const q = project(parse(A.today()), null, { exam: addD(parse(A.today()), 30), lax: 1 }); r.sesH = q.sesM / 60; r.mockH = (q.need - q.sesM) / 60; }
+    if (!soonN() && MS().every((s) => A.sessionOpen(A.courseOfSession(s.id), s.id))) { const q = project(parse(A.today()), null, { exam: addD(parse(A.today()), 30), sum: 1 }); r.sesH = q.sesM / 60; r.mockH = (q.need - q.sesM) / 60; }
     return r; } catch (e) { return null; } };
   /* Khả năng đạt ở Tư vấn cho đúng mục tiêu VSTEP đang học: đúng số của Nhà tiên tri ở Trang chủ, tính lại phần thời gian theo giờ học, ngày thi đang chọn. Bài học còn chưa đủ giờ thì chưa đoán, như Trang chủ */
   A.oddsMine = (R) => { try { if (!R || !R.same || R.exam !== 'VSTEP' || !vOn()) return null; const have = R.studyN * R.hpd, o = A.passOdds(R.W ? { v: Math.min(1, R.total ? (have + 0.1) / R.total : 1) } : { v: 1 }); return !o || o.wait || o.pct == null ? null : R.W && R.lesH > have + 0.1 ? 'late' : o.pct; } catch (e) { return null; } };
@@ -285,7 +286,7 @@
       /* Lời khuyên phải làm theo được: chỉ gợi ý số phút có trong danh sách chọn, không đủ thì nói thẳng và đưa lối khác (đổi chặng, đổi ngày thi) */
       const U = (k, v) => esc(A.uiTx(k, v)), sesOver = new Set(pj.over.filter((k) => /^s:/.test(k)).map((k) => k.split(':')[1])).size, ex0 = (A.findCourse(A.myCourse() || '') || {}).exam || '';
       /* xếp thử với từng mức rồi mới gợi ý, để bấm là kịp thật */
-      const LV = { late: 0, short: 1, tight: 2, ok: 3 }, thu = (m) => LV[stateOf(project(td, null, { mins: m }), exam)], st = stateOf(pj, exam);
+      const LV = { late: 0, short: 1, tight: 2, ok: 3 }, thu = (m) => { const h = pj.N * m; return LV[stateOf({ N: pj.N, need: pj.need, have: h, over: pj.sesM > h + 6 ? ['s:'] : [] }, exam)]; } /* đủ tổng giờ là project() xếp hết bài, nên chỉ cần so giờ */, st = stateOf(pj, exam);
       /* st: xem stateOf. Chưa kịp, thiếu giờ làm đề thì mời mức ít nhất đủ cả bài lẫn đề (cùng số với Tư vấn); vừa kịp thì mời mức có thêm tuần ôn */
       const tight = st === 'tight', short_ = st === 'short', OP = st === 'ok' ? [] : MINS().sort((a, b) => a - b).filter((m) => m > minsOf(pl)).map((m) => [m, thu(m)]), up = (OP.find((x) => x[1] >= (tight ? 3 : 2)) || (sesOver ? OP.find((x) => x[1]) : 0) || [0])[0], more = pl.wd.length < 7, mxm = !up && OP.length ? OP[OP.length - 1][0] : 0; /* mức nào cũng chưa kịp: vẫn mời học nhiều hơn, bớt được số buổi thiếu */
       /* chưa hỏi học từ chặng nào thì hỏi trước, chưa đếm quá tải của những chặng có thể không học */
