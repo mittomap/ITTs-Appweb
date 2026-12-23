@@ -8,7 +8,7 @@
 set -e
 cd "$(dirname "$0")/.."
 # Gộp main còn sót dấu xung đột thì dừng, không đóng gói (23/12/2026: từng đẩy nhầm bản như vậy, app trắng trang vài phút)
-if X=$(grep -rlE '^(<<<<<<<|>>>>>>>) ' src docs scripts dev.html admin.html); then echo "Còn dấu xung đột chưa gỡ:"; echo "$X"; exit 1; fi
+if X=$(grep -rlE '^(<<<<<<<|>>>>>>>) ' src docs scripts huong-dan dev.html admin.html); then echo "Còn dấu xung đột chưa gỡ:"; echo "$X"; exit 1; fi
 V=$(date +%s)
 ESB=${ESBUILD:-"npx --yes esbuild@0.28.2"}
 node scripts/kiem-the-script.js # gộp main làm rơi thẻ <script> thì thêm lại (admin.html) hoặc dừng (dev.html)
