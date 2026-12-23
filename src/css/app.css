@@ -4246,6 +4246,7 @@ a.ws-chip{text-decoration:none}
 .passage::-webkit-scrollbar-thumb,.dlg-back .dlg::-webkit-scrollbar-thumb{background:rgba(225,29,42,.55);border-radius:4px}
 /* Dưới thanh số câu đang dính có dải mờ, chữ trôi lên không bị cắt ngang */
 .rl-sticky::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;background:linear-gradient(to bottom,var(--bg),transparent);pointer-events:none}
+@media (max-width:900px){.rl-sticky::after{display:none}} /* hàng số câu không dính nữa: bỏ dải mờ, không thì nó rơi vào giữa màn hình */
 @media (min-width:1100px){.q-body.has-side .rl-navw{box-shadow:-5px 0 0 var(--card),5px 0 0 var(--card)}
 .q-body.has-side .rl-navw::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;background:linear-gradient(to bottom,var(--card),transparent);pointer-events:none}
 .q-body.has-side:has(>.au-top:first-child) .rl-navw{box-shadow:none}.q-body.has-side:has(>.au-top:first-child) .rl-navw::after{display:none}}
