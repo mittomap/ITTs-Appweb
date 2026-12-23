@@ -33,7 +33,7 @@ const TXT = 'I think technology has made our daily lives better because we can t
     /* Chỉ viết rồi nói sau */
     await p.reload(); await p.waitForSelector('#sn-t'); await p.click('[data-act=check]');
     ok(/chưa ghi âm/.test(await p.textContent('.fb-bar')), N + 'chỉ viết: nhắc còn chưa nói'); await p.click('[data-act=rec]'); await p.waitForTimeout(300);
-    ok(/Nói xong/.test(await p.textContent('.fb-bar')), N + 'chỉ viết: vẫn nói bổ sung được');
+    ok(/Xong! Bạn so với bài mẫu/.test(await p.textContent('.fb-bar')), N + 'chỉ viết: vẫn nói bổ sung được');
     ok(await p.evaluate(() => !App.store.get().lessons['vb2-8'] || !Object.keys(App.store.get().lessons['vb2-8'].parts || {}).length), N + 'câu mẫu không ghi vào tiến độ thật');
     ok(await p.evaluate(() => !App.store.get().xp && !Object.keys(App.store.get().activity).length), N + 'câu mẫu không cộng XP, không tính ngày học');
     await p.evaluate(() => { const x = document.createElement('button'); x.dataset.part = '1'; document.querySelector('.lesson').append(x); x.click(); }); await p.waitForTimeout(400);

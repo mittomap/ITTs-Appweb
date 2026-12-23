@@ -6,7 +6,7 @@
   const { store } = A;
   const B = {
     cam: {
-      rush: ['Ê ê, mấy câu vừa rồi bấm nhanh quá mà trật hoài. Đọc hết đề rồi hẵng chọn nha.', 'Chậm lại xíu nè, không ai bấm giờ đâu. Đọc kỹ từng đáp án là đúng liền.'],
+      rush: ['Ê ê, mấy câu vừa rồi bấm nhanh quá mà trật hoài. Đọc hết đề rồi hẵng chọn nha.', 'Chậm lại xíu nè. Đọc kỹ từng đáp án rồi hẵng chọn nha.'],
       slowWrong: ['Dạng “{t}” đang làm bạn vướng nè. Đọc lại giải thích, chưa hiểu thì bấm Hỏi Mentor câu này nha.', 'Cam thấy dạng “{t}” làm hơi lâu mà chưa chắc. Ôn lại lý thuyết của dạng này rồi làm tiếp nha.'],
       slowOk: ['Dạng “{t}” làm đúng rồi mà hơi lâu. Xem mẹo ở trang Tiến độ là nhanh hơn liền.', 'Đúng ngon lành, chỉ là dạng “{t}” còn hơi chậm. Luyện thêm vài câu là quen tay.'],
       wrongStreak: ['Sai 2 câu liền rồi, chậm lại xíu, đọc kỹ đề là ổn liền.', 'Cam cũng sai hoài nè, mình đọc lại giải thích rồi làm tiếp nha.', 'Hít sâu một cái, câu sau Cam cá là bạn làm được.'],
@@ -33,7 +33,7 @@
       general: ['Thắc mắc gì cứ bấm Cam hỏi nha!', 'Học phí, lộ trình, cách dùng app: bấm Cam là có câu trả lời.', 'Cam ở đây nè, cần gì cứ gọi.']
     },
     dao: {
-      rush: ['Mình chậm lại một chút nha, đọc hết đề và các đáp án rồi hẵng chọn.', 'Không cần vội đâu bạn, đọc kỹ là đúng thôi. Đào chờ được mà.'],
+      rush: ['Mình chậm lại một chút nha, đọc hết đề và các đáp án rồi hẵng chọn.', 'Không cần vội đâu bạn, đọc kỹ rồi hẵng chọn. Đào chờ được mà.'],
       slowWrong: ['Dạng “{t}” có vẻ đang khó với bạn. Mình xem lại giải thích nha, chưa hiểu thì bấm Hỏi Mentor câu này nhé.', 'Dạng “{t}” mình ôn lại phần lý thuyết một chút nhé, rồi làm tiếp sẽ dễ hơn.'],
       slowOk: ['Bạn làm dạng “{t}” đúng lắm, chỉ hơi lâu thôi. Xem mẹo ở trang Tiến độ nha.', 'Dạng “{t}” bạn làm chắc rồi, luyện thêm chút là nhanh hơn ngay.'],
       wrongStreak: ['Không sao đâu, sai để nhớ lâu hơn mà. Đào ở đây nè.', 'Mình chậm lại chút nha, đọc giải thích rồi làm tiếp.', 'Sai liên tiếp là dấu hiệu nên nghỉ 1 phút đó, uống nước đã nha.'],

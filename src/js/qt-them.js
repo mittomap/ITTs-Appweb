@@ -203,7 +203,7 @@
         toSpec(q, P) { P.situation = q.sit || ''; P.boxes = q.boxes.map((b) => ({ title: b[0], prompt: b[1], min_words: b[2], max_words: b[3], sample_answer: b[4] })); P.criteria = q.checks; },
         fromSpec(P, out) { out.sit = P.situation || ''; out.boxes = arr(P.boxes).map((b) => [b.title, b.prompt, b.min_words, b.max_words, b.sample_answer]); out.checks = P.criteria; } },
 
-      { code: 'DESCRIBE_PICTURE', k: 'pic', name: 'Tả tranh', phase: 3, soft: true, skill: 'speaking', tone: 't-red', doneLabel: 'Xong, xem bài mẫu', doneMsg: 'Nói xong rồi, giỏi lắm!', desc: 'Một hoặc hai tranh, có giờ chuẩn bị và giờ nói, ghi âm để nghe lại, tự chấm (Aptis Speaking Part 2, 3; TOEIC Speaking tả tranh).',
+      { code: 'DESCRIBE_PICTURE', k: 'pic', name: 'Tả tranh', phase: 3, soft: true, skill: 'speaking', tone: 't-red', doneLabel: 'Xong, xem bài mẫu', doneMsg: 'Xong! Bạn so với bài mẫu rồi tự chấm nhé.', desc: 'Một hoặc hai tranh, có giờ chuẩn bị và giờ nói, ghi âm để nghe lại, tự chấm (Aptis Speaking Part 2, 3; TOEIC Speaking tả tranh).',
         migrate(q) { q.pics = strs(q.pics).slice(0, 2); q.checks = strs(q.checks); },
         done: (q, s) => s.ph === 'end' && !tooShort(q, s), grade: () => true, answer: (q) => q.sample || '', user: () => '', est: (q) => 10 + (+q.prep || 0) + (+q.lim || 45),
         err(q, e) { if (!strs(q.pics).length) e.push('chưa có tranh'); if (blank(q.q)) e.push('chưa có yêu cầu'); secErr(q, e); if (blank(q.sample)) e.push('chưa có bài mẫu'); },
