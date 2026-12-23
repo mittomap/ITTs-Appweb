@@ -5,6 +5,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 ## 23/12/2026
 
 - **Bé đứng trọn trong khung đầu trang** (Trang chủ, Luyện tập, Thi thử, Hỏi Mentor, trang chặng), không bị cắt đáy.
+- **Trang Khóa học:** thanh Tư vấn đạt mục tiêu mới ghim dưới đầu trang khi cuộn, kèm một câu hỏi theo từng học viên ("Bạn có muốn học tiếp lên B2 không?"). Đường buổi mở đủ có các hàng cách đều, bé không đè chấm khác.
 - **Logo thanh trên to hơn khoảng 20 đến 40%** ở app, admin, trình soạn, web; thanh không cao thêm (ảnh có lề âm). Khung quanh nút chỉ hiện khi đi bằng bàn phím: docs/10.
 - **Form tư vấn mới (app, web):** ngày thi, giờ học là nút bấm thay thanh kéo; kết quả nêu số buổi, số giờ trước rồi tới 3 thẻ tốc độ; bài kiểm tra trình độ và khối thêm gói Mentor luôn thấy. docs/02 mục Mỗi tốc độ một chương trình riêng.
 - **Ảnh thu nhỏ màn app có khung điện thoại**, chụp lại cho đúng tiêu điểm: trang Học thử (mỗi kỳ thi một bộ ảnh, trước đó TOEIC hiện nhầm ảnh VSTEP), clip trang chủ khách, Sổ tay, ba bước ở trang chủ web. Sửa thanh đầu bài bị bóp hẹp trên điện thoại. docs/10 mục 55.
