@@ -630,11 +630,11 @@
     const endRedo = () => { L.redoQ = null; L.redoN = 0; L.redoAt = 0; store.save(); };
     /* Hoạt động còn câu sai (kể cả bài nhiều câu đã đạt mốc). Hoạt động chưa làm không tính là sai */
     const wrongOf = (ps, T) => Array.from({ length: T }, (x, i) => i).filter((i) => ps.res[i] === false || (ps.qn && ps.qn[i] && ps.res[i] != null && ((z) => z[0] < z[1])(A.qnOf(part().pages[i], ps.qn[i]))));
-    /* Sang hoạt động khác: đầu thẻ câu hỏi nằm ngay dưới thanh trên cùng */
-    function goTop() {
+    /* Sang hoạt động khác: đầu thẻ câu hỏi nằm ngay dưới thanh trên cùng. Đang ở đầu trang (y) mà thẻ nằm trong nửa trên màn thì đứng yên, để mũi tên không chạy khỏi con trỏ */
+    function goTop(y) {
       const c = root.querySelector('.card.quiz'), z = A.zf ? A.zf() : 1, h = root.querySelector('.l-top'), off = (h ? h.getBoundingClientRect().height : 0) + 8; if (!c) return window.scrollTo(0, 0);
       const at = scrollY + c.getBoundingClientRect().top;
-      window.scrollTo(0, at < innerHeight * 0.3 * z ? 0 : Math.max(0, Math.round(at - off)));
+      window.scrollTo(0, at < innerHeight * (y < 2 ? 0.45 : 0.3) * z ? 0 : Math.max(0, Math.round(at - off)));
     }
     const tvLeft = (ps) => part().pages.findIndex((x, i) => x.kind === 'tvideo' && ps.res[i] === undefined && A.tv && A.tv.has(x)); /* video chưa xem hết trong phần, -1 = không còn */
     function go(i) {
@@ -706,7 +706,7 @@
       root.innerHTML = view();
       A.sqFit(root);
       if (A.tv) { const v = root.querySelector('[data-tv]'); if (v) A.tv.mount(v, page(), QX(), { title: { k: ((A.UI_TEXT || {}).tvTitle || 'Bài {buoi} · Phần {phan}').replace('{buoi}', S.no).replace('{phan}', L.part + 1), t: part().title || part().name }, save: () => store.save(), end: () => { if (QX().rv) { G.checked = true; G.rv = true; G.gain = 0; delete L.tv[tvKey()]; } else check(); ansKey = tvKey(); draw(); } }); else A.tv.stop(); }
-      if (toTop) { toTop = false; goTop(); lastY = scrollY; } else window.scrollTo(0, y);
+      if (toTop) { toTop = false; goTop(y); lastY = scrollY; } else window.scrollTo(0, y);
       fbFit(true); A.sn.after(root);
       track();
       /* Nút Hỏi Mentor câu này vừa hiện (vd. từ màn tổng kết phần sang câu hỏi): cho tour chạy bước mới chưa xem */
