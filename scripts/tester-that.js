@@ -43,6 +43,10 @@ const goi = async (u, p) => { const t = Date.now(); try { const r = await fetch(
   await buoc('Hỏi Mentor nối máy chủ', async () => { const p = await may(1); await p.goto(APP + 'hoi-mentor/'); await p.waitForFunction(() => window.App && App.mq && App.mq.srv() !== 'wait', null, { timeout: 45000 }).catch(() => {});
     const st = await p.evaluate(() => (window.App && App.mq ? App.mq.srv() : 'thiếu')); ok(st === 'ok', 'Hỏi Mentor: app đang nối máy chủ thật, không chạy mô phỏng', st); await p.context().close(); });
 
+  /* 4b. Đúng lỗi tối 23/12: máy chủ không trả lời thì app phải nói là chưa nối được, không bày người chờ mẫu, không ghi Ngoài giờ như thật */
+  await buoc('Hỏi Mentor khi máy chủ chậm', async () => { const p = await may(1); await p.route(/script\.google\.com/, () => { /* treo, không trả lời */ }); await p.goto(APP + 'hoi-mentor/'); await p.waitForFunction(() => window.App && App.mq); await p.waitForTimeout(14000);
+    const o = await p.evaluate(() => ({ srv: App.mq.srv(), mau: ((App.mq.load ? App.mq.load() : {}).list || []).length, chu: document.querySelector('main').innerText.replace(/\s+/g, ' ').slice(0, 260) })); ok(o.srv === 'off' && !o.mau, 'Hỏi Mentor: máy chủ không trả lời thì app báo mất nối, không chạy hàng chờ mẫu', o); await p.context().close(); });
+
   /* 5. Tài trợ thành viên, hai phía, chỉ đọc: trưởng nhóm demo thấy một mã chưa dùng, thành viên mở đúng mã đó, gói và hạn hai bên như nhau.
         Không lấy mã mới: mỗi lượt để lại một dòng Đã thu hồi trong danh sách của trường demo. Lấy, thu hồi, kích hoạt đã có tai-tro-test.js ở repo web */
   await buoc('voucher hai phía', async () => { const T = WEB + '/api/tai-tro', D = (await goi(T, { action: 'me', tok: DEMO })).j; if (!ok(D && D.ok && D.progs.length, 'trưởng nhóm demo đăng nhập', D && D.error)) return;
