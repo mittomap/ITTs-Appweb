@@ -1076,7 +1076,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - `A.sesMins(c)` lấy `c.mins` nếu có, không thì ước từ bài (`A.lessonMins`); `A.sesLen(c)` ghi "2 giờ" (số cố định) hoặc "khoảng N phút" (ước). Thẻ khóa, trang khóa, đầu trang khóa và khối **Thời lượng** dùng hai hàm này; khối Thời lượng có chữ sửa được ở admin (`UI_TEXT.durHead`, `durSub`).
 - `lessonMins` vẫn dùng cho Nhịp học (pace.js), Lộ trình (plan.js): chữ ghi "mỗi bài học trên app" để không lẫn với 2 giờ của buổi lớp. Trang chủ (`UI_TEXT.heroNote`) dùng `{thoiluong}`.
 - Thẻ bài học của khóa có `mins` cố định không ghi số phút từng bài học (tránh hai con số trên cùng trang).
-- `A.PATHS.VSTEP` = Pre-VSTEP → B1 → B2; khóa không nằm trong lộ trình (B1 Cấp tốc) thì trang khóa ẩn khối "Vị trí trong lộ trình". `COURSE_INFO.booksHead` (tùy chọn) đổi tiêu đề ô Học liệu.
+- `A.PATHS.VSTEP` = Pre-VSTEP → B1 → B2. Khối "Vị trí trong lộ trình" đã bỏ 23/12/2026: trang khóa bày sẵn mọi chặng. `COURSE_INFO.booksHead` (tùy chọn) đổi tiêu đề ô Học liệu.
 - Nháp admin cũ còn giá trị chính sách cũ (Nền tảng A2, B1 30 bài, Đạt B2, lộ trình cũ) được `A.contentFill` thay bằng bản mới khi mở; khóa `vstep-ld` bị bỏ khỏi nháp (`GONE`).
 - Nguồn và bảng đối chiếu: [chinh-sach-khoa-hoc.md](chinh-sach-khoa-hoc.md).
 
@@ -1623,6 +1623,18 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
 - **8 ngày Mentor kèm Học 1-1:** app chưa bán 1-1 trong app nên chưa có chỗ cấp (docs/04 dòng 8h).
 - **Mentor tạm nghỉ:** mọi Mentor đang trực đều nghỉ thì đầu thẻ ghi "Mentor đang tạm nghỉ" (`stBreak`, `stBreakS`), ô Dự kiến ghi "Khi Mentor quay lại", không còn ghi "đang sẵn sàng" cạnh thẻ báo nghỉ. Điện thoại: phòng có Mentor đứng trước phòng trống.
 
+## Trang khóa: mọi chặng của một kỳ thi trên một trang (23/12/2026)
+
+Anh: "học APTIS, thì a vào 1 chỗ là xong, chặng chưa tới thì nó thu gọn lại, thích có thể mở ra coi thử... các liên kết bên ngoài gọi vào thì cứ chạy tới đúng chỗ đó, các chặng khác tự thu gọn lại".
+
+- **Mỗi kỳ thi một trang** (`src/js/views/khoa.js`), thay cho mỗi chặng một trang. Chặng đang học mở sẵn, chặng khác thu gọn một dòng. Bấm tên chặng thì mở, chặng đang mở thu lại; bấm lần nữa thì thu hết.
+- **Địa chỉ:** `#/khoa-hoc/<mã chặng>` giữ nguyên, mở đúng chặng đó và cuộn tới. Thêm `#/khoa-hoc/vstep`, `/aptis`, `/toeic`: mở chặng đang học. Bấm mở chặng khác thì địa chỉ đổi theo, không thêm bước vào nút Quay lại.
+- **Đầu trang luôn nói chặng đang học**, kể cả khi đang xem chặng khác. Bậc thang ở đầu trang bấm được. Chưa mua thì đầu trang là cả khóa, giá, Chọn lộ trình; hết hạn thì một nút Gia hạn; chưa chọn chặng bắt đầu thì hỏi.
+- **Trong một chặng:** danh sách bài gọn quanh bài đang học, nút xem các bài trước, nút Xem đủ; Thông tin chặng, Sổ câu sai. Bài "Sắp mở" của TOEIC nằm sau nút Xem đủ.
+- **Cấu trúc đề, Thang điểm** là của cả kỳ thi nên nằm ở thẻ cấp trang.
+- **Xem trước không đổi quyền học:** `A.courseAccess`, `A.sessionOpen`, gợi ý học bài trước giữ như cũ.
+- **Màn học:** cột bài bên trái có tên khóa, chặng đang học, các chặng khác thu gọn; bấm là xổ danh sách bài. Khách học thử không thấy các chặng khác.
+- Chữ sửa ở admin › Chữ giao diện (`ck...`). Kiểm: `node scripts/khoa-test.js`.
 ## Kịp hay chưa kịp: một phép tính cho mọi màn (23/12/2026)
 
 - Trước đây Tư vấn đếm tuần chẵn, Lộ trình đếm ngày, nên cùng một người mà nơi ghi "Chưa kịp", nơi ghi "Vừa kịp". Nay cùng dùng `A.goalStudy` (các ngày học thật tới trước ngày thi), `A.goalWks` (số tuần), `A.goalFit` (kịp, vừa kịp, chưa kịp) ở `goal-calc.js`, web chép theo.

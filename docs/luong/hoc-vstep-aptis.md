@@ -46,6 +46,8 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | `pace.js`, `timing.js`, `examclock.js` | Đo nhịp học, nhận xét thời gian, đồng hồ thi chống gian lận |
 | `sessionsload.js` | Tải sau các gói `dist/hoc`, `sau`, `de`, `bai-<khóa>` (docs/03 mục 3) |
 
+Trang khóa (mọi chặng của một kỳ thi, chặng đang học mở, chặng khác thu gọn): `views/khoa.js`; các chặng khác trong cột bài của màn học: `stgRow` (`views/lesson.js`). Kiểm: `scripts/khoa-test.js`.
+
 Kỳ thi, khóa của một đề: `A.examOf`, `A.courseOfT` (`data/courses.js`). Bài học của khóa: `A.sessionsOf`, `A.findSession`, `A.courseHasLessons` (`data/vstep.js`). Quyền mở bài học: `A.courseAccess`, `A.sessionOpen`; kỳ thi được thấy: `A.myExams`, `A.startExam` (`views/pages.js`). Dạng trang trong bài học vẽ theo `q.kind` ở `views/lesson.js`.
 
 ## Dữ liệu (`src/js/data/`)

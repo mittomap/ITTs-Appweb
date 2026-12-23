@@ -142,6 +142,7 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | `kip-test.js` | Kịp hay chưa kịp ngày thi, khả năng đạt: Tư vấn, Lộ trình, Trang chủ nói cùng một điều; quét hơn 7.000 tổ hợp học viên đang học, kể cả còn 1 ngày và học 2 ngày một tuần; bấm nút ở Lộ trình rồi mở Tư vấn. Địa chỉ: `BASE` |
 | `so-gio-test.js` | Số phút mỗi phần, số tuần mỗi chặng, giờ mỗi ngày của Lộ trình khớp với tư vấn; số phần mỗi bài là số thật. Địa chỉ: `BASE` |
 | `tin-nhan-test.js` | Bấm mọi nút Zalo có tin viết sẵn: tin đọc như người nhắn (không nhãn, gạch đầu dòng, link), đủ điều học viên đã chọn. `IN=1` in hết tin (~20 giây) |
+| `khoa-test.js` | Trang khóa: đủ chặng, link vào đúng chặng, mở và thu gọn, Quay lại, quyền vào bài, cột bài trong màn học; 6 loại học viên, 2 cỡ màn |
 | `cao-the-test.js` | Thẻ khóa ở trang Khóa học: chiều cao tối đa ở 4 cỡ màn, đủ mọi thành phần, bé không đè nút |
 | `da-mua-test.js` | Người đã mua đổi đầu ra, đổi VSTEP và APTIS: đủ hạn, thiếu, hết hạn, TOEIC mua riêng, mục tiêu chỉ đổi khi bấm nhận; khối mua thêm ở màn khách theo tới thanh toán |
 | `so-thang-test.js` | Màn kết quả tư vấn của khách: quét kỳ thi × đầu ra × trình độ × thời gian × giờ học; giờ trên nút = giờ dưới số tuần, tổng tuần chặng = số tuần, thanh tháng = câu dưới thanh = nút Mua = số gợi ý (kể cả khi trang Học phí còn nhớ số khác), kéo thì câu đổi theo, nút Về N tháng, không còn tiết kiệm / giá gạch. smoke-test tự gọi |
@@ -249,7 +250,7 @@ App học viên (tiếng Việt không dấu; tạo link bằng `A.url.*` trong 
 |---|---|
 | `#/` | Trang chủ |
 | `#/lo-trinh` | Lộ trình đến ngày thi |
-| `#/khoa-hoc`, `#/khoa-hoc/<mã khóa>` | Danh sách khóa, một khóa (`vstep-b1`, `vstep-b2`, `aptis-b1`...) |
+| `#/khoa-hoc`, `#/khoa-hoc/<mã khóa>` | Danh sách khóa; trang khóa của kỳ thi, mở sẵn chặng trong mã (`vstep-b1`, `aptis-b2`...), mã kỳ thi (`aptis`) thì mở chặng đang học |
 | `#/khoa-hoc/<khóa>/buoi-<n>[/phan-<m>]`, `/tu-danh-gia` | Học bài học, phần, Tự đánh giá |
 | `#/khoa-hoc/<khóa>/so-cau-sai` | Sổ câu sai cả khóa |
 | `#/luyen-tap`, `#/luyen-tap/<doc|nghe|viet|noi>/de-<n>[/khong-bam-gio]` | Luyện tập, một đề |

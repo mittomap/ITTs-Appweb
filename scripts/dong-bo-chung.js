@@ -32,6 +32,7 @@ const MAN = [
   [/buoi-\d+\/phan-\d+.*tvideo|toeic-\d+\/buoi/, ['js/views/tvideo.js', 'js/data/sessions-toeic-450.js']],
   [/\/so-cau-sai/, ['js/views/mistakes.js']],
   [/\/buoi-/, ['js/views/lesson.js', 'js/qt.js']],
+  [/khoa-hoc\/[\w-]+$/, ['js/views/khoa.js', 'js/views/pages.js']],
   [/khoa-hoc|\/tu-van|hoc-thu/, ['js/views/pages.js', 'js/views/goal.js', 'js/views/guest.js']],
   [/lo-trinh/, ['js/views/plan.js']],
   [/luyen-tap/, ['js/views/practice.js']],
