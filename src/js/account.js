@@ -48,7 +48,7 @@
     if (need && have >= need && !N.buy) return f('moFitEnough', 'Hạn bạn đang có ({ngay} ngày) đã đủ cho lộ trình {tuan} tuần. Bạn chưa cần mua thêm; {thang} tháng này là thời gian dư để ôn lại.', V);
     if (need && days < need && have > 0) return f('moFitShortHave', '{thang} tháng cộng với {ngay} ngày bạn còn hạn vẫn chưa đủ cho lộ trình {tuan} tuần của bạn. Bạn có thể học trước rồi gia hạn thêm khi cần.', V);
     if (need && days < need) return f('moFitShort', '{thang} tháng chưa đủ cho lộ trình {tuan} tuần của bạn (học {gio} mỗi ngày). Bạn có thể học trước rồi gia hạn thêm khi cần.', V);
-    if (N.late) return f('moFitLate', '{thang} tháng đủ cho lộ trình {tuan} tuần, nhưng lộ trình dài hơn thời gian tới ngày thi bạn chọn. Bạn có thể chọn ngày thi muộn hơn.', V);
+    if (N.late) return f('moFitLate', '{thang} tháng đủ để học hết lộ trình {tuan} tuần. Lộ trình này xong sau ngày thi bạn chọn.', V);
     if (m > +N.gm && N.gm && have > 0) return f('moFitLongHave', '{thang} tháng, cộng với {ngay} ngày bạn còn hạn, dài hơn lộ trình {tuan} tuần của bạn khoảng {duT}. Bạn có thêm thời gian để ôn lại hoặc học chậm hơn.', V);
     if (m > +N.gm && N.gm) return f('moFitLong', '{thang} tháng dài hơn lộ trình {tuan} tuần của bạn khoảng {duT}. Bạn có thêm thời gian để ôn lại hoặc học chậm hơn.', V);
     const ok = have > 0 && N.buy ? f('moFitUnlock', '{thang} tháng mở cả lộ trình, cộng sau {ngay} ngày bạn còn hạn, đủ cho lộ trình {tuan} tuần của bạn.', V) : have > 0 ? f('moFitOkHave', '{thang} tháng, cộng với {ngay} ngày bạn còn hạn, vừa với lộ trình {tuan} tuần của bạn (học {gio} mỗi ngày).', V) : f('moFitOk', '{thang} tháng vừa với lộ trình {tuan} tuần của bạn (học {gio} mỗi ngày).', V);
@@ -160,7 +160,7 @@
     const U = A.UPSELL || {}, C = A.COURSES || [], P = A.PATHS || {}, max = Math.max(0, +U.recoMax || 0);
     if (U.recoOn === false || !max) return [];
     /* khóa đi nhanh (altOf) thay một khóa đã có thì không gợi ý (vd đã có APTIS B1 thì không mời B1 Fast Track) */
-    const free = (c) => c && !c.owned && !(c.altOf && (A.findCourse(c.altOf) || {}).owned), out = [];
+    const free = (c) => c && !c.owned && !c.draft && !(c.altOf && (A.findCourse(c.altOf) || {}).owned), out = [];
     const add = (c, why) => { if (free(c) && !out.some((x) => x.c.id === c.id)) out.push({ c, why }); };
     String(U.reco || '').split(/[\s,;]+/).filter(Boolean).forEach((id) => add(A.findCourse(id), U.recoWhyPick || ''));
     if (!out.length) Object.keys(P).forEach((ex) => { const path = P[ex] || [], top = Math.max(-1, ...path.map((id, i) => ((A.findCourse(id) || {}).owned || C.some((c) => c.owned && c.altOf === id) ? i : -1))); if (top >= 0) path.slice(top + 1).forEach((id) => add(A.findCourse(id), String(U.recoWhy || '').replace(/\{kythi\}/g, ex))); });

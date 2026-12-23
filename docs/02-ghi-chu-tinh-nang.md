@@ -1476,15 +1476,30 @@ Tên theo biên bản họp 21/12/2026, anh duyệt áp dụng 23/12. Thay bộ 
 | Tốc độ | Mã `pace` | Lấy từ đâu | Đang có |
 |---|---|---|---|
 | Bình thường | `mid` | các chặng trong `A.PATHS` | mọi chặng |
-| Nhanh | `fast` | khóa có `altOf`, không nằm trong `GOAL.classes` | APTIS A2 → B1, 16 buổi |
-| Cấp tốc | `rush` | khóa có `altOf`, nằm trong `GOAL.classes` (lớp trực tuyến có giáo viên, học phí riêng) | VSTEP A2 → B1 12 buổi, B1 → B2 15 buổi |
+| Nhanh | `fast` | khóa có `altOf` (`speed: 'fast'`, hoặc để trống và không nằm trong `GOAL.classes`) | APTIS A2 → B1, 16 buổi |
+| Cấp tốc | `rush` | khóa có `altOf` (`speed: 'rush'`, hoặc nằm trong `GOAL.classes`). Đang có đều là lớp trực tuyến có giáo viên, học phí riêng | VSTEP A2 → B1 12 buổi, B1 → B2 15 buổi |
 
-- **Chỉ hiện tốc độ đã có chương trình:** `goalCalc` trả `R.speeds`. Chỉ một tốc độ thì không hỏi. Thêm khóa mới có `altOf` là tốc độ đó tự hiện, không sửa mã. Lộ trình đi từ 2 chặng trở lên chỉ có Bình thường.
+- **Chỉ hiện tốc độ đã có chương trình:** `goalCalc` trả `R.speeds`. Chỉ một tốc độ thì không hỏi. Thêm khóa mới có `altOf`, đủ chương trình là tốc độ đó tự hiện, không sửa mã. Lộ trình đi từ 2 chặng trở lên chỉ có Bình thường.
 - **Hỏi ở đâu:** Tư vấn của khách (sau câu trình độ), trang Tư vấn đạt mục tiêu, form trên web.
 - **Đầu vào riêng** (`GOAL.paceNeed`, theo mã khóa): bấm Nhanh hoặc Cấp tốc thì app hỏi "Bạn đã có điểm thi thật hoặc thi thử đủ mức này chưa?". Chưa có thì học Bình thường. Bài kiểm tra ngắn không đo được Nghe, Nói, Viết nên app không tự kết luận.
 - **App không tự chuyển sang Nhanh** khi trễ ngày thi, chỉ gợi ý kèm điều kiện (`R.alt`).
 - Đổi kỳ thi, mức cần đạt hoặc trình độ thì tốc độ về Bình thường và hỏi lại (`paceFor` trong `views/goal.js`).
 - Chữ sửa ở admin › Bán hàng › Trang chọn lộ trình (`paceOptions`, `paceNeed`, nhóm chữ kết quả `pace*`, `class*`). Bản nháp cũ tự đổi sang bộ mới (`content.js`).
+
+### Mỗi tốc độ một chương trình riêng (anh chốt 23/12/2026)
+
+- **Học viên, khách:** nút "Xem N buổi học" ở từng chặng và "So sánh chương trình từng tốc độ" ở câu hỏi tốc độ, trang chặng. Hộp có thanh đổi tốc độ, mỗi tốc độ hiện số buổi, số tuần, số buổi học mới / ôn / kiểm tra, đầu vào, từng giai đoạn, từng buổi. Chọn tốc độ ngay trong hộp (vẫn qua câu hỏi đầu vào). Mã: `src/js/toc-do.js` (`A.curList`, `A.curBtn`, `A.curCmp`, `A.curOpen`, `A.curStages`), `A.speedOf`, `A.curReady` ở `data/courses.js`.
+- **Mỗi tốc độ hợp với nhu cầu nào** (anh 23/12/2026): Bình thường học chắc từ gốc; Nhanh cân bằng kiến thức và luyện đề; Cấp tốc cho người sắp thi, thiên về luyện đề, mẹo. Một nguồn là `GOAL.paceWhy` (admin › Trang chọn lộ trình), đọc qua `A.paceWhy(c)` và `R.speeds[].why`. Khóa có chương trình khác câu chung thì ghi ô `why` của khóa: APTIS B1 Nhanh đang có vì 14 trên 16 buổi là dạng đề, chưa cân bằng.
+- **Khuyến nghị tốc độ** (anh 23/12/2026: "tính cho cẩn thận"; hội đồng 3 vai góp ý). Hai chuyện tách hẳn: tốc độ = loại chương trình, tổng số giờ cố định (`speeds[].total`); ngày xong = tổng giờ chia giờ học mỗi ngày. Đổi giờ học không tự đổi tốc độ. Tính ở `R.adv`, `R.minH` (goal-calc.js), chữ ở `A.goalSay(R, GOAL)`; app và web cùng gọi nên không lệch.
+- **Đếm câu ở Tư vấn lộ trình** (vòng chấm 9, 23/12/2026): chỉ một kiểu "Câu i/n", bằng số đoạn trên thanh. Chưa đủ câu trả lời để biết có hỏi tốc độ không thì kỳ thi có nhiều tốc độ đếm sẵn câu đó (`X.bar`, `hasPace` trong `guest.js`). Mốc thi ngắn nhất là "Trong 3 tuần". Làm lại từ đầu đặt cờ `gf.trong` để không lấy lại kỳ thi, đầu ra từ hồ sơ. Điện thoại: nhãn đã chọn nằm một hàng, vuốt ngang.
+  - Thứ tự: chưa có ngày thi thì Bình thường; tốc độ đầu tiên học hết kịp ở đúng số giờ đang có; không có thì tốc độ cần ít giờ nhất mỗi ngày, luôn kèm số giờ nếu tự học Bình thường. Lớp cấp tốc tính giờ trong các tuần có lớp (trên lớp + tự học) và chừa `classWaitWeeks` (1) tuần chờ khai giảng. Với số buổi hiện có, lớp cần bằng hoặc nhiều giờ mỗi ngày hơn tự học Bình thường nên app không tự gắn nhãn gợi ý lớp trả phí, chỉ mời xem khi ngày thi gần; ACA đổi chương trình thì kết quả tự đổi.
+  - Chưa kịp: nêu số giờ ít nhất mỗi ngày (mốc 15 phút) và nút nhận mức đó. Trên `advMaxH` (2 giờ) nói rõ là nặng kèm tháng nên thi. Còn ít tuần hơn `advMinWeeks` (4) mỗi chặng, hoặc quá trần `mHpdCap` (3 giờ) thì khuyên dời ngày thi, hỏi tư vấn. Các ngưỡng, câu chữ sửa ở admin › Trang chọn lộ trình.
+  - Khách được hỏi giờ học trước tốc độ, để nhãn App gợi ý tính từ số giờ thật.
+- **Khi nào một tốc độ hiện ra:** đã bật (không còn `draft`), mọi buổi đã có tên, số buổi khớp, và có ít nhất một bài học trong app. Lớp có giáo viên không cần bài trong app. Thiếu một điều thì học viên không thấy ở đâu cả.
+- **Admin › Soạn bài › Khóa học:** bảng "Chương trình theo tốc độ" (chặng × 3 tốc độ), nút Tạo chương trình (khóa mới, mặc định đang soạn), thẻ Tốc độ học (tự học hoặc lớp có giáo viên, học phí lớp, hợp với nhu cầu nào, đầu vào), nút Dán từ Excel (tìm cột theo dòng tiêu đề, bỏ dòng gộp và dòng tổng, còn dòng sai thì chưa cho thay).
+- **Lộ trình từ 2 chặng** vẫn chỉ có Bình thường, chờ ACA quyết tốc độ đi liền nhiều chặng tính thế nào.
+- Số "đề xuất" trên sơ đồ gửi ACA chưa đưa vào app, web.
+- Kiểm: `scripts/toc-do-test.js`; web `scripts/kiem-tra-toc-do.js`.
 
 ## Sửa sau vòng chấm 7 (23/12/2026)
 
