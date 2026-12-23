@@ -241,6 +241,9 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       o.rows = document.querySelectorAll('.gl-all .gl-ci').length; o.buy = !!document.querySelector('.gl-buy [data-gbuy], [data-gbuy]');
       document.querySelector('[data-ctab="own"]').click(); await w(); o.back = !!document.querySelector('.course-card.offer, .g-own1'); return o; });
     check(mp.tabs === 'goal' && mp.top && !mp.old && mp.slider && mp.focus && mp.rows >= 4 && mp.back, `${vp.width}px trang Khóa học: khối Tư vấn đạt mục tiêu mới nằm trên các thẻ khóa, không còn bản đồ tuyến, thanh trượt giờ/ngày giữ tiêu điểm, danh sách từng khóa, quay lại tab Đã sở hữu (${JSON.stringify(mp)})`);
+    /* Đường buổi (duong-buoi.js): một hàng, bấm +N mở đủ, Thu gọn về lại, có khung thông tin buổi */
+    const dg = await p.evaluate(async () => { const w = (t) => new Promise((r) => setTimeout(r, t)), x = document.querySelector('.rd-box'); if (!x) return null; const h = () => x.offsetHeight, o = { a: h() }; x.querySelector('[data-rdmo]').click(); await w(600); o.b = h(); o.n = x.querySelectorAll('.rd-du .rd-n').length; o.t = App.courseTotalN(App.findCourse(x.dataset.rdk)); const e = x.querySelector('.rd-du a[data-rds]'); e.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' })); await w(50); o.tip = (document.querySelector('.rd-tip') || {}).innerText || ''; { const m = document.querySelector('.rd-tip>i'), c = (q) => { const r = q.getBoundingClientRect(); return r.left + r.width / 2; }; o.lech = m ? Math.round(Math.abs(c(m) - c(e))) : 99; } x.querySelector('[data-rdgon]').click(); await w(600); o.c = h(); o.con = !!document.querySelector('.rd-tip'); return o; });
+    check(dg && dg.b > dg.a + 40 && dg.c === dg.a && dg.n === dg.t + 1 && /Buổi \d/.test(dg.tip) && dg.lech <= 4 && !dg.con, `${vp.width}px đường buổi: bấm +N mở đủ mọi buổi, Thu gọn về một hàng, rê vào buổi hiện khung thông tin (${JSON.stringify(dg)})`);
     if (up && up.card) {
       await p.click('.course-card.offer [data-checkout]'); await p.waitForTimeout(400);
       const tot = await p.locator('.co-sumrow b').first().innerText();
@@ -596,7 +599,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.click('[data-gftest]'); await p.waitForTimeout(300); check(!!(await p.$('.gx-qcol .gf-test [data-gfa]')) && /#\/tu-van$/.test(await p.evaluate(() => App.loc.hash)), `${vp.width}px khách: bài kiểm tra trình độ chạy ngay tại chỗ, không đổi trang`);
     for (let i = 0; i < 40 && await p.$('.gf-test [data-gfa]'); i++) { await p.click((await p.$('.gf-test [data-gfend]')) ? '.gf-test [data-gfend]' : '.gf-test [data-gfa]'); await p.waitForTimeout(60); }
     check(/Kết quả: đúng \d+\/\d+ câu/.test(await p.evaluate(() => (document.querySelector('.gx-tres') || {}).innerText || '')), `${vp.width}px khách xong bài kiểm tra: thấy kết quả (số câu đúng, mức app xếp) trước khi đi tiếp`);
-    await p.click('.gx-tres [data-gxstep]'); await p.waitForTimeout(300);
+    await p.click('.gx-tres [data-gxstep]'); await p.waitForSelector('[data-gf="hpd"]', { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(100); /* máy đang nặng thì vẽ chậm hơn 300 ms */
     /* Giờ học hỏi trước tốc độ (nhãn App gợi ý tính từ giờ thật); chặng có từ 2 tốc độ thì hỏi tiếp, tốc độ có đầu vào riêng phải hỏi điểm rồi mới nhận */
     check(!!(await p.$('[data-gf="hpd"]')), `${vp.width}px khách xong bài kiểm tra: bấm đi tiếp thì sang câu giờ học mỗi ngày`);
     await p.click('[data-gf="hpd"][data-gv="1.5"]'); await p.waitForTimeout(300);
