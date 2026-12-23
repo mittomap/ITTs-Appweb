@@ -107,6 +107,9 @@
       classLate: 'Lớp và phần luyện đề cần khoảng {tuan} tuần nên không kịp ngày thi', classLateWhy: 'Lớp học cố định {lop} buổi mỗi tuần. Bạn nên chọn đợt thi sau, hoặc hỏi tư vấn viên về lịch lớp gần nhất.',
       oddsNote: 'Chỉ là ước tính, không phải cam kết điểm.',
       ifMore: 'Nếu bạn học {can} mỗi ngày thì khả năng đạt khoảng {pct}%', renewNote: 'Chặng {chang} của bạn còn {ngay} ngày, chưa đủ để học hết, nên app tính thêm thời gian cho chặng này.',
+      /* Người đã có khóa (goal-left.js): {con} số ngày còn hạn, {can} số ngày lộ trình cần, {thieu} số ngày thiếu, {thang} số tháng gia hạn, {goi} gói đang có, {gio} giờ mỗi ngày */
+      leftDu: 'Bạn còn {con} ngày, đủ để học hết lộ trình {can} ngày này.', leftThieu: 'Bạn còn {con} ngày, lộ trình này cần {can} ngày. Còn thiếu {thieu} ngày, bạn gia hạn thêm {thang} tháng là đủ.', leftHet: 'Khóa học của bạn đã hết hạn. Lộ trình này cần {can} ngày, bạn gia hạn {thang} tháng là học tiếp được.', leftKhac: '{kythi} mua riêng, không nằm trong gói {goi} bạn đang có.', leftNhanh: 'Chưa muốn gia hạn thì bạn học {gio} mỗi ngày là vẫn kịp trong {con} ngày.', leftAccept: 'Nhận lộ trình này', leftAcceptLow: 'Học luôn, chưa gia hạn', leftRenew: 'Gia hạn {thang} tháng', leftBuy: 'Mua khóa {kythi}', leftExtra: 'Mua phần chọn thêm', leftNhanhBtn: 'Chọn {gio}', leftDone: 'Đã đổi mục tiêu sang {kythi} {muc}. Tiến độ cũ vẫn được giữ.',
+      addSum: 'Phần chọn thêm {gia}', addAll: 'Tổng cộng',
       note: 'Đây là số ước tính, mỗi buổi khoảng {hb} giờ, mỗi đề thi thử khoảng {hd} giờ.'
     },
     /* Bài kiểm tra đầu vào (mẫu, anh 22/12/2026: "làm thử 1 bài"). Đúng dưới cut[0] phần trăm số câu = bậc 1 của thang, dưới cut[1] = bậc 2, còn lại bậc 3 */

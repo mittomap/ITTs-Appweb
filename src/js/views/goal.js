@@ -49,7 +49,8 @@
     return x; };
   /* q = câu học viên vừa trả lời: chỉ ghi câu đó (giá trị app điền sẵn không tính là học viên chọn); 'buy' = bấm mua theo gợi ý thì ghi cả đầu ra và giờ học đang hiện.
      Đầu ra lưu riêng từng kỳ thi (A.targetField, pages.js), giờ học mỗi ngày sang Lộ trình (views/plan.js) */
-  const toProfile = (S, q) => { const st = A.store.get(), pf = st.profile || (st.profile = {}), all = q === 'buy';
+  /* Đã có khóa: bấm thử các câu chỉ là xem, mục tiêu thật chỉ đổi khi bấm Nhận lộ trình này hoặc mua, gia hạn (anh 23/12/2026) */
+  const toProfile = (S, q) => { const st = A.store.get(), pf = st.profile || (st.profile = {}), all = q === 'buy'; if (!all && A.COURSES.some((c) => c && c.owned)) return;
     const had = (pf.goals || {})[S.exam], keep = all && had && had.by === 'self' && fit(S.exam, had.v) !== String(had.v); /* đích tự đặt cao hơn mức đang bán: mua chặng đầu không hạ đích */
     if ((q === 'goal' || all) && S.exam && S.goal && !keep) (pf.goals = pf.goals || {})[S.exam] = { v: String(S.goal), by: 'ask' };
     if ((q === 'exam' || q === 'goal' || all) && S.exam && !A.COURSES.some((c) => c && c.owned)) { st.gExam = S.exam; st.gExPick = 1; } /* chưa mua gì: Trang chủ, Luyện tập, Tiến độ mở theo kỳ thi vừa chọn */
@@ -215,15 +216,20 @@
     const alt = R.speeds.length < 2 && !R.paceLegs && SAY.note && SAY.note !== HE.line ? `<div class="gl-alt"><p>${esc(SAY.note)}</p></div>` : ''; /* có thẻ tốc độ: câu này đã nằm dưới thẻ */
     const buyTxt = R.cls ? 'Đăng ký lớp' : R.own ? 'Mua theo lựa chọn của tôi' : 'Mua theo gợi ý';
     const canBuy = R.cls || R.cart.items.length || R.cart.mentor || R.cart.grade;
+    /* Người đã mua: thời gian còn lại so với lộ trình này (goal-left.js). Đủ hạn thì nút chính là nhận lộ trình, thiếu thì gia hạn, vẫn cho học luôn */
+    const GL = A.goalLeft ? A.goalLeft(R) : null, LT = A.goalLeftTx, mine = GL && GL.st !== 'khac';
+    const acc = (cls, k) => `<button type="button" class="btn ${cls}" data-gaccept>${esc(LT(k))}</button>`;
+    const glBuy = !GL ? '' : GL.st === 'khac' ? esc(LT('buy', { kythi: R.exam })) : GL.st === 'du' ? esc(LT('extra')) : esc(LT('renew', { thang: P.months || GL.thang }));
+    const glBox = !GL ? '' : `<div class="gl-left ${{ du: 'ok', thieu: 'low', het: 'low', khac: '' }[GL.st]}" role="status">${icon.clock(18)}<div><p>${esc(GL.cau)}</p>${GL.nhanh ? `<p class="gl-lf">${esc(GL.nhanh)} <button type="button" class="btn b-link" data-gq="hpd" data-gv="${GL.gio}">${esc(LT('nhanhBtn', { gio: A.goalHm(GL.gio) }))}</button></p>` : ''}</div></div>`;
     if (R.done) return { more, html: `<div class="gl-verdict"><h2>${esc(X.doneT || 'Bạn đã học hết các buổi của chặng này')}</h2></div><p class="gl-why">${esc(X.doneS || 'Bạn có thể làm lại các câu sai, hoặc chọn mức cao hơn ở câu 2.')}</p><div class="gl-sec gl-buy">${R.totalPrice ? `<div class="gl-total"><div><b>${A.money(R.totalPrice)}</b><span>tổng tiền</span></div></div>` : ''}<div class="gl-acts">${canBuy ? `<button type="button" class="btn b-r" data-gbuy>${esc(buyTxt)}</button>` : ''}<a class="btn ${canBuy ? 'b-o' : 'b-r'}" href="#/luyen-tap">${esc(X.doneBtn2 || 'Vào Luyện tập')}</a></div></div>` };
     return { more, html: `<div class="gl-verdict"><h2>${esc(HE.big)}</h2>${R.speeds.length < 2 && !R.paceLegs && HE.tag ? `<span class="tag t-${HE.tone}">${esc(HE.tag)}</span>` : ''}</div>
       <p class="gl-sub">${esc(HE.sub)}</p><p class="gl-why">${esc([HE.say, HE.line].filter(Boolean).join(' '))}</p>${SAY.minH ? `<button type="button" class="btn btn-sm b-o gl-minb" data-gq="hpd" data-gv="${SAY.minH}">${esc(SAY.minBtn)}</button>` : (HE.fit === 'late' || SAY.note) && R.W ? `<button type="button" class="btn btn-sm b-o gl-minb" data-gq="whenPick" data-gv="date">${esc(X.whenBtn || 'Chọn lại ngày thi')}</button>` : ''}${HE.open ? `<p class="gl-hint gl-open">${esc(HE.open)}</p>` : ''}
-      <p class="gl-fix">${icon.book(18)}<span>${esc(SAY.hours)}</span></p>${alt}
+      ${glBox}<p class="gl-fix">${icon.book(18)}<span>${esc(SAY.hours)}</span></p>${alt}
       ${paceBox(S, R, 'data-gq')}
       ${PCT() ? `<div class="gl-odds"><div class="gl-pc gl-${pcCls(R.pct)}">${R.pct}%<small>khả năng đạt ${esc(R.goal)}</small></div><div><i class="gl-meter"><b style="width:${R.pct}%;background:${pcCol(R.pct)}"></b></i><p>${esc(X.oddsNote || '')}</p></div></div>` : ''}
       <div class="gl-sec gl-buy">
-        <div class="gl-total"><div><b>${R.totalPrice ? A.money(R.totalPrice) : R.cls ? 'Được tư vấn' : '0đ'}</b><span>${R.soonOn.length ? 'chưa gồm phần sắp có' : !R.totalPrice && ownC.length ? 'đã có khóa' : 'tổng tiền'}</span></div>${!R.cls && P.months ? `<div><b>${P.months} tháng</b><span>${esc(X.buyMo || 'thời hạn học')}</span></div>` : ''}</div>
-        <div class="gl-acts">${canBuy ? `<button type="button" class="btn b-r" data-gbuy>${esc(buyTxt)}</button>` : `<a class="btn b-r" href="#/khoa-hoc/${esc(R.courses[0].id)}">Vào học</a>`}${A.consultOn() ? `<button type="button" class="${canBuy ? 'btn b-o' : 'btn btn-sm b-o'}" data-gconsult>${A.consultZalo() ? icon.chat(16) + ' ' + esc(A.consultCfg().zaloBtn || 'Nhắn Zalo tư vấn') : esc(A.consultCfg().title || 'Hỏi tư vấn trước')}</button>` : ''}</div>
+        ${mine && !canBuy ? '' : `<div class="gl-total"><div><b>${R.totalPrice ? A.money(R.totalPrice) : R.cls ? 'Được tư vấn' : '0đ'}</b><span>${R.soonOn.length ? 'chưa gồm phần sắp có' : !R.totalPrice && ownC.length ? 'đã có khóa' : 'tổng tiền'}</span></div>${!R.cls && P.months ? `<div><b>${P.months} tháng</b><span>${esc(X.buyMo || 'thời hạn học')}</span></div>` : ''}</div>`}
+        <div class="gl-acts">${mine ? (GL.st === 'du' ? acc('b-r', 'accept') : '') + (canBuy ? `<button type="button" class="btn ${GL.st === 'du' ? 'b-o' : 'b-r'}" data-gbuy>${glBuy}</button>` : '') + (GL.st === 'thieu' ? acc('b-o', 'acceptLow') : '') : canBuy ? `<button type="button" class="btn b-r" data-gbuy>${GL ? glBuy : esc(buyTxt)}</button>` : `<a class="btn b-r" href="#/khoa-hoc/${esc(R.courses[0].id)}">Vào học</a>`}${A.consultOn() ? `<button type="button" class="${canBuy ? 'btn b-o' : 'btn btn-sm b-o'}" data-gconsult>${A.consultZalo() ? icon.chat(16) + ' ' + esc(A.consultCfg().zaloBtn || 'Nhắn Zalo tư vấn') : esc(A.consultCfg().title || 'Hỏi tư vấn trước')}</button>` : ''}</div>
         ${R.renew && !R.byMonth ? `<p class="gl-note">${esc(fill(X.renewNote || 'Chặng {chang} của bạn còn {ngay} ngày, chưa đủ để học hết, nên app tính thêm thời gian cho chặng này.', { chang: stgs(R.renew), ngay: R.renew.map((c) => c.left).join(', ') }))}</p>` : ''}
         ${R.planShort && !R.byMonth ? `<p class="gl-note">Lộ trình của bạn dài hơn gói này khoảng ${R.planShort} tháng, nên khi gần hết hạn, bạn sẽ cần gia hạn thêm.</p>` : ''} <!-- gói tháng: câu A.moFit dưới thanh trượt đã nói thiếu / dư, không lặp -->
         ${soonCourses.length && !R.cls ? `<p class="gl-note">Phần ${esc([...new Set(soonCourses)].join(', '))} đang được mở dần theo lịch. Bạn vẫn mua trước và học được những buổi đã mở.</p>` : ''}</div>
@@ -273,6 +279,7 @@
     const ans = () => ({ exam: S.exam, goal: S.gOut && S.goal === S.gOut ? S.gw : S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), examDays: daysOf(S), hpd: +S.hpd, pace: paceOf(S), focus: S.focus, qty: qtyA(S), picks: S.picks, plan: S.plan });
     const calc = () => { const a = ans(), R = A.goalRun(a); if (R.ok) { S.exam = R.exam; S.gw = a.goal; S.goal = S.gOut = R.goal; if (S.nowMode !== 'test') S.now = R.now; } return R; };
     const ui = {
+      keep() { save(S); }, addonsOf(R) { const m = (result(S, R).more || [])[1]; return m || null; }, /* màn khách (guest.js) dùng chung khối Bạn muốn thêm gì không */
       html() {
         const R = calc(); if (!R.ok) return '<div class="card pad">Chưa có khóa nào để gợi ý.</div>';
         if (S.nowMode === 'test' && !ptOk(R.exam)) { S.nowMode = 'self'; return ui.html(); }
@@ -305,6 +312,7 @@
           setTimeout(() => { const x = document.getElementById('gl-res'); if (x && innerWidth < 1024) x.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50); return true; }
         if (S.nowMode === 'test' && (b.dataset.gt != null || b.hasAttribute('data-gtdone') || b.hasAttribute('data-gtredo'))) { const v = ptCur(S.exam); return ptClick(b, v) || undefined; }
         if (b.dataset.gpok) { paceSet(S, b.dataset.gpok); return true; }
+        if (b.hasAttribute('data-gaccept')) { const R = calc(); save(S); toProfile(S, 'buy'); if (A.setFocus) A.setFocus(R.exam); A.toast(A.goalLeftTx('done', { kythi: R.exam, muc: R.goal })); A.loc.hash = '#/khoa-hoc'; return false; }
         if (b.hasAttribute('data-gbuy')) { const R = calc(); if (R.cls) consult(R, 'Đăng ký lớp cấp tốc ' + lvl(R.cls.cid), { ask: A.uiTx('zmClsAsk', { lop: lvl(R.cls.cid) }) }); else { toProfile(S, 'buy'); A.checkout(R.cart); } return false; }
         if (b.hasAttribute('data-gconsult')) { { const R = calc(); consult(R, A.consultZalo() ? `lộ trình ${R.exam} ${R.goal}` : A.consultCfg().title || 'Hỏi tư vấn trước'); } return false; }
         return undefined;

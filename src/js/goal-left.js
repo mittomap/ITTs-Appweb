@@ -1,0 +1,21 @@
+/* Người đã mua đổi đầu ra hoặc đổi kỳ thi trong cùng gói (anh 23/12/2026): so thời gian còn lại với lộ trình vừa chọn.
+   A.goalLeft(R): R = kết quả A.goalRun. Trả null khi chưa mua gì, hoặc chọn lớp có giáo viên.
+   { st: 'du' | 'thieu' | 'het' | 'khac', du, conNgay, canNgay, thieuNgay, thang (số tháng cần gia hạn), gio (số giờ mỗi ngày để kịp trong hạn còn lại, 0 = không có), cau, nhanh }
+   khac = kỳ thi này không nằm trong gói đang có (TOEIC mua riêng). Hạn chung của gói: A.packTerm (account.js). Chữ: GOAL.text.left*, sửa ở admin › Trang chọn lộ trình › Chữ kết quả */
+(function (A) {
+  A.goalLeftTx = (k, V) => String(((A.GOAL || {}).text || {})['left' + k[0].toUpperCase() + k.slice(1)] || '').replace(/\{(\w+)\}/g, (x, y) => (V && y in V ? V[y] : x));
+
+  A.goalLeft = (R) => {
+    if (!R || !R.ok || R.cls || R.done || !A.packTerm) return null;
+    const T = A.packTerm(R.exam) || {};
+    if (!T.has) { const own = A.account().items.map((x) => (A.findCourse(x.cid) || {}).exam).find((ex) => ex && !A.packSame(ex, R.exam)); if (!own) return null;
+      return { st: 'khac', du: false, conNgay: 0, canNgay: 0, thieuNgay: 0, thang: 0, gio: 0, nhanh: '', cau: A.goalLeftTx('khac', { kythi: R.exam, goi: A.packName(own) }) }; }
+    const con = Math.max(0, Math.round(+T.left || 0)), can = Math.max(1, Math.round(+R.needD || (R.ownW || R.weeks) * 7)), thieu = Math.max(0, can - con);
+    let thang = 0; if (thieu) { thang = 1; while (thang < 12 && A.moDays(thang) + con < can) thang++; }
+    /* Học nhanh hơn cho kịp hạn: mức giờ nhỏ nhất trong các nút chọn đủ để xong trong số ngày còn lại; không có mức nào thì không nói */
+    const du = R.days || 6, tuan = Math.floor(con / 7), stops = ((A.GOAL || {}).hpdOptions || [0.5, 1, 1.5, 2, 3]).map(Number).filter((x) => x > +R.hpd).sort((a, b) => a - b), tong = (R.ownW || R.weeks) * du * R.hpd;
+    const gio = thieu && tuan > 0 ? stops.find((h) => Math.ceil(tong / (h * du) - 1e-9) <= tuan) || 0 : 0;
+    const st = !con ? 'het' : thieu ? 'thieu' : 'du', V = { con, can, thieu, thang, kythi: R.exam, gio: gio ? A.goalHm(gio) : '' };
+    return { st, du: st === 'du', conNgay: con, canNgay: can, thieuNgay: thieu, thang, gio, cau: A.goalLeftTx(st, V), nhanh: gio ? A.goalLeftTx('nhanh', V) : '' };
+  };
+})(window.App);
