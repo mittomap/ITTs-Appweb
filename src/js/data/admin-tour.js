@@ -30,8 +30,8 @@
     S('guide', 'gd-tasks', 'Từng việc, từng bước', 'Bạn bấm vào một việc để xem các bước. Nút Mở trang đưa bạn tới đúng chỗ, còn nút Chỉ tôi làm chạy hướng dẫn ngay trên trang đó.', 'think'),
 
     /* Trình soạn: Khóa học & buổi học */
-    S('soan', 'st-tabs', 'Ba khu soạn', 'Trình soạn có ba khu là Khóa học, Luyện tập và Thi thử. Trong mỗi khu, bạn chọn khóa, rồi buổi, rồi phần, sau cùng là từng câu.', 'hi'),
-    S('soan', 'st-tree', 'Cây nội dung', 'Bạn bấm vào đây để mở đúng khóa, buổi, phần. Ô tìm phía trên tìm được cả câu, từ và tên đề (phím tắt /).'),
+    S('soan', 'st-tabs', 'Ba khu soạn', 'Trình soạn có ba khu là Khóa học, Luyện tập và Thi thử. Trong mỗi khu, bạn chọn khóa, rồi bài học, rồi phần, sau cùng là từng câu.', 'hi'),
+    S('soan', 'st-tree', 'Cây nội dung', 'Bạn bấm vào đây để mở đúng khóa, bài học, phần. Ô tìm phía trên tìm được cả câu, từ và tên đề (phím tắt /).'),
     S('soan', 'st-strip', 'Dải câu', 'Mỗi ô là một câu, xếp đúng thứ tự học viên làm. Bạn bấm để sửa, kéo để đổi chỗ, hoặc bấm ô + để thêm câu từ mẫu có sẵn.'),
     S('soan', 'st-import', 'Dán nhanh từ handout', 'Với Nhập nhiều câu, bạn dán chữ từ Word, Excel hoặc chọn file. App tự tách thành từng câu để bạn xem lại trước khi thêm.', 'think'),
     S('soan', 'st-form', 'Sửa một câu', 'Bạn điền đề, đáp án và lời giải thích, rồi bấm chữ cái để chọn đáp án đúng. Câu nào còn thiếu thông tin sẽ có cảnh báo màu đỏ.'),
@@ -62,11 +62,11 @@
     S('edit', 'ed-status', 'Trạng thái của mục', 'Nội dung gốc là phần chưa ai sửa. Bản nháp đã lưu trên máy này nhưng học viên chưa thấy. Đã xuất bản là phần học viên đang dùng. Muốn trả về như ban đầu, bạn bấm Về nội dung gốc.', 'think'),
 
     /* Quy tắc học & XP */
-    C('rules', F('RULES', ['unlockPct']), 'Mốc mở khóa', 'Đây là tỷ lệ đúng học viên cần đạt để mở phần sau và buổi sau. Khi bạn hạ mốc này, học viên qua bài dễ hơn.', 'hi'),
+    C('rules', F('RULES', ['unlockPct']), 'Mốc mở khóa', 'Đây là tỷ lệ đúng học viên cần đạt để mở phần sau và bài sau. Khi bạn hạ mốc này, học viên qua bài dễ hơn.', 'hi'),
     C('rules', F('RULES', ['hearts']), 'Số tim', 'Số lần được sai trong một phần trước khi phải làm lại.'),
     C('rules', F('RULES', ['dailyGoal']), 'Mục tiêu XP mỗi ngày', 'Đây là mức mặc định cho học viên mới. Học viên tự đổi được trong Hồ sơ, theo danh sách Lựa chọn mục tiêu XP bên dưới.'),
     C('demo', F('RULES', ['demoAccount']), 'Tài khoản mẫu', 'Khi bật, người đang dùng có sẵn dữ liệu mẫu, tự làm mới mỗi ngày, để giới thiệu app. Bạn nhớ tắt khi dùng thật.', 'think'),
-    C('rules', `.qtr-card:has([data-p^='RULES:["xp"'])`, 'Điểm XP từng việc', 'Ở đây bạn đặt số XP cho mỗi câu đúng, combo, buổi học xong, đề đã nộp. Thay đổi áp dụng cho mọi học viên.'),
+    C('rules', `.qtr-card:has([data-p^='RULES:["xp"'])`, 'Điểm XP từng việc', 'Ở đây bạn đặt số XP cho mỗi câu đúng, combo, bài học xong, đề đã nộp. Thay đổi áp dụng cho mọi học viên.'),
     S('rules', 'ed-status', 'Nhớ lưu', 'Sửa xong bấm Lưu thay đổi ở thanh dưới, mở app để thử rồi xuất bản.', 'win'),
 
     /* Thanh toán */
@@ -110,9 +110,9 @@
     S('examsessions', 'ed-add', 'Thêm đợt thi', 'Khi đơn vị tổ chức công bố lịch, bạn thêm đợt mới ở đây. Nếu chưa có hạn nộp, bạn để trống ô đó. Lệ phí và địa chỉ được sửa ở mục Đơn vị tổ chức thi.', 'think'),
 
     /* Khóa học: danh sách khóa và trang riêng từng khóa */
-    S('courses', 'course-list', 'Các khóa', 'Mỗi khóa có một thẻ, ghi số buổi đã có nội dung, số đề luyện và đề thi thử. Bạn bấm vào thẻ để mở trang riêng của khóa, hoặc bấm Soạn buổi học để vào thẳng trình soạn.', 'hi'),
-    S('course', 'tabs', 'Mọi thứ của một khóa', 'Trang của khóa có bốn thẻ là Buổi học, Trang giới thiệu, Đề của khóa và Thông tin. Giá khóa được sửa ở mục Bán hàng.', 'hi'),
-    S('course', 'course-soan', 'Soạn buổi học', 'Nút này mở trình soạn của đúng khóa đang xem. Bạn chọn buổi, chọn phần rồi sửa từng câu, và xem trước như học viên ngay bên cạnh.', 'think'),
+    S('courses', 'course-list', 'Các khóa', 'Mỗi khóa có một thẻ, ghi số bài đã có nội dung, số đề luyện và đề thi thử. Bạn bấm vào thẻ để mở trang riêng của khóa, hoặc bấm Soạn bài học để vào thẳng trình soạn.', 'hi'),
+    S('course', 'tabs', 'Mọi thứ của một khóa', 'Trang của khóa có bốn thẻ là Bài học, Trang giới thiệu, Đề của khóa và Thông tin. Giá khóa được sửa ở mục Bán hàng.', 'hi'),
+    S('course', 'course-soan', 'Soạn bài học', 'Nút này mở trình soạn của đúng khóa đang xem. Bạn chọn bài, chọn phần rồi sửa từng câu, và xem trước như học viên ngay bên cạnh.', 'think'),
 
     /* Module */
     S('modhub', 'mod-list', 'Các module', 'Mỗi module có một thẻ. Bạn bấm vào để sửa nội dung, còn tên, mô tả, giá và số bài dùng thử nằm ở thẻ Thông tin & giá. Mức giảm khi mua từ 2 module được sửa ở Bán hàng › Bảng giá › Module.', 'hi'),
@@ -123,7 +123,7 @@
     S('tourcfg', 'ed-status', 'Xem thử ngay', 'Các nút Xem thử chạy hướng dẫn của trang đó như với người mới. Khi bạn sửa lời, người đã xem không phải xem lại. Khi bạn thêm bước ở chỗ mới, họ chỉ thấy bước mới.', 'think'),
 
     /* Bài học viên nộp */
-    S('baitap', 'hw-head', 'Bài học viên nộp', 'Bài học viên nộp ở cuối buổi nằm ở đây. Bạn bấm Chấm bài rồi nhập điểm và nhận xét, hoặc bật Cho học viên sửa và nộp lại. Khi lưu, kết quả có hiệu lực ngay mà không cần xuất bản.', 'hi'),
+    S('baitap', 'hw-head', 'Bài học viên nộp', 'Bài học viên nộp ở cuối bài học nằm ở đây. Bạn bấm Chấm bài rồi nhập điểm và nhận xét, hoặc bật Cho học viên sửa và nộp lại. Khi lưu, kết quả có hiệu lực ngay mà không cần xuất bản.', 'hi'),
     /* Phản ánh */
     S('reports', 'rp-filter', 'Lọc theo trạng thái', 'Trang này mở sẵn các phản ánh Mới. Xử lý xong, bạn đổi sang Đang xử lý, Đã sửa hoặc Bỏ qua để danh sách gọn lại.', 'hi'),
     S('reports', 'rp-table', 'Mở đúng chỗ cần sửa', 'Mỗi dòng ghi chỗ học viên gặp lỗi, lời mô tả, tên và số để nhắn lại. Bạn bấm Sửa câu này: lời phản ánh ghim ở đầu trình soạn, sửa xong bấm Đã sửa ngay ở đó.', 'think'),
@@ -167,20 +167,20 @@
   A.ADMIN_GUIDES = [
     G('Trợ lý bé', 'Thêm câu trả lời cho trợ lý bé', 'Khi học viên hay hỏi một điều mà bé chưa biết, hoặc chính sách của trung tâm thay đổi.', [
       'Mở Trải nghiệm học viên › Thư viện kiến thức trợ lý.', 'Gõ thử câu hỏi ở ô Thử hỏi bé, viết như học viên hay gõ, để xem bé đang trả lời thế nào.', 'Bé chưa biết thì bấm Thêm câu trả lời cho câu này. Trả lời sai ý thì bấm Sửa câu này.', 'Điền thêm nhiều cách hỏi, mỗi dòng một cách. Giá, số điện thoại, giờ Mentor thì bấm Chèn số tự động, đừng gõ tay.', 'Lưu, thử hỏi lại, rồi Xuất bản.', 'Mỗi tuần mở thẻ Chưa trả lời được để bổ sung các câu học viên đã hỏi.'], '#/thu-vien-tro-ly'),
-    G('Soạn nội dung', 'Sửa hoặc thêm câu trong một buổi học', 'Khi phát hiện câu sai đáp án, lời giải thích chưa rõ, hoặc cần thêm hoạt động.', [
-      'Mở Nội dung học › Khóa học, bấm khóa cần sửa, bấm Mở trình soạn buổi học.', 'Ở cây bên trái chọn buổi, rồi phần.', 'Bấm số câu trên dải để sửa, hoặc ô + để thêm câu từ mẫu.', 'Điền đề, phương án, bấm chữ cái để chọn đáp án đúng, viết lời giải thích.', 'Nhìn khung xem trước bên phải để chắc học viên thấy đúng.', 'Trình soạn tự lưu nháp. Khi xong cả đợt, sang Xuất bản & sao lưu.'], '#/soan/khoa-hoc', 'soan'),
+    G('Soạn nội dung', 'Sửa hoặc thêm câu trong một bài học', 'Khi phát hiện câu sai đáp án, lời giải thích chưa rõ, hoặc cần thêm hoạt động.', [
+      'Mở Nội dung học › Khóa học, bấm khóa cần sửa, bấm Mở trình soạn bài học.', 'Ở cây bên trái chọn bài, rồi phần.', 'Bấm số câu trên dải để sửa, hoặc ô + để thêm câu từ mẫu.', 'Điền đề, phương án, bấm chữ cái để chọn đáp án đúng, viết lời giải thích.', 'Nhìn khung xem trước bên phải để chắc học viên thấy đúng.', 'Trình soạn tự lưu nháp. Khi xong cả đợt, sang Xuất bản & sao lưu.'], '#/soan/khoa-hoc', 'soan'),
     G('Soạn nội dung', 'Nhập chương trình cho từng tốc độ học', 'Khi bộ phận học thuật có chương trình mới cho tốc độ Bình thường, Nhanh hay Cấp tốc của một chặng.', [
-      'Mở trình soạn, vào Khóa học, kéo xuống bảng Chương trình theo tốc độ.', 'Bấm ô của chặng và tốc độ cần nhập. Chưa có thì bấm Tạo chương trình.', 'Ở thẻ Các buổi trong lộ trình, bấm Dán từ Excel rồi dán bảng, chép cả dòng tiêu đề (Buổi, Chủ đề, Mục tiêu, Loại). App đếm số buổi nhận được và báo dòng cần sửa.', 'Ở thẻ Tốc độ học, chọn Tự học trên app hoặc Lớp có giáo viên, ghi đầu vào cần có. App sẽ hỏi học viên đã đủ mức đó chưa.', 'Soạn bài cho từng buổi, bấm Cho học viên chọn, rồi Xuất bản.'], '#/soan/khoa-hoc'),
-    G('Soạn nội dung', 'Soạn bài video tương tác (TOEIC)', 'Khi có video YouTube mới cho một buổi TOEIC, hoặc cần đổi chỗ dừng, câu hỏi, đường rẽ.', [
-      'Đăng video lên YouTube, để Công khai hoặc Không công khai, bật Cho phép nhúng. Dùng kênh của trung tâm, không bật kiếm tiền, không dùng nhạc hay hình có bản quyền để ít bị chèn quảng cáo. YouTube vẫn có quyền tự chèn; muốn chắc chắn không có thì dán link file mp4 thay cho link YouTube. Lúc quay nên chừa 1 giây hình đứng yên ở cuối mỗi đoạn có câu hỏi.', 'Mở trình soạn, chọn khóa TOEIC, chọn buổi. Buổi còn trống thì bấm Tạo khung Video + Bài luyện.', 'Dán link vào ô Link YouTube, thấy dòng Đã nhận video là đúng.', 'Video dài: bấm Mở video, đặt điểm chạm, xem tới chỗ cần hỏi rồi bấm Thêm điểm chạm ở đây. Làm lại cho tới hết video, mỗi lần bấm là một chấm trên thanh hành trình của học viên.', 'Bài demo cho người xem thử: chọn Có, tua được ở mục Cho phép bấm nhanh. Bài học thật để Không.', 'Muốn chỉnh mốc: xem tới chỗ cần dừng rồi bấm Lấy mốc ở ô Dừng ở của đoạn đó. Gõ tay 1:24 cũng được.', 'Mỗi đoạn: đặt tên, viết ghi chú ngắn, thêm câu hỏi nếu muốn video dừng để hỏi.', 'Ở Video chạy tiếp tới đâu: chọn đoạn khi trả lời đúng, khi trả lời sai. Muốn mỗi phương án đi một đường thì bấm Rẽ riêng theo từng phương án.', 'Muốn thầy giải thích riêng từng đáp án: quay các đoạn đó ở cuối video, rồi bấm Tạo đoạn video giải thích cho từng câu trả lời và đặt giờ cho từng đoạn. Chưa quay được thì bấm Viết lời giải thích riêng từng phương án để hiện bằng chữ.', 'Ô Hướng dẫn của bài để trống thì app tự ghi số điểm tương tác. Tự viết thì gõ {n} ở chỗ cần số.', 'Đoạn giảng lại cho người trả lời sai cũng là một đoạn trong danh sách. Câu hỏi trong đoạn đó không tính điểm.', 'Làm thử ở khung xem trước cả đường đúng lẫn đường sai, hết lỗi thì xuất bản.'], '#/soan/khoa-hoc/toeic-450/0/0/0', 'soan'),
-    G('Soạn nội dung', 'Gửi tài liệu, giao bài cuối buổi', 'Khi muốn học viên có tài liệu hoặc bài làm thêm sau một buổi học. Dùng được cho mọi khóa.', [
-      'Mở trình soạn, chọn khóa, chọn buổi, kéo xuống thẻ Tài liệu gửi học viên và Bài giao cuối buổi.', 'Tài liệu: điền tên và link. Link Google Drive thì đặt quyền Bất kỳ ai có link đều xem được.', 'Bài giao: điền tên bài và yêu cầu, thêm link đề bài nếu có.', 'Lưu, xuất bản. Học viên thấy ở trang cuối buổi, mở tài liệu là được ghi Đã nhận.', 'Bài học viên nộp nằm ở mục Bài học viên nộp.'], '#/soan/khoa-hoc', 'soan'),
+      'Mở trình soạn, vào Khóa học, kéo xuống bảng Chương trình theo tốc độ.', 'Bấm ô của chặng và tốc độ cần nhập. Chưa có thì bấm Tạo chương trình.', 'Ở thẻ Các bài trong lộ trình, bấm Dán từ Excel rồi dán bảng, chép cả dòng tiêu đề (Bài học, Chủ đề, Mục tiêu, Loại). App đếm số bài nhận được và báo dòng cần sửa.', 'Ở thẻ Tốc độ học, chọn Tự học trên app hoặc Lớp có giáo viên, ghi đầu vào cần có. App sẽ hỏi học viên đã đủ mức đó chưa.', 'Soạn bài cho từng bài học, bấm Cho học viên chọn, rồi Xuất bản.'], '#/soan/khoa-hoc'),
+    G('Soạn nội dung', 'Soạn bài video tương tác (TOEIC)', 'Khi có video YouTube mới cho một bài TOEIC, hoặc cần đổi chỗ dừng, câu hỏi, đường rẽ.', [
+      'Đăng video lên YouTube, để Công khai hoặc Không công khai, bật Cho phép nhúng. Dùng kênh của trung tâm, không bật kiếm tiền, không dùng nhạc hay hình có bản quyền để ít bị chèn quảng cáo. YouTube vẫn có quyền tự chèn; muốn chắc chắn không có thì dán link file mp4 thay cho link YouTube. Lúc quay nên chừa 1 giây hình đứng yên ở cuối mỗi đoạn có câu hỏi.', 'Mở trình soạn, chọn khóa TOEIC, chọn bài. Bài còn trống thì bấm Tạo khung Video + Bài luyện.', 'Dán link vào ô Link YouTube, thấy dòng Đã nhận video là đúng.', 'Video dài: bấm Mở video, đặt điểm chạm, xem tới chỗ cần hỏi rồi bấm Thêm điểm chạm ở đây. Làm lại cho tới hết video, mỗi lần bấm là một chấm trên thanh hành trình của học viên.', 'Bài demo cho người xem thử: chọn Có, tua được ở mục Cho phép bấm nhanh. Bài học thật để Không.', 'Muốn chỉnh mốc: xem tới chỗ cần dừng rồi bấm Lấy mốc ở ô Dừng ở của đoạn đó. Gõ tay 1:24 cũng được.', 'Mỗi đoạn: đặt tên, viết ghi chú ngắn, thêm câu hỏi nếu muốn video dừng để hỏi.', 'Ở Video chạy tiếp tới đâu: chọn đoạn khi trả lời đúng, khi trả lời sai. Muốn mỗi phương án đi một đường thì bấm Rẽ riêng theo từng phương án.', 'Muốn thầy giải thích riêng từng đáp án: quay các đoạn đó ở cuối video, rồi bấm Tạo đoạn video giải thích cho từng câu trả lời và đặt giờ cho từng đoạn. Chưa quay được thì bấm Viết lời giải thích riêng từng phương án để hiện bằng chữ.', 'Ô Hướng dẫn của bài để trống thì app tự ghi số điểm tương tác. Tự viết thì gõ {n} ở chỗ cần số.', 'Đoạn giảng lại cho người trả lời sai cũng là một đoạn trong danh sách. Câu hỏi trong đoạn đó không tính điểm.', 'Làm thử ở khung xem trước cả đường đúng lẫn đường sai, hết lỗi thì xuất bản.'], '#/soan/khoa-hoc/toeic-450/0/0/0', 'soan'),
+    G('Soạn nội dung', 'Gửi tài liệu, giao bài cuối bài học', 'Khi muốn học viên có tài liệu hoặc bài làm thêm sau một bài học. Dùng được cho mọi khóa.', [
+      'Mở trình soạn, chọn khóa, chọn bài, kéo xuống thẻ Tài liệu gửi học viên và Bài giao cuối bài học.', 'Tài liệu: điền tên và link. Link Google Drive thì đặt quyền Bất kỳ ai có link đều xem được.', 'Bài giao: điền tên bài và yêu cầu, thêm link đề bài nếu có.', 'Lưu, xuất bản. Học viên thấy ở trang cuối bài học, mở tài liệu là được ghi Đã nhận.', 'Bài học viên nộp nằm ở mục Bài học viên nộp.'], '#/soan/khoa-hoc', 'soan'),
     G('Học viên & kỳ thi', 'Chấm bài học viên nộp', 'Mỗi ngày, khi menu Bài học viên nộp có số đỏ. Mentor có mã riêng chấm được ở Cổng Mentor.', [
       'Mở Bài học viên nộp, thẻ Chờ chấm. Lần đầu nhập mật khẩu máy chủ.', 'Bấm Chấm bài: đọc bài, mở link hoặc ảnh, bấm vào ảnh để phóng to.', 'Nhập điểm, viết nhận xét. Cần học viên sửa thì bật Cho học viên sửa và nộp lại, lúc này điểm để trống cũng được.', 'Bấm Lưu điểm: học viên thấy điểm và nhận xét, không cần xuất bản.', 'Đổi thang điểm, sửa chữ trên thẻ: thẻ Chữ & thang điểm.'], '#/bai-nop', 'baitap'),
     G('Soạn nội dung', 'Dán nhanh cả bài từ handout Word, Excel', 'Khi đã có sẵn handout và muốn đưa vào app thay vì gõ từng câu.', [
-      'Mở đúng buổi và phần trong trình soạn.', 'Bấm Nhập nhiều câu ở dưới dải câu.', 'Dán chữ từ Word, Excel, hoặc chọn file (Word, Excel, CSV, TXT).', 'App tách thành từng câu: xem lại, sửa câu tách sai, rồi bấm thêm.', 'Danh sách dài (từ vựng, phương án) còn có nút Dán nhiều dòng hoặc Dán từ Excel ngay trong ô.', 'Bấm nút lỗi trên cùng để chắc không còn câu thiếu đáp án.'], '#/soan/khoa-hoc', 'soan'),
-    G('Soạn nội dung', 'Tạo buổi học mới', 'Khi buổi trong lộ trình chưa có nội dung.', [
-      'Trong trình soạn chọn khóa, rồi buổi còn trống.', 'Bấm Thêm phần, hoặc Tạo khung 5 phần (Vocabulary, Noticing, Grammar, Practice, phần kỳ thi). Khóa TOEIC thì bấm Tạo khung Video + Bài luyện.', 'Đổi tên phần, số phút cho đúng handout.', 'Thêm câu cho từng phần bằng ô + hoặc Nhập nhiều câu.'], '#/soan/khoa-hoc', 'soan'),
+      'Mở đúng bài học và phần trong trình soạn.', 'Bấm Nhập nhiều câu ở dưới dải câu.', 'Dán chữ từ Word, Excel, hoặc chọn file (Word, Excel, CSV, TXT).', 'App tách thành từng câu: xem lại, sửa câu tách sai, rồi bấm thêm.', 'Danh sách dài (từ vựng, phương án) còn có nút Dán nhiều dòng hoặc Dán từ Excel ngay trong ô.', 'Bấm nút lỗi trên cùng để chắc không còn câu thiếu đáp án.'], '#/soan/khoa-hoc', 'soan'),
+    G('Soạn nội dung', 'Tạo bài học mới', 'Khi bài học trong lộ trình chưa có nội dung.', [
+      'Trong trình soạn chọn khóa, rồi bài còn trống.', 'Bấm Thêm phần, hoặc Tạo khung 5 phần (Vocabulary, Noticing, Grammar, Practice, phần kỳ thi). Khóa TOEIC thì bấm Tạo khung Video + Bài luyện.', 'Đổi tên phần, số phút cho đúng handout.', 'Thêm câu cho từng phần bằng ô + hoặc Nhập nhiều câu.'], '#/soan/khoa-hoc', 'soan'),
     G('Soạn nội dung', 'Soạn đề luyện tập', 'Khi thêm đề luyện Nghe, Đọc, Viết, Nói cho một khóa.', [
       'Mở Nội dung học › Luyện tập.', 'Chọn khóa và kỹ năng ở cây bên trái, mở đề hoặc thêm đề.', 'Điền Thông tin đề: tên, trình độ, thời gian, Thuộc khóa.', 'Thêm câu bằng ô + hoặc Nhập nhiều câu; đề nghe cần lời đọc hoặc link file mp3.', 'Xem trước để thử bấm giờ và chấm điểm.'], '#/soan/luyen-tap', 'soan-lt'),
     G('Soạn nội dung', 'Soạn đề luyện Tổng hợp', 'Khi muốn một đề luyện trộn nhiều dạng bài. Đây là đề luyện: không bấm giờ, xem đáp án ngay, khác đề thi thử.', [
@@ -190,7 +190,7 @@
     G('Soạn nội dung', 'Sửa ngay trên app học viên', 'Khi đang xem app và thấy chỗ cần sửa, không muốn đi tìm trong trang quản trị.', [
       'Mở app trên máy này, bấm bánh răng Quản trị ở thanh trên cùng rồi bật Sửa trực tiếp tại giao diện.', 'Mọi trang có nút Chọn chỗ để sửa: bấm vào bất kỳ chữ hay ảnh nào. Chữ lấy từ nội dung soạn thì ngăn soạn mở đúng ô đó; chữ của giao diện (menu, nút, nhãn) thì sửa ngay tại chỗ, lưu vào Trải nghiệm học viên › Chữ trên app › thẻ Đã sửa trực tiếp trên app.', 'Trang có mục soạn riêng còn có nút Sửa trang này: mở ngăn soạn bên phải, đúng mục đang xem.', 'Sửa đến đâu trang học viên đổi đến đó; bấm chữ trên trang để nhảy tới đúng ô, bấm vào ô thì trang tô sáng chỗ đó. Ngược lại, trong trang quản trị bấm vào một ô rồi bấm Xem trên app để mở đúng chỗ đó trên app.', 'Ở trang có tour, nút Thêm bước tour cho chỉ vào một chỗ để thêm bước hướng dẫn học viên.', 'Thay đổi vào bản nháp; vẫn phải xuất bản trong trang quản trị.'], '', ''),
     G('Soạn nội dung', 'Sửa thông tin khóa, giới thiệu khóa', 'Khi đổi tên khóa, ảnh bìa, mô tả, phần dành cho ai, học xong làm được gì.', [
-      'Mở Nội dung học › Khóa học, bấm khóa cần sửa.', 'Thẻ Trang giới thiệu: dành cho ai, trọng tâm, học xong làm được gì. Thẻ Thông tin: tên, mục tiêu, số buổi, ảnh bìa.', 'Bấm Lưu thay đổi ở thanh dưới.', 'Mở app để xem trước.'], '#/khoa-hoc', 'courses'),
+      'Mở Nội dung học › Khóa học, bấm khóa cần sửa.', 'Thẻ Trang giới thiệu: dành cho ai, trọng tâm, học xong làm được gì. Thẻ Thông tin: tên, mục tiêu, số bài, ảnh bìa.', 'Bấm Lưu thay đổi ở thanh dưới.', 'Mở app để xem trước.'], '#/khoa-hoc', 'courses'),
     G('Soạn nội dung', 'Sửa nội dung và giá một module', 'Khi thêm topic, bài chép, bài nói, câu mẫu, hoặc đổi giá, số bài dùng thử.', [
       'Mở Nội dung học › Module, bấm module cần sửa.', 'Các thẻ đầu là nội dung của module (vd. Bộ sưu tập từ vựng có Topic, Từ cho Sổ tay, Hình flashcard).', 'Thẻ Thông tin & giá: tên, mô tả, giá, số bài dùng thử.', 'Giảm khi mua từ 2 module, giá cả bộ: Bán hàng › Bảng giá › thẻ Module.', 'Lưu, xem trước, xuất bản.'], '#/module', 'modhub'),
     G('Bán hàng', 'Đổi giá gói học', 'Khi trung tâm đổi bảng giá.', [
@@ -220,7 +220,7 @@
     G('Học viên & kỳ thi', 'Tìm câu nên sửa', 'Hằng tuần, để nâng chất lượng bài.', [
       'Mở Việc cần xử lý › Câu học viên hay vấp.', 'Xem câu học viên làm lâu hoặc hay sai, đọc gợi ý ở cột Nhận xét.', 'Bấm Sửa nội dung để thêm gợi ý, làm rõ đề hoặc giải thích.'], '#/noi-dung-can-xem-lai', 'pace'),
     G('Cài đặt', 'Đổi quy tắc học, điểm XP, tài khoản mẫu', 'Khi muốn học dễ hoặc khó hơn, hoặc trước khi dùng thật.', [
-      'Mở Cài đặt › Quy tắc học & điểm XP.', 'Mốc mở khóa: % đúng để mở phần, buổi sau. Số tim: số lần được sai.', 'Điểm XP từng việc, các lựa chọn mục tiêu XP và số phút học.', 'Tắt tài khoản mẫu ở Cài đặt › Tài khoản mẫu khi dùng thật để học viên không thấy dữ liệu demo.', 'Lưu, xem trước, xuất bản.'], '#/quy-tac-hoc', 'rules'),
+      'Mở Cài đặt › Quy tắc học & điểm XP.', 'Mốc mở khóa: % đúng để mở phần, bài sau. Số tim: số lần được sai.', 'Điểm XP từng việc, các lựa chọn mục tiêu XP và số phút học.', 'Tắt tài khoản mẫu ở Cài đặt › Tài khoản mẫu khi dùng thật để học viên không thấy dữ liệu demo.', 'Lưu, xem trước, xuất bản.'], '#/quy-tac-hoc', 'rules'),
     G('Cài đặt', 'Thông tin trung tâm, chữ giao diện, danh hiệu', 'Khi đổi hotline, cơ sở, câu chào trang chủ.', [
       'Thông tin trung tâm: tên, hotline, Zalo, email, website, các cơ sở.', 'Trải nghiệm học viên › Chữ trên app: câu chào trang chủ, nhãn độ khó, lý do phản ánh.', 'Trải nghiệm học viên › Danh hiệu › thẻ Cuối phần: tên danh hiệu theo % đúng.', 'Lưu và xuất bản.'], '#/thong-tin-trung-tam', 'edit'),
     G('Bạn đồng hành & hướng dẫn', 'Sửa bé đồng hành và màu nhấn', 'Khi đổi tính cách, câu thoại hay màu của các bé.', [
@@ -255,7 +255,7 @@
     'm-mtiss': { name: 'Menu: Sự cố Mentor báo', side: 'right' },
     tabs: { name: 'Thanh thẻ của trang (khóa, module, trang gộp)' },
     'course-list': { name: 'Khóa học: danh sách khóa' },
-    'course-soan': { name: 'Một khóa: nút Mở trình soạn buổi học' },
+    'course-soan': { name: 'Một khóa: nút Mở trình soạn bài học' },
     'mod-list': { name: 'Module: danh sách module' },
     'm-soan-lt': { name: 'Menu: Luyện tập', side: 'right' },
     'm-soan-tt': { name: 'Menu: Thi thử', side: 'right' },
@@ -331,7 +331,7 @@
   A.ADMIN_TOUR_PAGES = {
     main: { name: 'Tổng quan (tour chính)', re: /^#\/?(tong-quan)?$/, go: () => '#/tong-quan' },
     guide: { name: 'Hướng dẫn sử dụng (sổ tay công việc)', re: R('huong-dan'), go: () => '#/huong-dan' },
-    soan: { name: 'Trình soạn: Khóa học & buổi học', re: /^#\/soan(\/khoa-hoc.*)?$/, go: () => '#/soan/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/0/0' },
+    soan: { name: 'Trình soạn: Khóa học & bài học', re: /^#\/soan(\/khoa-hoc.*)?$/, go: () => '#/soan/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/0/0' },
     'soan-lt': { name: 'Trình soạn: Luyện tập', re: /^#\/soan\/luyen-tap/, go: () => '#/soan/luyen-tap/reading/0' },
     'soan-tt': { name: 'Trình soạn: Thi thử', re: /^#\/soan\/thi-thu/, go: () => '#/soan/thi-thu/0' },
     demo: { name: 'Tài khoản mẫu', re: R('tai-khoan-mau'), go: () => '#/tai-khoan-mau' },

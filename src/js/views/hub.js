@@ -32,7 +32,7 @@
     html() {
       if (!A.sessionsFull()) { const own = A.COURSES.find((c) => c.owned && !A.sessionsFull(c.id)), h = own && A.sessionsWait(own.id); if (h) return h; }
       setTimeout(() => A.hw.pull(true), 0);
-      const R = rows(), many = new Set(R.tasks.concat(R.docs).map((r) => r.c.id)).size > 1, where = (r) => `${many ? esc(A.courseName(r.c)) + ' · ' : ''}Buổi ${r.S.no} · ${esc(r.S.title)}`;
+      const R = rows(), many = new Set(R.tasks.concat(R.docs).map((r) => r.c.id)).size > 1, where = (r) => `${many ? esc(A.courseName(r.c)) + ' · ' : ''}Bài ${r.S.no} · ${esc(r.S.title)}`;
       const row = (r, right, ic) => `<button type="button" class="hb-row" data-hbhw="${esc(r.S.id)}"><span class="hw-ic" aria-hidden="true">${ic}</span><span class="hb-tx"><b>${esc(r.t.name)}</b><small>${where(r)}</small></span>${right}${icon.next(16)}</button>`;
       const sec = (t, L) => (L.length ? `<section class="stack hb-g"><h3 class="pg-h3">${t} <small class="muted">${L.length}</small></h3><div class="hb-l">${L.join('')}</div></section>` : '');
       const score = (x) => (x && x.gat && x.sc != null ? `<b class="hb-sc">${esc(A.hw.num(x.sc))}/${esc(A.hw.num(x.max))}</b>` : '');

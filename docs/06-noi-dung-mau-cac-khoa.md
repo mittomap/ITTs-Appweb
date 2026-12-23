@@ -4,6 +4,8 @@ Nội dung buổi học do trung tâm tự soạn (Claude soạn theo yêu cầu
 
 ## Nội dung lấy từ OLMS (22/12/2026)
 
+> Tài liệu này gọi "Buổi" theo đúng tên trên OLMS. Trên app chữ đó hiện là "Bài" (23/12/2026): `scripts/chu-bai.js` đổi lúc đóng gói, file dữ liệu và công cụ kéo giữ nguyên.
+
 Anh chốt: nội dung khóa học trên app lấy từ OLMS, nơi học thuật đang nhập bài thật. Buổi có `src: 'olms'` là buổi đã thay bằng bài OLMS.
 
 | Khóa | Từ OLMS | Còn giữ bài app |

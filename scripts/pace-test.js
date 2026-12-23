@@ -97,7 +97,7 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html', ORIGIN = BA
   const p2 = await b.newPage(); p2.on('pageerror', (e) => errs.push(e.message)); await p2.addInitScript(() => { try { localStorage.setItem('itts-demo-off', '1'); } catch (e) { /* about:blank */ } });
   await p2.goto(ORIGIN + 'admin.html#/noi-dung-can-xem-lai'); await p2.waitForTimeout(600);
   const adm2 = await p2.locator('#admin').innerText();
-  check(/Số liệu mẫu/.test(adm2) && /Sửa nội dung/.test(adm2) && /Buổi \d+ · Phần/.test(adm2), 'quản trị: chưa có số liệu thì hiện số liệu mẫu có nhãn và link sửa');
+  check(/Số liệu mẫu/.test(adm2) && /Sửa nội dung/.test(adm2) && /(?:Buổi|Bài học|Bài) \d+ · Phần/.test(adm2), 'quản trị: chưa có số liệu thì hiện số liệu mẫu có nhãn và link sửa');
   check(!errs.length, 'không lỗi JS ' + errs.join(' | '));
   await b.close(); console.log(fail ? `${fail} failed` : 'all passed'); process.exit(fail ? 1 : 0);
 })();

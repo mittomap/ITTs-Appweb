@@ -24,7 +24,7 @@ module.exports = {
   'tren-dien-thoai': [{ route: '#/', vp: 'm' }],
   'bai-thay-giao': dm({ route: '#/khoa-hoc/toeic-450/buoi-1/tu-danh-gia', scroll: 'homework' }),
   'video-toeic': dm({ route: '#/khoa-hoc/toeic-450/buoi-3/phan-1', click: '.tv-cover' }),
-  'mo-truoc': dm({ route: '#/khoa-hoc/vstep-b1', click: 'button:has-text("Mở Buổi 5")' }),
+  'mo-truoc': dm({ route: '#/khoa-hoc/vstep-b1', click: 'button:has-text("Mở Bài 5")' }),
   'hoc-mot-buoi': dm({ route: '#/khoa-hoc/vstep-b1/buoi-4', click: RE }),
   'dang-hoat-dong': dm({ route: '#/khoa-hoc/vstep-b1/buoi-1/phan-1', click: RE }),
   'het-phan': dm({ route: '#/khoa-hoc/vstep-b1/buoi-4/phan-2' }),

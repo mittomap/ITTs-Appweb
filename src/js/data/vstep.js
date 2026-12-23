@@ -38,7 +38,7 @@
   A.courseHasLessons = (c) => !!c && (c.id === MAINC() ? !!c.content || A.VSTEP_SESSIONS.length > 0 : A.sessionsOf(c.id).length > 0);
   /* Số buổi nói với học viên: đủ bài thì "20 buổi"; mở một phần, chưa có bài thì nói rõ (chữ: UI_TEXT sesFull, sesPart, sesSoon). Đếm từ bài đang có thật, không từ số dự kiến */
   A.sesTx = (c) => { const T = A.UI_TEXT || {}, n = A.sessionsOf(c.id).length, tot = +c.sessions || n, k = n >= tot || (!n && A.courseHasLessons(c)) ? 'sesFull' : n ? 'sesPart' : 'sesSoon';
-    return String(T[k] || { sesFull: '{tong} buổi', sesPart: 'dự kiến {tong} buổi, đang mở dần (hiện có {co} buổi)', sesSoon: 'dự kiến {tong} buổi, đang soạn bài' }[k]).replace('{tong}', tot).replace('{co}', n); };
+    return String(T[k] || { sesFull: '{tong} bài', sesPart: 'dự kiến {tong} bài, đang mở dần (hiện có {co} bài)', sesSoon: 'dự kiến {tong} bài, đang soạn bài' }[k]).replace('{tong}', tot).replace('{co}', n); };
   /* Vị trí buổi trong trình soạn (#/soan/khoa-hoc/<khóa>/<vị trí>): khóa chính theo thứ tự buổi, khóa khác theo dòng lộ trình cùng số buổi */
   A.studioSi = (cid, S) => (cid === MAINC() ? A.VSTEP_SESSIONS.indexOf(S) : ((A.SYLLABUS || {})[cid] || []).findIndex((r) => String(r[0]) === String(S.no)));
   /* Các dòng lộ trình chưa có nội dung, hiện "Đang cập nhật" */

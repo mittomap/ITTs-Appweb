@@ -2,7 +2,7 @@
 
 > Luồng của repo [app]. Bảng chọn luồng, file dùng chung, quy ước giữa các luồng: `docs/00-so-do-tri-thuc.md`. Đổi file, hàm chính của luồng thì sửa file này cùng lần đẩy.
 
-Buổi học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP và APTIS **chung một cấu trúc** (buổi → phần → trang câu hỏi; đề theo kỹ năng), chỉ khác dữ liệu, nên sửa một chỗ phải thử cả hai kỳ thi. TOEIC là luồng khác: `luong/hoc-toeic.md`.
+Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP và APTIS **chung một cấu trúc** (bài học → phần → trang câu hỏi; đề theo kỹ năng), chỉ khác dữ liệu, nên sửa một chỗ phải thử cả hai kỳ thi. TOEIC là luồng khác: `luong/hoc-toeic.md`.
 
 ## Trang
 
@@ -31,7 +31,7 @@ Buổi học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTE
 | File | Việc |
 |---|---|
 | `qt.js` | Dạng bài tập (question templates), dùng tiền tố class `qt-` |
-| `util.js` | Con số của một phần, một buổi: `A.partTally(p, ps)` (đếm theo câu), `A.tallyPct`, `A.selfMark` (câu tự chấm); cả buổi: `A.sessionStats` (`pages.js`). Màn nào cần số thì gọi các hàm này |
+| `util.js` | Con số của một phần, một bài: `A.partTally(p, ps)` (đếm theo câu), `A.tallyPct`, `A.selfMark` (câu tự chấm); cả bài học: `A.sessionStats` (`pages.js`). Màn nào cần số thì gọi các hàm này |
 | Mẹo trong bài (`A.lessonTips`, `A.tipLeaks` ở `lesson.js`), Mini-test (`A.lessonIsTest`) | Lọc mẹo có sẵn đáp án, đúng kỹ năng, không hiện ở bài kiểm tra; kiểm `scripts/meo-test.js` |
 | Bấm nhanh hai lần (`bamT` ở `util.js`, `data-mot`), nút chuyển trang đứng yên, chỗ đặt mẹo (`tipBar`) | docs/10 mục 56; kiểm `scripts/bam-test.js` |
 | Mở tiếp chỗ đang dở (`toResume`), Nối cặp (`G.mp`), đơn vị đếm (`dv`) ở `lesson.js` | Bài kiểm `scripts/hoc-test.js` |
@@ -46,14 +46,14 @@ Buổi học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTE
 | `pace.js`, `timing.js`, `examclock.js` | Đo nhịp học, nhận xét thời gian, đồng hồ thi chống gian lận |
 | `sessionsload.js` | Tải sau các gói `dist/hoc`, `sau`, `de`, `bai-<khóa>` (docs/03 mục 3) |
 
-Kỳ thi, khóa của một đề: `A.examOf`, `A.courseOfT` (`data/courses.js`). Buổi của khóa: `A.sessionsOf`, `A.findSession`, `A.courseHasLessons` (`data/vstep.js`). Quyền mở buổi: `A.courseAccess`, `A.sessionOpen`; kỳ thi được thấy: `A.myExams`, `A.startExam` (`views/pages.js`). Dạng trang trong buổi vẽ theo `q.kind` ở `views/lesson.js`.
+Kỳ thi, khóa của một đề: `A.examOf`, `A.courseOfT` (`data/courses.js`). Bài học của khóa: `A.sessionsOf`, `A.findSession`, `A.courseHasLessons` (`data/vstep.js`). Quyền mở bài học: `A.courseAccess`, `A.sessionOpen`; kỳ thi được thấy: `A.myExams`, `A.startExam` (`views/pages.js`). Dạng trang trong bài học vẽ theo `q.kind` ở `views/lesson.js`.
 
 ## Dữ liệu (`src/js/data/`)
 
 | Dữ liệu | File |
 |---|---|
-| Nội dung buổi khóa chính `A.VSTEP_SESSIONS` (vstep-b1) | `sessions-vstep-b1.js` (từ OLMS, tự cập nhật mỗi sáng: `.github/workflows/olms.yml` → `scripts/olms/chay.sh`, docs/06 mục "Nội dung lấy từ OLMS"). Công cụ trong `scripts/olms/`: `chuyen.js` đổi định dạng, `khung.js` + `khung.json` danh mục dạng bài đã biết, `sua.js` + `sua-cau*.js` luật sửa (`sua-cau-pre.js`: Pre-VSTEP), `loi-giai.js` + `loi-giai.json` lời giải, bài mẫu, mẹo soạn thêm, `cap-nhat.js` gộp vào app |
-| Nội dung buổi khóa phụ `A.COURSE_SESSIONS[<mã>]` (tải sau ở bản đóng gói) | `sessions-vstep-{a2,b2}.js`, `sessions-aptis-{a2,b1,b1ft,b2}.js`. Khóa `vstep-b1ct`, `vstep-b2ct` (Cấp tốc) chưa có file nội dung buổi, chỉ có lộ trình trong `roadmap.js`. `vstep-ld` (Luyện đề) đã bỏ 17/12, `content.js` (`GONE`) tự lọc khỏi nháp cũ |
+| Nội dung bài học khóa chính `A.VSTEP_SESSIONS` (vstep-b1) | `sessions-vstep-b1.js` (từ OLMS, tự cập nhật mỗi sáng: `.github/workflows/olms.yml` → `scripts/olms/chay.sh`, docs/06 mục "Nội dung lấy từ OLMS"). Công cụ trong `scripts/olms/`: `chuyen.js` đổi định dạng, `khung.js` + `khung.json` danh mục dạng bài đã biết, `sua.js` + `sua-cau*.js` luật sửa (`sua-cau-pre.js`: Pre-VSTEP), `loi-giai.js` + `loi-giai.json` lời giải, bài mẫu, mẹo soạn thêm, `cap-nhat.js` gộp vào app |
+| Nội dung bài học khóa phụ `A.COURSE_SESSIONS[<mã>]` (tải sau ở bản đóng gói) | `sessions-vstep-{a2,b2}.js`, `sessions-aptis-{a2,b1,b1ft,b2}.js`. Khóa `vstep-b1ct`, `vstep-b2ct` (Cấp tốc) chưa có file nội dung bài học, chỉ có lộ trình trong `roadmap.js`. `vstep-ld` (Luyện đề) đã bỏ 17/12, `content.js` (`GONE`) tự lọc khỏi nháp cũ |
 | Đề luyện `A.PRACTICE` | `practice.js`, `practice2.js`, `practice-olms.js` (sinh từ OLMS), `extra.js`, `practice-aptis.js`; đề Tổng hợp (`skill: 'mixed'`, `blocks`): `practice-mix.js` |
 | Đề thi thử `A.MOCKS` | `mock1.js` … `mock5.js`, `mock-aptis.js` |
 | Từ vựng | `vtopics.js` (Topic), `extra.js` (`VOCAB_TOPICS`), `wordpics.js` (hình flashcard) |
@@ -63,5 +63,5 @@ Kỳ thi, khóa của một đề: `A.examOf`, `A.courseOfT` (`data/courses.js`)
 ## Docs và test
 
 - docs/02 mục 1 đến 13 (`grep -n '^### '`), "Làm lại cả phần" và "Dãy số hoạt động"; docs/06 (nội dung mẫu các khóa); docs/05 + skill `itts-import-noi-dung` (nhập Word, Excel, PDF); docs/10 mục 26, 27, 32.
-- `node scripts/check-sessions.js` (sửa nội dung buổi), `rl-test.js` (Đọc, Nghe), `pace-test.js` (nhịp học), `muc-tieu-test.js` (mục tiêu, nhóm đề theo đầu ra `A.testGroups`, chặng đang học `A.stageOf`), `filter-jump-test.js` (hàng lọc), `para-coverage.js` (thêm câu Đọc).
+- `node scripts/check-sessions.js` (sửa nội dung bài học), `rl-test.js` (Đọc, Nghe), `pace-test.js` (nhịp học), `muc-tieu-test.js` (mục tiêu, nhóm đề theo đầu ra `A.testGroups`, chặng đang học `A.stageOf`), `filter-jump-test.js` (hàng lọc), `para-coverage.js` (thêm câu Đọc).
 - Soạn nội dung trong admin: `luong/quan-tri.md`.

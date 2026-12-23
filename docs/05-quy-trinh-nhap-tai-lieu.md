@@ -29,13 +29,13 @@ Giải thích: since + mốc thời gian → hiện tại hoàn thành.
 
 ## Trường đoạn liên quan (`para`)
 
-Câu Đọc có thể ghi đoạn văn chứa đáp án để app làm sáng đoạn đó khi học viên bấm vào câu hỏi (chỉ lúc làm không bấm giờ, xem lại bài và trong buổi học).
+Câu Đọc có thể ghi đoạn văn chứa đáp án để app làm sáng đoạn đó khi học viên bấm vào câu hỏi (chỉ lúc làm không bấm giờ, xem lại bài và trong bài học).
 
 | Nơi | Cách ghi |
 |---|---|
 | Văn bản / Nhập nhiều câu | dòng `Đoạn: 2`, `Đoạn: 2, 3` hoặc `Đoạn: cả bài` |
 | Excel / CSV | cột `Đoạn` (cùng giá trị như trên) |
-| `PRACTICE[đề].qs`, trang `mc` có `passage` trong buổi học | `para: 2`, `para: [2, 3]`, `para: 0` (cả bài) |
+| `PRACTICE[đề].qs`, trang `mc` có `passage` trong bài học | `para: 2`, `para: [2, 3]`, `para: 0` (cả bài) |
 | `MOCKS[đề].R[bài].qs`, đề A2 phần `mcq` có `text` | phần tử thứ 5 của bộ câu: `['Câu hỏi', [phương án], 1, 'Giải thích', 3]` |
 | Trình soạn | ô chọn "Đoạn liên quan" dưới câu |
 
@@ -136,7 +136,7 @@ Nguồn khung APTIS: tài liệu Aptis General của British Council (test forma
 
 Chữ màu trong bài giảng: `{-chỗ sai-}` ra đỏ, `{+chỗ đúng+}` ra xanh. Bài đọc mà mọi đoạn mở đầu bằng `[A]`, `[B]`… thì app gọi đoạn theo chữ đó, không đánh thêm số.
 | phần tử thứ 4 của thẻ `cards` | `cards` | Đường dẫn hình của thẻ |
-| `src: 'olms'` | buổi | Buổi lấy từ OLMS (docs/06) |
+| `src: 'olms'` | bài học | Bài học lấy từ OLMS (docs/06) |
 
 Trang nhiều câu đạt khi đúng từ `RULES.setPass` (70%, admin › Cài đặt); câu con sai vẫn vào Sổ câu sai.
 
@@ -166,7 +166,7 @@ Nhập được cả file JSON theo đặc tả backend (`question_type`, `promp
 Bộ tách dùng chung với ô Nhập nhiều câu của trình soạn: `src/admin/import-parse.js` (Node và trình duyệt).
 
 ```
-node scripts/import-content.js tai-lieu.docx --as page          # hoạt động buổi học (mặc định)
+node scripts/import-content.js tai-lieu.docx --as page          # hoạt động bài học (mặc định)
 node scripts/import-content.js de-doc.xlsx  --as pq --out q.json # câu đề luyện Đọc
 node scripts/import-content.js --mau mau.csv                     # ghi file mẫu nhập hàng loạt (Question template, trừ IMAGE_LABEL)
 node scripts/import-content.js cau-hoi.json                      # JSON backend theo đặc tả → dữ liệu app
@@ -175,7 +175,7 @@ node scripts/import-content.js mau.csv --spec                    # dữ liệu a
 
 | `--as` | Đưa vào | Hình dạng mỗi mục |
 |---|---|---|
-| `page` | `VSTEP_SESSIONS[buổi].parts[phần].pages` | `{kind, instr, p, …, ex}` theo bảng Question template ở trên (20 template + Flashcard) |
+| `page` | `VSTEP_SESSIONS[bài học].parts[phần].pages` | `{kind, instr, p, …, ex}` theo bảng Question template ở trên (20 template + Flashcard) |
 | `pq` | `PRACTICE[đề].qs` (Đọc) | `{p, opts, a, ex, para?}` |
 | `pql` | `PRACTICE[đề].qs` (Nghe) | `{audio, p, opts, a, ex}` |
 | `p1` | `MOCKS[đề].L.p1` | `[audio, câu hỏi, phương án, đáp án, giải thích]` |
@@ -188,7 +188,7 @@ node scripts/import-content.js mau.csv --spec                    # dữ liệu a
 
 ## Quy trình Claude làm khi anh gửi tài liệu
 
-1. Lưu file vào thư mục tạm (không đưa file gốc vào repo). Đọc toàn bộ tài liệu, xác định đích: khóa / buổi / phần, đề luyện, hay đề thi thử nào.
+1. Lưu file vào thư mục tạm (không đưa file gốc vào repo). Đọc toàn bộ tài liệu, xác định đích: khóa / bài học / phần, đề luyện, hay đề thi thử nào.
 2. Chạy `scripts/import-content.js` với `--as` phù hợp. Đọc bảng soát: số câu phải khớp tài liệu; câu có ⚠ (thiếu đáp án, thiếu phương án) thì đối chiếu tài liệu để bổ sung, không tự đoán đáp án — chỗ tài liệu không có thì hỏi anh.
 3. Đối chiếu từng câu với tài liệu gốc (đề bài, phương án, đáp án, giải thích). Bổ sung phần công cụ không tách được: hướng dẫn (`instr`), hình (`pic`), bài đọc (`passage`), tiêu đề phần.
 4. Đưa vào dữ liệu: sửa thẳng file dữ liệu trong `src/js/data/` (nội dung gốc, đi cùng code), hoặc nếu anh muốn duyệt trước thì tạo bản nháp để anh mở trong trình soạn và tự bấm Xuất bản.

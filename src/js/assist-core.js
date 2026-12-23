@@ -24,7 +24,7 @@
   const EX = ['vstep', 'aptis', 'toeic', 'ielts'];
 
   const index = (kb) => {
-    const df = {}, D = kb.map((e) => { const ph = [e.t].concat(String(e.k || '').split('|')).map((s) => ({ s: s.trim(), p: plain(s), T: [...new Set(toks(s))] })).filter((p) => p.p); new Set(ph.flatMap((p) => p.T)).forEach((w) => { df[w] = (df[w] || 0) + 1; }); return { e, ph }; });
+    const df = {}, D = kb.map((e) => { const ph = [e.t].concat(String(e.k || '').split('|').flatMap((x) => (/(?:^| )buổi(?! (?:sáng|trưa|chiều|tối))/.test(x) ? [x, x.replace(/buổi(?: học)?(?= |$)/g, 'bài học')] : [x])) /* người hỏi gọi buổi hay bài đều hiểu */).map((s) => ({ s: s.trim(), p: plain(s), T: [...new Set(toks(s))] })).filter((p) => p.p); new Set(ph.flatMap((p) => p.T)).forEach((w) => { df[w] = (df[w] || 0) + 1; }); return { e, ph }; });
     const N = Math.max(1, kb.length), idf = (w) => (WEAK[w] != null ? WEAK[w] : df[w] ? .8 + .35 * Math.log(N / df[w]) : 2.2), voc = Object.keys(df);
     return { D, idf, voc, df };
   };

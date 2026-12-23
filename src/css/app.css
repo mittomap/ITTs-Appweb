@@ -5165,3 +5165,5 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .qt-pass .eq.no-p:has(.au-cau):has(.qt-line):not(:has(.rl-acts)){display:block}
 .qt-pass .eq .au-cau+.transcript{margin:0 0 12px}
 @media (max-width:759px){.gl-res .gl-buy .gl-acts>.btn{flex:1 1 auto}}
+/* Màn kết quả tư vấn có số cần đọc (Khả năng đạt, học phí): lời bé không che, bấm bé vẫn hỏi được (anh 23/12/2026) */
+html:has(.gl-odds) .tutor-bubble,html:has(.gl-res:not(.wait)) .tutor-bubble,html:has(.gx-res) .tutor-bubble{display:none}

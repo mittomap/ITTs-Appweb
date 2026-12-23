@@ -17,11 +17,11 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | # | Việc | Ghi chú |
 |---|---|---|
 | 1 | Tắt mã ITTs giảm 100% | Anh đồng ý giữ để dùng thử (22/12/2026). Mã nằm trong mã nguồn app, ai cũng xem được. Khi có máy chủ, mã giảm giá kiểm ở máy chủ (P1 mục 15a). |
-| 2 | Quyết định ẩn hay hiện TOEIC theo số buổi đã có | TOEIC có 6/20 buổi ở chặng 250-450, mỗi chặng sau 1 buổi; anh để hiện bình thường vì chưa mở bán. Công tắc ẩn: admin, mục kỳ thi (`exam-off`). |
+| 2 | Quyết định ẩn hay hiện TOEIC theo số bài đã có | TOEIC có 6/20 bài ở chặng 250-450, mỗi chặng sau 1 bài; anh để hiện bình thường vì chưa mở bán. Công tắc ẩn: admin, mục kỳ thi (`exam-off`). |
 | 3 | Điền số tài khoản ngân hàng thật | admin › Bán hàng › Thanh toán (`A.PAYMENT`); mã QR chuyển khoản đọc từ đây. |
 | 4 | Chốt giá | admin › Bán hàng › Bảng giá (giá 1 tháng mỗi kỳ thi, mức giảm mỗi tháng thêm, mức giảm tối đa, Early bird). |
-| 5 | Giáo viên soát đề do AI soạn | 12 đề Tổng hợp, đề APTIS B1 số 2, đề thi thử TOEIC số 1, 9 buổi TOEIC bé giảng (cả giọng đọc trong video). |
-| 5b | Khóa bớt buổi mẫu TOEIC | 9 buổi TOEIC đang đặt `free: '1'` (ai cũng học được) để anh xem. Trước khi bán: trang soạn buổi, ô Ai được học, chỉ để Buổi 1 mở. |
+| 5 | Giáo viên soát đề do AI soạn | 12 đề Tổng hợp, đề APTIS B1 số 2, đề thi thử TOEIC số 1, 9 bài TOEIC bé giảng (cả giọng đọc trong video). |
+| 5b | Khóa bớt bài học mẫu TOEIC | 9 bài TOEIC đang đặt `free: '1'` (ai cũng học được) để anh xem. Trước khi bán: trang soạn bài, ô Ai được học, chỉ để Bài 1 mở. |
 | 6 | Mở admin › Tổng quan › **Sẵn sàng mở bán**, làm hết dòng đỏ rồi bật Đang bán thật | Từ lúc bật, trang quản trị app đăng nhập bằng **mật khẩu máy chủ** (`MENTOR_KEY`), `admin / 12345` hết dùng. Máy bật phải có sẵn mật khẩu đúng. |
 | 7 | Phân người: ai xem đơn chuyển khoản, ai giữ Zalo, khung giờ nào | App chưa nhắn tin khi có đơn mới (docs/14 mục 5). Có giờ rồi thì ghi vào chữ "trong giờ làm việc" ở trang chuyển khoản (`coWait`). |
 | 8 | Quyết cách báo đơn mới tới điện thoại nhân viên | Đề xuất: bot Telegram gọi từ `order.gs`, không tốn tiền. Cần anh tạo bot và đồng ý. |
@@ -48,7 +48,7 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 2 | Đăng nhập học viên | Email/điện thoại + mật khẩu hoặc OTP, đăng nhập Google; quên mật khẩu; phiên đăng nhập | Thêm màn đăng nhập trong `app.js`, `routes.js` |
 | 3 | Phân quyền admin | Vai trò: quản trị, soạn nội dung, nhân viên đăng ký thi, giáo viên/Mentor. Chặn `admin.html` và API quản trị khi chưa đăng nhập đúng quyền. Ẩn nút quyền admin với học viên | `src/admin/*`, `src/js/adminmode.js`, `A.SHOW_ADMIN_LINK` (`util.js`) |
 | 4 | Bảo mật dữ liệu CCCD | Hồ sơ đăng ký thi lưu máy chủ, mã hóa khi lưu, ảnh giấy tờ ở kho lưu trữ riêng (link ký có hạn), chỉ nhân viên được giao xem; ghi nhật ký truy cập; xóa khỏi trình duyệt sau khi gửi; điều khoản đồng ý xử lý dữ liệu cá nhân (Nghị định 13/2023) | `src/js/views/examreg.js` (`all()` / `saveAll()`), `itts-exam-regs` |
-| 5 | Đồng bộ tiến độ nhiều máy | **Bản tạm đã chạy (22/12/2026):** `tk.gs` + `src/js/dong-bo.js`, lưu ở Google Sheet, mật khẩu băm, chưa xác minh số điện thoại, máy chủ ghi lần lượt từng người (ước tính chịu được vài trăm người học cùng lúc, chưa đo thật). Bản chính thức: Lưu tiến độ lên máy chủ, gộp khi học trên nhiều thiết bị (theo thời gian cập nhật từng buổi / từng câu), làm được khi mất mạng rồi đồng bộ lại. Chuyển dữ liệu `localStorage` hiện có lên tài khoản ở lần đăng nhập đầu | `store.js`, `itts-exam-*`, `itts-mock-*` |
+| 5 | Đồng bộ tiến độ nhiều máy | **Bản tạm đã chạy (22/12/2026):** `tk.gs` + `src/js/dong-bo.js`, lưu ở Google Sheet, mật khẩu băm, chưa xác minh số điện thoại, máy chủ ghi lần lượt từng người (ước tính chịu được vài trăm người học cùng lúc, chưa đo thật). Bản chính thức: Lưu tiến độ lên máy chủ, gộp khi học trên nhiều thiết bị (theo thời gian cập nhật từng bài học / từng câu), làm được khi mất mạng rồi đồng bộ lại. Chuyển dữ liệu `localStorage` hiện có lên tài khoản ở lần đăng nhập đầu | `store.js`, `itts-exam-*`, `itts-mock-*` |
 | 6 | Gom Phản ánh, Đăng ký thi, hồ sơ về máy chủ | Phản ánh gửi API (kèm vị trí bài); admin đọc từ API thay vì cùng trình duyệt; thông báo khi trạng thái đổi | `report.js` (`save()`), `examreg.js`, `admin.js` |
 | 7 | Xuất bản nội dung qua API | Thay việc tải và thay tay `content-data.js` bằng lưu nội dung trên máy chủ có phiên bản, duyệt trước khi xuất bản, quay lại bản cũ. Bản nháp dùng chung giữa các admin (không còn theo từng trình duyệt) | `src/js/content.js`, `admin.js` (Xuất bản), `studio.js` |
 | 8 | Hạ tầng triển khai | **Đã có (16/12/2026):** web giới thiệu ở `thetutors.edu.vn` (Vercel, HTTPS), CI `smoke-test` + tự đưa app sang Pages, CI web tự đăng Vercel, CI build + smoke admin Next.js ([03, mục 5a](03-mo-ta-van-hanh.md)). **Còn lại:** dev cài 3 secret Vercel và sửa DNS `127.0.0.1`; đưa app lên `app.thetutors.edu.vn` và admin Next.js lên `admin.thetutors.edu.vn` (sau khi có đăng nhập), thôi dùng nhánh `hwxu91` / artifact làm nơi chạy chính; môi trường staging (Vercel Preview), sao lưu CSDL, giám sát lỗi (Sentry…) | `.github/workflows/ci.yml`, `scripts/build.sh`, `scripts/*-test.js` |
@@ -64,10 +64,10 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 12 | Hỏi Mentor thật (cả nút Hỏi Mentor câu này) | Đang chạy thử bằng Apps Script (`scripts/apps-script/mentor.gs`, [08](08-huong-dan-noi-zoom-chay-thu.md)). Bản chính thức: hàng chờ Mentor qua Zoom + tin nhắn hỏi Mentor + cộng bù lên máy chủ (Supabase + Realtime), nhúng Zoom Meeting SDK, trừ buổi Mentor theo ngày ở máy chủ (`mentor_days`), nhận webhook vào/ra phòng của Zoom, đọc tên cuộc họp làm tên mentor; báo đến lượt cả khi học viên đã đóng app (Web Push hoặc Zalo ZNS; hiện chỉ báo khi app còn mở, kể cả ở tab khác). Đặc tả đầy đủ: [07 Đặc tả Mentor Zoom](07-dac-ta-mentor-zoom.md) | `mentorq.js`, `views/mentor.js`, `admin.js` (`mentorQ`), `lesson.js` (`notes`), `mistakes.js`, `wbook.js`, `account.js`, `tutor.js` |
 | 13 | Thông báo nhắc học | Web push / email / Zalo OA: nhắc giữ streak, việc hôm nay trong Lộ trình, sắp hết hạn gói, đổi trạng thái hồ sơ thi, sắp tới ngày thi | `plan.js`, `streak.js`, `bubble.js` (đang có logic tình huống) |
 | 14 | Quản lý lịch thi | Công cụ cập nhật lịch thi định kỳ (nhập tay có người duyệt, ghi nguồn); tự ẩn đợt hết hạn nộp | `src/js/data/examreg.js`, admin mục Lịch thi |
-| 15 | Báo cáo cho trung tâm | Tổng quan: học viên hoạt động, tỉ lệ hoàn thành buổi, điểm yếu theo dạng câu, doanh thu, phản ánh tồn | `admin.js` (Tổng quan hiện đọc dữ liệu một máy) |
+| 15 | Báo cáo cho trung tâm | Tổng quan: học viên hoạt động, tỉ lệ hoàn thành bài học, điểm yếu theo dạng câu, doanh thu, phản ánh tồn | `admin.js` (Tổng quan hiện đọc dữ liệu một máy) |
 | 15a | **Trước khi mở bán thật: tắt mã ITTs giảm 100%** (anh đồng ý 22/12/2026) | Mã ITTs đang bật để anh dùng thử; ai xem mã nguồn app cũng thấy được. Trước khi bán thật phải tắt mã này. Khi có máy chủ: mã giảm giá phải kiểm ở máy chủ (máy chủ giữ danh sách mã, trừ tiền và ghi đơn), không để danh sách mã trong mã nguồn app | `src/js/account.js` (mã giảm giá), `checkout.js`, admin mục mã giảm giá |
 | 15b | Early bird phía máy chủ | Hiện app tự tính giá Early bird theo đồng hồ của máy người mua (`A.early`, `A.orderCalc`). Khi nối thanh toán thật, máy chủ phải tự kiểm khung giờ `A.EARLY` (giờ máy chủ), giới hạn mỗi tài khoản một lần mỗi khóa và ghi đơn 0đ để chống chỉnh giờ máy hay mở nhiều tài khoản. | `src/js/account.js` (`A.early`), `src/js/views/checkout.js` |
-| 15c | Trọn bộ, nâng cấp, quà tặng phía máy chủ | Chỉ cần khi bật lại cách bán cũ; từ 22/12/2026 app chỉ bán theo mục tiêu và số tháng. App tự tính giá nâng cấp (`A.bundleQuote`: giá Trọn bộ trừ số đã trả cho khóa lẻ còn hạn cùng kỳ thi), mở cả lộ trình, quà (buổi Mentor, module), Mentor chờ bắt đầu (`S.mentor.pend`) ngay trên trình duyệt. Khi có máy chủ: tính lại giá nâng cấp từ đơn đã thanh toán thật, cấp quyền cả lộ trình với một hạn chung, lưu quà và Mentor chờ trong tài khoản; kiểm hạn 6 tháng của buổi Mentor; quy trình đổi khóa trong 7 ngày (chưa học quá 3 buổi) cho nhân viên | `account.js`, `checkout.js` |
+| 15c | Trọn bộ, nâng cấp, quà tặng phía máy chủ | Chỉ cần khi bật lại cách bán cũ; từ 22/12/2026 app chỉ bán theo mục tiêu và số tháng. App tự tính giá nâng cấp (`A.bundleQuote`: giá Trọn bộ trừ số đã trả cho khóa lẻ còn hạn cùng kỳ thi), mở cả lộ trình, quà (buổi Mentor, module), Mentor chờ bắt đầu (`S.mentor.pend`) ngay trên trình duyệt. Khi có máy chủ: tính lại giá nâng cấp từ đơn đã thanh toán thật, cấp quyền cả lộ trình với một hạn chung, lưu quà và Mentor chờ trong tài khoản; kiểm hạn 6 tháng của buổi Mentor; quy trình đổi khóa trong 7 ngày (chưa học quá 3 bài) cho nhân viên | `account.js`, `checkout.js` |
 
 ## P2: Chất lượng học và thi
 
@@ -81,13 +81,13 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 21 | Kiểm thử và chất lượng mã | Thêm test đơn vị cho logic chấm, quy đổi điểm, lộ trình; test API; chuyển dần sang module ES / TypeScript nếu đội muốn | `scripts/` |
 | 22b | Đoạn nghe theo thời gian audio | Khi có file audio thật: lưu mốc thời gian từng câu trong lời thoại, tô câu đang phát và câu chứa đáp án khi xem lại (giống đoạn liên quan của bài Đọc) | `src/js/rl.js`, `views/mock.js`, `views/practice.js` |
 | 22c | Question template phía máy chủ | Theo đặc tả: một bảng `questions` (`question_type` + `payload` JSONB, `parent_id` cho PASSAGE), API trả câu theo bài; import Excel/CSV ở máy chủ (định dạng giống file mẫu của trình soạn, `src/admin/import-parse.js`); nút TTS sinh file audio thật thay giọng trình duyệt; chấm Đọc to (AUDIO_RESPONSE) bằng dịch vụ nhận giọng nói ở máy chủ thay Web Speech API (hiện chỉ chạy trên Chrome/Edge, gửi giọng đến dịch vụ của trình duyệt). Chuyển dữ liệu: `node scripts/import-content.js <file> --spec` xuất đúng JSON đặc tả | `src/js/qt.js` (`toSpec`, `fromSpec`), `scripts/import-content.js` |
-| 22 | Tiếp cận và hiệu năng | Kiểm tra trợ năng (bàn phím, đọc màn hình), tách gói tải theo trang (bản đóng gói hiện ~5,1 MB JS, ~1,2 MB khi nén gzip, phần lớn là nội dung buổi học 8 khóa VSTEP và APTIS: nên tách `data/sessions-*.js` ra khỏi gói chính, tải theo khóa khi mở, hoặc đưa nội dung lên API), tối ưu ảnh | `scripts/build.sh`, `src/js/data/sessions-*.js` |
+| 22 | Tiếp cận và hiệu năng | Kiểm tra trợ năng (bàn phím, đọc màn hình), tách gói tải theo trang (bản đóng gói hiện ~5,1 MB JS, ~1,2 MB khi nén gzip, phần lớn là nội dung bài học 8 khóa VSTEP và APTIS: nên tách `data/sessions-*.js` ra khỏi gói chính, tải theo khóa khi mở, hoặc đưa nội dung lên API), tối ưu ảnh | `scripts/build.sh`, `src/js/data/sessions-*.js` |
 
 ## P3: Mở rộng
 
 | # | Việc | Mô tả |
 |---|---|---|
-| 23 | Nội dung còn thiếu | Đã có bài thật từ OLMS (22/12/2026): Pre-VSTEP 24 buổi, VSTEP B1 27, VSTEP B2 30, APTIS A2 24, APTIS B1 10. Còn: các buổi OLMS chưa nhập xong, hai khóa cấp tốc, phần lớn buổi TOEIC, bài mẫu đầy đủ cho đề thi thử. OLMS có thêm thì `olms.yml` tự lấy về. |
+| 23 | Nội dung còn thiếu | Đã có bài thật từ OLMS (22/12/2026): Pre-VSTEP 24 bài, VSTEP B1 27, VSTEP B2 30, APTIS A2 24, APTIS B1 10. Còn: các bài OLMS chưa nhập xong, hai khóa cấp tốc, phần lớn bài học TOEIC, bài mẫu đầy đủ cho đề thi thử. OLMS có thêm thì `olms.yml` tự lấy về. |
 | 24 | Ứng dụng di động | PWA (cài lên màn hình chính, học ngoại tuyến) rồi cân nhắc app gốc |
 | 25 | Lớp học và giáo viên | Giáo viên xem tiến độ lớp, giao bài, nhận xét |
 | 26 | Đa ngôn ngữ giao diện | Tách chuỗi tiếng Việt ra file ngôn ngữ nếu cần |
@@ -121,21 +121,21 @@ Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà 
 
 
 ## Bộ sưu tập danh hiệu (13/12/2026)
-- Khi có đăng nhập: lưu `titles` (ngày nhận, danh hiệu đang đeo) theo tài khoản trên máy chủ; máy chủ nên tự xét điều kiện khi ghi nhận buổi xong / kết quả thi thử để danh hiệu không phụ thuộc trình duyệt.
+- Khi có đăng nhập: lưu `titles` (ngày nhận, danh hiệu đang đeo) theo tài khoản trên máy chủ; máy chủ nên tự xét điều kiện khi ghi nhận bài xong / kết quả thi thử để danh hiệu không phụ thuộc trình duyệt.
 - Khi có trang công khai cho học viên: ảnh chia sẻ có thể kèm link giới thiệu (hiện chỉ là ảnh).
 - Có thể thêm điều kiện mới (chuỗi ngày học, số từ đã thuộc, điểm Viết/Nói khi có chấm thật) bằng cách thêm mã vào `A.TITLE_RULES` và nhánh trong `prog()` của `src/js/titles.js`.
 
 ## Ưu đãi mua thêm khóa (13/12/2026)
 - Hạn đếm ngược đang lưu trên máy học viên (localStorage). Khi có tài khoản thật: lưu thời điểm bắt đầu ưu đãi trên máy chủ theo học viên, và máy chủ kiểm lại giá giảm khi tạo đơn (không tin giá gửi từ trình duyệt).
 - Quyết định với trung tâm: hết hạn thì ẩn hẳn (đang làm vậy) hay mở lại đợt mới sau một thời gian.
-## Mở trước buổi/phần chưa tới lượt (13/12/2026)
-- Mốc 90% giờ chỉ là gợi ý: học viên đã mua khóa tự mở được buổi/phần bất kỳ (nút Mở trên thẻ buổi, hỏi nhẹ một câu). Danh sách buổi đã tự mở lưu trong `openSes` trên máy học viên; khi có backend cần lưu theo tài khoản để đổi máy không mất.
-- Khi có backend: kiểm quyền mở buổi theo việc đã mua khóa (không theo % đúng), API trả về nội dung buổi kể cả khi buổi trước chưa đạt.
-- Báo cáo cho trung tâm (tùy chọn): đếm số học viên mở trước và buổi hay bị bỏ qua, để xem buổi nào quá khó hoặc quá dễ.
+## Mở trước bài học/phần chưa tới lượt (13/12/2026)
+- Mốc 90% giờ chỉ là gợi ý: học viên đã mua khóa tự mở được bài học/phần bất kỳ (nút Mở trên thẻ bài học, hỏi nhẹ một câu). Danh sách bài đã tự mở lưu trong `openSes` trên máy học viên; khi có backend cần lưu theo tài khoản để đổi máy không mất.
+- Khi có backend: kiểm quyền mở bài học theo việc đã mua khóa (không theo % đúng), API trả về nội dung bài học kể cả khi bài trước chưa đạt.
+- Báo cáo cho trung tâm (tùy chọn): đếm số học viên mở trước và bài học hay bị bỏ qua, để xem bài nào quá khó hoặc quá dễ.
 
 ## Audit 13/12/2026: việc cố ý để lại
 
-- **Gói JS 5,5 MB (1,4 MB nén)**: gần 4 MB là nội dung buổi học của 8 khóa nạp ngay khi mở app. Tải trên máy dev nhanh, nhưng 4G yếu mất vài giây lần đầu. Muốn nhẹ hơn cần tách nội dung từng khóa ra file riêng và nạp khi mở khóa đó; nhiều chỗ (tiến độ, danh hiệu, lộ trình, nhà tiên tri) đang đọc nội dung mọi khóa một cách đồng bộ nên phải đổi sang nạp bất đồng bộ. Khi có máy chủ thật thì nội dung lấy qua API theo khóa, việc này tự giải quyết. Chưa làm trong bản demo vì rủi ro vỡ nhiều trang.
+- **Gói JS 5,5 MB (1,4 MB nén)**: gần 4 MB là nội dung bài học của 8 khóa nạp ngay khi mở app. Tải trên máy dev nhanh, nhưng 4G yếu mất vài giây lần đầu. Muốn nhẹ hơn cần tách nội dung từng khóa ra file riêng và nạp khi mở khóa đó; nhiều chỗ (tiến độ, danh hiệu, lộ trình, nhà tiên tri) đang đọc nội dung mọi khóa một cách đồng bộ nên phải đổi sang nạp bất đồng bộ. Khi có máy chủ thật thì nội dung lấy qua API theo khóa, việc này tự giải quyết. Chưa làm trong bản demo vì rủi ro vỡ nhiều trang.
 - **“Question template”** trong trình soạn và báo cáo admin: giữ nguyên vì là thuật ngữ trong tài liệu đặc tả và là tiêu đề cột trong file Excel nhập câu (import-parse.js đọc theo tên cột). Menu admin gọi là “Dạng câu hỏi”; nếu muốn đổi chữ trong trình soạn cần đổi cùng lúc tên cột nhập và hướng dẫn nhập.
 - **Khối “Đi nhanh tới” ở Tổng quan admin** lặp lại menu trái: giữ vì trên điện thoại menu trái ẩn, đây là lối vào nhanh nhất.
 - **Ô thời hạn ở cả Trang chủ và Hồ sơ**: cùng một khối dùng chung (A.accountCard / A.accountTable); Trang chủ là chỗ nhắc, Hồ sơ là chỗ quản lý có thêm danh sách đã mua. Giữ cả hai.
@@ -160,14 +160,14 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 ## Bắt buộc: Mentor trả lời trong app (15/12/2026)
 
 - **Mentor trả lời ngay trong app** (anh đã chốt, web và fanpage ghi "ngay trong app"). Cách làm đã chốt 15/12: **hàng chờ gặp Mentor qua Zoom trong 2 khung giờ mỗi ngày + tin nhắn hỏi Mentor ngoài giờ**; giao diện app, admin và luật chạy đã có. **Đang chạy thử với Zoom thật qua Google Apps Script** (`scripts/apps-script/mentor.gs`, cách nối ở [08](08-huong-dan-noi-zoom-chay-thu.md)): đủ để mở cho học viên thật số ít. Bản chính thức (Vercel + Supabase, Zoom webhook, thông báo đẩy) làm theo [07 Đặc tả Mentor Zoom](07-dac-ta-mentor-zoom.md) trước khi mở rộng. Đã có:
-  - Câu hỏi và bài ngắn của học viên (kèm vị trí: khóa, buổi, phần, câu) lên máy chủ chạy thử. Kênh "Nhắn cho Tutor" cũ (chỉ lưu trên máy) đã bỏ: bấm bé ở góc dưới mở hộp Hỏi Mentor, tin cũ tự chuyển thành câu hỏi gửi Mentor.
+  - Câu hỏi và bài ngắn của học viên (kèm vị trí: khóa, bài học, phần, câu) lên máy chủ chạy thử. Kênh "Nhắn cho Tutor" cũ (chỉ lưu trên máy) đã bỏ: bấm bé ở góc dưới mở hộp Hỏi Mentor, tin cũ tự chuyển thành câu hỏi gửi Mentor.
   - Mentor trả lời tin nhắn hỏi ở Cổng Mentor › Điều hành buổi; học viên thấy câu trả lời ở trang Hỏi Mentor. Còn thiếu: thông báo đẩy khi có trả lời mới (bản chính thức).
   - Quyền: nhắn hỏi Mentor không giới hạn khi có gói Mentor trả phí còn hạn; chưa có gói thì theo số câu thử (`freeAsks`, tính cả Hỏi thêm); buổi quà Trọn bộ chỉ dùng gặp Zoom. Buổi Mentor dùng trong `validMonths` tháng (mặc định 6).
-  - Máy chủ thật phải kiểm lại quyền (gói, số câu thử, hạn buổi) thay vì tin app, vì bản chạy thử tính quyền trên máy học viên.
+  - Máy chủ thật phải kiểm lại quyền (gói, số câu thử, hạn bài) thay vì tin app, vì bản chạy thử tính quyền trên máy học viên.
 
 ## Audit vòng 4: việc phía máy chủ (15/12/2026)
 
-- **Chặn bài theo quyền ở máy chủ:** app đã chặn ở giao diện (`A.sessionOpen`), nhưng nội dung buổi vẫn nằm trong file JS. Bản thật cần API trả nội dung buổi chỉ khi tài khoản có khóa còn hạn hoặc là buổi học thử (`RULES.trialSes`).
+- **Chặn bài theo quyền ở máy chủ:** app đã chặn ở giao diện (`A.sessionOpen`), nhưng nội dung bài học vẫn nằm trong file JS. Bản thật cần API trả nội dung bài học chỉ khi tài khoản có khóa còn hạn hoặc là bài học thử (`RULES.trialSes`).
 - **Giá chốt và giữ đơn ở máy chủ:** đơn tạo ra ghi giá tại thời điểm tạo và hạn giữ (`holdMins`); cổng thanh toán chỉ nhận đúng số tiền đó trước hạn giữ, quá hạn thì hủy đơn.
 - **Đơn ghi ở máy chủ:** bản demo đã đọc lại giữa các tab, bản thật lưu đơn và quyền ở máy chủ, không dựa vào localStorage.
 
@@ -246,8 +246,8 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 - **Giờ xác nhận đơn chuyển khoản, chờ anh cho giờ:** ô `CONTACT.hours` (admin › Liên hệ) đang trống nên thẻ đơn đang chờ không nói giờ làm việc.
 
 ## Mentor tự giao bài, không qua xuất bản (đề xuất 23/12/2026, chưa làm)
-Hiện bài thầy giao nằm trong nội dung buổi học (`S.tasks`), phải xuất bản mới tới học viên, nên giáo viên không giao được bài trong ngày. Cách làm:
-1. `bai.gs`: thêm tab `Bai giao` (mã, khóa, buổi, tên, đề, link, người giao, lúc, đã gỡ); `mentor_bai_tput`, `tdel` cần mật khẩu quản trị hoặc mã riêng của Mentor (không nhận mã dùng thử), `tlist` cho học viên đọc theo khóa.
+Hiện bài thầy giao nằm trong nội dung bài học (`S.tasks`), phải xuất bản mới tới học viên, nên giáo viên không giao được bài trong ngày. Cách làm:
+1. `bai.gs`: thêm tab `Bai giao` (mã, khóa, bài học, tên, đề, link, người giao, lúc, đã gỡ); `mentor_bai_tput`, `tdel` cần mật khẩu quản trị hoặc mã riêng của Mentor (không nhận mã dùng thử), `tlist` cho học viên đọc theo khóa.
 2. `src/js/homework.js`: `tasks(S)` ghép bài trong nội dung với bài từ máy chủ, giữ bản tải gần nhất trên máy để mất mạng vẫn thấy; trang gom bài và số trên mục lục dùng chung hàm này.
 3. `src/admin/homework.js`: nút Giao bài ở Bài học viên nộp (chọn khóa, buổi, tên, đề), có ở cả quản trị và Cổng Mentor; gỡ bài đã có người nộp thì chỉ ẩn, không xóa bài nộp.
 4. Quyết trước khi làm: giao cho cả khóa hay từng nhóm học viên (app chưa có lớp), và bài giao muộn có hiện ở buổi đã học xong không.
@@ -261,9 +261,9 @@ Hiện bài thầy giao nằm trong nội dung buổi học (`S.tasks`), phải 
 - Trang chặng TOEIC trên máy tính: ba nút cùng hàng bị tràn.
 - Số câu sai ở Trang chủ và trong Sổ câu sai lệch nhau, bấm vào mở sai thẻ.
 - Khả năng đạt: nói rõ mới tính từ Nghe và Đọc.
-- Khách quay lại chưa được mời học tiếp buổi học thử đang dở.
+- Khách quay lại chưa được mời học tiếp bài học thử đang dở.
 - Trạng thái Mentor còn hai cách nói.
-- Tranh trong thi thử không tải được thì chưa có nút Tải lại như trong buổi học.
+- Tranh trong thi thử không tải được thì chưa có nút Tải lại như trong bài học.
 - Ngưỡng xếp trình độ đầu vào (5/10 là A2) cần giáo viên xem lại.
 
 **Quản trị**

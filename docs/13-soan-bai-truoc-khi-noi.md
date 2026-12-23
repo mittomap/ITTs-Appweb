@@ -10,7 +10,7 @@ Người tự học thường cần viết trước rồi mới nói. Chỗ so�
 
 Câu hỏi → Gợi ý triển khai → **Soạn bài** → Thanh ghi âm → Tự chấm → Nút Xong.
 
-- Có: câu Speaking trong buổi học, Tả tranh, phần Nói ở Luyện tập không Bộ đếm và đề Tổng hợp.
+- Có: câu Speaking trong bài học, Tả tranh, phần Nói ở Luyện tập không Bộ đếm và đề Tổng hợp.
 - Không có: Thi thử, Luyện tập có Bộ đếm (giữ như đi thi), câu đọc to và Shadowing (đã có sẵn chữ).
 
 ## Các trạng thái
@@ -26,7 +26,7 @@ Chưa viết gì mà bấm ghi âm thì trạng thái 3 không hiện khối nà
 
 ## Quy tắc
 
-- **Lưu:** sau 0,4 giây ngừng gõ, khi rời trang và khi bấm nút. Khóa theo câu hỏi (mã buổi + băm nội dung câu), không theo số thứ tự, để thêm bớt câu không lệch bài. OLMS nên dùng `user_id + question_id`. Tối đa 4.000 ký tự.
+- **Lưu:** sau 0,4 giây ngừng gõ, khi rời trang và khi bấm nút. Khóa theo câu hỏi (mã bài học + băm nội dung câu), không theo số thứ tự, để thêm bớt câu không lệch bài. OLMS nên dùng `user_id + question_id`. Tối đa 4.000 ký tự.
 - **Chèn gợi ý:** nối vào cuối, không đè chữ đã viết. Gợi ý tiếng Anh bỏ dấu "…" cuối để viết tiếp. Gợi ý tiếng Việt thành nhãn "Ý: ", khi nói hiện chữ nhỏ và không tính vào số từ.
 - **Thời gian nói ước lượng:** số từ / 110 từ mỗi phút. Vượt giới hạn 15% thì ghi "hơi dài", không chặn.
 - **Chỉ viết, chưa nói:** nút Xong mở khi phần tự viết (không tính gợi ý) đạt 40% số từ nói hết giờ, tối thiểu 8, tối đa 60 từ. Nút ghi "Viết xong, xem bài mẫu". Sau đó app nhắc còn chưa ghi âm và vẫn cho bấm nói.

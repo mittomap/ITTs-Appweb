@@ -8,7 +8,7 @@
    - admin   mã trang quản trị cho Cổng Mentor (gộp src/admin/*.js trong admin.html)
    Tên gói → gói nào cần cho trang nào, tải, thử lại, màn chờ: src/js/sessionsload.js. In ra: danh sách "<mã khóa>=<tên gói>" cho window.ITTS_GOI. */
 const fs = require('fs'), vm = require('vm'), path = require('path');
-const out = process.argv[2], W = (n, s) => fs.writeFileSync(path.join(out, n + '.src.js'), s), R = (f) => fs.readFileSync(f, 'utf8');
+const out = process.argv[2], W = (n, s) => fs.writeFileSync(path.join(out, n + '.src.js'), s), CB = require('./chu-bai.js') /* nội dung bài: Buổi 5 (chữ OLMS) thành Bài học 5 */, R = (f) => (CB.la(f) ? CB.doi(fs.readFileSync(f, 'utf8')) : fs.readFileSync(f, 'utf8'));
 /* File mã, dữ liệu để sang gói sau. Điều kiện: không file nào ở gói mở đầu cần tới lúc khởi động hay lúc vẽ các trang không phải chờ (A.goiCan trong sessionsload.js).
    Thêm file vào đây thì chạy node scripts/goi-test.js. Dữ liệu có trong CONTENT_KEYS (content.js) phải kể thêm ở A.GOI_SAU_KEYS bên dưới */
 const SAU = ['data/admin-tour', 'data/guidebook', 'data/guidebook-shots', 'data/assist', 'views/practice', 'views/mix', 'views/vtopics', 'views/mock', 'views/mock-a2', 'views/mentor', 'views/afi',

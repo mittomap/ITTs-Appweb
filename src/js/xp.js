@@ -9,7 +9,7 @@
   const EARN = () => { const x = A.xpRule; return [
     ['book', 'Bài học', 'mỗi hoạt động đúng', '+' + x('right')],
     ['flameO', 'Combo', 'từ 3 hoạt động đúng liên tiếp, mỗi câu', '+' + x('combo')],
-    ['cap', 'Xong buổi học', 'gửi tự đánh giá', '+' + x('session')],
+    ['cap', 'Xong bài học', 'gửi tự đánh giá', '+' + x('session')],
     ['test', 'Luyện Đọc, Nghe', 'mỗi câu đúng', '+' + x('practiceQ')],
     ['pen', 'Luyện Viết, Nói', 'nộp xong bài', '+' + x('practiceSubmit')],
     ['boltO', 'Luyện nhanh 5 phút', 'xong lượt, thưởng thêm', '+' + x('drillBonus')],

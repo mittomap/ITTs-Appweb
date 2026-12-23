@@ -30,7 +30,7 @@ Không gõ tay giá, số điện thoại, quy định đổi trả trong câu t
 - Mỗi câu trong đoạn chat ghi kèm `ex` (kỳ thi), `goal` (đầu ra), `cid` (chặng). Thứ tự lấy kỳ thi: tên trong câu hỏi (hoặc mức điểm TOEIC) → kỳ thi đang nói trong chat → tab đang sáng, kỳ thi đã mua hay đã tự chọn (`A.assistExamHere`). Người dùng tự bấm đổi tab thì từ đó theo tab mới. Nhắc nhiều kỳ thi một lúc, hay hỏi B1, B2 sau TOEIC thì coi như chưa rõ.
 - Chưa rõ kỳ thi mà bấm nút cần kỳ thi: bé hỏi lại, **không tự mở VSTEP**. `A.guestExam()` luôn trả về một kỳ thi (VSTEP nếu khách chưa chọn), nên muốn biết khách đã tự chọn chưa thì dùng `A.guestPicked()`; đổi kỳ thi của khách thì gọi `A.setGuestExam()`.
 - Mở trang xong phải kiểm trang đúng kỳ thi rồi mới báo "Mình vừa mở...". Không đúng thì nói chưa mở được, để lại nút. Trang mới có tab kỳ thi: thêm vào `PAGE` (cách đặt kỳ thi, cách nhận ra trang đúng).
-- Số buổi nói với học viên lấy từ `A.sesTx(khóa)` (đếm bài đang có), không lấy thẳng `sessions` là số dự kiến.
+- Số bài nói với học viên lấy từ `A.sesTx(khóa)` (đếm bài đang có), không lấy thẳng `sessions` là số dự kiến.
 
 ## Dữ liệu, riêng tư
 

@@ -25,7 +25,7 @@
     }));
     return out;
   };
-  const srcName = (v) => v.topic ? 'Chủ đề ' + v.topic : 'Buổi ' + v.sno;
+  const srcName = (v) => v.topic ? 'Chủ đề ' + v.topic : 'Bài ' + v.sno;
   const known = () => (store.get().vocab = store.get().vocab || {});
 
   A.views.vocabMine = () => {
@@ -43,7 +43,7 @@
       const L = list();
       if (!L.length) return `<div class="card pad empty">${cam('happy', 64)}<p>Không có từ nào khớp. Bạn thử bỏ bớt bộ lọc nhé.</p></div>`;
       if (mode === 'cards') {
-        idx = Math.min(idx, L.length - 1); const v = L[idx], art = A.wordArt(v.w, v.topic || 'Buổi ' + v.sno);
+        idx = Math.min(idx, L.length - 1); const v = L[idx], art = A.wordArt(v.w, v.topic || 'Bài ' + v.sno);
         return `<div class="vflash-wrap"><button class="vflash${flipped ? ' on' : ''}${art.own ? '' : ' fc-topic'}" ${A.cardBg(art)} data-flip aria-label="Lật thẻ">
             <span class="f-front"><i class="vf-wm" aria-hidden="true">${art.pic}</i><i class="vf-pic" aria-hidden="true">${art.pic}</i><small>${esc(v.topic ? srcName(v) : srcName(v) + " · " + v.stitle)}</small><b>${esc(v.w)}</b><em>Bấm để xem nghĩa</em></span>
             <span class="f-back"><b>${esc(v.m)}</b>${v.ex ? `<small>${esc(v.ex)}</small>` : ''}</span></button>
@@ -59,7 +59,7 @@
       title: 'Sổ tay từ vựng', crumb: ['#/module/tu-vung', 'Bộ sưu tập từ vựng'], edit: () => '#/tu-theo-chu-de',
       html() {
         const all = A.vocabList(), k = all.filter((v) => known()[v.w]).length, pct = all.length ? Math.round(k / all.length * 100) : 0;
-        return `${A.pageHead({ lead: `<div class="ring" style="--p:${pct}"><span>${pct}%</span></div>`, eyebrow: 'Từ vựng của bạn', title: `${k}/${all.length} từ đã thuộc`, sub: 'Đây là từ trong các buổi học và các chủ đề hay gặp trong đề. Bạn bấm loa để nghe và đánh dấu từ đã thuộc để ôn phần còn lại.' })}
+        return `${A.pageHead({ lead: `<div class="ring" style="--p:${pct}"><span>${pct}%</span></div>`, eyebrow: 'Từ vựng của bạn', title: `${k}/${all.length} từ đã thuộc`, sub: 'Đây là từ trong các bài học và các chủ đề hay gặp trong đề. Bạn bấm loa để nghe và đánh dấu từ đã thuộc để ôn phần còn lại.' })}
           <div class="v-mode"><div class="sh-seg v-seg" role="tablist" aria-label="Cách xem">${[['list', 'Danh sách'], ['cards', 'Flashcard']].map((m) => `<button role="tab" data-mode="${m[0]}" aria-selected="${mode === m[0]}">${m[1]}</button>`).join('')}</div></div>
           <div class="row v-tools">
             <div class="filters" role="group" aria-label="Lọc">${[['all', 'Tất cả', all.length], ['learning', 'Đang học', all.length - k], ['known', 'Đã thuộc', k]].map((f) => `<button data-filter="${f[0]}" aria-pressed="${filter === f[0]}">${f[1]} <small>${f[2]}</small></button>`).join('')}</div>
@@ -84,10 +84,10 @@
   /* ---------- Tập viết: chép theo mẫu ---------- */
   A.copyTexts = () => {
     const out = [];
-    A.vocabList().filter((v) => v.ex).forEach((v, i) => out.push({ id: 'ex' + i, lv: 'short', title: v.w, sub: v.sno ? 'Buổi ' + v.sno : 'Topic ' + (v.topic || ''), text: v.ex }));
+    A.vocabList().filter((v) => v.ex).forEach((v, i) => out.push({ id: 'ex' + i, lv: 'short', title: v.w, sub: v.sno ? 'Bài ' + v.sno : 'Topic ' + (v.topic || ''), text: v.ex }));
     A.VSTEP_SESSIONS.forEach((s) => s.parts.forEach((p) => p.pages.forEach((q, gi) => {
-      if (q.kind === 'speak' && q.sample) out.push({ id: s.id + 'sp' + gi, lv: 'para', title: 'Đoạn nói mẫu', sub: 'Buổi ' + s.no + ' · ' + s.title, text: q.sample });
-      if (q.kind === 'write' && q.sample) out.push({ id: s.id + 'wr' + gi, lv: 'essay', title: 'Bài viết mẫu', sub: 'Buổi ' + s.no + ' · ' + s.title, text: q.sample });
+      if (q.kind === 'speak' && q.sample) out.push({ id: s.id + 'sp' + gi, lv: 'para', title: 'Đoạn nói mẫu', sub: 'Bài ' + s.no + ' · ' + s.title, text: q.sample });
+      if (q.kind === 'write' && q.sample) out.push({ id: s.id + 'wr' + gi, lv: 'essay', title: 'Bài viết mẫu', sub: 'Bài ' + s.no + ' · ' + s.title, text: q.sample });
     })));
     (A.COPY_EXTRA || []).forEach((x, i) => out.push({ id: 'x' + i, lv: x.lv, title: x.title, sub: 'Mẫu câu VSTEP', text: x.text }));
     return out;

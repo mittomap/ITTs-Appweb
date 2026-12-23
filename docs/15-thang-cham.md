@@ -14,8 +14,8 @@ Chốt 23:30 ngày 22/12/2026, trước lần chấm đầu. Không đổi giữ
 | 6. Tin cậy | Có con số vênh nhau, lời hứa không có người làm | Không vênh, còn chỗ thiếu bằng chứng hay thiếu người chịu trách nhiệm | Mọi con số khớp, lời hứa nào cũng có người và giờ, điều chưa có thì nói rõ là chưa |
 | 7. Điện thoại | Phải phóng to, chữ hay nút bị che | Dùng được, có màn phải cuộn nhiều hay chật | Một tay làm hết, nút chính trong màn đầu, chữ to 130% vẫn không vỡ |
 | 8. Tốc độ | Hơn 5 giây mới dùng được trên máy yếu, mạng chậm | 3 đến 5 giây; bấm có trễ | Dưới 3 giây thấy nội dung, bấm phản hồi dưới 0,2 giây, mất mạng không mất bài |
-| 9. Nội dung bài | Có câu sai, đáp án sai hoặc giải thích không giúp gì | Đúng, giải thích hiểu được, có buổi còn mỏng | Đúng dạng đề thật, giải thích nói vì sao đúng và vì sao sai, đủ bài để đạt mức đã nói |
-| 10. Trọn hành trình | Có chỗ đứt, phải tự tìm đường | Đi hết được, có chỗ không biết chờ ai | Từ khách lạ tới buổi học đầu và hôm sau quay lại, bước nào cũng biết bước kế |
+| 9. Nội dung bài | Có câu sai, đáp án sai hoặc giải thích không giúp gì | Đúng, giải thích hiểu được, có bài còn mỏng | Đúng dạng đề thật, giải thích nói vì sao đúng và vì sao sai, đủ bài để đạt mức đã nói |
+| 10. Trọn hành trình | Có chỗ đứt, phải tự tìm đường | Đi hết được, có chỗ không biết chờ ai | Từ khách lạ tới bài học đầu và hôm sau quay lại, bước nào cũng biết bước kế |
 
 Tốc độ đo bằng máy (`node scripts/toc-do.js`: máy chậm 4 lần, mạng 3G nhanh), không chấm theo cảm giác.
 
@@ -77,13 +77,13 @@ Tốc độ đo bằng máy (`node scripts/toc-do.js`: máy chậm 4 lần, mạ
 
 Vòng 5 gần như ngang vòng 4: điểm đã chững ở 6,5 đến 8,5. Lỗi vòng 5 đã sửa sau khi chấm, chưa chấm lại.
 
-Vòng 6: Tin cậy của app rớt xuống 5 vì một lỗi thật. APTIS B1 cần gấp thì tư vấn tính theo nhịp nhanh 16 buổi, mua xong Lộ trình lại xếp 24 buổi và báo không kịp. Đã sửa: chặng nhịp nhanh được mở cùng gói và là chặng học, quét 96 trường hợp không còn lệch, có bài kiểm trong `van-hanh-test.js`. Điểm trên là trước khi sửa. Trọn hành trình của web thấp vì người chấm chưa gửi form.
+Vòng 6: Tin cậy của app rớt xuống 5 vì một lỗi thật. APTIS B1 cần gấp thì tư vấn tính theo nhịp nhanh 16 bài, mua xong Lộ trình lại xếp 24 bài và báo không kịp. Đã sửa: chặng nhịp nhanh được mở cùng gói và là chặng học, quét 96 trường hợp không còn lệch, có bài kiểm trong `van-hanh-test.js`. Điểm trên là trước khi sửa. Trọn hành trình của web thấp vì người chấm chưa gửi form.
 
 Vòng 7: lỗi nặng nhất là điểm thi thử hiện khác nhau giữa màn kết quả và Tiến độ, Trang chủ đổi sang TOEIC khi chỉ mở xem, Mentor chấm mà không thấy đề. Đã sửa sau khi chấm (docs/02 mục Sửa sau vòng chấm 7).
 
 Vòng 8: điểm đứng yên so với vòng 7. Lỗi nặng nhất lần này là tài khoản mẫu dựng lại dữ liệu mỗi ngày nên người xem thử mất bài đã làm, Tiến độ ghi chưa thi lần nào ngay sau khi nộp, tư vấn nói vừa kịp mà Lộ trình nói thiếu giờ. Đã sửa sau khi chấm (docs/02 mục Sửa sau vòng chấm 8). Phần lớn lý do chưa lên 9 ở Tin cậy, Trọn hành trình là thứ thật đang thiếu ở bảng dưới.
 
-Tốc độ đo lại 07:45 sáng 23/12 (máy chậm 4 lần, 3G nhanh; máy đo lúc đó còn chạy việc khác): bấm được sau 4,2 giây ở trang khách, 4,3 giây ở Trang chủ học viên, 6,5 giây ở buổi học thử, 6,6 giây ở buổi học và đề luyện, 7,3 giây ở Cổng Mentor.
+Tốc độ đo lại 07:45 sáng 23/12 (máy chậm 4 lần, 3G nhanh; máy đo lúc đó còn chạy việc khác): bấm được sau 4,2 giây ở trang khách, 4,3 giây ở Trang chủ học viên, 6,5 giây ở bài học thử, 6,6 giây ở buổi học và đề luyện, 7,3 giây ở Cổng Mentor.
 
 **Chưa lên được 9 nếu thiếu thứ thật:** 6 Tin cậy (người và giờ xác nhận đơn, tài khoản nhận tiền, giá chính thức, bằng chứng VSTEP, APTIS, TOEIC của giáo viên, lời học viên, ngày mở TOEIC); 9 Bài (video giáo viên và bài TOEIC, ảnh và đề đủ độ dài APTIS, đoạn đọc và bài mẫu VSTEP); 7 Điện thoại (ghi âm trên iPhone thật).
 

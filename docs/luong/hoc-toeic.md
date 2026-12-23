@@ -2,7 +2,7 @@
 
 > Luồng của repo [app]. Bảng chọn luồng, file dùng chung, quy ước giữa các luồng: `docs/00-so-do-tri-thuc.md`. Đổi file, hàm chính của luồng thì sửa file này cùng lần đẩy.
 
-> **Trạng thái 22/12/2026:** đã chạy: kỳ thi, 4 khóa, lộ trình, giá riêng, trình phát video tương tác, trang soạn, bài mẫu có bé giảng: chặng 250-450 Buổi 1 đến 6, Buổi 1 của ba chặng còn lại; 1 đề thi thử 200 câu, 4 đề Tổng hợp. Chờ trung tâm: bài cho các buổi còn lại (video thầy cô quay hoặc bé giảng), chốt giá, số buổi, lộ trình; giáo viên soát đề và bài do AI soạn.
+> **Trạng thái 22/12/2026:** đã chạy: kỳ thi, 4 khóa, lộ trình, giá riêng, trình phát video tương tác, trang soạn, bài mẫu có bé giảng: chặng 250-450 Bài 1 đến 6, Bài 1 của ba chặng còn lại; 1 đề thi thử 200 câu, 4 đề Tổng hợp. Chờ trung tâm: bài cho các bài học còn lại (video thầy cô quay hoặc bé giảng), chốt giá, số buổi, lộ trình; giáo viên soát đề và bài do AI soạn.
 
 ## Anh đã chốt (22/12/2026)
 
@@ -11,7 +11,7 @@
 - **Mọi bài là một video DÀI** (vd. 15 phút, tới 10 điểm chạm), không cắt khúc nhỏ: một link, nhiều đoạn nối tiếp trong `segs`, mỗi đoạn kết thúc bằng một câu hỏi.
 - **Thanh hành trình** ngay dưới video, mỗi điểm chạm một chấm.
 - Từ video sang câu hỏi phải **chuyển êm**, không ngắt gấp. Trả lời xong video chạy tiếp **đúng chỗ dừng, không lùi** (`tvBackSecs` 0).
-- Trước mắt chỉ làm vài buổi mẫu gom đủ tình huống để anh chỉnh, bài chi tiết làm sau.
+- Trước mắt chỉ làm vài bài học mẫu gom đủ tình huống để anh chỉnh, bài chi tiết làm sau.
 - Mọi thứ sửa được trong admin (video, điểm dừng, câu hỏi, nhánh, giá). Giá tạm theo giá thị trường; giá riêng của TOEIC là `priceBy` trong `A.APP_PLANS`, xem `luong/ban-khoa.md` › Giá.
 
 ## File
@@ -19,9 +19,9 @@
 | Thứ | Ở đâu |
 |---|---|
 | Kỳ thi, 4 khóa, giới thiệu, lộ trình, cấu trúc đề | `src/js/data/toeic.js` (`toeic-450` ... `toeic-750`, `COURSES[].format = 'video'`) |
-| Nội dung buổi | `src/js/data/sessions-toeic-<mức>.js` (450: Buổi 1 đến 6; 550, 650, 750: Buổi 1); thêm file thì thêm vào `dev.html` |
+| Nội dung bài học | `src/js/data/sessions-toeic-<mức>.js` (450: Bài 1 đến 6; 550, 650, 750: Bài 1); thêm file thì thêm vào `dev.html` |
 | Trình phát, đường đi, chấm điểm, màn học | `src/js/views/tvideo.js` (`A.tv`); mô tả cấu trúc dữ liệu ở đầu file |
-| Nối vào hệ câu hỏi, buổi học | `qt.js` (dạng `tvideo`, mã `VIDEO_BRANCH`), `views/lesson.js` (`tvKey`, `QX`, `tvagain`) |
+| Nối vào hệ câu hỏi, bài học | `qt.js` (dạng `tvideo`, mã `VIDEO_BRANCH`), `views/lesson.js` (`tvKey`, `QX`, `tvagain`) |
 | Trang soạn | `src/admin/toeic.js` (`A.tvStudio`), nối vào `studio.js` qua biến `TV`; nạp trước `studio.js` trong `admin.html` |
 | Kiểu dáng | khối `tv-` cuối `app.css`; `st-tv*` cuối `studio.css` |
 | Chữ, luật | `settings.js`: `UI_TEXT.tv*`, `RULES.tvPass / tvOkSecs / tvNoSecs / tvBrSecs / tvLoop / tvCueSecs / tvBeat / tvBackSecs`, mẹo `kind:tvideo`; nhãn ô sửa ở `admin.js` |
@@ -42,7 +42,7 @@
 - **Nhịp chuyển**: trước điểm chạm `tvCueSecs` (4) giây hiện "Sắp tới câu n", chấm nhấp nháy; 1,2 giây cuối tiếng nhỏ dần; video dừng, nghỉ `tvBeat` (0,8) giây rồi câu hỏi mới trượt lên (`glide`, chỉ dùng transform; máy tắt chuyển động thì đổi ngay). Chạy tiếp thì tiếng lớn dần. Tua, đổi đoạn phải gọi `volBack()`.
 - **Thanh hành trình** (`drawLine`, `prog`): tính theo mạch chính; đoạn giảng lại không có chấm, câu ở đó ghi "Câu luyện thêm". Bấm chấm đã trả lời thì xem lại đoạn đó, có nút Về chỗ đang học, hết đoạn tự về (`s.ret`), không hỏi lại.
 - **Bấm nhanh** (`q.fast`, `seekTo`, `jump`): ô "Cho phép bấm nhanh" chỉ hiện ở bài bật mục cùng tên trong trang soạn (bài demo), tích sẵn. Bật thì kéo thanh để tua, bấm số để tới vài giây trước câu đó, kể cả chưa trả lời; mũi tên trái phải tua 5 giây; nút Tới câu kế tiếp. Chỗ kéo, vạch đỏ, núm nội suy theo vị trí chấm đang thấy (`pct`, `secAt`), thả ngay trên chấm là tới câu đó. Đã tua mà tới cuối còn câu chưa làm thì chưa có kết quả, không XP, không trừ tim: hiện "Bạn đã làm 1/7 câu" và nút Làm câu còn lại (`skim`). Bài học thật để tắt.
-- **Màn che** (`coverTx`): lúc chưa phát, đang mở, dừng sau khi quay lại, lỗi, làm không cần video đều là nền màu của bé đang chọn (`--acT`) có hình bé, không dùng nền đen hay ảnh bìa YouTube. Góc trái ghi buổi và tên phần (`.tv-tt`); với file mp4 thì tên hiện thêm lúc tạm dừng và 3 giây đầu, với YouTube chỉ hiện trên màn che. Khung video đúng 16:9, phần dư hai bên là nền màu của bé.
+- **Màn che** (`coverTx`): lúc chưa phát, đang mở, dừng sau khi quay lại, lỗi, làm không cần video đều là nền màu của bé đang chọn (`--acT`) có hình bé, không dùng nền đen hay ảnh bìa YouTube. Góc trái ghi bài học và tên phần (`.tv-tt`); với file mp4 thì tên hiện thêm lúc tạm dừng và 3 giây đầu, với YouTube chỉ hiện trên màn che. Khung video đúng 16:9, phần dư hai bên là nền màu của bé.
 - **Khung giữ chiều cao khi hiện kết quả** (`answer`, lớp `gon`): chật thì chỉ để lại đáp án đã chọn và đáp án đúng. Điện thoại: bấm Bắt đầu xem thì khung video lên sát dưới thanh đầu trang (`dinh`), hàng "Cho phép bấm nhanh" nằm dưới khung.
 - Không phủ gì lên trình phát YouTube khi video đang mở (điều khoản YouTube): câu hỏi nằm **dưới** video, video thu nhỏ, tối thiểu cao 200px.
 - Lỗi: mạng chặn, video gỡ hoặc tắt nhúng, khung phát không lên sau 12 giây đều ra màn có Thử lại, Mở trên YouTube, Làm câu hỏi không xem video (đọc ghi chú đoạn).
@@ -51,9 +51,9 @@
 
 ## Bài mẫu (450)
 
-Sáu buổi đều đặt `free: '1'` (ô "Ai được học" ở trang soạn buổi; `A.sesForAll`): ai cũng mở được, kể cả khách.
+Sáu bài học đều đặt `free: '1'` (ô "Ai được học" ở trang soạn bài; `A.sesForAll`): ai cũng mở được, kể cả khách.
 
-| Buổi | Demo gì |
+| Bài học | Demo gì |
 |---|---|
 | 1 | Phần 1: 7 câu, mỗi đáp án một đoạn giải thích riêng (có tiếng, 7 dạng hỏi). Phần 2: mười tình huống nghe Part 2, giải thích riêng bằng chữ |
 | 2 | Mỗi dạng câu hỏi một câu mẫu: có trắc nghiệm kèm audio, lời thoại; kèm tranh |
@@ -62,21 +62,21 @@ Sáu buổi đều đặt `free: '1'` (ô "Ai được học" ở trang soạn b
 | 5 | Part 5 đại từ |
 | 6 | Part 2 câu hỏi Who, What |
 
-Buổi demo có tên bắt đầu bằng `Demo:`. Danh sách buổi ở trang chặng (`pages.js`, `laDemo`) tự gắn nhãn Demo, ghi "Buổi thật sẽ học: ..." lấy từ `A.SYLLABUS`, đếm riêng ở dòng đầu (chữ `sesDemoNote`, `sesDemoTag`, `sesDemoSub`). Có bài thật thì đổi tên buổi, nhãn tự mất. Bấm buổi chưa có bài thì mở trang "Buổi n sắp mở" (`A.views.lessonSoon`).
+Bài học demo có tên bắt đầu bằng `Demo:`. Danh sách bài học ở trang chặng (`pages.js`, `laDemo`) tự gắn nhãn Demo, ghi "Bài học thật sẽ học: ..." lấy từ `A.SYLLABUS`, đếm riêng ở dòng đầu (chữ `sesDemoNote`, `sesDemoTag`, `sesDemoSub`). Có bài thật thì đổi tên bài học, nhãn tự mất. Bấm bài học chưa có bài thì mở trang "Bài học n sắp mở" (`A.views.lessonSoon`).
 
-Tên buổi, phần, dòng hướng dẫn ghi **đang demo tính năng gì** và cách thử, không ghi như bài học thật (anh dặn). Ba buổi đầu gộp lại đủ mọi dạng trong `A.qt.LIST`, `PAGES`; câu hỏi giữa video đủ mọi dạng trong `A.qt.ASK` (13 dạng: Buổi 1 phần 1 có 7, Buổi 3 phần 2 có 6; `match`, `order` do `lesson.js` vẽ nên chỉ làm ở trang riêng). 8 dạng thêm theo OLMS nằm ở Buổi 2 phần 5 (tvideo-test kiểm trên dữ liệu thật; các test luật chạy khác dùng dữ liệu cố định `scripts/fixtures/tvideo-mau.js`).
+Tên bài, phần, dòng hướng dẫn ghi **đang demo tính năng gì** và cách thử, không ghi như bài học thật (anh dặn). Ba bài đầu gộp lại đủ mọi dạng trong `A.qt.LIST`, `PAGES`; câu hỏi giữa video đủ mọi dạng trong `A.qt.ASK` (13 dạng: Bài 1 phần 1 có 7, Bài 3 phần 2 có 6; `match`, `order` do `lesson.js` vẽ nên chỉ làm ở trang riêng). 8 dạng thêm theo OLMS nằm ở Bài 2 phần 5 (tvideo-test kiểm trên dữ liệu thật; các test luật chạy khác dùng dữ liệu cố định `scripts/fixtures/tvideo-mau.js`).
 
 Chromium không giao diện không phát được mp4, muốn chụp ảnh thì đổi tạm sang webm.
 
 ## Bé giảng bài (anh: "thử cho bé làm giảng viên đi, video sinh động", 22/12/2026)
 
-Ba bé Cam, Đào, Dâu giảng thay cho video kênh khác. Miệng khớp tiếng, đổi nét mặt theo câu đúng hay sai, chỉ vào chữ trên bảng đúng lúc đọc, có cảnh hai bé nói chuyện, phụ đề. Trung tâm có video thầy cô quay thì vào trang soạn buổi học, thay ô Link video (YouTube hoặc mp4) và lấy lại mốc giờ; câu hỏi, nhánh giữ nguyên.
+Ba bé Cam, Đào, Dâu giảng thay cho video kênh khác. Miệng khớp tiếng, đổi nét mặt theo câu đúng hay sai, chỉ vào chữ trên bảng đúng lúc đọc, có cảnh hai bé nói chuyện, phụ đề. Trung tâm có video thầy cô quay thì vào trang soạn bài học, thay ô Link video (YouTube hoặc mp4) và lấy lại mốc giờ; câu hỏi, nhánh giữ nguyên.
 
 | Việc | Cách làm |
 |---|---|
-| Viết bài mới | thêm `scripts/be-giang/kich-ban/<tên>.txt` (cú pháp ở đầu `scripts/be-giang/dung.js`), mã đoạn trùng `segs[].id` của buổi |
+| Viết bài mới | thêm `scripts/be-giang/kich-ban/<tên>.txt` (cú pháp ở đầu `scripts/be-giang/dung.js`), mã đoạn trùng `segs[].id` của bài học |
 | Xem thử vài khung | `node scripts/be-giang/dung.js <tên> --anh 5,20,40` (ảnh ở `/tmp/be-giang/<tên>/`) |
-| Dựng video | `node scripts/be-giang/dung.js <tên>`: ra `assets/toeic/<video>.mp4` và tự ghi `from`, `to` vào file buổi học |
+| Dựng video | `node scripts/be-giang/dung.js <tên>`: ra `assets/toeic/<video>.mp4` và tự ghi `from`, `to` vào file bài học |
 | Tài liệu PDF | `node scripts/be-giang/tai-lieu.js` |
 | Phần Nghe của đề | `python3 scripts/be-giang/de-nghe.py` |
 
@@ -126,10 +126,10 @@ Admin › Kỳ thi › Thông tin kỳ thi › cột **Hiện trên app, trang b
 
 ## Dùng lại, không làm mới
 
-Câu hỏi và chấm điểm: `A.qt` (`qt.js`). Icon, đầu trang, hộp thoại: `A.icon`, `A.pageHead`, `dialog.js`. Tiến độ: `store.js`. Quyền mở buổi, học thử: `A.sessionOpen`, `RULES.trialSes`. Tải sau nội dung: `sessionsload.js`.
+Câu hỏi và chấm điểm: `A.qt` (`qt.js`). Icon, đầu trang, hộp thoại: `A.icon`, `A.pageHead`, `dialog.js`. Tiến độ: `store.js`. Quyền mở bài học, học thử: `A.sessionOpen`, `RULES.trialSes`. Tải sau nội dung: `sessionsload.js`.
 
 ## Docs và test
 
 docs/10 (nguyên tắc hiển thị), docs/02 mục 1 và 5c, `url-test.js` khi thêm URL. Tính năng: docs/02 mục cuối. Web đọc theo: `luong/lien-ket-web.md`.
 
-**Đếm câu của bài video:** `A.tvCount(q)` (util.js) là số lần dừng hỏi trên mạch chính, `A.qnOf` cộng cả câu bị nhảy qua khi bật Cho phép bấm nhanh. Khung buổi ghi `tvideo#10~` (`#` số câu, `~` có bấm nhanh, `scripts/chia-goi.js`).
+**Đếm câu của bài video:** `A.tvCount(q)` (util.js) là số lần dừng hỏi trên mạch chính, `A.qnOf` cộng cả câu bị nhảy qua khi bật Cho phép bấm nhanh. Khung bài học ghi `tvideo#10~` (`#` số câu, `~` có bấm nhanh, `scripts/chia-goi.js`).

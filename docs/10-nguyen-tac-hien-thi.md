@@ -6,8 +6,8 @@
 Anh chốt 22/12/2026 ("làm việc logic đứng đầu em") sau hai lỗi: thẻ ghi 6 tháng trong khi dòng trên ghi 4 tháng, và mở trang tư vấn rồi không ra lại Trang chủ được. Màn nào cũng phải trả lời được 4 câu trước khi bàn tới màu, cỡ chữ:
 1. **Vào từ đâu?** Mọi trang có ít nhất một lối vào thấy được; người không dùng tới thì không thấy (học TOEIC không có mục Đăng ký thi VSTEP).
 2. **Ra bằng cách nào?** Có lối về Trang chủ hoặc trang cha, và nút Back của máy về đúng trang vừa rời. Trang tự chuyển hướng thì dùng `location.replace` hay `history.replaceState`, không để Back quay vòng.
-3. **Nút có tới đúng chỗ nút nói không?** Đúng trang, đúng kỳ thi, đúng khóa, đúng buổi. Mặc định lấy theo khóa của người đang xem (`A.myCourse()`), không viết cứng khóa VSTEP.
-4. **Các con số có khớp nhau không?** Trong cùng màn và với màn trước. Một con số chỉ có một hàm tính, mọi màn gọi lại hàm đó: tiến độ khóa là `A.courseProgress`, `A.courseDoneTx` (số buổi xong trên tổng số buổi); % câu đúng là chuyện khác, chỉ ghi ở từng buổi. Lời nhắc cũng là một "con số": đã ghi "Đã học xong" thì không nhắc học xong buổi đó.
+3. **Nút có tới đúng chỗ nút nói không?** Đúng trang, đúng kỳ thi, đúng khóa, đúng bài học. Mặc định lấy theo khóa của người đang xem (`A.myCourse()`), không viết cứng khóa VSTEP.
+4. **Các con số có khớp nhau không?** Trong cùng màn và với màn trước. Một con số chỉ có một hàm tính, mọi màn gọi lại hàm đó: tiến độ khóa là `A.courseProgress`, `A.courseDoneTx` (số bài xong trên tổng số bài); % câu đúng là chuyện khác, chỉ ghi ở từng bài học. Lời nhắc cũng là một "con số": đã ghi "Đã học xong" thì không nhắc học xong bài đó.
 
 Thử thêm khi làm luồng: đổi lựa chọn giữa chừng, tải lại trang, bấm Back, đổi kỳ thi. Bài kiểm tự động: `scripts/logic-test.js` (8 loại học viên, admin, Cổng Mentor; smoke-test tự gọi). Tìm ra lỗi logic mới thì thêm một dòng kiểm vào đó.
 
@@ -60,7 +60,7 @@ Ghi ngày 16/12/2026 theo yêu cầu của anh (khối đầu trang Luyện tậ
 - **Bé nhỏ bên trái** (52px máy tính, ẩn trên điện thoại), không đặt bé to ở góc phải làm trống nửa thẻ. Nút chính của trang (nếu có) nằm bên phải, điện thoại thì xuống hàng riêng.
 - **Chiều cao tối đa:** 110px trên máy tính (1280), 160px trên điện thoại (390, khi có nút chính thì nút xuống hàng riêng). `scripts/smoke-test.js` kiểm mọi trang có `.ph`, và bắt buộc Luyện tập, Thi thử, Module khác, Đăng ký thi dùng `.ph`.
 - **Đang dùng `.ph`:** Luyện tập, Thi thử, Lộ trình (khi chưa đặt ngày thi), Module khác và các trang module con (Nhìn tranh, Shadowing, Câu mẫu, Luyện gõ, Nghe chép, Sổ tay từ vựng), Đăng ký thi, Sổ câu sai (khóa, Luyện tập, Thi thử).
-- **Khối đầu trang riêng vì có chức năng** (giữ kiểu riêng nhưng đã bớt đệm, bớt chữ): Trang chủ (lời chào, nút học tiếp, chọn bạn đồng hành; điện thoại 2 nút nằm một hàng, ô chọn bé gọn một dòng), trang một khóa (bỏ câu "Mỗi buổi gồm 5 phần..." và hàng 4 nhãn kỹ năng vì đã có ở từng buổi), Danh hiệu (điện thoại không còn xếp giữa), Sổ tay hướng dẫn, Hỏi Mentor (đầu trang có ô gói Mentor).
+- **Khối đầu trang riêng vì có chức năng** (giữ kiểu riêng nhưng đã bớt đệm, bớt chữ): Trang chủ (lời chào, nút học tiếp, chọn bạn đồng hành; điện thoại 2 nút nằm một hàng, ô chọn bé gọn một dòng), trang một khóa (bỏ câu "Mỗi bài gồm 5 phần..." và hàng 4 nhãn kỹ năng vì đã có ở từng bài học), Danh hiệu (điện thoại không còn xếp giữa), Sổ tay hướng dẫn, Hỏi Mentor (đầu trang có ô gói Mentor).
 - **Sửa chữ:** chữ trong khối đầu trang vẫn sửa được bằng Sửa trực tiếp trên app (admin › Chữ & ảnh sửa trên app) như mọi chữ giao diện; chữ lấy từ nội dung admin (lời giới thiệu Hỏi Mentor, Sổ tay hướng dẫn, lời chào trang chủ) sửa ở đúng mục đó.
 
 | Trang | Trước (máy tính / điện thoại) | Sau |
@@ -155,12 +155,12 @@ Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không 
   - Học viên: `.mq-zoom`, `.mq-z-stage`, `.mq-zheld`, `.mq-zring` (app.css, views/mentor.js).
 
 ## 13. Nút nổi và thanh trên cùng: không đè việc cần làm
-Lỗi gốc 16/12/2026: Bé Cam nổi đè đáp án, nút Nộp bài, nút Đã hoàn thành buổi học; bánh răng Quản trị đè nút quay lại trên điện thoại. Cùng một gốc: thứ cố định trên màn hình chiếm chỗ mà trang không chừa ra.
-- **Màn làm bài** (buổi học, đề, Thi thử đang làm, mọi màn câu hỏi trong Luyện tập, sổ câu sai): dưới 1024px Bé Cam ẩn hẳn. Hỏi Mentor vẫn có ở nút *Hỏi Mentor câu này* / *về buổi này* trong màn. Từ 1024px bé thu nhỏ, nằm ngoài cột nội dung.
+Lỗi gốc 16/12/2026: Bé Cam nổi đè đáp án, nút Nộp bài, nút Đã hoàn thành bài học; bánh răng Quản trị đè nút quay lại trên điện thoại. Cùng một gốc: thứ cố định trên màn hình chiếm chỗ mà trang không chừa ra.
+- **Màn làm bài** (bài học, đề, Thi thử đang làm, mọi màn câu hỏi trong Luyện tập, sổ câu sai): dưới 1024px Bé Cam ẩn hẳn. Hỏi Mentor vẫn có ở nút *Hỏi Mentor câu này* / *về bài này* trong màn. Từ 1024px bé thu nhỏ, nằm ngoài cột nội dung.
 - **Chừa đáy trang đúng bằng chỗ bé chiếm**: `tutor.js` đo `--fab-h` (0 khi bé ẩn, vd. trang thanh toán), `.content` và `#full` chừa `--fab-h + 12px` (điện thoại tối thiểu chỗ thanh tab). Cuộn hết trang thì không nút nào nằm dưới bé, và không thừa khoảng trắng ở trang không có bé.
 - **Thanh trên cùng trên điện thoại**: trang con thì nút quay lại thay chỗ logo, sau nó là tên trang (dài thì cắt "…", dưới 360px chỉ còn cho trình đọc màn hình). Không dùng `:has()` cho bố cục chính (máy cũ không hiểu), dùng class `has-crumb` do app.js gắn.
 - Thêm thứ nổi mới (nút, thanh, bong bóng): phải nêu nó đè gì ở 320, 390, 768, 1023, 1280 và chừa chỗ theo cách trên.
-- Smoke (`scripts/smoke-test.js`) tự kiểm: nút quay lại không bị đè hay bị nén; Bé Cam không đè nút nào khi mở màn làm bài và khi cuộn hết trang; buổi học và Thi thử đang làm ở 320, 768, 1023, 1280.
+- Smoke (`scripts/smoke-test.js`) tự kiểm: nút quay lại không bị đè hay bị nén; Bé Cam không đè nút nào khi mở màn làm bài và khi cuộn hết trang; bài học và Thi thử đang làm ở 320, 768, 1023, 1280.
 
 ## 14. Lỗi, chờ tải, xung đột và bảng trên điện thoại (16/12/2026, rút ra khi làm đăng nhập Quản trị web)
 Người duyệt độc lập bắt được ở Quản trị web: lỗi form chỉ thoáng qua ở thông báo nhỏ, ô đếm hiện "0" lúc đang tải, hộp OK/Hủy dễ bấm nhầm mất việc, bảng bị cắt trên điện thoại. Áp cho app, admin app, Cổng Mentor và web:
@@ -194,14 +194,14 @@ Người đọc là người đi làm, sinh viên cần chứng chỉ B1, B2, n�
 - Phần thử ngắn trên web giới thiệu gọi là **Học thử** (nút "Học thử 30 giây", nhãn khối "Học thử", "Bạn đã học thử xong!", "Làm bộ khác", "hết lượt học thử"). Không dùng "Chơi thử", "chơi lại", "lượt chơi", "người chơi".
 - Được giữ lối so sánh mô tả cách học có XP, combo, tim: "học như chơi game", nhãn "Học như chơi". Đó là nói cách bài học được làm cho đỡ khô, không phải gọi tên hành động của người học.
 - Câu chữ trong bài học (play the guitar = chơi đàn...) là nội dung tiếng Anh, không thuộc nguyên tắc này.
-- Đợt 17/12 đã đổi: web (nút, nhãn khối, màn xong, hết lượt, hỏi đáp, quản trị web, nhãn sự kiện đo lường) và nút "Chơi lại từ đầu" khi hết tim trong buổi học của app thành "Học lại từ đầu".
+- Đợt 17/12 đã đổi: web (nút, nhãn khối, màn xong, hết lượt, hỏi đáp, quản trị web, nhãn sự kiện đo lường) và nút "Chơi lại từ đầu" khi hết tim trong bài học của app thành "Học lại từ đầu".
 - Khi audit: tìm "chơi" trên web (mọi trang, landing, quản trị web), app, admin, tour; chỗ nào gọi tên việc người học làm thì đổi sang học, làm, luyện.
 
 ## 18. Khối thông tin đọc lướt trong cột hẹp (17/12/2026, anh góp ý "Hồ sơ học viên" ở Cổng Mentor "nhìn hơi rối")
 
 Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Mentor đang gọi, thẻ tóm tắt bên cạnh trang chính) không xếp theo kiểu biểu mẫu "nhãn trên, giá trị đậm dưới" chia 2 cột.
 
-- **Không ép lưới 2 cột trong cột hẹp** (dưới khoảng 400px). Giá trị dài (tên buổi, tên đề) xuống dòng lủng củng và đường kẻ dưới mỗi ô lệch nhau. `.er-kv` tự xuống 1 cột khi hẹp; đừng ghi đè `grid-template-columns` của nó.
+- **Không ép lưới 2 cột trong cột hẹp** (dưới khoảng 400px). Giá trị dài (tên bài, tên đề) xuống dòng lủng củng và đường kẻ dưới mỗi ô lệch nhau. `.er-kv` tự xuống 1 cột khi hẹp; đừng ghi đè `grid-template-columns` của nó.
 - **Quan trọng trước, theo câu hỏi người đọc:** câu hỏi của học viên → học khóa nào, tới đâu → điểm gần đây → dạng yếu → lượt trước.
 - **Số nằm cạnh tên, canh phải:** mỗi bài một hàng "kỹ năng · tên đề rút gọn (chữ phụ, cắt bằng …, rê chuột xem đủ) · điểm". Điểm là chỗ đậm duy nhất của hàng, cùng một cách viết (`7.5/10`, `6.0/10`). Bỏ chữ thừa trong tên ("(có bộ đếm)", "Reading" khi đã có nhãn Đọc), nhưng giữ thông tin phân biệt (bậc "Thi thử A2").
 - **Ô trống không chiếm chỗ:** không có dữ liệu thì một dòng chữ phụ nói rõ vì sao ("Không ghi câu hỏi trước", "Chưa có khóa học nào", "Bài Viết, Nói không chấm điểm số"), không để khung rỗng, không ẩn cả mục làm người đọc tưởng lỗi. Nhãn mặc định không mang thông tin (kỹ năng "Câu hỏi") thì không hiện.
@@ -222,7 +222,7 @@ Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Ment
 - **Không thúc ép khi bán:** bỏ "nhanh tay kẻo lỡ", "đừng bỏ lỡ", "thần tốc", "bứt phá", "hoàn toàn miễn phí". Ưu đãi nói rõ giá, hạn, điều kiện là đủ.
 - **Giá gói tháng (22/12/2026):** ghi "N tháng · tổng tiền", giá đặt ở admin › Trang chọn lộ trình. Dòng dưới đây chỉ áp dụng cho cách bán cũ (Khóa lẻ, Trọn bộ), giữ để đọc đơn cũ hoặc khi tắt Bán theo tháng.
 - **Ghi giá trả một lần cho rõ (17/12/2026, anh duyệt; cách bán cũ):** sau giá to ghi đơn vị và thời hạn học, không ghi "/ N tháng" trơn (dễ hiểu là trả theo kỳ). Khóa lẻ "490.000đ / khóa · học trong 6 tháng", gói dài "hoặc 790.000đ nếu học trong 12 tháng", Trọn bộ "/ cả lộ trình · học trong 12 tháng", thẻ nâng cấp "trả thêm". Giá quy ra tháng ghi "tương đương … mỗi tháng học" (kèm "trả một lần" ở chỗ thanh toán), không "/tháng". Chữ sửa ở admin app › Chữ giao diện (`priceLe`, `priceLeOr`, `priceGoi`, `priceUp`) và Quản trị web › Học phí (`leUnit`, `fullUnit`).
-- **Không viết tay số giá, số tháng, quà tặng trong chữ (17/12/2026, anh duyệt):** giá đổi theo chính sách sale, chỉ sửa ở admin app (gói tháng: Trang chọn lộ trình; Mentor, module: Bảng giá). Chữ nào nhắc giá, giá quy ra tháng, tiết kiệm, số tháng, số buổi/module tặng thì dùng biến tự tính (app: `A.priceSub`, `UI_TEXT.price*`; web: `{leFrom}` `{thangLe}` `{quaMentor}`...). Khi audit: tìm số dạng `490.000đ`, `6 tháng`, `Tặng 1` trong chữ app, admin, web, tour, Sổ tay.
+- **Không viết tay số giá, số tháng, quà tặng trong chữ (17/12/2026, anh duyệt):** giá đổi theo chính sách sale, chỉ sửa ở admin app (gói tháng: Trang chọn lộ trình; Mentor, module: Bảng giá). Chữ nào nhắc giá, giá quy ra tháng, tiết kiệm, số tháng, số bài/module tặng thì dùng biến tự tính (app: `A.priceSub`, `UI_TEXT.price*`; web: `{leFrom}` `{thangLe}` `{quaMentor}`...). Khi audit: tìm số dạng `490.000đ`, `6 tháng`, `Tặng 1` trong chữ app, admin, web, tour, Sổ tay.
 - **Xưng hô:** nói với học viên luôn là "bạn". Các bé xưng "mình" hoặc tên bé, giọng vui (nha, nè) vì là lời nhân vật, nhưng vẫn không hứa chắc. Chữ học viên thấy ở Hỏi Mentor gọi người trực là **"Mentor"** (có thể là thầy hoặc cô); "Thầy/Cô" chỉ ở chỗ có cài đặt cách gọi từng Mentor (câu gọi ghi âm, tên hiển thị). Câu mẫu học viên tự viết gửi Mentor giữ giọng học viên ("em").
 - **Đợt 17/12 đã đổi (app):** Early bird `EARLY.title` "Chỉ {gio} giờ thôi, nhanh tay kẻo lỡ" → "Giá ưu đãi trong {gio} giờ" (cả `content-data.js`); 7 dòng chữ phòng Mentor trong `MENTOR_ROOM` (`rPause`, `rEtaPause`, `tPauseM`, `backText` và mô tả ô) từ "Thầy" sang "Mentor"; câu bé Đào "Lần sau chắc chắn đúng" → "Làm lại lần nữa là nhớ". Phần lớn chữ app (tour, Sổ tay, trang học, thanh toán) đã đúng giọng, giữ nguyên.
 - **Khi audit:** tìm các cụm trên và "IELTS The Tutors" trong app, admin, Cổng Mentor, tour, Sổ tay, web; đọc riêng tiêu đề và câu đầu từng trang.
@@ -326,7 +326,7 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 
 ## 26. Dãy số hoạt động dài: gọn một dòng, trượt theo số đang làm (17/12/2026, anh: "số trang nhiều thì ẩn bớt, bấm gần tới thì hiện tuần tự, ẩn cái đã qua, gọn trên 1 dòng")
 
-- **Khi nào:** dãy ô số đi tuần tự (ô hoạt động trong buổi học, phần dài 20–40 hoạt động) không được xuống hai dòng. Thành phần chung: `A.sqFit` (`src/js/util.js`); khung `[data-sqfit]`, ô số `[data-sqi]` (ô đang làm `aria-current="step"`), hai nút "…" `[data-sqmv]`.
+- **Khi nào:** dãy ô số đi tuần tự (ô hoạt động trong bài học, phần dài 20–40 hoạt động) không được xuống hai dòng. Thành phần chung: `A.sqFit` (`src/js/util.js`); khung `[data-sqfit]`, ô số `[data-sqi]` (ô đang làm `aria-current="step"`), hai nút "…" `[data-sqmv]`.
 - **Cách hiện:** đo bề ngang thật (máy tính, điện thoại, sidebar thu/mở, kéo rộng) rồi chỉ hiện số số vừa MỘT dòng. Số đang làm luôn thấy; còn cách mép 2 số (dãy hẹp: 1 số) thì trượt từng số: hiện số kế, ẩn số đã qua. Ở đầu hoặc cuối dãy chỉ còn một nút "…"; "…" không bao giờ chỉ che đúng một số (hiện thẳng số đó).
 - **Nút "…":** lật sang nhóm số trước / sau để xem, có `title` ghi số mục bị che. Vẽ lại trang mà số đang làm không đổi thì giữ chỗ đang xem; số đang làm đổi (hoặc nằm ngoài chỗ đang xem) thì kéo về quanh số đó. Bấm bằng bàn phím không mất ô chọn.
 - **Vẫn thấy cả phần:** khi có số bị ẩn, dải màu mảnh `.sq-strip` bên dưới hiện đủ mọi hoạt động (xanh đúng, hồng sai, đỏ đang làm); trình đọc màn hình nghe "Đang hiện hoạt động a–b trong n. Đúng x, sai y, chưa làm z" (chữ `sqShown`, `sqTally` trong Chữ trên app).
@@ -334,7 +334,7 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 
 ## 27. Làm lại là luyện thêm; học viên chọn giữ hay thay kết quả (17/12/2026, anh: "làm lại cho vui thôi, làm xong hỏi học viên có muốn thay kết quả lần trước không")
 
-- **Làm lại không đụng kết quả cũ:** bấm làm lại (cả phần, cả đề, cả bài) thì kết quả đang có vẫn là kết quả ghi nhận cho tiến độ, mở khóa, danh hiệu trong suốt lượt làm lại. Buổi học cất kết quả cũ ở `ps.top`; mọi chỗ đọc kết quả phần dùng `A.bestRes(ps)` (util.js, trả `ps.top` khi đang làm lại), không đọc thẳng `ps.res`.
+- **Làm lại không đụng kết quả cũ:** bấm làm lại (cả phần, cả đề, cả bài) thì kết quả đang có vẫn là kết quả ghi nhận cho tiến độ, mở khóa, danh hiệu trong suốt lượt làm lại. Bài học cất kết quả cũ ở `ps.top`; mọi chỗ đọc kết quả phần dùng `A.bestRes(ps)` (util.js, trả `ps.top` khi đang làm lại), không đọc thẳng `ps.res`.
 - **Làm xong thì hỏi, không tự quyết:** hết lượt mới, màn kết quả đặt hai điểm cạnh nhau ("Lần trước 7/7", "Lần này 5/7") và hai nút "Giữ kết quả cũ" / "Dùng kết quả mới", áp cho cả khi lần mới tốt hơn lẫn kém hơn. Nút chính là kết quả tốt hơn (bằng nhau thì giữ cũ). Chưa chọn thì vẫn hiện câu hỏi mỗi lần quay lại màn đó; các nút khác (làm lại câu sai, sang phần sau) chỉ hiện sau khi chọn. Chỉ hỏi khi lượt mới đã làm HẾT mọi hoạt động (bấm Tiếp bỏ qua hay Ôn câu sai từ sổ có thể tới màn cuối khi còn sót): còn sót thì mời "Làm tiếp" hoặc "Bỏ lượt làm lại, giữ kết quả cũ", không cho một lượt dở thay kết quả đầy đủ. Lần trước đạt mốc mà lần này chưa thì nói rõ dùng kết quả mới sẽ làm phần sau hiện là chưa đạt mốc. Trong lúc chưa chọn, màn cuối không khen chê, không trao danh hiệu (chưa biết ghi nhận lần nào); giữ kết quả cũ thì trả lại cả XP, combo của lần cũ.
 - **Nói rõ khi bấm làm lại:** hộp thoại chung `A.dialog` nói kết quả hiện tại vẫn được giữ và làm xong sẽ được chọn; không thêm thông báo nhắc lại ngay sau hộp (lặp ý, che màn). Luôn có lối bỏ lượt làm lại (màn còn sót). Làm lại khi đang làm lại dở: lượt dở bị bỏ, kết quả ghi nhận không đổi. Màn hết tim ("Học lại từ đầu") không hỏi vì học viên đã chủ động chọn, nhưng kết quả cũ vẫn giữ và có thông báo ngắn thay cho hộp.
 - **Nút X là thoát, không bao giờ là xóa:** dấu X trên thẻ, khung làm bài nghĩa là đóng/thoát và giữ kết quả. Hành động làm lại dùng chữ rõ ("Làm lại cả phần") ở màn kết quả, không đặt sau một icon.
@@ -374,11 +374,11 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 
 - **Bổ sung (17/12/2026 chiều):** khi bày nhiều con đường tới cùng một đầu ra, mỗi đường phải nói *khác nhau ở đâu* bằng cùng một kiểu dòng (Cách học: có học nền không, tự học, thi thử, chấm bài; số tuần; giá), đặt cùng chỗ trong mọi thẻ; không mời đường đi qua khóa thấp hơn chỗ học viên đã tới, không mời Trọn bộ khi phần còn lại chỉ một khóa.
 
-## 32. "Buổi" là buổi của khóa; số phút trên app luôn ghi "trên app" (18/12/2026, anh hỏi phương án tốt nhất khi "Mỗi buổi 2 giờ" nằm cạnh "55 phút")
-- "Buổi N" giữ nguyên là buổi thứ N của khóa (khớp số buổi trong chính sách sale, vd B1 27 buổi), không đổi tên, không đổi URL.
-- Khóa tính cố định thời lượng buổi (trường `mins` của khóa, vd 2 giờ): chỗ nào ghi số phút của bài trên app thì kèm nhãn `UI_TEXT.appPart` ("trên app"): danh sách buổi trong bài học, việc "Học Buổi N" ở Lộ trình. Trang chủ dùng `UI_TEXT.heroNoteFixed` ("Mỗi buổi 2 giờ theo khóa; phần học trên app khoảng 55 phút..."). Thẻ buổi ở trang khóa không ghi số phút (mục 19, `fixedMins`).
-- Khóa tự học (không có `mins`, vd APTIS): số phút là thời lượng cả buổi, không cần nhãn.
-- Web giới thiệu không dùng khẩu hiệu "mỗi ngày một buổi" (VSTEP học 3 buổi/tuần theo chính sách); nói "học đều theo lộ trình".
+## 32. "Bài học" là bài học của khóa; số phút trên app luôn ghi "trên app" (18/12/2026, anh hỏi phương án tốt nhất khi "Mỗi bài 2 giờ" nằm cạnh "55 phút")
+- "Bài học N" giữ nguyên là bài học thứ N của khóa (khớp số bài trong chính sách sale, vd B1 27 bài), không đổi tên, không đổi URL.
+- Khóa tính cố định thời lượng bài học (trường `mins` của khóa, vd 2 giờ): chỗ nào ghi số phút của bài trên app thì kèm nhãn `UI_TEXT.appPart` ("trên app"): danh sách bài học trong bài học, việc "Học Bài học N" ở Lộ trình. Trang chủ dùng `UI_TEXT.heroNoteFixed` ("Mỗi bài 2 giờ theo khóa; phần học trên app khoảng 55 phút..."). Thẻ bài học ở trang khóa không ghi số phút (mục 19, `fixedMins`).
+- Khóa tự học (không có `mins`, vd APTIS): số phút là thời lượng cả bài học, không cần nhãn.
+- Web giới thiệu không dùng khẩu hiệu "mỗi ngày một bài" (VSTEP học 3 bài/tuần theo chính sách); nói "học đều theo lộ trình".
 
 ## 33. Đã mua thì đổi trạng thái, không ẩn (anh 18/12/2026)
 
@@ -386,15 +386,15 @@ Trang danh mục (khóa học, gói, module...) luôn hiện đủ mục cho ng�
 
 ## 34. Khách (chưa đăng nhập) là một loại học viên; trang chủ khách không bao giờ trống (18/12/2026, anh: "chưa đăng nhập thì chỉ thấy trang mua gói, học thử, muốn mua phải tạo tài khoản")
 - Khách thấy bé nổi (22/12/2026) vì bé là trợ lý trả lời được cả khách. **Trợ lý tự động phải nói rõ là tự động, chỉ trả lời điều chắc; hiểu một phần thì đưa câu để chọn; luôn có đường tới người thật.**
-- Khi soát "giao diện hợp từng loại học viên", thêm vai **khách**: không hiện chỉ số cá nhân (streak, XP, Tiến độ), không hiện nút vô nghĩa (Sổ câu sai, Mở khóa toàn bộ), lời bé không nhắc "buổi đang dở".
+- Khi soát "giao diện hợp từng loại học viên", thêm vai **khách**: không hiện chỉ số cá nhân (streak, XP, Tiến độ), không hiện nút vô nghĩa (Sổ câu sai, Mở khóa toàn bộ), lời bé không nhắc "bài đang dở".
 - Khách đi một đường, mua ở một chỗ: menu khách chỉ Trang chủ, Luyện tập, Thi thử; so sánh khóa, module, giá đều nằm ở Trang chủ (không thêm tab danh mục cho khách).
 - Trang đầu của khách phải có ngay nút học thử và giá, kể cả khi khách chưa chọn gì (chọn sẵn theo link hoặc khóa chính), không để người lướt gặp một câu hỏi và khoảng trống.
 - Ổ khóa cho khách (anh 18/12/2026: "không cần thì ẩn; cần cho thấy quy mô thì chỉ mở 1-2 chỗ, còn lại ổ khóa"): mỗi trang chỉ mở 1-2 chỗ; thứ khách không dùng được (nút của tài khoản, sổ, bộ đếm, phản ánh) thì ẩn hẳn; mục để thấy quy mô dùng MỘT kiểu ổ khóa chung (`A.guestLockLine` trong login.js): giữ khung thẻ, bỏ nút, một dòng xám có ổ khóa, bấm cả thẻ; mỗi nhóm tối đa 2 mục khóa rồi gộp "+N nữa". Không tạo kiểu khóa riêng từng trang. Trang cần tài khoản: một thẻ giải thích vì sao cần (không nói kỹ thuật) + Tạo tài khoản (chính) / Đăng nhập (phụ).
 - Nút cuối thanh toán dài (vd "Đăng nhập để thanh toán") được xuống dòng, không che số tiền.
 
-- **Thẻ bán khóa không được hời hợt** (anh 18/12/2026): thẻ nào có nút mua phải trả lời đủ năm câu người mua hỏi, đọc lướt từ trên xuống: học xong được gì (đầu ra), bao lâu (số buổi, giờ, tuần), ai nên chọn, học thế nào / học gì, giá và hạn. Lấy từ dữ liệu khóa, không viết riêng. So giá phải so cùng điều kiện (không so Trọn bộ 12 tháng chung với khóa lẻ 12 tháng mỗi khóa để thổi số tiết kiệm). Khóa không thuộc gói nào thì không nhắc gói đó trên thẻ (`A.planPrice` chỉ ghi "hoặc Trọn bộ" cho khóa trong lộ trình).
+- **Thẻ bán khóa không được hời hợt** (anh 18/12/2026): thẻ nào có nút mua phải trả lời đủ năm câu người mua hỏi, đọc lướt từ trên xuống: học xong được gì (đầu ra), bao lâu (số bài, giờ, tuần), ai nên chọn, học thế nào / học gì, giá và hạn. Lấy từ dữ liệu khóa, không viết riêng. So giá phải so cùng điều kiện (không so Trọn bộ 12 tháng chung với khóa lẻ 12 tháng mỗi khóa để thổi số tiết kiệm). Khóa không thuộc gói nào thì không nhắc gói đó trên thẻ (`A.planPrice` chỉ ghi "hoặc Trọn bộ" cho khóa trong lộ trình).
 - **Cho thử thật trước khi kể** (anh 18/12/2026: "Trang chủ khách quan trọng, khối Module chưa đẹp, cơ chế trải nghiệm chưa đủ tốt"): chỗ giới thiệu một tính năng cho người chưa mua phải cho thao tác được ngay (khung thử nhỏ bằng dữ liệu thật, `gtry.js`), không chỉ là dòng mô tả kèm nút. Khung thử giữ một điểm nhấn: nút chính của vùng vẫn là học thử; khung thử dùng nút viền. Thử xong thì ghi nhận tại chỗ (nhãn "Bạn đã thử") và chỉ mời tạo tài khoản khi khách đã thử vài thứ, không chặn từ đầu, không đếm chỉ tiêu kiểu "0/6".
-- **Mỗi lần đổi chỗ bán, soát đủ 3 nhóm**: khách, tài khoản chưa mua, người đã mua (chỉ VSTEP, chỉ APTIS, cả hai, hết hạn). Một chỗ sửa cho khách thường cũng thiếu ở tài khoản chưa mua (vd ổ khóa buổi học, kỳ thi mở sẵn ở Luyện tập).
+- **Mỗi lần đổi chỗ bán, soát đủ 3 nhóm**: khách, tài khoản chưa mua, người đã mua (chỉ VSTEP, chỉ APTIS, cả hai, hết hạn). Một chỗ sửa cho khách thường cũng thiếu ở tài khoản chưa mua (vd ổ khóa bài học, kỳ thi mở sẵn ở Luyện tập).
 - **Không bán thứ người mua chưa dùng được; thứ thuộc khóa thì theo hạn khóa** (anh 18/12/2026): module chỉ dùng khi có khóa còn hạn nên chỉ bán lẻ cho người đang có khóa còn hạn, người khác mua kèm khóa trong cùng đơn; đề luyện, thi thử là một phần của khóa nên hết hạn thì khóa theo (vẫn giữ và mở lại phần đã làm). Mỗi khi thêm sản phẩm hay quyền mới: hỏi "người mua lúc này có dùng được ngay không", "hết hạn thì cái gì còn, cái gì khóa", rồi soát mọi lối vào (danh sách, link thẳng, Kế hoạch, Luyện nhanh, thẻ ở Trang chủ, giỏ, thanh toán) cho cùng một luật.
 
 ## 35. Họa tiết nền: giữ cho sinh động, nhưng không nằm sau chữ, nút (18/12/2026)
@@ -435,7 +435,7 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - **Kiểm theo việc, không theo trang.** Mỗi trang trả lời được: người vào đây muốn làm gì, việc đó có ở màn đầu trên điện thoại không, mất mấy lần bấm. Học viên: học tiếp, xem hạn, đổi mật khẩu, đăng xuất, hỏi người. Nhân viên: đơn chờ, yêu cầu mới.
 - **Bỏ bớt trước khi thêm.** Sửa một màn thì sau khi sửa màn đó ít thứ hơn hoặc ít bước hơn. Hai khối nói cùng một ý thì giữ một. Muốn thêm khối mới thì chỉ ra khối nào được bỏ hay gập.
 - **Mục ít dùng thì gập một dòng**, giữ tên rõ ràng (`.pf-sec`, `.hb-row`, `<details>`), không trải hết ra trang.
-- **Danh sách dài mở đúng chỗ đang làm**, phần còn lại sau nút "Xem đủ" (danh sách buổi, module đã mua).
+- **Danh sách dài mở đúng chỗ đang làm**, phần còn lại sau nút "Xem đủ" (danh sách bài học, module đã mua).
 - **Bài đã nộp luôn xem lại được** (đáp án, giải thích, bài viết), kể cả hôm sau: `A.lastResult`, `…/ket-qua`. Thoát giữa chừng không mất câu đã làm (`L.dr`, `drFlush`).
 - **Một thứ một chỗ vào, các chỗ liên quan nối nhau:** ba sổ câu sai chung một hàng thẻ (`A.wrongTabs`); mọi bài thầy giao gom ở `#/bai-giao`.
 - **Lựa chọn đi theo người học:** chọn VSTEP hay APTIS ở một trang thì trang khác giữ (`A.pickExam`).
@@ -456,7 +456,7 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Thanh số câu dính trên cột câu hỏi, không nằm chung hàng với bài đọc.
 - Bấm "Đoạn 3" thì chỉ cột trái cuộn tới và sáng đoạn đó, cột phải đứng yên.
 - Màn hẹp (một cột): hai thẻ "Bài đọc" / "Câu hỏi" dính trên đầu, mỗi thẻ nhớ chỗ đang xem để quay lại đúng câu.
-- Dùng khung có sẵn: `.q-body.has-side` (buổi học), `.exam` + `.sticky.rl-col-p` + `.rl-col-q` (Luyện tập, Thi thử). Không đặt `overflow:hidden` ở thẻ bọc ngoài vì sẽ mất dính. Kiểm: `node scripts/ux-test.js`.
+- Dùng khung có sẵn: `.q-body.has-side` (bài học), `.exam` + `.sticky.rl-col-p` + `.rl-col-q` (Luyện tập, Thi thử). Không đặt `overflow:hidden` ở thẻ bọc ngoài vì sẽ mất dính. Kiểm: `node scripts/ux-test.js`.
 
 **Khối đứng yên cao hơn màn hình** (anh 22/12/2026: "lỡ nội dung vượt quá chiều cao màn hình thì sao, người dùng đọc hết được không"):
 - Khối nào đứng yên khi cuộn thì hoặc tự cuộn bên trong (cao tối đa phần màn còn thấy), hoặc trượt tới lộ đáy rồi mới dính. Không có cách thứ ba.
@@ -477,7 +477,7 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Nút dẫn sang trang khác phải mang theo kỳ thi, đầu ra, chặng đang nói tới, và nhãn nút ghi rõ ("Xem học phí TOEIC"). Trang đích đang mở sẵn ở kỳ thi khác thì phải đổi theo.
 - Chưa biết kỳ thi thì hỏi lại. Kỳ thi app đặt sẵn không phải là lựa chọn của người dùng.
 - Trợ lý làm giúp việc gì thì nói một câu đã làm gì, chỉ nói khi việc đã xong thật; chưa được thì nói thật và chỉ cách làm tiếp.
-- Con số dự kiến (số buổi) không nói như số đang có: "dự kiến 20 buổi, đang mở dần (hiện có 3 buổi)".
+- Con số dự kiến (số bài) không nói như số đang có: "dự kiến 20 bài, đang mở dần (hiện có 3 bài)".
 
 ## 45. Luôn nền sáng (anh 22/12/2026: "mặc định nền sáng toàn bộ, ko có dùng nền tối")
 - App, admin, Cổng Mentor, web giới thiệu, landing không theo chế độ tối của máy, không có nút chọn nền tối. Không viết lại `[data-theme=dark]` hay `prefers-color-scheme`.
@@ -490,7 +490,7 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Người mới vào cần biết ngay: mình cần học gì, mất bao lâu, tốn bao nhiêu. Màn đầu hiện sẵn một lộ trình (không phải biểu mẫu trống): chọn kỳ thi, mức cần đạt, mức đang có là các chặng, số tuần, học phí đổi ngay, cùng nguồn số với Tư vấn.
 - Không dùng câu đố, câu hỏi làm thử làm màn đầu: khách chưa thấy được lợi ích gì cho mình.
 - Bé đồng hành là nhân vật chính, nói lộ trình bằng giọng của mình. Đổi bé thì cả màn đổi màu và giọng.
-- Một nút chính (Học thử Buổi 1 chặng đầu). Nút xóa, làm lại ("Làm lại từ đầu") không đặt ở màn đầu. Khách quay lại có nút Xem tiếp lộ trình.
+- Một nút chính (Học thử Bài 1 chặng đầu). Nút xóa, làm lại ("Làm lại từ đầu") không đặt ở màn đầu. Khách quay lại có nút Xem tiếp lộ trình.
 - Lối phụ ở chân: chỉ Xem app của một bạn đang học (Trải nghiệm, Học phí đã có ở thanh điều hướng, không lặp).
 - **Chọn trước, kết quả sau** (anh 22/12/2026: "chọn thường ở trên, tổng kết thường ở dưới, nhưng vừa vô lại thấy 7 Tuần???"): mọi chỗ tính cho riêng người dùng (màn đầu khách, Tư vấn, Chọn lộ trình của web) xếp lựa chọn ở trên, kết quả ở dưới, nút sau cùng. Người mới vào chưa chọn thì KHÔNG hiện số tuần, học phí, mức gợi ý như thể của họ; chỉ hiện một dòng chờ ("Chọn xong là thấy..."). Câu sau hiện khi câu trước đã chọn. Giá trị app tự đặt (vd giờ học mỗi ngày) phải đổi được ngay tại chỗ và ghi rõ là mức gợi ý.
 - **Lựa chọn quyết định nội dung không nằm ở góc** (anh 22/12/2026: "cẩn thận để ở góc người ta ko thấy"): lựa chọn đổi cả nội dung bên dưới (kỳ thi, khóa) đặt trong luồng đọc chính, bên trái, ngay trên phần nó quyết định, có nhãn ("Bạn thi gì?"); không đặt ở góc phải đầu trang hay đầu khối. Lối phụ cùng ý ("Chưa biết cần mấy tháng?") đặt sát chỗ chọn, một chỗ, không lặp ở cột bên.
@@ -531,7 +531,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Không đặt chỗ chọn ở góc phải** của tiêu đề, của thẻ. Màn rộng, người ta đọc từ trái, không nhìn tới.
 - **Bấm là thấy đổi trong màn.** Phần đổi nằm quá dưới thì kéo nó lên gần chỗ chọn, đừng tự cuộn trang.
 - **Mở đầu trang học viên** dùng `A.hz({...})` (`util.js`, CSS `.hz`): một câu nói việc tiếp theo của chính người đó, một nút chính, bé đứng bên phải. Trang mà nội dung là danh sách để bấm ngay thì không cần, dùng `A.pageHead`. Mỗi trang chỉ một trong hai.
-- **Con đường đã đi, còn đi** dùng `A.hzRoad`; các bước trong một buổi dùng `A.hzSteps`. Bấm vào chặng là mở đúng buổi đó.
+- **Con đường đã đi, còn đi** dùng `A.hzRoad`; các bước trong một bài dùng `A.hzSteps`. Bấm vào chặng là mở đúng bài đó.
 - Cùng hệ hình ảnh với khách (mục 49): nút chính đặc màu có bóng dưới, nền giấy ấm, quầng màu của bé, chữ to ít bậc.
 - **Trong admin:** việc cần làm và danh sách đứng đầu, phần kỹ thuật (máy chủ, mã, link) gập ở cuối. Cột đầu của bảng là tên người đọc hiểu, mã để cột cuối.
 - Kiểm bằng `node scripts/bo-cuc.js` và người chấm chỉ nhìn ảnh (docs/14 mục 4).
@@ -559,7 +559,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Đề dài:** tiêu đề chỉ giữ câu lệnh; khung từ thành hàng nhãn, ví dụ và gợi ý mỗi thứ một dòng chữ thường (`A.deBai`, tự tách theo "Dùng từ trong khung:", "Ví dụ mẫu:", "Gợi ý:"...). Đề chỉ là gợi ý trong ngoặc thì đưa xuống dưới ô điền.
 - **Vòng chấm 8 (23/12/2026):** gợi ý là một câu trong ngoặc ở cuối đề điền thì xuống dòng "Gợi ý" dưới ô; lời giải kiểu "Đáp án: cả câu" bị bỏ vì đáp án đã hiện cạnh ô (`exText`); câu bỏ trống sau khi chấm dùng khung xám "Chưa làm", không ✕ đỏ (`.fb.skip`, chữ `lsSkip`); bài đọc chỉ có thời gian gợi ý thì tiêu đề phải có câu lệnh; phiên âm /…/ không ngắt dòng (`.r-ipa`); nguồn ảnh là chữ nhỏ (`.r-anh`); bong bóng lời bé đè nút chính thì tự thôi (`deNut`, tutor.js); điện thoại gộp nút Sổ tay và Câu sai thành một nút có số đỏ.
 - **Vòng chấm 9 (23/12/2026):** nộp bài viết xong thì khung "Bài mẫu" nằm ngay dưới ô viết, trên thanh Tiếp tục, không giấu trong mục Đáp án (`.ls-mau`, chữ `lsSampleT`); nói xong chỉ báo việc kế tiếp là so với bài mẫu, không khen khi máy chưa nghe (`lsSpeakDone`), nút ghi âm sau đó ghi "Nói lại"; bài đọc có "làm trong N phút" mang nhãn "Bài đọc" và có đồng hồ (`tenGiang`, `gioHTML`); dãy số hoạt động trên máy tính có nhãn "Hoạt động" để không lẫn với số câu (`lsSqT`); hình trang trí đầu câu lệnh, câu hỏi thì bỏ, hình là nội dung câu hỏi thì giữ (`boHinh`); bong bóng lời bé cũng không được đè đáp án (`deNut`); chữ cái đáp án phải trùng chữ cái trong bài đọc (`q.chu`); lời giải chỉ ghi chữ cái ("b") không tính là lời giải.
-- **Vòng chấm 10 (23/12/2026):** nhãn phần nói đúng kỹ năng (Từ vựng, Nghe, Đọc...), không để cả buổi ghi "Luyện tập"; mẹo có "làm trong N phút" cũng cho nút bấm giờ ở hoạt động đầu; dòng dặn cạnh nút nghe chỉ một câu ngắn (`lsNghe`), nhắc số lần nghe khi thi chỉ ở phần luyện dạng đề; bỏ trống từ nửa bài trở lên thì báo số câu chưa làm và mời làm lại, không chê sai (`lsSkipX`); ô trả lời ngắn không có hai dòng chữ mời gõ, máy tính không kéo hết khung; phiên âm không gãy giữa từ; đầu trang điện thoại ghi "Phần 10 · tên phần", bỏ tổng số phần để khỏi cắt chữ.
+- **Vòng chấm 10 (23/12/2026):** nhãn phần nói đúng kỹ năng (Từ vựng, Nghe, Đọc...), không để cả bài học ghi "Luyện tập"; mẹo có "làm trong N phút" cũng cho nút bấm giờ ở hoạt động đầu; dòng dặn cạnh nút nghe chỉ một câu ngắn (`lsNghe`), nhắc số lần nghe khi thi chỉ ở phần luyện dạng đề; bỏ trống từ nửa bài trở lên thì báo số câu chưa làm và mời làm lại, không chê sai (`lsSkipX`); ô trả lời ngắn không có hai dòng chữ mời gõ, máy tính không kéo hết khung; phiên âm không gãy giữa từ; đầu trang điện thoại ghi "Phần 10 · tên phần", bỏ tổng số phần để khỏi cắt chữ.
 - **Vòng chấm 11 (23/12/2026):** bỏ trống từ nửa bài thì nút chính là "Làm nốt N câu", giữ nguyên câu đã làm và tới câu trống đầu tiên (`boTrong`, `lamnot`), không hiện "Xem câu sai", không nhắc "chọn vội"; bài sắp xếp ghi rõ còn mấy mảnh chưa xếp (`lsCanXep`); trang "Nhiệm vụ" mang nhãn Đề bài, đọc xong thì mời làm (`lsReadDe`); điện thoại: nút sổ ở góc ghi "N sai" bằng chữ, không chỉ số đỏ.
 - **Bảng lặp cặp cột** (Số | Chữ | Số | Chữ): máy tính giữ các bảng nhỏ cạnh nhau, điện thoại gộp một bảng, giữ thứ tự đọc.
 - **Nối câu dài trên điện thoại** (có ô trên 40 ký tự): một cột, ô đang chọn đứng yên trên đầu tới khi chọn ô ghép.
@@ -586,7 +586,10 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 
 - **Hai nút đứng cạnh nhau cao bằng nhau, thẳng hàng.** Không để một nút `btn`, một nút `btn-sm` trong cùng hàng. Kiểm: `NUT=1 node scripts/bo-cuc.js`.
 - **Nút mở Zalo luôn dùng `A.icon.zalo`** (web: `ic('zalo')`), không dùng bong bóng chat. Bong bóng chat để cho Hỏi Mentor.
-- **Tư vấn và chỗ bán ghi số bài học, số đề thi thử và số giờ tối thiểu**, không ghi số buổi. Buổi chỉ dùng cho giờ gặp người thật: Mentor, học 1-1, lớp có giáo viên.
+- **"Bài", không phải "buổi" (anh chốt 23/12/2026).** Trong app, admin, web: "Bài 5", "24 bài", "bài học". "Buổi" chỉ dùng cho giờ gặp người thật (Mentor, học 1-1, lớp có giáo viên) và giờ trong ngày (buổi tối). Chỗ dễ lẫn với bài tập, bài nộp thì viết đủ "bài học".
+- **Chữ "Buổi" trong nội dung kéo từ OLMS giữ nguyên ở file dữ liệu**, lúc đóng gói `scripts/chu-bai.js` mới đổi thành "Bài học". Đừng sửa tay file dữ liệu: lần kéo sau sẽ tưởng bài đã đổi và mất tiến độ của học viên.
+- **Tư vấn và chỗ bán ghi số bài học, số đề thi thử và số giờ tối thiểu.**
+- **Lời của bé không che con số.** Màn kết quả tư vấn không tự hiện bong bóng; bấm vào bé vẫn hỏi được.
 
 ## 53. Con số và lời nói phải có căn cứ của chính người đó (vòng chấm 1, 22/12/2026, 10 người bấm thật)
 
@@ -631,7 +634,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Chấm xong thì câu hỏi và lựa chọn ở nguyên chỗ, kết quả hiện thêm bên dưới. Thứ không còn dùng (Bấm giờ) thì ẩn mà giữ chỗ. Nút hiện thêm ở thanh đầu trang không được làm thanh đó cao lên.
 - Máy kiểm: `scripts/bam-test.js`.
 
-## 57. Câu nghe lẻ cùng yêu cầu nằm chung một trang (23/12/2026, anh chọn khi thấy một buổi 191 hoạt động)
+## 57. Câu nghe lẻ cùng yêu cầu nằm chung một trang (23/12/2026, anh chọn khi thấy một bài 191 hoạt động)
 
 - Nhiều câu ngắn cùng một câu lệnh, mỗi câu một đoạn nghe: chung một trang, câu lệnh và ví dụ nói một lần ở đầu. Câu lệnh phải đọc xuôi cho cả nhóm ("trong mỗi đoạn", không "trong đoạn này").
 - Nút nghe đứng đầu từng câu; mỗi lúc phát một đoạn. Tốc độ đọc chỉ một nút cho cả trang. Thanh tua có chỗ chờ sẵn, bấm nghe không đẩy lựa chọn. Chấm xong mới có nút Lời thoại ở câu đó.

@@ -14,7 +14,7 @@
   };
   /* Chủ đề: hình đại diện + 2 màu nền (buổi học, chủ đề từ vựng, Luyện tập) */
   A.TOPIC_ART = {
-    'Buổi 1': ['🙋', '#FFE8D6', '#FFF6EE'], 'Buổi 2': ['🏘️', '#DCFCE7', '#F0FDF4'],
+    'Bài học 1': ['🙋', '#FFE8D6', '#FFF6EE'], 'Bài học 2': ['🏘️', '#DCFCE7', '#F0FDF4'],
     'Công việc': ['💼', '#DBEAFE', '#EFF6FF'], 'Du lịch': ['✈️', '#CCFBF1', '#F0FDFA'], 'Sức khỏe': ['🩺', '#DCFCE7', '#F0FDF4'],
     'Giáo dục': ['🎓', '#FEF3C7', '#FFFBEB'], 'Môi trường': ['🌍', '#D1FAE5', '#ECFDF5'], 'Công nghệ': ['💻', '#EDE9FE', '#F5F3FF'],
     'Luyện tập': ['📖', '#FDECEC', '#FFF7F7']
@@ -24,7 +24,7 @@
   const vt = () => { if (VT) return VT; VT = {}; (A.VTOPICS || []).forEach((t) => { A.TOPIC_ART[t.name] = A.TOPIC_ART[t.name] || [t.art[0], t.c1, t.c2]; t.words.forEach((w) => { VT[w[0].toLowerCase()] = w[3]; }); }); return VT; };
   /* topic: tên chủ đề hoặc 'Buổi n' */
   A.wordArt = (word, topic) => {
-    const k = String(word || '').toLowerCase(), own = A.WORD_PIC[k] || vt()[k], T = A.TOPIC_ART[topic] || DEF;
+    const k = String(word || '').toLowerCase(), own = A.WORD_PIC[k] || vt()[k], T = A.TOPIC_ART[topic] || A.TOPIC_ART[String(topic || '').replace('Bài học', 'Buổi')] || DEF; /* bản nháp cũ ghi khóa "Buổi 1" */
     return { pic: own || T[0], own: !!own, c1: T[1], c2: T[2] };
   };
   /* Thuộc tính style + lớp cho mặt thẻ */
