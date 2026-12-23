@@ -7,19 +7,19 @@
     'vstep-a2': {
       name: 'Pre-VSTEP – Xây nền vững A2', from: 'A1', to: 'A2',
       who: 'Bạn mới bắt đầu, đã lâu không học tiếng Anh hoặc đang ở mức A1, và bài kiểm tra đầu vào chưa đủ điểm vào khóa B1.',
-      focus: ['Ngữ pháp và từ vựng nền A1–A2 theo chủ đề đời sống', 'Phát âm: âm cuối, trọng âm từ cơ bản', 'Mỗi buổi 1 phần làm quen dạng câu hỏi VSTEP', 'Nói có đồng hồ đếm ngược từ buổi đầu tiên', 'Mini-test từ vựng, ngữ pháp tích lũy mỗi buổi'],
+      focus: ['Ngữ pháp và từ vựng nền A1–A2 theo chủ đề đời sống', 'Phát âm: âm cuối, trọng âm từ cơ bản', 'Mỗi bài 1 phần làm quen dạng câu hỏi VSTEP', 'Nói có đồng hồ đếm ngược từ bài đầu tiên', 'Mini-test từ vựng, ngữ pháp tích lũy mỗi bài'],
       can: ['Dùng đúng ngữ pháp A1–A2 và khoảng 1.000 từ thông dụng', 'Phát âm rõ các âm, trọng âm cơ bản', 'Nghe và điền đúng số, giờ, giá, địa điểm', 'Đọc hiểu biển báo, thông báo, đoạn văn ngắn và trả lời ngắn', 'Viết câu từ cụm từ cho sẵn, tin nhắn, ghi chú, thư hoặc bưu thiếp', 'Nói đủ 4 phần VSTEP.2: chào hỏi, tương tác, mô tả, thảo luận', 'Làm quen Nói Part 2 và Viết Task 1 của VSTEP bậc 3'],
       booksHead: 'Bài học soạn theo', books: 'English File Elementary (Oxford) và tài liệu VSTEP của The Tutors. Bài đã có sẵn trong app, bạn không cần mua sách.',
-      checks: [['Buổi 12', 'Kiểm tra giữa khóa (VSTEP.2 rút gọn)'], ['Buổi 22–23', 'Mini Test theo đề VSTEP.2 đủ cấu trúc'], ['Buổi 24', 'Tổng kết, xét lên khóa B1']],
+      checks: [['Bài 12', 'Kiểm tra giữa khóa (VSTEP.2 rút gọn)'], ['Bài 22–23', 'Mini Test theo đề VSTEP.2 đủ cấu trúc'], ['Bài 24', 'Tổng kết, xét lên khóa B1']],
       next: 'Lên khóa VSTEP B1 khi Mini Test VSTEP.2 đạt từ 6.5/10 và có đủ 4 kỹ năng. Nếu chưa đạt, bạn học bổ trợ 2 tuần rồi kiểm tra lại.'
     },
     'vstep-b1': {
       name: 'VSTEP B1 – Đạt B1 (bậc 3)', from: 'A2', to: 'B1',
       who: 'Đạt Pre-VSTEP (Mini Test VSTEP.2 từ 6.5/10), hoặc kiểm tra đầu vào đạt từ 6.5/10 (đề VSTEP.2) hay từ 3.0/10 (đề VSTEP bậc 3–5 rút gọn).',
-      focus: ['Mỗi buổi: nền ngôn ngữ B1 rồi chuyển ngay sang dạng bài VSTEP cùng chủ đề', '4 kỹ năng xoay vòng từ buổi đầu tiên', 'Buổi 16–24 tập trung luận 250 từ và Nói Part 3', 'Buổi 25–27: thi thử trọn đề trên máy, tự chấm Viết, Nói theo bài mẫu'],
+      focus: ['Mỗi bài: nền ngôn ngữ B1 rồi chuyển ngay sang dạng bài VSTEP cùng chủ đề', '4 kỹ năng xoay vòng từ bài đầu tiên', 'Bài 16–24 tập trung luận 250 từ và Nói Part 3', 'Bài 25–27: thi thử trọn đề trên máy, tự chấm Viết, Nói theo bài mẫu'],
       can: ['Nghe hiểu thông báo, hội thoại, bài nói ngắn về chủ đề quen thuộc', 'Đọc 4 bài trong 60 phút, làm đúng câu hỏi chi tiết, ý chính, quy chiếu, tổng hợp', 'Viết thư 120 từ đúng văn phong và bài luận 250 từ có bố cục rõ trong 60 phút', 'Nói đủ 3 phần tự nhiên, có lý do và ví dụ, không phụ thuộc câu mẫu'],
       booksHead: 'Bài học soạn theo', books: 'English File Pre-intermediate (Oxford), Luyện thi B1 VSTEP 4 kỹ năng (NXB ĐHQG HN), Destination B1. Bài đã có sẵn trong app, bạn không cần mua sách.',
-      checks: [['Buổi 15', 'Mini Mock giữa khóa'], ['Buổi 25', 'Full Mock 1 trên máy'], ['Buổi 26', 'Full Mock 2: xem lại đề, tự chấm Viết, Nói theo bài mẫu'], ['Buổi 27', 'Full Mock 3: luyện lại kỹ năng yếu']],
+      checks: [['Bài 15', 'Mini Mock giữa khóa'], ['Bài 25', 'Full Mock 1 trên máy'], ['Bài 26', 'Full Mock 2: xem lại đề, tự chấm Viết, Nói theo bài mẫu'], ['Bài 27', 'Full Mock 3: luyện lại kỹ năng yếu']],
       next: 'Đăng ký thi B1 khi Mock cuối khóa từ 4.5/10, không kỹ năng nào dưới 3.5. Lên khóa B2 khi Mock cuối khóa từ 5.0/10. Nếu chưa đạt, bạn ôn thêm kỹ năng còn yếu rồi thi Mock lại sau 2 tuần.'
     },
     'vstep-b2': {
@@ -28,7 +28,7 @@
       focus: ['Dạng bài khó của từng kỹ năng: Đọc bài 3–4, Nghe Part 2–3', 'Ngữ pháp B2 cho bài viết: điều kiện hỗn hợp, đảo ngữ, bị động, mệnh đề quan hệ', 'Luận 4 dạng: opinion, discussion, advantages–disadvantages, problem–solution', 'Nói Part 3 lập luận chủ đề xã hội', '3 lần thi thử đủ 4 kỹ năng, xem lại đề sau mỗi lần'],
       can: ['Đọc bài học thuật 400–500 từ, nhận ra paraphrase, suy luận, thái độ tác giả', 'Nghe bài giảng và hội thoại dài, ghi chú ý chính', 'Viết thư trang trọng và bài luận 250+ từ mạch lạc, ít lỗi', 'Nói trôi chảy, lập luận và phản biện chủ đề trừu tượng'],
       booksHead: 'Bài học soạn theo', books: 'Luyện thi B2 VSTEP 4 kỹ năng (NXB ĐHQG HN), Destination B2 (Macmillan). Bài đã có sẵn trong app, bạn không cần mua sách.',
-      checks: [['Buổi 12', 'Mini Test Nghe + Đọc'], ['Buổi 18', 'Mock 1, xem lại đề'], ['Buổi 30', 'Mock 2, xem lại đề'], ['Buổi 35', 'Mock 3 cuối khóa, xem lại đề']],
+      checks: [['Bài 12', 'Mini Test Nghe + Đọc'], ['Bài 18', 'Mock 1, xem lại đề'], ['Bài 30', 'Mock 2, xem lại đề'], ['Bài 35', 'Mock 3 cuối khóa, xem lại đề']],
       next: 'Đăng ký thi B2 khi Mock cuối khóa từ 6.5/10, không kỹ năng nào dưới 5.5. Nếu chưa đạt, bạn luyện thêm kỹ năng còn yếu rồi thi Mock lại sau 2 tuần.'
     },
     'vstep-b1ct': {
@@ -53,10 +53,10 @@
     'aptis-a2': {
       name: 'APTIS A1 → A2, học nền', from: 'A1', to: 'A2',
       who: 'Bạn có kết quả kiểm tra đầu vào chưa đủ điểm vào khóa B1.',
-      focus: ['Ngữ pháp, từ vựng A1–A2 theo English File', 'Mỗi buổi 1 phần làm quen dạng đề Aptis bấm giờ', 'Core mini-test tích lũy mỗi buổi', 'Ghi âm Nói hằng tuần, giữ danh sách lỗi'],
+      focus: ['Ngữ pháp, từ vựng A1–A2 theo English File', 'Mỗi bài 1 phần làm quen dạng đề Aptis bấm giờ', 'Core mini-test tích lũy mỗi bài', 'Ghi âm Nói hằng tuần, giữ danh sách lỗi'],
       can: ['Dùng đúng ngữ pháp A1–A2 và khoảng 1.000 từ thông dụng', 'Làm chắc Đọc Part 1–2, tìm được ai nghĩ gì trong bài ngắn', 'Bắt đúng số, giờ, giá, địa điểm khi nghe', 'Nói đủ ý, đúng giờ Part 1 (30 giây) và Part 2 (45 giây)', 'Làm đúng Viết Part 1–2, viết email thân mật khoảng 50 từ'],
       booksHead: 'Bài học soạn theo', books: 'English File Elementary (Oxford) và tài liệu Aptis của The Tutors. Bài đã có sẵn trong app, bạn không cần mua sách.',
-      checks: [['Buổi 12', 'Kiểm tra giữa khóa'], ['Buổi 22–23', 'Mini Test trên máy'], ['Buổi 24', 'Tổng kết, xét lên B1']],
+      checks: [['Bài 12', 'Kiểm tra giữa khóa'], ['Bài 22–23', 'Mini Test trên máy'], ['Bài 24', 'Tổng kết, xét lên B1']],
       next: 'Lên khóa B1 khi Core từ 30/50, Nói và Viết Part 1–2 đủ ý, đúng giờ.'
     },
     'aptis-b1': {
@@ -65,16 +65,16 @@
       focus: ['Ngữ pháp, từ vựng B1: thì, so sánh, câu điều kiện, bị động, collocation', 'Đủ 5 phần thi Aptis: Core, Đọc, Nghe, Nói, Viết', 'Đề luyện đúng dạng đề Aptis cho Mini Test và Mock', 'Tự chấm Nói, Viết theo thang 0–5 của Hội đồng Anh'],
       can: ['Đạt B1 ở cả 4 kỹ năng, Core từ 35/50', 'Đọc chắc Part 1–3, làm phần lớn Part 4 trong 35 phút', 'Nghe ra thông tin, ý kiến, thái độ, ý định ở Part 1–4', 'Nói đủ giờ cả 4 phần, có lý do, ví dụ; nói 2 phút ở Part 4', 'Viết đủ 4 phần trong 50 phút, phân biệt văn phong thân mật và trang trọng'],
       booksHead: 'Bài học soạn theo', books: 'English File Pre-intermediate (Oxford), Aptis General Practice Tests (Hội đồng Anh). Bài đã có sẵn trong app, bạn không cần mua sách.',
-      checks: [['Buổi 7', 'Mini Test Core + Đọc + Nghe'], ['Buổi 13', 'Mock giữa khóa đủ 5 phần'], ['Buổi 22', 'Mock cuối khóa']],
+      checks: [['Bài 7', 'Mini Test Core + Đọc + Nghe'], ['Bài 13', 'Mock giữa khóa đủ 5 phần'], ['Bài 22', 'Mock cuối khóa']],
       next: 'Đăng ký thi B1 khi Mock cuối khóa đạt B1 cả 4 kỹ năng và Core từ 35/50.'
     },
     'aptis-b1ft': {
       name: 'APTIS A2+ → B1, tốc độ nhanh', from: 'A2+', to: 'B1',
       who: 'Đã có nền khá: Core từ 35/50, ít nhất 2 kỹ năng đạt B1, không kỹ năng nào dưới A2.',
-      focus: ['Lộ trình rút gọn 16 buổi, đi thẳng vào dạng đề', 'Tập trung kỹ năng còn dưới B1', 'Mini Test và Mock bằng đề mẫu Hội đồng Anh'],
+      focus: ['Lộ trình rút gọn 16 bài, đi thẳng vào dạng đề', 'Tập trung kỹ năng còn dưới B1', 'Mini Test và Mock bằng đề mẫu Hội đồng Anh'],
       can: ['Đầu ra như chặng A2 → B1: B1 cả 4 kỹ năng, Core từ 35/50'],
       books: 'Aptis Candidate Guide + Aptis General Practice Tests (Hội đồng Anh)',
-      checks: [['Buổi 8', 'Mock giữa khóa'], ['Buổi 15', 'Mock cuối khóa']],
+      checks: [['Bài 8', 'Mock giữa khóa'], ['Bài 15', 'Mock cuối khóa']],
       next: 'Đăng ký thi B1 khi Mock cuối khóa đạt B1 cả 4 kỹ năng.'
     },
     'aptis-b2': {
@@ -83,7 +83,7 @@
       focus: ['Ngữ pháp B2: câu điều kiện 2–3, tường thuật, bị động mọi thì, mệnh đề quan hệ', 'Đọc Part 3–4 và Nghe Part 3–4 ở mức B2', 'Email trang trọng 120–150 từ', 'Nói lập luận chủ đề trừu tượng, rào đón, suy đoán'],
       can: ['Đạt B2 ở cả 4 kỹ năng, Core từ 40/50', 'Nhận ra paraphrase và ý chính của bài đọc dài', 'Hiểu thái độ, ý định, ý ngầm trong bài nói và thảo luận dài', 'Viết email trang trọng mạch lạc, đúng văn phong, ít lỗi'],
       booksHead: 'Bài học soạn theo', books: 'English File Intermediate (Oxford), đề mẫu Aptis. Bài đã có sẵn trong app, bạn không cần mua sách.',
-      checks: [['Buổi 11', 'Mock giữa khóa'], ['Buổi 23', 'Mock cuối khóa']],
+      checks: [['Bài 11', 'Mock giữa khóa'], ['Bài 23', 'Mock cuối khóa']],
       next: 'Đăng ký thi B2 khi Mock cuối khóa đạt B2 cả 4 kỹ năng, Core từ 40/50.'
     }
   };

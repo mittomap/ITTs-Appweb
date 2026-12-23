@@ -22,11 +22,11 @@
       /* ============ SỔ TAY HỌC VIÊN ============ */
       P(H, 'Bắt đầu', 'hoc-thu-dang-nhap', 'Tư vấn lộ trình, trải nghiệm và tạo tài khoản',
         'Khi chưa đăng nhập, bạn thấy ba mục là Tư vấn lộ trình, Học thử và Học phí ở thanh phía trên (trên điện thoại là thanh dưới). Vừa mở app, bạn chọn ba câu là thấy lộ trình của mình. Ở mục Tư vấn lộ trình, app hỏi từng câu để gợi ý lộ trình hợp với bạn. Ở mục Học thử, bạn học thử trước khi mua. Mục Học phí ghi giá 1 tháng và học phí gồm những gì. Muốn lưu lộ trình và tiến độ, bạn tạo tài khoản miễn phí.', [
-          I('Lộ trình ngay ở màn đầu', 'Màn đầu có thẻ Lộ trình của bạn. Bạn chọn kỳ thi, mức cần đạt và mức đang có, bên dưới hiện các chặng, số tuần và học phí. Giờ học mỗi ngày bạn đổi được ngay tại đó. Bé đồng hành đọc lộ trình cho bạn và mời học thử Buổi 1. Muốn tính theo ngày thi, bạn bấm Tính theo ngày thi của bạn.', 'css:.gx-oroute'),
+          I('Lộ trình ngay ở màn đầu', 'Màn đầu có thẻ Lộ trình của bạn. Bạn chọn kỳ thi, mức cần đạt và mức đang có, bên dưới hiện các chặng, số tuần và học phí. Giờ học mỗi ngày bạn đổi được ngay tại đó. Bé đồng hành đọc lộ trình cho bạn và mời học thử Bài 1. Muốn tính theo ngày thi, bạn bấm Tính theo ngày thi của bạn.', 'css:.gx-oroute'),
           I('Mỗi màn một câu', 'Bạn trả lời vài câu về kỳ thi, mức cần đạt, thời gian cần có chứng chỉ, trình độ hiện tại và giờ học mỗi ngày. Chưa chắc trình độ thì bạn làm bài kiểm tra ngắn ngay tại đó. Câu đã trả lời hiện thành nút nhỏ phía trên, bạn bấm vào để sửa. Trên máy tính, lộ trình hiện dần ở cột bên phải.', 'css:.gx-qcol'),
           I('Chưa chắc trình độ? Làm bài 10 câu', 'Ở câu hỏi về trình độ, bạn bấm Làm bài 10 câu và làm ngay tại đó. Đề được lấy ngẫu nhiên, không trùng đề bạn đã làm. Khi bạn làm xong, app tự điền trình độ ước lượng.', '2|css:.gx-test'),
-          I('Lộ trình của bạn', 'Màn kết quả cho biết chương trình có bao nhiêu buổi, khoảng bao nhiêu giờ và bạn học xong lúc nào. Chặng nào có từ 2 tốc độ thì bạn chọn ngay tại đây, thẻ có ghi tốc độ đó kịp ngày thi không. Bạn học thử được ngay Buổi 1 của chặng đầu, hoặc kéo thanh trượt chọn số tháng để xem giá.', '3|css:.gx-res'),
-          I('Học thử', 'Mục Học thử bắt đầu bằng một câu hỏi thật trong buổi học. Phía dưới có Buổi 1 của từng chặng, đề luyện, đề thi thử và các module để bạn làm thử.', '4|css:.gx-thero'),
+          I('Lộ trình của bạn', 'Màn kết quả cho biết chương trình có bao nhiêu bài, khoảng bao nhiêu giờ và bạn học xong lúc nào. Chặng nào có từ 2 tốc độ thì bạn chọn ngay tại đây, thẻ có ghi tốc độ đó kịp ngày thi không. Bạn học thử được ngay Bài 1 của chặng đầu, hoặc kéo thanh trượt chọn số tháng để xem giá.', '3|css:.gx-res'),
+          I('Học thử', 'Mục Học thử bắt đầu bằng một câu hỏi thật trong bài học. Phía dưới có Bài 1 của từng chặng, đề luyện, đề thi thử và các module để bạn làm thử.', '4|css:.gx-thero'),
           I('Xem app của một bạn đang học', 'Ở Học thử, bạn bấm Xem thử để dùng app như một học viên mẫu đang học: Trang chủ, sổ câu sai, kết quả thi thử, Hỏi Mentor. Thanh trên cùng ghi Bạn đang dùng thử. Bấm Thoát là về lại, phần bạn làm lúc dùng thử không được giữ.', '4|css:.gx-thu'),
           I('Đăng nhập', 'Nút này ở trên cùng bên phải. Nếu đã có tài khoản, bạn đăng nhập bằng số điện thoại và mật khẩu. Sau khi đăng nhập, lộ trình bạn đã tìm hiện ở đầu Trang chủ.', 'css:.chip-login'),
           I('Đăng nhập hoặc tạo tài khoản', 'Bạn chọn một trong hai thẻ để đăng nhập, hoặc tạo tài khoản mới bằng họ tên, số điện thoại và mật khẩu.', '5|css:.lg-seg')
@@ -39,7 +39,7 @@
           I('Đổi bé bất cứ lúc nào', 'Ở Trang chủ, bấm Đổi bé cạnh lời bé nói, hoặc vào Hồ sơ, mục Bạn đồng hành. Tiến độ học không bị ảnh hưởng.', '2|buddy')
         ], 'Khi đổi bé, bạn không mất tiến độ, XP hay danh hiệu.', '#/'),
       P(H, 'Bắt đầu', 'trang-chu', 'Trang chủ: mở app là biết hôm nay học gì',
-        'Mỗi ngày, bạn chỉ cần mở Trang chủ để xem buổi đang học, việc hôm nay, số ngày còn lại tới ngày thi và khả năng đạt mục tiêu.', [
+        'Mỗi ngày, bạn chỉ cần mở Trang chủ để xem bài đang học, việc hôm nay, số ngày còn lại tới ngày thi và khả năng đạt mục tiêu.', [
           I('Học tiếp', 'Đây là nút lớn nhất trang, bấm vào là tới đúng phần bạn đang học dở.', 'resume'),
           I('Dòng Mentor', 'Dòng này cho biết Mentor đang sẵn sàng (có chấm xanh) hay mấy giờ có mặt lại. Bạn bấm vào để xếp hàng gặp Mentor hoặc nhắn câu hỏi. Nếu gói Mentor đã hết, dòng này dẫn tới các gói Mentor. Nếu chưa có gói, bạn xem được mình còn mấy câu hỏi thử.', 'home-mentor'),
           I('Đếm ngược ngày thi', 'Ô này cho biết còn bao nhiêu ngày tới ngày thi. Nếu bạn chưa đặt ngày thi, ô này nhắc bạn đặt để app chia lộ trình.', 'text:ngày đến'),
@@ -67,34 +67,34 @@
           I('Hồ sơ', 'Ở đây bạn xem mục tiêu, thời hạn khóa, đơn hàng, danh hiệu, đổi mật khẩu và chỉnh cài đặt.', 'profile')
         ], 'Bạn nên dùng tai nghe khi làm bài nghe và cho phép dùng micro khi luyện nói.', '#/'),
 
-      P(H, 'Khóa học và buổi học', 'khoa-hoc', 'Trang Khóa học: mục tiêu của bạn và chọn lộ trình',
+      P(H, 'Khóa học và bài học', 'khoa-hoc', 'Trang Khóa học: mục tiêu của bạn và chọn lộ trình',
         'Trang này có một thẻ cho kỳ thi bạn đang theo: lộ trình, kèm tiến độ và thời hạn. Khối Tư vấn đạt mục tiêu mới ở trên cùng giúp bạn chọn lộ trình mới. Bạn chỉ cần cho biết mức cần đạt, ngày thi và giờ học mỗi ngày, app sẽ gợi ý lộ trình, số tháng nên học và khả năng đạt.', [
           I('Tư vấn đạt mục tiêu mới', 'Khi đã có khóa, thanh này luôn nằm trên cùng, cuộn trang vẫn thấy, kèm một câu gợi ý theo mục tiêu của bạn. Bấm nút trên thanh để mở bộ câu hỏi, bấm Về khóa đang học để quay lại. Nếu chưa có khóa, trang mở thẳng vào bộ tư vấn.', 'ctabs'),
-          I('Mục tiêu của bạn', 'Kỳ thi bạn đang theo có một thẻ, ghi mức bạn cần đạt, thời hạn, tiến độ và buổi nên học tiếp. Trên đường đi, mỗi ô là một buổi, chọn một ô để xem buổi đó học gì. Bấm ô có dấu + để xem hết các buổi. Bạn bấm Học tiếp để vào bài, hoặc bấm vào từng chặng để xem kỹ hơn.', 'owned'),
+          I('Mục tiêu của bạn', 'Kỳ thi bạn đang theo có một thẻ, ghi mức bạn cần đạt, thời hạn, tiến độ và bài học nên học tiếp. Trên đường đi, mỗi ô là một bài, chọn một ô để xem bài đó học gì. Bấm ô có dấu + để xem hết các bài. Bạn bấm Học tiếp để vào bài, hoặc bấm vào từng chặng để xem kỹ hơn.', 'owned'),
           I('Gia hạn, chọn mục tiêu cao hơn', 'Bấm Gia hạn thì số tháng mới được cộng vào thời hạn đang có. Dưới thanh trượt, app cho biết số tháng bạn chọn vừa, thiếu hay dư so với lộ trình của bạn. Gói VSTEP và APTIS cho bạn đổi mục tiêu lúc nào cũng được, bạn bấm Đổi mục tiêu để chọn lại.', 'goal-more'),
-          I('Tư vấn đạt mục tiêu', 'Bạn trả lời vài câu về kỳ thi, mức cần đạt, trình độ, ngày thi, giờ học mỗi ngày và cách học. Kết quả nêu số buổi, số giờ của chương trình rồi tới thẻ chọn tốc độ. Nếu chưa rõ trình độ, bạn làm bài kiểm tra ngay trong trang. App tính luôn ngày học xong và gói nên chọn.', '2|goalplan'),
+          I('Tư vấn đạt mục tiêu', 'Bạn trả lời vài câu về kỳ thi, mức cần đạt, trình độ, ngày thi, giờ học mỗi ngày và cách học. Kết quả nêu số bài, số giờ của chương trình rồi tới thẻ chọn tốc độ. Nếu chưa rõ trình độ, bạn làm bài kiểm tra ngay trong trang. App tính luôn ngày học xong và gói nên chọn.', '2|goalplan'),
           I('Học thêm với Mentor', 'Câu này hiện sau khi bạn chọn trình độ. Khi thêm Mentor hoặc gói chấm đề thi thử, khả năng đạt tăng lên và thời gian học ngắn lại. Bạn xem Mentor theo ngày, theo tuần hoặc theo tháng, kéo chọn số lượng rồi tích gói cần thêm, không cần thì bỏ tích. Số tiền và thời gian sẽ đổi theo. Bấm nút chữ i để xem mỗi gói làm được gì.', '2|text:Bạn muốn thêm gì không?'),
           I('Số tháng, Mua theo gợi ý', 'App chọn sẵn số tháng vừa với lộ trình, bạn kéo thanh để đổi. Tổng tiền nằm ở khung kết quả. Bạn bấm Mua theo gợi ý để tới trang thanh toán với đúng những gì đã chọn. Nếu bạn đã có đủ khóa, nút này là Vào học. Muốn hỏi thêm trước khi mua, bạn bấm Nhắn Zalo tư vấn.', '2|text:Bạn học mấy tháng?'),
-          I('Thông tin từng khóa', 'Muốn xem nội dung, số buổi và mức đạt được của một khóa, bạn mở danh sách này rồi bấm tên khóa.', '3|cindex')
+          I('Thông tin từng khóa', 'Muốn xem nội dung, số bài và mức đạt được của một khóa, bạn mở danh sách này rồi bấm tên khóa.', '3|cindex')
         ], 'Nếu chưa rõ trình độ, bạn bấm Làm bài kiểm tra ở câu hỏi về trình độ hiện tại.', '#/khoa-hoc'),
-      P(H, 'Khóa học và buổi học', 'mot-khoa', 'Trang một khóa: các buổi học',
-        'Ở trang khóa, bạn thấy toàn bộ các buổi, biết buổi nào đã đạt, buổi nào đang học và buổi nào chưa tới lượt.', [
+      P(H, 'Khóa học và bài học', 'mot-khoa', 'Trang một khóa: các bài học',
+        'Ở trang khóa, bạn thấy toàn bộ các bài, biết bài nào đã đạt, bài nào đang học và bài nào chưa tới lượt.', [
           I('Đầu ra và tiến độ', 'Phần này cho biết khóa hướng tới trình độ nào và bạn đã hoàn thành bao nhiêu phần trăm.', 'text:hoàn thành'),
-          I('Các tab thông tin', 'Tab Bài học là danh sách các buổi. Tab Thông tin khóa, Cấu trúc đề và Thang điểm giải thích mục tiêu và cách chấm điểm.', 'course-tabs'),
+          I('Các tab thông tin', 'Tab Bài học là danh sách các bài. Tab Thông tin khóa, Cấu trúc đề và Thang điểm giải thích mục tiêu và cách chấm điểm.', 'course-tabs'),
           I('Sổ câu sai của khóa', 'Mọi câu bạn làm sai trong khóa đều nằm ở đây. Số đỏ là số câu còn sai.', 'wrongbook'),
-          I('Buổi đã đạt', 'Dấu tích xanh nghĩa là bạn đã đạt mốc. Khi muốn làm lại, bạn bấm Ôn lại.', 'css:.sess-row:has(.sess.passed)'),
-          I('Buổi đang học', 'Vòng phần trăm cho biết bạn đã làm được bao nhiêu. Bạn bấm Học tiếp để vào bài.', 'css:.sess-row:has(.sess.doing)'),
-          I('Buổi chưa tới lượt', 'Hình ổ khóa nghĩa là bạn nên học xong buổi trước đã. Nếu muốn, bạn vẫn mở được bằng nút Mở Buổi.', 'text:Mở Buổi 5'),
-          I('Sổ từ vựng, Sổ ngữ pháp', 'Bạn mở nhanh từ mới và ngữ pháp của từng buổi để ôn mà không cần vào bài.', 'text:Sổ từ vựng')
-        ], 'Mỗi buổi khoảng 45 phút. Bạn chia làm hai lần cũng được vì app nhớ chỗ đang làm.', '#/khoa-hoc/vstep-b1'),
-      P(H, 'Khóa học và buổi học', 'mo-truoc', 'Học trước buổi chưa tới lượt',
-        'Bạn nên học lần lượt và làm đúng từ {pct}% rồi hãy sang buổi sau. Với khóa đã mua, bạn mở được buổi nào cũng được, bé chỉ hỏi lại một câu cho chắc.', [
-          I('Lời khuyên của bé', 'Bé nhắc bạn buổi nào nên học trước và cần làm đúng bao nhiêu.', 'text:khuyên học xong'),
-          I('Mở buổi này', 'Chỉ mở buổi bạn chọn, các buổi khác giữ nguyên.', 'css:.dlg-skip .btn.b-r, .dlg-skip button:last-child'),
-          I('Học buổi trước', 'Quay về buổi bé gợi ý.', 'text:Học Buổi 4 trước'),
-          I('Mở toàn bộ khóa', 'Mở hết các buổi và phần, app không hỏi lại nữa. Bạn tắt lại bằng công tắc Mở khóa toàn bộ trong buổi học.', 'text:Mở toàn bộ buổi')
+          I('Bài đã đạt', 'Dấu tích xanh nghĩa là bạn đã đạt mốc. Khi muốn làm lại, bạn bấm Ôn lại.', 'css:.sess-row:has(.sess.passed)'),
+          I('Bài đang học', 'Vòng phần trăm cho biết bạn đã làm được bao nhiêu. Bạn bấm Học tiếp để vào bài.', 'css:.sess-row:has(.sess.doing)'),
+          I('Bài học chưa tới lượt', 'Hình ổ khóa nghĩa là bạn nên học xong bài trước đã. Nếu muốn, bạn vẫn mở được bằng nút Mở Bài.', 'text:Mở Bài 5'),
+          I('Sổ từ vựng, Sổ ngữ pháp', 'Bạn mở nhanh từ mới và ngữ pháp của từng bài học để ôn mà không cần vào bài.', 'text:Sổ từ vựng')
+        ], 'Mỗi bài khoảng 45 phút. Bạn chia làm hai lần cũng được vì app nhớ chỗ đang làm.', '#/khoa-hoc/vstep-b1'),
+      P(H, 'Khóa học và bài học', 'mo-truoc', 'Học trước bài học chưa tới lượt',
+        'Bạn nên học lần lượt và làm đúng từ {pct}% rồi hãy sang bài sau. Với khóa đã mua, bạn mở được bài nào cũng được, bé chỉ hỏi lại một câu cho chắc.', [
+          I('Lời khuyên của bé', 'Bé nhắc bạn bài nào nên học trước và cần làm đúng bao nhiêu.', 'text:khuyên học xong'),
+          I('Mở bài này', 'Chỉ mở bài học bạn chọn, các bài khác giữ nguyên.', 'css:.dlg-skip .btn.b-r, .dlg-skip button:last-child'),
+          I('Học bài trước', 'Quay về bài học bé gợi ý.', 'text:Học Bài 4 trước'),
+          I('Mở toàn bộ khóa', 'Mở hết các bài và phần, app không hỏi lại nữa. Bạn tắt lại bằng công tắc Mở khóa toàn bộ trong bài học.', 'text:Mở toàn bộ bài học')
         ], 'Khi bạn học trước, tiến độ vẫn được tính như bình thường. Tuy vậy, học lần lượt sẽ giúp bạn không bị hổng kiến thức.', '#/khoa-hoc/vstep-b1'),
-      P(H, 'Khóa học và buổi học', 'video-toeic', 'Khóa TOEIC: học bằng video tương tác',
+      P(H, 'Khóa học và bài học', 'video-toeic', 'Khóa TOEIC: học bằng video tương tác',
         'Khi sắp tới câu hỏi, dưới video có dòng báo trước. Bài giảng dừng lại để bạn trả lời. Bạn chọn đáp án nào thì bài giảng giải thích đúng đáp án đó rồi mới đi tiếp.', [
           I('Bắt đầu xem', 'Bạn bấm vào video để phát. Nút tạm dừng, lùi 10 giây và tốc độ nằm dưới thanh hành trình.', 'css:.tv-vid'),
           I('Thanh hành trình', 'Mỗi chấm là một câu hỏi. Với câu đã trả lời, bạn bấm vào chấm để xem lại đoạn đó. Xem xong, app đưa bạn về chỗ đang học.', 'css:.tv-line'),
@@ -102,16 +102,16 @@
           I('Đang xem đoạn nào', 'Ở đây có tên đoạn và ghi chú ngắn. Nhãn Giải thích cho câu trả lời của bạn nghĩa là video đang giảng riêng cho đáp án bạn vừa chọn. Nếu không mở được YouTube, bạn đọc ghi chú rồi vẫn trả lời câu hỏi được.', 'css:.tv-dock'),
           I('Bỏ qua', 'Bạn làm hoạt động khác trước cũng được. Khi quay lại, app nhớ chỗ bạn đang xem dở.', 'css:.foot .btn')
         ], 'Kết quả được tính theo lần trả lời đầu. Câu hỏi trong đoạn giảng lại chỉ để luyện thêm. Khi bạn xem lại video để ôn, kết quả cũ vẫn được giữ.', '#/khoa-hoc/toeic-450/buoi-1/phan-2'),
-      P(H, 'Khóa học và buổi học', 'hoc-mot-buoi', 'Học một buổi: từng phần, từng hoạt động',
-        'Buổi học VSTEP, APTIS được chia thành nhiều phần ngắn như ôn buổi trước, từ vựng, ngữ pháp, 4 kỹ năng, luyện dạng đề và bài về nhà. Buổi TOEIC gồm video tương tác và bài luyện. Mỗi trang có một hoạt động, làm xong bạn bấm Tiếp tục.', [
-          I('Danh sách buổi và phần', 'Đây là các buổi và phần của khóa. Chấm màu cho biết phần nào đang làm, đúng, đúng một phần, sai hay chưa làm.', 'lesson-nav'),
+      P(H, 'Khóa học và bài học', 'hoc-mot-buoi', 'Học một bài: từng phần, từng hoạt động',
+        'Bài học VSTEP, APTIS được chia thành nhiều phần ngắn như ôn bài trước, từ vựng, ngữ pháp, 4 kỹ năng, luyện dạng đề và bài về nhà. Bài học TOEIC gồm video tương tác và bài luyện. Mỗi trang có một hoạt động, làm xong bạn bấm Tiếp tục.', [
+          I('Danh sách bài học và phần', 'Đây là các bài và phần của khóa. Chấm màu cho biết phần nào đang làm, đúng, đúng một phần, sai hay chưa làm.', 'lesson-nav'),
           I('Tiến trình phần', 'Mỗi ô là một hoạt động (trên điện thoại, bấm số như 2/6 để mở các ô). Màu xanh là đúng, vàng là đúng một phần, hồng là sai. Với phần dài, bạn bấm … để xem các số khác.', 'lesson-prog'),
           I('Tim và combo', 'Mỗi phần có 5 tim, mỗi lần sai mất một tim. Câu có nhiều ý mà đúng phần lớn thì vẫn giữ tim và được điểm từng ý. Đúng liền 3 câu, bạn được combo và cộng thêm XP. Mini-test và bài kiểm tra không trừ tim.', 'css:.qtop'),
           I('Hỏi Mentor câu này, Phản ánh', 'Nếu đọc giải thích mà vẫn chưa hiểu, bạn bấm Hỏi Mentor. App gửi kèm câu đang làm và đáp án bạn chọn. Nếu thấy đề hoặc đáp án bị sai, bạn bấm Phản ánh.', 'ask-mentor'),
-          I('Sổ tay, Câu sai', 'Từ mới, ngữ pháp và câu sai của buổi nằm ở đây để bạn ôn lại.', 'lesson-notes'),
-          I('Tiến độ buổi', 'Số hoạt động đã làm trên tổng số của buổi.', 'text:hoạt động đã làm')
+          I('Sổ tay, Câu sai', 'Từ mới, ngữ pháp và câu sai của bài học nằm ở đây để bạn ôn lại.', 'lesson-notes'),
+          I('Tiến độ bài học', 'Số hoạt động đã làm trên tổng số của bài học.', 'text:hoạt động đã làm')
         ], 'Khi bạn gặp một dạng câu lần đầu, bé sẽ chỉ cách làm ngay trên câu đó. Bấm Đã hiểu để ẩn.', '#/khoa-hoc/vstep-b1/buoi-4'),
-      P(H, 'Khóa học và buổi học', 'dang-hoat-dong', 'Các dạng hoạt động trong buổi học',
+      P(H, 'Khóa học và bài học', 'dang-hoat-dong', 'Các dạng hoạt động trong bài học',
         'Mỗi trang là một dạng hoạt động và luôn ghi rõ bạn cần làm gì. Lần đầu gặp dạng mới, bạn sẽ thấy lời hướng dẫn của bé ngay trên câu.', [
           I('Nhãn dạng câu', 'Cho biết dạng hoạt động. Bấm dấu hỏi cạnh nhãn để xem lại cách làm.', 'css:.qb .tag.up'),
           I('Lời thoại, bài nghe', 'Bạn bấm nút phát để nghe và đổi tốc độ 1x, 0.75x nếu cần. Khi luyện, bạn nghe lại bao nhiêu lần cũng được.', ''),
@@ -119,14 +119,14 @@
           I('Thẻ từ, lý thuyết, gõ, nối, sắp xếp', 'Với thẻ từ, bạn bấm để lật xem nghĩa. Sau phần lý thuyết có câu kiểm tra. Các bài gõ đáp án, nối cặp, sắp xếp câu đều được chấm ngay.', ''),
           I('Speaking, Writing', 'Speaking có chỗ soạn bài trước khi nói (không bắt buộc, không tính giờ), có đồng hồ, ghi âm nếu trình duyệt cho phép, tự chấm theo tiêu chí. Writing đếm số từ, có bài mẫu và tiêu chí tự chấm.', '')
         ], 'Nếu đọc giải thích mà vẫn chưa hiểu, bạn bấm Hỏi Mentor câu này ở góc câu hỏi.', '#/khoa-hoc/vstep-b1/buoi-4'),
-      P(H, 'Khóa học và buổi học', 'bai-thay-giao', 'Tài liệu thầy gửi, bài thầy giao',
-        'Buổi học có bài thầy giao hoặc tài liệu thì mục cuối cùng của buổi tên là Bài tập và tài liệu. Nhãn ở mục đó báo bạn còn mấy bài chưa nộp.', [
+      P(H, 'Khóa học và bài học', 'bai-thay-giao', 'Tài liệu thầy gửi, bài thầy giao',
+        'Bài học có bài thầy giao hoặc tài liệu thì mục cuối cùng của bài học tên là Bài tập và tài liệu. Nhãn ở mục đó báo bạn còn mấy bài chưa nộp.', [
           I('Tài liệu thầy gửi', 'Bạn bấm Mở tài liệu để xem. Sau khi mở, nhãn đổi thành Đã nhận.', 'css:#hw-box .hw-g'),
           I('Trạng thái bài', 'Bài có thể ở một trong bốn trạng thái là Chưa nộp, Đã nộp chờ chấm, Đã chấm điểm hoặc Cần nộp lại.', 'css:#hw-box .hw-h .tag'),
           I('Bài làm', 'Bạn viết thẳng vào ô, dán link, hoặc chọn tối đa 3 ảnh chụp bài viết tay.', 'css:#hw-box textarea'),
           I('Nộp bài', 'Khi thầy chưa chấm, bạn vẫn sửa được bài đã nộp. Nếu mất mạng lúc nộp, bài vẫn còn trong ô để bạn nộp lại.', 'css:#hw-box [data-hw=send]')
         ], 'Khi thầy chấm xong, app sẽ báo lúc bạn mở lại. Điểm và nhận xét nằm ngay ở bài đó.', '#/khoa-hoc/toeic-450/buoi-1/tu-danh-gia'),
-      P(H, 'Khóa học và buổi học', 'het-phan', 'Hết một phần: kết quả và mở phần sau',
+      P(H, 'Khóa học và bài học', 'het-phan', 'Hết một phần: kết quả và mở phần sau',
         'Khi bạn làm hết một phần, app cho biết bạn đúng bao nhiêu, nhận được bao nhiêu XP và nên làm lại hay đi tiếp.', [
           I('Việc nên làm tiếp', 'Nút đậm là việc app gợi ý: làm lại các câu sai, hoặc sang phần sau khi bạn đã đạt mốc.', 'css:.end .done-acts'),
           I('XP', 'XP cộng thêm của phần và số lần bạn làm đúng liền nhau.', 'css:.end .chips'),
@@ -136,17 +136,17 @@
           I('Sang phần sau', 'Nếu chưa đủ mốc, bạn vẫn đi tiếp được sau khi bé hỏi lại một lần.', 'css:.done-acts [data-act=nextpart]'),
           I('Lời gợi ý của bé', 'Bé cho biết phần này cần đúng bao nhiêu và bạn nên làm gì tiếp.', 'css:.hint-tip, .res-note, [class*=note]')
         ], '', '#/khoa-hoc/vstep-b1/buoi-4'),
-      P(H, 'Khóa học và buổi học', 'so-tay-buoi', 'Sổ tay của buổi',
-        'Khi bạn bấm Sổ tay ở thanh trên của buổi học, từ mới, ngữ pháp và câu sai của buổi đó hiện ngay bên phải. Bạn không phải rời bài đang làm.', [
-          I('Ba ngăn', 'Sổ từ vựng, Sổ ngữ pháp, Sổ câu sai của buổi.', 'text:Sổ ngữ pháp'),
+      P(H, 'Khóa học và bài học', 'so-tay-buoi', 'Sổ tay của bài học',
+        'Khi bạn bấm Sổ tay ở thanh trên của bài học, từ mới, ngữ pháp và câu sai của bài đó hiện ngay bên phải. Bạn không phải rời bài đang làm.', [
+          I('Ba ngăn', 'Sổ từ vựng, Sổ ngữ pháp, Sổ câu sai của bài học.', 'text:Sổ ngữ pháp'),
           I('Từ mới kèm ví dụ', 'Mỗi từ có nghĩa và câu ví dụ nếu trong bài có. Bạn bấm loa để nghe đọc.', 'box:go abroad'),
           I('Đã thuộc?', 'Bạn đánh dấu từ đã thuộc để lần sau chỉ ôn những từ còn lại.', 'text:Đã thuộc?'),
-          I('Sổ tay của tôi', 'Mở sổ tay đầy đủ, có từ của mọi buổi và các chủ đề.', '')
+          I('Sổ tay của tôi', 'Mở sổ tay đầy đủ, có từ của mọi bài học và các chủ đề.', '')
         ], '', '#/khoa-hoc/vstep-b1/buoi-1'),
-      P(H, 'Khóa học và buổi học', 'so-cau-sai', 'Sổ câu sai',
-        'Mọi câu bạn làm sai trong các buổi học đều nằm ở đây, kèm đáp án đúng và giải thích. Bạn làm lại tới khi đúng để nhớ lâu hơn nhé.', [
-          I('Ba sổ câu sai', 'Bạn bấm để xem câu sai trong buổi học, khi luyện tập hoặc khi thi thử.', 'css:.ws-books'),
-          I('Lọc theo buổi', 'Xem câu sai của mọi buổi hoặc một buổi.', 'text:Mọi buổi'),
+      P(H, 'Khóa học và bài học', 'so-cau-sai', 'Sổ câu sai',
+        'Mọi câu bạn làm sai trong các bài học đều nằm ở đây, kèm đáp án đúng và giải thích. Bạn làm lại tới khi đúng để nhớ lâu hơn nhé.', [
+          I('Ba sổ câu sai', 'Bạn bấm để xem câu sai trong bài học, khi luyện tập hoặc khi thi thử.', 'css:.ws-books'),
+          I('Lọc theo bài học', 'Xem câu sai của mọi bài học hoặc một bài.', 'text:Mọi bài học'),
           I('Còn sai, đã xong', 'Mục Còn sai là những câu cần làm lại. Câu bạn đã làm đúng hoặc đã hiểu thì chuyển sang mục Đã xong.', 'text:Còn sai'),
           I('Lọc theo phần', 'Chỉ xem câu sai của một phần như Vocabulary hay Grammar. Hàng này hiện khi bạn có câu sai ở nhiều phần.', ''),
           I('Bạn chọn và đáp án', 'Câu trả lời của bạn (gạch đỏ) và đáp án đúng kèm giải thích.', 'text:Đáp án'),
@@ -213,12 +213,12 @@
           I('Giá', 'Giá mua một lần. Mua từ 2 module được giảm thêm.', 'text:/ module')
         ], '', '#/module'),
       P(H, 'Module khác', 'tu-vung', 'Bộ sưu tập từ vựng và Sổ tay của tôi',
-        'Từ vựng được chia theo topic, có hình, phiên âm, nghĩa tiếng Anh, tiếng Việt và ví dụ. Sổ tay của tôi có từ trong các buổi học để bạn ôn lại.', [
-          I('Sổ tay của tôi', 'Từ đã lưu và từ của các buổi học.', '1|text:Sổ tay của tôi'),
+        'Từ vựng được chia theo topic, có hình, phiên âm, nghĩa tiếng Anh, tiếng Việt và ví dụ. Sổ tay của tôi có từ trong các bài học để bạn ôn lại.', [
+          I('Sổ tay của tôi', 'Từ đã lưu và từ của các bài học.', '1|text:Sổ tay của tôi'),
           I('Lọc theo mức', 'Cơ bản, Trung bình.', '1|css:.filters'),
           I('Một topic', 'Số từ đã thuộc trên tổng số từ của topic. Bấm để học.', '1|box:Applying for a job'),
           I('Tiến độ thuộc từ', 'Số từ đã thuộc trên tổng số từ trong sổ.', '2|text:từ đã thuộc'),
-          I('Lọc theo nguồn', 'Từ của từng buổi hoặc từng chủ đề.', '2|text:Tất cả nguồn'),
+          I('Lọc theo nguồn', 'Từ của từng bài học hoặc từng chủ đề.', '2|text:Tất cả nguồn'),
           I('Danh sách, Flashcard', 'Học dạng danh sách hoặc lật thẻ.', '2|text:Flashcard'),
           I('Đánh dấu thuộc', 'Từ đã thuộc chuyển sang mục Đã thuộc.', '2|text:Đánh dấu thuộc')
         ], '', '#/module/tu-vung'),
@@ -226,7 +226,7 @@
         'Với Luyện gõ nhanh, bạn nhìn câu mẫu rồi chép lại. Với Nghe chép chính tả, bạn nghe rồi chép. Cả hai giúp bạn gõ nhanh hơn, nhớ chính tả và mẫu câu.', [
           I('Mức bài', 'Câu ngắn, Đoạn văn, Bài viết.', 'css:.filters'),
           I('Dùng thử', 'Số bài miễn phí và nút mua module.', 'text:Mua module'),
-          I('Một bài', 'Câu mẫu và buổi học có câu đó. Bài khóa có nhãn Mua để mở.', 'box:go abroad')
+          I('Một bài', 'Câu mẫu và bài học có câu đó. Bài khóa có nhãn Mua để mở.', 'box:go abroad')
         ], 'Chữ gõ đúng có màu xanh, chữ sai có màu vàng. Đồng hồ chạy khi bạn bắt đầu gõ.', '#/module/luyen-go'),
       P(H, 'Module khác', 'nhin-tranh', 'Nhìn tranh gõ từ, Shadowing, Câu mẫu Writing',
         'Ba module luyện kỹ năng ngắn, mỗi bài vài phút.', [
@@ -236,18 +236,18 @@
         ], '', '#/module/nhin-tranh'),
 
       P(H, 'Lộ trình và tiến độ', 'lo-trinh', 'Lộ trình đến ngày thi',
-        'Bạn đặt ngày thi và số phút học mỗi ngày, app sẽ xếp các buổi còn lại, đề luyện và đề thi thử vào từng ngày.', [
-          I('Ngày thi và mục tiêu', 'Ngày thi, trình độ mục tiêu, số buổi và đề còn lại.', 'text:THI NGÀY'),
+        'Bạn đặt ngày thi và số phút học mỗi ngày, app sẽ xếp các bài còn lại, đề luyện và đề thi thử vào từng ngày.', [
+          I('Ngày thi và mục tiêu', 'Ngày thi, trình độ mục tiêu, số bài và đề còn lại.', 'text:THI NGÀY'),
           I('Kịp hay quá dày', 'App cho biết lộ trình có kịp ngày thi không. Nếu lộ trình quá dày, bạn xem được còn bao nhiêu việc chưa xếp vừa và nên học thêm thế nào.', 'css:.pl-ok, .pl-warn'),
           I('Các giai đoạn', 'Học nền tảng, rồi thi thử và nước rút.', 'text:Học nền tảng'),
           I('Việc hôm nay', 'Bấm Làm ở từng việc.', 'text:Việc hôm nay'),
           I('7 ngày học tới', 'Việc và thời gian từng ngày.', 'text:7 ngày học tới')
-        ], 'Thời lượng mỗi buổi được tính theo tốc độ học thật của bạn, nên lộ trình sát với thực tế hơn.', '#/lo-trinh'),
+        ], 'Thời lượng mỗi bài được tính theo tốc độ học thật của bạn, nên lộ trình sát với thực tế hơn.', '#/lo-trinh'),
       P(H, 'Lộ trình và tiến độ', 'tien-do', 'Trang Tiến độ',
         'Trang này có phần tổng quan ở trên cùng, sau đó là chỗ cần luyện thêm, thói quen học và lịch sử làm bài.', [
           I('Tổng quan', 'Bạn xem được khả năng đạt do bé đoán, phần trăm hoàn thành khóa, điểm thi thử gần nhất, điểm luyện tập trung bình và chuỗi ngày học. Nếu có nhiều khóa, bạn chọn khóa ở góc phải.', 'text:Tổng quan'),
           I('Điểm mạnh, yếu theo dạng câu', 'Đây là tỷ lệ đúng của từng dạng câu Đọc, Nghe trong Luyện tập. Dạng nào bạn làm chưa đủ câu thì có thanh sọc xám và chưa hiện %. Bấm vào một dạng để luyện riêng dạng đó.', 'weak'),
-          I('Kỹ năng trong bài học', 'Tỷ lệ đúng Nghe, Đọc, Viết, Nói trong các buổi của khóa đang chọn.', 'text:Kỹ năng trong bài học'),
+          I('Kỹ năng trong bài học', 'Tỷ lệ đúng Nghe, Đọc, Viết, Nói trong các bài của khóa đang chọn.', 'text:Kỹ năng trong bài học'),
           I('Thói quen học', 'Bạn xem được XP 7 ngày qua. Bấm dòng XP hôm nay để xem chi tiết.', 'text:Thói quen học'),
           I('Nhịp học', 'App so thời gian làm bài của bạn với dự kiến, rồi cho biết dạng câu nào bạn làm chậm hoặc làm vội.', 'text:Nhịp học của bạn'),
           I('Lịch sử', '10 bài luyện tập, thi thử gần nhất kèm điểm.', 'text:Lịch sử luyện tập')
@@ -256,7 +256,7 @@
         'Bé đoán khả năng bạn đạt mục tiêu. Bấm Dựa vào gì? để xem bé tính từ đâu và bạn cần cố thêm phần nào.', [
           I('Khả năng đạt', 'Con số bé đoán cho trình độ mục tiêu.', 'odds'),
           I('Điểm làm đề gần đây', 'Trung bình các bài gần nhất, thi thử tính gấp đôi, so với mốc mục tiêu.', 'text:Điểm làm đề gần đây'),
-          I('Tiến độ khóa', 'Số buổi đã xong của khóa đang học.', 'text:Đã xong'),
+          I('Tiến độ khóa', 'Số bài đã xong của khóa đang học.', 'text:Đã xong'),
           I('Học đều theo lịch', 'Số ngày có học trong 14 ngày qua.', 'text:Học đều theo lịch'),
           I('Lộ trình kịp trước ngày thi', 'Phần này cho biết các việc còn lại có xếp đủ trước ngày thi không.', 'text:Lộ trình kịp')
         ], 'Đây là ước đoán để tham khảo, không phải kết quả thi. Bạn cần làm ít nhất vài bài có chấm điểm thì bé mới đoán được. Lộ trình chưa kịp ngày thi thì bé mời bạn xếp lại trước.', '#/'),
@@ -270,7 +270,7 @@
           I('Gia hạn', 'Thời hạn mới được cộng tiếp vào thời hạn cũ, gia hạn sớm không mất ngày nào.', 'text:Gia hạn')
         ], 'Thời hạn được tính từ ngày mua. Riêng khóa đang mở dần (TOEIC) thì tính từ ngày mở đủ bài. Module mua một lần, không phải mua lại, và mở được khi bạn còn ít nhất một khóa còn hạn.', '#/ho-so'),
       P(H, 'Hồ sơ và mua khóa', 'danh-hieu', 'Danh hiệu',
-        'Khi học xong một buổi, xong khóa hay đạt điểm thi thử, bạn nhận được danh hiệu. Bạn chọn một danh hiệu để đeo cạnh tên.', [
+        'Khi học xong một bài, xong khóa hay đạt điểm thi thử, bạn nhận được danh hiệu. Bạn chọn một danh hiệu để đeo cạnh tên.', [
           I('Danh hiệu đang đeo', 'Hiện cạnh tên bạn ở Hồ sơ và Trang chủ.', 'titles-wear'),
           I('Đã đạt', 'Bấm một danh hiệu đã đạt để đeo.', 'text:Đã đạt'),
           I('Chưa đạt', 'Mỗi thẻ ghi cách nhận danh hiệu và bạn còn cần bao nhiêu nữa.', 'titles-grid')
@@ -317,7 +317,7 @@
           I('Tìm nhanh', 'Bạn gõ tên hoặc số điện thoại học viên, mã đơn, một câu hay tên đề để tới thẳng chỗ đó.', 'search'),
           I('Xem trước bản nháp', 'Bạn bật ô này rồi bấm Mở app để xem đúng bản đang sửa.', 'preview'),
           I('Mở app', 'Mở app học viên ở thẻ mới.', 'openapp'),
-          I('Nội dung đang có', 'Số khóa, buổi, câu, đề và từ vựng đang có. Bạn bấm vào một ô để mở mục đó.', 'dash-stats'),
+          I('Nội dung đang có', 'Số khóa, bài học, câu, đề và từ vựng đang có. Bạn bấm vào một ô để mở mục đó.', 'dash-stats'),
           I('Thay đổi chưa xuất bản', 'Những mục đã lưu nháp nhưng học viên chưa thấy.', 'dash-draft')
         ], 'Nút Hướng dẫn ở thanh trên cùng mở hướng dẫn từng bước của trang đang xem.', '#/tong-quan'),
       P(Q, 'Làm quen trang quản trị', 'nhap-xuat-ban', 'Lưu nháp, xem trước và xuất bản',
@@ -340,10 +340,10 @@
           I('Trạng thái', 'Cho biết mục đang là Nội dung gốc, Bản nháp hay Đã xuất bản. Muốn trả về như ban đầu, bạn bấm Về nội dung gốc.', 'ed-status')
         ], 'Sửa xong bấm Lưu thay đổi ở thanh hiện ra phía dưới; Hoàn tác để bỏ.', '#/bo-tu-vung'),
 
-      P(Q, 'Soạn nội dung', 'sua-cau-trong-buoi', 'Sửa hoặc thêm câu trong một buổi học',
+      P(Q, 'Soạn nội dung', 'sua-cau-trong-buoi', 'Sửa hoặc thêm câu trong một bài học',
         'Khi phát hiện câu sai đáp án, lời giải thích chưa rõ, hoặc cần thêm hoạt động.', [
-          I('Mở trình soạn', 'Menu Nội dung học › Khóa học, bấm khóa, rồi Mở trình soạn buổi học.', '1|m-courses'),
-          I('Chọn khóa, buổi, phần', 'Ở cây bên trái mở khóa, buổi rồi phần. Ô tìm phía trên tìm được cả câu và từ (phím tắt /).', '2|st-tree'),
+          I('Mở trình soạn', 'Menu Nội dung học › Khóa học, bấm khóa, rồi Mở trình soạn bài học.', '1|m-courses'),
+          I('Chọn khóa, bài học, phần', 'Ở cây bên trái mở khóa, bài học rồi phần. Ô tìm phía trên tìm được cả câu và từ (phím tắt /).', '2|st-tree'),
           I('Chọn câu trên dải', 'Mỗi ô là một câu, xếp đúng thứ tự học viên làm. Bạn bấm để sửa, kéo để đổi chỗ, hoặc bấm ô + để thêm câu từ mẫu.', '2|st-strip'),
           I('Sửa câu', 'Bạn điền đề, phương án và lời giải thích, rồi bấm chữ cái để chọn đáp án đúng. Câu nào thiếu thông tin sẽ có cảnh báo màu đỏ.', '2|st-form'),
           I('Xem trước như học viên', 'Khung bên phải chạy đúng app của học viên, bạn sửa tới đâu là thấy tới đó.', '2|st-pv'),
@@ -352,15 +352,15 @@
         ], 'Bấm số lỗi cạnh nút Xuất bản để nhảy tới từng câu còn thiếu.', '#/soan/khoa-hoc'),
       P(Q, 'Soạn nội dung', 'dan-handout', 'Dán nhanh cả bài từ handout Word, Excel',
         'Khi đã có handout và muốn đưa vào app thay vì gõ từng câu.', [
-          I('Mở đúng phần', 'Trong trình soạn chọn buổi và phần cần thêm.', '1|st-tree'),
+          I('Mở đúng phần', 'Trong trình soạn chọn bài và phần cần thêm.', '1|st-tree'),
           I('Nhập nhiều câu', 'Bấm Nhập nhiều câu dưới dải câu.', '1|st-import'),
           I('Dán chữ hoặc chọn file', 'Bạn dán chữ từ Word, Excel hoặc chọn file (Word, Excel, CSV, TXT). App tự tách câu, phương án và đáp án.', '2|css:.st-imp textarea, dialog textarea, textarea'),
           I('Xem lại rồi thêm', 'Bạn sửa những câu tách sai trong bảng xem trước rồi bấm thêm.', '')
         ], 'Danh sách dài (từ vựng, phương án) còn có nút Dán nhiều dòng hoặc Dán từ Excel ngay trong ô.', '#/soan/khoa-hoc'),
-      P(Q, 'Soạn nội dung', 'tao-buoi', 'Tạo buổi học mới',
-        'Khi buổi trong lộ trình chưa có nội dung.', [
-          I('Chọn buổi còn trống', 'Ở cây bên trái chọn khóa rồi buổi.', 'st-tree'),
-          I('Các phần của buổi', 'Bạn bấm Thêm phần, hoặc Tạo khung 5 phần (Vocabulary, Noticing, Grammar, Practice, phần kỳ thi), rồi đổi tên và số phút cho đúng handout.', 'css:.st-parts, .st-ptabs, [role=tablist]'),
+      P(Q, 'Soạn nội dung', 'tao-buoi', 'Tạo bài học mới',
+        'Khi bài học trong lộ trình chưa có nội dung.', [
+          I('Chọn bài còn trống', 'Ở cây bên trái chọn khóa rồi bài học.', 'st-tree'),
+          I('Các phần của bài học', 'Bạn bấm Thêm phần, hoặc Tạo khung 5 phần (Vocabulary, Noticing, Grammar, Practice, phần kỳ thi), rồi đổi tên và số phút cho đúng handout.', 'css:.st-parts, .st-ptabs, [role=tablist]'),
           I('Thêm câu', 'Bạn thêm câu cho từng phần bằng ô + hoặc nút Nhập nhiều câu.', 'st-strip')
         ], '', '#/soan/khoa-hoc'),
       P(Q, 'Soạn nội dung', 'de-luyen-tap', 'Soạn đề luyện tập',
@@ -386,9 +386,9 @@
         ], 'Ở trang có tour, nút Thêm bước tour cho chỉ vào một chỗ trên trang để thêm bước hướng dẫn.', ''),
       P(Q, 'Soạn nội dung', 'thong-tin-khoa', 'Sửa thông tin khóa, giới thiệu khóa',
         'Khi đổi tên khóa, ảnh bìa, mô tả, phần dành cho ai, học xong làm được gì.', [
-          I('Các khóa', 'Mỗi khóa có một thẻ, ghi số buổi đã có nội dung và số đề. Bạn bấm vào thẻ để mở trang riêng của khóa, hoặc bấm Soạn buổi học để vào thẳng trình soạn.', 'course-list'),
+          I('Các khóa', 'Mỗi khóa có một thẻ, ghi số bài đã có nội dung và số đề. Bạn bấm vào thẻ để mở trang riêng của khóa, hoặc bấm Soạn bài học để vào thẳng trình soạn.', 'course-list'),
           I('Thêm, xếp lại khóa', 'Mở bảng các khóa để thêm khóa mới hoặc đổi thứ tự.', 'text:Thêm hoặc xếp lại khóa'),
-          I('Trang riêng của khóa', 'Trang của khóa có bốn thẻ là Buổi học, Trang giới thiệu, Đề của khóa và Thông tin. Giá gói tháng được đặt ở Bán hàng › Trang chọn lộ trình.', '')
+          I('Trang riêng của khóa', 'Trang của khóa có bốn thẻ là Bài học, Trang giới thiệu, Đề của khóa và Thông tin. Giá gói tháng được đặt ở Bán hàng › Trang chọn lộ trình.', '')
         ], 'Lưu xong mở app để xem trước rồi mới xuất bản.', '#/khoa-hoc'),
       P(Q, 'Soạn nội dung', 'sua-module', 'Sửa nội dung và giá một module',
         'Khi thêm topic, bài chép, bài nói, câu mẫu, hoặc đổi giá, số bài dùng thử của một module.', [
@@ -485,7 +485,7 @@
 
       P(Q, 'Cài đặt', 'quy-tac-hoc', 'Đổi quy tắc học, điểm XP, tài khoản mẫu',
         'Khi muốn học dễ hoặc khó hơn, hoặc trước khi dùng thật.', [
-          I('Mốc mở khóa', '% đúng để mở phần sau, buổi sau.', 'css:.qtr-f:has([data-p=\'RULES:["unlockPct"]\'])'),
+          I('Mốc mở khóa', '% đúng để mở phần sau, bài sau.', 'css:.qtr-f:has([data-p=\'RULES:["unlockPct"]\'])'),
           I('Số tim', 'Số lần được sai trong một phần.', 'css:.qtr-f:has([data-p=\'RULES:["hearts"]\'])'),
           I('Mục tiêu XP', 'Mức mặc định cho học viên mới.', 'css:.qtr-f:has([data-p=\'RULES:["dailyGoal"]\'])'),
           I('Tài khoản mẫu', 'Bật tắt ở Cài đặt › Tài khoản mẫu. Tài khoản demo tự chọn khóa đang sở hữu ngay sau khi đăng nhập (đổi trong Hồ sơ). Tắt khi dùng thật để học viên không thấy dữ liệu demo.', '')

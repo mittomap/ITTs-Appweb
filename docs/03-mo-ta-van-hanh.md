@@ -62,10 +62,10 @@ Script làm:
 
    | Gói | Có gì | Khi nào tải |
    |---|---|---|
-   | `hv-<V>.js` | Khung app, Trang chủ, trang khách, Khóa học, giỏ hàng; khung buổi (tên, số trang, loại trang), khung đề (thông tin trên thẻ) | Ngay |
-   | `hoc-<V>.js` | Mã học một buổi, video tương tác | Ngay sau trang đầu, hoặc khi mở link buổi học |
+   | `hv-<V>.js` | Khung app, Trang chủ, trang khách, Khóa học, giỏ hàng; khung bài học (tên, số trang, loại trang), khung đề (thông tin trên thẻ) | Ngay |
+   | `hoc-<V>.js` | Mã học một bài, video tương tác | Ngay sau trang đầu, hoặc khi mở link bài học |
    | `sau-<V>.js` | Mã Luyện tập, Thi thử, Hỏi Mentor, Sổ tay, trợ lý bé... | Sau `hoc` |
-   | `bai-<khóa>-<V>.js` | Nội dung buổi của một khóa | Khóa đang học (khách: khóa học thử) tải ngầm; khóa khác khi mở, hoặc tải ngầm nếu mạng 4G |
+   | `bai-<khóa>-<V>.js` | Nội dung bài học của một khóa | Khóa đang học (khách: khóa học thử) tải ngầm; khóa khác khi mở, hoặc tải ngầm nếu mạng 4G |
    | `de-<V>.js` | Câu hỏi đề luyện, đề thi thử | Tải ngầm sau khóa đang học, hoặc khi mở Luyện tập, Thi thử |
    | `admin-<V>.js` | Mã trang quản trị đã nén, chỉ `mentor.html` dùng | |
 
@@ -137,8 +137,8 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | `rl-test.js` | Bài Đọc / Nghe: bấm câu sáng đúng đoạn, nút Đoạn / Cả bài, đánh dấu hiện trên thanh số câu, nhảy câu, có bộ đếm và đang thi thử thì không gợi ý, màn kết quả có bé nhận xét + lọc câu sai, tab Bài đọc / Câu hỏi trên điện thoại |
 | `filter-jump-test.js` | Bấm nút lọc ở Luyện tập, Thi thử, Khóa học, trang khóa (máy tính, máy tính bảng, điện thoại): trang không giật, rồi trượt cụm nút lọc lên sát dưới thanh trên cùng; hàng nút kéo ngang không bật về đầu |
 | `khuyen-nghi-test.js` | Khuyến nghị tốc độ: quét hơn 16.000 tổ hợp (kỳ thi, mức đang có, mức cần đạt, ngày thi, giờ mỗi ngày, tốc độ), tự tính lại giờ và tuần, so từng câu giữa app và web, rồi bấm thử màn khách và học viên. ~30 giây; smoke-test tự gọi |
-| `toc-do-test.js` | Chương trình theo tốc độ: admin tạo, dán từ Excel, bật; app chỉ hiện tốc độ đủ chương trình, đúng danh sách buổi. Ảnh: `ANH=/thu/muc` |
-| `so-gio-test.js` | Số phút mỗi phần, số tuần mỗi chặng, giờ mỗi ngày của Lộ trình khớp với tư vấn; số phần mỗi buổi là số thật. Địa chỉ: `BASE` |
+| `toc-do-test.js` | Chương trình theo tốc độ: admin tạo, dán từ Excel, bật; app chỉ hiện tốc độ đủ chương trình, đúng danh sách bài học. Ảnh: `ANH=/thu/muc` |
+| `so-gio-test.js` | Số phút mỗi phần, số tuần mỗi chặng, giờ mỗi ngày của Lộ trình khớp với tư vấn; số phần mỗi bài là số thật. Địa chỉ: `BASE` |
 | `tin-nhan-test.js` | Bấm mọi nút Zalo có tin viết sẵn: tin đọc như người nhắn (không nhãn, gạch đầu dòng, link), đủ điều học viên đã chọn. `IN=1` in hết tin (~20 giây) |
 | `da-mua-test.js` | Người đã mua đổi đầu ra, đổi VSTEP và APTIS: đủ hạn, thiếu, hết hạn, TOEIC mua riêng, mục tiêu chỉ đổi khi bấm nhận; khối mua thêm ở màn khách theo tới thanh toán |
 | `so-thang-test.js` | Màn kết quả tư vấn của khách: quét kỳ thi × đầu ra × trình độ × thời gian × giờ học; giờ trên nút = giờ dưới số tuần, tổng tuần chặng = số tuần, thanh tháng = câu dưới thanh = nút Mua = số gợi ý (kể cả khi trang Học phí còn nhớ số khác), kéo thì câu đổi theo, nút Về N tháng, không còn tiết kiệm / giá gạch. smoke-test tự gọi |
@@ -212,7 +212,7 @@ Ghi chú:
 
 `content.js` áp nội dung theo thứ tự: nội dung gốc trong `src/js/data` → `ITTS_CONTENT` (đã xuất bản) → bản nháp (chỉ máy admin, khi bật xem trước). Nhóm nội dung sửa được: `A.CONTENT_KEYS` trong `src/js/content.js`. Trước khi áp, `A.contentOK` kiểm tra hình dạng dữ liệu; nhóm nào hỏng (sửa tay, bản cũ) thì bỏ qua và dùng nội dung gốc, không làm trắng trang.
 
-Thay nội dung lớn bằng code (thêm buổi mới): khóa chính (B1) thêm mục vào `A.VSTEP_SESSIONS` trong `src/js/data/vstep.js`; khóa khác thêm vào `A.COURSE_SESSIONS[<mã khóa>]` (một file `src/js/data/sessions-<mã khóa>.js` tự khởi tạo `A.COURSE_SESSIONS = A.COURSE_SESSIONS || {}`, khai báo trong `dev.html` sau `vstep.js`). Buổi của khóa khác gắn với dòng lộ trình `A.SYLLABUS[<mã khóa>]` qua số buổi (`no` = cột đầu của dòng), `id` buổi duy nhất toàn app; mảng xếp theo `no` tăng dần. Rồi build.
+Thay nội dung lớn bằng code (thêm bài mới): khóa chính (B1) thêm mục vào `A.VSTEP_SESSIONS` trong `src/js/data/vstep.js`; khóa khác thêm vào `A.COURSE_SESSIONS[<mã khóa>]` (một file `src/js/data/sessions-<mã khóa>.js` tự khởi tạo `A.COURSE_SESSIONS = A.COURSE_SESSIONS || {}`, khai báo trong `dev.html` sau `vstep.js`). Bài học của khóa khác gắn với dòng lộ trình `A.SYLLABUS[<mã khóa>]` qua số bài (`no` = cột đầu của dòng), `id` bài học duy nhất toàn app; mảng xếp theo `no` tăng dần. Rồi build.
 
 ## 7. Sơ đồ URL
 
@@ -226,7 +226,7 @@ Thay nội dung lớn bằng code (thêm buổi mới): khóa chính (B1) thêm 
 
 - **Một nơi lo hết: `src/js/duong-dan.js`** (nạp đầu tiên). Viết link, route vẫn là `'#/...'`. Đọc trang đang mở bằng `A.loc.hash`, chuyển trang `A.loc.hash = '#/...'`, thay trang không thêm lịch sử `A.loc.replace('#/...')`, link gửi ra ngoài (sao chép, QR, tin nhắn) `A.loc.link('#/...')`. Không đọc `location.hash` (nay luôn trống): `scripts/link-test.js` chặn. Sự kiện `hashchange` vẫn có như cũ, kể cả khi bấm Back.
 - **Link cũ có #** (voucher, QR, tin nhắn, bài fanpage, `admin.html#/...`, `mentor.html`) tự đổi sang địa chỉ mới, giữ mã và tham số.
-- **Mở thẳng, tải lại:** `scripts/trang-tinh.js` (build gọi) sinh `<trang>/index.html` cho trang chính, khóa, đề luyện, đề thi thử (mã 200, có tiêu đề và ảnh khi dán vào Zalo, Facebook); địa chỉ sâu khác (buổi học, đơn hàng, mã voucher) do `404.html` đỡ: trang vẫn mở đúng nhưng máy chủ báo mã 404 nên dán link không có ảnh. Các file này không mang số phiên bản, chỉ đổi khi thêm bớt khóa, đề, sửa tiêu đề. Đừng sửa tay.
+- **Mở thẳng, tải lại:** `scripts/trang-tinh.js` (build gọi) sinh `<trang>/index.html` cho trang chính, khóa, đề luyện, đề thi thử (mã 200, có tiêu đề và ảnh khi dán vào Zalo, Facebook); địa chỉ sâu khác (bài học, đơn hàng, mã voucher) do `404.html` đỡ: trang vẫn mở đúng nhưng máy chủ báo mã 404 nên dán link không có ảnh. Các file này không mang số phiên bản, chỉ đổi khi thêm bớt khóa, đề, sửa tiêu đề. Đừng sửa tay.
 - **Đổi tên miền:** sửa `goc` trong `src/dia-chi.json` rồi build. Tiêu đề, mô tả khi chia sẻ cũng ở file này.
 - **Vẫn còn #:** artifact trên claude.ai, khung xem trước trong trang quản trị, `dev.html` (không đổi được địa chỉ ở đó).
 - **Chạy trong máy:** `python3 scripts/may-chu.py` thay cho `http.server` (biết trả `404.html` như GitHub Pages). Thêm trang mới: thêm route ở `app.js`, thêm dòng tiêu đề vào `src/dia-chi.json`.
@@ -238,7 +238,7 @@ App học viên (tiếng Việt không dấu; tạo link bằng `A.url.*` trong 
 | `#/` | Trang chủ |
 | `#/lo-trinh` | Lộ trình đến ngày thi |
 | `#/khoa-hoc`, `#/khoa-hoc/<mã khóa>` | Danh sách khóa, một khóa (`vstep-b1`, `vstep-b2`, `aptis-b1`...) |
-| `#/khoa-hoc/<khóa>/buoi-<n>[/phan-<m>]`, `/tu-danh-gia` | Học buổi, phần, Tự đánh giá |
+| `#/khoa-hoc/<khóa>/buoi-<n>[/phan-<m>]`, `/tu-danh-gia` | Học bài học, phần, Tự đánh giá |
 | `#/khoa-hoc/<khóa>/so-cau-sai` | Sổ câu sai cả khóa |
 | `#/luyen-tap`, `#/luyen-tap/<doc|nghe|viet|noi>/de-<n>[/khong-bam-gio]` | Luyện tập, một đề |
 | `#/luyen-tap/tong-hop/<mã đề>` | Đề luyện Tổng hợp; đang ở phần nào nằm trong `history.state` (`{ mx, i }`), không nằm trong địa chỉ |
@@ -254,11 +254,11 @@ Cổng Mentor `mentor.html` (tạo khi build từ admin.html): `#/trang-chinh`, 
 
 Trang quản trị: `#/<mục>` (`#/tong-quan`, `#/phan-anh`, `#/khoa-hoc`, `#/dang-cau-hoi`, `#/ho-so-thi`, `#/lich-thi`, `#/xuat-ban`, `#/lich-su`…), `#/soan/<khoa-hoc|luyen-tap|thi-thu>` cho trình soạn (link cũ `#/noi-dung-buoi`, `#/lo-trinh-buoi`, `#/de-luyen-tap`, `#/de-thi-thu` tự chuyển sang trình soạn), `#/<mục>/<vị trí>` để sửa sâu. Bảng đầy đủ kèm link cũ: [README gốc](../README.md#các-trang-sơ-đồ-url).
 
-**Link câu mẫu để gửi người khác xem:** `#/cau-mau` mở thẳng một câu (mặc định VSTEP B2 Buổi 8, Phần 11, câu 2: Nói Phần 3), không cần đăng nhập hay mua khóa; chỉ mở phần chứa câu đó, không ghi tiến độ, XP. Đổi câu ở admin, mục quy tắc học, ô `demoQ` (`mã buổi:phần:câu`).
+**Link câu mẫu để gửi người khác xem:** `#/cau-mau` mở thẳng một câu (mặc định VSTEP B2 Bài 8, Phần 11, câu 2: Nói Phần 3), không cần đăng nhập hay mua khóa; chỉ mở phần chứa câu đó, không ghi tiến độ, XP. Đổi câu ở admin, mục quy tắc học, ô `demoQ` (`mã bài học:phần:câu`).
 
 ## 8. Cấu trúc dữ liệu (localStorage)
 
-- `spk` (trong `itts-app-v1`): bài soạn trước khi nói, `{ "<buổi hoặc đề>:<băm câu hỏi>": "chữ" }` (docs/13).
+- `spk` (trong `itts-app-v1`): bài soạn trước khi nói, `{ "<bài học hoặc đề>:<băm câu hỏi>": "chữ" }` (docs/13).
 
 Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend cần thay thế.**
 
@@ -267,10 +267,10 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | Trường | Ý nghĩa |
 |---|---|
 | `profile` | `name`, `goals` (mục tiêu theo kỳ thi `{ VSTEP: { v, by } }`, đọc qua `A.targetField`), `target` (ô cũ), `examDate`, `dailyGoal` (ô `theme` cũ còn trên máy thì bỏ qua) |
-| `course`, `lastLesson` | Khóa đang học, buổi học gần nhất |
+| `course`, `lastLesson` | Khóa đang học, bài học gần nhất |
 | `xp`, `activity` | Tổng XP, XP theo ngày `{ 'YYYY-MM-DD': n }` (dùng tính streak) |
 | `streakShield` | Số khiên giữ chuỗi |
-| `lessons` | Theo mã buổi: đáp án, phần, tim, combo, `done` (`notes` cũ của Hỏi giáo viên tự chuyển sang câu hỏi Mentor rồi xóa) |
+| `lessons` | Theo mã bài học: đáp án, phần, tim, combo, `done` (`notes` cũ của Hỏi giáo viên tự chuyển sang câu hỏi Mentor rồi xóa) |
 | `tests` | 50 kết quả luyện tập / thi thử gần nhất |
 | `mix` | Bài làm đề Tổng hợp: `{ <mã đề>: { p: { <phần>: { picks, chk, text, stage, done, said } }, fin } }`. Kết quả cả đề ghi một dòng vào `tests` (`skill: 'mixed'`) khi mọi phần xong; làm lại một phần thì ghi thêm dòng mới |
 | `pwrong`, `mwrong` | Sổ câu sai Luyện tập, Thi thử |
@@ -284,7 +284,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `buddy`, `buddyNames`, `tutorMsgs`, `profile.bdTheme` | Bạn đồng hành; `bdTheme` = `brand` thì giữ màu đỏ chuẩn, còn lại màu nhấn theo bé (`html[data-bd][data-bdt]`, biến `--bac*` do `A.applyBuddyTheme` tính từ `BUDDIES.*.accent`) |
 | `titles` | Danh hiệu: `got` = `{ mã: ngày nhận }`, `wear` = mã danh hiệu đang đeo (`titles.js`). Trạng thái đạt luôn tính lại từ `lessons`, `tests`; `got` chỉ để biết đã chúc mừng chưa và ngày nhận |
 | `unlockAll`, `mig2` | Cờ mở khóa hết, cờ chuyển đổi dữ liệu |
-| `openSes` | Các buổi học viên tự mở trước (`{ mã buổi: true }`), buổi đã mở thì mọi phần mở |
+| `openSes` | Các bài học viên tự mở trước (`{ mã bài học: true }`), bài đã mở thì mọi phần mở |
 
 **Khóa khác**
 
@@ -343,14 +343,14 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 - Nút mang `data-pgr="id|trang"` (không dùng `data-pg`, tên đó của nút chạy tour admin). Bắt ở `src/js/app.js` (click chung) và listener click đầu tiên của `src/admin/admin.js`. Danh sách mới: gọi `A.pager`, đặt `data-pgl="id"` lên vỏ, chèn `.html` dưới danh sách; id duy nhất trên trang.
 - Khi có máy chủ: danh sách dữ liệu thật (lượt gặp, tin nhắn, phản ánh, đơn) nên lấy theo trang từ máy chủ; xem docs/04.
 
-### Kết quả phần buổi học khi làm lại (A.bestRes, 17/12/2026)
+### Kết quả phần bài học khi làm lại (A.bestRes, 17/12/2026)
 
 - Bài đã chấm giữ ở `store.lessons[sid].kq['phần:hoạt động']` (câu đã chọn, kết quả) để mở lại xem; bỏ khi bấm Làm lại, làm lại cả phần, hoặc nội dung câu đổi (`kqSave`, `kqLoad` trong `lesson.js`). Nói, viết, video có chỗ lưu riêng.
 - Lưu trong `store.lessons[sid].parts[pi]`: `res` (lượt đang làm), `top` (kết quả ghi nhận cất lại khi bấm Làm lại cả phần), `topDone`, `topQi`, `topXp`, `topBest`, `rsV` (=2: `top` theo cách mới), `xpOld`. Có `top` nghĩa là đang làm lại hoặc chờ học viên chọn ở màn cuối (`data-act="rsold"` khôi phục `top` vào `res`; `rsnew` bỏ `top`). Code mới đọc kết quả phần thì gọi `A.bestRes(ps)` (trả `top` nếu có), không đọc thẳng `ps.res` (trừ dãy số, màn cuối của lượt đang làm, Làm lại câu sai). Dữ liệu cũ không có `top` vẫn chạy như trước; có `top` mà không có `rsV` (bản tự giữ điểm cao nhất) thì `A.rsMig` (gọi trong `A.bestRes`) chuyển: đã xong thì giữ lần tốt hơn và bỏ `top`, đang dở thì đặt `rsV=2`. Màn cuối khi còn `top`: làm hết mọi hoạt động mới hỏi chọn (`rsold`/`rsnew`), còn sót thì `rsgo` (tới hoạt động chưa làm đầu tiên) hoặc `rsold`.
 
 ### Dãy số gọn một dòng (A.sqFit, 17/12/2026)
 
-- Gọi `A.sqFit(root)` sau mỗi lần vẽ (lesson.js `draw()`), `A.sqFit(root, ±1)` khi bấm nút `data-sqmv`. Vị trí cửa sổ nhớ theo khóa `data-sqfit` (buổi:phần) trong bộ nhớ trang. Chỉ một ResizeObserver, theo dõi khung đang hiện. Đo bằng `offsetWidth`/`clientWidth` (cùng hệ px trang nên không cần chia `A.zf()`).
+- Gọi `A.sqFit(root)` sau mỗi lần vẽ (lesson.js `draw()`), `A.sqFit(root, ±1)` khi bấm nút `data-sqmv`. Vị trí cửa sổ nhớ theo khóa `data-sqfit` (bài học:phần) trong bộ nhớ trang. Chỉ một ResizeObserver, theo dõi khung đang hiện. Đo bằng `offsetWidth`/`clientWidth` (cùng hệ px trang nên không cần chia `A.zf()`).
 
 ### Cỡ hiển thị trên máy tính (CSS zoom)
 
@@ -402,7 +402,7 @@ Video giới thiệu (từ 22/12/2026): bộ dựng nằm ở repo web, `video/`
 
 | Tình huống | Cách app xử lý |
 |---|---|
-| Thứ tự ưu tiên | Màn chọn bé là bước 1 của tour chính, không phải màn riêng, nên không chồng nhau. Mỗi lúc chỉ một tour; không tự chạy khi đang có hộp thoại, ngăn soạn admin hay đang chọn chỗ thêm bước. Mẹo lần đầu nằm trong câu hỏi, không che màn hình, nên đi cùng tour trang buổi học được. |
+| Thứ tự ưu tiên | Màn chọn bé là bước 1 của tour chính, không phải màn riêng, nên không chồng nhau. Mỗi lúc chỉ một tour; không tự chạy khi đang có hộp thoại, ngăn soạn admin hay đang chọn chỗ thêm bước. Mẹo lần đầu nằm trong câu hỏi, không che màn hình, nên đi cùng tour trang bài học được. |
 | Trượt, cuộn trang hoặc bấm ra ngoài khi tour đang chạy (14/12/2026) | Trang bị khóa: chặn cuộn bằng chuột, chạm, phím (PageUp/Down, Home/End, mũi tên lên xuống, Space) và kéo thanh cuộn (lệch là kéo về chỗ cũ); lớp phủ chặn mọi cú bấm ngoài thẻ lời. Chỉ tour tự cuộn tới chỗ cần chỉ. Đổi cỡ cửa sổ, xoay máy: khung tô bám ngay không trượt theo hiệu ứng, rồi cuộn lại cho chỗ được chỉ nằm gọn. Thẻ lời trên điện thoại cao quá màn hình thì cuộn trong thẻ. Đóng tour là mở khóa. Áp dụng cho mọi tour dùng bộ máy `tour.js`: tour học viên, màn chọn bé, tour quản trị, nút Chỉ tôi làm. |
 | Vào thẳng một trang khác trước Trang chủ (link chia sẻ) | Trang đó chạy tour ngắn của nó; tour chính chạy khi lần đầu về Trang chủ. |
 | Học viên bấm Bỏ qua tour chính khi chưa qua nửa | Hiểu là không muốn tour: tour các trang khác không tự chạy nữa (vẫn mở bằng nút dấu hỏi). Mẹo lần đầu vẫn hiện vì nhẹ và đúng lúc cần. |
@@ -410,21 +410,21 @@ Video giới thiệu (từ 22/12/2026): bộ dựng nằm ở repo web, `video/`
 | Màn chọn bé bấm “Để sau” | Giữ bé đang chọn (mặc định Bé Cam, hoặc bé vừa bấm xem thử). Đổi lại ở Trang chủ hoặc Hồ sơ. |
 | Đổi kích thước, xoay màn hình giữa tour | Thẻ và vùng sáng tự đặt lại; chỗ chỉ biến mất thì thẻ ra giữa màn hình. |
 | Đổi thiết bị, trình duyệt | Trạng thái lưu trên trình duyệt nên máy mới xem lại một lần (khi có đăng nhập: lưu theo tài khoản, xem 04). |
-| Chỗ chỉ bị ẩn (menu Tiến độ trên điện thoại, danh sách buổi gập lại), chưa tải xong | Tour chạy sau khi trang vẽ xong 0,9 giây; bước không tìm thấy chỗ đang hiện thì bỏ qua bước đó. Chỗ nằm trong khung cuộn riêng thì cuộn khung đó trước. |
+| Chỗ chỉ bị ẩn (menu Tiến độ trên điện thoại, danh sách bài học gập lại), chưa tải xong | Tour chạy sau khi trang vẽ xong 0,9 giây; bước không tìm thấy chỗ đang hiện thì bỏ qua bước đó. Chỗ nằm trong khung cuộn riêng thì cuộn khung đó trước. |
 | Chỗ chỉ bị xóa khỏi giao diện | Bước tự bỏ qua, tour không vỡ; smoke test báo `FAIL tour <trang>: thiếu <mã>` để sửa. |
 | Tài khoản mẫu làm mới mỗi ngày | Không đụng tới trạng thái tour và mẹo (khóa localStorage riêng), nên tour không hiện lại mỗi ngày. |
 | Admin sửa lời một bước học viên đã xem | Không hiện lại (mã bước = trang + chỗ chỉ, không gồm lời), tránh làm phiền vì sửa câu chữ. |
 | Admin thêm bước ở chỗ mới | Lần sau vào trang, học viên đã xem chỉ thấy các bước mới, ghi “Mới cập nhật”. |
 | Tính năng mới mà học viên đã bỏ qua tour chính (15/12/2026) | Trang hoặc bước liệt kê ở `A.TOUR_NEW` (`settings.js`; admin: `A.ADMIN_TOUR_NEW` ở `admin-tour.js`) vẫn tự chạy một lần (trang quản trị từ 23/12/2026: chỉ các bước mới của Tổng quan). Dạng `'mentor'` (cả trang) hoặc `'home:mentor-go'` (một bước). Bản tour đã lưu trong admin tự được chèn các bước này (`content.js`). Mỗi tính năng mới: thêm bước có tiêu đề “Mới: …” và ghi vào danh sách này. |
-| Bước có chỗ chỉ chỉ hiện ở một màn (vd. nút Hỏi Mentor câu này chỉ có khi đang làm câu hỏi) | Xem xong tour trang chỉ ghi các bước đã có chỗ chỉ; bước chưa thấy chạy sau, khi chỗ đó hiện. Màn đổi mà không đổi link thì view gọi `A.tourCheck()` (buổi học gọi khi nút Hỏi Mentor câu này hiện). Thanh dính trên cùng của buổi học, phòng thi được tính khi cuộn tới chỗ chỉ. |
-| Admin thêm dạng câu hoặc loại phần mới | Lần đầu học viên gặp dạng đó thì hiện mẹo; chưa có mẹo thì smoke test báo `FAIL mẹo lần đầu: thiếu kind:… / part:…`. Loại phần chỉ bắt buộc có mẹo khi dùng lặp lại (từ 20 phần trở lên), phần đặc thù một buổi thì không. |
+| Bước có chỗ chỉ chỉ hiện ở một màn (vd. nút Hỏi Mentor câu này chỉ có khi đang làm câu hỏi) | Xem xong tour trang chỉ ghi các bước đã có chỗ chỉ; bước chưa thấy chạy sau, khi chỗ đó hiện. Màn đổi mà không đổi link thì view gọi `A.tourCheck()` (buổi học gọi khi nút Hỏi Mentor câu này hiện). Thanh dính trên cùng của bài học, phòng thi được tính khi cuộn tới chỗ chỉ. |
+| Admin thêm dạng câu hoặc loại phần mới | Lần đầu học viên gặp dạng đó thì hiện mẹo; chưa có mẹo thì smoke test báo `FAIL mẹo lần đầu: thiếu kind:… / part:…`. Loại phần chỉ bắt buộc có mẹo khi dùng lặp lại (từ 20 phần trở lên), phần đặc thù một bài thì không. |
 | Sửa lời một mẹo | Không hiện lại với học viên đã thấy; vẫn xem được bằng nút dấu hỏi. |
 
 ### Giữ đồng bộ khi sửa app
 
 Tour chỉ vào phần tử bằng thuộc tính ổn định `data-tour-at="<mã>"`, không dựa vào class hay vị trí. Mỗi lần thêm, sửa, xóa giao diện có liên quan:
 
-- **Đổi giao diện một chỗ tour đang chỉ:** giữ `data-tour-at` trên phần tử mới. Mã: Trang chủ `resume`, `buddy`, `today`, `nav` (cả menu trái và thanh dưới), `courses` `practice` `mock` `modules` `examreg` `progress` (từng mục menu, `app.js`), `stats`, `cart`, `profile`, `help`, `tutor`; trang khóa `sessions`, `course-tabs`, `wrongbook`; buổi học `lesson-prog`, `lesson-nav`, `lesson-notes`; Luyện tập `daily`, `timer`, Tiến độ `weak` (bảng điểm mạnh, yếu); Thi thử `mock-card`, `wrongbook`. Trang Khóa học (22/12/2026): `ctabs`, `goalplan` (tab Theo mục tiêu), `cindex` (danh sách Xem thông tin từng khóa), `owned`, `upsell`, `reco`; chỗ chỉ nằm ở tab khác thì tour tự bấm tab (`A.tourReveal` trong pages.js). Các mã `map`, `fast`, `goal`, `bundle` của sơ đồ cũ đã bỏ.
+- **Đổi giao diện một chỗ tour đang chỉ:** giữ `data-tour-at` trên phần tử mới. Mã: Trang chủ `resume`, `buddy`, `today`, `nav` (cả menu trái và thanh dưới), `courses` `practice` `mock` `modules` `examreg` `progress` (từng mục menu, `app.js`), `stats`, `cart`, `profile`, `help`, `tutor`; trang khóa `sessions`, `course-tabs`, `wrongbook`; bài học `lesson-prog`, `lesson-nav`, `lesson-notes`; Luyện tập `daily`, `timer`, Tiến độ `weak` (bảng điểm mạnh, yếu); Thi thử `mock-card`, `wrongbook`. Trang Khóa học (22/12/2026): `ctabs`, `goalplan` (tab Theo mục tiêu), `cindex` (danh sách Xem thông tin từng khóa), `owned`, `upsell`, `reco`; chỗ chỉ nằm ở tab khác thì tour tự bấm tab (`A.tourReveal` trong pages.js). Các mã `map`, `fast`, `goal`, `bundle` của sơ đồ cũ đã bỏ.
 - **Trang Khóa học chỉ bán theo mục tiêu (22/12/2026, anh bỏ các kiểu A, D, E và thanh Xem thử kiểu trang):** (từ 23/12/2026: thẻ mục tiêu + khối Tư vấn đạt mục tiêu mới trên cùng, không còn thanh tab) hai tab Mục tiêu của tôi, Tư vấn đạt mục tiêu; cài đặt ở admin › Bán hàng › Trang chọn lộ trình. `COURSE_MAP` chỉ còn `examOrder` (thứ tự kỳ thi); nháp cũ còn ô kiểu trang, đang duyệt, khóa sắp có thì `content.js` tự bỏ.
 - **Xóa một khu:** xóa hoặc tắt bước trong admin. Quên thì bước tự bỏ qua, smoke test báo.
 - **Thêm khu cần giới thiệu:** cách nhanh: Sửa trực tiếp › Thêm bước tour, chỉ vào chỗ đó (lưu bộ chọn CSS, dễ lạc khi đổi giao diện). Cách bền: gắn `data-tour-at="<mã-mới>"`, thêm một dòng vào `A.TOUR_AT` trong `tour.js` (tên hiện ở ô “Chỉ vào” của admin), rồi thêm bước.
@@ -461,11 +461,11 @@ Cùng bộ máy với tour học viên (mục 11): cùng quy tắc tự chạy l
 ## 13. Danh hiệu sưu tầm: logic và giữ đồng bộ
 
 - **File:** logic và trang ở `src/js/titles.js`; dữ liệu mặc định `A.COURSE_TITLES` trong `src/js/data/settings.js`; admin › nhóm **Danh hiệu** (`COURSE_TITLES`, cùng nhóm với Danh hiệu cuối phần `LESSON_RANKS`); CSS `.tt-*` cuối `src/css/app.css`.
-- **Điều kiện** (`rule`): `ses` số buổi xong, `pct` % số buổi của một khóa, `done` xong trọn khóa, `ace` xong khóa với trung bình % đúng, `count` số khóa xong, `mock` điểm cao nhất một đề thi thử (thang 10). `course`/`exam` giới hạn khóa, kỳ thi. Tổng buổi của khóa = buổi đã mở trên app + buổi sắp mở (`A.upcomingOf`), nên khóa còn buổi chưa soạn thì chưa tính là xong. Buổi xong = `lessons[id].done` (đã gửi Tự đánh giá).
-- **Khi nào chúc mừng:** sau khi bấm Hoàn thành buổi (`lesson.js`, đi trước gợi ý Mentor), sau khi lưu kết quả thi thử (`store.addTest` với `skill: 'mock'`), và mỗi lần vẽ một trang không phải màn toàn trang (`app.js` render). Không hiện khi tour đang chạy, khi đang có hộp thoại khác, hoặc khi trang đang chặn thoát (bài đang làm); lúc đó để lần sau, chưa ghi nhận. Nhận nhiều cái cùng lúc thì chúc mừng cái lớn nhất (đếm khóa, học bá, xong khóa theo kỳ thi...), cái còn lại ghi nhận và báo số lượng.
+- **Điều kiện** (`rule`): `ses` số bài xong, `pct` % số bài của một khóa, `done` xong trọn khóa, `ace` xong khóa với trung bình % đúng, `count` số khóa xong, `mock` điểm cao nhất một đề thi thử (thang 10). `course`/`exam` giới hạn khóa, kỳ thi. Tổng bài học của khóa = bài đã mở trên app + bài sắp mở (`A.upcomingOf`), nên khóa còn bài chưa soạn thì chưa tính là xong. Bài học xong = `lessons[id].done` (đã gửi Tự đánh giá).
+- **Khi nào chúc mừng:** sau khi bấm Hoàn thành bài học (`lesson.js`, đi trước gợi ý Mentor), sau khi lưu kết quả thi thử (`store.addTest` với `skill: 'mock'`), và mỗi lần vẽ một trang không phải màn toàn trang (`app.js` render). Không hiện khi tour đang chạy, khi đang có hộp thoại khác, hoặc khi trang đang chặn thoát (bài đang làm); lúc đó để lần sau, chưa ghi nhận. Nhận nhiều cái cùng lúc thì chúc mừng cái lớn nhất (đếm khóa, học bá, xong khóa theo kỳ thi...), cái còn lại ghi nhận và báo số lượng.
 - **Lần đầu** (chưa có `titles`, kể cả dữ liệu mẫu): ghi nhận lặng lẽ những cái đã đủ, đeo cái cuối cùng, không bật chúc mừng.
 - **Đổi mã `id`** của một danh hiệu làm học viên mất ngày nhận (vẫn tự đạt lại nếu đủ điều kiện, và sẽ được chúc mừng lại).
-- **Gợi ý trên thẻ khóa:** khóa đã sở hữu, đã học từ `RULES.titleHint`% số buổi (mặc định 80) thì hiện "Còn n buổi nữa là nhận danh hiệu ...", chọn danh hiệu theo khóa gần nhất chưa nhận.
+- **Gợi ý trên thẻ khóa:** khóa đã sở hữu, đã học từ `RULES.titleHint`% số bài (mặc định 80) thì hiện "Còn n bài nữa là nhận danh hiệu ...", chọn danh hiệu theo khóa gần nhất chưa nhận.
 - **Chia sẻ ảnh:** vẽ ảnh 1080×1080 bằng canvas (font Lexend của trang), điện thoại có bảng chia sẻ thì chia sẻ file, máy tính thì tải ảnh `danh-hieu-<mã>.png`.
 - **Sửa trên app:** bật Sửa trực tiếp, ở trang Danh hiệu bấm **Sửa trang này** (mở admin `#/danh-hieu-suu-tam`); khi bật Sửa trực tiếp, thẻ danh hiệu chưa đạt cũng bấm được để xem trước màn nhận danh hiệu.
 - **Tour:** trang `titles` (2 bước, `titles-wear`, `titles-grid`); smoke test kiểm chỗ chỉ ở `#/ho-so/danh-hieu`.

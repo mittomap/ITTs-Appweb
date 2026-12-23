@@ -17,6 +17,7 @@
     return ['mid', 'fast', 'rush'].map((sp) => { const c = L.find((x) => A.speedOf(x) === sp && A.curReady(x)); return c ? { sp, name: nameOf(sp), c, rows: rowsOf(c.id) } : null; }).filter(Boolean); };
   /* Lớp có giáo viên: { lop: buổi mỗi tuần, phut: tự học thêm mỗi ngày }; null = tự học trên app. Trang chặng dùng chung để số tuần khớp */
   A.curClass = (c) => { const k = c && clsOf(c.id); return k ? { lop: +G().classPerWeek || 3, phut: k.selfMin } : null; };
+  A.sesW = (c) => (A.curClass(c) ? 'buổi' : 'bài'); /* lớp có giáo viên học theo buổi, tự học trên app học theo bài (docs/10 mục 52b) */
   const weeksOf = (x, hpd) => (clsOf(x.c.id) ? Math.ceil(x.rows.length / A.curClass(x.c).lop) : A.goalLegWeeks ? A.goalLegWeeks(x.c.id, hpd) : 0);
   const hpdOf = () => { const S = A.goalState ? A.goalState.get() : {}; return +S.hpd || A.myHpd(); };
 

@@ -50,6 +50,8 @@ if (require.main === module) {
     if (t.includes('(?:')) return; /* biểu thức tìm chữ trong code */
     soat(t).forEach((sua) => { loi++; console.log(`FAIL ${path.relative(ROOT, f)}:${n} "${t.trim().slice(0, 140)}" → nên viết: ${sua}`); });
   }));
+  /* Chữ "Buổi" của OLMS đổi lúc đóng gói (chu-bai.js): đổi nghĩa bài học, giữ buổi trong ngày, buổi mỗi tuần */
+  const { doi } = require('./chu-bai.js'); [['Xem lại Buổi 5', 'Xem lại Bài học 5'], ['ở buổi sau.', 'ở bài học sau.'], ['3 buổi tối tuần sau, mỗi buổi 1 câu', '3 buổi tối tuần sau, mỗi buổi 1 câu'], ['Học 3 buổi 1 tuần', 'Học 3 buổi 1 tuần'], ['buổi phỏng vấn', 'buổi phỏng vấn']].forEach(([a, b]) => { if (doi(a) !== b) { loi++; console.log(`FAIL chu-bai.js: "${a}" thành "${doi(a)}", đúng ra "${b}"`); } });
   console.log(loi ? `${loi} câu cần viết lại (docs/12-cach-viet-cau-chu.md)` : `ok   câu chữ: ${files.length} file không còn câu cũ đã loại`);
   process.exit(loi ? 1 : 0);
 }

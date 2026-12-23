@@ -11,14 +11,14 @@
 
   function vocabHTML(S) {
     const W = words(S), K = known(), n = W.filter((w) => K[w[0]]).length;
-    if (!W.length) return '<p class="muted">Buổi này chưa có thẻ từ vựng.</p>';
+    if (!W.length) return '<p class="muted">Bài này chưa có thẻ từ vựng.</p>';
     return `<p class="nt-sum">${W.length} từ · đã thuộc <b>${n}</b></p><ul class="nt-words">${W.map((w) => `<li class="${K[w[0]] ? 'on' : ''}"><div class="nt-w"><b>${esc(w[0])}</b><span>${esc(w[1])}</span>${w[2] ? `<small>${hl(w[2], w[0])}</small>` : ''}</div>
       <div class="nt-act"><button class="nt-ib" data-ntsay="${esc(w[0])}" aria-label="Nghe ${esc(w[0])}">${speaker}</button><button class="nt-k" data-ntk="${esc(w[0])}" aria-pressed="${!!K[w[0]]}">${K[w[0]] ? icon.check(14) + ' Đã thuộc' : 'Đã thuộc?'}</button></div></li>`).join('')}</ul>
       <a class="btn b-o btn-sm" href="#/module/tu-vung/so-tay">${icon.cards(16)} Mở toàn bộ Sổ tay của tôi</a>`;
   }
   function grammarHTML(S) {
     const G = grammar(S);
-    if (!G.length) return '<p class="muted">Buổi này chưa có phần ngữ pháp.</p>';
+    if (!G.length) return '<p class="muted">Bài này chưa có phần ngữ pháp.</p>';
     return G.map((g) => `<div class="nt-g"><h4>${esc(g.title)}</h4>${g.tips ? `<ul class="nt-tips">${g.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
       ${g.pages.filter(isTh).map((q) => q.kind === 'passage' ? richTh(q) : `<section class="nt-th"><b>${esc(q.title)}</b><div class="table-wrap"><table class="format"><thead><tr>${q.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${q.rows.map((r) => `<tr>${r.map((x, i) => `<td>${q.head[0] === 'Sai' && i === 0 ? `<s style="color:var(--bad)">${esc(x)}</s>` : i === 0 ? `<b>${esc(x)}</b>` : esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${q.note ? `<p class="note">${esc(q.note)}</p>` : ''}</section>`).join('')}</div>`).join('');
   }
@@ -38,14 +38,14 @@
     const TABS = [['vocab', 'Sổ từ vựng'], ['grammar', 'Sổ ngữ pháp'], ['wrong', 'Sổ câu sai']].filter((t) => H[t[0]]);
     const mf = { sk: 'all', st: 'open' };
     const wrongHTML = () => { const list = A.mistakes.items(S), n = A.mistakes.sum(list.filter((x) => x.st === 'open'));
-      return `${n ? `<div class="ws-top"><p class="nt-sum">Còn <b>${n}</b> câu sai trong buổi này</p><button class="btn btn-sm b-r" data-mk="all:${S.id}">${icon.redo(15)} Làm lại câu sai <i class="ws-badge">${n}</i></button></div>` : ''}${A.mistakes.listHTML(list, mf, 'ses')}
+      return `${n ? `<div class="ws-top"><p class="nt-sum">Còn <b>${n}</b> câu sai trong bài này</p><button class="btn btn-sm b-r" data-mk="all:${S.id}">${icon.redo(15)} Làm lại câu sai <i class="ws-badge">${n}</i></button></div>` : ''}${A.mistakes.listHTML(list, mf, 'ses')}
         <a class="btn b-o btn-sm" href="${A.url.mistakes(A.courseOfSession(S.id))}">${icon.redo(16)} Mở Sổ câu sai của cả khóa</a>`; };
     if (open) open.close();
     const prev = document.activeElement;
     const el = document.createElement('div'); el.className = 'nt-back';
     const paint = () => {
       el.innerHTML = `<aside class="nt" role="dialog" aria-modal="true" aria-labelledby="nt-t">
-        <header class="nt-h"><div><small>Buổi ${S.no} · ${esc(S.title)}</small><h2 id="nt-t">${TABS.length > 1 ? 'Sổ tay buổi học' : TABS[0][1]}</h2></div><button class="dlg-x" data-ntclose aria-label="Đóng">×</button></header>
+        <header class="nt-h"><div><small>Bài ${S.no} · ${esc(S.title)}</small><h2 id="nt-t">${TABS.length > 1 ? 'Sổ tay bài học' : TABS[0][1]}</h2></div><button class="dlg-x" data-ntclose aria-label="Đóng">×</button></header>
         ${TABS.length > 1 ? `<div class="nt-tabs" role="tablist">${TABS.map((t) => `<button role="tab" data-nttab="${t[0]}" aria-selected="${tab === t[0]}">${t[1]}</button>`).join('')}</div>` : ''}
         <div class="nt-body">${tab === 'grammar' ? grammarHTML(S) : tab === 'wrong' ? wrongHTML() : vocabHTML(S)}</div></aside>`;
     };

@@ -71,7 +71,7 @@
   /* Một câu trong sổ: câu đầu mở sẵn, các câu sau thu gọn (bấm để mở) */
   A.mistakes.card = (it, open, where) => {
     const { S, pi, gi, q, p, st } = it, id = S.id + ':' + pi + ':' + gi;
-    const nq = qn(it), meta = `${where === 'all' ? 'Buổi ' + S.no + ' · ' : ''}Phần ${pi + 1}${A.partType(p) ? ' · ' + esc(A.partType(p)) : ''} · Hoạt động ${gi + 1}${nq > 1 ? ` · ${nq} câu` : ''}`;
+    const nq = qn(it), meta = `${where === 'all' ? 'Bài ' + S.no + ' · ' : ''}Phần ${pi + 1}${A.partType(p) ? ' · ' + esc(A.partType(p)) : ''} · Hoạt động ${gi + 1}${nq > 1 ? ` · ${nq} câu` : ''}`;
     const badge = st === 'open' ? (it.pt ? `<span class="ws-pt">${esc(A.uiTx('ptBook', { dung: it.pt[0], tong: it.pt[1] }).replace(/ ý$/, q.kind === 'passage' ? ' câu' : ' ý'))}</span>` : '') + (it.n > 1 ? `<span class="ws-n">Sai ${it.n} lần</span>` : '') : `<span class="ws-done">${icon.check(13)} ${st === 'got' ? 'Đã hiểu' : 'Đã làm lại đúng'}</span>`;
     const body = `<div class="ws-q">${esc(prompt(q))}</div>${q.ctx ? `<div class="ws-s">${esc(q.ctx)}</div>` : ''}${q.s ? `<div class="ws-s">${esc(String(q.s).replace(/\{\{[^}]*\}\}/g, '____').replace(/\[\[|\]\]/g, ''))}</div>` : ''}
       ${q.kind === 'passage' && (q.qs || []).length && subs(it) ? srcText(q) + subs(it) : `<div class="ws-ans">${it.u != null && it.u !== '' ? `<span class="ws-u">${icon.x(14)} ${it.pt || q.kind === 'passage' ? `Bạn làm: ${esc(it.u)}` : `Bạn chọn: <s>${esc(it.u)}</s>`}</span>` : ''}</div><details class="ws-key"><summary>${esc(A.uiTx('wsKey'))}</summary><span class="ws-a">${icon.check(14)} <b>${esc(answerText(q))}</b></span>${q.ex ? `<p class="ws-ex">${esc(q.ex)}</p>` : ''}</details>`}
@@ -82,7 +82,7 @@
   /* Khung danh sách dùng chung cho ngăn Sổ tay và trang toàn khóa: lọc theo kỹ năng và trạng thái */
   A.mistakes.listHTML = (list, f, where) => {
     const open = list.filter((x) => x.st === 'open'), done = sum(list) - sum(open);
-    if (!list.length) return `<div class="ws-empty">${A.cam ? A.cam('happy', 64) : ''}<p>Chưa có câu sai nào${where === 'all' ? '' : ' trong buổi này'}. Khi bạn làm bài, câu sai sẽ tự được lưu vào đây.</p></div>`;
+    if (!list.length) return `<div class="ws-empty">${A.cam ? A.cam('happy', 64) : ''}<p>Chưa có câu sai nào${where === 'all' ? '' : ' trong bài này'}. Khi bạn làm bài, câu sai sẽ tự được lưu vào đây.</p></div>`;
     const names = []; list.forEach((x) => { if (!names.includes(x.p.name)) names.push(x.p.name); });
     const pool = f.st === 'done' ? list.filter((x) => x.st !== 'open') : open, sks = names.filter((n) => n === f.sk || pool.some((x) => x.p.name === n)); /* phần không có câu nào thì không hiện ô lọc */
     const shown = pool.filter((x) => f.sk === 'all' || x.p.name === f.sk);
@@ -120,7 +120,7 @@
     else if (act === 'reopen') { W[k] = Object.assign(W[k] || { u: null, n: 1 }, { st: 'open', t: Date.now() }); }
     else if (act === 'ask') {
       const q = ((S.parts[pi] || {}).pages || [])[gi] || {}, u = (W[k] || {}).u, opt = (i) => (q.opts && i != null && q.opts[i] != null ? 'ABCD'[i] + '. ' + q.opts[i] : '');
-      A.mentorAsk({ where: `Buổi ${S.no} · Phần ${+pi + 1} (${S.parts[pi].name}) · Hoạt động ${+gi + 1}`, part: S.parts[pi].name, q: [q.p || q.instr || '', q.s || q.ctx || ''].filter(Boolean).join(' · '), mine: u || '', right: opt(q.a) });
+      A.mentorAsk({ where: `Bài ${S.no} · Phần ${+pi + 1} (${S.parts[pi].name}) · Hoạt động ${+gi + 1}`, part: S.parts[pi].name, q: [q.p || q.instr || '', q.s || q.ctx || ''].filter(Boolean).join(' · '), mine: u || '', right: opt(q.a) });
       return;
     }
     store.save();
@@ -143,10 +143,10 @@
         const list = (f.ses === 'all' ? SS : SS.filter((S) => S.id === f.ses)).reduce((a, S) => a.concat(items(S)), []);
         const open = sum(list.filter((x) => x.st === 'open')), one = f.ses !== 'all' && A.findSession(f.ses);
         return `<div class="stack ws-page">
-          ${A.pageHead({ tour: 'ws-head', mood: 'think', eyebrow: esc(CN), title: 'Sổ câu sai', sub: 'Đây là những câu bạn đã làm sai trong các buổi học, kèm đáp án và giải thích. Khi bạn làm lại đúng, câu đó sẽ chuyển sang Đã xong.',
-            aside: !one && open ? (() => { const S0 = SS.find((S) => A.mistakes.count(S)), k = A.mistakes.count(S0); return `<button class="btn b-r" data-mk="all:${S0.id}">${icon.redo(16)} ${esc(A.uiTx('wsRedo', { n: k, b: S0.no }))}</button>`; })() : one && open ? `<button class="btn b-r" data-mk="all:${one.id}">${icon.redo(16)} Sửa câu sai Buổi ${one.no} <i class="ws-badge">${open}</i></button>` : '' })}
+          ${A.pageHead({ tour: 'ws-head', mood: 'think', eyebrow: esc(CN), title: 'Sổ câu sai', sub: 'Đây là những câu bạn đã làm sai trong các bài học, kèm đáp án và giải thích. Khi bạn làm lại đúng, câu đó sẽ chuyển sang Đã xong.',
+            aside: !one && open ? (() => { const S0 = SS.find((S) => A.mistakes.count(S)), k = A.mistakes.count(S0); return `<button class="btn b-r" data-mk="all:${S0.id}">${icon.redo(16)} ${esc(A.uiTx('wsRedo', { n: k, b: S0.no }))}</button>`; })() : one && open ? `<button class="btn b-r" data-mk="all:${one.id}">${icon.redo(16)} Sửa câu sai Bài ${one.no} <i class="ws-badge">${open}</i></button>` : '' })}
           ${A.wrongTabs('l', cid)}
-          ${SS.length > 1 ? `<div class="ws-f">${[['all', 'Mọi buổi']].concat(SS.map((S) => [S.id, 'Buổi ' + S.no])).map((x) => `<button class="ws-chip" data-mkf="ses:${x[0]}" aria-pressed="${f.ses === x[0]}">${x[1]}</button>`).join('')}</div>` : ''}
+          ${SS.length > 1 ? `<div class="ws-f">${[['all', 'Mọi bài học']].concat(SS.map((S) => [S.id, 'Bài ' + S.no])).map((x) => `<button class="ws-chip" data-mkf="ses:${x[0]}" aria-pressed="${f.ses === x[0]}">${x[1]}</button>`).join('')}</div>` : ''}
           <div class="card pad">${A.mistakes.listHTML(list, f, 'all')}</div></div>`;
       },
       onClick(b) {

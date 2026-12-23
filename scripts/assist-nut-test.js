@@ -63,7 +63,7 @@ const flow = async (b, opt, who) => {
   await U.fresh('#/'); await U.ask('học phí TOEIC'); await U.p.evaluate(() => { window._go = App.assistGoTo; App.assistGoTo = (a, o) => Promise.resolve({ ok: false, g: a, name: 'trang học phí TOEIC', o }); }); s = await U.press('.as-go button >> nth=0'); await U.open(); r = await U.lastMsg(); check(/chưa mở được/.test(r.t) && r.b.length === 1, U.T + 'mở không được thì nói thật, có nút bấm lại', r); await U.p.evaluate(() => { App.assistGoTo = window._go; });
   /* Giọng từng bé; số buổi thật */
   await U.fresh('#/'); const V = await U.p.evaluate(() => ['cam', 'dao', 'dau'].map((x) => { App.store.get().buddy = x; return App.assistSay({ ok: true, name: 'trang học phí TOEIC' }); })); check(new Set(V).size === 3 && V.every((v) => /trang học phí TOEIC/i.test(v)), U.T + 'ba bé ba giọng', V);
-  r = await U.p.evaluate(() => { const c = App.findCourse('toeic-450'), t = App.assistReply('Lộ trình TOEIC gồm những chặng nào?').text; return { t, n: App.sessionsOf('toeic-450').length, tot: c.sessions }; }); check(r.n >= r.tot || (/đang mở dần/.test(r.t) && r.t.includes(r.n + ' buổi')), U.T + 'số buổi TOEIC nói đúng phần đang có', r);
+  r = await U.p.evaluate(() => { const c = App.findCourse('toeic-450'), t = App.assistReply('Lộ trình TOEIC gồm những chặng nào?').text; return { t, n: App.sessionsOf('toeic-450').length, tot: c.sessions }; }); check(r.n >= r.tot || (/đang mở dần/.test(r.t) && r.t.includes(r.n + ' bài')), U.T + 'số buổi TOEIC nói đúng phần đang có', r);
   await U.c.close();
 };
 

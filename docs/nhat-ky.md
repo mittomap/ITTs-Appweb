@@ -4,6 +4,8 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 23/12/2026
 
+- **Đổi "Buổi 1" thành "Bài 1" ở mọi nơi** (anh chốt): app, admin, Cổng Mentor, web, tour, Sổ tay, trợ lý bé, video. Chỉ đổi chữ hiển thị, tiến độ học viên và đường dẫn giữ nguyên. Buổi với Mentor, học 1-1, lớp có giáo viên vẫn là buổi. Quy ước: docs/10 mục 52b.
+- **Màn kết quả tư vấn:** lời bé không còn che số ở khối Khả năng đạt.
 - **Người đã mua đổi mục tiêu:** form tư vấn báo còn bao nhiêu ngày, lộ trình mới cần bao nhiêu, thiếu thì gia hạn mấy tháng; mục tiêu chỉ đổi khi bấm Nhận lộ trình này. Màn kết quả của khách có thêm khối Bạn muốn thêm gì không. docs/02.
 - **Ai thấy khối nào:** rà 14 loại học viên. Người chưa mua chỉ thấy học thử và Chọn lộ trình, người hết hạn chỉ có một nút Gia hạn, gói còn hạn luôn đứng trước. Bảng ở docs/16, kiểm bằng `scripts/loai-hv-test.js`.
 - **Gộp câu nghe lẻ cùng yêu cầu vào một trang** (anh chọn): Buổi 1 Pre-VSTEP từ 191 còn 121 hoạt động, đủ câu; mỗi câu có nút nghe, thanh tua, lời thoại riêng. Áp cho năm khóa VSTEP, APTIS có câu lẻ và mọi lần kéo bài sau. docs/06, docs/10 mục 57.

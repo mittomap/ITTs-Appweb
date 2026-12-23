@@ -194,7 +194,7 @@
         const tip = ((A.QTYPES || {})[k] || {}).tip || '';
         return (K.acc != null && K.acc < 0.7 ? 'Còn sai khá nhiều, ' : '') + esc(tip) + ` <a href="${A.url.drill(k)}">Luyện riêng dạng này</a>`;
       }
-      if (K.acc != null && K.acc < 0.7) return 'Còn sai khá nhiều. Bạn xem lại phần Grammar, Vocabulary của buổi và đọc kỹ giải thích. Nếu vẫn chưa hiểu, bạn bấm Hỏi Mentor câu này ngay trên câu đó.';
+      if (K.acc != null && K.acc < 0.7) return 'Còn sai khá nhiều. Bạn xem lại phần Grammar, Vocabulary của bài học và đọc kỹ giải thích. Nếu vẫn chưa hiểu, bạn bấm Hỏi Mentor câu này ngay trên câu đó.';
       return { match: 'Bạn đọc lướt cả 2 cột trước, nối những cặp chắc chắn rồi mới xét các cặp còn phân vân.', order: 'Bạn tìm chủ ngữ và động từ trước, rồi ghép các phần còn lại vào.', type: 'Bạn đọc cả câu để đoán từ loại cần điền trước khi gõ.', fill: 'Bạn đọc cả câu để đoán từ loại cần điền trước khi gõ hoặc chọn.', dd: 'Bạn đọc cả câu rồi mới mở ô chọn, và loại các lựa chọn sai ngữ pháp trước.',
         ms: 'Bạn xét từng phương án là đúng hay sai, đừng dừng lại khi vừa thấy phương án đúng đầu tiên.', passage: 'Bạn đọc câu hỏi trước, bấm vào câu để thấy đoạn liên quan rồi mới đọc kỹ đoạn đó.', cat: 'Bạn xếp các thẻ chắc chắn trước, còn thẻ phân vân thì để cuối.', hot: 'Bạn đọc cả câu một lượt rồi xét từng từ theo yêu cầu.',
         write: 'Bạn lập dàn ý nhanh trong 1–2 phút rồi viết liền mạch, sửa câu để cuối cùng.', speak: 'Bạn nghĩ nhanh 2–3 ý chính trước khi bấm ghi âm.', cards: 'Bạn đọc to từ và câu ví dụ, không cần nhớ hết ngay lần đầu.' }[k]
@@ -217,7 +217,7 @@
       tips.push(S.R <= 0.8 ? 'Bạn làm bài nhanh hơn dự kiến. Bạn dùng thời gian còn lại để đọc kỹ giải thích và làm lại câu sai nhé.'
         : S.R <= 1.25 ? f === 1 ? 'Tốc độ làm bài của bạn đúng như dự kiến, bạn cứ giữ đều như vậy nhé.' : 'Bạn làm bài đều tay, gần sát dự kiến.'
         : 'Bạn cần nhiều thời gian hơn dự kiến một chút. Không sao cả, lộ trình đã tính thêm thời gian cho bạn.');
-      if (f !== 1) tips.push(`Lộ trình đã được chỉnh theo tốc độ học thật của bạn, mỗi buổi khoảng <b>${pace.mins(A.sesMins ? A.sesMins(A.myCourse() || A.MAIN_COURSE) : 120)} phút</b> thay vì ${A.sesMins ? A.sesMins(A.myCourse() || A.MAIN_COURSE) : 120} phút. <a href="#/lo-trinh">Xem lộ trình</a>`);
+      if (f !== 1) tips.push(`Lộ trình đã được chỉnh theo tốc độ học thật của bạn, mỗi bài khoảng <b>${pace.mins(A.sesMins ? A.sesMins(A.myCourse() || A.MAIN_COURSE) : 120)} phút</b> thay vì ${A.sesMins ? A.sesMins(A.myCourse() || A.MAIN_COURSE) : 120} phút. <a href="#/lo-trinh">Xem lộ trình</a>`);
       const slow = S.kinds.filter((k) => k.slow).sort((a, b) => b.Rk - a.Rk).slice(0, 2), rushy = S.kinds.filter((k) => k.rushy && !k.slow).slice(0, 1);
       slow.forEach((k) => tips.push(`Dạng <b>${esc(k.name)}</b> đang cần nhiều thời gian hơn các dạng khác. ${pace.advice(k)}`));
       rushy.forEach((k) => tips.push(`Dạng <b>${esc(k.name)}</b>: ${pace.advice(k)}`));

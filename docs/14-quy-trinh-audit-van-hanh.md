@@ -65,12 +65,12 @@ Mỗi câu chuyện đi trọn, kể cả đoạn ở web và đoạn chờ ngư
 
 | # | Người | Từ đâu tới đâu | Làm hỏng thử |
 |---|---|---|---|
-| 1 | Sinh viên cần chứng chỉ để tốt nghiệp, chưa biết app | Web → app → tư vấn → tạo tài khoản → chuyển khoản → được mở khóa → học buổi đầu | Chọn sai mức rồi sửa; đặt đơn ở laptop, học trên điện thoại; chuyển tiền lúc 22:00 |
+| 1 | Sinh viên cần chứng chỉ để tốt nghiệp, chưa biết app | Web → app → tư vấn → tạo tài khoản → chuyển khoản → được mở khóa → học bài đầu | Chọn sai mức rồi sửa; đặt đơn ở laptop, học trên điện thoại; chuyển tiền lúc 22:00 |
 | 2 | Người học 6 tuần | Ngày 1, 3, 10, nghỉ 12 ngày, quay lại, thi thử, chấm, hỏi Mentor | Học muộn, đổi ngày thi, mất mạng giữa bài, hai máy cùng học |
 | 3 | Người sắp và đã hết hạn | Còn 14 ngày → hết hạn → gia hạn | Gia hạn sau khi hết hạn; hết hạn trước ngày thi |
 | 4 | Trưởng nhóm và thành viên câu lạc bộ | Nhận quyền → lấy mã → gửi → thành viên kích hoạt → đổi máy → thu hồi | Gõ nhầm số người khác, dùng mã hai lần, quên mật khẩu |
 | 5 | Nhân viên nhận tiền | Mở admin → đơn → đối chiếu → xác nhận, cấp mật khẩu tạm | Thiếu tiền, sai nội dung, hủy nhầm, hai người cùng bấm |
-| 6 | Mentor | Mở cổng → câu hỏi chờ → vào ca → trả lời, giao và chấm bài | Hai Mentor cùng nhận, học viên bỏ hàng, mất mạng giữa buổi |
+| 6 | Mentor | Mở cổng → câu hỏi chờ → vào ca → trả lời, giao và chấm bài | Hai Mentor cùng nhận, học viên bỏ hàng, mất mạng giữa bài học |
 | 7 | Người soạn nội dung | Sửa một câu → lưu → xem trước → xuất bản | F5 giữa chừng, hai người cùng sửa |
 | 8 | Người chỉ học TOEIC hoặc APTIS | Như 1 và 2 | Kỳ thi chưa đủ bài, không có thi thử |
 
@@ -93,7 +93,7 @@ Chấm quy trình bằng chính những góp ý của anh ngày 22/12: người 
 | Màn khách không gây ấn tượng, nhiều chữ | Trượt | Không ai hỏi. Nay câu hỏi 5 bắt ghi "5 giây đầu hiểu gì, có muốn ở lại không" |
 | Kết quả nằm trên chỗ chọn, chỗ chọn nằm ở góc, cả màn không ấn tượng | Trượt cả vòng 1 và 2 | Không ai so chủ ý với 3 giây đầu. Nay có mục 4: máy đo và người chấm chỉ nhìn ảnh |
 | Vào tư vấn rồi không có lối ra | Trượt | Nay mỗi màn bắt buộc thử rời đi một lần |
-| Số tháng, giá, số buổi ở hai màn khác nhau | Bắt được | Nhờ sổ đối chiếu |
+| Số tháng, giá, số bài ở hai màn khác nhau | Bắt được | Nhờ sổ đối chiếu |
 | Nút, tính năng không giúp gì | Bắt được một phần | Câu "bỏ đi có mất gì" phải trả lời cho từng màn |
 
 Vòng 2 bắt được những chỗ mà bộ kiểm tự động không thấy: đổi máy là mất khóa đã mua, nhân viên nhập đúng mật khẩu vẫn không vào được mục đơn, lộ trình khuyên tăng giờ học nhưng tăng rồi vẫn không kịp, luyện Nói xong không nghe lại được, bấm Lưu trong admin làm 12 câu chữ khác tự đổi. Người duyệt đọc mã sau đó bắt thêm 6 lỗi nặng ở phần đổi máy vừa làm: **tính năng mới dính tới tài khoản, tiền thì luôn cần cả người đóng vai lẫn người đọc mã.**

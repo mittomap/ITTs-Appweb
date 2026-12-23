@@ -47,7 +47,7 @@
   const months = () => !!(A.goalMonthsOn && A.goalMonthsOn(A.GOAL)), ltOf = (id) => (/^lt-/.test(id) ? String(id).slice(3) : '');
   const units = (g) => { const out = [], seen = {}, all = +g.pct < 100 && months(); (g.got || g.cids || []).forEach((id) => { const c = A.findCourse(id), ex = ltOf(id) || (all && c ? c.exam : ''), k = ex ? 'lt:' + A.packKey(ex) : id; if (seen[k]) return; seen[k] = 1; /* VSTEP và APTIS cùng gói: tài trợ một là mở cả hai */
       if (ex) { const nhieu = A.packOf(ex).length > 1, path = A.packPath(ex); if (path.length) out.push({ id: 'lt-' + ex, ex, cid: path[0], cids: path, name: tx('ltName', { kythi: A.packName(ex) }), sub: nhieu ? A.uiTx('packSub', { goi: A.packName(ex) }) : path.length + ' chặng, tới ' + (A.findCourse(path[path.length - 1]).target || '') }); }
-      else if (c) out.push({ id, ex: '', cid: id, cids: [id], name: A.courseName(c), sub: c.sessions + ' buổi' }); });
+      else if (c) out.push({ id, ex: '', cid: id, cids: [id], name: A.courseName(c), sub: c.sessions + ' bài học' }); });
     return out; };
   const names = (cids, pct) => units({ cids, pct: pct == null ? 100 : pct }).map((u) => u.name).join(', ') || (cids || []).join(', ');
   /* Nội dung của một suất đã cấp; suất tự chọn mà chưa chọn thì nói rõ là một trong các lựa chọn */

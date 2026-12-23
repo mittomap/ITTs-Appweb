@@ -209,8 +209,8 @@
     const reps = readL(LS.reports).filter((r) => !r.demo);
     if (s2 && s2.parts[0]) {
       const R = A.REPORT_REASONS || ['Đáp án chưa đúng', 'Giải thích chưa rõ'];
-      reps.push({ id: 'rdemo1', demo: 1, at: at(-3, 20, 40), where: `Buổi ${s2.no} · Phần 1 (${s2.parts[0].name}) · Hoạt động ${g2 + 1}`, key: 'VSTEP_SESSIONS', path: [SS.indexOf(s2), 'parts', 0, 'pages', g2], link: A.url.lesson(s2.id, 0), reason: R[2] || R[0], q: '', text: 'Phần giải thích hơi ngắn, em chưa hiểu vì sao loại phương án B.', status: 'new', ed: null });
-      reps.push({ id: 'rdemo2', demo: 1, at: at(-8, 21, 10), where: `Buổi ${SS[0].no} · Phần 1 (${SS[0].parts[0].name}) · Hoạt động 1`, key: 'VSTEP_SESSIONS', path: [0, 'parts', 0, 'pages', 0], link: A.url.lesson(SS[0].id, 0), reason: R[1] || R[0], q: '', text: 'Câu ví dụ thiếu dấu chấm cuối câu.', status: 'fixed', ed: null });
+      reps.push({ id: 'rdemo1', demo: 1, at: at(-3, 20, 40), where: `Bài ${s2.no} · Phần 1 (${s2.parts[0].name}) · Hoạt động ${g2 + 1}`, key: 'VSTEP_SESSIONS', path: [SS.indexOf(s2), 'parts', 0, 'pages', g2], link: A.url.lesson(s2.id, 0), reason: R[2] || R[0], q: '', text: 'Phần giải thích hơi ngắn, em chưa hiểu vì sao loại phương án B.', status: 'new', ed: null });
+      reps.push({ id: 'rdemo2', demo: 1, at: at(-8, 21, 10), where: `Bài ${SS[0].no} · Phần 1 (${SS[0].parts[0].name}) · Hoạt động 1`, key: 'VSTEP_SESSIONS', path: [0, 'parts', 0, 'pages', 0], link: A.url.lesson(SS[0].id, 0), reason: R[1] || R[0], q: '', text: 'Câu ví dụ thiếu dấu chấm cuối câu.', status: 'fixed', ed: null });
     }
     writeL(LS.reports, reps);
   }
@@ -232,11 +232,11 @@
     const V = O.includes('VSTEP'); /* chỉ APTIS / TOEIC: mới học vài buổi gần đây, chuỗi ngày khớp số buổi (không mượn chuỗi 12 ngày của VSTEP) */
     const days = V ? older.slice().reverse().concat(streakDays) : [-2, -1, 0];
     let xp = 0;
-    if (O.includes('VSTEP')) try { xp += seedLessons(S0); } catch (e) { console.warn('Dữ liệu mẫu: buổi học', e); }
+    if (O.includes('VSTEP')) try { xp += seedLessons(S0); } catch (e) { console.warn('Dữ liệu mẫu: bài học', e); }
     /* Đủ mọi kỳ thi (RULES.demoAll): mỗi kỳ thi khác học dở chặng đầu có bài (APTIS 2 buổi xong, TOEIC 1 buổi), để không toàn 0% */
     const ownC = () => O.includes((A.findCourse(S0.course) || {}).exam); /* khóa đang chọn (store.course) phải thuộc kỳ thi đang sở hữu, không để VSTEP B1 mặc định */
     if (V && !ownC()) S0.course = A.MAIN_COURSE;
-    ['APTIS', 'TOEIC'].forEach((ex, j) => { if (!O.includes(ex)) return; /* kỳ thi đang sở hữu (A.demoOwn đã bỏ kỳ thi admin tắt) */ try { const id = (A.pathOf ? A.pathOf(ex) : []).find((c) => A.sessionsOf(c).some((s) => s.parts && s.parts.some((p) => (p.pages || []).length))); if (id && !ownC()) S0.course = id; if (id) xp += seedLessons(S0, id, j ? 1 : 2, V ? (j ? [-5] : [-10, -6]) : (j ? [-1] : [-2, -1])); } catch (e) { console.warn('Dữ liệu mẫu: buổi học ' + ex, e); } });
+    ['APTIS', 'TOEIC'].forEach((ex, j) => { if (!O.includes(ex)) return; /* kỳ thi đang sở hữu (A.demoOwn đã bỏ kỳ thi admin tắt) */ try { const id = (A.pathOf ? A.pathOf(ex) : []).find((c) => A.sessionsOf(c).some((s) => s.parts && s.parts.some((p) => (p.pages || []).length))); if (id && !ownC()) S0.course = id; if (id) xp += seedLessons(S0, id, j ? 1 : 2, V ? (j ? [-5] : [-10, -6]) : (j ? [-1] : [-2, -1])); } catch (e) { console.warn('Dữ liệu mẫu: bài học ' + ex, e); } });
     if (O.includes('VSTEP')) try { xp += seedPractice(S0); } catch (e) { console.warn('Dữ liệu mẫu: luyện tập', e); }
     if (V) try { seedShop(S0); } catch (e) { console.warn('Dữ liệu mẫu: đơn mua', e); } /* Module, đơn mua, Mentor mẫu đi cùng bộ VSTEP (học lâu nhất); chỉ APTIS / TOEIC = có khóa, chưa mua thêm gì */
     if (O.includes('VSTEP')) try { seedShared(S0); } catch (e) { console.warn('Dữ liệu mẫu: hồ sơ thi, phản ánh', e); }

@@ -279,7 +279,7 @@
       const e = { id: nid(d, 'q'), fake: true, name: f[0], skill: f[1], text: f[2], files: i === 0 ? [{ name: 'task1-bai-viet.jpg', size: 182000 }] : [], kind: 'live', status: 'wait', want: i === 3 && R[0] ? R[0].id : '', at: now - (40 - i * 6) * MIN, calls: 0 };
       if (i < R.length) { e.status = 'in'; e.room = R[i].id; e.calls = 1; e.callAt = now - Math.max(1, Math.round((+cfg().turnMins || 5) * (0.3 + 0.25 * i))) * MIN; /* đang giữa lượt, theo độ dài lượt trong admin */ e.inAt = e.callAt + 20000; }
       /* Hồ sơ học tập mẫu, và một lượt trước có ghi chú để thử bảng hồ sơ học viên ở trang Điều hành */
-      e.prof = { course: ['VSTEP B1', 'VSTEP B2', 'VSTEP B1', 'Pre-VSTEP', 'VSTEP B2'][i], prog: [46, 72, 18, 55, 63][i], last: ['Buổi 9: Letters of complaint', 'Buổi 14: Listening Part 3', 'Buổi 4: Speaking Part 2', 'Buổi 11: Conditionals', 'Buổi 16: Reading speed'][i], tests: i === 3 ? [] : [['Reading mini test 2 (có bấm giờ)', 'reading', 1], ['Listening mini test 2 (có bấm giờ)', 'listening', 2], ['Thi thử · Đề thi thử số 1 (Nghe + Đọc)', 'mock', 4]].slice(0, i === 2 ? 1 : 3).map((x, j) => ({ n: x[0], k: x[1], s: [[7.5, 6.5, 6], [8.5, 8, 7], [5, 5.5, 4.5], [], [7, 6.5, 6]][i][j], d: new Date(now - x[2] * 1440 * MIN).toISOString().slice(0, 10) })), odds: ['B1 68%', 'B2 54%', 'B1 41%', 'A2 80%', 'B2 61%'][i], weak: [['Viết thư 58%'], ['Suy luận ý người nói 52%'], ['Nói Part 2 60%'], [], ['Tìm ý chính 64%']][i], streak: [12, 5, 2, 30, 8][i] };
+      e.prof = { course: ['VSTEP B1', 'VSTEP B2', 'VSTEP B1', 'Pre-VSTEP', 'VSTEP B2'][i], prog: [46, 72, 18, 55, 63][i], last: ['Bài 9: Letters of complaint', 'Bài 14: Listening Part 3', 'Bài 4: Speaking Part 2', 'Bài 11: Conditionals', 'Bài 16: Reading speed'][i], tests: i === 3 ? [] : [['Reading mini test 2 (có bấm giờ)', 'reading', 1], ['Listening mini test 2 (có bấm giờ)', 'listening', 2], ['Thi thử · Đề thi thử số 1 (Nghe + Đọc)', 'mock', 4]].slice(0, i === 2 ? 1 : 3).map((x, j) => ({ n: x[0], k: x[1], s: [[7.5, 6.5, 6], [8.5, 8, 7], [5, 5.5, 4.5], [], [7, 6.5, 6]][i][j], d: new Date(now - x[2] * 1440 * MIN).toISOString().slice(0, 10) })), odds: ['B1 68%', 'B2 54%', 'B1 41%', 'A2 80%', 'B2 61%'][i], weak: [['Viết thư 58%'], ['Suy luận ý người nói 52%'], ['Nói Part 2 60%'], [], ['Tìm ý chính 64%']][i], streak: [12, 5, 2, 30, 8][i] };
       d.list.push(e);
       if (i < 2) d.hist.push({ id: nid(d, 'q'), fake: true, name: f[0], skill: f[1], text: i ? 'Part 3 em nghe không kịp, nên ghi chú thế nào ạ?' : 'Thư phàn nàn nên mở bài thế nào?', files: [], kind: 'live', status: 'done', room: R[0] ? R[0].id : 'p1', at: now - 3 * 1440 * MIN, inAt: now - 3 * 1440 * MIN, endAt: now - 3 * 1440 * MIN + 5 * MIN, rate: i ? 3 : 4, tags: i ? ['Cần luyện thêm'] : ['Tiến bộ'], note: i ? 'Ghi chú chưa có hệ thống, đã gợi ý ghi từ khóa theo cột.' : 'Đã nắm cấu trúc thư, còn sai giọng trang trọng ở câu kết.', tip: i ? 'Luyện 2 bài Part 3 mỗi ngày, ghi từ khóa.' : 'Ôn mẫu câu kết thư trang trọng.', docs: [], noteBy: 'Mentor mẫu' });
     });
@@ -287,7 +287,7 @@
       d.asks.push({ id: nid(d, 'a'), demo: true, name: 'Nguyễn Hoài An', skill: 'Viết', text: 'Viết thư xin lỗi thì nên dùng "I apologise for" hay "I am sorry for" ạ?', files: [], at: now - 20 * 60 * MIN, from: 'text', status: 'new' });
       /* Câu hỏi mẫu của chính học viên, gửi từ nút Hỏi Mentor câu này trong bài, đã có Mentor trả lời */
       const S2 = A.sessionsOf && A.MAIN_COURSE ? (A.sessionsOf(A.MAIN_COURSE) || [])[1] : null;
-      if (S2 && S2.parts && S2.parts[1]) d.asks.push({ id: nid(d, 'a'), demo: true, me: true, name: meName(), skill: 'Ngữ pháp, từ vựng', text: 'Vì sao đáp án này đúng mà phương án kia sai ạ?', files: [], ctx: { where: `Buổi ${S2.no} · Phần 2 (${S2.parts[1].name}) · Hoạt động 3` }, at: now - 26 * 60 * MIN, from: 'lesson', status: 'ans', seen: true, answer: 'Câu này hỏi thói quen ở hiện tại nên dùng hiện tại đơn. Phương án kia là hiện tại tiếp diễn, chỉ dùng cho việc đang diễn ra lúc nói. Em để ý các từ chỉ tần suất như usually, often nhé.', ansBy: 'Mentor', ansAt: now - 22 * 60 * MIN });
+      if (S2 && S2.parts && S2.parts[1]) d.asks.push({ id: nid(d, 'a'), demo: true, me: true, name: meName(), skill: 'Ngữ pháp, từ vựng', text: 'Vì sao đáp án này đúng mà phương án kia sai ạ?', files: [], ctx: { where: `Bài ${S2.no} · Phần 2 (${S2.parts[1].name}) · Hoạt động 3` }, at: now - 26 * 60 * MIN, from: 'lesson', status: 'ans', seen: true, answer: 'Câu này hỏi thói quen ở hiện tại nên dùng hiện tại đơn. Phương án kia là hiện tại tiếp diễn, chỉ dùng cho việc đang diễn ra lúc nói. Em để ý các từ chỉ tần suất như usually, often nhé.', ansBy: 'Mentor', ansAt: now - 22 * 60 * MIN });
     }
     return true;
   };
@@ -393,7 +393,7 @@
       const WT = A.weakTypes && A.QTYPES ? A.weakTypes() : [], weak = WT.filter((w) => w.ok && w.a < 0.7).slice(0, 3).map((w) => (A.QTYPES[w.t] || {}).name + ' ' + Math.round(w.a * 100) + '%');
       /* wt: [dạng, đúng, số câu gần đây, đủ dữ liệu] để Mentor xem điểm mạnh, yếu; hw: bài Mentor giao gần đây và kết quả */
       const wt = WT.map((w) => [w.t, w.r, w.n, w.ok ? 1 : 0]), hw = A.mhwList ? A.mhwList().slice(0, 3).map((h) => ({ t: h.t, n: h.n, due: h.due || '', b: h.b == null ? null : h.b, by: h.by || '', res: h.res || null })) : [];
-      return { course: c && A.courseName ? A.courseName(c) : '', prog: c && A.courseProgress ? A.courseProgress(c) : 0, last: last ? 'Buổi ' + last.no + ': ' + last.title : '', tests, odds: od && od.pct ? od.tg + ' ' + od.pct + '%' : '', ow: od && od.wait ? +od.wait : 0, vs: ownEx.includes('VSTEP') ? 1 : 0, weak, wt, hw, streak: A.store && A.store.streak ? +A.store.streak() || 0 : 0 };
+      return { course: c && A.courseName ? A.courseName(c) : '', prog: c && A.courseProgress ? A.courseProgress(c) : 0, last: last ? 'Bài ' + last.no + ': ' + last.title : '', tests, odds: od && od.pct ? od.tg + ' ' + od.pct + '%' : '', ow: od && od.wait ? +od.wait : 0, vs: ownEx.includes('VSTEP') ? 1 : 0, weak, wt, hw, streak: A.store && A.store.streak ? +A.store.streak() || 0 : 0 };
     } catch (e) { return null; }
   };
   /* Gửi cho chắc: rớt mạng hoặc máy chủ đang bận thì tự gửi lại (3 lần). rid: máy chủ nhận ra lần gửi lại, không tạo hai câu hỏi hay hai lượt.
@@ -823,7 +823,7 @@
         if (!body) return;
         const g = ((m ? m[1] : '') + ' ' + body).toLowerCase(), sk = cfg().skills || [];
         const skill = /read|đọc/.test(g) ? 'Đọc' : /listen|nghe/.test(g) ? 'Nghe' : /writ|viết/.test(g) ? 'Viết' : /speak|nói|pronun|phát âm/.test(g) ? 'Nói' : /vocab|grammar|ngữ pháp|từ vựng|noticing/.test(g) ? 'Ngữ pháp, từ vựng' : '';
-        moved.push({ skill: sk.includes(skill) ? skill : 'Câu hỏi', text: body, ctx: { where: (S ? 'Buổi ' + S.no : '') + (m ? (S ? ' · ' : '') + m[1] : '') }, from: 'note' });
+        moved.push({ skill: sk.includes(skill) ? skill : 'Câu hỏi', text: body, ctx: { where: (S ? 'Bài ' + S.no : '') + (m ? (S ? ' · ' : '') + m[1] : '') }, from: 'note' });
       });
       L.notes = []; changed = true;
     });

@@ -8,8 +8,8 @@
 (function (A) {
   /* Tên điều kiện, dùng cả ở trang quản trị (ô chọn "Điều kiện") */
   A.TITLE_RULES = {
-    ses: 'Hoàn thành số buổi học (Mốc = số buổi)',
-    pct: 'Học xong % số buổi của một chặng (Mốc = %)',
+    ses: 'Hoàn thành số bài học (Mốc = số bài)',
+    pct: 'Học xong % số bài của một chặng (Mốc = %)',
     done: 'Hoàn thành trọn một chặng',
     ace: 'Hoàn thành chặng với trung bình % câu đúng (Mốc = %)',
     count: 'Hoàn thành số chặng (Mốc = số chặng)',
@@ -42,8 +42,8 @@
     if (t.how && String(t.how).trim()) return String(t.how).trim();
     const n = num(t.n, 0), c = t.course && A.findCourse(t.course), of = c ? ' của khóa ' + A.courseName(c) : t.exam ? ' các khóa ' + t.exam : '';
     return ({
-      ses: `Hoàn thành ${n} buổi học${of}`,
-      pct: `Học xong ${n}% số buổi của ${scope(t)}`,
+      ses: `Hoàn thành ${n} bài học${of}`,
+      pct: `Học xong ${n}% số bài của ${scope(t)}`,
       done: `Hoàn thành trọn ${scope(t)}`,
       ace: `Hoàn thành ${scope(t)} với trung bình từ ${n}% câu đúng`,
       count: `Hoàn thành ${n} chặng${t.exam ? ' ' + t.exam : ''}`,
@@ -54,7 +54,7 @@
   /* Tiến độ tới một danh hiệu: ok (đã đủ điều kiện), p (0..1), left (lời "còn ..." ngắn), c (khóa gần nhất, nếu điều kiện theo khóa) */
   function prog(t) {
     const n = num(t.n, 0), P = pool(t);
-    if (t.rule === 'ses') { const d = P.reduce((x, y) => x + y.done, 0); return { ok: d >= n, p: n ? Math.min(1, d / n) : 1, left: `Còn ${Math.max(0, n - d)} buổi` }; }
+    if (t.rule === 'ses') { const d = P.reduce((x, y) => x + y.done, 0); return { ok: d >= n, p: n ? Math.min(1, d / n) : 1, left: `Còn ${Math.max(0, n - d)} bài` }; }
     if (t.rule === 'count') { const d = P.filter((x) => x.full).length; return { ok: d >= n, p: n ? Math.min(1, d / n) : 1, left: `Còn ${Math.max(0, n - d)} chặng` }; }
     if (t.rule === 'mock') {
       const b = (store.get().tests || []).filter((x) => x.skill === 'mock' && x.score10 != null).reduce((m, x) => Math.max(m, x.score10), 0);
@@ -69,7 +69,7 @@
     if (!best) { const c = t.course && A.findCourse(t.course); return { ok: false, p: 0, left: c ? 'Mở khi bạn học ' + A.courseName(c) : t.exam ? 'Mở khi bạn học một chặng ' + t.exam : 'Mở khi bạn bắt đầu một chặng' }; }
     const l = need(best) - best.done;
     return { ok: false, p: Math.min(1, best.done / need(best)), c: best.c, l,
-      left: l > 0 ? `Còn ${l} buổi · ${A.courseName(best.c)}` : `Trung bình hiện tại ${best.avg}% · ${A.courseName(best.c)}` };
+      left: l > 0 ? `Còn ${l} bài · ${A.courseName(best.c)}` : `Trung bình hiện tại ${best.avg}% · ${A.courseName(best.c)}` };
   }
 
   /* Ghi nhận danh hiệu vừa đủ điều kiện. Trả về các danh hiệu mới. silent: lần đầu, chỉ ghi nhận */
@@ -144,7 +144,7 @@
   const profileCard = () => {
     const L = shown(); if (!L.length) return '';
     const T = init(), got = L.filter((t) => T.got[t.id]);
-    return `<section class="card pad stack tt-pcard"><div class="row" style="gap:12px"><div><h2 style="font-size:18px">Danh hiệu</h2><p class="muted" style="font-size:14px">${got.length ? `Đã sưu tầm ${got.length}/${L.length} danh hiệu. Bạn chọn một danh hiệu trong bộ sưu tập để đeo cạnh tên nhé.` : 'Bạn chưa có danh hiệu nào. Khi học xong một buổi, xong chặng hay đạt điểm thi thử, bạn sẽ nhận được danh hiệu.'}</p></div><a class="btn b-o btn-sm" href="${A.url.titles()}">${icon.award(16)} Xem bộ sưu tập</a></div>
+    return `<section class="card pad stack tt-pcard"><div class="row" style="gap:12px"><div><h2 style="font-size:18px">Danh hiệu</h2><p class="muted" style="font-size:14px">${got.length ? `Đã sưu tầm ${got.length}/${L.length} danh hiệu. Bạn chọn một danh hiệu trong bộ sưu tập để đeo cạnh tên nhé.` : 'Bạn chưa có danh hiệu nào. Khi học xong một bài, xong chặng hay đạt điểm thi thử, bạn sẽ nhận được danh hiệu.'}</p></div><a class="btn b-o btn-sm" href="${A.url.titles()}">${icon.award(16)} Xem bộ sưu tập</a></div>
       <div class="tt-row">${L.slice().sort((a, b) => (T.got[b.id] ? 1 : 0) - (T.got[a.id] ? 1 : 0)).slice(0, 6).map((t) => medal(t, 48, !T.got[t.id])).join('')}</div></section>`;
   };
   const count = () => { const L = shown(), T = init(); return { n: L.filter((t) => T.got[t.id]).length, tong: L.length }; };
@@ -155,7 +155,7 @@
     const T = init();
     const t = list().filter((y) => !T.got[y.id] && ['done', 'pct', 'ace'].includes(y.rule) && (!y.course || y.course === cid) && (!y.exam || y.exam === c.exam))
       .map((y) => ({ y, l: (y.rule === 'pct' ? Math.ceil(x.tot * num(y.n, 0) / 100) : x.tot) - x.done })).filter((z) => z.l > 0).sort((a, b) => a.l - b.l)[0];
-    return t ? `<p class="tt-hint">${medal(t.y, 28)}<span>Còn <b>${t.l} buổi</b> nữa là nhận danh hiệu <b>${esc(t.y.title)}</b></span></p>` : '';
+    return t ? `<p class="tt-hint">${medal(t.y, 28)}<span>Còn <b>${t.l} bài</b> nữa là nhận danh hiệu <b>${esc(t.y.title)}</b></span></p>` : '';
   };
 
   /* Có danh hiệu đủ điều kiện mà chưa nhận (chưa ghi nhận gì) */
@@ -179,7 +179,7 @@
       return `<section class="hero tt-hero" data-tour-at="titles-wear">
           <div class="tt-hero-m">${w ? medal(w, 96) : near ? medal(near.t, 96, true) : ''}</div>
           <div class="stack" style="gap:6px"><div class="eyebrow">${w ? 'Danh hiệu đang đeo' : 'Bộ sưu tập danh hiệu'}</div><h2>${w ? esc(w.title) : got.length ? 'Chọn một danh hiệu để đeo' : 'Danh hiệu đầu tiên đang chờ bạn'}</h2>
-            <p>${w ? 'Danh hiệu này hiện cạnh tên bạn ở Hồ sơ và Trang chủ. Muốn đổi, bạn bấm vào danh hiệu khác bên dưới.' : near ? `Gần nhất: <b>${esc(near.t.title)}</b>. ${esc(how(near.t))}.` : 'Khi học xong một buổi, xong chặng hay đạt điểm thi thử, bạn sẽ nhận được danh hiệu.'}</p>
+            <p>${w ? 'Danh hiệu này hiện cạnh tên bạn ở Hồ sơ và Trang chủ. Muốn đổi, bạn bấm vào danh hiệu khác bên dưới.' : near ? `Gần nhất: <b>${esc(near.t.title)}</b>. ${esc(how(near.t))}.` : 'Khi học xong một bài, xong chặng hay đạt điểm thi thử, bạn sẽ nhận được danh hiệu.'}</p>
             <div class="tt-count"><span class="bar"><i style="width:${L.length ? Math.round(got.length / L.length * 100) : 0}%"></i></span><span><b>${got.length}/${L.length}</b> danh hiệu</span></div></div></section>
         ${L.length ? '' : `<div class="card empty">${A.cam ? A.cam('think', 72) : ''}<p class="muted">Trung tâm chưa mở danh hiệu nào. Khi có, danh hiệu sẽ hiện ở đây.</p></div>`}
         ${got.length ? `<section class="stack" style="gap:10px"${not.length ? '' : ' data-tour-at="titles-grid"'}><h3 class="tt-h">Đã đạt <span class="muted">${got.length}</span></h3><div class="tt-grid">${got.map(card).join('')}</div></section>` : ''}
