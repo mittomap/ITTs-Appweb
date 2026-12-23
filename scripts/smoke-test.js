@@ -109,7 +109,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     }
     /* Nút Xếp hàng phòng này trên thẻ phòng: bấm là vào hàng chờ luôn (lỗi 16/12/2026: nút không làm gì khi ô câu hỏi thu gọn) */
     {
-      await p.goto('about:blank'); await p.goto(BASE + '#/'); await p.evaluate(() => { localStorage.setItem('itts-mq-force', 'open'); localStorage.removeItem('itts-mentor-q'); localStorage.setItem('itts-mq-consent', JSON.stringify({ at: Date.now(), v: 1 })); });
+      await p.goto('about:blank'); await p.goto(BASE + '#/'); await p.evaluate(() => { localStorage.setItem('itts-mq-force', 'open'); localStorage.removeItem('itts-mentor-q'); localStorage.setItem('itts-mq-consent', JSON.stringify({ at: Date.now(), v: 2 })); });
       await p.goto(BASE + '#/hoi-mentor'); await p.waitForTimeout(500);
       const go = await p.locator('.mq-rc-go').count();
       if (go) { await p.locator('.mq-rc-go').first().click(); await p.waitForTimeout(600); if (await p.locator('.dlg-back [data-dlg="1"]').count()) { await p.click('.dlg-back [data-dlg="1"]'); await p.waitForTimeout(400); } }

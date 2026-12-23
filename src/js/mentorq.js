@@ -197,8 +197,8 @@
   };
   /* Đồng ý gửi dữ liệu cho Mentor (luật BVDLCN, anh đồng ý 18/12/2026): tích một lần, lưu kèm thời điểm. Chưa đồng ý thì không gửi tên lên máy chủ */
   const CONSENT = 'itts-mq-consent';
-  const CONSENT_V = 2; /* bản câu chữ đồng ý đang hiện. 2 (23/12/2026): thêm mục tiêu, ngày thi. Ai đồng ý bản 1 thì vẫn dùng được, chỉ không gửi phần mới thêm (prof) */
-  const consentGet = () => { try { const v = JSON.parse(localStorage.getItem(CONSENT) || 'null'); return v || null; } catch (e) { return null; } };
+  const CONSENT_V = 2; /* đổi câu chữ đồng ý về nội dung thì tăng số này để hỏi lại. 2 (23/12/2026): thêm mục tiêu, ngày thi */
+  const consentGet = () => { try { const v = JSON.parse(localStorage.getItem(CONSENT) || 'null'); return v && (v.v || 1) >= CONSENT_V ? v : null; } catch (e) { return null; } };
   const consent = () => !!consentGet();
   const consentSet = (v) => { try { if (v) localStorage.setItem(CONSENT, JSON.stringify({ at: Date.now(), v: CONSENT_V })); else localStorage.removeItem(CONSENT); } catch (e) { /* bỏ qua */ } };
   const meName = () => { const p = (A.store && A.store.get().profile) || {}; return p.fullName || p.name || 'Bạn'; };
@@ -401,7 +401,7 @@
       const ownEx = [...new Set((A.COURSES || []).filter((x) => x && x.owned).map((x) => x.exam))];
       const tests = (st.tests || []).filter((t) => t.score10 != null).sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 3).map((t) => ({ n: String(t.title || '').slice(0, 60), s: Math.round(t.score10 * 10) / 10, d: String(t.date || '').slice(0, 10), k: String(t.skill || '') }));
       /* Mục tiêu: kỳ thi, đầu ra, ngày thi, tốc độ (bán theo đầu ra và tốc độ từ 23/12/2026), Mentor cần biết trước khi chữa bài */
-      const tf = A.targetField ? A.targetField(c ? c.exam : undefined) : null, xd = String((st.profile || {}).examDate || ''), sp = c && A.speedOf ? A.speedOf(c) : '', muc = tf && tf.exam && ((consentGet() || {}).v || 1) >= 2 ? { ex: tf.exam, g: tf.set ? String(tf.val) : '', d: xd >= today() ? xd : '', sp: sp ? ((((A.GOAL || {}).paceOptions || []).find((x) => x[0] === sp) || [])[1] || '') : '' } : null;
+      const tf = A.targetField ? A.targetField(c ? c.exam : undefined) : null, xd = String((st.profile || {}).examDate || ''), sp = c && A.speedOf ? A.speedOf(c) : '', muc = tf && tf.exam ? { ex: tf.exam, g: tf.set ? String(tf.val) : '', d: xd >= today() ? xd : '', sp: sp ? ((((A.GOAL || {}).paceOptions || []).find((x) => x[0] === sp) || [])[1] || '') : '' } : null;
       const od = A.passOdds ? A.passOdds() : null;
       const WT = A.weakTypes && A.QTYPES ? A.weakTypes() : [], weak = WT.filter((w) => w.ok && w.a < 0.7).slice(0, 3).map((w) => (A.QTYPES[w.t] || {}).name + ' ' + Math.round(w.a * 100) + '%');
       /* wt: [dạng, đúng, số câu gần đây, đủ dữ liệu] để Mentor xem điểm mạnh, yếu; hw: bài Mentor giao gần đây và kết quả */

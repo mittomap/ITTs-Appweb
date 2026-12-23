@@ -14,7 +14,7 @@ const doi = async (f, ms = 12000) => { const t = Date.now(); let v; while (Date.
     const may = require('./may-chu-gia')(), c = await b.newContext({ viewport: o.vp || { width: 1280, height: 900 }, permissions: ['microphone', 'camera'] }), log = []; const m = { may, c, log, tre: o.tre || (() => 0) };
     await may.noi(c);
     await c.route(/script\.google\.com/, async (r) => { const q = r.request(), a = new URLSearchParams(q.postData() || new URL(q.url()).search).get('action'); log.push(a); const t = m.tre(a); if (t < 0) return r.abort('internetdisconnected').catch(() => {}); if (t) await ngu(t); return r.fallback().catch(() => {}); });
-    await c.addInitScript((cu) => { try { ['itts-tour-off', 'itts-admin-tour-off'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('itts-mq-consent', JSON.stringify({ at: Date.now(), v: 1 }));
+    await c.addInitScript((cu) => { try { ['itts-tour-off', 'itts-admin-tour-off'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('itts-mq-consent', JSON.stringify({ at: Date.now(), v: 2 }));
       if (cu) localStorage.setItem('itts-mq-force', 'open'); /* như máy anh: từng bấm "xem như trong giờ" lúc chưa có máy chủ */ } catch (e) { /* bỏ qua */ } }, o.cu !== false);
     m.truc = () => may.post({ action: 'mentor_admin', key: KEY, live: 'p1', cid: 'may-mentor', by: 'Mentor Thử' });
     m.p = await c.newPage(); m.loi = []; m.p.on('pageerror', (e) => m.loi.push(e.message)); return m;

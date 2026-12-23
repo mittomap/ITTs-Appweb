@@ -20,7 +20,7 @@
     { id: 'pkg01', name: 'Khóa lẻ 6 tháng', sub: '1 khóa · trả một lần, tương đương {moiThang} mỗi tháng học', price: 490000, priceBy: { TOEIC: 790000 }, months: 6 },
     { id: 'pkg02', name: 'Khóa lẻ 12 tháng', sub: '1 khóa · trả một lần, tương đương {moiThang} mỗi tháng học · tiết kiệm {tietKiem}', price: 790000, priceBy: { TOEIC: 1190000 }, months: 12 },
     { id: 'full', name: 'Trọn bộ {kythi}', sub: 'Cả {n} khóa {kythi}, dùng chung một thời hạn · tặng {tangMentor} ngày Mentor định hướng và {tangModule} module tự chọn', price: 1290000, priceBy: { TOEIC: 1990000 }, months: 12, bundle: true, giftMentor: 1, giftModule: 1, best: true },
-    { id: 'fullm', name: 'Trọn bộ {kythi} + Mentor 3 tháng', sub: 'Trọn bộ {n} khóa kèm Mentor không giới hạn {thangMentor} tháng (hỏi bài, chữa bài ngắn khi gọi video), bắt đầu khi bạn cần', price: 1990000, priceBy: { TOEIC: 2690000 }, months: 12, bundle: true, mentorMonths: 3, giftMentor: 1, giftModule: 1 }
+    { id: 'fullm', name: 'Trọn bộ {kythi} + Mentor 3 tháng', sub: 'Trọn bộ {n} khóa kèm Mentor {thangMentor} tháng (hỏi bài, chữa bài ngắn khi gọi video), bắt đầu khi bạn cần', price: 1990000, priceBy: { TOEIC: 2690000 }, months: 12, bundle: true, mentorMonths: 3, giftMentor: 1, giftModule: 1 }
   ];
   /* Gói của bản cũ (trước 15/12): Combo Toàn diện pkg05, tên "App Tự học". Bản nháp / bản xuất bản cũ thì giữ giá Khóa lẻ, thay phần còn lại bằng bảng mới */
   A.APP_PLANS_DEF = JSON.parse(JSON.stringify(A.APP_PLANS));
@@ -315,7 +315,7 @@
   /* Giờ Mentor nhận gọi video, viết thành câu (trợ lý bé, popup giải thích gói); đang tắt thì trống */
   A.mentorHours = () => { const R = A.MENTOR_ROOM || {}, L = (R.slots || []).filter((s) => s.on !== false).map((s) => s.from + ' đến ' + s.to), D = R.days || []; return R.on === false || !L.length ? '' : L.join(' và ') + (D.length >= 7 ? ' mỗi ngày' : ', ' + D.map((d) => (d ? 'Thứ ' + (d + 1) : 'Chủ nhật')).join(', ')); };
   /* Buổi quà tặng kèm Trọn bộ (bản cũ chưa có cờ gift: giá 0đ, tên "Buổi Mentor định hướng...") */
-  A.mentorGift = (x) => !!(x && (x.gift || (!x.price && /^Buổi Mentor định hướng/.test(x.name || ''))));
+  A.mentorGift = (x) => !!(x && (x.gift || (!x.price && /^(Buổi|Ngày) Mentor định hướng/.test(x.name || ''))));
   A.mentor = () => {
     const st = store.get();
     /* Mentor mẫu chỉ có khi bật Tài khoản mẫu và tài khoản mẫu có VSTEP (demo chọn "chưa mua khóa" thì như tài khoản mới); tắt thì gỡ phần mẫu, giữ phần học viên tự mua */
@@ -398,7 +398,7 @@
   A.mentorLimits = () => {
     const L = limits().filter((x) => x.tab === 'mentor').map((x) => Object.assign({}, x, { act: /data-mentorstart/.test(x.act || '') ? x.act : '' }));
     /* Dải chip gọn: "Theo tháng · còn 17 ngày, đến 09/01", "Theo ngày · còn 2/5 ngày"; chi tiết (hạn, ngày cộng bù) nằm ở chú thích khi trỏ chuột */
-    const M = A.mentor(), val = (x) => (x.kind === 'mtb' ? (M.total ? 'còn ' + M.left + '/' + M.total + ' ngày' : 'chưa có ngày nào') : String(x.val).replace(/^Còn/, 'còn') + (x.kind === 'mtu' && M.uLeft > 0 ? ', đến ' + A.fmtDate(M.uEnd).slice(0, 5) : ''));
+    const M = A.mentor(), val = (x) => (x.kind === 'mtb' ? (M.total ? 'còn ' + M.left + '/' + M.total + ' ngày' : 'chưa có ngày nào') : String(x.val).replace(/^(Còn|Đã)/, (c) => c.toLowerCase()) + (x.kind === 'mtu' && M.uLeft > 0 ? ', đến ' + A.fmtDate(M.uEnd).slice(0, 5) : ''));
     return `<div class="mq-chips">${L.map((x) => `<span class="mq-chip${x.warn ? ' warn' : ''}" title="${String(x.sub).replace(/"/g, '&quot;')}"><b>${x.name.replace(/^Mentor /, '').replace(/^k/, 'K').replace(/^t/, 'T')}</b> · ${val(x)}${x.act || ''}</span>`).join('')}</div>`;
   };
   /* Lưới ô thời hạn: số cột theo số ô và bề ngang khung (5 ô: 5 cột khi rộng, 3 + 2 khi vừa) để không còn một ô nằm lẻ ở hàng cuối */
