@@ -59,6 +59,12 @@ const boChuThich = (s) => s.replace(/\/\*[\s\S]*?\*\//g, (x) => x.replace(/[^\n]
   for (const [id, a] of Object.entries(SH)) { if (a.some((x) => x.app && x.app !== 'index.html')) continue; const anh = CHUP[id], man = C.suaLuc(ROOT, [...new Set(a.flatMap((x) => C.fileCua(x.route || '#/')))]);
     if (anh && man && man > anh) cuAnh.push(`${id}: ảnh ${C.gio(anh)}, màn sửa ${C.gio(man)}`); }
   canh(cuAnh, 'ảnh Sổ tay mới bằng màn hình (ONLY=<mã> node scripts/guidebook/build.js để chụp lại)');
+  /* 6b. Ảnh, clip ở phần khách của app (màn mở đầu, Học thử): đêm 23/12 đổi "Buổi" thành "Bài" mà clip màn mở đầu vẫn chiếu "Buổi 1" */
+  { const G = path.join(ROOT, 'assets/gioi-thieu'); let J = {}; try { J = JSON.parse(fs.readFileSync(path.join(G, 'chup.json'), 'utf8')); } catch (e) { /* chưa có */ }
+    const mau = (t) => (/thi-thu/.test(t) ? '#/thi-thu' : /so-cau-sai/.test(t) ? '#/khoa-hoc/vstep-b1/so-cau-sai' : /lo-trinh/.test(t) ? '#/lo-trinh' : /video/.test(t) ? '#/toeic-450/buoi-1/phan-1/tvideo' : /tong-hop|luyen-tap/.test(t) ? '#/luyen-tap' : '#/khoa-hoc/aptis-b1/buoi-1');
+    const cu6 = Object.entries(J).map(([t, l]) => [t, l, C.suaLuc(ROOT, C.fileCua(mau(t)))]).filter(([, l, m]) => m && m > l).map(([t, l, m]) => `${t}: chụp ${C.gio(l)}, màn sửa ${C.gio(m)}`);
+    canh(cu6, 'ảnh, clip phần khách mới bằng màn hình (node scripts/anh-khach.js, node scripts/clip-khach.js <tên>)'); }
+
   /* 7. Phía web: app đổi mà web còn trỏ link cũ thì lỗi ở đây; giá, ảnh web chậm hơn app thì báo XEM (--chat: lỗi) */
   const kw = WEB && path.join(WEB, 'scripts/kiem-tra-dong-bo.js');
   /* CI chỉ cài Playwright ở repo app: chỉ cho phía web chỗ tìm, không thì mọi lượt CI đỏ */
