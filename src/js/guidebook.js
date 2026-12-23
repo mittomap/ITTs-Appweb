@@ -68,7 +68,7 @@
         <div class="gb-find"><input class="v-search" type="search" data-gbq data-gbbook="${esc(book)}" placeholder="Tìm trong sổ tay, ví dụ: gia hạn, câu sai…" aria-label="Tìm trong sổ tay" value="${esc(o.q || '')}">${print}</div>
         <div data-gbres>${o.q ? A.gbSearch(book, o.q, o.href) : ''}</div></section>
         <div class="gb-chs">${CH.map((c, ci) => { const t = c.pages.map((x) => shots(x)[0]).find(Boolean);
-          return `<section class="card gb-chc">${t ? `<img src="${esc(IMG() + t.img)}" alt="" loading="lazy" width="${t.w}" height="${t.h}">` : ''}<div><h3>${ci + 1}. ${esc(c.title)}</h3><ol>${c.pages.map((x) => `<li><a href="${esc(o.href(book, x.id))}"><span class="gb-no">${x._no}</span><span>${esc(fill(x.title))}</span></a></li>`).join('')}</ol></div></section>`; }).join('')}</div></div>`;
+          return `<section class="card gb-chc">${t ? `<div class="gb-thb"><img src="${esc(IMG() + t.img)}" alt="" loading="lazy" width="${t.w}" height="${t.h}"></div>` : ''}<div><h3>${ci + 1}. ${esc(c.title)}</h3><ol>${c.pages.map((x) => `<li><a href="${esc(o.href(book, x.id))}"><span class="gb-no">${x._no}</span><span>${esc(fill(x.title))}</span></a></li>`).join('')}</ol></div></section>`; }).join('')}</div></div>`;
     }
     const k = flat.indexOf(p), prev = flat[k - 1], next = flat[k + 1], open = o.open && o.open(p);
     return `<div class="gb">${grip()}${tabs}<div class="gb-two">${toc(p)}<article class="card gb-page" data-gbpage="${esc(p.id)}">

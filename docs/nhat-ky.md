@@ -5,6 +5,8 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 ## 23/12/2026
 
 - **Màn học bấm nhanh không nhảy câu:** lần bấm thứ hai rơi trúng nút vừa hiện (Tiếp tục, Phản ánh) thì bỏ qua; nút chuyển trang đứng yên, mẹo nằm dưới hàng nút; chấm xong câu hỏi không nhảy. Có bài kiểm mới. docs/10 mục 55.
+- **Form tư vấn mới (app, web):** ngày thi, giờ học là nút bấm thay thanh kéo; kết quả nêu số buổi, số giờ trước rồi tới 3 thẻ tốc độ; bài kiểm tra trình độ và khối thêm gói Mentor luôn thấy. docs/02 mục Mỗi tốc độ một chương trình riêng.
+- **Ảnh thu nhỏ màn app có khung điện thoại**, chụp lại cho đúng tiêu điểm: trang Học thử (mỗi kỳ thi một bộ ảnh, trước đó TOEIC hiện nhầm ảnh VSTEP), clip trang chủ khách, Sổ tay, ba bước ở trang chủ web. Sửa thanh đầu bài bị bóp hẹp trên điện thoại. docs/10 mục 55.
 - **Đường buổi học:** thẻ khóa hiện một hàng quanh buổi đang học, bấm +N thì mở đủ mọi buổi; rê hay chạm vào buổi có khung thông tin; Trang chủ, trang chặng, Tiến độ dùng đường nhỏ cùng kiểu. docs/02.
 - **Khuyến nghị tốc độ:** app, web gợi ý tốc độ theo ngày thi và giờ học, nêu tổng số giờ của chương trình; chưa kịp thì nêu số giờ ít nhất mỗi ngày và nút nhận mức đó, quá gần ngày thi thì khuyên dời. Mỗi tốc độ có câu hợp với nhu cầu nào. Còn chờ ACA: chương trình Nhanh cân bằng hơn, đầu vào lớp cấp tốc B1. docs/02.
 - **Sắp thi thì gợi ý cấp tốc:** khi còn khoảng 2 tháng mà lớp cấp tốc vẫn kịp, app và web gợi ý Cấp tốc, kèm học phí, đầu vào, số giờ mỗi ngày, và nói rõ khi tự học vẫn kịp.
