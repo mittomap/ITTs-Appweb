@@ -463,7 +463,7 @@
     const Z0 = zaloCur = { msg, topic, tab, saved: false, opened: o.opened };
     A.copyText(msg); /* chép sẵn nếu trình duyệt cho; bấm Mở Zalo sẽ chép lại */
     A.dialog({ cls: 'dlg-sm dlg-zalo', title: esc(o.title || CS.zaloTitle || 'Nhắn tư vấn viên qua Zalo'),
-      html: `<p class="muted">${esc(how)}</p><pre class="z-sum">${esc(msg)}</pre><div class="dlg-acts z-acts"><button type="button" class="btn b-o" data-zcopy>${esc(CS.zaloCopy || 'Chép lại')}</button><a class="btn b-r" href="https://zalo.me/${esc(num)}" target="_blank" rel="noopener" data-zopen>${A.icon.chat ? A.icon.chat(18) + ' ' : ''}${esc(CS.zaloOpen || 'Mở Zalo')}</a></div>` }).then(() => { if (!Z0.saved && o.closed) o.closed(); });
+      html: `<p class="muted">${esc(how)}</p><pre class="z-sum">${esc(msg)}</pre><div class="dlg-acts z-acts"><button type="button" class="btn b-o" data-zcopy>${esc(CS.zaloCopy || 'Chép lại')}</button><a class="btn b-r" href="https://zalo.me/${esc(num)}" target="_blank" rel="noopener" data-zopen>${A.icon.zalo ? A.icon.zalo(18) + ' ' : ''}${esc(CS.zaloOpen || 'Mở Zalo')}</a></div>` }).then(() => { if (!Z0.saved && o.closed) o.closed(); });
     return msg;
   };
 
@@ -561,7 +561,7 @@
       el.innerHTML = body();
       document.querySelectorAll('[data-shoptab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.shoptab === cur));
       const ok = document.querySelector('.dlg [data-dlg="1"]'), c = cart();
-      if (ok) { ok.disabled = !consult && !c; ok.textContent = consult ? (ZL ? CS.zaloBtn || 'Nhắn Zalo tư vấn' : CS.ok || 'Gửi yêu cầu tư vấn') : c ? 'Tiếp tục · ' + A.money(c.price) : 'Tiếp tục' /* màn sau còn xem lại đơn rồi mới trả tiền */; }
+      if (ok) { ok.disabled = !consult && !c; const okT = consult ? (ZL ? CS.zaloBtn || 'Nhắn Zalo tư vấn' : CS.ok || 'Gửi yêu cầu tư vấn') : c ? 'Tiếp tục · ' + A.money(c.price) : 'Tiếp tục' /* màn sau còn xem lại đơn rồi mới trả tiền */; ok.innerHTML = (consult && ZL ? A.icon.zalo(18) + ' ' : '') + A.esc(okT); }
     };
     const onChange = (e) => {
       if (e.target.dataset && e.target.dataset.gr === 'shm') { const st = e.target.dataset.stops.split(',').map(Number); pickOf.app = 'mo:' + st[+e.target.value]; consult = false; return paint(); }

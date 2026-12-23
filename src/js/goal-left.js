@@ -8,7 +8,7 @@
   A.goalLeft = (R) => {
     if (!R || !R.ok || R.cls || R.done || !A.packTerm) return null;
     const T = A.packTerm(R.exam) || {};
-    if (!T.has) { const own = A.account().items.map((x) => (A.findCourse(x.cid) || {}).exam).find((ex) => ex && !A.packSame(ex, R.exam)); if (!own) return null;
+    if (!T.has && !T.end) { const own = A.account().items.map((x) => (A.findCourse(x.cid) || {}).exam).find((ex) => ex && !A.packSame(ex, R.exam)); if (!own) return null;
       return { st: 'khac', du: false, conNgay: 0, canNgay: 0, thieuNgay: 0, thang: 0, gio: 0, nhanh: '', cau: A.goalLeftTx('khac', { kythi: R.exam, goi: A.packName(own) }) }; }
     const con = Math.max(0, Math.round(+T.left || 0)), can = Math.max(1, Math.round(+R.needD || (R.ownW || R.weeks) * 7)), thieu = Math.max(0, can - con);
     let thang = 0; if (thieu) { thang = 1; while (thang < 12 && A.moDays(thang) + con < can) thang++; }

@@ -126,7 +126,7 @@
         <button class="as-ic as-new" data-as="new" aria-label="${esc(T('again'))}" title="${esc(T('again'))}">${A.icon.redo(18)}</button><button class="as-ic" data-as="x" aria-label="Đóng">${A.icon.x(20)}</button></header>
       <div class="as-log" role="log" aria-live="polite" tabindex="0"></div>
       <form class="as-form"><textarea rows="1" maxlength="300" enterkeyhint="send" placeholder="${esc(T('ph'))}" aria-label="${esc(T('ph'))}"></textarea><button class="as-send" type="submit" aria-label="${esc(T('send'))}">${A.icon.next(20)}</button></form>
-      <footer class="as-foot"><small>${esc(T('note'))}</small><button data-as="zalo">${A.icon.chat(16)}${esc(T('human'))}</button></footer></section>`;
+      <footer class="as-foot"><small>${esc(T('note'))}</small><button data-as="zalo">${A.icon.zalo(16)}${esc(T('human'))}</button></footer></section>`;
     document.body.appendChild(el); document.documentElement.classList.add('as-open'); kbd(); paint(); if (phone() && A.backLayer) nha = A.backLayer(shut); /* điện thoại: khung chat che cả màn, nút Quay lại đóng khung */
     const t = el.querySelector('textarea');
     el.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); const v = t.value; if (busy || !v.trim()) return; t.value = ''; fit(t); ask(v); });

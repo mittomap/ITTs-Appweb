@@ -33,6 +33,12 @@ const timBo = () => {
   document.querySelectorAll('input[type=range]').forEach((e) => { if (!hien(e) || e.closest(ngoai)) return; const n = out.length; e.setAttribute('data-bc', n); out.push({ n, ten: 'thanh kéo ' + (e.id || e.getAttribute('aria-label') || ''), keo: 1, chu: '' }); });
   return out;
 };
+/* Hai nút đứng cạnh nhau trên một hàng mà cao khác nhau hoặc lệch hàng (anh 23/12/2026: "Vào học" cao hơn "Nhắn Zalo tư vấn"). Nút dạng chữ (b-link) không tính */
+const nutLech = () => { const O = [], hop = new Set(), S = '.btn:not(.b-link):not(.btn-link),.qtr-btn,.st-btn'; document.querySelectorAll(S).forEach((b) => { const k = b.parentElement; if (!k || hop.has(k)) return; hop.add(k);
+  const L = [...k.children].filter((x) => x.matches(S) && !x.matches('[class*=icon],.ib')).map((x) => [x, x.getBoundingClientRect()]).filter(([x, r]) => r.width > 20 && r.height > 12 && getComputedStyle(x).visibility !== 'hidden');
+  for (let i = 1; i < L.length; i++) { const [x, a] = L[i - 1], [y, c] = L[i]; if (Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) < 8) continue; const dh = Math.abs(a.height - c.height), dt = Math.abs((a.top + a.bottom) - (c.top + c.bottom)) / 2;
+    if (dh > 2 || dt > 2) { O.push({ ten: '.' + String(k.className).trim().split(/\s+/).slice(0, 2).join('.'), chu: x.innerText.trim().slice(0, 30) + ' (' + Math.round(a.height) + ') | ' + y.innerText.trim().slice(0, 30) + ' (' + Math.round(c.height) + ')', l: x.innerText.trim().slice(0, 24) + ' / ' + y.innerText.trim().slice(0, 24) }); break; } } });
+  return O; };
 /* Mọi mẩu chữ đang có và chỗ của nó (tính theo trang) */
 const doc = (n) => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), O = []; let t; const K0 = document.querySelector(`[data-bc="${n}"]`), K = K0 && (K0.closest('.gl-sl') || K0); /* con số ngay trên thanh kéo là của chính thanh đó */
   while ((t = w.nextNode())) { const s = t.nodeValue.trim(), p = t.parentElement; if (!s || !p || (K && K.contains(p)) || p.closest('script,style,noscript,nav,header,footer,aside,.vh,.toast,.bubble,.dlg-back,[data-hub],#buddy,.tabbar,.side,.topbar')) continue; const r = document.createRange(); r.selectNodeContents(t); const a = r.getBoundingClientRect(); if (a.width < 2 || a.height < 2) continue; O.push([s, Math.round(a.left), Math.round(a.top + scrollY), Math.round(a.right), Math.round(a.bottom + scrollY), parseFloat(getComputedStyle(p).fontSize)]); }
@@ -71,6 +77,8 @@ const soSanh = (a, b) => { /* chữ mới có ở bản sau (chỗ + chữ) mà 
       await m.den(h).catch(() => {}); const ten = (h.replace(/[#/?=]+/g, '_').replace(/^_|_$/g, '') || 'dau').slice(0, 70);
       if (ANH) { const d = path.join(ANH, ai, co); fs.mkdirSync(d, { recursive: true }); await p.screenshot({ path: path.join(d, ten + '.jpg'), type: 'jpeg', quality: 70 }).catch(() => {}); if (process.env.CA) await p.screenshot({ path: path.join(d, ten + '.ca.jpg'), type: 'jpeg', quality: 60, fullPage: true }).catch(() => {}); }
       if (process.env.CHICHUP) continue;
+      for (const n of await p.evaluate(nutLech).catch(() => [])) KQ.push({ ai, co, h, ten: n.ten, chu: n.chu, l: 'nút lệch: ' + n.l });
+      if (process.env.NUT) continue; /* NUT=1: chỉ soi cặp nút, không bấm thử */
       const L = await p.evaluate(timBo); 
       for (const x of L.slice(0, 12)) {
         if (x.n) { await m.den(h); await p.evaluate(timBo); } const el = p.locator(`[data-bc="${x.n}"]`).first(); if (!await el.count()) continue; await el.scrollIntoViewIfNeeded().catch(() => {}); await p.waitForTimeout(80);
@@ -87,7 +95,7 @@ const soSanh = (a, b) => { /* chữ mới có ở bản sau (chỗ + chữ) mà 
   const V = []; for (const ai of viec) for (const co of Object.keys(CO)) if (!COO || COO.split(',').includes(co)) { const T = TRANG.get(ai), k = 14; for (let i = 0; i < T.length; i += k) V.push([ai, co, T.slice(i, i + k)]); }
   await cho(V, 5, ([a, c, t]) => soi(a, c, t));
   await b.close();
-  const gop = new Map(); KQ.forEach((k) => { if (BO_QUA.some((q) => q.ten === k.ten && (!q.h || q.h.test(k.h)))) return; const id = k.ten + '|' + k.l.split(':')[0]; const g = gop.get(id) || gop.set(id, { k, o: new Set() }).get(id); g.o.add(`${k.ai}/${k.co} ${k.h || '/'}`); });
+  const gop = new Map(); KQ.forEach((k) => { if (BO_QUA.some((q) => q.ten === k.ten && (!q.h || q.h.test(k.h)))) return; const id = k.ten + '|' + (/^nút lệch/.test(k.l) ? k.chu.replace(/\d+/g, '') : k.l.split(':')[0]); const g = gop.get(id) || gop.set(id, { k, o: new Set() }).get(id); g.o.add(`${k.ai}/${k.co} ${k.h || '/'}`); });
   for (const { k, o } of gop.values()) console.log(`LỖI ${k.l}\n    bộ ${k.ten} [${k.chu}]\n    ở ${[...o].slice(0, 5).join(' · ')}${o.size > 5 ? ` và ${o.size - 5} chỗ nữa` : ''}`);
   console.log([...TRANG].map(([a, t]) => `${a} ${t.length} trang`).join(', ') + ` · bấm thử ${soBo} bộ lựa chọn · ${gop.size} loại lỗi`); process.exit(gop.size ? 1 : 0);
 })();
