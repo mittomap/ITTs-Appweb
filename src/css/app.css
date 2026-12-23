@@ -5083,6 +5083,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 @media (prefers-reduced-motion:no-preference){.rd-tip.ra{animation:rdTip .16s ease-out}}@keyframes rdTip{from{opacity:0;transform:translateY(5px)}}
 @media (prefers-reduced-motion:reduce){.rd-sl{transition:none}}
 /* Thanh tư vấn ghim ngay dưới thanh đầu trang (anh 23/12/2026: "treo lên luôn để luôn thấy"): một dòng, dưới lớp thanh đầu trang và khung thông tin buổi. Màn quá thấp (điện thoại nằm ngang) thì không ghim */
+.g-own-sh{display:flex;gap:8px;align-items:center;margin:12px 0 0;padding:9px 12px;border-radius:12px;background:var(--card);font-size:14px;color:var(--ink2)}.g-own-sh svg{flex:none}
 .gn-note{background:var(--card);padding:8px 8px 8px 14px;position:sticky;top:65px;z-index:4;box-shadow:0 6px 18px rgba(18,21,28,.07)}.gn-note .exp-ic{color:var(--ac)}
 .gn-note p{display:flex;align-items:baseline;gap:4px 12px;min-width:0}.gn-note p b{flex:none}.gn-note p span{font-size:14.5px;color:var(--ink2);min-width:0}
 @media (min-width:760px){.gn-note p{flex:0 1 auto;margin-right:8px}} /* nút đứng ngay sau câu hỏi, không dạt ra mép phải */

@@ -150,7 +150,7 @@
           I('Còn sai, đã xong', 'Mục Còn sai là những câu cần làm lại. Câu bạn đã làm đúng hoặc đã hiểu thì chuyển sang mục Đã xong.', 'text:Còn sai'),
           I('Lọc theo phần', 'Chỉ xem câu sai của một phần như Vocabulary hay Grammar. Hàng này hiện khi bạn có câu sai ở nhiều phần.', ''),
           I('Bạn chọn và đáp án', 'Câu trả lời của bạn (gạch đỏ) và đáp án đúng kèm giải thích.', 'text:Đáp án'),
-          I('Làm lại, Đã hiểu, Hỏi Mentor câu này', 'Bạn bấm Làm lại câu này để thử lại, bấm Đã hiểu nếu đọc giải thích là đủ, hoặc bấm Hỏi Mentor câu này khi còn thắc mắc.', 'text:Làm lại câu này')
+          I('Làm lại, Đã hiểu, Hỏi Mentor câu này', 'Bạn bấm Làm lại để thử lại, bấm Đã hiểu nếu đọc giải thích là đủ, hoặc bấm Hỏi Mentor câu này khi còn thắc mắc.', 'css:[data-tour-at="ws-redo"]')
         ], 'Bạn cũng mở được sổ này bằng nút Sổ câu sai ở trang khóa học, Luyện tập và Thi thử.', '#/khoa-hoc/vstep-b1/so-cau-sai'),
 
       P(H, 'Luyện tập', 'luyen-tap', 'Trang Luyện tập',

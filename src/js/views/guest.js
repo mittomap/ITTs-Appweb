@@ -324,7 +324,7 @@
     return `<section class="gx-open gx-bleed${done ? ' is-done' : ''}" aria-labelledby="gx-open-h"><div class="gx-in gx-og">
       <div class="gx-ohost">
         <div class="gx-eb">${esc(U('gxOpenTop', 'Luyện thi {ds}', { ds: XS.join(' · ') }))}</div>
-        <h1 id="gx-open-h" class="gx-h1">${esc(U('gxOpenH', 'Học từng bài học, có bé kèm từng câu'))}</h1>
+        <h1 id="gx-open-h" class="gx-h1">${esc(U('gxOpenH', 'Học từng bài, có bé kèm từng câu'))}</h1>
         <p class="gx-olead"><span class="gx-ol-l">${esc(U('gxOpenLead', 'Bài học, đề thi thử, sổ câu sai trong một app. Chọn kỳ thi, mức cần đạt, mức đang có là biết bạn cần học bao lâu, hết bao nhiêu.'))}</span><span class="gx-ol-s">${esc(U('gxOpenLeadM', 'Bài học, thi thử, sổ câu sai trong một app.'))}</span></p>
         ${card}
         ${cont ? `<div class="gx-ofoot">${cont}</div>` : ''}

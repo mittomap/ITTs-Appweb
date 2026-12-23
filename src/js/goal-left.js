@@ -17,6 +17,6 @@
     const gio = thieu && tuan > 0 ? stops.find((h) => Math.ceil(tong / (h * du) - 1e-9) <= tuan) || 0 : 0;
     const tre = +R.W > 0 && (R.ownW || R.weeks) > +R.W; /* xong sau ngày thi: chọn đủ giờ hoặc dời ngày thi trước, chưa vội nói đủ hạn hay mời gia hạn */
     const st = !con ? 'het' : thieu ? 'thieu' : 'du', V = { con, can, thieu, thang, kythi: R.exam, gio: gio ? A.goalHm(gio) : '' };
-    return { st, du: st === 'du', conNgay: con, canNgay: can, thieuNgay: thieu, thang, gio, tre, cau: A.goalLeftTx(tre && st !== 'het' ? 'tre' : st, V), nhanh: gio && !tre ? A.goalLeftTx('nhanh', V) : '' };
+    return { st, du: st === 'du', conNgay: con, canNgay: can, thieuNgay: thieu, thang, gio, tre, cau: A.goalLeftTx(tre && st !== 'het' ? (con < +R.W * 7 ? 'treHan' : 'tre') : st, V), nhanh: gio && !tre ? A.goalLeftTx('nhanh', V) : '' };
   };
 })(window.App);
