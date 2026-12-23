@@ -55,6 +55,10 @@
     const ok = have > 0 && N.buy ? f('moFitUnlock', '{thang} tháng mở cả lộ trình, cộng sau {ngay} ngày bạn còn hạn, đủ cho lộ trình {tuan} tuần của bạn.', V) : have > 0 ? f('moFitOkHave', '{thang} tháng, cộng với {ngay} ngày bạn còn hạn, vừa với lộ trình {tuan} tuần của bạn (học {gio} mỗi ngày).', V) : f('moFitOk', '{thang} tháng vừa với lộ trình {tuan} tuần của bạn (học {gio} mỗi ngày).', V);
     return ok + (N.W && N.W * 7 - days >= 30 ? ' ' + f('moFitExam', 'Gói hết hạn trước ngày thi khoảng {truoc} tháng; bạn gia hạn sau nếu muốn ôn sát ngày thi.', V) : ''); };
   A.moTier = () => String((A.UI_TEXT || {}).moTier || 'Chưa biết cần mấy tháng? Trả lời vài câu tư vấn, app gợi ý số tháng theo lộ trình của bạn.');
+  /* Kỳ thi đang mở dần bài: nói rõ hiện có bao nhiêu buổi ở chỗ có giá (Học phí, Thanh toán) */
+  A.openNote = (exam) => (A.termByOpen(exam) ? String((A.UI_TEXT || {}).gxGetOpen || 'Bài đang mở dần, hiện có {n} buổi.').replace('{n}', (A.pathOf(exam) || []).reduce((n, id) => n + A.sessionsOf(id).length, 0)) : '');
+  /* Câu trên kèm lối sang tư vấn: dùng ở Thanh toán, Mua thêm khi chưa có lộ trình của kỳ thi đó */
+  A.moTierH = (exam) => esc(A.moTier()) + (A.url.goal ? ` <a href="${A.url.goal(exam)}">${esc(A.auth && A.auth.guest ? (A.UI_TEXT || {}).gNavFind || 'Tư vấn lộ trình' : (A.UI_TEXT || {}).shopGoalLink || 'Tư vấn đạt mục tiêu')}</a>` : '');
   A.planOf = (id, exam) => /^mo:\d+$/.test(id) ? A.monthPlan(+id.slice(3), exam) : /^afi:/.test(id) ? (A.afiPlan ? A.afiPlan(id, exam) : undefined) /* mức tài trợ thành viên, src/js/afi.js */ : A.planFor((A.APP_PLANS || []).find((p) => p.id === id), exam);
   A.coursePlans = (exam) => (A.APP_PLANS || []).filter((p) => !p.bundle && !p.mentorMonths).map((p) => A.planFor(p, exam));
   A.bundlePlans = (exam) => (A.APP_PLANS || []).filter((p) => p.bundle).map((p) => A.planFor(p, exam));
@@ -522,7 +526,7 @@
       const pr = (m) => (((A.orderCalc && A.orderCalc({ items: [{ cid, plan: 'mo:' + m }] }).lines) || [])[0] || A.monthPlan(m, ex)).price;
       A.glFmt.shm = (m) => m + ' tháng · ' + A.money(pr(m));
       const marks = A.moMarks(PL.map((p, i) => i + 1));
-      return `<div class="sh-mo">${A.glSlider('shm', PL.map((p, i) => i + 1), n, A.glFmt.shm, 'Số tháng', marks, null)}${(() => { const N = conLai(A.moNeed(ex)), t = A.moFit(n, N); return `<p class="sh-mo-fit">${esc(t || A.moTier())}</p>`; })()}</div>`; };
+      return `<div class="sh-mo">${A.glSlider('shm', PL.map((p, i) => i + 1), n, A.glFmt.shm, 'Số tháng', marks, null)}${(() => { const N = conLai(A.moNeed(ex)), t = A.moFit(n, N); return `<p class="sh-mo-fit">${esc(t) || A.moTierH(ex)}</p>`; })()}</div>`; };
     function body() {
       let list;
       if (cur === 'app') { const PL = appPlans(); if (!PL.some((p) => p.id === pickOf.app)) pickOf.app = ((A.monthsOn() && PL.find((p) => p.id === 'mo:' + (renewM() || moSan()))) || PL[0] || {}).id; /* đặt sẵn số tháng theo lộ trình đã tư vấn; không biết cần bao nhiêu, hoặc hạn đang có đã đủ, thì để 1 tháng */
