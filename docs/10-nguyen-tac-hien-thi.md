@@ -314,6 +314,9 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 | Trong phòng | Còn 1 phút | `tWarn`, ở lâu (`toastLongSecs`); đồng hồ lượt cũng chuyển màu cảnh báo | Bóng cảnh báo |
 | Bỏ lỡ lượt | Vào muộn được nhận / không nhận | `lateOk` / `lateNo` | Bóng |
 | Bất kỳ | Mentor giao bài, để lại lời dặn | `hwNew`, `tipNew` kèm nút Xem | Thẻ thông tin |
+| Mở trang | Máy chủ chậm quá 12 giây, mất mạng | `offT`, `offS` + Thử lại, tự hỏi lại. Không bao giờ hiện hàng chờ mẫu thay cho hàng chờ thật (23/12/2026) | Cả thẻ |
+| Đang chờ, đang xem phòng | Mất kết nối quá 15 giây | `netOld` ngay trên thẻ phòng | Dòng vàng |
+| Bất kỳ | Có câu trả lời mới / câu hỏi quá hẹn | `noteAns` / `noteLate` kèm nút đưa xuống câu hỏi. Phòng Mentor luôn đứng trên câu hỏi cũ, không đảo chỗ theo trạng thái (anh 23/12/2026) | Một dòng trên thẻ phòng |
 | Bất kỳ | Máy chủ trả lỗi có chữ | chữ lỗi của máy chủ | Bóng lỗi |
 
 ## 25. Tự lưu nháp (17/12/2026, anh: "ghi chú dở sao ko tự lưu luôn", "chọn đường tối ưu")

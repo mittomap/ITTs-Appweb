@@ -1307,7 +1307,7 @@
         ${PORTAL ? '' : `<label class="mqc-name"><span>Tên học viên thấy</span><input id="mq-by" class="qtr-in" maxlength="60" placeholder="Thầy Danh" value="${esc(myBy)}"></label>`}
         <button class="qtr-btn pri mqc-go" data-a="mqgo" ${can ? '' : 'disabled'}>${A.icon && A.icon.video ? A.icon.video(20) : ''} Vào trực</button>
         ${mqShiftNote()}${mqOffNote()}
-        <p class="qtr-mute mqc-hint">${!R.length ? esc(A.mq.tx(PORTAL ? 'mpNoZoom' : 'mpNoZoomQt')) : !free.length ? esc(A.mq.tx('mpFullShort')) : !demo && !live ? 'Đang kết nối máy chủ…' : !demo && !key ? 'Nhập mật khẩu máy chủ ở trên để vào trực.' : 'App tự vào phòng còn trống và mở phòng Mentor ngay trong trang.'}</p>
+        <p class="qtr-mute mqc-hint">${!R.length ? esc(A.mq.tx(PORTAL ? 'mpNoZoom' : 'mpNoZoomQt')) : !free.length ? esc(A.mq.tx('mpFullShort')) : !demo && !live ? (A.mq.srv() === 'off' ? 'Chưa nối được máy chủ Mentor. Trang tự thử lại.' : 'Đang kết nối máy chủ…') : !demo && !key ? 'Nhập mật khẩu máy chủ ở trên để vào trực.' : 'App tự vào phòng còn trống và mở phòng Mentor ngay trong trang.'}</p>
         ${roomsList}${devLine}</section>`;
     }
     const r = mineR, L = A.mq.liveBy(r.id), next = wait.filter((e) => A.mq.fits(e, r)); /* gồm cả người chọn phòng vừa hết ca: trước đây bị bỏ sót nên phòng còn lại không đổ chuông, không mở, học viên chờ mãi (22/12/2026) */
