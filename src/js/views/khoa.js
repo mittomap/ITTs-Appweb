@@ -26,6 +26,9 @@
   /* Bài học thử còn chưa làm của chặng chưa có quyền học */
   const thu = (c) => (on(c) ? null : A.sessionsOf(c.id).find((s) => A.sessionOpen(c.id, s.id) && !A.sessionStats(s).done));
 
+  let bacGo = null; /* của trang khóa đang mở; nghe ở document vì khung trang có thể được vẽ lại khi gói tải sau về tới */
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[data-ckgo]'), h = a && document.querySelector(`button[data-ck="${CSS.escape(a.dataset.ckgo)}"]`); if (h && bacGo && !e.ctrlKey && !e.metaKey && !e.shiftKey) bacGo(e, a, h); });
+
   A.views.course = (id) => {
     const exId = A.examList().find((e) => e.toLowerCase() === id), c0 = exId ? A.examCur(exId) || (A.planned && A.findCourse(A.planned().cid)) || A.trialCourse(exId) : A.findCourse(id);
     if (!c0 || (c0.altOf && !c0.owned && !A.curReady(c0) && !soan())) return A.views.notFound();
@@ -79,7 +82,7 @@
     const thang = () => `<div class="card pad stack"><p class="muted">Mỗi kỹ năng chấm thang 10, điểm tổng là trung bình 4 kỹ năng (làm tròn 0,5).</p><div class="levels">${A.VSTEP_LEVELS.map((l) => `<div class="level"><small>${l.band}</small><b>${l.level}</b><small>${l.note}</small></div>`).join('')}</div></div>`;
 
     /* Bậc thang ở đầu trang: mở tại chỗ như bấm tên chặng, không thêm bước Quay lại. Đang ở thẻ khác hoặc mở thẻ trình duyệt mới thì đi như liên kết thường */
-    const bac = (e) => { const a = e.target.closest && e.target.closest('a[data-ckgo]'), h = a && document.querySelector(`button[data-ck="${CSS.escape(a.dataset.ckgo)}"]`); if (!h || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (mo === a.dataset.ckgo) toi(mo, true); else h.click(); };
+    bacGo = (e, a, h) => { e.preventDefault(); if (mo === a.dataset.ckgo) toi(mo, true); else h.click(); };
 
     /* Đưa hàng tên chặng lên ngay dưới thanh trên cùng */
     const toi = (cid, em) => { const e = document.querySelector(`[data-ckid="${CSS.escape(cid)}"]`), bar = document.querySelector('.topbar'); if (!e) return; const y = Math.max(0, scrollY + e.getBoundingClientRect().top - (bar ? bar.getBoundingClientRect().bottom : 0) - 8);
@@ -87,11 +90,11 @@
     return {
       title: ten, crumb: ['#/khoa-hoc', khach() ? esc(U('gNavFee')) : 'Khóa học'], edit: () => '#/soan/khoa-hoc/' + (mo || last), path: () => A.url.course(mo || last),
       /* Vào bằng link của chặng khác chặng đang học: cuộn tới chặng đó. Bấm Quay lại thì app đã trả chỗ cuộn cũ, để yên */
-      mount() { const v = document.getElementById('view'); if (v) v.onclick = bac; const C = cur(), dau = C ? C.id : (L()[0] || {}).id; if (mo === dau || (hoi && exId)) return; setTimeout(() => { const e = mo && document.querySelector(`[data-ckid="${CSS.escape(mo)}"]`); if (scrollY > 4 || !e || (!C && e.getBoundingClientRect().top < innerHeight * 0.65)) return; /* chưa mua: chặng đã thấy trên màn thì giữ giá ở đầu trang */ toi(mo); if (e) { e.classList.add('toi'); setTimeout(() => e.classList.remove('toi'), 1800); } }, 0); },
+      mount() { const C = cur(), dau = C ? C.id : (L()[0] || {}).id; if (mo === dau || (hoi && exId)) return; setTimeout(() => { const e = mo && document.querySelector(`[data-ckid="${CSS.escape(mo)}"]`); if (scrollY > 4 || !e || (!C && e.getBoundingClientRect().top < innerHeight * 0.65)) return; /* chưa mua: chặng đã thấy trên màn thì giữ giá ở đầu trang */ toi(mo); if (e) { e.classList.add('toi'); setTimeout(() => e.classList.remove('toi'), 1800); } }, 0); },
       html() {
         const need = A.startNeed && A.startNeed(ex); if (hoi && !need) mo = last = (A.examCur(ex) || c0).id; hoi = need; /* vừa chọn chặng bắt đầu: mở chặng đó */
         const C = cur(), S = L(), tabs = [['all', U('ckTab')]].concat(FM.length ? [['format', 'Cấu trúc đề']] : [], ex === 'VSTEP' ? [['levels', 'Thang điểm']] : []);
-        return `${!S.some((c) => c.owned) && A.afiNote ? A.afiNote(ex) : ''}${hoi ? A.startAsk(ex) : C ? heroHoc(C) : heroKhoa()}
+        return `${!S.some((c) => c.owned) && A.afiNote ? A.afiNote(ex) : ''}${hoi ? A.startAsk(ex, 1) : C ? heroHoc(C) : heroKhoa()}
         ${tabs.length > 1 ? `<div class="row c-tabs"><div class="filters" role="group" aria-label="Mục" data-tour-at="course-tabs">${tabs.map((t) => `<button data-filter="${t[0]}" aria-pressed="${tab === t[0]}">${esc(t[1])}</button>`).join('')}</div></div>` : ''}
         ${tab === 'format' ? cauTruc() : tab === 'levels' ? thang() : `<div class="kc" data-tour-at="stages">${S.map((c) => hang(c, C)).join('')}</div>`}`;
       },

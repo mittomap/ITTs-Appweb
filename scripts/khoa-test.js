@@ -1,6 +1,6 @@
 /* Trang khóa: mọi chặng của một kỳ thi trên một trang (src/js/views/khoa.js, cột danh sách bài trong views/lesson.js).
    Chặng đang học mở sẵn, chặng khác thu gọn; link của chặng nào mở đúng chặng đó; quyền vào bài không đổi. Máy tính và điện thoại.
-   Chạy: python3 scripts/may-chu.py & node scripts/khoa-test.js   (~20 giây; smoke-test.js tự gọi). Không gọi máy chủ thật. */
+   Chạy: python3 scripts/may-chu.py & node scripts/khoa-test.js   (~30 giây; smoke-test.js tự gọi). Không gọi máy chủ thật. */
 const { chromium } = require('playwright');
 const B = process.env.BASE || 'http://localhost:8765/index.html', DAY = 864e5;
 const VA = ['vstep-a2', 'vstep-b1', 'vstep-b2', 'aptis-a2', 'aptis-b1', 'aptis-b2'];
@@ -34,7 +34,7 @@ let fail = 0; const say = (ok, t) => { if (!ok) fail++; console.log((ok ? 'OK  '
     const q = await p.evaluate((d) => { const A = App, S = A.sessionsOf(d); return [A.sessionOpen(d, S[1].id), A.courseAccess(d)]; }, duoi); co(q[0] === (who === 'đang học' || who === 'chưa chọn chặng'), `quyền vào bài 2 của B2 giữ nguyên (${q})`);
     if (who === 'đang học') {
       await to('#/khoa-hoc/aptis'); v = await xem(); co(v.mo.join() === 'aptis-b1' && v.at === '#/khoa-hoc/aptis-b1', 'link /khoa-hoc/aptis mở chặng đang học');
-      /* bậc thang ở đầu trang dẫn tới chặng */ const h0 = await p.evaluate(() => history.length); if (w < 700) { co(!(await p.locator('.hz-stair').isVisible()), 'điện thoại: không lặp bậc thang trên danh sách chặng'); await p.click('[data-ck=aptis-b2]'); } else await p.click(`.hz-stair a[href$="aptis-b2"]`); await p.waitForTimeout(300); v = await xem(); co(v.mo.join() === 'aptis-b2' && v.top - v.bar < 30 && await p.evaluate(() => history.length) === h0, 'bấm bậc thang: tới đúng chặng, không thêm bước Quay lại');
+      /* bậc thang ở đầu trang dẫn tới chặng */ const h0 = await p.evaluate(() => history.length); if (w < 700) { co(!(await p.locator('.hz-stair').isVisible()), 'điện thoại: không lặp bậc thang trên danh sách chặng'); await p.click('[data-ck=aptis-b2]'); } else await p.click(`.hz-stair a[href$="aptis-b2"]`); await p.waitForTimeout(300); v = await xem(); co(v.mo.join() === 'aptis-b2' && v.top - v.bar < 30 && await p.evaluate(() => history.length) === h0, `bấm bậc thang: tới đúng chặng, không thêm bước Quay lại (${v.mo}, cách ${Math.round(v.top - v.bar)}, lịch sử ${h0} → ${await p.evaluate(() => history.length)})`);
       /* vào bài rồi quay lại: đúng chặng, đúng chỗ */
       await p.evaluate(() => scrollBy(0, 200)); await p.waitForTimeout(100); const y1 = (await xem()).y; await p.evaluate(() => { document.querySelector('.kc-s.mo .sess-row a').click(); }); await p.waitForSelector('.lesson, #full'); await p.waitForTimeout(500); await p.goBack(); await p.waitForSelector('.kc-s'); await p.waitForTimeout(400); v = await xem(); co(v.mo.join() === 'aptis-b2' && Math.abs(v.y - y1) < 60, `vào bài rồi quay lại: đúng chặng, đúng chỗ cuộn (${y1} → ${v.y})`);
       /* đang học tới bài 9: danh sách bắt đầu ngay trước bài đó, có nút xem các bài trước */
