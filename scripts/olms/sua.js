@@ -307,6 +307,8 @@ module.exports = (R, log) => {
   });
   /* App ghi ô đáp án bằng chữ hoa: lệnh "(a, b hoặc c)" viết hoa theo */
   Object.keys(R).forEach((c) => walk(R[c], (x) => x.replace(/\(a, b (hoặc|hay) c\)/g, '(A, B $1 C)').replace(/\(a hoặc b\)/g, '(A hoặc B)').replace(/Chọn a hoặc b\./g, 'Chọn A hoặc B.')));
+  /* Bước cuối: câu nghe lẻ cùng yêu cầu đứng liền nhau thì gộp vào một trang, mỗi câu giữ nút nghe riêng (gop.js). Phải sau loi-giai.js và mọi luật theo số trang */
+  const { gop } = require('./gop.js'); Object.keys(R).forEach((c) => R[c].forEach((s) => s.parts.forEach((p) => { if (!p._hong && !p._cho) p.pages = gop(p.pages); })));
   return R;
 };
 const moiCau = (R, f) => Object.keys(R).forEach((c) => R[c].forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => (g.qs || [g]).forEach((q) => f(q, g))))));

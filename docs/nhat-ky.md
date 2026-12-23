@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 23/12/2026
 
+- **Gộp câu nghe lẻ cùng yêu cầu vào một trang** (anh chọn): Buổi 1 Pre-VSTEP từ 191 còn 121 hoạt động, đủ câu; mỗi câu có nút nghe, thanh tua, lời thoại riêng. Áp cho năm khóa VSTEP, APTIS có câu lẻ và mọi lần kéo bài sau. docs/06, docs/10 mục 57.
 - **Màn học bấm nhanh không nhảy câu:** lần bấm thứ hai rơi trúng nút vừa hiện (Tiếp tục, Phản ánh) thì bỏ qua; nút chuyển trang đứng yên, mẹo nằm dưới hàng nút; chấm xong câu hỏi không nhảy. Có bài kiểm mới. docs/10 mục 56.
 - **Bé đứng trọn trong khung đầu trang** (Trang chủ, Luyện tập, Thi thử, Hỏi Mentor, trang chặng), không bị cắt đáy.
 - **Trang Khóa học:** thanh Tư vấn đạt mục tiêu mới ghim dưới đầu trang khi cuộn, kèm một câu hỏi theo từng học viên ("Bạn có muốn học tiếp lên B2 không?"). Đường buổi mở đủ có các hàng cách đều, bé không đè chấm khác.

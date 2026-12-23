@@ -5126,3 +5126,10 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 @media (max-width:560px){.gl-add{flex-wrap:wrap}.gl-add .sh-tx{flex:1 1 200px}.gl-add:not(.has-q) .sh-price{flex:1 0 100%;text-align:right}}
 .gl-paces .gl-ph{flex-wrap:wrap}.gl-ph b{white-space:nowrap}
 @media (max-width:560px){.gx-hpd .sh-seg{width:100%}.gx-hpd .sh-seg button{flex:1 1 auto;min-width:0;padding-left:4px;padding-right:4px;font-size:13.5px;white-space:nowrap}}
+/* Câu có đoạn nghe riêng trong bài nhiều câu: nút nghe đứng đầu câu, thanh tua có chỗ chờ sẵn nên bấm nghe không đẩy các lựa chọn */
+.au-chung{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute)}
+.qt-pass .eq .au-cau{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:12px;padding:0 0 12px;border:0;background:none;border-radius:0;margin-bottom:0}
+.qt-pass .eq .au-cau .play{width:44px;height:44px;min-height:44px;padding:0}.qt-pass .eq .au-cau h4{flex:1 1 0;min-width:0;margin:0}
+.qt-pass .eq .au-cau .au-lt{flex:none;margin-left:auto}.qt-pass .eq .au-cau .au-seek{left:0;right:84px;width:calc(100% - 84px);bottom:-10px}.qt-pass .eq .au-cau .au-t{top:auto;bottom:-4px;right:0}
+.qt-pass .eq.no-p:has(.au-cau):has(.qt-line):not(:has(.rl-acts)){display:block}
+.qt-pass .eq .au-cau+.transcript{margin:0 0 12px}

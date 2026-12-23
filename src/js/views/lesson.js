@@ -89,7 +89,7 @@
     const kqMa = (q) => JSON.stringify(q).length, kqBo = (q) => ['tvideo', 'write', 'mw', 'speak', 'pic', 'rd', 'cards', 'ar'].includes(q.kind) || readOnly(q);
     function kqSave(q, g) {
       if (kqBo(q)) return; const G = g, d = { n: kqMa(q), res: G.res, pt: G.pt || null }; ['picked', 'sel', 'typed', 'mp'].forEach((x) => { const v = G[x]; if (v != null && v !== '' && v !== 0 && !(Array.isArray(v) && !v.length)) d[x] = v; });
-      if (G.x) d.x = Object.assign({}, G.x, { rec: false, playing: false, err: '' }); (L.kq = L.kq || {})[tvKey()] = JSON.parse(JSON.stringify(d));
+      if (G.x) d.x = Object.assign({}, G.x, { rec: false, playing: false, nghe: null, err: '' }); (L.kq = L.kq || {})[tvKey()] = JSON.parse(JSON.stringify(d));
     }
     const kqClear = (pre) => { const D = L.kq || {}; Object.keys(D).forEach((k) => { if (k === pre || (pre.slice(-1) === ':' && k.indexOf(pre) === 0)) delete D[k]; }); };
     function kqLoad(g, q) {

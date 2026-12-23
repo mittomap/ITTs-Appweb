@@ -35,6 +35,15 @@ const PG = {
     ok(r.h === 'Nghe lại và điền vào chỗ trống.' && r.tu === 3 && r.d === 3 && r.thuong === '', N + 'đề dài: tiêu đề chỉ giữ câu lệnh, khung từ thành nhãn, ví dụ và gợi ý xuống dòng', r);
     r = await p.evaluate(() => { const x = [...document.querySelectorAll('#thu-ht .rich-gop,#thu-ht .rich-lap')].map((e) => getComputedStyle(e).display !== 'none'); return x; });
     ok(r[0] === dt && r[1] === !dt, N + (dt ? 'bảng lặp cặp cột gộp thành một bảng' : 'bảng lặp cặp cột đứng cạnh nhau'), r);
+    /* Bộ câu mỗi câu một đoạn nghe riêng: mỗi lúc phát một đoạn, bấm nghe không đẩy lựa chọn, lời thoại chỉ mở khi đã chấm */
+    r = await p.evaluate(() => {
+      const d = document.getElementById('thu-ht'), q = { kind: 'passage', p: 'x', qs: [0, 1, 2].map((i) => ({ kind: 'mc', p: 'Từ ' + i, opts: ['x', 'y'], a: 0, ex: '', audio: 'https://example.com/' + i + '.mp3', script: 'thoai ' + i })) }, s = App.qt.fresh(q), z = {}, play = App.tts.play; let xong = null; const phat = [];
+      App.tts.play = (u, f) => { phat.push(u.slice(-5, -4)); xong = f; return true; };
+      const ve = (c) => { d.innerHTML = App.qt.body(q, s, { checked: c, key: 'thu:rieng' }); }, bam = (a, i) => App.qt.click(q, s, { qa: a, qi: String(i) }, () => ve(false)), on = () => [...d.querySelectorAll('.eq .play')].map((x) => (x.classList.contains('on') ? 1 : 0)).join(''), y = () => d.querySelectorAll('.eq .opts')[1].getBoundingClientRect().top;
+      ve(false); z.n = d.querySelectorAll('.eq .play').length; z.khoa = d.querySelectorAll('[data-qa="pscript"]').length; const y0 = y(); bam('pplay', 0); ve(false); z.a = on(); const cu = xong; bam('pplay', 1); ve(false); z.b = on(); App.tts._pos['https://example.com/1.mp3'] = 2; App.tts._dur['https://example.com/1.mp3'] = 9; ve(false); z.tua = d.querySelectorAll('.au-seek').length; z.nhay = Math.abs(y() - y0);
+      cu(); z.c = on(); xong(); z.d = on(); z.phat = phat.join(''); ve(true); z.mo = d.querySelectorAll('[data-qa="pscript"]').length; bam('pscript', 2); ve(true); z.t = [...d.querySelectorAll('.transcript')].map((x) => x.textContent).join(); App.tts.play = play; delete App.tts._pos['https://example.com/1.mp3']; return z;
+    });
+    ok(r.n === 3 && r.khoa === 0 && r.a === '100' && r.b === '010' && r.phat === '01', N + 'câu có đoạn nghe riêng: mỗi lúc chỉ phát một đoạn', r); ok(r.c === '010' && r.d === '000', N + 'đoạn cũ dừng không tắt nhầm đoạn đang phát', r); ok(r.tua === 1 && r.nhay < 1, N + 'thanh tua hiện ra không đẩy lựa chọn', r); ok(r.mo === 3 && r.t === 'thoai 2', N + 'chấm xong mở lời thoại đúng câu', r);
     ok(!errs.length, N + 'không lỗi JS', errs); await p.close();
   }
   /* Bài nhiều câu trong buổi học: còn câu trống thì hỏi, chấm rồi mở lại vẫn thấy bài làm, bấm Làm lại mới trắng */
