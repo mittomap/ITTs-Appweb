@@ -239,7 +239,7 @@
     if (first && D.examDate == null) { /* lấy sẵn hạn đã trả lời lúc tư vấn */ const g = askDate(); if (g) { D.examDate = g; D.goi = 1; } }
     return `<section class="card pad stack" id="pl-set"><h2 style="font-size:18px">${first ? 'Lập lộ trình của bạn' : 'Cài đặt lộ trình'}</h2>
       <div class="form">
-        <div class="field"><label for="pl-date">Ngày thi</label><input id="pl-date" type="date" data-pf="examDate" min="${A.today()}" value="${esc(D.examDate != null ? D.examDate : first ? '' : p.examDate)}">${D.goi ? `<small class="muted">${esc(A.uiTx('plFromAsk'))}</small>` : ''}</div>
+        <div class="field"><label for="pl-date">Ngày thi${A.studyExams && A.studyExams().length > 1 && A.targetField().exam ? ' ' + esc(A.targetField().exam) : ''}</label><input id="pl-date" type="date" data-pf="examDate" min="${A.today()}" value="${esc(D.examDate != null ? D.examDate : first ? '' : p.examDate)}">${D.goi ? `<small class="muted">${esc(A.uiTx('plFromAsk'))}</small>` : ''}</div>
         ${A.targetInputs('pl-target', 'data-pf', 'Mục tiêu', D)}
       </div>
       <div class="field"><span class="pl-lb">Thời gian học mỗi ngày</span><div class="seg" role="group" aria-label="Thời gian học mỗi ngày">${[...new Set(MINS().concat(mins))].sort((a, b) => a - b).map((m) => `<button data-dmins="${m}" aria-pressed="${mins === m}">${hm(m)}</button>`).join('')}</div></div>
