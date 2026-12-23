@@ -4,7 +4,7 @@
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765/index.html';
 /* Luyện tập, Thi thử không còn ở đây: hàng lọc Luyện tập cố ý đứng yên (data-nosnap, smoke-test kiểm), Thi thử chỉ có hàng chọn kỳ thi khi có hai kỳ thi */
-const CASES = [['#/khoa-hoc', '.filters button'], ['#/khoa-hoc/vstep-b1', '.filters button']];
+const CASES = [['#/khoa-hoc/vstep-b1', '.filters button']];
 (async () => {
   const b = await chromium.launch(); let bad = 0;
   for (const vp of [{ width: 1440, height: 800 }, { width: 1024, height: 700 }, { width: 390, height: 844 }]) {

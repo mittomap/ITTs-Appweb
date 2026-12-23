@@ -47,7 +47,7 @@ const PG = {
     for (let i = 0; i < n - 1; i++) await bam(i);
     await p.click('[data-act=check]'); await p.waitForTimeout(300); const hop = p.getByRole('button', { name: 'Chấm luôn' }); ok(await hop.count() === 1, N + 'còn câu trống mà bấm nút: hỏi làm nốt hay chấm luôn');
     await p.getByRole('button', { name: 'Làm nốt' }).click(); await p.waitForTimeout(700); ok(await p.evaluate((i) => { const y = document.querySelectorAll('.card.quiz .eq')[i].getBoundingClientRect(); return y.top >= 0 && y.top < innerHeight; }, n - 1), N + 'Làm nốt: đưa tới câu còn trống');
-    await p.click('[data-act=check]'); await p.waitForTimeout(300); await hop.click(); await p.waitForTimeout(400); let r = await st(); ok(r.dung === n && /câu/.test(r.chan) && !/ ý/.test(r.chan), N + 'chấm luôn: đủ lời giải, kết quả đếm theo câu', r);
+    await p.click('[data-act=check]'); await p.waitForTimeout(300); await hop.click(); await p.waitForTimeout(400); let r = await st(); ok(r.dung === n - 1 && /câu/.test(r.chan) && !/ ý/.test(r.chan), N + 'chấm luôn: câu đã làm có lời giải, câu bỏ trống chưa lộ đáp án, kết quả đếm theo câu', r);
     await mo(); await p.evaluate(() => { const v = document.querySelector('.card.quiz [data-act=prev]'); if (!document.querySelector('.card.quiz .eq') && v) v.click(); }); r = await st(); ok(r.dung === n && /Làm lại/.test(r.chan), N + 'mở lại bài đã chấm: còn bài làm và lời giải', r);
     await p.click('[data-act=lamlai]'); await p.waitForTimeout(300); r = await st(); ok(!r.dung && !r.chon, N + 'Làm lại: bài trắng', r);
     ok(!errs.length, N + 'buổi học không lỗi JS', errs); await p.evaluate(() => localStorage.clear()); await p.close();
