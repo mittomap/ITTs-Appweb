@@ -25,6 +25,16 @@ let loi = 0; const kiem = (ok, t) => { console.log((ok ? 'ok    ' : 'FAIL  ') + 
     await p.goto(B + 'admin.html#/chu-giao-dien'); await p.reload(); await p.waitForTimeout(2000);
     const r = await p.evaluate(() => { document.querySelectorAll('details').forEach((d) => { d.open = true; }); const L = [...document.querySelectorAll('.qtr-content label, .qtr-content .qtr-f')].map((l) => ((l.querySelector('span,b') || l).textContent || '').trim()); return { n: L.length, x: L.filter((t) => /^[a-z]+([A-Z0-9_][A-Za-z0-9_]*)+$/.test(t)) }; });
     kiem(r.n > 100 && !r.x.length, `admin › Chữ giao diện: ${r.n} ô, không ô nào hiện mã` + (r.x.length ? ': ' + r.x.slice(0, 8).join(', ') : '')); await p.close(); }
+  { /* Ảnh màn app phải nằm trong khung điện thoại, đúng kỳ thi đang chọn; tên bài trên thanh đầu bài không bị bóp hẹp (docs/10 mục 55) */
+    for (const w of [320, 390, 1280]) { const p = await (await b.newContext({ viewport: { width: w, height: 800 } })).newPage(); await p.route(/script\.google/, (r) => r.abort());
+      await p.addInitScript(() => localStorage.setItem('itts-tour-off', '1')); await p.goto(B + 'index.html#/hoc-thu'); const hong = [];
+      for (const e of ['VSTEP', 'APTIS', 'TOEIC']) { await p.locator(`[data-gtex=${e}]`).first().click(); await p.waitForTimeout(400);
+        hong.push(...await p.evaluate((e) => [...document.querySelectorAll('.gx-ti img')].filter((i) => i.offsetParent).flatMap((i) => { const s = i.getAttribute('src') || '', k = /(vstep|aptis|toeic)/.exec(s);
+          return [!i.closest('.gx-thb .gx-dev.ph') && 'thiếu khung ' + s, k && k[1] !== e.toLowerCase() && e + ' hiện ảnh ' + s].filter(Boolean); }), e)); }
+      kiem(!hong.length, `Học thử ${w}px: ảnh có khung, đúng kỳ thi` + (hong.length ? ': ' + hong.slice(0, 4).join('; ') : ''));
+      if (w < 400) { await p.goto('about:blank'); await p.goto(B + 'index.html#/thi-thu/vstep-01'); await p.waitForTimeout(900);
+        const r = await p.evaluate(() => { const t = document.querySelector('.exam-bar .row b'); return t ? Math.round(t.getBoundingClientRect().width) : -1; }); kiem(r < 0 || r >= 90, `thanh đầu bài ${w}px: tên bài rộng ${r}px`); if (r < 0) console.log('      (không mở được đề, chưa đo)'); }
+      await p.context().close(); } }
   await b.close();
   const q = spawnSync(process.execPath, [path.join(__dirname, 'bo-cuc.js'), 'khach,vstep,toeic', 'laptop,dt'], { stdio: 'inherit' }); kiem(q.status === 0, 'chỗ chọn ở trên, kết quả ở dưới, không nằm ở góc (bo-cuc.js)');
   console.log(loi ? loi + ' lỗi' : 'all passed'); process.exit(loi ? 1 : 0);
