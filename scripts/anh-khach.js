@@ -44,6 +44,7 @@ async function chup(b, ten, C, i = 0) {
   const png = await p.screenshot({ clip: { x: 0, y: Math.max(0, y), width: W, height: H } });
   const w = await p.evaluate(async (s) => { const im = new Image(); im.src = s; await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0); return c.toDataURL('image/webp', 0.86).split(',')[1]; }, 'data:image/png;base64,' + png.toString('base64'));
   fs.writeFileSync(path.join(OUT, ten + '.webp'), Buffer.from(w, 'base64'));
+  { const f = path.join(OUT, 'chup.json'); let J = {}; try { J = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { /* chưa có */ } J[ten] = Math.round(Date.now() / 1000); fs.writeFileSync(f, JSON.stringify(J, Object.keys(J).sort(), 1) + '\n'); } /* lúc chụp: dong-bo-test.js */
   console.log(ten, Math.round(fs.statSync(path.join(OUT, ten + '.webp')).size / 1024) + ' KB'); await p.context().close();
 }
 
