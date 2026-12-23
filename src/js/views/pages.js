@@ -343,8 +343,9 @@
       /* Đang trong khung giờ mà Mentor chưa vào ca hoặc hàng đã đủ người kịp gặp: không ghi "mở lại" ca sau cho khỏi hiểu là cả buổi đã đóng.
          Chưa có lịch ca sau: câu riêng, không ghép "mở lại" với câu "chưa có lịch" */
       const inH = !!(A.mq.hoursNow && A.mq.hoursNow()), nx = !!(A.mq.nextSlot && A.mq.nextSlot()), msg = gift ? '' : ' ' + U('hmMText', 'Bạn vẫn nhắn câu hỏi được.');
-      const sub = inH && !A.mq.nowSlot() ? U('hmMNot', 'Mentor chưa vào phòng.') + msg : inH ? U('hmMWait', 'Phòng Mentor hiện chưa nhận thêm người. Bấm để xem hàng chờ.') : nx ? U('hmMOff', 'Mentor trực lại {luc}.').replace('{luc}', A.mq.nextTxt()) + msg : U('hmMOffNone', 'Giờ gặp Mentor sắp tới được báo ở trang Hỏi Mentor.') + msg;
-      return { k: 'off' + (gift ? 'g' : '') + (inH ? 'h' : nx ? 'n' : ''), top: false, on, t: U('hmMT', 'Hỏi Mentor'), sub };
+      const chua = !!(A.mq.loading && A.mq.loading()); /* chưa hỏi được máy chủ: không nói Mentor chưa vào phòng */
+      const sub = inH && chua ? U('hmMText', 'Bạn vẫn nhắn câu hỏi được.') : inH && !A.mq.nowSlot() ? U('hmMNot', 'Mentor chưa vào phòng.') + msg : inH ? U('hmMWait', 'Phòng Mentor hiện chưa nhận thêm người. Bấm để xem hàng chờ.') : nx ? U('hmMOff', 'Mentor trực lại {luc}.').replace('{luc}', A.mq.nextTxt()) + msg : U('hmMOffNone', 'Giờ gặp Mentor sắp tới được báo ở trang Hỏi Mentor.') + msg;
+      return { k: 'off' + (chua ? 'w' : '') + (gift ? 'g' : '') + (inH ? 'h' : nx ? 'n' : ''), top: false, on, t: U('hmMT', 'Hỏi Mentor'), sub };
     }
     if (M.pend) return null;
     /* Chỉ báo "gói đã hết" cho người từng mua gói Mentor (không tính buổi quà Trọn bộ) */

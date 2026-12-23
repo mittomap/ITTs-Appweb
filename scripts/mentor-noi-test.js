@@ -1,0 +1,71 @@
+/* Hỏi Mentor khi máy chủ chậm, mất mạng, và chỗ đứng của phòng Mentor trên trang (anh báo 23/12/2026):
+   học viên xếp hàng giữa mấy học viên mẫu trong khi Mentor thật thấy hàng chờ 0, vì app tưởng máy chủ chưa có thì lặng lẽ chạy bản demo.
+   Máy chủ giả = các file .gs thật (may-chu-gia.js) + độ trễ, mất mạng do bài kiểm đặt. Chạy: python3 scripts/may-chu.py & node scripts/mentor-noi-test.js (~40 giây)
+   Biến môi trường: ORIGIN, SHOT=thư mục lưu ảnh. */
+const { chromium } = require('playwright');
+const O = process.env.ORIGIN || 'http://localhost:8765/', SHOT = process.env.SHOT || '', KEY = 'mentor-12345';
+let hong = 0; const ok = (c, t, i) => { if (!c) hong++; console.log((c ? 'ok   ' : 'FAIL ') + t + (!c && i !== undefined ? '  ·  ' + JSON.stringify(i).slice(0, 300) : '')); };
+const ngu = (ms) => new Promise((r) => setTimeout(r, ms));
+const doi = async (f, ms = 12000) => { const t = Date.now(); let v; while (Date.now() - t < ms) { v = await f().catch(() => null); if (v) return v; await ngu(250); } return v; };
+(async () => {
+  const b = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
+  /* Mỗi ca một máy chủ giả riêng, chạy song song. tre(action) = số ms chờ trước khi trả lời, -1 = đứt mạng */
+  const mo = async (o = {}) => {
+    const may = require('./may-chu-gia')(), c = await b.newContext({ viewport: o.vp || { width: 1280, height: 900 }, permissions: ['microphone', 'camera'] }), log = []; const m = { may, c, log, tre: o.tre || (() => 0) };
+    await may.noi(c);
+    await c.route(/script\.google\.com/, async (r) => { const q = r.request(), a = new URLSearchParams(q.postData() || new URL(q.url()).search).get('action'); log.push(a); const t = m.tre(a); if (t < 0) return r.abort('internetdisconnected').catch(() => {}); if (t) await ngu(t); return r.fallback().catch(() => {}); });
+    await c.addInitScript((cu) => { try { ['itts-tour-off', 'itts-admin-tour-off'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('itts-mq-consent', JSON.stringify({ at: Date.now(), v: 1 }));
+      if (cu) localStorage.setItem('itts-mq-force', 'open'); /* như máy anh: từng bấm "xem như trong giờ" lúc chưa có máy chủ */ } catch (e) { /* bỏ qua */ } }, o.cu !== false);
+    m.truc = () => may.post({ action: 'mentor_admin', key: KEY, live: 'p1', cid: 'may-mentor', by: 'Mentor Thử' });
+    m.p = await c.newPage(); m.loi = []; m.p.on('pageerror', (e) => m.loi.push(e.message)); return m;
+  };
+  const xem = (p) => p.evaluate(() => { const y = (s) => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().top + scrollY) : null; }, A = window.App, d = A.mq.read(false);
+    return { srv: A.mq.srv(), gia: d.list.filter((x) => x.fake).length, kho: /"fake":true/.test(localStorage.getItem('itts-mentor-q') || ''), mo: !!A.mq.nowSlot(), tai: !!document.querySelector('.mq-load'), chu: document.querySelector('#app').innerText, phong: y('.mq-live'), hoi: y('[data-tour-at="mq-asks"]'), cho: !!document.querySelector('.mq-mywait') }; });
+  const chup = async (m, n) => { if (SHOT) { require('fs').mkdirSync(SHOT, { recursive: true }); await m.p.screenshot({ path: SHOT + '/' + n + '.png', fullPage: false }); } };
+  const TR = O + 'index.html#/hoi-mentor';
+
+  const cham = async () => { /* 1. Máy chủ trả lời lần đầu sau 15 giây */
+    const m = await mo(); let lan = 0; m.tre = (a) => (a === 'mentor_ping' && !lan++ ? 15000 : 0); m.truc(); await m.p.goto(TR);
+    await ngu(3000); let x = await xem(m.p); ok(x.tai && !x.gia && !x.kho, 'Đang hỏi máy chủ: màn chờ, không có học viên mẫu', x);
+    await ngu(10500); x = await xem(m.p); ok(x.srv === 'off' && x.tai && /Chưa nối được/.test(x.chu) && !x.gia && !x.mo, 'Quá 12 giây: báo chưa nối được, không chạy bản demo, phòng không hiện mở', x); await chup(m, 'chua-noi');
+    m.truc(); x = await doi(async () => { const v = await xem(m.p); return v.srv === 'ok' && !v.tai && v.mo ? v : null; }); ok(x && !x.gia, 'Trả lời muộn vẫn dùng: tự vào phòng thật, không phải tải lại trang', x);
+    ok(!m.loi.length, 'Máy chủ chậm: không lỗi JavaScript', m.loi); await m.c.close(); };
+  const dut = async () => { /* 2. Mất mạng lúc mở, có lại; xếp hàng thì phía Mentor phải thấy */
+    const m = await mo(); m.tre = () => -1; await m.p.goto(TR); let x = await doi(async () => { const v = await xem(m.p); return v.srv === 'off' ? v : null; }); ok(x && x.tai && !x.gia && !x.kho, 'Mất mạng: báo chưa nối được, không có hàng chờ giả', x);
+    m.tre = () => 0; m.truc(); x = await doi(async () => { const v = await xem(m.p); return v.srv === 'ok' && v.mo ? v : null; }); ok(!!x, 'Có mạng lại: tự nối trong khoảng 5 giây', x);
+    await m.p.waitForSelector('[data-mqa="join"], [data-mqgo]'); m.may.post({ action: 'mentor_pause', key: KEY, room: 'p1', on: '1', cid: 'may-mentor' }); await m.p.click('[data-mqgo], [data-mqa="join"]');
+    const S = await doi(async () => { const s = m.may.post({ action: 'mentor_admin', key: KEY, live: 'p1', cid: 'may-mentor', by: 'Mentor Thử' }).state.list; return s.length ? s : null; }); ok(S && S.length === 1, 'Học viên xếp hàng: Mentor thấy đúng 1 người', S);
+    await doi(async () => (await xem(m.p)).cho, 5000); x = await xem(m.p); ok(!x.gia && !/[1-9]\d* lượt/.test(x.chu.split('Dự kiến')[0].split('Còn trước bạn')[1] || ''), 'Học viên: không có ai trước mình', x);
+    m.tre = () => -1; x = await doi(async () => { const v = await xem(m.p); return /Mất kết nối/.test(v.chu) ? v : null; }, 40000); ok(!!x, 'Đang chờ mà mất mạng: báo số lượt chờ có thể chưa đúng'); await m.c.close(); };
+  const som = async () => { /* 3. Gửi câu hỏi lúc còn đang hỏi thử máy chủ: vẫn tới Mentor */
+    const m = await mo(); m.tre = (a) => (a === 'mentor_ping' ? 5000 : 0); await m.p.goto(O + 'index.html#/'); await m.p.waitForFunction(() => window.App && window.App.mq);
+    const r = await m.p.evaluate(() => { const A = window.App; A.mq.ask({ skill: 'Đọc', text: 'Câu hỏi gửi sớm', from: 'text' }); return A.mq.sent(); });
+    const L = m.may.post({ action: 'mentor_admin', key: KEY }).state.asks; ok(r && L.some((a) => a.text === 'Câu hỏi gửi sớm'), 'Câu hỏi gửi trước khi nối xong: Mentor vẫn nhận được', L); await m.c.close(); };
+  const bu = async () => { /* 3b. Câu hỏi từng kẹt trên máy lúc app chạy nhầm bản demo: nối được thì gửi bù đúng một lần */
+    const m = await mo(); await m.c.addInitScript(() => { if (!localStorage.getItem('itts-mentor-q')) localStorage.setItem('itts-mentor-q', JSON.stringify({ day: '', seq: 1, list: [], hist: [], cred: [], asks: [{ id: 'k1', me: true, name: 'A', skill: 'Đọc', text: 'Câu bị kẹt', files: [], at: Date.now() - 36e5, from: 'text', status: 'new' }, { id: 'k2', me: true, demo: true, name: 'A', text: 'Câu mẫu', files: [], at: Date.now(), status: 'new' }] })); });
+    const dem = () => m.may.post({ action: 'mentor_admin', key: KEY }).state.asks.map((a) => a.text); await m.p.goto(TR); await doi(async () => dem().length); await m.p.reload(); await ngu(3000); ok(dem().join() === 'Câu bị kẹt', 'Câu hỏi từng kẹt trên máy: gửi bù đúng một lần, không gửi câu mẫu', dem()); await m.c.close(); };
+  const cu = async () => { /* 4. Lựa chọn "xem như trong giờ" cũ trên máy không làm phòng hiện mở khi không ai trực */
+    const m = await mo(); await m.p.goto(TR); const x = await doi(async () => { const v = await xem(m.p); return v.srv === 'ok' && !v.tai ? v : null; }); ok(x && !x.mo, 'Không Mentor nào trực: phòng không hiện mở', x); await m.c.close(); };
+  const thuTu = async (vp, ten) => { /* 5. Phòng Mentor luôn trên câu hỏi cũ */
+    const m = await mo({ vp }); m.truc(); await m.p.goto(TR); await doi(async () => (await xem(m.p)).mo);
+    await m.p.evaluate(() => { const A = window.App; A.mq.ask({ skill: 'Đọc', text: 'Vì sao câu này sai?', ctx: { where: 'Buổi 2 · Phần 2 (Noticing), hoạt động 3' }, from: 'lesson' }); return A.mq.sent(); });
+    const id = m.may.post({ action: 'mentor_admin', key: KEY }).state.asks[0].id, tren = (v) => v.phong != null && v.hoi != null && v.phong < v.hoi;
+    let x = await doi(async () => { const v = await xem(m.p); return /Vì sao câu này/.test(v.chu) ? v : null; }) || await xem(m.p); ok(/Vì sao câu này/.test(x.chu) && tren(x), ten + ': vừa gửi câu hỏi, phòng Mentor vẫn ở trên', x); ok(/Bài 2 · Phần 2/.test(x.chu) && !/Buổi 2/.test(x.chu), ten + ': câu hỏi cũ ghi "Bài 2"');
+    /* Trễ hẹn: chỉ đổi đồng hồ của phép so trễ */
+    await m.p.evaluate(() => { const A = window.App; A.mq._late = A.mq.askLate; A.mq.askLate = (a) => a.status === 'new'; A.rerenderView(); }); x = await xem(m.p); ok(tren(x) && /chờ lâu hơn hẹn/.test(x.chu), ten + ': câu trễ hẹn chỉ thêm một dòng báo', x); await chup(m, ten + '-tre');
+    await m.p.evaluate(() => { window.App.mq.askLate = window.App.mq._late; });
+    m.may.post({ action: 'mentor_answer', key: KEY, id, text: 'Vì chủ ngữ số ít.', by: 'Mentor Thử' }); x = await doi(async () => { const v = await xem(m.p); return /Mentor đã trả lời câu hỏi/.test(v.chu) ? v : null; }); ok(x && tren(x), ten + ': có câu trả lời mới, phòng vẫn ở trên', x);
+    await m.p.click('[data-mqa="toAsks"]'); ok(await doi(() => m.p.evaluate(() => { const r = document.querySelector('[data-tour-at="mq-asks"]').getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight * 0.6; }), 3000), ten + ': nút Đọc câu trả lời đưa tới đúng chỗ'); await m.p.evaluate(() => scrollTo(0, 0));
+    m.may.post({ action: 'mentor_pause', key: KEY, room: 'p1', on: '1', cid: 'may-mentor' }); await m.p.click('[data-mqgo], [data-mqa="join"]'); x = await doi(async () => { const v = await xem(m.p); return v.cho ? v : null; }); ok(x && tren(x), ten + ': đã xếp hàng, phòng vẫn ở trên', x); await chup(m, ten + '-xep-hang');
+    ok(!m.loi.length, ten + ': không lỗi JavaScript', m.loi); await m.c.close(); };
+  const mcu = async () => { /* 6. Máy chủ đời cũ (trả lời mà chưa có mentor.gs): vẫn là bản demo để xem thử */
+    const m = await mo(); await m.c.route(/script\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true,"sheet":"x"}' })); await m.p.goto(TR);
+    const x = await doi(async () => { const v = await xem(m.p); return v.srv === 'no' ? v : null; }); ok(!!x && !x.tai, 'Máy chủ chưa có mã Hỏi Mentor: bản demo như cũ', x); await m.c.close(); };
+  const khoa = async () => { /* 7. mentor.gs: hỏi thử và xem hàng chờ không chờ khóa ghi */
+    const may = require('./may-chu-gia')(), uid = 'a'.repeat(32); may.post({ action: 'mentor_admin', key: KEY, live: 'p1', cid: 'x1', by: 'M' }); may.moKhoa(false);
+    const g = may.post({ action: 'mentor_ping' }), s = may.post({ action: 'mentor_state', uid }), j = may.post({ action: 'mentor_join', uid, name: 'A', text: 'x' }); ok(g.ok && g.zoom && s.ok && s.live.join() === 'p1' && s.lj.ok, 'Khóa đang bận: ping, xem hàng chờ vẫn trả lời ngay', [g, s]); ok(j.error === 'busy', 'Khóa đang bận: việc phải ghi vẫn chờ khóa', j); };
+  const chay = async (f, t) => { try { await f(); } catch (e) { ok(false, t + ': ' + e.message.split('\n')[0]); } };
+  await Promise.all([chay(cham, 'cham'), chay(dut, 'dut'), chay(som, 'som')]);
+  await Promise.all([chay(bu, 'bu'), chay(cu, 'cu'), chay(() => thuTu({ width: 1280, height: 900 }, 'may-tinh'), 'may-tinh'), chay(() => thuTu({ width: 390, height: 844 }, 'dien-thoai'), 'dien-thoai'), chay(mcu, 'mcu')]); await chay(khoa, 'khoa');
+  await b.close(); console.log(hong ? hong + ' lỗi' : 'Đạt hết'); process.exit(hong ? 1 : 0);
+})();

@@ -398,7 +398,7 @@ Anh chốt: coi như app đã ra mắt; vào app mà chưa đăng nhập là **k
 - **Hộp báo đến lượt:** khi Mentor mời, mọi trang hiện hộp lớn giữa màn hình (cùng kiểu hộp thoại `.dlg` của app, viền đỏ nhấp nháy) với số giây còn lại, nút **Vào phòng Zoom** (bấm là về trang Hỏi Mentor và vào phòng luôn), dòng nhắc mic. Chuông 5 nốt lặp lại mỗi 4 giây, rung trên điện thoại Android (iPhone không hỗ trợ rung từ web), tiêu đề tab nháy "(!) Đến lượt bạn vào phòng Mentor". Bấm × hoặc Esc thì tắt chuông, còn thanh báo nhỏ ở đầu trang. Lần gọi sau hộp hiện lại. Nếu học viên đã bật thông báo và đang ở tab khác thì máy hiện thông báo hệ thống. Mã: `mentorq.js` (loop, ring, popHTML).
 - **Kiểm tra mic, camera:** ô "Kiểm tra mic và camera trước" trong khung xếp hàng (khi đang giờ trực) và trong thẻ đang chờ. Bấm Kiểm tra là trình duyệt hỏi quyền (getUserMedia, tắt luồng ngay sau đó). Hiện trạng thái Mic, Camera, Báo khi tới lượt: Đã cho phép / Đang bị chặn / Không dùng được / Chưa kiểm tra. Bị chặn thì hiện cách bật lại theo máy (máy tính, iPhone/iPad, Android). Bấm Xếp hàng mà chưa kiểm thì app hỏi quyền luôn; mic bị chặn hoặc không có thì nhắc, vẫn cho "Vẫn xếp hàng". Trên điện thoại có thêm lời nhắc cài app Zoom và cho Zoom dùng Micrô, Máy ảnh. Nút **Bật thông báo** xin quyền thông báo. Mã: `A.mq.dev/devCheck/devNoti/devHelp`, `devCard`, `devFirst` trong `views/mentor.js`.
 - **Chữ trong admin:** các dòng `alText, alSecs, alReady, alNoMic, alHide, alTab, cbTitle, cbSub, cbBtn, dTitle…dBlkNo` ở Mentor › Khung giờ & phòng › Chữ trên trang Hỏi Mentor. Chữ cũ "thanh báo… kêu bíp" đã lưu trong admin tự đổi sang chữ mới.
-- **Máy chủ điền sẵn:** `MENTOR_ROOM.api` mặc định là link `/exec` của Sheet đăng ký. App hỏi thử `GET ?action=mentor_ping` (không ghi gì); chỉ khi trả về JSON có `zoom` và `key` (tức mentor.gs đã chạy) mới dùng máy chủ, chưa thì chạy như bản demo, 5 phút hỏi lại một lần. Admin › Điều hành buổi hiện "Máy chủ chưa có mã Hỏi Mentor" kèm nút Kiểm tra lại. Nội dung đã lưu có ô api trống thì lấy link mặc định; gõ `demo` để ép bản demo.
+- **Máy chủ điền sẵn:** `MENTOR_ROOM.api` mặc định là link `/exec` của Sheet đăng ký. App hỏi thử `GET ?action=mentor_ping` (không ghi gì); chỉ khi trả về JSON có `zoom` và `key` (tức mentor.gs đã chạy) mới dùng máy chủ, chưa thì chạy như bản demo, 5 phút hỏi lại một lần. Admin › Điều hành buổi hiện "Máy chủ chưa có mã Hỏi Mentor" kèm nút Kiểm tra lại. Nội dung đã lưu có ô api trống thì lấy link mặc định; gõ `demo` để ép bản demo. **Đổi 23/12/2026:** chỉ khi máy chủ trả lời mà chưa có mentor.gs mới chạy bản demo. Chậm quá 12 giây hay mất mạng là "chưa nối được" (xem mục cuối file).
 - **Phòng chưa có Zoom thì ẩn:** máy chủ trả `ready` (các phòng đã có `ROOM_<mã>` trong Script Properties). Có máy chủ thì app và admin chỉ hiện các phòng đó; admin › Mentor › Đang trực ghi rõ phòng nào đang ẩn và cần thêm `ROOM_...` nào. Chưa đặt phòng Zoom nào thì hiện hết như cũ. Tên phòng: đọc tên cuộc họp qua khóa API Zoom, hoặc lấy phần thứ 4 của `ROOM_<mã>` (vd. `...|Thầy Luân - Mentor`).
 - **Mỗi lượt 5 phút (anh chốt 15/12/2026):** `turnMins` mặc định 5, báo sắp hết lượt trước 1 phút (`warnMins`). Bản đã lưu trong admin còn 15 phút thì app tự đổi thành 5 (muốn lượt dài hơn thì đặt số khác 15).
 - **Nhúng Zoom trong trang:** *(cách cũ: điện thoại mở bằng app Zoom; từ 16/12/2026 mọi máy đều vào trong trang)*. Lỗi nhúng được ghi `localStorage itts-mq-zerr` và Console, thông báo kèm mã lỗi; phòng chưa bắt đầu (mã 3008) thì giữ lượt, báo chờ Mentor mở phòng (`tZoomWait`).
@@ -1445,7 +1445,7 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Con số có tên:** "Đã học 3/27 bài chặng A2 → B1", số bài chưa kịp tách theo chặng, "hạn học còn N ngày", "Đang học · 2/53 hoạt động".
 - **Tour Trang chủ** chỉ tự chạy khi học viên đã làm ít nhất một hoạt động.
 - **Mua gói Mentor từ hộp Mua thêm:** trang Thanh toán chỉ hiện gói đã chọn, muốn đổi thì bấm Đổi gói khác (`coGonDoi`).
-- **Hỏi Mentor:** có câu trả lời mới thì lịch sử lên đầu trang ở mọi cỡ màn hình.
+- **Hỏi Mentor:** phòng Mentor luôn ở trên, câu hỏi cũ luôn ở dưới (đổi 23/12/2026 tối). Có câu trả lời mới hay câu quá hẹn thì hiện một dòng kèm nút đưa xuống.
 
 ## Quản trị và Cổng Mentor, vòng 5 (23/12/2026)
 - **Phản ánh:** hoạt động có nhiều câu nhỏ thì học viên chọn câu số mấy (`nq` ở `A.reportBtn`). Sửa câu này mở trình soạn, cuộn tới và tô nền đúng câu nhỏ (`A.rpMark`), khung phản ánh ghim ở đầu, nút quay ngay khi bấm.
@@ -1599,6 +1599,14 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
 - **Một gói hết, một gói còn:** gói còn hạn đứng trước ở mọi màn, gói đã hết có nút Gia hạn tại ô.
 - **TOEIC còn bài chưa mở:** Lộ trình không ghi "Kịp", nói lịch tính theo các bài đã mở.
 - Chữ sửa ở admin › Chữ giao diện (`fHome...`, `gmRow...`, `homeMineExp`, `plLock...`, `plSoon`, `erNo...`, `limModNo`, `modNoCourse`).
+
+## Hỏi Mentor: hai phía không thấy nhau (23/12/2026 tối)
+
+- **Lỗi:** máy chủ trả lời chậm quá 12 giây hoặc lỗi một lần thì app học viên lặng lẽ chạy bản demo trong 5 phút: hàng chờ có học viên mẫu, câu hỏi chỉ nằm trên máy, Mentor thật thấy 0. Có từ khi nối máy chủ, lộ ra khi máy chủ đông.
+- **Sửa ở app (`mentorq.js`):** đã điền địa chỉ máy chủ thì mọi việc đi qua máy chủ. Trạng thái `A.mq.srv()` thêm `off` (chưa nối được): trang báo rõ, có nút Thử lại, tự hỏi lại thưa dần. Câu hỏi gửi khi còn đang dò vẫn tới Mentor. Câu từng kẹt trên máy trong 7 ngày được gửi bù một lần. Lựa chọn "xem như trong giờ" cũ hết tác dụng khi có máy chủ.
+- **Sửa ở máy chủ (`mentor.gs`):** `mentor_ping` và `mentor_state` không có gì phải ghi thì trả lời ngay (`mqStateQuick`), không chờ khóa ghi chung.
+- **Bản demo** còn chạy khi: không điền địa chỉ máy chủ, khách bấm Dùng thử, hoặc máy chủ trả lời mà chưa có mentor.gs.
+- Kiểm: `scripts/mentor-noi-test.js` (chậm 15 giây, đứt mạng, gửi sớm, gửi bù, thứ tự khối, khóa bận).
 
 ## Màn học: mũi tên sang trang đứng yên khi đang ở đầu trang (23/12/2026)
 
