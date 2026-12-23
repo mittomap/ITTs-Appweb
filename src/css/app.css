@@ -859,15 +859,11 @@ button.ses-h:hover{background:var(--soft2)}
   .l-nav{position:relative;flex:0 0 var(--navw,340px);width:var(--navw,340px);max-width:none;min-width:0}
   .l-grip{display:block;position:absolute;top:0;bottom:0;right:-7px;width:14px;cursor:col-resize;z-index:6;touch-action:none;outline:none}
   .l-grip::before{content:"";position:absolute;top:0;bottom:0;left:6px;width:2px;background:transparent;transition:background .15s}
-  .l-grip i{position:sticky;top:calc(calc(50vh * var(--vf, 1)) - 10px);display:block;width:12px;height:36px;margin:0 auto;border-radius:8px;background:var(--card);border:1px solid var(--line2);box-shadow:0 1px 3px rgba(15,23,42,.12)}
-  .l-grip i::before{content:"";position:absolute;left:3px;right:3px;top:12px;height:10px;background:repeating-linear-gradient(to bottom,var(--faint) 0 2px,transparent 2px 4px);border-radius:1px}
   .l-grip:hover::before,.l-grip:focus-visible::before,.nav-drag .l-grip::before{background:#CBD5E1}
-  .l-grip:hover i,.l-grip:focus-visible i,.nav-drag .l-grip i{border-color:#94A3B8}
   .nav-drag,.nav-drag *{cursor:col-resize!important;user-select:none!important}
   .nav-min .l-nav{flex-basis:14px;width:14px}
   .nav-min .l-nav>:not(.l-grip){display:none}
   .nav-min .l-grip{right:-7px;cursor:e-resize}
-  .nav-min .l-grip i{height:44px;border-color:#94A3B8}
 }
 /* Thanh cuộn sidebar mảnh, màu đỏ; núm kéo nằm ngoài mép để không đè thanh cuộn */
 .l-panel{scrollbar-width:auto;scrollbar-color:auto}
@@ -879,7 +875,6 @@ button.ses-h:hover{background:var(--soft2)}
 @media (min-width:861px){
   .l-grip{right:-13px;width:13px}
   .l-grip::before{left:-1px;width:2px}
-  .l-grip i{margin:0 0 0 2px;width:10px}
   .nav-min .l-grip{right:-13px}
 }
 /* Thi thử */
@@ -2635,12 +2630,11 @@ button.tt-card:hover{border-color:var(--line2)}
 @supports not selector(::-webkit-scrollbar){.gb-toc,.side{scrollbar-width:thin;scrollbar-color:rgba(225,29,42,.55) transparent}}
 .gb-toc::-webkit-scrollbar,.side::-webkit-scrollbar{width:4px}.gb-toc::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:transparent}
 .gb-toc::-webkit-scrollbar-thumb,.side::-webkit-scrollbar-thumb{background:rgba(225,29,42,.55);border-radius:4px}.gb-toc::-webkit-scrollbar-thumb:hover,.side::-webkit-scrollbar-thumb:hover{background:var(--ac)}
-/* Sổ tay: nút tròn ẩn/hiện menu bên trái, luôn hiện, đứng ngay trên mép phải menu (khi menu ẩn thì nằm sát mép trái màn hình) */
+/* Sổ tay: tai ẩn/hiện menu bên trái, luôn hiện, gắn vào mép phải menu (khi menu ẩn thì gắn vào mép trái màn hình) */
 .gb-grip{display:none}
 @media (min-width:1001px){
-  .gb-grip{display:block;position:fixed;top:50%;left:calc(var(--sbw,248px) - 14px);width:28px;height:28px;margin:-14px 0 0;padding:0;border:0;background:none;cursor:pointer;z-index:40}
-  .gb-grip i{margin:0!important}
-  .gb-wide .gb-grip{left:10px}
+  .gb-grip{display:block;position:fixed;top:50%;left:calc(var(--sbw,248px) - 1px);width:14px;height:48px;margin:-24px 0 0;padding:0;border:0;background:none;cursor:pointer;z-index:40}
+  .gb-wide .gb-grip{left:0}
   .gb-wide body:has(.gb) .side{display:none}
   .gb-wide .content:has(.gb){max-width:1640px;padding-left:56px}
   .gb-wide .gb-two{grid-template-columns:270px minmax(0,1fr)}.gb-wide .gb-toc{display:block}
@@ -2651,16 +2645,20 @@ button.tt-card:hover{border-color:var(--line2)}
 .gb-figs:not(.two) .gb-fig.d{width:100%;max-width:1100px}
 .gb-figs:not(.two) .gb-fig.m{width:100%;max-width:340px;justify-self:center}
 @media print{.gb-grip{display:none!important}}
-/* Nút tròn thu gọn / mở menu (dùng chung: núm sidebar Nội dung khóa học .l-grip và núm ẩn menu trái của Sổ tay .gb-grip):
-   nền đỏ nhạt, viền đỏ mờ, mũi tên đỏ; rê chuột thì đỏ đặc, mũi tên trắng. Mũi tên chỉ trái = thu gọn, chỉ phải = mở lại. */
+/* Tai thu gọn / mở menu (dùng chung: mục lục trang học và cột phải Điều hành buổi .l-grip, menu trái của Sổ tay .gb-grip).
+   Một tai trắng mảnh mọc ra từ mép menu, cùng nền và đường viền với menu, mũi tên đỏ; rê chuột thì nền đỏ, mũi tên trắng.
+   Mũi tên chỉ về phía menu = thu gọn, chỉ ra xa = mở lại. Cột nằm bên phải (data-grip="mq") thì lật ngược. Vùng bấm (i::after) rộng hơn hình vẽ. */
 @media (min-width:861px){
-  .l-grip i,.gb-grip i{width:28px;height:28px;margin:0 0 0 calc(50% - 14px);border-radius:50%;background:var(--acT);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);box-shadow:0 1px 4px rgba(15,23,42,.10);display:grid;place-items:center;transition:background .15s,border-color .15s}
-  .l-grip i::before,.gb-grip i::before{content:"";position:static;width:7px;height:7px;background:none;border:0;border-left:2px solid var(--acI);border-bottom:2px solid var(--acI);border-radius:1px;transform:translateX(1.5px) rotate(45deg)}
-  .nav-min .l-grip i::before,.gb-wide .gb-grip i::before{transform:translateX(-1.5px) rotate(-135deg)}
-  .l-grip:hover i,.l-grip:focus-visible i,.nav-drag .l-grip i,.gb-grip:hover i,.gb-grip:focus-visible i,.nav-min .l-grip i,.gb-wide .gb-grip i{border-color:color-mix(in srgb,var(--ac) 55%,transparent);height:28px}
-  .l-grip:hover i,.gb-grip:hover i{background:var(--ac)}
-  .l-grip:hover i::before,.gb-grip:hover i::before{border-color:#fff}
-  .gb-grip{cursor:pointer}.gb-wide .gb-grip{cursor:pointer}
+  .l-grip i,.gb-grip i{position:relative;display:grid;place-items:center;width:14px;height:48px;background:var(--card);border:1px solid var(--line2);border-left-color:transparent;border-left-width:0;border-radius:0 9px 9px 0;box-shadow:2px 1px 5px rgba(15,23,42,.06);cursor:pointer;transition:background .15s,border-color .15s}
+  .l-grip i{position:sticky;top:calc(50vh * var(--vf, 1) - 24px)}
+  .l-grip i::before,.gb-grip i::before{content:"";width:7px;height:7px;border:solid var(--acI);border-width:0 0 2px 2px;transform:translateX(1.5px) rotate(45deg);transition:border-color .15s}
+  .l-grip i::after,.gb-grip i::after{content:"";position:absolute;inset:-8px -10px -8px 0}
+  .nav-min .l-grip:not([data-grip=mq]) i::before,.gb-wide .gb-grip i::before,.l-grip[data-grip=mq] i::before{transform:translateX(-1.5px) rotate(-135deg)}
+  .l-grip[data-grip=mq] i{border:1px solid #CBD5E1;border-radius:9px;box-shadow:0 1px 4px rgba(15,23,42,.06)}
+  .l-grip[data-grip=mq] i::after{inset:-8px -4px}
+  .mqs-min .l-grip[data-grip=mq] i::before{transform:translateX(1.5px) rotate(45deg)}
+  .l-grip:hover i,.l-grip:focus-visible i,.nav-drag .l-grip i,.gb-grip:hover i,.gb-grip:focus-visible i{background:var(--ac);border-color:var(--ac)}
+  .l-grip:hover i::before,.l-grip:focus-visible i::before,.nav-drag .l-grip i::before,.gb-grip:hover i::before,.gb-grip:focus-visible i::before{border-color:#fff}
 }
 /* Đang chạy tour: khóa cuộn trang (tour.js chặn chuột, chạm, phím); thẻ lời trên điện thoại quá cao thì cuộn bên trong thẻ */
 html.tour-lock,html.tour-lock body{overscroll-behavior:none}
