@@ -131,7 +131,7 @@
     if (k === 'dcheck') {
       const inp = bx.querySelector('.gt-in'), a = norm(inp.dataset.ans).split(' '), u = norm(inp.value).split(' ').filter(Boolean);
       const ok = a.filter((w, i) => u[i] === w).length;
-      res(b, ok === a.length ? `${icon.check(14)} ${esc(T('gtAllOk', 'Đúng hết cả câu!'))}` : esc(T('gtDictR', 'Đúng {a}/{b} từ. Đáp án: {s}', { a: ok, b: a.length, s: inp.dataset.ans })), ok === a.length); mark('dict'); return;
+      res(b, ok === a.length ? `${icon.check(14)} ${esc(T('gtAllOk', 'Đúng hết cả câu!'))}` : esc(T('gtDictR', 'Đúng {a}/{b} từ. Đáp án: {s}', { a: ok, b: a.length, s: inp.dataset.ans })), ok === a.length); A.tieng(ok === a.length ? 'ok' : ok ? 'some' : 'no'); mark('dict'); return;
     }
     if (k === 'hint') {
       const p = bx.querySelector('.gt-pic'), W = JSON.parse(p.dataset.words), w = W[+p.dataset.i][1], inp = bx.querySelector('.gt-in');
@@ -140,7 +140,7 @@
     }
     if (k === 'chip') {
       const out = bx.querySelector('.gt-built'); out.textContent = (out.textContent + ' ' + b.textContent).trim(); b.hidden = true;
-      if (![...bx.querySelectorAll('.gt-chip')].some((x) => !x.hidden)) { const ok = norm(out.textContent) === norm(out.dataset.ans); res(b, ok ? `${icon.check(14)} ${esc(T('gtPhOk', 'Ghép đúng câu mở thư trang trọng!'))}` : esc(T('gtPhNo', 'Chưa đúng thứ tự. Bạn bấm Ghép lại để thử lần nữa nhé.')), ok); mark('phrase'); }
+      if (![...bx.querySelectorAll('.gt-chip')].some((x) => !x.hidden)) { const ok = norm(out.textContent) === norm(out.dataset.ans); res(b, ok ? `${icon.check(14)} ${esc(T('gtPhOk', 'Ghép đúng câu mở thư trang trọng!'))}` : esc(T('gtPhNo', 'Chưa đúng thứ tự. Bạn bấm Ghép lại để thử lần nữa nhé.')), ok); A.tieng(ok ? 'ok' : 'no'); mark('phrase'); }
       return;
     }
     if (k === 'pclear') { bx.querySelector('.gt-built').textContent = ''; bx.querySelectorAll('.gt-chip').forEach((x) => { x.hidden = false; }); res(b, ''); return; }

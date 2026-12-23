@@ -207,7 +207,7 @@
         if (d.pick != null) q.built.push(+d.pick);
         else if (d.un != null) q.built.splice(+d.un, 1);
         else if (d.act === 'clear') q.built = [];
-        else if (d.act === 'check') { const ok = q.built.map((k) => q.c[k]).join(' ') === q.p[0]; q.state = ok ? 'ok' : 'no'; if (ok) { ex.right++; store.addXP(3); } A.tts.play(q.p[0]); }
+        else if (d.act === 'check') { const ok = q.built.map((k) => q.c[k]).join(' ') === q.p[0]; q.state = ok ? 'ok' : 'no'; if (ok) { ex.right++; store.addXP(3); } if (A.tieng(q.state)) setTimeout(() => { if (root && root.isConnected && q.state) A.tts.play(q.p[0]); }, 500); else A.tts.play(q.p[0]); /* đọc câu mẫu sau tiếng báo, không đè lên nhau */ }
         else if (d.act === 'exnext') { ex.i++; if (ex.i >= ex.Q.length) { PB()[G.id] = Math.max(PB()[G.id] || 0, ex.right); store.save(); } }
         draw();
       }

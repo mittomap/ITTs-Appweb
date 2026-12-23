@@ -6,7 +6,8 @@
     on: true,
     max: 10,
     text: {
-      title: 'Tài liệu và bài thầy giao',
+      /* Tên mục cuối buổi (mục lục, đầu trang, nút sang mục này) theo thứ buổi đó có; buổi không có gì thì tên là UI_TEXT.lsSelf (Tự đánh giá) */
+      title: 'Bài tập và tài liệu', titleT: 'Bài tập thầy giao', titleD: 'Tài liệu thầy gửi',
       sub: 'Bạn mở tài liệu, làm bài rồi nộp ngay ở đây. Khi thầy chấm xong, điểm và nhận xét sẽ hiện ở đây.',
       subDocs: 'Bạn mở tài liệu để xem hoặc tải về máy.',
       docs: 'Tài liệu thầy gửi', tasks: 'Bài thầy giao',
@@ -24,7 +25,8 @@
       eLong: 'Ảnh quá dài nên chữ sẽ bị mờ. Bạn chụp thành từng phần nhé.', eLink: 'Link cần bắt đầu bằng https://',
       eNet: 'Chưa nộp được vì mất kết nối. Bài vẫn còn ở đây, bạn thử lại nhé.', eOld: 'Phần nộp bài đang được cập nhật. Bài vẫn còn ở đây, bạn thử lại sau ít phút.',
       eImg: 'Không đọc được ảnh này, bạn chọn ảnh khác nhé.', eDoc: 'Chưa lưu được, bạn thử lại nhé.',
-      nav: 'Bài thầy giao: {n}/{t} đã nộp', navDone: 'Bài thầy giao: đã chấm điểm', navAgain: 'Có bài cần nộp lại', navDocs: 'Tài liệu: {n}/{t} đã nhận'
+      navTodo: '{n} bài chưa nộp', navAgainN: '{n} bài cần nộp lại', navSent: 'Đã nộp, chờ chấm', navDone: 'Đã chấm điểm', navDocsN: '{n} tài liệu chưa mở', navGot: 'Đã nhận tài liệu', navGuest: 'Có {n} bài thầy giao',
+      left: 'Bạn còn {x}.', leftGo: 'Xem bài'
     }
   };
 })(window.App = window.App || {});

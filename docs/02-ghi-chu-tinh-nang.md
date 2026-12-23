@@ -637,7 +637,13 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Sửa được:** admin › Hướng dẫn nhân sự › Sổ tay bằng ảnh › thẻ *Sửa nội dung* (mỗi trang một dòng) và *Tên các sổ tay*; trong app bật Chế độ sửa, Sửa trang này. Tour: bước Trợ giúp ở Trang chủ nhắc Sổ tay; tour admin chính có bước Sổ tay bằng ảnh.
 - **File:** `src/js/data/guidebook.js`, `src/js/data/guidebook-shots.js` (sinh ra), `src/js/guidebook.js` (vẽ dùng chung app/admin), `scripts/guidebook/` (chụp ảnh, xem README).
 
+## Tiếng báo đúng, sai (23/12/2026)
+- Chấm xong một câu thì app kêu: đúng là hai nốt đi lên, sai là hai nốt đi xuống, đúng một phần là hai nốt ngang. Máy đang để im lặng thì app cũng im. Có ở buổi học, từng câu trong video TOEIC, Luyện tập không bấm giờ, Luyện nhanh, Sổ câu sai, các module, ô thử của khách. Thi thử và bài kiểm tra trình độ không kêu.
+- Học viên tắt ở cuối mục lục buổi học hoặc Hồ sơ › Giao diện. Admin › Quy tắc học: tắt cả app, chỉnh to nhỏ.
+- **File:** `src/js/tieng.js`, kiểm bằng `scripts/tieng-test.js`.
+
 ## Tự đánh giá cuối buổi: nút chọn có chữ (14/12/2026)
+- **23/12/2026:** buổi có bài thầy giao hay tài liệu thì mục này mang tên *Bài tập và tài liệu*, bài giao đứng trên, tự đánh giá đứng dưới. Xem `docs/luong/bai-nop.md`.
 - **Lỗi cũ:** trang Tự đánh giá dùng bảng 4 cột (Tôi có thể… / Chắc chắn / Chưa chắc / Nếu chưa chắc). Trên điện thoại bảng bị chuyển thành khối và ẩn dòng tiêu đề, nên mỗi tiêu chí còn 2 nút tròn xếp dọc không có chữ, lệch và rớt hàng.
 - **Bây giờ:** mỗi tiêu chí là một dòng: chữ tiêu chí, bên phải là thanh chọn dạng viên `.sh-seg` (cùng mẫu với thanh chọn bé, chọn khóa gia hạn) gồm **Chắc chắn** (xanh) / **Chưa chắc** (vàng), bấm lại để bỏ chọn. Dưới là dòng gợi ý có icon bóng đèn “Nếu chưa chắc: …”, đậm hơn khi đã chọn Chưa chắc. Điện thoại: thanh chọn nằm ngay dưới tiêu chí, thẳng lề trái (không đủ chỗ đứng cạnh chữ).
 - **Sửa được:** tiêu chí và gợi ý ôn lại vẫn ở admin › buổi học › Tự đánh giá cuối buổi (hoặc Sửa trang này trên app). Chữ 2 nút và nhãn “Nếu chưa chắc:” ở admin › Cài đặt › Quy tắc học (`selfYes`, `selfNo`, `selfTip`).

@@ -594,6 +594,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 
 - Mục trong hộp thoại, ngăn kéo mà là đường dẫn thì bấm phải tới trang đó: hộp thoại không được chặn cú bấm của thẻ `a`. Đã có lần cả menu Thêm trên điện thoại bấm không đi đâu.
 - Chọn rồi mới Kiểm tra, ở mọi màn có câu hỏi. Đếm bằng đúng thứ người học thấy trên màn (câu, ô, cặp), không đổi ra phần trăm.
+- Tên mục phải nói thứ quan trọng nhất bên trong, không nói thứ đứng đầu trang. Mục còn việc chưa làm thì không có dấu tích xanh, không ghi Đã hoàn thành; vàng và đỏ chỉ dành cho việc bắt buộc còn nợ.
 
 ## 54. Thành phần lớn phải tự co theo chỗ nó đứng, và nhiều kỳ thi phải nhìn ra ngay (23/12/2026, anh: "lỗi thiết kế hả???", "background giống nhau nên nhìn ko phân biệt được đâu là khoá nào")
 
