@@ -476,7 +476,7 @@
       };
       /* "Tranh 2 {{1}} · Tranh 3 {{2}} · ...": mỗi ý một ô riêng, nhãn không rời khỏi ô chọn của nó */
       const y = P.length > 4 && !blank(P[0]) && blank(P[P.length - 1]) && P.slice(1, -1).every((t) => /^\s*·\s*\S/.test(t));
-      if (y) return `<div class="qt-line qt-luoi">${P.slice(0, -1).map((t, i) => `<span class="qt-o"><b>${esc(t.replace(/^\s*·\s*/, '').trim())}</b>${sel(i)}</span>`).join('')}</div>`;
+      if (y) return `<div class="qt-line qt-luoi">${P.slice(0, -1).map((t, i) => `<span class="qt-o"><b>${esc(t.replace(/^\s*·\s*/, '').replace(/\s*(→|=|:|-)\s*$/, '').trim())}</b>${sel(i)}</span>`).join('')}</div>`;
       return `<div class="qt-line">${P.map((t, i) => esc(t) + (i < P.length - 1 ? sel(i) : '')).join('')}</div>`;
     }
     if (q.kind === 'open') {

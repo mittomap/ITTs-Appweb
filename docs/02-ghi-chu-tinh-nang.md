@@ -1533,8 +1533,8 @@ Tên theo biên bản họp 21/12/2026, anh duyệt áp dụng 23/12. Thay bộ 
 
 ## Sửa sau vòng chấm 10 (23/12/2026)
 
-- **Đơn đang chờ xác nhận:** nút mua ở trang chặng đổi thành "Xem đơn đang chờ" (`A.buyMoBtn`, chữ `ordSeeBtn`), không mời trả tiền lần nữa.
-- **Vào bằng mật khẩu tạm:** hộp đổi mật khẩu tự mở một lần ngay sau khi đăng nhập (`A.tkNote`, dong-bo.js). Đóng hộp thì thẻ nhắc vẫn còn.
+- **Đơn đang chờ xác nhận:** nút mua ở trang chặng đổi thành "Xem đơn đang chờ" (`A.buyMoBtn`, chữ `ordSee`), không mời trả tiền lần nữa. Chỉ tính đơn cùng kỳ thi (`A.ordFor`, hub.js); đơn Mentor, đơn kỳ thi khác thì giữ nút mua. Mở buổi còn khóa cũng nói đơn đang chờ. Vào màn thanh toán mới khi có đơn đang chờ thì thẻ đơn nằm trên cùng.
+- **Vào bằng mật khẩu tạm:** hộp đặt mật khẩu mới tự mở một lần cho mỗi tài khoản ngay sau khi đăng nhập (`A.tkNote`, dong-bo.js). Đóng hộp thì thẻ nhắc vẫn còn.
 - **Lịch học hôm nay** mở đúng phần đang học dở, cùng chỗ với nút Học tiếp (plan.js).
 - **Tranh của câu hỏi không tải được:** báo và có nút Tải lại (`.pic-loi`, util.js; chữ `picLoi`, `picTai`). Câu nhiều ô kiểu "Tranh 2, Tranh 3" xếp mỗi tranh một ô (`.qt-luoi`, qt.js).
 - **Cổng Mentor:** bấm Kết thúc ca luôn hỏi lại, kể cả khi không ai chờ, vì kết thúc ca là đăng xuất (`mEndAsk0`).
