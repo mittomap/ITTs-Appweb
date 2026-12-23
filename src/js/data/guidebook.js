@@ -68,12 +68,12 @@
         ], 'Bạn nên dùng tai nghe khi làm bài nghe và cho phép dùng micro khi luyện nói.', '#/'),
 
       P(H, 'Khóa học và buổi học', 'khoa-hoc', 'Trang Khóa học: mục tiêu của bạn và chọn lộ trình',
-        'Trang này có mỗi kỳ thi một thẻ: lộ trình bạn đang học, kèm tiến độ và thời hạn. Khối Tư vấn đạt mục tiêu mới ở trên cùng giúp bạn chọn lộ trình mới. Bạn chỉ cần cho biết mức cần đạt, ngày thi và giờ học mỗi ngày, app sẽ gợi ý lộ trình, số tháng nên học và khả năng đạt.', [
+        'Trang này có một thẻ cho kỳ thi bạn đang theo: lộ trình, kèm tiến độ và thời hạn. Khối Tư vấn đạt mục tiêu mới ở trên cùng giúp bạn chọn lộ trình mới. Bạn chỉ cần cho biết mức cần đạt, ngày thi và giờ học mỗi ngày, app sẽ gợi ý lộ trình, số tháng nên học và khả năng đạt.', [
           I('Tư vấn đạt mục tiêu mới', 'Khi đã có khóa, khối này nằm trên cùng. Bấm Bắt đầu tư vấn để mở bộ câu hỏi, bấm Về khóa đang học để quay lại. Nếu chưa có khóa, trang mở thẳng vào bộ tư vấn.', 'ctabs'),
-          I('Mục tiêu của bạn', 'Mỗi kỳ thi có một thẻ, ghi mức bạn cần đạt, thời hạn, tiến độ và buổi nên học tiếp. Trên đường đi, mỗi ô là một buổi, chọn một ô để xem buổi đó học gì. Bấm ô có dấu + để xem hết các buổi. Bạn bấm Học tiếp để vào bài, hoặc bấm vào từng chặng để xem kỹ hơn.', 'owned'),
-          I('Gia hạn, chọn mục tiêu cao hơn', 'Bấm Gia hạn thì số tháng mới được cộng vào thời hạn đang có. Dưới thanh trượt, app cho biết số tháng bạn chọn vừa, thiếu hay dư so với lộ trình của bạn. Muốn học lên mức cao hơn, bạn bấm Chọn mục tiêu cao hơn.', 'goal-more'),
+          I('Mục tiêu của bạn', 'Kỳ thi bạn đang theo có một thẻ, ghi mức bạn cần đạt, thời hạn, tiến độ và buổi nên học tiếp. Trên đường đi, mỗi ô là một buổi, chọn một ô để xem buổi đó học gì. Bấm ô có dấu + để xem hết các buổi. Bạn bấm Học tiếp để vào bài, hoặc bấm vào từng chặng để xem kỹ hơn.', 'owned'),
+          I('Gia hạn, chọn mục tiêu cao hơn', 'Bấm Gia hạn thì số tháng mới được cộng vào thời hạn đang có. Dưới thanh trượt, app cho biết số tháng bạn chọn vừa, thiếu hay dư so với lộ trình của bạn. Gói VSTEP và APTIS cho bạn đổi mục tiêu lúc nào cũng được, bạn bấm Đổi mục tiêu để chọn lại.', 'goal-more'),
           I('Tư vấn đạt mục tiêu', 'Bạn trả lời vài câu về kỳ thi, mức cần đạt, trình độ, ngày thi, giờ học mỗi ngày và cách học. Chặng nào có thêm tốc độ Nhanh hoặc Cấp tốc thì có câu chọn tốc độ, kèm nút xem chương trình từng tốc độ. Nếu chưa rõ trình độ, bạn làm bài kiểm tra ngay trong trang. App sẽ tính số giờ, số tuần, khả năng đạt và gói nên chọn.', '2|goalplan'),
-          I('Học thêm với Mentor', 'Câu này hiện sau khi bạn chọn trình độ. Khi thêm Mentor hoặc gói chấm đề thi thử, khả năng đạt tăng lên và thời gian học ngắn lại. Bạn xem gói theo buổi, theo tuần hoặc theo tháng rồi tích gói cần thêm, không cần thì bỏ tích. Số tiền và thời gian sẽ đổi theo. Bấm nút chữ i để xem mỗi gói làm được gì.', '2|text:Bạn muốn thêm gì không?'),
+          I('Học thêm với Mentor', 'Câu này hiện sau khi bạn chọn trình độ. Khi thêm Mentor hoặc gói chấm đề thi thử, khả năng đạt tăng lên và thời gian học ngắn lại. Bạn xem Mentor theo ngày, theo tuần hoặc theo tháng, kéo chọn số lượng rồi tích gói cần thêm, không cần thì bỏ tích. Số tiền và thời gian sẽ đổi theo. Bấm nút chữ i để xem mỗi gói làm được gì.', '2|text:Bạn muốn thêm gì không?'),
           I('Số tháng, Mua theo gợi ý', 'App chọn sẵn số tháng vừa với lộ trình, bạn kéo thanh để đổi. Tổng tiền nằm ở khung kết quả. Bạn bấm Mua theo gợi ý để tới trang thanh toán với đúng những gì đã chọn. Nếu bạn đã có đủ khóa, nút này là Vào học. Muốn hỏi thêm trước khi mua, bạn bấm Nhắn Zalo tư vấn.', '2|text:Bạn học mấy tháng?'),
           I('Thông tin từng khóa', 'Muốn xem nội dung, số buổi và mức đạt được của một khóa, bạn mở danh sách này rồi bấm tên khóa.', '3|cindex')
         ], 'Nếu chưa rõ trình độ, bạn bấm Làm bài kiểm tra ở câu hỏi về trình độ hiện tại.', '#/khoa-hoc'),
@@ -266,7 +266,7 @@
           I('Tên và mục tiêu', 'Mục tiêu, tổng XP và tài khoản đang dùng.', 'css:.pf-head h2'),
           I('Cập nhật thông tin, Đăng xuất', 'Bấm Cập nhật thông tin để sửa tên, số điện thoại, email, mục tiêu và ngày thi ngay bên dưới. Nút Đăng xuất nằm bên cạnh.', 'css:.pf-acts'),
           I('Cài đặt và hỗ trợ', 'Gồm danh hiệu, bé đồng hành, giao diện, bật tắt tiếng báo đúng sai và liên hệ trung tâm. Bạn bấm từng dòng để mở.', 'text:Cài đặt và hỗ trợ'),
-          I('Thời hạn', 'Mỗi khóa, gói Mentor còn bao nhiêu ngày, bao nhiêu buổi.', 'text:Tài khoản của bạn'),
+          I('Thời hạn', 'Mỗi khóa, gói Mentor còn bao nhiêu ngày.', 'text:Tài khoản của bạn'),
           I('Gia hạn', 'Thời hạn mới được cộng tiếp vào thời hạn cũ, gia hạn sớm không mất ngày nào.', 'text:Gia hạn')
         ], 'Thời hạn được tính từ ngày mua. Riêng khóa đang mở dần (TOEIC) thì tính từ ngày mở đủ bài. Module mua một lần, không phải mua lại, và mở được khi bạn còn ít nhất một khóa còn hạn.', '#/ho-so'),
       P(H, 'Hồ sơ và mua khóa', 'danh-hieu', 'Danh hiệu',
@@ -277,7 +277,7 @@
         ], 'Nhận danh hiệu mới, bạn có thể chia sẻ ảnh danh hiệu với bạn bè.', '#/ho-so/danh-hieu'),
       P(H, 'Hồ sơ và mua khóa', 'thanh-toan', 'Mua khóa và thanh toán',
         'Bạn xem gói tháng, nhập mã giới thiệu nếu có rồi chọn cách thanh toán. Khi chuyển khoản, bạn quét mã QR đã điền sẵn số tiền và nội dung. Khóa học tự mở sau khi trung tâm xác nhận đã nhận tiền.', [
-          I('Gói tháng', 'Với gói tháng, bạn học được cả lộ trình của kỳ thi trong số tháng đã chọn.', 'text:Lộ trình VSTEP'),
+          I('Gói tháng', 'Một học phí học được mọi đầu ra của VSTEP và APTIS trong số tháng đã chọn. TOEIC mua riêng.', 'text:Gói VSTEP và APTIS'),
           I('Người mua', 'Đây là thông tin tài khoản dùng cho đơn. Bạn bấm Sửa nếu cần đổi.', 'text:Người mua'),
           I('Mã giới thiệu', 'Nhập mã rồi bấm Áp dụng, tổng tiền giảm ngay.', 'text:Mã giới thiệu'),
           I('Cách thanh toán', 'Chuyển khoản bằng mã QR.', 'text:Thanh toán bằng'),
@@ -300,11 +300,11 @@
         ], 'Nếu thấy đề hoặc đáp án bị sai, bạn bấm Phản ánh ngay trên câu đó để trung tâm biết chính xác câu cần sửa.', '#/'),
       P(H, 'Đăng ký thi và hỗ trợ', 'hoi-mentor', 'Hỏi Mentor và gọi video với Mentor',
         'Khi có gói Mentor, bạn gọi video với Mentor ngay trong app vào giờ gặp Mentor mỗi ngày. Bạn chỉ cần xếp hàng, và ghi trước câu hỏi nếu muốn.', [
-          I('Gói Mentor của bạn', 'Đầu trang cho biết gói Mentor của bạn còn bao nhiêu ngày hoặc mấy buổi. Khi cần thêm, bạn bấm Mua thêm.', 'mq-status'),
+          I('Gói Mentor của bạn', 'Đầu trang cho biết gói Mentor của bạn còn bao nhiêu ngày. Khi cần thêm, bạn bấm Mua thêm.', 'mq-status'),
           I('Phòng Mentor lúc này', 'Ở đây, bạn biết Mentor nào đang sẵn sàng và ở phòng nào. Ảnh xám nghĩa là phòng chưa có Mentor. Mỗi phòng ghi rõ Mentor đang rảnh hay đang gặp học viên khác, có bao nhiêu người chờ và phải chờ khoảng bao lâu.', 'mq-rooms'),
           I('Ghi câu hỏi rồi xếp hàng', 'Bạn chọn Mentor nào rảnh trước, hoặc chọn phòng của Mentor muốn gặp, rồi bấm Xếp hàng. Nếu muốn Mentor chuẩn bị trước, bạn ghi câu hỏi và đính kèm bài. Lần đầu gửi, bạn cần tích ô đồng ý chia sẻ thông tin với Mentor. Trong lúc chờ, bạn được đổi phòng một lần.', 'mq-main'),
           I('Kiểm tra mic, camera', 'Dòng này cho biết mic, camera và thông báo đã dùng được chưa. Nếu chưa, bạn bấm Cho phép. Nếu bị chặn, bạn làm theo hướng dẫn hiện ngay ở đó.', 'mq-dev'),
-          I('Câu hỏi, lượt đã gặp, cộng bù', 'Câu trả lời của Mentor, các lượt đã gặp và các buổi trung tâm cộng bù khi có sự cố đều ở đây.', 'mq-asks')
+          I('Câu hỏi, lượt đã gặp, cộng bù', 'Câu trả lời của Mentor, các lượt đã gặp và các ngày trung tâm cộng bù khi có sự cố đều ở đây.', 'mq-asks')
         ], 'Khi đến lượt, app hiện thông báo lớn và đổ chuông dù bạn đang ở trang nào. Bạn bấm Vào phòng Mentor để vào ngay. Nếu bạn không vào sau 2 lần gọi, lượt được chuyển cho người kế tiếp. Trong phòng, cạnh video có câu hỏi bạn đã gửi, tài liệu Mentor gửi và ghi chú riêng của bạn (Mentor không xem được ghi chú này). Nếu lỡ tắt trang hoặc mất mạng, bạn mở lại trang để vào phòng tiếp. Nếu lượt đã đóng, bạn bấm Xếp hàng lại, câu hỏi cũ đã được điền sẵn.', '#/hoi-mentor'),
 
       /* ============ SỔ TAY QUẢN TRỊ ============ */
@@ -398,7 +398,7 @@
 
       P(Q, 'Bán hàng', 'doi-gia', 'Đổi giá gói học',
         'App bán theo tháng. Bạn đặt giá 1 tháng và mức giảm ở Bán hàng › Trang chọn lộ trình, app sẽ tự tính giá cho mọi số tháng.', [
-          I('Giá 1 tháng', 'Đặt giá 1 tháng cho từng kỳ thi.', 'css:.qtr-f:has([data-p=\'GOAL:["mPrice","VSTEP"]\'])'),
+          I('Giá 1 tháng', 'Đặt giá 1 tháng cho từng kỳ thi. VSTEP và APTIS đang chung một gói nên cùng theo giá VSTEP; nhóm này sửa ở ô Kỳ thi chung một học phí.', 'css:.qtr-f:has([data-p=\'GOAL:["mPrice","VSTEP"]\'])'),
           I('Mức giảm cho mỗi tháng mua thêm', 'Số % giảm khi học viên mua thêm một tháng. Ô bên cạnh là mức giảm tối đa.', 'css:.qtr-f:has([data-p=\'GOAL:["mStep"]\'])'),
           I('Giá Mentor, module', 'Bạn sửa ở Bán hàng › Bảng giá, thẻ Mentor và thẻ Module. Giá của từng module được sửa ở trang của module đó.', '')
         ], 'Sau khi lưu, mở app xem trang thanh toán rồi xuất bản.', '#/chon-lo-trinh'),
@@ -443,7 +443,7 @@
           I('Máy chủ và Zoom', 'Phần này tự mở khi chưa nối máy chủ, sai mật khẩu hoặc mất mạng. Bạn nhập mật khẩu máy chủ một lần trên máy này. Nếu một phòng chưa có Zoom, bạn bấm Nối phòng Zoom.', 'mq-server'),
           I('Số người chờ', 'Số học viên đang chờ và số tin nhắn hỏi Mentor chưa trả lời.', 'mq-sum'),
           I('Các phòng', 'Mỗi phòng một dòng: Mentor nào đang trực và đang làm gì (đang gặp, đang mời học viên, tạm nghỉ). Mentor làm sai quy định thì bấm Mời ra và khóa: Mentor rời phòng ngay, học viên đang gặp về đầu hàng chờ và giữ thời gian còn lại, tài khoản chuyển Tạm khóa.', 'mq-rooms'),
-          I('Lượt đã gặp và cộng bù', 'Mỗi ngày, lượt vào phòng đầu tiên trừ 1 buổi. Nếu có sai sót, bạn bấm Cộng bù, ghi lý do và tên người cộng.', 'mq-turns')
+          I('Lượt đã gặp và cộng bù', 'Mỗi ngày, lượt vào phòng đầu tiên trừ 1 ngày Mentor. Nếu có sai sót, bạn bấm Cộng bù, ghi lý do và tên người cộng.', 'mq-turns')
         ], 'Muốn mở lại cho Mentor đã bị khóa, bạn vào thẻ Tài khoản và bật Đang dùng. Nếu nghi lộ mã, bạn tạo mã mới. Giờ trực, phòng, thời gian mỗi lượt sửa ở thẻ Khung giờ & phòng.', '#/hang-cho-mentor'),
       P(Q, 'Học viên và kỳ thi', 'hang-cho-mentor', 'Cổng Mentor: Điều hành buổi (việc của Mentor)',
         'Phần này giúp bạn hướng dẫn Mentor mới. Trong một ca trực, Mentor làm mọi việc trên cùng một trang, gồm gọi video, xem hàng chờ và hồ sơ học viên.', [
@@ -471,8 +471,8 @@
           I('Sự cố chưa xử lý', 'Mentor báo các sự cố như video lỗi, mạng yếu hay học viên vào nhầm phòng. Xử lý xong, bạn bấm Đã xử lý. Các sự cố đã xử lý nằm ở cuối trang.', 'mt-issues')
         ], '', '#/su-co-mentor'),
       P(Q, 'Học viên và kỳ thi', 'cai-dat-mentor', 'Cài đặt Hỏi Mentor và chữ trên trang',
-        'Khi đổi giờ trực, ngày trực, số câu hỏi thử, hạn dùng buổi Mentor hoặc bất kỳ chữ nào học viên thấy ở Hỏi Mentor.', [
-          I('Các ô cài đặt', 'Chữ trên nút Hỏi Mentor câu này (qBtn), gợi ý trong ô hỏi nhanh (qPh), lời mời mua gói (qBuy), số câu hỏi thử cho người chưa có gói trả phí, tính cả Hỏi thêm (freeAsks), hạn dùng buổi Mentor theo tháng (validMonths), thời lượng lượt, số giây chờ, số lần gọi.', 'mq-cfg'),
+        'Khi đổi giờ trực, ngày trực, số câu hỏi thử, hạn dùng ngày Mentor hoặc bất kỳ chữ nào học viên thấy ở Hỏi Mentor.', [
+          I('Các ô cài đặt', 'Chữ trên nút Hỏi Mentor câu này (qBtn), gợi ý trong ô hỏi nhanh (qPh), lời mời mua gói (qBuy), số câu hỏi thử cho người chưa có gói trả phí, tính cả Hỏi thêm (freeAsks), hạn dùng ngày Mentor tính theo tháng (validMonths), thời lượng lượt, số giây chờ, số lần gọi.', 'mq-cfg'),
           I('Ngày trực', 'Tích các ngày có Mentor trực, bỏ tích hết là trực mọi ngày.', 'mq-days'),
           I('Nhận lượt cuối', 'Với ô lastMins, khi gần hết giờ trực, app chỉ nhận thêm người nếu còn đủ số phút này để gặp (mặc định là 5 phút). Người tới sau được mời quay lại giờ kế tiếp hoặc nhắn câu hỏi. Ô histPer là số mục mỗi trang trong lịch sử của học viên.', 'mq-text'),
           I('Chữ trên trang Hỏi Mentor', 'Bạn bấm để mở. Mỗi dòng có nhãn cho biết chữ hiện ở đâu. Bạn giữ nguyên {n}, {time}, {room} vì app tự điền.', 'mq-text')

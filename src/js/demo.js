@@ -295,15 +295,15 @@
      Hồ sơ có dòng Đổi mở lại popup. Đổi lựa chọn thì dựng lại dữ liệu mẫu (stamp có danh sách kỳ thi) rồi tải lại trang */
   A.demoOwnAsk = (first) => {
     if (!A.auth || A.auth.who !== 'demo' || !A.dialog) return;
-    const tx = (k) => A.uiTx(k, {}), esc = A.esc, EX = ['VSTEP', 'APTIS', 'TOEIC'].filter((x) => ((A.EXAMS || {})[x] || {}).on !== false), cur = own(), pick = cur.slice();
-    const card = (x) => `<button type="button" class="card pad er-opt do-opt" data-doex="${x}" aria-pressed="${pick.includes(x)}"><span class="do-ck" aria-hidden="true">${A.icon.check(16)}</span><b>${x}</b><span class="muted">${esc(tx('demoOwn' + x))}</span></button>`;
+    const tx = (k) => A.uiTx(k, {}), esc = A.esc, ON = ['VSTEP', 'APTIS', 'TOEIC'].filter((x) => ((A.EXAMS || {})[x] || {}).on !== false), nhom = (x) => ON.filter((y) => A.packSame(x, y)), EX = ON.filter((x) => nhom(x)[0] === x) /* mỗi gói một thẻ: VSTEP và APTIS chung */, cur = own(), pick = EX.filter((x) => nhom(x).some((y) => cur.includes(y)));
+    const card = (x) => `<button type="button" class="card pad er-opt do-opt" data-doex="${x}" aria-pressed="${pick.includes(x)}"><span class="do-ck" aria-hidden="true">${A.icon.check(16)}</span><b>${esc(A.packName(x))}</b><span class="muted">${esc(nhom(x).map((y) => (nhom(x).length > 1 ? y + ': ' : '') + tx('demoOwn' + y).replace(/^./, (c) => (nhom(x).length > 1 ? c.toLowerCase() : c))).join('. '))}</span></button>`;
     const okT = () => tx(pick.length ? 'demoOwnGo' : 'demoOwnNew');
     const tg = (e) => { const b = e.target.closest && e.target.closest('[data-doex]'); if (!b) return; const x = b.dataset.doex, i = pick.indexOf(x); if (i >= 0) pick.splice(i, 1); else pick.push(x); b.setAttribute('aria-pressed', i < 0); const ok = document.querySelector('.dlg-do [data-dlg="1"]'); if (ok) ok.textContent = okT(); };
     document.addEventListener('click', tg, true);
     A.dialog({ title: esc(tx('demoOwnT')), html: `<p class="muted do-sub">${esc(tx('demoOwnS'))}</p><div class="do-pick">${EX.map(card).join('')}</div>`, ok: esc(okT()), cls: 'dlg-do', close: !first }).then((ok) => {
       document.removeEventListener('click', tg, true);
       if (!ok) return; /* bấm ra ngoài, Esc, ×: giữ nguyên lựa chọn đang có (lần đầu là đủ mọi kỳ thi) */
-      A.demoOwnSet(pick.concat((A.demoOwnSaved() || []).filter((x) => !EX.includes(x)))); /* giữ kỳ thi admin đang tắt, bật lại thì có lại */
+      A.demoOwnSet([].concat(...pick.map(nhom)).concat((A.demoOwnSaved() || []).filter((x) => !ON.includes(x)))); /* giữ kỳ thi admin đang tắt, bật lại thì có lại */
       if (own().join('.') !== cur.join('.') || cu()) { A.demo.seed(); setTimeout(() => location.reload(), 80); } /* hộp thoại đóng còn lùi một mục lịch sử (dialog.js): tải lại ngay thì hai việc giẫm nhau */
     });
   };

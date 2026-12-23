@@ -8,7 +8,7 @@
   const KEY = 'itts-goal', TKEY = 'itts-goal-test';
   const G = () => A.GOAL || {};
   /* Số % khả năng đạt trên trang chọn lộ trình: mặc định TẮT (vòng chấm 1, 22/12/2026: người chưa làm bài nào thấy "82%", "+4%" như lời hứa đỗ, không có căn cứ). Bật lại: admin › Quy tắc › goalPct */
-  const qtyA = (S) => Object.fromEntries((A.GOAL.addons || []).filter((a) => a && a.per).map((a) => [a.id, S.mqty || 1])); /* số buổi Mentor lẻ */
+  const qtyA = (S) => S.mq || {}; /* số ngày, tuần, tháng Mentor đang kéo, theo mã mục thêm */
   const PCT = () => A.rule('goalPct') === true;
   const nf = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
   const fill = (t, V) => String(t || '').replace(/\{(\w+)\}/g, (m, k) => (k in V ? V[k] : m));
@@ -87,7 +87,8 @@
   const fmtH = (h) => hm(h) + ' mỗi ngày';
   const fmtW = (w) => (w >= 52 ? 'Khoảng 1 năm nữa' : w + ' tuần nữa') + (w >= 8 ? ` (khoảng ${String(Math.round(w / 4.33 * 2) / 2).replace('.', ',')} tháng)` : '');
   let mEx = '', mGoal = ''; /* kỳ thi, đầu ra đang tính: để chữ của thanh số tháng hiện giá ngay khi kéo */
-  const fmtM = (m) => { const q = A.goalMonthPrice(G(), m, mEx, mGoal).price, eb = A.earlyBundle ? A.earlyBundle({ mo: m, price: q }) : null; return m + ' tháng · ' + A.money(eb != null ? eb : q); };
+  const moPr = (m) => { const Q = A.goalMonthPrice(G(), m, mEx, mGoal), eb = A.earlyBundle ? A.earlyBundle({ mo: m, price: Q.price, camp: Q.camp }) : null; return eb != null ? eb : Q.price; };
+  const fmtM = (m) => { return m + ' tháng · ' + A.money(moPr(m)); };
   const fmtOf = { hpd: fmtH, when: fmtW, months: fmtM };
   A.glSlider = slider; A.glFmt = fmtOf; /* thanh trượt dùng chung: popup Mua thêm (account.js) chọn số tháng */
   /* Kéo: đổi chữ và phần tô của thanh ngay, chưa vẽ lại trang */
@@ -193,27 +194,26 @@
         <div><span>Bạn dành được</span><i><b class="${enough ? 'gl-ok' : 'gl-lack'}" style="width:${Math.max(4, R.hpd / mx * 100)}%"></b></i><strong>${hm(R.hpd)}</strong></div></div>
         ${R.ifMore && !hit ? `<p class="gl-note">${esc(fill(X.ifMore, { can: hm(R.ifMore.d), pct: R.ifMore.pct }))}</p>` : ''}</div>`;
     /* Bạn muốn thêm gì không (anh 23/12/2026): cùng thành phần, tên, dòng lợi ích và giá với popup Gia hạn, tab Mentor (A.showShop). Tích vào mới tính tiền, bỏ tích được; các gói Mentor chỉ chọn một.
-       Đổi thanh Theo buổi / Theo tuần / Theo tháng chỉ là xem, không tự đổi gói: gói đang chọn ở thẻ bên kia thì ghi ngay trên thanh. Thứ tự cố định theo admin (GOAL.addons) */
+       Đổi thanh Theo ngày / Theo tuần / Theo tháng chỉ là xem, không tự đổi gói: gói đang chọn ở thẻ bên kia thì ghi ngay trên thanh. Thứ tự cố định theo admin (GOAL.addons) */
     const ORD = (G().addons || []).map((x) => x.id), AD = R.addons.filter((a) => !a.soon).sort((x, y) => ORD.indexOf(x.id) - ORD.indexOf(y.id));
-    const MT = AD.filter((a) => a.mode), mOn = MT.find((a) => a.on), MD = [['session', 'Theo buổi'], ['week', 'Theo tuần'], ['month', 'Theo tháng']].filter((m) => MT.some((a) => a.mode === m[0])), md = MD.some((m) => m[0] === S.mmode) ? S.mmode : mOn ? mOn.mode : (MD[0] || [''])[0];
+    const MT = AD.filter((a) => a.mode), mOn = MT.find((a) => a.on), MD = A.mentorModes().filter((m) => MT.some((a) => a.mode === m[0])), md = MD.some((m) => m[0] === S.mmode) ? S.mmode : mOn ? mOn.mode : (MD[0] || [''])[0];
     const prA = (a) => (a.up ? `${A.money(a.price)}<small>lên ${esc(A.planName((A.APP_PLANS || []).find((p) => p.id === a.up), R.exam))}</small>` : a.consult ? 'Được tư vấn' : A.money(a.price));
-    const adRow = (a) => { const m = a.mid && A.mentorPk(a.mid), sub = m ? A.priceSub(m) : esc(a.desc);
-      return `<label class="sh-opt gl-add${a.on ? ' on' : ''}${a.per ? ' has-q' : ''}"><input type="checkbox" data-gadd="${esc(a.id)}"${a.on ? ' checked' : ''}><span class="sh-tx"><b>${esc(m ? m.name : a.name)}${m && m.best ? A.bestMark() : ''}${A.tamMark(m)}</b><small>${sub}${a.saveW ? ` · rút ngắn khoảng ${a.saveW} tuần` : ''}</small></span>
-        ${a.per ? `<span class="qty"><button type="button" data-gqty="-1" data-ga="${esc(a.id)}" aria-label="Bớt 1 buổi">−</button><b>${a.qty}</b><button type="button" data-gqty="1" data-ga="${esc(a.id)}" aria-label="Thêm 1 buổi">+</button></span>` : ''}<span class="sh-price">${prA(a)}${a.gain > 0 && PCT() ? `<small class="gl-gain">+${a.gain}%</small>` : ''}</span></label>`; };
-    const segA = MD.length > 1 ? `<div class="sh-seg gl-add-seg" role="radiogroup" aria-label="Cách mua Mentor">${MD.map((m) => `<button type="button" role="radio" data-gmode="${m[0]}" aria-checked="${m[0] === md}">${mOn && mOn.mode === m[0] && m[0] !== md ? `<i role="img" title="${esc(X.addOn || 'đang chọn')}" aria-label="${esc(X.addOn || 'đang chọn')}">${icon.check(14)}</i>` : ''}${m[1]}</button>`).join('')}</div>` : '';
+    const adRow = (a) => { const m = a.mid && A.mentorPk(a.mid), sub = esc(m ? m.sub : a.desc);
+      return `<label class="sh-opt gl-add${a.on ? ' on' : ''}"><input type="checkbox" data-gadd="${esc(a.id)}"${a.on ? ' checked' : ''}><span class="sh-tx"><b>${esc(m ? m.name : a.name)}${A.tamMark(m)}</b><small>${sub}${a.saveW ? ` · rút ngắn khoảng ${a.saveW} tuần` : ''}</small></span>
+        <span class="sh-price">${prA(a)}${a.gain > 0 && PCT() ? `<small class="gl-gain">+${a.gain}%</small>` : ''}</span></label>${m ? A.mentorSlider(a.mode, a.qty, 'gmq') : ''}`; };
+    const segA = MD.length > 1 ? A.mentorSeg(md, 'data-gmode', 'gl-add-seg', mOn ? mOn.mode : '', X.addOn) : '', mdA = AD.find((a) => a.mode === md);
     const addons = R.hopeless || !AD.length ? '' : `${!PCT() ? '' : R.pct <= R.pct0 && AD.some((a) => a.gain > 0) ? `<p class="gl-steps">${esc(X.gainNote || 'Số % là khả năng đạt tăng thêm.')}</p>` : ''}${PCT() && R.pct > R.pct0 ? `<p class="gl-steps">${fill(esc(X.total || 'Nếu thêm các phần này, khả năng đạt ước tính tăng từ {goc}% lên {pct}%'), { pct: `<b>${R.pct}</b>`, goc: R.pct0 })}</p>` : ''}
-      ${segA}<div class="sh-list">${AD.filter((a) => !a.mode || a.mode === md).map(adRow).join('')}</div>`;
+      ${segA}<div class="sh-list gl-adds" data-ga="${esc((mdA || {}).id || '')}">${AD.filter((a) => !a.mode || a.mode === md).map(adRow).join('')}</div>`;
     /* Nút "Theo gợi ý tối ưu" (anh 22/12/2026): một lần bấm chọn phần thêm theo cách học (GOAL.auto, autoTo) và số tháng nên mua (needMonths); có Hoàn tác. Chỉnh tay thì nút hiện lại */
+    const P = R.plan || {}; mEx = R.exam; mGoal = R.goal;
     const optRow = R.own ? `<button type="button" class="btn btn-sm b-o" data-gbest>${icon.sparkle ? icon.sparkle(14) + ' ' : ''}${esc(X.optBtn || 'Theo gợi ý tối ưu')}</button>`
-      : `<span class="gl-opton">${icon.check(14)} ${esc(X.optOn || 'Đang theo gợi ý tối ưu')}</span>${S.undo ? ` <button type="button" class="b-link" data-gundo>${esc(X.optUndo || 'Hoàn tác')}</button>` : ''}`;
-    const P = R.plan || {};
+      : `<span class="gl-opton">${icon.check(14)} ${esc(P.mo && A.campBetter(P.months, R.exam, moPr, A.goalMonthMax(G())) ? X.optOnC || 'Đang chọn đúng số tháng của lộ trình' : X.optOn || 'Đang theo gợi ý tối ưu')}</span>${S.undo ? ` <button type="button" class="b-link" data-gundo>${esc(X.optUndo || 'Hoàn tác')}</button>` : ''}`;
     const st1 = (c) => stg(c.id, c.id === (R.courses[0] || {}).id ? R.nowFrom : ''), soonCourses = R.courses.filter((c) => !c.content).map(st1), ownC = R.courses.filter((c) => c.owned).map(st1);
-    mEx = R.exam; mGoal = R.goal;
     const MX = R.plans.length, MS = Array.from({ length: MX }, (_, i) => i + 1);
     const planBox = R.byMonth && !R.cls
-      ? `${ownC.length ? `<p class="gl-note" style="margin:0 0 8px">Bạn đã có phần lộ trình ${esc(ownC.join(', '))}. Khi mua gói tháng, bạn học được cả lộ trình và số tháng mới được cộng vào thời hạn đang có.</p>` : ''}
+      ? `${ownC.length ? `<p class="gl-note" style="margin:0 0 8px">Bạn đã có phần lộ trình ${esc(ownC.join(', '))}. Khi mua gói tháng, bạn học được mọi đầu ra và số tháng mới được cộng vào thời hạn đang có.</p>` : ''}
         ${slider('months', MS, P.months || R.needMonths, fmtM, 'Số tháng học', MS.filter((m) => m === 1 || m === MX || String(G().mMarks || '1, 3, 6, 12').split(',').map((x) => +x).includes(m)).map((m) => [m, m === MX ? m + ' tháng' : String(m)]), R.needMonths)}
-        <p class="gl-note">${esc(A.moFit(P.months || R.needMonths, A.moNeedOf(R)) || A.moTier())}${P.early && A.early() ? ` <b>${esc(A.early().label)}: giảm thêm ${A.early().moPct}% (${esc(A.money(P.pre))} còn ${esc(A.money(P.price))}).</b>` : ''}</p>`
+        <p class="gl-note">${esc(A.moFit(P.months || R.needMonths, A.moNeedOf(R)) || A.moTier())}${P.early && A.early() ? ` <b>${esc(A.early().label)}: giảm thêm ${A.early().moPct}% (${esc(A.money(P.pre))} còn ${esc(A.money(P.price))}).</b>` : ''}</p>${A.campLine(P.months || R.needMonths, R.exam, moPr, 'months', R.goal)}`
       : R.cls
       ? `<div class="sh-list"><div class="sh-opt on"><span class="sh-tx"><b>${esc((A.UI_TEXT || {}).gfClsT || 'Lớp cấp tốc')} ${esc(lvl(R.cls.cid))}</b><small>${R.courses[0].sessions} buổi trực tuyến có giáo viên, ${R.perWeek} buổi mỗi tuần, tự học thêm ${R.cls.selfMin} phút mỗi ngày</small></span><span class="sh-price">${R.cls.fee ? A.money(R.cls.fee) : 'Được tư vấn'}</span></div></div>`
       : R.done ? `<p class="gl-note">${esc(X.doneT || 'Bạn đã học hết các buổi của chặng này')}, không cần mua thêm.</p>`
@@ -294,7 +294,7 @@
           : past ? '<div class="gl-verdict"><h2>Ngày thi đã qua</h2><span class="tag t-amb">Chọn lại</span></div><p class="gl-why">Bạn chọn ngày thi sắp tới, hoặc bấm "Chọn khoảng" nếu chưa biết ngày.</p>' : res ? res.html : `<div class="gl-wait">${A.cam ? A.cam('happy', 150) : ''}<h2>${esc(X.waitT || 'Lộ trình của bạn hiện ở đây')}</h2><p>${esc(kg ? X.waitNow || 'Bạn chọn trình độ hiện tại ở câu 3 nhé.' : kn ? X.waitGoal || 'Bạn chọn mức cần đạt ở câu 2 nhé.' : X.waitBoth || 'Bạn chọn mức cần đạt và trình độ hiện tại nhé.')}</p></div>`;
         const mini = !res ? '' : `<button type="button" class="gl-mini" data-gmini><span>${PCT() ? `<b>${R.pct}%</b> khả năng đạt · ` : ''}<b>${R.weeks} tuần</b> · ${R.totalPrice ? A.money(R.totalPrice) : 'tư vấn'}</span><span>Xem gợi ý ${icon.next(14)}</span></button>`;
         save(S);
-        return `<div class="gl-wrap"><section class="card gl-qs" aria-label="Câu hỏi">${questions(S, R, res ? res.more : null)}${mini}</section><section class="card gl-res${waitTest ? ' testing' : ''}${res || waitTest || past ? '' : ' wait'}" id="gl-res"${waitTest ? '' : ' aria-live="polite"'}>${right}</section></div>`;
+        return `<div class="gl-wrap"><section class="card gl-qs" aria-label="Câu hỏi">${questions(S, R, res ? res.more : null)}${mini}</section><section class="card gl-res${waitTest ? ' testing' : ''}${res || waitTest || past ? '' : ' wait'}" id="gl-res"${waitTest ? '' : ' aria-live="polite"'}>${right}</section></div>${res && !R.cls && !R.done ? A.tutorCard(R.exam, R.goal) : ''}`;
       },
       click(b) {
         if (b.hasAttribute('data-gmini')) { const x = document.getElementById('gl-res'); if (x) x.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return false; }
@@ -308,7 +308,6 @@
           return true;
         }
         if (b.dataset.gmode) { S.mmode = b.dataset.gmode; return true; }
-        if (b.dataset.gqty) { const R = calc(), a = R.addons.find((x) => x.id === b.dataset.ga); if (!a) return; S.mqty = Math.max(1, Math.min(20, a.qty + +b.dataset.gqty)); S.undo = null; S.picks = R.picks.filter((id) => (R.addons.find((x) => x.id === id) || {}).grp !== a.grp).concat(a.id); return true; } /* bấm − + là chọn luôn buổi lẻ, như popup Gia hạn */
         if (b.hasAttribute('data-greset') || b.hasAttribute('data-gbest')) { S.undo = { picks: S.picks, plan: S.plan }; S.picks = null; S.mmode = ''; S.plan = null; return true; }
         if (b.hasAttribute('data-gundo')) { if (S.undo) { S.picks = S.undo.picks; S.plan = S.undo.plan; } S.undo = null; return true; }
         if (b.hasAttribute('data-gtkeep')) { S.tOpen = false; return true; }
@@ -328,6 +327,7 @@
           if (t.checked) { cur = cur.filter((x) => !a.grp || ((G().addons || []).find((y) => y.id === x) || {}).grp !== a.grp); cur.push(k); } else cur = cur.filter((x) => x !== k);
           S.picks = R.addons.map((x) => x.id).filter((x) => cur.includes(x)); S.undo = null; return true; }
         if (t.dataset.gplan) { S.plan = t.dataset.gplan; S.undo = null; return true; }
+        if (t.dataset.gr === 'gmq') { const R = calc(), k = t.closest('.gl-adds'), a = R.addons.find((x) => x.id === (k && k.dataset.ga)); if (!a) return undefined; S.mq = Object.assign({}, S.mq, { [a.id]: +t.value + 1 }); S.mmode = a.mode; S.undo = null; S.picks = R.picks.filter((id) => (R.addons.find((x) => x.id === id) || {}).grp !== a.grp).concat(a.id); setTimeout(() => { const x = document.getElementById('gl-r-gmq'); if (x && document.activeElement === document.body) x.focus({ preventScroll: true }); }, 0); return true; } /* kéo số ngày, tuần, tháng là chọn luôn gói đó */
         if (t.dataset.gr) { const st = t.dataset.stops.split(',').map(Number), q = t.dataset.gr; if (q === 'months') S.plan = 'mo:' + st[+t.value]; else { S[q] = st[+t.value]; S.tk = Object.assign({}, S.tk, { [q]: 1 }); } S.undo = null; if (q === 'hpd') toProfile(S, 'hpd'); setTimeout(() => { const x = document.getElementById('gl-r-' + q); if (x && document.activeElement === document.body) x.focus({ preventScroll: true }); }, 0); return true; }
         if (t.id === 'gl-date') { S.date = t.value; S.tk = Object.assign({}, S.tk, { when: 1 }); if (weeksOf(S) > 0) toProfile(S, 'date'); return true; }
         return undefined;

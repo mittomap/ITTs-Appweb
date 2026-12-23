@@ -36,6 +36,7 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 | File chung | Luồng giữ chính | Luồng khác được làm |
 |---|---|---|
 | `src/js/views/pages.js` | Trang bán (Khóa học, trang khách); nền chung (Trang chủ, Hồ sơ, Tiến độ) | Thêm lời gọi sang file của mình |
+| `src/js/ban.js`, `src/js/data/ban.js` | Trang bán | Mentor theo ngày / tuần / tháng, Học 1-1, Chiến dịch ưu đãi; kỳ thi nào chung gói hỏi `A.packSame`, `A.packOf` (`account.js`) |
 | `src/js/account.js` | Trang bán | Đọc qua hàm `A.*`; không chép lại cách tính giá |
 | `src/js/data/courses.js`, `roadmap.js` | Trang bán (cấu trúc trường) | Thêm khóa, lộ trình của kỳ thi mình; thêm trường mới thì báo luồng trang bán |
 | `src/js/data/settings.js`, `src/js/content.js` (`KEYS`, `SHAPE`) | Nền chung, quản trị | Thêm khóa mới có mặc định; không đổi khóa cũ |

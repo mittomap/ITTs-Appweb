@@ -71,7 +71,7 @@
     const doneCard = (g) => { const R = mineOn(), L1 = U(g), x = R && R.cids.length && R.cids.every((c) => R.how[c] === 'ext');
       return ticket(g, `<div class="afi-ok"><span class="afi-tick">${icon.check(18)}</span><div><h3 class="afi-t">${x ? T('doneExt', V(g)) : T('doneTitle', Object.assign(V(g), { khoa: V(g).khoa.replace(/^Lộ/, 'lộ').replace(/, Lộ/g, ', lộ') }))}</h3>${L1.map((u) => `<p class="muted">${L1.length > 1 ? esc(u.name) + ' · ' : ''}${esc(endOf(u))}</p>`).join('')}</div></div>
         ${((q) => (q ? `</div></section>${q}<section><div class="stack">` : ''))(L1.map((u) => (u.ex ? A.startAsk(u.ex) : '')).join(''))}${L1.map((u, i) => `<a class="btn ${i ? 'b-o' : 'b-r'}" data-gomine href="${u.ex ? A.url.courses() : A.url.course(u.cid)}">${L1.length > 1 ? 'Vào ' + esc(u.name.replace(/^Lộ/, 'lộ')) : 'Vào học'}</a>`).join('')}`, { mood: 'win', done: true }); };
-    const payOf = (g) => U(g).map((u) => { const c = A.findCourse(u.cid), full = F.fullPrice(g.months, c.exam); return { u, full, price: F.cutPrice(full, g.pct) }; });
+    const payOf = (g) => U(g).map((u) => { const c = A.findCourse(u.cid), full = F.fullPrice(g.months, c.exam); return { u, full, price: F.payPrice(g.months, c.exam, g.pct) }; });
     const prLine = (W) => { const s = W.reduce((t, x) => t + x.price, 0), f = W.reduce((t, x) => t + x.full, 0); return `<div class="afi-pay"><span>${T('payLeft')}</span><span><s>${A.money(f)}</s> <b>${A.money(s)}</b></span></div>`; };
     const payCard = (g) => { const v = V(g), W = payOf(g).filter((x) => A.afiPlans(A.findCourse(x.u.cid)).some((p) => p.afi === code));
       return ticket(g, `<h3 class="afi-t">${T('claimTitle', v)}</h3>${W.length ? prLine(W) + `<button class="btn b-r" data-afi="pay">${T('payBtn')}</button>` : ''}`); };
