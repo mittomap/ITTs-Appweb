@@ -611,7 +611,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 
 ## 55. Bấm nhanh không được mất bước, nút không chạy khỏi con trỏ (23/12/2026, anh gửi video: "bấm kiểm tra mà nó nhảy lung tung phải ko")
 
-- Người thật bấm đúp, bấm vội. Lần bấm thứ hai rơi vào nút vừa hiện ra dưới con trỏ thì app bỏ qua trong 0,4 giây tính từ lúc màn mới vẽ xong (`bamT` ở `util.js`, áp cho cả app). Bấm liên tục cùng một nút (mũi tên, cộng trừ) vẫn ăn đủ. Nút đổi sang bước khác mà bấm hai lần sẽ mất một bước (Kiểm tra, Tiếp tục, Bỏ qua) thì gắn thêm `data-mot`.
+- Người thật bấm đúp, bấm vội. Lần bấm thứ hai rơi vào nút vừa hiện ra dưới con trỏ thì app bỏ qua trong 0,4 giây tính từ lúc màn mới vẽ xong (`bamT` ở `util.js`, áp cho cả app). Bấm liên tục cùng một nút (mũi tên, cộng trừ) vẫn ăn đủ. Nút đổi sang bước khác mà bấm hai lần sẽ mất một bước (Kiểm tra, Tiếp tục, Bỏ qua) thì gắn thêm `data-mot`; nút chấm bài gắn `data-mot="750"` để kịp thấy đáp án.
 - Nút chuyển trang đứng yên ở mọi hoạt động. Thứ lúc có lúc không (mẹo, lời bé, nhãn) đặt DƯỚI hàng nút đó, không đặt trên.
 - Chấm xong thì câu hỏi và lựa chọn ở nguyên chỗ, kết quả hiện thêm bên dưới. Thứ không còn dùng (Bấm giờ) thì ẩn mà giữ chỗ. Nút hiện thêm ở thanh đầu trang không được làm thanh đó cao lên.
 - Máy kiểm: `scripts/bam-test.js`.

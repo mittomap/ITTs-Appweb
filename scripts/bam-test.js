@@ -41,7 +41,7 @@ let fail = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fail++; console.log('
         else if (t.xong) {
           ok(t.qi === gi, ten + 'bấm nhanh Kiểm tra thì nhảy sang câu ' + (t.qi + 1));
           if (s.de && t.de && !/passage|bộ/.test(d)) ok(Math.abs((t.de[1] + t.y) - (s.de[1] + s.y)) < 3, ten + `chấm xong câu hỏi nhảy ${Math.round(t.de[1] + t.y - s.de[1] - s.y)}px`);
-          await p.waitForTimeout(500); t = await st(); if (t.tt) { await p.mouse.click(t.tt[0], t.tt[1]); await p.waitForTimeout(150); ok((await st()).qi === gi + 1, ten + 'đọc xong bấm Tiếp tục thì sang câu kế'); }
+          await p.waitForTimeout(300); if (t.tt && !L.cham) { L.cham = 1; await p.mouse.click(t.tt[0], t.tt[1]); /* chỗ khác thì ăn ngay */ await p.waitForTimeout(100); const u = await st(); if (Math.hypot(t.tt[0] - s.kt[0], t.tt[1] - s.kt[1]) < 5) ok(u.qi === gi, ten + 'bấm đúp chậm (0,5 giây) vẫn ở lại xem đáp án'); if (u.qi !== gi) continue; } await p.waitForTimeout(700); t = await st(); if (t.tt) { await p.mouse.click(t.tt[0], t.tt[1]); await p.waitForTimeout(150); ok((await st()).qi === gi + 1, ten + 'đọc xong bấm Tiếp tục thì sang câu kế'); }
         } else ok(t.qi <= gi + 1, ten + `bấm nhanh hai lần chỉ sang tối đa một trang (${t.qi + 1})`); /* còn câu trống thì ở lại */
       }
     }

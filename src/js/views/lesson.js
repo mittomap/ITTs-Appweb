@@ -384,7 +384,7 @@
         const can = canCheck(q);
         if (q.kind === 'tvideo') return `<div class="foot row"><button class="btn b-o" data-act="next">${esc((A.UI_TEXT || {}).tvBoQua || 'Bỏ qua phần này')}</button><span class="muted tv-foot">${esc((A.UI_TEXT || {}).tvFoot || 'Xem hết video để ghi nhận kết quả')}</span></div>`;
         const thieu = conThieu(q);
-        return `<div class="foot row${coThe(q) ? ' f-the' : ''}"><button class="btn b-o" data-act="next" data-mot>Bỏ qua</button><span class="f-thieu" role="status">${esc(thieu)}</span>${coThe(q) ? `<button class="btn b-g f-sang" data-act="sangcau">${esc(UT('lsSangCau', 'Sang câu hỏi'))}</button>` : ''}${`<button class="btn f-cham ${can || conTrong(q) ? 'b-g' : 'b-x'}" data-act="check" data-mot ${can || conTrong(q) ? '' : 'disabled'}>${checkLabel(q)}</button>`}</div>`;
+        return `<div class="foot row${coThe(q) ? ' f-the' : ''}"><button class="btn b-o" data-act="next" data-mot>Bỏ qua</button><span class="f-thieu" role="status">${esc(thieu)}</span>${coThe(q) ? `<button class="btn b-g f-sang" data-act="sangcau">${esc(UT('lsSangCau', 'Sang câu hỏi'))}</button>` : ''}${`<button class="btn f-cham ${can || conTrong(q) ? 'b-g' : 'b-x'}" data-act="check" data-mot="750" ${can || conTrong(q) ? '' : 'disabled'}>${checkLabel(q)}</button>`}</div>`;
       }
       const soft = ['cards', 'speak', 'write'].includes(q.kind) || (QT(q.kind) && A.qt.soft(q, QX())) || readOnly(q);
       const pp = QT(q.kind) ? demSai(q) : null, ex1 = A.qt.exText ? A.qt.exText(q) : q.ex || '', mat = G.lost && !G.cu ? '<span class="xp-pill" style="background:#E03131">−1 tim</span>' : ''; /* ex1: lời giải không nhắc lại đáp án đã ghi. mat: Mini-test không trừ tim */
