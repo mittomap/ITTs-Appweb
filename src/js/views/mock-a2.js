@@ -146,7 +146,7 @@
       const tabs = `<div class="mk-tabs">${S.parts.map((P, i) => { const r = P.items.length ? ` (${P.items[0].n}–${P.items[P.items.length - 1].m || P.items[P.items.length - 1].n})` : ''; return `<button data-tab="${i}" aria-pressed="${t === i}">${esc(P.title)}${r}</button>`; }).join('')}</div>`;
       const nav = S.qs.length ? A.rl.nav((S.parts[t].type === 'sets' ? S.parts[t].items : S.qs).map((q) => { const v = D.ans[si][q.n], has = did(q, v) >= w(q), g = done ? got(q, v) : 0; return { n: no(q), w: w(q), did: did(q, v), got: g, attr: `data-go="${q.part}" data-gon="${q.n}" id="nq${q.n}"`, ans: has, fl: !done && D.fl[si + ':' + q.n], cur: q.part === t, res: done ? (g === w(q) ? 'good' : g ? 'some' : did(q, v) ? 'bad' : 'skip') : null }; }), { hint: done ? 'Bấm số câu để xem lại lời giải.' : 'Bấm số câu để nhảy tới câu đó.' }) : '';
       const n = sum(S.qs, (q) => did(q, D.ans[si][q.n]));
-      const foot = done ? '' : `<div class="mk-foot"><span class="muted">${S.qs.length ? `Đã làm ${n}/${tot(si)} câu` : S.k === 'speaking' ? 'Phần Nói tự luyện theo đồng hồ, câu mẫu hiện sau khi nộp' : 'Phần Viết tự chấm theo tiêu chí và bài mẫu'}</span>${t < S.parts.length - 1 ? `<button class="btn b-o" data-act="nexttab">${esc(S.parts[t + 1].title)} ›</button>` : ''}<button class="btn b-r" data-act="submitsec">${sure ? (S.qs.length && tot(si) > n ? `Còn ${tot(si) - n} câu chưa làm. Bấm lần nữa để nộp` : 'Bấm lần nữa để nộp phần ' + NAMES[S.k]) : 'Nộp bài ' + NAMES[S.k]}</button></div>`;
+      const foot = done ? '' : `<div class="mk-foot"><span class="muted">${S.qs.length ? `Đã làm ${n}/${tot(si)} câu` : S.k === 'speaking' ? 'Phần Nói tự luyện theo đồng hồ, câu mẫu hiện sau khi nộp' : 'Phần Viết tự chấm theo tiêu chí và bài mẫu'}</span><button class="btn ${t < S.parts.length - 1 && !sure ? 'b-q' : 'b-r'}" data-act="submitsec">${sure ? (S.qs.length && tot(si) > n ? `Còn ${tot(si) - n} câu chưa làm. Bấm lần nữa để nộp` : 'Bấm lần nữa để nộp phần ' + NAMES[S.k]) : 'Nộp bài ' + NAMES[S.k]}</button>${t < S.parts.length - 1 ? `<button class="btn b-r" data-act="nexttab">${esc(S.parts[t + 1].title)} ›</button>` : ''}</div>`;
       return `<div class="stack a2-sec" ${A.rl.wrap(KEY2(si))}>${tabs}${nav}${part(si, S.parts[t], done)}${foot}</div>`;
     }
     function intro() {
@@ -185,7 +185,7 @@
     }
     function nextSec() {
       stop(); sure = false; D.sec++; D.tab = 0;
-      if (isDone()) { D.rev = 0; const ok = AUTO.reduce((t, si) => t + score(si), 0), all = AUTO.reduce((t, si) => t + tot(si), 0) || 1; store.addTest({ id: T.id, title: 'Thi thử ' + LV + ' · ' + T.title + ' (' + autoNames + ')', skill: 'mock', score10: Math.round(ok / all * 20) / 2, flags: A.clk.sum(D.clk) }); store.addXP(ok * A.xpRule('mockQ') + A.xpRule('mockDone')); wrongs(); }
+      if (isDone()) { D.rev = 0; const ok = AUTO.reduce((t, si) => t + score(si), 0), all = AUTO.reduce((t, si) => t + tot(si), 0) || 1; store.addTest({ id: T.id, title: 'Thi thử ' + LV + ' · ' + T.title + ' (' + autoNames + ')', skill: 'mock', score10: Math.round(ok / all * 20) / 2, ...(AUTO.reduce((t, si) => t + sum(SX[si].qs, (q) => did(q, D.ans[si][q.n])), 0) * 2 < all ? { phan: 1 } : {}), flags: A.clk.sum(D.clk) }); store.addXP(ok * A.xpRule('mockQ') + A.xpRule('mockDone')); wrongs(); }
       save(); draw(false); scrollTo({ top: 0 }); startTimer();
     }
     /* Sổ câu sai của Thi thử: ghi từng câu Đọc, Nghe (Viết tự chấm nên không đưa vào) */
@@ -193,6 +193,7 @@
       if (!A.wbook) return;
       SX.forEach((S, si) => { if (!S.qs.length) return; S.parts.forEach((P, pi) => P.items.forEach((q) => {
         const v = D.ans[si][q.n], base = { src: T.id, src_t: T.title, src_o: A.MOCKS.indexOf(T), sk: NAMES[S.k], qn: no(q), ty: P.title, o: si * 100 + q.n, ex: q.ex, ctx: { k: 'a2', id: T.id, si, pi, set: q.set }, au: S.k === 'listening' ? (q.audio || P.audio || null) : null };
+        if (!did(q, v)) return; /* câu để trống không vào sổ, cùng luật với buổi học, đề luyện */
         A.wbook.note('m', T.id + ':' + S.k[0].toUpperCase() + q.n, correct(q, v), () => {
           if (q.kind === 'qt') return Object.assign(A.wbSnap(q.Q, v), base);
           if (q.kind === 'fl') return Object.assign({ q: q.label + (q.pre || q.suf ? ` (${q.pre || ''}…${q.suf || ''})` : ''), ans: q.ans, u: v || '' }, base);

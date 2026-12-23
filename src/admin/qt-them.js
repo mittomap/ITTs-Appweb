@@ -33,7 +33,7 @@
     function form(p, pg, k, sub) {
       const has = (f) => gv(p.concat(f)) !== undefined;
       const ask = text(p.concat('p'), sub ? 'Câu hỏi' : 'Đề bài ', { wide: true });
-      const media = sub ? '' : (has('audio') ? audioF(p, 'Đoạn nghe kèm đề (lời đọc)') : `<div class="st-addons wide">${addon(p, 'audio', 'Đoạn nghe', '')}</div>`);
+      const media = sub ? '' : (has('audio') ? audioF(p, 'Đoạn nghe (link mp3 hoặc lời để máy đọc)') : `<div class="st-addons wide">${addon(p, 'audio', 'Đoạn nghe', '')}</div>`);
       const secs = num(p.concat('prep'), 'Chuẩn bị', { suf: 'giây', hint: '0 = nói ngay' }) + num(p.concat('lim'), k === 'rd' ? 'Thời gian đọc' : 'Thời gian nói', { suf: 'giây' });
       if (k === 'tn') return ask + (has('ctx') ? text(p.concat('ctx'), 'Đoạn ngắn cho sẵn', { wide: true, area: true, rows: 3, drop: true }) : sub ? '' : `<div class="st-addons wide">${addon(p, 'ctx', 'Đoạn ngắn cho sẵn', '')}</div>`) + text(p.concat('s'), 'Mệnh đề cần xét', { wide: true, area: true, rows: 2 })
         + sel(p.concat('set'), 'Bộ lựa chọn', [['tf', 'True / False / Not Given'], ['yn', 'Yes / No / Not Given']], { hint: 'Yes / No dùng khi hỏi ý kiến của tác giả.' }) + sel(p.concat('a'), 'Đáp án đúng', pg.set === 'yn' ? [[-1, 'Chọn…'], [0, 'Yes (Có)'], [1, 'No (Không)'], [2, 'Not Given (Không có thông tin)']] : [[-1, 'Chọn…'], [0, 'True (Đúng)'], [1, 'False (Sai)'], [2, 'Not Given (Không có thông tin)']], { ty: 'n' }) + exF(p);

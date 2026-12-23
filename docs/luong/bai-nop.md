@@ -40,3 +40,5 @@ Tên chung ở mọi nơi: **Bài thầy giao**. Mentor chưa tự giao được
 `node scripts/homework-test.js` (~1 phút, máy chủ giả): luật máy chủ và luồng học viên, quản trị, Cổng Mentor.
 
 **Trang gom bài** `#/bai-giao` (`views/hub.js`, `A.views.homework`, dữ liệu `A.hw.rec`/`pull`): mọi bài thầy giao đã tới lượt, kèm trạng thái, điểm. Sửa trạng thái bài thì kiểm cả trang này.
+
+**Đề bài đi kèm bài nộp:** `homework.js` gửi `de`, `bai.gs` lưu cùng bài, màn chấm (`src/admin/homework.js`) hiện phía trên Bài làm. Bài nộp trước 23/12/2026 không có đề.

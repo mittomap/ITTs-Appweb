@@ -209,7 +209,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
         await p.keyboard.press('Escape'); await p.waitForTimeout(200); const con = await p.evaluate(() => [document.querySelectorAll('.dlg-tip').length, document.querySelectorAll('.dlg-shop').length].join());
         check(t.n > 3 && !t.sot && !t.toeic && t.vstep && con === '0,1', 'nút chữ i giải thích gói mua thêm ' + JSON.stringify(t) + ' ' + con); }
       { const E0 = await p.evaluate(() => { const E0 = window.App.EARLY; window.App.EARLY = Object.assign({}, E0, { on: true, start: '2026-01-01 00:00', hours: 24 * 365 * 5, moPct: 10 }); window.App.showShop('app'); return E0; }); await p.waitForTimeout(500);
-        const eb = await p.evaluate(() => { const d = document.querySelector('.dlg'), pr = (s) => ((s.match(/([\d.]+)đ/) || [])[1] || ''); return { sl: pr(((d && d.querySelector('.sh-mo')) || {}).innerText || ''), btn: pr([...(d ? d.querySelectorAll('button') : [])].map((x) => x.innerText).find((x) => /Thanh toán/.test(x)) || '') }; });
+        const eb = await p.evaluate(() => { const d = document.querySelector('.dlg'), pr = (s) => ((s.match(/([\d.]+)đ/) || [])[1] || ''); return { sl: pr(((d && d.querySelector('.sh-mo')) || {}).innerText || ''), btn: pr([...(d ? d.querySelectorAll('button') : [])].map((x) => x.innerText).find((x) => /Tiếp tục/.test(x)) || '') }; });
         if (!eb.sl || eb.sl !== eb.btn) bad.push(`Mua thêm giờ Early bird: thanh trượt ${eb.sl}đ, nút thanh toán ${eb.btn}đ`);
         await p.keyboard.press('Escape'); await p.waitForTimeout(250); await p.evaluate((E0) => { window.App.EARLY = E0; }, E0); }
       await p.evaluate(() => { const c = window.App.COURSES.find((x) => x.exam === 'VSTEP'); window.App.checkout({ cid: c.id, plan: 'mo:3' }); }); await p.waitForTimeout(800);
@@ -635,11 +635,11 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     /* Tài khoản demo chọn khóa đang sở hữu (demo.js A.demoOwnAsk): popup ngay sau khi đăng nhập, chỉ APTIS thì chỉ chặng APTIS mở, tải lại không hỏi lại, Hồ sơ có dòng Đổi */
     await p.waitForTimeout(600); check(!!(await p.$('.dlg-do')) && (await p.$$('.dlg-do [data-doex]')).length >= 2, `${vp.width}px đăng nhập demo: popup chọn khóa đang sở hữu`);
     for (const x of ['VSTEP', 'APTIS', 'TOEIC']) { const el = await p.$(`.dlg-do [data-doex=${x}]`); if (el && ((await el.getAttribute('aria-pressed')) === 'true') !== (x === 'APTIS')) await el.click(); }
-    await Promise.all([p.waitForNavigation(), p.click('.dlg-do [data-dlg="1"]')]); await p.waitForTimeout(1500);
+    await p.evaluate(() => { window.moc = 1; }); await p.click('.dlg-do [data-dlg="1"]'); await p.waitForFunction(() => !window.moc && window.App && App.demoOwn); await p.waitForTimeout(1500); /* đóng popup lùi lịch sử cùng lúc tải lại: waitForNavigation có lúc báo ERR_ABORTED dù trang tải lại đúng */
     check(await p.evaluate(() => App.demoOwn().join() === 'APTIS' && !App.findCourse('vstep-b1').owned && App.findCourse('aptis-a2').owned && App.account().items.every((x) => App.findCourse(x.cid).exam === 'APTIS') && App.findCourse(App.store.get().course).exam === 'APTIS' && !document.querySelector('.dlg-do')), `${vp.width}px demo chỉ chọn APTIS: chỉ chặng APTIS mở, khóa đang chọn là APTIS, không hỏi lại sau khi tải lại`);
     await p.goto(BASE + '#/ho-so'); await p.waitForTimeout(600); check(/APTIS/.test(await p.evaluate(() => (document.querySelector('[data-demoown]') || {}).innerText || '')), `${vp.width}px Hồ sơ demo: dòng khóa đang sở hữu`);
     await p.click('[data-demoown]'); await p.waitForTimeout(300); await p.click('.dlg-do [data-doex=APTIS]');
-    await Promise.all([p.waitForNavigation(), p.click('.dlg-do [data-dlg="1"]')]); await p.waitForTimeout(1500);
+    await p.evaluate(() => { window.moc = 1; }); await p.click('.dlg-do [data-dlg="1"]'); await p.waitForFunction(() => !window.moc && window.App && App.demoOwn); await p.waitForTimeout(1500); /* đóng popup lùi lịch sử cùng lúc tải lại: waitForNavigation có lúc báo ERR_ABORTED dù trang tải lại đúng */
     check(await p.evaluate(() => !App.demoOwn().length && !App.account().items.length && !App.COURSES.some((c) => c && c.owned) && !App.store.get().xp), `${vp.width}px demo không chọn khóa nào: như tài khoản mới (không khóa, không XP)`);
     /* Đăng xuất ở Hồ sơ (anh 23/12/2026: bấm xong không thấy gì): về trang chủ khách, có dòng báo */
     await p.goto(BASE + '#/ho-so'); await p.waitForTimeout(500); await p.click('[data-logout]'); await p.waitForTimeout(300);

@@ -4,7 +4,7 @@
   const { esc, store, icon } = A;
   const key = (d) => { const x = new Date(d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
   const isoKey = (d) => A.dayKey(d);
-  const act = () => store.get().activity || {};
+  const act = () => { const a = store.get().activity || {}, o = {}; Object.keys(a).forEach((k) => { o[k] = a[k] || 0.1; }); return o; }; /* ngày có làm bài mà 0 XP vẫn là ngày học */
   /* Lượt bảo vệ chuỗi: lỡ đúng 1 ngày mà còn lượt thì tự dùng, chuỗi nối tiếp. Đạt mục tiêu XP 7 ngày liền thì được thêm 1 lượt (giữ nhiều nhất SH_MAX) */
   const SH_MAX = 3, back = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return isoKey(d); };
   const shields = () => {

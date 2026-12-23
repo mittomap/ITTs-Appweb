@@ -10,7 +10,7 @@
     tests: [],
     lastLesson: null
   });
-  const KEEP = ['mig2', 'profile', 'course', 'account', 'ownedCourses', 'orders', 'cart', 'buyer', 'mentor', 'mentorFree', 'modules', 'giftMods', 'gradePacks', 'afi', 'afiGo', 'afiAt', 'gExam', 'goals', 'sets', 'buddy', 'buddyNames', 'upsellSeen', 'intro', 'hw', 'afiPick', 'streakShield', 'shieldDays', 'shieldAt'];
+  const KEEP = ['mig2', 'profile', 'course', 'account', 'ownedCourses', 'orders', 'cart', 'buyer', 'mentor', 'mentorFree', 'modules', 'giftMods', 'gradePacks', 'afi', 'afiGo', 'afiAt', 'gExam', 'goals', 'sets', 'buddy', 'buddyNames', 'upsellSeen', 'intro', 'hw', 'hwSeen', 'afiPick', 'streakShield', 'shieldDays', 'shieldAt'];
   const load = () => { let n; try { n = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* dữ liệu hỏng: giữ lại một bản để cứu, không để lần lưu sau đè mất */ try { const v = localStorage.getItem(KEY), bk = (A.auth ? A.auth.key(KEY) : KEY) + '-hong'; if (v && !localStorage.getItem(bk)) localStorage.setItem(bk, v); } catch (x) { /* bỏ qua */ } return null; } n.profile = Object.assign(blank().profile, n.profile || {}); return n; };
   let S = load() || blank();
   if (!S.mig2) { S.unlockAll = false; S.mig2 = 1; delete S.mig1; } /* mặc định khóa: học theo thứ tự 90% */
@@ -43,6 +43,8 @@
       S.activity[d] = (S.activity[d] || 0) + n;
       save();
     },
+    /* Ngày có làm bài mà chưa được XP nào (sai gần hết) vẫn là ngày học: giữ chuỗi, không bị đếm là ngày nghỉ (vòng chấm 6) */
+    markDay() { const d = A.today(); if (S.activity[d] == null) { S.activity[d] = 0; save(); } },
     lesson(id) {
       if (!S.lessons[id]) S.lessons[id] = { picks: {}, typed: {}, spoken: {}, checks: {}, writing: {}, idx: 0, done: false };
       return S.lessons[id];
@@ -50,10 +52,10 @@
     todayXP: () => S.activity[A.today()] || 0,
     streak() {
       let n = 0; const d = new Date();
-      if (!S.activity[A.today()]) d.setDate(d.getDate() - 1);
+      if (S.activity[A.today()] == null) d.setDate(d.getDate() - 1);
       for (;;) {
         const k = A.dayKey(d);
-        if (S.activity[k]) n++; else if (!(S.shieldDays || {})[k]) break; /* ngày được bảo vệ: chuỗi nối tiếp nhưng không tính thêm ngày */
+        if (S.activity[k] != null) n++; else if (!(S.shieldDays || {})[k]) break; /* ngày được bảo vệ: chuỗi nối tiếp nhưng không tính thêm ngày */
         d.setDate(d.getDate() - 1);
       }
       return n;
