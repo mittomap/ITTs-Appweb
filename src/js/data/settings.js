@@ -741,6 +741,8 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     gtT3m: '{gia} cho 1 tháng',
     gtT3mo: 'Khi mua gói tháng',
     tabMine: 'Mục tiêu của tôi',
+    goalNewT: 'Tư vấn đạt mục tiêu mới', goalNewS: 'Muốn học lên mức cao hơn hay thêm kỳ thi khác? Trả lời vài câu, app gợi ý lộ trình cho bạn.', goalNewBtn: 'Bắt đầu tư vấn', goalBack: 'Về khóa đang học', goalBackN: 'Về các khóa đang học', rdMore: '+{n}', rdMoreT: 'Còn {n} buổi nữa. Bấm để xem tất cả buổi', rdBefore: '{n} buổi đầu: bấm để xem tất cả buổi', /* trang Khóa học: khối tư vấn trên cùng khi đã có khóa (23/12/2026) */
+    ownPast: 'Sau mục tiêu {daura}', ownPre: 'Trước mức bắt đầu', /* thẻ mục tiêu: chặng đã có nhưng nằm sau đích đang chọn / trước chặng bắt đầu */
     ownGoal: 'Mục tiêu {kythi} {daura}', ownGoalX: 'Mục tiêu {daura}', ownGoalChg: 'Đổi mục tiêu', ownCur: 'Chặng đang học',
     ownOn: 'Đang học',
     ownTerm: 'Học tới ngày',
@@ -959,9 +961,9 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     { page: 'home', at: 'home-mentor', title: 'Hỏi Mentor', text: 'Dòng này cho biết Mentor có đang trực không. Bấm vào để gọi video hoặc nhắn câu hỏi.', mood: 'combo', on: false },
     { page: 'home', at: 'help', title: 'Cần giúp thì bấm đây', text: 'Trang nào cũng có nút này. Bấm vào để xem lại hướng dẫn, mở Sổ tay hoặc liên hệ trung tâm.', mood: 'win', on: true },
 
-    { page: 'courses', at: 'ctabs', title: 'Hai tab', text: 'Mục tiêu của tôi là lộ trình bạn đang học. Tư vấn đạt mục tiêu để chọn mức cần đạt và số tháng.', mood: 'think', on: true },
+    { page: 'courses', at: 'ctabs', title: 'Tư vấn đạt mục tiêu mới', text: 'Muốn học lên mức cao hơn hay thêm kỳ thi khác thì bấm đây. Các khóa bạn đang học nằm ngay bên dưới.', mood: 'think', on: true },
     { page: 'courses', at: 'goalplan', title: 'Tư vấn đạt mục tiêu', text: 'Trả lời vài câu, app tính số giờ học, số tháng và học phí cho bạn.', mood: 'ok', on: true },
-    { page: 'courses', at: 'owned', title: 'Con đường tới mục tiêu', text: 'Mỗi ô là một buổi. {be} đứng ở buổi nên học tiếp, lá cờ là đầu ra. Chọn một ô để xem tên buổi rồi mở.', mood: 'ok', on: true },
+    { page: 'courses', at: 'owned', title: 'Con đường tới mục tiêu', text: 'Mỗi ô là một buổi. {be} đứng ở buổi nên học tiếp, lá cờ là đầu ra. Bấm Xem tất cả buổi để xem đủ tên các buổi.', mood: 'ok', on: true },
     { page: 'courses', at: 'early', title: 'Early bird', text: 'Dải này chỉ hiện khi có ưu đãi. Đồng hồ cho biết còn bao lâu.', mood: 'combo', on: true },
     { page: 'courses', at: 'goal-more', title: 'Gia hạn, chọn mục tiêu cao hơn', text: 'Gia hạn thêm tháng để học tiếp. Muốn lên mức cao hơn thì bấm Chọn mục tiêu cao hơn.', mood: 'combo', on: true },
     { page: 'courses', at: 'cindex', title: 'Thông tin từng chặng', text: 'Danh sách này ghi nội dung và số buổi của từng chặng.', mood: 'think', on: true },
