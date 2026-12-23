@@ -21,6 +21,8 @@ grep -q 'dist/app-[0-9]*\.js[^"]*" onerror' admin.html || sed -i -E 's#(<script 
 # (17/12/2026: giữ 2 ngày làm dist/ phình 1841 file, 5,3 GB, gấp 5 lần giới hạn 1 GB của GitHub Pages.)
 # (22/12/2026: nhiều thread đẩy liên tục, 6 giờ đã là 1.085 file, 3,6 GB, nên hạ còn 1 giờ.)
 rm -f dist/app.js dist/app.css
+# Gộp main có khi trộn file dist cũ với nhau, để sót dấu xung đột trong file: bản đó hỏng, bỏ luôn (23/12/2026).
+grep -rlE '^(<<<<<<<|>>>>>>>)' dist 2>/dev/null | xargs -r rm -f
 KEEP_AFTER=$((V - 3600))
 KEEP_LAST=$(ls dist/app-*.js 2>/dev/null | sed -E 's#.*app-([0-9]+)\.js#\1#' | sort -n | tail -n 12 | tr '\n' ' ')
 for f in dist/app-*.js dist/app-*.css dist/hv-*.js dist/hoc-*.js dist/sau-*.js dist/de-*.js dist/admin-*.js dist/bai-*.js; do
