@@ -140,13 +140,8 @@
           }
           if (r.opts) ok = +v === r.a;
           else { const inp = document.querySelector(`[data-wbin="${CSS.escape(id)}"]`), val = inp ? inp.value : ''; if (!val.trim()) return A.toast('Gõ đáp án trước nhé.'); ok = (r.ans || []).some((x) => norm(x) === norm(val)); }
-<<<<<<< HEAD
           tries[id] = { v: r.opts ? +v : null, res: ok }; A.tieng(ok ? 'ok' : 'no');
-          if (ok) { r.st = 'fixed'; r.t = Date.now(); A.toast(A.uiTx('wbOk'), 'ok'); } else r.n = (r.n || 1) + 1;
-=======
-          tries[id] = { v: r.opts ? +v : null, res: ok };
           if (ok) { r.st = 'fixed'; r.t = Date.now(); A.toast(A.uiTx('wbOk'), 'ok'); } else { if (r.opts) r.u = r.opts[+v]; r.n = (r.n || 1) + 1; }
->>>>>>> origin/main
           store.save(); return true;
         }
         if (d.wb) {

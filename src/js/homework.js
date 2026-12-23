@@ -67,15 +67,11 @@
       if (!same) { if (typing()) document.getElementById('hw-box').addEventListener('focusout', () => setTimeout(() => { if (!busy) redraw(); }, 400), { once: true }); else redraw(); if (/^#\/(bai-giao)?$/.test(A.loc.hash || '#/') && !document.querySelector('.dlg-back')) A.rerenderView(); } /* đang gõ thì chờ rời ô, không thay ô nhập dưới tay */
       if (nw && !(quiet && cur && document.getElementById('hw-box'))) A.toast(tx(nw.again ? 'againNew' : 'gradedNew', { ten: nw.tt }), { type: 'ok', sticky: true, key: 'hw', action: { label: tx('view'), fn: () => hw.go(nw.sid) } }); }); };
   hw.go = (sid) => { const S = A.findSession(sid); if (!S) return; A.store.lesson(sid).part = S.parts.length; A.store.save(); const u = A.url.lesson(sid, S.parts.length); if (A.loc.hash === u) A.rerenderView(); else A.loc.hash = u; setTimeout(() => { const b = document.getElementById('hw-box'); if (b) b.scrollIntoView({ block: 'start' }); }, 500); };
-<<<<<<< HEAD
-  hw.card = (S) => { if (!has(S)) return ''; cur = S; setTimeout(pull, 0, true); return `<section class="card pad stack hw" id="hw-box" aria-label="${esc(hw.name(S))}" data-tour-at="homework">${inner(S)}</section>`; };
-=======
-  hw.card = (S) => { if (!has(S)) return ''; cur = S; setTimeout(() => { if (document.getElementById('hw-box') && !guest() && !A.PV) seen(S); }, 1500); setTimeout(pull, 0, true); return `<section class="card pad stack hw" id="hw-box" data-tour-at="homework">${inner(S)}</section>`; };
+  hw.card = (S) => { if (!has(S)) return ''; cur = S; setTimeout(() => { if (document.getElementById('hw-box') && !guest() && !A.PV) seen(S); }, 1500); setTimeout(pull, 0, true); return `<section class="card pad stack hw" id="hw-box" aria-label="${esc(hw.name(S))}" data-tour-at="homework">${inner(S)}</section>`; };
   /* Bài vừa chấm mà học viên chưa mở xem: ô ở Trang chủ nhắc (views/hub.js), không để điểm nằm im trong mục Bài thầy giao. Đã xem = đã mở phần bài giao của buổi đó */
   hw.fresh = () => { if (guest() || !A.store) return []; const s = st().hwSeen || {}; return Object.values(mem().l).filter((x) => x && x.k === 't' && x.gat && s[key(x.sid, x.tid)] !== x.gat && Date.now() - (+x.gat || Date.parse(x.gat) || 0) < 14 * 864e5 && A.findSession(x.sid)).sort((a, b) => +new Date(b.gat) - +new Date(a.gat)); };
   const seen = (S) => { let n = 0; const s = st().hwSeen || (st().hwSeen = {}); tasks(S).forEach((t) => { const x = rec(S.id, t.id); if (x && x.gat && s[key(S.id, t.id)] !== x.gat) { s[key(S.id, t.id)] = x.gat; n++; } }); if (n) A.store.save(); };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-hwgo]'); if (b) { e.preventDefault(); hw.go(b.dataset.hwgo); } });
->>>>>>> origin/main
   hw.rec = rec; hw.pull = pull; /* trang Bài thầy giao (views/hub.js) */
   /* Tên mục cuối buổi: '' = buổi không có tài liệu, bài giao */
   hw.name = (S) => (!has(S) ? '' : tx(!tasks(S).length ? 'titleD' : docs(S).length ? 'title' : 'titleT'));
