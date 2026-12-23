@@ -253,7 +253,8 @@
         }
         else if (d.act === 'submitsec') {
           const S = SX[si], miss = sum(S.qs, (q) => w(q) - did(q, D.ans[si][q.n]));
-          if (!sure && (miss > 0 || !S.qs.length)) { sure = true; draw(); return; }
+          if (!sure && miss > 0) { const sec0 = D.sec, ds = S.qs.filter((q) => w(q) - did(q, D.ans[si][q.n]) > 0).map((q) => q.n); A.hoiTrong(ds, A.uiTx('lsTrongNop')).then((v) => { if (v && root && D.sec === sec0) nextSec(); }); return; }
+          if (!sure && !S.qs.length) { sure = true; draw(); return; }
           return nextSec();
         }
         else if (d.act === 'again') { stop(); D = fresh(); save(); draw(false); scrollTo({ top: 0 }); return; }
