@@ -203,10 +203,36 @@ jobs:
       - id: dat
         run: echo "dat=1" >> "$GITHUB_OUTPUT"
 
+  # Tester thường trực: đi trên bản đang chạy thật sau khi Pages cập nhật (scripts/tester-that.js)
+  tester:
+    name: Tester trên bản thật
+    needs: [xep-hang, dua-len-pages]
+    if: needs.dua-len-pages.outputs.dat
+    continue-on-error: true   # kết quả thật: outputs.dat, việc Báo kết quả đọc
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      dat: ${{ steps.dat.outputs.dat }}
+      chay: ${{ steps.t.outputs.chay }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+      - id: t
+        run: |
+          echo "chay=1" >> "$GITHUB_OUTPUT"
+          node scripts/tester-that.js --v "$(node -p "require('./version.json').v")" --cho 12
+      - id: dat
+        run: echo "dat=1" >> "$GITHUB_OUTPUT"
+
   # Ghi ✓ / ✗ vào commit; chỉ báo đỏ (một mail) ở lần hỏng đầu tiên (scripts/bao-loi.js)
   bao:
     name: Báo kết quả
-    needs: [xep-hang, kiem-tra-app, kiem-tra-mentor, admin-next, dua-len-pages]
+    needs: [xep-hang, kiem-tra-app, kiem-tra-mentor, admin-next, dua-len-pages, tester]
     if: ${{ !cancelled() && needs.xep-hang.outputs.chay }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -221,3 +247,4 @@ jobs:
             ${{ !needs.kiem-tra-mentor.outputs.dat && 'Buổi Mentor.' || '' }}
             ${{ !needs.admin-next.outputs.dat && 'Admin Next.js.' || '' }}
             ${{ needs.kiem-tra-app.outputs.dat && needs.kiem-tra-mentor.outputs.dat && !needs.dua-len-pages.outputs.dat && 'Đưa lên GitHub Pages.' || '' }}
+            ${{ needs.tester.outputs.chay && !needs.tester.outputs.dat && 'Tester trên bản thật.' || '' }}
