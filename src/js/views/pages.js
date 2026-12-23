@@ -638,7 +638,7 @@
       const PL = tab === 'goal' && !own1 && gui && !(A.auth && A.auth.guest) && A.planned ? A.planned() : {}, H = PL.cid ? A.heroCta() : null, tr = H && H.s ? H : null;
       const trC = tr ? A.hz({ mood: 'happy', k: `<span>${esc(A.courseName(tr.c))}</span>`, t: `${esc(A.uiTx('hzLesson', { n: tr.s.no }))}<br>${esc(tr.s.title)}`, s: esc(tr.note) + (/[.!?]$/.test(tr.note) ? '' : '.'), cta: `<a class="btn b-r" href="${tr.href}">${esc(tr.started ? A.uiTx('hzGoOn') : tr.btn)} ${icon.next(18)}</a>`, more: `${A.buyMoBtn(tr.c, 'b-o')}<button type="button" class="btn b-link" data-gdoi aria-expanded="${doi}">${esc(T_('ownGoalChg', 'Đổi mục tiêu'))}</button>` }) : '';
       if (tab === 'goal') return `${pk}${bar}${A.earlyBanner()}${A.ordCard ? A.ordCard() : ""}${trC}${trC && !doi ? '' : `<div data-tour-at="goalplan">${gui.html()}</div>`}${A.courseIndex()}`;
-      return `${pk}${bar}${A.earlyBanner()}${A.ordCard ? A.ordCard() : ""}${A.startAskAll()}<section class="stack"><div class="grid g-own">${MO ? A.studyExams().filter((e) => myEx.includes(e)).map(A.goalOwnCard).join('') + packMore(myEx) : mine.map((c) => A.courseCardMini(c)).join('') + A.upsellCard()}</div></section>`;
+      return `${pk}${bar}${A.earlyBanner()}${A.ordCard ? A.ordCard() : ""}${A.startAskAll()}<section class="stack"><div class="grid g-own">${MO ? A.xepKy(A.studyExams().filter((e) => myEx.includes(e))).map(A.goalOwnCard).join('') + packMore(myEx) : mine.map((c) => A.courseCardMini(c)).join('') + A.upsellCard()}</div></section>`;
     }
   }; };
 
