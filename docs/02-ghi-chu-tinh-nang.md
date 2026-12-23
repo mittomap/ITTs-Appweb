@@ -638,7 +638,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **File:** `src/js/data/guidebook.js`, `src/js/data/guidebook-shots.js` (sinh ra), `src/js/guidebook.js` (vẽ dùng chung app/admin), `scripts/guidebook/` (chụp ảnh, xem README).
 
 ## Tiếng báo đúng, sai (23/12/2026)
-- Chấm xong một câu thì app kêu: đúng là hai nốt đi lên, sai là hai nốt trầm nhẹ, đúng một phần là một nốt. Có ở buổi học, từng câu trong video TOEIC, Luyện tập không bấm giờ, Luyện nhanh, Sổ câu sai, các module, ô thử của khách. Thi thử và bài kiểm tra trình độ không kêu.
+- Chấm xong một câu thì app kêu: đúng là hai nốt đi lên, sai là hai nốt đi xuống, đúng một phần là hai nốt ngang. Máy đang để im lặng thì app cũng im. Có ở buổi học, từng câu trong video TOEIC, Luyện tập không bấm giờ, Luyện nhanh, Sổ câu sai, các module, ô thử của khách. Thi thử và bài kiểm tra trình độ không kêu.
 - Học viên tắt ở cuối mục lục buổi học hoặc Hồ sơ › Giao diện. Admin › Quy tắc học: tắt cả app, chỉnh to nhỏ.
 - **File:** `src/js/tieng.js`, kiểm bằng `scripts/tieng-test.js`.
 
