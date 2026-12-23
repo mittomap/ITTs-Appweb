@@ -96,6 +96,8 @@ Lập 22/12/2026 sau lần sót popup Mua thêm còn nút 1/3/6/12 tháng. Đổ
 | 18 | Tour, Sổ tay | `settings.js` `A.TOUR` (courses), `data/guidebook.js` (khoa-hoc, thanh-toan) | chữ theo tên mới |
 | 19 | Web giới thiệu | repo web: `scripts/sync-from-app.js`, `render.js` (bảng giá, Early bird, nút Zalo) | đọc cùng ô của app |
 
+**Màn dùng sau khi mua, cũng là điểm chạm (bổ sung 23/12/2026):** Trang chủ (thẻ tài khoản), Hồ sơ (thời hạn, Chi tiết từng gói đã mua, Lịch sử mua), thẻ khóa ở Khóa học, dải gói ở Hỏi Mentor (`A.mentorLimits`), trang một đơn, nhãn đầu hộp Mua thêm, dữ liệu mẫu của tài khoản demo, Tour quản trị, thư viện trợ lý, voucher. `node scripts/nhom-viec-test.js` mở hết các màn này theo 10 vai và soi chữ cũ; bảng nối các nhóm việc: đầu `docs/checklist-dong-bo.md`.
+
 **Bài kiểm tự động** (`scripts/smoke-test.js`, "điểm chạm bán hàng"): khi bán theo tháng, mở trang Khóa học, trang chọn lộ trình (VSTEP, TOEIC), Trang chủ, popup Mua thêm (3 tab), trang thanh toán gói tháng; báo lỗi nếu chữ hiện ra còn "Trọn bộ", "Khóa lẻ", "Fast Track", "nhịp nhanh", "VSTEP B1 Cấp tốc" (tên khóa cũ; "Cấp tốc" là tên tốc độ thì được), hoặc chỗ chọn số tháng không có thanh trượt `.gl-range` mà còn nút chọn tháng kiểu cũ.
 
 ## Docs và test
