@@ -5142,6 +5142,20 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 @media (max-width:560px){.gl-add{flex-wrap:wrap}.gl-add .sh-tx{flex:1 1 200px}.gl-add:not(.has-q) .sh-price{flex:1 0 100%;text-align:right}}
 .gl-paces .gl-ph{flex-wrap:wrap}.gl-ph b{white-space:nowrap}
 @media (max-width:560px){.gx-hpd .sh-seg{width:100%}.gx-hpd .sh-seg button{flex:1 1 auto;min-width:0;padding-left:4px;padding-right:4px;font-size:13.5px;white-space:nowrap}}
+/* Thời gian còn lại của người đã mua so với lộ trình (goal-left.js); khối mua thêm ở màn khách (guest.js) */
+.gl-left{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--soft2);font-size:15px;line-height:1.5}.gl-left p{margin:0}.gl-left>svg{flex:none;margin-top:2px;color:var(--acI)}
+.gl-left.low{background:var(--ambT)}.gl-left.ok{background:var(--grnT)}.gl-lf{margin-top:6px!important;font-size:14px}.gl-lf .btn{padding:0;min-height:24px;font-size:14px}
+.gx-add{margin:14px 0 4px}.gx-add h4{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:6px}.gx-tot:empty{display:none}.gx-tot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 4px;font-size:15px}.gx-tot small{display:block;font-size:13px;color:var(--faint)}.gx-tot b{font-size:20px}
+.gl-odds{display:block;margin:16px 0 0;padding:14px 16px;border-radius:14px;background:var(--soft2)}.gl-odds h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.gl-odds h3 .tag{font-style:normal}
+.gl-or{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline;margin-top:10px;font-size:14px}.gl-or>b{font-size:17px}.gl-or.on>b{font-size:22px;color:var(--grnI)}.gl-or .gl-meter{grid-column:1/-1;display:block;height:8px;margin:0;border-radius:99px;background:var(--line);overflow:hidden}.gl-or .gl-meter b{display:block;height:100%;border-radius:99px;background:var(--faint)}.gl-or.on .gl-meter b{background:var(--grnI)}
+.gl-odds ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;line-height:1.5}.gl-odds li{display:flex;gap:8px}.gl-odds li svg{flex:none;margin-top:3px;color:var(--grnI)}.gl-odds .gl-hint{font-size:13px;margin-top:10px}
+.gl-paces .gl-per{color:var(--ink)!important;font-weight:600}
+/* Hàng nút ở kết quả tư vấn: mọi nút cao bằng nhau, kể cả khi xuống dòng (anh 23/12/2026) */
+.gl-res .gl-buy .gl-acts>.btn{min-height:50px}
+/* Hàng module gọn ở Trang chủ người chưa mua, đã hết hạn (A.gModsRow) */
+.gm-row .sec-h{margin-bottom:10px}.gm-row .sec-h h2{margin:0}.gm-row .f-open-g{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+@media (max-width:860px){.gm-row .f-open-g{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.gm-row .gt-s{flex-direction:row;align-items:center}.gm-row .gt-s b{font-size:14px}}
 /* Câu có đoạn nghe riêng trong bài nhiều câu: nút nghe đứng đầu câu, thanh tua có chỗ chờ sẵn nên bấm nghe không đẩy các lựa chọn */
 .au-chung{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute)}
 .qt-pass .eq .au-cau{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:12px;padding:0 0 12px;border:0;background:none;border-radius:0;margin-bottom:0}
@@ -5149,3 +5163,4 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .qt-pass .eq .au-cau .au-lt{flex:none;margin-left:auto}.qt-pass .eq .au-cau .au-seek{left:0;right:84px;width:calc(100% - 84px);bottom:-10px}.qt-pass .eq .au-cau .au-t{top:auto;bottom:-4px;right:0}
 .qt-pass .eq.no-p:has(.au-cau):has(.qt-line):not(:has(.rl-acts)){display:block}
 .qt-pass .eq .au-cau+.transcript{margin:0 0 12px}
+@media (max-width:759px){.gl-res .gl-buy .gl-acts>.btn{flex:1 1 auto}}

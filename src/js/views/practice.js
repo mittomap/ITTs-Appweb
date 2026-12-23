@@ -19,7 +19,7 @@
         const exams = A.testExams(A.PRACTICE);
         if (!exams.includes(ex)) ex = exams[0] || 'VSTEP';
         /* Khối trên (Bài Mentor giao, Luyện nhanh, gợi ý dạng nên luyện) không đổi theo kỳ thi hay kỹ năng đang lọc, để bấm lọc trang không nhảy. Ngân hàng câu theo dạng hiện là VSTEP nên khối này có khi học viên có VSTEP */
-        const topOn = exams.includes('VSTEP') && (ex === 'VSTEP' || (A.COURSES || []).some((c) => c && c.owned)); /* chưa mua gì: chỉ hiện ở tab VSTEP */
+        const topOn = ex === 'VSTEP'; /* câu hỏi của khối này là VSTEP: ở tab kỳ thi khác thì mời đúng đề của kỳ thi đó (23/12/2026) */
         const inEx = A.PRACTICE.filter((t) => A.examOf(t) === ex);
         const onlyMix = inEx.length > 0 && inEx.every((t) => t.skill === 'mixed'); /* kỳ thi mới có đề Tổng hợp (TOEIC): không hiện hàng lọc kỹ năng, không nói tới bộ đếm */
         const sks = (ex === 'APTIS' ? ['core'] : []).concat(Object.keys(A.skillMeta), 'mixed').filter((k) => inEx.some((t) => t.skill === k));

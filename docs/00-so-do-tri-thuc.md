@@ -78,6 +78,7 @@ Docs riêng của luồng ghi ở cuối file luồng.
 | Viết, sửa chữ (app, admin, tour, Sổ tay) | **docs/12 (cách viết câu chữ, bảng câu cũ / câu mới)**, docs/10 mục 19 (giọng văn) + `docs/giong-van.md` của repo web; xong chạy `cau-chu-test.js`, `chu-cu.js` |
 | Làm ô "Soạn bài trước khi nói" (đặc tả cho dev OLMS) | docs/13-soan-bai-truoc-khi-noi.md |
 | Chấm điểm giao diện, trải nghiệm theo 10 hạng mục | docs/15-thang-cham.md (thang, cách chấm, bảng điểm từng vòng); đóng vai: `scripts/dong-vai.js`, docs/14 |
+| Loại học viên nào thấy khối nào (chưa mua, còn hạn, hết hạn, một gói hết một gói còn) | docs/16-ai-thay-gi.md; mã `src/js/loai-hv.js`; kiểm `scripts/loai-hv-test.js` |
 | Biết ngày nào đổi gì, việc gì còn dở (cuối ngày làm việc ghi thêm) | docs/nhat-ky.md |
 | Tìm một tính năng đã làm, lý do, file | docs/02 (`grep -n` theo tên tính năng) |
 | Build, test, đẩy, artifact, CI, sự cố trang trắng, `localStorage` | docs/03 (mục 3, 4, 5, 5a, 8, 9) |

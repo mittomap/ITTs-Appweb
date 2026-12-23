@@ -1,0 +1,53 @@
+/* Form tư vấn với người ĐÃ MUA (anh 23/12/2026: đổi VSTEP ↔ APTIS, đổi đầu ra được, thiếu thời gian thì báo rõ để gia hạn) và khối "Bạn muốn thêm gì không?" ở màn khách.
+   Chạy: node scripts/da-mua-test.js (máy chủ 8765). ANH=<thư mục> thì chụp ảnh từng ca */
+const { chromium } = require('playwright'); const fs = require('fs');
+const BASE = (process.env.BASE || 'http://localhost:8765/').replace(/index\.html.*$/, ''), PAGE = process.env.TRANG || 'index.html', ANH = process.env.ANH || '';
+let bad = 0; const check = (ok, m) => { if (!ok) { bad++; console.log('  ✗ ' + m); } else console.log('  ✓ ' + m); };
+(async () => {
+  const b = await chromium.launch();
+  const open = async (vp, own, left) => { const c = await b.newContext({ viewport: vp }), p = await c.newPage(); p.on('pageerror', (e) => check(false, 'lỗi trang: ' + e.message)); await p.route(/^https?:\/\/(?!localhost)/, (r) => r.abort());
+    await p.addInitScript((o) => { try { if (sessionStorage.getItem('dm')) return; sessionStorage.setItem('dm', '1'); localStorage.setItem('itts-tour-off', '1'); if (o) { sessionStorage.setItem('itts-login', 'demo'); localStorage.setItem('itts-login', 'demo'); } else { sessionStorage.setItem('itts-login', ''); sessionStorage.setItem('itts-gf-step', 'res'); } } catch (e) { /* bỏ qua */ } }, own);
+    await p.goto(BASE + PAGE + (own ? '' : '?khach=1')); await p.waitForFunction(() => window.App && App.goalState && App.goalLeft);
+    if (own) await p.evaluate(([own, left]) => { App.demoOwnSet(own); App.account(); const D = new Date(); D.setHours(0, 0, 0, 0); App.store.get().account.items.forEach((x) => { x.months = 1; x.ext = 0; x.extD = 0; x.at = +D - (App.moDays(1) - left) * 864e5; }); App.store.save(); if (App.applyOwned) App.applyOwned();
+      /* tháng lịch dài ngắn khác nhau: chỉnh tới khi hạn còn đúng số ngày */ for (let i = 0; i < 6; i++) { const L = App.account().items[0]; if (!L || (L.left === left && left > 0) || (left <= 0 && L.left <= 0)) break; App.store.get().account.items.forEach((x) => { x.at += (left - L.left) * 864e5; }); } App.store.save();
+      document.querySelectorAll('.dlg-do,.dlg').forEach((x) => x.remove()); }, [own, left]);
+    return p; };
+  const form = async (p, S) => { await p.evaluate((S) => { App.goalState.set(Object.assign({ nowMode: 'self', whenMode: 'none', focus: 'app', hpd: 1.5, pace: 'mid' }, S), true); App.loc.hash = '#/chon-lo-trinh/' + S.exam.toLowerCase(); }, S); await p.waitForSelector('#gl-res'); await p.waitForTimeout(700); };
+  const st = (p) => p.evaluate(() => { const S = App.goalState.get(), R = App.goalState.run(S), G = App.goalLeft(R), box = document.querySelector('.gl-left'); return { G, txt: box ? box.innerText : '', acts: [...document.querySelectorAll('.gl-buy .gl-acts button,.gl-buy .gl-acts a')].map((x) => x.innerText.trim()), money: (document.querySelector('.gl-buy .gl-total') || {}).innerText || '', items: R.cart.items, need: R.needMonths, days: R.needD }; });
+  const goals = (p) => p.evaluate(() => JSON.parse(JSON.stringify((App.store.get().profile || {}).goals || {})));
+  const snap = async (p, n) => { if (ANH) { fs.mkdirSync(ANH, { recursive: true }); await p.addStyleTag({ content: '.gl-res{position:static!important}' }); await (await p.$('.gl-res,.gx-res')).screenshot({ path: ANH + '/' + n + '.png' }); } };
+  const PC = { width: 1366, height: 900 }, DT = { width: 390, height: 844 }; let x, g0, p; const KH = process.argv.includes('--khach'); /* chỉ phần khách */
+  if (!KH) {
+
+  console.log('Mua VSTEP B1, đổi qua APTIS B1');
+  p = await open(PC, ['VSTEP'], 300); g0 = await goals(p); await form(p, { exam: 'APTIS', goal: 'B1', now: 'A2' }); x = await st(p); await snap(p, 'du');
+  check(x.G && x.G.st === 'du' && x.G.conNgay === 300 && !x.items.length, 'còn 300 ngày: đủ, không bắt mua ' + JSON.stringify(x.G));
+  check(!x.money && x.acts[0] === 'Nhận lộ trình này', 'đủ hạn: không hiện giá, nút chính là nhận lộ trình ' + x.acts);
+  await p.click('[data-gq="goal"][data-gv="B2"]'); await p.waitForTimeout(300); check(JSON.stringify(await goals(p)) === JSON.stringify(g0), 'bấm thử đầu ra khác: mục tiêu thật chưa đổi');
+  await p.click('[data-gq="goal"][data-gv="B1"]'); await p.waitForTimeout(300); await p.click('[data-gaccept]'); await p.waitForTimeout(700); x = await goals(p);
+  check(x.APTIS && x.APTIS.v === 'B1' && /khoa-hoc/.test(await p.evaluate(() => App.loc.hash)), 'bấm nhận: mục tiêu APTIS B1, về trang Khóa học'); check(JSON.stringify(x.VSTEP) === JSON.stringify(g0.VSTEP), 'mục tiêu VSTEP cũ giữ nguyên'); await p.context().close();
+
+  for (const [t, own, S] of [['VSTEP → APTIS', ['VSTEP'], { exam: 'APTIS', goal: 'B1', now: 'A2' }], ['APTIS → VSTEP', ['APTIS'], { exam: 'VSTEP', goal: 'B1', now: 'A2' }], ['VSTEP B1 → B2', ['VSTEP'], { exam: 'VSTEP', goal: 'B2', now: 'B1' }]]) for (const left of [30, 3]) {
+    console.log(t + ', còn ' + left + ' ngày'); p = await open(left === 3 ? DT : PC, own, left); await form(p, S); x = await st(p); await snap(p, 'thieu-' + S.exam + S.goal + '-' + left);
+    check(x.G && x.G.st === 'thieu' && x.G.thieuNgay === x.G.canNgay - left && x.G.thang === x.need, 'báo thiếu đúng số ngày, số tháng khớp thanh học phí ' + JSON.stringify(x.G) + ' ' + x.need);
+    check(x.txt.includes('thiếu ' + x.G.thieuNgay + ' ngày') && /^Gia hạn \d+ tháng$/.test(x.acts[0]) && x.acts[1] === 'Học luôn, chưa gia hạn', 'câu báo và hai nút: ' + x.acts);
+    if (x.G.gio) { await p.click('.gl-left [data-gq="hpd"]'); await p.waitForTimeout(400); const y = await st(p); check(y.G.st === 'du', 'bấm học nhiều giờ hơn thì đủ hạn'); }
+    await p.context().close(); }
+
+  console.log('Mời học tiếp lên B2: nhận thì mục tiêu đổi'); p = await open(PC, ['VSTEP'], 30); await p.evaluate(() => { const pf = App.store.get().profile; pf.goals = Object.assign(pf.goals || {}, { VSTEP: { v: 'B1', by: 'self' } }); App.store.save(); }); await form(p, { exam: 'VSTEP', goal: 'B2', now: 'B1' }); await p.click('[data-gaccept]'); await p.waitForTimeout(500); check((await goals(p)).VSTEP.v === 'B2', 'mục tiêu B1 thành B2 sau khi nhận'); await p.context().close();
+
+  console.log('Hết hạn'); p = await open(PC, ['VSTEP'], 0); await form(p, { exam: 'VSTEP', goal: 'B1', now: 'A2' }); x = await st(p); await snap(p, 'het');
+  check(x.G && x.G.st === 'het' && /hết hạn/.test(x.txt) && /^Gia hạn/.test(x.acts[0]) && !x.acts.some((a) => /Học luôn|Nhận/.test(a)), 'nói hết hạn, chỉ có gia hạn: ' + x.acts); await p.context().close();
+
+  for (const [own, S] of [[['VSTEP'], { exam: 'TOEIC', goal: '450', now: '0' }], [['TOEIC'], { exam: 'VSTEP', goal: 'B1', now: 'A2' }]]) { console.log('Có ' + own + ', chọn ' + S.exam); p = await open(PC, own, 300); await form(p, S); x = await st(p); await snap(p, 'khac-' + S.exam);
+    check(x.G && x.G.st === 'khac' && /mua riêng/.test(x.txt) && /^Mua khóa/.test(x.acts[0]) && x.items.length > 0, 'nói mua riêng, dẫn tới học phí: ' + x.txt + ' | ' + x.acts); await p.context().close(); }
+
+  }
+  for (const vp of [PC, DT]) { console.log('Khách, ' + vp.width + 'px: khối mua thêm'); p = await open(vp, null);
+    await p.evaluate(() => { App.goalState.set({ exam: 'VSTEP', goal: 'B1', now: 'A2', nowMode: 'self', whenMode: 'range', when: 26, hpd: 1.5, focus: 'app', gf: { goal: 1, when: 1, now: 1, hpd: 1 } }); App.loc.hash = '#/tu-van'; }); await p.waitForSelector('.gx-res'); await p.waitForTimeout(500);
+    const n = await p.$$eval('.gx-add [data-gadd]', (l) => l.length); check(n >= 2, 'khối hiện đủ mục: ' + n); check(!(await p.$eval('#gx-tot', (e) => e.innerText)), 'chưa chọn gì thì chưa có dòng tổng');
+    await p.click('.gx-add .gl-add'); await p.waitForTimeout(400); const v = await p.evaluate(() => { const R = App.goalState.run(App.goalState.get()), m = +document.querySelector('[data-gxbuy]').dataset.gxbuy; return { tot: document.querySelector('#gx-tot').innerText, want: App.money(App.monthPlan(m, 'VSTEP').price + R.totalPrice - R.planPrice), cart: R.cart }; }); await snap(p, 'khach-' + vp.width);
+    check(v.tot.includes(v.want), 'tổng = học phí + phần thêm: ' + v.want); check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'không tràn ngang');
+    await p.click('[data-gxbuy]'); await p.waitForTimeout(800); const c = await p.evaluate(() => JSON.parse(sessionStorage.getItem('itts-checkout') || '{}')); check(c.items && c.items.length && (c.mentor === v.cart.mentor) && !!c.grade === !!v.cart.grade && (c.mentor || c.grade), 'phần thêm theo tới đăng ký, thanh toán: ' + JSON.stringify(c)); await p.context().close(); }
+  await b.close(); console.log(bad ? 'CÒN ' + bad + ' LỖI' : 'ĐẠT'); process.exit(bad ? 1 : 0);
+})();

@@ -270,6 +270,7 @@ window.App = window.App || {};
     layers: (s = 18) => svg('<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/>', s),
     pen: (s) => svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>', s),
     mic: (s = 18) => svg('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/>', s),
+    zalo: (s = 24) => svg('<path d="M12 3c5 0 9 3.6 9 8.2s-4 8.2-9 8.2c-1 0-2-.1-2.9-.4L4.5 21l1.1-3.6C4 15.9 3 13.7 3 11.2 3 6.6 7 3 12 3z"/><path d="M9 8.5h6l-6 6h6"/>', s), /* mọi nút mở Zalo, cùng icon với web giới thiệu */
     chat: (s = 24) => svg('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', s),
     bulb: (s = 18) => svg('<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>', s),
     check: (s = 18) => svg('<path d="M5 12l5 5L20 7"/>', s),
