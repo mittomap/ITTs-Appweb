@@ -783,6 +783,7 @@
       const u = A.auth && A.auth.user(), T = A.UI_TEXT || {};
       return `<section class="card pad pf-head"><span class="avatar">${av(p)}</span><div><h2 style="font-size:22px">${nm(p)}</h2><p class="muted pf-goal">${goalL()}</p>${u ? `<p class="muted pf-acct">${esc(T.acctTitle || 'Tài khoản')}: ${esc(u.phone || u.id + (u.id === 'admin' ? ' · quản trị' : ' · học viên mẫu'))}</p>` : ''}${A.titles ? A.titles.chip() : ''}</div>
         <div class="pf-acts"><button class="btn b-o btn-sm" data-act="pfedit" aria-expanded="${editing}">${editing ? icon.check(16) : icon.pen(16)} ${esc(editing ? A.uiTx('profEditDone', {}) || 'Xong' : A.uiTx('profEditBtn', {}) || 'Cập nhật thông tin')}</button>${u ? `<button class="btn b-link btn-sm" data-logout>${esc(T.logoutBtn || 'Đăng xuất')}</button>` : ''}</div></section>
+      ${A.auth && A.auth.who === 'demo' && A.demoOwnAsk ? (() => { const O = A.demoOwn(); return `<button type="button" class="hb-row pf-own" data-demoown><span class="hw-ic" aria-hidden="true">${icon.book ? icon.book(18) : icon.gear(18)}</span><span class="hb-tx"><b>${esc(A.uiTx('demoOwnRow', {}))}</b><small>${esc(O.length ? O.join(', ') : A.uiTx('demoOwnNone', {}))}</small></span><span class="btn b-o btn-sm">${esc(A.uiTx('demoOwnEdit', {}))}</span></button>`; })() : ''}
       ${A.ordCard ? A.ordCard() : ''}
       ${editing ? `<section class="card pad stack" id="pf-info"><div><h2 style="font-size:18px">Thông tin học tập</h2><p class="muted" style="font-size:14px">${esc(A.uiTx('profEditNote', {}))}</p></div>
         <div class="form">

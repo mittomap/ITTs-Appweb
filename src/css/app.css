@@ -4915,5 +4915,14 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 @media (max-width:640px){.l-top .l-notes{flex-direction:column;gap:1px;padding:4px 6px;min-width:50px;line-height:1.1}.l-top .l-notes>span{display:block;font-size:11px;white-space:nowrap}.l-top .l-wrong{position:relative}.l-top .l-wrong i{position:absolute;top:-6px;right:-6px;font-size:11px;min-width:18px;height:18px;padding:0 4px}}
 .co-said{align-items:flex-start;font-weight:500}.co-said>svg{flex:none;margin-top:1px}
 .co-gon .row{justify-content:space-between;align-items:flex-start;gap:12px}
+/* Tài khoản demo chọn khóa đang sở hữu (demo.js A.demoOwnAsk, anh 23/12/2026): dùng lại thẻ chọn .er-opt, tích nhiều; dòng trong Hồ sơ dùng .hb-row */
+.dlg-do .do-sub{font-size:14px;margin:-4px 0 14px}
+.do-pick{display:grid;gap:10px}
+.do-opt{position:relative;gap:4px;padding:14px 48px 14px 16px}
+.do-opt b{font-size:18px}.do-opt .muted{font-size:14px}
+.do-ck{position:absolute;top:50%;right:14px;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--soft2);color:transparent}
+.do-opt[aria-pressed=true] .do-ck{background:var(--red);color:#fff}
+.pf-own .btn{flex:none;margin-left:auto}
+.dlg-do h2{padding:0 36px}
 .say-ds{text-align:left;font-size:18px;line-height:1.5}.say-ds p{margin:0 0 8px;padding-left:24px;text-indent:-24px}
 @media (max-width:759px){.card.quiz>.fb-bar.bo>.btn{white-space:nowrap;padding-inline:8px}}

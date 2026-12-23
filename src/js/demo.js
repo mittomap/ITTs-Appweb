@@ -18,7 +18,8 @@
   const off = () => { try { return localStorage.getItem('itts-demo-off') === '1'; } catch (e) { return false; } };
   const on = () => A.rule('demoAccount') !== false && !off();
   const REV = 1; /* đợt thay nội dung buổi (xem cuối file) */
-  const stamp = () => A.today() + '#' + VER;
+  const own = () => (A.demoOwn ? A.demoOwn() : ['VSTEP']);
+  const stamp = () => A.today() + '#' + VER + '#' + own().join('.'); /* đổi khóa đang sở hữu (popup demo, Hồ sơ) thì dựng lại từ đầu */
   const d0 = (n) => { const x = new Date(); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() + n); return x; };
   const at = (n, h, m) => { const x = d0(n); x.setHours(h || 0, m || 0, 0, 0); return +x; };
   const key = (n) => A.dayKey(d0(n));
@@ -213,19 +214,25 @@
     if (!A.goiCo(CAN)) { A.goiKhi(CAN, () => { seed(); if (A.reroute) A.reroute(); }); return; }
     const S0 = wipe();
     const who = A.demoWho();
+    const t0 = S0.profile.target;
     Object.assign(S0.profile, { name: who.name, fullName: who.fullName, phone: who.phone, email: who.email, contactSeed: 1, target: 'B1', dailyGoal: 0 });
-    if (A.rule('demoAll') !== false) S0.profile.starts = Object.assign({}, S0.profile.starts, { VSTEP: 'vstep-b1' }); /* có đủ chặng: học viên mẫu bắt đầu từ chặng A2-B1, chặng A1-A2 vẫn mở được nhưng không xếp vào lộ trình */
+    const O = own();
+    /* Chưa sở hữu khóa nào (demo chọn "tài khoản mới"): chỉ có họ tên, không tiến độ, đơn, hồ sơ thi */
+    if (!O.length) { S0.profile.target = t0; /* như tài khoản vừa tạo */ S0.demo = stamp(); store.save(); return; }
+    if (O.includes('VSTEP') && (A.rule('demoAll') !== false || A.auth.who === 'demo')) S0.profile.starts = Object.assign({}, S0.profile.starts, { VSTEP: 'vstep-b1' }); /* có đủ chặng: học viên mẫu bắt đầu từ chặng A2-B1, chặng A1-A2 vẫn mở được nhưng không xếp vào lộ trình */
     S0.pace = { s: [], nudge: {} };
     /* Ngày có học: 12 ngày liền tới hôm nay (chuỗi đang giữ), trước đó học rải rác 3 tuần */
     const streakDays = Array.from({ length: 12 }, (x, i) => -11 + i), older = [-14, -15, -17, -19, -20, -22, -24, -27, -29, -32];
-    const days = older.slice().reverse().concat(streakDays);
+    const V = O.includes('VSTEP'); /* chỉ APTIS / TOEIC: mới học vài buổi gần đây, chuỗi ngày khớp số buổi (không mượn chuỗi 12 ngày của VSTEP) */
+    const days = V ? older.slice().reverse().concat(streakDays) : [-2, -1, 0];
     let xp = 0;
-    try { xp += seedLessons(S0); } catch (e) { console.warn('Dữ liệu mẫu: buổi học', e); }
+    if (O.includes('VSTEP')) try { xp += seedLessons(S0); } catch (e) { console.warn('Dữ liệu mẫu: buổi học', e); }
     /* Đủ mọi kỳ thi (RULES.demoAll): mỗi kỳ thi khác học dở chặng đầu có bài (APTIS 2 buổi xong, TOEIC 1 buổi), để không toàn 0% */
-    if (A.rule('demoAll') !== false) ['APTIS', 'TOEIC'].forEach((ex, j) => { if (((A.EXAMS || {})[ex] || {}).on === false) return; try { const id = (A.pathOf ? A.pathOf(ex) : []).find((c) => A.sessionsOf(c).some((s) => s.parts && s.parts.some((p) => (p.pages || []).length))); if (id) xp += seedLessons(S0, id, j ? 1 : 2, j ? [-5] : [-10, -6]); } catch (e) { console.warn('Dữ liệu mẫu: buổi học ' + ex, e); } });
-    try { xp += seedPractice(S0); } catch (e) { console.warn('Dữ liệu mẫu: luyện tập', e); }
-    try { seedShop(S0); } catch (e) { console.warn('Dữ liệu mẫu: đơn mua', e); }
-    try { seedShared(S0); } catch (e) { console.warn('Dữ liệu mẫu: hồ sơ thi, phản ánh', e); }
+    ['APTIS', 'TOEIC'].forEach((ex, j) => { if (!O.includes(ex)) return; /* kỳ thi đang sở hữu (A.demoOwn đã bỏ kỳ thi admin tắt) */ try { const id = (A.pathOf ? A.pathOf(ex) : []).find((c) => A.sessionsOf(c).some((s) => s.parts && s.parts.some((p) => (p.pages || []).length))); if (id) xp += seedLessons(S0, id, j ? 1 : 2, V ? (j ? [-5] : [-10, -6]) : (j ? [-1] : [-2, -1])); } catch (e) { console.warn('Dữ liệu mẫu: buổi học ' + ex, e); } });
+    if (O.includes('VSTEP')) try { xp += seedPractice(S0); } catch (e) { console.warn('Dữ liệu mẫu: luyện tập', e); }
+    if (V) try { seedShop(S0); } catch (e) { console.warn('Dữ liệu mẫu: đơn mua', e); } /* Module, đơn mua, Mentor mẫu đi cùng bộ VSTEP (học lâu nhất); chỉ APTIS / TOEIC = có khóa, chưa mua thêm gì */
+    if (O.includes('VSTEP')) try { seedShared(S0); } catch (e) { console.warn('Dữ liệu mẫu: hồ sơ thi, phản ánh', e); }
+    if (!S0.profile.examDate) S0.profile.examDate = key(45); /* chỉ APTIS, TOEIC: vẫn có ngày thi để thấy Việc hôm nay, đếm ngược (hồ sơ đăng ký thi mẫu là VSTEP) */
     /* Chia XP vào các ngày đã học; hôm nay mới học một ít (vòng mục tiêu chưa đầy) */
     const goal = A.dailyGoal(S0.profile), today = Math.round(goal * 0.6);
     const past = days.filter((n) => n < 0), per = Math.max(20, Math.round(Math.max(0, xp - today) / past.length / 5) * 5);
@@ -276,6 +283,25 @@
     if (n) { S0.sesR = seen; if (S0.demo) S0.demo = 'cu'; store.save(); }
   }
   A.demo.ensure();
+  /* Tài khoản demo chọn khóa đang sở hữu (anh 23/12/2026): hỏi ngay sau khi đăng nhập demo (auth.js đặt itts-demo-ask), một lần mỗi lần đăng nhập, tải lại trang không hỏi;
+     Hồ sơ có dòng Đổi mở lại popup. Đổi lựa chọn thì dựng lại dữ liệu mẫu (stamp có danh sách kỳ thi) rồi tải lại trang */
+  A.demoOwnAsk = (first) => {
+    if (!A.auth || A.auth.who !== 'demo' || !A.dialog) return;
+    const tx = (k) => A.uiTx(k, {}), esc = A.esc, EX = ['VSTEP', 'APTIS', 'TOEIC'].filter((x) => ((A.EXAMS || {})[x] || {}).on !== false), cur = own(), pick = cur.slice();
+    const card = (x) => `<button type="button" class="card pad er-opt do-opt" data-doex="${x}" aria-pressed="${pick.includes(x)}"><span class="do-ck" aria-hidden="true">${A.icon.check(16)}</span><b>${x}</b><span class="muted">${esc(tx('demoOwn' + x))}</span></button>`;
+    const okT = () => tx(pick.length ? 'demoOwnGo' : 'demoOwnNew');
+    const tg = (e) => { const b = e.target.closest && e.target.closest('[data-doex]'); if (!b) return; const x = b.dataset.doex, i = pick.indexOf(x); if (i >= 0) pick.splice(i, 1); else pick.push(x); b.setAttribute('aria-pressed', i < 0); const ok = document.querySelector('.dlg-do [data-dlg="1"]'); if (ok) ok.textContent = okT(); };
+    document.addEventListener('click', tg, true);
+    A.dialog({ title: esc(tx('demoOwnT')), html: `<p class="muted do-sub">${esc(tx('demoOwnS'))}</p><div class="do-pick">${EX.map(card).join('')}</div>`, ok: esc(okT()), cls: 'dlg-do', close: !first }).then((ok) => {
+      document.removeEventListener('click', tg, true);
+      if (!ok) return; /* bấm ra ngoài, Esc, ×: giữ nguyên lựa chọn đang có (lần đầu là đủ mọi kỳ thi) */
+      A.demoOwnSet(pick.concat((A.demoOwnSaved() || []).filter((x) => !EX.includes(x)))); /* giữ kỳ thi admin đang tắt, bật lại thì có lại */
+      if (own().join('.') !== cur.join('.') || store.get().demo !== stamp()) { A.demo.seed(); location.reload(); }
+    });
+  };
+  if (!window.ITTS_ADMIN && A.auth && A.auth.who === 'demo') { let ask = null; try { ask = sessionStorage.getItem('itts-demo-ask'); if (ask) sessionStorage.removeItem('itts-demo-ask'); } catch (e) { /* bỏ qua */ }
+    if (ask === '1') window.addEventListener('load', () => setTimeout(() => A.demoOwnAsk(true), 300)); }
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-demoown]'); if (b) { e.preventDefault(); A.demoOwnAsk(false); } });
   /* Để tab mở qua đêm: quay lại tab khi đã sang ngày mới thì dựng lại và tải lại trang */
   if (!window.ITTS_ADMIN) document.addEventListener('visibilitychange', () => { if (!document.hidden && on() && store.get().demo !== stamp()) { A.demo.seed(); location.reload(); } });
 })(window.App);
