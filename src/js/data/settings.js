@@ -739,7 +739,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     gtT3m: '{gia} cho 1 tháng',
     gtT3mo: 'Khi mua gói tháng',
     tabMine: 'Mục tiêu của tôi',
-    ownGoal: 'Mục tiêu {kythi} {daura}', ownGoalChg: 'Đổi mục tiêu', ownCur: 'Chặng đang học',
+    ownGoal: 'Mục tiêu {kythi} {daura}', ownGoalX: 'Mục tiêu {daura}', ownGoalChg: 'Đổi mục tiêu', ownCur: 'Chặng đang học',
     ownOn: 'Đang học',
     ownTerm: 'Học tới ngày',
     ownAll: 'Cả lộ trình',

@@ -4939,3 +4939,13 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 @media (max-width:759px){.mk-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding:2px 4px}.mk-tabs button{flex:none}.topbar.has-crumb .brand{display:none}}
 .dr-next{position:sticky;bottom:0;z-index:5;margin:0 -8px;padding:10px 8px;background:var(--card);border-radius:12px}
 @media (max-width:759px){.dr-next{bottom:calc(66px + env(safe-area-inset-bottom))}}
+/* Khóa học khi có từ 2 kỳ thi (pages.js A.goalOwnCard, anh 23/12/2026): mỗi kỳ thi một nền nhạt và họa tiết riêng theo màu kỳ thi (--ex = A.EXAMS[ex].color, sửa ở admin),
+   tên kỳ thi là nhãn đặc ở đầu thẻ. Một kỳ thi thì giữ nền theo màu bé. Không dùng viền màu */
+.ex-on .hz{background:radial-gradient(760px 420px at 88% 20%,color-mix(in srgb,var(--ex) 22%,transparent) 0%,transparent 72%),color-mix(in srgb,var(--ex) 7%,#fff)}
+.ex-on .hz-be::before{background-image:var(--exm);background-size:var(--exs,26px 26px);opacity:1}
+.ex-on[data-ex=VSTEP]{--exm:radial-gradient(circle,color-mix(in srgb,var(--ex) 30%,transparent) 2.5px,transparent 3px)}
+.ex-on[data-ex=APTIS]{--exm:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ex) 22%,transparent) 0 3px,transparent 3px 18px);--exs:auto}
+.ex-on[data-ex=TOEIC]{--exm:linear-gradient(color-mix(in srgb,var(--ex) 20%,transparent) 2px,transparent 2px),linear-gradient(90deg,color-mix(in srgb,var(--ex) 20%,transparent) 2px,transparent 2px);--exs:28px 28px}
+.ex-on .hz-k{color:var(--ink)}
+.ex-chip{display:inline-flex;align-items:center;padding:3px 12px;border-radius:999px;background:var(--ex);color:#fff;font-size:17px;font-weight:800;letter-spacing:.03em;line-height:1.5}
+.ex-on .g-own-info{background:color-mix(in srgb,var(--ex) 5%,var(--card))}
