@@ -23,9 +23,9 @@
   A.curBtn = (cid) => { const n = A.curReady(A.findCourse(cid)) ? rowsOf(cid).length : 0; return n ? `<button type="button" class="btn b-link cur-b" data-curopen="${esc(cid)}">${esc(U('curBtn', { n }))}</button>` : ''; };
   A.curCmp = (cid) => (A.curList(cid).length > 1 ? `<button type="button" class="btn b-link cur-b" data-curopen="${esc(cid)}">${esc(U('curCmp'))}</button>` : '');
 
-  const optSel = (sp) => `[data-gf="pace"][data-gv="${sp}"],[data-gq="pace"][data-gv="${sp}"]`;
+  const optSel = (sp) => `[data-gf="pace"][data-gv="${sp}"]:not([disabled]),[data-gq="pace"][data-gv="${sp}"]:not([disabled])`;
   /* Chọn được ngay trong hộp: đang ở Tư vấn và tốc độ này nằm trong các tốc độ của lộ trình đang tính (lộ trình nhiều chặng chỉ có Bình thường) */
-  const pickOk = (sp) => { if (document.querySelector(optSel(sp))) return true; if (!document.querySelector('[data-gxstep="pace"]')) return false; const R = A.goalState.run(A.goalState.get()); return !!(R && (R.speeds || []).length > 1 && R.speeds.some((x) => x.id === sp)); };
+  const pickOk = (sp) => !!document.querySelector(optSel(sp));
   const body = (L, sp) => { const x = L.find((y) => y.sp === sp) || L[0], n = (k) => x.rows.filter((r) => r[3] === k).length, w = weeksOf(x, hpdOf()), cl = clsOf(x.c.id), need = (G().paceNeed || {})[x.c.id], ST = A.curStages(x.rows);
     const gio = ((m) => (m % 60 ? (m > 60 ? Math.floor(m / 60) + ' giờ ' : '') + m % 60 + ' phút' : m / 60 + ' giờ'))(Math.round(hpdOf() * 60));
     const mix = [['learn', 'curLearn'], ['review', 'curReview'], ['test', 'curTest']].filter(([k]) => n(k)).map(([k, t]) => U(t, { n: n(k) })).join(', ');
@@ -37,10 +37,10 @@
   /* Hộp chương trình: đổi tốc độ ngay trong hộp. Mở từ Tư vấn lộ trình thì có nút chọn luôn tốc độ đang xem (vẫn đi qua câu hỏi đầu vào của tốc độ đó) */
   A.curOpen = (cid) => { const L = A.curList(cid), c = A.findCourse(cid); if (!L.length || !c) return; const base = L[0].c, on = document.querySelector('[data-gf="pace"][aria-checked="true"],[data-gq="pace"][aria-checked="true"],[data-gq="pace"][aria-pressed="true"]');
     const sp0 = A.speedOf(c); A.curOpen.cur = on ? on.dataset.gv : document.querySelector('[data-gf="pace"],[data-gq="pace"]') ? '' : sp0; /* tốc độ đang chọn */
-    const p = A.dialog({ title: esc(U('curT', { kythi: base.exam, chang: A.stageRange(base) || base.target })), cls: 'dlg-hub dlg-cur', html: `<div class="cur" data-curl="${esc(cid)}">${body(L, L.some((x) => x.sp === sp0) ? sp0 : L[0].sp)}</div>` });
+    const p = A.dialog({ title: esc(U('curT', { kythi: base.exam, chang: A.stageRange(base) || base.target })), cls: 'dlg-hub dlg-cur', html: `<div class="cur" data-curl="${esc(cid)}">${body(L, [sp0 === 'mid' && A.curOpen.cur, sp0, L[0].sp].find((k) => L.some((x) => x.sp === k)))}</div>` });
     p.then((v) => { const sp = /^pick:/.test(v) ? String(v).slice(5) : ''; if (!sp) return;
-      const go = (n) => { const b = document.querySelector(optSel(sp)); if (b) { b.click(); return; } const s = document.querySelector('[data-gxstep="pace"]'); if (s && n) { s.click(); setTimeout(() => go(n - 1), 80); } };
-      setTimeout(() => go(3), 150); /* hộp đóng thì lùi một mục lịch sử (A.backLayer), xong mới đổi câu trả lời */ }); };
+      const go = () => { const b = document.querySelector(optSel(sp)); if (b) b.click(); };
+      setTimeout(go, 150); /* hộp đóng thì lùi một mục lịch sử (A.backLayer), xong mới đổi câu trả lời */ }); };
   document.addEventListener('click', (e) => { const t = e.target.closest && e.target.closest('[data-curopen],[data-curspd]'); if (!t) return;
     if (t.dataset.curopen) { e.preventDefault(); e.stopPropagation(); A.curOpen(t.dataset.curopen); return; }
     const box = t.closest('[data-curl]'); box.innerHTML = body(A.curList(box.dataset.curl), t.dataset.curspd); const b = box.querySelector('[aria-checked="true"]'); if (b) b.focus({ preventScroll: true }); }, true);
