@@ -286,7 +286,7 @@
   A.MENTOR = [
     { id: 'mt1', name: 'Buổi lẻ', qty: true, months: 0, sub: '{gia}/buổi. Mỗi buổi là một ngày gọi video với Mentor, vào phòng mấy lượt cũng được. Dùng trong {hanMentor} tháng.' },
     { id: 'mt5', name: 'Combo 5 buổi', price: 540000, months: 0, sub: 'Giảm {giam} · gốc {goc} · {soBuoi} ngày gọi video với Mentor · dùng trong {hanMentor} tháng', best: true },
-    { id: 'combo', name: 'Chấm Mock test 1-1 (10 bài)', price: 2000000, months: 0, sub: 'Mentor chấm và chữa full đề Viết, Nói 1-1 với bạn' }
+    { id: 'combo', name: 'Chấm, chữa đề thi thử 1-1 (10 bài)', price: 2000000, months: 0, sub: 'Mentor chấm và chữa trọn đề Viết, Nói cùng bạn' }
   ];
   /* Mentor không giới hạn theo tháng: hỏi bài và chữa bài ngắn qua hàng chờ Zoom trong app, không giới hạn số lượt (chấm full đề Viết, Nói là gói Chấm Mock test). Mua riêng thì tính từ ngày mua */
   A.MENTOR_MONTHLY = [
@@ -295,6 +295,8 @@
   ];
   /* Hạn dùng buổi Mentor (tháng, sửa trong admin › Khung giờ & phòng Mentor: validMonths) */
   Object.defineProperty(A, 'MENTOR_VALID', { get: () => Math.max(1, +(A.MENTOR_ROOM || {}).validMonths || 6), configurable: true });
+  /* Giờ Mentor nhận gọi video, viết thành câu (trợ lý bé, popup giải thích gói); đang tắt thì trống */
+  A.mentorHours = () => { const R = A.MENTOR_ROOM || {}, L = (R.slots || []).filter((s) => s.on !== false).map((s) => s.from + ' đến ' + s.to), D = R.days || []; return R.on === false || !L.length ? '' : L.join(' và ') + (D.length >= 7 ? ' mỗi ngày' : ', ' + D.map((d) => (d ? 'Thứ ' + (d + 1) : 'Chủ nhật')).join(', ')); };
   /* Buổi quà tặng kèm Trọn bộ (bản cũ chưa có cờ gift: giá 0đ, tên "Buổi Mentor định hướng...") */
   A.mentorGift = (x) => !!(x && (x.gift || (!x.price && /^Buổi Mentor định hướng/.test(x.name || ''))));
   A.mentor = () => {
@@ -518,8 +520,8 @@
       const c = cart();
       list = cOpt() + list;
       if (consult) return `<div class="sh-list">${list}</div>${cForm()}`;
-      const seg = cur === 'mentor' ? `<div class="sh-seg" role="radiogroup" aria-label="Cách mua Mentor">${[['session', 'Theo buổi'], ['month', 'Theo tháng']].map((x) => `<button type="button" role="radio" data-mmode="${x[0]}" aria-checked="${mmode === x[0]}">${x[1]}</button>`).join('')}</div>` : '';
-      return `${seg}<div class="sh-list">${list}</div><div class="sh-cart">${c ? `<div><span>${esc(c.name)}</span>${c.off ? `<small class="sh-off">Đã giảm ${A.money(c.off)}</small>` : ''}${c.end ? `<small>Hạn mới của ${esc(c.course || '')}: <b>${A.endTx(c)}</b></small>` : c.modRule ? `<small>Sở hữu vĩnh viễn · dùng được khi có 1 khóa còn hạn</small>` : ''}</div><b>${A.money(c.price)}</b>` : '<div><span class="muted">Chọn một mục để tiếp tục</span></div>'}</div>`;
+      const seg = cur === 'mentor' ? `<div class="sh-seg" role="radiogroup" aria-label="Cách mua Mentor">${[['session', 'Theo buổi'], ['month', 'Theo tháng']].map((x) => `<button type="button" role="radio" data-mmode="${x[0]}" aria-checked="${mmode === x[0]}">${x[1]}</button>`).join('')}</div>` : '', tipB = cur === 'mentor' && A.addonTipBtn ? A.addonTipBtn('') : '';
+      return `${tipB ? `<div class="sh-segi">${seg}${tipB}</div>` : seg}<div class="sh-list">${list}</div><div class="sh-cart">${c ? `<div><span>${esc(c.name)}</span>${c.off ? `<small class="sh-off">Đã giảm ${A.money(c.off)}</small>` : ''}${c.end ? `<small>Hạn mới của ${esc(c.course || '')}: <b>${A.endTx(c)}</b></small>` : c.modRule ? `<small>Sở hữu vĩnh viễn · dùng được khi có 1 khóa còn hạn</small>` : ''}</div><b>${A.money(c.price)}</b>` : '<div><span class="muted">Chọn một mục để tiếp tục</span></div>'}</div>`;
     }
     /* Bố cục cố định: đo chiều cao lớn nhất của mọi tab / mọi lựa chọn (khóa gia hạn, Mentor theo buổi / tháng, tư vấn) một lần,
        giữ khung nội dung ở chiều cao đó, ô tổng tiền luôn nằm đáy khung, nên đổi tab hay đổi lựa chọn không làm hộp co giãn, nhảy */

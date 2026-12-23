@@ -22,23 +22,24 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') kb = true; }, true);
   document.addEventListener('pointerdown', () => { kb = false; }, true);
   A.dialog = (o) => new Promise((done) => {
-    const prev = document.activeElement;
+    const prev = document.activeElement, under = o.stack ? last : null; /* stack: mở chồng lên hộp đang mở (vd nút chữ i trong Mua thêm), đóng thì hộp dưới còn nguyên */
     const el = document.createElement('div');
     el.className = 'dlg-back';
     el.innerHTML = `<section class="dlg ${o.cls || ''}" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
       ${o.close !== false ? `<button class="dlg-x" data-dlg="0" aria-label="Đóng">×</button>` : ''}
       ${o.art || ''}<h2 id="dlg-t">${o.title}</h2>${o.html || ''}
       <div class="dlg-acts">${o.cancel ? `<button class="btn b-o" data-dlg="${o.cancelV || 0}">${o.cancel}</button>` : ''}${o.ok ? `<button class="btn b-r" data-dlg="1">${o.ok}</button>` : ''}</div></section>`;
-    const end = (v) => { nha(); if (!el.isConnected) return; el.remove(); window.removeEventListener('hashchange', hc); document.removeEventListener('keydown', key, true); last = null; if (prev && prev.focus) { try { prev.focus({ preventScroll: true, focusVisible: kb }); } catch (e) { prev.focus(); } if (!kb && prev.blur) prev.blur(); } done(v); };
+    const end = (v) => { nha(); if (!el.isConnected) return; el.remove(); window.removeEventListener('hashchange', hc); document.removeEventListener('keydown', key, true); if (last === el) last = under && under.isConnected ? under : null; if (prev && prev.focus) { try { prev.focus({ preventScroll: true, focusVisible: kb }); } catch (e) { prev.focus(); } if (!kb && prev.blur) prev.blur(); } done(v); };
     const hc = () => end(false), nha = A.backLayer ? A.backLayer(() => end(false)) : () => {};
     const key = (e) => {
+      if (last !== el) return; /* đang có hộp khác chồng lên */
       if (e.key === 'Escape') { e.stopPropagation(); end(false); }
       if (e.key === 'Tab') { const f = el.querySelectorAll('button,a[href],input,select'); const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
     };
     el.addEventListener('click', (e) => { if (e.target === el) return end(false); const b = e.target.closest('[data-dlg]'); if (b) { if (!b.matches('a[href]')) e.stopPropagation(); /* mục là link: để bộ điều hướng ở duong-dan.js nhận cú bấm; chặn ở đây thì trình duyệt tự mở <gốc>#/... và lùi lịch sử hủy mất (menu Thêm bấm mà không đi, vòng chấm 2) */ const v = b.dataset.dlg; end(v === '1' ? true : v === '0' ? false : v); } });
     document.addEventListener('keydown', key, true);
     setTimeout(() => window.addEventListener('hashchange', hc), 0);
-    if (last) { last.remove(); if (last._nha) last._nha(); }
+    if (last && !under) { last.remove(); if (last._nha) last._nha(); }
     last = el; el._nha = nha; document.body.appendChild(el);
     const f = el.querySelector('[data-dlg="1"]') || el.querySelector('button'); if (f) f.focus({ preventScroll: true }); /* không cuộn popup dài xuống nút cuối: học viên phải thấy tiêu đề, nút đóng trước */
   });
@@ -51,6 +52,16 @@
     A.dialog({ title: a.dataset.guardTitle || 'Thoát khỏi bài đang làm?', html: `<p class="muted">${A.esc(a.dataset.guard)}</p>`, art: A.cam ? A.cam('think', 72) : '', ok: 'Thoát', cancel: 'Ở lại làm tiếp', cls: 'dlg-sm' })
       .then((ok) => { if (ok) { A._skipGuard = true; A.loc.hash = a.getAttribute('href'); } });
   }, true);
+
+  /* Nút chữ i cạnh các gói mua thêm: popup nói mỗi gói làm được gì. Chữ ở A.GOAL.addons[].tips và A.GOAL.text.tip* (admin › Trang chọn lộ trình), web lấy cùng nguồn (sync-from-app.js).
+     exam: bỏ gói không áp dụng cho kỳ thi đó; trống (Mua thêm, Thanh toán) = mọi gói, tên chung tipT */
+  A.addonTips = (exam) => { const G = A.GOAL || {}, X = G.text || {}, R = A.MENTOR_ROOM || {}, gio = A.mentorHours ? A.mentorHours() : '', V = { phut: +R.turnMins || 5, han: A.MENTOR_VALID, gio }, fill = (t) => String(t || '').replace(/\{(\w+)\}/g, (m, k) => (k in V ? V[k] : m));
+    return { btn: X.tipBtn || 'Xem mỗi gói làm được gì', title: X.tipTitle || 'Mentor giúp bạn được gì?', note: gio || !/\{gio\}/.test(X.tipNote || '') ? fill(X.tipNote) : '', ok: X.tipOk || 'Đã hiểu',
+      list: (G.addons || []).filter((a) => a && a.on !== false && !a.soon && (a.tips || []).length && !(exam && (a.notFor || []).includes(exam))).map((a) => ({ id: a.id, name: (!exam && a.tipT) || a.name, tips: a.tips.filter(Boolean).map(fill) })) }; };
+  A.addonTipBtn = (exam) => { const T = A.addonTips(exam); return T.list.length ? `<button type="button" class="tip-i" data-adtip="${A.esc(exam || '')}" aria-haspopup="dialog" aria-label="${A.esc(T.btn)}" title="${A.esc(T.btn)}">${A.icon.info(20)}</button>` : ''; };
+  A.showAddonTips = (exam) => { const T = A.addonTips(exam), e = A.esc;
+    return A.dialog({ stack: true, cls: 'dlg-tip', title: e(T.title), html: `<div class="tip-l">${T.list.map((x) => `<section><h3>${e(x.name)}</h3><ul>${x.tips.map((t) => `<li>${e(t)}</li>`).join('')}</ul></section>`).join('')}</div>${T.note ? `<p class="muted">${e(T.note)}</p>` : ''}`, ok: e(T.ok) }); };
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-adtip]'); if (b) { e.preventDefault(); e.stopPropagation(); A.showAddonTips(b.dataset.adtip); } }, true);
 
   /* Nút mua gói chấm bài: mở cửa hàng, tab Mentor, chọn sẵn gói Chấm 10 bài 1-1 / Mock test */
   A.comboBtn = () => `<button class="btn btn-sm b-o combo-btn" data-combo>${A.icon.cart(18)} Mua gói chấm bài</button>`;

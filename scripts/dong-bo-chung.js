@@ -9,6 +9,7 @@ const TEN_CU = [
   [/Fast ?Track|(?:VSTEP|APTIS|TOEIC) B\d Cấp tốc|[Nn]hịp nhanh|tốc độ vừa phải/, 'chặng + tốc độ học (Bình thường, Nhanh, Cấp tốc)'],
   [/bản đồ tuyến|bảng lộ trình(?! học)/i, 'chọn lộ trình theo mục tiêu'],
   [/tab (?:“|")?Đã sở hữu|tab (?:“|")?Theo mục tiêu/, 'tab Mục tiêu của tôi, tab Tư vấn đạt mục tiêu'],
+  [/Chấm Mock test/i, 'Chấm, chữa đề thi thử 1-1'],
   [/Chơi thử/, 'Học thử'],
   [/(giao diện|nền|chế độ|chọn) (tối|sáng \/ tối|sáng hay tối)(?! đa)/i, 'app, web luôn nền sáng, không còn nút đổi'],
   [/tiết kiệm \d+ ?%/i, 'không nhắc mức tiết kiệm khi mua nhiều tháng']

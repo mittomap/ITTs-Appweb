@@ -203,6 +203,11 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       for (const t of ['app', 'mentor', 'module']) { await p.evaluate((x) => { window.App.showShop(x); }, t); await p.waitForTimeout(500); (await txt()).split('\n').filter((l) => BAD.test(l)).forEach((l) => bad.push('Mua thêm ' + t + ': ' + l.slice(0, 80)));
         if (t === 'app' && !(await p.$('.dlg .gl-range'))) bad.push('Mua thêm: chọn tháng không có thanh trượt'); await p.keyboard.press('Escape'); await p.waitForTimeout(250); }
       /* Giờ Early bird: giá trên thanh trượt Mua thêm phải bằng giá trên nút thanh toán (cùng A.orderCalc) */
+      { /* nút chữ i giải thích gói mua thêm: mở chồng lên hộp Mua thêm, đóng thì hộp Mua thêm còn nguyên, không sót {chỗ điền} */
+        await p.evaluate(() => { window.App.showShop('mentor'); }); await p.waitForTimeout(400); await p.click('.dlg-shop .tip-i'); await p.waitForTimeout(200);
+        const t = await p.evaluate(() => { const d = document.querySelector('.dlg-tip'), T = (e) => window.App.addonTips(e).list.map((x) => x.id); return { n: d ? d.querySelectorAll('li').length : 0, sot: d ? /[{}]/.test(d.textContent) : true, toeic: T('TOEIC').includes('mock'), vstep: T('VSTEP').includes('mock') }; });
+        await p.keyboard.press('Escape'); await p.waitForTimeout(200); const con = await p.evaluate(() => [document.querySelectorAll('.dlg-tip').length, document.querySelectorAll('.dlg-shop').length].join());
+        check(t.n > 3 && !t.sot && !t.toeic && t.vstep && con === '0,1', 'nút chữ i giải thích gói mua thêm ' + JSON.stringify(t) + ' ' + con); }
       { const E0 = await p.evaluate(() => { const E0 = window.App.EARLY; window.App.EARLY = Object.assign({}, E0, { on: true, start: '2026-01-01 00:00', hours: 24 * 365 * 5, moPct: 10 }); window.App.showShop('app'); return E0; }); await p.waitForTimeout(500);
         const eb = await p.evaluate(() => { const d = document.querySelector('.dlg'), pr = (s) => ((s.match(/([\d.]+)đ/) || [])[1] || ''); return { sl: pr(((d && d.querySelector('.sh-mo')) || {}).innerText || ''), btn: pr([...(d ? d.querySelectorAll('button') : [])].map((x) => x.innerText).find((x) => /Tiếp tục/.test(x)) || '') }; });
         if (!eb.sl || eb.sl !== eb.btn) bad.push(`Mua thêm giờ Early bird: thanh trượt ${eb.sl}đ, nút thanh toán ${eb.btn}đ`);
