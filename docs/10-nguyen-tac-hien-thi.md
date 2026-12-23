@@ -215,7 +215,7 @@ Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Ment
 
 Áp cho mọi chữ người đọc thấy: app học, admin app, Cổng Mentor, tour, Sổ tay, web giới thiệu. Bản đầy đủ có bảng ví dụ trước/sau: `docs/giong-van.md` của **repo web** (hai bản giữ cùng ý). Skill gốc viết cho blog IELTS: `/mnt/project-files/skills/ielts-the-tutors-voice/SKILL.md`; app, web chỉ lấy tinh thần, không đưa nội dung IELTS vào.
 
-- **Tên thương hiệu của app, web là "The Tutors"**, không dùng "IELTS The Tutors" làm tên thương hiệu. Ngoại lệ cố ý, giữ nguyên: câu nói về nguồn gốc nội dung, trung tâm đứng sau app ("đội ngũ giáo viên IELTS The Tutors biên soạn", khối Uy tín trung tâm), tên fanpage, đường link có chữ `ielts`. Không chắc thì để nguyên và hỏi anh.
+- **Tên thương hiệu của app, web là "The Tutors"**, không dùng "IELTS The Tutors" làm tên thương hiệu. Ngoại lệ cố ý, giữ nguyên: câu nói về nguồn gốc nội dung, trung tâm đứng sau app ("đội ngũ IELTS The Tutors biên soạn", khối Uy tín trung tâm), tên fanpage, đường link có chữ `ielts`. Không chắc thì để nguyên và hỏi anh.
 - **Trả lời trước, điều kiện đặt ngay cạnh.** Câu đầu của thông báo, trang trống, hỏi đáp nói thẳng chuyện gì đang xảy ra và người đọc làm gì tiếp.
 - **Tiếng Việt tự nhiên:** "chọn khóa", "làm lại", "nghe lại"; không "thực hiện việc", "tiến hành".
 - **Có chừng mực:** không hứa chắc kết quả ("chắc chắn đậu", "về đích", "lần sau chắc chắn đúng"); ước tính luôn ghi là để tham khảo. Không lên lớp ("phần còn lại là sự chăm chỉ của bạn"), không gắn nhãn người học.

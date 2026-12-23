@@ -68,7 +68,7 @@ Lập 22/12/2026 sau lần sót popup Mua thêm còn nút 1/3/6/12 tháng. Đổ
 | 4 | Popup Mua thêm, tab Mentor, Module | `account.js` `A.showShop` (`A.MENTOR`, `A.MENTOR_WEEKLY`, `A.MENTOR_MONTHLY`, `A.MODULES`) | không nhắc Trọn bộ / Khóa lẻ |
 | 4a | Câu Bạn muốn thêm gì không (Tư vấn đạt mục tiêu) và ô Bạn có muốn thêm người kèm trên web | `views/goal.js` `adRow`, `goal-calc.js` (`mode`, `per`, `qty`), web `assets/js/site.js` | cùng gói, tên, giá với popup Mua thêm tab Mentor; gói mới thì thêm vào `GOAL.addons` |
 | 4b | Nút chữ i giải thích gói mua thêm: câu Bạn muốn thêm gì không, Mua thêm tab Mentor, Thanh toán mục Mentor và chấm bài, web form Tư vấn lộ trình | `dialog.js` `A.addonTips`, `A.addonTipBtn(kỳ thi)`, `A.showAddonTips`; chữ `GOAL.addons[].tips / tipT`, `GOAL.text.tip*`; giờ Mentor `A.mentorHours` (`account.js`) | đổi quyền lợi gói Mentor, gói chấm bài thì sửa `tips`; web lấy theo khi đồng bộ |
-| 5 | Popup Mua thêm, lựa chọn Được tư vấn trước | `account.js` `cOpt`, `cForm`, `A.zaloGo` | mở Zalo + chép tóm tắt (CONSULT.mode zalo) |
+| 5 | Popup Mua thêm, lựa chọn Được tư vấn trước | `account.js` `cOpt`, `cForm`, `A.zaloGo` | khung tin viết sẵn (`A.zaloMsg`, docs/02 mục Tin nhắn gửi tư vấn viên) rồi mở Zalo |
 | 6 | Trang thanh toán, bước chọn gói | `views/checkout.js` `A.checkout` (nhánh `/^mo:/`) | thanh trượt `A.glSlider('cos')` + câu `A.moFit`; giá gạch chỉ khi Early bird |
 | 7 | Tính tiền đơn | `views/checkout.js` `A.orderCalc` | mo: không trừ tiền khóa cũ; Early bird theo % |
 | 8 | Giỏ hàng `#/gio-hang` | `views/checkout.js` `A.views.cart`, `cartRow` | bán theo tháng không thêm vào giỏ (đi qua trang chọn lộ trình) |
