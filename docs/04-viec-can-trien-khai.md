@@ -31,6 +31,7 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 8c3 | Tổng số giờ từng chương trình, nhịp khuyên mỗi ngày | Chờ ACA. Nhập ở admin › Soạn › khóa: Tổng số giờ thiết kế, Nhịp chương trình khuyên. |
 | 8d | Điều kiện cam kết đầu ra của Học 1-1 | App chỉ ghi "Có cam kết đầu ra. Tư vấn viên gửi bạn điều kiện". Có văn bản điều kiện thì sửa ở admin › Học 1-1. |
 | 8e | Xem lại chiến dịch mẫu | Ưu đãi đầu năm (1/1/2027 tới hết 30/6/2027, mốc 3, 6, 12 tháng, giảm 50%) đang BẬT và tự chạy từ 0:00 ngày 1/1. Chưa muốn chạy thì tắt ở admin › Bán hàng › Chiến dịch ưu đãi. |
+| 8f | **Mở lại cho Google hiện web** (cùng ngày công khai web, sau khi xong dòng 8c) | Web giới thiệu đang chặn Google tới lúc mở bán (anh chốt 23/12/2026). Quản trị web › Cài đặt › Liên kết và form › Hiện trên Google: bật, rồi Xuất bản. Sau đó gửi lại sitemap (GitHub repo web › Actions › workflow Google, việc `gui-sitemap`), vào Search Console xin lập chỉ mục bốn trang chính. Google hiện lại sau vài ngày tới vài tuần, nên bật sớm nếu cần khách tìm thấy ngay. |
 | 9 | Tắt token dùng thử của Cổng Mentor | Admin › Mentor › Tài khoản. |
 | 10 | Triển khai lại Apps Script có `order.gs` mới | Vòng chấm 1 (22/12/2026) thêm hành động `said` (học viên báo đã chuyển). Chưa triển khai thì admin › Đơn chuyển khoản ghi mọi đơn là "Mới mở mã QR". Cách triển khai: docs/03 mục Đơn chuyển khoản QR. |
 | 11 | Ghi giờ xác nhận đơn thật | Thẻ đơn chờ đang nói "thường trong ngày làm việc" (UI_TEXT `ordWaitSub`, `coSaid`). Chốt khung giờ nhân viên (dòng 7) rồi sửa câu này trong admin cho đúng. |
