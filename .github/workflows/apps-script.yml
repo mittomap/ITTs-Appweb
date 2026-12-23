@@ -19,6 +19,7 @@ on:
 concurrency:
   group: apps-script
   cancel-in-progress: false
+  queue: max   # lượt chờ không bị hủy (mỗi lượt bị hủy là một mail)
 
 jobs:
   deploy:

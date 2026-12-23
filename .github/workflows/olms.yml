@@ -19,6 +19,7 @@ permissions:
 
 concurrency:
   group: olms
+  queue: max   # lượt chờ không bị hủy (mỗi lượt bị hủy là một mail)
 
 jobs:
   cap-nhat:
