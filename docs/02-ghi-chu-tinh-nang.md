@@ -1448,3 +1448,12 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Tài khoản demo:** mỗi kỳ thi một gói, một hạn học, nên Hồ sơ không còn mười mấy thẻ hạn.
 - **Mất mạng rồi tải lại:** `sw.js` cất trang chính trước, các file còn lại tải 6 file một lúc; đăng ký sớm 600 ms sau khi trang mở.
 - **Quản trị:** nút Xuất bản một tên; bấm bộ lọc đơn thì xóa chữ đang tìm. Tour Cổng Mentor không chen vào lúc vừa bấm.
+
+## Sửa sau vòng chấm 7 (23/12/2026)
+
+- **Điểm thi thử một con số:** nhập điểm tự chấm Viết, Nói thì bản ghi ở Tiến độ đổi theo (`dongBoDiem`, mock.js). Bài làm chưa tới nửa số câu ghi `phan: 1`, không tính vào điểm trung bình hay lộ trình. Câu bỏ trống không vào Sổ câu sai.
+- **Trang chủ theo khóa đang học thật:** mốc `did` chỉ ghi khi học viên trả lời; mở xem TOEIC không làm Trang chủ đổi kỳ thi.
+- **Tour Trang chủ:** không tự phủ màn hình, chỉ mời một lần (`tourMoi`, `tourMoiB`).
+- **Bài viết tự làm gửi thầy:** nộp kèm đề bài (`de`, bai.gs), màn chấm hiện Đề bài phía trên Bài làm.
+- **Quản trị, Lịch sử thay đổi:** nút Quay về bản trước (12 bản gần nhất, lưu trên máy ở `itts-admin-snap`; bộ nhớ đầy thì bỏ bản cũ trước). Hộp cấp mật khẩu tạm hiện tên chủ tài khoản và đơn gần nhất. Đang trực mà đăng xuất thì có dòng nhắc.
+- **Trang chặng của khách:** nút Học thử ngay trên đầu. Màn đề trên điện thoại: các phần nằm một hàng trượt ngang.

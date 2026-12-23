@@ -25,10 +25,10 @@ const ok = (c, m, x) => { if (!c) { bad++; console.log('LỖI: ' + m + (x !== un
         for (let i = 0; i < T.length; i++) { if (t === tabs - 1 && i >= T.length - miss) break; await p.evaluate(([n, q]) => { const B = [...document.querySelectorAll(`[data-a^="${n}:"]`)]; (q.o == null ? B[q.a] : B.find((x) => x.querySelector('span:last-child').textContent === q.o)).click(); }, [ns[i], T[i]]); } } };
     const submit = async () => { for (let i = 0; i < 2; i++) { const s = await p.$('[data-act=submitsec]'); if (s) await s.click(); await p.waitForTimeout(150); const g = await p.evaluate(() => document.querySelector('.mk-tabs')?.textContent || ''); if (/Part 5|Xem lại/.test(g) && i === 0) break; } };
     if (w > 1000) await right(0, 0); await submit(); ok(/Part 5 \(101–130\)/.test(await p.textContent('.mk-tabs')), N + 'phần Đọc đánh số từ 101');
-    if (w > 1000) await right(1, 10); await p.waitForTimeout(100); for (let i = 0; i < 2 && !(await p.$('.mk-res')); i++) { await p.click('[data-act=submitsec]'); await p.waitForTimeout(250); }
+    if (w > 1000) { await right(1, 10); /* 10 câu cuối: chọn sai 3, bỏ trống 7 */ await p.evaluate((id) => { const P = App.MOCKS.find((x) => x.id === id).secs[1].parts, T = P[P.length - 1].sets.flatMap((s) => s.qs); const ns = [...new Set([...document.querySelectorAll('[data-a]')].map((x) => +x.dataset.a.split(':')[0]))]; for (let i = T.length - 3; i < T.length; i++) [...document.querySelectorAll(`[data-a^="${ns[i]}:"]`)].find((x) => x.querySelector('span:last-child').textContent !== T[i][1][T[i][2]]).click(); }, ID); } await p.waitForTimeout(100); for (let i = 0; i < 2 && !(await p.$('.mk-res')); i++) { await p.click('[data-act=submitsec]'); await p.waitForTimeout(250); }
     const R = await p.evaluate(() => [document.querySelector('.ts-score b').textContent, document.querySelector('.rl-score .big').textContent]);
     if (w > 1000) { ok(R[1] === '190/200' && R[0] === '910 – 960', 'làm đúng 190 câu: điểm ước lượng', R); ok(/He is carrying a box/.test(await p.textContent('.mk-res')), 'nộp bài rồi mới hiện chữ phương án Part 1');
-      ok(await p.evaluate((id) => App.wbook.count('m', id), ID) === 10, 'câu sai vào Sổ câu sai'); await p.goto(BASE + 'index.html#/thi-thu'); }
+      ok(await p.evaluate((id) => App.wbook.count('m', id), ID) === 3, 'chỉ câu chọn sai vào Sổ câu sai, câu bỏ trống thì không'); await p.goto(BASE + 'index.html#/thi-thu'); }
     else ok(/^10 /.test(R[0]), N + 'bỏ trống hết: điểm thấp nhất', R);
     await p.close();
   }
