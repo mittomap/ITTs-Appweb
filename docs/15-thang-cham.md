@@ -36,5 +36,21 @@ Tốc độ đo bằng máy (`node scripts/toc-do.js`: máy chậm 4 lần, mạ
 | 1, web | cùng lúc | | | 7 | 7 | 8 | 6 | | | | 6 |
 | 1, quản trị | cùng lúc | 6 | 4 | | 6 | 6,5 | 5 | | | | |
 | 1, Cổng Mentor | cùng lúc | 8 | 5 | | 7 | | 4 | | | | |
+| 2, app | bản đã sửa lỗi vòng 1 | 7 | 6 | 7,5 | 6 | 7 | 5,5 | 7 | | VSTEP 7,5, APTIS 6,5, TOEIC 4 | 5,5 |
+| 2, web | | 8 | 7 | 7 | 6 | 7 | 6,5 | 7 | | | |
+| 2, quản trị | | 7 | 5,5 | | 6,5 | 6,5 | 5,5 | | | | |
+| 2, Cổng Mentor | | 8 | 6,5 | | 7 | 6,5 | 5,5 | | | | |
+| 3, app | bản đã sửa lỗi vòng 2 | 7,5 | 7 | 7,5 | 6,5 | 7 | 5,5 | 7 | | | 7 |
+| 3, web | | 8 | 7,5 | 7,5 | 7 | 7,5 | 6,5 | 7,5 | | | 6,5 |
+| 3, quản trị | | 7,5 | 6,5 | | 7 | 7 | 6 | | | | |
+| 3, Cổng Mentor | | 8 | 7 | | 7,5 | 7,5 | 7 | | | | |
+| 4, app | bản đã sửa lỗi vòng 3 (`a598ae93`) | 7,5 | 7 | 8 | 6,5 | 7 | 6,5 | 7 | | | 7 |
+| 4, web | | 8 | 7,5 | 7,5 | 7,5 | 8 | 7 | 7,5 | | | 7,5 |
+| 4, quản trị | | 8 | 7 | | 7 | 7,5 | 6,5 | | | | |
+| 4, Cổng Mentor | | 8 | 7 | | 7,5 | 7,5 | 7 | | | | |
+
+Ô trống: vòng đó không chấm. Vòng 3 và 4, web, quản trị, Cổng Mentor và mục Đẹp của app chỉ có một người chấm, nên số này yếu hơn các ô có hai người. Phần lớn lỗi mỗi vòng là lỗi mới vì người mới đi đường mới; vài lỗi sửa chưa hết nên bị nêu lại (lời khuyên 90% ở bài kiểm tra đầu khóa, tên gọi học thử, tên chặng ở quản trị).
+
+**Chưa lên được 9 nếu thiếu thứ thật:** 6 Tin cậy (người và giờ xác nhận đơn, tài khoản nhận tiền, giá chính thức, bằng chứng VSTEP, APTIS, TOEIC của giáo viên, lời học viên, ngày mở TOEIC); 9 Bài (video giáo viên và bài TOEIC, ảnh và đề đủ độ dài APTIS, đoạn đọc và bài mẫu VSTEP); 7 Điện thoại (ghi âm trên iPhone thật).
 
 Vòng 1: 10 người chấm. Một người cho bản mốc điểm ngang bản mới ở mục 1 và cao hơn ở mục 6 nên điểm hai mục đó của người này không tính. Bản mốc 21:19 do cùng người chấm: đẹp 6, bản mới 7 đến 8.

@@ -1,11 +1,11 @@
 /* Luồng [bán]: đơn chuyển khoản qua QR (anh chốt 22/12/2026). Học viên quét QR ở trang thanh toán, app gửi đơn về đây (trạng thái Chờ tiền);
-   nhân viên xem sao kê, bấm "Đã nhận tiền" ở admin › Bán hàng › Đơn chuyển khoản; app của học viên hỏi lại định kỳ, thấy Đã nhận thì tự mở quyền lợi.
+   nhân viên xem sao kê, bấm "Xác nhận đã nhận tiền" ở admin › Bán hàng › Đơn chuyển khoản; app của học viên hỏi lại định kỳ, thấy Đã nhận thì tự mở quyền lợi.
    mentorRoute (mentor.gs) rẽ action mentor_ord_... sang ordRoute. Một tab Sheet "Don hang". Mật khẩu quản trị = MENTOR_KEY (như afi.gs).
    Học viên đọc đơn của mình bằng mã đơn + tok (chuỗi ngẫu nhiên app tạo lúc gửi; máy chủ chỉ giữ bản băm). Không giữ số thẻ, không gọi ngân hàng. */
 var ORD_TAB = 'Don hang';
 var ORD_HEAD = ['Mã đơn', 'Lúc', 'Người mua', 'Điện thoại', 'Email', 'Nội dung đơn', 'Số tiền', 'Nội dung chuyển khoản', 'Trạng thái', 'Xác nhận lúc', 'Người xác nhận', 'Dữ liệu (app đọc, đừng sửa)'];
 var ORD_ST = { wait: 'Chờ tiền', paid: 'Đã nhận tiền', off: 'Đã hủy' };
-var ORD_ADM = /^(list|paid|off|back|lack)$/;
+var ORD_ADM = /^(list|paid|off|back|lack|refund)$/;
 
 function ordErr(e) { return { ok: false, error: e }; }
 function ordStr(v, n) { return String(v == null ? '' : v).replace(/[<>]/g, '').trim().slice(0, n); }
@@ -18,8 +18,9 @@ function ordSave(o) {
   var sh = mqTab(ORD_TAB, ORD_HEAD), row = ordRow(o), f = sh.getRange('A:A').createTextFinder(o.id).matchEntireCell(true).findNext();
   if (f) sh.getRange(f.getRow(), 1, 1, row.length).setValues([row]); else sh.appendRow(row);
 }
-function ordPub(o) { return { id: o.id, at: o.at, st: o.st, total: o.total, ref: o.ref, doneAt: o.doneAt || 0 }; }
-function ordAdm(o) { return { id: o.id, at: o.at, st: o.st, total: o.total, ref: o.ref, name: o.name, phone: o.phone, email: o.email, what: o.what, doneAt: o.doneAt || 0, by: o.by || '', said: o.said || 0, got: +o.got || 0 }; }
+/* App học viên đọc: short = còn thiếu bao nhiêu, canceled = trung tâm hủy đơn (học viên tự đổi đơn thì không tính), why = lý do hủy, refunded = đã hoàn bao nhiêu. App bản cũ bỏ qua các trường này */
+function ordPub(o) { var g = +o.got || 0, off = o.st === 'off' && o.by !== 'Học viên đổi đơn'; return { id: o.id, at: o.at, st: o.st, total: o.total, ref: o.ref, doneAt: o.doneAt || 0, got: g, short: o.st === 'wait' && g > 0 && g < o.total ? o.total - g : 0, canceled: off, why: off ? o.why || '' : '', refunded: off ? +o.refd || 0 : 0 }; }
+function ordAdm(o) { return { id: o.id, at: o.at, st: o.st, total: o.total, ref: o.ref, name: o.name, phone: o.phone, email: o.email, what: o.what, doneAt: o.doneAt || 0, by: o.by || '', said: o.said || 0, got: +o.got || 0, why: o.why || '', refunded: +o.refd || 0, refundAt: o.refAt || 0, refundBy: o.refBy || '' }; }
 
 /* Gọi từ mentorRoute, đã giữ khóa ghi */
 function ordRoute(p) {
@@ -31,10 +32,12 @@ function ordRoute(p) {
     if (act === 'list') { var all = ordRows(), cut = all.length - 300; return { ok: true, list: all.filter(function (x, i) { return i >= cut || x.st === 'wait'; }).reverse().map(ordAdm) }; }
     o = ordGet(ordId(p.id)); if (!o) return ordErr('id');
     if (act === 'paid') { if (o.st === 'paid') return { ok: true, o: ordAdm(o) }; o.st = 'paid'; o.got = 0; o.doneAt = now; o.by = ordStr(p.by, 60) || 'Quản trị'; }
-    else if (act === 'off') { if (o.st === 'paid') return ordErr('paid'); o.st = 'off'; o.doneAt = now; o.by = ordStr(p.by, 60) || 'Quản trị'; }
+    else if (act === 'off') { if (o.st === 'paid') return ordErr('paid'); o.st = 'off'; o.doneAt = now; o.by = ordStr(p.by, 60) || 'Quản trị'; o.why = ordStr(p.why, 160); /* got: số khách đã chuyển, kể cả đủ tiền, để nhớ hoàn */ if (String(p.got == null ? '' : p.got) !== '') { var rec = Math.round(+p.got); if (!(rec >= 0) || rec > 100000000) return ordErr('bad'); o.got = rec; } }
     /* Khách chuyển thiếu: ghi số đã nhận (0 = xóa ghi chú). Đơn đã hủy vẫn giữ số này để nhớ hoàn tiền, hoàn xong thì ghi 0 */
     else if (act === 'lack') { var got = Math.round(+p.got); if (o.st === 'paid' || !(got >= 0) || got > 100000000) return ordErr('bad'); o.got = got; }
-    else { o.st = 'wait'; o.doneAt = 0; o.by = ''; }
+    /* Đã hoàn tiền đơn hủy: giữ lại số tiền, giờ, người hoàn để tra sau này. Bấm hai lần không cộng hai lần */
+    else if (act === 'refund') { if (o.st !== 'off') return ordErr('bad'); var g = +o.got || (o.refd ? 0 : Math.round(+p.got) || 0); if (!g && o.refd) return { ok: true, o: ordAdm(o) }; if (!(g > 0) || g > 100000000) return ordErr('bad'); o.refd = (+o.refd || 0) + g; o.refAt = now; o.refBy = ordStr(p.by, 60) || 'Quản trị'; o.got = 0; }
+    else { o.st = 'wait'; o.doneAt = 0; o.by = ''; o.why = ''; }
     ordSave(o); SpreadsheetApp.flush(); return { ok: true, o: ordAdm(o) };
   }
   var id = ordId(p.id), tok = ordTok(p.tok); if (!id || !tok) return ordErr('id');

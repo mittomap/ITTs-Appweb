@@ -1,5 +1,5 @@
 /* Sổ câu sai riêng của Luyện tập và của Thi thử (sai ở đâu có sổ ở đó, không gom chung với sổ của buổi học).
-   Cùng giao diện và cùng nút với Sổ câu sai buổi học: Sửa câu sai, Làm lại câu này, Đã hiểu, Hỏi Mentor câu này.
+   Cùng giao diện và cùng nút với Sổ câu sai buổi học: Làm lại câu sai, Làm lại câu này, Đã hiểu, Hỏi Mentor câu này.
    Mỗi câu sai lưu một bản chụp gọn (đề bài, phương án, đáp án, giải thích, chỗ lấy ngữ cảnh) để sổ không phụ thuộc màn làm bài.
    Làm lại ngay trong sổ: chọn lại đáp án (hoặc gõ lại với câu điền), đúng thì câu sang mục Đã xong.
    Dạng câu khác Trắc nghiệm giữ nguyên câu hỏi ở r.qx (A.wbSnap) để làm lại đúng dạng; r.pr = [số ý đúng, tổng ý] khi đúng một phần. */
@@ -28,7 +28,7 @@
     /* Nút dẫn vào sổ, đã lọc sẵn theo một đề (dùng ở màn kết quả) */
     link(b, src, label) {
       const n = A.wbook.count(b, src); if (!n) return '';
-      return `<button class="btn b-r" data-wbgo="${b}:${esc(src || '')}">${icon.redo(16)} ${label || 'Sửa câu sai'} <i class="ws-badge">${n}</i></button>`;
+      return `<button class="btn b-r" data-wbgo="${b}:${esc(src || '')}">${icon.redo(16)} ${label || 'Làm lại câu sai'} <i class="ws-badge">${n}</i></button>`;
     }
   };
 
@@ -75,7 +75,7 @@
     } else {
       const fb = tr && tr.res != null ? `<p class="ws-fb ${tr.res ? 'ok' : tr.pt ? 'some' : 'no'}">${tr.res ? icon.check(15) + ' Đúng rồi! Câu đã chuyển sang mục Đã xong.' : (tr.pt ? icon.info(15) : icon.x(15)) + ' ' + (tr.pt ? esc(A.uiTx('ptNo', { dung: tr.pt[0], tong: tr.pt[1] })) + ' Bạn xem lại chỗ chưa đúng nhé.' : 'Chưa đúng, bạn xem giải thích bên dưới nhé.')}</p>` : '';
       if (qx && tr && tr.s) ans = `${fb}<div class="ws-qx">${A.qt.body(qx, tr.s, { checked: true, qi: '' })}</div>${r.ex ? `<p class="ws-ex">${esc(r.ex)}</p>` : ''}`;
-      else ans = `${fb}<div class="ws-ans">${r.u != null ? `<span class="ws-u">${icon.x(14)} ${r.u === '' ? 'Bạn bỏ trống' : `Bạn chọn: <s>${esc(r.u)}</s>`}</span>` : ''}${tr && tr.res != null ? `<span class="ws-a">${icon.check(14)} Đáp án: <b>${esc(right)}</b></span></div>${r.ex ? `<p class="ws-ex">${esc(r.ex)}</p>` : ''}` : `</div><details class="ws-key"><summary>${esc(A.uiTx('wsKey'))}</summary><span class="ws-a">${icon.check(14)} <b>${esc(right)}</b></span>${r.ex ? `<p class="ws-ex">${esc(r.ex)}</p>` : ''}</details>`}`;
+      else ans = `${fb}<div class="ws-ans">${r.u != null ? `<span class="ws-u">${icon.x(14)} ${r.u === '' ? 'Bạn chưa làm' : `Bạn chọn: <s>${esc(r.u)}</s>`}</span>` : ''}${tr && tr.res != null ? `<span class="ws-a">${icon.check(14)} Đáp án: <b>${esc(right)}</b></span></div>${r.ex ? `<p class="ws-ex">${esc(r.ex)}</p>` : ''}` : `</div><details class="ws-key"><summary>${esc(A.uiTx('wsKey'))}</summary><span class="ws-a">${icon.check(14)} <b>${esc(right)}</b></span>${r.ex ? `<p class="ws-ex">${esc(r.ex)}</p>` : ''}</details>`}`;
     }
     const acts = `<div class="ws-acts">${redo && (!tr || tr.res == null) ? '' : `<button class="btn btn-sm b-o" data-wb="redo|${b}|${esc(id)}">${icon.redo(15)} Làm lại câu này</button>`}${r.st === 'open' ? `<button class="btn btn-sm b-o" data-wb="got|${b}|${esc(id)}">${icon.check(15)} Đã hiểu</button>` : `<button class="btn btn-sm b-o" data-wb="reopen|${b}|${esc(id)}">Đưa lại vào danh sách</button>`}${A.askBtn(`data-wb="ask|${b}|${esc(id)}"`)}</div>`;
     return shell(acts);
@@ -105,7 +105,7 @@
         const shown = pool.filter((r) => f.sk === 'all' || r.sk === f.sk), PW = A.pager('wb-' + b, shown, { key: [f.ex, f.src, f.st, f.sk].join('|') });
         const chip = (k, v, label, n) => `<button class="ws-chip" data-wbf="${k}|${esc(v)}" aria-pressed="${f[k] === v}">${label}${n != null ? ` <i>${n}</i>` : ''}</button>`;
         const head = A.pageHead({ mood: 'think', eyebrow: B.name, title: 'Sổ câu sai', sub: `Câu sai khi ${b === 'p' ? 'luyện đề và luyện nhanh' : 'thi thử (Nghe, Đọc)'}, kèm đáp án và giải thích. Làm lại đúng thì câu đó chuyển sang Đã xong.`,
-          aside: open.length ? `<button class="btn b-r" data-wb="fix|${b}|">${icon.redo(16)} ${fixAll ? 'Thoát chế độ sửa' : 'Sửa câu sai'} <i class="ws-badge">${open.length}</i></button>` : '' });
+          aside: open.length ? `<button class="btn b-r" data-wb="fix|${b}|">${icon.redo(16)} ${fixAll ? 'Thôi làm lại' : 'Làm lại câu sai'} <i class="ws-badge">${open.length}</i></button>` : '' });
         if (!all0.length) return `<div class="stack ws-page">${head}${A.wrongTabs(b)}<div class="card pad"><div class="ws-empty">${A.cam ? A.cam('happy', 64) : ''}<p>Chưa có câu sai nào. ${b === 'p' ? 'Làm đề Đọc, Nghe hoặc Luyện nhanh' : 'Làm xong một đề thi thử'}, câu sai sẽ tự được lưu vào đây.</p><a class="btn b-o" href="${B.back}">Về ${B.name}</a></div></div></div>`;
         return `<div class="stack ws-page">${head}${A.wrongTabs(b)}
           ${exs.length > 1 ? `<div class="ws-f">${chip('ex', 'all', 'Mọi kỳ thi', all0.filter((r) => r.st === 'open').length)}${exs.map((e) => chip('ex', e, e, all0.filter((r) => r.st === 'open' && exOf(r) === e).length)).join('')}</div>` : ''}
@@ -166,7 +166,7 @@
     };
   };
 
-  /* Nút "Sửa câu sai" ở màn kết quả: mở sổ, lọc sẵn theo đề vừa làm */
+  /* Nút "Làm lại câu sai" ở màn kết quả: mở sổ, lọc sẵn theo đề vừa làm */
   document.addEventListener('click', (e) => {
     const g = e.target.closest && e.target.closest('[data-wbgo]'); if (!g) return;
     e.preventDefault(); e.stopPropagation();

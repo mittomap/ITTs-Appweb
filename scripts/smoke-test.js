@@ -306,11 +306,12 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc/vstep-b1'); await p.waitForTimeout(400);
     const lk = p.locator('.sess-side [data-locked]').first();
     if (await lk.count()) {
+      const mo0 = await p.evaluate(() => Object.keys((JSON.parse(localStorage.getItem('itts-app-v1') || '{}')).openSes || {}).length); /* buổi đã mở từ các bước trên */
       await lk.click(); await p.waitForTimeout(250);
       check(await p.locator('.dlg-skip [data-dlg="all"]').count() === 1, `skip ${vp.width}px: hộp hỏi mở trước có lựa chọn mở toàn bộ`);
-      await p.click('.dlg-skip [data-dlg="1"]'); await p.waitForTimeout(400);
+      await p.click('.dlg-skip [data-dlg="1"]'); await p.waitForFunction(() => /\/buoi-/.test(App.loc.hash), null, { timeout: 5000 }).catch(() => 0); await p.waitForTimeout(400);
       const op = await p.evaluate(() => { const st = JSON.parse(localStorage.getItem('itts-app-v1') || '{}'); return { h: App.loc.hash, o: Object.keys(st.openSes || {}) }; });
-      check(op.o.length === 1 && /\/buoi-/.test(op.h) && !errs.length, `skip ${vp.width}px: mở đúng buổi rồi vào học${errs.length ? ': ' + errs.join(' | ') : ''}`);
+      check(op.o.length === mo0 + 1 && /\/buoi-/.test(op.h) && !errs.length, `skip ${vp.width}px: mở đúng buổi rồi vào học ${op.h} ${op.o}${errs.length ? ': ' + errs.join(' | ') : ''}`);
     } else check(false, `skip ${vp.width}px: không thấy buổi chưa tới lượt trên trang khóa`);
     await p.close();
   }
@@ -442,7 +443,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.waitForTimeout(600); await p.reload(); await p.waitForTimeout(700);
     const stay = await p.evaluate(() => !!document.querySelector('.mx-run .opts')); await p.goBack(); await p.waitForTimeout(400); /* F5 ở lại đúng phần; Quay lại của trình duyệt về danh sách phần */
     const kept = stay && await p.evaluate(() => /Đang làm/.test(document.querySelector('.mx-list [data-mix="0"]').innerText));
-    for (let i = 0; i < T.n; i++) { await p.evaluate((i) => document.querySelector('.mx-list [data-mix="' + i + '"], .mx-bar [data-mix="' + i + '"]').click(), i); await p.evaluate(() => { for (let k = 0; k < 9; k++) { const s = document.querySelector('[data-act="snext"], [data-act="submit"]'); if (s) s.click(); } }); await p.waitForTimeout(150); }
+    for (let i = 0; i < T.n; i++) { await p.evaluate((i) => document.querySelector('.mx-list [data-mix="' + i + '"], .mx-bar [data-mix="' + i + '"]').click(), i); await p.evaluate(() => { const s = document.querySelectorAll('.eq .opt[data-q^="0:"]'); if (s.length) s[s.length - 1].click(); }); /* làm một câu mỗi phần: câu để trống không vào sổ */ await p.evaluate(() => { for (let k = 0; k < 9; k++) { const s = document.querySelector('[data-act="snext"], [data-act="submit"]'); if (s) s.click(); } const d = document.querySelector('.dlg [data-dlg=cham]'); if (d) d.click(); }); await p.waitForTimeout(400); }
     await p.evaluate(() => document.querySelector('.mx-foot [data-mix="-1"]').click()); await p.waitForTimeout(200);
     const fin = await p.evaluate((id) => ({ t: App.store.get().tests.filter((x) => x.id === id && x.skill === 'mixed' && x.score10 != null).length, w: App.wbook.count('p', id), tick: document.querySelectorAll('.mx-bar .mk-step.done').length === App.PRACTICE.find((x) => x.id === id).blocks.filter((B) => B.qs).length && /Còn 2 phần/.test(document.querySelector('.mx-res').innerText) }), T.id); /* tick: phần Viết, Nói để trống không có dấu đã làm */
     check(chip && !dup && kept && fin.t === 1 && fin.w >= 1 && fin.tick && !er.length, `${vp.width}px đề Tổng hợp: nút lọc trong màn (${chip}), không trùng câu Thi thử (${dup}), giữ bài dở (${kept}), xong đề ghi 1 kết quả (${fin.t}), câu sai vào sổ (${fin.w}), phần để trống không tích xanh (${fin.tick}) ${er.slice(0, 2).join(' | ')}`);

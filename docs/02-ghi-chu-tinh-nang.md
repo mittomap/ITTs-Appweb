@@ -138,7 +138,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 - **Mô tả:** dùng chung cho Luyện tập (Đọc, Nghe), Thi thử (B1–C1 và A2) và trang Đọc trong buổi học; giữ đúng bố cục đề thật (bài đọc trái, câu hỏi phải).
   - **Đoạn liên quan sáng lên:** bấm (hoặc chọn phương án) ở một câu thì đoạn văn chứa đáp án được tô nền vàng, cột bài đọc tự cuộn tới; câu đang chọn có viền. Mỗi câu có nút nhỏ "Đoạn 2" / "Cả bài". **Chỉ bật khi làm không bấm giờ, khi xem lại sau nộp bài, và trong buổi học**; làm có bộ đếm và đang thi thử thì tắt hẳn (không có nút, không tô).
   - **Bài nghe:** sau khi trả lời (không bấm giờ) hoặc khi xem lại thi thử, lời thoại hiện ra với câu chứa đáp án được tô; bấm câu hỏi thì chỗ tô của câu đó đậm lên.
-  - **Thanh số câu 1..N** dính trên cột câu hỏi: ô xanh = đã làm, ô trắng = chưa làm, viền cam = đánh dấu, gạch dưới = phần đang mở; có chú thích đếm từng loại. Sau khi nộp: xanh đúng, đỏ sai, nét đứt bỏ trống. Bấm số thì nhảy tới câu (thi thử: chuyển đúng bài / phần rồi nhảy).
+  - **Thanh số câu 1..N** dính trên cột câu hỏi: ô xanh = đã làm, ô trắng = chưa làm, viền cam = đánh dấu, gạch dưới = phần đang mở; có chú thích đếm từng loại. Sau khi nộp: xanh đúng, đỏ sai, nét đứt chưa làm. Bấm số thì nhảy tới câu (thi thử: chuyển đúng bài / phần rồi nhảy).
   - **Đánh dấu** (biểu tượng dấu trang, khác nút Phản ánh): đánh dấu câu muốn xem lại trước khi nộp, lưu cùng bài làm dở.
   - **Điện thoại (≤ 900px):** hai tab "Bài đọc / Câu hỏi" dính dưới thanh đầu bài, tab Câu hỏi có số câu đã làm; nút "Đoạn 2" chuyển sang tab Bài đọc và cuộn tới đoạn đó. Trang Đọc trong buổi học không chia tab (mỗi trang một câu).
   - **Kết quả:** bé đồng hành (Cam / Đào / Dâu theo lựa chọn) nhận xét theo tỉ lệ đúng, nhắc câu bỏ trống và dạng câu (hoặc phần đề) sai nhiều nhất; mỗi câu có lời giải bé nói; Luyện tập có bộ lọc "Câu sai, bỏ trống".
@@ -174,7 +174,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 - **Mini-test, bài kiểm tra** không trừ tim. Màn hết phần đếm theo câu: xem mục "Màn học" cuối file.
 
 ### 6. Sổ câu sai
-- **Mô tả:** Ba sổ riêng: buổi học (theo khóa), Luyện tập, Thi thử. Lọc theo buổi/kỹ năng/trạng thái; nút Sửa câu sai, Làm lại câu này, Đã hiểu, Hỏi Mentor câu này. Làm lại đúng thì sang Đã xong.
+- **Mô tả:** Ba sổ riêng: buổi học (theo khóa), Luyện tập, Thi thử. Lọc theo buổi/kỹ năng/trạng thái; nút Làm lại câu sai, Làm lại câu này, Đã hiểu, Hỏi Mentor câu này. Làm lại đúng thì sang Đã xong.
 - **Đơn vị đếm là câu** (22/12/2026): bài đọc, bài nghe sai 6 câu thì tính 6 (`A.mistakes.qn`), khớp màn cuối bài.
 - **File chính:** `src/js/views/mistakes.js` (buổi học, đọc từ `S.lessons`), `src/js/views/wbook.js` (Luyện tập, Thi thử).
 - **Dữ liệu:** buổi học trong `S.lessons`; Luyện tập `S.pwrong`; Thi thử `S.mwrong` (mỗi câu lưu bản chụp đề, phương án, đáp án, giải thích). Bộ lọc ở `sessionStorage` (`itts-mk`, `itts-wb-p|m`).
@@ -345,9 +345,10 @@ Anh chốt: coi như app đã ra mắt; vào app mà chưa đăng nhập là **k
 
 ### 17. Phản ánh
 - **Mô tả:** Nút cờ ở bài, câu, hoạt động; học viên chọn lý do (đáp án chưa đúng, chính tả, giải thích, âm thanh, hiển thị, khác), số câu, mô tả. Admin xem ở mục Phản ánh, đổi trạng thái Mới / Đang xử lý / Đã sửa / Bỏ qua, mở thẳng tới chỗ cần sửa.
-- **File chính:** `src/js/report.js` (hàm `save()` là chỗ gắn API), `src/admin/admin.js`.
-- **Dữ liệu:** `localStorage['itts-reports']`, nháp `itts-report-draft`.
-- **Giới hạn:** chỉ admin trên cùng trình duyệt thấy.
+- **File chính:** `src/js/report.js`, `scripts/apps-script/hoi.gs` (`mentor_hoi_rpadd` học viên gửi, `rplist`, `rpset`, `rpdel` quản trị; tab Sheet "Phan anh", giữ 500 dòng mới nhất), `src/admin/admin.js` (`rpAll`, `rpLoad`, `rpSet`, `rpPin`).
+- **Dữ liệu:** máy chủ là nguồn chung mọi máy, kèm tên và số điện thoại tài khoản. Máy học viên giữ một bản ở `localStorage['itts-reports']` (`srv` = đã gửi), nháp `itts-report-draft`.
+- **Chưa gửi được lên máy chủ** (mất mạng, máy chủ bản cũ, tài khoản mẫu): mở Zalo như trước.
+- **Sửa câu này:** lời phản ánh ghim ở đầu trình soạn kèm nút Đã sửa.
 
 ### 18. Lưu nháp
 - **Mô tả:** Ô nhập dài tự lưu khi gõ, F5 hay rời trang vẫn còn: bài viết trong buổi, hồ sơ đăng ký thi, phản ánh, câu hỏi cho Tutor, bài làm dở của đề luyện / thi thử; admin tự lưu bản nháp nội dung.
@@ -990,7 +991,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 ## Làm lại cả phần: luyện thêm, làm xong chọn giữ hay thay kết quả (17/12/2026)
 
 - **Vì sao:** anh hỏi làm lại cả phần có mất lịch sử không. Trước đây có: bấm "Làm lại cả phần" (hoặc nút X góc thẻ câu hỏi, vốn cũng là làm lại) xóa sạch đúng/sai, điểm phần về 0, phần sau có thể bị khóa lại, tiến độ tụt, không hỏi trước. Bản sửa đầu (cùng ngày) tự giữ điểm cao nhất; anh đổi hướng: làm lại chỉ là luyện thêm, làm xong hỏi học viên muốn thay kết quả hay giữ nguyên. Nguyên tắc: docs/10 mục 27.
-- **Nay:** (1) bấm Làm lại cả phần khi đã có kết quả thì hộp hỏi nói rõ kết quả hiện tại vẫn giữ, làm xong được chọn (không thêm thông báo lặp lại sau hộp); (2) trong lúc làm lại, kết quả cũ (`ps.top`) vẫn là kết quả ghi nhận cho mở khóa phần sau, mục lục ("Đang làm lại · kết quả cũ x/n"), vòng tiến độ, `A.sessionStats` (trang chủ, Tiến độ, danh hiệu, hồ sơ gửi Mentor); (3) làm xong lượt mới, màn cuối phần hiện "Bạn muốn ghi nhận lần nào?", hai ô Lần trước / Lần này, hai nút Giữ kết quả cũ / Dùng kết quả mới (nút chính là kết quả tốt hơn), cho cả khi lần mới tốt hơn hay kém hơn; chọn xong mới hiện các nút làm lại câu sai, sang phần sau; chỉ hỏi khi lượt mới làm hết mọi hoạt động, còn sót thì có "Làm tiếp" và "Bỏ lượt làm lại, giữ kết quả cũ" (nút bỏ lượt cũng có ở màn hết tim); lần trước đạt mốc mà lần này chưa thì có dòng cảnh báo; chưa chọn thì màn cuối không trao danh hiệu, không khen chê; giữ cũ thì trả lại XP, combo lần cũ; (4) nút X trên thẻ câu hỏi thành "Thoát" về trang khóa học (có chữ "Thoát" trên cả máy tính và điện thoại). XP mọi lượt đều cộng vào tổng và vào "+XP trong buổi" (`xpOld`); câu sai của mọi lượt vào Sổ câu sai; câu sai dữ liệu cũ chưa có trong sổ được ghi vào sổ trước khi bắt đầu lượt mới.
+- **Nay:** (1) bấm Làm lại cả phần khi đã có kết quả thì hộp hỏi nói rõ kết quả hiện tại vẫn giữ, làm xong được chọn (không thêm thông báo lặp lại sau hộp); (2) trong lúc làm lại, kết quả cũ (`ps.top`) vẫn là kết quả ghi nhận cho mở khóa phần sau, mục lục ("Đang làm lại · kết quả cũ x/n"), vòng tiến độ, `A.sessionStats` (trang chủ, Tiến độ, danh hiệu, hồ sơ gửi Mentor); (3) làm xong lượt mới, màn cuối phần hiện "Bạn muốn ghi nhận lần nào?", hai ô Lần trước / Lần này, hai nút Giữ kết quả cũ / Dùng kết quả mới (nút chính là kết quả tốt hơn), cho cả khi lần mới tốt hơn hay kém hơn; chọn xong mới hiện các nút làm lại câu sai, sang phần sau; chỉ hỏi khi lượt mới làm hết mọi hoạt động, còn sót thì có "Làm tiếp" và "Bỏ lượt làm lại, giữ kết quả cũ"; lần trước đạt mốc mà lần này chưa thì có dòng cảnh báo; chưa chọn thì màn cuối không trao danh hiệu, không khen chê; giữ cũ thì trả lại XP, combo lần cũ; (4) nút X trên thẻ câu hỏi thành "Thoát" về trang khóa học (có chữ "Thoát" trên cả máy tính và điện thoại). XP mọi lượt đều cộng vào tổng và vào "+XP trong buổi" (`xpOld`); câu sai của mọi lượt vào Sổ câu sai; câu sai dữ liệu cũ chưa có trong sổ được ghi vào sổ trước khi bắt đầu lượt mới.
 - **Sửa trong admin:** Chữ trên app: `lsExit`, `lsExitShort`, `rsTitle`, `rsBody`, `rsBodyAgain`, `rsOk`, `rsCancel`, `rsToast`, `rsSide`, `rsPick`, `rsPrev`, `rsNow`, `rsPickHint`, `rsKeepOld`, `rsUseNew`, `rsKeptOld`, `rsKeptNew`, `rsDoneTitle`, `rsPickLock`, `rsLeftHead`, `rsLeftTitle`, `rsLeft`, `rsGo`, `rsQuit`. Dữ liệu theo cách cũ (tự giữ điểm cao nhất) được `A.rsMig` chuyển một lần, không tụt điểm. Sổ tay mục "Làm lại cả phần".
 - **Dữ liệu mẫu:** `VER` trong `demo.js` lên 2 (17/12) để dựng lại bộ mẫu một lần, trả Phần 1 Buổi 1 anh lỡ xóa bằng bản cũ.
 - **Người duyệt độc lập** (bản đầu) bắt được: mục lục và dãy số mâu thuẫn khi đang làm lại, số đã làm tụt giữa chừng, lời nhắc chưa đạt khi phần sau đã mở, X chỉ có icon, chữ "XP vẫn giữ" chưa đúng, câu sai dữ liệu cũ mất khỏi sổ. Còn để sau: nội dung phần bị bớt/đổi thứ tự trang thì `top` vẫn theo số trang cũ (lỗi có sẵn với `res`).
@@ -1307,7 +1308,7 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 
 - **Phòng đóng khi còn người chờ:** Cổng Mentor hỏi lại, nêu số người (`mqEndAsk`). Học viên đang chờ thấy phòng vừa hết ca, chuyển sang phòng còn mở mà giữ chỗ (`mentor.gs` `move`), hoặc nhắn câu hỏi. Phòng còn lại nhận cả người từng chọn phòng vừa đóng (`A.mq.fits`).
 - **Phòng chưa nối Zoom** (thiếu `ROOM_<mã>` hoặc khóa Zoom trên máy chủ) không vào trực được, không nhận người chờ. Đổi `mentor.gs` thì phải triển khai lại Apps Script mới có tác dụng.
-- **Tổng quan:** người đang chờ Mentor, đơn, sự cố, phản ánh mới hiện ngay kèm tên, số tiền; tự cập nhật. Phản ánh chỉ có trên trình duyệt này và Zalo của trung tâm.
+- **Tổng quan:** người đang chờ Mentor, đơn, sự cố, phản ánh mới hiện ngay kèm tên, số tiền; tự cập nhật. Phản ánh đọc từ máy chủ, chung mọi máy (vòng chấm 3).
 - **Đơn chuyển khoản:** nhãn là "Khách đặt đơn lúc…" vì máy chủ không biết khách đã chuyển hay chưa. Nút Chuyển thiếu ghi số đã nhận lên máy chủ (`mentor_ord_adm`, `act: lack`, cột trong đơn là `got`); máy chủ bản cũ thì giữ ở máy này (`itts-ord-thieu`) và nói rõ. Tìm đơn bỏ qua hoa thường, dấu gạch, khoảng trắng, dán cả dòng sao kê cũng được. Điện thoại: mỗi đơn xếp dọc (`.qtr-tbl.xep`).
 - **Ngày giờ** trong quản trị dùng `App.adm.dtx`. Dòng lưu nháp ghi đang lưu, đã lưu lúc nào, hay lỗi.
 - **Xem trên app, Mở app** mở đúng màn của ô đang sửa (`A.EDIT_ROUTES`, `UI_AT`; mục không có trên app: `A.EDIT_NOAPP`). Thêm nhóm ô mới trong Chữ trên app thì thêm vào `UI_AT` (`liveedit.js`).
@@ -1317,7 +1318,7 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
   - Mọi màn đòi mật khẩu máy chủ nói vì sao cần và hỏi ai. Tên người giữ mật khẩu là ô `techWho` ở Thông tin trung tâm (chỉ ghi tên, file nội dung ai cũng tải được). Trống thì ghi "người quản lý trung tâm" kèm link Zalo.
   - Tổng quan tải số đơn ngay khi mở, có "Cập nhật lúc…" và nút Tải lại. Đang tải thì không báo "không có việc".
   - Đơn hủy sau khi khách đã chuyển một phần giữ dấu "Đã nhận X, cần hoàn", bấm Đã hoàn tiền thì hết. Hộp xác nhận hỏi tên người bấm một lần mỗi máy (`itts-adm-ten`).
-  - Phản ánh: nút Sửa câu này mở đúng câu. Danh sách chỉ có trên máy này, phản ánh từ máy học viên tới bằng Zalo; trang ghi rõ điều đó.
+  - Phản ánh: nút Sửa câu này mở đúng câu. Danh sách và trạng thái chung mọi máy, xem mục 17.
   - Tour chỉ tự chạy ở Tổng quan (cả quản trị và Cổng Mentor); trang khác có chấm ở nút Hướng dẫn khi chưa xem.
   - Máy người soạn mở app bằng bản nháp thì đầu trang có dải "Đang xem bản nháp", bấm để về bản học viên đang thấy (`adminmode.js`).
   - Cổng Mentor: nút gọi ghi "Đang gọi Lan, còn 26 giây"; phòng chưa mở thì khóa cả hai nút mời; lượt gọi mà không gặp vẫn vào bảng Lượt đã gặp; câu hỏi trống không thành tin nhắn; menu có mục Tin nhắn hỏi; hết ca còn tin chưa trả lời thì không đăng xuất; "token" trên màn gọi là "mã đăng nhập".
@@ -1359,3 +1360,59 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Lộ trình** có trong menu trái và bảng Thêm. Thẻ chặng ở menu trái ẩn khi trang đã có nút học tiếp hoặc màn hình thấp.
 - **Đổi máy:** lưu ngay khi rời bài học, lưu định kỳ 2 phút, lấy bản mới khi chuyển trang nếu đã quá 60 giây; có bài mới thì báo một dòng.
 - **Quên mật khẩu:** nút ở hộp Đăng nhập, mở Zalo kèm số điện thoại tài khoản.
+
+## Màn học, đề luyện: câu trống, tim, màn hết phần (22/12/2026, vòng chấm 3)
+
+- **Câu để trống là chưa làm, không phải câu sai.** Bài nhiều câu ghi riêng `ps.qb[hoạt động]` (câu trống) cạnh `ps.qw` (câu sai); `A.partTally().skip` đếm số câu trống. Câu trống không vào Sổ câu sai (buổi học lẫn Luyện tập), không trừ tim: tim chỉ xét các câu đã làm. Dữ liệu cũ có lựa chọn từng câu thì sổ tự đếm lại, bỏ câu trống.
+- **Làm lại từ Sổ câu sai** chỉ mở các câu còn sai của bài đó (`ps.rq`), sửa đúng câu nào sổ bớt câu đó ngay.
+- **Hết tim không chặn.** Bỏ màn "Hết sạch tim"; sang câu sau, làm lại hay mở lại buổi là tim đầy (`hoiTim` trong `lesson.js`), có một dòng báo.
+- **Một hộp hỏi khi còn câu trống** cho buổi học và đề luyện: `A.hoiTrong(ds, chữ nút)` (`util.js`). Nhãn chung "Chưa làm".
+- **Hết phần:** một nút chính, một nút phụ, còn lại là chữ nhẹ (`.done-nhe`). Tên hạng của phần ghi "Xếp loại phần này", không gọi là danh hiệu để khỏi lệch số danh hiệu ở Hồ sơ.
+- **Kiểm tra đầu khóa** (`A.lessonIsEntry`: tên phần có "Kiểm tra đầu vào / đầu khóa"): giữ điểm lần đầu ở `ps.first`, không khuyên mốc mở khóa, không xếp loại; đúng dưới một nửa thì gợi ý chặng dưới (`A.lowerCourse`).
+- **Tên loại phần** `A.partType`: phần đặt tên chung "Luyện tập" thì gọi theo việc chiếm quá nửa số câu (Nghe, Đọc, Viết, Nói, Từ vựng, Bài giảng), không rõ thì không hiện nhãn. Mục lục ghi số câu khi một hoạt động có nhiều câu.
+- **Học tiếp** luôn vào phần chưa học kế tiếp, kể cả khi phần trước còn câu sai.
+- Lời "Lần đầu gặp" lưu theo tài khoản (`store.hs`), và bé không nói khi câu đó đã có Mẹo. Giờ gợi ý nằm ở nút Bấm giờ cạnh tiêu đề. Điện thoại: câu hỏi về đúng một đoạn có dòng mở đoạn đó tại chỗ (`rl.doan`).
+
+## Số giờ một nguồn, đơn hàng, Khóa học của người đã tư vấn: vòng 3 (23/12/2026)
+- **Số giờ một nguồn** (thay các ghi chú cũ về `lessonMins`): tư vấn tính mỗi buổi `GOAL.hoursPerSession` giờ và là chuẩn. `views/pages.js` có `A.HBM` (phút một buổi), `A.partMins(s)` (phút từng phần), `A.sesOwnMins(s)`, `A.sesMins(c)`: phút soạn của các phần nhân một hệ số theo chặng để cả chặng cộng lại đúng bằng số buổi × số giờ một buổi. Lộ trình, trang chặng, thẻ khóa, Nhịp học đều đọc từ đây. `A.lessonMins` chỉ còn nghĩa "phần bài trên app". Lộ trình mặc định học 6 ngày một tuần (`GOAL.daysPerWeek`), 1 giờ 30 phút mỗi ngày như tư vấn; ai đã đặt lịch thì giữ lịch cũ. Kiểm: `scripts/so-gio-test.js`.
+- **Đơn chuyển khoản:** một kiểu thẻ `A.ordCard` (chờ xác nhận, còn thiếu tiền, đã hủy) và một câu về lúc xác nhận `A.ordWhen` (có `CONTACT.hours` thì ghi giờ). `order.gs` trả thêm `got` cho học viên; app cũ bỏ qua. Thẻ đã hủy nằm lại tới khi bấm Đóng. Giỏ hàng không mời thanh toán lại đơn đã báo chuyển.
+- **Đã tư vấn mà chưa mua:** Khóa học mở bằng buổi học thử, nút `A.buyMoBtn` "Mua N tháng · giá", bộ câu hỏi nằm sau nút Đổi mục tiêu. Trang chặng: nút chính là Học thử hoặc Học tiếp.
+- **Gia hạn:** không biết cần bao nhiêu, hoặc hạn đang có đã đủ, thì đặt sẵn 1 tháng. Module: "Mua một lần, mở được khi bạn có khóa học còn hạn".
+- **Tiến độ:** dưới 5 hoạt động thì chưa ghi % kỹ năng; đề luyện không quy ra bậc cả bài thi; APTIS có hàng Core. Số ngày nghỉ ở Trang chủ và Lộ trình cùng đọc `A.awayDays`.
+- **Hỏi Mentor:** câu trả lời mới hoặc trả lời trễ (`A.mq.askLate`) báo ở đầu Trang chủ; câu vừa gửi nằm trên cùng. Kiểm tra trình độ xem được câu sai (`A.gtWrong`).
+
+
+## Trang quản trị, Cổng Mentor: vòng chấm 3 (22/12/2026)
+
+- **Đơn chuyển khoản:** hoàn tiền giữ lại số tiền, giờ, tên người hoàn (`refund` trong `order.gs`). Nút Nhắn Zalo ở mỗi đơn có tin soạn sẵn theo tình trạng (thiếu tiền, đã hủy, đã hoàn, chưa thấy tiền). Hủy đơn hỏi lý do. Nút xác nhận tên là "Xác nhận đã nhận tiền".
+- **App học viên đọc từ đơn:** `short` (còn thiếu), `canceled` (trung tâm hủy; học viên tự đổi đơn thì `false`), `why` (lý do hủy), `refunded` (đã hoàn).
+- **Tổng quan:** nhập mật khẩu máy chủ ngay tại chỗ. Số đỏ trên menu tự cập nhật mỗi phút.
+- **Sự cố Mentor báo:** ghi giờ và tên người xử lý, xem lại và mở lại được ở cuối trang.
+- **Ô tìm trên cùng:** bấm kết quả ở đúng trang đang mở vẫn mở ra đơn đó. Sang trang khác thì ô tìm trống lại.
+- **Trình soạn:** nút "Tải file xuất bản"; Xóa toàn bộ hoạt động nằm trong "Mẹo & việc khác".
+- **Phòng Mentor mở lỗi:** trang của Mentor báo `zx`, máy chủ trả `fix` theo phòng, học viên đang chờ thấy "Mentor đang sửa phòng" (`wlFix`, `wlEtaFix`).
+- **Kết thúc ca:** có màn tổng kết (giờ, số lượt đã gặp, người đang chờ ra sao) trước khi về ô nhập mã. Chữ sửa ở `mBye*`, `mEndAskNo`, `mEndAskMix`.
+
+## Phần học viên: sửa sau vòng chấm 4 (23/12/2026)
+
+- **Đơn chuyển thiếu:** ô số tiền, nút Chép, mã QR, ảnh QR lưu về và thanh đáy đều là số còn thiếu (`due`, checkout.js). Thẻ đơn hủy ghi lý do và số tiền đã hoàn (`A.ordOffMore`, chữ `ordOffWhy`, `ordOffBack`).
+- **Tour tự chạy** đợi tới khi học viên đã làm bài đầu tiên nếu có đơn đang chờ hoặc vừa mua trong 2 ngày (`A.tourWait`).
+- **Sổ câu sai:** làm lại đúng ngay trong buổi học thì câu chuyển sang Đã xong dù bài còn câu trống; câu sai mà lượt làm lại bỏ trống vẫn là câu sai.
+- **Câu chưa làm nói riêng:** "Đúng 2/3 câu đã làm, còn 7 câu chưa làm" (`lsSoBo`). Đề nộp trắng không có điểm, không vào điểm trung bình (`trang: 1`).
+- **Thanh chấm bài trên điện thoại:** tối đa hai nút, Tiếp tục là nút chính; Làm lại là chữ nhẹ ở góc. Dãy số câu xuống hàng, từ 15 câu thì mờ mép. Sổ tay, Câu sai có nhãn dưới biểu tượng.
+- **Kiểm tra đầu khóa:** nhận cả hai kiểu viết "khóa", "khoá" (`A.lessonIsEntry`), nên không còn khuyên 90%. Bé không nói "Lần đầu gặp" ở lượt làm lại.
+- **Gia hạn:** số tháng đặt sẵn tính theo phần lộ trình chưa học và hạn đang còn (`conLai`, account.js); đầu hộp ghi "Lộ trình APTIS · còn 92 ngày". Đang ở chặng cao nhất thì không mời học lên.
+- **Số tuần trang chặng** ghi thêm số tuần luyện đề (`A.goalMockWeeks`), cùng công thức với Tư vấn. Mức giờ học ở Lộ trình trùng Tư vấn (`planMins`: 30, 60, 90, 120, 180 phút).
+- **Trang chủ:** đang dở phần nào và còn mấy câu sai (`heroPart`, `heroWrong`); chưa đặt ngày thi mà đã trả lời tư vấn thì mời xác nhận ngày đó (`plAskT`); tài khoản mới có tiêu đề "Bắt đầu từ mục tiêu của bạn" (`heroNewT`); cảnh báo chưa kịp nằm trên việc hôm nay.
+- **Tên gọi khách:** mục "Học thử" (trước là Trải nghiệm); nút quay lại từ trang chặng ghi "Học phí". Tư vấn: bấm nhãn câu nào mở đúng câu đó, khi bỏ qua câu đã biết thì ghi "Còn n câu".
+
+## Quản trị và Cổng Mentor, vòng 4 (23/12/2026)
+- **Hủy đơn đã nhận tiền:** hộp Hủy hỏi "Khách đã chuyển bao nhiêu?" (kể cả đủ tiền, có nút điền nhanh). Số này gửi cùng lúc hủy (`off` nhận `got`, `order.gs`). Đơn vào bộ lọc Cần hoàn tiền và ô "Đơn hủy cần hoàn tiền" ở Tổng quan cho tới khi bấm Đã hoàn tiền.
+- **Đơn chuyển thiếu:** hộp xác nhận hỏi đúng khoản còn lại, không hỏi lại cả số tiền đơn.
+- **Tổng quan:** đơn học viên đã báo chuyển đứng trước, ghi rõ giờ báo.
+- **Tên khóa trong quản trị** theo tên học viên thấy (`A.courseName`), kể cả trình soạn. Mục nháp buổi học ghi đúng khóa đã sửa (`drName`).
+- **Tải file xuất bản:** một tên nút ở mọi nơi. Chưa ghi người phụ trách kỹ thuật thì mời gửi file cho người quản lý qua Zalo.
+- **Phản ánh:** tự tải khi đứng ở trang, có giờ cập nhật, nút Tải lại, dòng Đang lọc.
+- **Tin hỏi Mentor** kèm các phương án, đáp án đúng, nút Mở câu này (`ctx.opts`, `ctx.key`, `ctx.link`; vẽ ở `A.mq.ctxMore`, chỉ phía Mentor).
+- **Vào trực ngoài giờ:** có dòng nhắc giờ trực chung kế tiếp (`mOffHrs`).
+- **Tour quản trị** không tự chạy khi đang ở ô nhập hoặc trang còn hỏi mật khẩu máy chủ; Cổng Mentor không tự chạy tour trong giờ trực.

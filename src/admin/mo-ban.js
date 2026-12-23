@@ -15,7 +15,7 @@
     L.push({ must: 1, ok: has(C.hotline) && has(C.zalo), t: 'Hotline và Zalo', s: has(C.hotline) && has(C.zalo) ? C.hotline + ' · Zalo ' + C.zalo : 'Khách cần chỗ hỏi khi đã chuyển tiền mà khóa chưa mở.', go: h('CONTACT') });
     A.examList().forEach((ex) => { const cs = (A.COURSES || []).filter((c) => c && c.exam === ex && (A.pathOf(ex) || []).includes(c.id)), tot = cs.reduce((n, c) => n + A.courseTotalN(c), 0), got = cs.reduce((n, c) => n + A.sessionsOf(c.id).length, 0); if (!tot) return;
       const off = (A.COURSES || []).filter((c) => c && c.exam === ex && !cs.includes(c) && !A.sessionsOf(c.id).length).map((c) => c.title || A.courseName(c)); /* khóa ngoài các chặng đang bán, chưa có bài */
-      L.push({ ok: got >= tot, t: 'Bài học ' + ex, s: got >= tot ? `Đủ ${tot} buổi ở các chặng đang bán.${off.length ? ' Chưa tính ' + off.join(', ') + ': chưa có bài và không nằm trong chặng nào.' : ''}` : `Mới có ${got}/${tot} buổi. Bạn cho mở bán, hoặc ẩn kỳ thi này ở trang Khóa học.`, go: h('courses') }); });
+      L.push({ ok: got >= tot, t: 'Bài học ' + ex, s: got >= tot ? `Đủ ${tot} buổi ở các chặng đang bán.${off.length ? ' Chưa tính ' + off.join(', ') + ': chưa có bài và không nằm trong chặng nào.' : ''}` : `Mới có ${got}/${tot} buổi, còn ${tot - got} buổi chưa có bài. Học viên mua bây giờ chỉ học được các buổi đã có. Chưa muốn bán ${ex} thì tắt kỳ thi này ở Thông tin kỳ thi.`, go: got >= tot ? h('courses') : h('examinfo') }); });
     const full = (W.PROMOS || []).filter((p) => p && p.active !== false && +p.pct >= 100);
     L.push({ ok: !full.length || sell(), t: 'Mã giảm 100%', s: !full.length ? 'Không có mã nào đang bật.' : (sell() ? 'App không nhận mã ' : 'Đang nhận mã ') + full.map((p) => p.code).join(', ') + (sell() ? ' khi đang bán thật.' : ' để dùng thử. Bật Đang bán thật thì app tự ngừng nhận.'), go: h('PROMOS') });
     /* Bản đang chạy còn mở cửa thử nghiệm không: chỉ báo điều đọc được từ dữ liệu */
@@ -30,7 +30,7 @@
   /* Việc máy không tự biết được, người phụ trách phải trả lời */
   const ASK = [
     ['Ai xem đơn chuyển khoản mỗi ngày, trong khung giờ nào?', 'App không tự nhắn khi có đơn mới. Người trực cần mở trang này, mục Đơn chuyển khoản, và để sẵn: trang tự tải lại mỗi 30 giây.', 'orders'],
-    ['Ai trả lời Zalo ngoài giờ?', 'Khách chuyển tiền buổi tối sẽ chờ tới khi có người bấm Đã nhận tiền.', 'consults'],
+    ['Ai trả lời Zalo ngoài giờ?', 'Khách chuyển tiền buổi tối sẽ chờ tới khi có người xác nhận đã nhận tiền.', 'consults'],
     ['Mã dùng thử của Cổng Mentor đã tắt chưa?', 'Mã này ai cũng biết và vào được phòng thật.', 'mteam', () => !U().demoTok || U().demoTok() === null], /* đọc được từ máy chủ thì đã nằm ở App tự kiểm */
     ['Đã xóa hai trường demo chưa?', 'Văn Hiến, Văn Lang là dữ liệu mẫu. Xóa ở Quản trị web › Tài trợ thành viên › Cài đặt.', 'AFI']
   ];

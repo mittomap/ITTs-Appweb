@@ -116,11 +116,12 @@
   const liveOn = (id) => liveIds().includes(id);
   const liveNow = () => rooms().filter((r) => liveOn(r.id)).map((r) => r.id);
   /* Ai đang trực phòng: { by, mine } */
-  const liveBy = (id) => { if (!liveOn(id)) return null; const v = api() ? (RS.liveBy || {})[id] || {} : localLive()[id] || {}; return { by: teamName(id, v.by), mine: !!v.cid && v.cid === cid(), pause: +v.pause || 0 }; };
+  const liveBy = (id) => { if (!liveOn(id)) return null; const v = api() ? (RS.liveBy || {})[id] || {} : localLive()[id] || {}; return { by: teamName(id, v.by), mine: !!v.cid && v.cid === cid(), pause: +v.pause || 0, fix: !!v.fix }; };
   /* Tên chung chung "Mentor" (quản trị mở ca không ghi tên): hiện tên thầy được phân phòng này (MENTOR_ROOM.team) */
   function teamName(id, by) { by = String(by || '').trim(); if (by && !/^mentor$/i.test(by)) return by; const T = ((A.MENTOR_ROOM || {}).team || []).filter((m) => m && m.name && (m.rooms || []).map(String).includes(String(id))); return T.length === 1 ? T[0].name : by || 'Mentor'; }
   /* Có mặt trong phòng (để đồng hồ lượt chỉ chạy khi cả hai cùng trong phòng): học viên báo here (1 Zoom trong trang, 2 app Zoom);
      trang thầy báo đang mở Zoom vai chủ trì (ZK.room) và những lượt thấy trong Zoom (ZK.ids) */
+  let ZX = ''; /* phòng Mentor đang trực mà Zoom mở lỗi: máy chủ báo cho học viên đang chờ */
   let HERE = '', ZK = { room: '', ids: [], tr: 0 }, ZCONN = '';
   /* Thời gian còn lại của lượt: máy chủ tính e.used (chỉ cộng khi cả hai trong phòng), e.run = đang chạy; bản demo tính từ lúc vào phòng */
   const turnLeft = (e) => { if (!e) return 0; const T = turnMs(); if (e.used != null && api()) return T - (+e.used || 0) - (e.run ? Math.max(0, Date.now() - (e._tk || e._rx || Date.now())) : 0); return e.inAt ? e.inAt + T - Date.now() : T; };
@@ -168,6 +169,8 @@
   };
   /* "09:00–12:00, 15:00–20:00" (+ giờ riêng của phòng nếu có) */
   /* "từ 15:00 hôm nay": ca kế tiếp, dùng trong lời "Mentor trả lời ..." */
+  /* Câu nhắn hỏi được hứa trả lời trong ca đang trực lúc gửi, hoặc ca kế tiếp (chữ aWhen, how5). Ca đó hết 30 phút mà chưa có trả lời là trễ */
+  const askLate = (a) => { if (!a || a.status !== 'new') return false; const at = +(((a.more || []).slice(-1)[0] || {}).at || a.at) || 0, S = at && (hoursNow(at) || nextSlot(at)); return !!(S && +S.end && Date.now() > +S.end + 18e5); };
   const nextTxt = () => { const N = nextSlot(); return N ? tx('nextAt', { time: hm(N.start), day: dayTxt(N.start) }) : tx('nextNone'); };
   const todaySlots = () => slots().map((s) => s.from + '–' + s.to).concat(rooms().filter((r) => own(r).length).map((r) => (r.name || 'Phòng') + ' ' + own(r).map((x) => x.from + '–' + x.to).join(', ')));
 
@@ -336,7 +339,7 @@
   };
   const send = (act, p) => {
     const u = act === 'ping' ? url() : api(); if (!u) return Promise.resolve(null); /* ping dùng để kiểm tra nên gửi cả khi máy chủ chưa sẵn sàng */
-    const body = new URLSearchParams(Object.assign({ action: 'mentor_' + act }, ADM ? Object.assign({ key: ls(AKEY) }, HB ? { live: HB, cid: cid(), by: myName() } : {}, HB && ZK.room === HB ? Object.assign({ zk: ZK.room, zin: ZK.ids.join(',') }, ZK.tr ? { zr: '1' } : {}) : {}) : Object.assign({ uid: uid(), name: consent() ? meName() : '' }, consent() && (act === 'join' || act === 'ask') ? { cAt: consentGet().at, cv: consentGet().v || 1 } : {}, HERE ? { here: HERE } : {})));
+    const body = new URLSearchParams(Object.assign({ action: 'mentor_' + act }, ADM ? Object.assign({ key: ls(AKEY) }, HB ? Object.assign({ live: HB, cid: cid(), by: myName() }, ZX === HB ? { zx: '1' } : {}) : {}, HB && ZK.room === HB ? Object.assign({ zk: ZK.room, zin: ZK.ids.join(',') }, ZK.tr ? { zr: '1' } : {}) : {}) : Object.assign({ uid: uid(), name: consent() ? meName() : '' }, consent() && (act === 'join' || act === 'ask') ? { cAt: consentGet().at, cv: consentGet().v || 1 } : {}, HERE ? { here: HERE } : {})));
     Object.keys(p || {}).forEach((k) => { const v = p[k]; if (v != null) body.set(k, typeof v === 'object' ? JSON.stringify(v) : String(v)); });
     /* Thứ tự trả lời (anh báo 17/12/2026: bấm Xong lượt, tạm nghỉ mà app lại báo học viên vào phòng): lượt hỏi trạng thái gửi TRƯỚC một thao tác
        (xong lượt, mời, bỏ…) có thể về SAU, mang trạng thái cũ đè lên. Ghi số thứ tự từng lần gửi; trạng thái của lần gửi cũ hơn thao tác cuối thì bỏ qua */
@@ -361,7 +364,7 @@
       if (act === 'ping' && res && res.ok) RS.tok = typeof res.tok === 'string' ? res.tok : ''; /* Cổng Mentor: token dùng thử (máy chủ cũ không trả thì coi như không có) */
       if (res && res.state) apply(res);
       if (res && res.ok === false && res.error === 'key' && PORTAL && A.mq.onLocked) { HB = ''; try { A.mq.onLocked(); } catch (er) { /* bỏ qua */ } return res; } /* Cổng Mentor: tài khoản bị khóa hoặc đổi mã giữa ca, admin.js rời Zoom và đưa về màn đăng nhập */
-      if (res && res.ok === false) { RS.err = res.error; if (/\s/.test(res.error || '') && A.toast) A.toast(res.error, { type: 'err', long: true }); else if (res.error === 'late' && A.toast) A.toast(tx('lateNo', { next: nextTxt() }), { type: 'warn', long: true, key: 'mq-late' }); else if (res.error === 'key' && A.toast && act !== 'state' && body.get('key') !== '') A.toast('Sai mật khẩu máy chủ. Nhập lại ở đầu trang Điều hành buổi', { type: 'err', long: true }); } else RS.err = '';
+      if (res && res.ok === false) { RS.err = res.error; if (/\s/.test(res.error || '') && A.toast) A.toast(res.error, { type: 'err', long: true }); else if (res.error === 'late' && A.toast) A.toast(tx('lateNo', { next: nextTxt() }), { type: 'warn', long: true, key: 'mq-late' }); else if (res.error === 'key' && A.toast && act !== 'state' && body.get('key') !== '') A.toast('Mật khẩu máy chủ chưa đúng, bạn nhập lại nhé', { type: 'err', long: true }); } else RS.err = '';
       return res;
     }).catch(() => { RS.busy--; RS.net = false; RS.lastPoll = Date.now(); return null; }).finally(() => clearTimeout(acT));
     return rd || /^(enter|seen|turnnote)$/.test(act) ? pr : A.busyBtn ? A.busyBtn(pr) : pr; /* enter, seen, turnnote: app tự gửi, không phải nút bấm */ /* thao tác của người dùng: nút vừa bấm hiện vòng xoay tới khi máy chủ trả lời */
@@ -415,8 +418,8 @@
   const bonus = () => ((api() ? read() : load()).cred || []).filter((c) => c.me).reduce((t, c) => t + (+c.n || 0), 0);
 
   A.mq = {
-    turnLeft, paused, hereSet: (v) => { HERE = v || ''; }, zkSet: (room, ids, trust) => { const k0 = ZK.room + '|' + ZK.ids.join(',') + '|' + ZK.tr, n = { room: room || '', ids: ids || [], tr: trust ? 1 : 0 }; ZK = n; if (ADM && api() && k0 !== n.room + '|' + n.ids.join(',') + '|' + n.tr) setTimeout(() => poll(true), 0); }, /* học viên vào / ra Zoom: báo máy chủ ngay, không chờ nhịp 1,5 giây (đồng hồ hai bên dừng / chạy cùng lúc hơn) */
-    say: (t) => say(t), KEY, FORCE, cfg, slots, rooms, roomOpen, liveOn, liveNow, liveBy, myName, hoursNow, setLive, setPause, liveBeat, liveMs: () => LIVE_MS, hb: () => HB, hbSet: (r) => { HB = r || ''; }, own, mentorOf, roomName, roomLabel, roomStats, nowSlot, nextSlot, nextTxt, dayTxt, fits, shut, tx, todaySlots, right, estimate, late, lateMine, hm, when, vday, today, isDemo, forced, read, mut, mine, lastMine, turnMs, bonus,
+    turnLeft, paused, hereSet: (v) => { HERE = v || ''; }, zxSet: (r) => { if (ZX === (r || '')) return; ZX = r || ''; if (ADM && api()) setTimeout(() => poll(true), 0); }, fixing: (e) => { const L = rooms().filter((r) => roomOpen(r) && fits(e, r)); return !!L.length && L.every((r) => (liveBy(r.id) || {}).fix); }, zkSet: (room, ids, trust) => { const k0 = ZK.room + '|' + ZK.ids.join(',') + '|' + ZK.tr, n = { room: room || '', ids: ids || [], tr: trust ? 1 : 0 }; ZK = n; if (ADM && api() && k0 !== n.room + '|' + n.ids.join(',') + '|' + n.tr) setTimeout(() => poll(true), 0); }, /* học viên vào / ra Zoom: báo máy chủ ngay, không chờ nhịp 1,5 giây (đồng hồ hai bên dừng / chạy cùng lúc hơn) */
+    say: (t) => say(t), KEY, FORCE, cfg, slots, rooms, roomOpen, liveOn, liveNow, liveBy, myName, hoursNow, setLive, setPause, liveBeat, liveMs: () => LIVE_MS, hb: () => HB, hbSet: (r) => { HB = r || ''; }, own, mentorOf, roomName, roomLabel, roomStats, nowSlot, nextSlot, askLate, nextTxt, dayTxt, fits, shut, tx, todaySlots, right, estimate, late, lateMine, hm, when, vday, today, isDemo, forced, read, mut, mine, lastMine, turnMs, bonus,
     /* Đang tải: có máy chủ mà chưa biết máy chủ có trả lời không, hoặc chưa nhận bản hàng chờ đầu tiên. Lúc này không hiện phòng mẫu trong cài đặt */
     loading: () => { const s = srv(); if (s === 'wait') return true; if (s !== 'ok') return false; read(); return !RS.at && !Array.isArray(RS.ready); },
     roomsOff, roomsAll, api, url, srv, poll, send, uid, meName, consent, consentGet, consentSet, onSync: (f) => subs.push(f), net: () => RS, AKEY, BYK, PORTAL,
@@ -444,7 +447,10 @@
     /* Học viên không ghi câu hỏi: máy lưu câu mặc định noText (câu cũ trước khi admin đổi chữ vẫn nhận ra) */
     noQ: (t) => { const v = String(t || '').trim(); return !v || v === tx('noText') || v === TX0.noText || v === 'Em hỏi trực tiếp khi vào phòng.'; },
     qHTML: (t, n) => { const v = String(t || '').trim(); if (A.mq.noQ(v)) return `<span class="qtr-mute mq-noq">${A.esc(tx('noQ'))}</span>`; return A.esc(n ? v.slice(0, n) : v); },
-    ctxHTML: (c, cls) => (c && (c.where || c.q) ? `<span class="mq-ctx${cls ? ' ' + cls : ''}"><b>${A.esc(c.where || '')}</b>${c.q ? `<span>“${A.esc(String(c.q).trim().replace(/^["“”'‘’]+|["“”'‘’]+$/g, ''))}”</span>` : ''}${c.mine ? `<span>${cls === 'qtr' ? 'Học viên chọn' : A.esc(tx('ctxMine'))}: <b>${A.esc(c.mine)}</b>${c.right ? ` · ${A.esc(tx('ctxRight'))}: <b>${A.esc(c.right)}</b>` : ''}</span>` : ''}</span>` : ''),
+    /* Phía Mentor ('qtr'): thêm các phương án, đáp án đúng và nút mở đúng câu trong app */
+    ctxMore: (c) => { const L = Array.isArray(c.opts) ? c.opts.filter((o) => String(o || '').trim()) : [], k = String(c.right || c.key || ''), h = /^#\/[^"'<>\s]*$/.test(c.link || '') ? c.link : '', ab = (o, i) => (/^[A-F]\.\s/.test(o) ? o : 'ABCDEF'[i] + '. ' + o);
+      return (L.length ? `<span class="mq-ctx-o">${L.map((o, i) => { const t = ab(String(o), i); return `<span>${t === k ? '<b>' + A.esc(t) + '</b>' : A.esc(t)}</span>`; }).join('')}</span>` : '') + (k && !c.right ? `<span>${A.esc(tx('ctxRight'))}: <b>${A.esc(k)}</b></span>` : '') + (h ? `<a class="mq-ctx-go" href="${A.esc((window.ITTS_APP_URL || 'index.html') + (window.ITTS_APP_URL ? '' : h))}" target="_blank" rel="noopener">${A.esc(tx('ctxOpen'))}</a>` : ''); },
+    ctxHTML: (c, cls) => (c && (c.where || c.q) ? `<span class="mq-ctx${cls ? ' ' + cls : ''}"><b>${A.esc(c.where || '')}</b>${c.q ? `<span>“${A.esc(String(c.q).trim().replace(/^["“”'‘’]+|["“”'‘’]+$/g, ''))}”</span>` : ''}${c.mine ? `<span>${cls === 'qtr' ? 'Học viên chọn' : A.esc(tx('ctxMine'))}: <b>${A.esc(c.mine)}</b>${c.right ? ` · ${A.esc(tx('ctxRight'))}: <b>${A.esc(c.right)}</b>` : ''}</span>` : ''}${cls === 'qtr' ? A.mq.ctxMore(c) : ''}</span>` : ''),
     edit: (id, q) => both((d) => { const e = d.list.find((x) => x.id === id); if (e) Object.assign(e, { skill: q.skill, text: q.text, files: q.files || e.files }); return e; }, 'edit', { id, skill: q.skill, text: q.text, files: q.files || [] }),
     leave: (id) => both((d) => { const e = d.list.find((x) => x.id === id); if (e && ['wait', 'call'].includes(e.status)) { e.status = 'left'; e.endAt = Date.now(); e.endWhy = 'self'; } return e; }, 'leave', { id }),
     /* Mentor theo buổi tính theo NGÀY: lượt vào phòng đầu tiên trong ngày (Zoom báo đã vào phòng, hoặc học viên mở app Zoom trên điện thoại)

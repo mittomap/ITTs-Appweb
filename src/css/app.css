@@ -4557,7 +4557,7 @@ th .r-sai,th .r-dung{color:inherit;font-weight:inherit}
   .rd-n>a,.rd-n>span{width:44px;height:44px;font-size:16px}.rd-n.cur>a{width:64px;height:64px}.rd-n.cur>a .mascot{width:50px;height:50px}
   .rd-n.end>span{padding:6px 4px}.rd-n.end b{gap:4px;font-size:16px;line-height:1.2}
   /* Bé nổi nằm trong thanh dưới, không đè nội dung */
-  body:has(.tutor-fab:not(.g-off):not(.in-lesson)) .tabbar{padding-right:62px}
+  body:has(.tutor-fab:not(.g-off)) .tabbar{padding-right:62px}
   .tutor-fab{right:8px;bottom:calc(9px + env(safe-area-inset-bottom));z-index:41}.tutor-fab .tutor-cam{width:48px;height:48px;border-radius:50%;opacity:1;box-shadow:none}
   body:has(.tutor-fab) .gl-mini{margin-right:0}
 }
@@ -4750,6 +4750,7 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 .co-bar .btn.b-r{background:var(--ac);color:#fff;border:0;box-shadow:0 4px 0 var(--acD)}
 @media (max-width:370px){.co-bar{flex-wrap:wrap}.co-bar .btn{flex:1 1 100%;justify-content:center}}
 /* Ảnh QR thật: giữ vuông, không bị kéo méo trên điện thoại (vòng chấm 1) */
+.co-how-m{display:none}
 .co-qr img{width:min(220px,100%);height:auto;aspect-ratio:1/1;object-fit:contain;display:block}
 .co-qrsave{margin-top:2px}
 .qt-pass .eq.no-p .rl-acts{flex:none}
@@ -4816,7 +4817,7 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 @media (min-width:1100px){.card.quiz .q-body.has-side>.ls-gi.ls-gi.ls-gi{max-height:none;overflow:visible;top:var(--dinh,calc(var(--rl-top,65px) + 12px))}}
 @media (min-width:901px){.card.quiz .rl-navw button.mk-q{min-width:32px;height:32px;font-size:14px}}
 .sc-khoa:disabled{white-space:normal;text-align:left;font-size:13.5px;line-height:1.3}
-@media (max-width:640px){.l-ttl small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lesson .audio .sc-khoa{flex:1 1 0;min-width:0;padding-inline:10px}.lesson .audio{flex-wrap:nowrap}.lesson .audio:has(.seek,[data-seek]),.lesson .audio:not(.au-top,.au-top *):has(>.meta b:not(:empty)){flex-wrap:wrap}.lesson .audio:not(.au-top,.au-top *):has(>.meta b:not(:empty))>.sc-khoa{flex:1 1 100%;justify-content:center}}
+@media (max-width:640px){.l-ttl small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lesson .audio .sc-khoa{flex:1 1 0;min-width:0;padding-inline:10px}.lesson .audio{flex-wrap:nowrap}.lesson .audio:has(.seek,[data-seek]){flex-wrap:wrap}/* có nút ẩn lời thoại: chữ hướng dẫn xuống hàng riêng, không bị ép thành cột 5 dòng */.lesson .audio:has(.sc-khoa,[data-act=script]){flex-wrap:wrap;gap:8px 12px}.lesson .audio:has(.sc-khoa,[data-act=script]) .meta{flex:1 1 100%;order:3}}
 
 /* Bài học, vòng chấm 9: nút chính của hộp câu trống nền đậm; điện thoại: lời bé lần đầu chỉ còn nút đóng nhỏ, thanh kết quả còn hai hàng */
 .dlg-dam .dlg-acts .btn.b-r{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--acD)}
@@ -4874,5 +4875,43 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 @media (max-height:820px){.side-course{display:none}}
 @media (max-width:759px){.od-w{grid-template-columns:auto 1fr}.od-w .od-a{grid-column:1/-1;justify-content:stretch}.od-w .od-a .btn{flex:1 1 auto;min-height:44px}
   .tabbar a>span,.tabbar button.tab>span{white-space:nowrap;letter-spacing:-.02em}.tabbar a,.tabbar button.tab{font-size:10.5px}}
+/* Buổi học và đề luyện: chung kiểu số câu, bớt khung lồng, màn hết phần có một nút chính, một nút phụ, còn lại chữ nhẹ */
+.rl-navw .mk-q{border-radius:999px}
+.done-nhe{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px}
+.done-nhe .link-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;border:0;background:none;font:inherit;font-size:15px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (hover:hover){.done-nhe .link-btn:hover{color:var(--ink)}}
+@media (max-width:640px){
+  .card.quiz .qt-pass .card.eq{border:0;box-shadow:none;border-radius:0;padding:16px 0 0;background:none}
+  .card.quiz .qt-pass .card.eq+.card.eq{border-top:1px solid var(--line)}
+  .card.quiz>.fb-bar .bd-tease{display:none}.card.quiz>.fb-bar .m{max-height:26vh}.card.quiz>.fb-bar{padding-top:10px}.card.quiz>.fb-bar .mascot{width:36px;height:36px}
+  .ls-gio{margin-top:6px}
+}
+/* Bài đọc trên điện thoại: đọc lại đúng đoạn đang hỏi ngay dưới câu hỏi */
+.eq-doan{display:none}
+@media (max-width:900px){.eq-doan{display:block;margin:6px 0 10px}.eq-doan>summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;color:var(--ac);cursor:pointer;list-style:none}.eq-doan>summary::-webkit-details-marker{display:none}.eq-doan>p{margin:0;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15px;line-height:1.6;max-height:38vh;overflow:auto}}
+.q-de{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.q-de>h3{flex:1;min-width:0}.q-de>.ls-gio{flex:none;margin:0}
+.rl-navw button.mk-q.mk-q{border-radius:999px}
+@media (max-width:900px){.eq:has(>.eq-doan) .rl-chip{display:none}.eq-doan{margin:0 0 6px}}
+@media (max-width:640px){
+  .l-top .row.row{gap:6px!important}.l-top .l{gap:4px}.q-de>.ls-gio .btn{padding-inline:10px;white-space:nowrap}
+  .exam-bar:not(:has(.mk-steps)){flex-wrap:nowrap}.exam-bar:not(:has(.mk-steps))>.row{min-width:0;flex:1 1 auto;flex-wrap:nowrap}.exam-bar>.row b{overflow-wrap:anywhere}.exam-bar>.tag,.exam-bar>.timer,.exam-bar>.rp-btn{flex:none}
+  .lesson:has(>.exam-bar) .eq-h .rl-acts .rp-btn.sm:not(.rl-flag):not(.ask-btn){display:none}/* phản ánh cả đề ở thanh trên, hỏi luôn câu số mấy */
+}
+
+/* Vòng 3 (23/12/2026): chặng nhịp nhanh đứng riêng, lịch sử điểm không đè chữ, câu sai bài kiểm tra trình độ, chuyển khoản trên điện thoại */
+.cd-fast{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.cd-fast>span{font-size:14px;color:var(--mute)}
+.hist>*{grid-template-columns:minmax(0,1fr) 84px 84px}.hist a>b{flex-wrap:wrap}.hist b small{flex:0 0 100%;display:block;font-weight:500;text-align:right;white-space:nowrap}
+.gt-wrong{margin:10px 0;text-align:left}.gt-wrong summary{cursor:pointer;font-weight:600;padding:8px 0}.gt-wrong ol{margin:4px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:12px;font-size:14px}.gt-wrong p{margin:2px 0}
+.mq-tre{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--acT);border-radius:12px;padding:10px 12px;margin-top:8px}.mq-tre p{margin:0;flex:1 1 200px}
+@media (max-width:759px){.co-how-d{display:none}.co-how-m{display:inline}.co-pay{flex-direction:column}.co-pay .co-kv{order:-1;width:100%}.co-pay .co-qr{align-self:center}body:has(.od-w) .toasts,body:has(.co-pay) .toasts{top:auto;bottom:calc(var(--tabh,68px) + 14px)}}
+/* Vòng chấm 4: thanh chấm bài trên điện thoại tối đa hai nút (Xem câu sai, Tiếp tục), Làm lại là chữ nhẹ ở góc; dãy số câu xuống hàng, dãy dài thì mờ mép phải để biết còn nữa */
+@media (max-width:759px){
+  .card.quiz>.fb-bar>.btn.fb-lai{position:absolute;top:6px;right:8px;flex:none;width:auto;min-height:44px;padding:0 8px;background:none;border-color:transparent;box-shadow:none;color:inherit;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+  .card.quiz>.fb-bar:has(.fb-lai) .m strong{padding-right:84px}.card.quiz>.fb-bar.mini>.btn.fb-lai{display:none}
+  .lesson .rl-navw:not(.rl-sticky) .mk-nav{flex-wrap:wrap}
+  .lesson .rl-navw:not(.rl-sticky) .mk-nav:has(.mk-q:nth-child(15)){flex-wrap:nowrap;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:30px}
+}
+/* Nút biểu tượng đầu màn học trên điện thoại có nhãn ngắn dưới biểu tượng (Sổ tay, Câu sai) */
+@media (max-width:640px){.l-top .l-notes{flex-direction:column;gap:1px;padding:4px 6px;min-width:50px;line-height:1.1}.l-top .l-notes>span{display:block;font-size:11px;white-space:nowrap}.l-top .l-wrong{position:relative}.l-top .l-wrong i{position:absolute;top:-6px;right:-6px;font-size:11px;min-width:18px;height:18px;padding:0 4px}}
 .say-ds{text-align:left;font-size:18px;line-height:1.5}.say-ds p{margin:0 0 8px;padding-left:24px;text-indent:-24px}
 @media (max-width:759px){.card.quiz>.fb-bar.bo>.btn{white-space:nowrap;padding-inline:8px}}

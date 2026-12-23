@@ -1,6 +1,6 @@
 /* Nút "Phản ánh": học viên báo lỗi gắn với đúng bài, câu hoặc hoạt động.
-   Bản demo lưu phản ánh trên trình duyệt (localStorage 'itts-reports'); trang quản trị đọc và xử lý.
-   Khi có máy chủ, chỉ cần gửi cùng dữ liệu này lên API trong hàm save(). */
+   Gửi lên máy chủ (hoi.gs, action mentor_hoi_rpadd) kèm tên, số điện thoại của tài khoản; quản trị đọc chung mọi máy ở Phản ánh của học viên.
+   Máy này giữ một bản (localStorage 'itts-reports'; srv = máy chủ đã nhận). Chưa gửi được thì mời gửi qua Zalo như trước. */
 (function (A) {
   const KEY = 'itts-reports';
   const FLAG = (s = 15) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>`;
@@ -47,10 +47,11 @@
       const v = last;
       /* Vị trí trong trình soạn (#/soan/...) của trang đang xem, để admin bấm "Sửa câu này" là mở đúng hoạt động / kỹ năng */
       let edAt = null; try { const cv = A.curView && A.curView(); edAt = cv && cv.edit ? cv.edit() : null; } catch (e) { edAt = null; }
-      const list = A.reports();
-      list.push({ id: 'r' + Date.now().toString(36), at: Date.now(), where: o.where, key: o.key || null, path: o.path || null, link: o.link || A.loc.hash, reason: A.REPORT_REASONS[v.reason] || A.REPORT_REASONS[0], q: v.q || '', text: v.text || '', status: 'new', ed: edAt, name: ((A.auth && A.auth.user && A.auth.user()) || {}).name || '' });
-      save(list); setDraft(curKey, null);
-      if (A.zaloNum()) A.zaloGo(A.uiTx('rpTopic'), [o.where + (v.q ? ' · Câu ' + v.q : ''), A.REPORT_REASONS[v.reason] || A.REPORT_REASONS[0], v.text || ''].filter(Boolean), '', { title: A.uiTx('rpTitle'), intro: A.uiTx('rpIntro'), closed: () => A.toast(A.uiTx('rpSaved')) }); else A.toast(A.uiTx('rpSaved'));
+      const list = A.reports(), me = (A.auth && A.auth.user && A.auth.user()) || {}, rec = { id: 'r' + Date.now().toString(36), at: Date.now(), where: o.where, key: o.key || null, path: o.path || null, link: o.link || A.loc.hash, reason: A.REPORT_REASONS[v.reason] || A.REPORT_REASONS[0], q: v.q || '', text: v.text || '', status: 'new', ed: edAt, name: me.name || '', phone: me.phone || '' };
+      list.push(rec); save(list); setDraft(curKey, null);
+      const viaZalo = () => { if (A.zaloNum()) A.zaloGo(A.uiTx('rpTopic'), [o.where + (v.q ? ' · Câu ' + v.q : ''), A.REPORT_REASONS[v.reason] || A.REPORT_REASONS[0], v.text || ''].filter(Boolean), '', { title: A.uiTx('rpTitle'), intro: A.uiTx('rpIntro'), closed: () => A.toast(A.uiTx('rpSaved')) }); else A.toast(A.uiTx('rpSaved')); };
+      const u = !(A.auth && A.auth.sample) && A.hw && A.hw.api ? A.hw.api() : ''; if (!u) return viaZalo(); /* tài khoản mẫu: không gửi lên máy chủ */
+      fetch(u, { method: 'POST', body: new URLSearchParams({ action: 'mentor_hoi_rpadd', o: JSON.stringify(rec) }), signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined }).then((r) => r.json()).then((r) => { if (!r || !r.ok) return viaZalo(); const L = A.reports(), x = L.find((y) => y.id === rec.id); if (x) { x.srv = 1; save(L); } A.toast(A.uiTx('rpSent'), 'ok'); }).catch(viaZalo);
     });
   }
   /* Ghi lại lựa chọn trong lúc hộp thoại còn mở */

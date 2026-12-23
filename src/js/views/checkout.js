@@ -106,33 +106,36 @@
       R.forEach(([w, r]) => {
         const i = L.findIndex((x) => x.oid === w.oid), st = r.ok && r.o ? r.o.st : ''; if (i < 0) return;
         /* Đơn treo (vòng chấm 1): mở QR mà chưa báo đã chuyển quá 1 ngày, hoặc gói trong đơn đã mở bằng đường khác (mã 0đ, đơn khác): hủy, không để "Đang chờ" mãi */
+        { const got = r.ok && r.o ? +r.o.got || 0 : -1; if (got >= 0 && got !== (+L[i].got || 0)) { L[i].got = got; turn = true; } }
+        { const y = r.ok && r.o && r.o.canceled ? String(r.o.why || '') : '', h = r.ok && r.o && r.o.canceled ? +r.o.refunded || 0 : 0; if (r.ok && (y !== (L[i].why || '') || h !== (+L[i].back || 0))) { L[i].why = y; L[i].back = h; turn = true; } } /* đơn hủy: lý do, số tiền trung tâm đã hoàn */ /* chuyển thiếu: nhân viên ghi số đã nhận */
         const own = (w.cids || []).length && w.cids.every((c) => (A.findCourse(c) || {}).owned);
         if (st === 'wait' && !L[i].off && ((!w.said && Date.now() - (+w.at || 0) > 864e5) || own)) { ordSend('drop', { id: w.oid, tok: w.tok }); L.splice(i, 1); turn = true; return; }
         if (st === 'paid' && !go) go = Object.assign({}, w, { paidTotal: +r.o.total || 0 });
         else if (st === 'off' && !L[i].off) { L[i].off = Date.now(); turn = true; A.toast('Đơn ' + w.oid + ' đã được hủy. Cần hỗ trợ, bạn liên hệ trung tâm nhé.', { type: 'warn' }); }
-        else if (st === 'wait' && L[i].off) { delete L[i].off; turn = true; }
+        else if (st === 'wait' && L[i].off) { delete L[i].off; delete L[i].hid; turn = true; }
         else if (!r.ok && r.error === 'id') L.splice(i, 1);
       });
       putWaits(L);
       if (go && inWork()) { if (held !== go.oid) { held = go.oid; A.toast(String((A.UI_TEXT || {}).ordPaidHold || 'Trung tâm đã xác nhận đơn {ma}. Rời bài này là app mở khóa cho bạn.').replace('{ma}', go.oid)); } return; }
-      if (turn && !go && /^#\/thanh-toan/.test(A.loc.hash) && A.rerenderView) A.rerenderView();
+      if (turn && !go && (/^#\/(thanh-toan|gio-hang)/.test(A.loc.hash) || document.querySelector('.od-w')) && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName) && A.rerenderView) A.rerenderView();
       if (go) { try { sessionStorage.setItem(KEY, JSON.stringify(Object.assign({}, go.snap, { autoFinish: go.oid, paidTotal: go.paidTotal }))); } catch (e) { /* bỏ qua */ } if (A.loc.hash === go.snap.route && A.reroute) A.reroute(); else A.loc.hash = go.snap.route; }
     });
   };
   A.ordPoll = pollWaits;
-  /* Thẻ "Đơn đang chờ xác nhận" (Trang chủ, Hồ sơ...): đặt đơn chuyển khoản rồi đóng trang vẫn thấy mã đơn, số tiền; bấm thì mở lại đúng bước chuyển khoản (mã QR) */
-  A.ordWaitCard = () => {
-    const L = liveW().filter((x) => x.said); if (!L.length || window.ITTS_ADMIN) return ''; /* chỉ đơn học viên đã báo "Tôi đã chuyển khoản" (vòng chấm 1: mở QR rồi quay lại không thành đơn chờ) */
-    const T = A.UI_TEXT || {}, w = L[L.length - 1], esc = A.esc;
-    const sub = String(T.ordWaitSub || 'Mã đơn {ma}{tien}. Nhân viên trung tâm xác nhận, thường trong ngày làm việc. Xong là app tự mở khóa.').replace('{ma}', w.oid).replace('{tien}', w.tot ? ' · ' + A.money(w.tot) : '');
-    const zl = A.zaloNo && A.zaloNo() ? `<button type="button" class="btn btn-sm b-link" data-ordzalo="${esc(w.oid)}">${esc(T.ordWaitZalo || 'Nhắn Zalo kèm mã đơn')}</button>` : '';
-    return `<div class="exp-note warn ord-wait" role="status"><span class="exp-ic" aria-hidden="true">${icon.clock ? icon.clock(20) : ''}</span><p><b>${esc(T.ordWaitTitle || 'Đơn đang chờ xác nhận')}</b>${L.length > 1 ? ' (' + L.length + ')' : ''}<br><span class="muted">${esc(sub)}</span></p><button type="button" class="btn btn-sm b-o" data-ordwait="${esc(w.oid)}">${esc(T.ordWaitBtn || 'Xem mã chuyển khoản')}</button>${zl}</div>`;
-  };
+  /* Thẻ đơn (chờ xác nhận, còn thiếu tiền, đã hủy) ở mọi trang là một kiểu: A.ordCard (views/hub.js) */
+  A.ordWaitCard = () => (A.ordCard ? A.ordCard() : '');
+  /* Đơn trung tâm đã hủy: thẻ ở Trang chủ nằm lại tới khi học viên bấm Đóng */
+  A.ordOffs = () => waits().filter((w) => w.off && w.said && !w.hid);
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-ordhid]'); if (!b) return; e.preventDefault(); const L = waits(); L.forEach((w) => { if (w.oid === b.dataset.ordhid) w.hid = 1; }); putWaits(L); if (A.rerenderView) A.rerenderView(); });
+  /* Một câu duy nhất về lúc trung tâm xác nhận đơn, dùng ở mọi thẻ và màn chuyển khoản */
+  A.ordWhen = () => { const h = A.contact().hours; return A.uiTx('ordSaidS') + (h ? ' ' + A.uiTx('ordHours', { gio: h }) : ''); };
+  /* Đơn hủy: lý do nhân viên ghi, số tiền đã hoàn (máy chủ trả) */
+  A.ordOffMore = (w) => (w.why ? ' ' + A.uiTx('ordOffWhy', { lydo: String(w.why).replace(/[.\s]+$/, '') }) : '') + (+w.back > 0 ? ' ' + A.uiTx('ordOffBack', { tien: A.money(w.back) }) : '');
   A.ordWaitOpen = (oid) => { const w = waits().find((x) => x.oid === oid); if (!w || !w.snap) return; try { sessionStorage.setItem(KEY, JSON.stringify(w.snap)); } catch (e) { /* bỏ qua */ } if (A.loc.hash === w.snap.route && A.reroute) A.reroute(); else A.loc.hash = w.snap.route; };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-ordwait]'); if (b) { e.preventDefault(); A.ordWaitOpen(b.dataset.ordwait); } });
   /* Nhắn trung tâm về một đơn: tin soạn sẵn có mã đơn, số tiền, giờ báo đã chuyển */
   A.ordZalo = (oid) => { const w = waits().find((x) => x.oid === oid) || {}, B = (A.store.get().profile || {}); const t = w.said ? new Date(w.said) : null;
-    A.zaloGo('đơn ' + oid, ['Mã đơn: ' + oid, w.tot ? 'Số tiền: ' + A.money(w.tot) : '', w.what ? 'Gói: ' + w.what : '', t ? 'Đã chuyển khoản lúc: ' + t.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) : '', B.fullName ? 'Tên: ' + B.fullName : '', B.phone ? 'Số điện thoại tài khoản: ' + B.phone : ''].filter(Boolean), 'app'); };
+    A.zaloGo('đơn ' + oid, ['Mã đơn: ' + oid, w.tot ? 'Số tiền: ' + A.money(w.tot) : '', w.got > 0 && w.got < w.tot ? 'Trung tâm đã nhận: ' + A.money(w.got) : '', w.what ? 'Gói: ' + w.what : '', t ? 'Đã chuyển khoản lúc: ' + t.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) : '', B.fullName ? 'Tên: ' + B.fullName : '', B.phone ? 'Số điện thoại tài khoản: ' + B.phone : ''].filter(Boolean), 'app'); };
   /* Lưu ảnh QR (vòng chấm 1: trên điện thoại cần lưu ảnh rồi mở app ngân hàng chọn ảnh): tải về được thì lưu, không thì mở ảnh ở thẻ mới để nhấn giữ lưu */
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-qrsave]'); if (!b) return; e.preventDefault(); const u = b.dataset.qrsave, nm = b.dataset.qrname || 'QR.png';
     fetch(u).then((r) => (r.ok ? r.blob() : Promise.reject(r.status))).then((bl) => { const a = document.createElement('a'), h = URL.createObjectURL(bl); a.href = h; a.download = nm; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(h), 4000); A.toast((A.UI_TEXT || {}).coQrSaved || 'Đã lưu ảnh QR. Bạn mở app ngân hàng, chọn Quét QR rồi chọn ảnh này.'); }).catch(() => { window.open(u, '_blank', 'noopener'); }); });
@@ -216,7 +219,7 @@
     if (G) L.push({ k: 'grade', id: 'combo', name: G.name, sub: G.sub, price: G.price });
     /* Module: module quà tặng của Trọn bộ (A.giftMods) giá 0đ trước; phần còn lại giảm theo số lượng, hoặc giá cả bộ module (A.MODULE_ALL) nếu mua đủ */
     const mods = (S.mods || []).filter((id) => A.MODULES[id] && !A.modOwned(id)), gifts = Math.min(mods.length, A.giftMods ? A.giftMods() : 0);
-    mods.forEach((id, i) => L.push({ k: 'mod', id, name: 'Module ' + A.MODULES[id].name, sub: i < gifts ? 'Quà tặng của Trọn bộ' : 'Sở hữu vĩnh viễn · dùng được khi có 1 khóa còn hạn', price: i < gifts ? 0 : A.MODULES[id].price, full: i < gifts ? A.MODULES[id].price : 0, gift: i < gifts }));
+    mods.forEach((id, i) => L.push({ k: 'mod', id, name: 'Module ' + A.MODULES[id].name, sub: i < gifts ? 'Quà tặng của Trọn bộ' : A.uiTx('modKeep'), price: i < gifts ? 0 : A.MODULES[id].price, full: i < gifts ? A.MODULES[id].price : 0, gift: i < gifts }));
     const sub = L.reduce((t, x) => t + x.price, 0);
     const paidMods = mods.slice(gifts), modSum = paidMods.reduce((t, id) => t + A.MODULES[id].price, 0), allN = Object.keys(A.MODULES).length;
     const allOff = +A.MODULE_ALL > 0 && !gifts && paidMods.length === allN ? Math.max(0, modSum - +A.MODULE_ALL) : 0, pctOff = paidMods.length >= 2 ? Math.round(modSum * (A.MODULE_OFF || 0)) : 0;
@@ -273,9 +276,10 @@
   A.views.cart = () => ({
     title: 'Giỏ hàng', edit: () => '#/goi-app', crumb: [A.url.courses(), 'Khóa học'],
     html() {
-      const L = A.cart.items(), OW = A.ordWaitCard();
-      const D = !L.length && getDraft();
-      if (D) { const O = A.orderCalc({ items: D.items }); return OW + `<div class="card empty">${A.cam('think', 88)}<h2>${esc((A.UI_TEXT || {}).coDraftT || 'Bạn đang chọn dở một đơn')}</h2><p class="muted">${esc(O.lines.map((x) => x.name + (x.course && x.course !== x.name ? ' · ' + x.course : '')).join(' + '))} · ${A.money(O.total)}</p><div class="row" style="justify-content:center;gap:8px"><a class="btn b-r" href="${esc(D.route)}" data-codraft>${esc((A.UI_TEXT || {}).coDraftGo || 'Thanh toán tiếp')}</a><button type="button" class="btn b-o" data-codraftx>${esc((A.UI_TEXT || {}).coDraftX || 'Bỏ đơn này')}</button></div></div>`; }
+      const L = A.cart.items(), OW = A.ordCard ? A.ordCard() : '';
+      /* Đơn vừa báo đã chuyển thì không mời thanh toán lại chính đơn đó: tránh chuyển tiền hai lần */
+      const D0 = !L.length && getDraft(), D = D0 && liveW().some((w) => w.said && w.snap && (w.snap.route === D0.route || JSON.stringify(w.snap.items) === JSON.stringify(D0.items))) ? null : D0;
+      if (D) { const O = A.orderCalc({ items: D.items }); return OW + `<div class="card empty">${A.cam('think', 88)}<h2>${esc((A.UI_TEXT || {}).coDraftT || 'Bạn đang chọn dở một đơn')}</h2><p class="muted">${esc(O.lines.map((x) => x.name + (x.course && !x.name.includes(x.course) ? ' · ' + x.course : '')).join(' + '))} · ${A.money(O.total)}</p><div class="row" style="justify-content:center;gap:8px"><a class="btn b-r" href="${esc(D.route)}" data-codraft>${esc((A.UI_TEXT || {}).coDraftGo || 'Thanh toán tiếp')}</a><button type="button" class="btn b-o" data-codraftx>${esc((A.UI_TEXT || {}).coDraftX || 'Bỏ đơn này')}</button></div></div>`; }
       if (!L.length) return OW + `<div class="card empty">${A.cam('think', 88)}<h2>${esc((A.UI_TEXT || {}).cartEmptyTitle || 'Giỏ hàng đang trống')}</h2><p class="muted">${esc((A.UI_TEXT || {}).cartEmptyText || 'Bạn bấm “Thêm vào giỏ” ở khóa muốn học. Chọn được nhiều khóa rồi thanh toán một lần.')}</p><a class="btn b-r" href="${A.url.courses()}">Xem khóa học</a></div>`;
       const O = A.orderCalc({ items: L });
       return OW + `<div class="co-grid"><section class="card pad stack co-main"><div><h2 style="font-size:18px">${L.length} khóa trong giỏ</h2><p class="muted" style="font-size:14px">Bạn chọn gói cho từng khóa. Mã giới thiệu nhập ở bước thanh toán và dùng cho cả đơn.</p></div>
@@ -319,6 +323,9 @@
     const isOff = () => !!S.tok && waits().some((w) => w.oid === S.oid && w.off);
     const livePay = () => A.payLive(S.pay);
     /* Đang bán thật mà chưa đủ chỗ nhận tiền: không mở khóa giả, mời khách nhắn tư vấn viên kèm đúng đơn đang chọn */
+    /* Số tiền phải chuyển của đơn này: trung tâm đã ghi nhận một phần thì chỉ còn phần thiếu (ô số tiền, nút Chép, mã QR, thanh đáy cùng một số) */
+    const got = () => +(S.tok && S.step === 2 && !isOff() && waits().find((w) => w.oid === S.oid) || {}).got || 0;
+    const due = (O) => (got() > 0 && got() < O.total ? O.total - got() : O.total);
     const askPay = (O) => A.selling() && !livePay() && !S.tok && O.total > 0;
     const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* bỏ qua */ } if (S.step === 0 && S.route && !S.autoFinish) putDraft(S); };
     const acc = A.account(), item = c && acc.items.find((x) => x.cid === c.id);
@@ -367,10 +374,10 @@
       const qtyBox = `<span class="qty"><button type="button" data-qty="-1" aria-label="Bớt 1 buổi">−</button><b>${S.qty || 1}</b><button type="button" data-qty="1" aria-label="Thêm 1 buổi">+</button></span>`;
       const G = (A.MENTOR || []).find((m) => m.id === 'combo');
       const more = !S.items.length || !!S.mentor || !!S.grade;
-      h += `<details class="co-more"${more ? ' open' : ''}><summary>${S.items.length ? 'Thêm Mentor hoặc chấm bài' : 'Mentor và chấm bài'} <small>${S.items.length ? 'không bắt buộc' : ''}</small></summary><div class="stack" style="margin-top:10px"><p class="muted" style="font-size:14px">Mentor trả lời câu hỏi, chữa bài Viết và Nói cho bạn.</p>
+      h += `<details class="co-more"${more ? ' open' : ''}><summary>${S.items.length ? 'Thêm Mentor hoặc chấm bài' : 'Mentor và chấm bài'} <small>${S.items.length ? 'không bắt buộc' : ''}</small></summary><div class="stack" style="margin-top:10px"><p class="muted" style="font-size:14px">Mentor trả lời câu hỏi, chữa bài Viết và Nói cho bạn. ${esc(A.uiTx('coMentTurn', { n: +(A.MENTOR_ROOM || {}).turnMins || 5 }))}</p>
         <div class="sh-list">${ments.map((m) => opt('co-mentor', m, mSel === m.id, 'radio', m.id === 'mt1' ? qtyBox : '')).join('')}</div>
         ${G ? `<div class="sh-list">${opt('co-grade', { id: 'combo', name: G.name, sub: G.sub, price: G.price }, !!S.grade, 'checkbox')}</div>` : ''}</div></details>`;
-      if (showMods) h += `<section class="stack"><div><h2 style="font-size:18px">Module</h2><p class="muted" style="font-size:14px">${A.giftMods() ? `Bạn có ${A.giftMods()} module quà tặng: module đầu tiên giá 0đ. ` : ''}Khi mua từ 2 module, bạn được giảm ${Math.round((A.MODULE_OFF || 0) * 100)}% tổng.${A.appActive() ? '' : ' ' + esc((A.UI_TEXT || {}).coModWith || 'Bạn cần có khóa học còn hạn để dùng module, nên module được mua cùng khóa ở trên.')}</p></div><div class="sh-list">${Object.values(A.MODULES).map((m) => opt('co-mod', { id: m.id, name: m.name, sub: A.modOwned(m.id) ? 'Bạn đã sở hữu' : 'Mua một lần, sở hữu vĩnh viễn', price: A.modOwned(m.id) ? 'Đã có' : m.price, dis: A.modOwned(m.id) }, S.mods.includes(m.id), 'checkbox')).join('')}</div>${A.modRuleBox()}</section>`;
+      if (showMods) h += `<section class="stack"><div><h2 style="font-size:18px">Module</h2><p class="muted" style="font-size:14px">${A.giftMods() ? `Bạn có ${A.giftMods()} module quà tặng: module đầu tiên giá 0đ. ` : ''}Khi mua từ 2 module, bạn được giảm ${Math.round((A.MODULE_OFF || 0) * 100)}% tổng.${A.appActive() ? '' : ' ' + esc((A.UI_TEXT || {}).coModWith || 'Bạn cần có khóa học còn hạn để dùng module, nên module được mua cùng khóa ở trên.')}</p></div><div class="sh-list">${Object.values(A.MODULES).map((m) => opt('co-mod', { id: m.id, name: m.name, sub: A.modOwned(m.id) ? 'Bạn đã sở hữu' : A.uiTx('modKeep'), price: A.modOwned(m.id) ? 'Đã có' : m.price, dis: A.modOwned(m.id) }, S.mods.includes(m.id), 'checkbox')).join('')}</div>${A.modRuleBox()}</section>`;
       return h + (errs.cart ? `<p class="er-err">${esc(errs.cart)}</p>` : '');
     };
 
@@ -387,16 +394,17 @@
     if (S.step === 2 && !S.tok && A.selling()) { S.step = 0; delete S.oid; delete S.lockAt; } /* đơn mô phỏng dở từ trước khi bán thật */
     const stepPay = (O) => {
       const P = PAY().find((p) => p.id === S.pay) || PAY()[0], ref = REF(S.oid), BK = A.payInfo(), live = !!S.tok;
-      if (isOff()) return `<div class="exp-note warn" role="alert"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>${esc(String((A.UI_TEXT || {}).ordOff || 'Đơn {ma} đã được hủy nên bạn đừng chuyển tiền cho đơn này nữa. Lỡ chuyển rồi thì bạn nhắn trung tâm kèm mã đơn.').replace('{ma}', S.oid))}</p></div>`;
+      if (isOff()) return `<div class="exp-note warn" role="alert"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>${esc(String((A.UI_TEXT || {}).ordOff || 'Đơn {ma} đã được hủy nên bạn đừng chuyển tiền cho đơn này nữa. Lỡ chuyển rồi thì bạn nhắn trung tâm kèm mã đơn.').replace('{ma}', S.oid))}${esc(A.ordOffMore(waits().find((w) => w.oid === S.oid) || {}))}</p></div>`;
       const row = (k, v, copy) => `<div class="co-kv-r"><span>${k}</span><b>${v}</b>${copy ? `<button class="btn btn-sm b-o" data-copy="${esc(copy)}" aria-label="Chép ${k}">${icon.copy(14)} Chép</button>` : ''}</div>`;
-      const how = S.pay === 'bank' ? 'Bạn mở app ngân hàng và chọn Quét QR. Số tiền và nội dung chuyển khoản đã được điền sẵn. Bạn giữ nguyên nội dung để trung tâm nhận ra đơn nhé.'
+      const how = S.pay === 'bank' ? `<span class="co-how-d">Bạn mở app ngân hàng và chọn Quét QR. Số tiền và nội dung chuyển khoản đã được điền sẵn. Bạn giữ nguyên nội dung để trung tâm nhận ra đơn nhé.</span><span class="co-how-m">${esc(A.uiTx('coHowM'))}</span>`
         : S.pay === 'vnpay' ? 'Khi có cổng thật, bạn được chuyển sang trang VNPay để quét QR hoặc nhập thẻ. App không bao giờ hỏi số thẻ.'
           : `Mở ứng dụng ${esc(P.name.replace('Ví ', ''))}, chọn Quét mã và xác nhận thanh toán.`;
       return `<section class="stack"><div><h2 style="font-size:18px">${esc(P.name)}</h2><p class="muted" style="font-size:14px">${how}</p></div>
-        <div class="co-pay"><figure class="co-qr">${live ? `<img src="${esc(qrUrl(O.total, ref))}" width="220" height="220" alt="Mã QR chuyển khoản ${esc(A.money(O.total))}, nội dung ${esc(ref)}">` : fakeQR(S.oid + S.pay + O.total)}<figcaption>${live ? 'Quét bằng app ngân hàng bất kỳ' : 'QR minh họa · không quét được'}</figcaption>${live ? `<button type="button" class="btn btn-sm b-o co-qrsave" data-qrsave="${esc(qrUrl(O.total, ref))}" data-qrname="QR-${esc(S.oid)}.png">${icon.image(14)} ${esc((A.UI_TEXT || {}).coQrSave || 'Lưu ảnh QR')}</button>` : ''}</figure>
-          <div class="co-kv">${row('Số tiền', A.money(O.total), String(O.total))}${S.pay === 'bank' ? (String(BK.accountNo || '').trim() ? row('Ngân hàng', esc(BK.bankName || '')) + row('Số tài khoản', esc(BK.accountNo), String(BK.accountNo).replace(/\s+/g, '')) + row('Chủ tài khoản', esc(BK.accountName || '')) : `<p class="sh-note">Trung tâm đang cập nhật số tài khoản nhận tiền.${A.contact().hotline ? ` Gọi hotline <a href="tel:${esc(String(A.contact().hotline).replace(/[^\d+]/g, ''))}">${esc(A.contact().hotline)}</a> để được hướng dẫn chuyển khoản.` : ''}</p>`) : ''}${row(S.pay === 'bank' ? 'Nội dung chuyển khoản' : 'Mã đơn', ref, ref)}
+        ${due(O) < O.total ? `<div class="exp-note warn" role="status"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>${esc(A.uiTx('ordLackS', { co: A.money(got()), tien: A.money(due(O)) }))}</p></div>` : ''}
+        <div class="co-pay"><figure class="co-qr">${live ? `<img src="${esc(qrUrl(due(O), ref))}" width="220" height="220" alt="Mã QR chuyển khoản ${esc(A.money(due(O)))}, nội dung ${esc(ref)}">` : fakeQR(S.oid + S.pay + O.total)}<figcaption>${live ? 'Quét bằng app ngân hàng bất kỳ' : 'QR minh họa · không quét được'}</figcaption>${live ? `<button type="button" class="btn btn-sm b-o co-qrsave" data-qrsave="${esc(qrUrl(due(O), ref))}" data-qrname="QR-${esc(S.oid)}.png">${icon.image(14)} ${esc((A.UI_TEXT || {}).coQrSave || 'Lưu ảnh QR')}</button>` : ''}</figure>
+          <div class="co-kv">${row(due(O) < O.total ? esc(A.uiTx('ordLackK')) : 'Số tiền', A.money(due(O)), String(due(O)))}${S.pay === 'bank' ? (String(BK.accountNo || '').trim() ? row('Ngân hàng', esc(BK.bankName || '')) + row('Số tài khoản', esc(BK.accountNo), String(BK.accountNo).replace(/\s+/g, '')) + row('Chủ tài khoản', esc(BK.accountName || '')) : `<p class="sh-note">Trung tâm đang cập nhật số tài khoản nhận tiền.${A.contact().hotline ? ` Gọi hotline <a href="tel:${esc(String(A.contact().hotline).replace(/[^\d+]/g, ''))}">${esc(A.contact().hotline)}</a> để được hướng dẫn chuyển khoản.` : ''}</p>`) : ''}${row(S.pay === 'bank' ? 'Nội dung chuyển khoản' : 'Mã đơn', ref, ref)}
             ${live ? '' : `<p class="co-hold">${icon.clock(14)} Đơn được giữ trong <b id="co-left">${A.fmt(Math.max(0, HOLD() - Math.round((Date.now() - S.oAt) / 1000)))}</b></p>`}</div></div>
-        ${live ? `<div class="mup-ok co-wait"><span class="co-spin" aria-hidden="true"></span><span>${S.said ? esc((A.UI_TEXT || {}).coSaid || 'Bạn đóng trang này được rồi. Nhân viên trung tâm xác nhận, thường trong ngày làm việc. Xong là app tự mở khóa. Đơn vẫn nằm ở Trang chủ.') : esc((A.UI_TEXT || {}).coWait || 'Bạn chuyển đúng số tiền, giữ nguyên nội dung. Trung tâm xác nhận trong giờ làm việc, xong là app tự mở khóa. Cần hỗ trợ thì gửi mã đơn.')}</span></div>${S.said && A.zaloNo && A.zaloNo() ? `<p><button type="button" class="btn b-o" data-ordzalo="${esc(S.oid)}">${esc((A.UI_TEXT || {}).ordWaitZalo || 'Nhắn Zalo kèm mã đơn')}</button></p>` : ''}`
+        ${live ? `<div class="mup-ok co-wait"><span class="co-spin" aria-hidden="true"></span><span>${S.said ? esc(A.uiTx('coSaid') + ' ' + A.ordWhen()) : esc(A.uiTx('coWait') + ' ' + A.ordWhen())}</span></div>${S.said && A.zaloNo && A.zaloNo() ? `<p><button type="button" class="btn b-o" data-ordzalo="${esc(S.oid)}">${esc((A.UI_TEXT || {}).ordWaitZalo || 'Nhắn Zalo kèm mã đơn')}</button></p>` : ''}`
           : busy ? `<div class="mup-ok co-busy"><span class="co-spin" aria-hidden="true"></span><span>Đang xác nhận thanh toán…</span></div>` : ''}
         ${live ? '' : '<p class="sh-note">Ở bản thật, bạn chuyển khoản qua QR và đơn tự hoàn tất khi trung tâm xác nhận đã nhận tiền. Ở bản demo, bạn bấm nút bên dưới để giả lập đã nhận tiền.</p>'}</section>`;
     };
@@ -501,7 +509,7 @@
         const next = S.step === 0 && A.auth && A.auth.guest ? esc((A.UI_TEXT || {}).coLoginBtn || 'Đăng nhập và thanh toán') : S.step === 0 ? (askPay(O) ? esc((A.UI_TEXT || {}).coAskBtn || 'Nhắn tư vấn viên để đặt mua') : O.total > 0 ? `Thanh toán ${A.money(O.total)}` : O.lines.length ? 'Xác nhận đơn 0đ' : 'Thanh toán') : isOff() ? esc((A.UI_TEXT || {}).ordOffBtn || 'Đặt đơn mới') : S.tok && S.said ? esc((A.UI_TEXT || {}).coHomeBtn || 'Về Trang chủ') : S.tok ? esc((A.UI_TEXT || {}).coPaidBtn || 'Tôi đã chuyển khoản') : 'Tôi đã thanh toán<span class="co-bar-amt"> (mô phỏng)</span>';
         if (S.autoFinish && S.step === 2 && !busy) { busy = true; setTimeout(finishOne, 0); }
         return `${S.tok || livePay() || A.selling() ? '' : demoNote()}${A.afiNote ? ((X) => A.afiPickNote(X) + A.afiNote(X))([...new Set(O.lines.map((l) => (A.findCourse(l.cid) || {}).exam).filter(Boolean))]) : ''}${errs.hold ? `<div class="exp-note warn" role="alert"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>${esc(errs.hold)}</p></div>` : ''}${A.earlyBanner ? A.earlyBanner(true) : ''}<div class="co-grid"><section class="card pad stack co-main">${body}
-          <div class="co-bar"><div class="co-bar-t"><small>${S.step === 0 ? 'Tổng' : 'Số tiền'}</small><b>${A.money(O.total)}</b>${whyOff(O).replace('co-why', 'co-why co-why-bar')}</div><button class="btn b-r" data-nav="1"${busy ? ' disabled' : ''}>${next.replace(/ [\d.]+đ$/, '<span class="co-bar-amt">$&</span>')}</button></div></section>${summary(O)}</div>`;
+          <div class="co-bar"><div class="co-bar-t"><small>${S.step === 0 ? 'Tổng' : due(O) < O.total ? esc(A.uiTx('ordLackK')) : 'Số tiền'}</small><b>${A.money(due(O))}</b>${whyOff(O).replace('co-why', 'co-why co-why-bar')}</div><button class="btn b-r" data-nav="1"${busy ? ' disabled' : ''}>${next.replace(/ [\d.]+đ$/, '<span class="co-bar-amt">$&</span>')}</button></div></section>${summary(O)}</div>`;
       },
       onClick(b) {
         if (b.dataset.nav) {
@@ -586,7 +594,7 @@
       html: () => `<div class="co-grid"><section class="card pad stack co-main">${stepsBar(4)}
         <div class="row co-done" style="justify-content:flex-start;gap:16px;flex-wrap:nowrap">${A.cam('win', 80)}<div><h2 style="font-size:22px">${o.total > 0 ? 'Thanh toán thành công' : 'Đã xác nhận đơn 0đ'}</h2><p class="muted" style="font-size:14px">${o.lines.filter((x) => x.endAt || x.waitTx).map((x) => { /* chờ mở bài: đọc lại từ tài khoản, vì khóa có thể đã mở sau khi mua */ const e = x.waitTx && A.account().items.find((i) => i.cid === x.cid); return e ? Object.assign({}, x, { endAt: +e.end, waitTx: e.wait ? A.endTx(e) : '' }) : x; }).map((x) => x.waitTx ? `${esc(x.bundle ? x.course : 'Khóa ' + x.course)}: hạn <b>${esc(x.waitTx)}</b>` : `${esc(x.k === 'app' ? (x.bundle ? x.course : 'Khóa ' + x.course) : 'Mentor không giới hạn')} dùng đến <b>${A.fmtDate(x.endAt)}</b>`).join(' · ') || 'Gói đã được thêm vào tài khoản của bạn.'}</p></div></div>
         ${o.lines.some((x) => x.giftMentor || x.giftModule || x.mentorMonths) ? `<div class="mup-ok co-gifts"><span>${icon.sparkle(16)} ${[o.lines.some((x) => x.giftMentor) ? 'Quà tặng: ' + (o.lines.find((x) => x.giftMentor) || {}).giftMentor + ' buổi Mentor định hướng (đã cộng vào số buổi Mentor)' : '', A.giftMods() ? A.giftMods() + ' module tự chọn, chọn lúc nào cũng được' : '', A.mentor().pend ? 'Mentor ' + A.mentor().pend + ' tháng chưa bắt đầu, bấm Bắt đầu Mentor khi bạn cần' : ''].filter(Boolean).join('. ')}.</span><span class="row" style="gap:8px">${A.giftMods() ? '<button class="btn btn-sm b-o" data-shop="module">Chọn module</button>' : ''}${A.mentor().pend ? '<button class="btn btn-sm b-r" data-mentorstart>Bắt đầu Mentor</button>' : ''}</span></div>` : ''}
-        <div class="er-kv">${kv('Mã đơn', esc(o.id))}${kv('Ngày mua', A.fmtDate(o.at))}${kv('Người mua', esc(o.buyer.name))}${(o.buyer.email ? kv('Email', esc(o.buyer.email)) : '')}${kv('Phương thức', esc(payName(o.pay)))}${o.promo ? kv('Mã giới thiệu', esc(o.promo)) : ''}</div>
+        <div class="er-kv">${kv('Mã đơn', esc(o.id))}${kv('Ngày mua', A.fmtDate(o.at))}${kv('Người mua', esc(o.buyer.name))}${(o.buyer.email ? kv('Email', esc(o.buyer.email)) : '')}${kv('Đã thanh toán', A.money(o.total))}${kv('Phương thức', esc(payName(o.pay)))}${o.promo ? kv('Mã giới thiệu', esc(o.promo)) : ''}</div>
         ${o.demo ? '<p class="sh-note">Đơn mô phỏng trong bản demo, không có tiền thật được chuyển.</p>' : ''}
         <div class="row er-nav" style="justify-content:flex-start;gap:10px">${app ? `<a class="btn b-r" href="${A.url.course(goC)}">${app.bundle ? 'Vào ' + esc(A.courseName(A.findCourse(goC))) : 'Vào ' + esc(app.course)}</a>` : `<a class="btn b-r" href="#/">Về trang chủ</a>`}<a class="btn b-o" href="${A.url.profile()}">Xem lịch sử mua</a></div></section>
         <aside class="card pad stack co-sum"><h2 style="font-size:18px">Chi tiết</h2><div class="co-lines">${o.lines.map((x) => `<div class="co-line"><div><b>${esc(x.name)}</b><small>${esc(x.sub || '')}</small></div><span>${A.money(x.price)}</span></div>`).join('')}</div>

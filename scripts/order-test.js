@@ -6,7 +6,7 @@ const fs = require('fs'), vm = require('vm'), crypto = require('crypto'), path =
 const ORIGIN = process.env.ORIGIN || 'http://localhost:8765/', KEY = 'test-key-123';
 let fails = 0; const check = (ok, name, info) => { if (!ok) fails++; console.log((ok ? 'ok   ' : 'FAIL ') + name + (!ok && info !== undefined ? '  ·  ' + JSON.stringify(info).slice(0, 400) : '')); };
 const props = { MENTOR_KEY: KEY }, cache = {}, sheets = {};
-const mkSheet = (name) => { const rows = []; return { rows, name, appendRow: (r) => rows.push(r.slice()), setFrozenRows() {}, hideColumns() {}, getLastRow: () => rows.length,
+const mkSheet = (name) => { const rows = []; return { rows, name, appendRow: (r) => rows.push(r.slice()), setFrozenRows() {}, deleteRow: (n) => rows.splice(n - 1, 1), hideColumns() {}, getLastRow: () => rows.length,
   getRange(a, c, nr, nc) { if (typeof a === 'string') return { createTextFinder: (t) => ({ matchEntireCell: () => ({ findNext: () => { const i = rows.findIndex((r) => String(r[0]) === t); return i < 0 ? null : { getRow: () => i + 1 }; } }) }) };
     return { getValues: () => rows.slice(a - 1, a - 1 + nr).map((r) => r.slice(c - 1, c - 1 + nc)), setValues: (v) => { v.forEach((r, i) => { rows[a - 1 + i] = r.slice(); }); } }; } }; };
 const sb = { Date, PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => props[k] || null, setProperty: (k, v) => { props[k] = String(v); }, deleteProperty: (k) => { delete props[k]; } }) },
@@ -16,7 +16,7 @@ const sb = { Date, PropertiesService: { getScriptProperties: () => ({ getPropert
   ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (s) => ({ s, setMimeType() { return this; } }) },
   Utilities: { Charset: { UTF_8: 1 }, DigestAlgorithm: { SHA_256: 1 }, sleep() {}, getUuid: () => crypto.randomUUID(), formatDate: (d) => new Date(d).toISOString(),
     computeDigest: (a, v) => [...crypto.createHash('sha256').update(v).digest()].map((b) => (b > 127 ? b - 256 : b)) }, UrlFetchApp: { fetch() { throw new Error('không gọi mạng'); } } };
-vm.createContext(sb); ['mentor.gs', 'afi.gs', 'order.gs'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(__dirname, 'apps-script', f), 'utf8'), sb));
+vm.createContext(sb); ['mentor.gs', 'afi.gs', 'order.gs', 'hoi.gs'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(__dirname, 'apps-script', f), 'utf8'), sb));
 const gas = (p) => { try { return sb.mentorRoute({ parameter: p }).s; } catch (e) { return JSON.stringify({ ok: false, error: String(e.message) }); } };
 const api = (act, p) => { const o = { action: 'mentor_ord_' + act }; Object.keys(p || {}).forEach((k) => { o[k] = String(p[k]); }); return JSON.parse(gas(o)); };
 const tok = () => crypto.randomBytes(16).toString('hex');
@@ -37,7 +37,22 @@ check(api('drop', { id: 'ABC123', tok: tok() }).error === 'id' && api('drop', { 
 { api('paid', { key: KEY, id: 'ABC123' }); check(api('drop', { id: 'ABC123', tok: T }).o.st === 'paid', 'đơn đã nhận tiền thì đổi đơn không làm mất'); api('back', { key: KEY, id: 'ABC123' }); }
 { const K = { key: KEY, id: 'ABC123' }, g = (x) => api('lack', Object.assign({ got: x }, K)); /* khách chuyển thiếu: số đã nhận nằm ở máy chủ, đơn hủy vẫn giữ để nhớ hoàn tiền */
   check(api('lack', { id: 'ABC123', got: 1 }).error === 'key' && g(-5).error === 'bad' && g('abc').error === 'bad' && g(200000).o.got === 200000 && api('off', K).o.got === 200000 && g(0).o.got === 0 && api('back', K).o.st === 'wait', 'chuyển thiếu: ghi số đã nhận, hủy vẫn giữ, hoàn xong thì xóa');
-  g(5000); check(api('paid', K).o.got === 0 && g(1).error === 'bad' && !('got' in api('get', { id: 'ABC123', tok: T }).o), 'nhận đủ thì xóa ghi chú thiếu; học viên không thấy số này'); api('back', K); }
+  g(5000); check(api('get', { id: 'ABC123', tok: T }).o.got === 5000, 'chuyển thiếu: app của học viên đọc được số trung tâm đã nhận'); check(api('paid', K).o.got === 0 && g(1).error === 'bad' && api('get', { id: 'ABC123', tok: T }).o.got === 0, 'nhận đủ thì xóa ghi chú thiếu'); api('back', K); }
+{ const K = { key: KEY, id: 'ABC123' }, me = () => api('get', { id: 'ABC123', tok: T }).o; /* học viên đọc: thiếu bao nhiêu, đã hủy, đã hoàn; hoàn tiền giữ số, giờ, tên */
+  api('lack', Object.assign({ got: 229000 }, K)); check(me().short === 576000 && me().canceled === false, 'chuyển thiếu: học viên đọc được còn thiếu bao nhiêu', me());
+  check(api('refund', K).error === 'bad' && api('refund', { id: 'ABC123' }).error === 'key', 'đơn chưa hủy hoặc thiếu mật khẩu: không ghi hoàn tiền');
+  api('off', Object.assign({ by: 'Mai', why: 'đặt trùng đơn' }, K)); check(me().canceled && me().why === 'đặt trùng đơn' && !me().short && !me().refunded, 'hủy: học viên đọc canceled và lý do', me());
+  const r = api('refund', Object.assign({ by: 'Hoa' }, K)).o; api('refund', K); const q = api('list', { key: KEY }).list[0];
+  check(r.refunded === 229000 && r.refundBy === 'Hoa' && r.refundAt > 0 && q.refunded === 229000 && q.refundBy === 'Hoa' && !q.got && me().refunded === 229000, 'hoàn tiền: giữ số tiền, giờ, tên; bấm hai lần không cộng dồn', q);
+  api('back', K); check(!me().canceled && !me().why, 'mở lại đơn: thôi báo hủy'); api('drop', { id: 'ABC123', tok: T }); check(me().st === 'off' && !me().canceled, 'học viên tự đổi đơn: không báo trung tâm hủy'); api('back', K); }
+{ const K = { key: KEY, id: 'ABC123' }; /* khách đã chuyển ĐỦ tiền mà đơn phải hủy: khoản hoàn ghi được ngay lúc hủy */
+  const x = api('off', Object.assign({ got: 805000 }, K)).o; check(x.got === 805000 && x.st === 'off' && api('get', { id: 'ABC123', tok: T }).o.got === 805000, 'hủy đơn đã nhận đủ tiền: giữ số phải hoàn', x);
+  check(api('refund', K).o.refunded === 805000 + 229000 && !api('list', K).list[0].got, 'hoàn đủ tiền: ghi số đã hoàn, hết cần hoàn'); api('back', K);
+  check(api('off', Object.assign({ got: 'abc' }, K)).error === 'bad' && api('off', Object.assign({ got: 0 }, K)).o.got === 0, 'hủy đơn: số lạ thì từ chối, 0 là chưa nhận đồng nào'); api('back', K); }
+{ const h = (a, x) => JSON.parse(gas(Object.assign({ action: 'mentor_hoi_' + a }, x))), o = { id: 'r1', where: 'Buổi 1 · Câu 2', key: 'VSTEP_SESSIONS', path: [0, 'parts', 1], link: '#/a" onx="1', ed: '#/soan/khoa-hoc/vstep-b1/0/1/2', reason: 'Đáp án chưa đúng', text: '<b>sai</b>', name: 'An', phone: '0912345678' };
+  check(h('rpadd', { o: JSON.stringify(o) }).ok && h('rpadd', { o: JSON.stringify(o) }).ok && h('rplist', { key: 'sai' }).error === 'key', 'phản ánh: học viên gửi được, đọc cần mật khẩu');
+  const l = h('rplist', { key: KEY }).list; check(l.length === 1 && l[0].link === '' && l[0].ed === o.ed && !/[<>]/.test(l[0].text) && l[0].phone === o.phone, 'phản ánh: không trùng, lọc link lạ và thẻ HTML', l);
+  check(h('rpset', { key: KEY, id: 'r1', st: 'fixed', by: 'Mai' }).r.status === 'fixed' && h('rpset', { key: KEY, id: 'r1', st: 'xx' }).error === 'data' && h('rplist', { key: KEY }).list[0].by === 'Mai' && h('rpdel', { key: KEY, id: 'r1' }).ok && !h('rplist', { key: KEY }).list.length, 'phản ánh: trạng thái chung mọi máy, xóa được'); }
 check(sheets['Don hang'].rows[1][8] === 'Mở QR, chưa báo đã chuyển', 'đơn chỉ mới mở QR: Sheet ghi rõ chưa báo đã chuyển');
 check(api('said', { id: 'ABC123', tok: tok() }).error === 'id' && api('said', { id: 'ABC123', tok: T }).ok && api('list', { key: KEY }).list[0].said > 0, 'học viên báo đã chuyển: cần đúng tok, quản trị thấy giờ báo');
 const row = sheets['Don hang'].rows[1]; check(row[8] === 'Chờ tiền' && !JSON.stringify(row).includes(T), 'Sheet ghi trạng thái chữ, không lưu tok gốc');
@@ -72,6 +87,11 @@ check(api('new', Object.assign({}, base, { id: 'ZZZ999', tok: tok() })).error ==
   const h1 = await p.evaluate(() => ({ the: !!document.querySelector('.od-w'), chua: /chưa mua khóa nào/i.test(document.body.innerText), ma: (document.querySelector('.od-w') || {}).innerText }));
   check(/đã chuyển/i.test(said || '') && h1.the && !h1.chua && /xác nhận/.test(h1.ma || ''), 'bấm Tôi đã chuyển khoản: Trang chủ có thẻ đơn (mã, ai xác nhận), không còn "chưa mua khóa nào"', { said, h1 });
   check(api('list', { key: KEY }).list[0].said > 0, 'quản trị thấy học viên đã báo chuyển');
+  /* Chuyển thiếu: mở lại đơn thì ô số tiền, nút Chép, mã QR, thanh đáy đều là số CÒN THIẾU */
+  { const d = L2.list[0], thieu = 29000; api('lack', { key: KEY, id: d.id, got: d.total - thieu }); await p.evaluate(() => App.ordPoll()); await p.waitForTimeout(1200);
+    const the = await p.evaluate(() => (document.querySelector('.od-w') || {}).innerText); await p.click('[data-ordwait]'); await p.waitForTimeout(800);
+    const m = await p.evaluate(() => ({ chep: document.querySelector('.co-kv [data-copy]').dataset.copy, o: document.querySelector('.co-kv-r').innerText, qr: document.querySelector('.co-qr img').src, luu: document.querySelector('[data-qrsave]').dataset.qrsave, day: document.querySelector('.co-bar b').textContent }));
+    check(/29\.000đ/.test(the || '') && m.chep === '29000' && /29\.000đ/.test(m.o) && /amount=29000\b/.test(m.qr) && m.luu === m.qr && /29\.000đ/.test(m.day), 'chuyển thiếu: xem lại đơn thấy đúng số còn thiếu ở mọi chỗ', { the, m }); await p.evaluate(() => { App.loc.hash = '#/'; }); await p.waitForTimeout(500); }
   api('paid', { key: KEY, id: L2.list[0].id });
   await p.waitForTimeout(9500);
   const done = await p.evaluate(() => ({ hash: App.loc.hash, own: window.App.COURSES.filter((c) => c.exam === 'VSTEP' && c.owned).length }));
@@ -79,9 +99,9 @@ check(api('new', Object.assign({}, base, { id: 'ZZZ999', tok: tok() })).error ==
   /* Đơn bị hủy: app nói rõ, cho đặt đơn mới. Quản trị mở lại đơn cũ rồi nhận tiền: vẫn mở được khóa */
   await p.evaluate(() => window.App.checkout({ cid: 'aptis-b2', plan: 'mo:2' })); await p.waitForTimeout(600); await p.evaluate(() => { const b = document.querySelector('[data-pay="bank"]'); if (b) b.click(); }); await p.waitForTimeout(200); await p.click('.co-bar .btn.b-r'); await p.waitForTimeout(1500);
   const o2 = api('list', { key: KEY }).list.find((x) => x.st === 'wait'); check(!!o2, 'đơn thứ hai vào máy chủ'); if (o2) {
-    api('off', { key: KEY, id: o2.id }); await p.waitForTimeout(9500);
-    const off = await p.evaluate(() => ({ bao: /đã được hủy/.test(document.body.innerText), qr: !!document.querySelector('.co-qr img'), nut: (document.querySelector('.co-bar .btn.b-r') || {}).innerText }));
-    check(off.bao && !off.qr && /Đặt đơn mới/.test(off.nut || ''), 'đơn bị hủy: báo rõ, cất mã QR, có nút Đặt đơn mới', off);
+    api('off', { key: KEY, id: o2.id, why: 'Khách đổi gói' }); await p.waitForTimeout(9500);
+    const off = await p.evaluate(() => ({ tx: document.body.innerText, bao: /đã được hủy/.test(document.body.innerText), qr: !!document.querySelector('.co-qr img'), nut: (document.querySelector('.co-bar .btn.b-r') || {}).innerText }));
+    check(off.bao && /Lý do: Khách đổi gói\./.test(off.tx) && !off.qr && /Đặt đơn mới/.test(off.nut || ''), 'đơn bị hủy: báo rõ, cất mã QR, có nút Đặt đơn mới', off);
     api('back', { key: KEY, id: o2.id }); await p.evaluate(() => { location.hash = '#/'; }); await p.reload(); await p.waitForTimeout(1500); await p.evaluate((x) => { window.App.MENTOR_ROOM.api = x; }, API);
     const k1 = await p.evaluate(() => ({ minh: !!document.querySelector('.od-w') || !!(window.App.ordWaits && window.App.ordWaits().length) || Object.keys(localStorage).filter((k) => /^itts-ord-wait/.test(k)).map((k) => localStorage[k]).join('').length > 5 })); check(k1.minh, 'tải lại trang: đơn đang chờ vẫn còn', k1);
     api('paid', { key: KEY, id: o2.id }); await p.waitForTimeout(12000); const own = await p.evaluate(() => window.App.COURSES.filter((c) => c.exam === 'APTIS' && c.owned).length); check(own >= 1, 'mở lại đơn rồi nhận tiền: khóa tự mở dù học viên đã rời trang thanh toán', own); }

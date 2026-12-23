@@ -21,13 +21,13 @@
   A.GUIDEBOOK = [
       /* ============ SỔ TAY HỌC VIÊN ============ */
       P(H, 'Bắt đầu', 'hoc-thu-dang-nhap', 'Tư vấn lộ trình, trải nghiệm và tạo tài khoản',
-        'Khi chưa đăng nhập, bạn thấy ba mục là Tư vấn lộ trình, Trải nghiệm và Học phí ở thanh phía trên (trên điện thoại là thanh dưới). Vừa mở app, bạn chọn ba câu là thấy lộ trình của mình. Ở mục Tư vấn lộ trình, app hỏi từng câu để gợi ý lộ trình hợp với bạn. Ở mục Trải nghiệm, bạn học thử trước khi mua. Muốn lưu lộ trình và tiến độ, bạn tạo tài khoản miễn phí.', [
+        'Khi chưa đăng nhập, bạn thấy ba mục là Tư vấn lộ trình, Học thử và Học phí ở thanh phía trên (trên điện thoại là thanh dưới). Vừa mở app, bạn chọn ba câu là thấy lộ trình của mình. Ở mục Tư vấn lộ trình, app hỏi từng câu để gợi ý lộ trình hợp với bạn. Ở mục Học thử, bạn học thử trước khi mua. Muốn lưu lộ trình và tiến độ, bạn tạo tài khoản miễn phí.', [
           I('Lộ trình ngay ở màn đầu', 'Màn đầu có thẻ Lộ trình của bạn. Bạn chọn kỳ thi, mức cần đạt và mức đang có, bên dưới hiện các chặng, số tuần và học phí. Giờ học mỗi ngày bạn đổi được ngay tại đó. Bé đồng hành đọc lộ trình cho bạn và mời học thử Buổi 1. Muốn tính theo ngày thi, bạn bấm Tính theo ngày thi của bạn.', 'css:.gx-oroute'),
           I('Mỗi màn một câu', 'Bạn trả lời 5 câu về kỳ thi, mức cần đạt, thời gian cần có chứng chỉ, trình độ hiện tại và giờ học mỗi ngày. Câu đã trả lời hiện thành nút nhỏ phía trên, bạn bấm vào để sửa. Trên máy tính, lộ trình hiện dần ở cột bên phải.', 'css:.gx-qcol'),
           I('Chưa chắc trình độ? Làm bài 10 câu', 'Ở câu hỏi về trình độ, bạn bấm Làm bài 10 câu và làm ngay tại đó. Đề được lấy ngẫu nhiên, không trùng đề bạn đã làm. Khi bạn làm xong, app tự điền trình độ ước lượng.', '2|css:.gx-test'),
           I('Lộ trình của bạn', 'Màn kết quả cho biết bạn cần học bao nhiêu tuần, mỗi chặng mất khoảng bao lâu và có kịp ngày bạn cần không. Bạn học thử được ngay Buổi 1 của chặng đầu, hoặc kéo thanh trượt chọn số tháng để xem giá.', '3|css:.gx-res'),
-          I('Trải nghiệm', 'Mục Trải nghiệm bắt đầu bằng một câu hỏi thật trong buổi học. Phía dưới có Buổi 1 của từng chặng, đề luyện, đề thi thử và các module để bạn làm thử.', '4|css:.gx-thero'),
-          I('Xem app của một bạn đang học', 'Ở Trải nghiệm, bạn bấm Xem thử để dùng app như một học viên mẫu đang học: Trang chủ, sổ câu sai, kết quả thi thử, Hỏi Mentor. Thanh trên cùng ghi Bạn đang dùng thử. Bấm Thoát là về lại, phần bạn làm lúc dùng thử không được giữ.', '4|css:.gx-thu'),
+          I('Học thử', 'Mục Học thử bắt đầu bằng một câu hỏi thật trong buổi học. Phía dưới có Buổi 1 của từng chặng, đề luyện, đề thi thử và các module để bạn làm thử.', '4|css:.gx-thero'),
+          I('Xem app của một bạn đang học', 'Ở Học thử, bạn bấm Xem thử để dùng app như một học viên mẫu đang học: Trang chủ, sổ câu sai, kết quả thi thử, Hỏi Mentor. Thanh trên cùng ghi Bạn đang dùng thử. Bấm Thoát là về lại, phần bạn làm lúc dùng thử không được giữ.', '4|css:.gx-thu'),
           I('Đăng nhập', 'Nút này ở trên cùng bên phải. Nếu đã có tài khoản, bạn đăng nhập bằng số điện thoại và mật khẩu. Sau khi đăng nhập, lộ trình bạn đã tìm hiện ở đầu Trang chủ.', 'css:.chip-login'),
           I('Đăng nhập hoặc tạo tài khoản', 'Bạn chọn một trong hai thẻ để đăng nhập, hoặc tạo tài khoản mới bằng họ tên, số điện thoại và mật khẩu.', '5|css:.lg-seg')
         ], 'Câu trả lời được lưu trên máy của bạn. Lần sau mở app, bạn làm tiếp câu đang dở hoặc xem lại lộ trình.', '#/'),
@@ -268,7 +268,7 @@
           I('Cài đặt và hỗ trợ', 'Gồm danh hiệu, bé đồng hành, giao diện và liên hệ trung tâm. Bạn bấm từng dòng để mở.', 'text:Cài đặt và hỗ trợ'),
           I('Thời hạn', 'Mỗi khóa, gói Mentor còn bao nhiêu ngày, bao nhiêu buổi.', 'text:Tài khoản của tôi'),
           I('Gia hạn', 'Thời hạn mới được cộng tiếp vào thời hạn cũ, gia hạn sớm không mất ngày nào.', 'text:Gia hạn')
-        ], 'Thời hạn được tính từ ngày mua. Riêng khóa đang mở dần (TOEIC) thì tính từ ngày mở đủ bài. Module đã mua là của bạn vĩnh viễn và dùng được khi bạn còn ít nhất một khóa còn hạn.', '#/ho-so'),
+        ], 'Thời hạn được tính từ ngày mua. Riêng khóa đang mở dần (TOEIC) thì tính từ ngày mở đủ bài. Module mua một lần, không phải mua lại, và mở được khi bạn còn ít nhất một khóa còn hạn.', '#/ho-so'),
       P(H, 'Hồ sơ và mua khóa', 'danh-hieu', 'Danh hiệu',
         'Khi học xong một buổi, xong khóa hay đạt điểm thi thử, bạn nhận được danh hiệu. Bạn chọn một danh hiệu để đeo cạnh tên.', [
           I('Danh hiệu đang đeo', 'Hiện cạnh tên bạn ở Hồ sơ và Trang chủ.', 'titles-wear'),
@@ -313,7 +313,7 @@
           I('Đang chờ xử lý', 'Gồm học viên đang chờ Mentor, đơn chưa xác nhận tiền, sự cố, phản ánh, yêu cầu tư vấn và hồ sơ thi. Bạn bấm một dòng để tới đúng chỗ.', 'dash-todo'),
           I('Menu các mục', 'Các mục được xếp theo việc bạn hay làm, từ Hôm nay, Việc cần xử lý, Nội dung học cho tới Bán hàng, Mentor và Cài đặt. Mỗi khóa, mỗi module có một trang riêng. Chấm màu cạnh tên nghĩa là mục đó có thay đổi chưa xuất bản.', 'nav'),
           I('Hướng dẫn', 'Nhóm Hướng dẫn học viên có Tour học viên và Mẹo lần đầu, là những gì học viên thấy trong app. Nhóm Hướng dẫn nhân sự có Hướng dẫn sử dụng, Tour quản trị & Mentor và Sổ tay bằng ảnh bạn đang đọc. Muốn xem hướng dẫn của trang đang mở, bạn bấm nút dấu hỏi trên thanh trên cùng.', 'help'),
-          I('Việc cần xử lý', 'Ở đây có đơn chuyển khoản, yêu cầu tư vấn, phản ánh của học viên, hồ sơ đăng ký thi, sự cố Mentor báo và câu học viên hay vấp. Số đỏ là số việc mới chưa xử lý.', 'm-consults'),
+          I('Việc cần xử lý', 'Ở đây có đơn chuyển khoản, bài học viên nộp, yêu cầu tư vấn, phản ánh của học viên, hồ sơ đăng ký thi, sự cố Mentor báo và câu học viên hay vấp. Số đỏ là số việc mới chưa xử lý.', 'm-consults'),
           I('Tìm nhanh', 'Bạn gõ tên hoặc số điện thoại học viên, mã đơn, một câu hay tên đề để tới thẳng chỗ đó.', 'search'),
           I('Xem trước bản nháp', 'Bạn bật ô này rồi bấm Mở app để xem đúng bản đang sửa.', 'preview'),
           I('Mở app', 'Mở app học viên ở thẻ mới.', 'openapp'),
@@ -323,14 +323,14 @@
       P(Q, 'Làm quen trang quản trị', 'nhap-xuat-ban', 'Lưu nháp, xem trước và xuất bản',
         'Mọi thay đổi đều đi qua ba bước dưới đây. Nếu bạn đã sửa mà học viên chưa thấy, thường là do còn thiếu bước xuất bản.', [
           I('Bước 1: Xem trước', 'Bạn bật Xem trước bản nháp ở thanh trên rồi mở app trên máy này để kiểm tra. Học viên khác chưa bị ảnh hưởng.', 'pub-preview'),
-          I('Bước 2: Gửi đi xuất bản', 'Bạn bấm Tải file để gửi, gửi file cho người phụ trách kỹ thuật đưa lên website, xong thì bấm Đánh dấu đã xuất bản. Trước đó học viên vẫn thấy bản cũ.', 'pub-file'),
+          I('Bước 2: Tải file xuất bản', 'Bạn bấm Tải file xuất bản, gửi file cho người phụ trách kỹ thuật đưa lên website, xong thì bấm Đánh dấu đã xuất bản. Trước đó học viên vẫn thấy bản cũ.', 'pub-file'),
           I('Bước 3: Sao lưu', 'Bản nháp chỉ nằm trong trình duyệt này nên bạn nên tải bản sao lưu sau mỗi buổi làm việc. Khi sang máy khác, bạn chọn Nhập từ file sao lưu.', 'pub-backup'),
           I('Mục có thay đổi', 'Chấm màu trên menu cho biết mục nào đang có bản nháp.', 'm-publish')
         ], 'Khi bạn bấm Lưu thay đổi, nội dung thành bản nháp và chỉ máy này thấy. Học viên thấy sau khi bạn xuất bản.', '#/xuat-ban'),
       P(Q, 'Làm quen trang quản trị', 'gioi-han', 'Giới hạn hiện tại và trang Hướng dẫn sử dụng',
         'Bản hiện tại chưa có máy chủ, bạn đọc kỹ các giới hạn trước khi làm việc thật nhé. Khi quên cách làm một việc, bạn mở Sổ tay công việc.', [
           I('Xem lại tour, hiện lại hướng dẫn', 'Bạn xem lại tour chính ở đây. Khi bàn giao cho người mới, bạn bấm Hiện lại mọi hướng dẫn để mỗi trang chạy hướng dẫn như lần đầu.', 'gd-start'),
-          I('Giới hạn hiện tại', 'Bản nháp, phản ánh và hồ sơ thi chỉ nằm trên trình duyệt đang dùng, và bạn xuất bản bằng cách tải file.', 'gd-limits'),
+          I('Giới hạn hiện tại', 'Bản nháp và hồ sơ thi chỉ nằm trên trình duyệt đang dùng, và bạn xuất bản bằng cách tải file.', 'gd-limits'),
           I('Sổ tay công việc', 'Mỗi việc có các bước, nút Mở trang và Chỉ tôi làm.', 'gd-tasks')
         ], '', '#/huong-dan'),
       P(Q, 'Làm quen trang quản trị', 'trang-sua', 'Trang sửa nội dung: bảng, dòng, ô, trạng thái',
@@ -348,8 +348,8 @@
           I('Sửa câu', 'Bạn điền đề, phương án và lời giải thích, rồi bấm chữ cái để chọn đáp án đúng. Câu nào thiếu thông tin sẽ có cảnh báo màu đỏ.', '2|st-form'),
           I('Xem trước như học viên', 'Khung bên phải chạy đúng app của học viên, bạn sửa tới đâu là thấy tới đó.', '2|st-pv'),
           I('Tự lưu nháp, Hoàn tác', 'Trình soạn tự lưu nháp. Nếu lỡ tay, bạn bấm Hoàn tác (Ctrl+Z).', '2|st-status'),
-          I('Xuất bản', 'Khi không còn lỗi, bạn bấm Xuất bản.', '2|st-publish')
-        ], 'Bấm số lỗi cạnh nút Xuất bản để nhảy tới từng câu còn thiếu.', '#/soan/khoa-hoc'),
+          I('Tải file xuất bản', 'Khi không còn lỗi, bạn bấm đây để tải file và gửi cho người phụ trách kỹ thuật.', '2|st-publish')
+        ], 'Bấm số lỗi cạnh nút Tải file xuất bản để nhảy tới từng câu còn thiếu.', '#/soan/khoa-hoc'),
       P(Q, 'Soạn nội dung', 'dan-handout', 'Dán nhanh cả bài từ handout Word, Excel',
         'Khi đã có handout và muốn đưa vào app thay vì gõ từng câu.', [
           I('Mở đúng phần', 'Trong trình soạn chọn buổi và phần cần thêm.', '1|st-tree'),
@@ -425,7 +425,7 @@
         'Mỗi ngày, khi menu Phản ánh có số đỏ.', [
           I('Lọc theo trạng thái', 'Mặc định hiện phản ánh Mới.', 'rp-filter'),
           I('Bảng phản ánh', 'Mỗi dòng ghi chỗ học viên gặp lỗi và lời mô tả. Nút Sửa câu này mở đúng câu đó trong trình soạn.', 'rp-table'),
-          I('Đổi trạng thái', 'Sửa xong, bạn chọn Đã sửa. Nếu phản ánh không đúng, bạn chọn Bỏ qua.', 'css:.qtr-tbl select, td select')
+          I('Đổi trạng thái', 'Sửa xong, bạn chọn Đã sửa, hoặc bấm Đã sửa ở lời phản ánh ghim đầu trình soạn. Trạng thái dùng chung cho mọi máy quản trị. Nếu phản ánh không đúng, bạn chọn Bỏ qua.', 'css:.qtr-tbl select, td select')
         ], 'Nhớ xuất bản để học viên thấy bản đã sửa.', '#/phan-anh'),
       P(Q, 'Học viên và kỳ thi', 'ho-so-thi', 'Xử lý hồ sơ đăng ký thi',
         'Khi học viên nhắn Zalo nhờ đăng ký thi (menu có số đỏ).', [

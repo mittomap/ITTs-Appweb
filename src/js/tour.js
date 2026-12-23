@@ -398,6 +398,7 @@
     return usable(steps(pg)).length ? 'all' : null;
   };
   A.tourPlan = plan;
+  A.tourWait = () => { if (A.ordSaid && A.ordSaid()) return true; if (A.ordOffs && A.ordOffs().length) return true; const S = A.store.get(), o = (S.orders || [])[0]; return !!(o && Date.now() - (+o.at || 0) < 2 * 864e5 && !Object.values(S.lessons || {}).some((L) => Object.values((L && L.parts) || {}).some((p) => p && p.res && Object.keys(p.res).length))); };
   const CHUA = '.mp-login, .mp-boot';
   let tapAt = 0; if (ADM) ['pointerdown', 'keydown'].forEach((k) => addEventListener(k, () => { tapAt = Date.now(); }, true));
   const auto = () => {
@@ -405,9 +406,13 @@
     if (root || !pg) return;
     if ((MP || ADM) && document.querySelector(CHUA)) return; /* Cổng Mentor, trang quản trị: chưa đăng nhập thì chưa chạy tour */
     if (!ADM && !MP && !force && A.auth && A.auth.guest) return; /* khách (chưa đăng nhập): màn khách gọn, không tự chạy tour; đăng nhập rồi mới chạy */
+    /* Đơn đang chờ xác nhận hoặc vừa mua (2 ngày) mà chưa học bài nào: để học viên lo xong đơn, vào học rồi tour mới chạy */
+    if (!ADM && !MP && !force && A.tourWait && A.tourWait()) return;
     if (navigator.webdriver && !Q.has('tour')) return;
     const t0 = Date.now();
     setTimeout(() => {
+      if (ADM && !force && (/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '') || document.querySelector('#oda-key'))) return; /* đang gõ, hoặc trang còn hỏi mật khẩu máy chủ: để người dùng làm xong đã */
+      if (MP && !force && A.mq && A.mq.hoursNow && A.mq.hoursNow()) return; /* đang giờ trực: không che nút Vào trực, hướng dẫn để ngoài giờ hoặc bấm nút Hướng dẫn */
       if (ADM && !force && tapAt > t0) return; /* người dùng đã bắt tay làm: không chen ngang, lần mở sau mới chạy */
       if (root || pageNow() !== pg || ((MP || ADM) && document.querySelector(CHUA)) || document.querySelector('.dlg-back') || document.body.classList.contains('adm-drawer-on') || document.querySelector('.st-modal') || picking) return;
       const how = force ? 'all' : plan(pg); if (!how) return;
@@ -517,11 +522,11 @@
   const pinH = {};
   const hintOf = (id) => (Array.isArray(A.HINTS) ? A.HINTS : []).find((h) => h && h.id === id && h.on !== false && h.text);
   A.hintSay = (ids, key, phan) => { /* phan: tên phần đang mở, để lời của bé gọi đúng tên ghi trên màn */
-    const S = seenH();
+    const S = Object.assign(seenH(), (A.store && A.store.get().hs) || {}); /* đã xem thì đi theo tài khoản, đổi máy không hiện lại */
     for (const id of ids) {
       const h = hintOf(id); if (!h) continue;
       if (S[id] && pinH[id] !== key) continue;
-      if (!S[id]) { S[id] = 1; localStorage.setItem(HS, JSON.stringify(S)); pinH[id] = key; }
+      if (!S[id]) { S[id] = 1; localStorage.setItem(HS, JSON.stringify(S)); if (A.store) { const st = A.store.get(); (st.hs = st.hs || {})[id] = 1; A.store.save(); } pinH[id] = key; }
       return `<div class="bd-say hint-say" data-hint-box="${A.esc(id)}">${A.cam ? A.cam('hi', 40) : ''}<p>${A.buddyName ? A.buddyName() + ': ' : ''}<b>Lần đầu gặp ${A.esc(phan && /^part:/.test(id) ? 'phần ' + phan : h.name)}.</b> ${A.esc(fill(h.text))}</p><button type="button" class="btn btn-sm b-o" data-hint-ok="${A.esc(id)}">Đã hiểu</button></div>`;
     }
     return '';

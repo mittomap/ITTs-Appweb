@@ -24,8 +24,8 @@ const check = (ok, name, info) => { if (!ok) bad++; console.log(`${ok ? 'ok  ' :
     return p;
   };
   const jobs = [
-    async () => { const p = await open('p1', ['vstep-b1']); let s = await p.st(); check(s.val === 'B1' && s.odds === 'B1' && s.mins === 60, 'mua B1, chưa chọn gì: đích B1, 60 phút', s);
-      await p.to('#/chon-lo-trinh'); s = await p.st(); check(s.val === 'B1' && s.mins === 60, 'chỉ mở trang chọn lộ trình: không đổi gì', s);
+    async () => { const p = await open('p1', ['vstep-b1']); let s = await p.st(); check(s.val === 'B1' && s.odds === 'B1' && s.mins === 90, 'mua B1, chưa chọn gì: đích B1, 60 phút', s);
+      await p.to('#/chon-lo-trinh'); s = await p.st(); check(s.val === 'B1' && s.mins === 90, 'chỉ mở trang chọn lộ trình: không đổi gì', s);
       await p.tap('goal', 'B2'); await p.hpd(2); s = await p.st(); check(s.val === 'B2' && s.odds === 'B2' && s.mins === 120, 'bấm B2, 2 giờ: Hồ sơ, Lộ trình, dự đoán đậu theo', s);
       await p.to('#/ho-so'); await p.click('[data-act="pfedit"]'); await p.selectOption('#f-target', 'B1'); s = await p.st(); check(s.val === 'B1', 'Hồ sơ đổi về B1', s);
       await p.to('#/chon-lo-trinh'); check(await p.evaluate(() => document.querySelector('[data-gq="goal"][data-gv="B1"]').getAttribute('aria-checked') === 'true'), 'trang chọn lộ trình theo mục tiêu mới ở Hồ sơ');

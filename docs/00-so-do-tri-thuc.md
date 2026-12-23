@@ -22,7 +22,7 @@
 | Hỏi Mentor, Zoom, Cổng Mentor, ca trực, `mentor.gs` | `docs/luong/hoi-mentor.md` |
 | **Tài trợ, affiliate, câu lạc bộ**: quản lý, lấy mã, trang nhập mã ở **repo web** `docs/luong/tai-tro.md`; phần app (tạo tài khoản, mở khóa bằng mã) | `docs/luong/afi.md` |
 | **Tài liệu thầy gửi, bài thầy giao**, nộp bài, chấm điểm cuối buổi, `bai.gs` | `docs/luong/bai-nop.md` |
-| **Trợ lý bé**, bấm bé để hỏi, Thư viện kiến thức trợ lý, câu chưa trả lời được, `hoi.gs` | `docs/luong/tro-ly-be.md` |
+| **Trợ lý bé**, bấm bé để hỏi, Thư viện kiến thức trợ lý, câu chưa trả lời được, `hoi.gs` (giữ cả phản ánh lỗi nội dung) | `docs/luong/tro-ly-be.md` |
 | Trang quản trị app, trình soạn, nhập Word / Excel, nháp, xuất bản, sửa trực tiếp | `docs/luong/quan-tri.md` |
 | Khung app, menu, URL, đăng nhập, Trang chủ người đã mua, Hồ sơ, Tiến độ, bé, tour, Sổ tay, danh hiệu, Đăng ký thi, build, test, CI, **tìm một file để ở đâu** | `docs/luong/nen-chung.md` |
 | Web giới thiệu có phải sửa theo không | `docs/luong/lien-ket-web.md` |
@@ -76,6 +76,7 @@ Docs riêng của luồng ghi ở cuối file luồng.
 | Mọi việc giao diện (app, admin, Cổng Mentor) | docs/10 (nguyên tắc), docs/09 (cách audit, `float-audit.js`) |
 | Viết, sửa chữ (app, admin, tour, Sổ tay) | **docs/12 (cách viết câu chữ, bảng câu cũ / câu mới)**, docs/10 mục 19 (giọng văn) + `docs/giong-van.md` của repo web; xong chạy `cau-chu-test.js`, `chu-cu.js` |
 | Làm ô "Soạn bài trước khi nói" (đặc tả cho dev OLMS) | docs/13-soan-bai-truoc-khi-noi.md |
+| Chấm điểm giao diện, trải nghiệm theo 10 hạng mục | docs/15-thang-cham.md (thang, cách chấm, bảng điểm từng vòng); đóng vai: `scripts/dong-vai.js`, docs/14 |
 | Biết ngày nào đổi gì, việc gì còn dở (cuối ngày làm việc ghi thêm) | docs/nhat-ky.md |
 | Tìm một tính năng đã làm, lý do, file | docs/02 (`grep -n` theo tên tính năng) |
 | Build, test, đẩy, artifact, CI, sự cố trang trắng, `localStorage` | docs/03 (mục 3, 4, 5, 5a, 8, 9) |
