@@ -1520,3 +1520,13 @@ Tên theo biên bản họp 21/12/2026, anh duyệt áp dụng 23/12. Thay bộ 
 - **Trang chặng:** khách đã có lộ trình thì có nút mua đúng số tháng. Nút học thử là nút chính.
 - **Lời mời xem hướng dẫn:** chỉ ở Trang chủ, rời trang là cất.
 - **Quản trị:** lịch sử ghi tên người (tên đã nhập ở đơn chuyển khoản), giá trị cũ và mới (3 chỗ đầu). Lưu xong có nút Quay về bản trước ngay trong thông báo. Tải lại đơn thì xóa ô tìm. Tìm "quên mật khẩu" ra đúng chỗ đầu tiên. Cổng Mentor: phòng lỗi thì có nút Báo sự cố; tạm nghỉ ghi "đang tạm nghỉ".
+
+## Sửa sau vòng chấm 9 (23/12/2026)
+
+- **Bỏ trống câu trong buổi học:** câu chưa làm không mở đáp án, lời giải, chỗ tô trong bài cho tới khi làm nốt (`giau` ở `A.qt.body`, qt.js).
+- **Nộp thi thử:** phần Viết, Nói dùng hộp `A.hoiNop` (util.js), nói rõ bài nào thiếu từ, còn mấy câu chưa nói (`D.noi`). Không còn nút đổi chữ thành "Bấm lần nữa để nộp".
+- **Nhận xét sau thi thử:** "Sai nhiều nhất ở" chỉ đếm câu đã làm.
+- **Lời hẹn Mentor:** gửi lúc ca còn từ 30 phút thì hẹn trước giờ hết ca, còn lại hẹn ca sau (`A.mq.askTxt`, khớp `askLate`).
+- **Thanh toán trên điện thoại:** cất thanh trang dưới đáy để thanh Tổng đứng một mình; bỏ thông báo nổi sau "Tôi đã chuyển khoản" vì thẻ đơn đã nói.
+- **Số ngày tới ngày thi** ghi kèm tên kỳ thi. Ô trống trong câu điền từ được đếm cạnh nút Kiểm tra.
+- **Quản trị:** giá lệch hơn 30% thì hỏi lại trước khi lưu (`giaLech`); bảng giá ghi rõ bản nháp và giá học viên đang thấy; Tổng quan có nhóm Việc hay gặp (`VIEC`), ô tìm cũng nhận các cách gọi đó; bấm Đã sửa khi chưa sửa gì thì hỏi lại; phản ánh chưa có trên máy chủ ghi "Chỉ trên máy này".

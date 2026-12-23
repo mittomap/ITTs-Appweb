@@ -4999,6 +4999,10 @@ p.ls-ans0{font-size:14px;text-decoration:none}
   .hz:not(.hz-r) .hz-t{padding-right:84px}
   .hz:not(.hz-r) .hz-k{padding-right:88px}
 }}
+
+/* Màn thanh toán trên điện thoại: thanh Tổng + nút trả tiền đứng một mình, cất thanh trang dưới đáy (nút lùi ở đầu trang) */
+@media (max-width:1023px){.shell:has(.co-bar) .tabbar{display:none}.shell:has(.co-bar){--tabh:0px}}
+@media (max-width:759px){.hist b small{white-space:normal}}
 /* Thẻ mục tiêu gọn (trang Khóa học, 23/12/2026, anh: "làm gọn lại, ko nhất thiết phải bự"): tiêu đề một dòng cỡ vừa, bậc thang thấp, đường buổi một đoạn ngắn (A.hzRoad win), không dòng tên buổi */
 .hz-g .hz-t{font-size:clamp(20px,2.6cqi,26px);line-height:1.25}
 .hz-g .hz-tx{padding-top:20px;padding-bottom:8px}

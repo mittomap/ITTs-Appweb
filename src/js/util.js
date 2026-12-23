@@ -150,6 +150,8 @@ window.App = window.App || {};
   };
   /* Hộp hỏi khi còn câu trống, dùng chung cho buổi học và đề luyện: trả true nếu vẫn chấm, nộp */
   A.hoiTrong = (ds, ok) => A.dialog({ title: A.esc(A.uiTx('lsTrongT', { n: ds.length })), html: `<p class="muted">${A.esc(A.uiTx('lsTrongX', { ds: ds.length > 12 ? ds.slice(0, 12).join(', ') + '…' : ds.join(', ') }).replace('….', '…'))}</p>`, ok: A.esc(A.uiTx('lsTrongNo')), cancel: A.esc(ok), cancelV: 'cham', cls: 'dlg-dam' }).then((v) => v === 'cham');
+  /* Hộp hỏi trước khi nộp phần Viết, Nói của đề thi thử: thieu = các dòng còn thiếu; trả true nếu vẫn nộp */
+  A.hoiNop = (ten, thieu) => A.dialog({ title: A.esc(A.uiTx('nopT', { ten })), html: `<p class="muted">${thieu.concat(A.uiTx('nopX')).map(A.esc).join('<br>')}</p>`, ok: A.esc(A.uiTx('nopNo')), cancel: A.esc(A.uiTx('lsTrongNop')), cancelV: 'nop', cls: 'dlg-dam' }).then((v) => v === 'nop');
   A.lessonIsEntry = (p) => !!p && /kiểm tra đầu (vào|khóa|khoá)/i.test((p.name || '') + ' ' + (p.title || '')); /* khóa / khoá: hai kiểu bỏ dấu cùng có trong dữ liệu */
   /* Khóa chặng ngay dưới, cùng kỳ thi (gợi ý khi bài kiểm tra đầu khóa đúng chưa tới nửa) */
   A.lowerCourse = (cid) => { const LV = ['A1', 'A2', 'B1', 'B2', 'C1'], c = A.findCourse(cid), lv = (x) => LV.indexOf(String(x.target || '').slice(0, 2)); return (c && (A.COURSES || []).filter((x) => x.exam === c.exam && !x.altOf && lv(x) >= 0 && lv(x) < lv(c) && !/ct$|ft$/.test(x.id)).sort((a, b) => lv(b) - lv(a))[0]) || null; };

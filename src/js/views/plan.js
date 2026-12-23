@@ -59,6 +59,7 @@
   /* Thứ tự đề luyện: kỹ năng yếu trước (xoay vòng các kỹ năng), trong mỗi kỹ năng ưu tiên độ khó gần mục tiêu */
   /* Lộ trình theo khóa của chính học viên (buổi của khóa đang học); đề VSTEP chỉ xếp khi học viên có VSTEP (A.myExams) */
   /* Các chặng tính vào mục tiêu: A.goalLegs (views/pages.js), chung với trang Khóa học */
+  const tenThi = () => { const c = A.findCourse(A.myCourse()); return c && c.exam ? ' ' + A.esc(c.exam) : ''; }; /* học từ hai kỳ thi trở lên: số ngày phải nói là kỳ nào */
   const legs = () => { const my = A.myCourse(), c = my && A.findCourse(my); if (!c) return []; const L = A.goalLegs(c.exam).L.map((x) => x.id); return L.length ? L : [my]; };
   const MS = () => (A.myCourse() ? [].concat(...legs().map((id) => A.sessionsOf(id))) : A.sessionsOf(A.MAIN_COURSE).slice(0, Math.max(0, A.rule('trialSes')))); /* chưa mua khóa: chỉ các buổi học thử */
   const soonN = () => (A.myCourse() ? legs().reduce((n, id) => n + Math.max(0, A.courseTotalN(A.findCourse(id)) - A.sessionsOf(id).length), 0) : 0); /* buổi trong lộ trình nhưng bài chưa mở trên app */
@@ -207,7 +208,7 @@
     if (days == null) return `<section class="card pad pl-cta" data-tour-at="today">${cam('hi', 64)}<div><div class="eyebrow">Lộ trình đến ngày thi</div><h3>Đặt ngày thi để có lộ trình học riêng</h3><p class="muted">App chia sẵn việc cần làm mỗi ngày cho đến hôm thi, gồm buổi học, đề luyện cho kỹ năng còn yếu và thi thử. Nếu bạn lỡ một hôm, việc hôm đó được dời sang hôm sau.</p></div><a class="btn b-r" href="#/lo-trinh">Lập lộ trình ${icon.next(16)}</a></section>`;
     if (days === 0) return `<section class="card pad pl-cta" data-tour-at="today">${cam('happy', 64)}<div><div class="eyebrow">Hôm nay thi</div><h3>Chúc bạn thi thật tốt!</h3><p class="muted">Bạn nhớ ăn sáng, mang giấy tờ tùy thân và đến sớm 30 phút nhé. Bạn đã chuẩn bị rồi, tự tin lên!</p></div></section>`;
     const T = todayTasks(), n = T.filter(isDone).length, all = n === T.length;
-    return `<section class="card pad pl-home" data-tour-at="today"><a class="pl-count" href="#/lo-trinh" aria-label="${days} ngày đến ngày thi, xem lộ trình"><b>${days}</b><small>ngày đến <br>ngày thi</small></a>
+    return `<section class="card pad pl-home" data-tour-at="today"><a class="pl-count" href="#/lo-trinh" aria-label="${days} ngày đến ngày thi${tenThi()}, xem lộ trình"><b>${days}</b><small>ngày đến <br>${tenThi() ? 'thi' + tenThi() : 'ngày thi'}</small></a>
       <div class="pl-today"><div class="row"><div><div class="eyebrow">Hôm nay · ${short(parse(A.today()))}</div><h3>${all ? 'Xong hết việc hôm nay rồi!' : `Việc hôm nay (${n}/${T.length})`}</h3></div><a class="btn b-link" href="#/lo-trinh">Xem cả lộ trình ›</a></div>
       ${lateNote()}<ul class="pl-list">${T.map((t) => taskRow(t, true)).join('')}</ul>${missNote()}</div>${oddsBlock()}</section>`;
   };
@@ -278,7 +279,7 @@
       const xc = legs().find((id) => A.courseAccess(id) === 'exp'), expNote = xc ? `<p class="pl-warn pl-exp">${icon.clock(15)}<span>${esc(A.uiTx('plExp', { khoa: A.courseName(A.findCourse(xc)) }))}</span><button class="btn btn-sm b-o" data-checkout="${esc(xc)}">${esc(A.uiTx('plExpBtn'))}</button></p>` : '';
       const week = fut.days.slice(0, 7);
       const dayCard = (o) => `<li class="pl-day${o.rest ? ' rest' : ''}"><div class="pl-dh"><b>${short(o.d)}</b><small>${hm(o.keys.map(task).filter(Boolean).reduce((s, t) => s + t.mins, 0))}</small></div><ul>${o.keys.map(task).filter(Boolean).filter((t) => t.kind !== 'quick').map((t) => `<li><span class="pl-dot k-${t.kind}"></span>${esc(t.title)}</li>`).join('') || '<li class="muted">Luyện nhanh 5 phút</li>'}</ul></li>`;
-      return `<section class="pl-hero card pad"><div class="pl-count big"><b>${days}</b><small>ngày đến ngày thi</small></div>
+      return `<section class="pl-hero card pad"><div class="pl-count big"><b>${days}</b><small>ngày đến ngày thi${tenThi()}</small></div>
           <div class="pl-sum"><div class="eyebrow">Thi ngày ${full(exam)} · Mục tiêu ${esc((A.targetField().label ? A.targetField().label + ' ' : '') + (legs().length ? A.goalLegs(A.findCourse(A.myCourse()).exam).goal : A.targetField().val))}</div><h2>Còn ${sesLeft} buổi học${soonN() ? ` (thêm ${soonN()} buổi sắp mở)` : ''}${mkLeft ? `, ${mkLeft} đề thi thử` : ''}</h2>${expNote || lackNote + status}${paceNote}${A.lessonMins(A.myCourse() || A.MAIN_COURSE) <= SM() * 0.75 ? `<p class="muted pl-app">${U('plApp', { gio: hm(SM()) })}</p>` : ''}</div>${cam(sesOver ? 'think' : 'happy', 84)}</section>
         ${need ? A.startAsk(ex0) : phases(pj)}
         <section class="card pad stack"><div class="row"><div><div class="eyebrow">Hôm nay · ${short(td)}</div><h2 style="font-size:20px">${n === T.length ? 'Xong hết việc hôm nay rồi!' : `Việc hôm nay (${n}/${T.length})`}</h2></div>${n === T.length ? cam('happy', 48) : ''}</div>

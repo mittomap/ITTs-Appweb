@@ -264,6 +264,7 @@
       if (q.kind === 'passage') { const n = cauTrong(q).length; return n ? UT('lsLeft', 'Còn {n} câu chưa làm').replace('{n}', n) : ''; }
       if (q.kind === 'seq' || (q.kind === 'order' && q.bank && !(q.dist || []).length)) { const n = q.kind === 'seq' ? q.items.length - (QX().sel || []).length : q.bank.length - G.sel.length; return n ? UT('lsCanXep', 'Còn {n} mảnh chưa xếp').replace('{n}', n) : ''; }
       if (canCheck(q)) return '';
+      if (['fill', 'dd'].includes(q.kind)) { const n = (q.blanks || []).filter((b, i) => String((QX().vals || [])[i] == null ? '' : QX().vals[i]).trim() === '').length; if (n) return UT('lsCanDien', 'Còn {n} ô chưa điền').replace('{n}', n); }
       if (q.kind === 'cards') return UT('lsCanLat', 'Còn {n} thẻ chưa lật').replace('{n}', q.items.length - G.flipped.length);
       if (q.kind === 'write') return UT('lsCanViet', 'Viết từ {n} từ là nộp được').replace('{n}', wMin(q));
       if (q.kind === 'speak' || q.kind === 'pic') return UT('lsCanNoi', 'Bấm ghi âm và nói để xem bài mẫu');
@@ -299,7 +300,7 @@
     function body(q) {
       const c = G.checked;
       if (q.kind === 'tvideo') return A.qt.body(q, QX(), { checked: c });
-      if (q.kind === 'passage') return A.qt.body(q, QX(), { checked: c, noTitle: true, key: 'ls:' + sid + ':' + L.part + ':' + PS(L.part).qi });
+      if (q.kind === 'passage') return A.qt.body(q, QX(), { checked: c, giau: c && (G.bo > 0 || boTrong(q, A.qt.partial(q, QX())) > 0), noTitle: true, key: 'ls:' + sid + ':' + L.part + ':' + PS(L.part).qi });
       if (QT(q.kind)) return `<div class="q-body">${q.audio && q.kind !== 'ar' && !XT(q).ownsAudio ? audioBox(q.audio, 'Đoạn ghi âm') : ''}${A.qt.body(q, QX(), { checked: c, main: true, sn: SN(q) ? A.sn.html(SN(q)) : '', again: G.wrote })}</div>`;
       if (q.kind === 'mc') {
         let pre = '';
@@ -408,7 +409,7 @@
       }
       /* Bỏ trống từ nửa bài trở lên: chưa phải làm sai, nói số câu còn thiếu và mời làm lại */
       const bo = boTrong(q, pp);
-      if (bo) return `<div class="fb-bar some bo"><div class="m">${cam('think')}<div><strong>${esc(((A.UI_TEXT || {}).tvSkipN || 'Còn {n} câu chưa làm.').replace('{n}', bo).replace(/\.$/, ''))}${mat}</strong><p>Bạn đúng <b>${pp.right}/${pp.total}</b> câu. ${esc(UT('lsSkipX', 'Câu để trống tính là chưa đúng.'))}</p></div></div><button class="btn b-r" data-act="lamnot">${esc(UT('lsLamNot', 'Làm nốt {n} câu').replace('{n}', bo))}</button><button class="btn b-o" data-act="next">Tiếp tục</button></div>`;
+      if (bo) return `<div class="fb-bar some bo"><div class="m">${cam('think')}<div><strong>${esc(((A.UI_TEXT || {}).tvSkipN || 'Còn {n} câu chưa làm.').replace('{n}', bo).replace(/\.$/, ''))}${mat}</strong><p>Bạn đúng <b>${pp.right}/${pp.total}</b> câu. ${esc(UT('lsSkipX', 'Làm nốt rồi xem đáp án các câu này nhé.'))}</p></div></div><button class="btn b-r" data-act="lamnot">${esc(UT('lsLamNot', 'Làm nốt {n} câu').replace('{n}', bo))}</button><button class="btn b-o" data-act="next">Tiếp tục</button></div>`;
       const one = q.kind === 'passage' && pp && pp.total === 1 ? A.qt.raw(q, QX()) : null;
       if (pp) return `<div class="fb-bar no"><div class="m">${cam('sad')}<div><strong>${A.line('no', ps.qi)}${mat}</strong><p>${pp.skip && pp.total > 1 ? esc(A.uiTx('lsSaiCon', { sai: pp.total - pp.right - pp.skip, con: pp.skip })) + ' ' : one && one.n < 2 ? '' : `Bạn đúng <b>${one ? one.r + '/' + one.n : pp.right + '/' + pp.total}</b> ${dv(q)}. `}${XT(q).k ? esc((A.UI_TEXT || {}).qxFix || 'Đáp án đúng nằm ngay cạnh chỗ sai.') : 'Lời giải từng câu nằm ở trên.'}${q.ex ? ' ' + esc(q.ex) : ''}</p><p class="bd-tease">${A.line(...(G.lost && ps.hearts <= 0 ? ['cry', 0] : ['tease', ps.qi + 1]))}</p></div></div>${lai}<button class="btn b-r" data-act="next">Tiếp tục</button></div>`;
       const ans = esc(ex1); if (q.kind === 'match') return `<div class="fb-bar no"><div class="m">${cam('sad')}<div><strong>${A.line('no', ps.qi)}${mat}</strong><p>${esc(UT('lsMatchNo', 'Chưa cặp nào đúng. Cặp đúng ghi ngay dưới từng câu.'))} ${ans}</p></div></div>${lai}<button class="btn b-r" data-act="next">Tiếp tục</button></div>`;
