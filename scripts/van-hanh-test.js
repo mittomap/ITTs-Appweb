@@ -25,9 +25,9 @@ let fail = 0; const check = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') +
     check(r.my === 'vstep-b1' && r.goal === 'B1' && r.legs.join() === 'vstep-b1', 'mua để đạt B1 từ A2: học chặng A2-B1, mục tiêu vẫn là B1', r);
     r = await mua('VSTEP', 'B2', 'A1', 1); check(r.my === 'vstep-a2' && r.legs[0] === 'vstep-a2' && r.goal === 'B2', 'mất gốc muốn B2: bắt đầu từ chặng A1-A2', r);
     r = await mua('VSTEP', 'B2', 'B1', 1); check(r.my === 'vstep-b2' && r.legs.join() === 'vstep-b2', 'đã có B1 muốn B2: không bắt học lại từ A2', r);
-    /* APTIS gấp: tư vấn chọn nhịp nhanh 16 buổi thì mua xong Lộ trình cũng 16 buổi và kịp ngày thi (vòng chấm 6: tư vấn "7 tuần, vừa kịp", mua xong ra 24 buổi, thiếu 6 buổi) */
+    /* APTIS gấp: khách chọn tốc độ Nhanh 16 buổi thì mua xong Lộ trình cũng 16 buổi và kịp ngày thi (vòng chấm 6: tư vấn "7 tuần, vừa kịp", mua xong ra 24 buổi, thiếu 6 buổi) */
     r = await p.evaluate(() => { const A = App, st = A.store.get(); st.account = { v2: 1, v3: 1, items: [] }; st.profile.starts = null; st.lessons = {}; A.COURSES.forEach((c) => { c.owned = false; });
-      const ngay = A.dayKey(new Date(Date.now() + 61 * 864e5)); A.goalState.set({ exam: 'APTIS', goal: 'B1', now: 'A2', nowMode: 'self', hpd: 1, whenMode: 'date', date: ngay }); st.plan = { mins: 60 };
+      const ngay = A.dayKey(new Date(Date.now() + 61 * 864e5)); A.goalState.set({ exam: 'APTIS', goal: 'B1', now: 'A2', nowMode: 'self', hpd: 1, whenMode: 'date', date: ngay, pace: 'fast' }); st.plan = { mins: 60 };
       const G = A.goalRun(A.goalState.get ? Object.assign({}, A.goalState.get()) : {}), tv = A.goalState.run(A.goalState.get()).courses.map((c) => c.id), O = A.orderCalc({ items: [{ cid: 'aptis-b1', plan: 'mo:2' }] }), ids = O.lines[0].cids;
       const raw = A.startFast('APTIS') || A.startFrom('APTIS'); ids.forEach((id) => { st.account.items.push({ name: id, cid: id, kind: 'Khóa học', at: Date.now(), months: 2, bundle: 'APTIS', price: 1, paid: 1 }); A.findCourse(id).owned = true; }); st.ownedCourses = ids; A.startAdopt('APTIS', raw); st.profile.examDate = ngay; A.store.save();
       return { tv, my: A.myCourse(), legs: A.goalLegs('APTIS').L.map((x) => x.id), ids, ten: A.courseName(A.findCourse(raw)) }; });
