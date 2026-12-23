@@ -4,8 +4,12 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 23/12/2026
 
+<<<<<<< HEAD
 - Thêm tiếng báo đúng, sai ở mọi chỗ chấm từng câu, có công tắc tắt. docs/02.
 - Mục cuối buổi học đổi tên theo thứ có bên trong (Bài tập và tài liệu, không thì Tự đánh giá), còn bài chưa nộp thì không hiện đã xong. Bài video đếm đủ số câu. `docs/luong/bai-nop.md`.
+=======
+- **Ba tốc độ học** Bình thường, Nhanh, Cấp tốc theo biên bản 21/12: hỏi khách và học viên, chỉ hiện tốc độ đã có chương trình, hỏi điểm đầu vào trước khi nhận. docs/02 mục cuối.
+>>>>>>> origin/main
 
 ## 22/12/2026 (tới sáng 23/12)
 
