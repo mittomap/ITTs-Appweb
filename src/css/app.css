@@ -3477,7 +3477,7 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .gl-paskb{display:flex;flex-wrap:wrap;gap:8px}
 .gx-pask{background:var(--soft2);border-radius:14px;padding:14px 16px;margin:12px 0 0}.gx-pask p{margin:0 0 12px}.gx-pask b{display:block;font-size:16px;margin-bottom:2px}
 .gx-route>.gx-big{display:block}
-.gx-psug{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--soft2);border-radius:14px;padding:12px 14px;margin:10px 0 14px;font-size:14px}.gx-psug p{margin:0;flex:1 1 220px}
+.gx-minb{margin:0 0 14px}.gl-minb{margin:12px 0}.gl-opts .sh-best{align-self:flex-start;margin:4px 0}.gx-opts~.gx-recw{margin:12px 0 0}.gl-recw{display:block;margin-top:10px}.gx-psug{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--soft2);border-radius:14px;padding:12px 14px;margin:10px 0 14px;font-size:14px}.gx-psug p{margin:0;flex:1 1 220px}
 .gl-cta{display:flex;align-items:center;gap:14px;padding:14px 16px;text-decoration:none;color:inherit;background:var(--redT);border-color:transparent}
 .gl-cta>span:nth-child(2){flex:1;display:flex;flex-direction:column}
 .gl-cta small{color:var(--mute);font-size:13.5px}
@@ -4956,7 +4956,7 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 .dlg-cur h2{padding-right:36px;font-size:20px}
 .cur{display:flex;flex-direction:column;gap:14px;min-height:0;flex:1}
 .cur-seg{align-self:stretch}.cur-seg button{flex:1;min-height:40px;white-space:nowrap}
-.cur-sum{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--ink2)}.cur-sum b{font-size:20px;color:var(--ink)}
+.cur-sum{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--ink2)}.cur-sum b{font-size:20px;color:var(--ink)}.cur-sum p{margin:0 0 4px;font-size:16px;font-weight:600;color:var(--ink)}
 .cur-st{overflow:auto;min-height:0;flex:1;display:flex;flex-direction:column;gap:18px;overscroll-behavior:contain}
 .cur-st h3{font-size:14px;margin:0 0 6px}
 .cur-st ol{list-style:none;margin:0;padding:0}

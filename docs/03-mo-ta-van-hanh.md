@@ -135,6 +135,7 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | `cover-levels-test.js` | Cờ + logo nằm trọn trong bìa ở mọi trình độ và độ rộng |
 | `rl-test.js` | Bài Đọc / Nghe: bấm câu sáng đúng đoạn, nút Đoạn / Cả bài, đánh dấu hiện trên thanh số câu, nhảy câu, có bộ đếm và đang thi thử thì không gợi ý, màn kết quả có bé nhận xét + lọc câu sai, tab Bài đọc / Câu hỏi trên điện thoại |
 | `filter-jump-test.js` | Bấm nút lọc ở Luyện tập, Thi thử, Khóa học, trang khóa (máy tính, máy tính bảng, điện thoại): trang không giật, rồi trượt cụm nút lọc lên sát dưới thanh trên cùng; hàng nút kéo ngang không bật về đầu |
+| `khuyen-nghi-test.js` | Khuyến nghị tốc độ: quét hơn 16.000 tổ hợp (kỳ thi, mức đang có, mức cần đạt, ngày thi, giờ mỗi ngày, tốc độ), tự tính lại giờ và tuần, so từng câu giữa app và web, rồi bấm thử màn khách và học viên. ~30 giây; smoke-test tự gọi |
 | `toc-do-test.js` | Chương trình theo tốc độ: admin tạo, dán từ Excel, bật; app chỉ hiện tốc độ đủ chương trình, đúng danh sách buổi. Ảnh: `ANH=/thu/muc` |
 | `so-gio-test.js` | Số phút mỗi phần, số tuần mỗi chặng, giờ mỗi ngày của Lộ trình khớp với tư vấn; số phần mỗi buổi là số thật. Địa chỉ: `BASE` |
 | `so-thang-test.js` | Màn kết quả tư vấn của khách: quét kỳ thi × đầu ra × trình độ × thời gian × giờ học; giờ trên nút = giờ dưới số tuần, tổng tuần chặng = số tuần, thanh tháng = câu dưới thanh = nút Mua = số gợi ý (kể cả khi trang Học phí còn nhớ số khác), kéo thì câu đổi theo, nút Về N tháng, không còn tiết kiệm / giá gạch. smoke-test tự gọi |

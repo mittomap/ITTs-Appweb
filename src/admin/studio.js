@@ -499,7 +499,7 @@
       + sel(['COURSES', ci, 'speed'], 'Tốc độ', [['', 'Tự nhận']].concat(SPS.slice(1).map((s) => [s, spName(s)])), { sm: true })
       + `<div class="st-f"><label>Cách học</label><div class="st-cacts st-curw"><button type="button" class="st-btn sm${k < 0 ? ' pri' : ''}" aria-pressed="${k < 0}" data-sa="curcls" data-cid="${esc(c.id)}" data-on="">Tự học trên app</button><button type="button" class="st-btn sm${k < 0 ? '' : ' pri'}" aria-pressed="${k >= 0}" data-sa="curcls" data-cid="${esc(c.id)}" data-on="1">Lớp có giáo viên</button></div></div>`
       + (k < 0 ? '' : num(['GOAL', 'classes', k, 'selfMin'], 'Tự học thêm mỗi ngày', { suf: 'phút' }) + num(['GOAL', 'classes', k, 'fee'], 'Học phí lớp', { suf: 'đồng', step: 1000 }))
-      + text(['COURSES', ci, 'diff'], 'Khác gì Bình thường', { wide: true, ph: 'Ví dụ: học ít phần nền hơn', hint: 'Viết nửa câu, hiện sau số buổi ở câu chọn tốc độ. Để trống thì chỉ ghi số buổi.' })
+      + text(['COURSES', ci, 'why'], 'Hợp với nhu cầu nào', { wide: true, ph: ((W.GOAL || {}).paceWhy || {})[spOf(c)] || '', hint: 'Để trống thì dùng câu chung của tốc độ. Chỉ điền khi chương trình khóa này khác câu chung.' })
       + text(['GOAL', 'paceNeed', c.id], 'Đầu vào cần có', { wide: true, ph: 'Ví dụ: Core từ 35/50, không kỹ năng nào dưới A2', hint: 'App hỏi học viên đã đủ mức này chưa trước khi nhận tốc độ. Để trống thì không hỏi.' }),
       { acts: `<div class="st-cacts"><button type="button" class="st-btn sm" data-sa="curshow" data-cid="${esc(c.id)}">${c.draft ? 'Cho học viên chọn' : 'Ẩn khỏi học viên'}</button></div>` });
   }
@@ -1236,7 +1236,7 @@
       snap(); if (c.draft) delete c.draft; else c.draft = true; changed(true); const st = curState(c); return A.toast(c.draft ? 'Đã ẩn. Bấm Xuất bản để áp dụng trên app' : st[0] ? 'Đã bật. Bấm Xuất bản để học viên thấy' : 'Đã bật, nhưng ' + st[1].replace(/^\d+ buổi, /, ''), 'ok'); }
     if (a === 'curcls') { const CL = W.GOAL.classes = W.GOAL.classes || [], i0 = CL.findIndex((x) => x && x.cid === d.cid); if ((i0 >= 0) === !!d.on) return; snap(); if (d.on) CL.push({ cid: d.cid, selfMin: 45, fee: 0 }); else CL.splice(i0, 1); changed(true); return; }
     if (a === 'curnew') { const b0 = W.COURSES.find((x) => x.id === d.cid); if (!b0) return; let id = b0.id + (d.sp1 === 'rush' ? '-captoc' : '-nhanh'); while (W.COURSES.some((x) => x.id === id)) id += '2';
-      snap(); const c = Object.assign(clone(b0), { id, altOf: b0.id, speed: d.sp1, draft: true, lvlLabel: spName(d.sp1), title: (b0.title || b0.exam + ' ' + b0.target) + ' ' + spName(d.sp1).toLowerCase(), sessions: 0, owned: false, content: false }); ['openDate', 'way', 'fit', 'short', 'diff'].forEach((k) => { c[k] = ''; });
+      snap(); const c = Object.assign(clone(b0), { id, altOf: b0.id, speed: d.sp1, draft: true, lvlLabel: spName(d.sp1), title: (b0.title || b0.exam + ' ' + b0.target) + ' ' + spName(d.sp1).toLowerCase(), sessions: 0, owned: false, content: false }); ['openDate', 'way', 'fit', 'short', 'why'].forEach((k) => { c[k] = ''; });
       W.COURSES.splice(W.COURSES.indexOf(b0) + 1, 0, c); W.SYLLABUS[id] = []; if (W.COURSE_INFO && W.COURSE_INFO[b0.id]) W.COURSE_INFO[id] = clone(W.COURSE_INFO[b0.id]); changed(false); A.loc.hash = H.k(id); return; }
     if (a === 'clrses') {
       const cid = d.cid, rows = syl(cid), main = cid === MAIN(), ss = main ? W.VSTEP_SESSIONS : (Array.isArray(CSO()[cid]) ? CSO()[cid] : []), n = ss.reduce((t, S0) => t + pgN(S0), 0);

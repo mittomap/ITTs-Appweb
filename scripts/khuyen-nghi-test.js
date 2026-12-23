@@ -1,0 +1,62 @@
+/* KHUYẾN NGHỊ TỐC ĐỘ (anh 23/12/2026: "phần khuyến nghị chọn khóa phải tính cho cẩn thận"): quét MỌI tổ hợp kỳ thi × mức đang có × mức cần đạt × ngày thi (chưa có, 1 tới 52 tuần) × giờ mỗi ngày × tốc độ đang chọn.
+   Tự tính lại từ số buổi, số đề, lịch lớp, không đọc lại kết quả trung gian của goalCalc. Có repo web đặt cạnh thì chạy cùng tổ hợp bằng dữ liệu của web và so từng câu. Rồi bấm thử màn thật (khách, học viên).
+   Chạy: ./scripts/build.sh; python3 scripts/may-chu.py & node scripts/khuyen-nghi-test.js   (~30 giây; ảnh: ANH=/thu/muc) */
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+const B = (process.env.BASE || 'http://localhost:8765/').replace(/index\.html$/, ''), ANH = process.env.ANH, WEB = path.join(__dirname, '../../itts-app-web-info/index.html');
+let bad = 0; const check = (ok, t, x) => { if (!ok) { bad++; console.log('LỖI  ' + t + (x !== undefined ? ' · ' + JSON.stringify(x).slice(0, 500) : '')); } else console.log('ok   ' + t); };
+const quet = (p, web) => p.evaluate((W0) => {
+  const G = W0 ? W0.G : App.GOAL, D = W0 ? W0.D : App.goalData(), err = {}, out = {}, dem = {}; let n = 0; const loi = (k, c) => { (err[k] = err[k] || []).push(c); };
+  const C = (id) => D.COURSES.find((c) => c.id === id), DAY = G.daysPerWeek, CAP = G.mHpdCap, H = G.hpdOptions.filter((h) => h <= CAP), gio = App.goalHm;
+  for (const ex of App.goalExams(G, D)) for (const now of App.goalLadder(G, D, ex).map((x) => x[0])) for (const g of App.goalGoals(G, D, ex).map((x) => x[0])) for (const w of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17, 22, 26, 35, 52]) for (const h of H) for (const pace of ['mid', 'fast', 'rush']) {
+    const R = App.goalCalc({ exam: ex, goal: g, now, weeks: w, hpd: h, pace }, G, D); if (!R.ok || !R.courses.length || R.goal !== g) continue; n++;
+    const c = [ex, now, '→', g, w + ' tuần', h + ' giờ', pace].join(' '), S = App.goalSay(R, G), a = R.adv, moc = R.mocks * G.hoursPerMock;
+    /* Tự tính tổng giờ, số tuần, giờ ít nhất của từng tốc độ */
+    const T = {}; R.speeds.forEach((s) => { const cl = (G.classes || []).find((x) => x.cid === s.cid), ses = s.id === 'mid' ? (s.id === R.pace ? R.courses.reduce((t, x) => t + x.sessions, 0) : s.sessions) : C(s.cid).sessions, lw = cl ? Math.ceil(ses / G.classPerWeek) : 0;
+      const tong = ses * G.hoursPerSession + moc + (cl ? lw * DAY * cl.selfMin / 60 : 0), cw = cl ? lw + Math.ceil(moc / (Math.max(cl.selfMin / 60, 0.5) * DAY)) : 0;
+      T[s.id] = { tong, kip: (x) => (cl ? (!w || cw <= w) && x * DAY * cw >= tong - 1e-6 : !w || Math.ceil(tong / (x * DAY) - 1e-9) <= w) };
+      if (Math.abs(s.total - tong) > 1) loi('tổng số giờ sai', c + ' ' + s.id + ' ' + s.total + ' / ' + tong); });
+    const chang = (G.advMinWeeks || 0) * (T.mid && R.speeds.length > 1 ? 1 : R.courses.length), ngan = !!w && w < chang, it = (k) => (ngan ? 0 : H.find((x) => T[k].kip(x)) || 0), KS = Object.keys(T);
+    if (Math.abs(R.minH - it(R.pace)) > 1e-9) loi('giờ ít nhất sai', c + ' ' + R.minH + ' / ' + it(R.pace));
+    /* Gợi ý: đúng thứ tự, không bao giờ gợi ý tốc độ không kịp hoặc không có */
+    const nen = !w ? 'mid' : ngan ? '' : KS.find((k) => T[k].kip(h)) || KS.filter(it).sort((x, y) => it(x) - it(y))[0] || '';
+    if (a.pace !== nen) loi('gợi ý sai tốc độ', c + ' ' + a.pace + ' / ' + nen); dem[nen || (ngan ? 'quá gần' : 'không kịp')] = (dem[nen || (ngan ? 'quá gần' : 'không kịp')] || 0) + 1;
+    if (a.pace && w && !T[a.pace].kip(Math.max(h, a.h))) loi('gợi ý mà vẫn không kịp', c);
+    /* Đổi giờ học không tự đổi tốc độ; tổng giờ của chương trình không đổi theo giờ học, ngày thi */
+    const k0 = [ex, now, g, pace].join('|'), t0 = R.pace + '/' + (R.speeds.find((s) => s.id === R.pace) || {}).total; if (out['#' + k0] && out['#' + k0] !== t0) loi('đổi giờ học, ngày thi mà tốc độ hoặc tổng giờ đổi theo', c + t0); out['#' + k0] = t0;
+    /* Câu chữ */
+    const all = [S.recWhy, S.note, S.sug, S.hours, S.late, S.minBtn].join(' | '); if (/NaN|undefined|\{|null|\d\.\d (giờ|tuần)/.test(all) || [S.recWhy, S.sug, S.late].some((x) => /  |^ | $/.test(x))) loi('câu còn biến hoặc số sai kiểu', c + all);
+    const kipNay = T[R.pace].kip(h), lop = !!R.cls; if (w && !lop && !kipNay && Math.ceil(T[R.pace].tong / (h * DAY) - 1e-9) > w && !S.late) loi('không kịp mà không nói', c); if ((!w || kipNay) && !lop && S.late) loi('kịp mà báo chưa kịp', c + S.late);
+    if (S.minH && (!S.late.includes(gio(S.minH)) || !T[R.pace].kip(S.minH) || S.minH <= h)) loi('nút giờ ít nhất sai', c + S.minH + S.late);
+    if (!lop && S.minH > G.advMaxH && !/nặng/.test(S.late)) loi('khuyên giờ cao mà không nói là nặng', c); if (S.late && !S.minH && !lop && !/tháng \d+\/\d{4}/.test(S.late)) loi('không kịp nổi mà không nêu tháng nên thi', c + S.late);
+    if (S.sug && a.pace === R.pace) loi('đang chọn đúng gợi ý mà vẫn mời đổi', c); if (lop !== /cố định/.test(S.hours)) loi('lớp có lịch cố định, app thì học nhiều hơn xong sớm hơn', c + S.hours);
+    if (/không phù hợp/.test(all)) loi('nói học viên không phù hợp', c);
+    out[c] = [a.pace, a.kind, R.minH, R.ownW, R.weeks, all].join(' # ');
+  }
+  return { n, dem, out, err: Object.entries(err).map(([k, L]) => `${k} (${L.length} ca), ví dụ ${L[0]}`) };
+}, web);
+(async () => {
+  const br = await chromium.launch();
+  try {
+    const mo = async (vp, guest) => { const c = await br.newContext({ viewport: vp, isMobile: vp.width < 500, hasTouch: vp.width < 500 }); if (guest) await c.addInitScript(() => { if (sessionStorage.getItem('itts-login') == null) sessionStorage.setItem('itts-login', ''); }); await c.addInitScript(() => { try { ['itts-tour-off', 'itts-admin-tour-off'].forEach((k) => localStorage.setItem(k, '1')); } catch (e) { /* bỏ qua */ } });
+      const p = await c.newPage(); p.setDefaultTimeout(15000); await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort()); p.errs = []; p.on('pageerror', (e) => p.errs.push(e.message)); await p.goto(B + 'index.html'); await p.waitForFunction(() => window.App && App.goalSay && App.goalState); return p; };
+    for (const vp of [{ width: 1366, height: 860 }, { width: 390, height: 844 }]) {
+      const p = await mo(vp, true), t = 'khách ' + vp.width + ': ', shot = (n) => (ANH ? p.screenshot({ path: `${ANH}/kn-${vp.width}-${n}.png` }) : null);
+      if (vp.width > 500) { const A1 = await quet(p); check(!A1.err.length, 'quét ' + A1.n + ' tổ hợp trên app ' + JSON.stringify(A1.dem), A1.err); check(['mid', 'fast', 'rush', 'quá gần', 'không kịp'].every((k) => A1.dem[k]), 'mọi kiểu kết quả đều có ca');
+        if (fs.existsSync(WEB)) { const m = fs.readFileSync(WEB, 'utf8').match(/data-plan-data[^>]*>([\s\S]*?)<\/script>/), P = JSON.parse(m[1]), W1 = await quet(p, { G: P.G, D: P.D }), lech = Object.keys(A1.out).filter((k) => A1.out[k] !== W1.out[k]);
+          check(!W1.err.length && W1.n === A1.n && !lech.length, 'web: ' + W1.n + ' tổ hợp ra đúng từng câu như app', [W1.err, lech.length, lech[0], A1.out[lech[0]], W1.out[lech[0]]]);
+          check(fs.readFileSync(path.join(__dirname, '../src/js/goal-calc.js'), 'utf8') === fs.readFileSync(path.join(WEB, '../assets/js/goal-calc.js'), 'utf8'), 'web dùng đúng file tính của app (goal-calc.js)'); } }
+      const dat = (o) => p.evaluate((x) => { App.goalState.set(Object.assign({ exam: 'VSTEP', goal: 'B1', now: 'A2', nowMode: 'self', whenMode: 'range', pace: 'mid', gf: { goal: 1, when: 1, now: 1, hpd: 1 } }, x)); sessionStorage.setItem('itts-gf-step', 'res'); App.loc.hash = '#/khoa-hoc'; App.loc.hash = '#/tu-van'; }, o).then(() => p.waitForTimeout(500));
+      const chu = () => p.innerText('.gx-route');
+      await dat({ when: 8, hpd: 1 }); await p.evaluate(() => { const S = App.goalState.get(); App.goalState.paceSet(S, 'mid'); App.rerenderView(); }); await p.waitForTimeout(400); await shot('chua-kip');
+      const c1 = await chu(); check(/bạn cần ít nhất 1 giờ 30 phút mỗi ngày/.test(c1) && /63 giờ/.test(c1), t + 'chưa kịp: nói thẳng, nêu số giờ ít nhất và tổng số giờ', c1);
+      await p.click('.gx-minb'); await p.waitForTimeout(400); const c2 = await chu(); check(/7\s*tuần/.test(c2) && !/ít nhất 1 giờ 30/.test(c2) && await p.evaluate(() => App.goalState.run(App.goalState.get()).pace) === 'mid', t + 'bấm nhận 1 giờ 30 phút: còn 7 tuần, vẫn Bình thường', c2);
+      await dat({ when: 6, hpd: 1.5 }); await p.evaluate(() => { App.goalState.paceSet(App.goalState.get(), 'mid'); App.rerenderView(); }); await p.waitForTimeout(400); const c3 = await chu(); await shot('goi-y-cap-toc'); check(/App gợi ý bạn học tốc độ cấp tốc/.test(c3) && /ngày khai giảng/.test(c3) && /1 giờ 45 phút/.test(c3), t + 'gần ngày thi: gợi ý Cấp tốc, kèm cách tự học và nhắc hỏi khai giảng', c3);
+      await p.click('.gx-psug [data-gxstep=pace]'); await p.waitForTimeout(400); await shot('cau-toc-do'); const cd = await p.$$eval('[data-gf=pace]', (L) => L.map((b) => b.innerText.replace(/\s+/g, ' '))); check(cd.length === 2 && /App gợi ý/.test(cd[1]) && !/App gợi ý/.test(cd[0]) && /2\.990\.000/.test(cd[1]) && /63 giờ/.test(cd[0]), t + 'câu tốc độ: nhãn đúng thẻ, thẻ lớp có học phí, thẻ app có tổng số giờ', cd);
+      await dat({ when: 3, hpd: 1 }); await p.evaluate(() => { App.goalState.paceSet(App.goalState.get(), 'mid'); App.rerenderView(); }); await p.waitForTimeout(400); const c4 = await chu(); await shot('qua-gan'); check(/khó lên kịp VSTEP B1/.test(c4) && /tháng \d+\/20/.test(c4) && /Chọn lại ngày thi/.test(c4) && !/ít nhất/.test(c4), t + 'quá gần ngày thi: khuyên dời, không khuyên học nhiều giờ vô lý', c4);
+      check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), t + 'không tràn ngang'); check(!p.errs.length, t + 'không lỗi mã', p.errs); await p.context().close();
+      const q = await mo(vp), u = 'học viên ' + vp.width + ': '; await q.evaluate(() => { App.goalState.set({ exam: 'VSTEP', goal: 'B1', now: 'A2', nowMode: 'self', whenMode: 'range', when: 8, hpd: 1, pace: 'mid' }); App.loc.hash = '#/chon-lo-trinh'; }); await q.waitForSelector('.gl-verdict'); if (ANH) await q.screenshot({ path: `${ANH}/kn-${vp.width}-hoc-vien.png`, fullPage: true });
+      check(/ít nhất 1 giờ 30 phút mỗi ngày để kịp thi/.test(await q.innerText('.gl-verdict')), u + 'nêu số giờ ít nhất'); await q.click('.gl-minb'); await q.waitForTimeout(400); check(!/Chưa kịp/.test(await q.innerText('.gl-verdict')) && +(await q.evaluate(() => App.goalState.get().hpd)) === 1.5, u + 'bấm nhận là đổi giờ, kịp'); check(!q.errs.length, u + 'không lỗi mã', q.errs); await q.context().close();
+    }
+  } catch (e) { bad++; console.log('LỖI  ' + e.message.slice(0, 600)); }
+  await br.close(); console.log(bad ? bad + ' lỗi' : 'Khuyến nghị tốc độ: đạt'); process.exit(bad ? 1 : 0);
+})();

@@ -24,7 +24,7 @@
       cover: '', short: 'Bạn học nền A2 và làm quen 5 phần thi Aptis là Core, Đọc, Nghe, Nói, Viết.' },
     { id: 'aptis-b1', fit: 'Đã có nền A2, cần B1', way: 'Học nền tiếng Anh, luyện đủ 5 phần thi Aptis, có thi thử giữa và cuối khóa', altOf: '', out: '', exam: 'APTIS', target: 'B1', targetName: 'B1 cả 4 kỹ năng', band: 'Core từ 35/50', owned: false, content: false, sessions: 24, mins: 120,
       cover: '', short: 'Bạn luyện theo đúng dạng đề Aptis của Hội đồng Anh để đạt B1 ở cả 4 kỹ năng.' },
-    { id: 'aptis-b1ft', fit: 'Đã có nền khá, cần B1 nhanh', way: 'Vào thẳng dạng đề, tập trung vào kỹ năng còn dưới B1, có 2 lần thi thử', out: 'B1 · cả 4 kỹ năng', title: 'APTIS B1 Fast Track', exam: 'APTIS', altOf: 'aptis-b1', target: 'B1', lvlLabel: 'Nhanh', targetName: 'B1 cả 4 kỹ năng', band: '16 buổi cho người đã có nền', owned: false, content: false, sessions: 16, mins: 120,
+    { id: 'aptis-b1ft', why: 'Đã có nền A2, học thẳng từng phần của đề thi' /* 16 buổi hiện gần như toàn dạng đề, chưa cân bằng như câu chung của Nhanh; ACA gửi bản mới thì xóa ô này */, fit: 'Đã có nền khá, cần B1 nhanh', way: 'Vào thẳng dạng đề, tập trung vào kỹ năng còn dưới B1, có 2 lần thi thử', out: 'B1 · cả 4 kỹ năng', title: 'APTIS B1 Fast Track', exam: 'APTIS', altOf: 'aptis-b1', target: 'B1', lvlLabel: 'Nhanh', targetName: 'B1 cả 4 kỹ năng', band: '16 buổi cho người đã có nền', owned: false, content: false, sessions: 16, mins: 120,
       cover: '', short: 'Lộ trình rút gọn lên B1 cho bạn đã có nền khá, vào thẳng dạng đề.' },
     { id: 'aptis-b2', fit: 'Đã đạt B1 cả 4 kỹ năng, muốn lên B2', way: 'Luyện dạng đề B2 đủ 5 phần thi Aptis, có thi thử', altOf: '', out: '', exam: 'APTIS', target: 'B2', targetName: 'B2 cả 4 kỹ năng', band: 'Core từ 40/50', owned: false, content: false, sessions: 24, mins: 120,
       cover: '', short: 'Bạn học ngữ pháp nâng cao, luyện đọc, nghe bài dài và viết email trang trọng để lên B2.' }
@@ -80,6 +80,7 @@
   /* Khóa đã đủ chương trình để cho học viên thấy: không còn cờ Đang soạn; tốc độ riêng (altOf) phải có danh sách buổi đúng bằng số buổi đã khai, không còn dòng giữ chỗ "Buổi mới" */
   A.curReady = (c) => { const L = c ? ((A.SYLLABUS || {})[c.id] || []).filter((x) => x && x[1]) : []; if (!L.length || c.draft) return false; if (!c.altOf) return true; if (L.length !== +c.sessions || L.some((x) => x[1] === 'Buổi mới')) return false;
     return ((A.GOAL || {}).classes || []).some((x) => x && x.cid === c.id) || A.courseHasLessons(c); /* tốc độ tự học trên app: phải có bài học rồi mới cho chọn, không để mua xong chỉ thấy tên buổi */ };
+  A.paceWhy = (c) => (c && c.altOf && c.why) || ((A.GOAL || {}).paceWhy || {})[A.speedOf(c)] || '';
   A.speedTx = (c) => { const T = A.UI_TEXT || {}, s = A.speedOf(c); return s === 'mid' ? '' : (s === 'rush' ? T.stageRush : T.stageFast) || ''; };
   A.courseName = (c) => { const T = A.UI_TEXT || {}, r = T.stageName ? A.stageRange(c) : ''; return r ? String(T.stageName).replace('{kythi}', c.exam).replace('{chang}', r) + (A.speedTx(c) ? ' ' + A.speedTx(c) : '') : c.title || c.exam + ' ' + c.target; };
   A.MAIN_COURSE = 'vstep-b1';

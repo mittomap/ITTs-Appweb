@@ -72,7 +72,7 @@
     .split('|').map((x) => x.split('=')).filter((x) => x.length === 2).map(([l, v]) => { const [ex, goal] = v.trim().split(/\s+/); return [l.trim(), ex, goal || '']; }).filter((x) => GS().goals(x[1]).length);
   const WHEN = () => [[4, U('gfW1', 'Trong 1 tháng')], [8, U('gfW2', '2 tháng')], [13, U('gfW3', '3 tháng')], [17, U('gfW4', '4 tháng')], [26, U('gfW6', '6 tháng')], [52, U('gfW12', '1 năm')], ['none', U('gfWNone', 'Chưa có ngày thi')]];
   const HPD = () => [[0.5, U('gfH05', '30 phút'), U('gxH05s', 'Ngày bận, học ít mà đều')], [1, U('gfH1', '1 giờ'), U('gxH1s', 'Vừa đi làm, vừa học')], [1.5, U('gfH15', '1 giờ 30 phút'), U('gxH15s', 'Nhiều bạn chọn mức này')], [2, U('gfH2', '2 giờ'), U('gxH2s', 'Nhanh hơn một chút')], [3, U('gfH3', '3 giờ'), U('gxH3s', 'Khi bạn có nhiều thời gian')]].filter((x) => x[0] <= (+(A.GOAL || {}).mHpdCap > 0 ? +A.GOAL.mHpdCap : 3) || x[0] === 1);
-  const STEPS = ['exam', 'goal', 'when', 'now', 'pace', 'hpd'];
+  const STEPS = ['exam', 'goal', 'when', 'now', 'hpd', 'pace']; /* giờ học hỏi trước tốc độ: nhãn App gợi ý tính từ số giờ thật của khách */
   const SKEY = 'itts-gf-step';
   /* Nút Back của trình duyệt, vuốt back trên điện thoại: lùi một câu trong Tư vấn lộ trình, không thoát trang (mỗi câu là một mục lịch sử) */
   const gxPush = (k) => { try { history.pushState({ gx: k }, ''); } catch (e) { /* bỏ qua */ } };
@@ -91,21 +91,22 @@
     X.R = X.goal && X.now && !X.testing ? runOf(X) : null; X.speeds = X.R ? GS().paceList(X.R) : []; X.paceOk = X.speeds.length > 1 && S.paceFor === GS().paceSig(Object.assign({}, S, { exam: X.ex, goal: X.goal })); has.pace = X.speeds.length < 2 || X.paceOk; X.steps = STEPS.filter((k) => k !== 'pace' || X.speeds.length > 1);
     X.left = X.steps.filter((k) => !has[k]); X.done = !X.left.length;
     const want = stepGet();
-    X.step = X.testing ? 'now' : want === 'res' && X.done ? 'res' : X.steps.includes(want) && (want === 'exam' || X.ex) && (has[want] || X.steps.indexOf(want) <= X.steps.indexOf(X.left[0] || 'hpd')) ? want : X.left[0] || 'res';
+    X.step = X.testing ? 'now' : want === 'res' && X.done ? 'res' : X.steps.includes(want) && (want === 'exam' || X.ex) && (has[want] || X.steps.indexOf(want) <= X.steps.indexOf(X.left[0] || X.steps[X.steps.length - 1])) ? want : X.left[0] || 'res';
     return X;
   }
   const save = (p, f) => { const S = GS().get(); GS().set(Object.assign(p, { gf: Object.assign({}, S.gf || {}, f || {}) })); };
   const runOf = (X) => GS().run(Object.assign({}, X.S, { exam: X.ex, goal: X.goal, picks: null, plan: null }));
   const lbl = (list, v) => ((list || []).find((x) => String(x[0]) === String(v)) || [, v])[1];
   const nowLbl = (X) => lbl(X.LD, X.now) + (X.S.nowMode === 'test' && X.f.score ? ' · ' + X.f.score : '');
-  const hpdLbl = (h) => lbl(HPD(), h) || nf(h) + ' giờ';
+  const whenLbl = (w) => (WHEN().find((x) => String(x[0]) === String(w)) || [, w + ' ' + U('gfWeeks', 'tuần')])[1]; /* mốc chọn ở trang khác (6 tuần) không có trong danh sách */
+  const hpdLbl = (h) => (HPD().find((x) => String(x[0]) === String(h)) || [, A.goalHm(+h)])[1];
   const paceNm = (X) => G().text && GS().paceTx(X.R, X.R.pace) ? String((G().text.paceName) || 'Tốc độ {ten}').replace('{ten}', GS().paceTx(X.R, X.R.pace).V.ten) : '';
   /* Những gì khách đã chọn: dòng tóm tắt bấm để sửa (điện thoại: ngay dưới thanh tiến độ) */
-  const picks = (X) => [['exam', X.ex], ['goal', X.goal && X.goal], ['when', X.when !== '' && lbl(WHEN(), X.when)], ['now', X.now && nowLbl(X)], ['pace', X.paceOk && paceNm(X)], ['hpd', X.hpd && U('gxHpdV', '{gio} mỗi ngày', { gio: hpdLbl(X.hpd) })]].filter((x) => x[1]);
+  const picks = (X) => [['exam', X.ex], ['goal', X.goal && X.goal], ['when', X.when !== '' && whenLbl(X.when)], ['now', X.now && nowLbl(X)], ['hpd', X.hpd && U('gxHpdV', '{gio} mỗi ngày', { gio: hpdLbl(X.hpd) })], ['pace', X.paceOk && paceNm(X)]].filter((x) => x[1]);
   const chips = (X, cur) => { const L = picks(X); return L.length ? `<div class="gx-picks" aria-label="${esc(U('gxPicksL', 'Bạn đã chọn, bấm để sửa'))}">${L.map(([k, v]) => k === cur ? `<span class="gx-pick on" aria-current="step">${esc(v)}</span>` : `<button type="button" class="gx-pick" data-gxstep="${k}" title="${esc(U('gxPickEdit', 'Bấm để sửa'))}">${esc(v)}${icon.pen(12)}</button>`).join('')}</div>` : ''; };
 
   /* ---------- Từng câu ---------- */
-  const big = (k, list, cur) => `<div class="gx-opts" role="radiogroup">${list.map(([v, t, s]) => `<button type="button" role="radio" data-gf="${k}" data-gv="${esc(String(v))}" aria-checked="${String(cur) === String(v)}"><span><b>${esc(t)}</b>${s ? `<small>${esc(s)}</small>` : ''}</span>${icon.next(18)}</button>`).join('')}</div>`;
+  const big = (k, list, cur) => `<div class="gx-opts" role="radiogroup">${list.map(([v, t, s, tag]) => `<button type="button" role="radio" data-gf="${k}" data-gv="${esc(String(v))}" aria-checked="${String(cur) === String(v)}"><span><b>${esc(t)}${tag ? ` <i class="sh-best">${esc(tag)}</i>` : ''}</b>${s ? `<small>${esc(s)}</small>` : ''}</span>${icon.next(18)}</button>`).join('')}</div>`;
   function stepBody(X) {
     const k = X.step, ex = X.ex;
     if (k === 'exam') {
@@ -125,8 +126,8 @@
       return { q: U('gfNowQ', 'Hiện bạn đang ở trình độ nào?'), b: resB + testB + (canTest ? `<p class="gx-or">${esc(U('gxOr', 'Hoặc bạn tự chọn'))}</p>` : '') + big('now', X.LD.map((l) => [l[0], l[1]]), X.now)
         + (tested ? `<p class="gx-hint">${esc(U('gfTestHint', 'Bài này chưa kiểm tra Nghe, Nói, Viết. Bạn nên học thử Buổi 1 để xem có vừa sức không.'))}</p>` : '') };
     }
-    if (k === 'pace') { const ask = GS().paceAsk(X.S, X.R, 'gx-pask'), on = ask ? String(X.S.pAsk).split('@')[0] : X.paceOk ? X.R.pace : '';
-      return { q: (G().q || {}).pace || 'Bạn muốn học theo tốc độ nào?', b: big('pace', X.speeds.map((p) => [p.id, p.name, [p.sub, p.needLine].filter(Boolean).join('. ')]), on) + ask + A.curCmp(X.R.speeds[0].cid) }; }
+    if (k === 'pace') { const SAY = A.goalSay(X.R, G()), ask = GS().paceAsk(X.S, X.R, 'gx-pask'), on = ask ? String(X.S.pAsk).split('@')[0] : X.paceOk ? X.R.pace : '';
+      return { q: (G().q || {}).pace || 'Bạn muốn học theo tốc độ nào?', b: big('pace', X.speeds.map((p) => [p.id, p.name, [p.sub, p.needLine].filter(Boolean).join('. '), p.id === SAY.rec ? (G().text || {}).advTag || 'App gợi ý' : '']), on) + (SAY.recWhy || SAY.note ? `<p class="gx-hint gx-recw">${esc(SAY.recWhy || SAY.note)}</p>` : '') + ask + A.curCmp(X.R.speeds[0].cid) }; }
     if (k === 'hpd') return { q: U('gfHpdQ2', 'Mỗi ngày bạn học được bao lâu?'), b: big('hpd', HPD(), X.hpd) };
     return { q: '', b: '' };
   }
@@ -181,7 +182,7 @@
     else {
       mine.push(U('zsExam', 'Kỳ thi: {v}', { v: X.ex }));
       if (X.f.goal && X.goal) mine.push(U('zsGoal', 'Mức cần đạt: {v}', { v: X.goal }));
-      if (X.when !== '') mine.push(U('zsWhen', 'Thời gian cần có chứng chỉ: {v}', { v: lbl(WHEN(), X.when) }));
+      if (X.when !== '') mine.push(U('zsWhen', 'Thời gian cần có chứng chỉ: {v}', { v: whenLbl(X.when) }));
       if (X.now) mine.push(U('zsNow', 'Trình độ hiện tại: {v}', { v: lbl(X.LD, X.now) + (X.S.nowMode === 'test' && X.f.score ? ' (bài kiểm tra ngắn, đúng ' + X.f.score + ' câu)' : ' (mình tự đánh giá)') }));
       if (X.paceOk) mine.push(paceNm(X));
       if (X.hpd) mine.push(U('zsHpd', 'Mỗi ngày học được: {v}', { v: hpdLbl(X.hpd) }));
@@ -204,26 +205,25 @@
     const han = (WHEN().find((w) => +w[0] === +R.W) || [, R.W + ' ' + U('gfWeeks', 'tuần')])[1].replace(/^Trong /, '').toLowerCase();
     /* Câu kịp / vừa kịp / chưa kịp so với NGÀY THI ở đúng số tuần đang hiện (RW), không so với hạn gói gợi ý: gói gợi ý vốn vừa khít lộ trình, so với nó thì lúc nào cũng "vừa kịp" (22/12/2026) */
     const bufW = Math.max(0, +((A.GOAL || {}).bufferWeeks != null ? A.GOAL.bufferWeeks : 2)), tag = R.cls || !R.W ? (R.tag || 'grn') : RW > R.W ? 'red' : RW > R.W - Math.min(bufW, Math.floor(R.W / 4)) ? 'amb' : 'grn', late = tag === 'red', tight = tag === 'amb', months = Math.max(1, Math.round((R.cls ? R.weeks : (R.ownW || R.weeks)) / 4.33 * 2) / 2);
-    const PX = G().text || {}, fl = (t, V) => String(t || '').replace(/\{(\w+)\}/g, (m, k) => (k in V ? V[k] : m)), CV = R.cls ? { lop: R.perWeek, phut: R.cls.selfMin, tuan: R.weeks } : {};
-    const st = R.cls && R.kind !== 'classLow' ? fl(PX[!R.W ? 'classFree' : R.kind], CV) : R.kind === 'classLow' ? U('gfVLow', 'Nếu học lớp, bạn cần thêm giờ tự học mỗi ngày.') : !R.W ? U('gxVFree', 'Bạn chưa có ngày thi nên cứ học đều theo số giờ đã chọn.')
-      : late && +R.hpd >= Math.max(...HPD().map((x) => +x[0])) ? U('gxVLateMax', 'Nếu học {gio} mỗi ngày, bạn chưa kịp trong {han}. Bạn có thể chọn ngày thi muộn hơn, hoặc hỏi tư vấn viên.', { gio: hpdLbl(R.hpd), han })
-      : late ? U('gxVLate', 'Nếu học {gio} mỗi ngày, bạn chưa kịp trong {han}. Bạn có thể tăng giờ học, hoặc chọn ngày thi muộn hơn.', { gio: hpdLbl(R.hpd), han })
-      : tight ? U('gxVTight', 'Nếu học {gio} mỗi ngày, bạn vừa kịp trong {han}. Bạn nên học đều và hạn chế nghỉ.', { gio: hpdLbl(R.hpd), han }) : U('gxVOk', 'Nếu học {gio} mỗi ngày, bạn sẽ kịp trong {han}.', { gio: hpdLbl(R.hpd), han });
+    const PX = G().text || {}, SAY = A.goalSay(R, G()), fl = (t, V) => String(t || '').replace(/\{(\w+)\}/g, (m, k) => (k in V ? V[k] : m)), CV = R.cls ? { lop: R.perWeek, phut: R.cls.selfMin, tuan: R.weeks } : {};
+    const st = SAY.late || (R.cls ? fl(PX[!R.W ? 'classFree' : R.kind], CV) : !R.W ? U('gxVFree', 'Bạn chưa có ngày thi nên cứ học đều theo số giờ đã chọn.')
+      : tight ? U('gxVTight', 'Nếu học {gio} mỗi ngày, bạn vừa kịp trong {han}. Bạn nên học đều và hạn chế nghỉ.', { gio: hpdLbl(R.hpd), han }) : U('gxVOk', 'Nếu học {gio} mỗi ngày, bạn sẽ kịp trong {han}.', { gio: hpdLbl(R.hpd), han }));
     const I0 = (A.COURSE_INFO || {})[R.courses[0].id] || {}, kN = X.LD.findIndex((l) => l[0] === X.now), kF = X.LD.findIndex((l) => l[0] === String(I0.from || ''));
     const FC = R.courses.map((c) => A.findCourse(c.id)).find((c) => c && c.altOf), FB = FC && A.findCourse(FC.altOf);
     const PT = (id) => GS().paceTx(R, id).V;
-    /* Bình thường mà sát hoặc trễ ngày thi, chặng này có tốc độ nhanh hơn: nói ra kèm điều kiện, khách tự chọn (app không tự chuyển) */
-    const sug = R.pace === 'mid' && R.alt && R.alt.pace !== 'mid' && (late || tight) ? `<div class="gx-psug"><p>${esc(fl(PX.paceSug, Object.assign({}, PT(R.alt.pace), { tuan: R.alt.weeks })))}${PT(R.alt.pace).dauvao ? ' ' + esc(fl(PX.paceSugNeed, PT(R.alt.pace))) : ''}</p><button type="button" class="btn btn-sm b-o" data-gxstep="pace">${esc(fl(PX.paceSugBtn, PT(R.alt.pace)))}</button></div>` : '';
-    const notes = [FB && FC.diff != null ? U('gfFast2', 'Tốc độ {ten} có {n} buổi thay vì {m}{khac}.', { ten: PT(R.pace).ten, n: FC.sessions, m: FB.sessions, khac: FC.diff ? ', ' + FC.diff : '' }) : FB ? U('gfFast', 'Tốc độ {ten} có {n} buổi thay vì {m}, vào thẳng dạng đề và học ít phần nền hơn.', { ten: PT(R.pace).ten, n: FC.sessions, m: FB.sessions }) : kN >= 0 && kF > kN ? U('gfBelow', 'Chặng đầu tiên dành cho người ở mức {muc} nên vài buổi đầu có thể hơi khó. Bạn học thử Buổi 1 trước nhé.', { muc: X.LD[kF][1] }) : '',
+    /* Chưa kịp: nút nhận số giờ ít nhất (hoặc chọn lại ngày thi). Đang chọn tốc độ khác với gợi ý: nói vì sao, khách tự chọn (app không tự chuyển) */
+    const minB = SAY.minH ? `<button type="button" class="btn btn-sm b-o gx-minb" data-gf="hpd" data-gv="${SAY.minH}">${esc(SAY.minBtn)}</button>` : late || (SAY.note && R.W) ? `<button type="button" class="btn btn-sm b-o gx-minb" data-gxstep="when">${esc(PX.whenBtn || 'Chọn lại ngày thi')}</button>` : '';
+    const sug = SAY.sug ? `<div class="gx-psug"><p>${esc(SAY.sug)}</p><button type="button" class="btn btn-sm b-o" data-gxstep="pace">${esc(fl(PX.paceSugBtn, PT(SAY.rec)))}</button></div>` : SAY.note && SAY.note !== st ? `<div class="gx-psug"><p>${esc(SAY.note)}</p></div>` : '';
+    const notes = [FB ? U('gfFast', '{vi}. Tốc độ {ten} có {n} buổi thay vì {m}.', { vi: A.paceWhy(FC), ten: PT(R.pace).ten, n: FC.sessions, m: FB.sessions }) : kN >= 0 && kF > kN ? U('gfBelow', 'Chặng đầu tiên dành cho người ở mức {muc} nên vài buổi đầu có thể hơi khó. Bạn học thử Buổi 1 trước nhé.', { muc: X.LD[kF][1] }) : '',
       !R.cls && R.courses.some((c) => !A.courseHasLessons(A.findCourse(c.id) || {})) ? U('gfSoon', 'Lộ trình này có chặng đang soạn bài và sẽ mở dần theo lịch.') : '',
       !R.cls && X.S.nowMode === 'test' && X.S.tested ? U('gfTestHint', 'Bài này chưa kiểm tra Nghe, Nói, Viết. Bạn nên học thử Buổi 1 để xem có vừa sức không.') : ''].filter(Boolean);
     const L1 = firstLesson(ids), gm = R.cls ? 0 : +(R.needMonths || (R.plan || {}).months || (R.plan || {}).mo || 0);
-    const hpdSeg = `<div class="gx-hpd"><span>${esc(U('gfHpdQ', 'Mỗi ngày bạn học được khoảng bao lâu?'))}</span><div class="sh-seg" role="radiogroup">${HPD().map(([h, t]) => `<button type="button" role="radio" data-gf="hpd" data-gv="${h}" aria-checked="${+R.hpd === h}">${esc(t)}</button>`).join('')}</div></div>`;
+    const hpdSeg = `<div class="gx-hpd"><span>${esc(U('gfHpdQ', 'Mỗi ngày bạn học được khoảng bao lâu?'))}</span><div class="sh-seg" role="radiogroup">${HPD().concat(HPD().some((x) => +x[0] === +R.hpd) ? [] : [[+R.hpd, A.goalHm(+R.hpd)]]).sort((a, b) => a[0] - b[0]).map(([h, t]) => `<button type="button" role="radio" data-gf="hpd" data-gv="${h}" aria-checked="${+R.hpd === h}">${esc(t)}</button>`).join('')}</div></div>`;
     const left = `<div class="gx-card gx-route"><div class="gx-eb">${esc(U('gfResT', 'Lộ trình {kythi} {dau} của bạn', { kythi: R.exam, dau: R.goal }))}</div>
       <div class="gx-big">${RW} ${esc(U('gfWeeks', 'tuần'))}</div><p class="gx-bigs">${esc(R.cls ? fl(PX.classWk, CV) : U('gxWeeksS', 'mỗi ngày học {gio}', { gio: hpdLbl(R.hpd), thang: nf(months) }))}</p>
-      <p class="gx-st"><i class="dot d-${tag}"></i>${esc(st)}</p>${sug}${R.cls && R.kind !== 'classLow' ? '' /* lớp học theo lịch cố định, đổi giờ học không đổi số tuần */ : hpdSeg}
+      <p class="gx-st"><i class="dot d-${tag}"></i>${esc(st)}</p>${minB}${sug}${R.cls && R.kind !== 'classLow' ? '' /* lớp học theo lịch cố định, đổi giờ học không đổi số tuần */ : hpdSeg}
       <ol class="gx-legs">${ids.map((id, i) => `<li><i>${i + 1}</i><b>${esc(U('gfLeg', 'Chặng {ten}', { ten: stg(id) }))}${A.curBtn(id)}</b>${wk(id) ? `<span>${esc(U('gfLegW', 'khoảng {tuan} tuần', { tuan: wk(id) }))}</span>` : ''}</li>`).join('')}${wk('mock') ? `<li><i>${icon.timer(13)}</i><b>${esc(U('gfMockLeg', 'Luyện đề trước khi thi'))}</b><span>${esc(U('gfLegW', 'khoảng {tuan} tuần', { tuan: wk('mock') }))}</span></li>` : ''}</ol>
-      ${notes.map((n) => `<p class="gx-note">${esc(n)}</p>`).join('')}</div>`;
+      <p class="gx-note">${esc(SAY.hours)}</p>${notes.map((n) => `<p class="gx-note">${esc(n)}</p>`).join('')}</div>`;
     const tryBtn = R.cls ? (A.zaloNo() ? `<button type="button" class="btn b-r gx-cta gx-solid" data-gfzalo>${esc(U('gfClsBtn', 'Hỏi lịch lớp qua Zalo'))}</button>` : '') : L1 && !L1.done ? `<a class="btn b-r gx-cta gx-solid" href="${A.url.lesson(L1.s.id)}">${esc(U('gxTrial', 'Học thử Buổi 1 chặng {ten}', { ten: A.stageRange(L1.c) || stg(L1.c.id) }))} ${icon.next(16)}</a>`
       : `<button type="button" class="btn b-r gx-cta gx-solid" data-login="save" data-login-tab="signup">${esc(U('gfSave', 'Tạo tài khoản để lưu lộ trình'))}</button><p class="gx-sm">${!L1 ? '' /* chưa có bài để học thử thì không nói đã học */ : `<span class="tag t-grn">${icon.check(13)} ${esc(U('gfTried', 'Bạn đã học thử Buổi 1'))}</span> `}<a href="#/hoc-thu">${esc(U('gfTryMore', 'Thử thêm đề luyện và module'))}</a></p>`;
     const right = `<div class="gx-card gx-buyc">${tryBtn}
@@ -242,7 +242,7 @@
      chọn kỳ thi, mức cần đạt, mức đang có là lộ trình đổi ngay (các chặng, số tuần, học phí), cùng nguồn số với Tư vấn (GS().run, A.goalSplit, A.monthPlan).
      Bé là nhân vật chính, nói lộ trình bằng giọng của mình; đổi bé thì cả màn đổi màu. Lựa chọn ghi vào A.goalState như câu trả lời Tư vấn
      (chỉ khi khách bấm, giá trị gợi sẵn không tính là đã trả lời). Nút chính: Học thử Buổi 1 chặng đầu; Tính theo ngày thi (sang Tư vấn, câu còn thiếu). */
-  const BE = { exam: 'Mình hỏi vài câu ngắn thôi, xong là có lộ trình cho bạn.', goal: 'Biết mức cần đạt thì mình mới chọn đúng chặng.', when: 'Có hạn thì mình chia tuần cho vừa sức bạn.', now: 'Làm 10 câu là biết bạn đang ở đâu. Hoặc bạn tự chọn cũng được.', pace: 'Bạn chưa có điểm thi thử thì cứ chọn Bình thường nha.', hpd: 'Câu cuối rồi! Mỗi ngày bạn học được bao lâu?' };
+  const BE = { exam: 'Mình hỏi vài câu ngắn thôi, xong là có lộ trình cho bạn.', goal: 'Biết mức cần đạt thì mình mới chọn đúng chặng.', when: 'Có hạn thì mình chia tuần cho vừa sức bạn.', now: 'Làm 10 câu là biết bạn đang ở đâu. Hoặc bạn tự chọn cũng được.', hpd: 'Bạn chọn mức mình giữ đều được nha.', pace: 'Mỗi tốc độ là một chương trình khác nhau. Bạn bấm So sánh để xem từng buổi nha.' };
   const openEx = () => { const XS = A.goalExams ? A.goalExams(G(), A.goalData()) : ['VSTEP', 'APTIS', 'TOEIC'], se = (GS().get() || {}).exam, g = se && XS.includes(se) ? se : A.guestExam ? A.guestExam() : store.get().gExam; return { XS, ex: XS.includes(g) ? g : XS[0] }; }; /* kỳ thi đã chọn ở Tư vấn đứng trước, để màn đầu ra cùng số với Tư vấn */
   const exitB = () => `<a class="btn btn-sm b-link gx-exit" href="#/">${icon.x(14)} ${esc(U('gxExit', 'Về trang chủ'))}</a>`; /* thoát tư vấn: câu trả lời vẫn giữ, trang chủ có nút Xem tiếp */
   const openPick = () => { /* màn mở đầu: chỉ hiện điều khách đã chọn; chưa chọn thì không gợi sẵn, không ra số (anh 22/12/2026: "vừa vô lại thấy 7 tuần???") */

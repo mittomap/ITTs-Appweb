@@ -41,6 +41,7 @@ const khach = async (br, vp, D) => {
   await p.evaluate(() => { App.loc.hash = '#/tu-van'; }); await p.click('.gx-ask [data-curopen], .gx [data-curopen], [data-curopen]'); await p.waitForSelector('.dlg-cur');
   const doc = () => p.evaluate(() => ({ s: document.querySelector('.cur-sum').innerText, n: document.querySelectorAll('.cur-st li').length, b1: document.querySelector('.cur-st li b').innerText, st: document.querySelectorAll('.cur-st section').length }));
   const M = await doc(); await p.click('[data-curspd=fast]'); const F = await doc(); await shot(p, 'kh-' + vp.width + '-nhanh'); await p.click('[data-curspd=rush]'); const C = await doc();
+  const VI = await p.evaluate(() => App.GOAL.paceWhy); check(M.s.startsWith(VI.mid) && F.s.startsWith(VI.fast) && C.s.startsWith(VI.rush), t + 'mỗi tốc độ nói hợp với nhu cầu nào', [M.s, F.s, C.s]);
   check(M.n === 27 && F.n === 5 && C.n === 12 && new Set([M.b1, F.b1, C.b1]).size === 3, t + 'mỗi tốc độ đúng danh sách buổi của nó', [M, F, C]);
   check(/2 buổi học mới, 1 buổi ôn, 2 buổi kiểm tra/.test(F.s) && F.st === 1 && /Lớp 3 buổi mỗi tuần/.test(C.s) && !/Lớp/.test(F.s), t + 'phần tóm tắt, giai đoạn, lớp có giáo viên', [F, C]);
   const v = await p.evaluate(() => { const d = document.querySelector('.dlg-cur').getBoundingClientRect(), s = document.querySelector('.cur-st').getBoundingClientRect(); return [d.bottom <= innerHeight, s.height > 150, document.documentElement.scrollWidth <= innerWidth + 1]; }); check(v.every(Boolean), t + 'hộp nằm gọn trong màn, danh sách đủ chỗ cuộn', v);
