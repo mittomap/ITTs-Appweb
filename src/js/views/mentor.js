@@ -23,7 +23,7 @@
   if (!A._mqConsentL) { A._mqConsentL = 1; document.addEventListener('change', (e) => { if (!e.target.matches || !e.target.matches('[data-mqconsent]')) return; A.mq.consentSet(e.target.checked); const l = e.target.closest('.mq-consent'); if (l && e.target.checked) { l.classList.remove('er-bad'); e.target.removeAttribute('aria-invalid'); const m = l.parentNode.querySelector('.mq-cneed'); if (m) m.remove(); const d = document.getElementById('mqa-err'); if (d && d.textContent === T('cNeed')) d.hidden = true; } }); }
   /* Chữ trên trang lấy từ admin (A.MENTOR_ROOM.text, xem A.MQ_TEXT): T = chữ thường, H = chữ đã thoát HTML */
   const T = (k, v) => A.mq.tx(k, v), H = (k, v) => esc(A.mq.tx(k, v));
-  /* Trọn bộ + Mentor chưa bấm Bắt đầu mà còn buổi quà: mời bắt đầu Mentor trước khi xếp hàng Zoom để không trừ buổi quà.
+  /* Mentor mua kèm gói cũ (Trọn bộ + Mentor, nay không bán) chưa bấm Bắt đầu: mời bắt đầu Mentor trước khi xếp hàng Zoom để không trừ buổi quà.
      Trả về Promise true = xếp hàng tiếp, false = thôi */
   const pendFirst = () => {
     const R = A.mq.right(); if (!R.pend || R.unl) return Promise.resolve(true);
@@ -71,7 +71,7 @@
     const inp = canSend ? `<label class="vh" for="mqa-text">${H('fText')}</label><textarea id="mqa-text" class="write" rows="3" maxlength="800" placeholder="${esc(C.qPh || '')}"></textarea><p class="mq-err" id="mqa-err" role="alert" hidden></p>` : '';
     /* Chưa có gói trả phí: nhắn hỏi theo số câu thử; có Mentor chưa bắt đầu thì mời bắt đầu; chỉ còn buổi quà thì buổi quà dùng gặp Zoom */
     const buy = R.text ? '' : `<div class="mqa-buy">${icon.chat(16)}<span>${R.pend ? H('aPend', { n: R.pend }) : (R.gift ? H('aGift') : esc(C.qBuy || '')) + ' ' + (free > 0 ? H('aFree', { n: free }).replace(String(free), '<b>' + free + '</b>') : H('aFreeOut'))}</span></div>`;
-    const use = R.ok || R.text ? `<p class="muted mqa-use">${R.unl ? H('aUnl', { n: R.M.uLeft }) : R.text ? H('aSes', { n: R.left }) : H('aGiftUse', { n: R.left })}${queued ? ' ' + H('aQueued') : !zoom && C.on !== false && canSend ? ' ' + H('aOff', { next: A.mq.nextTxt() }) : ''}</p>` : '';
+    const use = R.ok || R.text ? `<p class="muted mqa-use">${R.unl ? H('aUnl', { goi: A.mentorGoi(R.M.unl), n: R.M.uLeft }) : R.text ? H('aSes', { n: R.left }) : H('aGiftUse', { n: R.left })}${queued ? ' ' + H('aQueued') : !zoom && C.on !== false && canSend ? ' ' + H('aOff', { next: A.mq.nextTxt() }) : ''}</p>` : '';
     const btns = `${canSend ? `<button class="btn ${zoom || !R.text ? 'b-o' : 'b-r'}" data-dlg="send">${icon.chat(16)} ${H(trial ? 'bTrial' : 'bSend')}</button>` : ''}${zoom ? `<button class="btn b-r" data-dlg="zoom">${icon.video(16)} ${H('bZoom')}</button>` : ''}`
       + (R.pend && !R.unl ? `<button class="btn b-r" data-dlg="start">${H('bStart')}</button>` : !R.text ? `<button class="btn ${zoom ? 'b-o' : 'b-r'}" data-dlg="shop">${H('bShop')}</button>` : '');
     const onIn = (e) => { if (e.target.id === 'mqa-text') text = e.target.value; };
@@ -189,7 +189,7 @@
       const R = A.mq.right(), sk = C().skills || [], est = live ? A.mq.estimate(d, null, F.want || '') : null;
       /* Gọn trang: ô câu hỏi thu lại, hỏi học viên có muốn nhắn không rồi mới mở (anh yêu cầu 16/12/2026). Đang gõ dở, có tệp, đang sửa hay có lỗi thì giữ mở */
       const openQ = qIsOpen();
-      const use = !live ? (R.text ? '' : H('fTrial', { n: A.mq.freeLeft() })) : R.unl ? H('fUnl', { n: R.M.uLeft }) : H(A.store && (A.store.get().mentor || {}).day === A.mq.today() ? 'fUsed' : 'fFirst', { n: R.left });
+      const use = !live ? (R.text ? '' : H('fTrial', { n: A.mq.freeLeft() })) : R.unl ? H('fUnl', { goi: A.mentorGoi(R.M.unl), n: R.M.uLeft }) + (R.left > 0 && R.M.nextExp ? ' ' + H('fUnlDay', { n: R.left, ngay: A.fmtDate(R.M.nextExp) }) : '') : H(A.store && (A.store.get().mentor || {}).day === A.mq.today() ? 'fUsed' : 'fFirst', { n: R.left });
       /* Gọn: chỉ ô câu hỏi (xếp hàng gặp Zoom thì không bắt buộc), nút đính kèm nhỏ; chọn kỹ năng chỉ hiện khi admin bật (askSkill) */
       return `<div class="stack mq-form">
         ${C().askSkill && sk.length ? `<div class="field"><span class="mq-lb" id="mq-sk-l">${H('fSkill')}</span><div class="filters mq-sk" role="group" aria-labelledby="mq-sk-l">${sk.map((s) => `<button type="button" data-mqsk="${esc(s)}" aria-pressed="${F.skill === s}">${esc(s)}</button>`).join('')}</div></div>` : ''}

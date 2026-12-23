@@ -83,7 +83,7 @@
   A.assistMine = (kind) => {
     if (A.auth && A.auth.guest) return { text: 'Bạn chưa đăng nhập nên mình chưa xem được phần của bạn. Đăng nhập rồi hỏi lại mình nha.', go: ['!login'] };
     if (kind === 'han') { const U = A.units(); return U.length ? { text: 'Các gói bạn đang có:\n' + U.map((u) => `• ${u.title} ${u.wait ? 'hạn ' + A.endTx(u) : u.left > 0 ? 'còn ' + u.left + ' ngày (đến ' + A.fmtDate(u.end) + ')' : 'đã hết hạn'}`).join('\n') } : { text: 'Bạn chưa có gói nào. Bạn chọn mục tiêu, app gợi ý lộ trình và số tháng vừa đủ.', go: ['lo-trinh-mt'] }; }
-    if (kind === 'mentor') { const m = A.mentor(), p = []; if (m.unl && m.uLeft > 0) p.push('Mentor không giới hạn còn ' + m.uLeft + ' ngày'); if (m.left > 0) p.push('còn ' + m.left + ' ngày Mentor'); if (m.pend) p.push(m.pend + ' tháng Mentor chưa bắt đầu'); return p.length ? { text: 'Bạn đang có: ' + p.join(', ') + '.' } : { text: 'Bạn chưa có gói Mentor còn hạn.', go: ['mua-mentor'] }; }
+    if (kind === 'mentor') { const m = A.mentor(), p = []; if (m.unl && m.uLeft > 0) p.push(A.mentorGoi(m.unl) + ' còn ' + m.uLeft + ' ngày'); if (m.left > 0) p.push('còn ' + m.left + ' ngày Mentor'); if (m.pend) p.push(m.pend + ' tháng Mentor chưa bắt đầu'); return p.length ? { text: 'Bạn đang có: ' + p.join(', ') + '.' } : { text: 'Bạn chưa có gói Mentor còn hạn.', go: ['mua-mentor'] }; }
     const H = A.heroCta ? A.heroCta() : null; return H ? { text: (H.note ? String(H.note).replace(/<[^>]+>/g, '').replace(/[.\s]*$/, '. ') : '') + 'Bấm nút dưới đây là vào đúng chỗ.', link: [H.btn, H.href], go: ['lo-trinh'] } : { text: 'Bạn mở Trang chủ là thấy bài học nên học tiếp.', go: ['home'] };
   };
 })(window.App);
