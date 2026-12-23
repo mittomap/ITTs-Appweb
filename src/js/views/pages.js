@@ -598,9 +598,10 @@
     const c = A.findCourse(A.myCourse()); if (!c || !A.goalState || !A.goalState.on()) return null;
     const ex = c.exam, lv = (e) => A.goalState.goals(e).map((x) => String(x[0])), L = lv(ex), GL = A.goalLegs(ex), i = L.indexOf(A.goalState.fit(ex, GL.goal)), diem = (e) => !!((A.EXAMS || {})[e] || {}).scored, nhieu = new Set(A.COURSES.filter((x) => x.owned).map((x) => x.exam)).size > 1, ten = (e, g) => (diem(e) || nhieu ? e + ' ' + g : g); /* có từ 2 kỳ thi thì ghi rõ "VSTEP B2" */
     const other = { q: T_('goalAskAny', 'Bạn có muốn đổi mục tiêu không?'), ex, goal: L[i] || '' }; /* mở form ở đúng đích đang học */
-    if (A.COURSES.some((x) => x.exam === ex && x.owned) && !A.COURSES.some((x) => x.exam === ex && x.owned && A.courseAccess(x.id) === 'on')) return { q: String(T_('goalAskExp', 'Khóa {kythi} đã hết hạn. Bạn có muốn học tiếp không?')).replace('{kythi}', ex), ex, goal: L[i] || '' };
+    if (A.COURSES.some((x) => x.exam === ex && x.owned) && !A.COURSES.some((x) => x.exam === ex && x.owned && A.courseAccess(x.id) === 'on')) return Object.assign(other, { sub: 1 }); /* hết hạn: Gia hạn trên thẻ khóa là việc chính, đổi mục tiêu là việc phụ */
     if (A.startNeed && A.startNeed(ex)) return other; /* còn chưa chọn chặng bắt đầu */
-    if (i >= 0 && i < L.length - 1) return { q: String(T_('goalAskUp', 'Bạn có muốn học tiếp lên {daura} không?')).replace('{daura}', ten(ex, L[i + 1])), ex, goal: L[i + 1], up: 1 };
+    const tot = GL.L.reduce((t, x) => t + (A.courseTotalN(x) || 0), 0), pc = tot ? GL.L.reduce((t, x) => t + Math.min(A.courseDoneN(x) || 0, A.courseTotalN(x) || 0), 0) / tot * 100 : 0; /* mới học thì chưa mời lên mức cao hơn (GOAL.askUpPct) */
+    if (i >= 0 && i < L.length - 1) return pc < (+(A.GOAL || {}).askUpPct || 0) ? other : { q: String(T_('goalAskUp', 'Bạn có muốn học tiếp lên {daura} không?')).replace('{daura}', ten(ex, L[i + 1])), ex, goal: L[i + 1], up: 1 };
     /* Đích cao nhất: học xong rồi mới mời kỳ thi khác, ưu tiên kỳ thi đang có quyền học; còn đang học dở thì chỉ hỏi có đổi mục tiêu không */
     if (!GL.L.length || !GL.L.every((x) => A.courseTotalN(x) && A.courseDoneN(x) >= A.courseTotalN(x))) return other;
     const co = (e) => A.COURSES.some((x) => x.exam === e && x.owned && A.courseAccess(x.id) === 'on'), done = (e) => { const G2 = A.goalLegs(e).L; return G2.length && G2.every((x) => A.courseTotalN(x) && A.courseDoneN(x) >= A.courseTotalN(x)); };
@@ -621,12 +622,13 @@
       /* Hai tab: Đã sở hữu (khi có khóa) và Theo mục tiêu. Người chưa có khóa mở thẳng vào Theo mục tiêu */
       const MO = A.monthsOn && A.monthsOn(), myEx = MO ? A.examList().concat(Object.keys(A.PATHS || {})).filter((e, i, L) => L.indexOf(e) === i && mine.some((c) => c.exam === e)) : [];
       const tabs = (mine.length ? [['own', MO ? T_('tabMine', 'Mục tiêu của tôi') : T_('tabOwned', 'Đã sở hữu'), MO ? '' : mine.length]] : []).concat(gui ? [['goal', (A.GOAL || {}).tabName || 'Tư vấn đạt mục tiêu', '']] : []);
+      const song = (e) => mine.some((c) => c.exam === e && A.courseAccess(c.id) === 'on') ? 0 : 1; myEx.sort((a, b) => song(a) - song(b)); /* khóa còn hạn đứng trước khóa hết hạn */
       if (!tabs.some((t) => t[0] === tab)) tab = tabs.length ? tabs[0][0] : '';
       /* Đã có khóa (23/12/2026, anh: hai nút chuyển nhỏ dễ bị bỏ qua): không còn thanh tab. Tư vấn đạt mục tiêu mới là một khối trên cùng, đúng một dòng: tên và nút,
          bấm vào thì trang hiện bộ tư vấn, có nút quay về các khóa đang học. Người chưa có khóa vẫn mở thẳng vào bộ tư vấn (đó là việc chính của họ) */
       const two = tabs.length > 1, ask = two && tab !== 'goal' ? A.goalAsk() : null;
       const bar = !two ? '' : tab === 'goal' ? `<button type="button" class="btn b-link co-back" data-ctab="own">${icon.back(16)} ${esc(new Set(mine.map((c) => c.exam)).size > 1 ? T_('goalBackN', 'Về các khóa đang học') : T_('goalBack', 'Về khóa đang học'))}</button>`
-        : `<div class="exp-note gn-note" data-tour-at="ctabs"><span class="exp-ic" aria-hidden="true">${icon.sparkle(20)}</span><p><b>${esc(T_('goalNewT', 'Tư vấn đạt mục tiêu mới'))}</b>${ask ? `<span>${esc(ask.q)}</span>` : ''}</p><button type="button" class="btn btn-sm b-r" data-ctab="goal"${ask ? ` data-gaex="${esc(ask.ex)}" data-gagoal="${esc(ask.goal)}"${ask.up ? ' data-gaup' : ''}` : ''}>${esc(ask && ask.up ? T_('goalAskBtn', 'Xem lộ trình') : T_('goalNewBtn', 'Bắt đầu tư vấn'))}</button></div>`;
+        : `<div class="exp-note gn-note" data-tour-at="ctabs"><span class="exp-ic" aria-hidden="true">${icon.sparkle(20)}</span><p><b>${esc(T_('goalNewT', 'Tư vấn đạt mục tiêu mới'))}</b>${ask ? `<span>${esc(ask.q)}</span>` : ''}</p><button type="button" class="btn btn-sm ${ask && ask.sub ? 'b-o' : 'b-r'}" data-ctab="goal"${ask ? ` data-gaex="${esc(ask.ex)}" data-gagoal="${esc(ask.goal)}"${ask.up ? ' data-gaup' : ''}` : ''}>${esc(ask && ask.up ? T_('goalAskBtn', 'Xem lộ trình') : ask && ask.sub ? T_('ownGoalChg', 'Đổi mục tiêu') : T_('goalNewBtn', 'Bắt đầu tư vấn'))}</button></div>`;
       const pk = A.afiPickNote ? A.afiPickNote() : '';
       /* Chưa mua nhưng đã tư vấn, đã đặt đơn hay đang học thử (A.planned): chặng đang học thử và nút Học tiếp nằm trên, bộ câu hỏi thu vào nút Đổi mục tiêu (vòng 3) */
       const PL = tab === 'goal' && !own1 && gui && !(A.auth && A.auth.guest) && A.planned ? A.planned() : {}, H = PL.cid ? A.heroCta() : null, tr = H && H.s ? H : null;

@@ -57,6 +57,7 @@
     classPerWeek: 3, classWaitWeeks: 1, /* tuần chờ khai giảng: còn ít hơn thời gian lớp + số này thì không gợi ý lớp */
     /* Khả năng đạt (%), ước tính, không phải cam kết. Lý do chọn mặc định: docs/02.
        base: người tự học trên app, học đủ giờ app khuyến nghị, nhảy 1 bậc. Giờ có ít hơn giờ cần thì trừ dần (shortK), dư giờ thì cộng ít (extraK, tối đa extraMax). */
+    askUpPct: 70, /* thanh tư vấn ở trang Khóa học: học xong từ mức % này của mục tiêu đang theo mới hỏi học tiếp lên mức cao hơn */
     advMaxH: 2, advMinWeeks: 4, advRushWeeks: 8, /* khuyến nghị (hội đồng 23/12/2026): app gợi ý thoải mái tới 2 giờ mỗi ngày, trên mức đó nói rõ là nặng; còn dưới 4 tuần cho một chặng thì khuyên dời ngày thi */
     mHpdCap: 3, /* giờ/ngày tối đa dùng để tính số tháng gợi ý (không lấy số giờ quá cao học viên nhập) */
     noMock: ['TOEIC'], /* kỳ thi chưa có đề Thi thử trên app: không tính, không hứa phần luyện đề */
