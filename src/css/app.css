@@ -5195,3 +5195,7 @@ html:has(.gl-odds) .tutor-bubble,html:has(.gl-res:not(.wait)) .tutor-bubble,html
 .stg-l i{flex:none;font-style:normal;font-size:12.5px;color:var(--mute);min-width:22px;display:flex}.stg-l .xong i{color:var(--grnI)}.stg-l .cho{color:var(--mute)}
 .stg-l .het{color:var(--acI);font-weight:600}
 @media (hover:hover){.stg-h:not(.on):hover,.stg-l>*:hover{background:var(--soft)}}
+/* Bản học nhanh lùi vào dưới chặng gốc: không đếm là một chặng riêng */
+.kc-s.kc-alt{margin-left:28px}
+.stg-l .cho svg{margin-left:auto;flex:none}
+@media (max-width:760px){.hz-c.hz-rs .hz-stair{display:none}.kc-s.kc-alt{margin-left:16px}}

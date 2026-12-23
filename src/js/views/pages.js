@@ -652,7 +652,7 @@
   /* Hàng một bài trong danh sách bài của chặng (views/khoa.js) */
   A.sessionRow = (s, i, SS) => {
     /* Buổi chưa mở theo gói (khách, tài khoản chưa mua, khóa hết hạn; rà 18/12/2026: tài khoản chưa mua trước đây thấy buổi 2 "Sẵn sàng") hiện ổ khóa chung (login.js), không nút Mở buổi, không sổ; bấm là sang đơn mua khóa */
-    if (!A.sessionOpen(A.courseOfSession(s.id), s.id)) return `<div class="sess-row"><div class="sess locked g-locked" data-checkout="${esc(A.courseOfSession(s.id))}" role="button" tabindex="0"><span class="pring locked"><span>${icon.lock(16)}</span></span><div class="tx"><span class="k">Bài ${s.no}</span><b>${esc(s.title)}</b>${A.guestLockLine(1, (A.findCourse(A.courseOfSession(s.id)) || {}).exam)}</div></div></div>`;
+    if (!A.sessionOpen(A.courseOfSession(s.id), s.id)) return `<div class="sess-row"><div class="sess locked g-locked" data-${A.courseAccess(A.courseOfSession(s.id)) === 'exp' ? 'shop' : 'checkout'}="${esc(A.courseOfSession(s.id))}" role="button" tabindex="0"><span class="pring locked"><span>${icon.lock(16)}</span></span><div class="tx"><span class="k">Bài ${s.no}</span><b>${esc(s.title)}</b>${A.guestLockLine(1, (A.findCourse(A.courseOfSession(s.id)) || {}).exam)}</div></div></div>`;
     const st = A.sessionStats(s), open = A.sessionUnlocked(i, SS), pct = st.prog;
     const state = !open ? 'locked' : st.pct >= A.pass() - 1e-9 ? 'passed' : st.done ? 'done' : st.started ? 'doing' : 'new';
     const inner = !open ? icon.lock(16) : state === 'passed' || state === 'done' || pct >= 100 ? icon.check(18) : pct + '%';

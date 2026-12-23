@@ -20,7 +20,7 @@ window.App = window.App || {};
   /* Bậc thang tới đầu ra (góc phải khối mở đầu trang Khóa học): mỗi mức một bậc, đầy dần theo số buổi đã học, bé đứng ở mức đang có, cờ ở đích.
      L: [{ t (tên mức), p (0–100, phần đã học để tới mức này), href, tip }]; bậc đầu là mức lúc bắt đầu. at: bậc bé đang đứng */
   A.hzStair = (L, at, mood) => `<ol class="hz-stair${L.length < 3 ? ' mot' : ''}" style="--n:${L.length}">${L.map((x, i) => { const end = i === L.length - 1, b = `<i style="--p:${x.p}%"></i><b>${A.esc(x.k || x.t)}</b>`;
-    return `<li style="--i:${i}" class="${i === at ? 'cur' : ''}${end ? ' dich' : ''}${x.p >= 100 ? ' on' : ''}"><span class="hz-sb">${end ? A.icon.flag(26) : ''}${i === at ? A.cam(mood || 'happy', 120) : ''}</span>${x.href ? `<a href="${x.href}" title="${A.esc(x.tip)}" aria-label="${A.esc((x.k || x.t) + ' · ' + x.tip)}">${b}</a>` : `<span class="hz-sq">${b}</span>`}</li>`; }).join('')}</ol>`;
+    return `<li style="--i:${i}" class="${i === at ? 'cur' : ''}${end ? ' dich' : ''}${x.p >= 100 ? ' on' : ''}"><span class="hz-sb">${end ? A.icon.flag(26) : ''}${i === at ? A.cam(mood || 'happy', 120) : ''}</span>${x.href ? `<a href="${x.href}"${x.at || ''} title="${A.esc(x.tip)}" aria-label="${A.esc((x.k || x.t) + ' · ' + x.tip)}">${b}</a>` : `<span class="hz-sq">${b}</span>`}</li>`; }).join('')}</ol>`;
   /* Chia trang dùng chung (docs/10 mục 20) cho mọi danh sách, bảng có thể dài: app học viên, trang quản trị, Cổng Mentor.
      A.pager(id, list, { per, key, admin }) → { rows, html, page, pages }. id: tên danh sách, duy nhất trên trang; key: bộ lọc / ô tìm đang dùng,
      đổi bộ lọc thì về trang 1; admin: nút kiểu trang quản trị; per: số mục mỗi trang (mặc định DISPLAY.perPage / perPageAdmin, sửa ở admin › Cỡ hiển thị).

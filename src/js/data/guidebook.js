@@ -81,7 +81,7 @@
         'Mỗi kỳ thi có một trang khóa, gồm mọi chặng. Chặng đang học mở sẵn, các chặng khác thu gọn. Trong chặng, bạn thấy bài nào đã đạt, bài nào đang học và bài nào chưa tới lượt.', [
           I('Chặng đang học', 'Đầu trang ghi chặng bạn đang học, số bài đã xong và nút vào bài tiếp theo.', 'course-go'),
           I('Các chặng', 'Bấm tên một chặng để mở danh sách bài, bấm lần nữa để thu gọn. Chặng chưa tới bạn vẫn mở xem trước được. Trong chặng có nút Thông tin chặng nói rõ chặng dành cho ai, học xong làm được gì.', 'stages'),
-          I('Cấu trúc đề, Thang điểm', 'Thẻ Bài học là các chặng. Thẻ Cấu trúc đề và Thang điểm nói đề thi gồm những phần nào, chấm điểm ra sao.', 'course-tabs'),
+          I('Cấu trúc đề, Thang điểm', 'Có ở khóa VSTEP và TOEIC. Thẻ Cấu trúc đề, Thang điểm nói đề thi gồm những phần nào, chấm điểm ra sao.', 'course-tabs'),
           I('Sổ câu sai của chặng', 'Mọi câu bạn làm sai trong chặng đều nằm ở đây. Số đỏ là số câu còn sai.', 'wrongbook'),
           I('Bài đã đạt', 'Dấu tích xanh nghĩa là bạn đã đạt mốc. Khi muốn làm lại, bạn bấm Ôn lại.', 'css:.sess-row:has(.sess.passed)'),
           I('Bài đang học', 'Vòng phần trăm cho biết bạn đã làm được bao nhiêu. Bạn bấm Học tiếp để vào bài.', 'css:.sess-row:has(.sess.doing)'),
