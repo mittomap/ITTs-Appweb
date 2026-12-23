@@ -142,7 +142,7 @@
     ['nextAt', 'Ca kế tiếp: {time}, {day} (dùng trong lời "Mentor trả lời...")', 'từ {time} {day}'],
     ['nextNone', 'Ca kế tiếp: khi chưa có lịch', 'trong giờ gặp Mentor kế tiếp'],
     ['rOff', 'Phòng: nhãn ngoài giờ', 'Ngoài giờ'],
-    ['rLiveTag', 'Phòng: nhãn khi chưa có Mentor trực', 'Chưa có Mentor'],
+    ['rLiveTag', 'Phòng: nhãn khi chưa có Mentor trực', 'Chưa có Mentor trực'],
     ['rDuty', 'Phòng: ai đang trực · {name} = tên Mentor đang trực', '{name} đang sẵn sàng'],
     ['loading', 'Màn chờ khi đang tải phòng Mentor từ máy chủ', 'Đang tải phòng Mentor…'],
     ['liveSlot', 'Giờ trực: tên ca khi Mentor trực ngoài khung giờ', 'Giờ gặp thêm'],
