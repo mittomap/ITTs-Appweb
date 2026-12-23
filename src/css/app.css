@@ -4905,3 +4905,5 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 }
 /* Nút biểu tượng đầu màn học trên điện thoại có nhãn ngắn dưới biểu tượng (Sổ tay, Câu sai) */
 @media (max-width:640px){.l-top .l-notes{flex-direction:column;gap:1px;padding:4px 6px;min-width:50px;line-height:1.1}.l-top .l-notes>span{display:block;font-size:11px;white-space:nowrap}.l-top .l-wrong{position:relative}.l-top .l-wrong i{position:absolute;top:-6px;right:-6px;font-size:11px;min-width:18px;height:18px;padding:0 4px}}
+.co-said{align-items:flex-start;font-weight:500}.co-said>svg{flex:none;margin-top:1px}
+.co-gon .row{justify-content:space-between;align-items:flex-start;gap:12px}

@@ -125,7 +125,7 @@
   /* Thẻ đơn (chờ xác nhận, còn thiếu tiền, đã hủy) ở mọi trang là một kiểu: A.ordCard (views/hub.js) */
   A.ordWaitCard = () => (A.ordCard ? A.ordCard() : '');
   /* Đơn trung tâm đã hủy: thẻ ở Trang chủ nằm lại tới khi học viên bấm Đóng */
-  A.ordOffs = () => waits().filter((w) => w.off && w.said && !w.hid);
+  A.ordOffs = () => waits().filter((w) => w.off && (w.said || +w.got > 0 || +w.back > 0) && !w.hid);
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-ordhid]'); if (!b) return; e.preventDefault(); const L = waits(); L.forEach((w) => { if (w.oid === b.dataset.ordhid) w.hid = 1; }); putWaits(L); if (A.rerenderView) A.rerenderView(); });
   /* Một câu duy nhất về lúc trung tâm xác nhận đơn, dùng ở mọi thẻ và màn chuyển khoản */
   A.ordWhen = () => { const h = A.contact().hours; return A.uiTx('ordSaidS') + (h ? ' ' + A.uiTx('ordHours', { gio: h }) : ''); };
@@ -371,7 +371,7 @@
       const ments = [{ id: '', name: 'Không thêm Mentor', price: null }].concat((A.MENTOR_MONTHLY || []).map((m) => ({ id: m.id, name: 'Mentor ' + m.name.toLowerCase(), sub: combo ? 'Đã có Mentor trong gói Trọn bộ + Mentor' : A.priceSub(m), price: m.price, dis: !!combo })))
         .concat((A.MENTOR || []).filter((m) => m.id === 'mt5' || (m.id === 'mt1' && S.mentor === 'mt1')).map((m) => ({ id: m.id, name: m.qty ? 'Mentor theo buổi' : 'Mentor ' + m.name.toLowerCase(), sub: A.priceSub(m), price: m.qty ? (S.qty || 1) * A.MENTOR_PRICE : m.price })));
       /* Vào từ hộp Mua thêm với gói Mentor đã chọn: chỉ hiện gói đó, muốn đổi thì mở danh sách */
-      if (S.gon && !S.items.length && !(S.mods || []).length && (S.mentor || S.grade)) return h + `<section class="stack co-gon"><div class="row"><div><h2 style="font-size:18px">${esc(O.lines.map((x) => x.name).join(', '))}</h2><p class="muted" style="font-size:14px">${esc(O.lines.map((x) => x.sub || '').filter(Boolean).join(' · '))}</p></div><b>${A.money(O.total)}</b></div><p><button type="button" class="btn btn-sm b-o" data-gonx>${esc(A.uiTx('coGonDoi'))}</button></p></section>`;
+      if (S.gon && O.lines.length && !S.items.length && !(S.mods || []).length && (S.mentor || S.grade)) return h + `<section class="stack co-gon"><div class="row"><div><h2 style="font-size:18px">${esc(O.lines.map((x) => x.name).join(', '))}</h2><p class="muted" style="font-size:14px">${esc(O.lines.map((x) => x.sub || '').filter(Boolean).join(' · '))}</p></div><b>${A.money(O.total)}</b></div><p><button type="button" class="btn btn-sm b-o" data-gonx>${esc(A.uiTx('coGonDoi'))}</button></p></section>`;
       const mSel = combo && /^mu/.test(S.mentor) ? '' : S.mentor;
       const qtyBox = `<span class="qty"><button type="button" data-qty="-1" aria-label="Bớt 1 buổi">−</button><b>${S.qty || 1}</b><button type="button" data-qty="1" aria-label="Thêm 1 buổi">+</button></span>`;
       const G = (A.MENTOR || []).find((m) => m.id === 'combo');
@@ -395,7 +395,7 @@
 
     if (S.step === 2 && !S.tok && A.selling()) { S.step = 0; delete S.oid; delete S.lockAt; } /* đơn mô phỏng dở từ trước khi bán thật */
     /* Đã báo chuyển khoản: việc đã xong phía học viên, nói ngay đầu trang */
-    const saidBox = () => { const d = new Date(+S.said || Date.now()), p = (n) => String(n).padStart(2, '0'); return `<div class="mup-ok co-wait co-said" role="status"><span aria-hidden="true">${icon.check(20)}</span><span><b>${esc(A.uiTx('ordSaidAt', { gio: p(d.getHours()) + ':' + p(d.getMinutes()), ngay: p(d.getDate()) + '/' + p(d.getMonth() + 1) }))}</b> ${esc(A.uiTx('coSaid') + ' ' + A.ordWhen())}</span></div>${A.zaloNo && A.zaloNo() ? `<p style="margin:0"><button type="button" class="btn btn-sm b-o" data-ordzalo="${esc(S.oid)}">${esc((A.UI_TEXT || {}).ordWaitZalo || 'Nhắn Zalo kèm mã đơn')}</button></p>` : ''}`; };
+    const saidBox = () => { const d = new Date(+S.said || Date.now()), p = (n) => String(n).padStart(2, '0'); return `<div class="mup-ok co-wait co-said" role="status">${icon.check(20)}<span><b>${esc(A.uiTx('ordSaidAt', { gio: p(d.getHours()) + ':' + p(d.getMinutes()), ngay: p(d.getDate()) + '/' + p(d.getMonth() + 1) }))}</b> ${esc(A.uiTx('coSaid') + ' ' + A.ordWhen())}</span></div>${A.zaloNo && A.zaloNo() ? `<p style="margin:0"><button type="button" class="btn btn-sm b-o" data-ordzalo="${esc(S.oid)}">${esc((A.UI_TEXT || {}).ordWaitZalo || 'Nhắn Zalo kèm mã đơn')}</button></p>` : ''}`; };
     const stepPay = (O) => {
       const P = PAY().find((p) => p.id === S.pay) || PAY()[0], ref = REF(S.oid), BK = A.payInfo(), live = !!S.tok;
       if (isOff()) return `<div class="exp-note warn" role="alert"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>${esc(A.uiTx(((w) => +w.got > 0 || +w.back > 0)(waits().find((w) => w.oid === S.oid) || {}) ? 'ordOffK' : 'ordOff', { ma: S.oid }))}${esc(A.ordOffMore(waits().find((w) => w.oid === S.oid) || {}))}</p></div>`;
