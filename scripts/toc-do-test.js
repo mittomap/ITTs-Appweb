@@ -17,7 +17,7 @@ const admin = async (br, w) => {
   const kq = await p.$$eval('.st-curr', (L) => L.map((r) => r.querySelectorAll('.st-curc').length)); check(kq.length >= 6 && kq.every((n) => n === 3), t + 'mỗi chặng đủ 3 ô tốc độ', kq);
   await p.click('[data-sa=curnew][data-cid="vstep-b1"][data-sp1="fast"]'); await p.waitForSelector('[data-sa=curshow]');
   await p.click('[data-sa=curshow]'); check(/nhập các buổi trước/.test(await p.innerText('body')), t + 'chưa có buổi thì chưa bật được');
-  await p.click('[data-sa=curpaste]'); await p.fill('#st-curx', BANG); const n = await p.innerText('#st-curn'); const xau = 'Tuần\tBuổi\tChủ đề\tLoại\n1\tBuổi 1:\tA\tHọc\n\t2.\tB\tThi\n\tGiai đoạn 2: đề\n2\t03\tC\tÔn\nTổng\t\t3 buổi'; /* thừa cột Tuần, ô gộp, dòng giai đoạn, dòng tổng */
+  await p.waitForTimeout(500); /* app bỏ qua bấm đúp */ await p.click('[data-sa=curpaste]'); await p.fill('#st-curx', BANG); const n = await p.innerText('#st-curn'); const xau = 'Tuần\tBuổi\tChủ đề\tLoại\n1\tBuổi 1:\tA\tHọc\n\t2.\tB\tThi\n\tGiai đoạn 2: đề\n2\t03\tC\tÔn\nTổng\t\t3 buổi'; /* thừa cột Tuần, ô gộp, dòng giai đoạn, dòng tổng */
   await p.fill('#st-curx', xau); const x1 = await p.innerText('#st-curn'); await p.fill('#st-curx', '1\t1\tTổng quan\tHọc\n\t2\tViết\tHọc'); const x2 = await p.innerText('#st-curn'), kh = await p.isDisabled('.st-curdlg [data-dlg="1"]'); await p.fill('#st-curx', BANG);
   check(/^Nhận được 3 buổi: 1 học mới, 1 ôn, 1 kiểm tra/.test(x1) && /Bạn sửa/.test(x2) && kh, t + 'bảng lạ: tìm cột theo tiêu đề, bỏ dòng gộp; thừa cột thì báo và chặn', [x1, x2, kh]);
   check(/Nhận được 5 buổi: 2 học mới, 1 ôn, 2 kiểm tra/.test(n), t + 'dán từ Excel: bỏ dòng tiêu đề, đọc ô có xuống dòng, nhận loại buổi', n); await shot(p, 'adm-' + w + '-dan');
@@ -46,8 +46,8 @@ const khach = async (br, vp, D0) => { const D = JSON.parse(JSON.stringify(D0)); 
   check(/2 buổi học mới, 1 buổi ôn, 2 buổi kiểm tra/.test(F.s) && F.st === 1 && /Lớp 3 buổi mỗi tuần/.test(C.s) && !/Lớp/.test(F.s), t + 'phần tóm tắt, giai đoạn, lớp có giáo viên', [F, C]);
   const v = await p.evaluate(() => { const d = document.querySelector('.dlg-cur').getBoundingClientRect(), s = document.querySelector('.cur-st').getBoundingClientRect(); return [d.bottom <= innerHeight, s.height > 150, document.documentElement.scrollWidth <= innerWidth + 1]; }); check(v.every(Boolean), t + 'hộp nằm gọn trong màn, danh sách đủ chỗ cuộn', v);
   await p.click('[data-curspd=fast]'); await p.click('[data-dlg="pick:fast"]'); await p.waitForFunction(() => { const S = App.goalState.get(); return App.goalState.run(S).pace === 'fast'; }, null, { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(500); await shot(p, 'kh-' + vp.width + '-kq');
-  check(await p.evaluate(() => /Xem 5 buổi học/.test(document.body.innerText)), t + 'chọn ngay trong hộp: kết quả theo chương trình Nhanh');
-  await p.click('[data-curopen]'); await p.waitForSelector('.dlg-cur'); check(await p.getAttribute('[data-curspd=fast]', 'aria-checked') === 'true', t + 'mở lại đúng tốc độ đang chọn'); await p.goBack(); await p.waitForTimeout(400); check(!(await p.$('.dlg-cur')) && await p.evaluate(() => /Xem 5 buổi học/.test(document.body.innerText)), t + 'nút Quay lại đóng hộp, vẫn ở kết quả');
+  check(await p.evaluate(() => /Xem 5 bài học/.test(document.body.innerText)), t + 'chọn ngay trong hộp: kết quả theo chương trình Nhanh');
+  await p.click('[data-curopen]'); await p.waitForSelector('.dlg-cur'); check(await p.getAttribute('[data-curspd=fast]', 'aria-checked') === 'true', t + 'mở lại đúng tốc độ đang chọn'); await p.goBack(); await p.waitForTimeout(400); check(!(await p.$('.dlg-cur')) && await p.evaluate(() => /Xem 5 bài học/.test(document.body.innerText)), t + 'nút Quay lại đóng hộp, vẫn ở kết quả');
   check(!p.errs.length, t + 'không lỗi mã', p.errs); await p.context().close();
 };
 (async () => {

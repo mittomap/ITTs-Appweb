@@ -26,7 +26,8 @@
   const P0 = (cid) => (A.monthsOn && A.monthsOn() ? 'mo:' + Math.max(1, Math.round(((A.moNeed && cid ? A.moNeed((A.findCourse(cid) || {}).exam) : null) || {}).gm || +(A.GOAL || {}).mStart || 1)) : ((A.APP_PLANS || []).find((p) => p.id === 'pkg01') || (A.APP_PLANS || [])[0] || {}).id); /* bán theo tháng: chọn sẵn số tháng gợi ý theo lộ trình đã tư vấn (A.moNeed), chưa tư vấn thì GOAL.mStart (1 tháng) */
   /* Mở trang thanh toán với đơn chọn sẵn: { cid, plan } (1 khóa) hoặc { items: [{cid, plan}], fromCart }, kèm { mentor, qty, grade, mods } */
   /* Đơn đang chọn dở (vòng chấm 1: bỏ ngang Thanh toán rồi mở lại thì giỏ trống): giữ trong dữ liệu tài khoản 30 ngày, giỏ hàng trống thì mời làm tiếp */
-  const putDraft = (c) => { const st = store.get(); if (c && (c.items || []).length) st.coDraft = { items: c.items.map((x) => ({ cid: x.cid, plan: x.plan })), route: c.route, at: Date.now() }; else delete st.coDraft; store.save(); };
+  const putDraft = (c) => { const st = store.get(); if (c && (c.items || []).length) st.coDraft = { items: c.items.map((x) => ({ cid: x.cid, plan: x.plan })), route: c.route, mentor: c.mentor || '', qty: c.qty || 1, grade: !!c.grade, mods: c.mods || [], at: Date.now() }; else delete st.coDraft; store.save(); };
+  const draftAdd = (D) => ({ mentor: D.mentor || '', qty: D.qty || 1, grade: !!D.grade, mods: D.mods || [] }); /* phần mua thêm của đơn dở: gói Mentor, chấm bài, module */
   const getDraft = () => { const d = store.get().coDraft; return d && d.route && (d.items || []).length && Date.now() - (+d.at || 0) < 30 * 864e5 && d.items.every((x) => A.findCourse(x.cid)) ? d : null; };
   A.checkout = (cart) => {
     const c = Object.assign({}, cart || {});
@@ -286,7 +287,7 @@
       const L = A.cart.items(), OW = A.ordCard ? A.ordCard() : '';
       /* Đơn vừa báo đã chuyển thì không mời thanh toán lại chính đơn đó: tránh chuyển tiền hai lần */
       const D0 = !L.length && getDraft(), D = D0 && liveW().some((w) => w.said && w.snap && (w.snap.route === D0.route || JSON.stringify(w.snap.items) === JSON.stringify(D0.items))) ? null : D0;
-      if (D) { const O = A.orderCalc({ items: D.items }); return OW + `<div class="card empty">${A.cam('think', 88)}<h2>${esc((A.UI_TEXT || {}).coDraftT || 'Bạn đang chọn dở một đơn')}</h2><p class="muted">${esc(O.lines.map((x) => x.name + (x.course && !x.name.includes(x.course) ? ' · ' + x.course : '')).join(' + '))} · ${A.money(O.total)}</p><div class="row" style="justify-content:center;gap:8px"><a class="btn b-r" href="${esc(D.route)}" data-codraft>${esc((A.UI_TEXT || {}).coDraftGo || 'Thanh toán tiếp')}</a><button type="button" class="btn b-o" data-codraftx>${esc((A.UI_TEXT || {}).coDraftX || 'Bỏ đơn này')}</button></div></div>`; }
+      if (D) { const O = A.orderCalc(Object.assign({ items: D.items }, draftAdd(D))); return OW + `<div class="card empty">${A.cam('think', 88)}<h2>${esc((A.UI_TEXT || {}).coDraftT || 'Bạn đang chọn dở một đơn')}</h2><p class="muted">${esc(O.lines.map((x) => x.name + (x.course && !x.name.includes(x.course) ? ' · ' + x.course : '')).join(' + '))} · ${A.money(O.total)}</p><div class="row" style="justify-content:center;gap:8px"><a class="btn b-r" href="${esc(D.route)}" data-codraft>${esc((A.UI_TEXT || {}).coDraftGo || 'Thanh toán tiếp')}</a><button type="button" class="btn b-o" data-codraftx>${esc((A.UI_TEXT || {}).coDraftX || 'Bỏ đơn này')}</button></div></div>`; }
       if (!L.length) return OW + `<div class="card empty">${A.cam('think', 88)}<h2>${esc((A.UI_TEXT || {}).cartEmptyTitle || 'Giỏ hàng đang trống')}</h2><p class="muted">${esc((A.UI_TEXT || {}).cartEmptyText || 'Bạn bấm “Thêm vào giỏ” ở khóa muốn học. Chọn được nhiều khóa rồi thanh toán một lần.')}</p>${A.auth && A.auth.guest && A.url.goal ? `<div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap"><a class="btn b-r" href="${A.url.goal()}">${esc((A.UI_TEXT || {}).gNavFind || 'Tư vấn lộ trình')}</a><a class="btn b-o" href="#/khoa-hoc">${esc((A.UI_TEXT || {}).cartFee || 'Xem học phí')}</a></div>` : `<a class="btn b-r" href="${A.url.courses()}">Xem khóa học</a>`}</div>`;
       const O = A.orderCalc({ items: L });
       return OW + `<div class="co-grid"><section class="card pad stack co-main"><div><h2 style="font-size:18px">${L.length} khóa trong giỏ</h2><p class="muted" style="font-size:14px">Bạn chọn gói cho từng khóa. Mã giới thiệu nhập ở bước thanh toán và dùng cho cả đơn.</p></div>
@@ -297,7 +298,7 @@
     onClick(b) {
       if (b.dataset.cartrm) { A.cart.remove(b.dataset.cartrm); return true; }
       if (b.hasAttribute('data-codraftx')) { putDraft(null); return true; }
-      if (b.hasAttribute('data-codraft')) { const D = getDraft(); if (D) { A.checkout({ items: D.items, fromCart: !/\/thanh-toan\/[\w-]+$/.test(D.route) }); return; } }
+      if (b.hasAttribute('data-codraft')) { const D = getDraft(); if (D) { A.checkout(Object.assign({ items: D.items }, draftAdd(D), { fromCart: !/\/thanh-toan\/[\w-]+$/.test(D.route) })); return; } }
       if (b.hasAttribute('data-cartgo')) { A.checkout({ items: A.cart.items(), fromCart: true }); }
     },
     onChange(e) { const t = e.target; if (t.dataset.cartplan) { A.cart.setPlan(t.dataset.cartplan, t.value); return true; } }
@@ -310,7 +311,7 @@
     let saved = null; try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
     if (saved && (saved.route !== A.url.checkout(cid) || (saved.who && saved.who !== ((A.auth && A.auth.who) || '')))) saved = null; /* đơn dở của người đăng nhập trước trên cùng tab thì bỏ; đơn của khách thì giữ để thanh toán sau khi đăng nhập */
     const st = store.get(), buyer0 = st.buyer || {}, pf = st.profile;
-    const D0 = !saved && getDraft(); if (D0 && D0.route === A.url.checkout(cid)) saved = { items: D0.items, route: D0.route };
+    const D0 = !saved && getDraft(); if (D0 && D0.route === A.url.checkout(cid)) saved = Object.assign({ items: D0.items, route: D0.route }, draftAdd(D0));
     const S = Object.assign({ items: c ? [{ cid: c.id, plan: ((A.afiPlans && A.afiPlans(c)[0]) || {}).id || P0(c.id) }] : [], mentor: '', qty: 1, grade: false, mods: [], promo: '', pay: 'bank', step: 0 }, saved || {});
     if (!PAY().some((p) => p.id === S.pay)) S.pay = PAY()[0].id; /* cách thanh toán vừa bị tắt trong admin */
     S.items = (S.items || []).filter((x) => A.findCourse(x.cid)).map((x) => ({ cid: x.cid, plan: (A.APP_PLANS || []).some((p) => p.id === x.plan) || A.planOf(x.plan, A.findCourse(x.cid).exam) ? x.plan : P0(x.cid) }));
@@ -403,7 +404,7 @@
 
     if (S.step === 2 && !S.tok && A.selling()) { S.step = 0; delete S.oid; delete S.lockAt; } /* đơn mô phỏng dở từ trước khi bán thật */
     /* Đã báo chuyển khoản: việc đã xong phía học viên, nói ngay đầu trang */
-    const saidBox = () => { const d = new Date(+S.said || Date.now()), p = (n) => String(n).padStart(2, '0'); return `<div class="mup-ok co-wait co-said" role="status">${icon.check(20)}<span><b>${esc(A.uiTx('ordSaidAt', { gio: p(d.getHours()) + ':' + p(d.getMinutes()), ngay: p(d.getDate()) + '/' + p(d.getMonth() + 1) }))}</b> ${esc(A.uiTx('coSaid') + ' ' + A.ordWhen())}</span></div>${A.zaloNo && A.zaloNo() ? `<p style="margin:0"><button type="button" class="btn btn-sm b-o" data-ordzalo="${esc(S.oid)}">${esc((A.UI_TEXT || {}).ordWaitZalo || 'Nhắn Zalo kèm mã đơn')}</button></p>` : ''}`; };
+    const saidBox = () => { const d = new Date(+S.said || Date.now()), p = (n) => String(n).padStart(2, '0'); return `<div class="mup-ok co-wait co-said" role="status">${icon.check(20)}<span><b>${esc(A.uiTx('ordSaidAt', { gio: p(d.getHours()) + ':' + p(d.getMinutes()), ngay: p(d.getDate()) + '/' + p(d.getMonth() + 1) }))}</b> ${esc(A.uiTx('coSaid') + ' ' + A.ordWhen())}</span></div>${A.zaloNo && A.zaloNo() ? `<p style="margin:0"><button type="button" class="btn btn-sm b-o" data-ordzalo="${esc(S.oid)}">${icon.zalo(16)} ${esc((A.UI_TEXT || {}).ordWaitZalo || 'Nhắn Zalo kèm mã đơn')}</button></p>` : ''}`; };
     const stepPay = (O) => {
       const P = PAY().find((p) => p.id === S.pay) || PAY()[0], ref = REF(S.oid), BK = A.payInfo(), live = !!S.tok;
       if (isOff()) return `<div class="exp-note warn" role="alert"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>${esc(A.uiTx(((w) => +w.got > 0 || +w.back > 0)(waits().find((w) => w.oid === S.oid) || {}) ? 'ordOffK' : 'ordOff', { ma: S.oid }))}${esc(A.ordOffMore(waits().find((w) => w.oid === S.oid) || {}))}</p></div>`;

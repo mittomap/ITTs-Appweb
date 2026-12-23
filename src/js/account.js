@@ -49,7 +49,7 @@
     if (need && days < need && have > 0) return f('moFitShortHave', '{thang} tháng cộng với {ngay} ngày bạn còn hạn vẫn chưa đủ cho lộ trình {tuan} tuần của bạn. Bạn có thể học trước rồi gia hạn thêm khi cần.', V);
     if (need && days < need) return f('moFitShort', '{thang} tháng chưa đủ cho lộ trình {tuan} tuần của bạn (học {gio} mỗi ngày). Bạn có thể học trước rồi gia hạn thêm khi cần.', V);
     if (N.late && have > 0 && !(m > +N.gm && N.gm)) return f('moFitLateHave', '{thang} tháng cộng với {ngay} ngày bạn còn hạn là đủ cho lộ trình {tuan} tuần, nhưng xong sau ngày thi bạn chọn.', V);
-    if (N.late && !(m > +N.gm && N.gm)) return f('moFitLate', 'Lộ trình này dài {tuan} tuần nên cần gói {thang} tháng, và xong sau ngày thi bạn chọn.', V);
+    if (N.late && !(m > +N.gm && N.gm)) return f('moFitLate', 'Học hết lộ trình {tuan} tuần thì cần gói {thang} tháng và xong sau ngày thi. Vẫn thi đợt này thì bạn chọn ít tháng hơn, học chắc từng phần.', V);
     if (m > +N.gm && N.gm && have > 0) return f('moFitLongHave', '{thang} tháng, cộng với {ngay} ngày bạn còn hạn, dài hơn lộ trình {tuan} tuần của bạn khoảng {duT}. Bạn có thêm thời gian để ôn lại hoặc học chậm hơn.', V);
     if (m > +N.gm && N.gm) return f('moFitLong', '{thang} tháng dài hơn lộ trình {tuan} tuần của bạn khoảng {duT}. Bạn có thêm thời gian để ôn lại hoặc học chậm hơn.', V);
     const ok = have > 0 && N.buy ? f('moFitUnlock', '{thang} tháng mở cả lộ trình, cộng sau {ngay} ngày bạn còn hạn, đủ cho lộ trình {tuan} tuần của bạn.', V) : have > 0 ? f('moFitOkHave', '{thang} tháng, cộng với {ngay} ngày bạn còn hạn, vừa với lộ trình {tuan} tuần của bạn (học {gio} mỗi ngày).', V) : f('moFitOk', '{thang} tháng vừa với lộ trình {tuan} tuần của bạn (học {gio} mỗi ngày).', V);
@@ -466,7 +466,7 @@
     const Z0 = zaloCur = { msg, topic, tab, saved: false, opened: o.opened };
     A.copyText(msg); /* chép sẵn nếu trình duyệt cho; bấm Mở Zalo sẽ chép lại */
     A.dialog({ cls: 'dlg-sm dlg-zalo', title: esc(o.title || CS.zaloTitle || 'Nhắn tư vấn viên qua Zalo'),
-      html: `<p class="muted">${esc(how)}</p><pre class="z-sum">${esc(msg)}</pre><div class="dlg-acts z-acts"><button type="button" class="btn b-o" data-zcopy>${esc(CS.zaloCopy || 'Chép lại')}</button><a class="btn b-r" href="https://zalo.me/${esc(num)}" target="_blank" rel="noopener" data-zopen>${A.icon.chat ? A.icon.chat(18) + ' ' : ''}${esc(CS.zaloOpen || 'Mở Zalo')}</a></div>` }).then(() => { if (!Z0.saved && o.closed) o.closed(); });
+      html: `<p class="muted">${esc(how)}</p><pre class="z-sum">${esc(msg)}</pre><div class="dlg-acts z-acts"><button type="button" class="btn b-o" data-zcopy>${esc(CS.zaloCopy || 'Chép lại')}</button><a class="btn b-r" href="https://zalo.me/${esc(num)}" target="_blank" rel="noopener" data-zopen>${A.icon.zalo ? A.icon.zalo(18) + ' ' : ''}${esc(CS.zaloOpen || 'Mở Zalo')}</a></div>` }).then(() => { if (!Z0.saved && o.closed) o.closed(); });
     return msg;
   };
 
@@ -564,7 +564,7 @@
       el.innerHTML = body();
       document.querySelectorAll('[data-shoptab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.shoptab === cur));
       const ok = document.querySelector('.dlg [data-dlg="1"]'), c = cart();
-      if (ok) { ok.disabled = !consult && !c; ok.textContent = consult ? (ZL ? CS.zaloBtn || 'Nhắn Zalo tư vấn' : CS.ok || 'Gửi yêu cầu tư vấn') : c ? 'Tiếp tục · ' + A.money(c.price) : 'Tiếp tục' /* màn sau còn xem lại đơn rồi mới trả tiền */; }
+      if (ok) { ok.disabled = !consult && !c; const okT = consult ? (ZL ? CS.zaloBtn || 'Nhắn Zalo tư vấn' : CS.ok || 'Gửi yêu cầu tư vấn') : c ? 'Tiếp tục · ' + A.money(c.price) : 'Tiếp tục' /* màn sau còn xem lại đơn rồi mới trả tiền */; ok.innerHTML = (consult && ZL ? A.icon.zalo(18) + ' ' : '') + A.esc(okT); }
     };
     const onChange = (e) => {
       if (e.target.dataset && e.target.dataset.gr === 'shm') { const st = e.target.dataset.stops.split(',').map(Number); pickOf.app = 'mo:' + st[+e.target.value]; consult = false; return paint(); }
