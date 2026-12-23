@@ -9,6 +9,8 @@ const { spawn } = require('child_process');
 const path = require('path'), fs = require('fs');
 const BASE = process.env.BASE || 'http://localhost:8765/index.html';
 const OUT = path.join(__dirname, '..', 'assets', 'gioi-thieu', 'vd');
+/* Lúc quay từng cảnh: dong-bo-test.js so với lần sửa màn, màn mới hơn thì báo quay lại (anh-khach.js ghi chung file này) */
+const ghiLuc = (ten) => { const f = path.join(OUT, '..', 'chup.json'); let J = {}; try { J = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { /* chưa có */ } J['vd/' + ten] = Math.round(Date.now() / 1000); fs.writeFileSync(f, JSON.stringify(J, Object.keys(J).sort(), 1) + '\n'); };
 const W = 360, H = 640, DSF = 1.5;
 
 const CANH = {
@@ -22,7 +24,7 @@ const CANH = {
     buoc: [['cho', 0.8], ['cham', '.tv-cover .tv-go', 1.6], ['doi', '.tv-ask:not([hidden]) .opt', 45], ['cho', 1.6], ['cham', '.tv-ask .opt >> nth=1', 0.8], ['cham', '[data-tv-a=send]', 2.6]] },
   /* Câu sai nằm trong sổ, bấm làm lại */
   'so-cau-sai': { vai: 'hoc-vien', duong: '#/khoa-hoc/vstep-b1/so-cau-sai', an: '.toasts,.tutor-fab,.wb-chip,.ws-f', toi: '.card:has(.ws-card)', toiVi: 70,
-    buoc: [['cho', 2.4], ['cham', '[data-mk^=redo]', 1.4], ['cuon', 'main .card.quiz'], ['cho', 0.6], ['cham', "button:has-text('baggage reclaim')", 0.8], ['cham', '[data-act=check]', 2.6]] },
+    buoc: [['cho', 2.4], ['cham', '[data-mk^=redo]', 1.4], ['cuon', 'main .card.quiz'], ['cho', 0.6], ['cham', '.quiz [data-qi="0"][data-qv="0"]', 0.6], ['cuon', '.quiz [data-qi="1"][data-qv="0"]', 160], ['cham', '.quiz [data-qi="1"][data-qv="2"]', 0.6], ['cuon', '.quiz [data-qi="2"][data-qv="0"]', 160], ['cham', '.quiz [data-qi="2"][data-qv="0"]', 0.6], ['cham', '[data-act=check]', 2.8]] },
   /* Lộ trình đến ngày thi: hôm nay làm gì */
   'lo-trinh': { vai: 'hoc-vien', duong: '#/lo-trinh', vuaSuc: true, an: '.toasts,.tutor-fab,.pl-hero .pl-miss', toi: '.pl-hero',
     buoc: [['cho', 2.2], ['cuon', '.pl-list'], ['cho', 3]] },
@@ -67,7 +69,7 @@ async function quay(b, ten, C) {
   await new Promise((ok) => { const f = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-i', '-', '-vf', 'scale=360:640', '-q:v', '78', path.join(OUT, ten + '.webp')]); f.stdin.end(k.b); f.on('close', ok); });
   fs.rmSync(dir, { recursive: true, force: true });
   console.log(ten, frames.length + ' khung', ((frames[frames.length - 1].t - t0) / 1000).toFixed(1) + 's', Math.round(fs.statSync(mp4).size / 1024) + ' KB');
-  await p.close();
+  ghiLuc(ten); await p.close();
 }
 
 (async () => {
