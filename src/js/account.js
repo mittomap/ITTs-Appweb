@@ -38,7 +38,7 @@
      Không nói tiết kiệm, không gạch giá do mua dài; chỉ nói số tháng đang chọn vừa, thiếu hay dư so với lộ trình. Chữ: UI_TEXT.moFit*, moTier */
   /* Vạch dưới thanh trượt số tháng: MỘT bộ cho mọi nơi (vòng chấm 1: mỗi nơi một kiểu 1 3 6 9 12 / 1 3 4 6 12 / 1 3 6 12). Mốc ở admin › Chọn lộ trình (GOAL.mMarks), thêm 1 và số tháng lớn nhất */
   A.moMarks = (ST, unit) => { const MX = Math.max(...ST), MK = String((A.GOAL || {}).mMarks || '1, 3, 6, 12').split(',').map((x) => Math.round(+x)); return ST.filter((m) => m === 1 || m === MX || MK.includes(m)).map((m) => [m, m === MX ? m + ' ' + (unit || 'tháng') : String(m)]); };
-  A.moNeedOf = (R) => ({ gm: R.needMonths || (R.plan && R.plan.months) || 0, nw: R.needW || 0, nd: R.needD || 0, have: R.haveD || 0, buy: !!R.byMonth, W: R.W || 0, hpd: R.hpd || 0, sig: [R.exam, R.goal, R.now, R.W, R.hpd].join('|'), late: /^(late|hopeless|classLate)$/.test(R.kind) });
+  A.moNeedOf = (R) => ({ gm: R.needMonths || (R.plan && R.plan.months) || 0, sg: R.sugMonths || 0, nw: R.needW || 0, nd: R.needD || 0, have: R.haveD || 0, buy: !!R.byMonth, W: R.W || 0, hpd: R.hpd || 0, sig: [R.exam, R.goal, R.now, R.W, R.hpd].join('|'), late: /^(late|hopeless|classLate)$/.test(R.kind) });
   A.moNeed = (exam) => (A.goalNeed && A.goalNeed(exam)) || (A.gfPlanNeed && A.gfPlanNeed(exam)) || null;
   A.moFit = (m, N) => { const U = A.UI_TEXT || {}, f = (k, d, V) => String(U[k] || d).replace(/\{(\w+)\}/g, (x, y) => (y in V ? V[y] : x)); if (!N || !(+N.nw > 0)) return ''; /* chưa có số tuần thì không nói vừa hay thiếu */
     /* N (A.moNeedOf): gm = số tháng gợi ý, nw = số tuần lộ trình (đúng số tuần hiện trên màn), have = số ngày còn hạn, buy = còn chặng phải mua, late = không kịp ngày thi, W = số tuần tới ngày thi.
@@ -48,8 +48,9 @@
     if (need && have >= need && !N.buy) return f('moFitEnough', 'Hạn bạn đang có ({ngay} ngày) đã đủ cho lộ trình {tuan} tuần. Bạn chưa cần mua thêm; {thang} tháng này là thời gian dư để ôn lại.', V);
     if (need && days < need && have > 0) return f('moFitShortHave', '{thang} tháng cộng với {ngay} ngày bạn còn hạn vẫn chưa đủ cho lộ trình {tuan} tuần của bạn. Bạn có thể học trước rồi gia hạn thêm khi cần.', V);
     if (need && days < need) return f('moFitShort', '{thang} tháng chưa đủ cho lộ trình {tuan} tuần của bạn (học {gio} mỗi ngày). Bạn có thể học trước rồi gia hạn thêm khi cần.', V);
-    if (N.late && have > 0 && !(m > +N.gm && N.gm)) return f('moFitLateHave', '{thang} tháng cộng với {ngay} ngày bạn còn hạn là đủ cho lộ trình {tuan} tuần, nhưng xong sau ngày thi bạn chọn.', V);
-    if (N.late && !(m > +N.gm && N.gm)) return f('moFitLate', 'Học hết lộ trình {tuan} tuần thì cần gói {thang} tháng và xong sau ngày thi. Vẫn thi đợt này thì bạn chọn ít tháng hơn, học chắc từng phần.', V);
+    const tre = N.late && (!(m > +N.gm && N.gm) || m === +N.sg); if (tre && N.gm && m > +N.gm) V.thang = +N.gm; /* mốc ưu đãi app gợi ý: vẫn báo trễ ngày thi, nói theo số tháng lộ trình cần */
+    if (tre && have > 0) return f('moFitLateHave', '{thang} tháng cộng với {ngay} ngày bạn còn hạn là đủ cho lộ trình {tuan} tuần, nhưng xong sau ngày thi bạn chọn.', V);
+    if (tre) return f('moFitLate', 'Học hết lộ trình {tuan} tuần thì cần gói {thang} tháng và xong sau ngày thi. Vẫn thi đợt này thì bạn chọn ít tháng hơn, học chắc từng phần.', V);
     if (m > +N.gm && N.gm && have > 0) return f('moFitLongHave', '{thang} tháng, cộng với {ngay} ngày bạn còn hạn, dài hơn lộ trình {tuan} tuần của bạn khoảng {duT}. Bạn có thêm thời gian để ôn lại hoặc học chậm hơn.', V);
     if (m > +N.gm && N.gm) return f('moFitLong', '{thang} tháng dài hơn lộ trình {tuan} tuần của bạn khoảng {duT}. Bạn có thêm thời gian để ôn lại hoặc học chậm hơn.', V);
     const ok = have > 0 && N.buy ? f('moFitUnlock', '{thang} tháng mở cả lộ trình, cộng sau {ngay} ngày bạn còn hạn, đủ cho lộ trình {tuan} tuần của bạn.', V) : have > 0 ? f('moFitOkHave', '{thang} tháng, cộng với {ngay} ngày bạn còn hạn, vừa với lộ trình {tuan} tuần của bạn (học {gio} mỗi ngày).', V) : f('moFitOk', '{thang} tháng vừa với lộ trình {tuan} tuần của bạn (học {gio} mỗi ngày).', V);
@@ -493,7 +494,9 @@
     /* Đang còn hạn: chỉ tính phần lộ trình CHƯA học. Hạn đang có đủ rồi thì để 1 tháng, không đặt sẵn nhiều tháng */
     const conLai = (N) => { const u = course(); if (!N || !u || !(u.left > 0)) return N; const nd = Math.max((+N.nw || 0) * 7, +N.nd || 0); /* số tuần đã trừ phần học xong từ goal-calc.js (doneN) */
       return Object.assign({}, N, { have: Math.max(+N.have || 0, u.left), nd, nw: Math.ceil(nd / 7), buy: 0 }); };
-    const moSan = () => { const u = course() || {}, N = conLai(A.moNeed((A.findCourse(u.cid) || {}).exam)); if (N && u.left > 0) { let m = 1; while (m < (+N.gm || 1) && A.moDays && A.moDays(m) + N.have < N.nd) m++; return m; } if (!N) return 1; const need = Math.max((+N.nw || 0) * 7, +N.nd || 0); return need && +N.have >= need ? 1 : +N.gm || 1; };
+    const moSan = () => { const u = course() || {}, ex = (A.findCourse(u.cid) || {}).exam, m = moCan(), b = m > 1 && A.monthsOn() && A.campBetter ? A.campBetter(m, ex, (x) => moGia(u.cid, x, ex), A.goalMonthMax(A.GOAL)) : null; return b ? b.m : m; }; /* chiến dịch: mốc dài hơn mà rẻ hơn thì đặt sẵn mốc đó */
+    const moGia = (cid, m, ex) => (((A.orderCalc && A.orderCalc({ items: [{ cid, plan: 'mo:' + m }] }).lines) || [])[0] || A.monthPlan(m, ex)).price;
+    const moCan = () => { const u = course() || {}, N = conLai(A.moNeed((A.findCourse(u.cid) || {}).exam)); if (N && u.left > 0) { let m = 1; while (m < (+N.gm || 1) && A.moDays && A.moDays(m) + N.have < N.nd) m++; return m; } if (!N) return 1; const need = Math.max((+N.nw || 0) * 7, +N.nd || 0); return need && +N.have >= need ? 1 : +N.gm || 1; };
     const appLine = () => { const u = course(); return u && pickOf.app ? (A.orderCalc({ items: [{ cid: u.cid, plan: pickOf.app }] }).lines[0] || null) : null; };
     const appPlans = () => { const u = course(); if (!u) return []; const ex = (A.findCourse(u.cid) || {}).exam;
       /* Bán theo tháng: các mốc tháng (A.GOAL.mMarks), số tháng khác chọn ở trang chọn lộ trình */
@@ -525,10 +528,10 @@
     /* Bán theo tháng: chọn số tháng bằng thanh trượt 1..mMax dùng chung với trang chọn lộ trình (A.glSlider, anh 22/12/2026: "bán theo tháng thì cứ thanh trượt từ 1-12, hiện thông tin bên dưới") */
     const moPick = (PL) => { const n = +String(pickOf.app).replace('mo:', '') || 1, cid = course().cid, ex = (A.findCourse(cid) || {}).exam;
       /* Giá lấy từ A.orderCalc như trang thanh toán (đã gồm Early bird), để thanh trượt và nút thanh toán cùng một số */
-      const pr = (m) => (((A.orderCalc && A.orderCalc({ items: [{ cid, plan: 'mo:' + m }] }).lines) || [])[0] || A.monthPlan(m, ex)).price;
+      const pr = (m) => moGia(cid, m, ex);
       A.glFmt.shm = (m) => m + ' tháng · ' + A.money(pr(m));
       const marks = A.moMarks(PL.map((p, i) => i + 1));
-      return `<div class="sh-mo">${A.glSlider('shm', PL.map((p, i) => i + 1), n, A.glFmt.shm, 'Số tháng', marks, null)}${(() => { const N = conLai(A.moNeed(ex)), t = A.moFit(n, N); return `<p class="sh-mo-fit">${esc(t) || A.moTierH(ex)}</p>`; })()}${A.campLine(n, ex, pr, 'shm')}</div>`; };
+      return `<div class="sh-mo">${A.glSlider('shm', PL.map((p, i) => i + 1), n, A.glFmt.shm, 'Số tháng', marks, null)}${(() => { const N = conLai(A.moNeed(ex)), t = A.moFit(n, N); return `<p class="sh-mo-fit">${esc(t) || A.moTierH(ex)}</p>`; })()}${A.campLine(n, ex, pr, 'shm', '', false, A.moNeed(ex) ? moCan() : 0)}</div>`; };
     function body() {
       let list;
       if (cur === 'app') { const PL = appPlans(); if (!PL.some((p) => p.id === pickOf.app)) pickOf.app = ((A.monthsOn() && PL.find((p) => p.id === 'mo:' + (renewM() || moSan()))) || PL[0] || {}).id; /* đặt sẵn số tháng theo lộ trình đã tư vấn; không biết cần bao nhiêu, hoặc hạn đang có đã đủ, thì để 1 tháng */

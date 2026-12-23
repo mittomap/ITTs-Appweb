@@ -201,13 +201,13 @@
     /* Nút "Theo gợi ý tối ưu" (anh 22/12/2026): một lần bấm chọn phần thêm theo cách học (GOAL.auto, autoTo) và số tháng nên mua (needMonths); có Hoàn tác. Chỉnh tay thì nút hiện lại */
     const P = R.plan || {}; mEx = R.exam; mGoal = R.goal;
     const optRow = R.own ? `<button type="button" class="btn btn-sm b-o" data-gbest>${icon.sparkle ? icon.sparkle(14) + ' ' : ''}${esc(X.optBtn || 'Theo gợi ý tối ưu')}</button>`
-      : `<span class="gl-opton">${icon.check(14)} ${esc(P.mo && A.campBetter(P.months, R.exam, moPr, A.goalMonthMax(G())) ? X.optOnC || 'Đang chọn đúng số tháng của lộ trình' : X.optOn || 'Đang theo gợi ý tối ưu')}</span>${S.undo ? ` <button type="button" class="b-link" data-gundo>${esc(X.optUndo || 'Hoàn tác')}</button>` : ''}`;
+      : `<span class="gl-opton">${icon.check(14)} ${esc(X.optOn || 'Đang theo gợi ý tối ưu')}</span>${S.undo ? ` <button type="button" class="b-link" data-gundo>${esc(X.optUndo || 'Hoàn tác')}</button>` : ''}`;
     const st1 = (c) => stg(c.id, c.id === (R.courses[0] || {}).id ? R.nowFrom : ''), soonCourses = R.courses.filter((c) => !c.content).map(st1), ownC = R.courses.filter((c) => c.owned).map(st1);
     const MX = R.plans.length, MS = Array.from({ length: MX }, (_, i) => i + 1);
     const planBox = R.byMonth && !R.cls
       ? `${ownC.length ? `<p class="gl-note" style="margin:0 0 8px">Bạn đã có phần lộ trình ${esc(ownC.join(', '))}. Khi mua gói tháng, bạn học được mọi đầu ra và số tháng mới được cộng vào thời hạn đang có.</p>` : ''}
-        ${slider('months', MS, P.months || R.needMonths, fmtM, 'Số tháng học', MS.filter((m) => m === 1 || m === MX || String(G().mMarks || '1, 3, 6, 12').split(',').map((x) => +x).includes(m)).map((m) => [m, m === MX ? m + ' tháng' : String(m)]), R.needMonths)}
-        <p class="gl-note">${esc(A.moFit(P.months || R.needMonths, A.moNeedOf(R)) || A.moTier())}${P.early && A.early() ? ` <b>${esc(A.early().label)}: giảm thêm ${A.early().moPct}% (${esc(A.money(P.pre))} còn ${esc(A.money(P.price))}).</b>` : ''}</p>${A.campLine(P.months || R.needMonths, R.exam, moPr, 'months', R.goal)}`
+        ${slider('months', MS, P.months || R.needMonths, fmtM, 'Số tháng học', MS.filter((m) => m === 1 || m === MX || String(G().mMarks || '1, 3, 6, 12').split(',').map((x) => +x).includes(m)).map((m) => [m, m === MX ? m + ' tháng' : String(m)]), R.sugMonths)}
+        <p class="gl-note">${esc(A.moFit(P.months || R.needMonths, A.moNeedOf(R)) || A.moTier())}${P.early && A.early() ? ` <b>${esc(A.early().label)}: giảm thêm ${A.early().moPct}% (${esc(A.money(P.pre))} còn ${esc(A.money(P.price))}).</b>` : ''}</p>${A.campLine(P.months || R.needMonths, R.exam, moPr, 'months', R.goal, false, R.needMonths)}`
       : R.cls
       ? `<div class="sh-list"><div class="sh-opt on"><span class="sh-tx"><b>${esc((A.UI_TEXT || {}).gfClsT || 'Lớp cấp tốc')} ${esc(lvl(R.cls.cid))}</b><small>${R.courses[0].sessions} buổi trực tuyến có giáo viên, ${R.perWeek} buổi mỗi tuần, tự học thêm ${R.cls.selfMin} phút mỗi ngày</small></span><span class="sh-price">${R.cls.fee ? A.money(R.cls.fee) : 'Được tư vấn'}</span></div></div>`
       : R.done ? `<p class="gl-note">${esc(X.doneT || 'Bạn đã học hết các bài của chặng này')}, không cần mua thêm.</p>`

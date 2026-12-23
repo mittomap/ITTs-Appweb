@@ -96,6 +96,8 @@
       if (wrong) {
         const fixed = opt.fixed;
         L.wrong[pi + ':' + gi] = { u, st: fixed ? 'fixed' : 'open', t: opt.t, n: hash('n' + sid + gi) < 0.3 ? 2 : 1 };
+        /* Trang toàn câu chọn A, B, C: ghi luôn đáp án đã chọn từng câu, Sổ câu sai hiện "Bạn chọn: ..." như lúc làm thật */
+        if (q.kind === 'passage' && q.qs.every((c) => c.kind === 'mc' && typeof c.a === 'number' && (c.opts || []).length > 1)) { const sai = (u.match(/\d+/g) || []).map((x) => x - 1); L.wrong[pi + ':' + gi].x = q.qs.map((c, i) => { const s = A.qt.fresh(c); s.pick = sai.includes(i) ? (c.a + 1) % c.opts.length : c.a; return s; }); }
         if (fixed) ps.res[gi] = true;
         ps.streak = 0; ps.hearts = Math.max(1, ps.hearts - 1);
       } else if (!soft) { ps.streak++; ps.best = Math.max(ps.best, ps.streak); }

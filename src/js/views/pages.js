@@ -207,10 +207,10 @@
      Học thử = #/hoc-thu). Không cat: bản Trang chủ khách cũ, chỉ còn dùng khi tắt trang chọn lộ trình (A.GOAL.on = false) */
   /* Chữ bên dưới thanh trượt số tháng (Học phí khách): giá, giá mỗi tháng, hạn, số tháng so với lộ trình (A.moFit; chưa có lộ trình thì câu bậc giá A.moTier), nút mua. Không gạch giá, không nhãn tiết kiệm (anh 22/12/2026). Chữ: gMo* */
   A.gMoInfo = (m, exam, gm) => { if (gm == null && A.gfPlanMonths) gm = A.gfPlanMonths(exam); const T = (k, d, v) => String((A.UI_TEXT || {})[k] || d).replace(/\{(\w+)\}/g, (x, y) => (v && v[y] != null ? v[y] : x)); const P = A.monthPlan(m, exam); if (!P) return '';
-    const N = A.moNeed ? A.moNeed(exam) : null, fit = A.moFit ? A.moFit(m, N && N.gm ? N : gm ? { gm } : null) : '', end = A.moEnd ? A.moEnd(m) : new Date(Date.now() + m * 30 * 864e5);
-    return `<div class="g-mos-i"><div><b class="g-mos-m">${m} ${esc(T('gCcMonth', 'tháng'))}</b>${gm === m ? `<span class="tag t-grn">${esc(T('gMoMine', 'Theo lộ trình của bạn'))}</span>` : ''}
+    const N = A.moNeed ? A.moNeed(exam) : null, nd = (N || {}).gm || 0, fit = A.moFit ? A.moFit(m, N && N.gm ? N : gm ? { gm } : null) : '', end = A.moEnd ? A.moEnd(m) : new Date(Date.now() + m * 30 * 864e5);
+    return `<div class="g-mos-i"><div><b class="g-mos-m">${m} ${esc(T('gCcMonth', 'tháng'))}</b>${(nd || gm) === m ? `<span class="tag t-grn">${esc(T('gMoMine', 'Theo lộ trình của bạn'))}</span>` : ''}
       <p class="muted">${esc(fit || (A.moTier ? A.moTier() : ''))}</p>
-      <p class="muted">${esc(A.endLine(exam, m, T('gMoEnd', 'Bạn học được mọi chặng {kythi} đến hết ngày {ngay}', { kythi: exam, ngay: end.toLocaleDateString('vi-VN') })))}</p>${A.campLine(m, exam, (x) => A.monthPlan(x, exam).price, 'gmo', '', true)}</div>
+      <p class="muted">${esc(A.endLine(exam, m, T('gMoEnd', 'Bạn học được mọi chặng {kythi} đến hết ngày {ngay}', { kythi: exam, ngay: end.toLocaleDateString('vi-VN') })))}</p>${A.campLine(m, exam, (x) => A.monthPlan(x, exam).price, 'gmo', '', true, nd)}</div>
       <div class="g-mos-p">${A.campWas(m, exam, P.price)}<b>${A.money(P.price)}</b></div></div>
       <div class="acts"><button type="button" class="btn b-r" data-gmobuy="${m}">${esc(T('gMoBuy', 'Mua {thang} tháng · {gia}', { thang: m, gia: A.money(P.price) }))}</button></div>`; };
   A.views.guestHome = (cat) => ({
@@ -304,7 +304,7 @@
       /* Bán theo tháng (anh 22/12/2026): thay khối Trọn bộ bằng bảng giá theo tháng của cả lộ trình, số tháng chọn ở trang chọn lộ trình (mốc GOAL.mMarks) */
       /* Gói tháng: thanh trượt 1–mMax tháng, thông tin ngay bên dưới (anh 22/12/2026: "bán theo tháng thì cứ thanh trượt từ 1-12, hiện thông tin bên dưới").
          Kéo là đổi chữ ngay (onInput, A.gMoInfo), số tháng nhớ trong sessionStorage 'itts-g-mo'. Nút mua: gói mo:N cho chặng đầu của kỳ thi (gói mở cả lộ trình) */
-      const moPlans = MO && exam && A.monthPlan ? (() => { const G = A.GOAL || {}, mM = Math.max(1, Math.round(+G.mMax || 12)), gm = Math.min(mM, (A.moNeed ? (A.moNeed(exam) || {}).gm : 0) || 0), m0 = gm || Math.min(mM, Math.max(1, +(sessionStorage.getItem('itts-g-mo') || G.mStart || 3) || 3));
+      const moPlans = MO && exam && A.monthPlan ? (() => { const G = A.GOAL || {}, mM = Math.max(1, Math.round(+G.mMax || 12)), gm = Math.min(mM, A.moNeed ? A.moSug(A.moNeed(exam)) : 0), m0 = gm || Math.min(mM, Math.max(1, +(sessionStorage.getItem('itts-g-mo') || G.mStart || 3) || 3));
         return `<section class="stack" id="g-plans" aria-labelledby="g-plans-h"><div class="sec-h"><h2 id="g-plans-h">${esc(T('gMoTitle', 'Học phí {goi} theo tháng', { kythi: exam, goi: A.packName(exam) }))}</h2><span class="muted" style="font-size:14px">${esc(A.packNote(exam))}</span></div>
         <div class="card pad g-mos">${A.glSlider ? (() => { const ST = Array.from({ length: mM }, (x, k) => k + 1); A.glFmt.gmo = (m) => m + ' ' + T('gCcMonth', 'tháng') + ' · ' + A.money(A.monthPlan(m, exam).price);
             return A.glSlider('gmo', ST, m0, A.glFmt.gmo, T('gMoPick', 'Kéo để chọn số tháng'), A.moMarks(ST, T('gCcMonth', 'tháng')), null); })() : ''}
@@ -595,7 +595,7 @@
   /* Vừa nhận khóa: nút Vào học luôn mở tab Mục tiêu của tôi */
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-gomine]')) try { sessionStorage.removeItem('itts-courses-tab'); } catch (x) { /* bỏ qua */ } }, true);
   /* Nút phụ "Mua N tháng · giá" cho người đã tư vấn: số tháng của lộ trình (A.moNeed), giá đúng như trang thanh toán (A.orderCalc). Chưa tư vấn thì không có nút */
-  A.buyMoBtn = (c, cls) => { const W = c && A.ordFor ? A.ordFor(c.exam) : null; if (W) return `<button type="button" class="btn ${cls || 'b-o'}" data-ordwait="${esc(W.oid)}">${esc(A.uiTx('ordSee'))}</button>`; /* đơn của kỳ thi này đã báo chuyển khoản: không mời mua lại */ const N = c && A.monthsOn && A.monthsOn() && A.moNeed ? A.moNeed(c.exam) : null, m = N ? +N.gm || 0 : 0; if (!m || !A.orderCalc) return ''; const x = (A.orderCalc({ items: [{ cid: c.id, plan: 'mo:' + m }] }).lines || [])[0]; return x ? `<button type="button" class="btn ${cls || 'b-o'}" data-checkout="${esc(c.id)}" data-plan="mo:${m}">${esc(A.uiTx('buyMo', { thang: m, gia: A.money(x.price) }))}</button>` : ''; };
+  A.buyMoBtn = (c, cls) => { const W = c && A.ordFor ? A.ordFor(c.exam) : null; if (W) return `<button type="button" class="btn ${cls || 'b-o'}" data-ordwait="${esc(W.oid)}">${esc(A.uiTx('ordSee'))}</button>`; /* đơn của kỳ thi này đã báo chuyển khoản: không mời mua lại */ const N = c && A.monthsOn && A.monthsOn() && A.moNeed ? A.moNeed(c.exam) : null, m = A.moSug(N); if (!m || !A.orderCalc) return ''; const x = (A.orderCalc({ items: [{ cid: c.id, plan: 'mo:' + m }] }).lines || [])[0]; return x ? `<button type="button" class="btn ${cls || 'b-o'}" data-checkout="${esc(c.id)}" data-plan="mo:${m}">${esc(A.uiTx('buyMo', { thang: m, gia: A.money(x.price) }))}</button>` : ''; };
   /* Câu hỏi trên thanh tư vấn của người đã có khóa: mời đích kế tiếp của kỳ thi đang học. Trả { q, ex, goal, up } để bộ tư vấn mở sẵn đúng đích đó (goal '' = để học viên tự chọn).
      Mua là học được mọi đầu ra của VSTEP và APTIS nên câu hỏi chỉ mời đổi mục tiêu; TOEIC bán riêng nên không tự mời người chưa có. Khóa hết hạn thì hỏi học tiếp */
   A.goalAsk = () => {
@@ -638,7 +638,7 @@
       const PL = tab === 'goal' && !own1 && gui && !(A.auth && A.auth.guest) && A.planned ? A.planned() : {}, H = PL.cid ? A.heroCta() : null, tr = H && H.s ? H : null;
       const trC = tr ? A.hz({ mood: 'happy', k: `<span>${esc(A.courseName(tr.c))}</span>`, t: `${esc(A.uiTx('hzLesson', { n: tr.s.no }))}<br>${esc(tr.s.title)}`, s: esc(tr.note) + (/[.!?]$/.test(tr.note) ? '' : '.'), cta: `<a class="btn b-r" href="${tr.href}">${esc(tr.started ? A.uiTx('hzGoOn') : tr.btn)} ${icon.next(18)}</a>`, more: `${A.buyMoBtn(tr.c, 'b-o')}<button type="button" class="btn b-link" data-gdoi aria-expanded="${doi}">${esc(T_('ownGoalChg', 'Đổi mục tiêu'))}</button>` }) : '';
       if (tab === 'goal') return `${pk}${bar}${A.earlyBanner()}${A.ordCard ? A.ordCard() : ""}${trC}${trC && !doi ? '' : `<div data-tour-at="goalplan">${gui.html()}</div>`}${A.courseIndex()}`;
-      return `${pk}${bar}${A.earlyBanner()}${A.ordCard ? A.ordCard() : ""}${A.startAskAll()}<section class="stack"><div class="grid g-own">${MO ? A.studyExams().filter((e) => myEx.includes(e)).map(A.goalOwnCard).join('') + packMore(myEx) : mine.map((c) => A.courseCardMini(c)).join('') + A.upsellCard()}</div></section>`;
+      return `${pk}${bar}${A.earlyBanner()}${A.ordCard ? A.ordCard() : ""}${A.startAskAll()}<section class="stack"><div class="grid g-own">${MO ? A.xepKy(A.studyExams().filter((e) => myEx.includes(e))).map(A.goalOwnCard).join('') + packMore(myEx) : mine.map((c) => A.courseCardMini(c)).join('') + A.upsellCard()}</div></section>`;
     }
   }; };
 
