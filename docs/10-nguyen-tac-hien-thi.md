@@ -615,9 +615,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Cùng một hàng thì cùng tỉ lệ, cùng khung, cùng lề.** Ảnh phải đúng kỳ thi đang chọn.
 - Chụp lại: `node scripts/anh-khach.js` (ảnh trang Học thử), `node scripts/clip-khach.js` (clip trang chủ khách); web: `node scripts/sync-from-app.js ../itts-appweb --chi-the`. Kiểm: `scripts/bo-cuc-test.js`.
 
-- **Thẻ lặp theo kỳ thi phải gọn** (anh: "ko nhất thiết phải bự"): tiêu đề một dòng, chỉ hiện đoạn quanh chỗ đang học, phần còn lại thu vào ô "+N" bấm được; bỏ hình trùng ý với hàng bên dưới. Đích: 3 thẻ không phải cuộn quá 1,5 màn hình máy tính.
-
-## 55. Bấm nhanh không được mất bước, nút không chạy khỏi con trỏ (23/12/2026, anh gửi video: "bấm kiểm tra mà nó nhảy lung tung phải ko")
+## 56. Bấm nhanh không được mất bước, nút không chạy khỏi con trỏ (23/12/2026, anh gửi video: "bấm kiểm tra mà nó nhảy lung tung phải ko")
 
 - Người thật bấm đúp, bấm vội. Lần bấm thứ hai rơi vào nút vừa hiện ra dưới con trỏ thì app bỏ qua trong 0,4 giây tính từ lúc màn mới vẽ xong (`bamT` ở `util.js`, áp cho cả app). Bấm liên tục cùng một nút (mũi tên, cộng trừ) vẫn ăn đủ. Nút đổi sang bước khác mà bấm hai lần sẽ mất một bước (Kiểm tra, Tiếp tục, Bỏ qua) thì gắn thêm `data-mot`; nút chấm bài gắn `data-mot="750"` để kịp thấy đáp án.
 - Nút chuyển trang đứng yên ở mọi hoạt động. Thứ lúc có lúc không (mẹo, lời bé, nhãn) đặt DƯỚI hàng nút đó, không đặt trên.
