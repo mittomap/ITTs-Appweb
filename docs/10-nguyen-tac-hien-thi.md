@@ -630,3 +630,4 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Nút nghe đứng đầu từng câu; mỗi lúc phát một đoạn. Tốc độ đọc chỉ một nút cho cả trang. Thanh tua có chỗ chờ sẵn, bấm nghe không đẩy lựa chọn. Chấm xong mới có nút Lời thoại ở câu đó.
 - Đoạn nghe đọc luôn đáp án ("rồi nghe để kiểm tra") thì dòng nhắc nói rõ: tự làm trước, nghe sau.
 - Làm ở `passage()` trong `src/js/qt.js`; kiểm: `scripts/olms/hien-thi-test.js`, `cap-nhat-test.js`.
+- Sổ câu sai: câu không có chữ riêng ghi "Câu 3", không in dòng ô trống; bấm Xem đáp án có cả lời thoại của câu đó (`mistakes.js`).
