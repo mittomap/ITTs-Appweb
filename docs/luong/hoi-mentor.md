@@ -24,5 +24,6 @@ Giá và gói Mentor (`A.MENTOR_UNITS` theo ngày, tuần, tháng; `A.MENTOR` g�
 ## Docs và test
 
 - **docs/11** (ma trận tình huống hai phía, sửa cùng lần đẩy), docs/07 (đặc tả), docs/08 (nối Zoom), docs/10 mục 12, 24; docs/02 mục 15 đến 15d.
+- `node scripts/mentor-noi-test.js` (máy chủ chậm, mất mạng, thứ tự khối trên trang, ~1 phút).
 - `node scripts/mentor-e2e.js` (hai phía cùng lúc, khoảng 8 phút; smoke-test tự gọi khi có đổi phần Mentor).
 - Gọi học viên là "bạn", gọi "Mentor", không "Thầy".
