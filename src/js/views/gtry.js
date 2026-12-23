@@ -103,6 +103,8 @@
     L = L || Object.values(A.MODULES || {}); if (!L.length) return '';
     return `<section class="stack" id="g-mods" aria-labelledby="g-mods-h"><div class="sec-h"><h2 id="g-mods-h">${esc(title)}</h2><span class="muted" style="font-size:14px">${esc(sub)}</span></div><div class="gm-grid">${L.map((M) => A.gModCard(M)).join('')}</div><div data-gt-nudge>${nudge()}</div></section>`;
   };
+  /* Hàng module gọn ở Trang chủ của người chưa mua, đã hết hạn: tên và phần dùng thử, không giá, không ô làm thử (anh 23/12/2026: "nó hiển thị rất nhiều thứ"); giá xem ở trang Module */
+  A.gModsRow = (L, title) => `<section class="card pad f-open gm-row"><div class="sec-h"><h2>${esc(title)}</h2><a class="muted" style="font-size:14px" href="${A.url.more()}">${esc(T('gmRowAll', 'Xem tất cả'))}</a></div><div class="f-open-g">${L.map((M) => `<a class="gt-s" href="${M.href}"><span class="gt-s-ic" style="background:${M.tint};color:${M.color}">${icon[ART[M.id] || 'cards'](20)}</span><span><b>${esc(M.name)}</b><small>${esc(T('gmRowTry', 'Thử {n} {don}', { n: A.modTryN ? A.modTryN(M) : M.trial, don: M.unit || 'bài' }))}</small></span>${icon.next(16)}</a>`).join('')}</div></section>`;
   /* Đã thử thì cập nhật ngay nhãn trên thẻ và lời mời, không vẽ lại trang (không mất phần đang làm) */
   document.addEventListener('gtry', () => {
     const tr = A.gTried();

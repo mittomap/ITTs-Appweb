@@ -310,7 +310,7 @@
     const noRight = (R) => {
       const free = A.mq.freeLeft(), gift = R.gift && R.ok;
       /* Còn câu hỏi thử: đó là việc làm được ngay, đứng đầu trang; mua gói là lối phụ */
-      if (!R.pend && !gift) return A.hz({ tour: 'mq-main', mood: free > 0 ? 'happy' : 'think', k: free > 0 ? '' : `<span>${H('eyebrow')}</span>`, t: free > 0 ? H('hzTry', { n: free }) : H('nrTitle'), s: free > 0 ? H(A.mq.nowSlot() ? 'hzTryS' : 'hzTryOff', { next: A.mq.nextTxt() }) : H('nrHow', { han: A.MENTOR_VALID }),
+      if (!R.pend && !gift) return A.hz({ tour: 'mq-main', mood: free > 0 ? 'happy' : 'think', k: free > 0 ? '' : `<span>${H('eyebrow')}</span>`, t: free > 0 ? H('hzTry', { n: free }) : H('nrTitle'), s: free > 0 ? H(A.mq.nowSlot() ? 'hzTryS' : A.mq.hoursNow() ? 'hzTryIn' : 'hzTryOff', { next: A.mq.nextTxt() }) : H('nrHow', { han: A.MENTOR_VALID }),
         cta: free > 0 ? `<button class="btn b-r" data-mqa="try">${icon.chat(18)} ${H('bTry')}</button>` : `<button class="btn b-r" data-shop="mentor">${H('bShop')}</button>`, more: free > 0 ? `<button class="btn b-o" data-shop="mentor">${H('bShop')}</button>` : '' });
       return `<section class="card empty mq-buy" data-tour-at="mq-main">${A.cam('think', 80)}<h2>${H(gift ? 'grTitle' : 'nrTitle')}</h2>
       <p class="muted">${R.pend ? H('nrPend', { n: R.pend }) : gift ? H('grText', { n: R.left }) : H('nrNone') + ' ' + H('nrHow', { han: A.MENTOR_VALID })}</p>

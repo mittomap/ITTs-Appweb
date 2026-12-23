@@ -5126,3 +5126,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 @media (max-width:560px){.gl-add{flex-wrap:wrap}.gl-add .sh-tx{flex:1 1 200px}.gl-add:not(.has-q) .sh-price{flex:1 0 100%;text-align:right}}
 .gl-paces .gl-ph{flex-wrap:wrap}.gl-ph b{white-space:nowrap}
 @media (max-width:560px){.gx-hpd .sh-seg{width:100%}.gx-hpd .sh-seg button{flex:1 1 auto;min-width:0;padding-left:4px;padding-right:4px;font-size:13.5px;white-space:nowrap}}
+/* Hàng module gọn ở Trang chủ người chưa mua, đã hết hạn (A.gModsRow) */
+.gm-row .sec-h{margin-bottom:10px}.gm-row .sec-h h2{margin:0}.gm-row .f-open-g{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+@media (max-width:860px){.gm-row .f-open-g{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.gm-row .gt-s{flex-direction:row;align-items:center}.gm-row .gt-s b{font-size:14px}}
