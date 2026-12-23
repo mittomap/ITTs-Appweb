@@ -511,7 +511,7 @@
     const soon = !exp && best && !best.wait && best.left <= 14; /* sắp hết hạn mới nhắc gia hạn bằng nút; còn xa thì chỉ là một dòng link */
     const goalT = fill(T.ownGoal || 'Mục tiêu {kythi} {daura}', { kythi: ex, daura: goalV }), chg = `<a class="b-link g-own-chg" href="${A.url.goal ? A.url.goal(ex) : '#/khoa-hoc'}">${esc(T.ownGoalChg || 'Đổi mục tiêu')}</a>${A.startWhole && A.startWhole(ex) && !need ? `<button type="button" class="b-link g-own-chg" data-stpick="${esc(ex)}">${esc(A.uiTx('stChange'))}</button>` : ''}`;
     /* Có từ 2 kỳ thi (anh 23/12/2026: "background giống nhau nên nhìn ko phân biệt được"): mỗi kỳ thi một nền nhạt, họa tiết riêng theo màu kỳ thi (A.EXAMS[ex].color), tên kỳ thi to ở đầu thẻ */
-    const exOn = (A.myExams ? A.myExams(A.examList ? A.examList() : []) : []).length > 1, exC = ((A.EXAMS || {})[ex] || {}).color || '';
+    const exC = ((A.EXAMS || {})[ex] || {}).color || '', exOn = !!exC && new Set(A.COURSES.filter((c) => c && c.owned).map((c) => c.exam)).size > 1; /* đếm kỳ thi thật có khóa (không theo ownExamsOnly) */
     return `<section class="g-own1 stack${exOn ? ' ex-on' : ''}" data-tour-at="owned" data-ex="${esc(ex)}"${exOn && exC ? ` style="--ex:${esc(exC)}"` : ''}>${A.hz({ mood: exp ? 'think' : 'happy',
         k: exOn ? `<span class="ex-chip">${esc(ex)}</span><span>${esc(fill(T.ownGoalX || 'Mục tiêu {daura}', { daura: goalV }))}</span>` : `<span>${esc(goalT)}</span>`,
         t: exp ? esc(A.uiTx('hzExpired')) : nx && !need ? `${esc(A.uiTx('hzLesson', { n: nx.no }))}<br>${esc(nx.title)}` : esc(fin ? A.uiTx('hzGoalDone', { muc: goalV }) : cur.S.length && !need ? A.uiTx('hzAllDone') : goalT),
