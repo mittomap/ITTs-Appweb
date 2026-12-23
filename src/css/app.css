@@ -4930,3 +4930,8 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 
 @media (max-width:430px){[data-tour-at="lesson-notes"]:has(.l-wrong) .l-notes{min-width:44px;min-height:44px}[data-tour-at="lesson-notes"]:has(.l-wrong) .l-notes>span{display:none}} /* có cả hai nút thì chỉ để biểu tượng, nhường chỗ cho tên phần (vòng chấm 6) */
 .gx-oroute .gx-oout{scroll-margin-top:calc(var(--dinh,64px) + 12px)}
+
+/* Vòng chấm 7: điện thoại đang thi, các Part nằm một hàng vuốt ngang, câu 1 lên cao hơn; Luyện nhanh: nút Câu tiếp luôn trong màn */
+@media (max-width:759px){.mk-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding:2px 4px}.mk-tabs button{flex:none}.topbar.has-crumb .brand{display:none}}
+.dr-next{position:sticky;bottom:0;z-index:5;margin:0 -8px;padding:10px 8px;background:var(--card);border-radius:12px}
+@media (max-width:759px){.dr-next{bottom:calc(66px + env(safe-area-inset-bottom))}}

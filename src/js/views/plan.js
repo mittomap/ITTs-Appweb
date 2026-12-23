@@ -36,7 +36,8 @@
     const [k, id, rng] = key.split(':');
     if (k === 's' && rng) { const s = A.findSession(id), [a, b] = rng.split('-').map(Number); if (!s || !s.parts[b]) return null;
       const n0 = s.parts.findIndex((p, i) => i >= a && i <= b && !partsDone(s, i, i));
-      return { key, kind: 'learn', ic: 'book', title: `Học Buổi ${s.no}${legs().length > 1 ? ` (${legName(A.courseOfSession(s.id))})` : ''}, ${a === b ? 'phần ' + (a + 1) : `phần ${a + 1} đến ${b + 1}`}: ${s.title}`, mins: r5(lenOf(s, a, b)), href: A.url.lesson(id, n0 < 0 ? a : n0), done: () => partsDone(s, a, b) }; }
+      const lo = n0 < 0 ? a : n0; /* đang học dở: ghi từ phần đang dở, số phút là phần còn lại (vòng chấm 7) */
+      return { key, kind: 'learn', ic: 'book', title: `Học Buổi ${s.no}${legs().length > 1 ? ` (${legName(A.courseOfSession(s.id))})` : ''}, ${lo === b ? 'phần ' + (b + 1) : `phần ${lo + 1} đến ${b + 1}`}: ${s.title}`, mins: r5(lenOf(s, lo, b)), href: A.url.lesson(id, n0 < 0 ? a : n0), done: () => partsDone(s, a, b) }; }
     if (k === 's') { const s = A.findSession(id); return s && { key, kind: 'learn', ic: 'book', title: `Học Buổi ${s.no}${legs().length > 1 ? ` (${legName(A.courseOfSession(s.id))})` : ''}: ${s.title}`, mins: r5(lenOf(s)), note: (() => { const c = A.courseOfSession && A.findCourse(A.courseOfSession(s.id)); return c && A.partScale(c.id) > 1.3 ? (A.UI_TEXT || {}).appPart || '' : ''; })(), href: A.url.lesson(id), done: () => A.sessionStats(s).done }; }
     if (k === 'p' || k === 'pr') {
       const T = A.PRACTICE.find((x) => x.id === id); if (!T) return null; const m = A.skMeta(T.skill);
@@ -154,7 +155,7 @@
      Chưa đủ số bài có chấm điểm thì không đưa ra số. */
   const R = (k) => (A.oddsRule ? A.oddsRule(k) : 0);
   const lvMin = (lv) => { const x = (A.VSTEP_LEVELS || []).find((r) => r && r.level === lv), m = x && String(x.band || '').replace(',', '.').match(/\d+(\.\d+)?/); return m ? +m[0] : { B1: 4, B2: 6, C1: 8.5 }[lv] || 6; };
-  const vstepTest = (t) => { if (t.score10 == null) return 0; const M = A.MOCKS.find((x) => x.id === t.id); if (M) return M.secs ? 0 : 2; const T = A.PRACTICE.find((x) => x.id === t.id); return T && A.examOf(T) === 'VSTEP' && A.courseOfT(T) !== 'vstep-a2' ? 1 : 0; };
+  const vstepTest = (t) => { if (t.score10 == null || t.phan) return 0; const M = A.MOCKS.find((x) => x.id === t.id); if (M) return M.secs ? 0 : 2; const T = A.PRACTICE.find((x) => x.id === t.id); return T && A.examOf(T) === 'VSTEP' && A.courseOfT(T) !== 'vstep-a2' ? 1 : 0; };
   A.passOdds = () => {
     const tg = A.targetField('VSTEP').val, min = lvMin(tg), need = Math.max(1, R('minTests'));
     const L = store.get().tests.map((t) => ({ t, w: vstepTest(t) })).filter((x) => x.w).sort((a, b) => new Date(b.t.date) - new Date(a.t.date)).slice(0, Math.max(need, R('recent')));

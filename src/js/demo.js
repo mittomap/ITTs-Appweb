@@ -120,7 +120,7 @@
       const t = at((ts || [-12, -7, -3])[i] || -1, 19, 30);
       s.parts.forEach((p, pi) => { if ((p.pages || []).length) xp += playPart(s, s.id, pi, null, { miss: hash('m' + s.id + pi) < 0.55 ? 1 : 0, fixed: true, t, slow: slowKey }); });
       const L = store.lesson(s.id);
-      L.part = s.parts.length; L.done = true; L.last = t; xp += A.xpRule('session');
+      L.part = s.parts.length; L.done = true; L.last = L.did = t; xp += A.xpRule('session');
       L.self = {}; (s.self || []).forEach((r, k) => { L.self[k] = hash('s' + s.id + k) < 0.75 ? 1 : 0; });
       L.notes = [];
     });
@@ -129,7 +129,7 @@
       const t = main ? at(0, 7, 40) : at(-1, 20, 10), P = cur.parts.map((p, pi) => ({ p, pi })).filter((x) => (x.p.pages || []).length);
       if (P[0]) xp += playPart(cur, cur.id, P[0].pi, null, { miss: 1, fixed: true, t, slow: slowKey });
       if (P[1]) xp += playPart(cur, cur.id, P[1].pi, null, { miss: P[1].p.pages.length >= 5 ? 2 : 1, fixed: false, t: t + 20 * 60e3, slow: slowKey });
-      const L = store.lesson(cur.id); L.part = P[1] ? P[1].pi : P[0] ? P[0].pi : 0; L.last = t; L.self = {}; L.notes = [];
+      const L = store.lesson(cur.id); L.part = P[1] ? P[1].pi : P[0] ? P[0].pi : 0; L.last = L.did = t; L.self = {}; L.notes = [];
       if (main) S0.lastLesson = cur.id;
     }
     return xp;
