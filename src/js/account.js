@@ -57,6 +57,8 @@
   A.planOf = (id, exam) => /^mo:\d+$/.test(id) ? A.monthPlan(+id.slice(3), exam) : /^afi:/.test(id) ? (A.afiPlan ? A.afiPlan(id, exam) : undefined) /* mức tài trợ thành viên, src/js/afi.js */ : A.planFor((A.APP_PLANS || []).find((p) => p.id === id), exam);
   A.coursePlans = (exam) => (A.APP_PLANS || []).filter((p) => !p.bundle && !p.mentorMonths).map((p) => A.planFor(p, exam));
   A.bundlePlans = (exam) => (A.APP_PLANS || []).filter((p) => p.bundle).map((p) => A.planFor(p, exam));
+  /* Còn chặng cao hơn chưa có thì mới hỏi "muốn học lên mức cao hơn" */
+  A.canUp = (exam) => { const L = A.pathOf(exam), c = L.length && A.findCourse(L[L.length - 1]); return !c || !c.owned; };
   A.pathOf = (exam) => ((A.PATHS || {})[exam] || []).filter((id) => A.findCourse(id));
   /* Các khóa trong Trọn bộ một kỳ thi (theo PATHS), dạng chip ngắn: Pre-VSTEP · B1 · B2 · B1 Cấp tốc, kèm dòng thời hạn. Chữ sửa ở UI_TEXT.bundleInc / bundleTerm */
   A.bundleInc = (exam, P, noTerm) => { /* noTerm: không in dòng hạn (Trang chủ khách đã có ô Hạn dùng riêng) */
@@ -512,7 +514,7 @@
           + `<p class="sh-note">${gm ? `Bạn có <b>${gm} module quà tặng</b> của Trọn bộ nên module đầu tiên bạn chọn có giá 0đ. ` : ''}Khi mua từ 2 module, bạn được giảm ${Math.round((A.MODULE_OFF || 0) * 100)}% tổng${none && +A.MODULE_ALL > 0 ? `, cả ${ML.length} module ${A.money(+A.MODULE_ALL)}` : ''}.</p>${A.modRuleBox()}`; }
       /* Đang ở chặng cao nhất của kỳ thi thì không mời học lên nữa */
       const top = ((u) => { const ex = u && (A.findCourse(u.cid) || {}).exam, P = ex && A.pathOf ? A.pathOf(ex) : []; return !!P.length && (u.cids && u.cids.length ? u.cids : [u.cid]).includes(P[P.length - 1]); })(course());
-      if (cur === 'app' && UN.length && A.url.goal && !top) list += `<p class="sh-note">${UT('shopGoalUp', 'Bạn muốn học lên mức cao hơn?')} <a href="${A.url.goal(((A.COURSES.find((c) => c.id === ((UN.find((u) => u.key === ccid) || UN[0]).cids || [])[0]) || {}).exam))}">${UT('shopGoalLink', 'Tư vấn đạt mục tiêu')}</a></p>`; /* mua khóa mới đi qua trang chọn lộ trình (anh 22/12/2026) */
+      if (cur === 'app' && UN.length && A.url.goal && !top && A.canUp(((A.COURSES.find((c) => c.id === ((UN.find((u) => u.key === ccid) || UN[0]).cids || [])[0]) || {}).exam))) list += `<p class="sh-note">${UT('shopGoalUp', 'Bạn muốn học lên mức cao hơn?')} <a href="${A.url.goal(((A.COURSES.find((c) => c.id === ((UN.find((u) => u.key === ccid) || UN[0]).cids || [])[0]) || {}).exam))}">${UT('shopGoalLink', 'Tư vấn đạt mục tiêu')}</a></p>`; /* mua khóa mới đi qua trang chọn lộ trình (anh 22/12/2026) */
       const c = cart();
       list = cOpt() + list;
       if (consult) return `<div class="sh-list">${list}</div>${cForm()}`;

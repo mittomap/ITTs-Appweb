@@ -43,3 +43,5 @@ Mỗi luồng tự thêm mục admin của mình: một dòng trong `SECTIONS`, 
 
 - docs/02 mục "22. Trang quản trị" đến 25, "Menu quản trị theo việc", "Bố cục admin mới"; docs/03 mục 6, 12; docs/05.
 - Tour quản trị `A.ADMIN_TOUR`, Hướng dẫn sử dụng `A.ADMIN_GUIDES` (`data/admin-tour.js`). Đổi admin thì đăng artifact admin.
+
+**Lịch sử thay đổi:** bản trước mỗi lần lưu nằm ở `itts-admin-snap` (localStorage, chỉ trên máy đó, tối đa 12 bản); nút Quay về bản trước là `backTo` trong `admin.js`.

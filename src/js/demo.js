@@ -298,7 +298,7 @@
       document.removeEventListener('click', tg, true);
       if (!ok) return; /* bấm ra ngoài, Esc, ×: giữ nguyên lựa chọn đang có (lần đầu là đủ mọi kỳ thi) */
       A.demoOwnSet(pick.concat((A.demoOwnSaved() || []).filter((x) => !EX.includes(x)))); /* giữ kỳ thi admin đang tắt, bật lại thì có lại */
-      if (own().join('.') !== cur.join('.') || store.get().demo !== stamp()) { A.demo.seed(); location.reload(); }
+      if (own().join('.') !== cur.join('.') || store.get().demo !== stamp()) { A.demo.seed(); setTimeout(() => location.reload(), 80); } /* hộp thoại đóng còn lùi một mục lịch sử (dialog.js): tải lại ngay thì hai việc giẫm nhau */
     });
   };
   if (!window.ITTS_ADMIN && A.auth && A.auth.who === 'demo') { let ask = null; try { ask = sessionStorage.getItem('itts-demo-ask'); if (ask) sessionStorage.removeItem('itts-demo-ask'); } catch (e) { /* bỏ qua */ }

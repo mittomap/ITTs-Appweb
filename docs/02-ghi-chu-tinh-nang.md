@@ -1344,6 +1344,7 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Công cụ kéo bài:** gặp thứ lạ thì giữ bài và báo tên (`scripts/olms/khung.js`, `khung.json`). Sửa luật xong chạy `LUAT_MOI=1` thì cả các phần có luật theo số trang cũng được dọn lại.
 - **Sửa được trong admin:** Studio › thẻ từ (cột Phiên âm, Lưu ý), Đọc to (tiêu chí, lưu ý), Nói, Viết (lưu ý kèm bài mẫu), câu con của bài đọc (câu chứa đáp án); ba chữ giao diện ở Chữ giao diện.
 - **Bổ sung 23/12/2026:** đề dài tách câu lệnh, khung từ, ví dụ, gợi ý; bảng lặp cặp cột gộp một bảng trên điện thoại; nối câu dài xếp một cột, ô đang chọn đứng yên trên đầu; lời dặn trước bài đọc gập lại trên điện thoại; đổi thẻ Bài đọc, Câu hỏi không văng về đầu trang; số câu trong bài là hình tròn, số hoạt động là ô vuông. Lời giải, bài mẫu và mẹo soạn thêm: docs/06 (`scripts/olms/loi-giai.json`). Chữ sửa ở Quản trị app, Chữ giao diện: `lsMatchBtn`, `lsMatchA`, `lsMatchB`, `lsHintLine`, `lsWriteTag`.
+- **Nút "Xem trong bài"** (Luyện tập, bài đọc): trên điện thoại mở luôn thẻ Bài đọc tới câu chứa đáp án, bấm thẻ Câu hỏi thì về đúng chỗ cũ (`A.rl.moBai`, 23/12/2026; trước đó bấm không thấy gì). Kiểm bằng `hoc-test.js`.
 - **Bổ sung 23/12/2026 (hai vòng chấm mới):** mở lại bài đã chấm thấy câu mình chọn và lời giải, nút Làm lại; hỏi khi còn câu trống; đầu bài gọn trên điện thoại; bảng rộng xếp khối; lựa chọn ngắn cùng hàng; bài giảng dài có hai thẻ; ảnh hiện lại ở từng bước tả ảnh; cặp nối nhầm có nhãn. Chữ sửa ở Chữ giao diện (`lsTrong*`, `lsLamLai`, `lsMatchNham`). Nội dung: sửa câu mơ hồ, mẹo lộ đáp án, bài mẫu quá ngắn.
 
 
@@ -1465,3 +1466,12 @@ Tên theo biên bản họp 21/12/2026, anh duyệt áp dụng 23/12. Thay bộ 
 - **App không tự chuyển sang Nhanh** khi trễ ngày thi, chỉ gợi ý kèm điều kiện (`R.alt`).
 - Đổi kỳ thi, mức cần đạt hoặc trình độ thì tốc độ về Bình thường và hỏi lại (`paceFor` trong `views/goal.js`).
 - Chữ sửa ở admin › Bán hàng › Trang chọn lộ trình (`paceOptions`, `paceNeed`, nhóm chữ kết quả `pace*`, `class*`). Bản nháp cũ tự đổi sang bộ mới (`content.js`).
+
+## Sửa sau vòng chấm 7 (23/12/2026)
+
+- **Điểm thi thử một con số:** nhập điểm tự chấm Viết, Nói thì bản ghi ở Tiến độ đổi theo (`dongBoDiem`, mock.js). Bài làm chưa tới nửa số câu ghi `phan: 1`, không tính vào điểm trung bình hay lộ trình. Câu bỏ trống không vào Sổ câu sai.
+- **Trang chủ theo khóa đang học thật:** mốc `did` chỉ ghi khi học viên trả lời; mở xem TOEIC không làm Trang chủ đổi kỳ thi.
+- **Tour Trang chủ:** không tự phủ màn hình, chỉ mời một lần (`tourMoi`, `tourMoiB`).
+- **Bài viết tự làm gửi thầy:** nộp kèm đề bài (`de`, bai.gs), màn chấm hiện Đề bài phía trên Bài làm.
+- **Quản trị, Lịch sử thay đổi:** nút Quay về bản trước (12 bản gần nhất, lưu trên máy ở `itts-admin-snap`; bộ nhớ đầy thì bỏ bản cũ trước). Hộp cấp mật khẩu tạm hiện tên chủ tài khoản và đơn gần nhất. Đang trực mà đăng xuất thì có dòng nhắc.
+- **Trang chặng của khách:** nút Học thử ngay trên đầu. Màn đề trên điện thoại: các phần nằm một hàng trượt ngang.
