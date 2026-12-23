@@ -602,3 +602,5 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Hai thẻ cạnh nhau cao bằng nhau thì thẻ nào cũng phải có nội dung đủ đầy: không để một thẻ cao vì chữ vỡ dòng, thẻ kia trống gần hết.
 - Học viên có từ 2 kỳ thi: mỗi kỳ thi một nền nhạt và họa tiết riêng theo màu kỳ thi (`A.EXAMS[ex].color`, sửa ở admin), tên kỳ thi là nhãn nền nhạt chữ màu kỳ thi ở đầu thẻ; khối thông tin đi kèm cùng màu. Một kỳ thi thì giữ nền theo màu bé. Không dùng viền màu.
 - Việc có hạn mà đã qua hạn ghi rõ "Quá hạn {ngày}", không chỉ đổi màu chữ.
+- **Việc quan trọng không để ở nút chuyển nhỏ** (23/12/2026, anh: "dễ bị bỏ qua lắm"): lối vào một việc chính (vd Tư vấn đạt mục tiêu mới) là một khối riêng trên cùng, gọn một hàng, không lấn nút Học tiếp. Mở ra thì có nút quay về và nút Quay lại của máy cũng về.
+- **Thẻ lặp theo kỳ thi phải gọn** (anh: "ko nhất thiết phải bự"): tiêu đề một dòng, chỉ hiện đoạn quanh chỗ đang học, phần còn lại thu vào ô "+N" bấm được; bỏ hình trùng ý với hàng bên dưới. Đích: 3 thẻ không phải cuộn quá 1,5 màn hình máy tính.

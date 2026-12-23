@@ -43,7 +43,7 @@ const dup = MF.filter((f) => /\?v=\d{6}|dist\/hv-/.test(fs.readFileSync(path.joi
       const ve = 'abcdefghijklmnopqrstuvwx'; await mo('#/thanh-vien-dac-biet/TV-ABCD-2345?ve=' + ve); await dang('/thanh-vien-dac-biet/TV-ABCD-2345/?ve=' + ve, 'voucher cũ giữ mã và vé');
       ok(await p.evaluate(() => App.loc.hash) === '#/thanh-vien-dac-biet/TV-ABCD-2345?ve=' + ve, ten + ' app đọc được vé'); await p.evaluate(() => { App._skipGuard = true; App.loc.hash = '#/luyen-tap'; }); await dang('/luyen-tap/', 'rời trang voucher thì bỏ vé');
       await mo('thanh-vien-dac-biet/TV-ABCD-2345'); await dang('/thanh-vien-dac-biet/TV-ABCD-2345/', 'voucher địa chỉ sạch');
-      await mo('tu-van/'); await dang('/khoa-hoc/', 'đã đăng nhập mở link Tư vấn'); ok(await p.locator('[data-ctab="goal"][aria-pressed="true"]').count() === 1, ten + ' mở đúng tab Tư vấn đạt mục tiêu');
+      await mo('tu-van/'); await dang('/khoa-hoc/', 'đã đăng nhập mở link Tư vấn'); ok(await p.locator('.co-back[data-ctab="own"]').count() === 1, ten + ' mở đúng tab Tư vấn đạt mục tiêu');
       await mo('luyen-tap//'); await dang('/luyen-tap/', 'thừa dấu / cuối');
       await mo('?ky=aptis&utm_source=fb'); await p.evaluate(() => { App.loc.hash = '#/thi-thu'; }); await dang('/thi-thu/', 'sang trang khác thì bỏ tham số từ web');
       /* Đi lại trong app */
