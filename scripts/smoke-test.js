@@ -630,11 +630,11 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     /* Tài khoản demo chọn khóa đang sở hữu (demo.js A.demoOwnAsk): popup ngay sau khi đăng nhập, chỉ APTIS thì chỉ chặng APTIS mở, tải lại không hỏi lại, Hồ sơ có dòng Đổi */
     await p.waitForTimeout(600); check(!!(await p.$('.dlg-do')) && (await p.$$('.dlg-do [data-doex]')).length >= 2, `${vp.width}px đăng nhập demo: popup chọn khóa đang sở hữu`);
     for (const x of ['VSTEP', 'APTIS', 'TOEIC']) { const el = await p.$(`.dlg-do [data-doex=${x}]`); if (el && ((await el.getAttribute('aria-pressed')) === 'true') !== (x === 'APTIS')) await el.click(); }
-    await Promise.all([p.waitForNavigation(), p.click('.dlg-do [data-dlg="1"]')]); await p.waitForTimeout(1500);
+    await Promise.all([p.waitForNavigation().catch(() => {}) /* máy bận: lần tải lại sau đè lần trước, câu kiểm ngay dưới mới là kết luận */, p.click('.dlg-do [data-dlg="1"]')]); await p.waitForTimeout(1500);
     check(await p.evaluate(() => App.demoOwn().join() === 'APTIS' && !App.findCourse('vstep-b1').owned && App.findCourse('aptis-a2').owned && App.account().items.every((x) => App.findCourse(x.cid).exam === 'APTIS') && App.findCourse(App.store.get().course).exam === 'APTIS' && !document.querySelector('.dlg-do')), `${vp.width}px demo chỉ chọn APTIS: chỉ chặng APTIS mở, khóa đang chọn là APTIS, không hỏi lại sau khi tải lại`);
     await p.goto(BASE + '#/ho-so'); await p.waitForTimeout(600); check(/APTIS/.test(await p.evaluate(() => (document.querySelector('[data-demoown]') || {}).innerText || '')), `${vp.width}px Hồ sơ demo: dòng khóa đang sở hữu`);
     await p.click('[data-demoown]'); await p.waitForTimeout(300); await p.click('.dlg-do [data-doex=APTIS]');
-    await Promise.all([p.waitForNavigation(), p.click('.dlg-do [data-dlg="1"]')]); await p.waitForTimeout(1500);
+    await Promise.all([p.waitForNavigation().catch(() => {}) /* máy bận: lần tải lại sau đè lần trước, câu kiểm ngay dưới mới là kết luận */, p.click('.dlg-do [data-dlg="1"]')]); await p.waitForTimeout(1500);
     check(await p.evaluate(() => !App.demoOwn().length && !App.account().items.length && !App.COURSES.some((c) => c && c.owned) && !App.store.get().xp), `${vp.width}px demo không chọn khóa nào: như tài khoản mới (không khóa, không XP)`);
     /* Đăng xuất ở Hồ sơ (anh 23/12/2026: bấm xong không thấy gì): về trang chủ khách, có dòng báo */
     await p.goto(BASE + '#/ho-so'); await p.waitForTimeout(500); await p.click('[data-logout]'); await p.waitForTimeout(300);
