@@ -145,7 +145,7 @@ Cài một lần (anh làm, không gửi gì qua chat):
    - `SCRIPT_ID`: Script ID ở bước 3.
 5. Vào tab **Actions › Cập nhật mã Apps Script › Run workflow** để chạy thử. Chạy xong, mở link `/exec?action=mentor_ping` thấy `"ok":true` là được.
 
-Chưa có đủ 2 secret thì Action tự bỏ qua, không báo lỗi. Đăng nhập clasp hết hạn hoặc bị thu hồi thì Action báo đỏ: chạy lại bước 2 và thay secret `CLASPRC_JSON`. Secret `DEPLOYMENT_ID` (nếu có) chỉ dùng khi settings.js không có link `/exec`; đừng dùng mã của bản Head (bản thử) vì Google không cho sửa bản đó (lỗi "Read-only deployments may not be modified"). Bấm Run workflow thì luôn triển khai lại. Muốn dừng tự cập nhật: xóa secret `SCRIPT_ID`. Code gộp file: `scripts/apps-script/sync.js`.
+Chưa có đủ 2 secret thì Action tự bỏ qua, không báo lỗi. Đăng nhập clasp hết hạn hoặc bị thu hồi thì commit mang dấu ✗ *Mã Apps Script* (`node scripts/bao-loi.js xem`, không có mail): chạy lại bước 2 và thay secret `CLASPRC_JSON`. Secret `DEPLOYMENT_ID` (nếu có) chỉ dùng khi settings.js không có link `/exec`; đừng dùng mã của bản Head (bản thử) vì Google không cho sửa bản đó (lỗi "Read-only deployments may not be modified"). Bấm Run workflow thì luôn triển khai lại. Muốn dừng tự cập nhật: xóa secret `SCRIPT_ID`. Code gộp file: `scripts/apps-script/sync.js`.
 
 ## Thử một vòng
 
