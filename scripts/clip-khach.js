@@ -18,10 +18,10 @@ const CANH = {
     an: '.toasts,.tutor-fab', toi: '.quiz .opt', toiVi: 230,
     buoc: [['cho', 1.2], ['cham', '.quiz .opt >> nth=1', 0.7], ['cuon', '.quiz .opt >> nth=4', 200], ['cham', '.quiz .opt >> nth=4', 0.7], ['cuon', '.quiz .opt >> nth=6', 200], ['cham', '.quiz .opt >> nth=6', 0.7], ['cuon', '[data-act=check]', 300], ['cham', '[data-act=check]', 1.4], ['cuon', '.quiz .opt >> nth=0', 150], ['cho', 3.4]] },
   /* Video bài giảng dừng lại hỏi */
-  'video-hoi': { vai: 'hoc-vien', duong: '#/khoa-hoc', chuanBi: ["const s=App.store.get();for(const k of Object.keys(s.lessons||{}))if(/^t45/.test(k))delete s.lessons[k];App.store.save()", "location.hash='#/khoa-hoc/toeic-450/buoi-1/phan-1'"], /* tài khoản demo có sẵn tiến độ TOEIC: xóa để thấy màn bắt đầu */ an: '.toasts,.tutor-fab,.tv-tt,.tv-top', toi: '.tv-stage',
-    buoc: [['cho', 0.8], ['cham', '.tv-cover .tv-go', 2.2], ['doi', '.tv-ask:not([hidden]) .opt', 45], ['cho', 1.6], ['cham', '.tv-ask .opt >> nth=1', 0.8], ['cham', '[data-tv-a=send]', 2.6]] },
+  'video-hoi': { vai: 'hoc-vien', duong: '#/khoa-hoc', chuanBi: ["const s=App.store.get();for(const k of Object.keys(s.lessons||{}))if(/^t45/.test(k))delete s.lessons[k];App.store.save()", "location.hash='#/khoa-hoc/toeic-450/buoi-1/phan-1'"], /* tài khoản demo có sẵn tiến độ TOEIC: xóa để thấy màn bắt đầu */ an: '.toasts,.tutor-fab,.tv-tt,.tv-top,.l-top', toi: '.tv-stage', toiVi: 14,
+    buoc: [['cho', 0.8], ['cham', '.tv-cover .tv-go', 1.6], ['doi', '.tv-ask:not([hidden]) .opt', 45], ['cho', 1.6], ['cham', '.tv-ask .opt >> nth=1', 0.8], ['cham', '[data-tv-a=send]', 2.6]] },
   /* Câu sai nằm trong sổ, bấm làm lại */
-  'so-cau-sai': { vai: 'hoc-vien', duong: '#/khoa-hoc/vstep-b1/so-cau-sai', an: '.toasts,.tutor-fab,.wb-chip', toi: '[data-mk^=redo]',
+  'so-cau-sai': { vai: 'hoc-vien', duong: '#/khoa-hoc/vstep-b1/so-cau-sai', an: '.toasts,.tutor-fab,.wb-chip,.ws-f', toi: '.card:has(.ws-card)', toiVi: 70,
     buoc: [['cho', 2.4], ['cham', '[data-mk^=redo]', 1.4], ['cuon', 'main .card.quiz'], ['cho', 0.6], ['cham', "button:has-text('baggage reclaim')", 0.8], ['cham', '[data-act=check]', 2.6]] },
   /* Lộ trình đến ngày thi: hôm nay làm gì */
   'lo-trinh': { vai: 'hoc-vien', duong: '#/lo-trinh', vuaSuc: true, an: '.toasts,.tutor-fab,.pl-hero .pl-miss', toi: '.pl-hero',
@@ -29,7 +29,7 @@ const CANH = {
   /* Nộp bài thi thử, có điểm ngay */
   'thi-thu-diem': { vai: 'hoc-vien', duong: '#/thi-thu', an: '.toasts,.tutor-fab,.mk-note-row', toi: '.mk-res', toiVi: 150,
     chuanBi: ["(()=>{const T=App.MOCKS.find(x=>x.id==='mock-1'),L=App.mockItems.L(T),R=App.mockItems.R(T),D={fl:{},sec:4,left:[320,410,600,0],pL:{},pR:{},played:{},texts:['',''],tab:0,st:0,self:{W:6,S:6.5},at:null};L.forEach((q,i)=>D.pL[i]=i%6==4?(q.a+1)%4:q.a);R.forEach((q,i)=>D.pR[i]=i%5==3?(q.a+1)%4:q.a);localStorage['itts-mock-mock-1']=JSON.stringify(D)})()", '#/thi-thu/de-1'],
-    buoc: [['cho', 4], ['cuon', '.mk-scores', 110], ['cho', 2.2]] },
+    buoc: [['cho', 4], ['cuon', '.mk-scores', 150], ['cho', 2.2]] },
 };
 
 const tap = `(()=>{if(document.getElementById('ck-tap'))return;const s=document.createElement('style');s.textContent='#ck-tap{position:fixed;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(194,65,12,.35);border:2px solid rgba(194,65,12,.8);pointer-events:none;z-index:99999;opacity:0;transition:opacity .15s,transform .35s;transform:scale(.6)}#ck-tap.on{opacity:1;transform:scale(1)}';document.head.appendChild(s);const d=document.createElement('div');d.id='ck-tap';document.body.appendChild(d)})()`;
