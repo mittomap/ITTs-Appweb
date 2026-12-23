@@ -13,6 +13,7 @@
     return () => { const i = LOP.indexOf(L); if (i >= 0) LOP.splice(i, 1); setTimeout(() => { if (!LOP.length && !own && dem()) lui(); }, 0); };
   };
   window.addEventListener('popstate', (e) => {
+    if (last && last._must && last.isConnected) { if (!own && A.loc.hash === at) { e.stopImmediatePropagation(); if (!dem()) day(); } return; } /* hộp bắt buộc trả lời: Quay lại không đóng */
     if (dem()) { if (!LOP.length) { e.stopImmediatePropagation(); lui(); } return; } /* mục đệm còn sót giữa đường: bước qua */
     if (own) { own = false; e.stopImmediatePropagation(); if (LOP.length) day(); else try { history.scrollRestoration = 'auto'; } catch (x) { /* bỏ qua */ } return; }
     if (!LOP.length || !tren || A.loc.hash !== at) return; /* đang chuyển trang: lớp tự đóng theo hashchange */
@@ -21,27 +22,29 @@
   window.addEventListener('hashchange', () => { tren = dem(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') kb = true; }, true);
   document.addEventListener('pointerdown', () => { kb = false; }, true);
+  /* must: hộp bắt buộc trả lời, chỉ đóng bằng nút trong hộp (Esc, bấm ra ngoài, Quay lại, đổi trang đều không đóng; hộp khác không chen vào được) */
   A.dialog = (o) => new Promise((done) => {
+    if (last && last._must && last.isConnected) return done(false);
     const prev = document.activeElement, under = o.stack ? last : null; /* stack: mở chồng lên hộp đang mở (vd nút chữ i trong Mua thêm), đóng thì hộp dưới còn nguyên */
     const el = document.createElement('div');
     el.className = 'dlg-back';
     el.innerHTML = `<section class="dlg ${o.cls || ''}" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
-      ${o.close !== false ? `<button class="dlg-x" data-dlg="0" aria-label="Đóng">×</button>` : ''}
+      ${o.close !== false && !o.must ? `<button class="dlg-x" data-dlg="0" aria-label="Đóng">×</button>` : ''}
       ${o.art || ''}<h2 id="dlg-t">${o.title}</h2>${o.html || ''}
       <div class="dlg-acts">${o.cancel ? `<button class="btn b-o" data-dlg="${o.cancelV || 0}">${o.cancel}</button>` : ''}${o.ok ? `<button class="btn b-r" data-dlg="1">${o.ok}</button>` : ''}</div></section>`;
     const end = (v) => { nha(); if (!el.isConnected) return; el.remove(); window.removeEventListener('hashchange', hc); document.removeEventListener('keydown', key, true); if (last === el) last = under && under.isConnected ? under : null; if (prev && prev.focus) { try { prev.focus({ preventScroll: true, focusVisible: kb }); } catch (e) { prev.focus(); } if (!kb && prev.blur) prev.blur(); } done(v); };
-    const hc = () => end(false), nha = A.backLayer ? A.backLayer(() => end(false)) : () => {};
+    const hc = () => { if (!o.must) end(false); }, nha = A.backLayer ? A.backLayer(() => end(false)) : () => {};
     const key = (e) => {
       if (last !== el) return; /* đang có hộp khác chồng lên */
-      if (e.key === 'Escape') { e.stopPropagation(); end(false); }
-      if (e.key === 'Tab') { const f = el.querySelectorAll('button,a[href],input,select'); const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+      if (e.key === 'Escape') { e.stopPropagation(); if (!o.must) end(false); }
+      if (e.key === 'Tab') { const f = el.querySelectorAll('button:not(:disabled),a[href],input,select'); const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
     };
-    el.addEventListener('click', (e) => { if (e.target === el) return end(false); const b = e.target.closest('[data-dlg]'); if (b) { if (!b.matches('a[href]')) e.stopPropagation(); /* mục là link: để bộ điều hướng ở duong-dan.js nhận cú bấm; chặn ở đây thì trình duyệt tự mở <gốc>#/... và lùi lịch sử hủy mất (menu Thêm bấm mà không đi, vòng chấm 2) */ const v = b.dataset.dlg; end(v === '1' ? true : v === '0' ? false : v); } });
+    el.addEventListener('click', (e) => { if (e.target === el) return o.must ? undefined : end(false); const b = e.target.closest('[data-dlg]'); if (b) { if (!b.matches('a[href]')) e.stopPropagation(); /* mục là link: để bộ điều hướng ở duong-dan.js nhận cú bấm; chặn ở đây thì trình duyệt tự mở <gốc>#/... và lùi lịch sử hủy mất (menu Thêm bấm mà không đi, vòng chấm 2) */ const v = b.dataset.dlg; end(v === '1' ? true : v === '0' ? false : v); } });
     document.addEventListener('keydown', key, true);
     setTimeout(() => window.addEventListener('hashchange', hc), 0);
     if (last && !under) { last.remove(); if (last._nha) last._nha(); }
-    last = el; el._nha = nha; document.body.appendChild(el);
-    const f = el.querySelector('[data-dlg="1"]') || el.querySelector('button'); if (f) f.focus({ preventScroll: true }); /* không cuộn popup dài xuống nút cuối: học viên phải thấy tiêu đề, nút đóng trước */
+    last = el; el._nha = nha; el._must = !!o.must; document.body.appendChild(el);
+    const f = el.querySelector('[data-dlg="1"]:not(:disabled)') || el.querySelector('button:not(:disabled)'); if (f) f.focus({ preventScroll: true }); /* không cuộn popup dài xuống nút cuối: học viên phải thấy tiêu đề, nút đóng trước */
   });
 
   /* Link thoát có data-guard: hỏi trước khi rời bài đang làm */
