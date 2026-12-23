@@ -242,7 +242,7 @@
          bước mấy trong lộ trình (Dành cho chỉ lấy câu đầu, đủ điều kiện ở trang khóa; từ trình độ nào lên trình độ nào), đầu ra, thời lượng, dành cho ai, học xong làm được gì; chân thẻ là giá Khóa lẻ 6 / 12 tháng
          (A.planPrice, cùng khối giá thẻ khóa khi đã đăng nhập) và nút Chọn gói. Dữ liệu lấy từ khóa (Nội dung học › Khóa học) và Trang giới thiệu khóa
          (COURSE_INFO), không viết riêng cho khách. Khóa chưa có bài trên app ghi rõ để không hứa thứ chưa có. Chữ: admin › Chữ trên app (gCc*). */
-      const path = exam ? A.pathOf(exam) : [], all = exam ? path.concat(A.COURSES.filter((x) => x.exam === exam && !path.includes(x.id)).map((x) => x.id)).map(A.findCourse).filter(Boolean) : [];
+      const path = exam ? A.pathOf(exam) : [], all = exam ? path.concat(A.COURSES.filter((x) => x.exam === exam && !x.draft && !path.includes(x.id)).map((x) => x.id)).map(A.findCourse).filter(Boolean) : [];
       /* Khóa đi nhanh (trường altOf) tách nhóm riêng dưới Trọn bộ (chuyên gia bán hàng 18/12/2026): lộ trình chính 3 bước → Trọn bộ → Đi nhanh */
       const MO = A.monthsOn && A.monthsOn(), isFast = (x) => !!(x.altOf && A.findCourse(x.altOf)), CS0 = all.filter((x) => !isFast(x)), FS = showAll && !MO ? all.filter(isFast) : []; /* bán theo tháng: tốc độ học chọn ở trang chọn lộ trình, không bày khóa cấp tốc riêng */
       /* Đã chọn đầu ra: chỉ hiện khóa trong gợi ý (bấm Xem tất cả khóa để mở hết, nhớ trong phiên); bước lộ trình vẫn đánh số theo lộ trình đủ */
@@ -539,11 +539,7 @@
     const S = A.SYLLABUS[c.id] || [], path = A.PATHS[c.exam] || [], FAST = (id) => !!(A.findCourse(id) || {}).altOf; /* chặng nhịp nhanh là đường thay thế, không nằm trong chuỗi mũi tên */
     /* Chia chặng theo mốc kiểm tra thật trong lộ trình: mỗi chặng gồm các buổi học, kết thúc ở bài kiểm tra / Mock (kèm buổi chữa, ôn ngay sau đó).
        Khóa chỉ có 1 chặng (vd khóa chỉ toàn đề thi thử) thì không chia. */
-    const stages = []; let cur = null, closing = false;
-    S.forEach((x) => {
-      if (!cur || (closing && x[3] === 'learn')) { cur = { items: [], test: null }; stages.push(cur); closing = false; }
-      cur.items.push(x); if (x[3] === 'test') { closing = true; if (!cur.test) cur.test = x[1]; }
-    });
+    const stages = A.curStages(S);
     /* Thu gọn: trọn giai đoạn đầu (kể cả buổi kiểm tra ở cuối), dài quá thì 9 buổi */
     const g1 = stages.length > 1 ? stages[0].items.length : 0, list = showAll ? S : S.slice(0, g1 > 6 && g1 < 13 ? g1 : 9);
     /* Khóa mới mở vài buổi: buổi đã có bài bấm vào được, buổi còn soạn có ổ khóa */
@@ -553,7 +549,7 @@
     const shown = new Set(list.map((x) => x[0]));
     const weeks = (stages.length > 1 ? stages : [{ items: S }]).map((g, i) => ({ g, i, W: g.items.filter((x) => shown.has(x[0])) })).filter((o) => o.W.length);
     return `<section class="cd-facts">
-        <div><small>Thời lượng</small>${(() => { /* Số tuần: cùng phép tính với tư vấn (A.goalLegWeeks), theo số giờ mỗi ngày của người đang xem */ const h = A.myHpd(), gm = Math.round(h * 60), wk = A.goalLegWeeks ? A.goalLegWeeks(c.id, h) : 0, mk = A.goalMockWeeks ? A.goalMockWeeks(c.id, h) : 0, ses = (+(A.GOAL || {}).hoursPerSession || 2) * 60; return `<b>${esc(A.uiTx('durWk', { buoi: c.sessions, tuan: wk }))}${mk ? ', ' + esc(A.uiTx('durMock', { tuan: mk })) : ''}</b><span>${esc(A.uiTx('durWkSub', { gio: gm % 60 ? (gm > 60 ? Math.floor(gm / 60) + ' giờ ' : '') + gm % 60 + ' phút' : gm / 60 + ' giờ', ngay: +(A.GOAL || {}).daysPerWeek || 6 }))}${A.lessonMins(c) <= ses * 0.75 ? ' ' + esc(A.uiTx('durWkApp', { phut: A.lessonMins(c), tong: ses / 60 })) : ''}</span>`; })()}</div>
+        <div><small>Thời lượng</small>${(() => { /* Số tuần: cùng phép tính với tư vấn (A.goalLegWeeks), theo số giờ mỗi ngày của người đang xem */ const h = A.myHpd(), gm = Math.round(h * 60), wk = A.goalLegWeeks ? A.goalLegWeeks(c.id, h) : 0, mk = A.goalMockWeeks ? A.goalMockWeeks(c.id, h) : 0, ses = (+(A.GOAL || {}).hoursPerSession || 2) * 60, cl = A.curClass(c); if (cl) return `<b>${esc(A.uiTx('durWk', { buoi: c.sessions, tuan: Math.ceil(c.sessions / cl.lop) }))}</b><span>${esc(A.uiTx('curClass', cl))}</span>`; /* lớp có giáo viên: số tuần theo lịch lớp */ return `<b>${esc(A.uiTx('durWk', { buoi: c.sessions, tuan: wk }))}${mk ? ', ' + esc(A.uiTx('durMock', { tuan: mk })) : ''}</b><span>${esc(A.uiTx('durWkSub', { gio: gm % 60 ? (gm > 60 ? Math.floor(gm / 60) + ' giờ ' : '') + gm % 60 + ' phút' : gm / 60 + ' giờ', ngay: +(A.GOAL || {}).daysPerWeek || 6 }))}${A.lessonMins(c) <= ses * 0.75 ? ' ' + esc(A.uiTx('durWkApp', { phut: A.lessonMins(c), tong: ses / 60 })) : ''}</span>`; })()}</div>
         <div><small>Đầu vào → đầu ra</small><b>${esc(I.from)} → ${esc(I.to)}</b><span>${esc(c.targetName)} · ${esc(c.band)}</span></div>
         <div><small>Học liệu</small><b>${esc(I.booksHead || 'Sách gốc và tài liệu của trung tâm')}</b><span>${esc(I.books)}</span></div></section>
       ${path.length && path.includes(c.id) ? `<section class="card pad"><h3 class="cd-h">Vị trí trong lộ trình ${c.exam}</h3><div class="cd-path">${path.filter((id) => !FAST(id)).map((id, i) => { const x = A.findCourse(id); return `${i ? '<span class="cd-arr" aria-hidden="true">→</span>' : ''}<a class="cd-step${id === c.id ? ' on' : ''}" href="#/khoa-hoc/${id}"><b>${esc(A.courseName(x))}</b><small>${x.sessions} buổi</small></a>`; }).join('')}</div>${path.some(FAST) ? `<div class="cd-fast"><span>${esc(A.uiTx('cdFast'))}</span>${path.filter(FAST).map((id) => { const x = A.findCourse(id); return `<a class="cd-step${id === c.id ? ' on' : ''}" href="#/khoa-hoc/${id}"><b>${esc(A.courseName(x))}</b><small>${x.sessions} buổi</small></a>`; }).join('')}</div>` : ''}</section>` : ''}
@@ -562,7 +558,7 @@
         <section class="card pad"><h3 class="cd-h">Học xong, bạn có thể</h3><ul class="cd-ul ok">${I.can.map((f) => `<li>${icon.check(16)}<span>${esc(f)}</span></li>`).join('')}</ul></section>
       </div>
       <section class="card pad"><h3 class="cd-h">Kiểm tra và đánh giá</h3><div class="cd-checks">${I.checks.map((x) => `<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div><p class="cd-next">${icon.bulb(16)} ${esc(I.next)}</p></section>
-      ${S.length ? `<section class="card pad"><div class="row"><h3 class="cd-h" style="margin:0">Lộ trình ${S.length} buổi</h3><span class="muted" style="font-size:13px">${dang ? esc(A.uiTx(nDemo ? (!mua && A.auth && A.auth.guest ? 'sesDemoNote' : 'sesDemoNote2') : mua ? 'sesOpenNote' : A.auth && A.auth.guest ? 'sesTryNote' : 'sesTryNote2', { n: mo1.size, tong: S.length, demo: nDemo, hoc: mo1.size - nDemo })) : 'Bạn nên học lần lượt từng buổi'}</span></div>
+      ${S.length ? `<section class="card pad"><div class="row"><h3 class="cd-h" style="margin:0">Lộ trình ${S.length} buổi</h3>${A.curCmp(c.id)}<span class="muted" style="font-size:13px">${dang ? esc(A.uiTx(nDemo ? (!mua && A.auth && A.auth.guest ? 'sesDemoNote' : 'sesDemoNote2') : mua ? 'sesOpenNote' : A.auth && A.auth.guest ? 'sesTryNote' : 'sesTryNote2', { n: mo1.size, tong: S.length, demo: nDemo, hoc: mo1.size - nDemo })) : 'Bạn nên học lần lượt từng buổi'}</span></div>
         <div class="cd-weeks">${weeks.map(({ g, i, W }) => `<div class="cd-week${stages.length > 1 ? '' : ' flat'}">${stages.length > 1 ? `<div class="cd-wk"><b>Giai đoạn ${i + 1} · Buổi ${g.items[0][0]}–${g.items[g.items.length - 1][0]}</b>${g.test ? `<small>Mốc cuối giai đoạn: ${esc(g.test)}</small>` : ''}</div>` : ''}<div>${W.map((x) => { const mo = dang && mo1.has(String(x[0])), s1 = mo && S1.find((y) => String(y.no) === String(x[0])), kh = s1 && s1.title && s1.title !== x[1] ? s1 : null, /* buổi mẫu có tên khác lộ trình: ghi đúng tên sẽ thấy khi mở */ tg = dang ? 'a' : 'div', dm = kh && laDemo(kh); return `<${tg} class="cd-ses${x[3] !== 'learn' ? ' ' + x[3] : ''}${dang && !mo ? ' cho' : ''}"${dang ? ` href="#/khoa-hoc/${c.id}/buoi-${x[0]}"` : ''}><span class="n">${x[0]}</span><div>${mo ? `<span class="tag t-grn cd-mo">${esc(A.uiTx(dm ? 'sesDemoGo' : mua ? 'sesOpen' : 'sesTry'))}${A.icon.next(14)}</span>` : dang ? `<span class="tag t-gray cd-mo">${esc(((t) => t[0].toUpperCase() + t.slice(1))(A.uiTx('hzSoon')))}</span>` : ''}${dm ? `<span class="tag t-blu">${esc(A.uiTx('sesDemoTag'))}</span> ` : ''}<b>${esc(dm ? hoaDau(kh.title.replace(DEMO, '')) : kh ? kh.title : x[1])}</b>${KIND_TAG[x[3]][1] ? ` <span class="tag ${KIND_TAG[x[3]][0]}">${KIND_TAG[x[3]][1]}</span>` : ''}<small>${esc(dm ? A.uiTx('sesDemoSub', { ten: x[1] }) : kh ? kh.sub || '' : x[2])}</small></div></${tg}>`; }).join('')}</div></div>`).join('')}</div>
         ${S.length > list.length || showAll ? `<button class="btn b-o btn-sm" data-allses style="align-self:center">${showAll ? 'Thu gọn' : `Xem đủ ${S.length} buổi`}</button>` : ''}</section>` : ''}`;
   };
@@ -584,7 +580,7 @@
     const row = (c) => { const I = (A.COURSE_INFO || {})[c.id] || {}, lv = I.from && I.to ? `${I.from} → ${I.to}` : c.target || '';
       return `<a class="gl-ci" href="#/khoa-hoc/${c.id}">${A.courseThumb(c, 36)}<span class="gl-cit"><b>${esc(A.courseName(c))}</b><small>${esc([lv, c.sessions ? c.sessions + ' buổi' : ''].filter(Boolean).join(' · '))}</small></span>${c.owned ? `<span class="tag t-grn">${esc(T_('tabOwned', 'Đã sở hữu'))}</span>` : ''}${icon.next(16)}</a>`; };
     return `<details class="card gl-all" data-tour-at="cindex"><summary>${esc(T_('cIndexT', 'Xem thông tin từng chặng'))}<small>${esc(T_('cIndexS', 'Xem nội dung, số buổi và mức đạt được của mỗi chặng'))}</small></summary>
-      ${ex.map((e) => `<div class="gl-cg"><h3>${esc(e)}</h3><div class="gl-cis">${A.COURSES.filter((c) => c.exam === e).map(row).join('')}</div></div>`).join('')}</details>`;
+      ${ex.map((e) => `<div class="gl-cg"><h3>${esc(e)}</h3><div class="gl-cis">${A.COURSES.filter((c) => c.exam === e && !c.draft).map(row).join('')}</div></div>`).join('')}</details>`;
   };
   /* Vừa nhận khóa: nút Vào học luôn mở tab Mục tiêu của tôi */
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-gomine]')) try { sessionStorage.removeItem('itts-courses-tab'); } catch (x) { /* bỏ qua */ } }, true);
@@ -617,7 +613,7 @@
   /* ---------- Trang khóa học ---------- */
   A.views.course = (id) => {
     const c = A.findCourse(id);
-    if (!c) return A.views.notFound();
+    if (!c || (c.altOf && !c.owned && !A.curReady(c) && !A.PV && !(A.adminMode && A.adminMode()))) return A.views.notFound();
     /* Khóa có bài học: học viên đã mua thì vào học; người soạn (xem trước, sửa trực tiếp) luôn thấy bài học */
     if (!A.courseHasLessons(c) || (!c.owned && !viaAlt(c.id) && !c.content && !A.PV && !(A.adminMode && A.adminMode()))) return soon(c);
     const VS = c.exam === 'VSTEP', FM = VS || c.exam === 'TOEIC' ? A.examFormat(c.exam) || [] : []; /* thẻ Cấu trúc đề */
@@ -634,7 +630,7 @@
           const G = A.auth && A.auth.guest, gt = A.guestTrim(S, (s) => A.sessionOpen(c.id, s.id)); /* khách: buổi học thử + 2 buổi khóa + dòng +N (login.js) */
           /* Danh sách dài: hiện các buổi đã mở + 3 buổi kế, phần còn lại sau nút Xem đủ */
           const lastOn = S.reduce((n, s, i) => (A.sessionOpen(c.id, s.id) && A.sessionUnlocked(i, S) ? i : n), 0), cut = G || allSes || S.length <= lastOn + 6 ? S.length : lastOn + 4;
-          main = `<div class="path">${(G ? gt.show : S.slice(0, cut)).map((s) => sessionRow(s, S.indexOf(s), S)).join('')}${G ? A.guestMore(gt.more + UP.length, 'buổi', ` data-checkout="${esc(c.id)}"`) : ''}${cut < S.length ? `<button type="button" class="btn b-o" data-allses style="align-self:center">${esc(A.uiTx('sesShowAll', { n: S.length + UP.length }))}</button>` : ''}${(G || cut < S.length ? [] : UP).map((u) => `
+          main = `${A.curCmp(c.id)}<div class="path">${(G ? gt.show : S.slice(0, cut)).map((s) => sessionRow(s, S.indexOf(s), S)).join('')}${G ? A.guestMore(gt.more + UP.length, 'buổi', ` data-checkout="${esc(c.id)}"`) : ''}${cut < S.length ? `<button type="button" class="btn b-o" data-allses style="align-self:center">${esc(A.uiTx('sesShowAll', { n: S.length + UP.length }))}</button>` : ''}${(G || cut < S.length ? [] : UP).map((u) => `
             <div class="sess locked" aria-disabled="true"><span class="pring locked"><span>${icon.lock(16)}</span></span><div class="tx"><span class="k">Buổi ${u.no} · Sắp mở</span><b>${esc(u.title)}</b><small>${esc(u.focus)}</small></div></div>`).join('')}</div>`;
         } else if (filter === 'info') {
           main = A.courseDetail(c, allSes);

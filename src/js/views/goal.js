@@ -27,8 +27,8 @@
   /* Tốc độ học viên chọn chỉ đúng cho đúng kỳ thi, mức cần đạt, trình độ lúc chọn: đổi một trong ba thì về Bình thường và hỏi lại, vì khóa Nhanh, Cấp tốc của mỗi chặng đòi đầu vào khác nhau */
   const paceSig = (S) => [S.exam, S.gOut && S.goal === S.gOut ? S.gw : S.goal, S.nowMode === 'test' && S.tested ? S.tested : S.now].join('|');
   const paceOf = (S) => (S.paceFor === paceSig(S) ? S.pace : 'mid');
-  const paceTx = (R, id) => { const g = G(), o = (g.paceOptions || []).find((x) => x[0] === id) || [id, id, ''], p = (R.speeds || []).find((x) => x.id === id) || {}, need = (g.paceNeed || {})[p.cid] || '', V = { ten: String(o[1]).toLowerCase(), buoi: p.sessions, tuan: p.weeks, dauvao: need };
-    return { id, name: o[1], need, V, sub: fill(o[2] || '', V), needLine: need ? fill((g.text || {}).paceNeedLine || 'Cần {dauvao}', V) : '' }; };
+  const paceTx = (R, id) => { const g = G(), o = (g.paceOptions || []).find((x) => x[0] === id) || [id, id, ''], p = (R.speeds || []).find((x) => x.id === id) || {}, need = (g.paceNeed || {})[p.cid] || '', V = { ten: String(o[1]).toLowerCase(), buoi: p.sessions, tuan: p.weeks, dauvao: need }, sub2 = p.cls || (p.diff == null && id !== 'rush') ? '' : '{buoi} buổi' + (p.diff ? ', ' + p.diff : ''); /* diff: ô Khác gì Bình thường của từng khóa tốc độ (admin); câu chung ở paceOptions chỉ dùng cho khóa chưa có ô này */
+    return { id, name: o[1], need, V, sub: fill(sub2 || o[2] || '', V), needLine: need ? fill((g.text || {}).paceNeedLine || 'Cần {dauvao}', V) : '' }; };
   const paceList = (R) => (R && R.ok && (R.speeds || []).length > 1 ? R.speeds.map((p) => paceTx(R, p.id)) : []);
   /* Hỏi lại "đã có điểm chưa" ngay dưới các thẻ: bài kiểm tra ngắn của app không đo được Nghe, Nói, Viết nên học viên tự trả lời */
   const paceAsk = (S, R, cls) => { const id = String(S.pAsk || '').split('@'); if (!id[0] || id[1] !== paceSig(S)) return ''; const L = paceList(R), p = L.find((x) => x.id === id[0]), X = G().text || {}; if (!p || !p.need) return '';
@@ -162,7 +162,7 @@
       [Q.now, `<div class="gl-pick">${ptOk(ex) ? seg('nowMode', [['self', 'Tự chọn'], ['test', 'Làm bài kiểm tra']], S.nowMode) : ''}${nowBlock}</div>`],
       [Q.when, `<div class="gl-pick">${seg('whenMode', [['range', 'Chọn khoảng'], ['date', 'Có ngày thi'], ['none', 'Chưa có lịch']], S.whenMode)}${whenBlock}</div>`],
       [Q.hpd, slider('hpd', HH, +S.hpd || 1.5, fmtH, Q.hpd || 'Thời gian học mỗi ngày', HH.filter((h, i) => [0.5, 1, 2, 4].includes(h) || i === HH.length - 1).map((h) => [h, h < 1 ? Math.round(h * 60) + ' phút' : h + ' giờ']), R.ok && !R.cls && R.recD && knowGoal(S, R) && knowNow(S, R) ? Math.min(HH[HH.length - 1], lateHit(S, R) || R.recD) : null) + (H.hpd ? `<small class="gl-hint">${esc(fill(H.hpd, { ngay: R.days }))}</small>` : '')],
-      ...(knowGoal(S, R) && knowNow(S, R) && paceList(R).length ? [[Q.pace, opts('pace', paceList(R).map((p) => [p.id, p.name, [p.sub, p.needLine].filter(Boolean).join('. ')]), String(S.pAsk || '').split('@')[1] === paceSig(S) ? String(S.pAsk).split('@')[0] : R.pace) + paceAsk(S, R)]] : []), /* chỉ hỏi khi chặng này có từ 2 tốc độ */
+      ...(knowGoal(S, R) && knowNow(S, R) && paceList(R).length ? [[Q.pace, opts('pace', paceList(R).map((p) => [p.id, p.name, [p.sub, p.needLine].filter(Boolean).join('. ')]), String(S.pAsk || '').split('@')[1] === paceSig(S) ? String(S.pAsk).split('@')[0] : R.pace) + paceAsk(S, R) + A.curCmp(R.speeds[0].cid)]] : []), /* chỉ hỏi khi chặng này có từ 2 tốc độ */
       ...(R.cls ? [] /* lớp đã có giáo viên, không hỏi cách học */ : [[Q.focus, opts('focus', (g.focusOptions || []).filter((o) => o[0] !== 'class'), R.focus)]])
     ].concat(more || []);
     return rows.map(([t, b], i) => `<div class="gl-q"><h3><span>${i + 1}</span>${esc(t || '')}</h3>${b}</div>`).join('');
@@ -229,7 +229,7 @@
       ${PCT() ? `<div class="gl-odds"><div class="gl-pc gl-${pcCls(R.pct)}">${R.pct}%<small>khả năng đạt ${esc(R.goal)}</small></div><div><i class="gl-meter"><b style="width:${R.pct}%;background:${pcCol(R.pct)}"></b></i><p>${esc(X.oddsNote || '')}</p></div></div>` : ''}
       ${cmp}
       <div class="gl-figs"><div><b>${Math.round(R.total)}<small> giờ</small></b><span>tổng cộng</span></div><div><b>${R.weeks}<small> tuần</small></b><span>${R.W ? 'còn ' + R.W + ' tuần tới ngày thi' : 'để xong lộ trình'}</span></div><div><b>${R.courses.length}<small> chặng</small></b><span>${esc(stgs(R.courses, R.nowFrom))}</span></div></div>
-      <div class="gl-sec"><h4>Lộ trình của bạn</h4>${road(R)}</div>
+      <div class="gl-sec"><h4>Lộ trình của bạn</h4>${road(R)}<div class="cur-bs">${R.courses.map((c) => (R.courses.length > 1 && A.curBtn(c.id) ? `<span>${esc(stg(c.id, c.id === R.courses[0].id ? R.nowFrom : ''))} ` : '<span>') + A.curBtn(c.id) + '</span>').join('')}</div></div>
       <div class="gl-sec gl-buy">
         <div class="gl-total"><div><b>${R.totalPrice ? A.money(R.totalPrice) : R.cls ? 'Được tư vấn' : '0đ'}</b><span>${R.soonOn.length ? 'chưa gồm phần sắp có' : !R.totalPrice && ownC.length ? 'đã có khóa' : 'tổng tiền'}</span></div>${!R.cls && P.months ? `<div><b>${P.months} tháng</b><span>${esc(X.buyMo || 'thời hạn học')}</span></div>` : ''}</div>
         <div class="gl-acts">${canBuy ? `<button type="button" class="btn b-r" data-gbuy>${esc(buyTxt)}</button>` : `<a class="btn b-r" href="#/khoa-hoc/${esc(R.courses[0].id)}">Vào học</a>`}${A.consultOn() ? `<button type="button" class="${canBuy ? 'btn b-o' : 'btn btn-sm b-o'}" data-gconsult>${A.consultZalo() ? icon.chat(16) + ' ' + esc(A.consultCfg().zaloBtn || 'Nhắn Zalo tư vấn') : esc(A.consultCfg().title || 'Hỏi tư vấn trước')}</button>` : ''}</div>

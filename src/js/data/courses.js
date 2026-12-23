@@ -75,7 +75,12 @@
   /* Tên khóa con hiện cho học viên: gọi theo chặng đầu vào - đầu ra (anh chốt 22/12/2026), vd "VSTEP chặng A2 → B1"; khóa Nhanh, Cấp tốc thêm tên tốc độ (anh duyệt 23/12/2026).
      Mẫu chữ: UI_TEXT.stageName, stageFast, stageRush (admin › Chữ trên app); để trống stageName thì dùng tên khóa như trong admin. Mọi nơi hiện tên khóa đều gọi hàm này */
   A.stageRange = (c) => { const I = (id) => (A.COURSE_INFO || {})[id] || {}, f = I(c.altOf || c.id).from || I(c.id).from, t = I(c.id).to || c.target; return f && t && f !== t ? f + ' → ' + t : ''; };
-  A.speedTx = (c) => { const T = A.UI_TEXT || {}; return !c || !c.altOf ? '' : ((A.GOAL || {}).classes || []).some((x) => x && x.cid === c.id) ? T.stageRush || '' : T.stageFast || ''; };
+  /* Tốc độ của một khóa: khóa chính = mid; khóa có altOf = ô speed (fast | rush), để trống thì khóa nằm trong GOAL.classes (lớp có giáo viên) là rush, còn lại fast */
+  A.speedOf = (c) => (!c || !c.altOf ? 'mid' : ['fast', 'rush'].includes(c.speed) ? c.speed : ((A.GOAL || {}).classes || []).some((x) => x && x.cid === c.id) ? 'rush' : 'fast');
+  /* Khóa đã đủ chương trình để cho học viên thấy: không còn cờ Đang soạn; tốc độ riêng (altOf) phải có danh sách buổi đúng bằng số buổi đã khai, không còn dòng giữ chỗ "Buổi mới" */
+  A.curReady = (c) => { const L = c ? ((A.SYLLABUS || {})[c.id] || []).filter((x) => x && x[1]) : []; if (!L.length || c.draft) return false; if (!c.altOf) return true; if (L.length !== +c.sessions || L.some((x) => x[1] === 'Buổi mới')) return false;
+    return ((A.GOAL || {}).classes || []).some((x) => x && x.cid === c.id) || A.courseHasLessons(c); /* tốc độ tự học trên app: phải có bài học rồi mới cho chọn, không để mua xong chỉ thấy tên buổi */ };
+  A.speedTx = (c) => { const T = A.UI_TEXT || {}, s = A.speedOf(c); return s === 'mid' ? '' : (s === 'rush' ? T.stageRush : T.stageFast) || ''; };
   A.courseName = (c) => { const T = A.UI_TEXT || {}, r = T.stageName ? A.stageRange(c) : ''; return r ? String(T.stageName).replace('{kythi}', c.exam).replace('{chang}', r) + (A.speedTx(c) ? ' ' + A.speedTx(c) : '') : c.title || c.exam + ' ' + c.target; };
   A.MAIN_COURSE = 'vstep-b1';
   A.money = (n) => n.toLocaleString('vi-VN') + 'đ';

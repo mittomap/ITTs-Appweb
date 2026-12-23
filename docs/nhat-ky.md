@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 23/12/2026
 
+- **Chương trình riêng từng tốc độ:** hộp xem, so sánh từng buổi trên app và web; admin có bảng chặng theo tốc độ, dán từ Excel. Chờ ACA gửi bản tính lại. docs/02.
 - **Ba tốc độ học** Bình thường, Nhanh, Cấp tốc theo biên bản 21/12: hỏi khách và học viên, chỉ hiện tốc độ đã có chương trình, hỏi điểm đầu vào trước khi nhận. docs/02 mục cuối.
 
 ## 22/12/2026 (tới sáng 23/12)

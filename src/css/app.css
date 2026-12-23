@@ -4939,3 +4939,24 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 @media (max-width:759px){.mk-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding:2px 4px}.mk-tabs button{flex:none}.topbar.has-crumb .brand{display:none}}
 .dr-next{position:sticky;bottom:0;z-index:5;margin:0 -8px;padding:10px 8px;background:var(--card);border-radius:12px}
 @media (max-width:759px){.dr-next{bottom:calc(66px + env(safe-area-inset-bottom))}}
+
+/* Hộp chương trình học theo tốc độ (toc-do.js) */
+.b-link.cur-b{padding:0;min-height:32px;font-size:14px;font-weight:600;text-align:left}
+.gx-legs li>b .cur-b{display:block;margin-top:2px}
+.gx-opts~.cur-b,.gl-q .cur-b{margin-top:10px}
+.cur-bs{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:14px;color:var(--mute)}
+.dlg.dlg-cur{width:min(640px,100%);max-height:min(88dvh,820px);display:flex;flex-direction:column}
+.dlg-cur h2{padding-right:36px;font-size:20px}
+.cur{display:flex;flex-direction:column;gap:14px;min-height:0;flex:1}
+.cur-seg{align-self:stretch}.cur-seg button{flex:1;min-height:40px;white-space:nowrap}
+.cur-sum{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--ink2)}.cur-sum b{font-size:20px;color:var(--ink)}
+.cur-st{overflow:auto;min-height:0;flex:1;display:flex;flex-direction:column;gap:18px;overscroll-behavior:contain}
+.cur-st h3{font-size:14px;margin:0 0 6px}
+.cur-st ol{list-style:none;margin:0;padding:0}
+.cur-st li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.cur-st li:first-child{border-top:0}
+.cur-st .n{width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--soft2)}
+.cur-st li.test .n{background:var(--redT);color:var(--redI)}
+.dlg-cur .cur-st li b{font-size:15px;font-weight:600;color:var(--ink)}.cur-st small{display:block;font-size:13px;color:var(--mute);margin-top:2px;line-height:1.45}
+.cur>.btn{flex:none}
+.cur-only{margin:0;padding:10px 14px;border-radius:12px;background:var(--soft2);font-size:14px;flex:none}
+.path-cur{align-self:flex-start}

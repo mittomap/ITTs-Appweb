@@ -1457,15 +1457,24 @@ Tên theo biên bản họp 21/12/2026, anh duyệt áp dụng 23/12. Thay bộ 
 | Tốc độ | Mã `pace` | Lấy từ đâu | Đang có |
 |---|---|---|---|
 | Bình thường | `mid` | các chặng trong `A.PATHS` | mọi chặng |
-| Nhanh | `fast` | khóa có `altOf`, không nằm trong `GOAL.classes` | APTIS A2 → B1, 16 buổi |
-| Cấp tốc | `rush` | khóa có `altOf`, nằm trong `GOAL.classes` (lớp trực tuyến có giáo viên, học phí riêng) | VSTEP A2 → B1 12 buổi, B1 → B2 15 buổi |
+| Nhanh | `fast` | khóa có `altOf` (`speed: 'fast'`, hoặc để trống và không nằm trong `GOAL.classes`) | APTIS A2 → B1, 16 buổi |
+| Cấp tốc | `rush` | khóa có `altOf` (`speed: 'rush'`, hoặc nằm trong `GOAL.classes`). Đang có đều là lớp trực tuyến có giáo viên, học phí riêng | VSTEP A2 → B1 12 buổi, B1 → B2 15 buổi |
 
-- **Chỉ hiện tốc độ đã có chương trình:** `goalCalc` trả `R.speeds`. Chỉ một tốc độ thì không hỏi. Thêm khóa mới có `altOf` là tốc độ đó tự hiện, không sửa mã. Lộ trình đi từ 2 chặng trở lên chỉ có Bình thường.
+- **Chỉ hiện tốc độ đã có chương trình:** `goalCalc` trả `R.speeds`. Chỉ một tốc độ thì không hỏi. Thêm khóa mới có `altOf`, đủ chương trình là tốc độ đó tự hiện, không sửa mã. Lộ trình đi từ 2 chặng trở lên chỉ có Bình thường.
 - **Hỏi ở đâu:** Tư vấn của khách (sau câu trình độ), trang Tư vấn đạt mục tiêu, form trên web.
 - **Đầu vào riêng** (`GOAL.paceNeed`, theo mã khóa): bấm Nhanh hoặc Cấp tốc thì app hỏi "Bạn đã có điểm thi thật hoặc thi thử đủ mức này chưa?". Chưa có thì học Bình thường. Bài kiểm tra ngắn không đo được Nghe, Nói, Viết nên app không tự kết luận.
 - **App không tự chuyển sang Nhanh** khi trễ ngày thi, chỉ gợi ý kèm điều kiện (`R.alt`).
 - Đổi kỳ thi, mức cần đạt hoặc trình độ thì tốc độ về Bình thường và hỏi lại (`paceFor` trong `views/goal.js`).
 - Chữ sửa ở admin › Bán hàng › Trang chọn lộ trình (`paceOptions`, `paceNeed`, nhóm chữ kết quả `pace*`, `class*`). Bản nháp cũ tự đổi sang bộ mới (`content.js`).
+
+### Mỗi tốc độ một chương trình riêng (anh chốt 23/12/2026)
+
+- **Học viên, khách:** nút "Xem N buổi học" ở từng chặng và "So sánh chương trình từng tốc độ" ở câu hỏi tốc độ, trang chặng. Hộp có thanh đổi tốc độ, mỗi tốc độ hiện số buổi, số tuần, số buổi học mới / ôn / kiểm tra, đầu vào, từng giai đoạn, từng buổi. Chọn tốc độ ngay trong hộp (vẫn qua câu hỏi đầu vào). Mã: `src/js/toc-do.js` (`A.curList`, `A.curBtn`, `A.curCmp`, `A.curOpen`, `A.curStages`), `A.speedOf`, `A.curReady` ở `data/courses.js`.
+- **Khi nào một tốc độ hiện ra:** đã bật (không còn `draft`), mọi buổi đã có tên, số buổi khớp, và có ít nhất một bài học trong app. Lớp có giáo viên không cần bài trong app. Thiếu một điều thì học viên không thấy ở đâu cả.
+- **Admin › Soạn bài › Khóa học:** bảng "Chương trình theo tốc độ" (chặng × 3 tốc độ), nút Tạo chương trình (khóa mới, mặc định đang soạn), thẻ Tốc độ học (tự học hoặc lớp có giáo viên, học phí lớp, khác gì Bình thường, đầu vào), nút Dán từ Excel (tìm cột theo dòng tiêu đề, bỏ dòng gộp và dòng tổng, còn dòng sai thì chưa cho thay).
+- **Lộ trình từ 2 chặng** vẫn chỉ có Bình thường, chờ ACA quyết tốc độ đi liền nhiều chặng tính thế nào.
+- Số "đề xuất" trên sơ đồ gửi ACA chưa đưa vào app, web.
+- Kiểm: `scripts/toc-do-test.js`; web `scripts/kiem-tra-toc-do.js`.
 
 ## Sửa sau vòng chấm 7 (23/12/2026)
 

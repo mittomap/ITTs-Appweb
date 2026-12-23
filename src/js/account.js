@@ -160,7 +160,7 @@
     const U = A.UPSELL || {}, C = A.COURSES || [], P = A.PATHS || {}, max = Math.max(0, +U.recoMax || 0);
     if (U.recoOn === false || !max) return [];
     /* khóa đi nhanh (altOf) thay một khóa đã có thì không gợi ý (vd đã có APTIS B1 thì không mời B1 Fast Track) */
-    const free = (c) => c && !c.owned && !(c.altOf && (A.findCourse(c.altOf) || {}).owned), out = [];
+    const free = (c) => c && !c.owned && !c.draft && !(c.altOf && (A.findCourse(c.altOf) || {}).owned), out = [];
     const add = (c, why) => { if (free(c) && !out.some((x) => x.c.id === c.id)) out.push({ c, why }); };
     String(U.reco || '').split(/[\s,;]+/).filter(Boolean).forEach((id) => add(A.findCourse(id), U.recoWhyPick || ''));
     if (!out.length) Object.keys(P).forEach((ex) => { const path = P[ex] || [], top = Math.max(-1, ...path.map((id, i) => ((A.findCourse(id) || {}).owned || C.some((c) => c.owned && c.altOf === id) ? i : -1))); if (top >= 0) path.slice(top + 1).forEach((id) => add(A.findCourse(id), String(U.recoWhy || '').replace(/\{kythi\}/g, ex))); });
