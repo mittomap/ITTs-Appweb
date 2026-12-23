@@ -25,7 +25,7 @@ window.App = window.App || {};
     const n = Math.max(total || 0, S.length) + 1, at = (i, w) => { const r = Math.floor(i / w), k = i % w; return { r: r + 1, c: (r % 2 ? w - k : k + 1), d: i === n - 1 ? '' : k === w - 1 ? 'd' : r % 2 ? 'l' : 'r' }; };
     const W = [8, 9, 10, 11].sort((a, b) => (a - n % a) % a - (b - n % b) % b)[0]; /* số ô một hàng: chọn sao cho hàng cuối ít trống nhất */
     return `<ol class="rd" style="--w:${W}" aria-label="${A.esc(o.label || '')}">${[...Array(n)].map((_, i) => { const a = at(i, W), b = at(i, 5), s = S[i], end = i === n - 1, dn = s && A.sessionStats(s).done, cu = s && cur && s.id === cur.id;
-      const cls = `rd-n${dn ? ' on' : ''}${cu ? ' cur' : ''}${end ? ' end' : ''}${!s && !end ? ' soon' : ''}`, stt = !s ? '' : A.uiTx(dn ? 'rdDone' : cu ? (A.sessionStats(s).started ? 'rdDoing' : 'rdNext') : 'rdNew'), tt = end ? '' : A.esc(s ? A.uiTx('hzLesson', { n: s.no }) + ' · ' + s.title + ' · ' + stt : A.uiTx('hzLesson', { n: i + 1 }) + ' · ' + A.uiTx('hzSoon'));
+      const cls = `rd-n${dn ? ' on' : ''}${cu ? ' cur' : ''}${end ? ' end' : ''}${!s && !end ? ' soon' : ''}`, stt = !s ? '' : A.uiTx(dn ? 'rdDone' : cu ? (A.sessionStats(s).started ? 'rdDoing' : 'rdNext') : 'rdNew', cu ? { lam: A.sessionStats(s).doneN, tong: A.sessionStats(s).total } : {}), tt = end ? '' : A.esc(s ? A.uiTx('hzLesson', { n: s.no }) + ' · ' + s.title + ' · ' + stt : A.uiTx('hzLesson', { n: i + 1 }) + ' · ' + A.uiTx('hzSoon'));
       const inn = end ? `<b>${A.icon.flag(20)} ${A.esc(o.goal)}</b>${o.sub ? `<small>${A.esc(o.sub)}</small>` : ''}` : cu ? `${A.cam('hi', 60)}<b>${s.no}</b>` : dn ? A.icon.check(20) : s ? s.no : i + 1;
       return `<li class="${cls}" style="--r:${a.r};--c:${a.c};--r2:${b.r};--c2:${b.c}" data-d="${a.d}" data-m="${b.d}">${s ? `<a href="${o.link(s)}" title="${tt}" aria-label="${tt}" data-rd="${A.esc(s.no + '|' + stt + '|' + s.title)}"${cu ? ' aria-current="step"' : ''}>${inn}</a>` : `<span${tt ? ` title="${tt}"` : ''}>${inn}</span>`}</li>`; }).join('')}</ol>${(() => { const s = cur || S[S.length - 1]; if (!s) return ''; const st = A.sessionStats(s); return A.rdInfo(s.no, A.uiTx(st.done ? 'rdDone' : st.started ? 'rdDoing' : 'rdNext'), s.title, o.link(s)); })()}`; };
   /* Dòng dưới con đường: tên và trạng thái của buổi đang trỏ tới. Có chuột: rê là đổi, bấm là vào. Màn cảm ứng: chạm lần đầu để xem tên, chạm lần nữa hoặc bấm nút để mở */
@@ -104,6 +104,11 @@ window.App = window.App || {};
     });
     return t;
   };
+  /* Hoạt động còn phải làm: chưa làm, hoặc đã chấm mà hơn nửa số câu để trống. Trang chủ, việc hôm nay, Lộ trình và nút Học tiếp cùng dùng cách tính này */
+  A.pgLeft = (ps, gi) => { if (A.bestRes(ps)[gi] == null) return true; const top = ps.top, z = ((top ? ps.topQn : ps.qn) || {})[gi], b = ((top ? ps.topQb : ps.qb) || {})[gi]; return !!(z && b && b.length * 2 > z[1]); };
+  A.partFull = (p, ps) => p.pages.every((q, gi) => !A.pgLeft(ps, gi));
+  /* Phần học tiếp của một buổi: phần đang mở nếu còn việc, không thì phần kế còn việc, rồi mới quay lại phần trước đó. -1 = đã làm hết các phần */
+  A.sesAt = (s) => { const L = A.store.get().lessons[s.id] || {}, P = L.parts || {}, N = s.parts.length, at = L.redoN && L.back ? L.back[0] : +L.part || 0, st = at >= N ? 0 : at; for (let k = 0; k < N; k++) { const i = (st + k) % N; if (s.parts[i].pages.length && !A.partFull(s.parts[i], P[i])) return i; } return -1; };
   /* Tên loại phần hiện cạnh số phần. Phần đặt tên chung "Luyện tập" thì gọi theo việc chiếm nhiều nhất trong phần; không rõ thì bỏ trống */
   A.partType = (p) => {
     if (!p || !/^luyện tập$/i.test(String(p.name || '').trim())) return (p && p.name) || '';

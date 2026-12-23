@@ -4315,7 +4315,7 @@ a.ws-chip{text-decoration:none}
 .gx-big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gx-big.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.gx-big.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .gx-big>button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--card);border:2px solid transparent;border-radius:18px;padding:16px 14px;min-height:76px;color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 2px 0 var(--line),0 12px 26px -16px rgba(60,30,12,.35);transition:transform .15s,border-color .15s}
 .gx-big>button b{font-size:clamp(19px,1.8vw,23px);font-weight:700;line-height:1.15;letter-spacing:-.01em}
-.gx-big>button span{font-size:13px;line-height:1.35;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gx-big>button span{font-size:13px;line-height:1.35;color:var(--mute)}
 @media (hover:hover){.gx-big>button:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ac) 35%,transparent)}}
 .gx-big>button:active{transform:translateY(1px)}
 .gx-big>button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
@@ -4895,7 +4895,7 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 .hist>*{grid-template-columns:minmax(0,1fr) 84px 84px}.hist a>b{flex-wrap:wrap}.hist b small{flex:0 0 100%;display:block;font-weight:500;text-align:right;white-space:nowrap}
 .gt-wrong{margin:10px 0;text-align:left}.gt-wrong summary{cursor:pointer;font-weight:600;padding:8px 0}.gt-wrong ol{margin:4px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:12px;font-size:14px}.gt-wrong p{margin:2px 0}
 .mq-tre{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--acT);border-radius:12px;padding:10px 12px;margin-top:8px}.mq-tre p{margin:0;flex:1 1 200px}
-@media (max-width:759px){.co-how-d{display:none}.co-how-m{display:inline}.co-pay{flex-direction:column}.co-pay .co-kv{order:-1;width:100%}.co-pay .co-qr{align-self:center}body:has(.od-w) .toasts,body:has(.co-pay) .toasts{top:auto;bottom:calc(var(--tabh,68px) + 14px)}}
+@media (max-width:759px){.co-how-d{display:none}.co-how-m{display:inline}.co-pay{flex-direction:column}.co-pay .co-kv{width:100%}.co-pay .co-qr{align-self:center}body:has(.od-w) .toasts,body:has(.co-pay) .toasts{top:auto;bottom:calc(var(--tabh,68px) + 14px)}}
 /* Vòng chấm 4: thanh chấm bài trên điện thoại tối đa hai nút (Xem câu sai, Tiếp tục), Làm lại là chữ nhẹ ở góc; dãy số câu xuống hàng, dãy dài thì mờ mép phải để biết còn nữa */
 @media (max-width:759px){
   .card.quiz>.fb-bar>.btn.fb-lai{position:absolute;top:6px;right:8px;flex:none;width:auto;min-height:44px;padding:0 8px;background:none;border-color:transparent;box-shadow:none;color:inherit;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
