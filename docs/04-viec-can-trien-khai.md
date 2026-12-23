@@ -238,3 +238,10 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 - **Chuyển khỏi Google Sheet** khi nhiều nhóm dùng cùng lúc: mỗi yêu cầu đọc cả ba tab, hợp với vài nghìn suất.
 - **Chính sách chờ anh chốt:** suất đã học rồi thu hồi có trả lại trần không; giới hạn một người dùng nhiều mã (hiện cộng dồn tháng); gia hạn theo học kỳ; thời gian giữ số điện thoại thành viên.
 - **Giờ xác nhận đơn chuyển khoản, chờ anh cho giờ:** ô `CONTACT.hours` (admin › Liên hệ) đang trống nên thẻ đơn đang chờ không nói giờ làm việc.
+
+## Mentor tự giao bài, không qua xuất bản (đề xuất 23/12/2026, chưa làm)
+Hiện bài thầy giao nằm trong nội dung buổi học (`S.tasks`), phải xuất bản mới tới học viên, nên giáo viên không giao được bài trong ngày. Cách làm:
+1. `bai.gs`: thêm tab `Bai giao` (mã, khóa, buổi, tên, đề, link, người giao, lúc, đã gỡ); `mentor_bai_tput`, `tdel` cần mật khẩu quản trị hoặc mã riêng của Mentor (không nhận mã dùng thử), `tlist` cho học viên đọc theo khóa.
+2. `src/js/homework.js`: `tasks(S)` ghép bài trong nội dung với bài từ máy chủ, giữ bản tải gần nhất trên máy để mất mạng vẫn thấy; trang gom bài và số trên mục lục dùng chung hàm này.
+3. `src/admin/homework.js`: nút Giao bài ở Bài học viên nộp (chọn khóa, buổi, tên, đề), có ở cả quản trị và Cổng Mentor; gỡ bài đã có người nộp thì chỉ ẩn, không xóa bài nộp.
+4. Quyết trước khi làm: giao cho cả khóa hay từng nhóm học viên (app chưa có lớp), và bài giao muộn có hiện ở buổi đã học xong không.

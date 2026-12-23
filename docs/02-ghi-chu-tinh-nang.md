@@ -1428,3 +1428,10 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Tour Trang chủ** chỉ tự chạy khi học viên đã làm ít nhất một hoạt động.
 - **Mua gói Mentor từ hộp Mua thêm:** trang Thanh toán chỉ hiện gói đã chọn, muốn đổi thì bấm Đổi gói khác (`coGonDoi`).
 - **Hỏi Mentor:** có câu trả lời mới thì lịch sử lên đầu trang ở mọi cỡ màn hình.
+
+## Quản trị và Cổng Mentor, vòng 5 (23/12/2026)
+- **Phản ánh:** hoạt động có nhiều câu nhỏ thì học viên chọn câu số mấy (`nq` ở `A.reportBtn`). Sửa câu này mở trình soạn, cuộn tới và tô nền đúng câu nhỏ (`A.rpMark`), khung phản ánh ghim ở đầu, nút quay ngay khi bấm.
+- **Trạng thái "Đã sửa, chờ xuất bản"** (`pub`, `hoi.gs`): dùng khi chỗ vừa sửa còn nằm trong bản nháp. Bấm Đánh dấu đã xuất bản thì các dòng này thành Đã sửa.
+- **Cổng Mentor › Tin nhắn hỏi** là màn riêng (`/hang-cho-mentor/tin-nhan`), cùng trang nên phòng Zoom không bị dựng lại khi chuyển qua lại. Chưa vào trực thì chỉ hiện tin nhắn.
+- **Một tên "Bài thầy giao"** ở app, trình soạn, Bài học viên nộp. Quản trị có link mở thẳng thẻ này trong trình soạn.
+- **Sẵn sàng mở bán** tách "Phải xong trước khi bán" và "Nên xem".

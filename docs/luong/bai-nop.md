@@ -20,6 +20,8 @@ Anh giao 22/12/2026: "sau mỗi bài đều sẽ có: tài liệu thầy gửi, 
 - Máy chủ (Google Sheet của Hỏi Mentor): tab `Bai nop` (mỗi người mỗi bài một dòng), `Bai nop anh` (ảnh cắt khúc 45.000 ký tự).
 - Máy học viên: `store.hw` (bản ghi lấy từ máy chủ), `store.hwD` (chữ đang viết dở).
 
+Tên chung ở mọi nơi: **Bài thầy giao**. Mentor chưa tự giao được, cách làm ở docs/04 mục cuối.
+
 ## Luật
 
 - Chỉ hiện Đã nhận, Đã nộp khi **máy chủ đã trả lời**. Mất mạng thì bài còn trong ô.
