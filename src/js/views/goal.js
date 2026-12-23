@@ -291,6 +291,7 @@
           if (/^(exam|goal|now|nowMode|focus)$/.test(q)) { S.picks = null; S.mmode = ''; S.plan = null; }
           if (q === 'exam') { S.goal = mineOf(v); S.now = ''; S.tested = ''; S.tOpen = false; }
           if (q === 'exam' || q === 'goal' || q === 'hpd') toProfile(S, q);
+          setTimeout(() => { const x = document.querySelector(`[data-gq="${q === 'nowMode' ? 'now' : q}"][aria-checked="true"]`); if (x && (!document.activeElement || document.activeElement === document.body)) x.focus({ preventScroll: true }); }, 0); /* màn vẽ lại thì giữ chỗ đang bấm cho người dùng bàn phím */
           if (q === 'now' && A.startNeed && A.startNeed(S.exam)) { save(S); A.startAdopt(S.exam); } else if (q === 'now' && A.startOffer) { save(S); setTimeout(() => A.startOffer(S.exam), 50); }
           return true;
         }

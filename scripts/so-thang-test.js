@@ -53,7 +53,7 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html';
     check(!s.fit || /^Chưa biết/.test(s.fit) || s.fit.startsWith(s.m + ' tháng') || s.fit.includes('gói ' + s.m + ' tháng') || /^Hạn bạn/.test(s.fit), `${k}: câu dưới thanh "${s.fit}" khác thanh ${s.m}`);
     const fw = s.fit.match(/lộ trình (\d+) tuần/); if (fw) check(+fw[1] === W, `${k}: câu nói lộ trình ${fw[1]} tuần, màn ghi ${W} tuần`);
     /* Câu kịp / vừa kịp / chưa kịp so với ngày thi ở đúng số tuần đang hiện, không so với hạn gói gợi ý (gói gợi ý vừa khít nên lúc nào cũng "vừa kịp") */
-    if (c.wm === 'range' && !s.cls) { const ok = W <= c.w - Math.min(2, Math.floor(c.w / 4)); check(W > c.w ? /red|amb/.test(s.dot) && /ít nhất|khó lên kịp|dời/.test(s.st) /* thẻ ghi Cần X mỗi ngày thì nhãn vàng */ : ok ? s.dot === 'grn' : s.dot === 'amb', `${k}: ${W} tuần, ngày thi sau ${c.w} tuần mà câu "${s.st}" (${s.dot})`); }
+    if (c.wm === 'range' && !s.cls && !/^Tùy lịch mở bài/.test(s.st) /* kỳ thi chưa mở đủ bài thì không nói kịp */) { const ok = W <= c.w - Math.min(2, Math.floor(c.w / 4)); check(W > c.w ? /red|amb/.test(s.dot) && /ít nhất|khó lên kịp|dời/.test(s.st) /* thẻ ghi Cần X mỗi ngày thì nhãn vàng */ : ok ? s.dot === 'grn' : s.dot === 'amb', `${k}: ${W} tuần, ngày thi sau ${c.w} tuần mà câu "${s.st}" (${s.dot})`); }
     check(!/dự phòng/.test(s.bigs + s.fit), `${k}: còn "dự phòng" (hai số tuần)`);
     if (s.gm > 1) { /* số gợi ý là số nhỏ nhất đủ: bớt 1 tháng thì phải "chưa đủ" (hoặc còn hạn), không được cũng "vừa" */
       await p.evaluate((m) => { const r = document.querySelector('[data-gr="gxmo"]'); r.value = r.dataset.stops.split(',').map(Number).indexOf(m); r.dispatchEvent(new Event('input', { bubbles: true })); }, s.gm - 1); await p.waitForTimeout(120);
