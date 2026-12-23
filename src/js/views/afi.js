@@ -37,7 +37,7 @@
     const code = F.codeOf(raw), S = MEM[code] = MEM[code] || { g: null, err: '', phone: '', cid: '', busy: false }; let typed = '', typedErr = '';
     if (ve) F.ves[code] = ve; else F.go(code);
     const U = (g) => F.units(g);
-    const V = (g) => ({ clb: g.club || 'câu lạc bộ', ct: g.prog, khoa: choose(g) ? F.orNames(g) : U(g).map((u) => u.name).join(', '), thang: g.months, giam: g.pct, han: F.dmy(g.until), duoi: g.tail, ma: F.show(g.code), tk: tk() });
+    const V = (g) => ({ clb: g.club || 'người gửi mã', ct: g.prog, khoa: choose(g) ? F.orNames(g) : U(g).map((u) => u.name).join(', '), thang: g.months, giam: g.pct, han: F.dmy(g.until), duoi: g.tail, ma: F.show(g.code), tk: tk() });
     const P0 = () => A.store.get().profile || {}, myPh = () => phoneOk(P0().phone), tk = () => [P0().fullName || P0().name, P0().phone].filter(Boolean).join(' · ');
     const me = (k) => `<p class="muted afi-help afi-me">${k} <button type="button" class="afi-ln" data-logout>${T('swapAcc')}</button></p>`;
     /* Mã đã dùng cho số khác với tài khoản này */
