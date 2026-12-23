@@ -63,15 +63,18 @@
   };
   const srcText = (q) => { const T = q.passage && q.passage.text ? q.passage.text : q.text; const L = Array.isArray(T) ? T : T ? [T] : []; return L.length ? `<details class="ws-ctx"><summary>${icon.book ? icon.book(14) : ''} Xem đoạn văn</summary><div class="ws-ctx-b">${L.map((p) => `<p>${esc(typeof p === 'string' ? p : p.t || '')}</p>`).join('')}</div></details>` : ''; };
 
+  /* Bài đọc, bài nghe nhiều câu: dòng tiêu đề là câu sai đầu tiên, không phải lời dặn giờ làm bài */
+  const dauSai = (it) => { const Q = it.q.qs || [], X = it.x && it.x.length === Q.length ? it.x : null, i = Q.findIndex((q, k) => (X ? lam(q, X[k]) && !A.qt.grade(q, X[k]) : (String(it.u || '').match(/\d+/g) || []).includes(String(k + 1)))), q = Q[i]; return q ? `Câu ${i + 1}: ${String(q.s || prompt(q)).replace(/\{\{[^}]*\}\}/g, '____').replace(/\[\[|\]\]/g, '')}` : ''; };
+
   /* Một câu trong sổ: câu đầu mở sẵn, các câu sau thu gọn (bấm để mở) */
   A.mistakes.card = (it, open, where) => {
     const { S, pi, gi, q, p, st } = it, id = S.id + ':' + pi + ':' + gi;
     const nq = qn(it), meta = `${where === 'all' ? 'Buổi ' + S.no + ' · ' : ''}Phần ${pi + 1}${A.partType(p) ? ' · ' + esc(A.partType(p)) : ''} · Hoạt động ${gi + 1}${nq > 1 ? ` · ${nq} câu` : ''}`;
-    const badge = st === 'open' ? (it.pt ? `<span class="ws-pt">${esc(A.uiTx('ptBook', { dung: it.pt[0], tong: it.pt[1] }))}</span>` : '') + (it.n > 1 ? `<span class="ws-n">Sai ${it.n} lần</span>` : '') : `<span class="ws-done">${icon.check(13)} ${st === 'got' ? 'Đã hiểu' : 'Đã làm lại đúng'}</span>`;
+    const badge = st === 'open' ? (it.pt ? `<span class="ws-pt">${esc(A.uiTx('ptBook', { dung: it.pt[0], tong: it.pt[1] }).replace(/ ý$/, q.kind === 'passage' ? ' câu' : ' ý'))}</span>` : '') + (it.n > 1 ? `<span class="ws-n">Sai ${it.n} lần</span>` : '') : `<span class="ws-done">${icon.check(13)} ${st === 'got' ? 'Đã hiểu' : 'Đã làm lại đúng'}</span>`;
     const body = `<div class="ws-q">${esc(prompt(q))}</div>${q.ctx ? `<div class="ws-s">${esc(q.ctx)}</div>` : ''}${q.s ? `<div class="ws-s">${esc(String(q.s).replace(/\{\{[^}]*\}\}/g, '____').replace(/\[\[|\]\]/g, ''))}</div>` : ''}
       ${q.kind === 'passage' && (q.qs || []).length && subs(it) ? srcText(q) + subs(it) : `<div class="ws-ans">${it.u != null && it.u !== '' ? `<span class="ws-u">${icon.x(14)} ${it.pt || q.kind === 'passage' ? `Bạn làm: ${esc(it.u)}` : `Bạn chọn: <s>${esc(it.u)}</s>`}</span>` : ''}</div><details class="ws-key"><summary>${esc(A.uiTx('wsKey'))}</summary><span class="ws-a">${icon.check(14)} <b>${esc(answerText(q))}</b></span>${q.ex ? `<p class="ws-ex">${esc(q.ex)}</p>` : ''}</details>`}
       <div class="ws-acts"><button class="btn btn-sm b-o" data-mk="redo:${id}" data-tour-at="ws-redo">${icon.redo(15)} ${nq > 1 ? 'Làm lại bài này' : 'Làm lại câu này'}</button>${st === 'open' ? `<button class="btn btn-sm b-o" data-mk="got:${id}">${icon.check(15)} Đã hiểu</button>` : `<button class="btn btn-sm b-o" data-mk="reopen:${id}">Đưa lại vào danh sách</button>`}${A.askBtn(`data-mk="ask:${id}"`)}</div>`;
-    return `<details class="ws-card${st === 'open' ? '' : ' done'}"${open ? ' open' : ''}><summary><span class="ws-meta">${meta}</span>${badge}<span class="ws-sq">${esc(q.s || (q.kind === 'theory' && q.title ? q.title + ' · ' + prompt(q) : prompt(q)))}</span></summary>${body}</details>`;
+    return `<details class="ws-card${st === 'open' ? '' : ' done'}"${open ? ' open' : ''}><summary><span class="ws-meta">${meta}</span>${badge}<span class="ws-sq">${esc((q.kind === 'passage' && dauSai(it)) || q.s || (q.kind === 'theory' && q.title ? q.title + ' · ' + prompt(q) : prompt(q)))}</span></summary>${body}</details>`;
   };
 
   /* Khung danh sách dùng chung cho ngăn Sổ tay và trang toàn khóa: lọc theo kỹ năng và trạng thái */
@@ -97,7 +100,7 @@
     /* Bài nhiều câu: chỉ mở các câu còn sai, sửa đúng câu nào thì sổ bớt câu đó */
     items(S).filter((x) => keys.includes(x.k) && x.st === 'open' && x.x && x.q.qs && x.x.length === x.q.qs.length).forEach((x) => { const w = saiCua(x.q, x.x), ps = L.parts[x.pi]; if (w.length) (ps.rq = ps.rq || {})[x.gi] = w; });
     const [pi, gi] = q.shift();
-    const nQ = sum(items(S).filter((x) => keys.includes(x.k))); L.redoQ = q.length ? q : null; L.redoN = q.length + 1; L.redoAt = 1;
+    const nQ = sum(items(S).filter((x) => keys.includes(x.k))); if (!L.redoN) L.back = [+L.part || 0]; L.redoQ = q.length ? q : null; L.redoN = q.length + 1; L.redoAt = 1;
     L.part = pi; L.parts[pi].qi = gi; store.get().lastLesson = sid; store.save();
     const h = A.url.lesson(sid, pi);
     if (A.loc.hash === h) window.dispatchEvent(new HashChangeEvent('hashchange')); else A.loc.hash = h;

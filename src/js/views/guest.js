@@ -384,7 +384,7 @@
         if (k === 'purpose') { const [ex, goal] = v.split(' '), LD = GS().ladder(ex), keep = ex === X0.S.exam && X0.now && goal && LD.findIndex((l) => l[0] === X0.now) < LD.findIndex((l) => l[0] === goal); /* cùng kỳ thi, mức đang có còn thấp hơn mục tiêu: giữ, không hỏi lại (vòng chấm 2) */
           save(keep ? { exam: ex, goal } : { exam: ex, goal: goal || '', now: '', tested: '', nowMode: 'self' }, keep ? { unsure: 0, goal: 1 } : { unsure: 0, goal: goal ? 1 : 0, now: 0 }); A.setGuestExam(ex); }
         if (k === 'goal') save({ goal: v }, { goal: 1 });
-        if (k === 'when') save(v === 'none' ? { whenMode: 'none' } : { whenMode: 'range', when: +v }, { when: 1 });
+        if (k === 'when') save(v === 'none' ? { whenMode: 'none' } : { whenMode: 'range', when: +v, whenAt: A.today() }, { when: 1 });
         if (k === 'now') { save({ now: v, nowMode: 'self', tested: '' }, { now: 1, score: '', selfNow: '' }); tSet(null); }
         if (k === 'hpd') { save({ hpd: +v }, { hpd: 1 }); if (X0.step === 'res') return true; }
         next(X0.step); return true;
