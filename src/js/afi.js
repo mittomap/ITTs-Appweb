@@ -45,25 +45,27 @@
   /* Suất mở cả lộ trình một kỳ thi ghi trong cids là "lt-<KỲ THI>" (vd. lt-VSTEP); id khóa thường là chỉ mở chặng đó.
      Bán theo tháng không bán lẻ từng chặng, nên suất giảm dưới 100% luôn tính cho cả lộ trình */
   const months = () => !!(A.goalMonthsOn && A.goalMonthsOn(A.GOAL)), ltOf = (id) => (/^lt-/.test(id) ? String(id).slice(3) : '');
-  const units = (g) => { const out = [], seen = {}, all = +g.pct < 100 && months(); (g.got || g.cids || []).forEach((id) => { const c = A.findCourse(id), ex = ltOf(id) || (all && c ? c.exam : ''), k = ex || id; if (seen[k]) return; seen[k] = 1;
-      if (ex) { const path = ((A.PATHS || {})[ex] || []).filter((x) => A.findCourse(x)); if (path.length) out.push({ id: 'lt-' + ex, ex, cid: path[0], cids: path, name: tx('ltName', { kythi: ex }), sub: path.length + ' chặng, tới ' + (A.findCourse(path[path.length - 1]).target || '') }); }
+  const units = (g) => { const out = [], seen = {}, all = +g.pct < 100 && months(); (g.got || g.cids || []).forEach((id) => { const c = A.findCourse(id), ex = ltOf(id) || (all && c ? c.exam : ''), k = ex ? 'lt:' + A.packKey(ex) : id; if (seen[k]) return; seen[k] = 1; /* VSTEP và APTIS cùng gói: tài trợ một là mở cả hai */
+      if (ex) { const nhieu = A.packOf(ex).length > 1, path = A.packPath(ex); if (path.length) out.push({ id: 'lt-' + ex, ex, cid: path[0], cids: path, name: tx('ltName', { kythi: A.packName(ex) }), sub: nhieu ? A.uiTx('packSub', { goi: A.packName(ex) }) : path.length + ' chặng, tới ' + (A.findCourse(path[path.length - 1]).target || '') }); }
       else if (c) out.push({ id, ex: '', cid: id, cids: [id], name: A.courseName(c), sub: c.sessions + ' buổi' }); });
     return out; };
   const names = (cids, pct) => units({ cids, pct: pct == null ? 100 : pct }).map((u) => u.name).join(', ') || (cids || []).join(', ');
   /* Nội dung của một suất đã cấp; suất tự chọn mà chưa chọn thì nói rõ là một trong các lựa chọn */
-  const orNames = (g) => units({ cids: g.cids, pct: g.pct }).map((u, i) => (i ? u.name.replace(/^Lộ/, 'lộ') : u.name)).join(' hoặc ') || names(g.cids, g.pct);
+  const orNames = (g) => units({ cids: g.cids, pct: g.pct }).map((u, i) => (i ? u.name.replace(/^(Lộ|Gói)/, (x) => x.toLowerCase()) : u.name)).join(' hoặc ') || names(g.cids, g.pct);
   /* Các kỳ thi trong một danh sách khóa */
-  const exams = (cids) => [...new Set((cids || []).map((c) => ltOf(c) || (A.findCourse(c) || {}).exam).filter(Boolean))];
+  const exams = (cids) => [...new Set([].concat(...(cids || []).map((c) => ltOf(c) || (A.findCourse(c) || {}).exam).filter(Boolean).map((e) => A.packOf(e))))];
   /* Giá gốc của đúng số tháng được tài trợ (app và admin dùng chung). Bán theo tháng: giá gói tháng của lộ trình; tắt thì theo gói Khóa lẻ gần nhất */
-  const fullPrice = (n, exam) => { if (months()) return A.goalMonthPrice(A.GOAL, n, exam).price;
+  const fullPrice = (n, exam) => { if (months()) return A.goalMonthPrice(A.GOAL, n, exam, '', 0).price; /* giá thường, không tính chiến dịch ưu đãi */
     const P = A.coursePlans(exam).filter((p) => +p.months > 0 && +p.price > 0), same = P.find((p) => +p.months === +n); if (same) return +same.price;
     const q = P.sort((a, b) => Math.abs(a.months - n) - Math.abs(b.months - n))[0]; return q ? Math.round(q.price / q.months * n / 1000) * 1000 : 0; };
   const cutPrice = (full, pct) => Math.floor(/* làm tròn xuống: giảm 50% không bao giờ thu quá nửa giá */ full * (100 - Math.max(1, Math.min(100, +pct || 0))) / 100 / 1000) * 1000;
+  /* Số tiền người được tài trợ trả: chiến dịch ưu đãi đang thấp hơn thì lấy giá chiến dịch, không cộng dồn */
+  const payPrice = (n, exam, pct) => (months() ? A.goalCutPrice(A.GOAL, n, exam, pct).price : cutPrice(fullPrice(n, exam), pct));
   /* Khối các bước dùng chung ba trang (cùng kiểu thanh bước thanh toán). L: [{ t: chữ, done, go: thuộc tính của nút }]; bước đầu chưa xong là bước đang làm. Xong hết thì thu gọn */
   const steps = (title, L) => { const cur = L.findIndex((s) => !s.done), n = L.filter((s) => s.done).length, all = cur < 0, chk = (A.icon || {}).check;
     return `<details class="afi-st"${all ? '' : ' open'}><summary>${A.esc(title)}<small>${all ? 'Đã xong ' + n + ' bước' : 'Bước ' + (cur + 1) + '/' + L.length}</small></summary><ol class="er-wsteps">${L.map((s, i) => `<li class="${s.done ? 'done' : i === cur ? 'cur' : ''}"${i === cur ? ' aria-current="step"' : ''}>${s.go ? `<a class="afi-sb" role="button" tabindex="0" ${s.go}>` : '<span class="afi-sb">'}<i>${s.done && chk ? chk(12) : i + 1}</i><span>${A.esc(s.t)}</span>${s.go ? '</a>' : '</span>'}</li>`).join('')}</ol></details>`; };
   const dmy = (t) => (t ? A.fmtDate(t) : '');
-  A.afi = { cfg, tx, slug, slugs, codeOf, show, api, web, send, link, leadLink, names, orNames, exams, units, months, fullPrice, cutPrice, steps, dmy, demoOn, isOld, DEMO_TOK, sampleCode, askVh };
+  A.afi = { cfg, tx, slug, slugs, codeOf, show, api, web, send, link, leadLink, names, orNames, exams, units, months, fullPrice, cutPrice, payPrice, steps, dmy, demoOn, isOld, DEMO_TOK, sampleCode, askVh };
   try { ['itts-afi-demo', 'itts-afi-mau'].forEach((k) => localStorage.removeItem(k)); } catch (e) { /* bỏ qua */ }
   if (window.ITTS_ADMIN) return;
 
@@ -109,22 +111,22 @@
     const st = A.store.get(); A.account(); const its = st.account.items, lines = [], ext = {}, LT = R.lt || [], inLt = new Set();
     /* Cả lộ trình: như mua gói tháng (checkout.js). Đang có lộ trình còn hạn thì cộng tháng cho cả bộ; chưa thì mở mọi chặng một hạn chung,
        cộng sau hạn dài nhất của chặng đang có. R.prev giữ bản ghi cũ để khi thu hồi trả lại đúng phần học viên tự mua */
-    LT.forEach((ex) => {
-      const path = A.pathOf(ex), Q = A.account().items.filter((i) => path.includes(i.cid) && i.left > 0), has = Q.find((i) => i.bundle === ex); path.forEach((c) => inLt.add(c)); if (!path.length) return;
-      if (has) its.filter((i) => i.bundle === ex).forEach((i) => { i.ext = (i.ext || 0) + R.months; R.how[i.cid] = 'ext'; });
+    const seenK = {}; LT.forEach((ex) => { const K = A.packKey(ex); if (seenK[K]) return; seenK[K] = 1; /* hai kỳ thi cùng gói chỉ cộng tháng một lần */
+      const path = A.packPath(ex), Q = A.account().items.filter((i) => path.includes(i.cid) && i.left > 0), has = Q.find((i) => A.packSame(i.bundle, ex)); path.forEach((c) => inLt.add(c)); if (!path.length) return;
+      if (has) its.filter((i) => A.packSame(i.bundle, ex)).forEach((i) => { i.ext = (i.ext || 0) + R.months; R.how[i.cid] = 'ext'; });
       else {
         const add = (n) => { const d = new Date(at), k = d.getDate(); d.setMonth(d.getMonth() + n); if (d.getDate() !== k) d.setDate(0); return +d; }, far = Math.max(0, ...Q.map((i) => +i.end || 0)); let e0 = 0; while (add(e0) < far && e0 < 240) e0++;
         R.prev = R.prev || {}; R.ext0 = e0; R.openAt = at;
-        path.forEach((cid) => { const it = its.find((i) => i.cid === cid), rec = { at, months: R.months, ext: e0, price: 0, paid: 0, bundle: ex, afi: code }; if (it) { R.prev[cid] = JSON.parse(JSON.stringify(it)); Object.assign(it, rec); } else its.push(Object.assign({ name: 'Khóa ' + A.courseName(A.findCourse(cid)), cid, kind: 'Khóa học' }, rec)); R.how[cid] = 'new'; });
+        path.forEach((cid) => { const it = its.find((i) => i.cid === cid), rec = { at, months: R.months, ext: e0, price: 0, paid: 0, bundle: A.findCourse(cid).exam, afi: code }; if (it) { R.prev[cid] = JSON.parse(JSON.stringify(it)); Object.assign(it, rec); } else its.push(Object.assign({ name: 'Khóa ' + A.courseName(A.findCourse(cid)), cid, kind: 'Khóa học' }, rec)); R.how[cid] = 'new'; });
       }
       path.forEach((cid) => { A.findCourse(cid).owned = true; }); const e = A.account().items.find((i) => i.cid === path[0]);
-      lines.push({ k: 'app', id: 'afi', name: A.afi.planName(R), sub: R.club + (R.prog ? ' · ' + R.prog : ''), price: 0, cid: path[0], course: tx('ltName', { kythi: ex }), months: R.months, endAt: e && !e.wait ? +e.end : 0, waitTx: e && e.wait ? A.endTx(e) : '', renew: !!has, bundle: ex, cids: path.slice() });
+      lines.push({ k: 'app', id: 'afi', name: A.afi.planName(R), sub: R.club + (R.prog ? ' · ' + R.prog : ''), price: 0, cid: path[0], course: tx('ltName', { kythi: A.packName(ex) }), months: R.months, endAt: e && !e.wait ? +e.end : 0, waitTx: e && e.wait ? A.endTx(e) : '', renew: !!has, bundle: ex, cids: path.slice() });
     });
     R.cids.filter((c) => !inLt.has(c)).forEach((cid) => {
       const c = A.findCourse(cid), it = its.find((i) => i.cid === cid), cur = A.account().items.find((i) => i.cid === cid);
       if (it && cur && cur.left > 0) {
         /* Đang còn hạn thì cộng tháng. Khóa thuộc Trọn bộ: cả bộ một hạn chung nên cộng cho cả bộ, một lần */
-        if (it.bundle) { if (!ext[it.bundle]) { ext[it.bundle] = 1; its.filter((i) => i.bundle === it.bundle).forEach((i) => { i.ext = (i.ext || 0) + R.months; R.how[i.cid] = 'ext'; }); } }
+        if (it.bundle) { if (!ext[A.packKey(it.bundle)]) { ext[A.packKey(it.bundle)] = 1; its.filter((i) => A.packSame(i.bundle, it.bundle)).forEach((i) => { i.ext = (i.ext || 0) + R.months; R.how[i.cid] = 'ext'; }); } }
         else { it.ext = (it.ext || 0) + R.months; R.how[cid] = 'ext'; }
       } else {
         const rec = { at, months: R.months, ext: 0, price: 0, paid: 0, bundle: '', afi: code }; R.openAt = at;
@@ -191,13 +193,13 @@
   const live = (R) => R && !R.off && !R.paid && R.pct < 100 && !(R.until && Date.now() > R.until);
   A.afiPlan = (id, exam) => {
     const code = codeOf(String(id).slice(4)), R = mine()[code]; if (!live(R)) return undefined;
-    const full = fullPrice(R.months, exam), lt = (R.lt || []).includes(exam);
-    return Object.assign(lt ? { bundle: true, mo: R.months, off: R.pct } : {}, { id: 'afi:' + code, name: A.afi.planName(R), sub: tx('planSub', { clb: R.club, giam: R.pct }), price: cutPrice(full, R.pct), full, months: R.months, afi: code, _ex: exam });
+    const full = fullPrice(R.months, exam), lt = (R.lt || []).some((e) => A.packSame(e, exam));
+    return Object.assign(lt ? { bundle: true, mo: R.months, off: R.pct } : {}, { id: 'afi:' + code, name: A.afi.planName(R), sub: tx('planSub', { clb: R.club, giam: R.pct }), price: payPrice(R.months, exam, R.pct), full, months: R.months, afi: code, _ex: exam });
   };
-  A.afiPlans = (c) => Object.keys(mine()).filter((k) => live(mine()[k]) && mine()[k].cids.includes(c.id) && !mine()[k].done.includes(c.id)).map((k) => A.afiPlan('afi:' + k, c.exam)).filter(Boolean);
+  A.afiPlans = (c) => Object.keys(mine()).filter((k) => live(mine()[k]) && (mine()[k].cids.includes(c.id) || (mine()[k].lt || []).some((e) => A.packSame(e, c.exam))) && !mine()[k].done.includes(c.id)).map((k) => A.afiPlan('afi:' + k, c.exam)).filter(Boolean);
   /* Trang thanh toán gọi sau khi đơn xong */
   A.afi.paid = (lines, oid) => {
-    const M = mine(); lines.forEach((l) => { const R = l.afi && M[l.afi]; if (R) { if (!R.done.includes(l.cid)) R.amt = (R.amt || 0) + (+l.price || 0); R.done = [...new Set(R.done.concat(l.bundle && (R.lt || []).includes(l.bundle) ? l.cids : l.cid))]; if (R.cids.every((c) => R.done.includes(c))) R.paid = 1; R.ord = oid; } });
+    const M = mine(); lines.forEach((l) => { const R = l.afi && M[l.afi]; if (R) { if (!R.done.includes(l.cid)) R.amt = (R.amt || 0) + (+l.price || 0); R.done = [...new Set(R.done.concat(l.bundle && (R.lt || []).some((e) => A.packSame(e, l.bundle)) ? l.cids : l.cid))]; if (R.cids.every((c) => R.done.includes(c))) R.paid = 1; R.ord = oid; } });
     A.store.save(); report();
   };
   /* Báo máy chủ suất đã trả ĐỦ mọi khóa. Mất mạng thì để lại, lần mở app sau gửi tiếp (A.afi.sync), tới khi máy chủ nhận */

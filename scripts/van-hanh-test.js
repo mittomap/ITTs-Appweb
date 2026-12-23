@@ -19,7 +19,7 @@ let fail = 0; const check = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') +
     const mua = (ex, goal, now, hpd) => p.evaluate(([ex, goal, now, hpd]) => { const A = App, st = A.store.get(); st.account = { v2: 1, v3: 1, items: [] }; st.profile.starts = null; st.profile.goals = null; st.lessons = {}; A.COURSES.forEach((c) => { c.owned = false; });
       A.goalState.set({ exam: ex, goal, now, nowMode: 'self', hpd, whenMode: 'date', date: A.dayKey(new Date(Date.now() + 150 * 864e5)) }); st.plan = { mins: hpd * 60 };
       const cid = A.startFrom(ex); A.pathOf(ex).forEach((id) => { st.account.items.push({ name: id, cid: id, kind: 'Khóa học', at: Date.now(), months: 6, bundle: ex, price: 1, paid: 1 }); A.findCourse(id).owned = true; });
-      st.ownedCourses = A.pathOf(ex); A.startAdopt(ex, cid); st.profile.examDate = A.dayKey(new Date(Date.now() + 150 * 864e5)); A.store.save();
+      st.ownedCourses = A.pathOf(ex); A.setFocus(ex); A.startAdopt(ex, cid); st.profile.examDate = A.dayKey(new Date(Date.now() + 150 * 864e5)); A.store.save();
       return { cid, my: A.myCourse(), goal: A.targetField(ex).val, legs: A.goalLegs(ex).L.map((x) => x.id) }; }, [ex, goal, now, hpd]);
     let r = await mua('VSTEP', 'B1', 'A2', 1);
     check(r.my === 'vstep-b1' && r.goal === 'B1' && r.legs.join() === 'vstep-b1', 'mua để đạt B1 từ A2: học chặng A2-B1, mục tiêu vẫn là B1', r);
@@ -29,7 +29,7 @@ let fail = 0; const check = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') +
     r = await p.evaluate(() => { const A = App, st = A.store.get(); st.account = { v2: 1, v3: 1, items: [] }; st.profile.starts = null; st.lessons = {}; A.COURSES.forEach((c) => { c.owned = false; });
       const ngay = A.dayKey(new Date(Date.now() + 61 * 864e5)); A.goalState.set({ exam: 'APTIS', goal: 'B1', now: 'A2', nowMode: 'self', hpd: 1, whenMode: 'date', date: ngay, pace: 'fast' }); st.plan = { mins: 60 };
       const G = A.goalRun(A.goalState.get ? Object.assign({}, A.goalState.get()) : {}), tv = A.goalState.run(A.goalState.get()).courses.map((c) => c.id), O = A.orderCalc({ items: [{ cid: 'aptis-b1', plan: 'mo:2' }] }), ids = O.lines[0].cids;
-      const raw = A.startFast('APTIS') || A.startFrom('APTIS'); ids.forEach((id) => { st.account.items.push({ name: id, cid: id, kind: 'Khóa học', at: Date.now(), months: 2, bundle: 'APTIS', price: 1, paid: 1 }); A.findCourse(id).owned = true; }); st.ownedCourses = ids; A.startAdopt('APTIS', raw); st.profile.examDate = ngay; A.store.save();
+      const raw = A.startFast('APTIS') || A.startFrom('APTIS'); ids.forEach((id) => { st.account.items.push({ name: id, cid: id, kind: 'Khóa học', at: Date.now(), months: 2, bundle: 'APTIS', price: 1, paid: 1 }); A.findCourse(id).owned = true; }); st.ownedCourses = ids; A.setFocus('APTIS'); /* như trang thanh toán: kỳ thi vừa mua là kỳ thi đang theo */ A.startAdopt('APTIS', raw); st.profile.examDate = ngay; A.store.save();
       return { tv, my: A.myCourse(), legs: A.goalLegs('APTIS').L.map((x) => x.id), ids, ten: A.courseName(A.findCourse(raw)) }; });
     check(r.tv.join() === r.legs.join() && r.my === r.tv[0], 'APTIS gấp: chặng lúc tư vấn và chặng sau khi mua là một', r);
     await di(p, '#/lo-trinh'); { const t = await p.evaluate(() => document.querySelector('.pl-hero').innerText); check(!/chưa học kịp/.test(t), 'APTIS gấp: tư vấn nói kịp thì Lộ trình sau khi mua cũng kịp', t.slice(0, 200)); }

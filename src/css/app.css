@@ -3501,8 +3501,8 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .gl-add-seg{margin:0 0 10px}.gl-add-seg button{white-space:nowrap}.gl-add-seg i{display:inline-flex;margin-right:4px;vertical-align:-2px;color:var(--grnI)}@media (max-width:559px){.gl-add-seg button,.sh-segi .sh-seg button{padding-left:10px;padding-right:10px;white-space:nowrap;font-size:13.5px}}@media (max-width:400px){.sh-segi .sh-seg button{padding-left:8px;padding-right:8px;font-size:13px}}.gl-add .sh-price small{display:block;font-size:12.5px;font-weight:600;color:var(--mute)}.gl-add .sh-price .gl-gain{color:var(--grnI)}
 .gl-note .b-link,.gl-optrow .b-link{display:inline;border:0;padding:0;margin:0;background:none;box-shadow:none;font:inherit;font-weight:600;min-height:0;height:auto;cursor:pointer;text-decoration:underline}
 /* Popup Mua thêm, bán theo tháng: thanh trượt số tháng (dùng .gl-sl của trang chọn lộ trình) */
-.sh-mo{padding:6px 4px 2px}.sh-mo-i{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 0;font-size:14px;color:var(--muted)}
-.sh-mo-fit{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.sh-mo{padding:6px 4px 2px}.sh-mo-i{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 0;font-size:14px;color:var(--mute)}
+.sh-mo-fit{margin:4px 0 0;font-size:13px;color:var(--mute)}
 .gl-tkeep{margin:6px 0 0}.gl-tin .gl-tbar{box-shadow:0 10px 0 var(--card)}
 @media (max-width:1023px){.gl-tright,.gl-tside{display:none}.gl-tin{display:block;width:100%;margin-top:8px}.gl-tnote{display:block}}
 @media (max-width:1023px){.gl-wrap{grid-template-columns:minmax(0,1fr)}.gl-res{position:static}.gl-tbar{bottom:calc(8px + var(--tabh,0px));z-index:5}
@@ -5115,6 +5115,22 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .qt-luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;line-height:1.4}.qt-o{display:flex;flex-direction:column;gap:6px;min-width:0}.qt-o b{font-size:14px;font-weight:600}.qt-o .qt-ddw,.qt-o .qt-dd{width:100%;margin:0}
 .pic-img .pic-loi{padding:14px;font-size:14px}
 .pic-loi .b-link{border:0;background:none;padding:12px 6px;font:inherit;font-weight:600;color:var(--ac);text-decoration:underline;cursor:pointer}
+
+/* Cách bán 23/12/2026 (ban.js): dòng chiến dịch ưu đãi dưới thanh số tháng, thanh số lượng Mentor, khối Học 1-1 */
+.camp-l{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--ink);min-height:44px}
+.camp-l .tag{vertical-align:1px}.camp-l s{color:var(--mute)}.camp-l .b-link{border:0;background:none;padding:6px 2px;font:inherit;font-weight:600;color:var(--ac);text-decoration:underline;cursor:pointer}
+.mt-sl{padding:2px 14px 10px}
+.tu11{display:flex;flex-direction:column;gap:14px;margin-top:18px;padding:20px;border-radius:18px;background:var(--card,#fff);border:1px solid var(--line)}
+.tu11-h h2,.tu11-h h3{margin:0;font-size:20px}.tu11-h p{margin:4px 0 0;font-size:14px}
+.tu11-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.tu11-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.5}.tu11-l li{display:flex;gap:8px;align-items:flex-start}.tu11-l svg{flex:none;margin-top:3px;color:var(--grn)}
+.tu11-r{display:flex;flex-direction:column;gap:8px}.tu11-i{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--bg)}
+.tu11-i .sh-tx{flex:1;min-width:0}.tu11-i .sh-tx b,.tu11-i .sh-tx small{display:block}.tu11-i small{color:var(--mute);font-size:13px}.tu11-p{white-space:nowrap}
+@media (max-width:760px){.tu11{padding:16px}.tu11-g{grid-template-columns:minmax(0,1fr);gap:14px}.tu11-i{flex-wrap:wrap}.tu11-i .btn{width:100%}}
+.camp-w{display:block;font-size:14px;font-weight:500;color:var(--mute);text-align:right}
+/* Kỳ thi có trong gói chung mà học viên chưa theo (Khóa học) */
+.pk-more{justify-content:space-between;gap:10px 16px;padding:14px 18px;flex-wrap:wrap}
+.gx-pack{margin-top:8px}
 /* Chuyên gia thiết kế 23/12/2026: đang chọn = nền nhạt + chấm chọn; App gợi ý = chấm xanh trên tên; kịp hay chưa = một nhãn bên phải */
 .gl-fix{display:flex;gap:10px;align-items:flex-start}.gl-fix>svg{flex:none;margin-top:2px;color:var(--acI)}
 .gl-paces button[role=radio]{display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:12px;align-items:start}.gl-paces button[role=radio]>*{grid-column:2}
