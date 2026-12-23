@@ -55,16 +55,18 @@
   /* Bài nhiều câu (đọc, nghe một đoạn): hiện từng câu sai với đề, câu đã chọn, đáp án, giải thích như Sổ câu sai của Luyện tập.
      Bản ghi cũ chưa có lựa chọn từng câu thì lấy số câu trong chữ "Sai câu 1, 3" */
   const gap = (s) => esc(String(s || '').replace(/\{\{[^}]*\}\}/g, '____').replace(/\[\[|\]\]/g, ''));
+  /* Câu chỉ có ô chọn hay đoạn nghe, không có chữ riêng (bộ câu nghe cùng yêu cầu): không in dòng "____" trống */
+  const coChu = (s) => /[\p{L}\d]/u.test(String(s || '').replace(/\{\{[^}]*\}\}/g, ''));
   const subs = (it) => {
     const Q = it.q.qs || [], X = it.x && it.x.length === Q.length ? it.x : null, old = String(it.u || '').match(/\d+/g) || [];
     const bad = Q.map((q, i) => i).filter((i) => (X ? lam(Q[i], X[i]) && !A.qt.grade(Q[i], X[i]) : !old.length || old.includes(String(i + 1))));
     return bad.map((i) => { const q = Q[i], done = X && A.qt.done(q, X[i]), u = X ? (done ? A.qt.userText(q, X[i]) : '') : null;
-      return `<div class="ws-sub"><div class="ws-q">${i + 1}. ${esc(prompt(q))}</div>${q.s ? `<div class="ws-s">${gap(q.s)}</div>` : ''}<div class="ws-ans">${u != null ? `<span class="ws-u">${icon.x(14)} ${u ? `Bạn chọn: <s>${esc(u)}</s>` : 'Bạn chưa làm'}</span>` : ''}</div><details class="ws-key"><summary>${esc(A.uiTx('wsKey'))}</summary><span class="ws-a">${icon.check(14)} <b>${esc(answerText(q))}</b></span>${q.ex ? `<p class="ws-ex">${esc(q.ex)}</p>` : ''}</details></div>`; }).join('');
+      return `<div class="ws-sub"><div class="ws-q">${prompt(q) ? `${i + 1}. ${esc(prompt(q))}` : `Câu ${i + 1}`}</div>${coChu(q.s) ? `<div class="ws-s">${gap(q.s)}</div>` : ''}<div class="ws-ans">${u != null ? `<span class="ws-u">${icon.x(14)} ${u ? `Bạn chọn: <s>${esc(u)}</s>` : 'Bạn chưa làm'}</span>` : ''}</div><details class="ws-key"><summary>${esc(A.uiTx('wsKey'))}</summary><span class="ws-a">${icon.check(14)} <b>${esc(answerText(q))}</b></span>${q.ex ? `<p class="ws-ex">${esc(q.ex)}</p>` : ''}${q.audio && q.script ? `<p class="ws-ex ws-lt">${esc(A.uiTx('lsScXem'))}: ${esc(q.script)}</p>` : ''}</details></div>`; }).join('');
   };
   const srcText = (q) => { const T = q.passage && q.passage.text ? q.passage.text : q.text; const L = Array.isArray(T) ? T : T ? [T] : []; return L.length ? `<details class="ws-ctx"><summary>${icon.book ? icon.book(14) : ''} Xem đoạn văn</summary><div class="ws-ctx-b">${L.map((p) => `<p>${esc(typeof p === 'string' ? p : p.t || '')}</p>`).join('')}</div></details>` : ''; };
 
   /* Bài đọc, bài nghe nhiều câu: dòng tiêu đề là câu sai đầu tiên, không phải lời dặn giờ làm bài */
-  const dauSai = (it) => { const Q = it.q.qs || [], X = it.x && it.x.length === Q.length ? it.x : null, i = Q.findIndex((q, k) => (X ? lam(q, X[k]) && !A.qt.grade(q, X[k]) : (String(it.u || '').match(/\d+/g) || []).includes(String(k + 1)))), q = Q[i]; return q ? `Câu ${i + 1}: ${String(q.s || prompt(q)).replace(/\{\{[^}]*\}\}/g, '____').replace(/\[\[|\]\]/g, '')}` : ''; };
+  const dauSai = (it) => { const Q = it.q.qs || [], X = it.x && it.x.length === Q.length ? it.x : null, i = Q.findIndex((q, k) => (X ? lam(q, X[k]) && !A.qt.grade(q, X[k]) : (String(it.u || '').match(/\d+/g) || []).includes(String(k + 1)))), q = Q[i]; return q ? `Câu ${i + 1}: ${String((coChu(q.s) && q.s) || prompt(q) || prompt(it.q)).replace(/\{\{[^}]*\}\}/g, '____').replace(/\[\[|\]\]/g, '')}` : ''; };
 
   /* Một câu trong sổ: câu đầu mở sẵn, các câu sau thu gọn (bấm để mở) */
   A.mistakes.card = (it, open, where) => {
