@@ -186,12 +186,13 @@ Tester khác bộ kiểm: bộ kiểm dùng máy chủ giả luôn trả lời n
 
 Ghi chú:
 - CI **không build lại** app: nó kiểm đúng các file đã commit. Vẫn chạy `./scripts/build.sh` trên máy trước khi đẩy (mục 5).
-- Đưa sang `hwxu91` chỉ đi tiến (fast-forward). Nếu ai đẩy thẳng commit vào `hwxu91` mà `main` không có, việc *Cập nhật GitHub Pages* báo đỏ, kèm danh sách commit lạ: gộp chúng vào `main` rồi đẩy lại. Đẩy tay `main:hwxu91` như trước vẫn được, CI thấy nhánh đã có commit thì bỏ qua.
-- **Mail báo lỗi (23/12/2026):** GitHub gửi mail cho mỗi lượt đỏ **và mỗi lượt bị hủy**; hai ngày 22, 23/12 có 111 lượt kiểm app bị hủy vì nhiều thread đẩy liền nhau. Nay:
+- Đưa sang `hwxu91` chỉ đi tiến (fast-forward). Nếu ai đẩy thẳng commit vào `hwxu91` mà `main` không có, việc *Cập nhật GitHub Pages* hỏng (✗ *Kiểm tra app*), kèm danh sách commit lạ: gộp chúng vào `main` rồi đẩy lại. Đẩy tay `main:hwxu91` như trước vẫn được, CI thấy nhánh đã có commit thì bỏ qua.
+- **Không gửi mail nào (anh dặn 23/12/2026):** GitHub gửi mail cho mỗi lượt đỏ, mỗi lượt bị hủy, mỗi issue và bình luận mới. Nay mọi workflow của hai repo đều xong xanh, lỗi ghi vào commit:
+  - **Đọc lỗi: `node scripts/bao-loi.js xem`** (hai repo, việc nào đang ✗, hỏng từ lúc nào, link lượt chạy). **Lượt chạy xanh không có nghĩa là đạt.** Thread đẩy code xong phải tự chạy lệnh này, vì không còn ai nhận mail.
+  - Bản hỏng vẫn không được đưa lên app, web: việc đăng chỉ chạy khi các việc kiểm ghi `outputs.dat`.
   - Không hủy lượt nào. Lượt đang chạy chạy nốt; lượt chờ mà đã có bản mới hơn thì tự bỏ qua, xong xanh.
   - Bài kiểm app, buổi Mentor hỏng thì tự chạy lại một lần (máy GitHub chậm hay lỡ nhịp). Lần hai đạt thì ghi cảnh báo kèm tên bài: vẫn nên sửa bài đó.
-  - Hỏng lần đầu: một mail. Vẫn hỏng ở các lần đẩy sau: không gửi nữa; hỏng thêm phần khác hoặc quá 24 giờ thì gửi thêm một mail. **Lượt chạy xanh chưa chắc là đạt: xem dấu ✗ của commit** (*Kiểm tra app*, *Dựng và đăng web*, *Video giới thiệu*, *Tên miền*).
-  - Code: `scripts/bao-loi.js` (hai repo giống hệt nhau, sửa một bên thì chép sang bên kia), việc *Có bản mới hơn đang chờ không* và *Báo kết quả* trong từng workflow. Workflow mới có `concurrency` theo lần đẩy thì dùng `queue: max`, đừng dùng `cancel-in-progress: true`.
+  - Code: `scripts/bao-loi.js` (hai repo giống hệt nhau, sửa một bên thì chép sang bên kia), việc *Có bản mới hơn đang chờ không* và *Báo kết quả* trong từng workflow. Workflow mới có `concurrency` theo lần đẩy thì dùng `queue: max`, đừng dùng `cancel-in-progress: true`. Workflow mới phải theo mẫu: việc chính `continue-on-error: true` và ghi `dat`, việc cuối *Báo kết quả*; không tạo issue, không bình luận. Không hủy tay lượt chạy.
 - Không đưa tay web lên Vercel (`vercel --prod` từ máy cá nhân): bản đó không qua kiểm tra và bị lượt sau đè.
 - Quay lại bản trước: web → Vercel › Deployments › bản cũ › **Promote to Production**; app → `git revert` commit lỗi trên `main` rồi đẩy (CI đưa lại sang Pages).
 - **Tên miền** `thetutors.edu.vn` quản lý ở PA Việt Nam: `@` A `216.150.1.1`, `www` CNAME `cname.vercel-dns.com` (xong 17/12/2026). `www` chuyển hướng 308 **cả trang** về tên chính (luật trong `vercel.json` repo web); chỉ chuyển file CSS, JS mà để trang hiện ở www thì CSP chặn, trang vỡ (lỗi 17/12/2026). Workflow *Kiểm tra tên miền* của repo web soát DNS, trang chủ, CSS, JS mỗi 3 giờ.
