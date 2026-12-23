@@ -309,7 +309,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     check(await p.locator('.dr-hero .mascot, .dr-hero svg').count() > 0, 'drill: buddy in hero');
     check(await p.locator('.dr-dots li').count() === 5, 'drill: 5 progress dots');
     for (let i = 0; i < 5; i++) {
-      await p.click('.dr [data-pk="0"]'); await p.click('.dr [data-act="check"]'); await p.waitForFunction((n) => document.querySelectorAll('.dr-dots li.ok, .dr-dots li.no').length === n, i + 1, { timeout: 3000 }).catch(() => 0); /* máy CI chậm: chờ chấm hiện, không đếm ngay */
+      await p.click('.dr [data-pk="0"]'); await p.waitForTimeout(450); /* nút Kiểm tra dính đáy có khi nằm đè đáp án vừa chọn: bấm trong 0,4 giây là bị chốt chống bấm đúp bỏ qua (util.js) */ await p.click('.dr [data-act="check"]'); await p.waitForFunction((n) => document.querySelectorAll('.dr-dots li.ok, .dr-dots li.no').length === n, i + 1, { timeout: 3000 }).catch(() => 0); /* máy CI chậm: chờ chấm hiện, không đếm ngay */
       check(await p.locator('.dr-dots li.ok, .dr-dots li.no').count() === i + 1, `drill: dot ${i + 1} marked`);
       await p.click('[data-act="next"]'); await p.waitForTimeout(100);
     }

@@ -1,7 +1,7 @@
-/* Núm kéo ở mép sidebar (máy tính): bấm để thu gọn / mở, kéo để đổi độ rộng. Nhớ độ rộng khi F5.
+/* Tai thu gọn ở mép sidebar (máy tính, hình vẽ: app.css .l-grip): bấm để thu gọn / mở, kéo để đổi độ rộng. Nhớ độ rộng khi F5.
    Dùng chung cho 2 chỗ (cùng kiểu .l-grip):
    - nav: sidebar "Nội dung khóa học" bên trái trang buổi học (app học viên)
-   - mq: sidebar bên phải trang Điều hành buổi (admin, Cổng Mentor), núm ở mép trái sidebar */
+   - mq: sidebar bên phải trang Điều hành buổi (admin, Cổng Mentor), tai ở mép trái sidebar */
 (function () {
   const G = {
     nav: { key: 'itts-navw', v: '--navw', min: 'nav-min', box: '.l-nav', right: false, MIN: 240, MAX: 560, DEF: 340, SNAP: 170 },
