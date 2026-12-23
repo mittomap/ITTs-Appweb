@@ -43,7 +43,7 @@
     ansSound: true, ansVol: 60, /* tiếng báo đúng, sai khi chấm từng câu (tieng.js): bật / tắt; to nhỏ 0 đến 100, 0 là tắt */
     partial: true, /* Chấm từng phần: câu nhiều ý (ghép, điền bảng, sắp xếp đoạn, chọn nhiều...) mỗi ý đúng được tính điểm riêng, ở buổi học, Luyện tập, đề Tổng hợp và Thi thử. Tắt = sai một ý là cả câu sai (docs/02) */
     partialKeep: 60, /* buổi học: đúng từ bấy nhiêu % số ý thì không mất tim và có XP theo phần (60: câu 3 ý đúng 2 là giữ tim) */
-    tvPass: 60, setPass: 70, /* % câu trên mạch chính trả lời đúng ngay lần đầu để tính video là đạt (câu trong đoạn giảng lại không tính) */
+    tvPass: 60, setPass: 90, /* % câu trên mạch chính trả lời đúng ngay lần đầu để tính video là đạt (câu trong đoạn giảng lại không tính) */
     tvOkSecs: 6, /* trả lời đúng: sau bao nhiêu giây video tự chạy tiếp (0 = chờ học viên bấm) */
     tvBrSecs: 8, /* câu trả lời có đoạn giảng riêng: sau mấy giây bài giảng tự chuyển sang đoạn đó (0 = chờ bấm) */
     tvNoSecs: 0, /* trả lời sai: 0 = chờ học viên đọc giải thích rồi bấm Xem tiếp */

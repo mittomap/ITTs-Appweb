@@ -138,7 +138,7 @@ Chữ màu trong bài giảng: `{-chỗ sai-}` ra đỏ, `{+chỗ đúng+}` ra x
 | phần tử thứ 4 của thẻ `cards` | `cards` | Đường dẫn hình của thẻ |
 | `src: 'olms'` | bài học | Bài học lấy từ OLMS (docs/06) |
 
-Trang nhiều câu đạt khi đúng từ `RULES.setPass` (70%, admin › Cài đặt); câu con sai vẫn vào Sổ câu sai.
+Trang nhiều câu đạt khi đúng từ `RULES.setPass` (90%, admin › Cài đặt); câu con sai vẫn vào Sổ câu sai.
 
 ### Nhập hàng loạt từ Excel / CSV
 

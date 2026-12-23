@@ -593,7 +593,7 @@
         const sub = all.map((i) => { const x = (L.kq || {})[k + '.' + i], y = x && x.x && x.x.sub, z = W0 && Array.isArray(W0.x) && W0.x.length === N && W0.x[i]; return y ? y[0] : z || A.qt.fresh(F.qs[i]); });
         ps.qn[gi] = [N - W.length - B.length, N]; if (W.length) ps.qw[gi] = W; else delete ps.qw[gi]; if (B.length) ps.qb[gi] = B; else delete ps.qb[gi];
         if (!B.length) {
-          const d = all.reduce((t, i) => { const r = A.qt.raw(F.qs[i], sub[i]); return { r: t.r + (tt[i] === 'ok' ? r.n : r.r), n: t.n + r.n }; }, { r: 0, n: 0 }), by = A.qt.partOn() ? d : { r: N - W.length, n: N }, qua = !W.length || by.r / by.n * 100 >= (A.rule('setPass') || 70);
+          const d = all.reduce((t, i) => { const r = A.qt.raw(F.qs[i], sub[i]); return { r: t.r + (tt[i] === 'ok' ? r.n : r.r), n: t.n + r.n }; }, { r: 0, n: 0 }), by = A.qt.partOn() ? d : { r: N - W.length, n: N }, qua = !W.length || by.r / by.n * 100 >= (A.rule('setPass') || 90);
           ps.res[gi] = qua; const p = phan(qua, by); if (p) ps.pt[gi] = p; else delete ps.pt[gi];
         }
         /* Sổ câu sai: câu sai vào sổ ngay; làm đúng lại thì sổ bớt câu đó, hết câu sai thì sang Đã xong. "Sai n lần" chỉ tăng khi chính câu này sai lại */

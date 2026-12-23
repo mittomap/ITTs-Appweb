@@ -74,7 +74,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 ### 1. Khóa học, bài học, phần
 - **Từ 22/12/2026, nội dung lấy từ OLMS** (Pre-VSTEP, VSTEP B1, APTIS A2, B1, B2 đủ bài học; VSTEP B2 bài 1–30), **tự cập nhật mỗi sáng** bằng GitHub Actions: cách chạy, luật gộp, bảng khóa ở docs/06 mục "Nội dung lấy từ OLMS". Bài học OLMS không theo khuôn 5 phần mà theo tài liệu lớp (Mini-test, Reading, Grammar, Pronunciation, Listening, Exam practice, Bài về nhà...). Giao diện kèm theo:
   - **Chấm câu tự gõ:** không phân biệt hoa thường, dấu câu, viết tắt, 7.30 / 7:30, và gõ tên tiếng Việt không dấu cũng đúng (Da Lat = Đà Lạt).
-  - **Trang nhiều câu** (`passage` có `qs`): qua khi đúng từ `RULES.setPass` (70%); câu con sai vẫn vào Sổ câu sai ("Sai câu 2, 5"), màn kết quả không khen như đúng hết (`UI_TEXT.lsSome`). Màn học mở từng câu một (docs/10 mục 57): cả bài chỉ có kết quả khi đã làm đủ các câu.
+  - **Trang nhiều câu** (`passage` có `qs`): qua khi đúng từ `RULES.setPass` (90%, bằng mốc mở phần sau từ 23/12/2026; trước là 70% nên cùng đúng 7/10 câu mà phần này đạt, phần kia chưa); câu con sai vẫn vào Sổ câu sai ("Sai câu 2, 5"), màn kết quả không khen như đúng hết (`UI_TEXT.lsSome`). Màn học mở từng câu một (docs/10 mục 57): cả bài chỉ có kết quả khi đã làm đủ các câu.
   - **Bài giảng dạng chữ** (`plain`, `src/js/rich.js`): nhãn Bài giảng, nút "Đã đọc xong"; phần Grammar có bài giảng thì hiện ở Sổ ngữ pháp (`notes.js`).
   - **File nghe thật**: thanh tua, giờ phút, dừng rồi nghe tiếp đúng chỗ (`A.tts._pos`, `seekHTML`), lỗi mạng thì báo (`UI_TEXT.audioFail`). Điện thoại: trang chỉ có bài nghe thì ô nghe dính dưới thanh đầu trang.
   - **Trả lời ngắn** (`loose`): đủ 60% số từ của đáp án là đúng; viết tắt hay viết đầy đủ (didn't / did not) đều được.
@@ -1618,7 +1618,7 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
 
 - Bài đọc, bài nghe, bài giảng có nhiều câu trước đây hiện hết các câu trên một màn, nay đi từng câu, bài vẫn ở cạnh. Áp cho mọi khóa. Nguyên tắc: docs/10 mục 57.
 - **Dữ liệu tiến độ** (`store.lesson(id).parts[phần]`): `qi` = hoạt động, `si` = câu trong hoạt động. Bài làm từng câu ở `L.kq['phần:hoạt động.câu']`, bài đang làm dở ở `L.dr` cùng khóa. `qw` câu sai, `qb` câu chưa làm, `qn` [đúng, tổng]; `res` chỉ có khi đã làm đủ câu. Tiến độ ghi theo cách cũ tự tách khi mở bài, không mất câu nào.
-- **Sổ câu sai:** sai câu nào vào sổ ngay câu đó; bài đạt mốc 70% mà còn câu sai thì câu đó vẫn nằm trong sổ. Làm lại chỉ mở câu còn sai.
+- **Sổ câu sai:** sai câu nào vào sổ ngay câu đó; bài đạt mốc mà còn câu sai thì câu đó vẫn nằm trong sổ. Làm lại chỉ mở câu còn sai.
 - **Tim, đúng liên tiếp, XP** tính theo từng câu. XP một câu trong bài nhiều câu: admin › Luật chung › `xp.sub` (mặc định 5).
 - Đầu màn học ghi "Xong a/b phần" (`lsPhanN`), vòng tròn là % câu đã làm.
 - Kiểm: `node scripts/mot-cau-test.js [mã khóa]`; bỏ phần quét, chỉ đi như học viên: `mot-cau-test.js khong`.
