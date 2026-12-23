@@ -923,7 +923,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     limMtName: 'Mentor theo ngày', limMtUsed: 'Đã dùng {n}/{tong} ngày', limMtNone: 'Chưa mua', limMtNoneSub: 'Gọi video với Mentor, mua theo ngày', giaTam: 'Giá tạm',
     /* Mentor theo ngày, tuần, tháng; chiến dịch ưu đãi (ban.js, 23/12/2026) */
     mtHow: 'Cách mua Mentor', mtDay: 'Theo ngày', mtDayU: 'ngày', mtWeek: 'Theo tuần', mtWeekU: 'tuần', mtMonth: 'Theo tháng', mtMonthU: 'tháng', mtQty: 'Số {dv} hỏi Mentor', mtLeft: 'Bạn đang còn {n} ngày Mentor.',
-    campEnd: 'đến hết {ngay}', campOr: 'hoặc', campBetter: '{moc} tháng đang ưu đãi còn {gia}, thấp hơn {thang} tháng.', campPick: 'Chọn {moc} tháng', campIdle: 'Mua {moc} tháng đang có giá ưu đãi {het}.', campUntil: 'Áp dụng {het}.', campBtn: 'Xem học phí', whyPromoCamp: 'Mã {ma} không dùng chung với giá ưu đãi',
+    campEnd: 'đến hết {ngay}', campOr: 'hoặc', campBetter: '{moc} tháng đang ưu đãi còn {gia}, thấp hơn {thang} tháng.', campPick: 'Chọn {moc} tháng', campNeed: 'Lộ trình cần {thang} tháng, giá {gia}. Gói {moc} tháng đang ưu đãi còn {giaMoc}.', campIdle: 'Mua {moc} tháng đang có giá ưu đãi {het}.', campUntil: 'Áp dụng {het}.', campBtn: 'Xem học phí', whyPromoCamp: 'Mã {ma} không dùng chung với giá ưu đãi',
     bundleTerm: '{thang} tháng, dùng chung một thời hạn',
     whyEarly: '{label} · còn {con}',
     coCode: 'Mã giới thiệu hoặc mã kích hoạt',
