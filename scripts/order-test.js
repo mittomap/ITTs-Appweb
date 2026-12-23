@@ -17,7 +17,7 @@ const sb = { Date, PropertiesService: { getScriptProperties: () => ({ getPropert
   Utilities: { Charset: { UTF_8: 1 }, DigestAlgorithm: { SHA_256: 1 }, sleep() {}, getUuid: () => crypto.randomUUID(), formatDate: (d) => new Date(d).toISOString(),
     computeDigest: (a, v) => [...crypto.createHash('sha256').update(v).digest()].map((b) => (b > 127 ? b - 256 : b)) }, UrlFetchApp: { fetch() { throw new Error('không gọi mạng'); } } };
 vm.createContext(sb); ['mentor.gs', 'afi.gs', 'order.gs', 'hoi.gs'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(__dirname, 'apps-script', f), 'utf8'), sb));
-const gas = (p) => { try { return sb.mentorRoute({ parameter: p }).s; } catch (e) { return JSON.stringify({ ok: false, error: String(e.message) }); } };
+const gas = (p) => { try { const cam = require('./ten-cam.js')(p); if (cam) throw new Error('Google từ chối tên trường ' + cam); return sb.mentorRoute({ parameter: p }).s; } catch (e) { return JSON.stringify({ ok: false, error: String(e.message) }); } };
 const api = (act, p) => { const o = { action: 'mentor_ord_' + act }; Object.keys(p || {}).forEach((k) => { o[k] = String(p[k]); }); return JSON.parse(gas(o)); };
 const tok = () => crypto.randomBytes(16).toString('hex');
 

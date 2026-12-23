@@ -10,7 +10,7 @@
   /* Khối Khả năng đạt ở cột phải (anh 23/12/2026), dùng chung với màn khách: chỉ học app được bao nhiêu, chọn thêm gói thì lên bao nhiêu. Số, chữ: A.goalOdds (goal-calc.js), GOAL.odds */
   const oddsOf = (R) => (A.goalOdds ? A.goalOdds(R, G(), !!(A.selling && A.selling())) : null);
   const oddsBox = (R) => { const O = oddsOf(R); if (!O) return ''; const T = O.tx, row = (t, n, on) => `<div class="gl-or${on ? ' on' : ''}"><span>${esc(t)}</span><b>${n}%</b><i class="gl-meter"><b style="width:${n}%"></b></i></div>`;
-    return `<div class="gl-odds" aria-live="polite"><h3>${esc(T.t)}${O.mode === 'pct' && O.tam ? ` <i class="tag t-amb">${esc(T.tam)}</i>` : ''}</h3>${O.mode === 'help' ? `<ul>${O.helps.map((h) => `<li>${icon.check(16)}<span>${esc(h)}</span></li>`).join('')}</ul>` : `${row(T.app, O.app)}${O.names.length ? (O.plus > 0 ? row(T.add, O.all, true) : O.helps.map((h) => `<p class="gl-hint">${esc(h)}</p>`).join('')) : T.hint ? `<p class="gl-hint">${esc(T.hint)}</p>` : ''}<p class="gl-hint">${esc(T.note)}</p>`}</div>`; };
+    return `<div class="gl-odds" aria-live="polite"><h3>${esc(T.t)}${O.mode === 'pct' && O.tam ? ` <i class="tag t-amb">${esc(T.tam)}</i>` : ''}</h3>${T.late ? `<p class="gl-hint">${esc(T.late)}</p>` : ''}${O.mode === 'help' ? !O.helps.length ? '' : `<ul>${O.helps.map((h) => `<li>${icon.check(16)}<span>${esc(h)}</span></li>`).join('')}</ul>` : `${row(T.app, O.app)}${O.names.length ? (O.plus > 0 ? row(T.add, O.all, true) : O.helps.map((h) => `<p class="gl-hint">${esc(h)}</p>`).join('')) : T.hint ? `<p class="gl-hint">${esc(T.hint)}</p>` : ''}<p class="gl-hint">${esc(T.note)}</p>`}</div>`; };
   const qtyA = (S) => S.mq || {}; /* số ngày, tuần, tháng Mentor đang kéo, theo mã mục thêm */
   const nf = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
   const fill = (t, V) => String(t || '').replace(/\{(\w+)\}/g, (m, k) => (k in V ? V[k] : m));
@@ -48,6 +48,8 @@
     if (!L.exam) { const t = A.targetField(); x.goal = t.mine ? fit(t.exam, t.mine) : t.set ? fit(t.exam, t.val) : 'B2'; if (t.mine) { x.exam = t.exam; x.tk.goal = 1; } else if (t.set) x.exam = t.exam;
       if (!t.mine && A.startExam && A.store.get().gExPick && !A.COURSES.some((c) => c && c.owned)) { const e = A.startExam(); if (e && e !== x.exam) { x.exam = e; x.goal = mineOf(e); } } /* chưa mua, lúc là khách đã chọn kỳ thi: mở đúng kỳ thi đó (hội đồng 23/12/2026) */ } /* đã mua mà chưa tự chọn đích: mở đúng kỳ thi, đầu ra chặng đã có (TOEIC/APTIS không còn hiện VSTEP B2), không tính là học viên chọn */
     if (!L.exam && pf.examDate && new Date(pf.examDate) > new Date()) { x.whenMode = 'date'; x.date = pf.examDate; x.tk.when = 1; }
+    /* Đang học kỳ thi này: Lộ trình vừa đổi giờ học, ngày thi, mục tiêu (hoặc sang ngày mới) thì Tư vấn mở theo Lộ trình. Bấm thử ở Tư vấn trong ngày thì giữ, chỉ ghi vào Lộ trình khi bấm Nhận */
+    const hv = A.planSig && A.planSig(x.exam); if (hv && x.pl !== hv.k) { x.pl = hv.k; if (hv.hpd) x.hpd = hv.hpd; if (hv.date) { x.whenMode = 'date'; x.date = hv.date; x.tk = Object.assign({}, x.tk, { when: 1 }); } const g = mineOf(x.exam); if (L.exam && g && g !== x.goal) { x.goal = g; x.gw = x.gOut = g; } }
     if (x.whenMode === 'range' && !x.tk.when && !(x.gf || {}).when && !(A.auth && A.auth.guest) && A.COURSES.some((c) => c && c.owned)) x.whenMode = 'none'; /* đã có khóa mà chưa trả lời câu ngày thi: không tự đoán 2 tháng, so thẳng lộ trình với hạn còn lại */
     if (x.whenMode === 'range' && !(+x.when > 0)) { x.whenMode = 'none'; x.when = 8; } /* bản lưu cũ: nút Chưa có lịch (when 0) */
     return x; };
@@ -62,7 +64,7 @@
     if ((q === 'date' || all) && S.whenMode === 'date' && S.date) pf.examDate = S.date;
     A.store.save(); };
   /* Số tháng gợi ý theo lần tư vấn đã lưu của học viên (A.moNeed, account.js): hộp Mua thêm, Thanh toán nói số tháng đang chọn vừa / thiếu / dư so với lộ trình */
-  A.goalNeed = (ex) => { const S = load(); if (!S.exam || S.exam !== ex || !S.goal || !(S.now || S.tested) || !((S.tk || {}).now || S.tested || (A.startOf && A.startOf(ex)))) return null; /* trình độ app tạm điền thì chưa tính là lộ trình của học viên */ try { const R = A.goalRun({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), examDays: daysOf(S), hpd: +S.hpd || 1.5, pace: paceOf(S), focus: S.focus, qty: qtyA(S), picks: S.picks, plan: S.plan });
+  A.goalNeed = (ex) => { const S = load().exam ? S0() : {}; if (!S.exam || S.exam !== ex || !S.goal || !(S.now || S.tested) || !((S.tk || {}).now || S.tested || (A.startOf && A.startOf(ex)))) return null; /* trình độ app tạm điền thì chưa tính là lộ trình của học viên */ try { const R = A.goalRun({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), examDays: daysOf(S), hpd: +S.hpd || 1.5, pace: paceOf(S), focus: S.focus, qty: qtyA(S), picks: S.picks, plan: S.plan });
     return R && R.ok && !R.cls && (R.byMonth ? R.needMonths : R.haveD) ? A.moNeedOf(R) : null; /* đã có đủ hạn (không cần mua): vẫn trả để Mua thêm nói "chưa cần mua thêm" */ } catch (e) { return null; } };
   const weeksOf = (S) => {
     if (S.whenMode === 'none') return 0;
