@@ -9,7 +9,7 @@
     text: {
       veNote: 'Voucher giữ cho số {sdt} trong 3 ngày.', webGo: 'Đang mở trang nhận mã…', leadGo: 'Đang mở trang trưởng nhóm…', webBtn: 'Mở trang',
       title: 'Thành viên đặc biệt',
-      sub: 'Bạn nhập mã câu lạc bộ đã gửi để vào học nhé.',
+      sub: 'Nhập mã bạn nhận được để vào học.',
       codeLabel: 'Mã kích hoạt', codePh: 'TV-XXXXXXXX', codeBtn: 'Xem voucher',
       giftBy: '{clb} gửi bạn',
       ltName: 'Gói {kythi}',
@@ -32,7 +32,7 @@
       errPhone: 'Mã này đã dùng cho số điện thoại đuôi {duoi}. Bạn nhập đúng số đó, hoặc hỏi lại người gửi mã.',
       passLabel: 'Mật khẩu bạn đã tạo ở máy đầu tiên', passHint: 'Mã này đã mở trên một máy khác. Bạn nhập đúng mật khẩu đó để học tiếp ở đây.', passErr: 'Mật khẩu chưa đúng. Nếu quên, bạn nhờ trung tâm mở lại máy giúp nhé.', errPassLock: 'Mã này đã bị nhập sai mật khẩu nhiều lần nên tạm khóa. Bạn liên hệ trung tâm để được mở lại.',
       inclNote: 'Gồm khóa học trong app, chưa gồm buổi học với Mentor.',
-      errDup: 'Số điện thoại này là của một thành viên khác đã nhận suất. Bạn tạo lại tài khoản bằng đúng số của mình, hoặc hỏi {clb} nhé.',
+      errDup: 'Số điện thoại này là của một người khác đã nhận suất. Bạn tạo lại tài khoản bằng đúng số của mình, hoặc hỏi {clb} nhé.',
       goneDevs: 'Suất học của bạn đã mở đủ số máy cho phép. Bạn học tiếp trên máy đã dùng, hoặc nhờ trung tâm mở cho máy này.',
       errDevs: 'Mã này đã mở trên đủ số máy cho phép. Bạn liên hệ trung tâm để được mở lại.',
       errNet: 'Chưa kết nối được máy chủ. Bạn kiểm tra mạng rồi thử lại nhé.',
@@ -42,7 +42,7 @@
       demoMem: 'Bấm để điền:', demoMemBtn: 'Mã của nhóm Sao Mai', demoNone: 'Nhóm Sao Mai đã phát hết mã.',
       vcFree: 'Đã gồm học phí {thang} tháng', vcOff: 'Giảm {giam}% · học {thang} tháng', 
       vcHan: 'Dùng trước {han}', 
-      goneOff: 'Mã kích hoạt của bạn đã được thu hồi nên khóa học đã đóng. Bạn liên hệ câu lạc bộ hoặc trung tâm nếu cần hỏi thêm.', goneMoved: 'Mã kích hoạt đã được chuyển sang máy khác nên khóa ở máy này đã đóng. Nếu muốn học lại ở đây, bạn mở lại link kích hoạt nhé.',
+      goneOff: 'Mã kích hoạt của bạn đã được thu hồi nên khóa học đã đóng. Bạn hỏi người gửi mã hoặc trung tâm nếu cần nhé.', goneMoved: 'Mã kích hoạt đã được chuyển sang máy khác nên khóa ở máy này đã đóng. Nếu muốn học lại ở đây, bạn mở lại link kích hoạt nhé.',
       planName: 'Thành viên đặc biệt {thang} tháng', planSub: 'Mã từ {clb}, giảm {giam}%'
     }
   };

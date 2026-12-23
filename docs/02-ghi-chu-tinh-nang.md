@@ -1558,6 +1558,7 @@ Tên theo biên bản họp 21/12/2026, anh duyệt áp dụng 23/12. Thay bộ 
 
 Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng thời gian còn lại không đủ thì chỗ tư vấn phải báo rõ để gia hạn thêm.
 
+- **Bố cục thẻ khóa (23/12/2026):** tên bài một dòng "Bài 4 · tên bài"; máy tính (từ 1200px) đặt chặng và số bài đã học cạnh mục tiêu; điện thoại để hai nút cùng hàng; hạn học, cả lộ trình và ba link chung một hàng khi đủ chỗ. CSS ở cuối phần `.hz-g` trong `app.css`.
 - **Từ thanh trên trang Khóa học:** form mở ngay trong trang. Chưa chọn ngày thi thì để Chưa có lịch, không đoán 2 tháng, để so thẳng với hạn còn lại. Nhận lộ trình xong thì về các thẻ khóa, kỳ thi vừa chọn đứng đầu, bắt đầu đúng chặng theo câu trình độ (`A.startAdopt`); thẻ kỳ thi cũ vẫn ở bài đang học dở.
 - **Ngày thi theo từng kỳ thi (23/12/2026):** `profile.examDate` là ngày thi của kỳ thi đang học, `profile.examDates[kỳ thi]` giữ ngày của kỳ thi kia. Đổi VSTEP sang APTIS thì không mang ngày thi VSTEP theo, đổi lại thì ngày cũ còn đó. Gói hết hạn trước ngày thi thì form nói thẳng (`leftTreHan` trong `GOAL.text`).
 - **Nhận lộ trình khi hạn chưa đủ:** vẫn học được. Thẻ khóa giữ một dòng nhắc còn bao nhiêu ngày, cần bao nhiêu (`ownShort`, sửa trong admin). Thanh nhỏ trên điện thoại cũng nói đủ hay thiếu (`leftMini`, `leftMiniDu`).

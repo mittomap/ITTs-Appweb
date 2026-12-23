@@ -141,6 +141,7 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | `toc-do-test.js` | Chương trình theo tốc độ: admin tạo, dán từ Excel, bật; app chỉ hiện tốc độ đủ chương trình, đúng danh sách bài học. Ảnh: `ANH=/thu/muc` |
 | `so-gio-test.js` | Số phút mỗi phần, số tuần mỗi chặng, giờ mỗi ngày của Lộ trình khớp với tư vấn; số phần mỗi bài là số thật. Địa chỉ: `BASE` |
 | `tin-nhan-test.js` | Bấm mọi nút Zalo có tin viết sẵn: tin đọc như người nhắn (không nhãn, gạch đầu dòng, link), đủ điều học viên đã chọn. `IN=1` in hết tin (~20 giây) |
+| `cao-the-test.js` | Thẻ khóa ở trang Khóa học: chiều cao tối đa ở 4 cỡ màn, đủ mọi thành phần, bé không đè nút |
 | `da-mua-test.js` | Người đã mua đổi đầu ra, đổi VSTEP và APTIS: đủ hạn, thiếu, hết hạn, TOEIC mua riêng, mục tiêu chỉ đổi khi bấm nhận; khối mua thêm ở màn khách theo tới thanh toán |
 | `so-thang-test.js` | Màn kết quả tư vấn của khách: quét kỳ thi × đầu ra × trình độ × thời gian × giờ học; giờ trên nút = giờ dưới số tuần, tổng tuần chặng = số tuần, thanh tháng = câu dưới thanh = nút Mua = số gợi ý (kể cả khi trang Học phí còn nhớ số khác), kéo thì câu đổi theo, nút Về N tháng, không còn tiết kiệm / giá gạch. smoke-test tự gọi |
 | `pace-test.js` | Đo tốc độ học: chỉ tính thao tác thật, rời tab không tính, đứng yên bị loại, tải lại cộng tiếp, ghi mẫu khi học thật, nhắc làm vội / chậm ở một dạng, hệ số lộ trình, thẻ Tiến độ, trang admin Câu học viên hay vấp (số liệu thật, link cũ, số liệu mẫu khi chưa có dữ liệu) |
@@ -400,7 +401,7 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 
 - Chữ sửa trong admin (Hướng dẫn nhân sự › Sổ tay bằng ảnh › thẻ Sửa nội dung), xuất bản như nội dung khác.
 - **Ảnh không tự cập nhật.** Sau mỗi đợt đổi giao diện: `node scripts/guidebook/build.js` (cần server ở cổng 8765), kiểm dòng "không thấy", chạy smoke test, đẩy cả `huong-dan/` và `src/js/data/guidebook-shots.js`.
-- **Cảnh app trên các trang khách** (`assets/gioi-thieu/vd/*.mp4`, `.webp`) cũng không tự cập nhật: đổi màn học, lộ trình, thi thử, sổ câu sai thì chạy `node scripts/clip-khach.js` (tất cả) hoặc `node scripts/clip-khach.js be-cau` (một cảnh), cần server ở cổng 8765 và ffmpeg; xem lại ảnh chờ rồi đẩy cả `.mp4` lẫn `.webp`. Ảnh tĩnh ở trang Học thử: `node scripts/anh-khach.js` (tất cả) hoặc kèm tên ảnh.
+- **Cảnh app trên các trang khách** (`assets/gioi-thieu/vd/*.mp4`, `.webp`) cũng không tự cập nhật: đổi màn học, lộ trình, thi thử, sổ câu sai thì chạy `node scripts/clip-khach.js` (tất cả) hoặc `node scripts/clip-khach.js be-cau` (một cảnh), cần server ở cổng 8765 và ffmpeg; xem lại ảnh chờ rồi đẩy cả `.mp4` lẫn `.webp`. Ảnh tĩnh ở trang Học thử: `node scripts/anh-khach.js` (tất cả) hoặc kèm tên ảnh. Từ 23/12/2026 `anh-khach.js`, `clip-khach.js` ghi lúc chụp vào `assets/gioi-thieu/chup.json`; `dong-bo-test.js` báo khi màn đã sửa mà ảnh, clip còn cũ. Quay xong phải mở ảnh chờ ra xem: kịch bản cũ có thể bấm vào hộp thoại mới.
 - Khi đăng artifact app/admin phải kèm `huong-dan/img/*` (ảnh dùng trong trang sổ tay).
 
 Video giới thiệu (từ 22/12/2026): bộ dựng nằm ở repo web, `video/` và `scripts/video/`, tự quay lại cảnh bị đổi mỗi đêm từ `main` của repo này. Cách thêm video, sửa cảnh: `docs/video.md` của repo web. Bộ cũ `scripts/demo-video/` đã bỏ.
