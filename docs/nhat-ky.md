@@ -5,6 +5,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 ## 23/12/2026
 
 - **Khuyến nghị tốc độ:** app, web gợi ý tốc độ theo ngày thi và giờ học, nêu tổng số giờ của chương trình; chưa kịp thì nêu số giờ ít nhất mỗi ngày và nút nhận mức đó, quá gần ngày thi thì khuyên dời. Mỗi tốc độ có câu hợp với nhu cầu nào. Còn chờ ACA: chương trình Nhanh cân bằng hơn, đầu vào lớp cấp tốc B1. docs/02.
+- **Sắp thi thì gợi ý cấp tốc:** khi còn khoảng 2 tháng mà lớp cấp tốc vẫn kịp, app và web gợi ý Cấp tốc, kèm học phí, đầu vào, số giờ mỗi ngày, và nói rõ khi tự học vẫn kịp.
 - **Chương trình riêng từng tốc độ:** hộp xem, so sánh từng buổi trên app và web; admin có bảng chặng theo tốc độ, dán từ Excel. Chờ ACA gửi bản tính lại. docs/02.
 - Thêm tiếng báo đúng, sai ở mọi chỗ chấm từng câu, có công tắc tắt. docs/02.
 - Mục cuối buổi học đổi tên theo thứ có bên trong (Bài tập và tài liệu, không thì Tự đánh giá), còn bài chưa nộp thì không hiện đã xong. Bài video đếm đủ số câu. `docs/luong/bai-nop.md`.

@@ -57,7 +57,7 @@
     classPerWeek: 3, classWaitWeeks: 1, /* tuần chờ khai giảng: còn ít hơn thời gian lớp + số này thì không gợi ý lớp */
     /* Khả năng đạt (%), ước tính, không phải cam kết. Lý do chọn mặc định: docs/02.
        base: người tự học trên app, học đủ giờ app khuyến nghị, nhảy 1 bậc. Giờ có ít hơn giờ cần thì trừ dần (shortK), dư giờ thì cộng ít (extraK, tối đa extraMax). */
-    advMaxH: 2, advMinWeeks: 4, /* khuyến nghị (hội đồng 23/12/2026): app gợi ý thoải mái tới 2 giờ mỗi ngày, trên mức đó nói rõ là nặng; còn dưới 4 tuần cho một chặng thì khuyên dời ngày thi */
+    advMaxH: 2, advMinWeeks: 4, advRushWeeks: 8, /* khuyến nghị (hội đồng 23/12/2026): app gợi ý thoải mái tới 2 giờ mỗi ngày, trên mức đó nói rõ là nặng; còn dưới 4 tuần cho một chặng thì khuyên dời ngày thi */
     mHpdCap: 3, /* giờ/ngày tối đa dùng để tính số tháng gợi ý (không lấy số giờ quá cao học viên nhập) */
     noMock: ['TOEIC'], /* kỳ thi chưa có đề Thi thử trên app: không tính, không hứa phần luyện đề */
     odds: { base: 80, min: 25, max: 95, jump: 5, shortK: 55, extraK: 15, extraMax: 5, classBonus: 5, noDate: 1.1 },
@@ -92,8 +92,8 @@
       tight: 'Vừa kịp nếu bạn học {co} mỗi ngày', tightWhy: 'Với {co} mỗi ngày, bạn học xong sát ngày thi. Nếu tăng lên {can}, bạn sẽ có thêm thời gian để ôn.', tightEqWhy: 'Nếu học đều {co} mỗi ngày, bạn học xong ngay trước ngày thi và gần như không còn thời gian ôn.',
       late: 'Bạn cần học ít nhất {can} mỗi ngày để kịp thi',
       /* Khuyến nghị tốc độ và câu chưa kịp (A.goalSay, dùng chung app và web): {co} giờ đang chọn, {toithieu} giờ ít nhất, {con} tuần còn lại, {tuan} tuần cần học, {thang} tháng nên thi, {max} mức giờ cao nhất, {tong} tổng số giờ */
-      advTag: 'App gợi ý', advSug: 'App gợi ý bạn học tốc độ {ten}.', advFree: 'Bạn chưa có ngày thi nên cứ học chắc từ gốc.', advOk: 'Bạn đủ thời gian học hết chương trình này trước ngày thi.',
-      advTight: 'Bạn vừa kịp học hết chương trình này, nên học đều và hạn chế nghỉ.', advRush: 'Muốn có giáo viên kèm và luyện đề nhiều, bạn xem tốc độ {ten} nhé.', advFaster: 'Với {co} mỗi ngày, bạn không kịp học hết chương trình {thuong}.', advMore: 'Bạn cần học ít nhất {toithieu} mỗi ngày để học hết trước ngày thi.', advNeed: 'Tốc độ này cần đủ điểm đầu vào.', advNeedElse: 'Chưa đủ điểm thì bạn học {thuong}, ít nhất {toithieu} mỗi ngày.',
+      advTag: 'App gợi ý', advNear: 'Còn {con} tuần là thi, tốc độ này tập trung luyện đề và mẹo.', advHrs: 'Bạn cần học khoảng {toithieu} mỗi ngày.', advFee: 'Học phí lớp {hocphi}.', advIn: 'Lớp cần {dauvao}.', advKip: 'Nếu tự học {thuong}, bạn vẫn kịp.', advSug: 'App gợi ý bạn học tốc độ {ten}.', advFree: 'Bạn chưa có ngày thi nên cứ học chắc từ gốc.', advOk: 'Bạn đủ thời gian học hết chương trình này trước ngày thi.',
+      advTight: 'Bạn vừa kịp học hết chương trình này, nên học đều và hạn chế nghỉ.', advRush: 'Muốn có giáo viên kèm và luyện đề nhiều, bạn xem tốc độ {ten} nhé.', advFaster: 'Với {co} mỗi ngày, bạn không kịp học hết chương trình {thuong}.', advMore: 'Bạn cần học ít nhất {toithieu} mỗi ngày để học hết trước ngày thi.', advNeed: 'Tốc độ này cần đủ điểm đầu vào.', advNeedElse: 'Chưa đủ điểm đầu vào thì bạn học {thuong}, ít nhất {toithieu} mỗi ngày.',
       advOr: 'Hoặc bạn tự học {thuong}, ít nhất {toithieu} mỗi ngày.', advCls: 'Bạn hỏi tư vấn viên ngày khai giảng trước nhé.', advHeavy: 'Mức này khá nặng nếu bạn còn đi học, đi làm. Nếu dời được, bạn nên thi từ khoảng tháng {thang}.',
       advShort: 'Còn {con} tuần thì khó lên kịp {dau}. Nếu dời được, bạn nên thi từ khoảng tháng {thang}. Không dời được thì bạn hỏi tư vấn viên nên ôn phần nào trước.',
       advNone: 'Còn {con} tuần thì học {max} mỗi ngày cũng chưa hết chương trình. Nếu dời được, bạn nên thi từ khoảng tháng {thang}. Không dời được thì bạn hỏi tư vấn viên nên ôn phần nào trước.',
