@@ -776,7 +776,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     hwTitle: 'Bài Mentor giao',
     hwItem: '{dang} · {n} câu',
     hwBadge: '{n} bài Mentor giao chưa làm',
-    hwDue: 'Hạn {ngay}',
+    hwDue: 'Hạn {ngay}', hwLate: 'Quá hạn {ngay}',
     hwMsg: 'Lời dặn của Mentor: {loi}',
     hwGo: 'Làm bài',
     hwDone: 'Đã làm: đúng {r}/{n} câu',
