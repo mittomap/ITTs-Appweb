@@ -2,6 +2,10 @@
 
 Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi tiết ở đâu, còn dở gì. Repo công khai: không ghi mật khẩu, số điện thoại, đường dẫn Quản trị web. Nội dung lấy từ OLMS có nhật ký riêng: `docs/olms-nhat-ky.md`.
 
+## 23/12/2026
+
+- Mục cuối buổi học đổi tên theo thứ có bên trong (Bài tập và tài liệu, không thì Tự đánh giá), còn bài chưa nộp thì không hiện đã xong. Bài video đếm đủ số câu. `docs/luong/bai-nop.md`.
+
 ## 22/12/2026 (tới sáng 23/12)
 
 - **Cách bán:** app chỉ bán theo mục tiêu và số tháng (1 đến 12, thanh kéo). Khóa con gọi là chặng. Bỏ bảng lộ trình, tên Fast Track, Cấp tốc, Trọn bộ. Chuyển khoản QR, nhân viên bấm đã nhận tiền thì khóa mở. `docs/luong/ban-khoa.md`.

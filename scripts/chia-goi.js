@@ -23,13 +23,14 @@ const body = (fs2) => fs2.map((f) => `\n;/* ${f} */\n` + R(f)).join('\n');
 const hidden = (v) => `JSON.parse(${JSON.stringify(JSON.stringify(v))})`; /* chuỗi JSON: trình duyệt đọc nhanh hơn mã */
 
 /* ---------- Khung buổi học: tên, số buổi, phút, trọng tâm, tên phần, loại từng trang. Đủ để vẽ danh sách buổi, phần trăm, mở khóa, đếm câu sai */
+const TVM = require('../src/js/views/tvideo.js').main, tvN = (g) => { const M = TVM(g); return (g.segs || []).filter((x) => x && x.ask && M.has(x.id)).length || 1; }; /* số câu trên mạch chính, như A.tvCount */
 const S = {}, NAMES = {}; let main = null;
 const stub = (ss, isMain) => ss.map((s, si) => {
   const o = {}; Object.keys(s).forEach((x) => { if (!['parts', 'self'].includes(x)) o[x] = s[x]; });
   o.parts = (s.parts || []).map((p) => {
     const q = {}; Object.keys(p).forEach((x) => { if (!['pages', 'tips'].includes(x)) q[x] = p[x]; });
     /* loại trang; thêm dấu ! khi trang có tiếng (tính tiến độ kỹ năng Nghe); Buổi 1 khóa chính giữ thẻ từ (câu gõ thử ở trang Trải nghiệm của khách lấy từ đây) */
-    q.pages = (p.pages || []).map((g) => (isMain && !si && g.kind === 'cards' ? { kind: g.kind, items: g.items } : g.kind + (g.kind === 'passage' ? '#' + (g.qs || []).length : '') + (g.audio ? '!' : ''))); /* #n: số câu con, để đếm câu đúng (A.partTally) khớp trước và sau khi tải nội dung */
+    q.pages = (p.pages || []).map((g) => (isMain && !si && g.kind === 'cards' ? { kind: g.kind, items: g.items } : g.kind + (g.kind === 'passage' ? '#' + (g.qs || []).length : g.kind === 'tvideo' ? '#' + tvN(g) + (g.fast ? '~' : '') : '') + (g.audio ? '!' : ''))); /* #n: số câu con, để đếm câu đúng (A.partTally) khớp trước và sau khi tải nội dung */
     if ((p.pages || []).some((g) => g.kind === 'passage' && g.plain)) q.th = 1; /* có bài giảng: nút Sổ ngữ pháp hiện được trước khi tải nội dung */
     return q;
   });
@@ -48,7 +49,7 @@ A.sessionsArrive(c, v); })();\n`);
 const stubJs = `
 ;/* khung buổi học (scripts/chia-goi.js) */
 (function (A) {
-  const open = (a) => { a.forEach((s) => s.parts.forEach((p) => { p.pages = p.pages.map((k) => { if (typeof k !== 'string') return k; const m = k.match(/^(\\w+)(?:#(\\d+))?(!?)$/), o = { kind: m[1] }; if (m[2]) o.nq = +m[2]; if (m[3]) o.audio = 1; return o; }); })); Object.defineProperty(a, '__stub', { value: true }); return a; };
+  const open = (a) => { a.forEach((s) => s.parts.forEach((p) => { p.pages = p.pages.map((k) => { if (typeof k !== 'string') return k; const m = k.match(/^(\\w+)(?:#(\\d+))?(~?)(!?)$/), o = { kind: m[1] }; if (m[2]) o.nq = +m[2]; if (m[3]) o.fast = true; if (m[4]) o.audio = 1; return o; }); })); Object.defineProperty(a, '__stub', { value: true }); return a; };
   A.COURSE_SESSIONS = A.COURSE_SESSIONS || {};
   const D = ${hidden(S)}; Object.keys(D).forEach((k) => { A.COURSE_SESSIONS[k] = open(D[k]); });
   A.VSTEP_SESSIONS = open(${hidden(main)});

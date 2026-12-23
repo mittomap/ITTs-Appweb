@@ -136,7 +136,7 @@
     function topbar() {
       const p = pctAll();
       return `<header class="l-top">
-        <div class="l"><a class="ib" href="#/khoa-hoc/${CID}" aria-label="Quay lại khóa ${esc(CNAME)}">${icon.back()}</a><h1>Buổi ${S.no} - ${esc(S.title)}</h1><button type="button" class="l-ttl" data-act="navtoggle" data-tour-at="lesson-nav" aria-expanded="${navOpen}"><span><small>${L.part === NP ? 'Buổi ' + S.no : `Phần ${L.part + 1}${A.partType(part()) ? ' · ' + esc(A.partType(part())) : ''}`}</small><b>${esc(L.part === NP ? 'Tự đánh giá' : part().title || part().name)}</b></span>${DOWN}</button></div>
+        <div class="l"><a class="ib" href="#/khoa-hoc/${CID}" aria-label="Quay lại khóa ${esc(CNAME)}">${icon.back()}</a><h1>Buổi ${S.no} - ${esc(S.title)}</h1><button type="button" class="l-ttl" data-act="navtoggle" data-tour-at="lesson-nav" aria-expanded="${navOpen}"><span><small>${L.part === NP ? 'Buổi ' + S.no : `Phần ${L.part + 1}${A.partType(part()) ? ' · ' + esc(A.partType(part())) : ''}`}</small><b>${esc(L.part === NP ? endName() : part().title || part().name)}</b></span>${DOWN}</button></div>
         <div class="row" style="gap:12px">${A.tourBtn ? A.tourBtn() : ''}<div class="row" style="gap:12px" data-tour-at="lesson-notes">${(() => { const h = A.notesHas(S); return (h.vocab || h.grammar) && !(PH() && A.mistakes && A.mistakes.count(S)) /* điện thoại: có câu sai thì gộp vào một nút, sổ mở ra có đủ các thẻ */ ? `<button class="btn btn-sm b-o l-notes" data-notes="${S.id}:${h.vocab ? 'vocab' : 'grammar'}" aria-haspopup="dialog" aria-label="Mở ${h.vocab && h.grammar ? 'sổ tay' : h.vocab ? 'sổ từ vựng' : 'sổ ngữ pháp'}">${h.vocab ? icon.cards(16) : icon.book(16)}<span>${h.vocab && h.grammar ? 'Sổ tay' : h.vocab ? 'Sổ từ vựng' : 'Sổ ngữ pháp'}</span></button>` : ''; })()}${(() => { const w = A.mistakes ? A.mistakes.count(S) : 0; return w ? `<button class="btn btn-sm b-o l-notes l-wrong" data-notes="${S.id}:wrong" aria-haspopup="dialog" aria-label="Mở sổ tay của buổi, còn ${w} câu sai">${PH() ? `<b class="l-sai">${w} sai</b>` : `${icon.redo(16)}<span>Câu sai</span><i>${w}</i>`}</button>` : ''; })()}</div><div class="ring" style="--p:${p}"><span>${p}%</span></div><span style="font-size:15px;font-weight:500;color:var(--mute)">${answered()}/${A.sessionStats(S).total} hoạt động đã làm</span></div>
       </header>`;
     }
@@ -161,11 +161,11 @@
     }
     function partRow(s, si, pi) {
       const p = s.parts[pi], open = partOpen(s, si, pi), res = resOf(s, pi), n = p.pages.length;
-      const d = Object.keys(res).length, tl = A.partTally(p, (lessonOf(s).parts || {})[pi]), dung = tl.n ? ` · đúng ${tl.ok}/${tl.n} câu` : '', passed = scoreS(s, pi) >= PASS - EPS; /* res = lần tốt nhất (A.bestRes), kể cả trước khi làm lại cả phần */
+      const d = Object.keys(res).length, tl = A.partTally(p, (lessonOf(s).parts || {})[pi]), dung = tl.n ? ` · đúng ${tl.ok}/${tl.n} câu${tl.skip ? `, ${esc(UT('lsSkipN', '{n} câu chưa làm').replace('{n}', tl.skip))}` : ''}` : '', passed = scoreS(s, pi) >= PASS - EPS; /* res = lần tốt nhất (A.bestRes), kể cả trước khi làm lại cả phần */
       const cur = s.id === sid && pi === L.part;
       const state = !open ? 'locked' : passed ? 'passed' : d ? 'doing' : 'new';
       const dot = passed ? icon.check(16) : pi + 1;
-      const meta = !open ? `${icon.bulb(12)} ${esc(A.skipText('skipBadge', { prev: 'phần ' + pi }))}` : ((lessonOf(s).parts || {})[pi] || {}).top ? esc(((A.UI_TEXT || {}).rsSide || 'Đang làm lại · kết quả cũ {ok}/{n}').replace(/\{ok\}/g, tl.n ? tl.ok : d).replace(/\{n\}/g, tl.n || n)) : passed ? (d < n ? `Đã làm ${d}/${n}` : 'Đã xong') + dung : d ? `Đã làm ${d}/${n}${dung}` : `${soCauP(p)} · ${p.mins} phút`;
+      const meta = !open ? `${icon.bulb(12)} ${esc(A.skipText('skipBadge', { prev: 'phần ' + pi }))}` : ((lessonOf(s).parts || {})[pi] || {}).top ? esc(((A.UI_TEXT || {}).rsSide || 'Đang làm lại · kết quả cũ {ok}/{n}').replace(/\{ok\}/g, tl.n ? tl.ok : d).replace(/\{n\}/g, tl.n || n)) : passed ? (d < n ? `Đã làm ${d}/${n}${dung}` : tl.skip ? dung.replace(' · đúng', 'Đúng') : 'Đã xong' + dung) : d ? `Đã làm ${d}/${n}${dung}` : `${soCauP(p)} · ${p.mins} phút`;
       const attr = s.id === sid ? `data-part="${pi}"` : `data-goto="${s.id}:${pi}"`;
       return `<button class="l-item st-${state}" ${attr} aria-current="${cur ? 'page' : 'false'}" aria-label="Buổi ${s.no}, phần ${pi + 1}: ${esc(p.name)}. ${open ? (d + ' trên ' + n + ' hoạt động đã làm') : 'Chưa tới lượt, bấm để mở trước'}">
         <span class="dot">${dot}</span>
@@ -173,23 +173,33 @@
     }
     /* Mở trước buổi/phần chưa tới lượt: hỏi nhẹ (A.askSkip), đồng ý thì mở cả buổi đó (hoặc toàn bộ khóa) rồi đi tới */
     const skip = (id, what, prev, go) => A.askSkip({ s: what, prev }).then((r) => { if (!r) return; A.openSession(id, r === 'all'); A.toast(r === 'all' ? 'Đã mở toàn bộ buổi và phần' : 'Đã mở ' + what); go(); });
+    /* Mục cuối buổi: tên theo thứ buổi đó có (A.hw.name), không thì Tự đánh giá. Còn bài chưa nộp thì chưa có dấu tích, dù đã bấm Hoàn thành buổi học */
+    const endName = () => (A.hw && A.hw.name(S)) || UT('lsSelf', 'Tự đánh giá'), endGo = () => { const n = endName(); return n.charAt(0).toLowerCase() + n.slice(1); };
+    function endItem() {
+      const H = A.hw ? A.hw.nav(S) : null, open = unlocked(NP), left = !!(H && H.left), st = !open ? 'locked' : left ? 'left' : L.done ? 'passed' : 'new';
+      const m = !open ? `${icon.bulb(12)} ${esc(A.skipText('skipBadge', { prev: 'phần ' + NP }))}` : H ? `<span class="tag er-t-${H.c}">${esc(H.t)}</span>${!left && !L.done && (S.self || []).length ? esc(UT('lsEndSelf', 'Còn phần tự đánh giá')) : ''}` : esc(L.done ? UT('lsEndDone', 'Đã hoàn thành') : UT('lsEndNew', 'Sẵn sàng'));
+      return `<button class="l-item l-end st-${st}" data-part="${NP}" aria-current="${L.part === NP ? 'page' : 'false'}" ${open ? '' : 'aria-disabled="true"'}><span class="dot">${st === 'passed' ? icon.check(16) : H ? icon.clip(15) : icon.pen(14)}</span><span class="l-tx"><span class="part-k">${esc(UT('lsEndK', 'Cuối buổi'))}</span><span class="t"><b>${esc(endName())}</b></span><span class="m">${m}</span></span></button>`;
+    }
+    /* Đã xong buổi mà còn bài: nhắc một dòng cạnh nút sang buổi sau */
+    const endLeft = () => { const H = A.hw ? A.hw.nav(S) : null; return H && H.left ? `<p class="l-left">${esc(A.hw.tx('left', { x: H.t }))} <button type="button" class="link-btn" data-act="hwgo">${esc(A.hw.tx('leftGo'))}</button></p>` : ''; };
+    if (A.hw) A.hw.onNav = () => { if (!root || !root.isConnected) return; const n = root.querySelector('.l-end'), d = root.querySelector('[data-hwleft]'); if (n) n.outerHTML = endItem(); if (d) d.innerHTML = endLeft(); };
     function nav() {
       const sesHtml = SS.map((s, si) => {
         const open = A.sessionUnlocked(si, SS) || s.id === sid, st = A.sessionStats(s), pct = st.prog, exp = openSes.has(s.id) && open;
         const state = !open ? 'locked' : st.pct >= PASS - EPS ? 'passed' : st.started ? 'doing' : 'new';
         const total = s.parts.reduce((x, p) => x + p.pages.length, 0);
-        const selfOpen = s.id === sid ? unlocked(NP) : false;
+        const hwS = A.hw && open && (st.done || st.doneN >= st.total) && s.id !== sid ? A.hw.nav(s) : null; /* buổi khác đã học xong mà còn bài chưa nộp */
         return `<div class="ses${exp ? ' open' : ''}${s.id === sid ? ' here' : ''}">
           <button class="ses-h st-${state}" data-ses="${s.id}" aria-expanded="${exp}" ${open ? '' : 'aria-disabled="true"'}>
             <span class="pring ${state}" style="--p:${open ? pct : 0}"><span>${state === 'passed' ? icon.check(16) : pct + '%'}</span></span>
-            <span class="l-tx"><span class="k">Buổi ${s.no}${s.id === sid ? ' <em class="now-pill">Đang học</em>' : ''}</span><span class="t">${esc(s.title)}</span><span class="m">${s.parts.length} phần · ${total} hoạt động${fixedC ? '' : ` · ${s.mins} phút`}</span></span>
+            <span class="l-tx"><span class="k">Buổi ${s.no}${s.id === sid ? ' <em class="now-pill">Đang học</em>' : ''}</span><span class="t">${esc(s.title)}</span><span class="m">${s.parts.length} phần · ${total} hoạt động${fixedC ? '' : ` · ${s.mins} phút`}</span>${hwS && hwS.left ? `<span class="m"><span class="tag er-t-${hwS.c}">${esc(hwS.t)}</span></span>` : ''}</span>
             <span class="chev">${open ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>' : ''}</span></button>
           ${exp ? `<div class="parts">${s.parts.map((_, pi) => partRow(s, si, pi)).join('')}
-            ${s.id === sid ? `<button class="l-item st-${L.done ? 'passed' : selfOpen ? 'new' : 'locked'}" data-part="${NP}" aria-current="${L.part === NP ? 'page' : 'false'}" ${selfOpen ? '' : 'aria-disabled="true"'}><span class="dot">${L.done ? icon.check(16) : icon.pen(14)}</span><span class="l-tx"><span class="t"><b>Tự đánh giá</b> · cuối buổi</span><span class="m">${!selfOpen ? icon.bulb(12) + ' ' + esc(A.skipText('skipBadge', { prev: 'phần ' + NP })) : L.done ? 'Đã hoàn thành' : 'Sẵn sàng'}</span>${A.hw && A.hw.nav(s) ? `<span class="m" data-hwn="${s.id}">${esc(A.hw.nav(s))}</span>` : ''}</span></button>` : ''}</div>` : ''}
+            ${s.id === sid ? endItem() : ''}</div>` : ''}
         </div>`;
       }).join('');
       const up = UP.slice(0, 3).map((u) => `<div class="ses"><div class="ses-h st-locked" aria-disabled="true"><span class="pring locked"><span>${icon.lock(14)}</span></span><span class="l-tx"><span class="k">Buổi ${u.no} · Sắp mở</span><span class="t">${esc(u.title)}</span><span class="m">${esc(u.focus)}</span></span></div></div>`).join('') + (UP.length > 3 ? `<a class="l-more" href="#/khoa-hoc/${CID}">+ ${UP.length - 3} buổi nữa sắp mở · xem lộ trình</a>` : '');
-      const curName = L.part === NP ? 'Tự đánh giá' : `Phần ${L.part + 1}: ${part().name}`;
+      const curName = L.part === NP ? endName() : `Phần ${L.part + 1}: ${part().name}`;
       return `<nav class="l-nav${navOpen ? ' show' : ''}" data-tour-at="lesson-nav" aria-label="Nội dung khóa học">
         <div class="l-grip" role="separator" aria-orientation="vertical" aria-valuenow="320" aria-valuemin="0" aria-valuemax="560" tabindex="0" aria-label="Bấm để thu gọn hoặc mở mục lục, kéo để đổi độ rộng" title="Bấm để thu gọn/mở · kéo để đổi độ rộng"><i></i></div>
         <button class="l-toggle" data-act="navtoggle" aria-expanded="${navOpen}"><span><span class="k">Buổi ${S.no} › ${esc(curName)}</span><b>Nội dung khóa học</b></span><span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
@@ -449,7 +459,7 @@
         }
         /* Bài giảng video mới bỏ qua, chưa xem hết: chưa có danh hiệu, mời quay lại */
         const tvi = tvLeft(ps);
-        if (tvi >= 0) return head + `<div class="card quiz"><div class="end">${cam('think', 96)}<h3>${esc(UT('tvLeftT', 'Bạn chưa xem hết bài giảng'))}</h3><p class="muted">${esc(UT('tvLeftX', 'App đã nhớ chỗ bạn đang xem. Xem hết rồi phần này mới được tính.'))}</p><div class="chips done-acts"><button class="btn b-r" data-act="tvback" data-i="${tvi}">${esc(UT('tvLeftGo', 'Xem tiếp bài giảng'))}</button><button class="btn b-o" data-act="nextpart">${esc(A.skipText('skipBtn', { s: last ? 'Tự đánh giá' : 'phần tiếp' }))}</button></div></div></div>`;
+        if (tvi >= 0) return head + `<div class="card quiz"><div class="end">${cam('think', 96)}<h3>${esc(UT('tvLeftT', 'Bạn chưa xem hết bài giảng'))}</h3><p class="muted">${esc(UT('tvLeftX', 'App đã nhớ chỗ bạn đang xem. Xem hết rồi phần này mới được tính.'))}</p><div class="chips done-acts"><button class="btn b-r" data-act="tvback" data-i="${tvi}">${esc(UT('tvLeftGo', 'Xem tiếp bài giảng'))}</button><button class="btn b-o" data-act="nextpart">${esc(A.skipText('skipBtn', { s: last ? endGo() : 'phần tiếp' }))}</button></div></div></div>`;
         /* Danh hiệu: chỉ khi đạt mốc và chưa từng nhận danh hiệu này (lưu ở store.lsRank kèm phần đã nhận, để vẽ lại màn vẫn còn) */
         const rk = A.lessonRank(rate), key = sid + ':' + L.part, had = (store.get().lsRank = store.get().lsRank || {}), isNew = pass && !t.todo && t.n > 0 && (!had[rk.title] || had[rk.title] === key);
         if (isNew && !had[rk.title]) { had[rk.title] = key; store.save(); }
@@ -459,7 +469,7 @@
         const F1 = dau && ps.first, yeu = F1 && F1[0] / F1[1] < .5, duoi = yeu ? A.lowerCourse(CID) : null, sai = Math.max(0, bad - chuaLam);
         const say = t.todo ? UT('lsTodoX', 'Bạn làm nốt để biết mình nắm phần này tới đâu nhé.') : dau ? (yeu ? (duoi ? UT('lsDauYeu', 'Đây là mức bạn đang có. Bạn xem qua khóa {khoa} trước thì học khóa này đỡ hụt hơn.').replace('{khoa}', A.courseName(duoi)) : UT('lsDauYeu0', 'Đây là mức bạn đang có. Bạn học chậm các buổi đầu và xem kỹ lời giải nhé.')) : UT('lsDau', 'Đây là mức bạn đang có. Học hết khóa, bạn so lại để thấy mình tiến tới đâu.')) : !t.n ? UT('lsSelfDone', 'Phần này bạn tự chấm nên app không tính câu đúng, sai.') : !bad ? '' : !sai ? UT('lsBoDung', 'Các câu đã làm đều đúng. Còn {n} câu chưa làm.').replace('{n}', chuaLam) : pass || passB ? UT('lsSome', 'Bạn đạt mốc rồi. Vẫn còn {n} câu sai, làm lại cho chắc nhé.').replace('{n}', sai) : UT('lsNeed', 'Bạn nên làm đúng từ {pct}% rồi hãy sang phần sau. Muốn học tiếp ngay cũng được.').replace('{be}', A.bName ? A.bName() : 'Bé').replace('{pct}', A.passPct());
         const title = t.todo ? esc(UT('lsTodo', 'Bạn còn {n} hoạt động chưa làm').replace('{n}', t.todo)) : t.n ? dung(t) : esc(UT('lsPartDone', 'Bạn đã làm xong phần này'));
-        const nextB = (cls) => `<button class="btn ${cls}" data-act="nextpart">${last ? 'Sang Tự đánh giá' : 'Sang phần ' + (L.part + 2)}</button>`;
+        const nextB = (cls) => `<button class="btn ${cls}" data-act="nextpart">${last ? 'Sang ' + esc(endGo()) : 'Sang phần ' + (L.part + 2)}</button>`;
         const redoB = (cls) => (bad ? `<button class="btn ${cls}" data-act="redo">${icon.redo(16)} ${esc(!chuaLam ? UT('lsRedoN', 'Làm lại {n} câu sai').replace('{n}', sai) : !sai ? UT('lsRedoBo', 'Làm nốt {n} câu').replace('{n}', chuaLam) : UT('lsRedoCa', 'Làm {n} câu sai và chưa làm').replace('{n}', bad))}</button>` : '');
         const main = t.todo ? 'todo' : pass || !bad || dau ? 'next' : 'redo', phuT = main === 'next' ? redoB('b-o') : nextB('b-o'); /* một nút chính, một nút phụ, còn lại là chữ nhẹ */
         return head + `<div class="card quiz"><div class="end">${cam(t.todo || (dau && yeu) ? 'think' : pass ? (bad ? 'happy' : 'win') : rate >= 0.5 ? 'think' : 'sad', 96)}<h3>${title}</h3>${t.todo && t.n ? `<p>${dung(t)}${t.skip ? '' : ' đã làm'}.</p>` : ''}
@@ -535,16 +545,17 @@
       const st = A.sessionStats(S), si = SS.indexOf(S), nx = SS[si + 1], nxOn = nx && (!A.sessionOpen || A.sessionOpen(CID, nx.id));
       const xp = S.parts.reduce((s, _, i) => s + PS(i).xp + (PS(i).xpOld || 0), 0); /* xpOld: XP các lần trước khi làm lại cả phần */
       const wn = A.mistakes ? A.mistakes.count(S) : 0;
-      return `<div class="exh"><span class="tag up" style="background:var(--pur);color:#fff">Cuối buổi</span><b>Tự đánh giá</b></div>
+      return `<div class="exh"><span class="tag up" style="background:var(--pur);color:#fff">${esc(UT('lsEndK', 'Cuối buổi'))}</span><b>${esc(endName())}</b></div>
+        ${A.hw ? A.hw.card(S) : ''}
         ${wn ? `<div class="card ws-nudge"><span class="ico">${icon.redo(20)}</span><div><b>Bạn còn ${wn} câu sai trong buổi này</b><p class="muted">Bạn xem lại đáp án và giải thích, rồi làm lại cho chắc trước khi sang buổi mới.</p></div><button class="btn b-o" data-notes="${S.id}:wrong" aria-haspopup="dialog">Làm lại câu sai</button></div>` : ''}
         <div class="card pad stack">
           <div class="chips" style="justify-content:flex-start"><span>Đã làm ${st.doneN}/${st.total} hoạt động</span>${st.qN ? `<span>Đúng ${st.qOk}/${st.qN} câu</span>` : ''}<span style="color:#9A5B00;background:#FFF4E0">+${xp} XP trong buổi</span>${S.parts.map((p, i) => `<span class="${PS(i).done || PS(i).topDone ? 't-grn' : ''}" style="${PS(i).done || PS(i).topDone ? 'background:var(--grnT);color:var(--grnI)' : ''}">${i + 1}. ${esc(A.partType(p) || p.title || p.name)}</span>`).join('')}</div>
+          ${A.hw && A.hw.name(S) && S.self.length ? `<h3 class="pg-h3">${esc(UT('lsSelf', 'Tự đánh giá'))}</h3>` : ''}
           <div class="self-list" role="list">${S.self.map((r, i) => `<div class="self-row${L.self[i] === 0 ? ' unsure' : ''}" role="listitem"><p class="self-q">${esc(r[0])}</p><div class="sh-seg self-seg" role="radiogroup" aria-label="Tự đánh giá: ${esc(r[0])}">${[[1, A.rule('selfYes')], [0, A.rule('selfNo')]].map((o) => `<button type="button" role="radio" data-self="${i}:${o[0]}" aria-checked="${L.self[i] === o[0]}">${L.self[i] === o[0] ? icon.check(14) : ''}${esc(o[1])}</button>`).join('')}</div>${r[1] ? `<p class="self-tip">${icon.bulb(14)}<span><b>${esc(A.rule('selfTip'))}</b> ${esc(r[1])}</span></p>` : ''}</div>`).join('')}</div>
         </div>
-        ${A.hw ? A.hw.card(S) : ''}
         <div class="card pad stack ask-teacher"><b>${esc(A.mq.tx('selfTitle'))}</b><p class="muted" style="font-size:14px">${esc(A.mq.tx('selfText', { btn: A.mq.cfg().qBtn || '' }))}</p>
           <div class="row"><button class="btn b-o ask-btn" data-act="askmentor" data-tour-at="ask-mentor-self">${icon.chat(16)} ${esc(A.mq.tx('selfBtn'))}</button>${L.done ? '' : '<button class="btn b-r" data-act="finish">Hoàn thành buổi học</button>'}</div></div>
-        ${L.done ? `<div class="card pad ses-next"><b>${icon.check(18)} ${esc(UT('lsSesDone', 'Bạn đã hoàn thành Buổi {n}').replace('{n}', S.no))}</b><div class="row"><a class="btn b-o" href="#/">${esc(UT('lsHome', 'Về Trang chủ'))}</a>${nxOn ? `<a class="btn b-r" href="${A.url.lesson(nx.id)}">Sang Buổi ${nx.no}</a>` : `<a class="btn b-r" href="#/khoa-hoc/${CID}">${esc(UT('lsToCourse', 'Xem các buổi của khóa'))}</a>`}</div></div>` : ''}`;
+        ${L.done ? `<div class="card pad ses-next"><div><b>${icon.check(18)} ${esc(UT('lsSesDone', 'Bạn đã hoàn thành Buổi {n}').replace('{n}', S.no))}</b><div data-hwleft>${endLeft()}</div></div><div class="row"><a class="btn b-o" href="#/">${esc(UT('lsHome', 'Về Trang chủ'))}</a>${nxOn ? `<a class="btn b-r" href="${A.url.lesson(nx.id)}">Sang Buổi ${nx.no}</a>` : `<a class="btn b-r" href="#/khoa-hoc/${CID}">${esc(UT('lsToCourse', 'Xem các buổi của khóa'))}</a>`}</div></div>` : ''}`;
     }
 
     /* ---------- hành động ---------- */
@@ -559,7 +570,7 @@
       /* Đếm theo câu (A.partTally): số câu đúng, câu nào sai, hoạt động tự chấm. Đang làm lại riêng câu sai thì gộp với các câu đã đúng từ trước */
       const F = full(), pq = !soft && q.kind !== 'passage' && A.qt.owns(q.kind) ? A.qt.partial(q, QX()) : null, idx = q._o || (q.qs || []).map((_, i) => i), trong = (k) => !A.qt.filled(q.qs[k], QX().sub[k]) && !A.qt.done(q.qs[k], QX().sub[k]), P = q.kind === 'passage' && !soft, saiCu = q._o ? ((ps.qw || {})[ps.qi] || []).slice() : [], con = (k) => trong(k) && saiCu.includes(idx[k]), moi = P && idx.some((_, k) => !A.qt.grade(q.qs[k], QX().sub[k]) && !trong(k)), bad = P ? idx.filter((_, k) => con(k) || (!A.qt.grade(q.qs[k], QX().sub[k]) && !trong(k))) : [], bo = P ? idx.filter((_, k) => trong(k) && !con(k)).concat(q._o && (ps.qb || {})[ps.qi] ? ps.qb[ps.qi].filter((i) => !q._o.includes(i)) : []).sort((a, b) => a - b) : []; /* con: câu sai từ lượt trước mà lượt làm lại này để trống thì vẫn là câu sai. bo: câu để trống, đếm riêng là chưa làm, không vào Sổ câu sai, không trừ tim */
       ['qn', 'qw', 'qb', 'sf'].forEach((k) => { ps[k] = ps[k] || {}; delete ps[k][ps.qi]; });
-      if (soft) ps.sf[ps.qi] = 1; else ps.qn[ps.qi] = q.kind === 'passage' ? [F.qs.length - bad.length - bo.length, F.qs.length] : q.kind === 'tvideo' && pq && pq.total ? [pq.right, pq.total] : [right ? 1 : 0, 1];
+      if (soft) ps.sf[ps.qi] = 1; else ps.qn[ps.qi] = q.kind === 'passage' ? [F.qs.length - bad.length - bo.length, F.qs.length] : q.kind === 'tvideo' && pq && pq.total + (pq.skip || 0) ? [pq.right, pq.total] : [right ? 1 : 0, 1];
       if (bad.length) ps.qw[ps.qi] = bad;
       if (bo.length) ps.qb[ps.qi] = bo; G.bo = P ? q.qs.filter((_, k) => trong(k)).length : 0;
       let g = G; /* làm lại riêng câu sai: ghép với các câu đã đúng trước đó, để sổ câu sai và lần mở lại đều đủ cả bài */
@@ -611,7 +622,7 @@
     }
     const endRedo = () => { L.redoQ = null; L.redoN = 0; L.redoAt = 0; store.save(); };
     /* Hoạt động còn câu sai (kể cả bài nhiều câu đã đạt mốc). Hoạt động chưa làm không tính là sai */
-    const wrongOf = (ps, T) => Array.from({ length: T }, (x, i) => i).filter((i) => ps.res[i] === false || (ps.qn && ps.qn[i] && ps.res[i] != null && ps.qn[i][0] < ps.qn[i][1]));
+    const wrongOf = (ps, T) => Array.from({ length: T }, (x, i) => i).filter((i) => ps.res[i] === false || (ps.qn && ps.qn[i] && ps.res[i] != null && ((z) => z[0] < z[1])(A.qnOf(part().pages[i], ps.qn[i]))));
     /* Sang hoạt động khác: đầu thẻ câu hỏi (kèm dòng mẹo) nằm ngay dưới thanh trên cùng */
     function goTop() {
       const c = root.querySelector('.card.quiz'), z = A.zf ? A.zf() : 1, h = root.querySelector('.l-top'), off = (h ? h.getBoundingClientRect().height : 0) + 8; if (!c) return window.scrollTo(0, 0);
@@ -730,7 +741,8 @@
         if (d.jump) { const [pi, gi] = d.jump.split(':').map(Number); if (!unlocked(pi)) return lockedMsg(pi); goPart(pi); go(gi); return draw(); }
         if (d.self) { const [i, v] = d.self.split(':').map(Number); L.self[i] = L.self[i] === v ? null : v; store.save(); return draw(); }
         if (L.part === NP) {
-          if (d.act === 'askmentor') { A.mentorAsk({ where: `Buổi ${S.no} · ${S.title || ''} · Tự đánh giá`.replace(' ·  ·', ' ·'), title: A.mq.tx('selfBtn') }); return; }
+          if (d.act === 'askmentor') { A.mentorAsk({ where: `Buổi ${S.no} · ${S.title || ''} · Cuối buổi`.replace(' ·  ·', ' ·'), title: A.mq.tx('selfBtn') }); return; }
+          if (d.act === 'hwgo') { const x = document.getElementById('hw-box'), h = x && (x.querySelector('.hw-task') || x); if (h) h.scrollIntoView({ block: 'center' }); return; }
           if (d.act === 'finish') {
             if (!L.done) { L.done = true; store.addXP(A.xpRule('session')); if (A.buddyEvent) A.buddyEvent('sessionDone'); A.toast('Hoàn thành buổi ' + S.no + '! +20 XP'); } else A.toast('Đã lưu tự đánh giá');
             store.save(); draw(); { const x = root.querySelector('.ses-next'); if (x) x.scrollIntoView({ block: 'center' }); }

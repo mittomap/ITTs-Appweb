@@ -518,6 +518,17 @@ button.ses-h:hover{background:var(--soft2)}
 .parts .l-item .dot{width:26px;height:26px;border-radius:8px;font-size:12px}
 .parts .l-item .t{font-size:13.5px}
 .parts .l-item[aria-current=page]{box-shadow:none}
+/* Mục cuối buổi (bài tập, tài liệu, tự đánh giá): ô nền riêng tách khỏi các phần học; còn bài chưa nộp thì nền vàng nhạt, chưa có dấu tích */
+.parts .l-end{margin:8px 0 4px 12px;width:calc(100% - 12px);padding:10px 12px;border-radius:12px;background:var(--soft2)}
+.parts .l-end::before{left:-12px;width:12px;top:26px}
+.parts .l-end[aria-current=page]{border-radius:12px;background:var(--acT)}
+.parts .l-end.st-left:not([aria-current=page]){background:var(--ambT)}
+.parts .l-end.st-left:not([aria-current=page]) .dot{color:var(--amb);background:var(--card);box-shadow:none}
+.parts .l-end.st-left:not([aria-current=page]) .tag{background:var(--card)}
+.parts .l-end .m{flex-wrap:wrap;margin-top:4px;gap:4px 8px}
+.l-left{margin:2px 0 0;font-size:15px;color:var(--ink2)}
+.l-left .link-btn{min-height:44px;padding:0 4px;border:0;background:none;font:inherit;font-weight:600;color:var(--acI);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sess .tx .sess-hw{align-self:flex-start;margin-top:4px}
 .part-k{font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--mute)}
 
 /* ---------- Gọn màn hình: thẻ bài học nằm trong màn đầu ---------- */

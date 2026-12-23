@@ -120,7 +120,7 @@
           I('Speaking, Writing', 'Speaking có chỗ soạn bài trước khi nói (không bắt buộc, không tính giờ), có đồng hồ, ghi âm nếu trình duyệt cho phép, tự chấm theo tiêu chí. Writing đếm số từ, có bài mẫu và tiêu chí tự chấm.', '')
         ], 'Nếu đọc giải thích mà vẫn chưa hiểu, bạn bấm Hỏi Mentor câu này ở góc câu hỏi.', '#/khoa-hoc/vstep-b1/buoi-4'),
       P(H, 'Khóa học và buổi học', 'bai-thay-giao', 'Tài liệu thầy gửi, bài thầy giao',
-        'Nếu buổi học có tài liệu hoặc bài làm thêm, bạn sẽ thấy ở trang cuối buổi, dưới phần tự đánh giá.', [
+        'Buổi học có bài thầy giao hoặc tài liệu thì mục cuối cùng của buổi tên là Bài tập và tài liệu. Nhãn ở mục đó báo bạn còn mấy bài chưa nộp.', [
           I('Tài liệu thầy gửi', 'Bạn bấm Mở tài liệu để xem. Sau khi mở, nhãn đổi thành Đã nhận.', 'css:#hw-box .hw-g'),
           I('Trạng thái bài', 'Bài có thể ở một trong bốn trạng thái là Chưa nộp, Đã nộp chờ chấm, Đã chấm điểm hoặc Cần nộp lại.', 'css:#hw-box .hw-h .tag'),
           I('Bài làm', 'Bạn viết thẳng vào ô, dán link, hoặc chọn tối đa 3 ảnh chụp bài viết tay.', 'css:#hw-box textarea'),
