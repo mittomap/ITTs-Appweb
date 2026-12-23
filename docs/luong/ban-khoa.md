@@ -66,7 +66,7 @@ Lập 22/12/2026 sau lần sót popup Mua thêm còn nút 1/3/6/12 tháng. Đổ
 | 2 | Tính gói, giá | `goal-calc.js` `plansFor`, `A.goalMonthPrice`; `account.js` `A.monthPlan` | mo:1..mMax; Early bird qua `A.earlyBundle` | Bài kiểm tra trình độ: chọn đề `A.goalTestSets`, xếp bậc `A.goalTestLevel`, chung cho hai màn của app và popup trên web (22/12/2026). Web chuyển khách sang app kèm câu đã trả lời: `?ky=&dau=&nen=&tuan=&gio=` (cuối `guest.js`) |
 | 3 | Popup Mua thêm, tab Gói app | `account.js` `A.showShop` → `moPick` | thanh trượt `A.glSlider('shm')` 1..mMax + giá mỗi tháng, câu `A.moFit` (vừa / thiếu / dư so với lộ trình); không % tiết kiệm (docs/10 mục 46) |
 | 4 | Popup Mua thêm, tab Mentor, Module | `account.js` `A.showShop` (`A.MENTOR`, `A.MENTOR_MONTHLY`, `A.MODULES`) | không nhắc Trọn bộ / Khóa lẻ |
-| 5 | Popup Mua thêm, lựa chọn Được tư vấn trước | `account.js` `cOpt`, `cForm`, `A.zaloGo` | mở Zalo + chép tóm tắt (CONSULT.mode zalo) |
+| 5 | Popup Mua thêm, lựa chọn Được tư vấn trước | `account.js` `cOpt`, `cForm`, `A.zaloGo` | khung tin viết sẵn (`A.zaloMsg`, docs/02 mục Tin nhắn gửi tư vấn viên) rồi mở Zalo |
 | 6 | Trang thanh toán, bước chọn gói | `views/checkout.js` `A.checkout` (nhánh `/^mo:/`) | thanh trượt `A.glSlider('cos')` + câu `A.moFit`; giá gạch chỉ khi Early bird |
 | 7 | Tính tiền đơn | `views/checkout.js` `A.orderCalc` | mo: không trừ tiền khóa cũ; Early bird theo % |
 | 8 | Giỏ hàng `#/gio-hang` | `views/checkout.js` `A.views.cart`, `cartRow` | bán theo tháng không thêm vào giỏ (đi qua trang chọn lộ trình) |

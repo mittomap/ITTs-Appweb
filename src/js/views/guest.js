@@ -25,16 +25,9 @@
   const cam = (m, z) => (A.buddyArt ? A.buddyArt(m || 'hi', z || 44) : '');
 
   /* ---------- Nút tư vấn: mở Zalo kèm tóm tắt lựa chọn (anh 22/12/2026). Bản chung A.zaloGo (account.js) hiện khung tóm tắt trước khi mở Zalo.
-     Tóm tắt chỉ ghi điều khách đã tự chọn ("Mình đã chọn:"), phần app tính ra để riêng ("App gợi ý:"). */
+     Tin chỉ kể điều khách đã tự chọn, phần app tính ra nói rõ là "app gợi ý". */
   A.zaloNo = () => String((A.CONTACT || {}).zalo || '').replace(/\D/g, '');
-  A.zaloAsk = (sum, topic) => {
-    const lines = String(sum || '').split('\n').filter(Boolean);
-    if (A.zaloGo) return A.zaloGo(topic || U('zaloTopic', 'lộ trình học'), lines);
-    const z = A.zaloNo(), txt = U('zaloIntro', 'Chào The Tutors, mình cần tư vấn thêm:') + '\n' + lines.join('\n');
-    const done = () => { if (A.toast) A.toast(U('zaloCopied', 'App đã chép sẵn các lựa chọn của bạn. Bạn dán vào khung chat Zalo rồi gửi nhé.')); };
-    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => {}); else done(); } catch (e) { /* bỏ qua */ }
-    if (z) window.open('https://zalo.me/' + z, '_blank', 'noopener');
-  };
+  A.zaloAsk = (z) => A.zaloGo(z.topic || U('zaloTopic', 'lộ trình học'), z.lines || [], '', { ask: z.ask });
 
   /* ---------- Bài kiểm tra ngắn (làm ngay trong bước Trình độ) ---------- */
   const TKEY = 'itts-gf-test';
@@ -169,21 +162,17 @@
     if (b.dataset.gxbuy) { const ex = box ? box.dataset.ex : '', XB = state(), RB = XB.ex === ex && XB.goal && XB.now ? runOf(XB) : null, cid = (RB && RB.ok && RB.courses.length && RB.courses[0].id) || (A.pathOf ? A.pathOf(ex) : [])[0]; /* chặng đầu của lộ trình khách vừa chọn (vòng chấm 2: chọn B1 lên B2 mà địa chỉ là aptis-a2) */ if (cid && A.checkout) A.checkout({ items: [{ cid, plan: 'mo:' + b.dataset.gxbuy }] }); return false; }
     return undefined; };
 
-  /* Tóm tắt gửi kèm Zalo: "Mình đã chọn" (chỉ điều khách đã tự bấm chọn) và "App gợi ý" (phần app tính ra) */
+  /* Tin gửi tư vấn viên (A.zaloMsg ghép câu): chỉ kể điều khách đã tự bấm chọn, phần app tính ra ghi "app gợi ý" */
   function summary(X) {
-    const mine = [], sug = [];
-    if (!X.ex) mine.push(U('zsExamNo', 'Kỳ thi: mình chưa rõ, nhờ tư vấn giúp nên thi gì'));
-    else {
-      mine.push(U('zsExam', 'Kỳ thi: {v}', { v: X.ex }));
-      if (X.f.goal && X.goal) mine.push(U('zsGoal', 'Mức cần đạt: {v}', { v: X.goal }));
-      if (X.when !== '') mine.push(U('zsWhen', 'Thời gian cần có chứng chỉ: {v}', { v: lbl(WHEN(), X.when) }));
-      if (X.now) mine.push(U('zsNow', 'Trình độ hiện tại: {v}', { v: lbl(X.LD, X.now) + (X.S.nowMode === 'test' && X.f.score ? ' (bài kiểm tra ngắn, đúng ' + X.f.score + ' câu)' : ' (mình tự đánh giá)') }));
-      if (X.hpd) mine.push(U('zsHpd', 'Mỗi ngày học được: {v}', { v: hpdLbl(X.hpd) }));
-      if (X.goal && X.now) { const R = runOf(X);
-        if (R.ok && R.courses.length) { sug.push(U('zsLegs', 'Các chặng: {chang}', { chang: [...new Set(R.courses.map((c) => c.id))].map((id) => stg(id)).join(', ') })); if (X.hpd && !R.cls) sug.push(U('zsWeeks', 'Khoảng {tuan} tuần', { tuan: R.ownW || R.weeks })); /* cùng số tuần trên màn */ }
-        const box = document.querySelector('.gx-mo'); if (box && box.dataset.ex === X.ex) { const m = moGet(X.ex, +box.dataset.gm || 0, box.dataset.sig), P = A.monthPlan && A.monthPlan(m, X.ex); if (P) mine.push(U('zsMo', 'Đang xem gói {thang} tháng, {gia}', { thang: m, gia: A.money(P.price) })); } }
-    }
-    return [U('zaloMine', 'Mình đã chọn:')].concat(mine.map((x) => '- ' + x)).concat(sug.length ? [U('zaloSug', 'App gợi ý:')].concat(sug.map((x) => '- ' + x)) : []).join('\n');
+    if (!X.ex) return { ask: U('zsExamNo', 'mình chưa biết nên thi gì') };
+    const L = [], now = lbl(X.LD, X.now);
+    if (X.when !== '') L.push('+' + (X.when === 'none' ? U('zsWhenNo', 'chưa có ngày thi') : U('zsWhen', 'cần có chứng chỉ trong {v}', { v: lbl(WHEN(), X.when).replace(/^Trong /, '') })));
+    if (X.now) L.push(U('zsNow', 'hiện mình {v}', { v: A.lowF(now) }) + (X.S.nowMode === 'test' && X.f.score ? ' ' + U('zsTest', '(bài kiểm tra trên app đúng {d} câu)', { d: X.f.score }) : ''));
+    if (X.hpd) L.push((X.now ? '+' : 'mình ') + U('zsHpd', 'mỗi ngày học được khoảng {v}', { v: hpdLbl(X.hpd) }));
+    if (X.goal && X.now) { const R = runOf(X);
+      if (R.ok && R.courses.length) { L.push(U('zsLegs', 'app gợi ý mình học chặng {chang}', { chang: [...new Set(R.courses.map((c) => c.id))].map((id) => stg(id)).join(', ') })); if (X.hpd && !R.cls) L.push('+' + U('zsWeeks', 'khoảng {tuan} tuần', { tuan: R.ownW || R.weeks })); /* cùng số tuần trên màn */ }
+      const box = document.querySelector('.gx-mo'); if (box && box.dataset.ex === X.ex) { const m = moGet(X.ex, +box.dataset.gm || 0, box.dataset.sig), P = A.monthPlan && A.monthPlan(m, X.ex); if (P) L.push(U('zsMo', 'mình đang xem gói {thang} tháng, giá {gia}', { thang: m, gia: A.money(P.price) })); } }
+    return { ask: U('zsExam', 'mình muốn thi {v}', { v: X.ex + (X.f.goal && X.goal ? ' ' + X.goal : '') }), lines: L };
   }
 
   /* ---------- Màn kết quả ---------- */
@@ -316,7 +305,7 @@
       <div class="gx-demo">${cam('ok', 64)}<div><b>${esc(U('tryOpenLink', 'Xem app của một bạn đang học'))}</b><span>${esc(U('tryOpenS', 'Tiến độ, bài hôm nay, Hỏi Mentor. Không cần tài khoản.'))}</span></div>${tryOk ? `<button type="button" class="btn b-r gx-solid" data-trystart>${esc(U('tryCardBtn', 'Xem thử'))}</button>` : `<a class="btn b-r gx-solid" href="#/hoc-thu">${esc(U('gxSkipTry', 'Học thử ngay'))}</a>`}</div></div></section>`;
     /* Ai soạn bài: giáo viên thật (ảnh, tên, thành tích lấy từ web giới thiệu, sửa chữ ở admin gxGv*); không đặt số học viên, điểm, lời khen */
     const GV = [["nguyen-le-minh-chi", "Nguyễn Lê Minh Chí", "CEO & Founder IELTS The Tutors", "8.0 IELTS Overall"], ["nguyen-thi-ngoc-huyen", "Nguyễn Thị Ngọc Huyền", "Giáo viên tại IELTS The Tutors", "8.0 IELTS Listening"], ["le-trong-tin", "Lê Trọng Tín", "Giáo viên tại IELTS The Tutors", "8.0 IELTS Overall"], ["le-thuy-nguyen", "Lê Thuỷ Nguyên", "Cố vấn học tập", "8.5 IELTS Listening"]];
-    const teamS = `<section class="gx-team gx-bleed" aria-labelledby="gx-team-h"><div class="gx-in"><h2 id="gx-team-h" class="gx-h2">${esc(U('gxTeamH', 'Ai soạn bài trong app'))}</h2><p class="gx-tsub">${esc(U('gxTeamS', 'Bài học, đề luyện do đội ngũ giáo viên IELTS The Tutors soạn.'))}</p>
+    const teamS = `<section class="gx-team gx-bleed" aria-labelledby="gx-team-h"><div class="gx-in"><h2 id="gx-team-h" class="gx-h2">${esc(U('gxTeamH', 'Ai soạn bài trong app'))}</h2><p class="gx-tsub">${esc(U('gxTeamS', 'Bài học, đề luyện do đội ngũ IELTS The Tutors biên soạn.'))}</p>
       <div class="gx-tms">${GV.map(([f, n, i, x], k) => `<figure class="gx-tm"><img src="assets/gioi-thieu/gv/gv-${f}.webp" alt="" loading="lazy" width="96" height="96"><figcaption><b>${esc(U('gxGv' + (k + 1) + 'N', n))}</b><span>${esc(U('gxGv' + (k + 1) + 'I', i))}</span><span class="tag t-red">${esc(U('gxGv' + (k + 1) + 'F', x))}</span></figcaption></figure>`).join('')}</div></div></section>`;
     setTimeout(gxClipWatch, 0);
     return `<section class="gx-open gx-bleed${done ? ' is-done' : ''}" aria-labelledby="gx-open-h"><div class="gx-in gx-og">
@@ -482,7 +471,7 @@
     onClick(b) {
       if (b.dataset.gtex) { A.setGuestExam(b.dataset.gtex); return true; }
       if (b.hasAttribute('data-gzalo')) { const ex = A.guestExam ? A.guestExam() : '', box = document.querySelector('.gx-mo'), m = box ? moGet(box.dataset.ex, +box.dataset.gm || 0, box.dataset.sig) : 0, P = m && A.monthPlan ? A.monthPlan(m, box.dataset.ex) : null;
-        A.zaloAsk([U('zaloMine', 'Mình đã chọn:'), '- ' + U('zsCat', 'Đang xem học phí {kythi}', { kythi: box ? box.dataset.ex : ex }), P ? '- ' + U('zsMo', 'Đang xem gói {thang} tháng, {gia}', { thang: m, gia: A.money(P.price) }) : ''].filter(Boolean).join('\n'), U('gxFeeT', 'Học phí')); return false; }
+A.zaloAsk({ topic: U('zsCat', 'học phí {kythi}', { kythi: box ? box.dataset.ex : ex }), lines: [P ? U('zsMo', 'mình đang xem gói {thang} tháng, giá {gia}', { thang: m, gia: A.money(P.price) }) : ''] }); return false; }
       const mc = moClick(b); if (mc !== undefined) return mc;
       if (b.hasAttribute('data-login') && A.loginDlg) { A.loginDlg(); return false; }
       return undefined;

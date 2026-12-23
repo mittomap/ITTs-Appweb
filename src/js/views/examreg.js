@@ -111,7 +111,8 @@
 
   /* Chưa có máy chủ nhận hồ sơ: học viên tự gửi tóm tắt qua Zalo (không kèm số CCCD, ảnh giấy tờ) */
   const zaloReg = (r) => { const s = session(r.session), i = r.info || {};
-    A.zaloGo(A.uiTx('erZaloT', { ky: r.exam }), ['Bài thi: ' + (r.test || ''), 'Đơn vị: ' + (r.centerName || (center(r.center) || {}).name || ''), 'Ngày thi: ' + (s ? sessDate(s) : 'Đợt tiếp theo'), r.shift ? 'Ca: ' + r.shift : '', 'Họ tên: ' + (i.fullName || ''), 'Điện thoại: ' + (i.phone || ''), A.uiTx('erZaloDoc')].filter(Boolean), '', { title: A.uiTx('erZalo'), intro: A.uiTx('erZaloIn', { ky: r.exam }), opened: () => { const x = find(r.id); if (!x) return; x.zalo = Date.now(); x.hist = (x.hist || []).concat({ s: 'new', at: Date.now(), note: 'Học viên mở Zalo để gửi' }); put(x); setTimeout(() => A.rerenderView && A.rerenderView(), 50); } }); };
+    const c = r.centerName || (center(r.center) || {}).name || '', X = A.uiTx;
+    A.zaloGo(X('erZaloT', { ky: r.exam }), [r.test ? X('erZaloTest', { bai: r.test }) : '', c ? (r.test ? '+' : 'mình ') + X('erZaloAt', { noi: c }) : '', s ? X('erZaloDay', { ngay: sessDate(s) }) : X('erZaloNext'), r.shift ? '+' + X('erZaloCa', { ca: A.lowF(r.shift) }) : '', X('zoAcc0', { ten: i.fullName || '…', sdt: i.phone || '…' })], '', { title: X('erZalo'), ask: X('erZaloIn', { ky: r.exam }), end: X('erZaloDoc'), opened: () => { const x = find(r.id); if (!x) return; x.zalo = Date.now(); x.hist = (x.hist || []).concat({ s: 'new', at: Date.now(), note: 'Học viên mở Zalo để gửi' }); put(x); setTimeout(() => A.rerenderView && A.rerenderView(), 50); } }); };
 
   /* ---------- Trang chi tiết hồ sơ ---------- */
   A.views.examRegDetail = (id) => ({
