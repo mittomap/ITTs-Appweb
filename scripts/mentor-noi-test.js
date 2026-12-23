@@ -4,6 +4,10 @@
    Biến môi trường: ORIGIN, SHOT=thư mục lưu ảnh. */
 const { chromium } = require('playwright');
 const O = process.env.ORIGIN || 'http://localhost:8765/', SHOT = process.env.SHOT || '', KEY = 'mentor-12345';
+/* Giờ cố định 10:00 sáng giờ Việt Nam như mentor-e2e.js: chạy sát nửa đêm thì hết giờ trực, máy chủ không nhận xếp hàng (CI 23:57 ngày 23/12/2026) */
+const SHIFT = (() => { const [h, m] = (process.env.CLOCK || '10:00').split(':').map(Number); return (h * 60 + m) * 60e3 - ((Date.now() + 7 * 3600e3) % 864e5); })();
+const shiftDate = (ms) => { const D0 = Date; globalThis.Date = class extends D0 { constructor(...a) { if (a.length) super(...a); else super(D0.now() + ms); } static now() { return D0.now() + ms; } }; };
+shiftDate(SHIFT);
 let hong = 0; const ok = (c, t, i) => { if (!c) hong++; console.log((c ? 'ok   ' : 'FAIL ') + t + (!c && i !== undefined ? '  ·  ' + JSON.stringify(i).slice(0, 300) : '')); };
 const ngu = (ms) => new Promise((r) => setTimeout(r, ms));
 const doi = async (f, ms = 12000) => { const t = Date.now(); let v; while (Date.now() - t < ms) { v = await f().catch(() => null); if (v) return v; await ngu(250); } return v; };
@@ -12,7 +16,7 @@ const doi = async (f, ms = 12000) => { const t = Date.now(); let v; while (Date.
   /* Mỗi ca một máy chủ giả riêng, chạy song song. tre(action) = số ms chờ trước khi trả lời, -1 = đứt mạng */
   const mo = async (o = {}) => {
     const may = require('./may-chu-gia')(), c = await b.newContext({ viewport: o.vp || { width: 1280, height: 900 }, permissions: ['microphone', 'camera'] }), log = []; const m = { may, c, log, tre: o.tre || (() => 0) };
-    await may.noi(c);
+    await c.addInitScript(`(${shiftDate})(${SHIFT})`); await may.noi(c);
     await c.route(/script\.google\.com/, async (r) => { const q = r.request(), a = new URLSearchParams(q.postData() || new URL(q.url()).search).get('action'); log.push(a); const t = m.tre(a); if (t < 0) return r.abort('internetdisconnected').catch(() => {}); if (t) await ngu(t); return r.fallback().catch(() => {}); });
     await c.addInitScript((cu) => { try { ['itts-tour-off', 'itts-admin-tour-off'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('itts-mq-consent', JSON.stringify({ at: Date.now(), v: 2 }));
       if (cu) localStorage.setItem('itts-mq-force', 'open'); /* như máy anh: từng bấm "xem như trong giờ" lúc chưa có máy chủ */ } catch (e) { /* bỏ qua */ } }, o.cu !== false);

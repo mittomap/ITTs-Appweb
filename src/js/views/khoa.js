@@ -87,10 +87,13 @@
     /* Đưa hàng tên chặng lên ngay dưới thanh trên cùng */
     const toi = (cid, em) => { const e = document.querySelector(`[data-ckid="${CSS.escape(cid)}"]`), bar = document.querySelector('.topbar'); if (!e) return; const y = Math.max(0, scrollY + e.getBoundingClientRect().top - (bar ? bar.getBoundingClientRect().bottom : 0) - 8);
       scrollTo({ top: y, behavior: em && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' }); };
+    /* Phông chữ, ảnh tới muộn làm trang dài ngắn khác đi: trong 4 giây đầu canh lại cho đúng chỗ, học viên chạm hay cuộn thì thôi */
+    const giuCho = (cid) => { if (!window.ResizeObserver) return; const EV = ['wheel', 'touchstart', 'pointerdown', 'keydown'], o = new ResizeObserver(() => { if (mo === cid && document.querySelector('.kc-s.mo')) toi(cid); else thoi(); });
+      const thoi = () => { o.disconnect(); EV.forEach((n) => removeEventListener(n, thoi, true)); }; EV.forEach((n) => addEventListener(n, thoi, { capture: true, passive: true })); [document.body, document.querySelector('#view'), document.querySelector('.topbar')].forEach((e) => e && o.observe(e)); setTimeout(thoi, 4000); };
     return {
       title: ten, crumb: ['#/khoa-hoc', khach() ? esc(U('gNavFee')) : 'Khóa học'], edit: () => '#/soan/khoa-hoc/' + (mo || last), path: () => A.url.course(mo || last),
       /* Vào bằng link của chặng khác chặng đang học: cuộn tới chặng đó. Bấm Quay lại thì app đã trả chỗ cuộn cũ, để yên */
-      mount() { const C = cur(), dau = C ? C.id : (L()[0] || {}).id; if (mo === dau || (hoi && exId)) return; setTimeout(() => { const e = mo && document.querySelector(`[data-ckid="${CSS.escape(mo)}"]`); if (scrollY > 4 || !e || (!C && e.getBoundingClientRect().top < innerHeight * 0.65)) return; /* chưa mua: chặng đã thấy trên màn thì giữ giá ở đầu trang */ toi(mo); if (e) { e.classList.add('toi'); setTimeout(() => e.classList.remove('toi'), 1800); } }, 0); },
+      mount() { const C = cur(), dau = C ? C.id : (L()[0] || {}).id; if (mo === dau || (hoi && exId)) return; setTimeout(() => { const e = mo && document.querySelector(`[data-ckid="${CSS.escape(mo)}"]`); if (scrollY > 4 || !e || (!C && e.getBoundingClientRect().top < innerHeight * 0.65)) return; /* chưa mua: chặng đã thấy trên màn thì giữ giá ở đầu trang */ toi(mo); giuCho(mo); if (e) { e.classList.add('toi'); setTimeout(() => e.classList.remove('toi'), 1800); } }, 0); },
       html() {
         const need = A.startNeed && A.startNeed(ex); if (hoi && !need) mo = last = (A.examCur(ex) || c0).id; hoi = need; /* vừa chọn chặng bắt đầu: mở chặng đó */
         const C = cur(), S = L(), tabs = [['all', U('ckTab')]].concat(FM.length ? [['format', 'Cấu trúc đề']] : [], ex === 'VSTEP' ? [['levels', 'Thang điểm']] : []);
