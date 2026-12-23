@@ -3494,7 +3494,7 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .gl-tin,.gl-tnote{display:none}
 .gl-optrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.gl-opton{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;color:var(--mute)}
 /* Bạn muốn thêm gì không: dùng .sh-seg, .sh-opt, .qty của popup Gia hạn */
-.gl-add-seg{margin:0 0 10px}.gl-add-seg button{white-space:nowrap}.gl-add-seg i{display:inline-flex;margin-right:4px;vertical-align:-2px;color:var(--grnI)}@media (max-width:559px){.gl-add-seg button,.sh-segi .sh-seg button{padding-left:10px;padding-right:10px;white-space:nowrap;font-size:13.5px}}.gl-add .sh-price small{display:block;font-size:12.5px;font-weight:600;color:var(--mute)}.gl-add .sh-price .gl-gain{color:var(--grnI)}
+.gl-add-seg{margin:0 0 10px}.gl-add-seg button{white-space:nowrap}.gl-add-seg i{display:inline-flex;margin-right:4px;vertical-align:-2px;color:var(--grnI)}@media (max-width:559px){.gl-add-seg button,.sh-segi .sh-seg button{padding-left:10px;padding-right:10px;white-space:nowrap;font-size:13.5px}}@media (max-width:400px){.sh-segi .sh-seg button{padding-left:8px;padding-right:8px;font-size:13px}}.gl-add .sh-price small{display:block;font-size:12.5px;font-weight:600;color:var(--mute)}.gl-add .sh-price .gl-gain{color:var(--grnI)}
 .gl-note .b-link,.gl-optrow .b-link{display:inline;border:0;padding:0;margin:0;background:none;box-shadow:none;font:inherit;font-weight:600;min-height:0;height:auto;cursor:pointer;text-decoration:underline}
 /* Popup Mua thêm, bán theo tháng: thanh trượt số tháng (dùng .gl-sl của trang chọn lộ trình) */
 .sh-mo{padding:6px 4px 2px}.sh-mo-i{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 0;font-size:14px;color:var(--muted)}

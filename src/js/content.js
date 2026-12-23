@@ -139,7 +139,7 @@
       if (k === 'GOAL' && isO(v) && isA(v.addons) && isO(def) && isA(def.addons)) {
         const D = (id) => def.addons.find((x) => x.id === id) || {};
         v.addons = v.addons.map((x) => (isO(x) && x.id === 'm10' && x.name === 'Mentor 10 buổi' ? clone(D('m5')) : x));
-        if (!v.addons.some((x) => isO(x) && (x.id === 'm1' || x.id === 'mu1'))) [['m1', 'm5'], ['mw1', 'mu3'], ['mw2', 'mu3'], ['mu1', 'mu3']].forEach((p) => { const i = v.addons.findIndex((x) => isO(x) && x.id === p[1]); if (i >= 0 && D(p[0]).id) v.addons.splice(i, 0, Object.assign(clone(D(p[0])), { on: v.addons[i].on })); }); /* 23/12/2026: thêm mua lẻ từng buổi, gói theo tuần và gói 1 tháng */
+        if (!v.addons.some((x) => isO(x) && (x.id === 'm1' || x.id === 'mu1'))) [['m1', 'm5'], ['mw1', 'mu3'], ['mw2', 'mu3'], ['mu1', 'mu3']].forEach((p) => { const i = v.addons.findIndex((x) => isO(x) && x.id === p[1]); if (D(p[0]).id) v.addons.splice(i >= 0 ? i : v.addons.length, 0, clone(D(p[0]))); }); /* 23/12/2026: thêm mua lẻ từng buổi, gói theo tuần và gói 1 tháng */
         if (isO(v.order)) Object.keys(v.order).forEach((f) => { if (isA(v.order[f])) v.order[f] = v.order[f].map((id) => (id === 'm10' && v.addons.some((x) => x.id === 'm5') ? 'm5' : id)); });
         const OLD = { mu3: 7, mock: 6 };
         v.addons.forEach((x) => { if (isO(x) && x.id === 'mock' && x.name === 'Chấm Mock test 1-1 (10 bài)') { x.name = D('mock').name; if (x.desc === 'Mentor chấm, chữa full đề Viết, Nói 1-1 với bạn') x.desc = D('mock').desc; } });
