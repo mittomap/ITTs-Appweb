@@ -108,7 +108,7 @@
       classFree: 'Bạn chưa có ngày thi. Tư vấn viên sẽ báo lịch lớp gần nhất.', classFee: 'Học phí lớp', classWk: 'mỗi tuần {lop} buổi, tự học thêm {phut} phút mỗi ngày',
       classLate: 'Lớp và phần luyện đề cần khoảng {tuan} tuần nên không kịp ngày thi', classLateWhy: 'Lớp học cố định {lop} buổi mỗi tuần. Bạn nên chọn đợt thi sau, hoặc hỏi tư vấn viên về lịch lớp gần nhất.',
       oddsNote: 'Chỉ là ước tính, không phải cam kết điểm.',
-      ifMore: 'Nếu bạn học {can} mỗi ngày thì khoảng {pct}%', renewNote: 'Chặng {chang} của bạn còn {ngay} ngày, chưa đủ để học hết, nên app tính thêm thời gian cho chặng này.',
+      ifMore: 'Nếu bạn học {can} mỗi ngày thì khả năng đạt khoảng {pct}%', renewNote: 'Chặng {chang} của bạn còn {ngay} ngày, chưa đủ để học hết, nên app tính thêm thời gian cho chặng này.',
       note: 'Đây là số ước tính, mỗi buổi khoảng {hb} giờ, mỗi đề thi thử khoảng {hd} giờ, kèm {du} tuần ôn trước ngày thi.'
     },
     /* Bài kiểm tra đầu vào (mẫu, anh 22/12/2026: "làm thử 1 bài"). Đúng dưới cut[0] phần trăm số câu = bậc 1 của thang, dưới cut[1] = bậc 2, còn lại bậc 3 */

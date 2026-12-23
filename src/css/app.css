@@ -3973,6 +3973,7 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 .gx-pick{height:32px;padding:0 12px;border-radius:8px;border:0;background:var(--soft2);color:var(--ink2);font:500 13.5px/1 inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.gx-pick svg{opacity:.6}
 @media (hover:hover){.gx-pick:not(.on):hover{background:var(--soft);color:var(--ink)}}
 .gx-pick.on{background:var(--redT);color:var(--redI)}
+@media (max-width:640px){.gx-picks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}.gx-picks::-webkit-scrollbar{display:none}.gx-pick{flex:none}} /* điện thoại: một hàng vuốt ngang, câu hỏi và nút Học thử không bị đẩy xuống */
 .gx-q{font-size:clamp(24px,2.6vw,34px);line-height:1.2;letter-spacing:-.02em;margin:2px 0 20px;text-wrap:balance}
 .gx-opts{display:grid;gap:10px}
 .gx-opts>button{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:12px 16px 12px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-align:left;font:inherit;cursor:pointer}

@@ -63,8 +63,9 @@
   /* ---------- Trạng thái câu hỏi ---------- */
   const purposes = () => String(U('gfPurposes', 'Tốt nghiệp đại học = VSTEP B1 | Công chức, viên chức (thường là bậc 3) = VSTEP B1 | Tốt nghiệp thạc sĩ, giáo viên tiếng Anh = VSTEP B2 | Đi làm ở công ty nước ngoài = TOEIC 550 | Trường hoặc nơi làm yêu cầu APTIS = APTIS B1'))
     .split('|').map((x) => x.split('=')).filter((x) => x.length === 2).map(([l, v]) => { const [ex, goal] = v.trim().split(/\s+/); return [l.trim(), ex, goal || '']; }).filter((x) => GS().goals(x[1]).length);
-  const WHEN = () => [[4, U('gfW1', 'Trong 1 tháng')], [8, U('gfW2', '2 tháng')], [13, U('gfW3', '3 tháng')], [17, U('gfW4', '4 tháng')], [26, U('gfW6', '6 tháng')], [52, U('gfW12', '1 năm')], ['none', U('gfWNone', 'Chưa có ngày thi')]];
+  const WHEN = () => [[3, U('gfW03', 'Trong 3 tuần')], [4, U('gfW1', '1 tháng')], [8, U('gfW2', '2 tháng')], [13, U('gfW3', '3 tháng')], [17, U('gfW4', '4 tháng')], [26, U('gfW6', '6 tháng')], [52, U('gfW12', '1 năm')], ['none', U('gfWNone', 'Chưa có ngày thi')]];
   const HPD = () => [[0.5, U('gfH05', '30 phút'), U('gxH05s', 'Ngày bận, học ít mà đều')], [1, U('gfH1', '1 giờ'), U('gxH1s', 'Vừa đi làm, vừa học')], [1.5, U('gfH15', '1 giờ 30 phút'), U('gxH15s', 'Nhiều bạn chọn mức này')], [2, U('gfH2', '2 giờ'), U('gxH2s', 'Nhanh hơn một chút')], [3, U('gfH3', '3 giờ'), U('gxH3s', 'Khi bạn có nhiều thời gian')]].filter((x) => x[0] <= (+(A.GOAL || {}).mHpdCap > 0 ? +A.GOAL.mHpdCap : 3) || x[0] === 1);
+  const hasPace = (ex) => !ex || (A.goalData().COURSES || []).some((c) => c.exam === ex && c.altOf && c.cur !== false);
   const STEPS = ['exam', 'goal', 'when', 'now', 'hpd', 'pace']; /* giờ học hỏi trước tốc độ: nhãn App gợi ý tính từ số giờ thật của khách */
   const SKEY = 'itts-gf-step';
   /* Nút Back của trình duyệt, vuốt back trên điện thoại: lùi một câu trong Tư vấn lộ trình, không thoát trang (mỗi câu là một mục lịch sử) */
@@ -74,7 +75,7 @@
   const stepSet = (k) => { try { if (k) sessionStorage.setItem(SKEY, k); else sessionStorage.removeItem(SKEY); } catch (e) { /* bỏ qua */ } };
 
   function state() {
-    const S = GS().get(), f = S.gf || {}, ex = GS().goals(S.exam).length ? S.exam : '';
+    const S = GS().get(), f = S.gf || {}, ex = !f.trong && GS().goals(S.exam).length ? S.exam : ''; /* trong: vừa bấm Làm lại từ đầu, không lấy lại kỳ thi, đầu ra từ hồ sơ */
     const GL = ex ? GS().goals(ex) : [], goal = ex && GL.some((x) => x[0] === S.goal) ? S.goal : GL.length === 1 ? GL[0][0] : '';
     const LD = ex ? GS().ladder(ex) : [], nowOk = f.now && (S.nowMode === 'test' ? !!S.tested : LD.some((l) => l[0] === S.now));
     const t = tGet();
@@ -82,6 +83,7 @@
     const has = { exam: !!X.ex, goal: !!X.goal, when: X.when !== '', now: !!X.now, hpd: !!X.hpd };
     /* Câu tốc độ (anh duyệt 23/12/2026): chỉ hỏi khi chặng của khách có từ 2 tốc độ đã có chương trình */
     X.R = X.goal && X.now && !X.testing ? runOf(X) : null; X.speeds = X.R ? GS().paceList(X.R) : []; X.paceOk = X.speeds.length > 1 && S.paceFor === GS().paceSig(Object.assign({}, S, { exam: X.ex, goal: X.goal })); has.pace = X.speeds.length < 2 || X.paceOk; X.steps = STEPS.filter((k) => k !== 'pace' || X.speeds.length > 1);
+    X.bar = X.R || !hasPace(X.ex) ? X.steps : STEPS; /* chưa đủ câu trả lời để biết có hỏi tốc độ không: kỳ thi có nhiều tốc độ thì đếm sẵn câu đó, để tổng số câu không tăng giữa chừng */
     X.left = X.steps.filter((k) => !has[k]); X.done = !X.left.length;
     const want = stepGet();
     X.step = X.testing ? 'now' : want === 'res' && X.done ? 'res' : X.steps.includes(want) && (want === 'exam' || X.ex) && (has[want] || X.steps.indexOf(want) <= X.steps.indexOf(X.left[0] || X.steps[X.steps.length - 1])) ? want : X.left[0] || 'res';
@@ -340,13 +342,13 @@
       const X = state(), acc = '';
       if (mode !== 'ask') return openView(X);
       if (X.step === 'res') return `${A.earlyBanner ? A.earlyBanner() : ''}<div class="gx-top">${exitB()}<div class="gx-steps">${X.steps.map((s, j) => `<button type="button" class="on" data-gxstep="${s}" aria-label="${esc(U('gxProgGo', 'Về câu {i}', { i: j + 1 }))}"></button>`).join('')}</div>${chips(X, '')}</div>${result(X)}${acc}`;
-      const STEPS = X.steps, i = STEPS.indexOf(X.step), B = stepBody(X), first = i === 0 && !X.f.unsure && !X.ex;
+      const STEPS = X.steps, BAR = X.bar, i = STEPS.indexOf(X.step), B = stepBody(X), first = i === 0 && !X.f.unsure && !X.ex;
       const back = i > 0 && !X.testing ? `<button type="button" class="btn btn-sm b-o" data-gxstep="${STEPS[i - 1]}">${icon.prev(14)} ${esc(U('gfPrev', 'Câu trước'))}</button>` : '';
       const fwd = X.done && !X.testing ? `<button type="button" class="btn btn-sm b-o" data-gxstep="res">${esc(U('gxSeeRes', 'Xem lộ trình'))} ${icon.next(14)}</button>` : '';
       return `${A.earlyBanner ? A.earlyBanner() : ''}<div class="gx-ask"><section class="gx-qcol" aria-live="polite">${exitB()}
-          <div class="gx-steps" role="progressbar" aria-valuemin="1" aria-valuemax="${STEPS.length}" aria-valuenow="${i + 1}" aria-label="${esc(U('gxProg', 'Câu {i} trên {n}', { i: i + 1, n: STEPS.length }))}">${STEPS.map((s, j) => j < i && !X.testing ? `<button type="button" class="on" data-gxstep="${s}" aria-label="${esc(U('gxProgGo', 'Về câu {i}', { i: j + 1 }))}"></button>` : `<i class="${j <= i ? 'on' : ''}"></i>`).join('')}</div>
+          <div class="gx-steps" role="progressbar" aria-valuemin="1" aria-valuemax="${BAR.length}" aria-valuenow="${i + 1}" aria-label="${esc(U('gxProg', 'Câu {i} trên {n}', { i: i + 1, n: BAR.length }))}">${BAR.map((s, j) => j < i && !X.testing ? `<button type="button" class="on" data-gxstep="${s}" aria-label="${esc(U('gxProgGo', 'Về câu {i}', { i: j + 1 }))}"></button>` : `<i class="${j <= i ? 'on' : ''}"></i>`).join('')}</div>
           ${chips(X, X.step)}
-          ${X.testing ? '' : `<div class="gx-askbe">${cam(i === STEPS.length - 1 ? 'yay' : 'think', 40)}<p>${A.buddyName ? A.buddyName() : 'Bé Cam'}: ${esc(U('gxBe_' + X.step, BE[X.step] || ''))}</p></div>`}${X.testing ? '' : `<div class="gx-eb">${esc(first ? U('gxQ1Eb', 'Khoảng 1 phút, không cần tài khoản') : X.left.includes(X.step) && !X.testing ? U('gxQLeft', 'Còn {n} câu', { n: X.left.length }) : U('gxQEb', 'Câu {i}/{n}', { i: i + 1, n: STEPS.length }))}</div><h1 class="gx-q">${esc(B.q)}</h1>`}
+          ${X.testing ? '' : `<div class="gx-askbe">${cam(i === STEPS.length - 1 ? 'yay' : 'think', 40)}<p>${A.buddyName ? A.buddyName() : 'Bé Cam'}: ${esc(U('gxBe_' + X.step, BE[X.step] || ''))}</p></div>`}${X.testing ? '' : `<div class="gx-eb">${esc(first ? U('gxQ1Eb', 'Khoảng 1 phút, không cần tài khoản') : U('gxQEb', 'Câu {i}/{n}', { i: i + 1, n: BAR.length }))}</div><h1 class="gx-q">${esc(B.q)}</h1>`}
           ${B.b}
           ${back || fwd ? `<div class="gx-nav">${back}${fwd}</div>` : ''}
           ${first ? `<p class="gx-hint">${esc(U('gxSkip', 'Muốn xem trước?'))} <a href="#/hoc-thu">${esc(U('gxSkipTry', 'Học thử ngay'))}</a> · <a href="#/khoa-hoc">${esc(U('gxSkipFee', 'Xem học phí'))}</a></p>` : ''}
@@ -379,7 +381,7 @@
         if (k === 'exam') {
           if (v === '') { save({ exam: '', goal: '' }, { unsure: 0, goal: 0 }); stepSet('exam'); return true; }
           if (v === '?') { save({ exam: '', goal: '' }, { unsure: 1, goal: 0 }); stepSet('exam'); return true; }
-          if (v !== X0.S.exam) save({ exam: v, goal: '', now: '', tested: '', nowMode: 'self' }, { unsure: 0, goal: 0, now: 0, score: '' }); else save({}, { unsure: 0 });
+          if (v !== X0.S.exam) save({ exam: v, goal: '', now: '', tested: '', nowMode: 'self' }, { unsure: 0, goal: 0, now: 0, score: '' }); else save({ exam: v }, { unsure: 0 });
           A.setGuestExam(v); tSet(null);
         }
         if (k === 'purpose') { const [ex, goal] = v.split(' '), LD = GS().ladder(ex), keep = ex === X0.S.exam && X0.now && goal && LD.findIndex((l) => l[0] === X0.now) < LD.findIndex((l) => l[0] === goal); /* cùng kỳ thi, mức đang có còn thấp hơn mục tiêu: giữ, không hỏi lại (vòng chấm 2) */
@@ -401,7 +403,7 @@
       }
       if (t && b.hasAttribute('data-gfprev')) { t.i = Math.max(0, t.i - 1); tSet(t); return true; }
       if (b.hasAttribute('data-gfquit')) { tSet(null); return true; }
-      if (b.hasAttribute('data-gfreset')) { tSet(null); stepSet('exam'); if (home) setTimeout(() => { A.loc.hash = '#/tu-van'; }, 0); save({ exam: '', goal: '', now: '', tested: '', nowMode: 'self', whenMode: 'range', when: 10 }, { unsure: 0, goal: 0, when: 0, now: 0, hpd: 0, score: '' }); scrollTo(0, 0); return true; }
+      if (b.hasAttribute('data-gfreset')) { tSet(null); stepSet('exam'); if (home) setTimeout(() => { A.loc.hash = '#/tu-van'; }, 0); save({ exam: '', goal: '', now: '', tested: '', nowMode: 'self', whenMode: 'range', when: 10 }, { unsure: 0, goal: 0, when: 0, now: 0, hpd: 0, score: '', trong: 1 }); scrollTo(0, 0); return true; }
       if (b.hasAttribute('data-gfzalo')) { A.zaloAsk(summary(state())); return false; }
       const mc = moClick(b); if (mc !== undefined) return mc;
       if (b.hasAttribute('data-login') && A.loginDlg) { A.loginDlg(); return false; }
