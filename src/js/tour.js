@@ -363,6 +363,7 @@
     pg = pg || (pageNow() && usable(steps(pageNow())).length ? pageNow() : HOME);
     if (!steps(pg).length) return;
     prevFocus = document.activeElement;
+    if (A.demoWait && A.demoWait()) return; /* demo chưa chọn khóa: khung chọn phải còn đó */
     if (pg === HOME && !isHome()) {
       ownNav = true; A.loc.hash = PAGES()[HOME].go();
       await wait(60); ownNav = false;
