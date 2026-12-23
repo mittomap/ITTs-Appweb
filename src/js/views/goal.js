@@ -315,7 +315,7 @@
           setTimeout(() => { const x = document.getElementById('gl-res'); if (x && innerWidth < 1024) x.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50); return true; }
         if (S.nowMode === 'test' && (b.dataset.gt != null || b.hasAttribute('data-gtdone') || b.hasAttribute('data-gtredo'))) { const v = ptCur(S.exam); return ptClick(b, v) || undefined; }
         if (b.dataset.gpok) { paceSet(S, b.dataset.gpok); return true; }
-        if (b.hasAttribute('data-gaccept')) { const R = calc(), pf = A.store.get().profile, cu = A.focusExam ? A.focusExam() : ''; save(S); if (cu && cu !== R.exam) { pf.examDates = Object.assign({}, pf.examDates, { [cu]: pf.examDate || '' }); pf.examDate = S.whenMode === 'date' ? S.date : ''; } /* cất ngày thi của kỳ thi cũ, đổi lại thì lấy ra */ toProfile(S, 'buy'); if (A.setFocus) A.setFocus(R.exam); if (A.startAdopt) A.startAdopt(R.exam); /* vừa trả lời trình độ ở câu 3 thì không hỏi lại bắt đầu từ chặng nào */ A.toast(A.goalLeftTx('done', { kythi: R.exam, muc: R.goal })); A.loc.hash = '#/khoa-hoc'; return false; }
+        if (b.hasAttribute('data-gaccept')) { const R = calc(), pf = A.store.get().profile, cu = A.focusExam ? A.focusExam() : ''; S.nhap = 0; save(S); if (cu && cu !== R.exam) { pf.examDates = Object.assign({}, pf.examDates, { [cu]: pf.examDate || '' }); pf.examDate = S.whenMode === 'date' ? S.date : ''; } /* cất ngày thi của kỳ thi cũ, đổi lại thì lấy ra */ toProfile(S, 'buy'); if (A.setFocus) A.setFocus(R.exam); if (A.startAdopt) A.startAdopt(R.exam); /* vừa trả lời trình độ ở câu 3 thì không hỏi lại bắt đầu từ chặng nào */ A.toast(A.goalLeftTx('done', { kythi: R.exam, muc: R.goal }), { day: 1 }); A.loc.hash = '#/khoa-hoc'; return false; }
         if (b.hasAttribute('data-gbuy')) { const R = calc(); if (R.cls) consult(R, 'Đăng ký lớp cấp tốc ' + lvl(R.cls.cid), { ask: A.uiTx('zmClsAsk', { lop: lvl(R.cls.cid) }) }); else { toProfile(S, 'buy'); A.checkout(R.cart); } return false; }
         if (b.hasAttribute('data-gconsult')) { { const R = calc(); consult(R, A.consultZalo() ? `lộ trình ${R.exam} ${R.goal}` : A.consultCfg().title || 'Hỏi tư vấn trước'); } return false; }
         return undefined;
@@ -332,6 +332,8 @@
         return undefined;
       }
     };
+    /* Đang chọn dở: đánh dấu để lần sau mở lại từ đúng câu hỏi đó thì còn nguyên (pages.js data-gaex); nhận lộ trình xong thì thôi */
+    ['click', 'change'].forEach((k) => { const f = ui[k]; ui[k] = (x) => { const r = f(x); if (r === true) S.nhap = 1; return r; }; });
     return ui;
   };
 

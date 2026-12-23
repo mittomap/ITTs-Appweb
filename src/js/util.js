@@ -530,6 +530,7 @@ window.App = window.App || {};
     };
     const follow = L.mouse && L.x != null;
     if (follow) { const P = tstPtr || L; [x, y, below] = atPtr(P.x, P.y); }
+    else if (L.day) { x = (vw - w) / 2; y = botY - h - 16; } /* o.day: vừa bấm xong thì sang màn khác, nằm giữa phía dưới để không che đầu màn mới */
     else if (L.r) { x = L.r.l + L.r.w / 2 - w / 2; y = L.r.t - h - 10; if (y < topY + M) { y = L.r.b + 10; below = true; } }
     else { x = (vw - w) / 2; y = topY + 12; } /* tự đến, không biết con trỏ (điện thoại): giữa, ngay dưới thanh trên cùng */
     if (!follow) { x = Math.max(M, Math.min(vw - w - M, x)); y = Math.max(topY + M, Math.min(botY - h - M, y)); }
@@ -565,7 +566,7 @@ window.App = window.App || {};
     if (!o.sticky && !o.action && !document.body.classList.contains('tour-on')) {
       const nearMs = Math.round(Math.max(o.long ? Math.min(60, Math.max(2, +D.toastLongSecs || 10)) * 1000 : Math.max(Math.min(30, Math.max(2, +D.toastNearSecs || 5)) * 1000, Math.min(12000, msg.length * 80)), +o.ms || 0) * (type === 'err' ? 1.5 : 1));
       const click = tstLast && Date.now() - tstLast.t < TST_NEAR;
-      const go = () => { tstHost(); const L0 = click ? null : tstPtr ? { mouse: true, x: tstPtr.x, y: tstPtr.y, t: Date.now() } : { t: Date.now() }; return tstNear(msg, type, nearMs, L0); };
+      const go = () => { tstHost(); const L0 = o.day ? { day: 1, t: Date.now() } : click ? null : tstPtr ? { mouse: true, x: tstPtr.x, y: tstPtr.y, t: Date.now() } : { t: Date.now() }; return tstNear(msg, type, nearMs, L0); };
       if (click) { const hw = tstPop && tstPop._w ? tstHold() - Date.now() : 0; if (hw > 0) { setTimeout(go, hw); return null; } return go(); } /* bấm ngay lúc đang có cảnh báo tự đến: không xóa cảnh báo trước 3 giây */
       /* Tin tự đến xếp hàng (QA 17/12/2026): mỗi bong bóng hiện ít nhất 1,5 giây rồi cái sau mới thay, không nuốt mất cái nào. Tab đang ẩn: gom lại,
          quay lại tab thì hiện lần lượt (tối đa 3 tin mới nhất, cùng chữ chỉ một lần) */
