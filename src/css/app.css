@@ -3454,18 +3454,9 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .gl-odds p{margin:0;font-size:13px;color:var(--mute)}
 .gl-sec{margin-top:20px}
 .gl-sec h4{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--mute)}
-.gl-cmp{display:grid;gap:8px}
-.gl-cmp div{display:grid;grid-template-columns:9em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:14px}
-.gl-cmp i{display:block;height:12px;border-radius:99px;background:var(--soft)}
-.gl-cmp i b{display:block;height:100%;border-radius:99px;background:var(--mute)}
-.gl-cmp i b.gl-ok{background:var(--grn)}.gl-cmp i b.gl-lack{background:var(--org)}
-.gl-cmp strong{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .gl-note{margin:8px 0 0;font-size:13px;color:var(--faint)}
-.gl-figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
-.gl-figs div,.gl-total div{padding:10px 12px;border-radius:12px;background:var(--soft2)}
-.gl-figs b{display:block;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}
-.gl-figs b small{font-size:14px;font-weight:600}
-.gl-figs span,.gl-total span{display:block;margin-top:2px;font-size:12.5px;line-height:1.3;color:var(--mute)}
+.gl-total div{padding:10px 12px;border-radius:12px;background:var(--soft2)}
+.gl-total span{display:block;margin-top:2px;font-size:12.5px;line-height:1.3;color:var(--mute)}
 .gl-road{position:relative;display:flex;gap:3px;height:46px;border-radius:10px;overflow:hidden}
 .gl-road div{display:flex;flex-direction:column;justify-content:center;padding:0 8px;overflow:hidden;white-space:nowrap;font-size:12.5px;line-height:1.25}
 .gl-road small{font-size:11.5px;opacity:.85}
@@ -3515,8 +3506,8 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 @media (max-width:1023px){.gl-wrap{grid-template-columns:minmax(0,1fr)}.gl-res{position:static}.gl-tbar{bottom:calc(8px + var(--tabh,0px));z-index:5}
   .gl-mini{width:100%;border:0;font-family:inherit;text-align:left;cursor:pointer;position:sticky;bottom:calc(8px + var(--tabh,0px));z-index:4;box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:10px;margin:4px 0 12px;padding:10px 12px;border-radius:12px;background:var(--redT);color:var(--redI);font-size:13.5px;text-decoration:none}
   .gl-mini span:first-child{min-width:0} .gl-mini span:last-child{flex:none;display:inline-flex;align-items:center;gap:4px;font-weight:600;white-space:nowrap}}
-@media (max-width:559px){.gl-qs{padding:4px 14px}.gl-res{padding:16px 14px}.gl-odds{grid-template-columns:minmax(0,1fr)}.gl-figs,.gl-total{gap:6px}.gl-figs div,.gl-total div{padding:8px}.gl-figs b{font-size:19px}.gl-total b{font-size:15px}
-  .gl-cmp div{grid-template-columns:8.6em minmax(0,1fr) 6.6em;gap:8px;font-size:13px}.gl-cmp span{white-space:nowrap}.gl-res .sh-opt{flex-wrap:wrap}.gl-res .sh-opt .sh-tx{flex:1 1 200px}.gl-cta{flex-wrap:wrap}.gl-cta .btn{margin-left:34px}}
+@media (max-width:559px){.gl-qs{padding:4px 14px}.gl-res{padding:16px 14px}.gl-odds{grid-template-columns:minmax(0,1fr)}.gl-total{gap:6px}.gl-total div{padding:8px}.gl-total b{font-size:15px}
+  .gl-res .sh-opt{flex-wrap:wrap}.gl-res .sh-opt .sh-tx{flex:1 1 200px}.gl-cta{flex-wrap:wrap}.gl-cta .btn{margin-left:34px}}
 
 /* Luồng [afi]: trang Thành viên đặc biệt và trang Trưởng nhóm (views/afi.js). Tiền tố afi- */
 .afi-pg{width:100%;max-width:640px;margin:0 auto;gap:16px}
@@ -4013,7 +4004,6 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 .gx-resg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px;align-items:start}
 .gx-route{background:var(--gxP);box-shadow:none}
 .gx-big{font-size:clamp(40px,5vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1}
-.gx-bigs{margin:8px 0 14px;color:var(--ink2)}
 .gx-st{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;font-size:15px;line-height:1.5}
 .gx-st .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--grn)}.gx-st .d-amb{background:#D98A00}.gx-st .d-red{background:var(--red)}
 .gx-hpd{display:flex;flex-direction:column;gap:8px;margin:6px 0 14px;font-size:14px;color:var(--mute)}
@@ -4957,6 +4947,20 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 .b-link.cur-b{padding:0;min-height:32px;font-size:14px;font-weight:600;text-align:left}
 .gx-legs li>b .cur-b{display:block;margin-top:2px}
 .gx-opts~.cur-b,.gl-q .cur-b{margin-top:10px}
+/* Kết quả tư vấn (anh chọn 23/12/2026): số buổi trước, dòng chương trình cố định, 3 thẻ tốc độ. Chung cho tab Tư vấn (goal.js) và màn khách (guest.js) */
+.gl-cards.gl-moc button{align-items:center;text-align:center;padding:8px 6px}
+.gl-testc{margin-top:10px;padding:10px 14px 10px 10px;gap:12px;min-height:56px}.gl-testc .gx-test-ic{width:40px;height:40px;background:var(--ac);color:#fff}.gl-testc b{font-size:15px;line-height:1.35}.gl-testc small{margin-top:1px;color:var(--mute)}
+.gl-sub{margin:4px 0 0;font-size:17px;font-weight:600;line-height:1.35}
+.gl-fix{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--soft2);font-size:15px;line-height:1.45}
+.gl-paces{margin-top:20px}.gl-paces h3{margin:0 0 10px;font-size:16px;font-weight:600}.gl-paces>div[role=radiogroup]{display:grid;gap:8px}
+.gl-paces button[role=radio]{width:100%;padding:14px 16px;border:0;border-radius:14px;background:var(--soft2);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.gl-paces button[role=radio][aria-checked=true]{background:var(--acT)}
+.gl-paces button[role=radio]:disabled{cursor:default;color:var(--faint)}
+.gl-paces button[role=radio] small{display:block;margin-top:4px;font-size:14px;line-height:1.45;color:var(--mute)}
+.gl-paces button[role=radio]:disabled small{color:var(--faint)}
+.gl-ph{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.gl-ph b{font-size:17px}.gl-ph .tag{font-style:normal}.gl-pf{margin-left:auto}
+.gx-route>.gx-big{font-size:clamp(28px,3.4vw,40px);line-height:1.1}.gx-route .gx-st{display:block;margin:8px 0 0}.gx-route .gx-hpd{margin-top:20px}.gx-date{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+@media (max-width:559px){.gl-cards.gl-moc{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .cur-bs{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:14px;color:var(--mute)}
 .dlg.dlg-cur{width:min(640px,100%);max-height:min(88dvh,820px);display:flex;flex-direction:column}
 .dlg-cur h2{padding-right:36px;font-size:20px}
@@ -5027,3 +5031,14 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 .qt-luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;line-height:1.4}.qt-o{display:flex;flex-direction:column;gap:6px;min-width:0}.qt-o b{font-size:14px;font-weight:600}.qt-o .qt-ddw,.qt-o .qt-dd{width:100%;margin:0}
 .pic-img .pic-loi{padding:14px;font-size:14px}
 .pic-loi .b-link{border:0;background:none;padding:12px 6px;font:inherit;font-weight:600;color:var(--ac);text-decoration:underline;cursor:pointer}
+/* Chuyên gia thiết kế 23/12/2026: đang chọn = nền nhạt + chấm chọn; App gợi ý = chấm xanh trên tên; kịp hay chưa = một nhãn bên phải */
+.gl-fix{display:flex;gap:10px;align-items:flex-start}.gl-fix>svg{flex:none;margin-top:2px;color:var(--acI)}
+.gl-paces button[role=radio]{display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:12px;align-items:start}.gl-paces button[role=radio]>*{grid-column:2}
+.gl-paces button[role=radio]::before{content:"";grid-column:1;grid-row:1/span 3;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--faint)}
+.gl-paces button[role=radio][aria-checked=true]::before{box-shadow:inset 0 0 0 6px var(--ac)}.gl-paces button[role=radio]:disabled::before{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
+.gl-prec{display:flex;align-items:center;gap:6px;margin-bottom:2px;font-size:13px;font-weight:600;font-style:normal;color:var(--grnI)}.gl-prec::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.gl-ph{flex-wrap:nowrap}.gl-ph b{flex:1;min-width:0}.gl-ph .tag{flex:none;margin-left:0}
+.gl-paces .gl-need{color:var(--ink)!important}.gl-total>div:only-child{grid-column:1/-1}.gl-add .sh-price{font-variant-numeric:tabular-nums}
+@media (max-width:560px){.gl-add{flex-wrap:wrap}.gl-add .sh-tx{flex:1 1 200px}.gl-add:not(.has-q) .sh-price{flex:1 0 100%;text-align:right}}
+.gl-paces .gl-ph{flex-wrap:wrap}.gl-ph b{white-space:nowrap}
+@media (max-width:560px){.gx-hpd .sh-seg{width:100%}.gx-hpd .sh-seg button{flex:1 1 auto;min-width:0;padding-left:4px;padding-right:4px;font-size:13.5px;white-space:nowrap}}
