@@ -788,11 +788,6 @@ button.ses-h:hover{background:var(--soft2)}
 .cd-ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink2)}
 .cd-ul.ok{list-style:none;padding:0}
 .cd-ul.ok li{display:flex;gap:8px;align-items:flex-start}.cd-ul.ok svg{color:var(--grn);flex:none;margin-top:2px}
-.cd-path{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
-.cd-step{flex:1;min-width:130px;display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1.5px solid var(--line2);border-radius:12px;text-decoration:none;color:var(--ink)}
-.cd-step small{color:var(--mute);font-size:12px}
-.cd-step.on{border-color:transparent;background:var(--acT)}.cd-step.on b{color:var(--acI)}
-.cd-arr{align-self:center;color:var(--mute);font-weight:700}
 .cd-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
 .cd-checks>div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:var(--soft2);border:1px solid var(--line)}
 .cd-checks b{font-size:13px;color:var(--acI)}.cd-checks span{font-size:14px}
@@ -864,15 +859,11 @@ button.ses-h:hover{background:var(--soft2)}
   .l-nav{position:relative;flex:0 0 var(--navw,340px);width:var(--navw,340px);max-width:none;min-width:0}
   .l-grip{display:block;position:absolute;top:0;bottom:0;right:-7px;width:14px;cursor:col-resize;z-index:6;touch-action:none;outline:none}
   .l-grip::before{content:"";position:absolute;top:0;bottom:0;left:6px;width:2px;background:transparent;transition:background .15s}
-  .l-grip i{position:sticky;top:calc(calc(50vh * var(--vf, 1)) - 10px);display:block;width:12px;height:36px;margin:0 auto;border-radius:8px;background:var(--card);border:1px solid var(--line2);box-shadow:0 1px 3px rgba(15,23,42,.12)}
-  .l-grip i::before{content:"";position:absolute;left:3px;right:3px;top:12px;height:10px;background:repeating-linear-gradient(to bottom,var(--faint) 0 2px,transparent 2px 4px);border-radius:1px}
   .l-grip:hover::before,.l-grip:focus-visible::before,.nav-drag .l-grip::before{background:#CBD5E1}
-  .l-grip:hover i,.l-grip:focus-visible i,.nav-drag .l-grip i{border-color:#94A3B8}
   .nav-drag,.nav-drag *{cursor:col-resize!important;user-select:none!important}
   .nav-min .l-nav{flex-basis:14px;width:14px}
   .nav-min .l-nav>:not(.l-grip){display:none}
   .nav-min .l-grip{right:-7px;cursor:e-resize}
-  .nav-min .l-grip i{height:44px;border-color:#94A3B8}
 }
 /* Thanh cuộn sidebar mảnh, màu đỏ; núm kéo nằm ngoài mép để không đè thanh cuộn */
 .l-panel{scrollbar-width:auto;scrollbar-color:auto}
@@ -884,7 +875,6 @@ button.ses-h:hover{background:var(--soft2)}
 @media (min-width:861px){
   .l-grip{right:-13px;width:13px}
   .l-grip::before{left:-1px;width:2px}
-  .l-grip i{margin:0 0 0 2px;width:10px}
   .nav-min .l-grip{right:-13px}
 }
 /* Thi thử */
@@ -2640,12 +2630,11 @@ button.tt-card:hover{border-color:var(--line2)}
 @supports not selector(::-webkit-scrollbar){.gb-toc,.side{scrollbar-width:thin;scrollbar-color:rgba(225,29,42,.55) transparent}}
 .gb-toc::-webkit-scrollbar,.side::-webkit-scrollbar{width:4px}.gb-toc::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:transparent}
 .gb-toc::-webkit-scrollbar-thumb,.side::-webkit-scrollbar-thumb{background:rgba(225,29,42,.55);border-radius:4px}.gb-toc::-webkit-scrollbar-thumb:hover,.side::-webkit-scrollbar-thumb:hover{background:var(--ac)}
-/* Sổ tay: nút tròn ẩn/hiện menu bên trái, luôn hiện, đứng ngay trên mép phải menu (khi menu ẩn thì nằm sát mép trái màn hình) */
+/* Sổ tay: tai ẩn/hiện menu bên trái, luôn hiện, gắn vào mép phải menu (khi menu ẩn thì gắn vào mép trái màn hình) */
 .gb-grip{display:none}
 @media (min-width:1001px){
-  .gb-grip{display:block;position:fixed;top:50%;left:calc(var(--sbw,248px) - 14px);width:28px;height:28px;margin:-14px 0 0;padding:0;border:0;background:none;cursor:pointer;z-index:40}
-  .gb-grip i{margin:0!important}
-  .gb-wide .gb-grip{left:10px}
+  .gb-grip{display:block;position:fixed;top:50%;left:calc(var(--sbw,248px) - 1px);width:14px;height:48px;margin:-24px 0 0;padding:0;border:0;background:none;cursor:pointer;z-index:40}
+  .gb-wide .gb-grip{left:0}
   .gb-wide body:has(.gb) .side{display:none}
   .gb-wide .content:has(.gb){max-width:1640px;padding-left:56px}
   .gb-wide .gb-two{grid-template-columns:270px minmax(0,1fr)}.gb-wide .gb-toc{display:block}
@@ -2656,16 +2645,20 @@ button.tt-card:hover{border-color:var(--line2)}
 .gb-figs:not(.two) .gb-fig.d{width:100%;max-width:1100px}
 .gb-figs:not(.two) .gb-fig.m{width:100%;max-width:340px;justify-self:center}
 @media print{.gb-grip{display:none!important}}
-/* Nút tròn thu gọn / mở menu (dùng chung: núm sidebar Nội dung khóa học .l-grip và núm ẩn menu trái của Sổ tay .gb-grip):
-   nền đỏ nhạt, viền đỏ mờ, mũi tên đỏ; rê chuột thì đỏ đặc, mũi tên trắng. Mũi tên chỉ trái = thu gọn, chỉ phải = mở lại. */
+/* Tai thu gọn / mở menu (dùng chung: mục lục trang học và cột phải Điều hành buổi .l-grip, menu trái của Sổ tay .gb-grip).
+   Một tai trắng mảnh mọc ra từ mép menu, cùng nền và đường viền với menu, mũi tên đỏ; rê chuột thì nền đỏ, mũi tên trắng.
+   Mũi tên chỉ về phía menu = thu gọn, chỉ ra xa = mở lại. Cột nằm bên phải (data-grip="mq") thì lật ngược. Vùng bấm (i::after) rộng hơn hình vẽ. */
 @media (min-width:861px){
-  .l-grip i,.gb-grip i{width:28px;height:28px;margin:0 0 0 calc(50% - 14px);border-radius:50%;background:var(--acT);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);box-shadow:0 1px 4px rgba(15,23,42,.10);display:grid;place-items:center;transition:background .15s,border-color .15s}
-  .l-grip i::before,.gb-grip i::before{content:"";position:static;width:7px;height:7px;background:none;border:0;border-left:2px solid var(--acI);border-bottom:2px solid var(--acI);border-radius:1px;transform:translateX(1.5px) rotate(45deg)}
-  .nav-min .l-grip i::before,.gb-wide .gb-grip i::before{transform:translateX(-1.5px) rotate(-135deg)}
-  .l-grip:hover i,.l-grip:focus-visible i,.nav-drag .l-grip i,.gb-grip:hover i,.gb-grip:focus-visible i,.nav-min .l-grip i,.gb-wide .gb-grip i{border-color:color-mix(in srgb,var(--ac) 55%,transparent);height:28px}
-  .l-grip:hover i,.gb-grip:hover i{background:var(--ac)}
-  .l-grip:hover i::before,.gb-grip:hover i::before{border-color:#fff}
-  .gb-grip{cursor:pointer}.gb-wide .gb-grip{cursor:pointer}
+  .l-grip i,.gb-grip i{position:relative;display:grid;place-items:center;width:14px;height:48px;background:var(--card);border:1px solid var(--line2);border-left-color:transparent;border-left-width:0;border-radius:0 9px 9px 0;box-shadow:2px 1px 5px rgba(15,23,42,.06);cursor:pointer;transition:background .15s,border-color .15s}
+  .l-grip i{position:sticky;top:calc(50vh * var(--vf, 1) - 24px)}
+  .l-grip i::before,.gb-grip i::before{content:"";width:7px;height:7px;border:solid var(--acI);border-width:0 0 2px 2px;transform:translateX(1.5px) rotate(45deg);transition:border-color .15s}
+  .l-grip i::after,.gb-grip i::after{content:"";position:absolute;inset:-8px -10px -8px 0}
+  .nav-min .l-grip:not([data-grip=mq]) i::before,.gb-wide .gb-grip i::before,.l-grip[data-grip=mq] i::before{transform:translateX(-1.5px) rotate(-135deg)}
+  .l-grip[data-grip=mq] i{border:1px solid #CBD5E1;border-radius:9px;box-shadow:0 1px 4px rgba(15,23,42,.06)}
+  .l-grip[data-grip=mq] i::after{inset:-8px -4px}
+  .mqs-min .l-grip[data-grip=mq] i::before{transform:translateX(1.5px) rotate(45deg)}
+  .l-grip:hover i,.l-grip:focus-visible i,.nav-drag .l-grip i,.gb-grip:hover i,.gb-grip:focus-visible i{background:var(--ac);border-color:var(--ac)}
+  .l-grip:hover i::before,.l-grip:focus-visible i::before,.nav-drag .l-grip i::before,.gb-grip:hover i::before,.gb-grip:focus-visible i::before{border-color:#fff}
 }
 /* Đang chạy tour: khóa cuộn trang (tour.js chặn chuột, chạm, phím); thẻ lời trên điện thoại quá cao thì cuộn bên trong thẻ */
 html.tour-lock,html.tour-lock body{overscroll-behavior:none}
@@ -2985,7 +2978,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-qc-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
 .mq-qc-l svg{vertical-align:-2px;margin-right:4px}
 .mq-live-f{font-size:13px;margin:0;display:flex;align-items:center;gap:6px}
-@media (max-width:640px){.mq-live .mq-rooms{grid-template-columns:1fr}.mq-rc{padding:14px}.mq-qc-n b{font-size:30px}}
+@media (max-width:640px){.mq-live .mq-rooms{grid-template-columns:1fr}.mq-rooms .mq-rc.on{order:-1}.mq-rc{padding:14px}.mq-qc-n b{font-size:30px}}
 .mq-rc-st{align-self:flex-start;font-size:12px;padding:3px 10px;margin-top:-4px}
 /* Bài Mentor giao (Luyện tập, Hỏi Mentor) */
 .mhw-l{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -4901,7 +4894,6 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 @media (max-width:400px){.exam-bar:not(:has(.mk-steps)){flex-wrap:wrap}.exam-bar:not(:has(.mk-steps))>.row{flex:1 1 calc(100% - 60px);max-width:calc(100% - 48px);justify-content:flex-start}.exam-bar:not(:has(.mk-steps))>.rp-btn{order:1}.exam-bar:not(:has(.mk-steps))>:is(.tag,.timer){order:4}} /* điện thoại hẹp: tên bài không bị ép thành cột chữ dọc */
 
 /* Vòng 3 (23/12/2026): chặng nhịp nhanh đứng riêng, lịch sử điểm không đè chữ, câu sai bài kiểm tra trình độ, chuyển khoản trên điện thoại */
-.cd-fast{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.cd-fast>span{font-size:14px;color:var(--mute)}
 .hist>*{grid-template-columns:minmax(0,1fr) 84px 84px}.hist a>b{flex-wrap:wrap}.hist b small{flex:0 0 100%;display:block;font-weight:500;text-align:right;white-space:nowrap}
 .gt-wrong{margin:10px 0;text-align:left}.gt-wrong summary{cursor:pointer;font-weight:600;padding:8px 0}.gt-wrong ol{margin:4px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:12px;font-size:14px}.gt-wrong p{margin:2px 0}
 @media (max-width:760px){.mq-head .mq-gon{display:none}} /* Mentor đang trực: điện thoại bỏ câu giới thiệu để phòng Mentor lên cao */
@@ -5201,3 +5193,41 @@ html:has(.gl-odds) .tutor-bubble,html:has(.gl-res:not(.wait)) .tutor-bubble,html
 /* Màn học một câu mỗi màn: câu đang mở là câu duy nhất, không cần nền "câu đang làm"; câu hỏi đã lên tiêu đề thì bỏ dòng trống */
 .card.quiz .qt-pass .eq.rl-cur{background:var(--card)}
 .card.quiz .qt-pass .eq.no-p .eq-h:has(>h4:empty):not(:has(.rl-acts,.play)){display:none}
+
+/* ---------- Trang khóa: mọi chặng trên một trang, thu gọn từng chặng (views/khoa.js, 23/12/2026) ---------- */
+.kc{display:flex;flex-direction:column;gap:12px}
+.kc-s{border-radius:18px;scroll-margin-top:72px}
+.kc-hh{margin:0;font:inherit}
+.kc-h{width:100%;display:flex;align-items:center;gap:14px;padding:12px 18px 12px 14px;border:0;border-radius:18px;background:var(--card);box-shadow:0 1px 0 var(--line2),0 0 0 1px var(--line);color:var(--ink);text-align:left;cursor:pointer;font:inherit;min-height:68px}
+.kc-h .pring{width:44px;height:44px;font-size:12px;flex:none}.kc-h .pring>span{width:35px;height:35px}
+.kc-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.kc-t b{font-size:18px;font-weight:600}.kc-t small{font-size:13.5px;color:var(--mute)}
+.kc-h .tag{flex:none}
+.kc-c{flex:none;display:flex;color:var(--mute);transform:rotate(90deg);transition:transform .2s}
+.kc-s.mo>.kc-hh{position:sticky;top:65px;z-index:4}
+.kc-s.mo .kc-c{transform:rotate(-90deg)}
+.kc-s.mo .kc-h{background:color-mix(in srgb,var(--ac) 9%,var(--card));box-shadow:0 6px 16px rgba(18,21,28,.06)}
+@media (hover:hover){.kc-h:hover{background:var(--soft2)}}
+.kc-b{display:flex;flex-direction:column;gap:14px;padding:14px 0 10px}
+.kc-p{margin:0;color:var(--ink2)}
+.kc-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kc-l{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin-left:auto}.kc-l:first-child{margin-left:0}
+.kc-l .b-link{padding:8px 4px;min-height:40px}
+.kc-s.toi .kc-h{animation:ckToi 1.8s ease-out}
+@keyframes ckToi{0%,45%{background:color-mix(in srgb,var(--ac) 30%,var(--card))}}
+@media (min-width:641px){.hz-c.hz-rs .hz-tx{padding-bottom:20px}}
+@media (max-width:640px){.kc-h{padding:10px 12px;gap:10px}.kc-t b{font-size:16px}.kc-t small{font-size:13px}.kc-l{margin-left:0}}
+/* Cột danh sách bài trong màn học: các chặng khác của khóa, cùng cách thu gọn */
+.stg-h{width:100%;display:flex;align-items:center;gap:10px;padding:12px 18px;border:0;border-bottom:1px solid var(--line);background:var(--soft2);color:var(--ink);text-align:left;font:inherit;cursor:pointer;min-height:52px}
+.stg-h b{font-size:15px;font-weight:600;display:block}.stg-h small{font-size:12.5px;color:var(--mute)}.stg-h>span:first-child{flex:1;min-width:0}
+.stg-h .chev{flex:none;display:flex;color:var(--mute);transition:transform .2s}.stg-h[aria-expanded=true] .chev{transform:rotate(180deg)}
+.stg-h.on{background:color-mix(in srgb,var(--ac) 9%,var(--card));cursor:default}
+.stg-l{display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
+.stg-l>*{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 18px;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left;text-decoration:none;cursor:pointer}
+.stg-l i{flex:none;font-style:normal;font-size:12.5px;color:var(--mute);min-width:22px;display:flex}.stg-l .xong i{color:var(--grnI)}.stg-l .cho{color:var(--mute)}
+.stg-l .het{color:var(--acI);font-weight:600}
+@media (hover:hover){.stg-h:not(.on):hover,.stg-l>*:hover{background:var(--soft)}}
+/* Bản học nhanh lùi vào dưới chặng gốc: không đếm là một chặng riêng */
+.kc-s.kc-alt{margin-left:28px}
+.stg-l .cho svg{margin-left:auto;flex:none}
+@media (max-width:760px){.hz-c.hz-rs .hz-stair{display:none}.kc-s.kc-alt{margin-left:16px}}

@@ -16,7 +16,7 @@ const dev = fs.readFileSync(path.join(R, 'dev.html'), 'utf8');
 const A = w.App, SK = { core: 'core', reading: 'doc', listening: 'nghe', writing: 'viet', speaking: 'noi', mixed: 'tong-hop' };
 const de = (id, pr) => (new RegExp('^' + pr + '-\\d+$').test(id) ? 'de-' + id.slice(pr.length + 1) : id), og = (ex) => ({ VSTEP: 'og-vstep.jpg', APTIS: 'og-aptis.jpg', TOEIC: 'og-toeic.jpg' }[ex || 'VSTEP']); /* đề không ghi kỳ thi là VSTEP */
 const EX = [...new Set((A.COURSES || []).map((c) => c.exam).filter(Boolean))];
-EX.forEach((x) => { const s = x.toLowerCase(); P['chon-lo-trinh/' + s] = { t: 'Chọn lộ trình ' + x, a: og(x) }; P['kiem-tra-dau-vao/' + s] = { t: 'Kiểm tra đầu vào ' + x, d: D.trang['kiem-tra-dau-vao'][1], a: og(x) }; });
+EX.forEach((x) => { const s = x.toLowerCase(); P['chon-lo-trinh/' + s] = { t: 'Chọn lộ trình ' + x, a: og(x) }; P['khoa-hoc/' + s] = { t: 'Khóa ' + x, a: og(x) }; P['kiem-tra-dau-vao/' + s] = { t: 'Kiểm tra đầu vào ' + x, d: D.trang['kiem-tra-dau-vao'][1], a: og(x) }; });
 (A.COURSES || []).forEach((c) => { P['khoa-hoc/' + c.id] = { t: 'Khóa ' + c.exam + (c.targetName || c.target ? ' · ' + (c.targetName || c.target) : ''), a: og(c.exam) }; P['khoa-hoc/' + c.id + '/so-cau-sai'] = { t: 'Sổ câu sai' }; });
 (A.PRACTICE || []).forEach((x) => { P['luyen-tap/' + (SK[x.skill] || x.skill) + '/' + de(x.id, x.skill)] = { t: x.title || 'Luyện tập', a: og(x.exam) }; });
 (A.MOCKS || []).forEach((x) => { P['thi-thu/' + de(x.id, 'mock')] = { t: x.title || 'Thi thử', a: og(x.exam) }; });

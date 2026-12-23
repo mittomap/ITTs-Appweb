@@ -47,14 +47,15 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `titles.js`, `xp.js`, `streak.js` | Danh hiệu, bảng XP, lịch chuỗi ngày |
 | `demo.js` | Dữ liệu mẫu tự làm mới mỗi ngày, theo kỳ thi tài khoản demo đang sở hữu (`A.demoOwn` ở auth.js); khung chọn khóa bắt buộc sau mỗi lần đăng nhập demo `A.demoOwnAsk`, dòng Đổi trong Hồ sơ (pages.js) |
 | `xem-video.js` | Nút và hộp xem video hướng dẫn `A.xemVideo('<phim>', '<khóa chữ>')`. Video dựng, tự quay lại ở repo web (docs/video.md), file ở `assets/vd/` của web; không tải được thì nút tự ẩn. Chữ, địa chỉ kho: admin › Chữ trên app, khóa `vd*` (gõ dấu - để ẩn nút) |
-| `report.js`, `dialog.js`, `navgrip.js`, `update.js`, `art.js` | Phản ánh, hộp thoại chung, núm kéo sidebar, nhắc tải lại bản mới, tranh SVG |
+| `report.js`, `dialog.js`, `navgrip.js`, `update.js`, `art.js` | Phản ánh, hộp thoại chung, tai thu gọn, kéo rộng sidebar, nhắc tải lại bản mới, tranh SVG |
 | `sw.js` (gốc repo), đăng ký ở `update.js` | Mất mạng vẫn mở được app; tắt bằng `RULES.offline` (docs/03) |
 
 ## Trang
 
 | URL | Hàm | File |
 |---|---|---|
-| `#/` Trang chủ, `#/khoa-hoc`, `#/khoa-hoc/<mã>`, `#/tien-do`, `#/ho-so[/ban-dong-hanh\|/thong-tin]` | `home`, `courses`, `course`, `progress`, `profile` | `views/pages.js` |
+| `#/` Trang chủ, `#/khoa-hoc`, `#/tien-do`, `#/ho-so[/ban-dong-hanh\|/thong-tin]` | `home`, `courses`, `progress`, `profile` | `views/pages.js` |
+| `#/khoa-hoc/<mã chặng>`, `#/khoa-hoc/<kỳ thi>` | `course` (một trang cho cả kỳ thi) | `views/khoa.js` |
 | `#/ho-so/danh-hieu` | `titles` | `titles.js` |
 | Thanh dưới "Thêm", bảng dấu hỏi, ô việc Trang chủ (`A.moreSheet`, `A.helpSheet`, `A.todoTiles`) | | `views/hub.js` |
 | Loại học viên, ai thấy khối nào (`A.loaiHV`, `A.hien`, `A.xepKy`; bảng docs/16) | | `loai-hv.js` |
@@ -75,3 +76,5 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 - docs/02 mục 11, 12, 14, 14c, 16 đến 21b, "22. Mở app nhanh"; docs/03 mục 3 đến 5a (build, test, đăng, CI), 7 (URL), 8 (`localStorage`), 8b (đăng nhập demo), 9 (trang trắng), 11, 13 (tour, danh hiệu).
 - `scripts/cau-chu-test.js`: chặn câu chữ đã loại (docs/12), smoke-test tự gọi. `scripts/chu-cu.js <mốc git>` sinh `src/js/data/chu-cu.js` (câu mặc định cũ → mới) để bản nháp cũ đổi theo; chạy sau khi sửa chữ, trước build.
 - `smoke-test.js` luôn chạy; `url-test.js` khi đụng URL; `float-audit.js` khi đụng phần nổi.
+
+**Gửi dữ liệu lên Google Apps Script (mọi luồng):** không đặt tên trường là `sid` hay `c`, Google trả lỗi 400 trước khi mã .gs chạy. Viết máy chủ giả mới thì gọi `scripts/ten-cam.js`.

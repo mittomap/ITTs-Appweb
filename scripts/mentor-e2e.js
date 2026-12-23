@@ -35,7 +35,7 @@ const sb = { PropertiesService: { getScriptProperties: () => ({ getProperty: (k)
   UrlFetchApp: { fetch: (u, o) => { /* Zoom API giả: cấp token, zak (Mentor vào vai chủ trì), tắt phòng chờ */ const j = /oauth\/token/.test(u) ? { access_token: 'tok', expires_in: 3600 } : /token\?type=zak/.test(u) ? { token: 'zak-test' } : /\/meetings\//.test(u) ? { host_id: 'h1', settings: { waiting_room: false } } : {}; return { getResponseCode: () => (o && o.method === 'patch' ? 204 : 200), getContentText: () => JSON.stringify(j) }; } }, Logger: { log() {} }, console, JSON, Date, Math, String, Number, Array, Object, parseInt, encodeURIComponent };
 vm.createContext(sb);
 vm.runInContext(fs.readFileSync(path.join(__dirname, 'apps-script', 'mentor.gs'), 'utf8'), sb);
-const gas = (p) => { try { return sb.mentorRoute({ parameter: p }).s; } catch (e) { return JSON.stringify({ ok: false, error: String(e.message) }); } };
+const gas = (p) => { try { const cam = require('./ten-cam.js')(p); if (cam) throw new Error('Google từ chối tên trường ' + cam); return sb.mentorRoute({ parameter: p }).s; } catch (e) { return JSON.stringify({ ok: false, error: String(e.message) }); } };
 const post = (o) => JSON.parse(gas(o));
 const OFFC = new Set(); const serve = async (r) => { if (OFFC.has(r.request().frame().page().context())) return r.abort('internetdisconnected').catch(() => {}); const q = r.request(), u = new URL(q.url()), body = q.postData(); const p = Object.fromEntries(new URLSearchParams(body || u.search.slice(1)));
   await new Promise((ok) => setTimeout(ok, 120 + Math.floor(Math.random() * (+process.env.JITTER || 900)))); /* Apps Script trả lời chậm và thất thường: 0,12–1 giây (JITTER=ms đổi biên) */
@@ -72,7 +72,7 @@ const mm = (s) => { const m = String(s || '').match(/(-?\d+):(\d\d)/); return m 
     const c = await b.newContext(Object.assign({ viewport: vp, permissions: ['microphone', 'camera'] }, vp.width < 800 ? { hasTouch: true, isMobile: true } : {}));
     await c.addInitScript(`(${shiftDate})(${SHIFT})`);
     await c.route(/script\.google\.com|googleusercontent/, serve);
-    await c.addInitScript(() => { try { if (!localStorage.getItem('itts-mq-consent')) localStorage.setItem('itts-mq-consent', JSON.stringify({ at: Date.now(), v: 1 })); } catch (e) { /* bỏ qua */ } }); /* học viên đã tích ô đồng ý gửi cho Mentor (smoke-test kiểm phần giao diện của ô này) */
+    await c.addInitScript(() => { try { if (!localStorage.getItem('itts-mq-consent')) localStorage.setItem('itts-mq-consent', JSON.stringify({ at: Date.now(), v: 2 })); } catch (e) { /* bỏ qua */ } }); /* học viên đã tích ô đồng ý gửi cho Mentor (smoke-test kiểm phần giao diện của ô này) */
     await c.route(/source\.zoom\.us/, (r) => r.fulfill({ status: 200, contentType: 'text/javascript', headers: { 'Access-Control-Allow-Origin': '*' }, body: /zoom-meeting-embedded/.test(r.request().url()) ? STUB : '' }));
     await c.exposeBinding('__zJoin', async ({ page }, mn, name, host) => { const id = ++uidN; (MEET[mn] = MEET[mn] || new Map()).set(id, { userId: id, userName: name, isHost: host, bHold: false, page }); await zPush(mn, 'user-added', { userId: id, userName: name }); return { id, list: zList(mn) }; }); /* như Zoom thật: vừa vào là thấy đủ người đang trong phòng (cả khi Mentor F5) */
     await c.exposeBinding('__zLeave', async ({ page }) => { await zDrop(page); });
@@ -95,7 +95,7 @@ const mm = (s) => { const m = String(s || '').match(/(-?\d+):(\d\d)/); return m 
     return { card: ((q('.mq-myin') || q('.mq-mywait') || q('.mq-alert') || {}).innerText || '').replace(/\n/g, ' / '), turn: t ? t.innerText.replace(/\n/g, ' ') : '', inZoom: !!q('.mq-zhost .zstub, .zstub'),
       wait: !!q('.mq-mywait'), alert: !!q('.mq-alert'), dlg: ((q('.dlg') || {}).innerText || '').replace(/\n/g, ' / ') }; });
   /* Học viên bấm Xếp hàng (kèm hộp xác nhận nếu có) */
-  const joinQ = async (pg) => { await pg.evaluate(() => localStorage.setItem('itts-mq-consent', JSON.stringify({ at: Date.now() }))).catch(() => {}); /* ô đồng ý gửi cho Mentor: smoke-test kiểm phần giao diện */ const jb = await until(async () => (await pg.$('.dlg-back .dlg [data-dlg="1"]')) || pg.$('[data-mqwant], [data-mqa="join"], [data-mqa="requeue"]'), 12000); if (jb) await jb.click().catch(() => {}); await sleep(2000);
+  const joinQ = async (pg) => { await pg.evaluate(() => localStorage.setItem('itts-mq-consent', JSON.stringify({ at: Date.now(), v: 2 }))).catch(() => {}); /* ô đồng ý gửi cho Mentor: smoke-test kiểm phần giao diện */ const jb = await until(async () => (await pg.$('.dlg-back .dlg [data-dlg="1"]')) || pg.$('[data-mqwant], [data-mqa="join"], [data-mqa="requeue"]'), 12000); if (jb) await jb.click().catch(() => {}); await sleep(2000);
     const q = await pg.$('[data-mqgo], .dlg [data-dlg="1"]'); if (q && !(await pg.$('.mq-mywait'))) { await q.click().catch(() => {}); await sleep(1500); } return until(async () => (await S(pg)).wait || (await S(pg)).alert, 10000); };
   /* Mentor: bấm Mở phòng Mentor nếu app đang mời bấm (như người thật) */
   const zOpen = async () => { const z = await P.$('[data-a="mqzopen"]:not([disabled])'); if (z) await z.click().catch(() => {}); };
@@ -144,6 +144,7 @@ const mm = (s) => { const m = String(s || '').match(/(-?\d+):(\d\d)/); return m 
   check(!!in3, 'Vào phòng: Mentor "trong phòng" + chấm xanh, học viên ở trong Zoom', in3 ? in3[0].bar.replace(/\n/g, ' ') + ' | ' + in3[1].turn : JSON.stringify([await M(P), await S(L)]));
   await sleep(6000); { const a = await M(P), s = await S(L), d = Math.abs((mm(a.clock) ?? 999) - (mm(s.turn) ?? -999)); check(d <= 3, 'Đồng hồ hai bên lệch ≤ 3 giây khi cùng trong phòng', `Mentor ${a.clock} · học viên ${s.turn}`); }
   check((await M(P)).cam === 1, 'Có học viên trong phòng: camera Mentor bật', '');
+  { const g = await P.evaluate(() => (document.querySelector('.mqp-goal') || {}).innerText || ''); check(/Mục tiêu (VSTEP|APTIS|TOEIC) \S+/.test(g) && /ngày thi|Thi \d/.test(g) && /Tốc độ/.test(g), 'Hồ sơ ở Cổng Mentor: thấy mục tiêu, ngày thi, tốc độ của học viên', g.replace(/\n/g, ' ')); await shot(P, 'ho-so-mentor'); }
   await shot(P, '03-mentor-trong-phong');
   if (process.env.STOP === '3') { await b.close(); process.exit(0); }
 

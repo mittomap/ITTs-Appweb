@@ -35,7 +35,8 @@ Tên chung ở mọi nơi: **Bài thầy giao**. Mentor chưa tự giao được
 - Bật nộp lại thì phải viết nhận xét. Chặn gửi dồn dập: 60 lượt / 6 giờ mỗi máy, 400 lượt / giờ cả hệ thống. Tên, bài học do app gửi lên, máy chủ chưa đối chiếu được với tài khoản thật (việc cho dev khi có đăng nhập thật).
 - Khách xem được một bài mẫu đã chấm (`sample*` trong Chữ & thang điểm).
 - Đúng chính sách bảo mật trên web (https://thetutors.edu.vn/chinh-sach-bao-mat/): bài quá 12 tháng kể từ lần nộp cuối tự xóa kèm ảnh (`bnClean`, chạy khi có người ghi, tối đa 6 giờ một lượt); học viên yêu cầu xóa thì quản trị mở bài, bấm **Xóa theo yêu cầu của học viên** (Mentor không có nút này); trên phần tài liệu có dòng báo trước `docNote`. Đổi thời hạn thì sửa cả hai nơi.
-- Đổi máy: bài gắn với mã máy nên tài khoản trên máy khác chưa thấy bài cũ (giới hạn chung của app khi chưa có đăng nhập thật).
+- Đổi máy: đăng nhập cùng tài khoản thì bài theo sang (mã máy `itts-mq-uid` nằm trong phần đồng bộ của `dong-bo.js`).
+- **Tên trường gửi máy chủ:** Google Apps Script giữ riêng `sid` và `c`, gửi lên là trả trang lỗi 400 mà mã không chạy. Mã bài học gửi bằng `bsid`. Tới 23/12/2026 nộp bài trên bản thật luôn hỏng vì chỗ này mà bài kiểm vẫn xanh; nay mọi máy chủ giả gọi `scripts/ten-cam.js` để hỏng y như thật, và `tester-that.js` gửi thử trên bản thật.
 
 ## Kiểm
 

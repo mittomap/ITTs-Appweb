@@ -15,7 +15,7 @@
   const byId = (list, p, url) => { const x = p[0] != null && (A[list] || [])[p[0]]; return x && x.id ? url(x.id) : url(); };
   /* Chữ trên app: đoán màn theo đầu mã của ô; không nằm trong bảng thì mở Trang chủ */
   const UI_AT = [[/^(gx|g[A-Z]|gt[A-Z]|guest[A-Z]|zalo|zs[A-Z])/, '#/tu-van'], [/^(gf|st[A-Z]|moFit|moTier)/, '#/chon-lo-trinh'], [/^(own|cIndex|tabs?[A-Z]|gCc|shop|cd[A-Z]|exp[A-Z]|dur|map|stage|price|bundle|plExp)/, '#/khoa-hoc'],
-    [/^(tv|ls[A-Z]|lesson|qx|sn[A-Z]|pt[A-Z]|hw|cuon|au[A-Z])/, () => '#/khoa-hoc/' + MAIN() + '/buoi-1/phan-1'], [/^(wb|sesS|sesN)/, () => '#/khoa-hoc/' + MAIN()], [/^(mix|pr[IA]|practice|daily|grp|wkMore|spk|test|rp[A-Z])/, '#/luyen-tap'], [/^(tc|mk)/, '#/thi-thu'],
+    [/^(tv|ls[A-Z]|lesson|qx|sn[A-Z]|pt[A-Z]|hw|cuon|au[A-Z])/, () => '#/khoa-hoc/' + MAIN() + '/buoi-1/phan-1'], [/^(wb|sesS|sesN|ck[A-Z])/, () => '#/khoa-hoc/' + MAIN()], [/^(mix|pr[IA]|practice|daily|grp|wkMore|spk|test|rp[A-Z])/, '#/luyen-tap'], [/^(tc|mk)/, '#/thi-thu'],
     [/^(pf|prof|acct|pass|logout|ohShow)/, '#/ho-so'], [/^(prog|wk|odds|po[A-Z]|hzNoScore|hzTry1)/, '#/tien-do'], [/^er[A-Z]/, '#/dang-ky-thi'], [/^mod[A-Z]/, '#/module'], [/^hbHw/, '#/bai-giao'], [/^(cart|inBundle)/, '#/gio-hang'], [/^(co[A-Z]|ord|why|noRefund|swapNote|pgRangeOrders)/, '#/thanh-toan'], [/^cp[A-Z]/, '#/module/luyen-go']];
   A.EDIT_ROUTES = {
     GOAL: '#/chon-lo-trinh', COURSE_MAP: '#/khoa-hoc',

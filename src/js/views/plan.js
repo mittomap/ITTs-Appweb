@@ -77,24 +77,28 @@
     return out;
   }
 
+  /* Số đề thi thử còn phải làm = số đề Tư vấn đã tính cho mục tiêu này (GOAL.mocksB1, mocksB2...) trừ các đề đã làm, để hai màn nói cùng một số. APTIS chưa xếp đề vào lịch nhưng vẫn chừa giờ. Đề còn dư là việc làm thêm khi rảnh */
+  const deCan = () => { const c = examOn(), G = A.GOAL || {}, ex = c ? c.exam : 'VSTEP'; if ((G.noMock || []).includes(ex)) return 0; const g = A.targetField(ex).val, n = g === 'B1' ? +G.mocksB1 : g === 'B2' ? +G.mocksB2 : +G.mocksOther, D = A.MOCKS.filter((T) => A.examOf(T) === ex && !T.secs), open = D.filter((T) => !tested(T.id) && (ex !== 'VSTEP' || A.guestCan('m', T.id))).length, left = Math.max(0, (isFinite(n) ? n : 3) - D.filter((T) => tested(T.id)).length); return ex === 'VSTEP' ? Math.min(open, left) : left; };
   /* Chia việc từ ngày start đến trước ngày thi. skip: các việc coi như đã xong (việc hôm nay khi xem các ngày sau). */
-  function project(start, skip) {
-    const pl = P(), exam = parse(prof().examDate), days = [];
-    for (let d = new Date(start); d < exam; d = addD(d, 1)) if (pl.wd.includes(d.getDay())) days.push(new Date(d));
-    const cap = Math.max(20, minsOf(pl)), last = days[days.length - 1], rest = days.length >= 4 && last && A.dayKey(addD(last, 1)) === prof().examDate ? days.pop() : null;
+  /* opt: { mins, exam } để thử số phút, ngày thi khác mà không đổi lộ trình đã lưu */
+  function project(start, skip, opt) {
+    opt = opt || {};
+    const pl = P(), exam = opt.exam ? new Date(opt.exam) : parse(prof().examDate), { days, rest } = A.goalStudy(Math.round((exam - start) / 864e5), pl.wd, start); /* cùng cách đếm ngày với Tư vấn (goal-calc.js) */
+    const cap = Math.max(20, opt.mins || minsOf(pl));
     const out = days.map((d) => ({ d, keys: [], used: 0 })), N = out.length, over = [], sk = new Set(skip || []);
     const skipPart = (id, i) => (skip || []).some((k) => { const [t, x, rg] = k.split(':'); if (t !== 's' || x !== id) return false; if (!rg) return true; const [a, b] = rg.split('-').map(Number); return i >= a && i <= b; });
     /* 1) Các buổi chưa xong, theo thứ tự, từng phần một (khóa hết hạn: không xếp buổi đang khóa vào lộ trình) */
     const ses = MS().filter((s) => !A.sessionStats(s).done && A.sessionOpen(A.courseOfSession(s.id), s.id)), U = [];
     ses.forEach((s, n) => { const M = raw(s); if (!M) { if (!sk.has('s:' + s.id)) U.push({ s, i: -1, m: lenOf(s), n }); return; } M.forEach((m, i) => { if (!skipPart(s.id, i) && !partsDone(s, i, i)) U.push({ s, i, m, n }); }); });
-    const mk = vOn() ? A.MOCKS.filter((T) => !T.secs && !tested(T.id) && A.guestCan('m', T.id)) : [], pr = practiceOrder().filter((T) => !sk.has('p:' + T.id));
-    const sesM = U.reduce((t, x) => t + x.m, 0), need = sesM + mk.length * MOCKM(), have = N * cap;
+    const mkAll = vOn() ? A.MOCKS.filter((T) => !T.secs && !tested(T.id) && A.guestCan('m', T.id)) : [], mkN = deCan(), mk = mkAll.slice(0, mkN), pr = practiceOrder().filter((T) => !sk.has('p:' + T.id));
+    const sesM = U.reduce((t, x) => t + x.m, 0), need = sesM + mkN * MOCKM(), have = N * cap;
+    if (opt.sum) return { days: [], over: [], N, need, have, sesM }; /* chỉ cần số giờ, không xếp ngày */
     /* Còn dư giờ thì cứ vài buổi xen một đề luyện, không dồn hết đề về cuối */
-    const mixN = Math.min(pr.length, Math.floor(ses.length / 3), Math.max(0, Math.floor((have - need) / 2 / 45))), step = mixN ? Math.max(3, Math.floor(ses.length / mixN)) : 0, line = [];
+    const mixN = opt.lax ? 0 : Math.min(pr.length, Math.floor(ses.length / 3), Math.max(0, Math.floor((have - need) / 2 / 45))), step = mixN ? Math.max(3, Math.floor(ses.length / mixN)) : 0, line = [];
     { let k = 0; U.forEach((x, i) => { line.push(x); if (step && k < mixN && x.n % step === step - 1 && (U[i + 1] || {}).n !== x.n) { const t = task('p:' + pr[k].id); if (t && !t.done()) line.push({ key: t.key, m: t.mins }); k++; } }); pr.splice(0, k); }
-    let di = 0, E = 0;
+    let di = 0, E = 0, cum = 0;
     line.forEach((x) => {
-      while (di < N && out[di].used > 0 && out[di].used + x.m > cap + 2) di++;
+      if (opt.lax) { while (di < N - 1 && cum + x.m / 2 > (di + 1) * cap) di++; cum += x.m; } else while (di < N && out[di].used > 0 && out[di].used + x.m > cap + 2) di++;
       if (di >= N) { const k = x.key || 's:' + x.s.id; if (!over.includes(k)) over.push(k); return; }
       const o = out[di]; o.used += x.m; if (x.key) { o.keys.push(x.key); return; }
       E = di + 1; if (x.i < 0) { o.keys.push('s:' + x.s.id); return; }
@@ -102,11 +106,14 @@
       if (l) o.keys[l.at] = key; else o.keys.push(key);
       o.last = { s: x.s, a, at: l ? l.at : o.keys.length - 1 };
     });
+    /* Đủ giờ mà không xếp hết chỉ vì mỗi ngày lẻ vài phút: xếp lại sát hơn, ngày hơn vài phút bù ngày kém, để không báo thiếu khi tổng giờ đã đủ */
+    if (!opt.lax && sesM <= have + 6 && over.some((k) => /^s:/.test(k))) return project(start, skip, Object.assign({}, opt, { lax: 1 }));
     /* 2) Thi thử rải đều từ lúc học xong tới ngày thi; 3) đề luyện lấp vào các ngày còn chỗ */
     const put = (key, from, min) => { const t = task(key); if (!t || t.done() || sk.has(key)) return from; const ok = (o) => !o.used || o.used + t.mins <= cap; let d = -1; for (let i = Math.min(from, N); i < N && d < 0; i++) if (ok(out[i])) d = i; for (let i = Math.min(from, N) - 1; i >= min && d < 0; i--) if (ok(out[i])) d = i; if (d < 0) { over.push(key); return from; } out[d].keys.push(key); out[d].used += t.mins; return d; };
     const E0 = Math.min(N, Math.max(E, Math.floor(N * 0.3)));
     mk.forEach((T, i) => { const d = put('m1:' + T.id, N - E0 < mk.length * 3 ? E : E0 + Math.floor((i + 1) * (N - E0) / (mk.length + 1)), E); put('m2:' + T.id, d, d); });
     pr.forEach((T, i) => put('p:' + T.id, E + Math.floor(i / pr.length * (N - E)), E));
+    { const k = over.length; mkAll.slice(mkN).forEach((T) => { const d = put('m1:' + T.id, Math.floor(N * 0.8), E); if (over.length === k) put('m2:' + T.id, d, d); over.length = k; }); } /* đề còn dư: có ngày trống thì xếp, không thì thôi */
     /* Ngày còn trống: ôn dạng câu yếu, làm lại đề điểm thấp */
     const W = A.weakTypes && vOn() ? A.weakTypes().map((x) => x.t) : [];
     const low = store.get().tests.filter((t) => t.score10 != null && t.score10 < 6.5 && A.PRACTICE.some((T) => T.id === t.id && A.myExams(A.examList()).includes(A.examOf(T)))).map((t) => t.id).filter((v, i, a) => a.indexOf(v) === i);
@@ -115,8 +122,21 @@
       if (W.length) tryAdd('d:' + W[fi % Math.min(3, W.length)]); if (low.length) tryAdd('pr:' + low[fi % low.length]); fi++; });
     if (vOn()) out.forEach((o) => { if (o.used + 5 <= cap) o.keys.unshift('q'); }); /* ngày đã đủ giờ thì thôi, không vượt số phút học viên chọn */
     if (rest) out.push({ d: rest, keys: (vOn() ? ['q'] : []).concat('r'), used: 35, rest: true });
-    return { days: out, over, N, need, have };
+    return { days: out, over, N, need, have, sesM };
   }
+  /* Kịp hay chưa, dùng chung phép tính với Tư vấn: late = bài học chưa đủ giờ, short = đủ giờ học hết bài nhưng thiếu giờ làm đề thi thử, tight = vừa kịp, chưa đủ tuần ôn, ok = kịp */
+  const stateOf = (pj, exam) => { const w = Math.max(1, Math.floor((exam - parse(A.today())) / 6048e5)), dpw = P().wd.length || 1, x = pj.N ? pj.have / pj.N / 60 : 1; if (pj.over.some((k) => /^s:/.test(k))) return 'late';
+    const f = A.goalFit(A.goalWks(pj.need / 60, x, dpw, pj.N, w), w, Math.max(0, +(A.GOAL || {}).bufferWeeks || 0)); return f === 'late' ? 'short' : f; };
+  A.planState = (mins) => stateOf(project(parse(A.today()), null, { mins }), parse(prof().examDate)); /* mins trống: mức đang chọn */
+  /* Giờ học, ngày thi, mục tiêu Lộ trình đang dùng, để Tư vấn (goal.js S0) mở theo; k đổi khi một trong các số này đổi hoặc sang ngày mới */
+  A.planSig = (ex) => { try { const c = examOn(), pl = P(), d = prof().examDate || ''; if (!c || !ex || c.exam !== ex || (A.auth && A.auth.guest)) return null; return { k: [A.today(), d, +pl.mins || 0, A.targetField(ex).val].join('|'), hpd: +pl.mins > 0 ? pl.mins / 60 : 0, date: d > A.today() ? d : '' }; } catch (e) { return null; } };
+  const examOn = () => A.findCourse(A.myCourse() || '');
+  /* Số liệu thật của học viên đang học, đưa vào goalCalc (ans.mine) để Tư vấn và Lộ trình tính cùng một đề bài */
+  A.goalMine = (ans) => { try { const c = examOn(); if (!c || !ans || (A.auth && A.auth.guest)) return null; const pl = P(); if (c.exam !== ans.exam) return { rate: pf(), wd: pl.wd.slice(), dpw: pl.wd.length || 6 }; /* hỏi kỳ thi khác: vẫn là người này, nên giữ nhịp học, số ngày học */ const r = { rate: pf(), wd: pl.wd.slice(), dpw: pl.wd.length || 6, goal: A.targetField(c.exam).val, legs: legs() };
+    if (!soonN() && MS().every((s) => A.sessionOpen(A.courseOfSession(s.id), s.id))) { const q = project(parse(A.today()), null, { exam: addD(parse(A.today()), 30), sum: 1 }); r.sesH = q.sesM / 60; r.mockH = (q.need - q.sesM) / 60; }
+    return r; } catch (e) { return null; } };
+  /* Khả năng đạt ở Tư vấn cho đúng mục tiêu VSTEP đang học: đúng số của Nhà tiên tri ở Trang chủ, tính lại phần thời gian theo giờ học, ngày thi đang chọn. Bài học còn chưa đủ giờ thì chưa đoán, như Trang chủ */
+  A.oddsMine = (R) => { try { if (!R || !R.same || R.exam !== 'VSTEP' || !vOn()) return null; const have = R.studyN * R.hpd, o = A.passOdds(R.W ? { v: Math.min(1, R.total ? (have + 0.1) / R.total : 1) } : { v: 1 }); return !o || o.wait || o.pct == null ? null : R.W && R.lesH > have + 0.1 ? 'late' : o.pct; } catch (e) { return null; } };
 
   const sig = () => [prof().examDate, A.targetField().val, A.targetField('VSTEP').val, minsOf(P()), P().wd.join(''), legs().join('+'), A.myExams(A.examList()).join(''), 'v2'].join('|');
   /* Chốt việc hôm nay (một lần mỗi ngày, hoặc khi đổi cài đặt) */
@@ -157,7 +177,7 @@
   const R = (k) => (A.oddsRule ? A.oddsRule(k) : 0);
   const lvMin = (lv) => { const x = (A.VSTEP_LEVELS || []).find((r) => r && r.level === lv), m = x && String(x.band || '').replace(',', '.').match(/\d+(\.\d+)?/); return m ? +m[0] : { B1: 4, B2: 6, C1: 8.5 }[lv] || 6; };
   const vstepTest = (t) => { if (t.score10 == null || t.phan) return 0; const M = A.MOCKS.find((x) => x.id === t.id); if (M) return M.secs ? 0 : 2; const T = A.PRACTICE.find((x) => x.id === t.id); return T && A.examOf(T) === 'VSTEP' && A.courseOfT(T) !== 'vstep-a2' ? 1 : 0; };
-  A.passOdds = () => {
+  A.passOdds = (gia) => {
     const tg = A.targetField('VSTEP').val, min = lvMin(tg), need = Math.max(1, R('minTests'));
     const L = store.get().tests.map((t) => ({ t, w: vstepTest(t) })).filter((x) => x.w).sort((a, b) => new Date(b.t.date) - new Date(a.t.date)).slice(0, Math.max(need, R('recent')));
     if (L.length < need) return { tg, min, wait: need - L.length, have: L.length };
@@ -165,13 +185,13 @@
     const ses = MS(), doneS = ses.filter((x) => A.sessionStats(x).done).length;
     const pl = P(), act = store.get().activity || {}; let planned = 0, active = 0;
     for (let i = 0; i < 14; i++) { const d = addD(parse(A.today()), -i); if (pl.wd.includes(d.getDay())) planned++; if (act[A.dayKey(d)] != null) active++; }
-    let fit = 1, left = 0, over = 0;
-    try { const pj = project(parse(A.today())); left = pj.days.reduce((s, o) => s + o.keys.filter((k) => /^(s|m1|m2):/.test(k)).length, 0); over = pj.over.filter((k) => /^(s|m1|m2):/.test(k)).length; fit = left + over ? left / (left + over) : 1; } catch (e) { /* bỏ qua */ }
+    let fit = 1, st = 'ok';
+    try { const pj = project(parse(A.today())); st = stateOf(pj, parse(prof().examDate)); fit = gia ? gia.v : st === 'late' || st === 'short' ? Math.min(1, pj.have / Math.max(1, pj.need)) : 1; } catch (e) { if (gia) fit = gia.v; }
     const F = [
       { k: 'score', w: R('wScore'), v: 1 / (1 + Math.exp(-(avg - min) / 0.72)), name: 'Điểm làm đề gần đây', note: `Trung bình ${A.num1(avg)}/10 của ${L.length} bài gần nhất (thi thử tính gấp đôi), mốc ${tg} là ${A.num1(min)}` },
       { k: 'progress', w: R('wProgress'), v: ses.length ? doneS / ses.length : 0, name: 'Tiến độ chặng', note: `Đã xong ${doneS}/${ses.length} bài` },
       { k: 'habit', w: R('wHabit'), v: planned ? Math.min(1, active / planned) : 0, name: 'Học đều theo lịch', note: `Có học ${active}/${planned} ngày học theo lịch trong 14 ngày qua` },
-      { k: 'time', w: R('wTime'), v: fit, name: 'Lộ trình kịp trước ngày thi', note: over ? `Còn ${over} việc chưa xếp hết được nếu bạn học ${hm(minsOf(pl))} mỗi ngày` : 'Các việc còn lại xếp vừa đủ đến ngày thi' }
+      { k: 'time', w: R('wTime'), v: fit, name: 'Lộ trình kịp trước ngày thi', note: A.uiTx({ late: 'plLateS', short: 'plShortS', tight: 'plTightS' }[st] || 'plOkS', { gio: hm(minsOf(pl)) }) }
     ].filter((f) => f.w > 0);
     const tw = F.reduce((s, f) => s + f.w, 0) || 1;
     const pct = Math.max(1, Math.min(99, Math.round(F.reduce((s, f) => s + f.v * f.w, 0) / tw * 100)));
@@ -262,19 +282,19 @@
       const T = todayTasks(), pl = P(), td = parse(A.today());
       const pj = project(td), fut = project(addD(td, 1), pl.tasks);
       const n = T.filter(isDone).length, exam = parse(prof().examDate);
-      const sesLeft = MS().filter((s) => !A.sessionStats(s).done).length, mkLeft = vOn() ? A.MOCKS.filter((x) => !x.secs && !tested(x.id)).length : 0;
+      const sesLeft = MS().filter((s) => !A.sessionStats(s).done).length, mkLeft = vOn() ? deCan() : 0;
       /* Lời khuyên phải làm theo được: chỉ gợi ý số phút có trong danh sách chọn, không đủ thì nói thẳng và đưa lối khác (đổi chặng, đổi ngày thi) */
       const U = (k, v) => esc(A.uiTx(k, v)), sesOver = new Set(pj.over.filter((k) => /^s:/.test(k)).map((k) => k.split(':')[1])).size, ex0 = (A.findCourse(A.myCourse() || '') || {}).exam || '';
       /* xếp thử với từng mức rồi mới gợi ý, để bấm là kịp thật */
-      const thu = (m) => { const m0 = pl.mins; pl.mins = m; const r = project(td); if (m0 == null) delete pl.mins; else pl.mins = m0; return r.over.some((k) => /^s:/.test(k)) ? 0 : r.have >= r.need ? 2 : 1; };
-      /* tight: các buổi xếp vừa nhưng chưa đủ giờ làm bài tập, thi thử theo công thức lúc tư vấn */
-      const tight = !sesOver && pj.have < pj.need, OP = !sesOver && !tight ? [] : MINS().sort((a, b) => a - b).filter((m) => m > minsOf(pl)).map((m) => [m, thu(m)]), up = (OP.find((x) => x[1] === 2) || (sesOver ? OP.find((x) => x[1]) : 0) || [0])[0], more = pl.wd.length < 7, mxm = !up && OP.length ? OP[OP.length - 1][0] : 0; /* mức nào cũng chưa kịp: vẫn mời học nhiều hơn, bớt được số buổi thiếu */
+      const LV = { late: 0, short: 1, tight: 2, ok: 3 }, thu = (m) => { const h = pj.N * m; return LV[stateOf({ N: pj.N, need: pj.need, have: h, over: pj.sesM > h + 6 ? ['s:'] : [] }, exam)]; } /* đủ tổng giờ là project() xếp hết bài, nên chỉ cần so giờ */, st = stateOf(pj, exam);
+      /* st: xem stateOf. Chưa kịp, thiếu giờ làm đề thì mời mức ít nhất đủ cả bài lẫn đề (cùng số với Tư vấn); vừa kịp thì mời mức có thêm tuần ôn */
+      const tight = st === 'tight', short_ = st === 'short', OP = st === 'ok' ? [] : MINS().sort((a, b) => a - b).filter((m) => m > minsOf(pl)).map((m) => [m, thu(m)]), up = (OP.find((x) => x[1] >= (tight ? 3 : 2)) || (sesOver ? OP.find((x) => x[1]) : 0) || [0])[0], more = pl.wd.length < 7, mxm = !up && OP.length ? OP[OP.length - 1][0] : 0; /* mức nào cũng chưa kịp: vẫn mời học nhiều hơn, bớt được số buổi thiếu */
       /* chưa hỏi học từ chặng nào thì hỏi trước, chưa đếm quá tải của những chặng có thể không học */
       const need = !!(ex0 && A.startNeed && A.startNeed(ex0));
-      const status = need ? '' : tight && up ? `<div class="pl-warn">${icon.bulb(15)}<div><span>${U('plTight', { gio: hm(minsOf(pl)), them: hm(up) })}</span><div class="pl-fix"><button type="button" class="btn btn-sm b-o" data-pmins="${up}">${U('plFixMins', { gio: hm(up) })}</button></div></div></div>` : sesOver
-        ? `<div class="pl-warn">${icon.bulb(15)}<div><span>${U('plOver', { n: theoChang(quaTai(pj.over)) || sesOver + ' bài học' })} ${up ? U('plOverUp', { gio: hm(up) }) : U(!more && !mxm && !(ex0 && A.startWhole && A.startWhole(ex0) && legs().length > 1) ? 'plOverOne' : 'plOverNo')}</span><div class="pl-fix">${up ? `<button type="button" class="btn btn-sm b-o" data-pmins="${up}">${U('plFixMins', { gio: hm(up) })}</button>` : ''}${mxm ? `<button type="button" class="btn btn-sm b-o" data-pmins="${mxm}">${U('plFixMins', { gio: hm(mxm) })}</button>` : ''}${more && !up ? `<button type="button" class="btn btn-sm b-o" data-pwall>${U('plFixDays')}</button>` : ''}${ex0 && A.startWhole && A.startWhole(ex0) && legs().length > 1 ? `<button type="button" class="btn btn-sm b-o" data-stpick="${esc(ex0)}">${U('stChange')}</button>` : ''}<button type="button" class="btn btn-sm b-o" data-pdate>${U('plFixDate')}</button></div></div></div>`
+      const status = need ? '' : tight && up ? `<div class="pl-warn">${icon.bulb(15)}<div><span>${U('plTight', { gio: hm(minsOf(pl)), them: hm(up) })}</span><div class="pl-fix"><button type="button" class="btn btn-sm b-o" data-pmins="${up}">${U('plFixMins', { gio: hm(up) })}</button></div></div></div>` : sesOver || short_
+        ? `<div class="pl-warn">${icon.bulb(15)}<div><span>${short_ ? U('plShort', { gio: hm(minsOf(pl)) }) : U('plOver', { n: theoChang(quaTai(pj.over)) || sesOver + ' bài học' })} ${up ? U(OP.find((x) => x[0] === up)[1] >= 2 ? 'plOverUp' : 'plOverUpS', { gio: hm(up) }) : U(!more && !mxm && !(ex0 && A.startWhole && A.startWhole(ex0) && legs().length > 1) ? 'plOverOne' : 'plOverNo')}</span><div class="pl-fix">${up ? `<button type="button" class="btn btn-sm b-o" data-pmins="${up}">${U('plFixMins', { gio: hm(up) })}</button>` : ''}${mxm ? `<button type="button" class="btn btn-sm b-o" data-pmins="${mxm}">${U('plFixMins', { gio: hm(mxm) })}</button>` : ''}${more && !up ? `<button type="button" class="btn btn-sm b-o" data-pwall>${U('plFixDays')}</button>` : ''}${ex0 && A.startWhole && A.startWhole(ex0) && legs().length > 1 ? `<button type="button" class="btn btn-sm b-o" data-stpick="${esc(ex0)}">${U('stChange')}</button>` : ''}<button type="button" class="btn btn-sm b-o" data-pdate>${U('plFixDate')}</button></div></div></div>`
         : soonN() ? `<p class="pl-ok">${icon.info ? icon.info(15) : icon.check(15)}<span>${U('plSoon')}</span></p>`
-        : `<p class="pl-ok">${icon.check(15)}<span>Kịp lộ trình với ${hm(minsOf(pl))} mỗi ngày, ${pl.wd.length} ngày một tuần.${pj.over.length ? ' ' + U('plOverTest') : ''}</span></p>`;
+        : `<p class="pl-ok">${icon.check(15)}<span>${U(tight ? 'plOkTight' : 'plOkAll', { gio: hm(minsOf(pl)), ngay: pl.wd.length })}${pj.over.length ? ' ' + U('plOverTest') : ''}</span></p>`;
       /* Khóa hết hạn trước ngày thi: báo từ bây giờ, không đợi tới lúc hết hạn */
       const uE = A.units().filter((u) => !u.wait && u.left > 0 && (u.exams || []).includes(ex0)).sort((a, b) => b.end - a.end)[0], lack = uE ? Math.ceil((+exam - +uE.end) / 864e5) : 0;
       const lackNote = lack > 0 ? `<p class="pl-warn pl-exp">${icon.clock(15)}<span>${U('plLack', { ngay: A.fmtDate(uE.end), n: lack })}</span><button class="btn btn-sm b-o" data-renew="${esc(uE.cid || 'app')}">${U('plExpBtn')}</button></p>` : '';

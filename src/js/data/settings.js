@@ -168,6 +168,8 @@
     ['rPickV', 'Thẻ phòng: số người đang chờ riêng phòng này · {n}', '{n} người'],
     ['rPickV0', 'Thẻ phòng: khi chưa ai chờ riêng phòng này', 'Chưa có ai'],
     ['rGo', 'Thẻ phòng: nút xếp hàng vào phòng này', 'Xếp hàng phòng này'],
+    ['stBreak', 'Giờ trực: nhãn khi Mentor đang trực đều tạm nghỉ', 'Mentor đang tạm nghỉ'],
+    ['stBreakS', 'Giờ trực: dòng phụ khi Mentor đang tạm nghỉ', 'Bạn cứ xếp hàng trước, Mentor quay lại sẽ gọi bạn.'],
     ['rPause', 'Thẻ phòng: Mentor đang giải lao (đi đâu đó một lát)', 'Mentor tạm nghỉ một lát, sẽ quay lại'],
     ['rEtaPause', 'Thẻ phòng: chờ dự kiến khi Mentor tạm nghỉ', 'Khi Mentor quay lại'],
     ['rClosed', 'Thẻ phòng: lời khi chưa có Mentor trực', 'Khi Mentor vào phòng, bạn xếp hàng để gọi video.'],
@@ -211,6 +213,11 @@
     ['qNone', 'Học viên: thay câu hỏi khi học viên xếp hàng không ghi câu hỏi (thẻ đang chờ, thẻ câu hỏi trong phòng)', 'Bạn chưa ghi câu hỏi. Bạn cứ hỏi trực tiếp khi vào phòng nhé.'],
     ['qNoneH', 'Học viên: thay câu hỏi trong lịch sử các lượt khi không ghi câu hỏi', 'Không ghi câu hỏi trước'],
     ['noQ', 'Nhãn phía mentor khi học viên không ghi câu hỏi (chữ phụ)', 'Không ghi câu hỏi trước'],
+    ['pGoal', 'Hồ sơ học viên (Cổng Mentor): mục tiêu · {s} = kỳ thi và đầu ra', 'Mục tiêu {s}'],
+    ['pGoal0', 'Hồ sơ học viên (Cổng Mentor): học viên chưa chọn đầu ra · {s} = kỳ thi', '{s}, chưa chọn mục tiêu'],
+    ['pExam', 'Hồ sơ học viên (Cổng Mentor): ngày thi · {d} ngày · {n} số ngày còn lại', 'Thi {d}, còn {n} ngày'],
+    ['pExam0', 'Hồ sơ học viên (Cổng Mentor): chưa đặt ngày thi', 'Chưa đặt ngày thi'],
+    ['pPace', 'Hồ sơ học viên (Cổng Mentor): tốc độ học · {s}', 'Tốc độ {s}'],
     ['pNoCourse', 'Hồ sơ học viên (Cổng Mentor): chưa mua khóa nào', 'Chưa có khóa học nào'],
     ['pLast', 'Hồ sơ học viên (Cổng Mentor): bài học gần nhất · {s} = tên bài', 'Gần nhất: {s}'],
     ['pNoLesson', 'Hồ sơ học viên (Cổng Mentor): chưa học bài nào', 'Chưa học bài nào'],
@@ -234,7 +241,8 @@
     ['qxHint', 'Ô câu hỏi thu gọn: dòng giải thích nhỏ', 'Bạn viết câu hỏi và đính kèm bài nếu cần. Mentor trả lời ngay ở trang này.'],
     ['qxBtn', 'Ô câu hỏi thu gọn: nút mở ô câu hỏi', 'Nhắn câu hỏi'],
     ['qxLive', 'Khi xếp hàng gặp Zoom: nút mở ô ghi trước câu hỏi', 'Ghi trước câu hỏi cho Mentor (không bắt buộc)'],
-    ['fUnl', 'Ô ghi câu hỏi: dùng Mentor không giới hạn · {n} ngày', 'Lượt này dùng Mentor không giới hạn của bạn (còn {n} ngày).'],
+    ['fUnl', 'Ô ghi câu hỏi: đang có Mentor theo tuần, tháng · {goi} · {n} ngày', 'Bạn đang có {goi}, còn {n} ngày. Gọi video không tính lượt.'],
+    ['fUnlDay', 'Ô ghi câu hỏi: vừa có gói tuần, tháng vừa còn ngày lẻ · {n} ngày · {ngay} hạn dùng', '{n} ngày mua theo ngày vẫn còn nguyên, dùng trước {ngay}.'],
     ['fUsed', 'Ô ghi câu hỏi: hôm nay đã trừ ngày · {n} ngày còn', 'Hôm nay bạn đã dùng 1 ngày Mentor, nên các lượt tiếp theo trong hôm nay không bị trừ thêm. Bạn còn {n} ngày.'],
     ['fFirst', 'Ô ghi câu hỏi: lượt đầu trong ngày · {n} ngày còn', 'Lượt vào phòng đầu tiên hôm nay sẽ trừ 1 ngày Mentor, các lượt sau trong hôm nay không trừ thêm. Bạn còn {n} ngày.'],
     ['fTrial', 'Ô ghi câu hỏi: nhắn hỏi dùng câu thử · {n}', 'Câu này dùng 1 câu hỏi thử miễn phí (còn {n}).'],
@@ -432,12 +440,12 @@
     ['hzTryOff', 'Chưa có gói, ngoài giờ trực: dòng phụ ({next} giờ mở lại)', 'Bạn gửi trước, Mentor đọc và trả lời trong app. Mentor trực lại {next}.'],
     ['nrTitle', 'Chưa có gói: tiêu đề', 'Hỏi Mentor dành cho học viên có gói Mentor'],
     ['nrNone', 'Chưa có gói: giải thích', 'Bạn chưa có gói Mentor còn hạn, hoặc đã dùng hết ngày Mentor.'],
-    ['nrHow', 'Chưa có gói: cách có gói ({han} = hạn dùng ngày Mentor, tự lấy theo cài đặt)', 'Bạn mua Mentor theo ngày, theo tuần hoặc theo tháng. Mua theo ngày thì ngày nào cần mới dùng, trong {han} tháng. Gói trả phí nào cũng được nhắn hỏi Mentor không giới hạn.'],
+    ['nrHow', 'Chưa có gói: cách có gói ({han} = hạn dùng ngày Mentor, tự lấy theo cài đặt)', 'Bạn mua Mentor theo ngày, theo tuần hoặc theo tháng. Mua theo ngày thì ngày nào cần mới dùng, trong {han} tháng. Gói nào cũng nhắn hỏi được, không tính lượt.'],
     ['nrFree', 'Chưa có gói: còn câu thử · {n}', 'Bạn được gửi miễn phí {n} tin nhắn hỏi Mentor, tính cả câu hỏi thêm, để xem Mentor trả lời thế nào.'],
     ['nrFreeOut', 'Chưa có gói: hết câu thử', 'Bạn đã dùng hết câu hỏi thử miễn phí.'],
-    ['nrPend', 'Có Mentor chưa bắt đầu · {n} tháng', 'Bạn có Mentor không giới hạn {n} tháng chưa bắt đầu. Bấm Bắt đầu Mentor để dùng ngay.'],
+    ['nrPend', 'Có Mentor chưa bắt đầu · {n} tháng', 'Bạn có Mentor {n} tháng chưa bắt đầu. Bấm Bắt đầu Mentor để dùng ngay.'],
     ['grTitle', 'Chỉ có ngày được tặng, ngoài giờ: tiêu đề', 'Ngày Mentor được tặng dùng trong giờ gặp Mentor'],
-    ['grText', 'Chỉ có ngày được tặng, ngoài giờ: giải thích · {n} ngày', 'Bạn được tặng {n} ngày để gọi video khi Mentor sẵn sàng. Ngoài giờ, bạn dùng các câu hỏi thử miễn phí để nhắn Mentor, hoặc chọn gói Mentor để nhắn hỏi không giới hạn.'],
+    ['grText', 'Chỉ có ngày được tặng, ngoài giờ: giải thích · {n} ngày', 'Bạn được tặng {n} ngày để gọi video khi Mentor sẵn sàng. Ngoài giờ, bạn dùng các câu hỏi thử miễn phí để nhắn Mentor, hoặc mua Mentor theo ngày, tuần, tháng để nhắn hỏi thoải mái.'],
     ['bTry', 'Nút gửi câu hỏi thử', 'Gửi câu hỏi thử'],
     ['bShop', 'Nút chọn gói', 'Chọn gói Mentor'],
     ['bStart', 'Nút bắt đầu Mentor', 'Bắt đầu Mentor'],
@@ -447,11 +455,11 @@
     ['selfText', 'Cuối bài học: lời mời hỏi · {btn} = chữ nút hỏi trong bài', 'Nếu đọc lại giải thích và làm lại câu sai mà vẫn vướng, bạn hỏi Mentor nhé. Muốn hỏi về một câu, bạn bấm {btn} ngay trên câu đó. Muốn hỏi chung về cả bài học, bạn bấm nút bên dưới.'],
     ['selfBtn', 'Cuối bài học: nút hỏi về bài học', 'Hỏi Mentor về bài này'],
     ['aBadge', 'Hộp hỏi nhanh: nhãn trên đầu', 'Hỏi Mentor'],
-    ['aPend', 'Hộp hỏi nhanh: có Mentor chưa bắt đầu · {n} tháng', 'Bạn có Mentor không giới hạn {n} tháng chưa bắt đầu. Bấm Bắt đầu Mentor để hỏi không giới hạn.'],
-    ['aGift', 'Hộp hỏi nhanh: chỉ còn ngày được tặng', 'Ngày Mentor được tặng dùng để gọi video khi Mentor sẵn sàng. Muốn nhắn hỏi không giới hạn, bạn cần có gói Mentor trả phí.'],
+    ['aPend', 'Hộp hỏi nhanh: có Mentor chưa bắt đầu · {n} tháng', 'Bạn có Mentor {n} tháng chưa bắt đầu. Bấm Bắt đầu Mentor để hỏi ngay.'],
+    ['aGift', 'Hộp hỏi nhanh: chỉ còn ngày được tặng', 'Ngày Mentor được tặng dùng để gọi video khi Mentor sẵn sàng. Muốn nhắn hỏi thoải mái, bạn mua Mentor theo ngày, tuần hoặc tháng.'],
     ['aFree', 'Hộp hỏi nhanh: còn câu thử · {n}', 'Bạn được gửi miễn phí {n} tin nhắn hỏi Mentor.'],
     ['aFreeOut', 'Hộp hỏi nhanh: hết câu thử', 'Bạn đã dùng hết câu hỏi thử miễn phí.'],
-    ['aUnl', 'Hộp hỏi nhanh: Mentor không giới hạn · {n} ngày', 'Mentor không giới hạn, còn {n} ngày.'],
+    ['aUnl', 'Hộp hỏi nhanh: đang có Mentor theo tuần, tháng · {goi} · {n} ngày', 'Bạn đang có {goi}, còn {n} ngày.'],
     ['aSes', 'Hộp hỏi nhanh: còn ngày · {n}', 'Bạn còn {n} ngày Mentor. Nhắn hỏi thì không bị trừ. Hôm nào gọi video thì trừ 1 ngày, dù bạn vào phòng mấy lượt.'],
     ['aGiftUse', 'Hộp hỏi nhanh: ngày được tặng · {n}', 'Bạn còn {n} ngày Mentor được tặng. Hôm nào vào phòng Mentor thì mới trừ.'],
     ['aQueued', 'Hộp hỏi nhanh: đang trong hàng chờ', 'Bạn đang trong hàng chờ gọi video, nên câu này sẽ được gửi dưới dạng tin nhắn.'],
@@ -459,10 +467,10 @@
     ['bSend', 'Hộp hỏi nhanh: nút gửi', 'Gửi câu hỏi'],
     ['bTrial', 'Hộp hỏi nhanh: nút gửi thử', 'Gửi thử miễn phí'],
     ['bZoom', 'Hộp hỏi nhanh: nút xếp hàng Zoom', 'Xếp hàng gọi video'],
-    ['pTitle', 'Trọn bộ + Mentor chưa bắt đầu: tiêu đề', 'Bắt đầu Mentor không giới hạn trước?'],
-    ['pText', 'Trọn bộ + Mentor chưa bắt đầu: giải thích · {n} tháng', 'Bạn có gói Mentor không giới hạn {n} tháng nhưng chưa bắt đầu dùng. Nếu bắt đầu ngay, lượt gọi video này không bị trừ vào ngày được tặng.'],
-    ['pOk', 'Trọn bộ + Mentor chưa bắt đầu: nút bắt đầu', 'Bắt đầu Mentor rồi xếp hàng'],
-    ['pGift', 'Trọn bộ + Mentor chưa bắt đầu: nút dùng ngày được tặng', 'Dùng ngày được tặng'],
+    ['pTitle', 'Mentor mua kèm gói cũ, chưa bắt đầu: tiêu đề', 'Bắt đầu gói Mentor trước?'],
+    ['pText', 'Mentor mua kèm gói cũ, chưa bắt đầu: giải thích · {n} tháng', 'Bạn có gói Mentor {n} tháng nhưng chưa bắt đầu dùng. Nếu bắt đầu ngay, lượt gọi video này không bị trừ vào ngày được tặng.'],
+    ['pOk', 'Mentor mua kèm gói cũ, chưa bắt đầu: nút bắt đầu', 'Bắt đầu Mentor rồi xếp hàng'],
+    ['pGift', 'Mentor mua kèm gói cũ, chưa bắt đầu: nút dùng ngày được tặng', 'Dùng ngày được tặng'],
     ['kEdit', 'Sửa câu hỏi đã gửi: tiêu đề', 'Sửa câu hỏi'],
     ['kEditOk', 'Sửa câu hỏi đã gửi: nút lưu', 'Lưu'],
     ['kAdd', 'Bổ sung: tiêu đề', 'Bổ sung câu hỏi'],
@@ -470,7 +478,7 @@
     ['kMore', 'Hỏi thêm: tiêu đề', 'Hỏi thêm Mentor'],
     ['kMoreOk', 'Hỏi thêm: nút gửi', 'Gửi câu hỏi thêm'],
     ['kMoreTrial', 'Hỏi thêm khi chưa có gói · {n} câu thử còn', 'Câu hỏi thêm này dùng 1 câu hỏi thử miễn phí (còn {n}).'],
-    ['kMoreOut', 'Hỏi thêm khi hết câu thử', 'Bạn đã dùng hết câu hỏi thử miễn phí. Chọn gói Mentor để hỏi thêm không giới hạn.'],
+    ['kMoreOut', 'Hỏi thêm khi hết câu thử', 'Bạn đã dùng hết câu hỏi thử miễn phí. Mua gói Mentor để hỏi thêm.'],
     ['kAttach', 'Nút đính kèm', 'Đính kèm'],
     ['tEdited', 'Báo: đã sửa', 'Đã sửa. Mentor sẽ thấy câu hỏi có ghi Đã sửa'],
     ['tShort', 'Báo: câu hỏi quá ngắn', 'Bạn viết ít nhất vài chữ nhé'],
@@ -545,7 +553,7 @@
     ['mAutoConn', 'Cổng Mentor, màn đăng nhập, Tổng quan, Vào trực: ca tự kết thúc vì đóng trang hoặc mất kết nối · {time} = giờ, {who} = "bạn" hoặc tên Mentor (màn đăng nhập)', 'Ca trực của {who} đã tự kết thúc lúc {time} vì trang Điều hành bị đóng hoặc mất kết nối quá 3 phút. Học viên đang chờ lúc đó (nếu có) đã được chuyển sang Mentor khác hoặc sang hỏi qua tin nhắn.'],
     ['mOffHrs', 'Cổng Mentor, Tổng quan và Vào trực: chưa tới giờ trực chung · {next} = giờ trực kế tiếp', 'Đang ngoài giờ trực chung nên có thể chưa ai vào hỏi. Giờ trực chung mở {next}.'],
     ['mAutoIdle', 'Cổng Mentor, thông báo lúc tự kết thúc và màn đăng nhập, Tổng quan, Vào trực: ca tự kết thúc vì hết giờ và không ai chờ · {time} = giờ, {who} = "bạn" hoặc tên Mentor', 'Ca trực của {who} đã tự kết thúc lúc {time} vì hết giờ trực và không còn ai chờ.'],
-    ['cAgree', 'Ô đồng ý (luật bảo vệ dữ liệu cá nhân): hiện lần đầu gửi câu hỏi hoặc xếp hàng gặp Mentor, ngay trên nút', 'Mình đồng ý chia sẻ tên, câu hỏi, tệp đính kèm và kết quả học với Mentor của The Tutors để được hỗ trợ.'],
+    ['cAgree', 'Ô đồng ý (luật bảo vệ dữ liệu cá nhân): hiện lần đầu gửi câu hỏi hoặc xếp hàng gặp Mentor, ngay trên nút', 'Mình đồng ý chia sẻ tên, câu hỏi, tệp đính kèm, mục tiêu, ngày thi và kết quả học với Mentor của The Tutors để được hỗ trợ.'],
     ['cPolicy', 'Ô đồng ý: chữ của liên kết chính sách', 'Xem chính sách'],
     ['cPolicyUrl', 'Ô đồng ý: địa chỉ trang chính sách bảo mật', 'https://thetutors.edu.vn/chinh-sach-bao-mat/'],
     ['cWhen', 'Hỏi Mentor hoạt động thế nào: dòng cho biết đã đồng ý chia sẻ · {d} = ngày đồng ý', 'Bạn đã đồng ý chia sẻ thông tin với Mentor từ {d}.'],
@@ -629,7 +637,7 @@
     ['how2b', 'Hướng dẫn 2 (khi có nhiều phòng)', 'Chọn "Mentor nào rảnh trước" để vào sớm nhất. Khi đang chờ, bạn được đổi phòng một lần.'],
     ['how3', 'Hướng dẫn 3 · {s} giây, {n} lần', 'Đến lượt, app đổ chuông dù bạn đang ở trang nào, bạn bấm Vào phòng trong {s} giây nhé. Gọi {n} lần chưa vào thì lượt chuyển cho người kế tiếp.'],
     ['how4', 'Hướng dẫn 4 · {n} phút', 'Mỗi lượt dài tối đa {n} phút, muốn hỏi tiếp thì bạn xếp hàng lại. Mua Mentor theo ngày thì mỗi ngày chỉ trừ một lần.'],
-    ['how5', 'Hướng dẫn 5', 'Ngoài giờ, bạn gửi câu hỏi bằng tin nhắn, Mentor trả lời trong giờ gặp kế tiếp. Buổi Mentor được tặng chỉ dùng để gọi video.'],
+    ['how5', 'Hướng dẫn 5', 'Ngoài giờ, bạn gửi câu hỏi bằng tin nhắn, Mentor trả lời trong giờ gặp kế tiếp. Ngày Mentor được tặng chỉ dùng để gọi video.'],
     ['demoTitle', 'Bản demo: tiêu đề thanh thử', 'Bản demo: thử các tình huống'],
     ['demoReal', 'Bản demo: theo giờ thật', 'Theo giờ thật'],
     ['demoOpen', 'Bản demo: trong giờ trực', 'Mentor đang sẵn sàng'],
@@ -730,11 +738,11 @@
   A.UI_TEXT = {
     /* Lối đi chung: hộp Trợ giúp, hộp Thêm, Sổ câu sai, Bài thầy giao (views/hub.js) */
     /* Trang chủ, Lộ trình, Luyện nhanh (22/12/2026, người dùng thử) */
-    plTight: 'Vừa kịp với {gio} mỗi ngày. Muốn thoải mái hơn để làm đề thì học {them}.', kpMkPhan: 'Lần làm gần nhất chưa tới nửa đề nên chưa tính điểm', kpMk0: 'Chưa thi lần nào', offWait: 'Đang mất mạng. Có mạng lại là app tự vào tiếp.', oddsSoBo: 'Ước tính sơ bộ, làm một đề thi thử đủ phần để sát hơn.', plSave: 'Lưu lộ trình', modPageT: 'Luyện thêm một phần bạn thích', plNoDate: 'Bạn chọn ngày thi nhé', plNoGoal: 'Bạn chọn mục tiêu nhé', plFromAsk: 'Tạm tính theo câu trả lời lúc tư vấn. Có ngày thi thật thì bạn sửa lại.',
+    plTight: 'Vừa kịp với {gio} mỗi ngày. Muốn có thêm tuần ôn trước ngày thi thì học {them}.', kpMkPhan: 'Lần làm gần nhất chưa tới nửa đề nên chưa tính điểm', kpMk0: 'Chưa thi lần nào', offWait: 'Đang mất mạng. Có mạng lại là app tự vào tiếp.', oddsSoBo: 'Ước tính sơ bộ, làm một đề thi thử đủ phần để sát hơn.', plSave: 'Lưu lộ trình', modPageT: 'Luyện thêm một phần bạn thích', plNoDate: 'Bạn chọn ngày thi nhé', plNoGoal: 'Bạn chọn mục tiêu nhé', plFromAsk: 'Tạm tính theo câu trả lời lúc tư vấn. Có ngày thi thật thì bạn sửa lại.',
 gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đúng:', mqLate: 'Câu này trả lời trễ hơn đã hẹn. Bạn nhắn trung tâm để nhắc giúp nhé.', mqLateZ: 'câu hỏi gửi Mentor chưa được trả lời', hmMAnsT: 'Mentor đã trả lời bạn', hmMAnsS: '{n} câu trả lời mới, bấm để đọc', hmMLateT: 'Mentor trả lời trễ', hmMLateS: 'Bạn bấm vào để nhắn trung tâm nhắc giúp nhé', hzBack: 'Lâu rồi mới gặp. Bạn nghỉ {n} ngày, giờ làm 5 phút cho quen lại trước nhé', hzBack5: 'Luyện nhanh 5 phút', hzExpSay: 'Hết hạn mất rồi. Bài bạn đã làm mình vẫn giữ, gia hạn là học tiếp được.',
     exAskT: 'Bạn thi thế nào rồi?', exAskS: 'Bạn cho app biết để xếp việc tiếp theo cho đúng.', exOk: 'Đạt rồi', exNo: 'Chưa đạt', exOkT: 'Chúc mừng bạn!', exOkS: 'Nếu muốn học lên nữa, bạn chọn mục tiêu mới nhé.', exNoT: 'Mình học tiếp nhé', exNoS: 'Bạn đặt ngày thi mới, app xếp lại lịch từ bài học bạn đang học.',
     rdDone: 'Đã học', rdDoing: 'Đang học · xong {lam}/{tong} phần', rdNext: 'Bài tiếp theo', rdNew: 'Chưa học', rdOpen: 'Mở bài học', rdMore: '+{n}', rdMoreT: 'Xem cả {n} bài', rdFold: 'Thu gọn', fxG: 'Ngữ pháp', fxV: 'Từ vựng', drMidT: 'Bạn đúng {r}/{n} câu', drMidS: 'Bạn đọc lại giải thích của các câu sai rồi làm thêm một lượt nhé.', drGo: 'Làm tiếp lượt đang dở',
-    plExp: '{khoa} đã hết hạn nên các bài học chưa được xếp vào lộ trình.', plExpBtn: 'Gia hạn', plLack: 'Bạn học tới ngày {ngay}, hết hạn trước ngày thi {n} ngày.', plOver: 'Còn {n} chưa học kịp trước ngày thi.', plOverUp: 'Học {gio} mỗi ngày là kịp.', plOverNo: 'Bạn chọn một cách dưới đây để lộ trình vừa sức hơn.', plOverOne: 'Lịch đã kín, bạn dời ngày thi thì mới học đủ được.', plApp: 'Lịch này tính tròn {gio} mỗi bài, gồm cả ôn lại và làm bài tập.', oddsLate: 'Còn {n} chưa kịp trước ngày thi. Xếp lại lộ trình xong mình mới đoán được khả năng đạt.', oddsLateGo: 'Xem cách xếp lại', paceHalf: 'Mỗi bài bạn học mất khoảng {phut} phút, lộ trình đã tính theo số này. Làm thêm {n} hoạt động là app chỉ ra dạng câu còn chậm.', plOverTest: 'Còn vài đề luyện chưa xếp vào lịch, bạn làm thêm khi rảnh nhé.', plFixMins: 'Học {gio} mỗi ngày', plFixDays: 'Học cả tuần', plFixDate: 'Đổi ngày thi', plGap: 'Bạn nghỉ {n} ngày rồi. App đã xếp lại lịch từ hôm nay, bạn bắt đầu bằng việc ngắn nhất nhé.', saveFull: 'Máy bạn đã đầy bộ nhớ nên tiến độ mới chưa lưu được.',
+    plExp: '{khoa} đã hết hạn nên các bài học chưa được xếp vào lộ trình.', plExpBtn: 'Gia hạn', plLack: 'Bạn học tới ngày {ngay}, hết hạn trước ngày thi {n} ngày.', plOver: 'Còn {n} chưa học kịp trước ngày thi.', plShort: 'Với {gio} mỗi ngày, bạn học hết bài nhưng chưa kịp làm hết đề thi thử.', plLateS: 'Với {gio} mỗi ngày thì chưa kịp học hết bài', plShortS: 'Với {gio} mỗi ngày thì kịp học hết bài, chưa kịp làm hết đề thi thử', plTightS: 'Vừa kịp với {gio} mỗi ngày', plOkS: 'Kịp với {gio} mỗi ngày', plOverUp: 'Học {gio} mỗi ngày là kịp.', plOverUpS: 'Học {gio} mỗi ngày thì hết bài, vẫn thiếu giờ làm đề thi thử.', plOkAll: 'Kịp lộ trình với {gio} mỗi ngày, {ngay} ngày một tuần.', plOkTight: 'Vừa kịp với {gio} mỗi ngày, {ngay} ngày một tuần.', plOverNo: 'Bạn chọn một cách dưới đây để lộ trình vừa sức hơn.', plOverOne: 'Lịch đã kín, bạn dời ngày thi thì mới học đủ được.', plApp: 'Lịch này tính tròn {gio} mỗi bài, gồm cả ôn lại và làm bài tập.', oddsLate: 'Còn {n} chưa kịp trước ngày thi. Xếp lại lộ trình xong mình mới đoán được khả năng đạt.', oddsLateGo: 'Xem cách xếp lại', paceHalf: 'Mỗi bài bạn học mất khoảng {phut} phút, lộ trình đã tính theo số này. Làm thêm {n} hoạt động là app chỉ ra dạng câu còn chậm.', plOverTest: 'Còn vài đề luyện chưa xếp vào lịch, bạn làm thêm khi rảnh nhé.', plFixMins: 'Học {gio} mỗi ngày', plFixDays: 'Học cả tuần', plFixDate: 'Đổi ngày thi', plGap: 'Bạn nghỉ {n} ngày rồi. App đã xếp lại lịch từ hôm nay, bạn bắt đầu bằng việc ngắn nhất nhé.', saveFull: 'Máy bạn đã đầy bộ nhớ nên tiến độ mới chưa lưu được.',
     expRenewBtn: 'Gia hạn để học tiếp', limBuy: 'Mua thêm', hbMore: 'Thêm', cuonTiep: 'Xem tiếp bên dưới', nfT: 'Không tìm thấy trang', nfS: 'Đường dẫn này bị sai, hoặc nội dung đã được gỡ.', nfOwn: 'Đường dẫn này thuộc tài khoản khác hoặc đã hết hạn. Bạn đăng nhập đúng tài khoản rồi mở lại nhé.', nfUp: 'Về {trang}', pfData: 'Dữ liệu và tài khoản trên máy này', pfMore: 'Cài đặt và hỗ trợ', pfTitles: 'Danh hiệu', pfTitlesN: 'Đã sưu tầm {n}/{tong}', pfBuddy: 'Bạn đồng hành', pfLook: 'Giao diện', pfContact: 'Liên hệ trung tâm', accMore: 'Chi tiết từng gói đã mua', limModNo: 'Dùng được khi có 1 khóa còn hạn', modNoCourse: 'Module này là của bạn. Bạn cần có một khóa còn hạn để mở hết bài, hiện bạn làm được các bài dùng thử.', passT: 'Đổi mật khẩu', passOld: 'Mật khẩu hiện tại', passNew: 'Mật khẩu mới (ít nhất 5 ký tự)', passBtn: 'Đổi mật khẩu', passOk: 'Bạn đã đổi mật khẩu. Lần sau, bạn đăng nhập bằng mật khẩu mới nhé.', hbHelpT: 'Trợ giúp', hbHelpS: 'Hướng dẫn, Zalo, hotline', hbHelpTour: 'Xem hướng dẫn trang này', hbHelpTourA: 'Xem hướng dẫn dùng app', hbHelpTourS: 'Bé chỉ từng chỗ trên màn hình', hbHelpBook: 'Sổ tay hướng dẫn', hbHelpBe: 'Hỏi {be}', hbHelpBeS: 'Trả lời tự động về học phí, hạn gói, cách dùng app', hbHelpBookS: 'Ảnh chụp từng màn hình, có đánh số chỗ cần biết', hbHelpMentor: 'Hỏi Mentor', hbHelpMentorS: 'Hỏi bài hoặc nhờ giải thích câu chưa hiểu', hbZalo: 'Nhắn Zalo trung tâm', hbCall: 'Gọi hotline', hbZaloTopic: 'cách dùng app', hbZaloPage: 'mình đang mở {trang}', hbProg: 'Tiến độ', hbProgS: 'Kết quả và kỹ năng cần luyện thêm', hbMod: 'Module khác', hbModS: 'Từ vựng, nghe chép, shadowing', hbReg: 'Đăng ký thi', hbRegS: 'Nhờ trung tâm đăng ký giúp, xem hồ sơ đã gửi', hbProf: 'Hồ sơ', hbProfS: 'Thông tin, gói học, mật khẩu, đăng xuất', hbWrongT: 'Sổ câu sai', hbWrongS: 'Câu sai kèm đáp án và giải thích', hbWrongN: '{n} câu sai ở bài học, luyện tập, thi thử', hbPlan: 'Lộ trình', hbPlanS: 'Việc mỗi ngày tới ngày thi', accT: 'Tài khoản của bạn', accAll: 'Xem tất cả gói đã mua', noGoal: 'Chưa đặt mục tiêu', goalNone: 'Chưa chọn', histRaw: 'Đúng {dung}/{tong}', wbBtnP: 'Câu sai Luyện tập', wbBtnM: 'Câu sai Thi thử', tkPull: 'Đã lấy bài bạn vừa học ở máy khác.', forgotBtn: 'Quên mật khẩu?', forgotTopic: 'đặt lại mật khẩu', forgotLine: 'số điện thoại tài khoản của mình là {sdt}', signupLead: 'Tạo tài khoản miễn phí để lưu tiến độ, mua khóa và hỏi Mentor.', hbWrongAria: 'Chọn sổ câu sai', hbWrongL: 'Bài học', hbWrongP: 'Luyện tập', hbWrongM: 'Thi thử', hbHwT: 'Bài thầy giao', hbHwS: 'Bạn bấm vào một bài để mở chỗ nộp trong bài học.', hbHwTodo: 'Cần làm', hbHwSent: 'Chờ chấm', hbHwDone: 'Đã chấm', hbHwNone: 'Bạn chưa có bài nào. Khi bạn học tới bài học có bài thầy giao, bài sẽ hiện ở đây.', hbHwNew: '{ai} đã chấm bài của bạn', hbHwBack: '{ai} nhờ bạn nộp lại bài', hbHwAgain: '{n} bài cần nộp lại', hbHwN: '{n} bài chưa nộp', hbHwWait: '{n} bài đang chờ chấm', hbHwAll: 'Đã chấm xong mọi bài', hbHwDocs: 'Tài liệu thầy gửi', sesNext: 'Bài tiếp theo', sesShowAll: 'Xem đủ {n} bài',
     /* Bán theo tháng, thẻ Mục tiêu của tôi, thanh toán chuyển khoản (22/12/2026) */
     /* Số tháng so với lộ trình (A.moFit, account.js), thay nhãn tiết kiệm (anh 22/12/2026: tư vấn cá nhân hóa, không khuyến khích mua nhiều) */
@@ -750,6 +758,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     gtT3mo: 'Khi mua gói tháng',
     tabMine: 'Mục tiêu của tôi',
     goalNewT: 'Tư vấn đạt mục tiêu mới', goalNewBtn: 'Bắt đầu tư vấn', goalAskUp: 'Bạn có muốn học tiếp lên {daura} không?', goalAskEx: 'Bạn có muốn thi thêm {kythi} không?', goalAskAny: 'Bạn có muốn đổi mục tiêu không?', goalAskBtn: 'Xem lộ trình', goalBack: 'Về khóa đang học', goalBackN: 'Về các khóa đang học', /* trang Khóa học: khối tư vấn trên cùng khi đã có khóa (23/12/2026) */
+    ckTitle: 'Khóa {kythi}', ckTab: 'Bài học', ckSum: '{n} chặng, {bai} bài', ckRange: 'Từ {tu} đến {den}', ckLook: 'Bạn mở từng chặng bên dưới để xem trước các bài.', ckDone: 'Đã xong', ckInfo: 'Thông tin chặng', ckBack: 'Về danh sách bài', ckTry: 'Học thử Bài {n}', ckPrev: 'Xem {n} bài trước đó', ckNavAll: 'Xem cả chặng', /* trang khóa: mọi chặng trên một trang (views/khoa.js) */
     ownPast: 'Sau mục tiêu {daura}', ownPre: 'Trước mức bắt đầu', /* thẻ mục tiêu: chặng đã có nhưng nằm sau đích đang chọn / trước chặng bắt đầu */
     ownGoal: 'Mục tiêu {kythi} {daura}', ownGoalX: 'Mục tiêu {daura}', ownGoalChg: 'Đổi mục tiêu', ownCur: 'Chặng đang học',
     ownOn: 'Đang học',
@@ -839,7 +848,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     durHead: '{buoi} bài · {gio} giờ · {tuan} tuần', durSub: 'Mỗi bài {moiBuoi}, {soBuoi} bài/tuần.', durWk: '{buoi} bài · khoảng {tuan} tuần', durWkSub: 'Nếu bạn học {gio} mỗi ngày, {ngay} ngày một tuần.', durWkApp: 'Mỗi bài khoảng {phut} phút học trên app, còn lại để ôn và làm bài tập, tính tròn {tong} giờ.', /* trang khóa › Thời lượng (khóa có số phút và số buổi/tuần theo chính sách sale): {buoi} số buổi, {gio} tổng giờ, {tuan} số tuần, {moiBuoi} thời lượng một buổi, {soBuoi} số buổi mỗi tuần */
     heroNoteFixed: 'Mỗi bài dài {thoiluong}. Riêng phần học trên app, bạn cần khoảng {tuhoc}.', /* khóa tính cố định thời lượng buổi (vd 2 giờ theo chính sách sale): tách rõ buổi của khóa với phần học trên app (anh chốt 18/12/2026: "Buổi" = buổi của khóa; số phút trên app luôn ghi kèm "học trên app") */
     profProgT: 'Tiến độ', profProgS: 'Xem kết quả, thời gian học và kỹ năng còn yếu', /* thẻ vào trang Tiến độ ở Hồ sơ (chỉ hiện trên điện thoại: thanh dưới không có mục Tiến độ; anh chốt 18/12/2026) */
-    appPart: 'gồm cả ôn lại và làm bài tập', partRange: '{a} đến {b}', cdParts: 'Mỗi bài có {n} phần ngắn, kèm đáp án giải thích và tự đánh giá.', cdFast: 'Hoặc đi nhanh, khi bạn đã có nền:', buyMo: 'Mua {thang} tháng · {gia}', modKeep: 'Mua một lần, mở được khi bạn có khóa học còn hạn', /* nhãn đi kèm số phút phần học trên app của một buổi, ở khóa tính cố định thời lượng buổi (Lộ trình, danh sách buổi trong bài học) */
+    appPart: 'gồm cả ôn lại và làm bài tập', partRange: '{a} đến {b}', cdParts: 'Mỗi bài có {n} phần ngắn, kèm đáp án giải thích và tự đánh giá.', buyMo: 'Mua {thang} tháng · {gia}', modKeep: 'Mua một lần, mở được khi bạn có khóa học còn hạn', /* nhãn đi kèm số phút phần học trên app của một buổi, ở khóa tính cố định thời lượng buổi (Lộ trình, danh sách buổi trong bài học) */
     /* Buổi học: bài giảng dạng chữ, bộ câu hỏi, bài nói, bài viết (src/js/views/lesson.js) */
     tourMoi: 'Muốn biết Trang chủ có gì?', tourMoiB: 'Xem nhanh', histPhan: 'Chưa đủ nửa đề, không tính', rdoLeft: 'Bài này còn {n} câu sai.', rdoAll: 'Bạn đã sửa hết câu sai của bài này.', boQuaT: 'Chấm câu bạn đã chọn?', boQuaX: 'Bạn đã chọn đáp án mà chưa bấm Kiểm tra.', boQuaCham: 'Chấm luôn', boQuaBo: 'Bỏ qua', coGonDoi: 'Đổi gói khác', hanCon: 'hạn học còn {n} ngày', lsSo: 'Bạn đúng {dung}/{tong} câu', lsFbQ: 'Đúng {dung}/{tong}', lsFbOk: 'Đúng rồi', lsFbNo: 'Chưa đúng', lsFbDone: 'Đã làm xong', lsFbMore: 'Mở lại nhận xét', lsSc: 'Lời thoại mở khi chấm xong', lsNgheCau: 'Mỗi câu một đoạn nghe riêng.', lsNgheKt: 'Bạn tự làm từng câu trước, xong rồi mới bấm nghe để kiểm tra.', lsNgheCauT: 'Kiểm tra xong là xem được lời thoại.', lsScXem: 'Lời thoại', lsScAn: 'Ẩn lời thoại', lsScLock: 'Kiểm tra xong là xem được lời thoại',
     tcLv: 'Xếp bậc từ B1 đến C1', histTrang: 'Chưa làm câu nào', lsSoBo: 'Đúng {dung}/{lam} câu đã làm, còn {con} câu chưa làm', durMock: 'thêm {tuan} tuần luyện đề', heroPart: 'Bạn đang dở Phần {i}/{n}: {ten}', heroWrong: 'Còn {n} câu sai chờ làm lại', plAskT: 'Bạn dự định thi khoảng {ngay}', plAskS: 'App lấy từ câu trả lời lúc tư vấn. Bạn xác nhận ngày này để có việc cần làm từng ngày.', plAskBtn: 'Xác nhận ngày thi', heroNewT: 'Bắt đầu từ mục tiêu của bạn', lsTodo: 'Bạn còn {n} câu chưa làm', lsPhanN: 'Xong {a}/{b} phần', lsPrevAria: 'Câu trước', lsNextAria: 'Câu tiếp theo', lsTodoX: 'Bạn làm nốt để biết mình nắm phần này tới đâu nhé.', lsPartDone: 'Bạn đã làm xong phần này', lsSelfDone: 'Phần này bạn tự chấm nên app không tính câu đúng, sai.', lsNeed: 'Bạn nên làm đúng từ {pct}% rồi hãy sang phần sau. Muốn học tiếp ngay cũng được.',
@@ -930,7 +939,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     mkScoreNote: 'Điểm Nghe, Đọc có thể lệch đôi chút so với bảng chính thức. Viết và Nói, bạn tự chấm theo bài mẫu hoặc gửi Mentor chấm.',
     limMtName: 'Mentor theo ngày', limMtUsed: 'Đã dùng {n}/{tong} ngày', limMtNone: 'Chưa mua', limMtNoneSub: 'Gọi video với Mentor, mua theo ngày', giaTam: 'Giá tạm',
     /* Mentor theo ngày, tuần, tháng; chiến dịch ưu đãi (ban.js, 23/12/2026) */
-    mtHow: 'Cách mua Mentor', mtDay: 'Theo ngày', mtDayU: 'ngày', mtWeek: 'Theo tuần', mtWeekU: 'tuần', mtMonth: 'Theo tháng', mtMonthU: 'tháng', mtQty: 'Số {dv} hỏi Mentor', mtLeft: 'Bạn đang còn {n} ngày Mentor.',
+    mtHow: 'Cách mua Mentor', mtDay: 'Theo ngày', mtDayU: 'ngày', mtWeek: 'Theo tuần', mtWeekU: 'tuần', mtMonth: 'Theo tháng', mtMix: 'Theo tuần, tháng', mtMonthU: 'tháng', mtQty: 'Số {dv} hỏi Mentor', mtLeft: 'Bạn đang còn {n} ngày Mentor.',
     campEnd: 'đến hết {ngay}', campOr: 'hoặc', campBetter: '{moc} tháng đang ưu đãi còn {gia}, thấp hơn {thang} tháng.', campPick: 'Chọn {moc} tháng', campNeed: 'Lộ trình cần {thang} tháng, giá {gia}. Gói {moc} tháng đang ưu đãi còn {giaMoc}.', campIdle: 'Mua {moc} tháng đang có giá ưu đãi {het}.', campUntil: 'Áp dụng {het}.', campBtn: 'Xem học phí', whyPromoCamp: 'Mã {ma} không dùng chung với giá ưu đãi',
     bundleTerm: '{thang} tháng, dùng chung một thời hạn',
     whyEarly: '{label} · còn {con}',
@@ -983,8 +992,9 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     { page: 'courses', at: 'cindex', title: 'Thông tin từng chặng', text: 'Danh sách này ghi nội dung và số bài của từng chặng.', mood: 'think', on: true },
     { page: 'courses', at: 'reco', title: 'Khóa gợi ý', text: 'Khóa có nhãn Gợi ý là bước tiếp theo trong lộ trình của bạn. Bạn bấm tên khóa để xem các bài học.', mood: 'think', on: true },
 
+    { page: 'course', at: 'stages', title: 'Mọi chặng ở một trang', text: 'Chặng đang học mở sẵn. Bạn bấm tên chặng khác để xem trước các bài.', mood: 'happy', on: true },
     { page: 'course', at: 'sessions', title: 'Các bài học', text: 'Bạn nên học lần lượt, đúng từ {pct}% rồi sang bài sau. Muốn học trước thì bấm Mở trên thẻ bài đó.', mood: 'ok', on: true },
-    { page: 'course', at: 'course-tabs', title: 'Thông tin chặng', text: 'Bạn xem mục tiêu, cấu trúc đề và thang điểm ở các tab này.', mood: 'think', on: true },
+    { page: 'course', at: 'course-tabs', title: 'Đề thi và thang điểm', text: 'Bạn xem cấu trúc đề và thang điểm ở các thẻ này.', mood: 'think', on: true },
     { page: 'course', at: 'wrongbook', title: 'Sổ câu sai', text: 'Các câu bạn làm sai được lưu ở đây. Bạn làm lại cho tới khi đúng để nhớ lâu hơn nhé.', mood: 'think', on: true },
 
     { page: 'lesson', at: 'lesson-prog', title: 'Tiến trình phần học', text: 'Chỗ này cho biết bạn đang ở câu nào. Mỗi màn là một câu. Trên điện thoại, bấm vào để chọn câu khác. Mỗi lần sai mất 1 tim.', mood: 'think', on: true },
