@@ -1629,7 +1629,7 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
 - **Có cả gói tuần, tháng lẫn ngày lẻ:** ô ghi câu hỏi nói rõ ngày lẻ đang để dành và dùng trước ngày nào (`fUnl`, `fUnlDay`). Gọi video lúc đó không trừ ngày lẻ (`right().unl`).
 - **Cổng Mentor thấy mục tiêu học viên:** dòng đầu hồ sơ ghi kỳ thi, đầu ra, ngày thi, tốc độ (`prof().muc` trong mentorq.js, `mqStudent` trong admin.js; chữ `pGoal`, `pGoal0`, `pExam`, `pExam0`, `pPace`). Câu đồng ý chia sẻ thêm "mục tiêu, ngày thi" (`CONSENT_V` 2), nên ai đã tích ô cũ sẽ được hỏi lại một lần.
 - **Chữ cũ đã đổi:** `nrHow`, `nrPend`, `grText`, `aPend`, `aGift`, `aUnl`, `pTitle`, `pText`, `kMoreOut`, `how5`. Ngày được tặng, Mentor chưa bắt đầu chỉ còn ở đơn mua theo cách bán cũ nên giữ lại để đọc đơn đó.
-- **8 ngày Mentor kèm Học 1-1:** app chưa bán 1-1 trong app nên chưa có chỗ cấp (docs/04 dòng 8h).
+- **8 ngày Mentor kèm Học 1-1:** cấp ở Admin › Đơn chuyển khoản › Cấp khóa, ngày Mentor cho học viên (23/12/2026, `tk.gs` act `cap`). Hạn dùng của 8 ngày này còn chờ chốt: docs/04 dòng 8h.
 - **Mentor tạm nghỉ:** mọi Mentor đang trực đều nghỉ thì đầu thẻ ghi "Mentor đang tạm nghỉ" (`stBreak`, `stBreakS`), ô Dự kiến ghi "Khi Mentor quay lại", không còn ghi "đang sẵn sàng" cạnh thẻ báo nghỉ. Điện thoại: phòng có Mentor đứng trước phòng trống.
 
 ## Trang khóa: mọi chặng của một kỳ thi trên một trang (23/12/2026)
