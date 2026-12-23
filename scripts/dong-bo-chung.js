@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
 /* [tên cũ, tên đang dùng]. Chỉ soi chữ người đọc thấy ở cách bán đang bật; phần "cách bán cũ" trong admin được giữ tên cũ */
 const TEN_CU = [
   [/Trọn bộ|Khóa lẻ/, 'lộ trình theo mục tiêu, gói theo tháng'],
-  [/Fast ?Track|\bCấp tốc/, 'chặng + tốc độ học'],
+  [/Fast ?Track|(?:VSTEP|APTIS|TOEIC) B\d Cấp tốc|[Nn]hịp nhanh|tốc độ vừa phải/, 'chặng + tốc độ học (Bình thường, Nhanh, Cấp tốc)'],
   [/bản đồ tuyến|bảng lộ trình(?! học)/i, 'chọn lộ trình theo mục tiêu'],
   [/tab (?:“|")?Đã sở hữu|tab (?:“|")?Theo mục tiêu/, 'tab Mục tiêu của tôi, tab Tư vấn đạt mục tiêu'],
   [/Chấm Mock test/i, 'Chấm, chữa đề thi thử 1-1'],

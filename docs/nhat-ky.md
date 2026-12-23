@@ -2,6 +2,10 @@
 
 Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi tiết ở đâu, còn dở gì. Repo công khai: không ghi mật khẩu, số điện thoại, đường dẫn Quản trị web. Nội dung lấy từ OLMS có nhật ký riêng: `docs/olms-nhat-ky.md`.
 
+## 23/12/2026
+
+- **Ba tốc độ học** Bình thường, Nhanh, Cấp tốc theo biên bản 21/12: hỏi khách và học viên, chỉ hiện tốc độ đã có chương trình, hỏi điểm đầu vào trước khi nhận. docs/02 mục cuối.
+
 ## 22/12/2026 (tới sáng 23/12)
 
 - **Cách bán:** app chỉ bán theo mục tiêu và số tháng (1 đến 12, thanh kéo). Khóa con gọi là chặng. Bỏ bảng lộ trình, tên Fast Track, Cấp tốc, Trọn bộ. Chuyển khoản QR, nhân viên bấm đã nhận tiền thì khóa mở. `docs/luong/ban-khoa.md`.

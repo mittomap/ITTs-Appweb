@@ -32,7 +32,7 @@
       next: 'Đăng ký thi B2 khi Mock cuối khóa từ 6.5/10, không kỹ năng nào dưới 5.5. Nếu chưa đạt, bạn luyện thêm kỹ năng còn yếu rồi thi Mock lại sau 2 tuần.'
     },
     'vstep-b1ct': {
-      name: 'VSTEP chặng A2-B1 nhịp nhanh – 12 buổi', from: 'A1+/A2', to: 'B1',
+      name: 'VSTEP chặng A2-B1 cấp tốc – 12 buổi', from: 'A1+/A2', to: 'B1',
       who: 'Trình độ A1+ đến A2 (Mock Test 50 đầu vào trên OLMS, làm trước Buổi 1); cần chứng chỉ B1 để tốt nghiệp, xét tuyển hoặc công việc.',
       focus: ['Tuần 1 dựng khung: luận nêu ý kiến, Nói Part 1', 'Tuần 2 đủ 4 kỹ năng: thư Task 1, Nghe Part 1–2, luận 2 dạng', 'Tuần 3 chiến thuật và thi thử lần 1', 'Tuần 4 nước rút: thi Nói 1-1, thi thử lần 2', 'Giáo viên chấm 6 bài Viết, 2 lượt Nói'],
       can: ['Viết thư Task 1 và luận 4 đoạn 3 dạng theo khung', 'Nói đủ 3 phần theo khung', 'Nghe theo từ khóa, tránh bẫy', 'Đọc đúng chiến thuật, phân bổ 60 phút, không bỏ trống câu', 'Trung bình 4 kỹ năng từ 4.0'],
@@ -42,7 +42,7 @@
     },
     /* TẠM (anh 17/12/2026: dựng như khóa cấp tốc thật, cùng cấu trúc Sheet sale như B1 Cấp tốc), chờ Sheet sale chốt. Sửa ở admin › Nội dung học */
     'vstep-b2ct': {
-      name: 'VSTEP chặng B1-B2 nhịp nhanh – 15 buổi', from: 'B1', to: 'B2',
+      name: 'VSTEP chặng B1-B2 cấp tốc – 15 buổi', from: 'B1', to: 'B2',
       who: 'Đã có nền B1 khá: bài kiểm tra đầu vào Mock Test 49 trên OLMS (làm trước Buổi 1) đạt trung bình từ 5.0 và không kỹ năng nào dưới 4.0, hoặc điểm thi VSTEP từ 5.0. Cần chứng chỉ B2 sớm để tốt nghiệp, tuyển sinh sau đại học, chuẩn giáo viên hoặc công việc. Nếu Mock đầu vào đạt 4.0–4.5, bạn nên học khóa VSTEP B2 12 tuần. Nếu dưới 4.0, bạn nên học khóa B1.',
       focus: ['Tuần 1 định vị và khung Viết: đọc kết quả đầu vào, đặt mục tiêu, luận nêu ý kiến bản B2, Nói Part 1–2', 'Tuần 2 câu bậc 4 Nghe, Đọc: paraphrase, câu chi tiết, ý chính; luận thảo luận, ưu nhược điểm; ý định, thái độ ở Nghe Part 2–3', 'Tuần 3 lập luận: thư trang trọng, bán trang trọng; Đọc suy luận, thái độ tác giả; Nói Part 3 và câu hỏi phản biện', 'Tuần 4 thi thử và chữa theo lỗi: thi thử lần 1; luận vấn đề – giải pháp, nguyên nhân – kết quả; câu bậc 5, quản lý thời gian', 'Tuần 5 nước rút: ngữ pháp, từ vựng nâng điểm Viết, Nói; thi Nói thử 1-1; thi thử lần 2', 'Giáo viên chấm 8 bài Viết (6 bài Task 2, 2 bài Task 1) và 3 lượt Nói'],
       can: ['Viết bài luận 250–300 từ cho 5 dạng đề, luận điểm rõ, thân bài có giải thích và ví dụ, câu phức và từ nối đa dạng', 'Viết thư trang trọng, bán trang trọng đúng giọng văn', 'Nói Part 1 có lý do, ví dụ, so sánh; Part 2 chọn và bác bỏ phương án; Part 3 phát triển chủ đề và trả lời phản biện', 'Làm chắc câu bậc 3 và lấy thêm câu bậc 4 (paraphrase, suy luận, thái độ, ý định) ở Nghe Part 2–3 và Đọc bài 2–3'],
@@ -69,7 +69,7 @@
       next: 'Đăng ký thi B1 khi Mock cuối khóa đạt B1 cả 4 kỹ năng và Core từ 35/50.'
     },
     'aptis-b1ft': {
-      name: 'APTIS A2+ → B1, nhịp nhanh', from: 'A2+', to: 'B1',
+      name: 'APTIS A2+ → B1, tốc độ nhanh', from: 'A2+', to: 'B1',
       who: 'Đã có nền khá: Core từ 35/50, ít nhất 2 kỹ năng đạt B1, không kỹ năng nào dưới A2.',
       focus: ['Lộ trình rút gọn 16 buổi, đi thẳng vào dạng đề', 'Tập trung kỹ năng còn dưới B1', 'Mini Test và Mock bằng đề mẫu Hội đồng Anh'],
       can: ['Đầu ra như chặng A2 → B1: B1 cả 4 kỹ năng, Core từ 35/50'],
