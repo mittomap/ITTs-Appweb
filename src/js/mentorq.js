@@ -50,20 +50,30 @@
   let RS = {}; /* bản hàng chờ mới nhất lấy từ máy chủ */
   const SEQ = { n: 0, mut: 0 }; /* thứ tự gửi (ngoài RS vì RS có lúc được làm mới). Không so giờ máy chủ: Apps Script chạy trên nhiều máy, giờ lệch nhau có thể bỏ nhầm trạng thái mới */
   /* Chỉ chạy hàng chờ ở máy chủ khi máy chủ đã có mã Hỏi Mentor (mentor.gs): hỏi thử bằng GET action=mentor_ping (không ghi gì),
-     trả về JSON có zoom và key (mentor.gs trả lời ping) mới dùng. Máy chủ chưa cập nhật (Sheet đăng ký bản cũ) thì app vẫn chạy như bản demo và không gửi gì lên,
-     nên điền sẵn link /exec trước khi thêm mentor.gs vẫn an toàn. Chưa sẵn sàng thì 5 phút hỏi lại một lần (admin có nút Kiểm tra lại). */
-  const PROBE = { u: '', st: '', at: 0 };
+     trả về JSON có zoom và key (mentor.gs trả lời ping) mới dùng. Chỉ khi máy chủ TRẢ LỜI mà chưa có mentor.gs (Sheet đăng ký bản cũ) thì app mới chạy như bản demo ('no', 5 phút hỏi lại).
+     Máy chủ chậm hay mất mạng là 'off', KHÔNG phải bản demo (anh báo 23/12/2026: học viên xếp hàng giữa mấy học viên mẫu, còn 2 lượt trước mình, trong khi Mentor thật thấy hàng chờ 0).
+     'off': trang nói rõ chưa nối được, tự hỏi lại thưa dần (5 giây tới 1 phút, ở trang Hỏi Mentor tối đa 15 giây, lệch ngẫu nhiên để các máy không dồn cùng lúc), không bao giờ hiện hàng chờ giả hay nhận lượt chỉ nằm trên máy này. Bài kiểm: scripts/mentor-noi-test.js */
+  const PROBE = { u: '', st: '', at: 0, run: 0, off: 0, gap: 5000 };
+  const nhip = () => { const cap = /^#\/hoi-mentor/.test((A.loc && A.loc.hash) || '') || window.ITTS_ADMIN ? 15000 : 60000; return Math.min(cap, 5000 * Math.pow(2, Math.max(0, PROBE.off - 1))) * (0.8 + Math.random() * 0.4); };
   const probe = () => {
     const u = url(); if (!u) return;
-    if (PROBE.u === u && (PROBE.st === 'ok' || PROBE.st === 'wait' || Date.now() - PROBE.at < 300000)) return;
-    Object.assign(PROBE, { u, st: 'wait', at: Date.now() });
-    /* Máy chủ không trả lời sau 12 giây (mạng chặn, Google chậm) thì coi như chưa nối, trang chạy như bản demo thay vì đứng ở màn chờ */
+    if (PROBE.u === u && (PROBE.st === 'ok' || PROBE.run || Date.now() - PROBE.at < (PROBE.st === 'off' ? PROBE.gap : 300000))) return;
+    if (PROBE.u && PROBE.u !== u) RS = {}; /* đổi địa chỉ máy chủ: bỏ hàng chờ của máy chủ cũ */
+    const lan = PROBE.n = (PROBE.n || 0) + 1, mine0 = () => PROBE.u === u && PROBE.n === lan;
+    Object.assign(PROBE, { u, st: PROBE.u === u && PROBE.st === 'off' ? 'off' : 'wait', at: Date.now(), run: 1 }); /* đang 'off' thì hỏi lại ngầm, màn hình không nháy về màn chờ */
+    const tell = () => subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } });
+    /* Quá 12 giây chưa trả lời: báo chưa nối được, nhưng vẫn nghe tiếp lần hỏi này (tối đa 25 giây), trả lời muộn vẫn dùng */
+    setTimeout(() => { if (mine0() && PROBE.run && PROBE.st === 'wait') { PROBE.st = 'off'; RS.net = false; tell(); } }, 12000);
+    const ac = window.AbortController ? new AbortController() : null, acT = ac ? setTimeout(() => ac.abort(), 25000) : 0;
     let tk = null; /* Cổng Mentor: token dùng thử máy chủ trả kèm ping (dòng gợi ý dưới khung đăng nhập) */
-    Promise.race([fetch(u + (u.includes('?') ? '&' : '?') + 'action=mentor_ping').then((r) => r.json()).then((j) => { if (j && typeof j.tok === 'string') tk = j.tok; return !!(j && j.ok && 'zoom' in j && 'key' in j); }), new Promise((ok) => setTimeout(() => ok(false), 12000))]).catch(() => false)
-      .then((ok) => { if (PROBE.u !== u) return; PROBE.st = ok ? 'ok' : 'no'; PROBE.at = Date.now(); if (ok) { RS = tk != null ? { tok: tk } : {}; setTimeout(() => poll(true), 0); } subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); });
+    /* ok: máy chủ có mentor.gs; no: máy chủ trả lời bình thường mà không có mentor.gs; off: lỗi mạng, quá giờ, Google báo lỗi (trang HTML), máy chủ báo bận */
+    fetch(u + (u.includes('?') ? '&' : '?') + 'action=mentor_ping', ac ? { signal: ac.signal } : {}).then((r) => r.json()).then((j) => { if (j && typeof j.tok === 'string') tk = j.tok; return j && j.ok && 'zoom' in j && 'key' in j ? 'ok' : j && j.ok ? 'no' : 'off'; }).catch(() => 'off')
+      .then((st) => { clearTimeout(acT); if (!mine0()) return; const da = PROBE.st === 'ok'; if (st === 'off' && !da) { PROBE.off++; PROBE.gap = nhip(); } else PROBE.off = 0; Object.assign(PROBE, { st: da ? 'ok' : st, at: Date.now(), run: 0 }); if (st === 'ok') { setTimeout(guiBu, 0); if (tk != null) RS.tok = tk; RS.net = true; setTimeout(() => poll(true), 0); } else if (st === 'off' && !da) RS.net = false; tell(); });
   };
-  const api = () => { const u = url(); if (!u) return ''; if (PROBE.u !== u || PROBE.st !== 'ok') { probe(); return ''; } return u; };
-  /* Trạng thái máy chủ cho admin: '' chưa điền, 'wait' đang hỏi, 'no' máy chủ chưa có mã Hỏi Mentor, 'ok' đã nối */
+  const thuLai = () => { if (PROBE.run || PROBE.st !== 'off') return; PROBE.off = 0; PROBE.at = 0; probe(); };
+  /* Đã điền địa chỉ máy chủ là chạy theo máy chủ, kể cả lúc còn đang hỏi thử hay mất mạng: câu hỏi, lượt xếp hàng luôn được gửi đi, không lưu nhầm vào hàng chờ mẫu trên máy */
+  const api = () => { const u = url(); if (!u) return ''; if (PROBE.u !== u || PROBE.st !== 'ok') { probe(); return PROBE.st === 'no' ? '' : u; } return u; };
+  /* Trạng thái máy chủ: '' chưa điền, 'wait' đang hỏi, 'off' chưa nối được (chậm, mất mạng), 'no' máy chủ chưa có mã Hỏi Mentor, 'ok' đã nối */
   const srv = () => { const u = url(); if (!u) return ''; api(); return PROBE.u === u ? PROBE.st : 'wait'; };
 
   /* ---------- Lưu trữ ---------- */
@@ -99,7 +109,7 @@
   const roomLabel = roomName;
   const dayOn = (t) => { const D = cfg().days; return !Array.isArray(D) || !D.length || D.map(Number).includes(vd(t).getUTCDay()); };
   /* Ca đang mở lúc t, ca kế tiếp (trong 7 ngày tới). Bản demo có nút xem như trong giờ / ngoài giờ (localStorage 'itts-mq-force', app và trang quản trị dùng chung) */
-  const forced = () => { if (!isDemo()) return ''; try { return localStorage.getItem(FORCE) || ''; } catch (e) { return ''; } };
+  const forced = () => { if (!isDemo() || api()) return ''; /* có máy chủ: nút xem thử đã ẩn, lựa chọn cũ còn lưu trên máy không được làm phòng hiện mở */ try { return localStorage.getItem(FORCE) || ''; } catch (e) { return ''; } };
   /* Khung giờ của một phòng (rooms[].slots nếu có, không thì các ca chung); chỉ dùng để ghi Trong giờ / Ngoài giờ */
   const own = (r) => (Array.isArray(r.slots) ? r.slots.filter((x) => x && x.on !== false && x.from && x.to) : []);
   /* Phòng mở khi có Mentor đang trực ở phòng đó (bấm Bắt đầu ca trực ở admin › Điều hành buổi), trong hay ngoài khung giờ đều được.
@@ -334,7 +344,7 @@
       if (res.now && res._t0 && (RS.rtt == null || rtt <= RS.rtt * 1.2 + 80 || rx - (RS.rttAt || 0) > 6e5)) { RS.rtt = RS.rtt == null ? rtt : Math.min(rtt, RS.rtt * 1.2 + 80); RS.rttAt = rx; RS.skew = res.now - (res._t0 + rx) / 2; }
       const sk = RS.skew || 0;
       ((res.state || {}).list || []).forEach((e) => { e._rx = rx; if (e.tick) e._tk = e.tick - sk; /* mốc máy chủ cộng e.used lần cuối, quy về đồng hồ máy này: học viên và Mentor đếm từ cùng một mốc */ if (e.sGone) e.sGone -= sk; /* lúc máy chủ thấy học viên vắng: quy về đồng hồ máy này (Cổng Mentor tính 30 giây vắng, kể cả sau F5) */ if (e.callAt) { e.callAt -= sk; if (e.status === 'call') { const k = e.id + ':' + (e.calls || 1), p = PINC[k]; if (p != null && (Math.abs(e.callAt - p) < 5000 || (!ADM && e.callAt > p && eng !== e.id))) e.callAt = p; else PINC[k] = e.callAt; /* học viên: trong một lần gọi đồng hồ chỉ đếm xuống, trừ khi chính máy này đang vào phòng (máy chủ gia hạn) */ } } }); }
-    RS.state = adapt(res.state); if (res.rooms) RS.rooms = res.rooms; if ('zoomReady' in res) RS.zoom = res.zoomReady; if (Array.isArray(res.ready)) RS.ready = res.ready; RS.open = res.open; RS.at = Date.now(); RS.net = true;
+    RS.state = adapt(res.state); if (res.rooms) RS.rooms = res.rooms; if ('zoomReady' in res) RS.zoom = res.zoomReady; if (Array.isArray(res.ready)) RS.ready = res.ready; RS.open = res.open; RS.at = Date.now(); RS.at0 = RS.at0 || RS.at; RS.net = true;
     if (!ADM) ls(RKEY, JSON.stringify(Object.assign({ api: api(), rooms: RS.rooms, ready: RS.ready }, RS.state)));
     entCheck();
     subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } });
@@ -361,8 +371,9 @@
       if (res && Array.isArray(res.live)) RS.live = res.live;
       if (res && res.liveBy) RS.liveBy = res.liveBy;
       if (res && res.lj) { const was = RS.lj; RS.lj = res.lj; if (was && was.ok === false && res.lj.ok && res.lj.was && !ADM) { const t = tx('lateOk'); if (A.toast) A.toast(t, { type: 'ok', long: true, key: 'mq-late' }); clip(CHIME); } }
-      if (act === 'ping' && res && res.ok && 'zoom' in res && 'key' in res && PROBE.st !== 'ok') { Object.assign(PROBE, { u, st: 'ok', at: Date.now() }); RS = { zoom: !!res.zoom }; subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); }
-      else if (act === 'ping' && PROBE.st !== 'ok') Object.assign(PROBE, { u, st: 'no', at: Date.now() });
+      if (act === 'ping' && res && res.ok && 'zoom' in res && 'key' in res && PROBE.st !== 'ok') { Object.assign(PROBE, { u, st: 'ok', at: Date.now(), run: 0 }); Object.assign(RS, { zoom: !!res.zoom, net: true }); subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); }
+      else if (act === 'ping' && PROBE.st !== 'ok') Object.assign(PROBE, { u, st: res && res.ok ? 'no' : 'off', at: Date.now() });
+      else if (res && res.state && PROBE.st !== 'ok') Object.assign(PROBE, { u, st: 'ok', at: Date.now() }); /* câu hỏi gửi lúc đang dò mà máy chủ đã nhận: coi như đã nối */
       if (act === 'ping' && res && res.ok) RS.tok = typeof res.tok === 'string' ? res.tok : ''; /* Cổng Mentor: token dùng thử (máy chủ cũ không trả thì coi như không có) */
       if (res && res.state) apply(res);
       if (res && res.ok === false && res.error === 'key' && PORTAL && A.mq.onLocked) { HB = ''; try { A.mq.onLocked(); } catch (er) { /* bỏ qua */ } return res; } /* Cổng Mentor: tài khoản bị khóa hoặc đổi mã giữa ca, admin.js rời Zoom và đưa về màn đăng nhập */
@@ -379,7 +390,7 @@
     if (!HB) return false; const busy = d.list.some((x) => x.room === HB && (x.status === 'call' || x.status === 'in'));
     return busy || d.list.some((x) => x.status === 'wait' && (!x.room || x.room === HB)); /* phòng mình có lượt, hoặc có người chờ mà phòng mình đang trống */
   };
-  const poll = (force) => { if (force && RS.busy) { RS.want = true; return; } if (!api() || RS.busy) return; if (RS.want) { RS.want = false; force = true; } const d = read(), e = mine(d), page = ADM || /^#\/hoi-mentor/.test(A.loc.hash) || e; if (force || Date.now() - (RS.lastPoll || 0) >= (hot(d, e) ? 1500 : page ? 4000 : 30000)) { RS.lastPoll = Date.now(); send(ADM ? 'admin' : 'state'); } };
+  const poll = (force) => { if (api() && PROBE.st !== 'ok') return; /* chưa nối được: probe tự hỏi lại, không gửi chồng */ if (force && RS.busy) { RS.want = true; return; } if (!api() || RS.busy) return; if (RS.want) { RS.want = false; force = true; } const d = read(), e = mine(d), page = ADM || /^#\/hoi-mentor/.test(A.loc.hash) || e; if (force || Date.now() - (RS.lastPoll || 0) >= (hot(d, e) ? 1500 : page ? 4000 : 30000)) { RS.lastPoll = Date.now(); send(ADM ? 'admin' : 'state'); } };
   /* Thay đổi tại chỗ + gửi lên máy chủ (nếu có) */
   /* Hồ sơ học tập rút gọn gửi kèm khi xếp hàng: Mentor thấy ngay khi học viên vào phòng (khóa, tiến độ, buổi gần nhất, điểm gần đây, tỷ lệ đậu, dạng câu yếu) */
   const prof = () => {
@@ -405,7 +416,15 @@
     return go(1);
   };
   let SENT = Promise.resolve(true);
-  const both = (fn, act, p) => { const r = mut(fn); SENT = Promise.resolve(true); if (api()) { const v = typeof p === 'function' ? p(r) : p; if (typeof p === 'function' && !v) return r; SENT = (SURE.test(act) ? sure : send)(act, v).then((res) => !!(res && res.ok)); } return r; };
+  const both = (fn, act, p) => { const r = mut(fn); SENT = Promise.resolve(true); if (api()) { const v = typeof p === 'function' ? p(r) : p; if (typeof p === 'function' && !v) return r; SENT = (SURE.test(act) ? sure : send)(act, v).then((res) => !!(res && res.ok && (!SURE.test(act) || res.state))); /* máy chủ thật luôn trả kèm hàng chờ: máy chủ lạ trả ok trơn thì chưa phải là đã nhận */ } return r; };
+  /* Câu hỏi từng gửi trong lúc app chạy nhầm bản demo (trước 23/12/2026) chỉ nằm trên máy, Mentor chưa nhận: nối được máy chủ thì gửi bù, tối đa 7 ngày gần đây, mỗi câu một lần */
+  let dangBu = false;
+  const guiBu = () => {
+    if (ADM || dangBu || !consent() || (A.auth && (A.auth.guest || A.auth.trial))) return;
+    const L = load().asks.filter((a) => a.me && !a.demo && !a.bu && a.status === 'new' && Date.now() - (+a.at || 0) < 7 * 864e5); if (!L.length) return;
+    dangBu = true;
+    L.reduce((p, a) => p.then(() => { A.mq.ask({ skill: a.skill, text: a.text, files: a.files, ctx: a.ctx, trial: a.trial, from: a.from }); return A.mq.sent().then((ok) => { if (!ok) return; const d = load(), x = d.asks.find((y) => y.id === a.id); if (x) { x.bu = Date.now(); save(d); } }); }), Promise.resolve()).then(() => { dangBu = false; });
+  };
   /* Học viên đã vào phòng nhưng máy chủ chưa ghi nhận (yêu cầu enter bị rớt): gửi lại tới khi được. Lượt vẫn bị bỏ thì trả lại buổi vừa trừ */
   let ENT = null, entAt = 0;
   const entCheck = () => {
@@ -423,7 +442,10 @@
     turnLeft, paused, hereSet: (v) => { HERE = v || ''; }, zxSet: (r) => { if (ZX === (r || '')) return; ZX = r || ''; if (ADM && api()) setTimeout(() => poll(true), 0); }, fixing: (e) => { const L = rooms().filter((r) => roomOpen(r) && fits(e, r)); return !!L.length && L.every((r) => (liveBy(r.id) || {}).fix); }, zkSet: (room, ids, trust) => { const k0 = ZK.room + '|' + ZK.ids.join(',') + '|' + ZK.tr, n = { room: room || '', ids: ids || [], tr: trust ? 1 : 0 }; ZK = n; if (ADM && api() && k0 !== n.room + '|' + n.ids.join(',') + '|' + n.tr) setTimeout(() => poll(true), 0); }, /* học viên vào / ra Zoom: báo máy chủ ngay, không chờ nhịp 1,5 giây (đồng hồ hai bên dừng / chạy cùng lúc hơn) */
     say: (t) => say(t), KEY, FORCE, cfg, slots, rooms, roomOpen, liveOn, askTxt, liveNow, liveBy, myName, hoursNow, setLive, setPause, liveBeat, liveMs: () => LIVE_MS, hb: () => HB, hbSet: (r) => { HB = r || ''; }, own, mentorOf, roomName, roomLabel, roomStats, nowSlot, nextSlot, askLate, nextTxt, dayTxt, fits, shut, tx, todaySlots, right, estimate, late, lateMine, hm, when, vday, today, isDemo, forced, read, mut, mine, lastMine, turnMs, bonus,
     /* Đang tải: có máy chủ mà chưa biết máy chủ có trả lời không, hoặc chưa nhận bản hàng chờ đầu tiên. Lúc này không hiện phòng mẫu trong cài đặt */
-    loading: () => { const s = srv(); if (s === 'wait') return true; if (s !== 'ok') return false; read(); return !RS.at && !Array.isArray(RS.ready); },
+    loading: () => { const s = srv(); if (s === 'wait') return true; if (s !== 'ok' && s !== 'off') return false; return !RS.at; /* chưa có bản hàng chờ thật nào: không vẽ phòng theo bản lưu cũ */ },
+    thuLai, coAt: () => +RS.at0 || 0,
+    /* Đã nối rồi mà mất mạng quá 15 giây: số lượt chờ trên màn có thể đã cũ */
+    stale: () => !!(api() && RS.at && RS.net === false && Date.now() - RS.at > 15000), offline: () => srv() === 'off' || (!!api() && RS.net === false),
     roomsOff, roomsAll, api, url, srv, poll, send, uid, meName, consent, consentGet, consentSet, onSync: (f) => subs.push(f), net: () => RS, AKEY, BYK, PORTAL,
     setForce: (v) => { try { if (v) localStorage.setItem(FORCE, v); else localStorage.removeItem(FORCE); } catch (e) { /* bỏ qua */ } },
     /* Học viên xếp hàng (kind live) hoặc nhắn câu hỏi cho Mentor (kind text) */
@@ -452,7 +474,7 @@
     /* Phía Mentor ('qtr'): thêm các phương án, đáp án đúng và nút mở đúng câu trong app */
     ctxMore: (c) => { const L = Array.isArray(c.opts) ? c.opts.filter((o) => String(o || '').trim()) : [], k = String(c.right || c.key || ''), h = /^#\/[^"'<>\s]*$/.test(c.link || '') ? c.link : '', ab = (o, i) => (/^[A-F]\.\s/.test(o) ? o : 'ABCDEF'[i] + '. ' + o);
       return (L.length ? `<span class="mq-ctx-o">${L.map((o, i) => { const t = ab(String(o), i); return `<span>${t === k ? '<b>' + A.esc(t) + '</b>' : A.esc(t)}</span>`; }).join('')}</span>` : '') + (k && !c.right ? `<span>${A.esc(tx('ctxRight'))}: <b>${A.esc(k)}</b></span>` : '') + (h ? `<a class="mq-ctx-go" href="${A.esc((window.ITTS_APP_URL || 'index.html') + (window.ITTS_APP_URL ? '' : h))}" target="_blank" rel="noopener">${A.esc(tx('ctxOpen'))}</a>` : ''); },
-    ctxHTML: (c, cls) => (c && (c.where || c.q) ? `<span class="mq-ctx${cls ? ' ' + cls : ''}"><b>${A.esc(c.where || '')}</b>${c.q ? `<span>“${A.esc(String(c.q).trim().replace(/^["“”'‘’]+|["“”'‘’]+$/g, ''))}”</span>` : ''}${c.mine ? `<span>${cls === 'qtr' ? 'Học viên chọn' : A.esc(tx('ctxMine'))}: <b>${A.esc(c.mine)}</b>${c.right ? ` · ${A.esc(tx('ctxRight'))}: <b>${A.esc(c.right)}</b>` : ''}</span>` : ''}${cls === 'qtr' ? A.mq.ctxMore(c) : ''}</span>` : ''),
+    ctxHTML: (c, cls) => (c && (c.where || c.q) ? `<span class="mq-ctx${cls ? ' ' + cls : ''}"><b>${A.esc(String(c.where || '').replace(/(^|· )Buổi (?=\d)/g, '$1Bài ')) /* câu gửi trước 23/12/2026 còn lưu chữ Buổi */}</b>${c.q ? `<span>“${A.esc(String(c.q).trim().replace(/^["“”'‘’]+|["“”'‘’]+$/g, ''))}”</span>` : ''}${c.mine ? `<span>${cls === 'qtr' ? 'Học viên chọn' : A.esc(tx('ctxMine'))}: <b>${A.esc(c.mine)}</b>${c.right ? ` · ${A.esc(tx('ctxRight'))}: <b>${A.esc(c.right)}</b>` : ''}</span>` : ''}${cls === 'qtr' ? A.mq.ctxMore(c) : ''}</span>` : ''),
     edit: (id, q) => both((d) => { const e = d.list.find((x) => x.id === id); if (e) Object.assign(e, { skill: q.skill, text: q.text, files: q.files || e.files }); return e; }, 'edit', { id, skill: q.skill, text: q.text, files: q.files || [] }),
     leave: (id) => both((d) => { const e = d.list.find((x) => x.id === id); if (e && ['wait', 'call'].includes(e.status)) { e.status = 'left'; e.endAt = Date.now(); e.endWhy = 'self'; } return e; }, 'leave', { id }),
     /* Mentor theo buổi tính theo NGÀY: lượt vào phòng đầu tiên trong ngày (Zoom báo đã vào phòng, hoặc học viên mở app Zoom trên điện thoại)
@@ -823,12 +845,13 @@
         if (!body) return;
         const g = ((m ? m[1] : '') + ' ' + body).toLowerCase(), sk = cfg().skills || [];
         const skill = /read|đọc/.test(g) ? 'Đọc' : /listen|nghe/.test(g) ? 'Nghe' : /writ|viết/.test(g) ? 'Viết' : /speak|nói|pronun|phát âm/.test(g) ? 'Nói' : /vocab|grammar|ngữ pháp|từ vựng|noticing/.test(g) ? 'Ngữ pháp, từ vựng' : '';
-        moved.push({ skill: sk.includes(skill) ? skill : 'Câu hỏi', text: body, ctx: { where: (S ? 'Bài ' + S.no : '') + (m ? (S ? ' · ' : '') + m[1] : '') }, from: 'note' });
+        moved.push({ skill: sk.includes(skill) ? skill : 'Câu hỏi', text: body, ctx: { where: (S ? 'Bài ' + S.no : '') + (m ? (S ? ' · ' : '') + m[1] : '') }, from: 'note', back: [sid, n] });
       });
       L.notes = []; changed = true;
     });
     if (!changed) return;
-    moved.forEach((q) => A.mq.ask(q)); A.store.save();
+    A.store.save();
+    moved.forEach((q) => { A.mq.ask(q); A.mq.sent().then((ok) => { if (ok || !q.back) return; const L = A.store.lesson(q.back[0]); (L.notes = L.notes || []).push(q.back[1]); A.store.save(); }); }); /* chưa gửi được thì trả ghi chú về chỗ cũ, lần mở app sau gửi lại */
   };
   setTimeout(() => { try { migrateNotes(); } catch (e) { /* bỏ qua */ } }, 0);
 
