@@ -760,9 +760,9 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     coPaidLess: 'Đơn {ma} đã được xác nhận, nhưng số tiền không khớp với đơn trên máy này. Bạn liên hệ trung tâm và gửi kèm mã đơn để được mở khóa.',
     moOne: 'cho 1 tháng',
     /* Tài khoản demo tự chọn khóa đang sở hữu (demo.js, anh 23/12/2026): popup sau khi đăng nhập demo, dòng trong Hồ sơ */
-    demoOwnT: 'Tài khoản demo có khóa nào?', demoOwnS: 'Tích kỳ thi muốn xem. Không tích gì là tài khoản mới, chưa mua khóa. Mỗi lần đổi, app tạo lại dữ liệu mẫu, phần bạn vừa bấm thử sẽ mất.',
+    demoOwnT: 'Bạn muốn tài khoản demo sở hữu khóa nào?', demoOwnS: 'Bạn chọn được nhiều khóa.', demoOwnS2: 'Bạn chọn được nhiều khóa. Đổi khóa thì phần bạn vừa bấm thử sẽ mất.',
     demoOwnVSTEP: 'Học 12 ngày liền, có câu sai, đề luyện, hồ sơ thi, Mentor', demoOwnAPTIS: 'Mới bắt đầu, học được 2 buổi', demoOwnTOEIC: 'Bài video tương tác, mới học 1 buổi',
-    demoOwnGo: 'Xem app', demoOwnNew: 'Xem như tài khoản mới', demoOwnRow: 'Khóa của tài khoản demo', demoOwnNone: 'Chưa mua khóa nào', demoOwnEdit: 'Đổi',
+    demoOwnGo: 'Xem app', demoOwnMoiT: 'Học viên chưa mua khóa nào', demoOwnMoi: 'Vừa tạo tài khoản, mới có buổi học thử và đề thử', demoOwnOut: 'Đăng xuất', demoOwnRow: 'Khóa của tài khoản demo', demoOwnNone: 'Chưa mua khóa nào', demoOwnEdit: 'Đổi',
     logoutDone: 'Bạn đã đăng xuất. Đăng nhập lại bằng nút ở góc trên.',
     cdMonthBtn: 'Chọn lộ trình',
     stageOpen: 'Đang mở', stageSoon: 'Đang soạn bài', homeMine: 'Chặng đang học',

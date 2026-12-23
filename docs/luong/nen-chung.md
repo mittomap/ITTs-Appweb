@@ -30,7 +30,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | File | Việc |
 |---|---|
 | `duong-dan.js` | **Địa chỉ không dấu #**, nạp trước mọi file: `A.loc.hash` (đọc, chuyển trang), `A.loc.replace`, `A.loc.link`; link cũ có # tự đổi. Trang tĩnh: `scripts/trang-tinh.js`, tiêu đề chia sẻ và tên miền: `src/dia-chi.json`; test `link-test.js` (docs/03 mục 7) |
-| `auth.js` | Đăng nhập bản demo (nạp ngay sau `duong-dan.js`): tài khoản `demo`/`admin` (mật khẩu 12345), tài khoản dùng thử `thu` (khách bấm Xem thử, dữ liệu `~thu`, không đăng nhập bằng mật khẩu), tài khoản tự tạo, phiên riêng từng tab, tách dữ liệu học viên theo tài khoản; `A.auth` (docs/02 mục 14c, docs/03 mục 8b) |
+| `auth.js` | Đăng nhập bản demo (nạp ngay sau `duong-dan.js`): tài khoản `demo`/`admin` (mật khẩu 12345), tài khoản dùng thử `thu` (khách bấm Xem thử, dữ liệu `~thu`, không đăng nhập bằng mật khẩu), tài khoản tự tạo, phiên riêng từng tab, demo không nhớ đăng nhập (đóng tab là hết), tách dữ liệu học viên theo tài khoản; `A.auth` (docs/02 mục 14c, docs/03 mục 8b) |
 | `sessionsload.js` | Tải sau mã và nội dung: `A.goiCan(hash)` trang nào cần gói nào, `A.goiCho` màn chờ + Thử lại, `A.goiKhi(gói, f)` chạy khi đủ gói. Hàm nằm ở gói sau mà trang mở đầu gọi tới thì phải đi qua `A.goiKhi` (docs/03 mục 3) |
 | `dong-bo.js` + `scripts/apps-script/tk.gs` | Tài khoản theo số điện thoại: đăng nhập máy khác, tự lưu, gộp ba chiều (`A.tkMerge`), mật khẩu tạm, thẻ nhắc `A.tkNote`. Khóa đồng bộ ở `KEYS` trong `dong-bo.js`: thêm dữ liệu học viên mới dạng khóa riêng thì thêm vào đây. Test `tk-test.js` |
 | `app.js` (khách) | Khung khách riêng: thanh trên `.g-top` có 3 mục `GNAV` (Tư vấn lộ trình, Trải nghiệm, Học phí; chữ `gNav*`), ẩn menu trái; khách mở `#/khoa-hoc` = `A.views.guestFee`, `#/module` → `#/hoc-thu`, `#/kiem-tra-dau-vao` → bài kiểm tra tại chỗ ở Tư vấn lộ trình (luồng bán khóa, `views/guest.js`) | Trang chủ khách `#/` = màn mở đầu; tư vấn `#/tu-van` (GNAV mục 1).
@@ -45,7 +45,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `buddy.js`, `bubble.js`, `tutor.js` | Ba bé (`A.BUDDIES`), bong bóng lời bé (`A.BUBBLES`), bé nổi mở trợ lý bé (`tro-ly-be.md`) |
 | `tieng.js` | Tiếng báo đúng, sai khi chấm từng câu: `A.tieng('ok'\|'some'\|'no')`, công tắc `A.tiengSw()`; admin › Quy tắc học (`ansSound`, `ansVol`). Màn mới có chấm từng câu thì gọi hàm này; Thi thử, bài kiểm tra trình độ thì không. Kiểm: `scripts/tieng-test.js` |
 | `titles.js`, `xp.js`, `streak.js` | Danh hiệu, bảng XP, lịch chuỗi ngày |
-| `demo.js` | Dữ liệu mẫu tự làm mới mỗi ngày, theo kỳ thi tài khoản demo đang sở hữu (`A.demoOwn` ở auth.js); popup chọn khóa `A.demoOwnAsk`, dòng Đổi trong Hồ sơ (pages.js) |
+| `demo.js` | Dữ liệu mẫu tự làm mới mỗi ngày, theo kỳ thi tài khoản demo đang sở hữu (`A.demoOwn` ở auth.js); khung chọn khóa bắt buộc sau mỗi lần đăng nhập demo `A.demoOwnAsk`, dòng Đổi trong Hồ sơ (pages.js) |
 | `xem-video.js` | Nút và hộp xem video hướng dẫn `A.xemVideo('<phim>', '<khóa chữ>')`. Video dựng, tự quay lại ở repo web (docs/video.md), file ở `assets/vd/` của web; không tải được thì nút tự ẩn. Chữ, địa chỉ kho: admin › Chữ trên app, khóa `vd*` (gõ dấu - để ẩn nút) |
 | `report.js`, `dialog.js`, `navgrip.js`, `update.js`, `art.js` | Phản ánh, hộp thoại chung, núm kéo sidebar, nhắc tải lại bản mới, tranh SVG |
 | `sw.js` (gốc repo), đăng ký ở `update.js` | Mất mạng vẫn mở được app; tắt bằng `RULES.offline` (docs/03) |

@@ -466,7 +466,7 @@ button.ses-h:hover{background:var(--soft2)}
 .note{font-size:14px;padding:10px 14px;border-radius:10px;background:var(--grnT);color:var(--grnI);font-weight:500}
 .check-h{font-size:17px;font-weight:600}
 .dlg{border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.6;background:var(--soft2)}
-.dlg b{color:var(--grnI)}
+.dlg:not([role=dialog]) b{color:var(--grnI)} /* .dlg này là đoạn hội thoại trong bài; hộp thoại (role=dialog) trùng tên class, không nhận màu xanh */
 .flash{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .fc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:16px;border-radius:14px;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);background:var(--card);min-height:130px}
 .fc b{font-size:19px;color:var(--acI)}
@@ -4917,11 +4917,18 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 .dlg-do .do-sub{font-size:14px;margin:-4px 0 14px}
 .do-pick{display:grid;gap:10px}
 .do-opt{position:relative;gap:4px;padding:14px 48px 14px 16px}
-.do-opt b{font-size:18px}.do-opt .muted{font-size:14px}
-.do-ck{position:absolute;top:50%;right:14px;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--soft2);color:transparent}
-.do-opt[aria-pressed=true] .do-ck{background:var(--red);color:#fff}
+.dlg-do .do-opt b{font-size:18px;text-wrap:balance;color:color-mix(in srgb,var(--ex) 80%,#000)}.do-opt .muted{font-size:14px}
+.dlg-do .do-opt[aria-pressed=true]{background:color-mix(in srgb,var(--ex) 10%,#fff)}
+.do-ck{position:absolute;top:50%;right:14px;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 2px var(--line2);color:transparent}
+.do-opt[aria-pressed=true] .do-ck{background:var(--ex);box-shadow:none;color:#fff}
+.dlg-do .dlg-acts{flex-direction:column-reverse;align-items:stretch}.dlg-do .dlg-acts .btn{flex:none}
+.dlg-do .b-r:not(:disabled){background:var(--ac);color:#fff}
+.dlg-do .b-r:disabled{background:var(--soft);color:var(--mute);border-color:transparent;box-shadow:none;cursor:not-allowed}
+.do-must .dlg-acts .b-o{background:none;border:0;box-shadow:none;font-size:15px;color:var(--ink2)}
+/* Vừa đăng nhập demo, chưa chọn khóa: che cả trang, chỉ hiện khung chọn (auth.js gắn html.do-wait) */
+html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .pf-own .btn{flex:none;margin-left:auto}
-.dlg-do h2{padding:0 36px}
+.dlg-do h2{padding:0 26px;text-wrap:balance}.do-must h2{padding:0}
 .say-ds{text-align:left;font-size:18px;line-height:1.5}.say-ds p{margin:0 0 8px;padding-left:24px;text-indent:-24px}
 @media (max-width:759px){.card.quiz>.fb-bar.bo>.btn{white-space:nowrap;padding-inline:8px}}
 /* Nút chữ i giải thích gói mua thêm (A.addonTipBtn, dialog.js): vùng bấm 44px, không đẩy dòng chữ cao lên */
