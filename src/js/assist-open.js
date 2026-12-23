@@ -23,7 +23,7 @@
   };
   const how = (g) => { const P = PAGE[g]; return P && (P.a || P[guest() ? 'g' : 's']); };
   /* Tên chặng đọc thành câu: "chặng TOEIC 250-450" */
-  A.assistStage = (cid) => { const c = cid && A.findCourse(cid), r = c && A.stageRange(c); return !c ? '' : r ? 'chặng ' + c.exam + ' ' + r + (c.altOf ? ' ' + ((A.UI_TEXT || {}).stageFast || '') : '') : A.courseName(c); };
+  A.assistStage = (cid) => { const c = cid && A.findCourse(cid), r = c && A.stageRange(c); return !c ? '' : r ? 'chặng ' + c.exam + ' ' + r + (A.speedTx(c) ? ' ' + A.speedTx(c) : '') : A.courseName(c); };
   const fill = (s, o) => String(s || '').replace(/\{ky\}/g, o.ex || '').replace(/\{chang\}/g, A.assistStage(o.cid) || o.ex || '').replace(/\{be\}/g, A.bName()).replace(/\s+/g, ' ').trim();
 
   /* Kỳ thi của trang đang mở, hoặc kỳ thi người dùng đã tự chọn; '' khi chưa rõ (VSTEP do app đặt sẵn không tính là đã chọn) */

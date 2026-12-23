@@ -419,7 +419,7 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 
 ## 38. Tên khóa con và mục tiêu (anh chốt 22/12/2026)
 
-- Khóa con gọi là **chặng**, theo đầu vào - đầu ra: "VSTEP chặng A2-B1", "TOEIC chặng 250-450". Luôn lấy qua `A.courseName`. Không dùng Fast Track, Cấp tốc, Pre-VSTEP, Trọn bộ, Khóa lẻ trên màn hình học viên (đơn cũ giữ tên cũ).
+- Khóa con gọi là **chặng**, theo đầu vào - đầu ra: "VSTEP chặng A2-B1", "TOEIC chặng 250-450". Luôn lấy qua `A.courseName`. Ba tốc độ gọi là Bình thường, Nhanh, Cấp tốc (23/12/2026). Không dùng Fast Track, nhịp nhanh, Pre-VSTEP, Trọn bộ, Khóa lẻ trên màn hình học viên (đơn cũ giữ tên cũ).
 - Danh sách xếp theo **đầu ra**, chặng đang học rồi mục tiêu của học viên lên đầu.
 - Điều học viên đã trả lời (mục tiêu, ngày thi, giờ học) phải đi theo mọi trang, không hỏi lại; giá trị app điền sẵn không được tính là học viên chọn.
 - Số liệu, lối vào của phần kỳ thi chưa có đề thì ẩn, không để ô trống "—".
