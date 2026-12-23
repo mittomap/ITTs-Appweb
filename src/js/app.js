@@ -114,7 +114,7 @@
   const canon = () => { let h = A.loc.hash || '#/', n = A.legacyHash(h);
     /* Link Tư vấn lộ trình gửi cho khách mà người mở đã đăng nhập: sang tab Tư vấn đạt mục tiêu của trang Khóa học */
     if (!G0 && /^#\/tu-van\/?$/.test(h)) { n = '#/khoa-hoc'; try { sessionStorage.setItem('itts-courses-tab', 'goal|' + (A.COURSES.some((c) => c.owned) ? 1 : 0)); } catch (e) { /* bỏ qua */ } }
-    if (!G0 && /^#\/hoc-thu\/?$/.test(h)) n = '#/'; /* trang Học thử viết cho khách ("chưa cần tài khoản"): đã đăng nhập thì Trang chủ có khối học thử riêng */
+    if (!G0 && !(A.auth && A.auth.trial) && /^#\/hoc-thu\/?$/.test(h)) n = '#/'; /* trang Học thử viết cho khách ("chưa cần tài khoản"): đã đăng nhập thì Trang chủ có khối học thử riêng */
     if (n && n !== h) { history.replaceState(null, '', n); return n; } return h; };
   /* Màn hình tự đổi trạng thái bên trong (vd. chuyển phần trong buổi học) thì cập nhật URL theo, không thêm mục lịch sử */
   const syncPath = () => {

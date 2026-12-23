@@ -27,7 +27,7 @@ let loi = 0; const kiem = (ok, t) => { console.log((ok ? 'ok    ' : 'FAIL  ') + 
     kiem(r.n > 100 && !r.x.length, `admin › Chữ giao diện: ${r.n} ô, không ô nào hiện mã` + (r.x.length ? ': ' + r.x.slice(0, 8).join(', ') : '')); await p.close(); }
   { /* Ảnh màn app phải nằm trong khung điện thoại, đúng kỳ thi đang chọn; tên bài trên thanh đầu bài không bị bóp hẹp (docs/10 mục 55) */
     for (const w of [320, 390, 1280]) { const p = await (await b.newContext({ viewport: { width: w, height: 800 } })).newPage(); await p.route(/script\.google/, (r) => r.abort());
-      await p.addInitScript(() => { localStorage.setItem('itts-tour-off', '1'); sessionStorage.setItem('itts-login', ''); /* trang Học thử chỉ dành cho khách */ }); await p.goto(B + 'index.html#/hoc-thu'); const hong = [];
+      await p.addInitScript(() => { localStorage.setItem('itts-tour-off', '1'); if (/hoc-thu/.test(location.href)) sessionStorage.setItem('itts-login', ''); else sessionStorage.removeItem('itts-login'); /* trang Học thử chỉ dành cho khách */ }); await p.goto(B + 'index.html#/hoc-thu'); const hong = [];
       for (const e of ['VSTEP', 'APTIS', 'TOEIC']) { await p.locator(`[data-gtex=${e}]`).first().click(); await p.waitForTimeout(400);
         hong.push(...await p.evaluate((e) => [...document.querySelectorAll('.gx-ti img')].filter((i) => i.offsetParent).flatMap((i) => { const s = i.getAttribute('src') || '', k = /(vstep|aptis|toeic)/.exec(s);
           return [!i.closest('.gx-thb .gx-dev.ph') && 'thiếu khung ' + s, k && k[1] !== e.toLowerCase() && e + ' hiện ảnh ' + s].filter(Boolean); }), e)); }
