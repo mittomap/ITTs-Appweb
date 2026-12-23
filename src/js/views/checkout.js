@@ -633,7 +633,8 @@
       const paid = PD[i];
       rows.push({ at: o.at, what: x.k === 'app' ? (x.bundle ? x.course : 'Khóa ' + x.course) : x.name, pkg: x.k === 'app' ? x.name + (x.renew ? ' · gia hạn' : '') : x.sub || '', paid, code: o.promo, end, wait: it && it.wait ? A.endTx(it) : '', st: it && it.wait ? ['t-grn', 'Đang dùng'] : state(end), id: o.id, pay: o.pay, span: i === 0 ? o.lines.length : 0, total: o.total, n: o.lines.length });
     }))(paidOf(o)));
-    a.items.forEach((x) => { if (!O.some((o) => o.lines.some((l) => l.cid === x.cid || (l.cids || []).includes(x.cid)))) rows.push({ at: x.at, what: A.courseName(A.findCourse(x.cid) || x), pkg: 'Khóa lẻ ' + x.months + ' tháng', paid: x.price, code: '', end: x.end, wait: x.wait ? A.endTx(x) : '', st: x.wait ? ['t-grn', 'Đang dùng'] : state(x.end), id: '', sample: true }); });
+    const goiRoi = new Set(); /* gói tháng mở nhiều chặng: một dòng, không lặp từng chặng */
+    a.items.forEach((x) => { const gk = (y) => (A.monthsOn() && y.bundle ? A.packKey(y.bundle) + '|' + (+y.at) + '|' + y.months : ''), goi = gk(x); if (goi && goiRoi.has(goi)) return; if (goi) goiRoi.add(goi); if (!O.some((o) => o.lines.some((l) => l.cid === x.cid || (l.cids || []).includes(x.cid)))) rows.push({ at: x.at, what: goi ? A.packTitle(x.bundle) : A.courseName(A.findCourse(x.cid) || x), pkg: (A.monthsOn() ? '' : x.bundle ? 'Trọn bộ ' : 'Khóa lẻ ') + x.months + ' tháng' + (x.ext ? ' · gia hạn ' + x.ext + ' tháng' : ''), paid: goi ? a.items.reduce((t, y) => t + (gk(y) === goi ? +y.price || 0 : 0), 0) : x.price, code: '', end: x.end, wait: x.wait ? A.endTx(x) : '', st: x.wait ? ['t-grn', 'Đang dùng'] : state(x.end), id: '', sample: true }); });
     rows.sort((p, q) => q.at - p.at);
     /* Chia trang theo đơn (đơn nhiều mục là một nhóm dòng gộp ô ngày mua), không cắt đôi một đơn */
     const G = []; rows.forEach((r) => { if (r.span || !r.id || !G.length) G.push([r]); else G[G.length - 1].push(r); });

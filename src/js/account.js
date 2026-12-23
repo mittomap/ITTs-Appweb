@@ -417,7 +417,7 @@
     const a = A.account(), M = A.mentor(), mods = store.get().modules || {};
     const own = A.units().map((x) => [x.title, 'Mua ' + A.fmtDate(x.at) + ' · ' + x.months + (x.ext ? '+' + x.ext : '') + ' tháng' + (x.bundle ? ' · ' + x.sub : ''), x.wait ? 'Hạn ' + A.endTx(x) : (x.left > 0 ? A.uiTx('ownTerm') + ' ' : 'Đã hết hạn ') + A.fmtDate(x.end), icon.book(20), x.cid])
       .concat(M.unl ? [[A.mentorGoi(M.unl), 'Bắt đầu ' + A.fmtDate(M.unl.at), 'Dùng đến ' + A.fmtDate(M.uEnd), icon.chat(20)]] : [])
-      .concat(M.pend ? [['Mentor ' + M.pend + ' tháng', 'Mua kèm Trọn bộ · chưa bắt đầu', 'Bạn bấm Bắt đầu Mentor khi cần', icon.chat(20)]] : [])
+      .concat(M.pend ? [['Mentor ' + M.pend + ' tháng', 'Chưa bắt đầu', 'Bạn bấm Bắt đầu Mentor khi cần', icon.chat(20)]] : [])
       .concat(M.buys.map((x) => [x.name, 'Mua ' + A.fmtDate(x.at), 'Còn ' + M.left + '/' + M.total + ' ngày', icon.mentor(20)]))
       .concat(Object.keys(mods).filter((k) => mods[k] && A.MODULES[k]).map((k) => ['Module ' + A.MODULES[k].name, 'Mua ' + A.fmtDate(mods[k]), a.left > 0 ? 'Đã sở hữu · dùng được khi có 1 khóa còn hạn' : a.items.length ? 'Tạm khóa · gia hạn 1 khóa để mở' : UT('limModNo', 'Dùng được khi có 1 khóa còn hạn'), icon.grid(20)]));
     return `<section class="card pad stack" id="account"><div class="row"><h2 style="font-size:18px">${UT('accT', 'Tài khoản của bạn')}</h2>${a.active.length ? `<button class="btn btn-sm b-r" data-renew>${plusSvg(16)} Mua thêm</button>` : ''}</div>
@@ -598,7 +598,7 @@
       const P = store.get().profile; if (!P.fullName) P.fullName = nm; if (!P.phone) P.phone = ph; store.save();
       return A.dialog({ cls: 'dlg-sm', art: A.cam ? A.cam('win', 72) : '', title: esc(CS.doneTitle || 'Đã gửi yêu cầu tư vấn'), html: `<p class="muted">${esc(CS.doneText || '')}</p>`, ok: 'Đã hiểu' });
     }
-    const p = A.dialog({ cls: 'dlg-shop', title: cur === 'app' && UN.length ? 'Gia hạn' : 'Mua thêm', art: `<div class="cb-badge">${((u) => (u ? esc((u.bundle ? A.packTitle(u.bundle) : u.title) + ' · ' + A.uiTx('hanCon', { n: u.left })) : a.items.length ? 'Đã hết hạn' : 'Chưa có khóa'))(UN.filter((x) => x.left > 0 && !x.wait).sort((x, y) => (y.key === ccid) - (x.key === ccid) || y.left - x.left)[0])}</div>`, html, ok: 'Thanh toán' });
+    const p = A.dialog({ cls: 'dlg-shop', title: cur === 'app' && UN.length ? 'Gia hạn' : 'Mua thêm', art: `<div class="cb-badge">${((u) => (u ? esc((u.bundle ? A.packTitle(u.bundle) : u.title) + ' · ' + (u.wait ? A.leftTx(u) : A.uiTx('hanCon', { n: u.left }))) : a.items.length ? 'Đã hết hạn' : 'Chưa có khóa'))(UN.filter((x) => x.left > 0 || x.wait).sort((x, y) => (y.key === ccid) - (x.key === ccid) || (x.wait ? 1 : 0) - (y.wait ? 1 : 0) || y.left - x.left)[0])}</div>`, html, ok: 'Thanh toán' });
     setTimeout(paint, 0);
     return p.then((ok) => {
       document.removeEventListener('change', onChange); document.removeEventListener('click', onClick, true); document.removeEventListener('input', onInput);

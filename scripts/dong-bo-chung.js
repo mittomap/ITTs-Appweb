@@ -18,6 +18,15 @@ const TEN_CU = [
 ];
 const tenCu = (t) => TEN_CU.filter(([re]) => re.test(t)).map(([re, moi]) => `"${(t.match(re) || [''])[0]}" → ${moi}`);
 
+/* Nhóm việc: đổi một thứ trong nhóm thì MỌI màn ở `man` phải theo (bảng ở docs/checklist-dong-bo.md đọc từ đây, cùng thứ tự).
+   cu: [chữ cũ hoặc chữ nhóm này không được có, chữ đang dùng, loại người được phép thấy]. nhom-viec-test.js mở từng màn, đọc chữ thật và soi */
+const NHOM = [
+  { ten: 'Giá và cách bán', cu: TEN_CU.slice(0, 2).concat([TEN_CU[7], TEN_CU[9]]).map(([a, b]) => [a, b, /admin/]) },
+  { ten: 'Tên gọi', cu: TEN_CU.slice(2, 7).map(([a, b]) => [a, b, /admin/]).concat([[/\b(?:Buổi|buổi) (?:học )?\d+\b(?! ?(?:học 1-1|với giáo viên|phút))/, 'Bài 1 (buổi chỉ dùng cho Mentor, học 1-1, lớp có giáo viên)']]) },
+  { ten: 'Mentor', cu: [TEN_CU[8], [/\d+\/\d+ buổi|còn \d+ buổi Mentor|Theo buổi/, 'Mentor theo ngày, tuần, tháng']] }
+];
+const chuCu = (N, t, ai) => (N.cu || []).filter(([re, , tru]) => !(tru && tru.test(ai)) && re.test(t)).map(([re, moi]) => { const m = t.match(re), i = m.index; return `"${m[0]}" (…${t.slice(Math.max(0, i - 40), i + 40).replace(/\s+/g, ' ')}…) → ${moi}`; });
+
 /* Màn nào do file nào vẽ (đường dẫn từ src/). Dùng để biết ảnh, clip, video có cũ hơn màn nó chụp không */
 const MAN = [
   [/buoi-\d+\/phan-\d+.*tvideo|toeic-\d+\/buoi/, ['js/views/tvideo.js', 'js/data/sessions-toeic-450.js']],
@@ -68,4 +77,4 @@ const docsLech = (repo, files, goc) => {
       for (const m of l.matchAll(/`((?:[\w.-]+\/)*[\w-]+\.(?:js|md|css|html|yml|sh|gs|json))`/g)) if (!goc.some((g) => fs.existsSync(path.join(g, m[1]))) && !(l.match(/`[\w./-]+\//g) || []).some((d) => goc.some((g) => fs.existsSync(path.join(g, d.slice(1), m[1]))))) lech.push(`${f}:${i + 1} ${m[1]}`); }); });
   return [...new Set(lech)];
 };
-module.exports = { TEN_CU, tenCu, MAN, fileCua, suaLuc, gio, linkChet, docsLech, git };
+module.exports = { NHOM, chuCu, TEN_CU, tenCu, MAN, fileCua, suaLuc, gio, linkChet, docsLech, git };
