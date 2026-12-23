@@ -474,6 +474,9 @@
         const b = B[i] || ['', []], v = s.vals[i] == null ? '' : s.vals[i], ok = c && norm(v) === norm(b[0]);
         return `<span class="qt-ddw"><select class="qt-dd${c ? (ok ? ' good' : ' bad') : v ? ' on' : ''}" data-qin="dd" data-qi="${qi}" data-qb="${i}" aria-label="Ô chọn ${i + 1}" ${c ? 'disabled' : ''}><option value="">Chọn…</option>${ddOpts(q, i).map((t) => `<option${norm(t) === norm(v) && v !== '' ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>${c && !ok ? `<em class="qt-fix">${esc(b[0])}</em>` : ''}</span>`;
       };
+      /* "Tranh 2 {{1}} · Tranh 3 {{2}} · ...": mỗi ý một ô riêng, nhãn không rời khỏi ô chọn của nó */
+      const y = P.length > 4 && !blank(P[0]) && blank(P[P.length - 1]) && P.slice(1, -1).every((t) => /^\s*·\s*\S/.test(t));
+      if (y) return `<div class="qt-line qt-luoi">${P.slice(0, -1).map((t, i) => `<span class="qt-o"><b>${esc(t.replace(/^\s*·\s*/, '').replace(/\s*(→|=|:|-)\s*$/, '').trim())}</b>${sel(i)}</span>`).join('')}</div>`;
       return `<div class="qt-line">${P.map((t, i) => esc(t) + (i < P.length - 1 ? sel(i) : '')).join('')}</div>`;
     }
     if (q.kind === 'open') {

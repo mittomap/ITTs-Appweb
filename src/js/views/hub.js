@@ -55,6 +55,8 @@
   /* ---------- Đơn đã báo chuyển khoản, chờ trung tâm xác nhận (Trang chủ, Khóa học, Hồ sơ) ----------
      Quá một ngày thì nói thẳng là lâu hơn thường lệ và đưa đủ hai lối hỏi: Zalo kèm mã đơn, gọi hotline. Giờ xác nhận đơn: admin › Thông tin trung tâm (CONTACT.hours), trống thì không ghi giờ */
   A.ordSaid = () => (A.ordWaits ? A.ordWaits() : []).filter((w) => !w.off && w.said).pop() || null;
+  /* Đơn đã báo chuyển khoản có chặng, gói của kỳ thi này (đơn Mentor, đơn kỳ thi khác thì không tính) */
+  A.ordFor = (exam) => (guest() || !exam || !A.ordWaits ? null : A.ordWaits().filter((w) => !w.off && w.said && ((w.snap || {}).items || []).some((x) => x.cid && (A.findCourse(x.cid) || {}).exam === exam)).pop() || null);
   A.ordCard = () => { if (guest()) return ''; const w = A.ordSaid(), off = (A.ordOffs ? A.ordOffs() : []).pop(), C = A.contact(), tel = String(C.hotline || '').replace(/[^\d+]/g, ''), p = (n) => String(n).padStart(2, '0');
     const zalo = (o, r) => (A.zaloNo && A.zaloNo() ? `<button type="button" class="btn btn-sm ${r ? 'b-r' : 'b-o'}" data-ordzalo="${esc(o.oid)}">${T('ordWaitZalo')}</button>` : ''), call = tel ? `<a class="btn btn-sm b-o" href="tel:${esc(tel)}">${T('hbCall')} ${esc(C.hotline)}</a>` : '', no = (o) => `<small class="muted">${T('ordNo', { ma: o.oid })}${o.tot ? ' · ' + A.money(o.tot) : ''}</small>`;
     const box = (o, t, s, btn) => `<section class="card pad od-w" role="status"><span class="gt-s-ic" aria-hidden="true">${icon.clock(20)}</span><div class="od-tx"><h2>${t}</h2><p>${s}</p>${no(o)}</div><div class="od-a">${btn}</div></section>`;

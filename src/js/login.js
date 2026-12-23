@@ -117,9 +117,9 @@
     document.body.appendChild(el); paint();
   };
   /* Hộp Đổi mật khẩu (Hồ sơ): nút có data-passdlg */
-  A.passDlg = () => {
+  A.passDlg = (tam) => { /* tam: vừa vào bằng mật khẩu tạm trung tâm cấp */
     const f = (id, l, ac) => `<div class="field"><label for="pw-${id}">${esc(l)}</label><input id="pw-${id}" type="password" autocomplete="${ac}"><p class="er-err" role="alert" hidden></p></div>`;
-    A.dialog({ title: esc(T('passT', 'Đổi mật khẩu')), cls: 'dlg-hub', html: `<form class="stack lg-form" data-passform novalidate>${f('old', T('passOld', 'Mật khẩu hiện tại'), 'current-password')}${f('new', T('passNew', 'Mật khẩu mới (ít nhất 5 ký tự)'), 'new-password')}<label class="row" style="justify-content:flex-start;gap:8px"><input type="checkbox" data-passshow><span>${esc(T('passShow', 'Hiện mật khẩu'))}</span></label><button type="submit" class="btn b-r">${esc(T('passBtn', 'Đổi mật khẩu'))}</button></form>` });
+    A.dialog({ title: esc(tam ? T('passTamT', 'Đặt mật khẩu mới của bạn') : T('passT', 'Đổi mật khẩu')), cls: 'dlg-hub', html: `<form class="stack lg-form" data-passform novalidate>${f('old', tam ? T('passTam', 'Mật khẩu tạm bạn vừa dùng') : T('passOld', 'Mật khẩu hiện tại'), 'current-password')}${f('new', T('passNew', 'Mật khẩu mới (ít nhất 5 ký tự)'), 'new-password')}<label class="row" style="justify-content:flex-start;gap:8px"><input type="checkbox" data-passshow><span>${esc(T('passShow', 'Hiện mật khẩu'))}</span></label><button type="submit" class="btn b-r">${esc(T('passBtn', 'Đổi mật khẩu'))}</button></form>` });
     setTimeout(() => { const i = document.getElementById('pw-old'); if (i) i.focus(); }, 0);
   };
   document.addEventListener('change', (e) => { const t = e.target; if (t.dataset && t.dataset.passshow != null) t.form.querySelectorAll('#pw-old,#pw-new').forEach((i) => { i.type = t.checked ? 'text' : 'password'; }); });
@@ -127,7 +127,7 @@
     const v = (id) => f.querySelector('#pw-' + id), r = A.auth.changePass(v('old').value, v('new').value); if (!r && A.tk) A.tk.pass(v('old').value, v('new').value);
     f.querySelectorAll('.er-err').forEach((x) => { x.hidden = true; }); if (r) { const p = v(r.f).parentElement.querySelector('.er-err'); p.textContent = r.m; p.hidden = false; v(r.f).focus(); return; }
     const x = document.querySelector('.dlg-back .dlg-x'); if (x) x.click(); A.toast(T('passOk', 'Bạn đã đổi mật khẩu. Lần sau, bạn đăng nhập bằng mật khẩu mới nhé.'), 'ok'); }, true);
-  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-passdlg]'); if (b) { e.preventDefault(); e.stopPropagation(); A.passDlg(); } }, true);
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-passdlg]'); if (b) { e.preventDefault(); e.stopPropagation(); A.passDlg(b.dataset.passdlg === 'tam'); } }, true);
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-login]'); if (b) { e.preventDefault(); e.stopPropagation(); A.loginDlg(b.dataset.login, b.dataset.loginTab); } }, true);
   /* Bài Luyện tập đang làm dở chỉ nằm trong sessionStorage của tab (views/practice.js, DK): nhắc trước khi đăng xuất */
   const draftLeft = () => { try { for (const k of Object.keys(sessionStorage)) { const base = k.split('~')[0]; if (!/^itts-exam-/.test(k) || A.auth.key(base) !== k) continue; /* của tài khoản khác */

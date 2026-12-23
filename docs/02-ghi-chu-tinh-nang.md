@@ -1531,3 +1531,12 @@ Tên theo biên bản họp 21/12/2026, anh duyệt áp dụng 23/12. Thay bộ 
 - **Thanh toán trên điện thoại:** cất thanh trang dưới đáy để thanh Tổng đứng một mình; bỏ thông báo nổi sau "Tôi đã chuyển khoản" vì thẻ đơn đã nói.
 - **Số ngày tới ngày thi** ghi kèm tên kỳ thi. Ô trống trong câu điền từ được đếm cạnh nút Kiểm tra.
 - **Quản trị:** giá lệch hơn 30% thì hỏi lại trước khi lưu (`giaLech`); bảng giá ghi rõ bản nháp và giá học viên đang thấy; Tổng quan có nhóm Việc hay gặp (`VIEC`), ô tìm cũng nhận các cách gọi đó; bấm Đã sửa khi chưa sửa gì thì hỏi lại; phản ánh chưa có trên máy chủ ghi "Chỉ trên máy này".
+
+## Sửa sau vòng chấm 10 (23/12/2026)
+
+- **Đơn đang chờ xác nhận:** nút mua ở trang chặng đổi thành "Xem đơn đang chờ" (`A.buyMoBtn`, chữ `ordSee`), không mời trả tiền lần nữa. Chỉ tính đơn cùng kỳ thi (`A.ordFor`, hub.js); đơn Mentor, đơn kỳ thi khác thì giữ nút mua. Mở buổi còn khóa cũng nói đơn đang chờ. Vào màn thanh toán mới khi có đơn đang chờ thì thẻ đơn nằm trên cùng.
+- **Vào bằng mật khẩu tạm:** hộp đặt mật khẩu mới tự mở một lần cho mỗi tài khoản ngay sau khi đăng nhập (`A.tkNote`, dong-bo.js). Đóng hộp thì thẻ nhắc vẫn còn.
+- **Lịch học hôm nay** mở đúng phần đang học dở, cùng chỗ với nút Học tiếp (plan.js).
+- **Tranh của câu hỏi không tải được:** báo và có nút Tải lại (`.pic-loi`, util.js; chữ `picLoi`, `picTai`). Câu nhiều ô kiểu "Tranh 2, Tranh 3" xếp mỗi tranh một ô (`.qt-luoi`, qt.js).
+- **Cổng Mentor:** bấm Kết thúc ca luôn hỏi lại, kể cả khi không ai chờ, vì kết thúc ca là đăng xuất (`mEndAsk0`).
+- **Biểu đồ XP 7 ngày** cột cao đúng tỉ lệ. **Quản trị:** nút trên đầu trang ghi "Bản nháp" kèm số mục, vì bấm vào chỉ mở các bước đưa lên app.
