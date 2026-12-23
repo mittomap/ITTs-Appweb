@@ -1476,3 +1476,14 @@ Tên theo biên bản họp 21/12/2026, anh duyệt áp dụng 23/12. Thay bộ 
 - **Bài viết tự làm gửi thầy:** nộp kèm đề bài (`de`, bai.gs), màn chấm hiện Đề bài phía trên Bài làm.
 - **Quản trị, Lịch sử thay đổi:** nút Quay về bản trước (12 bản gần nhất, lưu trên máy ở `itts-admin-snap`; bộ nhớ đầy thì bỏ bản cũ trước). Hộp cấp mật khẩu tạm hiện tên chủ tài khoản và đơn gần nhất. Đang trực mà đăng xuất thì có dòng nhắc.
 - **Trang chặng của khách:** nút Học thử ngay trên đầu. Màn đề trên điện thoại: các phần nằm một hàng trượt ngang.
+
+## Sửa sau vòng chấm 8 (23/12/2026)
+
+- **Tài khoản mẫu:** người xem thử đã làm bài thì hôm sau giữ nguyên (`demo0`, hàm `cu` trong demo.js). Chỉ dựng lại khi đổi khóa đang sở hữu, đổi bản dữ liệu mẫu, chưa làm gì, hoặc quá 14 ngày.
+- **Nộp thi thử còn câu trống:** cùng hộp hỏi với buổi học và luyện tập (`A.hoiTrong`), không còn đổi chữ nút thành "Bấm lần nữa để nộp". Hết giờ trong lúc hộp đang mở thì chỉ nộp một lần.
+- **Tiến độ:** lần thi chưa tới nửa đề có dòng nói vì sao chưa tính (`kpMkPhan`).
+- **Lộ trình:** các buổi xếp vừa thì nói "Vừa kịp", khớp lời tư vấn, và mời học thêm nếu muốn (`plTight`). Mức nào cũng chưa kịp thì vẫn có nút học nhiều hơn.
+- **Nhà tiên tri:** chưa có đề thi thử đủ phần thì ghi là ước tính sơ bộ (`oddsSoBo`).
+- **Trang chặng:** khách đã có lộ trình thì có nút mua đúng số tháng. Nút học thử là nút chính.
+- **Lời mời xem hướng dẫn:** chỉ ở Trang chủ, rời trang là cất.
+- **Quản trị:** lịch sử ghi tên người (tên đã nhập ở đơn chuyển khoản), giá trị cũ và mới (3 chỗ đầu). Lưu xong có nút Quay về bản trước ngay trong thông báo. Tải lại đơn thì xóa ô tìm. Tìm "quên mật khẩu" ra đúng chỗ đầu tiên. Cổng Mentor: phòng lỗi thì có nút Báo sự cố; tạm nghỉ ghi "đang tạm nghỉ".

@@ -811,7 +811,7 @@ button.ses-h:hover{background:var(--soft2)}
 .course-card .price .pr-l>div{white-space:nowrap}
 .course-card .price .btn{background:var(--redT);color:var(--redI);box-shadow:none;border:1px solid color-mix(in srgb,var(--red) 25%,transparent);margin-left:auto}
 .course-card:hover .price .btn{background:var(--red);color:#fff}
-.price.big .btn{background:var(--redT);color:var(--redI);box-shadow:none;border:1px solid color-mix(in srgb,var(--red) 30%,transparent)}
+.price.big .btn:not(.b-r){background:var(--redT);color:var(--redI);box-shadow:none;border:1px solid color-mix(in srgb,var(--red) 30%,transparent)}
 .price.big .btn:hover{background:var(--red);color:#fff}
 .price.big{background:var(--soft2,var(--bg));border:0} /* không viền màu để nhấn (docs/10), dùng nền nhạt */
 .pr-tag{background:var(--redT);color:var(--redI)}
