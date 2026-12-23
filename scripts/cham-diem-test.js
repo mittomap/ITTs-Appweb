@@ -38,11 +38,11 @@ const Q = require('../src/js/qt.js');
         await p.waitForTimeout(120); await p.evaluate((h) => { location.hash = h; }, HASH + '/phan-' + (PI + 1)); await p.waitForSelector('[data-act=check],[data-act=lamlai]');
         /* mở lại phần thì app đưa tới hoạt động chưa làm: đi mũi tên về đúng câu cần thử */
         for (let k = 0; k < 20; k++) { const at = await p.evaluate(([PI, SID]) => App.store.lesson(SID).parts[PI].qi, [PI, SID]); if (at === gi) break; await p.click('.nav[data-act=' + (at > gi ? 'prev' : 'next') + '], .end [data-act=prev]'); await p.waitForTimeout(60); }
-        if (await p.$('[data-act=lamlai]')) await p.click('[data-act=lamlai]'); /* bài đã chấm mở lại vẫn hiện kết quả, bấm Làm lại mới làm tiếp được */
+        if (await p.$('[data-act=lamlai]')) { await p.click('[data-act=lamlai]'); await p.waitForTimeout(900); /* bấm sát quá bị coi là bấm đúp */ } /* bài đã chấm mở lại vẫn hiện kết quả, bấm Làm lại mới làm tiếp được */
         const sel = p.locator('select[data-qin=lm]'), it = await p.evaluate(([gi, PI]) => { const q = App.sessionsOf('toeic-450')[1].parts[PI].pages[gi]; return { a: q.items.map((x) => x[1]), n: q.list.length }; }, [gi, PI]);
         /* ý sai: dùng mục thừa hoặc đổi chỗ các mục của những câu còn lại */
         const rest = it.a.slice(good), wrong = rest.length > 1 ? rest.slice(1).concat(rest[0]) : rest.map((a) => [...Array(it.n).keys()].find((x) => !it.a.includes(x)));
-        for (let i = 0; i < it.a.length; i++) await sel.nth(i).selectOption(String(i < good ? it.a[i] : wrong[i - good]));
+        await p.waitForTimeout(500); for (let i = 0; i < it.a.length; i++) await sel.nth(i).selectOption(String(i < good ? it.a[i] : wrong[i - good]));
         await p.click('[data-act=check]'); await p.waitForTimeout(80);
         return p.evaluate(([gi, PI, SID]) => { const s = App.store.lesson(SID).parts[PI], f = document.querySelector('.fb-bar'); return { res: s.res[gi], pt: (s.pt || {})[gi] || null, h: s.hearts, xp: s.xp, streak: s.streak, cls: f.className, t: f.innerText, pts: App.resPts(s), wr: (App.store.lesson(SID).wrong || {})[PI + ':' + gi] }; }, [gi, PI, SID]);
       };
