@@ -57,7 +57,7 @@
      exam: bỏ gói không áp dụng cho kỳ thi đó; trống (Mua thêm, Thanh toán) = mọi gói, tên chung tipT */
   A.addonTips = (exam) => { const G = A.GOAL || {}, X = G.text || {}, R = A.MENTOR_ROOM || {}, gio = A.mentorHours ? A.mentorHours() : '', V = { phut: +R.turnMins || 5, han: A.MENTOR_VALID, gio }, fill = (t) => String(t || '').replace(/\{(\w+)\}/g, (m, k) => (k in V ? V[k] : m));
     return { btn: X.tipBtn || 'Xem mỗi gói làm được gì', title: X.tipTitle || 'Mentor giúp bạn được gì?', note: gio || !/\{gio\}/.test(X.tipNote || '') ? fill(X.tipNote) : '', ok: X.tipOk || 'Đã hiểu',
-      list: (G.addons || []).filter((a) => a && a.on !== false && !a.soon && (a.tips || []).length && !(exam && (a.notFor || []).includes(exam))).map((a) => ({ id: a.id, name: (!exam && a.tipT) || a.name, tips: a.tips.filter(Boolean).map(fill) })) }; };
+      list: (G.addons || []).filter((a) => a && a.on !== false && !a.soon && (a.tips || []).length && !(exam && (a.notFor || []).includes(exam))).map((a) => ({ id: a.id, name: a.tipT || a.name, tips: a.tips.filter(Boolean).map(fill) })) }; };
   A.addonTipBtn = (exam) => { const T = A.addonTips(exam); return T.list.length ? `<button type="button" class="tip-i" data-adtip="${A.esc(exam || '')}" aria-haspopup="dialog" aria-label="${A.esc(T.btn)}" title="${A.esc(T.btn)}">${A.icon.info(20)}</button>` : ''; };
   A.showAddonTips = (exam) => { const T = A.addonTips(exam), e = A.esc;
     return A.dialog({ stack: true, cls: 'dlg-tip', title: e(T.title), html: `<div class="tip-l">${T.list.map((x) => `<section><h3>${e(x.name)}</h3><ul>${x.tips.map((t) => `<li>${e(t)}</li>`).join('')}</ul></section>`).join('')}</div>${T.note ? `<p class="muted">${e(T.note)}</p>` : ''}`, ok: e(T.ok) }); };

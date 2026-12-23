@@ -208,6 +208,12 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
         const t = await p.evaluate(() => { const d = document.querySelector('.dlg-tip'), T = (e) => window.App.addonTips(e).list.map((x) => x.id); return { n: d ? d.querySelectorAll('li').length : 0, sot: d ? /[{}]/.test(d.textContent) : true, toeic: T('TOEIC').includes('mock'), vstep: T('VSTEP').includes('mock') }; });
         await p.keyboard.press('Escape'); await p.waitForTimeout(200); const con = await p.evaluate(() => [document.querySelectorAll('.dlg-tip').length, document.querySelectorAll('.dlg-shop').length].join());
         check(t.n > 3 && !t.sot && !t.toeic && t.vstep && con === '0,1', 'nút chữ i giải thích gói mua thêm ' + JSON.stringify(t) + ' ' + con); }
+      { /* Bạn muốn thêm gì không phải có đủ gói Mentor của popup Gia hạn, cùng giá; gói chọn ở popup phải sang đúng trang thanh toán (23/12/2026: gói tuần từng nhảy về combo 5 buổi) */
+        const g = await p.evaluate(() => { const A = window.App, D = A.goalData(), L = A.mentorUnls().concat(A.MENTOR), R = (id, q) => A.goalCalc({ exam: 'VSTEP', goal: 'B1', now: 'A2', hpd: 1.5, weeks: 0, picks: [id], qty: { [id]: q || 1 } }, A.GOAL, D), x = [];
+          L.forEach((m) => { const a = A.GOAL.addons.find((y) => (y.buy || {}).mentor === m.id || (m.id === 'combo' && (y.buy || {}).grade)); if (!a) return x.push('thiếu ' + m.id); const r = R(a.id, 3), y = r.addons.find((z) => z.id === a.id), gia = m.qty ? 3 * A.MENTOR_PRICE : m.price; if (!y || y.price !== gia || r.totalPrice !== r.planPrice + gia) x.push('sai giá ' + m.id); if (m.id !== 'combo' && (r.cart.mentor !== m.id || (m.qty && r.cart.qty !== 3))) x.push('sai giỏ ' + m.id); }); return x; });
+        await p.evaluate(() => { window.App.showShop('mentor'); }); await p.waitForTimeout(300); await p.click('[data-mmode=week]'); await p.locator('.dlg-shop .sh-opt input[value=mw2]').check(); const nut = await p.textContent('.dlg-shop [data-dlg="1"]'); await p.click('.dlg-shop [data-dlg="1"]'); await p.waitForTimeout(700);
+        const tt = await p.evaluate(() => document.querySelector('main, #app').innerText), gia = (nut.match(/[\d.]+đ/) || ['?'])[0]; if (!/2 tuần/.test(tt) || !tt.includes(gia)) g.push('popup chọn 2 tuần mà thanh toán ra gói khác'); await p.evaluate((h) => { App.loc.hash = h; }, h0); await p.waitForTimeout(400);
+        check(!g.length, 'gói Mentor ở Tư vấn, Mua thêm, Thanh toán khớp nhau: ' + (g.join('; ') || 'ok')); }
       { const E0 = await p.evaluate(() => { const E0 = window.App.EARLY; window.App.EARLY = Object.assign({}, E0, { on: true, start: '2026-01-01 00:00', hours: 24 * 365 * 5, moPct: 10 }); window.App.showShop('app'); return E0; }); await p.waitForTimeout(500);
         const eb = await p.evaluate(() => { const d = document.querySelector('.dlg'), pr = (s) => ((s.match(/([\d.]+)đ/) || [])[1] || ''); return { sl: pr(((d && d.querySelector('.sh-mo')) || {}).innerText || ''), btn: pr([...(d ? d.querySelectorAll('button') : [])].map((x) => x.innerText).find((x) => /Tiếp tục/.test(x)) || '') }; });
         if (!eb.sl || eb.sl !== eb.btn) bad.push(`Mua thêm giờ Early bird: thanh trượt ${eb.sl}đ, nút thanh toán ${eb.btn}đ`);
@@ -227,14 +233,14 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       check(t.skip || (t.got === t.want && t.fn), 'gói tháng gia hạn: hạn mới = hạn cũ + số tháng (đúng ngày), có A.ordWaitCard', JSON.stringify(t)); }
     /* Trang Khóa học chỉ bán theo mục tiêu (22/12/2026): tab Đã sở hữu + Theo mục tiêu, thanh trượt giờ/ngày, danh sách từng khóa thu gọn */
     const mp = await p.evaluate(async () => { const w = () => new Promise((r) => setTimeout(r, 400)), o = {};
-      o.tabs = [...document.querySelectorAll('[data-ctab]')].map((b) => b.dataset.ctab).join(',');
+      o.tabs = [...document.querySelectorAll('[data-ctab]')].map((b) => b.dataset.ctab).join(','); o.top = !!document.querySelector('#view > .gn-note:first-child, #view > :first-child .gn-note') || (document.querySelector('.gn-note') && document.querySelector('.gn-note').getBoundingClientRect().top < document.querySelector('.g-own1').getBoundingClientRect().top);
       document.querySelector('[data-ctab="goal"]').click(); await w();
       o.old = document.querySelectorAll('.cm-pick, .vd-r, [data-cgoal]').length;
       const r = document.querySelector('#gl-r-hpd'); o.slider = !!r;
       if (r) { r.value = String(+r.max); r.dispatchEvent(new Event('input', { bubbles: true })); r.dispatchEvent(new Event('change', { bubbles: true })); await w(); o.focus = document.activeElement && document.activeElement.id === 'gl-r-hpd'; }
       o.rows = document.querySelectorAll('.gl-all .gl-ci').length; o.buy = !!document.querySelector('.gl-buy [data-gbuy], [data-gbuy]');
       document.querySelector('[data-ctab="own"]').click(); await w(); o.back = !!document.querySelector('.course-card.offer, .g-own1'); return o; });
-    check(mp.tabs === 'own,goal' && !mp.old && mp.slider && mp.focus && mp.rows >= 4 && mp.back, `${vp.width}px trang Khóa học: 2 tab, không còn bản đồ tuyến, thanh trượt giờ/ngày giữ tiêu điểm, danh sách từng khóa, quay lại tab Đã sở hữu (${JSON.stringify(mp)})`);
+    check(mp.tabs === 'goal' && mp.top && !mp.old && mp.slider && mp.focus && mp.rows >= 4 && mp.back, `${vp.width}px trang Khóa học: khối Tư vấn đạt mục tiêu mới nằm trên các thẻ khóa, không còn bản đồ tuyến, thanh trượt giờ/ngày giữ tiêu điểm, danh sách từng khóa, quay lại tab Đã sở hữu (${JSON.stringify(mp)})`);
     if (up && up.card) {
       await p.click('.course-card.offer [data-checkout]'); await p.waitForTimeout(400);
       const tot = await p.locator('.co-sumrow b').first().innerText();
@@ -591,10 +597,10 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     for (let i = 0; i < 40 && await p.$('.gf-test [data-gfa]'); i++) { await p.click((await p.$('.gf-test [data-gfend]')) ? '.gf-test [data-gfend]' : '.gf-test [data-gfa]'); await p.waitForTimeout(60); }
     check(/Kết quả: đúng \d+\/\d+ câu/.test(await p.evaluate(() => (document.querySelector('.gx-tres') || {}).innerText || '')), `${vp.width}px khách xong bài kiểm tra: thấy kết quả (số câu đúng, mức app xếp) trước khi đi tiếp`);
     await p.click('.gx-tres [data-gxstep]'); await p.waitForTimeout(300);
-    /* Chặng có từ 2 tốc độ (23/12/2026) thì hỏi tốc độ trước câu giờ học; tốc độ có đầu vào riêng phải hỏi điểm rồi mới nhận */
-    if (await p.$('[data-gf="pace"]')) { const kh = await p.$('[data-gf="pace"][data-gv]:not([data-gv="mid"])'); await kh.click(); await p.waitForTimeout(300); check(!!(await p.$('[data-gf="pace"]')) && !!(await p.$('[data-gpok]')), `${vp.width}px khách chọn tốc độ có đầu vào riêng: app hỏi đã đủ điểm chưa`); await p.click('[data-gpok="mid"]'); await p.waitForTimeout(300); }
+    /* Giờ học hỏi trước tốc độ (nhãn App gợi ý tính từ giờ thật); chặng có từ 2 tốc độ thì hỏi tiếp, tốc độ có đầu vào riêng phải hỏi điểm rồi mới nhận */
     check(!!(await p.$('[data-gf="hpd"]')), `${vp.width}px khách xong bài kiểm tra: bấm đi tiếp thì sang câu giờ học mỗi ngày`);
     await p.click('[data-gf="hpd"][data-gv="1.5"]'); await p.waitForTimeout(300);
+    if (await p.$('[data-gf="pace"]')) { const kh = await p.$('[data-gf="pace"][data-gv]:not([data-gv="mid"])'); await kh.click(); await p.waitForTimeout(300); check(!!(await p.$('[data-gf="pace"]')) && !!(await p.$('[data-gpok]')), `${vp.width}px khách chọn tốc độ có đầu vào riêng: app hỏi đã đủ điểm chưa`); await p.click('[data-gpok="mid"]'); await p.waitForTimeout(300); }
     check(/aptis-/.test((await p.getAttribute('.gx-res a.gx-cta', 'href').catch(() => '')) || ''), `${vp.width}px khách: kết quả lộ trình APTIS, nút Học thử Buổi 1 của chặng đầu`);
     check(await p.evaluate(() => { const R = App.goalState.run(Object.assign({}, App.goalState.get(), { picks: null, plan: null })), big = document.querySelector('.gx-big'), L = [...document.querySelectorAll('.gx-route .gx-legs li span')].map((x) => +x.textContent.replace(/\D/g, ''));
       const RW = R.cls ? R.weeks : (R.ownW || R.weeks); /* số tuần ở đúng giờ khách chọn (một nguồn số, 22/12/2026) */ return big && +big.textContent.replace(/\D/g, '') === RW && L.reduce((t, x) => t + x, 0) === RW; }), `${vp.width}px khách: số tuần ở kết quả bằng tổng các chặng và bằng công thức`);
