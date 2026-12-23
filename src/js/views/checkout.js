@@ -136,10 +136,10 @@
   A.ordWaitOpen = (oid) => { const w = waits().find((x) => x.oid === oid); if (!w || !w.snap) return; try { sessionStorage.setItem(KEY, JSON.stringify(w.snap)); } catch (e) { /* bỏ qua */ } if (A.loc.hash === w.snap.route && A.reroute) A.reroute(); else A.loc.hash = w.snap.route; };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-ordwait]'); if (b) { e.preventDefault(); A.ordWaitOpen(b.dataset.ordwait); } });
   /* Nhắn trung tâm về một đơn: tin soạn sẵn có mã đơn, số tiền, giờ báo đã chuyển */
-  const acc = (n, p) => { n = String(n || '').trim(); p = String(p || '').trim(); return n && p ? A.uiTx('zoAcc', { ten: n, sdt: p }) : n ? A.uiTx('zoAccN', { ten: n }) : p ? A.uiTx('forgotLine', { sdt: p }) : ''; };
+  const accTx = (n, p) => { n = String(n || '').trim(); p = String(p || '').trim(); return n && p ? A.uiTx('zoAcc', { ten: n, sdt: p }) : n ? A.uiTx('zoAccN', { ten: n }) : p ? A.uiTx('forgotLine', { sdt: p }) : ''; };
   A.ordZalo = (oid) => { const w = waits().find((x) => x.oid === oid) || {}, B = (A.store.get().profile || {}); const t = w.said ? new Date(w.said) : null;
     const X = A.uiTx, at = t ? t.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + ' ngày ' + [t.getDate(), t.getMonth() + 1].map((n) => String(n).padStart(2, '0')).join('/') : '', tien = w.tot ? A.money(w.tot) : '';
-    A.zaloGo('đơn ' + oid, [w.what ? X('zoWhat', { goi: A.lowF(w.what) }) : '', !t && tien ? '+' + X('zoTot', { tien }) : '', w.got > 0 && w.got < w.tot ? X('zoGot', { tien: A.money(w.got) }) : '', w.off ? X('zoOff') : '', acc(B.fullName, B.phone)], 'app', { ask: t ? X(tien ? 'zoSaid' : 'zoSaid0', { tien, ma: oid, gio: at }) : '', end: X('zmCheck') }); };
+    A.zaloGo('đơn ' + oid, [w.what ? X('zoWhat', { goi: A.lowF(w.what) }) : '', !t && tien ? '+' + X('zoTot', { tien }) : '', w.got > 0 && w.got < w.tot ? X('zoGot', { tien: A.money(w.got) }) : '', w.off ? X('zoOff') : '', accTx(B.fullName, B.phone)], 'app', { ask: t ? X(tien ? 'zoSaid' : 'zoSaid0', { tien, ma: oid, gio: at }) : '', end: X('zmCheck') }); };
   /* Lưu ảnh QR (vòng chấm 1: trên điện thoại cần lưu ảnh rồi mở app ngân hàng chọn ảnh): tải về được thì lưu, không thì mở ảnh ở thẻ mới để nhấn giữ lưu */
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-qrsave]'); if (!b) return; e.preventDefault(); const u = b.dataset.qrsave, nm = b.dataset.qrname || 'QR.png';
     fetch(u).then((r) => (r.ok ? r.blob() : Promise.reject(r.status))).then((bl) => { const a = document.createElement('a'), h = URL.createObjectURL(bl); a.href = h; a.download = nm; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(h), 4000); A.toast((A.UI_TEXT || {}).coQrSaved || 'Đã lưu ảnh QR. Bạn mở app ngân hàng, chọn Quét QR rồi chọn ảnh này.'); }).catch(() => { window.open(u, '_blank', 'noopener'); }); });
@@ -528,7 +528,7 @@
           if (!validate(O)) { A.toast(errs.cart || 'Bạn kiểm tra lại thông tin người mua nhé'); if (!errs.cart) setTimeout(() => { const f = document.querySelector('.co-main .er-bad input'); if (f) f.focus(); }, 0); return true; }
           if (S.step === 0) {
             if (O.total <= 0) { finish(); return; }
-            if (askPay(O)) { const names = O.lines.map((x) => A.lowF(x.name) + (x.course && !x.name.includes(x.course) ? ' ' + x.course : '')).join(', '); A.zaloGo('đặt mua ' + names, [A.uiTx('zoSum', { tien: A.money(O.total) }), acc(S.buyer.name, S.buyer.phone)], 'app', { ask: A.uiTx('zoBuy', { goi: names }), end: A.uiTx('zoBuyEnd') }); return; }
+            if (askPay(O)) { const names = O.lines.map((x) => A.lowF(x.name) + (x.course && !x.name.includes(x.course) ? ' ' + x.course : '')).join(', '); A.zaloGo('đặt mua ' + names, [A.uiTx('zoSum', { tien: A.money(O.total) }), accTx(S.buyer.name, S.buyer.phone)], 'app', { ask: A.uiTx('zoBuy', { goi: names }), end: A.uiTx('zoBuyEnd') }); return; }
             S.oid = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join(''); /* mã đơn ngẫu nhiên 8 ký tự, bỏ chữ dễ nhầm (0/O, 1/I) */ S.oAt = S.lockAt = Date.now(); S.step = 2; delete S.tok; delete S.said;
             if (livePay()) {
               /* Chuyển khoản thật: gửi đơn về máy chủ trước, lỗi mạng thì ở lại bước chọn */
