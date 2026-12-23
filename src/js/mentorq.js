@@ -411,7 +411,7 @@
      Chỗ gọi hỏi A.mq.sent() để biết máy chủ đã nhận chưa (Promise true / false) rồi mới báo xong hay trả chữ lại vào ô */
   const SURE = /^(ask|join|followup|askadd|askedit|withdraw|answer|turnnote|enter|end|edit)$/;
   const sure = (act, p) => {
-    const q = Object.assign({}, p || {}, /^(ask|join|followup|askadd|withdraw|answer)$/.test(act) ? { rid: Math.random().toString(36).slice(2, 12) + Date.now().toString(36) } : {});
+    const q = Object.assign(/^(ask|join|followup|askadd|withdraw|answer)$/.test(act) ? { rid: Math.random().toString(36).slice(2, 12) + Date.now().toString(36) } : {}, p || {});
     const go = (n) => send(act, q).then((res) => ((!res || res.error === 'busy') && n < 3 ? new Promise((ok) => setTimeout(ok, n * 1500)).then(() => go(n + 1)) : res));
     return go(1);
   };
@@ -423,7 +423,7 @@
     if (ADM || dangBu || !consent() || (A.auth && (A.auth.guest || A.auth.trial))) return;
     const L = load().asks.filter((a) => a.me && !a.demo && !a.bu && a.status === 'new' && Date.now() - (+a.at || 0) < 7 * 864e5); if (!L.length) return;
     dangBu = true;
-    L.reduce((p, a) => p.then(() => { A.mq.ask({ skill: a.skill, text: a.text, files: a.files, ctx: a.ctx, trial: a.trial, from: a.from }); return A.mq.sent().then((ok) => { if (!ok) return; const d = load(), x = d.asks.find((y) => y.id === a.id); if (x) { x.bu = Date.now(); save(d); } }); }), Promise.resolve()).then(() => { dangBu = false; });
+    L.reduce((p, a) => p.then(() => { A.mq.ask({ skill: a.skill, text: a.text, files: a.files, ctx: a.ctx, trial: a.trial, from: a.from, rid: ('bu' + a.id + (+a.at || 0).toString(36)).toLowerCase().replace(/[^a-z0-9]/g, '') /* mã cố định: đóng trang giữa lúc gửi rồi mở lại thì máy chủ nhận ra, không tạo câu thứ hai */ }); return A.mq.sent().then((ok) => { if (!ok) return; const d = load(), x = d.asks.find((y) => y.id === a.id); if (x) { x.bu = Date.now(); save(d); } }); }), Promise.resolve()).then(() => { dangBu = false; });
   };
   /* Học viên đã vào phòng nhưng máy chủ chưa ghi nhận (yêu cầu enter bị rớt): gửi lại tới khi được. Lượt vẫn bị bỏ thì trả lại buổi vừa trừ */
   let ENT = null, entAt = 0;
@@ -460,7 +460,7 @@
     sent: () => SENT,
     /* Đổi phòng khi đang chờ: một lần, xếp lại cuối hàng của phòng mới (want '' = phòng nào trống trước) */
     moveRoom: (id, want) => both((d) => { const e = d.list.find((x) => x.id === id); if (e && shut(e)) e.want = want || ''; else if (e && e.status === 'wait' && !e.moved) { e.want = want || ''; e.moved = true; e.at = Date.now(); } return e; }, 'move', { id, want: want || '' }),
-    ask: (q) => both((d) => { const a = { id: nid(d, 'a'), me: true, name: meName(), skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || null, trial: !!q.trial, at: Date.now(), from: q.from || 'text', status: 'new' }; d.asks.push(a); return a; }, 'ask', { skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || '', trial: q.trial ? '1' : '', from: q.from || 'text' }),
+    ask: (q) => both((d) => { const a = { id: nid(d, 'a'), me: true, name: meName(), skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || null, trial: !!q.trial, at: Date.now(), from: q.from || 'text', status: 'new' }; d.asks.push(a); return a; }, 'ask', { skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || '', trial: q.trial ? '1' : '', from: q.from || 'text', ...(q.rid ? { rid: q.rid } : {}) }),
     /* Câu hỏi dùng thử miễn phí cho học viên chưa có gói Mentor (cfg().freeAsks, mặc định 1) */
     freeLeft: () => { const st = A.store ? A.store.get() : {}; return Math.max(0, (cfg().freeAsks == null ? 1 : +cfg().freeAsks || 0) - (+st.mentorFree || 0)); },
     useFree: () => { if (!A.store) return; const st = A.store.get(); st.mentorFree = (+st.mentorFree || 0) + 1; A.store.save(); },
