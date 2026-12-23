@@ -27,11 +27,11 @@ const admin = async (br, w) => {
   check(!p.errs.length, t + 'không lỗi mã', p.errs); await p.context().close(); return { COURSES: D.COURSES, SYLLABUS: D.SYLLABUS, COURSE_INFO: D.COURSE_INFO };
 };
 /* 2) Khách: VSTEP B1, đang A2, hộp chương trình */
-const khach = async (br, vp, D) => {
+const khach = async (br, vp, D0) => { const D = JSON.parse(JSON.stringify(D0)); /* hai cỡ màn chạy cùng lúc, không dùng chung dữ liệu */
   const p = await open(br, vp, true), t = 'khách ' + vp.width + ': '; await p.goto(B + 'index.html'); await p.waitForFunction(() => window.App && App.goalState && App.curOpen);
   const chay = (d) => p.evaluate((d1) => { if (d1) App.applyContent(d1); App.goalState.set({ exam: 'VSTEP', goal: 'B1', now: 'A2', nowMode: 'self', whenMode: 'range', when: 13, hpd: 1, gf: { goal: 1, when: 1, now: 1, hpd: 1 } }); return App.goalState.run(App.goalState.get()).speeds.map((x) => x.id + ':' + x.sessions); }, d);
   check((await chay()).join() === 'mid:27,rush:12', t + 'chưa có chương trình Nhanh thì chỉ có Bình thường, Cấp tốc');
-  const an = JSON.parse(JSON.stringify(D)), f = an.COURSES.find((x) => x.speed === 'fast'); check((await chay(an)).length === 2, t + 'chương trình đủ mà chưa có bài học trong app thì chưa cho chọn');
+  const an = JSON.parse(JSON.stringify(D)), f = an.COURSES.find((x) => x.speed === 'fast'); const r0 = await chay(an); check(r0.length === 2, t + 'chương trình đủ mà chưa có bài học trong app thì chưa cho chọn', [r0, await p.evaluate((id) => [App.sessionsOf(id).length, !!App.curReady(App.findCourse(id)), JSON.stringify(App.findCourse(id)).slice(0, 200)], f.id)]);
   an.COURSE_SESSIONS = D.COURSE_SESSIONS = { [f.id]: [{ id: f.id + '-1', no: 1, title: 'Tổng quan đề', sub: '', mins: 45, focus: [], self: [], parts: [{ key: 'part', name: 'Phần 1', title: '', mins: 15, tips: [], pages: [{ kind: 'mc', instr: '', p: 'A?', opts: ['a', 'b'], a: 0, ex: '' }] }] }] }; f.draft = true; check((await chay(an)).length === 2 && !(await p.evaluate(() => App.shownCourses().some((x) => x.speed === 'fast'))), t + 'đang soạn thì không hiện');
   delete f.draft; f.sessions = 9; check((await chay(an)).length === 2, t + 'khai 9 buổi mới nhập 5 thì không hiện');
   const r = await chay(D); check(r.join() === 'mid:27,fast:5,rush:12', t + 'nhập đủ, đã bật: đủ 3 tốc độ đúng số buổi', r);

@@ -145,10 +145,11 @@
        cần ít giờ nhất mỗi ngày (bằng nhau thì Bình thường trước), luôn kèm cách tự học Bình thường; quá advMaxH giờ mỗi ngày thì nói rõ là nặng; còn ít tuần hơn advMinWeeks mỗi chặng, hoặc hết trần mHpdCap vẫn trễ thì không gợi ý tốc độ nào, khuyên dời ngày thi */
     const CAP = num(G.mHpdCap, 3) > 0 ? num(G.mHpdCap, 3) : 24, STOPS = (G.hpdOptions || [0.5, 1, 1.5, 2, 3]).map(Number).filter((x) => x > 0 && x <= CAP).sort((a, b) => a - b), ADM = Math.min(CAP, num(G.advMaxH, 2)), floorW = Math.max(0, num(G.advMinWeeks, 4)) * Math.max(1, route.length), tooShort = !!W && W < floorW;
     const RUN0 = {}, r0Of = (k) => RUN0[k] || (RUN0[k] = run(SPD[k], [], hpd)), wkAt = (k, x) => (SPD[k].cl ? r0Of(k).weeks : Math.ceil(r0Of(k).total / (Math.min(x, CAP) * DAYS) - 1e-9));
-    const needOf = (k) => (SPD[k].cl ? r0Of(k).total / (r0Of(k).weeks * DAYS) : 0); /* lớp: giờ mỗi ngày gồm cả giờ trên lớp, tự học, luyện đề */
-    const fitAt = (k, x) => (!W || wkAt(k, x) <= W) && x >= needOf(k) - 1e-9, minOf = (k) => (tooShort ? 0 : STOPS.find((x) => fitAt(k, x)) || 0);
-    const KS = ['mid', 'fast', 'rush'].filter((k) => SPD[k] && SPD[k].cs.length), own1 = KS.find((k) => fitAt(k, hpd)), hard1 = KS.filter(minOf).sort((a, b) => minOf(a) - minOf(b))[0];
+    const needOf = (k) => (SPD[k].cl ? (SPD[k].gvH + SPD[k].appH) / (Math.ceil(SPD[k].cc.sessions / PW) * DAYS) : 0); /* lớp: giờ mỗi ngày trong các tuần có lớp (giờ trên lớp + tự học), không chia đều sang tuần luyện đề */
+    const fitAt = (k, x) => (!W || wkAt(k, x) <= W) && x >= needOf(k) - 1e-9, waitOk = (k) => !W || !SPD[k].cl || r0Of(k).weeks + Math.max(0, num(G.classWaitWeeks, 1)) <= W /* lớp: chừa tuần chờ khai giảng mới gợi ý */, minOf = (k) => (tooShort ? 0 : STOPS.find((x) => fitAt(k, x)) || 0);
+    const KS = ['mid', 'fast', 'rush'].filter((k) => SPD[k] && SPD[k].cs.length), own1 = KS.find((k) => fitAt(k, hpd) && waitOk(k)), hard1 = KS.filter((k) => minOf(k) && waitOk(k)).sort((a, b) => minOf(a) - minOf(b))[0];
     const adv = !W ? { pace: 'mid', kind: 'free' } : tooShort ? { pace: '', kind: 'short' } : own1 ? { pace: own1, kind: own1 === 'mid' ? 'ok' : 'faster' } : hard1 ? { pace: hard1, kind: 'more' } : { pace: '', kind: 'none' };
+    adv.rush = !!adv.pace && adv.pace !== 'rush' && !!W && KS.includes('rush') && waitOk('rush') && !!minOf('rush'); adv.tight = adv.kind === 'ok' && wkAt('mid', hpd) > W - Math.min(BUF, Math.floor(W / 4));
     adv.h = adv.pace ? minOf(adv.pace) : 0; adv.midH = KS.includes('mid') ? minOf('mid') : 0; adv.maxH = ADM; adv.cap = STOPS[STOPS.length - 1] || CAP; adv.floorW = floorW;
     const speeds = ['mid', 'fast', 'rush'].filter((k) => SPD[k] && SPD[k].cs.length).map((k) => ({ id: k, total: Math.round(r0Of(k).total), fee: SPD[k].cl ? num(SPD[k].cl.fee, 0) : 0, cid: SPD[k].cs[0].id, sessions: SPD[k].cs.reduce((t, c) => t + (+c.sessions || 0), 0), cls: !!SPD[k].cl, why: (k !== 'mid' && SPD[k].cs[0].why) || (G.paceWhy || {})[k] || '', weeks: SPD[k].cl ? Math.ceil(SPD[k].cc.sessions / PW) : spdW(SPD[k]) }));
 
@@ -224,7 +225,7 @@
       courses: B.cs.map((c) => ({ id: c.id, sessions: +c.sessions || 0, cls: !!clsOf(c.id), content: !!c.content || !!c.owned || !!c.ready, owned: !!c.owned })),
       cls: B.cl ? { cid: B.cl.cid, selfMin: num(B.cl.selfMin, 45), fee: num(B.cl.fee, 0) } : null,
       alt: alt && (() => { const w = spdW(alt); return !W || w <= W ? { pace: alt === normal ? 'mid' : alt === SPD.fast ? 'fast' : 'rush', sessions: alt.cs.reduce((t, c) => t + (+c.sessions || 0), 0), courses: alt.cs.map((c) => c.id), cls: !!alt.cl, weeks: w, fast: alt !== normal, owned: alt.cs.every((c) => c.owned) } : null; })(),
-      adv, minH: B.cs.length ? minOf(pace) : 0, speeds, mocks, mockH: B.mockH * P.cut, appH: B.appH * P.cut, gvH: B.gvH,
+      adv, minH: !B.cs.length ? 0 : B.cl ? STOPS.find((x) => x >= needOf(pace) - 1e-9) || CAP : minOf(pace), speeds, mocks, mockH: B.mockH * P.cut, appH: B.appH * P.cut, gvH: B.gvH,
       total: P.total, weeks: P.weeks, recD: P.recD, useD: P.useD, pct: P.pct, pctSoon: Ps ? Ps.pct : null, pct0: base0.pct, ifMore, hopeless, fitW,
       plans: PL, plan, suggestedPlan: sug && sug.id, planPrice, addons: rows, steps, picks: chosen, auto, own: own || !!(ans.plan && sug && ans.plan !== sug.id),
       totalPrice: planPrice + addCost, soonOn, cart, kind, tag, byMonth: !!MO, needMonths: needM,
@@ -251,11 +252,12 @@
     const far = Math.max((R.ownW || R.weeks) + (R.buffer || 0), a.floorW || 0), d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + far * 7);
     Object.assign(V0, { co: hm(R.hpd), con: R.W, tuan: R.cls ? R.weeks : R.ownW || R.weeks, dau: R.exam + ' ' + R.goal, ngay: R.days, max: hm(a.cap || 3), thang: (d.getMonth() + 1) + '/' + d.getFullYear(), thuong: nm('mid'), toithieu: hm(a.h || 0) });
     const J = (L) => L.filter(Boolean).join(' '), heavy = (h) => (h > a.maxH ? f('advHeavy') : '');
-    const why = (or) => (!a.pace ? '' : J([a.kind === 'free' ? f('advFree') : a.kind === 'ok' ? f('advOk') : a.kind === 'faster' ? f('advFaster') : f('advMore'), a.kind === 'more' ? heavy(a.h) : '',
-      a.pace !== 'mid' && need(a.pace) ? f('advNeed') + (a.midH ? ' ' + f('advNeedElse', { toithieu: hm(a.midH) }) : '') : or && a.pace !== 'mid' && a.midH ? f('advOr', { toithieu: hm(a.midH) }) : '', at(a.pace).cls ? f('advCls') : ''])), recWhy = why(1);
+    const why = (or) => (!a.pace ? '' : J([a.kind === 'free' ? f('advFree') : a.kind === 'ok' ? f(a.tight ? 'advTight' : 'advOk') : a.kind === 'faster' ? f('advFaster') : f('advMore'), a.kind === 'more' ? heavy(a.h) : '',
+      a.pace !== 'mid' && need(a.pace) ? f('advNeed') + (a.midH ? ' ' + f('advNeedElse', { toithieu: hm(a.midH) }) : '') : or && a.pace !== 'mid' && a.midH ? f('advOr', { toithieu: hm(a.midH) }) : '', at(a.pace).cls ? f('advCls') : a.rush && (a.kind !== 'ok' || a.tight) ? f('advRush', { ten: nm('rush').toLowerCase() }) : ''])), recWhy = why(1);
     const note = a.kind === 'short' ? f('advShort') : a.kind === 'none' ? f('advNone') : '';
     const lateNow = !!R.W && (R.cls ? R.weeks : R.ownW || R.weeks) > R.W, low = R.kind === 'classLow';
     return { rec: a.pace || '', recWhy, note, sug: a.pace && a.kind !== 'free' && a.pace !== R.pace && S.length > 1 ? J([f('advSug', { ten: nm(a.pace).toLowerCase() }), why(R.pace !== 'mid' || !(R.minH > R.hpd))]) : '',
+      rush: a.rush && a.pace === R.pace && S.length > 1 && (a.kind !== 'ok' || a.tight) ? f('advRush', { ten: nm('rush').toLowerCase() }) : '',
       hours: f(R.cls ? 'hoursCls' : 'hoursApp', { tong: at(R.pace).total || Math.round(R.total) }),
       late: low ? f('classLowMin', { toithieu: hm(R.minH) }) : !lateNow || R.cls ? '' : note || (R.minH ? J([f('lateGap'), f('lateMin', { toithieu: hm(R.minH) }), heavy(R.minH)]) : f('advNone')), minH: (low || (lateNow && !R.cls)) && R.minH ? R.minH : 0, lateWhy: lateNow && !R.cls && R.minH ? J([f('lateGap'), heavy(R.minH)]) : '' /* dưới tiêu đề đã nói số giờ ít nhất */, minBtn: f('minBtn', { toithieu: hm(R.minH) }) };
   };
