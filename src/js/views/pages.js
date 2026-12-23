@@ -383,8 +383,9 @@
       const quick = back && H.s && !H.renew && A.openQs && H.c.exam === 'VSTEP'; const second = H.alt ? `<a class="btn b-o" href="${H.alt.href}">${esc(H.alt.btn)}</a>` : oth ? `<a class="btn b-o" href="${A.url.lesson(oth.s.id)}">${esc(oth.c.exam)}: Bài ${oth.s.no}</a>` : A.testExams(A.PRACTICE).length && H.href !== '#/luyen-tap' ? '<a class="btn b-o" href="#/luyen-tap">Luyện tập</a>' : '';
       /* Quay lại giữa buổi: nói đang dở phần nào và còn mấy câu sai của buổi đó, để biết bấm Học tiếp là vào đâu */
       const dangDo = H.s && H.started && H.mine ? (() => { const L = store.get().lessons[H.s.id] || {}, NP = H.s.parts.length, i = A.sesAt(H.s), w = A.mistakes ? A.mistakes.count(H.s) : 0; return [i >= 0 ? A.uiTx('heroPart', { i: i + 1, n: NP, ten: H.s.parts[i].title || H.s.parts[i].name }) : '', w ? A.uiTx('heroWrong', { n: w }) : ''].filter(Boolean).join('. '); })() : '';
-      return `${A.ordCard ? A.ordCard() : '' /* đơn chờ xác nhận là điều học viên mở app để xem: nằm trên cùng */}${A.startAskAll()}
-      ${A.hz({ tour: '', beTour: 'buddy', mood: H.renew ? 'think' : 'hi', k: `<span>${greet()}, ${esc(name)}</span>${A.titles ? A.titles.chip() : ''}`,
+      const hoi = A.startAskAll();
+      return `${A.ordCard ? A.ordCard() : '' /* đơn chờ xác nhận là điều học viên mở app để xem: nằm trên cùng */}${hoi}
+      ${hoi ? '' /* đang hỏi bắt đầu từ chặng nào thì chưa ghi sẵn chặng, chưa mời học bài: hai chỗ sẽ nói khác nhau */ : A.hz({ tour: '', beTour: 'buddy', mood: H.renew ? 'think' : 'hi', k: `<span>${greet()}, ${esc(name)}</span>${A.titles ? A.titles.chip() : ''}`,
         t: H.s ? `${esc(A.uiTx('hzLesson', { n: H.s.no }))}<br>${esc(H.s.title)}` : H.renew ? esc(A.uiTx('hzExpired')) : esc(!owns && !H.mine ? A.uiTx('heroNewT') : (A.UI_TEXT || {}).heroTitle || 'Hôm nay bạn học gì?'),
         s: `${quick ? esc(A.uiTx('hzBack', { n: away })) : esc(dangDo || H.note)}${!quick && days != null && days >= 0 && H.mine && !(A.planCard && owns) ? esc(A.uiTx('heroDays', { n: days })) : ''}.`,
         mid: H.c && H.mine ? A.hzSteps(A.sessionsOf(H.c.id), A.courseTotalN(H.c), H.s, A.courseDoneTx(H.c) + (((I) => (I.from && I.to ? ' chặng ' + I.from + ' → ' + I.to : ''))((A.COURSE_INFO || {})[H.c.id] || {}))) : '',

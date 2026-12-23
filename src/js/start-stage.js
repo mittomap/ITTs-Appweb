@@ -30,9 +30,9 @@
   A.startNeed = (ex) => !!(A.auth && !A.auth.guest && whole(ex) && !A.startOf(ex) && !begun(ex) && A.studyExams().includes(ex)); /* kỳ thi kia trong gói chung chưa theo thì không hỏi */
   const stage = (id) => { const c = A.findCourse(id), I = (A.COURSE_INFO || {})[id] || {}; return I.from && I.to ? I.from + ' → ' + I.to : c.target; };
   /* Gói chung (VSTEP và APTIS) mà chưa theo kỳ thi nào, vd vừa nhận voucher: cho chọn kỳ thi trước, không mặc định VSTEP (đi thử thật 23/12/2026) */
-  const kyChung = (ex) => { const P = A.packOf(ex).filter((x) => A.myExams(A.examList()).includes(x)); return P.length > 1 && !P.some((x) => A.startOf(x) || begun(x)) ? P : []; };
+  const kyChung = (ex) => { const P = A.packOf(ex).filter((x) => whole(x) && A.myExams(A.examList()).includes(x)); return P.length > 1 && !P.some((x) => A.startOf(x) || begun(x)) ? P : []; };
   const chonKy = (ex) => { const P = kyChung(ex); return P.length ? `<div class="sh-seg" role="radiogroup" aria-label="${esc(U('stAskEx'))}">${P.map((x) => `<button type="button" role="radio" data-stex="${esc(x)}" aria-checked="${x === ex}">${esc(x)}</button>`).join('')}</div>` : ''; };
-  A.startAsk = (ex) => (A.startNeed(ex) ? `<section class="card pad stack st-ask" aria-label="${esc(U('stAskT', { kythi: ex }))}"><h2 class="afi-t">${esc(kyChung(ex).length ? U('stAskEx') : U('stAskT', { kythi: ex }))}</h2>${chonKy(ex)}${kyChung(ex).length ? `<p class="b">${esc(U('stAskT', { kythi: ex }))}</p>` : ''}
+  A.startAsk = (ex) => (A.startNeed(ex) ? `<section class="card pad stack st-ask" aria-label="${esc(kyChung(ex).length ? U('stAskEx') : U('stAskT', { kythi: ex }))}"><h2 class="afi-t">${esc(kyChung(ex).length ? U('stAskEx') : U('stAskT', { kythi: ex }))}</h2>${chonKy(ex)}${kyChung(ex).length ? `<p class="b">${esc(U('stAskT', { kythi: ex }))}</p>` : ''}
     <div class="gl-opts gl-cards sub" style="--n:${Math.min(3, path(ex).length)}">${path(ex).map((id) => `<button type="button" data-ststage="${esc(ex)}|${esc(id)}">${esc(stage(id))}<small>${esc((A.findCourse(id) || {}).fit || '')}</small></button>`).join('')}</div>
     ${A.url.placement && A.goalState && A.goalState.testOn() ? `<a class="b-link" href="${A.url.placement(ex)}">${esc(U('stAskTest'))}</a>` : ''}</section>` : '');
   /* Đổi chặng sau khi đã chọn (thẻ Mục tiêu của tôi, Lộ trình): bài đã học vẫn giữ, lộ trình xếp lại từ chặng mới */

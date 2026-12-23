@@ -598,7 +598,7 @@
       const P = store.get().profile; if (!P.fullName) P.fullName = nm; if (!P.phone) P.phone = ph; store.save();
       return A.dialog({ cls: 'dlg-sm', art: A.cam ? A.cam('win', 72) : '', title: esc(CS.doneTitle || 'Đã gửi yêu cầu tư vấn'), html: `<p class="muted">${esc(CS.doneText || '')}</p>`, ok: 'Đã hiểu' });
     }
-    const p = A.dialog({ cls: 'dlg-shop', title: cur === 'app' && UN.length ? 'Gia hạn' : 'Mua thêm', art: `<div class="cb-badge">${((u) => (u ? esc((u.bundle ? A.packTitle(u.bundle) : u.title) + ' · ' + (u.wait ? A.leftTx(u) : A.uiTx('hanCon', { n: u.left }))) : a.items.length ? 'Đã hết hạn' : 'Chưa có khóa'))(UN.filter((x) => x.left > 0 || x.wait).sort((x, y) => (x.wait ? 1 : 0) - (y.wait ? 1 : 0)).sort((x, y) => (y.key === ccid) - (x.key === ccid) || y.left - x.left)[0])}</div>`, html, ok: 'Thanh toán' });
+    const p = A.dialog({ cls: 'dlg-shop', title: cur === 'app' && UN.length ? 'Gia hạn' : 'Mua thêm', art: `<div class="cb-badge">${((u) => (u ? esc((u.bundle ? A.packTitle(u.bundle) : u.title) + ' · ' + (u.wait ? A.leftTx(u) : A.uiTx('hanCon', { n: u.left }))) : a.items.length ? 'Đã hết hạn' : 'Chưa có khóa'))(UN.filter((x) => x.left > 0 || x.wait).sort((x, y) => (y.key === ccid) - (x.key === ccid) || (x.wait ? 1 : 0) - (y.wait ? 1 : 0) || y.left - x.left)[0])}</div>`, html, ok: 'Thanh toán' });
     setTimeout(paint, 0);
     return p.then((ok) => {
       document.removeEventListener('change', onChange); document.removeEventListener('click', onClick, true); document.removeEventListener('input', onInput);
