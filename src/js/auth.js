@@ -4,6 +4,7 @@
    - admin / 12345: như học viên mẫu, thêm bánh răng Quản trị (trang quản trị, Sửa trực tiếp). admin.html bắt đăng nhập admin.
    - Tạo tài khoản: họ tên, số điện thoại, mật khẩu; lưu trên máy (localStorage 'itts-accounts'). Tạo xong thì tiến độ học thử của khách chuyển sang tài khoản.
    Phiên theo TỪNG TAB (sessionStorage 'itts-login'), nên mở admin ở tab này, demo ở tab kia được. Tab mới mở lấy phiên đăng nhập gần nhất ('itts-login-last').
+   Riêng demo không nhớ đăng nhập (anh 23/12/2026): đóng tab là hết phiên, mở lại phải đăng nhập, lần nào cũng hỏi khóa (demo.js A.demoOwnAsk). Tải lại trang trong cùng tab thì giữ.
    Dữ liệu học viên tách theo người: khóa của học viên (USER bên dưới) được thêm đuôi ~khach / ~u<mã> khi không phải demo/admin,
    nên khách và tài khoản mới không thấy dữ liệu mẫu. demo, admin dùng khóa gốc (dữ liệu cũ trên máy giữ nguyên).
    Khi có máy chủ (docs/04 mục 2, 5): thay cả file này bằng đăng nhập thật (số điện thoại + OTP), dữ liệu lưu theo tài khoản trên máy chủ. */
@@ -28,9 +29,18 @@
 
   /* Trình duyệt tự động (Playwright: smoke test, chụp Sổ tay, web giới thiệu chụp ảnh app) chưa chọn phiên thì vào sẵn admin (học viên mẫu + nút Quản trị; web giới thiệu ẩn nút này khi chụp),
      để các kịch bản cũ vẫn thấy học viên mẫu. Muốn thử như khách: đặt sessionStorage 'itts-login' = '' trước khi mở trang. */
+  /* Phiên demo chỉ sống trong một tab. 'itts-demo-tab' = 'hoi' (vừa đăng nhập, chưa chọn khóa) | 'xong'; không có = phiên cũ từ trước ngày đổi luật, phải đăng nhập lại.
+     Trình duyệt mở lại tab vừa đóng thì trả lại cả sessionStorage, nên còn so giờ: tải lại trang thì trang mới bắt đầu tải TRƯỚC khi trang cũ rời đi, mở lại tab thì sau đó một lúc */
+  const DT = 'itts-demo-tab', DO = 'itts-demo-out';
+  if (lg(LK) === 'demo') lr(LK);
+  if (sg(SK) === 'demo') { const ra = +sg(DO) || 0, mo = Date.now() - performance.now(); if ((!sg(DT) && !navigator.webdriver) || (ra && mo - ra > 3000)) { sset(SK, ''); sset(DT, ''); } }
+  sset(DO, '');
   let who = sg(SK); if (who == null) who = lg(LK); if (who == null && navigator.webdriver) who = 'admin'; who = who || '';
   if (who && !find(who)) who = '';
   sset(SK, who);
+  if (who === 'demo') { addEventListener('pagehide', () => sset(DO, String(Date.now()))); addEventListener('pageshow', () => sset(DO, '')); }
+  /* Chưa chọn khóa thì che cả trang (app.css html.do-wait): không để lộ dữ liệu của lần chọn trước sau khung */
+  if (who === 'demo' && sg(DT) === 'hoi' && !window.ITTS_ADMIN) document.documentElement.classList.add('do-wait');
   /* Trang quản trị, Cổng Mentor: không tách dữ liệu theo học viên */
   const sample = who === 'demo' || who === 'admin' || who === 'thu';
   const NS = window.ITTS_ADMIN ? '' : who === 'thu' ? '~thu' : sample ? '' : who ? '~u' + who : '~khach';
@@ -70,7 +80,7 @@
   /* Mất mạng mà máy chưa cất trang (sw.js) thì tải lại chỉ ra trang trắng: giữ nguyên màn, báo một dòng, có mạng thì tự tải lại */
   const taiLai = () => { let sw = false; try { sw = !!(navigator.serviceWorker && navigator.serviceWorker.controller); } catch (e) { /* bỏ qua */ } if (navigator.onLine !== false || sw) return location.reload();
     if (A.toast) A.toast(A.uiTx ? A.uiTx('offWait') : 'Đang mất mạng. Có mạng lại là app tự vào tiếp.', { type: 'warn', sticky: true, key: 'off-wait' }); addEventListener('online', () => location.reload(), { once: true }); };
-  const go = (id) => { if (who === 'thu' && L) { const ks = []; for (let i = 0; i < L.length; i++) { const k = L.key(i); if (k && /~thu$/.test(k)) ks.push(k); } ks.forEach(lr); } /* rời bản dùng thử: không mang dữ liệu mẫu theo */ sset(SK, id); sset('itts-demo-ask', id === 'demo' ? '1' : ''); /* vừa đăng nhập demo: hỏi khóa đang sở hữu (demo-own.js) */ if (id) ls(LK, id); else lr(LK); scrollTo(0, 0); try { sessionStorage.setItem('itts-top', 1); } catch (e) { /* bỏ qua */ }
+  const go = (id) => { if (who === 'thu' && L) { const ks = []; for (let i = 0; i < L.length; i++) { const k = L.key(i); if (k && /~thu$/.test(k)) ks.push(k); } ks.forEach(lr); } /* rời bản dùng thử: không mang dữ liệu mẫu theo */ sset(SK, id); sset(DT, id === 'demo' ? 'hoi' : ''); /* vừa đăng nhập demo: hỏi khóa đang sở hữu (demo.js) */ if (id && id !== 'demo') ls(LK, id); else if (who !== 'demo' && !id) lr(LK); /* demo vào, ra không đụng tài khoản thật máy đang nhớ */ scrollTo(0, 0); try { sessionStorage.setItem('itts-top', 1); } catch (e) { /* bỏ qua */ }
     /* Đăng xuất (anh 23/12/2026: bấm xong "không thấy làm gì tiếp"): về trang chủ khách, báo một dòng; không ở lại trang cần đăng nhập (chỉ còn thẻ mời đăng nhập) */
     if (!id && !window.ITTS_ADMIN && A.loc && A.loc.link) { sset('itts-bye', '1'); const u = A.loc.link('#/'); let n = 0;
       /* Hộp thoại vừa đóng còn đang lùi mục đệm trong lịch sử (dialog.js): đợi xong mới chuyển trang, không thì lệnh lùi hủy lệnh chuyển và học viên kẹt ở trang cũ */
@@ -88,11 +98,13 @@
   /* Xóa các bộ nhớ học (từ vựng, bài thi dở...) của người đang đăng nhập; giữ tài khoản, đơn, Hỏi Mentor, hồ sơ thi */
   A.clearStudy = () => { const re = /^itts-(mock-|exam-(?!reg)|vocab|write-lv|pace-cur)/, mineOf = (k) => (NS ? k.slice(-NS.length) === NS : k.indexOf('~') < 0); [L, SS].forEach((st) => { const D = []; for (let i = 0; st && i < st.length; i++) { const k = st.key(i); if (re.test(k) && mineOf(k)) D.push(k); } D.forEach((k) => { try { r0.call(st, k); } catch (e) { /* bỏ qua */ } }); }); };
 
-  /* Tài khoản demo tự chọn khóa đang sở hữu (anh 23/12/2026): popup sau khi đăng nhập demo, đổi lại trong Hồ sơ. Không chọn khóa nào = tài khoản mới chưa mua.
+  /* Tài khoản demo tự chọn khóa đang sở hữu (anh 23/12/2026): popup bắt buộc sau mỗi lần đăng nhập demo, đổi lại trong Hồ sơ. Mảng rỗng = học viên chưa mua khóa nào.
      Lưu trên máy (itts-demo-own); admin, dùng thử giữ như cũ: đủ mọi kỳ thi (RULES.demoAll), tắt demoAll thì chỉ VSTEP */
   const EXS = ['VSTEP', 'APTIS', 'TOEIC'], OWNK = 'itts-demo-own';
   A.demoOwnSaved = () => { try { const v = JSON.parse(lg(OWNK)); return Array.isArray(v) ? EXS.filter((x) => v.includes(x)) : null; } catch (e) { return null; } };
   A.demoOwn = () => { if (!sample) return []; const all = A.rule && A.rule('demoAll') === false ? ['VSTEP'] : EXS.slice(), v = who === 'demo' ? A.demoOwnSaved() : null; return (v || all).filter((x) => ((A.EXAMS || {})[x] || {}).on !== false); };
+  A.demoWait = () => who === 'demo' && sg(DT) === 'hoi' && !window.ITTS_ADMIN; /* đăng nhập demo rồi mà chưa chọn khóa */
+  A.demoWaitEnd = () => sset(DT, 'xong');
   A.demoOwnSet = (L) => ls(OWNK, JSON.stringify(EXS.filter((x) => (L || []).includes(x))));
   A.auth = {
     who, key,
