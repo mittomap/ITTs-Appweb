@@ -139,6 +139,7 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | `filter-jump-test.js` | Bấm nút lọc ở Luyện tập, Thi thử, Khóa học, trang khóa (máy tính, máy tính bảng, điện thoại): trang không giật, rồi trượt cụm nút lọc lên sát dưới thanh trên cùng; hàng nút kéo ngang không bật về đầu |
 | `khuyen-nghi-test.js` | Khuyến nghị tốc độ: quét hơn 16.000 tổ hợp (kỳ thi, mức đang có, mức cần đạt, ngày thi, giờ mỗi ngày, tốc độ), tự tính lại giờ và tuần, so từng câu giữa app và web, rồi bấm thử màn khách và học viên. ~30 giây; smoke-test tự gọi |
 | `toc-do-test.js` | Chương trình theo tốc độ: admin tạo, dán từ Excel, bật; app chỉ hiện tốc độ đủ chương trình, đúng danh sách bài học. Ảnh: `ANH=/thu/muc` |
+| `kip-test.js` | Kịp hay chưa kịp ngày thi, khả năng đạt: Tư vấn, Lộ trình, Trang chủ nói cùng một điều; quét hơn 7.000 tổ hợp học viên đang học, kể cả còn 1 ngày và học 2 ngày một tuần; bấm nút ở Lộ trình rồi mở Tư vấn. Địa chỉ: `BASE` |
 | `so-gio-test.js` | Số phút mỗi phần, số tuần mỗi chặng, giờ mỗi ngày của Lộ trình khớp với tư vấn; số phần mỗi bài là số thật. Địa chỉ: `BASE` |
 | `tin-nhan-test.js` | Bấm mọi nút Zalo có tin viết sẵn: tin đọc như người nhắn (không nhãn, gạch đầu dòng, link), đủ điều học viên đã chọn. `IN=1` in hết tin (~20 giây) |
 | `cao-the-test.js` | Thẻ khóa ở trang Khóa học: chiều cao tối đa ở 4 cỡ màn, đủ mọi thành phần, bé không đè nút |

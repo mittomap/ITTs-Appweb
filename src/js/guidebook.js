@@ -82,7 +82,7 @@
     </article></div></div>`;
   };
 
-  /* Núm ẩn/hiện menu bên trái để đọc rộng (máy tính), cùng kiểu núm kéo sidebar "Nội dung khóa học" (.l-grip). Nhớ lựa chọn khi F5. */
+  /* Tai ẩn/hiện menu bên trái để đọc rộng (máy tính), cùng kiểu tai ở mép sidebar "Nội dung khóa học" (.l-grip). Nhớ lựa chọn khi F5. */
   const WK = 'itts-gbwide', wide = () => document.documentElement.classList.contains('gb-wide');
   const gripTxt = () => (wide() ? 'Hiện lại menu bên trái' : 'Ẩn menu bên trái để đọc rộng hơn');
   function grip() { return `<button type="button" class="gb-grip" data-gbwide aria-pressed="${wide()}" aria-label="${gripTxt()}" title="${gripTxt()}"><i></i></button>`; }
