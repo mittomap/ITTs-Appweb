@@ -265,8 +265,8 @@
         'Bạn xem tên, mục tiêu, thời hạn các khóa, đơn hàng, và đổi mật khẩu, cài đặt ở đây.', [
           I('Tên và mục tiêu', 'Mục tiêu, tổng XP và tài khoản đang dùng.', 'css:.pf-head h2'),
           I('Cập nhật thông tin, Đăng xuất', 'Bấm Cập nhật thông tin để sửa tên, số điện thoại, email, mục tiêu và ngày thi ngay bên dưới. Nút Đăng xuất nằm bên cạnh.', 'css:.pf-acts'),
-          I('Cài đặt và hỗ trợ', 'Gồm danh hiệu, bé đồng hành, giao diện và liên hệ trung tâm. Bạn bấm từng dòng để mở.', 'text:Cài đặt và hỗ trợ'),
-          I('Thời hạn', 'Mỗi khóa, gói Mentor còn bao nhiêu ngày, bao nhiêu buổi.', 'text:Tài khoản của tôi'),
+          I('Cài đặt và hỗ trợ', 'Gồm danh hiệu, bé đồng hành, giao diện, bật tắt tiếng báo đúng sai và liên hệ trung tâm. Bạn bấm từng dòng để mở.', 'text:Cài đặt và hỗ trợ'),
+          I('Thời hạn', 'Mỗi khóa, gói Mentor còn bao nhiêu ngày, bao nhiêu buổi.', 'text:Tài khoản của bạn'),
           I('Gia hạn', 'Thời hạn mới được cộng tiếp vào thời hạn cũ, gia hạn sớm không mất ngày nào.', 'text:Gia hạn')
         ], 'Thời hạn được tính từ ngày mua. Riêng khóa đang mở dần (TOEIC) thì tính từ ngày mở đủ bài. Module mua một lần, không phải mua lại, và mở được khi bạn còn ít nhất một khóa còn hạn.', '#/ho-so'),
       P(H, 'Hồ sơ và mua khóa', 'danh-hieu', 'Danh hiệu',
