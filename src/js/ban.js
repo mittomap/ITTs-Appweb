@@ -30,12 +30,13 @@
   /* Dòng dưới thanh số tháng. pr(m): giá màn hình đang tính cho m tháng (có thể khác giá mua mới: gia hạn không áp); sl: mã thanh trượt để nút chuyển mốc kéo giúp.
      Chỉ hiện khi có chiến dịch; lúc đó số tháng nào cũng có một dòng để khung không co giãn khi kéo */
   A.campWas = (n, exam, price) => { const Q = A.goalMonthPrice(A.GOAL, n, exam); return Q.camp && Q.was > price ? `<s class="co-was camp-w">${A.money(Q.was)}</s>` : ''; }; /* giá thường gạch ngay trên học phí */
+  A.campGh = (exam) => { try { return !!A.packTerm(exam).has; } catch (e) { return false; } }; /* đang còn hạn gói: chiến dịch tắt ô Áp cả khi gia hạn thì mọi màn tính giá thường, như đơn thật (checkout.js) */
   A.moSug = (N) => +(N && (N.sg || N.gm)) || 0; /* số tháng app gợi ý mua theo A.moNeed: thường bằng số tháng cần (gm), có chiến dịch rẻ hơn thì là mốc ưu đãi (sg) */
   /* need: số tháng lộ trình cần. Đang ở mốc ưu đãi dài hơn mà rẻ hơn thì nói luôn lý do */
   A.campLine = (n, exam, pr, sl, goal, noWas, need) => { const L = A.campLive(exam); if (!L.length || !A.monthsOn()) return ''; const q = (m) => A.goalMonthPrice(A.GOAL, m, exam, goal), mx = A.goalMonthMax(A.GOAL);
     const M = [...new Set([].concat(...L.map(A.campMarks)))].filter((m) => m <= mx && q(m).camp && pr(m) <= q(m).price).sort((a, b) => a - b); if (!M.length) return '';
     const Q = q(n), b = M.includes(n) ? null : A.campBetter(n, exam, pr, mx), ds = M.length > 1 ? M.slice(0, -1).join(', ') + ' ' + U('campOr', 'hoặc') + ' ' + M[M.length - 1] : String(M[0]);
-    return `<p class="camp-l" aria-live="polite">${M.includes(n) ? `<span class="tag t-red">${esc(Q.camp.name)}</span> ${noWas ? '' : `<s class="co-was">${A.money(Q.was)}</s> `}<span>${esc(A.campTo(Q.camp))}</span>${need > 0 && need < n && pr(need) > pr(n) ? ` <span>${esc(U('campNeed', 'Lộ trình cần {thang} tháng, giá {gia}. Mua {moc} tháng rẻ hơn.', { thang: need, gia: A.money(pr(need)), moc: n }))}</span>` : ''}`
+    return `<p class="camp-l" aria-live="polite">${M.includes(n) ? `<span class="tag t-red">${esc(Q.camp.name)}</span> ${noWas ? '' : `<s class="co-was">${A.money(Q.was)}</s> `}<span>${esc(A.campTo(Q.camp))}</span>${need > 0 && need < n && pr(need) > pr(n) ? `<br><span>${esc(U('campNeed', 'Lộ trình cần {thang} tháng, giá {gia}. Gói {moc} tháng đang ưu đãi còn {giaMoc}.', { thang: need, gia: A.money(pr(need)), moc: n, giaMoc: A.money(pr(n)) }))}</span>` : ''}`
       : b ? `<span>${esc(U('campBetter', '{moc} tháng đang ưu đãi còn {gia}, thấp hơn {thang} tháng.', { moc: b.m, gia: A.money(b.price), thang: n }))}</span> <button type="button" class="b-link" data-campto="${b.m}" data-campsl="${esc(sl)}">${esc(U('campPick', 'Chọn {moc} tháng', { moc: b.m }))}</button>`
       : `<span>${esc(U('campIdle', 'Mua {moc} tháng đang có giá ưu đãi {het}.', { moc: ds, het: A.campTo(q(M[0]).camp) }))}</span>`}</p>`; };
   /* Bấm "Chọn 3 tháng": kéo thanh trượt giúp, mọi màn nghe input / change như khi học viên tự kéo */

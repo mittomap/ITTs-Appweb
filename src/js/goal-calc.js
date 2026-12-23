@@ -59,7 +59,7 @@
   const ngayVN = (at) => new Date(at + 7 * 36e5).toISOString().slice(0, 10), laNgay = (x) => /^\d{4}-\d{2}-\d{2}$/.test(String(x || '').trim());
   const mocs = (c) => [...new Set(String(c.marks == null ? '' : c.marks).split(/[^\d]+/).map(Number).filter((m) => m > 0))].sort((a, b) => a - b);
   A.campMarks = mocs;
-  A.campLive = (exam, at) => { if (at === 0) return []; const d = ngayVN(at || A.priceAt || Date.now()); return (A.CAMPS || []).filter((c) => c && c.on !== false && laNgay(c.from) && laNgay(c.to) && d >= c.from.trim() && d <= c.to.trim() && num(c.pct, 0) > 0 && mocs(c).length && (!exam || !String(c.exams || '').trim() || String(c.exams).toUpperCase().split(/[\s,;]+/).some((e) => A.goalPack(A.GOAL || {}, exam).includes(e) || e === String(exam).toUpperCase()))); };
+  A.campLive = (exam, at) => { if (at === 0) return []; const d = ngayVN(at || A.priceAt || Date.now()); return (A.CAMPS || []).filter((c) => c && c.on !== false && laNgay(c.from) && laNgay(c.to) && d >= c.from.trim() && d <= c.to.trim() && num(c.pct, 0) > 0 && mocs(c).length && !(c.renew === false && exam && typeof A.campGh === 'function' && A.campGh(exam)) && (!exam || !String(c.exams || '').trim() || String(c.exams).toUpperCase().split(/[\s,;]+/).some((e) => A.goalPack(A.GOAL || {}, exam).includes(e) || e === String(exam).toUpperCase()))); };
   /* price: giá bán lúc at (đã gồm chiến dịch nếu đúng mốc); was: giá thường; camp: chiến dịch đang áp cho số tháng này. Ưu đãi chỉ áp khi thật sự thấp hơn giá thường; nhiều chiến dịch trùng ngày thì lấy giá thấp nhất */
   A.goalMonthPrice = (G, n, exam, goal, at) => { n = Math.max(1, Math.round(num(n, 1))); G = G || {}; const b = mBase(G, exam, goal), was = lenDan(b, n, (i) => mOff(G, i)); let price = was, camp = null;
     A.campLive(exam, at).forEach((c) => { if (!mocs(c).includes(n)) return; const v = Math.round(b * n * (1 - clamp(num(c.pct, 0), 0, 90) / 100) / 100) * 100; if (v < price) { price = v; camp = c; } });
@@ -214,7 +214,7 @@
     const costOf = (p, picks) => { const L = addonList(B, p.id); return p.price + picks.map((id) => L.find((a) => a.id === id)).filter((a) => a && !a.soon).reduce((t, a) => t + addonPrice(a, p.id, p.price).price, 0); };
     const fitPL = PL.filter((p) => p.cls || p.months * MW >= need0);
     /* Đang có chiến dịch mà mốc dài hơn lại rẻ hơn số tháng cần học: gợi ý thẳng mốc đó (23/12/2026). needMonths vẫn là số tháng cần, sugMonths là số tháng app gợi ý mua */
-    const upM = MO && needM ? A.campBetter(needM, exam, (m) => (PL[m - 1] || {}).price, PL.length) : null, sugM = upM ? upM.m : needM;
+    const upM = MO && needM ? A.campBetter(needM, exam, (m) => (typeof A.moPay === 'function' ? A.moPay(A.goalMonthPrice(G, m, exam, goal)) /* web: giá đã trừ Early bird như trên màn */ : (PL[m - 1] || {}).price), PL.length) : null, sugM = upM ? upM.m : needM;
     const sug = MO ? PL[sugM - 1] : (fitPL.length ? fitPL : PL).map((p) => { const pk = Array.isArray(ans.picks) ? ans.picks : autoOf(addonList(B, p.id)); return { p, t: costOf(p, pk) }; })
       .sort((a, b) => a.t - b.t || (b.p.bundle ? 1 : 0) - (a.p.bundle ? 1 : 0)).map((x) => x.p)[0] || pickPlan(PL, need0);
     const plan = PL.find((p) => p.id === ans.plan) || sug;

@@ -48,8 +48,9 @@
     if (need && have >= need && !N.buy) return f('moFitEnough', 'Hạn bạn đang có ({ngay} ngày) đã đủ cho lộ trình {tuan} tuần. Bạn chưa cần mua thêm; {thang} tháng này là thời gian dư để ôn lại.', V);
     if (need && days < need && have > 0) return f('moFitShortHave', '{thang} tháng cộng với {ngay} ngày bạn còn hạn vẫn chưa đủ cho lộ trình {tuan} tuần của bạn. Bạn có thể học trước rồi gia hạn thêm khi cần.', V);
     if (need && days < need) return f('moFitShort', '{thang} tháng chưa đủ cho lộ trình {tuan} tuần của bạn (học {gio} mỗi ngày). Bạn có thể học trước rồi gia hạn thêm khi cần.', V);
-    if (N.late && have > 0 && !(m > +N.gm && N.gm)) return f('moFitLateHave', '{thang} tháng cộng với {ngay} ngày bạn còn hạn là đủ cho lộ trình {tuan} tuần, nhưng xong sau ngày thi bạn chọn.', V);
-    if (N.late && !(m > +N.gm && N.gm)) return f('moFitLate', 'Học hết lộ trình {tuan} tuần thì cần gói {thang} tháng và xong sau ngày thi. Vẫn thi đợt này thì bạn chọn ít tháng hơn, học chắc từng phần.', V);
+    const tre = N.late && (!(m > +N.gm && N.gm) || m === +N.sg); if (tre && N.gm && m > +N.gm) V.thang = +N.gm; /* mốc ưu đãi app gợi ý: vẫn báo trễ ngày thi, nói theo số tháng lộ trình cần */
+    if (tre && have > 0) return f('moFitLateHave', '{thang} tháng cộng với {ngay} ngày bạn còn hạn là đủ cho lộ trình {tuan} tuần, nhưng xong sau ngày thi bạn chọn.', V);
+    if (tre) return f('moFitLate', 'Học hết lộ trình {tuan} tuần thì cần gói {thang} tháng và xong sau ngày thi. Vẫn thi đợt này thì bạn chọn ít tháng hơn, học chắc từng phần.', V);
     if (m > +N.gm && N.gm && have > 0) return f('moFitLongHave', '{thang} tháng, cộng với {ngay} ngày bạn còn hạn, dài hơn lộ trình {tuan} tuần của bạn khoảng {duT}. Bạn có thêm thời gian để ôn lại hoặc học chậm hơn.', V);
     if (m > +N.gm && N.gm) return f('moFitLong', '{thang} tháng dài hơn lộ trình {tuan} tuần của bạn khoảng {duT}. Bạn có thêm thời gian để ôn lại hoặc học chậm hơn.', V);
     const ok = have > 0 && N.buy ? f('moFitUnlock', '{thang} tháng mở cả lộ trình, cộng sau {ngay} ngày bạn còn hạn, đủ cho lộ trình {tuan} tuần của bạn.', V) : have > 0 ? f('moFitOkHave', '{thang} tháng, cộng với {ngay} ngày bạn còn hạn, vừa với lộ trình {tuan} tuần của bạn (học {gio} mỗi ngày).', V) : f('moFitOk', '{thang} tháng vừa với lộ trình {tuan} tuần của bạn (học {gio} mỗi ngày).', V);

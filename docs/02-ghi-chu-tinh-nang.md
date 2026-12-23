@@ -1584,6 +1584,7 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
   - Mã giảm giá không cộng dồn (trừ mã dùng thử giảm 100%). Người đang học gia hạn cũng được giá này. Đơn tạo trước giờ hết ưu đãi giữ giá trong thời gian giữ đơn. Hai điều đầu đổi được từng chiến dịch.
 - **Mentor theo ngày, tuần, tháng** (`A.MENTOR_UNITS`, GIÁ TẠM): giá đơn vị đầu và mức giảm cho mỗi đơn vị mua thêm. "Theo buổi" đổi thành "theo ngày" ở mọi chỗ vì app trừ theo ngày.
 - **Học 1-1** (`A.TUTOR`, SỐ TẠM): giá theo từng đầu ra, có cam kết đầu ra, kèm ngày hỏi Mentor ngoài giờ, tặng app. Nút là nhắn tư vấn viên.
+- Có chiến dịch mà mốc ưu đãi dài hơn lại rẻ hơn số tháng lộ trình cần (vd cần 2 tháng 382.000đ, mốc 3 tháng 298.500đ) thì app và web gợi ý thẳng mốc đó, kèm câu "Lộ trình cần 2 tháng, giá 382.000đ. Gói 3 tháng đang ưu đãi còn 298.500đ." (`R.sugMonths`, chữ `campNeed`). Hết chiến dịch tự về đúng số tháng cần.
 - Kiểm: `scripts/ban-test.js` (giá, ngày đầu, ngày cuối, ngày sau chiến dịch, khóa giá đơn, gói chung, tài khoản cũ, gia hạn).
 
 ## Ai thấy khối nào (23/12/2026)
