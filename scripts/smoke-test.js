@@ -306,11 +306,12 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc/vstep-b1'); await p.waitForTimeout(400);
     const lk = p.locator('.sess-side [data-locked]').first();
     if (await lk.count()) {
+      const mo0 = await p.evaluate(() => Object.keys((JSON.parse(localStorage.getItem('itts-app-v1') || '{}')).openSes || {}).length); /* buổi đã mở từ các bước trên */
       await lk.click(); await p.waitForTimeout(250);
       check(await p.locator('.dlg-skip [data-dlg="all"]').count() === 1, `skip ${vp.width}px: hộp hỏi mở trước có lựa chọn mở toàn bộ`);
       await p.click('.dlg-skip [data-dlg="1"]'); await p.waitForFunction(() => /\/buoi-/.test(App.loc.hash), null, { timeout: 5000 }).catch(() => 0); await p.waitForTimeout(400);
       const op = await p.evaluate(() => { const st = JSON.parse(localStorage.getItem('itts-app-v1') || '{}'); return { h: App.loc.hash, o: Object.keys(st.openSes || {}) }; });
-      check(op.o.length === 1 && /\/buoi-/.test(op.h) && !errs.length, `skip ${vp.width}px: mở đúng buổi rồi vào học${errs.length ? ': ' + errs.join(' | ') : ''}`);
+      check(op.o.length === mo0 + 1 && /\/buoi-/.test(op.h) && !errs.length, `skip ${vp.width}px: mở đúng buổi rồi vào học ${op.h} ${op.o}${errs.length ? ': ' + errs.join(' | ') : ''}`);
     } else check(false, `skip ${vp.width}px: không thấy buổi chưa tới lượt trên trang khóa`);
     await p.close();
   }
