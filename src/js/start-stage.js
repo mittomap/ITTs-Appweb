@@ -10,10 +10,14 @@
   const whole = (ex) => items().some((i) => i.bundle === ex && i.left > 0) && path(ex).length > 1;
   A.startWhole = whole;
   const begun = (ex) => path(ex).some((id) => A.sessionsOf(id).some((s) => A.sessionStats(s).started));
-  A.startOf = (ex) => { const v = (pf().starts || {})[ex]; return v && path(ex).includes(v) ? v : ''; };
-  A.setStart = (ex, cid) => { if (!path(ex).includes(cid)) return; const p = pf(); p.starts = Object.assign({}, p.starts, { [ex]: cid }); /* đổi chặng: thôi theo buổi gần nhất của chặng khác */ const st = A.store.get(), lc = st.lastLesson && A.courseOfSession ? A.courseOfSession(st.lastLesson) : ''; if (lc && lc !== cid && (A.findCourse(lc) || {}).exam === ex) st.lastLesson = null; A.store.save(); };
+  /* Chặng nhịp nhanh (altOf) có bài thật: đứng thay chặng gốc trong lộ trình khi tư vấn đã chọn nhịp này, để số buổi sau khi mua đúng số buổi lúc tư vấn (vòng chấm 6: tư vấn 16 buổi, mua xong ra 24 buổi) */
+  const fastOk = (ex, id) => { const c = A.findCourse(id); return !!(c && c.altOf && path(ex).includes(c.altOf) && A.courseHasLessons(c)); };
+  A.startFast = (ex) => { const v = A.startFrom(ex, true); return v && fastOk(ex, v) ? v : ''; };
+  const valid = (ex, id) => path(ex).includes(id) || (fastOk(ex, id) && !!(A.findCourse(id) || {}).owned);
+  A.startOf = (ex) => { const v = (pf().starts || {})[ex]; if (!v) return ''; if (valid(ex, v)) return v; const b = (A.findCourse(v) || {}).altOf; return b && path(ex).includes(b) ? b : ''; };
+  A.setStart = (ex, cid) => { if (!valid(ex, cid)) return; const p = pf(); p.starts = Object.assign({}, p.starts, { [ex]: cid }); /* đổi chặng: thôi theo buổi gần nhất của chặng khác */ const st = A.store.get(), lc = st.lastLesson && A.courseOfSession ? A.courseOfSession(st.lastLesson) : ''; if (lc && lc !== cid && (A.findCourse(lc) || {}).exam === ex) st.lastLesson = null; A.store.save(); };
   /* Chặng đầu theo câu trả lời đã lưu ở tư vấn lộ trình; '' nếu chưa trả lời trình độ hoặc đang tư vấn kỳ thi khác */
-  A.startFrom = (ex) => { try { const G = A.goalState, S = G && G.saved(); if (!S || S.exam !== ex || !(S.now || S.tested) || !S.goal) return ''; const R = G.run(G.get()), P = path(ex), c = R && R.ok ? (R.courses || []).map((x) => (A.findCourse(x.id) || {}).altOf || x.id).find((id) => P.includes(id)) : ''; return c || ''; } catch (e) { return ''; } };
+  A.startFrom = (ex, any) => { try { /* any: kể cả chặng nhịp nhanh chưa có trong tài khoản (lúc đang mua) */ const G = A.goalState, S = G && G.saved(); if (!S || S.exam !== ex || !(S.now || S.tested) || !S.goal) return ''; const R = G.run(G.get()), P = path(ex), c = R && R.ok ? (R.courses || []).map((x) => (fastOk(ex, x.id) && (any || valid(ex, x.id)) ? x.id : (A.findCourse(x.id) || {}).altOf || x.id)).find((id) => P.includes(id) || fastOk(ex, id)) : ''; return c || ''; } catch (e) { return ''; } };
   /* Vừa mua, hoặc vừa trả lời trình độ sau khi đã có khóa: nhận chặng đầu nếu chưa có và chưa học buổi nào */
   A.startAdopt = (ex, cid) => { const c = cid || A.startFrom(ex); if (c && !A.startOf(ex) && !begun(ex)) A.setStart(ex, c); };
   A.startNeed = (ex) => !!(A.auth && !A.auth.guest && whole(ex) && !A.startOf(ex) && !begun(ex));

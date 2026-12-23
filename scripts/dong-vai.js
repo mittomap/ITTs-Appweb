@@ -17,7 +17,7 @@ if (vai !== 'chay') {
   q.on('error', () => { console.log('LỖI: chưa chạy nền (node scripts/dong-vai.js chay &)'); process.exit(1); }); q.end(JSON.stringify([vai, lenh, ...doi]));
 } else (async () => {
   const { chromium } = require('playwright'), may = require('./may-chu-gia')(process.env.SETUP ? JSON.parse(process.env.SETUP) : {}); fs.mkdirSync(RA, { recursive: true });
-  const b = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] }), V = {}; let lech = 0;
+  const b = await chromium.launch({ args: ['--lang=vi', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] }), V = {}; let lech = 0;
   const D0 = Date, ngayGia = () => { globalThis.Date = class extends D0 { constructor(...a) { if (a.length) super(...a); else super(D0.now() + lech); } static now() { return D0.now() + lech; } }; may.datGio(globalThis.Date); };
   const NH = process.env.NGANHANG ? ";(function(){var d=window.ITTS_CONTENT=window.ITTS_CONTENT||{};d.PAYMENT=Object.assign({},d.PAYMENT,{qrLive:true,bankName:'MB Bank',bankCode:'MB',accountNo:'0123456789',accountName:'TRUNG TAM THE TUTORS'});})();" : '';
   const moMay = async (ten, loai) => {

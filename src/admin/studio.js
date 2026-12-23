@@ -405,7 +405,7 @@
     if (QXS && A.qt.EXT[k]) return QXS.form(p, pg, k, sub);
     const has = (f) => gv(p.concat(f)) !== undefined;
     const ask = text(p.concat('p'), sub ? 'Câu hỏi' : 'Đề bài', { wide: true });
-    const media = (sub ? '' : (has('audio') ? audioF(p, 'Đoạn nghe kèm đề (lời đọc)', p.concat(k === 'tf' ? 's' : 'p')) : '') + (has('img') ? text(p.concat('img'), 'Ảnh kèm đề (đường dẫn https://…)', { wide: true, drop: true }) : ''))
+    const media = (sub ? '' : (has('audio') ? audioF(p, 'Đoạn nghe (link mp3 hoặc lời để máy đọc)', p.concat(k === 'tf' ? 's' : 'p')) : '') + (has('img') ? text(p.concat('img'), 'Ảnh kèm đề (đường dẫn https://…)', { wide: true, drop: true }) : ''))
       + (sub ? '' : `<div class="st-addons wide">${addon(p, 'audio', 'Đoạn nghe', '')}${addon(p, 'img', 'Ảnh', '')}</div>`);
     if (k === 'mc') return ask + (has('s') ? text(p.concat('s'), 'Câu cho sẵn', { wide: true, drop: true }) : '') + media + (sub ? '' : `<div class="st-addons wide">${addon(p, 's', 'Câu cho sẵn', '')}${addon(p, 'pic', 'Hình minh họa', Object.keys(A.art || { home: 1 })[0])}${addon(p, 'passage', 'Bài đọc', { title: '', text: [''] })}</div>`) + choice(p.concat('opts'), p.concat('a')) + exF(p);
     if (k === 'ms') return ask + (has('s') ? text(p.concat('s'), 'Câu cho sẵn', { wide: true, drop: true }) : '') + media + choiceMulti(p.concat('opts'), p.concat('a')) + exF(p);
@@ -875,7 +875,7 @@
       <button type="button" class="st-ib" data-sa="undo" ${undo.length ? '' : 'disabled'} title="Hoàn tác (Ctrl+Z)" aria-label="Hoàn tác">${I.undo}</button><button type="button" class="st-ib" data-sa="redo" ${redo.length ? '' : 'disabled'} title="Làm lại (Ctrl+Shift+Z)" aria-label="Làm lại">${I.redo}</button>
       <button type="button" class="st-btn ${n ? 'warn' : 'okb'}" data-sa="errs" data-tour-at="st-errs" id="st-errb" aria-haspopup="dialog">${n ? I.warn + ' ' + n + '<span class="st-bl"> lỗi</span>' : I.ok + '<span class="st-bl"> Không có lỗi</span>'}</button>
       ${ui.pv === 'off' ? `<button type="button" class="st-btn ghost" data-sa="pv" data-v="phone">${I.eye} Xem trước</button>` : ''}
-      <a class="st-btn pri" data-tour-at="st-publish" href="#/xuat-ban">Tải file<span class="st-bl"> xuất bản</span></a>${A.admTourBtn ? A.admTourBtn(true) : ''}`;
+      <a class="st-btn pri" data-tour-at="st-publish" href="#/xuat-ban">Xuất bản</a>${A.admTourBtn ? A.admTourBtn(true) : ''}`;
   }
   function pvHTML() {
     return `<div class="st-pvh"><b>Xem trước như học viên</b><span class="st-seg2"><button type="button" data-sa="pv" data-v="phone" class="${ui.pv === 'phone' ? 'on' : ''}" title="Điện thoại" aria-label="Xem trên điện thoại">${I.phone}</button><button type="button" data-sa="pv" data-v="desk" class="${ui.pv === 'desk' ? 'on' : ''}" title="Máy tính" aria-label="Xem trên máy tính">${I.desk}</button></span><button type="button" class="st-ib" data-sa="pvreload" title="Tải lại xem trước" aria-label="Tải lại xem trước">${I.reload}</button><button type="button" class="st-ib" data-sa="pv" data-v="off" title="Ẩn xem trước" aria-label="Ẩn xem trước">${I.x}</button></div>

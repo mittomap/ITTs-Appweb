@@ -38,7 +38,7 @@
     S('soan', 'st-pv', 'Xem trước như học viên', 'Khung này chạy đúng app của học viên nên bạn sửa tới đâu là thấy tới đó. Bạn đổi được sang điện thoại hoặc máy tính, và kéo mép để chỉnh độ rộng.'),
     S('soan', 'st-status', 'Tự lưu nháp', 'Trình soạn tự lưu vào bản nháp trên máy này nên bạn không cần bấm Lưu. Nếu lỡ tay, bạn bấm Hoàn tác (Ctrl+Z) ngay bên cạnh.'),
     S('soan', 'st-errs', 'Kiểm tra lỗi', 'Khi còn lỗi, ví dụ câu thiếu đáp án, bạn chưa xuất bản được. Bạn bấm vào đây để xem danh sách lỗi và tới từng chỗ cần sửa.', 'think'),
-    S('soan', 'st-publish', 'Tải file xuất bản', 'Xong thì bấm đây để tải file và gửi cho người phụ trách kỹ thuật. File được đưa lên app thì học viên mới thấy.', 'win'),
+    S('soan', 'st-publish', 'Xuất bản', 'Xong thì bấm đây để sang trang Xuất bản, tải file và gửi cho người phụ trách kỹ thuật. File được đưa lên app thì học viên mới thấy.', 'win'),
 
     /* Trình soạn: Luyện tập */
     S('soan-lt', 'st-tree', 'Chọn khóa và kỹ năng', 'Đề luyện được xếp theo khóa, rồi theo kỹ năng Nghe, Đọc, Viết, Nói. Mục Tổng hợp là các đề có nhiều dạng bài. Bạn bấm vào một đề để sửa.', 'hi'),
@@ -285,7 +285,7 @@
     'st-pv': { name: 'Trình soạn: khung xem trước', side: 'left' },
     'st-status': { name: 'Trình soạn: Đã lưu nháp, Hoàn tác' },
     'st-errs': { name: 'Trình soạn: nút kiểm tra lỗi' },
-    'st-publish': { name: 'Trình soạn: nút Tải file xuất bản' },
+    'st-publish': { name: 'Trình soạn: nút Xuất bản' },
     'rp-filter': { name: 'Phản ánh: lọc theo trạng thái' },
     'rp-table': { name: 'Phản ánh: bảng phản ánh' },
     'cs-filter': { name: 'Yêu cầu tư vấn: lọc theo trạng thái' },

@@ -104,7 +104,7 @@ function bnRun(p) {
     if (!Array.isArray(imgs) || imgs.length > BN_IMGS || imgs.some(function (b) { return typeof b !== 'string' || b.length > BN_CELL * BN_CELLS || !/^[A-Za-z0-9+\/=]+$/.test(b); })) return bnErr('Ảnh không đọc được, bạn chọn lại ảnh nhé.');
     var keep = p.keep === '1' && old ? old.img || 0 : 0; /* nộp lại mà giữ nguyên ảnh cũ */
     if (!text && !link && !imgs.length && !keep) return bnErr('Bài đang trống.');
-    base.id = bnId('t', owner, sid, tid); base.k = 't'; base.text = text; base.link = link; base.img = imgs.length || keep; base.n = (old ? old.n || 1 : 0) + 1;
+    base.id = bnId('t', owner, sid, tid); base.k = 't'; base.text = text; base.de = bnStr(p.de, 1500); /* đề bài lúc nộp: người chấm luôn thấy đề, kể cả khi đề đã đổi hoặc chưa có trong bản app của họ */ base.link = link; base.img = imgs.length || keep; base.n = (old ? old.n || 1 : 0) + 1;
     if (old && old.gat) base.old = (old.old || []).map(function (o) { delete o.text; delete o.link; return o; }).concat([{ sc: old.sc, max: old.max, note: old.note, by: old.by, gat: old.gat, text: old.text, link: old.link }]).slice(-3); else if (old && old.old) base.old = old.old;
     if (old && !keep) bnImgDel(base.id); if (imgs.length) bnImgPut(base.id, imgs);
     bnSave(base); return { ok: true, x: bnOut(base) };

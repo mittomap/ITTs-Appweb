@@ -21,7 +21,10 @@ self.addEventListener('message', (e) => {
   const d = e.data || {}; if (d.t !== 'giu' || !Array.isArray(d.f)) return;
   e.waitUntil((async () => {
     const c = await caches.open(KHO);
-    for (const f of d.f.concat(GOC, GOC + '404.html', GOC + 'index.html')) { try { const u = new URL(f, self.location); if (boQua(u)) continue; const trang = /\.html$|\/$/.test(u.pathname), k = khoa(u, trang); if (!trang && await c.match(k)) continue; const r = await fetch(u.href); await cat(k, r); } catch (x) { /* lần sau */ } }
+    /* Trang trước, file sau, sáu file một lúc: học viên rớt mạng ngay sau khi mở bài vẫn còn trang để tải lại (trước đây trang được cất cuối cùng, từng file một) */
+    const giu = async (f) => { try { const u = new URL(f, self.location); if (boQua(u)) return; const trang = /\.html$|\/$/.test(u.pathname), k = khoa(u, trang); if (!trang && await c.match(k)) return; await cat(k, await fetch(u.href)); } catch (x) { /* lần sau */ } };
+    await Promise.all([GOC + '404.html', GOC, GOC + 'index.html'].map(giu));
+    const L = d.f.slice(); await Promise.all([1, 2, 3, 4, 5, 6].map(async () => { while (L.length) await giu(L.shift()); }));
     if (d.v) for (const r of await c.keys()) { const m = /-(\d{9,})\.(js|css)$/.exec(new URL(r.url).pathname) || /[?&]v=(\d{9,})/.exec(r.url); if (m && m[1] !== String(d.v)) await c.delete(r); }
   })());
 });

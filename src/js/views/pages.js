@@ -71,7 +71,7 @@
     /* Kỳ thi: theo buổi có làm bài gần nhất (chỉ mở xem thì không tính, A.lastWork), rồi kỳ thi của khóa chính. Trong một kỳ thi: chặng sớm nhất của lộ trình (A.goalLegs) còn buổi chưa xong,
        nên Trang chủ, Khóa học, Tiến độ, Lộ trình luôn nói cùng một buổi (22/12/2026) */
     const lx = (A.findCourse(A.lastWork()) || {}).exam, main = (A.findCourse(A.MAIN_COURSE) || {}).exam, EX = [...new Set([lx, main].concat(pool.map((c) => c.exam)).filter(Boolean))].filter((e) => pool.some((c) => c.exam === e));
-    const order = (e) => { const L = A.goalLegs(e).L.filter((c) => pool.includes(c)); return L.concat(pool.filter((c) => c.exam === e && !L.includes(c) && A.pathOf(e).indexOf(c.id) > A.pathOf(e).indexOf((L[0] || {}).id))); };
+    const order = (e) => { const L = A.goalLegs(e).L.filter((c) => pool.includes(c)); return L.concat(pool.filter((c) => c.exam === e && !L.includes(c) && A.pathOf(e).indexOf(c.id) > A.pathOf(e).indexOf((L[0] || {}).altOf || (L[0] || {}).id))); };
     const m = EX.map((e) => order(e).find(left)).find(Boolean) || EX.map((e) => order(e).filter((c) => A.courseHasLessons(c)).pop()).find(Boolean) || pool.find((c) => A.courseHasLessons(c)) || pool[0];
     if (m.altOf && !A.courseHasLessons(m) && A.courseAccess(m.altOf) === 'on') return m.altOf; /* khóa nhịp nhanh cũ chưa có bài: học chặng gốc */
     return m.id;
@@ -82,7 +82,8 @@
   A.didSes = (id) => { const L = store.get().lessons[id] || {}; return !!L.done || Object.values(L.parts || {}).some((p) => p && Object.keys(A.bestRes(p)).length); };
   A.lastWork = () => {
     const st = store.get(), ls = st.lastLesson, of = (id) => (A.courseOfSession ? A.courseOfSession(id) : ''); if (!ls) return '';
-    const on = A.didSes;
+    const on = A.didSes, D = Object.keys(st.lessons).filter((id) => (st.lessons[id] || {}).did && of(id)).sort((a, b) => st.lessons[b].did - st.lessons[a].did)[0];
+    if (D) return of(D); /* mở lại một buổi đã học để xem (chưa làm thêm câu nào) thì không đổi kỳ thi (vòng chấm 7) */
     if (on(ls)) return of(ls);
     const k = Object.keys(st.lessons).filter((id) => (st.lessons[id] || {}).last && on(id)).sort((a, b) => st.lessons[b].last - st.lessons[a].last)[0]; return of(k || ls);
   };
@@ -369,10 +370,10 @@
       const U2 = (k, d) => (A.UI_TEXT || {})[k] || d, owns = A.COURSES.some((c) => c.owned), mineMods = Object.values(A.MODULES || {}).filter((M) => !A.modOwned(M.id));
       const HM = A.homeMentorState ? A.homeMentorState(owns) : null, hmTop = HM && HM.top ? A.homeMentor(HM) : '', hmLow = HM && !HM.top ? A.homeMentor(HM) : '', mHas = (A.mentor && A.mq) ? A.mq.right().ok || !!A.mentor().pend : false;
       homeMentorWatch();
-      const away = H.mine && A.awayDays ? A.awayDays() : 0, back = away >= 3; /* nghỉ từ 3 ngày: chào ngắn, nút chính là việc 5 phút (VSTEP, có Luyện nhanh) */
+      const away = H.mine && A.awayDays ? A.awayDays() : 0, back = away >= 2; /* nghỉ từ 2 ngày trọn: chào ngắn, nút chính là việc 5 phút (VSTEP, có Luyện nhanh) */
       const days = st.profile.examDate ? Math.ceil((new Date(st.profile.examDate) - new Date(A.today())) / 864e5) : null;
       /* Nút thứ hai: người học hai kỳ thi có lối vào buổi kế tiếp của kỳ thi kia; còn lại là Luyện tập */
-      const oth = H.mine && A.COURSES.map((c) => (c.owned && c.exam !== H.c.exam && A.courseAccess(c.id) === 'on' ? { c, s: nextSession(c.id) } : null)).find((x) => x && x.s);
+      const oth = H.mine && [...new Set(A.COURSES.map((c) => c.exam))].flatMap((e) => (e === H.c.exam ? [] : A.goalLegs(e).L)).concat(A.COURSES).map((c) => (c.owned && c.exam !== H.c.exam && A.courseAccess(c.id) === 'on' ? { c, s: nextSession(c.id) } : null)).find((x) => x && x.s);
       const quick = back && H.s && !H.renew && A.openQs && H.c.exam === 'VSTEP'; const second = H.alt ? `<a class="btn b-o" href="${H.alt.href}">${esc(H.alt.btn)}</a>` : oth ? `<a class="btn b-o" href="${A.url.lesson(oth.s.id)}">${esc(oth.c.exam)}: Buổi ${oth.s.no}</a>` : A.testExams(A.PRACTICE).length && H.href !== '#/luyen-tap' ? '<a class="btn b-o" href="#/luyen-tap">Luyện tập</a>' : '';
       /* Quay lại giữa buổi: nói đang dở phần nào và còn mấy câu sai của buổi đó, để biết bấm Học tiếp là vào đâu */
       const dangDo = H.s && H.started && H.mine ? (() => { const L = store.get().lessons[H.s.id] || {}, NP = H.s.parts.length, i = A.sesAt(H.s), w = A.mistakes ? A.mistakes.count(H.s) : 0; return [i >= 0 ? A.uiTx('heroPart', { i: i + 1, n: NP, ten: H.s.parts[i].title || H.s.parts[i].name }) : '', w ? A.uiTx('heroWrong', { n: w }) : ''].filter(Boolean).join('. '); })() : '';
@@ -408,7 +409,7 @@
   A.goalLegs = (ex) => {
     const did = (c) => A.sessionsOf(c.id).some((s) => A.didSes(s.id));
     const own = A.COURSES.filter((c) => c.owned && c.exam === ex), on = own.filter((c) => A.courseAccess(c.id) === 'on'), P = A.pathOf ? A.pathOf(ex) : [], rk = (c) => { const i = P.indexOf(c.id); return i >= 0 ? i : c.altOf && P.includes(c.altOf) ? P.indexOf(c.altOf) + 0.5 : 99; };
-    const L = (on.length ? on : own).sort((a, b) => rk(a) - rk(b)).filter((c, i, all) => !(c.altOf && all.some((x) => x.id === c.altOf)));
+    const L = (on.length ? on : own).sort((a, b) => rk(a) - rk(b)).filter((c, i, all) => (c.id === (A.startOf ? A.startOf(ex) : '') ? true : !(c.altOf && all.some((x) => x.id === c.altOf)) && !all.some((x) => x.altOf === c.id && A.startOf && A.startOf(ex) === x.id))); /* đang học nhịp nhanh thì bỏ chặng gốc cùng đoạn, còn lại bỏ nhịp nhanh */
     { const s0 = (A.startOf ? A.startOf(ex) : '') || (L.length > 1 && !did(L[0]) ? (L.find(did) || {}).id : '') /* chưa chọn chặng bắt đầu, đã làm bài ở chặng trên mà chưa động tới chặng dưới: tính từ chặng đang học */, i0 = L.findIndex((c) => c.id === s0); if (i0 > 0) L.splice(0, i0); } /* chặng thấp hơn chỗ bắt đầu: vẫn mở được, không tính vào lộ trình */
     const g = String((A.targetField ? A.targetField(ex).val : '') || ''), k = L.findIndex((c) => String(c.target) === g), cut = k < 0 ? L : L.slice(0, k + 1);
     const met = k >= 0 && k < L.length - 1 && cut.every((c) => A.courseHasLessons(c) && A.courseDoneN(c) >= A.courseTotalN(c));
@@ -609,7 +610,7 @@
       const PL = tab === 'goal' && !own1 && gui && !(A.auth && A.auth.guest) && A.planned ? A.planned() : {}, H = PL.cid ? A.heroCta() : null, tr = H && H.s ? H : null;
       const trC = tr ? A.hz({ mood: 'happy', k: `<span>${esc(A.courseName(tr.c))}</span>`, t: `${esc(A.uiTx('hzLesson', { n: tr.s.no }))}<br>${esc(tr.s.title)}`, s: esc(tr.note) + '.', cta: `<a class="btn b-r" href="${tr.href}">${esc(tr.started ? A.uiTx('hzGoOn') : tr.btn)} ${icon.next(18)}</a>`, more: `${A.buyMoBtn(tr.c, 'b-o')}<button type="button" class="btn b-link" data-gdoi aria-expanded="${doi}">${esc(T_('ownGoalChg', 'Đổi mục tiêu'))}</button>` }) : '';
       if (tab === 'goal') return `${pk}${A.earlyBanner()}${A.ordCard ? A.ordCard() : ""}${bar}${trC}${trC && !doi ? '' : `<div${bar ? '' : ' data-tour-at="goalplan"'}>${gui.html()}</div>`}${A.courseIndex()}`;
-      return `${pk}${A.earlyBanner()}${A.ordCard ? A.ordCard() : ""}${bar}${A.startAskAll()}<section class="stack"><div class="grid g-own">${MO ? myEx.map(A.goalOwnCard).join('') : mine.map((c) => A.courseCardMini(c)).join('') + A.upsellCard()}</div>${gui && bar && !MO ? `<p class="sh-note">${esc(T_('shopGoalUp', 'Bạn muốn học lên mức cao hơn?'))} <a href="${A.url.goal(mine[0].exam)}">${esc(T_('shopGoalLink', 'Tư vấn đạt mục tiêu'))}</a></p>` : ''}</section>`;
+      return `${pk}${A.earlyBanner()}${A.ordCard ? A.ordCard() : ""}${bar}${A.startAskAll()}<section class="stack"><div class="grid g-own">${MO ? myEx.map(A.goalOwnCard).join('') : mine.map((c) => A.courseCardMini(c)).join('') + A.upsellCard()}</div>${gui && bar && !MO && A.canUp(mine[0].exam) ? `<p class="sh-note">${esc(T_('shopGoalUp', 'Bạn muốn học lên mức cao hơn?'))} <a href="${A.url.goal(mine[0].exam)}">${esc(T_('shopGoalLink', 'Tư vấn đạt mục tiêu'))}</a></p>` : ''}</section>`;
     }
   }; };
 
@@ -678,7 +679,7 @@
     const badge = { locked: `${icon.bulb(13)} ${esc(A.skipText('skipBadge', { prev: 'Buổi ' + i }))}`, passed: `${icon.check(13)} Đã đạt${dung}`, doing: `Đang học${dung}`, done: 'Đã học xong' + dung, new: 'Sẵn sàng' }[state];
     const cur = open && !st.done && (nextSession(A.courseOfSession(s.id)) || {}).id === s.id; /* buổi nên học tiếp: nhãn riêng để tìm thấy ngay trong danh sách dài */
     const inside = `<span class="pring ${state}" style="--p:${open ? pct : 0}"><span>${inner}</span></span>
-      <div class="tx"><span class="k">Buổi ${s.no}${fixedMins(s) ? '' : ` · khoảng ${A.sesOwnMins(s)} phút`} · ${st.total} hoạt động${cur ? `</span><span class="tag t-red sess-now">${esc(A.uiTx('sesNext'))}` : ''}</span><b>${esc(s.title)}</b><small>${s.focus.map((f) => `<span class="fx">${f[0]}</span> ${esc(f[1])}`).join('<br>')}</small><span class="badge b-${state}">${badge}</span></div>
+      <div class="tx"><span class="k">Buổi ${s.no}${fixedMins(s) ? '' : ` · khoảng ${A.sesOwnMins(s)} phút`} · ${(s.parts || []).length ? s.parts.length + ' phần' : st.total + ' hoạt động'}${cur && !st.started ? `</span><span class="tag t-red sess-now">${esc(A.uiTx('sesNext'))}` : ''}</span><b>${esc(s.title)}</b><small>${s.focus.map((f) => `<span class="fx">${f[0]}</span> ${esc(f[1])}`).join('<br>')}</small><span class="badge b-${state}">${badge}</span></div>
       `;
     const side = `<div class="sess-side">${open ? `<a class="btn btn-sm ${state === 'new' ? 'b-r' : 'b-o'}" href="${A.url.lesson(s.id)}" tabindex="-1">${state === 'new' ? 'Bắt đầu' : state === 'passed' || state === 'done' ? 'Ôn lại' : 'Học tiếp'}</a>` : `<button class="btn btn-sm b-o" data-locked="${i}" tabindex="-1">${esc(A.skipText('skipBtn', { s: 'Buổi ' + s.no }))}</button>`}${A.notesBtns ? `<div class="sess-nb">${A.notesBtns(s, 'sn-btn')}</div>` : ''}</div>`;
     return `<div class="sess-row" data-tour-at="sessions">${open ? `<a class="sess ${state}" href="${A.url.lesson(s.id)}">${inside}</a>` : `<button class="sess locked" data-locked="${i}" aria-label="Buổi ${s.no}: ${esc(s.title)}. ${esc(A.skipText('skipBadge', { prev: 'Buổi ' + i }))}. Bấm để mở">${inside}</button>`}${side}</div>`;
@@ -690,7 +691,7 @@
         <div class="row" style="justify-content:flex-start;gap:14px;flex-wrap:nowrap;margin-top:10px">${A.levelBadge(c, true)}<h2 style="margin:0">${esc(A.courseName(c))}<small class="h-sub">${esc(A.COURSE_INFO[c.id] ? A.COURSE_INFO[c.id].name : c.targetName + ' · ' + c.band)}</small></h2></div>
         <p>${esc(c.short)}</p>
         <p class="muted" style="font-size:13px;margin:6px 0 0">${icon.clock ? icon.clock(13) + ' ' : ''}${A.courseHasLessons(c) ? A.sessionsOf(c.id).length < (c.sessions || 0) ? `Trên app đã mở ${A.sessionsOf(c.id).length}/${c.sessions} buổi, các buổi còn lại đang được soạn và sẽ mở dần.` : `Chặng có ${A.sessionsOf(c.id).length} buổi học trên app. Bạn mua gói để học toàn bộ bài.` : `Bài học của chặng này đang được soạn, buổi nào soạn xong sẽ mở ngay.${c.owned ? ' Trong lúc chờ, bạn vẫn học tiếp chặng đang học, Luyện tập và Thi thử như bình thường.' : ''}`}</p></div>
-        ${c.owned ? `<div class="stack" style="gap:8px"><a class="btn b-o" href="#/khoa-hoc/${A.myCourse() || A.MAIN_COURSE}">Học tiếp ${esc(A.courseName(A.findCourse(A.myCourse() || A.MAIN_COURSE)))}</a><a class="btn b-link" href="#/luyen-tap">Luyện tập</a></div>` : A.monthsOn && A.monthsOn() && A.url.goal ? `<div class="price big"><div class="pr-l"><span class="pr-k">${esc(T_('cdMonthK', 'Học cả lộ trình {kythi}, mua theo tháng').replace('{kythi}', c.exam))}</span>${A.planPrice(c)}</div><div class="pr-acts"><a class="btn b-r" href="${A.url.goal(c.exam)}">${esc((A.auth && A.auth.guest ? T_('gNavFind', 'Tư vấn lộ trình') : T_('cdMonthBtn', 'Chọn lộ trình')))}</a></div></div>` : `<div class="price big"><div class="pr-l"><span class="pr-k">Khóa lẻ cho khóa này</span>${A.planPrice(c)}</div><div class="pr-acts">${A.cartBtn ? A.cartBtn(c) : ''}<button class="btn b-r" data-buy="${c.id}">Mua ngay</button></div></div>${A.url.goal ? `<a class="cd-goal" href="${A.url.goal(c.exam)}">${icon.sparkle(14)} ${esc(T_('cdGoal', 'Chưa chắc khóa này có hợp không? Bấm để app tư vấn lộ trình và gói cho bạn'))}</a>` : ''}`}</section>`;
+        ${c.owned ? `<div class="stack" style="gap:8px"><a class="btn b-o" href="#/khoa-hoc/${A.myCourse() || A.MAIN_COURSE}">Học tiếp ${esc(A.courseName(A.findCourse(A.myCourse() || A.MAIN_COURSE)))}</a><a class="btn b-link" href="#/luyen-tap">Luyện tập</a></div>` : A.monthsOn && A.monthsOn() && A.url.goal ? `<div class="price big"><div class="pr-l"><span class="pr-k">${esc(T_('cdMonthK', 'Học cả lộ trình {kythi}, mua theo tháng').replace('{kythi}', c.exam))}</span>${A.planPrice(c)}</div><div class="pr-acts">${(() => { const n = A.auth && A.auth.guest && nextSession(c.id); return n && A.sessionOpen(c.id, n.id) ? `<a class="btn b-r" href="${A.url.lesson(n.id)}">${A.sessionStats(n).started ? 'Học thử tiếp' : 'Học thử'} Buổi ${n.no}</a>` : ''; })()}<a class="btn ${A.auth && A.auth.guest && nextSession(c.id) && A.sessionOpen(c.id, nextSession(c.id).id) ? 'b-o' : 'b-r'}" href="${A.url.goal(c.exam)}">${esc((A.auth && A.auth.guest ? T_('gNavFind', 'Tư vấn lộ trình') : T_('cdMonthBtn', 'Chọn lộ trình')))}</a></div></div>` : `<div class="price big"><div class="pr-l"><span class="pr-k">Khóa lẻ cho khóa này</span>${A.planPrice(c)}</div><div class="pr-acts">${A.cartBtn ? A.cartBtn(c) : ''}<button class="btn b-r" data-buy="${c.id}">Mua ngay</button></div></div>${A.url.goal ? `<a class="cd-goal" href="${A.url.goal(c.exam)}">${icon.sparkle(14)} ${esc(T_('cdGoal', 'Chưa chắc khóa này có hợp không? Bấm để app tư vấn lộ trình và gói cho bạn'))}</a>` : ''}`}</section>`;
     return {
       title: A.courseName(c), crumb: ['#/khoa-hoc', A.auth && A.auth.guest ? esc(A.uiTx('gNavFee')) : 'Khóa học'], edit: () => '#/soan/khoa-hoc/' + c.id,
       onClick(b) {
@@ -732,7 +733,7 @@
         let kC = '', kM = '', skills = '';
         if (c) {
           const S = courseSessions(c), done = S.filter((s) => A.sessionStats(s).done).length, tot = A.courseTotalN(c), pct = A.courseProgress(c);
-          const mocks = st.tests.filter((t) => { if (t.skill !== 'mock' || t.score10 == null) return false; const M = A.MOCKS.find((x) => x.id === t.id); return M ? A.examOf(M) === c.exam : c.exam === 'VSTEP'; });
+          const mocks = st.tests.filter((t) => { if (t.skill !== 'mock' || t.score10 == null || t.phan) return false; const M = A.MOCKS.find((x) => x.id === t.id); return M ? A.examOf(M) === c.exam : c.exam === 'VSTEP'; });
           kC = `<div class="card kpi"><small>Hoàn thành ${esc(A.courseName(c))}</small><b>${pct}%</b><div class="bar"><i style="width:${pct}%"></i></div><small>${done}/${tot} buổi${S.length ? '' : ' · bài học đang soạn'}</small></div>`;
           if (hasM) kM = `<div class="card kpi"><small>Thi thử ${c.exam} gần nhất</small><b>${mocks.length ? A.num1(mocks[0].score10) : '—'}</b><small>${mocks.length ? mocks.length + ' lần thi' : 'Chưa thi lần nào'}</small></div>`;
           skills = `<section class="card pad stack pg-sk"><h3 class="pg-h3">Kỹ năng trong bài học ${esc(A.courseName(c))}</h3><p class="muted pg-note">Tỷ lệ đúng trong những hoạt động bạn đã làm.</p>${S.length ? skillRows(lessonSkill(S)) : '<p class="muted">Chặng này chưa mở buổi nào. Số liệu sẽ hiện khi bạn bắt đầu học.</p>'}</section>`;
