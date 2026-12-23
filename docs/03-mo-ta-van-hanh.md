@@ -131,8 +131,8 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | `afi-test.js` | Tài trợ thành viên, phần app: từ web sang (vé, số điền sẵn, đổi số, số đã có tài khoản), link cũ dẫn sang web, mã ở hộp Tạo tài khoản, Đăng nhập, thanh toán; mức 100% và một phần; tự chọn khóa; thu hồi; mất mạng, đóng tab giữa chừng; gửi dữ liệu cũ sang web. Luật trần, quyền kiểm ở repo web `scripts/tai-tro-test.js` |
 | `order-test.js` | Đơn chuyển khoản QR: luật máy chủ (`order.gs`: tạo, tra bằng khóa bí mật, xác nhận, hủy, chặn quá 20 đơn chờ), rồi trình duyệt: QR thật, admin bấm Đã nhận tiền, app tự mở lộ trình |
 | `url-test.js` | Mọi link mới mở đúng trang, link cũ chuyển sang link mới, tiêu đề tab, nút quay lại, URL theo phần học, URL trang quản trị |
-| `cover-test.js` | Bìa thẻ khóa, ảnh bìa từ admin, link ảnh hỏng không vỡ |
-| `cover-levels-test.js` | Cờ + logo nằm trọn trong bìa ở mọi trình độ và độ rộng |
+| `cover-test.js` | Bìa thẻ khóa, ảnh bìa từ admin, link ảnh hỏng không vỡ. **Đang không chạy được** (23/12/2026): bài kiểm chờ thẻ khóa ở trang Khóa học của khách, trang đó giờ là màn tư vấn. Cần viết lại, chưa nằm trong bộ kiểm chính |
+| `cover-levels-test.js` | Cờ + logo nằm trọn trong bìa ở mọi trình độ và độ rộng. **Đang không chạy được**, cùng lý do |
 | `rl-test.js` | Bài Đọc / Nghe: bấm câu sáng đúng đoạn, nút Đoạn / Cả bài, đánh dấu hiện trên thanh số câu, nhảy câu, có bộ đếm và đang thi thử thì không gợi ý, màn kết quả có bé nhận xét + lọc câu sai, tab Bài đọc / Câu hỏi trên điện thoại |
 | `filter-jump-test.js` | Bấm nút lọc ở Luyện tập, Thi thử, Khóa học, trang khóa (máy tính, máy tính bảng, điện thoại): trang không giật, rồi trượt cụm nút lọc lên sát dưới thanh trên cùng; hàng nút kéo ngang không bật về đầu |
 | `khuyen-nghi-test.js` | Khuyến nghị tốc độ: quét hơn 16.000 tổ hợp (kỳ thi, mức đang có, mức cần đạt, ngày thi, giờ mỗi ngày, tốc độ), tự tính lại giờ và tuần, so từng câu giữa app và web, rồi bấm thử màn khách và học viên. ~30 giây; smoke-test tự gọi |
