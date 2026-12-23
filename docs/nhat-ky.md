@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 23/12/2026
 
+- **Khuyến nghị tốc độ:** app, web gợi ý tốc độ theo ngày thi và giờ học, nêu tổng số giờ của chương trình; chưa kịp thì nêu số giờ ít nhất mỗi ngày và nút nhận mức đó, quá gần ngày thi thì khuyên dời. Mỗi tốc độ có câu hợp với nhu cầu nào. Còn chờ ACA: chương trình Nhanh cân bằng hơn, đầu vào lớp cấp tốc B1. docs/02.
 - **Chương trình riêng từng tốc độ:** hộp xem, so sánh từng buổi trên app và web; admin có bảng chặng theo tốc độ, dán từ Excel. Chờ ACA gửi bản tính lại. docs/02.
 - **Ba tốc độ học** Bình thường, Nhanh, Cấp tốc theo biên bản 21/12: hỏi khách và học viên, chỉ hiện tốc độ đã có chương trình, hỏi điểm đầu vào trước khi nhận. docs/02 mục cuối.
 
