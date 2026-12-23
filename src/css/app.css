@@ -2084,10 +2084,12 @@ html.itts-pv #adm-fab{display:none!important}
 .co-qr{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff}
 .co-qr-svg{width:180px;height:180px;color:#12151C;display:block}
 .co-qr figcaption{font-size:12px;color:#646B79}
+.co-qr>img{max-width:220px}
 .co-kv{flex:1;min-width:240px;display:flex;flex-direction:column}
-.co-kv-r{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.co-kv-r span{color:var(--mute);width:150px;flex:none}
-.co-kv-r b{flex:1;word-break:break-word}
+.co-kv-r{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.co-kv-r span{color:var(--mute);font-size:13px;grid-column:1}
+.co-kv-r b{grid-column:1;font-size:16px;overflow-wrap:anywhere}
+.co-kv-r .btn{grid-column:2;grid-row:1/3}
 .co-hold{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);margin:10px 0 0}
 .co-busy{display:flex;align-items:center;gap:10px}
 .co-spin{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:coSpin .8s linear infinite}
@@ -2098,9 +2100,8 @@ html.itts-pv #adm-fab{display:none!important}
 .co-hist td:nth-child(2),.co-hist td:nth-child(3){white-space:normal;min-width:140px}
 .co-oid{font-size:12px}
 @media (max-width:1023px){.co-grid{grid-template-columns:1fr}.co-sum{position:static}}
-@media (max-width:520px){.co-kv-r{flex-wrap:wrap}.co-kv-r span{width:100%}.co-qr-svg{width:150px;height:150px}}
+@media (max-width:520px){.co-qr-svg{width:150px;height:150px}}
 .co-code input::placeholder{text-transform:none}
-.co-kv-r b{white-space:nowrap}@media (max-width:520px){.co-kv-r b{white-space:normal}}
 /* Giỏ hàng */
 .chip-cart{position:relative;text-decoration:none;color:var(--ink)}
 .cart-n{font-style:normal;position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;border:2px solid var(--card)}
@@ -4937,3 +4938,11 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 .dlg-do h2{padding:0 36px}
 .say-ds{text-align:left;font-size:18px;line-height:1.5}.say-ds p{margin:0 0 8px;padding-left:24px;text-indent:-24px}
 @media (max-width:759px){.card.quiz>.fb-bar.bo>.btn{white-space:nowrap;padding-inline:8px}}
+
+@media (max-width:430px){[data-tour-at="lesson-notes"]:has(.l-wrong) .l-notes{min-width:44px;min-height:44px}[data-tour-at="lesson-notes"]:has(.l-wrong) .l-notes>span{display:none}} /* có cả hai nút thì chỉ để biểu tượng, nhường chỗ cho tên phần (vòng chấm 6) */
+.gx-oroute .gx-oout{scroll-margin-top:calc(var(--dinh,64px) + 12px)}
+
+/* Vòng chấm 7: điện thoại đang thi, các Part nằm một hàng vuốt ngang, câu 1 lên cao hơn; Luyện nhanh: nút Câu tiếp luôn trong màn */
+@media (max-width:759px){.mk-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding:2px 4px}.mk-tabs button{flex:none}.topbar.has-crumb .brand{display:none}}
+.dr-next{position:sticky;bottom:0;z-index:5;margin:0 -8px;padding:10px 8px;background:var(--card);border-radius:12px}
+@media (max-width:759px){.dr-next{bottom:calc(66px + env(safe-area-inset-bottom))}}

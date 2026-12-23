@@ -66,5 +66,5 @@
       gui(); setTimeout(gui, 9000); window.addEventListener('hashchange', () => setTimeout(gui, 2500)); /* vào bài học thì có thêm gói bài */
     }).catch(() => {});
   };
-  if (document.readyState === 'complete') setTimeout(on, 1500); else window.addEventListener('load', () => setTimeout(on, 1500));
+  if (document.readyState === 'complete') setTimeout(on, 600); else window.addEventListener('load', () => setTimeout(on, 600));
 })(window.App);

@@ -465,14 +465,22 @@
         if (isNew && !had[rk.title]) { had[rk.title] = key; store.save(); }
         /* Bài kiểm tra đầu khóa đo sức học lúc vào: giữ điểm lần đầu, không khuyên 90%, không trao danh hiệu; dưới một nửa thì gợi ý chặng dưới */
         const dau = A.lessonIsEntry(p), chuaLam = t.skip || 0;
-        if (dau && !ps.first && t.n > chuaLam && !t.todo) { ps.first = [t.ok, t.n - chuaLam]; store.save(); }
+        if (dau && !ps.first && t.n > chuaLam && !t.todo) { const z = Object.values(ps.f1 || {}).reduce((x, y) => [x[0] + y[0], x[1] + y[1]], [0, 0]); ps.first = z[1] ? z : [t.ok, t.n - chuaLam]; store.save(); }
         const F1 = dau && ps.first, yeu = F1 && F1[0] / F1[1] < .5, duoi = yeu ? A.lowerCourse(CID) : null, sai = Math.max(0, bad - chuaLam);
-        const say = t.todo ? UT('lsTodoX', 'Bạn làm nốt để biết mình nắm phần này tới đâu nhé.') : dau ? (yeu ? (duoi ? UT('lsDauYeu', 'Đây là mức bạn đang có. Bạn xem qua khóa {khoa} trước thì học khóa này đỡ hụt hơn.').replace('{khoa}', A.courseName(duoi)) : UT('lsDauYeu0', 'Đây là mức bạn đang có. Bạn học chậm các buổi đầu và xem kỹ lời giải nhé.')) : UT('lsDau', 'Đây là mức bạn đang có. Học hết khóa, bạn so lại để thấy mình tiến tới đâu.')) : !t.n ? UT('lsSelfDone', 'Phần này bạn tự chấm nên app không tính câu đúng, sai.') : !bad ? '' : !sai ? UT('lsBoDung', 'Các câu đã làm đều đúng. Còn {n} câu chưa làm.').replace('{n}', chuaLam) : pass || passB ? UT('lsSome', 'Bạn đạt mốc rồi. Vẫn còn {n} câu sai, làm lại cho chắc nhé.').replace('{n}', sai) : UT('lsNeed', 'Bạn nên làm đúng từ {pct}% rồi hãy sang phần sau. Muốn học tiếp ngay cũng được.').replace('{be}', A.bName ? A.bName() : 'Bé').replace('{pct}', A.passPct());
+        const nua = !t.todo && t.n > 0 && chuaLam * 2 >= t.n; /* mới làm chưa tới nửa số câu: mời làm nốt trước, chưa kết luận mức */
+        const say = t.todo || nua ? UT('lsTodoX', 'Bạn làm nốt để biết mình nắm phần này tới đâu nhé.') : dau ? (yeu ? (duoi ? UT('lsDauYeu', 'Đây là mức bạn đang có. Bạn xem qua khóa {khoa} trước thì học khóa này đỡ hụt hơn.').replace('{khoa}', A.courseName(duoi)) : UT('lsDauYeu0', 'Đây là mức bạn đang có. Bạn học chậm các buổi đầu và xem kỹ lời giải nhé.')) : UT('lsDau', 'Đây là mức bạn đang có. Học hết khóa, bạn so lại để thấy mình tiến tới đâu.')) : !t.n ? UT('lsSelfDone', 'Phần này bạn tự chấm nên app không tính câu đúng, sai.') : !bad ? '' : !sai ? UT('lsBoDung', 'Các câu đã làm đều đúng. Còn {n} câu chưa làm.').replace('{n}', chuaLam) : pass || passB ? UT('lsSome', 'Bạn đạt mốc rồi. Vẫn còn {n} câu sai, làm lại cho chắc nhé.').replace('{n}', sai) : UT('lsNeed', 'Bạn nên làm đúng từ {pct}% rồi hãy sang phần sau. Muốn học tiếp ngay cũng được.').replace('{be}', A.bName ? A.bName() : 'Bé').replace('{pct}', A.passPct());
         const title = t.todo ? esc(UT('lsTodo', 'Bạn còn {n} hoạt động chưa làm').replace('{n}', t.todo)) : t.n ? dung(t) : esc(UT('lsPartDone', 'Bạn đã làm xong phần này'));
+<<<<<<< HEAD
         const nextB = (cls) => `<button class="btn ${cls}" data-act="nextpart">${last ? 'Sang ' + esc(endGo()) : 'Sang phần ' + (L.part + 2)}</button>`;
         const redoB = (cls) => (bad ? `<button class="btn ${cls}" data-act="redo">${icon.redo(16)} ${esc(!chuaLam ? UT('lsRedoN', 'Làm lại {n} câu sai').replace('{n}', sai) : !sai ? UT('lsRedoBo', 'Làm nốt {n} câu').replace('{n}', chuaLam) : UT('lsRedoCa', 'Làm {n} câu sai và chưa làm').replace('{n}', bad))}</button>` : '');
         const main = t.todo ? 'todo' : pass || !bad || dau ? 'next' : 'redo', phuT = main === 'next' ? redoB('b-o') : nextB('b-o'); /* một nút chính, một nút phụ, còn lại là chữ nhẹ */
         return head + `<div class="card quiz"><div class="end">${cam(t.todo || (dau && yeu) ? 'think' : pass ? (bad ? 'happy' : 'win') : rate >= 0.5 ? 'think' : 'sad', 96)}<h3>${title}</h3>${t.todo && t.n ? `<p>${dung(t)}${t.skip ? '' : ' đã làm'}.</p>` : ''}
+=======
+        const nextB = (cls) => `<button class="btn ${cls}" data-act="nextpart">${last ? 'Sang Tự đánh giá' : 'Sang phần ' + (L.part + 2)}</button>`;
+        const redoB = (cls) => (bad ? `<button class="btn ${cls}" data-act="redo">${!sai && chuaLam ? '' : icon.redo(16)} ${esc(!chuaLam ? UT('lsRedoN', 'Làm lại {n} câu sai').replace('{n}', sai) : !sai ? UT('lsRedoBo', 'Làm nốt {n} câu').replace('{n}', chuaLam) : UT('lsRedoCa', 'Làm {n} câu sai và chưa làm').replace('{n}', bad))}</button>` : '');
+        const main = t.todo ? 'todo' : nua ? 'redo' : pass || !bad || dau ? 'next' : 'redo', phuT = main === 'next' ? redoB('b-o') : nextB('b-o'); /* một nút chính, một nút phụ, còn lại là chữ nhẹ */
+        return head + `<div class="card quiz"><div class="end">${cam(t.todo || (dau && yeu) ? 'think' : pass ? (bad ? 'happy' : 'win') : rate >= 0.5 ? 'think' : 'sad', 96)}<h3>${title}</h3>${t.todo && t.n ? `<p>${esc(UT('lsSo', 'Bạn đúng {dung}/{tong} câu').replace('{dung}', t.ok).replace('{tong}', t.n - t.skip))} đã làm.</p>` : ''}
+>>>>>>> origin/main
           ${F1 && (F1[0] !== t.ok || F1[1] !== t.n - chuaLam) ? `<p class="muted">${esc(UT('lsDau1', 'Lần đầu bạn đúng {a}/{b} câu.').replace('{a}', F1[0]).replace('{b}', F1[1]))}</p>` : ''}
           ${isNew && !dau ? `<p class="end-rank">${icon.award ? icon.award(16) : ''} ${esc(UT('lsRank', 'Xếp loại phần này'))}: <b>${esc(rk.title)}</b></p>` : ''}
           <div class="bd-say end-say"><p>${A.buddyName()}: ${say ? esc(say) : A.line('win', t.ok)}</p></div>
@@ -585,7 +593,9 @@
       const lam = P && q.qs.some((_, k) => trong(k)) ? q.qs.reduce((t, x, k) => { if (trong(k)) return t; const z = A.qt.raw(x, QX().sub[k]); return [t[0] + z.r, t[1] + z.n]; }, [0, 0]) : pt; /* mất tim xét trên các câu đã làm */
       G.lost = !right && !noHeart(part()) && !(P && !bad.length) && !(lam && lam[1] && lam[0] / lam[1] * 100 >= A.rule('partialKeep') - 1e-6);
       G.gain = right && was ? 0 : right ? (gain != null ? gain : A.xpRule('right') + (ps.streak >= 3 ? A.xpRule('combo') : 0)) : pt && first && !G.lost ? Math.floor((gain != null ? gain : A.xpRule('right')) * pt[0] / pt[1]) : 0; /* đúng một phần: XP theo phần, chỉ lần làm đầu và khi đạt mốc giữ tim (không vừa thưởng vừa trừ tim). Hoạt động đã từng đúng thì làm lại không cộng XP nữa */
-      ps.xp += G.gain; store.addXP(G.gain);
+      ps.xp += G.gain; store.addXP(G.gain); store.markDay(); L.did = Date.now(); /* lúc làm bài thật, khác L.last (mở xem): Trang chủ chỉ đổi kỳ thi theo mốc này (A.lastWork) */
+      /* Bài kiểm tra đầu khóa: chốt điểm lần chấm đầu của từng hoạt động, làm lại câu sai không đẩy mốc "mức bạn đang có" lên (vòng chấm 6) */
+      if (!soft && first && A.lessonIsEntry(part())) { const z = ps.qn[ps.qi], b = (ps.qb[ps.qi] || []).length; ps.f1 = ps.f1 || {}; if (z && !ps.f1[ps.qi]) ps.f1[ps.qi] = [z[0], z[1] - b]; }
       if (G.lost) ps.hearts = Math.max(0, ps.hearts - 1);
       G.pop = right && !soft; store.save(); if (!soft && q.kind !== 'tvideo') A.tieng(right ? 'ok' : pt || some ? 'some' : 'no'); /* video đã kêu ở từng câu (tvideo.js) */
       /* Cho bé ở góc phải phản ứng với tình huống đặc biệt */
@@ -774,7 +784,7 @@
           /* Đang ôn câu sai từ Sổ câu sai: chạy lần lượt các câu, có thể qua nhiều phần */
           const nx = L.redoQ && L.redoQ.shift();
           if (nx) { L.redoAt++; goPart(nx[0]); go(nx[1]); }
-          else { const n = L.redoN, bk = L.back; endRedo(); PS(L.part).rq = null; A.toast(n > 1 ? 'Bạn đã làm lại xong ' + n + ' bài' : 'Bạn đã làm lại xong'); /* về đúng phần đang học dở trước khi ôn, hết việc mới tới Tự đánh giá */ if (bk && bk[0] < NP) L.part = bk[0]; delete L.back; const at = A.sesAt(S); if (at < 0) goPart(NP); else { if (!unlocked(at)) A.openSession(sid, false); if (at !== (bk || [])[0]) PS(at).qi = 0; const qi = Math.min(PS(at).qi, S.parts[at].pages.length - 1); goPart(at); go(qi); toResume(); } }
+          else { const n = L.redoN, bk = L.back; endRedo(); PS(L.part).rq = null; A.toast(n > 1 ? 'Bạn đã làm lại xong ' + n + ' bài' : 'Bạn đã làm lại xong'); /* về đúng phần đang học dở trước khi ôn, hết việc mới tới Tự đánh giá */ if (bk && bk[0] < NP) L.part = bk[0]; delete L.back; const at = A.sesAt(S); if (at < 0) goPart(NP); else { if (!unlocked(at)) A.openSession(sid, false); const p1 = PS(at), T1 = S.parts[at].pages.length, tiep = at === (bk || [])[0] && p1.qi < T1 && p1.res[p1.qi] != null; /* tiep: hoạt động vừa làm lại đã chấm rồi thì sang việc kế hay màn tổng kết, không bắt bấm Tiếp tục hai lần (vòng chấm 6) */ if (at !== (bk || [])[0]) p1.qi = 0; let qi = Math.min(p1.qi, T1 - 1); if (tiep) { qi = p1.qi + 1; while (qi < T1 && p1.res[qi] != null) qi++; } goPart(at); go(qi); toResume(); } }
         }
         else if (d.act === 'next' && page() && page().kind === 'tvideo' && !G.checked && ps.res[ps.qi] === undefined && A.tv.has(page())) {
           /* Bỏ qua giữa bài giảng: hỏi lại, vì chưa xem hết thì chưa có kết quả */

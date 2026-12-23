@@ -18,7 +18,7 @@
   const G = () => A.GOAL || {};
   const GS = () => A.goalState;
   const nf = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
-  const stg = (id) => { const c = A.findCourse(id), I = (A.COURSE_INFO || {})[id]; return !c ? id : I && I.from && I.to ? I.from + ' → ' + I.to : c.exam + ' ' + c.target; };
+  const stg = (id) => { const c = A.findCourse(id), I = (A.COURSE_INFO || {})[id]; return !c ? id : c.altOf && A.stageRange(c) ? A.stageRange(c) + ' ' + ((A.UI_TEXT || {}).stageFast || 'nhịp nhanh') /* cùng cách gọi với sau khi mua */ : I && I.from && I.to ? I.from + ' → ' + I.to : c.exam + ' ' + c.target; };
   const firstLesson = (cids) => { const c = cids.map(A.findCourse).find((x) => x && A.courseHasLessons(x)); const s = c ? A.sessionsOf(c.id)[0] : null; return s ? { c, s, done: !!A.sessionStats(s).done } : null; };
   /* Ảnh chụp app thật (assets/gioi-thieu/, chép từ ảnh web giới thiệu chụp app). Đổi ảnh: admin › Chữ trên app, khóa gxImg_<tên> = đường dẫn ảnh */
   const img = (n, alt) => `<img src="${esc(U('gxImg_' + n.replace(/-/g, '_'), 'assets/gioi-thieu/' + n + '.webp'))}" alt="${esc(alt || '')}" loading="lazy" decoding="async">`;
@@ -70,7 +70,7 @@
   /* ---------- Trạng thái câu hỏi ---------- */
   const purposes = () => String(U('gfPurposes', 'Tốt nghiệp đại học = VSTEP B1 | Công chức, viên chức (thường là bậc 3) = VSTEP B1 | Tốt nghiệp thạc sĩ, giáo viên tiếng Anh = VSTEP B2 | Đi làm ở công ty nước ngoài = TOEIC 550 | Trường hoặc nơi làm yêu cầu APTIS = APTIS B1'))
     .split('|').map((x) => x.split('=')).filter((x) => x.length === 2).map(([l, v]) => { const [ex, goal] = v.trim().split(/\s+/); return [l.trim(), ex, goal || '']; }).filter((x) => GS().goals(x[1]).length);
-  const WHEN = () => [[4, U('gfW1', 'Trong 1 tháng')], [8, U('gfW2', '2 tháng')], [13, U('gfW3', '3 tháng')], [26, U('gfW6', '6 tháng')], [52, U('gfW12', '1 năm')], ['none', U('gfWNone', 'Chưa có ngày thi')]];
+  const WHEN = () => [[4, U('gfW1', 'Trong 1 tháng')], [8, U('gfW2', '2 tháng')], [13, U('gfW3', '3 tháng')], [17, U('gfW4', '4 tháng')], [26, U('gfW6', '6 tháng')], [52, U('gfW12', '1 năm')], ['none', U('gfWNone', 'Chưa có ngày thi')]];
   const HPD = () => [[0.5, U('gfH05', '30 phút'), U('gxH05s', 'Ngày bận, học ít mà đều')], [1, U('gfH1', '1 giờ'), U('gxH1s', 'Vừa đi làm, vừa học')], [1.5, U('gfH15', '1 giờ 30 phút'), U('gxH15s', 'Nhiều bạn chọn mức này')], [2, U('gfH2', '2 giờ'), U('gxH2s', 'Nhanh hơn một chút')], [3, U('gfH3', '3 giờ'), U('gxH3s', 'Khi bạn có nhiều thời gian')]].filter((x) => x[0] <= (+(A.GOAL || {}).mHpdCap > 0 ? +A.GOAL.mHpdCap : 3) || x[0] === 1);
   const STEPS = ['exam', 'goal', 'when', 'now', 'hpd'];
   const SKEY = 'itts-gf-step';
@@ -203,7 +203,8 @@
       : late ? U('gxVLate', 'Nếu học {gio} mỗi ngày, bạn chưa kịp trong {han}. Bạn có thể tăng giờ học, hoặc chọn ngày thi muộn hơn.', { gio: hpdLbl(R.hpd), han })
       : tight ? U('gxVTight', 'Nếu học {gio} mỗi ngày, bạn vừa kịp trong {han}. Bạn nên học đều và hạn chế nghỉ.', { gio: hpdLbl(R.hpd), han }) : U('gxVOk', 'Nếu học {gio} mỗi ngày, bạn sẽ kịp trong {han}.', { gio: hpdLbl(R.hpd), han });
     const I0 = (A.COURSE_INFO || {})[R.courses[0].id] || {}, kN = X.LD.findIndex((l) => l[0] === X.now), kF = X.LD.findIndex((l) => l[0] === String(I0.from || ''));
-    const notes = [kN >= 0 && kF > kN ? U('gfBelow', 'Chặng đầu tiên dành cho người ở mức {muc} nên vài buổi đầu có thể hơi khó. Bạn học thử Buổi 1 trước nhé.', { muc: X.LD[kF][1] }) : '',
+    const FC = R.courses.map((c) => A.findCourse(c.id)).find((c) => c && c.altOf), FB = FC && A.findCourse(FC.altOf);
+    const notes = [FB ? U('gfFast', 'Nhịp nhanh có {n} buổi thay vì {m}, vào thẳng dạng đề và học ít phần nền hơn.', { n: FC.sessions, m: FB.sessions }) : kN >= 0 && kF > kN ? U('gfBelow', 'Chặng đầu tiên dành cho người ở mức {muc} nên vài buổi đầu có thể hơi khó. Bạn học thử Buổi 1 trước nhé.', { muc: X.LD[kF][1] }) : '',
       R.courses.some((c) => !A.courseHasLessons(A.findCourse(c.id) || {})) ? U('gfSoon', 'Lộ trình này có chặng đang soạn bài và sẽ mở dần theo lịch.') : '',
       X.S.nowMode === 'test' && X.S.tested ? U('gfTestHint', 'Bài này chưa kiểm tra Nghe, Nói, Viết. Bạn nên học thử Buổi 1 để xem có vừa sức không.') : ''].filter(Boolean);
     const L1 = firstLesson(ids), gm = R.cls ? 0 : +(R.needMonths || (R.plan || {}).months || (R.plan || {}).mo || 0);
@@ -364,7 +365,7 @@
       const home = !document.querySelector('.gx-ask, .gx-top');
       if (b.dataset.gxstep) { tSet(null); if (home) { stepSet(b.dataset.gxstep); A.loc.hash = '#/tu-van'; return false; } go(b.dataset.gxstep); return true; }
       /* màn mở đầu: mỗi lần chọn = trả lời luôn câu đó của Tư vấn; chọn xong câu cuối thì đưa kết quả vào tầm mắt (điện thoại) */
-      const showOut = () => setTimeout(() => { const o = document.querySelector('.gx-oroute .gx-oout'); if (o && o.getBoundingClientRect().bottom > innerHeight - 70) o.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }, 60);
+      const showOut = () => setTimeout(() => { const o = document.querySelector('.gx-oroute .gx-oout'); if (o && o.getBoundingClientRect().bottom > innerHeight - 70) o.scrollIntoView({ block: o.offsetHeight > innerHeight - 200 ? 'start' : 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }, 60);
       if (b.dataset.gxoex) { const e = b.dataset.gxoex, X0 = GS().get(); store.get().gExam = e; store.save(); if (A.setGuestExam) A.setGuestExam(e);
         if (X0.exam !== e) GS().set({ exam: e, goal: '', now: '', tested: '', nowMode: 'self', gf: Object.assign({}, X0.gf || {}, { goal: 0, now: 0 }) }); return true; }
       if (b.dataset.gxog) { const O = openPick(), f = Object.assign({}, O.S.gf || {}, { goal: 1 }), P = { exam: O.ex, goal: b.dataset.gxog };

@@ -1350,6 +1350,7 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Công cụ kéo bài:** gặp thứ lạ thì giữ bài và báo tên (`scripts/olms/khung.js`, `khung.json`). Sửa luật xong chạy `LUAT_MOI=1` thì cả các phần có luật theo số trang cũng được dọn lại.
 - **Sửa được trong admin:** Studio › thẻ từ (cột Phiên âm, Lưu ý), Đọc to (tiêu chí, lưu ý), Nói, Viết (lưu ý kèm bài mẫu), câu con của bài đọc (câu chứa đáp án); ba chữ giao diện ở Chữ giao diện.
 - **Bổ sung 23/12/2026:** đề dài tách câu lệnh, khung từ, ví dụ, gợi ý; bảng lặp cặp cột gộp một bảng trên điện thoại; nối câu dài xếp một cột, ô đang chọn đứng yên trên đầu; lời dặn trước bài đọc gập lại trên điện thoại; đổi thẻ Bài đọc, Câu hỏi không văng về đầu trang; số câu trong bài là hình tròn, số hoạt động là ô vuông. Lời giải, bài mẫu và mẹo soạn thêm: docs/06 (`scripts/olms/loi-giai.json`). Chữ sửa ở Quản trị app, Chữ giao diện: `lsMatchBtn`, `lsMatchA`, `lsMatchB`, `lsHintLine`, `lsWriteTag`.
+- **Nút "Xem trong bài"** (Luyện tập, bài đọc): trên điện thoại mở luôn thẻ Bài đọc tới câu chứa đáp án, bấm thẻ Câu hỏi thì về đúng chỗ cũ (`A.rl.moBai`, 23/12/2026; trước đó bấm không thấy gì). Kiểm bằng `hoc-test.js`.
 - **Bổ sung 23/12/2026 (hai vòng chấm mới):** mở lại bài đã chấm thấy câu mình chọn và lời giải, nút Làm lại; hỏi khi còn câu trống; đầu bài gọn trên điện thoại; bảng rộng xếp khối; lựa chọn ngắn cùng hàng; bài giảng dài có hai thẻ; ảnh hiện lại ở từng bước tả ảnh; cặp nối nhầm có nhãn. Chữ sửa ở Chữ giao diện (`lsTrong*`, `lsLamLai`, `lsMatchNham`). Nội dung: sửa câu mơ hồ, mẹo lộ đáp án, bài mẫu quá ngắn.
 
 
@@ -1396,7 +1397,7 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Tổng quan:** nhập mật khẩu máy chủ ngay tại chỗ. Số đỏ trên menu tự cập nhật mỗi phút.
 - **Sự cố Mentor báo:** ghi giờ và tên người xử lý, xem lại và mở lại được ở cuối trang.
 - **Ô tìm trên cùng:** bấm kết quả ở đúng trang đang mở vẫn mở ra đơn đó. Sang trang khác thì ô tìm trống lại.
-- **Trình soạn:** nút "Tải file xuất bản"; Xóa toàn bộ hoạt động nằm trong "Mẹo & việc khác".
+- **Trình soạn:** nút "Xuất bản" (sang trang Xuất bản & sao lưu, ở đó mới có nút Tải file xuất bản); Xóa toàn bộ hoạt động nằm trong "Mẹo & việc khác".
 - **Phòng Mentor mở lỗi:** trang của Mentor báo `zx`, máy chủ trả `fix` theo phòng, học viên đang chờ thấy "Mentor đang sửa phòng" (`wlFix`, `wlEtaFix`).
 - **Kết thúc ca:** có màn tổng kết (giờ, số lượt đã gặp, người đang chờ ra sao) trước khi về ô nhập mã. Chữ sửa ở `mBye*`, `mEndAskNo`, `mEndAskMix`.
 
@@ -1442,3 +1443,24 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Cổng Mentor › Tin nhắn hỏi** là màn riêng (`/hang-cho-mentor/tin-nhan`), cùng trang nên phòng Zoom không bị dựng lại khi chuyển qua lại. Chưa vào trực thì chỉ hiện tin nhắn.
 - **Một tên "Bài thầy giao"** ở app, trình soạn, Bài học viên nộp. Quản trị có link mở thẳng thẻ này trong trình soạn.
 - **Sẵn sàng mở bán** tách "Phải xong trước khi bán" và "Nên xem".
+
+## Sửa sau vòng chấm 6 (23/12/2026)
+
+- **Chặng nhịp nhanh (APTIS B1 cần gấp):** ngày thi gần thì tư vấn tính theo khóa 16 buổi (`altOf`, `A.startFast`). Chọn chặng này là chặng bắt đầu thì gói mua mở kèm khóa nhịp nhanh, Lộ trình và "chặng đang học" cũng theo khóa đó. Bài kiểm: `van-hanh-test.js`.
+- **Khách chuyển thiếu:** đơn báo số còn thiếu (`lackAt`, `more` ở `order.gs`), nút "Tôi đã chuyển thêm …" (`ordMoreBtn`), thẻ nhắc ở Trang chủ (`ordLackGo`). Admin thấy đơn báo "nốt phần thiếu".
+- **Gia hạn gói tháng:** hạn mới không bao giờ ngắn hơn hạn cũ cộng số tháng vừa mua (`exD`, checkout.js). Trang ghi rõ hạn đang có và hạn mới.
+- **Bài thầy vừa chấm:** Trang chủ có thẻ bài thầy vừa chấm (`hbHwNew`) hoặc nhờ nộp lại (`hbHwBack`), mở xem rồi thì hết (`hwSeen`, đồng bộ theo tài khoản).
+- **Kiểm tra đầu khóa:** tính trình độ theo lượt trả lời đầu tiên (`ps.f1`), không theo lượt làm lại. Bỏ trống từ nửa số câu thì nút chính là Làm nốt.
+- **Chuỗi ngày học:** làm bài mà không có điểm cộng vẫn tính là ngày có học (`store.markDay`). Lời chào "quay lại" từ 2 ngày vắng.
+- **Tài khoản demo:** mỗi kỳ thi một gói, một hạn học, nên Hồ sơ không còn mười mấy thẻ hạn.
+- **Mất mạng rồi tải lại:** `sw.js` cất trang chính trước, các file còn lại tải 6 file một lúc; đăng ký sớm 600 ms sau khi trang mở.
+- **Quản trị:** nút Xuất bản một tên; bấm bộ lọc đơn thì xóa chữ đang tìm. Tour Cổng Mentor không chen vào lúc vừa bấm.
+
+## Sửa sau vòng chấm 7 (23/12/2026)
+
+- **Điểm thi thử một con số:** nhập điểm tự chấm Viết, Nói thì bản ghi ở Tiến độ đổi theo (`dongBoDiem`, mock.js). Bài làm chưa tới nửa số câu ghi `phan: 1`, không tính vào điểm trung bình hay lộ trình. Câu bỏ trống không vào Sổ câu sai.
+- **Trang chủ theo khóa đang học thật:** mốc `did` chỉ ghi khi học viên trả lời; mở xem TOEIC không làm Trang chủ đổi kỳ thi.
+- **Tour Trang chủ:** không tự phủ màn hình, chỉ mời một lần (`tourMoi`, `tourMoiB`).
+- **Bài viết tự làm gửi thầy:** nộp kèm đề bài (`de`, bai.gs), màn chấm hiện Đề bài phía trên Bài làm.
+- **Quản trị, Lịch sử thay đổi:** nút Quay về bản trước (12 bản gần nhất, lưu trên máy ở `itts-admin-snap`; bộ nhớ đầy thì bỏ bản cũ trước). Hộp cấp mật khẩu tạm hiện tên chủ tài khoản và đơn gần nhất. Đang trực mà đăng xuất thì có dòng nhắc.
+- **Trang chặng của khách:** nút Học thử ngay trên đầu. Màn đề trên điện thoại: các phần nằm một hàng trượt ngang.

@@ -44,7 +44,7 @@
     /* N (A.moNeedOf): gm = số tháng gợi ý, nw = số tuần lộ trình (đúng số tuần hiện trên màn), have = số ngày còn hạn, buy = còn chặng phải mua, late = không kịp ngày thi, W = số tuần tới ngày thi.
        Tính bằng ngày thật của tháng lịch (A.moDays, goal-calc.js), cùng quy tắc với số tháng gợi ý: số gợi ý luôn là số nhỏ nhất "vừa" */
     const nw = +N.nw || 0, need = Math.max(nw * 7, +N.nd || 0), have = +N.have || 0, days = (A.moDays ? A.moDays(m) : m * 30) + have, end = A.moEnd ? A.moEnd(m) : null;
-    const V = { gio: N.hpd ? String(Math.round(+N.hpd * 100) / 100).replace('.', ',') + ' giờ' : '', thang: m, tuan: nw, ngay: have, du: Math.max(1, Math.round((days - need) / 30)), duT: days - need < 60 ? Math.max(1, Math.round((days - need) / 7)) + ' tuần' : Math.round((days - need) / 30) + ' tháng', goi: +N.gm || 0, het: end ? A.fmtDate(end) : '', truoc: N.W ? Math.max(1, Math.round((N.W * 7 - days) / 30)) : 0 };
+    const V = { gio: N.hpd ? ((h) => { const g = Math.floor(h), p = Math.round((h - g) * 60); return [g ? g + ' giờ' : '', p ? p + ' phút' : ''].filter(Boolean).join(' '); })(+N.hpd) /* cùng cách ghi với nút chọn giờ học: 1 giờ 30 phút */ : '', thang: m, tuan: nw, ngay: have, du: Math.max(1, Math.round((days - need) / 30)), duT: days - need < 60 ? Math.max(1, Math.round((days - need) / 7)) + ' tuần' : Math.round((days - need) / 30) + ' tháng', goi: +N.gm || 0, het: end ? A.fmtDate(end) : '', truoc: N.W ? Math.max(1, Math.round((N.W * 7 - days) / 30)) : 0 };
     if (need && have >= need && !N.buy) return f('moFitEnough', 'Hạn bạn đang có ({ngay} ngày) đã đủ cho lộ trình {tuan} tuần. Bạn chưa cần mua thêm; {thang} tháng này là thời gian dư để ôn lại.', V);
     if (need && days < need && have > 0) return f('moFitShortHave', '{thang} tháng cộng với {ngay} ngày bạn còn hạn vẫn chưa đủ cho lộ trình {tuan} tuần của bạn. Bạn có thể học trước rồi gia hạn thêm khi cần.', V);
     if (need && days < need) return f('moFitShort', '{thang} tháng chưa đủ cho lộ trình {tuan} tuần của bạn (học {gio} mỗi ngày). Bạn có thể học trước rồi gia hạn thêm khi cần.', V);
@@ -57,6 +57,8 @@
   A.planOf = (id, exam) => /^mo:\d+$/.test(id) ? A.monthPlan(+id.slice(3), exam) : /^afi:/.test(id) ? (A.afiPlan ? A.afiPlan(id, exam) : undefined) /* mức tài trợ thành viên, src/js/afi.js */ : A.planFor((A.APP_PLANS || []).find((p) => p.id === id), exam);
   A.coursePlans = (exam) => (A.APP_PLANS || []).filter((p) => !p.bundle && !p.mentorMonths).map((p) => A.planFor(p, exam));
   A.bundlePlans = (exam) => (A.APP_PLANS || []).filter((p) => p.bundle).map((p) => A.planFor(p, exam));
+  /* Còn chặng cao hơn chưa có thì mới hỏi "muốn học lên mức cao hơn" */
+  A.canUp = (exam) => { const L = A.pathOf(exam), c = L.length && A.findCourse(L[L.length - 1]); return !c || !c.owned; };
   A.pathOf = (exam) => ((A.PATHS || {})[exam] || []).filter((id) => A.findCourse(id));
   /* Các khóa trong Trọn bộ một kỳ thi (theo PATHS), dạng chip ngắn: Pre-VSTEP · B1 · B2 · B1 Cấp tốc, kèm dòng thời hạn. Chữ sửa ở UI_TEXT.bundleInc / bundleTerm */
   A.bundleInc = (exam, P, noTerm) => { /* noTerm: không in dòng hạn (Trang chủ khách đã có ô Hạn dùng riêng) */
@@ -248,7 +250,11 @@
     if (own.includes('VSTEP')) { const now1 = d0(Date.now()); [['vstep-b1', 157], ['vstep-b2', 40]].forEach(([id, n], i) => { if (has(id)) return; st.account.items.splice(i, 0, { name: 'Khóa VSTEP ' + (i ? 'B2' : 'B1'), cid: id, kind: 'Khóa học', at: +now1 - n * DAY, months: 6, price: 490000, demo: 1 }); ch = 1; }); }
     if (all || A.auth.who === 'demo') { const now0 = d0(Date.now()); let k = 0; own.forEach((ex) => (A.PATHS[ex] || []).forEach((id) => { const c = A.findCourse(id); k++; if (!c || has(id)) return; ch = 1;
       st.account.items.push({ name: 'Khóa ' + (c.title || id), cid: id, kind: 'Khóa học', at: +now0 - (18 + (k % 5) * 6) * DAY, months: 6, price: 0, demo: 2 }); })); }
-    else if (st.account.items.some((x) => x.demo === 2)) { st.account.items = st.account.items.filter((x) => x.demo !== 2); ch = 1; }
+    /* Mỗi kỳ thi của tài khoản mẫu là một lộ trình, một hạn chung như người mua thật; không bày 12 thẻ mỗi thẻ một hạn (vòng chấm 6). Tắt demoAll thì trả hai khóa mẫu đầu về như cũ (x.b0) */
+    if (all) { const now1 = d0(Date.now()); let ch = 0; Object.keys(A.PATHS || {}).forEach((ex, i) => { const L = st.account.items.filter((x) => (x.demo === 1 || x.demo === 2) && !x.ext && (A.PATHS[ex] || []).includes(x.cid || CID[x.name])); if (L.length < 2 || L.every((x) => x.bundle)) return;
+      L.forEach((x) => { if (x.demo === 1) x.b0 = [x.at, x.months]; Object.assign(x, { bundle: ex, at: +now1 - (42 - i * 9) * DAY, months: 6 }); if (!x.cid) x.cid = CID[x.name]; }); ch = 1; }); if (ch) store.save(); }
+    else if (st.account.items.some((x) => x.b0)) { st.account.items.forEach((x) => { if (x.b0) { x.at = x.b0[0]; x.months = x.b0[1]; delete x.bundle; delete x.b0; } }); store.save(); }
+    if (all) { /* đã thêm ở trên */ } else if (st.account.items.some((x) => x.demo === 2)) { st.account.items = st.account.items.filter((x) => x.demo !== 2); ch = 1; }
     if (ch) store.save();
     if (!demo && st.account.items.some((x) => x.demo)) { st.account.items = st.account.items.filter((x) => !x.demo); store.save(); }
     const now = d0(Date.now());
@@ -508,7 +514,7 @@
           + `<p class="sh-note">${gm ? `Bạn có <b>${gm} module quà tặng</b> của Trọn bộ nên module đầu tiên bạn chọn có giá 0đ. ` : ''}Khi mua từ 2 module, bạn được giảm ${Math.round((A.MODULE_OFF || 0) * 100)}% tổng${none && +A.MODULE_ALL > 0 ? `, cả ${ML.length} module ${A.money(+A.MODULE_ALL)}` : ''}.</p>${A.modRuleBox()}`; }
       /* Đang ở chặng cao nhất của kỳ thi thì không mời học lên nữa */
       const top = ((u) => { const ex = u && (A.findCourse(u.cid) || {}).exam, P = ex && A.pathOf ? A.pathOf(ex) : []; return !!P.length && (u.cids && u.cids.length ? u.cids : [u.cid]).includes(P[P.length - 1]); })(course());
-      if (cur === 'app' && UN.length && A.url.goal && !top) list += `<p class="sh-note">${UT('shopGoalUp', 'Bạn muốn học lên mức cao hơn?')} <a href="${A.url.goal(((A.COURSES.find((c) => c.id === ((UN.find((u) => u.key === ccid) || UN[0]).cids || [])[0]) || {}).exam))}">${UT('shopGoalLink', 'Tư vấn đạt mục tiêu')}</a></p>`; /* mua khóa mới đi qua trang chọn lộ trình (anh 22/12/2026) */
+      if (cur === 'app' && UN.length && A.url.goal && !top && A.canUp(((A.COURSES.find((c) => c.id === ((UN.find((u) => u.key === ccid) || UN[0]).cids || [])[0]) || {}).exam))) list += `<p class="sh-note">${UT('shopGoalUp', 'Bạn muốn học lên mức cao hơn?')} <a href="${A.url.goal(((A.COURSES.find((c) => c.id === ((UN.find((u) => u.key === ccid) || UN[0]).cids || [])[0]) || {}).exam))}">${UT('shopGoalLink', 'Tư vấn đạt mục tiêu')}</a></p>`; /* mua khóa mới đi qua trang chọn lộ trình (anh 22/12/2026) */
       const c = cart();
       list = cOpt() + list;
       if (consult) return `<div class="sh-list">${list}</div>${cForm()}`;
@@ -531,7 +537,7 @@
       el.innerHTML = body();
       document.querySelectorAll('[data-shoptab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.shoptab === cur));
       const ok = document.querySelector('.dlg [data-dlg="1"]'), c = cart();
-      if (ok) { ok.disabled = !consult && !c; ok.textContent = consult ? (ZL ? CS.zaloBtn || 'Nhắn Zalo tư vấn' : CS.ok || 'Gửi yêu cầu tư vấn') : c ? 'Thanh toán · ' + A.money(c.price) : 'Thanh toán'; }
+      if (ok) { ok.disabled = !consult && !c; ok.textContent = consult ? (ZL ? CS.zaloBtn || 'Nhắn Zalo tư vấn' : CS.ok || 'Gửi yêu cầu tư vấn') : c ? 'Tiếp tục · ' + A.money(c.price) : 'Tiếp tục' /* màn sau còn xem lại đơn rồi mới trả tiền */; }
     };
     const onChange = (e) => {
       if (e.target.dataset && e.target.dataset.gr === 'shm') { const st = e.target.dataset.stops.split(',').map(Number); pickOf.app = 'mo:' + st[+e.target.value]; consult = false; return paint(); }
