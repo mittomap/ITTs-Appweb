@@ -598,7 +598,7 @@
      Mua là học được mọi đầu ra của VSTEP và APTIS nên câu hỏi chỉ mời đổi mục tiêu; TOEIC bán riêng nên không tự mời người chưa có. Khóa hết hạn thì hỏi học tiếp */
   A.goalAsk = () => {
     const c = A.findCourse(A.myCourse()); if (!c || !A.goalState || !A.goalState.on()) return null;
-    const ex = c.exam, lv = (e) => A.goalState.goals(e).map((x) => String(x[0])), L = lv(ex), GL = A.goalLegs(ex), i = L.indexOf(A.goalState.fit(ex, GL.goal)), diem = (e) => !!((A.EXAMS || {})[e] || {}).scored, nhieu = new Set(A.COURSES.filter((x) => x.owned).map((x) => x.exam)).size > 1, ten = (e, g) => (diem(e) || nhieu ? e + ' ' + g : g); /* có từ 2 kỳ thi thì ghi rõ "VSTEP B2" */
+    const ex = c.exam, lv = (e) => A.goalState.goals(e).map((x) => String(x[0])), L = lv(ex), GL = A.goalLegs(ex), i = L.indexOf(A.goalState.fit(ex, GL.goal)), diem = (e) => !!((A.EXAMS || {})[e] || {}).scored, nhieu = A.studyExams().length > 1, ten = (e, g) => (diem(e) || nhieu ? e + ' ' + g : g); /* đang học từ 2 kỳ thi thì ghi rõ "VSTEP B2" */
     const other = { q: T_('goalAskAny', 'Bạn có muốn đổi mục tiêu không?'), ex, goal: L[i] || '' }; /* mở form ở đúng đích đang học */
     if (A.COURSES.some((x) => x.exam === ex && x.owned) && !A.COURSES.some((x) => x.exam === ex && x.owned && A.courseAccess(x.id) === 'on')) return { q: String(T_('goalAskExp', 'Khóa {kythi} đã hết hạn. Bạn có muốn học tiếp không?')).replace('{kythi}', ex), ex, goal: L[i] || '' };
     if (A.startNeed && A.startNeed(ex)) return other; /* còn chưa chọn chặng bắt đầu */
@@ -606,7 +606,7 @@
     /* Đích cao nhất: học xong rồi mới mời kỳ thi khác, ưu tiên kỳ thi đang có quyền học; còn đang học dở thì chỉ hỏi có đổi mục tiêu không */
     if (!GL.L.length || !GL.L.every((x) => A.courseTotalN(x) && A.courseDoneN(x) >= A.courseTotalN(x))) return other;
     const co = (e) => A.COURSES.some((x) => x.exam === e && x.owned && A.courseAccess(x.id) === 'on'), done = (e) => { const G2 = A.goalLegs(e).L; return G2.length && G2.every((x) => A.courseTotalN(x) && A.courseDoneN(x) >= A.courseTotalN(x)); };
-    const e2 = A.examList().filter((e) => e !== ex && lv(e).length && (co(e) || diem(e) === diem(ex)) && !(co(e) && done(e))).sort((a, b) => co(b) - co(a))[0]; if (!e2) return other;
+    const e2 = A.examList().filter((e) => e !== ex && lv(e).length && (co(e) || A.packSame(e, ex)) && !(co(e) && done(e))).sort((a, b) => co(b) - co(a))[0]; if (!e2) return other;
     return { q: String(T_('goalAskEx', 'Bạn có muốn thi thêm {kythi} không?')).replace('{kythi}', e2), ex: e2, goal: A.targetField(e2).mine ? A.goalState.fit(e2, A.targetField(e2).mine) : '' };
   };
   A.views.courses = () => { const own1 = A.COURSES.some((c) => c.owned) ? 1 : 0; let doi = false, tab = String(sessionStorage.getItem('itts-courses-tab') || '').split('|').reduce((t, o) => (o == null || +o === own1 ? t : ''));
