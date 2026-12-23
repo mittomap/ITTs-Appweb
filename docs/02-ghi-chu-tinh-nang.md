@@ -1435,3 +1435,15 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Cổng Mentor › Tin nhắn hỏi** là màn riêng (`/hang-cho-mentor/tin-nhan`), cùng trang nên phòng Zoom không bị dựng lại khi chuyển qua lại. Chưa vào trực thì chỉ hiện tin nhắn.
 - **Một tên "Bài thầy giao"** ở app, trình soạn, Bài học viên nộp. Quản trị có link mở thẳng thẻ này trong trình soạn.
 - **Sẵn sàng mở bán** tách "Phải xong trước khi bán" và "Nên xem".
+
+## Sửa sau vòng chấm 6 (23/12/2026)
+
+- **Chặng nhịp nhanh (APTIS B1 cần gấp):** ngày thi gần thì tư vấn tính theo khóa 16 buổi (`altOf`, `A.startFast`). Chọn chặng này là chặng bắt đầu thì gói mua mở kèm khóa nhịp nhanh, Lộ trình và "chặng đang học" cũng theo khóa đó. Bài kiểm: `van-hanh-test.js`.
+- **Khách chuyển thiếu:** đơn báo số còn thiếu (`lackAt`, `more` ở `order.gs`), nút "Tôi đã chuyển thêm …" (`ordMoreBtn`), thẻ nhắc ở Trang chủ (`ordLackGo`). Admin thấy đơn báo "nốt phần thiếu".
+- **Gia hạn gói tháng:** hạn mới không bao giờ ngắn hơn hạn cũ cộng số tháng vừa mua (`exD`, checkout.js). Trang ghi rõ hạn đang có và hạn mới.
+- **Bài thầy vừa chấm:** Trang chủ có thẻ bài thầy vừa chấm (`hbHwNew`) hoặc nhờ nộp lại (`hbHwBack`), mở xem rồi thì hết (`hwSeen`, đồng bộ theo tài khoản).
+- **Kiểm tra đầu khóa:** tính trình độ theo lượt trả lời đầu tiên (`ps.f1`), không theo lượt làm lại. Bỏ trống từ nửa số câu thì nút chính là Làm nốt.
+- **Chuỗi ngày học:** làm bài mà không có điểm cộng vẫn tính là ngày có học (`store.markDay`). Lời chào "quay lại" từ 2 ngày vắng.
+- **Tài khoản demo:** mỗi kỳ thi một gói, một hạn học, nên Hồ sơ không còn mười mấy thẻ hạn.
+- **Mất mạng rồi tải lại:** `sw.js` cất trang chính trước, các file còn lại tải 6 file một lúc; đăng ký sớm 600 ms sau khi trang mở.
+- **Quản trị:** nút Xuất bản một tên; bấm bộ lọc đơn thì xóa chữ đang tìm. Tour Cổng Mentor không chen vào lúc vừa bấm.
