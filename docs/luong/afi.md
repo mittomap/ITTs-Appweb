@@ -6,7 +6,7 @@ Anh chốt 22/12/2026: quản lý ở web để dùng thật ngay; kích hoạt 
 
 ## Đường đi
 
-1. Thành viên mở `thetutors.edu.vn/thanh-vien-dac-biet/#TV-...`, chọn khóa, nhập số. Web giữ mã và cấp **vé** (`ve`).
+1. Thành viên mở `thetutors.edu.vn/thanh-vien-dac-biet/TV-...`, chọn khóa, nhập số. Web giữ mã và cấp **vé** (`ve`).
 2. Web mở app ở `#/thanh-vien-dac-biet/TV-...` kèm khóa đã chọn, vé, số. App đọc rồi bỏ các thứ đó khỏi thanh địa chỉ, hộp Tạo tài khoản tự mở, điền sẵn số, không hỏi lại mã. Đóng hộp thì thấy voucher giữ cho số nào, trong 3 ngày.
 3. Tạo tài khoản hoặc đăng nhập xong: `A.afi.takeGo` → `activate` → máy chủ web `act` → khóa mở. Đổi số lúc tạo tài khoản thì mã ghi theo số mới. Số đã có tài khoản thì hộp tự sang thẻ Đăng nhập.
 4. Link cũ `.../ITTs-Appweb/thanh-vien-dac-biet/...` (voucher, QR đã gửi) chưa có vé thì chuyển sang web; người đã đăng nhập mở khóa ngay trong app. Trang trưởng nhóm cũ, mục admin cũ đều dẫn sang web.

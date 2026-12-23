@@ -23,7 +23,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `scripts/apps-script/` | `mentor.gs` (máy chủ chạy thử Hỏi Mentor trên Google Apps Script), `sync.js` (workflow `apps-script.yml` dùng) |
 | `huong-dan/` | Sổ tay bằng ảnh bản in, SINH RA |
 | `assets/` | Logo, favicon; `mentor/` = âm thanh phòng Mentor (chuông, câu gọi, báo tới lượt) + ảnh Mentor mẫu `mentor-1.png`, `mentor-2.png` |
-| `.github/workflows/` | `ci.yml` (smoke test → đưa `main` sang nhánh Pages `claude/project-thread-hwxu91`; xếp hàng và báo lỗi một mail: `scripts/bao-loi.js`, docs/03 mục 5a), `apps-script.yml` (đẩy `mentor.gs` + file nhận form của repo web lên Apps Script), `olms.yml` (4:17 sáng lấy nội dung mới từ OLMS, `scripts/olms/chay.sh`, docs/06) |
+| `.github/workflows/` | `tester.yml` (7:00 sáng, `scripts/tester-that.js` đi trên bản thật), `ci.yml` (smoke test → đưa `main` sang nhánh Pages `claude/project-thread-hwxu91`; xếp hàng và báo lỗi một mail: `scripts/bao-loi.js`, docs/03 mục 5a), `apps-script.yml` (đẩy `mentor.gs` + file nhận form của repo web lên Apps Script), `olms.yml` (4:17 sáng lấy nội dung mới từ OLMS, `scripts/olms/chay.sh`, docs/06) |
 
 ## Lõi `src/js/`
 
