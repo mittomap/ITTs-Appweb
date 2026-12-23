@@ -48,6 +48,7 @@
     if (need && have >= need && !N.buy) return f('moFitEnough', 'Hạn bạn đang có ({ngay} ngày) đã đủ cho lộ trình {tuan} tuần. Bạn chưa cần mua thêm; {thang} tháng này là thời gian dư để ôn lại.', V);
     if (need && days < need && have > 0) return f('moFitShortHave', '{thang} tháng cộng với {ngay} ngày bạn còn hạn vẫn chưa đủ cho lộ trình {tuan} tuần của bạn. Bạn có thể học trước rồi gia hạn thêm khi cần.', V);
     if (need && days < need) return f('moFitShort', '{thang} tháng chưa đủ cho lộ trình {tuan} tuần của bạn (học {gio} mỗi ngày). Bạn có thể học trước rồi gia hạn thêm khi cần.', V);
+    if (N.late && have > 0 && !(m > +N.gm && N.gm)) return f('moFitLateHave', '{thang} tháng cộng với {ngay} ngày bạn còn hạn là đủ cho lộ trình {tuan} tuần, nhưng xong sau ngày thi bạn chọn.', V);
     if (N.late && !(m > +N.gm && N.gm)) return f('moFitLate', 'Lộ trình này dài {tuan} tuần nên cần gói {thang} tháng, và xong sau ngày thi bạn chọn.', V);
     if (m > +N.gm && N.gm && have > 0) return f('moFitLongHave', '{thang} tháng, cộng với {ngay} ngày bạn còn hạn, dài hơn lộ trình {tuan} tuần của bạn khoảng {duT}. Bạn có thêm thời gian để ôn lại hoặc học chậm hơn.', V);
     if (m > +N.gm && N.gm) return f('moFitLong', '{thang} tháng dài hơn lộ trình {tuan} tuần của bạn khoảng {duT}. Bạn có thêm thời gian để ôn lại hoặc học chậm hơn.', V);
@@ -482,7 +483,7 @@
     /* Đã đặt ngày thi: đặt sẵn số tháng vừa đủ để học tới hết ngày thi, không lấy số tháng của cả lộ trình (còn 5 ngày tới thi mà mời 3 tháng) */
     const renewM = () => { const u = course(), d = pf.examDate && pf.examDate > A.today() && (A.findCourse(u.cid) || {}).exam === A.targetField().exam ? new Date(pf.examDate + 'T00:00:00') : null; if (!d || u.wait) return 0; let m = 1; while (m < 12 && +addM(Math.max(Date.now(), +u.end || 0), m) < +d) m++; return m; };
     /* Đang còn hạn: chỉ tính phần lộ trình CHƯA học. Hạn đang có đủ rồi thì để 1 tháng, không đặt sẵn nhiều tháng */
-    const conLai = (N) => { const u = course(); if (!N || !u || !(u.left > 0)) return N; const L = (u.cids && u.cids.length ? u.cids : [u.cid]).map(A.findCourse).filter(Boolean), tot = L.reduce((t, c) => t + A.courseTotalN(c), 0), don = L.reduce((t, c) => t + A.courseDoneN(c), 0), r = tot ? 1 - don / tot : 1, nd = Math.max((+N.nw || 0) * 7, +N.nd || 0) * r;
+    const conLai = (N) => { const u = course(); if (!N || !u || !(u.left > 0)) return N; const nd = Math.max((+N.nw || 0) * 7, +N.nd || 0); /* số tuần đã trừ phần học xong từ goal-calc.js (doneN) */
       return Object.assign({}, N, { have: Math.max(+N.have || 0, u.left), nd, nw: Math.ceil(nd / 7), buy: 0 }); };
     const moSan = () => { const u = course() || {}, N = conLai(A.moNeed((A.findCourse(u.cid) || {}).exam)); if (N && u.left > 0) { let m = 1; while (m < (+N.gm || 1) && A.moDays && A.moDays(m) + N.have < N.nd) m++; return m; } if (!N) return 1; const need = Math.max((+N.nw || 0) * 7, +N.nd || 0); return need && +N.have >= need ? 1 : +N.gm || 1; };
     const appLine = () => { const u = course(); return u && pickOf.app ? (A.orderCalc({ items: [{ cid: u.cid, plan: pickOf.app }] }).lines[0] || null) : null; };

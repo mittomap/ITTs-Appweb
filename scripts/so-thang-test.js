@@ -50,7 +50,7 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html';
     if (s.legs.length) check(Math.abs(s.legs.reduce((a, x) => a + x, 0) - W) <= 1, `${k}: tổng tuần các chặng ${s.legs.join('+')} khác ${W} tuần`);
     if (s.gm) check(s.m === s.gm, `${k}: vừa ra kết quả, thanh ở ${s.m} tháng, số gợi ý ${s.gm}`);
     check(s.buy.includes(s.m + ' tháng'), `${k}: nút mua "${s.buy}" khác thanh ${s.m}`);
-    check(!s.fit || /^Chưa biết/.test(s.fit) || s.fit.startsWith(s.m + ' tháng') || /^Hạn bạn/.test(s.fit), `${k}: câu dưới thanh "${s.fit}" khác thanh ${s.m}`);
+    check(!s.fit || /^Chưa biết/.test(s.fit) || s.fit.startsWith(s.m + ' tháng') || s.fit.includes('gói ' + s.m + ' tháng') || /^Hạn bạn/.test(s.fit), `${k}: câu dưới thanh "${s.fit}" khác thanh ${s.m}`);
     const fw = s.fit.match(/lộ trình (\d+) tuần/); if (fw) check(+fw[1] === W, `${k}: câu nói lộ trình ${fw[1]} tuần, màn ghi ${W} tuần`);
     /* Câu kịp / vừa kịp / chưa kịp so với ngày thi ở đúng số tuần đang hiện, không so với hạn gói gợi ý (gói gợi ý vừa khít nên lúc nào cũng "vừa kịp") */
     if (c.wm === 'range' && !s.cls) { const ok = W <= c.w - Math.min(2, Math.floor(c.w / 4)); check(W > c.w ? s.dot === 'red' : ok ? s.dot === 'grn' : s.dot === 'amb', `${k}: ${W} tuần, ngày thi sau ${c.w} tuần mà câu "${s.st}" (${s.dot})`); }
