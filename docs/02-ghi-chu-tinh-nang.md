@@ -1416,3 +1416,22 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Tin hỏi Mentor** kèm các phương án, đáp án đúng, nút Mở câu này (`ctx.opts`, `ctx.key`, `ctx.link`; vẽ ở `A.mq.ctxMore`, chỉ phía Mentor).
 - **Vào trực ngoài giờ:** có dòng nhắc giờ trực chung kế tiếp (`mOffHrs`).
 - **Tour quản trị** không tự chạy khi đang ở ô nhập hoặc trang còn hỏi mật khẩu máy chủ; Cổng Mentor không tự chạy tour trong giờ trực.
+
+## Phần học viên: sửa sau vòng chấm 5 (23/12/2026)
+
+- **Phần học tiếp có một nguồn:** `A.sesAt(s)` (util.js) dùng cho nút Học tiếp ở Trang chủ, việc hôm nay, Lộ trình và màn học. Hoạt động bỏ trống hơn nửa số câu là chưa xong (`A.pgLeft`, `A.partFull`). Làm lại câu sai xong thì về phần đang học dở (`L.back`), hết việc mới tới Tự đánh giá. Mở thẳng link của một phần đã làm thì vẫn xem tổng kết.
+- **Lời chấm:** lượt làm lại chỉ nói về câu vừa làm lại và số câu sai còn lại của buổi (`rdoOk`, `rdoNo`, `rdoN`, `rdoLeft`, `rdoAll`). Bài sai mà còn câu trống ghi "Sai 1 câu, còn 3 câu chưa làm" (`lsSaiCon`). Bấm Bỏ qua khi đã chọn đáp án thì app hỏi chấm luôn hay bỏ (`boQua*`).
+- **Đề luyện:** làm chưa tới nửa đề thì điểm vẫn nằm trong lịch sử, kèm ghi chú `histPhan`, và không tính vào điểm trung bình.
+- **Ngày thi lúc tư vấn:** lưu ngày trả lời (`whenAt`), Lộ trình tính ngày thi từ ngày đó nên không trôi theo ngày mở app.
+- **Chuyển khoản:** bấm Tôi đã chuyển khoản thì khối xác nhận nằm đầu trang và trang tự cuộn lên. Trên điện thoại mã QR đứng trước số tài khoản. Mở app là hỏi máy chủ ngay. Đơn hủy đã nhận tiền ghi số tiền sẽ hoàn lại (`ordOffGot`), hoàn xong ghi số đã hoàn (`ordOffBack`); chưa ghi giờ hoàn vì máy chủ chưa trả `refAt`.
+- **Con số có tên:** "Đã học 3/27 buổi chặng A2 → B1", số buổi chưa kịp tách theo chặng, "hạn học còn N ngày", "Đang học · 2/53 hoạt động".
+- **Tour Trang chủ** chỉ tự chạy khi học viên đã làm ít nhất một hoạt động.
+- **Mua gói Mentor từ hộp Mua thêm:** trang Thanh toán chỉ hiện gói đã chọn, muốn đổi thì bấm Đổi gói khác (`coGonDoi`).
+- **Hỏi Mentor:** có câu trả lời mới thì lịch sử lên đầu trang ở mọi cỡ màn hình.
+
+## Quản trị và Cổng Mentor, vòng 5 (23/12/2026)
+- **Phản ánh:** hoạt động có nhiều câu nhỏ thì học viên chọn câu số mấy (`nq` ở `A.reportBtn`). Sửa câu này mở trình soạn, cuộn tới và tô nền đúng câu nhỏ (`A.rpMark`), khung phản ánh ghim ở đầu, nút quay ngay khi bấm.
+- **Trạng thái "Đã sửa, chờ xuất bản"** (`pub`, `hoi.gs`): dùng khi chỗ vừa sửa còn nằm trong bản nháp. Bấm Đánh dấu đã xuất bản thì các dòng này thành Đã sửa.
+- **Cổng Mentor › Tin nhắn hỏi** là màn riêng (`/hang-cho-mentor/tin-nhan`), cùng trang nên phòng Zoom không bị dựng lại khi chuyển qua lại. Chưa vào trực thì chỉ hiện tin nhắn.
+- **Một tên "Bài thầy giao"** ở app, trình soạn, Bài học viên nộp. Quản trị có link mở thẳng thẻ này trong trình soạn.
+- **Sẵn sàng mở bán** tách "Phải xong trước khi bán" và "Nên xem".

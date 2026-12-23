@@ -125,12 +125,12 @@
   /* Thẻ đơn (chờ xác nhận, còn thiếu tiền, đã hủy) ở mọi trang là một kiểu: A.ordCard (views/hub.js) */
   A.ordWaitCard = () => (A.ordCard ? A.ordCard() : '');
   /* Đơn trung tâm đã hủy: thẻ ở Trang chủ nằm lại tới khi học viên bấm Đóng */
-  A.ordOffs = () => waits().filter((w) => w.off && w.said && !w.hid);
+  A.ordOffs = () => waits().filter((w) => w.off && (w.said || +w.got > 0 || +w.back > 0) && !w.hid);
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-ordhid]'); if (!b) return; e.preventDefault(); const L = waits(); L.forEach((w) => { if (w.oid === b.dataset.ordhid) w.hid = 1; }); putWaits(L); if (A.rerenderView) A.rerenderView(); });
   /* Một câu duy nhất về lúc trung tâm xác nhận đơn, dùng ở mọi thẻ và màn chuyển khoản */
   A.ordWhen = () => { const h = A.contact().hours; return A.uiTx('ordSaidS') + (h ? ' ' + A.uiTx('ordHours', { gio: h }) : ''); };
   /* Đơn hủy: lý do nhân viên ghi, số tiền đã hoàn (máy chủ trả) */
-  A.ordOffMore = (w) => (w.why ? ' ' + A.uiTx('ordOffWhy', { lydo: String(w.why).replace(/[.\s]+$/, '') }) : '') + (+w.back > 0 ? ' ' + A.uiTx('ordOffBack', { tien: A.money(w.back) }) : '');
+  A.ordOffMore = (w) => (w.why ? ' ' + A.uiTx('ordOffWhy', { lydo: String(w.why).replace(/[.\s]+$/, '') }) : '') + (+w.back > 0 ? ' ' + A.uiTx('ordOffBack', { tien: A.money(w.back) }) : +w.got > 0 ? ' ' + A.uiTx('ordOffGot', { tien: A.money(w.got) }) : '');
   A.ordWaitOpen = (oid) => { const w = waits().find((x) => x.oid === oid); if (!w || !w.snap) return; try { sessionStorage.setItem(KEY, JSON.stringify(w.snap)); } catch (e) { /* bỏ qua */ } if (A.loc.hash === w.snap.route && A.reroute) A.reroute(); else A.loc.hash = w.snap.route; };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-ordwait]'); if (b) { e.preventDefault(); A.ordWaitOpen(b.dataset.ordwait); } });
   /* Nhắn trung tâm về một đơn: tin soạn sẵn có mã đơn, số tiền, giờ báo đã chuyển */
@@ -144,7 +144,7 @@
   const pollGap = () => { const W = liveW(); if (!W.length && waits().length) return 12e4; /* chỉ còn đơn đã hủy: hỏi thưa */ const a = W.length ? Date.now() - Math.max(0, ...W.map((w) => +w.at || 0)) : 0; /* chưa có đơn: nhịp ngắn, không gọi mạng, để đơn vừa đặt được hỏi ngay */ return a < 6e5 ? 8e3 : a < 36e5 ? 3e4 : 12e4; };
   /* Nhìn đồng hồ mỗi 8 giây, tới nhịp mới hỏi: đơn vừa đặt không phải chờ hết nhịp 2 phút của đơn cũ */
   let polledAt = 0; const pollLoop = () => { if (!document.hidden && Date.now() - polledAt >= pollGap() - 500) { polledAt = Date.now(); pollWaits(); } setTimeout(pollLoop, 8e3); };
-  if (!window.ITTS_ADMIN) { setTimeout(pollLoop, 3000); window.addEventListener('hashchange', () => { if (held) setTimeout(() => { if (!inWork()) { held = ''; pollWaits(); } }, 300); }); }
+  if (!window.ITTS_ADMIN) { setTimeout(pollLoop, 300); /* mở hay tải lại trang là hỏi máy chủ ngay: đơn vừa được xác nhận không còn hiện đang chờ */ window.addEventListener('hashchange', () => { if (held) setTimeout(() => { if (!inWork()) { held = ''; pollWaits(); } }, 300); }); }
   const payName = (id) => (id === 'free' ? 'Không cần thanh toán (đơn 0đ)' : (PAY().find((p) => p.id === id) || {}).name || id);
 
   /* Mã giới thiệu: không phân biệt hoa thường; còn bật, chưa quá hạn */
@@ -370,6 +370,8 @@
       const combo = O.lines.some((x) => x.mentorMonths);
       const ments = [{ id: '', name: 'Không thêm Mentor', price: null }].concat((A.MENTOR_MONTHLY || []).map((m) => ({ id: m.id, name: 'Mentor ' + m.name.toLowerCase(), sub: combo ? 'Đã có Mentor trong gói Trọn bộ + Mentor' : A.priceSub(m), price: m.price, dis: !!combo })))
         .concat((A.MENTOR || []).filter((m) => m.id === 'mt5' || (m.id === 'mt1' && S.mentor === 'mt1')).map((m) => ({ id: m.id, name: m.qty ? 'Mentor theo buổi' : 'Mentor ' + m.name.toLowerCase(), sub: A.priceSub(m), price: m.qty ? (S.qty || 1) * A.MENTOR_PRICE : m.price })));
+      /* Vào từ hộp Mua thêm với gói Mentor đã chọn: chỉ hiện gói đó, muốn đổi thì mở danh sách */
+      if (S.gon && O.lines.length && !S.items.length && !(S.mods || []).length && (S.mentor || S.grade)) return h + `<section class="stack co-gon"><div class="row"><div><h2 style="font-size:18px">${esc(O.lines.map((x) => x.name).join(', '))}</h2><p class="muted" style="font-size:14px">${esc(O.lines.map((x) => x.sub || '').filter(Boolean).join(' · '))}</p></div><b>${A.money(O.total)}</b></div><p><button type="button" class="btn btn-sm b-o" data-gonx>${esc(A.uiTx('coGonDoi'))}</button></p></section>`;
       const mSel = combo && /^mu/.test(S.mentor) ? '' : S.mentor;
       const qtyBox = `<span class="qty"><button type="button" data-qty="-1" aria-label="Bớt 1 buổi">−</button><b>${S.qty || 1}</b><button type="button" data-qty="1" aria-label="Thêm 1 buổi">+</button></span>`;
       const G = (A.MENTOR || []).find((m) => m.id === 'combo');
@@ -392,19 +394,21 @@
         : O.promo ? '' : `<div class="mup-ok">${icon.check(16)}<span>Đơn của bạn là <b>0đ</b>, không cần thanh toán.</span></div>`}`;
 
     if (S.step === 2 && !S.tok && A.selling()) { S.step = 0; delete S.oid; delete S.lockAt; } /* đơn mô phỏng dở từ trước khi bán thật */
+    /* Đã báo chuyển khoản: việc đã xong phía học viên, nói ngay đầu trang */
+    const saidBox = () => { const d = new Date(+S.said || Date.now()), p = (n) => String(n).padStart(2, '0'); return `<div class="mup-ok co-wait co-said" role="status">${icon.check(20)}<span><b>${esc(A.uiTx('ordSaidAt', { gio: p(d.getHours()) + ':' + p(d.getMinutes()), ngay: p(d.getDate()) + '/' + p(d.getMonth() + 1) }))}</b> ${esc(A.uiTx('coSaid') + ' ' + A.ordWhen())}</span></div>${A.zaloNo && A.zaloNo() ? `<p style="margin:0"><button type="button" class="btn btn-sm b-o" data-ordzalo="${esc(S.oid)}">${esc((A.UI_TEXT || {}).ordWaitZalo || 'Nhắn Zalo kèm mã đơn')}</button></p>` : ''}`; };
     const stepPay = (O) => {
       const P = PAY().find((p) => p.id === S.pay) || PAY()[0], ref = REF(S.oid), BK = A.payInfo(), live = !!S.tok;
-      if (isOff()) return `<div class="exp-note warn" role="alert"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>${esc(String((A.UI_TEXT || {}).ordOff || 'Đơn {ma} đã được hủy nên bạn đừng chuyển tiền cho đơn này nữa. Lỡ chuyển rồi thì bạn nhắn trung tâm kèm mã đơn.').replace('{ma}', S.oid))}${esc(A.ordOffMore(waits().find((w) => w.oid === S.oid) || {}))}</p></div>`;
+      if (isOff()) return `<div class="exp-note warn" role="alert"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>${esc(A.uiTx(((w) => +w.got > 0 || +w.back > 0)(waits().find((w) => w.oid === S.oid) || {}) ? 'ordOffK' : 'ordOff', { ma: S.oid }))}${esc(A.ordOffMore(waits().find((w) => w.oid === S.oid) || {}))}</p></div>`;
       const row = (k, v, copy) => `<div class="co-kv-r"><span>${k}</span><b>${v}</b>${copy ? `<button class="btn btn-sm b-o" data-copy="${esc(copy)}" aria-label="Chép ${k}">${icon.copy(14)} Chép</button>` : ''}</div>`;
       const how = S.pay === 'bank' ? `<span class="co-how-d">Bạn mở app ngân hàng và chọn Quét QR. Số tiền và nội dung chuyển khoản đã được điền sẵn. Bạn giữ nguyên nội dung để trung tâm nhận ra đơn nhé.</span><span class="co-how-m">${esc(A.uiTx('coHowM'))}</span>`
         : S.pay === 'vnpay' ? 'Khi có cổng thật, bạn được chuyển sang trang VNPay để quét QR hoặc nhập thẻ. App không bao giờ hỏi số thẻ.'
           : `Mở ứng dụng ${esc(P.name.replace('Ví ', ''))}, chọn Quét mã và xác nhận thanh toán.`;
       return `<section class="stack"><div><h2 style="font-size:18px">${esc(P.name)}</h2><p class="muted" style="font-size:14px">${how}</p></div>
         ${due(O) < O.total ? `<div class="exp-note warn" role="status"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>${esc(A.uiTx('ordLackS', { co: A.money(got()), tien: A.money(due(O)) }))}</p></div>` : ''}
-        <div class="co-pay"><figure class="co-qr">${live ? `<img src="${esc(qrUrl(due(O), ref))}" width="220" height="220" alt="Mã QR chuyển khoản ${esc(A.money(due(O)))}, nội dung ${esc(ref)}">` : fakeQR(S.oid + S.pay + O.total)}<figcaption>${live ? 'Quét bằng app ngân hàng bất kỳ' : 'QR minh họa · không quét được'}</figcaption>${live ? `<button type="button" class="btn btn-sm b-o co-qrsave" data-qrsave="${esc(qrUrl(due(O), ref))}" data-qrname="QR-${esc(S.oid)}.png">${icon.image(14)} ${esc((A.UI_TEXT || {}).coQrSave || 'Lưu ảnh QR')}</button>` : ''}</figure>
+        ${live && S.said ? saidBox() : ''}<div class="co-pay"><figure class="co-qr">${live ? `<img src="${esc(qrUrl(due(O), ref))}" width="220" height="220" alt="Mã QR chuyển khoản ${esc(A.money(due(O)))}, nội dung ${esc(ref)}">` : fakeQR(S.oid + S.pay + O.total)}<figcaption>${live ? 'Quét bằng app ngân hàng bất kỳ' : 'QR minh họa · không quét được'}</figcaption>${live ? `<button type="button" class="btn btn-sm b-o co-qrsave" data-qrsave="${esc(qrUrl(due(O), ref))}" data-qrname="QR-${esc(S.oid)}.png">${icon.image(14)} ${esc((A.UI_TEXT || {}).coQrSave || 'Lưu ảnh QR')}</button>` : ''}</figure>
           <div class="co-kv">${row(due(O) < O.total ? esc(A.uiTx('ordLackK')) : 'Số tiền', A.money(due(O)), String(due(O)))}${S.pay === 'bank' ? (String(BK.accountNo || '').trim() ? row('Ngân hàng', esc(BK.bankName || '')) + row('Số tài khoản', esc(BK.accountNo), String(BK.accountNo).replace(/\s+/g, '')) + row('Chủ tài khoản', esc(BK.accountName || '')) : `<p class="sh-note">Trung tâm đang cập nhật số tài khoản nhận tiền.${A.contact().hotline ? ` Gọi hotline <a href="tel:${esc(String(A.contact().hotline).replace(/[^\d+]/g, ''))}">${esc(A.contact().hotline)}</a> để được hướng dẫn chuyển khoản.` : ''}</p>`) : ''}${row(S.pay === 'bank' ? 'Nội dung chuyển khoản' : 'Mã đơn', ref, ref)}
             ${live ? '' : `<p class="co-hold">${icon.clock(14)} Đơn được giữ trong <b id="co-left">${A.fmt(Math.max(0, HOLD() - Math.round((Date.now() - S.oAt) / 1000)))}</b></p>`}</div></div>
-        ${live ? `<div class="mup-ok co-wait"><span class="co-spin" aria-hidden="true"></span><span>${S.said ? esc(A.uiTx('coSaid') + ' ' + A.ordWhen()) : esc(A.uiTx('coWait') + ' ' + A.ordWhen())}</span></div>${S.said && A.zaloNo && A.zaloNo() ? `<p><button type="button" class="btn b-o" data-ordzalo="${esc(S.oid)}">${esc((A.UI_TEXT || {}).ordWaitZalo || 'Nhắn Zalo kèm mã đơn')}</button></p>` : ''}`
+        ${live ? (S.said ? '' : `<div class="mup-ok co-wait"><span class="co-spin" aria-hidden="true"></span><span>${esc(A.uiTx('coWait') + ' ' + A.ordWhen())}</span></div>`)
           : busy ? `<div class="mup-ok co-busy"><span class="co-spin" aria-hidden="true"></span><span>Đang xác nhận thanh toán…</span></div>` : ''}
         ${live ? '' : '<p class="sh-note">Ở bản thật, bạn chuyển khoản qua QR và đơn tự hoàn tất khi trung tâm xác nhận đã nhận tiền. Ở bản demo, bạn bấm nút bên dưới để giả lập đã nhận tiền.</p>'}</section>`;
     };
@@ -540,9 +544,10 @@
           }
           if (S.step === 2 && isOff()) { S.step = 0; delete S.lockAt; delete S.tok; delete S.said; delete S.fx; keep(); scrollTo(0, 0); return true; }
           if (S.step === 2 && S.tok && S.said) { A.loc.hash = '#/'; return; }
-          if (S.step === 2 && S.tok) { S.said = Date.now(); keep(); putWaits(waits().map((w) => (w.oid === S.oid ? Object.assign(w, { said: S.said, snap: Object.assign({}, w.snap || {}, { said: S.said }) }) : w))); ordSend('said', { id: S.oid, tok: S.tok }); A.toast((A.UI_TEXT || {}).coPaidToast || 'App đã ghi nhận. Khi trung tâm xác nhận đã nhận tiền, khóa học sẽ tự mở.'); pollWaits(); return true; }
+          if (S.step === 2 && S.tok) { S.said = Date.now(); keep(); putWaits(waits().map((w) => (w.oid === S.oid ? Object.assign(w, { said: S.said, snap: Object.assign({}, w.snap || {}, { said: S.said }) }) : w))); ordSend('said', { id: S.oid, tok: S.tok }); A.toast((A.UI_TEXT || {}).coPaidToast || 'App đã ghi nhận. Khi trung tâm xác nhận đã nhận tiền, khóa học sẽ tự mở.'); pollWaits(); setTimeout(() => scrollTo({ top: 0, behavior: 'auto' }), 60); return true; }
           if (S.step === 2) { if (holdLeft() <= 0) { expire(); scrollTo(0, 0); A.toast(errs.hold); return true; } busy = true; setTimeout(finishOne, 1200); return true; }
         }
+        if (b.hasAttribute('data-gonx')) { delete S.gon; keep(); return true; }
         if (b.dataset.qty) { S.qty = Math.max(1, Math.min(20, (S.qty || 1) + +b.dataset.qty)); S.mentor = 'mt1'; keep(); return true; }
         if (b.hasAttribute('data-promo')) {
           promoBad = false;

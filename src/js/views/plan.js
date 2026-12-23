@@ -31,7 +31,7 @@
   const raw = (s) => { const M = A.partMins(s), f = pf(); return M && M.map((m) => m * f); };
   const lenOf = (s, a, b) => { const M = raw(s); return !M ? SM() * pf() : (a == null ? M : M.slice(a, b + 1)).reduce((x, y) => x + y, 0); };
   const r5 = (m) => Math.max(5, Math.round(m / 5) * 5);
-  const partsDone = (s, a, b) => { const L = store.get().lessons[s.id] || {}; if (L.done) return true; for (let i = a; i <= b; i++) if (Object.keys(A.bestRes((L.parts || {})[i])).length < s.parts[i].pages.length) return false; return true; };
+  const partsDone = (s, a, b) => { const L = store.get().lessons[s.id] || {}; if (L.done) return true; for (let i = a; i <= b; i++) if (!A.partFull(s.parts[i], (L.parts || {})[i])) return false; return true; };
   function task(key) {
     const [k, id, rng] = key.split(':');
     if (k === 's' && rng) { const s = A.findSession(id), [a, b] = rng.split('-').map(Number); if (!s || !s.parts[b]) return null;
@@ -134,8 +134,11 @@
   /* Bỏ lỡ việc hôm trước, hoặc nghỉ cả tuần trở lên: nói đúng số ngày đã nghỉ */
   const missNote = () => { const pl = P(), nghi = A.awayDays ? A.awayDays() : 0; /* cùng một phép đếm với câu chào ở Trang chủ; ngày có làm bài là ngày học */ return !pl.miss ? '' : `<p class="pl-miss">${icon.bulb(14)} ${nghi >= 3 ? esc(A.uiTx('plGap', { n: nghi })) : `Hôm trước còn ${pl.miss} việc chưa xong, app đã dời sang các ngày tới.`}</p>`; };
 
+  /* Số buổi chưa kịp, tách theo chặng khi lộ trình có từ hai chặng: "24 buổi chặng A2 → B1 và 36 buổi chặng B1 → B2" */
+  const quaTai = (over) => new Set(over.filter((k) => /^s:/.test(k)).map((k) => k.split(':')[1]));
+  const theoChang = (ids) => { if (!ids.size || legs().length < 2) return ''; const M = {}; ids.forEach((id) => { const c = A.courseOfSession(id); M[c] = (M[c] || 0) + 1; }); const L = Object.keys(M).map((c) => { const I = (A.COURSE_INFO || {})[c] || {}; return `${M[c]} buổi chặng ${I.from && I.to ? I.from + ' → ' + I.to : legName(c)}`; }); return L.length > 1 ? L.slice(0, -1).join(', ') + ' và ' + L[L.length - 1] : L[0]; };
   /* Trang chủ: lộ trình chưa kịp ngày thi thì nói luôn, cùng số buổi với trang Lộ trình */
-  const lateNote = () => { let n = 0; try { n = new Set(project(parse(A.today())).over.filter((k) => /^s:/.test(k)).map((k) => k.split(':')[1])).size; } catch (e) { /* bỏ qua */ } let o = 0; try { o = n && vOn() && A.targetField('VSTEP').set && A.passOdds().late ? 1 : 0; } catch (e) { /* bỏ qua */ } /* khối Nhà tiên tri ngay cạnh đã nói thì không lặp */ return n && !o ? `<p class="pl-miss">${icon.bulb(14)}<span>${esc(A.uiTx('plOver', { n }))} <a href="#/lo-trinh">${esc(A.uiTx('oddsLateGo'))}</a></span></p>` : ''; };
+  const lateNote = () => { let n = 0; try { n = quaTai(project(parse(A.today())).over).size; } catch (e) { /* bỏ qua */ } let o = 0; try { o = n && vOn() && A.targetField('VSTEP').set && A.passOdds().late ? 1 : 0; } catch (e) { /* bỏ qua */ } /* khối Nhà tiên tri ngay cạnh đã nói thì không lặp */ return n && !o ? `<p class="pl-miss">${icon.bulb(14)}<span>${esc(A.uiTx('plOver', { n: theoChang(quaTai(project(parse(A.today())).over)) || n + ' buổi' }))} <a href="#/lo-trinh">${esc(A.uiTx('oddsLateGo'))}</a></span></p>` : ''; };
 
   function taskRow(t, today) {
     const ok = isDone(t);
@@ -182,7 +185,7 @@
     /* Chưa đủ dữ liệu: một dòng nói còn thiếu gì, không bày vòng "?" trống */
     if (o.wait) return `<div class="po-wait" data-tour-at="odds">${cam('think', 44)}<p>${esc(A.uiTx('oddsNeed', { n: o.wait, dich: o.tg }))}</p><a class="btn btn-sm b-o" href="#/luyen-tap">${esc(A.uiTx('hzPrac'))}</a></div>`;
     /* Lộ trình chưa kịp ngày thi: không đưa số % (70% cạnh "còn 41 buổi chưa kịp" là hai lời trái nhau), nói đúng việc cần làm */
-    if (o.late) return `<div class="po-wait" data-tour-at="odds">${cam('think', 44)}<p>${esc(A.uiTx('oddsLate', { n: o.late }))}</p>${/lo-trinh/.test(A.loc.hash) ? '' : `<a class="btn btn-sm b-o" href="#/lo-trinh">${esc(A.uiTx('oddsLateGo'))}</a>`}</div>`;
+    if (o.late) return `<div class="po-wait" data-tour-at="odds">${cam('think', 44)}<p>${esc(A.uiTx('oddsLate', { n: (() => { try { const q = quaTai(project(parse(A.today())).over); return q.size === o.late ? theoChang(q) : ''; } catch (e) { return ''; } })() || o.late + ' buổi' }))}</p>${/lo-trinh/.test(A.loc.hash) ? '' : `<a class="btn btn-sm b-o" href="#/lo-trinh">${esc(A.uiTx('oddsLateGo'))}</a>`}</div>`;
     const seed = Math.floor(Date.now() / 864e5);
     return `<div class="pl-odds" data-tour-at="odds"><div class="pl-count pl-pct lv${o.lv}" role="img" aria-label="Khả năng đạt ${esc(o.tg)} khoảng ${o.pct}%"><b>${o.pct}%</b><small>khả năng đạt <br>${esc(o.tg)}</small></div>
       <div class="po-body">${head}<div class="bd-say">${cam(MOOD[o.lv], 40)}<p>${A.line('odds' + o.lv, seed, o.pct)}</p></div>
@@ -226,7 +229,7 @@
 
   /* D: những gì đang chọn mà chưa bấm Lưu. Chỉ ghi vào lộ trình khi bấm nút (22/12/2026: trước đây chạm vào là lưu luôn) */
   /* Hạn thi học viên đã trả lời lúc tư vấn (ngày cụ thể, hoặc số tuần tính từ hôm nay); chưa trả lời thì trống */
-  const askDate = () => { const S = A.goalState ? A.goalState.saved() : {}; if (!S || !S.exam) return ''; if (S.whenMode === 'date') return S.date > A.today() ? S.date : ''; return S.whenMode === 'range' && ((S.gf || {}).when || (S.tk || {}).when) && +S.when > 0 ? A.dayKey(addD(parse(A.today()), +S.when * 7)) : ''; };
+  const askDate = () => { const S = A.goalState ? A.goalState.saved() : {}; if (!S || !S.exam) return ''; if (S.whenMode === 'date') return S.date > A.today() ? S.date : ''; return S.whenMode === 'range' && ((S.gf || {}).when || (S.tk || {}).when) && +S.when > 0 ? A.dayKey(addD(parse(S.whenAt || A.today()), +S.when * 7)) : ''; }; /* whenAt: ngày trả lời câu này, để ngày thi dự tính không trôi theo ngày mở app */
   const MINS = () => (A.rule('planMins') || [60]).map(Number); /* mặc định trùng các mức của Tư vấn (HPD, guest.js) */
   function settings(first, D) {
     const p = prof(), pl = P(), mins = D.mins || minsOf(pl), wd = D.wd || pl.wd;
@@ -263,7 +266,7 @@
       /* chưa hỏi học từ chặng nào thì hỏi trước, chưa đếm quá tải của những chặng có thể không học */
       const need = !!(ex0 && A.startNeed && A.startNeed(ex0));
       const status = need ? '' : tight && up ? `<div class="pl-warn">${icon.bulb(15)}<div><span>${U('plTight')} ${U('plOverUp', { gio: hm(up) })}</span><div class="pl-fix"><button type="button" class="btn btn-sm b-o" data-pmins="${up}">${U('plFixMins', { gio: hm(up) })}</button></div></div></div>` : sesOver
-        ? `<div class="pl-warn">${icon.bulb(15)}<div><span>${U('plOver', { n: sesOver })} ${up ? U('plOverUp', { gio: hm(up) }) : U(!more && !(ex0 && A.startWhole && A.startWhole(ex0) && legs().length > 1) ? 'plOverOne' : 'plOverNo')}</span><div class="pl-fix">${up ? `<button type="button" class="btn btn-sm b-o" data-pmins="${up}">${U('plFixMins', { gio: hm(up) })}</button>` : ''}${more && !up ? `<button type="button" class="btn btn-sm b-o" data-pwall>${U('plFixDays')}</button>` : ''}${ex0 && A.startWhole && A.startWhole(ex0) && legs().length > 1 ? `<button type="button" class="btn btn-sm b-o" data-stpick="${esc(ex0)}">${U('stChange')}</button>` : ''}<button type="button" class="btn btn-sm b-o" data-pdate>${U('plFixDate')}</button></div></div></div>`
+        ? `<div class="pl-warn">${icon.bulb(15)}<div><span>${U('plOver', { n: theoChang(quaTai(pj.over)) || sesOver + ' buổi' })} ${up ? U('plOverUp', { gio: hm(up) }) : U(!more && !(ex0 && A.startWhole && A.startWhole(ex0) && legs().length > 1) ? 'plOverOne' : 'plOverNo')}</span><div class="pl-fix">${up ? `<button type="button" class="btn btn-sm b-o" data-pmins="${up}">${U('plFixMins', { gio: hm(up) })}</button>` : ''}${more && !up ? `<button type="button" class="btn btn-sm b-o" data-pwall>${U('plFixDays')}</button>` : ''}${ex0 && A.startWhole && A.startWhole(ex0) && legs().length > 1 ? `<button type="button" class="btn btn-sm b-o" data-stpick="${esc(ex0)}">${U('stChange')}</button>` : ''}<button type="button" class="btn btn-sm b-o" data-pdate>${U('plFixDate')}</button></div></div></div>`
         : `<p class="pl-ok">${icon.check(15)}<span>Kịp lộ trình với ${hm(minsOf(pl))} mỗi ngày, ${pl.wd.length} ngày một tuần.${pj.over.length ? ' ' + U('plOverTest') : ''}</span></p>`;
       /* Khóa hết hạn trước ngày thi: báo từ bây giờ, không đợi tới lúc hết hạn */
       const uE = A.units().filter((u) => !u.wait && u.left > 0 && (u.bundle || (A.findCourse(u.cid) || {}).exam) === ex0).sort((a, b) => b.end - a.end)[0], lack = uE ? Math.ceil((+exam - +uE.end) / 864e5) : 0;

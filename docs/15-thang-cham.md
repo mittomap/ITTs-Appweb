@@ -48,8 +48,14 @@ Tốc độ đo bằng máy (`node scripts/toc-do.js`: máy chậm 4 lần, mạ
 | 4, web | | 8 | 7,5 | 7,5 | 7,5 | 8 | 7 | 7,5 | | | 7,5 |
 | 4, quản trị | | 8 | 7 | | 7 | 7,5 | 6,5 | | | | |
 | 4, Cổng Mentor | | 8 | 7 | | 7,5 | 7,5 | 7 | | | | |
+| 5, app (07:03 sáng 23/12) | `41745446` | 7,5 | 6,5 | 7,5 | 6,5 | 7,5 | 6,5 | 7 | | | 7 |
+| 5, web | cùng lúc | 8,5 | 7,5 | 7,5 | 6,5 | 8 | 7 | 7 | | | |
+| 5, quản trị | cùng lúc | 8 | 7 | | 7 | 7,5 | 6,5 | | | | |
+| 5, Cổng Mentor | cùng lúc | 7,5 | 6 | | 6,5 | 7,5 | 7 | | | | |
 
-Ô trống: vòng đó không chấm. Vòng 3 và 4, web, quản trị, Cổng Mentor và mục Đẹp của app chỉ có một người chấm, nên số này yếu hơn các ô có hai người. Phần lớn lỗi mỗi vòng là lỗi mới vì người mới đi đường mới; vài lỗi sửa chưa hết nên bị nêu lại (lời khuyên 90% ở bài kiểm tra đầu khóa, tên gọi học thử, tên chặng ở quản trị).
+Ô trống: vòng đó không chấm. Vòng 3 đến 5, web, quản trị, Cổng Mentor và mục Đẹp của app chỉ có một người chấm, nên số này yếu hơn các ô có hai người. Phần lớn lỗi mỗi vòng là lỗi mới vì người mới đi đường mới; vài lỗi sửa chưa hết nên bị nêu lại (lời khuyên 90% ở bài kiểm tra đầu khóa, tên gọi học thử, tên chặng ở quản trị).
+
+Vòng 5 gần như ngang vòng 4: điểm đã chững ở 6,5 đến 8,5. Lỗi vòng 5 đã sửa sau khi chấm, chưa chấm lại.
 
 **Chưa lên được 9 nếu thiếu thứ thật:** 6 Tin cậy (người và giờ xác nhận đơn, tài khoản nhận tiền, giá chính thức, bằng chứng VSTEP, APTIS, TOEIC của giáo viên, lời học viên, ngày mở TOEIC); 9 Bài (video giáo viên và bài TOEIC, ảnh và đề đủ độ dài APTIS, đoạn đọc và bài mẫu VSTEP); 7 Điện thoại (ghi âm trên iPhone thật).
 

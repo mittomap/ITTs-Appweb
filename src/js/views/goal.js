@@ -19,7 +19,7 @@
   const today0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
   const ymd = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } };
-  const save = (S) => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* bỏ qua */ } };
+  const save = (S) => { if (S && S.whenMode === 'range') { const L = load(); if (!S.whenAt || +L.when !== +S.when || L.whenMode !== 'range') S.whenAt = A.today(); } /* ngày trả lời "bao lâu nữa thi": Lộ trình tính ngày thi từ ngày này, không trôi theo ngày mở app */ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* bỏ qua */ } };
   /* Lần đầu: lấy mục tiêu, ngày thi đã có ở Hồ sơ (A.targetField, examDate); chọn lại ở đây thì ghi ngược về Hồ sơ, không giữ bộ thứ hai */
   /* Đầu ra gần nhất đang bán: học viên đặt C1 ở Hồ sơ mà kỳ thi chỉ bán tới B2 thì chọn sẵn B2 */
   const fit = (ex, v) => { const L = A.goalGoals(G(), A.goalData(), ex).map((x) => String(x[0])); return L.includes(String(v)) ? String(v) : String(v) === 'A2' ? L[0] : L[L.length - 1] || String(v); };
@@ -287,7 +287,7 @@
       click(b) {
         if (b.hasAttribute('data-gmini')) { const x = document.getElementById('gl-res'); if (x) x.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return false; }
         if (b.dataset.gq) {
-          const q = b.dataset.gq, v = b.dataset.gv; S[q] = /^(hpd|when)$/.test(q) ? +v : v; S.undo = null; if (q === 'exam' || q === 'goal') S.gOut = ''; /* đổi câu hỏi: hoàn tác cũ không còn nghĩa */
+          const q = b.dataset.gq, v = b.dataset.gv; S[q] = /^(hpd|when)$/.test(q) ? +v : v; if (q === 'when') S.whenAt = A.today(); S.undo = null; if (q === 'exam' || q === 'goal') S.gOut = ''; /* đổi câu hỏi: hoàn tác cũ không còn nghĩa */
           S.tk = Object.assign({}, S.tk, { [q === 'whenMode' ? 'when' : q === 'nowMode' ? 'nowMode' : q]: 1 }); if (q === 'exam') { delete S.tk.goal; delete S.tk.now; }
           if (/^(exam|goal|now|nowMode|focus)$/.test(q)) { S.picks = null; S.plan = null; }
           if (q === 'exam') { S.goal = mineOf(v); S.now = ''; S.tested = ''; S.tOpen = false; }

@@ -4,14 +4,14 @@
   if (!window.ITTS_ADMIN) return;
   const { esc } = A, U = () => A.adm;
   const has = (v) => !!String(v == null ? '' : v).trim();
-  /* { ok, t: việc, s: đang ra sao, go: nơi sửa, must: thiếu thì khách không mua được } */
+  /* { ok, t: việc, s: đang ra sao, go: nơi sửa, must: phải xong trước khi bán } */
   /* Bản đang sửa (nháp), không phải bản học viên đang thấy: tải lại trang mà chưa xuất bản thì công tắc vẫn đúng */
   const sell = () => ((U().W || {}).RULES || {}).selling === true;
   const checks = () => {
     const W = U().W, P = W.PAYMENT || {}, C = W.CONTACT || {}, L = [], h = (k) => U().secHref(k);
     const api = has((W.AFI || {}).api) || has((W.MENTOR_ROOM || {}).api), bank = [!has(P.bankCode) && 'mã ngân hàng', !/^\d{6,20}$/.test(String(P.accountNo || '').replace(/\s/g, '')) && 'số tài khoản', !has(P.accountName) && 'tên chủ tài khoản'].filter(Boolean);
     L.push({ must: 1, ok: !bank.length && P.qrLive !== false, t: 'Tài khoản nhận tiền', s: bank.length ? 'Còn thiếu ' + bank.join(', ') + '. Khi chưa có, khách bấm mua sẽ được mời nhắn tư vấn viên.' : P.qrLive === false ? 'Đang tắt Nhận tiền thật.' : 'Đủ thông tin, mã QR quét được. Bạn chuyển thử một khoản nhỏ trước khi bán.', go: h('PAYMENT') });
-    L.push({ must: 1, ok: api, t: 'Máy chủ nhận đơn', s: api ? 'Đã có địa chỉ máy chủ.' : 'Chưa có địa chỉ máy chủ nên đơn không về trang quản trị.', go: h('MENTOR_ROOM') });
+    L.push({ must: 1, ok: api, t: 'Đơn hàng về trang quản trị', s: api ? 'Đã nối. Khách đặt mua là đơn hiện ở mục Đơn chuyển khoản.' : 'Chưa nối nên đơn không về đây. Bạn nhờ người phụ trách kỹ thuật điền địa chỉ máy chủ.', go: h('MENTOR_ROOM') });
     L.push({ must: 1, ok: has(C.hotline) && has(C.zalo), t: 'Hotline và Zalo', s: has(C.hotline) && has(C.zalo) ? C.hotline + ' · Zalo ' + C.zalo : 'Khách cần chỗ hỏi khi đã chuyển tiền mà khóa chưa mở.', go: h('CONTACT') });
     A.examList().forEach((ex) => { const cs = (A.COURSES || []).filter((c) => c && c.exam === ex && (A.pathOf(ex) || []).includes(c.id)), tot = cs.reduce((n, c) => n + A.courseTotalN(c), 0), got = cs.reduce((n, c) => n + A.sessionsOf(c.id).length, 0); if (!tot) return;
       const off = (A.COURSES || []).filter((c) => c && c.exam === ex && !cs.includes(c) && !A.sessionsOf(c.id).length).map((c) => c.title || A.courseName(c)); /* khóa ngoài các chặng đang bán, chưa có bài */
@@ -20,11 +20,11 @@
     L.push({ ok: !full.length || sell(), t: 'Mã giảm 100%', s: !full.length ? 'Không có mã nào đang bật.' : (sell() ? 'App không nhận mã ' : 'Đang nhận mã ') + full.map((p) => p.code).join(', ') + (sell() ? ' khi đang bán thật.' : ' để dùng thử. Bật Đang bán thật thì app tự ngừng nhận.'), go: h('PROMOS') });
     /* Bản đang chạy còn mở cửa thử nghiệm không: chỉ báo điều đọc được từ dữ liệu */
     const seen = ((A.CONTENT_PUBLISHED || {}).RULES || {}).selling === true;
-    L.push({ ok: seen && sell(), t: 'Tài khoản mẫu', s: seen && sell() ? 'Đã khóa. Trang quản trị vào bằng mật khẩu máy chủ.' : sell() ? 'Bạn đã bật bán thật nhưng chưa xuất bản, nên tài khoản mẫu và mật khẩu mẫu ngoài app thật vẫn dùng được.' : 'Đang mở: ai biết mật khẩu mẫu cũng vào được, kể cả trang quản trị. Bật Đang bán thật rồi xuất bản thì app tự khóa.', go: h(sell() ? 'publish' : 'RULES') });
+    L.push({ must: 1, ok: seen && sell(), t: 'Tài khoản mẫu', s: seen && sell() ? 'Đã khóa. Trang quản trị vào bằng mật khẩu máy chủ.' : sell() ? 'Bạn đã bật bán thật nhưng chưa xuất bản, nên tài khoản mẫu và mật khẩu mẫu ngoài app thật vẫn dùng được.' : 'Đang mở: ai biết mật khẩu mẫu cũng vào được, kể cả trang quản trị. Bật Đang bán thật rồi xuất bản thì app tự khóa.', go: h(sell() ? 'publish' : 'RULES') });
     const tok = U().demoTok ? U().demoTok() : null;
-    if (tok !== null) L.push({ ok: !tok, t: 'Mã dùng thử của Cổng Mentor', s: tok ? 'Đang bật và hiện ngay ở màn đăng nhập, ai cũng vào được phòng thật. Tắt ở thẻ Tài khoản.' : 'Đã tắt.', go: h('mteam') });
+    if (tok !== null) L.push({ must: 1, ok: !tok, t: 'Mã dùng thử của Cổng Mentor', s: tok ? 'Đang bật và hiện ngay ở màn đăng nhập, ai cũng vào được phòng thật. Tắt ở thẻ Tài khoản.' : 'Đã tắt.', go: h('mteam') });
     const key = String(localStorage.getItem((A.mq && A.mq.AKEY) || 'itts-mq-key') || '');
-    if (key && (/demo|test|thu-?nghiem|123456|password|matkhau/i.test(key) || key.length < 12)) L.push({ ok: false, t: 'Mật khẩu máy chủ', s: 'Mật khẩu đang lưu trên máy này ngắn hoặc giống mật khẩu thử nên dễ bị đoán. Bạn nhờ người phụ trách kỹ thuật đổi mật khẩu dài hơn.', go: h('orders') });
+    if (key && (/demo|test|thu-?nghiem|123456|password|matkhau/i.test(key) || key.length < 12)) L.push({ must: 1, ok: false, t: 'Mật khẩu xem đơn', s: 'Mật khẩu đang lưu trên máy này ngắn hoặc giống mật khẩu thử nên dễ bị đoán. Bạn nhờ người phụ trách kỹ thuật đổi mật khẩu dài hơn.', go: h('orders') });
     return L;
   };
   /* Việc máy không tự biết được, người phụ trách phải trả lời */
@@ -35,7 +35,7 @@
     ['Đã xóa hai trường demo chưa?', 'Văn Hiến, Văn Lang là dữ liệu mẫu. Xóa ở Quản trị web › Tài trợ thành viên › Cài đặt.', 'AFI']
   ];
   const page = () => {
-    const on = sell(), L = checks(), miss = L.filter((x) => !x.ok), stop = miss.filter((x) => x.must);
+    const on = sell(), L = checks(), pay = L.slice(0, 2).filter((x) => !x.ok), T1 = L.filter((x) => x.must), T2 = L.filter((x) => !x.must), done = (l) => `${l.filter((x) => x.ok).length}/${l.length} việc xong`;
     /* Chưa bật bán thật mà đã đủ tài khoản nhận tiền thì đơn vẫn phải chờ duyệt (A.payLive): nói đúng theo cấu hình */
     const live = !L.slice(0, 2).some((x) => !x.ok), pub = (A.CONTENT_PUBLISHED || {}).RULES || {};
     const now = on ? (pub.selling === true ? 'App đang bán thật.' : 'Bạn đã bật bán thật nhưng chưa xuất bản, học viên vẫn thấy bản cũ.') : live ? 'Chưa bật bán thật. Khách mua phải chuyển khoản và chờ duyệt đơn, nhưng tài khoản mẫu và mã giảm 100% vẫn dùng được.' : 'App đang ở chế độ dùng thử: khách bấm mua là khóa mở, không thu tiền.';
@@ -43,8 +43,9 @@
     return `<div class="qtr-ph"><div><h1>Sẵn sàng mở bán</h1><p class="qtr-mute">${esc(now)}</p></div></div>
       <section class="qtr-card"><div class="mt-top"><b>Đang bán thật</b><label class="qtr-sw"><input type="checkbox" data-mb="on" ${on ? 'checked' : ''}><i></i><span>${on ? 'Đang bật' : 'Đang tắt'}</span></label></div>
         <p class="qtr-help">Bật thì app bỏ thanh toán mô phỏng, nút điền thông tin mẫu, tài khoản mẫu và mã giảm 100%. Trang quản trị đăng nhập bằng mật khẩu máy chủ. Học viên thấy sau khi bạn xuất bản.</p>
-        ${on && stop.length ? `<p class="qtr-help"><b>Khách chưa tự trả tiền được:</b> còn thiếu ${esc(stop.map((x) => x.t.toLowerCase()).join(', '))}. Nút mua đang mời khách nhắn tư vấn viên.</p>` : ''}</section>
-      <section class="qtr-card flush"><div class="qtr-ch"><h2>App tự kiểm</h2><span class="qtr-mute">${L.length - miss.length}/${L.length} việc xong</span></div><ul class="qtr-ul in mb-ul">${L.map(row).join('')}</ul></section>
+        ${on && pay.length ? `<p class="qtr-help"><b>Khách chưa tự trả tiền được:</b> còn thiếu ${esc(pay.map((x) => x.t.toLowerCase()).join(', '))}. Nút mua đang mời khách nhắn tư vấn viên.</p>` : ''}</section>
+      <section class="qtr-card flush"><div class="qtr-ch"><h2>Phải xong trước khi bán</h2><span class="qtr-mute">${done(T1)}</span></div><ul class="qtr-ul in mb-ul">${T1.map(row).join('')}</ul></section>
+      <section class="qtr-card flush"><div class="qtr-ch"><h2>Nên xem</h2><span class="qtr-mute">${done(T2)}</span></div><ul class="qtr-ul in mb-ul">${T2.map(row).join('')}</ul></section>
       <section class="qtr-card flush"><div class="qtr-ch"><h2>Cần người trả lời</h2></div><ul class="qtr-ul in mb-ul">${ASK.filter((x) => !x[3] || x[3]()).map(([q, why, k]) => `<li><span><b>${esc(q)}</b><br><span class="qtr-mute">${esc(why)}</span></span><a class="qtr-btn ghost sm" href="${U().secHref(k)}">Mở</a></li>`).join('')}</ul></section>`;
   };
   A.admPages = Object.assign(A.admPages || {}, { moban: page });

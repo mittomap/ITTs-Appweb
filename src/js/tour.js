@@ -399,6 +399,7 @@
   };
   A.tourPlan = plan;
   A.tourWait = () => { if (A.ordSaid && A.ordSaid()) return true; if (A.ordOffs && A.ordOffs().length) return true; const S = A.store.get(), o = (S.orders || [])[0]; return !!(o && Date.now() - (+o.at || 0) < 2 * 864e5 && !Object.values(S.lessons || {}).some((L) => Object.values((L && L.parts) || {}).some((p) => p && p.res && Object.keys(p.res).length))); };
+  const daHoc = () => Object.values(A.store.get().lessons || {}).some((L) => Object.values((L && L.parts) || {}).some((p) => p && p.res && Object.keys(p.res).length));
   const CHUA = '.mp-login, .mp-boot';
   let tapAt = 0; if (ADM) ['pointerdown', 'keydown'].forEach((k) => addEventListener(k, () => { tapAt = Date.now(); }, true));
   const auto = () => {
@@ -408,6 +409,8 @@
     if (!ADM && !MP && !force && A.auth && A.auth.guest) return; /* khách (chưa đăng nhập): màn khách gọn, không tự chạy tour; đăng nhập rồi mới chạy */
     /* Đơn đang chờ xác nhận hoặc vừa mua (2 ngày) mà chưa học bài nào: để học viên lo xong đơn, vào học rồi tour mới chạy */
     if (!ADM && !MP && !force && A.tourWait && A.tourWait()) return;
+    /* Chưa học bài nào thì không phủ Trang chủ (vòng chấm 5): học viên vừa đăng nhập hay quay lại hôm sau phải thấy ngay nút học. Làm xong vài câu rồi tour mới tự chạy một lần; muốn xem sớm thì bấm nút dấu hỏi */
+    if (!ADM && !MP && !force && !daHoc()) return;
     if (navigator.webdriver && !Q.has('tour')) return;
     const t0 = Date.now();
     setTimeout(() => {
