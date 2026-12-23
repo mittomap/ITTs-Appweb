@@ -43,6 +43,8 @@
       S.activity[d] = (S.activity[d] || 0) + n;
       save();
     },
+    /* Ngày có làm bài mà chưa được XP nào (sai gần hết) vẫn là ngày học: giữ chuỗi, không bị đếm là ngày nghỉ (vòng chấm 6) */
+    markDay() { const d = A.today(); if (S.activity[d] == null) { S.activity[d] = 0; save(); } },
     lesson(id) {
       if (!S.lessons[id]) S.lessons[id] = { picks: {}, typed: {}, spoken: {}, checks: {}, writing: {}, idx: 0, done: false };
       return S.lessons[id];
@@ -50,10 +52,10 @@
     todayXP: () => S.activity[A.today()] || 0,
     streak() {
       let n = 0; const d = new Date();
-      if (!S.activity[A.today()]) d.setDate(d.getDate() - 1);
+      if (S.activity[A.today()] == null) d.setDate(d.getDate() - 1);
       for (;;) {
         const k = A.dayKey(d);
-        if (S.activity[k]) n++; else if (!(S.shieldDays || {})[k]) break; /* ngày được bảo vệ: chuỗi nối tiếp nhưng không tính thêm ngày */
+        if (S.activity[k] != null) n++; else if (!(S.shieldDays || {})[k]) break; /* ngày được bảo vệ: chuỗi nối tiếp nhưng không tính thêm ngày */
         d.setDate(d.getDate() - 1);
       }
       return n;

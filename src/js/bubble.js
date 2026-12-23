@@ -25,7 +25,7 @@
       progress: ['Nhìn biểu đồ lên đều mà Cam vui ghê.', 'Chỗ nào thấp thì luyện thêm chỗ đó, dễ mà.'],
       course: ['Đi từng buổi một, đừng nhảy cóc nha.', 'Học chắc buổi này rồi hẵng sang buổi kế nha.'],
       profile: ['Đặt mục tiêu XP mỗi ngày vừa sức thôi nha.', 'Muốn đổi bạn đồng hành hả? Cam buồn xíu thôi.'],
-      morning: ['Chào buổi sáng! Học 10 phút trước giờ làm là tuyệt.', 'Sáng sớm đầu óc tỉnh nhất đó, học liền đi.'],
+      morning: ['Chào buổi sáng! Học 10 phút trước khi ra khỏi nhà là tuyệt.', 'Sáng sớm đầu óc tỉnh nhất đó, học liền đi.'],
       noon: ['Nghỉ trưa học vài câu cho tỉnh ngủ nha.', 'Ăn trưa xong làm 5 phút Luyện nhanh nè.'],
       afternoon: ['Chiều rồi, làm vài câu cho đỡ buồn ngủ nha.', 'Giờ này làm một bài nghe là hợp nè.'],
       evening: ['Tối rồi, học xíu rồi đi chơi nha.', 'Buổi tối học từ vựng là nhớ lâu nhất đó.'],
@@ -100,7 +100,7 @@
   const tod = () => { const h = new Date().getHours(); return h >= 23 || h < 5 ? 'late' : h < 11 ? 'morning' : h < 14 ? 'noon' : h < 18 ? 'afternoon' : 'evening'; };
   const daysIdle = () => { const k = Object.keys(store.get().activity || {}).sort().pop(); return k ? Math.floor((Date.now() - new Date(k + 'T00:00:00').getTime()) / 864e5) : null; };
 
-  A.awayDays = () => (store.todayXP() ? 0 : Math.max(0, daysIdle() || 0)); /* số ngày chưa học, tính tới hôm nay; hôm nay đã học thì 0 */
+  A.awayDays = () => Math.max(0, (daysIdle() || 0) - 1); /* số ngày trọn không học (học 24, quay lại 27 là nghỉ 25 và 26); hôm nay hoặc hôm qua có học thì 0 */
 
   /* Báo sự kiện cho bé: kind = wrongStreak | lowHeart | combo | sessionDone | weak | rush | slowWrong | slowOk (nhịp học, pace.js) */
   A.buddyEvent = (kind, data) => {

@@ -47,7 +47,7 @@
       return { key, kind: 'mock', ic: 'timer', title: `Thi thử ${T.title}: ${k === 'm1' ? 'Nghe + Đọc' : 'Viết + Nói'}`, mins: k === 'm1' ? 100 : 75, href: A.url.mock(id), note: k === 'm1' ? 'Bạn làm liền 2 phần, nếu thoát giữa chừng thì bài vẫn được giữ' : 'Làm tiếp phần Viết và Nói của đề này',
         done: () => { const D = mockState(id); return k === 'm1' ? !!(D && D.sec >= 2) || tested(id) : tested(id); } };
     }
-    if (k === 'q') return { key, kind: 'quick', ic: 'bolt', title: 'Luyện nhanh 5 phút', mins: 5, href: '#/luyen-tap/luyen-nhanh', note: 'Giữ chuỗi ngày học', done: () => !!(store.get().daily || {})[A.today()] };
+    if (k === 'q') return { key, kind: 'quick', ic: 'bolt', title: 'Luyện nhanh 5 phút', mins: 5, href: '#/luyen-tap/luyen-nhanh', note: store.streak() ? 'Giữ chuỗi ngày học' : 'Bắt đầu chuỗi ngày học', done: () => !!(store.get().daily || {})[A.today()] };
     if (k === 'd') { const t = A.QTYPES[id]; return t && { key, kind: 'drill', ic: 'test', title: `Luyện riêng dạng ${t.name} (${t.skill === 'reading' ? 'Đọc' : 'Nghe'})`, mins: 15, href: A.url.drill(id), manual: true }; }
     if (k === 'r') return { key, kind: 'rest', ic: 'book', title: 'Ôn nhẹ trước ngày thi: xem lại Sổ tay, câu mẫu Viết, mẹo từng dạng câu', mins: 30, href: '#/tien-do', note: 'Hôm nay bạn không cần làm đề mới, nhớ ngủ sớm nhé', manual: true };
     return null;
@@ -162,7 +162,7 @@
     const W = L.reduce((s, x) => s + x.w, 0), avg = L.reduce((s, x) => s + x.t.score10 * x.w, 0) / W;
     const ses = MS(), doneS = ses.filter((x) => A.sessionStats(x).done).length;
     const pl = P(), act = store.get().activity || {}; let planned = 0, active = 0;
-    for (let i = 0; i < 14; i++) { const d = addD(parse(A.today()), -i); if (pl.wd.includes(d.getDay())) planned++; if (act[A.dayKey(d)]) active++; }
+    for (let i = 0; i < 14; i++) { const d = addD(parse(A.today()), -i); if (pl.wd.includes(d.getDay())) planned++; if (act[A.dayKey(d)] != null) active++; }
     let fit = 1, left = 0, over = 0;
     try { const pj = project(parse(A.today())); left = pj.days.reduce((s, o) => s + o.keys.filter((k) => /^(s|m1|m2):/.test(k)).length, 0); over = pj.over.filter((k) => /^(s|m1|m2):/.test(k)).length; fit = left + over ? left / (left + over) : 1; } catch (e) { /* bỏ qua */ }
     const F = [

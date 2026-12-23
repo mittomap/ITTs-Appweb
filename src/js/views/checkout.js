@@ -40,6 +40,8 @@
 
   /* Giỏ hàng: S.cart = [{ cid, plan }], lưu trên máy. Nút data-addcart="<mã khóa>" ở thẻ khóa, trang khóa; biểu tượng giỏ trên thanh trên cùng */
   A.url.cart = () => '#/gio-hang';
+  /* Khách thấy tab tên Học phí, học viên thấy tab Khóa học: nút quay lại gọi đúng tên tab (vòng chấm 6) */
+  A.shopName = () => (A.auth && A.auth.guest ? A.uiTx('gNavFee') : 'Khóa học');
   const cartL = () => { const st = store.get(); if (A.monthsOn && A.monthsOn()) st.cart = []; /* giỏ khóa lẻ từ trước khi bán theo tháng: không còn mua được */ st.cart = (st.cart || []).filter((x) => x && A.findCourse(x.cid) && !A.findCourse(x.cid).owned); return st.cart; };
   /* Mỗi kỳ thi chỉ một Trọn bộ trong một đơn: chọn Trọn bộ cho một khóa thì các khóa cùng kỳ thi đang chọn Trọn bộ khác đổi theo, có báo */
   const syncBundle = (list, cid, plan) => {
@@ -274,7 +276,7 @@
   };
   /* Trang giỏ hàng */
   A.views.cart = () => ({
-    title: 'Giỏ hàng', edit: () => '#/goi-app', crumb: [A.url.courses(), 'Khóa học'],
+    title: 'Giỏ hàng', edit: () => '#/goi-app', crumb: [A.url.courses(), A.shopName()],
     html() {
       const L = A.cart.items(), OW = A.ordCard ? A.ordCard() : '';
       /* Đơn vừa báo đã chuyển thì không mời thanh toán lại chính đơn đó: tránh chuyển tiền hai lần */
@@ -334,7 +336,7 @@
     const mode = c ? (item ? 'renew' : 'buy') : S.fromCart ? 'cart' : 'extra';
 
     const summary = (O) => `<aside class="card pad stack co-sum co-sum-co" aria-label="Tóm tắt đơn hàng"><h2 style="font-size:18px">Đơn hàng</h2>
-      ${O.lines.length ? `<div class="co-lines">${O.lines.map((x) => `<div class="co-line"><div><b>${esc(x.name)}</b><small>${esc(x.sub || '')}${x.end ? ` · ${x.wait ? 'hạn' : 'hạn mới'} ${A.endTx(x)}` : ''}</small></div><span>${x.full ? `<s class="co-was">${A.money(x.full)}</s>` : ''}${A.money(x.price)}</span></div>`).join('')}</div>` : '<p class="muted" style="font-size:14px">Chưa chọn gói nào.</p>'}
+      ${O.lines.length ? `<div class="co-lines">${O.lines.map((x) => `<div class="co-line"><div><b>${esc(x.name)}</b><small>${esc(x.sub || '')}${x.end ? ` · ${x.wait ? 'hạn' : x.renew || x.ext || x.extD ? 'hạn mới' : 'học tới'} ${A.endTx(x)}` : ''}</small></div><span>${x.full ? `<s class="co-was">${A.money(x.full)}</s>` : ''}${A.money(x.price)}</span></div>`).join('')}</div>` : '<p class="muted" style="font-size:14px">Chưa chọn gói nào.</p>'}
       <div class="co-tot">${O.modOff ? `<div><span>${esc(O.modOffLabel)}</span><span>−${A.money(O.modOff)}</span></div>` : ''}${O.promo && O.promoOff ? `<div class="co-promo-ok"><span>Mã ${esc(O.promo.code)}${O.promo.name ? ' · ' + esc(O.promo.name) : ''}</span><span>−${A.money(O.promoOff)}</span></div>` : ''}
         <div class="co-sumrow"><span>Tổng thanh toán</span><b>${A.money(O.total)}</b></div>${whyOff(O)}</div>
       </aside>`;
@@ -498,7 +500,7 @@
     const startTick = () => { clearInterval(tick); tick = setInterval(() => { const el = document.getElementById('co-left'); if (!el) return; const s = holdLeft(); el.textContent = A.fmt(s); if (s <= 0 && !busy && !S.tok) { expire(); scrollTo(0, 0); A.rerenderView(); A.toast(errs.hold); } }, 1000); };
 
     return {
-      title: mode === 'renew' ? 'Gia hạn khóa học' : 'Thanh toán', edit: () => (S.step >= 2 ? '#/thanh-toan' : '#/goi-app'), crumb: c && A.isBundle(A.planOf((S.items[0] || {}).plan, c.exam)) ? [A.url.courses(), 'Khóa học'] : c ? [A.url.course(c.id), A.courseName(c)] : S.fromCart ? [A.url.cart(), 'Giỏ hàng'] : [A.url.courses(), 'Khóa học'],
+      title: mode === 'renew' ? 'Gia hạn khóa học' : 'Thanh toán', edit: () => (S.step >= 2 ? '#/thanh-toan' : '#/goi-app'), crumb: c && A.isBundle(A.planOf((S.items[0] || {}).plan, c.exam)) ? [A.url.courses(), A.shopName()] : c ? [A.url.course(c.id), A.courseName(c)] : S.fromCart ? [A.url.cart(), 'Giỏ hàng'] : [A.url.courses(), A.shopName()],
       path: () => A.url.checkout(cid),
       mount() { document.body.classList.add('co-page'); if (S.step === 2) startTick();
         /* Vòng chấm 2: khách bấm "Đăng nhập và thanh toán", tạo tài khoản xong trang tải lại đúng đơn: đi tiếp luôn tới bước thanh toán, không bắt bấm lần nữa (hiệu lực 15 phút) */
@@ -512,7 +514,7 @@
         }
         if (S.step === 1) S.step = 0;
         const body = S.step === 0 ? stepPick(O) + stepBuyer(O) : `<button class="btn b-link co-back" data-nav="-1"${busy ? ' disabled' : ''}>${icon.back(16)} Đổi phương thức hoặc sửa đơn</button>` + stepPay(O);
-        const next = S.step === 0 && A.auth && A.auth.guest ? esc((A.UI_TEXT || {}).coLoginBtn || 'Đăng nhập và thanh toán') : S.step === 0 ? (askPay(O) ? esc((A.UI_TEXT || {}).coAskBtn || 'Nhắn tư vấn viên để đặt mua') : O.total > 0 ? `Thanh toán ${A.money(O.total)}` : O.lines.length ? 'Xác nhận đơn 0đ' : 'Thanh toán') : isOff() ? esc((A.UI_TEXT || {}).ordOffBtn || 'Đặt đơn mới') : S.tok && S.said && needMore(O) ? esc(A.uiTx('ordMoreBtn', { tien: A.money(due(O)) })) : S.tok && S.said ? esc((A.UI_TEXT || {}).coHomeBtn || 'Về Trang chủ') : S.tok ? esc((A.UI_TEXT || {}).coPaidBtn || 'Tôi đã chuyển khoản') : 'Tôi đã thanh toán<span class="co-bar-amt"> (mô phỏng)</span>';
+        const next = S.step === 0 && A.auth && A.auth.guest ? esc((A.UI_TEXT || {}).coLoginBtn || 'Tiếp tục thanh toán') : S.step === 0 ? (askPay(O) ? esc((A.UI_TEXT || {}).coAskBtn || 'Nhắn tư vấn viên để đặt mua') : O.total > 0 ? `Thanh toán ${A.money(O.total)}` : O.lines.length ? 'Xác nhận đơn 0đ' : 'Thanh toán') : isOff() ? esc((A.UI_TEXT || {}).ordOffBtn || 'Đặt đơn mới') : S.tok && S.said && needMore(O) ? esc(A.uiTx('ordMoreBtn', { tien: A.money(due(O)) })) : S.tok && S.said ? esc((A.UI_TEXT || {}).coHomeBtn || 'Về Trang chủ') : S.tok ? esc((A.UI_TEXT || {}).coPaidBtn || 'Tôi đã chuyển khoản') : 'Tôi đã thanh toán<span class="co-bar-amt"> (mô phỏng)</span>';
         if (S.autoFinish && S.step === 2 && !busy) { busy = true; setTimeout(finishOne, 0); }
         return `${S.tok || livePay() || A.selling() ? '' : demoNote()}${A.afiNote ? ((X) => A.afiPickNote(X) + A.afiNote(X))([...new Set(O.lines.map((l) => (A.findCourse(l.cid) || {}).exam).filter(Boolean))]) : ''}${errs.hold ? `<div class="exp-note warn" role="alert"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>${esc(errs.hold)}</p></div>` : ''}${A.earlyBanner ? A.earlyBanner(true) : ''}<div class="co-grid"><section class="card pad stack co-main">${body}
           <div class="co-bar"><div class="co-bar-t"><small>${S.step === 0 ? 'Tổng' : due(O) < O.total ? esc(A.uiTx('ordLackK')) : 'Số tiền'}</small><b>${A.money(due(O))}</b>${whyOff(O).replace('co-why', 'co-why co-why-bar')}</div><button class="btn b-r" data-nav="1"${busy ? ' disabled' : ''}>${next.replace(/ [\d.]+đ$/, '<span class="co-bar-amt">$&</span>')}</button></div></section>${summary(O)}</div>`;
@@ -561,7 +563,7 @@
               const one = ex.length === 1 && g.cids.includes('lt-' + ex[0]); if (one) F.picked[F.codeOf(cv)] = 'lt-' + ex[0]; F.putGo(cv); A.loc.hash = A.url.afi(cv); }), b); return; }
           const p = A.findPromo(promoIn);
           if (!p) { promoMsg = 'Nhập mã giới thiệu'; return true; }
-          if (p.err) { promoMsg = p.err; S.promo = ''; } else { S.promo = p.code; promoIn = p.code; const O = A.orderCalc(S); promoMsg = O.total === 0 ? 'Đã áp dụng mã. Đơn còn 0đ nên bạn chỉ cần bấm ' + (A.auth && A.auth.guest ? ((A.UI_TEXT || {}).coLoginBtn || 'Đăng nhập và thanh toán') : 'Xác nhận đơn 0đ') : 'Đã áp dụng mã, giảm ' + A.money(O.promoOff); }
+          if (p.err) { promoMsg = p.err; S.promo = ''; } else { S.promo = p.code; promoIn = p.code; const O = A.orderCalc(S); promoMsg = O.total === 0 ? 'Đã áp dụng mã. Đơn còn 0đ nên bạn chỉ cần bấm ' + (A.auth && A.auth.guest ? ((A.UI_TEXT || {}).coLoginBtn || 'Tiếp tục thanh toán') : 'Xác nhận đơn 0đ') : 'Đã áp dụng mã, giảm ' + A.money(O.promoOff); }
           keep(); return true;
         }
         if (b.hasAttribute('data-editbuyer')) { S.editBuyer = true; keep(); return true; }

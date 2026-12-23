@@ -369,7 +369,7 @@
       const U2 = (k, d) => (A.UI_TEXT || {})[k] || d, owns = A.COURSES.some((c) => c.owned), mineMods = Object.values(A.MODULES || {}).filter((M) => !A.modOwned(M.id));
       const HM = A.homeMentorState ? A.homeMentorState(owns) : null, hmTop = HM && HM.top ? A.homeMentor(HM) : '', hmLow = HM && !HM.top ? A.homeMentor(HM) : '', mHas = (A.mentor && A.mq) ? A.mq.right().ok || !!A.mentor().pend : false;
       homeMentorWatch();
-      const away = H.mine && A.awayDays ? A.awayDays() : 0, back = away >= 3; /* nghỉ từ 3 ngày: chào ngắn, nút chính là việc 5 phút (VSTEP, có Luyện nhanh) */
+      const away = H.mine && A.awayDays ? A.awayDays() : 0, back = away >= 2; /* nghỉ từ 2 ngày trọn: chào ngắn, nút chính là việc 5 phút (VSTEP, có Luyện nhanh) */
       const days = st.profile.examDate ? Math.ceil((new Date(st.profile.examDate) - new Date(A.today())) / 864e5) : null;
       /* Nút thứ hai: người học hai kỳ thi có lối vào buổi kế tiếp của kỳ thi kia; còn lại là Luyện tập */
       const oth = H.mine && A.COURSES.map((c) => (c.owned && c.exam !== H.c.exam && A.courseAccess(c.id) === 'on' ? { c, s: nextSession(c.id) } : null)).find((x) => x && x.s);
