@@ -128,9 +128,11 @@
     const C = () => A.mq.cfg();
     /* Ô thời hạn gói (Còn n buổi...) chỉ hiện khi học viên đã có hoặc từng có gói Mentor */
     const hasPkg = () => { const M = A.mentor ? A.mentor() : null; return !!(M && (M.total || M.unl || M.pend)); };
-    const state = (d) => { const e = A.mq.mine(d), L = A.mq.lastMine(d), R = A.mq.right(); return [e ? e.id + e.status + e.calls + (e.want || '') + (e.moved ? 1 : 0) + (e.back ? 'b' : '') + (e.status === 'wait' && A.mq.fixing(e) ? 'x' : '') + (A.mq.paused(e) ? 'p' + e.pz : '') : '', zmode, zerr, joining, (d.cred || []).length, JSON.stringify(A.mq.net().rooms || {}), A.mq.nowSlot() ? 1 : 0, R.ok ? 1 : 0, R.text ? 1 : 0, R.pend, L ? L.id + L.status : '', d.list.concat(d.hist).filter((x) => x.me && (x.tip || (x.docs || []).length || (x.hw && x.hw.t))).map((x) => x.id + (x.noteAt || '') + (x.hw && x.hw.at || '')).join(), d.asks.filter((a) => a.me).map((a) => a.status + (a.more || []).length + (a.adds || []).length).join('') /* câu hỏi mới gửi từ chỗ khác, máy khác cũng phải hiện ngay */, editing, JSON.stringify(A.mq.dev()), A.mq.rooms().map((r) => r.id).join(','), A.mq.loading() ? 1 : 0, A.mq.offline() ? 1 : 0, A.mq.stale() ? 1 : 0, A.mq.liveNow().join(), A.mq.shut(e) ? 1 : 0].join('|'); };
+    const state = (d) => { const e = A.mq.mine(d), L = A.mq.lastMine(d), R = A.mq.right(); return [e ? e.id + e.status + e.calls + (e.want || '') + (e.moved ? 1 : 0) + (e.back ? 'b' : '') + (e.status === 'wait' && A.mq.fixing(e) ? 'x' : '') + (A.mq.paused(e) ? 'p' + e.pz : '') : '', zmode, zerr, joining, (d.cred || []).length, JSON.stringify(A.mq.net().rooms || {}), A.mq.nowSlot() ? 1 : 0, R.ok ? 1 : 0, R.text ? 1 : 0, R.pend, L ? L.id + L.status : '', d.list.concat(d.hist).filter((x) => x.me && (x.tip || (x.docs || []).length || (x.hw && x.hw.t))).map((x) => x.id + (x.noteAt || '') + (x.hw && x.hw.at || '')).join(), d.asks.filter((a) => a.me).map((a) => a.status + (a.more || []).length + (a.adds || []).length).join('') /* câu hỏi mới gửi từ chỗ khác, máy khác cũng phải hiện ngay */, editing, JSON.stringify(A.mq.dev()), A.mq.rooms().map((r) => r.id).join(','), A.mq.loading() ? 1 : 0, A.mq.offline() ? 1 : 0, A.mq.stale() ? 1 : 0, A.mq.liveNow().map((id) => id + ((A.mq.liveBy(id) || {}).pause ? 'n' : '')).join(), A.mq.shut(e) ? 1 : 0].join('|'); };
 
     /* ---------- Giờ trực và các phòng ---------- */
+    /* Mọi Mentor đang trực (want: chỉ phòng đó) đều đang tạm nghỉ: không nói "đang sẵn sàng", "sắp tới lượt" (thấy khi thử trên app thật 23/12/2026) */
+    const nghi = (want) => { const L = A.mq.liveNow().filter((id) => !want || id === want); return L.length > 0 && L.every((id) => (A.mq.liveBy(id) || {}).pause); };
     const statusLine = () => {
       const S = A.mq.nowSlot(), N = A.mq.nextSlot(), sl = A.mq.todaySlots();
       if (C().on === false) return `<span class="tag t-gray">${H('stPaused')}</span><span class="muted">${H('stPausedText')}</span>`;
@@ -138,7 +140,8 @@
       /* Ai đang trực: "Thầy Luân (Phòng 1), Cô Lan (Phòng 2)". Phòng chỉ mở khi có Mentor trực; khung giờ chỉ để ghi trong giờ / ngoài giờ */
       const who = S && !S.forced ? A.mq.rooms().filter((r) => S.rooms.includes(r.id)).map((r) => { const L = A.mq.liveBy(r.id); return (L ? L.by : 'Mentor') + ' (' + A.mq.roomLabel(r) + ')'; }).join(', ') : '';
       /* Đã xếp hàng hoặc đang gặp Mentor: chỉ giữ nhãn, bỏ câu "bạn xếp hàng gặp Mentor được" (thẻ bên dưới đã nói rõ trạng thái của mình) */
-      { const me = A.mq.mine(A.mq.read(false)); if (S && me && ['wait', 'call', 'in'].includes(me.status)) return `<span class="tag t-grn mq-pulse">${H('stOn')}</span>`; }
+      { const me = A.mq.mine(A.mq.read(false)); if (S && me && ['wait', 'call', 'in'].includes(me.status)) return nghi(me.status === 'wait' ? me.want : '-') ? `<span class="tag t-amb">${icon.clock(14)} ${H('stBreak')}</span>` : `<span class="tag t-grn mq-pulse">${H('stOn')}</span>`; }
+      if (S && nghi()) return `<span class="tag t-amb">${icon.clock(14)} ${H('stBreak')}</span><span class="muted">${H('stBreakS')}</span>`;
       if (S && (Hh || S.forced)) return `<span class="tag t-grn mq-pulse">${H('stOn')}</span><span class="muted">${H('stUntil', { slot: S.slot.name || '', time: S.forced ? T('demoDay') : A.mq.hm(S.end) })}${daily}</span>`;
       /* Ngoài khung giờ mà vẫn có Mentor trực: nhãn xanh Mentor đang sẵn sàng (không ghi Ngoài giờ cạnh câu đang sẵn sàng) */
       if (S) return `<span class="tag t-grn mq-pulse">${H('stOn')}</span><span class="muted">${H('stLive', { who })}${daily}</span>`;
@@ -154,7 +157,7 @@
     const myWaitHTML = (d, e) => {
       const E = A.mq.estimate(d, e.id) || { pos: 1, mins: 0 }, ahead = Math.max(0, (E.pos || 1) - 1), fx = A.mq.fixing(e);
       return `<article class="mq-rc on mq-mywait"><div class="mq-mw-h">${A.cam ? A.cam('hi', 56) : ''}<b>${H('wlTitle')}</b></div>${A.mq.shut(e) ? shutBox(e) : ''}${fx ? `<div class="mq-warn" role="status">${icon.clock(16)} <span>${H('wlFix')}</span></div>` : ''}
-        <dl class="mq-rc-m"><div><dt>${H('wlAhead')}</dt><dd data-mq-ahead>${ahead ? H('wlAheadV', { n: ahead }) : H('wlAhead0')}</dd></div><div><dt>${H('wlEta')}</dt><dd data-mq-eta>${fx ? H('wlEtaFix') : E.mins ? H('wlEtaV', { n: E.mins }) : H('wlEta0')}</dd></div></dl>
+        <dl class="mq-rc-m"><div><dt>${H('wlAhead')}</dt><dd data-mq-ahead>${ahead ? H('wlAheadV', { n: ahead }) : H('wlAhead0')}</dd></div><div><dt>${H('wlEta')}</dt><dd data-mq-eta>${fx ? H('wlEtaFix') : E.mins ? H('wlEtaV', { n: E.mins }) : nghi(e.want) ? H('rEtaPause') : H('wlEta0')}</dd></div></dl>
         <p class="mq-mw-tip">${icon.volume ? icon.volume(18) : icon.bell(18)}<span>${H(phoneNow() ? 'wlTipM' : 'wlTip')}</span></p></article>`;
     };
     const phoneNow = () => !!(window.matchMedia && matchMedia('(max-width: 760px), (pointer: coarse)').matches);
@@ -218,7 +221,7 @@
         return `<div class="mq-warn" role="status">${icon.clock(16)} <span>${H(no ? 'nClosedNo' : 'nClosed', { next: A.mq.nextTxt() })}</span>${canZ ? `<button type="button" class="btn b-sm" data-mqa="requeue">${H('lostBtn')}</button>` : no && (A.mq.right().text || A.mq.freeLeft() > 0) ? `<button type="button" class="btn b-sm" data-mqa="reask">${H('qxBtn')}</button>` : ''}</div>`; }
       return '';
     };
-    const estTx = (E) => (E.mins ? T('wEst', { time: A.mq.hm(E.start), n: E.mins }) : T('wSoon'));
+    const estTx = (E) => (E.mins ? T('wEst', { time: A.mq.hm(E.start), n: E.mins }) : nghi((A.mq.mine(A.mq.read(false)) || {}).want) ? T('rEtaPause') : T('wSoon'));
     const waitCard = (d, e) => {
       const E = A.mq.estimate(d, e.id) || { pos: 1, mins: 0, start: Date.now() }, S = A.mq.nowSlot(), late = S && (A.mq.lateMine(d, e) || E.start > S.end);
       if (editing) return `<section class="card pad stack" data-tour-at="mq-main"><div class="sec-h"><h2>${H('hEdit')}</h2></div>${form(true, d)}</section>`;

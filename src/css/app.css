@@ -2985,7 +2985,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-qc-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
 .mq-qc-l svg{vertical-align:-2px;margin-right:4px}
 .mq-live-f{font-size:13px;margin:0;display:flex;align-items:center;gap:6px}
-@media (max-width:640px){.mq-live .mq-rooms{grid-template-columns:1fr}.mq-rc{padding:14px}.mq-qc-n b{font-size:30px}}
+@media (max-width:640px){.mq-live .mq-rooms{grid-template-columns:1fr}.mq-rooms .mq-rc.on{order:-1}.mq-rc{padding:14px}.mq-qc-n b{font-size:30px}}
 .mq-rc-st{align-self:flex-start;font-size:12px;padding:3px 10px;margin-top:-4px}
 /* Bài Mentor giao (Luyện tập, Hỏi Mentor) */
 .mhw-l{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}

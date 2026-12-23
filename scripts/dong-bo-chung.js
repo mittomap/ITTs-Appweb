@@ -23,7 +23,7 @@ const tenCu = (t) => TEN_CU.filter(([re]) => re.test(t)).map(([re, moi]) => `"${
 const NHOM = [
   { ten: 'Giá và cách bán', cu: TEN_CU.slice(0, 2).concat([TEN_CU[7], TEN_CU[9]]).map(([a, b]) => [a, b, /admin/]) },
   { ten: 'Tên gọi', cu: TEN_CU.slice(2, 7).map(([a, b]) => [a, b, /admin/]).concat([[/\b(?:Buổi|buổi) (?:học )?\d+\b(?! ?(?:học 1-1|với giáo viên|phút))/, 'Bài 1 (buổi chỉ dùng cho Mentor, học 1-1, lớp có giáo viên)']]) },
-  { ten: 'Mentor', cu: [TEN_CU[8], [/\d+\/\d+ buổi|còn \d+ buổi Mentor|Theo buổi/, 'Mentor theo ngày, tuần, tháng']] }
+  { ten: 'Mentor', cu: [TEN_CU[8], [/\d+\/\d+ buổi|còn \d+ buổi Mentor|Theo buổi/, 'Mentor theo ngày, tuần, tháng'], [/Mentor không giới hạn/, 'Mentor theo tuần, theo tháng (A.mentorGoi)']] }
 ];
 const chuCu = (N, t, ai) => (N.cu || []).filter(([re, , tru]) => !(tru && tru.test(ai)) && re.test(t)).map(([re, moi]) => { const m = t.match(re), i = m.index; return `"${m[0]}" (…${t.slice(Math.max(0, i - 40), i + 40).replace(/\s+/g, ' ')}…) → ${moi}`; });
 
