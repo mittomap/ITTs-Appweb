@@ -65,7 +65,7 @@
   const steps = (title, L) => { const cur = L.findIndex((s) => !s.done), n = L.filter((s) => s.done).length, all = cur < 0, chk = (A.icon || {}).check;
     return `<details class="afi-st"${all ? '' : ' open'}><summary>${A.esc(title)}<small>${all ? 'Đã xong ' + n + ' bước' : 'Bước ' + (cur + 1) + '/' + L.length}</small></summary><ol class="er-wsteps">${L.map((s, i) => `<li class="${s.done ? 'done' : i === cur ? 'cur' : ''}"${i === cur ? ' aria-current="step"' : ''}>${s.go ? `<a class="afi-sb" role="button" tabindex="0" ${s.go}>` : '<span class="afi-sb">'}<i>${s.done && chk ? chk(12) : i + 1}</i><span>${A.esc(s.t)}</span>${s.go ? '</a>' : '</span>'}</li>`).join('')}</ol></details>`; };
   const dmy = (t) => (t ? A.fmtDate(t) : '');
-  A.afi = { cfg, tx, slug, slugs, codeOf, show, api, web, send, link, leadLink, names, orNames, exams, units, months, fullPrice, cutPrice, steps, dmy, demoOn, isOld, DEMO_TOK, sampleCode, askVh };
+  A.afi = { cfg, tx, slug, slugs, codeOf, show, api, web, send, link, leadLink, names, orNames, exams, units, months, fullPrice, cutPrice, payPrice, steps, dmy, demoOn, isOld, DEMO_TOK, sampleCode, askVh };
   try { ['itts-afi-demo', 'itts-afi-mau'].forEach((k) => localStorage.removeItem(k)); } catch (e) { /* bỏ qua */ }
   if (window.ITTS_ADMIN) return;
 
