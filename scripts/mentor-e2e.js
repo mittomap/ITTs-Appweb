@@ -35,7 +35,7 @@ const sb = { PropertiesService: { getScriptProperties: () => ({ getProperty: (k)
   UrlFetchApp: { fetch: (u, o) => { /* Zoom API giả: cấp token, zak (Mentor vào vai chủ trì), tắt phòng chờ */ const j = /oauth\/token/.test(u) ? { access_token: 'tok', expires_in: 3600 } : /token\?type=zak/.test(u) ? { token: 'zak-test' } : /\/meetings\//.test(u) ? { host_id: 'h1', settings: { waiting_room: false } } : {}; return { getResponseCode: () => (o && o.method === 'patch' ? 204 : 200), getContentText: () => JSON.stringify(j) }; } }, Logger: { log() {} }, console, JSON, Date, Math, String, Number, Array, Object, parseInt, encodeURIComponent };
 vm.createContext(sb);
 vm.runInContext(fs.readFileSync(path.join(__dirname, 'apps-script', 'mentor.gs'), 'utf8'), sb);
-const gas = (p) => { try { return sb.mentorRoute({ parameter: p }).s; } catch (e) { return JSON.stringify({ ok: false, error: String(e.message) }); } };
+const gas = (p) => { try { const cam = require('./ten-cam.js')(p); if (cam) throw new Error('Google từ chối tên trường ' + cam); return sb.mentorRoute({ parameter: p }).s; } catch (e) { return JSON.stringify({ ok: false, error: String(e.message) }); } };
 const post = (o) => JSON.parse(gas(o));
 const OFFC = new Set(); const serve = async (r) => { if (OFFC.has(r.request().frame().page().context())) return r.abort('internetdisconnected').catch(() => {}); const q = r.request(), u = new URL(q.url()), body = q.postData(); const p = Object.fromEntries(new URLSearchParams(body || u.search.slice(1)));
   await new Promise((ok) => setTimeout(ok, 120 + Math.floor(Math.random() * (+process.env.JITTER || 900)))); /* Apps Script trả lời chậm và thất thường: 0,12–1 giây (JITTER=ms đổi biên) */

@@ -14,7 +14,7 @@ const sb = { PropertiesService: { getScriptProperties: () => ({ getProperty: (k)
   ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (s) => ({ s, setMimeType() { return this; } }) },
   Utilities: { Charset: { UTF_8: 1 }, DigestAlgorithm: { SHA_256: 1 }, sleep() {}, getUuid: () => crypto.randomUUID(), formatDate: (d) => new Date(d).toISOString(), computeDigest: (a, v) => [...crypto.createHash('sha256').update(v).digest()].map((b) => (b > 127 ? b - 256 : b)) }, UrlFetchApp: { fetch() { throw new Error('không gọi mạng'); } } };
 vm.createContext(sb); ['mentor.gs', 'afi.gs', 'hoi.gs'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(__dirname, 'apps-script', f), 'utf8'), sb));
-const gas = (p) => { try { return JSON.parse(sb.mentorRoute({ parameter: p }).s); } catch (e) { return { ok: false, error: String(e.message) }; } };
+const gas = (p) => { try { const cam = require('./ten-cam.js')(p); if (cam) throw new Error('Google từ chối tên trường ' + cam); return JSON.parse(sb.mentorRoute({ parameter: p }).s); } catch (e) { return { ok: false, error: String(e.message) }; } };
 const add = (o) => gas({ action: 'mentor_hoi_add', o: JSON.stringify(o) });
 
 const rules = () => {

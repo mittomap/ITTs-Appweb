@@ -75,3 +75,5 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 - docs/02 mục 11, 12, 14, 14c, 16 đến 21b, "22. Mở app nhanh"; docs/03 mục 3 đến 5a (build, test, đăng, CI), 7 (URL), 8 (`localStorage`), 8b (đăng nhập demo), 9 (trang trắng), 11, 13 (tour, danh hiệu).
 - `scripts/cau-chu-test.js`: chặn câu chữ đã loại (docs/12), smoke-test tự gọi. `scripts/chu-cu.js <mốc git>` sinh `src/js/data/chu-cu.js` (câu mặc định cũ → mới) để bản nháp cũ đổi theo; chạy sau khi sửa chữ, trước build.
 - `smoke-test.js` luôn chạy; `url-test.js` khi đụng URL; `float-audit.js` khi đụng phần nổi.
+
+**Gửi dữ liệu lên Google Apps Script (mọi luồng):** không đặt tên trường là `sid` hay `c`, Google trả lỗi 400 trước khi mã .gs chạy. Viết máy chủ giả mới thì gọi `scripts/ten-cam.js`.

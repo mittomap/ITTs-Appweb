@@ -17,8 +17,8 @@ const sb = { PropertiesService: { getScriptProperties: () => ({ getProperty: (k)
   Utilities: { Charset: { UTF_8: 1 }, DigestAlgorithm: { SHA_256: 1 }, sleep() {}, getUuid: () => crypto.randomUUID(), formatDate: (d) => new Date(d).toISOString(),
     computeDigest: (a, v) => [...crypto.createHash('sha256').update(v).digest()].map((b) => (b > 127 ? b - 256 : b)) }, UrlFetchApp: { fetch() { throw new Error('không gọi mạng'); } } };
 vm.createContext(sb); ['mentor.gs', 'afi.gs', 'bai.gs'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(__dirname, 'apps-script', f), 'utf8'), sb));
-const gas = (p) => { try { return sb.mentorRoute({ parameter: p }).s; } catch (e) { return JSON.stringify({ ok: false, error: String(e.message) }); } };
-const api = (act, p) => { const o = { action: 'mentor_bai_' + act }; Object.keys(p || {}).forEach((k) => { o[k] = typeof p[k] === 'object' ? JSON.stringify(p[k]) : String(p[k]); }); return JSON.parse(gas(o)); };
+const gas = (p) => { try { const cam = require('./ten-cam.js')(p); if (cam) throw new Error('Google từ chối tên trường ' + cam); return sb.mentorRoute({ parameter: p }).s; } catch (e) { return JSON.stringify({ ok: false, error: String(e.message) }); } };
+const api = (act, p) => { const o = { action: 'mentor_bai_' + act }; Object.keys(p || {}).forEach((k) => { o[k === 'sid' ? 'bsid' : k] = typeof p[k] === 'object' ? JSON.stringify(p[k]) : String(p[k]); }); return JSON.parse(gas(o)); };
 const U1 = 'a'.repeat(32), U2 = 'b'.repeat(32), T = { sid: 't45s1', cid: 'toeic-450', bt: 'Buổi 1', tid: 't1', tt: 'Viết 5 câu' };
 const wipe = () => { Object.keys(sheets).forEach((k) => delete sheets[k]); Object.keys(cache).forEach((k) => delete cache[k]); };
 
