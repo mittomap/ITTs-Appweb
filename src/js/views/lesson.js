@@ -254,6 +254,7 @@
       if (q.kind === 'passage') { const n = cauTrong(q).length; return n ? UT('lsLeft', 'Còn {n} câu chưa làm').replace('{n}', n) : ''; }
       if (q.kind === 'seq' || (q.kind === 'order' && q.bank && !(q.dist || []).length)) { const n = q.kind === 'seq' ? q.items.length - (QX().sel || []).length : q.bank.length - G.sel.length; return n ? UT('lsCanXep', 'Còn {n} mảnh chưa xếp').replace('{n}', n) : ''; }
       if (canCheck(q)) return '';
+      if (['fill', 'dd'].includes(q.kind)) { const n = (q.blanks || []).filter((b, i) => String((QX().vals || [])[i] == null ? '' : QX().vals[i]).trim() === '').length; if (n) return UT('lsCanDien', 'Còn {n} ô chưa điền').replace('{n}', n); }
       if (q.kind === 'cards') return UT('lsCanLat', 'Còn {n} thẻ chưa lật').replace('{n}', q.items.length - G.flipped.length);
       if (q.kind === 'write') return UT('lsCanViet', 'Viết từ {n} từ là nộp được').replace('{n}', wMin(q));
       if (q.kind === 'speak' || q.kind === 'pic') return UT('lsCanNoi', 'Bấm ghi âm và nói để xem bài mẫu');

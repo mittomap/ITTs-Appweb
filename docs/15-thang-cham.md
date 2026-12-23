@@ -64,6 +64,10 @@ Tốc độ đo bằng máy (`node scripts/toc-do.js`: máy chậm 4 lần, mạ
 | 8, web | `dd1b715` | 8 | 7,5 | 7,5 | 7 | 8 | 7 | 7,5 | | | 7 |
 | 8, quản trị | cùng lúc | 7,5 | 7 | | 7 | 7,5 | 6 | | | | |
 | 8, Cổng Mentor | cùng lúc | 8,5 | 7 | | 7,5 | 8 | 7 | | | | |
+| 9, app (10:40 sáng 23/12) | `18aaacc3` | 8,5 | 8 | 8 | 7,5 | 8 | 6,5 | 7,5 | | 7,5 | 8 |
+| 9, web | cùng lúc | 8,5 | 8 | 8 | 8 | 8,5 | 7,5 | 8,5 | | | 8 |
+| 9, quản trị | cùng lúc | 7,5 | 7 | | 8 | 7,5 | 6 | | | | |
+| 9, Cổng Mentor | cùng lúc | 8,5 | 7,5 | | 8 | 8 | 7,5 | | | | |
 
 Ô trống: vòng đó không chấm. Vòng 3 đến 5, web, quản trị, Cổng Mentor và mục Đẹp của app chỉ có một người chấm, nên số này yếu hơn các ô có hai người. Phần lớn lỗi mỗi vòng là lỗi mới vì người mới đi đường mới; vài lỗi sửa chưa hết nên bị nêu lại (lời khuyên 90% ở bài kiểm tra đầu khóa, tên gọi học thử, tên chặng ở quản trị).
 

@@ -83,7 +83,7 @@
       document.removeEventListener('input', onIn); document.removeEventListener('click', guard, true);
       if (!x.skill && !x.part) skill = skillOf(text); /* mở từ trang Hỏi Mentor: đoán kỹ năng theo câu hỏi, không gắn đại */
       const q = { skill, text: text.trim(), files: [], ctx, from: ctx.where || ctx.q ? 'lesson' : 'text' };
-      if (v === 'send') sendAsk(q, trial, T('tAsked', { next: A.mq.nextTxt() }));
+      if (v === 'send') sendAsk(q, trial, T('tAsked', { next: A.mq.askTxt() }));
       else if (v === 'zoom') pendFirst().then((go) => { if (!go) return; const r = A.mq.join(q); if (r.err) A.toast(r.err, 'err'); else { A.loc.hash = '#/hoi-mentor'; A.mq.sent().then((ok) => (ok ? A.toast(T('tQueued'), 'ok') : notSent(q))); } });
       else if (v === 'start') A.startMentor();
       else if (v === 'shop') { try { sessionStorage.setItem(DK, JSON.stringify({ skill, text: (ctx.where ? ctx.where + (ctx.q ? ': ' + ctx.q : '') + '\n' : '') + text.trim(), files: [] })); } catch (e) { /* bỏ qua */ } A.showShop('mentor'); }
@@ -333,7 +333,7 @@
 
     /* ---------- Tin nhắn hỏi Mentor và các lượt đã gặp ---------- */
     const history = (d) => {
-      const asks = d.asks.filter((a) => a.me).map((a) => ({ t: a.at, h: `<li class="mq-h"><div class="row"><span class="tag t-blu">${esc(a.skill || 'Câu hỏi')}</span>${a.status === 'ans' ? `<span class="tag t-grn">${H('sAns')}</span>` : a.status === 'off' ? `<span class="tag t-gray">${H('sOff')}</span>` : `<span class="tag t-amb">${H('sNew')}</span>${A.mq.askLate(a) ? '' : `<small class="muted mq-hm">${H('aWhen', { next: A.mq.nextTxt() })}</small>`}`}<small class="muted mq-hm">${[H('hSent', { time: when(a.at) }), a.from === 'queue' ? H('hFromQ') : a.from === 'note' ? H('hFromNote') : a.from === 'tutor' ? H('hFromTutor') : a.trial ? H('hTrial') : ''].filter(Boolean).join(' · ')}</small></div>
+      const asks = d.asks.filter((a) => a.me).map((a) => ({ t: a.at, h: `<li class="mq-h"><div class="row"><span class="tag t-blu">${esc(a.skill || 'Câu hỏi')}</span>${a.status === 'ans' ? `<span class="tag t-grn">${H('sAns')}</span>` : a.status === 'off' ? `<span class="tag t-gray">${H('sOff')}</span>` : `<span class="tag t-amb">${H('sNew')}</span>${A.mq.askLate(a) ? '' : `<small class="muted mq-hm">${H('aWhen', { next: A.mq.askTxt(a.at) })}</small>`}`}<small class="muted mq-hm">${[H('hSent', { time: when(a.at) }), a.from === 'queue' ? H('hFromQ') : a.from === 'note' ? H('hFromNote') : a.from === 'tutor' ? H('hFromTutor') : a.trial ? H('hTrial') : ''].filter(Boolean).join(' · ')}</small></div>
         ${A.mq.ctxHTML(a.ctx)}<p>${esc(a.text)}</p>${files(a.files)}${A.mq.threadHTML(a)}
         ${A.mq.askLate(a) ? `<div class="mq-tre"><p>${esc(A.uiTx('mqLate'))}</p>${A.zaloNo && A.zaloNo() ? `<button type="button" class="btn btn-sm b-o" data-mqtre>${esc(A.uiTx('hbZalo'))}</button>` : ''}</div>` : ''}${a.status === 'new' ? `<div class="row mq-hacts"><button class="btn btn-sm b-o" data-mqk="edit|${esc(a.id)}">${icon.pen(15)} ${H('bEdit')}</button><button class="btn btn-sm b-o" data-mqk="add|${esc(a.id)}">${icon.plus ? icon.plus(15) : ''} ${H('bAdd')}</button><button class="btn btn-sm b-o" data-mqk="off|${esc(a.id)}">${icon.x(15)} ${H('bOff')}</button></div>`
           : a.status === 'ans' ? `<div class="row mq-hacts"><button class="btn btn-sm b-o" data-mqk="more|${esc(a.id)}">${icon.chat(15)} ${H('bMore')}</button></div>` : ''}</li>` }));
@@ -483,7 +483,7 @@
           const q = { skill: F.skill || T('skillAny'), text: F.text.trim() || T('noText'), files: F.files.slice(), want: F.want || '' };
           const clear = () => { F.skill = ''; F.text = ''; F.files = []; askOpen = false; keep(F); };
           if (a === 'saveEdit') { if (e) A.mq.edit(e.id, q); editing = false; A.toast(T('tSaved'), 'ok'); }
-          else if (a === 'ask') { const trial = !A.mq.right().text; if (trial && A.mq.freeLeft() <= 0) { err = T('aFreeOut'); return true; } sendAsk(q, trial, T('tAsked', { next: A.mq.nextTxt() })); }
+          else if (a === 'ask') { const trial = !A.mq.right().text; if (trial && A.mq.freeLeft() <= 0) { err = T('aFreeOut'); return true; } sendAsk(q, trial, T('tAsked', { next: A.mq.askTxt() })); }
           else { devFirst().then((ok) => (ok ? pendFirst() : false)).then((go) => { if (!go) { A.rerenderView(); return; } const r = A.mq.join(q); if (r.err) err = r.err; else { clear(); A.mq.sent().then((ok) => (ok ? A.toast(T('tQueued'), 'ok') : notSent(q))); } A.rerenderView(); if (!r.err) veDau(); }); return; }
           clear(); return true;
         }

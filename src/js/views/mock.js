@@ -92,7 +92,7 @@
     const fresh = () => ({ fl: {}, sec: -1, left: SECS.map((s) => s.mins * 60), pL: {}, pR: {}, played: {}, texts: ['', ''], tab: 0, st: 0, self: {}, at: null, tm: tmBlank() });
     let D = load(id) || fresh(); D.tm = D.tm || tmBlank(); D.fl = D.fl || {};
     /* Khung xem trước của trình soạn: mở thẳng kỹ năng / phần đang soạn */
-    if (A.PV && A.PV.mock && A.PV.mock.id === id) { D = fresh(); D.sec = A.PV.mock.sec; D.tab = A.PV.mock.tab || 0; D.st = A.PV.mock.st || 0; } let root, tick = null, run = null, playing = null, sp = null, sure = false;
+    if (A.PV && A.PV.mock && A.PV.mock.id === id) { D = fresh(); D.sec = A.PV.mock.sec; D.tab = A.PV.mock.tab || 0; D.st = A.PV.mock.st || 0; } let root, tick = null, run = null, playing = null, sp = null;
     const save = () => { try { localStorage.setItem(KEY(id), JSON.stringify(D)); } catch (e) { /* bỏ qua */ } };
     /* Thời gian đã dùng của phần đang thi (theo đồng hồ làm bài); cộng dồn thời gian cho bài đọc / task viết đang mở */
     const el = (s) => SECS[s].mins * 60 - D.left[s];
@@ -148,14 +148,14 @@
     }
     function foot(name, items, picks, more) {
       const n = Object.keys(picks).length;
-      return `<div class="mk-foot"><span class="muted">Đã làm ${n}/${items.length} câu</span><button class="btn ${more && !sure ? 'b-q' : 'b-r'}" data-act="submitsec">${sure ? `Còn ${items.length - n} câu chưa làm. Bấm lần nữa để nộp` : 'Nộp bài ' + name}</button>${more ? '<button class="btn b-r" data-act="nexttab">Phần tiếp ›</button>' : ''}</div>`;
+      return `<div class="mk-foot"><span class="muted">Đã làm ${n}/${items.length} câu</span><button class="btn ${more ? 'b-q' : 'b-r'}" data-act="submitsec">Nộp bài ${name}</button>${more ? '<button class="btn b-r" data-act="nexttab">Phần tiếp ›</button>' : ''}</div>`;
     }
     function writing(done) {
       const t = D.tab || 0, W = T.W[t], n = A.words(D.texts[t]);
-      const tabs = `<div class="mk-tabs">${T.W.map((w, i) => `<button data-tab="${i}" aria-pressed="${t === i}">${w.task} · ${w.min}+ từ (${A.words(D.texts[i])} từ)</button>`).join('')}</div>`;
+      const tabs = `<div class="mk-tabs">${T.W.map((w, i) => `<button data-tab="${i}" aria-pressed="${t === i}">${w.task} · ${w.min}+ từ (<span data-wn="${i}">${A.words(D.texts[i])}</span> từ)</button>`).join('')}</div>`;
       return `<div class="stack">${tabs}<div class="exam ex-write"><div class="stack"><div class="card pad stack"><div class="eyebrow">${W.task} · gợi ý ${W.mins} phút · chiếm ${t ? '2/3' : '1/3'} điểm Viết</div><p style="font-size:17px;line-height:1.6">${esc(W.prompt)}</p></div>
         <label for="essay" class="vh">Bài viết</label><textarea id="essay" class="write" style="min-height:340px" placeholder="Bắt đầu viết…" ${done ? 'disabled' : ''}>${esc(D.texts[t])}</textarea>
-        <div class="row"><span class="wc ${n >= W.min ? 'ok' : ''}" id="wc">${n} / ${W.min} từ</span>${done ? '' : `<span class="row" style="gap:8px">${t === 0 ? '<button class="btn b-o" data-act="nexttab">Task 2 ›</button>' : ''}<button class="btn b-r" data-act="submitsec">${sure ? `${T.W.map((w, i) => (A.words(D.texts[i]) < w.min ? `${w.task} mới có ${A.words(D.texts[i])}/${w.min} từ. ` : '')).join('')}Bấm lần nữa để nộp` : 'Nộp bài Viết'}</button></span>`}</div></div>
+        <div class="row"><span class="wc ${n >= W.min ? 'ok' : ''}" id="wc">${n} / ${W.min} từ</span>${done ? '' : `<span class="row" style="gap:8px">${t === 0 ? '<button class="btn b-o" data-act="nexttab">Task 2 ›</button>' : ''}<button class="btn b-r" data-act="submitsec">Nộp bài Viết</button></span>`}</div></div>
         <div class="stack sticky"><div class="card pad stack"><b>Tiêu chí chấm</b><ul class="mk-ul">${W.checks.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div>${done ? `<div class="card pad stack"><b>Bài mẫu / dàn ý</b><p style="white-space:pre-line;font-size:15px;line-height:1.7">${esc(W.sample)}</p></div>` : '<div class="card pad muted" style="font-size:14px">Bài mẫu hiện sau khi nộp toàn bộ bài thi.</div>'}</div></div></div>`;
     }
     function speaking() {
@@ -189,7 +189,7 @@
       const pick = (k) => `<select class="mk-sel" data-self="${k}" aria-label="Tự chấm ${k === 'W' ? 'Viết' : 'Nói'}"><option value="">Tự chấm…</option>${Array.from({ length: 21 }, (x, i) => i / 2).map((v) => `<option value="${v}" ${D.self[k] === v ? 'selected' : ''}>${v.toFixed(1).replace('.', ',')}</option>`).join('')}</select>`;
       const box = (name, k, v, sub) => { const m = A.skillMeta[k]; return `<div class="mk-sc"><span class="ico" style="background:${m.tint};color:${m.color}">${icon[m.icon](18)}</span><small>${name}</small><b>${v == null ? '—' : v.toFixed(1).replace('.', ',')}</b>${sub}</div>`; };
       const rev = D.rev || 'L';
-      const grp = {}; LI.forEach((q, i) => { if (D.pL[i] !== q.a) { const k = 'Nghe Part ' + q.part; grp[k] = (grp[k] || 0) + 1; } }); RI.forEach((q, i) => { if (D.pR[i] !== q.a) { const k = 'Đọc bài ' + (q.pass + 1); grp[k] = (grp[k] || 0) + 1; } });
+      const grp = {}; LI.forEach((q, i) => { if (D.pL[i] != null && D.pL[i] !== q.a) { const k = 'Nghe Part ' + q.part; grp[k] = (grp[k] || 0) + 1; } }); RI.forEach((q, i) => { if (D.pR[i] != null && D.pR[i] !== q.a) { const k = 'Đọc bài ' + (q.pass + 1); grp[k] = (grp[k] || 0) + 1; } });
       const wk = Object.keys(grp).sort((x, y) => grp[y] - grp[x])[0], say = A.rl.say({ right: right(LI, D.pL) + right(RI, D.pR), total: LI.length + RI.length, skip: LI.length - Object.keys(D.pL).length + RI.length - Object.keys(D.pR).length, where: wk && grp[wk] > 1 ? wk : '' });
       return `<div class="stack mk-res"><section class="card pad score rl-score"><div><div class="eyebrow">Kết quả thi thử</div><div class="big">${all == null ? '…' : all.toFixed(1).replace('.', ',')}<small style="font-size:20px;color:var(--mute)">/10</small></div><p class="muted">${all == null ? 'Bạn tự chấm phần Viết và Nói để xem điểm tổng và trình độ ước tính nhé.' : (/^Chưa/.test(A.mockBand(all)) ? A.mockBand(all) : 'Ước tính ' + A.mockBand(all)) + '. Điểm tổng là trung bình 4 kỹ năng, làm tròn 0,5.'}</p>${say}</div><div class="chips" style="margin-left:auto"><button class="btn b-o" data-act="again">Thi lại</button><a class="btn b-o" href="#/thi-thu">Đề khác</a></div></section>
         ${fl}<div class="mk-scores">${box('Nghe', 'listening', L, '<small>' + right(LI, D.pL) + '/' + LI.length + ' câu đúng</small>')}${box('Đọc', 'reading', R, '<small>' + right(RI, D.pR) + '/' + RI.length + ' câu đúng</small>')}${box('Viết', 'writing', W, pick('W'))}${box('Nói', 'speaking', S, pick('S'))}</div>
@@ -217,7 +217,7 @@
       } });
     }
     function nextSec() {
-      stop(); acct(); sure = false; D.sec++; D.tab = 0; D.tm.mk = 0;
+      stop(); acct(); D.sec++; D.tab = 0; D.tm.mk = 0;
       if (D.sec === 4) finish();
       save(); draw(false); scrollTo({ top: 0 }); startTimer();
     }
@@ -243,7 +243,7 @@
       const s = T.S[D.st];
       const run = (phase, secs) => {
         if (sp && sp.t) clearInterval(sp.t);
-        if (phase === 'speak') A.ghi.start(gk(D.st)); else A.ghi.stop();
+        if (phase === 'speak') { (D.noi = D.noi || {})[D.st] = 1; save(); A.ghi.start(gk(D.st)); } else A.ghi.stop();
         sp = { phase, time: secs, t: setInterval(() => {
           sp.time--; const el = document.getElementById('sclock');
           if (sp.time <= 0) { clearInterval(sp.t); if (sp.phase === 'prep') run('speak', s.lim); else { sp = { phase: 'end', time: 0 }; A.ghi.stop(() => root && draw()); } draw(); return; }
@@ -266,11 +266,11 @@
         const d = b.dataset;
         if (d.flag && D.sec < 4) { if (D.fl[d.flag]) delete D.fl[d.flag]; else D.fl[d.flag] = 1; save(); draw(); return; }
         if (d.act === 'start') { D.sec = 0; D.tab = 0; save(); draw(false); scrollTo({ top: 0 }); startTimer(); return; }
-        if (d.l && D.sec === 0) { const [i, k] = d.l.split(':').map(Number); A.tm.pick(D.tm.L, i, k, D.pL[i], el(0)); D.pL[i] = k; sure = false; save(); }
-        else if (d.r && D.sec === 1) { const [i, k] = d.r.split(':').map(Number); A.tm.pick(D.tm.R, i, k, D.pR[i], el(1)); D.pR[i] = k; sure = false; save(); }
+        if (d.l && D.sec === 0) { const [i, k] = d.l.split(':').map(Number); A.tm.pick(D.tm.L, i, k, D.pL[i], el(0)); D.pL[i] = k; save(); }
+        else if (d.r && D.sec === 1) { const [i, k] = d.r.split(':').map(Number); A.tm.pick(D.tm.R, i, k, D.pR[i], el(1)); D.pR[i] = k; save(); }
         else if (d.lgo != null) { const i = +d.lgo; D.tab = LI[i].part - 1; draw(); const el = root.querySelector(`[data-l^="${i}:"]`); if (el) el.closest('.eq, .mk-sub').scrollIntoView({ block: 'center' }); return; }
         else if (d.rgo != null) { const i = +d.rgo; if (RI[i].pass !== (D.tab || 0)) acct(); D.tab = RI[i].pass; draw(); const el = document.getElementById('rq' + i); if (el) el.scrollIntoView({ block: 'center' }); return; }
-        else if (d.tab != null) { if (D.sec < 4) acct(); D.tab = +d.tab; sure = false; save(); draw(false); scrollTo({ top: 0 }); return; }
+        else if (d.tab != null) { if (D.sec < 4) acct(); D.tab = +d.tab; save(); draw(false); scrollTo({ top: 0 }); return; }
         else if (d.rev) { D.rev = d.rev; D.tab = 0; save(); }
         else if (d.act === 'nexttab') { acct(); D.tab = (D.tab || 0) + 1; save(); draw(false); scrollTo({ top: 0 }); return; }
         else if (d.play) {
@@ -280,10 +280,11 @@
         }
         else if (d.act === 'submitsec') {
           const miss = D.sec === 0 ? LI.length - Object.keys(D.pL).length : D.sec === 1 ? RI.length - Object.keys(D.pR).length : 1;
-          if (!sure && miss > 0) { const L = D.sec === 0 ? LI : D.sec === 1 ? RI : null; if (L) { const sec0 = D.sec, ds = L.map((x, i) => i).filter((i) => !(i in (D.sec ? D.pR : D.pL))).map((i) => i + 1); A.hoiTrong(ds, A.uiTx('lsTrongNop')).then((v) => { if (v && root && D.sec === sec0) nextSec(); }); return; } sure = true; draw(); return; }
+          if (miss > 0) { const L = D.sec === 0 ? LI : D.sec === 1 ? RI : null; if (L) { const sec0 = D.sec, ds = L.map((x, i) => i).filter((i) => !(i in (D.sec ? D.pR : D.pL))).map((i) => i + 1); A.hoiTrong(ds, A.uiTx('lsTrongNop')).then((v) => { if (v && root && D.sec === sec0) nextSec(); }); return; } const sec1 = D.sec; A.hoiNop('Viết', T.W.map((w, i) => [w, A.words(D.texts[i])]).filter((x) => x[1] < x[0].min).map((x) => A.uiTx('nopViet', { ten: x[0].task, n: x[1], min: x[0].min }))).then((v) => { if (v && root && D.sec === sec1) nextSec(); }); return; }
           return nextSec();
         }
         else if (d.act === 'spk') return spk();
+        else if (d.act === 'snext' && D.st === T.S.length - 1) { const sec1 = D.sec, con = T.S.filter((x, i) => !(D.noi || {})[i]).length; if (sp && sp.t && sp.phase === 'speak') spk(); A.hoiNop('Nói', con ? [A.uiTx('nopNoi', { n: con })] : []).then((v) => { if (!v || !root || D.sec !== sec1) return; A.ghi.stop(); if (sp && sp.t) clearInterval(sp.t); sp = null; nextSec(); }); return; }
         else if (d.act === 'snext') { A.ghi.stop(); if (sp && sp.t) clearInterval(sp.t); sp = null; if (D.st < T.S.length - 1) { D.st++; save(); } else return nextSec(); }
         else if (d.act === 'again') { stop(); D = fresh(); save(); draw(false); scrollTo({ top: 0 }); return; }
         else return;
@@ -291,7 +292,7 @@
       },
       onChange(e) { const k = e.target.dataset && e.target.dataset.self; if (k) { D.self[k] = e.target.value === '' ? undefined : +e.target.value; dongBoDiem(); save(); draw(); } },
       onInput(e) {
-        if (e.target.id === 'essay' && D.sec === 2) { const t = D.tab || 0; D.texts[t] = e.target.value; sure = false; save(); const n = A.words(D.texts[t]), wc = document.getElementById('wc'); if (wc) { wc.textContent = n + ' / ' + T.W[t].min + ' từ'; wc.classList.toggle('ok', n >= T.W[t].min); } }
+        if (e.target.id === 'essay' && D.sec === 2) { const t = D.tab || 0; D.texts[t] = e.target.value; save(); const n = A.words(D.texts[t]), wc = document.getElementById('wc'); const wn = root.querySelector(`[data-wn="${t}"]`); if (wn) wn.textContent = n; if (wc) { wc.textContent = n + ' / ' + T.W[t].min + ' từ'; wc.classList.toggle('ok', n >= T.W[t].min); } }
       }
     };
   };

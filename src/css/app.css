@@ -4972,3 +4972,7 @@ p.ls-ans0{font-size:14px;text-decoration:none}
   .hz:not(.hz-r) .hz-t{padding-right:84px}
   .hz:not(.hz-r) .hz-k{padding-right:88px}
 }}
+
+/* Màn thanh toán trên điện thoại: thanh Tổng + nút trả tiền đứng một mình, cất thanh trang dưới đáy (nút lùi ở đầu trang) */
+@media (max-width:1023px){.shell:has(.co-bar) .tabbar{display:none}.shell:has(.co-bar){--tabh:0px}}
+@media (max-width:759px){.hist b small{white-space:normal}}
