@@ -20,7 +20,7 @@ const sb = { Date: D2, PropertiesService: { getScriptProperties: () => ({ getPro
   Utilities: { Charset: { UTF_8: 1 }, DigestAlgorithm: { SHA_256: 1 }, sleep() {}, getUuid: () => crypto.randomUUID(), formatDate: (d) => new Date(d).toISOString(),
     computeDigest: (a, v) => [...crypto.createHash('sha256').update(v).digest()].map((b) => (b > 127 ? b - 256 : b)) }, UrlFetchApp: { fetch(u, o) { gui.push({ u, p: o.payload }); return { getContentText: () => JSON.stringify(tra(o.payload)) }; } } };
 vm.createContext(sb); ['mentor.gs', 'afi.gs'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(__dirname, 'apps-script', f), 'utf8'), sb));
-const goiCu = (p) => { try { return JSON.parse(sb.mentorRoute({ parameter: p }).s); } catch (e) { return { ok: false, error: String(e.message) }; } };
+const goiCu = (p) => { try { const cam = require('./ten-cam.js')(p); if (cam) throw new Error('Google từ chối tên trường ' + cam); return JSON.parse(sb.mentorRoute({ parameter: p }).s); } catch (e) { return { ok: false, error: String(e.message) }; } };
 
 const chuyen = () => {
   const put = (n, w, L) => { sheets[n] = mkSheet(n); sheets[n].rows.push(Array(w).fill('đầu')); L.forEach((x) => sheets[n].rows.push(Array(w - 1).fill('x').concat(typeof x === 'string' ? x : JSON.stringify(x)))); };

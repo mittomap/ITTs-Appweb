@@ -12,7 +12,7 @@
   /* Trả { ok, ... } hoặc { ok: false, error }. 'net': mất mạng, 'old': máy chủ chưa có bai.gs */
   const send = (act, p) => {
     const u = api(); if (!u) return Promise.resolve({ ok: false, error: 'old' });
-    const body = new URLSearchParams({ action: 'mentor_bai_' + act }); Object.keys(p || {}).forEach((k) => { const v = p[k]; if (v != null) body.set(k, typeof v === 'object' ? JSON.stringify(v) : String(v)); });
+    const body = new URLSearchParams({ action: 'mentor_bai_' + act }); Object.keys(p || {}).forEach((k) => { const v = p[k]; if (v != null) body.set(k === 'sid' ? 'bsid' : k, typeof v === 'object' ? JSON.stringify(v) : String(v)); }); /* Google Apps Script giữ riêng hai tên sid và c, gửi lên là trả lỗi 400: mã bài học phải gửi bằng tên bsid */
     const ac = window.AbortController ? new AbortController() : null, tm = setTimeout(() => ac && ac.abort(), 45000);
     return fetch(u, { method: 'POST', body, signal: ac ? ac.signal : undefined }).then((r) => r.json())
       .then((r) => (!r || typeof r !== 'object' ? { ok: false, error: 'net' } : !r.ok && r.error === 'action' ? { ok: false, error: 'old' } : r))

@@ -89,7 +89,7 @@ function bnRun(p) {
     bnSave(x); return { ok: true, x: bnOut(x, true) };
   }
   if (!owner) return bnErr('uid');
-  var sid = bnKey(p.sid), cid = bnKey(p.cid), tid = bnKey(p.tid); if (!sid || !tid) return bnErr('Thiếu mã buổi hoặc mã bài.');
+  var sid = bnKey(p.bsid || p.sid), cid = bnKey(p.cid), tid = bnKey(p.tid); if (!sid || !tid) return bnErr('Thiếu mã buổi hoặc mã bài.');
   if (bnFlood(owner)) return bnErr('Bạn thao tác hơi nhiều lần. Thử lại sau vài giờ nhé.');
   bnClean(now);
   var base = { owner: owner, name: bnStr(p.name, 60) || 'Học viên', cid: cid, sid: sid, bt: bnStr(p.bt, 120), tid: tid, tt: bnStr(p.tt, 160), at: now }; if (p.demo === '1') base.demo = 1; /* tài khoản mẫu */

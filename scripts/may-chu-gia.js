@@ -20,7 +20,7 @@ module.exports = (them = {}) => {
       computeHmacSha256Signature: (v, k) => byte(crypto.createHmac('sha256', k).update(v).digest()), computeDigest: (a, v) => byte(crypto.createHash('sha256').update(v).digest()) },
     UrlFetchApp: { fetch() { throw new Error('không gọi mạng'); } } };
   vm.createContext(sb); ['mentor.gs', 'afi.gs', 'bai.gs', 'order.gs', 'hoi.gs', 'tk.gs'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(__dirname, 'apps-script', f), 'utf8'), sb));
-  const gas = (p) => { try { return sb.mentorRoute({ parameter: p }).s; } catch (e) { return JSON.stringify({ ok: false, error: String(e.message) }); } };
+  const gas = (p) => { try { const cam = require('./ten-cam.js')(p); if (cam) throw new Error('Google từ chối tên trường ' + cam); return sb.mentorRoute({ parameter: p }).s; } catch (e) { return JSON.stringify({ ok: false, error: String(e.message) }); } };
   /* Có sẵn một Mentor: token dùng thử mentor-12345 vào được cổng */
   gas({ action: 'mentor_teamset', key: KEY, team: JSON.stringify([{ id: 'm1', name: 'Mentor Thử', on: true, rooms: [], shifts: [] }]), codes: JSON.stringify({ m1: 'MT-THU-TEST-0001' }) });
   let cid = ''; const web = require('./web-tai-tro-gia')(); /* mã tài trợ nằm ở máy chủ web: may.web */
