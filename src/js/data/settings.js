@@ -18,7 +18,7 @@
     demoNames: 'Nguyễn Minh Anh, Trần Gia Huy, Lê Thảo Vy, Phạm Quốc Bảo, Võ Ngọc Hân, Đặng Khánh Linh, Hoàng Đức Minh, Bùi Thu Trang, Ngô Tuấn Kiệt, Đỗ Bảo Ngọc, Huỳnh Anh Thư, Phan Nhật Nam',
     selling: false, /* Đang bán thật (admin › Tổng quan › Sẵn sàng mở bán, đọc bằng A.selling()): bỏ thanh toán mô phỏng, nút điền mẫu, tài khoản mẫu, mã giảm 100% */
     goalPct: false, /* trang chọn lộ trình (học viên): hiện số % khả năng đạt, "+X%" ở các phần thêm. Tắt từ vòng chấm 1 (22/12/2026): chưa làm bài nào đã thấy 82%, dễ đọc như hứa đỗ */
-    demoAll: true, /* tài khoản mẫu (demo, admin, xem thử) sở hữu đủ mọi chặng của mọi kỳ thi, còn hạn (anh 22/12/2026: "cho tài khoản demo sở hữu đủ khoá học để có thể xem demo"); tắt để xem như học viên chỉ có VSTEP B1, B2 */
+    demoAll: true, /* tài khoản mẫu (demo, admin, xem thử) sở hữu đủ mọi chặng của mọi kỳ thi, còn hạn (anh 22/12/2026: "cho tài khoản demo sở hữu đủ khoá học để có thể xem demo"); tắt để xem như học viên chỉ có VSTEP B1, B2. Từ 23/12/2026 tài khoản demo tự chọn kỳ thi đang sở hữu (A.demoOwn, popup sau đăng nhập, Hồ sơ), công tắc này chỉ còn cho admin, dùng thử */
     demoAccount: true, /* dữ liệu mẫu đầy đủ, tự làm mới mỗi ngày (src/js/demo.js), CHỈ cho tài khoản demo / admin (từ 18/12/2026, auth.js); khách và tài khoản mới không bao giờ thấy. Tắt khi chạy thật */
     xp: { right: 10, combo: 5, session: 20, practiceQ: 5, practiceSubmit: 20, drillWrong: 1, drillBonus: 10, mockQ: 3, mockDone: 40 },
     /* Nhà tiên tri (thẻ Việc hôm nay ở Trang chủ): trọng số từng yếu tố khi tính tỷ lệ đậu, số bài có chấm điểm tối thiểu, các mốc đổi câu thoại */
@@ -755,6 +755,11 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     coPaidToast: 'App đã ghi nhận. Khi trung tâm xác nhận đã nhận tiền, khóa học sẽ tự mở.',
     coPaidLess: 'Đơn {ma} đã được xác nhận, nhưng số tiền không khớp với đơn trên máy này. Bạn liên hệ trung tâm và gửi kèm mã đơn để được mở khóa.',
     moOne: 'cho 1 tháng',
+    /* Tài khoản demo tự chọn khóa đang sở hữu (demo.js, anh 23/12/2026): popup sau khi đăng nhập demo, dòng trong Hồ sơ */
+    demoOwnT: 'Tài khoản demo có khóa nào?', demoOwnS: 'Tích kỳ thi muốn xem. Không tích gì là tài khoản mới, chưa mua khóa. Mỗi lần đổi, app tạo lại dữ liệu mẫu, phần bạn vừa bấm thử sẽ mất.',
+    demoOwnVSTEP: 'Học 12 ngày liền, có câu sai, đề luyện, hồ sơ thi, Mentor', demoOwnAPTIS: 'Mới bắt đầu, học được 2 buổi', demoOwnTOEIC: 'Bài video tương tác, mới học 1 buổi',
+    demoOwnGo: 'Xem app', demoOwnNew: 'Xem như tài khoản mới', demoOwnRow: 'Khóa của tài khoản demo', demoOwnNone: 'Chưa mua khóa nào', demoOwnEdit: 'Đổi',
+    logoutDone: 'Bạn đã đăng xuất. Đăng nhập lại bằng nút ở góc trên.',
     cdMonthBtn: 'Chọn lộ trình',
     stageOpen: 'Đang mở', stageSoon: 'Đang soạn bài', homeMine: 'Chặng đang học',
     cdMonthK: 'Học cả lộ trình {kythi}, mua theo tháng',

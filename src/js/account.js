@@ -234,23 +234,26 @@
     /* Tài khoản mẫu (2 khóa đã mua) chỉ tạo khi bật "Tài khoản mẫu" trong admin › Cài đặt › Quy tắc học. Tắt thì gỡ 2 khóa mẫu, giữ khóa học viên tự mua */
     const demo = A.rule('demoAccount') !== false;
     if (!st.account || !st.account.v2) {
-      const now = d0(Date.now());
-      st.account = { v2: 1, v3: 1, items: demo ? [
-        { name: 'Khóa VSTEP B1', cid: 'vstep-b1', kind: 'Khóa học', at: +now - 157 * DAY, months: 6, price: 490000, demo: 1 },
-        { name: 'Khóa VSTEP B2', cid: 'vstep-b2', kind: 'Khóa học', at: +now - 40 * DAY, months: 6, price: 490000, demo: 1 }
-      ] : [] };
+      st.account = { v2: 1, v3: 1, items: [] }; /* khóa mẫu thêm ngay dưới theo A.demoOwn */
       store.save();
     }
     if (!st.account.v3) { st.account.v3 = 1; st.account.items.forEach((x, i) => { if (i < 2 && /^Khóa VSTEP B[12]$/.test(x.name) && !x.ext) x.demo = 1; }); store.save(); }
-    /* Tài khoản mẫu có đủ mọi kỳ thi (RULES.demoAll, anh 22/12/2026): thêm mọi chặng của lộ trình mỗi kỳ thi, mua cách đây vài tuần, còn hạn; tắt thì gỡ phần thêm (demo: 2) */
-    const all = demo && A.rule('demoAll') !== false, has = (id) => st.account.items.some((x) => x.cid === id || CID[x.name] === id);
-    if (all) { const now0 = d0(Date.now()); let k = 0, add = 0; Object.keys(A.PATHS || {}).forEach((ex) => (A.PATHS[ex] || []).forEach((id) => { const c = A.findCourse(id); k++; if (!c || has(id) || ((A.EXAMS || {})[ex] || {}).on === false) return; add++; /* kỳ thi admin đang tắt thì không thêm */
-      st.account.items.push({ name: 'Khóa ' + (c.title || id), cid: id, kind: 'Khóa học', at: +now0 - (18 + (k % 5) * 6) * DAY, months: 6, price: 0, demo: 2 }); })); if (add) store.save(); const offI = st.account.items.filter((x) => x.demo === 2 && ((A.EXAMS || {})[(A.findCourse(x.cid) || {}).exam] || {}).on === false); if (offI.length) { st.account.items = st.account.items.filter((x) => !offI.includes(x)); store.save(); } }
+    /* Khóa của tài khoản mẫu theo kỳ thi đang sở hữu (A.demoOwn, auth.js; anh 23/12/2026): tài khoản demo tự chọn trong popup / Hồ sơ, admin đủ mọi kỳ thi (RULES.demoAll).
+       VSTEP giữ 2 khóa mẫu B1 (sắp hết hạn), B2 (còn dài) = demo: 1; mỗi chặng khác của lộ trình = demo: 2, mua cách đây vài tuần. Kỳ thi không sở hữu hoặc admin đang tắt thì gỡ */
+    const own = demo && A.demoOwn ? A.demoOwn() : [], all = A.rule('demoAll') !== false, exOf = (x) => (A.findCourse(x.cid || CID[x.name]) || {}).exam;
+    const has = (id) => st.account.items.some((x) => x.cid === id || CID[x.name] === id);
+    let ch = 0;
+    const drop = st.account.items.filter((x) => x.demo && !own.includes(exOf(x)));
+    if (drop.length) { st.account.items = st.account.items.filter((x) => !drop.includes(x)); ch = 1; }
+    if (own.includes('VSTEP')) { const now1 = d0(Date.now()); [['vstep-b1', 157], ['vstep-b2', 40]].forEach(([id, n], i) => { if (has(id)) return; st.account.items.splice(i, 0, { name: 'Khóa VSTEP ' + (i ? 'B2' : 'B1'), cid: id, kind: 'Khóa học', at: +now1 - n * DAY, months: 6, price: 490000, demo: 1 }); ch = 1; }); }
+    if (all || A.auth.who === 'demo') { const now0 = d0(Date.now()); let k = 0; own.forEach((ex) => (A.PATHS[ex] || []).forEach((id) => { const c = A.findCourse(id); k++; if (!c || has(id)) return; ch = 1;
+      st.account.items.push({ name: 'Khóa ' + (c.title || id), cid: id, kind: 'Khóa học', at: +now0 - (18 + (k % 5) * 6) * DAY, months: 6, price: 0, demo: 2 }); })); }
     /* Mỗi kỳ thi của tài khoản mẫu là một lộ trình, một hạn chung như người mua thật; không bày 12 thẻ mỗi thẻ một hạn (vòng chấm 6). Tắt demoAll thì trả hai khóa mẫu đầu về như cũ (x.b0) */
     if (all) { const now1 = d0(Date.now()); let ch = 0; Object.keys(A.PATHS || {}).forEach((ex, i) => { const L = st.account.items.filter((x) => (x.demo === 1 || x.demo === 2) && !x.ext && (A.PATHS[ex] || []).includes(x.cid || CID[x.name])); if (L.length < 2 || L.every((x) => x.bundle)) return;
       L.forEach((x) => { if (x.demo === 1) x.b0 = [x.at, x.months]; Object.assign(x, { bundle: ex, at: +now1 - (42 - i * 9) * DAY, months: 6 }); if (!x.cid) x.cid = CID[x.name]; }); ch = 1; }); if (ch) store.save(); }
     else if (st.account.items.some((x) => x.b0)) { st.account.items.forEach((x) => { if (x.b0) { x.at = x.b0[0]; x.months = x.b0[1]; delete x.bundle; delete x.b0; } }); store.save(); }
-    if (all) { /* đã thêm ở trên */ } else if (st.account.items.some((x) => x.demo === 2)) { st.account.items = st.account.items.filter((x) => x.demo !== 2); store.save(); }
+    if (all) { /* đã thêm ở trên */ } else if (st.account.items.some((x) => x.demo === 2)) { st.account.items = st.account.items.filter((x) => x.demo !== 2); ch = 1; }
+    if (ch) store.save();
     if (!demo && st.account.items.some((x) => x.demo)) { st.account.items = st.account.items.filter((x) => !x.demo); store.save(); }
     const now = d0(Date.now());
     const items = st.account.items.slice().sort((a, b) => a.at - b.at).map((x) => {
@@ -294,8 +297,8 @@
   A.mentorGift = (x) => !!(x && (x.gift || (!x.price && /^Buổi Mentor định hướng/.test(x.name || ''))));
   A.mentor = () => {
     const st = store.get();
-    /* Mentor mẫu chỉ có khi bật Tài khoản mẫu; tắt thì gỡ phần mẫu, giữ phần học viên tự mua */
-    const demo = A.rule('demoAccount') !== false;
+    /* Mentor mẫu chỉ có khi bật Tài khoản mẫu và tài khoản mẫu có VSTEP (demo chọn "chưa mua khóa" thì như tài khoản mới); tắt thì gỡ phần mẫu, giữ phần học viên tự mua */
+    const demo = A.rule('demoAccount') !== false && !!(A.demoOwn && A.demoOwn().includes('VSTEP')); /* Mentor mẫu đi cùng bộ VSTEP (demo.js) */
     if (!st.mentor) { st.mentor = demo ? { buys: [{ name: 'Combo Mentor 5 buổi', n: 5, at: +d0(Date.now() - 40 * DAY), price: 540000, demo: 1 }], used: 3, usedDemo: 3 } : { buys: [], used: 0 }; store.save(); }
     if (!st.mentor.v2) { st.mentor.v2 = 1; (st.mentor.buys || []).forEach((x) => { if (x.name === 'Combo Mentor 5 buổi' && x.price === 540000 && st.mentor.usedDemo == null) { x.demo = 1; st.mentor.usedDemo = Math.min(3, st.mentor.used || 0); } }); if (st.mentor.unl && st.mentor.unl.name === 'Mentor không giới hạn 1 tháng' && st.mentor.unl.price === 500000) st.mentor.unl.demo = 1; store.save(); }
     if (demo && !st.mentor.unl && !st.mentor.unlSeeded) { st.mentor.unl = { name: 'Mentor không giới hạn 1 tháng', at: +d0(Date.now() - 14 * DAY), months: 1, price: 500000, demo: 1 }; st.mentor.unlSeeded = 1; store.save(); }
