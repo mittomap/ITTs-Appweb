@@ -119,7 +119,7 @@
   document.addEventListener('input', (e) => { if (!(e.target.dataset && 'odaq' in e.target.dataset)) return; X.q = e.target.value; if (X.q.trim() && X.f !== 'all' && X.list && !X.list.some((o) => inF(o, X.f) && hit(o, X.q)) && X.list.some((o) => hit(o, X.q))) X.f = 'all'; /* đơn nằm ở mục khác: chuyển sang Tất cả */ const pos = e.target.selectionStart; redraw(); const el = document.getElementById('oda-q'); if (el) { el.focus(); el.setSelectionRange(pos, pos); } });
   document.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('[data-oda]'); if (!b) return; const k = b.dataset.oda, id = b.dataset.id, o = X.list && X.list.find((x) => x.id === id);
-    if (k === 'reload') { X.err = ''; A.busyBtn(load(true), b); }
+    if (k === 'reload') { X.err = ''; X.q = ''; /* đơn mới về mà ô tìm còn giữ mã cũ thì không thấy */ A.busyBtn(load(true), b); }
     else if (k === 'refund') askMe('Đã hoàn tiền cho khách?', `${who(o)}<br><br>Khách đã chuyển <b>${A.money(gotOf(o))}</b>. Bạn chuyển trả xong hãy bấm. Đơn giữ lại số tiền, giờ và tên người hoàn.`, 'Đã hoàn tiền').then((ok) => ok && refund(b, o));
     else if (k === 'zalo') zalo(o);
     else if (k === 'f') { X.f = b.dataset.v; X.q = ''; /* mở từ Tổng quan thì ô tìm đang giữ mã đơn cũ: bấm lọc là xem đủ */ redraw(); }

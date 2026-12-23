@@ -149,7 +149,7 @@
     const U = A.uiTx, L = A.mhwList().filter((h) => !h.res || Date.now() - h.res.at < 3 * 864e5).slice(0, 3);
     if (!L.length) return '';
     return `<section class="card pad mhw" data-tour-at="mhw"><div class="row"><b>${icon.user ? icon.user(16) : ''} ${esc(U('hwTitle'))}</b></div><ul class="mhw-l">${L.map((h) => { const late = !h.res && h.due && h.due < A.today();
-      return `<li class="mhw-i${h.res ? ' done' : ''}"><div class="mhw-t"><b>${esc(U('hwItem', { dang: A.QTYPES[h.t].name, n: h.n }))}</b><small class="muted">${h.by ? esc(h.by) : 'Mentor'}${h.due ? ' · ' + (late ? '<span class="t-red">' : '') + esc(U('hwDue', { ngay: ddmm(h.due) })) + (late ? '</span>' : '') : ''}</small>${h.msg ? `<p class="mhw-msg">${icon.chat ? icon.chat(14) : ''}<span>${esc(U('hwMsg', { loi: h.msg }))}</span></p>` : ''}${h.res ? `<p class="mhw-res">${icon.check(14)} ${esc(U('hwDone', { r: h.res.r, n: h.res.n }))}</p>` : ''}</div><a class="btn btn-sm ${h.res ? 'b-o' : 'b-r'}" href="#/luyen-tap/bai-mentor/${encodeURIComponent(h.k)}">${esc(U(h.res ? 'hwRedo' : 'hwGo'))}</a></li>`; }).join('')}</ul></section>`;
+      return `<li class="mhw-i${h.res ? ' done' : ''}"><div class="mhw-t"><b>${esc(U('hwItem', { dang: A.QTYPES[h.t].name, n: h.n }))}</b><small class="muted">${h.by ? esc(h.by) : 'Mentor'}${h.due ? ' · ' + (late ? '<span class="t-red">' : '') + esc(U(late ? 'hwLate' : 'hwDue', { ngay: ddmm(h.due) })) + (late ? '</span>' : '') : ''}</small>${h.msg ? `<p class="mhw-msg">${icon.chat ? icon.chat(14) : ''}<span>${esc(U('hwMsg', { loi: h.msg }))}</span></p>` : ''}${h.res ? `<p class="mhw-res">${icon.check(14)} ${esc(U('hwDone', { r: h.res.r, n: h.res.n }))}</p>` : ''}</div><a class="btn btn-sm ${h.res ? 'b-o' : 'b-r'}" href="#/luyen-tap/bai-mentor/${encodeURIComponent(h.k)}">${esc(U(h.res ? 'hwRedo' : 'hwGo'))}</a></li>`; }).join('')}</ul></section>`;
   };
 
   /* Điểm mạnh, yếu theo dạng câu (trang Tiến độ; 16/12/2026 chuyển từ Luyện tập sang để danh sách đề nằm sát thanh lọc).
@@ -277,7 +277,7 @@
         if (d.act === 'begin') { started = true; t0 = performance.now(); draw(); window.scrollTo({ top: 0 }); return; }
         if (d.pk != null && pick == null) { sel = +d.pk; const y = scrollY, pv = root.querySelector('.dr .passage'), py = pv ? pv.scrollTop : 0; draw(); window.scrollTo(0, y); const p2 = root.querySelector('.dr .passage'); if (p2) p2.scrollTop = py; return; } /* chọn trước, bấm Kiểm tra mới chấm: chạm nhầm không mất câu */
         if (d.act === 'check' && pick == null && sel != null) {
-          b = root.querySelector(`[data-pk="${sel}"]`) || b; pick = sel; sel = null; A.tts.stop(); playing = false; const ok = pick === cur.q.a; res[qi] = ok;
+          b = root.querySelector(`[data-pk="${sel}"]`) || b; pick = sel; sel = null; A.tts.stop(); playing = false; const ok = pick === cur.q.a; res[qi] = ok; A.tieng(ok ? 'ok' : 'no');
           A.recordQ(cur.T, cur.i, ok, pick); store.addXP(ok ? A.xpRule('practiceQ') : A.xpRule('drillWrong'));
           if (A.pace) A.pace.after(A.pace.answer('q:' + cur.k + ':' + run + qi, ok)); xp += ok ? A.xpRule('practiceQ') : A.xpRule('drillWrong');
           /* Bài đọc đang thu gọn mà nay mở ra để thấy bằng chứng: giữ đáp án vừa bấm đứng yên trên màn (bù phần bài đọc cao thêm) */

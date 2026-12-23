@@ -40,6 +40,7 @@
     /* Video tương tác (TOEIC, src/js/views/tvideo.js) */
     demoQ: 'vb2-8:11:2', /* link #/cau-mau (gửi người khác xem, không cần đăng nhập) mở câu nào: mã buổi:phần:câu */
     spkDraft: true, spkWpm: 110, /* chỗ soạn bài trước khi nói (soan-noi.js): bật / tắt; tốc độ nói để ước lượng thời gian (từ mỗi phút) */
+    ansSound: true, ansVol: 60, /* tiếng báo đúng, sai khi chấm từng câu (tieng.js): bật / tắt; to nhỏ 0 đến 100, 0 là tắt */
     partial: true, /* Chấm từng phần: câu nhiều ý (ghép, điền bảng, sắp xếp đoạn, chọn nhiều...) mỗi ý đúng được tính điểm riêng, ở buổi học, Luyện tập, đề Tổng hợp và Thi thử. Tắt = sai một ý là cả câu sai (docs/02) */
     partialKeep: 60, /* buổi học: đúng từ bấy nhiêu % số ý thì không mất tim và có XP theo phần (60: câu 3 ý đúng 2 là giữ tim) */
     tvPass: 60, setPass: 70, /* % câu trên mạch chính trả lời đúng ngay lần đầu để tính video là đạt (câu trong đoạn giảng lại không tính) */
@@ -433,7 +434,7 @@
     ['bStart', 'Nút bắt đầu Mentor', 'Bắt đầu Mentor'],
     ['pausedMain', 'Tạm dừng: lời mời nhắn hỏi · {btn} = chữ nút hỏi trong bài', 'Phần gọi video với Mentor đang tạm dừng. Bạn vẫn nhắn hỏi được bằng cách bấm {btn} ngay trong bài học.'],
     ['qBtnS', 'Nút hỏi trong bài: chữ ngắn trên điện thoại', 'Hỏi Mentor'],
-    ['selfTitle', 'Cuối buổi học (Tự đánh giá): tiêu đề', 'Bạn còn chỗ nào chưa hiểu?'],
+    ['selfTitle', 'Cuối buổi học: tiêu đề ô hỏi Mentor', 'Bạn còn chỗ nào chưa hiểu?'],
     ['selfText', 'Cuối buổi học: lời mời hỏi · {btn} = chữ nút hỏi trong bài', 'Nếu đọc lại giải thích và làm lại câu sai mà vẫn vướng, bạn hỏi Mentor nhé. Muốn hỏi về một câu, bạn bấm {btn} ngay trên câu đó. Muốn hỏi chung về cả buổi, bạn bấm nút bên dưới.'],
     ['selfBtn', 'Cuối buổi học: nút hỏi về buổi', 'Hỏi Mentor về buổi này'],
     ['aBadge', 'Hộp hỏi nhanh: nhãn trên đầu', 'Hỏi Mentor'],
@@ -719,7 +720,7 @@
   A.UI_TEXT = {
     /* Lối đi chung: hộp Trợ giúp, hộp Thêm, Sổ câu sai, Bài thầy giao (views/hub.js) */
     /* Trang chủ, Lộ trình, Luyện nhanh (22/12/2026, người dùng thử) */
-    plTight: 'Các buổi học xếp vừa, nhưng còn ít giờ làm bài tập và thi thử.', plSave: 'Lưu lộ trình', modPageT: 'Luyện thêm một phần bạn thích', plNoDate: 'Bạn chọn ngày thi nhé', plNoGoal: 'Bạn chọn mục tiêu nhé', plFromAsk: 'Tạm tính theo câu trả lời lúc tư vấn. Có ngày thi thật thì bạn sửa lại.',
+    plTight: 'Vừa kịp với {gio} mỗi ngày. Muốn thoải mái hơn để làm đề thì học {them}.', kpMkPhan: 'Lần làm gần nhất chưa tới nửa đề nên chưa tính điểm', kpMk0: 'Chưa thi lần nào', offWait: 'Đang mất mạng. Có mạng lại là app tự vào tiếp.', oddsSoBo: 'Ước tính sơ bộ, làm một đề thi thử đủ phần để sát hơn.', plSave: 'Lưu lộ trình', modPageT: 'Luyện thêm một phần bạn thích', plNoDate: 'Bạn chọn ngày thi nhé', plNoGoal: 'Bạn chọn mục tiêu nhé', plFromAsk: 'Tạm tính theo câu trả lời lúc tư vấn. Có ngày thi thật thì bạn sửa lại.',
 gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đúng:', mqLate: 'Câu này trả lời trễ hơn đã hẹn. Bạn nhắn trung tâm để nhắc giúp nhé.', mqLateZ: 'câu hỏi gửi Mentor chưa được trả lời', hmMAnsT: 'Mentor đã trả lời bạn', hmMAnsS: '{n} câu trả lời mới, bấm để đọc', hmMLateT: 'Mentor trả lời trễ', hmMLateS: 'Bạn bấm vào để nhắn trung tâm nhắc giúp nhé', hzBack: 'Lâu rồi mới gặp. Bạn nghỉ {n} ngày, giờ làm 5 phút cho quen lại trước nhé', hzBack5: 'Luyện nhanh 5 phút', hzExpSay: 'Hết hạn mất rồi. Bài bạn đã làm mình vẫn giữ, gia hạn là học tiếp được.',
     exAskT: 'Bạn thi thế nào rồi?', exAskS: 'Bạn cho app biết để xếp việc tiếp theo cho đúng.', exOk: 'Đạt rồi', exNo: 'Chưa đạt', exOkT: 'Chúc mừng bạn!', exOkS: 'Nếu muốn học lên nữa, bạn chọn mục tiêu mới nhé.', exNoT: 'Mình học tiếp nhé', exNoS: 'Bạn đặt ngày thi mới, app xếp lại lịch từ buổi bạn đang học.',
     rdDone: 'Đã học', rdDoing: 'Đang học · {lam}/{tong} hoạt động', rdNext: 'Buổi tiếp theo', rdNew: 'Chưa học', rdOpen: 'Mở buổi', drMidT: 'Bạn đúng {r}/{n} câu', drMidS: 'Bạn đọc lại giải thích của các câu sai rồi làm thêm một lượt nhé.', drGo: 'Làm tiếp lượt đang dở',
@@ -739,7 +740,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     gtT3m: '{gia} cho 1 tháng',
     gtT3mo: 'Khi mua gói tháng',
     tabMine: 'Mục tiêu của tôi',
-    ownGoal: 'Mục tiêu {kythi} {daura}', ownGoalChg: 'Đổi mục tiêu', ownCur: 'Chặng đang học',
+    ownGoal: 'Mục tiêu {kythi} {daura}', ownGoalX: 'Mục tiêu {daura}', ownGoalChg: 'Đổi mục tiêu', ownCur: 'Chặng đang học',
     ownOn: 'Đang học',
     ownTerm: 'Học tới ngày',
     ownAll: 'Cả lộ trình',
@@ -776,7 +777,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     hwTitle: 'Bài Mentor giao',
     hwItem: '{dang} · {n} câu',
     hwBadge: '{n} bài Mentor giao chưa làm',
-    hwDue: 'Hạn {ngay}',
+    hwDue: 'Hạn {ngay}', hwLate: 'Quá hạn {ngay}',
     hwMsg: 'Lời dặn của Mentor: {loi}',
     hwGo: 'Làm bài',
     hwDone: 'Đã làm: đúng {r}/{n} câu',
@@ -826,6 +827,8 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     /* Buổi học: bài giảng dạng chữ, bộ câu hỏi, bài nói, bài viết (src/js/views/lesson.js) */
     tourMoi: 'Muốn biết Trang chủ có gì?', tourMoiB: 'Xem nhanh', histPhan: 'Chưa làm tới nửa đề, không tính vào điểm trung bình', rdoOk: 'Đúng câu này rồi', rdoNo: 'Câu này chưa đúng', rdoN: 'Đúng {dung}/{tong} câu làm lại', rdoLeft: 'Buổi này còn {n} câu sai.', rdoAll: 'Bạn đã sửa hết câu sai của buổi này.', lsSaiCon: 'Sai {sai} câu, còn {con} câu chưa làm.', boQuaT: 'Chấm câu bạn đã chọn?', boQuaX: 'Bạn đã chọn đáp án mà chưa bấm Kiểm tra.', boQuaCham: 'Chấm luôn', boQuaBo: 'Bỏ qua', coGonDoi: 'Đổi gói khác', hanCon: 'hạn học còn {n} ngày', lsSo: 'Bạn đúng {dung}/{tong} câu', lsSeeWrong: 'Xem câu sai', lsFbQ: 'Đúng {dung}/{tong}', lsFbOk: 'Đúng rồi', lsFbNo: 'Chưa đúng', lsFbDone: 'Đã làm xong', lsFbMore: 'Mở lại nhận xét', lsSc: 'Lời thoại mở khi chấm xong', lsScLock: 'Kiểm tra xong là xem được lời thoại',
     tcLv: 'Xếp bậc từ B1 đến C1', histTrang: 'Chưa làm câu nào', lsSoBo: 'Đúng {dung}/{lam} câu đã làm, còn {con} câu chưa làm', durMock: 'thêm {tuan} tuần luyện đề', heroPart: 'Bạn đang dở Phần {i}/{n}: {ten}', heroWrong: 'Còn {n} câu sai chờ làm lại', gxQLeft: 'Còn {n} câu', plAskT: 'Bạn dự định thi khoảng {ngay}', plAskS: 'App lấy từ câu trả lời lúc tư vấn. Bạn xác nhận ngày này để có việc cần làm từng ngày.', plAskBtn: 'Xác nhận ngày thi', heroNewT: 'Bắt đầu từ mục tiêu của bạn', lsTodo: 'Bạn còn {n} hoạt động chưa làm', lsTodoX: 'Bạn làm nốt để biết mình nắm phần này tới đâu nhé.', lsPartDone: 'Bạn đã làm xong phần này', lsSelfDone: 'Phần này bạn tự chấm nên app không tính câu đúng, sai.', lsNeed: 'Bạn nên làm đúng từ {pct}% rồi hãy sang phần sau. Muốn học tiếp ngay cũng được.',
+    ansSndL: 'Tiếng báo đúng, sai',
+    lsEndK: 'Cuối buổi', lsSelf: 'Tự đánh giá', lsEndSelf: 'Còn phần tự đánh giá', lsEndDone: 'Đã hoàn thành', lsEndNew: 'Sẵn sàng', lsSkipN: '{n} câu chưa làm',
     lsSesDone: 'Bạn đã hoàn thành Buổi {n}', lsHome: 'Về Trang chủ', lsToCourse: 'Xem các buổi của khóa',
     lsLeft: 'Còn {n} câu chưa làm', lsSome: 'Bạn đạt mốc rồi. Vẫn còn {n} câu sai, làm lại cho chắc nhé.', audioFail: 'Chưa mở được file nghe. Bạn kiểm tra mạng rồi bấm nghe lại nhé.', lsTheory: 'Bài giảng', lsDe: 'Đề bài', lsClock: 'Bấm giờ {n} phút', lsClockLeft: 'Còn {x}', lsClockEnd: 'Hết giờ', lsClockStop: 'Dừng bấm giờ', lsClockSay: 'Hết giờ rồi. Bạn bấm Kiểm tra để xem mình làm được bao nhiêu nhé.', lsHeartT: 'Bạn còn {x} tim', lsHeart: 'Trả lời sai, hoặc đúng dưới {p}% số câu, bạn mất 1 tim. Hết tim vẫn học tiếp được, sang câu sau tim đầy lại.', lsRich: 'Bài đọc', lsListen: 'Bài nghe', lsSet: 'Bài tập', lsSetAsk: 'Làm các câu sau.', lsReadAsk: 'Bạn đọc bài rồi trả lời các câu hỏi.', lsRead: 'Đã đọc xong', lsReadDone: 'Đọc xong bài giảng rồi!', lsPart: 'Bạn đạt mốc rồi, xem lại câu sai ở trên nhé.', lsHints: 'Gợi ý triển khai', lsNoSample: 'Bạn nghe lại phần ghi âm rồi so với tiêu chí tự chấm nhé.', lsWritePh: 'Viết bài của bạn ở đây…',
     lsSkip: 'Chưa làm', lsSkipX: 'Câu để trống tính là chưa đúng.', lsLamNot: 'Làm nốt {n} câu', lsCanXep: 'Còn {n} mảnh chưa xếp', lsReadDe: 'Đọc xong đề rồi, giờ làm nhé!', lsNghe: 'Bấm để nghe, nghe lại được nhiều lần.', lsSpeakDone: 'Xong! Bạn so với bài mẫu rồi tự chấm nhé.', lsSampleT: 'Bài mẫu', lsSqT: 'Hoạt động', lsHintLine: 'Gợi ý: {x}', lsMatchBtn: 'Còn {n} cặp chưa nối', lsMatchA: '1. Chọn một câu ở nhóm này', lsMatchB: '2. Chọn câu đi cùng ở nhóm này', lsWriteTag: 'Bài viết', qxWcDu: '{n} từ, dài hơn đề yêu cầu ({a} đến {b})', lsNote: 'Lưu ý', arChecks: 'Tự nghe lại theo từng ý', arGuide: 'Cách đọc',
@@ -969,7 +972,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     { page: 'lesson', at: 'lesson-notes', title: 'Sổ tay của buổi', text: 'Từ mới, ngữ pháp và câu sai của buổi này đều nằm ở đây để bạn ôn lại.', mood: 'ok', on: true },
     { page: 'lesson', at: 'ask-mentor', title: 'Mới: Hỏi Mentor câu này', text: 'Đọc giải thích mà vẫn chưa hiểu thì bấm nút này. App gửi Mentor câu bạn đang làm và đáp án bạn chọn.', mood: 'combo', on: true },
     { page: 'lesson', at: 'ask-mentor-self', title: 'Mới: hỏi Mentor về cả buổi', text: 'Tự đánh giá xong, nếu còn chỗ chưa chắc, bạn bấm vào đây để hỏi Mentor. App sẽ ghi sẵn buổi bạn đang học.', mood: 'hi', on: true },
-    { page: 'lesson', at: 'homework', title: 'Mới: tài liệu và bài thầy giao', text: 'Tài liệu và bài làm thêm nằm ở đây. Làm xong, bạn viết vào ô, dán link hoặc chọn ảnh rồi bấm Nộp bài.', mood: 'hi', on: true },
+    { page: 'lesson', at: 'homework', title: 'Bài tập và tài liệu của buổi', text: 'Bài thầy giao và tài liệu nằm ở đây. Làm xong, bạn viết vào ô, dán link hoặc chọn ảnh rồi bấm Nộp bài.', mood: 'hi', on: true },
     { page: 'mistakes', at: 'ws-head', title: 'Sổ câu sai của chặng', text: 'Mọi câu bạn làm sai đều ở đây, kèm đáp án và giải thích. Hàng nút bên dưới để lọc theo buổi.', mood: 'think', on: true },
     { page: 'mistakes', at: 'ws-redo', title: 'Làm lại cho tới khi đúng', text: 'Bấm Làm lại câu này, làm đúng thì câu tự chuyển sang Đã xong.', mood: 'combo', on: true },
     { page: 'mistakes', at: 'ask-mentor', title: 'Vẫn chưa hiểu thì hỏi Mentor', text: 'Bấm nút này để gửi Mentor câu bạn sai. Câu trả lời hiện ở trang Hỏi Mentor.', mood: 'hi', on: true },
