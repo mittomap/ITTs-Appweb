@@ -388,7 +388,7 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 
 - Chữ sửa trong admin (Hướng dẫn nhân sự › Sổ tay bằng ảnh › thẻ Sửa nội dung), xuất bản như nội dung khác.
 - **Ảnh không tự cập nhật.** Sau mỗi đợt đổi giao diện: `node scripts/guidebook/build.js` (cần server ở cổng 8765), kiểm dòng "không thấy", chạy smoke test, đẩy cả `huong-dan/` và `src/js/data/guidebook-shots.js`.
-- **Cảnh app trên các trang khách** (`assets/gioi-thieu/vd/*.mp4`, `.webp`) cũng không tự cập nhật: đổi màn học, lộ trình, thi thử, sổ câu sai thì chạy `node scripts/clip-khach.js` (tất cả) hoặc `node scripts/clip-khach.js be-cau` (một cảnh), cần server ở cổng 8765 và ffmpeg; xem lại ảnh chờ rồi đẩy cả `.mp4` lẫn `.webp`.
+- **Cảnh app trên các trang khách** (`assets/gioi-thieu/vd/*.mp4`, `.webp`) cũng không tự cập nhật: đổi màn học, lộ trình, thi thử, sổ câu sai thì chạy `node scripts/clip-khach.js` (tất cả) hoặc `node scripts/clip-khach.js be-cau` (một cảnh), cần server ở cổng 8765 và ffmpeg; xem lại ảnh chờ rồi đẩy cả `.mp4` lẫn `.webp`. Ảnh tĩnh ở trang Học thử: `node scripts/anh-khach.js` (tất cả) hoặc kèm tên ảnh.
 - Khi đăng artifact app/admin phải kèm `huong-dan/img/*` (ảnh dùng trong trang sổ tay).
 
 Video giới thiệu (từ 22/12/2026): bộ dựng nằm ở repo web, `video/` và `scripts/video/`, tự quay lại cảnh bị đổi mỗi đêm từ `main` của repo này. Cách thêm video, sửa cảnh: `docs/video.md` của repo web. Bộ cũ `scripts/demo-video/` đã bỏ.
