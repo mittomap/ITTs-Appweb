@@ -1529,7 +1529,7 @@ Tên theo biên bản họp 21/12/2026, anh duyệt áp dụng 23/12. Thay bộ 
 - **Tài khoản mẫu:** người xem thử đã làm bài thì hôm sau giữ nguyên (`demo0`, hàm `cu` trong demo.js). Chỉ dựng lại khi đổi khóa đang sở hữu, đổi bản dữ liệu mẫu, chưa làm gì, hoặc quá 14 ngày.
 - **Nộp thi thử còn câu trống:** cùng hộp hỏi với bài học và luyện tập (`A.hoiTrong`), không còn đổi chữ nút thành "Bấm lần nữa để nộp". Hết giờ trong lúc hộp đang mở thì chỉ nộp một lần.
 - **Tiến độ:** lần thi chưa tới nửa đề có dòng nói vì sao chưa tính (`kpMkPhan`).
-- **Lộ trình:** các bài xếp vừa thì nói "Vừa kịp", khớp lời tư vấn, và mời học thêm nếu muốn (`plTight`). Mức nào cũng chưa kịp thì vẫn có nút học nhiều hơn.
+- **Lộ trình:** cách nói kịp, vừa kịp, chưa kịp: xem mục "Kịp hay chưa kịp: một phép tính" ở cuối file. Mức nào cũng chưa kịp thì vẫn có nút học nhiều hơn.
 - **Nhà tiên tri:** chưa có đề thi thử đủ phần thì ghi là ước tính sơ bộ (`oddsSoBo`).
 - **Trang chặng:** khách đã có lộ trình thì có nút mua đúng số tháng. Nút học thử là nút chính.
 - **Lời mời xem hướng dẫn:** chỉ ở Trang chủ, rời trang là cất.
@@ -1604,3 +1604,13 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
 
 - Sang hoạt động mới, `goTop` (`views/lesson.js`) đưa thẻ câu hỏi lên dưới thanh trên cùng nếu thẻ nằm thấp hơn 30% màn. Đang ở đầu trang thì mốc này là 45%, nên máy hiện phần đầu trang cao hơn vài dòng (máy GitHub, máy phóng chữ) cũng không cuộn, mũi tên ở nguyên dưới con trỏ.
 - Kiểm: `node scripts/bam-test.js`; giả phần đầu trang cao hơn: thêm `CAO=60` (px).
+
+## Kịp hay chưa kịp: một phép tính cho mọi màn (23/12/2026)
+
+- Trước đây Tư vấn đếm tuần chẵn, Lộ trình đếm ngày, nên cùng một người mà nơi ghi "Chưa kịp", nơi ghi "Vừa kịp". Nay cùng dùng `A.goalStudy` (các ngày học thật tới trước ngày thi), `A.goalWks` (số tuần), `A.goalFit` (kịp, vừa kịp, chưa kịp) ở `goal-calc.js`, web chép theo.
+- Học viên đang học kỳ thi đó: `A.goalMine` (`plan.js`) đưa vào Tư vấn nhịp học thật, số ngày học mỗi tuần, giờ bài và đề còn lại đúng như Lộ trình. "Tối thiểu N giờ" của chương trình vẫn là số thiết kế. Khách và web không có phần này.
+- Lộ trình có bốn mức (`A.planState`): `late` chưa đủ giờ học hết bài (`plOver`), `short` đủ giờ học bài nhưng thiếu giờ làm đề thi thử (`plShort`; Tư vấn cũng ghi Chưa kịp), `tight` đủ giờ nhưng chưa có tuần ôn (`plTight`), `ok`. Số giờ mời học thêm trùng với Tư vấn.
+- **Khả năng đạt ở Tư vấn:** đúng mục tiêu VSTEP đang học và đã đủ bài để đoán thì lấy đúng số Nhà tiên tri ở Trang chủ (`A.oddsMine`), đổi giờ học hay ngày thi chỉ tính lại phần thời gian, thêm gói thì cộng tiếp. Bài học còn chưa đủ giờ thì cả hai màn đều chưa đoán (`oddsLateMine`). Mục tiêu khác, khách, web: vẫn theo `GOAL.odds`.
+- **Đổi ở Lộ trình thì Tư vấn theo:** giờ học, ngày thi, mục tiêu đổi ở Lộ trình (hoặc sang ngày mới) thì lần mở Tư vấn sau lấy số mới (`A.planSig`, `S0` ở goal.js). Bấm thử ở Tư vấn vẫn chỉ ghi vào Lộ trình khi bấm Nhận.
+- **Số đề thi thử:** Lộ trình xếp đúng số đề Tư vấn đã tính cho mục tiêu, trừ đề đã làm (`deCan`). Đề còn dư chỉ xếp khi có ngày trống.
+- Chữ sửa ở admin: `plShort`, `plLateS`, `plShortS`, `plTightS`, `plOkS` (Chữ giao diện); `plOverUpS`, `plOkAll`, `plOkTight`; `hoursRate`, `hoursDe`, `advMock`, `oddsMine`, `oddsLateMine` (chữ form tư vấn). Kiểm: `node scripts/kip-test.js`.

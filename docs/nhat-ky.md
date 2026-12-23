@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 23/12/2026
 
+- **Kịp hay chưa kịp, khả năng đạt:** Tư vấn, Lộ trình, Trang chủ dùng chung một phép tính, hết cảnh ba màn nói ba kiểu. Chi tiết: docs/02 mục cuối.
 - **Đổi "Buổi 1" thành "Bài 1" ở mọi nơi** (anh chốt): app, admin, Cổng Mentor, web, tour, Sổ tay, trợ lý bé, video. Chỉ đổi chữ hiển thị, tiến độ học viên và đường dẫn giữ nguyên. Buổi với Mentor, học 1-1, lớp có giáo viên vẫn là buổi. Quy ước: docs/10 mục 52b.
 - **Màn kết quả tư vấn:** lời bé không còn che số ở khối Khả năng đạt.
 - **Đổi mục tiêu từ thanh ở trang Khóa học:** nhận xong về đúng thẻ khóa mới, mỗi kỳ thi giữ ngày thi riêng, thiếu hạn thì thẻ khóa còn dòng nhắc. Chi tiết: docs/02 mục "Từ thanh trên trang Khóa học", kiểm bằng `da-mua-test.js`.
