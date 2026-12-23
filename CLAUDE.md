@@ -35,6 +35,7 @@ node scripts/logic-test.js                               # khi đụng điều h
 node scripts/cuon-test.js                                # khi đụng khối đứng yên (sticky), khung cuộn, hộp thoại dài: 28 màn, 7 cỡ màn hình (~1 phút); smoke-test tự gọi
 node scripts/url-test.js && node scripts/link-test.js     # khi đụng URL / điều hướng (địa chỉ không dấu #: đọc A.loc.hash, không đọc location.hash) (các test khác: docs/03 mục 4)
 node scripts/afi-test.js                                 # khi đụng tài trợ thành viên (afi.*), checkout.js, login.js, mentor.gs (~1 phút, máy chủ web giả)
+node scripts/tieng-test.js                               # khi đụng chỗ chấm từng câu, tiếng báo đúng sai (tieng.js) (~30 giây)
 node scripts/homework-test.js                            # khi đụng tài liệu, bài thầy giao (homework.js, bai.gs, mentor.gs) (~1 phút, máy chủ giả)
 node scripts/assist-test.js && node scripts/assist-ui-test.js && node scripts/assist-nut-test.js   # khi đụng trợ lý bé (assist*.js, hoi.gs) hoặc giá, chặng, Sổ tay mà bé đọc (~2 phút); smoke-test tự gọi
 ./scripts/kiem-nhanh.sh                                  # chạy trọn bộ kiểm song song (~12 phút thay vì ~30), thay cho smoke-test.js; nhật ký /tmp/kiem/
@@ -44,6 +45,7 @@ node scripts/goi-test.js                                  # khi đụng gói t�
 node scripts/van-hanh-test.js                            # chuyện chạy đúng mà ngoài đời không ổn (docs/14): chặng bắt đầu, lời khuyên lộ trình, bán thật, ghi âm, lưu nháp; smoke-test tự gọi
 node scripts/hoc-test.js                                 # khi đụng màn học, menu Thêm, Nối cặp, Luyện nhanh, sw.js (mất mạng): đi như học viên, điện thoại + máy tính; smoke-test tự gọi
 node scripts/meo-test.js                                 # khi đụng màn học (lesson.js), mẹo (lộ đáp án), Mini-test, đếm câu, nút Quay lại (dialog.js); smoke-test tự gọi
+node scripts/tin-nhan-test.js                            # khi đụng tin viết sẵn gửi Zalo (A.zaloMsg, A.zaloGo) (~20 giây); smoke-test tự gọi
 node scripts/so-gio-test.js                              # khi đụng số phút, số buổi, số tuần (A.partMins, plan.js, goal-calc.js): tư vấn, trang chặng, Lộ trình phải khớp (~20 giây)
 node scripts/tk-test.js                                  # khi đụng tài khoản, đăng nhập, đồng bộ (auth.js, login.js, dong-bo.js, tk.gs); smoke-test tự gọi
 node scripts/dong-vai.js                                 # đóng vai người thật từng bước, nhiều người chung một máy chủ giả (cách dùng: đầu file, docs/14 mục 3)
@@ -87,7 +89,7 @@ Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.htm
 - **Số một: logic đúng trước, đẹp sau.** Mỗi màn hỏi: vào từ đâu, ra bằng cách nào, nút có tới đúng chỗ nút nói, các con số có khớp nhau và khớp màn trước.
 - Dùng lại thành phần sẵn có (nút, popup, thẻ, `A.pageHead`, `.sh-seg`, line icon `A.icon`); không tạo kiểu mới khi đã có mẫu.
 - Không viền màu / vạch màu để nhấn; dùng nền nhạt, chấm màu, nhãn chữ. Mỗi vùng một điểm nhấn.
-- Chữ viết đọc to phải nghe như người nói (docs/12, `node scripts/cau-chu-test.js`), theo giọng văn The Tutors (docs/10 mục 19): tên thương hiệu là **The Tutors** (câu nguồn gốc "đội ngũ giáo viên IELTS The Tutors" là cố ý, giữ); xưng "bạn"; không hứa chắc, không thúc ép; phòng Mentor gọi "Mentor", không "Thầy".
+- Chữ viết đọc to phải nghe như người nói (docs/12, `node scripts/cau-chu-test.js`), theo giọng văn The Tutors (docs/10 mục 19): tên thương hiệu là **The Tutors** (câu nguồn gốc "đội ngũ IELTS The Tutors" là cố ý, giữ); xưng "bạn"; không hứa chắc, không thúc ép; phòng Mentor gọi "Mentor", không "Thầy".
 - Không class/id bắt đầu bằng `ad-`, `ads`, `banner`... (tiện ích chặn quảng cáo ẩn mất). Trang quản trị, Cổng Mentor dùng `qtr-`, trình soạn `st-`; `qt-` là của dạng câu hỏi (docs/00 mục 7).
 - Mọi chữ / nội dung mới phải sửa được trong admin (thêm vào `src/js/data/settings.js` hoặc dữ liệu tương ứng + ô trong `src/admin/admin.js`), không code cứng. Nháp cũ phải mở được: thiếu khóa mới thì tự điền mặc định.
 - Giao diện hợp từng loại học viên (chỉ một kỳ thi VSTEP / APTIS / TOEIC, nhiều kỳ thi, chưa mua gì).

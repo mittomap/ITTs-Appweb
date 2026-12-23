@@ -459,7 +459,7 @@
           return;
         }
         if (b.dataset.mqtab) { tlTab = b.dataset.mqtab; return true; }
-        if (b.hasAttribute('data-mqtre')) { A.zaloGo(A.uiTx('mqLateZ')); return; }
+        if (b.hasAttribute('data-mqtre')) { A.zaloGo(A.uiTx('mqLateZ'), [], '', { ask: A.uiTx('mqLateAsk'), end: A.uiTx('zmCheck') }); return; }
         if (b.dataset.mqhtab) { hTab = b.dataset.mqhtab; return true; }
         if (b.dataset.mqforce != null) { A.mq.setForce(b.dataset.mqforce); A.mq.read(); return true; }
         /* Nút Xếp hàng phòng này trên thẻ phòng: xếp hàng luôn vào phòng đó (câu hỏi không bắt buộc khi gặp Zoom) */

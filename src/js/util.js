@@ -88,7 +88,16 @@ window.App = window.App || {};
   /* Câu tự chấm (thẻ từ, nói, viết, bài giảng không câu hỏi): làm xong là qua, nhưng không tính vào số câu đúng, % đúng, danh hiệu */
   A.selfMark = (q) => !!q && (['cards', 'speak', 'write', 'mw', 'pic', 'rd'].includes(q.kind) || (q.kind === 'passage' && !A.qCount(q)));
   /* Số câu trong một hoạt động; nq: nội dung chưa tải về (scripts/chia-goi.js) */
-  A.qCount = (q) => (q.kind !== 'passage' ? 1 : q.qs ? q.qs.length : q.nq || 0);
+  A.qCount = (q) => (q.kind === 'tvideo' ? A.tvCount(q) : q.kind !== 'passage' ? 1 : q.qs ? q.qs.length : q.nq || 0);
+  /* Bài giảng video: số lần dừng hỏi trên mạch chính (trả lời đúng hết). Cùng đường đi với main() của views/tvideo.js, để ở đây vì Trang chủ, Lộ trình đếm câu khi chưa tải trình phát */
+  A.tvCount = (q) => {
+    const S = Array.isArray(q.segs) ? q.segs : null, seen = new Set(); if (!S) return q.nq || 1;
+    let i = S.length ? 0 : -1, n = 0;
+    while (i >= 0 && !seen.has(i)) { const g = S[i], k = g.ask, o = !k ? null : k.kind === 'mc' || k.kind === 'tn' ? k.a : k.kind === 'tf' ? (k.a ? 0 : 1) : null, t = (k && ((o != null && (g.goBy || [])[o]) || g.goOk)) || g.next || ''; seen.add(i); if (k) n++; const x = t ? S.findIndex((y) => y.id === t) : -1; i = t === '@het' || t === '@lai' ? -1 : x >= 0 ? x : i + 1 < S.length ? i + 1 : -1; }
+    return n || 1;
+  };
+  /* [câu đúng, tổng câu] đã ghi của một hoạt động. Bài video cho bấm nhanh: câu bị nhảy qua vẫn nằm trong tổng, không thì xem 10 câu mà trả lời 1 lại ghi "đúng 1/1" */
+  A.qnOf = (q, z) => (z && q && q.kind === 'tvideo' && q.fast ? [z[0], Math.max(z[1], A.qCount(q))] : z);
   /* Ảnh thẻ từ không tải được (mất mạng, máy chủ ảnh nghẽn): bỏ khung ảnh, chữ vẫn học được. Nhớ địa chỉ hỏng để lần vẽ lại không nháy */
   const HONG = new Set();
   document.addEventListener('error', (e) => { const m = e.target; if (!m || m.tagName !== 'IMG' || !m.closest('.fc-pic')) return; HONG.add(m.getAttribute('src')); const c = m.closest('.fc'); if (c) c.classList.add('no-pic'); }, true);
@@ -100,8 +109,8 @@ window.App = window.App || {};
     const qb = (ps && (top ? ps.topQb : ps.qb)) || {}, t = { ok: 0, n: 0, skip: 0, pt: 0, some: 0, todo: 0, done: 0, total: p.pages.length };
     p.pages.forEach((q, gi) => {
       const r = res[gi]; if (r == null) { t.todo++; return; } t.done++; if (A.selfMark(q) || sf[gi]) return;
-      const z = qn[gi], n = z ? z[1] : A.qCount(q), f = A.ptOf(r, pt[gi]), ok = z ? z[0] : r === true ? n : n > 1 ? Math.floor(f * n + 1e-6) : 0;
-      t.n += n; t.ok += ok; t.skip += (qb[gi] || []).length; if (n === 1 && !ok && f > 0) { t.some++; t.pt += f; }
+      const z = A.qnOf(q, qn[gi]), n = z ? z[1] : A.qCount(q), f = A.ptOf(r, pt[gi]), ok = z ? z[0] : r === true ? n : n > 1 ? Math.floor(f * n + 1e-6) : 0;
+      t.n += n; t.ok += ok; t.skip += (qb[gi] || []).length + (z ? n - qn[gi][1] : 0); if (n === 1 && !ok && f > 0) { t.some++; t.pt += f; }
     });
     return t;
   };

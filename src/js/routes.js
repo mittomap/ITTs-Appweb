@@ -22,7 +22,7 @@
     /* Sổ câu sai của khóa: gom câu sai mọi buổi */
     homework: () => '#/bai-giao',
     mistakes: (cid) => '#/khoa-hoc/' + (cid || (A.myCourse && A.myCourse()) || A.MAIN_COURSE || 'vstep-b1') + '/so-cau-sai',
-    /* part: số thứ tự phần (0..), bằng số phần của buổi là trang Tự đánh giá */
+    /* part: số thứ tự phần (0..), bằng số phần của buổi là trang cuối buổi (Bài tập và tài liệu, hoặc Tự đánh giá). Địa chỉ giữ chữ tu-danh-gia để link cũ còn mở được */
     lesson: (sid, part) => {
       const s = sess(sid), base = '#/khoa-hoc/' + ((A.courseOfSession && A.courseOfSession(sid)) || A.MAIN_COURSE || 'vstep-b1') + '/' + (s ? 'buoi-' + s.no : 'buoi-' + sid);
       if (part == null || !s) return base;

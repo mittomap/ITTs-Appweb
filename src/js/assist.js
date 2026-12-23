@@ -110,7 +110,7 @@
     });
   };
   let nha = null; const shut = () => { if (nha) { nha(); nha = null; } if (!el) return; clearTimeout(busy); busy = 0; el.remove(); el = null; document.documentElement.classList.remove('as-open'); const b = back; back = null; if (b && b.isConnected) try { b.focus({ preventScroll: true }); } catch (x) { /* bỏ qua */ } };
-  const zalo = () => { const cx = ctx(), c = cx.cid && A.findCourse(cx.cid), Q = [...new Set(L.filter((m) => m.me).slice(-3).map((m) => m.t.slice(0, 200)))], ex = guest() ? '' : mine(); if (phone()) shut(); A.zaloGo('Hỏi tư vấn', (Q.length ? Q.map((t) => 'Mình muốn hỏi: ' + t) : ['Mình cần tư vấn về khóa học.']).concat(cx.ex ? ['Đang hỏi về: ' + (c ? A.assistStage(c.id) : cx.ex + (cx.goal ? ', đầu ra ' + cx.goal : ''))] : []).concat(ex ? ['Đang học: ' + ex] : [])); };
+  const zalo = () => { const cx = ctx(), c = cx.cid && A.findCourse(cx.cid), Q = [...new Set(L.filter((m) => m.me).slice(-3).map((m) => m.t.slice(0, 200)))], ex = guest() ? '' : mine(); if (phone()) shut(); A.zaloGo(A.uiTx('zmTopic'), [cx.ex ? A.uiTx('zmSee', { khoa: c ? A.assistStage(c.id) : cx.ex + (cx.goal ? ' ' + cx.goal : '') }) : '', ex && ex !== cx.ex ? A.uiTx('zmLearn', { ky: ex }) : ''], '', { quote: Q, ask: Q.length ? A.uiTx('zmAsk') : '', end: Q.length ? A.uiTx('zmAnswer') : '' }); };
   /* Người dùng tự bấm tab kỳ thi trên trang: từ đó đoạn chat nói về kỳ thi vừa chọn (cái mới hơn thắng) */
   document.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('[data-gtex],[data-gexam],[data-gq=exam],[data-gf=exam],.filters [data-ex]'); if (!b || b.closest('.as-box')) return; const v = b.dataset.gtex || b.dataset.gexam || b.dataset.ex || b.dataset.gv;

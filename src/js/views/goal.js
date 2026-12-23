@@ -241,28 +241,22 @@
   }
 
   /* Hộp gửi yêu cầu tư vấn (lớp có giáo viên, hoặc "Hỏi tư vấn trước"): lưu như yêu cầu tư vấn khác, admin xem ở mục Yêu cầu tư vấn */
-  function consult(R, topic) {
+  function consult(R, topic, o) {
     /* Tư vấn qua Zalo (anh 22/12/2026): mở Zalo trung tâm, chép sẵn tóm tắt những gì học viên đã chọn */
     if (A.consultZalo && A.consultZalo()) {
       const S = S0(), LD = A.goalLadder(G(), A.goalData(), R.exam), nowL = (LD.find((l) => l[0] === R.now) || [, R.now])[1], P = R.plan || {};
+      const T = S.tk || {}, X = A.uiTx, on = R.addons.filter((a) => a.on).map((a) => A.lowF(a.name)).join(', '), price = (n) => X('zmPrice', { gia: A.money(n) });
       const PACE = Object.fromEntries((G().paceOptions || []).map((o) => [o[0], String(o[1]).toLowerCase()])), FOC = { app: 'tự học trên app', addon: 'học trên app, có Mentor kèm' };
-      const T = S.tk || {}, ZT = (A.CONSULT || {}), on = R.addons.filter((a) => a.on);
-      const mine = [
-        `Kỳ thi: ${R.exam}${T.goal ? ', cần đạt ' + R.goal : ''}`,
-        T.now ? `Trình độ hiện tại: ${nowL || 'chưa rõ'}${S.nowMode === 'test' && S.tested ? ' (theo bài kiểm tra đầu vào trong app)' : ''}` : '',
-        T.when ? (S.whenMode === 'date' && S.date ? `Ngày thi: ${S.date.split('-').reverse().join('/')}` : S.whenMode === 'none' ? 'Ngày thi: chưa có lịch' : `Thi khoảng ${R.W || S.when} tuần nữa`) : '',
-        T.hpd ? `Học được mỗi ngày: ${hm(+S.hpd)}` : '',
-        T.pace && S.paceFor === paceSig(S) && PACE[R.pace] ? `Tốc độ học: ${PACE[R.pace]}` : '', T.focus && R.focus && FOC[R.focus] ? `Cách học: ${FOC[R.focus]}` : '',
-        S.plan && P.months ? `Gói chọn: ${P.months} tháng, ${A.money(P.price)}` : '',
-        R.own && on.length ? `Phần thêm chọn: ${on.map((a) => a.name).join(', ')}` : ''
-      ].filter(Boolean);
-      const sug = [
-        `Lộ trình${T.goal ? '' : ' ' + R.exam + ' ' + R.goal}: ${stgs(R.courses, R.nowFrom)}, khoảng ${R.weeks} tuần${PCT() ? `, khả năng đạt ước tính ${R.pct}%` : ''}${T.now ? '' : ` (tạm tính từ mức ${nowL}, bạn chưa chọn trình độ)`}`,
-        R.cls ? `Lớp cấp tốc ${lvl(R.cls.cid)}${R.cls.fee ? ', ' + A.money(R.cls.fee) : ''}` : !S.plan && P.months ? `Gói: ${P.months} tháng, ${A.money(P.price)}` : '',
-        !R.own && on.length ? `Phần thêm: ${on.map((a) => a.name).join(', ')}` : '',
-        R.totalPrice ? `Tổng tạm tính: ${A.money(R.totalPrice)}` : ''
-      ].filter(Boolean);
-      A.zaloGo(topic, [ZT.zaloMine || 'Mình đã chọn:'].concat(mine.map((x) => '- ' + x), [ZT.zaloSug || 'App gợi ý:'], sug.map((x) => '- ' + x)), 'lo-trinh');
+      /* Chỉ kể điều học viên đã tự trả lời (T); phần app tính ghi là app gợi ý */
+      const L = [T.now ? A.zmNow(nowL) + (S.nowMode === 'test' && S.tested ? ' ' + X('zmTested') : '') : '',
+        T.hpd ? (T.now ? '+' : 'mình ') + X('zsHpd', { v: hm(+S.hpd) }) : '',
+        T.when ? (T.now || T.hpd ? '+' : 'mình ') + (S.whenMode === 'date' && S.date ? X('zmDay', { ngay: S.date.split('-').reverse().join('/') }) : S.whenMode === 'none' ? X('zsWhenNo') : X('zmWeeks', { tuan: R.W || S.when })) : '',
+        T.focus && FOC[R.focus] ? X('zmFocus', { cach: FOC[R.focus] }) : '',
+        T.pace && S.paceFor === paceSig(S) && !R.cls && PACE[R.pace] ? X('zmPace', { nhip: PACE[R.pace] }) : '',
+        X('zsLegs', { chang: stgs(R.courses, R.nowFrom) }), '+' + X('zsWeeks', { tuan: R.weeks }), PCT() ? '+' + X('zmPct', { pt: R.pct }) : '',
+        R.cls ? (o ? (R.cls.fee ? X('zmFee', { gia: A.money(R.cls.fee) }) : '') : X('zmCls', { lop: lvl(R.cls.cid) }) + (R.cls.fee ? ', ' + price(R.cls.fee) : '')) : P.months && (S.plan || (R.focus !== 'class' && !A.COURSES.some((c) => c && c.owned && c.exam === R.exam))) ? (S.plan ? X('zsMo', { thang: P.months, gia: A.money(P.price) }) : '+' + X('zmPlan', { thang: P.months }) + ', ' + price(P.price)) : '',
+        on ? '+' + X('zmAdd', { them: on }) : '', on && R.totalPrice ? '+' + X('zmTotal', { gia: A.money(R.totalPrice) }) : ''];
+      A.zaloGo(topic, L, 'lo-trinh', o);
       return;
     }
     const pf = (A.store.get().profile || {}), who = { name: pf.fullName || pf.name || '', phone: pf.phone || '' };
@@ -319,7 +313,7 @@
         if (S.nowMode === 'test' && (b.dataset.gt != null || b.hasAttribute('data-gtdone') || b.hasAttribute('data-gtredo'))) { const v = ptCur(S.exam); return ptClick(b, v) || undefined; }
         if (b.dataset.gpok) { paceSet(S, b.dataset.gpok); return true; }
         if (b.hasAttribute('data-galt')) { const R = calc(); if (R.alt && !pacePick(S, R, R.alt.pace)) setTimeout(() => { const x = document.querySelector('.gl-pask'); if (x) x.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }, 60); return true; }
-        if (b.hasAttribute('data-gbuy')) { const R = calc(); if (R.cls) consult(R, 'Đăng ký lớp có giáo viên ' + lvl(R.cls.cid)); else { toProfile(S, 'buy'); A.checkout(R.cart); } return false; }
+        if (b.hasAttribute('data-gbuy')) { const R = calc(); if (R.cls) consult(R, 'Đăng ký lớp cấp tốc ' + lvl(R.cls.cid), { ask: A.uiTx('zmClsAsk', { lop: lvl(R.cls.cid) }) }); else { toProfile(S, 'buy'); A.checkout(R.cart); } return false; }
         if (b.hasAttribute('data-gconsult')) { { const R = calc(); consult(R, A.consultZalo() ? `lộ trình ${R.exam} ${R.goal}` : A.consultCfg().title || 'Hỏi tư vấn trước'); } return false; }
         return undefined;
       },
