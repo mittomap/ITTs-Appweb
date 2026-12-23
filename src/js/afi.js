@@ -141,6 +141,13 @@
     const P = st.profile || {};
     st.orders = [{ id: 'TV' + code.slice(0, 6), at: Date.now(), lines, sub: 0, modOff: 0, modOffLabel: '', promo: '', promoOff: 0, total: 0, pay: 'free', ref: '', buyer: { name: P.fullName || P.name || '', phone: P.phone || '', email: P.email || '' }, status: 'paid' }].concat(st.orders || []).slice(0, 100);
   };
+  /* Trung tâm cấp từ trang quản trị (dong-bo.js nhanCap): mở khóa như nhận suất nhưng không gắn mã tài trợ; ngày Mentor vào cùng chỗ với ngày đã mua */
+  A.afi.moCap = (c) => {
+    const st = A.store.get(), code = 'CAP' + String(c.id).toUpperCase(), R = { lt: [c.kt], cids: A.packPath(c.kt || 'VSTEP').slice(), months: +c.thang, pct: 100, club: 'The Tutors', prog: c.ly || '', how: {} };
+    if (+c.thang > 0) { open(R, code, +c.at || Date.now()); st.account.items.forEach((i) => { if (i.afi === code) delete i.afi; }); const O = st.orders[0]; O.id = code.slice(0, 10); O.at = +c.at || O.at; O.lines.forEach((l) => { l.id = 'cap'; l.name = A.uiTx('capLine', { thang: c.thang }); l.sub = c.ly || ''; }); }
+    if (+c.ngay > 0) { A.mentor(); const n = A.uiTx('capMt', { ngay: c.ngay }); st.mentor.buys.push({ name: n, n: +c.ngay, at: +c.at || Date.now(), price: 0, cap: c.id });
+      const ln = { k: 'mentorS', id: 'cap', name: n, sub: c.ly || '', n: +c.ngay, price: 0 }, P = st.profile || {}; if (+c.thang > 0) st.orders[0].lines.push(ln); else st.orders = [{ id: code.slice(0, 10), at: +c.at || Date.now(), lines: [ln], sub: 0, modOff: 0, modOffLabel: '', promo: '', promoOff: 0, total: 0, pay: 'free', ref: '', buyer: { name: P.fullName || P.name || '', phone: P.phone || '', email: P.email || '' }, status: 'paid' }].concat(st.orders || []).slice(0, 100); }
+  };
   /* Quản trị thu hồi suất: đóng đúng phần suất đó đã mở, phần học viên tự mua giữ nguyên */
   const close = (code) => {
     const R = mine()[code], st = A.store.get(); if (!R || R.off) return;

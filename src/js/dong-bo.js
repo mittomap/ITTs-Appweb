@@ -51,6 +51,8 @@
       r.xp = Math.max(+a.xp || 0, +b.xp || 0);
     }
     if (a.account || b.account) r.account = Object.assign({}, r.account, { items: items((a.account || {}).items, (b.account || {}).items, ((g || {}).account || {}).items) });
+    /* Ngày Mentor trung tâm cấp: có ở một máy là giữ, vì mã đã đánh dấu nhận rồi thì không cấp lại */
+    if (r.mentor && r.caps) { const B = r.mentor.buys || [], co = new Set(B.map((x) => x.cap).filter(Boolean)); r.mentor = Object.assign({}, r.mentor, { buys: B.concat([].concat((a.mentor || {}).buys || [], (b.mentor || {}).buys || []).filter((x) => x && x.cap && !co.has(x.cap) && co.add(x.cap))) }); }
     ['ownedCourses', 'orders'].forEach((k) => { if (Array.isArray(a[k]) || Array.isArray(b[k])) r[k] = uni(a[k], b[k], (x) => (x && typeof x === 'object' ? x.oid || x.id || JSON.stringify(x) : x)); });
     return r;
   };
@@ -110,6 +112,13 @@
   };
   /* Máy chủ không nhận mật khẩu của máy này: thôi gửi (gửi mãi thì khóa cả số), hiện thẻ xin nhập lại (A.tkNote) */
   const bad = (r) => { const m = meta(), l0 = m.loi || ''; m.loi = r.error === 'pass' || r.error === 'lock' || r.error === 'big' ? r.error : ''; if (r.error === 'pass') m.sai = (au.user() || {}).sk; if (m.loi !== l0) { setMeta(m); if (!inWork() && A.rerenderView && !document.querySelector('.dlg-back')) A.rerenderView(); } };
+  /* Trung tâm cấp khóa, ngày Mentor từ trang quản trị (tk.gs act cap): mỗi mã nhận một lần, ghi nhớ ở store.caps nên máy thứ hai không cộng lần nữa. Giờ cấp lấy của máy chủ để hai máy ra cùng một hạn */
+  const nhanCap = (L) => {
+    const st = A.store.get(), co = st.caps || {}, moi = (Array.isArray(L) ? L : []).filter((c) => c && c.id && !co[c.id] && (!(+c.thang > 0) || A.packPath(c.kt).length) && (+c.thang > 0 || +c.ngay > 0)); if (!moi.length || !A.afi || !A.afi.moCap) return false;
+    moi.forEach((c) => { st.caps = Object.assign({}, st.caps, { [c.id]: +c.at || 1 }); A.afi.moCap(c); }); A.store.save();
+    const c = moi[moi.length - 1], G = [+c.thang > 0 ? T('capApp', '{thang} tháng học {goi}').replace('{thang}', c.thang).replace('{goi}', A.packName(c.kt)) : '', +c.ngay > 0 ? T('capMt', '{ngay} ngày Mentor').replace('{ngay}', c.ngay) : ''].filter(Boolean).join(', ');
+    A.toast(T('capGot', 'The Tutors vừa mở cho bạn {gi}.').replace('{gi}', G), { type: 'ok', sticky: true, key: 'cap' }); if (!inWork() && A.rerenderView && !document.querySelector('.dlg-back')) A.rerenderView(); return true;
+  };
   const run = async (keep) => {
     const u = au.user(); if (!url() || !u || !u.sk || meta().sai === u.sk) return;
     if (!await fix()) return;
@@ -117,10 +126,11 @@
     if (!keep || !m.rev) { const r = await send('get', { phone: u.phone, pk: u.sk, rev: m.rev || 0 });
       if (r.ok && !r.same) { const D = await mo(r.data); if (D.loi) return; s = pack(au.who); dirty = h32(s) !== m.sig; if (m.rev && !inWork()) A.toast(T('tkPull', 'Đã lấy bài bạn vừa học ở máy khác.'), 'ok'); adopt(D, dirty, m); m.rev = r.rev; s = pack(au.who); Object.assign(m, moc(D.k)); if (!dirty) m.sig = h32(s); m.tam = r.tam || 0; m.loi = ''; m.luc = Date.now(); setMeta(m); }
       else if (r.ok) { if (m.loi || !!m.tam !== !!r.tam) { m.loi = ''; m.tam = r.tam || 0; setMeta(m); } }
-      else if (r.error !== 'none') { bad(r); return; } }
+      else if (r.error !== 'none') { bad(r); return; }
+      if (r.ok && nhanCap(r.cap)) { s = pack(au.who); dirty = h32(s) !== m.sig; } }
     for (let i = 0; dirty && i < 3; i++) {
-      s = pack(au.who); const r = await send('up', { phone: u.phone, pk: u.sk, name: u.name, rev: m.rev || 0, what: what(), data: await nen(s) }, keep);
-      if (r.ok) { m.rev = r.rev; m.sig = h32(s); Object.assign(m, moc(J(s).k)); m.loi = ''; m.luc = upAt = Date.now(); setMeta(m); break; }
+      s = pack(au.who); const r = await send('up', { phone: u.phone, pk: u.sk, name: u.name, rev: m.rev || 0, what: what(), nhan: Object.keys(A.store.get().caps || {}).slice(-30).join(','), data: await nen(s) }, keep);
+      if (r.ok) { m.rev = r.rev; m.sig = h32(s); Object.assign(m, moc(J(s).k)); m.loi = ''; m.luc = upAt = Date.now(); setMeta(m); if (nhanCap(r.cap)) { again = true; dirty = true; continue; } break; }
       if (r.error === 'old') { const D = await mo(r.data); if (D.loi) return; adopt(D, true, m); m.rev = r.rev; Object.assign(m, moc(D.k)); setMeta(m); continue; }
       bad(r); break;
     }

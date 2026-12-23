@@ -50,6 +50,8 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 
 Module: `A.MODULES`, `A.MODULE_PRICE` ở `views/modules.js`. Được tư vấn trước `A.CONSULT`, thanh toán `A.PAYMENT`: `data/settings.js`.
 
+**Cấp khóa, ngày Mentor ngoài app (học 1-1):** `src/admin/orders.js` (`capCard`, `capDi`), máy chủ `tk.gs` act `cap` (`xem=1` chỉ xem, `huy=<id>` thu lại), app nhận ở `dong-bo.js` `nhanCap`, mở khóa ở `afi.js` `A.afi.moCap`. Mỗi lần cấp có mã riêng, mã đã nhận nằm ở `store.caps`: không bao giờ cộng hai lần. Kiểm: `tk-test.js`.
+
 ## Dữ liệu học viên đã có, dùng lại
 
 - Mục tiêu theo từng kỳ thi: đọc `A.targetField(kỳ thi)`, ghi qua `toProfile` (`views/goal.js`, chỉ ghi câu học viên bấm) hoặc `A.setProfile` (`views/pages.js`), lưu ở `profile.goals`; ngày thi `profile.examDate`; giờ học mỗi ngày `plan.mins` (`views/plan.js`). Không đọc thẳng `profile.target`, không tạo bộ thứ hai. Kiểm: `scripts/muc-tieu-test.js`.

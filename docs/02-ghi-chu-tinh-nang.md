@@ -1644,3 +1644,6 @@ Anh: "học APTIS, thì a vào 1 chỗ là xong, chặng chưa tới thì nó th
 - **Đổi ở Lộ trình thì Tư vấn theo:** giờ học, ngày thi, mục tiêu đổi ở Lộ trình (hoặc sang ngày mới) thì lần mở Tư vấn sau lấy số mới (`A.planSig`, `S0` ở goal.js). Bấm thử ở Tư vấn vẫn chỉ ghi vào Lộ trình khi bấm Nhận.
 - **Số đề thi thử:** Lộ trình xếp đúng số đề Tư vấn đã tính cho mục tiêu, trừ đề đã làm (`deCan`). Đề còn dư chỉ xếp khi có ngày trống.
 - Chữ sửa ở admin: `plShort`, `plLateS`, `plShortS`, `plTightS`, `plOkS` (Chữ giao diện); `plOverUpS`, `plOkAll`, `plOkTight`; `hoursRate`, `hoursDe`, `advMock`, `oddsMine`, `oddsLateMine` (chữ form tư vấn). Kiểm: `node scripts/kip-test.js`.
+
+- **Cấp khóa, ngày Mentor cho học viên (23/12/2026):** trước đây học 1-1 tặng 24 tháng app và 8 ngày Mentor nhưng admin không có chỗ cấp. Nay admin › Đơn chuyển khoản có ô cấp theo số điện thoại, xem tên và gói đang có trước khi cấp, ghi vào lịch sử mua của học viên. Chữ báo cho học viên sửa ở `settings.js` (`capGot`, `capApp`, `capMt`, `capLine`).
+- **Khóa hết hạn vẫn xem được bài đã nộp (23/12/2026):** trang Bài thầy giao giữ điểm, nhận xét; muốn nộp lại thì gia hạn.
