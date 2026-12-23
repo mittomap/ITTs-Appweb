@@ -759,6 +759,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     demoOwnT: 'Tài khoản demo có khóa nào?', demoOwnS: 'Tích kỳ thi muốn xem. Không tích gì là tài khoản mới, chưa mua khóa. Mỗi lần đổi, app tạo lại dữ liệu mẫu, phần bạn vừa bấm thử sẽ mất.',
     demoOwnVSTEP: 'Học 12 ngày liền, có câu sai, đề luyện, hồ sơ thi, Mentor', demoOwnAPTIS: 'Mới bắt đầu, học được 2 buổi', demoOwnTOEIC: 'Bài video tương tác, mới học 1 buổi',
     demoOwnGo: 'Xem app', demoOwnNew: 'Xem như tài khoản mới', demoOwnRow: 'Khóa của tài khoản demo', demoOwnNone: 'Chưa mua khóa nào', demoOwnEdit: 'Đổi',
+    logoutDone: 'Bạn đã đăng xuất. Đăng nhập lại bằng nút ở góc trên.',
     cdMonthBtn: 'Chọn lộ trình',
     stageOpen: 'Đang mở', stageSoon: 'Đang soạn bài', homeMine: 'Chặng đang học',
     cdMonthK: 'Học cả lộ trình {kythi}, mua theo tháng',

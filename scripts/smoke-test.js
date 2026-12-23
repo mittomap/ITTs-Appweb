@@ -636,6 +636,12 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.click('[data-demoown]'); await p.waitForTimeout(300); await p.click('.dlg-do [data-doex=APTIS]');
     await Promise.all([p.waitForNavigation(), p.click('.dlg-do [data-dlg="1"]')]); await p.waitForTimeout(1500);
     check(await p.evaluate(() => !App.demoOwn().length && !App.account().items.length && !App.COURSES.some((c) => c && c.owned) && !App.store.get().xp), `${vp.width}px demo không chọn khóa nào: như tài khoản mới (không khóa, không XP)`);
+    /* Đăng xuất ở Hồ sơ (anh 23/12/2026: bấm xong không thấy gì): về trang chủ khách, có dòng báo */
+    await p.goto(BASE + '#/ho-so'); await p.waitForTimeout(500); await p.click('[data-logout]'); await p.waitForTimeout(300);
+    await Promise.all([p.waitForNavigation(), p.click('.dlg [data-dlg="1"]')]); await p.waitForTimeout(1200);
+    check(await p.evaluate(() => App.auth.guest && /^#?\/?$/.test(App.loc.hash) && !document.querySelector('.lg-wall') && /Bạn đã đăng xuất/.test(document.body.innerText)), `${vp.width}px đăng xuất: về trang chủ khách, báo đã đăng xuất`);
+    await Promise.all([p.waitForNavigation(), p.evaluate(() => App.auth.login('demo', '12345'))]); await p.waitForTimeout(800);
+    await p.goto(BASE + '#/thanh-toan/vstep-b1'); await p.waitForTimeout(500);
     const a = await ctx.newPage(); await a.goto(BASE.replace('index.html', '') + 'admin.html'); await a.waitForTimeout(1000);
     check(!!(await a.$('[data-admform]')) && !(await a.$('.qtr-side')), `${vp.width}px admin.html khi tab chưa đăng nhập admin: chỉ khung đăng nhập`);
     await a.fill('#adm-u', 'admin'); await a.fill('#adm-p', '12345'); await Promise.all([a.waitForNavigation(), a.click('.mp-go')]); await a.waitForTimeout(1500);
