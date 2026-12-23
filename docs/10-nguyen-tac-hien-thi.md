@@ -113,7 +113,7 @@ Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không 
   - viền đáp án đúng/sai khi chấm;
   - ô nhập báo lỗi;
   - ô đáp án học viên đang chọn trong bài làm, trò chơi (`.opt.sel`, `.tile.sel`, dạng câu `qt-*`): là thao tác làm bài, giống viền đáp án khi chấm;
-  - vòng focus bàn phím.
+  - vòng focus bàn phím: chỉ hiện khi đi bằng phím Tab, mũi tên, Enter. Vừa bấm chuột hay chạm (`html.by-ptr`, util.js; web: site.js) thì không hiện, kể cả khi gõ Shift để chụp màn hình; ô nhập giữ nguyên.
 - **Còn phải rà (16/12/2026), từng chỗ đổi sang nền nhạt, chấm hoặc nhãn:**
   - app.css:
     - `.sess.passed`, `.sess.doing`

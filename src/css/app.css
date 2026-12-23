@@ -631,7 +631,8 @@ button.ses-h:hover{background:var(--soft2)}
 @keyframes bootP{from{opacity:.45}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.boot img{animation:none}}
 
-@media (max-width:759px){.topbar .brand-logo{padding:0}.topbar .brand-logo img{height:40px}}
+/* Logo thanh trên to mà thanh không cao thêm: lề âm ăn vào khoảng đệm sẵn có của thanh (23/12/2026) */
+@media (max-width:759px){.topbar .brand-logo{padding:0}.topbar .brand-logo img{height:50px;margin-block:-5px}}
 /* Bé Cam nổi: Cần Tutor? */
 .tutor-fab{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
 .tutor-fab>*{pointer-events:auto}
@@ -1290,6 +1291,8 @@ button.ses-h:hover{background:var(--soft2)}
 /* Vòng focus chỉ khi dùng bàn phím, màu thương hiệu */
 :focus:not(:focus-visible){outline:none}
 :focus-visible{outline:2px solid var(--acI);outline-offset:2px}
+/* Vừa bấm bằng chuột, tay (util.js đặt .by-ptr): nút, link còn giữ tiêu điểm mà gõ Shift hay chụp màn hình thì không bật khung; Tab, mũi tên là khung hiện lại. Ô nhập giữ như cũ */
+html.by-ptr :focus-visible:not(input,textarea,select,[contenteditable]){outline:none}
 /* Thẻ thời hạn nhiều loại */
 .acc-card{display:flex;flex-direction:column;align-items:stretch;gap:12px}
 .acc-top{align-items:center}
@@ -2366,7 +2369,7 @@ body.tour-on .tutor-bubble,body.tour-on .tutor-pop,body.tour-on #adm-fab{display
 @media (max-width:440px){.topbar{gap:8px;padding-left:12px;padding-right:12px}.topbar .stats{gap:5px;flex:none}
   .topbar .chip-stat{height:36px;padding:0 8px;gap:3px;font-size:13px}.topbar .chip-stat svg{width:16px;height:16px}
   .topbar .chip-help,.topbar .chip-cart,.topbar .stats>a.chip-stat[href="#/ho-so"]{width:34px;padding:0;justify-content:center}}
-@media (max-width:359px){.topbar{gap:6px;padding-left:10px;padding-right:10px}.topbar .brand-logo img{height:30px}.topbar .stats{gap:4px}.topbar .chip-stat{padding:0 6px}.topbar .chip-help,.topbar .chip-cart,.topbar .stats>a.chip-stat[href="#/ho-so"]{width:32px}}
+@media (max-width:359px){.topbar{gap:6px;padding-left:10px;padding-right:10px}.topbar .brand-logo img{height:38px;margin-block:-4px}.topbar .stats{gap:4px}.topbar .chip-stat{padding:0 6px}.topbar .chip-help,.topbar .chip-cart,.topbar .stats>a.chip-stat[href="#/ho-so"]{width:32px}}
 @media (max-width:359px){.tour-dots{display:none}}
 /* Mẹo lần đầu theo dạng câu / loại phần (A.hintSay) và nút dấu hỏi xem lại cách làm (A.hintBtn) */
 .hint-say{flex-wrap:wrap;animation:pop .3s}
@@ -3578,7 +3581,7 @@ body:has(.g-top) .afi-vt::before,body:has(.g-top) .afi-vt::after{background:var(
 .shell:has(.b-top) .side,.shell:has(.b-top) .tabbar,.shell:has(.b-top)~.tutor-fab,body:has(.b-top) .tutor-fab{display:none}
 .topbar.b-top{width:100%;max-width:1200px;margin:0 auto;background:none;backdrop-filter:none;position:static;padding-top:16px;padding-bottom:8px}
 .topbar.b-top .brand{display:flex}
-.topbar.b-top .brand-logo img{height:44px;width:auto}
+.topbar.b-top .brand-logo img{height:54px;width:auto;margin-block:-5px}
 .topbar.b-top h1{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .shell:has(.b-top) .content{padding-bottom:40px}
 .shell:has(.b-top) .afi-pg{padding-bottom:0}
@@ -3927,7 +3930,7 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 .topbar.g-top{background:color-mix(in srgb,var(--card) 92%,transparent);border-bottom:1px solid var(--soft);padding-top:10px;padding-bottom:10px}
 .topbar.g-top .brand{display:flex}
 .topbar.g-top:not(.has-crumb) h1{display:none}
-.topbar.g-top .brand-logo img{height:40px;width:auto}
+.topbar.g-top .brand-logo img{height:52px;width:auto;margin-block:-6px}
 .g-tnav{display:flex;gap:4px;margin-right:auto;margin-left:clamp(8px,2vw,28px)}
 /* Máy tính, máy tính bảng: 3 mục nằm chính giữa cả thanh (không lệch theo logo hay nhóm nút); mép logo và nhóm nút thẳng mép nội dung (cùng bề ngang 1200px với .content) */
 @media (min-width:760px){
@@ -3940,7 +3943,7 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 .g-tn svg{display:none}
 .g-tn[aria-current=page]{background:var(--redT);color:var(--redI)}
 @media (hover:hover){.g-tn:hover{background:var(--soft2)}.g-tn[aria-current=page]:hover{background:var(--redT)}}
-@media (max-width:759px){.g-tnav{display:none}.topbar.g-top .brand-logo img{height:30px}}
+@media (max-width:759px){.g-tnav{display:none}.topbar.g-top .brand-logo img{height:42px}}
 .shell:has(.g-top) .content{max-width:1200px;gap:28px}
 /* chữ, khối chung */
 .gx-eb{color:var(--redI);font-weight:600;font-size:14.5px;margin:0 0 6px}
