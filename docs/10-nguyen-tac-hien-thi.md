@@ -624,7 +624,14 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Chấm xong thì câu hỏi và lựa chọn ở nguyên chỗ, kết quả hiện thêm bên dưới. Thứ không còn dùng (Bấm giờ) thì ẩn mà giữ chỗ. Nút hiện thêm ở thanh đầu trang không được làm thanh đó cao lên.
 - Máy kiểm: `scripts/bam-test.js`.
 
-## 57. Khối nào cũng phải hỏi: loại học viên này có dùng tới không (23/12/2026, anh: "hiển thị rất nhiều thứ", "thấy gì, ko thấy gì... phải cân nhắc kỹ cho logic")
+## 57. Câu nghe lẻ cùng yêu cầu nằm chung một trang (23/12/2026, anh chọn khi thấy một buổi 191 hoạt động)
+
+- Nhiều câu ngắn cùng một câu lệnh, mỗi câu một đoạn nghe: chung một trang, câu lệnh và ví dụ nói một lần ở đầu. Câu lệnh phải đọc xuôi cho cả nhóm ("trong mỗi đoạn", không "trong đoạn này").
+- Nút nghe đứng đầu từng câu; mỗi lúc phát một đoạn. Tốc độ đọc chỉ một nút cho cả trang. Thanh tua có chỗ chờ sẵn, bấm nghe không đẩy lựa chọn. Chấm xong mới có nút Lời thoại ở câu đó.
+- Đoạn nghe đọc luôn đáp án ("rồi nghe để kiểm tra") thì dòng nhắc nói rõ: tự làm trước, nghe sau.
+- Làm ở `passage()` trong `src/js/qt.js`; kiểm: `scripts/olms/hien-thi-test.js`, `cap-nhat-test.js`.
+
+## 58. Khối nào cũng phải hỏi: loại học viên này có dùng tới không (23/12/2026, anh: "hiển thị rất nhiều thứ", "thấy gì, ko thấy gì... phải cân nhắc kỹ cho logic")
 
 - Khối chỉ có nghĩa với người còn khóa thì ẩn với người chưa mua, người đã hết hạn. Ẩn khỏi màn, còn địa chỉ gõ thẳng thì vẫn mở ra một trang nói rõ vì sao và có một nút đi tiếp.
 - Người chưa mua không được thấy nhiều nút mua hơn người đã mua. Mỗi màn một lời mời.

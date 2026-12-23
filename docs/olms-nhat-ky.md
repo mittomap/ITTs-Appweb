@@ -2,6 +2,14 @@
 
 Do `scripts/olms/chay.sh` ghi (GitHub Actions › "Cập nhật nội dung từ OLMS"), lượt mới ở trên, giữ 30 lượt có thay đổi gần nhất. Lượt không có gì mới chỉ hiện ở tab Actions. Cách vận hành: docs/06, mục "Nội dung lấy từ OLMS".
 
+## 23/12/2026 (chiều, gộp câu nghe lẻ)
+
+(Không tải OLMS: máy chủ bên đó đang lỗi. Chỉ gộp bài đang có, không thêm bớt câu.)
+
+Pre-VSTEP 1.774 → 1.433 hoạt động (Buổi 1: 191 → 121), VSTEP B1 1.300 → 1.097, VSTEP B2 908 → 883, APTIS B1 1.444 → 1.401, APTIS A2 877 → 871, APTIS B2 không có câu nào cần gộp.
+
+
+
 ## 23/12/2026 (6:12 sáng)
 
 (Chạy tay. OLMS có 632 bài mới, 111 bài sửa.)

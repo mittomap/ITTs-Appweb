@@ -426,9 +426,9 @@
     else switch (q.kind) {
       case 'ms': e += W(q.opts) / 2.5 + 4 * (q.opts || []).length + 5; break;
       case 'tf': e += 6 + AU(q); break;
-      case 'fill': e += 8 + (q.blanks || []).length * (chipMode(q) ? 5 : 8); break;
-      case 'dd': e += 6 + (q.blanks || []).length * 6; break;
-      case 'open': e += 20; break;
+      case 'fill': e += 8 + (q.blanks || []).length * (chipMode(q) ? 5 : 8) + AU(q); break;
+      case 'dd': e += 6 + (q.blanks || []).length * 6 + AU(q); break;
+      case 'open': e += 20 + AU(q); break;
       case 'hot': e += 8 + tokens(q.s).length * 0.6; break;
       case 'cat': e += catItems(q).length * 5; break;
       case 'ar': e += 25; break;
@@ -590,7 +590,7 @@
       + (paras.length ? rl.passage({ key: K, title: (o.main || o.noTitle) && doc && norm(tua) === norm(q.title) ? '' : tua, paras, num: paras.length > 1, html: rl.html(rl.asked(paras, (q.qs || []).map((x) => x.p)), c ? rl.marks(paras, QM, noi, K) : []) }) : '');
     const Q = q.qs || [], dn = Q.filter((x, i) => done(x, s.sub[i])).length;
     const nav = navCau(q, s, c), mot = Q.length > 1 && Q.every((x) => x.kind === Q[0].kind); /* cả bài cùng một dạng: tên dạng ghi một lần ở đầu */
-    const daCo = {}, exSub = (x) => { const [e, ...t] = exText(x).split(/\n\s*\nLời thoại:/), tail = t.join(''); if (!tail) return e; if (sc || daCo[tail]) return e.trim(); daCo[tail] = 1; return e + '\n\nLời thoại:' + tail; }; /* lời thoại chung của cả bài chỉ in một lần */
+    const daCo = {}, exSub = (x) => { const [e, ...t] = exText(x).split(/\n\s*\nLời thoại:/), tail = t.join(''); if (!tail) return e; if (sc || (x.audio && scriptOf(x)) || daCo[tail]) return e.trim(); daCo[tail] = 1; return e + '\n\nLời thoại:' + tail; }; /* lời thoại chung của cả bài chỉ in một lần */
     const items = Q.map((x, i) => {
       const giau = giauO(i), say = c && !giau ? exSub(x) : '';
       const hl = paras.length ? rl.paras(paras, { para: x.para, q: x.p, ex: x.ex, ev: x.ev }) : null, ok = c && grade(x, s.sub[i]);
@@ -598,10 +598,15 @@
       /* Gợi ý là một câu riêng trong ngoặc ở cuối đề ("… heart. (Đảo ngữ: cần trợ động từ does.)"): cũng xuống dưới ô điền, đề chỉ còn câu cần làm */
       const gc = !gy && ['fill', 'dd'].includes(x.kind) && x.s ? /^([\s\S]*[.?!”"])\s*\(((?!Ví dụ)[^()]*[à-ỹđ][^()]*)\)\.?$/i.exec(cau(x, i).trim()) : null, de = gc ? gc[1] : cau(x, i), goi = gc ? gc[2] : gy, trong = c && !ok && !done(x, s.sub[i]);
       const nm = BY_K[x.kind] ? BY_K[x.kind].name : '';
-      return `<article class="card eq${x.p && !gy ? '' : ' no-p'}${rl.cur(K, i)}" ${rl.q(K, i, hl)}><div class="eq-h"><h4>${Q.length < 2 && !so ? '' : noi(i) + '. '}${gy ? '' : esc(boHinh(de))}</h4>${mot && hl == null ? '' : `<div class="rl-acts">${mot || (i && Q[i - 1].kind === x.kind) ? '' : `<span class="tag t-gray">${esc(nm)}</span>${A.hintBtn ? A.hintBtn('kind:' + x.kind) : ''}`}${rl.chip(hl, paras)}</div>`}</div>${rl.doan ? rl.doan(hl, paras) : ''}${x.ctx ? `<div class="sent ctx">${esc(x.ctx)}</div>` : ''}${x.s && !['fill', 'dd', 'hot'].includes(x.kind) ? `<div class="sent">${esc(x.s)}</div>` : ''}${giau ? `<div inert>${body(x, s.sub[i], { checked: false, qi: i })}</div>` : body(x, s.sub[i], { checked: c, qi: i })}${goi ? `<p class="q-sub eq-gy">${esc(((A.UI_TEXT || {}).lsHintLine || 'Gợi ý: {x}').replace('{x}', () => goi))}</p>` : ''}${c ? `<div class="fb ${ok ? 'ok' : trong ? 'skip' : 'no'} qx"><div class="fbs-res">${ok ? icon.check(18) + ' Chính xác' : trong ? `<span>${esc((A.UI_TEXT || {}).lsSkip || 'Chưa làm')}</span>` + (giau || ['fill', 'dd'].includes(x.kind) ? '' : noText(x, s.sub[i])) : icon.x(18) + ' ' + noText(x, s.sub[i])}</div>${say ? `<div class="qx-say">${A.cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${rl.so(esc(loiGiai(say, paras.length)))}</p></div>` : ''}</div>` : ''}</article>`;
+      /* Câu có đoạn nghe riêng: nút nghe đứng đầu câu, thanh tua hiện khi bắt đầu nghe; làm xong mới mở được lời thoại */
+      const nghe = x.audio ? s.nghe === i : null, st = x.audio ? scriptOf(x) : '', mo = !!(st && s.sub[i].script && (c || !isUrl(x.audio)));
+      const auN = x.audio ? `<button class="play${nghe ? ' on' : ''}" data-qa="pplay" data-qi="${i}" aria-label="${esc((nghe ? 'Dừng câu ' : 'Nghe câu ') + noi(i))}">${nghe ? icon.stop() : icon.play()}</button>` : '', auS = c && st && !giau ? `<button class="btn btn-sm b-o au-lt" data-qa="pscript" data-qi="${i}" aria-expanded="${mo}">${esc(A.uiTx(mo ? 'lsScAn' : 'lsScXem'))}</button>` : '';
+      return `<article class="card eq${x.p && !gy ? '' : ' no-p'}${rl.cur(K, i)}" ${rl.q(K, i, hl)}><div class="eq-h${x.audio ? ' audio au-cau' : ''}">${auN}<h4>${Q.length < 2 && !so ? '' : noi(i) + '. '}${gy ? '' : esc(boHinh(de))}</h4>${mot && hl == null ? '' : `<div class="rl-acts">${mot || (i && Q[i - 1].kind === x.kind) ? '' : `<span class="tag t-gray">${esc(nm)}</span>${A.hintBtn ? A.hintBtn('kind:' + x.kind) : ''}`}${rl.chip(hl, paras)}</div>`}${auS}${x.audio && A.tts.seekHTML ? A.tts.seekHTML(x.audio) : ''}</div>${mo ? `<div class="transcript">${esc(st)}</div>` : ''}${rl.doan ? rl.doan(hl, paras) : ''}${x.ctx ? `<div class="sent ctx">${esc(x.ctx)}</div>` : ''}${x.s && !['fill', 'dd', 'hot'].includes(x.kind) ? `<div class="sent">${esc(x.s)}</div>` : ''}${giau ? `<div inert>${body(x, s.sub[i], { checked: false, qi: i })}</div>` : body(x, s.sub[i], { checked: c, qi: i })}${goi ? `<p class="q-sub eq-gy">${esc(((A.UI_TEXT || {}).lsHintLine || 'Gợi ý: {x}').replace('{x}', () => goi))}</p>` : ''}${c ? `<div class="fb ${ok ? 'ok' : trong ? 'skip' : 'no'} qx"><div class="fbs-res">${ok ? icon.check(18) + ' Chính xác' : trong ? `<span>${esc((A.UI_TEXT || {}).lsSkip || 'Chưa làm')}</span>` + (giau || ['fill', 'dd'].includes(x.kind) ? '' : noText(x, s.sub[i])) : icon.x(18) + ' ' + noText(x, s.sub[i])}</div>${say ? `<div class="qx-say">${A.cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${rl.so(esc(loiGiai(say, paras.length)))}</p></div>` : ''}</div>` : ''}</article>`;
     }).join('');
+    const ktra = /nghe để kiểm tra/i.test([q.p, q.instr].join(' ')); /* đoạn nghe đọc luôn đáp án: nhắc làm trước, nghe sau */
+    const auC = Q.some((x) => x.audio) ? `<div class="au-chung"><span>${esc(A.uiTx(ktra ? 'lsNgheKt' : 'lsNgheCau') + (!c && !ktra && Q.some((x) => x.audio && (scriptOf(x) || /Lời thoại:/.test(x.ex || ''))) ? ' ' + A.uiTx('lsNgheCauT') : ''))}</span>${A.tts.ok ? A.tts.speedBtn() : ''}</div>` : '';
     const side = pre && Q.length && (doc || !(plain && A.richWide(all))), dan = doc && all.length ? danBai(all) : '';
-    return `${dan}<div class="q-body qt-pass${side ? ' has-side' : ''}${plain && !doc ? ' qt-plain' : ''}" ${rl.wrap(K)}>${paras.length || giang ? rl.tabs(K, dn, Q.length, giang ? tenGiang(q) : q.audio ? 'Bài nghe, đọc' : 'Bài đọc') : ''}${pre ? `<div class="${plain && !doc ? 'stack ls-gi' : 'sticky'}${!paras.length && !plain && q.audio && Q.length ? ' au-top' + (dai ? ' au-doc' : '') : ''}${paras.length || giang ? ' rl-col-p' : ''}">${pre}</div>` : ''}${Q.length ? `<div class="stack rl-col-q">${mot && (paras.length || plain) ? `<div class="qt-dang"><span class="tag t-gray">${esc((BY_K[Q[0].kind] || {}).name || '')}</span>${A.hintBtn && paras.length ? A.hintBtn('kind:' + Q[0].kind) : ''}</div>` : ''}${nav}${items}</div>` : ''}</div>`;
+    return `${dan}<div class="q-body qt-pass${side ? ' has-side' : ''}${plain && !doc ? ' qt-plain' : ''}" ${rl.wrap(K)}>${paras.length || giang ? rl.tabs(K, dn, Q.length, giang ? tenGiang(q) : q.audio ? 'Bài nghe, đọc' : 'Bài đọc') : ''}${pre ? `<div class="${plain && !doc ? 'stack ls-gi' : 'sticky'}${!paras.length && !plain && q.audio && Q.length ? ' au-top' + (dai ? ' au-doc' : '') : ''}${paras.length || giang ? ' rl-col-p' : ''}">${pre}</div>` : ''}${Q.length ? `<div class="stack rl-col-q">${mot && (paras.length || plain) ? `<div class="qt-dang"><span class="tag t-gray">${esc((BY_K[Q[0].kind] || {}).name || '')}</span>${A.hintBtn && paras.length ? A.hintBtn('kind:' + Q[0].kind) : ''}</div>` : ''}${auC}${nav}${items}</div>` : ''}</div>`;
   }
 
   /* ---------- Thao tác ---------- */
@@ -612,6 +617,17 @@
   function click(q0, s0, d, redraw) {
     if (!d || !d.qa) return false;
     const A = root.App;
+    /* Câu con có đoạn nghe riêng: mỗi lúc chỉ phát một đoạn, bấm câu khác thì đoạn đang nghe dừng */
+    if (d.qi !== '' && d.qi != null && q0.kind === 'passage' && (d.qa === 'pplay' || d.qa === 'pscript')) {
+      const i = +d.qi, x = q0.qs[i], t = s0.sub[i]; if (!x || !t) return false;
+      if (d.qa === 'pscript') { t.script = !t.script; return true; }
+      if (s0.nghe === i) { A.tts.stop(); s0.nghe = null; return true; }
+      s0.playing = false; s0.nghe = null; /* đặt trước khi phát: máy không phát được thì gọi xong ngay */
+      if (A.tts.play(x.audio, () => { if (s0.nghe === i) s0.nghe = null; redraw && redraw(); })) s0.nghe = i;
+      else if (!isUrl(x.audio)) { t.script = true; A.toast('Trình duyệt này chưa hỗ trợ đọc to nên app đã mở lời thoại cho bạn.'); }
+      return true;
+    }
+    if (d.qa === 'pplay') s0.nghe = null;
     if (d.qa === 'pplay') { if (s0.playing) { A.tts.stop(); s0.playing = false; } else if (A.tts.play(q0.audio, () => { s0.playing = false; redraw && redraw(); })) s0.playing = true; else if (!isUrl(q0.audio)) { s0.script = true; A.toast('Trình duyệt này chưa hỗ trợ đọc to nên app đã mở lời thoại cho bạn.'); } return true; }
     if (d.qa === 'pscript') { s0.script = !s0.script; return true; }
     const [q, s] = subOf(q0, s0, d.qi); if (!q || !s) return false;
