@@ -10,7 +10,7 @@
     'so-tay': ['Mở Sổ tay hướng dẫn', '#/so-tay'], mentor: ['Hỏi Mentor', '!mentor', 'login'], 'mua-mentor': ['Xem gói Mentor', '!shop-mentor', 'login'], zalo: ['Nhắn Zalo tư vấn', '!zalo']
   });
   const monthly = (ex) => Array.from({ length: A.goalMonthMax(A.GOAL) }, (_, i) => Object.assign({ n: i + 1 }, A.goalMonthPrice(A.GOAL, i + 1, ex)));
-  const slots = () => { const R = A.MENTOR_ROOM || {}, L = (R.slots || []).filter((s) => s.on !== false).map((s) => s.from + ' đến ' + s.to), D = R.days || []; return R.on === false || !L.length ? 'đang tạm nghỉ' : L.join(' và ') + (D.length >= 7 ? ' mỗi ngày' : ', ' + D.map((d) => (d ? 'Thứ ' + (d + 1) : 'Chủ nhật')).join(', ')); };
+  const slots = () => A.mentorHours() || 'đang tạm nghỉ';
   const mentorTx = () => [...(A.MENTOR || []).map((p) => `• ${p.name}: ${M(p.price || A.MENTOR_PRICE)}`), ...(A.MENTOR_MONTHLY || []).map((p) => `• ${p.name}: ${M(p.price)}`)].join('\n');
   const stage = (c) => { const s = A.assistStage(c.id); return s[0].toUpperCase() + s.slice(1); };
   const rng = (c) => { const I = (A.COURSE_INFO || {})[c.id] || {}; return I.from ? I.from + ' lên ' + I.to : c.targetName; };
