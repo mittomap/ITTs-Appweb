@@ -63,5 +63,5 @@ echo "build $V: $(wc -c < dist/hv-$V.js) B js học viên (+ $(cat dist/hoc-$V.j
 # trang thật trỏ tới file không có trên GitHub, admin hiện "Trang quản trị chưa mở được").
 # smoke-test.js kiểm lại: mọi file trang HTML trỏ tới phải nằm trong git.
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  git add -A dist/ 2>/dev/null; git add dist/app-$V.js dist/app-$V.css index.html admin.html mentor.html dev.html version.json 404.html $(node -p "require('./dist/trang-tinh.json').join(' ')") src/man-dau.html src/js/app.js 2>/dev/null || true
+  git add -A dist/ 2>/dev/null; git add dist/app-$V.js dist/app-$V.css index.html admin.html mentor.html dev.html version.json 404.html huong-dan/index.html $(node -p "require('./dist/trang-tinh.json').join(' ')") src/man-dau.html src/js/app.js 2>/dev/null || true
 fi

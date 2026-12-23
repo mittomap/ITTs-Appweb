@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
+<meta name="robots" content="noindex,follow">
 <title>Listening mini test 3 · The Tutors</title>
 <meta name="description" content="Luyện thi VSTEP, APTIS, TOEIC theo mục tiêu đầu ra: bài học tương tác, đề luyện, thi thử và Mentor hỗ trợ.">
 <link rel="canonical" href="https://mittomap.github.io/ITTs-Appweb/luyen-tap/nghe/de-3/">
@@ -22,6 +23,8 @@
   window.ITTS_GOC = g;
   fetch(g + f, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
     if (h.indexOf('ITTS_GOC =') > 0) throw 0; /* lỡ nạp trúng một trang tĩnh: dừng, không tải vòng lặp */
+    /* Trang này có địa chỉ chuẩn riêng: giữ của mình, không lấy của trang chủ (không thì Google gộp mọi trang về trang chủ). Trang không khai (404, admin) thì bỏ */
+    var c = document.querySelector('link[rel="canonical"]'); c = c ? c.outerHTML : ''; h = h.replace(/<link rel="canonical"[^>]*>/, function () { return c; });
     document.open(); document.write(h.replace(/<head>/i, '<head><base href="' + location.origin + g + '">')); document.close();
   }).catch(function () { document.body.innerHTML = '<main><h1>Chưa mở được trang</h1><p>Kiểm tra mạng rồi thử lại.</p><a href="">Tải lại</a></main>'; });
 })();

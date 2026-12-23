@@ -228,6 +228,7 @@ Thay nội dung lớn bằng code (thêm bài mới): khóa chính (B1) thêm m�
 - **Link cũ có #** (voucher, QR, tin nhắn, bài fanpage, `admin.html#/...`, `mentor.html`) tự đổi sang địa chỉ mới, giữ mã và tham số.
 - **Mở thẳng, tải lại:** `scripts/trang-tinh.js` (build gọi) sinh `<trang>/index.html` cho trang chính, khóa, đề luyện, đề thi thử (mã 200, có tiêu đề và ảnh khi dán vào Zalo, Facebook); địa chỉ sâu khác (bài học, đơn hàng, mã voucher) do `404.html` đỡ: trang vẫn mở đúng nhưng máy chủ báo mã 404 nên dán link không có ảnh. Các file này không mang số phiên bản, chỉ đổi khi thêm bớt khóa, đề, sửa tiêu đề. Đừng sửa tay.
 - **Đổi tên miền:** sửa `goc` trong `src/dia-chi.json` rồi build. Tiêu đề, mô tả khi chia sẻ cũng ở file này.
+- **Chặn hay cho Google hiện app:** `RULES.googleOn` (admin › Sẵn sàng mở bán › Hiện trên Google, đang tắt từ 23/12/2026). Tắt thì `scripts/trang-tinh.js` ghi `noindex,follow` vào `index.html`, mọi trang tĩnh, `huong-dan/`; thẻ chia sẻ giữ nguyên. Đổi công tắc thì phải build lại. Không chặn bằng `robots.txt`: Google không vào đọc được thì không thấy noindex.
 - **Vẫn còn #:** artifact trên claude.ai, khung xem trước trong trang quản trị, `dev.html` (không đổi được địa chỉ ở đó).
 - **Chạy trong máy:** `python3 scripts/may-chu.py` thay cho `http.server` (biết trả `404.html` như GitHub Pages). Thêm trang mới: thêm route ở `app.js`, thêm dòng tiêu đề vào `src/dia-chi.json`.
 

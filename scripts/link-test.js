@@ -32,6 +32,7 @@ const dup = MF.filter((f) => /\?v=\d{6}|dist\/hv-/.test(fs.readFileSync(path.joi
       await mo(''); await p.evaluate(() => { sessionStorage.setItem('itts-login', 'demo'); localStorage.setItem('itts-login-last', 'demo'); });
       ok(await mo('luyen-tap/') === 200, ten + ' trang chính trả mã 200'); await dang('/luyen-tap/', 'mở thẳng');
       ok(await mo('luyen-tap/nghe/de-4/') === 200, ten + ' đề luyện trả mã 200'); await dang('/luyen-tap/nghe/de-4/', 'mở thẳng link sâu');
+      { const cn = await p.evaluate(() => [...document.querySelectorAll('link[rel="canonical"]')].map((x) => x.getAttribute('href'))); ok(cn.length === 1 && cn[0].endsWith('/luyen-tap/nghe/de-4/'), ten + ' trang con giữ địa chỉ chuẩn của mình sau khi nạp app: ' + cn); }
       await p.reload(); await cho(); await dang('/luyen-tap/nghe/de-4/', 'tải lại');
       await mo('khoa-hoc/vstep-b1/buoi-1/phan-1/'); await dang('/khoa-hoc/vstep-b1/buoi-1/phan-1/', 'buổi học (qua 404.html)');
       await mo('khoa-hoc/vstep-b1/buoi-1/phan-1'); await dang('/khoa-hoc/vstep-b1/buoi-1/phan-1/', 'thiếu dấu / cuối');
@@ -74,6 +75,13 @@ const dup = MF.filter((f) => /\?v=\d{6}|dist\/hv-/.test(fs.readFileSync(path.joi
     }
     /* Thẻ chia sẻ */
     const h = fs.readFileSync(path.join(R, 'thi-thu/index.html'), 'utf8'); ok(h.includes(`content="${gocs}thi-thu/"`) && /og:image/.test(h), 'thẻ chia sẻ có địa chỉ, ảnh'); ok(/og:image/.test(fs.readFileSync(path.join(R, 'index.html'), 'utf8')), 'trang gốc có thẻ chia sẻ');
+    { const t = fs.readFileSync(path.join(R, 'index.html'), 'utf8').split('</head>')[0]; ok(['rel="canonical"', 'og:title', 'og:image"', 'twitter:card'].every((x) => t.split(x).length === 2), 'trang gốc: mỗi thẻ chia sẻ đúng một dòng'); }
+    /* Công tắc Cho Google hiện app (RULES.googleOn): tắt thì mọi trang công khai có noindex, bật thì không trang nào có; robots.txt không được cấm cả app */
+    { const vm = require('vm'), s = { App: {} }; s.window = s; vm.createContext(s); ['src/js/data/settings.js', 'content-data.js'].forEach((x) => vm.runInContext(fs.readFileSync(path.join(R, x), 'utf8'), s));
+      const on = Object.assign({}, s.App.RULES, (s.ITTS_CONTENT || {}).RULES).googleOn === true, all = JSON.parse(fs.readFileSync(path.join(R, 'dist/trang-tinh.json'), 'utf8')).filter((x) => !/^(admin|mentor)\/|^404/.test(x)).concat('index.html', 'huong-dan/index.html');
+      const sai = all.filter((x) => /<meta name="robots" content="noindex/.test(fs.readFileSync(path.join(R, x), 'utf8').split('</head>')[0]) === on);
+      ok(all.length > 20 && !sai.length, `Google: ${all.length} trang ${on ? 'cho hiện' : 'đang chặn'}` + (sai.length ? ', sai (chạy lại ./scripts/build.sh): ' + sai.slice(0, 5).join(', ') : ''));
+      ok(!fs.existsSync(path.join(R, 'robots.txt')) || !/^Disallow: \/\s*$/m.test(fs.readFileSync(path.join(R, 'robots.txt'), 'utf8')), 'robots.txt không cấm cả app'); }
   } catch (e) { ok(false, 'dừng giữa chừng: ' + e.message.split('\n')[0]); }
   await b.close(); sv.kill(); console.log(fail ? fail + ' lỗi' : 'all passed'); process.exit(fail ? 1 : 0);
 })();

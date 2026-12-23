@@ -7,6 +7,7 @@
   /* { ok, t: việc, s: đang ra sao, go: nơi sửa, must: phải xong trước khi bán } */
   /* Bản đang sửa (nháp), không phải bản học viên đang thấy: tải lại trang mà chưa xuất bản thì công tắc vẫn đúng */
   const sell = () => ((U().W || {}).RULES || {}).selling === true;
+  const gg = () => ((U().W || {}).RULES || {}).googleOn === true;
   const checks = () => {
     const W = U().W, P = W.PAYMENT || {}, C = W.CONTACT || {}, L = [], h = (k) => U().secHref(k);
     const api = has((W.AFI || {}).api) || has((W.MENTOR_ROOM || {}).api), bank = [!has(P.bankCode) && 'mã ngân hàng', !/^\d{6,20}$/.test(String(P.accountNo || '').replace(/\s/g, '')) && 'số tài khoản', !has(P.accountName) && 'tên chủ tài khoản'].filter(Boolean);
@@ -46,11 +47,19 @@
       <section class="qtr-card"><div class="mt-top"><b>Đang bán thật</b><label class="qtr-sw"><input type="checkbox" data-mb="on" ${on ? 'checked' : ''}><i></i><span>${on ? 'Đang bật' : 'Đang tắt'}</span></label></div>
         <p class="qtr-help">Bật thì app bỏ thanh toán mô phỏng, nút điền thông tin mẫu, tài khoản mẫu và mã giảm 100%. Trang quản trị đăng nhập bằng mật khẩu máy chủ. Học viên thấy sau khi bạn xuất bản.</p>
         ${on && pay.length ? `<p class="qtr-help"><b>Khách chưa tự trả tiền được:</b> còn thiếu ${esc(pay.map((x) => x.t.toLowerCase()).join(', '))}. Nút mua đang mời khách nhắn tư vấn viên.</p>` : ''}</section>
+      <section class="qtr-card"><div class="mt-top"><b>Hiện trên Google</b><label class="qtr-sw"><input type="checkbox" data-mb="gg" ${gg() ? 'checked' : ''}><i></i><span>${gg() ? 'Đang bật' : 'Đang tắt'}</span></label></div>
+        <p class="qtr-help">Tắt thì Google gỡ dần app khỏi kết quả tìm kiếm, ai có link vẫn mở và học bình thường. Bật hay tắt đều mất vài ngày tới vài tuần mới thấy. Web giới thiệu có công tắc riêng ở Quản trị web.</p>
+        ${gg() !== (pub.googleOn === true) ? `<p class="qtr-help"><b>Bạn đã ${gg() ? 'bật' : 'tắt'} nhưng chưa xuất bản.</b> Xuất bản xong, nhờ người phụ trách kỹ thuật đưa bản mới lên app thì Google mới thấy.</p>` : ''}
+        ${on && !gg() ? '<p class="qtr-help"><b>App đang bán thật mà khách chưa tìm thấy trên Google.</b> Bạn bật công tắc này rồi xuất bản.</p>' : ''}</section>
       <section class="qtr-card flush"><div class="qtr-ch"><h2>Phải xong trước khi bán</h2><span class="qtr-mute">${done(T1)}</span></div><ul class="qtr-ul in mb-ul">${T1.map(row).join('')}</ul></section>
       <section class="qtr-card flush"><div class="qtr-ch"><h2>Nên xem</h2><span class="qtr-mute">${done(T2)}</span></div><ul class="qtr-ul in mb-ul">${T2.map(row).join('')}</ul></section>
       <section class="qtr-card flush"><div class="qtr-ch"><h2>Cần người trả lời</h2></div><ul class="qtr-ul in mb-ul">${ASK.filter((x) => !x[3] || x[3]()).map(([q, why, k]) => `<li><span><b>${esc(q)}</b><br><span class="qtr-mute">${esc(why)}</span></span><a class="qtr-btn ghost sm" href="${U().secHref(k)}">Mở</a></li>`).join('')}</ul></section>`;
   };
   A.admPages = Object.assign(A.admPages || {}, { moban: page });
+  /* Hiện trên Google: scripts/trang-tinh.js đọc lúc build để ghi hay bỏ thẻ noindex */
+  document.addEventListener('change', (e) => { const t = e.target; if (!t.dataset || t.dataset.mb !== 'gg') return; const W = U().W, v = t.checked;
+    (W.RULES = W.RULES || {}).googleOn = v; A.RULES.googleOn = v; if (U().saveKeys(['RULES']) < 0) { A.toast('Trình duyệt hết chỗ lưu nên chưa lưu được.', { type: 'err' }); return; }
+    U().log(v ? 'Cho Google hiện app' : 'Chặn Google hiện app'); A.toast((v ? 'Đã bật.' : 'Đã tắt.') + ' Bạn nhớ xuất bản nhé.', 'ok'); U().rerender(); });
   document.addEventListener('change', (e) => { const t = e.target; if (!t.dataset || t.dataset.mb !== 'on') return; const W = U().W, v = t.checked;
     const set = () => { (W.RULES = W.RULES || {}).selling = v; A.RULES.selling = v; const n = U().saveKeys(['RULES']); if (n < 0) { A.toast('Trình duyệt hết chỗ lưu nên chưa lưu được.', { type: 'err' }); return; } U().log(v ? 'Bật chế độ bán thật' : 'Tắt chế độ bán thật'); A.toast(v ? 'Đã bật. Bạn xuất bản để học viên thấy.' : 'Đã tắt. Bạn xuất bản để học viên thấy.', 'ok'); U().rerender(); };
     if (v) { /* từ lúc bật, trang quản trị đăng nhập bằng mật khẩu máy chủ: máy này phải có mật khẩu đúng rồi mới cho bật, để không tự khóa mình ở ngoài */
