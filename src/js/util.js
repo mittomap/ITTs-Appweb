@@ -23,39 +23,17 @@ window.App = window.App || {};
      Máy tính 8 đến 11 ô một hàng, điện thoại 5 ô; hàng chẵn đi ngược lại nên đường luôn liền. S: các buổi đã có bài, total: tổng số buổi, o: { goal, sub (dưới cờ), link (buổi) => url } */
   A.rdNow = (s) => { const t = A.sessionStats(s); return A.uiTx(t.started ? 'rdDoing' : 'rdNext', { lam: t.doneN, tong: t.total }); };
   A.hzRoad = (S, total, cur, o) => {
-    if (o.win) return rdWin(S, total, cur, o);
     const n = Math.max(total || 0, S.length) + 1, at = (i, w) => { const r = Math.floor(i / w), k = i % w; return { r: r + 1, c: (r % 2 ? w - k : k + 1), d: i === n - 1 ? '' : k === w - 1 ? 'd' : r % 2 ? 'l' : 'r' }; };
     const W = [8, 9, 10, 11].sort((a, b) => (a - n % a) % a - (b - n % b) % b)[0]; /* số ô một hàng: chọn sao cho hàng cuối ít trống nhất */
     return `<ol class="rd" style="--w:${W}" aria-label="${A.esc(o.label || '')}">${[...Array(n)].map((_, i) => { const a = at(i, W), b = at(i, 5), s = S[i], end = i === n - 1, dn = s && A.sessionStats(s).done, cu = s && cur && s.id === cur.id;
       const cls = `rd-n${dn ? ' on' : ''}${cu ? ' cur' : ''}${end ? ' end' : ''}${!s && !end ? ' soon' : ''}`, stt = !s ? '' : dn ? A.uiTx('rdDone') : cu ? A.rdNow(s) : A.uiTx('rdNew'), tt = end ? '' : A.esc(s ? A.uiTx('hzLesson', { n: s.no }) + ' · ' + s.title + ' · ' + stt : A.uiTx('hzLesson', { n: i + 1 }) + ' · ' + A.uiTx('hzSoon'));
       const inn = end ? `<b>${A.icon.flag(20)} ${A.esc(o.goal)}</b>${o.sub ? `<small>${A.esc(o.sub)}</small>` : ''}` : cu ? `${A.cam('hi', 60)}<b>${s.no}</b>` : dn ? A.icon.check(20) : s ? s.no : i + 1;
       return `<li class="${cls}" style="--r:${a.r};--c:${a.c};--r2:${b.r};--c2:${b.c}" data-d="${a.d}" data-m="${b.d}">${s ? `<a href="${o.link(s)}" title="${tt}" aria-label="${tt}" data-rd="${A.esc(s.no + '|' + stt + '|' + s.title)}"${cu ? ' aria-current="step"' : ''}>${inn}</a>` : `<span${tt ? ` title="${tt}"` : ''}>${inn}</span>`}</li>`; }).join('')}</ol>${(() => { const s = cur || S[S.length - 1]; if (!s) return ''; const st = A.sessionStats(s); return A.rdInfo(s.no, st.done ? A.uiTx('rdDone') : A.rdNow(s), s.title, o.link(s)); })()}`; };
-  /* Đường gọn (o.win, 23/12/2026, anh: "làm gọn lại, ko nhất thiết phải bự"): chỉ một đoạn quanh buổi đang học (2 buổi trước, còn lại phía sau), dấu … cho phần còn lại, rồi cờ đích.
-     Một hàng trên máy tính, hai hàng trên điện thoại; không có dòng tên buổi bên dưới (rê, chạm vẫn hiện tên trong title). Xem đủ các buổi: nút Xem tất cả buổi */
-  const rdWin = (S, total, cur, o) => {
-    const n = Math.max(total || 0, S.length), ci = Math.max(0, cur ? S.findIndex((s) => s.id === cur.id) : S.length), M = 5;
-    /* đầu đoạn: từ buổi 1 nếu buổi đang học còn gần đầu, không thì một ô "…" (các buổi đã qua) rồi 2 buổi trước buổi đang học */
-    const lead = ci > 3, i0 = lead ? Math.min(ci - 2, Math.max(0, n - o.win + 1)) : 0, w = Math.min(n - i0, o.win - (lead ? 1 : 0)), rest = n - i0 - w;
-    const L = (lead ? 1 : 0) + w + (rest > 0 ? 1 : 0) + 1, pos = (j) => { const r2 = Math.floor(j / M), k2 = j % M; return `--r:1;--c:${j + 1};--r2:${r2 + 1};--c2:${r2 % 2 ? M - k2 : k2 + 1}`; }, md = (j) => (j === L - 1 ? '' : j % M === M - 1 ? 'd' : Math.floor(j / M) % 2 ? 'l' : 'r');
-    const li = (j, cls, inner) => `<li class="rd-n${cls}" style="${pos(j)}" data-d="${j === L - 1 ? '' : 'r'}" data-m="${md(j)}">${inner}</li>`;
-    const node = (i, j) => { const s = S[i], dn = s && A.sessionStats(s).done, cu = s && cur && s.id === cur.id;
-      const stt = !s ? '' : dn ? A.uiTx('rdDone') : cu ? A.rdNow(s) : A.uiTx('rdNew'), tt = A.esc(s ? A.uiTx('hzLesson', { n: s.no }) + ' · ' + s.title + ' · ' + stt : A.uiTx('hzLesson', { n: i + 1 }) + ' · ' + A.uiTx('hzSoon'));
-      const inn = cu ? `${A.cam('hi', 60)}<b>${s.no}</b>` : dn ? A.icon.check(20) : s ? s.no : i + 1;
-      /* buổi đã học, buổi đang học: vào bài; buổi sau: mở trang chặng (đủ tên buổi), không vào thẳng bài để khỏi nhảy cóc */
-      return li(j, `${dn ? ' on' : ''}${cu ? ' cur' : ''}${!s ? ' soon' : ''}`, s ? `<a href="${dn || cu || !o.all ? o.link(s) : o.all}" title="${tt}" aria-label="${tt}"${cu ? ' aria-current="step"' : ''}>${inn}</a>` : `<span title="${tt}">${inn}</span>`); };
-    const gapA = (j, txt, tt, on) => li(j, ` gap${on ? ' on' : ''}`, o.all ? `<a href="${o.all}" title="${A.esc(tt)}" aria-label="${A.esc(tt)}">${A.esc(txt)}</a>` : `<span title="${A.esc(tt)}">${A.esc(txt)}</span>`);
-    let j = 0; const out = [];
-    if (lead) out.push(gapA(j++, '…', A.uiTx('rdBefore', { n: i0 }), true));
-    for (let k = 0; k < w; k++) out.push(node(i0 + k, j++));
-    if (rest > 0) out.push(gapA(j++, A.uiTx('rdMore', { n: rest }), A.uiTx('rdMoreT', { n: rest })));
-    out.push(li(j, ' end', `<span><b>${A.icon.flag(20)} ${A.esc(o.goal)}</b>${o.sub ? `<small>${A.esc(o.sub)}</small>` : ''}</span>`));
-    return `<ol class="rd rd-win" style="--w:${L}" aria-label="${A.esc(o.label || '')}">${out.join('')}</ol>`;
-  };
   /* Dòng dưới con đường: tên và trạng thái của buổi đang trỏ tới. Có chuột: rê là đổi, bấm là vào. Màn cảm ứng: chạm lần đầu để xem tên, chạm lần nữa hoặc bấm nút để mở */
   A.rdInfo = (no, st, title, href) => `<div class="rd-i" aria-live="polite"><span><small>${A.esc(A.uiTx('hzLesson', { n: no }))} · ${A.esc(st)}</small><b>${A.esc(title)}</b></span><a class="btn btn-sm b-o" href="${href}">${A.esc(A.uiTx('rdOpen'))}</a></div>`;
   const rdShow = (a) => { const box = a.closest('.hz') && a.closest('.hz').querySelector('.rd-i'); if (!box) return; const [no, st, ...t] = a.dataset.rd.split('|'), x = document.createElement('div'); x.innerHTML = A.rdInfo(no, st, t.join('|'), a.getAttribute('href')); box.innerHTML = x.firstChild.innerHTML; a.closest('.rd').querySelectorAll('.sel').forEach((e) => e.classList.remove('sel')); a.parentNode.classList.add('sel'); };
   ['pointerover', 'focusin'].forEach((ev) => document.addEventListener(ev, (e) => { const a = e.target.closest && e.target.closest('.rd [data-rd]'); if (a && (ev === 'focusin' ? a.matches(':focus-visible') : e.pointerType === 'mouse')) rdShow(a); }));
-  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('.rd [data-rd]'); if (a && e.detail && matchMedia('(hover:none)').matches && !a.parentNode.matches('.sel,.cur') && a.closest('.hz') && a.closest('.hz').querySelector('.rd-i')) { e.preventDefault(); e.stopPropagation(); rdShow(a); } }, true);
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('.rd [data-rd]'); if (a && e.detail && matchMedia('(hover:none)').matches && !a.parentNode.matches('.sel,.cur')) { e.preventDefault(); e.stopPropagation(); rdShow(a); } }, true);
   /* Bậc thang tới đầu ra (góc phải khối mở đầu trang Khóa học): mỗi mức một bậc, đầy dần theo số buổi đã học, bé đứng ở mức đang có, cờ ở đích.
      L: [{ t (tên mức), p (0–100, phần đã học để tới mức này), href, tip }]; bậc đầu là mức lúc bắt đầu. at: bậc bé đang đứng */
   A.hzStair = (L, at, mood) => `<ol class="hz-stair${L.length < 3 ? ' mot' : ''}" style="--n:${L.length}">${L.map((x, i) => { const end = i === L.length - 1, b = `<i style="--p:${x.p}%"></i><b>${A.esc(x.k || x.t)}</b>`;
