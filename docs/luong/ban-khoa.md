@@ -72,7 +72,7 @@ Lập 22/12/2026 sau lần sót popup Mua thêm còn nút 1/3/6/12 tháng. Đổ
 | 6 | Trang thanh toán, bước chọn gói | `views/checkout.js` `A.checkout` (nhánh `/^mo:/`) | thanh trượt `A.glSlider('cos')` + câu `A.moFit`; giá gạch chỉ khi Early bird |
 | 7 | Tính tiền đơn | `views/checkout.js` `A.orderCalc` | mo: không trừ tiền khóa cũ; Early bird theo % |
 | 8 | Giỏ hàng `#/gio-hang` | `views/checkout.js` `A.views.cart`, `cartRow` | bán theo tháng không thêm vào giỏ (đi qua trang chọn lộ trình) |
-| 9 | Trang Khóa học, tab Mục tiêu của tôi | `views/pages.js` `A.goalOwnCard` (Gia hạn thêm tháng → Mua thêm) | không còn thẻ gợi ý Trọn bộ |
+| 9 | Trang Khóa học, thẻ mục tiêu (khối Tư vấn đạt mục tiêu mới trên cùng) | `views/pages.js` `A.goalOwnCard` (Gia hạn thêm tháng → Mua thêm) | không còn thẻ gợi ý Trọn bộ |
 | 10 | Trang một khóa | `views/pages.js` (giá, `cdGoal`, `cdMonthBtn`) | "Từ X mỗi tháng", lối sang Tư vấn đạt mục tiêu |
 | 11 | Trang chủ khách, Học phí | `views/pages.js` guestHome / `views/guest.js` (thread Trang chủ khách), `A.gMoInfo` | thanh trượt dùng chung |
 | 12 | Khung học thử | `views/gtry.js` `gTiers` | "Khi mua gói tháng" |

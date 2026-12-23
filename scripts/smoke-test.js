@@ -233,14 +233,14 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       check(t.skip || (t.got === t.want && t.fn), 'gói tháng gia hạn: hạn mới = hạn cũ + số tháng (đúng ngày), có A.ordWaitCard', JSON.stringify(t)); }
     /* Trang Khóa học chỉ bán theo mục tiêu (22/12/2026): tab Đã sở hữu + Theo mục tiêu, thanh trượt giờ/ngày, danh sách từng khóa thu gọn */
     const mp = await p.evaluate(async () => { const w = () => new Promise((r) => setTimeout(r, 400)), o = {};
-      o.tabs = [...document.querySelectorAll('[data-ctab]')].map((b) => b.dataset.ctab).join(',');
+      o.tabs = [...document.querySelectorAll('[data-ctab]')].map((b) => b.dataset.ctab).join(','); o.top = !!document.querySelector('#view > .gn-note:first-child, #view > :first-child .gn-note') || (document.querySelector('.gn-note') && document.querySelector('.gn-note').getBoundingClientRect().top < document.querySelector('.g-own1').getBoundingClientRect().top);
       document.querySelector('[data-ctab="goal"]').click(); await w();
       o.old = document.querySelectorAll('.cm-pick, .vd-r, [data-cgoal]').length;
       const r = document.querySelector('#gl-r-hpd'); o.slider = !!r;
       if (r) { r.value = String(+r.max); r.dispatchEvent(new Event('input', { bubbles: true })); r.dispatchEvent(new Event('change', { bubbles: true })); await w(); o.focus = document.activeElement && document.activeElement.id === 'gl-r-hpd'; }
       o.rows = document.querySelectorAll('.gl-all .gl-ci').length; o.buy = !!document.querySelector('.gl-buy [data-gbuy], [data-gbuy]');
       document.querySelector('[data-ctab="own"]').click(); await w(); o.back = !!document.querySelector('.course-card.offer, .g-own1'); return o; });
-    check(mp.tabs === 'own,goal' && !mp.old && mp.slider && mp.focus && mp.rows >= 4 && mp.back, `${vp.width}px trang Khóa học: 2 tab, không còn bản đồ tuyến, thanh trượt giờ/ngày giữ tiêu điểm, danh sách từng khóa, quay lại tab Đã sở hữu (${JSON.stringify(mp)})`);
+    check(mp.tabs === 'goal' && mp.top && !mp.old && mp.slider && mp.focus && mp.rows >= 4 && mp.back, `${vp.width}px trang Khóa học: khối Tư vấn đạt mục tiêu mới nằm trên các thẻ khóa, không còn bản đồ tuyến, thanh trượt giờ/ngày giữ tiêu điểm, danh sách từng khóa, quay lại tab Đã sở hữu (${JSON.stringify(mp)})`);
     if (up && up.card) {
       await p.click('.course-card.offer [data-checkout]'); await p.waitForTimeout(400);
       const tot = await p.locator('.co-sumrow b').first().innerText();
