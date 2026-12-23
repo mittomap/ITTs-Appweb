@@ -140,7 +140,7 @@
       /* Ai đang trực: "Thầy Luân (Phòng 1), Cô Lan (Phòng 2)". Phòng chỉ mở khi có Mentor trực; khung giờ chỉ để ghi trong giờ / ngoài giờ */
       const who = S && !S.forced ? A.mq.rooms().filter((r) => S.rooms.includes(r.id)).map((r) => { const L = A.mq.liveBy(r.id); return (L ? L.by : 'Mentor') + ' (' + A.mq.roomLabel(r) + ')'; }).join(', ') : '';
       /* Đã xếp hàng hoặc đang gặp Mentor: chỉ giữ nhãn, bỏ câu "bạn xếp hàng gặp Mentor được" (thẻ bên dưới đã nói rõ trạng thái của mình) */
-      { const me = A.mq.mine(A.mq.read(false)); if (S && me && ['wait', 'call', 'in'].includes(me.status)) return nghi(me.status === 'wait' ? me.want : '-') ? `<span class="tag t-amb">${icon.clock(14)} ${H('stBreak')}</span>` : `<span class="tag t-grn mq-pulse">${H('stOn')}</span>`; }
+      { const me = A.mq.mine(A.mq.read(false)); if (S && me && ['wait', 'call', 'in'].includes(me.status)) return me.status === 'wait' && A.mq.fixing(me) ? `<span class="tag t-amb">${icon.clock(14)} ${H('stFix')}</span>` : nghi(me.status === 'wait' ? me.want : '-') ? `<span class="tag t-amb">${icon.clock(14)} ${H('stBreak')}</span>` : `<span class="tag t-grn mq-pulse">${H('stOn')}</span>`; }
       if (S && nghi()) return `<span class="tag t-amb">${icon.clock(14)} ${H('stBreak')}</span><span class="muted">${H('stBreakS')}</span>`;
       if (S && (Hh || S.forced)) return `<span class="tag t-grn mq-pulse">${H('stOn')}</span><span class="muted">${H('stUntil', { slot: S.slot.name || '', time: S.forced ? T('demoDay') : A.mq.hm(S.end) })}${daily}</span>`;
       /* Ngoài khung giờ mà vẫn có Mentor trực: nhãn xanh Mentor đang sẵn sàng (không ghi Ngoài giờ cạnh câu đang sẵn sàng) */

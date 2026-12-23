@@ -169,6 +169,7 @@
     ['rPickV0', 'Thẻ phòng: khi chưa ai chờ riêng phòng này', 'Chưa có ai'],
     ['rGo', 'Thẻ phòng: nút xếp hàng vào phòng này', 'Xếp hàng phòng này'],
     ['stBreak', 'Giờ trực: nhãn khi Mentor đang trực đều tạm nghỉ', 'Mentor đang tạm nghỉ'],
+    ['stFix', 'Giờ trực: nhãn khi phòng Mentor đang lỗi, Mentor đang mở lại', 'Phòng đang mở lại'],
     ['stBreakS', 'Giờ trực: dòng phụ khi Mentor đang tạm nghỉ', 'Bạn cứ xếp hàng trước, Mentor quay lại sẽ gọi bạn.'],
     ['rPause', 'Thẻ phòng: Mentor đang giải lao (đi đâu đó một lát)', 'Mentor tạm nghỉ một lát, sẽ quay lại'],
     ['rEtaPause', 'Thẻ phòng: chờ dự kiến khi Mentor tạm nghỉ', 'Khi Mentor quay lại'],
