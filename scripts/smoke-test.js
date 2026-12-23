@@ -586,6 +586,8 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     for (let i = 0; i < 40 && await p.$('.gf-test [data-gfa]'); i++) { await p.click((await p.$('.gf-test [data-gfend]')) ? '.gf-test [data-gfend]' : '.gf-test [data-gfa]'); await p.waitForTimeout(60); }
     check(/Kết quả: đúng \d+\/\d+ câu/.test(await p.evaluate(() => (document.querySelector('.gx-tres') || {}).innerText || '')), `${vp.width}px khách xong bài kiểm tra: thấy kết quả (số câu đúng, mức app xếp) trước khi đi tiếp`);
     await p.click('.gx-tres [data-gxstep]'); await p.waitForTimeout(300);
+    /* Chặng có từ 2 tốc độ (23/12/2026) thì hỏi tốc độ trước câu giờ học; tốc độ có đầu vào riêng phải hỏi điểm rồi mới nhận */
+    if (await p.$('[data-gf="pace"]')) { const kh = await p.$('[data-gf="pace"][data-gv]:not([data-gv="mid"])'); await kh.click(); await p.waitForTimeout(300); check(!!(await p.$('[data-gf="pace"]')) && !!(await p.$('[data-gpok]')), `${vp.width}px khách chọn tốc độ có đầu vào riêng: app hỏi đã đủ điểm chưa`); await p.click('[data-gpok="mid"]'); await p.waitForTimeout(300); }
     check(!!(await p.$('[data-gf="hpd"]')), `${vp.width}px khách xong bài kiểm tra: bấm đi tiếp thì sang câu giờ học mỗi ngày`);
     await p.click('[data-gf="hpd"][data-gv="1.5"]'); await p.waitForTimeout(300);
     check(/aptis-/.test((await p.getAttribute('.gx-res a.gx-cta', 'href').catch(() => '')) || ''), `${vp.width}px khách: kết quả lộ trình APTIS, nút Học thử Buổi 1 của chặng đầu`);
