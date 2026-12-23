@@ -181,6 +181,9 @@ Có 3 nơi chạy, mỗi nơi tự cập nhật khi đẩy `main` của repo tư
 | **App học viên + admin cũ** https://mittomap.github.io/ITTs-Appweb/ | `ITTs-Appweb`, `.github/workflows/ci.yml`, việc *Smoke test app* và *Cập nhật GitHub Pages* | `smoke-test.js` trên đúng bản đóng gói đã đẩy (máy tính + điện thoại, file `dist/` có trong git) → qua thì đưa commit sang `claude/project-thread-hwxu91` | Không cần gì |
 | **Nội dung khóa học từ OLMS** (vào app) | `ITTs-Appweb`, `.github/workflows/olms.yml` | Không theo lần đẩy: chạy 4:17 sáng mỗi ngày và nút Run workflow; kiểm đạt mới đẩy `main` + nhánh Pages (docs/06, mục "Nội dung lấy từ OLMS") | Hai ô bí mật `OLMS_USER`, `OLMS_PASS` |
 | **Admin Next.js** (`admin-next/`) | `ITTs-Appweb`, `ci.yml`, việc *Admin Next.js* | Khi `main` có `admin-next/`: `npm ci`, `typecheck`, `build`, `smoke`. **Chưa đưa lên mạng** vì chưa có đăng nhập | Khi có đăng nhập: project Vercel thứ hai (Root Directory `admin-next`, tên miền `admin.thetutors.edu.vn`), secret `VERCEL_ADMIN_PROJECT_ID` (+ `VERCEL_TOKEN`, `VERCEL_ORG_ID`), biến `ADMIN_DEPLOY` = `1` |
+| **Tester thường trực** (23/12/2026) | `ci.yml`, việc *Tester trên bản thật* (sau khi Pages cập nhật) và `tester.yml` (7:00 mỗi sáng, chạy tay được) | `scripts/tester-that.js` mở app, web, máy chủ **đang chạy thật**: đúng bản, máy chủ trả lời kịp, Hỏi Mentor không rơi vào mô phỏng, voucher trường demo, giá và link web sang app. Chỉ đọc, không để lại dữ liệu | Không |
+
+Tester khác bộ kiểm: bộ kiểm dùng máy chủ giả luôn trả lời ngay nên xanh cả khi bản thật hỏng. Lỗi nào người dùng báo mà bộ kiểm không thấy thì thêm một bước vào `tester-that.js`. Luồng hai phía của Hỏi Mentor (cần phòng thử trên máy chủ) và đơn hàng (cần mật khẩu quản trị) chưa có trong tester.
 
 Ghi chú:
 - CI **không build lại** app: nó kiểm đúng các file đã commit. Vẫn chạy `./scripts/build.sh` trên máy trước khi đẩy (mục 5).
