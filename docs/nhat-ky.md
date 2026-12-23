@@ -4,6 +4,8 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 23/12/2026
 
+- **Người đã mua đổi mục tiêu:** form tư vấn báo còn bao nhiêu ngày, lộ trình mới cần bao nhiêu, thiếu thì gia hạn mấy tháng; mục tiêu chỉ đổi khi bấm Nhận lộ trình này. Màn kết quả của khách có thêm khối Bạn muốn thêm gì không. docs/02.
+- **Ai thấy khối nào:** rà 14 loại học viên. Người chưa mua chỉ thấy học thử và Chọn lộ trình, người hết hạn chỉ có một nút Gia hạn, gói còn hạn luôn đứng trước. Bảng ở docs/16, kiểm bằng `scripts/loai-hv-test.js`.
 - **Gộp câu nghe lẻ cùng yêu cầu vào một trang** (anh chọn): Buổi 1 Pre-VSTEP từ 191 còn 121 hoạt động, đủ câu; mỗi câu có nút nghe, thanh tua, lời thoại riêng. Áp cho năm khóa VSTEP, APTIS có câu lẻ và mọi lần kéo bài sau. docs/06, docs/10 mục 57.
 - **Màn học bấm nhanh không nhảy câu:** lần bấm thứ hai rơi trúng nút vừa hiện (Tiếp tục, Phản ánh) thì bỏ qua; nút chuyển trang đứng yên, mẹo nằm dưới hàng nút; chấm xong câu hỏi không nhảy. Có bài kiểm mới. docs/10 mục 56.
 - **Bé đứng trọn trong khung đầu trang** (Trang chủ, Luyện tập, Thi thử, Hỏi Mentor, trang chặng), không bị cắt đáy.

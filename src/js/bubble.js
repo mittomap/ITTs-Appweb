@@ -141,6 +141,7 @@
       opts.push('general');
       ctx = opts[Math.floor(Math.random() * opts.length)];
     }
+    if (!ev && A.loaiHV && A.loaiHV() === 'moi' && !A.daLam()) ctx = 'general'; /* chưa mua, chưa làm bài nào: chưa có buổi đang dở để nhắc */
     if (A.auth && A.auth.guest && !ev) ctx = 'general'; /* khách: chưa có buổi đang dở, chuỗi ngày hay giờ học riêng, chỉ dùng câu chung */
     sessionStorage.setItem('itts-bub-once', JSON.stringify(seen));
     const rec = recent();

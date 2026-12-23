@@ -198,10 +198,11 @@
   A.oddsBlock = oddsBlock; /* dùng lại ở đầu trang Tiến độ */
   /* Qua ngày thi: hỏi kết quả ngay trên thẻ lộ trình (Trang chủ, trang Lộ trình), trả lời xong thì chỉ đúng việc tiếp theo. Lưu ở profile.examRes = { d: ngày thi, r: 'ok' | 'no' } */
   A.examAsk = () => { const U = (k) => esc(A.uiTx(k)), x = prof().examRes || {}, r = x.d === prof().examDate ? x.r : '', ex = A.targetField().exam;
-    return `<section class="card pad pl-cta pl-ask" data-tour-at="today">${cam(r === 'ok' ? 'win' : r ? 'hi' : 'think', 64)}<div><h3>${U(r === 'ok' ? 'exOkT' : r ? 'exNoT' : 'exAskT')}</h3><p class="muted">${U(r === 'ok' ? 'exOkS' : r ? 'exNoS' : 'exAskS')}</p></div><div class="pl-askb">${r === 'ok' ? `<a class="btn b-r" href="${A.url.goal ? A.url.goal(ex) : '#/khoa-hoc'}">${U('heroPickBtn')}</a>` : r ? '' : `<button type="button" class="btn b-r" data-exres="ok">${U('exOk')}</button><button type="button" class="btn b-o" data-exres="no">${U('exNo')}</button>`}${/lo-trinh/.test(A.loc.hash) ? '' : `<a class="btn ${r === 'no' ? 'b-r' : r ? 'b-o' : 'b-link'}" href="#/lo-trinh">${U('plFixDate')}</a>`}</div></section>`; };
+    return `<section class="card pad pl-cta pl-ask" data-tour-at="today">${cam(r === 'ok' ? 'win' : r ? 'hi' : 'think', 64)}<div><h3>${U(r === 'ok' ? 'exOkT' : r ? 'exNoT' : 'exAskT')}</h3><p class="muted">${U(r === 'ok' ? 'exOkS' : r ? 'exNoS' : 'exAskS')}</p></div><div class="pl-askb">${r === 'ok' ? `<a class="btn b-r" href="${A.url.goal ? A.url.goal(ex) : '#/khoa-hoc'}">${U('heroPickBtn')}</a>` : r ? '' : `<button type="button" class="btn b-r" data-exres="ok">${U('exOk')}</button><button type="button" class="btn b-o" data-exres="no">${U('exNo')}</button>`}${/lo-trinh/.test(A.loc.hash) ? '' : `<a class="btn ${r === 'no' ? 'b-r' : r ? 'b-o' : 'b-link'}" href="${A.hien('lotrinh') ? '#/lo-trinh' : '#/ho-so/thong-tin'}">${U('plFixDate')}</a>`}</div></section>`; };
   /* Thẻ ở Trang chủ */
   A.planCard = () => {
     const days = A.examDays();
+    if (!A.hien('lotrinh') && !(days != null && days < 0 && A.loaiHV() === 'het')) return ''; /* chưa có khóa còn hạn thì không có buổi nào để chia việc (loai-hv.js) */
     if (days < 0 && days != null) return A.examAsk();
     const aD = days == null ? askDate() : '';
     if (aD) return `<section class="card pad pl-cta" data-tour-at="today">${cam('hi', 64)}<div><h3>${esc(A.uiTx('plAskT', { ngay: full(parse(aD)) }))}</h3><p class="muted">${esc(A.uiTx('plAskS'))}</p></div><a class="btn b-r" href="#/lo-trinh">${esc(A.uiTx('plAskBtn'))} ${icon.next(16)}</a></section>`;
@@ -220,8 +221,8 @@
     const D = pj.days; if (!D.length) return '';
     const idx = (re) => D.findIndex((o) => o.keys.some((k) => re.test(k)));
     const lastS = D.map((o) => o.keys.some((k) => /^s:/.test(k))).lastIndexOf(true), firstM = idx(/^m1:/);
-    const ph = [];
-    if (lastS >= 0) ph.push(['Học nền tảng', 0, lastS, legs().length > 1 ? 'Các buổi còn lại của ' + legs().map(legName).join(', ') : 'Các buổi còn lại của chặng']);
+    const ph = [], coBai = legs().filter((id) => A.sessionsOf(id).length); /* chỉ kể chặng đã có buổi trong lịch */
+    if (lastS >= 0) ph.push(['Học nền tảng', 0, lastS, coBai.length > 1 ? 'Các buổi còn lại của ' + coBai.map(legName).join(', ') : 'Các buổi còn lại của chặng']);
     const p2s = lastS + 1, p2e = firstM > 0 ? firstM - 1 : D.length - 1;
     if (p2e >= p2s) ph.push(['Luyện đề theo kỹ năng', p2s, p2e, 'Ưu tiên kỹ năng đang yếu']);
     if (firstM >= 0) ph.push(['Thi thử, nước rút', Math.max(firstM, p2s > firstM ? p2s : firstM), D.length - 1, 'Thi thử đủ 4 kỹ năng, xem nhận xét về thời gian làm bài']);
@@ -246,7 +247,10 @@
       <div><button type="button" class="btn b-r" data-plsave${first || Object.keys(D).length ? '' : ' disabled'}>${esc(A.uiTx('plSave'))}</button></div></section>`;
   }
 
-  A.views.plan = () => { let D = {}; return {
+  /* Mở thẳng #/lo-trinh khi chưa có khóa còn hạn: nói vì sao, đưa đúng một nút */
+  const planLock = () => { const het = A.loaiHV() === 'het', W = !het && A.ordSaid ? A.ordSaid() : null, U = (k) => esc(A.uiTx(k)), my = A.myCourse();
+    return { title: 'Lộ trình đến ngày thi', edit: () => '#/chu-giao-dien', crumb: ['#/', 'Trang chủ'], html: () => `<div class="card empty les-lock">${cam('think', 88)}<h2>${U('plLockT')}</h2><p class="muted">${U(het ? 'plLockExp' : W ? 'plLockOrd' : 'plLockS')}</p><div class="row" style="justify-content:center;gap:10px">${het ? `<button type="button" class="btn b-r" data-renew="${esc(my)}">${U('plExpBtn')}</button>` : W ? `<button type="button" class="btn b-r" data-ordwait="${esc(W.oid)}">${U('ordSee')}</button>` : `<a class="btn b-r" href="${A.url.goal ? A.url.goal(A.startExam()) : '#/khoa-hoc'}">${U('heroPickBtn')}</a>`}</div></div>` }; };
+  A.views.plan = () => { if (!A.hien('lotrinh')) return planLock(); let D = {}; return {
     edit: () => '#/quy-tac-hoc',
     title: 'Lộ trình đến ngày thi',
     crumb: ['#/', 'Trang chủ'],
@@ -269,6 +273,7 @@
       const need = !!(ex0 && A.startNeed && A.startNeed(ex0));
       const status = need ? '' : tight && up ? `<div class="pl-warn">${icon.bulb(15)}<div><span>${U('plTight', { gio: hm(minsOf(pl)), them: hm(up) })}</span><div class="pl-fix"><button type="button" class="btn btn-sm b-o" data-pmins="${up}">${U('plFixMins', { gio: hm(up) })}</button></div></div></div>` : sesOver
         ? `<div class="pl-warn">${icon.bulb(15)}<div><span>${U('plOver', { n: theoChang(quaTai(pj.over)) || sesOver + ' buổi' })} ${up ? U('plOverUp', { gio: hm(up) }) : U(!more && !mxm && !(ex0 && A.startWhole && A.startWhole(ex0) && legs().length > 1) ? 'plOverOne' : 'plOverNo')}</span><div class="pl-fix">${up ? `<button type="button" class="btn btn-sm b-o" data-pmins="${up}">${U('plFixMins', { gio: hm(up) })}</button>` : ''}${mxm ? `<button type="button" class="btn btn-sm b-o" data-pmins="${mxm}">${U('plFixMins', { gio: hm(mxm) })}</button>` : ''}${more && !up ? `<button type="button" class="btn btn-sm b-o" data-pwall>${U('plFixDays')}</button>` : ''}${ex0 && A.startWhole && A.startWhole(ex0) && legs().length > 1 ? `<button type="button" class="btn btn-sm b-o" data-stpick="${esc(ex0)}">${U('stChange')}</button>` : ''}<button type="button" class="btn btn-sm b-o" data-pdate>${U('plFixDate')}</button></div></div></div>`
+        : soonN() ? `<p class="pl-ok">${icon.info ? icon.info(15) : icon.check(15)}<span>${U('plSoon')}</span></p>`
         : `<p class="pl-ok">${icon.check(15)}<span>Kịp lộ trình với ${hm(minsOf(pl))} mỗi ngày, ${pl.wd.length} ngày một tuần.${pj.over.length ? ' ' + U('plOverTest') : ''}</span></p>`;
       /* Khóa hết hạn trước ngày thi: báo từ bây giờ, không đợi tới lúc hết hạn */
       const uE = A.units().filter((u) => !u.wait && u.left > 0 && (u.exams || []).includes(ex0)).sort((a, b) => b.end - a.end)[0], lack = uE ? Math.ceil((+exam - +uE.end) / 864e5) : 0;

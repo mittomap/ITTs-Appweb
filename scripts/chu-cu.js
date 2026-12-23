@@ -13,7 +13,7 @@ const dump = async (br, dir) => {
   const s = await serve(dir), pg = await br.newPage();
   await pg.route('**/content-data.js*', (r) => r.fulfill({ contentType: 'text/javascript', body: '' }));
   await pg.route(/^https?:\/\/(?!localhost)/, (r) => r.abort());
-  await pg.goto(`http://localhost:${s.address().port}/dev.html`, { waitUntil: 'load' });
+  await pg.goto(`http://localhost:${s.address().port}/dev.html`, { waitUntil: 'load' }); await pg.waitForTimeout(1500); /* trang tự chuyển địa chỉ lúc mở */ await pg.waitForFunction(() => window.App && window.App.CONTENT_KEYS);
   const d = await pg.evaluate((SKIP) => { const A = window.App, o = {}; A.CONTENT_KEYS.forEach((k) => { if (!SKIP.includes(k) && A[k] !== undefined) o[k] = JSON.parse(JSON.stringify(A[k])); }); return o; }, SKIP);
   await pg.close(); s.close(); return d;
 };

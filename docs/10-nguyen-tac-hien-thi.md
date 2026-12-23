@@ -581,9 +581,15 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Đúng chưa tới nửa thì nút chính là Xem câu sai**, không phải Tiếp tục. Bấm vào tim thì đọc được luật mất tim (số % lấy từ admin).
 - **Lời bé gọi đúng tên phần ghi trên màn.** Phần gộp nhiều kỹ năng thì nói theo dạng bài đang mở.
 
+## 52b. Cặp nút, nút Zalo, số bài học (anh, 23/12/2026)
+
+- **Hai nút đứng cạnh nhau cao bằng nhau, thẳng hàng.** Không để một nút `btn`, một nút `btn-sm` trong cùng hàng. Kiểm: `NUT=1 node scripts/bo-cuc.js`.
+- **Nút mở Zalo luôn dùng `A.icon.zalo`** (web: `ic('zalo')`), không dùng bong bóng chat. Bong bóng chat để cho Hỏi Mentor.
+- **Tư vấn và chỗ bán ghi số bài học, số đề thi thử và số giờ tối thiểu**, không ghi số buổi. Buổi chỉ dùng cho giờ gặp người thật: Mentor, học 1-1, lớp có giáo viên.
+
 ## 53. Con số và lời nói phải có căn cứ của chính người đó (vòng chấm 1, 22/12/2026, 10 người bấm thật)
 
-- Không đưa số dự đoán (vd "82% khả năng đạt", "+4%") cho người chưa làm bài nào: 3/10 người đọc như lời hứa đỗ. Trang chọn lộ trình tắt số % mặc định (`RULES.goalPct`); Nhà tiên tri ở Trang chủ chỉ ra % khi đủ bài có chấm điểm.
+- Không đưa số dự đoán (vd "82% khả năng đạt", "+4%") cho người chưa làm bài nào: 3/10 người đọc như lời hứa đỗ. Anh cho lại % ở form tư vấn (23/12/2026) với điều kiện: khối tên là **Khả năng đạt**, ghi rõ là ước tính, không bao giờ 100%, số nhập ở admin (`GOAL.odds`) và mang nhãn Số tạm; app đã bán thật mà số còn tạm thì chỉ nêu gói giúp gì, không hiện %. Nhà tiên tri ở Trang chủ chỉ ra % khi đủ bài có chấm điểm.
 - Câu nhắc tới điều người dùng đã chọn ("ngày thi bạn chọn") chỉ hiện khi họ đã chọn thật; chưa trả lời thì tính như "chưa có lịch".
 - Một việc một mã: mã đơn trong nội dung chuyển khoản, trên thẻ đơn chờ, màn xong và tin nhắn Zalo là cùng một mã.
 - Chưa có cam kết thì chưa thành trạng thái: mở mã QR chưa phải "đơn chờ"; chỉ khi bấm "Tôi đã chuyển khoản" mới hiện thẻ đơn chờ, và thẻ nói rõ ai xác nhận, khoảng bao lâu, nhắn ai kèm mã gì.
@@ -630,3 +636,11 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Nút nghe đứng đầu từng câu; mỗi lúc phát một đoạn. Tốc độ đọc chỉ một nút cho cả trang. Thanh tua có chỗ chờ sẵn, bấm nghe không đẩy lựa chọn. Chấm xong mới có nút Lời thoại ở câu đó.
 - Đoạn nghe đọc luôn đáp án ("rồi nghe để kiểm tra") thì dòng nhắc nói rõ: tự làm trước, nghe sau.
 - Làm ở `passage()` trong `src/js/qt.js`; kiểm: `scripts/olms/hien-thi-test.js`, `cap-nhat-test.js`.
+- Sổ câu sai: câu không có chữ riêng ghi "Câu 3", không in dòng ô trống; bấm Xem đáp án có cả lời thoại của câu đó (`mistakes.js`).
+
+
+## 58. Khối nào cũng phải hỏi: loại học viên này có dùng tới không (23/12/2026, anh: "hiển thị rất nhiều thứ", "thấy gì, ko thấy gì... phải cân nhắc kỹ cho logic")
+
+- Khối chỉ có nghĩa với người còn khóa thì ẩn với người chưa mua, người đã hết hạn. Ẩn khỏi màn, còn địa chỉ gõ thẳng thì vẫn mở ra một trang nói rõ vì sao và có một nút đi tiếp.
+- Người chưa mua không được thấy nhiều nút mua hơn người đã mua. Mỗi màn một lời mời.
+- Sở hữu khác còn hạn. Bảng ai thấy gì: docs/16. Máy kiểm: `scripts/loai-hv-test.js`.
