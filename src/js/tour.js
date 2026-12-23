@@ -51,8 +51,8 @@
     'lesson-nav': { name: 'Buổi học: danh sách buổi và phần', side: 'right' },
     'lesson-notes': { name: 'Buổi học: nút Sổ tay, Câu sai' },
     'ask-mentor': { name: 'Buổi học, Luyện tập, Sổ câu sai, xem lại Thi thử: nút Hỏi Mentor câu này' },
-    homework: { name: 'Cuối buổi học: thẻ Tài liệu và bài thầy giao' },
-    'ask-mentor-self': { name: 'Cuối buổi học (Tự đánh giá): nút Hỏi Mentor về buổi này' },
+    homework: { name: 'Cuối buổi học: thẻ Bài tập và tài liệu' },
+    'ask-mentor-self': { name: 'Cuối buổi học: nút Hỏi Mentor về buổi này' },
     'ws-head': { name: 'Sổ câu sai: đầu trang' },
     'ws-redo': { name: 'Sổ câu sai: nút Làm lại câu này' },
     daily: { name: 'Luyện tập: Luyện nhanh 5 phút' },
@@ -423,7 +423,7 @@
       const o = stGet(), P = o.pages[pg] = o.pages[pg] || {};
       if (how === 'all' && !force) { P.tries = (P.tries || 0) + 1; stSet(o); }
       /* Học viên: mời xem, không tự phủ màn (vòng chấm 7: tour bật ở ngày thứ hai, chắn đúng nút Học tiếp) */
-      if (!ADM && !MP && !force) { A.toast(A.uiTx('tourMoi'), { key: 'tour-moi', type: 'info', ms: 15000, action: { label: A.uiTx('tourMoiB'), fn: () => A.tour(pg) } }); return; }
+      if (!ADM && !MP && !force) { if (pg !== 'home') return; addEventListener('hashchange', () => document.querySelectorAll('.toast').forEach((x) => { if (x._key === 'tour-moi') x._close(true); }), { once: true }); /* rời Trang chủ thì cất lời mời */ A.toast(A.uiTx('tourMoi'), { key: 'tour-moi', type: 'info', ms: 15000, action: { label: A.uiTx('tourMoiB'), fn: () => A.tour(pg) } }); return; }
       A.tour(pg, how === 'all' ? null : how);
     }, 900);
   };

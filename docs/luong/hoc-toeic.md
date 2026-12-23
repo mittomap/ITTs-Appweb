@@ -131,3 +131,5 @@ Câu hỏi và chấm điểm: `A.qt` (`qt.js`). Icon, đầu trang, hộp tho�
 ## Docs và test
 
 docs/10 (nguyên tắc hiển thị), docs/02 mục 1 và 5c, `url-test.js` khi thêm URL. Tính năng: docs/02 mục cuối. Web đọc theo: `luong/lien-ket-web.md`.
+
+**Đếm câu của bài video:** `A.tvCount(q)` (util.js) là số lần dừng hỏi trên mạch chính, `A.qnOf` cộng cả câu bị nhảy qua khi bật Cho phép bấm nhanh. Khung buổi ghi `tvideo#10~` (`#` số câu, `~` có bấm nhanh, `scripts/chia-goi.js`).

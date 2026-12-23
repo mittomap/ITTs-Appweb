@@ -215,7 +215,7 @@ Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Ment
 
 Áp cho mọi chữ người đọc thấy: app học, admin app, Cổng Mentor, tour, Sổ tay, web giới thiệu. Bản đầy đủ có bảng ví dụ trước/sau: `docs/giong-van.md` của **repo web** (hai bản giữ cùng ý). Skill gốc viết cho blog IELTS: `/mnt/project-files/skills/ielts-the-tutors-voice/SKILL.md`; app, web chỉ lấy tinh thần, không đưa nội dung IELTS vào.
 
-- **Tên thương hiệu của app, web là "The Tutors"**, không dùng "IELTS The Tutors" làm tên thương hiệu. Ngoại lệ cố ý, giữ nguyên: câu nói về nguồn gốc nội dung, trung tâm đứng sau app ("đội ngũ giáo viên IELTS The Tutors biên soạn", khối Uy tín trung tâm), tên fanpage, đường link có chữ `ielts`. Không chắc thì để nguyên và hỏi anh.
+- **Tên thương hiệu của app, web là "The Tutors"**, không dùng "IELTS The Tutors" làm tên thương hiệu. Ngoại lệ cố ý, giữ nguyên: câu nói về nguồn gốc nội dung, trung tâm đứng sau app ("đội ngũ IELTS The Tutors biên soạn", khối Uy tín trung tâm), tên fanpage, đường link có chữ `ielts`. Không chắc thì để nguyên và hỏi anh.
 - **Trả lời trước, điều kiện đặt ngay cạnh.** Câu đầu của thông báo, trang trống, hỏi đáp nói thẳng chuyện gì đang xảy ra và người đọc làm gì tiếp.
 - **Tiếng Việt tự nhiên:** "chọn khóa", "làm lại", "nghe lại"; không "thực hiện việc", "tiến hành".
 - **Có chừng mực:** không hứa chắc kết quả ("chắc chắn đậu", "về đích", "lần sau chắc chắn đúng"); ước tính luôn ghi là để tham khảo. Không lên lớp ("phần còn lại là sự chăm chỉ của bạn"), không gắn nhãn người học.
@@ -594,3 +594,11 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 
 - Mục trong hộp thoại, ngăn kéo mà là đường dẫn thì bấm phải tới trang đó: hộp thoại không được chặn cú bấm của thẻ `a`. Đã có lần cả menu Thêm trên điện thoại bấm không đi đâu.
 - Chọn rồi mới Kiểm tra, ở mọi màn có câu hỏi. Đếm bằng đúng thứ người học thấy trên màn (câu, ô, cặp), không đổi ra phần trăm.
+- Tên mục phải nói thứ quan trọng nhất bên trong, không nói thứ đứng đầu trang. Mục còn việc chưa làm thì không có dấu tích xanh, không ghi Đã hoàn thành; vàng và đỏ chỉ dành cho việc bắt buộc còn nợ.
+
+## 54. Thành phần lớn phải tự co theo chỗ nó đứng, và nhiều kỳ thi phải nhìn ra ngay (23/12/2026, anh: "lỗi thiết kế hả???", "background giống nhau nên nhìn ko phân biệt được đâu là khoá nào")
+
+- Khối mở đầu lớn (`A.hz`) đo theo bề ngang của chính nó (CSS container `hz`), không theo bề ngang màn hình: đặt vào nửa cột (Luyện tập có Bài Mentor giao bên cạnh) thì tiêu đề nhỏ lại theo `cqi`, bé thu vào góc trên như trên điện thoại. Thành phần mới có chữ to hay hình lớn cũng làm vậy: không dùng `vw` cho cỡ chữ của thứ có thể bị đặt vào cột hẹp.
+- Hai thẻ cạnh nhau cao bằng nhau thì thẻ nào cũng phải có nội dung đủ đầy: không để một thẻ cao vì chữ vỡ dòng, thẻ kia trống gần hết.
+- Học viên có từ 2 kỳ thi: mỗi kỳ thi một nền nhạt và họa tiết riêng theo màu kỳ thi (`A.EXAMS[ex].color`, sửa ở admin), tên kỳ thi là nhãn nền nhạt chữ màu kỳ thi ở đầu thẻ; khối thông tin đi kèm cùng màu. Một kỳ thi thì giữ nền theo màu bé. Không dùng viền màu.
+- Việc có hạn mà đã qua hạn ghi rõ "Quá hạn {ngày}", không chỉ đổi màu chữ.

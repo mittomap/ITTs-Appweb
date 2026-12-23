@@ -20,6 +20,8 @@ Anh giao 22/12/2026: "sau mỗi bài đều sẽ có: tài liệu thầy gửi, 
 - Máy chủ (Google Sheet của Hỏi Mentor): tab `Bai nop` (mỗi người mỗi bài một dòng), `Bai nop anh` (ảnh cắt khúc 45.000 ký tự).
 - Máy học viên: `store.hw` (bản ghi lấy từ máy chủ), `store.hwD` (chữ đang viết dở).
 
+**Mục cuối buổi (23/12/2026):** tên theo thứ buổi có, `A.hw.name(S)`: có cả hai là *Bài tập và tài liệu*, chỉ bài giao là *Bài tập thầy giao*, chỉ tài liệu là *Tài liệu thầy gửi*, không có gì là *Tự đánh giá* (`UI_TEXT.lsSelf`). Phần tự đánh giá nằm dưới, trong cùng trang. Địa chỉ vẫn là `/tu-danh-gia`. Trạng thái ở `A.hw.nav(S)`, vẽ ở `endItem()` của `views/lesson.js` (class `.l-end`): còn bài chưa nộp hay cần nộp lại thì nền vàng nhạt, không có dấu tích, dù đã bấm Hoàn thành buổi học; nhãn đó hiện cả ở danh sách buổi khi buổi đã học hết. Tài liệu chưa mở chỉ là nhãn thường, không giục.
+
 Tên chung ở mọi nơi: **Bài thầy giao**. Mentor chưa tự giao được, cách làm ở docs/04 mục cuối.
 
 ## Luật

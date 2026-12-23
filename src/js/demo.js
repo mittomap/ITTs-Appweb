@@ -21,6 +21,12 @@
   const own = () => (A.demoOwn ? A.demoOwn() : ['VSTEP']);
   const stamp = () => A.today() + '#' + VER + '#' + own().join('.'); /* đổi khóa đang sở hữu (popup demo, Hồ sơ) thì dựng lại từ đầu */
   const d0 = (n) => { const x = new Date(); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() + n); return x; };
+  /* Người xem thử đã làm bài thì hôm sau giữ nguyên bài họ làm (vòng chấm 8: mở lại thấy mất điểm, mất bài nộp). Đổi khóa, đổi bản app hoặc quá 14 ngày mới dựng lại */
+  const cu = () => { const S = store.get(), a = String(S.demo || '').split('#'), b = stamp().split('#'); if (S.demo === stamp()) return false;
+    if (!S.demo0 || a[1] !== b[1] || a[2] !== b[2]) return true;
+    const dung = (+S.xp || 0) !== S.demo0[0] || (S.tests || []).length !== S.demo0[1] || (S.orders || []).length !== S.demo0[2];
+    return !dung || Date.now() - S.demo0[3] > 14 * 864e5; };
+  const moc = () => { const S = store.get(); S.demo = stamp(); S.demo0 = [+S.xp || 0, (S.tests || []).length, (S.orders || []).length, Date.now()]; };
   const at = (n, h, m) => { const x = d0(n); x.setHours(h || 0, m || 0, 0, 0); return +x; };
   const key = (n) => A.dayKey(d0(n));
   /* Số giả ngẫu nhiên cố định theo chuỗi: dữ liệu mẫu giống nhau mỗi ngày, chỉ ngày tháng dời theo hôm nay */
@@ -218,7 +224,7 @@
     Object.assign(S0.profile, { name: who.name, fullName: who.fullName, phone: who.phone, email: who.email, contactSeed: 1, target: 'B1', dailyGoal: 0 });
     const O = own();
     /* Chưa sở hữu khóa nào (demo chọn "tài khoản mới"): chỉ có họ tên, không tiến độ, đơn, hồ sơ thi */
-    if (!O.length) { S0.profile.target = t0; /* như tài khoản vừa tạo */ S0.demo = stamp(); store.save(); return; }
+    if (!O.length) { S0.profile.target = t0; /* như tài khoản vừa tạo */ moc(); store.save(); return; }
     if (O.includes('VSTEP') && (A.rule('demoAll') !== false || A.auth.who === 'demo')) S0.profile.starts = Object.assign({}, S0.profile.starts, { VSTEP: 'vstep-b1' }); /* có đủ chặng: học viên mẫu bắt đầu từ chặng A2-B1, chặng A1-A2 vẫn mở được nhưng không xếp vào lộ trình */
     S0.pace = { s: [], nudge: {} };
     /* Ngày có học: 12 ngày liền tới hôm nay (chuỗi đang giữ), trước đó học rải rác 3 tuần */
@@ -243,7 +249,7 @@
     S0.activity[key(0)] = today;
     S0.xp = Object.values(S0.activity).reduce((t, v) => t + v, 0);
     S0.streakShield = A.rule('streakShields');
-    S0.demo = stamp();
+    moc();
     store.save();
   }
 
@@ -251,11 +257,11 @@
   A.demo = {
     on,
     seed,
-    dung() { A.demo.can = null; if (store.get().demo !== stamp()) seed(); },
+    dung() { A.demo.can = null; if (cu()) seed(); },
     /* Gọi lúc tải trang: bật mà chưa dựng hôm nay thì dựng; tắt mà còn dữ liệu mẫu thì xóa */
     ensure() {
       const S = store.get();
-      if (on()) { if (S.demo !== stamp()) { if (!A.goiCo(CAN)) { A.demo.can = CAN; return true; } seed(); return true; } }
+      if (on()) { if (cu()) { if (!A.goiCo(CAN)) { A.demo.can = CAN; return true; } seed(); return true; } }
       else if (S.demo) { wipe(); store.save(); return true; }
       return false;
     }
@@ -298,12 +304,12 @@
       document.removeEventListener('click', tg, true);
       if (!ok) return; /* bấm ra ngoài, Esc, ×: giữ nguyên lựa chọn đang có (lần đầu là đủ mọi kỳ thi) */
       A.demoOwnSet(pick.concat((A.demoOwnSaved() || []).filter((x) => !EX.includes(x)))); /* giữ kỳ thi admin đang tắt, bật lại thì có lại */
-      if (own().join('.') !== cur.join('.') || store.get().demo !== stamp()) { A.demo.seed(); setTimeout(() => location.reload(), 80); } /* hộp thoại đóng còn lùi một mục lịch sử (dialog.js): tải lại ngay thì hai việc giẫm nhau */
+      if (own().join('.') !== cur.join('.') || cu()) { A.demo.seed(); setTimeout(() => location.reload(), 80); } /* hộp thoại đóng còn lùi một mục lịch sử (dialog.js): tải lại ngay thì hai việc giẫm nhau */
     });
   };
   if (!window.ITTS_ADMIN && A.auth && A.auth.who === 'demo') { let ask = null; try { ask = sessionStorage.getItem('itts-demo-ask'); if (ask) sessionStorage.removeItem('itts-demo-ask'); } catch (e) { /* bỏ qua */ }
     if (ask === '1') window.addEventListener('load', () => setTimeout(() => A.demoOwnAsk(true), 300)); }
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-demoown]'); if (b) { e.preventDefault(); A.demoOwnAsk(false); } });
   /* Để tab mở qua đêm: quay lại tab khi đã sang ngày mới thì dựng lại và tải lại trang */
-  if (!window.ITTS_ADMIN) document.addEventListener('visibilitychange', () => { if (!document.hidden && on() && store.get().demo !== stamp()) { A.demo.seed(); location.reload(); } });
+  if (!window.ITTS_ADMIN) document.addEventListener('visibilitychange', () => { if (!document.hidden && on() && cu()) { A.demo.seed(); location.reload(); } });
 })(window.App);

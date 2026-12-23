@@ -330,7 +330,7 @@
     }
     function answer() {
       const g = seg(), x = stOf(g); if (fbNow || !A.qt.done(g.ask, x)) return;
-      const ok = A.qt.grade(g.ask, x), a = { ok, opt: optOf(g.ask, x) };
+      const ok = A.qt.grade(g.ask, x), a = { ok, opt: optOf(g.ask, x) }; if (A.tieng) A.tieng(ok ? 'ok' : 'no');
       if (!s.ans[g.id]) { s.ans[g.id] = { ok, u: A.qt.userText(g.ask, x), opt: a.opt }; s.order.push(g.id); }
       let k = target(q, s.seg, a), last = false;
       /* Trả lời sai nhiều lần cùng một câu: đi tiếp như khi đúng, không giữ học viên lại mãi (kể cả nhánh vòng qua đoạn giảng lại) */

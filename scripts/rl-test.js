@@ -43,10 +43,10 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html';
   await p.goto('about:blank'); await p.goto(BASE + '#/thi-thu/de-1'); await p.waitForTimeout(300); await p.click('[data-act="start"]'); await p.waitForTimeout(200);
   await p.click('[data-flag="L0"]'); await p.waitForTimeout(150);
   check(await p.locator('.mk-nav .mk-q.fl').count() === 1, 'mock: đánh dấu câu Nghe');
-  await p.click('[data-act="submitsec"]'); await p.click('[data-act="submitsec"]'); await p.waitForTimeout(200);
+  const nop = async () => { await p.click('[data-act="submitsec"]'); await p.waitForTimeout(150); { const c = p.locator('.dlg-dam button', { hasText: 'Nộp luôn' }); if (await c.count()) await c.click(); } }; await nop(); await p.waitForTimeout(200);
   await p.locator('#rq1 h4').click(); await p.waitForTimeout(150);
   check(await p.locator('.rl-hi').count() === 0 && await p.locator('.rl-chip').count() === 0, 'mock: đang thi Đọc không sáng đoạn');
-  for (let k = 0; k < 4; k++) { await p.click('[data-act="submitsec"]'); await p.waitForTimeout(120); }
+  for (let k = 0; k < 3; k++) { await nop(); await p.waitForTimeout(120); }
   for (let k = 0; k < 10 && await p.locator('[data-act="snext"]').count(); k++) { await p.click('[data-act="snext"]'); await p.waitForTimeout(80); }
   check(await p.locator('.rl-say').count() === 1, 'mock: kết quả có bé nhận xét');
   await p.click('[data-rev="R"]'); await p.waitForTimeout(200); await p.locator('#rq1 h4').click(); await p.waitForTimeout(200);
