@@ -377,8 +377,8 @@
         if (!myNoteRetry.done) { myNoteRetry.done = 1; setTimeout(myNoteRetry, 1500); }
         /* Đang tải từ máy chủ: chỉ hiện màn chờ, không hiện phòng mẫu (Phòng 1, Phòng 2…) rồi mới đổi sang phòng thật */
         if (A.mq.loading()) return `<section class="card empty mq-load" data-tour-at="mq-status" aria-busy="true">${A.cam('think', 72)}<p class="muted">${H('loading')}</p></section>`;
-        /* Có câu trả lời mới, hoặc vừa gửi câu hỏi (30 phút): danh sách câu hỏi lên trên cùng, giữ nguyên chỗ tới khi rời trang */
-        if (d.asks.some((a) => a.me && ((a.status === 'ans' && !a.seen) || (a.status === 'new' && Date.now() - a.at < 18e5)))) askTop = 1;
+        /* Có câu trả lời mới, hoặc vừa gửi câu hỏi (30 phút), hoặc câu đang trễ hẹn: danh sách câu hỏi lên trên cùng, giữ nguyên chỗ tới khi rời trang */
+        if (d.asks.some((a) => a.me && ((a.status === 'ans' && !a.seen) || (a.status === 'new' && (Date.now() - a.at < 18e5 || A.mq.askLate(a)))))) askTop = 1;
         if (d.asks.some((a) => a.me && a.status === 'ans' && !a.seen)) setTimeout(() => A.mq.seenAll(), 0);
         /* Phần gói (quyền lợi của học viên) nằm trong khối đầu trang, kiểu số liệu không viền; khu phòng và hàng chờ là thẻ riêng có tiêu đề */
         /* Ngoài giờ hoặc chưa có gói: chưa vào phòng được, nên việc làm được ngay (nhắn hỏi, chọn gói) lên trước; các phòng thu vào một dòng bấm mở */
