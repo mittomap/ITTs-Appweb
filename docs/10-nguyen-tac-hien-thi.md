@@ -623,3 +623,9 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Nút chuyển trang đứng yên ở mọi hoạt động. Thứ lúc có lúc không (mẹo, lời bé, nhãn) đặt DƯỚI hàng nút đó, không đặt trên.
 - Chấm xong thì câu hỏi và lựa chọn ở nguyên chỗ, kết quả hiện thêm bên dưới. Thứ không còn dùng (Bấm giờ) thì ẩn mà giữ chỗ. Nút hiện thêm ở thanh đầu trang không được làm thanh đó cao lên.
 - Máy kiểm: `scripts/bam-test.js`.
+
+## 57. Khối nào cũng phải hỏi: loại học viên này có dùng tới không (23/12/2026, anh: "hiển thị rất nhiều thứ", "thấy gì, ko thấy gì... phải cân nhắc kỹ cho logic")
+
+- Khối chỉ có nghĩa với người còn khóa thì ẩn với người chưa mua, người đã hết hạn. Ẩn khỏi màn, còn địa chỉ gõ thẳng thì vẫn mở ra một trang nói rõ vì sao và có một nút đi tiếp.
+- Người chưa mua không được thấy nhiều nút mua hơn người đã mua. Mỗi màn một lời mời.
+- Sở hữu khác còn hạn. Bảng ai thấy gì: docs/16. Máy kiểm: `scripts/loai-hv-test.js`.

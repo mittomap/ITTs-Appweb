@@ -17,7 +17,6 @@
     lotrinh: ['hoc'],          /* thẻ và mục Lộ trình đến ngày thi: chia việc từ các buổi của khóa còn hạn */
     thu: ['moi', 'het'],       /* khối học thử ở Trang chủ */
     moduleThu: ['hoc'],        /* thẻ module làm thử ngay trên Trang chủ; loại khác thấy hàng gọn */
-    goiChuaMua: ['hoc', 'het'], /* Hồ sơ: ô Mentor, Module còn ghi "Chưa mua" */
     muaThem: ['hoc']           /* nút Mua thêm: hết hạn thì chỉ còn một nút Gia hạn */
   };
   A.hien = (k) => {
