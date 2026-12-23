@@ -10,7 +10,7 @@ function hoiRow(o) { return [o.id, mqTime(o.at), mqTxt(o.q), HOI_WHY[o.why] || o
    Chỗ mở lại nội dung (key, path, ed, link) lọc đúng dạng vì ai cũng gửi được tới đây. */
 var RP_TAB = 'Phan anh';
 var RP_HEAD = ['Mã', 'Lúc', 'Tên', 'Điện thoại', 'Vị trí', 'Loại', 'Mô tả', 'Trạng thái', 'Người xử lý', 'Dữ liệu (app đọc, đừng sửa)'];
-var RP_ST = { 'new': 'Mới', doing: 'Đang xử lý', fixed: 'Đã sửa', skip: 'Bỏ qua' };
+var RP_ST = { 'new': 'Mới', doing: 'Đang xử lý', pub: 'Đã sửa, chờ xuất bản', fixed: 'Đã sửa', skip: 'Bỏ qua' };
 function rpRow(o) { return [o.id, mqTime(o.at), mqTxt(o.name), o.phone ? "'" + o.phone : '', mqTxt(o.where + (o.q ? ' · Câu ' + o.q : '')), mqTxt(o.reason), mqTxt(o.text), RP_ST[o.status] || o.status, mqTxt(o.by || ''), JSON.stringify(o)]; }
 function rpHash(v) { v = String(v || '').slice(0, 200); return /^#\/[\w\-\/.~%]*$/.test(v) ? v : ''; }
 function rpRoute(act, p) {

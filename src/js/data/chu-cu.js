@@ -26,4 +26,4 @@ window.App.CHU_CU = {"COURSES":{"kh3rv41m":"ylofzq1u","16ni07o28":"1a7co8p2c","o
 "MENTOR_MONTHLY":{"1wxenonm":"hou9xr"},
 "BUDDIES":{"gd41kq19":"1ub3c3cv","123w8qy19":"16rewg8v","7oe8ci18":"xx5k2k14","qgqfa314":"gryj9v13","1qv03f1k":"1q4tb98e","1re6getn":"li9v7jx","170xjndh":"127fkpts","njzfi8w":"1gwp3xjo","uub5nou":"fgw2rfx","1swtkgk2i":"8131df1d","1aevwwgp":"5bjhwjv","1akkvxr10":"18a0sq2w","136hcgd24":"67x1cq2b","1tm0r901y":"1w056ux2f","gclbgz1j":"8131df1d"},
 "ASSIST":{"enzfcx2u":"17wwb0v2a","znifsv3q":"59xpsk2q","1tfttdhaj":"ob5mrcdh","lqd8pw4m":"1k0jr849","11nk12n5h":"lv8t224j","19c64v6u":"1gcbkoc17","1c90pg73x":"19pom1751"},
-"MENTOR_TOUR":{"rbkh32y":"1j83unl3c","hpttrmep":"gyit5dds","1e6vjpe8t":"h9v2086"}};
+"MENTOR_TOUR":{"rbkh32y":"gt7fxp5e","hpttrmep":"gyit5dds","1e6vjpe8t":"h9v2086","13l6dhf3g":"ttk8bz33","1j83unl3c":"gt7fxp5e"}};

@@ -362,12 +362,12 @@
   };
   /* Cổng Mentor (mentor.html): tour riêng, sửa được ở admin › Hướng dẫn nhân sự › Tour quản trị & Mentor › thẻ Cổng Mentor */
   A.MENTOR_TOUR = [
-    S('main', 'center', 'Chào bạn, đây là Cổng Mentor', 'Nơi bạn điều hành buổi gọi video với học viên, xem học viên đã gặp và báo sự cố cho quản trị. Mình dẫn bạn đi một vòng ngắn.', 'hi'),
+    S('main', 'center', 'Chào bạn, đây là Cổng Mentor', 'Bạn gọi video với học viên, trả lời tin nhắn hỏi và chấm bài học viên nộp ở đây. Mình dẫn bạn đi một vòng ngắn.', 'hi'),
     S('main', 'mp-now', 'Vào trực', 'Đến giờ thì bấm Vào trực: bạn được xếp vào phòng còn trống. Xong nhớ bấm Kết thúc ca ở trang Điều hành buổi.'),
     S('main', 'mp-stats', 'Số liệu của bạn', 'Số lượt đã gặp hôm nay, 7 và 30 ngày qua, tổng phút và mức hiểu bài trung bình bạn chấm sau mỗi lượt.'),
     S('main', 'mp-recent', 'Học viên gặp gần đây', 'Bấm một học viên để xem lại ghi chú và đánh giá của các lượt trước.'),
     S('main', 'mp-todo', 'Việc cần làm', 'Lượt chưa ghi chú, tin nhắn hỏi Mentor chưa trả lời. Làm hết thì ô này trống.'),
-    S('main', 'nav', 'Menu', 'Điều hành buổi, Tin nhắn hỏi, Học viên đã gặp và Báo sự cố. Mật khẩu, Zoom và cài đặt do quản trị lo nên không có ở đây.'),
+    S('main', 'nav', 'Menu', 'Điều hành buổi để gọi video, Tin nhắn hỏi để trả lời câu hỏi, Bài học viên nộp để chấm bài. Bên dưới là Học viên đã gặp và Báo sự cố. Mật khẩu, Zoom và cài đặt do quản trị lo nên không có ở đây.'),
     S('main', 'mp-user', 'Tài khoản', 'Tên bạn trực, cũng là tên học viên thấy. Dùng máy chung thì bấm Đăng xuất khi xong ca.', 'win'),
     S('mpq', 'mq-server', 'Kết nối', 'Cho biết cổng đã nối máy chủ và Zoom sẵn sàng chưa. Zoom chưa sẵn sàng thì báo quản trị ở mục Báo sự cố.'),
     S('mpq', 'mqh-shift', 'Vào trực', 'Bấm Vào trực: app tự chọn phòng còn trống (Phòng 1 trước). Các phòng đều có Mentor thì chờ phòng trống. Học viên thấy bạn theo tên tài khoản. Gần hết giờ trực app báo trước; hết giờ mà phòng rảnh, hoặc đóng trang quá 3 phút, thì ca tự kết thúc.'),
