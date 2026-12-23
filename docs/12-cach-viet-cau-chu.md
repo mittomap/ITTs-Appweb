@@ -38,6 +38,10 @@ Anh: "ví dụ nè, 1 nùi chữ", "rất chi là vô tri", "học mấy tháng,
 
 Bảng câu cũ, câu mới của web và cách viết học từ trang quen (Cake, MoMo, STUDY4): `docs/giong-van.md` của repo web.
 
+## Tin viết sẵn cho học viên gửi đi (23/12/2026)
+
+Tin app, web chép sẵn là **lời của học viên**, không phải phiếu thông tin. Đọc lên phải giống một người đang nhắn Zalo: "Chào trung tâm, mình muốn thi VSTEP B1, cần có chứng chỉ trong 3 tháng. ... Trung tâm tư vấn giúp mình nhé." Không nhãn có dấu hai chấm, gạch đầu dòng, link trang, mũi tên. Khách chưa chọn gì thì tin chỉ hỏi, không bịa thêm.
+
 ## Câu cũ, câu mới
 
 | Câu cũ | Câu mới |
