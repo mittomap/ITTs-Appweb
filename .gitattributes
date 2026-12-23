@@ -1,0 +1,6 @@
+# File đóng gói sinh ra: gộp nhánh không trộn nội dung, không chèn dấu xung đột vào trong (23/12/2026: git đoán nhầm bản dựng này là bản dựng kia đổi tên, chèn dấu xung đột vào bản đang chạy)
+dist/** -merge -diff
+index.html -merge
+mentor.html -merge
+404.html -merge
+version.json -merge

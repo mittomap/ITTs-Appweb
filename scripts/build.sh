@@ -9,6 +9,11 @@ set -e
 cd "$(dirname "$0")/.."
 # Gộp main còn sót dấu xung đột thì dừng, không đóng gói (23/12/2026: từng đẩy nhầm bản như vậy, app trắng trang vài phút)
 if X=$(grep -rlE '^(<<<<<<<|>>>>>>>) ' src docs scripts huong-dan dev.html admin.html); then echo "Còn dấu xung đột chưa gỡ:"; echo "$X"; exit 1; fi
+# Bản dựng cũ trong dist/ bị dính dấu xung đột (trang cũ còn đệm sẽ trắng): lấy lại bản lành từ lịch sử git, không có thì xóa
+for f in $(grep -rlE '^(<<<<<<<|>>>>>>>)' dist 2>/dev/null); do
+  ok=''; for c in $(git log --all -m --format=%h -- "$f" | head -20); do git show "$c:$f" > /tmp/ban-lanh 2>/dev/null || continue; [ -s /tmp/ban-lanh ] || continue; grep -qE '^(<<<<<<<|>>>>>>>)' /tmp/ban-lanh && continue; cp /tmp/ban-lanh "$f"; ok=1; break; done
+  [ -n "$ok" ] || rm -f "$f"; echo "Lấy lại bản lành: $f"
+done
 V=$(date +%s)
 ESB=${ESBUILD:-"npx --yes esbuild@0.28.2"}
 node scripts/kiem-the-script.js # gộp main làm rơi thẻ <script> thì thêm lại (admin.html) hoặc dừng (dev.html)
