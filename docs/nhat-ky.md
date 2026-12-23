@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 23/12/2026
 
+- **Bé đứng trọn trong khung đầu trang** (Trang chủ, Luyện tập, Thi thử, Hỏi Mentor, trang chặng), không bị cắt đáy.
 - **Logo thanh trên to hơn khoảng 20 đến 40%** ở app, admin, trình soạn, web; thanh không cao thêm (ảnh có lề âm). Khung quanh nút chỉ hiện khi đi bằng bàn phím: docs/10.
 - **Đường buổi học:** thẻ khóa hiện một hàng quanh buổi đang học, bấm +N thì mở đủ mọi buổi; rê hay chạm vào buổi có khung thông tin; Trang chủ, trang chặng, Tiến độ dùng đường nhỏ cùng kiểu. docs/02.
 - **Khuyến nghị tốc độ:** app, web gợi ý tốc độ theo ngày thi và giờ học, nêu tổng số giờ của chương trình; chưa kịp thì nêu số giờ ít nhất mỗi ngày và nút nhận mức đó, quá gần ngày thi thì khuyên dời. Mỗi tốc độ có câu hợp với nhu cầu nào. Còn chờ ACA: chương trình Nhanh cân bằng hơn, đầu vào lớp cấp tốc B1. docs/02.
