@@ -1614,7 +1614,6 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
 - Sang hoạt động mới, `goTop` (`views/lesson.js`) đưa thẻ câu hỏi lên dưới thanh trên cùng nếu thẻ nằm thấp hơn 30% màn. Đang ở đầu trang thì mốc này là 45%, nên máy hiện phần đầu trang cao hơn vài dòng (máy GitHub, máy phóng chữ) cũng không cuộn, mũi tên ở nguyên dưới con trỏ.
 - Kiểm: `node scripts/bam-test.js`; giả phần đầu trang cao hơn: thêm `CAO=60` (px).
 
-<<<<<<< HEAD
 ## Phần Mentor theo cách bán mới (23/12/2026 tối)
 
 - **Tên gói:** mua Mentor theo tuần, theo tháng xong thì app gọi đúng tên đó (`A.mentorGoi`, ban.js; mua cả hai thì "Mentor theo tuần, tháng"), không còn "Mentor không giới hạn". Áp ở Hồ sơ, Trang chủ, đầu trang Hỏi Mentor, đơn hàng, trợ lý bé. Gói đã lưu từ trước cũng hiện tên mới.
@@ -1623,7 +1622,7 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
 - **Chữ cũ đã đổi:** `nrHow`, `nrPend`, `grText`, `aPend`, `aGift`, `aUnl`, `pTitle`, `pText`, `kMoreOut`, `how5`. Ngày được tặng, Mentor chưa bắt đầu chỉ còn ở đơn mua theo cách bán cũ nên giữ lại để đọc đơn đó.
 - **8 ngày Mentor kèm Học 1-1:** app chưa bán 1-1 trong app nên chưa có chỗ cấp (docs/04 dòng 8h).
 - **Mentor tạm nghỉ:** mọi Mentor đang trực đều nghỉ thì đầu thẻ ghi "Mentor đang tạm nghỉ" (`stBreak`, `stBreakS`), ô Dự kiến ghi "Khi Mentor quay lại", không còn ghi "đang sẵn sàng" cạnh thẻ báo nghỉ. Điện thoại: phòng có Mentor đứng trước phòng trống.
-=======
+
 ## Kịp hay chưa kịp: một phép tính cho mọi màn (23/12/2026)
 
 - Trước đây Tư vấn đếm tuần chẵn, Lộ trình đếm ngày, nên cùng một người mà nơi ghi "Chưa kịp", nơi ghi "Vừa kịp". Nay cùng dùng `A.goalStudy` (các ngày học thật tới trước ngày thi), `A.goalWks` (số tuần), `A.goalFit` (kịp, vừa kịp, chưa kịp) ở `goal-calc.js`, web chép theo.
@@ -1633,4 +1632,3 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
 - **Đổi ở Lộ trình thì Tư vấn theo:** giờ học, ngày thi, mục tiêu đổi ở Lộ trình (hoặc sang ngày mới) thì lần mở Tư vấn sau lấy số mới (`A.planSig`, `S0` ở goal.js). Bấm thử ở Tư vấn vẫn chỉ ghi vào Lộ trình khi bấm Nhận.
 - **Số đề thi thử:** Lộ trình xếp đúng số đề Tư vấn đã tính cho mục tiêu, trừ đề đã làm (`deCan`). Đề còn dư chỉ xếp khi có ngày trống.
 - Chữ sửa ở admin: `plShort`, `plLateS`, `plShortS`, `plTightS`, `plOkS` (Chữ giao diện); `plOverUpS`, `plOkAll`, `plOkTight`; `hoursRate`, `hoursDe`, `advMock`, `oddsMine`, `oddsLateMine` (chữ form tư vấn). Kiểm: `node scripts/kip-test.js`.
->>>>>>> origin/main
