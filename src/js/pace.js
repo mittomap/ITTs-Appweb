@@ -143,12 +143,13 @@
     },
     _factor() {
       const S = P().s.filter((s) => /^l:/.test(s.k) && !s.rd && s.d != null && !s.dx), parts = {};
-      S.forEach((s) => { const [, sid, pi, gi] = s.k.split(':'), key = sid + ':' + pi; (parts[key] = parts[key] || {})[gi] = s; });
+      /* Bài nhiều câu đo từng câu ("hoạt động.câu"): cộng lại thành một hoạt động, đo đủ các câu mới tính */
+      S.forEach((s) => { const [, sid, pi, g] = s.k.split(':'), [gi, si] = g.split('.'), key = sid + ':' + pi, h = (parts[key] = parts[key] || {}), x = h[gi] = h[gi] || { d: 0, c: {} }; if (si == null) x.d = s.d; else { x.d += s.d - (x.c[si] || 0); x.c[si] = s.d; } });
       const ratios = [];
       Object.keys(parts).forEach((key) => {
         const [sid, pi] = key.split(':'), ses = A.findSession && A.findSession(sid), part = ses && ses.parts[+pi];
         if (!part || !part.mins) return;
-        const pages = part.pages, got = parts[key], idx = Object.keys(got).map(Number).filter((i) => i < pages.length);
+        const pages = part.pages, got = parts[key], idx = Object.keys(got).map(Number).filter((i) => i < pages.length && (!Object.keys(got[i].c).length || Object.keys(got[i].c).length >= A.soMan(pages[i])));
         if (idx.length < Math.ceil(pages.length * 0.8)) return;
         const eAll = pages.reduce((t, q) => t + est.lesson(q), 0), eGot = idx.reduce((t, i) => t + est.lesson(pages[i]), 0);
         const d = idx.reduce((t, i) => t + got[i].d, 0) * (eAll / eGot); /* bù phần trang chưa đo theo tỉ lệ thời gian dự kiến */

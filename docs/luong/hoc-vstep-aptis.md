@@ -37,7 +37,8 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | Mở tiếp chỗ đang dở (`toResume`), Nối cặp (`G.mp`), đơn vị đếm (`dv`) ở `lesson.js` | Bài kiểm `scripts/hoc-test.js` |
 | `dialog.js` (`A.backLayer`) | Nút Quay lại chỉ đóng hộp thoại, tour, ngăn sổ tay đang mở |
 | `rich.js` | Bài giảng dạng chữ (`A.rich`: tiêu đề, gạch đầu dòng, bảng) cho trang `passage` có `plain` |
-| `qt.js` › `passage()` | Bài nhiều câu. Câu con có `audio` riêng thì tự có nút nghe, thanh tua, lời thoại ở từng câu; gộp câu lẻ từ OLMS: `scripts/olms/gop.js` (docs/06, docs/10 mục 57) |
+| `qt.js` › `passage()` | Vẽ bài đọc, bài nghe và câu hỏi của nó. Màn học đưa vào từng câu một (`mot()` ở `lesson.js`), Thi thử và Luyện tập đưa cả bộ |
+| Một câu mỗi màn (NGUYÊN TẮC CỨNG, docs/10 mục 57) | `lesson.js`: `siNow`, `keCau`, `ttCau`; `util.js`: `A.nhieuCau`, `A.soMan`, `A.manXong`, `A.sttMan`; kiểm `scripts/mot-cau-test.js` |
 | `qt-them.js` | 8 dạng thêm theo OLMS (`tn, lm, tb, lb, seq, mw, pic, rd`), cắm vào `qt.js` qua `A.qt.ext`, class `qx-`; soạn ở `src/admin/qt-them.js`; kiểm `scripts/qt-them-test.js`. Thêm dạng mới thì thêm vào file này |
 | `soan-noi.js` | Chỗ soạn bài trước khi nói (`A.sn`, class `sn-`) cho Luyện nói, Tả tranh, Luyện tập nói không Bộ đếm; link câu mẫu `#/cau-mau` (`A.views.demoQ`). Đặc tả: docs/13; kiểm `scripts/soan-noi-test.js` |
 | `data/mock-aptis-2.js`, loại phần `qt` trong `views/mock-a2.js` | Đề APTIS B1 số 2 và dạng câu khác trong Thi thử. Chấm từng phần: docs/02 mục 5d, hàm `A.qt.points`, `A.resPts`, `A.setPts`; kiểm `scripts/cham-diem-test.js` |

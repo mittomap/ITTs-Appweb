@@ -101,6 +101,7 @@ node scripts/thi-toeic-test.js     # khi sửa đề thi thử TOEIC (mock-sets.
 node scripts/tvideo-test.js        # khi sửa video tương tác TOEIC (tvideo.js, src/admin/toeic.js): YouTube giả, ~30 giây; smoke-test tự gọi
 node scripts/soan-noi-test.js      # khi sửa chỗ soạn bài trước khi nói, link câu mẫu (src/js/soan-noi.js), ~25 giây; smoke-test tự gọi
 node scripts/hoc-test.js           # khi sửa màn học, menu Thêm, Nối cặp, Luyện nhanh, sw.js: đi như học viên trên điện thoại và máy tính; smoke-test tự gọi
+node scripts/mot-cau-test.js       # NGUYÊN TẮC CỨNG: mỗi màn học một câu, quét mọi bài mọi khóa (docs/10 mục 57), khi sửa lesson.js, qt.js hoặc nội dung bài: ~5 phút; smoke-test tự gọi
 node scripts/meo-test.js           # khi sửa màn học (lesson.js), mẹo, Mini-test, đếm câu, nút Quay lại (dialog.js): ~40 giây; smoke-test tự gọi
 node scripts/cham-diem-test.js     # khi đụng cách chấm (qt.js points, lesson.js finish), sổ câu sai, loại phần qt trong Thi thử, đề APTIS B1 số 2: ~60 giây; smoke-test tự gọi
 node scripts/qt-them-test.js       # khi sửa 8 dạng câu thêm (src/js/qt-them.js, src/admin/qt-them.js): học viên + trình soạn, ~40 giây; smoke-test tự gọi

@@ -4,7 +4,7 @@
    Ô buổi có data-rds="<mã buổi>" thì rê chuột, tới bằng phím Tab hay chạm lần đầu đều hiện khung thông tin buổi (nội dung: A.sesTip ở views/pages.js). */
 (function (A) {
   const esc = (s) => A.esc(s), T = (k, v) => A.uiTx(k, v);
-  A.rdNow = (s) => { const t = A.sessionStats(s); return T(t.started ? 'rdDoing' : 'rdNext', { lam: t.doneN, tong: t.total }); };
+  A.rdNow = (s) => { const t = A.sessionStats(s); return T(t.started ? 'rdDoing' : 'rdNext', { lam: t.pXong, tong: t.pTong }); };
   const rdStt = (s, cu) => (A.sessionStats(s).done ? T('rdDone') : cu ? A.rdNow(s) : T('rdNew'));
   /* Vị trí ô thứ i khi mỗi hàng w ô, hàng chẵn đi ngược lại nên đường luôn liền; d: hướng đường nối sang ô sau */
   const at = (i, w, n) => { const r = Math.floor(i / w), k = i % w; return { r: r + 1, c: r % 2 ? w - k : k + 1, d: i === n - 1 ? '' : k === w - 1 ? 'd' : r % 2 ? 'l' : 'r' }; };

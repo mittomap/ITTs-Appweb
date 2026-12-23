@@ -109,6 +109,7 @@
   /* Khung chứa bài + câu hỏi; trên điện thoại hiện một trong hai theo tab */
   rl.wrap = (key) => `data-rlwrap="${esc(key)}" data-rlt="${st(key).tab}"`;
   rl.tabs = (key, done, total, pLabel) => { const t = st(key).tab; return `<div class="mk-tabs rl-tabs" role="group" aria-label="Chọn phần đang xem"><button type="button" data-rltab="p" aria-pressed="${t === 'p'}">${icon.read(15)} ${esc(pLabel || 'Bài đọc')}</button><button type="button" data-rltab="q" aria-pressed="${t === 'q'}">${icon.test(15)} Câu hỏi${total ? ` <small>${done}/${total}</small>` : ''}</button></div>`; };
+  rl.tab = (key, tab) => { st(key).tab = tab; };
   rl.reset = (key) => { delete ST[key]; };
   rl.set = (key, q, list) => { const s = st(key); s.q = String(q); s.p = list || []; };
 

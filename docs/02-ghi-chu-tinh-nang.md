@@ -74,7 +74,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 ### 1. Khóa học, bài học, phần
 - **Từ 22/12/2026, nội dung lấy từ OLMS** (Pre-VSTEP, VSTEP B1, APTIS A2, B1, B2 đủ bài học; VSTEP B2 bài 1–30), **tự cập nhật mỗi sáng** bằng GitHub Actions: cách chạy, luật gộp, bảng khóa ở docs/06 mục "Nội dung lấy từ OLMS". Bài học OLMS không theo khuôn 5 phần mà theo tài liệu lớp (Mini-test, Reading, Grammar, Pronunciation, Listening, Exam practice, Bài về nhà...). Giao diện kèm theo:
   - **Chấm câu tự gõ:** không phân biệt hoa thường, dấu câu, viết tắt, 7.30 / 7:30, và gõ tên tiếng Việt không dấu cũng đúng (Da Lat = Đà Lạt).
-  - **Trang nhiều câu** (`passage` có `qs`): qua khi đúng từ `RULES.setPass` (70%); câu con sai vẫn vào Sổ câu sai ("Sai câu 2, 5"), màn kết quả không khen như đúng hết (`UI_TEXT.lsSome`). Nút Kiểm tra ghi "Còn n câu chưa làm" (`lsLeft`).
+  - **Trang nhiều câu** (`passage` có `qs`): qua khi đúng từ `RULES.setPass` (70%); câu con sai vẫn vào Sổ câu sai ("Sai câu 2, 5"), màn kết quả không khen như đúng hết (`UI_TEXT.lsSome`). Màn học mở từng câu một (docs/10 mục 57): cả bài chỉ có kết quả khi đã làm đủ các câu.
   - **Bài giảng dạng chữ** (`plain`, `src/js/rich.js`): nhãn Bài giảng, nút "Đã đọc xong"; phần Grammar có bài giảng thì hiện ở Sổ ngữ pháp (`notes.js`).
   - **File nghe thật**: thanh tua, giờ phút, dừng rồi nghe tiếp đúng chỗ (`A.tts._pos`, `seekHTML`), lỗi mạng thì báo (`UI_TEXT.audioFail`). Điện thoại: trang chỉ có bài nghe thì ô nghe dính dưới thanh đầu trang.
   - **Trả lời ngắn** (`loose`): đủ 60% số từ của đáp án là đúng; viết tắt hay viết đầy đủ (didn't / did not) đều được.
@@ -1448,7 +1448,7 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Hỏi Mentor:** phòng Mentor luôn ở trên, câu hỏi cũ luôn ở dưới (đổi 23/12/2026 tối). Có câu trả lời mới hay câu quá hẹn thì hiện một dòng kèm nút đưa xuống.
 
 ## Quản trị và Cổng Mentor, vòng 5 (23/12/2026)
-- **Phản ánh:** hoạt động có nhiều câu nhỏ thì học viên chọn câu số mấy (`nq` ở `A.reportBtn`). Sửa câu này mở trình soạn, cuộn tới và tô nền đúng câu nhỏ (`A.rpMark`), khung phản ánh ghim ở đầu, nút quay ngay khi bấm.
+- **Phản ánh:** mỗi màn một câu nên phản ánh tự gắn đúng câu đang mở. Sửa câu này mở trình soạn, cuộn tới và tô nền đúng câu nhỏ (`A.rpMark`), khung phản ánh ghim ở đầu, nút quay ngay khi bấm.
 - **Trạng thái "Đã sửa, chờ xuất bản"** (`pub`, `hoi.gs`): dùng khi chỗ vừa sửa còn nằm trong bản nháp. Bấm Đánh dấu đã xuất bản thì các dòng này thành Đã sửa.
 - **Cổng Mentor › Tin nhắn hỏi** là màn riêng (`/hang-cho-mentor/tin-nhan`), cùng trang nên phòng Zoom không bị dựng lại khi chuyển qua lại. Chưa vào trực thì chỉ hiện tin nhắn.
 - **Một tên "Bài thầy giao"** ở app, trình soạn, Bài học viên nộp. Quản trị có link mở thẳng thẻ này trong trình soạn.
@@ -1613,6 +1613,15 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
 
 - Sang hoạt động mới, `goTop` (`views/lesson.js`) đưa thẻ câu hỏi lên dưới thanh trên cùng nếu thẻ nằm thấp hơn 30% màn. Đang ở đầu trang thì mốc này là 45%, nên máy hiện phần đầu trang cao hơn vài dòng (máy GitHub, máy phóng chữ) cũng không cuộn, mũi tên ở nguyên dưới con trỏ.
 - Kiểm: `node scripts/bam-test.js`; giả phần đầu trang cao hơn: thêm `CAO=60` (px).
+
+## Màn học: mỗi màn một câu (23/12/2026, anh: "luôn là 1 câu mỗi màn")
+
+- Bài đọc, bài nghe, bài giảng có nhiều câu trước đây hiện hết các câu trên một màn, nay đi từng câu, bài vẫn ở cạnh. Áp cho mọi khóa. Nguyên tắc: docs/10 mục 57.
+- **Dữ liệu tiến độ** (`store.lesson(id).parts[phần]`): `qi` = hoạt động, `si` = câu trong hoạt động. Bài làm từng câu ở `L.kq['phần:hoạt động.câu']`, bài đang làm dở ở `L.dr` cùng khóa. `qw` câu sai, `qb` câu chưa làm, `qn` [đúng, tổng]; `res` chỉ có khi đã làm đủ câu. Tiến độ ghi theo cách cũ tự tách khi mở bài, không mất câu nào.
+- **Sổ câu sai:** sai câu nào vào sổ ngay câu đó; bài đạt mốc 70% mà còn câu sai thì câu đó vẫn nằm trong sổ. Làm lại chỉ mở câu còn sai.
+- **Tim, đúng liên tiếp, XP** tính theo từng câu. XP một câu trong bài nhiều câu: admin › Luật chung › `xp.sub` (mặc định 5).
+- Đầu màn học ghi "Xong a/b phần" (`lsPhanN`), vòng tròn là % câu đã làm.
+- Kiểm: `node scripts/mot-cau-test.js [mã khóa]`; bỏ phần quét, chỉ đi như học viên: `mot-cau-test.js khong`.
 
 ## Phần Mentor theo cách bán mới (23/12/2026 tối)
 

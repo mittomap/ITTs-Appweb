@@ -57,7 +57,7 @@
           I('Lịch tháng', 'Những ngày bạn có học được tô màu. Bấm mũi tên để xem tháng trước.', 'css:.dlg-streak table, .dlg-streak [class*=cal]'),
           I('Bảo vệ chuỗi', 'Nếu bạn lỡ một ngày, app tự dùng một lượt giữ chuỗi để chuỗi không về 0.', 'text:Bảo vệ chuỗi'),
           I('Chia sẻ', 'Tạo ảnh chuỗi ngày để khoe với bạn bè.', 'text:Chia sẻ')
-        ], 'Một ngày được tính là có học khi bạn làm xong ít nhất một hoạt động có chấm điểm. Cách nhanh nhất là làm Luyện nhanh 5 phút.', '#/'),
+        ], 'Một ngày được tính là có học khi bạn làm xong ít nhất một câu có chấm điểm. Cách nhanh nhất là làm Luyện nhanh 5 phút.', '#/'),
       P(H, 'Bắt đầu', 'tren-dien-thoai', 'Dùng app trên điện thoại',
         'Trên điện thoại, menu nằm ở thanh dưới cùng và các nút nhỏ nằm ở thanh trên. Bạn vẫn dùng được mọi tính năng như trên máy tính.', [
           I('Thanh dưới cùng', 'Bạn chạm để chuyển giữa Trang chủ, Khóa học, Luyện tập và Thi thử. Khi có gói Mentor, bạn thấy thêm mục Mentor. Module, Đăng ký thi, Tiến độ và Sổ tay hướng dẫn nằm trong nút Thêm.', 'nav'),
@@ -101,22 +101,22 @@
           I('Thanh hành trình', 'Mỗi chấm là một câu hỏi. Với câu đã trả lời, bạn bấm vào chấm để xem lại đoạn đó. Xem xong, app đưa bạn về chỗ đang học.', 'css:.tv-line'),
           I('Cho phép bấm nhanh', 'Ô này chỉ có ở bài demo. Khi bật, bạn kéo thanh để tua hoặc bấm số để tới thẳng câu hỏi chưa làm.', 'css:.tv-fast'),
           I('Đang xem đoạn nào', 'Ở đây có tên đoạn và ghi chú ngắn. Nhãn Giải thích cho câu trả lời của bạn nghĩa là video đang giảng riêng cho đáp án bạn vừa chọn. Nếu không mở được YouTube, bạn đọc ghi chú rồi vẫn trả lời câu hỏi được.', 'css:.tv-dock'),
-          I('Bỏ qua', 'Bạn làm hoạt động khác trước cũng được. Khi quay lại, app nhớ chỗ bạn đang xem dở.', 'css:.foot .btn')
+          I('Bỏ qua', 'Bạn làm câu khác trước cũng được. Khi quay lại, app nhớ chỗ bạn đang xem dở.', 'css:.foot .btn')
         ], 'Kết quả được tính theo lần trả lời đầu. Câu hỏi trong đoạn giảng lại chỉ để luyện thêm. Khi bạn xem lại video để ôn, kết quả cũ vẫn được giữ.', '#/khoa-hoc/toeic-450/buoi-1/phan-2'),
-      P(H, 'Khóa học và bài học', 'hoc-mot-buoi', 'Học một bài: từng phần, từng hoạt động',
-        'Bài học VSTEP, APTIS được chia thành nhiều phần ngắn như ôn bài trước, từ vựng, ngữ pháp, 4 kỹ năng, luyện dạng đề và bài về nhà. Bài học TOEIC gồm video tương tác và bài luyện. Mỗi trang có một hoạt động, làm xong bạn bấm Tiếp tục.', [
+      P(H, 'Khóa học và bài học', 'hoc-mot-buoi', 'Học một bài: từng phần, từng câu',
+        'Bài học VSTEP, APTIS được chia thành nhiều phần ngắn như ôn bài trước, từ vựng, ngữ pháp, 4 kỹ năng, luyện dạng đề và bài về nhà. Bài học TOEIC gồm video tương tác và bài luyện. Mỗi màn chỉ có một câu, làm xong bạn bấm Tiếp tục. Bài đọc, bài nghe có nhiều câu thì bài vẫn ở cạnh từng câu.', [
           I('Danh sách bài học và phần', 'Đây là các bài và phần của chặng đang học. Các chặng khác thu gọn, bạn bấm vào để xem bài. Chấm màu cho biết phần nào đang làm, đúng, đúng một phần, sai hay chưa làm.', 'lesson-nav'),
-          I('Tiến trình phần', 'Mỗi ô là một hoạt động (trên điện thoại, bấm số như 2/6 để mở các ô). Màu xanh là đúng, vàng là đúng một phần, hồng là sai. Với phần dài, bạn bấm … để xem các số khác.', 'lesson-prog'),
+          I('Tiến trình phần', 'Mỗi ô là một câu (trên điện thoại, bấm số như 2/6 để mở các ô). Màu xanh là đúng, vàng là đúng một phần, hồng là sai. Với phần dài, bạn bấm … để xem các số khác.', 'lesson-prog'),
           I('Tim và combo', 'Mỗi phần có 5 tim, mỗi lần sai mất một tim. Câu có nhiều ý mà đúng phần lớn thì vẫn giữ tim và được điểm từng ý. Đúng liền 3 câu, bạn được combo và cộng thêm XP. Mini-test và bài kiểm tra không trừ tim.', 'css:.qtop'),
           I('Hỏi Mentor câu này, Phản ánh', 'Nếu đọc giải thích mà vẫn chưa hiểu, bạn bấm Hỏi Mentor. App gửi kèm câu đang làm và đáp án bạn chọn. Nếu thấy đề hoặc đáp án bị sai, bạn bấm Phản ánh.', 'ask-mentor'),
           I('Sổ tay, Câu sai', 'Từ mới, ngữ pháp và câu sai của bài học nằm ở đây để bạn ôn lại.', 'lesson-notes'),
-          I('Tiến độ bài học', 'Số hoạt động đã làm trên tổng số của bài học.', 'text:hoạt động đã làm')
+          I('Tiến độ bài học', 'Số phần đã xong trên tổng số phần của bài học. Vòng tròn là phần trăm câu đã làm.', 'css:.l-top .ring')
         ], 'Khi bạn gặp một dạng câu lần đầu, bé sẽ chỉ cách làm ngay trên câu đó. Bấm Đã hiểu để ẩn.', '#/khoa-hoc/vstep-b1/buoi-4'),
-      P(H, 'Khóa học và bài học', 'dang-hoat-dong', 'Các dạng hoạt động trong bài học',
-        'Mỗi trang là một dạng hoạt động và luôn ghi rõ bạn cần làm gì. Lần đầu gặp dạng mới, bạn sẽ thấy lời hướng dẫn của bé ngay trên câu.', [
-          I('Nhãn dạng câu', 'Cho biết dạng hoạt động. Bấm dấu hỏi cạnh nhãn để xem lại cách làm.', 'css:.qb .tag.up'),
+      P(H, 'Khóa học và bài học', 'dang-hoat-dong', 'Các dạng câu trong bài học',
+        'Mỗi màn là một câu và luôn ghi rõ bạn cần làm gì. Lần đầu gặp dạng mới, bạn sẽ thấy lời hướng dẫn của bé ngay trên câu.', [
+          I('Nhãn dạng câu', 'Cho biết dạng câu. Bấm dấu hỏi cạnh nhãn để xem lại cách làm.', 'css:.qb .tag.up'),
           I('Lời thoại, bài nghe', 'Bạn bấm nút phát để nghe và đổi tốc độ 1x, 0.75x nếu cần. Khi luyện, bạn nghe lại bao nhiêu lần cũng được.', ''),
-          I('Bài nhiều câu', 'Bạn chọn đáp án cho từng câu và bấm số để chuyển câu. Nếu thoát giữa chừng, các câu đã chọn vẫn còn. Làm xong, bạn bấm Kiểm tra để chấm bài và xem giải thích.', 'text:Bấm số câu'),
+          I('Dãy số câu', 'Bấm một số để sang câu đó. Bài đọc, bài nghe có nhiều câu thì bài luôn nằm cạnh từng câu. Bạn thoát giữa chừng, các câu đã làm vẫn còn.', 'css:.sq'),
           I('Thẻ từ, lý thuyết, gõ, nối, sắp xếp', 'Với thẻ từ, bạn bấm để lật xem nghĩa. Sau phần lý thuyết có câu kiểm tra. Các bài gõ đáp án, nối cặp, sắp xếp câu đều được chấm ngay.', ''),
           I('Speaking, Writing', 'Speaking có chỗ soạn bài trước khi nói (không bắt buộc, không tính giờ), có đồng hồ, ghi âm nếu trình duyệt cho phép, tự chấm theo tiêu chí. Writing đếm số từ, có bài mẫu và tiêu chí tự chấm.', '')
         ], 'Nếu đọc giải thích mà vẫn chưa hiểu, bạn bấm Hỏi Mentor câu này ở góc câu hỏi.', '#/khoa-hoc/vstep-b1/buoi-4'),
@@ -133,7 +133,7 @@
           I('XP', 'XP cộng thêm của phần và số lần bạn làm đúng liền nhau.', 'css:.end .chips'),
           I('Số câu đúng', 'Bài nói, bài viết bạn tự chấm nên không tính vào đây. Khi đạt {pct}%, phần sau tự mở.', 'css:.end h3'),
           I('Làm lại câu sai', 'Chỉ làm lại đúng những câu còn sai. Câu đã đúng được giữ nguyên.', 'css:.done-acts [data-act=redo]'),
-          I('Làm lại cả phần', 'Bạn làm lại từ hoạt động 1. Kết quả cũ vẫn được giữ trong lúc làm lại. Làm xong, bạn xem điểm của hai lần rồi chọn dùng kết quả nào. Nếu muốn dừng giữa chừng, bạn chọn Bỏ lượt làm lại. Sổ câu sai và XP đã nhận vẫn được giữ.', 'text:Làm lại cả phần'),
+          I('Làm lại cả phần', 'Bạn làm lại từ câu 1. Kết quả cũ vẫn được giữ trong lúc làm lại. Làm xong, bạn xem điểm của hai lần rồi chọn dùng kết quả nào. Nếu muốn dừng giữa chừng, bạn chọn Bỏ lượt làm lại. Sổ câu sai và XP đã nhận vẫn được giữ.', 'text:Làm lại cả phần'),
           I('Sang phần sau', 'Nếu chưa đủ mốc, bạn vẫn đi tiếp được sau khi bé hỏi lại một lần.', 'css:.done-acts [data-act=nextpart]'),
           I('Lời gợi ý của bé', 'Bé cho biết phần này cần đúng bao nhiêu và bạn nên làm gì tiếp.', 'css:.hint-tip, .res-note, [class*=note]')
         ], '', '#/khoa-hoc/vstep-b1/buoi-4'),

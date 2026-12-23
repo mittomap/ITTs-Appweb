@@ -52,9 +52,9 @@ let fail = 0; const check = (ok, t) => { console.log((ok ? 'OK  ' : 'LỖI ') + 
     /* 9) Màn hai cột (docs/10 mục 42): máy tính cột bài đọc dính khi cuộn; điện thoại xem Bài đọc rồi về đúng chỗ cũ */
     for (const u2 of ['#/khoa-hoc/vstep-b1/buoi-1/phan-12', await p.evaluate(() => App.url.exam(App.PRACTICE.find((x) => x.skill === 'reading' && x.passage).id, true))]) {
       await p.to(u2); const re = p.locator('button:has-text("Làm lại cả phần")'); if (await re.count()) { await re.first().click(); await p.click('.dlg [data-dlg="1"]'); await p.waitForTimeout(250); }
-      if (w <= 1100) { await p.locator('[data-rltab=q]').click(); await p.waitForTimeout(150); } await p.evaluate(() => scrollTo(0, 900)); await p.waitForTimeout(200);
-      if (w > 1100) check(await p.evaluate(() => { const r = document.querySelector('.rl-col-p').getBoundingClientRect(); return r.top > 40 && r.top < 130 && r.bottom <= innerHeight; }), `${w}px ${u2}: cột bài đọc dính theo khi cuộn`);
-      else { await p.locator('[data-rltab=p]').click(); await p.waitForTimeout(150); await p.locator('[data-rltab=q]').click(); await p.waitForTimeout(150); check(await p.evaluate(() => Math.abs(scrollY - 900) < 40), `${w}px ${u2}: xem Bài đọc rồi về đúng câu đang làm`); }
+      if (w <= 1100) { await p.locator('[data-rltab=q]').click(); await p.waitForTimeout(150); } await p.evaluate(() => scrollTo(0, 900)); await p.waitForTimeout(200); const y0 = await p.evaluate(() => scrollY); /* mỗi màn một câu: trang ngắn hơn 900px */
+      if (w > 1100) check(await p.evaluate((y) => { const r = document.querySelector('.rl-col-p').getBoundingClientRect(); return r.top > 40 && (r.top < 130 || y < 900) && r.bottom <= innerHeight; }, y0), `${w}px ${u2}: cột bài đọc dính theo khi cuộn`);
+      else { await p.locator('[data-rltab=p]').click(); await p.waitForTimeout(150); await p.locator('[data-rltab=q]').click(); await p.waitForTimeout(150); check(await p.evaluate((y) => Math.abs(scrollY - y) < 40, y0), `${w}px ${u2}: xem Bài đọc rồi về đúng câu đang làm`); }
     }
     /* 10) Bài luyện không bấm giờ làm dở: đóng tab mở lại vẫn còn, thẻ đề có Làm tiếp */
     const id2 = await p.evaluate(() => App.PRACTICE.filter((x) => x.skill === 'listening')[0].id); await p.to(await p.evaluate((i) => App.url.exam(i, true), id2)); await p.locator('.opt').nth(1).click(); await p.waitForTimeout(150);

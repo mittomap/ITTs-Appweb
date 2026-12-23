@@ -59,6 +59,8 @@ window.App = window.App || {};
      Bấm "…" lật sang nhóm số trước/sau. Dải màu .sq-strip bên dưới (nếu có) hiện khi có số bị ẩn để vẫn thấy đúng/sai cả phần. */
   /* Kết quả đang ghi nhận của một phần buổi học. Đang "Làm lại cả phần" thì kết quả cũ cất ở ps.top và vẫn là kết quả ghi nhận
      cho mở khóa phần sau, tiến độ buổi/khóa, trang Tiến độ; làm xong lượt mới học viên chọn dùng kết quả nào (docs/10 mục 27). */
+  /* Phần đã làm ít nhất một câu, kể cả bài nhiều câu mới làm dở (chưa có ps.res) */
+  A.phanCoBai = (ps) => !!ps && (Object.keys(A.bestRes(ps)).length > 0 || Object.keys(ps.qn || {}).length > 0);
   A.bestRes = (ps) => (!ps ? {} : (A.rsMig(ps), ps.top || ps.res || {}));
   /* Chấm từng phần (docs/02): hoạt động chưa đúng hết cất số ý đúng ở ps.pt[gi] = [đúng, tổng ý] (lần cũ khi đang làm lại: ps.topPt); ps.res vẫn chỉ đúng / sai.
      bestPt = phần điểm từng phần của kết quả đang ghi nhận. ptOf = điểm một hoạt động 0..1. resPts = tổng điểm một phần. ptTxt = in ra: bỏ số lẻ thừa, làm tròn xuống, dấu phẩy.
@@ -70,8 +72,14 @@ window.App = window.App || {};
   A.ptTxt = (x) => String(Math.floor(x * 10 + 1e-6) / 10).replace('.', ',');
   /* Câu tự chấm (thẻ từ, nói, viết, bài giảng không câu hỏi): làm xong là qua, nhưng không tính vào số câu đúng, % đúng, danh hiệu */
   A.selfMark = (q) => !!q && (['cards', 'speak', 'write', 'mw', 'pic', 'rd'].includes(q.kind) || (q.kind === 'passage' && !A.qCount(q)));
+  /* Màn học luôn 1 câu mỗi màn (docs/10 mục 57): hoạt động nhiều câu (bài đọc, bài nghe và các câu của nó) đi thành từng màn. soMan = số màn, manXong = số màn đã làm của một phần */
+  A.nhieuCau = (q) => !!q && q.kind === 'passage' && A.qCount(q) > 1;
+  A.soMan = (q) => (A.nhieuCau(q) ? A.qCount(q) : 1);
+  A.manXong = (p, ps) => p.pages.reduce((t, q, gi) => { const top = ps && ps.top, r = A.bestRes(ps)[gi], n = A.soMan(q), z = ps && (top ? ps.topQn : ps.qn), b = ps && (top ? ps.topQb : ps.qb); return t + (r == null && !(n > 1 && z && z[gi]) ? 0 : n > 1 ? n - ((b || {})[gi] || []).length : 1); }, 0);
+  /* Số thứ tự màn (câu) trong phần, đếm từ 1: số học viên thấy trên dãy ô */
+  A.sttMan = (p, gi, i) => p.pages.slice(0, gi).reduce((t, q) => t + A.soMan(q), 0) + (i || 0) + 1;
   /* Số câu trong một hoạt động; nq: nội dung chưa tải về (scripts/chia-goi.js) */
-  A.qCount = (q) => (q.kind === 'tvideo' ? A.tvCount(q) : q.kind !== 'passage' ? 1 : q.qs ? q.qs.length : q.nq || 0);
+  A.qCount = (q) => (q.kind === 'tvideo' ? A.tvCount(q) : q.kind !== 'passage' ? 1 : (q.qs && q.qs.length) || q.nq || 0); /* chưa tải: qs rỗng, nq vẫn có */
   /* Bài giảng video: số lần dừng hỏi trên mạch chính (trả lời đúng hết). Cùng đường đi với main() của views/tvideo.js, để ở đây vì Trang chủ, Lộ trình đếm câu khi chưa tải trình phát */
   A.tvCount = (q) => {
     const S = Array.isArray(q.segs) ? q.segs : null, seen = new Set(); if (!S) return q.nq || 1;
@@ -91,7 +99,7 @@ window.App = window.App || {};
     const top = ps && !now && ps.top, res = !ps ? {} : now ? ps.res || {} : A.bestRes(ps), pt = !ps ? {} : now ? ps.pt || {} : A.bestPt(ps), qn = (ps && (top ? ps.topQn : ps.qn)) || {}, sf = (ps && (top ? ps.topSf : ps.sf)) || {};
     const qb = (ps && (top ? ps.topQb : ps.qb)) || {}, t = { ok: 0, n: 0, skip: 0, pt: 0, some: 0, todo: 0, done: 0, total: p.pages.length };
     p.pages.forEach((q, gi) => {
-      const r = res[gi]; if (r == null) { t.todo++; return; } t.done++; if (A.selfMark(q) || sf[gi]) return;
+      const r = res[gi]; if (r == null) { t.todo++; if (qn[gi] && !A.selfMark(q)) { t.ok += qn[gi][0]; t.n += qn[gi][1] - (qb[gi] || []).length; } /* đang làm dở bài nhiều câu: tính các câu đã làm */ return; } t.done++; if (A.selfMark(q) || sf[gi]) return;
       const z = A.qnOf(q, qn[gi]), n = z ? z[1] : A.qCount(q), f = A.ptOf(r, pt[gi]), ok = z ? z[0] : r === true ? n : n > 1 ? Math.floor(f * n + 1e-6) : 0;
       t.n += n; t.ok += ok; t.skip += (qb[gi] || []).length + (z ? n - qn[gi][1] : 0); if (n === 1 && !ok && f > 0) { t.some++; t.pt += f; }
     });

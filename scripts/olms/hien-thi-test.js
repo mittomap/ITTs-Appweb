@@ -46,20 +46,5 @@ const PG = {
     ok(r.n === 3 && r.khoa === 0 && r.a === '100' && r.b === '010' && r.phat === '01', N + 'câu có đoạn nghe riêng: mỗi lúc chỉ phát một đoạn', r); ok(r.c === '010' && r.d === '000', N + 'đoạn cũ dừng không tắt nhầm đoạn đang phát', r); ok(r.tua === 1 && r.nhay < 1, N + 'thanh tua hiện ra không đẩy lựa chọn', r); ok(r.mo === 3 && r.t === 'thoai 2', N + 'chấm xong mở lời thoại đúng câu', r);
     ok(!errs.length, N + 'không lỗi JS', errs); await p.close();
   }
-  /* Bài nhiều câu trong buổi học: còn câu trống thì hỏi, chấm rồi mở lại vẫn thấy bài làm, bấm Làm lại mới trắng */
-  for (const [w, h] of [[1280, 800], [390, 844]]) {
-    const p = await b.newPage({ viewport: { width: w, height: h } }), N = w + 'px ', errs = []; p.on('pageerror', (e) => errs.push(e.message));
-    await p.addInitScript(() => { try { sessionStorage.setItem('itts-tour-off', '1'); } catch (e) { /* bỏ qua */ } });
-    const mo = async () => { await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc/vstep-b1/buoi-1/phan-1'); await p.waitForSelector('.card.quiz .eq', { timeout: 20000 }); await p.waitForTimeout(400); };
-    await p.goto(BASE); await p.waitForFunction(() => window.App && App.store); await p.evaluate(() => { localStorage.setItem('itts-demo-off', '1'); localStorage.removeItem('itts-app-v1'); }); await mo();
-    const n = await p.locator('.card.quiz .eq').count(), bam = (i) => p.evaluate((i) => document.querySelectorAll('.card.quiz .eq')[i].querySelector('.opt').click(), i), st = () => p.evaluate(() => ({ dung: document.querySelectorAll('.card.quiz .opt.good').length, chon: document.querySelectorAll('.card.quiz .opt.sel').length, chan: (document.querySelector('.card.quiz .fb-bar,.card.quiz .foot') || {}).innerText }));
-    for (let i = 0; i < n - 1; i++) await bam(i);
-    await p.click('[data-act=check]'); await p.waitForTimeout(300); const hop = p.getByRole('button', { name: 'Chấm luôn' }); ok(await hop.count() === 1, N + 'còn câu trống mà bấm nút: hỏi làm nốt hay chấm luôn');
-    await p.getByRole('button', { name: 'Làm nốt' }).click(); await p.waitForTimeout(700); ok(await p.evaluate((i) => { const y = document.querySelectorAll('.card.quiz .eq')[i].getBoundingClientRect(); return y.top >= 0 && y.top < innerHeight; }, n - 1), N + 'Làm nốt: đưa tới câu còn trống');
-    await p.click('[data-act=check]'); await p.waitForTimeout(300); await hop.click(); await p.waitForTimeout(400); let r = await st(); ok(r.dung === n - 1 && /câu/.test(r.chan) && !/ ý/.test(r.chan), N + 'chấm luôn: câu đã làm có lời giải, câu bỏ trống chưa lộ đáp án, kết quả đếm theo câu', r);
-    await mo(); await p.evaluate(() => { const v = document.querySelector('.card.quiz [data-act=prev]'); if (!document.querySelector('.card.quiz .eq') && v) v.click(); }); r = await st(); ok(r.dung === n && /Làm lại/.test(r.chan), N + 'mở lại bài đã chấm: còn bài làm và lời giải', r);
-    await p.click('[data-act=lamlai]'); await p.waitForTimeout(300); r = await st(); ok(!r.dung && !r.chon, N + 'Làm lại: bài trắng', r);
-    ok(!errs.length, N + 'buổi học không lỗi JS', errs); await p.evaluate(() => localStorage.clear()); await p.close();
-  }
   await b.close(); console.log(fail ? fail + ' FAILED' : 'all passed'); process.exit(fail ? 1 : 0);
 })();
