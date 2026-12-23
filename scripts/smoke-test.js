@@ -197,7 +197,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     else check(up && up.card && up.mini > 0 && (up.credit > 0 || up.early), `${vp.width}px nâng lên Trọn bộ: khóa đã sở hữu thu gọn + thẻ nâng cấp từ ${up ? up.id : '(không có)'}, ${up && up.early ? 'Early bird giá người mới' : 'trừ ' + (up ? up.credit : 0)}`);
     /* Điểm chạm bán hàng (docs/luong/ban-khoa.md, 22/12/2026): khi bán theo tháng, mọi màn bán không còn chữ kiểu cũ, chọn số tháng bằng thanh trượt dùng chung */
     if (MOx && vp.width > 1000) {
-      const BAD = /Trọn bộ|Khóa lẻ|Fast Track|Cấp tốc|tiết kiệm \d|càng rẻ/i, /* tiết kiệm %, càng rẻ: không thúc mua dài (docs/10 mục 46) */ bad = [], h0 = await p.evaluate(() => App.loc.hash);
+      const BAD = /Trọn bộ|Khóa lẻ|Fast Track|nhịp nhanh|(VSTEP|APTIS) B\d Cấp tốc|tiết kiệm \d|càng rẻ/i, /* tiết kiệm %, càng rẻ: không thúc mua dài (docs/10 mục 46) */ bad = [], h0 = await p.evaluate(() => App.loc.hash);
       const txt = () => p.evaluate(() => { const d = document.querySelector('.dlg'); return (d || document.querySelector('#app main, main') || document.body).innerText; });
       for (const h of ['#/khoa-hoc', '#/chon-lo-trinh/vstep', '#/chon-lo-trinh/toeic', '#/']) { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(700); (await txt()).split('\n').filter((l) => BAD.test(l)).forEach((l) => bad.push(h + ': ' + l.slice(0, 80))); }
       for (const t of ['app', 'mentor', 'module']) { await p.evaluate((x) => { window.App.showShop(x); }, t); await p.waitForTimeout(500); (await txt()).split('\n').filter((l) => BAD.test(l)).forEach((l) => bad.push('Mua thêm ' + t + ': ' + l.slice(0, 80)));
@@ -586,6 +586,8 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     for (let i = 0; i < 40 && await p.$('.gf-test [data-gfa]'); i++) { await p.click((await p.$('.gf-test [data-gfend]')) ? '.gf-test [data-gfend]' : '.gf-test [data-gfa]'); await p.waitForTimeout(60); }
     check(/Kết quả: đúng \d+\/\d+ câu/.test(await p.evaluate(() => (document.querySelector('.gx-tres') || {}).innerText || '')), `${vp.width}px khách xong bài kiểm tra: thấy kết quả (số câu đúng, mức app xếp) trước khi đi tiếp`);
     await p.click('.gx-tres [data-gxstep]'); await p.waitForTimeout(300);
+    /* Chặng có từ 2 tốc độ (23/12/2026) thì hỏi tốc độ trước câu giờ học; tốc độ có đầu vào riêng phải hỏi điểm rồi mới nhận */
+    if (await p.$('[data-gf="pace"]')) { const kh = await p.$('[data-gf="pace"][data-gv]:not([data-gv="mid"])'); await kh.click(); await p.waitForTimeout(300); check(!!(await p.$('[data-gf="pace"]')) && !!(await p.$('[data-gpok]')), `${vp.width}px khách chọn tốc độ có đầu vào riêng: app hỏi đã đủ điểm chưa`); await p.click('[data-gpok="mid"]'); await p.waitForTimeout(300); }
     check(!!(await p.$('[data-gf="hpd"]')), `${vp.width}px khách xong bài kiểm tra: bấm đi tiếp thì sang câu giờ học mỗi ngày`);
     await p.click('[data-gf="hpd"][data-gv="1.5"]'); await p.waitForTimeout(300);
     check(/aptis-/.test((await p.getAttribute('.gx-res a.gx-cta', 'href').catch(() => '')) || ''), `${vp.width}px khách: kết quả lộ trình APTIS, nút Học thử Buổi 1 của chặng đầu`);
@@ -638,7 +640,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     check(await p.evaluate(() => !App.demoOwn().length && !App.account().items.length && !App.COURSES.some((c) => c && c.owned) && !App.store.get().xp), `${vp.width}px demo không chọn khóa nào: như tài khoản mới (không khóa, không XP)`);
     /* Đăng xuất ở Hồ sơ (anh 23/12/2026: bấm xong không thấy gì): về trang chủ khách, có dòng báo */
     await p.goto(BASE + '#/ho-so'); await p.waitForTimeout(500); await p.click('[data-logout]'); await p.waitForTimeout(300);
-    await Promise.all([p.waitForNavigation(), p.click('.dlg [data-dlg="1"]')]); await p.waitForTimeout(1200);
+    await p.evaluate(() => { window.moc = 1; }); await p.click('.dlg [data-dlg="1"]'); await p.waitForFunction(() => !window.moc && window.App && App.auth); await p.waitForTimeout(1200);
     check(await p.evaluate(() => App.auth.guest && /^#?\/?$/.test(App.loc.hash) && !document.querySelector('.lg-wall') && /Bạn đã đăng xuất/.test(document.body.innerText)), `${vp.width}px đăng xuất: về trang chủ khách, báo đã đăng xuất`);
     await Promise.all([p.waitForNavigation(), p.evaluate(() => App.auth.login('demo', '12345'))]); await p.waitForTimeout(800);
     await p.goto(BASE + '#/thanh-toan/vstep-b1'); await p.waitForTimeout(500);

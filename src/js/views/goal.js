@@ -24,7 +24,20 @@
   /* Đầu ra gần nhất đang bán: học viên đặt C1 ở Hồ sơ mà kỳ thi chỉ bán tới B2 thì chọn sẵn B2 */
   const fit = (ex, v) => { const L = A.goalGoals(G(), A.goalData(), ex).map((x) => String(x[0])); return L.includes(String(v)) ? String(v) : String(v) === 'A2' ? L[0] : L[L.length - 1] || String(v); };
   const mineOf = (ex) => { const t = A.targetField(ex); return t.mine ? fit(ex, t.mine) : ''; }; /* đích đã đặt của kỳ thi, '' thì để app tự chọn */
-  const S0 = () => { const L = load(), pf = (A.store.get().profile || {}), x = Object.assign({ exam: '', goal: '', nowMode: 'self', now: '', tested: '', whenMode: 'range', when: 10, date: '', hpd: 1.5, pace: 'mid', focus: 'app', picks: null, plan: null, tk: {} }, L); if (!x.tk || typeof x.tk !== 'object') x.tk = {}; /* tk: câu học viên đã tự chọn (tóm tắt gửi tư vấn chỉ ghi các câu này, không ghi mặc định) */
+  /* Tốc độ học viên chọn chỉ đúng cho đúng kỳ thi, mức cần đạt, trình độ lúc chọn: đổi một trong ba thì về Bình thường và hỏi lại, vì khóa Nhanh, Cấp tốc của mỗi chặng đòi đầu vào khác nhau */
+  const paceSig = (S) => [S.exam, S.gOut && S.goal === S.gOut ? S.gw : S.goal, S.nowMode === 'test' && S.tested ? S.tested : S.now].join('|');
+  const paceOf = (S) => (S.paceFor === paceSig(S) ? S.pace : 'mid');
+  const paceTx = (R, id) => { const g = G(), o = (g.paceOptions || []).find((x) => x[0] === id) || [id, id, ''], p = (R.speeds || []).find((x) => x.id === id) || {}, need = (g.paceNeed || {})[p.cid] || '', V = { ten: String(o[1]).toLowerCase(), buoi: p.sessions, tuan: p.weeks, dauvao: need };
+    return { id, name: o[1], need, V, sub: fill(o[2] || '', V), needLine: need ? fill((g.text || {}).paceNeedLine || 'Cần {dauvao}', V) : '' }; };
+  const paceList = (R) => (R && R.ok && (R.speeds || []).length > 1 ? R.speeds.map((p) => paceTx(R, p.id)) : []);
+  /* Hỏi lại "đã có điểm chưa" ngay dưới các thẻ: bài kiểm tra ngắn của app không đo được Nghe, Nói, Viết nên học viên tự trả lời */
+  const paceAsk = (S, R, cls) => { const id = String(S.pAsk || '').split('@'); if (!id[0] || id[1] !== paceSig(S)) return ''; const L = paceList(R), p = L.find((x) => x.id === id[0]), X = G().text || {}; if (!p || !p.need) return '';
+    const V = Object.assign({ thuong: String((L.find((x) => x.id === 'mid') || {}).name || 'Bình thường') }, p.V);
+    return `<div class="${cls || 'gl-alt'} gl-pask" role="group" aria-label="${esc(X.paceAskT || '')}"><p><b>${esc(X.paceAskT || 'Bạn đã có điểm đủ mức này chưa?')}</b> ${esc(fill(X.paceAsk || '', V))}</p><div class="gl-paskb"><button type="button" class="btn btn-sm b-r" data-gpok="${esc(p.id)}">${esc(X.paceYes || 'Mình đủ điểm')}</button><button type="button" class="btn btn-sm b-o" data-gpok="mid">${esc(fill(X.paceNo || 'Chưa có điểm, học {thuong}', V))}</button></div></div>`; };
+  const paceSet = (S, id) => { S.pace = id; S.paceFor = paceSig(S); S.pAsk = ''; S.tk = Object.assign({}, S.tk, { pace: 1 }); S.picks = null; S.plan = null; };
+  /* Chọn một thẻ: có đầu vào riêng thì hỏi trước, chưa đổi lộ trình. Trả true khi đã nhận */
+  const pacePick = (S, R, id) => { const p = paceList(R).find((x) => x.id === id); if (p && p.need && !(paceOf(S) === id)) { S.pAsk = id + '@' + paceSig(S); return false; } paceSet(S, id); return true; };
+  const S0 = () => { const L = load(), pf = (A.store.get().profile || {}), x = Object.assign({ exam: '', goal: '', nowMode: 'self', now: '', tested: '', whenMode: 'range', when: 10, date: '', hpd: 1.5, pace: 'mid', focus: 'app', picks: null, plan: null, tk: {} }, L); if (!x.tk || typeof x.tk !== 'object') x.tk = {}; if (x.focus === 'class') x.focus = 'app'; /* lựa chọn cũ: lớp có giáo viên nay là tốc độ Cấp tốc */ /* tk: câu học viên đã tự chọn (tóm tắt gửi tư vấn chỉ ghi các câu này, không ghi mặc định) */
     if (!L.exam) { const t = A.targetField(); x.goal = t.mine ? fit(t.exam, t.mine) : t.set ? fit(t.exam, t.val) : 'B2'; if (t.mine) { x.exam = t.exam; x.tk.goal = 1; } else if (t.set) x.exam = t.exam; } /* đã mua mà chưa tự chọn đích: mở đúng kỳ thi, đầu ra chặng đã có (TOEIC/APTIS không còn hiện VSTEP B2), không tính là học viên chọn */
     if (!L.exam && pf.examDate && new Date(pf.examDate) > new Date()) { x.whenMode = 'date'; x.date = pf.examDate; x.tk.when = 1; }
     if (x.whenMode === 'range' && !(+x.when > 0)) { x.whenMode = 'none'; x.when = 10; } /* bản lưu cũ: nút Chưa có lịch (when 0) */
@@ -39,7 +52,7 @@
     if ((q === 'date' || all) && S.whenMode === 'date' && S.date) pf.examDate = S.date;
     A.store.save(); };
   /* Số tháng gợi ý theo lần tư vấn đã lưu của học viên (A.moNeed, account.js): hộp Mua thêm, Thanh toán nói số tháng đang chọn vừa / thiếu / dư so với lộ trình */
-  A.goalNeed = (ex) => { const S = load(); if (!S.exam || S.exam !== ex || !S.goal || !(S.now || S.tested) || !((S.tk || {}).now || S.tested || (A.startOf && A.startOf(ex)))) return null; /* trình độ app tạm điền thì chưa tính là lộ trình của học viên */ try { const R = A.goalRun({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), examDays: daysOf(S), hpd: +S.hpd || 1.5, pace: S.pace, focus: S.focus, picks: S.picks, plan: S.plan });
+  A.goalNeed = (ex) => { const S = load(); if (!S.exam || S.exam !== ex || !S.goal || !(S.now || S.tested) || !((S.tk || {}).now || S.tested || (A.startOf && A.startOf(ex)))) return null; /* trình độ app tạm điền thì chưa tính là lộ trình của học viên */ try { const R = A.goalRun({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), examDays: daysOf(S), hpd: +S.hpd || 1.5, pace: paceOf(S), focus: S.focus, picks: S.picks, plan: S.plan });
     return R && R.ok && !R.cls && (R.byMonth ? R.needMonths : R.haveD) ? A.moNeedOf(R) : null; /* đã có đủ hạn (không cần mua): vẫn trả để Mua thêm nói "chưa cần mua thêm" */ } catch (e) { return null; } };
   const weeksOf = (S) => {
     if (S.whenMode === 'none') return 0;
@@ -140,7 +153,7 @@
     const WW = (g.whenWeeks || [2, 4, 8, 13, 26, 52]).map(Number).filter((x) => x > 0).sort((a, b) => a - b), HH = (g.hpdOptions || [0.5, 1, 2, 3]).map(Number).filter((x) => x > 0 && x <= (+g.mHpdCap > 0 ? +g.mHpdCap : 3)).sort((a, b) => a - b); /* không cho chọn quá trần giờ/ngày (mHpdCap): chọn 4 giờ mà số tuần tính theo 3 giờ là hai số lệch nhau */
     const whenBlock = S.whenMode === 'date'
       ? `<input type="date" class="gl-date" id="gl-date" value="${esc(S.date || '')}" min="${ymd(today0())}" aria-label="Ngày thi"><small class="gl-hint">${S.date ? (weeksOf(S) < 0 ? 'Ngày này đã qua, bạn chọn lại ngày thi sắp tới nhé.' : `Còn khoảng ${weeksOf(S)} tuần tới ngày thi.`) : 'Chọn ngày thi bạn đã đăng ký.'}</small>`
-      : S.whenMode === 'none' ? `<small class="gl-hint">App tính theo tốc độ bạn chọn và để dành sẵn thời gian ôn. Khi có ngày thi, bạn quay lại chọn để app tính sát hơn.</small>`
+      : S.whenMode === 'none' ? `<small class="gl-hint">App tính theo số giờ bạn chọn và để dành sẵn thời gian ôn. Khi có ngày thi, bạn quay lại chọn để app tính sát hơn.</small>`
       : slider('when', WW, +S.when || 10, fmtW, Q.when || 'Khi nào thi', WW.filter((w) => [2, 13, 26, 52].includes(w)).map((w) => [w, w < 8 ? w + ' tuần' : w >= 52 ? '1 năm' : Math.round(w / 4.33) + ' tháng']).concat(WW.includes(4) ? [] : []))
         + (H.when ? `<small class="gl-hint">${esc(H.when)}</small>` : '');
     const rows = [
@@ -149,8 +162,8 @@
       [Q.now, `<div class="gl-pick">${ptOk(ex) ? seg('nowMode', [['self', 'Tự chọn'], ['test', 'Làm bài kiểm tra']], S.nowMode) : ''}${nowBlock}</div>`],
       [Q.when, `<div class="gl-pick">${seg('whenMode', [['range', 'Chọn khoảng'], ['date', 'Có ngày thi'], ['none', 'Chưa có lịch']], S.whenMode)}${whenBlock}</div>`],
       [Q.hpd, slider('hpd', HH, +S.hpd || 1.5, fmtH, Q.hpd || 'Thời gian học mỗi ngày', HH.filter((h, i) => [0.5, 1, 2, 4].includes(h) || i === HH.length - 1).map((h) => [h, h < 1 ? Math.round(h * 60) + ' phút' : h + ' giờ']), R.ok && !R.cls && R.recD && knowGoal(S, R) && knowNow(S, R) ? Math.min(HH[HH.length - 1], lateHit(S, R) || R.recD) : null) + (H.hpd ? `<small class="gl-hint">${esc(fill(H.hpd, { ngay: R.days }))}</small>` : '')],
-      [Q.pace, opts('pace', g.paceOptions || [], S.pace, (v) => v === 'fast' && !R.fastAvail, () => (g.text || {}).noFast || 'Chưa có lộ trình học nhanh cho trình độ và cách học này')],
-      [Q.focus, opts('focus', (g.focusOptions || []).map((o) => (o[0] === 'class' && R.noClass && R.classExam ? [o[0], o[1], fill((g.text || {}).noClassHere || 'Hiện chỉ có lớp cho {chang}. Chặng của bạn thì học trên app', { chang: [...new Set((g.classes || []).map((c) => lvl(c.cid)))].join(', ') })] : o)), S.focus, (v) => v === 'class' && !R.classExam, () => (g.text || {}).noClass || 'Chưa mở lớp cho kỳ thi này')]
+      ...(knowGoal(S, R) && knowNow(S, R) && paceList(R).length ? [[Q.pace, opts('pace', paceList(R).map((p) => [p.id, p.name, [p.sub, p.needLine].filter(Boolean).join('. ')]), String(S.pAsk || '').split('@')[1] === paceSig(S) ? String(S.pAsk).split('@')[0] : R.pace) + paceAsk(S, R)]] : []), /* chỉ hỏi khi chặng này có từ 2 tốc độ */
+      ...(R.cls ? [] /* lớp đã có giáo viên, không hỏi cách học */ : [[Q.focus, opts('focus', (g.focusOptions || []).filter((o) => o[0] !== 'class'), R.focus)]])
     ].concat(more || []);
     return rows.map(([t, b], i) => `<div class="gl-q"><h3><span>${i + 1}</span>${esc(t || '')}</h3>${b}</div>`).join('');
   }
@@ -158,7 +171,7 @@
   function road(R) {
     const span = Math.max(R.weeks, R.W || 0) || 1, segs = [];
     const selfAll = R.courses.reduce((s, c) => s + (c.cls ? 0 : c.sessions), 0) || 1, appW = R.weeks * (R.appH / Math.max(1, R.appH + R.mockH));
-    R.courses.forEach((c) => segs.push({ w: c.cls ? Math.ceil(c.sessions / R.perWeek) : appW * c.sessions / selfAll, cls: c.cls ? 'gv' : 'app', t: stg(c.id, c.id === (R.courses[0] || {}).id ? R.nowFrom : ''), d: c.sessions + ' buổi' + (c.owned ? ' · đã có' : c.content ? '' : ' · sắp mở') }));
+    R.courses.forEach((c) => segs.push({ w: c.cls ? Math.ceil(c.sessions / R.perWeek) : appW * c.sessions / selfAll, cls: c.cls ? 'gv' : 'app', t: stg(c.id, c.id === (R.courses[0] || {}).id ? R.nowFrom : ''), d: c.sessions + ' buổi' + (c.cls ? '' : c.owned ? ' · đã có' : c.content ? '' : ' · sắp mở') }));
     if (R.mocks > 0) segs.push({ w: Math.max(0.3, R.weeks - segs.reduce((s, x) => s + x.w, 0)), cls: 'de', t: 'Luyện đề', d: R.mocks + ' đề' }); /* kỳ thi chưa có đề thi thử (GOAL.noMock, vd TOEIC) thì không hứa luyện đề */
     if (R.W > R.weeks) segs.push({ w: R.W - R.weeks, cls: 'free', t: 'Ôn', d: 'dự phòng' });
     const pct = (w) => (w / span * 100).toFixed(2) + '%';
@@ -168,7 +181,7 @@
   }
 
   function result(S, R) {
-    const g = G(), X = g.text || {}, hit = lateHit(S, R), recD = hit || R.recD, V = { can: hm(R.recD), co: hm(R.hpd), tuan: R.weeks, con: R.W, du: Math.max(0, R.W - R.weeks), lop: R.perWeek, phut: R.cls ? R.cls.selfMin : 0, hb: nf(R.hb), hd: nf(R.hd) };
+    const g = G(), X = g.text || {}, hit = lateHit(S, R), recD = hit || R.recD, V = { can: hm(R.recD), co: hm(R.hpd), tuan: R.cls && /^class(Ok|Tight)$/.test(R.kind) ? Math.ceil(R.courses[0].sessions / R.perWeek) /* lớp xong trước, sau đó là phần luyện đề */ : R.weeks, con: R.W, du: Math.max(0, R.W - R.weeks), lop: R.perWeek, phut: R.cls ? R.cls.selfMin : 0, hb: nf(R.hb), hd: nf(R.hd) };
     /* "Cần học X mỗi ngày để kịp": X là mốc nhỏ nhất trên thanh giờ học mà lộ trình xong trước ngày thi (không cộng tuần ôn, không vượt mốc cao nhất). Không mốc nào kịp thì nói như "chưa kịp đợt thi này" (anh 22/12/2026: số trên một màn phải khớp nhau) */
     let kd = R.kind;
     if (kd === 'late') { if (hit) V.can = hm(hit); else if (R.fitW) kd = 'hopeless'; }
@@ -202,12 +215,13 @@
         ${slider('months', MS, P.months || R.needMonths, fmtM, 'Số tháng học', MS.filter((m) => m === 1 || m === MX || String(G().mMarks || '1, 3, 6, 12').split(',').map((x) => +x).includes(m)).map((m) => [m, m === MX ? m + ' tháng' : String(m)]), R.needMonths)}
         <p class="gl-note">${esc(A.moFit(P.months || R.needMonths, A.moNeedOf(R)) || A.moTier())}${P.early && A.early() ? ` <b>${esc(A.early().label)}: giảm thêm ${A.early().moPct}% (${esc(A.money(P.pre))} còn ${esc(A.money(P.price))}).</b>` : ''}</p>`
       : R.cls
-      ? `<div class="sh-list"><div class="sh-opt on"><span class="sh-tx"><b>Lớp có giáo viên ${esc(lvl(R.cls.cid))}</b><small>${R.courses[0].sessions} buổi trực tuyến có giáo viên, ${R.perWeek} buổi mỗi tuần, tự học thêm ${R.cls.selfMin} phút mỗi ngày</small></span><span class="sh-price">${R.cls.fee ? A.money(R.cls.fee) : 'Được tư vấn'}</span></div></div>`
+      ? `<div class="sh-list"><div class="sh-opt on"><span class="sh-tx"><b>${esc((A.UI_TEXT || {}).gfClsT || 'Lớp cấp tốc')} ${esc(lvl(R.cls.cid))}</b><small>${R.courses[0].sessions} buổi trực tuyến có giáo viên, ${R.perWeek} buổi mỗi tuần, tự học thêm ${R.cls.selfMin} phút mỗi ngày</small></span><span class="sh-price">${R.cls.fee ? A.money(R.cls.fee) : 'Được tư vấn'}</span></div></div>`
       : !R.plans.length ? `<p class="gl-note">Bạn đã có đủ phần lộ trình ${esc(ownC.join(', '))} nên không cần mua thêm. Nếu muốn học xong sớm hơn, bạn chọn thêm cách ở phía trên.</p>`
       : `${ownC.length ? `<p class="gl-note" style="margin:0 0 8px">Đã có phần lộ trình ${esc(ownC.join(', '))} nên app không tính tiền phần này.</p>` : ''}<div class="sh-list">${R.plans.map((p) => `<label class="sh-opt${P.id === p.id ? ' on' : ''}"><input type="radio" name="gl-plan" data-gplan="${esc(p.id)}"${P.id === p.id ? ' checked' : ''}><span class="sh-tx"><b>${esc(p.bundle ? A.planName((A.APP_PLANS || []).find((x) => x.id === p.id), R.exam) : (p.n > 1 ? p.n + ' khóa lẻ ' : 'Khóa lẻ ') + p.months + ' tháng')}${p.id === R.suggestedPlan ? ' <i class="sh-best">App gợi ý</i>' : ''}</b><small>${p.bundle ? `Cả lộ trình ${esc(R.exam)}, hạn chung ${p.months} tháng` : `${p.n > 1 ? 'Mỗi khóa hạn riêng ' : 'Hạn '}${p.months} tháng`}</small></span><span class="sh-price">${A.money(p.price)}</span></label>`).join('')}</div>`;
-    const more = [[X.planTitle || 'Bạn học mấy tháng?', `${planBox}<div class="gl-optrow">${optRow}</div>`]].concat(addons ? [[X.addTitle || 'Bạn muốn thêm gì không?', addons]] : []); /* hai câu chọn cuối nằm ở cột câu hỏi, cột kết quả chỉ để xem */
+    const more = [[R.cls ? X.classFee || 'Học phí lớp' : X.planTitle || 'Bạn học mấy tháng?', `${planBox}<div class="gl-optrow">${optRow}</div>`]].concat(addons ? [[X.addTitle || 'Bạn muốn thêm gì không?', addons]] : []); /* hai câu chọn cuối nằm ở cột câu hỏi, cột kết quả chỉ để xem */
     const altC = R.alt ? stgs(R.alt.courses) : '';
-    const alt = R.alt && !R.hopeless && !(R.alt.fast && !R.alt.owned && +R.alt.weeks >= +R.weeks) ? /* nhịp nhanh mà không nhanh hơn số tuần đang hiện thì không mời */ `<div class="gl-alt"><p>${R.alt.owned ? `<b>Muốn chắc hơn?</b> Bạn đã có phần lộ trình ${esc(altC)}, khoảng ${R.alt.weeks} tuần nếu tự học trên app.` : R.alt.fast ? `<b>Muốn nhanh hơn?</b> Học nhịp nhanh hơn, khoảng ${R.alt.weeks} tuần${R.alt.cls ? ', học lớp có giáo viên' : ''}.` : `<b>Muốn chắc hơn?</b> Học đủ các chặng ${esc(altC)} trên app, khoảng ${R.alt.weeks} tuần.`}</p><button type="button" class="btn btn-sm b-o" data-galt>Xem cách này</button></div>` : '';
+    const ap = R.alt && R.alt.pace !== 'mid' ? paceTx(R, R.alt.pace) : null, RW = R.cls ? R.weeks : R.ownW || R.weeks;
+    const alt = R.alt && !(R.hopeless && !ap) && !(ap && !R.alt.owned && +R.alt.weeks >= +RW) ? /* tốc độ nhanh mà không nhanh hơn số tuần đang hiện thì không mời */ `<div class="gl-alt"><p>${ap ? `<b>${esc(fill(X.paceName || 'Tốc độ {ten}', ap.V))}</b> ${esc(ap.sub)}, khoảng ${R.alt.weeks} tuần.${ap.need ? ' ' + esc(fill(X.paceSugNeed || 'Tốc độ này cần {dauvao}.', ap.V)) : ''}` : R.alt.owned ? `<b>Muốn chắc hơn?</b> Bạn đã có phần lộ trình ${esc(altC)}, khoảng ${R.alt.weeks} tuần nếu tự học trên app.` : `<b>Muốn chắc hơn?</b> Học đủ các chặng ${esc(altC)} trên app, khoảng ${R.alt.weeks} tuần.`}</p><button type="button" class="btn btn-sm b-o" data-galt>Xem cách này</button></div>` : '';
     const buyTxt = R.cls ? 'Đăng ký lớp' : R.own ? 'Mua theo lựa chọn của tôi' : 'Mua theo gợi ý';
     const canBuy = R.cls || R.cart.items.length || R.cart.mentor || R.cart.grade;
     return { more, html: `<div class="gl-verdict"><h2>${esc(h)}</h2><span class="tag t-${R.tag === 'grn' ? 'grn' : R.tag === 'amb' ? 'amb' : 'red'}">${esc(lab)}</span></div>
@@ -221,7 +235,7 @@
         <div class="gl-acts">${canBuy ? `<button type="button" class="btn b-r" data-gbuy>${esc(buyTxt)}</button>` : `<a class="btn b-r" href="#/khoa-hoc/${esc(R.courses[0].id)}">Vào học</a>`}${A.consultOn() ? `<button type="button" class="${canBuy ? 'btn b-o' : 'btn btn-sm b-o'}" data-gconsult>${A.consultZalo() ? icon.chat(16) + ' ' + esc(A.consultCfg().zaloBtn || 'Nhắn Zalo tư vấn') : esc(A.consultCfg().title || 'Hỏi tư vấn trước')}</button>` : ''}</div>
         ${R.renew && !R.byMonth ? `<p class="gl-note">${esc(fill(X.renewNote || 'Chặng {chang} của bạn còn {ngay} ngày, chưa đủ để học hết, nên app tính thêm thời gian cho chặng này.', { chang: stgs(R.renew), ngay: R.renew.map((c) => c.left).join(', ') }))}</p>` : ''}
         ${R.planShort && !R.byMonth ? `<p class="gl-note">Lộ trình của bạn dài hơn gói này khoảng ${R.planShort} tháng, nên khi gần hết hạn, bạn sẽ cần gia hạn thêm.</p>` : ''} <!-- gói tháng: câu A.moFit dưới thanh trượt đã nói thiếu / dư, không lặp -->
-        ${soonCourses.length ? `<p class="gl-note">Phần ${esc([...new Set(soonCourses)].join(', '))} đang được mở dần theo lịch. Bạn vẫn mua trước và học được những buổi đã mở.</p>` : ''}</div>
+        ${soonCourses.length && !R.cls ? `<p class="gl-note">Phần ${esc([...new Set(soonCourses)].join(', '))} đang được mở dần theo lịch. Bạn vẫn mua trước và học được những buổi đã mở.</p>` : ''}</div>
       ${alt}
       <p class="gl-note">${esc(fill(X.note, { hb: nf(R.hb), hd: nf(R.hd), du: R.buffer }))}</p>` };
   }
@@ -232,13 +246,13 @@
     if (A.consultZalo && A.consultZalo()) {
       const S = S0(), LD = A.goalLadder(G(), A.goalData(), R.exam), nowL = (LD.find((l) => l[0] === R.now) || [, R.now])[1], P = R.plan || {};
       const T = S.tk || {}, X = A.uiTx, on = R.addons.filter((a) => a.on).map((a) => A.lowF(a.name)).join(', '), price = (n) => X('zmPrice', { gia: A.money(n) });
-      const PACE = { fast: 'nhanh', mid: 'vừa phải', slow: 'chậm mà chắc' }, FOC = { app: 'tự học trên app', mix: 'học trên app, có người kèm', class: 'học lớp có giáo viên' };
+      const PACE = Object.fromEntries((G().paceOptions || []).map((o) => [o[0], String(o[1]).toLowerCase()])), FOC = { app: 'tự học trên app', addon: 'học trên app, có Mentor kèm' };
       /* Chỉ kể điều học viên đã tự trả lời (T); phần app tính ghi là app gợi ý */
       const L = [T.now ? A.zmNow(nowL) + (S.nowMode === 'test' && S.tested ? ' ' + X('zmTested') : '') : '',
         T.hpd ? (T.now ? '+' : 'mình ') + X('zsHpd', { v: hm(+S.hpd) }) : '',
         T.when ? (T.now || T.hpd ? '+' : 'mình ') + (S.whenMode === 'date' && S.date ? X('zmDay', { ngay: S.date.split('-').reverse().join('/') }) : S.whenMode === 'none' ? X('zsWhenNo') : X('zmWeeks', { tuan: R.W || S.when })) : '',
         T.focus && FOC[R.focus] ? X('zmFocus', { cach: FOC[R.focus] }) : '',
-        T.pace && PACE[R.pace] ? X('zmPace', { nhip: PACE[R.pace] }) : '',
+        T.pace && S.paceFor === paceSig(S) && !R.cls && PACE[R.pace] ? X('zmPace', { nhip: PACE[R.pace] }) : '',
         X('zsLegs', { chang: stgs(R.courses, R.nowFrom) }), '+' + X('zsWeeks', { tuan: R.weeks }), PCT() ? '+' + X('zmPct', { pt: R.pct }) : '',
         R.cls ? (o ? (R.cls.fee ? X('zmFee', { gia: A.money(R.cls.fee) }) : '') : X('zmCls', { lop: lvl(R.cls.cid) }) + (R.cls.fee ? ', ' + price(R.cls.fee) : '')) : P.months && (S.plan || (R.focus !== 'class' && !A.COURSES.some((c) => c && c.owned && c.exam === R.exam))) ? (S.plan ? X('zsMo', { thang: P.months, gia: A.money(P.price) }) : '+' + X('zmPlan', { thang: P.months }) + ', ' + price(P.price)) : '',
         on ? '+' + X('zmAdd', { them: on }) : '', on && R.totalPrice ? '+' + X('zmTotal', { gia: A.money(R.totalPrice) }) : ''];
@@ -265,7 +279,7 @@
     let S = S0();
     if (examPick) { const e = exams().find((x) => x.toLowerCase() === String(examPick).toLowerCase()); if (e && e !== S.exam) { S.exam = e; S.goal = mineOf(e); S.now = ''; S.picks = null; S.plan = null; } }
     /* gw = đầu ra học viên muốn, gOut = đầu ra công thức vừa trả. Trình độ cao thì công thức đẩy đầu ra lên; trình độ về thấp thì phải về đúng mức học viên muốn (Fable bắt được ở form web 22/12/2026) */
-    const ans = () => ({ exam: S.exam, goal: S.gOut && S.goal === S.gOut ? S.gw : S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), examDays: daysOf(S), hpd: +S.hpd, pace: S.pace, focus: S.focus, picks: S.picks, plan: S.plan });
+    const ans = () => ({ exam: S.exam, goal: S.gOut && S.goal === S.gOut ? S.gw : S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), examDays: daysOf(S), hpd: +S.hpd, pace: paceOf(S), focus: S.focus, picks: S.picks, plan: S.plan });
     const calc = () => { const a = ans(), R = A.goalRun(a); if (R.ok) { S.exam = R.exam; S.gw = a.goal; S.goal = S.gOut = R.goal; if (S.nowMode !== 'test') S.now = R.now; } return R; };
     const ui = {
       html() {
@@ -281,7 +295,7 @@
       click(b) {
         if (b.hasAttribute('data-gmini')) { const x = document.getElementById('gl-res'); if (x) x.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return false; }
         if (b.dataset.gq) {
-          const q = b.dataset.gq, v = b.dataset.gv; S[q] = /^(hpd|when)$/.test(q) ? +v : v; if (q === 'when') S.whenAt = A.today(); S.undo = null; if (q === 'exam' || q === 'goal') S.gOut = ''; /* đổi câu hỏi: hoàn tác cũ không còn nghĩa */
+          const q = b.dataset.gq, v = b.dataset.gv; if (q === 'pace') { pacePick(S, calc(), v); return true; } S.pAsk = ''; S[q] = /^(hpd|when)$/.test(q) ? +v : v; if (q === 'when') S.whenAt = A.today(); S.undo = null; if (q === 'exam' || q === 'goal') S.gOut = ''; /* đổi câu hỏi: hoàn tác cũ không còn nghĩa */
           S.tk = Object.assign({}, S.tk, { [q === 'whenMode' ? 'when' : q === 'nowMode' ? 'nowMode' : q]: 1 }); if (q === 'exam') { delete S.tk.goal; delete S.tk.now; }
           if (/^(exam|goal|now|nowMode|focus)$/.test(q)) { S.picks = null; S.plan = null; }
           if (q === 'exam') { S.goal = mineOf(v); S.now = ''; S.tested = ''; S.tOpen = false; }
@@ -297,8 +311,9 @@
         if (b.dataset.gtuse) { S.tested = b.dataset.gtuse; S.now = b.dataset.gtuse; S.tk = Object.assign({}, S.tk, { now: 1 }); S.tOpen = false; S.picks = null; S.plan = null; ptUsed(ex);
           setTimeout(() => { const x = document.getElementById('gl-res'); if (x && innerWidth < 1024) x.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50); return true; }
         if (S.nowMode === 'test' && (b.dataset.gt != null || b.hasAttribute('data-gtdone') || b.hasAttribute('data-gtredo'))) { const v = ptCur(S.exam); return ptClick(b, v) || undefined; }
-        if (b.hasAttribute('data-galt')) { const R = calc(); if (R.alt) { if (R.alt.fast) { S.pace = 'fast'; if (R.alt.cls) S.focus = 'class'; } else { S.pace = 'slow'; if (S.focus === 'class') S.focus = 'app'; } S.picks = null; S.plan = null; } return true; }
-        if (b.hasAttribute('data-gbuy')) { const R = calc(); if (R.cls) consult(R, 'Đăng ký lớp có giáo viên ' + lvl(R.cls.cid), { ask: A.uiTx('zmClsAsk', { lop: lvl(R.cls.cid) }) }); else { toProfile(S, 'buy'); A.checkout(R.cart); } return false; }
+        if (b.dataset.gpok) { paceSet(S, b.dataset.gpok); return true; }
+        if (b.hasAttribute('data-galt')) { const R = calc(); if (R.alt && !pacePick(S, R, R.alt.pace)) setTimeout(() => { const x = document.querySelector('.gl-pask'); if (x) x.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }, 60); return true; }
+        if (b.hasAttribute('data-gbuy')) { const R = calc(); if (R.cls) consult(R, 'Đăng ký lớp cấp tốc ' + lvl(R.cls.cid), { ask: A.uiTx('zmClsAsk', { lop: lvl(R.cls.cid) }) }); else { toProfile(S, 'buy'); A.checkout(R.cart); } return false; }
         if (b.hasAttribute('data-gconsult')) { { const R = calc(); consult(R, A.consultZalo() ? `lộ trình ${R.exam} ${R.goal}` : A.consultCfg().title || 'Hỏi tư vấn trước'); } return false; }
         return undefined;
       },
@@ -319,9 +334,9 @@
   /* Trang chủ khách (pages.js guestHome) hỏi 2 câu đầu (kỳ thi, đầu ra) rồi hiện gợi ý rút gọn: dùng chung câu trả lời đã lưu với trang này,
      bấm "Xem lộ trình đầy đủ" là sang đây với 2 câu đã chọn (chuyên gia trải nghiệm 22/12/2026) */
   A.goalState = {
-    get: S0, saved: load, fit,
-    set: (p, quiet) => { /* quiet: chỉ mở sẵn trang chọn lộ trình, không ghi thành mục tiêu của học viên */ const S = Object.assign(S0(), p); S.tk = Object.assign({}, S.tk, p.goal ? { goal: 1 } : {}, p.now ? { now: 1 } : {}); if ('exam' in p && !p.now && 'now' in p) delete S.tk.now; if ('exam' in p && !p.goal && 'goal' in p) delete S.tk.goal; if ('exam' in p || 'goal' in p) { S.picks = null; S.plan = null; } save(S); if (p.goal && !quiet) toProfile(S, 'goal'); return S; },
-    run: (S) => A.goalRun({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), examDays: daysOf(S), hpd: +S.hpd, pace: S.pace, focus: S.focus, picks: S.picks, plan: S.plan }),
+    get: S0, saved: load, fit, paceList, paceAsk, paceTx, paceSig, pacePick: (S, R, id) => { const ok = pacePick(S, R, id); save(S); return ok; }, paceSet: (S, id) => { paceSet(S, id); save(S); },
+    set: (p, quiet) => { /* quiet: chỉ mở sẵn trang chọn lộ trình, không ghi thành mục tiêu của học viên */ const S = Object.assign(S0(), p); if (p.pace) S.paceFor = paceSig(S); S.tk = Object.assign({}, S.tk, p.goal ? { goal: 1 } : {}, p.now ? { now: 1 } : {}); if ('exam' in p && !p.now && 'now' in p) delete S.tk.now; if ('exam' in p && !p.goal && 'goal' in p) delete S.tk.goal; if ('exam' in p || 'goal' in p) { S.picks = null; S.plan = null; } save(S); if (p.goal && !quiet) toProfile(S, 'goal'); return S; },
+    run: (S) => A.goalRun({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), examDays: daysOf(S), hpd: +S.hpd, pace: paceOf(S), focus: S.focus, picks: S.picks, plan: S.plan }),
     ladder: (ex) => A.goalLadder(G(), A.goalData(), ex), goals: (ex) => A.goalGoals(G(), A.goalData(), ex), on: () => G().on !== false, testOn: () => (G().test || {}).on !== false
   };
 

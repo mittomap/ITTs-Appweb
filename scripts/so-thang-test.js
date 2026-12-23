@@ -33,7 +33,7 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html';
       m, gm: box ? +box.dataset.gm : 0, fit: t('.gx-fit'), buy: t('[data-gxbuy]'), mop: (q('.gx-mop') || {}).innerHTML || '', info: t('#gx-mo-info'), back: !!q('[data-gxmo-to]'), cls: !!q('.gx-cls'), dot: ((q('.gx-st .dot') || {}).className || '').replace(/.*d-/, ''), st: t('.gx-st') }; });
   const show = async (c, stale) => {
     await p.evaluate(([c, stale]) => { localStorage.setItem('itts-goal', JSON.stringify({ exam: c.ex, goal: c.g, nowMode: 'self', now: c.now, whenMode: c.wm, when: c.w, hpd: c.h, pace: 'mid', focus: 'app', tk: {}, gf: { goal: 1, when: 1, now: 1, hpd: 1 } }));
-      sessionStorage.clear(); if (stale) sessionStorage.setItem('itts-g-mo-' + c.ex, JSON.stringify({ m: 11, gm: 0 })); location.hash = '#/hoc-thu'; }, [c, stale]);
+      sessionStorage.clear(); if (stale) sessionStorage.setItem('itts-g-mo-' + c.ex, JSON.stringify({ m: 11, gm: 0 })); const S = App.goalState.get(); App.goalState.paceSet(S, 'mid'); /* đã trả lời câu tốc độ */ location.hash = '#/hoc-thu'; }, [c, stale]);
     await p.waitForTimeout(120); await p.evaluate(() => { location.hash = '#/tu-van'; }); await p.waitForTimeout(350); return read(); };
   for (const [i, c] of combos.entries()) {
     const k = `${c.ex} ${c.now}→${c.g} ${c.wm === 'none' ? 'không ngày thi' : c.w + ' tuần'} ${c.h} giờ`;

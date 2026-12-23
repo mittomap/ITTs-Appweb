@@ -3474,6 +3474,10 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .gl-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .gl-alt{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px;padding:12px 14px;border-radius:14px;background:var(--soft2);font-size:14px}
 .gl-alt p{margin:0;flex:1 1 240px}
+.gl-paskb{display:flex;flex-wrap:wrap;gap:8px}
+.gx-pask{background:var(--soft2);border-radius:14px;padding:14px 16px;margin:12px 0 0}.gx-pask p{margin:0 0 12px}.gx-pask b{display:block;font-size:16px;margin-bottom:2px}
+.gx-route>.gx-big{display:block}
+.gx-psug{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--soft2);border-radius:14px;padding:12px 14px;margin:10px 0 14px;font-size:14px}.gx-psug p{margin:0;flex:1 1 220px}
 .gl-cta{display:flex;align-items:center;gap:14px;padding:14px 16px;text-decoration:none;color:inherit;background:var(--redT);border-color:transparent}
 .gl-cta>span:nth-child(2){flex:1;display:flex;flex-direction:column}
 .gl-cta small{color:var(--mute);font-size:13.5px}
