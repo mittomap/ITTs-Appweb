@@ -35,7 +35,7 @@
     ['Ai xem đơn chuyển khoản mỗi ngày, trong khung giờ nào?', 'App không tự nhắn khi có đơn mới. Người trực cần mở trang này, mục Đơn chuyển khoản, và để sẵn: trang tự tải lại mỗi 30 giây.', 'orders'],
     ['Ai trả lời Zalo ngoài giờ?', 'Khách chuyển tiền buổi tối sẽ chờ tới khi có người xác nhận đã nhận tiền.', 'consults'],
     ['Mã dùng thử của Cổng Mentor đã tắt chưa?', 'Mã này ai cũng biết và vào được phòng thật.', 'mteam', () => !U().demoTok || U().demoTok() === null], /* đọc được từ máy chủ thì đã nằm ở App tự kiểm */
-    ['Đã xóa hai trường demo chưa?', 'Văn Hiến, Văn Lang là dữ liệu mẫu. Xóa ở Quản trị web › Tài trợ thành viên › Cài đặt.', 'AFI']
+    ['Đã xóa hai trường demo và đổi mã ITTs chưa?', 'Quản trị web › Tài trợ thành viên. Văn Hiến, Văn Lang: xóa ở Cài đặt. ITTs giữ lại, mở Trưởng Phòng Tư vấn, bấm Gửi mã đăng nhập rồi Tạo mã mới.', 'AFI']
   ];
   const page = () => {
     const on = sell(), L = checks(), pay = L.slice(0, 2).filter((x) => !x.ok), T1 = L.filter((x) => x.must), T2 = L.filter((x) => !x.must), done = (l) => `${l.filter((x) => x.ok).length}/${l.length} việc xong`;

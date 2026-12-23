@@ -55,6 +55,7 @@ node scripts/loai-hv-test.js                             # khi thêm, ẩn khố
 node scripts/nhom-viec-test.js                           # khi đổi cách bán, tên gọi, gói Mentor: mở mọi màn của 10 vai (kể cả màn sau khi mua, admin, Cổng Mentor), soi chữ cũ (~30 giây); smoke-test tự gọi
 node scripts/tester-that.js                              # đi trên app, web, máy chủ ĐANG CHẠY THẬT, chỉ đọc (~1 phút); GitHub tự chạy sau mỗi lần đẩy và 7:00 sáng
 node scripts/tin-nhan-test.js                            # khi đụng tin viết sẵn gửi Zalo (A.zaloMsg, A.zaloGo) (~20 giây); smoke-test tự gọi
+node scripts/cao-the-test.js                             # khi đụng thẻ khóa ở trang Khóa học (A.goalOwnCard, .g-own1, .hz-g): chiều cao tối đa, đủ thành phần (~20 giây); smoke-test tự gọi
 node scripts/da-mua-test.js                              # khi đụng form tư vấn của người đã mua, hạn gói, khối mua thêm ở màn khách (goal-left.js, goal.js, guest.js) (~1 phút); smoke-test tự gọi
 node scripts/kip-test.js                                 # khi đụng kịp / chưa kịp, khả năng đạt (goal-calc.js, plan.js): Tư vấn, Lộ trình, Trang chủ phải nói giống nhau (~20 giây); smoke-test tự gọi
 node scripts/so-gio-test.js                              # khi đụng số phút, số buổi, số tuần (A.partMins, plan.js, goal-calc.js): tư vấn, trang chặng, Lộ trình phải khớp (~20 giây)
@@ -62,6 +63,7 @@ node scripts/tk-test.js                                  # khi đụng tài kho�
 node scripts/dong-vai.js                                 # đóng vai người thật từng bước, nhiều người chung một máy chủ giả (cách dùng: đầu file, docs/14 mục 3)
 node scripts/order-test.js                               # khi đụng chuyển khoản QR (checkout.js, order.gs, admin Đơn chuyển khoản): máy chủ giả + trình duyệt
 node scripts/mentor-e2e.js                               # khi đụng Hỏi Mentor / Cổng Mentor / mentor.gs: học viên + Mentor cùng lúc, máy chủ giả (~8 phút; smoke-test tự gọi khi có đổi phần Mentor, CI chạy riêng)
+node scripts/mentor-noi-test.js                          # khi đụng mentorq.js, mentor.js, mentor.gs: máy chủ chậm, mất mạng thì không được chạy hàng chờ mẫu; phòng Mentor luôn trên câu hỏi cũ (~1 phút); smoke-test tự gọi
 node scripts/olms/cap-nhat-test.js                        # khi đụng scripts/olms/ (tự lấy nội dung OLMS mỗi sáng, docs/06); smoke-test tự gọi
 node scripts/olms/hien-thi-test.js                       # khi đụng bài đọc, bài nghe, bảng trong bài (qt.js, rl.js, rich.js; docs/10 mục 52); smoke-test tự gọi
 ```

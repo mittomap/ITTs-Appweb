@@ -54,7 +54,7 @@ Mỗi câu app, web nói với khách mà cần việc ngoài màn hình phải 
 | "Mentor trả lời {ngày giờ}" (câu hỏi gửi trước) | Mentor có ca gần nhất | Cổng Mentor › Tổng quan. Không có tin báo | Chạy được. Phụ thuộc Mentor mở cổng đúng ca |
 | Bài nộp được chấm | Giáo viên giao bài | Admin, Cổng Mentor đếm bài chưa chấm | Chạy được. Đã bỏ câu hứa số ngày |
 | Quên mật khẩu thì nhắn trung tâm | Nhân viên có mật khẩu máy chủ: admin › Đơn chuyển khoản › Học viên quên mật khẩu, gửi mật khẩu tạm 6 số **vào đúng Zalo của số đó** | Zalo | Chạy được |
-| Suất tài trợ: hỏi câu lạc bộ hoặc trung tâm | Trưởng nhóm, nhân viên | Zalo | Chạy ở web. Văn Hiến, Văn Lang là trường demo, xóa trước khi bán |
+| Suất tài trợ: hỏi câu lạc bộ hoặc trung tâm | Trưởng nhóm, nhân viên | Zalo | Chạy ở web. Văn Hiến, Văn Lang là trường demo, xóa trước khi bán; ITTs dùng thật, giữ lại, đổi mã trước khi bán |
 | Sửa nội dung trong admin thì học viên thấy | Bấm Xuất bản, tải file, **dev thay file rồi đẩy** | Không tự động | Chưa ổn: nhân viên không tự đưa lên được (docs/04) |
 
 Trang admin › Sẵn sàng mở bán tự kiểm phần máy kiểm được và hỏi phần cần người trả lời.

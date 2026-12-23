@@ -2,6 +2,7 @@
    const may = require('./may-chu-gia')(); may.post({ action: 'mentor_me', key: 'mentor-12345' }); await may.noi(context) (chặn script.google.com của mọi trang trong context rồi trả lời thay). */
 const fs = require('fs'), vm = require('vm'), crypto = require('crypto'), path = require('path');
 module.exports = (them = {}) => {
+  let khoa = true; /* may.moKhoa(false): khóa ghi đang có người giữ (mentor-noi-test.js) */
   const KEY = 'test-key-123', props = Object.assign({ MENTOR_KEY: KEY, ZOOM_SDK_KEY: 'gia', ZOOM_SDK_SECRET: 'gia', ROOM_p1: '81234567890|pw1', ROOM_p2: '81234567891|pw2', /* hai phòng đã nối Zoom; thử phòng chưa nối: truyền { ROOM_p1: '', ROOM_p2: '' } */ MENTOR_CFG: JSON.stringify({ slots: [{ name: 'Cả ngày', from: '00:00', to: '23:59' }], days: [] }) }, them), cache = {}, sheets = {};
   const mkSheet = () => { const rows = []; return { rows, appendRow: (r) => rows.push(r.slice()), setFrozenRows() {}, hideColumns() {}, getLastRow: () => rows.length, getMaxRows: () => 5000, deleteRow: (i) => rows.splice(i - 1, 1),
     getRange(a, c, nr, nc) { if (typeof a === 'string') return { createTextFinder: (t) => ({ matchEntireCell: () => ({ findNext: () => { const i = rows.findIndex((r) => String(r[0]) === t); return i < 0 ? null : { getRow: () => i + 1 }; } }) }) };
@@ -10,7 +11,7 @@ module.exports = (them = {}) => {
   const byte = (b) => [...b].map((x) => (x > 127 ? x - 256 : x));
   const sb = { Date, PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => props[k] || null, setProperty: (k, v) => { props[k] = String(v); }, deleteProperty: (k) => { delete props[k]; } }) },
     CacheService: { getScriptCache: () => ({ get: (k) => cache[k] || null, put: (k, v) => { cache[k] = v; }, remove: (k) => { delete cache[k]; } }) },
-    LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
+    LockService: { getScriptLock: () => ({ tryLock: () => khoa, releaseLock() {} }) },
     SpreadsheetApp: { flush() {}, getActiveSpreadsheet: () => ({ getName: () => 'Test', getSheetByName: (n) => sheets[n] || null, insertSheet: (n) => (sheets[n] = mkSheet()) }) },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (s) => ({ s, setMimeType() { return this; } }) },
     Utilities: { Charset: { UTF_8: 1 }, DigestAlgorithm: { SHA_256: 1 }, sleep() {}, getUuid: () => crypto.randomUUID(),
@@ -23,7 +24,7 @@ module.exports = (them = {}) => {
   /* Có sẵn một Mentor: token dùng thử mentor-12345 vào được cổng */
   gas({ action: 'mentor_teamset', key: KEY, team: JSON.stringify([{ id: 'm1', name: 'Mentor Thử', on: true, rooms: [], shifts: [] }]), codes: JSON.stringify({ m1: 'MT-THU-TEST-0001' }) });
   let cid = ''; const web = require('./web-tai-tro-gia')(); /* mã tài trợ nằm ở máy chủ web: may.web */
-  return { KEY, web, sheets, datGio: (D) => { sb.Date = D; } /* dong-vai.js: dời ngày giờ của máy chủ */, cid: () => cid /* máy đang trực: để bộ kiểm báo hộ là Mentor đã ở trong Zoom */, post: (o) => { const q = {}; Object.keys(o).forEach((k) => { q[k] = typeof o[k] === 'object' ? JSON.stringify(o[k]) : String(o[k]); }); return JSON.parse(gas(q)); },
+  return { KEY, web, sheets, moKhoa: (v) => { khoa = v; }, datGio: (D) => { sb.Date = D; } /* dong-vai.js: dời ngày giờ của máy chủ */, cid: () => cid /* máy đang trực: để bộ kiểm báo hộ là Mentor đã ở trong Zoom */, post: (o) => { const q = {}; Object.keys(o).forEach((k) => { q[k] = typeof o[k] === 'object' ? JSON.stringify(o[k]) : String(o[k]); }); return JSON.parse(gas(q)); },
     noi: async (c) => { await web.noi(c); await c.addInitScript(() => { window.ITTS_TK_THU = 1; }); /* cho js/dong-bo.js chạy với máy chủ giả */ return c.route(/script\.google\.com|googleusercontent/, (r) => { const q = r.request(), p = Object.fromEntries(new URLSearchParams(new URL(q.url()).search)); Object.assign(p, Object.fromEntries(new URLSearchParams(q.postData() || ''))); if (p.live && p.cid) cid = p.cid;
       r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: gas(p) }).catch(() => {}); }); } };
 };

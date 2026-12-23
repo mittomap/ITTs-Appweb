@@ -7,6 +7,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 - **Kịp hay chưa kịp, khả năng đạt:** Tư vấn, Lộ trình, Trang chủ dùng chung một phép tính, hết cảnh ba màn nói ba kiểu. Chi tiết: docs/02 mục cuối.
 - **Đổi "Buổi 1" thành "Bài 1" ở mọi nơi** (anh chốt): app, admin, Cổng Mentor, web, tour, Sổ tay, trợ lý bé, video. Chỉ đổi chữ hiển thị, tiến độ học viên và đường dẫn giữ nguyên. Buổi với Mentor, học 1-1, lớp có giáo viên vẫn là buổi. Quy ước: docs/10 mục 52b.
 - **Màn kết quả tư vấn:** lời bé không còn che số ở khối Khả năng đạt.
+- **Thẻ khóa thấp hơn:** xếp ngang, bớt khoảng trống, không bỏ thành phần nào. Máy tính 462 còn 350px, điện thoại 729 còn 568px. Kiểm bằng `cao-the-test.js`.
 - **Đổi mục tiêu từ thanh ở trang Khóa học:** nhận xong về đúng thẻ khóa mới, mỗi kỳ thi giữ ngày thi riêng, thiếu hạn thì thẻ khóa còn dòng nhắc. Chi tiết: docs/02 mục "Từ thanh trên trang Khóa học", kiểm bằng `da-mua-test.js`.
 - **Người đã mua đổi mục tiêu:** form tư vấn báo còn bao nhiêu ngày, lộ trình mới cần bao nhiêu, thiếu thì gia hạn mấy tháng; mục tiêu chỉ đổi khi bấm Nhận lộ trình này. Màn kết quả của khách có thêm khối Bạn muốn thêm gì không. docs/02.
 - **Ai thấy khối nào:** rà 14 loại học viên. Người chưa mua chỉ thấy học thử và Chọn lộ trình, người hết hạn chỉ có một nút Gia hạn, gói còn hạn luôn đứng trước. Bảng ở docs/16, kiểm bằng `scripts/loai-hv-test.js`.
