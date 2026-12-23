@@ -422,6 +422,8 @@
       if (force) forced.v = null;
       const o = stGet(), P = o.pages[pg] = o.pages[pg] || {};
       if (how === 'all' && !force) { P.tries = (P.tries || 0) + 1; stSet(o); }
+      /* Học viên: mời xem, không tự phủ màn (vòng chấm 7: tour bật ở ngày thứ hai, chắn đúng nút Học tiếp) */
+      if (!ADM && !MP && !force) { A.toast(A.uiTx('tourMoi'), { key: 'tour-moi', type: 'info', ms: 15000, action: { label: A.uiTx('tourMoiB'), fn: () => A.tour(pg) } }); return; }
       A.tour(pg, how === 'all' ? null : how);
     }, 900);
   };

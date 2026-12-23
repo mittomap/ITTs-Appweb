@@ -575,7 +575,7 @@
       const lam = P && q.qs.some((_, k) => trong(k)) ? q.qs.reduce((t, x, k) => { if (trong(k)) return t; const z = A.qt.raw(x, QX().sub[k]); return [t[0] + z.r, t[1] + z.n]; }, [0, 0]) : pt; /* mất tim xét trên các câu đã làm */
       G.lost = !right && !noHeart(part()) && !(P && !bad.length) && !(lam && lam[1] && lam[0] / lam[1] * 100 >= A.rule('partialKeep') - 1e-6);
       G.gain = right && was ? 0 : right ? (gain != null ? gain : A.xpRule('right') + (ps.streak >= 3 ? A.xpRule('combo') : 0)) : pt && first && !G.lost ? Math.floor((gain != null ? gain : A.xpRule('right')) * pt[0] / pt[1]) : 0; /* đúng một phần: XP theo phần, chỉ lần làm đầu và khi đạt mốc giữ tim (không vừa thưởng vừa trừ tim). Hoạt động đã từng đúng thì làm lại không cộng XP nữa */
-      ps.xp += G.gain; store.addXP(G.gain); store.markDay();
+      ps.xp += G.gain; store.addXP(G.gain); store.markDay(); L.did = Date.now(); /* lúc làm bài thật, khác L.last (mở xem): Trang chủ chỉ đổi kỳ thi theo mốc này (A.lastWork) */
       /* Bài kiểm tra đầu khóa: chốt điểm lần chấm đầu của từng hoạt động, làm lại câu sai không đẩy mốc "mức bạn đang có" lên (vòng chấm 6) */
       if (!soft && first && A.lessonIsEntry(part())) { const z = ps.qn[ps.qi], b = (ps.qb[ps.qi] || []).length; ps.f1 = ps.f1 || {}; if (z && !ps.f1[ps.qi]) ps.f1[ps.qi] = [z[0], z[1] - b]; }
       if (G.lost) ps.hearts = Math.max(0, ps.hearts - 1);
