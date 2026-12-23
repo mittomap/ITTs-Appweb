@@ -788,11 +788,6 @@ button.ses-h:hover{background:var(--soft2)}
 .cd-ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink2)}
 .cd-ul.ok{list-style:none;padding:0}
 .cd-ul.ok li{display:flex;gap:8px;align-items:flex-start}.cd-ul.ok svg{color:var(--grn);flex:none;margin-top:2px}
-.cd-path{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
-.cd-step{flex:1;min-width:130px;display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1.5px solid var(--line2);border-radius:12px;text-decoration:none;color:var(--ink)}
-.cd-step small{color:var(--mute);font-size:12px}
-.cd-step.on{border-color:transparent;background:var(--acT)}.cd-step.on b{color:var(--acI)}
-.cd-arr{align-self:center;color:var(--mute);font-weight:700}
 .cd-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
 .cd-checks>div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:var(--soft2);border:1px solid var(--line)}
 .cd-checks b{font-size:13px;color:var(--acI)}.cd-checks span{font-size:14px}
@@ -4901,7 +4896,6 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 @media (max-width:400px){.exam-bar:not(:has(.mk-steps)){flex-wrap:wrap}.exam-bar:not(:has(.mk-steps))>.row{flex:1 1 calc(100% - 60px);max-width:calc(100% - 48px);justify-content:flex-start}.exam-bar:not(:has(.mk-steps))>.rp-btn{order:1}.exam-bar:not(:has(.mk-steps))>:is(.tag,.timer){order:4}} /* điện thoại hẹp: tên bài không bị ép thành cột chữ dọc */
 
 /* Vòng 3 (23/12/2026): chặng nhịp nhanh đứng riêng, lịch sử điểm không đè chữ, câu sai bài kiểm tra trình độ, chuyển khoản trên điện thoại */
-.cd-fast{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.cd-fast>span{font-size:14px;color:var(--mute)}
 .hist>*{grid-template-columns:minmax(0,1fr) 84px 84px}.hist a>b{flex-wrap:wrap}.hist b small{flex:0 0 100%;display:block;font-weight:500;text-align:right;white-space:nowrap}
 .gt-wrong{margin:10px 0;text-align:left}.gt-wrong summary{cursor:pointer;font-weight:600;padding:8px 0}.gt-wrong ol{margin:4px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:12px;font-size:14px}.gt-wrong p{margin:2px 0}
 .mq-tre{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--acT);border-radius:12px;padding:10px 12px;margin-top:8px}.mq-tre p{margin:0;flex:1 1 200px}
@@ -5167,3 +5161,37 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 @media (max-width:759px){.gl-res .gl-buy .gl-acts>.btn{flex:1 1 auto}}
 /* Màn kết quả tư vấn có số cần đọc (Khả năng đạt, học phí): lời bé không che, bấm bé vẫn hỏi được (anh 23/12/2026) */
 html:has(.gl-odds) .tutor-bubble,html:has(.gl-res:not(.wait)) .tutor-bubble,html:has(.gx-res) .tutor-bubble{display:none}
+
+/* ---------- Trang khóa: mọi chặng trên một trang, thu gọn từng chặng (views/khoa.js, 23/12/2026) ---------- */
+.kc{display:flex;flex-direction:column;gap:12px}
+.kc-s{border-radius:18px;scroll-margin-top:72px}
+.kc-hh{margin:0;font:inherit}
+.kc-h{width:100%;display:flex;align-items:center;gap:14px;padding:12px 18px 12px 14px;border:0;border-radius:18px;background:var(--card);box-shadow:0 1px 0 var(--line2),0 0 0 1px var(--line);color:var(--ink);text-align:left;cursor:pointer;font:inherit;min-height:68px}
+.kc-h .pring{width:44px;height:44px;font-size:12px;flex:none}.kc-h .pring>span{width:35px;height:35px}
+.kc-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.kc-t b{font-size:18px;font-weight:600}.kc-t small{font-size:13.5px;color:var(--mute)}
+.kc-h .tag{flex:none}
+.kc-c{flex:none;display:flex;color:var(--mute);transform:rotate(90deg);transition:transform .2s}
+.kc-s.mo>.kc-hh{position:sticky;top:65px;z-index:4}
+.kc-s.mo .kc-c{transform:rotate(-90deg)}
+.kc-s.mo .kc-h{background:color-mix(in srgb,var(--ac) 9%,var(--card));box-shadow:0 6px 16px rgba(18,21,28,.06)}
+@media (hover:hover){.kc-h:hover{background:var(--soft2)}}
+.kc-b{display:flex;flex-direction:column;gap:14px;padding:14px 0 10px}
+.kc-p{margin:0;color:var(--ink2)}
+.kc-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kc-l{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin-left:auto}.kc-l:first-child{margin-left:0}
+.kc-l .b-link{padding:8px 4px;min-height:40px}
+.kc-s.toi .kc-h{animation:ckToi 1.8s ease-out}
+@keyframes ckToi{0%,45%{background:color-mix(in srgb,var(--ac) 30%,var(--card))}}
+@media (min-width:641px){.hz-c.hz-rs .hz-tx{padding-bottom:20px}}
+@media (max-width:640px){.kc-h{padding:10px 12px;gap:10px}.kc-t b{font-size:16px}.kc-t small{font-size:13px}.kc-l{margin-left:0}}
+/* Cột danh sách bài trong màn học: các chặng khác của khóa, cùng cách thu gọn */
+.stg-h{width:100%;display:flex;align-items:center;gap:10px;padding:12px 18px;border:0;border-bottom:1px solid var(--line);background:var(--soft2);color:var(--ink);text-align:left;font:inherit;cursor:pointer;min-height:52px}
+.stg-h b{font-size:15px;font-weight:600;display:block}.stg-h small{font-size:12.5px;color:var(--mute)}.stg-h>span:first-child{flex:1;min-width:0}
+.stg-h .chev{flex:none;display:flex;color:var(--mute);transition:transform .2s}.stg-h[aria-expanded=true] .chev{transform:rotate(180deg)}
+.stg-h.on{background:color-mix(in srgb,var(--ac) 9%,var(--card));cursor:default}
+.stg-l{display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
+.stg-l>*{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 18px;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left;text-decoration:none;cursor:pointer}
+.stg-l i{flex:none;font-style:normal;font-size:12.5px;color:var(--mute);min-width:22px;display:flex}.stg-l .xong i{color:var(--grnI)}.stg-l .cho{color:var(--mute)}
+.stg-l .het{color:var(--acI);font-weight:600}
+@media (hover:hover){.stg-h:not(.on):hover,.stg-l>*:hover{background:var(--soft)}}

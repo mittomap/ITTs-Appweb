@@ -148,7 +148,7 @@
     const touched = (pi) => pi < NP && Object.keys(A.bestRes(L.parts[pi])).length > 0;
     const unlocked = (pi) => A.sesFree(sid) || pi === 0 || scoreOf(pi - 1) >= PASS - EPS || touched(pi) || (pi === NP && !!L.done);
     /* Sidebar dạng cây: các buổi › từng phần › thanh tiến trình chia theo trang */
-    const openSes = new Set([sid]);
+    const openSes = new Set([sid]), openStg = new Set();
     let navOpen = false, sqOpen = false, toTop = false;
     const PH = () => innerWidth <= 640; /* cùng mốc với CSS: điện thoại gộp còn hai hàng trên câu hỏi */
     const lessonOf = (s) => (s.id === sid ? L : store.get().lessons[s.id] || {});
@@ -183,6 +183,14 @@
     /* Đã xong buổi mà còn bài: nhắc một dòng cạnh nút sang buổi sau */
     const endLeft = () => { const H = A.hw ? A.hw.nav(S) : null; return H && H.left ? `<p class="l-left">${esc(A.hw.tx('left', { x: H.t }))} <button type="button" class="link-btn" data-act="hwgo">${esc(A.hw.tx('leftGo'))}</button></p>` : ''; };
     if (A.hw) A.hw.onNav = () => { if (!root || !root.isConnected) return; const n = root.querySelector('.l-end'), d = root.querySelector('[data-hwleft]'); if (n) n.outerHTML = endItem(); if (d) d.innerHTML = endLeft(); };
+    /* Các chặng khác của khóa: thu gọn, bấm là xổ danh sách bài; bấm bài thì sang bài đó. Khách chỉ học thử nên không bày */
+    const chang = () => (A.auth && A.auth.guest) || !A.examStages ? [] : A.examStages((A.findCourse(CID) || {}).exam, CID).filter((c) => c.id === CID || (A.courseHasLessons(c) && A.courseAccess(c.id) === 'on'));
+    const tenC = (c) => { const r = A.stageRange(c), x = A.speedTx(c); return r ? A.uiTx('ownStage', { chang: r }) + (x ? ' ' + x : '') : A.courseName(c); };
+    function stgRow(c) {
+      const mo = openStg.has(c.id), L2 = mo ? A.sessionsOf(c.id) : [];
+      return `<button type="button" class="stg-h" data-stg="${esc(c.id)}" aria-expanded="${mo}"><span><b>${esc(tenC(c))}</b><small>${esc(A.courseDoneTx(c))}</small></span><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        ${mo ? `<div class="stg-l">${L2.map((s, i) => { const xong = A.sessionStats(s).done, m = A.sessionUnlocked(i, L2); return m ? `<a class="${xong ? 'xong' : ''}" href="${A.url.lesson(s.id)}"><i>${xong ? icon.check(15) : s.no}</i><span>${esc(s.title)}</span></a>` : `<button type="button" class="cho" data-stgs="${esc(c.id)}:${i}"><i>${icon.lock(13)}</i><span>${esc(s.title)}</span></button>`; }).join('')}<a class="het" href="${A.url.course(c.id)}">${esc(A.uiTx('ckNavAll'))} ${icon.next(14)}</a></div>` : ''}`;
+    }
     function nav() {
       const sesHtml = SS.map((s, si) => {
         const open = A.sessionUnlocked(si, SS) || s.id === sid, st = A.sessionStats(s), pct = st.prog, exp = openSes.has(s.id) && open;
@@ -200,12 +208,13 @@
       }).join('');
       const up = UP.slice(0, 3).map((u) => `<div class="ses"><div class="ses-h st-locked" aria-disabled="true"><span class="pring locked"><span>${icon.lock(14)}</span></span><span class="l-tx"><span class="k">Bài ${u.no} · Sắp mở</span><span class="t">${esc(u.title)}</span><span class="m">${esc(u.focus)}</span></span></div></div>`).join('') + (UP.length > 3 ? `<a class="l-more" href="#/khoa-hoc/${CID}">+ ${UP.length - 3} bài nữa sắp mở · xem lộ trình</a>` : '');
       const curName = L.part === NP ? endName() : `Phần ${L.part + 1}: ${part().name}`;
+      const CH = chang(), ci = CH.findIndex((c) => c.id === CID), nhieu = CH.length > 1;
       return `<nav class="l-nav${navOpen ? ' show' : ''}" data-tour-at="lesson-nav" aria-label="Nội dung khóa học">
         <div class="l-grip" role="separator" aria-orientation="vertical" aria-valuenow="320" aria-valuemin="0" aria-valuemax="560" tabindex="0" aria-label="Bấm để thu gọn hoặc mở mục lục, kéo để đổi độ rộng" title="Bấm để thu gọn/mở · kéo để đổi độ rộng"><i></i></div>
         <button class="l-toggle" data-act="navtoggle" aria-expanded="${navOpen}"><span><span class="k">Bài ${S.no} › ${esc(curName)}</span><b>Nội dung khóa học</b></span><span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
         <div class="l-panel">
-          <div class="h"><div class="l-hd"><b>Khóa ${esc(CNAME)}</b></div><small>${A.auth && A.auth.guest ? esc(A.uiTx ? A.uiTx('guestLessonSub') || 'Học thử Bài 1, chưa cần tài khoản' : '') : `${SS.length + UP.length} bài · ${SS.length} bài đang mở`}</small></div>
-          ${sesHtml}${up}
+          <div class="h"><div class="l-hd"><b>${esc(nhieu ? A.uiTx('ckTitle', { kythi: CH[ci].exam }) : 'Khóa ' + CNAME)}</b></div><small>${A.auth && A.auth.guest ? esc(A.uiTx ? A.uiTx('guestLessonSub') || 'Học thử Bài 1, chưa cần tài khoản' : '') : nhieu ? esc(A.uiTx('ckSum', { n: CH.filter((c) => !c.altOf).length, bai: CH.filter((c) => !c.altOf).reduce((n, c) => n + A.courseTotalN(c), 0) })) : `${SS.length + UP.length} bài · ${SS.length} bài đang mở`}</small></div>
+          ${nhieu ? CH.slice(0, ci).map(stgRow).join('') + `<div class="stg-h on"><span><b>${esc(tenC(CH[ci]))}</b><small>${esc(A.courseDoneTx(CH[ci]))}</small></span></div>` : ''}${sesHtml}${up}${nhieu ? CH.slice(ci + 1).map(stgRow).join('') : ''}
           <div class="l-foot">${A.tiengSw()}${A.auth && A.auth.guest ? '' : `<button class="switch" role="switch" data-act="unlockall" aria-checked="${!!store.get().unlockAll}" title="Mở khóa toàn bộ các bài và phần"><span class="sw-l">Mở khóa toàn bộ</span><span class="sw" aria-hidden="true"><i></i></span></button>`}<div class="legend"><span><i style="background:var(--red)"></i>Đang làm</span><span><i style="background:var(--grn)"></i>Đúng</span>${A.rule('partial') !== false ? '<span><i style="background:#F5C26B"></i>Đúng một phần</span>' : ''}<span><i style="background:#F4A6AC"></i>Sai</span><span><i style="background:var(--soft);border:1px solid var(--line2)"></i>Chưa làm</span></div></div>
           <p class="l-rule">${icon.bulb(13)} ${store.get().unlockAll ? 'Các bài và phần đang mở hết. Bạn tắt nút gạt nếu muốn học theo thứ tự (cần đạt ' + A.passPct() + '%).' : 'Bạn nên học lần lượt và làm đúng từ ' + A.passPct() + '% rồi sang phần sau. Nếu muốn học trước phần nào, bạn bấm vào phần đó để mở.'}</p>
         </div>
@@ -739,6 +748,8 @@
         if (d.act === 'tim') { A.dialog({ title: esc(UT('lsHeartT', 'Bạn còn {x} tim').replace('{x}', PS(L.part).hearts)), html: `<p class="muted">${esc(UT('lsHeart', 'Trả lời sai, hoặc đúng dưới {p}% số câu, bạn mất 1 tim. Hết tim vẫn học tiếp được, sang câu sau tim đầy lại.').replace('{p}', A.rule('partialKeep')))}</p>`, ok: 'Đã hiểu', cls: 'dlg-sm' }); return; }
         if (d.act === 'seewrong') { const i = badQ(page())[0], w = root.querySelector('[data-rlwrap]'); if (i == null || !w) return; fbUp = true; fbFit(true); A.rl.jump(w, i); return; }
         if (d.act === 'unlockall') { const st = store.get(); st.unlockAll = !st.unlockAll; store.save(); A.toast(st.unlockAll ? 'Đã mở khóa toàn bộ bài học và phần' : 'Đã bật lại học lần lượt (gợi ý đúng từ ' + A.passPct() + '%)'); if (!st.unlockAll) { while (L.part > 0 && !unlocked(L.part)) L.part--; G = fresh(); } return draw(); }
+        if (d.stg) { if (openStg.has(d.stg)) openStg.delete(d.stg); else openStg.add(d.stg); return draw(); }
+        if (d.stgs) { const [c, i] = d.stgs.split(':'), s2 = A.sessionsOf(c)[+i]; if (s2) skip(s2.id, 'Bài ' + s2.no, 'Bài ' + i, () => { A.loc.hash = A.url.lesson(s2.id); }); return; }
         if (d.ses) { const si = SS.findIndex((x) => x.id === d.ses); if (!A.sessionUnlocked(si, SS)) return skip(SS[si].id, 'Bài ' + SS[si].no, 'Bài ' + si, () => { openSes.add(SS[si].id); draw(); }); if (openSes.has(d.ses)) openSes.delete(d.ses); else openSes.add(d.ses); return draw(); }
         if (d.goto) { const [gs, gp] = d.goto.split(':'); const os = A.findSession(gs), si = SS.indexOf(os); if (!partOpen(os, si, +gp)) return skip(gs, 'Bài ' + os.no, A.sessionUnlocked(si, SS) ? 'phần ' + gp : 'Bài ' + si, () => { store.lesson(gs).part = +gp; store.save(); A.loc.hash = A.url.lesson(gs, +gp); }); store.lesson(gs).part = +gp; store.save(); A.loc.hash = A.url.lesson(gs, +gp); return; }
         /* Phần trong buổi đang học: mở luôn, không hỏi lại (vòng chấm 2, 22/12/2026); lời gợi ý mốc % đã ở mục lục và màn hết phần. Buổi khác thì vẫn hỏi (skip) */

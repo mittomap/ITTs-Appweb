@@ -77,11 +77,12 @@
           I('Số tháng, Mua theo gợi ý', 'App chọn sẵn số tháng vừa với lộ trình, bạn kéo thanh để đổi. Tổng tiền nằm ở khung kết quả. Bạn bấm Mua theo gợi ý để tới trang thanh toán với đúng những gì đã chọn. Nếu bạn đã có đủ khóa, nút này là Vào học. Muốn hỏi thêm trước khi mua, bạn bấm Nhắn Zalo tư vấn.', '2|text:Bạn học mấy tháng?'),
           I('Thông tin từng khóa', 'Muốn xem nội dung, số bài và mức đạt được của một khóa, bạn mở danh sách này rồi bấm tên khóa.', '3|cindex')
         ], 'Nếu chưa rõ trình độ, bạn bấm Làm bài kiểm tra ở câu hỏi về trình độ hiện tại.', '#/khoa-hoc'),
-      P(H, 'Khóa học và bài học', 'mot-khoa', 'Trang một khóa: các bài học',
-        'Ở trang khóa, bạn thấy toàn bộ các bài, biết bài nào đã đạt, bài nào đang học và bài nào chưa tới lượt.', [
-          I('Đầu ra và tiến độ', 'Phần này cho biết khóa hướng tới trình độ nào và bạn đã hoàn thành bao nhiêu phần trăm.', 'text:hoàn thành'),
-          I('Các tab thông tin', 'Tab Bài học là danh sách các bài. Tab Thông tin khóa, Cấu trúc đề và Thang điểm giải thích mục tiêu và cách chấm điểm.', 'course-tabs'),
-          I('Sổ câu sai của khóa', 'Mọi câu bạn làm sai trong khóa đều nằm ở đây. Số đỏ là số câu còn sai.', 'wrongbook'),
+      P(H, 'Khóa học và bài học', 'mot-khoa', 'Trang một khóa: các chặng và bài học',
+        'Mỗi kỳ thi có một trang khóa, gồm mọi chặng. Chặng đang học mở sẵn, các chặng khác thu gọn. Trong chặng, bạn thấy bài nào đã đạt, bài nào đang học và bài nào chưa tới lượt.', [
+          I('Chặng đang học', 'Đầu trang ghi chặng bạn đang học, số bài đã xong và nút vào bài tiếp theo.', 'course-go'),
+          I('Các chặng', 'Bấm tên một chặng để mở danh sách bài, bấm lần nữa để thu gọn. Chặng chưa tới bạn vẫn mở xem trước được. Trong chặng có nút Thông tin chặng nói rõ chặng dành cho ai, học xong làm được gì.', 'stages'),
+          I('Cấu trúc đề, Thang điểm', 'Thẻ Bài học là các chặng. Thẻ Cấu trúc đề và Thang điểm nói đề thi gồm những phần nào, chấm điểm ra sao.', 'course-tabs'),
+          I('Sổ câu sai của chặng', 'Mọi câu bạn làm sai trong chặng đều nằm ở đây. Số đỏ là số câu còn sai.', 'wrongbook'),
           I('Bài đã đạt', 'Dấu tích xanh nghĩa là bạn đã đạt mốc. Khi muốn làm lại, bạn bấm Ôn lại.', 'css:.sess-row:has(.sess.passed)'),
           I('Bài đang học', 'Vòng phần trăm cho biết bạn đã làm được bao nhiêu. Bạn bấm Học tiếp để vào bài.', 'css:.sess-row:has(.sess.doing)'),
           I('Bài học chưa tới lượt', 'Hình ổ khóa nghĩa là bạn nên học xong bài trước đã. Nếu muốn, bạn vẫn mở được bằng nút Mở Bài.', 'text:Mở Bài 5'),
@@ -104,7 +105,7 @@
         ], 'Kết quả được tính theo lần trả lời đầu. Câu hỏi trong đoạn giảng lại chỉ để luyện thêm. Khi bạn xem lại video để ôn, kết quả cũ vẫn được giữ.', '#/khoa-hoc/toeic-450/buoi-1/phan-2'),
       P(H, 'Khóa học và bài học', 'hoc-mot-buoi', 'Học một bài: từng phần, từng hoạt động',
         'Bài học VSTEP, APTIS được chia thành nhiều phần ngắn như ôn bài trước, từ vựng, ngữ pháp, 4 kỹ năng, luyện dạng đề và bài về nhà. Bài học TOEIC gồm video tương tác và bài luyện. Mỗi trang có một hoạt động, làm xong bạn bấm Tiếp tục.', [
-          I('Danh sách bài học và phần', 'Đây là các bài và phần của khóa. Chấm màu cho biết phần nào đang làm, đúng, đúng một phần, sai hay chưa làm.', 'lesson-nav'),
+          I('Danh sách bài học và phần', 'Đây là các bài và phần của chặng đang học. Các chặng khác thu gọn, bạn bấm vào để xem bài. Chấm màu cho biết phần nào đang làm, đúng, đúng một phần, sai hay chưa làm.', 'lesson-nav'),
           I('Tiến trình phần', 'Mỗi ô là một hoạt động (trên điện thoại, bấm số như 2/6 để mở các ô). Màu xanh là đúng, vàng là đúng một phần, hồng là sai. Với phần dài, bạn bấm … để xem các số khác.', 'lesson-prog'),
           I('Tim và combo', 'Mỗi phần có 5 tim, mỗi lần sai mất một tim. Câu có nhiều ý mà đúng phần lớn thì vẫn giữ tim và được điểm từng ý. Đúng liền 3 câu, bạn được combo và cộng thêm XP. Mini-test và bài kiểm tra không trừ tim.', 'css:.qtop'),
           I('Hỏi Mentor câu này, Phản ánh', 'Nếu đọc giải thích mà vẫn chưa hiểu, bạn bấm Hỏi Mentor. App gửi kèm câu đang làm và đáp án bạn chọn. Nếu thấy đề hoặc đáp án bị sai, bạn bấm Phản ánh.', 'ask-mentor'),

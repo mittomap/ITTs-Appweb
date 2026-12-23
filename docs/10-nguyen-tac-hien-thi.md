@@ -648,3 +648,9 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Khối chỉ có nghĩa với người còn khóa thì ẩn với người chưa mua, người đã hết hạn. Ẩn khỏi màn, còn địa chỉ gõ thẳng thì vẫn mở ra một trang nói rõ vì sao và có một nút đi tiếp.
 - Người chưa mua không được thấy nhiều nút mua hơn người đã mua. Mỗi màn một lời mời.
 - Sở hữu khác còn hạn. Bảng ai thấy gì: docs/16. Máy kiểm: `scripts/loai-hv-test.js`.
+
+## 59. Một thứ chia nhiều phần thì một trang, phần đang dùng mở, phần khác thu gọn (23/12/2026, anh: "a vào 1 chỗ là xong")
+
+- Các phần cùng loại (chặng của một khóa) nằm chung một trang. Mở sẵn phần đang dùng, phần khác còn một dòng có tên và tiến độ, bấm là xem được.
+- Link trỏ tới phần nào thì mở và cuộn tới phần đó, phần khác thu lại. Mở phần khác thì địa chỉ đổi theo để gửi link được.
+- Việc chính ở đầu trang đứng yên, không đổi theo phần đang xem thử.
