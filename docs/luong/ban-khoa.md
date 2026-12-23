@@ -37,7 +37,7 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 
 | File | Việc |
 |---|---|
-| `account.js` | Khóa đã mua, thời hạn, `A.APP_PLANS` (gói Khóa lẻ / Trọn bộ, giá), `A.EARLY` (Early bird; bán theo tháng: `moPct` % giảm gói tháng), `A.PROMOS` (mã giới thiệu), `A.UPSELL`, `A.MENTOR`, `A.MENTOR_PRICE`, `A.MENTOR_MONTHLY` |
+| `account.js` | Khóa đã mua, thời hạn, `A.APP_PLANS` (gói Khóa lẻ / Trọn bộ, giá), `A.EARLY` (Early bird; bán theo tháng: `moPct` % giảm gói tháng), `A.PROMOS` (mã giới thiệu), `A.UPSELL`, `A.MENTOR`, `A.MENTOR_PRICE`, `A.MENTOR_WEEKLY` (theo tuần, `tam` = giá tạm), `A.MENTOR_MONTHLY`; tìm gói theo mã: `A.mentorPk` |
 
 Module: `A.MODULES`, `A.MODULE_PRICE` ở `views/modules.js`. Được tư vấn trước `A.CONSULT`, thanh toán `A.PAYMENT`: `data/settings.js`.
 
@@ -65,7 +65,8 @@ Lập 22/12/2026 sau lần sót popup Mua thêm còn nút 1/3/6/12 tháng. Đổ
 | 1 | Trang chọn lộ trình `#/chon-lo-trinh`, tab Tư vấn đạt mục tiêu | `views/goal.js` `A.goalUI` (planBox, addons, gl-total, nút mua / tư vấn) | thanh trượt số tháng `A.glSlider('months')`, giá có Early bird |
 | 2 | Tính gói, giá | `goal-calc.js` `plansFor`, `A.goalMonthPrice`; `account.js` `A.monthPlan` | mo:1..mMax; Early bird qua `A.earlyBundle` | Bài kiểm tra trình độ: chọn đề `A.goalTestSets`, xếp bậc `A.goalTestLevel`, chung cho hai màn của app và popup trên web (22/12/2026). Web chuyển khách sang app kèm câu đã trả lời: `?ky=&dau=&nen=&tuan=&gio=` (cuối `guest.js`) |
 | 3 | Popup Mua thêm, tab Gói app | `account.js` `A.showShop` → `moPick` | thanh trượt `A.glSlider('shm')` 1..mMax + giá mỗi tháng, câu `A.moFit` (vừa / thiếu / dư so với lộ trình); không % tiết kiệm (docs/10 mục 46) |
-| 4 | Popup Mua thêm, tab Mentor, Module | `account.js` `A.showShop` (`A.MENTOR`, `A.MENTOR_MONTHLY`, `A.MODULES`) | không nhắc Trọn bộ / Khóa lẻ |
+| 4 | Popup Mua thêm, tab Mentor, Module | `account.js` `A.showShop` (`A.MENTOR`, `A.MENTOR_WEEKLY`, `A.MENTOR_MONTHLY`, `A.MODULES`) | không nhắc Trọn bộ / Khóa lẻ |
+| 4a | Câu Bạn muốn thêm gì không (Tư vấn đạt mục tiêu) và ô Bạn có muốn thêm người kèm trên web | `views/goal.js` `adRow`, `goal-calc.js` (`mode`, `per`, `qty`), web `assets/js/site.js` | cùng gói, tên, giá với popup Mua thêm tab Mentor; gói mới thì thêm vào `GOAL.addons` |
 | 4b | Nút chữ i giải thích gói mua thêm: câu Bạn muốn thêm gì không, Mua thêm tab Mentor, Thanh toán mục Mentor và chấm bài, web form Tư vấn lộ trình | `dialog.js` `A.addonTips`, `A.addonTipBtn(kỳ thi)`, `A.showAddonTips`; chữ `GOAL.addons[].tips / tipT`, `GOAL.text.tip*`; giờ Mentor `A.mentorHours` (`account.js`) | đổi quyền lợi gói Mentor, gói chấm bài thì sửa `tips`; web lấy theo khi đồng bộ |
 | 5 | Popup Mua thêm, lựa chọn Được tư vấn trước | `account.js` `cOpt`, `cForm`, `A.zaloGo` | khung tin viết sẵn (`A.zaloMsg`, docs/02 mục Tin nhắn gửi tư vấn viên) rồi mở Zalo |
 | 6 | Trang thanh toán, bước chọn gói | `views/checkout.js` `A.checkout` (nhánh `/^mo:/`) | thanh trượt `A.glSlider('cos')` + câu `A.moFit`; giá gạch chỉ khi Early bird |
