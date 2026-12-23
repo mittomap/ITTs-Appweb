@@ -12,15 +12,15 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html';
   const check = (c, msg) => { n++; if (!c) { fail++; if (fail <= 25) console.log('FAIL ' + msg); } };
   const p = await b.newPage({ viewport: { width: 1280, height: 900 } }); p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(BASE + '#/'); await p.waitForTimeout(1500);
-  /* Trang Tư vấn (đã đăng nhập): thanh giờ học không có mốc vượt trần mHpdCap; "cần học X mỗi ngày" là mốc trên thanh mà lộ trình xong trước ngày thi, không vượt mốc cao nhất */
+  /* Trang Tư vấn (đã đăng nhập): nút giờ học không có mốc vượt trần mHpdCap; "cần học X mỗi ngày" là mốc trên thanh mà lộ trình xong trước ngày thi, không vượt mốc cao nhất */
   for (const [now, when, hpd] of [['A2', 13, 1], ['A2', 13, 0.5], ['A1', 8, 1], ['A2', 8, 1]]) {
     await p.evaluate(([now, when, hpd]) => { localStorage.setItem('itts-goal', JSON.stringify({ exam: 'VSTEP', goal: 'B2', nowMode: 'self', now, whenMode: 'range', when, hpd, pace: 'mid', focus: 'app', tk: { goal: 1 } })); location.hash = '#/hoc-thu'; }, [now, when, hpd]);
     await p.waitForTimeout(150); await p.evaluate(() => { location.hash = '#/chon-lo-trinh/vstep'; }); await p.waitForTimeout(900);
-    const r = await p.evaluate(() => { const v = (document.querySelector('.gl-verdict') || {}).innerText || '', sl = document.querySelector('[data-gr="hpd"]'), G = App.GOAL || {}, cap = +G.mHpdCap > 0 ? +G.mHpdCap : 3;
-      const stops = sl ? sl.dataset.stops.split(',').map(Number) : [], m = v.match(/cần học (\d+) giờ(?: (\d+) phút)?|cần học (\d+) phút/), can = m ? (m[3] ? +m[3] / 60 : +m[1] + (+m[2] || 0) / 60) : 0;
+    const r = await p.evaluate(() => { const v = (document.querySelector('.gl-res') || {}).innerText || '', G = App.GOAL || {}, cap = +G.mHpdCap > 0 ? +G.mHpdCap : 3;
+      const stops = [...document.querySelectorAll('[data-gq="hpd"]')].map((b) => +b.dataset.gv), m = v.match(/ít nhất (\d+) giờ(?: (\d+) phút)?|ít nhất (\d+) phút/), can = m ? (m[3] ? +m[3] / 60 : +m[1] + (+m[2] || 0) / 60) : 0;
       const S = JSON.parse(localStorage.getItem('itts-goal')), ok = can ? App.goalState.run(Object.assign({}, S, { hpd: can })) : null, W = App.goalState.run(S).W;
-      return { v: v.replace(/\s+/g, ' ').slice(0, 120), over: stops.filter((x) => x > cap), can, inStops: !can || stops.includes(can), fits: !ok || (ok.ownW || ok.weeks) <= W }; });
-    check(!r.over.length && r.inStops && r.fits, `Tư vấn ${now}→B2 thi sau ${when} tuần, ${hpd} giờ: "${r.v}" mốc vượt trần ${r.over}, cần ${r.can} giờ có trên thanh ${r.inStops}, đủ kịp ${r.fits}`); }
+      return { coNut: stops.length > 2, v: v.replace(/\s+/g, ' ').slice(0, 120), over: stops.filter((x) => x > cap), can, inStops: !can || stops.includes(can), fits: !ok || (ok.ownW || ok.weeks) <= W }; });
+    check(r.coNut && !r.over.length && r.inStops && r.fits, `Tư vấn ${now}→B2 thi sau ${when} tuần, ${hpd} giờ: "${r.v}" mốc vượt trần ${r.over}, cần ${r.can} giờ có trên thanh ${r.inStops}, đủ kịp ${r.fits}`); }
   await p.evaluate(() => { if (App.auth && App.auth.logout) App.auth.logout(); }); await p.waitForTimeout(400);
   const combos = await p.evaluate(() => { const GS = App.goalState, out = [], HP = [1, 1.5, 2, 3];
     (App.examList ? App.examList() : ['VSTEP', 'APTIS', 'TOEIC']).forEach((ex) => { const G = GS.goals(ex).map((g) => g[0]), L = GS.ladder(ex).map((l) => l[0]);
@@ -29,8 +29,8 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html';
     return out; });
   const read = () => p.evaluate(() => { const q = (s) => document.querySelector(s), t = (s) => ((q(s) || {}).innerText || '').trim();
     const r = q('[data-gr="gxmo"]'), m = r ? r.dataset.stops.split(',').map(Number)[+r.value] : null, box = q('.gx-mo');
-    return { big: t('.gx-big'), bigs: t('.gx-bigs'), hpdOn: t('.gx-hpd [aria-checked="true"]'), legs: [...document.querySelectorAll('.gx-legs li span')].map((x) => +(x.innerText.match(/\d+/) || [0])[0]),
-      m, gm: box ? +box.dataset.gm : 0, fit: t('.gx-fit'), buy: t('[data-gxbuy]'), mop: (q('.gx-mop') || {}).innerHTML || '', info: t('#gx-mo-info'), back: !!q('[data-gxmo-to]'), cls: !!q('.gx-cls'), dot: ((q('.gx-st .dot') || {}).className || '').replace(/.*d-/, ''), st: t('.gx-st') }; });
+    return { big: ((t('.gx-st').match(/khoảng (\d+) tuần/) || [])[1] || (/khó lên kịp|cũng chưa hết/.test(t('.gx-st')) ? String((() => { const R = App.goalState.run(App.goalState.get()); return R.ownW || R.weeks; })()) : '')), bigs: t('.gx-st'), hpdOn: t('.gx-hpd [aria-checked="true"]'), legs: [...document.querySelectorAll('.gx-legs li span')].map((x) => +(x.innerText.match(/\d+/) || [0])[0]),
+      m, gm: box ? +box.dataset.gm : 0, fit: t('.gx-fit'), buy: t('[data-gxbuy]'), mop: (q('.gx-mop') || {}).innerHTML || '', info: t('#gx-mo-info'), back: !!q('[data-gxmo-to]'), cls: !!q('.gx-cls'), dot: (((q('[data-gf="pace"][aria-checked="true"] .gl-pf') || q('.gx-st .tag') || {}).className || '').match(/t-(grn|amb|red)/) || [])[1] || '', st: t('.gx-st') }; });
   const show = async (c, stale) => {
     await p.evaluate(([c, stale]) => { localStorage.setItem('itts-goal', JSON.stringify({ exam: c.ex, goal: c.g, nowMode: 'self', now: c.now, whenMode: c.wm, when: c.w, hpd: c.h, pace: 'mid', focus: 'app', tk: {}, gf: { goal: 1, when: 1, now: 1, hpd: 1 } }));
       sessionStorage.clear(); if (stale) sessionStorage.setItem('itts-g-mo-' + c.ex, JSON.stringify({ m: 11, gm: 0 })); const S = App.goalState.get(); App.goalState.paceSet(S, 'mid'); /* đã trả lời câu tốc độ */ location.hash = '#/hoc-thu'; }, [c, stale]);
@@ -46,14 +46,14 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html';
       const om = +((o.fee.match(/(\d+) tháng/) || [])[1] || 0);
       check(+((o.wk.match(/\d+/) || [])[0] || 0) === W && om === s.gm && !/ôn lại|dự phòng/.test(o.fee), `${k}: màn đầu "${o.wk}", "${o.fee}" khác Tư vấn ${W} tuần, ${s.gm} tháng`);
       await p.evaluate(() => { location.hash = '#/tu-van'; }); await p.waitForTimeout(350); }
-    check(s.bigs.includes(s.hpdOn.replace(/\s+/g, ' ').trim()) || s.bigs.includes(s.hpdOn), `${k}: giờ trên nút (${s.hpdOn}) khác dòng dưới số tuần (${s.bigs})`);
+    check(/khó lên kịp|cũng chưa hết/.test(s.bigs) || s.bigs.includes(s.hpdOn.replace(/\s+/g, ' ').trim()) || s.bigs.includes(s.hpdOn), `${k}: giờ trên nút (${s.hpdOn}) khác dòng dưới số tuần (${s.bigs})`);
     if (s.legs.length) check(Math.abs(s.legs.reduce((a, x) => a + x, 0) - W) <= 1, `${k}: tổng tuần các chặng ${s.legs.join('+')} khác ${W} tuần`);
     if (s.gm) check(s.m === s.gm, `${k}: vừa ra kết quả, thanh ở ${s.m} tháng, số gợi ý ${s.gm}`);
     check(s.buy.includes(s.m + ' tháng'), `${k}: nút mua "${s.buy}" khác thanh ${s.m}`);
     check(!s.fit || /^Chưa biết/.test(s.fit) || s.fit.startsWith(s.m + ' tháng') || s.fit.includes('gói ' + s.m + ' tháng') || /^Hạn bạn/.test(s.fit), `${k}: câu dưới thanh "${s.fit}" khác thanh ${s.m}`);
     const fw = s.fit.match(/lộ trình (\d+) tuần/); if (fw) check(+fw[1] === W, `${k}: câu nói lộ trình ${fw[1]} tuần, màn ghi ${W} tuần`);
     /* Câu kịp / vừa kịp / chưa kịp so với ngày thi ở đúng số tuần đang hiện, không so với hạn gói gợi ý (gói gợi ý vừa khít nên lúc nào cũng "vừa kịp") */
-    if (c.wm === 'range' && !s.cls) { const ok = W <= c.w - Math.min(2, Math.floor(c.w / 4)); check(W > c.w ? s.dot === 'red' : ok ? s.dot === 'grn' : s.dot === 'amb', `${k}: ${W} tuần, ngày thi sau ${c.w} tuần mà câu "${s.st}" (${s.dot})`); }
+    if (c.wm === 'range' && !s.cls && !/^Tùy lịch mở bài/.test(s.st) /* kỳ thi chưa mở đủ bài thì không nói kịp */) { const ok = W <= c.w - Math.min(2, Math.floor(c.w / 4)); check(W > c.w ? /red|amb/.test(s.dot) && /ít nhất|khó lên kịp|dời/.test(s.st) /* thẻ ghi Cần X mỗi ngày thì nhãn vàng */ : ok ? s.dot === 'grn' : s.dot === 'amb', `${k}: ${W} tuần, ngày thi sau ${c.w} tuần mà câu "${s.st}" (${s.dot})`); }
     check(!/dự phòng/.test(s.bigs + s.fit), `${k}: còn "dự phòng" (hai số tuần)`);
     if (s.gm > 1) { /* số gợi ý là số nhỏ nhất đủ: bớt 1 tháng thì phải "chưa đủ" (hoặc còn hạn), không được cũng "vừa" */
       await p.evaluate((m) => { const r = document.querySelector('[data-gr="gxmo"]'); r.value = r.dataset.stops.split(',').map(Number).indexOf(m); r.dispatchEvent(new Event('input', { bubbles: true })); }, s.gm - 1); await p.waitForTimeout(120);
