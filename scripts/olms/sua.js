@@ -278,6 +278,8 @@ module.exports = (R, log) => {
       g.text = g.text.map((l) => (xong ? l : l.replace(re, (m, q, w, vt) => { if (/\{[-+]/.test(w) || (!a.trim() && vt > 0 && !/[|·\n]\s*(?:\*\*)?$/.test(l.slice(0, vt))) || l.slice(Math.max(0, vt + q.length - 2), vt + q.length).match(/\{[-+]/)) return m; xong = 1; const b = (w.match(/\*\*/g) || []).length % 2; return b ? m : `${q}{${k}${w}${k}}`; }))); if (!xong) SOMAU.rot++; else SOMAU.duoc++; });
   }))));
   if (SOMAU.duoc) log('chữ tô màu đã gắn ' + SOMAU.duoc + ' chỗ, chỗ không khớp', SOMAU.rot + ' chỗ (đoạn đã sửa hoặc lặp), không ảnh hưởng bài học');
+  /* Lời giải OLMS chỉ ghi chữ cái đáp án ("b", "C."): bỏ, để lời giải soạn thêm gắn vào; có lý do trong ngoặc ("b (be + tuổi)") thì giữ lý do. Chỉ có mặt chữ cái làm học viên không biết vì sao */
+  moiCau(R, (q) => { const x = String(q.ex || '').trim(), m = /^[a-mY]\.?\s*\((.+)\)\.?$/i.exec(x) || /^[A-K]\s*·\s*(.+)$/.exec(x); if (/^[a-mY]\.?$/i.test(x)) q.ex = ''; else if (m) q.ex = m[1].charAt(0).toUpperCase() + m[1].slice(1); });
   require('./loi-giai.js').gan(R, log); /* lời giải, bài mẫu, mẹo soạn thêm: sau mọi luật sửa chữ, vì khóa tính theo chữ cuối cùng */
   /* Tên gọi theo app: nút trong bài ghi "lời thoại"; app không có đồng hồ đếm nên không dặn "đặt đồng hồ". Chạy sau cùng để khóa lời giải ở trên không đổi */
   Object.keys(R).forEach((c) => walk(R[c], (x) => x.replace(/(mở|đọc|từ|với|xem) transcript/gi, '$1 lời thoại').replace(/🎧 Transcript/g, '🎧 Lời thoại').replace(/(Đặt đồng hồ|Bấm giờ) (?=\d+ phút)/g, 'Làm trong ').replace(/(đặt đồng hồ|bấm giờ) (?=\d+ phút)/g, 'làm trong ').replace(/🕘 Bấm giờ: Reading = /g, '🕘 Thời gian: Reading = ')));
@@ -298,8 +300,16 @@ module.exports = (R, log) => {
     g.audio = n.audio; if (n.script) g.script = n.script;
     g.p = t.replace(/ \((?:bài trước|Đoạn ghi âm ở bài sau)\)/, '').replace(/ (?:theo|đúng như) bài vừa nghe ở hoạt động (?:trước|đầu)/, ' theo đoạn nghe');
   }))));
+  /* Lựa chọn "B (Carmen)", "E (cuối)" đã có ô chữ cái A, B, C của app đứng trước: chỉ giữ phần trong ngoặc. Bài đọc đánh chữ cho người viết ("**C · Priya…") mà lựa chọn xếp số khác thì ô chữ lấy theo bài đọc (q.chu) */
+  moiCau(R, (q, g) => {
+    if (q.kind !== 'mc' || !q.opts) return; const T = q.opts.map((o) => /^[A-Z] \(([^()]+)\)$/.exec(o)); if (T.every(Boolean)) { q.opts = T.map((m) => m[1].charAt(0).toUpperCase() + m[1].slice(1)); return; }
+    const N = q.opts.map((o) => { const l = (g.text || []).map((t) => /^\*\*([A-H]) · ([^,*]+)/.exec(t)).find((m) => m && (m[2] === o || m[2].endsWith(' ' + o))); return l && l[1]; }); if (N.every(Boolean) && N.some((x, i) => x !== 'ABCDEFGH'[i])) q.chu = N.join('');
+  });
+  /* App ghi ô đáp án bằng chữ hoa: lệnh "(a, b hoặc c)" viết hoa theo */
+  Object.keys(R).forEach((c) => walk(R[c], (x) => x.replace(/\(a, b (hoặc|hay) c\)/g, '(A, B $1 C)').replace(/\(a hoặc b\)/g, '(A hoặc B)').replace(/Chọn a hoặc b\./g, 'Chọn A hoặc B.')));
   return R;
 };
+const moiCau = (R, f) => Object.keys(R).forEach((c) => R[c].forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => (g.qs || [g]).forEach((q) => f(q, g))))));
 module.exports.clean = clean;
 /* Các phần có luật theo số trang: bài gốc đổi thì luật có thể lệch, cap-nhat.js giữ bản trong app và báo */
 module.exports.fixed = new Set([BO, GAN, TR].flatMap(Object.keys).concat(Object.entries(GAN).flatMap(([k, m]) => Object.values(m).filter((v) => typeof v === 'string').map((v) => k.replace(/[^/]+$/, v.split('/')[0])))));
@@ -312,6 +322,8 @@ const SUA_DE = [
 /* trang không ghi lời dặn nhưng câu hỏi nằm trong đoạn nghe liền trước: khóa/buổi/phần/trang (đếm từ 0) */
 const NGHE_TIEP = ['vstep-b1/4/practice2/2', 'vstep-b1/5/listening/1', 'vstep-b1/7/listening/1', 'aptis-b1/1/practice7/1', 'aptis-b1/2/practice7/1'];
 const SUA_CHU = [
+  ['vstep-a2/11', 'Câu hỏi cần trợ động từ (QuASI).', 'Câu hỏi cần trợ động từ: từ để hỏi + do / does + chủ ngữ + động từ.'],
+  ['vstep-a2/13', 'Câu hỏi cần did (QuASI).', 'Câu hỏi cần did: từ để hỏi + did + chủ ngữ + động từ nguyên mẫu.'],
   ['vstep-b2/7', 'Đọc đoạn thân bài cho đề ở Phần 8.', 'Đọc đoạn thân bài cho đề ở Phần 8: Working from home will soon replace working in an office completely. To what extent do you agree or disagree?'],
   ['vstep-b1/5', 'Chọn câu đúng với bạn, rồi tính điểm:', 'Đọc quiz và nhẩm câu đúng với bạn. Cách tính điểm:'],
   ['vstep-b1/5', 'Làm bài trắc nghiệm vui trước, cộng điểm, rồi trả lời câu hỏi bên cạnh.', 'Đọc quiz trước cho biết từ, rồi trả lời 5 câu hỏi về bài.'],
@@ -329,5 +341,14 @@ const SUA_CHU = [
   ['aptis-a2/13', 'Tìm 3 chi tiết không khớp (3 chi tiết chính: nơi gặp, loại phim, cách về nhà). Mỗi', 'Tìm các chi tiết không khớp giữa hai lời kể. Mỗi'],
   ['aptis-a2/13', ' (chấp nhận như chi tiết phụ)', ''],
   ['vstep-b2/7', 'Làm trong 5 phút, không xem lại bài cũ. Nên chia 2 lần: Phần 1–5 ngữ pháp và từ vựng (khoảng 40 phút), Phần 6–10 VSTEP Viết Task 2 (khoảng 80 phút).', 'Làm trong 5 phút, không xem lại bài cũ.'],
-  ['vstep-b2/11', 'nghe liền 4 đoạn', 'nghe liền từ đầu tới cuối']
+  ['vstep-b2/11', 'nghe liền 4 đoạn', 'nghe liền từ đầu tới cuối'],
+  ['aptis-a2/16', 'Chọn Y (Yuna), L (Lars) hoặc F (Fatima)', 'Chọn Yuna, Lars hoặc Fatima'],
+  ['aptis-a2/20', 'nằm ở đầu (B), giữa (M) hay cuối (E) bài phỏng vấn', 'nằm ở đầu, giữa hay cuối bài phỏng vấn'],
+  ['aptis-a2/9', '): Hi! I’m making a playlist', '):\nHi!\nI’m making a playlist'],
+  ['aptis-a2/9', 'after the party! Amara', 'after the party!\nAmara'],
+  ['aptis-a2/9', '**Phúc:** Hi Amara, Thanks for your email!', '**Phúc:**\nHi Amara,\nThanks for your email!'],
+  ['aptis-a2/9', 'on Sunday the 21st! See you, Phúc', 'on Sunday the 21st!\nSee you,\nPhúc'],
+  ['aptis-a2/9', 'theo công thức A-R-E (3 câu). Q: What do you like doing at the weekend? ✗ Football.', 'theo công thức A-R-E (3 câu).\nCâu hỏi: What do you like doing at the weekend?\nTrả lời quá ngắn: Football.'],
+  ['aptis-a2/5', 'What do you do at the weekend? ✗ Football. Cinema. Viết lại', 'What do you do at the weekend?\nTrả lời quá ngắn: Football. Cinema.\nViết lại'],
+  ['aptis-a2/7', '(tranh công viên B): ✗ Park. Woman.', '(tranh công viên B):\nPark. Woman.']
 ];

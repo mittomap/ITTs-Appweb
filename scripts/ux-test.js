@@ -12,7 +12,7 @@ let fail = 0; const check = (ok, t) => { console.log((ok ? 'OK  ' : 'LỖI ') + 
     await p.route(/script\.google\.com|youtube|ytimg/, (r) => r.abort()); await p.goto(B);
     await p.evaluate(([id, items]) => { localStorage.clear(); sessionStorage.setItem('itts-login', id); localStorage.setItem('itts-tour-off', '1');
       if (items) { localStorage.setItem('itts-accounts', JSON.stringify([{ id, name: 'Lan', phone: '0900000001', pw: 'x' }])); localStorage.setItem('itts-app-v1~u' + id, JSON.stringify({ ownedCourses: items.map((i) => i.cid), course: (items[0] || {}).cid || 'vstep-b1', profile: { name: 'Lan' }, account: { v2: 1, v3: 1, items } })); } }, [who, WHO[who]]);
-    p.to = async (h) => { await p.goto('about:blank'); await p.goto(B + h); await p.waitForTimeout(350); }; await p.to('#/'); return p;
+    p.to = async (h) => { await p.goto('about:blank'); await p.goto(B + h).catch((e) => { if (!/interrupted by another navigation/.test(e.message)) throw e; return p.waitForLoadState('load'); }); /* index.html#/… tự chuyển sang địa chỉ không dấu # */ await p.waitForTimeout(350); }; await p.to('#/'); return p;
   };
   await Promise.all([390, 1366].map(async (w) => {
     /* 1) Trang chủ: nút học tiếp / gia hạn ngay màn đầu cho mọi loại học viên; không tràn ngang */
