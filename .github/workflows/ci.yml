@@ -3,7 +3,7 @@
 #   2) qua kiểm tra thì tự đưa đúng commit đó sang nhánh claude/project-thread-hwxu91 (GitHub Pages chạy từ nhánh này),
 #   3) admin bản Next.js (thư mục admin-next/, khi đã gộp vào main): cài, kiểm kiểu, build, chạy smoke. CHƯA đưa lên mạng
 #      vì chưa có đăng nhập; khi có đăng nhập thì bật bước Vercel ở cuối (xem docs/03, mục "CI/CD").
-# Kiểm tra lỗi thì dừng: trang đang chạy giữ bản trước. Commit mang dấu ✗; lần hỏng đầu gửi một mail, vẫn hỏng thì không gửi nữa (scripts/bao-loi.js).
+# Kiểm tra lỗi thì dừng: trang đang chạy giữ bản trước. Commit mang dấu ✗, lượt chạy vẫn xanh để GitHub không gửi mail (scripts/bao-loi.js).
 # Đẩy liền nhau: lượt đang chạy chạy nốt, lượt chờ mà đã có bản mới hơn thì tự bỏ qua.
 # Bấm "Run workflow" trong tab Actions để chạy lại tay.
 name: Kiểm tra và đưa lên
@@ -27,10 +27,11 @@ jobs:
   # Lượt đang chờ mà đã có lượt mới hơn thì bỏ qua (xong xanh). Không hủy lượt nào: GitHub gửi mail cho mỗi lượt bị hủy
   xep-hang:
     name: Có bản mới hơn đang chờ không
+    continue-on-error: true
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
-      chay: ${{ steps.x.outputs.chay }}
+      bo: ${{ steps.x.outputs.bo }}
     steps:
       - uses: actions/checkout@v5
       - id: x
@@ -41,10 +42,10 @@ jobs:
   kiem-tra-app:
     name: Smoke test app
     needs: xep-hang
-    if: needs.xep-hang.outputs.chay
+    if: needs.xep-hang.outputs.bo != '1'
     continue-on-error: true   # kết quả thật: outputs.dat, việc Báo kết quả đọc
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150   # hạn của step phải ngắn hơn: việc quá giờ bị coi là hủy, có mail
     outputs:
       dat: ${{ steps.dat.outputs.dat }}
     steps:
@@ -64,6 +65,7 @@ jobs:
         run: git clone --quiet --depth 1 https://github.com/mittomap/itts-app-web-info ../itts-app-web-info || true
 
       - name: Chạy smoke test trên bản đóng gói
+        timeout-minutes: 120
         run: |
           set -o pipefail   # thiếu dòng này thì "| tee" nuốt mất lỗi
           python3 scripts/may-chu.py >/dev/null 2>&1 &
@@ -81,10 +83,10 @@ jobs:
   kiem-tra-mentor:
     name: Kiểm hai phía buổi Mentor
     needs: xep-hang
-    if: needs.xep-hang.outputs.chay
+    if: needs.xep-hang.outputs.bo != '1'
     continue-on-error: true   # kết quả thật: outputs.dat, việc Báo kết quả đọc
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     outputs:
       dat: ${{ steps.dat.outputs.dat }}
     steps:
@@ -100,6 +102,7 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Chạy scripts/mentor-e2e.js
+        timeout-minutes: 35
         run: |
           python3 scripts/may-chu.py >/dev/null 2>&1 &
           sleep 1
@@ -142,10 +145,10 @@ jobs:
   admin-next:
     name: Admin Next.js (build + smoke)
     needs: xep-hang
-    if: needs.xep-hang.outputs.chay
+    if: needs.xep-hang.outputs.bo != '1'
     continue-on-error: true   # kết quả thật: outputs.dat, việc Báo kết quả đọc
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     outputs:
       dat: ${{ steps.dat.outputs.dat }}
     steps:
@@ -165,6 +168,7 @@ jobs:
           cache-dependency-path: admin-next/package-lock.json
 
       - name: Cài, kiểm kiểu, build
+        timeout-minutes: 20
         if: steps.co.outputs.ok
         working-directory: admin-next
         env:
@@ -175,6 +179,7 @@ jobs:
           npm run build
 
       - name: Smoke test admin
+        timeout-minutes: 20
         if: steps.co.outputs.ok
         working-directory: admin-next
         env:
@@ -203,11 +208,39 @@ jobs:
       - id: dat
         run: echo "dat=1" >> "$GITHUB_OUTPUT"
 
-  # Ghi ✓ / ✗ vào commit; chỉ báo đỏ (một mail) ở lần hỏng đầu tiên (scripts/bao-loi.js)
+  # Tester thường trực: đi trên bản đang chạy thật sau khi Pages cập nhật (scripts/tester-that.js)
+  tester:
+    name: Tester trên bản thật
+    needs: [xep-hang, dua-len-pages]
+    if: needs.dua-len-pages.outputs.dat
+    continue-on-error: true   # kết quả thật: outputs.dat, việc Báo kết quả đọc
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      dat: ${{ steps.dat.outputs.dat }}
+      chay: ${{ steps.t.outputs.chay }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+      - id: t
+        timeout-minutes: 25
+        run: |
+          echo "chay=1" >> "$GITHUB_OUTPUT"
+          node scripts/tester-that.js --v "$(node -p "require('./version.json').v")" --cho 12
+      - id: dat
+        run: echo "dat=1" >> "$GITHUB_OUTPUT"
+
+  # Ghi ✓ / ✗ vào commit, không gửi mail (scripts/bao-loi.js; đọc lỗi: node scripts/bao-loi.js xem)
   bao:
     name: Báo kết quả
-    needs: [xep-hang, kiem-tra-app, kiem-tra-mentor, admin-next, dua-len-pages]
-    if: ${{ !cancelled() && needs.xep-hang.outputs.chay }}
+    continue-on-error: true
+    needs: [xep-hang, kiem-tra-app, kiem-tra-mentor, admin-next, dua-len-pages, tester]
+    if: ${{ !cancelled() && needs.xep-hang.outputs.bo != '1' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -220,4 +253,5 @@ jobs:
             ${{ !needs.kiem-tra-app.outputs.dat && 'Smoke test app.' || '' }}
             ${{ !needs.kiem-tra-mentor.outputs.dat && 'Buổi Mentor.' || '' }}
             ${{ !needs.admin-next.outputs.dat && 'Admin Next.js.' || '' }}
-            ${{ needs.kiem-tra-app.outputs.dat && needs.kiem-tra-mentor.outputs.dat && !needs.dua-len-pages.outputs.dat && 'Đưa lên GitHub Pages.' || '' }}
+            ${{ github.ref == 'refs/heads/main' && needs.kiem-tra-app.outputs.dat && needs.kiem-tra-mentor.outputs.dat && !needs.dua-len-pages.outputs.dat && 'Đưa lên GitHub Pages.' || '' }}
+            ${{ needs.tester.outputs.chay && !needs.tester.outputs.dat && 'Tester trên bản thật.' || '' }}

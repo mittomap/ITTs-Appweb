@@ -1,0 +1,43 @@
+# Tester thường trực, 7:00 mỗi sáng (giờ Việt Nam) và khi web giới thiệu đổi: đi trên app, web, máy chủ đang chạy thật.
+# Sau mỗi lần đẩy app thì ci.yml đã tự chạy. Cách báo: scripts/bao-loi.js (không gửi mail, đọc lỗi: node scripts/bao-loi.js xem, docs/03 mục 5a).
+name: Tester bản thật
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  statuses: write
+concurrency:
+  group: tester
+  cancel-in-progress: false
+  queue: max
+jobs:
+  tester:
+    name: Đi thử bản thật
+    continue-on-error: true   # không để lượt chạy đỏ: GitHub gửi mail
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+      - id: t
+        timeout-minutes: 20
+        run: |
+          set +e
+          node scripts/tester-that.js | tee /tmp/kq
+          M=${PIPESTATUS[0]}; L=$(grep '^LOI=' /tmp/kq | tail -1 | cut -c5-)
+          if [ "$M" != 0 ] && [ -z "$L" ]; then L='Tester dừng giữa chừng.'; fi
+          echo "loi=$L" >> "$GITHUB_OUTPUT"
+      - if: ${{ !cancelled() }}
+        run: node scripts/bao-loi.js ket-qua
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEN: Tester bản thật
+          LOI: ${{ steps.t.outcome == 'success' && steps.t.outputs.loi || 'Tester không chạy được.' }}
