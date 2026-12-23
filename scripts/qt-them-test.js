@@ -52,7 +52,7 @@ ok(!Q.okText('25', '2.5', []) && !Q.okText('930', '9:30', []) && Q.okText('9.30'
         for (const right of [false, true]) {
           await goQ(p, gi); await solve(p, gi, right); const off = await p.isDisabled('[data-act=check]');
           if (k === 'mw' && !right) { ok(off, N + 'mw: chưa viết thì chưa nộp được'); continue; }
-          await p.click('[data-act=check]'); await p.waitForTimeout(80);
+          await p.waitForTimeout(500); await p.click('[data-act=check]'); await p.waitForTimeout(80);
           const r = await p.evaluate(([gi, PI, SID]) => ({ v: App.store.lesson(SID).parts[PI].res[gi], over: document.documentElement.scrollWidth - innerWidth }), [gi, PI, SID]);
           ok(r.v === right && r.over <= 0, N + (gi + 1) + ' ' + k + (right ? ': làm đúng' : ': làm sai'), r);
         }
