@@ -607,3 +607,11 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Khung mà phải chọn mới đi tiếp thì không cho đóng khi chưa chọn** (23/12/2026, anh: "cái khung đó a có thể tắt đi khi chưa chọn à"): dùng `A.dialog({ must: true })`, không tích sẵn, nút chính khóa tới khi có lựa chọn, che dữ liệu cũ phía sau, luôn có một lối ra nhỏ (vd Đăng xuất). Tên kỳ thi trong khung dùng đúng màu kỳ thi, không nhận màu chữ của thành phần trùng tên class.
 - **Khối dẫn sang việc khác chỉ cần một dòng** (tên và nút) khi việc chính của trang nằm ngay dưới.
 - **Khung nổi đặt theo số đo màn hình** (`getBoundingClientRect`) phải chia cho `A.zf()`: app thu 90% trên máy tính, quên chia là khung lệch sang ô bên cạnh.
+
+## 55. Ảnh thu nhỏ của màn app phải có khung và tiêu điểm (23/12/2026, anh: "thiếu khung nên nhìn hơi luộm thuộm, hoặc tiêu điểm của ảnh chưa chuẩn")
+
+- **Ảnh hay clip màn app nằm trong khung máy, trên nền riêng:** app dùng `.gx-thb > .gx-dev.ph` (điện thoại), `.gb-thb` (ảnh máy tính ở Sổ tay); web dùng `.gd-cut > .phone`. Nền `#EFEAE5`, để màn trắng của app không dính vào thẻ trắng.
+- **Một ảnh một ý, nằm ở hai phần ba trên:** cuộn tới đúng chỗ cần khoe rồi mới chụp, ẩn nút nổi, thanh dưới, dòng phụ không giúp hiểu ảnh.
+- **Đuôi ảnh mờ dần từ khoảng 72%**, không cụt ngang chữ hay nút. Dùng `mask-image`, không dùng dải màu đè lên (hở vạch đen ở đáy).
+- **Cùng một hàng thì cùng tỉ lệ, cùng khung, cùng lề.** Ảnh phải đúng kỳ thi đang chọn.
+- Chụp lại: `node scripts/anh-khach.js` (ảnh trang Học thử), `node scripts/clip-khach.js` (clip trang chủ khách); web: `node scripts/sync-from-app.js ../itts-appweb --chi-the`. Kiểm: `scripts/bo-cuc-test.js`.
