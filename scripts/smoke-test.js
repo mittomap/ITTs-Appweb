@@ -121,7 +121,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       await p.goto('about:blank'); await p.goto(BASE + '#/'); await p.evaluate(() => { localStorage.setItem('itts-mq-force', 'open'); localStorage.removeItem('itts-mentor-q'); });
       await p.goto(BASE + '#/hoi-mentor'); await p.waitForTimeout(500);
       await p.evaluate(() => localStorage.removeItem('itts-mq-consent')); await p.goto(BASE + '#/'); await p.goto(BASE + '#/hoi-mentor'); await p.waitForTimeout(500);
-      if (await p.$('[data-mqa="qOpen"]')) { await p.click('[data-mqa="qOpen"]'); await p.waitForTimeout(200); } await p.fill('#mq-text', 'Câu hỏi kiểm tra tự động cho Mentor');
+      if (await p.$('[data-mqa="qOpen"]')) { await p.click('[data-mqa="qOpen"]'); await p.waitForTimeout(600); } await p.fill('#mq-text', 'Câu hỏi kiểm tra tự động cho Mentor');
       /* Ô đồng ý gửi cho Mentor (luật BVDLCN): chưa tích thì bấm Xếp hàng không gửi, chữ ô đồng ý đỏ; tích rồi mới xếp hàng, lần sau không hỏi lại */
       { const has = await p.locator('.mq-consent [data-mqconsent]').count(); await p.click('[data-mqa="join"]'); await p.waitForTimeout(500);
         const blocked = await p.evaluate(() => ({ bad: !!document.querySelector('.mq-consent.er-bad'), q: (JSON.parse(localStorage.getItem('itts-mentor-q') || '{}').list || []).some((e) => e.me && e.status === 'wait') }));
@@ -149,7 +149,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     for (const way of ['trang Hỏi Mentor (đã ẩn hộp báo)', 'hộp báo lớn ở trang khác']) {
       await p.goto('about:blank'); await p.goto(BASE + '#/'); await p.evaluate(() => { localStorage.setItem('itts-mq-force', 'open'); localStorage.removeItem('itts-mentor-q'); });
       await p.goto(BASE + '#/hoi-mentor'); await p.waitForTimeout(500);
-      if (await p.$('[data-mqa="qOpen"]')) { await p.click('[data-mqa="qOpen"]'); await p.waitForTimeout(200); } await p.fill('#mq-text', 'Kiểm tra vào phòng'); await p.click('[data-mqa="join"]'); await p.waitForTimeout(600);
+      if (await p.$('[data-mqa="qOpen"]')) { await p.click('[data-mqa="qOpen"]'); await p.waitForTimeout(600); } await p.fill('#mq-text', 'Kiểm tra vào phòng'); await p.click('[data-mqa="join"]'); await p.waitForTimeout(600);
       if (await p.locator('.dlg-back [data-dlg="1"]').count()) { await p.click('.dlg-back [data-dlg="1"]'); await p.waitForTimeout(400); }
       for (let i = 0; i < 8 && !(await p.locator('[data-mqa="enter"]').count()); i++) { await p.click('[data-mqa="demoNext"]'); await p.waitForTimeout(400); }
       let err = '';
