@@ -67,7 +67,7 @@
   };
   /* Đổi tài khoản là tải lại trang: về đầu trang trước, kẻo trình duyệt giữ chỗ cuộn cũ (bấm Xem thử ở cuối trang khách thì vào giữa trang chủ học viên) */
   try { if (sessionStorage.getItem('itts-top')) { sessionStorage.removeItem('itts-top'); history.scrollRestoration = 'manual'; } } catch (e) { /* bỏ qua */ }
-  const go = (id) => { if (who === 'thu' && L) { const ks = []; for (let i = 0; i < L.length; i++) { const k = L.key(i); if (k && /~thu$/.test(k)) ks.push(k); } ks.forEach(lr); } /* rời bản dùng thử: không mang dữ liệu mẫu theo */ sset(SK, id); if (id) ls(LK, id); else lr(LK); (scrollTo(0, 0), (() => { try { sessionStorage.setItem('itts-top', 1); } catch (e) { /* bỏ qua */ } })(), location.reload()); };
+  const go = (id) => { if (who === 'thu' && L) { const ks = []; for (let i = 0; i < L.length; i++) { const k = L.key(i); if (k && /~thu$/.test(k)) ks.push(k); } ks.forEach(lr); } /* rời bản dùng thử: không mang dữ liệu mẫu theo */ sset(SK, id); sset('itts-demo-ask', id === 'demo' ? '1' : ''); /* vừa đăng nhập demo: hỏi khóa đang sở hữu (demo-own.js) */ if (id) ls(LK, id); else lr(LK); (scrollTo(0, 0), (() => { try { sessionStorage.setItem('itts-top', 1); } catch (e) { /* bỏ qua */ } })(), location.reload()); };
 
   /* Danh sách học viên gửi về (phản ánh, tư vấn, đăng ký thi) nằm theo từng tài khoản; trang quản trị đọc gộp mọi tài khoản trên máy, lưu thì trả về đúng chỗ */
   const bagKeys = (k) => { const o = []; for (let i = 0; L && i < L.length; i++) { const x = L.key(i); if (x === k || (x && x.indexOf(k + '~') === 0)) o.push(x); } return o; };
@@ -79,6 +79,12 @@
   /* Xóa các bộ nhớ học (từ vựng, bài thi dở...) của người đang đăng nhập; giữ tài khoản, đơn, Hỏi Mentor, hồ sơ thi */
   A.clearStudy = () => { const re = /^itts-(mock-|exam-(?!reg)|vocab|write-lv|pace-cur)/, mineOf = (k) => (NS ? k.slice(-NS.length) === NS : k.indexOf('~') < 0); [L, SS].forEach((st) => { const D = []; for (let i = 0; st && i < st.length; i++) { const k = st.key(i); if (re.test(k) && mineOf(k)) D.push(k); } D.forEach((k) => { try { r0.call(st, k); } catch (e) { /* bỏ qua */ } }); }); };
 
+  /* Tài khoản demo tự chọn khóa đang sở hữu (anh 23/12/2026): popup sau khi đăng nhập demo, đổi lại trong Hồ sơ. Không chọn khóa nào = tài khoản mới chưa mua.
+     Lưu trên máy (itts-demo-own); admin, dùng thử giữ như cũ: đủ mọi kỳ thi (RULES.demoAll), tắt demoAll thì chỉ VSTEP */
+  const EXS = ['VSTEP', 'APTIS', 'TOEIC'], OWNK = 'itts-demo-own';
+  A.demoOwnSaved = () => { try { const v = JSON.parse(lg(OWNK)); return Array.isArray(v) ? EXS.filter((x) => v.includes(x)) : null; } catch (e) { return null; } };
+  A.demoOwn = () => { if (!sample) return []; const all = A.rule && A.rule('demoAll') === false ? ['VSTEP'] : EXS.slice(), v = who === 'demo' ? A.demoOwnSaved() : null; return (v || all).filter((x) => ((A.EXAMS || {})[x] || {}).on !== false); };
+  A.demoOwnSet = (L) => ls(OWNK, JSON.stringify(EXS.filter((x) => (L || []).includes(x))));
   A.auth = {
     who, key,
     guest: !who && !window.ITTS_ADMIN,

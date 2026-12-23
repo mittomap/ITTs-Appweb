@@ -488,7 +488,7 @@
           I('Mốc mở khóa', '% đúng để mở phần sau, buổi sau.', 'css:.qtr-f:has([data-p=\'RULES:["unlockPct"]\'])'),
           I('Số tim', 'Số lần được sai trong một phần.', 'css:.qtr-f:has([data-p=\'RULES:["hearts"]\'])'),
           I('Mục tiêu XP', 'Mức mặc định cho học viên mới.', 'css:.qtr-f:has([data-p=\'RULES:["dailyGoal"]\'])'),
-          I('Tài khoản mẫu', 'Bật tắt ở Cài đặt › Tài khoản mẫu. Tắt khi dùng thật để học viên không thấy dữ liệu demo.', '')
+          I('Tài khoản mẫu', 'Bật tắt ở Cài đặt › Tài khoản mẫu. Tài khoản demo tự chọn khóa đang sở hữu ngay sau khi đăng nhập (đổi trong Hồ sơ). Tắt khi dùng thật để học viên không thấy dữ liệu demo.', '')
         ], 'Lưu, xem trước, rồi xuất bản.', '#/quy-tac-hoc'),
       P(Q, 'Cài đặt', 'thong-tin-trung-tam', 'Thông tin trung tâm, chữ giao diện, danh hiệu',
         'Khi đổi hotline, cơ sở, câu chào trang chủ.', [
