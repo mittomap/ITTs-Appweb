@@ -10,16 +10,16 @@
     /* Câu hỏi (chữ). Câu "focus" phân biệt người chủ yếu tự học trên app với người muốn có thêm người kèm */
     q: {
       exam: 'Bạn thi gì?', goal: 'Bạn cần đạt mức nào?', now: 'Hiện bạn đang ở trình độ nào?', when: 'Khi nào bạn thi?',
-      hpd: 'Mỗi ngày bạn có thể dành bao nhiêu thời gian để học?', pace: 'Bạn muốn học theo tốc độ nào?', focus: 'Bạn muốn học theo cách nào?'
+      hpd: 'Mỗi ngày bạn học được bao lâu?', pace: 'Bạn muốn học theo tốc độ nào?', focus: 'Bạn muốn học theo cách nào?'
     },
     hint: {
       now: '',
-      when: 'Nếu chưa chắc ngày thi, bạn nên chọn mốc sớm hơn một chút.',
+      when: 'Sắp thi thì bạn chọn đúng ngày để app tính sát hơn.',
       hpd: 'Bạn nên chọn mức mình giữ đều được. App tính bạn học {ngay} ngày mỗi tuần.'
     },
-    /* Thanh trượt (anh 22/12/2026: kéo theo mốc thay cho bấm chọn). Các mốc dừng của thanh: số tuần tới ngày thi, số giờ mỗi ngày */
-    whenWeeks: [2, 3, 4, 6, 8, 10, 13, 17, 22, 26, 35, 52],
-    hpdOptions: [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 4],
+    /* Nút mốc (anh chọn 23/12/2026, thay thanh kéo: ACA soạn 3 chương trình cố định, lịch của học viên chỉ để chọn 1 trong 3). whenWeeks: số tuần tới ngày thi, thêm Chọn ngày và Chưa có lịch; hpdOptions: số giờ mỗi ngày. App, màn khách, web dùng chung */
+    whenWeeks: [4, 8, 13, 26],
+    hpdOptions: [0.5, 1, 1.5, 2, 3], whenDate: 'Chọn ngày', whenNone: 'Chưa có lịch',
     /* Bán theo tháng (anh chốt 22/12/2026): học viên chọn số tháng, trang gợi ý số tháng đủ cho lộ trình. Giá 1 tháng hơi cao, mỗi tháng thêm giảm thêm mStep %,
        tối đa mMaxOff %. mPrice theo kỳ thi; riêng một đầu ra thì thêm khóa "VSTEP B2". mOn false = quay về Khóa lẻ / Trọn bộ. Giá tạm, chờ bảng giá chốt 24/12 */
     mOn: true, mPrice: { VSTEP: 149000, APTIS: 149000, TOEIC: 229000 }, mStep: 2, mMaxOff: 30, mMax: 12, mMarks: '1, 3, 6, 12', mStart: 1,
@@ -85,35 +85,33 @@
     auto: { app: 0, addon: 1, class: 0 }, autoTo: 90,
     /* Chữ kết quả: {gio} {can} {co} {tuan} {con} {pct} {thang} {phut} */
     text: {
-      ok: 'Kịp thi nếu bạn học {can} mỗi ngày', okWhy: 'Mỗi ngày bạn có {co} nhưng chỉ cần học {can}. Như vậy bạn vẫn còn khoảng {du} tuần để ôn trước ngày thi.',
+      /* Phần đầu kết quả, app và web dùng chung (A.goalHead): {buoi} số buổi, {tong} tổng số giờ, {tu} {den} trình độ, {ten} tốc độ, {co} giờ đang chọn, {tuan} số tuần học, {du} số tuần còn dư, {lop} buổi mỗi tuần của lớp. fit*: nhãn kịp hay không, ở kết quả và trên thẻ tốc độ */
+      resBig: '{buoi} buổi, khoảng {tong} giờ', resSub: '{kythi} từ {tu} lên {den}', resSubNo: '{kythi} {den}', resPace: ', tốc độ {ten}', resSay: 'Học {co} mỗi ngày thì xong sau khoảng {tuan} tuần.', resSayLeft: 'Học {co} mỗi ngày thì xong phần còn lại sau khoảng {tuan} tuần.', resSayCls: 'Lớp học {lop} buổi mỗi tuần, xong sau {tuan} tuần rồi luyện đề.',
+      resDu: 'Bạn còn khoảng {du} tuần để ôn trước ngày thi.', resDu0: 'Bạn học xong sát ngày thi nên gần như không còn thời gian ôn.', paceT: 'Chọn tốc độ học',
+      fitOk: 'Kịp', fitTight: 'Vừa kịp', fitLate: 'Chưa kịp', fitLow: 'Thiếu giờ học', fitNeed: 'Cần {gio} mỗi ngày', fitNo: 'Chưa có ở chặng này', fitLegs: 'Chỉ có ở từng chặng', fitOpen: 'Tùy lịch mở bài', openNote: 'Bài học {kythi} đang mở dần. Thời gian ở đây tính như khi đã mở đủ bài.', fitFree: 'Chưa có lịch thi',
       waitT: 'Lộ trình của bạn hiện ở đây', waitNow: 'Bạn chọn trình độ hiện tại ở câu 3 nhé.', waitGoal: 'Bạn chọn mức cần đạt ở câu 2 nhé.', waitBoth: 'Bạn chọn mức cần đạt và trình độ hiện tại nhé.', gainNote: 'Số % là khả năng đạt tăng thêm.', buyMo: 'thời hạn học', planTitle: 'Bạn học mấy tháng?', addTitle: 'Bạn muốn thêm gì không?', addOn: 'đang chọn', tipBtn: 'Xem mỗi gói làm được gì', tipTitle: 'Mentor giúp bạn được gì?', tipNote: 'Với gói Mentor, mỗi lượt gọi tối đa {phut} phút, hỏi tiếp thì xếp hàng lại. Mentor nhận gọi từ {gio}. Lúc khác bạn nhắn câu hỏi kèm bài làm, Mentor trả lời khi vào ca.', tipOk: 'Đã hiểu', total: 'Nếu thêm các phần này, khả năng đạt ước tính tăng từ {goc}% lên {pct}%', optBtn: 'Theo gợi ý tối ưu', optOn: 'Đang theo gợi ý tối ưu', optUndo: 'Hoàn tác',
       paceNeedLine: 'Cần {dauvao}', paceAskT: 'Bạn đã có điểm thi thật hoặc thi thử đủ mức này chưa?', paceAsk: 'App cần hỏi vì bài kiểm tra ngắn chưa đo được Nghe, Nói, Viết.', paceYes: 'Mình đủ điểm', paceNo: 'Chưa có điểm, học {thuong}', paceSugBtn: 'Xem tốc độ {ten}', paceName: 'Tốc độ {ten}',
-      okEqWhy: 'Nếu học đều {can} mỗi ngày, bạn sẽ xong lộ trình và còn khoảng {du} tuần để ôn trước ngày thi.', /* khi giờ khuyến nghị bằng giờ bạn có */
-      tight: 'Vừa kịp nếu bạn học {co} mỗi ngày', tightWhy: 'Với {co} mỗi ngày, bạn học xong sát ngày thi. Nếu tăng lên {can}, bạn sẽ có thêm thời gian để ôn.', tightEqWhy: 'Nếu học đều {co} mỗi ngày, bạn học xong ngay trước ngày thi và gần như không còn thời gian ôn.',
-      late: 'Bạn cần học ít nhất {can} mỗi ngày để kịp thi',
       /* Khuyến nghị tốc độ và câu chưa kịp (A.goalSay, dùng chung app và web): {co} giờ đang chọn, {toithieu} giờ ít nhất, {con} tuần còn lại, {tuan} tuần cần học, {thang} tháng nên thi, {max} mức giờ cao nhất, {tong} tổng số giờ */
-      advTag: 'App gợi ý', advNear: 'Còn {con} tuần là thi, tốc độ này tập trung luyện đề và mẹo.', advHrs: 'Bạn cần học khoảng {toithieu} mỗi ngày.', advFee: 'Học phí lớp {hocphi}.', advIn: 'Lớp cần {dauvao}.', advKip: 'Nếu tự học {thuong}, bạn vẫn kịp.', advSug: 'App gợi ý bạn học tốc độ {ten}.', advFree: 'Bạn chưa có ngày thi nên cứ học chắc từ gốc.', advOk: 'Bạn đủ thời gian học hết chương trình này trước ngày thi.',
-      advTight: 'Bạn vừa kịp học hết chương trình này, nên học đều và hạn chế nghỉ.', advRush: 'Muốn có giáo viên kèm và luyện đề nhiều, bạn xem tốc độ {ten} nhé.', advFaster: 'Với {co} mỗi ngày, bạn không kịp học hết chương trình {thuong}.', advMore: 'Bạn cần học ít nhất {toithieu} mỗi ngày để học hết trước ngày thi.', advNeed: 'Tốc độ này cần đủ điểm đầu vào.', advNeedElse: 'Chưa đủ điểm đầu vào thì bạn học {thuong}, ít nhất {toithieu} mỗi ngày.',
+      advTag: 'App gợi ý', advNear: 'Còn {con} tuần là thi, tốc độ {nhip} tập trung luyện đề và mẹo.', advHrs: 'Bạn cần học khoảng {toithieu} mỗi ngày.', advFee: 'Học phí lớp {hocphi}.', advIn: 'Lớp cần {dauvao}.', advKip: 'Nếu tự học {thuong}, bạn vẫn kịp.', advSug: 'App gợi ý bạn học tốc độ {ten}.', advFree: 'Bạn chưa có ngày thi nên cứ học chắc từ gốc.', advOk: 'Bạn đủ thời gian học hết chương trình {nhip} trước ngày thi.',
+      advTight: 'Bạn vừa kịp học hết chương trình {nhip}, nên học đều và hạn chế nghỉ.', advRush: 'Muốn có giáo viên kèm và luyện đề nhiều, bạn xem tốc độ {ten} nhé.', advFaster: 'Với {co} mỗi ngày, bạn không kịp học hết chương trình {thuong}.', advMore: 'Bạn cần học ít nhất {toithieu} mỗi ngày để học hết trước ngày thi.', advNeed: 'Tốc độ {nhip} cần đủ điểm đầu vào.', advNeedElse: 'Chưa đủ điểm đầu vào thì bạn học {thuong}, ít nhất {toithieu} mỗi ngày.',
       advOr: 'Hoặc bạn tự học {thuong}, ít nhất {toithieu} mỗi ngày.', advCls: 'Bạn hỏi tư vấn viên ngày khai giảng trước nhé.', advHeavy: 'Mức này khá nặng nếu bạn còn đi học, đi làm. Nếu dời được, bạn nên thi từ khoảng tháng {thang}.',
       advShort: 'Còn {con} tuần thì khó lên kịp {dau}. Nếu dời được, bạn nên thi từ khoảng tháng {thang}. Không dời được thì bạn hỏi tư vấn viên nên ôn phần nào trước.',
       advNone: 'Còn {con} tuần thì học {max} mỗi ngày cũng chưa hết chương trình. Nếu dời được, bạn nên thi từ khoảng tháng {thang}. Không dời được thì bạn hỏi tư vấn viên nên ôn phần nào trước.',
       lateGap: 'Với {co} mỗi ngày, bạn cần khoảng {tuan} tuần mà chỉ còn {con} tuần tới ngày thi.', lateMin: 'Để học hết chương trình, bạn cần ít nhất {toithieu} mỗi ngày, {ngay} ngày mỗi tuần.', minBtn: 'Chọn {toithieu} mỗi ngày', whenBtn: 'Chọn lại ngày thi',
       classLowMin: 'Trong các tuần có lớp, bạn cần khoảng {toithieu} mỗi ngày, gồm giờ trên lớp và tự học. Bạn đang có {co}.',
-      doneT: 'Bạn đã học hết các buổi của chặng này', doneS: 'Bạn có thể làm lại các câu sai, hoặc chọn mức cao hơn ở câu 2.', doneBtn2: 'Vào Luyện tập', figAll: 'tổng cộng', figLeft: 'còn phải học', hoursLeft: 'Bạn đã học {hoc} buổi, còn khoảng {tong} giờ. Mỗi ngày học nhiều hơn thì bạn xong sớm hơn.', hoursApp: 'Chương trình này dài khoảng {tong} giờ. Mỗi ngày học nhiều hơn thì bạn xong sớm hơn.', hoursCls: 'Cả chương trình khoảng {tong} giờ, gồm giờ trên lớp, tự học và luyện đề. Lịch lớp cố định nên học thêm giờ cũng không xong sớm hơn.',
-      free: 'Khoảng {tuan} tuần nếu bạn học {can} mỗi ngày', freeWhy: 'Khi có ngày thi, bạn nhập vào để app xem có kịp không.',
-      hopeless: 'Chưa đủ thời gian cho đợt thi này',
-      classOk: 'Kịp thi nếu bạn học lớp {lop} buổi mỗi tuần', classOkWhy: 'Lớp kết thúc vào khoảng tuần {tuan}. Ngoài giờ học ở lớp, bạn tự học thêm {phut} phút mỗi ngày.',
-      classTight: 'Vừa kịp nếu bạn học lớp {lop} buổi mỗi tuần', classTightWhy: 'Lớp xong vào khoảng tuần {tuan}, sau đó còn luyện đề nên khá sát ngày thi. Bạn nên đi học đủ mọi buổi và tự học thêm {phut} phút mỗi ngày.',
-      classLow: 'Bạn cần thêm giờ học mỗi ngày',
+      doneT: 'Bạn đã học hết các buổi của chặng này', doneS: 'Bạn có thể làm lại các câu sai, hoặc chọn mức cao hơn ở câu 2.', doneBtn2: 'Vào Luyện tập', hoursLeft: 'Chương trình cố định {buoi} buổi{kem}. Bạn đã học {hoc} buổi, còn khoảng {tong} giờ.', hoursApp: 'Chương trình cố định {buoi} buổi{kem}. Mỗi ngày học nhiều hơn thì bạn xong sớm hơn.', hoursMock: ' và {de} đề thi thử', hoursCls: 'Cả chương trình khoảng {tong} giờ, gồm giờ trên lớp, tự học và luyện đề. Lịch lớp cố định nên học thêm giờ cũng không xong sớm hơn.',
+      freeWhy: 'Khi có ngày thi, bạn nhập vào để app xem có kịp không.',
+      classOkWhy: 'Ngoài giờ học ở lớp, bạn tự học thêm {phut} phút mỗi ngày.',
+      classTightWhy: 'Lịch khá sát ngày thi. Bạn nên đi học đủ mọi buổi và tự học thêm {phut} phút mỗi ngày.',
       classFree: 'Bạn chưa có ngày thi. Tư vấn viên sẽ báo lịch lớp gần nhất.', classFee: 'Học phí lớp', classWk: 'mỗi tuần {lop} buổi, tự học thêm {phut} phút mỗi ngày',
       classLate: 'Lớp và phần luyện đề cần khoảng {tuan} tuần nên không kịp ngày thi', classLateWhy: 'Lớp học cố định {lop} buổi mỗi tuần. Bạn nên chọn đợt thi sau, hoặc hỏi tư vấn viên về lịch lớp gần nhất.',
       oddsNote: 'Chỉ là ước tính, không phải cam kết điểm.',
       ifMore: 'Nếu bạn học {can} mỗi ngày thì khả năng đạt khoảng {pct}%', renewNote: 'Chặng {chang} của bạn còn {ngay} ngày, chưa đủ để học hết, nên app tính thêm thời gian cho chặng này.',
-      note: 'Đây là số ước tính, mỗi buổi khoảng {hb} giờ, mỗi đề thi thử khoảng {hd} giờ, kèm {du} tuần ôn trước ngày thi.'
+      note: 'Đây là số ước tính, mỗi buổi khoảng {hb} giờ, mỗi đề thi thử khoảng {hd} giờ.'
     },
     /* Bài kiểm tra đầu vào (mẫu, anh 22/12/2026: "làm thử 1 bài"). Đúng dưới cut[0] phần trăm số câu = bậc 1 của thang, dưới cut[1] = bậc 2, còn lại bậc 3 */
     test: {
-      on: true, minutes: 5, title: 'Kiểm tra đầu vào',
+      on: true, minutes: 5, title: 'Kiểm tra trình độ', cardT: 'Chưa chắc trình độ?', cardS: 'Làm bài {n} câu, khoảng {phut} phút',
       intro: 'Bài có {n} câu ngữ pháp, từ vựng và đọc hiểu từ dễ đến khó, làm trong khoảng {phut} phút. Làm xong, app sẽ ước lượng trình độ và gợi ý lộ trình ngay.',
       sideNote: 'Bạn làm bài ở khung bên phải, làm xong là có gợi ý ngay.', phoneNote: 'Bạn làm bài kiểm tra ở câu 3 phía trên, làm xong thì gợi ý lộ trình sẽ hiện ở đây. Nếu đã biết trình độ của mình, bạn bấm "Tự chọn" nhé.',
       resTitle: 'Bạn nên bắt đầu từ mức {muc}', resNote: 'App ước tính từ bài ngắn về ngữ pháp, từ vựng và đọc, chưa có phần nghe, nói, viết. Nếu muốn chắc hơn, bạn làm một đề Thi thử đủ 4 kỹ năng nhé.',
