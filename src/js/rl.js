@@ -164,6 +164,8 @@
     st(wrap.dataset.rlwrap).tab = t; wrap.dataset.rlt = t;
     wrap.querySelectorAll('[data-rltab]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.rltab === t));
   }
+  /* Điện thoại đang ở thẻ Câu hỏi: nút "Xem trong bài" phải mở thẻ Bài đọc rồi mới cuộn tới câu chứa đáp án; nhớ chỗ đang đứng để quay lại */
+  rl.moBai = (wrap, y) => { if (!wrap || !mobile(wrap)) return; st(wrap.dataset.rlwrap).y = y; setTab(wrap, 'p'); };
   rl.jump = (wrap, i) => {
     const el = wrap && wrap.querySelector(`[data-rlq="${i}"]`); if (!el) return;
     if (mobile(wrap)) setTab(wrap, 'q');
