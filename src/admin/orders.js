@@ -115,7 +115,7 @@
   const CAP = { phone: '', kt: '', thang: '', ngay: '', ly: '' };
   const capCard = () => { const K = kyGoi(), T = A.TUTOR || {}, f = (k, t, a) => `<label class="qtr-f"><span>${t}</span><input class="qtr-in" data-odacap="${k}" value="${esc(CAP[k])}" ${a}></label>`;
     return `<section class="qtr-card" style="max-width:560px"><h2>Cấp khóa, ngày Mentor cho học viên</h2><p class="qtr-mute">Dùng khi học viên đóng tiền ngoài app (học 1-1), được đền bù hoặc học bổng. App của học viên tự mở khi vào lại. Chưa có tài khoản thì cấp trước, học viên tạo tài khoản bằng đúng số này là nhận.</p>
-      ${T.on ? `<p><button type="button" class="qtr-btn ghost sm" data-oda="cap11">Điền theo học 1-1: ${+T.appMonths || 0} tháng app, ${+T.mentorDays || 0} ngày Mentor</button></p>` : ''}
+      ${T.on ? `<p><button type="button" class="qtr-btn ghost sm" data-oda="cap11" style="white-space:normal;text-align:left">Điền theo học 1-1: ${+T.appMonths || 0} tháng app, ${+T.mentorDays || 0} ngày Mentor</button></p>` : ''}
       <form data-odaform="cap" class="oda-cap">${f('phone', 'Số điện thoại tài khoản', 'type="tel" inputmode="numeric" placeholder="09..."')}
         <label class="qtr-f"><span>Khóa học</span><select class="qtr-in" data-odacap="kt">${K.map((x) => `<option value="${esc(x)}"${(CAP.kt || K[0]) === x ? ' selected' : ''}>${esc(A.packName(x))}</option>`).join('')}</select></label>
         <div class="oda-2">${f('thang', 'Số tháng học (0 đến 36)', 'type="number" min="0" max="36" inputmode="numeric" placeholder="0"')}${f('ngay', 'Số ngày Mentor (0 đến 60)', 'type="number" min="0" max="60" inputmode="numeric" placeholder="0"')}</div>
