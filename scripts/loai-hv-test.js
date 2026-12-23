@@ -64,7 +64,8 @@ let fail = 0; const say = (ok, t) => { if (!ok) fail++; console.log((ok ? 'OK  '
     co(!/^Tài khoản của bạn\s*\n+\s*(Bạn có mã|Lịch sử|Đăng ký|Cài đặt)/m.test(ho.t), 'Hồ sơ không có thẻ Tài khoản trống');
     const mo = await xem('#/module'); if (moi) co(!/các khóa đã hết hạn/.test(mo.t) && !mo.renew.length, 'trang Module không nói hết hạn với người chưa từng mua khóa');
     if (!hoc) { const so = (t, x) => (t.replace(/\n/g, ' ').match(new RegExp('Luyện gõ nhanh ' + x + ' (\\d+)')) || [])[1]; const a = so(home.t, 'Thử'), b2 = so(mo.t, 'Dùng thử'); co(a && a === b2, `số bài thử module ở Trang chủ và trang Module như nhau (${a}, ${b2})`); }
-    for (const h of ['#/khoa-hoc', '#/hoi-mentor']) await xem(h);
+    const kh = await xem('#/khoa-hoc'); if (/TOEIC còn/.test(who)) co(/Mục tiêu TOEIC/.test(kh.t) && kh.t.indexOf('Mục tiêu TOEIC') < kh.t.indexOf('Đã hết hạn học'), 'trang Khóa học: khóa còn hạn đứng trước khóa đã hết');
+    await xem('#/hoi-mentor');
     co(!errs.length, 'không lỗi JS ' + (errs[0] || '')); await c.close(); return out;
   };
   const DS = Object.keys(WHO).filter((k) => !ONLY || k.includes(ONLY)); /* chạy 4 loại một lúc */
