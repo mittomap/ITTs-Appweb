@@ -99,7 +99,7 @@
       advNone: 'Còn {con} tuần thì học {max} mỗi ngày cũng chưa hết chương trình. Nếu dời được, bạn nên thi từ khoảng tháng {thang}. Không dời được thì bạn hỏi tư vấn viên nên ôn phần nào trước.',
       lateGap: 'Với {co} mỗi ngày, bạn cần khoảng {tuan} tuần mà chỉ còn {con} tuần tới ngày thi.', lateMin: 'Để học hết chương trình, bạn cần ít nhất {toithieu} mỗi ngày, {ngay} ngày mỗi tuần.', minBtn: 'Chọn {toithieu} mỗi ngày', whenBtn: 'Chọn lại ngày thi',
       classLowMin: 'Trong các tuần có lớp, bạn cần khoảng {toithieu} mỗi ngày, gồm giờ trên lớp và tự học. Bạn đang có {co}.',
-      hoursApp: 'Chương trình này dài khoảng {tong} giờ. Mỗi ngày học nhiều hơn thì bạn xong sớm hơn.', hoursCls: 'Cả chương trình khoảng {tong} giờ, gồm giờ trên lớp, tự học và luyện đề. Lịch lớp cố định nên học thêm giờ cũng không xong sớm hơn.',
+      figAll: 'tổng cộng', figLeft: 'còn phải học', hoursLeft: 'Bạn đã học {hoc} buổi, còn khoảng {tong} giờ. Mỗi ngày học nhiều hơn thì bạn xong sớm hơn.', hoursApp: 'Chương trình này dài khoảng {tong} giờ. Mỗi ngày học nhiều hơn thì bạn xong sớm hơn.', hoursCls: 'Cả chương trình khoảng {tong} giờ, gồm giờ trên lớp, tự học và luyện đề. Lịch lớp cố định nên học thêm giờ cũng không xong sớm hơn.',
       free: 'Khoảng {tuan} tuần nếu bạn học {can} mỗi ngày', freeWhy: 'Khi có ngày thi, bạn nhập vào để app xem có kịp không.',
       hopeless: 'Chưa đủ thời gian cho đợt thi này',
       classOk: 'Kịp thi nếu bạn học lớp {lop} buổi mỗi tuần', classOkWhy: 'Lớp kết thúc vào khoảng tuần {tuan}. Ngoài giờ học ở lớp, bạn tự học thêm {phut} phút mỗi ngày.',
