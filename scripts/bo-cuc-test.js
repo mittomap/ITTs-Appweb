@@ -32,8 +32,12 @@ let loi = 0; const kiem = (ok, t) => { console.log((ok ? 'ok    ' : 'FAIL  ') + 
         hong.push(...await p.evaluate((e) => [...document.querySelectorAll('.gx-ti img')].filter((i) => i.offsetParent).flatMap((i) => { const s = i.getAttribute('src') || '', k = /(vstep|aptis|toeic)/.exec(s);
           return [!i.closest('.gx-thb .gx-dev.ph') && 'thiếu khung ' + s, k && k[1] !== e.toLowerCase() && e + ' hiện ảnh ' + s].filter(Boolean); }), e)); }
       kiem(!hong.length, `Học thử ${w}px: ảnh có khung, đúng kỳ thi` + (hong.length ? ': ' + hong.slice(0, 4).join('; ') : ''));
-      if (w < 400) { await p.goto('about:blank'); await p.goto(B + 'index.html#/thi-thu/vstep-01'); await p.waitForTimeout(900);
-        const r = await p.evaluate(() => { const t = document.querySelector('.exam-bar .row b'); return t ? Math.round(t.getBoundingClientRect().width) : -1; }); kiem(r < 0 || r >= 90, `thanh đầu bài ${w}px: tên bài rộng ${r}px`); if (r < 0) console.log('      (không mở được đề, chưa đo)'); }
+      if (w < 400) { await p.goto('about:blank'); await p.goto(B + 'index.html#/luyen-tap/doc/de-4/khong-bam-gio'); await p.waitForSelector('.rl-exam');
+        const r = await p.evaluate(() => { const t = [...document.querySelectorAll('.exam-bar *')].find((e) => !e.children.length && /mini test/i.test(e.textContent)); if (!t) return null; const g = document.createRange(); g.selectNodeContents(t); return new Set([...g.getClientRects()].map((x) => Math.round(x.top))).size; });
+        kiem(r === 1, `thanh đầu bài ${w}px: tên bài nằm một hàng (${r === null ? 'không thấy tên bài' : r + ' hàng'})`);
+        const v = await p.evaluate(() => [...document.querySelectorAll('.rl-exam, .rl-exam *')].flatMap((e) => ['::before', '::after'].filter((x) => { const c = getComputedStyle(e, x); if (c.content === 'none' || c.display === 'none' || c.position !== 'absolute') return false;
+          for (let q = e; q && q !== document.body; q = q.parentElement) { const z = getComputedStyle(q); if (z.position !== 'static' || z.transform !== 'none') return false; } return true; }).map((x) => e.className + x)));
+        kiem(!v.length, `bài đọc ${w}px: không có dải mờ rơi giữa màn` + (v.length ? ': ' + v.join(', ') : '')); }
       await p.context().close(); } }
   await b.close();
   const q = spawnSync(process.execPath, [path.join(__dirname, 'bo-cuc.js'), 'khach,vstep,toeic', 'laptop,dt'], { stdio: 'inherit' }); kiem(q.status === 0, 'chỗ chọn ở trên, kết quả ở dưới, không nằm ở góc (bo-cuc.js)');
