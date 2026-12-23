@@ -133,6 +133,8 @@
   const draftLeft = () => { try { for (const k of Object.keys(sessionStorage)) { const base = k.split('~')[0]; if (!/^itts-exam-/.test(k) || A.auth.key(base) !== k) continue; /* của tài khoản khác */
     const D = JSON.parse(sessionStorage.getItem(base) || 'null'), id = base.slice(10), lm = /-l$/.test(id), t = (A.PRACTICE || []).find((x) => x.id === (lm ? id.slice(0, -2) : id));
     if (t && D && (Object.keys(D.picks || {}).length || String(D.text || '').trim())) return { title: t.title, href: A.url.exam(t.id, lm) }; } } catch (e) { /* bỏ qua */ } return null; };
+  /* Vừa đăng xuất (auth.js go('')): báo một dòng ở trang chủ khách */
+  window.addEventListener('load', () => { let k = null; try { k = sessionStorage.getItem('itts-bye'); sessionStorage.removeItem('itts-bye'); } catch (e) { /* bỏ qua */ } if (k && A.toast) setTimeout(() => A.toast(T('logoutDone', 'Bạn đã đăng xuất.')), 200); });
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-logout]'); if (b) { e.preventDefault(); e.stopPropagation(); const dr = draftLeft(); A.dialog({ title: T('logoutTitle', 'Đăng xuất?'), html: `<p class="muted">${esc(T('logoutText', 'Tiến độ vẫn được lưu trên máy này.'))}</p>${dr ? `<p>${esc(T('logoutDraft', 'Bạn còn bài luyện tập chưa nộp.'))}</p><p><a href="${esc(dr.href)}">${esc(dr.title)}</a></p>` : ''}`, ok: T('logoutBtn', 'Đăng xuất'), cancel: 'Ở lại', cls: 'dlg-sm' }).then((ok) => { if (ok) A.auth.logout(); }); } }, true);
 
   /* Đề Luyện tập, Thi thử là một phần của khóa (anh 18/12/2026: "Khoá hết hạn thì đề cũng tịt theo"): đề của kỳ thi nào chỉ mở hết khi có ít nhất
