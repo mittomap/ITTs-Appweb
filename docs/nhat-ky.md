@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 23/12/2026
 
+- **Đổi mục tiêu từ thanh ở trang Khóa học:** nhận xong về đúng thẻ khóa mới, mỗi kỳ thi giữ ngày thi riêng, thiếu hạn thì thẻ khóa còn dòng nhắc. Chi tiết: docs/02 mục "Từ thanh trên trang Khóa học", kiểm bằng `da-mua-test.js`.
 - **Người đã mua đổi mục tiêu:** form tư vấn báo còn bao nhiêu ngày, lộ trình mới cần bao nhiêu, thiếu thì gia hạn mấy tháng; mục tiêu chỉ đổi khi bấm Nhận lộ trình này. Màn kết quả của khách có thêm khối Bạn muốn thêm gì không. docs/02.
 - **Ai thấy khối nào:** rà 14 loại học viên. Người chưa mua chỉ thấy học thử và Chọn lộ trình, người hết hạn chỉ có một nút Gia hạn, gói còn hạn luôn đứng trước. Bảng ở docs/16, kiểm bằng `scripts/loai-hv-test.js`.
 - **Gộp câu nghe lẻ cùng yêu cầu vào một trang** (anh chọn): Buổi 1 Pre-VSTEP từ 191 còn 121 hoạt động, đủ câu; mỗi câu có nút nghe, thanh tua, lời thoại riêng. Áp cho năm khóa VSTEP, APTIS có câu lẻ và mọi lần kéo bài sau. docs/06, docs/10 mục 57.
