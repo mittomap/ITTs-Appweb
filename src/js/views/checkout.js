@@ -531,6 +531,8 @@
           if (A.auth && A.auth.guest) { try { sessionStorage.setItem('itts-co-go', String(Date.now())); } catch (e) { /* bỏ qua */ } A.loginDlg('buy'); return; }
           if (!validate(O)) { A.toast(errs.cart || 'Bạn kiểm tra lại thông tin người mua nhé'); if (!errs.cart) setTimeout(() => { const f = document.querySelector('.co-main .er-bad input'); if (f) f.focus(); }, 0); return true; }
           if (S.step === 0) {
+            /* Ưu đãi vừa bắt đầu hoặc vừa hết khi trang đang mở: báo số mới, không đổi giá lặng lẽ */
+            { const el = document.querySelector('.co-bar-t b'); if (el && el.textContent !== A.money(due(O))) { A.toast(A.uiTx('coPriceNew', { gia: A.money(due(O)) }), { type: 'warn' }); return true; } }
             if (O.total <= 0) { finish(); return; }
             if (askPay(O)) { const names = O.lines.map((x) => A.lowF(x.name) + (x.course && !x.name.includes(x.course) ? ' ' + x.course : '')).join(', '); A.zaloGo('đặt mua ' + names, [A.uiTx('zoSum', { tien: A.money(O.total) }), accTx(S.buyer.name, S.buyer.phone)], 'app', { ask: A.uiTx('zoBuy', { goi: names }), end: A.uiTx('zoBuyEnd') }); return; }
             S.oid = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join(''); /* mã đơn ngẫu nhiên 8 ký tự, bỏ chữ dễ nhầm (0/O, 1/I) */ S.oAt = S.lockAt = Date.now(); S.step = 2; delete S.tok; delete S.said;
