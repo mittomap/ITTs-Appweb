@@ -6,7 +6,7 @@
   const KEYS = ['COURSES', 'COURSE_INFO', 'SYLLABUS', 'VSTEP_SESSIONS', 'COURSE_SESSIONS', 'EXAMS', 'PATHS', 'COURSE_MAP', 'VSTEP_FORMAT', 'VSTEP_LEVELS', 'LEVEL_COLORS',
     'PRACTICE', 'MOCKS', 'QTYPES', 'VTOPICS', 'VOCAB_TOPICS', 'WORD_PIC', 'TOPIC_ART', 'POS',
     'MODULES', 'PIC_SETS', 'SHADOW', 'PHRASES', 'COPY_EXTRA',
-    'APP_PLANS', 'PROMOS', 'UPSELL', 'EARLY', 'AFI', 'HOMEWORK', 'ASSIST', 'CONSULT', 'MENTOR_ROOM', 'MENTOR', 'MENTOR_MONTHLY', 'MENTOR_PRICE', 'MODULE_PRICE', 'MODULE_OFF', 'MODULE_ALL', 'MAIN_COURSE',
+    'APP_PLANS', 'PROMOS', 'UPSELL', 'EARLY', 'AFI', 'HOMEWORK', 'ASSIST', 'CONSULT', 'MENTOR_ROOM', 'MENTOR', 'MENTOR_WEEKLY', 'MENTOR_MONTHLY', 'MENTOR_PRICE', 'MODULE_PRICE', 'MODULE_OFF', 'MODULE_ALL', 'MAIN_COURSE',
     'BUDDIES', 'BUBBLES', 'EXAM_CENTERS', 'EXAM_SESSIONS',
     'APTIS_FORMAT', 'TOEIC_FORMAT', 'RULES', 'DISPLAY', 'PAYMENT', 'LESSON_RANKS', 'COURSE_TITLES', 'UI_TEXT', 'UI_EDITS', 'TOUR', 'ADMIN_TOUR', 'MENTOR_TOUR', 'ADMIN_GUIDES', 'GUIDEBOOK', 'GUIDEBOOK_BOOKS', 'HINTS', 'DIFFS', 'REPORT_REASONS', 'REG_PURPOSES', 'CONTACT', 'GOAL'];
   const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -139,12 +139,13 @@
       if (k === 'GOAL' && isO(v) && isA(v.addons) && isO(def) && isA(def.addons)) {
         const D = (id) => def.addons.find((x) => x.id === id) || {};
         v.addons = v.addons.map((x) => (isO(x) && x.id === 'm10' && x.name === 'Mentor 10 buổi' ? clone(D('m5')) : x));
+        if (!v.addons.some((x) => isO(x) && (x.id === 'm1' || x.id === 'mu1'))) [['m1', 'm5'], ['mw1', 'mu3'], ['mw2', 'mu3'], ['mu1', 'mu3']].forEach((p) => { const i = v.addons.findIndex((x) => isO(x) && x.id === p[1]); if (i >= 0 && D(p[0]).id) v.addons.splice(i, 0, Object.assign(clone(D(p[0])), { on: v.addons[i].on })); }); /* 23/12/2026: thêm mua lẻ từng buổi, gói theo tuần và gói 1 tháng */
         if (isO(v.order)) Object.keys(v.order).forEach((f) => { if (isA(v.order[f])) v.order[f] = v.order[f].map((id) => (id === 'm10' && v.addons.some((x) => x.id === 'm5') ? 'm5' : id)); });
         const OLD = { mu3: 7, mock: 6 };
         v.addons.forEach((x) => { if (isO(x) && x.id === 'mock' && x.name === 'Chấm Mock test 1-1 (10 bài)') { x.name = D('mock').name; if (x.desc === 'Mentor chấm, chữa full đề Viết, Nói 1-1 với bạn') x.desc = D('mock').desc; } });
         if (isA(v.focusOptions)) v.focusOptions.forEach((o) => { const N = { 'Tự học trên app là chính': ['Tự học trên app', 'Theo lộ trình, chi phí gọn'], 'App + có người kèm': ['Học trên app, có Mentor kèm', 'Được hỏi bài và chữa bài 1-1'] }[isA(o) && o[1]]; if (N) { o[1] = N[0]; o[2] = N[1]; } });
         if (isO(v.hint)) { const H0 = { now: 'Chưa chắc trình độ? Làm bài kiểm tra đầu vào khoảng 10 phút, app tự xếp cho bạn.', when: 'Kéo tới khoảng thời gian còn lại trước ngày thi; chưa chắc thì chọn mốc sớm để không trễ.', hpd: 'Kéo tới mức bạn giữ được đều đặn, tính {ngay} ngày mỗi tuần. App sẽ khuyến nghị con số vừa đủ.' }; Object.keys(H0).forEach((h) => { if (v.hint[h] === H0[h]) v.hint[h] = def.hint[h]; }); }
-        v.addons.forEach((x) => { if (!isO(x)) return; const d = D(x.id); ['why', 'opt', 'grpName', 'tips', 'tipT'].forEach((f) => { if (x[f] == null && d[f] != null) x[f] = clone(d[f]); }); if (!mv && OLD[x.id] != null && x.gain === OLD[x.id]) x.gain = d.gain; });
+        v.addons.forEach((x) => { if (!isO(x)) return; const d = D(x.id); ['tips', 'tipT'].forEach((f) => { if (x[f] == null && d[f] != null) x[f] = clone(d[f]); }); if (!mv && OLD[x.id] != null && x.gain === OLD[x.id]) x.gain = d.gain; });
       }
       /* 3 tốc độ (anh duyệt 23/12/2026): bản nháp còn bộ Nhanh / Vừa phải / Chậm mà chắc thì thay bằng bộ mới; "Lớp có giáo viên" nay là tốc độ Cấp tốc nên bỏ khỏi câu cách học */
       if (k === 'GOAL' && isO(v)) { if (isA(v.paceOptions) && (!v.paceOptions.some((o) => isA(o) && o[0] === 'rush') || v.paceOptions.some((o) => isA(o) && o[0] === 'slow'))) { v.paceOptions = clone(def.paceOptions); if (isO(v.q) && v.q.pace === 'Bạn muốn học nhanh hay chậm?') v.q.pace = def.q.pace; }

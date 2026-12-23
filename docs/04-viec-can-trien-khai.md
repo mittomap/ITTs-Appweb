@@ -26,6 +26,7 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 7 | Phân người: ai xem đơn chuyển khoản, ai giữ Zalo, khung giờ nào | App chưa nhắn tin khi có đơn mới (docs/14 mục 5). Có giờ rồi thì ghi vào chữ "trong giờ làm việc" ở trang chuyển khoản (`coWait`). |
 | 8 | Quyết cách báo đơn mới tới điện thoại nhân viên | Đề xuất: bot Telegram gọi từ `order.gs`, không tốn tiền. Cần anh tạo bot và đồng ý. |
 | 8b | Gói Chấm, chữa đề thi thử 1-1 (10 bài) chưa có chỗ dùng trong app | Mua xong app chỉ cộng `gradePacks` + 10, chưa màn nào hiện số bài còn lại, chỗ nộp hay lịch chữa (thấy 23/12/2026 khi viết popup nút chữ i). Trước khi bán: thêm chỗ nộp bài và trừ số bài, hoặc phân người nhắn Zalo hẹn lịch và ghi rõ ở biên nhận. |
+| 8c | Thay giá tạm của Mentor theo tuần | Đang để 1 tuần 180.000đ, 2 tuần 320.000đ (Claude tự đặt 23/12/2026, chờ anh gửi giá chính thức). Sửa ở admin › Bán hàng › Giá Mentor › Mentor theo tuần rồi tắt ô Giá tạm: nhãn "Giá tạm" trên app mất, web tự hiện gói tuần. |
 | 9 | Tắt token dùng thử của Cổng Mentor | Admin › Mentor › Tài khoản. |
 | 10 | Triển khai lại Apps Script có `order.gs` mới | Vòng chấm 1 (22/12/2026) thêm hành động `said` (học viên báo đã chuyển). Chưa triển khai thì admin › Đơn chuyển khoản ghi mọi đơn là "Mới mở mã QR". Cách triển khai: docs/03 mục Đơn chuyển khoản QR. |
 | 11 | Ghi giờ xác nhận đơn thật | Thẻ đơn chờ đang nói "thường trong ngày làm việc" (UI_TEXT `ordWaitSub`, `coSaid`). Chốt khung giờ nhân viên (dòng 7) rồi sửa câu này trong admin cho đúng. |

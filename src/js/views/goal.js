@@ -8,6 +8,7 @@
   const KEY = 'itts-goal', TKEY = 'itts-goal-test';
   const G = () => A.GOAL || {};
   /* Số % khả năng đạt trên trang chọn lộ trình: mặc định TẮT (vòng chấm 1, 22/12/2026: người chưa làm bài nào thấy "82%", "+4%" như lời hứa đỗ, không có căn cứ). Bật lại: admin › Quy tắc › goalPct */
+  const qtyA = (S) => Object.fromEntries((A.GOAL.addons || []).filter((a) => a && a.per).map((a) => [a.id, S.mqty || 1])); /* số buổi Mentor lẻ */
   const PCT = () => A.rule('goalPct') === true;
   const nf = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
   const fill = (t, V) => String(t || '').replace(/\{(\w+)\}/g, (m, k) => (k in V ? V[k] : m));
@@ -34,7 +35,7 @@
   const paceAsk = (S, R, cls) => { const id = String(S.pAsk || '').split('@'); if (!id[0] || id[1] !== paceSig(S)) return ''; const L = paceList(R), p = L.find((x) => x.id === id[0]), X = G().text || {}; if (!p || !p.need) return '';
     const V = Object.assign({ thuong: String((L.find((x) => x.id === 'mid') || {}).name || 'Bình thường') }, p.V);
     return `<div class="${cls || 'gl-alt'} gl-pask" role="group" aria-label="${esc(X.paceAskT || '')}"><p><b>${esc(X.paceAskT || 'Bạn đã có điểm đủ mức này chưa?')}</b> ${esc(fill(X.paceAsk || '', V))}</p><div class="gl-paskb"><button type="button" class="btn btn-sm b-r" data-gpok="${esc(p.id)}">${esc(X.paceYes || 'Mình đủ điểm')}</button><button type="button" class="btn btn-sm b-o" data-gpok="mid">${esc(fill(X.paceNo || 'Chưa có điểm, học {thuong}', V))}</button></div></div>`; };
-  const paceSet = (S, id) => { S.pace = id; S.paceFor = paceSig(S); S.pAsk = ''; S.tk = Object.assign({}, S.tk, { pace: 1 }); S.picks = null; S.plan = null; };
+  const paceSet = (S, id) => { S.pace = id; S.paceFor = paceSig(S); S.pAsk = ''; S.tk = Object.assign({}, S.tk, { pace: 1 }); S.picks = null; S.mmode = ''; S.plan = null; };
   /* Chọn một thẻ: có đầu vào riêng thì hỏi trước, chưa đổi lộ trình. Trả true khi đã nhận */
   const pacePick = (S, R, id) => { const p = paceList(R).find((x) => x.id === id); if (p && p.need && !(paceOf(S) === id)) { S.pAsk = id + '@' + paceSig(S); return false; } paceSet(S, id); return true; };
   const S0 = () => { const L = load(), pf = (A.store.get().profile || {}), x = Object.assign({ exam: '', goal: '', nowMode: 'self', now: '', tested: '', whenMode: 'range', when: 10, date: '', hpd: 1.5, pace: 'mid', focus: 'app', picks: null, plan: null, tk: {} }, L); if (!x.tk || typeof x.tk !== 'object') x.tk = {}; if (x.focus === 'class') x.focus = 'app'; /* lựa chọn cũ: lớp có giáo viên nay là tốc độ Cấp tốc */ /* tk: câu học viên đã tự chọn (tóm tắt gửi tư vấn chỉ ghi các câu này, không ghi mặc định) */
@@ -52,7 +53,7 @@
     if ((q === 'date' || all) && S.whenMode === 'date' && S.date) pf.examDate = S.date;
     A.store.save(); };
   /* Số tháng gợi ý theo lần tư vấn đã lưu của học viên (A.moNeed, account.js): hộp Mua thêm, Thanh toán nói số tháng đang chọn vừa / thiếu / dư so với lộ trình */
-  A.goalNeed = (ex) => { const S = load(); if (!S.exam || S.exam !== ex || !S.goal || !(S.now || S.tested) || !((S.tk || {}).now || S.tested || (A.startOf && A.startOf(ex)))) return null; /* trình độ app tạm điền thì chưa tính là lộ trình của học viên */ try { const R = A.goalRun({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), examDays: daysOf(S), hpd: +S.hpd || 1.5, pace: paceOf(S), focus: S.focus, picks: S.picks, plan: S.plan });
+  A.goalNeed = (ex) => { const S = load(); if (!S.exam || S.exam !== ex || !S.goal || !(S.now || S.tested) || !((S.tk || {}).now || S.tested || (A.startOf && A.startOf(ex)))) return null; /* trình độ app tạm điền thì chưa tính là lộ trình của học viên */ try { const R = A.goalRun({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), examDays: daysOf(S), hpd: +S.hpd || 1.5, pace: paceOf(S), focus: S.focus, qty: qtyA(S), picks: S.picks, plan: S.plan });
     return R && R.ok && !R.cls && (R.byMonth ? R.needMonths : R.haveD) ? A.moNeedOf(R) : null; /* đã có đủ hạn (không cần mua): vẫn trả để Mua thêm nói "chưa cần mua thêm" */ } catch (e) { return null; } };
   const weeksOf = (S) => {
     if (S.whenMode === 'none') return 0;
@@ -193,16 +194,17 @@
         <div><span>App gợi ý</span><i><b class="gl-rec" style="width:${Math.max(4, recD / mx * 100)}%"></b></i><strong>${hm(recD)}</strong></div>
         <div><span>Bạn dành được</span><i><b class="${enough ? 'gl-ok' : 'gl-lack'}" style="width:${Math.max(4, R.hpd / mx * 100)}%"></b></i><strong>${hm(R.hpd)}</strong></div></div>
         ${R.ifMore && !hit ? `<p class="gl-note">${esc(fill(X.ifMore, { can: hm(R.ifMore.d), pct: R.ifMore.pct }))}</p>` : ''}</div>`;
-    /* Cách tăng khả năng đạt (làm lại 22/12/2026 theo chuyên gia tuyển sinh + định giá): một con số tổng ở đầu (text.total), mỗi thẻ chỉ ghi +X% so với lựa chọn hiện tại,
-       mục cùng nhóm (grp, vd Mentor) gộp một thẻ có nút chọn (.sh-seg), mỗi mục có dòng "khi nào nên chọn" (why). Mục sắp có không thành thẻ: một dòng mời nhắn Zalo tư vấn */
-    const ORD = (G().addons || []).map((x) => x.id), AD = R.addons.filter((a) => !a.soon).sort((x, y) => ORD.indexOf(x.id) - ORD.indexOf(y.id)), gseen = {}, cards = []; /* thứ tự cố định theo admin, không nhảy theo cách học */
-    AD.forEach((a) => { if (!a.grp) { cards.push([a]); return; } if (gseen[a.grp]) { gseen[a.grp].push(a); return; } gseen[a.grp] = [a]; cards.push(gseen[a.grp]); });
-    const pr = (a) => (a.up ? `${A.money(a.price)} · lên ${esc(A.planName((A.APP_PLANS || []).find((p) => p.id === a.up), R.exam))}` : a.consult ? 'Giá được tư vấn' : A.money(a.price));
-    const card = (L) => { const a = L.find((x) => x.on) || L.find((x) => x.id === (S.gopt || {})[L[0].grp]) || L[0], many = L.length > 1;
-      return `<div class="sh-opt gl-add${a.on ? ' on' : ''}"><label class="gl-add-h"><input type="checkbox" data-gadd="${esc(a.id)}"${a.on ? ' checked' : ''}><span class="sh-tx"><b>${esc(many ? a.grpName || a.name : a.name)}</b>${a.why ? `<small>${esc(a.why)}</small>` : ''}<small>${esc(a.desc)}${a.saveW ? ` · rút ngắn khoảng ${a.saveW} tuần` : ''}</small></span><span class="gl-gain">${a.gain > 0 && PCT() ? `<b>+${a.gain}%</b>` : ''}<small>${many ? '' : pr(a)}</small></span></label>
-        ${many ? `<div class="sh-seg gl-add-seg" role="radiogroup" aria-label="${esc(a.grpName || 'Chọn gói')}">${L.map((x) => `<button type="button" role="radio" data-gopt="${esc(x.id)}" aria-checked="${x.id === a.id}">${esc(x.opt || x.name)}<small>${pr(x)}</small></button>`).join('')}</div>` : ''}</div>`; };
-    const addons = R.hopeless || !cards.length ? '' : `${!PCT() ? '' : R.pct <= R.pct0 && AD.some((a) => a.gain > 0) ? `<p class="gl-steps">${esc(X.gainNote || 'Số % là khả năng đạt tăng thêm.')}</p>` : ''}${PCT() && R.pct > R.pct0 ? `<p class="gl-steps">${fill(esc(X.total || 'Nếu thêm các phần này, khả năng đạt ước tính tăng từ {goc}% lên {pct}%'), { pct: `<b>${R.pct}</b>`, goc: R.pct0 })}</p>` : ''}
-      <div class="sh-list">${cards.map(card).join('')}</div>`;
+    /* Bạn muốn thêm gì không (anh 23/12/2026): cùng thành phần, tên, dòng lợi ích và giá với popup Gia hạn, tab Mentor (A.showShop). Tích vào mới tính tiền, bỏ tích được; các gói Mentor chỉ chọn một.
+       Đổi thanh Theo buổi / Theo tuần / Theo tháng chỉ là xem, không tự đổi gói: gói đang chọn ở thẻ bên kia thì ghi ngay trên thanh. Thứ tự cố định theo admin (GOAL.addons) */
+    const ORD = (G().addons || []).map((x) => x.id), AD = R.addons.filter((a) => !a.soon).sort((x, y) => ORD.indexOf(x.id) - ORD.indexOf(y.id));
+    const MT = AD.filter((a) => a.mode), mOn = MT.find((a) => a.on), MD = [['session', 'Theo buổi'], ['week', 'Theo tuần'], ['month', 'Theo tháng']].filter((m) => MT.some((a) => a.mode === m[0])), md = MD.some((m) => m[0] === S.mmode) ? S.mmode : mOn ? mOn.mode : (MD[0] || [''])[0];
+    const prA = (a) => (a.up ? `${A.money(a.price)}<small>lên ${esc(A.planName((A.APP_PLANS || []).find((p) => p.id === a.up), R.exam))}</small>` : a.consult ? 'Được tư vấn' : A.money(a.price));
+    const adRow = (a) => { const m = a.mid && A.mentorPk(a.mid), sub = m ? A.priceSub(m) : esc(a.desc);
+      return `<label class="sh-opt gl-add${a.on ? ' on' : ''}${a.per ? ' has-q' : ''}"><input type="checkbox" data-gadd="${esc(a.id)}"${a.on ? ' checked' : ''}><span class="sh-tx"><b>${esc(m ? m.name : a.name)}${m && m.best ? A.bestMark() : ''}${A.tamMark(m)}</b><small>${sub}${a.saveW ? ` · rút ngắn khoảng ${a.saveW} tuần` : ''}</small></span>
+        ${a.per ? `<span class="qty"><button type="button" data-gqty="-1" data-ga="${esc(a.id)}" aria-label="Bớt 1 buổi">−</button><b>${a.qty}</b><button type="button" data-gqty="1" data-ga="${esc(a.id)}" aria-label="Thêm 1 buổi">+</button></span>` : ''}<span class="sh-price">${prA(a)}${a.gain > 0 && PCT() ? `<small class="gl-gain">+${a.gain}%</small>` : ''}</span></label>`; };
+    const segA = MD.length > 1 ? `<div class="sh-seg gl-add-seg" role="radiogroup" aria-label="Cách mua Mentor">${MD.map((m) => `<button type="button" role="radio" data-gmode="${m[0]}" aria-checked="${m[0] === md}">${mOn && mOn.mode === m[0] && m[0] !== md ? `<i role="img" title="${esc(X.addOn || 'đang chọn')}" aria-label="${esc(X.addOn || 'đang chọn')}">${icon.check(14)}</i>` : ''}${m[1]}</button>`).join('')}</div>` : '';
+    const addons = R.hopeless || !AD.length ? '' : `${!PCT() ? '' : R.pct <= R.pct0 && AD.some((a) => a.gain > 0) ? `<p class="gl-steps">${esc(X.gainNote || 'Số % là khả năng đạt tăng thêm.')}</p>` : ''}${PCT() && R.pct > R.pct0 ? `<p class="gl-steps">${fill(esc(X.total || 'Nếu thêm các phần này, khả năng đạt ước tính tăng từ {goc}% lên {pct}%'), { pct: `<b>${R.pct}</b>`, goc: R.pct0 })}</p>` : ''}
+      ${segA}<div class="sh-list">${AD.filter((a) => !a.mode || a.mode === md).map(adRow).join('')}</div>`;
     /* Nút "Theo gợi ý tối ưu" (anh 22/12/2026): một lần bấm chọn phần thêm theo cách học (GOAL.auto, autoTo) và số tháng nên mua (needMonths); có Hoàn tác. Chỉnh tay thì nút hiện lại */
     const optRow = R.own ? `<button type="button" class="btn btn-sm b-o" data-gbest>${icon.sparkle ? icon.sparkle(14) + ' ' : ''}${esc(X.optBtn || 'Theo gợi ý tối ưu')}</button>`
       : `<span class="gl-opton">${icon.check(14)} ${esc(X.optOn || 'Đang theo gợi ý tối ưu')}</span>${S.undo ? ` <button type="button" class="b-link" data-gundo>${esc(X.optUndo || 'Hoàn tác')}</button>` : ''}`;
@@ -283,9 +285,9 @@
   /* Dùng chung cho trang riêng và tab ở trang Khóa học */
   A.goalUI = (examPick) => {
     let S = S0();
-    if (examPick) { const e = exams().find((x) => x.toLowerCase() === String(examPick).toLowerCase()); if (e && e !== S.exam) { S.exam = e; S.goal = mineOf(e); S.now = ''; S.picks = null; S.plan = null; } }
+    if (examPick) { const e = exams().find((x) => x.toLowerCase() === String(examPick).toLowerCase()); if (e && e !== S.exam) { S.exam = e; S.goal = mineOf(e); S.now = ''; S.picks = null; S.mmode = ''; S.plan = null; } }
     /* gw = đầu ra học viên muốn, gOut = đầu ra công thức vừa trả. Trình độ cao thì công thức đẩy đầu ra lên; trình độ về thấp thì phải về đúng mức học viên muốn (Fable bắt được ở form web 22/12/2026) */
-    const ans = () => ({ exam: S.exam, goal: S.gOut && S.goal === S.gOut ? S.gw : S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), examDays: daysOf(S), hpd: +S.hpd, pace: paceOf(S), focus: S.focus, picks: S.picks, plan: S.plan });
+    const ans = () => ({ exam: S.exam, goal: S.gOut && S.goal === S.gOut ? S.gw : S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), examDays: daysOf(S), hpd: +S.hpd, pace: paceOf(S), focus: S.focus, qty: qtyA(S), picks: S.picks, plan: S.plan });
     const calc = () => { const a = ans(), R = A.goalRun(a); if (R.ok) { S.exam = R.exam; S.gw = a.goal; S.goal = S.gOut = R.goal; if (S.nowMode !== 'test') S.now = R.now; } return R; };
     const ui = {
       html() {
@@ -303,18 +305,19 @@
         if (b.dataset.gq) {
           const q = b.dataset.gq, v = b.dataset.gv; if (q === 'pace') { pacePick(S, calc(), v); return true; } S.pAsk = ''; S[q] = /^(hpd|when)$/.test(q) ? +v : v; if (q === 'when') S.whenAt = A.today(); S.undo = null; if (q === 'exam' || q === 'goal') S.gOut = ''; /* đổi câu hỏi: hoàn tác cũ không còn nghĩa */
           S.tk = Object.assign({}, S.tk, { [q === 'whenMode' ? 'when' : q === 'nowMode' ? 'nowMode' : q]: 1 }); if (q === 'exam') { delete S.tk.goal; delete S.tk.now; }
-          if (/^(exam|goal|now|nowMode|focus)$/.test(q)) { S.picks = null; S.plan = null; }
+          if (/^(exam|goal|now|nowMode|focus)$/.test(q)) { S.picks = null; S.mmode = ''; S.plan = null; }
           if (q === 'exam') { S.goal = mineOf(v); S.now = ''; S.tested = ''; S.tOpen = false; }
           if (q === 'exam' || q === 'goal' || q === 'hpd') toProfile(S, q);
           if (q === 'now' && A.startNeed && A.startNeed(S.exam)) { save(S); A.startAdopt(S.exam); } else if (q === 'now' && A.startOffer) { save(S); setTimeout(() => A.startOffer(S.exam), 50); }
           return true;
         }
-        if (b.dataset.gopt) { const R = calc(), a = R.addons.find((x) => x.id === b.dataset.gopt); if (!a) return; S.gopt = Object.assign({}, S.gopt, { [a.grp]: a.id }); S.undo = null; S.picks = R.picks.filter((id) => (R.addons.find((x) => x.id === id) || {}).grp !== a.grp).concat(a.id); return true; } /* bấm Theo buổi / Không giới hạn là chọn luôn mục đó */ /* đổi Theo buổi / Không giới hạn: đang tích thì đổi luôn mục đã tích */
-        if (b.hasAttribute('data-greset') || b.hasAttribute('data-gbest')) { S.undo = { picks: S.picks, plan: S.plan }; S.picks = null; S.plan = null; return true; }
+        if (b.dataset.gmode) { S.mmode = b.dataset.gmode; return true; }
+        if (b.dataset.gqty) { const R = calc(), a = R.addons.find((x) => x.id === b.dataset.ga); if (!a) return; S.mqty = Math.max(1, Math.min(20, a.qty + +b.dataset.gqty)); S.undo = null; S.picks = R.picks.filter((id) => (R.addons.find((x) => x.id === id) || {}).grp !== a.grp).concat(a.id); return true; } /* bấm − + là chọn luôn buổi lẻ, như popup Gia hạn */
+        if (b.hasAttribute('data-greset') || b.hasAttribute('data-gbest')) { S.undo = { picks: S.picks, plan: S.plan }; S.picks = null; S.mmode = ''; S.plan = null; return true; }
         if (b.hasAttribute('data-gundo')) { if (S.undo) { S.picks = S.undo.picks; S.plan = S.undo.plan; } S.undo = null; return true; }
         if (b.hasAttribute('data-gtkeep')) { S.tOpen = false; return true; }
         if (b.hasAttribute('data-gtagain')) { ptCur(S.exam); S.tOpen = true; return true; }
-        if (b.dataset.gtuse) { S.tested = b.dataset.gtuse; S.now = b.dataset.gtuse; S.tk = Object.assign({}, S.tk, { now: 1 }); S.tOpen = false; S.picks = null; S.plan = null; ptUsed(ex);
+        if (b.dataset.gtuse) { S.tested = b.dataset.gtuse; S.now = b.dataset.gtuse; S.tk = Object.assign({}, S.tk, { now: 1 }); S.tOpen = false; S.picks = null; S.mmode = ''; S.plan = null; ptUsed(ex);
           setTimeout(() => { const x = document.getElementById('gl-res'); if (x && innerWidth < 1024) x.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50); return true; }
         if (S.nowMode === 'test' && (b.dataset.gt != null || b.hasAttribute('data-gtdone') || b.hasAttribute('data-gtredo'))) { const v = ptCur(S.exam); return ptClick(b, v) || undefined; }
         if (b.dataset.gpok) { paceSet(S, b.dataset.gpok); return true; }
@@ -341,8 +344,8 @@
      bấm "Xem lộ trình đầy đủ" là sang đây với 2 câu đã chọn (chuyên gia trải nghiệm 22/12/2026) */
   A.goalState = {
     get: S0, saved: load, fit, paceList, paceAsk, paceTx, paceSig, pacePick: (S, R, id) => { const ok = pacePick(S, R, id); save(S); return ok; }, paceSet: (S, id) => { paceSet(S, id); save(S); },
-    set: (p, quiet) => { /* quiet: chỉ mở sẵn trang chọn lộ trình, không ghi thành mục tiêu của học viên */ const S = Object.assign(S0(), p); if (p.pace) S.paceFor = paceSig(S); S.tk = Object.assign({}, S.tk, p.goal ? { goal: 1 } : {}, p.now ? { now: 1 } : {}); if ('exam' in p && !p.now && 'now' in p) delete S.tk.now; if ('exam' in p && !p.goal && 'goal' in p) delete S.tk.goal; if ('exam' in p || 'goal' in p) { S.picks = null; S.plan = null; } save(S); if (p.goal && !quiet) toProfile(S, 'goal'); return S; },
-    run: (S) => A.goalRun({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), examDays: daysOf(S), hpd: +S.hpd, pace: paceOf(S), focus: S.focus, picks: S.picks, plan: S.plan }),
+    set: (p, quiet) => { /* quiet: chỉ mở sẵn trang chọn lộ trình, không ghi thành mục tiêu của học viên */ const S = Object.assign(S0(), p); if (p.pace) S.paceFor = paceSig(S); S.tk = Object.assign({}, S.tk, p.goal ? { goal: 1 } : {}, p.now ? { now: 1 } : {}); if ('exam' in p && !p.now && 'now' in p) delete S.tk.now; if ('exam' in p && !p.goal && 'goal' in p) delete S.tk.goal; if ('exam' in p || 'goal' in p) { S.picks = null; S.mmode = ''; S.plan = null; } save(S); if (p.goal && !quiet) toProfile(S, 'goal'); return S; },
+    run: (S) => A.goalRun({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), examDays: daysOf(S), hpd: +S.hpd, pace: paceOf(S), focus: S.focus, qty: qtyA(S), picks: S.picks, plan: S.plan }),
     ladder: (ex) => A.goalLadder(G(), A.goalData(), ex), goals: (ex) => A.goalGoals(G(), A.goalData(), ex), on: () => G().on !== false, testOn: () => (G().test || {}).on !== false
   };
 
