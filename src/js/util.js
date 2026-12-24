@@ -340,7 +340,7 @@ window.App = window.App || {};
   };
   /* Core (Ngữ pháp & Từ vựng) chỉ có ở APTIS: để riêng, không lẫn vào 4 kỹ năng VSTEP; A.skMeta lấy được cả hai */
   A.coreMeta = { name: 'Core', en: 'Grammar & Vocabulary', icon: 'cards', tag: 't-grn', color: '#137A42', tint: 'var(--grnT)' };
-  /* Tổng hợp: đề luyện trộn nhiều dạng bài của nhiều kỹ năng (views/mix.js); chỉ có ở Luyện tập, không phải một kỹ năng thi nên cũng để riêng */
+  /* Tổng hợp: đề luyện trộn nhiều dạng bài của nhiều kỹ năng (next/man/luyen-tap/TongHop.tsx); chỉ có ở Luyện tập, không phải một kỹ năng thi nên cũng để riêng */
   A.mixMeta = { name: 'Tổng hợp', en: 'Mixed practice', icon: 'layers', tag: 't-gray', color: 'var(--ink2)', tint: 'var(--soft)' };
   A.skMeta = (k) => A.skillMeta[k] || (k === 'core' ? A.coreMeta : k === 'mixed' ? A.mixMeta : A.skillMeta.reading);
 

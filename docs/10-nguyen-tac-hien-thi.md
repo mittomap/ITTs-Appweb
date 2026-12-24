@@ -86,7 +86,7 @@ Ghi ngày 16/12/2026 theo góp ý của anh: ở màn làm câu Đọc, nút "Xe
 ## 9. Thẻ trong lưới: cân đối, nút thẳng hàng
 Ghi ngày 16/12/2026 theo góp ý của anh: thẻ đề ở Luyện tập lên xuống không đều (mô tả dài ngắn khác nhau, nhãn độ khó gãy 2 dòng, nhãn Cao nhất lúc có lúc không).
 - Các thẻ cùng hàng cao bằng nhau (lưới để `stretch`).
-- **Thẻ đề (22/12/2026, anh: "thiết kế thiếu cân đối quá")** dùng chung một hàm `A.testCard` (`qbank.js`) cho Luyện tập, Tổng hợp, Thi thử, từ trên xuống: biểu tượng nhỏ + loại đề (bên phải chỉ có trạng thái: Đang làm 2/5, Cao nhất 8.0; chưa làm thì không ghi gì); tiêu đề tối đa 2 dòng; mô tả tối đa 3 dòng (điện thoại hiện đủ), nên viết dưới 65 ký tự; một dòng số liệu chữ thường (thời lượng · số phần · độ khó); một nút rộng hết thẻ. Không lặp trên thẻ điều tiêu đề hay tên nhóm đã nói, không rải nhiều nhãn.
+- **Thẻ đề (22/12/2026, anh: "thiết kế thiếu cân đối quá")** dùng chung một thành phần `TheDe` (`next/man/luyen-tap/the-de.tsx`) cho Luyện tập, Tổng hợp, Thi thử, từ trên xuống: biểu tượng nhỏ + loại đề (bên phải chỉ có trạng thái: Đang làm 2/5, Cao nhất 8.0; chưa làm thì không ghi gì); tiêu đề tối đa 2 dòng; mô tả tối đa 3 dòng (điện thoại hiện đủ), nên viết dưới 65 ký tự; một dòng số liệu chữ thường (thời lượng · số phần · độ khó); một nút rộng hết thẻ. Không lặp trên thẻ điều tiêu đề hay tên nhóm đã nói, không rải nhiều nhãn.
 - Nhãn không gãy chữ (`white-space: nowrap`; nhãn độ khó "Trung bình ≈ B2" nằm 1 dòng).
 - Phần đáy thẻ (nhãn, giá, nút) dồn xuống đáy bằng `margin-top: auto`, nên nhãn và nút thẳng hàng giữa các thẻ.
 - Thẻ cùng loại có cùng cấu trúc. Thứ lúc có lúc không (điểm, trạng thái) đặt vào chỗ trống sẵn có của một hàng luôn hiện, không thành hàng riêng.
@@ -417,7 +417,7 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Hàng lọc có trên 5 mục thì trên điện thoại xuống dòng cho thấy hết, không để mục cuối trượt khuất bên phải.
 - Đề luyện: không bấm giờ (hoặc tự chọn), xem đáp án ngay, làm lại thoải mái, không lấy câu của đề thi thử. Chỗ nào dễ nhầm thì nói rõ ngay trên thẻ ("không bấm giờ") và chỉ đường sang Thi thử.
 - Thời lượng chỉ để ước lượng thì ghi "khoảng 35 phút"; "35 phút" trơn là giới hạn giờ.
-- Màn nhiều bước bên trong một trang: nút Quay lại của trình duyệt về bước trước, tải lại trang ở nguyên bước đang làm (`history.state`, `views/mix.js`).
+- Màn nhiều bước bên trong một trang: nút Quay lại của trình duyệt về bước trước, tải lại trang ở nguyên bước đang làm (`history.state`, `next/man/luyen-tap/mayTongHop.ts`).
 - Phần Viết, Nói để trống không được gắn nhãn như đã làm; bài mẫu xem lại được sau khi xong mà không phải làm lại.
 - Màn viết trên điện thoại một cột (`.ex-write`), không ép hai cột.
 

@@ -12,3 +12,7 @@ import './hoc-vien/HoSo';
 import './thi/DangKyThi';
 import './thi/MotDangKy';
 import './thi/FormThi';
+import './luyen-tap/LuyenTap';
+import './luyen-tap/MotDe';
+import './thi-thu/ThiThu';
+import './thi-thu/Thi';

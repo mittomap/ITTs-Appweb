@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu e38b9b46d6dd6fb4 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu a89d92121f84550c */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -151,6 +151,11 @@
           delete p[k];
         }
     }
+    if (e.nodeName === "TEXTAREA") {
+      p.defaultValue = e.textContent || "";
+      p.key = i + ":" + p.defaultValue;
+      return (0, import_react.createElement)("textarea", p);
+    }
     const con2 = [...e.childNodes].map(doi);
     return (0, import_react.createElement)(
       e.namespaceURI === "http://www.w3.org/2000/svg" ? e.nodeName : e.nodeName.toLowerCase(),
@@ -189,6 +194,7 @@
   var import_client = __toESM(require_client());
   var import_react_dom = __toESM(require_react_dom());
   var import_jsx_runtime2 = __toESM(require_jsx_runtime());
+  var vung = () => document.getElementById("full") || document.getElementById("view");
   var chan = null;
   function dangKy(ten, mo) {
     A.views[ten] = (...x) => {
@@ -210,12 +216,13 @@
         crumb: m.crumb,
         edit: m.edit,
         ...m.path ? { path: m.path } : {},
+        ...m.full ? { full: true } : {},
         guard: () => chan,
         html: () => "",
         re: ve,
         mount() {
           chan = null;
-          goc = (0, import_client.createRoot)(document.getElementById("view"));
+          goc = (0, import_client.createRoot)(vung());
           ve();
           window.addEventListener("buddy:change", ve);
         },
@@ -273,7 +280,7 @@
       nay.current = fn;
     });
     (0, import_react2.useLayoutEffect)(() => {
-      const v = document.getElementById("view"), nghe = (e) => nay.current(e);
+      const v = vung(), nghe = (e) => nay.current(e);
       v.addEventListener(loai, nghe);
       return () => v.removeEventListener(loai, nghe);
     }, [loai]);

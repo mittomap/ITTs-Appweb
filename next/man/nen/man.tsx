@@ -6,7 +6,9 @@ import { A, type Man } from './app';
 /* Nối màn React vào bảng đường dẫn của app (src/js/app.js). app.js gọi A.views.<tên>(tham số), nhận { title, crumb, guard... } rồi mount() vào #view.
    - Mỗi lần vào màn là một gốc React mới, rời màn thì gỡ: việc gì cần còn khi quay lại thì lưu ở A.store hoặc sessionStorage, không để trong useState.
    - re(): app báo dữ liệu chung vừa đổi (A.rerenderView: mua xong, đồng bộ, đổi bé, bấm chia trang), màn vẽ lại, giữ nguyên trạng thái đang làm. */
-export type Mo = { title: string; crumb?: [string, string]; edit?: () => string; path?: () => string; than: ReactNode };
+/* full: màn chiếm cả trang, không có khung app (đang làm đề, đang thi) */
+export type Mo = { title: string; crumb?: [string, string]; edit?: () => string; path?: () => string; full?: boolean; than: ReactNode };
+const vung = () => (document.getElementById('full') || document.getElementById('view'))!;
 let chan: string | null = null; /* câu hỏi trước khi rời màn đang mở */
 
 export function dangKy(ten: string, mo: (...x: (string | undefined)[]) => Mo | (() => unknown) | null) {
@@ -32,12 +34,13 @@ export function dangKy(ten: string, mo: (...x: (string | undefined)[]) => Mo | (
       crumb: m.crumb,
       edit: m.edit,
       ...(m.path ? { path: m.path } : {}),
+      ...(m.full ? { full: true } : {}),
       guard: () => chan,
       html: () => '',
       re: ve,
       mount() {
         chan = null;
-        goc = createRoot(document.getElementById('view')!);
+        goc = createRoot(vung());
         ve();
         window.addEventListener('buddy:change', ve);
       },
@@ -104,7 +107,7 @@ export function useNghe(loai: 'click' | 'change', fn: (e: Event) => void) {
     nay.current = fn;
   });
   useLayoutEffect(() => {
-    const v = document.getElementById('view')!,
+    const v = vung(),
       nghe = (e: Event) => nay.current(e);
     v.addEventListener(loai, nghe);
     return () => v.removeEventListener(loai, nghe);

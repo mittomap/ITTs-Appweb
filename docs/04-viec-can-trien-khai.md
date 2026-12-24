@@ -78,12 +78,12 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | # | Việc | Mô tả | Chỗ gắn |
 |---|---|---|---|
 | 16 | File audio thật | Thu âm hoặc TTS chất lượng cao, lưu file (CDN), trình phát có tốc độ, đếm số lần nghe trong thi; admin tải file lên theo từng câu. Giữ giọng trình duyệt làm dự phòng | `A.tts` trong `util.js`, các trường lời nghe trong `data/*` |
-| 17 | Chấm Viết / Nói | Lưu bài viết và file ghi âm lên máy chủ; giáo viên chấm theo tiêu chí VSTEP; có thể thêm chấm sơ bộ bằng AI | `lesson.js`, `practice.js`, `mock.js`, `modules2.js` (`MediaRecorder`) |
+| 17 | Chấm Viết / Nói | Lưu bài viết và file ghi âm lên máy chủ; giáo viên chấm theo tiêu chí VSTEP; có thể thêm chấm sơ bộ bằng AI | `lesson.js`, `next/man/luyen-tap/`, `next/man/thi-thu/`, `modules2.js` (`MediaRecorder`) |
 | 18 | Chống gian lận chuỗi ngày học | Tính chuỗi ở máy chủ từ sự kiện học, không nhận con số từ trình duyệt | `store.markDay`, `streak.js` |
 | 19 | Đo tốc độ học | Gửi mẫu đo `S.pace.s` lên máy chủ; lấy trung vị của mọi học viên làm mốc chuẩn cho từng hoạt động thay cho ước tính theo độ dài; báo cáo admin gộp theo lớp, theo thời gian; mở rộng đo cho đề có bộ đếm, thi thử, module; khi có số liệu thật thì bỏ `paceSample()` (số liệu mẫu của trang admin Câu học viên hay vấp) | `pace.js`, `admin.js` (`paceReport`) |
 | 20 | Ôn tập ngắt quãng | Lịch ôn từ vựng và câu sai theo SRS | `notes.js`, `next/man/module/TuVung.tsx`, `mistakes.js` |
 | 21 | Kiểm thử và chất lượng mã | Thêm test đơn vị cho logic chấm, quy đổi điểm, lộ trình; test API; chuyển dần sang module ES / TypeScript nếu đội muốn | `scripts/` |
-| 22b | Đoạn nghe theo thời gian audio | Khi có file audio thật: lưu mốc thời gian từng câu trong lời thoại, tô câu đang phát và câu chứa đáp án khi xem lại (giống đoạn liên quan của bài Đọc) | `src/js/rl.js`, `views/mock.js`, `views/practice.js` |
+| 22b | Đoạn nghe theo thời gian audio | Khi có file audio thật: lưu mốc thời gian từng câu trong lời thoại, tô câu đang phát và câu chứa đáp án khi xem lại (giống đoạn liên quan của bài Đọc) | `src/js/rl.js`, `next/man/thi-thu/`, `next/man/luyen-tap/` |
 | 22c | Question template phía máy chủ | Theo đặc tả: một bảng `questions` (`question_type` + `payload` JSONB, `parent_id` cho PASSAGE), API trả câu theo bài; import Excel/CSV ở máy chủ (định dạng giống file mẫu của trình soạn, `src/admin/import-parse.js`); nút TTS sinh file audio thật thay giọng trình duyệt; chấm Đọc to (AUDIO_RESPONSE) bằng dịch vụ nhận giọng nói ở máy chủ thay Web Speech API (hiện chỉ chạy trên Chrome/Edge, gửi giọng đến dịch vụ của trình duyệt). Chuyển dữ liệu: `node scripts/import-content.js <file> --spec` xuất đúng JSON đặc tả | `src/js/qt.js` (`toSpec`, `fromSpec`), `scripts/import-content.js` |
 | 22 | Tiếp cận và hiệu năng | Kiểm tra trợ năng (bàn phím, đọc màn hình), tách gói tải theo trang (bản đóng gói hiện ~5,1 MB JS, ~1,2 MB khi nén gzip, phần lớn là nội dung bài học 8 khóa VSTEP và APTIS: nên tách `data/sessions-*.js` ra khỏi gói chính, tải theo khóa khi mở, hoặc đưa nội dung lên API), tối ưu ảnh | `scripts/build.sh`, `src/js/data/sessions-*.js` |
 
@@ -159,7 +159,7 @@ Còn phải làm:
 1. **Anh:** project Vercel và PostgreSQL cho app, biến môi trường, tên miền, ngày chuyển.
 2. **Trước khi bán thật:** tài khoản riêng cho từng nhân viên (nay dùng chung `MENTOR_KEY`), nhật ký ai đã xem số giấy tờ, xác minh số điện thoại, sao lưu và thử khôi phục.
 3. **Đưa lên máy chủ:** yêu cầu tư vấn (`itts-consults`), nháp admin dùng chung, giá đơn hàng tính ở máy chủ (nay máy chủ giữ con số app gửi lên, nhân viên đối chiếu tiền về).
-4. **Viết lại màn hình bằng React:** đang làm lần lượt từ 24/12/2026 (anh giao), xong 17 trong 44 màn học viên; danh sách, thứ tự tiếp: docs/luong/next-postgres.md mục "Màn React".
+4. **Viết lại màn hình bằng React:** đang làm lần lượt từ 24/12/2026 (anh giao), xong 21 trong 44 màn học viên; danh sách, thứ tự tiếp: docs/luong/next-postgres.md mục "Màn React".
 
 ## Yêu cầu tư vấn từ hộp Mua thêm (15/12/2026)
 - Gửi yêu cầu lên API thay cho `localStorage['itts-consults']` (`sendConsult` trong `account.js`), admin đọc từ API; gộp chung kho với form đăng ký của website giới thiệu để sales thấy một danh sách.

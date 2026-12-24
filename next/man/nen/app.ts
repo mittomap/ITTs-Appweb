@@ -70,6 +70,7 @@ export type BaiThi = {
   r?: number;
   trang?: unknown;
   words?: number;
+  att?: string;
 };
 export type HoSo = {
   name?: string;
@@ -155,6 +156,8 @@ export type DuLieu = {
   phraseBest?: Record<string, number>;
   vocab?: Record<string, 1>;
   notebook?: Record<string, string>;
+  pvocab?: Record<string, [string, string]>; /* từ đã lưu từ bài đọc */
+  mix?: Record<string, unknown>; /* bài làm đề Tổng hợp */
   copyBest?: Record<string, { acc: number; secs: number }>;
   copyHist?: Record<string, LuotChep[]>;
 };
@@ -220,30 +223,228 @@ export interface LoTrinh {
   dayDu(d: Date): string;
   gio(m: number): string;
 }
+/* ---------- Luyện tập, Thi thử ---------- */
+/* Câu hỏi của đề luyện, của qt.js. Trắc nghiệm: opts, a; dạng khác có thêm khóa riêng, chỉ qt.js đọc */
+export type CauDe = {
+  kind?: string;
+  p?: string;
+  s?: string;
+  ctx?: string;
+  opts?: string[];
+  a?: number;
+  ex?: string;
+  ev?: string;
+  para?: number;
+  audio?: string;
+  pic?: string;
+  img?: string;
+  instr?: string;
+  sample?: string;
+  t?: string;
+  [k: string]: unknown;
+};
+export type CauQT = CauDe;
+export type LamQT = Record<string, unknown> & { ph?: string };
+export type BaiDocDe = { title: string; text: string[]; vocab?: [string, string][] };
+export type DeLuyen = {
+  id: string;
+  title: string;
+  desc?: string;
+  skill: string;
+  mins: number;
+  level?: string;
+  exam?: string;
+  course?: string;
+  note?: string;
+  part?: string;
+  passage?: BaiDocDe;
+  qs?: CauDe[];
+  prompt?: string;
+  min?: number;
+  sample?: string;
+  checks?: string[];
+  outline?: string;
+  stages?: { q: string; part?: string; prep?: number; lim: number; mind?: string[]; options?: string[]; follow?: string[]; sample?: string }[];
+  blocks?: DeLuyen[];
+  mixOf?: DeLuyen;
+  bi?: number;
+};
+export type DongHoLam = { end: number; [k: string]: unknown };
+export type DoGio = { mk?: number; [k: string]: unknown };
+export type KetQuaCu = {
+  pm: number;
+  left: number;
+  clk?: DongHoLam | null;
+  picks: Record<number, unknown>;
+  text?: string;
+  checks?: Record<number, boolean>;
+  tmr?: DoGio;
+};
+export type DoanNgheThi = { title: string; audio: string; qs: unknown[] };
+export type DeThi = {
+  id: string;
+  title: string;
+  theme?: string;
+  level?: string;
+  exam?: string;
+  scale?: unknown;
+  secs?: { k: string; mins: number; parts: { sets?: { qs?: unknown[] }[] }[] }[];
+  L?: { p1: [string, ...unknown[]][]; p2: DoanNgheThi[]; p3: DoanNgheThi[] };
+  R?: { title: string; text: string[] }[];
+  W?: { task: string; min: number; mins: number; prompt: string; checks: string[]; sample: string }[];
+  S?: NonNullable<DeLuyen['stages']>;
+};
+/* Một câu của đề VSTEP (A.mockItems) */
+export type CauThi = { q: string; opts: string[]; a: number; ex?: string; ev?: string; para?: number; part?: number; g?: string; audio?: string; pass?: number };
+/* Đề nhiều phần sau khi đánh số câu (A.mockBuild). kind: ch trắc nghiệm, mt ghép chữ cái, fl điền, qt dạng của qt.js, sf dạng tự chấm không số câu */
+export type CauPhan = {
+  kind: 'ch' | 'mt' | 'fl' | 'qt' | 'sf';
+  n: number | string;
+  m?: number;
+  w?: number;
+  part: number;
+  q?: string;
+  wq?: string;
+  opts?: string[];
+  a?: number | string;
+  ans?: string[];
+  label?: string;
+  pre?: string;
+  suf?: string;
+  ex?: string;
+  ev?: string;
+  para?: number;
+  audio?: string;
+  g?: string;
+  pic?: string;
+  set?: number;
+  heard?: boolean;
+  Q?: CauQT;
+};
+export type BoCauHoi = { g: string; items: CauPhan[]; audio?: string; tr?: string; pic?: string; img?: string; docs?: { h?: string; text?: string[] }[] };
+export type PhanDe = {
+  type: string;
+  title: string;
+  note: string;
+  g: string;
+  audio?: string;
+  text?: string | string[];
+  notices?: [string, string][];
+  given?: [string, string][];
+  docs?: { h: string; body: string }[];
+  formTitle?: string;
+  prompt?: string;
+  min?: number;
+  checks?: string[];
+  sample?: string;
+  items: CauPhan[];
+  list: CauPhan[];
+  raw?: [string, string][];
+  _sets?: BoCauHoi[];
+};
+export type PhanThi = { k: string; mins: number; plays?: number; parts: PhanDe[]; qs: CauPhan[] };
+type TimDoan = { para?: number; q?: string; ex?: string; ev?: string };
+type DanhDau = { n: number | null; text?: string; para?: number; on?: boolean } | null;
+/* Làm bài đọc, bài nghe (src/js/rl.js) */
+export interface Rl {
+  on(khoa: string, cau: number): boolean;
+  veCau(wrap: Element | null): void;
+  reset(K: string): void;
+  dang(K: string): string | undefined;
+  start(K: string, tab: string): void;
+  cur(K: string, i: number | string): string;
+  chip(list: number[] | null, doan?: string[]): string;
+  doan(list: number[] | null, doan?: string[]): string;
+  tabs(K: string, lam: number, tong: number): string;
+  passage(o: { key: string; title?: string; paras: string[]; html?: unknown }): string;
+  html(doan: string[], dau: DanhDau[]): unknown;
+  asked(doan: string[], hoi: string[]): string[];
+  nav(o: object[], x: { sticky?: boolean; hint?: string; extra?: string }): string;
+  say(o: { right: number; total: number; u?: string; skip: number; weak?: string; where?: string }): string;
+  jump(khung: Element | null, i: number | string): void;
+  moBai(khung: Element | null, y: number): void;
+  paras(doan: string[], q: TimDoan): number[] | null;
+  evText(loi: string, ex?: string, ev?: string): string;
+  explain(dung: boolean, dap: string, ex?: string, trong?: boolean): string;
+}
+/* Nhận xét thời gian làm bài (src/js/timing.js) */
+export interface Tm {
+  blank(): DoGio;
+  pick(t: DoGio, i: number, v: number, cu: number | undefined, giay: number): void;
+  mark(t: DoGio, giay: number): void;
+  mcq(t: DoGio, I: CauThi[], p: Record<number, number>, han: number, dung: number, nghe: boolean): object;
+  mock(o: object): string;
+  practice(T: DeLuyen, t: DoGio, picks: Record<number, unknown>, con: number, bai?: string): string;
+}
+/* Các dạng câu (src/js/qt.js) */
+export interface Qt {
+  EXT: Record<string, { partial?: unknown } | undefined>;
+  fresh(q: CauQT): LamQT;
+  done(q: CauQT, v: unknown): boolean;
+  filled(q: CauQT, v: unknown): number;
+  raw(q: CauQT, v: unknown): { r: number; n: number };
+  grade(q: CauQT, v: unknown): boolean;
+  body(q: CauQT, v: unknown, o: { checked: boolean; exam?: boolean; qi: string; n0?: number }): string;
+  name(kind: string): string;
+  ownsS(kind: string): boolean;
+  scriptOf(q: CauQT): string;
+  userText(q: CauQT, v: unknown): string;
+  answerText(q: CauQT): string;
+  noText(q: CauQT, v: unknown): string;
+  click(q: CauQT, v: unknown, d: DOMStringMap, ve: () => void): void;
+  input(q: CauQT, v: unknown, o: HTMLElement): void;
+  refocus(khung: Element | null | undefined, d: DOMStringMap): void;
+  stop(): void;
+}
+/* Tự phát câu kế của đề TOEIC (src/js/views/mock-sets.js) */
+export type TuPhat = { off?: boolean; t?: unknown; left?: number; name?: string; go?: (() => void) | null; paint: () => void };
+export interface MockSets {
+  clear(au: TuPhat): void;
+  ended(au: TuPhat, parts: PhanDe[], g: string, played: Record<string, number>, luot: number, fire: (pi: number, s: BoCauHoi) => void): void;
+  score(T: DeThi, lay: (k: string) => [number, number] | null): { l: number; r: number; lo: number; hi: number } | null;
+  hinh(s: BoCauHoi): string;
+  lines(tr?: string): string;
+}
+type OSoan = { key: string; lim: number; hints?: string[]; run?: boolean; done?: boolean };
+type OHoi = { where: string; part: string; q: string; mine: string; right?: string; key?: string; opts?: string[] };
+export type KyNang = { name: string; icon: string; tint: string; color: string; tag?: string };
 export type Man = {
   title: string;
   crumb?: [string, string];
   edit?: () => string;
   path?: () => string;
   guard?: () => string | null;
+  full?: boolean;
   html: () => string;
   mount: () => void;
   unmount: () => void;
   re: () => void;
 };
 export interface AppCu {
-  store: { get(): DuLieu; save(): void; markDay(): void; streak(): number; reset(): void };
+  store: { get(): DuLieu; addTest(o: Record<string, unknown>): void; save(): void; markDay(): void; streak(): number; reset(): void };
   loc: { hash: string; replace(k: string): void };
   icon: Record<string, (s?: number) => string>;
   views: Record<string, (...x: (string | undefined)[]) => unknown>;
-  tts: { ok: boolean; play(t: string, xong?: (() => void) | null): boolean; stop(): void; speedBtn(cls?: string): string };
+  tts: {
+    ok: boolean;
+    play(t: string, xong?: (() => void) | null, cach?: unknown): boolean;
+    stop(): void;
+    speedBtn(cls?: string): string;
+    failed?: boolean;
+    EXAM?: unknown;
+    _a?: HTMLAudioElement | null; /* file nghe đang chạy */
+  };
   url: {
     goal?: (kyThi: string) => string;
     write: (cach: string, bai?: string) => string;
     mistakes(khoa: string): string;
     lesson(bai: string): string;
     course(ma: string): string;
-    exam(de: string): string;
+    exam(de: string, khongBamGio?: boolean): string;
+    result(de: string): string;
+    mock(de: string): string;
+    practiceWrong(): string;
+    mockWrong(): string;
     examRegs(): string;
     examReg(id: string): string;
     examRegNew(): string;
@@ -266,7 +467,7 @@ export interface AppCu {
   pager<T>(id: string, ds: T[], o?: { per?: number; key?: string }): { rows: T[]; html: string };
   pagerPer(): number;
   DIFFS: [string, string][];
-  diff(lv: string): { key: string; name: string };
+  diff(lv?: string): { key: string; name: string };
   diffOk(dangLoc: string, lv: string): boolean;
   /* Vẽ lại mà nút vừa bấm đứng yên trên màn hình, hàng lọc trượt lên sát thanh trên (app.js) */
   giuCho(nut: Element | null, ve: () => void): void;
@@ -317,8 +518,8 @@ export interface AppCu {
   lessonMins(c: KhoaHoc): number;
   pass(): number;
   upcomingOf(khoa: string): { no: number; title: string; focus: string }[];
-  guestTrim(L: Bai[], mo: (s: Bai) => boolean): { show: Bai[]; more: number };
-  guestMore(n: number, dv: string, attr?: string): string;
+  guestTrim<T>(L: T[], mo: (s: T) => boolean): { show: T[]; more: number };
+  guestMore(n: number, dv: string, attr?: string, ky?: string, trong?: boolean): string;
   guestLockLine(mua: number, ky: string): string;
   notesBtns?: (s: Bai, cls: string) => string;
   nguonBai?: (khoa: string, s: Bai) => string;
@@ -447,12 +648,100 @@ export interface AppCu {
   pace?: { card(): string };
   num1(n?: number | null): string;
   examOf(T: { id: string }): string;
-  PRACTICE: { id: string; skill: string }[];
-  MOCKS: { id: string }[];
-  skMeta(k: string): { name: string; icon: string; tint: string; color: string };
-  skillMeta: Record<string, { name: string; icon: string; tint: string; color: string }>;
+  PRACTICE: DeLuyen[];
+  MOCKS: DeThi[];
+  skMeta(k: string): KyNang;
+  skillMeta: Record<string, KyNang>;
   guestCan(loai: string, id: string): boolean;
-  clk: { cheated(f: unknown): boolean; text(f: unknown): string };
+  clk: {
+    cheated(f: unknown): boolean;
+    text(f: unknown): string;
+    make(giay: number): DongHoLam;
+    resume(c: DongHoLam): boolean;
+    secs(c: DongHoLam): number;
+    run(c: DongHoLam, o: { save(): void; end(): void; flag(): void; tick(giay: number): void }): () => void;
+    warn(key: string): void;
+    sum(L?: (DongHoLam | null | undefined)[]): unknown;
+    note(f: unknown): string;
+    RULE: string;
+  };
+  rl: Rl;
+  tm: Tm;
+  qt: Qt;
+  ghi: { has(k: string): boolean; start(k: string): void; stop(xong?: () => void): void; html(k: string): string; list(L: { t: string; k: string; s: string }[]): string };
+  sn: {
+    key(de: string, cau: string): string;
+    text(k: string): string;
+    html(o: OSoan): string;
+    click(d: DOMStringMap, o: OSoan): void;
+    input(o: HTMLInputElement, s: OSoan): void;
+    enough(o: OSoan): boolean;
+    after(khung: HTMLElement): void;
+    flush(): void;
+  };
+  fmt(giay: number): string;
+  num(n: number): string;
+  calm?: () => boolean;
+  art: Record<string, () => string>;
+  PV?: { mix?: number; mock?: { id: string; sec: number; tab?: number; st?: number } };
+  qIsT(q: CauDe): boolean;
+  qRight(q: CauDe, v: unknown): boolean;
+  qPts(q: CauDe, v: unknown): { r: number; n: number };
+  setPts(Q: CauDe[], picks: Record<number, unknown>): { r: number; n: number; u: string };
+  qtype(T: DeLuyen, q: CauDe): string;
+  QTYPES: Record<string, { name: string; tip: string }>;
+  qEvidence(T: DeLuyen, q: CauDe): { text: string } | null;
+  qExplain(T: DeLuyen, q: CauDe, v: unknown, them?: string): string;
+  typeBreak(T: DeLuyen, picks: Record<number, unknown>): string;
+  recordQ(T: DeLuyen, i: number, dung: boolean, v: unknown): void;
+  weakNudge(): void;
+  isV35(T: DeLuyen): boolean;
+  vstepLevel(d: number): string;
+  optTxt(opts?: string[], v?: number | null): string;
+  askCtx(o: OHoi, cls?: string): string;
+  reportBtn(o: Record<string, unknown>, cls?: string): string;
+  markIn(loi: string, dau: DanhDau[]): string;
+  hoiTrong(trong: number[], nut: string): Promise<boolean>;
+  hoiNop(ten: string, thieu: string[]): Promise<boolean>;
+  comboBtn(): string;
+  /* tour.js: trang quản trị (xem trước phần đang soạn) không có */
+  hintBtn?: (ma: string) => string;
+  examHow?: (T: DeThi) => string;
+  examHowOf?: (k: string, P?: PhanDe) => string;
+  diffTag(lv?: string): string;
+  mixMeta: KyNang;
+  examOn(ky: string): boolean;
+  examOff(ky: string): boolean;
+  testDone(loai: string, id: string): boolean;
+  testWall(ten: string, loai: string, id: string): unknown;
+  testKinds(k: string[]): string;
+  testBest(d: number): string;
+  nguonDe?: (id: string) => string;
+  practiceDraft(T: DeLuyen): { n: number; tot: number } | null;
+  mixState(T: DeLuyen): { n: number; tot: number; on: boolean };
+  mixPart(T: DeLuyen, i: number): DeLuyen;
+  lastResult(id: string): KetQuaCu | null;
+  saveLast(T: DeLuyen, o: KetQuaCu): void;
+  mockItems: { L(T: DeThi): CauThi[]; R(T: DeThi): CauThi[] };
+  mockSecs(): { k: string; name: string; mins: number; n: number }[];
+  mockDraft(id: string, n?: number): { sec: number } | null;
+  mockBand(d: number): string;
+  mockBuild(T: DeThi): PhanThi[];
+  mockFill(v: string, dap: string[]): boolean;
+  mockSets: MockSets;
+  testGroups<T extends { id: string }>(L: T[], ky: string): { id: string; title: string; sub: string; list: T[] }[];
+  testNote(ky: string): string;
+  testEmpty(ky: string, viec: string): string;
+  practiceTop(ky: string): string;
+  mhwCard(): string;
+  wbook?: {
+    note(so: 'p' | 'm', ma: string, dung: boolean, cau: () => object): void;
+    save(): void;
+    count(so: 'p' | 'm', de?: string, ky?: string): number;
+    exam(so: 'p' | 'm', ky: string): void;
+    link(so: 'p' | 'm', de?: string, ten?: string): string;
+  };
+  wbSnap(q: CauQT, v: unknown): object;
   /* Phần tính của trang Tiến độ (views/pages.js) */
   tienDo: { ky(): KhoaHoc[]; kyNang(S: Bai[]): Record<string, [number, number]>; link(t: BaiThi): string };
   pagerTop(id: string, dir?: string): void;

@@ -102,7 +102,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 - **Chia theo kỳ thi và khóa:** hàng nút VSTEP / APTIS (mặc định theo kỳ thi của khóa đang học), rồi lọc kỹ năng; đề xếp thành nhóm theo **đầu ra** (`A.testGroups`, từ 22/12/2026: "VSTEP B1", "VSTEP B2"..., khóa cùng đầu ra chung một nhóm, không hiện tên khóa), chặng đang học rồi mục tiêu của học viên lên đầu. Trang soạn trong admin vẫn nhóm theo khóa (trường `course`). Đề APTIS và VSTEP A2 không quy đổi bậc VSTEP, không tính vào thống kê dạng câu và Luyện nhanh (`A.isV35`).
 - **Gọn trên điện thoại (16/12/2026):** ở bộ lọc Tất cả, mỗi khóa chỉ hiện vài đề đầu (điện thoại 3, máy tính 6), nút **Xem đủ N đề** / **Thu gọn** như danh sách bài học ở trang khóa học. Lọc theo một kỹ năng thì hiện hết.
 - **Hiện có (chưa tính Tổng hợp):** VSTEP B1 15 đề, B2 14, A2 7; APTIS A2 10, B1 11, B2 11 (chặng B1 tốc độ nhanh dùng chung bộ B1). Đường dẫn Core: `#/luyen-tap/core/<mã đề>`.
-- **File chính:** `src/js/views/practice.js`, dữ liệu `src/js/data/practice.js`, `practice2.js`, `extra.js`, `practice-aptis.js` (APTIS + VSTEP A2).
+- **File chính:** `next/man/luyen-tap/`, `src/js/views/practice.js` (bài làm dở, bài đã nộp), dữ liệu `src/js/data/practice.js`, `practice2.js`, `extra.js`, `practice-aptis.js` (APTIS + VSTEP A2).
 - **Dữ liệu:** bài làm dở `localStorage['itts-exam-<mã đề>']` (thêm `-l` khi không bấm giờ), lựa chọn bấm giờ `itts-timer-per`, kết quả `S.tests` (50 bài gần nhất).
 - **Giới hạn:** chấm Viết/Nói chưa có giáo viên hoặc AI.
 
@@ -117,7 +117,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 - **Khách, chưa mua, hết hạn:** đề có `free: '1'` (trình soạn › Ai được làm) mở cho mọi người, cộng thêm vào `guestPractice`; mặc định mỗi kỳ thi 1 đề (VSTEP B1, APTIS B1, TOEIC 450). Đếm số đề làm thử bằng `A.tryCount(kỳ thi)` = `{ p, mix, m }`, không tự đọc `A.rule`. Màn kết quả có nút Xem khóa.
 - **Lộ trình đến ngày thi:** xếp đề Tổng hợp sau mỗi vòng đủ 4 kỹ năng.
 - **Admin:** trình soạn › Luyện tập › khóa › Tổng hợp (`#/soan/luyen-tap/mixed/<đề>/<phần>/<câu>`). Chữ ở `UI_TEXT.mix*`, `prIntro*`. Nháp cũ: kỳ thi nào chưa có đề Tổng hợp thì tự thêm bộ mẫu của kỳ thi đó (xóa hết thì bộ mẫu hiện lại, nên giữ ít nhất một đề).
-- **File chính:** `src/js/views/mix.js`, `A.examRun` trong `practice.js`.
+- **File chính:** `next/man/luyen-tap/TongHop.tsx`, `mayTongHop.ts`; đề con, tình trạng đề ở `src/js/views/mix.js`.
 
 ### 4. Luyện nhanh 5 phút và luyện theo dạng câu
 - **Mô tả:** Ngân hàng câu Đọc/Nghe gắn dạng câu (ý chính, chi tiết, suy luận…), thống kê điểm yếu theo dạng, tô sáng chỗ chứa đáp án; Luyện nhanh 5 phút mỗi ngày và luyện riêng từng dạng.
@@ -130,7 +130,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 - **Chia theo kỳ thi và khóa:** như Luyện tập. Đề 1 thuộc VSTEP B1, đề 2 VSTEP B2, đề 3–4 VSTEP B1 Cấp tốc (trước 17/12/2026 thuộc Luyện đề), đề 5 Pre-VSTEP, đề 6–8 APTIS A2, B1, B2, đề 9 APTIS B1 số 2. Bảng cấu trúc đề đổi theo kỳ thi (`A.VSTEP_FORMAT`, `A.APTIS_FORMAT`).
 - **Loại phần `qt` "Dạng câu khác" (22/12/2026):** một phần của đề nhiều phần (`secs`) nhận mọi dạng trong `A.qt.mockKinds()`: 8 dạng thêm theo OLMS và các dạng chấm tự động cũ. Câu nhiều ý chiếm nhiều số thứ tự (vd 26–30), mỗi ý một điểm như đề thật, **không theo công tắc Chấm từng phần**. Viết nhiều ô, Tả tranh, Đọc đoạn văn thì tự chấm, không có số câu. Khi thi không báo đúng sai, không cho nghe mẫu; nộp xong hiện đáp án từng ý. Dạng nào hợp đề thật nào, vì sao: docs/05, mục Thi thử.
 - **Đề APTIS B1 số 2** (`mock-aptis-b1-2`, `src/js/data/mock-aptis-2.js`): 104 câu Core + Đọc + Nghe, Viết 4 phần, Nói 4 phần. Từ vựng và Đọc Part 3, 4, Nghe Part 2, 3 dùng Ghép danh sách, Đọc Part 2 dùng Sắp xếp đoạn, Viết dùng Viết nhiều ô, Nói Part 2, 3 dùng Tả tranh. Nội dung The Tutors tự soạn, bài Đọc Part 4 ngắn hơn đề thật cho vừa bậc B1; giáo viên nên soát trước khi dùng cho lớp thật.
-- **File chính:** `src/js/views/mock.js`, `mock-a2.js`, dữ liệu `src/js/data/mock1–5.js`, `mock-aptis.js`, `mock-aptis-2.js`.
+- **File chính:** `next/man/thi-thu/`, phần tính `src/js/views/mock.js`, `mock-a2.js`, dữ liệu `src/js/data/mock1–5.js`, `mock-aptis.js`, `mock-aptis-2.js`.
 - **Dữ liệu:** `localStorage['itts-mock-<mã đề>']` (bài làm + đồng hồ), kết quả `S.tests`.
 - **Giới hạn:** điểm Viết/Nói tự đánh giá; giờ thi tính trên máy học viên.
 
@@ -143,7 +143,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
   - **Điện thoại (≤ 900px):** hai tab "Bài đọc / Câu hỏi" dính dưới thanh đầu bài, tab Câu hỏi có số câu đã làm; nút "Đoạn 2" chuyển sang tab Bài đọc và cuộn tới đoạn đó. Trang Đọc trong bài học không chia tab (mỗi trang một câu).
   - **Kết quả:** bé đồng hành (Cam / Đào / Dâu theo lựa chọn) nhận xét theo tỉ lệ đúng, nhắc câu bỏ trống và dạng câu (hoặc phần đề) sai nhiều nhất; mỗi câu có lời giải bé nói; Luyện tập có bộ lọc "Câu sai, bỏ trống".
 - **Dữ liệu nội dung:** trường `para` (đoạn liên quan) của câu Đọc, xem [quy ước nhập](05-quy-trinh-nhap-tai-lieu.md#trường-đoạn-liên-quan-para). Không có `para` thì app tự nhận: câu hỏi ghi "paragraph 2 / the last paragraph", câu hỏi về cả bài (mainly about, best title…), giải thích ghi "đoạn 2 / đoạn cuối", hoặc câu trích “…” trong giải thích nằm nguyên văn trong bài. Hiện 283/283 câu Đọc có bài nhiều đoạn đã nhận được đoạn (6 câu ghi `para` tay). Kiểm tra: `node scripts/para-coverage.js --list`.
-- **File chính:** `src/js/rl.js` (dùng chung: `A.rl.paras/guess`, `passage`, `nav`, `tabs`, `flagBtn`, `say`, `explain`), gắn vào `views/practice.js`, `views/mock.js`, `views/mock-a2.js`, `views/lesson.js`; CSS cuối `src/css/app.css` (mục "Đọc – Nghe sinh động").
+- **File chính:** `src/js/rl.js` (dùng chung: `A.rl.paras/guess`, `passage`, `nav`, `tabs`, `flagBtn`, `say`, `explain`), gắn vào `next/man/luyen-tap/`, `next/man/thi-thu/`, `views/lesson.js`; CSS cuối `src/css/app.css` (mục "Đọc – Nghe sinh động").
 - **Lưu trên máy:** đánh dấu nằm trong bài làm dở (`fl` trong `itts-exam-*` và `itts-mock-*`). Trạng thái câu đang chọn / tab chỉ trong phiên.
 - **Giới hạn:** câu Nghe chưa gắn mốc thời gian audio (khi có file audio thật nên tô theo đúng đoạn đang phát). Bài điền từ (cloze), nối thông báo, điền form của đề A2 không có đoạn liên quan.
 
@@ -182,7 +182,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 
 ### 7. Đồng hồ chống gian lận và màn chờ Bắt đầu / Hủy
 - **Mô tả:** Mọi bài có giờ mở bằng màn chờ (luật làm bài, nút **Hủy** và **Bắt đầu**); đồng hồ chỉ chạy sau khi bấm Bắt đầu. Đồng hồ lưu **hạn chót** chứ không lưu thời gian còn lại, nên F5 hay thoát ra vào lại không reset giờ. Đo thời gian trôi bằng `performance.now`, phát hiện lùi giờ máy, dữ liệu đồng hồ có chữ ký để phát hiện sửa tay, đếm số lần và thời gian rời trang. Kết quả hiện dòng "Ghi nhận khi làm bài".
-- **File chính:** `src/js/examclock.js` (`A.clk`), dùng trong `practice.js`, `mock.js`, `mock-a2.js`, `qbank.js`.
+- **File chính:** `src/js/examclock.js` (`A.clk`), dùng trong `next/man/luyen-tap/`, `next/man/thi-thu/`, `qbank.js`.
 - **Dữ liệu:** nằm trong bản ghi bài làm (`itts-exam-*`, `itts-mock-*`).
 - **Giới hạn:** chạy hoàn toàn trên máy học viên nên chỉ phát hiện và ghi nhận, không chặn tuyệt đối. Cần giờ phía máy chủ (xem tài liệu 4).
 
@@ -301,8 +301,8 @@ Anh chốt: coi như app đã ra mắt; vào app mà chưa đăng nhập là **k
 
 ### 15. Hỏi Mentor câu này (thay Hỏi giáo viên)
 - **Mô tả (15/12/2026):** bỏ hẳn luồng "Hỏi giáo viên" cũ (nút ghi vị trí vào ghi chú, ô ghi chú ở Tự đánh giá, popup Mentor sau khi ghi). Thay bằng một luồng duy nhất đi vào Hỏi Mentor:
-  - Trên mỗi câu hỏi trong bài học, đề Luyện tập (`practice.js`), Luyện nhanh (`qbank.js`), Sổ câu sai bài học (`mistakes.js`) và Sổ câu sai Luyện tập/Thi thử (`wbook.js`) có nút **Hỏi Mentor câu này** (nút viên thuốc màu nhấn `btn btn-sm b-r ask-btn`, line icon chat, cạnh nút Phản ánh; điện thoại hẹp ghi gọn "Hỏi Mentor"). Trang Tự đánh giá có nút **Hỏi Mentor về bài này**.
-  - **Thi thử** (`mock.js`, `mock-a2.js`): KHÔNG có nút trong lúc đang thi (tránh hỏi đáp án khi thi). Nộp bài xong, ở màn xem lại mỗi câu trắc nghiệm có nút, ngữ cảnh ghi tên đề, kỹ năng, số câu, đáp án đã chọn (hoặc "Bỏ trống") và đáp án đúng.
+  - Trên mỗi câu hỏi trong bài học, đề Luyện tập (`next/man/luyen-tap/CauDe.tsx`), Luyện nhanh (`qbank.js`), Sổ câu sai bài học (`mistakes.js`) và Sổ câu sai Luyện tập/Thi thử (`wbook.js`) có nút **Hỏi Mentor câu này** (nút viên thuốc màu nhấn `btn btn-sm b-r ask-btn`, line icon chat, cạnh nút Phản ánh; điện thoại hẹp ghi gọn "Hỏi Mentor"). Trang Tự đánh giá có nút **Hỏi Mentor về bài này**.
+  - **Thi thử** (`next/man/thi-thu/`): KHÔNG có nút trong lúc đang thi (tránh hỏi đáp án khi thi). Nộp bài xong, ở màn xem lại mỗi câu trắc nghiệm có nút, ngữ cảnh ghi tên đề, kỹ năng, số câu, đáp án đã chọn (hoặc "Bỏ trống") và đáp án đúng.
   - Ngoài bài học, nút tạo bằng `A.askCtx(ngữ cảnh)` (thuộc tính `data-mqask`, một bộ nghe bấm chung trong `report.js` mở `A.mentorAsk`), nên thêm chỗ mới chỉ cần gọi `A.askCtx`.
   - Bấm mở hộp `A.mentorAsk` (`views/mentor.js`): tự kèm ngữ cảnh (bài học, phần, hoạt động, đề câu, đáp án học viên đã chọn, đáp án đúng nếu đã kiểm tra), học viên chỉ gõ thêm chỗ chưa hiểu. Có gói Mentor: **Gửi câu hỏi** (nhắn tin, không trừ buổi) hoặc **Xếp hàng gặp Zoom** (chỉ khi đang trong giờ trực và chưa trong hàng). Kỹ năng tự đoán theo tên phần (câu có audio là Nghe).
   - Chưa có gói Mentor: hộp vẫn mở, có lời mời mua gói (`qBuy`), nút **Chọn gói Mentor** (giữ chữ đã gõ làm nháp ở trang Hỏi Mentor) và **Gửi thử miễn phí** nếu còn lượt (`MENTOR_ROOM.freeAsks`, mặc định 1, 0 = tắt). Có Mentor theo tuần, tháng chưa bắt đầu thì mời mở trang Hỏi Mentor để bấm Bắt đầu.
@@ -1170,7 +1170,7 @@ Anh: "toeic khác cấu trúc, nó là dạng video có tương tác... video d�
 - Video dài nhiều điểm chạm, thanh hành trình dưới video, nhịp chuyển êm (báo trước, tiếng nhỏ dần, nghỉ một nhịp), chạy tiếp đúng chỗ dừng. Các bài học mẫu mở cho mọi người.
 - **Bé giảng bài:** video do ba bé giảng, có tiếng, miệng khớp lời, dựng từ kịch bản chữ (`scripts/be-giang/`); thay bằng video thầy cô quay được trong trang soạn. Có 9 bài mẫu: chặng 250-450 Bài 1 đến 6, Bài 1 của ba chặng sau.
 - **Danh sách bài học trong Thông tin khóa:** bài học đã có bài bấm vào được (đã mua: "Đã mở"; chưa mua: "Học thử"), bài đang soạn có ổ khóa. Mở thẳng link bài đang soạn thì hiện "Bài học N sắp mở" và nút về khóa.
-- **Đề thi thử TOEIC số 1:** đủ 7 phần, 200 câu, nghe một lần và tự phát câu kế như phòng thi, điểm ước lượng 10 đến 990 (`views/mock-sets.js`, bảng quy điểm sửa trong admin). Cách chạy: `docs/luong/hoc-toeic.md`.
+- **Đề thi thử TOEIC số 1:** đủ 7 phần, 200 câu, nghe một lần và tự phát câu kế như phòng thi, điểm ước lượng 10 đến 990 (`next/man/thi-thu/BoCau.tsx`, `views/mock-sets.js`, bảng quy điểm sửa trong admin). Cách chạy: `docs/luong/hoc-toeic.md`.
 - Màn chờ của trình phát theo màu và hình bé học viên chọn (anh: "chọn hình nền theo bé cho dễ thương"), góc có tên bài và phần. Ô "Cho phép bấm nhanh" cho người xem demo tua và nhảy tới câu hỏi, admin bật tắt từng bài.
 - Bài video: xem luật chạy, file, dữ liệu ở `docs/luong/hoc-toeic.md`.
 - Trang soạn: dán link, khung Lấy mốc nổi (không mất khi form vẽ lại, thu gọn được), mỗi đoạn một thẻ, tóm tắt "Đúng: đoạn 4 · Sai: đoạn 2" ngay ở tiêu đề, dán danh sách đoạn từ Sheet, báo đoạn không ai tới được, đi vòng mãi, thiếu giờ dừng.
@@ -1520,7 +1520,7 @@ Tên theo biên bản họp 21/12/2026, anh duyệt áp dụng 23/12. Thay bộ 
 
 ## Sửa sau vòng chấm 7 (23/12/2026)
 
-- **Điểm thi thử một con số:** nhập điểm tự chấm Viết, Nói thì bản ghi ở Tiến độ đổi theo (`dongBoDiem`, mock.js). Bài làm chưa tới nửa số câu ghi `phan: 1`, không tính vào điểm trung bình hay lộ trình. Câu bỏ trống không vào Sổ câu sai.
+- **Điểm thi thử một con số:** nhập điểm tự chấm Viết, Nói thì bản ghi ở Tiến độ đổi theo (`tuCham`, next/man/thi-thu/mayVstep.ts). Bài làm chưa tới nửa số câu ghi `phan: 1`, không tính vào điểm trung bình hay lộ trình. Câu bỏ trống không vào Sổ câu sai.
 - **Trang chủ theo khóa đang học thật:** mốc `did` chỉ ghi khi học viên trả lời; mở xem TOEIC không làm Trang chủ đổi kỳ thi.
 - **Tour Trang chủ:** không tự phủ màn hình, chỉ mời một lần (`tourMoi`, `tourMoiB`).
 - **Bài viết tự làm gửi thầy:** nộp kèm đề bài (`de`, bai.gs), màn chấm hiện Đề bài phía trên Bài làm.

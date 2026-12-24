@@ -129,7 +129,7 @@
     const x = document.querySelector('.dlg-back .dlg-x'); if (x) x.click(); A.toast(T('passOk', 'Bạn đã đổi mật khẩu. Lần sau, bạn đăng nhập bằng mật khẩu mới nhé.'), 'ok'); }, true);
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-passdlg]'); if (b) { e.preventDefault(); e.stopPropagation(); A.passDlg(b.dataset.passdlg === 'tam'); } }, true);
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-login]'); if (b) { e.preventDefault(); e.stopPropagation(); A.loginDlg(b.dataset.login, b.dataset.loginTab); } }, true);
-  /* Bài Luyện tập đang làm dở chỉ nằm trong sessionStorage của tab (views/practice.js, DK): nhắc trước khi đăng xuất */
+  /* Bài Luyện tập đang làm dở chỉ nằm trong sessionStorage của tab (next/man/luyen-tap/may.ts, DK): nhắc trước khi đăng xuất */
   const draftLeft = () => { try { for (const k of Object.keys(sessionStorage)) { const base = k.split('~')[0]; if (!/^itts-exam-/.test(k) || A.auth.key(base) !== k) continue; /* của tài khoản khác */
     const D = JSON.parse(sessionStorage.getItem(base) || 'null'), id = base.slice(10), lm = /-l$/.test(id), t = (A.PRACTICE || []).find((x) => x.id === (lm ? id.slice(0, -2) : id));
     if (t && D && (Object.keys(D.picks || {}).length || String(D.text || '').trim())) return { title: t.title, href: A.url.exam(t.id, lm) }; } } catch (e) { /* bỏ qua */ } return null; };
@@ -174,7 +174,6 @@
      đã đăng nhập mở đường mua khóa của kỳ thi đó (hết hạn thì Gia hạn). guestTrim(list, can): mục mở + tối đa 2 mục khóa, phần còn lại gộp thành một dòng "+N". */
   const isG = () => !!(A.auth && A.auth.guest);
   A.guestLockLine = (paid, ex) => `<p class="g-lock-l">${A.icon.lock(15)}<span>${esc(!isG() && ex && A.examExp(ex) ? T('lockLineExp', 'Mở khi gia hạn khóa') : paid ? T('guestLockPaid', 'Mở khi mua lộ trình') : T('guestLockLine', 'Dùng được khi có khóa còn hạn'))}</span></p>`;
-  A.guestLockAttr = (why, ex) => (!ex ? ` data-login="${esc(why || 'more')}" data-login-tab="signup" role="button" tabindex="0"` : ` data-testbuy="${esc(ex)}" role="button" tabindex="0"`); /* không đặt aria-label: tên thẻ và dòng ổ khóa nằm sẵn trong thẻ */
   A.guestTrim = (L, can, keep) => {
     if (L.every(can)) return { show: L, more: 0 };
     const open = L.filter(can), shut = L.filter((x) => !can(x)), k = keep == null ? 2 : keep;

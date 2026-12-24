@@ -69,8 +69,11 @@ Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src
 | `man/trang-chu/TrangChu.tsx` | Trang chủ người đã đăng nhập (khách: `A.homeGuest`, chưa chuyển) |
 | `man/khoa-hoc/*.tsx` | Khóa học, trang khóa, thẻ khóa (`the.tsx`), danh sách bài và chi tiết chặng (`bai.tsx`). Phần tính: `src/js/views/khoa.js`, `account.js`. Bộ câu hỏi tư vấn vẫn là `A.goalUI` |
 | `man/hoc-vien/*.tsx` | Tiến độ (phần tính ở `A.tienDo`, `src/js/views/pages.js`), Sổ câu sai (thẻ câu, danh sách ở `src/js/views/mistakes.js`, chung với ngăn Sổ tay trong màn học), Hồ sơ |
+| `man/nen/may.tsx`, `lam-bai.tsx` | Màn có đồng hồ, ghi âm, nghe: việc chạy ngoài React nằm trong một "máy" (lớp `May`), màn chỉ đọc máy mà vẽ. `ve()` vẽ lại cả bài, `nhip()` chỉ vẽ lại đồng hồ hay số câu đã làm. Mảnh chung của phòng thi: thanh đầu bài, phương án, ô nghe, bài mẫu, câu nói |
+| `man/luyen-tap/*` | Danh sách đề (`LuyenTap.tsx`, thẻ đề `the-de.tsx`), làm một đề (`MotDe.tsx`, `CauDe.tsx`, máy `may.ts`), đề Tổng hợp (`TongHop.tsx`, `mayTongHop.ts`). Bài làm dở, bài đã nộp: `src/js/views/practice.js`, `mix.js` |
+| `man/thi-thu/*` | Chọn đề (`ThiThu.tsx`), mở một đề (`Thi.tsx`), đề VSTEP (`ThiVstep.tsx`, `mayVstep.ts`), đề nhiều phần A2, APTIS, TOEIC (`ThiNhieuPhan.tsx`, `BoCau.tsx`, `mayNhieuPhan.ts`). Đánh số câu, giờ từng phần, tự phát câu kế, điểm ước lượng: `src/js/views/mock.js`, `mock-a2.js`, `mock-sets.js` |
 
-**Đã chuyển (24/12/2026):** Module khác, Bộ sưu tập từ vựng, Sổ tay từ vựng, Luyện gõ nhanh và Nghe chép, Nhìn tranh, Shadowing, Câu mẫu Writing, Đăng ký thi (3 màn), Tiến độ, Sổ câu sai, Hồ sơ, Lộ trình, Trang chủ, Khóa học, trang khóa. **Thứ tự tiếp:** Luyện tập, Thi thử → tư vấn, giá, thanh toán → màn học, Hỏi Mentor → khung app (`app.js`) → admin, Cổng Mentor. Khi cả khung app là React thì trang Next.js nạp thẳng, bỏ bước gói.
+**Đã chuyển (24/12/2026):** Module khác, Bộ sưu tập từ vựng, Sổ tay từ vựng, Luyện gõ nhanh và Nghe chép, Nhìn tranh, Shadowing, Câu mẫu Writing, Đăng ký thi (3 màn), Tiến độ, Sổ câu sai, Hồ sơ, Lộ trình, Trang chủ, Khóa học, trang khóa, Luyện tập (danh sách, làm đề, đề Tổng hợp), Thi thử (danh sách, VSTEP, A2, APTIS, TOEIC). **Thứ tự tiếp:** Luyện nhanh, Sổ câu sai của đề → tư vấn, giá, thanh toán → màn học, Hỏi Mentor → khung app (`app.js`) → admin, Cổng Mentor. Khi cả khung app là React thì trang Next.js nạp thẳng, bỏ bước gói.
 
 Luật khi chuyển một màn:
 - Giữ nguyên thẻ, class, `data-*` (CSS và bộ kiểm bám vào), dựng bản cũ cạnh bản mới rồi so từng trạng thái.
@@ -78,7 +81,9 @@ Luật khi chuyển một màn:
 - `key` trong danh sách phải là mã không trùng.
 - Trạng thái cần còn khi quay lại màn thì lưu ở `A.store` hoặc `sessionStorage`; `useState` mất khi rời màn.
 - Hàm trình duyệt mới (structuredClone...) không dùng: máy học viên cũ không có, gói không tự bù.
-- Mã cũ không được gỡ, thay phần tử bên trong `#view[data-re]`; chỉ được sửa chữ và thuộc tính.
+- Mảnh bị `A.rl` hay mã cũ đổi class, đổi trạng thái tại chỗ (câu đang làm, thẻ Bài đọc / Câu hỏi) phải có `key` đổi khi sang phần khác, làm lại; React không biết chỗ đã bị đổi.
+- Thứ trang quản trị không có (`tour.js`: `A.hintBtn`, `A.examHow`) phải hỏi có rồi mới gọi: trình soạn mở màn thi để xem trước.
+- Mã cũ không được gỡ, thay phần tử bên trong `#view[data-re]`, `#full[data-re]`; chỉ được sửa chữ và thuộc tính.
 
 ## Biến môi trường
 

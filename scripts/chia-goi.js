@@ -4,7 +4,7 @@
    - hoc     mã học một buổi (bài học, video tương tác)
    - sau     mã các trang mở sau (luyện tập, thi thử, Hỏi Mentor, Sổ tay, trợ lý bé...), tải ngay khi trang đầu đã hiện
    - react   React và các màn viết bằng React mở ngay sau khi đăng nhập (next/man/index.ts: Trang chủ, Khóa học, trang khóa, Lộ trình)
-   - man     các màn viết bằng React khác (next/man/sau.ts: Module khác, Tiến độ, Sổ câu sai, Hồ sơ, Đăng ký thi), chạy sau gói react
+   - man     các màn viết bằng React khác (next/man/sau.ts: Module khác, Tiến độ, Sổ câu sai, Hồ sơ, Đăng ký thi, Luyện tập, Thi thử), chạy sau gói react
    - de      nội dung đề luyện, đề thi thử (câu hỏi, bài đọc, bài mẫu)
    - bai-<x> nội dung buổi học của một file data/sessions-<x>.js (mỗi khóa một gói)
    - admin   mã trang quản trị cho Cổng Mentor (gộp src/admin/*.js trong admin.html)

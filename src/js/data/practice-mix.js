@@ -2,7 +2,7 @@
    Khác đề thi thử: không bấm giờ, không đủ số câu như đề thật, xem đáp án ngay từng câu.
    blocks: mỗi phần có cùng hình dạng với một đề luyện một kỹ năng (passage + qs, qs, prompt + min + checks + sample, stages), thêm title (dạng bài) và note (cách làm).
    free: '1' = khách, người chưa mua cũng làm được (mỗi kỳ thi một đề). pic = tranh trong A.art.
-   Màn làm bài: views/mix.js. Soạn: trình soạn › Luyện tập › Tổng hợp. */
+   Màn làm bài: next/man/luyen-tap/TongHop.tsx. Soạn: trình soạn › Luyện tập › Tổng hợp. */
 (function (A) {
   A.PRACTICE = A.PRACTICE || [];
   A.PRACTICE.push(

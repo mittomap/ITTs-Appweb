@@ -1,0 +1,164 @@
+import { useState } from 'react';
+import { A, chu, type DeThi } from '../nen/app';
+import { DauTrang, Icon, MoDau } from '../nen/chung';
+import { Html } from '../nen/html';
+import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
+import { ChonKyThi, NhomDe, NutSoSai, TheDe, diemCao } from '../luyen-tap/the-de';
+
+/* Thi thử: cấu trúc đề và danh sách đề của một kỳ thi. Làm đề: ThiVstep.tsx (VSTEP bậc 3-5), ThiNhieuPhan.tsx (A2, APTIS, TOEIC) */
+const t = A.uiTx;
+const phan = (T: DeThi) => (T.secs || A.mockSecs()) as { k: string; mins?: number }[];
+const phut = (T: DeThi) => phan(T).reduce((n, x) => n + (x.mins || 0), 0);
+/* Phần đang thi dở, không dở thì -1 */
+const dangO = (T: DeThi) => {
+  const D = A.mockDraft(T.id);
+  return D && D.sec >= 0 && D.sec < phan(T).length ? D.sec : -1;
+};
+const soCau = (T: DeThi) => T.secs!.reduce((n, S) => n + S.parts.reduce((m, P) => m + (P.sets || []).reduce((k, s) => k + (s.qs || []).length, 0), 0), 0);
+
+function CauTrucDe({ ky }: { ky: string }) {
+  return (
+    <details className="card mk-fmt">
+      <summary>
+        <b>{ky === 'APTIS' ? t('mkFmtRut') : chu('guestFmt', 'Cấu trúc đề')}</b>
+      </summary>
+      <div className="card">
+        <div className="table-wrap">
+          <table className="format">
+            <thead>
+              <tr>
+                {['Kỹ năng', 'Thời gian', 'Số phần / câu', 'Nội dung'].map((x) => (
+                  <th key={x}>{x}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {(A.examFormat(ky) || []).map((f) => {
+                const m = A.skMeta(f.skill);
+                return (
+                  <tr key={f.skill}>
+                    <td>
+                      <span className="row" style={{ justifyContent: 'flex-start', gap: 8, flexWrap: 'nowrap' }}>
+                        <span className="ico" style={{ width: 32, height: 32, borderRadius: 9, background: m.tint, color: m.color }}>
+                          <Icon ve={m.icon} s={16} />
+                        </span>
+                        <b>{m.name}</b>
+                      </span>
+                    </td>
+                    <td data-l="Thời gian">{f.time}</td>
+                    <td data-l="Số phần / câu">{f.parts}</td>
+                    <td data-l="Nội dung">{f.what}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  );
+}
+function ThiThu({ kyDau }: { kyDau: string }) {
+  useDuLieu();
+  const giu = useGiuCho(),
+    [ky0, datKy] = useState(kyDau),
+    KY = A.testExams(A.MOCKS),
+    ky = KY.includes(ky0) ? ky0 : KY[0] || 'VSTEP',
+    ds = A.MOCKS.filter((T) => A.examOf(T) === ky) /* kỳ thi chưa có đề: vẫn hiện cấu trúc đề, phần danh sách nói rõ vì sao trống */,
+    G = A.testGroups(ds, ky);
+  /* Mở đầu: đúng một đề nên làm trước (đang thi dở, không thì đề đầu chưa làm của mục tiêu) */
+  const lam = G.flatMap((g) => g.list).filter((T) => A.guestCan('m', T.id)),
+    moi = lam.find((T) => dangO(T) >= 0) || lam.find((T) => diemCao(T.id, true) < 0) || lam[0],
+    dang = !!moi && dangO(moi) >= 0;
+  const the = (T: DeThi) => {
+    const o = dangO(T),
+      b = diemCao(T.id, true),
+      khoa = !A.guestCan('m', T.id) && !A.testDone('m', T.id); /* đề đã làm vẫn mở lại được */
+    return (
+      <TheDe
+        key={T.id}
+        id={T.id}
+        ky={ky}
+        khoa={khoa}
+        cls="mock-card"
+        tour="mock-card"
+        hinh={
+          <span className="ico mk-no">
+            <Icon ve="timer" s={18} />
+          </span>
+        }
+        loai={A.testKinds(phan(T).map((x) => x.k))}
+        dang={o >= 0}
+        tt={o >= 0 ? t('tcGoing') : A.testBest(b)}
+        ten={T.title}
+        ta={T.theme ? t('tcTheme', { chude: T.theme }) : ''}
+        so={[
+          T.secs ? t('tcMins', { phut: phut(T) }) : t('tcFull'),
+          !T.secs ? t('tcLv') : ky === 'TOEIC' ? t('tcQs', { n: soCau(T) }) : '' /* số câu từng phần đã có ở bảng cấu trúc đề phía trên */,
+          o >= 0 && A.testBest(b),
+        ]}
+        chan={
+          <a className={'btn btn-sm ' + (o >= 0 ? 'b-r' : 'b-o')} href={A.url.mock(T.id)}>
+            {o >= 0 ? t('tcGo', { phan: A.skMeta(phan(T)[o].k).name }) : t(b >= 0 ? 'tcAgain' : 'tcMock')}
+          </a>
+        }
+      />
+    );
+  };
+  return (
+    <>
+      <ChonKyThi
+        ds={KY}
+        ky={ky}
+        de={A.MOCKS}
+        chon={(e, nut) =>
+          giu(nut, () => {
+            A.pickExam(e);
+            datKy(e);
+          })
+        }
+      />
+      {moi ? (
+        <MoDau
+          mood="think"
+          tren={t(dang ? 'hzTestGo' : 'hzTestK')}
+          ten={moi.title}
+          phu={[A.testKinds(phan(moi).map((x) => x.k)), moi.secs ? t('tcMins', { phut: phut(moi) }) : t('tcFull')].join(' · ')}
+          nut={
+            <a className="btn b-r" href={A.url.mock(moi.id)}>
+              {t(dang ? 'mixGo' : 'tcMock') + ' '}
+              <Icon ve="next" s={18} />
+            </a>
+          }
+        />
+      ) : (
+        <DauTrang ten={`Thi thử ${ky}`} phu={ds.length ? undefined : chu('fmtNoteToeic', '')} />
+      )}
+      {ds.length ? <Html h={A.testNote(ky)} /> : null}
+      <CauTrucDe key={ky} ky={ky} />
+      {ds.length ? (
+        <>
+          <div className="row c-tabs">
+            <h3 className="sec-h">Chọn đề</h3>
+            <NutSoSai loai="m" ky={ky} tour="wrongbook" />
+          </div>
+          <div className={'grp-flow' + (G.every((g) => g.list.length < 2) ? ' g1' : '')}>
+            {G.map((g) => (
+              <NhomDe key={g.id} loai="m" ky={ky} ten={g.title} phu={g.sub} ds={g.list} the={the} />
+            ))}
+          </div>
+          <p className="muted mk-note">
+            {ky === 'TOEIC'
+              ? t('mkNoteToeic')
+              : ky === 'APTIS'
+                ? 'Đề thi thử do The Tutors tự soạn theo dạng đề APTIS General của Hội đồng Anh, không phải đề thi chính thức. Kết quả chỉ mang tính tham khảo.'
+                : 'Đề thi thử do The Tutors tự soạn theo định dạng đề VSTEP bậc 3-5 của Bộ GD&ĐT (Quyết định 729/QĐ-BGDĐT) và dạng đề A2, không phải đề thi chính thức. Điểm chỉ mang tính tham khảo.'}
+          </p>
+        </>
+      ) : (
+        <Html h={A.testEmpty(ky, 'thi thử')} />
+      )}
+    </>
+  );
+}
+dangKy('mocks', () => ({ title: 'Thi thử', edit: () => '#/soan/thi-thu', than: <ThiThu kyDau={A.pickExam()} /> }));

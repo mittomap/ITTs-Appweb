@@ -1,0 +1,247 @@
+import { useLayoutEffect, useRef } from 'react';
+import { A } from '../nen/app';
+import { Be, Icon } from '../nen/chung';
+import { Html } from '../nen/html';
+import { cot } from '../nen/lam-bai';
+import { useMay, useNhip } from '../nen/may';
+import { MotDe } from './MotDe';
+import { daVao, type MayTongHop } from './mayTongHop';
+
+const t = A.uiTx;
+/* Thanh đầu bài: dãy phần của đề, bấm số nào mở phần đó */
+function Thanh({ H }: { H: MayTongHop }) {
+  useNhip(H, 'go');
+  const { P, B, at } = H,
+    day = useRef<HTMLElement>(null);
+  /* Điện thoại: dãy phần trượt tới phần đang làm */
+  useLayoutEffect(() => {
+    const n = day.current,
+      on = n && n.querySelector<HTMLElement>('.mk-step.on');
+    if (on) n.scrollLeft = on.offsetLeft - n.offsetLeft - 40;
+  }, [at]);
+  return (
+    <header className="exam-bar mx-bar">
+      <div className="row" style={{ gap: 12 }}>
+        {at < 0 ? (
+          <a className="ib" href="#/luyen-tap" aria-label="Thoát bài luyện">
+            <Icon ve="back" />
+          </a>
+        ) : (
+          <button className="ib" data-mix={-1} aria-label={t('mixBack')} title={t('mixBack')} onClick={() => H.toi(-1)}>
+            <Icon ve="back" />
+          </button>
+        )}
+        <div>
+          <div className="eyebrow">{`${A.mixMeta.name} · ${A.examOf(P)}`}</div>
+          <b>{P.title}</b>
+        </div>
+      </div>
+      {at < 0 && !Object.keys(H.bai().p).length ? null : (
+        <nav className="mk-steps" aria-label="Các phần của đề" ref={day}>
+          {B.map((b, i) => {
+            const xong = H.xong(i) && !H.boQua(i);
+            return (
+              <button
+                key={i}
+                className={'mk-step' + (i === at ? ' on' : xong ? ' done' : '')}
+                data-mix={i}
+                aria-current={i === at ? 'step' : undefined}
+                aria-label={H.nhan(i)}
+                onClick={() => H.toi(i)}
+              >
+                {xong ? <Icon ve="check" s={13} /> : null}
+                {`${xong ? ' ' : ''}${i + 1} ${H.tenKyNang(i)}`}
+              </button>
+            );
+          })}
+        </nav>
+      )}
+      <Html
+        h={A.reportBtn(
+          { where: P.title + (at < 0 ? '' : ' · ' + H.nhan(at)), key: 'PRACTICE', path: [A.PRACTICE.indexOf(P)].concat(at < 0 ? [] : (['blocks', at] as never[])) },
+          'bar',
+        )}
+      />
+    </header>
+  );
+}
+/* Danh sách phần: làm phần nào trước cũng được; đủ phần thì hiện kết quả cả đề */
+function DanhSachPhan({ H }: { H: MayTongHop }) {
+  const { P, B } = H,
+    EX = A.examOf(P),
+    het = H.hetPhan(),
+    ke = H.ke(),
+    { r, n } = H.tong(),
+    tl = (i: number) => {
+      const s = H.diem(i);
+      return s && s.n ? s.r / s.n : 1;
+    },
+    /* Phần đúng thấp nhất (dưới 70%): gợi ý xem lại */
+    yeu = B.reduce((w, b, i) => (tl(i) < 0.7 && (w < 0 || tl(i) < tl(w)) ? i : w), -1),
+    mua = !A.examOn(EX) /* khách, chưa có khóa còn hạn: xong đề thử thì có lối xem khóa */,
+    tuCham = B.some((b) => !b.qs) /* có phần Viết, Nói tự so bài mẫu (TOEIC Nghe Đọc thì không) */,
+    bo = B.filter((b, i) => H.xong(i) && H.boQua(i)).length,
+    cu = het ? null : A.store.get().tests.find((x) => x.id === P.id && x.score10 != null); /* đang làm lại: nhắc kết quả đã ghi */
+  return (
+    <div className="exam" style={cot(760)}>
+      <div className="stack">
+        {het ? (
+          <section className="card pad score rl-score mx-res">
+            <div>
+              <Be mood={!n || r / n >= 0.7 ? 'happy' : r / n >= 0.5 ? 'think' : 'sad'} s={72} />
+            </div>
+            <div>
+              <div className="eyebrow">{t('mixAll')}</div>
+              {n ? (
+                <>
+                  <div className="big">
+                    {r}
+                    <small style={{ fontSize: 20, color: 'var(--mute)' }}>{'/' + n}</small>
+                  </div>
+                  {tuCham ? <p className="muted">{t('mixResult', { dung: r, tong: n })}</p> : null}
+                  {bo ? <p className="mx-weak">{t('mixSkipped', { n: bo })}</p> : null}
+                  {yeu >= 0 ? (
+                    <p className="mx-weak">
+                      <b>{t('mixWeak', { phan: H.nhan(yeu) })}</b>
+                    </p>
+                  ) : null}
+                </>
+              ) : null}
+            </div>
+          </section>
+        ) : null}
+        <section className="card pad stack mx-home">
+          {het ? null : (
+            <>
+              <div className="row" style={{ gap: 8 }}>
+                <span className="tag t-gray">
+                  <Icon ve="clock" s={13} />
+                  {' ' + t('mixAbout', { phut: P.mins })}
+                </span>
+                <Html h={A.diffTag(P.level)} />
+              </div>
+              <h2>{P.title}</h2>
+              <p className="muted">{P.desc}</p>
+              {cu ? (
+                <p className="mx-weak">
+                  <b>{t('mixLast', { diem: cu.score10!.toFixed(1) })}</b>
+                </p>
+              ) : null}
+            </>
+          )}
+          <div className="mx-list">
+            {B.map((b, i) => {
+              const m = A.skMeta(b.skill),
+                s = H.diem(i);
+              /* chưa làm thì không gắn nhãn, như thẻ đề */
+              const nhan: [string, string] | null = H.xong(i)
+                ? s
+                  ? [s.r / s.n < 0.7 ? 't-amb' : 't-grn', t('mixOkOf', { dung: s.r, tong: s.n })]
+                  : ['t-gray', t(H.boQua(i) ? 'mixSkip' : 'mixSelf')]
+                : daVao(H.st(i))
+                  ? ['t-amb', t('mixDoing')]
+                  : null;
+              return (
+                <button key={i} className="mx-row" data-mix={i} onClick={() => H.toi(i)}>
+                  <span className="ico" style={{ background: m.tint, color: m.color }}>
+                    <Icon ve={m.icon} s={18} />
+                  </span>
+                  <span className="mx-t">
+                    <b>{b.title || m.name}</b>
+                    <small>{`${m.name} · ${b.qs ? b.qs.length + ' câu' : b.stages ? b.stages.length + ' câu nói' : 'Từ ' + b.min + ' từ'}`}</small>
+                  </span>
+                  {nhan ? <span className={'tag ' + nhan[0]}>{nhan[1]}</span> : null}
+                </button>
+              );
+            })}
+          </div>
+          {het ? null : (
+            <p className="muted mx-note">
+              <Icon ve="info" s={15} />
+              <span>{t('mixNote') + (tuCham ? ' ' + t('mixNoteOwn') : '')}</span>
+            </p>
+          )}
+          <div className="row mx-acts">
+            {het ? (
+              <>
+                {A.wbook && !(A.auth && A.auth.guest) ? <Html h={A.wbook.link('p', P.id)} /> : null}
+                <button className="btn b-o" data-mixall="" onClick={() => H.lamLaiHet()}>
+                  {t('mixRedoAll')}
+                </button>
+                <a className={'btn ' + (mua || (A.wbook && A.wbook.count('p', P.id)) ? 'b-o' : 'b-r')} href="#/luyen-tap">
+                  {t('mixOther')}
+                </a>
+                {mua ? (
+                  <button className="btn b-r" data-testbuy={EX}>
+                    {(t('testLockB') || 'Xem khóa {ky}').replace('{ky}', EX)}
+                  </button>
+                ) : null}
+              </>
+            ) : (
+              <button className="btn b-r" data-mix={ke} onClick={() => H.toi(ke)}>
+                {t(A.mixState(P).on ? 'mixGoPart' : 'mixStart', { phan: H.nhan(ke) }) + ' ›'}
+              </button>
+            )}
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
+function ChanPhan({ H }: { H: MayTongHop }) {
+  const k = H.ke();
+  return (
+    <div className="mk-foot mx-foot">
+      <button className="btn b-o" data-act="again" onClick={H.phan!.lamLai}>
+        {t('mixRedoPart')}
+      </button>
+      <button className="btn b-r" data-mix={k} onClick={() => H.toi(k)}>
+        {k < 0 ? t('mixEnd') : t('mixNext', { phan: H.nhan(k) }) + ' ›'}
+      </button>
+    </div>
+  );
+}
+export function TongHop({ H }: { H: MayTongHop }) {
+  const khung = useMay(H),
+    { at, phan, B } = H,
+    b = B[at];
+  return (
+    <div ref={khung.ref} className={phan ? 'mx-run' : 'lesson'}>
+      {phan ? (
+        <MotDe
+          key={H.luot}
+          M={phan}
+          phan={{
+            tren: (
+              <>
+                <Thanh H={H} />
+                <div className={'mx-h' + (b.passage || b.skill === 'writing' ? '' : ' mx-one')}>
+                  <h2>{`${t('mixPartNo', { n: at + 1, tong: B.length })} · ${b.title || H.tenKyNang(at)}`}</h2>
+                  {b.note ? <p className="muted">{b.note}</p> : null}
+                </div>
+              </>
+            ),
+            ketQua: (diem, noi) => (
+              <section className="card pad score rl-score">
+                <div>
+                  <div className="eyebrow">{H.tenKyNang(at)}</div>
+                  <div className="big">
+                    {diem.split('/')[0]}
+                    <small style={{ fontSize: 20, color: 'var(--mute)' }}>{'/' + diem.split('/')[1]}</small>
+                  </div>
+                  <Html h={noi} />
+                </div>
+              </section>
+            ),
+            chan: <ChanPhan H={H} />,
+          }}
+        />
+      ) : (
+        <>
+          <Thanh H={H} />
+          <DanhSachPhan H={H} />
+        </>
+      )}
+    </div>
+  );
+}

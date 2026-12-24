@@ -27,7 +27,7 @@
 | Chữ, luật | `settings.js`: `UI_TEXT.tv*`, `RULES.tvPass / tvOkSecs / tvNoSecs / tvBrSecs / tvLoop / tvCueSecs / tvBeat / tvBackSecs`, mẹo `kind:tvideo`; nhãn ô sửa ở `admin.js` |
 | Video bé giảng | `assets/toeic/be-*.mp4`, dựng từ kịch bản chữ `scripts/be-giang/kich-ban/*.txt`, xem mục "Bé giảng bài" |
 | Tranh Part 1 | `src/js/art-toeic.js` (thêm vào `A.art`, tên bắt đầu bằng `to`), dùng chung cho câu hỏi, video, đề thi thử |
-| Đề thi thử | dữ liệu `src/js/data/mock-toeic.js`, màn làm bài `src/js/views/mock-sets.js` (loại phần `sets`, `mock-a2.js` gọi vào), trang soạn `setsForm` trong `studio.js`, xem mục "Đề thi thử" |
+| Đề thi thử | dữ liệu `src/js/data/mock-toeic.js`, màn làm bài `next/man/thi-thu/BoCau.tsx` (loại phần `sets`), đánh số câu, tự phát, điểm ước lượng `src/js/views/mock-sets.js`, trang soạn `setsForm` trong `studio.js`, xem mục "Đề thi thử" |
 | Kiểm | `scripts/tvideo-test.js` (~30 giây, YouTube giả, học viên + trang soạn; smoke-test tự gọi) |
 
 ## Luật chạy video

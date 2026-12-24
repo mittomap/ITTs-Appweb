@@ -59,6 +59,12 @@ const doi = (n: Node, i: number): ReactNode => {
         delete p[k];
       }
   }
+  /* ô viết nhiều dòng: chữ trong chuỗi khác đi thì dựng ô mới, để nút chèn ý, nút làm lại đổi được cả ô đã gõ */
+  if (e.nodeName === 'TEXTAREA') {
+    p.defaultValue = e.textContent || '';
+    p.key = i + ':' + p.defaultValue;
+    return createElement('textarea', p);
+  }
   const con = [...e.childNodes].map(doi);
   return createElement(
     e.namespaceURI === 'http://www.w3.org/2000/svg' ? e.nodeName : e.nodeName.toLowerCase(),

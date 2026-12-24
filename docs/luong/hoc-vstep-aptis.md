@@ -13,13 +13,13 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | `#/lo-trinh` | `plan` | React `next/man/lo-trinh/LoTrinh.tsx`, thẻ và mảnh `manh.tsx`; lịch, số phút, Nhà tiên tri: `A.loTrinh` ở `views/plan.js` |
 | Chặng bắt đầu, chọn chặng rồi tốc độ, hộp Đổi chặng, tốc độ | | `start-stage.js` (`A.startOf`, `A.startNeed`, `A.startAsk`, `A.startPick`, `A.startGo`, `A.startFast`: chặng tốc độ Nhanh) |
 | Ghi âm, nghe lại bài Nói (Luyện tập, Thi thử) | | `ghi-am.js` (`A.ghi`); bản ghi chỉ nằm trong phiên, không gửi đi |
-| `#/luyen-tap`, `#/luyen-tap/<doc\|nghe\|viet\|noi\|core>/<đề>[/khong-bam-gio]` | `practice`, `exam` | `views/practice.js` |
-| `#/luyen-tap/tong-hop/<đề>` | `mix` | `views/mix.js` (mỗi phần chạy bằng `A.examRun` ở `practice.js`) |
+| `#/luyen-tap`, `#/luyen-tap/<doc\|nghe\|viet\|noi\|core>/<đề>[/khong-bam-gio]` | `practice`, `exam` | React `next/man/luyen-tap/` (`LuyenTap.tsx`, `MotDe.tsx`); bài làm dở, bài đã nộp: `views/practice.js` |
+| `#/luyen-tap/tong-hop/<đề>` | `exam` | React `next/man/luyen-tap/TongHop.tsx`, `mayTongHop.ts` (mỗi phần chạy như một đề một kỹ năng, `MotDe.tsx`); đề con, tình trạng đề: `views/mix.js` |
 | `#/luyen-tap/luyen-nhanh`, `/dang-cau/<dạng>`, `/bai-mentor/<mã>` | `drill` | `views/qbank.js` (cả `A.QTYPES` dạng câu) |
-| `#/luyen-tap/<kỹ năng>/<đề>/ket-qua` | `practice` (xem lại bài đã nộp) | `views/practice.js`, `A.lastResult` |
+| `#/luyen-tap/<kỹ năng>/<đề>/ket-qua` | `exam` (xem lại bài đã nộp) | `next/man/luyen-tap/MotDe.tsx`, `A.lastResult` ở `views/practice.js` |
 | Hàng thẻ nối ba sổ câu sai | `A.wrongTabs` | `views/hub.js` |
 | `#/luyen-tap/so-cau-sai`, `#/thi-thu/so-cau-sai` | `wbook` | `views/wbook.js` |
-| `#/thi-thu`, `#/thi-thu/<đề>` | `mocks`, `mock` | `views/mock.js` (đề nhiều phần A2, APTIS: `views/mock-a2.js`) |
+| `#/thi-thu`, `#/thi-thu/<đề>` | `mocks`, `mock` | React `next/man/thi-thu/` (`ThiThu.tsx`, `ThiVstep.tsx`; đề nhiều phần A2, APTIS: `ThiNhieuPhan.tsx`); đánh số câu, giờ: `views/mock.js`, `views/mock-a2.js` |
 | `#/module` | `more` | `next/man/module/ModuleKhac.tsx` (React) |
 | `#/module/tu-vung[/<topic>\|/so-tay]` | `vocab`, `vocabMine` | `next/man/module/TuVung.tsx`, `SoTayTu.tsx`; gom từ: `views/tools.js` |
 | `#/module/luyen-go[/<bài>]`, `/nghe-chep[/<bài>]` | `write` | `next/man/module/LuyenGo.tsx`; kho bài `A.copyTexts`: `views/tools.js` |
@@ -41,7 +41,7 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | Một câu mỗi màn (NGUYÊN TẮC CỨNG, docs/10 mục 57) | `lesson.js`: `siNow`, `keCau`, `ttCau`; `util.js`: `A.nhieuCau`, `A.soMan`, `A.manXong`, `A.sttMan`; kiểm `scripts/mot-cau-test.js` |
 | `qt-them.js` | 8 dạng thêm theo OLMS (`tn, lm, tb, lb, seq, mw, pic, rd`), cắm vào `qt.js` qua `A.qt.ext`, class `qx-`; soạn ở `src/admin/qt-them.js`; kiểm `scripts/qt-them-test.js`. Thêm dạng mới thì thêm vào file này |
 | `soan-noi.js` | Chỗ soạn bài trước khi nói (`A.sn`, class `sn-`) cho Luyện nói, Tả tranh, Luyện tập nói không Bộ đếm; link câu mẫu `#/cau-mau` (`A.views.demoQ`). Đặc tả: docs/13; kiểm `scripts/soan-noi-test.js` |
-| `data/mock-aptis-2.js`, loại phần `qt` trong `views/mock-a2.js` | Đề APTIS B1 số 2 và dạng câu khác trong Thi thử. Chấm từng phần: docs/02 mục 5d, hàm `A.qt.points`, `A.resPts`, `A.setPts`; kiểm `scripts/cham-diem-test.js` |
+| `data/mock-aptis-2.js`, loại phần `qt` (đánh số ở `views/mock-a2.js`, vẽ ở `TheQT` trong `next/man/thi-thu/ThiNhieuPhan.tsx`) | Đề APTIS B1 số 2 và dạng câu khác trong Thi thử. Chấm từng phần: docs/02 mục 5d, hàm `A.qt.points`, `A.resPts`, `A.setPts`; kiểm `scripts/cham-diem-test.js` |
 | `rl.js` | Bài Đọc / Nghe dùng chung (đoạn liên quan, thanh số câu, đánh dấu) |
 | `cuon.js` | Khung cuộn, cột đứng yên cao hơn màn hình: dấu báo còn chữ, giữ chỗ đang đọc (dùng chung app, admin) |
 | `pace.js`, `timing.js`, `examclock.js` | Đo nhịp học, nhận xét thời gian, đồng hồ thi chống gian lận |

@@ -74,12 +74,6 @@
     },
     /* Màn chờ trước khi chạy bộ đếm: đồng hồ chỉ chạy khi bấm Bắt đầu, Hủy thì quay lại không tính gì */
     RULE: '<li>Bạn không chỉnh giờ máy hay can thiệp vào bài làm nhé, vì kết quả sẽ ghi lại những thay đổi đó.</li>',
-    intro(o) {
-      return `<div class="exam" style="grid-template-columns:minmax(0,760px);justify-content:center"><div class="card pad stack mk-intro clk-intro">${A.cam ? A.cam('happy', 88) : ''}${o.tag || ''}<h2>${A.esc(o.title)}</h2>${o.sub ? `<p class="muted">${o.sub}</p>` : ''}
-        ${o.rows ? `<div class="mk-rows">${o.rows}</div>` : ''}
-        <ul class="mk-ul">${(o.rules || []).map((r) => `<li>${r}</li>`).join('')}${A.clk.RULE}</ul>
-        <div class="row clk-acts"><a class="btn b-o" href="${o.cancel}" data-noguard>Hủy</a><button class="btn b-r" data-act="${o.act || 'begin'}">${o.ok || 'Bắt đầu'}</button></div></div></div>`;
-    },
     /* Dòng cảnh báo trong trang kết quả */
     note(r) {
       if (!r) return '';

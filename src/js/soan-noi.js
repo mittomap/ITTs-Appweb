@@ -1,6 +1,6 @@
 /* =========================================================
    Soạn bài trước khi nói (A.sn, 22/12/2026): chỗ viết nằm ngay trên thanh ghi âm của mọi câu Nói tự luyện.
-   Dùng ở: Luyện nói, Tả tranh trong buổi học (views/lesson.js), phần Nói ở Luyện tập không bấm giờ và đề Tổng hợp (views/practice.js).
+   Dùng ở: Luyện nói, Tả tranh trong buổi học (views/lesson.js), phần Nói ở Luyện tập không bấm giờ và đề Tổng hợp (next/man/luyen-tap/MotDe.tsx).
    Không dùng ở: Thi thử, Luyện tập có Bộ đếm (giữ như đi thi), Đọc đoạn văn / Đọc to / Shadowing (đã có sẵn chữ để đọc).
    Đặc tả cho dev OLMS: docs/13-soan-bai-truoc-khi-noi.md.
 

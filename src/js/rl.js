@@ -101,6 +101,7 @@
   /* Thẻ câu hỏi: thêm vào thẻ article. list = đoạn liên quan (null: không gợi ý) */
   rl.q = (key, i, list) => `data-rlq="${i}"${list ? ` data-rlp="${list.join(',')}"` : ''} tabindex="-1"`;
   rl.start = (key, tab) => { if (!ST[key]) st(key).tab = tab; }; /* thẻ mở đầu trên điện thoại (bài giảng: đọc trước) */
+  rl.dang = (key) => st(key).tab; /* điện thoại đang ở thẻ nào: 'p' bài đọc, 'q' câu hỏi */
   rl.on = (key, i) => String(st(key).q) === String(i);
   rl.cur = (key, i) => (String(st(key).q) === String(i) ? ' rl-cur' : '');
   rl.chip = (list, paras) => (list == null ? '' : `<button type="button" class="rl-chip" data-rlgo title="Xem ${esc(rl.label(list, paras).replace(/^(Đoạn|Cả)/, (x) => x.toLowerCase()))} trong bài đọc">${icon.read(14)} ${esc(rl.label(list, paras))}</button>`);
@@ -142,7 +143,7 @@
     const s = st(wrap.dataset.rlwrap);
     wrap.querySelectorAll('[data-rlpass] [data-para]').forEach((p) => p.classList.toggle('rl-hi', s.p.includes(+p.dataset.para)));
     wrap.querySelectorAll('[data-rlq]').forEach((el) => el.classList.toggle('rl-cur', String(s.q) === el.dataset.rlq));
-    wrap.querySelectorAll('mark[data-evn]').forEach((m) => m.classList.toggle('on', m.dataset.evn.split(' ').includes(String(s.q))));
+    wrap.querySelectorAll('mark[data-evn]:not([data-evn="null"])').forEach((m) => m.classList.toggle('on', m.dataset.evn.split(' ').includes(String(s.q))));
   }
   function scrollPass(wrap, smooth) {
     const s = st(wrap.dataset.rlwrap), p = s.p.length && wrap.querySelector(`[data-rlpass] [data-para="${s.p[0]}"]`); if (!p) return;
@@ -165,6 +166,7 @@
     st(wrap.dataset.rlwrap).tab = t; wrap.dataset.rlt = t;
     wrap.querySelectorAll('[data-rltab]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.rltab === t));
   }
+  rl.veCau = (wrap) => { if (wrap && st(wrap.dataset.rlwrap).tab === 'p') setTab(wrap, 'q'); }; /* nộp xong: điểm nằm ở thẻ Câu hỏi, điện thoại đang mở Bài đọc thì lật sang */
   /* Điện thoại đang ở thẻ Câu hỏi: nút "Xem trong bài" phải mở thẻ Bài đọc rồi mới cuộn tới câu chứa đáp án; nhớ chỗ đang đứng để quay lại */
   rl.moBai = (wrap, y) => { if (!wrap || !mobile(wrap)) return; st(wrap.dataset.rlwrap).y = y; setTab(wrap, 'p'); };
   rl.jump = (wrap, i) => {
@@ -183,6 +185,7 @@
   ['scroll', 'resize'].forEach((ev) => addEventListener(ev, () => { if (!raf) raf = requestAnimationFrame(topVar); }, { passive: true }));
   addEventListener('hashchange', () => setTimeout(topVar, 60)); setTimeout(topVar, 300);
   document.addEventListener('focusin', (e) => { const el = e.target.closest && e.target.closest('[data-rlq]'); if (el) pick(el); });
+  /* Nghe trước mọi chỗ khác (capture): màn làm bài vẽ lại xong thì nút vừa bấm có thể không còn trên trang */
   document.addEventListener('click', (e) => {
     const t = e.target.closest && e.target.closest('[data-rltab],[data-rlgo],[data-rlnav],[data-rlq]'); if (!t) return;
     const wrap = t.closest('[data-rlwrap]'); if (!wrap) return;
@@ -191,5 +194,5 @@
     if (t.dataset.rlnav != null) { rl.jump(wrap, t.dataset.rlnav); return; }
     if (t.dataset.rlgo != null) { const q = t.closest('[data-rlq]'); if (q) pick(q); if (mobile(wrap)) { const s = st(wrap.dataset.rlwrap); s.y = scrollY; setTab(wrap, 'p'); } scrollPass(wrap, true); return; }
     pick(t);
-  });
+  }, true);
 })(window.App);

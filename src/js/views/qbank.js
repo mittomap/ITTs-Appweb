@@ -99,31 +99,12 @@
   /* Độ khó: một mức duy nhất, kèm trình độ tương đương (lấy mức cao của khoảng) */
   A.DIFFS = [['d1', 'Cơ bản'], ['d2', 'Trung bình'], ['d3', 'Nâng cao']];
   A.diff = (level) => { const top = String(level || '').split(/[–-]/).pop().trim(), n = /^\d+$/.test(top) ? (+top >= 750 ? 3 : +top >= 650 ? 2 : 1) /* TOEIC tính bằng điểm */ : /C/.test(top) ? 3 : top === 'B2' ? 2 : 1; return { n, key: 'd' + n, name: A.DIFFS[n - 1][1], cefr: top }; };
-  /* Thẻ đề dùng chung cho Luyện tập, Tổng hợp, Thi thử (anh 22/12/2026: "thiết kế thiếu cân đối quá"; docs/10 mục 9).
-     Hàng 1: biểu tượng + loại đề, bên phải chỉ có trạng thái (đang làm, điểm cao nhất); tiêu đề; mô tả; một dòng số liệu; một nút.
-     o = { cls, attr, ico, kind, st: 'on' | 'ok' | '', stTx, title, desc, facts: [], link, foot }. Mọi chữ là chữ thường, thẻ tự thoát HTML; ico, link, foot là HTML. */
-  A.testCard = (o) => `<article class="test-card${o.cls ? ' ' + o.cls : ''}"${o.attr || ''}><div class="tc-top">${o.ico}<span class="tc-kind">${esc(o.kind)}</span>${o.id && A.nguonDe ? A.nguonDe(o.id) : ''}${o.stTx ? `<span class="tc-st ${o.st}">${esc(o.stTx)}</span>` : ''}</div><h3 title="${esc(o.title)}">${esc(o.title)}</h3>${o.desc ? `<p title="${esc(o.desc)}">${esc(o.desc)}</p>` : ''}<div class="tc-facts">${o.facts.filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join('')}${o.link || ''}</div>${o.foot}</article>`;
+  /* Chữ trên thẻ đề (next/man/luyen-tap/the-de.tsx) */
   A.testKinds = (ks) => { const n = ks.filter((k) => k !== 'core').length, c = ks.includes('core') ? 'Core, ' : ''; return n > 3 || ks.length > 4 ? c + A.uiTx('tcSkills', { n }) : ks.map((k) => A.skMeta(k).name).join(', '); };
-  A.testSeen = (id) => { const r = A.lastResult && A.url.result && A.lastResult(id); return r ? `<a class="tc-see" href="${esc(A.url.result(id))}">${esc(A.uiTx('tcView'))}</a>` : ''; }; /* xem lại bài đã nộp */
   A.testBest = (b) => (b >= 0 ? A.uiTx('tcBest', { diem: b.toFixed(1).replace(/\.0$/, '').replace('.', ',') }) : '');
   A.diffTag = (level) => { const d = A.diff(level); return `<span class="dif ${d.key}"><b>${d.name}</b>${d.cefr ? `<small>≈ ${esc(d.cefr)}</small>` : ''}</span>`; };
   /* Hàng chọn độ khó bên trong module: chỉ hiện các mức có bài */
   A.diffOk = (cur, level) => cur === 'all' || A.diff(level).key === cur;
-
-  /* Từ vựng trong bài: nghe + lưu vào sổ tay */
-  A.vocabChips = (T) => {
-    const V = T.passage && T.passage.vocab; if (!V) return '';
-    const pv = ST().pvocab;
-    return `<section class="card pad stack"><b>Từ vựng đáng nhớ trong bài</b><div class="pv-list">${V.map((w) => `<span class="pv${pv[w[0]] ? ' on' : ''}"><button class="pv-say" data-pvsay="${esc(w[0])}" aria-label="Nghe ${esc(w[0])}">${icon.ear(14)}</button><b>${esc(w[0])}</b><small>${esc(w[1])}</small><button class="pv-add" data-pvadd="${esc(w[0])}" data-pvm="${esc(w[1])}" data-pvt="${esc(T.title)}" aria-pressed="${!!pv[w[0]]}" aria-label="${pv[w[0]] ? 'Đã lưu' : 'Lưu vào sổ tay'}: ${esc(w[0])}">${pv[w[0]] ? icon.check(14) : '＋'}</button></span>`).join('')}</div><small class="muted">Từ đã lưu nằm trong Sổ tay của tôi.</small></section>`;
-  };
-  document.addEventListener('click', (e) => {
-    const s = e.target.closest && e.target.closest('[data-pvsay]'); if (s) { e.stopPropagation(); A.tts.play(s.dataset.pvsay); return; }
-    const b = e.target.closest && e.target.closest('[data-pvadd]'); if (!b) return;
-    e.stopPropagation(); const P = ST().pvocab, w = b.dataset.pvadd;
-    if (P[w]) delete P[w]; else { P[w] = [b.dataset.pvm, b.dataset.pvt]; A.toast('Đã lưu "' + w + '" vào sổ tay'); }
-    store.save(); const on = !!P[w];
-    b.setAttribute('aria-pressed', on); b.innerHTML = on ? icon.check(14) : '＋'; b.closest('.pv').classList.toggle('on', on);
-  }, true);
 
   /* Kết quả theo dạng câu của một bài */
   A.typeBreak = (T, picks) => {
