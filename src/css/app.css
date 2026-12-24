@@ -5214,7 +5214,7 @@ button.sp-o{cursor:pointer}
 .kc-w{margin:0;color:var(--ink2);display:none}.kc-sp{display:block;font-weight:600;color:var(--ink);margin-bottom:2px}
 .kc-ch{display:flex;align-items:center;justify-content:space-between;gap:10px 16px}.kc-ch p{margin:0;color:var(--ink2)}.kc-ch .btn{flex:none}
 @media (max-width:1100px){.kc-s .sp-o .tag,.sp-o .kc-c{display:none}.kc-s .sp-o{padding-bottom:16px}.kc-w{display:block}.kc-s .sp-o.mo:after{content:'';position:absolute;left:14px;right:14px;bottom:6px;height:3px;border-radius:3px;background:var(--ac)}}
-@media (max-width:760px){.ch-h .sp-o .tag{display:none}.kc-s .sp-o{padding-bottom:12px}.kc-s .sp-o.mo:after{left:10px;right:10px;bottom:5px}.sp-g{gap:6px;padding:0 10px 12px}.sp-o{min-height:62px;padding:8px 10px 12px}.sp-o b{font-size:14.5px}.sp-o .w,.sp-o .d{display:none}.sp-o .n{display:inline}.kc-ch{flex-direction:column;align-items:stretch}}
+@media (max-width:760px){.ch-h .sp-o .tag{display:none}.kc-s .sp-o{padding-bottom:12px}.kc-s .sp-o.mo:after{left:7px;right:7px;bottom:5px}.sp-g{gap:6px;padding:0 10px 12px}.sp-o{min-height:62px;padding:8px 7px 12px}.sp-o b{font-size:clamp(12px,3.4vw,14.5px)}.sp-o .w,.sp-o .d{display:none}.sp-o .n{display:inline}.kc-ch{flex-direction:column;align-items:stretch}}
 /* Chọn chặng rồi chọn tốc độ trong một màn (views: startAsk, startPick) */
 .ch-h{display:flex;flex-direction:column;gap:10px}.ch-h .sp-g{padding:0}
 .ch-b{margin:0;display:flex;align-items:center;gap:8px;font-weight:700}.ch-b i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--soft2);font-size:13px}
@@ -5228,7 +5228,7 @@ button.sp-o{cursor:pointer}
 .ch-ok{display:flex;margin-top:6px}.ch-ok .btn{min-width:min(100%,320px)}
 @media (max-width:760px){.ch-g,.ch-h .sp-g{grid-template-columns:1fr;gap:8px}.ch-h .sp-o{padding:10px 14px}.ch-h .sp-o .w,.ch-h .sp-o .d{display:inline}.ch-h .sp-o .n{display:none}.ch-h .sp-o b{font-size:16px}.ch-ok .btn{width:100%}}
 .stg-b .ses:not(.here) .ses-h .k{color:var(--mute)}
-.sp-g.stg-sp{gap:6px;padding:8px 10px 4px}.stg-sp .sp-o{min-height:52px;padding:7px 8px 10px;border-radius:11px}.stg-sp .sp-o b{font-size:13.5px}.stg-sp .sp-o small{font-size:12px}.stg-sp .sp-o.mo:after{content:'';position:absolute;left:8px;right:8px;bottom:4px;height:3px;border-radius:3px;background:var(--ac)}
+.sp-g.stg-sp{gap:6px;padding:8px 10px 4px}.stg-sp .sp-o{min-height:52px;padding:7px 6px 10px;border-radius:11px}.stg-sp .sp-o b{font-size:12px}.stg-sp .sp-o small{font-size:12px}.stg-sp .sp-o.mo:after{content:'';position:absolute;left:6px;right:6px;bottom:4px;height:3px;border-radius:3px;background:var(--ac)}
 .stg-l i{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);background:var(--card);display:grid;place-items:center;flex:none}
 /* Khóa học của bạn (trang Khóa học): mỗi khóa một thẻ bấm được, ô màu theo kỳ thi */
 .kh{display:flex;flex-direction:column;gap:10px}.kh h2{font-size:19px;line-height:1.3}
