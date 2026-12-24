@@ -93,7 +93,7 @@ let fail = 0; const check = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') +
     await p.evaluate(() => { const s = App.store.get(); s.lastLesson = App.sessionsOf('vstep-b1')[0].id; App.store.save(); }); check(await p.evaluate(() => App.myCourse()) === 'vstep-b2', 'mở thử một buổi chặng khác: chặng đang học không đổi theo');
     await dung({ thang: 12, ngay: 300 }); await p.evaluate(() => { const s = App.store.get(); s.plan = Object.assign({ mins: 60 }, s.plan, { mins: 60, day: App.dayKey(new Date(Date.now() - 20 * 864e5)), tasks: ['s:' + App.sessionsOf('vstep-a2')[0].id], tick: {} }); s.activity = { [App.dayKey(new Date(Date.now() - 20 * 864e5))]: 20 }; App.store.save(); }); await di(p, '#/lo-trinh'); check(/nghỉ 19 ngày/.test(await p.innerText('#view')), 'học lần cuối 20 ngày trước: báo nghỉ 19 ngày');
     /* Học viên có nhiều dữ liệu nhịp học: trang Lộ trình không được đứng máy (từng mất hơn 5 giây) */
-    const q = await box({ who: 'admin' }); await di(q, '#/'); const ms = await q.evaluate(() => { const t0 = performance.now(); App.views.plan().html(); return Math.round(performance.now() - t0); }); check(ms < 1500, 'học viên mẫu: vẽ Lộ trình dưới 1,5 giây', ms);
+    const q = await box({ who: 'admin' }); await di(q, '#/lo-trinh'); const ms = await q.evaluate(() => { const t0 = performance.now(); App.rerenderView(); return Math.round(performance.now() - t0); }); check(ms < 1500, 'học viên mẫu: vẽ Lộ trình dưới 1,5 giây', ms);
   };
   /* Bấm Lưu trong admin: chữ mặc định nào cũng phải giữ nguyên, không nhảy sang chữ của ô khác */
   /* Người dùng thử 22/12/2026: xem trước buổi sau không đổi buổi đang học; Sổ câu sai đếm theo câu; Luyện nhanh không đưa câu quá sức, tải lại không mất lượt; Khóa học mở Mục tiêu của tôi */

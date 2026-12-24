@@ -16,7 +16,7 @@ for f in $(grep -rlE '^(<<<<<<<|>>>>>>>)' dist 2>/dev/null); do
 done
 V=$(date +%s)
 ESB=${ESBUILD:-"npx --yes esbuild@0.28.2"}
-node next/scripts/goi-man.mjs # màn viết bằng React (next/man) gói thành src/js/man-react.js
+node next/scripts/goi-man.mjs # màn viết bằng React (next/man) gói thành src/js/man-react.js, man-sau.js
 node scripts/kiem-the-script.js # gộp main làm rơi thẻ <script> thì thêm lại (admin.html) hoặc dừng (dev.html)
 sed -i -E "s/\?v=[0-9]+/?v=$V/g" dev.html admin.html src/js/app.js
 sed -i -E "s#dist/app(-[0-9]+)?\.(js|css)#dist/app-$V.\2#g" admin.html
@@ -29,7 +29,7 @@ grep -q 'dist/app-[0-9]*\.js[^"]*" onerror' admin.html || sed -i -E 's#(<script 
 rm -f dist/app.js dist/app.css
 KEEP_AFTER=$((V - 3600))
 KEEP_LAST=$(ls dist/app-*.js 2>/dev/null | sed -E 's#.*app-([0-9]+)\.js#\1#' | sort -n | tail -n 12 | tr '\n' ' ')
-for f in dist/app-*.js dist/app-*.css dist/hv-*.js dist/hoc-*.js dist/sau-*.js dist/de-*.js dist/react-*.js dist/admin-*.js dist/bai-*.js; do
+for f in dist/app-*.js dist/app-*.css dist/hv-*.js dist/hoc-*.js dist/sau-*.js dist/de-*.js dist/react-*.js dist/man-*.js dist/admin-*.js dist/bai-*.js; do
   [ -e "$f" ] || continue
   n=$(basename "$f"); n=${n%%.*}; n=${n##*-} # số phiên bản đứng cuối tên file
   case "$n" in *[!0-9]*|'') continue;; esac
@@ -47,7 +47,7 @@ $ESB dist/app.src.js --minify --target=es2019 --legal-comments=none --log-overri
 # Trang quản trị vẫn dùng dist/app-<V>.js (đủ nội dung).
 GOI_TMP=$(mktemp -d)
 NAMES=$(node scripts/chia-goi.js "$GOI_TMP")
-GOI=$(node -e 'const [v,...n]=process.argv.slice(1),o={};n.forEach((x)=>{const [k,f]=x.split("=");o[k]="dist/"+f+"-"+v+".js?v="+v});console.log(JSON.stringify(o))' $V hoc=hoc sau=sau de=de react=react $NAMES)
+GOI=$(node -e 'const [v,...n]=process.argv.slice(1),o={};n.forEach((x)=>{const [k,f]=x.split("=");o[k]="dist/"+f+"-"+v+".js?v="+v});console.log(JSON.stringify(o))' $V hoc=hoc sau=sau de=de react=react man=man $NAMES)
 printf '%s' "$GOI" > dist/goi.json
 { printf 'window.ITTS_GOI = %s;\n' "$GOI"; cat "$GOI_TMP/hv.src.js"; } > "$GOI_TMP/hv2" && mv "$GOI_TMP/hv2" "$GOI_TMP/hv.src.js"
 for f in "$GOI_TMP"/*.src.js; do
@@ -64,10 +64,10 @@ node scripts/trang-tinh.js
 # Màn mở đầu có sẵn trong index.html: chụp lại từ app vừa dựng, khác bản cũ thì ghi lại trang (không có Playwright thì giữ bản đã lưu)
 [ "$(node scripts/man-dau.js)" = "đổi" ] && node scripts/trang-goi.js $V && node scripts/trang-tinh.js || true
 rm dist/goi.json
-echo "build $V: $(wc -c < dist/hv-$V.js) B js học viên (+ $(cat dist/hoc-$V.js dist/sau-$V.js dist/de-$V.js dist/react-$V.js dist/bai-*-$V.js | wc -c) B tải sau), $(wc -c < dist/app-$V.js) B js admin, $(wc -c < dist/app-$V.css) B css"
+echo "build $V: $(wc -c < dist/hv-$V.js) B js học viên (+ $(cat dist/hoc-$V.js dist/sau-$V.js dist/de-$V.js dist/react-$V.js dist/man-$V.js dist/bai-*-$V.js | wc -c) B tải sau), $(wc -c < dist/app-$V.js) B js admin, $(wc -c < dist/app-$V.css) B css"
 # Đưa ngay file đóng gói mới vào git (16/12/2026: một lần đẩy chỉ commit các trang HTML mà quên dist/,
 # trang thật trỏ tới file không có trên GitHub, admin hiện "Trang quản trị chưa mở được").
 # smoke-test.js kiểm lại: mọi file trang HTML trỏ tới phải nằm trong git.
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  git add -A dist/ 2>/dev/null; git add dist/app-$V.js dist/app-$V.css index.html admin.html mentor.html dev.html version.json 404.html huong-dan/index.html $(node -p "require('./dist/trang-tinh.json').join(' ')") src/man-dau.html src/js/app.js src/js/react-nen.js src/js/man-react.js 2>/dev/null || true
+  git add -A dist/ 2>/dev/null; git add dist/app-$V.js dist/app-$V.css index.html admin.html mentor.html dev.html version.json 404.html huong-dan/index.html $(node -p "require('./dist/trang-tinh.json').join(' ')") src/man-dau.html src/js/app.js src/js/react-nen.js src/js/man-react.js src/js/man-sau.js 2>/dev/null || true
 fi

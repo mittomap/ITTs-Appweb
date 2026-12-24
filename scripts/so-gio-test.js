@@ -17,7 +17,10 @@ let bad = 0; const check = (ok, t, x) => { if (!ok) { bad++; console.log('LỖI 
     const x = await pg.evaluate(async ([cid, mins]) => {
       const A = App, st = A.store.get(), c = A.findCourse(cid), d = new Date(); d.setDate(d.getDate() + 330);
       st.ownedCourses = [cid]; A.account(); st.account.items = [{ name: 'Khóa', cid, kind: 'Khóa học', at: Date.now(), months: 12, price: 1, paid: 1 }]; st.course = cid; A.COURSES.forEach((k) => { k.owned = k.id === cid; });
-      st.profile.examDate = A.dayKey(d); st.plan = { mins }; A.store.save(); const v = A.views.plan(), h = document.createElement('div'); h.innerHTML = v.html();
+      st.profile.examDate = A.dayKey(d); st.plan = { mins }; A.store.save(); let h; const xem = () => (h = document.querySelector('#view')).querySelector('.pl-day');
+      if (A.loc.hash === '#/lo-trinh') A.rerenderView(); else A.loc.hash = '#/lo-trinh';
+      for (let k = 0; k < 100 && !xem(); k++) await new Promise((r) => setTimeout(r, 50));
+      await new Promise((r) => setTimeout(r, 100)); xem();
       const G = A.GOAL, wd = st.plan.wd.length, btn = [...h.querySelectorAll('.pl-day')].filter((e) => !/Thi thử/.test(e.textContent)) /* một phần thi thử dài 75 đến 100 phút, không cắt nhỏ */.map((e) => e.querySelector('.pl-dh small').textContent), toM = (t) => (+(t.match(/(\d+) giờ/) || [])[1] || 0) * 60 + (+(t.match(/(\d+) phút/) || [])[1] || 0);
       const ph = [...h.querySelectorAll('.pl-ph .ph0 small')].map((e) => e.textContent)[0] || '', m = ph.match(/(\d\d)\/(\d\d) – \S+ (\d\d)\/(\d\d)/); let wk = 0;
       if (m) { const y = new Date().getFullYear(), a = new Date(y, m[2] - 1, m[1]); let b = new Date(y, m[4] - 1, m[3]); if (b < a) b = new Date(y + 1, m[4] - 1, m[3]); wk = (b - a) / 6048e5; }
@@ -29,7 +32,7 @@ let bad = 0; const check = (ok, t, x) => { if (!ok) { bad++; console.log('LỖI 
   }
   /* 3) Chữ trên trang chặng: số tuần là số của tư vấn, số phần là số thật */
   for (const cid of ['vstep-b1', 'aptis-b1']) {
-    const x = await pg.evaluate((cid) => { const A = App, c = A.findCourse(cid); c.owned = false; const h = document.createElement('div'); h.innerHTML = A.courseDetail(c); return { t: h.querySelector('.cd-facts b').textContent, w: A.goalLegWeeks(cid, A.myHpd()), p: A.partsTx(c), n: A.sessionsOf(cid).map((s) => s.parts.length) }; }, cid);
+    const x = await pg.evaluate(async (cid) => { const A = App, c = A.findCourse(cid); c.owned = false; A.loc.hash = '#/khoa-hoc/' + cid; const b = () => document.querySelector(`#view [data-ckid="${cid}"] .cd-facts b`); for (let k = 0; k < 100 && !b(); k++) { const i = document.querySelector(`#view [data-ckinfo="${cid}"][aria-expanded=false]`); if (i) i.click(); await new Promise((r) => setTimeout(r, 50)); } return { t: b().textContent, w: A.goalLegWeeks(cid, A.myHpd()), p: A.partsTx(c), n: A.sessionsOf(cid).map((s) => s.parts.length) }; }, cid);
     check(x.t.includes(x.w + ' tuần'), cid + ': trang chặng ghi đúng số tuần của tư vấn', x.t); check(x.p.includes(String(Math.min(...x.n))) && x.p.includes(String(Math.max(...x.n))), cid + ': số phần mỗi buổi là số thật', x.p);
   }
   check(!er.length, 'không lỗi JS', er); await br.close(); console.log(bad ? `\n${bad} lỗi` : '\nSố giờ khớp giữa các màn.'); process.exit(bad ? 1 : 0);

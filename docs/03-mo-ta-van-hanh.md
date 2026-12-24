@@ -65,12 +65,13 @@ Script làm:
    | `hv-<V>.js` | Khung app, Trang chủ, trang khách, Khóa học, giỏ hàng; khung bài học (tên, số trang, loại trang), khung đề (thông tin trên thẻ) | Ngay |
    | `hoc-<V>.js` | Mã học một bài, video tương tác | Ngay sau trang đầu, hoặc khi mở link bài học |
    | `sau-<V>.js` | Mã Luyện tập, Thi thử, Hỏi Mentor, Sổ tay, trợ lý bé... | Sau `hoc` |
-   | `react-<V>.js` | React và các màn viết bằng React (`next/man/`) | Sau `sau`, hoặc khi mở màn cần tới |
+   | `man-<V>.js` | Các màn viết bằng React khác (`next/man/sau.ts`: Module khác, Tiến độ, Sổ câu sai, Hồ sơ, Đăng ký thi), chạy sau `react` | Tải ngầm sau `react`, hoặc khi mở màn cần tới |
+   | `react-<V>.js` | React, Trang chủ, Khóa học, trang khóa, Lộ trình (`next/man/index.ts`) | Đã đăng nhập mà mở Trang chủ, Khóa học, Lộ trình...: nạp ngay từ đầu. Khách: tải ngầm sau `sau`, hoặc khi mở trang khóa |
    | `bai-<khóa>-<V>.js` | Nội dung bài học của một khóa | Khóa đang học (khách: khóa học thử) tải ngầm; khóa khác khi mở, hoặc tải ngầm nếu mạng 4G |
    | `de-<V>.js` | Câu hỏi đề luyện, đề thi thử | Tải ngầm sau khóa đang học, hoặc khi mở Luyện tập, Thi thử |
    | `admin-<V>.js` | Mã trang quản trị đã nén, chỉ `mentor.html` dùng | |
 
-   Trang nào cần gói nào: `A.goiCan` trong `src/js/sessionsload.js`. Thiếu gói thì hiện màn chờ "Đang mở bài học…" rồi tự vẽ, mất mạng thì có nút Thử lại (chữ ở `UI_TEXT.lessonLoading`, `lessonLoadFail`, `lessonLoadRetry`). Bản admin đã xuất bản và bản nháp vẫn đè lên nội dung tải sau (`A.contentLate`, `A.draftJoin` trong `content.js`). `dev.html`, `admin.html` nạp đủ ngay, không chia gói.
+   Trang nào cần gói nào: `A.goiCan` trong `src/js/sessionsload.js`. Thiếu gói thì hiện màn chờ "Đang mở bài học…" rồi tự vẽ, mất mạng thì có nút Thử lại (chữ ở `UI_TEXT.lessonLoading`, `lessonLoadFail`, `lessonLoadRetry`; trang chỉ chờ mã màn hình, như Trang chủ, thì dùng `pageLoading`, `pageLoadFail`). Bản admin đã xuất bản và bản nháp vẫn đè lên nội dung tải sau (`A.contentLate`, `A.draftJoin` trong `content.js`). `dev.html`, `admin.html` nạp đủ ngay, không chia gói.
    **Thêm file JS:** mặc định vào gói đầu. Trang ít mở, file nặng thì kể tên trong `SAU` hoặc `HOC` của `chia-goi.js`, rồi chạy `node scripts/goi-test.js` (so từng trang với `dev.html`, thử mất mạng, bản nháp). Đo tốc độ: `node scripts/toc-do.js`.
 3. `scripts/trang-goi.js` sinh `index.html` từ `dev.html`, `mentor.html` từ `admin.html` (mỗi thẻ script có `onerror` tự tải lại một lần nếu file đóng gói không tồn tại). `index.html` kèm sẵn HTML màn mở đầu của khách (`src/man-dau.html`, `scripts/man-dau.js` chụp từ app vừa dựng; máy không có Playwright thì giữ bản đã lưu): khách thấy chữ và nút ngay, bấm sớm thì app tới sẽ bấm giúp. Khách, link `#/` mới dùng màn này.
 4. Ghi `version.json`.

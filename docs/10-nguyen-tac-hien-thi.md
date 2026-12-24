@@ -534,7 +534,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Không đặt chỗ chọn ở góc phải** của tiêu đề, của thẻ. Màn rộng, người ta đọc từ trái, không nhìn tới.
 - **Bấm là thấy đổi trong màn.** Phần đổi nằm quá dưới thì kéo nó lên gần chỗ chọn, đừng tự cuộn trang.
 - **Mở đầu trang học viên** dùng `A.hz({...})` (`util.js`, CSS `.hz`): một câu nói việc tiếp theo của chính người đó, một nút chính, bé đứng bên phải. Trang mà nội dung là danh sách để bấm ngay thì không cần, dùng `A.pageHead`. Mỗi trang chỉ một trong hai.
-- **Con đường đã đi, còn đi** dùng `A.hzRoad`; các bước trong một bài dùng `A.hzSteps`. Bấm vào chặng là mở đúng bài đó.
+- **Con đường đã đi, còn đi** dùng `DuongTo`; các bước trong một bài dùng `DuongNho` (`next/man/nen/duong.tsx`). Bấm vào chặng là mở đúng bài đó.
 - Cùng hệ hình ảnh với khách (mục 49): nút chính đặc màu có bóng dưới, nền giấy ấm, quầng màu của bé, chữ to ít bậc.
 - **Trong admin:** việc cần làm và danh sách đứng đầu, phần kỹ thuật (máy chủ, mã, link) gập ở cuối. Cột đầu của bảng là tên người đọc hiểu, mã để cột cuối.
 - Kiểm bằng `node scripts/bo-cuc.js` và người chấm chỉ nhìn ảnh (docs/14 mục 4).

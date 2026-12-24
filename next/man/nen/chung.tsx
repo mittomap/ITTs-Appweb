@@ -43,24 +43,36 @@ export function DauTrang({
     </section>
   );
 }
-/* Khối mở đầu có bé lớn (A.hz). giua: đường bài học, bậc thang...; nut: nút chính và nút phụ */
+/* Khối mở đầu có bé lớn (A.hz). giua: đường bài học, vòng %...; nut: nút chính và nút phụ; hinh: thay bé (bậc thang); noi: lời bé; rong: phần chạy hết bề ngang khối */
 export function MoDau({
-  mood,
+  mood = 'happy',
   tren,
   ten,
   phu,
   giua,
   nut,
+  hinh,
+  noi,
+  rong,
+  cls,
+  tour,
+  tourBe,
 }: {
-  mood: string;
+  mood?: string;
   tren?: ReactNode;
   ten: ReactNode;
   phu?: ReactNode;
   giua?: ReactNode;
   nut?: ReactNode;
+  hinh?: ReactNode;
+  noi?: ReactNode;
+  rong?: ReactNode;
+  cls?: string;
+  tour?: string;
+  tourBe?: string;
 }) {
   return (
-    <section className="hz">
+    <section className={'hz' + (cls ? ' ' + cls : '')} data-tour-at={tour}>
       <div className="hz-tx">
         {tren ? <div className="hz-k">{typeof tren === 'string' ? <span>{tren}</span> : tren}</div> : null}
         <h2 className="hz-t">{ten}</h2>
@@ -68,24 +80,33 @@ export function MoDau({
         {giua}
         {nut ? <div className="hz-a">{nut}</div> : null}
       </div>
-      <div className="hz-be">
-        <Be mood={mood} s={180} />
+      <div className="hz-be" data-tour-at={tourBe}>
+        {noi ? <p className="hz-say">{noi}</p> : null}
+        {hinh || <Be mood={mood} s={180} />}
       </div>
+      {rong}
     </section>
   );
 }
+export const TenBe = () => (
+  <b data-bname="" style={kieu({ '--bc': A.buddyInfo().color })}>
+    {A.bName()}
+  </b>
+);
+/* Một câu bé nói (A.line) */
+export const CauBe = ({ kieu: k, hat = 0, n }: { kieu: string; hat?: number; n?: number }) => (
+  <span data-line={k} data-seed={hat} data-n={n}>
+    {A.lineText(k, hat, n)}
+  </span>
+);
 /* Lời của bé: đổi bé hay đổi tên là đổi chữ ngay (buddy.js tìm theo data-line, data-bname) */
 export function LoiBe({ kieu: k, hat = 0 }: { kieu: string; hat?: number }) {
   useDuLieu();
   return (
     <>
-      <b data-bname="" style={kieu({ '--bc': A.buddyInfo().color })}>
-        {A.bName()}
-      </b>
+      <TenBe />
       {': '}
-      <span data-line={k} data-seed={hat}>
-        {A.lineText(k, hat)}
-      </span>
+      <CauBe kieu={k} hat={hat} />
     </>
   );
 }

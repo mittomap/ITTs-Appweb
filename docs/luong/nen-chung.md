@@ -39,8 +39,8 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `login.js` | Hộp Đăng nhập / Tạo tài khoản (`A.loginDlg`), trang cần đăng nhập (`A.loginWall`), khách làm thử (`A.guestCan`) |
 | `app.js` | Định tuyến theo khóa `#/...` (bảng route ở đầu file = nguồn đúng nhất cho URL), khung app, vẽ lại trang |
 | `routes.js` | Tạo link `A.url.*`, đọc link, đổi link cũ → mới |
-| `util.js` | `A.icon` (bộ line icon), `A.pageHead` (khối đầu trang), `A.hz`, `A.hzStair` (khối mở đầu lớn, con đường, các bước; docs/10 mục 50), linh vật, đọc to |
-| `duong-buoi.js` | Đường bài học: `A.hzRoad` (thẻ khóa, mở ra thu lại), `A.hzSteps` (đường nhỏ), khung thông tin bài `.rd-tip` |
+| `util.js` | `A.icon` (bộ line icon), `A.pageHead` (khối đầu trang), `A.hz`, khối mở đầu lớn (màn React dùng `MoDau` ở `next/man/nen/chung.tsx`; docs/10 mục 50), linh vật, đọc to |
+| `duong-buoi.js` | Khung thông tin bài `.rd-tip` khi rê, chạm, dùng bàn phím trên đường bài học. Đường vẽ bằng React ở `next/man/nen/duong.tsx`: `DuongTo` (thẻ khóa, mở ra thu lại), `DuongNho` (đường nhỏ), `BacThang` (bậc tới đầu ra) |
 | `store.js` | Tiến độ học trong `localStorage 'itts-app-v1'` |
 | `tour.js` | Tour hướng dẫn, mẹo lần đầu (dữ liệu `A.TOUR` trong `data/settings.js`, `A.ADMIN_TOUR` trong `data/admin-tour.js`) |
 | `guidebook.js` | Sổ tay hướng dẫn bằng ảnh (`#/so-tay`, admin) |
@@ -56,8 +56,8 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 
 | URL | Hàm | File |
 |---|---|---|
-| `#/` Trang chủ, `#/khoa-hoc`, `#/tien-do`, `#/ho-so[/ban-dong-hanh\|/thong-tin]` | `home`, `courses`, `progress`, `profile` | `views/pages.js`; Tiến độ, Hồ sơ: React `next/man/hoc-vien/` |
-| `#/khoa-hoc/<mã chặng>`, `#/khoa-hoc/<kỳ thi>` | `course` (một trang cho cả kỳ thi) | `views/khoa.js` |
+| `#/` Trang chủ, `#/khoa-hoc`, `#/tien-do`, `#/ho-so[/ban-dong-hanh\|/thong-tin]` | `home`, `courses`, `progress`, `profile` | React: `next/man/trang-chu/`, `next/man/khoa-hoc/KhoaHoc.tsx`, `next/man/hoc-vien/`; phần tính và trang chủ khách (`A.homeGuest`): `views/pages.js` |
+| `#/khoa-hoc/<mã chặng>`, `#/khoa-hoc/<kỳ thi>` | `course` (một trang cho cả kỳ thi) | React `next/man/khoa-hoc/MotKhoa.tsx`; phần tính `views/khoa.js` |
 | `#/ho-so/danh-hieu` | `titles` | `titles.js` |
 | Thanh dưới "Thêm", bảng dấu hỏi, ô việc Trang chủ (`A.moreSheet`, `A.helpSheet`, `A.todoTiles`) | | `views/hub.js` |
 | Loại học viên, ai thấy khối nào (`A.loaiHV`, `A.hien`, `A.xepKy`; bảng docs/16) | | `loai-hv.js` |

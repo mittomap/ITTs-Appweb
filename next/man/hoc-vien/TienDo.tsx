@@ -1,8 +1,10 @@
 import { useState, type ReactNode } from 'react';
 import { A, chu, type BaiThi } from '../nen/app';
 import { Be, Icon, MoDau } from '../nen/chung';
+import { DuongNho } from '../nen/duong';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
+import { NhaTienTri } from '../lo-trinh/manh';
 
 /* Tiến độ: 1) khối mở đầu của chặng đang chọn, 2) Tổng quan (tỷ lệ đậu, thi thử, điểm luyện tập), 3) kỹ năng, 4) thói quen học, 5) lịch sử.
    Phần tính (chặng nào hiện, tỷ lệ đúng từng kỹ năng, link mở lại bài cũ): A.tienDo ở src/js/views/pages.js */
@@ -258,7 +260,7 @@ function TienDo() {
           </>
         }
         phu={nx ? A.uiTx('hzNextIs', { n: nx.no, ten: nx.title }) : null}
-        giua={<Html h={A.hzSteps(cs, A.courseTotalN(c), nx || null, A.courseDoneTx(c), 1, quyen !== 'on')} />}
+        giua={<DuongNho c={c} cur={nx} chu={A.courseDoneTx(c)} anChu khoa={quyen !== 'on'} />}
         nut={
           nx || quyen === 'exp' || chuoi > 0 ? (
             <>
@@ -333,7 +335,7 @@ function TienDo() {
     );
   }
   /* Tỷ lệ đậu chỉ tính cho VSTEP (A.passOdds) */
-  const dau = A.oddsBlock && ky === 'VSTEP' ? A.oddsBlock() : '',
+  const dau = ky === 'VSTEP' && !!A.loTrinh.tienTri(),
     s1 = A.sessionsOf(cid || A.myCourse() || A.MAIN_COURSE)[0];
   return (
     <>
@@ -345,7 +347,7 @@ function TienDo() {
         <div className={'pg-top' + (dau ? '' : ' no-odds')}>
           {dau ? (
             <div className="card pad pg-odds">
-              <Html h={dau} />
+              <NhaTienTri />
             </div>
           ) : null}
           <div className="kpis pg-kpis">

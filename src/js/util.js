@@ -16,11 +16,6 @@ window.App = window.App || {};
   /* Điểm một chữ số lẻ, dấu phẩy: 7, 3,5 */
   A.num1 = (n) => String(Math.round((+n || 0) * 10) / 10).replace('.', ',');
   A.hz = (o) => `<section class="hz${o.cls ? ' ' + o.cls : ''}"${o.tour ? ` data-tour-at="${o.tour}"` : ''}><div class="hz-tx">${o.k ? `<div class="hz-k">${o.k}</div>` : ''}<h2 class="hz-t">${o.t}</h2>${o.s ? `<p class="hz-s">${o.s}</p>` : ''}${o.mid || ''}${o.cta || o.more ? `<div class="hz-a">${o.cta || ''}${o.more || ''}</div>` : ''}</div><div class="hz-be"${o.beTour ? ` data-tour-at="${o.beTour}"` : ''}>${o.say ? `<p class="hz-say">${o.say}</p>` : ''}${o.art || A.cam(o.mood || 'happy', 180)}</div>${o.wide || ''}</section>`;
-  /* Đường buổi học (A.hzRoad, A.hzSteps, khung thông tin buổi): duong-buoi.js */
-  /* Bậc thang tới đầu ra (góc phải khối mở đầu trang Khóa học): mỗi mức một bậc, đầy dần theo số buổi đã học, bé đứng ở mức đang có, cờ ở đích.
-     L: [{ t (tên mức), p (0–100, phần đã học để tới mức này), href, tip }]; bậc đầu là mức lúc bắt đầu. at: bậc bé đang đứng */
-  A.hzStair = (L, at, mood) => `<ol class="hz-stair${L.length < 3 ? ' mot' : ''}" style="--n:${L.length}">${L.map((x, i) => { const end = i === L.length - 1, b = `<i style="--p:${x.p}%"></i><b>${A.esc(x.k || x.t).replace(/^(.+ → )/, '<span class="hz-tu">$1</span>')}</b>`;
-    return `<li style="--i:${i}" class="${i === at ? 'cur' : ''}${end ? ' dich' : ''}${x.p >= 100 ? ' on' : ''}"><span class="hz-sb">${end ? A.icon.flag(26) : ''}${i === at ? A.cam(mood || 'happy', 120) : ''}</span>${x.href ? `<a href="${x.href}"${x.at || ''} title="${A.esc(x.tip)}" aria-label="${A.esc((x.k || x.t) + ' · ' + x.tip)}">${b}</a>` : `<span class="hz-sq">${b}</span>`}</li>`; }).join('')}</ol>`;
   /* Chia trang dùng chung (docs/10 mục 20) cho mọi danh sách, bảng có thể dài: app học viên, trang quản trị, Cổng Mentor.
      A.pager(id, list, { per, key, admin }) → { rows, html, page, pages }. id: tên danh sách, duy nhất trên trang; key: bộ lọc / ô tìm đang dùng,
      đổi bộ lọc thì về trang 1; admin: nút kiểu trang quản trị; per: số mục mỗi trang (mặc định DISPLAY.perPage / perPageAdmin, sửa ở admin › Cỡ hiển thị).

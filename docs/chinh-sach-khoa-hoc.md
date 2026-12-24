@@ -7,7 +7,7 @@
 | Thông tin | Nguồn chuẩn (sửa ở đây, nơi khác tự theo) | Nơi hiện |
 |---|---|---|
 | Tên khóa, mục tiêu, số bài, mô tả ngắn | `A.COURSES` (`src/js/data/courses.js`); admin app › Khóa học | App: thẻ khóa, trang Khóa học, giỏ hàng, lộ trình; web: thẻ khóa, popup Chi tiết khóa, Học phí, Lập lộ trình (qua `src/app-data.json`) |
-| Trang giới thiệu khóa: dành cho ai, trọng tâm, học xong làm được, học liệu, kiểm tra, học xong đi tiếp | `A.COURSE_INFO` (`src/js/data/roadmap.js`); admin app › Khóa học › Trang giới thiệu khóa | App: nút Thông tin chặng ở trang khóa (`A.courseDetail`, `views/pages.js`); web: popup Chi tiết khóa (đọc `courses[].info` trong `app-data.json`, không có học liệu) |
+| Trang giới thiệu khóa: dành cho ai, trọng tâm, học xong làm được, học liệu, kiểm tra, học xong đi tiếp | `A.COURSE_INFO` (`src/js/data/roadmap.js`); admin app › Khóa học › Trang giới thiệu khóa | App: nút Thông tin chặng ở trang khóa (`ChiTietChang`, `views/pages.js`); web: popup Chi tiết khóa (đọc `courses[].info` trong `app-data.json`, không có học liệu) |
 | Tên bài, mục tiêu từng bài học | `A.SYLLABUS` (`roadmap.js`); nội dung bài học `sessions-*.js`; admin app › Khóa học › Bài học | App: trang khóa, lộ trình, bài học |
 | Thứ tự lộ trình, các khóa trong Trọn bộ | `A.PATHS` (`roadmap.js`) | App: các chặng ở trang khóa; web: Học phí, Lập lộ trình |
 | **Giá bán theo tháng (đang dùng từ 22/12/2026)**: giá 1 tháng, giảm mỗi tháng thêm | `A.GOAL.mPrice`, `mStep`, `mMaxOff` (`data/goal.js`); admin app › Bán hàng › Trang chọn lộ trình | App: Chọn lộ trình, trang khóa, Mua thêm, thanh toán |

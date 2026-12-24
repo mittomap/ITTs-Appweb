@@ -3,7 +3,8 @@
    - hv      gói mở đầu: khung app, Trang chủ, trang khách, Khóa học, giỏ hàng; khung buổi học và khung đề (không có nội dung)
    - hoc     mã học một buổi (bài học, video tương tác)
    - sau     mã các trang mở sau (luyện tập, thi thử, Hỏi Mentor, Sổ tay, trợ lý bé...), tải ngay khi trang đầu đã hiện
-   - react   React và các màn viết bằng React (Module khác, Tiến độ, Sổ câu sai, Hồ sơ, Đăng ký thi)
+   - react   React và các màn viết bằng React mở ngay sau khi đăng nhập (next/man/index.ts: Trang chủ, Khóa học, trang khóa, Lộ trình)
+   - man     các màn viết bằng React khác (next/man/sau.ts: Module khác, Tiến độ, Sổ câu sai, Hồ sơ, Đăng ký thi), chạy sau gói react
    - de      nội dung đề luyện, đề thi thử (câu hỏi, bài đọc, bài mẫu)
    - bai-<x> nội dung buổi học của một file data/sessions-<x>.js (mỗi khóa một gói)
    - admin   mã trang quản trị cho Cổng Mentor (gộp src/admin/*.js trong admin.html)
@@ -15,12 +16,13 @@ const out = process.argv[2], W = (n, s) => fs.writeFileSync(path.join(out, n + '
 const SAU = ['data/admin-tour', 'data/guidebook', 'data/guidebook-shots', 'data/assist', 'views/practice', 'views/mix', 'views/mock', 'views/mock-a2', 'views/mentor', 'views/afi',
   'guidebook', 'assist-core', 'assist-kb', 'assist-open', 'assist'].map((x) => `src/js/${x}.js`);
 const HOC = ['views/tvideo', 'views/lesson', 'soan-noi', 'ghi-am', 'xem-video'].map((x) => `src/js/${x}.js`); /* mã học một buổi: gói riêng để mở thẳng link bài học nhanh hơn */
-const REACT = ['react-nen', 'man-react'].map((x) => `src/js/${x}.js`); /* React và các màn viết bằng React (next/man): riêng một gói, chỉ trang cần mới phải chờ */
+const REACT = ['react-nen', 'man-react'].map((x) => `src/js/${x}.js`); /* React và các màn viết bằng React (next/man): gói riêng, chỉ trang cần mới phải chờ */
+const MAN = ['src/js/man-sau.js'];
 const SAU_KEYS = ['ADMIN_TOUR', 'MENTOR_TOUR', 'ADMIN_GUIDES', 'GUIDEBOOK', 'GUIDEBOOK_BOOKS', 'ASSIST'];
 const isDe = (f) => /\/data\/(practice[\w-]*|mock[\w-]*)\.js$/.test(f), isBai = (f) => /\/data\/sessions-[\w-]+\.js$/.test(f), EX = 'src/js/data/extra.js'; /* extra.js: vừa có đề luyện vừa có từ vựng, chạy ở cả hai gói */
 const list = (html, re) => [...R(html).matchAll(re)].map((m) => m[1]);
 const F = list('dev.html', /src="(src\/js\/[^"?]*)/g);
-SAU.concat(HOC, REACT, EX).forEach((f) => { if (!F.includes(f)) { console.error('chia-goi.js: dev.html không có ' + f); process.exit(1); } });
+SAU.concat(HOC, REACT, MAN, EX).forEach((f) => { if (!F.includes(f)) { console.error('chia-goi.js: dev.html không có ' + f); process.exit(1); } });
 const body = (fs2) => fs2.map((f) => `\n;/* ${f} */\n` + R(f)).join('\n');
 const hidden = (v) => `JSON.parse(${JSON.stringify(JSON.stringify(v))})`; /* chuỗi JSON: trình duyệt đọc nhanh hơn mã */
 
@@ -73,7 +75,7 @@ A.contentLate({ PRACTICE: B.PRACTICE, MOCKS: B.MOCKS }); A.goiXong('de'); })();\
 let hv = `window.App = window.App || {}; window.App.GOI_SAU_KEYS = ${JSON.stringify(SAU_KEYS)};\n`, seenB = false;
 const lastDe = DE.filter((f) => f !== EX).pop();
 F.forEach((f) => {
-  if (SAU.includes(f) || HOC.includes(f) || REACT.includes(f)) return;
+  if (SAU.includes(f) || HOC.includes(f) || REACT.includes(f) || MAN.includes(f)) return;
   if (isBai(f)) { if (!seenB) hv += stubJs; seenB = true; return; }
   if (isDe(f)) { if (f === lastDe) hv += deStub; return; }
   if (f === EX) hv += '\n;window.App.PRACTICE = [];';
@@ -84,5 +86,6 @@ const inBase = SAU.filter((f) => F.includes(f)).sort((a, b) => F.indexOf(a) - F.
 W('sau', `${body(dat)}\n;(function (A) { const D = {}; A.GOI_SAU_KEYS.forEach((k) => { if (A[k] !== undefined) D[k] = A[k]; }); A.contentLate(D); })(window.App);\n${body(ma)}\n;window.App.goiXong('sau');\n`);
 W('hoc', `${body(F.filter((f) => HOC.includes(f)))}\n;window.App.goiXong('hoc');\n`);
 W('react', `${body(REACT)}\n;window.App.goiXong('react');\n`);
+W('man', `window.App.goiKhi('react', function () {${body(MAN)}\n;window.App.goiXong('man'); });\n`); /* gói react tới sau thì chờ */
 W('admin', body(list('admin.html', /src="(src\/admin\/[^"?]*)/g).filter((f) => !/\/(flag|guard)\.js$/.test(f))));
 console.log(Object.entries(NAMES).map((x) => x.join('=')).join(' '));

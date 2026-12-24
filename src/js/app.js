@@ -27,9 +27,9 @@
   /* Câu mẫu: chưa biết câu thuộc khóa nào tới khi có mã, nên chờ nội dung khóa ở đây. Các trang khác chờ gói ở cho() bên dưới */
   const waitV = (cid) => { const h = A.sessionsWait && A.sessionsWait(cid); return h ? { title: (A.UI_TEXT || {}).lessonLoading || 'Đang mở bài học…', html: () => h } : null; };
   const routes = [
-    [/^#\/?$/, () => A.views.home()],
+    [/^#\/?$/, () => (A.auth && A.auth.guest ? A.homeGuest() : A.views.home())],
     [/^#\/lo-trinh$/, () => A.views.plan()],
-    [/^#\/khoa-hoc$/, () => A.views.courses()],
+    [/^#\/khoa-hoc$/, () => (A.auth && A.auth.guest ? null : A.views.courses())] /* khách: trang Học phí, ở render() */,
     [/^#\/hoc-thu$/, () => (A.views.tryHub ? A.views.tryHub() : null)],
     [/^#\/chon-lo-trinh(?:\/([\w-]+))?$/, (m) => A.views.goal(m[1])],
     [/^#\/kiem-tra-dau-vao(?:\/([\w-]+))?$/, (m) => A.views.placement(m[1])],
@@ -99,7 +99,7 @@
     const navLinks = (cls) => (G && A.views.guestFind && A.goalState && A.goalState.on() ? GNAV() : NAV.filter((n) => !G || /^#\/(luyen-tap|thi-thu)?$/.test(n[0]))) /* khách: Tìm lộ trình, Học thử, Học phí (22/12/2026); tắt trang chọn lộ trình thì về Trang chủ, Luyện tập, Thi thử */.filter((n) => n[0] !== '#/dang-ky-thi' || !A.examRegFor || A.examRegFor()).filter((n) => G || !A.hien || ((n[0] !== '#/lo-trinh' || A.hien('lotrinh')) && (n[0] !== '#/tien-do' || A.hien('tiendo')))) /* ai thấy mục nào: loai-hv.js */.filter((n) => cls === 'nav-a' || !/^#\/(lo-trinh|tien-do|ho-so|so-tay|module|dang-ky-thi)$/.test(n[0])).filter((n) => cls === 'nav-a' || (n[0] === '#/hoi-mentor' ? mOn : true)) /* thanh dưới điện thoại: bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm (A.moreSheet, views/hub.js; 22/12/2026) */.map((n) => `<a class="${cls}" href="${n[0]}"${TA[n[0]] ? ` data-tour-at="${TA[n[0]]}"` : ''} aria-label="${n[1]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${cls === 'nav-a' ? n[1] : n[4] || n[1]}</span>${n[0] === '#/luyen-tap' && hwN ? `<i class="nav-n" title="${A.uiTx ? A.uiTx('hwBadge', { n: hwN }) : hwN}">${hwN}</i>` : ''}</a>`).join('');
     const bare = !!v.bare; /* màn một việc (nhập mã, voucher, trang trưởng nhóm): thanh trên chỉ có logo, không menu bán hàng, không thanh dưới (anh 22/12/2026) */
     const gTop = !bare && G && A.views.guestFind && A.goalState && A.goalState.on(); /* khách: khung riêng, thanh trên có 3 mục, không menu trái (thiết kế lại 22/12/2026) */
-    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1798120627" alt="The Tutors – You deserve better" width="160" height="82"></span></a>`;
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1798132428" alt="The Tutors – You deserve better" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px" data-tour-at="nav">${navLinks('nav-a')}</nav>
         ${sideResume()}</aside>
@@ -144,7 +144,7 @@
   const cho = (hash) => {
     const ks = (A.goiCan ? A.goiCan(hash) : []).concat((A.demo && A.demo.can) || []), h = ks.length ? A.goiCho(ks) : null;
     if (h == null) { if (A.demo && A.demo.can) A.demo.dung(); return null; }
-    return { title: (A.UI_TEXT || {}).lessonLoading || 'Đang mở bài học…', bare: !NAV.some((n) => n[3].test(hash)) && !routes.some((r) => r[0].test(hash)), html: () => h };
+    return { cho: 1, title: /aria-busy="false"/.test(h) ? 'Chưa mở được trang' : ks.every((k) => k === 'react') ? A.uiTx('pageLoading') : (A.UI_TEXT || {}).lessonLoading || 'Đang mở bài học…', bare: !NAV.some((n) => n[3].test(hash)) && !routes.some((r) => r[0].test(hash)), html: () => h };
   };
   function render() {
     if (A.applyBuddyTheme) A.applyBuddyTheme(); /* màu nhấn theo bé, sau khi nội dung từ admin đã nạp */
@@ -182,7 +182,7 @@
     if (kt) { A.gfStartTest(kt[1] ? kt[1].toUpperCase() : ''); v = A.views.guestFind('ask'); history.replaceState(history.state, '', location.pathname + location.search + '#/tu-van'); }
     else if (G0 && A.views.guestFind && A.goalState && A.goalState.on() && /^#\/tu-van\/?$/.test(hash)) v = A.views.guestFind('ask');
     else if (G0 && A.views.tryHub && A.goalState && A.goalState.on() && /^#\/(khoa-hoc|module)\/?$/.test(hash)) { if (/khoa-hoc/.test(hash)) v = A.views.guestFee ? A.views.guestFee() : A.views.guestHome(true); else { v = A.views.tryHub(); gGo = 'g-mods'; history.replaceState(history.state, '', location.pathname + location.search + '#/hoc-thu'); } }
-    else if (G0) { const g = [[/^#\/khoa-hoc\/?$/, 'g-cmp'], [/^#\/module\/?$/, 'g-mods']].find((x) => x[0].test(hash)); if (g) { if (g[1] === 'g-cmp' && A.guestExam && !A.examList().includes(A.guestExam())) { A.store.get().gExam = 'VSTEP'; A.store.save(); } v = A.views.home(); gGo = g[1]; history.replaceState(history.state, '', location.pathname + location.search + '#/'); } }
+    else if (G0) { const g = [[/^#\/khoa-hoc\/?$/, 'g-cmp'], [/^#\/module\/?$/, 'g-mods']].find((x) => x[0].test(hash)); if (g) { if (g[1] === 'g-cmp' && A.guestExam && !A.examList().includes(A.guestExam())) { A.store.get().gExam = 'VSTEP'; A.store.save(); } v = A.homeGuest(); gGo = g[1]; history.replaceState(history.state, '', location.pathname + location.search + '#/'); } }
     v = v || A.views.notFound();
     cur = v;
     document.title = v.title + ' · The Tutors';
@@ -198,7 +198,7 @@
     if (/\/ban-dong-hanh$/.test(hash)) { const el = document.getElementById('buddy'); if (el) el.scrollIntoView(); }
     if (gGo) { const el = document.getElementById(gGo); if (el) el.scrollIntoView({ block: 'start' }); }
     if (A.onRendered) A.onRendered();
-    if (A.titles && !v.full) A.titles.check(600); /* danh hiệu mới đủ điều kiện mà chưa chúc mừng (không bật giữa bài đang làm) */
+    if (A.titles && !v.full && !v.cho) A.titles.check(600); /* danh hiệu mới đủ điều kiện mà chưa chúc mừng (không bật giữa bài đang làm) */
   }
   A.rerenderView = () => rerender();
   A.veKhung = () => { if (cur && cur.re) swapShell(cur, A.loc.hash || '#/', true); }; /* màn React: số trên khung (chuỗi ngày, giỏ hàng) đổi mà ruột không phải vẽ lại */
@@ -238,7 +238,7 @@
     const zf = A.zf ? A.zf() : 1;
     const room = (y2) => { const lack = y2 + innerHeight - document.documentElement.scrollHeight; if (view && lack > 0) view.style.minHeight = view.offsetHeight + lack / zf + 'px'; };
     room(ty); scrollTo(0, ty);
-    const grp = el && !el.closest('[data-nosnap]') && filterTop(el); /* data-nosnap: trang muốn đứng yên khi bấm lọc (Luyện tập, anh dặn 16/12/2026) */
+    const grp = el && !el.closest('[data-nosnap], .field') && filterTop(el); /* .field: câu hỏi trong biểu mẫu, không phải hàng lọc; data-nosnap: trang muốn đứng yên khi bấm lọc (Luyện tập, anh dặn 16/12/2026) */
     if (grp) {
       const bar = app.querySelector('.topbar'), off = (bar ? bar.getBoundingClientRect().bottom : 0) + 12;
       const y2 = Math.max(0, Math.round(scrollY + grp.getBoundingClientRect().top - off));

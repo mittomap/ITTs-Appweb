@@ -32,20 +32,20 @@ const chuCu = (N, t, ai) => (N.cu || []).filter(([re, , tru]) => !(tru && tru.te
 /* Màn nào do file nào vẽ (đường dẫn từ src/). Dùng để biết ảnh, clip, video có cũ hơn màn nó chụp không */
 const MAN = [
   [/buoi-\d+\/phan-\d+.*tvideo|toeic-\d+\/buoi/, ['js/views/tvideo.js', 'js/data/sessions-toeic-450.js']],
-  [/\/so-cau-sai/, ['js/views/mistakes.js']],
+  [/\/so-cau-sai/, ['../next/man/hoc-vien/SoCauSai.tsx', 'js/views/mistakes.js']],
   [/\/buoi-/, ['js/views/lesson.js', 'js/qt.js']],
-  [/khoa-hoc\/[\w-]+$/, ['js/views/khoa.js', 'js/views/pages.js']],
-  [/khoa-hoc|\/tu-van|hoc-thu/, ['js/views/pages.js', 'js/views/goal.js', 'js/views/guest.js']],
-  [/lo-trinh/, ['js/views/plan.js']],
+  [/khoa-hoc\/[\w-]+$/, ['../next/man/khoa-hoc', 'js/views/khoa.js', 'js/views/pages.js']],
+  [/khoa-hoc|\/tu-van|hoc-thu/, ['../next/man/khoa-hoc', 'js/views/pages.js', 'js/views/goal.js', 'js/views/guest.js']],
+  [/lo-trinh/, ['../next/man/lo-trinh', 'js/views/plan.js']],
   [/luyen-tap/, ['js/views/practice.js']],
   [/thi-thu/, ['js/views/mock.js', 'js/views/mock-a2.js']],
   [/thanh-toan|gio-hang/, ['js/views/checkout.js']],
   [/hoi-mentor/, ['js/views/mentor.js', 'js/mentorq.js']],
-  [/module/, ['js/views/modules.js', 'js/views/modules2.js', 'js/man-react.js']],
-  [/dang-ky-thi/, ['js/views/examreg.js']],
+  [/module/, ['../next/man/module', 'js/views/modules.js', 'js/views/modules2.js']],
+  [/dang-ky-thi/, ['../next/man/thi', 'js/views/examreg.js']],
   [/so-tay/, ['js/guidebook.js']],
   [/bai-giao/, ['js/homework.js']],
-  [/^#\/$/, ['js/views/pages.js', 'js/buddy.js']]
+  [/^#\/$/, ['../next/man/trang-chu', 'js/views/pages.js', 'js/buddy.js']]
 ];
 const fileCua = (route) => ((MAN.find(([re]) => re.test(route)) || [])[1] || []).map((f) => 'src/' + f);
 

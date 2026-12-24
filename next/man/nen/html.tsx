@@ -1,4 +1,4 @@
-import { createElement, memo, type CSSProperties, type ReactNode } from 'react';
+import { createElement, memo, type CSSProperties, type ReactNode, type SyntheticEvent } from 'react';
 
 /* Mảnh giao diện chung chưa viết lại (icon, bé, thanh chia trang...) vẫn trả về chuỗi HTML từ src/js. Đổi chuỗi đó thành phần tử React thật,
    không bọc thêm thẻ nào nên CSS và bộ kiểm như cũ. Chỉ dùng cho chuỗi do app tự dựng (đã A.esc), không đưa chữ người dùng gõ vào đây. */
@@ -29,6 +29,12 @@ const kieu = (s: string) =>
         return [k.startsWith('--') ? k : k.replace(/-(\w)/g, (_, c: string) => c.toUpperCase()), x.slice(i + 1).trim()];
       }),
   ) as CSSProperties;
+/* Ảnh bìa, ảnh nhỏ của khóa không tải được: bỏ ảnh, còn nền (A.courseCover, A.courseThumb). Ẩn chứ không gỡ, vì nút do React giữ */
+const anhHong = (e: SyntheticEvent<HTMLElement>) => {
+  const i = e.currentTarget;
+  i.style.display = 'none';
+  if (i.parentElement) i.parentElement.classList.remove('has-img');
+};
 const doi = (n: Node, i: number): ReactNode => {
   if (n.nodeType === 3) return n.nodeValue;
   if (n.nodeType !== 1) return null;
@@ -36,6 +42,7 @@ const doi = (n: Node, i: number): ReactNode => {
     p: Record<string, unknown> = { key: i };
   for (const a of e.attributes) {
     if (a.name === 'style') p.style = kieu(a.value);
+    else if (a.name === 'onerror') p.onError = anhHong;
     else
       p[TEN[a.name] || (/^(aria|data)-/.test(a.name) ? a.name : a.name.replace(/-(\w)/g, (_, c: string) => c.toUpperCase()))] = CO.test(a.name)
         ? true

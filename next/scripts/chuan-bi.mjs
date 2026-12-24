@@ -22,7 +22,7 @@ const ghi = (ten, s) => writeFileSync(path.join(P, 'goi', ten), s);
 
 /* Gói mã */
 const tmp = mkdtempSync(path.join(tmpdir(), 'goi-')), ten = execFileSync(process.execPath, ['scripts/chia-goi.js', tmp], { cwd: R, encoding: 'utf8' }).trim().split(/\s+/);
-const GOI = Object.fromEntries([['hoc', 'hoc'], ['sau', 'sau'], ['de', 'de'], ['react', 'react'], ...ten.map((x) => x.split('='))].map(([k, f]) => [k, `/goi/${f}-${V}.js`]));
+const GOI = Object.fromEntries([['hoc', 'hoc'], ['sau', 'sau'], ['de', 'de'], ['react', 'react'], ['man', 'man'], ...ten.map((x) => x.split('='))].map(([k, f]) => [k, `/goi/${f}-${V}.js`]));
 for (const f of readdirSync(tmp)) { const n = f.replace(/\.src\.js$/, ''), s = readFileSync(path.join(tmp, f), 'utf8'); ghi(`${n}-${V}.js`, nen(n === 'hv' ? `window.ITTS_GOI = ${JSON.stringify(GOI)};\n` + chen(s) : s, 'js', { logOverride: { 'duplicate-object-key': n === 'admin' ? 'silent' : 'error' } })); }
 rmSync(tmp, { recursive: true, force: true });
 /* Trang quản trị nạp đủ nội dung một lần (để soạn bài) */

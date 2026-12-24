@@ -114,6 +114,8 @@ export function useNghe(loai: 'click' | 'change', fn: (e: Event) => void) {
 export function useGiuCho() {
   return useCallback((nut: Element, doi: () => void) => A.giuCho(nut, () => flushSync(doi)), []);
 }
+/* Vừa đổi dữ liệu chung bằng một nút nằm trong mảnh con: cả màn và số trên khung cùng vẽ lại, nút đứng yên */
+export const veLai = (nut: Element | null) => A.giuCho(nut, () => A.rerenderView());
 export const di = (khoa: string) => {
   if (A.loc.hash !== khoa) A.loc.hash = khoa;
 };

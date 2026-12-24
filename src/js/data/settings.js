@@ -883,7 +883,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     testEmptyT: 'Chưa có đề {loai} {kythi}', testEmptyXP: 'Đề thi thử {kythi} đang được soạn. Trong lúc chờ, bạn luyện bằng video bài học và đề Tổng hợp ở mục Luyện tập nhé.', testEmptyX: 'Đề {kythi} đang được soạn. Trong lúc chờ, bạn luyện bằng các câu hỏi có sẵn trong video bài học nhé.', testEmptyB: 'Mở bài học video', testEmptyC: 'Xem lộ trình',
     tvCourse: 'Mỗi bài là một video có câu hỏi xen giữa.',
     heroNote: 'Mỗi bài {thoiluong}.', /* {thoiluong}: thời lượng một buổi của khóa đang học ("2 giờ" nếu khóa ghi cố định, không thì "khoảng N phút"); {phut}: số phút */
-    lessonLoading: 'Đang mở bài học…',
+    lessonLoading: 'Đang mở bài học…', pageLoading: 'Đang mở trang…', pageLoadFail: 'Chưa mở được trang. Kiểm tra mạng rồi thử lại.',
     lessonLoadFail: 'Chưa tải được bài học. Bạn kiểm tra mạng rồi thử lại nhé.',
     lessonLoadRetry: 'Thử lại', manLoi: 'Màn này vừa gặp lỗi. Bạn bấm Thử lại nhé, kết quả đã làm vẫn còn.',
     toastClose: 'Đóng thông báo', /* chữ đọc cho trình đọc màn hình và chú thích khi rê chuột vào nút X của thông báo nổi */

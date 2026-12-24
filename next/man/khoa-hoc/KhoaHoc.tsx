@@ -1,0 +1,302 @@
+import { useLayoutEffect, useRef, useState } from 'react';
+import { A, chu, type FormTuVan, type KhoaHoc as Khoa } from '../nen/app';
+import { Icon, MoDau } from '../nen/chung';
+import { Html } from '../nen/html';
+import { dangKy, useDuLieu, useGiuCho, useNghe } from '../nen/man';
+import { HangKhoa, MoiKyThi, TheKhoaGon, TheMucTieu, TheNangCap } from './the';
+
+/* Trang Khóa học. Đã có khóa: các thẻ mục tiêu, trên cùng một khối mời Tư vấn đạt mục tiêu mới; bấm vào thì trang hiện bộ tư vấn, có nút quay về.
+   Chưa có khóa: mở thẳng bộ tư vấn (đó là việc chính của họ). Bộ tư vấn: A.goalUI ở src/js/views/goal.js */
+const t = A.uiTx,
+  KHOA = 'itts-courses-tab';
+type LS = { ctab?: string; ctabP?: number } | null;
+const ls = () => (history.state as LS) || {};
+const ghiLS = (o: LS, them?: boolean) => history[them ? 'pushState' : 'replaceState'](Object.assign({}, history.state, o), '');
+const boNho = () => {
+  try {
+    sessionStorage.removeItem(KHOA);
+  } catch (e) {
+    /* trình duyệt chặn lưu: thôi */
+  }
+};
+
+/* Bộ tư vấn còn là chuỗi HTML (nhóm màn bán khóa, chuyển sau): sửa đúng chỗ đổi bằng A.morph */
+function BoTuVan({ gui, bam }: { gui: FormTuVan; bam: (nut: HTMLElement) => void }) {
+  useDuLieu();
+  const khung = useRef<HTMLDivElement>(null),
+    giu = useGiuCho(),
+    ve = useDuLieu();
+  useLayoutEffect(() => A.morph(khung.current!, gui.html()));
+  useNghe('change', (e) => {
+    if (khung.current!.contains(e.target as Node) && gui.change(e) === true) giu(e.target as Element, ve);
+  });
+  return (
+    <div
+      data-tour-at="goalplan"
+      ref={khung}
+      onClick={(e) => {
+        const b = (e.target as Element).closest('button');
+        if (b && !b.disabled && b.getAttribute('aria-disabled') !== 'true') bam(b);
+      }}
+    />
+  );
+}
+
+/* Danh sách gọn từng chặng dưới bộ tư vấn: chỉ để xem thông tin */
+function DanhSachChang() {
+  const X = A.examList().filter((e) => A.COURSES.some((c) => c.exam === e));
+  if (!X.length) return null;
+  const dong = (c: Khoa) => {
+    const I = A.COURSE_INFO[c.id] || {};
+    return (
+      <a key={c.id} className="gl-ci" href={'#/khoa-hoc/' + c.id}>
+        <Html h={A.courseThumb(c, 36)} />
+        <span className="gl-cit">
+          <b>{A.courseName(c)}</b>
+          <small>
+            {[I.from && I.to ? `${I.from} → ${I.to}` : c.target || '', c.sessions ? c.sessions + ' bài học' : ''].filter(Boolean).join(' · ')}
+          </small>
+        </span>
+        {c.owned ? <span className="tag t-grn">{chu('tabOwned', 'Đã sở hữu')}</span> : null}
+        <Icon ve="next" s={16} />
+      </a>
+    );
+  };
+  return (
+    <details className="card gl-all" data-tour-at="cindex">
+      <summary>
+        {chu('cIndexT', 'Xem thông tin từng chặng')}
+        <small>{chu('cIndexS', 'Xem nội dung, số bài và mức đạt được của mỗi chặng')}</small>
+      </summary>
+      {X.map((e) => (
+        <div key={e} className="gl-cg">
+          <h3>{e}</h3>
+          <div className="gl-cis">{A.COURSES.filter((c) => c.exam === e && !c.draft).map(dong)}</div>
+        </div>
+      ))}
+    </details>
+  );
+}
+
+/* Đã có khóa: khối trên cùng mời tư vấn mục tiêu mới, đúng một dòng: tên, câu hỏi hợp với chỗ đang học (A.goalAsk) và nút (23/12/2026, anh: hai nút chuyển nhỏ dễ bị bỏ qua) */
+function MoiTuVan({ mo }: { mo: (nut: Element, hoi: ReturnType<typeof A.goalAsk>) => void }) {
+  const ask = A.goalAsk();
+  return (
+    <div className="exp-note gn-note" data-tour-at="ctabs">
+      <span className="exp-ic" aria-hidden="true">
+        <Icon ve="sparkle" s={20} />
+      </span>
+      <p>
+        <b>{chu('goalNewT', 'Tư vấn đạt mục tiêu mới')}</b>
+        {ask ? <span>{ask.q}</span> : null}
+      </p>
+      <button
+        type="button"
+        className={'btn btn-sm ' + (ask && ask.sub ? 'b-o' : 'b-r')}
+        data-ctab="goal"
+        data-gaex={ask ? ask.ex : undefined}
+        data-gagoal={ask ? ask.goal : undefined}
+        data-gaup={ask && ask.up ? '' : undefined}
+        onClick={(e) => mo(e.currentTarget, ask)}
+      >
+        {ask && ask.up
+          ? chu('goalAskBtn', 'Xem lộ trình')
+          : ask && ask.sub
+            ? chu('ownGoalChg', 'Đổi mục tiêu')
+            : chu('goalNewBtn', 'Bắt đầu tư vấn')}
+      </button>
+    </div>
+  );
+}
+/* Mở sẵn đúng kỳ thi, đầu ra trên thanh; mục tiêu đang học chưa đổi cho tới khi học viên nhận lộ trình mới */
+function moSan(ask: NonNullable<ReturnType<typeof A.goalAsk>>) {
+  const G = A.goalState!,
+    S = G.get(),
+    { ex, goal } = ask,
+    coLich = !!(S.tk || {}).when,
+    k = [ex, goal, ask.up ? 1 : 0].join('|');
+  if (S.nhap && S.nhapK === k) return; /* lần trước chọn dở từ chính câu hỏi này: mở lại còn nguyên */
+  if (S.exam !== ex || (goal && String(S.goal) !== goal) || !coLich)
+    G.set(
+      Object.assign(
+        S.exam === ex ? {} : { now: '', tested: '', nowMode: 'self', goal: '' },
+        { exam: ex },
+        goal ? { goal } : {},
+        ask.up || !coLich ? { whenMode: 'none' } : {} /* ngày thi đang có là của đích cũ, chưa chọn thì không tự đoán: để Chưa có lịch thì form so thẳng với hạn còn lại */,
+      ),
+      true,
+    );
+  G.set({ nhap: 0, nhapK: k }, true);
+}
+
+function KhoaHoc({ noi }: { noi: { tab: string } }) {
+  useDuLieu();
+  const giu = useGiuCho(),
+    [tabDat, datTab] = useState(noi.tab),
+    [doi, datDoi] = useState(false),
+    [gui, datGui] = useState<FormTuVan | null>(() => (A.goalUI ? A.goalUI() : null));
+  const mine = A.COURSES.filter((c) => c.owned),
+    co = mine.length > 0,
+    MO = A.monthsOn(),
+    hai = co && !!gui,
+    tab = hai ? (tabDat === 'goal' ? 'goal' : 'own') : co ? 'own' : gui ? 'goal' : '';
+  noi.tab = tab;
+  /* tour tự chuyển tab (A.tourReveal) thì không thêm, không lùi mục lịch sử */
+  const chuyen = (to: string, nut: Element) => {
+    if (co && to === 'own' && ls().ctabP && !A._ctabQuiet) return history.back();
+    if (co) ghiLS({ ctab: to, ctabP: to === 'goal' && !A._ctabQuiet ? 1 : 0 }, to === 'goal' && !A._ctabQuiet);
+    else sessionStorage.setItem(KHOA, to + '|0');
+    giu(nut, () => datTab(to));
+    A.syncPath();
+  };
+  const moTuVan = (nut: Element, ask: ReturnType<typeof A.goalAsk>) => {
+    if (ask && A.goalState) {
+      moSan(ask);
+      datGui(A.goalUI!());
+      /* điện thoại: cuộn tới phần gợi ý */
+      if (ask.up && innerWidth < 900)
+        setTimeout(() => {
+          const e = document.querySelector('#gl-res, .gl-res');
+          if (e) scrollTo(0, e.getBoundingClientRect().top + scrollY - 76);
+        }, 60);
+    }
+    chuyen('goal', nut);
+  };
+  const bamTuVan = (b: HTMLElement) => {
+    const r = gui!.click(b);
+    /* nhận lộ trình ngay trong trang này: về các thẻ khóa */
+    if (b.hasAttribute('data-gaccept') && /^#\/khoa-hoc\/?$/.test(A.loc.hash)) {
+      if (co && ls().ctabP) {
+        A._veDau = 1;
+        history.back();
+        return;
+      }
+      ghiLS({ ctab: 'own', ctabP: 0 });
+      datGui(A.goalUI!());
+      datTab('own');
+      A.rerenderView();
+      scrollTo(0, 0);
+      return;
+    }
+    if (r === true) A.giuCho(b, () => A.rerenderView());
+  };
+
+  const X = MO
+    ? A.examList()
+        .concat(Object.keys(A.PATHS))
+        .filter((e, i, L) => L.indexOf(e) === i && mine.some((c) => c.exam === e))
+        .sort((a, b) => het(a) - het(b)) /* khóa còn hạn đứng trước khóa hết hạn */
+    : [];
+  function het(e: string) {
+    return mine.some((c) => c.exam === e && A.courseAccess(c.id) === 'on') ? 0 : 1;
+  }
+  const theo = A.focusExam(), /* kỳ thi đang theo (vừa đổi mục tiêu sang) đứng trước */
+    theoTruoc = (x: string, y: string) => +(y === theo) - +(x === theo),
+    nhan = <Html h={A.afiPickNote ? A.afiPickNote() : ''} />,
+    don = <Html h={A.ordCard ? A.ordCard() : ''} />;
+
+  if (tab === 'goal') {
+    /* Chưa mua nhưng đã tư vấn, đã đặt đơn hay đang học thử (A.planned): chặng đang học thử và nút Học tiếp nằm trên, bộ câu hỏi thu vào nút Đổi mục tiêu */
+    const PL = !co && !(A.auth && A.auth.guest) ? A.planned() : null,
+      cPL = PL && PL.cid ? A.findCourse(PL.cid) : undefined,
+      H = PL && PL.cid ? A.heroCta() : null,
+      s = H && H.s,
+      c = H && H.c;
+    return (
+      <>
+        {nhan}
+        {hai ? (
+          <button type="button" className="btn b-link co-back" data-ctab="own" onClick={(e) => chuyen('own', e.currentTarget)}>
+            <Icon ve="back" s={16} />
+            {' ' +
+              (new Set(mine.map((x) => x.exam)).size > 1
+                ? chu('goalBackN', 'Về các khóa đang học')
+                : chu('goalBack', 'Về khóa đang học'))}
+          </button>
+        ) : null}
+        {cPL && MO ? <HangKhoa X={[cPL.exam]} /> : null}
+        <Html h={A.earlyBanner()} />
+        {don}
+        {H && s && c ? (
+          <MoDau
+            tren={A.courseName(c)}
+            ten={
+              <>
+                {t('hzLesson', { n: s.no })}
+                <br />
+                {s.title}
+              </>
+            }
+            phu={H.note + (/[.!?]$/.test(H.note) ? '' : '.')}
+            nut={
+              <>
+                <a className="btn b-r" href={H.href}>
+                  {(H.started ? t('hzGoOn') : H.btn) + ' '}
+                  <Icon ve="next" s={18} />
+                </a>
+                <Html h={A.buyMoBtn(c, 'b-o')} />
+                <button type="button" className="btn b-link" data-gdoi="" aria-expanded={doi} onClick={(e) => giu(e.currentTarget, () => datDoi(!doi))}>
+                  {chu('ownGoalChg', 'Đổi mục tiêu')}
+                </button>
+              </>
+            }
+          />
+        ) : null}
+        {s && !doi ? null : <BoTuVan gui={gui!} bam={bamTuVan} />}
+        <DanhSachChang />
+      </>
+    );
+  }
+  return (
+    <>
+      {nhan}
+      {hai ? <MoiTuVan mo={moTuVan} /> : null}
+      {MO ? <HangKhoa X={A.xepKy(X.slice().sort(theoTruoc))} /> : null}
+      <Html h={A.earlyBanner()} />
+      {don}
+      <Html h={A.startAskAll()} />
+      <section className="stack">
+        <div className="grid g-own">
+          {MO ? (
+            <>
+              {A.xepKy(
+                A.studyExams()
+                  .filter((e) => X.includes(e))
+                  .sort(theoTruoc),
+              ).map((e) => (
+                <TheMucTieu key={e} ex={e} />
+              ))}
+              <MoiKyThi X={X} />
+            </>
+          ) : (
+            <>
+              {mine.map((c) => (
+                <TheKhoaGon key={c.id} c={c} />
+              ))}
+              <TheNangCap />
+            </>
+          )}
+        </div>
+      </section>
+    </>
+  );
+}
+
+dangKy('courses', () => {
+  const co = A.COURSES.some((c) => c.owned) ? 1 : 0;
+  /* tab đã chọn lúc chưa có khóa không giữ sang lúc đã có: vừa mua hay vừa được tặng thì mở Mục tiêu của tôi */
+  const [nho, luc] = String(sessionStorage.getItem(KHOA) || '').split('|');
+  let tab = luc == null || +luc === co ? nho : '';
+  /* Đã có khóa: lần nào vào cũng mở Mục tiêu của tôi. Bộ tư vấn chỉ giữ theo mục lịch sử (tải lại, bấm Back) và khi vào bằng link /tu-van/ */
+  if (co) {
+    boNho();
+    if (tab) ghiLS({ ctab: tab });
+    else tab = ls().ctab || '';
+  }
+  const noi = { tab };
+  return {
+    title: 'Khóa học',
+    edit: () => (noi.tab === 'goal' ? '#/chon-lo-trinh' : '#/soan/khoa-hoc'),
+    than: <KhoaHoc noi={noi} />,
+  };
+});

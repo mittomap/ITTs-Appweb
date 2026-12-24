@@ -10,7 +10,7 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 |---|---|---|
 | `#/khoa-hoc/<mã>/buoi-N[/phan-M\|/tu-danh-gia]` | `lesson` | `views/lesson.js` (+ `notes.js` ngăn sổ tay) |
 | `#/khoa-hoc/<mã>/so-cau-sai` | `mistakes` | React `next/man/hoc-vien/SoCauSai.tsx`; thẻ câu, danh sách `views/mistakes.js` |
-| `#/lo-trinh` | `plan` | `views/plan.js` |
+| `#/lo-trinh` | `plan` | React `next/man/lo-trinh/LoTrinh.tsx`, thẻ và mảnh `manh.tsx`; lịch, số phút, Nhà tiên tri: `A.loTrinh` ở `views/plan.js` |
 | Chặng bắt đầu, chọn chặng rồi tốc độ, hộp Đổi chặng, tốc độ | | `start-stage.js` (`A.startOf`, `A.startNeed`, `A.startAsk`, `A.startPick`, `A.startGo`, `A.startFast`: chặng tốc độ Nhanh) |
 | Ghi âm, nghe lại bài Nói (Luyện tập, Thi thử) | | `ghi-am.js` (`A.ghi`); bản ghi chỉ nằm trong phiên, không gửi đi |
 | `#/luyen-tap`, `#/luyen-tap/<doc\|nghe\|viet\|noi\|core>/<đề>[/khong-bam-gio]` | `practice`, `exam` | `views/practice.js` |
@@ -47,7 +47,7 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | `pace.js`, `timing.js`, `examclock.js` | Đo nhịp học, nhận xét thời gian, đồng hồ thi chống gian lận |
 | `sessionsload.js` | Tải sau các gói `dist/hoc`, `sau`, `de`, `bai-<khóa>` (docs/03 mục 3) |
 
-Trang khóa (mọi chặng của một kỳ thi, dưới mỗi chặng 3 ô tốc độ `A.tocDoCua`, `A.oTocDo`): `views/khoa.js`; các chặng khác trong cột bài của màn học: `stgRow` (`views/lesson.js`). Kiểm: `scripts/khoa-test.js`.
+Trang khóa (mọi chặng của một kỳ thi, dưới mỗi chặng 3 ô tốc độ `A.tocDoCua`, `A.oTocDo`): React `next/man/khoa-hoc/MotKhoa.tsx`, phần tính `views/khoa.js`; các chặng khác trong cột bài của màn học: `stgRow` (`views/lesson.js`). Kiểm: `scripts/khoa-test.js`.
 
 Kỳ thi, khóa của một đề: `A.examOf`, `A.courseOfT` (`data/courses.js`). Bài học của khóa: `A.sessionsOf`, `A.findSession`, `A.courseHasLessons` (`data/vstep.js`). Quyền mở bài học: `A.courseAccess`, `A.sessionOpen`; kỳ thi được thấy: `A.myExams`, `A.startExam` (`views/pages.js`). Dạng trang trong bài học vẽ theo `q.kind` ở `views/lesson.js`.
 

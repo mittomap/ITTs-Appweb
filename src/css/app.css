@@ -2373,7 +2373,7 @@ button.tt-card:hover{border-color:var(--line2)}
 .tt-dlg-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 @keyframes ttPop{from{transform:scale(.3);opacity:0}}
 @media (max-width:640px){.tt-hero{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:14px 16px;align-items:start}.tt-hero .tt-medal{--ts:56px!important}.tt-hero .tt-medal>i{display:none}.tt-hero h2{font-size:20px}.tt-hero p{font-size:14px}.tt-grid{grid-template-columns:1fr}}
-/* Trang Khóa học: khóa đã sở hữu thu gọn + thẻ ưu đãi khóa thêm (A.courseCardMini, A.upsellCard) */
+/* Trang Khóa học: khóa đã sở hữu thu gọn + thẻ ưu đãi khóa thêm (TheKhoaGon, TheNangCap ở next/man/khoa-hoc/the.tsx) */
 .grid.g-own{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));align-items:start}
 .course-card.mini{padding:16px;gap:10px;box-shadow:0 3px 0 var(--line)}
 .course-card.mini .c-cover{margin:-16px -16px 0;height:64px}
@@ -3615,7 +3615,7 @@ body:has(.g-top) .afi-vt::before,body:has(.g-top) .afi-vt::after{background:var(
 /* Dòng Mentor ở Trang chủ (pages.js A.homeMentor): một hàng ngang ở mọi cỡ màn, chấm xanh cạnh tiêu đề khi Mentor đang trực */
 .hm-m.gt-s{padding:12px 14px}.hm-m b{display:inline-flex;align-items:center;gap:8px}.hm-dot{width:9px;height:9px;border-radius:50%;background:var(--grn,#16a34a);flex:none}
 @media (max-width:700px){.hm-m.gt-s{flex-direction:row;align-items:center;gap:10px;padding:12px}.hm-m.gt-s>svg:last-child{display:block}}
-/* Trang Khóa học: danh sách gọn Xem thông tin từng khóa (dưới bộ câu hỏi Theo mục tiêu, A.courseIndex) */
+/* Trang Khóa học: danh sách gọn Xem thông tin từng khóa (dưới bộ câu hỏi Theo mục tiêu) */
 .gl-all{margin-top:18px;padding:0}
 .gl-all summary{display:flex;flex-direction:column;gap:2px;padding:16px 20px;cursor:pointer;font-weight:600;list-style:none}
 .gl-all summary::-webkit-details-marker{display:none}
@@ -4461,7 +4461,7 @@ th .r-sai,th .r-dung{color:inherit;font-weight:inherit}
 }
 .grp-flow.g1>section{flex:0 1 calc((100% - 48px)/4);min-width:240px}
 @media (max-width:640px){.prog-card.p1{display:none}.hz-be>.mascot{width:80px;height:80px;margin-top:10px}.grp-flow.g1>section{flex:1 1 100%}}
-/* Con đường buổi học (A.hzRoad): đường nối nằm dưới các ô, bé đứng ở buổi kế tiếp, cờ đích ở cuối */
+/* Con đường buổi học (DuongTo, next/man/nen/duong.tsx): đường nối nằm dưới các ô, bé đứng ở buổi kế tiếp, cờ đích ở cuối */
 .hz-r .hz-tx{padding-bottom:12px}.hz-r{min-height:0}.hz-r .hz-be>.mascot{display:none}.hz-r .hz-be{padding:0;width:34%}
 .rd{grid-column:1/-1;list-style:none;margin:0;padding:12px 36px 32px;display:grid;grid-template-columns:repeat(var(--w,9),minmax(0,1fr));gap:22px 0}
 .rd-n{grid-row:var(--r);grid-column:var(--c);position:relative;display:grid;place-items:center;min-height:60px}
@@ -4579,7 +4579,7 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 @media (max-width:600px){.gx-orow2{gap:6px 8px;flex-wrap:nowrap}.gx-oq2{min-width:58px;font-size:13px}.gx-pills button{padding:7px 13px;font-size:14px}}
 
 
-/* Bậc thang tới đầu ra: góc phải khối mở đầu trang Khóa học (A.hzStair) */
+/* Bậc thang tới đầu ra: góc phải khối mở đầu trang Khóa học (BacThang, next/man/nen/duong.tsx) */
 .hz-rs .hz-be{width:auto;padding:28px 40px 0 24px;align-items:flex-end}
 .hz-stair{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,104px));align-items:end;gap:10px;min-width:calc(var(--n)*96px)}
 .hz-stair li{display:flex;flex-direction:column;align-items:center}
@@ -4927,7 +4927,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .cur-box>.btn{flex:none}
 .cur-only{margin:0;padding:10px 14px;border-radius:12px;background:var(--soft2);font-size:14px;flex:none}
 .path-cur{align-self:flex-start}
-/* Khóa học khi có từ 2 kỳ thi (pages.js A.goalOwnCard, anh 23/12/2026): mỗi kỳ thi một họa tiết riêng theo màu kỳ thi, nền gần trắng (độ đậm: khối "Cân màu thẻ khóa" cuối file) (--ex = A.EXAMS[ex].color, sửa ở admin),
+/* Khóa học khi có từ 2 kỳ thi (TheMucTieu, next/man/khoa-hoc/the.tsx, anh 23/12/2026): mỗi kỳ thi một họa tiết riêng theo màu kỳ thi, nền gần trắng (độ đậm: khối "Cân màu thẻ khóa" cuối file) (--ex = A.EXAMS[ex].color, sửa ở admin),
    tên kỳ thi là nhãn nền nhạt chữ màu kỳ thi ở đầu thẻ (không tranh điểm nhấn với nút Học tiếp). Một kỳ thi thì giữ nền theo màu bé. Không dùng viền màu */
 .ex-on{--exa:30%;--exm:radial-gradient(circle,color-mix(in srgb,var(--ex) var(--exa),transparent) 2.5px,transparent 3px);--exs:26px 26px;--ext:7%;gap:8px}
 .g-own1.ex-on+.g-own1.ex-on{margin-top:16px}
@@ -5000,7 +5000,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 @media (hover:hover){.rd-n.gap>button:hover{transform:translateY(-3px)}}
 .rd-gon{display:flex;align-items:center;gap:6px;margin:-4px 16px 6px auto;min-height:36px;padding:4px 12px;border:0;border-radius:999px;background:none;color:var(--acI);font:inherit;font-size:14px;font-weight:700;cursor:pointer}.rd-gon svg{transform:rotate(-90deg)}
 @media (hover:hover){.rd-gon:hover{background:color-mix(in srgb,var(--card) 60%,transparent)}}
-/* Đường nhỏ A.hzSteps */
+/* Đường nhỏ DuongNho (next/man/nen/duong.tsx) */
 .rs{list-style:none;margin:0;padding:6px 0;display:grid;grid-template-columns:var(--w);gap:4px 0}
 .rs-n{grid-row:var(--r);grid-column:var(--c);position:relative;display:grid;place-items:center;height:32px}
 .rs-n::before{content:"";position:absolute;z-index:0;height:5px;top:calc(50% - 2.5px);background:color-mix(in srgb,var(--ac) 18%,var(--card))}

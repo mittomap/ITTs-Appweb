@@ -62,7 +62,7 @@ Sáu bài học đều đặt `free: '1'` (ô "Ai được học" ở trang so�
 | 5 | Part 5 đại từ |
 | 6 | Part 2 câu hỏi Who, What |
 
-Bài học demo có tên bắt đầu bằng `Demo:`. Danh sách bài học ở trang chặng (`pages.js`, `laDemo`) tự gắn nhãn Demo, ghi "Bài học thật sẽ học: ..." lấy từ `A.SYLLABUS`, đếm riêng ở dòng đầu (chữ `sesDemoNote`, `sesDemoTag`, `sesDemoSub`). Có bài thật thì đổi tên bài học, nhãn tự mất. Bấm bài học chưa có bài thì mở trang "Bài học n sắp mở" (`A.views.lessonSoon`).
+Bài học demo có tên bắt đầu bằng `Demo:`. Danh sách bài học ở trang chặng (`next/man/khoa-hoc/bai.tsx`, `laDemo`) tự gắn nhãn Demo, ghi "Bài học thật sẽ học: ..." lấy từ `A.SYLLABUS`, đếm riêng ở dòng đầu (chữ `sesDemoNote`, `sesDemoTag`, `sesDemoSub`). Có bài thật thì đổi tên bài học, nhãn tự mất. Bấm bài học chưa có bài thì mở trang "Bài học n sắp mở" (`A.views.lessonSoon`).
 
 Tên bài, phần, dòng hướng dẫn ghi **đang demo tính năng gì** và cách thử, không ghi như bài học thật (anh dặn). Ba bài đầu gộp lại đủ mọi dạng trong `A.qt.LIST`, `PAGES`; câu hỏi giữa video đủ mọi dạng trong `A.qt.ASK` (13 dạng: Bài 1 phần 1 có 7, Bài 3 phần 2 có 6; `match`, `order` do `lesson.js` vẽ nên chỉ làm ở trang riêng). 8 dạng thêm theo OLMS nằm ở Bài 2 phần 5 (tvideo-test kiểm trên dữ liệu thật; các test luật chạy khác dùng dữ liệu cố định `scripts/fixtures/tvideo-mau.js`).
 

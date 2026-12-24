@@ -37,7 +37,7 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 
 | File chung | Luồng giữ chính | Luồng khác được làm |
 |---|---|---|
-| `src/js/views/pages.js` | Trang bán (Khóa học, trang khách); nền chung (Trang chủ; Hồ sơ, Tiến độ nay là React ở `next/man/hoc-vien/`) | Thêm lời gọi sang file của mình |
+| `src/js/views/pages.js` | Trang bán (Khóa học, trang khách); phần tính của Trang chủ, Khóa học, Tiến độ (giao diện là React ở `next/man/`) | Thêm lời gọi sang file của mình |
 | `src/js/ban.js`, `src/js/data/ban.js` | Trang bán | Mentor theo ngày / tuần / tháng, Học 1-1, Chiến dịch ưu đãi; kỳ thi nào chung gói hỏi `A.packSame`, `A.packOf` (`account.js`) |
 | `src/js/account.js` | Trang bán | Đọc qua hàm `A.*`; không chép lại cách tính giá |
 | `src/js/data/courses.js`, `roadmap.js` | Trang bán (cấu trúc trường) | Thêm khóa, lộ trình của kỳ thi mình; thêm trường mới thì báo luồng trang bán |
@@ -45,7 +45,7 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 | `src/admin/admin.js` | Quản trị (phần `mq*` của Hỏi Mentor) | Thêm dòng `SECTIONS`; trang dài để ở file riêng |
 | `src/css/app.css` | Nền chung | Thêm một khối có chú thích tên luồng, tiền tố class riêng |
 | `src/js/app.js`, `routes.js`, `dev.html`, `admin.html` | Nền chung | Thêm route, `A.url.*`, thẻ `<script>` |
-| `src/js/views/plan.js`, `practice.js`, `mock.js`, `mock-a2.js` | Học VSTEP, APTIS | TOEIC chỉ sửa chỗ viết cứng kỳ thi, thang mục tiêu; đề TOEIC nằm riêng ở `mock-sets.js`, `mock-toeic.js` |
+| `src/js/views/plan.js` (chỉ phần tính, màn ở `next/man/lo-trinh/`), `practice.js`, `mock.js`, `mock-a2.js` | Học VSTEP, APTIS | TOEIC chỉ sửa chỗ viết cứng kỳ thi, thang mục tiêu; đề TOEIC nằm riêng ở `mock-sets.js`, `mock-toeic.js` |
 | `src/js/views/lesson.js`, `qt.js`, `qt-them.js` | Học VSTEP, APTIS | TOEIC gọi `A.qt`; cần sửa `qt.js` thì thử lại cả bài VSTEP, APTIS |
 | `src/js/views/checkout.js` | Trang bán | Luồng [afi] giữ các dòng có `afi` (gói tài trợ) |
 | `scripts/apps-script/mentor.gs` | Hỏi Mentor | Luồng [bán khóa] giữ đoạn rẽ `mentor_ord_` (đơn chuyển khoản, `order.gs`), luồng bài nộp giữ hai đoạn rẽ `mentor_bai_` (`bai.gs`), luồng trợ lý bé giữ đoạn rẽ `mentor_hoi_` (`hoi.gs`). Luồng [afi] chỉ giữ hai đoạn rẽ `mentor_afi_` trong `mentorRoute`; `afi.gs` nay chỉ chuyển tiếp sang web |

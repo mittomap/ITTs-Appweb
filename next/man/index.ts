@@ -1,14 +1,6 @@
-/* Mọi màn đã viết lại bằng React. scripts/goi-man.mjs gói file này thành ../src/js/man-react.js; mỗi file tự đăng ký vào A.views (nen/man.tsx) */
-import './module/ModuleKhac';
-import './module/TuVung';
-import './module/SoTayTu';
-import './module/LuyenGo';
-import './module/NhinTranh';
-import './module/Shadowing';
-import './module/CauMau';
-import './hoc-vien/SoCauSai';
-import './hoc-vien/TienDo';
-import './hoc-vien/HoSo';
-import './thi/DangKyThi';
-import './thi/MotDangKy';
-import './thi/FormThi';
+/* Các màn mở ngay sau khi đăng nhập: gói man-react.js, càng nhẹ càng tốt vì Trang chủ phải chờ. Màn khác đăng ký ở sau.ts.
+   Mảnh dùng chung (nen/, the.tsx...) nằm ở gói này, sau.ts lấy lại qua window.ITTS_MAN (scripts/goi-man.mjs) */
+import './lo-trinh/LoTrinh';
+import './trang-chu/TrangChu';
+import './khoa-hoc/KhoaHoc';
+import './khoa-hoc/MotKhoa';

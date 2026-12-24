@@ -24,8 +24,8 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 | `#/chon-lo-trinh[/<kỳ thi>]`, tab Theo mục tiêu ở `#/khoa-hoc`, `#/kiem-tra-dau-vao[/<kỳ thi>]` | `A.views.goal`, `A.goalUI` (dùng chung trang riêng và tab; bài kiểm tra làm ngay trong trang), `A.placementUI` (bài kiểm tra vẽ được ở chỗ khác, nhiều đề `GOAL.test.sets` ngẫu nhiên), `A.views.placement` (trang riêng cho link cũ); tính: `A.goalCalc(ans, G, D)` / `A.goalRun(ans)`, `A.goalExams`, `A.goalLadder`, `A.goalGoals` (hàm thuần, web chép nguyên file) | `views/goal.js`, `goal-calc.js` |
 | Người đã mua đổi mục tiêu: đủ, thiếu, hết hạn, kỳ thi mua riêng (khung trong kết quả tư vấn) | `A.goalLeft` ở `goal-left.js`, vẽ ở `views/goal.js` (`glBox`, `data-gaccept`); kiểm `scripts/da-mua-test.js` |
 | Hộp chương trình từng tốc độ (mở từ `#/tu-van`, `#/chon-lo-trinh`, trang chặng) | `src/js/toc-do.js` | docs/02 "Mỗi tốc độ một chương trình riêng"; nhập ở `src/admin/studio.js` (`curTable`, `curCard`, `curParse`); web `data-cur` trong `site.js` |
-| Trang khóa: mọi chặng của một kỳ thi, `#/khoa-hoc/<mã chặng>` hoặc `#/khoa-hoc/<kỳ thi>` | `A.views.course`, `A.examStages`, `A.examCur`; đầu trang `heroKhoa` (chưa mua, hết hạn), `heroHoc` (còn hạn) | `views/khoa.js` |
-| `#/khoa-hoc` | `A.views.courses` (tab Đã sở hữu + Theo mục tiêu, danh sách gọn `A.courseIndex`; sơ đồ lộ trình A/D/E đã bỏ 22/12/2026), thẻ `A.courseCard`, chi tiết `A.courseDetail`, giá trên thẻ `A.planPrice` | `views/pages.js` |
+| Trang khóa: mọi chặng của một kỳ thi, `#/khoa-hoc/<mã chặng>` hoặc `#/khoa-hoc/<kỳ thi>` | `A.views.course`, `A.examStages`, `A.examCur`; đầu trang `heroKhoa` (chưa mua, hết hạn), `heroHoc` (còn hạn) | React `next/man/khoa-hoc/MotKhoa.tsx`, `bai.tsx`; phần tính `views/khoa.js` |
+| `#/khoa-hoc` | `A.views.courses` (tab Đã sở hữu + Theo mục tiêu, danh sách gọn `HangKhoa`; sơ đồ lộ trình A/D/E đã bỏ 22/12/2026), thẻ `TheKhoa`, chi tiết `ChiTietChang`, giá trên thẻ `A.planPrice` | React `next/man/khoa-hoc/KhoaHoc.tsx`, `the.tsx`; giá `views/pages.js` |
 | Phần chưa đăng nhập (thiết kế lại 22/12/2026, hướng Tư vấn từng bước; màn mở đầu `openView` có bé và thẻ Lộ trình của bạn tính ngay, docs/10 mục 46; hình ảnh "sân khấu sản phẩm" docs/10 mục 49; ảnh thu nhỏ trong khung điện thoại docs/10 mục 55, chụp bằng `scripts/anh-khach.js`): Tư vấn lộ trình 5 câu mỗi màn một câu (tốc độ học chọn ở kết quả bằng 3 thẻ, `paceBox` trong `views/goal.js`) + bài kiểm tra 10 câu tại chỗ, kết quả, Trải nghiệm `#/hoc-thu`, Học phí `#/khoa-hoc`, thẻ lộ trình sau đăng nhập, Zalo kèm tóm tắt `A.zaloAsk` | `src/js/views/guest.js` (`A.views.guestFind`, `A.views.tryHub`, `A.views.guestFee`, `A.gfHomeCard`, `A.gfStartTest`; Dùng thử như học viên: `A.tryBar`, `A.tryLockView`, tài khoản `thu` trong `src/js/auth.js`, mốc bài học trong `A.sessionOpen` pages.js), khung khách `.g-top`/`GNAV` + điều hướng khách trong `src/js/app.js`, ảnh app thật `assets/gioi-thieu/`, clip app thật `A.stageOf` (cảnh cận quay từ app bằng `scripts/clip-khach.js`, nằm ở `assets/gioi-thieu/vd/`; bé nói theo cảnh `SAY`/`gxSay_*`), CSS `gx-` cuối `app.css`, chữ `gf* gx* gt* gNav* zs*` | docs/02 mục "Phần chưa đăng nhập"; ảnh 3 hướng `/mnt/project-files/khach-thiet-ke-lai/` |
 | Trang chủ khách (tư vấn 2 câu kỳ thi + đầu ra, gợi ý rút gọn, chữ `gAdv*`) | `A.views.guestHome`, `A.guestExam`, `A.trialCourse`; câu trả lời chung với trang chọn lộ trình: `A.goalState` (`views/goal.js`) | `views/pages.js` |
 | Khung thử module ngay trên Trang chủ (khách, tài khoản chưa mua), dải 4 lối thử, khối 3 mức | `A.gTryMini`, `A.gModCard`, `A.gModsSection`, `A.gTryStrip`, `A.gTiers` | `views/gtry.js` |
@@ -55,7 +55,7 @@ Module: `A.MODULES`, `A.MODULE_PRICE` ở `views/modules.js`. Được tư vấn
 ## Dữ liệu học viên đã có, dùng lại
 
 - Mục tiêu theo từng kỳ thi: đọc `A.targetField(kỳ thi)`, ghi qua `toProfile` (`views/goal.js`, chỉ ghi câu học viên bấm) hoặc `A.setProfile` (`views/pages.js`), lưu ở `profile.goals`; ngày thi `profile.examDate`; giờ học mỗi ngày `plan.mins` (`views/plan.js`). Không đọc thẳng `profile.target`, không tạo bộ thứ hai. Kiểm: `scripts/muc-tieu-test.js`.
-- `A.oddsBlock` (`plan.js`, Nhà tiên tri) là tỷ lệ đậu theo điểm đề VSTEP đã làm. "Khả năng đạt" ở Tư vấn: đúng mục tiêu đang học thì lấy đúng số này (`A.oddsMine`), khách và mục tiêu khác theo `GOAL.odds`. Kịp hay chưa kịp: `A.goalStudy`, `A.goalWks`, `A.goalFit`, `A.goalMine` (docs/02 mục cuối).
+- `NhaTienTri` (`next/man/lo-trinh/manh.tsx`; số tính ở `A.loTrinh.tienTri`, `plan.js`) là tỷ lệ đậu theo điểm đề VSTEP đã làm. "Khả năng đạt" ở Tư vấn: đúng mục tiêu đang học thì lấy đúng số này (`A.oddsMine`), khách và mục tiêu khác theo `GOAL.odds`. Kịp hay chưa kịp: `A.goalStudy`, `A.goalWks`, `A.goalFit`, `A.goalMine` (docs/02 mục cuối).
 
 ## Thời hạn khóa đang mở dần
 
@@ -89,12 +89,12 @@ Lập 22/12/2026 sau lần sót popup Mua thêm còn nút 1/3/6/12 tháng. Đổ
 | 6 | Trang thanh toán, bước chọn gói | `views/checkout.js` `A.checkout` (nhánh `/^mo:/`) | thanh trượt `A.glSlider('cos')` + câu `A.moFit`; giá gạch chỉ khi Early bird |
 | 7 | Tính tiền đơn | `views/checkout.js` `A.orderCalc` | mo: không trừ tiền khóa cũ; Early bird theo % |
 | 8 | Giỏ hàng `#/gio-hang` (trống: khách thấy Tư vấn lộ trình, Xem học phí) | `views/checkout.js` `A.views.cart`, `cartRow` | bán theo tháng không thêm vào giỏ (đi qua trang chọn lộ trình) |
-| 9 | Trang Khóa học, thẻ mục tiêu (khối Tư vấn đạt mục tiêu mới trên cùng) | `views/pages.js` `A.goalOwnCard` (Gia hạn thêm tháng → Mua thêm) | không còn thẻ gợi ý Trọn bộ |
-| 10 | Trang một khóa | `views/khoa.js` `heroKhoa` (giá, `cdGoal`, `cdMonthBtn`) | "Từ X mỗi tháng", lối sang Tư vấn đạt mục tiêu |
+| 9 | Trang Khóa học, thẻ mục tiêu (khối Tư vấn đạt mục tiêu mới trên cùng) | `next/man/khoa-hoc/the.tsx` `TheMucTieu` (Gia hạn thêm tháng → Mua thêm) | không còn thẻ gợi ý Trọn bộ |
+| 10 | Trang một khóa | `next/man/khoa-hoc/MotKhoa.tsx` `heroKhoa` (giá, `cdGoal`, `cdMonthBtn`) | "Từ X mỗi tháng", lối sang Tư vấn đạt mục tiêu |
 | 11 | Trang chủ khách, Học phí | `views/pages.js` guestHome / `views/guest.js` `A.views.guestFee`, `A.gMoInfo` | chưa tư vấn: giá 1 tháng, học phí gồm gì, nút chính Tư vấn lộ trình, thanh trượt mở bằng Tự chọn số tháng; đã tư vấn: lựa chọn, lý do, nút Mua (docs/10 mục 47) |
 | 12 | Khung học thử | `views/gtry.js` `gTiers` | "Khi mua gói tháng" |
 | 13 | Dải Early bird | `account.js` `A.earlyBanner`, `A.early` | chữ `EARLY.textMo`, nút mở trang chọn lộ trình |
-| 14 | Gợi ý nâng cấp | `account.js` `A.upsellFor`, `A.upsellCard` | tắt (null) |
+| 14 | Gợi ý nâng cấp | `account.js` `A.upsellFor`; thẻ `TheNangCap` ở `next/man/khoa-hoc/the.tsx` | tắt (null) |
 | 15 | Mentor, Module mua ở trang riêng | `views/mentor.js`, `views/modules.js` | không nhắc Trọn bộ |
 | 16 | Tài trợ thành viên | `views/afi.js`, `afi.js` (gói `mo:N`); dòng "voucher không áp dụng" và dòng nhắc chọn khóa (`A.afiNote`, `A.afiPickNote`) ở `goal.js`, `pages.js`, `checkout.js` | theo gói tháng; kỳ thi ngoài voucher giữ nguyên học phí |
 | 17 | Admin | `src/admin/admin.js` nhóm Trang chọn lộ trình › Bán theo tháng, Early bird, Được tư vấn trước, Đơn chuyển khoản | ô mới đủ nhãn |

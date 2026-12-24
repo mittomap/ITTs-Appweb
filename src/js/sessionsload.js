@@ -1,7 +1,7 @@
 /* Tải sau mã và nội dung chưa cần ở trang mở đầu (bản đóng gói index.html, mentor.html; gói chia ở scripts/chia-goi.js).
    Lý do: điện thoại yếu, mạng 3G phải tải hết bài học, đề thi mới thấy trang đầu. Gói mở đầu chỉ có khung app, khung buổi (tên buổi, số trang,
    loại trang), khung đề (thông tin trên thẻ đề); phần còn lại tải ngay sau khi trang đầu hiện, hoặc khi có người vào trang cần nó.
-   - Tên gói: 'hoc' (mã học một buổi), 'sau' (mã các trang mở sau khác), 'react' (các màn viết bằng React, next/man), 'de' (câu hỏi đề luyện, thi thử), 'main' (nội dung buổi khóa chính), mã khóa khác (nội dung buổi khóa đó).
+   - Tên gói: 'hoc' (mã học một buổi), 'sau' (mã các trang mở sau khác), 'react' (React, các màn mở ngay sau khi đăng nhập, next/man/index.ts), 'man' (các màn React khác, next/man/sau.ts, cần 'react' trước), 'de' (câu hỏi đề luyện, thi thử), 'main' (nội dung buổi khóa chính), mã khóa khác (nội dung buổi khóa đó).
    - window.ITTS_GOI = { tên gói: đường dẫn } do build.sh ghi. dev.html, admin.html nạp đủ ngay nên không có biến này: mọi gói coi như đã có.
    - Trang nào cần gói nào: A.goiCan(hash). app.js gọi trước khi vẽ: thiếu gói thì hiện màn chờ, gói tới tự vẽ lại; mất mạng thì có nút Thử lại.
    - Nội dung tới thì thay khung; bản admin đã xuất bản, bản nháp vẫn đè lên như cũ (content.js: A.contentLate, A.draftJoin). */
@@ -11,7 +11,7 @@
   const MAIN = () => A.MAIN_COURSE || 'vstep-b1', ten = (cid) => (cid === MAIN() ? 'main' : cid); /* mã khóa → tên gói */
   const khung = (k) => { const L = k === 'main' ? A.VSTEP_SESSIONS : (A.COURSE_SESSIONS || {})[k]; return !!(L && L.__stub); };
   /* Gói đã có (hoặc không cần tải: admin đã xuất bản nội dung riêng cho khóa đó) */
-  const co = (k) => (k === 'sau' || k === 'hoc' || k === 'de' || k === 'react' ? !G[k] || st[k] === 'ok' : !khung(k));
+  const co = (k) => (k === 'sau' || k === 'hoc' || k === 'de' || k === 'react' || k === 'man' ? !G[k] || st[k] === 'ok' : !khung(k));
   A.goiCo = (ks) => [].concat(ks).every(co);
   const BAI = () => ['main'].concat(Object.keys(A.COURSE_SESSIONS || {})).filter((k) => !co(k));
 
@@ -43,7 +43,7 @@
     if (co(k) || st[k] === 'loading' || !G[k]) return;
     st[k] = 'loading';
     const s = document.createElement('script'); s.src = G[k]; s.async = true;
-    s.onload = () => { if (st[k] === 'loading') hong(k); }; /* tải xong mà không chạy tới cuối (file bị cắt giữa chừng) */
+    s.onload = () => { if (st[k] === 'loading' && !(k === 'man' && !co('react'))) hong(k); /* man chờ react */ }; /* tải xong mà không chạy tới cuối (file bị cắt giữa chừng) */
     s.onerror = () => { s.remove(); hong(k); };
     document.head.appendChild(s);
   });
@@ -52,20 +52,20 @@
   /* null = đã đủ gói; còn lại trả về HTML màn chờ và vẽ lại trang khi gói tới */
   A.goiCho = (ks) => {
     ks = [].concat(ks); if (A.goiCo(ks)) return null;
-    const fail = failed; failed = false;
+    const fail = failed, trang = ks.every((k) => k === 'react'); failed = false; /* trang: không chờ nội dung bài học nào */
     if (!fail) { waits = waits.filter((x) => !x.ve); waits.push({ ks, ve: 1, f: () => { if (document.querySelector('.ss-wait') && A.reroute) A.reroute(); } }); A.goiTai(ks); }
     const esc = A.esc || ((x) => x);
-    return `<section class="card empty ss-wait" aria-busy="${!fail}">${A.cam ? A.cam(fail ? 'sad' : 'think', 72) : ''}<p class="muted">${esc(fail ? T('lessonLoadFail', 'Chưa tải được bài học. Kiểm tra mạng rồi thử lại.') : T('lessonLoading', 'Đang mở bài học…'))}</p>${fail ? `<button type="button" class="btn b-r" onclick="App.reroute()">${esc(T('lessonLoadRetry', 'Thử lại'))}</button>` : ''}</section>`;
+    return `<section class="card empty ss-wait" aria-busy="${!fail}">${A.cam ? A.cam(fail ? 'sad' : 'think', 72) : ''}<p class="muted">${esc(trang ? T(fail ? 'pageLoadFail' : 'pageLoading', fail ? 'Chưa mở được trang. Kiểm tra mạng rồi thử lại.' : 'Đang mở trang…') : fail ? T('lessonLoadFail', 'Chưa tải được bài học. Kiểm tra mạng rồi thử lại.') : T('lessonLoading', 'Đang mở bài học…'))}</p>${fail ? `<button type="button" class="btn b-r" onclick="App.reroute()">${esc(T('lessonLoadRetry', 'Thử lại'))}</button>` : ''}</section>`;
   };
-  /* Gói cần cho một đường dẫn. Trang mở đầu, trang khách, Khóa học, giỏ hàng: không cần gì thêm; buổi học cần 'hoc' và nội dung khóa đó; mọi trang khác cần cả 'hoc', 'sau' */
+  /* Gói cần cho một đường dẫn. Trang của khách, giỏ hàng: không cần gì thêm; Trang chủ (đã đăng nhập), Khóa học, trang khóa: chỉ cần 'react' (màn React khác: 'react' và 'man'); buổi học cần 'hoc' và nội dung khóa đó; mọi trang khác cần cả 'hoc', 'sau' */
   const NHE = /^#\/?$|^#\/(tu-van|hoc-thu|khoa-hoc|khoa-hoc\/[\w-]+|(chon-lo-trinh|kiem-tra-dau-vao)(\/[\w-]+)?|gio-hang|thanh-toan(\/.*)?)\/?$/;
   A.goiCan = (h) => {
     if (A.adminMode && A.adminMode()) return Object.keys(G); /* Sửa trực tiếp: dò chữ trong mọi nội dung nên cần đủ */
-    h = String(h || '#/').split('?')[0]; if (NHE.test(h)) return [];
+    h = String(h || '#/').split('?')[0]; if (NHE.test(h)) return /^#\/khoa-hoc\/[\w-]/.test(h) || (/^#\/(khoa-hoc\/?)?$/.test(h) && !(A.auth && A.auth.guest)) ? ['react'] : []; /* khách mở #/, #/khoa-hoc: trang của khách (guest.js) */
     const m = h.match(/^#\/khoa-hoc\/([\w-]+)\/(buoi-)?/), r = m && m[2] ? ['hoc'] : ['hoc', 'sau'];
     if (m) r.push(ten(m[1]));
     if (/^#\/(luyen-tap|thi-thu|tien-do)/.test(h)) r.push('de');
-    if (/^#\/(module|tien-do|ho-so|dang-ky-thi)|\/so-cau-sai$/.test(h)) r.push('react'); /* màn viết bằng React */
+    if (/^#\/(module|tien-do|ho-so|dang-ky-thi|lo-trinh)|\/so-cau-sai$/.test(h)) r.push(...(/^#\/lo-trinh/.test(h) ? ['react'] : ['react', 'man'])); /* màn viết bằng React */
     if (/^#\/module/.test(h)) r.push('main'); /* từ, bài mẫu của module lấy từ các buổi khóa chính */
     return r;
   };
@@ -85,7 +85,7 @@
   const hang = () => {
     const own = (A.COURSES || []).filter((c) => c && c.owned).map((c) => c.id), my = A.myCourse && A.myCourse(), thu = !own.length && A.trialCourse && A.startExam && A.trialCourse(A.startExam());
     const N = navigator.connection || {}, tot = !N.saveData && (N.effectiveType || '') === '4g';
-    return ['hoc', 'sau'].concat([own.includes(my) ? my : '', ...own, thu ? thu.id : ''].filter(Boolean).map(ten), 'react', 'de', tot ? BAI() : []).filter((k, i, a) => a.indexOf(k) === i && !co(k) && G[k]);
+    return ['hoc', 'sau'].concat([own.includes(my) ? my : '', ...own, thu ? thu.id : ''].filter(Boolean).map(ten), 'react', 'man', 'de', tot ? BAI() : []).filter((k, i, a) => a.indexOf(k) === i && !co(k) && G[k]);
   };
   let loi = 0;
   const tiep = () => {
