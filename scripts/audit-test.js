@@ -64,8 +64,10 @@ let fail = 0; const check = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') +
     const c = await open({ who: 'admin' }), a = await page(c, O + 'admin.html#/'), z = await page(c, O + 'admin.html#/');
     await a.waitForFunction(() => window.App && App.adm); await z.waitForFunction(() => window.App && App.adm);
     await a.evaluate(() => { App.adm.W.PRACTICE[0].title = 'Tab A'; App.adm.saveKeys(['PRACTICE']); });
+    /* bộ nhớ trình duyệt sang tab khác mất vài mili giây (máy CI chậm thì lâu hơn): người thật chuyển tab chậm hơn thế nhiều, nên đợi tab kia đọc được rồi mới sửa tiếp */
+    const thay = (p, chu) => p.waitForFunction((t) => (localStorage.getItem('itts-admin-draft') || '').includes(t), chu, { timeout: 15000 }); await thay(z, 'Tab A');
     await z.evaluate(() => { App.adm.W.CONTACT.brand = 'Tab B'; App.adm.saveKeys(['CONTACT']); }); await z.waitForTimeout(200);
-    await z.evaluate(() => { App.adm.W.PRACTICE[1].title = 'Tab B'; App.adm.saveKeys(['PRACTICE']); }); await a.waitForTimeout(200);
+    await z.evaluate(() => { App.adm.W.PRACTICE[1].title = 'Tab B'; App.adm.saveKeys(['PRACTICE']); }); await a.waitForFunction(() => App.adm.W.PRACTICE[1].title === 'Tab B', null, { timeout: 15000 }).catch(() => {});
     const d = await a.evaluate(() => { const x = JSON.parse(localStorage.getItem('itts-admin-draft')); return [x.PRACTICE[0].title, x.PRACTICE[1].title, x.CONTACT.brand, App.adm.W.PRACTICE[1].title, !!x._mv.PRACTICE]; });
     check(d.join() === 'Tab A,Tab B,Tab B,Tab B,true', 'admin mở hai tab: sửa ở tab nào cũng còn, hai tab thấy phần của nhau', d);
     /* sửa cùng một mục mà tab kia chưa kịp nhận: trộn theo từng ô */
