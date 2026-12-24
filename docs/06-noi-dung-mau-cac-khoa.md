@@ -15,7 +15,7 @@ Anh chốt: nội dung khóa học trên app lấy từ OLMS, nơi học thuật
 | APTIS A2 | 24/24 buổi | |
 | VSTEP B2 | buổi 1–30 (buổi 18 là Mock 1, buổi 30 là Mock 2) | buổi 31–36 (OLMS chưa nhập tới; nhập tới đâu công cụ tự đưa lên tới đó) |
 | APTIS B1 | 24/24 buổi | |
-| APTIS B2 | 24/24 buổi (6 phần nghe ở buổi 1, 3, 4, 5, 6, 8 chờ file nghe) | |
+| APTIS B2 | 24/24 buổi (đủ file nghe từ sáng 24/12) | |
 | APTIS B1 Fast Track | chưa có trên OLMS | toàn bộ |
 
 Ngoài buổi học: đề Đọc, Nghe của OLMS thành **bài về nhà** (phần `homework` cuối buổi: 23 buổi B1, 32 buổi B2; buổi kiểm tra không có) và **32 đề luyện** `src/js/data/practice-olms.js`. Tên buổi, trọng tâm, bảng Tự đánh giá của B1 ở `scripts/olms/ten-buoi.json`; các khóa khác giữ của app.
@@ -30,6 +30,7 @@ Ngoài buổi học: đề Đọc, Nghe của OLMS thành **bài về nhà** (ph
 - **Không tự làm được:** bản artifact trên claude.ai (thread đăng trong lần đẩy sau); tên khóa mới trên OLMS chưa có trong bảng `KHOA` của `chuyen.js`; nội dung đã xuất bản từ trang quản trị (`content-data.js`) đè lên file dữ liệu nên buổi đã sửa và xuất bản trong admin sẽ không đổi theo OLMS.
 - **Sửa từng câu lỗi** (đáp án trùng, số câu lệch, thiếu lời dẫn, câu bảo nộp giáo viên): thêm một dòng vào `scripts/olms/sua-cau.js` hoặc `sua-cau-moi.js` (bảng của Pre-VSTEP, APTIS B1, VSTEP B2 từ buổi 25: chữ, lời dẫn, đáp án cũng nhận, tên buổi, trọng tâm, Tự đánh giá, tiêu chí tự chấm) theo khóa/buổi, không sửa thẳng file dữ liệu. OLMS sửa câu đó rồi thì dòng tự hết tác dụng và nhật ký nhắc dọn. File này cũng đổi "câu 5–12" của bài viết, nói nhiều bước thành "hoạt động 2–9" vì app chia trang khác đề giấy.
 - **Trang hỏi về đoạn vừa nghe mà OLMS không gắn file nghe:** `sua.js` tự mang nút nghe và lời thoại của trang nghe liền trước sang khi đề ghi "Nghe lại đoạn ghi âm", "bài vừa nghe"; trang không ghi gì thì thêm mã vào `NGHE_TIEP`.
+- **Nút nghe phải nằm ngay ở câu cần nghe** (24/12, `sua.js`): trong phần nghe, và mọi trang dặn "Nghe lại", "Nghe và…", câu điền, nối, sắp xếp, trắc nghiệm đứng sau trang có đoạn ghi âm thì mang nút nghe và lời thoại theo (trừ trang soi lỗi, so hai lần làm). Trang đệm "Nghe giám khảo hỏi" của OLMS được gộp vào câu nói có ảnh ngay sau. Gợi ý của câu điền đầu ("Hai chữ", "r…") bị nhập lên đề chung thì trả về câu đầu. `cap-nhat-test.js` canh hai điều đầu trên dữ liệu thật.
 - **Đổi vài chữ trong một buổi** (câu mơ hồ, đáp án lộ, tiếng Anh gượng): thêm một dòng vào `SUA_CHU`, đáp án nhận thêm thì `NHAN_THEM`, `SUA_DE` (đổi đề của đúng một câu), đều ở cuối `scripts/olms/sua.js`. Bài mẫu OLMS quá ngắn: ghi nguyên văn vào `mauCu` trong `loi-giai.json`, OLMS sửa thì tự dùng bài của OLMS.
 - **Lời giải, bài mẫu, mẹo soạn thêm** (23/12/2026): `scripts/olms/loi-giai.json`, gắn bởi `loi-giai.js` ở cuối mỗi lần chuyển. `ex` là lời giải cho câu OLMS bỏ trống hoặc chỉ chép lại đáp án (hơn 1.400 câu); `mau` là bài mẫu và tiêu chí tự chấm viết lại cho dễ hiểu; `meo` thay các mẹo nói luôn đáp án của một câu trong phần (mẹo hiện trước khi làm bài). OLMS viết lời giải thật, đổi câu hay đổi đáp án thì bản soạn thêm tự nhường. Sau mỗi lần chuyển, nhật ký có dòng "còn thiếu lời giải: ...; bài mẫu: ..." để soạn tiếp.
 - **Không gộp câu** (anh chốt tối 23/12/2026, docs/10 mục 57): mỗi câu của OLMS là một câu trong app, màn học mở từng câu một. Công cụ không được thêm luật gom câu lại để giảm số hoạt động.
@@ -72,7 +73,7 @@ Không ghi tài khoản, cookie, dữ liệu thô của OLMS vào repo, nhật k
 
 **Bài nghe thiếu file:** phần nghe có trang "Trước khi nghe" mà OLMS chưa có file nghe thì công cụ chưa đưa lên app, nhật ký ghi "chưa có file nghe trên OLMS"; các phần sau tự đánh số lại. OLMS có file thì lượt sau tự lên. Trang chỉ có lời thoại trong lời giải thì app đọc bằng giọng máy.
 
-**Còn thiếu (sáng 23/12):** file nghe hoạt động 2 của 6 phần nghe APTIS B2 (buổi 1, 3, 4, 5, 6, 8; phần tự lên khi OLMS có file; 12 phần nghe APTIS B1 đã có file và đã lên); file nghe trang phát âm buổi 3, buổi 4 và Strategy buổi 4; tranh APTIS B1 buổi 2 (sắp xếp bài tả ảnh), buổi 10 (Strategy Speaking Part 2); tranh Pre-VSTEP buổi 7 (Spot the differences).
+**Còn thiếu (sáng 24/12; 6 phần nghe APTIS B2 đã có file và đã lên):** file nghe trang phát âm buổi 3, buổi 4 và Strategy buổi 4; tranh APTIS B1 buổi 2 (sắp xếp bài tả ảnh), buổi 10 (Strategy Speaking Part 2); tranh Pre-VSTEP buổi 7 (Spot the differences).
 
 **Học thuật cần bổ sung trên OLMS** (bộ chuyển đang bỏ 14 trang vì đề nhắc tranh hoặc file nghe mà không có): VSTEP B1 buổi 13 (Nghe, luyện đề), buổi 14 (Nghe); APTIS A2 buổi 1, 2, 3, 4, 7, 9, 14 (tranh, file nghe). Ngoài ra: đa số file nghe chưa có lời thoại; một số bài Viết, Nói chưa có bài mẫu; khoảng 38 câu "Lỗi hay mắc" có phương án để lộ đáp án.
 File nghe, hình phát thẳng từ địa chỉ OLMS: OLMS đổi địa chỉ hay khóa quyền xem thì app mất tiếng, mất hình.

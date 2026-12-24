@@ -17,6 +17,7 @@ const dev = fs.readFileSync(path.join(root, 'dev.html'), 'utf8');
 const files = [...dev.matchAll(/src="(src\/js\/data\/[^"?]+)/g)].map((m) => m[1]);
 files.forEach((f) => require(path.join(root, f)));
 try { require(path.join(root, 'src/js/art.js')); } catch (e) { /* art.js có thể cần DOM; bỏ qua */ }
+try { require(path.join(root, 'src/js/art-toeic.js')); } catch (e) { /* như trên */ }
 /* Question template theo tài liệu đặc tả: dạng mới soát bằng luật chung của src/js/qt.js; nội dung kiểu cũ còn được soát xem sau khi tự chuyển có hợp lệ không */
 const QT = require(path.join(root, 'src/js/qt.js'));
 const PICS = A.art ? Object.keys(A.art) : ['station', 'library', 'phone', 'shop', 'lantern', 'letter', 'garden', 'laptop', 'home', 'family', 'words'];
