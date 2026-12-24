@@ -5,6 +5,8 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 ## 24/12/2026
 
 - **Bỏ tim trong bài học** (anh chốt): bỏ ở màn học, lời bé, tour, Sổ tay, trợ lý bé, admin và khối Học thử trên web. Làm sai vẫn vào Sổ câu sai; chuỗi ngày, combo, XP giữ nguyên. docs/02 mục "Màn học, đề luyện".
+- **Khóa học của bạn:** trang Khóa học có hàng thẻ các khóa đang có hoặc đang học thử, ngay dưới thanh tư vấn, bấm vào là tới trang khóa. docs/02 mục Trang khóa, kiểm bằng `khoa-test.js`.
+- **Ô trình độ của chặng** ghi đủ "VSTEP B1", "TOEIC 450" thay cho "B1", "450".
 - **Cấp bậc khóa, chặng, bài** (anh: "chưa rõ ràng về cấp bậc"): cột bài trong màn học và trang khóa phân cấp bằng cỡ chữ, chỗ thụt và ô trình độ; chặng đang học cũng thu gọn được. docs/10 mục 59, kiểm bằng `khoa-test.js`.
 - **Tài khoản demo mở trước 7:40 sáng:** bài học gần nhất không còn ghi giờ ở tương lai, nên đổi mục tiêu sang kỳ thi khác thì thẻ khóa và ngày thi theo đúng.
 - **APTIS B1 → B2 đủ file nghe:** kéo 338 file từ OLMS (187 bài), 6 phần nghe còn thiếu đã lên. Nút nghe nằm ngay ở câu cần nghe, câu sắp xếp và nối cũng có. docs/06 mục Nội dung lấy từ OLMS, docs/olms-nhat-ky.md.
