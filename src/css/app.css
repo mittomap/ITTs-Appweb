@@ -4979,7 +4979,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .cur>.btn{flex:none}
 .cur-only{margin:0;padding:10px 14px;border-radius:12px;background:var(--soft2);font-size:14px;flex:none}
 .path-cur{align-self:flex-start}
-/* Khóa học khi có từ 2 kỳ thi (pages.js A.goalOwnCard, anh 23/12/2026): mỗi kỳ thi một nền nhạt và họa tiết riêng theo màu kỳ thi (--ex = A.EXAMS[ex].color, sửa ở admin),
+/* Khóa học khi có từ 2 kỳ thi (pages.js A.goalOwnCard, anh 23/12/2026): mỗi kỳ thi một họa tiết riêng theo màu kỳ thi, nền gần trắng (độ đậm: khối "Cân màu thẻ khóa" cuối file) (--ex = A.EXAMS[ex].color, sửa ở admin),
    tên kỳ thi là nhãn nền nhạt chữ màu kỳ thi ở đầu thẻ (không tranh điểm nhấn với nút Học tiếp). Một kỳ thi thì giữ nền theo màu bé. Không dùng viền màu */
 .ex-on{--exa:30%;--exm:radial-gradient(circle,color-mix(in srgb,var(--ex) var(--exa),transparent) 2.5px,transparent 3px);--exs:26px 26px;--ext:7%;gap:8px}
 .g-own1.ex-on+.g-own1.ex-on{margin-top:16px}
@@ -5275,4 +5275,25 @@ html:has(.gl-odds) .tutor-bubble,html:has(.gl-res:not(.wait)) .tutor-bubble,html
   .kh-l .kh-v{width:32px;min-height:32px;padding:0;border-radius:50%}.kh-l .kh-v>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 @media (max-width:359px){.kh-l .kh-i{display:none}.kh-l .kh-c .kh-t{padding-left:4px}}
 @media (prefers-reduced-motion:reduce){.kh-c{transition:none}}
+/* Cân màu thẻ khóa (anh 24/12/2026: "màu sắc của các block khóa học bên dưới làm mờ nhạt các phần khác"): thẻ mục tiêu ở trang Khóa học và khối đầu trang khóa.
+   Nền gần trắng, màu kỳ thi chỉ còn ở nhãn tên, quầng nhạt và họa tiết quanh bé; khối chặng nền trắng; màu đậm chỉ dành cho nút Học tiếp. Bố cục, thành phần giữ nguyên */
+.hz-g,.hz-c{--tm:var(--ex,var(--ac));background:radial-gradient(420px 260px at 96% 0%,color-mix(in srgb,var(--tm) 13%,transparent) 0%,transparent 75%),color-mix(in srgb,var(--tm) 3%,var(--card));box-shadow:0 1px 0 var(--line2),0 0 0 1px var(--line)}
+.ex-on{--exa:13%}
+.ex-on .hz-g{background:radial-gradient(420px 260px at 96% 0%,color-mix(in srgb,var(--ex) 13%,transparent) 0%,transparent 75%),color-mix(in srgb,var(--ex) 3%,var(--card))}
+.g-own1 .g-own-info{background:var(--card)}.ex-on .g-own-info{background:color-mix(in srgb,var(--ex) 2.5%,var(--card))}
+.hz-g .hz-a>.btn.b-o{background:var(--card);box-shadow:0 0 0 1.5px var(--line2)}
+.hz-g .rd-i{background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.hz-g .rd-n::before{background:color-mix(in srgb,var(--line) 70%,var(--card))}
+.hz-g .rd-n.on::before{background:color-mix(in srgb,var(--ac) 50%,var(--card))}
+.hz-g .rd-n>a,.hz-g .rd-n>span,.hz-g .rd-n.gap>button{box-shadow:0 2px 0 var(--line2),0 0 0 1px var(--line)}
+.hz-g .rd-n.on:not(.cur)>a,.hz-g .rd-n.gap.on>button{background:color-mix(in srgb,var(--ac) 25%,var(--card));color:var(--acI);box-shadow:0 2px 0 color-mix(in srgb,var(--ac) 42%,var(--card))}.hz-g .rd-n.on:not(.cur)>a svg{stroke-width:3}
+.hz-g .rd-n.end>span{box-shadow:none}.hz-g .rd-n.soon>span{background:var(--card);color:var(--ink2);box-shadow:0 0 0 1px var(--line)}
+.hz-g .hz-stair li>a,.hz-g .hz-stair .hz-sq{box-shadow:0 0 0 1px var(--line)}
+.hz-g .hz-stair i{background:color-mix(in srgb,var(--ac) 26%,var(--card))}
+.hz-g .hz-stair li.on b{color:var(--ink)}
+/* điện thoại, từ 5 bậc (TOEIC từ 250): ô hẹp, chỉ ghi mức tới, không cắt chữ */
+@media (max-width:759px){.hz-stair:has(li:nth-child(5)) .hz-tu{display:none}
+  .hz-g,.hz-c,.ex-on .hz-g{background:radial-gradient(300px 190px at 100% 0%,color-mix(in srgb,var(--tm) 19%,transparent) 0%,transparent 78%),color-mix(in srgb,var(--tm) 4%,var(--card))}
+  .ex-on .hz-g::after{content:"";position:absolute;z-index:-1;top:0;right:0;width:104px;height:88px;background-image:var(--exm);background-size:var(--exs);-webkit-mask-image:radial-gradient(circle at 100% 0%,#000 35%,transparent 80%);mask-image:radial-gradient(circle at 100% 0%,#000 35%,transparent 80%);pointer-events:none}}
+@media (max-width:359px){.hz-stair:has(li:nth-child(4)) .hz-tu{display:none}}
 @media (max-width:380px){.gm-row .f-open-g,.gt-strip-g{grid-template-columns:minmax(0,1fr)}}
