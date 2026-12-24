@@ -4,6 +4,9 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 24/12/2026
 
+- **Tên bài theo đúng OLMS** cho cả 6 chặng VSTEP, APTIS (anh so hai bên thấy tên khác nhau, tưởng lấy nhầm khóa). So lại đủ 1.990 bài OLMS; tên giờ do công cụ kéo OLMS tự đặt. docs/06.
+- **Nhãn OLMS / Demo** cạnh chặng, bài, đề luyện, đề thi thử, trong admin. Bài đã so giống OLMS mới có nhãn OLMS. Tắt ở admin › Sẵn sàng mở bán. docs/06, `nguon-test.js`.
+- **Thẻ từ vựng:** cả bộ đủ hình mới hiện hình. docs/10.
 - **Hỏi Mentor** (anh: bấm vào phòng mà còn vọng tiếng gọi, chuông kêu mấy lần; học viên không cần biết ca trực): chuông chỉ kêu ở một tab, bấm Vào phòng là im ở mọi tab, mọi máy; phía học viên chỉ báo có phòng đang mở hay không; nút trong dải báo có kiểu lại. docs/02 (tìm "Chuông chỉ kêu ở một nơi"), docs/10 mục 61.
 - **Cổng Mentor, gọi lại lần hai:** hết kẹt "Đang vào phòng", có lại nút Bỏ lượt. docs/02 mục "Gọi lại lần hai".
 - **Bỏ tim trong bài học** (anh chốt): bỏ ở màn học, lời bé, tour, Sổ tay, trợ lý bé, admin và khối Học thử trên web. Làm sai vẫn vào Sổ câu sai; chuỗi ngày, combo, XP giữ nguyên. docs/02 mục "Màn học, đề luyện".

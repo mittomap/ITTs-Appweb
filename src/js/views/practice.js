@@ -33,7 +33,7 @@
           const m = A.skMeta(t.skill), b = best(t.id), lk = !A.guestCan('p', t.id) && !A.testDone('p', t.id), mx = t.skill === 'mixed' ? A.mixState(t) : null, dr = lk ? null : dft(t), on = !!(mx ? mx.on : dr), fin = !!(mx && mx.tot && mx.n >= mx.tot), tx = A.uiTx;
           const sk = mx ? [...new Set((t.blocks || []).map((x) => x.skill))] : [];
           const timer = mx || (A.auth && A.auth.guest) ? '' : `<label class="tc-timer" data-tour-at="timer" title="Tích để tính giờ ${t.mins} phút, nộp bài mới xem đáp án"><input type="checkbox" data-timer="${t.id}" ${tOn(t.id) ? 'checked' : ''}><span>Bấm giờ</span></label>`;
-          return A.testCard({
+          return A.testCard({ id: t.id,
             cls: lk ? 'g-locked' : '', attr: lk ? A.guestLockAttr('more', ex) : '',
             ico: `<span class="ico" style="background:${m.tint};color:${m.color}">${icon[m.icon](18)}</span>`,
             kind: mx ? A.testKinds(sk) : m.name,
