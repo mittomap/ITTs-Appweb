@@ -1,4 +1,4 @@
-/* Chữ xuống dòng cho đúng (docs/10 mục 61; anh 24/12/2026: "khả năng đạt / B1" rớt một chữ; "thừa chỗ nhưng vẫn bị cắt dòng").
+/* Chữ xuống dòng cho đúng (docs/10 mục 62; anh 24/12/2026: "khả năng đạt / B1" rớt một chữ; "thừa chỗ nhưng vẫn bị cắt dòng").
    Mở mọi trang của từng loại người dùng, admin, Cổng Mentor ở máy tính, máy tính bảng và điện thoại, đo chỗ xuống dòng thật trên màn (ngat-dong-do.js):
    chữ rớt lẻ ở dòng cuối, cụm bị tách (30 / phút, VSTEP / B1, A2 / → B1), khung chữ hẹp làm xuống dòng sớm khi còn chỗ, chữ tràn khung.
      python3 scripts/may-chu.py &  node scripts/ngat-dong-test.js [loại người dùng] [cỡ]     (~2 phút; smoke-test tự gọi). GHI=file.json: ghi mọi chỗ tìm thấy. */
