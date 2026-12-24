@@ -516,7 +516,7 @@
       const label = q.type || (q.kind === 'passage' ? (q.plain ? A.qt.tenGiang(q) : UT('lsRich', 'Bài đọc')) : (KIND[q.kind] || [q.kind])[0]);
       const con = q.kind === 'passage' ? (q.qs || [])[0] : null; /* câu đang làm: nhãn ghi dạng của chính câu đó */
       const nhan = q.kind === 'mw' ? UT('lsWriteTag', 'Bài viết') : con ? A.qt.name(con.kind) : label;
-      const hk = con ? con.kind : q.kind === 'pic' && q.type ? '' : q.kind; /* nhãn riêng (Trả lời câu hỏi) thì không hiện mẹo Tả tranh. */ /* mẹo theo dạng câu: bài giảng, bộ câu hỏi lấy mẹo của câu con */
+      const hk = con ? con.kind : ['pic', 'speak'].includes(q.kind) && q.type ? '' : q.kind; /* nhãn riêng (Trả lời câu hỏi) thì không hiện mẹo Tả tranh. */ /* mẹo theo dạng câu: bài giảng, bộ câu hỏi lấy mẹo của câu con */
       const len = q.kind === 'passage' && q._len;
       const boGio = (s) => String(s || '').replace(/\s*thời gian gợi ý:?\s*\d+ phút\.?\s*/i, ' ').trim(); /* giờ gợi ý đã nằm trên nút Bấm giờ, không làm tiêu đề */
       const prompt = q.kind === 'cards' ? q.instr : q.kind === 'theory' ? q.instr : q.kind === 'dialogue' ? q.instr : q.kind === 'speak' || q.kind === 'write' ? q.instr : q.plain && q.title ? q.title : boGio(q.p) || q.instr || (len ? q.qs[0].p : '') || (q.kind === 'passage' && (q.text || []).length ? UT('lsReadAsk', 'Bạn đọc bài rồi trả lời các câu hỏi.') : '') || q.title || (q.kind === 'passage' ? UT('lsSetAsk', 'Làm câu sau.') : '');

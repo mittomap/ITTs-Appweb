@@ -3721,7 +3721,7 @@ body:has(.g-top) .afi-vt::before,body:has(.g-top) .afi-vt::after{background:var(
 .qx-sam{padding:12px 14px;border-radius:12px;background:var(--grnT);font-size:15px;line-height:1.55;white-space:pre-line}.qx-sam b{display:block;color:var(--grnI);font-size:13px}
 .qx-pics{display:grid;gap:14px;justify-content:center;grid-template-columns:minmax(0,480px)}.qx-pics.n2{grid-template-columns:repeat(2,minmax(0,380px))}
 .qx-pics figure{margin:0}.qx-pics svg,.qx-pics img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}.qx-pics figcaption{margin-top:6px;text-align:center;font-size:14px;color:var(--mute)}
-.qx-ask{font-size:17px;line-height:1.5;font-weight:600}
+.qx-ask{font-size:17px;line-height:1.5;font-weight:600;white-space:pre-line}
 .qx-read{padding:16px 18px;border-radius:14px;background:var(--soft2,var(--soft));font-size:19px;line-height:1.7;white-space:pre-line}
 .qx-mau{justify-content:flex-start}.qx-audio{width:100%;max-width:420px;height:40px}.qx-err{font-size:14px;margin:0}
 .rl-col-q .qx-lm{grid-template-columns:1fr}

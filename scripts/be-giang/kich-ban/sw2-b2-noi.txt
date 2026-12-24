@@ -17,7 +17,9 @@ dâu: [[I like telling stories. The question was about my favorite shop,]] = Tô
 dâu: [[but I talked about my cousin's new car.]] = tôi lại nói về xe mới của anh họ.
 cảnh: lớp
 bảng: Ai mắc lỗi gì?
-hình: 👨‍🔧 👩‍💻 👨‍🍳
++ {k:Diego}, thợ điện
++ {k:Hana}, lập trình viên
++ {k:Karim}, đầu bếp
 cam nghĩ: Bạn nhớ lại xem ai mắc lỗi gì nhé.
 
 == n1a | Diego trả lời quá ngắn | no | Bạn chọn Diego
@@ -168,14 +170,16 @@ cam: Câu hai trả lời vế còn lại. [[I usually drink it at my desk in th
 bảng: Câu 3 thêm chi tiết
 + After lunch, I go to a café with a coworker {k:because} we like to have a short break.
 cam vui: Câu ba thêm chi tiết. [[After lunch, I go to a café with a coworker because we like to have a short break.]]
-bảng: Bí thì thêm lý do, ví dụ
-+ Lý do: {k:because} …, {k:so} …
-+ Ví dụ: {k:such as} …, {k:for example}, …
-cam: Bí chi tiết thì bạn thêm một lý do, hoặc một ví dụ.
-bảng: Hoặc thêm người, lúc, một lần
-+ Người, lúc: {k:with} …, {k:on} …, {k:after} …
-+ Một lần: {k:Last week}, … / {k:Last month}, …
-cam: Bạn cũng có thể nói đi với ai, lúc nào, hoặc kể một lần cụ thể.
+bảng: Thêm lý do, ví dụ
++ I shop there {k:because} it's close to my office.
+cam: Bí chi tiết thì bạn thêm một lý do. [[I shop there because it's close to my office.]]
++ I like simple food, {k:such as} soup and rice.
+cam: Hoặc một ví dụ. [[I like simple food, such as soup and rice.]]
+bảng: Thêm người, thời gian
++ I usually go {k:with} my sister {k:on} Sundays.
+cam: Bạn nói đi với ai, lúc nào cũng được. [[I usually go with my sister on Sundays.]]
++ {k:Last week}, I bought two shirts there.
+cam: Hoặc kể một lần cụ thể. [[Last week, I bought two shirts there.]]
 cam nghĩ: Bạn chọn câu trả lời tốt nhất cho đề sau nhé.
 
 == n5a | Có lý do, có ví dụ mà vẫn thiếu | no | Bạn chọn A

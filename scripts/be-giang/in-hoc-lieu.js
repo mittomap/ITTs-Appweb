@@ -14,7 +14,7 @@ function cau(q, sau) {
   if (q.audio) p(`**File nghe:** ${e(path.basename(q.audio))}, nghe lại được, có chỉnh tốc độ`);
   if (q.kind === 'cards') q.items.forEach((x) => p(`- **${e(x[0])}** ${e(x[4])}. ${e(x[2])}  \n  Ẩn, bấm thẻ mới hiện: ${e(x[1])}`));
   if (q.s) p(o(q.s)); if (['pic', 'speak'].includes(q.kind)) p(e(q.q));
-  if (q.prep || q.lim) p(`**Giờ:** ${q.prep ? `chuẩn bị ${q.prep} giây, ` : ''}nói ${q.lim} giây${q.thi ? '. Làm như thi, không có chỗ soạn trước' : ''}`);
+  if (q.prep || q.lim) p(`**Giờ:** ${q.prep ? `chuẩn bị ${q.prep} giây, ` : ''}nói ${q.lim} giây${q.thi ? '. Không có chỗ soạn trước' : ''}`);
   if (q.kind === 'theory') { p(e(q.title)); q.rows.forEach((r) => p(`- ${e(r.join(': '))}`)); dong('Ví dụ', q.note); }
   if (q.opts) q.opts.forEach((t, i) => p(`- ${LET[i]}. ${e(t)}`));
   if (q.pairs) { p(q.pairs.map((x) => e(x[0])).join(' · ')); p('Nghĩa, xếp lẫn: ' + q.ro.map((i) => e(q.pairs[i][1])).join(' · ')); an.push('Đáp án: ' + q.pairs.map((x) => x.join(' = ')).join('; ')); }
@@ -23,7 +23,7 @@ function cau(q, sau) {
   if (typeof q.a === 'number') an.push(`Đáp án: ${LET[q.a]}`); if (typeof q.a === 'string') an.push(`Đáp án: ${q.a}${(q.acc || []).length ? ` (nhận thêm: ${q.acc.join('; ')})` : ''}`);
   (q.boxes || []).forEach((b) => { p(`- Ô viết “${e(b[0])}”${b[1] ? `. Mở đầu: ${e(b[1])}` : ''}`); an.push(`Câu mẫu, ${b[0]}: ${b[4]}`); });
   if (q.hints) q.hints.forEach((t) => p(`- ${e(t)}`));
-  (q.goiY || []).forEach((t, i) => p(`**Ẩn, gợi ý ${i + 1}:** ${e(t)}`));
+  const vt = !['pic', 'mw', 'speak'].includes(q.kind); (q.goiY || []).forEach((t, i) => p(`**Ẩn, gợi ý ${i + 1}${vt ? ' \\[viết thêm, chờ duyệt\\]' : ''}:** ${e(t)}`));
   if ((q.checks || []).length) p(`**${q.ck1 ? 'Tự chấm, chọn một mức' : 'Tự chấm'}:** ${q.checks.map(e).join(' · ')}`);
   if (q.sample) an.push('Bài mẫu: ' + q.sample); if (q.mau) an.push('Nghe bài mẫu: ' + path.basename(q.mau)); if (q.script) an.push('Lời file nghe: ' + q.script);
   if (q.ex) an.push('Giải thích: ' + (q.bs ? q.ex.replace(q.bs, `[viết thêm, chờ duyệt: ${q.bs}]`) : q.ex));
@@ -34,7 +34,7 @@ function video(q) {
   q.segs.forEach((s) => { const nh = /^n\d+[a-z]$/.test(s.id); p(`#### ${nh ? 'Nhánh giảng lại' : 'Đoạn ' + s.id.slice(1)}: ${e(s.name)}`); if (nh) p('Chỉ hiện sau khi học viên trả lời, theo đúng đáp án đã chọn.');
     (kb[s.id] || []).forEach((d) => { const m = /^(cam|đào|dâu)[^:]*:\s*(.*)$/.exec(d); p(m ? `Bé ${m[1][0].toUpperCase() + m[1].slice(1)}: ${e(m[2].replace(' = ', ' Phụ đề: '))}` : `- ${e(d)}`); }); if (s.ask) { p('**Video dừng, hỏi:**'); cau(s.ask, 'trả lời'); } });
 }
-p(`Đủ nội dung nửa Speaking của bài. Chỗ không ghi “Ẩn” là hiện sẵn. Chỗ [viết thêm, chờ duyệt] không có trong handout.`);
+p(`Đủ nội dung nửa Speaking của bài. Chỗ không ghi “Ẩn” là hiện sẵn. Chỗ [viết thêm, chờ duyệt] không có trong handout. Đáp án “nhận thêm” gồm cả từ handout cho phép và từ thêm để không chấm oan, cũng cần duyệt.`);
 S.parts.forEach((P, i) => { p(`## Phần ${i + 1}. ${e(P.title)} (${P.mins} phút)`); (P.tips || []).forEach((t) => dong('Mẹo', t)); P.pages.forEach((q, j) => { if (q.kind === 'tvideo') { dong('Đề bài', q.instr); return video(q); } p(`### Câu ${j + 1}. ${e(q.ma || '')}`); cau(q); }); });
 p('## Cuối bài'); S.docs.forEach((d) => p(`**Tài liệu:** ${e(d.name)}. ${e(d.note)}`)); S.tasks.forEach((t) => p(`**Bài thầy giao, có người chấm:** ${e(t.name)}. ${e(t.text)}`)); p('**Tự đánh giá, chưa đạt thì hiện chỗ cần ôn:**'); S.self.forEach((x) => p(`- ${e(x[0])} Chưa được thì: ${e(x[1])}`));
 fs.writeFileSync(RA, L.join('\n')); console.log(RA, L.length);
