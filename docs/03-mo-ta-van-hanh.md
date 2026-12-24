@@ -102,6 +102,7 @@ node scripts/tvideo-test.js        # khi sửa video tương tác TOEIC (tvideo.
 node scripts/soan-noi-test.js      # khi sửa chỗ soạn bài trước khi nói, link câu mẫu (src/js/soan-noi.js), ~25 giây; smoke-test tự gọi
 node scripts/hoc-test.js           # khi sửa màn học, menu Thêm, Nối cặp, Luyện nhanh, sw.js: đi như học viên trên điện thoại và máy tính; smoke-test tự gọi
 node scripts/mot-cau-test.js       # NGUYÊN TẮC CỨNG: mỗi màn học một câu, quét mọi bài mọi khóa (docs/10 mục 57), khi sửa lesson.js, qt.js hoặc nội dung bài: ~5 phút; smoke-test tự gọi
+node scripts/so-cau-test.js        # số câu ở đầu phần, dãy ô, màn xong, cột bài khớp nhau (docs/10 mục 60), quét mọi phần mọi khóa, khi sửa lesson.js, util.js (A.partTally, A.khongCham): ~1 phút; smoke-test tự gọi
 node scripts/meo-test.js           # khi sửa màn học (lesson.js), mẹo, Mini-test, đếm câu, nút Quay lại (dialog.js): ~40 giây; smoke-test tự gọi
 node scripts/cham-diem-test.js     # khi đụng cách chấm (qt.js points, lesson.js finish), sổ câu sai, loại phần qt trong Thi thử, đề APTIS B1 số 2: ~60 giây; smoke-test tự gọi
 node scripts/qt-them-test.js       # khi sửa 8 dạng câu thêm (src/js/qt-them.js, src/admin/qt-them.js): học viên + trình soạn, ~40 giây; smoke-test tự gọi
@@ -142,6 +143,7 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | `khuyen-nghi-test.js` | Khuyến nghị tốc độ: quét hơn 16.000 tổ hợp (kỳ thi, mức đang có, mức cần đạt, ngày thi, giờ mỗi ngày, tốc độ), tự tính lại giờ và tuần, so từng câu giữa app và web, rồi bấm thử màn khách và học viên. ~30 giây; smoke-test tự gọi |
 | `toc-do-test.js` | Chương trình theo tốc độ: admin tạo, dán từ Excel, bật; app chỉ hiện tốc độ đủ chương trình, đúng danh sách bài học. Ảnh: `ANH=/thu/muc` |
 | `kip-test.js` | Kịp hay chưa kịp ngày thi, khả năng đạt: Tư vấn, Lộ trình, Trang chủ nói cùng một điều; quét hơn 7.000 tổ hợp học viên đang học, kể cả còn 1 ngày và học 2 ngày một tuần; bấm nút ở Lộ trình rồi mở Tư vấn. Địa chỉ: `BASE` |
+| `sat-thang-test.js` | Lộ trình sát mốc tháng: số tháng gợi ý nhỏ nhất đủ ngày học, câu dưới thanh khớp số, nhiều ngày bắt đầu | ~20 giây |
 | `so-gio-test.js` | Số phút mỗi phần, số tuần mỗi chặng, giờ mỗi ngày của Lộ trình khớp với tư vấn; số phần mỗi bài là số thật. Địa chỉ: `BASE` |
 | `tin-nhan-test.js` | Bấm mọi nút Zalo có tin viết sẵn: tin đọc như người nhắn (không nhãn, gạch đầu dòng, link), đủ điều học viên đã chọn. `IN=1` in hết tin (~20 giây) |
 | `khoa-test.js` | Trang khóa: đủ chặng, link vào đúng chặng, mở và thu gọn, Quay lại, quyền vào bài, cột bài trong màn học; 6 loại học viên, 2 cỡ màn |
@@ -309,8 +311,8 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `itts-exam-<mã>[-l]` | Bài luyện tập làm dở + đồng hồ | `practice.js` |
 | `itts-mock-<mã>` | Bài thi thử làm dở + đồng hồ | `mock.js`, `mock-a2.js` |
 | `itts-timer-per` | Đề nào bật bấm giờ | `practice.js` |
-| `itts-exam-regs` | Hồ sơ đăng ký thi (**CCCD, ảnh giấy tờ**) | `examreg.js`, admin |
-| `itts-exam-reg-draft[-<mã>]` | Nháp hồ sơ đăng ký thi | `examreg.js` |
+| `itts-exam-regs` | Đăng ký thi, bản sao từ máy chủ, số giấy tờ đã che | `examreg.js` |
+| `itts-exam-reg-draft[-<mã>]` | Đơn đăng ký thi đang điền dở (**có số giấy tờ**, gửi xong tự xóa) | `examreg.js` |
 | `itts-reports`, `itts-report-draft` | Phản ánh, nháp phản ánh | `report.js`, admin |
 | `itts-consults` | Yêu cầu tư vấn (lựa chọn Được tư vấn trước trong hộp Mua thêm) | `account.js`, admin |
 | `itts-mentor-q` | Điều hành buổi trong ngày, tin nhắn hỏi Mentor và câu trả lời, lịch sử lượt, cộng bù `cred` (app và admin cùng trình duyệt dùng chung; chỉ dùng khi chưa điền máy chủ) | `mentorq.js`, `views/mentor.js`, admin |

@@ -29,7 +29,7 @@
     MODULES: (p) => ((A.MODULES || {})[p[0]] || {}).href || '#/module', PIC_SETS: '#/module/nhin-tranh', SHADOW: '#/module/shadowing', PHRASES: '#/module/cau-mau', COPY_EXTRA: '#/module/luyen-go',
     APP_PLANS: '#/gio-hang', PROMOS: '#/thanh-toan', UPSELL: '#/khoa-hoc', EARLY: '#/', HOMEWORK: '#/khoa-hoc/toeic-450/buoi-1/tu-danh-gia', ASSIST: '#/', CONSULT: '#/khoa-hoc', MENTOR_ROOM: '#/hoi-mentor', MENTOR: '#/hoi-mentor', MENTOR_UNITS: '#/hoi-mentor', TUTOR: '#/khoa-hoc', CAMPS: '#/khoa-hoc',
     MODULE_PRICE: '#/module', MODULE_OFF: '#/module', MODULE_ALL: '#/module', MAIN_COURSE: '#/', BUDDIES: '#/ho-so/ban-dong-hanh', BUBBLES: '#/',
-    EXAM_CENTERS: '#/dang-ky-thi', EXAM_SESSIONS: '#/dang-ky-thi/moi', REG_PURPOSES: '#/dang-ky-thi/moi', RULES: '#/tien-do', DISPLAY: '#/ho-so', PAYMENT: '#/thanh-toan',
+    EXAM_REG: '#/dang-ky-thi/moi', REG_PURPOSES: '#/dang-ky-thi/moi', RULES: '#/tien-do', DISPLAY: '#/ho-so', PAYMENT: '#/thanh-toan',
     LESSON_RANKS: () => '#/khoa-hoc/' + MAIN(), COURSE_TITLES: '#/ho-so/danh-hieu', UI_TEXT: (p) => { const r = UI_AT.find((x) => x[0].test(p[0] || '')); return !r ? '#/' : typeof r[1] === 'function' ? r[1]() : r[1]; },
     TOUR: (p) => { const s = p[0] != null && (A.TOUR || [])[p[0]], g = s && (A.TOUR_PAGES || {})[s.page]; return g ? g.go() : '#/'; }, GUIDEBOOK: '#/so-tay', GUIDEBOOK_BOOKS: '#/so-tay', REPORT_REASONS: '#/luyen-tap', CONTACT: '#/ho-so',
     UI_EDITS: (p, v) => (v && v.at) || '#/'
@@ -42,7 +42,7 @@
     VSTEP_FORMAT: 'Cấu trúc đề VSTEP', APTIS_FORMAT: 'Cấu trúc đề APTIS', TOEIC_FORMAT: 'Cấu trúc đề TOEIC', VSTEP_LEVELS: 'Quy đổi điểm VSTEP', PRACTICE: 'Đề luyện tập', MOCKS: 'Đề thi thử', QTYPES: 'Dạng câu hỏi', VTOPICS: 'Bộ sưu tập từ vựng', VOCAB_TOPICS: 'Từ theo chủ đề',
     MODULES: 'Thông tin & giá module', PIC_SETS: 'Nhìn tranh gõ từ', SHADOW: 'Shadowing', PHRASES: 'Câu mẫu Writing', COPY_EXTRA: 'Bài chép mẫu', APP_PLANS: 'Bảng giá: gói khóa học', PROMOS: 'Mã giới thiệu', UPSELL: 'Gợi ý & nâng lên Trọn bộ (cách bán cũ)',
     EARLY: 'Early bird', AFI: 'Tài trợ thành viên: đường dẫn & chữ', HOMEWORK: 'Bài học viên nộp: chữ & thang điểm', CONSULT: 'Hỏi tư vấn trước', MENTOR_ROOM: 'Khung giờ & phòng Mentor', MENTOR: 'Gói chấm, chữa đề', MENTOR_UNITS: 'Mentor theo ngày, tuần, tháng', TUTOR: 'Học 1-1', CAMPS: 'Chiến dịch ưu đãi', BUDDIES: 'Bạn đồng hành', BUBBLES: 'Lời nhắn theo ngữ cảnh',
-    EXAM_CENTERS: 'Đơn vị tổ chức thi', EXAM_SESSIONS: 'Lịch thi', RULES: 'Quy tắc học', DISPLAY: 'Cỡ hiển thị', PAYMENT: 'Thanh toán', LESSON_RANKS: 'Danh hiệu cuối phần', COURSE_TITLES: 'Danh hiệu sưu tầm', UI_TEXT: 'Trang chủ',
+    EXAM_CENTERS: 'Đơn vị tổ chức thi', EXAM_REG: 'Đơn đăng ký thi', RULES: 'Quy tắc học', DISPLAY: 'Cỡ hiển thị', PAYMENT: 'Thanh toán', LESSON_RANKS: 'Danh hiệu cuối phần', COURSE_TITLES: 'Danh hiệu sưu tầm', UI_TEXT: 'Trang chủ',
     TOUR: 'Tour học viên', HINTS: 'Mẹo lần đầu', GUIDEBOOK: 'Sổ tay bằng ảnh', GUIDEBOOK_BOOKS: 'Sổ tay bằng ảnh', DIFFS: 'Nhãn độ khó', REPORT_REASONS: 'Lý do phản ánh', REG_PURPOSES: 'Mục đích thi', CONTACT: 'Thông tin trung tâm', UI_EDITS: 'Chữ & ảnh sửa trên app',
     COURSE_MAP: 'Sơ đồ lộ trình', LEVEL_COLORS: 'Màu trình độ', WORD_PIC: 'Hình từ vựng', TOPIC_ART: 'Hình chủ đề', POS: 'Loại từ', MODULE_PRICE: 'Giá module', MODULE_OFF: 'Module đang tắt', MODULE_ALL: 'Gói mọi module', MAIN_COURSE: 'Khóa chính',
     ADMIN_TOUR: 'Tour quản trị', MENTOR_TOUR: 'Tour Cổng Mentor', ADMIN_GUIDES: 'Sổ tay công việc' };

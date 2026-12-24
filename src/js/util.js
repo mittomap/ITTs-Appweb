@@ -72,6 +72,17 @@ window.App = window.App || {};
   A.ptTxt = (x) => String(Math.floor(x * 10 + 1e-6) / 10).replace('.', ',');
   /* Câu tự chấm (thẻ từ, nói, viết, bài giảng không câu hỏi): làm xong là qua, nhưng không tính vào số câu đúng, % đúng, danh hiệu */
   A.selfMark = (q) => !!q && (['cards', 'speak', 'write', 'mw', 'pic', 'rd'].includes(q.kind) || (q.kind === 'passage' && !A.qCount(q)));
+  /* Câu không chấm điểm của một phần, để số câu ở đầu phần, dãy ô khớp với "đúng a/b câu" (docs/10 mục 60): { n: mấy câu, k: mấy câu chấm điểm, ds: [[tên loại, số câu], ...] }.
+     n + k luôn bằng số ô trên dãy số. Câu nói đọc máy không nghe được (ps.sf) cũng là câu không chấm. Bài video không tính: một video là một ô nhưng có nhiều câu hỏi */
+  A.khongCham = (p, ps, now) => {
+    const sf = (ps && (!now && ps.top ? ps.topSf : ps.sf)) || {}, T = {}, o = { n: 0, k: 0, ds: [] }; if (p.pages.some((q) => q.kind === 'tvideo')) return o;
+    p.pages.forEach((q, gi) => {
+      if (!A.selfMark(q) && !sf[gi]) { o.k += A.soMan(q); return; }
+      const k = q.kind === 'cards' ? 'kcThe' : q.kind === 'write' || q.kind === 'mw' ? 'kcViet' : q.kind === 'passage' ? 'kcGiang' : 'kcNoi'; o.n++; T[k] = (T[k] || 0) + 1;
+    });
+    if (o.k) ['kcThe', 'kcNoi', 'kcViet', 'kcGiang'].forEach((k) => { if (T[k]) o.ds.push([A.uiTx(k), T[k]]); }); else o.n = 0; /* cả phần không có câu chấm điểm: không ghi "đúng a/b" nên không cần giải thích */
+    return o;
+  };
   /* Màn học luôn 1 câu mỗi màn (docs/10 mục 57): hoạt động nhiều câu (bài đọc, bài nghe và các câu của nó) đi thành từng màn. soMan = số màn, manXong = số màn đã làm của một phần */
   A.nhieuCau = (q) => !!q && q.kind === 'passage' && A.qCount(q) > 1;
   A.soMan = (q) => (A.nhieuCau(q) ? A.qCount(q) : 1);

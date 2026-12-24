@@ -18,6 +18,7 @@
 | Hỏi Mentor, Cổng Mentor | `docs/luong/hoi-mentor.md` |
 | Tài trợ thành viên câu lạc bộ: phần app; quản lý ở repo web `docs/luong/tai-tro.md` | `docs/luong/afi.md` |
 | Tài liệu thầy gửi, bài thầy giao, nộp bài, chấm điểm | `docs/luong/bai-nop.md` |
+| Đăng ký thi: học viên gửi thông tin, tuần muốn thi; trung tâm tìm lịch | `docs/luong/dang-ky-thi.md` |
 | Trợ lý bé (bấm bé để hỏi), Thư viện kiến thức trợ lý | `docs/luong/tro-ly-be.md` |
 | Trang quản trị app | `docs/luong/quan-tri.md` |
 | Khung app, tài khoản, bé, tour, build, CI | `docs/luong/nen-chung.md` |
@@ -38,6 +39,7 @@ node scripts/cuon-test.js                                # khi đụng khối đ
 node scripts/ngat-dong-test.js                             # khi thêm khối, đổi cột, cỡ chữ, bề rộng: chữ rớt lẻ, gãy cụm, xuống dòng khi còn chỗ, tràn (docs/10 mục 60; ~2 phút; thêm loại người dùng, cỡ mt,bang,dt,nho để chạy một phần); smoke-test tự gọi
 node scripts/url-test.js && node scripts/link-test.js     # khi đụng URL / điều hướng (địa chỉ không dấu #: đọc A.loc.hash, không đọc location.hash) (các test khác: docs/03 mục 4)
 node scripts/afi-test.js                                 # khi đụng tài trợ thành viên (afi.*), checkout.js, login.js, mentor.gs (~1 phút, máy chủ web giả)
+node scripts/dang-ky-thi-test.js                         # khi đụng Đăng ký thi (views/examreg.js, admin/examregs.js, thi.gs) (~40 giây, máy chủ giả); smoke-test tự gọi
 node scripts/tieng-test.js                               # khi đụng chỗ chấm từng câu, tiếng báo đúng sai (tieng.js) (~30 giây)
 node scripts/homework-test.js                            # khi đụng tài liệu, bài thầy giao (homework.js, bai.gs, mentor.gs) (~1 phút, máy chủ giả)
 node scripts/assist-test.js && node scripts/assist-ui-test.js && node scripts/assist-nut-test.js   # khi đụng trợ lý bé (assist*.js, hoi.gs) hoặc giá, chặng, Sổ tay mà bé đọc (~2 phút); smoke-test tự gọi
@@ -49,6 +51,7 @@ node scripts/van-hanh-test.js                            # chuyện chạy đún
 node scripts/hoc-test.js                                 # khi đụng màn học, menu Thêm, Nối cặp, Luyện nhanh, sw.js (mất mạng): đi như học viên, điện thoại + máy tính; smoke-test tự gọi
 node scripts/bam-test.js                                 # khi đụng màn học, nút, hộp thoại: bấm nhanh hai lần, nút đứng yên (mọi dạng câu, 7 khóa, ~2 phút); smoke-test tự gọi
 node scripts/mot-cau-test.js                              # NGUYÊN TẮC CỨNG: màn học luôn một câu mỗi màn (docs/10 mục 57), quét mọi bài mọi khóa (~5 phút; chỉ một khóa: thêm mã khóa); smoke-test tự gọi
+node scripts/so-cau-test.js                              # khi đụng cách đếm câu, đầu phần, màn xong phần, cột bài (docs/10 mục 60): số câu cộng lại phải khớp, mọi khóa (~1 phút); smoke-test tự gọi
 node scripts/meo-test.js                                 # khi đụng màn học (lesson.js), mẹo (lộ đáp án), Mini-test, đếm câu, nút Quay lại (dialog.js); smoke-test tự gọi
 node scripts/khuyen-nghi-test.js                         # khi đụng gợi ý tốc độ, số giờ ít nhất, câu chưa kịp (goal-calc.js: R.adv, A.goalSay): quét mọi tổ hợp, so app với web (~30 giây); smoke-test tự gọi
 node scripts/ban-test.js                                 # khi đụng giá tháng, chiến dịch ưu đãi, gói Mentor, học 1-1, gói chung VSTEP + APTIS (goal-calc.js, ban.js, account.js, checkout.js, afi.js) (~20 giây); smoke-test tự gọi
@@ -61,6 +64,7 @@ node scripts/khoa-test.js                                # khi đụng trang kh�
 node scripts/cao-the-test.js                             # khi đụng thẻ khóa ở trang Khóa học (A.goalOwnCard, .g-own1, .hz-g): chiều cao tối đa, đủ thành phần (~20 giây); smoke-test tự gọi
 node scripts/da-mua-test.js                              # khi đụng form tư vấn của người đã mua, hạn gói, khối mua thêm ở màn khách (goal-left.js, goal.js, guest.js) (~1 phút); smoke-test tự gọi
 node scripts/kip-test.js                                 # khi đụng kịp / chưa kịp, khả năng đạt (goal-calc.js, plan.js): Tư vấn, Lộ trình, Trang chủ phải nói giống nhau (~20 giây); smoke-test tự gọi
+node scripts/sat-thang-test.js                           # khi đụng số tháng gợi ý, câu dưới thanh số tháng (goal-calc.js, A.moFit, goal-left.js) (~20 giây); smoke-test tự gọi
 node scripts/so-gio-test.js                              # khi đụng số phút, số buổi, số tuần (A.partMins, plan.js, goal-calc.js): tư vấn, trang chặng, Lộ trình phải khớp (~20 giây)
 node scripts/tk-test.js                                  # khi đụng tài khoản, đăng nhập, đồng bộ (auth.js, login.js, dong-bo.js, tk.gs); smoke-test tự gọi
 node scripts/dong-vai.js                                 # đóng vai người thật từng bước, nhiều người chung một máy chủ giả (cách dùng: đầu file, docs/14 mục 3)
