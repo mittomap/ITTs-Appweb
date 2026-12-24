@@ -81,7 +81,7 @@ const soSanh = (a, b) => { /* chữ mới có ở bản sau (chỗ + chữ) mà 
       if (process.env.NUT) continue; /* NUT=1: chỉ soi cặp nút, không bấm thử */
       const L = await p.evaluate(timBo); 
       for (const x of L.slice(0, 12)) {
-        if (x.n) { await m.den(h); await p.evaluate(timBo); } const el = p.locator(`[data-bc="${x.n}"]`).first(); if (!await el.count()) continue; await el.scrollIntoViewIfNeeded().catch(() => {}); await p.waitForTimeout(80);
+        if (x.n) { await m.den(h); await p.evaluate(timBo); } /* trang khóa canh chỗ cuộn trong 4 giây đầu, người thật cuộn hay chạm thì thôi: báo là đang có người cuộn */ await p.evaluate(() => dispatchEvent(new WheelEvent('wheel'))); const el = p.locator(`[data-bc="${x.n}"]`).first(); if (!await el.count()) continue; await el.scrollIntoViewIfNeeded().catch(() => {}); await p.waitForTimeout(80);
         const a = await p.evaluate(doc, x.n);
         if (x.keo) await el.evaluate((e) => { const v = +e.value, M = +e.max || 100, m0 = +e.min || 0; e.value = v < (M + m0) / 2 ? M : m0; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); }, null, { timeout: 1500 }).catch(() => {});
         else await p.locator(`[data-bcx="${x.n}"]`).first().click({ timeout: 1500 }).catch(() => {});

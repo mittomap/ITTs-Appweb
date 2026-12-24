@@ -1642,7 +1642,7 @@ Anh: "học APTIS, thì a vào 1 chỗ là xong, chặng chưa tới thì nó th
 - **Trong một chặng:** danh sách bài gọn quanh bài đang học, nút xem các bài trước, nút Xem đủ; Thông tin chặng, Sổ câu sai. Bài "Sắp mở" của TOEIC nằm sau nút Xem đủ.
 - **Cấu trúc đề, Thang điểm** là của cả kỳ thi nên nằm ở thẻ cấp trang.
 - **Xem trước không đổi quyền học:** `A.courseAccess`, `A.sessionOpen`, gợi ý học bài trước giữ như cũ.
-- **Màn học:** cột bài bên trái có tên khóa, chặng đang học, các chặng khác thu gọn; bấm là xổ danh sách bài. Khách học thử không thấy các chặng khác.
+- **Màn học:** cột bài bên trái có tên khóa, chặng đang học, các chặng khác thu gọn; bấm là xổ danh sách bài. Khách học thử chỉ thấy chặng đang mở.
 - Chữ sửa ở admin › Chữ giao diện (`ck...`). Kiểm: `node scripts/khoa-test.js`.
 - **Cấp bậc (24/12/2026):** ô trình độ của chặng (`A.oChang`, viền chạy theo phần trăm, xong thì thành dấu tích) dùng chung ở trang khóa và cột bài màn học. Cột bài: khóa 20px, chặng 16,5px, bài 14,5px thụt 30px; chặng đang học thu gọn được, khi thu gọn ghi thêm "Đang ở Bài n" (`ckAt`, sửa trong admin). Khách học thử và khóa một chặng cũng có hàng chặng. Bản học nhanh lùi vào dưới chặng gốc.
 

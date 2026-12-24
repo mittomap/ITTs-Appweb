@@ -5,6 +5,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 ## 24/12/2026
 
 - **Cấp bậc khóa, chặng, bài** (anh: "chưa rõ ràng về cấp bậc"): cột bài trong màn học và trang khóa phân cấp bằng cỡ chữ, chỗ thụt và ô trình độ; chặng đang học cũng thu gọn được. docs/10 mục 59, kiểm bằng `khoa-test.js`.
+- **Tài khoản demo mở trước 7:40 sáng:** bài học gần nhất không còn ghi giờ ở tương lai, nên đổi mục tiêu sang kỳ thi khác thì thẻ khóa và ngày thi theo đúng.
 
 ## 23/12/2026
 

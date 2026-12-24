@@ -134,7 +134,7 @@
     });
     /* Buổi đang học dở: xong phần 1; phần 2 làm hết nhưng còn câu sai, chưa đạt mốc nên phải làm lại câu sai mới mở phần 3 */
     if (cur) {
-      const t = main ? at(0, 7, 40) : at(-1, 20, 10), P = cur.parts.map((p, pi) => ({ p, pi })).filter((x) => (x.p.pages || []).length);
+      const t = main ? Math.min(at(0, 7, 40), Date.now() - 60 * 60e3) /* mở app trước 7:40 sáng thì không ghi giờ học ở tương lai: kỳ thi vừa chọn sẽ bị coi là cũ hơn */ : at(-1, 20, 10), P = cur.parts.map((p, pi) => ({ p, pi })).filter((x) => (x.p.pages || []).length);
       if (P[0]) xp += playPart(cur, cur.id, P[0].pi, null, { miss: 1, fixed: true, t, slow: slowKey });
       if (P[1]) xp += playPart(cur, cur.id, P[1].pi, null, { miss: P[1].p.pages.length >= 5 ? 2 : 1, fixed: false, t: t + 20 * 60e3, slow: slowKey });
       const L = store.lesson(cur.id); L.part = P[1] ? P[1].pi : P[0] ? P[0].pi : 0; L.last = L.did = t; L.self = {}; L.notes = [];
