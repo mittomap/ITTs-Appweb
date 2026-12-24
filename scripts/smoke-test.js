@@ -322,7 +322,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       await p.click('[data-act="next"]'); await p.waitForTimeout(100);
     }
     check(await p.locator('.dr-end .dr-tile').count() === 3 && !/XP/.test(await p.locator('.dr-end').innerText()), 'drill: summary tiles');
-    await p.click('[data-act="again"]'); await p.waitForTimeout(100);
+    await p.click('[data-act="again"]'); await p.waitForSelector('.dr-pill.cb', { timeout: 3000 }).catch(() => 0);
     check(await p.locator('.dr-dots li.cur').count() === 1 && /x0/.test(await p.locator('.dr-pill.cb').innerText()), 'drill: replay resets');
     check(!errs.length, 'drill: no JS errors ' + errs.join(' | '));
     /* Mở trước buổi chưa tới lượt: nút Mở trên thẻ buổi → hộp hỏi nhẹ → mở đúng buổi đó và vào học (mốc % chỉ là gợi ý) */
