@@ -1,5 +1,5 @@
 /* Kiểm thời hạn khóa đang mở dần (TOEIC): hạn tính từ ngày mở đủ bài. Chạy: python3 scripts/may-chu.py &  node scripts/term-test.js */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 (async () => {
   const b = await chromium.launch(), p = await b.newPage(); let bad = 0; const ok = (c, t, x) => { if (!c) bad++; console.log(c ? 'ok  ' : 'FAIL', t, c ? '' : JSON.stringify(x)); };
   p.on('pageerror', (e) => ok(false, 'lỗi JS', e.message));

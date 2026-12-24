@@ -4,7 +4,7 @@
    Mỗi ảnh: duong, vao (bấm gì để vào màn), toi (phần tử nằm trên cùng khung hình), cach (chừa phía trên, px), an (ẩn nút phụ).
    Khung .gx-thb chỉ thấy khoảng 280px đầu, 50px cuối mờ dần: phần chính phải nằm trọn trong 230px đầu. */
 'use strict';
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const path = require('path'), fs = require('fs');
 const BASE = process.env.BASE || 'http://localhost:8765/index.html';
 const OUT = path.join(__dirname, '..', 'assets', 'gioi-thieu');

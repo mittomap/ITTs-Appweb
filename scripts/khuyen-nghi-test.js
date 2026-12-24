@@ -1,7 +1,7 @@
 /* KHUYẾN NGHỊ TỐC ĐỘ (anh 23/12/2026: "phần khuyến nghị chọn khóa phải tính cho cẩn thận"): quét MỌI tổ hợp kỳ thi × mức đang có × mức cần đạt × ngày thi (chưa có, 1 tới 52 tuần) × giờ mỗi ngày × tốc độ đang chọn.
    Tự tính lại từ số buổi, số đề, lịch lớp, không đọc lại kết quả trung gian của goalCalc. Có repo web đặt cạnh thì chạy cùng tổ hợp bằng dữ liệu của web và so từng câu. Rồi bấm thử màn thật (khách, học viên).
    Chạy: ./scripts/build.sh; python3 scripts/may-chu.py & node scripts/khuyen-nghi-test.js   (~30 giây; ảnh: ANH=/thu/muc) */
-const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+const { chromium } = require('./chu-thuong.js'), fs = require('fs'), path = require('path');
 const B = (process.env.BASE || 'http://localhost:8765/').replace(/index\.html$/, ''), ANH = process.env.ANH, WEB = path.join(__dirname, '../../itts-app-web-info/index.html');
 let bad = 0; const check = (ok, t, x) => { if (!ok) { bad++; console.log('LỖI  ' + t + (x !== undefined ? ' · ' + JSON.stringify(x).slice(0, 500) : '')); } else console.log('ok   ' + t); };
 const quet = (p, web) => p.evaluate((W0) => {

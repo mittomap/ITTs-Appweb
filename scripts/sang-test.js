@@ -1,6 +1,6 @@
 /* Luôn nền sáng (docs/10 mục 45): máy để chế độ tối, tài khoản cũ từng chọn nền tối, mọi trang chính vẫn nền sáng, chữ đậm.
    Chạy: python3 scripts/may-chu.py (ở thư mục gốc) rồi node scripts/sang-test.js. SHOT=<thư mục> để lưu ảnh. smoke-test.js gọi sẵn. */
-const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+const { chromium } = require('./chu-thuong.js'), fs = require('fs'), path = require('path');
 const BASE = process.env.BASE || 'http://localhost:8765/', SHOT = process.env.SHOT || '';
 let fail = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };
 const APP = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/buoi-1/phan-1', '#/luyen-tap', '#/thi-thu', '#/module', '#/tien-do', '#/ho-so', '#/lo-trinh', '#/dang-ky-thi', '#/hoi-mentor', '#/so-tay', '#/thanh-toan', '#/thanh-vien-dac-biet'];

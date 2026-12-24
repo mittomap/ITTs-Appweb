@@ -1,6 +1,6 @@
 /* Thẻ khóa ở trang Khóa học không được cao trở lại (anh 23/12/2026: "để mức độ chiếm dụng chiều cao màn hình giảm thêm nữa"),
    mà vẫn đủ mọi thành phần, không tràn ngang, bé không đè nút. Chạy: python3 scripts/may-chu.py & node scripts/cao-the-test.js */
-const { chromium } = require('playwright'), GOC = process.env.BASE || 'http://localhost:8765/index.html';
+const { chromium } = require('./chu-thuong.js'), GOC = process.env.BASE || 'http://localhost:8765/index.html';
 const CAO = { 1440: 400, 1024: 450, 768: 500, 390: 640 }; /* chiều cao tối đa của một thẻ, px */
 const CO = { 'nhãn mục tiêu': '.hz-k', 'tên bài': '.hz-t', 'chặng, số bài đã học': '.hz-s', 'nút học': '.hz-a .b-r', 'xem tất cả bài học': '.hz-a .b-o', 'đường bài học': '.rd', 'dải bài đang chọn': '.rd-i', 'các chặng': '.g-own-st .gl-ci', 'học tới ngày': '.g-own-l2 b', 'gia hạn': '[data-renew]', 'đổi mục tiêu': '.g-own-chg' };
 (async () => {

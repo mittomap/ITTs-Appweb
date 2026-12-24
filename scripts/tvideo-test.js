@@ -2,7 +2,7 @@
    python3 scripts/may-chu.py &  node scripts/tvideo-test.js     (smoke-test.js tự gọi)
    Học viên (máy tính + điện thoại): dừng đúng mốc, câu hỏi hiện ra, rẽ theo phương án, xem lại đoạn, rời bài rồi quay lại, ghi kết quả;
    lỗi: video bị gỡ, mạng chặn YouTube, chưa có link. Admin: dán link, lấy mốc, nhánh theo phương án, thêm / xóa / dán đoạn, khung buổi mới. */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const BASE = process.env.BASE || 'http://localhost:8765/';
 const YT = `(()=>{window.YT={Player:function(el,o){const s=this;let t=o.playerVars.start||0,pl=0,l=Date.now(),v=o.videoId;const d=document.createElement('div');d.className='fakeyt';d.style.cssText='width:100%;height:100%;background:#246;color:#fff;display:grid;place-items:center';d.textContent='YT '+v;el.replaceWith(d);
 const u=()=>{const n=Date.now();if(pl)t+=(n-l)/1000;l=n};const st=(x)=>setTimeout(()=>o.events.onStateChange({data:x}),20);

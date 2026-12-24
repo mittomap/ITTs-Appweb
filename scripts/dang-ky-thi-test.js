@@ -1,7 +1,7 @@
 /* Đăng ký thi (docs/luong/dang-ky-thi.md): học viên gửi thông tin và tuần muốn thi, trung tâm nhận, tìm lịch, cập nhật, học viên thấy.
    Máy chủ = .gs THẬT chạy trong Node, không gọi mạng. python3 scripts/may-chu.py & node scripts/dang-ky-thi-test.js   (~40 giây)
    Biến môi trường: ORIGIN, SHOT=thư mục lưu ảnh. */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const O = process.env.ORIGIN || 'http://localhost:8765/', SHOT = process.env.SHOT || '', may = require('./may-chu-gia')();
 let fails = 0; const check = (ok, n, i) => { if (!ok) fails++; console.log((ok ? 'ok   ' : 'FAIL ') + n + (!ok && i !== undefined ? '  ·  ' + JSON.stringify(i).slice(0, 400) : '')); };
 const api = (act, p) => may.post(Object.assign({ action: 'mentor_thi_' + act }, p));

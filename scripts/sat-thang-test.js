@@ -1,7 +1,7 @@
 /* Lộ trình nằm sát mốc tháng (anh đồng ý 24/12/2026: lộ trình 9 tuần thì gợi ý 2 tháng, không đẩy lên 3; kèm đúng một câu cho khách hiểu).
    Quét mọi kỳ thi, trình độ, giờ học, nhiều ngày bắt đầu: số tháng gợi ý là số nhỏ nhất đủ ngày học, câu dưới thanh khớp số, khách tự kéo ít hơn thì nói thiếu.
    Chạy: node scripts/sat-thang-test.js (cần máy chủ 8765, ~20 giây) */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const B = process.env.BASE || 'http://localhost:8765/dev.html';
 let fail = 0; const ok = (c, t, x) => { if (!c) fail++; console.log((c ? 'ok   ' : 'LỖI  ') + t + (c || x === undefined ? '' : ' ' + JSON.stringify(x).slice(0, 500))); };
 (async () => {

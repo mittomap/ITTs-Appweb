@@ -627,7 +627,7 @@
       const appAv = (el) => {
         const tiles = [...el.querySelectorAll('[aria-label$="\'s Avatar"]')], bgc = getComputedStyle(document.documentElement).getPropertyValue('--redT').trim() || '#FDE8EA';
         HOSTS = null; AVS = {};
-        tiles.forEach((t) => t.querySelectorAll('button, [role="button"]').forEach((b) => { if (PIN_RX.test((b.textContent || '').trim())) { t.dataset.mqpin = '1'; if (b.style.display !== 'none') b.style.display = 'none'; } }));
+        tiles.forEach((t) => t.querySelectorAll('button, [role="button"]').forEach((b) => { if (PIN_RX.test(A.ngat.bo(b.textContent).trim())) { t.dataset.mqpin = '1'; if (b.style.display !== 'none') b.style.display = 'none'; } }));
         /* Chỉ gộp ô trùng của người được ghim (mọi ô trong nhóm đều có nhãn bỏ ghim): hai người khác nhau trùng tên vẫn hiện đủ */
         const by = {}; tiles.forEach((t) => { const k = t.getAttribute('aria-label'); (by[k] = by[k] || []).push(t); });
         Object.keys(by).forEach((k) => {
@@ -665,7 +665,7 @@
          SDK không có tùy chọn tắt: theo dõi ô gợi ý (role=tooltip) Zoom chèn vào trang, đúng câu đó thì ẩn. Các gợi ý khi rê chuột lên nút vẫn giữ */
       let tipObs = null;
       const TIP_RX = /ứng dụng đang truy cập nội dung|apps that are accessing your meeting content/i;
-      const tipCheck = (n) => { if (!n || n.nodeType !== 1) return; const L = n.getAttribute('role') === 'tooltip' ? [n] : n.querySelectorAll ? n.querySelectorAll('[role="tooltip"]') : []; L.forEach((t) => { if (TIP_RX.test(t.textContent || '')) t.style.setProperty('display', 'none', 'important'); }); };
+      const tipCheck = (n) => { if (!n || n.nodeType !== 1) return; const L = n.getAttribute('role') === 'tooltip' ? [n] : n.querySelectorAll ? n.querySelectorAll('[role="tooltip"]') : []; L.forEach((t) => { if (TIP_RX.test(A.ngat.bo(t.textContent))) t.style.setProperty('display', 'none', 'important'); }); };
       /* Chỉ theo dõi 40 giây sau mỗi lần vào phòng (ô gợi ý tự bật lúc đó), quét thêm mỗi nửa giây phòng khi chữ được gắn sau */
       let tipEnd = 0, tipT = 0;
       const tipHide = () => {
