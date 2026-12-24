@@ -132,7 +132,7 @@
         'Khi bạn làm hết một phần, app cho biết bạn đúng bao nhiêu, nhận được bao nhiêu XP và nên làm lại hay đi tiếp.', [
           I('Việc nên làm tiếp', 'Nút đậm là việc app gợi ý: làm lại các câu sai, hoặc sang phần sau khi bạn đã đạt mốc.', 'css:.end .done-acts'),
           I('XP', 'XP cộng thêm của phần và số lần bạn làm đúng liền nhau.', 'css:.end .chips'),
-          I('Số câu đúng', 'Bài nói, bài viết bạn tự chấm nên không tính vào đây. Khi đạt {pct}%, phần sau tự mở.', 'css:.end h3'),
+          I('Số câu đúng', 'Thẻ từ, bài giảng, bài nói, bài viết không chấm điểm nên không tính vào đây. Khi đạt {pct}%, phần sau tự mở.', 'css:.end h3'),
           I('Làm lại câu sai', 'Chỉ làm lại đúng những câu còn sai. Câu đã đúng được giữ nguyên.', 'css:.done-acts [data-act=redo]'),
           I('Làm lại cả phần', 'Bạn làm lại từ câu 1. Kết quả cũ vẫn được giữ trong lúc làm lại. Làm xong, bạn xem điểm của hai lần rồi chọn dùng kết quả nào. Nếu muốn dừng giữa chừng, bạn chọn Bỏ lượt làm lại. Sổ câu sai và XP đã nhận vẫn được giữ.', 'text:Làm lại cả phần'),
           I('Sang phần sau', 'Nếu chưa đủ mốc, bạn vẫn đi tiếp được sau khi bé hỏi lại một lần.', 'css:.done-acts [data-act=nextpart]'),

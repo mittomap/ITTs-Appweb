@@ -157,6 +157,9 @@
     const loaiP = (p) => { const t = A.partType(p); return t ? `<em class="ptype pt-${partKey(p)}">${esc(t)}</em>` : ''; };
     /* Phần gồm mấy màn: cùng số với dãy ô và số n ở đầu thẻ câu hỏi */
     const soCauP = (p) => p.pages.reduce((t, q) => t + A.soMan(q), 0) + (p.pages.every((q) => q.kind === 'tvideo') ? ' video' : ' câu');
+    /* Phần có câu không chấm điểm (thẻ từ, nói, viết, bài giảng): "đúng a/b câu chấm điểm", kèm dòng nói mấy câu còn lại là gì (docs/10 mục 60) */
+    const cauCham = (kc) => ' câu' + (kc.n ? ' ' + esc(A.uiTx('kcDuoi')) : '');
+    const kcDong = (kc) => (kc.n ? `<p class="muted end-kc">${esc(A.uiTx('kcDong', { n: kc.n, ds: kc.ds.map(([t, n]) => n + ' ' + t).join(', ') }))}</p>` : '');
     function topbar() {
       const p = pctAll();
       return `<header class="l-top">
@@ -185,11 +188,11 @@
     }
     function partRow(s, si, pi) {
       const p = s.parts[pi], open = partOpen(s, si, pi), n = p.pages.reduce((t, q) => t + A.soMan(q), 0);
-      const d = A.manXong(p, (lessonOf(s).parts || {})[pi]), tl = A.partTally(p, (lessonOf(s).parts || {})[pi]), dung = tl.n ? ` · đúng ${tl.ok}/${tl.n} câu${tl.skip ? `, ${esc(UT('lsSkipN', '{n} câu chưa làm').replace('{n}', tl.skip))}` : ''}` : '', passed = scoreS(s, pi) >= PASS - EPS; /* res = lần tốt nhất (A.bestRes), kể cả trước khi làm lại cả phần */
+      const d = A.manXong(p, (lessonOf(s).parts || {})[pi]), tl = A.partTally(p, (lessonOf(s).parts || {})[pi]), dung = tl.n ? ` · đúng ${tl.ok}/${tl.n}${d < n ? ' câu' : cauCham(A.khongCham(p, (lessonOf(s).parts || {})[pi]))}${tl.skip ? `, ${esc(UT('lsSkipN', '{n} câu chưa làm').replace('{n}', tl.skip))}` : ''}` : '', passed = scoreS(s, pi) >= PASS - EPS; /* res = lần tốt nhất (A.bestRes), kể cả trước khi làm lại cả phần */
       const cur = s.id === sid && pi === L.part;
       const state = !open ? 'locked' : passed ? 'passed' : d ? 'doing' : 'new';
       const dot = passed ? icon.check(16) : pi + 1;
-      const meta = !open ? `${icon.bulb(12)} ${esc(A.skipText('skipBadge', { prev: 'phần ' + pi }))}` : ((lessonOf(s).parts || {})[pi] || {}).top ? esc(((A.UI_TEXT || {}).rsSide || 'Đang làm lại · kết quả cũ {ok}/{n}').replace(/\{ok\}/g, tl.n ? tl.ok : d).replace(/\{n\}/g, tl.n || n)) : passed ? (d < n ? `Đã làm ${d}/${n}${dung}` : tl.skip ? dung.replace(' · đúng', 'Đúng') : 'Đã xong' + dung) : d ? `Đã làm ${d}/${n}${dung}` : `${soCauP(p)} · ${p.mins} phút`;
+      const meta = !open ? `${icon.bulb(12)} ${esc(A.skipText('skipBadge', { prev: 'phần ' + pi }))}` : ((lessonOf(s).parts || {})[pi] || {}).top ? esc(((A.UI_TEXT || {}).rsSide || 'Đang làm lại · kết quả cũ {ok}/{n}').replace(/\{ok\}/g, tl.n ? tl.ok : d).replace(/\{n\}/g, tl.n || n)) : passed ? (d < n ? `Đã làm ${d}/${n}${dung}` : tl.skip || A.khongCham(p, (lessonOf(s).parts || {})[pi]).n ? dung.replace(' · đúng', 'Đúng') : 'Đã xong' + dung) : d ? `Đã làm ${d}/${n}${dung}` : `${soCauP(p)} · ${p.mins} phút`;
       const attr = s.id === sid ? `data-part="${pi}"` : `data-goto="${s.id}:${pi}"`;
       return `<button class="l-item st-${state}" ${attr} aria-current="${cur ? 'page' : 'false'}" aria-label="Bài ${s.no}, phần ${pi + 1}: ${esc(p.name)}. ${open ? (d + ' trên ' + n + ' câu đã làm') : 'Chưa tới lượt, bấm để mở trước'}">
         <span class="dot">${dot}</span>
@@ -249,14 +252,14 @@
     function squares() {
       if (L.part === NP) return '';
       const p = part(), ps = PS(L.part), M = cacMan(), T = M.length, cur = ps.qi < p.pages.length ? siNow() : 0, U = A.UI_TEXT || {}, la = ([gi, i]) => gi === ps.qi && i === cur;
-      const TEN = { ok: 'đã làm đúng', some: 'đúng một phần', no: 'sai', '': 'chưa làm' }, K = M.map(([gi, i]) => ttCau(L.part, gi, i));
-      const sq = (m, k) => `<button class="sq ${la(m) ? 'cur' : K[k]}" data-sqi="${k}" data-jump="${L.part}:${m.join(':')}" aria-label="Câu ${k + 1}, ${TEN[K[k]]}" aria-current="${la(m) ? 'step' : 'false'}">${k + 1}</button>`;
+      const TEN = { ok: 'đã làm đúng', some: 'đúng một phần', no: 'sai', '': 'chưa làm' }, K = M.map(([gi, i]) => ttCau(L.part, gi, i)), tuLam = (gi) => A.selfMark(p.pages[gi]) || !!(PS(L.part).sf || {})[gi];
+      const sq = (m, k) => `<button class="sq ${la(m) ? 'cur' : K[k]}" data-sqi="${k}" data-jump="${L.part}:${m.join(':')}" aria-label="Câu ${k + 1}, ${K[k] === 'ok' && tuLam(m[0]) ? 'đã làm' : TEN[K[k]]}" aria-current="${la(m) ? 'step' : 'false'}">${k + 1}</button>`;
       /* Nhiều câu: chỉ hiện các số vừa MỘT dòng, trượt theo câu đang làm (A.sqFit, docs/10 mục 26) */
       const out = `<button type="button" class="sq sq-more" data-sqmv="-1" aria-label="${esc(U.sqPrevAria || 'Hiện các câu trước')}" hidden>…</button>` + M.map(sq).join('') + `<button type="button" class="sq sq-more" data-sqmv="1" aria-label="${esc(U.sqNextAria || 'Hiện các câu sau')}" hidden>…</button>`;
       const dem = (x) => K.filter((k) => k === x).length;
       const strip = T > 6 ? `<div class="sq-strip" aria-hidden="true" hidden>${K.map((k) => `<i class="${k}"></i>`).join('')}</div><span class="vh" aria-live="polite"><span class="sq-sum"></span>. ${esc((U.sqTally || 'Đúng {ok}, sai {no}, chưa làm {todo}').replace('{ok}', dem('ok')).replace('{no}', dem('no')).replace('{todo}', dem('')))}</span>` : '';
       return `<section class="card prog-card${T < 2 ? ' p1' : ''}${sqOpen ? ' on' : ''}" ${PH() && T > 1 && !sqOpen ? '' : 'data-tour-at="lesson-prog"'} aria-label="Tiến trình phần đang học">
-        <div class="prog-h"><span class="prog-k"><span class="tag up">Bài ${S.no} · Phần ${L.part + 1}</span>${loaiP(p)}<span class="muted">${soCauP(p)}${noHeart(p) ? '' : ` · ${A.rule('hearts')} tim`}</span></span><b>${esc(p.title)}</b></div>
+        <div class="prog-h"><span class="prog-k"><span class="tag up">Bài ${S.no} · Phần ${L.part + 1}</span>${loaiP(p)}<span class="muted">${soCauP(p)}${((kc) => (kc.n ? ' · ' + esc(A.uiTx('kcDau', { n: kc.k })) : ''))(A.khongCham(p, PS(L.part), true))}${noHeart(p) ? '' : ` · ${A.rule('hearts')} tim`}</span></span><b>${esc(p.title)}</b></div>
         <div class="sq-wrap">${T > 1 ? `<span class="sq-ten">${esc(UT('lsSqT', 'Câu'))}</span>` : ''}<div class="squares" data-sqfit="${esc(sid)}:${L.part}">${out}</div>${strip}</div>
       </section>`;
     }
@@ -464,13 +467,14 @@
       if (ps.qi >= T) {
         const con = conMan(); /* số câu còn chưa làm */
         const score = A.ptSum(ps.res, ps.pt), r = score / T, last = L.part === NP - 1, pass = r >= PASS - EPS, passB = scoreOf(L.part) >= PASS - EPS; /* passB: kết quả đang ghi nhận đã đạt mốc */
-        const t = A.partTally(p, ps, true), rate = t.n ? (t.ok + t.pt) / t.n : 1, bad = t.n - t.ok, dung = (x) => (x.skip ? esc(A.uiTx('lsSoBo', { dung: x.ok, lam: x.n - x.skip, con: x.skip })) : esc(UT('lsSo', 'Bạn đúng {dung}/{tong} câu').replace('{dung}', x.ok).replace('{tong}', x.n))); /* câu để trống nói riêng, không nằm trong mẫu số */
+        const kc = A.khongCham(p, ps, true), soDung = (a, b) => esc(A.uiTx(kc.n && !con ? 'kcSo' : 'lsSo', { dung: a, tong: b }));
+        const t = A.partTally(p, ps, true), rate = t.n ? (t.ok + t.pt) / t.n : 1, bad = t.n - t.ok, dung = (x) => (x.skip ? esc(A.uiTx('lsSoBo', { dung: x.ok, lam: x.n - x.skip, con: x.skip })) : soDung(x.ok, x.n)); /* câu để trống nói riêng, không nằm trong mẫu số */
         const chips = `${ps.xp ? `<span style="color:#9A5B00;background:#FFF4E0">+${ps.xp} XP</span>` : ''}${ps.best > 1 ? `<span style="color:#B03A0A;background:#FFE8DC">Đúng ${ps.best} lần liền</span>` : ''}`;
         if (ps.top) {
           /* Đang có lượt làm lại (docs/10 mục 27): chưa có danh hiệu, lời khen/chê; làm hết mọi hoạt động thì hỏi ghi nhận lần nào, còn sót thì mời làm tiếp hoặc bỏ lượt */
           const U = A.UI_TEXT || {}, ob = A.resPts(ps), t0 = A.partTally(p, ps), left = con, N = Math.max(t.n, t0.n), byQ = N > 0, o1 = byQ ? t0.ok : t0.done, n1 = byQ ? t.ok : t.done, nn = byQ ? (left ? t0.n : N) : T, newer = byQ ? t.ok + t.pt > t0.ok + t0.pt + EPS : score > ob + EPS, need = Math.ceil(PASS * nn);
           const f = (x) => esc(x).replace(/\{old\}/g, o1).replace(/\{new\}/g, n1).replace(/\{n\}/g, nn).replace(/\{left\}/g, left).replace(/\{need\}/g, need);
-          const cmp = `<div class="rs-cmp"><span><small>${esc(U.rsPrev || 'Lần trước')}</small><b>${o1}/${nn}</b></span><span><small>${esc(U.rsNow || 'Lần này')}</small><b>${n1}/${nn}</b></span></div>`;
+          const cmp = `<div class="rs-cmp"><span><small>${esc(U.rsPrev || 'Lần trước')}</small><b>${o1}/${nn}</b></span><span><small>${esc(U.rsNow || 'Lần này')}</small><b>${n1}/${nn}</b></span></div>${byQ && !left ? kcDong(kc) : ''}`;
           const box = left > 0
             ? `<div class="rs-pick"><b>${esc(U.rsLeftTitle || 'Lượt làm lại chưa xong')}</b>${cmp}<p class="muted">${f(U.rsLeft || 'Bạn còn {left} câu chưa làm. Kết quả cũ ({old}/{n}) vẫn được giữ.')}</p><div class="rs-btns"><button class="btn b-o" data-act="rsold">${esc(U.rsQuit || 'Bỏ lượt làm lại, giữ kết quả cũ')}</button><button class="btn b-r" data-act="rsgo">${esc(U.rsGo || 'Làm tiếp')}</button></div></div>`
             : `<div class="rs-pick"><b>${esc(U.rsPick || 'Bạn muốn dùng kết quả của lần nào?')}</b>${cmp}<p class="muted">${f(U.rsPickHint || 'App tính tiến độ theo kết quả bạn chọn.')}${ob / T >= PASS - EPS && !pass ? ' ' + f(U.rsPickLock || 'Lần này bạn chưa đạt mốc gợi ý {need}/{n}. Nếu dùng kết quả mới, phần sau sẽ hiện là chưa đạt mốc.') : ''}</p><div class="rs-btns"><button class="btn ${newer ? 'b-o' : 'b-r'}" data-act="rsold">${f(U.rsKeepOld || 'Giữ kết quả cũ ({old}/{n})')}</button><button class="btn ${newer ? 'b-r' : 'b-o'}" data-act="rsnew">${f(U.rsUseNew || 'Dùng kết quả mới ({new}/{n})')}</button></div></div>`;
@@ -494,7 +498,7 @@
         const nextB = (cls) => `<button class="btn ${cls}" data-act="nextpart">${last ? 'Sang ' + esc(endGo()) : 'Sang phần ' + (L.part + 2)}</button>`;
         const redoB = (cls) => (bad ? `<button class="btn ${cls}" data-act="redo">${!sai && chuaLam ? '' : icon.redo(16)} ${esc(!chuaLam ? UT('lsRedoN', 'Làm lại {n} câu sai').replace('{n}', sai) : !sai ? UT('lsRedoBo', 'Làm nốt {n} câu').replace('{n}', chuaLam) : UT('lsRedoCa', 'Làm {n} câu sai và chưa làm').replace('{n}', bad))}</button>` : '');
         const main = con ? 'todo' : nua ? 'redo' : pass || !bad || dau ? 'next' : 'redo', phuT = main === 'next' ? redoB('b-o') : nextB('b-o'); /* một nút chính, một nút phụ, còn lại là chữ nhẹ */
-        return head + `<div class="card quiz"><div class="end">${cam(con || (dau && yeu) ? 'think' : pass ? (bad ? 'happy' : 'win') : rate >= 0.5 ? 'think' : 'sad', 96)}<h3>${title}</h3>${con && t.n ? `<p>${esc(UT('lsSo', 'Bạn đúng {dung}/{tong} câu').replace('{dung}', t.ok).replace('{tong}', t.n - t.skip))} đã làm.</p>` : ''}
+        return head + `<div class="card quiz"><div class="end">${cam(con || (dau && yeu) ? 'think' : pass ? (bad ? 'happy' : 'win') : rate >= 0.5 ? 'think' : 'sad', 96)}<h3>${title}</h3>${con && t.n ? `<p>${soDung(t.ok, t.n - t.skip)} đã làm.</p>` : ''}${t.n && !con ? kcDong(kc) : ''}
           ${F1 && (F1[0] !== t.ok || F1[1] !== t.n - chuaLam) ? `<p class="muted">${esc(UT('lsDau1', 'Lần đầu bạn đúng {a}/{b} câu.').replace('{a}', F1[0]).replace('{b}', F1[1]))}</p>` : ''}
           ${isNew && !dau ? `<p class="end-rank">${icon.award ? icon.award(16) : ''} ${esc(UT('lsRank', 'Xếp loại phần này'))}: <b>${esc(rk.title)}</b></p>` : ''}
           <div class="bd-say end-say"><p>${A.buddyName()}: ${say ? esc(say) : A.line('win', t.ok)}</p></div>
@@ -574,7 +578,7 @@
         ${A.hw ? A.hw.card(S) : ''}
         ${wn ? `<div class="card ws-nudge"><span class="ico">${icon.redo(20)}</span><div><b>Bạn còn ${wn} câu sai trong bài này</b><p class="muted">Bạn xem lại đáp án và giải thích, rồi làm lại cho chắc trước khi sang bài mới.</p></div><button class="btn b-o" data-notes="${S.id}:wrong" aria-haspopup="dialog">Làm lại câu sai</button></div>` : ''}
         <div class="card pad stack">
-          <div class="chips" style="justify-content:flex-start"><span>${esc(UT('lsPhanN', 'Xong {a}/{b} phần').replace('{a}', st.pXong).replace('{b}', NP))}</span>${st.qN ? `<span>Đúng ${st.qOk}/${st.qN} câu</span>` : ''}<span style="color:#9A5B00;background:#FFF4E0">+${xp} XP trong bài học</span>${S.parts.map((p, i) => `<span class="${PS(i).done || PS(i).topDone ? 't-grn' : ''}" style="${PS(i).done || PS(i).topDone ? 'background:var(--grnT);color:var(--grnI)' : ''}">${i + 1}. ${esc(A.partType(p) || p.title || p.name)}</span>`).join('')}</div>
+          <div class="chips" style="justify-content:flex-start"><span>${esc(UT('lsPhanN', 'Xong {a}/{b} phần').replace('{a}', st.pXong).replace('{b}', NP))}</span>${st.qN ? `<span>Đúng ${st.qOk}/${st.qN}${cauCham({ n: S.parts.some((p, i) => p.pages.some(A.selfMark) || Object.keys((((L.parts || {})[i]) || {}).sf || {}).length) ? 1 : 0 })}</span>` : ''}<span style="color:#9A5B00;background:#FFF4E0">+${xp} XP trong bài học</span>${S.parts.map((p, i) => `<span class="${PS(i).done || PS(i).topDone ? 't-grn' : ''}" style="${PS(i).done || PS(i).topDone ? 'background:var(--grnT);color:var(--grnI)' : ''}">${i + 1}. ${esc(A.partType(p) || p.title || p.name)}</span>`).join('')}</div>
           ${A.hw && A.hw.name(S) && S.self.length ? `<h3 class="pg-h3">${esc(UT('lsSelf', 'Tự đánh giá'))}</h3>` : ''}
           <div class="self-list" role="list">${S.self.map((r, i) => `<div class="self-row${L.self[i] === 0 ? ' unsure' : ''}" role="listitem"><p class="self-q">${esc(r[0])}</p><div class="sh-seg self-seg" role="radiogroup" aria-label="Tự đánh giá: ${esc(r[0])}">${[[1, A.rule('selfYes')], [0, A.rule('selfNo')]].map((o) => `<button type="button" role="radio" data-self="${i}:${o[0]}" aria-checked="${L.self[i] === o[0]}">${L.self[i] === o[0] ? icon.check(14) : ''}${esc(o[1])}</button>`).join('')}</div>${r[1] ? `<p class="self-tip">${icon.bulb(14)}<span><b>${esc(A.rule('selfTip'))}</b> ${esc(r[1])}</span></p>` : ''}</div>`).join('')}</div>
         </div>
