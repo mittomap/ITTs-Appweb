@@ -10,13 +10,14 @@
     const T = A.packTerm(R.exam) || {};
     if (!T.has && !T.end) { const own = A.account().items.map((x) => (A.findCourse(x.cid) || {}).exam).find((ex) => ex && !A.packSame(ex, R.exam)); if (!own) return null;
       return { st: 'khac', du: false, conNgay: 0, canNgay: 0, thieuNgay: 0, thang: 0, gio: 0, nhanh: '', cau: A.goalLeftTx('khac', { kythi: R.exam, goi: A.packName(own) }) }; }
-    const con = Math.max(0, Math.round(+T.left || 0)), can = Math.max(1, Math.round(+R.needD || (R.ownW || R.weeks) * 7)), thieu = Math.max(0, can - con);
-    let thang = 0; if (thieu) { thang = 1; while (thang < 12 && A.moDays(thang) + con < can) thang++; }
+    const con = Math.max(0, Math.round(+T.left || 0)), can = Math.max(1, Math.round(+R.needD || (R.ownW || R.weeks) * 7)), min = Math.min(can, +R.needMin || can), thieu = con >= min ? 0 : can - con; /* đủ khi hạn phủ được số ngày ít nhất, cùng quy tắc với số tháng gợi ý */
+    let thang = 0; if (thieu) { thang = 1; while (thang < 12 && A.moDays(thang) + con < min) thang++; }
     /* Học nhanh hơn cho kịp hạn: mức giờ nhỏ nhất trong các nút chọn đủ để xong trong số ngày còn lại; không có mức nào thì không nói */
     const du = R.days || 6, tuan = Math.floor(con / 7), stops = ((A.GOAL || {}).hpdOptions || [0.5, 1, 1.5, 2, 3]).map(Number).filter((x) => x > +R.hpd).sort((a, b) => a - b), tong = (R.ownW || R.weeks) * du * R.hpd;
     const gio = thieu && tuan > 0 ? stops.find((h) => Math.ceil(tong / (h * du) - 1e-9) <= tuan) || 0 : 0;
     const tre = +R.W > 0 && (R.ownW || R.weeks) > +R.W; /* xong sau ngày thi: chọn đủ giờ hoặc dời ngày thi trước, chưa vội nói đủ hạn hay mời gia hạn */
-    const st = !con ? 'het' : thieu ? 'thieu' : 'du', V = { con, can, thieu, thang, kythi: R.exam, gio: gio ? A.goalHm(gio) : '' };
-    return { st, du: st === 'du', conNgay: con, canNgay: can, thieuNgay: thieu, thang, gio, tre, cau: A.goalLeftTx(tre && st !== 'het' ? (con < +R.W * 7 ? 'treHan' : 'tre') : st, V), nhanh: gio && !tre ? A.goalLeftTx('nhanh', V) : '' };
+    const sat = A.moTight(con, { nw: R.ownW || R.weeks, nm: min, nc: R.needDay, wd: R.wd });
+    const st = !con ? 'het' : thieu ? 'thieu' : 'du', V = { con, can, thieu, thang, kythi: R.exam, gio: gio ? A.goalHm(gio) : '', tuan: R.ownW || R.weeks, bot: sat.bot };
+    return { st, du: st === 'du', conNgay: con, canNgay: can, thieuNgay: thieu, thang, gio, tre, cau: A.goalLeftTx(tre && st !== 'het' ? (thieu ? 'treHan' : 'tre') : st === 'du' && con < can ? (sat.bot ? 'duBot' : 'duSat') : st, V), nhanh: gio && !tre ? A.goalLeftTx('nhanh', V) : '' };
   };
 })(window.App);

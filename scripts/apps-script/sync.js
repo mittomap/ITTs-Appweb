@@ -35,8 +35,12 @@ if (fs.existsSync(ordNew)) put(files.find((f) => /^order\.gs$/i.test(f)) || 'ord
 const tkNew = path.join(path.dirname(mentorNew), 'tk.gs');
 if (fs.existsSync(tkNew)) put(files.find((f) => /^tk\.gs$/i.test(f)) || 'tk.gs', fs.readFileSync(tkNew, 'utf8'));
 
+/* thi.gs (đăng ký thi): cùng chỗ */
+const thiNew = path.join(path.dirname(mentorNew), 'thi.gs');
+if (fs.existsSync(thiNew)) put(files.find((f) => /^thi\.gs$/i.test(f)) || 'thi.gs', fs.readFileSync(thiNew, 'utf8'));
+
 /* File nhận form */
-const formFile = files.find((f) => f !== mentorFile && !/^(afi|bai|order|hoi|tk)\.gs$/i.test(f) && /function\s+doPost/.test(read(f)) && /HEADERS/.test(read(f)));
+const formFile = files.find((f) => f !== mentorFile && !/^(afi|bai|order|hoi|tk|thi)\.gs$/i.test(f) && /function\s+doPost/.test(read(f)) && /HEADERS/.test(read(f)));
 if (!formFile) { console.error('Không thấy file nhận form trong dự án Apps Script, bỏ qua file này.'); }
 else {
   const cur = read(formFile);

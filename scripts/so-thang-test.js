@@ -39,7 +39,7 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html';
     const k = `${c.ex} ${c.now}→${c.g} ${c.wm === 'none' ? 'không ngày thi' : c.w + ' tuần'} ${c.h} giờ`;
     const s = await show(c, i % 2 === 0); if (!s.big || s.m == null) { check(false, k + ': chưa ra màn kết quả ' + JSON.stringify(s).slice(0, 200)); continue; }
     const W = +s.big.match(/\d+/)[0];
-    if (s.gm && s.gm < 12 && !s.cls) { const d = await p.evaluate((m) => App.moDays(m), s.gm); check(d >= W * 7, `${k}: gợi ý ${s.gm} tháng (${d} ngày) không đủ ${W} tuần (${W * 7} ngày)`); }
+    if (s.gm && s.gm < 12 && !s.cls) { const [d, can] = await p.evaluate((m) => [App.moDays(m), App.goalState.run(App.goalState.get()).needMin], s.gm); check(d >= W * 7 || (d >= can && W * 7 - d <= 13 && /xong sớm|bớt \d ngày nghỉ|sau ngày thi/.test(s.fit)) /* sát mốc tháng: sat-thang-test.js */, `${k}: gợi ý ${s.gm} tháng (${d} ngày) không đủ ${W} tuần (${W * 7} ngày)`); }
     if (i % 3 === 0 && !s.cls && s.gm) { /* màn đầu của khách (thẻ Lộ trình của bạn) cùng đầu vào phải ra cùng số tuần, số tháng học phí với Tư vấn (điều phối bắt 22/12/2026) */
       await p.evaluate(() => { location.hash = '#/'; }); await p.waitForTimeout(350);
       const o = await p.evaluate(() => ({ wk: ((document.querySelector('.gx-owk b') || {}).innerText || ''), fee: ((document.querySelector('.gx-ofee') || {}).innerText || '') }));

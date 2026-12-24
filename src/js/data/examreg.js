@@ -1,7 +1,6 @@
-/* Lịch thi thật và đơn vị tổ chức thi VSTEP, APTIS cho trang Đăng ký thi.
-   Lịch đổi thường xuyên: sửa ở trang quản trị (mục Lịch thi › Đơn vị tổ chức thi, Lịch thi) rồi xuất bản.
-   Mỗi đơn vị ghi nguồn (src) và ngày cập nhật (updated) để học viên biết lịch lấy từ đâu, khi nào.
-   Ngày dạng YYYY-MM-DD. close = hạn cuối nộp hồ sơ; để trống nếu đơn vị chưa công bố hạn. */
+/* Đơn đăng ký thi (A.EXAM_REG) và danh sách đơn vị tổ chức thi (A.EXAM_CENTERS).
+   Từ 24/12/2026 học viên không chọn trường, ngày trong app nữa: gửi thông tin và tuần, tháng muốn thi, trung tâm tìm lịch rồi liên hệ lại.
+   EXAM_CENTERS chỉ để nhân viên tra khi tìm lịch (admin › Kỳ thi › Đơn vị tổ chức thi), học viên không thấy. Lịch thi thật xem ở link nguồn (src). */
 (function (A) {
   const UPD = '2026-12-11';
   A.EXAM_CENTERS = [
@@ -42,17 +41,20 @@
       src: 'https://aptistests.vn', srcName: 'aptistests.vn và danh sách địa điểm của British Council', updated: UPD }
   ];
 
-  const S = [];
-  const add = (center, date, close, note, date2, open) => S.push({ id: center + '-' + date, center, date, date2: date2 || '', open: open || '', close: close || '', note: note || '' });
-  add('ulis', '2026-12-12', '2026-12-02', '', '', '2026-11-12');
-  add('hanu', '2026-12-08', '', '', '2026-12-09');
-  add('hanu', '2026-12-26', '', 'Hạn nộp theo thông báo của trường', '2026-12-27');
-  add('hnue', '2026-12-19', '2026-12-06', 'Bài thi bậc 3, 4, 5 trên máy tính', '2026-12-20', '2026-12-01');
-  add('ufl', '2026-12-12', '2026-11-27', '', '2026-12-13', '2026-11-23');
-  [['11', '13'], ['18', '20'], ['22', '24'], ['29', '31']].forEach(([a, b]) => add('hub', '2026-12-' + a, '', 'Lịch dự kiến, hạn nộp theo thông báo của trường', '2026-12-' + b));
-  /* Aptis: hạn đăng ký = ngày thi trừ 11 ngày */
-  const minus = (d, n) => { const x = new Date(d + 'T00:00:00'); x.setDate(x.getDate() - n); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
-  const DEC = [1, 2, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 26, 27, 28, 29, 30];
-  ['aptis-hn', 'aptis-hcm'].forEach((c) => DEC.forEach((d) => { const date = '2026-12-' + String(d).padStart(2, '0'); add(c, date, minus(date, 11)); }));
-  A.EXAM_SESSIONS = S;
+  /* Phần học viên điền ở trang Đăng ký thi. Sửa ở admin › Kỳ thi › Đơn đăng ký thi.
+     lead: gửi trước ngày thi ít hơn số ngày này thì app nhắc có thể đã hết hạn nhận hồ sơ, admin gắn nhãn Gấp (vẫn gửi được).
+     labels: tên ô. Ô nào kỳ thi nào cần thì theo đơn của đơn vị tổ chức: aptistests.vn (APTIS); phiếu của Học viện Chính trị quốc gia, ĐH Quốc tế Hồng Bàng (VSTEP) */
+  A.EXAM_REG = {
+    months: 6,
+    exams: [
+      { exam: 'VSTEP', on: true, desc: 'Thi theo lịch riêng của từng trường được Bộ GD&ĐT cấp phép', lead: 21, levels: ['A2', 'B1', 'B2', 'C1'], tests: [] },
+      { exam: 'APTIS', on: true, desc: 'Aptis ESOL của British Council, thi trên máy tính', lead: 14, levels: ['B1', 'B2', 'C1'], tests: ['Aptis ESOL General', 'Aptis ESOL Advanced', 'Aptis ESOL for Teachers', 'Aptis ESOL for Teens'] }
+    ],
+    cities: ['TP.HCM', 'Hà Nội', 'Đà Nẵng', 'Cần Thơ', 'Huế', 'Nơi nào cũng được'],
+    idPlaces: ['Bộ Công an', 'Cục Cảnh sát QLHC về TTXH', 'Cục Quản lý xuất nhập cảnh'],
+    labels: { level: 'Bậc bạn cần', test: 'Bài thi', city: 'Bạn muốn thi ở đâu', need: 'Cần có chứng chỉ trước ngày', note: 'Dặn thêm trung tâm',
+      fullName: 'Họ và tên (có dấu, như trên giấy tờ)', dob: 'Ngày sinh', gender: 'Giới tính', birthPlace: 'Nơi sinh (tỉnh, thành phố)', ethnic: 'Dân tộc', nationality: 'Quốc tịch',
+      idType: 'Loại giấy tờ', idNo: 'Số giấy tờ', idIssue: 'Ngày cấp', idPlace: 'Nơi cấp', idExpiry: 'Ngày hết hạn',
+      phone: 'Số điện thoại (có Zalo)', email: 'Email của bạn', address: 'Địa chỉ liên hệ', org: 'Trường hoặc nơi làm việc', studentId: 'Mã số sinh viên', purpose: 'Thi để làm gì', specialNote: 'Cần hỗ trợ gì khi thi' }
+  };
 })(window.App);

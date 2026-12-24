@@ -121,7 +121,7 @@ Admin › Kỳ thi › Thông tin kỳ thi › cột **Hiện trên app, trang b
 - `A.testExams(A.PRACTICE | A.MOCKS)`: tab kỳ thi ở Luyện tập, Thi thử. TOEIC có 4 đề Tổng hợp ở Luyện tập (`data/practice-mix.js`, docs/02 mục 3b), 1 đề thi thử (mục "Đề thi thử"). Kỳ thi nào chưa có đề thì hiện `A.testEmpty` (nói rõ vì sao trống).
 - Giá riêng: trường `priceBy: { TOEIC: ... }` trong từng gói của `A.APP_PLANS`. Lấy gói qua `A.coursePlans(exam)`, `A.bundlePlans(exam)`, `A.planOf(id, exam)`, `A.planFor(P, exam)`; gói trả về là bản sao nên so bằng `id`. Early bird: kỳ thi có giá riêng được giảm cùng số tiền. Sửa ở admin › Bán hàng › Bảng giá.
 - Nháp admin cũ thiếu TOEIC, `priceBy`: `A.contentFill` tự điền.
-- Đăng ký thi (`views/examreg.js`) mới có VSTEP, APTIS (luật hồ sơ, lệ phí viết riêng); TOEIC chưa có trung tâm thi trong app.
+- Đăng ký thi (`views/examreg.js`) mới có VSTEP, APTIS (`docs/luong/dang-ky-thi.md`); TOEIC chưa nhận.
 - `sessions-*.js` bị `chia-goi.js` tách sang gói tải sau: trang học đợi gói qua `A.goiCan` (`sessionsload.js`); luôn thử cả bản đã build.
 
 ## Dùng lại, không làm mới

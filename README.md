@@ -44,9 +44,9 @@ Mọi màn hình có địa chỉ riêng, **không có dấu #** từ 22/12/2026
 | `#/ho-so`, `#/ho-so/ban-dong-hanh` | Hồ sơ, mục Bạn đồng hành | `#/profile`, `#/profile/buddy` |
 | `#/ho-so/danh-hieu` | Bộ sưu tập danh hiệu (đã đạt, chưa đạt, danh hiệu đang đeo) | |
 | `#/hoi-mentor` | Hỏi Mentor: xếp hàng gặp Mentor qua Zoom, câu hỏi bằng chữ ngoài giờ | |
-| `#/dang-ky-thi` | Đăng ký thi: danh sách hồ sơ | `#/exam-reg`, `#/ho-so/dang-ky-thi` |
+| `#/dang-ky-thi` | Đăng ký thi: danh sách đã gửi | `#/exam-reg`, `#/ho-so/dang-ky-thi` |
 | `#/dang-ky-thi/moi` | Đăng ký kỳ thi mới | `#/exam-reg/new` |
-| `#/dang-ky-thi/:mã`, `/:mã/sua` | Xem, sửa một hồ sơ | `#/exam-reg/r/:id`, `#/exam-reg/edit/:id` |
+| `#/dang-ky-thi/:mã`, `/:mã/sua` | Xem, sửa một đăng ký | `#/exam-reg/r/:id`, `#/exam-reg/edit/:id` |
 | `#/so-tay[/:trang]` | Sổ tay hướng dẫn bằng ảnh | |
 | `#/gio-hang`, `#/thanh-toan[/:mã khóa]`, `#/thanh-toan/don-hang/:mã` | Giỏ hàng, thanh toán, đơn hàng | |
 
@@ -94,7 +94,5 @@ Mở `admin.html` để quản lý toàn bộ nội dung: khóa học, buổi h�
 
 ## Đăng ký thi hộ
 
-- Lịch thi và đơn vị tổ chức ở `src/js/data/examreg.js` (`EXAM_CENTERS`, `EXAM_SESSIONS`), sửa được trong trang quản trị mục **Đăng ký thi**. Mỗi đơn vị ghi nguồn lịch và ngày cập nhật.
-- VSTEP không có lịch chung: mỗi trường được Bộ GD&ĐT cấp phép tự ra lịch. APTIS: đề của British Council, các công ty liên kết được Bộ phê duyệt tổ chức thi, đăng ký trước ngày thi 11 ngày.
-- Hồ sơ học viên lưu trên trình duyệt (`localStorage 'itts-exam-regs'`), kể cả số CCCD và ảnh giấy tờ đã thu nhỏ. Trang quản trị cùng trình duyệt (admin.html) cập nhật trạng thái, lời nhắn, số báo danh, điểm.
-- Cần backend: lưu hồ sơ và ảnh có mã hóa, đăng nhập và phân quyền nhân viên, gửi thông báo khi đổi trạng thái, tự nhắc ngày thi.
+- Học viên gửi thông tin cá nhân và tuần, tháng muốn thi VSTEP, APTIS; trung tâm tìm lịch rồi liên hệ lại (đổi 24/12/2026). App không bày lịch thi.
+- Luồng, file, luật bảo mật: `docs/luong/dang-ky-thi.md`.

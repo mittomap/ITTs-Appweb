@@ -1,6 +1,6 @@
 /* Dữ liệu mẫu cho bản demo: người dùng hiện tại có sẵn đủ dữ liệu để xem toàn bộ vận hành app
    (tiến độ khóa, câu sai, kết quả luyện tập và thi thử, chuỗi ngày học, XP, nhịp học, đơn mua, module, sổ tay từ,
-   hồ sơ đăng ký thi, phản ánh gửi trang quản trị, lộ trình đến ngày thi).
+   đăng ký thi, phản ánh gửi trang quản trị, lộ trình đến ngày thi).
    - Bật/tắt bằng công tắc "Tài khoản mẫu" (admin › Cài đặt › Tài khoản mẫu, khóa RULES.demoAccount).
    - Tự làm mới mỗi ngày: lần đầu mở app trong ngày (hoặc quay lại tab khi đã sang ngày mới), toàn bộ tiến độ trên máy
      được dựng lại từ đầu, mọi mốc thời gian tính tương đối so với hôm nay (học 3 buổi, chuỗi 12 ngày, thi sau 45 ngày...).
@@ -201,16 +201,13 @@
   /* ---------- Hồ sơ thi, phản ánh (dùng chung với trang quản trị) ---------- */
   function seedShared(S0) {
     const P = S0.profile, exam = A.dayKey(d0(45));
-    const C = (A.EXAM_CENTERS || []).find((c) => c.exam === 'VSTEP' && c.city === 'TP.HCM') || (A.EXAM_CENTERS || [])[0];
-    if (C) {
-      P.examDate = exam;
-      const regs = readL(LS.regs).filter((r) => !r.demo);
-      regs.push({ id: 'erdemo1', demo: 1, at: at(-6, 9, 5), status: 'registered', exam: 'VSTEP', center: C.id, centerName: C.name, session: '', date: exam, test: (C.tests || [''])[0], shift: 'Sáng',
-        info: { fullName: P.fullName, dob: '2001-08-14', gender: 'Nữ', birthPlace: 'TP. Hồ Chí Minh', nationality: 'Việt Nam', idType: 'CCCD', idNo: '079301001234', idIssue: '2021-05-20', idPlace: 'Cục Cảnh sát QLHC về TTXH', idExpiry: '2041-08-14', phone: P.phone, email: P.email, org: 'Trường ĐH Kinh tế TP.HCM', purpose: (A.REG_PURPOSES || ['Chuẩn đầu ra tốt nghiệp'])[0], pickup: 'self' },
-        photo: '', idFront: '', idBack: '', msg: 'Đã nộp hồ sơ và lệ phí cho đơn vị tổ chức. Số báo danh sẽ có khoảng 1 tuần trước ngày thi.', sbd: '', room: '', score: '', level: '', paid: true,
-        hist: [{ s: 'received', at: at(-6, 9, 5), note: 'Học viên gửi hồ sơ' }, { s: 'registering', at: at(-4, 14, 20), note: 'Trung tâm cập nhật' }, { s: 'registered', at: at(-1, 16, 45), note: 'Trung tâm cập nhật' }] });
-      writeL(LS.regs, regs);
-    }
+    P.examDate = exam;
+    const regs = readL(LS.regs).filter((r) => !r.demo), t1 = at(-6, 9, 5), t3 = at(-1, 16, 45);
+    regs.push({ id: 'erdemo1', demo: 1, at: t1, upd: t3, status: 'registered', exam: 'VSTEP', test: '', level: 'B1', month: exam.slice(0, 7), weeks: [Math.min(4, Math.ceil(+exam.slice(8) / 7))], city: 'TP.HCM', need: '', note: '',
+      info: { fullName: P.fullName, dob: '2001-08-14', gender: 'Nữ', birthPlace: 'TP.HCM', ethnic: 'Kinh', nationality: 'Việt Nam', idType: 'CCCD', idNo: '079301001234', idIssue: '2021-05-20', idPlace: 'Cục Cảnh sát QLHC về TTXH', idExpiry: '2041-08-14', phone: P.phone, email: P.email, address: '12 Nguyễn Trãi, TP.HCM', org: 'Trường ĐH Kinh tế TP.HCM', studentId: '', purpose: (A.REG_PURPOSES || ['Chuẩn đầu ra tốt nghiệp'])[0], specialNote: '' },
+      place: 'Trường ĐH Sư phạm TP.HCM', date: exam, time: '7:30', fee: '', sbd: '', score: '', by: '', msg: 'Số báo danh sẽ có khoảng 1 tuần trước ngày thi.',
+      hist: [{ s: 'received', at: t1, note: 'Học viên gửi thông tin' }, { s: 'finding', at: at(-4, 14, 20), note: '' }, { s: 'agree', at: at(-3, 10, 15), note: '' }, { s: 'registered', at: t3, note: '' }] });
+    writeL(LS.regs, regs);
     const SS = A.sessionsOf(A.MAIN_COURSE), s2 = SS[1] || SS[0], g2 = s2 && s2.parts[0] && (s2.parts[0].pages || []).length > 1 ? 1 : 0; /* phản ánh mẫu phải trỏ vào hoạt động có thật */
     const reps = readL(LS.reports).filter((r) => !r.demo);
     if (s2 && s2.parts[0]) {
@@ -247,7 +244,7 @@
     try { seedShop(S0); } catch (e) { console.warn('Dữ liệu mẫu: đơn mua', e); }
     if (V) try { seedNote(S0); } catch (e) { console.warn('Dữ liệu mẫu: sổ tay', e); }
     if (O.includes('VSTEP')) try { seedShared(S0); } catch (e) { console.warn('Dữ liệu mẫu: hồ sơ thi, phản ánh', e); }
-    if (!S0.profile.examDate) S0.profile.examDate = key(45); /* chỉ APTIS, TOEIC: vẫn có ngày thi để thấy Việc hôm nay, đếm ngược (hồ sơ đăng ký thi mẫu là VSTEP) */
+    if (!S0.profile.examDate) S0.profile.examDate = key(45); /* chỉ APTIS, TOEIC: vẫn có ngày thi để thấy Việc hôm nay, đếm ngược (đăng ký thi mẫu là VSTEP) */
     /* Chia XP vào các ngày đã học; hôm nay mới học một ít (vòng mục tiêu chưa đầy) */
     const goal = A.dailyGoal(S0.profile), today = Math.round(goal * 0.6);
     const past = days.filter((n) => n < 0), per = Math.max(20, Math.round(Math.max(0, xp - today) / past.length / 5) * 5);
