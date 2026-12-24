@@ -26,7 +26,7 @@
 | Trang quản trị app, trình soạn, nhập Word / Excel, nháp, xuất bản, sửa trực tiếp | `docs/luong/quan-tri.md` |
 | Đăng ký thi: học viên gửi thông tin và tuần muốn thi, admin tìm lịch, chốt lịch | `docs/luong/dang-ky-thi.md` |
 | Khung app, menu, URL, đăng nhập, Trang chủ người đã mua, Hồ sơ, Tiến độ, bé, tour, Sổ tay, danh hiệu, build, test, CI, **tìm một file để ở đâu** | `docs/luong/nen-chung.md` |
-| **Bản Next.js + PostgreSQL** (`next/`): máy chủ, database, chuyển hẳn khỏi GitHub Pages và Google Sheet | `docs/luong/next-postgres.md` |
+| **Bản Next.js + PostgreSQL** (`next/`): màn viết bằng React (`next/man/`), máy chủ, database, chuyển hẳn khỏi GitHub Pages và Google Sheet | `docs/luong/next-postgres.md` |
 | Web giới thiệu có phải sửa theo không | `docs/luong/lien-ket-web.md` |
 
 Thêm luồng mới: tạo `docs/luong/<tên>.md` cùng khuôn (trang, file, dữ liệu, docs và test), thêm một dòng ở bảng trên.

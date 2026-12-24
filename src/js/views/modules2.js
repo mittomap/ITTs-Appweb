@@ -1,13 +1,11 @@
 /* Thêm 2 module: Shadowing (nghe, ghi âm nói theo, nghe lại) và Câu mẫu Writing (kho cụm câu + ghép câu).
    Nội dung trung tâm tự soạn theo dạng đề VSTEP / APTIS. */
 (function (A) {
-  const { esc, icon, cam, store } = A;
   Object.assign(A.MODULES, {
     shadow: { id: 'shadow', name: 'Shadowing', href: '#/module/shadowing', price: A.MODULE_PRICE, trial: 2, desc: 'Bạn nghe câu mẫu, nói theo rồi nghe lại giọng mình để so sánh.', tips: ['{n} bài, mỗi bài 5 câu mẫu cho phần Nói VSTEP, APTIS', 'Câu mẫu là giọng máy đọc', 'Bạn tự nghe và tự so, app không chấm phát âm'], color: '#BE185D', tint: '#FDECF4' },
     phrase: { id: 'phrase', name: 'Câu mẫu Writing', unit: 'nhóm', href: '#/module/cau-mau', price: A.MODULE_PRICE, trial: 2, desc: 'Các câu mẫu để mở bài, chuyển ý và kết luận khi viết thư, bài luận.', tips: ['{n} nhóm, mỗi nhóm 6 câu mẫu cho thư và bài luận VSTEP, APTIS', 'Mỗi câu có nghĩa tiếng Việt và cách dùng', 'Học xong có bài ghép câu để nhớ lâu hơn'], color: '#4338CA', tint: '#EEF0FF' }
   });
-  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const trialBox = (id, n, unit) => A.modBanner(id, `<div class="mod-trial">${icon.lock(16)}<span>Bạn đang dùng thử <b>${A.MODULES[id].trial} ${unit} đầu</b> miễn phí. Mở khóa cả ${n} ${unit} với giá ${A.money(A.MODULES[id].price)}.</span><button class="btn btn-sm b-o combo-btn" data-buymod="${id}">${icon.cart(16)} Mua module</button></div>`);
+  /* Màn hình: next/man/module/Shadowing.tsx, CauMau.tsx (React). File này giữ thông tin module và nội dung */
 
   /* ================= Shadowing ================= */
   A.SHADOW = [
@@ -18,82 +16,6 @@
     { id: 'opinion', name: 'Nêu ý kiến (Part 3)', lv: 'B2', s: ['In my opinion, learning a foreign language opens many doors.', 'First of all, it gives you a clear advantage when looking for a job.', 'Another benefit is that you can understand other cultures better.', 'For example, I made friends with people from Japan through English.', 'All things considered, I believe it’s an investment worth making.'] },
     { id: 'solution', name: 'Thảo luận giải pháp (Part 2)', lv: 'B2', s: ['I think the best option would be a weekly sports day.', 'The main reason is that it encourages everyone to take part.', 'A free gym membership sounds good, but many people wouldn’t use it.', 'A healthy lunch menu is useful, although it doesn’t involve exercise.', 'That’s why I’d choose the sports day over the other two options.'] }
   ];
-  const SB = () => (store.get().shadowBest = store.get().shadowBest || {});
-
-  A.views.shadow = (sid) => {
-    const si = sid ? A.SHADOW.findIndex((x) => x.id === sid) : -1, S = A.SHADOW[si];
-    if (sid && !S) return A.views.notFound();
-    if (S && A.modLocked('shadow', si)) { A.lockedLink('shadow'); return A.views.shadow(); }
-    let sDiff = 'all', qi = 0, hide = false, rec = null, chunks = [], myURL = null, myAudio = null, rate = [], phase = 'idle', root;
-    const stopAll = () => { A.tts.stop(); if (myAudio) { myAudio.pause(); myAudio = null; } if (rec && rec.state === 'recording') rec.stop(); };
-    const say = (t, cb) => { const ok = A.tts.play(t, cb); if (!ok) A.toast('Trình duyệt này chưa hỗ trợ đọc to.'); return ok; };
-    function list() {
-      return `${A.pageHead({ eyebrow: 'Module · Shadowing', title: 'Nghe, nói theo, nghe lại', sub: 'Mỗi bài có 5 câu mẫu cho phần Nói. Bạn ghi âm nói theo rồi nghe lại để so sánh. Bản ghi âm chỉ ở trên máy của bạn.' })}
-        ${trialBox('shadow', A.SHADOW.length, 'bài')}
-        ${A.diffChips(A.SHADOW, (x) => x.lv, sDiff)}
-        <div class="grid g-other">${A.SHADOW.map((x, i) => { if (!A.diffOk(sDiff, x.lv)) return ''; const lk = A.modLocked('shadow', i), b = SB()[x.id]; return `<button class="card sh-set${lk ? ' locked' : ''}" ${lk ? 'data-buymod="shadow"' : `data-go="#/module/shadowing/${x.id}"`}><span class="row"><span class="tag t-gray">${A.diff(x.lv).name}</span>${lk ? A.lockTag() : b != null ? `<span class="tag t-grn">${icon.check(12)} ${b}/5 giống mẫu</span>` : '<span class="tag t-gray">5 câu</span>'}</span><b>Bài ${i + 1} · ${esc(x.name)}</b><small class="muted">“${esc(x.s[0])}”</small></button>`; }).join('')}</div>`;
-    }
-    function play() {
-      if (qi >= S.s.length) {
-        const g = rate.filter((r) => r === 2).length;
-        return `<section class="card pad pic-end">${cam(g >= 4 ? 'win' : g >= 2 ? 'ok' : 'meh', 96)}<h2>${g}/5 câu giống mẫu</h2><p class="bd-tease">${A.buddyName()}: ${A.line(g >= 4 ? 'win' : g >= 2 ? 'ok' : 'meh', g)}</p>
-          <div class="chips"><button class="btn b-o" data-act="back">Danh sách bài</button><button class="btn b-o" data-act="again">Luyện lại</button>${si + 1 < A.SHADOW.length ? `<button class="btn b-r" data-act="nextset">Bài tiếp ${icon.next(16)}</button>` : ''}</div></section>`;
-      }
-      const t = S.s[qi];
-      return `<section class="card pad shd">
-        <div class="row"><button class="btn btn-sm b-o" data-act="back">${icon.back()} Danh sách</button><span class="muted">Bài ${si + 1} · ${esc(S.name)} · ${qi + 1}/5</span></div>
-        <div class="bar" style="height:8px"><i style="width:${qi * 20}%"></i></div>
-        <div class="shd-line${hide ? ' blur' : ''}" aria-live="polite">${hide ? '<span class="vh">Câu đang ẩn</span>' : ''}<p ${hide ? 'aria-hidden="true"' : ''}>${esc(t)}</p></div>
-        <div class="shd-opts"><button class="sh-tog" data-act="hide" aria-pressed="${hide}">${hide ? 'Hiện câu' : 'Ẩn câu (nghe không nhìn)'}</button>${A.tts.ok ? `<span class="tts-spd-l">Tốc độ đọc ${A.tts.speedBtn()}</span>` : ''}</div>
-        <div class="shd-steps">
-          <button class="shd-step" data-act="listen"><span>1</span><b>${phase === 'model' ? 'Đang phát…' : 'Nghe mẫu'}</b><small>Nghe kỹ nhịp và trọng âm</small></button>
-          <button class="shd-step${phase === 'rec' ? ' rec' : ''}" data-act="rec"><span>2</span><b>${phase === 'rec' ? '■ Dừng ghi âm' : myURL ? 'Ghi âm lại' : 'Ghi âm nói theo'}</b><small>${phase === 'rec' ? 'Đang ghi, nói xong bấm dừng' : 'Bấm và nói theo câu mẫu'}</small></button>
-          <button class="shd-step" data-act="compare" ${myURL ? '' : 'disabled'}><span>3</span><b>So sánh</b><small>Phát mẫu rồi phát giọng bạn</small></button>
-        </div>
-        ${myURL ? `<div class="shd-rate"><b>Bạn thấy giống mẫu chưa?</b><div class="chips">${['Chưa giống', 'Gần giống', 'Giống rồi'].map((x, k) => `<button class="btn btn-sm ${rate[qi] === k ? 'b-r' : 'b-o'}" data-rate="${k}">${x}</button>`).join('')}</div></div>` : `<p class="muted" style="font-size:13.5px">Mẹo: nói cùng lúc hoặc ngay sau mẫu, bắt chước cả chỗ ngắt và lên xuống giọng.</p>`}
-        <div class="chips"><button class="btn b-r" data-act="next">${qi < 4 ? 'Câu tiếp' : 'Xong bài'} ${icon.next(16)}</button></div></section>`;
-    }
-    const draw = () => { if (root) root.innerHTML = S ? play() : list(); };
-    async function record() {
-      if (phase === 'rec') { rec.stop(); return; }
-      stopAll();
-      if (!navigator.mediaDevices || !window.MediaRecorder) { A.toast('Trình duyệt chưa cho ghi âm. Bạn vẫn có thể nói theo mẫu.'); return; }
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        chunks = []; rec = new MediaRecorder(stream);
-        rec.ondataavailable = (e) => chunks.push(e.data);
-        rec.onstop = () => { stream.getTracks().forEach((t) => t.stop()); if (myURL) URL.revokeObjectURL(myURL); myURL = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || 'audio/webm' })); phase = 'idle'; draw(); };
-        rec.start(); phase = 'rec'; draw();
-      } catch (e) { A.toast('Chưa có quyền dùng micro. Bạn cho phép micro trong trình duyệt nhé.'); }
-    }
-    return {
-      title: 'Shadowing', edit: () => '#/shadowing', crumb: ['#/module', 'Module khác'],
-      guard: () => (phase === 'rec' ? 'Bạn đang ghi âm. Nếu thoát ra, bản ghi này sẽ bị xóa.' : null),
-      html: () => '<div id="shd-root" class="stack"></div>',
-      mount() { root = document.getElementById('shd-root'); draw(); },
-      unmount() { stopAll(); if (myURL) URL.revokeObjectURL(myURL); },
-      onClick(b) {
-        const d = b.dataset;
-        if (d.go) { A.loc.hash = d.go; return; }
-        if (d.diff) { sDiff = d.diff; draw(); return; }
-        if (d.act === 'back') { stopAll(); A.loc.hash = '#/module/shadowing'; return; }
-        if (d.act === 'hide') { hide = !hide; draw(); return; }
-        if (d.act === 'listen') { stopAll(); phase = 'model'; draw(); if (!say(S.s[qi], () => { phase = 'idle'; draw(); })) { phase = 'idle'; draw(); } return; }
-        if (d.act === 'rec') { record(); return; }
-        if (d.act === 'compare') { stopAll(); say(S.s[qi], () => { myAudio = new Audio(myURL); myAudio.play().catch(() => {}); }); return; }
-        if (d.rate != null) { rate[qi] = +d.rate; draw(); return; }
-        if (d.act === 'next') {
-          stopAll(); if (rate[qi] != null) store.markDay();
-          if (myURL) { URL.revokeObjectURL(myURL); myURL = null; } qi++; phase = 'idle';
-          if (qi >= S.s.length) { const g = rate.filter((r) => r === 2).length; SB()[S.id] = Math.max(SB()[S.id] || 0, g); store.save(); }
-          draw(); return;
-        }
-        if (d.act === 'again') { qi = 0; rate = []; draw(); return; }
-        if (d.act === 'nextset') { if (A.modLocked('shadow', si + 1)) return A.showModule('shadow'); A.loc.hash = '#/module/shadowing/' + A.SHADOW[si + 1].id; }
-      }
-    };
-  };
-
   /* ================= Câu mẫu Writing ================= */
   A.PHRASES = [
     { id: 'open-mail', name: 'Mở thư', use: 'Thư / Email', p: [
@@ -153,64 +75,4 @@
       ['For these reasons, I would recommend investing in public transport.', 'Vì những lý do này, tôi đề xuất đầu tư vào giao thông công cộng.', 'Đề xuất'],
       ['If these steps are taken, the situation will improve in the near future.', 'Nếu thực hiện các bước này, tình hình sẽ cải thiện trong tương lai gần.', 'Dự đoán']] }
   ];
-  const PB = () => (store.get().phraseBest = store.get().phraseBest || {});
-  /* Chia câu thành 4–5 cụm để ghép */
-  const chunkify = (s) => { const w = s.split(' '), n = w.length > 12 ? 5 : 4, size = Math.ceil(w.length / n), out = []; for (let i = 0; i < w.length; i += size) out.push(w.slice(i, i + size).join(' ')); return out; };
-
-  A.views.phrases = (gid) => {
-    const gi = gid ? A.PHRASES.findIndex((x) => x.id === gid) : -1, G = A.PHRASES[gi];
-    if (gid && !G) return A.views.notFound();
-    if (G && A.modLocked('phrase', gi)) { A.lockedLink('phrase'); return A.views.phrases(); }
-    let mode = 'learn', ex = null, root;
-    const newEx = () => { const Q = shuffle(G.p).slice(0, 4).map((p) => { const c = chunkify(p[0]); return { p, c, pool: shuffle(c.map((x, i) => i)), built: [], state: null }; }); return { Q, i: 0, right: 0 }; };
-    function list() {
-      return `${A.pageHead({ eyebrow: 'Module · Câu mẫu Writing', title: 'Câu mẫu nên biết cho thư và bài luận', sub: `${A.PHRASES.length} nhóm, mỗi nhóm có 6 câu mẫu kèm nghĩa và cách dùng. Học xong, bạn làm bài ghép câu để nhớ lâu hơn.` })}
-        ${trialBox('phrase', A.PHRASES.length, 'nhóm')}
-        <div class="grid g-other">${A.PHRASES.map((x, i) => { const lk = A.modLocked('phrase', i), b = PB()[x.id]; return `<button class="card ph-set${lk ? ' locked' : ''}" ${lk ? 'data-buymod="phrase"' : `data-go="#/module/cau-mau/${x.id}"`}><span class="row"><span class="tag t-gray">${esc(x.use)}</span>${lk ? A.lockTag() : b != null ? `<span class="tag t-grn">${icon.check(12)} Ghép đúng ${b}/4</span>` : '<span class="tag t-gray">6 câu</span>'}</span><b>Nhóm ${i + 1} · ${esc(x.name)}</b><small class="muted">${esc(x.p[0][0])}</small></button>`; }).join('')}</div>`;
-    }
-    function learn() {
-      return `<section class="card pad stack"><div class="row"><button class="btn btn-sm b-o" data-act="back">${icon.back()} Danh sách</button><span class="muted">Nhóm ${gi + 1} · ${esc(G.name)} · ${esc(G.use)}</span></div>
-        <ul class="ph-list">${G.p.map((p) => `<li><div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div><div class="ph-act"><span class="tag t-gray">${esc(p[2])}</span><button class="nt-ib" data-say="${esc(p[0])}" aria-label="Nghe câu">${icon.ear(16)}</button></div></li>`).join('')}</ul>
-        <div class="chips"><button class="btn b-r" data-act="ex">Làm bài ghép câu ${icon.next(16)}</button></div></section>`;
-    }
-    function exercise() {
-      if (ex.i >= ex.Q.length) {
-        return `<section class="card pad pic-end">${cam(ex.right >= 3 ? 'win' : ex.right >= 2 ? 'ok' : 'meh', 96)}<h2>Ghép đúng ${ex.right}/4 câu</h2><p class="bd-tease">${A.buddyName()}: ${A.line(ex.right >= 3 ? 'win' : ex.right >= 2 ? 'ok' : 'meh', ex.right)}</p>
-          <div class="chips"><button class="btn b-o" data-act="learn">Xem lại câu mẫu</button><button class="btn b-o" data-act="ex">Làm lại</button>${gi + 1 < A.PHRASES.length ? `<button class="btn b-r" data-act="nextset">Nhóm tiếp ${icon.next(16)}</button>` : ''}</div></section>`;
-      }
-      const q = ex.Q[ex.i], ans = q.built.map((k) => q.c[k]).join(' ');
-      return `<section class="card pad stack ph-ex"><div class="row"><button class="btn btn-sm b-o" data-act="learn">${icon.back()} Câu mẫu</button><span class="muted">Ghép câu ${ex.i + 1}/4</span></div>
-        <div class="bar" style="height:8px"><i style="width:${ex.i * 25}%"></i></div>
-        <p class="ph-vi">${esc(q.p[1])}</p>
-        <div class="ph-built${q.state ? ' ' + q.state : ''}" aria-live="polite">${q.built.length ? q.built.map((k, j) => `<button class="ph-chip on" data-un="${j}" ${q.state ? 'disabled' : ''}>${esc(q.c[k])}</button>`).join('') : '<span class="muted">Bấm các cụm bên dưới theo đúng thứ tự</span>'}</div>
-        <div class="ph-pool">${q.pool.filter((k) => !q.built.includes(k)).map((k) => `<button class="ph-chip" data-pick="${k}" ${q.state ? 'disabled' : ''}>${esc(q.c[k])}</button>`).join('')}</div>
-        ${q.state ? `${q.state === 'ok' ? A.fbSay(true, `Chính xác: <b>${esc(q.p[0])}</b>`, 'ok', ex.i || 0) : A.fbSay(false, `Câu đúng: <b>${esc(q.p[0])}</b>`, 'tease', ex.i || 0)}<div class="chips"><button class="btn b-r" data-act="exnext">Tiếp ${icon.next(16)}</button></div>`
-          : `<div class="chips"><button class="btn b-o" data-act="clear" ${q.built.length ? '' : 'disabled'}>Xóa</button><button class="btn b-r" data-act="check" ${q.built.length === q.c.length ? '' : 'disabled'}>Kiểm tra</button></div>`}
-        <span class="vh">${esc(ans)}</span></section>`;
-    }
-    const draw = () => { if (root) root.innerHTML = !G ? list() : mode === 'ex' ? exercise() : learn(); };
-    return {
-      title: G ? 'Câu mẫu · ' + G.name : 'Câu mẫu Writing', edit: () => '#/cau-mau', crumb: G ? ['#/module/cau-mau', 'Câu mẫu Writing'] : ['#/module', 'Module khác'],
-      guard: () => (mode === 'ex' && ex && ex.i < ex.Q.length && (ex.i > 0 || ex.Q[0].built.length) ? 'Bạn đang làm dở bài ghép câu. Nếu thoát ra, lượt này sẽ không được tính.' : null),
-      html: () => '<div id="ph-root" class="stack"></div>',
-      mount() { root = document.getElementById('ph-root'); draw(); },
-      unmount() { A.tts.stop(); },
-      onClick(b) {
-        const d = b.dataset;
-        if (d.go) { A.loc.hash = d.go; return; }
-        if (d.say) { A.tts.play(d.say); return; }
-        if (d.act === 'back') { A.loc.hash = '#/module/cau-mau'; return; }
-        if (d.act === 'learn') { mode = 'learn'; draw(); return; }
-        if (d.act === 'ex') { mode = 'ex'; ex = newEx(); draw(); return; }
-        if (d.act === 'nextset') { if (A.modLocked('phrase', gi + 1)) return A.showModule('phrase'); A.loc.hash = '#/module/cau-mau/' + A.PHRASES[gi + 1].id; return; }
-        const q = ex && ex.Q[ex.i]; if (!q) return;
-        if (d.pick != null) q.built.push(+d.pick);
-        else if (d.un != null) q.built.splice(+d.un, 1);
-        else if (d.act === 'clear') q.built = [];
-        else if (d.act === 'check') { const ok = q.built.map((k) => q.c[k]).join(' ') === q.p[0]; q.state = ok ? 'ok' : 'no'; if (ok) { ex.right++; } store.markDay(); if (A.tieng(q.state)) setTimeout(() => { if (root && root.isConnected && q.state) A.tts.play(q.p[0]); }, 500); else A.tts.play(q.p[0]); /* đọc câu mẫu sau tiếng báo, không đè lên nhau */ }
-        else if (d.act === 'exnext') { ex.i++; if (ex.i >= ex.Q.length) { PB()[G.id] = Math.max(PB()[G.id] || 0, ex.right); store.save(); } }
-        draw();
-      }
-    };
-  };
 })(window.App);

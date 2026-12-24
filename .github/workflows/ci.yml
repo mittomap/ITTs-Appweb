@@ -176,6 +176,7 @@ jobs:
         timeout-minutes: 10
         run: |
           npm ci
+          node scripts/goi-man.mjs --kiem
           npm run chuan-bi
           npm run typecheck
       - name: Máy chủ mới trả lời giống máy chủ cũ, nhập từ Sheet

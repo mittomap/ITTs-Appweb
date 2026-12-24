@@ -1,0 +1,193 @@
+import type { CSSProperties, ReactNode } from 'react';
+import { A, chu, type MaModule } from './app';
+import { Html } from './html';
+import { useDuLieu } from './man';
+
+/* Mảnh dùng chung của các màn React. DauTrang, MoDau, KetQuaCau cùng thẻ, cùng class với A.pageHead, A.hz, A.fbSay (src/js) mà màn chưa chuyển còn dùng: đổi một bên thì đổi cả hai. */
+export const Icon = ({ ve, s }: { ve: string; s?: number }) => <Html h={A.icon[ve](s)} />;
+export function Be({ mood, s }: { mood: string; s?: number }) {
+  useDuLieu();
+  return <Html h={A.cam(mood, s)} />;
+}
+export const kieu = (o: Record<string, string | number>) => o as CSSProperties; /* biến CSS --x */
+
+/* Khối đầu trang (A.pageHead) */
+export function DauTrang({
+  mood = 'happy',
+  dau,
+  tren,
+  ten,
+  phu,
+  ben,
+}: {
+  mood?: string;
+  dau?: ReactNode;
+  tren?: string;
+  ten: ReactNode;
+  phu?: ReactNode;
+  ben?: ReactNode;
+}) {
+  return (
+    <section className="card ph">
+      {dau !== undefined ? dau : <Be mood={mood} s={52} />}
+      <div className="ph-tx">
+        {tren ? <div className="eyebrow">{tren}</div> : null}
+        <h2 className="ph-t">{ten}</h2>
+        {phu ? <p className="ph-sub">{phu}</p> : null}
+      </div>
+      {ben ? <div className="ph-aside">{ben}</div> : null}
+    </section>
+  );
+}
+/* Khối mở đầu có bé lớn (A.hz) */
+export function MoDau({ mood, tren, ten, phu }: { mood: string; tren: string; ten: string; phu: ReactNode }) {
+  return (
+    <section className="hz">
+      <div className="hz-tx">
+        <div className="hz-k">
+          <span>{tren}</span>
+        </div>
+        <h2 className="hz-t">{ten}</h2>
+        <p className="hz-s">{phu}</p>
+      </div>
+      <div className="hz-be">
+        <Be mood={mood} s={180} />
+      </div>
+    </section>
+  );
+}
+/* Lời của bé: đổi bé hay đổi tên là đổi chữ ngay (buddy.js tìm theo data-line, data-bname) */
+export function LoiBe({ kieu: k, hat = 0 }: { kieu: string; hat?: number }) {
+  useDuLieu();
+  return (
+    <>
+      <b data-bname="" style={kieu({ '--bc': A.buddyInfo().color })}>
+        {A.bName()}
+      </b>
+      {': '}
+      <span data-line={k} data-seed={hat}>
+        {A.lineText(k, hat)}
+      </span>
+    </>
+  );
+}
+/* Kết quả một câu (A.fbSay): dòng đúng sai trước, lời bé sau */
+export function KetQuaCau({ dung, hat, children }: { dung: boolean; hat: number; children: ReactNode }) {
+  return (
+    <div className={`fb ${dung ? 'ok' : 'no'} fbs`} role="status">
+      <div className="fbs-res">
+        <Icon ve={dung ? 'check' : 'x'} s={18} /> {children}
+      </div>
+      <div className="fbs-say">
+        <Be mood={dung ? 'ok' : 'sad'} s={32} />
+        <p>
+          <LoiBe kieu={dung ? 'ok' : 'tease'} hat={hat} />
+        </p>
+      </div>
+    </div>
+  );
+}
+/* Nút tốc độ đọc: util.js tự nghe nút data-ttsspd */
+export function TocDoDoc({ cls }: { cls?: string }) {
+  return A.tts.ok ? <Html h={A.tts.speedBtn(cls)} /> : null;
+}
+/* Lọc độ khó: chỉ hiện khi danh sách có từ hai mức */
+export function LocDoKho<T>({ ds, muc, dang, doi }: { ds: T[]; muc: (x: T) => string; dang: string; doi: (k: string, nut: Element) => void }) {
+  const dem: Record<string, number> = { all: ds.length };
+  ds.forEach((x) => {
+    const k = A.diff(muc(x)).key;
+    dem[k] = (dem[k] || 0) + 1;
+  });
+  const L = ([['all', 'Tất cả']] as [string, string][]).concat(A.DIFFS.filter((d) => dem[d[0]]));
+  return L.length > 2 ? (
+    <div className="filters dif-f" role="group" aria-label="Độ khó">
+      {L.map(([k, t]) => (
+        <button key={k} data-diff={k} aria-pressed={dang === k} onClick={(e) => doi(k, e.currentTarget)}>
+          {t + ' '}
+          <small>{dem[k]}</small>
+        </button>
+      ))}
+    </div>
+  ) : null;
+}
+
+/* ---------- Module mua thêm ---------- */
+/* Bấm phần tử có data-buymod: views/modules.js mở hộp mua */
+export const NhanKhoa = () => (
+  <span className="tag t-gray mod-lock">
+    <Icon ve="lock" s={12} />
+    {' Mua để mở'}
+  </span>
+);
+const linkKhoa = () => (A.url.goal ? A.url.goal(A.startExam()) : '#/khoa-hoc');
+/* Khung đầu trang module: đang dùng thử, hoặc đã mua mà không còn khóa nào còn hạn. thu: số bài thử; moi: câu mời mở khóa */
+export function KhungModule({ id, thu, moi }: { id: MaModule; thu: string; moi: string }) {
+  useDuLieu();
+  if (!A.modOwned(id)) {
+    const mua = A.modCanBuy();
+    return (
+      <div className="mod-trial">
+        <Icon ve="lock" s={16} />
+        <span>
+          {'Bạn đang dùng thử '}
+          <b>{thu}</b>
+          {` ${moi}` + (mua ? '' : ' ' + chu('modTrialWith', 'Module chỉ dùng được khi bạn có khóa học còn hạn.'))}
+        </span>
+        <button className="btn btn-sm b-o combo-btn" data-buymod={id}>
+          <Icon ve="cart" s={16} />
+          {' ' + (mua ? 'Mua module' : chu('modBuyWith', 'Mua kèm khóa'))}
+        </button>
+      </div>
+    );
+  }
+  if (A.appActive()) return null;
+  if (!A.account().items.length)
+    return (
+      <div className="mod-trial exp">
+        <Icon ve="lock" s={16} />
+        <span>{chu('modNoCourse', 'Module này là của bạn. Bạn cần có một khóa còn hạn để mở hết bài, hiện bạn làm được các bài dùng thử.')}</span>
+        <a className="btn btn-sm b-r" href={linkKhoa()}>
+          {chu('heroPickBtn', 'Chọn lộ trình')}
+        </a>
+      </div>
+    );
+  return (
+    <div className="mod-trial exp">
+      <Icon ve="lock" s={16} />
+      <span>
+        Module này vẫn là của bạn, nhưng tất cả khóa học đã hết hạn (khóa cuối hết hạn ngày <b>{A.fmtDate(A.account().end)}</b>), nên hiện bạn chỉ mở
+        được bài dùng thử. Bạn gia hạn một khóa bất kỳ là dùng lại được, không cần mua lại module.
+      </span>
+      <button className="btn btn-sm b-r" data-renew="">
+        Gia hạn khóa học
+      </button>
+    </div>
+  );
+}
+/* Thẻ kết quả cuối một bài */
+export function CuoiBai({
+  dung,
+  moc,
+  ten,
+  giua,
+  children,
+}: {
+  dung: number;
+  moc: [string, string];
+  ten: string;
+  giua?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <section className="card pad pic-end">
+      <Be mood={moc[0]} s={96} />
+      <h2>{ten}</h2>
+      <p className="bd-tease">
+        <LoiBe kieu={moc[1]} hat={dung} />
+      </p>
+      {giua}
+      <div className="chips">{children}</div>
+    </section>
+  );
+}
+export { linkKhoa };

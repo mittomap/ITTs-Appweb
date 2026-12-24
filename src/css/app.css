@@ -1077,11 +1077,6 @@ button.ses-h:hover{background:var(--soft2)}
 @media (max-width:520px){.pic-art{width:140px;height:140px;font-size:84px}.pic-boxes i{width:24px;height:32px;font-size:17px}}
 .cb-price{flex-wrap:wrap}.cb-price b{white-space:nowrap}
 /* Bộ sưu tập từ vựng theo Topic */
-.vcrumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;font-weight:500}
-.vcrumb a{color:var(--acI);text-decoration:none}.vcrumb a:hover{text-decoration:underline}
-.vcrumb i{font-style:normal;color:var(--faint)}
-.vcrumb span{color:var(--mute);text-transform:none}
-.vcrumb span[aria-current]{color:var(--ink);font-weight:700}
 .vt-head{align-items:flex-end;gap:12px;flex-wrap:wrap}
 .vt-head h2{font-size:28px}
 .vt-head p{margin:4px 0 0;font-size:14px}

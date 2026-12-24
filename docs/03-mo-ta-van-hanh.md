@@ -29,7 +29,7 @@ assets/               Logo, favicon
 src/css/app.css       Toàn bộ giao diện app
 src/js/               Lõi: util, routes, store, content, examclock, timing, buddy, bubble, report, account, streak, update, rl (bài Đọc / Nghe dùng chung)...
 src/js/data/          Nội dung: courses, roadmap, vstep, practice*, extra, mock1-5, vtopics, wordpics, examreg
-src/js/views/         Các trang: pages, lesson, practice, qbank, mock, mock-a2, mistakes, wbook, notes, plan, tools, modules*, vtopics, examreg
+src/js/views/         Các trang: pages, lesson, practice, qbank, mock, mock-a2, mistakes, wbook, notes, plan, tools, modules*, examreg (màn viết bằng React: next/man/)
 src/admin/            admin.js, studio.js (trình soạn), toeic.js (soạn video tương tác), qt-them.js (soạn 8 dạng câu thêm theo OLMS), guard.js, flag.js, flag-standalone.js, css
 scripts/              build.sh, các script kiểm thử Playwright, guidebook/ (dựng Sổ tay hướng dẫn bằng ảnh)
 huong-dan/            Sổ tay hướng dẫn bằng ảnh (SINH RA bởi scripts/guidebook/build.js)
@@ -65,6 +65,7 @@ Script làm:
    | `hv-<V>.js` | Khung app, Trang chủ, trang khách, Khóa học, giỏ hàng; khung bài học (tên, số trang, loại trang), khung đề (thông tin trên thẻ) | Ngay |
    | `hoc-<V>.js` | Mã học một bài, video tương tác | Ngay sau trang đầu, hoặc khi mở link bài học |
    | `sau-<V>.js` | Mã Luyện tập, Thi thử, Hỏi Mentor, Sổ tay, trợ lý bé... | Sau `hoc` |
+   | `react-<V>.js` | React và các màn viết bằng React (`next/man/`) | Sau `sau`, hoặc khi mở màn cần tới |
    | `bai-<khóa>-<V>.js` | Nội dung bài học của một khóa | Khóa đang học (khách: khóa học thử) tải ngầm; khóa khác khi mở, hoặc tải ngầm nếu mạng 4G |
    | `de-<V>.js` | Câu hỏi đề luyện, đề thi thử | Tải ngầm sau khóa đang học, hoặc khi mở Luyện tập, Thi thử |
    | `admin-<V>.js` | Mã trang quản trị đã nén, chỉ `mentor.html` dùng | |

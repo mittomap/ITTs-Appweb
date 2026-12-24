@@ -52,7 +52,7 @@ module.exports = {
   'tien-do': [{ route: '#/tien-do', vp: 'd', h: 3000 }, { route: '#/tien-do', vp: 'm' }],
   'thi-thu': [{ route: '#/thi-thu', vp: 'd', h: 1100 }, { route: '#/thi-thu', vp: 'm' }],
   'de-luyen-tap': [{ app: AD, route: '#/soan/luyen-tap/reading/0/0', vp: 'd' }, { app: AD, route: '#/soan/luyen-tap/reading/0/0', vp: 'd', scroll: 'st-strip' }],
-  'mot-khoa': [{ route: '#/khoa-hoc/vstep-b1', vp: 'd', h: 1250 }, { route: '#/khoa-hoc/vstep-b1', vp: 'm' }],
+  'mot-khoa': [{ route: '#/khoa-hoc/vstep-b1', vp: 'd', h: 1600 }, { route: '#/khoa-hoc/vstep-b1', vp: 'm', h: 1250 }],
   'uu-dai': [{ app: AD, route: '#/uu-dai-khoa-them', vp: 'd', h: 1100 }],
   'tai-khoan-nhan-tien': [{ app: AD, route: '#/thanh-toan', vp: 'd', h: 1200 }],
   'quy-tac-hoc': [{ app: AD, route: '#/quy-tac-hoc', vp: 'd', h: 1200 }],

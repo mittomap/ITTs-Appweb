@@ -37,7 +37,8 @@ const ok = (c, t, x) => { console.log((c ? 'ok   ' : 'FAIL ') + t + (c || x === 
   ok(await p.evaluate(() => { const o = App.RULES.ansSound; App.RULES.ansSound = false; const r = App.tieng('ok') === false && App.tiengSw() === ''; App.RULES.ansSound = o; return r; }), 'admin tắt thì cả app im, không còn công tắc');
   /* Mã: màn nào chấm từng câu cũng gọi A.tieng; Thi thử thì không */
   const fs = require('fs'), R = (f) => fs.readFileSync(__dirname + '/../src/js/views/' + f + '.js', 'utf8');
-  ['lesson', 'tvideo', 'practice', 'qbank', 'wbook', 'modules', 'modules2', 'tools', 'gtry'].forEach((f) => ok(/A\.tieng\(/.test(R(f)), f + '.js có báo tiếng'));
+  ['lesson', 'tvideo', 'practice', 'qbank', 'wbook', 'gtry'].forEach((f) => ok(/A\.tieng\(/.test(R(f)), f + '.js có báo tiếng'));
+  ['NhinTranh', 'CauMau', 'LuyenGo'].forEach((f) => ok(/A\.tieng\(/.test(fs.readFileSync(__dirname + '/../next/man/module/' + f + '.tsx', 'utf8')), f + '.tsx có báo tiếng'));
   ['mock', 'mock-a2', 'mock-sets', 'goal'].forEach((f) => ok(!/A\.tieng\(/.test(R(f)), f + '.js không báo tiếng lúc thi'));
   ok(!errs.length, 'không lỗi JS', errs); await b.close(); console.log(fails ? fails + ' LỖI' : 'all passed'); process.exit(fails ? 1 : 0);
 })().catch((e) => { console.log('FAIL ' + e.message.slice(0, 500)); process.exit(1); });

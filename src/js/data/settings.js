@@ -885,7 +885,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     heroNote: 'Mỗi bài {thoiluong}.', /* {thoiluong}: thời lượng một buổi của khóa đang học ("2 giờ" nếu khóa ghi cố định, không thì "khoảng N phút"); {phut}: số phút */
     lessonLoading: 'Đang mở bài học…',
     lessonLoadFail: 'Chưa tải được bài học. Bạn kiểm tra mạng rồi thử lại nhé.',
-    lessonLoadRetry: 'Thử lại',
+    lessonLoadRetry: 'Thử lại', manLoi: 'Màn này vừa gặp lỗi. Bạn bấm Thử lại nhé, kết quả đã làm vẫn còn.',
     toastClose: 'Đóng thông báo', /* chữ đọc cho trình đọc màn hình và chú thích khi rê chuột vào nút X của thông báo nổi */
     modOwned: 'Đã mua',
     ownedNext: 'Học tiếp',

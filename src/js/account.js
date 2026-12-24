@@ -372,14 +372,6 @@
     if (!a.active.length) return `<div class="exp-note bad"><span class="exp-ic" aria-hidden="true">${icon.lock(20)}</span><p>Tất cả khóa học của bạn đã hết hạn.${mods ? ' Các module đã mua đang tạm khóa. Bạn gia hạn một khóa bất kỳ là dùng lại được, không cần mua lại module.' : ''}</p><button class="btn btn-sm b-r" data-renew="${a.items[a.items.length - 1].cid}">Gia hạn</button></div>`;
     return A.units().filter((u) => !u.wait && u.left > 0 && u.left <= 14).map((c) => `<div class="exp-note warn"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p><b>${esc(c.short)}</b>: thời hạn học còn <b>${c.left} ngày</b> (hết hạn ${A.fmtDate(c.end)}). ${mods && !a.active.some((x) => !c.cids.includes(x.cid)) ? ' Đây là khóa cuối cùng còn hạn, nên khi khóa hết hạn thì module cũng tạm khóa.' : ''}</p><button class="btn btn-sm b-r" data-renew="${c.cid}">Gia hạn</button></div>`).join('');
   };
-  /* Khung trong trang module: dùng thử (chưa mua) hoặc tạm khóa (đã mua nhưng App hết hạn) */
-  A.modBanner = (id, trialHTML) => {
-    if (!A.modOwned(id)) return A.modCanBuy() ? trialHTML : trialHTML.replace(/<\/span><button/, ' ' + UT('modTrialWith', 'Module chỉ dùng được khi bạn có khóa học còn hạn.') + '</span><button').replace(/Mua module<\/button>/, UT('modBuyWith', 'Mua kèm khóa') + '</button>');
-    if (A.appActive()) return '';
-    if (!A.account().items.length) return `<div class="mod-trial exp">${icon.lock(16)}<span>${UT('modNoCourse', 'Module này là của bạn. Bạn cần có một khóa còn hạn để mở hết bài, hiện bạn làm được các bài dùng thử.')}</span><a class="btn btn-sm b-r" href="${A.url.goal ? A.url.goal(A.startExam()) : '#/khoa-hoc'}">${UT('heroPickBtn', 'Chọn lộ trình')}</a></div>`;
-    return `<div class="mod-trial exp">${icon.lock(16)}<span>Module này vẫn là của bạn, nhưng tất cả khóa học đã hết hạn (khóa cuối hết hạn ngày <b>${A.fmtDate(A.account().end)}</b>), nên hiện bạn chỉ mở được bài dùng thử. Bạn gia hạn một khóa bất kỳ là dùng lại được, không cần mua lại module.</span><button class="btn btn-sm b-r" data-renew>Gia hạn khóa học</button></div>`;
-  };
-
   /* Nút Hỏi Mentor trên ô Mentor đã bỏ (22/12/2026, người duyệt): Trang chủ có dòng Mentor (pages.js A.homeMentor) báo đang trực hay giờ mở lại */
   /* Từng loại thời hạn: App · Mentor theo tuần, tháng · Mentor theo ngày · Module */
   const UT = (k, d) => esc(String((A.UI_TEXT || {})[k] || d));

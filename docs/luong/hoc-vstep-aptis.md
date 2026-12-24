@@ -20,11 +20,11 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | Hàng thẻ nối ba sổ câu sai | `A.wrongTabs` | `views/hub.js` |
 | `#/luyen-tap/so-cau-sai`, `#/thi-thu/so-cau-sai` | `wbook` | `views/wbook.js` |
 | `#/thi-thu`, `#/thi-thu/<đề>` | `mocks`, `mock` | `views/mock.js` (đề nhiều phần A2, APTIS: `views/mock-a2.js`) |
-| `#/module` | `more` | `views/modules.js` |
-| `#/module/tu-vung[/<topic>\|/so-tay]` | `vocab`, `vocabMine` | `views/vtopics.js`, `views/tools.js` |
-| `#/module/luyen-go[/<bài>]`, `/nghe-chep[/<bài>]` | `write` | `views/tools.js` |
-| `#/module/nhin-tranh[/<bộ>]` | `pic` | `views/modules.js` (cả `A.MODULES`, `A.MODULE_PRICE`) |
-| `#/module/shadowing[/<mã>]`, `/cau-mau[/<mã>]` | `shadow`, `phrases` | `views/modules2.js` |
+| `#/module` | `more` | `next/man/module/ModuleKhac.tsx` (React) |
+| `#/module/tu-vung[/<topic>\|/so-tay]` | `vocab`, `vocabMine` | `next/man/module/TuVung.tsx`, `SoTayTu.tsx`; gom từ: `views/tools.js` |
+| `#/module/luyen-go[/<bài>]`, `/nghe-chep[/<bài>]` | `write` | `next/man/module/LuyenGo.tsx`; kho bài `A.copyTexts`: `views/tools.js` |
+| `#/module/nhin-tranh[/<bộ>]` | `pic` | `next/man/module/NhinTranh.tsx`; `views/modules.js` (`A.PIC_SETS`, `A.MODULES`, `A.MODULE_PRICE`) |
+| `#/module/shadowing[/<mã>]`, `/cau-mau[/<mã>]` | `shadow`, `phrases` | `next/man/module/Shadowing.tsx`, `CauMau.tsx`; nội dung: `views/modules2.js` |
 
 ## Lõi của luồng
 

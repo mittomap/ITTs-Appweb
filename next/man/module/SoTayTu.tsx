@@ -1,0 +1,296 @@
+import { useEffect, useState } from 'react';
+import { A, type ChuTu } from '../nen/app';
+import { Be, DauTrang, Icon, kieu, TocDoDoc } from '../nen/chung';
+import { Html } from '../nen/html';
+import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
+
+/* Sổ tay từ vựng: từ trong bài học, topic và từ tự lưu. Từ đã thuộc: store.vocab. Bộ lọc, cách xem, thẻ đang mở nhớ trong tab (sessionStorage) */
+type Loc = 'all' | 'learning' | 'known';
+const KHOA = 'itts-vocab',
+  nguon = (v: ChuTu) => (v.topic ? 'Chủ đề ' + v.topic : 'Bài ' + v.sno);
+const thuoc = () => {
+  const s = A.store.get();
+  return (s.vocab = s.vocab || {});
+};
+const nho = (): { filter?: Loc; src?: string; mode?: string; idx?: number } => {
+  try {
+    return JSON.parse(sessionStorage.getItem(KHOA) || '{}');
+  } catch {
+    return {};
+  }
+};
+
+function SoTayTu() {
+  const ve = useDuLieu(),
+    giu = useGiuCho(),
+    [N] = useState(nho);
+  const [loc, setLoc] = useState<Loc>(N.filter || 'all'),
+    [tu, setTu] = useState(N.src || 'all'),
+    [xem, setXem] = useState(N.mode || 'list'),
+    [so, setSo] = useState(N.idx || 0),
+    [tim, setTim] = useState(''),
+    [lat, setLat] = useState(false);
+  useEffect(() => {
+    sessionStorage.setItem(KHOA, JSON.stringify({ filter: loc, src: tu, mode: xem, idx: so }));
+  }, [loc, tu, xem, so]);
+  const T = thuoc(),
+    het = A.vocabList(),
+    k = het.filter((v) => T[v.w]).length,
+    pct = het.length ? Math.round((k / het.length) * 100) : 0,
+    q = tim.toLowerCase();
+  const L = het.filter(
+    (v) =>
+      (tu === 'all' || nguon(v) === tu) && (loc === 'all' || (loc === 'known') === !!T[v.w]) && (!q || (v.w + ' ' + v.m).toLowerCase().includes(q)),
+  );
+  const veDau = () => {
+    setSo(0);
+    setLat(false);
+  };
+  const danhDau = (w: string, nut: Element) => {
+    const K = thuoc();
+    if (K[w]) delete K[w];
+    else K[w] = 1;
+    A.store.save();
+    giu(nut, () => {
+      if (xem === 'cards' && K[w] && loc === 'learning') setLat(false);
+      ve();
+    });
+  };
+  return (
+    <>
+      <DauTrang
+        dau={
+          <div className="ring" style={kieu({ '--p': pct })}>
+            <span>{pct + '%'}</span>
+          </div>
+        }
+        tren="Từ vựng của bạn"
+        ten={`${k}/${het.length} từ đã thuộc`}
+        phu="Đây là từ trong các bài học và các chủ đề hay gặp trong đề. Bạn bấm loa để nghe và đánh dấu từ đã thuộc để ôn phần còn lại."
+      />
+      <div className="v-mode">
+        <div className="sh-seg v-seg" role="tablist" aria-label="Cách xem">
+          {[
+            ['list', 'Danh sách'],
+            ['cards', 'Flashcard'],
+          ].map(([m, t]) => (
+            <button
+              key={m}
+              role="tab"
+              data-mode={m}
+              aria-selected={xem === m}
+              onClick={(e) =>
+                giu(e.currentTarget, () => {
+                  setXem(m);
+                  veDau();
+                })
+              }
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="row v-tools">
+        <div className="filters" role="group" aria-label="Lọc">
+          {(
+            [
+              ['all', 'Tất cả', het.length],
+              ['learning', 'Đang học', het.length - k],
+              ['known', 'Đã thuộc', k],
+            ] as [Loc, string, number][]
+          ).map(([f, t, n]) => (
+            <button
+              key={f}
+              data-filter={f}
+              aria-pressed={loc === f}
+              onClick={(e) =>
+                giu(e.currentTarget, () => {
+                  setLoc(f);
+                  veDau();
+                })
+              }
+            >
+              {t + ' '}
+              <small>{n}</small>
+            </button>
+          ))}
+        </div>
+        <div className="row" style={{ gap: 10 }}>
+          <select
+            className="v-search v-src-sel"
+            data-src=""
+            aria-label="Nguồn từ"
+            value={tu}
+            onChange={(e) => {
+              const v = e.target.value;
+              giu(e.target, () => {
+                setTu(v);
+                veDau();
+              });
+            }}
+          >
+            {['all', ...new Set(het.map(nguon))].map((x) => (
+              <option key={x} value={x}>
+                {x === 'all' ? 'Tất cả nguồn' : x}
+              </option>
+            ))}
+          </select>
+          <input
+            className="v-search"
+            data-q=""
+            placeholder="Tìm từ hoặc nghĩa..."
+            value={tim}
+            aria-label="Tìm từ"
+            onChange={(e) => {
+              setTim(e.target.value);
+              setSo(0);
+            }}
+          />
+          <TocDoDoc />
+        </div>
+      </div>
+      <div id="v-body">
+        {!L.length ? (
+          <div className="card pad empty">
+            <Be mood="happy" s={64} />
+            <p>Không có từ nào khớp. Bạn thử bỏ bớt bộ lọc nhé.</p>
+          </div>
+        ) : xem === 'cards' ? (
+          <TheLat
+            L={L}
+            so={Math.min(so, L.length - 1)}
+            lat={lat}
+            setLat={setLat}
+            sang={(n, nut) =>
+              giu(nut, () => {
+                setSo(n);
+                setLat(false);
+              })
+            }
+            danhDau={danhDau}
+          />
+        ) : (
+          <DanhSach L={L} khoa={[loc, tu, tim].join('|')} danhDau={danhDau} />
+        )}
+      </div>
+    </>
+  );
+}
+
+type DanhDau = (w: string, nut: Element) => void;
+function DanhSach({ L, khoa, danhDau }: { L: ChuTu[]; khoa: string; danhDau: DanhDau }) {
+  useDuLieu(); /* bấm chuyển trang: app.js đổi trang rồi báo vẽ lại */
+  const P = A.pager('vocab', L, { per: A.pagerPer() * 2, key: khoa }),
+    T = thuoc(); /* dòng từ thấp nên mỗi trang gấp đôi số mục */
+  return (
+    <>
+      <div className="card v-list" data-pgl="vocab">
+        {P.rows.map((v) => (
+          <div key={v.w} className={'v-row' + (T[v.w] ? ' known' : '')}>
+            <button className="v-say" data-say={v.w} aria-label={'Nghe ' + v.w} onClick={() => A.tts.play(v.w)}>
+              <Icon ve="ear" s={18} />
+            </button>
+            <div className="v-tx">
+              <b>{v.w}</b>
+              <span>{v.m}</span>
+              {v.ex ? <small>{v.ex}</small> : null}
+            </div>
+            <span className="v-src">{nguon(v)}</span>
+            <button className="v-k" data-known={v.w} aria-pressed={!!T[v.w]} onClick={(e) => danhDau(v.w, e.currentTarget)}>
+              {T[v.w] ? (
+                <>
+                  <Icon ve="check" s={15} />
+                  {' Đã thuộc'}
+                </>
+              ) : (
+                'Đánh dấu thuộc'
+              )}
+            </button>
+          </div>
+        ))}
+      </div>
+      <Html h={P.html} />
+    </>
+  );
+}
+
+function TheLat({
+  L,
+  so,
+  lat,
+  setLat,
+  sang,
+  danhDau,
+}: {
+  L: ChuTu[];
+  so: number;
+  lat: boolean;
+  setLat: (x: boolean) => void;
+  sang: (n: number, nut: Element) => void;
+  danhDau: DanhDau;
+}) {
+  const v = L[so],
+    hinh = A.wordArt(v.w, v.topic || 'Bài ' + v.sno),
+    da = !!thuoc()[v.w];
+  return (
+    <div className="vflash-wrap">
+      <button
+        className={'vflash' + (lat ? ' on' : '') + (hinh.own ? '' : ' fc-topic')}
+        style={kieu({ '--fc1': hinh.c1, '--fc2': hinh.c2 })}
+        data-pic={hinh.pic}
+        data-flip=""
+        aria-label="Lật thẻ"
+        onClick={() => setLat(!lat)}
+      >
+        <span className="f-front">
+          <i className="vf-wm" aria-hidden="true">
+            {hinh.pic}
+          </i>
+          <i className="vf-pic" aria-hidden="true">
+            {hinh.pic}
+          </i>
+          <small>{v.topic ? nguon(v) : `${nguon(v)} · ${v.stitle}`}</small>
+          <b>{v.w}</b>
+          <em>Bấm để xem nghĩa</em>
+        </span>
+        <span className="f-back">
+          <b>{v.m}</b>
+          {v.ex ? <small>{v.ex}</small> : null}
+        </span>
+      </button>
+      <div className="vflash-ctl">
+        <button className="btn b-o" data-nav="-1" disabled={!so} onClick={(e) => sang(so - 1, e.currentTarget)}>
+          <Icon ve="back" />
+          {' Trước'}
+        </button>
+        <span className="muted">{`${so + 1}/${L.length}`}</span>
+        <button className="btn b-o" data-say={v.w} onClick={() => A.tts.play(v.w)}>
+          <Icon ve="ear" s={16} />
+          {' Nghe'}
+        </button>
+        <TocDoDoc />
+        <button className={'btn ' + (da ? 'b-g' : 'b-o')} data-known={v.w} onClick={(e) => danhDau(v.w, e.currentTarget)}>
+          {da ? (
+            <>
+              <Icon ve="check" s={15} />
+              {' Đã thuộc'}
+            </>
+          ) : (
+            'Đã thuộc'
+          )}
+        </button>
+        <button className="btn b-r" data-nav="1" disabled={so >= L.length - 1} onClick={(e) => sang(so + 1, e.currentTarget)}>
+          {'Tiếp '}
+          <Icon ve="next" s={16} />
+        </button>
+      </div>
+    </div>
+  );
+}
+dangKy('vocabMine', () => ({
+  title: 'Sổ tay từ vựng',
+  crumb: ['#/module/tu-vung', 'Bộ sưu tập từ vựng'],
+  edit: () => '#/tu-theo-chu-de',
+  than: <SoTayTu />,
+}));
