@@ -108,7 +108,6 @@
   A.testBest = (b) => (b >= 0 ? A.uiTx('tcBest', { diem: b.toFixed(1).replace(/\.0$/, '').replace('.', ',') }) : '');
   A.diffTag = (level) => { const d = A.diff(level); return `<span class="dif ${d.key}"><b>${d.name}</b>${d.cefr ? `<small>≈ ${esc(d.cefr)}</small>` : ''}</span>`; };
   /* Hàng chọn độ khó bên trong module: chỉ hiện các mức có bài */
-  A.diffChips = (items, getLv, cur) => { const cnt = { all: items.length }; items.forEach((x) => { const k = A.diff(getLv(x)).key; cnt[k] = (cnt[k] || 0) + 1; }); const opts = [['all', 'Tất cả']].concat(A.DIFFS.filter((d) => cnt[d[0]])); return opts.length > 2 ? `<div class="filters dif-f" role="group" aria-label="Độ khó">${opts.map((o) => `<button data-diff="${o[0]}" aria-pressed="${cur === o[0]}">${o[1]} <small>${cnt[o[0]]}</small></button>`).join('')}</div>` : ''; };
   A.diffOk = (cur, level) => cur === 'all' || A.diff(level).key === cur;
 
   /* Từ vựng trong bài: nghe + lưu vào sổ tay */

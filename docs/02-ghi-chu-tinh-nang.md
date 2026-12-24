@@ -93,7 +93,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 
 ### 2. Flashcard và Sổ tay
 - **Mô tả:** Thẻ từ lật xem nghĩa trong bài học; Sổ tay của bài học (Sổ từ vựng, Sổ ngữ pháp) mở dạng ngăn bên phải. Bộ sưu tập từ vựng theo topic, Sổ tay từ cá nhân.
-- **File chính:** `src/js/views/notes.js`, `vtopics.js`, `tools.js`, hình `src/js/data/wordpics.js`, từ `src/js/data/vtopics.js`.
+- **File chính:** `src/js/views/notes.js`, `tools.js`, màn: `next/man/module/TuVung.tsx`, `SoTayTu.tsx`, hình `src/js/data/wordpics.js`, từ `src/js/data/vtopics.js`.
 - **Dữ liệu:** `S.vocab` (từ đã thuộc), `S.notebook` (Sổ tay), `sessionStorage['itts-vocab']` (bộ lọc).
 - **Giới hạn:** hình là emoji/SVG, chưa có ảnh; chưa có lặp lại ngắt quãng (SRS).
 
@@ -232,7 +232,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 
 ### 13. Module mua thêm
 - **Mô tả:** Bộ sưu tập từ vựng, Luyện gõ nhanh, Nghe chép chính tả, Nhìn tranh gõ từ, Shadowing (ghi âm nói theo), Câu mẫu Writing. Mỗi module có vài bài dùng thử, còn lại khóa.
-- **File chính:** `src/js/views/modules.js`, `modules2.js`, `tools.js`, `vtopics.js`.
+- **File chính:** dữ liệu `src/js/views/modules.js`, `modules2.js`, `tools.js`; màn viết bằng React từ 24/12/2026: `next/man/module/`.
 - **Dữ liệu:** `S.modules` (đã mua), `S.copyBest`, `S.copyHist`, `S.picBest`, `S.shadowBest`, `S.phraseBest`; `sessionStorage itts-write-lv`.
 
 - **Thời lượng khóa (cập nhật 11/12):** app là tự học nên không ghi kiểu lớp học (2 giờ/buổi, 3 buổi/tuần, tuần 1, 2…). Thẻ và trang khóa ghi "X bài học · khoảng N phút/bài học", N = trung bình `mins` các bài đã soạn của khóa (`A.lessonMins`, chưa có bài nào thì 45 phút). Lộ trình bài học trên trang khóa chia **chặng theo mốc kiểm tra thật** trong `A.SYLLABUS`: mỗi chặng kết thúc ở bài học loại `test` (kiểm tra, Mini Test, Mock) cùng các buổi chữa/ôn liền sau; tiêu đề "Chặng n · Bài học a–b" và "Mốc cuối chặng: …". Khóa chỉ có 1 chặng (Luyện đề) thì không chia. Đã bỏ `mins: 120` trong `COURSES` và `hours`, `weeks` trong `COURSE_INFO`.

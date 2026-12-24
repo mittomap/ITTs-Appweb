@@ -9,7 +9,7 @@ Thư mục `next/` là app học viên, trang quản trị, Cổng Mentor và m�
 | Phần | Bản Next.js |
 |---|---|
 | Trang, tiêu đề, thẻ chia sẻ, màn mở đầu | Next.js dựng sẵn hơn 190 trang; địa chỉ như cũ |
-| Màn hình (bài học, thi thử, admin...) | **Vẫn là mã trong `src/`**, chưa viết lại bằng React. Trang không tải React xuống máy học viên để máy yếu, 3G khỏi chậm. Viết lại thì làm từng màn, sau khi chuyển hẳn |
+| Màn hình (bài học, thi thử, admin...) | Đang viết lại bằng React từng nhóm (anh yêu cầu 24/12/2026), mã ở `next/man/`, xem mục **Màn React**. Màn chưa tới lượt vẫn là mã trong `src/` |
 | Máy chủ (tài khoản, đơn, thi, bài nộp, Hỏi Mentor, trợ lý bé, phản ánh) | Viết lại bằng TypeScript, cùng cách hỏi đáp với `scripts/apps-script/*.gs` nên giao diện không phải đổi |
 | Xuất bản nội dung | Bấm nút trong admin là lên ngay, có lịch sử, dùng lại bản cũ được (bản tĩnh: vẫn tải file, đẩy lên GitHub) |
 | Yêu cầu tư vấn (`itts-consults`), nháp admin | Vẫn nằm trong trình duyệt như bản cũ, chưa lên máy chủ |
@@ -18,6 +18,7 @@ Thư mục `next/` là app học viên, trang quản trị, Cổng Mentor và m�
 
 | Đường dẫn | Việc |
 |---|---|
+| `next/man/` | Màn viết bằng React (TypeScript), dùng chung cho cả bản GitHub Pages |
 | `next/pages/` | Trang app, admin, Cổng Mentor. `[[...duong]].tsx` = mọi trang học viên; `khac.tsx` = địa chỉ sâu (bài học, đơn hàng, voucher) |
 | `next/app/` | API `/api/may-chu` (mọi action `mentor_...`), `/api/suc-khoe` (kiểm sống), `/content-data.js` (nội dung đã xuất bản), trang không tìm thấy |
 | `next/lib/db.ts` | Kết nối, giao dịch có khóa theo tên |
@@ -45,9 +46,31 @@ CI: việc *Bản Next.js* trong `ci.yml` (kiểm kiểu, đối chiếu máy ch
 ## Luật khi còn hai bản
 
 - Sửa `scripts/apps-script/*.gs` thì sửa file tương ứng trong `next/lib/may-chu/` cùng lần đẩy. `npm run kiem` bắt được chỗ lệch.
-- Sửa `src/` thì cả hai bản cùng có; không chép mã giao diện vào `next/`. Khác nhau giữa hai bản hỏi `window.ITTS_MAY_CHU`.
+- Sửa `src/` hay `next/man/` thì cả hai bản cùng có. Khác nhau giữa hai bản hỏi `window.ITTS_MAY_CHU`.
 - Thêm file JS vào `dev.html`, `admin.html`: `chuan-bi.mjs` tự đọc danh sách, không phải khai thêm.
 - **Không chạy Sheet và Postgres song song cho học viên thật**: hai bên không đồng bộ với nhau.
+
+## Màn React (`next/man/`)
+
+Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src/js/views/`. `next/scripts/goi-man.mjs` gói thành `src/js/react-nen.js` (React, 69 KB nén) và `src/js/man-react.js` (các màn); cả hai là file SINH RA, có vào git, nạp ở gói riêng `react` (tải ngầm sau trang đầu, hoặc ngay khi mở màn cần tới) nên trang đầu không nặng thêm. `build.sh`, `npm run chuan-bi` tự gọi. Máy chưa cài npm trong `next/` vẫn dựng được app, chỉ khi sửa `next/man/` mới cần `cd next && npm ci`. Xung đột khi gộp main ở hai file này: lấy bản nào cũng được rồi chạy lại `build.sh`.
+
+| File | Việc |
+|---|---|
+| `man/index.ts` | Danh sách màn |
+| `man/nen/app.ts` | Kiểu của `window.App`: công thức, dữ liệu, tài khoản vẫn ở `src/js`, màn chỉ gọi |
+| `man/nen/man.tsx` | `dangKy(tên, ...)` nối vào `A.views`; `useDuLieu` (vẽ lại khi dữ liệu chung đổi), `useChan` (hỏi trước khi rời bài dở), `useGiuCho` (bấm lọc mà trang không nhảy), `ChanLoi` (màn vẽ hỏng thì hiện `UI_TEXT.manLoi` và nút Thử lại) |
+| `man/nen/html.tsx` | `<Html h={...}>`: mảnh chung còn trả chuỗi HTML (icon, bé, chia trang) thành phần tử React |
+| `man/nen/chung.tsx` | Mảnh dùng chung: đầu trang, lời bé, khung dùng thử module... |
+| `man/module/*.tsx` | 7 màn Module khác |
+
+**Đã chuyển (24/12/2026):** Module khác, Bộ sưu tập từ vựng, Sổ tay từ vựng, Luyện gõ nhanh và Nghe chép, Nhìn tranh, Shadowing, Câu mẫu Writing. **Thứ tự tiếp:** Đăng ký thi, Tiến độ, Sổ câu sai, Hồ sơ → Trang chủ, Khóa học, Lộ trình → Luyện tập, Thi thử → tư vấn, giá, thanh toán → màn học, Hỏi Mentor → khung app (`app.js`) → admin, Cổng Mentor. Khi cả khung app là React thì trang Next.js nạp thẳng, bỏ bước gói.
+
+Luật khi chuyển một màn:
+- Giữ nguyên thẻ, class, `data-*` (CSS và bộ kiểm bám vào), dựng bản cũ cạnh bản mới rồi so từng trạng thái.
+- Một câu chữ là một chuỗi (`{`Đúng ${n}/8 từ`}`), không để JSX cắt thành nhiều mảnh: sửa trực tiếp trên app và ngắt dòng làm việc theo từng mảnh chữ.
+- `key` trong danh sách phải là mã không trùng.
+- Trạng thái cần còn khi quay lại màn thì lưu ở `A.store` hoặc `sessionStorage`; `useState` mất khi rời màn.
+- Mã cũ không được gỡ, thay phần tử bên trong `#view[data-re]`; chỉ được sửa chữ và thuộc tính.
 
 ## Biến môi trường
 

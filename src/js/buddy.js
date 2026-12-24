@@ -183,7 +183,7 @@
 
   /* Đổi bé: cập nhật ngay mọi mascot, câu thoại, chip, thẻ trên trang */
   A.buddyRefresh = (cards) => {
-    document.querySelectorAll('svg.mascot[data-mood]:not([data-fixed])').forEach((el) => { el.outerHTML = A.buddyArt(el.dataset.mood, +el.getAttribute('width')); });
+    document.querySelectorAll('svg.mascot[data-mood]:not([data-fixed])').forEach((el) => { if (el.closest('[data-re]')) return; /* màn React tự vẽ lại (sự kiện buddy:change) */ el.outerHTML = A.buddyArt(el.dataset.mood, +el.getAttribute('width')); });
     document.querySelectorAll('[data-line]').forEach((el) => { el.textContent = A.lineText(el.dataset.line, +el.dataset.seed, el.dataset.n); });
     document.querySelectorAll('[data-bname]').forEach((el) => { el.textContent = A.bName(); el.style.setProperty('--bc', A.buddyInfo().color); });
     document.querySelectorAll('[data-bname-of]').forEach((el) => { el.textContent = A.bName(el.dataset.bnameOf); });

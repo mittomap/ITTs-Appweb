@@ -99,13 +99,13 @@
     const navLinks = (cls) => (G && A.views.guestFind && A.goalState && A.goalState.on() ? GNAV() : NAV.filter((n) => !G || /^#\/(luyen-tap|thi-thu)?$/.test(n[0]))) /* khách: Tìm lộ trình, Học thử, Học phí (22/12/2026); tắt trang chọn lộ trình thì về Trang chủ, Luyện tập, Thi thử */.filter((n) => n[0] !== '#/dang-ky-thi' || !A.examRegFor || A.examRegFor()).filter((n) => G || !A.hien || ((n[0] !== '#/lo-trinh' || A.hien('lotrinh')) && (n[0] !== '#/tien-do' || A.hien('tiendo')))) /* ai thấy mục nào: loai-hv.js */.filter((n) => cls === 'nav-a' || !/^#\/(lo-trinh|tien-do|ho-so|so-tay|module|dang-ky-thi)$/.test(n[0])).filter((n) => cls === 'nav-a' || (n[0] === '#/hoi-mentor' ? mOn : true)) /* thanh dưới điện thoại: bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm (A.moreSheet, views/hub.js; 22/12/2026) */.map((n) => `<a class="${cls}" href="${n[0]}"${TA[n[0]] ? ` data-tour-at="${TA[n[0]]}"` : ''} aria-label="${n[1]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${cls === 'nav-a' ? n[1] : n[4] || n[1]}</span>${n[0] === '#/luyen-tap' && hwN ? `<i class="nav-n" title="${A.uiTx ? A.uiTx('hwBadge', { n: hwN }) : hwN}">${hwN}</i>` : ''}</a>`).join('');
     const bare = !!v.bare; /* màn một việc (nhập mã, voucher, trang trưởng nhóm): thanh trên chỉ có logo, không menu bán hàng, không thanh dưới (anh 22/12/2026) */
     const gTop = !bare && G && A.views.guestFind && A.goalState && A.goalState.on(); /* khách: khung riêng, thanh trên có 3 mục, không menu trái (thiết kế lại 22/12/2026) */
-    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1798115762" alt="The Tutors – You deserve better" width="160" height="82"></span></a>`;
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1798117916" alt="The Tutors – You deserve better" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px" data-tour-at="nav">${navLinks('nav-a')}</nav>
         ${sideResume()}</aside>
       <div class="page">${A.tryBar ? A.tryBar(hash) : ''}<header class="topbar${v.crumb ? ' has-crumb' : ''}${gTop ? ' g-top' : ''}${bare ? ' b-top' : ''}">${brand}${gTop ? `<nav class="g-tnav" aria-label="Điều hướng khách">${navLinks('g-tn')}</nav>` : ''}${v.crumb ? `<div class="crumb"><a class="ib" href="${v.crumb[0]}" aria-label="Quay lại ${v.crumb[1]}">${icon.back()}</a><nav aria-label="Đường dẫn"><a href="${v.crumb[0]}">${v.crumb[1]}</a><span aria-hidden="true">›</span><h1>${v.title}</h1></nav></div>` : `<h1>${v.title}</h1>`}
         ${A.adminToggle ? A.adminToggle() : A.SHOW_ADMIN_LINK ? `<a class="chip-stat chip-adm" href="admin.html" data-tour-at="admin" aria-label="Trang quản trị" title="Trang quản trị">${icon.gear(18)}<span class="chip-adm-l">Quản trị</span></a>` : ''}<div class="stats">${bare ? '' : G ? `${A.cartChip ? A.cartChip() : ''}${A.tourBtn ? A.tourBtn() : ''}<button type="button" class="chip-stat chip-btn chip-login" data-login="">${icon.user(18)}<span>${A.esc((A.UI_TEXT || {}).loginTitle || 'Đăng nhập')}</span></button>` : `<button type="button" class="chip-stat chip-btn chip-streak" data-streak data-tour-at="stats" title="Xem lịch chuỗi ngày học" aria-haspopup="dialog">${icon.flame()}<span class="vh">Chuỗi ngày học, xem lịch</span>${store.streak()}</button>${A.cartChip ? A.cartChip() : ''}${A.tourBtn ? A.tourBtn() : ''}<a class="chip-stat" href="#/ho-so" data-tour-at="profile" style="text-decoration:none;color:var(--ink)">${icon.user(18)}<span class="vh">Hồ sơ</span></a>`}</div></header>
-        <main class="content" id="view">${v.html()}</main></div>
+        <main class="content" id="view"${v.re ? ' data-re' : ''}>${v.html()}</main></div>
       <nav class="tabbar" data-tour-at="nav" aria-label="Điều hướng chính">${navLinks('tab')}${G ? '' : `<button type="button" class="tab" data-hub="more" data-tour-at="more" aria-haspopup="dialog" aria-current="${/^#\/(tien-do|ho-so|so-tay|module|dang-ky-thi|bai-giao|lo-trinh|danh-hieu)/.test(hash) || (!mOn && /^#\/hoi-mentor/.test(hash)) ? 'page' : 'false'}">${icon.more(22)}<span>${A.esc(A.uiTx('hbMore'))}</span></button>`}</nav></div>`;
   }
 
@@ -129,13 +129,14 @@
   /* Sang trang khác mà vẫn trong khung (menu trái, thanh trên, thanh tab): chỉ thay vùng nội dung, khung giữ nguyên tại chỗ (sửa chỗ đổi bằng A.morph)
      để menu không nháy, logo không tải lại, menu trái giữ chỗ đang cuộn. Vùng nội dung luôn dựng mới (mount() của màn gắn sự kiện vào phần tử mới).
      Vì khung được giữ lại: màn không được gắn sự kiện thẳng vào phần tử của khung (dùng bắt sự kiện chung trên document) và không chèn thêm phần tử vào khung (morph sẽ gỡ) */
-  function swapShell(v, hash) {
+  function swapShell(v, hash, giu) { /* giu: chỉ cập nhật khung, để nguyên vùng nội dung (màn React) */
+    if (giu && (!A.morph || app.children.length !== 1 || !app.querySelector('.shell > .side') || !app.querySelector('.topbar') || !app.querySelector('.tabbar'))) return; /* khung không như mong đợi: thà để số cũ còn hơn xóa màn đang làm */
     const html = shell(v, hash), old = app.firstElementChild;
     if (!A.morph || !old || !old.classList.contains('shell') || app.children.length !== 1) { app.innerHTML = html; return; }
     const tpl = document.createElement('template'); tpl.innerHTML = html;
     const nw = tpl.content.firstElementChild, parts = ['.side', '.topbar', '.tabbar', '#view'].map((s) => [old.querySelector(s), nw.querySelector(s)]);
     if (parts.some(([o, n]) => !o || !n)) { app.innerHTML = html; return; }
-    parts.forEach(([o, n], i) => { if (i === 3) { o.replaceWith(n); return; } for (const a of [...o.attributes]) if (!n.hasAttribute(a.name)) o.removeAttribute(a.name); for (const a of [...n.attributes]) if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value); A.morph(o, n.innerHTML); });
+    parts.forEach(([o, n], i) => { if (i === 3) { if (!giu) o.replaceWith(n); return; } for (const a of [...o.attributes]) if (!n.hasAttribute(a.name)) o.removeAttribute(a.name); for (const a of [...n.attributes]) if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value); A.morph(o, n.innerHTML); });
   }
   let lastRi = null;
   /* Bản đóng gói: trang cần gói chưa tải (sessionsload.js) thì hiện màn chờ, gói tới tự vẽ lại. Đường dẫn lạ (trang voucher [afi] đổi tên được) thì màn chờ không có menu, để khỏi nháy menu rồi mất.
@@ -200,6 +201,7 @@
     if (A.titles && !v.full) A.titles.check(600); /* danh hiệu mới đủ điều kiện mà chưa chúc mừng (không bật giữa bài đang làm) */
   }
   A.rerenderView = () => rerender();
+  A.veKhung = () => { if (cur && cur.re) swapShell(cur, A.loc.hash || '#/', true); }; /* màn React: số trên khung (chuỗi ngày, giỏ hàng) đổi mà ruột không phải vẽ lại */
   /* Vẽ lại màn hình hiện tại từ đầu (sau khi nội dung vừa được sửa): không hỏi "thoát bài", giữ nguyên URL */
   A.reroute = () => { const y = scrollY; A._skipGuard = true; A._noPageIn = true; shown = canon(); render(); scrollTo(0, y); };
   A.curView = () => cur;
@@ -210,6 +212,8 @@
   const anchorKey = (el) => { const d = Object.keys(el.dataset || {}); return el.tagName.toLowerCase() + d.map((k) => `[data-${k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}="${CSS.escape(el.dataset[k])}"]`).join('') + (el.name ? `[name="${CSS.escape(el.name)}"]` : '') + (!d.length && !el.name && el.id ? '#' + CSS.escape(el.id) : ''); };
   function rerender(anchor) {
     if (!cur || cur.full) return;
+    /* Màn React (next/man): khung cập nhật như thường, ruột do React sửa đúng chỗ đổi nên trạng thái đang làm còn nguyên */
+    if (cur.re) { A.giuCho(anchor && anchor.isConnected && !anchor.closest('.side, .tabbar, .topbar') ? anchor : null, () => { swapShell(cur, A.loc.hash || '#/', true); cur.re(); }); return; }
     const y = scrollY, side = app.querySelector('.side'), sideY = side ? side.scrollTop : 0;
     let key = null, idx = 0, top = 0, focused = false;
     if (anchor && anchor.isConnected && app.contains(anchor) && !anchor.closest('.side, .tabbar, .topbar')) {
@@ -225,12 +229,15 @@
     const el = key && idx >= 0 ? app.querySelectorAll(key)[idx] : null;
     if (el) sx.forEach(([d, l, t]) => { let e = el; for (let k = 0; k < d && e; k++) e = e.parentElement; if (e) { e.scrollLeft = l; e.scrollTop = t; } });
     if (el && el.getClientRects().length) { ty = Math.max(0, scrollY + el.getBoundingClientRect().top - top); if (focused) el.focus({ preventScroll: true }); }
+    cuonVe(ty, el);
+  }
+  /* Cuộn tới ty. Nội dung ngắn đi thì giữ tạm khoảng trống cuối trang. el là nút lọc thì trượt nhẹ để cả cụm nút lọc nằm sát dưới thanh trên cùng, người học thấy ngay danh sách bên dưới đã đổi */
+  function cuonVe(ty, el) {
     const view = document.getElementById('view');
     /* scrollY, innerHeight, getBoundingClientRect, scrollHeight của trang: px màn hình; offsetHeight, style: px trang (khác nhau khi thu cỡ hiển thị, xem A.zf) */
     const zf = A.zf ? A.zf() : 1;
     const room = (y2) => { const lack = y2 + innerHeight - document.documentElement.scrollHeight; if (view && lack > 0) view.style.minHeight = view.offsetHeight + lack / zf + 'px'; };
     room(ty); scrollTo(0, ty);
-    /* Bấm nút lọc: sau đó trượt nhẹ để cả cụm nút lọc nằm sát dưới thanh trên cùng, người học thấy ngay danh sách bên dưới đã đổi */
     const grp = el && !el.closest('[data-nosnap]') && filterTop(el); /* data-nosnap: trang muốn đứng yên khi bấm lọc (Luyện tập, anh dặn 16/12/2026) */
     if (grp) {
       const bar = app.querySelector('.topbar'), off = (bar ? bar.getBoundingClientRect().bottom : 0) + 12;
@@ -238,6 +245,12 @@
       if (Math.abs(y2 - scrollY) > 4) { room(y2); padHold = Date.now() + 1200; scrollTo({ top: y2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
     }
   }
+  /* Màn React: vẽ lại bằng ve() mà nút vừa bấm đứng yên trên màn hình, như rerender() ở trên */
+  A.giuCho = (el, ve) => {
+    const y = scrollY, top = el ? el.getBoundingClientRect().top : 0; ve();
+    const con = el && el.isConnected && el.getClientRects().length > 0;
+    cuonVe(con ? Math.max(0, scrollY + el.getBoundingClientRect().top - top) : y, con ? el : null);
+  };
   /* Cụm nút lọc chứa nút vừa bấm: lấy hàng trên cùng của các hàng lọc liền nhau (vd. VSTEP/APTIS + kỹ năng ở Luyện tập) */
   const FROW = '.filters, .seg, .ws-f, .c-tabs';
   function filterTop(el) {
@@ -256,7 +269,7 @@
 
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b || b.disabled || !cur) return;
-    if (b.dataset.pgr != null) { const id = A.pagerGo(b), dir = b.dataset.pgd; rerender(b); A.pagerTop(id, dir); return; } /* thanh chia trang dùng chung (A.pager, util.js) */
+    if (b.dataset.pgr != null) { const id = A.pagerGo(b), dir = b.dataset.pgd; rerender(cur.re ? null : b); /* màn React giữ nguyên nút trong trang, neo theo nút thì lệch với pagerTop */ A.pagerTop(id, dir); return; } /* thanh chia trang dùng chung (A.pager, util.js) */
     if (!cur.onClick) return;
     if (b.getAttribute('aria-disabled') === 'true' && !b.dataset.part && !b.dataset.jump && !b.dataset.locked && !b.dataset.ses && !b.dataset.goto) return;
     const r = cur.onClick(b, e); if (r === true) rerender(b); syncPath();
