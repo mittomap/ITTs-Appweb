@@ -74,7 +74,7 @@
           I('Mục tiêu của bạn', 'Kỳ thi bạn đang theo có một thẻ, ghi mức bạn cần đạt, thời hạn, tiến độ và bài học nên học tiếp. Trên đường đi, mỗi ô là một bài, chọn một ô để xem bài đó học gì. Bấm ô có dấu + để xem hết các bài. Bạn bấm Học tiếp để vào bài, hoặc bấm vào từng chặng để xem kỹ hơn.', 'owned'),
           I('Gia hạn, chọn mục tiêu cao hơn', 'Bấm Gia hạn thì số tháng mới được cộng vào thời hạn đang có. Dưới thanh trượt, app cho biết số tháng bạn chọn vừa, thiếu hay dư so với lộ trình của bạn. Gói VSTEP và APTIS cho bạn đổi mục tiêu lúc nào cũng được, bạn bấm Đổi mục tiêu để chọn lại.', 'goal-more'),
           I('Tư vấn đạt mục tiêu', 'Bạn trả lời vài câu về kỳ thi, mức cần đạt, trình độ, ngày thi, giờ học mỗi ngày và cách học. Kết quả nêu số bài, số giờ của chương trình rồi tới thẻ chọn tốc độ. Nếu chưa rõ trình độ, bạn làm bài kiểm tra ngay trong trang. App tính luôn ngày học xong và gói nên chọn.', '2|goalplan'),
-          I('Học thêm với Mentor', 'Câu này hiện sau khi bạn chọn trình độ. Khi thêm Mentor hoặc gói chấm đề thi thử, khả năng đạt tăng lên và thời gian học ngắn lại. Bạn xem Mentor theo ngày, theo tuần hoặc theo tháng, kéo chọn số lượng rồi tích gói cần thêm, không cần thì bỏ tích. Số tiền và thời gian sẽ đổi theo. Bấm nút chữ i để xem mỗi gói làm được gì.', '2|text:Bạn muốn thêm gì không?'),
+          I('Học thêm với Mentor', 'Câu này hiện sau khi bạn chọn trình độ. Khi bạn thêm Mentor hoặc gói chấm đề thi thử, app tính lại khả năng đạt và thời gian học. Số này là ước tính, không phải cam kết. Bạn xem Mentor theo ngày, theo tuần hoặc theo tháng, kéo chọn số lượng rồi tích gói cần thêm, không cần thì bỏ tích. Số tiền và thời gian sẽ đổi theo. Bấm nút chữ i để xem mỗi gói làm được gì.', '2|text:Bạn muốn thêm gì không?'),
           I('Số tháng, Mua theo gợi ý', 'App chọn sẵn số tháng vừa với lộ trình, bạn kéo thanh để đổi. Tổng tiền nằm ở khung kết quả. Bạn bấm Mua theo gợi ý để tới trang thanh toán với đúng những gì đã chọn. Nếu bạn đã có đủ khóa, nút này là Vào học. Muốn hỏi thêm trước khi mua, bạn bấm Nhắn Zalo tư vấn.', '2|text:Bạn học mấy tháng?'),
           I('Thông tin từng khóa', 'Muốn xem nội dung, số bài và mức đạt được của một khóa, bạn mở danh sách này rồi bấm tên khóa.', '3|cindex')
         ], 'Nếu chưa rõ trình độ, bạn bấm Làm bài kiểm tra ở câu hỏi về trình độ hiện tại.', '#/khoa-hoc'),
@@ -256,12 +256,12 @@
         ], 'App chỉ tính thời gian bạn đang học, không tính lúc bạn mở tab khác hay để máy không dùng.', '#/tien-do'),
       P(H, 'Lộ trình và tiến độ', 'nha-tien-tri', 'Nhà tiên tri: khả năng đạt dựa vào gì',
         'Bé đoán khả năng bạn đạt mục tiêu. Bấm Dựa vào gì? để xem bé tính từ đâu và bạn cần cố thêm phần nào.', [
-          I('Khả năng đạt', 'Con số bé đoán cho trình độ mục tiêu.', 'odds'),
+          I('Khả năng đạt', 'Số ước tính cho trình độ mục tiêu, không phải cam kết.', 'odds'),
           I('Điểm làm đề gần đây', 'Trung bình các bài gần nhất, thi thử tính gấp đôi, so với mốc mục tiêu.', 'text:Điểm làm đề gần đây'),
           I('Tiến độ khóa', 'Số bài đã xong của khóa đang học.', 'text:Đã xong'),
           I('Học đều theo lịch', 'Số ngày có học trong 14 ngày qua.', 'text:Học đều theo lịch'),
           I('Lộ trình kịp trước ngày thi', 'Phần này cho biết các việc còn lại có xếp đủ trước ngày thi không.', 'text:Lộ trình kịp')
-        ], 'Đây là ước đoán để tham khảo, không phải kết quả thi. Bạn cần làm ít nhất vài bài có chấm điểm thì bé mới đoán được. Lộ trình chưa kịp ngày thi thì bé mời bạn xếp lại trước.', '#/'),
+        ], 'Bạn cần làm ít nhất vài bài có chấm điểm thì bé mới đoán được. Lộ trình chưa kịp ngày thi thì bé mời bạn xếp lại trước.', '#/'),
 
       P(H, 'Hồ sơ và mua khóa', 'ho-so', 'Hồ sơ của bạn',
         'Bạn xem tên, mục tiêu, thời hạn các khóa, đơn hàng, và đổi mật khẩu, cài đặt ở đây.', [

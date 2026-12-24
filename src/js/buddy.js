@@ -82,7 +82,7 @@
         odds0: ['Quả cầu của Cam thấy… mây mù, mới {n}%. Học thêm cho trời quang nha!', 'Mới {n}% thôi, giờ mà thi là Cam lăn đi trốn luôn.'],
         odds1: ['{n}%! Nửa đường rồi, rán thêm xíu là thành nước cam ép thơm lừng.', 'Quả cầu báo {n}%, kèo chưa chắc đâu, luyện thêm đề nha!'],
         odds2: ['{n}% nè! Quả cầu sáng lấp lánh rồi, giữ nhịp này là ngon.', 'Cam đoán {n}% đó, giữ nhịp học này nha!'],
-        odds3: ['{n}%! Quả cầu chói quá, Cam phải đeo kính râm.', 'Cam phán: đậu chắc như cam sành, {n}% luôn!'],
+        odds3: ['{n}%! Quả cầu chói quá, Cam phải đeo kính râm.', 'Cam đoán tới {n}% lận, ngọt như cam sành. Nhớ giữ nhịp học nha!'],
         oddsWait: ['Quả cầu của Cam còn mờ tịt. Làm thêm {n} bài có chấm điểm là Cam phán liền!']
       }
     },
@@ -104,7 +104,7 @@
         odds0: ['Giờ mới {n}% thôi, nhưng còn thời gian mà, mình học từng chút nha.', 'Đào thấy {n}%. Đừng lo, mỗi ngày tiến một bước là được.'],
         odds1: ['{n}% rồi nè, bạn đang tiến bộ đó, cố thêm chút nữa nha.', 'Đào đoán {n}%, mình chăm luyện đề thêm là lên nhanh lắm.'],
         odds2: ['{n}%! Đào tin bạn sắp chạm đích rồi.', 'Đào thấy {n}% đó, bạn giỏi quá, giữ nhịp học này nha.'],
-        odds3: ['{n}%! Đào thấy bạn đậu chắc rồi, nhớ giữ sức khỏe nha.', 'Tận {n}% luôn, Đào tự hào về bạn lắm!'],
+        odds3: ['{n}%! Bạn học tốt lắm, nhớ giữ sức khỏe tới ngày thi nha.', 'Tận {n}% luôn, Đào tự hào về bạn lắm!'],
         oddsWait: ['Đào chưa đủ dữ liệu để đoán. Bạn làm thêm {n} bài có chấm điểm nha, Đào xem liền.']
       }
     },

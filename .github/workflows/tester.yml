@@ -40,4 +40,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TEN: Tester bản thật
-          LOI: ${{ steps.t.outcome == 'success' && steps.t.outputs.loi || 'Tester không chạy được.' }}
+          LOI: ${{ steps.t.outcome != 'success' && 'Tester không chạy được.' || steps.t.outputs.loi }}

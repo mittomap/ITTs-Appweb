@@ -22,9 +22,9 @@ const bam = (chu) => async (p) => { await p.locator('button:visible,a:visible').
 const de = (id) => `App.url.exam('${id}',true)`, thi = (id) => `App.url.mock('${id}')`, tong = (ex) => `'#/luyen-tap/tong-hop/'+App.PRACTICE.find(t=>t.skill==='mixed'&&App.guestCan('p',t.id)&&t.exam==='${ex}').id`;
 const ANH = {
   'tong-hop': { duong: tong('VSTEP'), toi: '.mx-row', cach: 14 }, 'tong-hop-aptis': { duong: tong('APTIS'), toi: '.mx-row', cach: 14 }, 'tong-hop-toeic': { duong: tong('TOEIC'), toi: '.mx-row', cach: 14 },
-  'luyen-tap-vstep': { duong: de('reading-1'), vao: bam(/^\s*Câu hỏi/), cham: true }, 'luyen-tap-aptis': { duong: de('ap-b1-core-1'), cham: true },
-  'luyen-tap-toeic': { duong: tong('TOEIC'), vao: bam(/Điền câu/), cham: true },
-  'thi-thu-vstep': { duong: thi('mock-1'), vao: bam(/Bắt đầu thi|Làm lại|Thi lại/) }, 'thi-thu-aptis': { duong: thi('mock-aptis-b1'), vao: bam(/Bắt đầu thi|Làm lại|Thi lại/) }, 'thi-thu-toeic': { duong: thi('mock-toeic-1'), vao: bam(/Bắt đầu thi|Làm lại|Thi lại/) },
+  'luyen-tap-vstep': { duong: de('reading-1'), vao: bam(/^\s*Câu\shỏi/), cham: true }, 'luyen-tap-aptis': { duong: de('ap-b1-core-1'), cham: true },
+  'luyen-tap-toeic': { duong: tong('TOEIC'), vao: bam(/Điền\scâu/), cham: true },
+  'thi-thu-vstep': { duong: thi('mock-1'), vao: bam(/Bắt\sđầu\sthi|Làm\slại|Thi\slại/) }, 'thi-thu-aptis': { duong: thi('mock-aptis-b1'), vao: bam(/Bắt\sđầu\sthi|Làm\slại|Thi\slại/) }, 'thi-thu-toeic': { duong: thi('mock-toeic-1'), vao: bam(/Bắt\sđầu\sthi|Làm\slại|Thi\slại/) },
   'so-cau-sai': { duong: "'#/khoa-hoc/vstep-b1/so-cau-sai'", toi: '.card:has(.ws-card)', cach: 12 },
 };
 const san = (p) => p.waitForFunction(() => window.App && App.curView && (!App.goiCo || ['hoc', 'sau', 'de'].every((k) => App.goiCo(k))), null, { timeout: 45000 });
