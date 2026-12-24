@@ -3,8 +3,8 @@
 (function (A) {
   const { esc, icon, cam, store } = A;
   Object.assign(A.MODULES, {
-    shadow: { id: 'shadow', name: 'Shadowing', href: '#/module/shadowing', price: A.MODULE_PRICE, trial: 2, desc: 'Bạn nghe câu mẫu, nói theo rồi nghe lại giọng mình để so sánh.', color: '#BE185D', tint: '#FDECF4' },
-    phrase: { id: 'phrase', name: 'Câu mẫu Writing', unit: 'nhóm', href: '#/module/cau-mau', price: A.MODULE_PRICE, trial: 2, desc: 'Các câu mẫu để mở bài, chuyển ý và kết luận khi viết thư, bài luận.', color: '#4338CA', tint: '#EEF0FF' }
+    shadow: { id: 'shadow', name: 'Shadowing', href: '#/module/shadowing', price: A.MODULE_PRICE, trial: 2, desc: 'Bạn nghe câu mẫu, nói theo rồi nghe lại giọng mình để so sánh.', tips: ['{n} bài, mỗi bài 5 câu mẫu cho phần Nói VSTEP, APTIS', 'Câu mẫu là giọng máy đọc', 'Bạn tự nghe và tự so, app không chấm phát âm'], color: '#BE185D', tint: '#FDECF4' },
+    phrase: { id: 'phrase', name: 'Câu mẫu Writing', unit: 'nhóm', href: '#/module/cau-mau', price: A.MODULE_PRICE, trial: 2, desc: 'Các câu mẫu để mở bài, chuyển ý và kết luận khi viết thư, bài luận.', tips: ['{n} nhóm, mỗi nhóm 6 câu mẫu cho thư và bài luận VSTEP, APTIS', 'Mỗi câu có nghĩa tiếng Việt và cách dùng', 'Học xong có bài ghép câu để nhớ lâu hơn'], color: '#4338CA', tint: '#EEF0FF' }
   });
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const trialBox = (id, n, unit) => A.modBanner(id, `<div class="mod-trial">${icon.lock(16)}<span>Bạn đang dùng thử <b>${A.MODULES[id].trial} ${unit} đầu</b> miễn phí. Mở khóa cả ${n} ${unit} với giá ${A.money(A.MODULES[id].price)}.</span><button class="btn btn-sm b-o combo-btn" data-buymod="${id}">${icon.cart(16)} Mua module</button></div>`);

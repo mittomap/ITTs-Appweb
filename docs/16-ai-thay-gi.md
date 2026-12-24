@@ -1,6 +1,6 @@
 # Ai thấy gì (23/12/2026)
 
-Anh, 23/12/2026: "thấy gì, ko thấy gì, thêm gì, bỏ gì cũng phải cân nhắc kỹ cho logic". Hội đồng ba chuyên gia (trải nghiệm, tư vấn tuyển sinh, người đóng vai học viên) rà 14 loại học viên rồi chốt bảng này.
+Anh, 23/12/2026: "thấy gì, ko thấy gì, thêm gì, bỏ gì cũng phải cân nhắc kỹ cho logic". Hội đồng ba chuyên gia (trải nghiệm, tư vấn tuyển sinh, người đóng vai học viên) rà 14 loại học viên (nay bài kiểm có 20) rồi chốt bảng này.
 
 **Mã:** `src/js/loai-hv.js`. Hỏi "người này có nên thấy khối X không" thì gọi `A.hien('<khối>')`. **Không tự xét `c.owned`**: `c.owned` vẫn đúng khi khóa đã hết hạn. Xét còn học được thì dùng `A.courseAccess(id) === 'on'`.
 **Kiểm:** `node scripts/loai-hv-test.js [loại]` (smoke-test tự gọi). `ANH=/tmp/thu-muc` thì chụp luôn ảnh.
@@ -20,6 +20,7 @@ Anh, 23/12/2026: "thấy gì, ko thấy gì, thêm gì, bỏ gì cũng phải c�
 |---|---|---|---|
 | Nút chính đầu Trang chủ | Chọn lộ trình (đơn đang chờ: học thử) | Gia hạn | Học tiếp |
 | Khối học thử ở Trang chủ | Có | "Bạn vẫn làm được" | Ẩn |
+| Hàng Khóa học của bạn (trang Khóa học) | Chỉ khi đã học thử hoặc đã tư vấn: khóa đó, tiêu đề Khóa bạn đang xem | Có, nhãn Đã hết hạn | Mọi khóa đang có |
 | Lộ trình đến ngày thi (thẻ, mục menu) | Ẩn | Ẩn | Có |
 | Trang `#/lo-trinh` gõ thẳng | Nói cần có khóa, nút Chọn lộ trình | Nút Gia hạn | Lịch từng ngày |
 | Tiến độ, Sổ câu sai trong menu | Có sau khi làm bài đầu tiên | Có | Có |
@@ -27,6 +28,25 @@ Anh, 23/12/2026: "thấy gì, ko thấy gì, thêm gì, bỏ gì cũng phải c�
 | Nút Mua thêm | Ẩn | Ẩn, chỉ có Gia hạn | Có |
 | Ô Mentor, Module ghi "Chưa mua" | Ẩn | Ẩn | Ẩn |
 | Đăng ký thi (chỉ có VSTEP, APTIS) | Ẩn khi đã chọn TOEIC | Theo khóa đã mua | Ẩn khi chỉ học TOEIC |
+
+## Mua kèm: Mentor, module (24/12/2026)
+
+Khung chọn demo bấm ra được mọi tổ hợp khóa, Mentor, module. Bảng này áp cho cả học viên thật.
+
+| Chỗ | Có Mentor | Chưa có Mentor |
+|---|---|---|
+| Trang chủ, thẻ Hỏi Mentor | Giờ trực, nhắn câu hỏi | Hỏi thử 1 câu miễn phí |
+| Hồ sơ, thẻ tài khoản | Thẻ Mentor theo ngày, tuần, tháng | Ẩn |
+| Trang Hỏi Mentor | Phòng Mentor, gói đang có, Mua thêm | Hỏi thử 1 câu, Chọn gói Mentor |
+
+| Chỗ | Chưa có module | Có một phần | Đủ 6 |
+|---|---|---|---|
+| Trang chủ (còn khóa) | 3 thẻ làm thử | Chỉ thẻ module chưa có | Ẩn |
+| Trang chủ (hết hạn) | Hàng gọn | Hàng gọn | Ẩn |
+| Trang Module, Mua thêm | Giá, mức giảm | Đã mua và nút Mua cho phần còn lại | "Bạn đã có đủ 6 module", không nhắc giá |
+| Hồ sơ | Ẩn | Đã sở hữu n | Đã sở hữu 6 |
+
+Chưa có khóa mà có Mentor: vẫn là loại `moi`, dùng Mentor được. Hết hạn khóa mà có module: module tạm khóa.
 
 ## Luật kèm theo
 

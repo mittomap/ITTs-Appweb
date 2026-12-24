@@ -36,6 +36,7 @@
     admin: { name: 'Thanh trên: bánh răng Quản trị (Vào trang quản trị / Sửa trực tiếp)' },
     tutor: { name: 'Góc dưới: bé, bấm để hỏi trợ lý', side: 'left' },
     help: { name: 'Thanh trên: nút xem lại hướng dẫn' },
+    'kh-list': { name: 'Khóa học: hàng Khóa học của bạn (bấm vào trang khóa)' },
     ctabs: { name: 'Khóa học: khối Tư vấn đạt mục tiêu mới (trên cùng, khi đã có khóa)' },
     goalplan: { name: 'Khóa học: nút Bắt đầu tư vấn / bộ Tư vấn đạt mục tiêu (chọn lộ trình từ đầu ra, ngày thi)' },
     cindex: { name: 'Khóa học: danh sách Xem thông tin từng khóa' },
