@@ -1,7 +1,7 @@
 /* Đăng ký thi (anh đổi cách làm 24/12/2026, docs/luong/dang-ky-thi.md): học viên gửi thông tin cá nhân kỳ thi cần, kèm tuần, tháng muốn thi;
    trung tâm tìm lịch rồi liên hệ lại. App không bày lịch thi, không bắt chọn trường, ngày.
    Máy chủ: scripts/apps-script/thi.gs (action mentor_thi_...). Máy học viên (localStorage 'itts-exam-regs') chỉ giữ bản máy chủ trả về, số giấy tờ còn 4 số cuối.
-   Tài khoản mẫu: không gửi lên máy chủ, đăng ký nằm trên máy này để trang quản trị cùng trình duyệt xem thử. */
+   Tài khoản mẫu: gửi thật, kèm demo=1 để admin hiện nhãn Mẫu (anh 24/12/2026: tự test từ đầu tới cuối). Dùng thử: chỉ nằm trên máy này. */
 (function (A) {
   const KEY = 'itts-exam-regs', { esc } = A, X = (k, v) => A.uiTx(k, v);
   A.REG_STATUS = [
@@ -22,14 +22,14 @@
   /* ---------- Lưu trên máy ---------- */
   /* Hồ sơ lưu theo cách cũ (trước 24/12/2026, chọn trường và ngày): đổi trạng thái sang bộ mới, bỏ ảnh giấy tờ */
   const OLD = { new: 'fix', registering: 'finding', remind: 'registered', waiting: 'registered', cert: 'scored' };
-  const all = () => A.userBag.all(KEY).filter((r) => r && r.info).map((r) => { if (OLD[r.status]) r.status = OLD[r.status]; if (!ST[r.status]) r.status = 'received'; if (r.centerName && !r.place) r.place = r.centerName; ['photo', 'idFront', 'idBack'].forEach((k) => { delete r[k]; }); r.hist = (r.hist || []).map((h) => Object.assign({}, h, { s: OLD[h.s] || h.s })); return r; });
+  const all = () => A.userBag.all(KEY).filter((r) => r && r.info && !(!r.srv && (window.ITTS_ADMIN ? r._bag === KEY : demo())) /* đăng ký mẫu, đăng ký thử cũ của tài khoản mẫu chưa từng gửi lên máy chủ: bỏ (24/12/2026) */).map((r) => { if (OLD[r.status]) r.status = OLD[r.status]; if (!ST[r.status]) r.status = 'received'; if (r.centerName && !r.place) r.place = r.centerName; ['photo', 'idFront', 'idBack'].forEach((k) => { delete r[k]; }); r.hist = (r.hist || []).map((h) => Object.assign({}, h, { s: OLD[h.s] || h.s })); return r; });
   const saveAll = (L) => { try { A.userBag.save(KEY, L); return true; } catch (e) { A.toast(X('erFull'), { type: 'err' }); return false; } };
   const find = (id) => all().find((r) => r.id === id);
   const put = (r) => { const L = all(), i = L.findIndex((x) => x.id === r.id); if (i < 0) L.push(r); else L[i] = r; return saveAll(L); };
   A.examRegs = { all, saveAll, find, put, KEY };
 
   /* ---------- Máy chủ ---------- */
-  const sample = () => !!(A.auth && A.auth.sample);
+  const sample = () => !!(A.auth && A.auth.trial), demo = () => !!(A.auth && A.auth.sample && !A.auth.trial);
   /* Trình duyệt tự động không chạm máy chủ thật, như dong-bo.js */
   const url = () => (navigator.webdriver && !window.ITTS_TK_THU ? '' : (A.afi && A.afi.api ? A.afi.api() : ''));
   const send = (act, p) => { const u = url(); if (!u) return Promise.resolve({ ok: false, error: 'net' });
@@ -98,7 +98,7 @@
         ${act.length ? `<section class="stack"><div class="sec-h"><h2>Đăng ký của bạn</h2></div>${act.map(regCard).join('')}</section>` : ''}
         ${old.length ? `<section class="stack"><div class="sec-h"><h2>Đã xong hoặc đã hủy</h2></div>${old.map(regCard).join('')}</section>` : ''}
         ${L.length ? '' : `<ol class="hz-next er-3">${['erS1', 'erS2', 'erS3'].map((k, i) => `<li class="card hz-n"><span class="er-no">${i + 1}</span><b>${esc(X(k))}</b></li>`).join('')}</ol>`}
-        <p class="er-priv">${A.icon.lock(13)} ${esc(X(sample() ? 'erPrivDemo' : 'erPriv'))}</p>`;
+        <p class="er-priv">${A.icon.lock(13)} ${esc(X(sample() ? 'erPrivTry' : demo() ? 'erPrivDemo' : 'erPriv'))}</p>`;
     }
   });
 
@@ -174,7 +174,9 @@
         <div class="field"><label for="er-note">${esc(LB('note'))}${opt}</label><textarea id="er-note" data-f="note" rows="2" maxlength="400" placeholder="${esc(X('erNotePh'))}">${esc(F.note || '')}</textarea></div>`; };
     const pass = () => I.idType === 'Hộ chiếu', group = (t, h) => `<div class="er-q"><h3>${esc(t)}</h3><div class="form">${h}</div></div>`;
     const had = () => old && old.info.idNo && I.idType === old.info.idType;
-    const stepInfo = () => group(X('erG1'), field(I, 'fullName', 'autocomplete="name" maxlength="60"', F.exam === 'APTIS' ? X('erLatin', { ten: latin(I.fullName) || 'NGUYEN VAN A' }) : '') + field(I, 'dob', `type="date" autocomplete="bday" max="${today()}"`) + select(I, 'gender', ['Nam', 'Nữ']) + (F.exam === 'VSTEP' ? field(I, 'birthPlace', 'maxlength="60" placeholder="Ví dụ: Đồng Nai"') + field(I, 'ethnic', 'maxlength="30" placeholder="Ví dụ: Kinh"') : '') + field(I, 'nationality', 'maxlength="40"'))
+    /* Tài khoản mẫu: điền nhanh các ô còn trống để thử, không đụng ô đã gõ */
+    const MAU = { fullName: 'Nguyễn Thử Nghiệm', dob: '2002-03-04', gender: 'Nữ', birthPlace: 'Đồng Nai', ethnic: 'Kinh', nationality: 'Việt Nam', idType: 'CCCD', idNo: '000000000000', idIssue: '2021-05-20', idPlace: 'Bộ Công an', phone: '0900000000', email: 'thu@example.com', address: '1 Lê Lợi, TP.HCM', org: 'Trường thử nghiệm', purpose: A.REG_PURPOSES[0] };
+    const stepInfo = () => (demo() ? `<button type="button" class="btn btn-sm b-o er-mau" data-er-mau>${esc(X('erMau'))}</button>` : '') + group(X('erG1'), field(I, 'fullName', 'autocomplete="name" maxlength="60"', F.exam === 'APTIS' ? X('erLatin', { ten: latin(I.fullName) || 'NGUYEN VAN A' }) : '') + field(I, 'dob', `type="date" autocomplete="bday" max="${today()}"`) + select(I, 'gender', ['Nam', 'Nữ']) + (F.exam === 'VSTEP' ? field(I, 'birthPlace', 'maxlength="60" placeholder="Ví dụ: Đồng Nai"') + field(I, 'ethnic', 'maxlength="30" placeholder="Ví dụ: Kinh"') : '') + field(I, 'nationality', 'maxlength="40"'))
       + group(X('erG2'), select(I, 'idType', ['CCCD', 'Hộ chiếu']) + field(I, 'idNo', `inputmode="${pass() ? 'text' : 'numeric'}" maxlength="14" autocomplete="off"${had() ? ` placeholder="${esc(mask(old.info.idNo))}"` : ''}`, had() ? X('erIdKeep') : pass() ? '' : X('erId12')) + field(I, 'idIssue', `type="date" max="${today()}"`) + field(I, 'idPlace', 'list="er-places" maxlength="80" autocomplete="off" placeholder="Ví dụ: Bộ Công an"') + field(I, 'idExpiry', 'type="date"', pass() ? '' : X('erExpS'), !pass()) + `<datalist id="er-places">${(CFG().idPlaces || []).map((x) => `<option value="${esc(x)}">`).join('')}</datalist>`)
       + group(X('erG3'), field(I, 'phone', 'type="tel" inputmode="tel" maxlength="14" autocomplete="tel"', X('erPhoneS')) + field(I, 'email', 'type="email" autocomplete="email" maxlength="80"') + field(I, 'address', 'maxlength="160" autocomplete="street-address"'))
       + group(X('erG4'), field(I, 'org', 'maxlength="100"') + field(I, 'studentId', 'maxlength="30" autocomplete="off"', '', true) + select(I, 'purpose', A.REG_PURPOSES) + field(I, 'specialNote', `maxlength="200" placeholder="${esc(X('erSpecPh'))}"`, '', true));
@@ -184,7 +186,7 @@
         <label class="er-chk${errs.agree ? ' er-bad' : ''}"><input type="checkbox" data-f="agree" ${F.agree ? 'checked' : ''}><span>${esc(X('erAgree'))} <a href="${esc(P.u)}" target="_blank" rel="noopener">${esc(P.t)}</a></span></label>
         ${errs.agree ? `<p class="er-err">${esc(X('erAgreeNo'))}</p>` : ''}
         ${I.dob && (new Date(today()) - new Date(I.dob)) / (365.25 * 864e5) < 16 ? `<p class="er-soon">${esc(X('erTeen'))}</p>` : ''}
-        <p class="er-priv">${A.icon.info(14)} ${esc(X(sample() ? 'erPrivDemo' : 'erFree'))}</p>
+        <p class="er-priv">${A.icon.info(14)} ${esc(X(sample() ? 'erPrivTry' : demo() ? 'erPrivDemo' : 'erFree'))}</p>
         ${fail ? `<div class="exp-note warn" role="alert"><span class="exp-ic" aria-hidden="true">${A.icon.info(18)}</span><p>${esc(X(fail))}</p>${A.zaloNum() && fail !== 'erLateEdit' ? `<button type="button" class="btn btn-sm b-o" data-er="zalo">${esc(X('erZalo'))}</button>` : ''}</div>` : ''}`; };
 
     /* Đang sửa ô báo lỗi thì bỏ lời báo của ô đó ngay */
@@ -211,7 +213,7 @@
       ['any', 'agree', 'srv', 'hist'].forEach((k) => { delete r[k]; }); if (F.exam !== 'VSTEP') { delete r.info.birthPlace; delete r.info.ethnic; }
       if (sample()) { const o = Object.assign({}, old || { at: now, msg: '', place: '', date: '', time: '', fee: '', sbd: '', score: '' }, r, { status: !old || old.status === 'fix' || (old.status === 'agree' && want(old) + old.city + old.note !== want(r) + r.city + r.note) ? 'received' : old.status, upd: now }); if (o.status === 'received') o.ok = 0; if (!o.info.idNo && old) o.info.idNo = old.info.idNo; o.hist = ((old || {}).hist || []).concat({ s: o.status, at: now, note: old ? 'Học viên sửa thông tin' : 'Học viên gửi thông tin' }); if (put(o)) done(o); return; }
       busy = true; fail = ''; draft(true);
-      A.busyBtn(send('send', { id: r.id, edit: old && old.srv ? '1' : '', o: JSON.stringify({ exam: r.exam, test: r.test, level: r.level, month: r.month, weeks: r.weeks, city: r.city, need: r.need, note: r.note, info: r.info }) }).then((z) => { busy = false;
+      A.busyBtn(send('send', { id: r.id, demo: demo() ? '1' : '', edit: old && old.srv ? '1' : '', o: JSON.stringify({ exam: r.exam, test: r.test, level: r.level, month: r.month, weeks: r.weeks, city: r.city, need: r.need, note: r.note, info: r.info }) }).then((z) => { busy = false;
         if (z.ok) { keep(z.o); if (/^#\/dang-ky-thi\/.*(moi|sua)$/.test(A.loc.hash)) done(z.o); else { dropDraft(); sent = true; A.toast(X('erSentOk'), 'ok'); } return; }
         if (z.o) keep(z.o); if (z.error === 'open') { lastPull = 0; pull(0); }
         fail = { st: 'erLateEdit', open: 'erOpen', many: 'erMany', data: 'erData' }[z.error] || 'erNet'; if (/^#\/dang-ky-thi\/.*(moi|sua)$/.test(A.loc.hash)) A.rerenderView(); }), b); };
@@ -227,6 +229,7 @@
       onClick(b) { if (b.dataset.er === 'zalo') { zaloReg(cur()); return; } touched = true; const r = this._click(b); if (F.exam && !sent && !busy) draft(); return r; },
       _click(b) { const D = b.dataset;
         if (D.erReset != null) { dropDraft(); F = fresh(); I = F.info; if (F.exam) setLevel(); step = 0; errs = {}; restored = false; touched = false; clearTimeout(tmr); setTimeout(dropDraft, 0); return true; }
+        if (D.erMau != null) { Object.keys(MAU).forEach((k) => { if (!String(I[k] || '').trim() && !(k === 'idNo' && had())) I[k] = MAU[k]; }); errs = {}; return true; }
         if (D.ex) { if (F.exam !== D.ex) { F.exam = D.ex; F.level = ''; F.test = ''; setLevel(); } errs = {}; return true; }
         if (D.mo) { if (F.month !== D.mo) { F.month = D.mo; F.weeks = []; F.any = false; } delete errs.month; delete errs.weeks; return true; }
         if (D.we) { if (D.we === 'any') { F.any = !F.any; F.weeks = []; } else { const w = +D.we; F.any = false; F.weeks = F.weeks.includes(w) ? F.weeks.filter((x) => x !== w) : F.weeks.concat(w).sort(); } delete errs.weeks; return true; }

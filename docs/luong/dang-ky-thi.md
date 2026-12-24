@@ -29,7 +29,7 @@ Anh đổi cách làm ngày 24/12/2026: app **không bày lịch thi, không cho
 - Xem hay chép số giấy tờ đầy đủ thì phải ghi tên, máy chủ giữ 20 lần xem gần nhất (`o.xem`).
 - **Số đỏ** đếm: đơn mới, đơn học viên đã đồng ý lịch, đơn đang tìm lịch mà Gấp.
 - **Tuần:** 1 đến 7, 8 đến 14, 15 đến 21, 22 đến cuối tháng. Tuần đã qua tự ẩn.
-- **Tài khoản mẫu** không gửi lên máy chủ. Đơn nằm trên máy, admin cùng trình duyệt thấy với nhãn Mẫu. Khách thì phải đăng nhập.
+- **Tài khoản mẫu** (demo) không có đăng ký sẵn, gửi thật lên máy chủ kèm `demo=1`, admin hiện nhãn Mẫu (anh 24/12/2026: tự test từ đầu tới cuối). Bước 2 có nút Điền thông tin mẫu. Thử xong thì Hủy rồi Xóa hẳn; đã sang "Đã đăng ký thi" thì xóa trong admin (nút thùng rác). Trong Sheet, tên có chữ (mẫu). **Dùng thử** thì đăng ký chỉ nằm trên máy. Khách thì phải đăng nhập. Ảnh Sổ tay dùng đăng ký đặt riêng trong `scripts/guidebook/shots.js` (`DKT`).
 - **Không hứa** còn chỗ, giữ chỗ hay gọi lại trong bao lâu (giờ làm việc của tư vấn viên chưa chốt).
 - Ô nào kỳ thi nào cần: APTIS theo đơn ở aptistests.vn; VSTEP theo phiếu của Học viện Chính trị quốc gia và ĐH Quốc tế Hồng Bàng (có thêm nơi sinh, dân tộc). Mỗi trường VSTEP có phiếu riêng, trường nào hỏi thêm thì nhân viên hỏi học viên.
 - TOEIC chưa nhận. Muốn nhận thì thêm một dòng trong Đơn đăng ký thi (admin) và sửa `A.examRegFor`.
