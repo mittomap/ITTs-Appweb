@@ -210,9 +210,9 @@
     if (o.late) return `<div class="po-wait" data-tour-at="odds">${cam('think', 44)}<p>${esc(A.uiTx('oddsLate', { n: (() => { try { const q = quaTai(project(parse(A.today())).over); return q.size === o.late ? theoChang(q) : ''; } catch (e) { return ''; } })() || o.late + ' bài học' }))}</p>${/lo-trinh/.test(A.loc.hash) ? '' : `<a class="btn btn-sm b-o" href="#/lo-trinh">${esc(A.uiTx('oddsLateGo'))}</a>`}</div>`;
     const seed = Math.floor(Date.now() / 864e5);
     return `<div class="pl-odds" data-tour-at="odds"><div class="pl-count pl-pct lv${o.lv}" role="img" aria-label="Khả năng đạt ${esc(o.tg)} khoảng ${o.pct}%"><b>${o.pct}%</b><small>khả năng <br>đạt ${esc(o.tg)}</small></div>
-      <div class="po-body">${head}<div class="bd-say">${cam(MOOD[o.lv], 40)}<p>${A.line('odds' + o.lv, seed, o.pct)}</p></div>${o.soBo ? `<p class="muted po-sb">${esc(A.uiTx('oddsSoBo'))}</p>` : ''}
+      <div class="po-body">${head}<div class="bd-say">${cam(MOOD[o.lv], 40)}<p>${A.line('odds' + o.lv, seed, o.pct)}</p></div><p class="muted po-sb">${esc(o.soBo ? A.uiTx('oddsSoBo') + ' ' + A.uiTx('oddsEst') : A.uiTx('oddsEst'))}</p>
       <details class="po-why"><summary>Dựa vào gì?</summary><ul class="po-f">${o.F.map((f) => `<li><div class="po-fh"><b>${f.name}</b><span>Đạt ${Math.round(f.v * 100)}% · tính ${f.share}% tổng</span></div><div class="bar"><i style="width:${Math.round(f.v * 100)}%"></i></div><small>${esc(f.note)}</small></li>`).join('')}</ul>
-      <p class="muted po-note">Bé tính lại mỗi khi bạn làm bài. Đây là ước đoán để tham khảo, không phải kết quả thi.</p></details></div></div>`;
+      <p class="muted po-note">${esc(A.uiTx('oddsRe'))}</p></details></div></div>`;
   }
 
   A.oddsBlock = oddsBlock; /* dùng lại ở đầu trang Tiến độ */

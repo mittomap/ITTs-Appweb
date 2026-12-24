@@ -1533,7 +1533,7 @@ Tên theo biên bản họp 21/12/2026, anh duyệt áp dụng 23/12. Thay bộ 
 - **Nộp thi thử còn câu trống:** cùng hộp hỏi với bài học và luyện tập (`A.hoiTrong`), không còn đổi chữ nút thành "Bấm lần nữa để nộp". Hết giờ trong lúc hộp đang mở thì chỉ nộp một lần.
 - **Tiến độ:** lần thi chưa tới nửa đề có dòng nói vì sao chưa tính (`kpMkPhan`).
 - **Lộ trình:** cách nói kịp, vừa kịp, chưa kịp: xem mục "Kịp hay chưa kịp: một phép tính" ở cuối file. Mức nào cũng chưa kịp thì vẫn có nút học nhiều hơn.
-- **Nhà tiên tri:** chưa có đề thi thử đủ phần thì ghi là ước tính sơ bộ (`oddsSoBo`).
+- **Nhà tiên tri:** chưa có đề thi thử đủ phần thì ghi là ước tính sơ bộ (`oddsSoBo`). Từ 24/12/2026 luôn có dòng "Đây là ước tính, không phải cam kết." (`oddsEst`) ngay dưới lời bé, không giấu trong Dựa vào gì; lời bé không nói kiểu đậu chắc.
 - **Trang chặng:** khách đã có lộ trình thì có nút mua đúng số tháng. Nút học thử là nút chính.
 - **Lời mời xem hướng dẫn:** chỉ ở Trang chủ, rời trang là cất.
 - **Quản trị:** lịch sử ghi tên người (tên đã nhập ở đơn chuyển khoản), giá trị cũ và mới (3 chỗ đầu). Lưu xong có nút Quay về bản trước ngay trong thông báo. Tải lại đơn thì xóa ô tìm. Tìm "quên mật khẩu" ra đúng chỗ đầu tiên. Cổng Mentor: phòng lỗi thì có nút Báo sự cố; tạm nghỉ ghi "đang tạm nghỉ".
