@@ -56,7 +56,7 @@
         const mins = a2 ? T.secs.reduce((t, x) => t + (x.mins || 0), 0) : 0;
         const lk = !A.guestCan('m', T.id) && !A.testDone('m', T.id); /* đề đã làm vẫn mở lại được */
         const tx = A.uiTx;
-        return A.testCard({
+        return A.testCard({ id: T.id,
           cls: 'mock-card' + (lk ? ' g-locked' : ''), attr: ' data-tour-at="mock-card"' + (lk ? A.guestLockAttr('more', ex) : ''),
           ico: `<span class="ico mk-no">${icon.timer(18)}</span>`,
           kind: A.testKinds((a2 ? T.secs : SECS).map((x) => x.k)),

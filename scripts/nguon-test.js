@@ -1,0 +1,29 @@
+/* Nhãn OLMS / Demo (src/js/nguon.js) và tên bài theo OLMS. Chạy: python3 scripts/may-chu.py & node scripts/nguon-test.js   (~15 giây; smoke-test.js tự gọi) */
+const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), R = path.join(__dirname, '..');
+const B = process.env.BASE || 'http://localhost:8765/index.html';
+let fail = 0; const ok = (t, c, x) => { if (!c) fail++; console.log((c ? 'OK  ' : 'LỖI ') + t + (c || x == null ? '' : ': ' + JSON.stringify(x).slice(0, 300))); };
+(async () => {
+  /* Dữ liệu: bài mang nhãn OLMS phải đúng là bản công cụ kéo về; ai sửa tay sau đó thì phải chạy lại công cụ (hoặc bỏ bài khỏi data/nguon.js) */
+  global.window = { App: {} }; const D = path.join(R, 'src/js/data/'), A = window.App, { hash } = require('./olms/cap-nhat.js'), moc = require('./olms/moc.json'), C = ['vstep-a2', 'vstep-b1', 'vstep-b2', 'aptis-a2', 'aptis-b1', 'aptis-b2'];
+  C.forEach((c) => require(D + 'sessions-' + c + '.js')); require(D + 'nguon.js'); A.PRACTICE = []; require(D + 'practice-olms.js');
+  const S = { ...A.COURSE_SESSIONS, 'vstep-b1': A.VSTEP_SESSIONS }, sai = [];
+  C.forEach((c) => (A.NGUON.bai[c] || []).forEach((no) => { const s = S[c].find((x) => x.no === no), ids = moc.buoi[c + '/' + no] || []; if (!s || s.src !== 'olms' || ids.length !== s.parts.length || s.parts.some((p, i) => hash(p) !== (moc.bai[ids[i]] || {}).out)) sai.push(c + '/' + no); }));
+  ok('bài có nhãn OLMS không bị sửa tay sau lần so cuối', !sai.length, sai);
+  ok('đề có nhãn OLMS có thật trong Luyện tập', A.NGUON.de.every((id) => A.PRACTICE.some((t) => t.id === id)));
+  const cho = (c, no) => { const s = S[c].find((x) => x.no === no); return s.src !== 'olms' && (A.NGUON.bai[c] || []).includes(no); };
+  ok('bài tự soạn không mang nhãn OLMS', !C.some((c) => S[c].some((s) => cho(c, s.no))));
+  const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 1366, height: 900 } }), p = await c.newPage(); await p.route(/script\.google\.com|youtube|ytimg/, (r) => r.abort());
+  const dem = async (h, nhan) => { await p.goto(B); await p.evaluate((n) => { sessionStorage.setItem('itts-login', 'demo'); localStorage.setItem('itts-tour-off', '1'); if (n) localStorage.setItem('itts-nhan', '1'); else localStorage.removeItem('itts-nhan'); }, nhan); await p.goto('about:blank'); await p.goto(B + h); await p.waitForTimeout(1500); return p.evaluate(() => [...document.querySelectorAll('.ng-tag')].map((e) => e.textContent)); };
+  ok('ảnh tự chụp không có nhãn', !(await dem('#/khoa-hoc/vstep-b2')).length);
+  let L = await dem('#/khoa-hoc/vstep-b2', 1); ok('chặng lẫn nguồn ghi đủ hai nhãn kèm số bài', L.some((x) => /^OLMS\s\d+$/.test(x)) && L.some((x) => /^Demo\s\d+$/.test(x)), L);
+  const h = await p.evaluate(() => { const A = App, c = A.findCourse('vstep-b2'), r = []; A.RULES.nguonOn = false; r.push(A.nguonChang(c)); A.RULES.nguonOn = true; A.RULES.selling = true; r.push(A.nguonChang(c)); A.RULES.selling = false; return r; }); ok('tắt công tắc hoặc bán thật: không còn nhãn', h.join('') === '', h);
+  const lechTen = await p.evaluate(() => { const A = App, r = []; Object.entries(A.NGUON.ten).forEach(([c, t]) => (A.SYLLABUS[c] || []).forEach((x) => { if (t[x[0]] && x[1] !== t[x[0]]) r.push(c + ' ' + x[0]); }));
+    ['vstep-a2', 'vstep-b2', 'aptis-a2'].forEach((c) => A.sessionsOf(c).forEach((s) => { const x = A.SYLLABUS[c].find((y) => y[0] === s.no); if (!x || x[1] !== s.title) r.push(c + ' bài ' + s.no); })); return r; });
+  ok('tên bài trong hộp chương trình (A.SYLLABUS) trùng tên bài học', !lechTen.length, lechTen);
+  /* Sửa một bài trong admin (bản nháp, bản xuất bản) thì bài đó về Demo, bài khác giữ nguyên */
+  await p.evaluate(() => { const A = App, L = JSON.parse(JSON.stringify(A.sessionsOf('vstep-b2'))); L[0].title = 'Tên sửa tay'; localStorage.setItem('itts-admin-draft', JSON.stringify(A.draftPack({ COURSE_SESSIONS: { 'vstep-b2': L } }))); });
+  await dem('#/khoa-hoc/vstep-b2', 1); const t = await p.evaluate(() => { const r = [App.sessionsOf('vstep-b2')[0].title, App.laOlms('vstep-b2', 1), App.laOlms('vstep-b2', 2)]; localStorage.removeItem('itts-admin-draft'); return r; });
+  ok('bài sửa tay trong admin về Demo, bài khác vẫn OLMS', t[0] === 'Tên sửa tay' && t[1] === false && t[2] === true, t);
+  L = await dem('#/thi-thu', 1); ok('đề thi thử tự soạn: nhãn Demo', L.length && L.every((x) => x === 'Demo'), L.slice(0, 5));
+  await b.close(); console.log(fail ? fail + ' lỗi' : 'all passed'); process.exit(fail ? 1 : 0);
+})();

@@ -1588,6 +1588,9 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .fc-pic{font-style:normal;font-size:30px;line-height:1}
 .fc.fc-topic .fc-pic{display:none}
 .fc.fc-topic::after{opacity:.26}
+.fc.fc-chu::after{display:none}
+.ng-hai{white-space:nowrap}
+.ng-tag{font-size:12px;padding:1px 7px;vertical-align:middle;white-space:nowrap;letter-spacing:0;text-transform:none}
 .fc.fc-art i{color:#3F4552}
 .fc.fc-art b{color:#A61E2A}
 .fc.fc-art span{background:rgba(255,255,255,.75);color:#5B6170}

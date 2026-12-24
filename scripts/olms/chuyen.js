@@ -268,7 +268,7 @@ JSON.parse(fs.readFileSync(path.join(DIR, 'lectures.json'), 'utf8')).docs.forEac
   G[c] = [];
   S.forEach((s) => {
     const m = T(s.title).match(/^Buổi\s*(\d+)/i), ds = s.lessons.map(idOf).map((id) => byId[id]).filter(Boolean), last = G[c][G[c].length - 1];
-    if (m) { if (G[c].some((x) => x.no === +m[1])) chua.push(`${c} · ${T(s.title)}: trùng số buổi, chỉ lấy mục đầu`); else G[c].push({ no: +m[1], ds, on: null, an: s.lessons.length - ds.length, ten: T(s.title).replace(/^Buổi\s*\d+\s*[:.]?\s*/i, '') }); } else if (last && /^(?:Revise|Ôn)/i.test(T(s.title)) && !last.on) last.on = ds; else chua.push(`${c} · mục “${T(s.title)}” không ghi số buổi, chưa biết xếp vào đâu`);
+    if (m) { if (G[c].some((x) => x.no === +m[1])) chua.push(`${c} · ${T(s.title)}: trùng số buổi, chỉ lấy mục đầu`); else G[c].push({ no: +m[1], ds, on: null, an: s.lessons.length - ds.length, ten: T(s.title).replace(/^Buổi\s*\d+\s*[:.]?\s*/i, '') }); } else if (last && /^(?:Revise|Ôn)/i.test(T(s.title)) && !last.on) { last.on = ds; last.onTen = T(s.title); } else chua.push(`${c} · mục “${T(s.title)}” không ghi số buổi, chưa biết xếp vào đâu`);
   });
 });
 /* bài chưa nhập nội dung */
