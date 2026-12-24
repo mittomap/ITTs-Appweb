@@ -37,7 +37,7 @@ const chuyen = () => {
 };
 
 const ui = async () => {
-  const { chromium } = require('playwright'), web = require('./web-tai-tro-gia')(), b = await chromium.launch(), errs = [];
+  const { chromium } = require('./chu-thuong.js'), web = require('./web-tai-tro-gia')(), b = await chromium.launch(), errs = [];
   const ctx = async (w, who) => { const c = await b.newContext({ viewport: { width: w, height: w < 600 ? 844 : 900 }, deviceScaleFactor: w < 600 ? 2 : 1, isMobile: w < 600, hasTouch: w < 600 }); await web.noi(c);
     await c.route(/script\.google\.com|googleusercontent/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":false,"error":"action"}' }));
     await c.addInitScript((who) => { try { if (sessionStorage.getItem('itts-login') == null) sessionStorage.setItem('itts-login', who); ['itts-tour-off', 'itts-admin-tour-off'].forEach((k) => localStorage.setItem(k, '1')); } catch (e) { /* bỏ qua */ } }, who);

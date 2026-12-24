@@ -1,5 +1,5 @@
 /* Tiếng báo đúng, sai (src/js/tieng.js): mọi chỗ chấm từng câu đều kêu, tắt được, Thi thử thì im. Cần máy chủ 8765 (scripts/may-chu.py). ~30 giây */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const BASE = process.env.BASE || 'http://localhost:8765/'; let fails = 0;
 const ok = (c, t, x) => { console.log((c ? 'ok   ' : 'FAIL ') + t + (c || x === undefined ? '' : ' ' + JSON.stringify(x))); if (!c) fails++; };
 (async () => {

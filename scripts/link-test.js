@@ -1,7 +1,7 @@
 /* Link không dấu # (src/js/duong-dan.js, scripts/trang-tinh.js). Chặn: code đọc location.hash, link ra ngoài còn '/#/', trang tĩnh thiếu hay cũ.
    Kiểm thật như GitHub Pages: app nằm ở thư mục con /ITTs-Appweb/ và ở gốc tên miền; mở thẳng, tải lại, link cũ, Back, chuột phải, tab mới, admin, Mentor, khung nhúng.
    Chạy: python3 scripts/may-chu.py & node scripts/link-test.js   (~40 giây; smoke-test.js tự gọi; tự mở thêm máy chủ thư mục con) */
-const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { spawn, execSync } = require('child_process');
+const { chromium } = require('./chu-thuong.js'), fs = require('fs'), path = require('path'), { spawn, execSync } = require('child_process');
 const R = path.join(__dirname, '..'), CON = +process.env.CONG_CON || 8767; let fail = 0;
 const ok = (c, m) => { if (!c) fail++; console.log((c ? 'ok   ' : 'FAIL ') + m); };
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));

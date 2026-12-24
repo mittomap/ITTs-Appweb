@@ -4,7 +4,7 @@
    Cần ffmpeg. App đổi giao diện chỗ nào có trong cảnh thì chạy lại lệnh này (docs/luong/ban-khoa.md, mục clip khách).
    Mỗi cảnh: vai (khach/hoc-vien), duong, chuanBi (JS chạy trong app), buoc: [cho giây] | [cham bộ chọn, giây chờ] | [cuon bộ chọn] | [doi bộ chọn] | [bo giây: chờ mà không quay]. */
 'use strict';
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const { spawn } = require('child_process');
 const path = require('path'), fs = require('fs');
 const BASE = process.env.BASE || 'http://localhost:8765/index.html';

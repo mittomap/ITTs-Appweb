@@ -1,6 +1,6 @@
 /* Tài khoản đi theo người (tk.gs, js/dong-bo.js): đổi máy, mất máy vẫn còn khóa đã mua và tiến độ. Máy chủ = .gs THẬT chạy trong Node, không gọi mạng.
    python3 scripts/may-chu.py & node scripts/tk-test.js   (~25 giây; ORIGIN=... đổi địa chỉ) */
-const { chromium } = require('playwright'), crypto = require('crypto');
+const { chromium } = require('./chu-thuong.js'), crypto = require('crypto');
 const O = process.env.ORIGIN || 'http://localhost:8765/', may = require('./may-chu-gia')();
 let fails = 0; const check = (ok, n, i) => { if (!ok) fails++; console.log((ok ? 'ok   ' : 'FAIL ') + n + (!ok && i !== undefined ? '  ·  ' + JSON.stringify(i).slice(0, 300) : '')); };
 const api = (act, p) => { const r = may.post(Object.assign({ action: 'mentor_tk_' + act }, p)); return typeof r === 'string' ? JSON.parse(r) : r; };
