@@ -637,6 +637,10 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Chấm xong thì câu hỏi và lựa chọn ở nguyên chỗ, kết quả hiện thêm bên dưới. Thứ không còn dùng (Bấm giờ) thì ẩn mà giữ chỗ. Nút hiện thêm ở thanh đầu trang không được làm thanh đó cao lên.
 - Máy kiểm: `scripts/bam-test.js`.
 
+## 60. Dải báo có nút (24/12/2026)
+
+Nút trong dải báo dùng đúng `.btn.btn-sm` kèm kiểu màu có thật (`b-r`, `b-o`); chữ, biểu tượng canh giữa theo nút, nút sát phải, điện thoại thì xuống dòng. Việc đó đã có nút ở ngay khối bên dưới thì dải báo không lặp lại nút. `bo-cuc-test.js` chặn nút thiếu kiểu màu.
+
 ## 57. NGUYÊN TẮC CỨNG: màn học luôn một câu mỗi màn (23/12/2026, anh: "cách học của app này, luôn là 1 câu mỗi màn")
 
 - **Mọi khóa, mọi dạng câu, mọi bài kéo về sau này:** mỗi màn đúng một câu, chấm và giải thích ngay câu đó rồi mới sang câu kế, đi từng bước nhỏ như OLMS. Không gom câu để giảm số lượng. Đổi điều này phải hỏi anh. (Thay cho cách gộp câu nghe lẻ chiều 23/12.)

@@ -15,7 +15,7 @@ const doi = async (f, ms = 12000) => { const t = Date.now(); let v; while (Date.
   const b = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
   /* Mỗi ca một máy chủ giả riêng, chạy song song. tre(action) = số ms chờ trước khi trả lời, -1 = đứt mạng */
   const mo = async (o = {}) => {
-    const may = require('./may-chu-gia')(), c = await b.newContext({ viewport: o.vp || { width: 1280, height: 900 }, permissions: ['microphone', 'camera'] }), log = []; const m = { may, c, log, tre: o.tre || (() => 0) };
+    const may = require('./may-chu-gia')(o.may), c = await b.newContext({ viewport: o.vp || { width: 1280, height: 900 }, permissions: ['microphone', 'camera'] }), log = []; const m = { may, c, log, tre: o.tre || (() => 0) };
     await c.addInitScript(`(${shiftDate})(${SHIFT})`); await may.noi(c);
     await c.route(/script\.google\.com/, async (r) => { const q = r.request(), a = new URLSearchParams(q.postData() || new URL(q.url()).search).get('action'); log.push(a); const t = m.tre(a); if (t < 0) return r.abort('internetdisconnected').catch(() => {}); if (t) await ngu(t); return r.fallback().catch(() => {}); });
     await c.addInitScript((cu) => { try { ['itts-tour-off', 'itts-admin-tour-off'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('itts-mq-consent', JSON.stringify({ at: Date.now(), v: 2 }));
@@ -65,11 +65,32 @@ const doi = async (f, ms = 12000) => { const t = Date.now(); let v; while (Date.
   const mcu = async () => { /* 6. Máy chủ đời cũ (trả lời mà chưa có mentor.gs): vẫn là bản demo để xem thử */
     const m = await mo(); await m.c.route(/script\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true,"sheet":"x"}' })); await m.p.goto(TR);
     const x = await doi(async () => { const v = await xem(m.p); return v.srv === 'no' ? v : null; }); ok(!!x && !x.tai, 'Máy chủ chưa có mã Hỏi Mentor: bản demo như cũ', x); await m.c.close(); };
+  const chuong = async () => { /* 8. Anh báo 24/12/2026: bấm Vào phòng rồi mà tiếng gọi còn vọng, chuông kêu mấy lần. Hai tab một máy + một máy khác cùng tài khoản; đếm mọi tiếng thật sự phát ra */
+    const m = await mo({ may: { MENTOR_CFG: JSON.stringify({ slots: [{ name: 'Cả ngày', from: '00:00', to: '23:59' }], days: [], autoNext: true, callSecs: 30, maxCalls: 2 }) } }), D = () => { window.__k = []; const P = AudioBufferSourceNode.prototype, s = P.start, x = P.stop; P.start = function (...a) { const r = { t: Date.now(), d: this.buffer.duration, st: this.context.state }; this.__r = r; window.__k.push(r); return s.apply(this, a); }; P.stop = function (...a) { if (this.__r) this.__r.x = Date.now(); return x.apply(this, a); }; };
+    const T = async (p) => p.evaluate(() => window.__k.map((r) => ({ ago: Date.now() - r.t, dang: !r.x && Date.now() - r.t < r.d * 1000, cho: r.st !== 'running' })));
+    await m.c.addInitScript(D); let cham = 0; m.tre = (a) => (a === 'mentor_ticket' && cham ? cham : 0); m.truc(); await m.p.goto(TR);
+    await doi(async () => { const v = await xem(m.p); return v.srv === 'ok' && v.mo ? v : null; }); await m.p.waitForSelector('[data-mqa="join"], [data-mqgo]'); await m.p.click('[data-mqgo], [data-mqa="join"]');
+    const goi = () => m.may.post({ action: 'mentor_admin', key: KEY, live: 'p1', zk: 'p1', zr: '1', cid: 'may-mentor', by: 'Mentor Thử' });
+    await doi(async () => m.may.post({ action: 'mentor_admin', key: KEY }).state.list.length);
+    const p2 = await m.c.newPage(); await p2.goto(O + 'index.html#/'); await p2.waitForFunction(() => window.App && window.App.mq); await p2.mouse.click(5, 300);
+    const p3 = await m.c.newPage(); await p3.goto(O + 'index.html#/'); await p3.waitForFunction(() => window.App && window.App.mq); /* tab chưa ai bấm: không được dồn tiếng */
+    const uid = await m.p.evaluate(() => localStorage.getItem('itts-mq-uid')), c2 = await b.newContext({ viewport: { width: 390, height: 844 } }); await c2.addInitScript(`(${shiftDate})(${SHIFT})`); await m.may.noi(c2); await c2.addInitScript(D);
+    await c2.addInitScript((u) => { ['itts-tour-off', 'itts-admin-tour-off'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('itts-mq-uid', u); }, uid); const p4 = await c2.newPage(); await p4.goto(O + 'index.html#/'); await p4.waitForFunction(() => window.App && window.App.mq); await p4.mouse.click(5, 300);
+    const nhip = setInterval(goi, 3000), L = (await doi(async () => { const l = goi().state.list; return l.some((e) => e.status === 'call') ? l : null; })) || goi().state.list; ok(L.some((e) => e.status === 'call'), 'Chuông: Mentor mở phòng thì học viên được gọi', L);
+    await doi(async () => (await T(m.p)).concat(await T(p2)).length); await ngu(13000); let k = (await T(m.p)).concat(await T(p2), await T(p3)); ok(k.length === 2, 'Chuông: mở ba tab, 13 giây đầu chỉ một câu gọi và một tiếng chuông', k);
+    ok(!k.some((r) => r.cho), 'Chuông: tab chưa được phép phát tiếng thì không để dồn tiếng', k); ok((await T(p4)).length === 2, 'Chuông: máy thứ hai cùng tài khoản cũng được gọi', await T(p4));
+    /* Bấm Vào phòng đúng lúc câu gọi đang đọc (gọi lần 2) ở tab này: cả ba tab và máy kia đều im */
+    await doi(async () => { const q = (await T(m.p)).concat(await T(p2)); return q.length >= 3 && q.some((r) => r.dang) ? 1 : null; }, 40000); cham = 14000; await m.p.evaluate(() => { const e = document.querySelector('[data-mqal="go"], [data-mqa="enter"]'); if (e) e.click(); }); await ngu(1500);
+    k = (await T(m.p)).concat(await T(p2), await T(p3)); const n0 = k.length; ok(!k.some((r) => r.dang), 'Chuông: bấm Vào phòng là tắt tiếng đang đọc ở mọi tab', k); ok(!(await p2.$('.mq-alert')), 'Chuông: tab kia cũng đóng hộp báo');
+    await ngu(1000); cham = 1; const id = L[0].id; m.may.post({ action: 'mentor_hold', uid, id }); await ngu(4500); const n4 = (await T(p4)).length; ok(!(await T(p4)).some((r) => r.dang) && !(await p4.$('.mq-alert')), 'Chuông: máy thứ hai cũng im khi lượt đang được vào', await T(p4));
+    await ngu(5500); k = (await T(m.p)).concat(await T(p2), await T(p3)); ok(k.length === n0 && (await T(p4)).length === n4, 'Chuông: đang vào phòng thì không kêu thêm tiếng nào', [n0, k.length, n4, (await T(p4)).length]);
+    await m.p.evaluate(() => window.App.mq.engage('')); ok(await doi(async () => { const e = m.may.post({ action: 'mentor_admin', key: KEY }).state.list.find((x) => x.id === id); if (!e || e.status !== 'call') return 'hết lượt gọi'; return (await T(m.p)).concat(await T(p2)).length > k.length - (await T(p3)).length ? 'kêu' : null; }, 22000), 'Chuông: vào phòng lỗi thì nhắc lại');
+    ok(!m.loi.length, 'Chuông: không lỗi JavaScript', m.loi); clearInterval(nhip); await c2.close(); await m.c.close(); };
   const khoa = async () => { /* 7. mentor.gs: hỏi thử và xem hàng chờ không chờ khóa ghi */
     const may = require('./may-chu-gia')(), uid = 'a'.repeat(32); may.post({ action: 'mentor_admin', key: KEY, live: 'p1', cid: 'x1', by: 'M' }); may.moKhoa(false);
     const g = may.post({ action: 'mentor_ping' }), s = may.post({ action: 'mentor_state', uid }), j = may.post({ action: 'mentor_join', uid, name: 'A', text: 'x' }); ok(g.ok && g.zoom && s.ok && s.live.join() === 'p1' && s.lj.ok, 'Khóa đang bận: ping, xem hàng chờ vẫn trả lời ngay', [g, s]); ok(j.error === 'busy', 'Khóa đang bận: việc phải ghi vẫn chờ khóa', j); };
   const chay = async (f, t) => { try { await f(); } catch (e) { ok(false, t + ': ' + e.message.split('\n')[0]); } };
   await Promise.all([chay(cham, 'cham'), chay(dut, 'dut'), chay(som, 'som')]);
-  await Promise.all([chay(bu, 'bu'), chay(cu, 'cu'), chay(() => thuTu({ width: 1280, height: 900 }, 'may-tinh'), 'may-tinh'), chay(() => thuTu({ width: 390, height: 844 }, 'dien-thoai'), 'dien-thoai'), chay(mcu, 'mcu')]); await chay(khoa, 'khoa');
+  await Promise.all([chay(bu, 'bu'), chay(cu, 'cu'), chay(() => thuTu({ width: 1280, height: 900 }, 'may-tinh'), 'may-tinh'), chay(() => thuTu({ width: 390, height: 844 }, 'dien-thoai'), 'dien-thoai'), chay(mcu, 'mcu')]); await chay(khoa, 'khoa'); await chay(chuong, 'chuong');
   await b.close(); console.log(hong ? hong + ' lỗi' : 'Đạt hết'); process.exit(hong ? 1 : 0);
 })();
