@@ -263,7 +263,7 @@
       if (e.status === 'call' && now - e.callAt >= callMs) {
         ch = true;
         if (e.calls >= maxCalls) { e.status = 'skip'; e.endAt = now; e.endWhy = 'nocall'; }
-        else { e.calls += 1; e.callAt = now; }
+        else { e.calls += 1; e.callAt = now; e.ackAt = 0; }
       }
       if (e.status === 'call' && e.fake && now - e.callAt > 4000) { e.status = 'in'; e.inAt = now; ch = true; }
       if (e.status === 'in' && now - e.inAt >= T) { finish(d, e, 'time'); ch = true; }
@@ -319,7 +319,7 @@
       while (e.status === 'call' && e.callAt && now - e.callAt >= callMs) {
       /* Giờ gọi kế tiếp tính từ giờ gọi trước (không lấy giờ hiện tại): phản hồi cũ của máy chủ đến sau vẫn ra đúng cùng kết quả, đồng hồ không chạy lại từ đầu */
       const k = e.id + ':' + (e.calls || 1);
-      if ((e.calls || 1) >= maxCalls) { e.status = 'skip'; e.endAt = e.callAt + callMs; e.endWhy = 'nocall'; } else { e.calls = (e.calls || 1) + 1; e.callAt += callMs; if (PINC[e.id + ':' + e.calls] == null) PINC[e.id + ':' + e.calls] = e.callAt; }
+      if ((e.calls || 1) >= maxCalls) { e.status = 'skip'; e.endAt = e.callAt + callMs; e.endWhy = 'nocall'; } else { e.calls = (e.calls || 1) + 1; e.callAt += callMs; e.ackAt = 0; if (PINC[e.id + ':' + e.calls] == null) PINC[e.id + ':' + e.calls] = e.callAt; }
       e._opt = 1; if (!OPT[k]) { OPT[k] = 1; RS.want = true; setTimeout(() => poll(true), 0); }
       }
     });
