@@ -4933,9 +4933,12 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .tip-i{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;margin:-12px 0 -12px -6px;padding:0;border:0;border-radius:50%;background:none;color:var(--mute);cursor:pointer;vertical-align:middle}
 @media (hover:hover){.tip-i:hover{color:var(--ink);background:var(--soft)}}
 .gl-q h3 .tip-i{align-self:center}
+.sh-optw{position:relative}.sh-optw>.sh-opt{padding-right:52px}.sh-optw>.tip-i{position:absolute;right:4px;top:50%;margin:-22px 0 0}
+@media (max-width:560px){.sh-optw>.sh-opt{display:grid;grid-template-columns:auto 1fr;gap:4px 12px}.sh-optw .sh-opt>input{grid-row:1/3;align-self:center}.sh-optw .sh-price{grid-column:2;text-align:left}.sh-optw .sh-price s.co-was{display:inline;margin:0 6px 0 0}}
+.tip-l>p{margin:0;color:var(--ink2)}
 .sh-segi{display:flex;align-items:center;gap:6px}.sh-segi .sh-seg{align-self:center}.sh-segi .tip-i{margin:0}
 .dlg.dlg-tip,.dlg-tip :is(h2,h3,p,li){text-align:left}.dlg-tip h2{align-self:stretch;padding-right:32px}.tip-l{display:flex;flex-direction:column;gap:16px}.tip-l h3{margin:0 0 4px;font-size:16px;font-weight:600}
-.tip-l ul{margin:0;padding-left:18px;font-size:15px;line-height:1.55;color:var(--ink2)}.tip-l li+li{margin-top:4px}.dlg-tip>p{font-size:14px}
+.tip-l ul{margin:0;padding-left:18px;font-size:15px;line-height:1.55;color:var(--ink2)}.tip-l li+li{margin-top:4px}.dlg-tip>p{font-size:14px}.dlg-tip :is(.tip-l,.tip-l+p){align-self:stretch;width:100%}
 
 @media (max-width:430px){[data-tour-at="lesson-notes"]:has(.l-wrong) .l-notes{min-width:44px;min-height:44px}[data-tour-at="lesson-notes"]:has(.l-wrong) .l-notes>span{display:none}} /* có cả hai nút thì chỉ để biểu tượng, nhường chỗ cho tên phần (vòng chấm 6) */
 .gx-oroute .gx-oout{scroll-margin-top:calc(var(--dinh,64px) + 12px)}
