@@ -1659,10 +1659,11 @@
   /* Số đỏ trên menu tự cập nhật ở mọi trang của Cổng Mentor (dữ liệu vẫn được hỏi máy chủ mỗi giây), không chỉ khi đang mở Điều hành buổi */
   if (PORTAL && A.mq) { let mpNavLast = ''; const f = () => { if (!ME) return; const x = mpNavN(), k = x.n + '|' + x.t; if (k !== mpNavLast) { mpNavLast = k; navRedraw(); } }; A.mq.onSync(f); setInterval(f, 2000); }
   if (PORTAL && A.mq) A.mq.onLocked = () => { if (!ME || ME.demo) return; try { A.mq.zoom.leave(); } catch (e) { /* bỏ qua */ } if (mqZ.el) mqZ.el.remove(); mqZ = { st: '' }; mqHostRoom = ''; mqShiftClear(); localStorage.removeItem(A.mq.AKEY); ME = null; MEERR = A.mq.tx('mpTokLocked'); render(); };
+  let mpFail = 0; /* mất mạng: 5 giây mới thử lại một lần. Trước đây vẽ xong lại gọi, gọi hỏng lại vẽ, vài trăm lần mỗi giây */
   const mpLoad = (force) => {
     if (ME && ME.demo && !mpDemo() && !mpWait()) { ME = null; mpAt = 0; } /* máy chủ vừa trả lời: bỏ tài khoản mẫu */
     if (mpBusy || (!force && Date.now() - mpAt < 60000 && ME)) return false;
-    if (mpWait()) return false;
+    if (mpWait() || (!force && Date.now() - mpFail < 5000)) return false;
     /* Bản demo (chưa nối máy chủ): cũng qua thẻ nhập token như thật (anh 18/12/2026), nhận token dùng thử đặt ở admin › Tài khoản Mentor trên máy này */
     if (mpDemo()) { const k = localStorage.getItem(A.mq.AKEY); if (!ME && k) { if (mpTok() && k === mpTok()) { ME = DEMO_ME; if (!localStorage.getItem(A.mq.BYK)) localStorage.setItem(A.mq.BYK, ME.name); } else { localStorage.removeItem(A.mq.AKEY); MEERR = A.mq.tx('mpTokBad'); } } return false; }
     if (!localStorage.getItem(A.mq.AKEY)) return false;
@@ -1671,7 +1672,7 @@
       mpBusy = false; mpAt = Date.now();
       if (r && r.ok && r.me) { ME = r.me; MESTAT = r.stats || null; MEISS = r.issues || []; MEERR = ''; localStorage.setItem(A.mq.BYK, ME.name); }
       else if (r && r.error === 'key') { localStorage.removeItem(A.mq.AKEY); mqDkClear(); ME = null; MEERR = A.mq.tx('mpTokBad'); }
-      else if (!ME) MEERR = 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi thử lại.';
+      else if (!ME) { const cu = MEERR; MEERR = 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'; mpFail = Date.now(); setTimeout(() => mpLoad(), 5100); if (cu === MEERR && root.querySelector('#mp-code')) return; }
       const was = document.querySelector('.mp-login, .mp-boot'); render(); if (was && ME && A.tourCheck) setTimeout(A.tourCheck, 200); /* vừa đăng nhập: chạy tour lần đầu */
     });
   };

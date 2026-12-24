@@ -680,4 +680,5 @@ Nút trong dải báo dùng đúng `.btn.btn-sm` kèm kiểu màu có thật (`b
 - Chữ vẫn gãy sau đó là do **ô quá hẹp**: sửa bố cục (bớt cột, đưa nút xuống dòng), không thu chữ.
 - Mã nào đọc chữ từ trang rồi so sánh thì qua `A.ngat.bo(chữ)`, hoặc dùng `\s` thay dấu cách trong biểu thức. Bài kiểm có đọc chữ thì lấy `chromium` từ `scripts/chu-thuong.js`.
 - `scripts/ngat-dong-test.js` đo mọi màn ở 5 cỡ; web: `scripts/kiem-tra-ngat-dong.js`. Chỗ cố ý để thì ghi vào `BO_QUA` kèm lý do.
+- **Từ ghép ở câu ngắn đi cùng nhau** (tiêu đề, nút, dòng phụ tới 120 chữ cái): "một / học viên thật", không "học / viên". Danh sách từ ở `GHEP` trong `ngat-dong.js`, thiếu thì thêm vào đó. Đoạn văn dài thì ngắt giữa từ là bình thường.
 - **Giữ cụm mà tốn thêm một dòng thì thôi giữ:** "Học Bài 4, phần 3 đến / 11: The waiting game" (2 dòng) hơn 3 dòng thừa chỗ. `ngat-dong.js` tự đo; bài kiểm báo "thêm dòng".
