@@ -287,13 +287,12 @@
         ], 'Sau khi bạn chuyển khoản, trung tâm kiểm tra và xác nhận đơn, rồi khóa học tự mở trong tài khoản của bạn.', '#/thanh-toan/vstep-a2'),
 
       P(H, 'Đăng ký thi và hỗ trợ', 'dang-ky-thi', 'Đăng ký thi VSTEP, APTIS',
-        'Bạn điền hồ sơ một lần, nhắn Zalo để trung tâm đăng ký giúp, rồi theo dõi từng bước ở đây.', [
-          I('Đăng ký kỳ thi mới', 'Hồ sơ có 4 bước là chọn kỳ thi, chọn đơn vị và ngày, điền thông tin và xem lại.', '1|text:Đăng ký kỳ thi mới'),
-          I('Hồ sơ của bạn', 'Kỳ thi, đơn vị, ngày thi và trạng thái hiện tại.', '1|text:Hồ sơ của bạn'),
-          I('Các bước xử lý', 'Đã nhận hồ sơ, Đang đăng ký, Đã đăng ký thành công, Nhắc ngày thi, Đang chờ điểm, Đã có điểm, Đã nhận bằng.', '1|text:Đã nhận hồ sơ'),
-          I('Lời nhắn của trung tâm', 'Ở đây ghi việc trung tâm đã làm và việc bạn cần bổ sung.', '1|text:Trung tâm nhắn'),
-          I('Chọn kỳ thi', 'Bước 1: VSTEP hoặc APTIS, kèm lệ phí và cách thi.', '2|text:Bạn muốn đăng ký kỳ thi nào')
-        ], 'Lịch thi do từng đơn vị công bố. Nếu hồ sơ thiếu giấy tờ, trung tâm sẽ báo Cần bổ sung.', '#/dang-ky-thi'),
+        'Bạn gửi thông tin và tuần muốn thi, trung tâm tìm lịch rồi liên hệ lại.', [
+          I('Gửi đăng ký thi', 'Có 3 bước là chọn kỳ thi và tuần, điền thông tin, xem lại.', '1|text:Gửi đăng ký thi'),
+          I('Đăng ký của bạn', 'Kỳ thi, tuần muốn thi hoặc ngày thi đã chốt, và đang tới bước nào.', '1|text:Đăng ký của bạn'),
+          I('Lời nhắn của trung tâm', 'Ở đây ghi việc trung tâm cần bạn biết hoặc bổ sung.', '1|text:Trung tâm nhắn'),
+          I('Chọn kỳ thi, tuần', 'Chưa rõ nên thi lúc nào thì chọn Chưa rõ, nhờ tư vấn.', '2|text:Bạn thi gì')
+        ], 'Trung tâm tìm được lịch thì app báo ở Trang chủ. Bạn bấm Đồng ý lịch này thì trung tâm mới đăng ký thi.', '#/dang-ky-thi'),
       P(H, 'Đăng ký thi và hỗ trợ', 'hoi-tutor', 'Hỏi bé và báo lỗi nội dung',
         'Bấm bé ở góc dưới để hỏi về khóa học, học phí, hạn gói hay cách dùng app. Bé trả lời tự động từ thông tin của trung tâm; câu nào không chắc, bé chuyển bạn qua tư vấn viên hoặc Mentor.', [
           I('Câu gợi ý', 'Bấm một câu là có câu trả lời ngay. Gợi ý đổi theo trang bạn đang xem.', 'css:.as-chips'),
@@ -315,7 +314,7 @@
           I('Đang chờ xử lý', 'Gồm học viên đang chờ Mentor, đơn chưa xác nhận tiền, sự cố, phản ánh, yêu cầu tư vấn và hồ sơ thi. Bạn bấm một dòng để tới đúng chỗ.', 'dash-todo'),
           I('Menu các mục', 'Các mục được xếp theo việc bạn hay làm, từ Hôm nay, Việc cần xử lý, Nội dung học cho tới Bán hàng, Mentor và Cài đặt. Mỗi khóa, mỗi module có một trang riêng. Chấm màu cạnh tên nghĩa là mục đó có thay đổi chưa xuất bản.', 'nav'),
           I('Hướng dẫn', 'Nhóm Hướng dẫn học viên có Tour học viên và Mẹo lần đầu, là những gì học viên thấy trong app. Nhóm Hướng dẫn nhân sự có Hướng dẫn sử dụng, Tour quản trị & Mentor và Sổ tay bằng ảnh bạn đang đọc. Muốn xem hướng dẫn của trang đang mở, bạn bấm nút dấu hỏi trên thanh trên cùng.', 'help'),
-          I('Việc cần xử lý', 'Ở đây có đơn chuyển khoản, bài học viên nộp, yêu cầu tư vấn, phản ánh của học viên, hồ sơ đăng ký thi, sự cố Mentor báo và câu học viên hay vấp. Số đỏ là số việc mới chưa xử lý.', 'm-consults'),
+          I('Việc cần xử lý', 'Ở đây có đơn chuyển khoản, bài học viên nộp, yêu cầu tư vấn, phản ánh của học viên, đăng ký thi, sự cố Mentor báo và câu học viên hay vấp. Số đỏ là số việc mới chưa xử lý.', 'm-consults'),
           I('Tìm nhanh', 'Bạn gõ tên hoặc số điện thoại học viên, mã đơn, một câu hay tên đề để tới thẳng chỗ đó.', 'search'),
           I('Xem trước bản nháp', 'Bạn bật ô này rồi bấm Mở app để xem đúng bản đang sửa.', 'preview'),
           I('Mở app', 'Mở app học viên ở thẻ mới.', 'openapp'),
@@ -429,17 +428,12 @@
           I('Bảng phản ánh', 'Mỗi dòng ghi chỗ học viên gặp lỗi và lời mô tả. Nút Sửa câu này mở đúng câu đó trong trình soạn.', 'rp-table'),
           I('Đổi trạng thái', 'Sửa xong, bạn chọn Đã sửa, hoặc bấm Đã sửa ở lời phản ánh ghim đầu trình soạn. Trạng thái dùng chung cho mọi máy quản trị. Nếu phản ánh không đúng, bạn chọn Bỏ qua.', 'css:.qtr-tbl select, td select')
         ], 'Nhớ xuất bản để học viên thấy bản đã sửa.', '#/phan-anh'),
-      P(Q, 'Học viên và kỳ thi', 'ho-so-thi', 'Xử lý hồ sơ đăng ký thi',
-        'Khi học viên nhắn Zalo nhờ đăng ký thi (menu có số đỏ).', [
-          I('Hồ sơ theo trạng thái', 'Mục Đang xử lý có mọi hồ sơ chưa xong. Bạn đổi trạng thái ngay trên dòng hoặc bấm Mở hồ sơ.', 'er-filter'),
-          I('Lịch thi, đơn vị tổ chức', 'Học viên chọn đợt thi từ danh sách này.', 'er-links'),
-          I('Mở hồ sơ', 'Bạn xem đủ thông tin và ảnh giấy tờ, cập nhật trạng thái và ghi lời nhắn cho học viên.', 'text:Mở hồ sơ')
-        ], 'Bạn chuyển trạng thái lần lượt theo thứ tự Đã nhận hồ sơ, Đang đăng ký, Đã đăng ký thành công, Nhắc ngày thi, Đang chờ điểm, Đã có điểm, Đã nhận bằng. Nếu thiếu giấy tờ, bạn chọn Cần bổ sung.', '#/ho-so-thi'),
-      P(Q, 'Học viên và kỳ thi', 'lich-thi', 'Cập nhật lịch thi và đơn vị tổ chức',
-        'Khi đơn vị tổ chức công bố đợt thi mới hoặc đổi lệ phí.', [
-          I('Các đợt thi', 'Ngày dạng năm-tháng-ngày. Đợt đã qua ngày thi tự ẩn với học viên.', 'ed-row'),
-          I('Thêm đợt thi', 'Chọn đơn vị, ngày thi, hạn nộp nếu có.', 'ed-add')
-        ], 'Lệ phí, địa chỉ, giấy tờ cần có sửa ở Đơn vị tổ chức thi, nhớ cập nhật Ngày cập nhật.', '#/lich-thi'),
+      P(Q, 'Học viên và kỳ thi', 'ho-so-thi', 'Xử lý đăng ký thi',
+        'Khi học viên gửi thông tin thi (menu có số đỏ).', [
+          I('Đăng ký theo trạng thái', 'Mục Đang xử lý có mọi đăng ký chưa xong, đăng ký gấp nằm trên cùng.', 'er-filter'),
+          I('Đơn vị tổ chức thi', 'Danh bạ có link lịch thi của từng nơi để bạn tra. Học viên không thấy.', 'er-links'),
+          I('Mở', 'Bạn xem thông tin, gọi hoặc nhắn Zalo, rồi ghi nơi thi, ngày thi và lời nhắn cho học viên.', 'css:[data-pgl=examregs] td.act')
+        ], 'Tìm được lịch thì chọn Chờ học viên chốt lịch. Học viên bấm đồng ý trong app thì bạn đăng ký với đơn vị thi rồi chuyển sang Đã đăng ký thi. Cần học viên sửa thông tin thì chọn Cần bổ sung.', '#/ho-so-thi'),
       P(Q, 'Học viên và kỳ thi', 'mentor-dang-truc', 'Mentor đang trực: theo dõi, mời ra và khóa',
         'Bạn dùng trang này để theo dõi các phòng trong ca trực. Mentor tự gặp học viên ở Cổng Mentor.', [
           I('Máy chủ và Zoom', 'Phần này tự mở khi chưa nối máy chủ, sai mật khẩu hoặc mất mạng. Bạn nhập mật khẩu máy chủ một lần trên máy này. Nếu một phòng chưa có Zoom, bạn bấm Nối phòng Zoom.', 'mq-server'),

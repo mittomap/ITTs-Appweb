@@ -6,6 +6,7 @@ const base = process.argv[2] || (() => { try { return execSync('git merge-base H
 const files = execSync(`git diff --name-only ${base}`, { encoding: 'utf8' }).split('\n').concat(execSync('git ls-files -o --exclude-standard', { encoding: 'utf8' }).split('\n')).filter(Boolean)
   .filter((f) => !/^(dist\/|index\.html$|mentor\.html$|version\.json$|huong-dan\/|src\/js\/data\/guidebook-shots\.js$)/.test(f));
 const RULES = [
+  [/examreg|thi\.gs$/, 'Đăng ký thi: node scripts/dang-ky-thi-test.js; đổi thông tin thu thập, thời gian giữ thì sửa chính sách bảo mật trên web (src/noi-dung.json mục s3); docs/luong/dang-ky-thi.md'],
   [/^src\/js\/views\/|^src\/css\/app\.css$|^src\/js\/(app|util|tour|bubble|buddy|tutor)\.js$/, 'Giao diện học viên: tour (data-tour-at, A.TOUR), mẹo lần đầu, Sổ tay ảnh chụp lại, ảnh máy tính + điện thoại, người duyệt độc lập, mọi loại học viên; mục "Web giới thiệu" (ảnh, chữ, clip minh họa quay lại bằng record-clips.js bên repo web)'],
   [/^src\/admin\//, 'Admin / Cổng Mentor: tour quản trị, Hướng dẫn sử dụng, Sổ tay ảnh admin, nháp cũ mở được, đăng artifact admin'],
   [/assist|hoi\.gs$|^src\/js\/data\/(settings|goal|courses|guidebook)\.js$/, 'Trợ lý bé đọc dữ liệu này: node scripts/assist-test.js (trả lời sai = 0), assist-nut-test.js (nút mở đúng kỳ thi); docs/luong/tro-ly-be.md'],

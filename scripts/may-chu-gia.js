@@ -1,4 +1,4 @@
-/* Máy chủ giả dùng chung cho bộ kiểm giao diện: mọi file .gs THẬT (mentor, afi, bai, order, hoi) chạy trong Node (vm, giả Sheet), không gọi máy chủ thật.
+/* Máy chủ giả dùng chung cho bộ kiểm giao diện: mọi file .gs THẬT (mentor, afi, bai, order, hoi, tk, thi) chạy trong Node (vm, giả Sheet), không gọi máy chủ thật.
    const may = require('./may-chu-gia')(); may.post({ action: 'mentor_me', key: 'mentor-12345' }); await may.noi(context) (chặn script.google.com của mọi trang trong context rồi trả lời thay). */
 const fs = require('fs'), vm = require('vm'), crypto = require('crypto'), path = require('path');
 module.exports = (them = {}) => {
@@ -19,12 +19,12 @@ module.exports = (them = {}) => {
       base64EncodeWebSafe: (s) => Buffer.from(s).toString('base64').replace(/\+/g, '-').replace(/\//g, '_'), base64Encode: (s) => Buffer.from(s).toString('base64'),
       computeHmacSha256Signature: (v, k) => byte(crypto.createHmac('sha256', k).update(v).digest()), computeDigest: (a, v) => byte(crypto.createHash('sha256').update(v).digest()) },
     UrlFetchApp: { fetch() { throw new Error('không gọi mạng'); } } };
-  vm.createContext(sb); ['mentor.gs', 'afi.gs', 'bai.gs', 'order.gs', 'hoi.gs', 'tk.gs'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(__dirname, 'apps-script', f), 'utf8'), sb));
+  vm.createContext(sb); ['mentor.gs', 'afi.gs', 'bai.gs', 'order.gs', 'hoi.gs', 'tk.gs', 'thi.gs'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(__dirname, 'apps-script', f), 'utf8'), sb));
   const gas = (p) => { try { const cam = require('./ten-cam.js')(p); if (cam) throw new Error('Google từ chối tên trường ' + cam); return sb.mentorRoute({ parameter: p }).s; } catch (e) { return JSON.stringify({ ok: false, error: String(e.message) }); } };
   /* Có sẵn một Mentor: token dùng thử mentor-12345 vào được cổng */
   gas({ action: 'mentor_teamset', key: KEY, team: JSON.stringify([{ id: 'm1', name: 'Mentor Thử', on: true, rooms: [], shifts: [] }]), codes: JSON.stringify({ m1: 'MT-THU-TEST-0001' }) });
   let cid = ''; const web = require('./web-tai-tro-gia')(); /* mã tài trợ nằm ở máy chủ web: may.web */
-  return { KEY, web, sheets, moKhoa: (v) => { khoa = v; }, datGio: (D) => { sb.Date = D; } /* dong-vai.js: dời ngày giờ của máy chủ */, cid: () => cid /* máy đang trực: để bộ kiểm báo hộ là Mentor đã ở trong Zoom */, post: (o) => { const q = {}; Object.keys(o).forEach((k) => { q[k] = typeof o[k] === 'object' ? JSON.stringify(o[k]) : String(o[k]); }); return JSON.parse(gas(q)); },
+  return { KEY, web, sheets, quenTam: () => Object.keys(cache).forEach((k) => delete cache[k]) /* như bộ nhớ tạm của Google hết hạn */, moKhoa: (v) => { khoa = v; }, datGio: (D) => { sb.Date = D; } /* dong-vai.js: dời ngày giờ của máy chủ */, cid: () => cid /* máy đang trực: để bộ kiểm báo hộ là Mentor đã ở trong Zoom */, post: (o) => { const q = {}; Object.keys(o).forEach((k) => { q[k] = typeof o[k] === 'object' ? JSON.stringify(o[k]) : String(o[k]); }); return JSON.parse(gas(q)); },
     noi: async (c) => { await web.noi(c); await c.addInitScript(() => { window.ITTS_TK_THU = 1; }); /* cho js/dong-bo.js chạy với máy chủ giả */ return c.route(/script\.google\.com|googleusercontent/, (r) => { const q = r.request(), p = Object.fromEntries(new URLSearchParams(new URL(q.url()).search)); Object.assign(p, Object.fromEntries(new URLSearchParams(q.postData() || ''))); if (p.live && p.cid) cid = p.cid;
       r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: gas(p) }).catch(() => {}); }); } };
 };
