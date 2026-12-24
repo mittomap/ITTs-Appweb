@@ -17,6 +17,10 @@ let fail = 0; const ok = (t, c, x) => { if (!c) fail++; console.log((c ? 'OK  ' 
   ok('ảnh tự chụp không có nhãn', !(await dem('#/khoa-hoc/vstep-b2')).length);
   let L = await dem('#/khoa-hoc/vstep-b2', 1); ok('chặng lẫn nguồn ghi đủ hai nhãn kèm số bài', L.some((x) => /^OLMS \d+$/.test(x)) && L.some((x) => /^Demo \d+$/.test(x)), L);
   const h = await p.evaluate(() => { const A = App, c = A.findCourse('vstep-b2'), r = []; A.RULES.nguonOn = false; r.push(A.nguonChang(c)); A.RULES.nguonOn = true; A.RULES.selling = true; r.push(A.nguonChang(c)); A.RULES.selling = false; return r; }); ok('tắt công tắc hoặc bán thật: không còn nhãn', h.join('') === '', h);
+  /* Sửa một bài trong admin (bản nháp, bản xuất bản) thì bài đó về Demo, bài khác giữ nguyên */
+  await p.evaluate(() => { const A = App, L = JSON.parse(JSON.stringify(A.sessionsOf('vstep-b2'))); L[0].title = 'Tên sửa tay'; localStorage.setItem('itts-admin-draft', JSON.stringify(A.draftPack({ COURSE_SESSIONS: { 'vstep-b2': L } }))); });
+  await dem('#/khoa-hoc/vstep-b2', 1); const t = await p.evaluate(() => { const r = [App.sessionsOf('vstep-b2')[0].title, App.laOlms('vstep-b2', 1), App.laOlms('vstep-b2', 2)]; localStorage.removeItem('itts-admin-draft'); return r; });
+  ok('bài sửa tay trong admin về Demo, bài khác vẫn OLMS', t[0] === 'Tên sửa tay' && t[1] === false && t[2] === true, t);
   L = await dem('#/thi-thu', 1); ok('đề thi thử tự soạn: nhãn Demo', L.length && L.every((x) => x === 'Demo'), L.slice(0, 5));
   await b.close(); console.log(fail ? fail + ' lỗi' : 'all passed'); process.exit(fail ? 1 : 0);
 })();

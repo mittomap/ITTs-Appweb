@@ -136,13 +136,13 @@ function merge({ gen, repo, moc, fixed, err, nguon: nguon0 }) {
   if (deMoi.length) cur.forEach((t) => { if (!gen.P.some((x) => x.id === t.id)) giu.push(`Đề luyện “${t.title}”: không còn trên OLMS, app vẫn giữ`); });
   /* Tên bài học luôn theo đúng tên buổi trên OLMS (anh dặn 24/12/2026: để tên tự đặt thì nhìn hai bên tưởng hai khóa khác nhau). Buổi app tự soạn, OLMS chưa có thì giữ tên của app.
      Đồng thời xếp nhãn OLMS / Demo (src/js/nguon.js): bài chỉ được nhãn OLMS khi đủ phần, đúng thứ tự, cùng tên và từng phần đúng là bản dựng từ nội dung OLMS lúc này; lệch hay chưa so được thì là Demo */
-  const nguon = { bai: { ...((nguon0 || {}).bai || {}) }, de: ((nguon0 || {}).de || []).slice() }, lech = [];
+  const nguon = { bai: {}, de: [] }, lech = Object.keys((nguon0 || {}).bai || {}).filter((c) => !G[c]).map((c) => `${c}: lần này không thấy khóa trên OLMS`); /* khóa, đề lần này không so được thì về Demo */
   Object.keys(G).forEach((c) => {
     const L = out.repo[c]; if (!L) return; let n = 0; nguon.bai[c] = [];
     G[c].forEach((g) => {
       const i = L.findIndex((s) => s.no === g.no), ids = N.buoi[c + '/' + g.no] || []; if (i < 0 || L[i].src !== 'olms') return;
       if (g._ten && (L[i].title !== g._ten || L[i].sub)) { L[i] = { ...L[i], title: g._ten, sub: '' }; const cu = (repo.R[c] || []).find((s) => s.no === g.no) || {}; if (cu.title !== g._ten || cu.sub) n++; }
-      const s = L[i], ly = g._an ? `tài khoản không thấy ${g._an} bài` : ids.join() !== g.parts.filter((p) => !(N.bai[p._id] || {}).giu).map((p) => p._id).join() ? 'thiếu, thừa hoặc khác thứ tự phần' : '';
+      const s = L[i], ly = g._thay ? 'app thay tranh OLMS chưa có bằng hình khác' : g._an ? `tài khoản không thấy ${g._an} bài` : ids.join() !== g.parts.filter((p) => !(N.bai[p._id] || {}).giu).map((p) => p._id).join() ? 'thiếu, thừa hoặc khác thứ tự phần' : '';
       /* sửa tay trong app rồi cũng thành luật ở sua.js: bản dựng lại trùng hệt bản trong app thì coi như chưa sửa tay, lần OLMS đổi sau lại tự cập nhật */
       if (!ly) g.parts.forEach((p) => { const m = N.bai[p._id], r = s.parts[ids.indexOf(p._id)]; if (m && !m.giu && !p._hong && r && m.raw === p._raw && hash(r) !== m.out && hash(r) === hash(check(p, '', 1))) m.out = hash(r); });
       const x = ly || g.parts.map((p) => { const m = N.bai[p._id], r = s.parts[ids.indexOf(p._id)]; return p._hong ? name(p) + ': có dạng câu app chưa đọc được' : m && m.giu ? '' : !m || m.raw !== p._raw ? name(p) + ': OLMS đã đổi, app chưa theo' : !r || hash(r) !== m.out ? name(p) + ': app đã sửa tay' : ''; }).find(Boolean);

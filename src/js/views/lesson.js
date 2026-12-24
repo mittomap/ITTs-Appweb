@@ -348,7 +348,7 @@
         const duHinh = q.items.every((w) => (w[3] && !A.picBad(w[3])) || A.wordArt(w[0]).own);
         return `<div class="q-body">${q.note ? `<div class="note"><b>${esc(UT('lsNote', 'Lưu ý'))}</b><p class="pl">${esc(q.note)}</p></div>` : ''}<div class="flash">${q.items.map((w, i) => {
           const on = G.flipped.includes(i) && !(G.up || []).includes(i), pic = w[3] && !A.picBad(w[3]) ? w[3] : '', art = A.wordArt(w[0], 'Bài ' + S.no);
-          return `<button class="fc fc-art${pic ? ' fc-img' : duHinh ? '' : ' fc-topic fc-chu'}${on ? ' on' : ''}" ${A.cardBg(art)} data-flip="${i}" aria-pressed="${on}"><em class="fc-pic" aria-hidden="true">${pic ? `<img src="${esc(pic)}" alt="" loading="lazy">` : art.pic}</em><b>${esc(w[0])}</b>${w[4] ? `<small class="fc-ipa">${esc(w[4]).split(' ').map((x) => `<bdi class="r-ipa">${x}</bdi>`).join(' ')}</small>` : ''}${w[2] ? `<i>${hl(w[2], w[0])}</i>` : ''}<span>${on ? esc(w[1]) : 'Xem nghĩa'}</span></button>`;
+          return `<button class="fc fc-art${duHinh && pic ? ' fc-img' : duHinh ? '' : ' fc-topic fc-chu'}${on ? ' on' : ''}" ${A.cardBg(art)} data-flip="${i}" aria-pressed="${on}"><em class="fc-pic" aria-hidden="true">${duHinh && pic ? `<img src="${esc(pic)}" alt="" loading="lazy">` : art.pic}</em><b>${esc(w[0])}</b>${w[4] ? `<small class="fc-ipa">${esc(w[4]).split(' ').map((x) => `<bdi class="r-ipa">${x}</bdi>`).join(' ')}</small>` : ''}${w[2] ? `<i>${hl(w[2], w[0])}</i>` : ''}<span>${on ? esc(w[1]) : 'Xem nghĩa'}</span></button>`;
         }).join('')}</div></div>`;
       }
       if (q.kind === 'order') {

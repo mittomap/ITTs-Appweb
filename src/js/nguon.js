@@ -8,11 +8,13 @@
   A.nguonOn = () => (A.RULES || {}).nguonOn !== false && !(A.selling && A.selling()) && (!navigator.webdriver || thuNhan());
   const tag = (olms, n) => `<span class="tag ng-tag ${olms ? 't-blu' : 't-amb'}">${A.esc(A.uiTx(olms ? 'ngOlms' : 'ngDemo'))}${n ? ' ' + n : ''}</span>`;
   const laBai = (cid, no) => ((N().bai || {})[cid] || []).includes(+no);
-  A.laOlms = (cid, no) => laBai(cid, no);
+  /* Bài sửa trong admin (kể cả đổi thứ tự, đổi số bài) thì không còn chắc giống OLMS nữa: về Demo */
+  const la = (cid, s) => laBai(cid, s.no) && !(A.baiSuaTay && A.baiSuaTay(cid, s));
+  A.laOlms = (cid, no) => { const s = A.sessionsOf(cid).find((x) => x.no === +no); return !!s && la(cid, s); };
   /* Một bài học: s có no; cid là mã chặng */
-  A.nguonBai = (cid, s) => (A.nguonOn() ? tag(laBai(cid, s.no)) : '');
+  A.nguonBai = (cid, s) => (A.nguonOn() ? tag(la(cid, s)) : '');
   /* Một chặng: một nhãn nếu mọi bài cùng nguồn, hai nhãn kèm số bài nếu lẫn */
-  A.nguonChang = (c) => { if (!A.nguonOn()) return ''; const L = A.sessionsOf(c.id); if (!L.length) return ''; const n = L.filter((s) => laBai(c.id, s.no)).length;
-    return n && n < L.length ? tag(1, n) + ' ' + tag(0, L.length - n) : tag(n); };
+  A.nguonChang = (c) => { if (!A.nguonOn()) return ''; const L = A.sessionsOf(c.id); if (!L.length) return ''; const n = L.filter((s) => la(c.id, s)).length;
+    return n && n < L.length ? `<span class="ng-hai">${tag(1, n)} ${tag(0, L.length - n)}</span>` : tag(n); };
   A.nguonDe = (id) => (A.nguonOn() ? tag((N().de || []).includes(id)) : '');
 })(window.App);
