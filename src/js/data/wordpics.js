@@ -10,6 +10,7 @@
     'balanced diet': '🥗', 'work out': '🏋️', 'stay up late': '🦉', 'stressed': '😣', 'recover': '🩹', 'symptom': '🤒',
     'tuition fee': '🧾', 'take notes': '✍️', 'revise': '📚', 'scholarship': '🏅', 'graduate': '🎓', 'online course': '💻',
     'pollution': '🏭', 'recycle': '♻️', 'renewable energy': '☀️', 'climate change': '🌡️', 'reduce waste': '🗑️', 'endangered': '🐼',
+    'angry': '😠', 'bored': '🥱', 'cold': '🥶', 'frightened': '😱', 'happy': '😄', 'hot': '🥵', 'hungry': '🍽️', 'sad': '😢', 'thirsty': '🥤', 'tired': '😴', 'worried': '😟',
     'device': '📱', 'download': '📥', 'social media': '💬', 'go online': '🌐', 'password': '🔑'
   };
   /* Chủ đề: hình đại diện + 2 màu nền (buổi học, chủ đề từ vựng, Luyện tập) */

@@ -198,7 +198,7 @@ module.exports = (R, log) => {
       const toW = (q, lead) => ({ kind: 'write', instr: 'Viết câu trả lời rồi so với bài mẫu.', prompt: [lead, q.p].filter(Boolean).join('\n'), min: 4, checks: ['Đủ ý, đúng ngữ pháp', 'Đã đọc lại chính tả'], sample: q.a + (q.ex ? '\n' + q.ex : '') });
       if (g.kind === 'open' && free(g)) return [toW(g, g.instr)];
       if (g.qs && isSet(g) && !g.audio && g.qs.some(free)) { const F = g.qs.filter(free), K = g.qs.filter((q) => !free(q)); return (K.length ? [{ ...g, qs: K }] : []).concat(F.map((q) => toW(q, g.p))); }
-      if (g.kind === 'ar' && viet(g.s)) return [{ kind: 'speak', instr: 'Nói to, rồi tự chấm theo tiêu chí.', q: [g.p, g.s].filter(Boolean).join('\n'), lim: 60, ...(g.audio ? { audio: g.audio } : {}), checks: ['Nói rõ, đủ âm cuối', 'Đã nghe lại bản ghi âm'], sample: '' }];
+      if (g.kind === 'ar' && viet(g.s)) return [{ kind: 'speak', instr: 'Nói to, rồi tự chấm theo tiêu chí.', q: [g.p, g.s].filter(Boolean).join('\n'), lim: 60, ...(g.audio ? { audio: g.audio } : {}), checks: (g.checks || []).length ? g.checks : ['Nói rõ, đủ âm cuối', 'Đã nghe lại bản ghi âm'], sample: '' }];
       return [g];
     });
   });
@@ -349,6 +349,13 @@ const SUA_DE = [
 /* trang không ghi lời dặn nhưng câu hỏi nằm trong đoạn nghe liền trước: khóa/buổi/phần/trang (đếm từ 0) */
 const NGHE_TIEP = ['vstep-b1/4/practice2/2', 'vstep-b1/5/listening/1', 'vstep-b1/7/listening/1', 'aptis-b1/1/practice7/1', 'aptis-b1/2/practice7/1'];
 const SUA_CHU = [
+  /* OLMS nhắc "tranh", "biển" mà không kèm hình: thêm hình ngay cạnh số để làm được câu */
+  ['aptis-a2/3', 'Tranh 2 {{1}} · Tranh 3 {{2}} · Tranh 4 {{3}} · Tranh 5 {{4}} · Tranh 6 {{5}} · Tranh 7 {{6}} · Tranh 8 {{7}} · Tranh 9 {{8}} · Tranh 10 {{9}} · Tranh 11 {{10}} · Tranh 12 {{11}}', '2. 😄 {{1}} · 3. 😠 {{2}} · 4. 🥶 {{3}} · 5. 🍽️ {{4}} · 6. 😟 {{5}} · 7. 😢 {{6}} · 8. 🥵 {{7}} · 9. 😱 {{8}} · 10. 🥤 {{9}} · 11. 🥱 {{10}} · 12. 😣 {{11}}'],
+  ['aptis-a2/3', 'Nối từ với tranh 1–12. Ví dụ mẫu: tranh 1 → tired.', 'Chọn từ đúng với mỗi hình. Ví dụ mẫu: 1. 😴 → tired.'],
+  ['aptis-a2/3', '2. {{1}} {{2}}\n3. {{3}} {{4}}\n4. a {{5}} {{6}}\n5. the {{7}} {{8}}\n6. {{9}} {{10}}', '2. 🍜 {{1}} {{2}}\n3. 🍵 {{3}} {{4}}\n4. 👗 a {{5}} {{6}}\n5. 🏘️ the {{7}} {{8}}\n6. ☕ {{9}} {{10}}'],
+  ['aptis-a2/3', 'để gọi tên mỗi tranh. Ví dụ mẫu: 1 → a red flag.', 'để gọi tên mỗi hình. Ví dụ mẫu: 1. 🚩 → a red flag.'],
+  ['aptis-a2/3', 'Biển 2 {{1}} · Biển 3 {{2}} · Biển 4 {{3}} · Biển 5 {{4}} · Biển 6 {{5}} · Biển 7 {{6}} · Biển 8 {{7}} · Biển 9 {{8}}', '2. 🚭 {{1}}\n3. 📵 {{2}}\n4. 🚫🏊 {{3}}\n5. 🚫🅿️ {{4}}\n6. ⚠️ {{5}}\n7. 🚶🟢 {{6}}\n8. 🚫🍔 {{7}}\n9. 🚫📷 {{8}}'],
+  ['aptis-a2/3', 'Ví dụ mẫu: 1 → Turn right.', 'Ví dụ mẫu: 1. ➡️ → Turn right.'],
   ['aptis-b2/4', 'Nghe lần 3 và trả lời câu hỏi', 'Nghe lại và trả lời câu hỏi'],
   ['vstep-a2/11', 'Câu hỏi cần trợ động từ (QuASI).', 'Câu hỏi cần trợ động từ: từ để hỏi + do / does + chủ ngữ + động từ.'],
   ['vstep-a2/13', 'Câu hỏi cần did (QuASI).', 'Câu hỏi cần did: từ để hỏi + did + chủ ngữ + động từ nguyên mẫu.'],

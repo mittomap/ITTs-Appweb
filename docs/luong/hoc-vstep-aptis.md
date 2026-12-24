@@ -59,6 +59,7 @@ Kỳ thi, khóa của một đề: `A.examOf`, `A.courseOfT` (`data/courses.js`)
 | Nội dung bài học khóa phụ `A.COURSE_SESSIONS[<mã>]` (tải sau ở bản đóng gói) | `sessions-vstep-{a2,b2}.js`, `sessions-aptis-{a2,b1,b1ft,b2}.js`. Khóa `vstep-b1ct`, `vstep-b2ct` (Cấp tốc) chưa có file nội dung bài học, chỉ có lộ trình trong `roadmap.js`. `vstep-ld` (Luyện đề) đã bỏ 17/12, `content.js` (`GONE`) tự lọc khỏi nháp cũ |
 | Đề luyện `A.PRACTICE` | `practice.js`, `practice2.js`, `practice-olms.js` (sinh từ OLMS), `extra.js`, `practice-aptis.js`; đề Tổng hợp (`skill: 'mixed'`, `blocks`): `practice-mix.js` |
 | Đề thi thử `A.MOCKS` | `mock1.js` … `mock5.js`, `mock-aptis.js` |
+| Nhãn OLMS / Demo cạnh chặng, bài, đề | `src/js/nguon.js`, danh sách `src/js/data/nguon.js` (máy ghi, không sửa tay); docs/06 |
 | Từ vựng | `vtopics.js` (Topic), `extra.js` (`VOCAB_TOPICS`), `wordpics.js` (hình flashcard) |
 
 `A.COURSES`, `A.SYLLABUS`, `A.PATHS`, `VSTEP_FORMAT`, `APTIS_FORMAT` dùng chung với trang bán: xem `luong/ban-khoa.md`.

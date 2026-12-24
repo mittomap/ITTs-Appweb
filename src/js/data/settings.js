@@ -17,6 +17,7 @@
     /* Tên học viên mẫu (anh 17/12/2026: "random theo mỗi máy"): mỗi trình duyệt bốc ngẫu nhiên một tên trong danh sách và giữ cố định trên máy đó (src/js/demo.js A.demoWho), để thử hàng chờ Mentor từ nhiều máy thấy nhiều học viên khác nhau. Bỏ khi chạy thật: docs/04 */
     demoNames: 'Nguyễn Minh Anh, Trần Gia Huy, Lê Thảo Vy, Phạm Quốc Bảo, Võ Ngọc Hân, Đặng Khánh Linh, Hoàng Đức Minh, Bùi Thu Trang, Ngô Tuấn Kiệt, Đỗ Bảo Ngọc, Huỳnh Anh Thư, Phan Nhật Nam',
     selling: false, /* Đang bán thật (admin › Tổng quan › Sẵn sàng mở bán, đọc bằng A.selling()): bỏ thanh toán mô phỏng, nút điền mẫu, tài khoản mẫu, mã giảm 100% */
+    nguonOn: true, /* Nhãn OLMS / Demo cạnh chặng, bài, đề (src/js/nguon.js) để đội mình kiểm nội dung; admin › Sẵn sàng mở bán. Bật Đang bán thật thì nhãn tự ẩn */
     googleOn: false, /* Cho Google hiện app (admin › Tổng quan › Sẵn sàng mở bán). Khác true thì mọi trang có noindex: chặn tới lúc mở bán vì đang giá tạm (23/12/2026). build đọc qua scripts/trang-tinh.js */
     demoAll: true, /* tài khoản mẫu (demo, admin, xem thử) sở hữu đủ mọi chặng của mọi kỳ thi, còn hạn (anh 22/12/2026: "cho tài khoản demo sở hữu đủ khoá học để có thể xem demo"); tắt để xem như học viên chỉ có VSTEP B1, B2. Từ 23/12/2026 tài khoản demo tự chọn kỳ thi đang sở hữu (A.demoOwn, popup sau đăng nhập, Hồ sơ), công tắc này chỉ còn cho admin, dùng thử */
     demoAccount: true, /* dữ liệu mẫu đầy đủ, tự làm mới mỗi ngày (src/js/demo.js), CHỈ cho tài khoản demo / admin (từ 18/12/2026, auth.js); khách và tài khoản mới không bao giờ thấy. Tắt khi chạy thật */
@@ -938,7 +939,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     inBundle: 'Đã gồm trong Trọn bộ',
     bundleInc: 'Gồm các khóa:',
     mkScoreNote: 'Điểm Nghe, Đọc có thể lệch đôi chút so với bảng chính thức. Viết và Nói, bạn tự chấm theo bài mẫu hoặc gửi Mentor chấm.',
-    limMtName: 'Mentor theo ngày', limMtUsed: 'Đã dùng {n}/{tong} ngày', limMtNone: 'Chưa mua', limMtNoneSub: 'Gọi video với Mentor, mua theo ngày', giaTam: 'Giá tạm',
+    limMtName: 'Mentor theo ngày', limMtUsed: 'Đã dùng {n}/{tong} ngày', limMtNone: 'Chưa mua', limMtNoneSub: 'Gọi video với Mentor, mua theo ngày', ngOlms: 'OLMS', ngDemo: 'Demo', giaTam: 'Giá tạm',
     /* Mentor theo ngày, tuần, tháng; chiến dịch ưu đãi (ban.js, 23/12/2026) */
     mtHow: 'Cách mua Mentor', mtDay: 'Theo ngày', mtDayU: 'ngày', mtWeek: 'Theo tuần', mtWeekU: 'tuần', mtMonth: 'Theo tháng', mtMix: 'Theo tuần, tháng', mtMonthU: 'tháng', mtQty: 'Số {dv} hỏi Mentor', mtLeft: 'Bạn đang còn {n} ngày Mentor.',
     campEnd: 'đến hết {ngay}', campOr: 'hoặc', campBetter: '{moc} tháng đang ưu đãi còn {gia}, thấp hơn {thang} tháng.', campPick: 'Chọn {moc} tháng', campNeed: 'Lộ trình cần {thang} tháng, giá {gia}. Gói {moc} tháng đang ưu đãi còn {giaMoc}.', campIdle: 'Mua {moc} tháng đang có giá ưu đãi {het}.', campUntil: 'Áp dụng {het}.', campBtn: 'Xem học phí', whyPromoCamp: 'Mã {ma} không dùng chung với giá ưu đãi',

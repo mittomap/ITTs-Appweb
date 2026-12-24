@@ -4,6 +4,9 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 24/12/2026
 
+- **Tên bài theo đúng OLMS** cho cả 6 chặng VSTEP, APTIS (anh so hai bên thấy tên khác nhau, tưởng lấy nhầm khóa). So lại đủ 1.990 bài OLMS; tên giờ do công cụ kéo OLMS tự đặt. docs/06.
+- **Nhãn OLMS / Demo** cạnh chặng, bài, đề luyện, đề thi thử, trong admin. Bài đã so giống OLMS mới có nhãn OLMS. Tắt ở admin › Sẵn sàng mở bán. docs/06, `nguon-test.js`.
+- **Thẻ từ vựng:** cả bộ đủ hình mới hiện hình. docs/10.
 - **Khóa học của bạn:** trang Khóa học có hàng thẻ các khóa đang có hoặc đang học thử, ngay dưới thanh tư vấn, bấm vào là tới trang khóa. docs/02 mục Trang khóa, kiểm bằng `khoa-test.js`.
 - **Ô trình độ của chặng** ghi đủ "VSTEP B1", "TOEIC 450" thay cho "B1", "450".
 - **Cấp bậc khóa, chặng, bài** (anh: "chưa rõ ràng về cấp bậc"): cột bài trong màn học và trang khóa phân cấp bằng cỡ chữ, chỗ thụt và ô trình độ; chặng đang học cũng thu gọn được. docs/10 mục 59, kiểm bằng `khoa-test.js`.

@@ -50,9 +50,9 @@ module.exports = ({ A, G, part, T, W, root }) => {
     });
     flush(); p.pages = out; return p;
   }
-  function session(o, gs, rev, w) {
+  function session(o, gs, rev, w, onTen) {
     const used = {}, parts = gs.map((d) => glue(part(d, used, w))).filter((p) => { if (!p.pages.length) W('phần không có nội dung, bỏ', w + ' · ' + p.name + ' ' + p.title); return p.pages.length; });
-    if (rev) { const u = {}, ps = rev.map((d) => glue(part(d, u, w + ' ôn'))); parts.push({ _id: 'on:' + rev[0].id, key: 'homework', name: 'Bài về nhà', title: 'Ôn tập các buổi vừa học', mins: ps.reduce((n, p) => n + p.mins, 0), tips: ['Làm khi đã học xong các buổi trước, không cần làm hết một lần.', 'Câu sai được lưu trong Sổ câu sai để ôn lại.'], pages: ps.flatMap((p) => p.pages) }); }
+    if (rev) { const u = {}, ps = rev.map((d) => glue(part(d, u, w + ' ôn'))); parts.push({ _id: 'on:' + rev[0].id, key: 'homework', name: 'Bài về nhà', title: String(onTen || '').replace(/,(?=\d)/g, ', ') || 'Ôn tập các buổi vừa học', mins: ps.reduce((n, p) => n + p.mins, 0), tips: ['Làm khi đã học xong các buổi trước, không cần làm hết một lần.', 'Câu sai được lưu trong Sổ câu sai để ôn lại.'], pages: ps.flatMap((p) => p.pages) }); }
     const s = { id: o.id, no: o.no, title: o.title, sub: o.sub, mins: parts.reduce((n, p) => n + p.mins, 0), focus: o.focus, src: 'olms', parts, self: o.self };
     return s;
   }
@@ -63,7 +63,7 @@ module.exports = ({ A, G, part, T, W, root }) => {
     Object.keys(G).forEach((c) => {
       R[c] = G[c].map((g) => {
         const o = { ...(old(c).find((x) => x.no === g.no) || { no: g.no }), ...((NAMES[c] || {})[g.no] || {}) };
-        const s = session(o, g.ds, g.on, c + ' buổi ' + g.no), h = HW[c];
+        const s = session(o, g.ds, g.on, c + ' buổi ' + g.no, g.onTen), h = HW[c];
         s._so = g.ds.length; s._an = g.an; s._ten = g.ten; s._trong = g.ds.filter(M.trong).length;
         if (h && !h[1].includes(g.no)) { try { s.parts.push(homework(g.no, h[0])); } catch (e) { W('kho đề thiếu đề cho bài về nhà', c + ' buổi ' + g.no); } }
         return s;
@@ -87,3 +87,5 @@ module.exports.save = (x, root) => {
   });
   if (J(x.P) !== J(x.cu.P)) fs.writeFileSync(path.join(D, 'practice-olms.js'), HEAD(`Đề luyện Đọc, Nghe VSTEP B1, B2 (${x.P.length} đề).`) + `(function (A) {\n  A.PRACTICE.push(\n${x.P.map((t) => '    ' + J(t)).join(',\n')}\n  );\n})(window.App);\n`);
 };
+/* Bài, đề được nhãn OLMS (đã so, giống OLMS). Bài không có tên trong danh sách là Demo */
+module.exports.nguon = (x, root) => fs.writeFileSync(path.join(root, 'src/js/data/nguon.js'), `/* Bài học, đề luyện đã so và giống OLMS. File do scripts/olms/cap-nhat.js ghi, không sửa tay. Dùng ở src/js/nguon.js để gắn nhãn OLMS / Demo. */\n(function (A) {\n  A.NGUON = ${JSON.stringify(x)};\n})(window.App);\n`);
