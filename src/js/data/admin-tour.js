@@ -105,6 +105,41 @@
     C('buddy', `.qtr-f:has([data-p$='"pitch"]'])`, 'Câu tự giới thiệu', 'Câu bé nói ở màn chọn bé lần đầu vào app. Ngắn, đúng tính cách.'),
     C('buddy', '.qtr-groups', 'Câu thoại theo tình huống', 'Đây là lời bé nói khi học viên làm đúng, làm sai, được combo hay hết tim. Mỗi tình huống có nhiều câu và app chọn ngẫu nhiên. Bạn thêm câu mới bằng nút Thêm dòng.', 'combo'),
 
+    /* Khóa học: danh sách khóa và trang riêng từng khóa */
+    S('courses', 'course-list', 'Các khóa', 'Mỗi khóa có một thẻ, ghi số bài đã có nội dung, số đề luyện và đề thi thử. Bạn bấm vào thẻ để mở trang riêng của khóa, hoặc bấm Soạn bài học để vào thẳng trình soạn.', 'hi'),
+    S('course', 'tabs', 'Mọi thứ của một khóa', 'Trang của khóa có bốn thẻ là Bài học, Trang giới thiệu, Đề của khóa và Thông tin. Giá khóa được sửa ở mục Bán hàng.', 'hi'),
+    S('course', 'course-soan', 'Soạn bài học', 'Nút này mở trình soạn của đúng khóa đang xem. Bạn chọn bài, chọn phần rồi sửa từng câu, và xem trước như học viên ngay bên cạnh.', 'think'),
+
+    /* Module */
+    S('modhub', 'mod-list', 'Các module', 'Mỗi module có một thẻ. Bạn bấm vào để sửa nội dung, còn tên, mô tả, giá và số bài dùng thử nằm ở thẻ Thông tin & giá. Mức giảm khi mua từ 2 module được sửa ở Bán hàng › Bảng giá › Module.', 'hi'),
+
+    /* Tour, mẹo, hướng dẫn quản trị */
+    S('tourcfg', 'ed-row', 'Các bước hướng dẫn', 'Mỗi dòng là một bước, gồm trang, chỗ chỉ vào, tiêu đề và lời. Bạn tắt Đang dùng để ẩn bước, bấm mũi tên để đổi thứ tự. Lời nên dài 1–2 câu.', 'hi'),
+    S('tourcfg', 'tabs', 'Các thẻ', 'Mục này có hai thẻ là Trang quản trị và Cổng Mentor. Tour học viên nằm ở nhóm Hướng dẫn học viên. Bạn cũng sửa được chữ của Sổ tay bằng ảnh và Hướng dẫn sử dụng ở thẻ sửa của từng trang.', 'think'),
+    S('tourcfg', 'ed-status', 'Xem thử ngay', 'Các nút Xem thử chạy hướng dẫn của trang đó như với người mới. Khi bạn sửa lời, người đã xem không phải xem lại. Khi bạn thêm bước ở chỗ mới, họ chỉ thấy bước mới.', 'think'),
+
+    /* Bài học viên nộp */
+    S('baitap', 'hw-head', 'Bài học viên nộp', 'Bài học viên nộp ở cuối bài học nằm ở đây. Bạn bấm Chấm bài rồi nhập điểm và nhận xét, hoặc bật Cho học viên sửa và nộp lại. Khi lưu, kết quả có hiệu lực ngay mà không cần xuất bản.', 'hi'),
+    /* Phản ánh */
+    S('reports', 'rp-filter', 'Lọc theo trạng thái', 'Trang này mở sẵn các phản ánh Mới. Xử lý xong, bạn đổi sang Đang xử lý, Đã sửa hoặc Bỏ qua để danh sách gọn lại.', 'hi'),
+    S('reports', 'rp-table', 'Mở đúng chỗ cần sửa', 'Mỗi dòng ghi chỗ học viên gặp lỗi, lời mô tả, tên và số để nhắn lại. Bạn bấm Sửa câu này: lời phản ánh ghim ở đầu trình soạn, sửa xong bấm Đã sửa ngay ở đó.', 'think'),
+
+    /* Yêu cầu tư vấn */
+    S('consults', 'cs-filter', 'Học viên cần tư vấn', 'Đây là những học viên muốn hỏi trước khi mua. Trang này mở sẵn các yêu cầu Mới.', 'hi'),
+    S('consults', 'cs-table', 'Gọi rồi đổi trạng thái', 'Bạn đọc câu học viên muốn hỏi rồi gọi hoặc nhắn Zalo theo số trên dòng. Sau đó, bạn đổi sang Đã liên hệ, Đã mua hoặc Chưa mua để danh sách gọn lại.', 'think'),
+    /* Tài khoản Mentor: tài khoản Cổng Mentor */
+    S('mteam', 'mt-link', 'Mới: Cổng Mentor', 'Mentor đăng nhập ở Cổng Mentor theo link này. Bạn chép link và gửi cho Mentor cùng mã đăng nhập.', 'hi'),
+    S('mteam', 'mt-demo', 'Mới: mã dùng thử', 'Mã này hiện ở dưới khung đăng nhập Cổng Mentor (mặc định là mentor-12345) để người xem thử vào được với tên Mentor bạn chọn bên cạnh. Đổi xong, bạn bấm Lưu thay đổi. Khi chạy thật, bạn nhớ xóa mã này.', 'hi'),
+    S('mteam', 'mt-list', 'Danh sách Mentor', 'Mỗi Mentor có một thẻ, gồm tên học viên nhìn thấy và mã đăng nhập. Khi Mentor nghỉ, bạn chọn Tạm khóa rồi bấm Lưu thay đổi.'),
+    S('mteam', 'mt-code', 'Mã đăng nhập', 'Khi bạn bấm Tạo mã đăng nhập, app hiện mã và link để gửi cho Mentor. Bạn không xem lại mã được về sau. Nếu Mentor quên, bạn tạo mã mới và mã cũ sẽ ngừng dùng được ngay.', 'think'),
+    S('mtiss', 'mt-issues', 'Sự cố Mentor báo', 'Khi Mentor báo sự cố ở Cổng Mentor, sự cố hiện ở đây kèm số đỏ trên menu. Xử lý xong, bạn bấm Đã xử lý. Sự cố cũ vẫn xem lại và mở lại được ở cuối trang.', 'hi'),
+    S('mentorq', 'mq-server', 'Mới: Nối máy chủ và Zoom', 'Ô này cho biết máy chủ đã kết nối chưa và Zoom đã sẵn sàng chưa. Bạn nhập mật khẩu máy chủ một lần trên máy này để xem các phòng, lưu tài khoản Mentor và cộng bù. Nếu một phòng chưa có Zoom, bạn bấm Nối phòng Zoom rồi dán số phòng, mật mã và link.', 'hi'),
+    S('mentorq', 'mq-rooms', 'Mới: Mentor đang trực', 'Mỗi phòng có một dòng, ghi Mentor nào đang trực và đang làm gì. Nếu Mentor làm sai quy định, bạn bấm Mời ra và khóa. Mentor sẽ rời phòng ngay, học viên trở về đầu hàng chờ và tài khoản bị tạm khóa. Bạn mở lại ở thẻ Tài khoản.', 'think'),
+    S('mentorq', 'mq-turns', 'Mới: lượt đã gặp và cộng bù', 'Với Mentor theo ngày, lượt đầu tiên trong ngày trừ 1 ngày. Nếu có sai sót như video lỗi, Mentor vắng hay trừ nhầm, bạn bấm Cộng bù và ghi lý do. Học viên được cộng lại ngày và thấy lý do trong app.', 'ok'),
+    S('mentorcfg', 'mq-cfg', 'Mới: cài đặt Hỏi Mentor', 'Ở đây bạn sửa chữ trên nút Hỏi Mentor câu này (qBtn), gợi ý trong ô hỏi nhanh (qPh), lời mời mua gói (qBuy), số câu hỏi thử (freeAsks), hạn dùng ngày Mentor (validMonths), thời lượng mỗi lượt, số giây chờ và số lần gọi.', 'think'),
+    S('mentorcfg', 'mq-days', 'Ngày trực trong tuần', 'Tích những ngày có Mentor trực. Bỏ tích hết là trực mọi ngày.', 'ok'),
+    S('mentorcfg', 'mq-text', 'Mới: chữ trên trang Hỏi Mentor', 'Bạn bấm để mở toàn bộ chữ của trang Hỏi Mentor. Mỗi dòng có nhãn cho biết chữ đó hiện ở đâu. Bạn giữ nguyên {n}, {time}, {room} vì app tự điền số, giờ và tên phòng.', 'hi'),
+
     /* Đăng ký thi */
     S('examregs', 'er-filter', 'Đăng ký theo trạng thái', 'Mục Đang xử lý có mọi đăng ký chưa xong, đăng ký gấp nằm trên cùng. Bạn bấm Mở để xem thông tin và tuần học viên muốn thi.', 'hi'),
     S('examregs', 'er-links', 'Tra lịch thi', 'Danh bạ đơn vị tổ chức thi có link tới trang lịch của từng nơi. Học viên không thấy danh bạ này.', 'think'),

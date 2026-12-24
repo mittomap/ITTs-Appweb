@@ -223,7 +223,7 @@
           ${restored ? `<div class="er-restore"><span>${A.icon.check(14)} ${esc(X('erDraft'))}</span><button type="button" class="btn b-link" data-er-reset>${old ? 'Bỏ thay đổi' : 'Điền lại từ đầu'}</button></div>` : ''}
           ${step ? `<p class="muted er-tip">${esc(X(step === 1 ? 'erTip2' : 'erTip3'))}</p>` : ''}
           ${B}
-          <div class="row er-nav">${step ? '<button type="button" class="btn b-o" data-nav="-1">Quay lại</button>' : '<span></span>'}${step === 0 && !F.exam ? '' : `<button type="button" class="btn b-r" data-nav="1">${esc(step === 2 ? X(old ? 'erSendEdit' : 'erSend') : 'Tiếp tục')}</button>`}</div></section>`; },
+          ${step === 0 && !F.exam ? '' : `<div class="row er-nav">${step ? '<button type="button" class="btn b-o" data-nav="-1">Quay lại</button>' : '<span></span>'}<button type="button" class="btn b-r" data-nav="1">${esc(step === 2 ? X(old ? 'erSendEdit' : 'erSend') : 'Tiếp tục')}</button></div>`}</section>`; },
       onClick(b) { if (b.dataset.er === 'zalo') { zaloReg(cur()); return; } touched = true; const r = this._click(b); if (F.exam && !sent && !busy) draft(); return r; },
       _click(b) { const D = b.dataset;
         if (D.erReset != null) { dropDraft(); F = fresh(); I = F.info; if (F.exam) setLevel(); step = 0; errs = {}; restored = false; touched = false; clearTimeout(tmr); setTimeout(dropDraft, 0); return true; }
