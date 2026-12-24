@@ -1659,3 +1659,13 @@ Anh: "học APTIS, thì a vào 1 chỗ là xong, chặng chưa tới thì nó th
 
 - **Cấp khóa, ngày Mentor cho học viên (23/12/2026):** trước đây học 1-1 tặng 24 tháng app và 8 ngày Mentor nhưng admin không có chỗ cấp. Nay admin › Đơn chuyển khoản có ô cấp theo số điện thoại, xem tên và gói đang có trước khi cấp, ghi vào lịch sử mua của học viên. Chữ báo cho học viên sửa ở `settings.js` (`capGot`, `capApp`, `capMt`, `capLine`).
 - **Khóa hết hạn vẫn xem được bài đã nộp (23/12/2026):** trang Bài thầy giao giữ điểm, nhận xét; muốn nộp lại thì gia hạn.
+
+## Nút chữ i cho từng module ở chỗ mua (24/12/2026)
+
+- Anh báo popup Mua thêm tab Module: sáu dòng cùng ghi "Mua một lần, mở được khi bạn có khóa học còn hạn" nên không biết module làm gì. Trang Thanh toán mục Module bị y hệt.
+- Dòng dưới tên module nay là mô tả ngắn (`desc`). Cuối dòng có nút chữ i, mở popup gồm mô tả, vài ý (`tips`), link học thử miễn phí. Dòng Cả 6 module cũng có nút, popup liệt kê từng module. Quy tắc thời hạn vẫn ở dòng Cả bộ và khung bên dưới.
+- Nút nằm ngoài nhãn chọn nên bấm vào không tích module. Điện thoại: giá xuống dòng dưới để tên không bị bóp.
+- Sửa chữ: admin › Module › (tên module) › Thông tin & giá. Bản nháp cũ thiếu `tips` thì tự lấy mặc định (`content.js`).
+- Lời bán phải thật: ghi rõ giọng đọc máy, nội dung theo VSTEP, APTIS. Luyện gõ, Nghe chép không ghi tổng số bài vì kho bài tải sau.
+- Người chỉ học TOEIC không còn thấy gói Chấm, chữa đề thi thử Viết, Nói (`A.comboFit`).
+- Kiểm: smoke-test bài "nút chữ i từng module".

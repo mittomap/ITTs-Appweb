@@ -24,7 +24,7 @@
     if (T && lk(T)) { A.lockedLink('vocab'); T = null; }
     function list() {
       const nb = Object.keys(NB()).length;
-      return `${A.pageHead({ title: `${A.VTOPICS.length} chủ đề từ vựng`, sub: 'Mỗi chủ đề khoảng 10 từ, có hình, phiên âm và câu ví dụ.', aside: `<a class="btn b-o" href="#/module/tu-vung/so-tay">${icon.cards(16)} Sổ tay của tôi${nb ? ` (${nb})` : ''}</a>` })}
+      return `${A.pageHead({ title: `${A.VTOPICS.length} chủ đề từ vựng`, sub: 'Mỗi chủ đề 8 đến 10 từ, có hình, phiên âm và câu ví dụ.', aside: `<a class="btn b-o" href="#/module/tu-vung/so-tay">${icon.cards(16)} Sổ tay của tôi${nb ? ` (${nb})` : ''}</a>` })}
         ${A.modBanner('vocab', `<div class="mod-trial">${icon.lock(16)}<span>Bạn đang dùng thử <b>${A.MODULES.vocab.trial} topic đầu</b> miễn phí. Mở khóa cả ${A.VTOPICS.length} topic với giá ${A.money(A.MODULES.vocab.price)}. Sổ tay của tôi luôn dùng miễn phí.</span><button class="btn btn-sm b-o combo-btn" data-buymod="vocab">${icon.cart(16)} Mua module</button></div>`)}
         ${A.diffChips(A.VTOPICS, (t) => t.level, vDiff)}
         <div class="vt-grid">${A.VTOPICS.map((t) => { if (!A.diffOk(vDiff, t.level)) return ''; const n = done(t), N = t.words.length, L = lk(t); return `<a class="vt-card${L ? ' locked' : ''}" href="#/module/tu-vung/${t.id}"${L ? ' data-buymod="vocab"' : ''}>
