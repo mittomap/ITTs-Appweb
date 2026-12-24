@@ -71,7 +71,7 @@
     const inp = canSend ? `<label class="vh" for="mqa-text">${H('fText')}</label><textarea id="mqa-text" class="write" rows="3" maxlength="800" placeholder="${esc(C.qPh || '')}"></textarea><p class="mq-err" id="mqa-err" role="alert" hidden></p>` : '';
     /* Chưa có gói trả phí: nhắn hỏi theo số câu thử; có Mentor chưa bắt đầu thì mời bắt đầu; chỉ còn buổi quà thì buổi quà dùng gặp Zoom */
     const buy = R.text ? '' : `<div class="mqa-buy">${icon.chat(16)}<span>${R.pend ? H('aPend', { n: R.pend }) : (R.gift ? H('aGift') : esc(C.qBuy || '')) + ' ' + (free > 0 ? H('aFree', { n: free }).replace(String(free), '<b>' + free + '</b>') : H('aFreeOut'))}</span></div>`;
-    const use = R.ok || R.text ? `<p class="muted mqa-use">${R.unl ? H('aUnl', { goi: A.mentorGoi(R.M.unl), n: R.M.uLeft }) : R.text ? H('aSes', { n: R.left }) : H('aGiftUse', { n: R.left })}${queued ? ' ' + H('aQueued') : !zoom && C.on !== false && canSend ? ' ' + H('aOff', { next: A.mq.nextTxt() }) : ''}</p>` : '';
+    const use = R.ok || R.text ? `<p class="muted mqa-use">${R.unl ? H('aUnl', { goi: A.mentorGoi(R.M.unl), n: R.M.uLeft }) : R.text ? H('aSes', { n: R.left }) : H('aGiftUse', { n: R.left })}${queued ? ' ' + H('aQueued') : !zoom && C.on !== false && canSend ? ' ' + H('aOff', { next: A.mq.askTxt() }) : ''}</p>` : '';
     const btns = `${canSend ? `<button class="btn ${zoom || !R.text ? 'b-o' : 'b-r'}" data-dlg="send">${icon.chat(16)} ${H(trial ? 'bTrial' : 'bSend')}</button>` : ''}${zoom ? `<button class="btn b-r" data-dlg="zoom">${icon.video(16)} ${H('bZoom')}</button>` : ''}`
       + (R.pend && !R.unl ? `<button class="btn b-r" data-dlg="start">${H('bStart')}</button>` : !R.text ? `<button class="btn ${zoom ? 'b-o' : 'b-r'}" data-dlg="shop">${H('bShop')}</button>` : '');
     const onIn = (e) => { if (e.target.id === 'mqa-text') text = e.target.value; };
@@ -134,19 +134,14 @@
     /* Mọi Mentor đang trực (want: chỉ phòng đó) đều đang tạm nghỉ: không nói "đang sẵn sàng", "sắp tới lượt" (thấy khi thử trên app thật 23/12/2026) */
     const nghi = (want) => { const L = A.mq.liveNow().filter((id) => !want || id === want); return L.length > 0 && L.every((id) => (A.mq.liveBy(id) || {}).pause); };
     const statusLine = () => {
-      const S = A.mq.nowSlot(), N = A.mq.nextSlot(), sl = A.mq.todaySlots();
+      const S = A.mq.nowSlot();
       if (C().on === false) return `<span class="tag t-gray">${H('stPaused')}</span><span class="muted">${H('stPausedText')}</span>`;
-      const daily = '', Hh = A.mq.hoursNow(); /* khung giờ mỗi ngày hiện ở chân thẻ, tên Mentor ở từng thẻ phòng */
-      /* Ai đang trực: "Thầy Luân (Phòng 1), Cô Lan (Phòng 2)". Phòng chỉ mở khi có Mentor trực; khung giờ chỉ để ghi trong giờ / ngoài giờ */
-      const who = S && !S.forced ? A.mq.rooms().filter((r) => S.rooms.includes(r.id)).map((r) => { const L = A.mq.liveBy(r.id); return (L ? L.by : 'Mentor') + ' (' + A.mq.roomLabel(r) + ')'; }).join(', ') : '';
       /* Đã xếp hàng hoặc đang gặp Mentor: chỉ giữ nhãn, bỏ câu "bạn xếp hàng gặp Mentor được" (thẻ bên dưới đã nói rõ trạng thái của mình) */
       { const me = A.mq.mine(A.mq.read(false)); if (S && me && ['wait', 'call', 'in'].includes(me.status)) return me.status === 'wait' && A.mq.fixing(me) ? `<span class="tag t-amb">${icon.clock(14)} ${H('stFix')}</span>` : nghi(me.status === 'wait' ? me.want : '-') ? `<span class="tag t-amb">${icon.clock(14)} ${H('stBreak')}</span>` : `<span class="tag t-grn mq-pulse">${H('stOn')}</span>`; }
       if (S && nghi()) return `<span class="tag t-amb">${icon.clock(14)} ${H('stBreak')}</span><span class="muted">${H('stBreakS')}</span>`;
-      if (S && (Hh || S.forced)) return `<span class="tag t-grn mq-pulse">${H('stOn')}</span><span class="muted">${H('stUntil', { slot: S.slot.name || '', time: S.forced ? T('demoDay') : A.mq.hm(S.end) })}${daily}</span>`;
-      /* Ngoài khung giờ mà vẫn có Mentor trực: nhãn xanh Mentor đang sẵn sàng (không ghi Ngoài giờ cạnh câu đang sẵn sàng) */
-      if (S) return `<span class="tag t-grn mq-pulse">${H('stOn')}</span><span class="muted">${H('stLive', { who })}${daily}</span>`;
-      if (Hh) return `<span class="tag t-amb">${icon.clock(14)} ${H('stNoMentor')}</span><span class="muted">${H('stNoMentorText')}${daily}</span>`;
-      return `<span class="tag t-amb">${icon.clock(14)} ${H('stOff')}</span><span class="muted">${N ? H('stReopen', { time: A.mq.hm(N.start), day: A.mq.dayTxt(N.start) }) : H('stNone')}${daily}</span>`;
+      /* Học viên chỉ cần biết lúc này có phòng nào mở không (anh 24/12/2026): không ghi ca trực, giờ trực, lịch mở lại */
+      if (S) return `<span class="tag t-grn mq-pulse">${H('stOn')}</span>${A.mq.late('') || !A.mq.right().ok ? '' : `<span class="muted">${H('stLive')}</span>`}`;
+      const R = A.mq.right(); return `<span class="tag t-amb">${icon.clock(14)} ${H('stOff')}</span><span class="muted">${R.text || A.mq.freeLeft() > 0 ? H('stReopen') : R.ok ? H('stNone') : ''}</span>`;
     };
     /* Mỗi phòng: tên theo phòng Zoom (kèm tên chủ phòng nếu máy chủ đọc được), đang trống hay đang hỗ trợ, số người chọn phòng này và giờ chờ dự kiến */
     const av = (r) => { const n = String(A.mq.roomName(r)), d = n.match(/\d+/); return esc(d ? d[0] : n.replace(/^(Phòng|Phong)\s*/i, '').charAt(0).toUpperCase() || 'P'); };
@@ -213,12 +208,12 @@
       const L = A.mq.lastMine(d); if (!L || ['wait', 'call', 'in'].includes(L.status) || Date.now() - (L.endAt || 0) > 2 * 36e5) return '';
       const r = A.mq.rooms().find((x) => x.id === L.room) || {};
       /* Lượt bị đóng vì mất kết nối: không hiện như lượt xong bình thường, giữ nút Xếp hàng lại */
-      if (L.status === 'done' && L.lost) return `<div class="mq-warn" role="status">${icon.bell(16)} <span>${[H('lostTitle') + '.', L.usedSession ? H('nDoneSes') : ''].filter(Boolean).join(' ')}</span><button type="button" class="btn b-sm" data-mqa="requeue">${H('lostBtn')}</button></div>`;
+      if (L.status === 'done' && L.lost) return `<div class="mq-warn" role="status">${icon.bell(16)} <span>${[H('lostTitle') + '.', L.usedSession ? H('nDoneSes') : ''].filter(Boolean).join(' ')}</span><button type="button" class="btn btn-sm b-r" data-mqa="requeue">${H('lostBtn')}</button></div>`;
       if (L.status === 'done') return `<div class="mup-ok mq-note-ok">${icon.check(16)} <span>${[H('nDone', { room: A.mq.roomLabel(r), time: A.mq.hm(L.endAt) }), L.usedSession ? H('nDoneSes') : '', L.endWhy === 'time' ? H('nTime') : '', H('nAgain')].filter(Boolean).join(' ')}</span></div>`;
       if (L.status === 'skip') return `<div class="mq-warn" role="status">${icon.bell(16)} <span>${L.endWhy === 'nocall' ? H('nNoCall', { n: +C().maxCalls || 2 }) : H('nSkip')}</span></div>`;
       if (L.status === 'left' && L.endWhy === 'closed') { const S = A.mq.nowSlot(), no = A.mq.noQ(L.text); /* ca khác vừa mở lại: xếp hàng lại ngay được; chưa ghi câu hỏi thì mời viết để Mentor trả lời */
         const canZ = S && A.mq.right().ok && !A.mq.late('');
-        return `<div class="mq-warn" role="status">${icon.clock(16)} <span>${H(no ? 'nClosedNo' : 'nClosed', { next: A.mq.nextTxt() })}</span>${canZ ? `<button type="button" class="btn b-sm" data-mqa="requeue">${H('lostBtn')}</button>` : no && (A.mq.right().text || A.mq.freeLeft() > 0) ? `<button type="button" class="btn b-sm" data-mqa="reask">${H('qxBtn')}</button>` : ''}</div>`; }
+        return `<div class="mq-warn" role="status">${icon.clock(16)} <span>${H(no ? (canZ ? 'nBackOpen' : 'nClosedNo') : 'nClosed', { next: A.mq.askTxt(no ? undefined : L.endAt) })}</span>${canZ ? `<button type="button" class="btn btn-sm b-r" data-mqa="requeue">${H('lostBtn')}</button>` : no && S && (A.mq.right().text || A.mq.freeLeft() > 0) ? /* chưa có phòng mở thì ô Nhắn câu hỏi nằm ngay bên dưới, không lặp nút */ `<button type="button" class="btn btn-sm b-r" data-mqa="reask">${H('qxBtn')}</button>` : ''}</div>`; }
       return '';
     };
     const estTx = (E) => (E.mins ? T('wEst', { time: A.mq.hm(E.start), n: E.mins }) : nghi((A.mq.mine(A.mq.read(false)) || {}).want) ? T('rEtaPause') : T('wSoon'));
@@ -313,7 +308,7 @@
     const noRight = (R) => {
       const free = A.mq.freeLeft(), gift = R.gift && R.ok;
       /* Còn câu hỏi thử: đó là việc làm được ngay, đứng đầu trang; mua gói là lối phụ */
-      if (!R.pend && !gift) return A.hz({ tour: 'mq-main', mood: free > 0 ? 'happy' : 'think', k: free > 0 ? '' : `<span>${H('eyebrow')}</span>`, t: free > 0 ? H('hzTry', { n: free }) : H('nrTitle'), s: free > 0 ? H(A.mq.nowSlot() ? 'hzTryS' : A.mq.hoursNow() ? 'hzTryIn' : 'hzTryOff', { next: A.mq.nextTxt() }) : H('nrHow', { han: A.MENTOR_VALID }),
+      if (!R.pend && !gift) return A.hz({ tour: 'mq-main', mood: free > 0 ? 'happy' : 'think', k: free > 0 ? '' : `<span>${H('eyebrow')}</span>`, t: free > 0 ? H('hzTry', { n: free }) : H('nrTitle'), s: free > 0 ? H(A.mq.nowSlot() ? 'hzTryS' : 'hzTryOff', { next: A.mq.askTxt() }) : H('nrHow', { han: A.MENTOR_VALID }),
         cta: free > 0 ? `<button class="btn b-r" data-mqa="try">${icon.chat(18)} ${H('bTry')}</button>` : `<button class="btn b-r" data-shop="mentor">${H('bShop')}</button>`, more: free > 0 ? `<button class="btn b-o" data-shop="mentor">${H('bShop')}</button>` : '' });
       return `<section class="card empty mq-buy" data-tour-at="mq-main">${A.cam('think', 80)}<h2>${H(gift ? 'grTitle' : 'nrTitle')}</h2>
       <p class="muted">${R.pend ? H('nrPend', { n: R.pend }) : gift ? H('grText', { n: R.left }) : H('nrNone') + ' ' + H('nrHow', { han: A.MENTOR_VALID })}</p>
@@ -361,7 +356,7 @@
     const veDau = () => { const b = document.querySelector('.mq-live'); if (b && b.getBoundingClientRect().top < 60) scrollTo({ top: Math.max(0, scrollY + b.getBoundingClientRect().top - 84), behavior: 'auto' }); };
     const noteBar = () => (note ? `<div class="card mq-nb" role="status"><span class="mq-nb-i" aria-hidden="true">${icon.chat(18)}</span><b>${H('note' + note)}</b><button type="button" class="btn btn-sm b-o" data-mqa="toAsks">${H('note' + note + 'Go')}</button></div>` : '');
     const howto = () => `<details class="card pad mq-how"><summary><b>${H('howTitle')}</b></summary><ol>
-      <li>${H('how1', { s: A.mq.todaySlots().join(', ') })}</li>
+      <li>${H('how1')}</li>
       <li>${H('how2')}${A.mq.rooms().length > 1 ? ' ' + H('how2b') : ''}</li>
       <li>${H('how3', { s: +C().callSecs || 30, n: +C().maxCalls || 2 })}</li>
       <li>${H('how4', { n: +C().turnMins || 5 })}</li>
@@ -388,11 +383,11 @@
         /* Phần gói (quyền lợi của học viên) nằm trong khối đầu trang, kiểu số liệu không viền; khu phòng và hàng chờ là thẻ riêng có tiêu đề */
         /* Ngoài giờ hoặc chưa có gói: chưa vào phòng được, nên việc làm được ngay (nhắn hỏi, chọn gói) lên trước; các phòng thu vào một dòng bấm mở */
         const off = !A.mq.nowSlot(), low = !A.mq.mine(d) && (off || !A.mq.right().ok), rooms = `<div class="mq-rooms" id="mq-rooms" data-tour-at="mq-rooms">${roomsHTML(d)}</div>`;
-        const live = () => `<section class="card pad stack mq-live"><div class="mq-live-h"><h2>${H('liveTitle')}</h2><div class="mq-now">${statusLine()}</div></div>${A.mq.stale() ? `<div class="mq-warn" role="status">${icon.clock(16)} <span>${H('netOld')}</span></div>` : ''}${low && off ? `<details class="mq-off"><summary>${H('roomsShow')}</summary>${rooms}</details>` : rooms}${A.mq.todaySlots().length ? `<p class="muted mq-live-f">${icon.clock(14)} ${H('stDaily', { s: A.mq.todaySlots().join(', ') })}</p>` : ''}</section>`;
+        const live = () => `<section class="card pad stack mq-live"><div class="mq-live-h"><h2>${H('liveTitle')}</h2><div class="mq-now">${statusLine()}</div></div>${A.mq.stale() ? `<div class="mq-warn" role="status">${icon.clock(16)} <span>${H('netOld')}</span></div>` : ''}${low && off ? `<details class="mq-off"><summary>${H('roomsShow')}</summary>${rooms}</details>` : rooms}</section>`;
         const noPk = low && !(A.auth && A.auth.guest) && C().on !== false && !A.mq.right().ok && !A.mq.right().pend; /* chưa có gói: khối mở đầu (noRight) đã nói đủ, không lặp đầu trang */
         return `${noPk ? '' : `<section class="card pad stack mq-head" data-tour-at="mq-status"><div class="v-head">${A.cam('hi', 72)}<div><div class="eyebrow">${H('eyebrow')}</div><h2 style="font-size:24px">${H('title')}</h2><p class="muted${off ? '' : ' mq-gon'}">${esc(C().intro || '')}</p>${A.xemVideo ? A.xemVideo('hoi-mentor', 'vdMentor') : ''}</div></div>
           ${A.mentorLimits && hasPkg() ? `<div class="mq-pk" data-tour-at="mq-pk"><span class="mq-pk-l">${H('pkTitle')}</span>${A.mentorLimits()}<button class="mq-pk-buy" data-shop="mentor">${H('pkBuy')}</button></div>` : ''}</section>`}
-          ${A.auth && A.auth.guest ? `${A.mq.todaySlots().length ? `<p class="muted mq-live-f">${icon.clock(14)} ${H('stDaily', { s: A.mq.todaySlots().join(', ') })}</p>` : ''}${A.loginWall('Hỏi Mentor', 'mentor').html()}${howto()}` : `${noteBar()}${low ? main(d) + live() : live() + main(d)}${history(d)}${howto()}${demoBar()}`}`;
+          ${A.auth && A.auth.guest ? `${A.loginWall('Hỏi Mentor', 'mentor').html()}${howto()}` : `${noteBar()}${low ? main(d) + live() : live() + main(d)}${history(d)}${howto()}${demoBar()}`}`;
       },
       soft: true, /* vẽ lại bằng A.morph: chỉ sửa chỗ đổi, khung Zoom (data-keep) không bị gỡ ra gắn lại nên không nháy */
       guard() { const e = A.mq.mine(A.mq.read()); return e && e.status === 'in' ? T('guardIn') : null; },

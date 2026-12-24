@@ -2746,6 +2746,8 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-warn{display:flex;gap:8px;align-items:flex-start;padding:10px 14px;border-radius:12px;background:var(--ambT);color:var(--amb);font-size:14px;font-weight:600}
 .mq-warn.ok{background:var(--grnT, #E7F6EC);color:var(--grn, #15803d)}
 .mq-warn svg,.mq-note-ok svg{flex:none;margin-top:2px}
+/* Dải báo có nút: chữ, biểu tượng canh giữa theo nút, nút nằm sát phải; điện thoại thì nút xuống dòng (anh 24/12/2026) */
+.mq-warn:has(> .btn){align-items:center;flex-wrap:wrap}.mq-warn:has(> .btn) > svg{margin-top:0}.mq-warn:has(> .btn) > span{flex:1 1 0;min-width:min(240px,calc(100% - 28px))}.mq-warn > .btn{margin-left:auto}
 .mq-note-ok{display:flex;gap:8px;align-items:flex-start;font-size:14px}
 .mq-pos{display:flex;gap:18px;align-items:center}
 .mq-big{display:flex;flex-direction:column;align-items:center;justify-content:center;width:104px;height:104px;border-radius:50%;background:var(--acT);color:var(--acI);flex:none}
