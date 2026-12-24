@@ -1,6 +1,6 @@
 /* TIN NHẮN GỬI TƯ VẤN VIÊN (anh 23/12/2026: "không ai nhắn vậy cho tư vấn viên đâu"): bấm mọi nút Zalo có tin viết sẵn, tin phải đọc như người thật nhắn và đủ điều học viên đã chọn.
    Chạy: python3 scripts/may-chu.py & node scripts/tin-nhan-test.js   (~20 giây; IN=1 in hết tin ra đọc; BASE=... đổi máy chủ; smoke-test.js tự gọi) */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const B = (process.env.BASE || 'http://localhost:8765/').replace(/index\.html$/, '');
 let bad = 0; const check = (ok, t, x) => { console.log((ok ? 'ok   ' : 'LỖI  ') + t + (ok || x === undefined ? '' : ' · ' + JSON.stringify(x))); if (!ok) bad++; };
 const la = (m) => [[/^Chào trung tâm, /, 'mở đầu bằng lời chào'], [/nhé\.$/, 'có câu nhờ ở cuối']].filter(([r]) => !r.test(m)).map((x) => 'thiếu: ' + x[1])

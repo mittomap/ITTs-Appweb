@@ -36,6 +36,7 @@ python3 scripts/may-chu.py & node scripts/smoke-test.js # BẮT BUỘC trước 
 node scripts/dong-bo-test.js --chat                      # TRƯỚC KHI BÁO XONG: tour, link chết, tên gọi cũ, sơ đồ, ảnh Sổ tay cũ; kèm phía web khi repo web đặt cạnh (~30 giây); smoke-test tự gọi (không --chat)
 node scripts/logic-test.js                               # khi đụng điều hướng, nút, con số (tiến độ, hạn, giá): 8 loại học viên + admin + Mentor (~1 phút); smoke-test tự gọi
 node scripts/cuon-test.js                                # khi đụng khối đứng yên (sticky), khung cuộn, hộp thoại dài: 28 màn, 7 cỡ màn hình (~1 phút); smoke-test tự gọi
+node scripts/ngat-dong-test.js                             # khi thêm khối, đổi cột, cỡ chữ, bề rộng: chữ rớt lẻ, gãy cụm, xuống dòng khi còn chỗ, tràn (docs/10 mục 62; ~2 phút; thêm loại người dùng, cỡ mt,bang,dt,nho để chạy một phần); smoke-test tự gọi
 node scripts/url-test.js && node scripts/link-test.js     # khi đụng URL / điều hướng (địa chỉ không dấu #: đọc A.loc.hash, không đọc location.hash) (các test khác: docs/03 mục 4)
 node scripts/afi-test.js                                 # khi đụng tài trợ thành viên (afi.*), checkout.js, login.js, mentor.gs (~1 phút, máy chủ web giả)
 node scripts/dang-ky-thi-test.js                         # khi đụng Đăng ký thi (views/examreg.js, admin/examregs.js, thi.gs) (~40 giây, máy chủ giả); smoke-test tự gọi
@@ -61,6 +62,7 @@ node scripts/nhom-viec-test.js                           # khi đổi cách bán
 node scripts/tester-that.js                              # đi trên app, web, máy chủ ĐANG CHẠY THẬT, chỉ đọc (~1 phút); GitHub tự chạy sau mỗi lần đẩy và 7:00 sáng
 node scripts/tin-nhan-test.js                            # khi đụng tin viết sẵn gửi Zalo (A.zaloMsg, A.zaloGo) (~20 giây); smoke-test tự gọi
 node scripts/khoa-test.js                                # khi đụng trang khóa (views/khoa.js), cột danh sách bài trong màn học, link tới một chặng (~30 giây); smoke-test tự gọi
+node scripts/nguon-test.js                               # khi sửa tay bài lấy từ OLMS, đụng nhãn OLMS / Demo (nguon.js) (~15 giây); smoke-test tự gọi
 node scripts/cao-the-test.js                             # khi đụng thẻ khóa ở trang Khóa học (A.goalOwnCard, .g-own1, .hz-g): chiều cao tối đa, đủ thành phần (~20 giây); smoke-test tự gọi
 node scripts/da-mua-test.js                              # khi đụng form tư vấn của người đã mua, hạn gói, khối mua thêm ở màn khách (goal-left.js, goal.js, guest.js) (~1 phút); smoke-test tự gọi
 node scripts/kip-test.js                                 # khi đụng kịp / chưa kịp, khả năng đạt (goal-calc.js, plan.js): Tư vấn, Lộ trình, Trang chủ phải nói giống nhau (~20 giây); smoke-test tự gọi

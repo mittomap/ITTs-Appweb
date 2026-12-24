@@ -1,6 +1,6 @@
 /* Kiểm chỗ soạn bài trước khi nói (src/js/soan-noi.js) và link câu mẫu #/cau-mau. ~25 giây.
    python3 scripts/may-chu.py &  node scripts/soan-noi-test.js     (smoke-test.js tự gọi) */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const BASE = process.env.BASE || 'http://localhost:8765/';
 let fail = 0; const ok = (c, n, x) => { if (!c) fail++; console.log((c ? 'ok   ' : 'FAIL ') + n + (c || x === undefined ? '' : '  ·  ' + JSON.stringify(x))); };
 const TXT = 'I think technology has made our daily lives better because we can talk to our family every day and learn new things online. For example, my sister studies English with an app every night and she speaks much better now than she did last year.';

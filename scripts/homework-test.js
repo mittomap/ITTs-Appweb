@@ -52,7 +52,7 @@ const rules = () => {
 };
 
 const ui = async () => {
-  const { chromium } = require('playwright'), b = await chromium.launch(); let down = false;
+  const { chromium } = require('./chu-thuong.js'), b = await chromium.launch(); let down = false;
   const ctx = async (w, who) => { const c = await b.newContext({ viewport: { width: w, height: w < 600 ? 844 : 900 }, deviceScaleFactor: 2, isMobile: w < 600, hasTouch: w < 600 });
     await c.route(/script\.google\.com|googleusercontent/, async (r) => { if (down) return r.abort(); await new Promise((ok) => setTimeout(ok, 80)); r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: ((q) => { const o = gas(q); if (process.env.LOG && /"ok":false/.test(o)) console.log('  ', q.action, (q.key || '').slice(0, 6), o.slice(0, 120)); return o; })(Object.fromEntries(new URLSearchParams(r.request().postData() || new URL(r.request().url()).search))) }); });
     await c.addInitScript((who) => { try { if (sessionStorage.getItem('itts-login') == null) sessionStorage.setItem('itts-login', who); ['itts-tour-off', 'itts-admin-tour-off'].forEach((k) => localStorage.setItem(k, '1')); sessionStorage.setItem('itts-tour-off', '1'); localStorage.setItem('itts-admtour-state', JSON.stringify({ done: 1, off: 1 })); } catch (e) { /* trang trống */ } }, who);

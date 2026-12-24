@@ -1,7 +1,7 @@
 /* Số câu ở đầu phần, dãy ô, màn xong phần và cột bài phải cộng lại khớp nhau (docs/10 mục 60; anh, 24/12/2026: "đúng 69/69 mà thanh tiến trình tới 77???").
    Giả làm đúng hết từng phần của mọi bài, mọi khóa rồi đọc chữ trên màn: câu chấm điểm + câu không chấm điểm = số ô trên dãy số. Kèm trang soạn bài trong admin.
    Chạy: python3 scripts/may-chu.py & node scripts/so-cau-test.js [mã khóa] (~1 phút) */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const G = process.env.BASE || 'http://localhost:8765/', chi = process.argv[2];
 let bad = 0; const ok = (c, t, x) => { if (!c) { bad++; console.log('✗', t, x == null ? '' : JSON.stringify(x).slice(0, 600)); } else console.log('✓', t); };
 (async () => {

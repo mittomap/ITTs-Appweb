@@ -658,6 +658,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Link trỏ tới phần nào thì mở và cuộn tới phần đó, phần khác thu lại. Mở phần khác thì địa chỉ đổi theo để gửi link được.
 - Việc chính ở đầu trang đứng yên, không đổi theo phần đang xem thử.
 - **Cây nhiều cấp phải nhìn ra cấp ngay** (anh, 24/12/2026: "chưa rõ ràng về cấp bậc"): cấp trên chữ to, đậm hơn cấp dưới, không bao giờ ngược lại; cấp dưới thụt vào trong khung của cấp trên; mỗi cấp một dấu riêng (chặng: ô vuông ghi trình độ `A.oChang`, bài: vòng tròn `.pring`, phần: ô số). Hàng nào thu gọn được thì đều có mũi tên, kể cả hàng đang mở. Nền cam nhạt chỉ có nghĩa "đang học", không dùng cho "đang mở". Không dùng vạch màu.
+- **Bộ thẻ có hình thì mọi thẻ đều có hình** (24/12/2026): thiếu dù một thẻ thì cả bộ để chữ, không chèn hình đại diện chung chung vào chỗ thiếu. Thẻ cùng bộ cao bằng nhau.
 
 ## 60. Hai con số cạnh nhau phải cộng lại khớp, không khớp thì nói phần chênh là gì (24/12/2026, anh: "đúng 69/69 mà thanh tiến trình tới 77???")
 
@@ -669,3 +670,13 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 ## 61. Dải báo có nút (24/12/2026)
 
 Nút trong dải báo dùng đúng `.btn.btn-sm` kèm kiểu màu có thật (`b-r`, `b-o`); chữ, biểu tượng canh giữa theo nút, nút sát phải, điện thoại thì xuống dòng. Việc đó đã có nút ở ngay khối bên dưới thì dải báo không lặp lại nút. `bo-cuc-test.js` chặn nút thiếu kiểu màu.
+
+## 62. Xuống dòng đúng chỗ (24/12/2026, anh gửi vòng "81% khả năng đạt / B1": "gãy chữ làm ngữ cảnh câu bị lệch", rồi "thừa chỗ nhưng vẫn bị cắt dòng")
+
+- **Không rớt lẻ:** dòng cuối có ít nhất hai chữ. **Không gãy cụm:** số đi với đơn vị (30 phút), chữ dẫn đi với số, trình độ (Bài 3, VSTEP B1, đạt B1), mũi tên đi với hai đầu (A2 → B1), dấu "·" không đứng đầu dòng.
+- **Còn chỗ thì không xuống dòng:** không dùng `text-wrap: balance` hay `pretty` cho chữ canh trái (nó chia đều dòng nên xuống dòng khi bên phải còn trống), chỉ dùng cho chữ canh giữa. Không đặt `max-width` cho câu phụ hẹp tới mức một câu vừa một dòng lại thành hai.
+- **Không sửa tay từng câu, không chèn `<br>`** để canh dòng: chữ sửa được trong admin và màn hình mỗi máy một cỡ. `src/js/ngat-dong.js` tự lo cho mọi chữ trên app, admin, Cổng Mentor, web (đổi dấu cách thành dấu cách dính ngay trước khi vẽ). Khung quá hẹp thì nó trả lại dấu cách thường để không tràn.
+- Chữ vẫn gãy sau đó là do **ô quá hẹp**: sửa bố cục (bớt cột, đưa nút xuống dòng), không thu chữ.
+- Mã nào đọc chữ từ trang rồi so sánh thì qua `A.ngat.bo(chữ)`, hoặc dùng `\s` thay dấu cách trong biểu thức. Bài kiểm có đọc chữ thì lấy `chromium` từ `scripts/chu-thuong.js`.
+- `scripts/ngat-dong-test.js` đo mọi màn ở 5 cỡ; web: `scripts/kiem-tra-ngat-dong.js`. Chỗ cố ý để thì ghi vào `BO_QUA` kèm lý do.
+- **Giữ cụm mà tốn thêm một dòng thì thôi giữ:** "Học Bài 4, phần 3 đến / 11: The waiting game" (2 dòng) hơn 3 dòng thừa chỗ. `ngat-dong.js` tự đo; bài kiểm báo "thêm dòng".

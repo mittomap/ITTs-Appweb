@@ -65,7 +65,7 @@ check(api('new', Object.assign({}, base, { id: 'ZZZ999', tok: tok() })).error ==
   Object.keys(sheets).forEach((k) => delete sheets[k]);
   const srv = http.createServer((q, r) => { let b = ''; q.on('data', (d) => { b += d; }); q.on('end', () => { const p = Object.fromEntries(new URLSearchParams(b)); r.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }); r.end(gas(p)); }); }).listen(0);
   const API = 'http://localhost:' + srv.address().port + '/x';
-  const { chromium } = require('playwright'); const br = await chromium.launch(), ctx = await br.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage(), errs = [];
+  const { chromium } = require('./chu-thuong.js'); const br = await chromium.launch(), ctx = await br.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage(), errs = [];
   p.on('pageerror', (e) => errs.push(e.message));
   await ctx.addInitScript((api) => { window.ITTS_TEST_API = api; }, API);
   await p.goto(ORIGIN + 'index.html#/'); await p.waitForTimeout(1200);

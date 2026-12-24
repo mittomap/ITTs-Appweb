@@ -112,6 +112,7 @@ node scripts/cover-levels-test.js  # bìa mặc định mọi trình độ (ản
 node scripts/logic-test.js         # vào được, ra được, Back đúng, nút tới đúng chỗ, con số khớp: 8 loại học viên, admin, Mentor (~1 phút; smoke-test tự gọi; thêm tên loại để chạy riêng)
 node scripts/bam-test.js           # khi sửa màn học, nút, hộp thoại: bấm nhanh hai lần không nhảy câu, nút chuyển trang đứng yên; mọi dạng câu, 7 khóa, máy tính + điện thoại (~2 phút; KHOA=vstep-b1 chạy một khóa; smoke-test tự gọi)
 node scripts/cuon-test.js          # khung cao hơn màn hình vẫn đọc hết, có dấu báo, không che câu: 28 màn, 7 cỡ (~1 phút; smoke-test tự gọi; ANH=/thư/mục để chụp mọi màn)
+node scripts/ngat-dong-test.js     # chữ xuống dòng: rớt lẻ, gãy cụm, xuống sớm, tràn; mọi màn, 4 cỡ (~2 phút; smoke-test tự gọi; GHI=file.json: ghi mọi chỗ)
 node scripts/ux-test.js            # việc chính ở màn đầu, không trang cụt, không mất bài dở (~20 giây; smoke-test tự gọi)
 node scripts/muc-tieu-test.js      # khi sửa mục tiêu, trang chọn lộ trình, Lộ trình, nhóm đề (~10 giây)
 node scripts/cau-chu-test.js      # khi sửa chữ (dưới 2 giây; smoke-test tự gọi)
@@ -147,6 +148,7 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | `so-gio-test.js` | Số phút mỗi phần, số tuần mỗi chặng, giờ mỗi ngày của Lộ trình khớp với tư vấn; số phần mỗi bài là số thật. Địa chỉ: `BASE` |
 | `tin-nhan-test.js` | Bấm mọi nút Zalo có tin viết sẵn: tin đọc như người nhắn (không nhãn, gạch đầu dòng, link), đủ điều học viên đã chọn. `IN=1` in hết tin (~20 giây) |
 | `khoa-test.js` | Trang khóa: đủ chặng, link vào đúng chặng, mở và thu gọn, Quay lại, quyền vào bài, cột bài trong màn học; 6 loại học viên, 2 cỡ màn |
+| `nguon-test.js` | Nhãn OLMS / Demo: bài mang nhãn OLMS đúng là bản công cụ kéo về, bài tự soạn không mang nhãn, tắt công tắc hoặc bán thật thì ẩn, ảnh tự chụp không có nhãn (~15 giây) |
 | `cao-the-test.js` | Thẻ khóa ở trang Khóa học: chiều cao tối đa ở 4 cỡ màn, đủ mọi thành phần, bé không đè nút |
 | `da-mua-test.js` | Người đã mua đổi đầu ra, đổi VSTEP và APTIS: đủ hạn, thiếu, hết hạn, TOEIC mua riêng, mục tiêu chỉ đổi khi bấm nhận; khối mua thêm ở màn khách theo tới thanh toán |
 | `so-thang-test.js` | Màn kết quả tư vấn của khách: quét kỳ thi × đầu ra × trình độ × thời gian × giờ học; giờ trên nút = giờ dưới số tuần, tổng tuần chặng = số tuần, thanh tháng = câu dưới thanh = nút Mua = số gợi ý (kể cả khi trang Học phí còn nhớ số khác), kéo thì câu đổi theo, nút Về N tháng, không còn tiết kiệm / giá gạch. smoke-test tự gọi |

@@ -1,7 +1,7 @@
 /* Mẹo trên câu hỏi trong buổi học (views/lesson.js, A.lessonTips): đúng kỹ năng, không lộ đáp án, không có ở Mini-test. Quét MỌI hoạt động của mọi khóa.
    Kèm đếm theo câu, làm lại đúng câu sai, nút Quay lại đóng hộp thoại.
    Chạy: python3 scripts/may-chu.py & node scripts/meo-test.js   (~20 giây; ORIGIN đổi cổng; smoke-test.js tự gọi) */
-const { chromium } = require('playwright'), O = process.env.ORIGIN || 'http://localhost:8765/', U = O + (process.env.PAGE || 'dev.html');
+const { chromium } = require('./chu-thuong.js'), O = process.env.ORIGIN || 'http://localhost:8765/', U = O + (process.env.PAGE || 'dev.html');
 let fail = 0; const ok = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') + m + (c || i === undefined ? '' : '  ·  ' + JSON.stringify(i))); if (!c) fail++; };
 (async () => {
   const b = await chromium.launch(), errs = [];

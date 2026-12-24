@@ -259,7 +259,7 @@ window.App = window.App || {};
         if (!fn) { f.appendChild(tn); return; }
         if (fn.nodeType !== tn.nodeType || (fn.nodeType === 1 && fn.tagName !== tn.tagName)) { f.replaceChild(tn, fn); return; }
         if (fn.nodeType === 1) { attrs(fn, tn); kids(fn, tn); if (fn.tagName === 'SELECT' && fn !== act) fn.value = tn.value; }
-        else if (fn.nodeValue !== tn.nodeValue) fn.nodeValue = tn.nodeValue;
+        else if (A.ngat ? A.ngat.bo(fn.nodeValue) !== A.ngat.bo(tn.nodeValue) : fn.nodeValue !== tn.nodeValue) fn.nodeValue = tn.nodeValue; /* bỏ qua dấu cách dính (ngat-dong.js) */
       });
       for (let i = T.length; i < F.length; i++) F[i].remove();
     };

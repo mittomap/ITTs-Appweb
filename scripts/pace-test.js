@@ -1,7 +1,7 @@
 /* Kiểm tra Nhịp học (src/js/pace.js): chỉ tính thời gian thao tác thật, loại khoảng đứng yên, dừng khi rời tab,
    cộng tiếp khi tải lại trang, ghi mẫu khi làm bài thật, nhắc làm vội, chỉnh lộ trình, trang quản trị Nội dung cần xem lại (link cũ #/toc-do-hoc vẫn mở được).
    Chạy: python3 scripts/may-chu.py (ở thư mục gốc), rồi node scripts/pace-test.js  (cần Playwright) */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const BASE = process.env.BASE || 'http://localhost:8765/index.html', ORIGIN = BASE.replace(/\/[^/]*$/, '/');
 (async () => {
   const b = await chromium.launch(); let fail = 0;

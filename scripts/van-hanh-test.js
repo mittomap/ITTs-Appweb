@@ -1,7 +1,7 @@
 /* Chuyện chạy đúng mà ngoài đời không ổn, bắt được khi đóng vai người dùng thật (docs/14). Mỗi bài giữ một chỗ đã sửa để không tái phát:
    chặng bắt đầu, mục tiêu sau khi mua, buổi chia theo giờ học, hạn học TOEIC, suất tài trợ mở ở máy khác, chế độ Đang bán thật, trang Sẵn sàng mở bán.
    Chạy: python3 scripts/may-chu.py & node scripts/van-hanh-test.js  (~30 giây; máy chủ giả, smoke-test.js tự gọi) */
-const { chromium } = require('playwright'), may = require('./may-chu-gia')();
+const { chromium } = require('./chu-thuong.js'), may = require('./may-chu-gia')();
 const O = process.env.ORIGIN || 'http://localhost:8765/', U = O + 'index.html';
 let fail = 0; const check = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') + m + (c || i === undefined ? '' : '  ·  ' + JSON.stringify(i))); if (!c) fail++; };
 
@@ -89,7 +89,7 @@ let fail = 0; const check = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') +
     await dung({ thang: 2, ngay: 90 }); await di(p, '#/lo-trinh'); let t = await p.innerText('.pl-hero');
     check(/trước ngày thi/.test(t) && !!(await p.$('.pl-hero [data-renew]')), 'khóa hết hạn trước ngày thi: báo ngay, có nút Gia hạn', t.slice(0, 200));
     const fx = await p.$$eval('.pl-fix button', (L) => L.map((x) => x.innerText)); check(fx.length > 0 && !/việc/.test(t), 'lộ trình quá dày: có nút làm theo được, đếm theo buổi', [fx, t.slice(0, 200)]);
-    await p.click('.pl-fix [data-stpick]'); await p.waitForTimeout(300); await p.click('.dlg [data-ststage$="vstep-b2"]'); await p.waitForTimeout(500); const v = await p.innerText('#view'); check(/Việc hôm nay[\s\S]*Aiming for B2/.test(v) && !/\(chặng A1-A2\)/.test(v) && await p.evaluate(() => App.myCourse()) === 'vstep-b2', 'đổi chặng: việc hôm nay và lộ trình theo chặng mới', [await p.evaluate(() => App.myCourse()), v.slice(0, 1200)]);
+    await p.click('.pl-fix [data-stpick]'); await p.waitForTimeout(300); await p.click('.dlg [data-ststage$="vstep-b2"]'); await p.waitForTimeout(500); const v = await p.innerText('#view'); check(/Việc hôm nay/.test(v) && v.includes(await p.evaluate(() => App.sessionsOf('vstep-b2')[0].title)) && !/\(chặng A1-A2\)/.test(v) && await p.evaluate(() => App.myCourse()) === 'vstep-b2', 'đổi chặng: việc hôm nay và lộ trình theo chặng mới', [await p.evaluate(() => App.myCourse()), v.slice(0, 1200)]);
     await p.evaluate(() => { const s = App.store.get(); s.lastLesson = App.sessionsOf('vstep-b1')[0].id; App.store.save(); }); check(await p.evaluate(() => App.myCourse()) === 'vstep-b2', 'mở thử một buổi chặng khác: chặng đang học không đổi theo');
     await dung({ thang: 12, ngay: 300 }); await p.evaluate(() => { const s = App.store.get(); s.plan = Object.assign({ mins: 60 }, s.plan, { mins: 60, day: App.dayKey(new Date(Date.now() - 20 * 864e5)), tasks: ['s:' + App.sessionsOf('vstep-a2')[0].id], tick: {} }); s.activity = { [App.dayKey(new Date(Date.now() - 20 * 864e5))]: 20 }; App.store.save(); }); await di(p, '#/lo-trinh'); check(/nghỉ 19 ngày/.test(await p.innerText('#view')), 'học lần cuối 20 ngày trước: báo nghỉ 19 ngày');
     /* Học viên có nhiều dữ liệu nhịp học: trang Lộ trình không được đứng máy (từng mất hơn 5 giây) */

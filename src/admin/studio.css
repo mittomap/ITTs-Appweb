@@ -154,8 +154,8 @@ select.st-in{cursor:pointer}
 .st-ses{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;position:relative}
 .st-ses>b{flex:none;min-width:34px;height:34px;padding:0 6px;border-radius:9px;background:var(--soft2);display:grid;place-items:center;font-size:13px}
 .st-ses.has>b{background:var(--redT);color:var(--redI,#b4141f)}
-.st-ses span{flex:1;min-width:0;display:flex;flex-direction:column;font-weight:600;font-size:13.5px}
-.st-ses span small{font-weight:500;color:var(--faint);font-size:12px}
+.st-ses>span{flex:1;min-width:0;display:flex;flex-direction:column;font-weight:600;font-size:13.5px}
+.st-ses>span small{font-weight:500;color:var(--faint);font-size:12px}
 .st-ses:hover{border-color:var(--line2)}
 .st-ses.st-new{border-style:dashed;color:var(--red);justify-content:center;font-weight:600;width:100%}
 .st-add-ses .st-menu{left:auto;right:0}

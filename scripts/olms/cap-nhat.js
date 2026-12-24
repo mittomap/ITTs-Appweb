@@ -22,7 +22,7 @@ const says = (g) => [g.p, g.instr, g.prompt, g.q].map(nx).join('\n');
 const noPic = (g, before) => !/mô tả ở trên|Tranh(?: [A-D\d])?: \S/.test(says(g)) && !((g.kind !== 'speak' || g.audio) && !/nhìn|look at/i.test(says(g))) && /nhìn (?:vào )?(?:các )?(?:\d+ |hai )?(?:tranh|hình|ảnh)|look at the (?:picture|photo)|(?:tả|describe) (?:the |this |bức )?(?:tranh|ảnh|picture|photo)(?! bạn)/i.test(says(g)) && !g.img && !g.pic && !g.pics && !before.some((x) => x.img || x.pic) && !JSON.stringify(g).includes('"img"');
 const noAudio = (g, before) => /(?:^|\n)\s*(?:\d+[.)]\s*)?(?:nghe (?!lại|\d)|listen\b)/i.test([g.p, g.instr].map(nx).join('\n')) && !['ar', 'speak', 'write'].includes(g.kind) && !g.audio && !(g.qs || []).some((q) => q.audio) && !before.some((x) => x.audio);
 
-function merge({ gen, repo, moc, fixed, err }) {
+function merge({ gen, repo, moc, fixed, err, nguon: nguon0 }) {
   const doi = [], giu = [], nho = {}, out = { repo: {}, P: null, moc: { ...moc, bai: { ...moc.bai }, buoi: { ...moc.buoi } } };
   const N = out.moc, name = (p) => '“' + [p.name, p.title].filter(Boolean).join(': ').replace(/\s+/g, ' ') + '”';
   const check = (p, where, im) => { /* bỏ trang thiếu tranh, thiếu tiếng, sai luật; trả về phần còn làm được */
@@ -134,7 +134,26 @@ function merge({ gen, repo, moc, fixed, err }) {
   /* tên buổi, trọng tâm, bảng Tự đánh giá sửa riêng */
   require('./sua-cau-moi.js').BUOI.forEach(([k, x, y]) => { const [c, no] = k.split('/'), L = out.repo[c] || [], i = L.findIndex((s) => s.no === +no && s.src === 'olms'); if (i < 0) return; const s = L[i], o = { title: s.title, sub: s.sub, focus: s.focus, self: s.self }; if (typeof x === 'object' && x) { L[i] = { ...s, ...x }; return; } if (x === null) { if (!s.focus.some((f) => f[0] === y[0])) L[i] = { ...s, focus: s.focus.concat([y]) }; return; } const t = JSON.stringify(o); if (t.includes(x) && !t.includes(y)) L[i] = { ...s, ...JSON.parse(t.split(x).join(y)) }; });
   if (deMoi.length) cur.forEach((t) => { if (!gen.P.some((x) => x.id === t.id)) giu.push(`Đề luyện “${t.title}”: không còn trên OLMS, app vẫn giữ`); });
-  return { ...out, doi, giu, nho, thieu, sua: doi.filter((x) => /: cập nhật /.test(x)).length };
+  /* Tên bài học luôn theo đúng tên buổi trên OLMS (anh dặn 24/12/2026: để tên tự đặt thì nhìn hai bên tưởng hai khóa khác nhau). Buổi app tự soạn, OLMS chưa có thì giữ tên của app.
+     Đồng thời xếp nhãn OLMS / Demo (src/js/nguon.js): bài chỉ được nhãn OLMS khi đủ phần, đúng thứ tự, cùng tên và từng phần đúng là bản dựng từ nội dung OLMS lúc này; lệch hay chưa so được thì là Demo */
+  const nguon = { bai: {}, de: [] }, lech = Object.keys((nguon0 || {}).bai || {}).filter((c) => !G[c]).map((c) => `${c}: lần này không thấy khóa trên OLMS`); /* khóa, đề lần này không so được thì về Demo */
+  Object.keys(G).forEach((c) => {
+    const L = out.repo[c]; if (!L) return; let n = 0; nguon.bai[c] = [];
+    G[c].forEach((g) => {
+      const i = L.findIndex((s) => s.no === g.no), ids = N.buoi[c + '/' + g.no] || []; if (i < 0 || L[i].src !== 'olms') return;
+      if (g._ten && (L[i].title !== g._ten || L[i].sub)) { L[i] = { ...L[i], title: g._ten, sub: '' }; const cu = (repo.R[c] || []).find((s) => s.no === g.no) || {}; if (cu.title !== g._ten || cu.sub) n++; }
+      const s = L[i], ly = g._thay ? 'app thay tranh OLMS chưa có bằng hình khác' : g._an ? `tài khoản không thấy ${g._an} bài` : ids.join() !== g.parts.filter((p) => !(N.bai[p._id] || {}).giu).map((p) => p._id).join() ? 'thiếu, thừa hoặc khác thứ tự phần' : '';
+      /* sửa tay trong app rồi cũng thành luật ở sua.js: bản dựng lại trùng hệt bản trong app thì coi như chưa sửa tay, lần OLMS đổi sau lại tự cập nhật */
+      if (!ly) g.parts.forEach((p) => { const m = N.bai[p._id], r = s.parts[ids.indexOf(p._id)]; if (m && !m.giu && !p._hong && r && m.raw === p._raw && hash(r) !== m.out && hash(r) === hash(check(p, '', 1))) m.out = hash(r); });
+      const x = ly || g.parts.map((p) => { const m = N.bai[p._id], r = s.parts[ids.indexOf(p._id)]; return p._hong ? name(p) + ': có dạng câu app chưa đọc được' : m && m.giu ? '' : !m || m.raw !== p._raw ? name(p) + ': OLMS đã đổi, app chưa theo' : !r || hash(r) !== m.out ? name(p) + ': app đã sửa tay' : ''; }).find(Boolean);
+      if (x) lech.push(`${c} buổi ${g.no}: ${x}`); else nguon.bai[c].push(g.no);
+    });
+    if (n) doi.push(`${c}: đặt tên ${n} bài học theo đúng tên trên OLMS`);
+  });
+  /* tên mọi bài của chặng có bài OLMS: file nguồn chép vào A.SYLLABUS để hộp chương trình, web giới thiệu cũng theo */
+  nguon.ten = {}; Object.keys(out.repo).forEach((c) => { const t = {}; if (!out.repo[c].some((s) => s.src === 'olms')) return; out.repo[c].forEach((s) => { t[s.no] = s.title; }); nguon.ten[c] = t; });
+  if (!thieuDe) nguon.de = deMoi.filter((t) => { const m = N.bai['de:' + t.id], r = out.P.find((x) => x.id === t.id); return m && r && m.raw === H(t) && H(r) === m.out; }).map((t) => t.id);
+  return { ...out, nguon, lech, doi, giu, nho, thieu, sua: doi.filter((x) => /: cập nhật /.test(x)).length };
 }
 /* Tên buổi (chỉ khi thay cả buổi) lấy từ danh mục OLMS; trọng tâm và bảng Tự đánh giá lấy theo tên bài, vì bản cũ nhắc bài không còn ("làm lại Practice 3") */
 const CU = /(?:Vocabulary|Grammar|Ngữ pháp|Practice|VSTEP|APTIS|Nghe|Đọc) (?:\d|[A-D]\b)/, cuKy = (s) => s.src === 'olms' && (s.self || []).some((x) => CU.test(x[1]));
@@ -176,7 +195,7 @@ Object.values(gen.R).forEach((L) => L.forEach((s) => s.parts.forEach((p) => p.pa
 const repo = { R: { ...A.COURSE_SESSIONS, 'vstep-b1': A.VSTEP_SESSIONS }, P: A.PRACTICE.filter((t) => /-olms-/.test(t.id)) };
 const cu = JSON.parse(JSON.stringify(repo));
 Object.values(repo.R).forEach((L) => L.forEach((s) => { if (s.src === 'olms' && !s.r) { s.r = dau(s.parts); thieuDau = 1; } }));
-const R = merge({ gen, repo: JSON.parse(JSON.stringify(repo)), moc, fixed, err: (g) => { try { return QT.owns(g.kind) || ['mc', 'match', 'order'].includes(g.kind) ? QT.err(g, {}) : []; } catch (e) { return ['sai cấu trúc']; } } });
+const R = merge({ gen, repo: JSON.parse(JSON.stringify(repo)), moc, fixed, nguon: A.NGUON, err: (g) => { try { return QT.owns(g.kind) || ['mc', 'match', 'order'].includes(g.kind) ? QT.err(g, {}) : []; } catch (e) { return ['sai cấu trúc']; } } });
 R.giu = [...(gen.chua || []), ...new Set(R.giu)];
 /* Bài đang giữ được nhắc lại mỗi lượt tới khi OLMS sửa: hoạt động thiếu tranh, thiếu tiếng chỉ phát hiện ở lượt bài đổi, nên nhớ theo mã bài */
 {
@@ -185,16 +204,19 @@ R.giu = [...(gen.chua || []), ...new Set(R.giu)];
   if (!process.env.LUAT_MOI) Object.keys(cu).forEach((id) => { if (!con[id] && ten[id] === cu[id].raw) { con[id] = cu[id]; cu[id].ly.forEach((x) => { if (!R.giu.includes(x)) R.giu.push(x); }); } });
   R.moc.giu = con;
 }
+if (JSON.stringify(R.nguon) !== JSON.stringify(A.NGUON)) R.doi.push('Nhãn OLMS / Demo: xếp lại theo lần so này'); /* nhãn đổi cũng phải build */
 R.moc.giuBam = H(R.giu);
 if (process.env.OLMS_IDX) R.moc.idx = process.env.OLMS_IDX;
 const md = ['', R.doi.length ? `**Đã đưa vào app (${R.doi.length}):**` : '**Không có gì mới để đưa vào app.**', ...R.doi.map((x) => '- ' + x), '', ...(R.giu.length ? [`**Đang giữ lại, cần xem trên OLMS (${R.giu.length}):**`, ...R.giu.map((x) => '- ' + x)] : ['Không có bài nào bị giữ lại.']), ''].join('\n');
 console.log(md);
+console.log(`Nhãn OLMS: ${Object.keys(R.nguon.bai).map((c) => c + ' ' + R.nguon.bai[c].length).join(', ')}, đề luyện ${R.nguon.de.length}` + (R.lech.length ? '\nChưa được nhãn OLMS:\n- ' + R.lech.join('\n- ') : ''));
 const BAO = arg('--bao'); if (BAO) fs.writeFileSync(BAO, md);
 /* Cầu chì: gần nửa số bài đổi trong một lượt thì nhiều khả năng tài khoản đọc được ít hơn (vd bị ẩn đáp án), không phải học thuật sửa. Đúng là sửa thật thì chạy với DOI_NHIEU=1 */
 const TONG = Object.values(moc.buoi).flat().length;
 if (R.sua > Math.max(50, TONG * 0.4) && !process.env.DOI_NHIEU) { console.log(`DUNG=${R.sua}/${TONG} bài đổi cùng một lượt, có thể tài khoản OLMS không đọc được đủ đáp án. App giữ nguyên.`); process.exit(5); }
 if (process.argv.includes('--ghi')) {
   require('./ghi.js').save(R.doi.length || thieuDau ? { R: R.repo, P: R.P, cu } : null, root);
+  require('./ghi.js').nguon(R.nguon, root);
   fs.writeFileSync(MF, JSON.stringify(R.moc, null, 0).replace(/("(?:[a-z]+:)?[^"]{6,}":(?:\{|\[))/g, '\n$1') + '\n');
 }
 console.log('SO_DOI=' + R.doi.length + '\nGIU_MOI=' + (R.moc.giuBam === moc.giuBam ? 0 : 1));

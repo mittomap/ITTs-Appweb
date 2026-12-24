@@ -1646,6 +1646,7 @@ Anh: "học APTIS, thì a vào 1 chỗ là xong, chặng chưa tới thì nó th
 - **Xem trước không đổi quyền học:** `A.courseAccess`, `A.sessionOpen`, gợi ý học bài trước giữ như cũ.
 - **Màn học:** cột bài bên trái có tên khóa, chặng đang học, các chặng khác thu gọn; bấm là xổ danh sách bài. Khách học thử chỉ thấy chặng đang mở.
 - Chữ sửa ở admin › Chữ giao diện (`ck...`). Kiểm: `node scripts/khoa-test.js`.
+- Nhãn **OLMS / Demo** cạnh tên chặng, bài, đề luyện, đề thi thử (24/12/2026): để đội mình kiểm nội dung, tắt ở admin › Sẵn sàng mở bán. docs/06.
 - **Khóa học của bạn (24/12/2026, anh: "liệt kê các khoá học đã chọn hoặc đã học, bấm vào thì nó vào trang khoá học", "vẫn đủ nổi bật"):** `A.khoaList` (`views/khoa.js`) nằm giữa thanh tư vấn và thẻ mục tiêu ở trang Khóa học. Mỗi kỳ thi một thẻ (tên khóa, số chặng, số bài, nhãn Đang học / Chưa học / Đã xong khi học hết các chặng tới mục tiêu / Đã hết hạn / Đang học thử), bấm cả thẻ là vào trang khóa. Khóa đang theo đứng trước. Người chưa mua chỉ thấy khi đã học thử hay đã tư vấn. Chưa có gì, hoặc đang bán lẻ khóa (mỗi khóa đã có thẻ riêng) thì không hiện. Người chưa mua thì tiêu đề là "Khóa bạn đang xem", chỉ mới tư vấn thì không có nhãn. Điện thoại: mỗi khóa một hàng ngang. Chữ: `khTitle`, `khTitle0`, `khGo`, `khNew`, `khTry`.
 - **Cấp bậc (24/12/2026):** ô trình độ của chặng (`A.oChang`, ghi đủ kỳ thi và mức như VSTEP B1, TOEIC 450; viền chạy theo phần trăm, xong thì nền xanh, có dấu tích) dùng chung ở trang khóa và cột bài màn học. Cột bài: khóa 20px, chặng 16,5px, bài 14,5px thụt 30px; chặng đang học thu gọn được, khi thu gọn ghi thêm "Đang ở Bài n" (`ckAt`, sửa trong admin). Khách học thử và khóa một chặng cũng có hàng chặng. Bản học nhanh lùi vào dưới chặng gốc.
 
@@ -1662,6 +1663,10 @@ Anh: "học APTIS, thì a vào 1 chỗ là xong, chặng chưa tới thì nó th
 - **Cấp khóa, ngày Mentor cho học viên (23/12/2026):** trước đây học 1-1 tặng 24 tháng app và 8 ngày Mentor nhưng admin không có chỗ cấp. Nay admin › Đơn chuyển khoản có ô cấp theo số điện thoại, xem tên và gói đang có trước khi cấp, ghi vào lịch sử mua của học viên. Chữ báo cho học viên sửa ở `settings.js` (`capGot`, `capApp`, `capMt`, `capLine`).
 - **Khóa hết hạn vẫn xem được bài đã nộp (23/12/2026):** trang Bài thầy giao giữ điểm, nhận xét; muốn nộp lại thì gia hạn.
 
+## Chữ xuống dòng đúng chỗ (24/12/2026)
+
+- `src/js/ngat-dong.js` theo dõi trang và dính các cụm không nên tách, nên chữ mới hay chữ sửa trong admin đều tự theo. Đo trước khi sửa: 932 chỗ rớt lẻ, gãy cụm, xuống sớm trên app, admin, Cổng Mentor; web 235 chỗ. Luật: docs/10 mục 62.
+- Sửa bố cục kèm theo: câu hỏi trình độ TOEIC ở Tư vấn trên điện thoại xếp 2 cột (trước 5 cột, mỗi ô 60px); khối Học 1-1 xuống một cột ở máy tính bảng; tên bài demo TOEIC nằm riêng một dòng; hàng chặng vừa một dòng trên máy 360px; câu phụ ở trang trống và đầu trang admin rộng hơn.
 ## Nút chữ i cho từng module ở chỗ mua (24/12/2026)
 
 - Anh báo popup Mua thêm tab Module: sáu dòng cùng ghi "Mua một lần, mở được khi bạn có khóa học còn hạn" nên không biết module làm gì. Trang Thanh toán mục Module bị y hệt.

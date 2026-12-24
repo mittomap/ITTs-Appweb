@@ -1,5 +1,5 @@
 /* Đã bỏ tim trong bài học (anh, 24/12/2026): nháp cũ mở ra không còn chữ, ô số nào về tim, câu khác giữ nguyên. Cần máy chủ cổng 8765 */
-const fs = require('fs'), path = require('path'), { chromium } = require('playwright');
+const fs = require('fs'), path = require('path'), { chromium } = require('./chu-thuong.js');
 const CU = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'admin-draft-15-12.json'), 'utf8'));
 (async () => {
   const b = await chromium.launch(), p = await b.newPage(); await p.route(/^https?:\/\/(?!localhost)/, (r) => r.abort());
