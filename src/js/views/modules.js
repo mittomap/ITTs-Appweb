@@ -68,7 +68,7 @@
     function check() {
       const ans = S.words[qi][1], ok = norm(typed) === ans;
       res[qi] = ok && hint === 0; state = ok ? 'ok' : 'no'; A.tieng(state);
-      if (ok) store.addXP(hint ? 1 : 3);
+      store.markDay();
       A.tts.play(ans, null); draw();
     }
     return {

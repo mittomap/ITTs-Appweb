@@ -185,7 +185,7 @@
     }
     function nextSec() {
       stop(); D.sec++; D.tab = 0;
-      if (isDone()) { D.rev = 0; const ok = AUTO.reduce((t, si) => t + score(si), 0), all = AUTO.reduce((t, si) => t + tot(si), 0) || 1; store.addTest({ id: T.id, title: 'Thi thử ' + LV + ' · ' + T.title + ' (' + autoNames + ')', skill: 'mock', score10: Math.round(ok / all * 20) / 2, ...(AUTO.reduce((t, si) => t + sum(SX[si].qs, (q) => did(q, D.ans[si][q.n])), 0) * 2 < all ? { phan: 1 } : {}), flags: A.clk.sum(D.clk) }); store.addXP(ok * A.xpRule('mockQ') + A.xpRule('mockDone')); wrongs(); }
+      if (isDone()) { D.rev = 0; const ok = AUTO.reduce((t, si) => t + score(si), 0), all = AUTO.reduce((t, si) => t + tot(si), 0) || 1; store.addTest({ id: T.id, title: 'Thi thử ' + LV + ' · ' + T.title + ' (' + autoNames + ')', skill: 'mock', score10: Math.round(ok / all * 20) / 2, ...(AUTO.reduce((t, si) => t + sum(SX[si].qs, (q) => did(q, D.ans[si][q.n])), 0) * 2 < all ? { phan: 1 } : {}), flags: A.clk.sum(D.clk) }); if (D.ans.some((x) => x && Object.keys(x).length) || D.wb.concat(D.wt).some((x) => x && String(x).trim())) store.markDay(); wrongs(); }
       save(); draw(false); scrollTo({ top: 0 }); startTimer();
     }
     /* Sổ câu sai của Thi thử: ghi từng câu Đọc, Nghe (Viết tự chấm nên không đưa vào) */

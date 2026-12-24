@@ -321,9 +321,9 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       check(await p.locator('.dr-dots li.ok, .dr-dots li.no').count() === i + 1, `drill: dot ${i + 1} marked`);
       await p.click('[data-act="next"]'); await p.waitForTimeout(100);
     }
-    check(await p.locator('.dr-end .dr-tile').count() === 4, 'drill: summary tiles');
-    await p.click('[data-act="again"]'); await p.waitForTimeout(100);
-    check(await p.locator('.dr-dots li.cur').count() === 1 && /0 XP/.test(await p.locator('.dr-pill.xp').innerText()), 'drill: replay resets');
+    check(await p.locator('.dr-end .dr-tile').count() === 3 && !/XP/.test(await p.locator('.dr-end').innerText()), 'drill: summary tiles');
+    await p.waitForTimeout(450); /* nút này nằm đúng chỗ nút Xem kết quả vừa bấm: chờ qua chốt chống bấm đúp */ await p.click('[data-act="again"]'); await p.waitForSelector('.dr-pill.cb', { timeout: 3000 }).catch(() => 0);
+    check(await p.locator('.dr-dots li.cur').count() === 1 && /x0/.test(await p.locator('.dr-pill.cb').innerText()), 'drill: replay resets');
     check(!errs.length, 'drill: no JS errors ' + errs.join(' | '));
     /* Mở trước buổi chưa tới lượt: nút Mở trên thẻ buổi → hộp hỏi nhẹ → mở đúng buổi đó và vào học (mốc % chỉ là gợi ý) */
     await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc/vstep-b1'); await p.waitForTimeout(400);
@@ -599,7 +599,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       await c2.close(); }
     check(await (async () => { const bad = []; for (const h of ['#/hoc-thu', '#/khoa-hoc', '#/luyen-tap', '#/thi-thu', '#/gio-hang', '#/thanh-toan', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/buoi-1/phan-1', '#/luyen-tap/tong-hop/mix-vstep-b1-1', '#/tu-van']) { await p.goto(BASE + h); await p.waitForTimeout(500); if (!(await p.$('.topbar .brand[href="#/"]:visible, .gx-exit:visible, .q-exit:visible, a.ib[href^="#/"]:visible'))) bad.push(h); /* bài học, đề luyện: nút thoát về trang khóa / Luyện tập, ở đó có logo về trang chủ */ } await p.goto(BASE + '#/'); await p.waitForTimeout(500); if (bad.length) console.log('không có lối về trang chủ:', bad); return !bad.length; })(), `${vp.width}px khách: mọi màn khách có lối về trang chủ (logo hoặc nút)`);
     await p.evaluate(() => { location.hash = '#/tu-van'; }); await p.waitForTimeout(300);
-    check(!!(await p.$('[data-gf="exam"]')) && !(await p.$('.chip-adm')) && !(await p.$('.chip-streak')) && !!(await p.$('.chip-login')), `${vp.width}px khách: trang chủ khách (Bạn thi gì?), nút Đăng nhập, không bánh răng, không XP`);
+    check(!!(await p.$('[data-gf="exam"]')) && !(await p.$('.chip-adm')) && !(await p.$('.chip-streak')) && !!(await p.$('.chip-login')), `${vp.width}px khách: trang chủ khách (Bạn thi gì?), nút Đăng nhập, không bánh răng, không chuỗi ngày`);
     check(await p.evaluate(() => !App.COURSES.some((c) => c.owned)), `${vp.width}px khách: không có khóa của tài khoản mẫu`);
     /* Tư vấn lộ trình (views/guest.js, thiết kế lại 22/12/2026): khung riêng không menu trái, mỗi màn một câu, bài kiểm tra chạy ngay tại chỗ,
        quay lại thì tiếp đúng câu, kết quả có Học thử Buổi 1 đúng kỳ thi, tóm tắt Zalo chỉ ghi điều khách đã chọn */
@@ -681,7 +681,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.goto(BASE + '#/ho-so'); await p.waitForTimeout(600); check(/VSTEP.*APTIS|APTIS.*VSTEP/s.test(await p.evaluate(() => (document.querySelector('[data-demoown]') || {}).innerText || '')), `${vp.width}px Hồ sơ demo: dòng khóa đang sở hữu`);
     await p.click('[data-demoown]'); await p.waitForTimeout(300); check(await p.evaluate(() => document.querySelectorAll('.dlg-do [data-domt][aria-pressed=true],.dlg-do [data-domd][aria-pressed=true]').length === 6), `${vp.width}px mở khung từ Hồ sơ: nhớ Mentor, module đang có`); await p.click('.dlg-do [data-doex=moi]'); await p.click('.dlg-do [data-domt=day]');
     await p.evaluate(() => { window.moc = 1; }); await p.click('.dlg-do [data-dlg="1"]'); await p.waitForFunction(() => !window.moc && window.App && App.demoOwn); await p.waitForTimeout(1500); /* đóng popup lùi lịch sử cùng lúc tải lại: waitForNavigation có lúc báo ERR_ABORTED dù trang tải lại đúng */
-    check(await p.evaluate(() => !App.demoOwn().length && !App.account().items.length && App.mentor().left === 5 && App.mentor().uLeft > 0 && !Object.keys(App.store.get().modules || {}).length && !App.COURSES.some((c) => c && c.owned) && !App.store.get().xp), `${vp.width}px demo chọn Học viên chưa mua khóa nào: như tài khoản mới (không khóa, không XP)`);
+    check(await p.evaluate(() => !App.demoOwn().length && !App.account().items.length && App.mentor().left === 5 && App.mentor().uLeft > 0 && !Object.keys(App.store.get().modules || {}).length && !App.COURSES.some((c) => c && c.owned) && !App.store.streak()), `${vp.width}px demo chọn Học viên chưa mua khóa nào: như tài khoản mới (không khóa, không chuỗi ngày)`);
     /* Demo không nhớ đăng nhập (anh 23/12/2026: "tắt tab là phải đăng nhập lại"): tab mới là khách; phiên cũ kiểu trước (không có dấu tab) và tab mở lại sau khi đóng đều phải đăng nhập */
     { const n = await ctx.newPage(); await n.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false })); await n.goto(BASE); await n.waitForTimeout(500); const moi = await n.evaluate(() => App.auth.guest);
       const nap = async (o) => { await n.evaluate((x) => { sessionStorage.setItem('itts-login', 'demo'); sessionStorage.setItem('itts-demo-tab', x.tab); localStorage.setItem('itts-login-last', 'demo'); }, o); if (o.ra) await n.goto('about:blank').then(() => n.waitForTimeout(3300)).then(() => n.goto(BASE)); else await n.reload(); await n.waitForTimeout(500); return n.evaluate(() => App.auth.who); };

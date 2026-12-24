@@ -4,17 +4,17 @@
   const { esc, store, icon } = A;
   const key = (d) => { const x = new Date(d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
   const isoKey = (d) => A.dayKey(d);
-  const act = () => { const a = store.get().activity || {}, o = {}; Object.keys(a).forEach((k) => { o[k] = a[k] || 0.1; }); return o; }; /* ngày có làm bài mà 0 XP vẫn là ngày học */
-  /* Lượt bảo vệ chuỗi: lỡ đúng 1 ngày mà còn lượt thì tự dùng, chuỗi nối tiếp. Đạt mục tiêu XP 7 ngày liền thì được thêm 1 lượt (giữ nhiều nhất SH_MAX) */
+  const act = () => { const a = store.get().activity || {}, o = {}; Object.keys(a).forEach((k) => { o[k] = a[k] || 0.1; }); return o; }; /* bản lưu cũ có ngày học ghi 0 */
+  /* Lượt bảo vệ chuỗi: lỡ đúng 1 ngày mà còn lượt thì tự dùng, chuỗi nối tiếp. Học 7 ngày liền thì được thêm 1 lượt (giữ nhiều nhất SH_MAX) */
   const SH_MAX = 3, back = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return isoKey(d); };
   const shields = () => {
     const st = store.get(), a = act(); let ch = false;
     if (st.streakShield == null) { st.streakShield = +A.rule('streakShields') || 0; ch = true; }
     const sd = st.shieldDays = st.shieldDays || {};
     if (st.streakShield > 0 && !a[back(1)] && !sd[back(1)] && a[back(2)]) { sd[back(1)] = 1; st.streakShield--; ch = true; }
-    const goal = A.dailyGoal ? A.dailyGoal(st.profile) : 0, from = a[back(0)] >= goal ? 0 : 1, last = st.shieldAt || '';
-    if (goal > 0 && st.streakShield < SH_MAX && [0, 1, 2, 3, 4, 5, 6].every((i) => a[back(from + i)] >= goal && back(from + i) > last)) { st.streakShield++; st.shieldAt = back(from); ch = true; }
-    if (ch) store.save(); return st.streakShield;
+    const from = a[back(0)] ? 0 : 1, last = st.shieldAt || '';
+    if (st.streakShield < SH_MAX && [0, 1, 2, 3, 4, 5, 6].every((i) => a[back(from + i)] && back(from + i) > last)) { st.streakShield++; st.shieldAt = back(from); ch = true; }
+    if (ch) { store.save(); const c = document.querySelector('.chip-streak'); if (c && c.lastChild) c.lastChild.textContent = store.streak(); } /* thanh trên vẽ trước bước này */ return st.streakShield;
   };
   setTimeout(shields, 0);
   const flame = (s, on) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 3.5 5 5.6 5 10.5A5 5 0 0 1 7 12.5c0-2 1-3.4 2-4.3.2 1.5 1 2.6 2.2 3C11 8.5 11.3 5 12 2z" fill="${on ? '#F97316' : 'var(--line2)'}"/><path d="M12 13c.8 1.3 2.2 2 2.2 3.6a2.2 2.2 0 0 1-4.4 0c0-1 .6-1.8 1.2-2.3.1.6.5 1 1 1.1-.2-.8-.2-1.6 0-2.4z" fill="${on ? '#FDBA74' : 'var(--card)'}"/></svg>`;
@@ -24,6 +24,14 @@
     days.forEach((k) => { const d = new Date(k + 'T00:00:00Z'), gap = prev ? (d - prev) / 864e5 : 0; run = gap === 1 || (gap === 2 && (store.get().shieldDays || {})[new Date(d - 864e5).toISOString().slice(0, 10)]) ? run + 1 : 1; best = Math.max(best, run); prev = d; });
     return best;
   }
+
+  /* Trang Tiến độ › Thói quen học: 7 ngày gần nhất, cùng kiểu ô với lịch chuỗi */
+  A.streakWeek = () => {
+    const a = act(), sd = store.get().shieldDays || {}, D = [6, 5, 4, 3, 2, 1, 0].map((n) => { const d = new Date(); d.setDate(d.getDate() - n); return { d, on: !!a[isoKey(d)], sv: !a[isoKey(d)] && !!sd[isoKey(d)], nay: !n }; }), n = D.filter((x) => x.on).length;
+    return `<section class="card pad stack pg-wk"><div class="row"><h3 class="pg-h3">${esc(A.uiTx(n ? 'wkT' : 'wkT0', { n }))}</h3><button type="button" class="b-link pg-wkbtn" data-streak>${esc(A.uiTx('wkBtn'))} ›</button></div>
+      <div class="stk-grid" role="img" aria-label="${esc(A.uiTx('wkT', { n }))}">${D.map((x) => `<em>${x.nay ? 'Nay' : ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][x.d.getDay()]}</em>`).join('')}${D.map((x) => `<span class="stk-d${x.on ? ' on' : ''}${x.nay ? ' today' : ''}">${x.on ? flame(20, true) : x.sv ? `<span class="stk-sv" aria-hidden="true">${icon.shield(18)}</span>` : ''}<i>${x.d.getDate()}</i></span>`).join('')}</div>
+      <p class="muted pg-note">${esc(A.uiTx(store.streak() ? (a[isoKey(new Date())] ? 'wkOn' : 'wkCho') : 'wk0', { n: store.streak() }))}</p></section>`;
+  };
 
   A.showStreak = () => {
     const now = new Date(); let y = now.getFullYear(), m = now.getMonth();
@@ -37,7 +45,7 @@
       for (let d = 1; d <= days; d++) {
         const dt = new Date(y, m, d), k = isoKey(dt), on = !!A_[k], sv = !on && !!(store.get().shieldDays || {})[k], isT = key(dt) === key(now), fut = dt > now;
         if (on) count++;
-        cells += `<span class="stk-d${on ? ' on' : ''}${isT ? ' today' : ''}${fut ? ' fut' : ''}" title="${d}/${m + 1}${on ? ' · đã học' : sv ? ' · đã dùng lượt bảo vệ' : ''}">${on ? flame(14, true) : sv ? `<span class="stk-sv" aria-hidden="true">${icon.shield(14)}</span>` : ''}<i>${d}</i></span>`;
+        cells += `<span class="stk-d${on ? ' on' : ''}${isT ? ' today' : ''}${fut ? ' fut' : ''}" title="${d}/${m + 1}${on ? ' · đã học' : sv ? ' · đã dùng lượt giữ chuỗi' : ''}">${on ? flame(14, true) : sv ? `<span class="stk-sv" aria-hidden="true">${icon.shield(14)}</span>` : ''}<i>${d}</i></span>`;
       }
       const canNext = y < now.getFullYear() || (y === now.getFullYear() && m < now.getMonth());
       return `<div class="stk-cal"><div class="stk-nav"><b>Tháng ${m + 1}/${y}</b><span><button type="button" data-stkm="-1" aria-label="Tháng trước">‹</button><button type="button" data-stkm="1" aria-label="Tháng sau" ${canNext ? '' : 'disabled'}>›</button></span></div>
@@ -57,7 +65,7 @@
     };
     document.addEventListener('click', onClick, true);
     const html = `${head}<div id="stk-cal"></div>
-      <div class="stk-foot"><div class="stk-shield" title="Lỡ 1 ngày, lượt bảo vệ tự giữ chuỗi cho bạn. Đạt mục tiêu XP 7 ngày liền để nhận thêm."><span aria-hidden="true">${icon.shield(18)}</span><div><b>Bảo vệ chuỗi: ${sh} lượt</b><small>Chuỗi vẫn được giữ nếu bạn lỡ 1 ngày</small></div></div>
+      <div class="stk-foot"><div class="stk-shield" ><span aria-hidden="true">${icon.shield(18)}</span><div><b>${esc(A.uiTx('stkSh', { n: sh }))}</b><small>${esc(A.uiTx(sh >= SH_MAX ? 'stkShMax' : 'stkShS', { max: SH_MAX }))}</small></div></div>
       <button type="button" class="btn b-o stk-share" data-stkshare>Chia sẻ</button></div>`;
     const p = A.dialog({ cls: 'dlg-streak', title: 'Chuỗi ngày học', html });
     setTimeout(paint, 0);

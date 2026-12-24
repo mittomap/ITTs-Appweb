@@ -48,8 +48,8 @@ p{margin:0}
 .topbar h1{font-size:20px}
 .topbar .brand{display:none;padding:0}
 .stats{display:flex;align-items:center;gap:8px}
-/* Số chuỗi ngày và XP trên thanh trên: màu đậm đủ tương phản (4.5:1) trên nền thẻ */
-.chip-streak{color:#C2410C}.chip-xp{color:#975A00}
+/* Số chuỗi ngày trên thanh trên: màu đậm đủ tương phản (4.5:1) trên nền thẻ */
+.chip-streak{color:#C2410C}
 
 .chip-stat{display:flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px}
 .content{flex:1;padding:8px clamp(16px,calc(3vw * var(--vf, 1)),32px) 48px;width:100%;max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
@@ -394,12 +394,6 @@ button.ses-h:hover{background:var(--soft2)}
 .skill-row .nm{display:flex;align-items:center;gap:10px;font-weight:600}
 .skill-row .v{text-align:right;font-weight:600;color:var(--mute)}
 @media (max-width:480px){.skill-row{grid-template-columns:110px minmax(0,1fr) 44px}}
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:180px;padding-top:10px}
-.week div{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
-.week i{width:100%;max-width:40px;border-radius:8px 8px 4px 4px;background:var(--grn);min-height:4px}
-.week i.zero{background:var(--soft)}
-.week small{font-size:12px;color:var(--mute)}
-.week span{font-size:12px;font-weight:600;color:var(--ink2)}
 .hist{display:flex;flex-direction:column}
 .hist>*{display:grid;grid-template-columns:minmax(0,1fr) 92px 64px;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
 .hist>:last-child{border-bottom:0}
@@ -454,7 +448,6 @@ button.ses-h:hover{background:var(--soft2)}
 .fb-bar .m{display:flex;align-items:center;gap:14px;flex:1 1 320px}
 .fb-bar strong{font-size:19px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .fb-bar p{margin-top:2px;font-size:15px}
-.xp-pill{font-size:13px;font-weight:700;color:#fff;padding:2px 10px;border-radius:999px}
 .end{padding:44px 28px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .end h3{font-size:30px;font-weight:700}
 .trophy{width:96px;height:96px;border-radius:50%;background:#FFF4E0;color:#D08A00;display:grid;place-items:center}
@@ -1466,41 +1459,6 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .mod-trial.exp{background:#FFF1EC;border-color:#FAD3C4}
 .acc-rule{margin:0;font-size:13.5px;color:var(--ink2);background:var(--soft);border-radius:10px;padding:8px 12px;line-height:1.5}
 
-/* Bảng XP */
-.chip-xp:hover{background:#FFF8E6}
-.dlg-xp{background:linear-gradient(180deg,#FFF8E6,var(--card) 30%)}
-.xp-head{display:flex;align-items:center;gap:14px}
-.xp-head h3{margin:0 0 2px;font-size:17px;color:var(--ink)}
-.xp-head p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.4}
-.xp-ring{flex:none;width:76px;height:76px;border-radius:50%;background:conic-gradient(#F59E0B calc(var(--p)*1%),#FDECC8 0);display:grid;place-items:center}
-.xp-ring>div{width:60px;height:60px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
-.xp-ring b{font-size:19px;color:#B45309}
-.xp-ring small{font-size:12px;color:var(--mute)}
-.dlg-xp .stk-stats{background:#FFF8E6;border-color:#FCE3B0}
-.dlg-xp .stk-stats div+div{border-color:#FCE3B0}
-.dlg-xp .stk-stats b{color:#B45309}
-.xp-chart{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:130px;padding:26px 8px 0;border:1px solid var(--line);border-radius:16px;background:var(--card)}
-.xp-col{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;padding-bottom:20px}
-.xp-col i{display:block;width:100%;max-width:26px;border-radius:7px 7px 3px 3px;background:#FCD9A0}
-.xp-col.hit i{background:#F59E0B}
-.xp-col.today i{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #F59E0B}
-.xp-col em{font-style:normal;font-size:12px;font-weight:700;color:#B45309;margin-bottom:2px}
-.xp-col span{position:absolute;bottom:2px;font-size:12px;font-weight:700;color:var(--ink2)}
-.xp-col.today span{color:#B45309}
-.xp-goal{position:absolute;left:8px;right:8px;border-top:1.5px dashed #F59E0B;opacity:.7;pointer-events:none}
-.xp-gl{position:absolute;top:3px;right:10px;font-size:12px;font-weight:700;color:#B45309}
-.xp-gl::before{content:'';display:inline-block;width:14px;border-top:1.5px dashed #F59E0B;vertical-align:middle;margin-right:4px}
-.xp-earn>b{font-size:14.5px;color:var(--ink)}
-.xp-earn ul{list-style:none;margin:6px 0 0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.xp-earn li{display:flex;align-items:center;gap:8px;padding:6px 10px}
-.xp-earn li+li{border-top:1px solid var(--line)}
-.xp-earn li>span{font-size:16px;flex:none}
-.xp-earn li div{flex:1;min-width:0;line-height:1.25}
-.xp-earn li b{font-size:13px;color:var(--ink)}
-.xp-earn li small{font-size:12px;color:var(--ink2)}
-.xp-earn li em{font-style:normal;font-weight:800;font-size:12.5px;color:#B45309;white-space:nowrap}
-.xp-foot{margin:0;font-size:12.5px;color:var(--mute)}
-.xp-foot a{color:var(--acI);font-weight:700}
 
 .dlg>*{flex-shrink:0}
 
@@ -1691,7 +1649,7 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .c-cover .cv-fl{fill:#fff;stroke:var(--cx);stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
 @media (max-width:600px){.c-cover{height:100px}}
 
-/* Luyện nhanh 5 phút: dải bé đồng hành (màu theo bé), chấm tiến độ, combo/XP, màn tổng kết */
+/* Luyện nhanh 5 phút: dải bé đồng hành (màu theo bé), chấm tiến độ, combo, màn tổng kết */
 .dr-wrap{gap:12px}
 .dr-hero{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:var(--radius);background:linear-gradient(120deg,var(--bf1),var(--bf2));border:1.5px solid color-mix(in srgb,var(--bfk) 18%,transparent);transition:background .3s}
 .dr-bd{flex:none;width:72px;height:72px;display:grid;place-items:center;border-radius:50%;background:var(--bfw)}
@@ -1705,7 +1663,6 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .dr-pill{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:999px;background:var(--bfw);font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink2);border:1px solid color-mix(in srgb,var(--bfk) 14%,transparent)}
 .dr-pill.tm.low{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent);animation:recPulse 1s infinite}
 .dr-pill.cb{color:var(--faint)}.dr-pill.cb.on{color:var(--orgI);background:#FFF1E6;border-color:#FDBA8C}
-.dr-pill.xp{color:var(--amb)}
 .dr-pill.pop{animation:drPop .45s}
 @keyframes drPop{40%{transform:scale(1.25)}}
 .dr-dots{list-style:none;margin:0;padding:0 4px;display:flex;align-items:center}
@@ -1735,9 +1692,6 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .dr .opt:not(:disabled):hover{border-color:var(--bfk);transform:translateY(-1px)}
 .dr .opt:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
 .dr .opt.good{animation:drPop .4s}
-.xp-fly{position:absolute;right:12px;top:-6px;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--faint);color:#fff;pointer-events:none;animation:xpFly 1.3s ease-out forwards}
-.xp-fly.ok{background:var(--grn)}
-@keyframes xpFly{0%{opacity:0;transform:translateY(8px) scale(.8)}20%{opacity:1;transform:translateY(-6px) scale(1.08)}75%{opacity:1;transform:translateY(-14px)}100%{opacity:0;transform:translateY(-24px)}}
 .dr-next{justify-content:flex-end}
 .dr-end{overflow:hidden;padding:0}
 .dr-end-hero{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:26px 20px 20px;background:linear-gradient(180deg,var(--bf2),var(--bf1) 70%,var(--card))}
@@ -1747,10 +1701,10 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .dr-end-body{display:flex;flex-direction:column;gap:14px;padding:6px 22px 22px}
 .dr-end-body .chips{justify-content:center}
 .dr-end-body .tb{justify-content:center;margin:0}
-.dr-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.dr-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .dr-tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft2)}
 .dr-tile b{font-size:22px;font-variant-numeric:tabular-nums}.dr-tile small{font-size:12.5px;color:var(--mute)}
-.dr-tile.g b{color:var(--grnI)}.dr-tile.x b{color:var(--amb)}.dr-tile.c b{color:var(--orgI)}.dr-tile.t b{color:var(--blu)}
+.dr-tile.g b{color:var(--grnI)}.dr-tile.c b{color:var(--orgI)}.dr-tile.t b{color:var(--blu)}
 .dr-streak{margin:0;text-align:center;font-size:14px;color:var(--ink2)}.dr-streak svg{vertical-align:-3px;color:var(--org)}
 .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .confetti i{position:absolute;top:-12px;left:var(--x);width:8px;height:12px;border-radius:2px;background:var(--bfk);opacity:0;transform:rotate(var(--r));animation:cfFall 1.8s var(--d) ease-in forwards}
@@ -1763,7 +1717,6 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
   .dr-pills{flex-direction:row;width:100%;justify-content:flex-start;flex-wrap:wrap}
   .dr .opts{grid-template-columns:1fr}
   .dr-src{flex-wrap:wrap;gap:8px}.dr-src-k{display:none}.dr-src .btn{margin-left:auto}
-  .dr-tiles{grid-template-columns:repeat(2,1fr)}
   .dr-dots span{width:26px;height:26px;font-size:12px}
 }
 
@@ -1936,7 +1889,6 @@ a.er-opt{text-decoration:none}.er-soon{margin:0;padding:10px 14px;border-radius:
 .exp-note.warn .exp-ic{color:var(--amb)}
 .exp-note.bad .exp-ic{color:var(--bad,#C2410C)}
 .stk-shield>span{color:#2563EB;display:grid;place-items:center}
-.xp-earn li>span{color:var(--amb);display:grid;place-items:center}
 .kpi-ic{display:inline-flex;vertical-align:-2px}
 .mod-art span{display:grid;place-items:center}
 .fbs-res,.mup-ok,.upd-t,.cb-badge{display:flex;align-items:center;gap:6px}
@@ -2702,7 +2654,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 @media (max-width:1023px){.topbar .adm-menu{margin-left:auto}}
 @media (max-width:700px){.adm-menu-pop{position:fixed;left:12px;right:12px;top:66px;width:auto;min-width:0;max-width:none}}
 @media (max-width:440px){.topbar .chip-adm{width:34px;margin-right:0}
-  .topbar:has(.chip-adm){gap:4px;padding-left:8px;padding-right:8px}.topbar:has(.chip-adm) .stats{gap:3px}.topbar:has(.chip-adm) .brand{min-width:0;flex:1 1 auto}.topbar:has(.chip-adm) .brand img{max-width:100%;height:auto}.topbar:has(.chip-adm) .chip-btn{padding:0 4px;gap:2px}.topbar:has(.chip-adm) h1:empty{display:none}}
+  .topbar:has(.chip-adm){gap:4px;padding-left:8px;padding-right:8px}.topbar:has(.chip-adm) .stats{gap:3px}.topbar:has(.chip-adm) .brand{min-width:0;flex:1 1 auto}.topbar:has(.chip-adm) .brand img{max-width:100%;height:auto;max-height:50px}.topbar:has(.chip-adm) .chip-btn{padding:0 4px;gap:2px}.topbar:has(.chip-adm) h1:empty{display:none}}
 @media (max-width:359px){.topbar .chip-adm{width:32px}}
 
 /* Trang thanh toán: lý do giảm giá dưới tổng tiền, danh sách khóa trong Trọn bộ (giống popup đăng ký trên website) */
@@ -3066,11 +3018,11 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .pg-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
 .pg-two>.card{margin:0}
 .pg-sk .skill-rows{gap:12px}.pg-sk .skill-row{grid-template-columns:92px minmax(0,1fr) 44px}
-.pg-xp .week{height:130px}
-.pg-xpbtn{font-size:13px;padding:0;border:0;background:none;cursor:pointer;color:var(--acI);font-weight:600}
+.pg-wk .stk-grid{gap:6px}.pg-wk .stk-d{height:56px}
+.pg-wkbtn{font-size:13px;padding:0;border:0;background:none;cursor:pointer;color:var(--acI);font-weight:600}
 @media (max-width:1100px){.pg-top{grid-template-columns:1fr}.pg-top.no-odds .pg-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.pg-two{grid-template-columns:1fr}}
-@media (max-width:640px){.pg-odds .pl-odds{grid-template-columns:1fr;gap:10px}.pg-kpis{gap:10px}.pg-kpis .kpi{padding:12px 14px}.pg-kpis .kpi b{font-size:22px}.pg-xp .week{height:110px}}
+@media (max-width:640px){.pg-odds .pl-odds{grid-template-columns:1fr;gap:10px}.pg-kpis{gap:10px}.pg-kpis .kpi{padding:12px 14px}.pg-kpis .kpi b{font-size:22px}}
 .pg-odds{display:flex;align-items:center}.pg-odds>.pl-odds{flex:1}
 @media (max-width:640px){.pg-odds{padding:14px}.pg-odds .pl-odds{grid-template-columns:76px minmax(0,1fr);gap:12px}.pg-odds .pl-count{width:76px;height:76px}.pg-odds .pl-pct b{font-size:22px}.pg-odds .pl-count small{font-size:12px;margin-top:2px}.pg-odds .pl-count small br{display:none}}
 .pr-filters{display:flex;flex-direction:column;gap:10px}
@@ -3083,7 +3035,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .pg-kt{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pg-kt .muted{font-size:13px}
 .ph-sub.ph-note{font-size:13.5px;margin-top:2px}
 .btn.b-q{color:var(--mute);font-weight:500}
-@media (max-width:640px){.pg-ctabs button{min-height:44px}.pg-xpbtn{min-height:44px}}
+@media (max-width:640px){.pg-ctabs button{min-height:44px}.pg-wkbtn{min-height:44px}}
 /* Thẻ đề (người duyệt 16/12): mỗi thẻ một điểm màu là biểu tượng kỹ năng; nhãn kỹ năng, cấp độ, số đề để xám; nút để viền (chỉ đề đang làm dở dùng nút màu nhấn) */
 .mock-card .mk-no{background:var(--soft2);color:var(--ink2)}
 /* Phòng có Mentor đang trực: hiệu ứng "đang trực tuyến" nhẹ và chậm thay cho viền màu (anh không thích viền màu, 16/12/2026). Vầng sáng xanh quanh thẻ thở chậm và chấm xanh ở ảnh chữ cái tỏa sóng (dùng lại mqpulse); chỉ 2 hiệu ứng, không thêm. Phòng chưa có Mentor không có hiệu ứng. Máy bật giảm chuyển động thì tắt hết (quy tắc chung đầu file) */
@@ -4209,7 +4161,7 @@ a.ws-chip{text-decoration:none}
 
 /* Rà UX lượt hai (22/12/2026) */
 @media (max-width:760px){.clk-acts{position:sticky;bottom:0;z-index:2;width:100%;background:var(--card);margin:0 -4px;padding:10px 4px calc(10px + env(safe-area-inset-bottom))}.clk-acts .btn{flex:1}
-  .topbar.has-crumb .chip-streak,.topbar.has-crumb .chip-xp{display:none}}
+  .topbar.has-crumb .chip-streak{display:none}}
 .ws-ctx-b{max-height:44vh;overflow:auto}
 @media (min-width:901px){.mock>.mk-read,.exam.rl-exam{padding-bottom:0}.mk-read .rl-col-q,.rl-exam .rl-col-q{padding-bottom:24px}.mk-read .sticky,.rl-exam .sticky{max-height:calc(100vh * var(--vf, 1) - 184px)}} /* cuối trang cột bài đọc không trượt dưới thanh đầu */
 /* Chỉ có thanh nghe, không có bài đọc: một cột, thanh nghe dính trên đầu (hai cột thì nửa màn trống) */

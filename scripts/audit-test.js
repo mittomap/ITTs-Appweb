@@ -42,7 +42,7 @@ let fail = 0; const check = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') +
     check(pl.exp && pl.hoc <= 7 && pl.acc === 'exp', 'lộ trình: khóa hết hạn thì có nút Gia hạn, không xếp buổi đang khóa', pl);
     /* xóa tiến độ giữ khóa đã mua */
     const rs = await p.evaluate(() => { const s = App.store.get(); s.account.items.forEach((i) => { i.at = Date.now(); }); s.orders = [{ id: 'X1' }]; s.xp = 500; localStorage.setItem('itts-vocab', '{"a":1}'); const n = s.account.items.length; App.store.reset(); const t = App.store.get(); return { n, items: t.account.items.length, own: (t.ownedCourses || []).length, od: t.orders.length, xp: t.xp, v: localStorage.getItem('itts-vocab') }; });
-    check(rs.items === rs.n && rs.n > 0 && rs.od === 1 && rs.xp === 0 && rs.v === null, 'xóa tiến độ: khóa đã mua, đơn còn nguyên; bài học, từ vựng về 0', rs);
+    check(rs.items === rs.n && rs.n > 0 && rs.od === 1 && rs.xp === undefined && rs.v === null, 'xóa tiến độ: khóa đã mua, đơn còn nguyên; bài học, từ vựng về 0', rs);
     /* bảo vệ chuỗi */
     const sk = await p.evaluate(async () => { const s = App.store.get(), d = (n) => App.dayKey(new Date(Date.now() - n * 864e5)); s.activity = { [d(2)]: 5, [d(3)]: 5, [d(4)]: 5 }; s.streakShield = 1; s.shieldDays = {}; App.store.save(); App.showStreak(); await new Promise((r) => setTimeout(r, 200)); const a = { n: App.store.streak(), sh: App.store.get().streakShield }; document.querySelector('.dlg-x').click(); return a; });
     check(sk.n === 3 && sk.sh === 0, 'bảo vệ chuỗi: lỡ một ngày thì tự dùng lượt, chuỗi giữ nguyên', sk);

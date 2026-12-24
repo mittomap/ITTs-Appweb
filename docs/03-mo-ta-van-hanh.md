@@ -27,7 +27,7 @@ dist/app-<V>.js|css   Bản đóng gói theo phiên bản (giữ các bản tron
 dist/hv-<V>.js        Gói mở đầu của app học viên; hoc, sau, de, bai-<khóa>: gói tải sau; admin: mã quản trị cho Cổng Mentor (mục 3)
 assets/               Logo, favicon
 src/css/app.css       Toàn bộ giao diện app
-src/js/               Lõi: util, routes, store, content, examclock, timing, buddy, bubble, report, account, streak, xp, update, rl (bài Đọc / Nghe dùng chung)...
+src/js/               Lõi: util, routes, store, content, examclock, timing, buddy, bubble, report, account, streak, update, rl (bài Đọc / Nghe dùng chung)...
 src/js/data/          Nội dung: courses, roadmap, vstep, practice*, extra, mock1-5, vtopics, wordpics, examreg
 src/js/views/         Các trang: pages, lesson, practice, qbank, mock, mock-a2, mistakes, wbook, notes, plan, tools, modules*, vtopics, examreg
 src/admin/            admin.js, studio.js (trình soạn), toeic.js (soạn video tương tác), qt-them.js (soạn 8 dạng câu thêm theo OLMS), guard.js, flag.js, flag-standalone.js, css
@@ -130,7 +130,7 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 |---|---|
 | `adblock-lists.js` | Làm mới `scripts/fixtures/adblock-generic.txt` (quy tắc ẩn chung của các danh sách chặn quảng cáo) cho smoke test. Chạy vài tháng một lần, cần mạng. |
 | `dong-bo-test.js` | Đổi một nơi thì mọi nơi đổi theo: tour và hướng dẫn admin chỉ vào chỗ còn thật, link chết trong app (đã đăng nhập và khách), tên gọi cũ ở tour, Sổ tay, trợ lý bé, link sang web, sơ đồ tri thức nhắc file không còn, ảnh Sổ tay cũ hơn màn hình (`huong-dan/chup.json` ghi lúc chụp). Repo web đặt cạnh thì soi luôn phía web. `--chat`: chạy trước khi báo xong, ảnh cũ và số liệu web lệch cũng tính là lỗi. Phần chung (tên cũ, màn nào do file nào vẽ): `dong-bo-chung.js`. smoke-test tự gọi |
-| `smoke-test.js` | Mở các trang chính ở 1280px và 390px không lỗi JS; không nút/khung nào bị tiện ích chặn quảng cáo ẩn (14.644 quy tắc EasyList, ABPVN, AdGuard, Fanboy, uBlock; docs/10 mục 15); chơi một lượt Luyện nhanh (màn chờ Bắt đầu/Hủy, chơi lại về 0 XP); `index.html`, `admin.html` trỏ tới file có thật; trang quản trị (cả bản chạy riêng `flag-standalone.js`) không trắng, không hiện bảng lỗi |
+| `smoke-test.js` | Mở các trang chính ở 1280px và 390px không lỗi JS; không nút/khung nào bị tiện ích chặn quảng cáo ẩn (14.644 quy tắc EasyList, ABPVN, AdGuard, Fanboy, uBlock; docs/10 mục 15); chơi một lượt Luyện nhanh (màn chờ Bắt đầu/Hủy, chơi lại từ đầu); `index.html`, `admin.html` trỏ tới file có thật; trang quản trị (cả bản chạy riêng `flag-standalone.js`) không trắng, không hiện bảng lỗi |
 | `mentor-noi-test.js` | Hỏi Mentor khi máy chủ chậm, đứt mạng: không hiện hàng chờ mẫu, xếp hàng thì Mentor thấy đúng một người; phòng Mentor luôn trên câu hỏi cũ (~1 phút) |
 | `mentor-e2e.js` | Buổi Mentor hai phía (docs/11 mục 5), luôn chạy như lúc 10:00 sáng giờ VN để không lệch theo giờ CI (`CLOCK=11:48` để thử sát giờ hết ca): xếp hàng, gọi 1/2 2/2, bỏ lượt, vào phòng, F5 mỗi bên, đóng tab rồi mở lại, mất mạng, Chờ thêm, Xong lượt (cờ lost), giải lao 30 giây, rời hàng, Kết thúc ca (tự đăng xuất về thẻ token) rồi F5; đăng nhập bằng token dùng thử, token riêng, token sai; so chữ, đồng hồ, chấm, nút hai bên; mọi thông báo Mentor là bong bóng; camera Mentor tự tắt khi hết lượt. Chạy `mentor.gs` thật trong Node, không gọi máy chủ thật. CI chạy ở job riêng |
 | `homework-test.js` | Tài liệu thầy gửi, bài thầy giao: quyền xem, nộp, nộp lại, ảnh, chấm trùng, mất mạng; học viên, admin, trang soạn, Cổng Mentor |
@@ -213,8 +213,8 @@ Ghi chú:
 
 1. Mở `admin.html`, hoặc trên app bấm bánh răng **Quản trị** ở thanh trên cùng, bật **Sửa trực tiếp tại giao diện** rồi bấm **Chọn chỗ để sửa** và bấm vào chữ / ảnh cần sửa (mọi trang, mọi hộp thoại): chữ nội dung mở ngăn soạn đúng ô, chữ giao diện sửa ngay trong hộp (vào Trải nghiệm học viên › Chữ trên app › thẻ Đã sửa trực tiếp trên app). Nút "Sửa trang này" vẫn mở cả mục của trang. Ngăn bên phải tự lưu nháp.
    Ngược lại, đang ở trang quản trị: bấm vào một ô rồi bấm **Xem trên app** để thấy chỗ đó trên app (tô sáng).
-   Trước khi chạy thật: vào **Bán hàng › Thanh toán** điền ngân hàng, số tài khoản, chủ tài khoản; vào **Quy tắc học & điểm XP** tắt **Tài khoản mẫu** (bản demo có sẵn dữ liệu mẫu đầy đủ, tự làm mới mỗi ngày; tắt thì lần mở app sau xóa sạch, học viên bắt đầu trống).
-   Bài đọc ở Luyện tập (Luyện nhanh, Luyện dạng câu, bài Mentor giao) và khi làm lại câu Đọc ở Sổ câu sai mặc định mở sẵn (Luyện tập có hiệu ứng trượt). Muốn học viên tự bấm Xem bài đọc như trước thì tắt ô **mở sẵn bài đọc ở câu Đọc** ở **Quy tắc học & điểm XP**.
+   Trước khi chạy thật: vào **Bán hàng › Thanh toán** điền ngân hàng, số tài khoản, chủ tài khoản; vào **Quy tắc học** tắt **Tài khoản mẫu** (bản demo có sẵn dữ liệu mẫu đầy đủ, tự làm mới mỗi ngày; tắt thì lần mở app sau xóa sạch, học viên bắt đầu trống).
+   Bài đọc ở Luyện tập (Luyện nhanh, Luyện dạng câu, bài Mentor giao) và khi làm lại câu Đọc ở Sổ câu sai mặc định mở sẵn (Luyện tập có hiệu ứng trượt). Muốn học viên tự bấm Xem bài đọc như trước thì tắt ô **mở sẵn bài đọc ở câu Đọc** ở **Quy tắc học**.
 2. Sửa nội dung, bấm **Lưu thay đổi** (trình soạn tự lưu). Nội dung vào bản nháp `itts-admin-draft` **trên trình duyệt đó**.
 3. Xem trước: bật "Xem trước bản nháp" rồi mở app trên cùng máy, hoặc xem ở cột phải trình soạn.
 4. Sửa hết lỗi trình soạn báo (lỗi chặn xuất bản).
@@ -274,7 +274,7 @@ Cổng Mentor `mentor.html` (tạo khi build từ admin.html): `#/trang-chinh`, 
 
 Trang quản trị: `#/<mục>` (`#/tong-quan`, `#/phan-anh`, `#/khoa-hoc`, `#/dang-cau-hoi`, `#/ho-so-thi`, `#/lich-thi`, `#/xuat-ban`, `#/lich-su`…), `#/soan/<khoa-hoc|luyen-tap|thi-thu>` cho trình soạn (link cũ `#/noi-dung-buoi`, `#/lo-trinh-buoi`, `#/de-luyen-tap`, `#/de-thi-thu` tự chuyển sang trình soạn), `#/<mục>/<vị trí>` để sửa sâu. Bảng đầy đủ kèm link cũ: [README gốc](../README.md#các-trang-sơ-đồ-url).
 
-**Link câu mẫu để gửi người khác xem:** `#/cau-mau` mở thẳng một câu (mặc định VSTEP B2 Bài 8, Phần 11, câu 2: Nói Phần 3), không cần đăng nhập hay mua khóa; chỉ mở phần chứa câu đó, không ghi tiến độ, XP. Đổi câu ở admin, mục quy tắc học, ô `demoQ` (`mã bài học:phần:câu`).
+**Link câu mẫu để gửi người khác xem:** `#/cau-mau` mở thẳng một câu (mặc định VSTEP B2 Bài 8, Phần 11, câu 2: Nói Phần 3), không cần đăng nhập hay mua khóa; chỉ mở phần chứa câu đó, không ghi tiến độ, không tính ngày học. Đổi câu ở admin, mục quy tắc học, ô `demoQ` (`mã bài học:phần:câu`).
 
 ## 8. Cấu trúc dữ liệu (localStorage)
 
@@ -286,9 +286,9 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 
 | Trường | Ý nghĩa |
 |---|---|
-| `profile` | `name`, `goals` (mục tiêu theo kỳ thi `{ VSTEP: { v, by } }`, đọc qua `A.targetField`), `target` (ô cũ), `examDate`, `dailyGoal` (ô `theme` cũ còn trên máy thì bỏ qua) |
+| `profile` | `name`, `goals` (mục tiêu theo kỳ thi `{ VSTEP: { v, by } }`, đọc qua `A.targetField`), `target` (ô cũ), `examDate` (ô `theme` cũ còn trên máy thì bỏ qua) |
 | `course`, `lastLesson` | Khóa đang học, bài học gần nhất |
-| `xp`, `activity` | Tổng XP, XP theo ngày `{ 'YYYY-MM-DD': n }` (dùng tính streak) |
+| `activity` | Ngày có học `{ 'YYYY-MM-DD': số lượt }` (dùng tính chuỗi ngày) |
 | `streakShield` | Số khiên giữ chuỗi |
 | `lessons` | Theo mã bài học: đáp án, phần, combo, `done` (`notes` cũ của Hỏi giáo viên tự chuyển sang câu hỏi Mentor rồi xóa) |
 | `tests` | 50 kết quả luyện tập / thi thử gần nhất |
@@ -367,7 +367,7 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 ### Kết quả phần bài học khi làm lại (A.bestRes, 17/12/2026)
 
 - Bài đã chấm giữ ở `store.lessons[sid].kq['phần:hoạt động']` (câu đã chọn, kết quả) để mở lại xem; bỏ khi bấm Làm lại, làm lại cả phần, hoặc nội dung câu đổi (`kqSave`, `kqLoad` trong `lesson.js`). Nói, viết, video có chỗ lưu riêng.
-- Lưu trong `store.lessons[sid].parts[pi]`: `res` (lượt đang làm), `top` (kết quả ghi nhận cất lại khi bấm Làm lại cả phần), `topDone`, `topQi`, `topXp`, `topBest`, `rsV` (=2: `top` theo cách mới), `xpOld`. Có `top` nghĩa là đang làm lại hoặc chờ học viên chọn ở màn cuối (`data-act="rsold"` khôi phục `top` vào `res`; `rsnew` bỏ `top`). Code mới đọc kết quả phần thì gọi `A.bestRes(ps)` (trả `top` nếu có), không đọc thẳng `ps.res` (trừ dãy số, màn cuối của lượt đang làm, Làm lại câu sai). Dữ liệu cũ không có `top` vẫn chạy như trước; có `top` mà không có `rsV` (bản tự giữ điểm cao nhất) thì `A.rsMig` (gọi trong `A.bestRes`) chuyển: đã xong thì giữ lần tốt hơn và bỏ `top`, đang dở thì đặt `rsV=2`. Màn cuối khi còn `top`: làm hết mọi hoạt động mới hỏi chọn (`rsold`/`rsnew`), còn sót thì `rsgo` (tới hoạt động chưa làm đầu tiên) hoặc `rsold`.
+- Lưu trong `store.lessons[sid].parts[pi]`: `res` (lượt đang làm), `top` (kết quả ghi nhận cất lại khi bấm Làm lại cả phần), `topDone`, `topQi`, `topBest`, `rsV` (=2: `top` theo cách mới). Có `top` nghĩa là đang làm lại hoặc chờ học viên chọn ở màn cuối (`data-act="rsold"` khôi phục `top` vào `res`; `rsnew` bỏ `top`). Code mới đọc kết quả phần thì gọi `A.bestRes(ps)` (trả `top` nếu có), không đọc thẳng `ps.res` (trừ dãy số, màn cuối của lượt đang làm, Làm lại câu sai). Dữ liệu cũ không có `top` vẫn chạy như trước; có `top` mà không có `rsV` (bản tự giữ điểm cao nhất) thì `A.rsMig` (gọi trong `A.bestRes`) chuyển: đã xong thì giữ lần tốt hơn và bỏ `top`, đang dở thì đặt `rsV=2`. Màn cuối khi còn `top`: làm hết mọi hoạt động mới hỏi chọn (`rsold`/`rsnew`), còn sót thì `rsgo` (tới hoạt động chưa làm đầu tiên) hoặc `rsold`.
 
 ### Dãy số gọn một dòng (A.sqFit, 17/12/2026)
 

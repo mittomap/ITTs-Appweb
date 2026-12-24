@@ -68,7 +68,7 @@
     keys.forEach((k) => {
       const base = k.slice(0, -6), dst = base + to, v = lg(k); if (v == null) return;
       if (base === 'itts-app-v1' && lg(dst)) {
-        try { const a = JSON.parse(v), b = JSON.parse(lg(dst)); b.lessons = Object.assign({}, a.lessons || {}, b.lessons || {}); b.tests = (b.tests || []).concat(a.tests || []).slice(0, 50); b.xp = (+b.xp || 0) + (+a.xp || 0); const pa = a.profile || {}, pb = (b.profile = b.profile || {}); if (a.gExam) b.gExam = a.gExam; if (pa.goals) pb.goals = Object.assign({}, pb.goals, pa.goals); if (a.plan && a.plan.mins) b.plan = Object.assign({}, b.plan, { mins: a.plan.mins }); if (pa.examDate) pb.examDate = pa.examDate; b.activity = b.activity || {}; Object.keys(a.activity || {}).forEach((d) => { b.activity[d] = (b.activity[d] || 0) + a.activity[d]; }); ls(dst, JSON.stringify(b)); } catch (e) { /* bỏ qua */ }
+        try { const a = JSON.parse(v), b = JSON.parse(lg(dst)); b.lessons = Object.assign({}, a.lessons || {}, b.lessons || {}); b.tests = (b.tests || []).concat(a.tests || []).slice(0, 50); const pa = a.profile || {}, pb = (b.profile = b.profile || {}); if (a.gExam) b.gExam = a.gExam; if (pa.goals) pb.goals = Object.assign({}, pb.goals, pa.goals); if (a.plan && a.plan.mins) b.plan = Object.assign({}, b.plan, { mins: a.plan.mins }); if (pa.examDate) pb.examDate = pa.examDate; b.activity = b.activity || {}; Object.keys(a.activity || {}).forEach((d) => { b.activity[d] = (b.activity[d] || 0) + a.activity[d]; }); ls(dst, JSON.stringify(b)); } catch (e) { /* bỏ qua */ }
       } else if (lg(dst) == null || base === 'itts-goal') ls(dst, v); /* câu trả lời chọn lộ trình: lần trả lời lúc là khách mới hơn */
       lr(k);
     });

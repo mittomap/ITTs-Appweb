@@ -30,7 +30,7 @@
     'home-mentor': { name: 'Trang chủ: dòng Mentor (có phòng đang mở hay không, câu hỏi thử; tài khoản đã đăng nhập)' },
     progress: { name: 'Menu: Tiến độ (chỉ có trên máy tính, máy tính bảng)', side: 'right' },
     guidebook: { name: 'Menu: Sổ tay hướng dẫn (chỉ có trên máy tính, máy tính bảng)', side: 'right' },
-    stats: { name: 'Thanh trên: chuỗi ngày và XP', all: true },
+    stats: { name: 'Thanh trên: chuỗi ngày học', all: true },
     cart: { name: 'Thanh trên: giỏ hàng' },
     profile: { name: 'Thanh trên: Hồ sơ' },
     admin: { name: 'Thanh trên: bánh răng Quản trị (Vào trang quản trị / Sửa trực tiếp)' },

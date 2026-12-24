@@ -671,7 +671,7 @@
     return `<div class="sess-row" data-tour-at="sessions">${open ? `<a class="sess ${state}" href="${A.url.lesson(s.id)}">${inside}</a>` : `<button class="sess locked" data-locked="${i}" aria-label="Bài ${s.no}: ${esc(s.title)}. ${esc(A.skipText('skipBadge', { prev: 'Bài ' + i }))}. Bấm để mở">${inside}</button>`}${side}</div>`;
   };
   /* ---------- Tiến độ ----------
-     Tầng 1: số liệu chung (chuỗi ngày, XP). Tầng 2: theo khóa đang chọn. Tầng 3: Luyện tập theo kỳ thi (kho chung, không thuộc khóa). */
+     Tầng 1: số liệu chung (chuỗi ngày). Tầng 2: theo khóa đang chọn. Tầng 3: Luyện tập theo kỳ thi (kho chung, không thuộc khóa). */
   const lessonSkill = (sessions) => {
     const out = { listening: [0, 0], reading: [0, 0], writing: [0, 0], speaking: [0, 0] };
     const map = (q) => A.qt && (A.qt.EXT[q.kind] || {}).skill ? A.qt.EXT[q.kind].skill : q.kind === 'speak' || q.kind === 'ar' ? 'speaking' : q.kind === 'write' ? 'writing' : q.audio || q.kind === 'dialogue' ? 'listening' : 'reading';
@@ -688,11 +688,9 @@
       title: 'Tiến độ học tập', edit: () => '#/quy-tac-hoc',
       html() {
         const st = store.get(), c = owned.find((x) => x.id === cid), PT = A.pager('tests', st.tests || []);
-        const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); const k = A.dayKey(d); return { k, v: st.activity[k] || 0, l: ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][d.getDay()] }; });
-        const max = Math.max(A.dailyGoal(st.profile), ...days.map((d) => d.v));
         const skillRows = (sk) => `<div class="skill-rows">${Object.keys(sk).map((k) => { const m = A.skillMeta[k], v = sk[k][1] >= 5 ? /* mới làm một hai hoạt động thì chưa đủ để nói bao nhiêu % */ Math.round(sk[k][0] / sk[k][1] * 100) : 0; return `<div class="skill-row"><span class="nm"><span class="ico" style="width:30px;height:30px;border-radius:8px;background:${m.tint};color:${m.color}">${icon[m.icon](15)}</span>${m.name}</span><div class="bar"><i style="width:${v}%;background:${m.color}"></i></div><span class="v">${sk[k][1] >= 5 ? v + '%' : '–'}</span></div>`; }).join('')}</div>`;
-        /* Sắp lại 16/12/2026 theo điều học viên cần biết nhất (docs/02): 1) Tổng quan: tỷ lệ đậu, khóa, thi thử, chuỗi ngày, XP;
-           2) Cần luyện thêm: điểm mạnh, yếu theo dạng câu (kèm gợi ý luyện) cạnh kỹ năng trong bài học của khóa; 3) Thói quen: XP 7 ngày, nhịp học; 4) Lịch sử */
+        /* Sắp lại 16/12/2026 theo điều học viên cần biết nhất (docs/02): 1) Tổng quan: tỷ lệ đậu, khóa, thi thử, chuỗi ngày;
+           2) Cần luyện thêm: điểm mạnh, yếu theo dạng câu (kèm gợi ý luyện) cạnh kỹ năng trong bài học của khóa; 3) Thói quen: 7 ngày gần nhất học ngày nào, nhịp học; 4) Lịch sử */
         /* Điểm luyện tập TB chỉ tính đề của kỳ thi khóa đang chọn; quy ra bậc chỉ với VSTEP */
         const exP = (owned.find((x) => x.id === cid) || {}).exam || A.startExam(), exOf = (t) => { const T = A.PRACTICE.find((x) => x.id === t.id); return T ? A.examOf(T) : 'VSTEP'; };
         const pt = st.tests.filter((t) => t.skill !== 'mock' && !t.phan && exOf(t) === exP), hasP = A.PRACTICE.some((x) => A.examOf(x) === exP), hasM = A.MOCKS.some((x) => A.examOf(x) === exP); /* kỳ thi chưa có đề (TOEIC học bằng video): không hiện ô điểm luyện tập, thi thử, lối sang Luyện tập */
@@ -728,8 +726,7 @@
         <section class="stack pg-sec"><div class="sec-h"><h2>${esc(A.uiTx('hzSkill'))}</h2>${hasP ? '<a class="muted" style="font-size:14px" href="#/luyen-tap">Mở Luyện tập</a>' : ''}</div>
           ${fresh ? `<div class="card empty">${cam('think', 64)}<p class="muted">${esc(A.uiTx(!hasP ? 'progFreshLes' : 'progFresh'))}</p><div class="row" style="justify-content:center;gap:8px">${s1 ? `<a class="btn b-r" href="${A.url.lesson(s1.id)}">Học Bài 1</a>` : ''}${hasP ? `<a class="btn ${s1 ? 'b-o' : 'b-r'}" href="#/luyen-tap">Làm đề luyện</a>` : ''}</div></div>` : `<div class="pg-two">${A.weakCard && A.myExams(A.examList()).includes('VSTEP') && A.weakTypes().some((x) => x.n) ? A.weakCard() : ''}${skills}</div>`}</section>
         <section class="stack pg-sec"><div class="sec-h"><h2>Thói quen học</h2><span class="muted" style="font-size:13px">Chung cho mọi chặng</span></div>
-          <div class="pg-two"><section class="card pad stack pg-xp"><div class="row"><h3 class="pg-h3">XP 7 ngày qua</h3><button class="b-link pg-xpbtn" data-xp>Hôm nay ${store.todayXP()}/${A.dailyGoal(st.profile)} · tổng ${st.xp} XP ›</button></div>
-            <div class="week" role="img" aria-label="Biểu đồ XP 7 ngày">${days.map((d) => `<div><span>${d.v || ''}</span><i class="${d.v ? '' : 'zero'}" style="height:calc((100% - 46px) * ${Math.max(0.03, d.v / max).toFixed(3)})"></i><small>${d.l}</small></div>`).join('')}</div></section>${A.pace ? A.pace.card() : ''}</div></section>
+          <div class="pg-two">${A.streakWeek ? A.streakWeek() : ''}${A.pace ? A.pace.card() : ''}</div></section>
         ${!hasP && !hasM && !st.tests.length ? '' : `<section class="card pad stack pg-sec"><div class="row"><h3 class="pg-h3">Lịch sử luyện tập & thi thử</h3></div>
             ${st.tests.length ? `<div class="hist" data-pgl="tests">${PT.rows.map((t) => { const u = histUrl(t); return `<${u ? `a href="${u}"` : 'div'}><span>${esc(t.title)}${t.flags ? ` <i class="tag ${A.clk.cheated(t.flags) ? 't-red' : 't-gray'} clk-tag" title="${esc(A.clk.text(t.flags))}">${A.clk.cheated(t.flags) ? 'Có can thiệp' : 'Rời trang'}</i>` : ''}</span><span class="muted">${new Date(t.date).toLocaleDateString('vi-VN')}</span><b>${t.score10 != null ? (t.n ? `<small class="muted">${esc(A.uiTx('histRaw', { dung: A.num1(t.r), tong: t.n }))}</small> ` : '') + A.num1(t.score10) + '/10' + (t.phan ? ` <small class="muted">${esc(A.uiTx('histPhan'))}</small>` : '') : t.trang ? esc(A.uiTx('histTrang')) : t.skill === 'speaking' ? 'Đã nói' : t.words + ' từ'}${u ? icon.next(14) : ''}</b></${u ? 'a' : 'div'}>`; }).join('')}</div>${PT.html}` : `<p class="muted">${esc(A.uiTx('progNoHist'))}</p>`}
           </section>`}`;
@@ -742,7 +739,7 @@
   /* ---------- Hồ sơ ---------- */
   /* Thẻ đầu trang giữ hai việc hay cần nhất: Cập nhật thông tin (mở form ngay dưới thẻ) và Đăng xuất (anh 22/12/2026: không để tận cuối trang) */
   A.views.profile = () => { let editing = /thong-tin$/.test(A.loc.hash); /* #/ho-so/thong-tin: mở sẵn form */
-    const av = (p) => esc((p.name || 'B').trim().charAt(0).toUpperCase()), nm = (p) => esc(p.name || 'Học viên The Tutors'), goalL = () => { const t = A.targetField(); return `${t.set ? 'Mục tiêu ' + esc(t.exam + ' ' + t.val) : esc(A.uiTx('noGoal'))} · ${store.get().xp} XP`; };
+    const av = (p) => esc((p.name || 'B').trim().charAt(0).toUpperCase()), nm = (p) => esc(p.name || 'Học viên The Tutors'), goalL = () => { const t = A.targetField(); return `${t.set ? 'Mục tiêu ' + esc(t.exam + ' ' + t.val) : esc(A.uiTx('noGoal'))}`; };
     return {
     title: 'Hồ sơ', edit: () => (/ban-dong-hanh/.test(A.loc.hash) ? '#/ban-dong-hanh' : '#/thong-tin-trung-tam'),
     html() {
@@ -762,7 +759,6 @@
           <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" data-f="email" value="${esc(p.email || '')}" autocomplete="email" maxlength="80"><small class="muted">Dùng khi mua khóa và nhận biên nhận</small></div>
           ${A.targetInputs('f-target', 'data-f', 'Trình độ mục tiêu')}
           <div class="field"><label for="f-date">Ngày thi dự kiến</label><input id="f-date" type="date" data-f="examDate" value="${esc(p.examDate)}">${A.hien('lotrinh') ? '<a class="pf-plan" href="#/lo-trinh">Xem lộ trình đến ngày thi ›</a>' : ''}</div>
-          <div class="field"><label for="f-goal">Mục tiêu XP mỗi ngày</label><select id="f-goal" data-f="dailyGoal">${[...new Set([].concat(A.rule('goalOptions') || [], A.dailyGoal(p)).map(Number).filter((x) => x > 0))].sort((a, b) => a - b).map((x) => `<option value="${x}" ${x === A.dailyGoal(p) ? 'selected' : ''}>${x} XP</option>`).join('')}</select></div>
         </div></section>` : ''}
       ${A.accountTable()}${A.orderHistory ? A.orderHistory() : ''}
       ${A.examRegCard ? A.examRegCard() : ''}
@@ -776,7 +772,7 @@
         return C.hotline || C.zalo || C.email || (C.branches || []).length ? sec('lien-he', 'phone', 'pfContact', `<div><p class="muted" style="font-size:14px">Cần hỗ trợ về khóa học, thanh toán hay đăng ký thi, bạn gọi hoặc nhắn cho ${esc(C.brand || 'trung tâm')}.</p></div>
           <div class="co-kv">${row('Hotline', tel ? `<a href="tel:${esc(tel)}">${esc(C.hotline)}</a>` : '')}${row('Zalo', C.zalo ? `<a href="https://zalo.me/${esc(String(C.zalo).replace(/[^\d]/g, ''))}" target="_blank" rel="noopener">${esc(C.zalo)}</a>` : '')}${row('Email', C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : '')}${row('Website', /^https?:\/\//.test(C.website || '') ? `<a href="${esc(C.website)}" target="_blank" rel="noopener">${esc(String(C.website).replace(/^https?:\/\//, ''))}</a>` : '')}${[C.facebook, C.facebook2].filter((u) => /^https?:\/\//.test(u || '')).map((u, i, L) => row(L.length > 1 ? 'Fanpage ' + (i + 1) : 'Fanpage', `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(String(u).replace(/^https?:\/\/(www\.)?/, ''))}</a>`)).join('')}${(C.branches || []).filter(Boolean).map((b, i) => row('Cơ sở ' + (i + 1), esc(b))).join('')}</div>${C.company ? `<small class="muted">${esc(C.company)}</small>` : ''}`) : ''; })()}
       ${sec('du-lieu', 'trash', 'pfData', `${A.demo && A.demo.on() ? `<div class="row pf-dt"><div><b>Dữ liệu mẫu</b><p class="muted" style="font-size:14px">Bản demo có sẵn tiến độ, câu sai, kết quả và đơn mua để bạn xem app hoạt động thế nào. Dữ liệu được làm mới mỗi ngày, nên những gì bạn làm hôm nay sẽ được thay bằng bộ mẫu vào ngày mai.</p></div><button class="btn b-o" data-act="reset">Làm mới ngay</button></div>`
-        : `<div class="row pf-dt"><div><b>Xóa tiến độ học</b><p class="muted" style="font-size:14px">Xóa bài đã học, XP và kết quả làm bài, không lấy lại được. Khóa đã mua, đơn hàng và ngày Mentor vẫn giữ nguyên.</p></div><button class="btn b-o" data-act="reset">Xóa tiến độ</button></div>`}${u && u.phone ? `<div class="row pf-dt"><div><b>${esc(T.acctDel || 'Gỡ tài khoản khỏi máy này')}</b><p class="muted" style="font-size:14px">${esc(T.acctDelNote || 'Thao tác này xóa họ tên, số điện thoại, mật khẩu và mọi tiến độ của tài khoản khỏi trình duyệt. Sau khi xóa thì không khôi phục được.')}</p></div><button class="btn b-o" data-act="delacct">${esc(T.acctDelBtn || 'Xóa tài khoản')}</button></div>` : ''}`)}
+        : `<div class="row pf-dt"><div><b>Xóa tiến độ học</b><p class="muted" style="font-size:14px">Xóa bài đã học và kết quả làm bài, không lấy lại được. Khóa đã mua, đơn hàng và ngày Mentor vẫn giữ nguyên.</p></div><button class="btn b-o" data-act="reset">Xóa tiến độ</button></div>`}${u && u.phone ? `<div class="row pf-dt"><div><b>${esc(T.acctDel || 'Gỡ tài khoản khỏi máy này')}</b><p class="muted" style="font-size:14px">${esc(T.acctDelNote || 'Thao tác này xóa họ tên, số điện thoại, mật khẩu và mọi tiến độ của tài khoản khỏi trình duyệt. Sau khi xóa thì không khôi phục được.')}</p></div><button class="btn b-o" data-act="delacct">${esc(T.acctDelBtn || 'Xóa tài khoản')}</button></div>` : ''}`)}
       </div></section>${A.SHOW_ADMIN_LINK ? `<a class="pf-adm" href="admin.html">${A.icon.gear(18)} Trang quản trị</a>` : ''}`;
     },
     onClick(b) {
@@ -793,7 +789,7 @@
     },
     onChange(e) {
       const f = e.target.dataset.f; if (!f) return;
-      A.setProfile(f, f === 'dailyGoal' ? +e.target.value : e.target.value); A.toast('Đã lưu');
+      A.setProfile(f, e.target.value); A.toast('Đã lưu');
       /* Chỉ thay chữ ở thẻ đầu, không vẽ lại trang: vẽ lại thì Tab sang ô sau mất con trỏ, gõ xong bấm thẳng nút thì mất cú bấm */
       const H = document.querySelector('.pf-head'), p = store.get().profile; if (!H) return true;
       H.querySelector('.avatar').innerHTML = av(p); H.querySelector('h2').innerHTML = nm(p); H.querySelector('.pf-goal').innerHTML = goalL();

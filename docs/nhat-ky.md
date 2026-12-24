@@ -9,8 +9,9 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 - **Nhãn OLMS / Demo** cạnh chặng, bài, đề luyện, đề thi thử, trong admin. Bài đã so giống OLMS mới có nhãn OLMS. Tắt ở admin › Sẵn sàng mở bán. docs/06, `nguon-test.js`.
 - **Thẻ từ vựng:** cả bộ đủ hình mới hiện hình. docs/10.
 - **Hỏi Mentor** (anh: bấm vào phòng mà còn vọng tiếng gọi, chuông kêu mấy lần; học viên không cần biết ca trực): chuông chỉ kêu ở một tab, bấm Vào phòng là im ở mọi tab, mọi máy; phía học viên chỉ báo có phòng đang mở hay không; nút trong dải báo có kiểu lại. docs/02 (tìm "Chuông chỉ kêu ở một nơi"), docs/10 mục 61.
+- **Bỏ điểm kinh nghiệm (XP)** (anh: "chỉ để lại giữ chuỗi"): bỏ ở mọi màn của app, admin, Sổ tay, Học thử trên web. Trang Tiến độ thay biểu đồ XP bằng 7 ngày gần nhất học ngày nào; thêm lượt giữ chuỗi khi học 7 ngày liền. docs/02 mục 11.
+- **Bỏ tim trong bài học** (anh chốt): bỏ ở màn học, lời bé, tour, Sổ tay, trợ lý bé, admin và khối Học thử trên web. Làm sai vẫn vào Sổ câu sai; chuỗi ngày, combo giữ nguyên. docs/02 mục "Màn học, đề luyện".
 - **Cổng Mentor, gọi lại lần hai:** hết kẹt "Đang vào phòng", có lại nút Bỏ lượt. docs/02 mục "Gọi lại lần hai".
-- **Bỏ tim trong bài học** (anh chốt): bỏ ở màn học, lời bé, tour, Sổ tay, trợ lý bé, admin và khối Học thử trên web. Làm sai vẫn vào Sổ câu sai; chuỗi ngày, combo, XP giữ nguyên. docs/02 mục "Màn học, đề luyện".
 - **Lộ trình sát mốc tháng:** 9 tuần thì gợi ý 2 tháng thay vì 3 (5, 14, 18, 22 tuần… cùng cách), kèm một câu vì sao vẫn đủ. App và web. docs/02 mục "Lộ trình nằm sát mốc tháng".
 - **Khóa học của bạn:** trang Khóa học có hàng thẻ các khóa đang có hoặc đang học thử, ngay dưới thanh tư vấn, bấm vào là tới trang khóa. docs/02 mục Trang khóa, kiểm bằng `khoa-test.js`.
 - **Ô trình độ của chặng** ghi đủ "VSTEP B1", "TOEIC 450" thay cho "B1", "450".

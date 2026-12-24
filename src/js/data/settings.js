@@ -1,13 +1,11 @@
-/* Cài đặt chung chỉnh trong trang quản trị (mục Cài đặt app): quy tắc học, điểm XP, thanh toán, danh hiệu cuối phần, chữ trang chủ.
+/* Cài đặt chung chỉnh trong trang quản trị (mục Cài đặt app): quy tắc học, thanh toán, danh hiệu cuối phần, chữ trang chủ.
    Mọi chỗ trong app đọc qua A.rule(), A.payInfo()... lúc dùng (không chép ra hằng số khi tải trang), nên sửa trong admin là app đổi theo. */
 (function (A) {
   /* Quy tắc học */
   A.RULES = {
     unlockPct: 90, /* % số hoạt động đúng để mở phần sau và buổi sau */
-    dailyGoal: 50, /* mục tiêu XP mỗi ngày mặc định của học viên mới */
     typeMin: 5, /* Điểm mạnh, yếu theo dạng câu: cần ít nhất bấy nhiêu câu mới đánh giá (ít hơn ghi Chưa đủ dữ liệu) */
     typeRecent: 20, /* ... và chỉ tính bấy nhiêu câu gần nhất của mỗi dạng, để thấy tiến bộ */
-    goalOptions: [30, 50, 100, 150], /* lựa chọn mục tiêu XP trong Hồ sơ */
     planMins: [30, 60, 90, 120, 180], /* lựa chọn số phút học mỗi ngày trong Lộ trình */
     streakShields: 1, /* lượt giữ chuỗi tặng sẵn cho học viên mới */
     offline: true, /* mất mạng giữa bài: máy giữ trang và phần đã tải để tải lại vẫn học tiếp (sw.js, update.js) */
@@ -20,7 +18,6 @@
     googleOn: false, /* Cho Google hiện app (admin › Tổng quan › Sẵn sàng mở bán). Khác true thì mọi trang có noindex: chặn tới lúc mở bán vì đang giá tạm (23/12/2026). build đọc qua scripts/trang-tinh.js */
     demoAll: true, /* tài khoản mẫu (demo, admin, xem thử) sở hữu đủ mọi chặng của mọi kỳ thi, còn hạn (anh 22/12/2026: "cho tài khoản demo sở hữu đủ khoá học để có thể xem demo"); tắt để xem như học viên chỉ có VSTEP B1, B2. Từ 23/12/2026 tài khoản demo tự chọn kỳ thi đang sở hữu (A.demoOwn, popup sau đăng nhập, Hồ sơ), công tắc này chỉ còn cho admin, dùng thử */
     demoAccount: true, /* dữ liệu mẫu đầy đủ, tự làm mới mỗi ngày (src/js/demo.js), CHỈ cho tài khoản demo / admin (từ 18/12/2026, auth.js); khách và tài khoản mới không bao giờ thấy. Tắt khi chạy thật */
-    xp: { right: 10, sub: 5, combo: 5, session: 20, practiceQ: 5, practiceSubmit: 20, drillWrong: 1, drillBonus: 10, mockQ: 3, mockDone: 40 },
     /* Nhà tiên tri (thẻ Việc hôm nay ở Trang chủ): trọng số từng yếu tố khi tính tỷ lệ đậu, số bài có chấm điểm tối thiểu, các mốc đổi câu thoại */
     /* Mốc mở khóa chỉ là gợi ý: học viên mở trước được bất kỳ buổi/phần nào. Lời nhắc khi mở trước: {s} = buổi/phần định mở, {prev} = buổi/phần nên học trước, {pct} = mốc, {be} = tên bé */
     skipBadge: 'Gợi ý: học xong {prev} trước',
@@ -42,7 +39,7 @@
     spkDraft: true, spkWpm: 110, /* chỗ soạn bài trước khi nói (soan-noi.js): bật / tắt; tốc độ nói để ước lượng thời gian (từ mỗi phút) */
     ansSound: true, ansVol: 60, /* tiếng báo đúng, sai khi chấm từng câu (tieng.js): bật / tắt; to nhỏ 0 đến 100, 0 là tắt */
     partial: true, /* Chấm từng phần: câu nhiều ý (ghép, điền bảng, sắp xếp đoạn, chọn nhiều...) mỗi ý đúng được tính điểm riêng, ở buổi học, Luyện tập, đề Tổng hợp và Thi thử. Tắt = sai một ý là cả câu sai (docs/02) */
-    partialKeep: 60, /* buổi học: đúng từ bấy nhiêu % số ý thì có XP theo phần (60: câu 3 ý đúng 2 là có) */
+    partialKeep: 60, /* buổi học: đúng từ bấy nhiêu % số ý thì bé không tính là sai liên tiếp (60: câu 3 ý đúng 2 là được) */
     tvPass: 60, setPass: 90, /* % câu trên mạch chính trả lời đúng ngay lần đầu để tính video là đạt (câu trong đoạn giảng lại không tính) */
     tvOkSecs: 6, /* trả lời đúng: sau bao nhiêu giây video tự chạy tiếp (0 = chờ học viên bấm) */
     tvBrSecs: 8, /* câu trả lời có đoạn giảng riêng: sau mấy giây bài giảng tự chuyển sang đoạn đó (0 = chờ bấm) */
@@ -948,7 +945,8 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     ordLackK: 'Còn thiếu', ordOffWhy: 'Lý do: {lydo}.', ordOffK: 'Đơn {ma} đã được hủy nên bạn đừng chuyển thêm tiền cho đơn này.', ordOffGot: 'Trung tâm đã nhận {tien} và sẽ hoàn lại cho bạn.', ordOffBack: 'Trung tâm đã hoàn {tien} cho bạn.', ordWaitTitle: 'Đơn đang chờ xác nhận', ordSaidAt: 'Bạn báo đã chuyển khoản lúc {gio} ngày {ngay}.', ordSaidS: 'Nhân viên trung tâm xác nhận, thường trong ngày làm việc. Xong là app tự mở khóa.', ordLackT: 'Đơn còn thiếu {tien}', ordMoreBtn: 'Tôi đã chuyển thêm {tien}', ordLackGo: 'Chuyển phần còn thiếu', ordLackS: 'Trung tâm đã nhận {co}. Bạn chuyển thêm {tien} với đúng nội dung cũ, nhận đủ là app mở khóa.', ordOffT: 'Đơn đã được hủy', ordOffS: 'Bạn đừng chuyển tiền cho đơn này nữa. Lỡ chuyển rồi thì nhắn trung tâm kèm mã đơn nhé.', ordOffX: 'Đóng', ordLateT: 'Đơn chờ lâu hơn thường lệ', ordLateS: 'Bạn nhắn hoặc gọi để trung tâm kiểm tra ngay nhé.', ordHours: 'Giờ xác nhận đơn: {gio}.', ordNo: 'Mã đơn {ma}', ordSee: 'Xem đơn đang chờ', ordWaitSub: 'Mã đơn {ma}{tien}. Nhân viên trung tâm xác nhận, thường trong ngày làm việc. Xong là app tự mở khóa.', ordWaitZalo: 'Nhắn Zalo kèm mã đơn', coDraftT: 'Bạn đang chọn dở một đơn', coDraftGo: 'Thanh toán tiếp', coDraftX: 'Bỏ đơn này', coQrSave: 'Lưu ảnh QR', coQrSaved: 'Đã lưu ảnh QR. Bạn mở app ngân hàng, chọn Quét QR rồi chọn ảnh này.', ordWaitBtn: 'Xem mã chuyển khoản',
     holdExpired: 'Đơn đã hết thời gian giữ nên giá vừa được tính lại. Bạn kiểm tra rồi bấm Thanh toán để tạo đơn mới nhé.',
     bundleSwap: 'Mỗi kỳ thi chỉ chọn được một gói cả lộ trình, nên app đã đổi các khóa {kythi} trong giỏ sang {goi}.',
-    pgPrev: 'Trước', pgNext: 'Sau', pgPage: 'Trang {p}/{n}', pgRange: '{a}–{b} trong {n}', pgRangeOrders: 'Đơn {a}–{b} trong {n}', pgPrevAria: 'Trang trước', pgNextAria: 'Trang sau', pgAria: 'Chia trang', sqPrevAria: 'Hiện các câu trước', sqNextAria: 'Hiện các câu sau', sqShown: 'Đang hiện câu {a}–{b} trong {n}', sqTally: 'Đúng {ok}, sai {no}, chưa làm {todo}', lsExit: 'Thoát về trang khóa học, kết quả vẫn được giữ', lsExitShort: 'Thoát', rsTitle: 'Làm lại phần này từ đầu?', rsBody: 'Kết quả hiện tại ({ok}/{n}) và XP vẫn được giữ. Làm xong, bạn chọn kết quả mới hoặc cũ.', rsBodyAgain: 'Nếu bắt đầu lại, bạn làm từ câu 1. Kết quả hiện tại ({ok}/{n}) vẫn được giữ.', rsOk: 'Làm lại từ đầu', rsCancel: 'Thôi, giữ nguyên', rsToast: 'Kết quả cũ vẫn được giữ. Làm xong, bạn chọn dùng kết quả mới hay giữ kết quả cũ.', rsSide: 'Đang làm lại · kết quả cũ {ok}/{n}', rsPick: 'Bạn muốn dùng kết quả của lần nào?', rsPrev: 'Lần trước', rsNow: 'Lần này', rsPickHint: 'App tính tiến độ theo kết quả bạn chọn.', rsKeepOld: 'Giữ kết quả cũ ({old}/{n})', rsUseNew: 'Dùng kết quả mới ({new}/{n})', rsKeptOld: 'Đã giữ kết quả cũ', rsKeptNew: 'Đã dùng kết quả mới', rsDoneTitle: 'Bạn đã làm lại xong', rsPickLock: 'Lần này bạn chưa đạt mốc gợi ý {need}/{n}. Nếu dùng kết quả mới, phần sau sẽ hiện là chưa đạt mốc.', rsLeftHead: 'Bạn đang làm lại phần này', rsLeftTitle: 'Lượt làm lại chưa xong', rsLeft: 'Bạn còn {left} câu chưa làm. Kết quả cũ ({old}/{n}) vẫn được giữ.', rsGo: 'Làm tiếp', rsQuit: 'Bỏ lượt làm lại, giữ kết quả cũ' /* thanh chia trang dưới danh sách dài (app, trang quản trị, Cổng Mentor) */,
+    wkT: 'Bạn học {n}/7 ngày qua', wkBtn: 'Xem lịch', wkOn: 'Chuỗi hiện tại là {n} ngày. Hôm nay bạn đã học rồi.', wkCho: 'Chuỗi hiện tại là {n} ngày. Bạn làm một câu hôm nay để giữ chuỗi.', wk0: 'Bạn làm một câu hôm nay để bắt đầu chuỗi ngày học.', wkT0: '7 ngày qua', stkSh: 'Lượt giữ chuỗi: {n}', stkShS: 'Lỡ 1 ngày vẫn giữ được chuỗi. Học 7 ngày liền, bạn được thêm 1 lượt.', stkShMax: 'Lỡ 1 ngày vẫn giữ được chuỗi. Bạn đang có đủ {max} lượt.',
+    pgPrev: 'Trước', pgNext: 'Sau', pgPage: 'Trang {p}/{n}', pgRange: '{a}–{b} trong {n}', pgRangeOrders: 'Đơn {a}–{b} trong {n}', pgPrevAria: 'Trang trước', pgNextAria: 'Trang sau', pgAria: 'Chia trang', sqPrevAria: 'Hiện các câu trước', sqNextAria: 'Hiện các câu sau', sqShown: 'Đang hiện câu {a}–{b} trong {n}', sqTally: 'Đúng {ok}, sai {no}, chưa làm {todo}', lsExit: 'Thoát về trang khóa học, kết quả vẫn được giữ', lsExitShort: 'Thoát', rsTitle: 'Làm lại phần này từ đầu?', rsBody: 'Kết quả hiện tại ({ok}/{n}) vẫn được giữ. Làm xong, bạn chọn kết quả mới hoặc cũ.', rsBodyAgain: 'Nếu bắt đầu lại, bạn làm từ câu 1. Kết quả hiện tại ({ok}/{n}) vẫn được giữ.', rsOk: 'Làm lại từ đầu', rsCancel: 'Thôi, giữ nguyên', rsToast: 'Kết quả cũ vẫn được giữ. Làm xong, bạn chọn dùng kết quả mới hay giữ kết quả cũ.', rsSide: 'Đang làm lại · kết quả cũ {ok}/{n}', rsPick: 'Bạn muốn dùng kết quả của lần nào?', rsPrev: 'Lần trước', rsNow: 'Lần này', rsPickHint: 'App tính tiến độ theo kết quả bạn chọn.', rsKeepOld: 'Giữ kết quả cũ ({old}/{n})', rsUseNew: 'Dùng kết quả mới ({new}/{n})', rsKeptOld: 'Đã giữ kết quả cũ', rsKeptNew: 'Đã dùng kết quả mới', rsDoneTitle: 'Bạn đã làm lại xong', rsPickLock: 'Lần này bạn chưa đạt mốc gợi ý {need}/{n}. Nếu dùng kết quả mới, phần sau sẽ hiện là chưa đạt mốc.', rsLeftHead: 'Bạn đang làm lại phần này', rsLeftTitle: 'Lượt làm lại chưa xong', rsLeft: 'Bạn còn {left} câu chưa làm. Kết quả cũ ({old}/{n}) vẫn được giữ.', rsGo: 'Làm tiếp', rsQuit: 'Bỏ lượt làm lại, giữ kết quả cũ' /* thanh chia trang dưới danh sách dài (app, trang quản trị, Cổng Mentor) */,
     /* Khách, thiết kế lại 22/12/2026 (views/guest.js) */
     gxPickEdit: 'Bấm để sửa', gxProgGo: 'Về câu {i}',
     gxMixT: 'Đề Tổng hợp', gxMixV: 'Nhiều dạng bài trong một đề, chấm ngay', gxPracV: '{n} đề luyện {kythi}, chấm ngay từng câu', gxMockV: '{n} đề thi thử {kythi}, có giờ như thi thật', gxInclP: 'Trước khi mua, bạn học thử miễn phí Bài 1 mỗi chặng và {luyen} đề luyện.', gtT1bP: '{p} đề luyện', gxImg_tong_hop: 'assets/gioi-thieu/tong-hop.webp',
@@ -976,7 +974,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     { page: 'home', at: 'today', title: 'Việc hôm nay', text: 'App chia sẵn việc cho từng ngày tới ngày thi. Bạn làm hết việc hôm nay là đang đi đúng lộ trình.', mood: 'think', on: true },
     { page: 'home', at: 'odds', title: 'Nhà tiên tri {be}', text: 'Mình đoán từ điểm làm đề, tiến độ và độ đều đặn. Bấm “Dựa vào gì?” để xem chi tiết.', mood: 'think', on: false },
     { page: 'home', at: 'nav', title: 'Các khu của app', text: 'Khóa học, Luyện tập, Thi thử nằm ở menu. Trên điện thoại, bấm Thêm để mở các trang còn lại.', mood: 'ok', on: false },
-    { page: 'home', at: 'stats', title: 'Chuỗi ngày và XP', text: 'Bạn học mỗi ngày để giữ chuỗi và làm đúng để nhận XP. Bấm vào đây để xem chi tiết.', mood: 'combo', on: false },
+    { page: 'home', at: 'stats', title: 'Chuỗi ngày học', text: 'Ngày nào bạn làm bài thì ngày đó được tính vào chuỗi. Bấm vào đây để xem lịch học.', mood: 'combo', on: false },
     { page: 'home', at: 'tutor', title: 'Cần hỏi gì thì bấm vào mình', text: 'Muốn hỏi về khóa học, học phí hay cách dùng app thì bấm vào mình nha.', mood: 'hi', on: false },
     { page: 'home', at: 'home-mentor', title: 'Hỏi Mentor', text: 'Dòng này cho biết có phòng Mentor nào đang mở không. Bấm vào để gọi video hoặc nhắn câu hỏi.', mood: 'combo', on: false },
     { page: 'home', at: 'help', title: 'Cần giúp thì bấm đây', text: 'Trang nào cũng có nút này. Bấm vào để xem lại hướng dẫn, mở Sổ tay hoặc liên hệ trung tâm.', mood: 'win', on: true },
@@ -1083,11 +1081,9 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
   const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
   A.selling = () => (A.RULES || {}).selling === true;
   A.rule = (k) => { if (k === 'demoAccount' && ((A.auth && !A.auth.sample) || A.selling())) return false; /* tài khoản mẫu chỉ khi đăng nhập demo / admin (auth.js) */ const R = A.RULES || {}; return k in DEF.RULES && typeof DEF.RULES[k] === 'number' ? num(R[k], DEF.RULES[k]) : R[k] != null ? R[k] : DEF.RULES[k]; };
-  A.xpRule = (k) => num(((A.RULES || {}).xp || {})[k], DEF.RULES.xp[k]);
   A.oddsRule = (k) => num(((A.RULES || {}).odds || {})[k], DEF.RULES.odds[k]);
   A.passPct = () => Math.max(0, Math.min(100, A.rule('unlockPct')));
   A.pass = () => A.passPct() / 100;
-  A.dailyGoal = (p) => +(p && p.dailyGoal) || A.rule('dailyGoal');
   A.payInfo = () => Object.assign({}, DEF.PAYMENT, A.PAYMENT || {});
   A.payMethods = () => { const L = (A.payInfo().methods || []).filter((m) => m && m.id && m.on !== false && (!A.selling() || m.id === 'bank')); /* bán thật: chỉ chuyển khoản QR là thu tiền thật, cổng khác chưa nối */ if (!L.length && A.selling()) return DEF.PAYMENT.methods.filter((m) => m.id === 'bank'); return L.length ? L : DEF.PAYMENT.methods; };
   A.contact = () => A.CONTACT || {};

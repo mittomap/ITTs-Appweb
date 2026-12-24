@@ -192,17 +192,18 @@
   const fill0 = A.contentFill;
   /* 24/12/2026 (anh: bỏ tim trong bài học): nháp, bản xuất bản cũ còn ô số tim, câu chữ về tim thì bỏ. Câu nào bản gốc có câu cùng chỗ thì lấy câu gốc,
      không thì cắt đúng câu nói về tim; mục chỉ nói về tim thì bỏ cả mục. "Trái tim", "nhịp tim"... không đụng */
-  const TIM = /(\d|\{tim\}|hết|hết sạch|mất|mất một|trừ|số|giữ|giữ được|hồi|còn|sắp hết|sạch|thẻ tiến trình và) tim(?![a-zà-ỹ])|^tim (và|còn|cuối|đầy|sẽ|đã)(?![a-zà-ỹ])/i;
-  const TIM_K = ['RULES', 'UI_TEXT', 'BUDDIES', 'BUBBLES', 'TOUR', 'HINTS', 'ADMIN_TOUR', 'ADMIN_GUIDES', 'GUIDEBOOK', 'ASSIST'], TIM_O = ['hearts', 'lsHeart', 'lsHeartT', 'lsHeartFull', 'ptLost', 'lowHeart', 'cry'], GTIM = {};
+  const TIM = /(\d|\{tim\}|hết|hết sạch|mất|mất một|trừ|số|giữ|giữ được|hồi|còn|sắp hết|sạch|thẻ tiến trình và) tim(?![a-zà-ỹ])|^tim (và|còn|cuối|đầy|sẽ|đã)(?![a-zà-ỹ])|(^|[^a-z])xp(?![a-z])|điểm kinh nghiệm/i;
+  const TIM_K = ['RULES', 'UI_TEXT', 'BUDDIES', 'BUBBLES', 'TOUR', 'HINTS', 'ADMIN_TOUR', 'ADMIN_GUIDES', 'GUIDEBOOK', 'ASSIST'], TIM_O = ['hearts', 'lsHeart', 'lsHeartT', 'lsHeartFull', 'ptLost', 'lowHeart', 'cry', 'xp', 'dailyGoal', 'goalOptions'], GTIM = {};
   TIM_K.forEach((k) => { if (A[k] !== undefined) GTIM[k] = clone(A[k]); });
   const boTim = (k, v) => {
     if (!TIM_K.includes(k) || !v || typeof v !== 'object') return v;
     const ma = (o) => (isO(o) ? o.id || (o.sel || o.at ? (o.page || '') + ':' + (o.sel || o.at) + ':' + (o.sel ? '' : o.title || '') : o.title || o.t) : undefined), BO = {};
+    const trung = (y, d) => { if (!isO(y) || !y.at || y.sel) return undefined; const L = d.filter((z) => z && z.page === y.page && z.at === y.at); return L.length === 1 ? L[0] : undefined; }; /* bước tour đã đổi tiêu đề: nhận theo trang và chỗ chỉ */
     const cat = (s) => (s.match(/[^.!?]+[.!?]*\s*/g) || []).filter((c) => !TIM.test(c)).join('').trim();
     const go = (x, d) => {
       if (typeof x === 'string') return !TIM.test(x) ? x : typeof d === 'string' && !TIM.test(d) ? d : cat(x) || BO;
       if (k === 'GUIDEBOOK' && isA(x) && typeof x[0] === 'string' && x.length <= 3 && isA(d) && isA(d[0])) return !x.some((y) => TIM.test(y)) ? x : ((z) => (z ? clone(z) : BO))(d.find((z) => z[2] === x[2])); /* dòng Sổ tay: [tên, chữ, chỗ chỉ] */
-      if (isA(x)) return x.map((y, i) => { const m = ma(y); return go(y, !isA(d) ? undefined : k === 'GUIDEBOOK' && isA(y) ? d : m !== undefined ? d.find((z) => ma(z) === m) : d.length === x.length ? d[i] : undefined); }).filter((y) => y !== BO);
+      if (isA(x)) return x.map((y, i) => { const m = ma(y); return go(y, !isA(d) ? undefined : k === 'GUIDEBOOK' && isA(y) ? d : m !== undefined ? d.find((z) => ma(z) === m) || trung(y, d) : d.length === x.length ? d[i] : undefined); }).filter((y) => y !== BO);
       if (!isO(x)) return x;
       const o = {}; for (const r of Object.keys(x)) { if (TIM_O.includes(r) && (k !== 'ASSIST')) continue; const y = go(x[r], isO(d) ? d[r] : undefined); if (y === BO) { if (!d && ['title', 'text', 't', 'q', 'a'].includes(r)) return BO; o[r] = isO(d) && typeof d[r] === 'string' ? d[r] : ''; } else o[r] = y; } return o;
     };
