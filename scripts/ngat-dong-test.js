@@ -1,8 +1,8 @@
-/* Chữ xuống dòng cho đúng (docs/10 mục 60; anh 24/12/2026: "khả năng đạt / B1" rớt một chữ; "thừa chỗ nhưng vẫn bị cắt dòng").
+/* Chữ xuống dòng cho đúng (docs/10 mục 61; anh 24/12/2026: "khả năng đạt / B1" rớt một chữ; "thừa chỗ nhưng vẫn bị cắt dòng").
    Mở mọi trang của từng loại người dùng, admin, Cổng Mentor ở máy tính, máy tính bảng và điện thoại, đo chỗ xuống dòng thật trên màn (ngat-dong-do.js):
    chữ rớt lẻ ở dòng cuối, cụm bị tách (30 / phút, VSTEP / B1, A2 / → B1), khung chữ hẹp làm xuống dòng sớm khi còn chỗ, chữ tràn khung.
      python3 scripts/may-chu.py &  node scripts/ngat-dong-test.js [loại người dùng] [cỡ]     (~2 phút; smoke-test tự gọi). GHI=file.json: ghi mọi chỗ tìm thấy. */
-const { chromium } = require('playwright'), fs = require('fs'), DO = require('./ngat-dong-do.js');
+const { chromium } = require('./chu-thuong.js'), fs = require('fs'), DO = require('./ngat-dong-do.js');
 const O = (process.env.BASE || 'http://localhost:8765/index.html').replace(/index\.html.*$/, ''), [ONLY, COO] = process.argv.slice(2), DAY = 864e5;
 const CO = { rong: [1920, 950], mt: [1366, 768], bang: [820, 1100], dt: [390, 844], nho: [360, 740] };
 const goi = (ids, ago) => ids.map((cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months: 6, bundle: cid.split('-')[0].toUpperCase(), price: 1, paid: 1 }));
