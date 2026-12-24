@@ -286,7 +286,7 @@
        nên thu hồi suất tài trợ hay đổi GOAL.mPacks thì tự đúng theo. Chặng mua lẻ ngày trước chưa có gói thì giữ nguyên, mua gói tháng là mở hết */
     [...new Set(items.filter((x) => x.bundle).map((x) => A.packKey(x.bundle)))].forEach((K) => { const EX = A.packOf(K); if (EX.length < 2) return;
       const best = items.filter((x) => x.bundle && EX.includes(x.bundle)).sort((a, b) => b.left - a.left || b.end - a.end)[0]; if (!best) return; const T = { at: best.at, months: best.months, ext: best.ext || 0, extD: best.extD || 0 }, S = (st.profile || {}).starts || {};
-      EX.forEach((ex) => { const F = A.findCourse(S[ex]), ids = A.pathOf(ex).concat(F && F.altOf && A.pathOf(ex).includes(F.altOf) ? [F.id] : []); /* chặng nhịp nhanh đã chọn ở tư vấn */
+      EX.forEach((ex) => { const F = A.findCourse(S[ex]), P = A.pathOf(ex), ids = P.concat((A.COURSES || []).filter((c) => c && c.altOf && P.includes(c.altOf) && (c === F || (A.curReady(c) && A.courseHasLessons(c) && !(A.curClass && A.curClass(c))))).map((c) => c.id)); /* mọi tốc độ tự học trên app của chặng (24/12/2026: đổi tốc độ qua lại, bài đã học vẫn mở được); lớp có giáo viên học phí riêng nên không kèm */
         ids.forEach((cid) => { const i = items.findIndex((x) => x.cid === cid), it = items[i]; if (it && (it.left > best.left || (it.bundle && it.left === best.left))) return;
           const c = A.findCourse(cid), v = see(Object.assign({}, it || { name: 'Khóa ' + A.courseName(c), cid, kind: 'Khóa học', price: 0, paid: 0, own: 0, demo: best.demo }, T, { bundle: ex })); if (it) items[i] = v; else items.push(v); }); }); });
     const active = items.filter((x) => x.left > 0), last = items.reduce((m, x) => (!m || x.end > m.end ? x : m), null);

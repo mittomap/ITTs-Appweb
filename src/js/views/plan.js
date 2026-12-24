@@ -53,7 +53,7 @@
     if (k === 'r') return { key, kind: 'rest', ic: 'book', title: 'Ôn nhẹ trước ngày thi: xem lại Sổ tay, câu mẫu Viết, mẹo từng dạng câu', mins: 30, href: '#/tien-do', note: 'Hôm nay bạn không cần làm đề mới, nhớ ngủ sớm nhé', manual: true };
     return null;
   }
-  const legName = (id) => { const c = A.findCourse(id) || {}, I = (A.COURSE_INFO || {})[id] || {}; return 'chặng ' + (I.from && I.to ? I.from + ' → ' + I.to : c.target || ''); };
+  const legName = (id) => { const c = A.findCourse(id) || {}, ten = c.id ? A.changTen(c) : ''; return 'chặng ' + ten; };
   const isDone = (t) => t.manual ? !!P().tick[t.key] : t.done();
 
   /* Thứ tự đề luyện: kỹ năng yếu trước (xoay vòng các kỹ năng), trong mỗi kỹ năng ưu tiên độ khó gần mục tiêu */

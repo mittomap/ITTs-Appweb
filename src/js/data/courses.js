@@ -82,7 +82,9 @@
     return ((A.GOAL || {}).classes || []).some((x) => x && x.cid === c.id) || A.courseHasLessons(c); /* tốc độ tự học trên app: phải có bài học rồi mới cho chọn, không để mua xong chỉ thấy tên buổi */ };
   A.paceWhy = (c) => (c && c.altOf && c.why) || ((A.GOAL || {}).paceWhy || {})[A.speedOf(c)] || '';
   A.speedTx = (c) => { const T = A.UI_TEXT || {}, s = A.speedOf(c); return s === 'mid' ? '' : (s === 'rush' ? T.stageRush : T.stageFast) || ''; };
-  A.courseName = (c) => { const T = A.UI_TEXT || {}, r = T.stageName ? A.stageRange(c) : ''; return r ? String(T.stageName).replace('{kythi}', c.exam).replace('{chang}', r) + (A.speedTx(c) ? ' ' + A.speedTx(c) : '') : c.title || c.exam + ' ' + c.target; };
+  /* Tên chặng kèm tốc độ, vd "A2 → B1, tốc độ nhanh": MỘT cách gọi cho mọi màn (đầu vào lấy ở khóa gốc của chặng) */
+  A.changTen = (c) => (A.stageRange(c) || c.target || '') + (A.speedTx(c) ? ', ' + A.speedTx(c) : '');
+  A.courseName = (c) => { const T = A.UI_TEXT || {}, r = T.stageName ? A.stageRange(c) : ''; return r ? String(T.stageName).replace('{kythi}', c.exam).replace('{chang}', r) + (A.speedTx(c) ? ', ' + A.speedTx(c) : '') : c.title || c.exam + ' ' + c.target; };
   A.MAIN_COURSE = 'vstep-b1';
   A.money = (n) => n.toLocaleString('vi-VN') + 'đ';
   /* Khóa không có giá riêng: mua Khóa lẻ 6 / 12 tháng hoặc Trọn bộ cả lộ trình kỳ thi (A.APP_PLANS, A.coursePlans trong account.js). */

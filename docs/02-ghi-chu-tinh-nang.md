@@ -1280,7 +1280,7 @@ Quy trình: docs/14. Bài kiểm giữ lại: `van-hanh-test.js`, `tk-test.js`.
 
 - **Đổi máy không mất khóa, tiến độ.** Đăng nhập bằng số điện thoại ở máy nào cũng có đủ khóa, hạn, bài đã học, đơn đang chờ. Rời bài học, có đơn mới, đăng xuất là lưu; còn lại 10 phút một lần. Hai máy cùng học thì gộp: mỗi bên đổi một chuyện thì giữ cả hai. Hồ sơ đăng ký thi (CCCD), bản ghi âm, phản ánh không gửi lên.
 - **Quên mật khẩu.** Admin › Đơn chuyển khoản › Học viên quên mật khẩu: cấp mật khẩu tạm 6 số, dùng trong 24 giờ, gửi vào đúng Zalo của số đó. Máy còn mật khẩu cũ thì thôi gửi, hiện thẻ Nhập lại.
-- **Chặng bắt đầu.** Chưa biết trình độ thì hỏi một câu ở Trang chủ, Khóa học, Lộ trình; Đổi chặng lúc nào cũng được. Trang chủ, Lộ trình, Khóa học đọc chung `A.myCourse`.
+- **Chặng bắt đầu.** Chưa biết trình độ thì hỏi chặng rồi tốc độ trong một màn ở Trang chủ, Khóa học, Lộ trình; đổi lúc nào cũng được. Trang chủ, Lộ trình, Khóa học đọc chung `A.myCourse`.
 - **Lộ trình.** Chỉ khuyên điều bấm vào là kịp thật (app xếp thử rồi mới gợi ý). Báo trước khi khóa hết hạn trước ngày thi. Nghỉ nhiều ngày thì nói rõ số ngày.
 - **Luyện Nói, Thi thử phần Nói** nghe lại được bài vừa nói.
 - **Bán thật** (admin › Sẵn sàng mở bán): bỏ thanh toán mô phỏng, mã 100%, tài khoản mẫu; quản trị đăng nhập bằng mật khẩu máy chủ. Chưa có số tài khoản nhận tiền thì nút mua mời nhắn tư vấn viên. Bấm Tôi đã chuyển khoản xong thì trang nói rõ đóng được, đơn nằm ở Trang chủ.
@@ -1641,17 +1641,21 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
 
 Anh: "học APTIS, thì a vào 1 chỗ là xong, chặng chưa tới thì nó thu gọn lại, thích có thể mở ra coi thử... các liên kết bên ngoài gọi vào thì cứ chạy tới đúng chỗ đó, các chặng khác tự thu gọn lại".
 
-- **Mỗi kỳ thi một trang** (`src/js/views/khoa.js`), thay cho mỗi chặng một trang. Chặng đang học mở sẵn, chặng khác thu gọn một dòng. Bấm tên chặng thì mở, chặng đang mở thu lại; bấm lần nữa thì thu hết.
+- **Mỗi kỳ thi một trang** (`src/js/views/khoa.js`), thay cho mỗi chặng một trang. **Chặng chính, tốc độ phụ** (anh chốt 24/12/2026: "mỗi một nhịp là 1 chương trình khác nhau"): dưới tên mỗi chặng luôn có 3 ô Bình thường, Nhanh, Cấp tốc (`A.tocDoCua`, `A.oTocDo`). Bấm ô nào thì hiện bài của ô đó, ô đang mở thu lại. Tốc độ chưa có chương trình ghi "Đang soạn", không lấy bài của tốc độ khác thay vào. Ô đang học nền cam nhạt.
+- **Chọn để học ngay tại chỗ:** mở ô khác ô đang học thì có nút "Học chặng này" hoặc "Học theo tốc độ này" (`A.startGo`). Bấm xong thì đầu trang, Trang chủ, Lộ trình theo ô mới, bài đã học ở ô cũ còn nguyên. Chặng cao hơn mục tiêu thì mục tiêu nâng theo, có báo trước.
+- **Chọn chặng rồi tốc độ trong một màn** (anh chốt 24/12/2026): câu hỏi lúc mới có khóa và hộp "Đổi chặng, tốc độ" dùng chung `chonHtml` (`start-stage.js`).
+- **Gói chung mở mọi tốc độ tự học trên app** (`account.js`), để đổi qua lại không bị khóa bài. Lớp có giáo viên học phí riêng nên không kèm.
+- **Thẻ mục tiêu ở trang Khóa học:** mỗi chặng một dòng, ghi tốc độ đang theo; bản nhanh không còn là một dòng lẻ.
 - **Địa chỉ:** `#/khoa-hoc/<mã chặng>` giữ nguyên, mở đúng chặng đó và cuộn tới. Thêm `#/khoa-hoc/vstep`, `/aptis`, `/toeic`: mở chặng đang học. Bấm mở chặng khác thì địa chỉ đổi theo, không thêm bước vào nút Quay lại.
 - **Đầu trang luôn nói chặng đang học**, kể cả khi đang xem chặng khác. Bậc thang ở đầu trang bấm được. Chưa mua thì đầu trang là cả khóa, giá, Chọn lộ trình; hết hạn thì một nút Gia hạn; chưa chọn chặng bắt đầu thì hỏi.
 - **Trong một chặng:** danh sách bài gọn quanh bài đang học, nút xem các bài trước, nút Xem đủ; Thông tin chặng, Sổ câu sai. Bài "Sắp mở" của TOEIC nằm sau nút Xem đủ.
 - **Cấu trúc đề, Thang điểm** là của cả kỳ thi nên nằm ở thẻ cấp trang.
 - **Xem trước không đổi quyền học:** `A.courseAccess`, `A.sessionOpen`, gợi ý học bài trước giữ như cũ.
-- **Màn học:** cột bài bên trái có tên khóa, chặng đang học, các chặng khác thu gọn; bấm là xổ danh sách bài. Khách học thử chỉ thấy chặng đang mở.
+- **Màn học:** cột bài bên trái có tên khóa, chặng đang học, các chặng khác thu gọn; bấm là xổ 3 ô tốc độ và danh sách bài của tốc độ đang xem. Khách học thử chỉ thấy chặng đang mở.
 - Chữ sửa ở admin › Chữ giao diện (`ck...`). Kiểm: `node scripts/khoa-test.js`.
 - Nhãn **OLMS / Demo** cạnh tên chặng, bài, đề luyện, đề thi thử (24/12/2026): để đội mình kiểm nội dung, tắt ở admin › Sẵn sàng mở bán. docs/06.
 - **Khóa học của bạn (24/12/2026, anh: "liệt kê các khoá học đã chọn hoặc đã học, bấm vào thì nó vào trang khoá học", "vẫn đủ nổi bật"):** `A.khoaList` (`views/khoa.js`) nằm giữa thanh tư vấn và thẻ mục tiêu ở trang Khóa học. Mỗi kỳ thi một thẻ (tên khóa, số chặng, số bài, nhãn Đang học / Chưa học / Đã xong khi học hết các chặng tới mục tiêu / Đã hết hạn / Đang học thử), bấm cả thẻ là vào trang khóa. Khóa đang theo đứng trước. Người chưa mua chỉ thấy khi đã học thử hay đã tư vấn. Chưa có gì, hoặc đang bán lẻ khóa (mỗi khóa đã có thẻ riêng) thì không hiện. Người chưa mua thì tiêu đề là "Khóa bạn đang xem", chỉ mới tư vấn thì không có nhãn. Điện thoại: mỗi khóa một hàng ngang. Chữ: `khTitle`, `khTitle0`, `khGo`, `khNew`, `khTry`.
-- **Cấp bậc (24/12/2026):** ô trình độ của chặng (`A.oChang`, ghi đủ kỳ thi và mức như VSTEP B1, TOEIC 450; viền chạy theo phần trăm, xong thì nền xanh, có dấu tích) dùng chung ở trang khóa và cột bài màn học. Cột bài: khóa 20px, chặng 16,5px, bài 14,5px thụt 30px; chặng đang học thu gọn được, khi thu gọn ghi thêm "Đang ở Bài n" (`ckAt`, sửa trong admin). Khách học thử và khóa một chặng cũng có hàng chặng. Bản học nhanh lùi vào dưới chặng gốc.
+- **Cấp bậc (24/12/2026):** ô trình độ của chặng (`A.oChang`, ghi đủ kỳ thi và mức như VSTEP B1, TOEIC 450; viền chạy theo phần trăm, xong thì nền xanh, có dấu tích) dùng chung ở trang khóa và cột bài màn học. Cột bài: khóa 20px, chặng 16,5px, bài 14,5px thụt 30px; chặng đang học thu gọn được, khi thu gọn ghi thêm "Đang ở Bài n" (`ckAt`, sửa trong admin). Khách học thử và khóa một chặng cũng có hàng chặng. Mỗi chặng một hàng, tốc độ là 3 ô bên trong, không thành hàng riêng.
 
 ## Kịp hay chưa kịp: một phép tính cho mọi màn (23/12/2026)
 

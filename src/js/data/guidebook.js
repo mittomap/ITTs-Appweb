@@ -79,7 +79,7 @@
           I('Thông tin từng khóa', 'Muốn xem nội dung, số bài và mức đạt được của một khóa, bạn mở danh sách này rồi bấm tên khóa.', '3|cindex')
         ], 'Nếu chưa rõ trình độ, bạn bấm Làm bài kiểm tra ở câu hỏi về trình độ hiện tại.', '#/khoa-hoc'),
       P(H, 'Khóa học và bài học', 'mot-khoa', 'Trang một khóa: các chặng và bài học',
-        'Mỗi kỳ thi có một trang khóa, gồm mọi chặng. Chặng đang học mở sẵn, các chặng khác thu gọn. Trong chặng, bạn thấy bài nào đã đạt, bài nào đang học và bài nào chưa tới lượt.', [
+        'Mỗi kỳ thi có một trang khóa, gồm mọi chặng. Dưới mỗi chặng có 3 tốc độ học, mỗi tốc độ là một chương trình riêng. Bạn bấm vào tốc độ nào thì thấy bài của tốc độ đó, muốn chuyển sang thì bấm Học theo tốc độ này.', [
           I('Chặng đang học', 'Đầu trang ghi chặng bạn đang học, số bài đã xong và nút vào bài tiếp theo.', 'course-go'),
           I('Các chặng', 'Bấm tên một chặng để mở danh sách bài, bấm lần nữa để thu gọn. Chặng chưa tới bạn vẫn mở xem trước được. Trong chặng có nút Thông tin chặng nói rõ chặng dành cho ai, học xong làm được gì.', 'stages'),
           I('Cấu trúc đề, Thang điểm', 'Có ở khóa VSTEP và TOEIC. Thẻ Cấu trúc đề, Thang điểm nói đề thi gồm những phần nào, chấm điểm ra sao.', 'course-tabs'),
@@ -106,7 +106,7 @@
         ], 'Kết quả được tính theo lần trả lời đầu. Câu hỏi trong đoạn giảng lại chỉ để luyện thêm. Khi bạn xem lại video để ôn, kết quả cũ vẫn được giữ.', '#/khoa-hoc/toeic-450/buoi-1/phan-2'),
       P(H, 'Khóa học và bài học', 'hoc-mot-buoi', 'Học một bài: từng phần, từng câu',
         'Bài học VSTEP, APTIS được chia thành nhiều phần ngắn như ôn bài trước, từ vựng, ngữ pháp, 4 kỹ năng, luyện dạng đề và bài về nhà. Bài học TOEIC gồm video tương tác và bài luyện. Mỗi màn chỉ có một câu, làm xong bạn bấm Tiếp tục. Bài đọc, bài nghe có nhiều câu thì bài vẫn ở cạnh từng câu.', [
-          I('Danh sách bài học và phần', 'Đây là các bài và phần của chặng đang học. Các chặng khác thu gọn, bạn bấm vào để xem bài. Chấm màu cho biết phần nào đang làm, đúng, đúng một phần, sai hay chưa làm.', 'lesson-nav'),
+          I('Danh sách bài học và phần', 'Đây là các bài và phần của chặng đang học. Bạn bấm vào chặng hoặc tốc độ khác để xem bài. Chấm màu cho biết phần nào đang làm, đúng, đúng một phần, sai hay chưa làm.', 'lesson-nav'),
           I('Tiến trình phần', 'Mỗi ô là một câu (trên điện thoại, bấm số như 2/6 để mở các ô). Màu xanh là đúng, vàng là đúng một phần, hồng là sai. Với phần dài, bạn bấm … để xem các số khác.', 'lesson-prog'),
           I('Combo', 'Bạn đúng liền 3 câu thì được combo. Câu có nhiều ý thì được điểm từng ý.', 'css:.qtop'),
           I('Hỏi Mentor câu này, Phản ánh', 'Nếu đọc giải thích mà vẫn chưa hiểu, bạn bấm Hỏi Mentor. App gửi kèm câu đang làm và đáp án bạn chọn. Nếu thấy đề hoặc đáp án bị sai, bạn bấm Phản ánh.', 'ask-mentor'),
