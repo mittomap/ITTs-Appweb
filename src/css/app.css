@@ -4450,7 +4450,7 @@ th .r-sai,th .r-dung{color:inherit;font-weight:inherit}
 .hz-k{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-weight:700;font-size:15px;color:var(--acI)}
 .hz-t{margin:0;font-size:clamp(32px,calc(3.6vw * var(--vf,1)),48px);font-size:clamp(26px,4.6cqi,48px);line-height:1.14;letter-spacing:-.02em;overflow-wrap:anywhere}
 .hz-t small{font-size:.62em;font-weight:700;color:var(--ink2)}
-.hz-s{margin:0;font-size:16px;color:var(--ink2);max-width:96ch}
+.hz-s{margin:0;font-size:16px;color:var(--ink2);max-width:100ch}
 .hz-a{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:6px}
 .hz-a>.btn{min-height:50px;padding:12px 22px;font-size:16px}
 .hz-a>.btn.b-r{background:var(--ac);color:#fff;border:0;box-shadow:0 4px 0 var(--acD);padding:12px 30px;font-size:17px}

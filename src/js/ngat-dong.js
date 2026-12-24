@@ -31,7 +31,7 @@
     for (let i = 0; i < n - 1; i++) if (!NOI.test(W[i][2]) && !NOI.test(W[i + 1][2]) && !SAU.test(W[i + 1][2]) && dinh(W[i][2], W[i + 1][2], i && W[i - 1][2])) thu(i);
     for (let i = 0; i < n - 1; i++) if (NOI.test(W[i + 1][2])) thu(i);
     for (let i = 0; i < n - 1; i++) if (NOI.test(W[i][2])) thu(i);
-    for (let i = 0; i < n - 1; i++) if (SAU.test(W[i + 1][2])) thu(i);
+    for (let i = 0; i < n - 1; i++) if (SAU.test(W[i + 1][2])) thu(i, 20);
     if (cuoi && n > (cuoi === 2 ? 1 : 2) && W[n - 1][1] - W[n - 1][0] <= 8) thu(n - 2, 20);
     return O;
   };
