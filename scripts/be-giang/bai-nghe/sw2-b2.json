@@ -1,0 +1,270 @@
+{
+ "ra": "assets/toeic/sw2-b2/",
+ "file": {
+  "s2b2-01-1.mp3": {
+   "cau": [
+    "How often do you go grocery shopping, and who usually goes with you?"
+   ],
+   "sid": 5,
+   "lap": 2
+  },
+  "s2b2-01-2.mp3": {
+   "cau": [
+    "What kind of gifts do you like to receive?",
+    "Why?"
+   ],
+   "sid": 5,
+   "lap": 2
+  },
+  "s2b2-01-3.mp3": {
+   "cau": [
+    "How long does it take you to get to the nearest supermarket?"
+   ],
+   "sid": 5,
+   "lap": 2
+  },
+  "s2b2-01-4.mp3": {
+   "cau": [
+    "What do you think about the shops in your neighborhood?"
+   ],
+   "sid": 5,
+   "lap": 2
+  },
+  "s2b2-02-1.mp3": {
+   "cau": [
+    "I go shopping once a week."
+   ],
+   "sid": 5,
+   "lap": 2
+  },
+  "s2b2-02-2.mp3": {
+   "cau": [
+    "I usually shop on weekends."
+   ],
+   "sid": 5,
+   "lap": 2
+  },
+  "s2b2-02-3.mp3": {
+   "cau": [
+    "What kind of shoes do you like?"
+   ],
+   "sid": 5,
+   "lap": 2
+  },
+  "s2b2-02-4.mp3": {
+   "cau": [
+    "I think it's a good idea."
+   ],
+   "sid": 5,
+   "lap": 2
+  },
+  "s2b2-03.mp3": {
+   "cau": [
+    "I eat out about once a week.",
+    "I like all kinds of music.",
+    "I've lived in an old building for eight years.",
+    "I think it's a great place to shop."
+   ],
+   "sid": 4,
+   "nghi": 1.2
+  },
+  "s2b2-04-5.mp3": {
+   "cau": [
+    "I buy clothes about once every two months.",
+    "I usually go to a small shop near my office.",
+    "The prices are reasonable, and the staff always give me good advice."
+   ],
+   "sid": 4,
+   "nghi": 1.2
+  },
+  "s2b2-04-6.mp3": {
+   "cau": [
+    "On weekends, I like to wear comfortable clothes, such as jeans and a T-shirt.",
+    "I usually go cycling with my friends on Saturdays.",
+    "That's why I need clothes that are easy to move in."
+   ],
+   "sid": 4,
+   "nghi": 1.2
+  },
+  "s2b2-05a.mp3": {
+   "cau": [
+    "How often do you buy clothes, and where do you usually buy them?"
+   ],
+   "sid": 6,
+   "lap": 1
+  },
+  "s2b2-06-5.mp3": {
+   "cau": [
+    "I buy clothes about once every two months.",
+    "I usually go to a small shop near my office.",
+    "The prices are reasonable, and the staff always give me good advice."
+   ],
+   "sid": 4,
+   "nghi": 0.4
+  },
+  "s2b2-05b.mp3": {
+   "cau": [
+    "What kind of clothes do you like to wear on weekends?",
+    "Why?"
+   ],
+   "sid": 6,
+   "lap": 1
+  },
+  "s2b2-06-6.mp3": {
+   "cau": [
+    "On weekends, I like to wear comfortable clothes, such as jeans and a T-shirt.",
+    "I usually go cycling with my friends on Saturdays.",
+    "That's why I need clothes that are easy to move in."
+   ],
+   "sid": 4,
+   "nghi": 0.4
+  },
+  "s2b2-06.mp3": {
+   "cau": [
+    "I buy clothes about once every two months.",
+    "I usually go to a small shop near my office.",
+    "The prices are reasonable, and the staff always give me good advice.",
+    "On weekends, I like to wear comfortable clothes, such as jeans and a T-shirt.",
+    "I usually go cycling with my friends on Saturdays.",
+    "That's why I need clothes that are easy to move in."
+   ],
+   "sid": 4,
+   "lap": 1
+  },
+  "s2b2-07-7a.mp3": {
+   "cau": [
+    "Imagine that a delivery company is doing research in your area.",
+    "You have agreed to participate in a telephone interview about shopping online.",
+    "Question 5.",
+    "How long have you been shopping online, and what was the last thing you bought?"
+   ],
+   "sid": 6,
+   "lap": 1
+  },
+  "s2b2-09-5.mp3": {
+   "cau": [
+    "I've been shopping online for about five years.",
+    "The last thing I bought was a pair of running shoes.",
+    "They were half price, so it was a real bargain."
+   ],
+   "sid": 4,
+   "nghi": 0.4
+  },
+  "s2b2-07b.mp3": {
+   "cau": [
+    "What do you think about the delivery services in your area?",
+    "Why?"
+   ],
+   "sid": 6,
+   "lap": 1
+  },
+  "s2b2-09-6.mp3": {
+   "cau": [
+    "I think the delivery services in my area are quite good.",
+    "Most packages arrive within two days, and I can track them on my phone.",
+    "The drivers are friendly, too."
+   ],
+   "sid": 4,
+   "nghi": 0.4
+  },
+  "s2b2-10.mp3": {
+   "cau": [
+    "I would say I'm a careful shopper.",
+    "I don't go shopping very often, maybe two or three times a month, because I'm usually busy during the week.",
+    "The things I buy most are food, books, and things for my apartment.",
+    "For food, I like going to the supermarket in person, because I want to choose fresh fruit and vegetables myself.",
+    "My sister and I sometimes go together and buy rice and cooking oil in bulk.",
+    "We pay less that way, and we don't have to go back every week.",
+    "For other things, I usually shop online.",
+    "I like to browse several websites in the evening and compare the prices before I decide.",
+    "For example, last month I needed a new desk.",
+    "I found the same desk on three different websites, and one of them was thirty percent cheaper.",
+    "That was a great bargain!",
+    "Of course, shopping online is not always perfect.",
+    "Last year, I ordered a jacket, and it was too small.",
+    "I sent it back, but I had to wait two weeks for a refund.",
+    "My habits have changed a lot.",
+    "When I was a student, I bought cheap clothes almost every month, and I only wore them a few times.",
+    "Now I buy fewer things, but I choose better quality.",
+    "I think this saves me money, and it is also better for the environment.",
+    "So these days, before I make a purchase, I always ask myself, “Do I really need this?”",
+    "Most of the time, the answer is no."
+   ],
+   "sid": 4,
+   "nghi": 0.4
+  },
+  "s2b2-14-14a.mp3": {
+   "cau": [
+    "Imagine that a health website is doing research in your country.",
+    "You have agreed to participate in a telephone interview about exercise.",
+    "Question 5.",
+    "How much time do you spend exercising each week, and what kind of exercise do you do?"
+   ],
+   "sid": 6,
+   "lap": 1
+  },
+  "s2b2-15-5.mp3": {
+   "cau": [
+    "I spend about three hours exercising each week.",
+    "I usually go swimming, but on Sundays I play badminton with my brother.",
+    "It helps me relax after a busy week at work."
+   ],
+   "sid": 4,
+   "nghi": 0.4
+  },
+  "s2b2-14b.mp3": {
+   "cau": [
+    "What do you think about the parks and sports centers in your area?",
+    "Why?"
+   ],
+   "sid": 6,
+   "lap": 1
+  },
+  "s2b2-15-6.mp3": {
+   "cau": [
+    "I think they are good, but there are not enough of them.",
+    "The park near my home is clean and has a nice running path.",
+    "However, the only sports center is far away, and it is always crowded."
+   ],
+   "sid": 4,
+   "nghi": 0.4
+  },
+  "s2b2-07c.mp3": {
+   "cau": [
+    "Do you prefer to buy electronics online or in a store?",
+    "Why?"
+   ],
+   "sid": 6,
+   "lap": 1
+  },
+  "s2b2-11.mp3": {
+   "cau": [
+    "I prefer to buy electronics in a store.",
+    "First, I can try the product before I pay for it.",
+    "For example, when I bought my headphones last year, I tried three pairs and compared the sound.",
+    "Second, if there is a problem, I can go back and talk to someone in person.",
+    "It may cost a little more, but I feel sure about the quality."
+   ],
+   "sid": 4,
+   "nghi": 0.4
+  },
+  "s2b2-12-13.mp3": {
+   "cau": [
+    "Imagine that a coworker from another city will be visiting your town.",
+    "You are having a telephone conversation about places to eat.",
+    "Question 5.",
+    "How many restaurants are near your home, and which one do you like best?",
+    "There are about ten restaurants near my home.",
+    "I like the small Italian place on the corner best.",
+    "The pizza is delicious, and the prices are reasonable.",
+    "Question 6.",
+    "What kind of food is popular in your town, and would you recommend it to a visitor?",
+    "Seafood is very popular in my town because we live near the sea.",
+    "Yes, I would definitely recommend it to a visitor.",
+    "The grilled fish at the market is always fresh."
+   ],
+   "sid": 6,
+   "lap": 1
+  }
+ }
+}

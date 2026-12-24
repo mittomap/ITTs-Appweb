@@ -2155,7 +2155,7 @@ html.itts-pv #adm-fab{display:none!important}
 .inp.qt-gap{display:inline-block;width:var(--w,8ch);min-width:5ch;max-width:100%;height:42px;padding:0 10px;margin:0 4px;font-size:17px;vertical-align:middle;text-align:center}
 .qt-slot{display:inline-flex;align-items:center;justify-content:center;min-width:88px;height:42px;padding:0 14px;margin:0 4px;vertical-align:middle;border-radius:10px;border:2px dashed var(--line2);background:var(--soft);font-size:17px;font-weight:600;color:var(--ink)}
 .qt-slot.on{border-style:solid;border-color:var(--blu);background:var(--bluT);color:var(--blu)}
-.qt-slot.cur{border-color:var(--blu)}
+.qt-slot.cur{border-color:var(--blu);display:inline-flex;flex-direction:row;gap:0} /* .cur của hộp chương trình (dòng dưới) lỡ đè lên ô này */
 .qt-slot.good,.qt-dd.good{border:2px solid var(--grn);background:var(--grnT);color:var(--grnI)}
 .qt-slot.bad,.qt-dd.bad{border:2px solid var(--bad);background:var(--badT);color:var(--redI)}
 .qt-fix{font-style:normal;font-size:14px;font-weight:700;color:var(--grnI);background:var(--grnT);border-radius:8px;padding:2px 8px;margin-right:4px}
@@ -5272,3 +5272,8 @@ button.sp-o{cursor:pointer}
   .ex-on .hz-g::after{content:"";position:absolute;z-index:-1;top:0;right:0;width:104px;height:88px;background-image:var(--exm);background-size:var(--exs);-webkit-mask-image:radial-gradient(circle at 100% 0%,#000 35%,transparent 80%);mask-image:radial-gradient(circle at 100% 0%,#000 35%,transparent 80%);pointer-events:none}}
 @media (max-width:359px){.hz-stair:has(li:nth-child(4)) .hz-tu{display:none}}
 @media (max-width:380px){.gm-row .f-open-g,.gt-strip-g{grid-template-columns:minmax(0,1fr)}}
+/* Gợi ý theo tầng (lesson.js, goiY): ẩn sẵn, bấm mới mở */
+.ls-goiy{margin:12px 24px 14px;display:grid;gap:10px;justify-items:start}.ls-goiy ol{margin:0;padding:12px 16px 12px 34px;border-radius:12px;background:var(--ambT);justify-self:stretch;display:grid;gap:6px}
+@media (max-width:759px){.ls-goiy{margin-inline:14px}}
+.qx-pics.nho{grid-template-columns:minmax(0,264px)}
+.qt-lien{display:inline-block;white-space:nowrap}

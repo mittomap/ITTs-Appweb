@@ -146,7 +146,7 @@
     const mwLoad = (x) => { const w = page().kind === 'mw' && (L.writing || {})[tvKey()]; if (Array.isArray(w)) x.vals = w.slice(); return x; };
 
     /* Soạn bài trước khi nói (soan-noi.js): Luyện nói, Tả tranh */
-    const SN = (q) => (q && (q.kind === 'speak' || q.kind === 'pic') ? { key: A.sn.key(sid, q.q, q.pics), lim: q.lim || (q.kind === 'pic' ? 45 : 30), hints: q.hints, gate: true, run: q.kind === 'pic' ? ['go', 'ask'].includes(QX().ph) : G.running, done: G.checked } : null);
+    const SN = (q) => (q && !q.thi && (q.kind === 'speak' || q.kind === 'pic') ? { key: A.sn.key(sid, q.q, q.pics), lim: q.lim || (q.kind === 'pic' ? 45 : 30), hints: q.hints, gate: true, run: q.kind === 'pic' ? ['go', 'ask'].includes(QX().ph) : G.running, done: G.checked } : null);
     const spoke = (q) => (q.kind === 'pic' ? A.qt.done(q, QX()) : G.spoke);
     const wroteOnly = (q) => !!SN(q) && !spoke(q) && A.sn.enough(SN(q));
 
@@ -379,14 +379,14 @@
       }
       if (q.kind === 'speak') {
         const lim = q.lim || 30, time = G.time == null ? lim : G.time;
-        return `<div class="q-body">${VN.test(q.q) ? `<div class="prompt-box">${esc(q.q)}</div>` : `<div class="ask"><span class="bub">${icon.chat()}</span><span class="who">Giám khảo hỏi</span><div class="say${/^1\. .+ 2\. /.test(q.q) ? ' say-ds' : ''}">${/^1\. .+ 2\. /.test(q.q) ? esc(q.q).split(/ (?=[2-6]\. \S)/).map((x) => `<p>${x}</p>`).join('') : `“${esc(q.q)}”`}</div></div>`}${q.audio ? audioBox(q.audio, 'Nghe câu hỏi') : ''}${(q.hints || []).length ? `<div class="note"><b>${esc(UT('lsHints', 'Gợi ý triển khai'))}</b><ul>${q.hints.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
-          ${c ? '' : A.sn.html(SN(q))}
+        return `<div class="q-body">${VN.test(q.q) ? `<div class="prompt-box">${esc(q.q)}</div>` : `<div class="ask"><span class="bub">${icon.chat()}</span><span class="who">${esc(q.who || 'Giám khảo hỏi')}</span><div class="say${/^1\. .+ 2\. /.test(q.q) ? ' say-ds' : ''}">${/^1\. .+ 2\. /.test(q.q) ? esc(q.q).split(/ (?=[2-6]\. \S)/).map((x) => `<p>${x}</p>`).join('') : `“${esc(q.q)}”`}</div></div>`}${q.audio ? audioBox(q.audio, 'Nghe câu hỏi') : ''}${(q.hints || []).length ? `<div class="note"><b>${esc(UT('lsHints', 'Gợi ý triển khai'))}</b><ul>${q.hints.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+          ${c || !SN(q) ? '' : A.sn.html(SN(q))}
           <div><span class="pill">Nói trong ${A.fmt(lim)}</span></div>
           <div class="rec"><button class="btn btn-sm ${G.running ? 'b-dark' : 'b-r'}" data-act="rec" ${c && !G.wrote ? 'disabled' : ''}>${icon.mic()} ${G.running ? 'Dừng' : time <= 0 ? 'Nói lại' : time < lim ? (c ? 'Nói lại' : esc(UT('lsRecGo', 'Nói tiếp'))) : 'Bắt đầu nói'}</button>
             <span class="hint">${G.running ? 'Đang tính giờ, nói to câu trả lời của bạn…' : time <= 0 ? 'Hết giờ rồi! Bạn tự chấm bên dưới rồi bấm Xong nhé.' : 'Bấm để bắt đầu tính giờ và nói to câu trả lời.'}</span>
             <span class="clock ${G.running && time <= 5 ? 'low' : ''}" id="clock" role="timer">${A.fmt(time)}</span>
             ${G.audioURL ? `<audio controls src="${G.audioURL}"></audio>` : ''}</div>
-          ${c ? A.sn.html(Object.assign(SN(q), { open: G.running })) : ''}
+          ${c && SN(q) ? A.sn.html(Object.assign(SN(q), { open: G.running })) : ''}
           <div class="checks"><span>Tự chấm:</span>${(q.checks || []).map((l, i) => `<button class="ck" data-ck="${i}" aria-pressed="${!!G.checks[i]}">${G.checks[i] ? icon.check(16) : icon.circle(16)} ${esc(l)}</button>`).join('')}</div></div>`;
       }
       if (q.kind === 'write') {
@@ -516,7 +516,7 @@
       const label = q.type || (q.kind === 'passage' ? (q.plain ? A.qt.tenGiang(q) : UT('lsRich', 'Bài đọc')) : (KIND[q.kind] || [q.kind])[0]);
       const con = q.kind === 'passage' ? (q.qs || [])[0] : null; /* câu đang làm: nhãn ghi dạng của chính câu đó */
       const nhan = q.kind === 'mw' ? UT('lsWriteTag', 'Bài viết') : con ? A.qt.name(con.kind) : label;
-      const hk = con ? con.kind : q.kind; /* mẹo theo dạng câu: bài giảng, bộ câu hỏi lấy mẹo của câu con */
+      const hk = con ? con.kind : q.kind === 'pic' && q.type ? '' : q.kind; /* nhãn riêng (Trả lời câu hỏi) thì không hiện mẹo Tả tranh. */ /* mẹo theo dạng câu: bài giảng, bộ câu hỏi lấy mẹo của câu con */
       const len = q.kind === 'passage' && q._len;
       const boGio = (s) => String(s || '').replace(/\s*thời gian gợi ý:?\s*\d+ phút\.?\s*/i, ' ').trim(); /* giờ gợi ý đã nằm trên nút Bấm giờ, không làm tiêu đề */
       const prompt = q.kind === 'cards' ? q.instr : q.kind === 'theory' ? q.instr : q.kind === 'dialogue' ? q.instr : q.kind === 'speak' || q.kind === 'write' ? q.instr : q.plain && q.title ? q.title : boGio(q.p) || q.instr || (len ? q.qs[0].p : '') || (q.kind === 'passage' && (q.text || []).length ? UT('lsReadAsk', 'Bạn đọc bài rồi trả lời các câu hỏi.') : '') || q.title || (q.kind === 'passage' ? UT('lsSetAsk', 'Làm câu sau.') : '');
@@ -542,7 +542,8 @@
           <div class="q-de"><h3${q.kind === 'tvideo' ? ' class="vh"' /* tên bài đã nằm trên góc video */ : de.length > 90 ? ' class="long"' : ''}>${esc(de)}</h3>${gioHTML([prompt, q.p, q.instr, q.plain && (q.qs || []).length ? (q.text || [])[0] : '', ps.qi === 0 ? (p.tips || []).join(' ') : ''].join(' ')).replace('class="ls-gio"', G.checked ? 'class="ls-gio" style="visibility:hidden"' : 'class="ls-gio"')}</div>${ghi}${bub}${sub}${q.ctx ? `<div class="sent${showS ? ' ctx' : ''}">${esc(q.ctx)}</div>` : ''}${showS ? `<div class="sent">${esc(q.s)}</div>` : ''}${q.img ? `<div class="pic pic-img"><img src="${esc(q.img)}" alt="" loading="lazy"></div>` : ''}
           ${q.pic && q.kind !== 'lb' && A.art[q.pic] ? `<div class="pic"><div>${A.art[q.pic]()}</div></div>` : ''}
           ${q.kind === 'mc' && (q.passage || q.audio) ? '' : ''}</div>
-        ${body(q)}
+        ${goiY(q)}${body(q)}
+        ${mauNghe(q)}
         ${q.kind === 'write' && G.checked && (q.sample || q.note) ? `<div class="note ls-mau"><b>${esc(UT('lsSampleT', 'Bài mẫu'))}</b><p class="pl">${esc(withNote(q))}</p></div>` : ''}${tipBar(true)}${acts}${fbBar(q, ps)}
       </div>`;
     }
@@ -555,6 +556,15 @@
     }
     const noteP = (q) => (q.note ? `<p><b>${esc(UT('lsNote', 'Lưu ý'))}:</b> <span class="pl">${esc(q.note)}</span></p>` : ''); /* lời dặn kèm bài mẫu: chỉ hiện cùng lúc với bài mẫu */
     const withNote = (q) => [q.sample, q.note && UT('lsNote', 'Lưu ý') + ': ' + q.note].filter(Boolean).join('\n\n');
+    /* Gợi ý theo tầng (goiY: ['tầng 1', 'tầng 2'...]): ẩn sẵn, bấm mới mở, mỗi lần một tầng; trả lời xong thì cất đi. Câu không có goiY thì không hiện nút */
+    const gyMo = {};
+    function goiY(q) {
+      const L1 = Array.isArray(q.goiY) ? q.goiY.filter(Boolean) : []; if (!L1.length || G.checked) return '';
+      const k = L.part + ':' + PS(L.part).qi, n = Math.min(gyMo[k] || 0, L1.length);
+      return `<div class="ls-goiy">${n ? `<ol>${L1.slice(0, n).map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}${n < L1.length ? `<button type="button" class="btn btn-sm b-o" data-act="goiy">${icon.bulb(16)} ${esc(n ? UT('lsGoiYThem', 'Gợi ý thêm') : UT('lsGoiY', 'Gợi ý'))}${L1.length > 1 ? ` ${n + 1}/${L1.length}` : ''}</button>` : ''}</div>`;
+    }
+    /* File nghe bài mẫu (mau): chỉ hiện sau khi học viên làm xong */
+    const mauNghe = (q) => (q.mau && G.checked ? `<div class="note ls-mau"><b>${esc(UT('lsMauNghe', 'Nghe bài mẫu'))}</b><audio controls preload="none" src="${esc(q.mau)}" style="width:100%;margin-top:8px"></audio></div>` : '');
     function helpers() {
       const p = part(), qi = PS(L.part).qi, showAns = ansKey === L.part + ':' + qi;
       const items = [p.pages[qi]].filter(Boolean).map((q) => { const i = qi;
@@ -871,6 +881,7 @@
         else if (d.act === 'tvback') go(+d.i);
         else if (d.act === 'tvagain') { L.tv = L.tv || {}; go(ps.qi); L.tv[tvKey()] = Object.assign(A.qt.fresh(page()), { rv: true }); draw(); } /* xem lại để ôn: không ghi điểm */
         else if (d.act === 'nextpart') { if (!unlocked(L.part + 1)) return lockedMsg(L.part + 1); goPart(L.part + 1); }
+        else if (d.act === 'goiy') { const k = L.part + ':' + PS(L.part).qi; gyMo[k] = (gyMo[k] || 0) + 1; }
         else if (d.act === 'toggleans') { const k = L.part + ':' + PS(L.part).qi; ansKey = ansKey === k ? null : k; }
         else if (d.act === 'script') { if (q.kind === 'dialogue') G.hideDlg = !G.hideDlg; else G.showScript = !G.showScript; }
         else if (d.act === 'play') {

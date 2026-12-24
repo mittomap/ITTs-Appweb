@@ -23,7 +23,7 @@
     const words = (t) => (String(t || '').trim().match(/\S+/g) || []).length;
     const T = (k, d, o) => { let s = ((root.App && root.App.UI_TEXT) || {})[k] || d; Object.keys(o || {}).forEach((x) => { s = s.split('{' + x + '}').join(o[x]); }); return s; };
     const at = (qi, a, v) => `data-qa="${a}" data-qi="${qi}"${v != null ? ` data-qv="${v}"` : ''}`;
-    const picHTML = (p) => { const A = root.App; return !p ? '' : A.art && A.art[p] ? A.art[p]() : `<img src="${A.esc(p)}" alt="" loading="lazy">`; };
+    const picHTML = (p, alt) => { const A = root.App; return !p ? '' : A.art && A.art[p] ? A.art[p]() : `<img src="${A.esc(p)}" alt="${A.esc(alt || '')}" loading="lazy">`; };
     const checksHTML = (q, s, qi) => { const A = root.App, L = strs(q.checks); return L.length ? `<div class="checks"><span>Tự chấm:</span>${L.map((l, i) => `<button class="ck" ${at(qi, 'ck', i)} aria-pressed="${!!s.ck[i]}">${s.ck[i] ? A.icon.check(16) : A.icon.circle(16)} ${A.esc(l)}</button>`).join('')}</div>` : ''; };
 
     /* ---------- Đúng / Sai / Không có thông tin ---------- */
@@ -91,7 +91,7 @@
     }
     const recClick = (q, s, d, redraw) => {
       if (d.qa === 'rrec') { if (s.ph === 'go') endRun(s, redraw); else if (s.ph === 'prep' && R && R.s === s) speakPhase(q, s, redraw); else startRun(q, s, redraw || (() => {})); return true; }
-      if (d.qa === 'ck') { s.ck[+d.qv] = !s.ck[+d.qv]; return true; }
+      if (d.qa === 'ck') { const o = !s.ck[+d.qv]; if (q.ck1) s.ck = {}; /* thang điểm: chỉ chọn một mức */ s.ck[+d.qv] = o; return true; }
       return false;
     };
     /* Dừng ngay khi vừa bắt đầu thì chưa tính là đã nói */
@@ -206,8 +206,8 @@
       { code: 'DESCRIBE_PICTURE', k: 'pic', name: 'Tả tranh', phase: 3, soft: true, skill: 'speaking', tone: 't-red', doneLabel: 'Xong, xem bài mẫu', doneMsg: 'Xong! Bạn so với bài mẫu rồi tự chấm nhé.', desc: 'Một hoặc hai tranh, có giờ chuẩn bị và giờ nói, ghi âm để nghe lại, tự chấm (Aptis Speaking Part 2, 3; TOEIC Speaking tả tranh).',
         migrate(q) { q.pics = strs(q.pics).slice(0, 2); q.checks = strs(q.checks); },
         done: (q, s) => s.ph === 'end' && !tooShort(q, s), grade: () => true, answer: (q) => q.sample || '', user: () => '', est: (q) => 10 + (+q.prep || 0) + (+q.lim || 45),
-        err(q, e) { if (!strs(q.pics).length) e.push('chưa có tranh'); if (blank(q.q)) e.push('chưa có yêu cầu'); secErr(q, e); if (blank(q.sample)) e.push('chưa có bài mẫu'); },
-        body(q, s, o, qi) { const { esc } = root.App; return `<div class="qx-pics n${q.pics.length}">${q.pics.map((p, i) => `<figure>${picHTML(p)}${q.pics.length > 1 ? `<figcaption>${esc(T('qxPicN', 'Tranh {n}', { n: i + 1 }))}</figcaption>` : ''}</figure>`).join('')}</div><div class="qx-ask">${esc(q.q)}</div>${recBar(q, s, !!o.checked && !o.again, qi, o.sn)}${checksHTML(q, s, qi)}`; },
+        err(q, e) { if (blank(q.q)) e.push('chưa có yêu cầu'); secErr(q, e); if (blank(q.sample)) e.push('chưa có bài mẫu'); },
+        body(q, s, o, qi) { const { esc } = root.App; return `${q.pics.length ? `<div class="qx-pics n${q.pics.length}${q.nho ? ' nho' : ''}">` : ''}${q.pics.map((p, i) => `<figure>${picHTML(p, arr(q.alt)[i])}${q.pics.length > 1 ? `<figcaption>${esc(T('qxPicN', 'Tranh {n}', { n: i + 1 }))}</figcaption>` : ''}</figure>`).join('')}${q.pics.length ? '</div>' : ''}<div class="qx-ask">${esc(q.q)}</div>${recBar(q, s, !!o.checked && !o.again, qi, o.sn)}${checksHTML(q, s, qi)}`; },
         click: recClick,
         toSpec(q, P) { P.images = q.pics; P.instruction = q.q; P.prep_seconds = +q.prep || 0; P.speak_seconds = +q.lim || 0; P.sample_answer = q.sample || ''; P.criteria = q.checks; },
         fromSpec(P, out) { out.pics = P.images; out.q = P.instruction || ''; out.prep = +P.prep_seconds || 0; out.lim = +P.speak_seconds || 45; out.sample = P.sample_answer || ''; out.checks = P.criteria; } },

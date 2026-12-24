@@ -463,7 +463,8 @@
         const w = gapW(b[0], v);
         return `<input class="inp qt-gap${cls}"${o.main && i === 0 ? ' id="ans"' : ''} data-qin="fill" data-qi="${qi}" data-qb="${i}" style="--w:${w}ch" value="${esc(v)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Chỗ trống ${i + 1}" ${c ? 'disabled' : ''}>${fix}`;
       };
-      const line = P.map((t, i) => esc(t) + (i < P.length - 1 ? gap(i) : '')).join('');
+      const dau = (t) => (/^[.,;:?!”’)]+/.exec(t || '') || [''])[0]; /* dấu câu đứng sau ô thì đi cùng ô, không rớt xuống dòng một mình */
+      const line = P.map((t, i) => { const d = i ? dau(t) : '', sau = i < P.length - 1 ? dau(P[i + 1]) : ''; return esc(t.slice(d.length)) + (i < P.length - 1 ? (sau ? `<span class="qt-lien">${gap(i)}${esc(sau)}</span>` : gap(i)) : ''); }).join('');
       const used = {}; B.forEach((b, i) => { const v = s.vals[i]; if (v) used[v] = (used[v] || 0) + 1; });
       const bank = chips ? `<div class="bank">${fillChips(q).map((t, i) => { const u = used[t] > 0; if (u) used[t]--; return `<button class="tile${u ? ' ghost' : ''}" ${at('chip', t)} ${u || c ? 'disabled' : ''}>${esc(t)}</button>`; }).join('')}</div>` : '';
       return `<div class="qt-line">${line}</div>${bank}`;
@@ -604,7 +605,8 @@
     const ktra = /nghe để kiểm tra/i.test([q.p, q.instr].join(' ')); /* đoạn nghe đọc luôn đáp án: nhắc làm trước, nghe sau */
     const auC = Q.some((x) => x.audio) ? `<div class="au-chung"><span>${esc(A.uiTx(ktra ? 'lsNgheKt' : 'lsNgheCau') + (!c && !ktra && Q.some((x) => x.audio && (scriptOf(x) || /Lời thoại:/.test(x.ex || ''))) ? ' ' + A.uiTx('lsNgheCauT') : ''))}</span>${A.tts.ok ? A.tts.speedBtn() : ''}</div>` : '';
     const side = pre && Q.length && (doc || !(plain && A.richWide(all))), dan = doc && all.length ? danBai(all) : '';
-    return `${dan}<div class="q-body qt-pass${side ? ' has-side' : ''}${plain && !doc ? ' qt-plain' : ''}" ${rl.wrap(K)}>${paras.length || giang ? rl.tabs(K, dn, Q.length > 1 ? Q.length : 0, giang ? tenGiang(q) : q.audio ? 'Bài nghe, đọc' : 'Bài đọc') : ''}${pre ? `<div class="${plain && !doc ? 'stack ls-gi' : 'sticky'}${!paras.length && !plain && q.audio && Q.length ? ' au-top' + (dai ? ' au-doc' : '') : ''}${paras.length || giang ? ' rl-col-p' : ''}">${pre}</div>` : ''}${Q.length ? `<div class="stack rl-col-q">${mot && (paras.length || plain) ? `<div class="qt-dang"><span class="tag t-gray">${esc((BY_K[Q[0].kind] || {}).name || '')}</span>${A.hintBtn && paras.length ? A.hintBtn('kind:' + Q[0].kind) : ''}</div>` : ''}${auC}${nav}${items}</div>` : ''}</div>`;
+    if (!Q.length) rl.tab(K, 'p'); /* bài chỉ để đọc, không có câu: điện thoại mở thẳng bài đọc */
+    return `${dan}<div class="q-body qt-pass${side ? ' has-side' : ''}${plain && !doc ? ' qt-plain' : ''}" ${rl.wrap(K)}>${(paras.length && Q.length) || giang ? rl.tabs(K, dn, Q.length > 1 ? Q.length : 0, giang ? tenGiang(q) : q.audio ? 'Bài nghe, đọc' : 'Bài đọc') : ''}${pre ? `<div class="${plain && !doc ? 'stack ls-gi' : 'sticky'}${!paras.length && !plain && q.audio && Q.length ? ' au-top' + (dai ? ' au-doc' : '') : ''}${paras.length || giang ? ' rl-col-p' : ''}">${pre}</div>` : ''}${Q.length ? `<div class="stack rl-col-q">${mot && (paras.length || plain) ? `<div class="qt-dang"><span class="tag t-gray">${esc((BY_K[Q[0].kind] || {}).name || '')}</span>${A.hintBtn && paras.length ? A.hintBtn('kind:' + Q[0].kind) : ''}</div>` : ''}${auC}${nav}${items}</div>` : ''}</div>`;
   }
 
   /* ---------- Thao tác ---------- */

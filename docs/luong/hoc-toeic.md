@@ -133,3 +133,19 @@ Câu hỏi và chấm điểm: `A.qt` (`qt.js`). Icon, đầu trang, hộp tho�
 docs/10 (nguyên tắc hiển thị), docs/02 mục 1 và 5c, `url-test.js` khi thêm URL. Tính năng: docs/02 mục cuối. Web đọc theo: `luong/lien-ket-web.md`.
 
 **Đếm câu của bài video:** `A.tvCount(q)` (util.js) là số lần dừng hỏi trên mạch chính, `A.qnOf` cộng cả câu bị nhảy qua khi bật Cho phép bấm nhanh. Khung bài học ghi `tvideo#10~` (`#` số câu, `~` có bấm nhanh, `scripts/chia-goi.js`).
+
+## Bản thử S+W 2, Buổi 2, nửa Speaking (24/12/2026, CHƯA lên app, chờ anh và Academic duyệt)
+
+Chuyển handout "sw2-buoi-2-hoc-vien" thành bài học theo khung biên tập học thuật anh gửi. Chỉ nằm ở nhánh `claude/project-thread-pn3plo`; `dev.html` chưa nạp file này.
+
+| Việc | File, lệnh |
+|---|---|
+| Dữ liệu bài | `src/js/data/sessions-toeic-sw2.js`, khóa `toeic-sw2`, bài `sw2s2`. `ma` = số bài trong handout, `bs` = câu giải thích viết thêm chờ duyệt |
+| File nghe từ danh sách chữ | `python3 scripts/be-giang/bai-nghe.py`, chữ ở `scripts/be-giang/bai-nghe/sw2-b2.json` |
+| Tài liệu PDF | `node scripts/be-giang/tom-tat-sw2.js` |
+| Bản chữ cho Academic | `node scripts/be-giang/in-hoc-lieu.js` (cách gọi ở đầu file), rồi `pandoc` ra docx |
+| Đóng bản xem thử tách khỏi app | `bash scripts/be-giang/ban-thu.sh`, ra `/tmp/ban-thu` |
+
+Trường mới của câu hỏi, dùng được cho mọi khóa: `goiY: []` gợi ý mở từng tầng, `mau` file nghe bài mẫu chỉ hiện sau khi làm, `thi: 1` không có chỗ soạn trước khi nói, `ck1: 1` tự chấm chọn một mức, `alt: []` mô tả ảnh, `nho: 1` ảnh nhỏ, `who` nhãn trên câu nói. `dung.js --anh` gom mọi bảng quá chữ vào một lượt.
+
+Trước khi đưa lên app: thêm khóa vào `courses.js`, `dev.html`, admin sửa được các trường mới, chạy đủ bộ kiểm.

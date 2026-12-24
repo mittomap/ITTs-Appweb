@@ -1,0 +1,271 @@
+# TOEIC Speaking và Writing 2, Buổi 2, nửa Speaking (câu 5 đến 6). Câu tiếng Anh lấy nguyên từ handout "sw2-buoi-2-hoc-vien", không tự thêm.
+video: be-sw2-b2-noi
+giảng viên: cam
+
+== n1 | Ba người, ba lỗi mất điểm
+bảng: Ba người, ba lỗi mất điểm
++ Cam: {k:Diego}, thợ điện
++ Đào: {k:Hana}, lập trình viên
++ Dâu: {k:Karim}, đầu bếp
+cam chào: Chào bạn, Bé Cam đây. Ba bé sẽ đóng vai ba người đang luyện nói. Mỗi người mất điểm vì một lý do khác nhau.
+cảnh: văn phòng
+cam: [[How often do you go shopping? I say, twice a month.]] = Bạn đi mua sắm bao lâu một lần? Tôi nói “Twice a month”.
+cam: [[Then I stop, and there are twelve seconds left.]] = Rồi tôi dừng, còn dư mười hai giây.
+đào: [[When a question has two parts, I answer the first part well.]] = Khi câu hỏi có hai vế, tôi trả lời tốt vế đầu.
+đào: [[Then I forget the second part.]] = Rồi tôi quên vế sau.
+dâu: [[I like telling stories. The question was about my favorite shop,]] = Tôi thích kể chuyện. Đề hỏi về cửa hàng yêu thích,
+dâu: [[but I talked about my cousin's new car.]] = tôi lại nói về xe mới của anh họ.
+cảnh: lớp
+bảng: Ai mắc lỗi gì?
+hình: 👨‍🔧 👩‍💻 👨‍🍳
+cam nghĩ: Bạn nhớ lại xem ai mắc lỗi gì nhé.
+
+== n1a | Diego trả lời quá ngắn | no | Bạn chọn Diego
+bảng: Diego trả lời quá ngắn
++ “Twice a month.”
+cam buồn: Chưa đúng rồi. Diego chỉ nói [[twice a month]] rồi dừng, còn dư mười hai giây. Lỗi của Diego là trả lời quá ngắn.
++ Hana: “I forget {k:the second part}.”
+cam: Người bỏ sót một vế là Hana. Hana nói [[I forget the second part.]]
+
+== n1b | Hana quên vế sau | ok | Bạn chọn Hana
+bảng: Hana quên vế sau
++ “I forget {k:the second part}.”
+cam mừng: Đúng rồi! Hana nói [[I forget the second part.]] Câu hỏi có hai vế thì phải trả lời đủ cả hai.
+
+== n1c | Karim nói lạc đề | no | Bạn chọn Karim
+bảng: Karim nói lạc đề
++ Đề hỏi: cửa hàng yêu thích
++ Karim kể: xe của anh họ
+cam buồn: Chưa đúng rồi. Đề hỏi về cửa hàng, Karim lại kể về chiếc xe. Lỗi của Karim là nói lạc đề.
++ Hana: “I forget {k:the second part}.”
+cam: Người bỏ sót một vế là Hana. Hana nói [[I forget the second part.]]
+
+== n2 | Câu 5 đến câu 7 trông thế nào?
+bảng: Câu 5 đến câu 7
++ Nghe xong mỗi câu: {k:3 giây} chuẩn bị
++ Câu 5, câu 6: nói {k:15 giây}
++ Câu 7: nói {k:30 giây}
+cam: Phần này có ba câu hỏi. Nghe xong mỗi câu, bạn có 3 giây chuẩn bị. Câu 5 và câu 6 nói 15 giây. Câu 7 nói 30 giây, mình học kỹ ở buổi 3.
+bảng: Trong phòng thi
++ Câu hỏi hiện trên màn hình và được đọc lên
++ Mỗi câu chấm {k:0–3} điểm
++ Hết giờ, máy tự chuyển câu
+cam: Câu hỏi vừa hiện trên màn hình vừa được đọc lên. Mỗi câu chấm từ 0 đến 3 điểm. Hết giờ là máy tự chuyển sang câu sau.
+bảng: Nghe tình huống, tìm hai điều
+hình: 📞
++ Ai đang hỏi? a coworker
++ Chủ đề gì? places to eat
+cam: Đề mở đầu bằng một tình huống. [[Imagine that a coworker from another city will be visiting your town.]]
+cam: [[You are having a telephone conversation about places to eat.]]
+cam: Bạn chỉ cần tìm hai điều. Ai đang hỏi, và chủ đề là gì.
+bảng: Câu 5 có mấy vế?
++ How many restaurants are near your home,
++ {k:and} which one do you like best?
++ Có thêm {k:Why?} cũng là hai vế
+cam: Giờ tới câu 5. [[How many restaurants are near your home, and which one do you like best?]]
+cam vui: Chữ [[and]] này nối hai câu hỏi. Có mấy nhà hàng, và bạn thích chỗ nào nhất. Hai vế thì phải trả lời đủ cả hai. Có thêm chữ [[Why]] ở cuối cũng là hai vế.
+bảng: Đếm vế của đề khác
+hình: 🎧
+cam nghĩ: Giờ là một đề khác, hỏi về âm nhạc. Bạn đếm vế từng câu nhé.
+
+== n2a | Câu 5 chỉ có một vế | no | Bạn chọn câu 5
+bảng: Câu 5 chỉ có một vế
++ {k:How often} do you listen to music?
+cam: Câu 5 chỉ hỏi một điều thôi. [[How often do you listen to music?]] Bao lâu một lần.
++ Where …, {k:and} what device …?
+cam: Câu 6 mới có chữ [[and.]] Nghe ở đâu, và dùng thiết bị gì.
+
+== n2b | Câu 6 có hai vế | ok | Bạn chọn câu 6
+bảng: Câu 6 có hai vế
++ Where do you usually listen to music,
++ {k:and} what device do you use?
+cam mừng: Giỏi quá! Câu 6 có chữ [[and.]] Nghe ở đâu, và dùng thiết bị gì.
+
+== n2c | Câu 7 chỉ có một việc | no | Bạn chọn câu 7
+bảng: Câu 7 chỉ có một việc
++ Describe a singer {k:or} a band that you like.
+cam buồn: Chưa đúng rồi. Câu này có chữ [[or.]] Bạn chỉ cần tả một ca sĩ, hoặc một ban nhạc.
++ Where …, {k:and} what device …?
+cam: Câu 6 mới có chữ [[and.]] Nghe ở đâu, và dùng thiết bị gì.
+
+== n3 | Bốn loại câu hỏi hay gặp
+bảng: Hỏi loại gì
++ {k:What kind of} music do you like?
++ I like jazz and old pop songs.
+cam: Đếm vế xong, bạn nghe xem đề hỏi loại gì. Có bốn loại hay gặp. [[What kind of music do you like?]] là hỏi loại gì. Câu trả lời cần tên một hai loại. [[I like jazz and old pop songs.]]
+bảng: Bao lâu một lần
++ {k:How often} do you cook?
++ I cook three times a week.
+cam: [[How often do you cook?]] là hỏi bao lâu một lần. Câu trả lời cần số lần. [[I cook three times a week.]]
+bảng: Kéo dài bao lâu
++ {k:How long} have you had your phone?
++ I've had my phone for two years.
+cam: [[How long have you had your phone?]] là hỏi kéo dài bao lâu. Câu trả lời cần khoảng thời gian. [[I've had my phone for two years.]]
+bảng: Bạn nghĩ gì
++ {k:What do you think} about your local park?
++ I think my local park is clean and quiet.
+cam: [[What do you think about your local park?]] là hỏi bạn nghĩ gì. Câu trả lời cần một nhận xét. [[I think my local park is clean and quiet.]]
+bảng: Tìm ý của câu hỏi
+hình: 🔎
+cam nghĩ: Đề thật ít khi lặp lại y nguyên một mẫu. Bạn tìm ý của câu hỏi rồi xếp vào đúng loại nhé.
+
+== n3a | Cùng một ý, nhiều cách hỏi | ok | Bạn xếp đúng cả
+bảng: Cùng một ý, nhiều cách hỏi
++ How {k:many times} a month → số lần
++ How {k:much time} → khoảng thời gian
+cam mừng: Đúng hết luôn! Hai câu dễ lẫn nhất là [[how many times a month]] và [[how much time.]] Một câu hỏi số lần, một câu hỏi khoảng thời gian.
+
+== n3b | Xếp lại theo ý hỏi | no | Có câu xếp chưa đúng
+bảng: What type of, what sort of
++ giống {k:what kind of}: loại gì
+cam: Mình xem lại từng nhóm nhé. [[What type of]] và [[what sort of]] giống [[what kind of,]] đều hỏi loại gì.
+bảng: How many times, how much time
++ How {k:many times} a month → số lần
++ How {k:much time} → khoảng thời gian
+cam: [[How many times a month]] hỏi số lần, giống [[how often.]] Còn [[how much time]] hỏi khoảng thời gian, giống [[how long.]]
+bảng: Hỏi ý kiến
++ What is {k:your opinion} of …?
++ How do you {k:feel about} …?
+cam vui: [[What is your opinion of]] và [[how do you feel about]] đều hỏi bạn nghĩ gì.
+
+== n4 | Câu mở đầu lấy lại chữ của câu hỏi
+bảng: Câu mở đầu
++ How many restaurants {k:are near your home}?
++ There are about ten restaurants {k:near my home}.
+cam: Câu mở đầu dễ nhất là lấy lại chữ trong câu hỏi, rồi thêm câu trả lời của bạn. [[How many restaurants are near your home?]] [[There are about ten restaurants near my home.]]
+bảng: How long have you lived in your town?
++ Bước 1: {k:have you lived}
+cam: Mình làm mẫu câu này. [[How long have you lived in your town?]] Bước 1, tìm động từ trong câu hỏi. [[Have you lived.]]
++ Bước 2, you → I: {k:I've lived}
+cam: Bước 2, nói về mình nên dùng [[I.]] [[I've lived.]]
++ Bước 3: I've lived in my town {k:for ten years}.
+cam: Bước 3, thêm câu trả lời. [[I've lived in my town for ten years.]] Đề hỏi [[your town,]] mình trả lời [[my town.]]
+cam nghĩ: Bạn làm ba bước đó với câu sau nhé.
+
+== n4a | Have you worked, have worked | ok | Bạn điền đúng
+bảng: Have you worked → have worked
++v I {d:have worked} at my company for six years.
+cam mừng: Đúng rồi! Câu hỏi dùng [[have you worked,]] nên câu trả lời dùng [[have worked.]] [[I have worked at my company for six years.]]
+
+== n4b | Lấy lại động từ của câu hỏi | no | Bạn điền chưa đúng
+bảng: Lấy lại động từ của câu hỏi
++ How long {k:have you worked} at your company?
+cam: Mình làm lại từng bước nhé. Động từ trong câu hỏi là [[have you worked.]]
++v I {d:have worked} at my company for six years.
+cam vui: Nói về mình nên dùng [[I.]] [[I have worked.]] Ở câu này không dùng [[work,]] cũng không dùng [[worked,]] vì bạn vẫn đang làm ở đó.
+
+== n5 | Ba câu cho đủ 15 giây
+bảng: 15 giây = 3 câu
++ 1. Trả lời thẳng
++ 2. Trả lời vế còn lại
++ 3. Thêm một chi tiết
+cam: Có câu mở đầu rồi, làm sao nói đủ 15 giây? Bạn cần 3 câu, khoảng 25 đến 35 từ. Trả lời thẳng, trả lời vế còn lại, rồi thêm một chi tiết.
+bảng: Trả lời đủ hai vế
++ 1. I drink coffee {k:twice a day}.
+cam: Ví dụ câu này. [[How often do you drink coffee, and where do you usually drink it?]] Câu một trả lời thẳng. [[I drink coffee twice a day.]]
++ 2. I usually drink it {k:at my desk} in the morning.
+cam: Câu hai trả lời vế còn lại. [[I usually drink it at my desk in the morning.]]
+bảng: Câu 3 thêm chi tiết
++ After lunch, I go to a café with a coworker {k:because} we like to have a short break.
+cam vui: Câu ba thêm chi tiết. [[After lunch, I go to a café with a coworker because we like to have a short break.]]
+bảng: Bí thì thêm lý do, ví dụ
++ Lý do: {k:because} …, {k:so} …
++ Ví dụ: {k:such as} …, {k:for example}, …
+cam: Bí chi tiết thì bạn thêm một lý do, hoặc một ví dụ.
+bảng: Hoặc thêm người, lúc, một lần
++ Người, lúc: {k:with} …, {k:on} …, {k:after} …
++ Một lần: {k:Last week}, … / {k:Last month}, …
+cam: Bạn cũng có thể nói đi với ai, lúc nào, hoặc kể một lần cụ thể.
+cam nghĩ: Bạn chọn câu trả lời tốt nhất cho đề sau nhé.
+
+== n5a | Có lý do, có ví dụ mà vẫn thiếu | no | Bạn chọn A
+bảng: Câu A thiếu người xem cùng
++v What kind of movies: comedies
++x Who … with: chưa nói
+cam buồn: Câu này có lý do, có ví dụ, nhưng vẫn mất điểm. Đề hỏi hai điều, mà câu A chưa nói bạn xem cùng ai.
++v I usually watch them {d:with my brother}.
+cam vui: Câu B có đủ cả hai. [[I usually watch them with my brother on Friday nights.]]
+
+== n5b | Đủ hai vế rồi mới thêm chi tiết | ok | Bạn chọn B
+bảng: Câu B đủ hai vế
++v What kind of movies: comedies
++v Who … with: my brother
+cam mừng: Đúng rồi! Câu B nói đủ loại phim và người xem cùng. Câu A có ví dụ rất hay, nhưng thiếu người xem cùng nên vẫn mất điểm.
+
+== n5c | Thiếu loại phim | no | Bạn chọn C
+bảng: Câu C thiếu loại phim
++x What kind of movies: chưa nói
++v Who … with: my brother
+cam: Câu C còn thiếu một vế. Câu này nói xem với ai, ở đâu, lúc nào, nhưng chưa nói bạn thích loại phim gì.
++v I like {d:comedies} because they help me relax.
+cam vui: Câu B có đủ cả hai. [[I like comedies because they help me relax.]]
+
+== n6 | Bốn lỗi người Việt hay mắc
+bảng: Very không đứng ngay trước động từ
++x I {s:very like} this shop.
++v I {d:really like} this shop.
+cam: Giờ mình xem bốn lỗi hay mắc. Lỗi 1, [[very]] không đứng ngay trước động từ. Mình nói [[I really like this shop.]]
+bảng: Hai tháng một lần
++x I buy clothes {s:two months one time}.
++v I buy clothes {d:once every two months}.
+cam: Lỗi 2, hai tháng một lần nói là [[once every two months.]] [[I buy clothes once every two months.]]
+bảng: Việc kéo dài đến bây giờ
++x I {s:shop} online for five years.
++v {d:I've shopped} online for five years.
+cam: Lỗi 3, việc kéo dài đến bây giờ dùng [[have]] với động từ cột ba. [[I've shopped online for five years.]]
+bảng: Like đi với V-ing hoặc to
++x I {s:like go} shopping.
++v I {d:like going} shopping.
+cam: Lỗi thứ tư, nói thích đi mua sắm thì dùng [[like going,]] dùng [[like to go]] cũng được. [[I like going shopping.]]
+cam nghĩ: Câu sau có một lỗi. Bạn viết lại cả câu nhé.
+
+== n6a | Very đổi thành really | ok | Bạn sửa đúng
+bảng: Very đổi thành really
++v I {d:really enjoy} cooking at home.
++v I enjoy cooking at home {d:very much}.
+cam mừng: Chính xác! Bạn dùng [[really]] thay cho [[very,]] hoặc đưa [[very much]] xuống cuối câu. Cách nào cũng được.
+
+== n6b | Very không đứng trước enjoy | no | Bạn sửa chưa đúng
+bảng: Sửa very enjoy
++x {s:very enjoy}
+cam: Chỗ sai nằm ở [[very enjoy.]] [[Very]] không đứng ngay trước động từ.
++v I {d:really enjoy} cooking at home.
++v I enjoy cooking at home {d:very much}.
+cam vui: Bạn dùng [[really]] thay cho [[very,]] hoặc đưa [[very much]] xuống cuối câu.
+
+== n7 | Nối âm trong câu mở đầu
+bảng: Phụ âm nối sang nguyên âm
++ {k:once a} week
+cam: Phần cuối là nối âm. Từ trước kết thúc bằng phụ âm, từ sau bắt đầu bằng nguyên âm, thì đọc liền nhau. [[Once a week.]] Đừng bỏ âm xì ở cuối chữ [[once,]] bỏ rồi thì không còn gì để nối.
+bảng: Nghe âm, đừng nhìn chữ
++v {d:an hour}: h câm
++v {d:for eight}: r đọc ra
+cam: Bạn nghe âm, đừng nhìn chữ. [[An hour]] nối được, vì chữ hát câm. [[For eight]] cũng nối, chữ r cuối được đọc ra.
+cam nghĩ: Bạn tìm chỗ nối được trong câu sau nhé.
+
+== n7a | Once a đọc liền | ok | Bạn chọn once a
+bảng: Once a đọc liền
++v I go there about {d:once a} month.
+cam mừng: Giỏi quá! [[Once]] kết thúc bằng âm xì, [[a]] là nguyên âm, nên đọc liền. Còn [[about once]] thì không nối, vì [[once]] đọc lên bắt đầu bằng một phụ âm.
+
+== n7b | Month bắt đầu bằng phụ âm | no | Bạn chọn a month
+bảng: Month bắt đầu bằng phụ âm
++x a month: âm /m/
+cam: Gần đúng rồi. Bạn nghe lại nhé. [[A month.]] Âm đầu của chữ sau là phụ âm nên không nối kiểu này.
++v about {d:once a} month
+cam vui: Chỗ nối là [[once a.]] [[I go there about once a month.]]
+
+== n7c | Once bắt đầu bằng âm /w/ | no | Bạn chọn about once
+bảng: Once bắt đầu bằng âm /w/
++x about once: âm /w/
+cam buồn: Chỗ này dễ nhầm lắm. Chữ [[once]] viết bằng o, nhưng đọc lên thì âm đầu tròn môi, tiếng Anh tính là phụ âm.
++v about {d:once a} month
+cam vui: Chỗ nối là [[once a.]] [[I go there about once a month.]]
+
+== n8 | Vào phòng thi, nhớ ba việc
+bảng: Vào phòng thi, nhớ ba việc
++ 1. Nghe từ hỏi
++ 2. Đếm số vế: có {k:and}, có {k:Why?}
++ 3. Hết 3 giây là nói ngay
+cam tự tin: Vào phòng thi, bạn nhớ ba việc. Nghe từ hỏi. Đếm số vế, để ý chữ [[and]] và chữ [[why.]] Hết 3 giây là nói ngay. Trả lời thẳng, vế còn lại, rồi chi tiết.
+cam chào: Giờ bạn qua phần luyện tập nhé. Bé Cam chờ nghe bạn nói!
