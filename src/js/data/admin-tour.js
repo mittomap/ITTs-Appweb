@@ -63,7 +63,6 @@
 
     /* Quy tắc học & XP */
     C('rules', F('RULES', ['unlockPct']), 'Mốc mở khóa', 'Đây là tỷ lệ đúng học viên cần đạt để mở phần sau và bài sau. Khi bạn hạ mốc này, học viên qua bài dễ hơn.', 'hi'),
-    C('rules', F('RULES', ['hearts']), 'Số tim', 'Số lần được sai trong một phần trước khi phải làm lại.'),
     C('rules', F('RULES', ['dailyGoal']), 'Mục tiêu XP mỗi ngày', 'Đây là mức mặc định cho học viên mới. Học viên tự đổi được trong Hồ sơ, theo danh sách Lựa chọn mục tiêu XP bên dưới.'),
     C('demo', F('RULES', ['demoAccount']), 'Tài khoản mẫu', 'Khi bật, người đang dùng có sẵn dữ liệu mẫu, tự làm mới mỗi ngày, để giới thiệu app. Bạn nhớ tắt khi dùng thật.', 'think'),
     C('rules', `.qtr-card:has([data-p^='RULES:["xp"'])`, 'Điểm XP từng việc', 'Ở đây bạn đặt số XP cho mỗi câu đúng, combo, bài học xong, đề đã nộp. Thay đổi áp dụng cho mọi học viên.'),
@@ -103,7 +102,7 @@
     C('buddy', `.qtr-f:has([data-p$='"color"]'])`, 'Màu chính của bé', 'Màu tên và thẻ của bé trong bài học.', 'hi'),
     C('buddy', `.qtr-f:has([data-p$='"accent"]'])`, 'Màu nhấn toàn trang', 'Khi học viên chọn bé này, nút chính, mục đang chọn và liên kết sẽ đổi sang màu này. App tự chỉnh đậm nhạt cho dễ đọc, bạn xem màu thật ở ô xem trước.'),
     C('buddy', `.qtr-f:has([data-p$='"pitch"]'])`, 'Câu tự giới thiệu', 'Câu bé nói ở màn chọn bé lần đầu vào app. Ngắn, đúng tính cách.'),
-    C('buddy', '.qtr-groups', 'Câu thoại theo tình huống', 'Đây là lời bé nói khi học viên làm đúng, làm sai, được combo hay hết tim. Mỗi tình huống có nhiều câu và app chọn ngẫu nhiên. Bạn thêm câu mới bằng nút Thêm dòng.', 'combo'),
+    C('buddy', '.qtr-groups', 'Câu thoại theo tình huống', 'Đây là lời bé nói khi học viên làm đúng, làm sai hay được combo. Mỗi tình huống có nhiều câu và app chọn ngẫu nhiên. Bạn thêm câu mới bằng nút Thêm dòng.', 'combo'),
 
     /* Khóa học: danh sách khóa và trang riêng từng khóa */
     S('courses', 'course-list', 'Các khóa', 'Mỗi khóa có một thẻ, ghi số bài đã có nội dung, số đề luyện và đề thi thử. Bạn bấm vào thẻ để mở trang riêng của khóa, hoặc bấm Soạn bài học để vào thẳng trình soạn.', 'hi'),
@@ -218,7 +217,7 @@
     G('Học viên & kỳ thi', 'Tìm câu nên sửa', 'Hằng tuần, để nâng chất lượng bài.', [
       'Mở Việc cần xử lý › Câu học viên hay vấp.', 'Xem câu học viên làm lâu hoặc hay sai, đọc gợi ý ở cột Nhận xét.', 'Bấm Sửa nội dung để thêm gợi ý, làm rõ đề hoặc giải thích.'], '#/noi-dung-can-xem-lai', 'pace'),
     G('Cài đặt', 'Đổi quy tắc học, điểm XP, tài khoản mẫu', 'Khi muốn học dễ hoặc khó hơn, hoặc trước khi dùng thật.', [
-      'Mở Cài đặt › Quy tắc học & điểm XP.', 'Mốc mở khóa: % đúng để mở phần, bài sau. Số tim: số lần được sai.', 'Điểm XP từng việc, các lựa chọn mục tiêu XP và số phút học.', 'Tắt tài khoản mẫu ở Cài đặt › Tài khoản mẫu khi dùng thật để học viên không thấy dữ liệu demo.', 'Lưu, xem trước, xuất bản.'], '#/quy-tac-hoc', 'rules'),
+      'Mở Cài đặt › Quy tắc học & điểm XP.', 'Mốc mở khóa: % đúng để mở phần, bài sau.', 'Điểm XP từng việc, các lựa chọn mục tiêu XP và số phút học.', 'Tắt tài khoản mẫu ở Cài đặt › Tài khoản mẫu khi dùng thật để học viên không thấy dữ liệu demo.', 'Lưu, xem trước, xuất bản.'], '#/quy-tac-hoc', 'rules'),
     G('Cài đặt', 'Thông tin trung tâm, chữ giao diện, danh hiệu', 'Khi đổi hotline, cơ sở, câu chào trang chủ.', [
       'Thông tin trung tâm: tên, hotline, Zalo, email, website, các cơ sở.', 'Trải nghiệm học viên › Chữ trên app: câu chào trang chủ, nhãn độ khó, lý do phản ánh.', 'Trải nghiệm học viên › Danh hiệu › thẻ Cuối phần: tên danh hiệu theo % đúng.', 'Lưu và xuất bản.'], '#/thong-tin-trung-tam', 'edit'),
     G('Bạn đồng hành & hướng dẫn', 'Sửa bé đồng hành và màu nhấn', 'Khi đổi tính cách, câu thoại hay màu của các bé.', [

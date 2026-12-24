@@ -99,7 +99,7 @@
     const S = A.findSession(sid); if (!S || !keys.length) return;
     const L = store.lesson(sid); if (!L.parts || Array.isArray(L.parts)) L.parts = {};
     const q = keys.map((k) => k.split(':').map(Number)).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-    q.forEach(([pi]) => { const ps = (L.parts[pi] = L.parts[pi] || { qi: 0, res: {}, hearts: 5, streak: 0, best: 0, xp: 0, done: false }); Object.assign(ps, { hearts: 5, streak: 0, redo: null }); });
+    q.forEach(([pi]) => { const ps = (L.parts[pi] = L.parts[pi] || { qi: 0, res: {}, streak: 0, best: 0, xp: 0, done: false }); Object.assign(ps, { streak: 0, redo: null }); });
     /* Bài nhiều câu: chỉ mở các câu còn sai, sửa đúng câu nào thì sổ bớt câu đó */
     items(S).filter((x) => keys.includes(x.k) && x.st === 'open' && A.nhieuCau(x.q)).forEach((x) => { const w = badOf(x), ps = L.parts[x.pi]; if (w.length) (ps.rq = ps.rq || {})[x.gi] = w; });
     const [pi, gi] = q.shift();

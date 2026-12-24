@@ -166,7 +166,7 @@
     const day = vday(t), Hh = hoursNow(t);
     if (f === 'open') { const s0 = (Hh && Hh.slot) || slots()[0] || { name: 'Ca trực', from: '00:00', to: '23:59' }; return { slot: s0, start: t - 30 * MIN, end: Math.max(t + 2 * 60 * MIN, at(day, '23:59')), forced: true, rooms: rooms().map((r) => r.id), inHours: !!Hh }; }
     const LV = liveNow();
-    return LV.length ? { slot: Hh ? Hh.slot : { name: tx('liveSlot') }, start: t, end: Hh ? Hh.end : t + 60 * MIN, rooms: LV, inHours: !!Hh } : null;
+    return LV.length ? { slot: Hh ? Hh.slot : { name: '' }, start: t, end: Hh ? Hh.end : t + 60 * MIN, rooms: LV, inHours: !!Hh } : null;
   };
   const nextSlot = (t = Date.now()) => {
     for (let i = 0; i < 8; i++) {
@@ -343,7 +343,7 @@
     { const rx = Date.now(), rtt = res._t0 ? rx - res._t0 : 1e9;
       if (res.now && res._t0 && (RS.rtt == null || rtt <= RS.rtt * 1.2 + 80 || rx - (RS.rttAt || 0) > 6e5)) { RS.rtt = RS.rtt == null ? rtt : Math.min(rtt, RS.rtt * 1.2 + 80); RS.rttAt = rx; RS.skew = res.now - (res._t0 + rx) / 2; }
       const sk = RS.skew || 0;
-      ((res.state || {}).list || []).forEach((e) => { e._rx = rx; if (e.tick) e._tk = e.tick - sk; /* mốc máy chủ cộng e.used lần cuối, quy về đồng hồ máy này: học viên và Mentor đếm từ cùng một mốc */ if (e.sGone) e.sGone -= sk; /* lúc máy chủ thấy học viên vắng: quy về đồng hồ máy này (Cổng Mentor tính 30 giây vắng, kể cả sau F5) */ if (e.callAt) { e.callAt -= sk; if (e.status === 'call') { const k = e.id + ':' + (e.calls || 1), p = PINC[k]; if (p != null && (Math.abs(e.callAt - p) < 5000 || (!ADM && e.callAt > p && eng !== e.id))) e.callAt = p; else PINC[k] = e.callAt; /* học viên: trong một lần gọi đồng hồ chỉ đếm xuống, trừ khi chính máy này đang vào phòng (máy chủ gia hạn) */ } } }); }
+      ((res.state || {}).list || []).forEach((e) => { e._rx = rx; if (e.tick) e._tk = e.tick - sk; /* mốc máy chủ cộng e.used lần cuối, quy về đồng hồ máy này: học viên và Mentor đếm từ cùng một mốc */ if (e.ackAt) e.ackAt -= sk; if (e.sGone) e.sGone -= sk; /* lúc máy chủ thấy học viên vắng: quy về đồng hồ máy này (Cổng Mentor tính 30 giây vắng, kể cả sau F5) */ if (e.callAt) { e.callAt -= sk; if (e.status === 'call') { const k = e.id + ':' + (e.calls || 1), p = PINC[k]; if (p != null && (Math.abs(e.callAt - p) < 5000 || (!ADM && e.callAt > p && !dangVao(e)))) e.callAt = p; else PINC[k] = e.callAt; /* học viên: trong một lần gọi đồng hồ chỉ đếm xuống, trừ khi chính máy này đang vào phòng (máy chủ gia hạn) */ } } }); }
     RS.state = adapt(res.state); if (res.rooms) RS.rooms = res.rooms; if ('zoomReady' in res) RS.zoom = res.zoomReady; if (Array.isArray(res.ready)) RS.ready = res.ready; RS.open = res.open; RS.at = Date.now(); RS.at0 = RS.at0 || RS.at; RS.net = true;
     if (!ADM) ls(RKEY, JSON.stringify(Object.assign({ api: api(), rooms: RS.rooms, ready: RS.ready }, RS.state)));
     entCheck();
@@ -832,6 +832,18 @@
   Object.assign(A.mq, { dev: () => DEV, devCheck, devNoti, devHelp, devPeek, devBox });
   /* Đọc to (tiếng Việt): trang học viên và trang Điều hành buổi đều dùng, nên đặt trước chỗ trang quản trị dừng */
   const say = (t) => { if (cfg().speak === false || !t || !window.speechSynthesis) return; try { const u = new SpeechSynthesisUtterance(String(t)), v = speechSynthesis.getVoices().find((x) => /^vi/i.test(x.lang)); u.lang = 'vi-VN'; if (v) u.voice = v; u.rate = 1; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { /* trình duyệt không hỗ trợ */ } };
+  /* Nhiều tab cùng mở trên một máy (anh báo 24/12/2026: vào phòng rồi mà tiếng gọi còn vọng, chuông kêu mấy lần): tab nào cũng tự đổ chuông, và tab khác
+     không biết tab này đã bấm Vào phòng. Mỗi việc (k) một dòng itts-mq-tab-<k> trong localStorage: tab đang giữ (t), việc gì (id), nhịp cuối (at); quá 4 giây không nhịp là tab đó đã đóng.
+     chuong = tab đang đổ chuông (r: lần kêu cuối, n: số lần đã kêu), vao = tab đang vào phòng, phong = tab Cổng Mentor đang mở phòng Mentor */
+  const TAB = Math.random().toString(36).slice(2), tabKey = (k) => 'itts-mq-tab-' + k;
+  const tabGet = (k) => { try { return JSON.parse(localStorage.getItem(tabKey(k)) || 'null') || {}; } catch (e) { return {}; } };
+  const tabSet = (k, id, more) => { try { if (id) localStorage.setItem(tabKey(k), JSON.stringify(Object.assign({ t: TAB, id, at: Date.now() }, more))); else if (tabGet(k).t === TAB) localStorage.removeItem(tabKey(k)); } catch (e) { /* bỏ qua */ } };
+  const tabOther = (k, id) => { const v = tabGet(k), ago = Date.now() - v.at; return !!v.t && v.t !== TAB && (!id || v.id === id) && ago > -4000 && ago < 4000; };
+  /* Đến giờ kêu chưa: chỉ một tab kêu; tab đó đóng thì tab khác nối tiếp đúng nhịp, không đọc lại câu gọi từ đầu. Trả về số lần đã kêu, chưa tới giờ thì -1 */
+  let RUNG = {}; /* bản trong bộ nhớ của tab: trình duyệt không cho lưu localStorage thì vẫn giữ đúng nhịp */
+  const tabRing = (id, gap) => { if (tabOther('chuong', id)) return -1; let v = tabGet('chuong'); if (v.id !== id || (RUNG.id === id && RUNG.r > v.r)) v = RUNG; const old = v.id === id, now = Date.now(), due = !old || now - v.r >= gap, n = old ? +v.n || 0 : 0; RUNG = { id, r: due ? now : v.r, n: due ? n + 1 : n }; tabSet('chuong', id, { r: RUNG.r, n: RUNG.n }); return due ? n : -1; };
+  addEventListener('pagehide', () => ['chuong', 'vao', 'phong'].forEach((k) => { const v = tabGet(k); if (v.t !== TAB) return; if (k === 'chuong') { try { localStorage.setItem(tabKey(k), JSON.stringify(Object.assign(v, { at: 0 }))); } catch (e) { /* bỏ qua */ } } else tabSet(k, ''); }));
+  Object.assign(A.mq, { tabSet, tabOther });
   if (window.ITTS_ADMIN) return;
   /* Bỏ sổ "Hỏi giáo viên" cũ (ghi chú cuối buổi, L.notes): câu đã ghi có nội dung chuyển thành tin nhắn gửi Mentor, không để mất.
      Dòng chỉ có chỗ học mà chưa ghi gì (vd. "Phần 2 (Noticing), hoạt động 3: ") thì bỏ; có chữ thì giữ dù ngắn. Kỹ năng đoán theo tên phần và chữ đã ghi.
@@ -859,34 +871,41 @@
 
   /* ---------- Báo đến lượt: hộp lớn giữa màn hình ở mọi trang, chuông lặp lại, rung, nháy tiêu đề tab, thông báo hệ thống khi đang ở tab khác ---------- */
   let AC = null;
-  const ac = () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { AC = null; } return AC; };
+  const ac = () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== 'running') AC.resume(); /* iPhone khóa máy, có cuộc gọi: 'interrupted' */ } catch (e) { AC = null; } return AC; };
   /* Trình duyệt chỉ cho phát tiếng sau khi người dùng bấm vào trang: mở sẵn bộ âm thanh ở lần bấm đầu tiên */
   addEventListener('pointerdown', ac, { once: true, capture: true });
   /* Đọc thành tiếng bằng giọng tiếng Việt của trình duyệt (bật tắt ở Khung giờ & phòng Mentor: speak; chữ sửa ở mục Chữ) */
   /* File ghi âm (giọng người đọc tự nhiên, 16/12/2026) thay cho giọng máy đọc chữ: tới lượt phát câu báo một lần
      (mặc định assets/mentor/toi-luot.mp3, admin › Cài đặt Mentor đổi được: turnSound), các lần nhắc sau chỉ phát tiếng chuông */
   const CHIME = 'assets/mentor/chuong.mp3', CLIP = {};
-  const PLAYING = [];
-  const clip = (url) => { const C = ac(); if (!C) return; if (!CLIP[url]) CLIP[url] = fetch(url).then((r) => { if (!r.ok) throw new Error('http'); return r.arrayBuffer(); }).then((a) => new Promise((ok, no) => C.decodeAudioData(a, ok, no))).catch((e) => { delete CLIP[url]; throw e; });
-    CLIP[url].then((b) => { const s = C.createBufferSource(); s.buffer = b; s.connect(C.destination); s.start(); PLAYING.push(s); s.onended = () => { const i = PLAYING.indexOf(s); if (i >= 0) PLAYING.splice(i, 1); }; }).catch(() => { /* không có âm thanh */ }); };
+  const PLAYING = []; let TIENG = 0; /* tăng mỗi lần tắt tiếng: file tải xong sau đó thì không phát nữa */
+  /* Trình duyệt chưa cho phát tiếng thì bỏ qua lần đó: để vào hàng thì tới lúc học viên bấm Vào phòng, mọi tiếng dồn lại kêu cùng một lúc (24/12/2026) */
+  const clip = (url) => { const C = ac(), T = TIENG; if (!C || C.state !== 'running') return; if (!CLIP[url]) CLIP[url] = fetch(url).then((r) => { if (!r.ok) throw new Error('http'); return r.arrayBuffer(); }).then((a) => new Promise((ok, no) => C.decodeAudioData(a, ok, no))).catch((e) => { delete CLIP[url]; throw e; });
+    CLIP[url].then((b) => { if (T !== TIENG || C.state !== 'running') return; const s = C.createBufferSource(); s.buffer = b; s.connect(C.destination); s.start(); PLAYING.push(s); s.onended = () => { const i = PLAYING.indexOf(s); if (i >= 0) PLAYING.splice(i, 1); }; }).catch(() => { /* không có âm thanh */ }); };
   /* Lần gọi cuối (học viên chưa bấm Vào phòng ở lần trước): câu riêng "Gọi lần cuối…" (lastSound) */
   const turnUrl = (last) => String(cfg()[last ? 'lastSound' : 'turnSound'] || '').trim() || ('assets/mentor/' + (last ? 'goi-cuoi' : 'toi-luot') + (cfg().hvVoice === 'nam' ? '-nam' : '') + '.mp3'); /* hvVoice: giọng gọi học viên (nữ / nam), admin › Cài đặt Mentor */
   /* Tắt ngay tiếng đang phát (lượt vừa chuyển cho người sau, học viên đã bấm Vào phòng) */
-  const stopRing = () => { PLAYING.splice(0).forEach((x) => { try { x.stop(); } catch (e) { /* bỏ qua */ } }); };
+  const stopRing = () => { TIENG++; PLAYING.splice(0).forEach((x) => { try { x.stop(); } catch (e) { /* bỏ qua */ } }); };
   const ring = (first, last) => {
     clip(first && cfg().speak !== false ? turnUrl(last) : CHIME);
     try { navigator.vibrate && navigator.vibrate([400, 150, 400, 150, 400]); } catch (e) { /* bỏ qua */ }
   };
-  let shutK = '', leftK = '', bar = null, pop = null, lastCall = '', hid = '', rang = 0, base = '', flip = 0, autoGo = false, noti = null, eng = '';
+  let shutK = '', leftK = '', bar = null, pop = null, lastCall = '', hid = '', base = '', flip = 0, autoGo = false, noti = null, eng = '', loiAt = 0;
   /* Học viên đã bấm Vào phòng (đang mở Zoom) thì thôi mọi lời nhắc đến lượt: hộp báo, chuông, nháy tab, thanh báo, thông báo máy,
      kể cả khi Mentor gọi lại lần sau trong lúc Zoom còn đang nối (anh yêu cầu 17/12/2026). Lỗi vào phòng thì trang Hỏi Mentor gọi engage('') để nhắc lại */
-  const engage = (id) => { eng = id || ''; if (eng) { stopRing(); closePop(); unflash(); if (bar) { bar.remove(); bar = null; } closeNoti(); } };
+  const engage = (id) => { if (!id && eng) { /* vào phòng lỗi: nhắc lại như chưa bấm (nhịp ackAt gửi trước lúc lỗi có thể về máy chủ trễ vài giây) */ loiAt = Date.now() + 2000; hid = ''; tabSet('vao', ''); try { localStorage.removeItem('itts-mq-an'); } catch (x) { /* bỏ qua */ } } eng = id || ''; if (eng) { tabSet('vao', eng); stopRing(); closePop(); unflash(); if (bar) { bar.remove(); bar = null; } closeNoti(); } };
   const closeNoti = () => { if (noti) { try { noti.close(); } catch (x) { /* bỏ qua */ } noti = null; } };
   const unflash = () => { if (base) { document.title = base; base = ''; } };
   const closePop = () => { if (pop) { pop.remove(); pop = null; } };
-  const go = () => { hid = lastCall; closePop(); if (/^#\/hoi-mentor/.test(A.loc.hash)) { const b = document.querySelector('[data-mqa="enter"]'); if (b) b.click(); } else { autoGo = true; A.loc.hash = '#/hoi-mentor'; } };
-  document.addEventListener('click', (ev) => { const b = ev.target.closest && ev.target.closest('[data-mqal]'); if (!b) return; ev.preventDefault(); if (b.dataset.mqal === 'go') go(); else { hid = lastCall; closePop(); loop(); } });
-  document.addEventListener('keydown', (ev) => { if (pop && ev.key === 'Escape') { hid = lastCall; closePop(); loop(); } });
+  /* Lượt này đang được vào phòng: ở tab này, ở tab khác, hoặc ở máy khác cùng tài khoản (máy chủ ghi ackAt mỗi 8 giây trong lúc Zoom đang nối).
+     Tab này vừa vào lỗi (loiAt) thì chỉ tính lần vào mới hơn, để còn nhắc lại */
+  function dangVao(e) { return eng === e.id || tabOther('vao', e.id) || (+e.ackAt > loiAt + 1000 && +e.ackAt >= e.callAt - 1000 && Date.now() - e.ackAt < 15000); }
+  /* Bấm Vào phòng hay đóng hộp báo: tắt luôn tiếng đang đọc dở, và các tab khác cũng thôi báo lần gọi này */
+  const an = () => { hid = lastCall; stopRing(); closePop(); try { localStorage.setItem('itts-mq-an', hid); } catch (x) { /* bỏ qua */ } };
+  const daAn = (key) => { if (hid !== key) { try { if (localStorage.getItem('itts-mq-an') === key) { hid = key; stopRing(); } } catch (x) { /* bỏ qua */ } } return hid === key; };
+  const go = () => { an(); if (/^#\/hoi-mentor/.test(A.loc.hash)) { const b = document.querySelector('[data-mqa="enter"]'); if (b) b.click(); } else { autoGo = true; A.loc.hash = '#/hoi-mentor'; } };
+  document.addEventListener('click', (ev) => { const b = ev.target.closest && ev.target.closest('[data-mqal]'); if (!b) return; ev.preventDefault(); if (b.dataset.mqal === 'go') go(); else { an(); loop(); } });
+  document.addEventListener('keydown', (ev) => { if (pop && ev.key === 'Escape') { an(); loop(); } });
   const popHTML = (e, r, left) => `<section class="dlg dlg-mqcall" role="alertdialog" aria-modal="true" aria-labelledby="mqal-t" aria-describedby="mqal-d">
       <button class="dlg-x" data-mqal="hide" aria-label="${A.esc(tx('alHide'))}">×</button>
       <div class="mup-head">${A.cam ? A.cam('combo', 72) : ''}<div class="cb-badge mqal-badge">${A.icon.bell(14)} ${A.esc(tx('cbTitle'))}</div></div>
@@ -903,13 +922,15 @@
       const key = e.id + ':' + e.calls, r = rooms().find((x) => x.id === e.room) || {};
       const left = Math.max(0, Math.ceil(((+cfg().callSecs || 30) * 1000 - (Date.now() - e.callAt)) / 1000));
       if (key !== lastCall) {
-        lastCall = key; rang = 0;
-        if (document.hidden && DEV.noti === 'ok' && eng !== e.id) { try { closeNoti(); const n = noti = new Notification(tx('cbTitle'), { body: tx('cbSub', { room: roomLabel(r), s: left, n: e.calls, m: +cfg().maxCalls || 2 }), tag: 'itts-mq', requireInteraction: true }); n.onclick = () => { window.focus(); n.close(); A.loc.hash = '#/hoi-mentor'; }; } catch (x) { /* bỏ qua */ } }
+        lastCall = key;
+        if (document.hidden && DEV.noti === 'ok' && !dangVao(e)) { try { closeNoti(); const n = noti = new Notification(tx('cbTitle'), { body: tx('cbSub', { room: roomLabel(r), s: left, n: e.calls, m: +cfg().maxCalls || 2 }), tag: 'itts-mq', requireInteraction: true }); n.onclick = () => { window.focus(); n.close(); A.loc.hash = '#/hoi-mentor'; }; } catch (x) { /* bỏ qua */ } }
       }
-      if (eng === e.id) { closePop(); unflash(); closeNoti(); if (bar) { bar.remove(); bar = null; } }
+      if (eng === e.id) tabSet('vao', eng); /* nhịp cho các tab khác biết */
+      if (dangVao(e)) { stopRing(); closePop(); unflash(); closeNoti(); if (bar) { bar.remove(); bar = null; } }
       else {
-      /* Chuông lặp lại mỗi 4 giây cho tới khi học viên bấm Vào phòng hoặc ẩn hộp báo */
-      if (hid !== key && Date.now() - rang >= (rang ? 4000 : 0)) { const first = !rang, lastC = e.calls > 1 && e.calls >= (+cfg().maxCalls || 2); rang = Date.now(); ring(first && (e.calls <= 1 || lastC), lastC); if (first) rang += 2500; }
+      /* Đọc câu gọi một lần, sau đó nhắc bằng tiếng chuông mỗi ringSecs giây (trước 24/12/2026 là 4 giây: một lần gọi kêu tới 7 tiếng) cho tới khi học viên bấm Vào phòng hoặc ẩn hộp báo.
+         Chỉ một tab kêu; tab chưa được phép phát tiếng thì nhường tab khác */
+      daAn(key); { const C = hid !== key && ac(), keu = C && C.state === 'running', rung = !!C && !keu && !document.hidden; /* chưa phát được tiếng: trang đang mở trước mắt vẫn rung theo nhịp */ if (keu || rung) { const n = tabRing(key, Math.max(6, +cfg().ringSecs || 10) * 1000), lastC = e.calls > 1 && e.calls >= (+cfg().maxCalls || 2); if (n >= 0) ring(!n && (e.calls <= 1 || lastC), lastC); } }
       if (!base || (document.title !== base && !document.title.startsWith('(!)'))) base = document.title;
       flip++; document.title = flip % 2 ? '(!) ' + tx('alTab') : base;
       const inSdk = onPage && document.querySelector('.mq-zhost');
@@ -923,7 +944,8 @@
       } else if (bar) { bar.remove(); bar = null; }
       }
     } else {
-      closePop(); unflash(); closeNoti(); if (bar) { bar.remove(); bar = null; } if (!e || e.status !== 'in') eng = '';
+      if (lastCall) stopRing(); /* lượt đã vào phòng hay đã chuyển: tắt tiếng gọi còn đang đọc */
+      closePop(); unflash(); closeNoti(); if (bar) { bar.remove(); bar = null; } if (!e || e.status !== 'in') { if (eng) tabSet('vao', ''); eng = ''; }
       /* Hết lần gọi mà chưa vào: tắt chuông, đóng hộp báo ngay và báo rõ lượt đã chuyển cho người kế tiếp (một lần cho mỗi lượt) */
       const lm = lastMine(d), lk = lastCall.split(':')[0];
       if (lk && lm && lm.id === lk && lm.status === 'skip' && lm.endWhy === 'nocall') { stopRing(); if (!onPage && A.toast) A.toast(tx('nNoCall', { n: +cfg().maxCalls || 2 }), { type: 'warn', long: true, key: 'mq-nocall' }); /* ở trang Hỏi Mentor đã có dòng báo ngay trong trang */ }
@@ -931,7 +953,7 @@
       /* Mentor kết thúc ca khi mình đang chờ: báo một lần, có chuông. Trang Hỏi Mentor có dòng báo kèm nút; ở trang khác thì thẻ có nút mở trang */
       const tellShut = (t) => { clip(CHIME); if ((!onPage || scrollY > 300) && A.toast) A.toast(t, { type: 'warn', long: true, key: 'mq-shut', action: onPage ? undefined : { label: tx('tSee'), fn: () => { A.loc.hash = '#/hoi-mentor'; } } }); };
       if (e && shut(e) && liveNow().length) { if (shutK !== e.id + e.want) { shutK = e.id + e.want; tellShut(tx('wShut', { room: roomLabel(roomsAll().find((x) => x.id === e.want)) })); } }
-      if (e) leftK = e.id; else if (leftK) { if (lm && lm.id === leftK && lm.status === 'left' && lm.endWhy === 'closed') tellShut(tx(A.mq.noQ(lm.text) ? 'nClosedNo' : 'nClosed', { next: nextTxt() })); leftK = ''; }
+      if (e) leftK = e.id; else if (leftK) { if (lm && lm.id === leftK && lm.status === 'left' && lm.endWhy === 'closed') tellShut(tx(A.mq.noQ(lm.text) ? 'nClosedNo' : 'nClosed', { next: askTxt() })); leftK = ''; }
     }
     /* Mentor vừa gửi lời dặn hoặc tài liệu: báo một lần (lần đầu chỉ ghi mốc, không báo việc cũ) */
     try {
@@ -948,6 +970,6 @@
   };
   Object.assign(A.mq, { ring, engage, stopRing });
   setInterval(loop, 1000);
-  addEventListener('storage', (ev) => { if (ev.key === KEY) loop(); });
+  addEventListener('storage', (ev) => { if (ev.key === KEY || ev.key === 'itts-mq-an' || ev.key === tabKey('vao')) loop(); });
   subs.push(loop);
 })(window.App);

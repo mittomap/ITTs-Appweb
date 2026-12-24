@@ -82,6 +82,7 @@ const mm = (s) => { const m = String(s || '').match(/(-?\d+):(\d\d)/); return m 
     await c.addInitScript(() => { const seen = new WeakSet(); const f = () => { document.querySelectorAll('.tpop, .toast').forEach((n) => { if (seen.has(n)) return; seen.add(n); setTimeout(() => { try { window.__nt(n.classList.contains('tpop') ? 'bong-bong' : 'the', (n.innerText || '').replace(/\n/g, ' ').trim()); } catch (e) { /* bỏ qua */ } }, 400); }); };
       document.addEventListener('DOMContentLoaded', () => { try { new MutationObserver(f).observe(document.body, { childList: true, subtree: true }); } catch (e) { /* bỏ qua */ } }); });
     await c.addInitScript(() => { try { ['itts-tour-off', 'itts-admin-tour-off'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('itts-admtour-state', JSON.stringify({ done: 1, off: 1 })); } catch (e) { /* bỏ qua */ } });
+    await c.addInitScript(() => { window.__k = []; const Q = AudioBufferSourceNode.prototype, s = Q.start, x = Q.stop; Q.start = function (...a) { this.__r = { t: Date.now(), d: this.buffer.duration }; window.__k.push(this.__r); return s.apply(this, a); }; Q.stop = function (...a) { if (this.__r) this.__r.x = 1; return x.apply(this, a); }; }); /* ghi mọi tiếng đã phát */
     c.on('page', (pg) => { pages.add(pg); pg.on('close', () => { zDrop(pg); pages.delete(pg); }); pg.on('framenavigated', (f) => { if (f === pg.mainFrame()) zDrop(pg); }); /* F5 = rời Zoom như thật */ pg.on('pageerror', (e) => errs.push(tag + ': ' + e.message)); });
     return c;
   };
@@ -146,6 +147,10 @@ const mm = (s) => { const m = String(s || '').match(/(-?\d+):(\d\d)/); return m 
   check((await M(P)).cam === 1, 'Có học viên trong phòng: camera Mentor bật', '');
   { const g = await P.evaluate(() => (document.querySelector('.mqp-goal') || {}).innerText || ''); check(/Mục tiêu (VSTEP|APTIS|TOEIC) \S+/.test(g) && /ngày thi|Thi \d/.test(g) && /Tốc độ/.test(g), 'Hồ sơ ở Cổng Mentor: thấy mục tiêu, ngày thi, tốc độ của học viên', g.replace(/\n/g, ' ')); await shot(P, 'ho-so-mentor'); }
   await shot(P, '03-mentor-trong-phong');
+  /* Mở Cổng Mentor thêm một tab lúc đang có học viên: tab đó không tự mở thêm phòng Zoom (hai Zoom một máy thì vọng tiếng), không đổ chuông; tab đang dạy cũng im (anh báo 24/12/2026) */
+  { const P9 = await mc.newPage(); await P9.goto(ORIGIN + 'mentor.html#/hang-cho-mentor'); const v9 = await until(async () => (await M(P9)).live, 15000); await sleep(6000);
+    const x = await P9.evaluate(() => ({ z: document.querySelectorAll('.zstub').length, k: window.__k.length })), k0 = await P.evaluate(() => window.__k.filter((r) => !r.x && Date.now() - r.t < r.d * 1000).length);
+    check(!!v9 && !x.z && !x.k && !k0, 'Cổng Mentor ở tab thứ hai: không mở thêm phòng, không đổ chuông', JSON.stringify([v9, x, k0])); await P9.close(); await sleep(1500); await P.bringToFront(); check(/trong phòng/.test((await M(P)).bar), 'Đóng tab thứ hai: phòng đang dạy vẫn chạy', ''); }
   if (process.env.STOP === '3') { await b.close(); process.exit(0); }
 
   if (!process.env.QUICK) {

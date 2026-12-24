@@ -4,7 +4,6 @@
   /* Quy tắc học */
   A.RULES = {
     unlockPct: 90, /* % số hoạt động đúng để mở phần sau và buổi sau */
-    hearts: 5, /* số tim mỗi phần học */
     dailyGoal: 50, /* mục tiêu XP mỗi ngày mặc định của học viên mới */
     typeMin: 5, /* Điểm mạnh, yếu theo dạng câu: cần ít nhất bấy nhiêu câu mới đánh giá (ít hơn ghi Chưa đủ dữ liệu) */
     typeRecent: 20, /* ... và chỉ tính bấy nhiêu câu gần nhất của mỗi dạng, để thấy tiến bộ */
@@ -42,7 +41,7 @@
     spkDraft: true, spkWpm: 110, /* chỗ soạn bài trước khi nói (soan-noi.js): bật / tắt; tốc độ nói để ước lượng thời gian (từ mỗi phút) */
     ansSound: true, ansVol: 60, /* tiếng báo đúng, sai khi chấm từng câu (tieng.js): bật / tắt; to nhỏ 0 đến 100, 0 là tắt */
     partial: true, /* Chấm từng phần: câu nhiều ý (ghép, điền bảng, sắp xếp đoạn, chọn nhiều...) mỗi ý đúng được tính điểm riêng, ở buổi học, Luyện tập, đề Tổng hợp và Thi thử. Tắt = sai một ý là cả câu sai (docs/02) */
-    partialKeep: 60, /* buổi học: đúng từ bấy nhiêu % số ý thì không mất tim và có XP theo phần (60: câu 3 ý đúng 2 là giữ tim) */
+    partialKeep: 60, /* buổi học: đúng từ bấy nhiêu % số ý thì có XP theo phần (60: câu 3 ý đúng 2 là có) */
     tvPass: 60, setPass: 90, /* % câu trên mạch chính trả lời đúng ngay lần đầu để tính video là đạt (câu trong đoạn giảng lại không tính) */
     tvOkSecs: 6, /* trả lời đúng: sau bao nhiêu giây video tự chạy tiếp (0 = chờ học viên bấm) */
     tvBrSecs: 8, /* câu trả lời có đoạn giảng riêng: sau mấy giây bài giảng tự chuyển sang đoạn đó (0 = chờ bấm) */
@@ -133,18 +132,15 @@
     ['liveTitle', 'Trang: tiêu đề khu phòng và hàng chờ', 'Phòng Mentor lúc này'],
     ['stPaused', 'Giờ trực: nhãn khi tạm dừng', 'Tạm dừng'],
     ['stPausedText', 'Giờ trực: lời báo khi tạm dừng', 'Trung tâm đang tạm dừng gọi video với Mentor.'],
-    ['stOn', 'Giờ trực: nhãn đang trong giờ', 'Mentor đang sẵn sàng'],
-    ['stUntil', 'Giờ trực: ca đang mở · {slot} = tên ca, {time} = giờ hết ca', 'Gặp được đến {time}'],
-    ['stOff', 'Giờ trực: nhãn ngoài giờ', 'Ngoài giờ gặp Mentor'],
-    ['stReopen', 'Giờ trực: giờ mở lại · {time}, {day}', 'Mở lại lúc {time} {day}'],
-    ['stNone', 'Giờ trực: chưa có lịch', 'Chưa có lịch gặp Mentor'],
-    ['stDaily', 'Giờ trực: các khung giờ mỗi ngày · {s}', 'Giờ gặp Mentor mỗi ngày: {s}'],
+    ['stOn', 'Phòng Mentor: nhãn khi có phòng đang mở', 'Có phòng đang mở'],
+    ['stOff', 'Phòng Mentor: nhãn khi chưa có phòng nào mở', 'Chưa có phòng nào mở'],
+    ['stReopen', 'Phòng Mentor: dòng phụ khi chưa có phòng nào mở', 'Bạn nhắn câu hỏi trước nhé.'],
+    ['stNone', 'Phòng Mentor: dòng phụ khi chưa có phòng nào mở, học viên không nhắn hỏi được (hết câu thử)', 'Khi có phòng mở, bạn xếp hàng được ngay.'],
     ['today', 'Chữ "hôm nay" sau giờ', 'hôm nay'],
     ['nextAt', 'Ca kế tiếp: {time}, {day} (dùng trong lời "Mentor trả lời...")', 'từ {time} {day}'],
     ['nextNow', 'Lời hẹn khi gửi câu hỏi trong giờ trực · {time} = giờ hết ca', 'trước {time} hôm nay'],
-    ['nextNone', 'Ca kế tiếp: khi chưa có lịch', 'trong giờ gặp Mentor kế tiếp'],
-    ['rOff', 'Phòng: nhãn ngoài giờ', 'Ngoài giờ'],
-    ['rLiveTag', 'Phòng: nhãn khi chưa có Mentor trực', 'Chưa có Mentor trực'],
+    ['nextNone', 'Ca kế tiếp: khi chưa có lịch', 'khi phòng mở lại'],
+    ['rLiveTag', 'Phòng: nhãn khi phòng chưa mở', 'Chưa mở'],
     ['rDuty', 'Phòng: ai đang trực · {name} = tên Mentor đang trực', '{name} đang sẵn sàng'],
     ['loading', 'Màn chờ khi đang tải phòng Mentor từ máy chủ', 'Đang tải phòng Mentor…'],
     ['offT', 'Màn chờ khi chưa nối được máy chủ Mentor: dòng đậm', 'Chưa nối được với phòng Mentor'],
@@ -154,11 +150,8 @@
     ['noteAnsGo', 'Nút cạnh dòng báo có câu trả lời mới', 'Đọc câu trả lời'],
     ['noteLate', 'Dòng báo trên khu phòng: có câu hỏi trả lời trễ', 'Câu hỏi của bạn đang chờ lâu hơn hẹn'],
     ['noteLateGo', 'Nút cạnh dòng báo có câu hỏi chờ lâu hơn hẹn', 'Xem câu hỏi'],
-    ['liveSlot', 'Giờ trực: tên ca khi Mentor trực ngoài khung giờ', 'Giờ gặp thêm'],
     ['stDuty', 'Giờ trực: ai đang trực · {who} = tên Mentor (phòng)', '{who} đang sẵn sàng'],
-    ['stNoMentor', 'Giờ trực: nhãn trong giờ mà chưa có Mentor trực', 'Mentor chưa vào phòng'],
-    ['stNoMentorText', 'Giờ trực: giải thích khi trong giờ mà chưa có Mentor trực', 'Đã tới giờ gặp Mentor nhưng Mentor chưa vào phòng. Bạn có thể nhắn câu hỏi trước, hoặc chờ Mentor vào rồi xếp hàng.'],
-    ['stLive', 'Giờ trực: dòng khi Mentor trực ngoài khung giờ · {who} = tên Mentor (phòng)', '{who} đang sẵn sàng, bạn xếp hàng được ngay'],
+    ['stLive', 'Phòng Mentor: dòng phụ khi có phòng đang mở', 'Bạn xếp hàng được ngay.'],
     ['rFree', 'Thẻ phòng: Mentor đang rảnh, chưa gặp ai (góc nhìn học viên, đừng ghi Đang trống: dễ hiểu là phòng không có thầy)', 'Mentor đang rảnh'],
     ['rOnline', 'Thẻ phòng: dòng dưới tên phòng khi phòng đang mở', 'Mentor đang sẵn sàng'],
     ['rEta', 'Thẻ phòng: nhãn ô giờ chờ', 'Thời gian chờ'],
@@ -182,8 +175,6 @@
     ['rPick', 'Phòng: số người chọn phòng · {n}', '{n} người chọn phòng này'],
     ['rWait', 'Phòng: giờ chờ · {n} phút', 'chờ khoảng {n} phút'],
     ['rNow', 'Phòng: vào được ngay', 'vào được ngay'],
-    ['rOwnHrs', 'Phòng giờ riêng: giờ mở · {s}', 'Phòng giờ riêng, mở {s} mỗi ngày'],
-    ['rHrs', 'Phòng: giờ mở · {s}', 'Mở {s} mỗi ngày'],
     ['qCount', 'Hàng chờ: số người · {n}', '{n} người đang chờ'],
     ['qHint', 'Thẻ hàng chờ: dòng giải thích hàng chờ chung', 'Khi tới lượt bạn, app sẽ đưa bạn vào phòng của Mentor đang rảnh.'],
     ['qClosed', 'Hàng chờ: chưa có Mentor trực', 'Hàng chờ mở khi Mentor vào phòng'],
@@ -286,7 +277,7 @@
     ['lostTurn', 'Popup lượt gặp sự cố: lời giải thích', 'Kết nối bị gián đoạn nên cuộc gọi với Mentor đã kết thúc. Bạn xếp hàng lại nhé, câu hỏi cũ đã được điền sẵn.'],
     ['lostBtn', 'Popup lượt gặp sự cố: nút xếp hàng lại', 'Xếp hàng lại'],
     ['lostLater', 'Popup lượt gặp sự cố: nút để sau', 'Để sau'],
-    ['lostNoJoin', 'Lượt gặp sự cố: báo khi bấm Xếp hàng lại mà lúc này chưa xếp hàng được (ngoài giờ, chưa có Mentor)', 'Lúc này chưa xếp hàng được. Câu hỏi cũ đã điền sẵn, bạn xếp hàng khi có Mentor trực nhé.'],
+    ['lostNoJoin', 'Lượt gặp sự cố: báo khi bấm Xếp hàng lại mà lúc này chưa xếp hàng được (ngoài giờ, chưa có Mentor)', 'Lúc này chưa xếp hàng được. Câu hỏi cũ đã điền sẵn, bạn xếp hàng khi có phòng mở nhé.'],
     ['hLost', 'Lịch sử lượt: nhãn lượt bị đóng vì mất kết nối', 'Gặp sự cố'],
     ['hTip', 'Các lượt của bạn: tiêu đề lời dặn và tài liệu Mentor gửi ({who})', '{who} dặn bạn'],
     ['tSee', 'Nút trên thông báo nhỏ khi Mentor gửi lời dặn hoặc giao bài luyện: mở trang liên quan', 'Xem'],
@@ -330,9 +321,10 @@
     ['whereIn', 'Chỗ của người lạ ({where}) khi đã ở trong phòng', 'ở trong phòng'],
     ['nNoCall', 'Lỡ lượt: gọi không vào · {n} lần', 'Mentor đã gọi {n} lần mà bạn chưa vào phòng, nên lượt đã chuyển cho người kế tiếp. Khi sẵn sàng, bạn xếp hàng lại nhé.'],
     ['nSkip', 'Lỡ lượt: Mentor bỏ lượt', 'Mentor đã bỏ lượt này khỏi hàng chờ. Khi sẵn sàng, bạn xếp hàng lại nhé.'],
-    ['nClosed', 'Hết ca trước khi tới lượt', 'Đã hết giờ gặp Mentor mà chưa tới lượt bạn. App đã chuyển câu hỏi thành tin nhắn cho Mentor. Mentor sẽ trả lời {next}, bạn xem ở bên dưới nhé.'],
-    ['nClosedNo', 'Hết ca trước khi tới lượt, học viên chưa ghi câu hỏi · {next} = ca kế tiếp', 'Ca trực đã kết thúc trước khi tới lượt bạn. Bạn viết câu hỏi để Mentor trả lời {next} nhé.'],
-    ['wShut', 'Đang chờ mà phòng đã chọn hết ca, còn phòng khác mở · {room}', '{room} vừa hết ca trực. Bạn vẫn giữ chỗ, và Mentor phòng khác sẽ mời bạn khi tới lượt.'],
+    ['nClosed', 'Phòng đóng trước khi tới lượt · {next} = lúc Mentor trả lời', 'Phòng đã đóng trước khi tới lượt bạn. App đã chuyển câu hỏi thành tin nhắn, Mentor trả lời {next}.'],
+    ['nClosedNo', 'Phòng đóng trước khi tới lượt, học viên chưa ghi câu hỏi · {next} = lúc Mentor trả lời', 'Phòng đã đóng trước khi tới lượt bạn. Bạn nhắn câu hỏi, Mentor trả lời {next}.'],
+    ['nBackOpen', 'Phòng đóng trước khi tới lượt, nay đã mở lại', 'Phòng Mentor đã mở lại, bạn xếp hàng lại được.'],
+    ['wShut', 'Đang chờ mà phòng đã chọn hết ca, còn phòng khác mở · {room}', '{room} vừa đóng. Bạn vẫn giữ chỗ, và Mentor phòng khác sẽ mời bạn khi tới lượt.'],
     ['bShutGo', 'Phòng đã chọn hết ca: nút sang phòng khác · {room}', 'Chuyển sang {room}'],
     ['tShutGo', 'Thông báo sau khi chuyển vì phòng cũ hết ca · {room}', 'Đã chuyển sang {room}, bạn vẫn giữ chỗ cũ'],
     ['wlTitle', 'Đã xếp hàng: tiêu đề thẻ Phòng Mentor lúc này', 'Bạn đã xếp hàng'],
@@ -356,7 +348,7 @@
     ['wSoon', 'Đang chờ: sắp tới lượt', 'Sắp tới lượt bạn'],
     ['wBack', 'Đang chờ lại sau khi Mentor mất kết nối giữa lượt', 'Bạn vẫn đứng đầu hàng, và thời gian còn lại của lượt trước vẫn được giữ.'],
     ['wHow', 'Đang chờ: cách báo đến lượt · {s} giây, {n} lần', 'Đến lượt, app sẽ hiện thông báo lớn và đổ chuông. Bạn có {s} giây để bấm Vào phòng. Mentor gọi tối đa {n} lần.'],
-    ['wLate', 'Đang chờ: có thể hết ca · {time}', 'Giờ gặp Mentor kết thúc lúc {time}, nên có thể chưa kịp tới lượt bạn. Khi đó, app sẽ chuyển câu hỏi thành tin nhắn và Mentor trả lời {next}.'],
+    ['wLate', 'Đang chờ: có thể hết ca · {time}', 'Phòng đóng lúc {time} nên có thể chưa kịp tới lượt bạn. Khi đó, app sẽ chuyển câu hỏi thành tin nhắn và Mentor trả lời {next}.'],
     ['wRoom', 'Đang chờ: phòng đã chọn · {room}', 'Phòng: {room}'],
     ['wMoved', 'Đang chờ: đã đổi phòng', 'đã đổi phòng một lần'],
     ['bEditQ', 'Nút sửa câu hỏi khi đang chờ', 'Sửa câu hỏi'],
@@ -437,16 +429,15 @@
     ['guardIn', 'Rời trang khi đang trong phòng', 'Bạn đang gọi với Mentor. Nếu rời trang này, khung gọi sẽ đóng nhưng thời gian vẫn tiếp tục tính.'],
     ['hzTry', 'Chưa có gói, còn câu hỏi thử: câu to ({n} số câu)', 'Hỏi thử {n} câu miễn phí'],
     ['hzTryS', 'Chưa có gói, còn câu hỏi thử: dòng phụ', 'Mentor đọc và trả lời ngay trong app.'],
-    ['hzTryIn', 'Chưa có gói, trong giờ trực mà Mentor chưa vào phòng: dòng phụ', 'Bạn gửi trước, Mentor đọc và trả lời trong app.'],
-    ['hzTryOff', 'Chưa có gói, ngoài giờ trực: dòng phụ ({next} giờ mở lại)', 'Bạn gửi trước, Mentor đọc và trả lời trong app. Mentor trực lại {next}.'],
+    ['hzTryOff', 'Chưa có gói, ngoài giờ trực: dòng phụ ({next} giờ mở lại)', 'Bạn gửi trước, Mentor đọc và trả lời trong app {next}.'],
     ['nrTitle', 'Chưa có gói: tiêu đề', 'Hỏi Mentor dành cho học viên có gói Mentor'],
     ['nrNone', 'Chưa có gói: giải thích', 'Bạn chưa có gói Mentor còn hạn, hoặc đã dùng hết ngày Mentor.'],
     ['nrHow', 'Chưa có gói: cách có gói ({han} = hạn dùng ngày Mentor, tự lấy theo cài đặt)', 'Bạn mua Mentor theo ngày, theo tuần hoặc theo tháng. Mua theo ngày thì ngày nào cần mới dùng, trong {han} tháng. Gói nào cũng nhắn hỏi được, không tính lượt.'],
     ['nrFree', 'Chưa có gói: còn câu thử · {n}', 'Bạn được gửi miễn phí {n} tin nhắn hỏi Mentor, tính cả câu hỏi thêm, để xem Mentor trả lời thế nào.'],
     ['nrFreeOut', 'Chưa có gói: hết câu thử', 'Bạn đã dùng hết câu hỏi thử miễn phí.'],
     ['nrPend', 'Có Mentor chưa bắt đầu · {n} tháng', 'Bạn có Mentor {n} tháng chưa bắt đầu. Bấm Bắt đầu Mentor để dùng ngay.'],
-    ['grTitle', 'Chỉ có ngày được tặng, ngoài giờ: tiêu đề', 'Ngày Mentor được tặng dùng trong giờ gặp Mentor'],
-    ['grText', 'Chỉ có ngày được tặng, ngoài giờ: giải thích · {n} ngày', 'Bạn được tặng {n} ngày để gọi video khi Mentor sẵn sàng. Ngoài giờ, bạn dùng các câu hỏi thử miễn phí để nhắn Mentor, hoặc mua Mentor theo ngày, tuần, tháng để nhắn hỏi thoải mái.'],
+    ['grTitle', 'Chỉ có ngày được tặng, ngoài giờ: tiêu đề', 'Ngày Mentor được tặng dùng để gọi video'],
+    ['grText', 'Chỉ có ngày được tặng, ngoài giờ: giải thích · {n} ngày', 'Bạn được tặng {n} ngày để gọi video khi có phòng mở. Khi chưa có phòng, bạn dùng các câu hỏi thử miễn phí để nhắn Mentor, hoặc mua Mentor theo ngày, tuần, tháng để nhắn hỏi thoải mái.'],
     ['bTry', 'Nút gửi câu hỏi thử', 'Gửi câu hỏi thử'],
     ['bShop', 'Nút chọn gói', 'Chọn gói Mentor'],
     ['bStart', 'Nút bắt đầu Mentor', 'Bắt đầu Mentor'],
@@ -464,7 +455,7 @@
     ['aSes', 'Hộp hỏi nhanh: còn ngày · {n}', 'Bạn còn {n} ngày Mentor. Nhắn hỏi thì không bị trừ. Hôm nào gọi video thì trừ 1 ngày, dù bạn vào phòng mấy lượt.'],
     ['aGiftUse', 'Hộp hỏi nhanh: ngày được tặng · {n}', 'Bạn còn {n} ngày Mentor được tặng. Hôm nào vào phòng Mentor thì mới trừ.'],
     ['aQueued', 'Hộp hỏi nhanh: đang trong hàng chờ', 'Bạn đang trong hàng chờ gọi video, nên câu này sẽ được gửi dưới dạng tin nhắn.'],
-    ['aOff', 'Hộp hỏi nhanh: ngoài giờ · {next}', 'Hiện ngoài giờ gặp Mentor. Mentor sẽ nhắn trả lời {next}.'],
+    ['aOff', 'Hộp hỏi nhanh: ngoài giờ · {next}', 'Hiện chưa có phòng Mentor nào mở. Mentor sẽ nhắn trả lời {next}.'],
     ['bSend', 'Hộp hỏi nhanh: nút gửi', 'Gửi câu hỏi'],
     ['bTrial', 'Hộp hỏi nhanh: nút gửi thử', 'Gửi thử miễn phí'],
     ['bZoom', 'Hộp hỏi nhanh: nút xếp hàng Zoom', 'Xếp hàng gọi video'],
@@ -508,7 +499,7 @@
     ['sNew', 'Lịch sử: nhãn chờ trả lời', 'Chờ trả lời'],
     ['aWhen', 'Lịch sử: khi nào được trả lời · {next}', 'Mentor trả lời {next}'],
     ['hSent', 'Lịch sử: giờ gửi · {time}', 'Gửi {time}'],
-    ['hFromQ', 'Lịch sử: chuyển từ hàng chờ', 'chuyển từ hàng chờ khi hết giờ gặp Mentor'],
+    ['hFromQ', 'Lịch sử: chuyển từ hàng chờ', 'chuyển từ hàng chờ khi phòng đóng'],
     ['hFromNote', 'Lịch sử: chuyển từ ghi chú cũ', 'chuyển từ ghi chú cuối bài học cũ'],
     ['hFromTutor', 'Lịch sử: nhãn tin nhắn cũ (trước khi có Mentor) đã chuyển sang Mentor', 'tin nhắn cũ, đã chuyển cho Mentor'],
     ['fabWhere', 'Bé góc dưới: ngữ cảnh câu hỏi · {page}', 'Đang xem: {page}'],
@@ -581,7 +572,7 @@
     ['ctxRight', 'Ngữ cảnh câu hỏi: đáp án đúng', 'đáp án đúng'],
     ['ctxOpen', 'Cổng Mentor, dưới tin hỏi: nút mở đúng câu trong app', 'Mở câu này'],
     ['eQueued', 'Lỗi: đã trong hàng', 'Bạn đang trong hàng chờ rồi.'],
-    ['lateNo', 'Nhận lượt cuối: báo khi ca trực sắp kết thúc, hàng chờ đã đủ người · {next} = ca kế tiếp', 'Giờ gặp Mentor sắp hết và hàng chờ đã đủ người. Bạn quay lại {next} nhé, hoặc nhắn câu hỏi cho Mentor ngay bây giờ.'],
+    ['lateNo', 'Nhận lượt cuối: báo khi ca trực sắp kết thúc, hàng chờ đã đủ người · {next} = ca kế tiếp', 'Phòng Mentor sắp đóng và hàng chờ đã đủ người. Bạn quay lại {next} nhé, hoặc nhắn câu hỏi cho Mentor ngay bây giờ.'],
     ['lateOk', 'Nhận lượt cuối: báo khi vừa có chỗ trống (người bị từ chối trước được báo trước)', 'Có chỗ trống rồi, bạn vào hàng chờ gặp Mentor được ngay.'],
     ['eFull', 'Lỗi: hàng chờ đầy · {n}', 'Hàng chờ đã đủ {n} người. Bạn thử lại sau ít phút, hoặc nhắn câu hỏi cho Mentor nhé.'],
     ['cbTitle', 'Báo đến lượt (mọi trang): nhãn đỏ trên hộp báo, thanh báo và thông báo máy', 'Đến lượt bạn gặp Mentor'],
@@ -633,16 +624,16 @@
     ['dBlkOk', 'Hộp nhắc khi mic bị chặn: nút vẫn xếp hàng', 'Vẫn xếp hàng'],
     ['dBlkNo', 'Hộp nhắc khi mic bị chặn: nút để bật lại', 'Để mình bật lại'],
     ['howTitle', 'Hướng dẫn cuối trang: tiêu đề', 'Hỏi Mentor hoạt động thế nào?'],
-    ['how1', 'Hướng dẫn 1 · {s} = giờ trực', 'Giờ gặp Mentor mỗi ngày là {s}. Mỗi phòng có một Mentor.'],
+    ['how1', 'Hướng dẫn 1', 'Có phòng đang mở thì bạn xếp hàng được ngay. Mỗi phòng có một Mentor.'],
     ['how2', 'Hướng dẫn 2', 'Bạn chọn kỹ năng, ghi câu hỏi, đính kèm bài rồi bấm Xếp hàng. Ai xếp trước vào trước.'],
     ['how2b', 'Hướng dẫn 2 (khi có nhiều phòng)', 'Chọn "Mentor nào rảnh trước" để vào sớm nhất. Khi đang chờ, bạn được đổi phòng một lần.'],
     ['how3', 'Hướng dẫn 3 · {s} giây, {n} lần', 'Đến lượt, app đổ chuông dù bạn đang ở trang nào, bạn bấm Vào phòng trong {s} giây nhé. Gọi {n} lần chưa vào thì lượt chuyển cho người kế tiếp.'],
     ['how4', 'Hướng dẫn 4 · {n} phút', 'Mỗi lượt dài tối đa {n} phút, muốn hỏi tiếp thì bạn xếp hàng lại. Mua Mentor theo ngày thì mỗi ngày chỉ trừ một lần.'],
-    ['how5', 'Hướng dẫn 5', 'Ngoài giờ, bạn gửi câu hỏi bằng tin nhắn, Mentor trả lời trong giờ gặp kế tiếp. Ngày Mentor được tặng chỉ dùng để gọi video.'],
+    ['how5', 'Hướng dẫn 5', 'Chưa có phòng nào mở thì bạn nhắn câu hỏi, Mentor trả lời trong app. Ngày Mentor được tặng chỉ dùng để gọi video.'],
     ['demoTitle', 'Bản demo: tiêu đề thanh thử', 'Bản demo: thử các tình huống'],
     ['demoReal', 'Bản demo: theo giờ thật', 'Theo giờ thật'],
-    ['demoOpen', 'Bản demo: trong giờ trực', 'Mentor đang sẵn sàng'],
-    ['demoClosed', 'Bản demo: ngoài giờ', 'Ngoài giờ'],
+    ['demoOpen', 'Bản demo: trong giờ trực', 'Có phòng đang mở'],
+    ['demoClosed', 'Bản demo: ngoài giờ', 'Chưa có phòng mở'],
     ['demoNext', 'Bản demo: mời người kế tiếp', 'Mentor xong lượt, mời người kế tiếp'],
     ['demoReset', 'Bản demo: làm lại hàng chờ', 'Làm lại hàng chờ'],
     ['demoBusy', 'Bản demo: phòng đều bận', 'Phòng nào cũng đang có bạn ở trong, bấm Rời phòng trước'],
@@ -672,6 +663,7 @@
     lastMins: 5, /* nhận lượt cuối: người mới chỉ vào hàng chờ khi còn kịp bắt đầu lượt trước giờ hết khung trực ít nhất ngần này phút */
     warnMins: 1,
     callSecs: 30, /* anh đổi 17/12/2026: mỗi lần gọi chờ 30 giây */
+    ringSecs: 10, /* đọc câu gọi học viên một lần, sau đó nhắc bằng tiếng chuông mỗi ngần này giây (24/12/2026) */
     endWarnMins: 10, /* Cổng Mentor: báo trước khi hết giờ trực (phút) (anh hỏi 18/12/2026) */
     idleEndMins: 5, /* Hết giờ trực mà phòng rảnh, không ai chờ: sau ngần này phút app tự kết thúc ca (có đếm ngược 60 giây) */
     breakSecs: 30, /* Tạm nghỉ giữa các lượt (giây). Hết giờ app tự mời người kế tiếp (anh chốt 16/12/2026) */
@@ -824,7 +816,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     /* Trang chủ của khách: {khoa} = khóa học thử, {kythi} = kỳ thi, {thithu} {luyen} = số đề khách làm thử (Quy tắc học) */
     gEyebrow: 'Chào bạn', gHeroTitle: 'Học thử Bài 1 miễn phí trước khi mua', gExamQ: 'Bạn thi gì?', gUnsure: 'Chưa rõ', gPick: 'Chọn kỳ thi để xem bài học thử và các khóa phù hợp.',
     gHeroText: 'Bạn học ngay được Bài 1 {khoa} mà chưa cần tài khoản.', gHeroSoon: 'Bài học {khoa} đang được soạn. Bạn xem trước lộ trình bên dưới nhé.', gHeroDone: 'Bạn đã học thử xong Bài 1 {khoa}. Để học tiếp, bạn chọn gói nhé.',
-    hmMT: 'Hỏi Mentor', hmMOnT: 'Mentor đang trực', hmMOn: 'Vào hàng chờ để gọi video với Mentor, hoặc nhắn câu hỏi', hmMOnGift: 'Vào hàng chờ để gọi video với Mentor. Hôm nào gọi thì trừ một ngày bạn đang có', hmMOff: 'Mentor trực lại {luc}.', hmMText: 'Bạn vẫn nhắn câu hỏi được.', hmMWait: 'Phòng Mentor hiện chưa nhận thêm người. Bấm để xem hàng chờ.', hmMOffNone: 'Giờ gặp Mentor sắp tới được báo ở trang Hỏi Mentor.', hmMExpT: 'Gói Mentor đã hết', hmMExp: 'Nếu cần hỏi tiếp, bạn xem các gói Mentor nhé', hmMFree: 'Bạn được hỏi thử {n} câu miễn phí', hmMNone: 'Bạn có thể hỏi bài và nhờ Mentor chữa bài Viết, Nói. Xem các gói Mentor',
+    hmMT: 'Hỏi Mentor', hmMOnT: 'Có phòng Mentor đang mở', hmMOn: 'Vào hàng chờ để gọi video với Mentor, hoặc nhắn câu hỏi', hmMOnGift: 'Vào hàng chờ để gọi video với Mentor. Hôm nào gọi thì trừ một ngày bạn đang có', hmMText: 'Bạn vẫn nhắn câu hỏi được.', hmMWait: 'Phòng Mentor hiện chưa nhận thêm người. Bấm để xem hàng chờ.', hmMExpT: 'Gói Mentor đã hết', hmMExp: 'Nếu cần hỏi tiếp, bạn xem các gói Mentor nhé', hmMFree: 'Bạn được hỏi thử {n} câu miễn phí', hmMNone: 'Bạn có thể hỏi bài và nhờ Mentor chữa bài Viết, Nói. Xem các gói Mentor',
     gAdvTitle: 'Chọn khóa theo mức bạn cần đạt và học thử trước khi mua', gAdvGoalQ: 'Bạn cần đạt mức nào?', gAdvPick: 'Bạn chọn mức cần đạt, app gợi ý lộ trình và học phí.', gAdvFor: 'Gợi ý cho mục tiêu {dau} {mota}', gAdvInfo: 'Khoảng {tuan} tuần nếu bạn học {gio} giờ mỗi ngày · học phí {gia}', gAdvSoon: '(có khóa đang soạn bài và sẽ mở dần theo lịch)', gAdvNone: 'Trình độ hiện tại của bạn đã bằng mức bạn chọn. Bạn xem lộ trình đầy đủ để chọn lại trình độ hoặc chọn mục tiêu cao hơn.', gAdvCls: 'Lớp có giáo viên kéo dài khoảng {tuan} tuần. Tư vấn viên sẽ báo bạn học phí.', gAdvNow: 'Tính cho người đang ở mức {muc}.', gAdvTest: 'Chưa chắc trình độ? Làm bài kiểm tra ngắn', gAdvTrial: 'Học thử Bài 1 {khoa}', gAdvFull: 'Xem lộ trình đầy đủ', gAdvCcTitle: 'Khóa trong gợi ý của bạn', gAdvAll: 'Xem tất cả khóa {kythi}',
     gxWhenD: 'ngày {ngay}', gxDateL: 'Ngày thi', gxDateB: 'Dùng ngày này', gxDateBad: 'Bạn chọn ngày thi sắp tới nhé',
     gfTestT: 'Kiểm tra trình độ', gfTestN: 'Câu {i}/{n}', gfPrev: 'Câu trước', gfQuit: 'Dừng bài để tự chọn trình độ', gfTestNote: 'Câu hỏi đi từ dễ đến khó. Câu nào không biết, bạn cứ chọn đáp án thấy hợp lý nhất.', gfPurposes: 'Tốt nghiệp đại học = VSTEP B1 | Công chức, viên chức (thường là bậc 3) = VSTEP B1 | Tốt nghiệp thạc sĩ, giáo viên tiếng Anh = VSTEP B2 | Đi làm ở công ty nước ngoài = TOEIC 550 | Trường hoặc nơi làm yêu cầu APTIS = APTIS B1', gfWhyQ: 'Bạn cần chứng chỉ để làm gì?', gfWhyHint: 'Mỗi nơi có yêu cầu riêng, bạn nên hỏi lại nơi nhận chứng chỉ.', gfStart: 'Trình độ ước lượng: {muc}', gfRetest: 'Làm đề khác', gfTestBtn: 'Chưa chắc? Làm bài kiểm tra {phut} phút', gfWhenQ: 'Khi nào bạn thi?', gfNowQ: 'Hiện bạn đang ở trình độ nào?', gfWaitT: 'Lộ trình của bạn sẽ hiện ở đây', gfWait: 'Bạn trả lời {n} câu nữa là xem được lộ trình.', gfHaveT: 'Bạn đã đạt mức này', gfHave: 'Trình độ của bạn đã bằng mức này. Bạn chọn mục tiêu cao hơn nhé.', gfVFree: 'Chưa gấp, bạn cứ học vừa sức', gfVLate: 'Chưa kịp trong {han}', gfVTight: 'Kịp trong {han} nhưng khá sát', gfVOk: 'Kịp trong {han} nếu bạn học đều', gfFeeCls: 'Tư vấn viên sẽ báo riêng học phí và lịch lớp.', gfFeeCls1: 'Học phí lớp {gia}. Tư vấn viên sẽ báo lịch học.', gfFee: 'Gói gợi ý là {thang} tháng, giá {gia}', gfFix: 'Để kịp ngày bạn cần, bạn có thể tăng giờ học mỗi ngày ở trên. Nếu lịch của bạn đã kín, bạn nên chọn đợt thi sau.', gfZalo: 'Nhờ tư vấn viên xem giúp qua Zalo', gfResT: 'Lộ trình {kythi} {dau} của bạn', gfWeeks: 'tuần', gfWeeksS: 'tức khoảng {thang} tháng, nếu bạn học {gio} giờ mỗi ngày.', gfFeeS: 'cho {thang} tháng, chưa gồm lệ phí thi.', gfSoon: 'Lộ trình này có chặng đang soạn bài và sẽ mở dần theo lịch.', gfTrial: 'Học thử Bài 1 miễn phí', gfBuy: 'Mua theo gợi ý', gfMore: 'Tùy chỉnh chi tiết giờ học, tốc độ, người kèm', gfReset: 'Làm lại từ đầu', gfTitle: 'Tư vấn lộ trình', gfHeadT: 'Bạn nên học gì và bắt đầu từ đâu?', gfHeadS: 'Bạn trả lời 4 câu, app gợi ý lộ trình và học phí.', gfShort: 'Đã biết mình cần học chặng nào? Xem học phí tại đây', gfQsL: 'Câu hỏi tìm lộ trình', gfTryT: 'Học thử miễn phí', gfTryS: 'Bạn thử được Bài 1, đề luyện, đề thi thử và module mà chưa cần tài khoản.', gfFeeT: 'Học phí', gfFeeS2: 'Xem từng chặng và giá theo số tháng học.', gtSesT: 'Bài 1 của từng chặng', gtSesDone: 'Đã học thử Bài 1', gtSes1: 'Bài 1: {ten}', gtHubS: 'Bạn học thử được ngay, chưa cần tài khoản.', gtHubFind: 'Tư vấn lộ trình', gNavFind: 'Tư vấn lộ trình', gNavTry: 'Học thử', gNavFee: 'Học phí', gCatSub: 'Chưa biết nên học gì?', gCatFind: 'Tư vấn lộ trình', gCatTitle: 'Các chặng và học phí',
@@ -843,7 +835,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     gTrialBtn: 'Học thử Bài 1', gCoursesBtn: 'Xem các khóa', gCcTitle: 'Các khóa {kythi}', gCcSub: 'Chưa rõ nên học khóa nào?', gCcUnsure: 'Làm đề thi thử để biết trình độ', gFastTitle: 'Bạn cần chứng chỉ sớm', gFastSub: 'Khóa này ít bài học hơn vì không có phần học nền, nên hợp với người đã có nền khá hơn', gCcNoBundle: 'Bán riêng, không thuộc Trọn bộ', gSeeExam: 'Xem khóa {kythi}', signupPrivacy: 'The Tutors dùng họ tên và số điện thoại để quản lý tài khoản, lưu tiến độ học và hỗ trợ bạn khi mua khóa.', privacyLink: 'Chính sách bảo mật', privacyUrl: 'https://thetutors.edu.vn/chinh-sach-bao-mat/', acctDel: 'Gỡ tài khoản khỏi máy này', acctDelNote: 'Gỡ tài khoản khỏi trình duyệt này. Khóa đã mua và tiến độ vẫn giữ theo số điện thoại của bạn. Muốn xóa hẳn, bạn nhắn trung tâm nhé.', acctDelBtn: 'Gỡ tài khoản', acctDelSure: 'Bấm lần nữa để gỡ', gBuddyUnsure: 'Làm thử một đề với mình nhé, xong mình gợi ý khóa hợp với bạn!', gPlMentorCmp: 'Thêm {gia} so với Trọn bộ để có Mentor {thang} tháng.', gPlTermM: 'Khóa {thang} tháng · Mentor {mentor} tháng, tính khi bạn bắt đầu', gCcStep: 'Bước {n} trong lộ trình', gCcFast: 'Bản cấp tốc của {khoa}', gCcTrial: 'Học thử Bài 1', gCcSoonTx: 'Bài đang soạn', gCcWho: 'Hợp với', gCcMonth: 'tháng', gCcDur: '{buoi} bài · {tuan} tuần', gCcMore: 'Xem chi tiết khóa', gCmpOut: 'Đầu ra', gCmpLen: 'Thời lượng', gModTrial: 'Dùng thử {n} {don} miễn phí', gtListen: "Nghe", gtFlip: "Xem nghĩa", gtNextW: "Từ tiếp", gtTypeL: "Gõ lại câu trên", gtTypeP: "Bạn gõ lại câu trên để đo tốc độ", gtNoTts: "Trình duyệt này chưa đọc được câu mẫu. Bạn vẫn thử được module trong app trên Chrome, Safari hoặc Edge.", gtDictH: "Bạn bấm nghe rồi gõ lại câu nghe được", gtDictL: "Gõ câu vừa nghe", gtCheck: "Kiểm tra", gtPicL: "Gõ từ tiếng Anh của hình", gtPicP: "Từ tiếng Anh là…", gtHint: "Gợi ý 1 chữ", gtNoMic2: "Bạn nghe câu mẫu rồi đọc to theo. Trình duyệt này chưa ghi âm được nên bạn chưa nghe lại được giọng mình.", gtRec: "Nói theo (5 giây)", gtMine: "Nghe lại giọng bạn", gtShH: "Bạn nghe câu mẫu, bấm Nói theo rồi đọc to. Bản ghi âm chỉ lưu trên máy này.", gtRedo: "Ghép lại", gtDone: "Bạn đã thử", gtOpen: "Vào module", gtBuy: "Mua {gia}", guestMoreExp: "+{n} {dv} nữa · mở khi gia hạn khóa", testLockQ: "Dạng câu này nằm trong các đề của khóa {ky}", testTryExp: "Khóa {ky} của bạn đã hết hạn. Bạn vẫn làm được {luyen} đề luyện, {thithu} đề thi thử miễn phí và mở lại các đề đã làm.", modPriceWith: "/ module, mua kèm khóa", gtBuyWith: "Mua kèm khóa · +{gia}", lockLineExp: "Mở khi gia hạn khóa", testLockT: "Đề này mở khi bạn có khóa {ky} còn hạn", testLockX: "Bạn đang dùng thử vài đề {ky}. Các đề còn lại nằm trong khóa học.", testLockExpT: "Khóa {ky} của bạn đã hết hạn", testLockExpX: "Bài đã làm vẫn được giữ. Bạn gia hạn khóa để làm tiếp nhé.", testLockB: "Xem khóa {ky}", testLockExpB: "Gia hạn khóa", testLockBack: "Về danh sách đề", modShopNoCourse: "Module chỉ dùng được khi bạn có khóa học còn hạn.", coModWith: "Bạn cần có khóa học còn hạn để dùng module, nên module được mua cùng khóa ở trên.", modBuyWith: "Mua kèm khóa", modTrialWith: "Module chỉ dùng được khi bạn có khóa học còn hạn.", modPageSub: "Bạn dùng thử miễn phí vài bài đầu. Giá {gia} một module, dùng được khi khóa học còn hạn.", gtS1: "Khóa học", gtS1v: "Học thử Bài 1", gtS1d: "Đã học thử, xem các khóa", gtStripL: "Bạn được thử miễn phí", gtStripT: "Bạn được thử miễn phí", gtNoAcc: "Không cần tài khoản", gtTiersT: "Bạn dùng được gì khi chưa có tài khoản, có tài khoản và đã mua khóa", gtT1: "Bây giờ", gtT1s: "Không cần tài khoản", gtT1a: "Bài 1 của các khóa đã có bài", gtT1b: "{p} đề luyện, {m} đề thi thử mỗi kỳ thi", gtT1c: "Bài đầu của {n} module", gtT2: "Tài khoản miễn phí", gtT2s: "Tạo mất khoảng 1 phút và phần đã thử vẫn được giữ", gtT2a: "Kết quả đề thử được lưu trên tài khoản", gtT2b: "Có Tiến độ và Sổ câu sai", gtT2c: "Hỏi Mentor 1 câu miễn phí", gtT2btn: "Tạo tài khoản miễn phí", gtT3: "Khi mua khóa", gtT3s: "Từ {gia}", gtT3a: "Mọi bài học, đề luyện và thi thử của kỳ thi đã mua", gtT3b: "Mua thêm module và dùng khi khóa còn hạn", gtT3c: "Gói có Mentor để hỏi bài và chữa bài", gtT3btn: "Xem các khóa", gtNudge: "Bạn đã thử {n} module. Bạn tạo tài khoản miễn phí để lưu lại phần đã làm nhé.", gtHide: "Ẩn nghĩa", gtVocEnd: "Bạn đã xem hết {n} từ học thử. Bạn vào module để học tiếp các topic dùng thử nhé.", gtAllOk: "Đúng hết cả câu!", gtDictR: "Đúng {a}/{b} từ. Đáp án: {s}", gtPhOk: "Ghép đúng câu mở thư trang trọng!", gtPhNo: "Chưa đúng thứ tự. Bạn bấm Ghép lại để thử lần nữa nhé.", gtShDone: "Xong rồi. Bạn nghe lại giọng mình và so với câu mẫu nhé.", gtRecing: "Đang ghi…", gtMicNo: "App chưa được dùng micro. Bạn cho phép micro trên trình duyệt rồi bấm lại nhé.", gtWpm: "Bạn gõ {n} từ mỗi phút. Module có lưu kỷ lục để bạn tự vượt mình.", gtTypeOk: "Bạn chép đúng cả câu rồi. Module sẽ đo tốc độ và lưu kỷ lục của bạn.", gtPicEnd: "Bạn đã làm xong {n} hình dùng thử. Bạn vào module để luyện tiếp nhé.", gUnsureText: 'Chưa rõ trình độ? Bạn làm một đề thi thử để biết mình đang ở bậc nào.', gUnsureBtn: 'Làm đề thi thử',
     gBundleTitle: 'Học trọn lộ trình {kythi}', gPlTotal: 'Tổng', gPlTotalV: '{buoi} bài', gPlTerm: 'Hạn dùng', gPlTermV: '{thang} tháng cho cả bộ', gPlCmp: 'Mua lẻ {n} khóa: từ {gia} (mỗi khóa {thang} tháng riêng).', gPlanBtn: 'Chọn gói', gPlansNote: 'Thời hạn tính từ ngày mua.',
     gTrialIncl: 'Học thử được Bài 1 của các chặng đã có bài, {luyen} đề luyện và {thithu} đề thi thử {kythi}, cùng vài bài đầu của mỗi module.', gAsk: 'Cần hỏi trước? Nhắn tư vấn viên qua Zalo', gHaveAcc: 'Đã có tài khoản?', gNoAcc: 'Chưa có?', gSignupFree: 'Tạo tài khoản miễn phí', gBuddy: 'Học thử một bài với mình nhé, chưa cần tài khoản đâu!',
-    dailyGuest: 'Khi bạn làm xong, app sẽ gợi ý dạng câu nên luyện thêm.', sideDoneS: 'Đã học thử xong', sideDoneB: 'Chọn lộ trình để học tiếp', sideTopic: 'Chủ đề', fHomeT: 'Học thử miễn phí', fHomeTExp: 'Bạn vẫn làm được', fHomeE: 'Học lại Bài 1', fHomeE0: 'Học thử Bài 1', fHomeAExp: 'Đề luyện tập miễn phí', fHomeBExp: 'Đề thi thử miễn phí', gmRowAll: 'Xem tất cả', gmRowTry: 'Thử {n} {don}', homeMineExp: 'Chặng đã học', homeMineExp0: 'Chặng của bạn', ccGo: 'Vào học', ccSeeExp: 'Xem lại', mineModsHan: 'Mỗi module giá {gia}. Khóa của bạn còn tới {ngay}, module cũng dùng được tới hôm đó.', plLockT: 'Có khóa học thì app chia việc từng ngày', plLockS: 'Bạn chọn lộ trình trước, rồi đặt ngày thi ở đây.', plLockOrd: 'Trung tâm xác nhận đơn xong là bạn đặt được ngày thi ở đây.', plLockExp: 'Khóa của bạn đã hết hạn. Gia hạn xong, lịch học hiện lại ở đây.', plSoon: 'Lịch này tính các bài đã mở. Có bài mới, app xếp tiếp cho bạn.', erNoT: 'Trung tâm nhận đăng ký thi VSTEP và APTIS', erNoS: 'Với TOEIC, bạn đăng ký thẳng với đơn vị tổ chức thi nhé.', erNoGo: 'Đăng ký VSTEP, APTIS', ohCodeT: 'Bạn có mã kích hoạt?', heroNoneBtnKy: 'Học thử Bài {n} {ky}', hmMNot: 'Mentor chưa vào phòng.', fHomeA: 'Làm thử đề luyện tập', fHomeB: 'Làm thử đề thi thử', fHomeD: 'Hỏi Mentor {n} câu miễn phí', fHomeEmpty: 'Bạn chưa mua lộ trình nào.', mineMods: 'Module luyện thêm', mineModsSub: 'Bạn thử được ngay tại đây. Mỗi module giá {gia}, dùng được khi bạn có khóa học còn hạn.',
+    dailyGuest: 'Khi bạn làm xong, app sẽ gợi ý dạng câu nên luyện thêm.', sideDoneS: 'Đã học thử xong', sideDoneB: 'Chọn lộ trình để học tiếp', sideTopic: 'Chủ đề', fHomeT: 'Học thử miễn phí', fHomeTExp: 'Bạn vẫn làm được', fHomeE: 'Học lại Bài 1', fHomeE0: 'Học thử Bài 1', fHomeAExp: 'Đề luyện tập miễn phí', fHomeBExp: 'Đề thi thử miễn phí', gmRowAll: 'Xem tất cả', gmRowTry: 'Thử {n} {don}', homeMineExp: 'Chặng đã học', homeMineExp0: 'Chặng của bạn', ccGo: 'Vào học', ccSeeExp: 'Xem lại', mineModsHan: 'Mỗi module giá {gia}. Khóa của bạn còn tới {ngay}, module cũng dùng được tới hôm đó.', plLockT: 'Có khóa học thì app chia việc từng ngày', plLockS: 'Bạn chọn lộ trình trước, rồi đặt ngày thi ở đây.', plLockOrd: 'Trung tâm xác nhận đơn xong là bạn đặt được ngày thi ở đây.', plLockExp: 'Khóa của bạn đã hết hạn. Gia hạn xong, lịch học hiện lại ở đây.', plSoon: 'Lịch này tính các bài đã mở. Có bài mới, app xếp tiếp cho bạn.', erNoT: 'Trung tâm nhận đăng ký thi VSTEP và APTIS', erNoS: 'Với TOEIC, bạn đăng ký thẳng với đơn vị tổ chức thi nhé.', erNoGo: 'Đăng ký VSTEP, APTIS', ohCodeT: 'Bạn có mã kích hoạt?', heroNoneBtnKy: 'Học thử Bài {n} {ky}', hmMNot: 'Chưa có phòng Mentor nào mở.', fHomeA: 'Làm thử đề luyện tập', fHomeB: 'Làm thử đề thi thử', fHomeD: 'Hỏi Mentor {n} câu miễn phí', fHomeEmpty: 'Bạn chưa mua lộ trình nào.', mineMods: 'Module luyện thêm', mineModsSub: 'Bạn thử được ngay tại đây. Mỗi module giá {gia}, dùng được khi bạn có khóa học còn hạn.',
     sideMine: 'Tiếp tục học', sideMineC: 'Chặng đang học', stageName: '{kythi} chặng {chang}', stageFast: 'tốc độ nhanh', stageRush: 'cấp tốc', grpMine: 'Mục tiêu của bạn', expNone: 'Bạn chưa mua lộ trình nào.', grpNow: 'Bạn đang học', grpGoal: '{kythi} {dich}', grpAll: 'Cho mọi mục tiêu', progFresh: 'Bạn học một bài hoặc làm một đề luyện để xem kỹ năng cần luyện thêm.', progFreshLes: 'Bạn học một bài để xem kỹ năng cần luyện thêm.', progNoHist: 'Bạn chưa làm bài nào. Bạn vào Luyện tập để làm đề đầu tiên nhé.', /* thanh bên; nhãn nhóm đề ở Luyện tập, Thi thử */
     topVstep: 'Câu hỏi VSTEP', /* nhãn nhỏ trên khối Luyện nhanh khi học viên đang xem kỳ thi khác */
     durHead: '{buoi} bài · {gio} giờ · {tuan} tuần', durSub: 'Mỗi bài {moiBuoi}, {soBuoi} bài/tuần.', durWk: '{buoi} bài · khoảng {tuan} tuần', durWkSub: 'Nếu bạn học {gio} mỗi ngày, {ngay} ngày một tuần.', durWkApp: 'Mỗi bài khoảng {phut} phút học trên app, còn lại để ôn và làm bài tập, tính tròn {tong} giờ.', /* trang khóa › Thời lượng (khóa có số phút và số buổi/tuần theo chính sách sale): {buoi} số buổi, {gio} tổng giờ, {tuan} số tuần, {moiBuoi} thời lượng một buổi, {soBuoi} số buổi mỗi tuần */
@@ -857,10 +849,10 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     lsEndK: 'Cuối bài học', lsSelf: 'Tự đánh giá', lsEndSelf: 'Còn phần tự đánh giá', lsEndDone: 'Đã hoàn thành', lsEndNew: 'Sẵn sàng', lsSkipN: '{n} câu chưa làm',
     kcDau: '{n} câu chấm điểm', kcDuoi: 'chấm điểm', kcSo: 'Bạn đúng {dung}/{tong} câu chấm điểm', kcDong: 'Phần này có {n} câu không chấm điểm: {ds}.', kcThe: 'bộ thẻ từ', kcNoi: 'bài nói', kcViet: 'bài viết', kcGiang: 'bài giảng', /* phần có câu không chấm điểm (docs/10 mục 60) */
     lsSesDone: 'Bạn đã hoàn thành Bài {n}', lsHome: 'Về Trang chủ', lsToCourse: 'Xem các bài của khóa',
-    lsSome: 'Bạn đạt mốc rồi. Vẫn còn {n} câu sai, làm lại cho chắc nhé.', audioFail: 'Chưa mở được file nghe. Bạn kiểm tra mạng rồi bấm nghe lại nhé.', lsTheory: 'Bài giảng', lsDe: 'Đề bài', lsClock: 'Bấm giờ {n} phút', lsClockLeft: 'Còn {x}', lsClockEnd: 'Hết giờ', lsClockStop: 'Dừng bấm giờ', lsClockSay: 'Hết giờ rồi. Bạn bấm Kiểm tra để xem mình làm được bao nhiêu nhé.', lsHeartT: 'Bạn còn {x} tim', lsHeart: 'Trả lời sai, hoặc đúng dưới {p}% số câu, bạn mất 1 tim. Hết tim vẫn học tiếp được, sang câu sau tim đầy lại.', lsRich: 'Bài đọc', lsSetAsk: 'Làm câu sau.', lsReadAsk: 'Bạn đọc bài rồi trả lời các câu hỏi.', lsRead: 'Đã đọc xong', lsReadDone: 'Đọc xong bài giảng rồi!', lsHints: 'Gợi ý triển khai', lsNoSample: 'Bạn nghe lại phần ghi âm rồi so với tiêu chí tự chấm nhé.', lsWritePh: 'Viết bài của bạn ở đây…',
+    lsSome: 'Bạn đạt mốc rồi. Vẫn còn {n} câu sai, làm lại cho chắc nhé.', audioFail: 'Chưa mở được file nghe. Bạn kiểm tra mạng rồi bấm nghe lại nhé.', lsTheory: 'Bài giảng', lsDe: 'Đề bài', lsClock: 'Bấm giờ {n} phút', lsClockLeft: 'Còn {x}', lsClockEnd: 'Hết giờ', lsClockStop: 'Dừng bấm giờ', lsClockSay: 'Hết giờ rồi. Bạn bấm Kiểm tra để xem mình làm được bao nhiêu nhé.', lsRich: 'Bài đọc', lsSetAsk: 'Làm câu sau.', lsReadAsk: 'Bạn đọc bài rồi trả lời các câu hỏi.', lsRead: 'Đã đọc xong', lsReadDone: 'Đọc xong bài giảng rồi!', lsHints: 'Gợi ý triển khai', lsNoSample: 'Bạn nghe lại phần ghi âm rồi so với tiêu chí tự chấm nhé.', lsWritePh: 'Viết bài của bạn ở đây…',
     coPriceNew: 'Ưu đãi vừa thay đổi. Học phí hiện là {gia}, bạn xem lại rồi bấm Thanh toán nhé.',
     lsSkip: 'Chưa làm', nopT: 'Nộp phần {ten}?', nopX: 'Nộp rồi thì không quay lại sửa được.', nopViet: '{ten} mới có {n}/{min} từ.', nopNoi: 'Còn {n} câu bạn chưa nói.', nopNo: 'Làm tiếp', lsCanDien: 'Còn {n} ô chưa điền', ownShort: 'Hạn còn {con} ngày, lộ trình này cần khoảng {can} ngày. Bạn cứ học, khi gần hết thì gia hạn.', ownAlt: 'Bản học nhanh', passTamT: 'Đặt mật khẩu mới của bạn', passTam: 'Mật khẩu tạm bạn vừa dùng', ordLockT: 'Đơn của bạn đang chờ xác nhận', ordLockP: 'Trung tâm xác nhận xong, bạn vào học được ngay.', picLoi: 'Chưa tải được tranh của câu này.', picTai: 'Tải lại', mkFmtRut: 'Cấu trúc đề thi thật (đề luyện ở đây rút gọn)', lsLamNot: 'Làm nốt {n} câu', lsCanXep: 'Còn {n} mảnh chưa xếp', lsReadDe: 'Đọc xong đề rồi, giờ làm nhé!', lsNghe: 'Bấm để nghe, nghe lại được nhiều lần.', lsSpeakDone: 'Xong! Bạn so với bài mẫu rồi tự chấm nhé.', lsSampleT: 'Bài mẫu', lsSqT: 'Câu', lsHintLine: 'Gợi ý: {x}', lsMatchBtn: 'Còn {n} cặp chưa nối', lsMatchA: '1. Chọn một câu ở nhóm này', lsMatchB: '2. Chọn câu đi cùng ở nhóm này', lsWriteTag: 'Bài viết', qxWcDu: '{n} từ, dài hơn đề yêu cầu ({a} đến {b})', lsNote: 'Lưu ý', arChecks: 'Tự nghe lại theo từng ý', arGuide: 'Cách đọc',
-    lsTrongT: 'Còn {n} câu chưa làm', lsTrongX: 'Bạn chưa làm câu {ds}. Câu để trống không có điểm và không vào Sổ câu sai.', lsTrongNop: 'Nộp luôn', rlDoan: 'Đọc {doan} ngay ở đây', lsTrongXem: 'Xem kết quả luôn', lsHeartFull: 'Tim đã đầy lại, bài bạn làm vẫn còn nguyên.', lsBoDung: 'Các câu đã làm đều đúng. Còn {n} câu chưa làm.', lsRedoN: 'Làm lại {n} câu sai', lsRedoBo: 'Làm nốt {n} câu', lsRedoCa: 'Làm {n} câu sai và chưa làm', lsRank: 'Xếp loại phần này', lsDau: 'Đây là mức bạn đang có. Học hết khóa, bạn so lại để thấy mình tiến tới đâu.', lsDauYeu: 'Đây là mức bạn đang có. Bạn xem qua khóa {khoa} trước thì học khóa này đỡ hụt hơn.', lsDauYeu0: 'Đây là mức bạn đang có. Bạn học chậm các bài đầu và xem kỹ lời giải nhé.', lsDau1: 'Lần đầu bạn đúng {a}/{b} câu.', lsDauXem: 'Xem khóa {khoa}', lsTrongNo: 'Làm nốt', lsLamLai: 'Làm lại', lsCanLat: 'Còn {n} thẻ chưa lật', lsCanViet: 'Viết từ {n} từ là nộp được', lsCanNoi: 'Bấm ghi âm và nói để xem bài mẫu', lsCanLam: 'Làm xong rồi bấm nút này', lsSangCau: 'Sang câu hỏi', lsAnsAll: 'đáp án từng câu', lsProgAria: 'Câu {i} trên {n}, bấm để chọn câu khác', qxNoGap: 'Chưa đúng', lsMatchFix: 'Cặp đúng', lsMatchNo: 'Chưa cặp nào đúng. Cặp đúng ghi ngay dưới từng câu.', lsRecGo: 'Nói tiếp', lsRecFirst: 'Nói xong mới xem mẫu', lsRecFirst0: 'Bạn nói thử trước nhé', prNote: 'Chọn đáp án rồi bấm Kiểm tra để xem lời giải. Muốn tính giờ thì tích **Bấm giờ** trên thẻ đề.', 
+    lsTrongT: 'Còn {n} câu chưa làm', lsTrongX: 'Bạn chưa làm câu {ds}. Câu để trống không có điểm và không vào Sổ câu sai.', lsTrongNop: 'Nộp luôn', rlDoan: 'Đọc {doan} ngay ở đây', lsTrongXem: 'Xem kết quả luôn', lsBoDung: 'Các câu đã làm đều đúng. Còn {n} câu chưa làm.', lsRedoN: 'Làm lại {n} câu sai', lsRedoBo: 'Làm nốt {n} câu', lsRedoCa: 'Làm {n} câu sai và chưa làm', lsRank: 'Xếp loại phần này', lsDau: 'Đây là mức bạn đang có. Học hết khóa, bạn so lại để thấy mình tiến tới đâu.', lsDauYeu: 'Đây là mức bạn đang có. Bạn xem qua khóa {khoa} trước thì học khóa này đỡ hụt hơn.', lsDauYeu0: 'Đây là mức bạn đang có. Bạn học chậm các bài đầu và xem kỹ lời giải nhé.', lsDau1: 'Lần đầu bạn đúng {a}/{b} câu.', lsDauXem: 'Xem khóa {khoa}', lsTrongNo: 'Làm nốt', lsLamLai: 'Làm lại', lsCanLat: 'Còn {n} thẻ chưa lật', lsCanViet: 'Viết từ {n} từ là nộp được', lsCanNoi: 'Bấm ghi âm và nói để xem bài mẫu', lsCanLam: 'Làm xong rồi bấm nút này', lsSangCau: 'Sang câu hỏi', lsAnsAll: 'đáp án từng câu', lsProgAria: 'Câu {i} trên {n}, bấm để chọn câu khác', qxNoGap: 'Chưa đúng', lsMatchFix: 'Cặp đúng', lsMatchNo: 'Chưa cặp nào đúng. Cặp đúng ghi ngay dưới từng câu.', lsRecGo: 'Nói tiếp', lsRecFirst: 'Nói xong mới xem mẫu', lsRecFirst0: 'Bạn nói thử trước nhé', prNote: 'Chọn đáp án rồi bấm Kiểm tra để xem lời giải. Muốn tính giờ thì tích **Bấm giờ** trên thẻ đề.', 
     /* Soạn bài trước khi nói (src/js/soan-noi.js) */
     snOpen: 'Soạn bài trước khi nói', snOpenX: 'Không bắt buộc, không tính giờ. Viết xong vừa nhìn vừa nói.', snTitle: 'Bài soạn của bạn', snMine: 'Bài soạn của bạn', snPh: 'Viết ý chính hoặc cả câu trả lời. Lúc ghi âm, bài soạn vẫn hiện ở đây để bạn nhìn theo.', snHints: 'Chèn gợi ý', snShut: 'Thu gọn',
     snFree: 'Không tính giờ, app tự lưu.', snCount: '{n} từ, nói khoảng {phut} / {gioihan}', snLong: '{n} từ, nói khoảng {phut}, hơi dài so với {gioihan}', snMore: 'Viết thêm {n} từ hoặc bấm nói để xong câu này', snHide: 'Ẩn để tự nói', snShow: 'Hiện bài soạn',
@@ -868,7 +860,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     /* Dạng câu hỏi thêm (src/js/qt-them.js) */
     qxReuse: 'Một mục có thể dùng nhiều lần.', qxFirst: 'câu cho sẵn', qxNext: 'Bấm câu tiếp theo ở dưới', qxSample: 'Bài mẫu', qxPicN: 'Tranh {n}',
     qxWc: '{n} từ, đề yêu cầu {a} đến {b}', qxWcMin: '{n} từ, đề yêu cầu từ {a}', qxMwDone: 'Bài mẫu hiện dưới từng ô để bạn so sánh.', qxRdDone: 'Bạn nghe giọng mẫu, rồi nghe lại bài của mình để so sánh.', qxFix: 'Đáp án đúng được ghi ngay cạnh chỗ sai.',
-    ptTitle: 'Đúng {dung}/{tong} ý', ptKeep: 'Bạn xem lại {con} ý còn lại nhé.', ptLost: 'Bạn đúng dưới {moc}% số ý nên mất 1 tim. Bạn xem lại {con} ý còn lại nhé.', ptEach: 'Lời giải nằm ở trên.', ptNo: 'Bạn đúng {dung}/{tong} ý.', ptBook: 'Đúng {dung}/{tong} ý',
+    ptTitle: 'Đúng {dung}/{tong} ý', ptKeep: 'Bạn xem lại {con} ý còn lại nhé.', ptEach: 'Lời giải nằm ở trên.', ptNo: 'Bạn đúng {dung}/{tong} ý.', ptBook: 'Đúng {dung}/{tong} ý',
     ptEnd: 'Có {n} câu bạn đúng một phần.',
     qxStart: 'Bắt đầu', qxAsk: 'Đang mở micro…', qxSkip: 'Nói luôn', qxStop: 'Dừng', qxAgain: 'Làm lại', qxIdle: 'Bạn có {b} để nói.', qxIdleP: 'Bạn có {a} để chuẩn bị, rồi {b} để nói.', qxAskX: 'Khi trình duyệt hỏi quyền dùng micro, bạn bấm Cho phép nhé.',
     qxPrepX: 'Bạn đang có thời gian chuẩn bị. Khi hết giờ, app sẽ tự chuyển sang phần nói.', qxGoX: 'Đang ghi âm, bạn nói to nhé.', qxEndX: 'Bạn nghe lại bài của mình rồi tự chấm theo các ý dưới đây.', qxGoN: 'Bạn nói to nhé, đồng hồ đang chạy.', qxShort: 'Bạn mới nói rất ngắn. Bạn bấm Làm lại để nói thêm nhé.', qxEndN: 'Hết giờ. Bạn tự chấm theo các ý dưới đây.', qxNoMic: 'Chưa ghi âm được trên máy này. Bạn cứ nói to theo đồng hồ rồi tự chấm.',
@@ -985,7 +977,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     { page: 'home', at: 'nav', title: 'Các khu của app', text: 'Khóa học, Luyện tập, Thi thử nằm ở menu. Trên điện thoại, bấm Thêm để mở các trang còn lại.', mood: 'ok', on: false },
     { page: 'home', at: 'stats', title: 'Chuỗi ngày và XP', text: 'Bạn học mỗi ngày để giữ chuỗi và làm đúng để nhận XP. Bấm vào đây để xem chi tiết.', mood: 'combo', on: false },
     { page: 'home', at: 'tutor', title: 'Cần hỏi gì thì bấm vào mình', text: 'Muốn hỏi về khóa học, học phí hay cách dùng app thì bấm vào mình nha.', mood: 'hi', on: false },
-    { page: 'home', at: 'home-mentor', title: 'Hỏi Mentor', text: 'Dòng này cho biết Mentor có đang trực không. Bấm vào để gọi video hoặc nhắn câu hỏi.', mood: 'combo', on: false },
+    { page: 'home', at: 'home-mentor', title: 'Hỏi Mentor', text: 'Dòng này cho biết có phòng Mentor nào đang mở không. Bấm vào để gọi video hoặc nhắn câu hỏi.', mood: 'combo', on: false },
     { page: 'home', at: 'help', title: 'Cần giúp thì bấm đây', text: 'Trang nào cũng có nút này. Bấm vào để xem lại hướng dẫn, mở Sổ tay hoặc liên hệ trung tâm.', mood: 'win', on: true },
 
     { page: 'courses', at: 'ctabs', title: 'Tư vấn đạt mục tiêu mới', text: 'Muốn học lên mức cao hơn hay thêm kỳ thi khác thì bấm đây.', mood: 'think', on: true },
@@ -1002,7 +994,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     { page: 'course', at: 'course-tabs', title: 'Đề thi và thang điểm', text: 'Bạn xem cấu trúc đề và thang điểm ở các thẻ này.', mood: 'think', on: true },
     { page: 'course', at: 'wrongbook', title: 'Sổ câu sai', text: 'Các câu bạn làm sai được lưu ở đây. Bạn làm lại cho tới khi đúng để nhớ lâu hơn nhé.', mood: 'think', on: true },
 
-    { page: 'lesson', at: 'lesson-prog', title: 'Tiến trình phần học', text: 'Chỗ này cho biết bạn đang ở câu nào. Mỗi màn là một câu. Trên điện thoại, bấm vào để chọn câu khác. Mỗi lần sai mất 1 tim.', mood: 'think', on: true },
+    { page: 'lesson', at: 'lesson-prog', title: 'Tiến trình phần học', text: 'Chỗ này cho biết bạn đang ở câu nào. Mỗi màn là một câu. Trên điện thoại, bấm vào để chọn câu khác.', mood: 'think', on: true },
     { page: 'lesson', at: 'lesson-nav', title: 'Danh sách bài học và phần', text: 'Bấm vào đây để chuyển phần. Nên đúng từ {pct}% rồi hãy sang phần sau.', mood: 'ok', on: true },
     { page: 'lesson', at: 'lesson-notes', title: 'Sổ tay của bài học', text: 'Từ mới, ngữ pháp và câu sai của bài này đều nằm ở đây để bạn ôn lại.', mood: 'ok', on: true },
     { page: 'lesson', at: 'ask-mentor', title: 'Mới: Hỏi Mentor câu này', text: 'Đọc giải thích mà vẫn chưa hiểu thì bấm nút này. App gửi Mentor câu bạn đang làm và đáp án bạn chọn.', mood: 'combo', on: true },
@@ -1022,8 +1014,8 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     { page: 'titles', at: 'titles-wear', title: 'Danh hiệu đang đeo', text: 'Danh hiệu bạn chọn sẽ hiện cạnh tên ở Hồ sơ và Trang chủ. Muốn đổi, bạn bấm vào một danh hiệu đã đạt.', mood: 'win', on: true },
     { page: 'titles', at: 'titles-grid', title: 'Mở thêm danh hiệu', text: 'Mỗi thẻ ghi cách mở danh hiệu và bạn còn thiếu bao nhiêu.', mood: 'combo', on: true },
     { page: 'mentor', at: 'mq-status', title: 'Gói Mentor của bạn', text: 'Ở đầu trang, bạn xem được gói Mentor của mình còn bao nhiêu ngày. Khi cần thêm, bạn bấm Mua thêm.', mood: 'hi', on: true },
-    { page: 'mentor', at: 'mq-rooms', title: 'Phòng Mentor lúc này', text: 'Mỗi thẻ là một phòng, ghi Mentor nào đang trực và phải chờ khoảng bao lâu. Xếp hàng xong bạn cứ học tiếp, tới lượt app sẽ gọi.', mood: 'think', on: true },
-    { page: 'mentor', at: 'mq-main', title: 'Ghi câu hỏi rồi xếp hàng', text: 'Chọn phòng rồi bấm Xếp hàng, tới lượt app đổ chuông gọi bạn. Chưa có Mentor trực thì bấm Nhắn câu hỏi.', mood: 'think', on: true },
+    { page: 'mentor', at: 'mq-rooms', title: 'Phòng Mentor lúc này', text: 'Mỗi thẻ là một phòng, ghi tên Mentor và phải chờ khoảng bao lâu. Xếp hàng xong bạn cứ học tiếp, tới lượt app sẽ gọi.', mood: 'think', on: true },
+    { page: 'mentor', at: 'mq-main', title: 'Ghi câu hỏi rồi xếp hàng', text: 'Chọn phòng rồi bấm Xếp hàng, tới lượt app đổ chuông gọi bạn. Chưa có phòng nào mở thì bấm Nhắn câu hỏi.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-dev', title: 'Cho phép mic, camera trước', text: 'Bấm Cho phép để app dùng mic, camera và báo khi tới lượt. Có dấu tích xanh là được.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-asks', title: 'Câu hỏi và câu trả lời', text: 'Câu hỏi, câu trả lời và các lượt gọi video đều ở đây. Đọc mà còn vướng thì bấm Hỏi thêm.', mood: 'ok', on: true }
   ];
@@ -1063,7 +1055,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     { id: 'part:notice', name: 'Phần Noticing', text: 'Đọc ví dụ và thử tự đoán quy tắc trước. Đoán sai cũng không sao.', on: true },
     { id: 'part:grammar', name: 'Phần Grammar', text: 'Xem bảng ngữ pháp rồi làm bài áp dụng ngay.', on: true },
     { id: 'part:practice', name: 'Phần Practice', text: 'Bạn dùng lại những gì vừa học để làm bài. Quên chỗ nào thì mở sổ ở góc trên xem lại.', on: true },
-    { id: 'part:minitest', name: 'Phần Mini-test', text: 'Vài câu ngắn để xem bạn đang nhớ tới đâu. Làm sai cũng không mất tim.', on: true },
+    { id: 'part:minitest', name: 'Phần Mini-test', text: 'Vài câu ngắn để xem bạn đang nhớ tới đâu. Câu nào sai, bạn làm lại được sau.', on: true },
     { id: 'part:pron', name: 'Phần Pronunciation', text: 'Nghe mẫu rồi đọc to theo. Chú ý âm cuối và trọng âm.', on: true },
     { id: 'part:homework', name: 'Phần Bài về nhà', text: 'Đây là bài để bạn tự làm sau bài học. Bạn có thể làm từng câu, app nhớ chỗ bạn đang dở.', on: true },
     { id: 'part:exam', name: 'Phần luyện dạng đề', text: 'Phần này nói về dạng đề thi thật: cách làm trước, câu luyện sau. Làm xong, bạn đọc kỹ lời giải.', on: true },

@@ -44,7 +44,7 @@ const TXT = 'I think technology has made our daily lives better because we can t
     /* Học viên mẫu: Tả tranh, Luyện tập, đề Tổng hợp, máy không có micro */
     const [q, er2, c2] = await open(w, h, 'demo', false);
     await q.goto(BASE + 'index.html'); await q.waitForFunction(() => window.App && App.sessionsThen); await q.evaluate(() => new Promise((r) => App.sessionsThen(r)));
-    await q.evaluate(() => { const st = App.store.get(); st.unlockAll = true; const S = App.sessionsOf('toeic-450')[1]; const pi = 4, gi = S.parts[pi].pages.findIndex((x) => x.kind === 'pic'); App.store.lesson(S.id).parts = { [pi]: { qi: gi, res: {}, hearts: 5, streak: 0, best: 0, xp: 0 } }; App.store.save(); location.hash = '#/khoa-hoc/toeic-450/buoi-2/phan-5'; });
+    await q.evaluate(() => { const st = App.store.get(); st.unlockAll = true; const S = App.sessionsOf('toeic-450')[1]; const pi = 4, gi = S.parts[pi].pages.findIndex((x) => x.kind === 'pic'); App.store.lesson(S.id).parts = { [pi]: { qi: gi, res: {}, streak: 0, best: 0, xp: 0 } }; App.store.save(); location.hash = '#/khoa-hoc/toeic-450/buoi-2/phan-5'; });
     await q.waitForSelector('.qx-pics'); await q.click('[data-sn=open]'); await q.fill('#sn-t', TXT); ok(!(await q.isDisabled('[data-act=check]')), N + 'Tả tranh: soạn được, chỉ viết cũng xem được bài mẫu');
     await q.click('[data-qa=rrec]'); await q.waitForSelector('[data-qxclk]'); if (await q.$('#sn-t')) await q.click('[data-qa=rrec]');
     ok(await q.$('.sn-run .sn-read'), N + 'Tả tranh: đang nói vẫn thấy bài soạn');
