@@ -311,6 +311,7 @@
     { id: 'combo', name: 'Chấm, chữa đề thi thử 1-1 (10 bài)', price: 2000000, months: 0, sub: 'Mentor chấm và chữa trọn đề Viết, Nói cùng bạn' }
   ];
   /* Hạn dùng ngày Mentor (tháng, sửa trong admin › Khung giờ & phòng Mentor: validMonths) */
+  A.mentorEnd = addM; /* hạn Mentor tính tháng lịch, như thẻ Mentor ở Hồ sơ */
   Object.defineProperty(A, 'MENTOR_VALID', { get: () => Math.max(1, +(A.MENTOR_ROOM || {}).validMonths || 6), configurable: true });
   /* Giờ Mentor nhận gọi video, viết thành câu (trợ lý bé, popup giải thích gói); đang tắt thì trống */
   A.mentorHours = () => { const R = A.MENTOR_ROOM || {}, L = (R.slots || []).filter((s) => s.on !== false).map((s) => s.from + ' đến ' + s.to), D = R.days || []; return R.on === false || !L.length ? '' : L.join(' và ') + (D.length >= 7 ? ' mỗi ngày' : ', ' + D.map((d) => (d ? 'Thứ ' + (d + 1) : 'Chủ nhật')).join(', ')); };
@@ -318,12 +319,13 @@
   A.mentorGift = (x) => !!(x && (x.gift || (!x.price && /^(Buổi|Ngày) Mentor định hướng/.test(x.name || ''))));
   A.mentor = () => {
     const st = store.get();
-    /* Mentor mẫu chỉ có khi bật Tài khoản mẫu và tài khoản mẫu có VSTEP (demo chọn "chưa mua khóa" thì như tài khoản mới); tắt thì gỡ phần mẫu, giữ phần học viên tự mua */
-    const demo = A.rule('demoAccount') !== false && !!(A.demoOwn && A.demoOwn().includes('VSTEP')); /* Mentor mẫu đi cùng bộ VSTEP (demo.js) */
-    if (!st.mentor) { st.mentor = demo ? { buys: [{ name: 'Mentor 5 ngày', n: 5, at: +d0(Date.now() - 40 * DAY), price: (A.mentorPk('md:5') || {}).price || 0, demo: 1 }], used: 3, usedDemo: 3 } : { buys: [], used: 0 }; store.save(); }
+    /* Mentor mẫu theo cột Mua thêm của khung chọn demo (A.demoAdd, auth.js): day = 5 ngày chưa dùng, week = 1 tuần, month = 1 tháng. Tắt Tài khoản mẫu, bỏ chọn thì gỡ phần mẫu, giữ phần học viên tự mua */
+    const mt = A.rule('demoAccount') !== false && A.demoAdd ? A.demoAdd().mt : [], mNgay = mt.includes('day'), mTuan = mt.includes('week'), mThang = mt.includes('month'), mHan = mTuan || mThang, gia = (id) => (A.mentorPk(id) || {}).price || 0;
+    if (!st.mentor) { st.mentor = mNgay ? { buys: [{ name: 'Mentor 5 ngày', n: 5, at: +d0(Date.now() - 40 * DAY), price: gia('md:5'), demo: 1 }], used: 0 } : { buys: [], used: 0 }; store.save(); }
     if (!st.mentor.v2) { st.mentor.v2 = 1; (st.mentor.buys || []).forEach((x) => { if (x.name === 'Combo Mentor 5 buổi' && x.price === 540000 && st.mentor.usedDemo == null) { x.demo = 1; st.mentor.usedDemo = Math.min(3, st.mentor.used || 0); } }); if (st.mentor.unl && st.mentor.unl.name === 'Mentor không giới hạn 1 tháng' && st.mentor.unl.price === 500000) st.mentor.unl.demo = 1; store.save(); }
-    if (demo && !st.mentor.unl && !st.mentor.unlSeeded) { st.mentor.unl = { name: 'Mentor 1 tháng', at: +d0(Date.now() - 14 * DAY), months: 1, price: (A.mentorPk('mm:1') || {}).price || 0, demo: 1 }; st.mentor.unlSeeded = 1; store.save(); }
-    if (!demo && ((st.mentor.buys || []).some((x) => x.demo) || (st.mentor.unl && st.mentor.unl.demo))) { st.mentor.buys = st.mentor.buys.filter((x) => !x.demo); st.mentor.used = Math.max(0, (st.mentor.used || 0) - (st.mentor.usedDemo || 0)); st.mentor.usedDemo = 0; if (st.mentor.unl && st.mentor.unl.demo) st.mentor.unl = null; store.save(); }
+    if (mHan && !st.mentor.unl && !st.mentor.unlSeeded) { st.mentor.unl = { name: mThang && mTuan ? A.mentorGoi({ days: 7, months: 1 }) : (A.mentorPk(mThang ? 'mm:1' : 'mw:1') || {}).name || 'Mentor', at: +d0(Date.now() - (mThang ? 14 : 2) * DAY), months: mThang ? 1 : 0, days: mTuan ? 7 : 0, price: (mThang ? gia('mm:1') : 0) + (mTuan ? gia('mw:1') : 0), tuan: mThang && mTuan ? gia('mw:1') : 0, demo: 1 }; st.mentor.unlSeeded = 1; store.save(); }
+    if (!mNgay && (st.mentor.buys || []).some((x) => x.demo)) { st.mentor.buys = st.mentor.buys.filter((x) => !x.demo); st.mentor.used = Math.max(0, (st.mentor.used || 0) - (st.mentor.usedDemo || 0)); st.mentor.usedDemo = 0; store.save(); }
+    if (!mHan && st.mentor.unl && st.mentor.unl.demo) { st.mentor.unl = null; store.save(); }
     /* bonus: số buổi trung tâm cộng bù (ghi nhận sai sót ở admin › Điều hành buổi, src/js/mentorq.js) */
     const M = st.mentor, bonus = A.mq && A.mq.bonus ? A.mq.bonus() : 0, total = M.buys.reduce((t, x) => t + x.n, 0) + bonus, U = M.unl;
     /* Buổi Mentor dùng trong A.MENTOR_VALID tháng kể từ ngày mua (buổi quà Trọn bộ cũng vậy). Buổi đã học trừ vào lần mua cũ nhất trước,
@@ -541,7 +543,7 @@
       else { const ML = Object.values(A.MODULES), none = !ML.some((m) => A.modOwned(m.id)), all = ML.every((m) => modSel.has(m.id)), gm = A.giftMods();
         list = (A.appActive() ? '' : `<p class="sh-note">${UT('modShopNoCourse', 'Module chỉ dùng được khi bạn có khóa học còn hạn.')}</p>`) + (none && +A.MODULE_ALL > 0 ? A.modTipRow('__all', opt({ id: '__all', name: 'Cả ' + ML.length + ' module', sub: A.uiTx('modKeep'), price: +A.MODULE_ALL, was: ML.reduce((t, m) => t + m.price, 0) }, all, 'checkbox')) : '')
           + ML.map((m) => A.modTipRow(m.id, opt({ id: m.id, name: m.name, sub: A.modSub(m), price: m.price, owned: A.modOwned(m.id) }, modSel.has(m.id), 'checkbox'))).join('')
-          + `<p class="sh-note">${ML.every((m) => A.modOwned(m.id)) ? esc(A.uiTx('modAllOwned', { n: ML.length })) : `${gm ? `Bạn có <b>${gm} module quà tặng</b> của Trọn bộ nên module đầu tiên bạn chọn có giá 0đ. ` : ''}Khi mua từ 2 module, bạn được giảm ${Math.round((A.MODULE_OFF || 0) * 100)}% tổng${none && +A.MODULE_ALL > 0 ? `, cả ${ML.length} module ${A.money(+A.MODULE_ALL)}` : ''}.`}</p>${A.modRuleBox()}`; }
+          + `${ML.filter((m) => !A.modOwned(m.id)).length < 2 && !gm ? (A.modHetAll() ? `<p class="sh-note">${esc(A.uiTx('modAll', { n: ML.length }))}</p>` : '') : `<p class="sh-note">${gm ? `Bạn có <b>${gm} module quà tặng</b> của Trọn bộ nên module đầu tiên bạn chọn có giá 0đ. ` : ''}Khi mua từ 2 module, bạn được giảm ${Math.round((A.MODULE_OFF || 0) * 100)}% tổng${none && +A.MODULE_ALL > 0 ? `, cả ${ML.length} module ${A.money(+A.MODULE_ALL)}` : ''}.</p>`}${A.modRuleBox()}`; }
       /* Đang ở chặng cao nhất của kỳ thi thì không mời học lên nữa */
       const top = ((u) => { const ex = u && (A.findCourse(u.cid) || {}).exam, P = ex && A.pathOf ? A.pathOf(ex) : []; return !!P.length && (u.cids && u.cids.length ? u.cids : [u.cid]).includes(P[P.length - 1]); })(course());
       if (cur === 'app' && UN.length && A.url.goal && !top && A.canUp(((A.COURSES.find((c) => c.id === ((UN.find((u) => u.key === ccid) || UN[0]).cids || [])[0]) || {}).exam))) list += `<p class="sh-note">${UT('shopGoalUp', 'Bạn muốn học lên mức cao hơn?')} <a href="${A.url.goal(((A.COURSES.find((c) => c.id === ((UN.find((u) => u.key === ccid) || UN[0]).cids || [])[0]) || {}).exam))}">${UT('shopGoalLink', 'Tư vấn đạt mục tiêu')}</a></p>`; /* mua khóa mới đi qua trang chọn lộ trình (anh 22/12/2026) */
