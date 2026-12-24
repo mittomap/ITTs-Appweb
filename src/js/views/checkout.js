@@ -626,19 +626,19 @@
     const nowD = d0(Date.now());
     /* Đã trả của từng dòng = đúng số trên biên nhận: giảm module chỉ trừ vào module trả tiền, mã giới thiệu chia đều phần còn lại, dòng cuối nhận số lẻ */
     const paidOf = (o) => { const M = o.lines.reduce((t, x) => t + (x.k === 'mod' ? +x.price || 0 : 0), 0), P = o.lines.map((x) => (+x.price || 0) - (x.k === 'mod' && M ? (+x.price || 0) / M * (+o.modOff || 0) : 0)), T = P.reduce((t, x) => t + x, 0), out = P.map((x) => (T ? Math.round(x * o.total / T) : 0)), k = P.reduce((m, x, i) => (x > 0 ? i : m), 0); out[k] += o.total - out.reduce((t, x) => t + x, 0); return out; };
-    const state = (end) => !end ? ['t-grn', 'Đã mở'] : end < nowD ? ['t-red', 'Hết hạn'] : (end - nowD) / DAY <= 30 ? ['t-amb', 'Sắp hết hạn'] : ['t-grn', 'Đang dùng'];
+    const state = (end, gan) => !end ? ['t-grn', 'Đã mở'] : end < nowD ? ['t-red', 'Hết hạn'] : (end - nowD) / DAY <= (gan || 30) /* Mentor bán theo tuần, tháng: báo trước 7 ngày, kẻo vừa mua đã ghi sắp hết hạn */ ? ['t-amb', 'Sắp hết hạn'] : ['t-grn', 'Đang dùng'];
     const rows = [];
     O.forEach((o) => ((PD) => o.lines.forEach((x, i) => {
       const it = x.k === 'app' && a.items.find((y) => y.cid === x.cid);
       const end = it ? it.end : x.endAt ? new Date(x.endAt) : null;
       const paid = PD[i];
-      rows.push({ at: o.at, what: x.k === 'app' ? (x.bundle ? x.course : 'Khóa ' + x.course) : x.name, pkg: x.k === 'app' ? x.name + (x.renew ? ' · gia hạn' : '') : x.sub || '', paid, code: o.promo, end, wait: it && it.wait ? A.endTx(it) : '', st: it && it.wait ? ['t-grn', 'Đang dùng'] : state(end), id: o.id, pay: o.pay, span: i === 0 ? o.lines.length : 0, total: o.total, n: o.lines.length });
+      rows.push({ at: o.at, what: x.k === 'app' ? (x.bundle ? x.course : 'Khóa ' + x.course) : x.name, pkg: x.k === 'app' ? x.name + (x.renew ? ' · gia hạn' : '') : x.sub || '', paid, code: o.promo, end, wait: it && it.wait ? A.endTx(it) : '', st: it && it.wait ? ['t-grn', 'Đang dùng'] : state(end, /^mentor/.test(x.k) ? 7 : 0), id: o.id, pay: o.pay, span: i === 0 ? o.lines.length : 0, total: o.total, n: o.lines.length });
     }))(paidOf(o)));
     const goiRoi = new Set(); /* gói tháng mở nhiều chặng: một dòng, không lặp từng chặng */
     a.items.forEach((x) => { const gk = (y) => (A.monthsOn() && y.bundle ? A.packKey(y.bundle) + '|' + (+y.at) + '|' + y.months : ''), goi = gk(x); if (goi && goiRoi.has(goi)) return; if (goi) goiRoi.add(goi); if (!O.some((o) => o.lines.some((l) => l.cid === x.cid || (l.cids || []).includes(x.cid)))) rows.push({ at: x.at, what: goi ? A.packTitle(x.bundle) : A.courseName(A.findCourse(x.cid) || x), pkg: (A.monthsOn() ? '' : x.bundle ? 'Trọn bộ ' : 'Khóa lẻ ') + x.months + ' tháng' + (x.ext ? ' · gia hạn ' + x.ext + ' tháng' : ''), paid: goi ? a.items.reduce((t, y) => t + (gk(y) === goi ? +y.price || 0 : 0), 0) : x.price, code: '', end: x.end, wait: x.wait ? A.endTx(x) : '', st: x.wait ? ['t-grn', 'Đang dùng'] : state(x.end), id: '', sample: true }); });
     /* Mentor của tài khoản mẫu không đi qua đơn: thêm dòng để khớp thẻ Mentor phía trên */
-    { const M = A.mentor(), U = M.unl, mau = (x, end) => rows.push({ at: x.at, what: x.name, pkg: '', paid: +x.price || 0, code: '', end, wait: '', st: state(end), id: '', sample: true });
-      M.buys.filter((x) => x.demo).forEach((x) => mau(x, addM(x.at, A.MENTOR_VALID))); if (U && U.demo) mau(U, M.uEnd); }
+    { const M = A.mentor(), U = M.unl, mau = (x, end, ten, gia) => rows.push({ at: x.at, what: ten || x.name, pkg: '', paid: gia == null ? +x.price || 0 : gia, code: '', end, wait: '', st: state(end, 7), id: '', sample: true });
+      M.buys.filter((x) => x.demo).forEach((x) => mau(x, A.mentorEnd(x.at, A.MENTOR_VALID))); if (U && U.demo) { const hai = U.tuan && U.months ? U.tuan : 0 /* tuần và tháng: hai lần mua nối tiếp */; mau(U, hai ? A.mentorEnd(U.at, 1) : M.uEnd, hai ? A.mentorPk('mm:1').name : '', hai ? U.price - hai : null); if (hai) mau(U, M.uEnd, A.mentorPk('mw:1').name, hai); } }
     rows.sort((p, q) => q.at - p.at);
     /* Chia trang theo đơn (đơn nhiều mục là một nhóm dòng gộp ô ngày mua), không cắt đôi một đơn */
     const G = []; rows.forEach((r) => { if (r.span || !r.id || !G.length) G.push([r]); else G[G.length - 1].push(r); });

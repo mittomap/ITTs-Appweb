@@ -311,6 +311,7 @@
     { id: 'combo', name: 'Chấm, chữa đề thi thử 1-1 (10 bài)', price: 2000000, months: 0, sub: 'Mentor chấm và chữa trọn đề Viết, Nói cùng bạn' }
   ];
   /* Hạn dùng ngày Mentor (tháng, sửa trong admin › Khung giờ & phòng Mentor: validMonths) */
+  A.mentorEnd = addM; /* hạn Mentor tính tháng lịch, như thẻ Mentor ở Hồ sơ */
   Object.defineProperty(A, 'MENTOR_VALID', { get: () => Math.max(1, +(A.MENTOR_ROOM || {}).validMonths || 6), configurable: true });
   /* Giờ Mentor nhận gọi video, viết thành câu (trợ lý bé, popup giải thích gói); đang tắt thì trống */
   A.mentorHours = () => { const R = A.MENTOR_ROOM || {}, L = (R.slots || []).filter((s) => s.on !== false).map((s) => s.from + ' đến ' + s.to), D = R.days || []; return R.on === false || !L.length ? '' : L.join(' và ') + (D.length >= 7 ? ' mỗi ngày' : ', ' + D.map((d) => (d ? 'Thứ ' + (d + 1) : 'Chủ nhật')).join(', ')); };
@@ -318,11 +319,11 @@
   A.mentorGift = (x) => !!(x && (x.gift || (!x.price && /^(Buổi|Ngày) Mentor định hướng/.test(x.name || ''))));
   A.mentor = () => {
     const st = store.get();
-    /* Mentor mẫu theo cột Mua thêm của khung chọn demo (A.demoAdd, auth.js): day = 5 ngày đã dùng 3, week = 1 tuần, month = 1 tháng. Tắt Tài khoản mẫu, bỏ chọn thì gỡ phần mẫu, giữ phần học viên tự mua */
+    /* Mentor mẫu theo cột Mua thêm của khung chọn demo (A.demoAdd, auth.js): day = 5 ngày chưa dùng, week = 1 tuần, month = 1 tháng. Tắt Tài khoản mẫu, bỏ chọn thì gỡ phần mẫu, giữ phần học viên tự mua */
     const mt = A.rule('demoAccount') !== false && A.demoAdd ? A.demoAdd().mt : [], mNgay = mt.includes('day'), mTuan = mt.includes('week'), mThang = mt.includes('month'), mHan = mTuan || mThang, gia = (id) => (A.mentorPk(id) || {}).price || 0;
-    if (!st.mentor) { st.mentor = mNgay ? { buys: [{ name: 'Mentor 5 ngày', n: 5, at: +d0(Date.now() - 40 * DAY), price: gia('md:5'), demo: 1 }], used: 3, usedDemo: 3 } : { buys: [], used: 0 }; store.save(); }
+    if (!st.mentor) { st.mentor = mNgay ? { buys: [{ name: 'Mentor 5 ngày', n: 5, at: +d0(Date.now() - 40 * DAY), price: gia('md:5'), demo: 1 }], used: 0 } : { buys: [], used: 0 }; store.save(); }
     if (!st.mentor.v2) { st.mentor.v2 = 1; (st.mentor.buys || []).forEach((x) => { if (x.name === 'Combo Mentor 5 buổi' && x.price === 540000 && st.mentor.usedDemo == null) { x.demo = 1; st.mentor.usedDemo = Math.min(3, st.mentor.used || 0); } }); if (st.mentor.unl && st.mentor.unl.name === 'Mentor không giới hạn 1 tháng' && st.mentor.unl.price === 500000) st.mentor.unl.demo = 1; store.save(); }
-    if (mHan && !st.mentor.unl && !st.mentor.unlSeeded) { st.mentor.unl = { name: mThang && mTuan ? 'Mentor 1 tuần, 1 tháng' : mThang ? 'Mentor 1 tháng' : 'Mentor 1 tuần', at: +d0(Date.now() - (mThang ? 14 : 2) * DAY), months: mThang ? 1 : 0, days: mTuan ? 7 : 0, price: (mThang ? gia('mm:1') : 0) + (mTuan ? gia('mw:1') : 0), demo: 1 }; st.mentor.unlSeeded = 1; store.save(); }
+    if (mHan && !st.mentor.unl && !st.mentor.unlSeeded) { st.mentor.unl = { name: mThang && mTuan ? A.mentorGoi({ days: 7, months: 1 }) : (A.mentorPk(mThang ? 'mm:1' : 'mw:1') || {}).name || 'Mentor', at: +d0(Date.now() - (mThang ? 14 : 2) * DAY), months: mThang ? 1 : 0, days: mTuan ? 7 : 0, price: (mThang ? gia('mm:1') : 0) + (mTuan ? gia('mw:1') : 0), tuan: mThang && mTuan ? gia('mw:1') : 0, demo: 1 }; st.mentor.unlSeeded = 1; store.save(); }
     if (!mNgay && (st.mentor.buys || []).some((x) => x.demo)) { st.mentor.buys = st.mentor.buys.filter((x) => !x.demo); st.mentor.used = Math.max(0, (st.mentor.used || 0) - (st.mentor.usedDemo || 0)); st.mentor.usedDemo = 0; store.save(); }
     if (!mHan && st.mentor.unl && st.mentor.unl.demo) { st.mentor.unl = null; store.save(); }
     /* bonus: số buổi trung tâm cộng bù (ghi nhận sai sót ở admin › Điều hành buổi, src/js/mentorq.js) */
