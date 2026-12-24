@@ -5274,7 +5274,7 @@ html:has(.gl-odds) .tutor-bubble,html:has(.gl-res:not(.wait)) .tutor-bubble,html
 @media (prefers-reduced-motion:reduce){.kh-c{transition:none}}
 /* Cân màu thẻ khóa (anh 24/12/2026: "màu sắc của các block khóa học bên dưới làm mờ nhạt các phần khác"): thẻ mục tiêu ở trang Khóa học và khối đầu trang khóa.
    Nền gần trắng, màu kỳ thi chỉ còn ở nhãn tên, quầng nhạt và họa tiết quanh bé; khối chặng nền trắng; màu đậm chỉ dành cho nút Học tiếp. Bố cục, thành phần giữ nguyên */
-.hz-g{--tm:var(--ex,var(--ac));background:radial-gradient(420px 260px at 96% 0%,color-mix(in srgb,var(--tm) 13%,transparent) 0%,transparent 75%),color-mix(in srgb,var(--tm) 3%,var(--card));box-shadow:0 1px 0 var(--line2),0 0 0 1px var(--line)}
+.hz-g,.hz-c{--tm:var(--ex,var(--ac));background:radial-gradient(420px 260px at 96% 0%,color-mix(in srgb,var(--tm) 13%,transparent) 0%,transparent 75%),color-mix(in srgb,var(--tm) 3%,var(--card));box-shadow:0 1px 0 var(--line2),0 0 0 1px var(--line)}
 .ex-on{--exa:13%}
 .ex-on .hz-g{background:radial-gradient(420px 260px at 96% 0%,color-mix(in srgb,var(--ex) 13%,transparent) 0%,transparent 75%),color-mix(in srgb,var(--ex) 3%,var(--card))}
 .g-own1 .g-own-info{background:var(--card)}.ex-on .g-own-info{background:color-mix(in srgb,var(--ex) 2.5%,var(--card))}
@@ -5290,7 +5290,7 @@ html:has(.gl-odds) .tutor-bubble,html:has(.gl-res:not(.wait)) .tutor-bubble,html
 .hz-g .hz-stair li.on b{color:var(--ink)}
 /* điện thoại, từ 5 bậc (TOEIC từ 250): ô hẹp, chỉ ghi mức tới, không cắt chữ */
 @media (max-width:759px){.hz-stair:has(li:nth-child(5)) .hz-tu{display:none}
-  .hz-g,.ex-on .hz-g{background:radial-gradient(300px 190px at 100% 0%,color-mix(in srgb,var(--tm) 19%,transparent) 0%,transparent 78%),color-mix(in srgb,var(--tm) 4%,var(--card))}
+  .hz-g,.hz-c,.ex-on .hz-g{background:radial-gradient(300px 190px at 100% 0%,color-mix(in srgb,var(--tm) 19%,transparent) 0%,transparent 78%),color-mix(in srgb,var(--tm) 4%,var(--card))}
   .ex-on .hz-g::after{content:"";position:absolute;z-index:-1;top:0;right:0;width:104px;height:88px;background-image:var(--exm);background-size:var(--exs);-webkit-mask-image:radial-gradient(circle at 100% 0%,#000 35%,transparent 80%);mask-image:radial-gradient(circle at 100% 0%,#000 35%,transparent 80%);pointer-events:none}}
 @media (max-width:359px){.hz-stair:has(li:nth-child(4)) .hz-tu{display:none}}
 @media (max-width:380px){.gm-row .f-open-g,.gt-strip-g{grid-template-columns:minmax(0,1fr)}}
