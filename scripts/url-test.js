@@ -1,7 +1,7 @@
 /* Kiểm tra sơ đồ URL: mỗi link mới mở đúng trang (không lỗi JS, không "Không tìm thấy"), link cũ tự chuyển sang link mới,
    tiêu đề tab đổi theo trang, nút quay lại của trình duyệt, URL theo phần đang học, và URL trang quản trị.
    Chạy: python3 scripts/may-chu.py (ở thư mục gốc), rồi node scripts/url-test.js  (cần Playwright) */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const BASE = process.env.BASE || 'http://localhost:8765/';
 const NEW = ['#/', '#/lo-trinh', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b2', '#/khoa-hoc/vstep-b1/buoi-1', '#/khoa-hoc/vstep-b1/buoi-1/phan-1',
   '#/luyen-tap', '#/luyen-tap/doc/de-1', '#/luyen-tap/nghe/de-4/khong-bam-gio', '#/luyen-tap/viet/de-1', '#/luyen-tap/noi/de-1', '#/luyen-tap/luyen-nhanh', '#/luyen-tap/dang-cau/suy-luan',

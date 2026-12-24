@@ -4,7 +4,7 @@
      python3 scripts/may-chu.py &  node scripts/nhom-viec-test.js [loại]      (~1 phút; smoke-test tự gọi). Không gọi máy chủ thật.
      GHI=/tmp/thu-muc: ghi chữ từng màn ra file để đọc lại khi audit.
    Đổi một nhóm: thêm chữ cũ vào NHOM[..].cu, chạy bài này, màn nào còn chữ cũ thì nó kêu tên màn. */
-const { chromium } = require('playwright'), fs = require('fs'), C = require('./dong-bo-chung.js');
+const { chromium } = require('./chu-thuong.js'), fs = require('fs'), C = require('./dong-bo-chung.js');
 const O = (process.env.BASE || 'http://localhost:8765/index.html').replace(/index\.html.*$/, ''), ONLY = process.argv[2], GHI = process.env.GHI, DAY = 864e5;
 const VA = ['vstep-a2', 'vstep-b1', 'vstep-b2', 'aptis-a2', 'aptis-b1', 'aptis-b2'], TO = ['toeic-450', 'toeic-550', 'toeic-650', 'toeic-750'];
 const goi = (ids, ago, m = 6) => ids.map((cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months: m, bundle: cid.split('-')[0].toUpperCase(), price: 1, paid: 1 }));

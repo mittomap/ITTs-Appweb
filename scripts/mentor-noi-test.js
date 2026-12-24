@@ -2,7 +2,7 @@
    học viên xếp hàng giữa mấy học viên mẫu trong khi Mentor thật thấy hàng chờ 0, vì app tưởng máy chủ chưa có thì lặng lẽ chạy bản demo.
    Máy chủ giả = các file .gs thật (may-chu-gia.js) + độ trễ, mất mạng do bài kiểm đặt. Chạy: python3 scripts/may-chu.py & node scripts/mentor-noi-test.js (~40 giây)
    Biến môi trường: ORIGIN, SHOT=thư mục lưu ảnh. */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const O = process.env.ORIGIN || 'http://localhost:8765/', SHOT = process.env.SHOT || '', KEY = 'mentor-12345';
 /* Giờ cố định 10:00 sáng giờ Việt Nam như mentor-e2e.js: chạy sát nửa đêm thì hết giờ trực, máy chủ không nhận xếp hàng (CI 23:57 ngày 23/12/2026) */
 const SHIFT = (() => { const [h, m] = (process.env.CLOCK || '10:00').split(':').map(Number); return (h * 60 + m) * 60e3 - ((Date.now() + 7 * 3600e3) % 864e5); })();

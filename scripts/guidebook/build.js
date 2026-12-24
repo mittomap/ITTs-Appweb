@@ -7,7 +7,7 @@
    Chạy ở thư mục gốc: python3 scripts/may-chu.py &  node scripts/guidebook/build.js
    Biến ONLY=ma-trang,ma-trang chỉ chụp lại vài trang (giữ ảnh các trang khác). */
 const fs = require('fs'), path = require('path'), { execSync } = require('child_process');
-const { chromium } = require('playwright');
+const { chromium } = require('../chu-thuong.js');
 const SHOTS = require('./shots.js');
 const ROOT = path.resolve(__dirname, '../..'), OUT = path.join(ROOT, 'huong-dan'), IMG = path.join(OUT, 'img');
 const DATA = path.join(ROOT, 'src/js/data/guidebook-shots.js');

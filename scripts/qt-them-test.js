@@ -2,7 +2,7 @@
    python3 scripts/may-chu.py &  node scripts/qt-them-test.js     (smoke-test.js tự gọi)
    Học viên (máy tính + điện thoại): làm sai, làm đúng, bàn phím, không tràn ngang, ghi âm có / không có micro.
    Trình soạn: thêm từng dạng, xóa / kéo mục mà đáp án đi theo, đặt số trên hình. Bài mẫu: TOEIC 450 Buổi 2, phần "Dạng mới". */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const BASE = process.env.BASE || 'http://localhost:8765/';
 let fail = 0; const ok = (c, n, x) => { if (!c) fail++; console.log((c ? 'ok   ' : 'FAIL ') + n + (c || x === undefined ? '' : '  ·  ' + JSON.stringify(x))); };
 /* Chấm số và nhập từ Excel (chạy ngay trong Node) */

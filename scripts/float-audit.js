@@ -3,7 +3,7 @@
    Dùng cho cả app và web giới thiệu. Xem quy trình ở docs/09-quy-trinh-audit-giao-dien.md. Ảnh lưu ở /tmp/fa. */
 // Chạy: node scripts/float-audit.js <tên> <guest|admin> <url> [url...]   (admin = bật Sửa trực tiếp của app)
 // Chụp 0.3s/1s/3s ở nhiều cỡ màn; dò phần nổi (fixed/sticky) chồng nhau, che nút/chữ lúc vừa tải, giữa trang, cuối trang.
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const [name, role, ...urls] = process.argv.slice(2);
 const VPS = [[375, 667], [390, 844], [1280, 720], [1440, 900], [1920, 1080]];
 const probe = () => {

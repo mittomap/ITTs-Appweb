@@ -1,6 +1,6 @@
 /* Cách bán (23/12/2026): giá tháng, chiến dịch ưu đãi, Mentor theo ngày / tuần / tháng, học 1-1, một học phí cho VSTEP và APTIS (GOAL.mPacks).
    Chạy: python3 scripts/may-chu.py & node scripts/ban-test.js   (~20 giây; smoke-test.js tự gọi). Đụng goal-calc.js, ban.js, data/ban.js, account.js (gói chung), checkout.js, afi.js thì chạy bài này. */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const B = process.env.BASE || 'http://localhost:8765/index.html', DAY = 864e5; let fail = 0;
 const ok = (c, t, x) => { if (!c) fail++; console.log((c ? 'ok   ' : 'LỖI  ') + t + (c || x === undefined ? '' : ' ' + JSON.stringify(x).slice(0, 400))); };
 const it = (cid, ago, months, bundle, o) => Object.assign({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months, price: 1, paid: 1 }, bundle ? { bundle } : {}, o);

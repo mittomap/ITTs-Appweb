@@ -1658,3 +1658,8 @@ Anh: "học APTIS, thì a vào 1 chỗ là xong, chặng chưa tới thì nó th
 
 - **Cấp khóa, ngày Mentor cho học viên (23/12/2026):** trước đây học 1-1 tặng 24 tháng app và 8 ngày Mentor nhưng admin không có chỗ cấp. Nay admin › Đơn chuyển khoản có ô cấp theo số điện thoại, xem tên và gói đang có trước khi cấp, ghi vào lịch sử mua của học viên. Chữ báo cho học viên sửa ở `settings.js` (`capGot`, `capApp`, `capMt`, `capLine`).
 - **Khóa hết hạn vẫn xem được bài đã nộp (23/12/2026):** trang Bài thầy giao giữ điểm, nhận xét; muốn nộp lại thì gia hạn.
+
+## Chữ xuống dòng đúng chỗ (24/12/2026)
+
+- `src/js/ngat-dong.js` theo dõi trang và dính các cụm không nên tách, nên chữ mới hay chữ sửa trong admin đều tự theo. Đo trước khi sửa: 932 chỗ rớt lẻ, gãy cụm, xuống sớm trên app, admin, Cổng Mentor; web 235 chỗ. Luật: docs/10 mục 60.
+- Sửa bố cục kèm theo: câu hỏi trình độ TOEIC ở Tư vấn trên điện thoại xếp 2 cột (trước 5 cột, mỗi ô 60px); khối Học 1-1 xuống một cột ở máy tính bảng; tên bài demo TOEIC nằm riêng một dòng; hàng chặng vừa một dòng trên máy 360px; câu phụ ở trang trống và đầu trang admin rộng hơn.

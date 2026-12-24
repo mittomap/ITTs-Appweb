@@ -1,7 +1,7 @@
 /* Ai thấy khối nào (docs/16-ai-thay-gi.md, src/js/loai-hv.js): mỗi loại học viên mở các trang chính và soát khối phải có, khối phải ẩn.
    Chạy: python3 scripts/may-chu.py & node scripts/loai-hv-test.js [loại]   (~30 giây; smoke-test.js tự gọi). Không gọi máy chủ thật.
    ANH=/tmp/thu-muc: chụp luôn ảnh từng trang. Thêm khối chỉ dành cho một loại học viên thì thêm vào bảng BANG của loai-hv.js và một dòng ở đây. */
-const { chromium } = require('playwright'), fs = require('fs');
+const { chromium } = require('./chu-thuong.js'), fs = require('fs');
 const B = process.env.BASE || 'http://localhost:8765/index.html', DAY = 864e5, ONLY = process.argv[2], ANH = process.env.ANH;
 const VA = ['vstep-a2', 'vstep-b1', 'vstep-b2', 'aptis-a2', 'aptis-b1', 'aptis-b2'], TO = ['toeic-450', 'toeic-550', 'toeic-650', 'toeic-750'];
 const goi = (ids, ago, m) => ids.map((cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months: m || 6, bundle: cid.split('-')[0].toUpperCase(), price: 1, paid: 1 }));

@@ -67,7 +67,7 @@
     if (TX.size) {
       const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement && n.parentElement.closest('script,style,textarea,#adm-drawer,.le-pop') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
       for (let n = w.nextNode(); n; n = w.nextNode()) {
-        const raw = n.nodeValue, t = raw.trim(); if (!t || DONE.get(n) === t) continue;
+        const raw = A.ngat.bo(n.nodeValue), t = raw.trim(); /* bỏ dấu cách dính (ngat-dong.js) trước khi so */ if (!t || DONE.get(n) === t) continue;
         const to = TX.get(t); if (to == null || to === t) continue;
         ORIG.set(n, t); DONE.set(n, to.trim()); n.nodeValue = raw.replace(t, to);
       }
@@ -254,9 +254,9 @@
     }
     if (!tn) { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) if (n.nodeValue.trim()) { tn = n; break; } }
     if (!tn) { el.classList.remove('tpk-picked'); A.toast('Chỗ này không có chữ để sửa. Bấm đúng vào chữ hoặc ảnh.'); return; }
-    const curT = tn.nodeValue.trim(), from = ORIG.get(tn) || curT;
+    const curT = A.ngat.bo(tn.nodeValue).trim(), from = ORIG.get(tn) || curT;
     /* Chữ để tìm nguồn: chữ gốc của nút chữ, rồi chữ của các khung bao ngoài (đoạn văn, thẻ) */
-    const texts = [from]; for (let e = tn.parentElement, i = 0; e && i < 4 && !/^(app|full)$/.test(e.id); e = e.parentElement, i++) { const x = (e.textContent || '').trim(); if (x && x.length <= 600 && !texts.includes(x)) texts.push(x); }
+    const texts = [from]; for (let e = tn.parentElement, i = 0; e && i < 4 && !/^(app|full)$/.test(e.id); e = e.parentElement, i++) { const x = A.ngat.bo(e.textContent).trim(); if (x && x.length <= 600 && !texts.includes(x)) texts.push(x); }
     const row = ((A.UI_EDITS || {}).text || []).find((r) => r && !r.attr && r.from === from);
     popup({ el, from, cur: curT, to: row && row.to, had: !!row, srcs: row ? [] : sources(texts) });
   }

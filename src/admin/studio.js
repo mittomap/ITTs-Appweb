@@ -995,7 +995,7 @@
     const tree = document.getElementById('st-tree'); if (tree) tree.innerHTML = findQ ? findHTML() : treeHTML();
     main.innerHTML = (EMBED ? `<div class="st-embedh"><nav class="st-crumb">${crumbs()}</nav><span id="st-status" class="st-status ${status}">${stTx()}</span><button type="button" class="st-ib" data-sa="undo" ${undo.length ? '' : 'disabled'} title="Hoàn tác" aria-label="Hoàn tác">${I.undo}</button></div>` : '') + (A.rpPin ? A.rpPin() : '') + mainHTML();
     main.scrollTop = y; if (A.rpMark) A.rpMark(main);
-    if (sessionStorage.getItem('itts-st-hw')) { const h = [...main.querySelectorAll('.st-card h3')].find((x) => /Bài thầy giao/.test(x.textContent)); if (h) { sessionStorage.removeItem('itts-st-hw'); setTimeout(() => { if (h.isConnected) main.scrollTop += h.getBoundingClientRect().top - main.getBoundingClientRect().top - 24; }, 60); } } /* từ Bài học viên nộp bấm link: tới thẳng thẻ */
+    if (sessionStorage.getItem('itts-st-hw')) { const h = [...main.querySelectorAll('.st-card h3')].find((x) => /Bài thầy giao/.test(A.ngat.bo(x.textContent))); if (h) { sessionStorage.removeItem('itts-st-hw'); setTimeout(() => { if (h.isConnected) main.scrollTop += h.getBoundingClientRect().top - main.getBoundingClientRect().top - 24; }, 60); } } /* từ Bài học viên nộp bấm link: tới thẳng thẻ */
     main.querySelectorAll('textarea.st-in').forEach((t) => { if (t.scrollHeight > t.clientHeight + 2) t.style.height = t.scrollHeight + 2 + 'px'; });
     document.title = titleNow() + ' · Soạn nội dung · The Tutors';
   }

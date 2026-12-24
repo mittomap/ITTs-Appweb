@@ -1,6 +1,6 @@
 /* Thao tác bấm ở màn học (anh gửi video 23/12/2026): bấm nhanh hai lần không nhảy qua câu, nút không chạy khỏi con trỏ, câu hỏi không nhảy khi chấm.
    Mỗi khóa lấy mỗi dạng câu một hoạt động. Chạy: python3 scripts/may-chu.py & node scripts/bam-test.js   (~1 phút; smoke-test.js tự gọi; ORIGIN đổi địa chỉ máy chủ) */
-const { chromium } = require('playwright'); const B = (process.env.ORIGIN || 'http://localhost:8765/').replace(/\/?$/, '/'), DAY = 864e5;
+const { chromium } = require('./chu-thuong.js'); const B = (process.env.ORIGIN || 'http://localhost:8765/').replace(/\/?$/, '/'), DAY = 864e5;
 const K = process.env.KHOA ? process.env.KHOA.split(',') : ['vstep-a2', 'vstep-b1', 'vstep-b2', 'aptis-a2', 'aptis-b1', 'aptis-b2', 'toeic-450'];
 let fail = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fail++; console.log('FAIL ' + m); } };
 (async () => {

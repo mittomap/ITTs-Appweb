@@ -3,7 +3,7 @@
    (vào, rời, đóng tab đều bắn sự kiện user-added / user-removed sang trang kia như Zoom thật). KHÔNG gọi máy chủ thật: mọi yêu cầu script.google.com bị chặn ở đây.
    Đi theo ma trận docs/11-ma-tran-buoi-mentor.md; mỗi bước so chữ, đồng hồ, chấm, nút của cả hai bên. Chạy: python3 scripts/may-chu.py & node scripts/mentor-e2e.js
    (smoke-test.js gọi file này). Biến môi trường: ORIGIN (mặc định http://localhost:8765/), SHOT=thư mục để lưu ảnh từng bước. */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const fs = require('fs'), vm = require('vm'), crypto = require('crypto'), path = require('path');
 const ORIGIN = process.env.ORIGIN || 'http://localhost:8765/', SHOT = process.env.SHOT || '';
 const KEY = 'test-key-123';

@@ -1,7 +1,7 @@
 /* Màn học (vòng chấm 2, 23/12/2026): Học tiếp về đúng chỗ dở, sang phần kế không hỏi lại và đổi địa chỉ, nối cặp chấm khi bấm Kiểm tra,
    đếm theo ô, nút Kiểm tra luôn trong màn, Luyện tập chọn rồi mới chấm, mất mạng tải lại vẫn còn bài.
    Chạy: python3 scripts/may-chu.py & node scripts/hoc-test.js   (~20 giây; smoke-test.js tự gọi; ORIGIN đổi địa chỉ máy chủ) */
-const { chromium } = require('playwright'); const B = (process.env.ORIGIN || 'http://localhost:8765/').replace(/\/?$/, '/'), DAY = 864e5;
+const { chromium } = require('./chu-thuong.js'); const B = (process.env.ORIGIN || 'http://localhost:8765/').replace(/\/?$/, '/'), DAY = 864e5;
 let fail = 0; const ok = (c, m) => { if (!c) fail++; console.log((c ? 'ok   ' : 'FAIL ') + m); };
 (async () => {
   const b = await chromium.launch();

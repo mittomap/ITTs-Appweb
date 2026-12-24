@@ -1,7 +1,7 @@
 /* Chuyện chạy đúng mà ngoài đời không ổn, bắt được khi đóng vai người dùng thật (docs/14). Mỗi bài giữ một chỗ đã sửa để không tái phát:
    chặng bắt đầu, mục tiêu sau khi mua, buổi chia theo giờ học, hạn học TOEIC, suất tài trợ mở ở máy khác, chế độ Đang bán thật, trang Sẵn sàng mở bán.
    Chạy: python3 scripts/may-chu.py & node scripts/van-hanh-test.js  (~30 giây; máy chủ giả, smoke-test.js tự gọi) */
-const { chromium } = require('playwright'), may = require('./may-chu-gia')();
+const { chromium } = require('./chu-thuong.js'), may = require('./may-chu-gia')();
 const O = process.env.ORIGIN || 'http://localhost:8765/', U = O + 'index.html';
 let fail = 0; const check = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') + m + (c || i === undefined ? '' : '  ·  ' + JSON.stringify(i))); if (!c) fail++; };
 

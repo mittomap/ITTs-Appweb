@@ -1,7 +1,7 @@
 /* Kiểm chấm từng phần (RULES.partial) và loại phần 'qt' trong Thi thử. ~50 giây.
    python3 scripts/may-chu.py &  node scripts/cham-diem-test.js     (smoke-test.js tự gọi)
    Công thức A.qt.points · buổi học (tim, XP, %, làm lại, tắt công tắc) · Luyện tập + sổ câu sai làm lại đúng dạng · đề APTIS B1 số 2 từ lúc thi tới xem lại · trình soạn. SHOT=<thư mục> để chụp ảnh. */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const BASE = process.env.BASE || 'http://localhost:8765/', SHOT = process.env.SHOT || '';
 let fail = 0; const ok = (c, n, x) => { if (!c) fail++; console.log((c ? 'ok   ' : 'FAIL ') + n + (c || x === undefined ? '' : '  ·  ' + JSON.stringify(x))); };
 const Q = require('../src/js/qt.js');

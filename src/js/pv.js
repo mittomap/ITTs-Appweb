@@ -30,7 +30,7 @@ window.ITTS_LINK = function (post) {
   document.addEventListener('click', function (e) {
     var t = e.target; if (!L.on || !t || !t.closest || !t.closest('#app') || t.closest('input, textarea, select, [contenteditable], #adm-fab, #adm-drawer, .adm-menu')) return;
     var texts = [], el = t;
-    for (var i = 0; el && el.id !== 'app' && i < 6; i++, el = el.parentElement) { var x = (el.textContent || '').trim(); if (x && x.length <= 400 && texts.indexOf(x) < 0) texts.push(x); }
+    for (var i = 0; el && el.id !== 'app' && i < 6; i++, el = el.parentElement) { var x = (el.textContent || '').replace(/\u00a0/g, ' ').trim(); if (x && x.length <= 400 && texts.indexOf(x) < 0) texts.push(x); }
     if (texts.length) post({ type: 'itts-pv-click', texts: texts });
   }, true);
   setInterval(function () {

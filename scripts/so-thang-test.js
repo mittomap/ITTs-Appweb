@@ -5,7 +5,7 @@
    - câu "vừa" nói đúng số tuần (số tuần lớn + tuần ôn); kéo khác số gợi ý thì câu đổi theo và có nút "Về N tháng"
    - không còn "tiết kiệm", giá gạch do mua dài
    Chạy: python3 scripts/may-chu.py (ở thư mục gốc), rồi node scripts/so-thang-test.js (smoke-test tự gọi) */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const BASE = process.env.BASE || 'http://localhost:8765/index.html';
 (async () => {
   const b = await chromium.launch(); let fail = 0, n = 0; const errs = [];

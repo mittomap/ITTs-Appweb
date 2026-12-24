@@ -1,7 +1,7 @@
 /* Trang khóa: mọi chặng của một kỳ thi trên một trang (src/js/views/khoa.js, cột danh sách bài trong views/lesson.js).
    Chặng đang học mở sẵn, chặng khác thu gọn; link của chặng nào mở đúng chặng đó; quyền vào bài không đổi. Máy tính và điện thoại.
    Chạy: python3 scripts/may-chu.py & node scripts/khoa-test.js   (~30 giây; smoke-test.js tự gọi). Không gọi máy chủ thật. */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const B = process.env.BASE || 'http://localhost:8765/index.html', DAY = 864e5;
 const VA = ['vstep-a2', 'vstep-b1', 'vstep-b2', 'aptis-a2', 'aptis-b1', 'aptis-b2'];
 const goi = (ids, ago, le) => ids.map((cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months: 6, bundle: le ? undefined : cid.split('-')[0].toUpperCase(), price: 1, paid: 1 }));

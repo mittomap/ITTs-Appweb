@@ -2,7 +2,7 @@
    Mở từng câu của mọi bài học, mọi khóa ngay trong trình duyệt: màn nào có từ 2 câu là trượt. Sau đó bấm thử như học viên ở bài đọc, bài nghe nhiều câu:
    chấm từng câu, thoát ra vào lại, làm lại câu sai, tiến độ cũ (trước 23/12) còn nguyên.
    Chạy: python3 scripts/may-chu.py & node scripts/mot-cau-test.js [mã khóa] (~2 phút) */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const B = (process.env.BASE || 'http://localhost:8765/') + 'dev.html#/', chi = process.argv[2];
 let bad = 0; const ok = (c, t, x) => { if (!c) { bad++; console.log('✗', t, x == null ? '' : JSON.stringify(x).slice(0, 400)); } else console.log('✓', t); };
 (async () => {
