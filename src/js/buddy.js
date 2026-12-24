@@ -32,10 +32,8 @@
     flat: `<path d="M23 38h10" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>`,
     frown: `<path d="M21 41c3-4 11-4 14 0" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>`,
     wobbly: `<path d="M19 41c3-3 5 1 9-2s6 1 9-1" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>`,
-    bawl: `<path d="M20 42c2-6 14-6 16 0z" fill="${INK}"/>`,
     cheeks: '<circle cx="13" cy="34" r="3" fill="#FF8FA3" opacity=".7"/><circle cx="43" cy="34" r="3" fill="#FF8FA3" opacity=".7"/>',
     sweat: '<path d="M46 13c-3 5-3 8 0 9 3-1 3-4 0-9z" fill="#4DABF7"/>',
-    tears: '<path d="M17 30c-1 5-2 9 0 13M39 30c1 5 2 9 0 13" fill="none" stroke="#4DABF7" stroke-width="2.4" stroke-linecap="round"/>',
     tearDrop: '<path d="M17 31c-2 3-2 5 0 6 2-1 2-3 0-6z" fill="#4DABF7"/>',
     anger: '<path d="M44 6v4M44 14v4M40 12h-4M52 12h-4" stroke="#C92A2A" stroke-width="2.4" stroke-linecap="round"/>',
     dots: `<g fill="${INK}" opacity=".55"><circle cx="45" cy="9" r="1.8"/><circle cx="50" cy="5" r="1.4"/><circle cx="53" cy="1.8" r="1"/></g>`,
@@ -44,22 +42,22 @@
     flame: '<path d="M48 4c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 2 2 2 0-2-1-4 0-6z" fill="#FF6B00"/>',
     medal: '<path d="M39 44l-3 10 4-2 3 3 1-9z" fill="#1D4ED8"/><circle cx="43" cy="44" r="5.5" fill="#FFD43B" stroke="#B26A00" stroke-width="1.2"/><path d="M43 41.5v5" stroke="#B26A00" stroke-width="1.4" stroke-linecap="round"/>'
   };
-  /* Biểu cảm theo tình huống: hi (chào), think (đang làm), ok (đúng), combo, sad (sai), cry (hết tim), win (hoàn thành) */
+  /* Biểu cảm theo tình huống: hi (chào), think (đang làm), ok (đúng), combo, sad (sai), win (hoàn thành) */
   const FACE = {
     cam: {
       hi: ['wink', 'bigSmile', 'cheeks'], think: ['eyesUp', 'oMouth', 'dots'], ok: ['eyesArc', 'tongue', 'cheeks'],
       combo: ['starEyes', 'bigSmile', 'flame', 'sparkle'], sad: ['eyesOpen', 'browsWorry', 'wobbly', 'sweat'],
-      cry: ['eyesClosedSad', 'tears', 'bawl'], win: ['shades', 'bigSmile', 'medal', 'sparkle']
+      win: ['shades', 'bigSmile', 'medal', 'sparkle']
     },
     dao: {
       hi: ['eyesArc', 'smile', 'cheeks', 'hearts'], think: ['eyesUp', 'smile', 'cheeks', 'dots'], ok: ['eyesArc', 'bigSmile', 'cheeks', 'hearts'],
       combo: ['heartEyes', 'bigSmile', 'cheeks', 'sparkle'], sad: ['eyesOpen', 'browsWorry', 'frown', 'cheeks', 'tearDrop'],
-      cry: ['eyesClosedSad', 'tears', 'wobbly', 'cheeks'], win: ['heartEyes', 'bigSmile', 'cheeks', 'medal']
+      win: ['heartEyes', 'bigSmile', 'cheeks', 'medal']
     },
     dau: {
       hi: ['eyesOpen', 'browUp', 'smirk'], think: ['halfEyes', 'browUp', 'flat', 'dots'], ok: ['eyesOpen', 'browUp', 'smirk', 'sparkle'],
       combo: ['starEyes', 'smirk', 'flame'], sad: ['eyesOpen', 'browsAngry', 'frown', 'anger'],
-      cry: ['eyesClosedSad', 'browsAngry', 'tears', 'wobbly', 'anger'], win: ['eyesArc', 'smirk', 'medal', 'sparkle']
+      win: ['eyesArc', 'smirk', 'medal', 'sparkle']
     }
   };
   const ALIAS = { happy: 'ok', neutral: 'think' };
@@ -77,7 +75,6 @@
         combo: ['Combo x{n}! Đang cháy, ai cản nổi!', 'Combo x{n}! Cam phải đeo kính râm vì bạn chói quá!'],
         no: ['Ối dồi ôi, trật lất!', 'Toang nhẹ rồi bạn ơi', 'Sai mà vẫn duyên ghê', 'Chưa đúng rồi, đọc giải thích nha', 'Câu này hơi khó, xem lại nhé'],
         tease: ['Học xong bài này thì crush mới thấy bạn tỏa sáng.', 'Không sao, Cam cũng từng sai… hôm qua.', 'Sai một lần cho nhớ, sai hai lần là Cam chọc đó.', 'Bình tĩnh, câu sau gỡ lại liền.', 'Ghi chú cái này vô, thi hay ra lắm đó.'],
-        cry: ['Hết sạch tim rồi! Cam khóc thành nước cam ép luôn. Bạn học tiếp là tim đầy lại nha.'],
         win: ['Bạn làm Cam tự hào muốn lăn tròn luôn!', 'Xuất sắc! Cam đeo kính râm ăn mừng cái đã.'],
         meh: ['Chưa đủ 90% đâu nha, làm lại phát nữa là ngon!'],
         write: ['Tay gõ nhanh hơn Cam lăn nữa!', 'Gõ chuẩn ghê, Cam nể!'],
@@ -100,7 +97,6 @@
         combo: ['Combo x{n}! Đào muốn xỉu vì bạn giỏi quá', 'Combo x{n}! Bạn là ngôi sao sáng nhất lớp luôn!'],
         no: ['Không sao đâu, mình cùng xem lại nha', 'Chưa đúng, đừng buồn nhé', 'Chưa đúng rồi, mình xem lý do nhé', 'Không sao, sai mới nhớ lâu nè', 'Làm lại lần nữa là nhớ, Đào tin bạn'],
         tease: ['Sai là để học, bạn đang làm rất tốt rồi.', 'Đọc lại giải thích nha, lần sau là nhớ liền.', 'Mỗi lỗi sai là một bước tiến đó bạn.', 'Hít thở sâu, mình làm câu tiếp nhé.', 'Đào vẫn tin bạn nhiều lắm.'],
-        cry: ['Hết tim rồi. Bạn cứ học tiếp, tim sẽ đầy lại nha.'],
         win: ['Bạn giỏi quá, Đào tặng bạn cả vườn hoa luôn!', 'Hoàn thành rồi nè, Đào tự hào về bạn lắm!'],
         meh: ['Mình gần tới rồi, làm lại một lần nữa là đạt nha.'],
         write: ['Chữ bạn gõ đẹp như hoa luôn!', 'Gõ đều tay ghê, giỏi quá!'],
@@ -123,7 +119,6 @@
         combo: ['Combo x{n}! Thôi được, Dâu công nhận bạn giỏi.', 'Combo x{n}! Ờ… cũng ra gì đó.'],
         no: ['Ôi drama, ôi trái tim mong manh', 'Sai nữa hả? Dâu xỉu ngang', 'Câu này mà cũng sai được luôn', 'Đọc đề bằng mắt hay bằng niềm tin vậy?', 'Chưa đúng. Đọc giải thích kỹ vô'],
         tease: ['Muốn crush để ý thì làm 10 điểm đi rồi nói.', 'Lần sau sai nữa là Dâu không thèm nói chuyện đâu.', 'Đọc giải thích cho kỹ vào, đừng lướt.', 'Học bài kiểu này thì thi rớt là cái chắc.', 'Ghi vô sổ đi, đừng để Dâu nhắc lần hai.'],
-        cry: ['Hết tim rồi đó, vừa lòng chưa? Học tiếp đi, tim đầy lại rồi thì làm cho đàng hoàng vào.'],
         win: ['Được lắm. Lần này Dâu công nhận, nhưng đừng có kiêu.', 'Xong rồi à? Cũng nhanh đó. Mai học tiếp.'],
         meh: ['Chưa tới 90% mà đòi qua bài hả? Làm lại!'],
         write: ['Gõ chuẩn ghê! Nhanh thêm chút nữa là Dâu phục luôn.', 'Đúng hết luôn! Giỏi đó, mai giữ phong độ nha.'],
@@ -184,7 +179,7 @@
   /* Chọn bé: dùng chung thanh chọn dạng viên (.sh-seg) của app. 'stage' = bản lớn trong khung chào ở Trang chủ */
   A.buddyChips = (mode) => `<div class="bd-row${mode === 'stage' ? ' bd-row-stage' : ''}">${mode === 'stage' ? '' : '<span class="muted">Bạn đồng hành</span>'}<div class="sh-seg bd-seg" role="radiogroup" aria-label="Chọn bạn đồng hành">${Object.keys(A.BUDDIES).map((id) => { const B = A.BUDDIES[id]; return `<button class="bd-chip" role="radio" data-buddy="${id}" aria-checked="${A.buddy() === id}" title="${A.esc(B.name + ': ' + B.desc)}" style="--bc:${B.color};--bt:${B.tint}">${A.buddyArt('hi', mode === 'stage' ? 34 : 24, id)}<span><b data-bname-of="${id}">${A.esc(A.bName(id))}</b><small>${B.style}</small></span></button>`; }).join('')}</div></div>`;
   /* Thẻ chọn đầy đủ, có câu ví dụ để hiểu phong cách */
-  A.buddyCards = () => `<div class="bd-cards">${Object.keys(A.BUDDIES).map((id) => { const B = A.BUDDIES[id], on = A.buddy() === id, ex = (k, m, label) => `<div class="bd-ex">${A.buddyArt(m, 30, id)}<div><small>${label}</small><span>${A.esc(A.lineText(k, 0, 5, id))}</span></div></div>`; return `<article class="bd-card${on ? ' on' : ''}" style="--bc:${B.color};--bt:${B.tint}" data-bcard="${id}"><div class="bd-top">${A.buddyArt('hi', 64, id)}<div><h3>${A.esc(A.bName(id))}</h3><span class="bd-tag">${B.style}</span></div></div><label class="bd-rename"><span>Đặt tên riêng</span><input data-brename="${id}" value="${A.esc((store.get().buddyNames || {})[id] || '')}" maxlength="16" placeholder="${B.name}" autocomplete="off"></label><p class="muted">${A.esc(B.desc)}</p>${ex('ok', 'ok', 'Khi bạn làm đúng')}${ex('no', 'sad', 'Khi bạn làm sai')}${ex('think', 'think', 'Khi đang làm bài')}<div class="bd-moods" aria-label="Bộ biểu cảm">${['hi', 'think', 'ok', 'ok', 'sad', 'cry', 'win'].map((m) => `<span title="${{ hi: 'Chào', think: 'Đang nghĩ', ok: 'Đúng', combo: 'Combo', sad: 'Sai', cry: 'Hết tim', win: 'Hoàn thành' }[m]}">${A.buddyArt(m, 34, id)}</span>`).join('')}</div><button class="btn btn-sm ${on ? 'b-g' : 'b-o'}" data-buddy="${id}">${on ? A.icon.check(16) + ' Đang đồng hành' : 'Chọn ' + A.esc(A.bName(id))}</button></article>`; }).join('')}</div>`;
+  A.buddyCards = () => `<div class="bd-cards">${Object.keys(A.BUDDIES).map((id) => { const B = A.BUDDIES[id], on = A.buddy() === id, ex = (k, m, label) => `<div class="bd-ex">${A.buddyArt(m, 30, id)}<div><small>${label}</small><span>${A.esc(A.lineText(k, 0, 5, id))}</span></div></div>`; return `<article class="bd-card${on ? ' on' : ''}" style="--bc:${B.color};--bt:${B.tint}" data-bcard="${id}"><div class="bd-top">${A.buddyArt('hi', 64, id)}<div><h3>${A.esc(A.bName(id))}</h3><span class="bd-tag">${B.style}</span></div></div><label class="bd-rename"><span>Đặt tên riêng</span><input data-brename="${id}" value="${A.esc((store.get().buddyNames || {})[id] || '')}" maxlength="16" placeholder="${B.name}" autocomplete="off"></label><p class="muted">${A.esc(B.desc)}</p>${ex('ok', 'ok', 'Khi bạn làm đúng')}${ex('no', 'sad', 'Khi bạn làm sai')}${ex('think', 'think', 'Khi đang làm bài')}<div class="bd-moods" aria-label="Bộ biểu cảm">${['hi', 'think', 'ok', 'ok', 'sad', 'win'].map((m) => `<span title="${{ hi: 'Chào', think: 'Đang nghĩ', ok: 'Đúng', combo: 'Combo', sad: 'Sai', win: 'Hoàn thành' }[m]}">${A.buddyArt(m, 34, id)}</span>`).join('')}</div><button class="btn btn-sm ${on ? 'b-g' : 'b-o'}" data-buddy="${id}">${on ? A.icon.check(16) + ' Đang đồng hành' : 'Chọn ' + A.esc(A.bName(id))}</button></article>`; }).join('')}</div>`;
 
   /* Đổi bé: cập nhật ngay mọi mascot, câu thoại, chip, thẻ trên trang */
   A.buddyRefresh = (cards) => {

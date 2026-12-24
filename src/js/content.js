@@ -188,7 +188,26 @@
   /* Mã của mọi câu mặc định đang dùng trong một khóa */
   const dd = {}, dangDung = (k) => { if (!dd[k]) { const m = dd[k] = {}, go = (x) => { if (typeof x === 'string') m[maCau(x)] = 1; else if (x && typeof x === 'object') Object.values(x).forEach(go); }; go(GOC[k]); } return dd[k]; };
   const fill0 = A.contentFill;
-  A.contentFill = (k, v, def, mv) => { v = fill0(k, v, def, mv); const M = (A.CHU_CU || {})[k]; if (!M || !GOC[k] || !v || typeof v !== 'object') return v;
+  /* 24/12/2026 (anh: bỏ tim trong bài học): nháp, bản xuất bản cũ còn ô số tim, câu chữ về tim thì bỏ. Câu nào bản gốc có câu cùng chỗ thì lấy câu gốc,
+     không thì cắt đúng câu nói về tim; mục chỉ nói về tim thì bỏ cả mục. "Trái tim", "nhịp tim"... không đụng */
+  const TIM = /(\d|\{tim\}|hết|hết sạch|mất|mất một|trừ|số|giữ|giữ được|hồi|còn|sắp hết|sạch|thẻ tiến trình và) tim(?![a-zà-ỹ])|^tim (và|còn|cuối|đầy|sẽ|đã)(?![a-zà-ỹ])/i;
+  const TIM_K = ['RULES', 'UI_TEXT', 'BUDDIES', 'BUBBLES', 'TOUR', 'HINTS', 'ADMIN_TOUR', 'ADMIN_GUIDES', 'GUIDEBOOK', 'ASSIST'], TIM_O = ['hearts', 'lsHeart', 'lsHeartT', 'lsHeartFull', 'ptLost', 'lowHeart', 'cry'], GTIM = {};
+  TIM_K.forEach((k) => { if (A[k] !== undefined) GTIM[k] = clone(A[k]); });
+  const boTim = (k, v) => {
+    if (!TIM_K.includes(k) || !v || typeof v !== 'object') return v;
+    const ma = (o) => (isO(o) ? o.id || (o.sel || o.at ? (o.page || '') + ':' + (o.sel || o.at) + ':' + (o.sel ? '' : o.title || '') : o.title || o.t) : undefined), BO = {};
+    const cat = (s) => (s.match(/[^.!?]+[.!?]*\s*/g) || []).filter((c) => !TIM.test(c)).join('').trim();
+    const go = (x, d) => {
+      if (typeof x === 'string') return !TIM.test(x) ? x : typeof d === 'string' && !TIM.test(d) ? d : cat(x) || BO;
+      if (k === 'GUIDEBOOK' && isA(x) && typeof x[0] === 'string' && x.length <= 3 && isA(d) && isA(d[0])) return !x.some((y) => TIM.test(y)) ? x : ((z) => (z ? clone(z) : BO))(d.find((z) => z[2] === x[2])); /* dòng Sổ tay: [tên, chữ, chỗ chỉ] */
+      if (isA(x)) return x.map((y, i) => { const m = ma(y); return go(y, !isA(d) ? undefined : k === 'GUIDEBOOK' && isA(y) ? d : m !== undefined ? d.find((z) => ma(z) === m) : d.length === x.length ? d[i] : undefined); }).filter((y) => y !== BO);
+      if (!isO(x)) return x;
+      const o = {}; for (const r of Object.keys(x)) { if (TIM_O.includes(r) && (k !== 'ASSIST')) continue; const y = go(x[r], isO(d) ? d[r] : undefined); if (y === BO) { if (!d && ['title', 'text', 't', 'q', 'a'].includes(r)) return BO; o[r] = isO(d) && typeof d[r] === 'string' ? d[r] : ''; } else o[r] = y; } return o;
+    };
+    if (k === 'ASSIST') { v = clone(v); if (isA(v.faq)) v.faq = v.faq.filter((f) => !(f && f.id === 'het-tim')); const doi = (s) => (typeof s === 'string' ? s.replace(/(^|[,\s])het-tim(?=$|[,\s])/g, '$1hd-so-cau-sai') : isA(s) ? s.map(doi) : isO(s) ? Object.keys(s).reduce((o, r) => { o[r] = doi(s[r]); return o; }, {}) : s); ['pages', 'next', 'chipsAt', 'chipsGuest', 'chipsNew', 'chipsOwn', 'chipsExam'].forEach((r) => { if (v[r] !== undefined) v[r] = doi(v[r]); }); return v; }
+    return go(v, GTIM[k]);
+  };
+  A.contentFill = (k, v, def, mv) => { v = fill0(k, boTim(k, v), def, mv); const M = (A.CHU_CU || {})[k]; if (!M || !GOC[k] || !v || typeof v !== 'object') return v;
     /* d: chữ mặc định đang dùng ở đúng ô đó. Chữ trùng mặc định của ô thì giữ (cùng một câu "Học phí" có thể là câu cũ của ô khác); biết ô thì chỉ đổi khi câu mới đúng là mặc định của ô.
        Không có bước này thì bấm Lưu một lần là vài ô nhảy sang chữ của ô khác, thanh "chưa lưu" không bao giờ tắt (audit 22/12/2026) */
     const N = moiTheoMa(k), idOf = (o) => o && typeof o === 'object' && (o.id || o.key), nhan = (d, r, x) => (Array.isArray(d) && idOf(x[r]) ? d.find((y) => idOf(y) === idOf(x[r])) : d && typeof d === 'object' ? d[r] : undefined);
@@ -205,6 +224,7 @@
       A[k] = D[k]; DEF0[k] = kind(A[k]); SAU.delete(k);
       if (A.CONTENT_DEFAULTS) A.CONTENT_DEFAULTS[k] = clone(A[k]);
       if (k in FILL0) FILL0[k] = clone(A[k]);
+      if (TIM_K.includes(k)) GTIM[k] = clone(A[k]);
       if ((A.CHU_CU || {})[k]) { GOC[k] = clone(A[k]); delete cauMoi[k]; delete dd[k]; }
       if (k === 'PRACTICE') MIX0 = A.PRACTICE.filter((t) => t && t.skill === 'mixed').map(clone);
     });

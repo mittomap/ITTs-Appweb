@@ -4806,8 +4806,7 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
   .lesson .hint-say{position:relative}.lesson .hint-say p{padding-right:44px}.lesson .hint-say .btn{position:absolute;top:0;right:0;width:44px;min-width:44px;padding:0;border:0;background:none;box-shadow:none;font-size:0}.lesson .hint-say .btn::before{content:"\00d7";font-size:22px;font-weight:500;color:var(--ink2)}
   .card.quiz>.fb-bar.some:has(.fb-see) .m p{display:none}.card.quiz>.fb-bar:has(.fb-see):not(.mini)>.btn{flex:1 1 auto;padding-inline:8px;font-size:14.5px;white-space:nowrap}.card.quiz>.fb-bar:has(.fb-see)>.btn svg{display:none}}
 
-/* Buổi học: tim bấm được để đọc luật, đồng hồ tự bấm khi lời dặn có số phút */
-.q-tim{border:0;background:none;font-family:inherit;color:#E03131;cursor:pointer;min-height:44px;padding:0 4px;border-radius:10px}@media (hover:hover){.q-tim:hover{background:var(--line2,#F1F3F5)}}
+/* Buổi học: đồng hồ tự bấm khi lời dặn có số phút */
 .ls-gio{display:flex;align-items:center;gap:8px;margin-top:10px}.ls-gio .tag{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-variant-numeric:tabular-nums}
 .prog-card.p1 .sq-wrap{display:none}
 .lesson .inp.qt-gap:not(:disabled){background:var(--card)}
