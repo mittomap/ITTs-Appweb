@@ -22,7 +22,8 @@ function thiRow(o) { var i = o.info; return [o.id, mqTime(o.at), mqTxt(i.fullNam
 function thiSave(o) { var sh = thiTab(), row = thiRow(o), f = sh.getRange('A:A').createTextFinder(o.id).matchEntireCell(true).findNext(); if (f) sh.getRange(f.getRow(), 1, 1, row.length).setValues([row]); else sh.appendRow(row); }
 function thiDrop(id) { var sh = thiTab(), f = sh.getRange('A:A').createTextFinder(id).matchEntireCell(true).findNext(); if (f && f.getRow() > 1) sh.deleteRow(f.getRow()); }
 /* Bản gửi ra ngoài: bỏ mã chủ, che số giấy tờ */
-function thiOut(o) { var r = JSON.parse(JSON.stringify(o)), n = String(r.info.idNo || ''); delete r.owner; r.info.idNo = n ? '••••' + n.slice(-4) : ''; return r; }
+function thiOut(o, adm) { var r = JSON.parse(JSON.stringify(o)), n = String(r.info.idNo || ''); delete r.owner; if (adm !== true) delete r.xem; /* ai đã xem số đầy đủ: chỉ admin thấy */ r.info.idNo = n ? '••••' + n.slice(-4) : ''; return r; }
+function thiAdmOut(o) { return thiOut(o, true); }
 function thiHist(o, note, now) { o.hist = (o.hist || []).concat([{ s: o.status, at: now, note: note }]).slice(-40); o.upd = now; }
 /* Mỗi tài khoản 20 lượt trong 6 giờ, cả hệ thống 200 lượt mỗi giờ: người lạ không đổ đầy được danh sách */
 function thiFlood(owner) { var C = CacheService.getScriptCache(), g = 'thiall_' + Math.floor(Date.now() / 3600000), k = 'thi_' + owner.slice(0, 24), m = +C.get(g) || 0, n = +C.get(k) || 0; if (m >= 200 || n >= 20) return true; C.put(g, String(m + 1), 3700); C.put(k, String(n + 1), 21600); return false; }
@@ -34,8 +35,7 @@ function thiQuick(p) {
   if (/^(list|idno|set|rm)$/.test(act)) {
     if (!thiAdm(p)) { Utilities.sleep(1200); return thiErr('key'); }
     if (act === 'list' && thiHas() && !CacheService.getScriptCache().get('thi_clean')) return null; /* tới lượt dọn hồ sơ quá hạn: cần khóa ghi */
-    if (act === 'list') return { ok: true, list: thiHas() ? thiAll().map(thiOut) : [] };
-    if (act === 'idno') { o = thiHas() ? thiGet(thiStr(p.id, 30)) : null; return o ? { ok: true, idNo: o.info.idNo || '' } : thiErr('id'); }
+    if (act === 'list') return { ok: true, list: thiHas() ? thiAll().map(thiAdmOut) : [] };
     return null;
   }
   if (!/^(my|send|ok|cancel|del)$/.test(act)) return thiErr('action');
@@ -47,18 +47,22 @@ function thiHandle(p) { var r = thiRun(p); SpreadsheetApp.flush(); return r; }
 function thiRun(p) {
   var act = String(p.action || '').replace(/^mentor_thi_/, ''), now = Date.now(), id = thiStr(p.id, 30).replace(/[^a-z0-9]/gi, ''), o, v;
   if (thiHas()) thiClean(now);
-  if (act === 'list') return thiAdm(p) ? { ok: true, list: thiAll().map(thiOut) } : thiErr('key');
+  if (act === 'list') return thiAdm(p) ? { ok: true, list: thiAll().map(thiAdmOut) } : thiErr('key');
+  if (act === 'idno') { /* xem số đầy đủ: ghi lại ai xem, lúc nào; không đổi upd để không chặn người đang gõ */
+    if (!thiAdm(p)) return thiErr('key'); o = thiHas() ? thiGet(id) : null; if (!o) return thiErr('id');
+    o.xem = (o.xem || []).concat([{ at: now, by: thiStr(p.by, 60) }]).slice(-20); thiSave(o); return { ok: true, idNo: o.info.idNo || '', xem: o.xem };
+  }
   if (act === 'set' || act === 'rm') {
     if (!thiAdm(p)) return thiErr('key');
     o = thiGet(id); if (!o) return thiErr('id');
     if (act === 'rm') { thiDrop(id); return { ok: true }; }
-    if (String(p.upd || '') !== String(o.upd)) { return { ok: false, error: 'new', o: thiOut(o) }; } /* học viên vừa sửa, hoặc nhân viên khác vừa lưu: không đè lên nhau */
+    if (String(p.upd || '') !== String(o.upd)) { return { ok: false, error: 'new', o: thiAdmOut(o) }; } /* học viên vừa sửa, hoặc nhân viên khác vừa lưu: không đè lên nhau */
     v = mqJson(p.o, 6000); if (!v || !THI_ST[v.status]) return thiErr('data');
     if (v.status === 'registered' && (!thiStr(v.place, 200) || !thiDate(v.date))) return thiErr('date');
     var was = o.status, cu = [o.place, o.date, o.time, o.fee].join('|'); o.status = v.status; o.by = thiStr(p.by, 60);
     o.msg = thiStr(v.msg, 800); o.place = thiStr(v.place, 200); o.date = thiDate(v.date); o.time = thiStr(v.time, 60); o.fee = thiStr(v.fee, 60); o.sbd = thiStr(v.sbd, 40); o.score = thiStr(v.score, 120);
     if (o.status === 'agree' && (was !== 'agree' || cu !== [o.place, o.date, o.time, o.fee].join('|'))) o.ok = 0; /* đổi lịch thì hỏi lại học viên */
-    thiHist(o, was === o.status ? 'Trung tâm cập nhật' : '', now); thiSave(o); return { ok: true, o: thiOut(o) };
+    thiHist(o, was === o.status ? 'Trung tâm cập nhật' : '', now); thiSave(o); return { ok: true, o: thiAdmOut(o) };
   }
   var owner = mqOwner(p.uid); if (!owner) return thiErr('uid');
   if (act === 'cancel' || act === 'del') {
@@ -79,19 +83,22 @@ function thiRun(p) {
   o = thiGet(id); if (o && o.owner !== owner) return thiErr('id');
   if (o && !/^(received|finding|agree|fix)$/.test(o.status)) return { ok: false, error: 'st', o: thiOut(o) };
   if (!o && p.edit === '1') return thiErr('id');
-  /* Gửi lại vì mạng chập chờn: cùng mã, cùng nội dung thì trả bản đã nhận */
-  if (o && p.edit !== '1') return { ok: true, o: thiOut(o) };
   var info = {}; Object.keys(THI_INFO).forEach(function (k) { info[k] = thiStr(v.info[k], THI_INFO[k]); });
-  info.phone = info.phone.replace(/\D/g, ''); info.idNo = info.idNo.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+  info.phone = info.phone.replace(/\D/g, ''); info.idNo = /^•/.test(info.idNo) ? '' : info.idNo.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
   if (o && !info.idNo && info.idType === o.info.idType) info.idNo = o.info.idNo; /* sửa mà để trống số giấy tờ: giữ số đã gửi */
-  if (info.fullName.split(/\s+/).length < 2 || !/^0\d{9}$/.test(info.phone) || !thiDate(info.dob) || !info.idNo || !/^[A-Z]{3,10}$/.test(String(v.exam || ''))) return thiErr('data');
+  if (info.fullName.split(/\s+/).length < 2 || !/^0\d{9}$/.test(info.phone) || !thiDate(info.dob) || !(info.idType === 'CCCD' ? /^\d{12}$/ : /^[A-Z0-9]{6,12}$/).test(info.idNo) || !/^[A-Z]{3,10}$/.test(String(v.exam || ''))) return thiErr('data');
   if (!o && thiAll().some(function (x) { return x.owner === owner && x.exam === v.exam && /^(received|finding|agree|fix|registered)$/.test(x.status) && !(x.status === 'registered' && x.date && x.date < mqDay(now)); })) return thiErr('open');
+  var want = { exam: o ? o.exam : v.exam, test: thiStr(v.test, 80), level: thiStr(v.level, 40), month: /^\d{4}-\d{2}$/.test(String(v.month || '')) ? v.month : '', city: thiStr(v.city, 80), need: thiDate(v.need), note: thiStr(v.note, 400) };
+  want.weeks = want.month && Array.isArray(v.weeks) ? [1, 2, 3, 4].filter(function (w) { return v.weeks.indexOf(w) >= 0; }) : [];
+  var khac = o && Object.keys(want).some(function (k) { return JSON.stringify(want[k]) !== JSON.stringify(o[k]); });
+  /* Gửi lại vì mạng chập chờn: y hệt bản đã nhận thì thôi; khác (học viên quay lại sửa rồi gửi) thì tính là sửa */
+  if (o && p.edit !== '1' && !khac && Object.keys(info).every(function (k) { return info[k] === (o.info[k] || ''); })) return { ok: true, o: thiOut(o) };
   if (thiFlood(owner)) return thiErr('many');
   var n = o || { id: id, owner: owner, at: now, status: 'received', hist: [], msg: '', place: '', date: '', time: '', fee: '', sbd: '', score: '' };
-  n.exam = v.exam; n.test = thiStr(v.test, 80); n.level = thiStr(v.level, 40); n.month = /^\d{4}-\d{2}$/.test(String(v.month || '')) ? v.month : '';
-  n.weeks = n.month && Array.isArray(v.weeks) ? [1, 2, 3, 4].filter(function (w) { return v.weeks.indexOf(w) >= 0; }) : [];
-  n.city = thiStr(v.city, 80); n.need = thiDate(v.need); n.note = thiStr(v.note, 400); n.info = info; n.agree = now;
+  Object.keys(want).forEach(function (k) { n[k] = want[k]; }); n.info = info; n.agree = now;
   if (o && n.status === 'fix') n.status = 'received';
+  /* Đang chờ chốt lịch mà đổi tuần, nơi thi, dặn thêm: lịch cũ không còn đúng ý, trung tâm phải tìm lại */
+  if (o && n.status === 'agree' && khac) { n.status = 'received'; n.ok = 0; n.msg = ''; }
   if (p.demo === '1') n.demo = 1;
   thiHist(n, o ? 'Học viên sửa thông tin' : 'Học viên gửi thông tin', now); thiSave(n); return { ok: true, o: thiOut(n) };
 }

@@ -286,7 +286,7 @@
         ], 'Sau khi bạn chuyển khoản, trung tâm kiểm tra và xác nhận đơn, rồi khóa học tự mở trong tài khoản của bạn.', '#/thanh-toan/vstep-a2'),
 
       P(H, 'Đăng ký thi và hỗ trợ', 'dang-ky-thi', 'Đăng ký thi VSTEP, APTIS',
-        'Bạn gửi thông tin và tuần muốn thi, trung tâm tìm lịch rồi gọi lại.', [
+        'Bạn gửi thông tin và tuần muốn thi, trung tâm tìm lịch rồi liên hệ lại.', [
           I('Gửi đăng ký thi', 'Có 3 bước là chọn kỳ thi và tuần, điền thông tin, xem lại.', '1|text:Gửi đăng ký thi'),
           I('Đăng ký của bạn', 'Kỳ thi, tuần muốn thi hoặc ngày thi đã chốt, và đang tới bước nào.', '1|text:Đăng ký của bạn'),
           I('Lời nhắn của trung tâm', 'Ở đây ghi việc trung tâm cần bạn biết hoặc bổ sung.', '1|text:Trung tâm nhắn'),

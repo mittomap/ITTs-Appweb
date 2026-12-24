@@ -31,7 +31,7 @@
       <form data-eraform="key" class="qtr-ra"><label class="vh" for="era-key">Mật khẩu máy chủ</label>${U().pwBox('<input id="era-key" class="qtr-in" type="password" autocomplete="off" placeholder="Mật khẩu máy chủ">', 'max-width:280px')}<button class="qtr-btn pri">Mở</button></form>${X.err === 'key' ? `<p class="mq-err" role="alert">${errText('key')}</p>` : ''}</section>`;
 
   const page = (id) => {
-    if (id) return one(id); X.ed = null; X.id = '';
+    if (id) return one(id); X.ed = null; X.id = X.no = '';
     const H = U().secHref, need = !key() || X.err === 'key', L = list();
     if (!need && !X.list && !X.err) load(true); else if (!need) load();
     const head = `<div class="qtr-ph"><div><h1>Đăng ký thi</h1><p class="qtr-mute">Học viên gửi thông tin và tuần muốn thi. Bạn tìm lịch, gọi hoặc nhắn Zalo cho học viên, chốt xong thì ghi nơi thi, ngày thi vào đây để học viên thấy trong app.</p></div><div class="qtr-ra" data-tour-at="er-links">${need ? '' : '<button type="button" class="qtr-btn ghost" data-era="reload">Tải lại</button>'}<a class="qtr-btn ghost" href="${H('EXAM_CENTERS')}">Đơn vị tổ chức thi</a></div></div>`;
@@ -46,7 +46,7 @@
     return head + (need ? keyCard() : X.err ? `<section class="qtr-card"><p class="mq-err" role="alert">${esc(errText(X.err))}</p></section>` : '') + (need && !L.length ? '' : `<div class="qtr-chips" data-tour-at="er-filter" role="group" aria-label="Lọc theo trạng thái">${chips.map(([f, t]) => `<button type="button" class="qtr-chip" data-era="f" data-v="${f}" aria-pressed="${X.f === f}">${esc(t)} <small>${L.filter((r) => inF(r, f)).length}</small></button>`).join('')}
       <label class="vh" for="era-q">Tìm đăng ký</label><input id="era-q" class="qtr-in" data-eraq placeholder="Tìm tên, số điện thoại" value="${esc(X.q)}" style="max-width:240px"></div>
       ${wait ? `<section class="qtr-card">${U().busy('Đang tải đăng ký thi…')}</section>` : M.length ? `<section class="qtr-card flush" data-pgl="examregs"><table class="qtr-tbl xep"><thead><tr><th>Gửi lúc</th><th>Học viên</th><th>Kỳ thi</th><th>Lịch thi</th><th>Trạng thái</th><th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>${P.rows.map(row).join('')}</tbody></table>${P.html}</section>`
-        : `<section class="qtr-card"><p class="qtr-mute">${X.q ? 'Không tìm thấy ai. Bạn thử số điện thoại, hoặc bấm Tất cả.' : L.length ? 'Không có đăng ký nào ở mục này.' : 'Chưa có đăng ký nào. Học viên gửi ở trang Đăng ký thi trong app thì hiện ở đây.'}</p></section>`}`);
+        : `<section class="qtr-card"><p class="qtr-mute">${X.q ? 'Không tìm thấy ai. Bạn thử số điện thoại, hoặc bấm Tất cả.' : need ? 'Bạn nhập mật khẩu ở trên thì thấy đăng ký học viên gửi.' : L.length ? 'Không có đăng ký nào ở mục này.' : 'Chưa có đăng ký nào. Học viên gửi ở trang Đăng ký thi trong app thì hiện ở đây.'}</p></section>`}`);
   };
 
   const FLD = ['status', 'msg', 'place', 'date', 'time', 'fee', 'sbd', 'score'];
@@ -69,16 +69,16 @@
         <label class="qtr-f"><span>Tên bạn</span><input class="qtr-in" data-erwho maxlength="60" autocomplete="name" placeholder="Ví dụ: Hoa" value="${esc(me())}"></label>
         <div class="qtr-ra"><button type="button" class="qtr-btn pri" data-era="save">Lưu cập nhật</button></div></section></div>
       <section class="qtr-card"><div class="qtr-ch"><h2>Thông tin cá nhân</h2><div class="qtr-ra"><button type="button" class="qtr-btn ghost sm" data-era="copy">Chép để điền đơn</button></div></div>
-        <div class="er-kv">${kv(A.regLabel('idNo'), `${esc(X.no || A.regMask(i.idNo))} <button type="button" class="qtr-btn ghost sm" data-era="no">${X.no ? 'Ẩn' : 'Hiện'}</button>`)}${A.regInfoRows(Object.assign({}, i, { idNo: '' }), r.exam)}</div></section></div>
+        <div class="er-kv">${kv(A.regLabel('idNo'), `${esc(X.no || A.regMask(i.idNo))} <button type="button" class="qtr-btn ghost sm" data-era="no">${X.no ? 'Ẩn' : 'Hiện'}</button>`)}${A.regInfoRows(Object.assign({}, i, { idNo: '' }), r.exam)}</div>${(r.xem || []).length ? `<p class="qtr-mute">Đã xem số giấy tờ: ${r.xem.slice(-3).reverse().map((x) => esc(x.by || '?') + ', ' + esc(U().dtx(x.at))).join('; ')}</p>` : ''}</section></div>
       <section class="qtr-card flush"><table class="qtr-tbl"><thead><tr><th>Thời gian</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead><tbody>${(r.hist || []).slice().reverse().map((h) => `<tr><td class="qtr-nowrap">${esc(U().dtx(h.at))}</td><td>${tag(h.s)}</td><td>${esc(h.note || '')}</td></tr>`).join('')}</tbody></table></section>`;
   };
   A.admPages = Object.assign(A.admPages || {}, { examregs: page });
   /* Số chờ xử lý ở menu, Tổng quan; danh sách cho ô tìm trên cùng (admin.js) */
-  A.erAdmin = { waiting: () => (X.list || []).concat(local()).filter((r) => r.status === 'received' || (r.status === 'agree' && r.ok)).length, list, load, reset: () => { X.err = ''; X.list = null; X.at = 0; load(true); } };
+  A.erAdmin = { waiting: () => (X.list || []).concat(local()).filter((r) => r.status === 'received' || (r.status === 'finding' && A.regSoon(r)) || (r.status === 'agree' && r.ok)).length, list, load, reset: () => { X.err = ''; X.list = null; X.at = 0; load(true); } };
 
   const cur = () => list().find((r) => r.id === X.id);
   const put = (o) => { const i = (X.list || []).findIndex((r) => r.id === o.id); if (i >= 0) X.list[i] = o; };
-  const idNo = (r) => (X.no ? Promise.resolve(X.no) : r.local ? Promise.resolve(r.info.idNo) : send('idno', { id: r.id }).then((z) => { if (z.ok) return z.idNo; A.toast(errText(z.error), { type: 'warn' }); return null; }));
+  const idNo = (r) => (X.no ? Promise.resolve(X.no) : r.local ? Promise.resolve(r.info.idNo) : !me() ? (A.toast('Bạn điền ô Tên bạn trước. App ghi lại ai đã xem số giấy tờ.', { type: 'warn' }), Promise.resolve(null)) : send('idno', { id: r.id, by: me() }).then((z) => { if (z.ok) { r.xem = z.xem; return z.idNo; } A.toast(errText(z.error), { type: 'warn' }); return null; }));
   const save = (b) => { const r = cur(); if (!r) return; const v = {}; FLD.forEach((k) => { v[k] = String(val(r)[k] || '').trim(); });
     const bad = !me() ? 'Bạn ghi tên mình để biết ai đang lo đăng ký này.' : ['agree', 'registered'].includes(v.status) && (!v.place || !v.date) ? 'Bạn điền nơi thi và ngày thi trước nhé.' : v.status === 'fix' && !v.msg ? 'Bạn ghi lời nhắn để học viên biết cần bổ sung gì.' : v.status === 'scored' && !v.score ? 'Bạn điền điểm thi nhé.' : '';
     if (bad) { A.toast(bad, { type: 'warn' }); return; }

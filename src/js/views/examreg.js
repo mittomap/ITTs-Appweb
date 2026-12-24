@@ -39,7 +39,7 @@
   let lastPull = 0, pulling = false;
   /* Lấy bản mới của trung tâm. Đổi máy, đăng nhập lại cũng thấy đủ vì mã máy đi theo tài khoản (dong-bo.js) */
   const pull = (gap) => { if (window.ITTS_ADMIN || sample() || !A.auth || A.auth.guest || !url() || pulling || Date.now() - lastPull < gap) return; pulling = true;
-    send('my', {}).then((r) => { pulling = false; lastPull = Date.now(); if (!r.ok || !Array.isArray(r.list)) return; const was = JSON.stringify(all()), L = r.list.map((o) => Object.assign({}, o, { srv: 1 })); if (JSON.stringify(L) === was) return; saveAll(L);
+    send('my', {}).then((r) => { pulling = false; lastPull = Date.now(); if (!r.ok || !Array.isArray(r.list)) return; const was = JSON.stringify(all()), L = all().filter((o) => !o.srv).concat(r.list.map((o) => Object.assign({}, o, { srv: 1 }))); /* giữ đăng ký kiểu cũ chưa từng gửi lên máy chủ */ if (JSON.stringify(L) === was) return; saveAll(L);
       const h = A.loc.hash; if ((/^#\/?$/.test(h) || (/^#\/dang-ky-thi/.test(h) && !/\/(moi|sua)$/.test(h))) && !document.querySelector('.dlg-back')) A.rerenderView(); }); };
   A.examRegPull = pull;
 
@@ -60,6 +60,8 @@
   const soon = (r) => { if (!r.month || !OPEN.includes(r.status || 'received')) return false; const W = r.weeks && r.weeks.length ? r.weeks : [4], d = days(wDay(r.month, Math.max(...W))); return d < (+exCfg(r.exam).lead || 14); };
   const mask = (v) => { v = String(v || ''); return !v ? '' : /^•/.test(v) ? v : '••••' + v.slice(-4); };
   const latin = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase().trim().replace(/\s+/g, ' ');
+  /* Tuần muốn thi đã qua mà chưa có lịch */
+  const qua = (r) => { if (!r.month || !['received', 'finding'].includes(r.status)) return false; const W = r.weeks && r.weeks.length ? r.weeks : [4]; return days(wDay(r.month, Math.max(...W))) < 0; };
   A.regExamDate = (r) => r.date || ''; A.regMask = mask; A.regLatin = latin; A.regDmy = dmy; A.regWant = want; A.regSoon = soon; A.regLabel = LB;
   const tag = (id) => `<span class="tag er-t-${ST[id].tone}">${esc(ST[id].name)}</span>`;
   const testOf = (r) => [r.test && !r.test.startsWith(r.exam) ? r.test : '', r.level].filter(Boolean).join(' · ');
@@ -117,10 +119,10 @@
       const d = r.date, n = d ? days(d) : null, p = A.store.get().profile, past = r.status === 'registered' && n != null && n < 0;
       const hist = (r.hist || []).slice().reverse(), fixed = ['agree', 'registered', 'scored'].includes(r.status);
       return `<section class="card pad stack"><div class="row"><div>${head(r)}</div>${tag(r.status)}</div>
-        ${progressBar(r)}<p class="er-now">${esc(past ? X('erDPast') : r.status === 'agree' && r.ok ? X('erDOk') : X(ST[r.status].desc, { sdt: (r.info || {}).phone || '' }))}</p>
+        ${progressBar(r)}<p class="er-now">${esc(!r.srv && !sample() && OPEN.includes(r.status) ? X('erDLocal') : past ? X('erDPast') : qua(r) ? X('erDLate') : r.status === 'agree' && r.ok ? X('erDOk') : X(ST[r.status].desc, { sdt: (r.info || {}).phone || '' }))}</p>
         ${r.msg ? `<p class="er-msg"><b>Trung tâm nhắn:</b> ${esc(r.msg)}</p>` : ''}
         ${fixed && (d || r.place) ? `<div class="er-kv">${row('Ngày thi', d ? esc(dmy(d)) + (n >= 0 ? ` · còn ${n} ngày` : '') : '')}${row('Giờ, phòng thi', esc(r.time))}${row('Nơi thi', esc(r.place))}${row('Lệ phí thi', esc(r.fee))}${row('Số báo danh', esc(r.sbd))}${row('Điểm thi', esc(r.score))}</div>` : ''}
-        <div class="row" style="justify-content:flex-start;gap:8px">${r.status === 'agree' && !r.ok ? `<button class="btn b-r" data-er="ok">${esc(X('erOkBtn'))}</button>` : ''}${OPEN.includes(r.status) ? `<a class="btn ${r.status === 'fix' ? 'b-r' : 'b-o'}" href="${A.url.examRegEdit(esc(r.id))}">Sửa thông tin</a>` : ''}${A.zaloNum() && !['cancelled', 'scored'].includes(r.status) ? `<button class="btn b-o" data-er="zalo">${A.icon.zalo(18)} ${esc(X('erZalo'))}</button>` : ''}${r.status === 'registered' && d && n >= 0 && p.examDate !== d ? `<button class="btn b-o" data-er="setdate">Dùng ngày này cho lộ trình</button>` : ''}${OPEN.includes(r.status) ? '<button class="btn b-link" data-er="cancel">Hủy đăng ký</button>' : ''}${['cancelled', 'scored'].includes(r.status) ? '<button class="btn b-o" data-er="del">Xóa hẳn</button>' : ''}</div></section>
+        <div class="row" style="justify-content:flex-start;gap:8px">${r.status === 'agree' && !r.ok ? `<button class="btn b-r" data-er="ok">${esc(X('erOkBtn'))}</button>` : ''}${OPEN.includes(r.status) ? `<a class="btn ${r.status === 'fix' ? 'b-r' : 'b-o'}" href="${A.url.examRegEdit(esc(r.id))}">${r.status === 'agree' && !r.ok ? esc(X('erOkNo')) : 'Sửa thông tin'}</a>` : ''}${A.zaloNum() && !['cancelled', 'scored'].includes(r.status) ? `<button class="btn b-o" data-er="zalo">${A.icon.zalo(18)} ${esc(X('erZalo'))}</button>` : ''}${r.status === 'registered' && d && n >= 0 && p.examDate !== d ? `<button class="btn b-o" data-er="setdate">Dùng ngày này cho lộ trình</button>` : ''}${OPEN.includes(r.status) ? '<button class="btn b-link" data-er="cancel">Hủy đăng ký</button>' : ''}${['cancelled', 'scored'].includes(r.status) ? '<button class="btn b-o" data-er="del">Xóa hẳn</button>' : ''}</div></section>
       <section class="card pad stack"><h2 style="font-size:18px">Thông tin bạn đã gửi</h2><div class="er-kv">${wantRows(r)}${infoRows(r.info || {}, r.exam)}</div></section>
       ${hist.length ? `<section class="card pad stack"><h2 style="font-size:18px">Lịch sử cập nhật</h2><div class="hist">${hist.map((h) => `<div><span>${esc(ST[h.s] ? ST[h.s].name : h.s)}${h.note ? `<br><small class="muted">${esc(h.note)}</small>` : ''}</span><span class="muted">${esc(new Date(h.at).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }))}</span></div>`).join('')}</div></section>` : ''}`;
     },
@@ -181,6 +183,7 @@
     const stepReview = () => { const r = cur(), P = M0(); return `<div class="er-kv">${wantRows(r)}</div><div class="er-kv">${infoRows(r.info, r.exam)}</div>
         <label class="er-chk${errs.agree ? ' er-bad' : ''}"><input type="checkbox" data-f="agree" ${F.agree ? 'checked' : ''}><span>${esc(X('erAgree'))} <a href="${esc(P.u)}" target="_blank" rel="noopener">${esc(P.t)}</a></span></label>
         ${errs.agree ? `<p class="er-err">${esc(X('erAgreeNo'))}</p>` : ''}
+        ${I.dob && (new Date(today()) - new Date(I.dob)) / (365.25 * 864e5) < 16 ? `<p class="er-soon">${esc(X('erTeen'))}</p>` : ''}
         <p class="er-priv">${A.icon.info(14)} ${esc(X(sample() ? 'erPrivDemo' : 'erFree'))}</p>
         ${fail ? `<div class="exp-note warn" role="alert"><span class="exp-ic" aria-hidden="true">${A.icon.info(18)}</span><p>${esc(X(fail))}</p>${A.zaloNum() && fail !== 'erLateEdit' ? `<button type="button" class="btn btn-sm b-o" data-er="zalo">${esc(X('erZalo'))}</button>` : ''}</div>` : ''}`; };
 
@@ -204,9 +207,9 @@
       return !Object.keys(errs).length; };
     const done = (r) => { dropDraft(); sent = true; touched = false; if (old) A.toast(X('erEdited'), 'ok'); else A.toast(X(sample() ? 'erSavedDemo' : 'erSentOk'), 'ok'); A.loc.hash = A.url.examReg(r.id); };
     const submit = (b) => { if (busy) return; const r = cur(), now = Date.now();
-      r.info = Object.assign({}, r.info, { phone: String(I.phone).replace(/\D/g, ''), idNo: String(I.idNo || '').replace(/[\s.-]/g, '').toUpperCase(), email: I.email.trim(), fullName: I.fullName.trim().replace(/\s+/g, ' ') });
+      r.info = Object.assign({}, r.info, { phone: String(I.phone).replace(/\D/g, ''), idNo: String(I.idNo || (old && !old.srv && had() ? old.info.idNo : '')).replace(/[\s.-]/g, '').toUpperCase(), email: I.email.trim(), fullName: I.fullName.trim().replace(/\s+/g, ' ') });
       ['any', 'agree', 'srv', 'hist'].forEach((k) => { delete r[k]; }); if (F.exam !== 'VSTEP') { delete r.info.birthPlace; delete r.info.ethnic; }
-      if (sample()) { const o = Object.assign({}, old || { at: now, msg: '', place: '', date: '', time: '', fee: '', sbd: '', score: '' }, r, { status: !old || old.status === 'fix' ? 'received' : old.status, upd: now }); if (!o.info.idNo && old) o.info.idNo = old.info.idNo; o.hist = ((old || {}).hist || []).concat({ s: o.status, at: now, note: old ? 'Học viên sửa thông tin' : 'Học viên gửi thông tin' }); if (put(o)) done(o); return; }
+      if (sample()) { const o = Object.assign({}, old || { at: now, msg: '', place: '', date: '', time: '', fee: '', sbd: '', score: '' }, r, { status: !old || old.status === 'fix' || (old.status === 'agree' && want(old) + old.city + old.note !== want(r) + r.city + r.note) ? 'received' : old.status, upd: now }); if (o.status === 'received') o.ok = 0; if (!o.info.idNo && old) o.info.idNo = old.info.idNo; o.hist = ((old || {}).hist || []).concat({ s: o.status, at: now, note: old ? 'Học viên sửa thông tin' : 'Học viên gửi thông tin' }); if (put(o)) done(o); return; }
       busy = true; fail = ''; draft(true);
       A.busyBtn(send('send', { id: r.id, edit: old && old.srv ? '1' : '', o: JSON.stringify({ exam: r.exam, test: r.test, level: r.level, month: r.month, weeks: r.weeks, city: r.city, need: r.need, note: r.note, info: r.info }) }).then((z) => { busy = false;
         if (z.ok) { keep(z.o); if (/^#\/dang-ky-thi\/.*(moi|sua)$/.test(A.loc.hash)) done(z.o); else { dropDraft(); sent = true; A.toast(X('erSentOk'), 'ok'); } return; }

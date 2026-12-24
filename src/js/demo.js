@@ -1,6 +1,6 @@
 /* Dữ liệu mẫu cho bản demo: người dùng hiện tại có sẵn đủ dữ liệu để xem toàn bộ vận hành app
    (tiến độ khóa, câu sai, kết quả luyện tập và thi thử, chuỗi ngày học, XP, nhịp học, đơn mua, module, sổ tay từ,
-   hồ sơ đăng ký thi, phản ánh gửi trang quản trị, lộ trình đến ngày thi).
+   đăng ký thi, phản ánh gửi trang quản trị, lộ trình đến ngày thi).
    - Bật/tắt bằng công tắc "Tài khoản mẫu" (admin › Cài đặt › Tài khoản mẫu, khóa RULES.demoAccount).
    - Tự làm mới mỗi ngày: lần đầu mở app trong ngày (hoặc quay lại tab khi đã sang ngày mới), toàn bộ tiến độ trên máy
      được dựng lại từ đầu, mọi mốc thời gian tính tương đối so với hôm nay (học 3 buổi, chuỗi 12 ngày, thi sau 45 ngày...).
@@ -239,7 +239,7 @@
     if (O.includes('VSTEP')) try { xp += seedPractice(S0); } catch (e) { console.warn('Dữ liệu mẫu: luyện tập', e); }
     if (V) try { seedShop(S0); } catch (e) { console.warn('Dữ liệu mẫu: đơn mua', e); } /* Module, đơn mua, Mentor mẫu đi cùng bộ VSTEP (học lâu nhất); chỉ APTIS / TOEIC = có khóa, chưa mua thêm gì */
     if (O.includes('VSTEP')) try { seedShared(S0); } catch (e) { console.warn('Dữ liệu mẫu: hồ sơ thi, phản ánh', e); }
-    if (!S0.profile.examDate) S0.profile.examDate = key(45); /* chỉ APTIS, TOEIC: vẫn có ngày thi để thấy Việc hôm nay, đếm ngược (hồ sơ đăng ký thi mẫu là VSTEP) */
+    if (!S0.profile.examDate) S0.profile.examDate = key(45); /* chỉ APTIS, TOEIC: vẫn có ngày thi để thấy Việc hôm nay, đếm ngược (đăng ký thi mẫu là VSTEP) */
     /* Chia XP vào các ngày đã học; hôm nay mới học một ít (vòng mục tiêu chưa đầy) */
     const goal = A.dailyGoal(S0.profile), today = Math.round(goal * 0.6);
     const past = days.filter((n) => n < 0), per = Math.max(20, Math.round(Math.max(0, xp - today) / past.length / 5) * 5);

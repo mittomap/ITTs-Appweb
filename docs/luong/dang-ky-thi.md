@@ -25,6 +25,9 @@ Anh đổi cách làm ngày 24/12/2026: app **không bày lịch thi, không cho
 - **Giữ 12 tháng** kể từ lần cập nhật cuối rồi tự xóa (`THI_KEEP`). Đổi số này thì đổi chính sách bảo mật trên web (`src/noi-dung.json`, mục s3). Học viên tự xóa được đơn đã hủy hoặc đã có điểm.
 - **Mỗi kỳ thi một đơn đang mở** cho mỗi tài khoản. Máy chủ từ chối đơn thứ hai (`open`).
 - **Không đè nhau:** `set`, `ok` gửi kèm `upd`; bản đã đổi thì máy chủ trả `new` và bản mới. Đổi nơi, ngày, giờ, lệ phí thì phải hỏi lại học viên (`o.ok` về 0).
+- Học viên đổi tuần, nơi thi, lời dặn khi đang chờ chốt lịch thì đơn về "Đã nhận thông tin", bỏ dấu đồng ý.
+- Xem hay chép số giấy tờ đầy đủ thì phải ghi tên, máy chủ giữ 20 lần xem gần nhất (`o.xem`).
+- **Số đỏ** đếm: đơn mới, đơn học viên đã đồng ý lịch, đơn đang tìm lịch mà Gấp.
 - **Tuần:** 1 đến 7, 8 đến 14, 15 đến 21, 22 đến cuối tháng. Tuần đã qua tự ẩn.
 - **Tài khoản mẫu** không gửi lên máy chủ. Đơn nằm trên máy, admin cùng trình duyệt thấy với nhãn Mẫu. Khách thì phải đăng nhập.
 - **Không hứa** còn chỗ, giữ chỗ hay gọi lại trong bao lâu (giờ làm việc của tư vấn viên chưa chốt).
