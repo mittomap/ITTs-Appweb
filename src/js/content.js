@@ -121,6 +121,8 @@
     /* 16/12/2026: lời chào ghi cứng 45 phút, nay theo số phút của khóa đang học ({phut}) */
     if (k === 'UI_TEXT' && isO(v) && (v.heroNote === 'Mỗi buổi chừng 45 phút, từng phần ngắn đi lần lượt.' || v.heroNote === 'Mỗi buổi chừng {phut} phút, từng phần ngắn đi lần lượt.')) { v = clone(v); v.heroNote = 'Mỗi bài {thoiluong}.'; }
     if (k === 'UPSELL' || k === 'EARLY' || k === 'AFI' || k === 'HOMEWORK' || k === 'CONSULT' || k === 'GOAL' || k === 'MENTOR_ROOM' || k === 'DISPLAY' || k === 'UI_TEXT' || k === 'COURSE_MAP' || k === 'TUTOR') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = def[r]; });
+    /* 24/12/2026: dòng giải thích trong popup nút chữ i của từng module; bản đã lưu trước đó chưa có thì lấy mặc định */
+    if (k === 'MODULES' && isO(v) && isO(def)) Object.keys(def).forEach((r) => { if (isO(v[r]) && v[r].tips == null && isA(def[r].tips)) v[r].tips = clone(def[r].tips); });
     /* Trợ lý bé: câu, chữ, cách hỏi thêm sau thì tự có trong bản đã lưu (câu gốc không muốn dùng thì tắt, không xóa) */
     if (k === 'ASSIST') { ['on', 'block', 'more', 'chipsGuest', 'chipsNew', 'chipsOwn', 'chipsExam'].forEach((r) => { if (v[r] == null) v[r] = clone(def[r]); }); ['text', 'guide', 'chipsAt', 'btn', 'open', 'pages', 'next'].forEach((r) => { v[r] = Object.assign(clone(def[r] || {}), isO(v[r]) ? v[r] : {}); }); const has = new Set((v.faq || []).map((f) => f && f.id)); v.faq = (v.faq || []).concat(clone((def.faq || []).filter((f) => !has.has(f.id)))); return v; }
     if ((k === 'AFI' || k === 'HOMEWORK') && isO(def.text)) { if (!isO(v.text)) v.text = {}; Object.keys(def.text).forEach((r) => { if (v.text[r] == null) v.text[r] = def.text[r]; }); }
