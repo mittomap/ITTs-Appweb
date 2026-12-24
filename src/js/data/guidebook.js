@@ -210,7 +210,7 @@
         'Module là phần học thêm ngoài khóa chính. Bạn dùng thử miễn phí được vài bài của mỗi module. Bạn mua một lần để mở toàn bộ và dùng khi có khóa học còn hạn. Nếu chưa có khóa còn hạn, bạn mua module cùng khóa trong một đơn.', [
           I('Thời hạn', 'Module dùng được khi bạn còn ít nhất một khóa còn hạn. Nếu module đang tạm khóa, bạn gia hạn một khóa bất kỳ là dùng lại được.', 'text:Bạn dùng module được trong bao lâu?'),
           I('Module đã sở hữu', 'Nhãn Đã sở hữu và nút Vào học.', 'box:Bộ sưu tập từ vựng'),
-          I('Module dùng thử', 'Nhãn Dùng thử cho biết số bài miễn phí. Bấm để học thử.', 'box:Luyện gõ nhanh'),
+          I('Module dùng thử', 'Nhãn Dùng thử cho biết số bài miễn phí. Bấm để học thử. Lúc mua, bạn bấm nút chữ i cuối mỗi module để xem module đó học gì.', 'box:Luyện gõ nhanh'),
           I('Giá', 'Giá mua một lần. Mua từ 2 module được giảm thêm.', 'text:/ module')
         ], '', '#/module'),
       P(H, 'Module khác', 'tu-vung', 'Bộ sưu tập từ vựng và Sổ tay của tôi',

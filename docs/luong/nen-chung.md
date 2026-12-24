@@ -45,7 +45,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `buddy.js`, `bubble.js`, `tutor.js` | Ba bé (`A.BUDDIES`), bong bóng lời bé (`A.BUBBLES`), bé nổi mở trợ lý bé (`tro-ly-be.md`) |
 | `tieng.js` | Tiếng báo đúng, sai khi chấm từng câu: `A.tieng('ok'\|'some'\|'no')`, công tắc `A.tiengSw()`; admin › Quy tắc học (`ansSound`, `ansVol`). Màn mới có chấm từng câu thì gọi hàm này; Thi thử, bài kiểm tra trình độ thì không. Kiểm: `scripts/tieng-test.js` |
 | `titles.js`, `xp.js`, `streak.js` | Danh hiệu, bảng XP, lịch chuỗi ngày |
-| `demo.js` | Dữ liệu mẫu tự làm mới mỗi ngày, theo kỳ thi tài khoản demo đang sở hữu (`A.demoOwn` ở auth.js); khung chọn khóa bắt buộc sau mỗi lần đăng nhập demo `A.demoOwnAsk`, dòng Đổi trong Hồ sơ (pages.js) |
+| `demo.js` | Dữ liệu mẫu tự làm mới mỗi ngày, theo kỳ thi tài khoản demo đang sở hữu và Mentor, module chọn kèm (`A.demoOwn`, `A.demoAdd` ở auth.js); khung chọn hai cột bắt buộc sau mỗi lần đăng nhập demo `A.demoOwnAsk`, dòng Đổi trong Hồ sơ (pages.js) |
 | `xem-video.js` | Nút và hộp xem video hướng dẫn `A.xemVideo('<phim>', '<khóa chữ>')`. Video dựng, tự quay lại ở repo web (docs/video.md), file ở `assets/vd/` của web; không tải được thì nút tự ẩn. Chữ, địa chỉ kho: admin › Chữ trên app, khóa `vd*` (gõ dấu - để ẩn nút) |
 | `report.js`, `dialog.js`, `navgrip.js`, `update.js`, `art.js` | Phản ánh, hộp thoại chung, tai thu gọn, kéo rộng sidebar, nhắc tải lại bản mới, tranh SVG |
 | `sw.js` (gốc repo), đăng ký ở `update.js` | Mất mạng vẫn mở được app; tắt bằng `RULES.offline` (docs/03) |
