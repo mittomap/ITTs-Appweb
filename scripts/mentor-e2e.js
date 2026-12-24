@@ -236,11 +236,15 @@ const mm = (s) => { const m = String(s || '').match(/(-?\d+):(\d\d)/); return m 
   await joinQ(L); const t10 = Date.now();
   const c10 = await until(async () => { await zOpen(); return (await S(L)).alert ? 1 : null; }, 40000, 1000);
   check(!!c10, 'Xếp hàng lại sau sự cố: được gọi lại', c10 ? `sau ${((Date.now() - t10) / 1000).toFixed(1)}s` : JSON.stringify(await S(L)));
+  /* 24/12/2026: học viên bấm Vào phòng ở lần gọi 1 rồi Zoom hỏng (chỉ một nhịp hold). Mentor thấy "đang kết nối", tới lần 2 phải về "Đang gọi (lần 2/2)" và có lại nút Bỏ lượt */
+  await L.evaluate(() => { const A = window.App, e = A.mq.read(false).list.find((x) => x.me && x.status === 'call'); return e && A.mq.hold(e.id); });
+  const k10 = await until(() => P.$('.mqs-clock.conn'), 8000, 300); check(!!k10, 'Lần gọi 1 học viên bấm Vào phòng: Mentor thấy đang kết nối', JSON.stringify(await M(P)));
   const c10b = await until(async () => { const a = await M(P); return /lần 2\/2/.test(a.bar) ? a : null; }, 45000, 1000);
   /* hai bên đổi sang 2/2 cách nhau không quá 5 giây (mỗi bên tự hỏi máy chủ theo nhịp riêng) */
   const t10b = Date.now(), s10b = await until(async () => /2\/2/.test((await S(L)).dlg) ? 1 : null, 5000, 300);
   check(!!c10b && !!s10b, 'Không bấm Vào phòng: gọi lần 2/2 ở cả hai bên', c10b ? `${c10b.bar.replace(/\n/g, ' ')} · học viên sau ${((Date.now() - t10b) / 1000).toFixed(1)}s` : JSON.stringify(await M(P)));
   if (process.env.DBG) for (let i = 0; i < 8; i++) { const st = post({ action: 'mentor_admin', key: KEY }); const e = (st.state.list || []).find((x) => x.status === 'call'); console.log('DBG10b', e && JSON.stringify({ calls: e.calls, age: Math.round((Date.now() - e.callAt) / 1000), zSeen: e.zSeen ? Math.round((Date.now() - e.zSeen) / 1000) : 0 }), 'MEET', JSON.stringify(Object.values(MEET).map((m) => [...m.values()].map((u) => u.userName))), (await M(P)).bar.replace(/\n/g, ' ')); await sleep(5000); }
+  check(!(await P.$('.mqs-clock.conn')) && !!(await P.$('[data-a="mqskip"]')), 'Lần gọi 2: Mentor hết "đang kết nối", có lại nút Bỏ lượt', '');
   const t10c = Date.now(); const e10 = await until(async () => { const st = post({ action: 'mentor_admin', key: KEY }); return (st.state.list || []).filter((x) => x.status === 'skip' && x.endWhy === 'nocall').pop() || null; }, 45000, 1000);
   await sleep(3000); { const a = await M(P); check(!!e10 && !/Đang gọi/.test(a.bar), 'Hết 2 lần gọi: máy chủ bỏ lượt (nocall), Mentor hết "Đang gọi"', e10 ? `sau ${((Date.now() - t10c) / 1000).toFixed(0)}s · ${a.bar.replace(/\n/g, ' ')}` : 'không thấy lượt bỏ · ' + a.bar.replace(/\n/g, ' ')); }
   await sleep(2500); { const s = await S(L); check(!s.alert && !s.inZoom, 'Học viên lỡ lượt: hộp gọi tắt, không vào Zoom', (s.card || s.dlg).slice(0, 120)); await shot(L, '10-hoc-vien-lo-luot'); }

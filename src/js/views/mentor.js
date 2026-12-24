@@ -503,12 +503,12 @@
             /* Đang kết nối: chưa báo có mặt (đồng hồ lượt chưa chạy), báo máy chủ giữ lượt mời mỗi 8 giây để lượt không bị tính là lỡ
                trong lúc Zoom còn đang nối (trước đây lượt mời hết 20 giây giữa chừng, app rời Zoom, Zoom báo mã lỗi 3 = hủy vào phòng) */
             zmode = 'sdk'; zconn = true; zhost = document.createElement('div'); zhost.className = 'mq-zhost'; zhost.setAttribute('data-keep', ''); A.rerenderView(); zattach();
-            clearInterval(zcHold); zcHold = setInterval(() => { if (zconn) A.mq.hold(e.id); else clearInterval(zcHold); }, 8000);
+            clearInterval(zcHold); let nh = 0; zcHold = setInterval(() => { if (!zconn) clearInterval(zcHold); else if (++nh > 11) fail({}); /* Zoom treo khoảng 90 giây, không vào mà cũng không báo lỗi: báo để bấm lại, không giữ Mentor chờ mãi */ else A.mq.hold(e.id); }, 8000);
             const fail = (z) => { zreset(); A.mq.zoom.leave(); zerr = z.code ? T('tZoomCode', { code: z.code }) : '-'; A.toast(T('tZoomLink'), { type: 'err', long: true, key: 'mq-zoom' }); A.rerenderView(); };
             const onEnd = () => { const x = A.mq.mine(A.mq.read()); if (x && x.status === 'in') A.mq.end(x.id, 'self'); zreset(); A.rerenderView(); };
             const host0 = zhost;
             A.mq.zoom.join(zhost, t, A.mq.meName() + (t.code ? ' (' + t.code + ')' : ''), onEnd, (() => { const r = A.mq.rooms().find((x) => x.id === e.room) || {}, L = A.mq.liveBy(e.room); return { img: r.img || '', mentor: (L && L.by) || '' }; })()).then(() => {
-              if (zhost !== host0) return;
+              if (zhost !== host0) { if (!zhost) A.mq.zoom.leave(); return; } /* đã thôi vào mà Zoom nối xong muộn: rời ra, không ở trong phòng mà không ai biết */
               /* Zoom báo đã vào nhưng phải thấy khung hình thật trong trang (tối đa 10 giây) mới tính là vào phòng, mới chạy đồng hồ */
               let n = 0; clearInterval(zcTimer);
               const chk = () => {
