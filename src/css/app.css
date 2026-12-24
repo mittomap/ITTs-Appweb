@@ -1792,7 +1792,7 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .po-fh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}.po-fh span{color:var(--mute);font-size:13px}
 .po-f small{color:var(--mute);font-size:13px;display:block;margin-top:3px}
 .po-f .bar{height:8px}
-.po-note{font-size:13px;margin:10px 0 0}
+.po-note,.po-sb{font-size:13px}.po-note{margin:10px 0 0}
 .pl-today>.row{align-items:flex-end}
 .pl-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .pl-t{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft2)}
