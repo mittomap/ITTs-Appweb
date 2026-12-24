@@ -2,6 +2,10 @@
 
 Do `scripts/olms/chay.sh` ghi (GitHub Actions › "Cập nhật nội dung từ OLMS"), lượt mới ở trên, giữ 30 lượt có thay đổi gần nhất. Lượt không có gì mới chỉ hiện ở tab Actions. Cách vận hành: docs/06, mục "Nội dung lấy từ OLMS".
 
+## 24/12/2026 (sáng, đủ file nghe APTIS B1 → B2)
+
+OLMS thêm 338 file nghe cho 187 bài của APTIS B2, khóa khác không đổi. Đã lên đủ 338 file: 6 phần nghe trước đây giữ lại (bài 1, 3, 4, 5, 6, 8), bài nghe trong đề giữa khóa, cuối khóa, câu hỏi giám khảo ở phần nói, bài mẫu. Tối ưu khi kéo về (áp cho mọi khóa): nút nghe nằm ngay ở câu cần nghe (274 trang APTIS B2, 12 trang APTIS B1, 2 trang APTIS A2 có thêm nút nghe), gộp 28 trang đệm "Nghe giám khảo hỏi", trả gợi ý của câu điền đầu về đúng câu (76 trang). Giữ bản app: APTIS A2 bài 6 phần bài về nhà.
+
 ## 23/12/2026 (tối, bỏ gộp câu nghe lẻ)
 
 Anh chốt màn học luôn một câu mỗi màn: các câu nghe gộp chiều 23/12 đã tách lại y như OLMS (Pre-VSTEP 1.774 hoạt động, VSTEP B1 1.300, VSTEP B2 908 chưa kể Bài 31 đến 36 OLMS chưa nhập, APTIS B1 1.444, APTIS A2 877), bỏ `scripts/olms/gop.js`. Tải lại OLMS lúc 21:20: không có bài mới so với 6:12 sáng.

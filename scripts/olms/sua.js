@@ -300,6 +300,33 @@ module.exports = (R, log) => {
     g.audio = n.audio; if (n.script) g.script = n.script;
     g.p = t.replace(/ \((?:bài trước|Đoạn ghi âm ở bài sau)\)/, '').replace(/ (?:theo|đúng như) bài vừa nghe ở hoạt động (?:trước|đầu)/, ' theo đoạn nghe');
   }))));
+  /* OLMS để câu hỏi của giám khảo ở một trang riêng rồi mới tới trang có ảnh ("Nghe giám khảo hỏi · Part 2 · Câu 1"): app cho nút nghe nằm ngay ở câu nói, bỏ trang đệm */
+  Object.keys(R).forEach((c) => R[c].forEach((s) => s.parts.forEach((p) => { p.pages = p.pages.filter((g, i, P) => {
+    const n = P[i + 1]; if (g.kind !== 'passage' || !g.audio || (g.qs || []).length || !/^\P{L}*Nghe giám khảo hỏi/u.test(g.title || '') || !n || n.kind !== 'speak' || n.audio) return true;
+    n.audio = g.audio; return false;
+  }); })));
+  /* APTIS B2 buổi 6: OLMS cho "Nghe lại và chọn từ đúng" trước lượt nghe đầu tiên "Nghe và ghép": đổi chỗ, nghe hiểu ý trước rồi mới nghe lại từng từ */
+  (R['aptis-b2'] || []).forEach((s) => s.parts.forEach((p) => { const [a, b] = p.pages; if (!b || b.kind !== 'match' || !/^Nghe và ghép/.test(b.p || '') || !a.audio || (a.qs || []).length !== 1 || !/^Nghe lại/.test(a.qs[0].p || '')) return;
+    const { qs, ...dau } = a; p.pages.splice(0, 2, { ...dau, qs: [] }, b, { kind: 'passage', p: a.qs[0].p, audio: a.audio, ...(a.script ? { script: a.script } : {}), qs: [{ ...qs[0], p: '' }] }); }));
+  /* Trong phần nghe (và mọi trang dặn "Nghe lại…", "Nghe và…"), câu hỏi nằm sau trang có đoạn ghi âm thì mang nút nghe theo: học viên không phải nhớ hay lùi lại (người duyệt 24/12).
+     Trang soi lỗi, so hai lần làm, giảng ngữ pháp không cần nghe lại thì thôi */
+  const KHONG_NGHE = /^\s*(?:🩺|📈|⏱|🪞|⚖️|📊|🧯|📝|📢)/u, DAN_NGHE = /(?:^|\n)Nghe (?:lại|và|audio)|bật audio/, laFile = (x) => /^https?:/.test(x || '');
+  Object.keys(R).forEach((c) => R[c].forEach((s) => s.parts.forEach((p) => { let n = null; p.pages.forEach((g) => {
+    if (g.audio) { if (laFile(g.audio)) { n = g; if (!g.script) { const m = p.pages.find((x) => x.audio === g.audio && x.script); if (m && ((g.qs || []).length || g.kind === 'order' || g.kind === 'match')) g.script = m.script; } } else n = null; return; }
+    const hoi = g.kind === 'order' || g.kind === 'match' || (g.kind === 'passage' && (g.qs || []).length && !g.qs.some((q) => q.audio)); if (!n || !hoi || KHONG_NGHE.test(g.title || '')) return;
+    if ((!/^listening/.test(p.key) || c === 'vstep-a2' || /Kỹ năng/.test(g.title || '')) && !DAN_NGHE.test(g.p || '')) return;
+    g.audio = n.audio; const m = p.pages.find((x) => x.audio === n.audio && x.script); if (m) g.script = m.script;
+    if (g.kind === 'passage' && !g.p && !g.title && g.qs.every((q) => q.kind === 'mc')) g.p = 'Nghe lại rồi chọn đáp án đúng.';
+  }); })));
+  /* Câu nói trùng nguyên câu hỏi và ảnh với câu đã có tiếng giám khảo ở buổi khác thì dùng chung tiếng */
+  Object.keys(R).forEach((c) => { const co = {}, S = []; R[c].forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => { if (g.kind !== 'speak') return; if (g.audio) co[g.q + '|' + g.img] = g.audio; else if (g.img && (g.q || '').length > 60) S.push(g); }))); S.forEach((g) => { const a = co[g.q + '|' + g.img]; if (a) g.audio = a; }); });
+  /* Gợi ý riêng của câu điền đầu tiên ("Hai chữ", "im-", "r…") bị OLMS nhập lên đề chung của cả trang: trả về câu đầu, câu sau không hiện nhầm gợi ý. Số chữ đúng cho mọi ô thì để chung */
+  Object.keys(R).forEach((c) => R[c].forEach((s) => s.parts.forEach((p) => p.pages.forEach((g, i) => {
+    const Q = g.qs || []; if (Q.length < 2 || !g.p || Q.some((q) => q.kind !== 'fill') || (g.p.indexOf('\n') < 0 && !Q.some((q) => q.p))) return;
+    const L = g.p.split('\n'), k = L.findIndex((x) => x.length <= 40 && !/[.:?!]$/.test(x) && !/^(?:Ví dụ|Khung|Gợi ý|Câu|Đoạn|Bài|Đề|Nghe|Điền|Viết|Chọn|Hoàn|Đổi|Chia|Dùng|Sửa|Nối|Chỉ)/.test(x)); if (k < 0) return;
+    const d = L[k], so = /^(\d) (?:từ|chữ)$/.exec(d); if (so && Q.every((q) => !q.p && q.blanks.every((b) => String(b[0]).split(' / ').some((x) => x.trim().split(/\s+/).length === +so[1])))) return;
+    L.splice(k, 1); g.p = L.join('\n'); const q = Q[0]; q.p = q.p ? q.p + ' (' + d + ')' : '(' + d + ')'; if (process.env.XEM_GOI) console.error('GOI', c, s.no, p.key, i, JSON.stringify(d), '|', g.p, '|', q.p, '|', q.s, '|', Q[1].p, '|', String(q.blanks[0][0]));
+  }))));
   /* Lựa chọn "B (Carmen)", "E (cuối)" đã có ô chữ cái A, B, C của app đứng trước: chỉ giữ phần trong ngoặc. Bài đọc đánh chữ cho người viết ("**C · Priya…") mà lựa chọn xếp số khác thì ô chữ lấy theo bài đọc (q.chu) */
   moiCau(R, (q, g) => {
     if (q.kind !== 'mc' || !q.opts) return; const T = q.opts.map((o) => /^[A-Z] \(([^()]+)\)$/.exec(o)); if (T.every(Boolean)) { q.opts = T.map((m) => m[1].charAt(0).toUpperCase() + m[1].slice(1)); return; }
@@ -322,6 +349,7 @@ const SUA_DE = [
 /* trang không ghi lời dặn nhưng câu hỏi nằm trong đoạn nghe liền trước: khóa/buổi/phần/trang (đếm từ 0) */
 const NGHE_TIEP = ['vstep-b1/4/practice2/2', 'vstep-b1/5/listening/1', 'vstep-b1/7/listening/1', 'aptis-b1/1/practice7/1', 'aptis-b1/2/practice7/1'];
 const SUA_CHU = [
+  ['aptis-b2/4', 'Nghe lần 3 và trả lời câu hỏi', 'Nghe lại và trả lời câu hỏi'],
   ['vstep-a2/11', 'Câu hỏi cần trợ động từ (QuASI).', 'Câu hỏi cần trợ động từ: từ để hỏi + do / does + chủ ngữ + động từ.'],
   ['vstep-a2/13', 'Câu hỏi cần did (QuASI).', 'Câu hỏi cần did: từ để hỏi + did + chủ ngữ + động từ nguyên mẫu.'],
   ['vstep-b2/7', 'Đọc đoạn thân bài cho đề ở Phần 8.', 'Đọc đoạn thân bài cho đề ở Phần 8: Working from home will soon replace working in an office completely. To what extent do you agree or disagree?'],

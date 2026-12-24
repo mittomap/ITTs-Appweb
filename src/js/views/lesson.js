@@ -348,16 +348,17 @@
       }
       if (q.kind === 'order') {
         const ok = c && G.res === true;
-        return `<div class="q-body"><div class="line" aria-label="Câu bạn ghép">${G.sel.map((bi, p) => `<button class="tile ${c ? (ok ? 'good' : 'bad') : ''}" data-rm="${p}" ${c ? 'disabled' : ''}>${esc(q.bank[bi])}</button>`).join('') || '<span class="muted" style="font-size:14px">Bấm các ô chữ bên dưới…</span>'}</div>
+        return `<div class="q-body">${q.audio ? audioBox(q.audio, 'Đoạn ghi âm') : ''}<div class="line" aria-label="Câu bạn ghép">${G.sel.map((bi, p) => `<button class="tile ${c ? (ok ? 'good' : 'bad') : ''}" data-rm="${p}" ${c ? 'disabled' : ''}>${esc(q.bank[bi])}</button>`).join('') || '<span class="muted" style="font-size:14px">Bấm các ô chữ bên dưới…</span>'}</div>
           <div class="bank">${q.bank.map((t, bi) => { const u = G.sel.includes(bi); return `<button class="tile ${u ? 'ghost' : ''}" data-add="${bi}" ${u || c ? 'disabled' : ''}>${esc(t)}</button>`; }).join('')}</div></div>`;
       }
       if (q.kind === 'match') {
+        const nghe = q.audio ? `<div class="q-body">${audioBox(q.audio, 'Đoạn ghi âm')}</div>` : '';
         /* Nối xong từng cặp thì hai ô mang cùng một số; bấm lại ô đã nối là gỡ ra. Bấm Kiểm tra mới chấm (vòng chấm 2: nối là chấm luôn thì không kịp soát, sai không biết cặp nào) */
-        if (c) return `<div class="q-body"><ul class="mt-kq">${q.pairs.map((p, i) => { const y = q.pairs[G.mp[i]], ok = mtOk(q, i); return `<li class="${ok ? 'ok' : 'no'}"><b>${esc(p[0])}</b><span>${ok ? icon.check(16) : icon.x(16)} ${esc(y ? y[1] : '')}</span>${ok ? '' : `<span class="mt-dung">${esc(UT('lsMatchFix', 'Cặp đúng'))}: <b>${esc(p[1])}</b></span>`}</li>`; }).join('')}</ul></div>`;
+        if (c) return `${nghe}<div class="q-body"><ul class="mt-kq">${q.pairs.map((p, i) => { const y = q.pairs[G.mp[i]], ok = mtOk(q, i); return `<li class="${ok ? 'ok' : 'no'}"><b>${esc(p[0])}</b><span>${ok ? icon.check(16) : icon.x(16)} ${esc(y ? y[1] : '')}</span>${ok ? '' : `<span class="mt-dung">${esc(UT('lsMatchFix', 'Cặp đúng'))}: <b>${esc(p[1])}</b></span>`}</li>`; }).join('')}</ul></div>`;
         const so = {}; Object.keys(G.mp).forEach((l, k) => { so['L' + l] = so['R' + G.mp[l]] = k + 1; });
         const cell = (i, side, t) => { const n = so[side + i]; return `<button class="tile wide ${n ? 'mt-on' : (side === 'L' ? G.l : G.r) === i ? 'sel' : ''}" data-m="${side}${i}"${n ? ` aria-label="${esc(t)}, cặp số ${n}, bấm để gỡ"` : ''}>${n ? `<i class="mt-so">${n}</i>` : ''}<span>${esc(t)}</span></button>`; };
         const dai = q.pairs.some((p) => p[0].length > 40 || p[1].length > 40); /* câu dài: điện thoại xếp một cột, ô đang chọn đứng yên trên đầu để chọn ô ghép */
-        return `<div class="q-body match${dai ? ' dai' : ''}"><div>${dai ? `<small class="mt-n">${esc(UT('lsMatchA', '1. Chọn một câu ở nhóm này'))}</small>` : ''}${q.pairs.map((p, i) => cell(i, 'L', p[0])).join('')}</div><div>${dai ? `<small class="mt-n">${esc(UT('lsMatchB', '2. Chọn câu đi cùng ở nhóm này'))}</small>` : ''}${q.ro.map((i) => cell(i, 'R', q.pairs[i][1])).join('')}</div></div>`;
+        return `${nghe}<div class="q-body match${dai ? ' dai' : ''}"><div>${dai ? `<small class="mt-n">${esc(UT('lsMatchA', '1. Chọn một câu ở nhóm này'))}</small>` : ''}${q.pairs.map((p, i) => cell(i, 'L', p[0])).join('')}</div><div>${dai ? `<small class="mt-n">${esc(UT('lsMatchB', '2. Chọn câu đi cùng ở nhóm này'))}</small>` : ''}${q.ro.map((i) => cell(i, 'R', q.pairs[i][1])).join('')}</div></div>`;
       }
       if (q.kind === 'type') {
         const ok = c && G.res === true;

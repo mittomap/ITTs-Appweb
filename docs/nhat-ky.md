@@ -2,6 +2,10 @@
 
 Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi tiết ở đâu, còn dở gì. Repo công khai: không ghi mật khẩu, số điện thoại, đường dẫn Quản trị web. Nội dung lấy từ OLMS có nhật ký riêng: `docs/olms-nhat-ky.md`.
 
+## 24/12/2026
+
+- **APTIS B1 → B2 đủ file nghe:** kéo 338 file từ OLMS (187 bài), 6 phần nghe còn thiếu đã lên. Nút nghe nằm ngay ở câu cần nghe, câu sắp xếp và nối cũng có. docs/06 mục Nội dung lấy từ OLMS, docs/olms-nhat-ky.md.
+
 ## 23/12/2026
 
 - **Trang khóa gộp mọi chặng:** mỗi kỳ thi một trang, chặng đang học mở, chặng khác thu gọn, link chặng nào mở đúng chặng đó. Cột bài trong màn học theo cùng cách. docs/02 mục cuối, docs/10 mục 59.

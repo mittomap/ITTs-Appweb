@@ -87,4 +87,12 @@ r = run([G0[0], part('b', 6, 'r2', { _hong: 'dạng bài mới “kéo thả”'
   const chan = [['xoa'], ['doc', 'users', '-'], ['doc', 'orders', '-'], ['doc', 'student_profiles', '-'], ['doc', 'admins', '-'], ['doc', 'media/../users', '-'], ['doc', 'online_lessons/1', '-'], ['doc', 'online_lessons', '-', '_method=DELETE'], ['doc', 'online_lessons', '-', '--request=DELETE'], ['doc', 'online_lessons', '-XDELETE'], ['doc', 'online_lessons', '-', 'depth=5'], ['doc', 'online_lessons', '-', 'sort=-password'], ['doc', 'online_lessons', '-', 'limit=1\n--request\nDELETE'], ['doc', 'online_lessons', '-', 'where[id][in]=1'], ['dang-nhap', 'x'], []];
   const lot = chan.filter((a) => spawnSync('bash', [goi, ...a], { env: { PATH: process.env.PATH, OLMS_COOKIE_CFG: '/dev/null' }, input: '' }).status !== 9); ok(`goi.sh chặn ${chan.length} kiểu gọi ngoài phạm vi`, !lot.length, lot);
 }
+{ /* bài đang có trong app: trang dặn nghe thì phải có nút nghe ngay trên màn, không có trang đệm chỉ để nghe giám khảo (người duyệt 24/12/2026) */
+  const fs = require('fs'), path = require('path'), vm = require('vm'), dir = path.join(__dirname, '../../src/js/data'), thieu = [], dem = [];
+  fs.readdirSync(dir).filter((f) => /^sessions-aptis-b[12]\.js$/.test(f)).forEach((f) => { const w = { App: {} }; w.window = w; vm.runInNewContext(fs.readFileSync(path.join(dir, f), 'utf8'), w); const C = w.App.COURSE_SESSIONS;
+    Object.keys(C).forEach((c) => C[c].forEach((s) => s.parts.forEach((p, j) => { let co = false; p.pages.forEach((g, i) => { if (/^https?:/.test(g.audio || '')) co = true; const o = [c, s.no, j + 1, i + 1].join('/');
+      if (co && !g.audio && ['passage', 'order', 'match'].includes(g.kind) && (g.kind !== 'passage' || ((g.qs || []).length && !g.qs.some((q) => q.audio))) && /(?:^|\n)Nghe (?:lại|và)/.test(g.p || '')) thieu.push(o);
+      if (/^\P{L}*Nghe giám khảo hỏi/u.test(g.title || '') && (p.pages[i + 1] || {}).kind === 'speak' && !p.pages[i + 1].audio) dem.push(o); }); }))); });
+  ok('trang dặn "Nghe lại", "Nghe và…" đều có nút nghe', !thieu.length, thieu); ok('câu hỏi của giám khảo nghe ngay ở câu nói, không có trang đệm', !dem.length, dem);
+}
 console.log(bad ? bad + ' lỗi' : 'all passed'); process.exit(bad ? 1 : 0);
