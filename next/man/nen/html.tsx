@@ -11,8 +11,12 @@ const TEN: Record<string, string> = {
   autocomplete: 'autoComplete',
   colspan: 'colSpan',
   rowspan: 'rowSpan',
+  autofocus: 'autoFocus',
+  novalidate: 'noValidate',
+  autoplay: 'autoPlay',
+  playsinline: 'playsInline',
 };
-const CO = /^(disabled|hidden|checked|selected|readonly|open)$/;
+const CO = /^(disabled|hidden|checked|selected|readonly|open|inert|required|multiple|autofocus|novalidate|controls|muted|loop|autoplay|playsinline)$/;
 const kieu = (s: string) =>
   Object.fromEntries(
     s
@@ -37,8 +41,23 @@ const doi = (n: Node, i: number): ReactNode => {
         ? true
         : a.value;
   }
+  /* ô nhập trong chuỗi HTML tự giữ chữ đang gõ */
+  if (e.nodeName === 'INPUT') {
+    for (const [k, d] of [
+      ['value', 'defaultValue'],
+      ['checked', 'defaultChecked'],
+    ])
+      if (k in p && !(k === 'value' && /^(checkbox|radio|button)$/.test(String(p.type)))) {
+        p[d] = p[k];
+        delete p[k];
+      }
+  }
   const con = [...e.childNodes].map(doi);
-  return createElement(e.namespaceURI === 'http://www.w3.org/2000/svg' ? e.nodeName : e.nodeName.toLowerCase(), p, ...(con.length ? [con] : []));
+  return createElement(
+    e.namespaceURI === 'http://www.w3.org/2000/svg' ? e.nodeName : e.nodeName.toLowerCase(),
+    p,
+    ...(con.length === 1 && typeof con[0] === 'string' ? con : con.length ? [con] : []),
+  );
 };
 const NHO = new Map<string, ReactNode[]>(); /* icon, hình bé lặp lại rất nhiều lần */
 const doc = (h: string) => {

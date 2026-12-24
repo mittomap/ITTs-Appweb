@@ -9,7 +9,7 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | URL | Hàm | File |
 |---|---|---|
 | `#/khoa-hoc/<mã>/buoi-N[/phan-M\|/tu-danh-gia]` | `lesson` | `views/lesson.js` (+ `notes.js` ngăn sổ tay) |
-| `#/khoa-hoc/<mã>/so-cau-sai` | `mistakes` | `views/mistakes.js` |
+| `#/khoa-hoc/<mã>/so-cau-sai` | `mistakes` | React `next/man/hoc-vien/SoCauSai.tsx`; thẻ câu, danh sách `views/mistakes.js` |
 | `#/lo-trinh` | `plan` | `views/plan.js` |
 | Chặng bắt đầu, chọn chặng rồi tốc độ, hộp Đổi chặng, tốc độ | | `start-stage.js` (`A.startOf`, `A.startNeed`, `A.startAsk`, `A.startPick`, `A.startGo`, `A.startFast`: chặng tốc độ Nhanh) |
 | Ghi âm, nghe lại bài Nói (Luyện tập, Thi thử) | | `ghi-am.js` (`A.ghi`); bản ghi chỉ nằm trong phiên, không gửi đi |

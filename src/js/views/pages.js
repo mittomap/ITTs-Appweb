@@ -672,8 +672,7 @@
     const side = `<div class="sess-side">${open ? `<a class="btn btn-sm ${state === 'new' ? 'b-r' : 'b-o'}" href="${A.url.lesson(s.id)}" tabindex="-1">${state === 'new' ? 'Bắt đầu' : state === 'passed' || state === 'done' ? 'Ôn lại' : 'Học tiếp'}</a>` : `<button class="btn btn-sm b-o" data-locked="${i}" tabindex="-1">${esc(A.skipText('skipBtn', { s: 'Bài ' + s.no }))}</button>`}${A.notesBtns ? `<div class="sess-nb">${A.notesBtns(s, 'sn-btn')}</div>` : ''}</div>`;
     return `<div class="sess-row" data-tour-at="sessions">${open ? `<a class="sess ${state}" href="${A.url.lesson(s.id)}">${inside}</a>` : `<button class="sess locked" data-locked="${i}" aria-label="Bài ${s.no}: ${esc(s.title)}. ${esc(A.skipText('skipBadge', { prev: 'Bài ' + i }))}. Bấm để mở">${inside}</button>`}${side}</div>`;
   };
-  /* ---------- Tiến độ ----------
-     Tầng 1: số liệu chung (chuỗi ngày). Tầng 2: theo khóa đang chọn. Tầng 3: Luyện tập theo kỳ thi (kho chung, không thuộc khóa). */
+  /* ---------- Tiến độ: phần tính ---------- */
   const lessonSkill = (sessions) => {
     const out = { listening: [0, 0], reading: [0, 0], writing: [0, 0], speaking: [0, 0] };
     const map = (q) => A.qt && (A.qt.EXT[q.kind] || {}).skill ? A.qt.EXT[q.kind].skill : q.kind === 'speak' || q.kind === 'ar' ? 'speaking' : q.kind === 'write' ? 'writing' : q.audio || q.kind === 'dialogue' ? 'listening' : 'reading';
@@ -682,123 +681,11 @@
   };
   /* Dòng lịch sử mở lại được bài: đề luyện có bài đã nộp (chỉ lần gần nhất của đề), đề thi thử, đề Tổng hợp mở màn kết quả của đề */
   const histUrl = (t) => { const L = store.get().tests; if (L.find((x) => x.id === t.id) !== t) return ''; if (t.skill === 'mock') return A.MOCKS.some((x) => x.id === t.id) && A.testDone('m', t.id) ? A.url.mock(t.id) : ''; if (t.skill === 'mixed') return A.PRACTICE.some((x) => x.id === t.id) ? A.url.exam(t.id, true) : ''; return A.lastResult && A.lastResult(t.id) ? A.url.result(t.id) : ''; };
-  const courseSessions = (c) => A.sessionsOf(c.id);
   /* Tiến độ: mỗi chặng một mục, là tốc độ đang theo; tốc độ khác chỉ thêm khi đã học bài ở đó (gói chung mở sẵn mọi tốc độ) */
   const motTocDo = (c) => { const v = A.startOf ? A.startOf(c.exam) : '', g = A.gocChang(c), theo = A.gocChang(A.findCourse(v)) === g ? v : A.COURSES.some((x) => x.id === g.id && x.owned) ? g.id : c.id; return c.id === theo || A.sessionsOf(c.id).some((s) => A.didSes(s.id)); };
-  A.views.progress = () => {
-    const owned = ((L, K) => L.sort((a, b) => K.indexOf(a.exam) - K.indexOf(b.exam)))(A.COURSES.filter((c) => c.owned && motTocDo(c)), A.xepKy(A.examList())); /* kỳ thi còn hạn trước */
-    let cid = sessionStorage.getItem('itts-prog-c'); { const e = sessionStorage.getItem('itts-ex'), k = owned.find((c) => c.id === cid); if (e && (!k || k.exam !== e)) cid = (owned.find((c) => c.exam === e && c.id === A.myCourse()) || owned.find((c) => c.exam === e && A.courseAccess(c.id) === 'on') || owned.find((c) => c.exam === e) || {}).id || cid; } if (!owned.find((c) => c.id === cid)) cid = (owned.find((c) => c.id === A.myCourse()) || owned.find((c) => c.id === A.MAIN_COURSE) || owned[0] || {}).id;
-    return {
-      title: 'Tiến độ học tập', edit: () => '#/quy-tac-hoc',
-      html() {
-        const st = store.get(), c = owned.find((x) => x.id === cid), PT = A.pager('tests', st.tests || []);
-        const skillRows = (sk) => `<div class="skill-rows">${Object.keys(sk).map((k) => { const m = A.skillMeta[k], v = sk[k][1] >= 5 ? /* mới làm một hai hoạt động thì chưa đủ để nói bao nhiêu % */ Math.round(sk[k][0] / sk[k][1] * 100) : 0; return `<div class="skill-row"><span class="nm"><span class="ico" style="width:30px;height:30px;border-radius:8px;background:${m.tint};color:${m.color}">${icon[m.icon](15)}</span>${m.name}</span><div class="bar"><i style="width:${v}%;background:${m.color}"></i></div><span class="v">${sk[k][1] >= 5 ? v + '%' : '–'}</span></div>`; }).join('')}</div>`;
-        /* Sắp lại 16/12/2026 theo điều học viên cần biết nhất (docs/02): 1) Tổng quan: tỷ lệ đậu, khóa, thi thử, chuỗi ngày;
-           2) Cần luyện thêm: điểm mạnh, yếu theo dạng câu (kèm gợi ý luyện) cạnh kỹ năng trong bài học của khóa; 3) Thói quen: 7 ngày gần nhất học ngày nào, nhịp học; 4) Lịch sử */
-        /* Điểm luyện tập TB chỉ tính đề của kỳ thi khóa đang chọn; quy ra bậc chỉ với VSTEP */
-        const exP = (owned.find((x) => x.id === cid) || {}).exam || A.startExam(), exOf = (t) => { const T = A.PRACTICE.find((x) => x.id === t.id); return T ? A.examOf(T) : 'VSTEP'; };
-        const pt = st.tests.filter((t) => t.skill !== 'mock' && !t.phan && exOf(t) === exP), hasP = A.PRACTICE.some((x) => A.examOf(x) === exP), hasM = A.MOCKS.some((x) => A.examOf(x) === exP); /* kỳ thi chưa có đề (TOEIC học bằng video): không hiện ô điểm luyện tập, thi thử, lối sang Luyện tập */
-        const sc = pt.filter((t) => t.score10 != null), avg = sc.length ? sc.reduce((a, t) => a + t.score10, 0) / sc.length : null;
-        const tabs = owned.length > 3 ? `<label class="pg-csel"><span class="vh">Chọn chặng</span><select class="mk-sel" data-pcs>${owned.map((x) => `<option value="${x.id}"${x.id === cid ? ' selected' : ''}>${esc(A.courseName(x))}</option>`).join('')}</select></label>` : owned.length > 1 ? `<div class="pg-ctabs" role="tablist" aria-label="Chọn chặng">${owned.map((x) => `<button role="tab" data-pc="${x.id}" aria-selected="${x.id === cid}">${esc(A.courseName(x))}</button>`).join('')}</div>` : '';
-        let kC = '', kM = '', skills = '';
-        if (c) {
-          const S = courseSessions(c), done = S.filter((s) => A.sessionStats(s).done).length, tot = A.courseTotalN(c), pct = A.courseProgress(c);
-          const mocks = st.tests.filter((t) => { if (t.skill !== 'mock' || t.score10 == null || t.phan) return false; const M = A.MOCKS.find((x) => x.id === t.id); return M ? A.examOf(M) === c.exam : c.exam === 'VSTEP'; });
-          kC = `<div class="card kpi"><small>Hoàn thành ${esc(A.courseName(c))}</small><b>${pct}%</b><div class="bar"><i style="width:${pct}%"></i></div><small>${done}/${tot} bài${S.length ? '' : ' · bài học đang soạn'}</small></div>`;
-          if (hasM) kM = `<div class="card kpi"><small>Thi thử ${c.exam} gần nhất</small><b>${mocks.length ? A.num1(mocks[0].score10) : '—'}</b><small>${mocks.length ? mocks.length + ' lần thi' : esc(A.uiTx(st.tests.some((t) => { const M = t.skill === 'mock' && t.phan && A.MOCKS.find((x) => x.id === t.id); return M && A.examOf(M) === c.exam; }) ? 'kpMkPhan' : 'kpMk0'))}</small></div>`;
-          skills = `<section class="card pad stack pg-sk"><h3 class="pg-h3">Kỹ năng trong bài học ${esc(A.courseName(c))}</h3><p class="muted pg-note">Tỷ lệ đúng trong những câu bạn đã làm.</p>${S.length ? skillRows(lessonSkill(S)) : '<p class="muted">Chặng này chưa mở bài nào. Số liệu sẽ hiện khi bạn bắt đầu học.</p>'}</section>`;
-        }
-        const kP = !hasP || (c && avg == null) ? '' : `<div class="card kpi"><small>Điểm luyện tập ${esc(exP)} trung bình</small><b>${avg == null ? '—' : A.num1(avg)}</b><small>${avg == null ? 'Chưa làm đề nào' : /* đề luyện từng kỹ năng, đề rút gọn: chỉ nói điểm, không quy ra bậc cả bài thi */ pt.length + ' đề'}</small></div>`;
-        /* Tỷ lệ đậu chỉ tính cho VSTEP (A.passOdds): khóa APTIS thì không hiện. Tab khóa nằm ngay trên các ô nó điều khiển, tách khỏi ô tỷ lệ đậu (theo trình độ mục tiêu ở Hồ sơ) */
-        const odds = A.oddsBlock && exP === 'VSTEP' ? A.oddsBlock() : '';
-        const s1 = A.sessionsOf(cid || A.myCourse() || A.MAIN_COURSE)[0], fresh = !st.tests.length && !Object.keys(st.lessons || {}).length;
-        /* Khối mở đầu: đã học tới đâu và bấm học tiếp. Chưa có bài chấm điểm thì KHÔNG bày biểu đồ trống, chỉ nói một câu là sẽ có gì (người duyệt 22/12/2026) */
-        const cs = c ? courseSessions(c) : [], live = !!c && A.courseAccess(c.id) === 'on', nx = live ? cs.find((x) => !A.sessionStats(x).done) : null, scored = st.tests.some((t) => t.score10 != null) || cs.some((x) => A.sessionStats(x).started);
-        const hero = !c ? '' : A.hz({ mood: 'happy', k: tabs ? tabs : `<span>${esc(A.courseName(c))}</span>`, t: `${A.courseDoneN(c)}<small>/${A.courseTotalN(c)}</small> ${esc(A.uiTx('hzSes'))}`,
-          s: nx ? esc(A.uiTx('hzNextIs', { n: nx.no, ten: nx.title })) : '', mid: A.hzSteps(cs, A.courseTotalN(c), nx, A.courseDoneTx(c), 1, !live),
-          cta: nx ? `<a class="btn b-r" href="${A.url.lesson(nx.id)}">${esc(A.uiTx(A.sessionStats(nx).started ? 'hzGoOn' : 'hzStart'))} ${icon.next(18)}</a>` : A.courseAccess(c.id) === 'exp' ? `<button type="button" class="btn b-r" data-renew="${c.id}">${esc(T_('mapRenew', 'Gia hạn'))}</button>` : '', more: store.streak() > 0 ? `<button type="button" class="hz-tip" data-streak>${icon.flame(16)} ${esc(A.uiTx('hzStreak', { n: store.streak() }))}</button>` : '' });
-        /* Chưa có điểm: bày sẵn bốn kỹ năng, bấm ô nào làm bài đầu tiên của kỹ năng đó, thay cho trang trống */
-        const skEmpty = () => { const L = (exP === 'APTIS' ? ['core'] : []).concat(['listening', 'reading', 'writing', 'speaking']).map((k) => { const P = A.PRACTICE.filter((x) => x.skill === k && A.examOf(x) === exP); return P.length ? { m: A.skMeta(k), T: P.find((x) => A.guestCan('p', x.id)) } : null; }).filter(Boolean); if (L.length < 2) return '';
-          return `<section class="stack"><h2>${esc(A.uiTx('hzSkill'))}</h2><div class="hz-next hz-sk">${L.map(({ m, T }) => `<${T ? `a href="${A.url.exam(T.id)}"` : 'div'} class="card hz-n"><span class="ico" style="background:${m.tint};color:${m.color}">${icon[m.icon](20)}</span><b>${esc(m.name)}</b><i class="bar"></i><span class="muted">${esc(A.uiTx('hzNoScore'))}</span>${T ? `<small>${esc(A.uiTx('hzTry1'))} ${icon.next(14)}</small>` : ''}</${T ? 'a' : 'div'}>`).join('')}</div></section>`; };
-        if (!c && fresh) return A.hz({ mood: 'hi', t: esc(A.uiTx('hzFirst')), s: esc(A.uiTx(hasP ? 'progFresh' : 'progFreshLes')), cta: ((H) => `<a class="btn b-r" href="${H.href}">${esc(H.btn)}</a>`)(A.heroCta()), more: hasP ? `<a class="btn b-o" href="#/luyen-tap">${esc(A.uiTx('hzPrac'))}</a>` : '' }) + skEmpty();
-        if (hero && !scored) return `${hero}${skEmpty() || `<section class="card pad hz-wait">${icon.chart(28)}<div><b>${esc(A.uiTx('hzNoData'))}</b><p class="muted">${esc(A.uiTx(hasP ? 'hzNoDataS' : 'progFreshLes'))}</p></div>${hasP ? `<a class="btn b-o" href="#/luyen-tap">${esc(A.uiTx('hzPrac'))}</a>` : ''}</section>`}`;
-        if (hero) { kC = ''; if (!st.tests.some((t) => t.skill === 'mock' && (t.score10 != null || t.phan))) kM = ''; }
-        return `${hero}
-        <section class="stack pg-sec"><div class="sec-h"><h2>Tổng quan</h2></div>
-          <div class="pg-top${odds ? '' : ' no-odds'}">${odds ? `<div class="card pad pg-odds">${odds}</div>` : ''}<div class="kpis pg-kpis">${kC}${kM}${kP}
-            ${hero ? '' : `<button class="card kpi kpi-btn" data-streak><small>Chuỗi ngày học <span class="kpi-ic" style="color:var(--org)">${icon.flame(14)}</span></small><b>${store.streak()} ngày</b><small>Bấm để xem lịch</small></button>`}</div></div></section>
-        <section class="stack pg-sec"><div class="sec-h"><h2>${esc(A.uiTx('hzSkill'))}</h2>${hasP ? '<a class="muted" style="font-size:14px" href="#/luyen-tap">Mở Luyện tập</a>' : ''}</div>
-          ${fresh ? `<div class="card empty">${cam('think', 64)}<p class="muted">${esc(A.uiTx(!hasP ? 'progFreshLes' : 'progFresh'))}</p><div class="row" style="justify-content:center;gap:8px">${s1 ? `<a class="btn b-r" href="${A.url.lesson(s1.id)}">Học Bài 1</a>` : ''}${hasP ? `<a class="btn ${s1 ? 'b-o' : 'b-r'}" href="#/luyen-tap">Làm đề luyện</a>` : ''}</div></div>` : `<div class="pg-two">${A.weakCard && A.myExams(A.examList()).includes('VSTEP') && A.weakTypes().some((x) => x.n) ? A.weakCard() : ''}${skills}</div>`}</section>
-        <section class="stack pg-sec"><div class="sec-h"><h2>Thói quen học</h2><span class="muted" style="font-size:13px">Chung cho mọi chặng</span></div>
-          <div class="pg-two">${A.streakWeek ? A.streakWeek() : ''}${A.pace ? A.pace.card() : ''}</div></section>
-        ${!hasP && !hasM && !st.tests.length ? '' : `<section class="card pad stack pg-sec"><div class="row"><h3 class="pg-h3">Lịch sử luyện tập & thi thử</h3></div>
-            ${st.tests.length ? `<div class="hist" data-pgl="tests">${PT.rows.map((t) => { const u = histUrl(t); return `<${u ? `a href="${u}"` : 'div'}><span>${esc(t.title)}${t.flags ? ` <i class="tag ${A.clk.cheated(t.flags) ? 't-red' : 't-gray'} clk-tag" title="${esc(A.clk.text(t.flags))}">${A.clk.cheated(t.flags) ? 'Có can thiệp' : 'Rời trang'}</i>` : ''}</span><span class="muted">${new Date(t.date).toLocaleDateString('vi-VN')}</span><b>${t.score10 != null ? (t.n ? `<small class="muted">${esc(A.uiTx('histRaw', { dung: A.num1(t.r), tong: t.n }))}</small> ` : '') + A.num1(t.score10) + '/10' + (t.phan ? ` <small class="muted">${esc(A.uiTx('histPhan'))}</small>` : '') : t.trang ? esc(A.uiTx('histTrang')) : t.skill === 'speaking' ? 'Đã nói' : t.words + ' từ'}${u ? icon.next(14) : ''}</b></${u ? 'a' : 'div'}>`; }).join('')}</div>${PT.html}` : `<p class="muted">${esc(A.uiTx('progNoHist'))}</p>`}
-          </section>`}`;
-      },
-      onChange(e) { if (e.target.dataset.pcs == null) return; cid = e.target.value; sessionStorage.setItem('itts-prog-c', cid); A.pickExam((A.findCourse(cid) || {}).exam); return true; },
-      onClick(b) { if (b.dataset.pc) { cid = b.dataset.pc; sessionStorage.setItem('itts-prog-c', cid); A.pickExam((A.findCourse(cid) || {}).exam); return true; } }
-    };
-  };
-
-  /* ---------- Hồ sơ ---------- */
-  /* Thẻ đầu trang giữ hai việc hay cần nhất: Cập nhật thông tin (mở form ngay dưới thẻ) và Đăng xuất (anh 22/12/2026: không để tận cuối trang) */
-  A.views.profile = () => { let editing = /thong-tin$/.test(A.loc.hash); /* #/ho-so/thong-tin: mở sẵn form */
-    const av = (p) => esc((p.name || 'B').trim().charAt(0).toUpperCase()), nm = (p) => esc(p.name || 'Học viên The Tutors'), goalL = () => { const t = A.targetField(); return `${t.set ? 'Mục tiêu ' + esc(t.exam + ' ' + t.val) : esc(A.uiTx('noGoal'))}`; };
-    return {
-    title: 'Hồ sơ', edit: () => (/ban-dong-hanh/.test(A.loc.hash) ? '#/ban-dong-hanh' : '#/thong-tin-trung-tam'),
-    html() {
-      const p = store.get().profile;
-      /* Mục ít dùng thu thành một dòng, bấm thì mở tại chỗ (docs/10: việc hay làm ở trên, phần còn lại gập) */
-      const sec = (id, ic, key, body, open) => `<details class="pf-sec" id="${id}"${open || (document.getElementById(id) || {}).open ? ' open' : ''}><summary class="hb-row"><span class="hw-ic" aria-hidden="true">${(icon[ic] || icon.gear)(18)}</span><span class="hb-tx"><b>${esc(A.uiTx(key))}</b></span>${icon.next(16)}</summary><div class="stack pf-body">${body}</div></details>`;
-      const u = A.auth && A.auth.user(), T = A.UI_TEXT || {};
-      return `<section class="card pad pf-head"><span class="avatar">${av(p)}</span><div><h2 style="font-size:22px">${nm(p)}</h2><p class="muted pf-goal">${goalL()}</p>${u ? `<p class="muted pf-acct">${esc(T.acctTitle || 'Tài khoản')}: ${esc(u.phone || u.id + (u.id === 'admin' ? ' · quản trị' : ' · học viên mẫu'))}</p>` : ''}${A.titles ? A.titles.chip() : ''}</div>
-        <div class="pf-acts"><button class="btn b-o btn-sm" data-act="pfedit" aria-expanded="${editing}">${editing ? icon.check(16) : icon.pen(16)} ${esc(editing ? A.uiTx('profEditDone', {}) || 'Xong' : A.uiTx('profEditBtn', {}) || 'Cập nhật thông tin')}</button>${u ? `<button class="btn b-link btn-sm" data-logout>${esc(T.logoutBtn || 'Đăng xuất')}</button>` : ''}</div></section>
-      ${A.auth && A.auth.who === 'demo' && A.demoOwnAsk ? (() => { const O = A.demoOwn(), D = A.demoAdd(), nM = D.mods.filter((x) => A.MODULES[x]).length, dang = [O.length ? O.join(', ') : A.uiTx('demoOwnNone', {})].concat(D.mt.length ? A.uiTx('demoAddMt', {}) + ' ' + D.mt.map((k) => A.uiTx('demoAdd_' + k, {})).join(', ') : [], nM ? A.uiTx('demoAddN', { n: nM }) : []).join(' · '); return `<button type="button" class="hb-row pf-own" data-demoown><span class="hw-ic" aria-hidden="true">${icon.book ? icon.book(18) : icon.gear(18)}</span><span class="hb-tx"><b>${esc(A.uiTx('demoOwnRow', {}))}</b><small>${esc(dang)}</small></span><span class="btn b-o btn-sm">${esc(A.uiTx('demoOwnEdit', {}))}</span></button>`; })() : ''}
-      ${A.ordCard ? A.ordCard() : ''}
-      ${editing ? `<section class="card pad stack" id="pf-info"><div><h2 style="font-size:18px">Thông tin học tập</h2><p class="muted" style="font-size:14px">${esc(A.uiTx('profEditNote', {}))}</p></div>
-        <div class="form">
-          <div class="field"><label for="f-name">Tên hiển thị</label><input id="f-name" data-f="name" value="${esc(p.name)}" placeholder="Ví dụ: Lan" autocomplete="nickname"></div>
-          <div class="field"><label for="f-full">Họ và tên đầy đủ</label><input id="f-full" data-f="fullName" value="${esc(p.fullName || '')}" placeholder="Ví dụ: Nguyễn Thị Lan" autocomplete="name" maxlength="60"></div>
-          <div class="field"><label for="f-phone">Số điện thoại</label><input id="f-phone" type="tel" inputmode="tel" maxlength="11" data-f="phone" value="${esc(p.phone || '')}" autocomplete="tel"></div>
-          <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" data-f="email" value="${esc(p.email || '')}" autocomplete="email" maxlength="80"><small class="muted">Dùng khi mua khóa và nhận biên nhận</small></div>
-          ${A.targetInputs('f-target', 'data-f', 'Trình độ mục tiêu')}
-          <div class="field"><label for="f-date">Ngày thi dự kiến</label><input id="f-date" type="date" data-f="examDate" value="${esc(p.examDate)}">${A.hien('lotrinh') ? '<a class="pf-plan" href="#/lo-trinh">Xem lộ trình đến ngày thi ›</a>' : ''}</div>
-        </div></section>` : ''}
-      ${A.accountTable()}${A.orderHistory ? A.orderHistory() : ''}
-      ${A.examRegCard ? A.examRegCard() : ''}
-      ${A.tkNote ? A.tkNote() : ''}
-      <section class="card pad stack"><div><h2 style="font-size:18px">${esc(A.uiTx('pfMore'))}</h2>${A.tk && A.tk.savedAt && A.tk.savedAt() ? `<p class="muted" style="font-size:14px">${esc(A.uiTx('tkSaved', { luc: ((d) => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' ' + A.fmtDate(d))(new Date(A.tk.savedAt())) }))}</p>` : ''}</div><div class="hb-l">
-      ${A.auth && A.auth.canPass ? `<button type="button" class="hb-row" data-passdlg><span class="hw-ic" aria-hidden="true">${icon.lock(18)}</span><span class="hb-tx"><b>${esc(A.uiTx('passT'))}</b></span>${icon.next(16)}</button>` : ''}
-      ${A.titles && A.titles.count ? `<a class="hb-row" href="${A.url.titles()}"><span class="hw-ic" aria-hidden="true">${icon.award(18)}</span><span class="hb-tx"><b>${esc(A.uiTx('pfTitles'))}</b><small>${esc(A.uiTx('pfTitlesN', A.titles.count()))}</small></span>${icon.next(16)}</a>` : ''}
-      ${sec('buddy', 'user', 'pfBuddy', `<p class="muted" style="font-size:14px">Bạn đồng hành khen, chọc và động viên bạn trong bài học, tập viết và thi thử. Mỗi bé một giọng, đổi lúc nào cũng được. Bạn có thể đặt tên riêng cho bé, tên mới hiện ở mọi lời thoại (lưu trên máy này).</p>${A.buddyCards()}`, /ban-dong-hanh/.test(A.loc.hash))}
-      ${sec('giao-dien', 'gear', 'pfLook', `<div class="stack" style="gap:6px"><b style="font-size:14px">Màu nhấn</b><div class="seg" role="group" aria-label="Màu nhấn">${[['buddy', 'Theo bé đồng hành'], ['brand', 'Đỏ The Tutors']].map((t) => `<button data-bdtheme="${t[0]}" aria-pressed="${(p.bdTheme || 'buddy') === t[0]}">${t[1]}</button>`).join('')}</div><p class="muted" style="font-size:13px">Khi chọn Theo bé, nút chính, mục đang chọn và khung chào sẽ có màu của ${A.buddyName()}. Màu báo đúng, sai vẫn giữ nguyên.</p></div>${A.tiengSw()}`)}
-      ${(() => { const C = A.contact(), tel = String(C.hotline || '').replace(/[^\d+]/g, ''), row = (k, v) => (v ? `<div class="co-kv-r"><span>${k}</span><b>${v}</b></div>` : '');
-        return C.hotline || C.zalo || C.email || (C.branches || []).length ? sec('lien-he', 'phone', 'pfContact', `<div><p class="muted" style="font-size:14px">Cần hỗ trợ về khóa học, thanh toán hay đăng ký thi, bạn gọi hoặc nhắn cho ${esc(C.brand || 'trung tâm')}.</p></div>
-          <div class="co-kv">${row('Hotline', tel ? `<a href="tel:${esc(tel)}">${esc(C.hotline)}</a>` : '')}${row('Zalo', C.zalo ? `<a href="https://zalo.me/${esc(String(C.zalo).replace(/[^\d]/g, ''))}" target="_blank" rel="noopener">${esc(C.zalo)}</a>` : '')}${row('Email', C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : '')}${row('Website', /^https?:\/\//.test(C.website || '') ? `<a href="${esc(C.website)}" target="_blank" rel="noopener">${esc(String(C.website).replace(/^https?:\/\//, ''))}</a>` : '')}${[C.facebook, C.facebook2].filter((u) => /^https?:\/\//.test(u || '')).map((u, i, L) => row(L.length > 1 ? 'Fanpage ' + (i + 1) : 'Fanpage', `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(String(u).replace(/^https?:\/\/(www\.)?/, ''))}</a>`)).join('')}${(C.branches || []).filter(Boolean).map((b, i) => row('Cơ sở ' + (i + 1), esc(b))).join('')}</div>${C.company ? `<small class="muted">${esc(C.company)}</small>` : ''}`) : ''; })()}
-      ${sec('du-lieu', 'trash', 'pfData', `${A.demo && A.demo.on() ? `<div class="row pf-dt"><div><b>Dữ liệu mẫu</b><p class="muted" style="font-size:14px">Bản demo có sẵn tiến độ, câu sai, kết quả và đơn mua để bạn xem app hoạt động thế nào. Dữ liệu được làm mới mỗi ngày, nên những gì bạn làm hôm nay sẽ được thay bằng bộ mẫu vào ngày mai.</p></div><button class="btn b-o" data-act="reset">Làm mới ngay</button></div>`
-        : `<div class="row pf-dt"><div><b>Xóa tiến độ học</b><p class="muted" style="font-size:14px">Xóa bài đã học và kết quả làm bài, không lấy lại được. Khóa đã mua, đơn hàng và ngày Mentor vẫn giữ nguyên.</p></div><button class="btn b-o" data-act="reset">Xóa tiến độ</button></div>`}${u && u.phone ? `<div class="row pf-dt"><div><b>${esc(T.acctDel || 'Gỡ tài khoản khỏi máy này')}</b><p class="muted" style="font-size:14px">${esc(T.acctDelNote || 'Thao tác này xóa họ tên, số điện thoại, mật khẩu và mọi tiến độ của tài khoản khỏi trình duyệt. Sau khi xóa thì không khôi phục được.')}</p></div><button class="btn b-o" data-act="delacct">${esc(T.acctDelBtn || 'Xóa tài khoản')}</button></div>` : ''}`)}
-      </div></section>${A.SHOW_ADMIN_LINK ? `<a class="pf-adm" href="admin.html">${A.icon.gear(18)} Trang quản trị</a>` : ''}`;
-    },
-    onClick(b) {
-      const p = store.get().profile;
-      if (b.dataset.act === 'pfedit') { editing = !editing; return true; }
-      if (b.dataset.bdtheme) { p.bdTheme = b.dataset.bdtheme; store.save(); A.applyBuddyTheme(); document.querySelectorAll('[data-bdtheme]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.bdtheme === p.bdTheme)); return true; }
-      /* Xóa tài khoản tạo trên máy (auth.js): bấm hai lần như Xóa tiến độ. Bản thật phải xóa ở máy chủ (docs/04) */
-      if (b.dataset.act === 'delacct') { if (b.dataset.confirm) { const xoa = () => A.auth.removeAccount(); /* lưu lần cuối lên máy chủ rồi mới gỡ khỏi máy */ if (A.tk && A.tk.sync) { b.disabled = true; Promise.race([A.tk.sync(), new Promise((r) => setTimeout(r, 6000))]).then(xoa, xoa); } else xoa(); return true; } b.dataset.confirm = '1'; b.textContent = (A.UI_TEXT || {}).acctDelSure || 'Bấm lần nữa để gỡ'; b.className = 'btn b-r'; return; }
-      if (b.dataset.act === 'reset') {
-        const demo = A.demo && A.demo.on();
-        if (b.dataset.confirm) { if (demo) A.demo.seed(); else store.reset(); A.toast(demo ? 'Đã làm mới dữ liệu mẫu' : 'Đã xóa tiến độ'); return true; }
-        b.dataset.confirm = '1'; b.textContent = demo ? 'Bấm lần nữa để làm mới' : 'Bấm lần nữa để xóa'; b.className = 'btn b-r';
-      }
-    },
-    onChange(e) {
-      const f = e.target.dataset.f; if (!f) return;
-      A.setProfile(f, e.target.value); A.toast('Đã lưu');
-      /* Chỉ thay chữ ở thẻ đầu, không vẽ lại trang: vẽ lại thì Tab sang ô sau mất con trỏ, gõ xong bấm thẳng nút thì mất cú bấm */
-      const H = document.querySelector('.pf-head'), p = store.get().profile; if (!H) return true;
-      H.querySelector('.avatar').innerHTML = av(p); H.querySelector('h2').innerHTML = nm(p); H.querySelector('.pf-goal').innerHTML = goalL();
-    }
-  }; };
+  const kyTD = () => { const K = A.xepKy(A.examList()); return A.COURSES.filter((c) => c.owned && motTocDo(c)).sort((a, b) => K.indexOf(a.exam) - K.indexOf(b.exam)); }; /* kỳ thi còn hạn trước */
+  /* Màn Tiến độ, Hồ sơ viết bằng React: next/man/hoc-vien/ */
+  A.tienDo = { ky: kyTD, kyNang: lessonSkill, link: histUrl };
 
   /* Link sai, đề đã gỡ, hay link riêng của tài khoản khác (đơn hàng, bài Mentor giao): nói vì sao và đưa về đúng khu vừa mở */
   A.views.notFound = () => { const h = A.loc.hash, own = /^#\/(thanh-toan\/don-hang|luyen-tap\/bai-mentor|dang-ky-thi)\//.test(h), g = A.auth && A.auth.guest;

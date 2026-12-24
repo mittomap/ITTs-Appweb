@@ -19,6 +19,8 @@ export function DauTrang({
   ten,
   phu,
   ben,
+  cls,
+  tour,
 }: {
   mood?: string;
   dau?: ReactNode;
@@ -26,9 +28,11 @@ export function DauTrang({
   ten: ReactNode;
   phu?: ReactNode;
   ben?: ReactNode;
+  cls?: string;
+  tour?: string;
 }) {
   return (
-    <section className="card ph">
+    <section className={'card ph' + (cls ? ' ' + cls : '')} data-tour-at={tour}>
       {dau !== undefined ? dau : <Be mood={mood} s={52} />}
       <div className="ph-tx">
         {tren ? <div className="eyebrow">{tren}</div> : null}
@@ -39,16 +43,30 @@ export function DauTrang({
     </section>
   );
 }
-/* Khối mở đầu có bé lớn (A.hz) */
-export function MoDau({ mood, tren, ten, phu }: { mood: string; tren: string; ten: string; phu: ReactNode }) {
+/* Khối mở đầu có bé lớn (A.hz). giua: đường bài học, bậc thang...; nut: nút chính và nút phụ */
+export function MoDau({
+  mood,
+  tren,
+  ten,
+  phu,
+  giua,
+  nut,
+}: {
+  mood: string;
+  tren?: ReactNode;
+  ten: ReactNode;
+  phu?: ReactNode;
+  giua?: ReactNode;
+  nut?: ReactNode;
+}) {
   return (
     <section className="hz">
       <div className="hz-tx">
-        <div className="hz-k">
-          <span>{tren}</span>
-        </div>
+        {tren ? <div className="hz-k">{typeof tren === 'string' ? <span>{tren}</span> : tren}</div> : null}
         <h2 className="hz-t">{ten}</h2>
-        <p className="hz-s">{phu}</p>
+        {phu ? <p className="hz-s">{phu}</p> : null}
+        {giua}
+        {nut ? <div className="hz-a">{nut}</div> : null}
       </div>
       <div className="hz-be">
         <Be mood={mood} s={180} />

@@ -13,7 +13,8 @@ Anh đổi cách làm ngày 24/12/2026: app **không bày lịch thi, không cho
 ## File
 | Việc | File |
 |---|---|
-| Trang học viên, nhắc ở Trang chủ, thẻ ở Hồ sơ | `src/js/views/examreg.js` |
+| Ba màn học viên (React) | `next/man/thi/` (sửa xong chạy `build.sh`, kiểm `man-react-test.js`) |
+| Trạng thái, ngày tuần, gửi máy chủ, nhắc ở Trang chủ, thẻ ở Hồ sơ | `src/js/views/examreg.js` (`A.thi`) |
 | Kỳ thi nhận, bậc, bài thi, tên ô (`A.EXAM_REG`); danh bạ cho nhân viên (`A.EXAM_CENTERS`) | `src/js/data/examreg.js` |
 | Câu chữ (`er...` trong `UI_TEXT`) | `src/js/data/settings.js` |
 | Trang xử lý trong admin | `src/admin/examregs.js` (`A.admPages.examregs`, `A.erAdmin`) |

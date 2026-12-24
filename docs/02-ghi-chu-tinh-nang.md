@@ -176,7 +176,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 ### 6. Sổ câu sai
 - **Mô tả:** Ba sổ riêng: bài học (theo khóa), Luyện tập, Thi thử. Lọc theo bài học/kỹ năng/trạng thái; nút Làm lại câu sai, Làm lại câu này, Đã hiểu, Hỏi Mentor câu này. Làm lại đúng thì sang Đã xong.
 - **Đơn vị đếm là câu** (22/12/2026): bài đọc, bài nghe sai 6 câu thì tính 6 (`A.mistakes.qn`), khớp màn cuối bài.
-- **File chính:** `src/js/views/mistakes.js` (bài học, đọc từ `S.lessons`), `src/js/views/wbook.js` (Luyện tập, Thi thử).
+- **File chính:** `next/man/hoc-vien/SoCauSai.tsx` (màn), `src/js/views/mistakes.js` (thẻ câu, danh sách; bài học, đọc từ `S.lessons`), `src/js/views/wbook.js` (Luyện tập, Thi thử).
 - **Dữ liệu:** bài học trong `S.lessons`; Luyện tập `S.pwrong`; Thi thử `S.mwrong` (mỗi câu lưu bản chụp đề, phương án, đáp án, giải thích). Bộ lọc ở `sessionStorage` (`itts-mk`, `itts-wb-p|m`).
 - **Giới hạn:** Viết, Nói, Flashcard không vào sổ (tự chấm).
 

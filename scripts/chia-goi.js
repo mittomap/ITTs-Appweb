@@ -3,7 +3,7 @@
    - hv      gói mở đầu: khung app, Trang chủ, trang khách, Khóa học, giỏ hàng; khung buổi học và khung đề (không có nội dung)
    - hoc     mã học một buổi (bài học, video tương tác)
    - sau     mã các trang mở sau (luyện tập, thi thử, Hỏi Mentor, Sổ tay, trợ lý bé...), tải ngay khi trang đầu đã hiện
-   - react   React và các màn viết bằng React (Module khác)
+   - react   React và các màn viết bằng React (Module khác, Tiến độ, Sổ câu sai, Hồ sơ, Đăng ký thi)
    - de      nội dung đề luyện, đề thi thử (câu hỏi, bài đọc, bài mẫu)
    - bai-<x> nội dung buổi học của một file data/sessions-<x>.js (mỗi khóa một gói)
    - admin   mã trang quản trị cho Cổng Mentor (gộp src/admin/*.js trong admin.html)

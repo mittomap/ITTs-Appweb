@@ -1,0 +1,42 @@
+/* Màn React ngoài Module khác (next/man/hoc-vien, next/man/thi): Đăng ký thi, Tiến độ, Sổ câu sai, Hồ sơ. Kiểm những chỗ dễ hỏng khi vẽ bằng React: bước mới mở từ đầu trang, gửi hai lần, máy chủ chậm hay lỗi mà nháp còn,
+   nút hai lần tự thôi chờ, dữ liệu chung đổi giữa chừng không mất chữ đang gõ. Chạy: python3 scripts/may-chu.py & node scripts/man-react-test.js  (~20 giây; smoke-test.js tự gọi) */
+const { chromium } = require('./chu-thuong.js');
+const B = process.env.BASE || 'http://localhost:8765/index.html'; let fail = 0;
+const ok = (c, t, x) => { if (!c) fail++; console.log((c ? 'OK  ' : 'FAIL ') + t + (c || x == null ? '' : ' → ' + JSON.stringify(x).slice(0, 300))); };
+(async () => {
+  const b = await chromium.launch();
+  const di = async (w) => {
+    const c = await b.newContext({ viewport: { width: w, height: w < 700 ? 844 : 850 }, isMobile: w < 700, hasTouch: w < 700, reducedMotion: 'reduce' }), p = await c.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.message)); const T = (t) => `${w}px: ${t}`;
+    await p.route(/script\.google\.com|youtube|ytimg|vietqr/, (r) => r.abort());
+    await p.addInitScript(() => { localStorage.setItem('itts-tour-off', '1'); if (sessionStorage.getItem('itts-login') == null) sessionStorage.setItem('itts-login', 'u1'); if (!localStorage.getItem('itts-accounts')) { localStorage.setItem('itts-accounts', JSON.stringify([{ id: 'u1', name: 'Lan', phone: '0900000001' }])); localStorage.setItem('itts-app-v1~uu1', JSON.stringify({ ownedCourses: ['vstep-a2', 'vstep-b1', 'aptis-b1'], profile: { name: 'Lan' }, account: { v2: 1, v3: 1, items: ['vstep-a2', 'vstep-b1', 'aptis-b1'].map((cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - 864e6, months: 6, price: 1, paid: 1 })) } })); } });
+    await p.goto(B); const go = async (h) => { await p.waitForFunction(() => window.App && App.curView && App.curView()); await p.evaluate((h) => { App._skipGuard = true; App.loc.hash = h; }, h); await p.waitForFunction((h) => App.loc.hash === h && App.curView() && App.curView().re && document.querySelector('#view[data-re] *') && !document.querySelector('.ss-wait'), h); await p.waitForTimeout(80); };
+    const bam = (s) => p.click('#view ' + s), chu = (s) => p.$eval('#view ' + s, (e) => e.textContent), co = (s) => p.$$eval('#view ' + s, (L) => L.length), y = () => p.evaluate(() => Math.round(scrollY));
+
+    /* Biểu mẫu đăng ký thi */
+    await go('#/dang-ky-thi/moi'); await bam('[data-ex=VSTEP]'); await bam('[data-nav="1"]'); ok(await co('.er-bad') >= 2 && await p.evaluate(() => document.activeElement.id || document.activeElement.closest('.er-wiz') != null), T('Đăng ký thi: thiếu thì báo từng ô'));
+    await bam('[data-mo]:nth-child(2)'); await bam('[data-we="2"]'); await p.fill('#er-city', 'Hà Nội'); await p.selectOption('#er-level', 'B1'); await bam('[data-nav="1"]'); await p.waitForSelector('#er-dob'); ok(await y() === 0, T('Đăng ký thi: bước 2 mở từ đầu trang'), await y());
+    if (w > 700) ok(await p.evaluate(() => document.activeElement.className) === 'er-wsteps', T('Đăng ký thi: đổi bước thì tiêu điểm về dãy bước'));
+    for (const [k, v] of Object.entries({ fullName: 'Nguyễn Lan', dob: '2001-02-03', birthPlace: 'Huế', ethnic: 'Kinh', idNo: '012345678901', idIssue: '2021-01-01', idPlace: 'Bộ Công an', phone: '0900000001', email: 'a@b.co', address: 'x', org: 'y' })) await p.fill('#er-' + k, v); await p.selectOption('#er-gender', 'Nữ'); await p.selectOption('#er-purpose', { index: 1 });
+    await p.focus('#er-org'); await p.keyboard.type('zz'); await p.evaluate(() => App.rerenderView()); ok(await p.inputValue('#er-org') === 'yzz' && await p.evaluate(() => document.activeElement.id) === 'er-org', T('Đăng ký thi: đồng bộ về lúc đang gõ, chữ và con trỏ còn nguyên'));
+    await bam('[data-nav="1"]'); await p.waitForSelector('[data-f=agree]'); await p.check('[data-f=agree]');
+    await p.evaluate(() => { window.G = []; App.thi.send = (a, x) => { G.push([a, x]); return new Promise((r) => setTimeout(() => r({ ok: false, error: 'net' }), 400)); }; const n = document.querySelector('#view [data-nav="1"]'); n.click(); n.click(); }); await p.waitForSelector('#view .exp-note.warn'); ok(await p.evaluate(() => G.length) === 1, T('Đăng ký thi: bấm Gửi hai lần chỉ gửi một'));
+    ok(await p.evaluate(() => JSON.parse(localStorage.getItem('itts-exam-reg-draft') || '{}').F.info.org) === 'yzz', T('Đăng ký thi: gửi hỏng thì nháp còn')); await p.reload(); await p.waitForSelector('#view .er-restore'); ok(await co('[data-f=agree]') === 1, T('Đăng ký thi: tải lại trang, mở tiếp đúng bước'));
+    await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('itts-exam-reg-draft')); d.F.month = '2020-01'; localStorage.setItem('itts-exam-reg-draft', JSON.stringify(d)); App._skipGuard = true; App.reroute(); }); ok(await co('[data-mo]') > 2, T('Đăng ký thi: tháng trong nháp đã qua thì về bước chọn tháng'));
+    await bam('[data-mo]:nth-child(2)'); await bam('[data-we="any"]'); await bam('[data-nav="1"]'); await bam('[data-nav="1"]'); await p.check('[data-f=agree]'); await p.evaluate(() => { App.thi.send = (a, x) => Promise.resolve({ ok: true, o: Object.assign({ id: x.id, status: 'received', at: Date.now(), upd: 1, hist: [] }, JSON.parse(x.o)) }); }); await bam('[data-nav="1"]'); await p.waitForFunction(() => /^#\/dang-ky-thi\/er/.test(App.loc.hash)); await p.waitForSelector('#view .er-steps'); ok(await p.evaluate(() => !localStorage.getItem('itts-exam-reg-draft')), T('Đăng ký thi: gửi xong sang trang đăng ký, nháp được xóa'));
+    ok(!/012345678901/.test(await p.evaluate(() => document.querySelector('#view').textContent)), T('Đăng ký thi: số giấy tờ chỉ hiện 4 số cuối'));
+
+    /* Tiến độ, Sổ câu sai */
+    await p.evaluate(() => { App.sessionsOf('vstep-b1').slice(0, 2).forEach((S) => { const L = App.store.lesson(S.id), P = (L.parts = {}); let n = 0; S.parts.forEach((x, pi) => { P[pi] = { qi: 0, res: {}, done: true }; x.pages.forEach((q, gi) => { if (n++ < 30) P[pi].res[gi] = n % 3 > 0; }); }); }); App.store.save(); });
+    await go('#/tien-do'); const t1 = await chu('.hz-t'); if (await co('[data-pc]')) await bam('[data-pc][aria-selected=false]'); ok(await chu('.hz-t') !== t1 || await co('[data-pc][aria-selected=true]') === 1, T('Tiến độ: đổi chặng'));
+    await go('#/khoa-hoc/vstep-b1/so-cau-sai'); const n0 = +(await chu('[data-mkf="st:open"] i')); await bam('.ws-card [data-mk^="got:"]'); const n1 = +(await chu('[data-mkf="st:open"] i')); ok(n1 < n0 && await co('.ws-card[open]') === 1, T('Sổ câu sai: Đã hiểu thì bớt câu, chỉ câu đầu mở'), [n0, n1]);
+    await bam('[data-mkf="st:done"]'); ok(await co('.ws-card.done') >= 1, T('Sổ câu sai: lọc Đã xong')); await go('#/tien-do'); await go('#/khoa-hoc/vstep-b1/so-cau-sai'); ok(await p.getAttribute('#view [data-mkf="st:done"]', 'aria-pressed') === 'true', T('Sổ câu sai: quay lại còn đúng mục đang lọc'));
+
+    /* Hồ sơ */
+    await go('#/ho-so/thong-tin'); await p.fill('#f-name', 'Mai'); await p.press('#f-name', 'Tab'); await p.waitForTimeout(60); ok(await chu('.pf-head h2') === 'Mai' && await p.evaluate(() => document.activeElement.id) === 'f-full', T('Hồ sơ: rời ô là lưu, con trỏ sang ô sau'));
+    await go('#/ho-so/ban-dong-hanh'); const be = await p.evaluate(() => { const id = Object.keys(App.BUDDIES).find((x) => x !== App.buddy()); App.setBuddy(id); return id; }); ok(await co(`.bd-card.on[data-bcard="${be}"]`) === 1 && await co('.bd-cards') === 1, T('Hồ sơ: đổi bé thì thẻ bé đổi theo'));
+    await bam('#du-lieu summary'); await bam('[data-act=reset]'); await bam('#giao-dien summary'); await bam('[data-bdtheme=brand]'); ok(await p.evaluate(() => Object.keys(App.store.get().lessons).length) > 0 && /^Xóa tiến độ$/.test(await chu('[data-act=reset]')), T('Hồ sơ: bấm Xóa một lần rồi làm việc khác thì nút thôi chờ'));
+    await bam('[data-act=reset]'); await bam('[data-act=reset]'); ok(await p.evaluate(() => !Object.keys(App.store.get().lessons || {}).length) && await co('#du-lieu[open]') === 1, T('Hồ sơ: bấm hai lần liền thì xóa, trang không gập lại'));
+    ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), T('không tràn ngang')); ok(!errs.length, T('không lỗi JS'), errs); await c.close();
+  };
+  await Promise.all([di(1280), di(390)]); await b.close(); console.log(fail ? fail + ' LỖI' : 'all passed'); process.exit(fail ? 1 : 0);
+})().catch((e) => { console.log('FAIL ' + e.message.slice(0, 600)); process.exit(1); });

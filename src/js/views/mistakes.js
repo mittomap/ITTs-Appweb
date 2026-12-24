@@ -128,32 +128,5 @@
     if (!b.closest('.nt') && A.rerenderView) A.rerenderView();
   }, true);
 
-  /* Trang toàn khóa: mọi câu sai của mọi buổi, lọc theo buổi / kỹ năng / trạng thái */
-  A.views.mistakes = (cid0) => {
-    const cid = cid0 || A.MAIN_COURSE, CN = A.courseName(A.findCourse(cid));
-    const f = Object.assign({ ses: 'all', sk: 'all', st: 'open' }, JSON.parse(sessionStorage.getItem('itts-mk') || '{}'));
-    const keep = () => sessionStorage.setItem('itts-mk', JSON.stringify(f));
-    return {
-      title: 'Sổ câu sai', crumb: ['#/khoa-hoc/' + cid, CN],
-      /* Sửa trang này: chữ nút Hỏi Mentor câu này và hộp hỏi (admin › Khung giờ & phòng Mentor) */
-      edit: () => '#/khung-gio-mentor',
-      path: () => A.url.mistakes(cid),
-      html() {
-        const SS = A.sessionsOf(cid).filter((S) => items(S).length);
-        if (f.ses !== 'all' && !SS.some((S) => S.id === f.ses)) f.ses = 'all';
-        const list = (f.ses === 'all' ? SS : SS.filter((S) => S.id === f.ses)).reduce((a, S) => a.concat(items(S)), []);
-        const open = sum(list.filter((x) => x.st === 'open')), one = f.ses !== 'all' && A.findSession(f.ses);
-        return `<div class="stack ws-page">
-          ${A.pageHead({ tour: 'ws-head', mood: 'think', eyebrow: esc(CN), title: 'Sổ câu sai', sub: 'Đây là những câu bạn đã làm sai trong các bài học, kèm đáp án và giải thích. Khi bạn làm lại đúng, câu đó sẽ chuyển sang Đã xong.',
-            aside: !one && open ? (() => { const S0 = SS.find((S) => A.mistakes.count(S)), k = A.mistakes.count(S0); return `<button class="btn b-r" data-mk="all:${S0.id}">${icon.redo(16)} ${esc(A.uiTx('wsRedo', { n: k, b: S0.no }))}</button>`; })() : one && open ? `<button class="btn b-r" data-mk="all:${one.id}">${icon.redo(16)} Sửa câu sai Bài ${one.no} <i class="ws-badge">${open}</i></button>` : '' })}
-          ${A.wrongTabs('l', cid)}
-          ${SS.length > 1 ? `<div class="ws-f">${[['all', 'Mọi bài học']].concat(SS.map((S) => [S.id, 'Bài ' + S.no])).map((x) => `<button class="ws-chip" data-mkf="ses:${x[0]}" aria-pressed="${f.ses === x[0]}">${x[1]}</button>`).join('')}</div>` : ''}
-          <div class="card pad">${A.mistakes.listHTML(list, f, 'all')}</div></div>`;
-      },
-      onClick(b) {
-        const v = b.dataset.mkf; if (!v) return;
-        const i = v.indexOf(':'), k = v.slice(0, i); f[k] = v.slice(i + 1); if (k !== 'sk') f.sk = 'all'; keep(); return true;
-      }
-    };
-  };
+  /* Trang cả kỳ thi (lọc theo bài, kỹ năng, trạng thái): next/man/hoc-vien/SoCauSai.tsx */
 })(window.App);

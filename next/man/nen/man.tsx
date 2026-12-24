@@ -1,4 +1,4 @@
-import { Component, createContext, useCallback, useContext, useLayoutEffect, useReducer, type ReactNode } from 'react';
+import { Component, createContext, useCallback, useContext, useLayoutEffect, useReducer, useRef, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import { A, type Man } from './app';
@@ -6,13 +6,14 @@ import { A, type Man } from './app';
 /* Nối màn React vào bảng đường dẫn của app (src/js/app.js). app.js gọi A.views.<tên>(tham số), nhận { title, crumb, guard... } rồi mount() vào #view.
    - Mỗi lần vào màn là một gốc React mới, rời màn thì gỡ: việc gì cần còn khi quay lại thì lưu ở A.store hoặc sessionStorage, không để trong useState.
    - re(): app báo dữ liệu chung vừa đổi (A.rerenderView: mua xong, đồng bộ, đổi bé, bấm chia trang), màn vẽ lại, giữ nguyên trạng thái đang làm. */
-type Mo = { title: string; crumb?: [string, string]; edit?: () => string; than: ReactNode };
+export type Mo = { title: string; crumb?: [string, string]; edit?: () => string; path?: () => string; than: ReactNode };
 let chan: string | null = null; /* câu hỏi trước khi rời màn đang mở */
 
-export function dangKy(ten: string, mo: (...x: (string | undefined)[]) => Mo | null) {
+export function dangKy(ten: string, mo: (...x: (string | undefined)[]) => Mo | (() => unknown) | null) {
   A.views[ten] = (...x) => {
     const m = mo(...x);
     if (!m) return A.views.notFound();
+    if (typeof m === 'function') return m(); /* chuyển sang màn khác */
     let goc: Root | null = null,
       lan = 0;
     const ve = () => {
@@ -30,6 +31,7 @@ export function dangKy(ten: string, mo: (...x: (string | undefined)[]) => Mo | n
       title: m.title,
       crumb: m.crumb,
       edit: m.edit,
+      ...(m.path ? { path: m.path } : {}),
       guard: () => chan,
       html: () => '',
       re: ve,
@@ -94,6 +96,19 @@ export function useChan(cau: string | null) {
       chan = null;
     };
   }, [cau]);
+}
+/* Nghe click, change nổi lên từ cả màn: dành cho mảnh còn là chuỗi HTML (<Html>) và ô nhập chỉ lưu khi rời ô (React gọi onChange ở từng phím) */
+export function useNghe(loai: 'click' | 'change', fn: (e: Event) => void) {
+  const nay = useRef(fn);
+  useLayoutEffect(() => {
+    nay.current = fn;
+  });
+  useLayoutEffect(() => {
+    const v = document.getElementById('view')!,
+      nghe = (e: Event) => nay.current(e);
+    v.addEventListener(loai, nghe);
+    return () => v.removeEventListener(loai, nghe);
+  }, [loai]);
 }
 /* Bấm lọc, đổi tab: vẽ lại mà trang không nhảy */
 export function useGiuCho() {

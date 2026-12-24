@@ -188,7 +188,7 @@
     document.querySelectorAll('[data-bname]').forEach((el) => { el.textContent = A.bName(); el.style.setProperty('--bc', A.buddyInfo().color); });
     document.querySelectorAll('[data-bname-of]').forEach((el) => { el.textContent = A.bName(el.dataset.bnameOf); });
     document.querySelectorAll('.bd-chip').forEach((el) => el.setAttribute('aria-checked', el.dataset.buddy === A.buddy()));
-    const c = document.querySelector('.bd-cards'); if (c && cards) c.outerHTML = A.buddyCards();
+    const c = document.querySelector('.bd-cards'); if (c && cards && !c.closest('[data-re]')) c.outerHTML = A.buddyCards();
     A.applyBuddyTheme();
     window.dispatchEvent(new CustomEvent('buddy:change'));
   };

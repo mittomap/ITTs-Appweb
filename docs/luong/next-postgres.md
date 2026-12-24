@@ -58,18 +58,22 @@ Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src
 |---|---|
 | `man/index.ts` | Danh sách màn |
 | `man/nen/app.ts` | Kiểu của `window.App`: công thức, dữ liệu, tài khoản vẫn ở `src/js`, màn chỉ gọi |
-| `man/nen/man.tsx` | `dangKy(tên, ...)` nối vào `A.views`; `useDuLieu` (vẽ lại khi dữ liệu chung đổi), `useChan` (hỏi trước khi rời bài dở), `useGiuCho` (bấm lọc mà trang không nhảy), `ChanLoi` (màn vẽ hỏng thì hiện `UI_TEXT.manLoi` và nút Thử lại) |
+| `man/nen/man.tsx` | `dangKy(tên, ...)` nối vào `A.views`; `useDuLieu` (vẽ lại khi dữ liệu chung đổi), `useChan` (hỏi trước khi rời bài dở), `useNghe` (nghe bấm, rời ô nhập trên cả màn, cho mảnh còn là chuỗi HTML), `useGiuCho` (bấm lọc mà trang không nhảy), `ChanLoi` (màn vẽ hỏng thì hiện `UI_TEXT.manLoi` và nút Thử lại) |
 | `man/nen/html.tsx` | `<Html h={...}>`: mảnh chung còn trả chuỗi HTML (icon, bé, chia trang) thành phần tử React |
 | `man/nen/chung.tsx` | Mảnh dùng chung: đầu trang, lời bé, khung dùng thử module... |
 | `man/module/*.tsx` | 7 màn Module khác |
+| `man/thi/*.tsx` | Đăng ký thi: danh sách, một đăng ký, biểu mẫu 3 bước. Dữ liệu, ngày tuần, máy chủ ở `A.thi` (`src/js/views/examreg.js`, admin dùng chung) |
+| `man/hoc-vien/*.tsx` | Tiến độ (phần tính ở `A.tienDo`, `src/js/views/pages.js`), Sổ câu sai (thẻ câu, danh sách ở `src/js/views/mistakes.js`, chung với ngăn Sổ tay trong màn học), Hồ sơ |
 
-**Đã chuyển (24/12/2026):** Module khác, Bộ sưu tập từ vựng, Sổ tay từ vựng, Luyện gõ nhanh và Nghe chép, Nhìn tranh, Shadowing, Câu mẫu Writing. **Thứ tự tiếp:** Đăng ký thi, Tiến độ, Sổ câu sai, Hồ sơ → Trang chủ, Khóa học, Lộ trình → Luyện tập, Thi thử → tư vấn, giá, thanh toán → màn học, Hỏi Mentor → khung app (`app.js`) → admin, Cổng Mentor. Khi cả khung app là React thì trang Next.js nạp thẳng, bỏ bước gói.
+**Đã chuyển (24/12/2026):** Module khác, Bộ sưu tập từ vựng, Sổ tay từ vựng, Luyện gõ nhanh và Nghe chép, Nhìn tranh, Shadowing, Câu mẫu Writing, Đăng ký thi (3 màn), Tiến độ, Sổ câu sai, Hồ sơ. **Thứ tự tiếp:** Trang chủ, Khóa học, Lộ trình → Luyện tập, Thi thử → tư vấn, giá, thanh toán → màn học, Hỏi Mentor → khung app (`app.js`) → admin, Cổng Mentor. Khi cả khung app là React thì trang Next.js nạp thẳng, bỏ bước gói.
 
 Luật khi chuyển một màn:
 - Giữ nguyên thẻ, class, `data-*` (CSS và bộ kiểm bám vào), dựng bản cũ cạnh bản mới rồi so từng trạng thái.
 - Một câu chữ là một chuỗi (`{`Đúng ${n}/8 từ`}`), không để JSX cắt thành nhiều mảnh: sửa trực tiếp trên app và ngắt dòng làm việc theo từng mảnh chữ.
 - `key` trong danh sách phải là mã không trùng.
 - Trạng thái cần còn khi quay lại màn thì lưu ở `A.store` hoặc `sessionStorage`; `useState` mất khi rời màn.
+- Hàm trình duyệt mới (structuredClone...) không dùng: máy học viên cũ không có, gói không tự bù.
+- Trước khi chuyển Trang chủ, trang khóa: `src/js/duong-buoi.js` thay `innerHTML` của `.rd-i`, phải viết lại thành React trước.
 - Mã cũ không được gỡ, thay phần tử bên trong `#view[data-re]`; chỉ được sửa chữ và thuộc tính.
 
 ## Biến môi trường
