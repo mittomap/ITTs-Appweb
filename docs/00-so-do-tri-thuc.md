@@ -26,6 +26,7 @@
 | Trang quản trị app, trình soạn, nhập Word / Excel, nháp, xuất bản, sửa trực tiếp | `docs/luong/quan-tri.md` |
 | Đăng ký thi: học viên gửi thông tin và tuần muốn thi, admin tìm lịch, chốt lịch | `docs/luong/dang-ky-thi.md` |
 | Khung app, menu, URL, đăng nhập, Trang chủ người đã mua, Hồ sơ, Tiến độ, bé, tour, Sổ tay, danh hiệu, build, test, CI, **tìm một file để ở đâu** | `docs/luong/nen-chung.md` |
+| **Bản Next.js + PostgreSQL** (`next/`): máy chủ, database, chuyển hẳn khỏi GitHub Pages và Google Sheet | `docs/luong/next-postgres.md` |
 | Web giới thiệu có phải sửa theo không | `docs/luong/lien-ket-web.md` |
 
 Thêm luồng mới: tạo `docs/luong/<tên>.md` cùng khuôn (trang, file, dữ liệu, docs và test), thêm một dòng ở bảng trên.
@@ -61,6 +62,7 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 
 ## 5. Kiến trúc trong 6 dòng
 
+- `next/` là bản Next.js + PostgreSQL dùng chung `src/`, chưa chạy trên mạng; phần dưới tả bản đang chạy.
 - HTML + JS thuần, không bundler module. App học chưa có máy chủ riêng: dữ liệu học viên ở `localStorage`, tài khoản tự tạo thì đồng bộ thêm lên Google Sheet (`dong-bo.js`, `tk.gs`). Ngoại lệ khác: Hỏi Mentor gọi máy chủ chạy thử trên Google Apps Script (`scripts/apps-script/mentor.gs`, link `/exec` ở `A.MENTOR_ROOM.api`); Cổng Mentor đăng nhập bằng token do quản trị tạo (hoặc token dùng thử, admin › Mentor › Tài khoản).
 - Mọi file JS là IIFE gắn vào `window.App` (viết tắt `A`). **Thứ tự `<script>` trong `dev.html` là thứ tự nạp và thứ tự đóng gói** (dữ liệu trước `content.js`, `content.js` trước `app.js`).
 - `scripts/build.sh` gộp `src/` → `dist/app-<V>.js` (đủ, cho admin), `dist/hv-<V>.js` (gói đầu của app học viên) + các gói tải sau `hoc`, `sau`, `de`, `bai-<khóa>` (docs/03 mục 3), `dist/app-<V>.css`; sinh `index.html`, `mentor.html`, `version.json`.

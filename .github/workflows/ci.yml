@@ -1,8 +1,7 @@
 # CI/CD của app: mỗi lần đẩy main thì
 #   1) kiểm tra bản đóng gói đã đẩy lên (scripts/smoke-test.js: mọi trang, máy tính + điện thoại, file dist/ có trong git),
 #   2) qua kiểm tra thì tự đưa đúng commit đó sang nhánh claude/project-thread-hwxu91 (GitHub Pages chạy từ nhánh này),
-#   3) admin bản Next.js (thư mục admin-next/, khi đã gộp vào main): cài, kiểm kiểu, build, chạy smoke. CHƯA đưa lên mạng
-#      vì chưa có đăng nhập; khi có đăng nhập thì bật bước Vercel ở cuối (xem docs/03, mục "CI/CD").
+#   3) bản Next.js + PostgreSQL (thư mục next/): kiểm kiểu, đối chiếu máy chủ, build. Chưa đưa lên mạng, không chặn Pages
 # Kiểm tra lỗi thì dừng: trang đang chạy giữ bản trước. Commit mang dấu ✗, lượt chạy vẫn xanh để GitHub không gửi mail (scripts/bao-loi.js).
 # Đẩy liền nhau: lượt đang chạy chạy nốt, lượt chờ mà đã có bản mới hơn thì tự bỏ qua.
 # Bấm "Run workflow" trong tab Actions để chạy lại tay.
@@ -143,69 +142,51 @@ jobs:
       - id: dat
         run: echo "dat=1" >> "$GITHUB_OUTPUT"
 
-  admin-next:
-    name: Admin Next.js (build + smoke)
+  # Bản Next.js + PostgreSQL (thư mục next/, docs/luong/next-postgres.md). Không chặn GitHub Pages; chưa đưa lên mạng
+  ban-next:
+    name: Bản Next.js (PostgreSQL)
     needs: xep-hang
     if: needs.xep-hang.outputs.bo != '1'
     continue-on-error: true   # kết quả thật: outputs.dat, việc Báo kết quả đọc
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     outputs:
       dat: ${{ steps.dat.outputs.dat }}
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: thu
+          POSTGRES_DB: itts_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    defaults:
+      run:
+        working-directory: next
     steps:
       - uses: actions/checkout@v4
-
-      - name: Có admin-next không
-        id: co
-        run: |
-          if [ -f admin-next/package.json ]; then echo "ok=1" >> $GITHUB_OUTPUT
-          else echo "::notice::main chưa có thư mục admin-next/, bỏ qua."; fi
-
       - uses: actions/setup-node@v4
-        if: steps.co.outputs.ok
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
-          cache-dependency-path: admin-next/package-lock.json
-
-      - name: Cài, kiểm kiểu, build
-        timeout-minutes: 20
-        if: steps.co.outputs.ok
-        working-directory: admin-next
-        env:
-          NEXT_TELEMETRY_DISABLED: '1'
+          cache-dependency-path: next/package-lock.json
+      - name: Cài, đóng gói, kiểm kiểu
+        timeout-minutes: 10
         run: |
           npm ci
+          npm run chuan-bi
           npm run typecheck
-          npm run build
-
-      - name: Smoke test admin
-        timeout-minutes: 20
-        if: steps.co.outputs.ok
-        working-directory: admin-next
-        env:
-          NEXT_TELEMETRY_DISABLED: '1'
+      - name: Máy chủ mới trả lời giống máy chủ cũ, nhập từ Sheet
+        timeout-minutes: 8
         run: |
-          npm install -g playwright@1
-          npx playwright install --with-deps chromium
-          NODE_PATH=$(npm root -g) npm run smoke
-
-      # Đưa lên admin.thetutors.edu.vn: CHỈ bật khi admin-next đã có đăng nhập (chặn cả /api/*).
-      # Cách bật: tạo project Vercel thứ hai, Root Directory = admin-next, thêm secret VERCEL_TOKEN, VERCEL_ORG_ID,
-      # VERCEL_ADMIN_PROJECT_ID, rồi đặt biến ADMIN_DEPLOY = 1 ở Settings › Secrets and variables › Actions › Variables.
-      - name: Đưa lên Vercel (admin.thetutors.edu.vn)
-        if: steps.co.outputs.ok && vars.ADMIN_DEPLOY == '1' && github.ref == 'refs/heads/main'
-        working-directory: admin-next
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_ADMIN_PROJECT_ID }}
-        run: |
-          npm install -g vercel@latest >/dev/null
-          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
-          vercel build --prod --token="$VERCEL_TOKEN"
-          vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
-
+          PGPASSWORD=thu psql -h localhost -U postgres -c 'create database nhap_test'
+          TEST_DATABASE_URL=postgres://postgres:thu@localhost:5432/itts_test npm run kiem
+          TEST_DATABASE_URL=postgres://postgres:thu@localhost:5432/nhap_test node scripts/kiem-nhap.mjs
+      - name: Build
+        timeout-minutes: 8
+        run: npm run build
       - id: dat
         run: echo "dat=1" >> "$GITHUB_OUTPUT"
 
@@ -240,7 +221,7 @@ jobs:
   bao:
     name: Báo kết quả
     continue-on-error: true
-    needs: [xep-hang, kiem-tra-app, kiem-tra-mentor, admin-next, dua-len-pages, tester]
+    needs: [xep-hang, kiem-tra-app, kiem-tra-mentor, ban-next, dua-len-pages, tester]
     if: ${{ !cancelled() && needs.xep-hang.outputs.bo != '1' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -253,6 +234,6 @@ jobs:
           LOI: >-
             ${{ !needs.kiem-tra-app.outputs.dat && 'Smoke test app.' || '' }}
             ${{ !needs.kiem-tra-mentor.outputs.dat && 'Buổi Mentor.' || '' }}
-            ${{ !needs.admin-next.outputs.dat && 'Admin Next.js.' || '' }}
+            ${{ !needs.ban-next.outputs.dat && 'Bản Next.js.' || '' }}
             ${{ github.ref == 'refs/heads/main' && needs.kiem-tra-app.outputs.dat && needs.kiem-tra-mentor.outputs.dat && !needs.dua-len-pages.outputs.dat && 'Đưa lên GitHub Pages.' || '' }}
             ${{ needs.tester.outputs.chay && !needs.tester.outputs.dat && 'Tester trên bản thật.' || '' }}

@@ -5,7 +5,7 @@
    Không gửi: đăng ký thi (đã có ở máy chủ riêng, thi.gs, tự tải về), phản ánh, bản nháp đang gõ, bản ghi âm. Tài khoản mẫu, khách, trang quản trị không đồng bộ. */
 (function (A) {
   if (window.ITTS_ADMIN || !A.auth) return;
-  const KEYS = /^itts-(app-v1|goal|mq-uid|mq-key|ord-wait|tour-state|mock-[\w-]+)$/, MAX = 260000;
+  const KEYS = /^itts-(app-v1|goal|mq-uid|ord-wait|tour-state|mock-[\w-]+)$/, MAX = 260000;
   const L = window.localStorage, raw = Storage.prototype, au = A.auth;
   const sfx = (id) => '~u' + id, T = (k, d) => (A.UI_TEXT || {})[k] || d;
   /* Trình duyệt tự động (test, chụp ảnh) không được chạm máy chủ thật: bộ kiểm dùng máy chủ giả thì đặt window.ITTS_TK_THU */

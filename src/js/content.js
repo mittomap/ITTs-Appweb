@@ -49,7 +49,7 @@
     if (isO(o.COURSE_SESSIONS)) { const C = o.COURSE_SESSIONS, g = G.COURSE_SESSIONS || {}, r = {}; Object.keys(C).forEach((k) => { const v = f(C[k], g[k]); if (v !== undefined) r[k] = v; }); o.COURSE_SESSIONS = r; }
     return o; };
   A.draftPack = quaBuoi(goiL); A.draftOpen = quaBuoi(moL); A.draftJoin = moL; A.draftBase = (k, v, main) => { const x = window.ITTS_ADMIN ? clone(v) : v; if (main) BGOC.VSTEP_SESSIONS = x; else BGOC.COURSE_SESSIONS[k] = x; };
-  const pub = window.ITTS_CONTENT || {};
+  const pub = A.draftOpen(window.ITTS_CONTENT || {}); /* bản xuất bản từ database (next/) cũng cất gọn như bản nháp: chỉ giữ buổi đã sửa */
   let draft = {};
   try { draft = JSON.parse(localStorage.getItem('itts-admin-draft') || '{}') || {}; if (!isO(draft)) draft = {}; } catch (e) { draft = {}; }
   /* Bật "Quyền admin" trên app thì luôn dùng bản nháp để sửa trực tiếp */

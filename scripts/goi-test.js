@@ -8,7 +8,7 @@ const O = process.env.ORIGIN || 'http://localhost:8765/', DAY = 864e5;
 let fail = 0; const check = (ok, t) => { if (!ok) fail++; console.log((ok ? 'OK  ' : 'LỖI ') + t); return ok; };
 const buy = (cid, ago) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months: 6, price: 1, paid: 1 });
 const WHO = { khách: null, 'chưa mua': [], vstep: [buy('vstep-b1', 20)], aptis: [buy('aptis-b1', 20)], toeic: [buy('toeic-450', 5)] };
-const GOI = /\/dist\/(sau|de|bai)-/;
+const GOI = /\/(dist|goi)\/(sau|de|bai)-/;
 (async () => {
   const b = await chromium.launch();
   const mo = async (who, w, them) => {
@@ -57,7 +57,7 @@ const GOI = /\/dist\/(sau|de|bai)-/;
     await p.ctx.close();
   }
   if (!AI.length || AI.includes('mang')) { /* màn mở đầu có sẵn + bấm sớm */
-    const p = await mo('khách', 390); await p.ctx.route(/\/dist\/hv-/, async (r) => { await new Promise((k) => setTimeout(k, 1500)); r.continue(); }); await p.goto(O + 'index.html', { waitUntil: 'commit' });
+    const p = await mo('khách', 390); await p.ctx.route(/\/(dist|goi)\/hv-/, async (r) => { await new Promise((k) => setTimeout(k, 1500)); r.continue(); }); await p.goto(O + 'index.html', { waitUntil: 'commit' });
     const s = await p.waitForSelector('#app .shell #view', { timeout: 1400 }).catch(() => null); check(s && !(await p.evaluate(() => !!window.App)), 'khách: thấy màn mở đầu khi JS chưa tới');
     const cu = await p.evaluate(() => document.querySelector('#view') && document.querySelector('#view').innerText.replace(/\s+/g, ' ')); await p.waitForFunction(() => window.App && App.curView); const moi = await p.evaluate(() => document.querySelector('#view').innerText.replace(/\s+/g, ' '));
     check(cu === moi, `màn có sẵn trùng màn thật (lệch thì chạy build.sh)${cu === moi ? '' : ': ' + lech(cu || '', moi)}`); await p.ctx.close();

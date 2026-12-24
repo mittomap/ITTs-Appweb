@@ -48,14 +48,14 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 
 | # | Việc | Mô tả | Chỗ gắn |
 |---|---|---|---|
-| 1 | Backend + cơ sở dữ liệu | API cho người dùng, tiến độ, nội dung, phản ánh, hồ sơ thi. Thiết kế bảng theo [cấu trúc dữ liệu hiện tại](03-mo-ta-van-hanh.md#8-cấu-trúc-dữ-liệu-localstorage) | `src/js/store.js` (`save()` / đọc ban đầu) |
+| 1 | Backend + cơ sở dữ liệu | **Đã viết (24/12/2026), chưa lên mạng:** `next/`, docs/luong/next-postgres.md. API cho người dùng, tiến độ, nội dung, phản ánh, hồ sơ thi. Thiết kế bảng theo [cấu trúc dữ liệu hiện tại](03-mo-ta-van-hanh.md#8-cấu-trúc-dữ-liệu-localstorage) | `src/js/store.js` (`save()` / đọc ban đầu) |
 | 2 | Đăng nhập học viên | Email/điện thoại + mật khẩu hoặc OTP, đăng nhập Google; quên mật khẩu; phiên đăng nhập | Thêm màn đăng nhập trong `app.js`, `routes.js` |
 | 3 | Phân quyền admin | Vai trò: quản trị, soạn nội dung, nhân viên đăng ký thi, giáo viên/Mentor. Chặn `admin.html` và API quản trị khi chưa đăng nhập đúng quyền. Ẩn nút quyền admin với học viên | `src/admin/*`, `src/js/adminmode.js`, `A.SHOW_ADMIN_LINK` (`util.js`) |
 | 4 | Bảo mật dữ liệu CCCD | **Bản tạm đã chạy (24/12/2026):** `thi.gs`, lưu Google Sheet, trả về 4 số cuối, có ô đồng ý, tự xóa sau 12 tháng. Còn phải làm: mã hóa khi lưu, tài khoản riêng cho từng nhân viên, nhật ký ai đã xem số đầy đủ; rà với luật bảo vệ dữ liệu cá nhân đang hiệu lực | `scripts/apps-script/thi.gs`, `src/admin/examregs.js` |
 | 5 | Đồng bộ tiến độ nhiều máy | **Bản tạm đã chạy (22/12/2026):** `tk.gs` + `src/js/dong-bo.js`, lưu ở Google Sheet, mật khẩu băm, chưa xác minh số điện thoại, máy chủ ghi lần lượt từng người (ước tính chịu được vài trăm người học cùng lúc, chưa đo thật). Bản chính thức: Lưu tiến độ lên máy chủ, gộp khi học trên nhiều thiết bị (theo thời gian cập nhật từng bài học / từng câu), làm được khi mất mạng rồi đồng bộ lại. Chuyển dữ liệu `localStorage` hiện có lên tài khoản ở lần đăng nhập đầu | `store.js`, `itts-exam-*`, `itts-mock-*` |
 | 6 | Báo khi có việc mới | Đăng ký thi, phản ánh đã về máy chủ. Còn thiếu: báo cho nhân viên khi có đơn mới, báo cho học viên khi trạng thái đổi mà không cần mở app | `thi.gs`, `report.js` |
-| 7 | Xuất bản nội dung qua API | Thay việc tải và thay tay `content-data.js` bằng lưu nội dung trên máy chủ có phiên bản, duyệt trước khi xuất bản, quay lại bản cũ. Bản nháp dùng chung giữa các admin (không còn theo từng trình duyệt) | `src/js/content.js`, `admin.js` (Xuất bản), `studio.js` |
-| 8 | Hạ tầng triển khai | **Đã có (16/12/2026):** web giới thiệu ở `thetutors.edu.vn` (Vercel, HTTPS), CI `smoke-test` + tự đưa app sang Pages, CI web tự đăng Vercel, CI build + smoke admin Next.js ([03, mục 5a](03-mo-ta-van-hanh.md)). **Còn lại:** dev cài 3 secret Vercel và sửa DNS `127.0.0.1`; đưa app lên `app.thetutors.edu.vn` và admin Next.js lên `admin.thetutors.edu.vn` (sau khi có đăng nhập), thôi dùng nhánh `hwxu91` / artifact làm nơi chạy chính; môi trường staging (Vercel Preview), sao lưu CSDL, giám sát lỗi (Sentry…) | `.github/workflows/ci.yml`, `scripts/build.sh`, `scripts/*-test.js` |
+| 7 | Xuất bản nội dung qua API | **Đã có ở bản Next.js** (nút xuất bản, lịch sử, dùng lại bản cũ); nháp chung chưa có. Thay việc tải và thay tay `content-data.js` bằng lưu nội dung trên máy chủ có phiên bản, duyệt trước khi xuất bản, quay lại bản cũ. Bản nháp dùng chung giữa các admin (không còn theo từng trình duyệt) | `src/js/content.js`, `admin.js` (Xuất bản), `studio.js` |
+| 8 | Hạ tầng triển khai | **Đã có (16/12/2026):** web giới thiệu ở `thetutors.edu.vn` (Vercel, HTTPS), CI `smoke-test` + tự đưa app sang Pages, CI web tự đăng Vercel, bản Next.js + PostgreSQL trong `next/` (24/12/2026, chưa lên mạng) ([03, mục 5a](03-mo-ta-van-hanh.md)). **Còn lại:** dev cài 3 secret Vercel và sửa DNS `127.0.0.1`; đưa app lên `app.thetutors.edu.vn` và admin Next.js lên `admin.thetutors.edu.vn` (sau khi có đăng nhập), thôi dùng nhánh `hwxu91` / artifact làm nơi chạy chính; môi trường staging (Vercel Preview), sao lưu CSDL, giám sát lỗi (Sentry…) | `.github/workflows/ci.yml`, `scripts/build.sh`, `scripts/*-test.js` |
 | 9 | Dữ liệu mẫu khi có máy chủ | Bản demo dựng dữ liệu mẫu trên trình duyệt, tự làm mới mỗi ngày (`src/js/demo.js`, công tắc Tài khoản mẫu). Khi có backend: tắt công tắc cho học viên thật; nếu cần tài khoản demo cho sales, làm một tài khoản riêng trên máy chủ, dựng lại dữ liệu bằng job hằng ngày theo cùng kịch bản | `src/js/demo.js`, `RULES.demoAccount` |
 
 ## P1: Vận hành thương mại
@@ -151,14 +151,19 @@ Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà 
 - Ảnh nằm cùng website (~97 ảnh JPEG). Nếu sau này có máy chủ, có thể chuyển ảnh lên kho ảnh/CDN.
 - Chỗ chỉ trên ảnh (`text:`, `css:`…) là mã kỹ thuật; đổi chữ trên giao diện có thể làm mất số, build và smoke test sẽ báo.
 
-## Admin bản thật (đã hủy bản Next.js, 15/12/2026)
+## Bản Next.js + PostgreSQL (24/12/2026)
 
-Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng tiếp `admin.html` + `src/admin/`. Khi có máy chủ thật, các việc P0 #3 (phân quyền admin) và #7 (xuất bản nội dung qua API) làm thẳng trên `src/admin/`; bản cũ vẫn xem được trong lịch sử git (trước commit xóa).
+Đã viết trong `next/` (docs/luong/next-postgres.md): trang, máy chủ, 14 bảng, xuất bản nội dung, nhập từ Google Sheet. Bản thử `admin-next/` trước đây đã hủy 15/12/2026, không liên quan.
+
+Còn phải làm:
+1. **Anh:** project Vercel và PostgreSQL cho app, biến môi trường, tên miền, ngày chuyển.
+2. **Trước khi bán thật:** tài khoản riêng cho từng nhân viên (nay dùng chung `MENTOR_KEY`), nhật ký ai đã xem số giấy tờ, xác minh số điện thoại, sao lưu và thử khôi phục.
+3. **Đưa lên máy chủ:** yêu cầu tư vấn (`itts-consults`), nháp admin dùng chung, giá đơn hàng tính ở máy chủ (nay máy chủ giữ con số app gửi lên, nhân viên đối chiếu tiền về).
+4. **Viết lại màn hình bằng React:** từng màn, chỉ khi có lý do; màn hiện tại chạy nguyên trên Next.js.
 
 ## Yêu cầu tư vấn từ hộp Mua thêm (15/12/2026)
 - Gửi yêu cầu lên API thay cho `localStorage['itts-consults']` (`sendConsult` trong `account.js`), admin đọc từ API; gộp chung kho với form đăng ký của website giới thiệu để sales thấy một danh sách.
 - Báo cho sales khi có yêu cầu mới (Zalo OA, email hoặc thông báo trong admin), kèm mã học viên để biết khóa và hạn đang có.
-- Admin Next.js: trang Yêu cầu tư vấn đang báo "Đang chuyển sang bản mới" (giai đoạn 3), chữ và công tắc đã sửa được.
 
 
 ## Bắt buộc: Mentor trả lời trong app (15/12/2026)

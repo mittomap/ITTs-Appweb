@@ -1,0 +1,34 @@
+{
+  "name": "itts-app-next",
+  "private": true,
+  "version": "1.0.0",
+  "description": "App học The Tutors: Next.js + PostgreSQL",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "chuan-bi": "node scripts/chuan-bi.mjs",
+    "dev": "node scripts/chuan-bi.mjs && next dev -p 3100",
+    "build": "node scripts/chuan-bi.mjs && next build",
+    "vercel-build": "npm run tao-bang && npm run build",
+    "start": "next start -p 3100",
+    "typecheck": "next typegen && tsc --noEmit",
+    "tao-bang": "node scripts/tao-bang.mjs",
+    "nhap-sheet": "node scripts/nhap-sheet.mjs",
+    "kiem": "node scripts/kiem-api.mjs"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}
