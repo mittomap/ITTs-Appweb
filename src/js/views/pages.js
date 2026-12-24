@@ -339,13 +339,12 @@
     if (tre) return { k: 'late', top: true, on: false, t: U('hmMLateT', 'Mentor trả lời trễ'), sub: U('hmMLateS', 'Bạn bấm vào để nhắn trung tâm nhắc giúp nhé') };
     if (has) {
       const on = !!A.mq.nowSlot() && !A.mq.late(''), gift = !!R.gift;
-      if (on) return { k: 'on' + (gift ? 'g' : ''), top: true, on, t: U('hmMOnT', 'Mentor đang trực'), sub: gift ? U('hmMOnGift', 'Vào hàng chờ để gọi video với Mentor. Hôm nào gọi thì trừ một ngày bạn đang có') : U('hmMOn', 'Vào hàng chờ để gọi video với Mentor, hoặc nhắn câu hỏi') };
-      /* Đang trong khung giờ mà Mentor chưa vào ca hoặc hàng đã đủ người kịp gặp: không ghi "mở lại" ca sau cho khỏi hiểu là cả buổi đã đóng.
-         Chưa có lịch ca sau: câu riêng, không ghép "mở lại" với câu "chưa có lịch" */
-      const inH = !!(A.mq.hoursNow && A.mq.hoursNow()), nx = !!(A.mq.nextSlot && A.mq.nextSlot()), msg = gift ? '' : ' ' + U('hmMText', 'Bạn vẫn nhắn câu hỏi được.');
+      if (on) return { k: 'on' + (gift ? 'g' : ''), top: true, on, t: U('hmMOnT', 'Có phòng Mentor đang mở'), sub: gift ? U('hmMOnGift', 'Vào hàng chờ để gọi video với Mentor. Hôm nào gọi thì trừ một ngày bạn đang có') : U('hmMOn', 'Vào hàng chờ để gọi video với Mentor, hoặc nhắn câu hỏi') };
+      /* Học viên chỉ cần biết lúc này có phòng nào mở không (anh 24/12/2026): không ghi giờ trực, giờ mở lại */
+      const msg = gift ? '' : ' ' + U('hmMText', 'Bạn vẫn nhắn câu hỏi được.');
       const chua = !!(A.mq.loading && A.mq.loading()); /* chưa hỏi được máy chủ: không nói Mentor chưa vào phòng */
-      const sub = inH && chua ? U('hmMText', 'Bạn vẫn nhắn câu hỏi được.') : inH && !A.mq.nowSlot() ? U('hmMNot', 'Mentor chưa vào phòng.') + msg : inH ? U('hmMWait', 'Phòng Mentor hiện chưa nhận thêm người. Bấm để xem hàng chờ.') : nx ? U('hmMOff', 'Mentor trực lại {luc}.').replace('{luc}', A.mq.nextTxt()) + msg : U('hmMOffNone', 'Giờ gặp Mentor sắp tới được báo ở trang Hỏi Mentor.') + msg;
-      return { k: 'off' + (chua ? 'w' : '') + (gift ? 'g' : '') + (inH ? 'h' : nx ? 'n' : ''), top: false, on, t: U('hmMT', 'Hỏi Mentor'), sub };
+      const sub = chua ? (gift ? A.mq.tx('loading') : U('hmMText', 'Bạn vẫn nhắn câu hỏi được.')) : A.mq.nowSlot() ? U('hmMWait', 'Phòng Mentor hiện chưa nhận thêm người. Bấm để xem hàng chờ.') : U('hmMNot', 'Chưa có phòng Mentor nào mở.') + msg;
+      return { k: 'off' + (chua ? 'w' : '') + (gift ? 'g' : '') + (A.mq.nowSlot() ? 'h' : ''), top: false, on, t: U('hmMT', 'Hỏi Mentor'), sub };
     }
     if (M.pend) return null;
     /* Chỉ báo "gói đã hết" cho người từng mua gói Mentor (không tính buổi quà Trọn bộ) */

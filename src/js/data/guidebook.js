@@ -108,7 +108,7 @@
         'Bài học VSTEP, APTIS được chia thành nhiều phần ngắn như ôn bài trước, từ vựng, ngữ pháp, 4 kỹ năng, luyện dạng đề và bài về nhà. Bài học TOEIC gồm video tương tác và bài luyện. Mỗi màn chỉ có một câu, làm xong bạn bấm Tiếp tục. Bài đọc, bài nghe có nhiều câu thì bài vẫn ở cạnh từng câu.', [
           I('Danh sách bài học và phần', 'Đây là các bài và phần của chặng đang học. Các chặng khác thu gọn, bạn bấm vào để xem bài. Chấm màu cho biết phần nào đang làm, đúng, đúng một phần, sai hay chưa làm.', 'lesson-nav'),
           I('Tiến trình phần', 'Mỗi ô là một câu (trên điện thoại, bấm số như 2/6 để mở các ô). Màu xanh là đúng, vàng là đúng một phần, hồng là sai. Với phần dài, bạn bấm … để xem các số khác.', 'lesson-prog'),
-          I('Tim và combo', 'Mỗi phần có 5 tim, mỗi lần sai mất một tim. Câu có nhiều ý mà đúng phần lớn thì vẫn giữ tim và được điểm từng ý. Đúng liền 3 câu, bạn được combo và cộng thêm XP. Mini-test và bài kiểm tra không trừ tim.', 'css:.qtop'),
+          I('XP và combo', 'Câu có nhiều ý thì được điểm từng ý. Đúng liền 3 câu, bạn được combo và cộng thêm XP.', 'css:.qtop'),
           I('Hỏi Mentor câu này, Phản ánh', 'Nếu đọc giải thích mà vẫn chưa hiểu, bạn bấm Hỏi Mentor. App gửi kèm câu đang làm và đáp án bạn chọn. Nếu thấy đề hoặc đáp án bị sai, bạn bấm Phản ánh.', 'ask-mentor'),
           I('Sổ tay, Câu sai', 'Từ mới, ngữ pháp và câu sai của bài học nằm ở đây để bạn ôn lại.', 'lesson-notes'),
           I('Tiến độ bài học', 'Số phần đã xong trên tổng số phần của bài học. Vòng tròn là phần trăm câu đã làm.', 'css:.l-top .ring')
@@ -300,7 +300,7 @@
           I('Nhắn tư vấn viên', 'Mở Zalo của trung tâm, câu bạn vừa hỏi được soạn sẵn.', 'css:.as-foot button')
         ], 'Nếu thấy đề hoặc đáp án bị sai, bạn bấm Phản ánh ngay trên câu đó để trung tâm biết chính xác câu cần sửa.', '#/'),
       P(H, 'Đăng ký thi và hỗ trợ', 'hoi-mentor', 'Hỏi Mentor và gọi video với Mentor',
-        'Khi có gói Mentor, bạn gọi video với Mentor ngay trong app vào giờ gặp Mentor mỗi ngày. Bạn chỉ cần xếp hàng, và ghi trước câu hỏi nếu muốn.', [
+        'Khi có gói Mentor, bạn gọi video với Mentor ngay trong app khi có phòng đang mở. Bạn chỉ cần xếp hàng, và ghi trước câu hỏi nếu muốn.', [
           I('Gói Mentor của bạn', 'Đầu trang cho biết gói Mentor của bạn còn bao nhiêu ngày. Khi cần thêm, bạn bấm Mua thêm.', 'mq-status'),
           I('Phòng Mentor lúc này', 'Ở đây, bạn biết Mentor nào đang sẵn sàng và ở phòng nào. Ảnh xám nghĩa là phòng chưa có Mentor. Mỗi phòng ghi rõ Mentor đang rảnh hay đang gặp học viên khác, có bao nhiêu người chờ và phải chờ khoảng bao lâu.', 'mq-rooms'),
           I('Ghi câu hỏi rồi xếp hàng', 'Bạn chọn Mentor nào rảnh trước, hoặc chọn phòng của Mentor muốn gặp, rồi bấm Xếp hàng. Nếu muốn Mentor chuẩn bị trước, bạn ghi câu hỏi và đính kèm bài. Lần đầu gửi, bạn cần tích ô đồng ý chia sẻ thông tin với Mentor. Trong lúc chờ, bạn được đổi phòng một lần.', 'mq-main'),
@@ -482,7 +482,6 @@
       P(Q, 'Cài đặt', 'quy-tac-hoc', 'Đổi quy tắc học, điểm XP, tài khoản mẫu',
         'Khi muốn học dễ hoặc khó hơn, hoặc trước khi dùng thật.', [
           I('Mốc mở khóa', '% đúng để mở phần sau, bài sau.', 'css:.qtr-f:has([data-p=\'RULES:["unlockPct"]\'])'),
-          I('Số tim', 'Số lần được sai trong một phần.', 'css:.qtr-f:has([data-p=\'RULES:["hearts"]\'])'),
           I('Mục tiêu XP', 'Mức mặc định cho học viên mới.', 'css:.qtr-f:has([data-p=\'RULES:["dailyGoal"]\'])'),
           I('Tài khoản mẫu', 'Bật tắt ở Cài đặt › Tài khoản mẫu. Tài khoản demo tự chọn khóa đang sở hữu ngay sau khi đăng nhập (đổi trong Hồ sơ). Tắt khi dùng thật để học viên không thấy dữ liệu demo.', '')
         ], 'Lưu, xem trước, rồi xuất bản.', '#/quy-tac-hoc'),

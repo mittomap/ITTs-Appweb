@@ -26,7 +26,7 @@ ok(!Q.okText('25', '2.5', []) && !Q.okText('930', '9:30', []) && Q.okText('9.30'
   };
   const PI = 4, SID = 't45s2', HASH = '#/khoa-hoc/toeic-450/buoi-2';
   const goQ = async (p, gi) => {
-    await p.evaluate(([gi, PI, SID]) => { const L = App.store.lesson(SID); L.parts[PI] = Object.assign(L.parts[PI] || {}, { qi: gi, hearts: 5, res: {}, streak: 0, best: 0, xp: 0, done: false }); location.hash = '#/khoa-hoc'; }, [gi, PI, SID]);
+    await p.evaluate(([gi, PI, SID]) => { const L = App.store.lesson(SID); L.parts[PI] = Object.assign(L.parts[PI] || {}, { qi: gi, res: {}, streak: 0, best: 0, xp: 0, done: false }); location.hash = '#/khoa-hoc'; }, [gi, PI, SID]);
     await p.waitForTimeout(120); await p.evaluate((h) => { location.hash = h; }, HASH + '/phan-' + (PI + 1)); await p.waitForSelector('[data-act=check]');
   };
   /* Trả lời theo đúng (right) hoặc sai, bằng thao tác thật trên trang */

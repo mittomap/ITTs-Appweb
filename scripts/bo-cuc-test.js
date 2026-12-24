@@ -4,6 +4,11 @@
 const { chromium } = require('playwright'), path = require('path'), { spawnSync } = require('child_process');
 const B = (process.env.BASE || 'http://localhost:8765/index.html').replace(/[^/]*$/, '');
 let loi = 0; const kiem = (ok, t) => { console.log((ok ? 'ok    ' : 'FAIL  ') + t); if (!ok) loi++; };
+{ /* Nút .btn không có kiểu màu (hoặc gõ nhầm tên kiểu, vd b-sm) thì chữ trắng trên nền xám, nhìn như bị khóa (dải báo Hỏi Mentor, anh 24/12/2026) */
+  const fs = require('fs'), sai = [], css = fs.readFileSync(path.join(__dirname, '../src/css/app.css'), 'utf8'), co = new Set((css.match(/\.b-[a-z]+/g) || []).map((x) => x.slice(1)));
+  const di = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((f) => { const q = path.join(d, f.name); if (f.isDirectory()) return di(q); if (!/\.js$/.test(f.name)) return;
+    (fs.readFileSync(q, 'utf8').match(/class="btn(?: [\w -]*)?"/g) || []).forEach((m) => { const k = m.slice(7, -1).split(' ').filter((x) => /^b-/.test(x)); if (!k.length || k.some((x) => !co.has(x))) sai.push(f.name + ' ' + m); }); });
+  di(path.join(__dirname, '../src')); kiem(!sai.length, 'Mọi nút .btn có kiểu màu đang có trong app.css' + (sai.length ? ': ' + sai.slice(0, 5).join(', ') : '')); }
 (async () => {
   const b = await chromium.launch();
   { /* Vẽ lại khung (mở danh hiệu, đổi bé, đồng bộ xong) thì ruột trang phải còn */

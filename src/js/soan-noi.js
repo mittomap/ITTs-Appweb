@@ -80,7 +80,7 @@
     const D = A.demoQ(); if (!D) return null;
     const S = A.findSession(D.sid), P = S && S.parts[D.pi]; if (!P || !P.pages[D.qi]) return null;
     const st = A.store, real = st.lesson, back = st.get().lastLesson, L = { part: D.pi, parts: {}, self: {} };
-    L.parts[D.pi] = { qi: D.qi, res: {}, hearts: A.rule('hearts'), streak: 0, best: 0, xp: 0, done: false };
+    L.parts[D.pi] = { qi: D.qi, res: {}, streak: 0, best: 0, xp: 0, done: false };
     const own = (id) => (id === D.sid ? L : real(id));
     const xp = st.addXP, md = st.markDay, pace = A.pace;
     /* Chỉ mở đúng phần có câu mẫu: sang phần khác thì lesson.js (goPart) chuyển về địa chỉ thật, có màn khóa như thường */

@@ -1,6 +1,6 @@
 /* Kiểm chấm từng phần (RULES.partial) và loại phần 'qt' trong Thi thử. ~50 giây.
    python3 scripts/may-chu.py &  node scripts/cham-diem-test.js     (smoke-test.js tự gọi)
-   Công thức A.qt.points · buổi học (tim, XP, %, làm lại, tắt công tắc) · Luyện tập + sổ câu sai làm lại đúng dạng · đề APTIS B1 số 2 từ lúc thi tới xem lại · trình soạn. SHOT=<thư mục> để chụp ảnh. */
+   Công thức A.qt.points · buổi học (XP, %, làm lại, tắt công tắc) · Luyện tập + sổ câu sai làm lại đúng dạng · đề APTIS B1 số 2 từ lúc thi tới xem lại · trình soạn. SHOT=<thư mục> để chụp ảnh. */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765/', SHOT = process.env.SHOT || '';
 let fail = 0; const ok = (c, n, x) => { if (!c) fail++; console.log((c ? 'ok   ' : 'FAIL ') + n + (c || x === undefined ? '' : '  ·  ' + JSON.stringify(x))); };
@@ -34,7 +34,7 @@ const Q = require('../src/js/qt.js');
       const K = await p.evaluate((PI) => App.sessionsOf('toeic-450')[1].parts[PI].pages.map((x) => [x.kind, (x.items || x.blanks || []).length]), PI), gi = K.findIndex((x) => x[0] === 'lm'), n = K[gi][1], T = K.length;
       /* làm câu ghép danh sách với `good` ý đúng */
       const go = async (good, reset, fast) => {
-        await p.evaluate(([gi, PI, SID, reset]) => { const L = App.store.lesson(SID), o = L.parts[PI] || {}; L.parts[PI] = Object.assign(o, { qi: gi, hearts: 5, streak: 2, done: false }, reset ? { res: {}, pt: {}, xp: 0, again: 0 } : {}); if (reset) { L.wrong = {}; ['top', 'topPt', 'topDone', 'topQi', 'topXp', 'topBest', 'rsV'].forEach((k) => delete o[k]); } location.hash = '#/khoa-hoc'; }, [gi, PI, SID, reset]);
+        await p.evaluate(([gi, PI, SID, reset]) => { const L = App.store.lesson(SID), o = L.parts[PI] || {}; L.parts[PI] = Object.assign(o, { qi: gi, streak: 2, done: false }, reset ? { res: {}, pt: {}, xp: 0, again: 0 } : {}); if (reset) { L.wrong = {}; ['top', 'topPt', 'topDone', 'topQi', 'topXp', 'topBest', 'rsV'].forEach((k) => delete o[k]); } location.hash = '#/khoa-hoc'; }, [gi, PI, SID, reset]);
         await p.waitForTimeout(120); await p.evaluate((h) => { location.hash = h; }, HASH + '/phan-' + (PI + 1)); await p.waitForSelector('[data-act=check],[data-act=lamlai]');
         /* mở lại phần thì app đưa tới hoạt động chưa làm: đi mũi tên về đúng câu cần thử */
         for (let k = 0; k < 20; k++) { const at = await p.evaluate(([PI, SID]) => App.store.lesson(SID).parts[PI].qi, [PI, SID]); if (at === gi) break; await p.click('.nav[data-act=' + (at > gi ? 'prev' : 'next') + '], .end [data-act=prev]'); await p.waitForTimeout(60); }
@@ -44,16 +44,16 @@ const Q = require('../src/js/qt.js');
         const rest = it.a.slice(good), wrong = rest.length > 1 ? rest.slice(1).concat(rest[0]) : rest.map((a) => [...Array(it.n).keys()].find((x) => !it.a.includes(x)));
         await p.waitForTimeout(500); for (let i = 0; i < it.a.length; i++) await sel.nth(i).selectOption(String(i < good ? it.a[i] : wrong[i - good]));
         await p.click('[data-act=check]'); await p.waitForTimeout(80);
-        return p.evaluate(([gi, PI, SID]) => { const s = App.store.lesson(SID).parts[PI], f = document.querySelector('.fb-bar'); return { res: s.res[gi], pt: (s.pt || {})[gi] || null, h: s.hearts, xp: s.xp, streak: s.streak, cls: f.className, t: f.innerText, pts: App.resPts(s), wr: (App.store.lesson(SID).wrong || {})[PI + ':' + gi] }; }, [gi, PI, SID]);
+        return p.evaluate(([gi, PI, SID]) => { const s = App.store.lesson(SID).parts[PI], f = document.querySelector('.fb-bar'); return { res: s.res[gi], pt: (s.pt || {})[gi] || null, xp: s.xp, streak: s.streak, cls: f.className, t: f.innerText, pts: App.resPts(s), wr: (App.store.lesson(SID).wrong || {})[PI + ':' + gi] }; }, [gi, PI, SID]);
       };
       let r = await go(n - 1, true);
       ok(r.res === false && r.pt && r.pt[0] === n - 1 && r.pt[1] === n && /some/.test(r.cls) && !/Sai rồi|Đáp án đúng:/.test(r.t) && r.t.includes((n - 1) + '/' + n), N + 'đúng gần hết: ghi điểm lẻ, thanh vàng, không gọi là sai', r);
-      ok((n - 1) / n < 0.6 ? r.h === 4 : r.h === 5, N + 'giữ tim khi đạt mốc', r); ok(r.xp > 0 && r.streak === 0 && r.wr && r.wr.pt, N + 'có XP theo phần, đứt chuỗi, vào sổ câu sai', r);
+      ok(r.xp > 0 && r.streak === 0 && r.wr && r.wr.pt, N + 'có XP theo phần, đứt chuỗi, vào sổ câu sai', r);
       ok(Math.abs(r.pts - (n - 1) / n) < 1e-6, N + 'phần học được tính ' + (n - 1) + '/' + n + ' hoạt động', r.pts); ok(await over(p) <= 0, N + 'không tràn ngang');
       await shot(p, 'buoi-hoc-dung-mot-phan-' + w); const xp1 = r.xp;
-      r = await go(1, false); ok(r.pt[0] === 1 && r.h === 4 && r.xp === xp1 && /tim/.test(r.t) && !/XP/.test(r.t), N + 'làm lại kém hơn: theo lần mới nhất, mất tim có nói lý do, không cộng thêm XP', r);
-      r = await go(n, false); ok(r.res === true && !r.pt && r.h === 5 && /ok/.test(r.cls), N + 'làm lại đúng hết: xóa điểm lẻ', r);
-      r = await go(0, true); ok(r.res === false && !r.pt && r.h === 4 && /no/.test(r.cls), N + 'sai hết: như cũ', r);
+      r = await go(1, false); ok(r.pt[0] === 1 && r.xp === xp1 && !/(^|\s)tim(\s|$)|XP/i.test(r.t), N + 'làm lại kém hơn: theo lần mới nhất, không cộng thêm XP, không còn chữ tim', r);
+      r = await go(n, false); ok(r.res === true && !r.pt && /ok/.test(r.cls), N + 'làm lại đúng hết: xóa điểm lẻ', r);
+      r = await go(0, true); ok(r.res === false && !r.pt && /no/.test(r.cls), N + 'sai hết: như cũ', r);
       if (w > 700) {
         /* màn hết phần, làm lại cả phần rồi giữ kết quả cũ */
         await go(n - 1, true);
@@ -68,7 +68,7 @@ const Q = require('../src/js/qt.js');
         await p.waitForTimeout(120); await p.evaluate((h) => { location.hash = h; }, HASH + '/phan-' + (PI + 1)); await p.click('[data-act=rsold]'); await p.waitForTimeout(100);
         s = await p.evaluate(([PI, SID]) => { const x = App.store.lesson(SID).parts[PI]; return { pts: App.resPts(x), top: x.top || x.topPt || null }; }, [PI, SID]); ok(Math.abs(s.pts - (T - 1 / n)) < 1e-6 && !s.top, N + 'giữ kết quả cũ: trả lại cả điểm lẻ', s);
         await p.evaluate(() => { App.RULES.partial = false; });
-        r = await go(n - 1, true); ok(r.res === false && !r.pt && r.h === 4 && /no/.test(r.cls) && r.pts === 0, N + 'tắt công tắc: sai một ý là cả câu sai, mất tim', r);
+        r = await go(n - 1, true); ok(r.res === false && !r.pt && /no/.test(r.cls) && r.pts === 0, N + 'tắt công tắc: sai một ý là cả câu sai', r);
         await p.evaluate(() => { App.RULES.partial = true; });
       }
       ok(!errs.length, N + 'không lỗi JS', errs.slice(0, 3));

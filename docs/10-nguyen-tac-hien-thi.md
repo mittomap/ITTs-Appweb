@@ -192,9 +192,9 @@ Anh mở Quản trị web ở tab thường không thấy nút Đăng nhập, tr
 Người đọc là người đi làm, sinh viên cần chứng chỉ B1, B2, nên chữ trên nút, tiêu đề, thông báo phải nói về **học, làm bài, luyện đề**, không nói về **chơi**.
 
 - Phần thử ngắn trên web giới thiệu gọi là **Học thử** (nút "Học thử 30 giây", nhãn khối "Học thử", "Bạn đã học thử xong!", "Làm bộ khác", "hết lượt học thử"). Không dùng "Chơi thử", "chơi lại", "lượt chơi", "người chơi".
-- Được giữ lối so sánh mô tả cách học có XP, combo, tim: "học như chơi game", nhãn "Học như chơi". Đó là nói cách bài học được làm cho đỡ khô, không phải gọi tên hành động của người học.
+- Được giữ lối so sánh mô tả cách học có XP, combo: "học như chơi game", nhãn "Học như chơi". Đó là nói cách bài học được làm cho đỡ khô, không phải gọi tên hành động của người học.
 - Câu chữ trong bài học (play the guitar = chơi đàn...) là nội dung tiếng Anh, không thuộc nguyên tắc này.
-- Đợt 17/12 đã đổi: web (nút, nhãn khối, màn xong, hết lượt, hỏi đáp, quản trị web, nhãn sự kiện đo lường) và nút "Chơi lại từ đầu" khi hết tim trong bài học của app thành "Học lại từ đầu".
+- Đợt 17/12 đã đổi: web (nút, nhãn khối, màn xong, hết lượt, hỏi đáp, quản trị web, nhãn sự kiện đo lường).
 - Khi audit: tìm "chơi" trên web (mọi trang, landing, quản trị web), app, admin, tour; chỗ nào gọi tên việc người học làm thì đổi sang học, làm, luyện.
 
 ## 18. Khối thông tin đọc lướt trong cột hẹp (17/12/2026, anh góp ý "Hồ sơ học viên" ở Cổng Mentor "nhìn hơi rối")
@@ -339,7 +339,7 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 
 - **Làm lại không đụng kết quả cũ:** bấm làm lại (cả phần, cả đề, cả bài) thì kết quả đang có vẫn là kết quả ghi nhận cho tiến độ, mở khóa, danh hiệu trong suốt lượt làm lại. Bài học cất kết quả cũ ở `ps.top`; mọi chỗ đọc kết quả phần dùng `A.bestRes(ps)` (util.js, trả `ps.top` khi đang làm lại), không đọc thẳng `ps.res`.
 - **Làm xong thì hỏi, không tự quyết:** hết lượt mới, màn kết quả đặt hai điểm cạnh nhau ("Lần trước 7/7", "Lần này 5/7") và hai nút "Giữ kết quả cũ" / "Dùng kết quả mới", áp cho cả khi lần mới tốt hơn lẫn kém hơn. Nút chính là kết quả tốt hơn (bằng nhau thì giữ cũ). Chưa chọn thì vẫn hiện câu hỏi mỗi lần quay lại màn đó; các nút khác (làm lại câu sai, sang phần sau) chỉ hiện sau khi chọn. Chỉ hỏi khi lượt mới đã làm HẾT mọi hoạt động (bấm Tiếp bỏ qua hay Ôn câu sai từ sổ có thể tới màn cuối khi còn sót): còn sót thì mời "Làm tiếp" hoặc "Bỏ lượt làm lại, giữ kết quả cũ", không cho một lượt dở thay kết quả đầy đủ. Lần trước đạt mốc mà lần này chưa thì nói rõ dùng kết quả mới sẽ làm phần sau hiện là chưa đạt mốc. Trong lúc chưa chọn, màn cuối không khen chê, không trao danh hiệu (chưa biết ghi nhận lần nào); giữ kết quả cũ thì trả lại cả XP, combo của lần cũ.
-- **Nói rõ khi bấm làm lại:** hộp thoại chung `A.dialog` nói kết quả hiện tại vẫn được giữ và làm xong sẽ được chọn; không thêm thông báo nhắc lại ngay sau hộp (lặp ý, che màn). Luôn có lối bỏ lượt làm lại (màn còn sót). Làm lại khi đang làm lại dở: lượt dở bị bỏ, kết quả ghi nhận không đổi. Màn hết tim ("Học lại từ đầu") không hỏi vì học viên đã chủ động chọn, nhưng kết quả cũ vẫn giữ và có thông báo ngắn thay cho hộp.
+- **Nói rõ khi bấm làm lại:** hộp thoại chung `A.dialog` nói kết quả hiện tại vẫn được giữ và làm xong sẽ được chọn; không thêm thông báo nhắc lại ngay sau hộp (lặp ý, che màn). Luôn có lối bỏ lượt làm lại (màn còn sót). Làm lại khi đang làm lại dở: lượt dở bị bỏ, kết quả ghi nhận không đổi.
 - **Nút X là thoát, không bao giờ là xóa:** dấu X trên thẻ, khung làm bài nghĩa là đóng/thoát và giữ kết quả. Hành động làm lại dùng chữ rõ ("Làm lại cả phần") ở màn kết quả, không đặt sau một icon.
 - **Nói thật ở mọi chỗ hiện kết quả:** đang làm lại thì mục lục ghi "Đang làm lại · kết quả cũ 7/7", không để hai con số mâu thuẫn mà không giải thích.
 - **Đổi cách lưu thì chuyển dữ liệu cũ:** dữ liệu theo cách trước (tự giữ điểm cao nhất, `ps.top` không có cờ `rsV`) được `A.rsMig` chuyển: đã làm xong thì giữ lần tốt hơn, đang dở thì thành lượt làm lại theo cách mới. Không để học viên cũ tụt điểm hay bị khóa lại vì đổi cách tính.
@@ -581,8 +581,8 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Còn câu chưa làm: màn cuối phần ghi "Bạn còn n câu chưa làm", nút chính là Làm nốt, bấm là tới đúng câu đó.
 - **Lời dặn phải làm được ngay trên màn (23/12/2026).** Lời dặn có số phút ("Làm trong 8 phút", "Thời gian gợi ý: 10 phút") thì có nút **Bấm giờ** tại chỗ; đồng hồ chỉ nhắc, hết giờ không khóa bài. Câu hỏi về đoạn vừa nghe mà OLMS tách sang trang sau thì trang đó phải có nút nghe (`NGHE_TIEP` trong `scripts/olms/sua.js`).
 - **Điện thoại: bài giảng dài kèm câu hỏi, dù chỉ một câu, đều chia thẻ** Bài giảng / Câu hỏi, để người lướt biết còn câu phải làm.
-- **Câu để trống gọi là "Chưa làm" ở mọi màn, không tính là sai**, không trừ tim, không vào sổ. Việc làm lại câu sai chỉ có một tên: "Làm lại câu sai".
-- **Đúng chưa tới nửa thì nút chính là Xem câu sai**, không phải Tiếp tục. Bấm vào tim thì đọc được luật mất tim (số % lấy từ admin).
+- **Câu để trống gọi là "Chưa làm" ở mọi màn, không tính là sai**, không vào sổ. Việc làm lại câu sai chỉ có một tên: "Làm lại câu sai".
+- **Đúng chưa tới nửa thì nút chính là Xem câu sai**, không phải Tiếp tục.
 - **Lời bé gọi đúng tên phần ghi trên màn.** Phần gộp nhiều kỹ năng thì nói theo dạng bài đang mở.
 
 ## 52b. Cặp nút, nút Zalo, số bài học (anh, 23/12/2026)
@@ -666,3 +666,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Không cộng câu không chấm điểm vào số câu đúng cho đẹp số. Hai số bằng nhau, hoặc phần còn làm dở (đã ghi "còn n câu chưa làm"), thì không ghi thêm gì.
 - Một chữ "câu" chỉ một cách đếm. Trình soạn bài trong admin tính cả bài đọc là một mục thì ghi "22 mục, học viên thấy 77 câu", và ở từng mục ghi học viên thấy câu số mấy.
 - Làm ở `A.khongCham` (`src/js/util.js`). Kiểm: `node scripts/so-cau-test.js` làm hết mọi phần của mọi khóa rồi cộng lại; smoke-test tự gọi.
+
+## 61. Dải báo có nút (24/12/2026)
+
+Nút trong dải báo dùng đúng `.btn.btn-sm` kèm kiểu màu có thật (`b-r`, `b-o`); chữ, biểu tượng canh giữa theo nút, nút sát phải, điện thoại thì xuống dòng. Việc đó đã có nút ở ngay khối bên dưới thì dải báo không lặp lại nút. `bo-cuc-test.js` chặn nút thiếu kiểu màu.
