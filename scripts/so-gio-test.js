@@ -1,6 +1,6 @@
 /* SỐ GIỜ MỘT NGUỒN (vòng 3, 23/12/2026): so số giờ, số tuần giữa tư vấn, trang chặng, Lộ trình, Khóa học.
    Chạy: python3 scripts/may-chu.py & node scripts/so-gio-test.js   (đổi máy chủ: BASE=http://localhost:8772/) */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const B = (process.env.BASE || 'http://localhost:8765/').replace(/index\.html$/, '');
 let bad = 0; const check = (ok, t, x) => { if (!ok) { bad++; console.log('LỖI  ' + t + (x !== undefined ? ' · ' + (typeof x === 'string' ? x : JSON.stringify(x)) : '')); } else console.log('ok   ' + t); };
 (async () => {

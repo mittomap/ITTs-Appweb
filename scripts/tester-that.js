@@ -5,7 +5,7 @@
      APP=... WEB=... để trỏ chỗ khác. Mã thoát 1 = có lỗi; dòng "LOI=" cuối cùng là tóm tắt cho scripts/bao-loi.js.
    Dữ liệu: chỉ đọc, không để lại gì trên máy chủ. Không xếp hàng, không tạo đơn, không gửi tin, không đụng ca trực, không lấy suất tài trợ.
    Lỗi nào anh báo mà bài kiểm không thấy thì thêm một bước vào đây. */
-const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+const { chromium } = require('./chu-thuong.js'), fs = require('fs'), path = require('path');
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : ''; };
 const caiDat = fs.readFileSync(path.join(__dirname, '../src/js/data/settings.js'), 'utf8');
 const APP = (process.env.APP || 'https://mittomap.github.io/ITTs-Appweb/').replace(/\/*$/, '/'), WEB = (process.env.WEB || 'https://thetutors.edu.vn').replace(/\/*$/, '');

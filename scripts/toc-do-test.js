@@ -1,6 +1,6 @@
 /* CHƯƠNG TRÌNH THEO TỐC ĐỘ (23/12/2026): admin tạo tốc độ, dán bảng từ Excel, bật cho học viên; app chỉ hiện tốc độ đủ chương trình, mỗi tốc độ đúng buổi của nó.
    Chạy: ./scripts/build.sh; python3 scripts/may-chu.py & node scripts/toc-do-test.js   (~25 giây; ảnh: ANH=/thu/muc) */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const B = (process.env.BASE || 'http://localhost:8765/').replace(/index\.html$/, ''), ANH = process.env.ANH;
 let bad = 0; const check = (ok, t, x) => { if (!ok) { bad++; console.log('LỖI  ' + t + (x !== undefined ? ' · ' + JSON.stringify(x).slice(0, 300) : '')); } else console.log('ok   ' + t); };
 const BANG = 'Buổi\tChủ đề\tMục tiêu\tLoại\n1\tTổng quan đề\t"Hiểu cấu trúc đề\nvà cách tính điểm"\tHọc\n2\tViết thư\tViết thư 120 từ\tHọc\n3\tMini-test 1\t\t\n4\tChữa bài\tSửa lỗi Viết\tÔn\n5\tFull Mock\tThi thử đủ 4 kỹ năng\tKiểm tra';

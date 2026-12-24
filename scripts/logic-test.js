@@ -2,7 +2,7 @@
    vào được không, có lối ra không (Back về đúng trang cũ), nút có tới đúng chỗ nút nói không, các con số có khớp nhau giữa các màn không.
    Chạy: python3 scripts/may-chu.py & node scripts/logic-test.js [loại]   (smoke-test.js tự gọi, ~1 phút). Không gọi máy chủ thật.
    Dòng LỖI ghi rõ: đang ở đâu, bấm gì, tới đâu. Thêm trang mới thì không phải sửa bài này: link nào thấy được là đi. */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const B = process.env.BASE || 'http://localhost:8765/index.html', DAY = 864e5, ONLY = process.argv[2];
 const buy = (cid, ago, months) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months: months || 6, price: 1, paid: 1 });
 /* loại: [các khóa đã mua, đã học xong mấy buổi, bề rộng màn] */

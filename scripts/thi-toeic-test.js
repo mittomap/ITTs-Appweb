@@ -1,6 +1,6 @@
 /* Đề thi thử TOEIC (views/mock-sets.js, data/mock-toeic.js). Chạy: python3 -m http.server 8765 & node scripts/thi-toeic-test.js   (smoke-test.js tự gọi)
    Tiếng giả: mỗi đoạn "phát" 0,2 giây. Kiểm dữ liệu, số câu, tự phát câu kế, nghe một lần, chữ Part 1 và 2 không lộ, điểm ước lượng, Sổ câu sai, trang soạn. */
-const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+const { chromium } = require('./chu-thuong.js'), fs = require('fs'), path = require('path');
 const BASE = process.env.BASE || 'http://localhost:8765/', ID = 'mock-toeic-1'; let bad = 0;
 const ok = (c, m, x) => { if (!c) { bad++; console.log('LỖI: ' + m + (x !== undefined ? ' ' + JSON.stringify(x) : '')); } };
 (async () => {

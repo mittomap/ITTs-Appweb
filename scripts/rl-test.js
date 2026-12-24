@@ -1,6 +1,6 @@
 /* Kiểm tra bài Đọc / Nghe sinh động (src/js/rl.js): đoạn liên quan sáng lên, thanh số câu, đánh dấu, tab điện thoại, màn kết quả, thi thử.
    Chạy: python3 scripts/may-chu.py (ở thư mục gốc), rồi node scripts/rl-test.js  (cần Playwright) */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const BASE = process.env.BASE || 'http://localhost:8765/index.html';
 (async () => {
   const b = await chromium.launch(); let fail = 0;

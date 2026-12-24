@@ -1,7 +1,7 @@
 /* Kịp hay chưa kịp ngày thi, khả năng đạt: Tư vấn, trang Lộ trình, Trang chủ phải nói cùng một điều về cùng một học viên (audit 23/12/2026 bắt được ba màn nói ba kiểu).
    Quét kỳ thi × số bài đã học × ngày thi × số giờ mỗi ngày × nhịp học thật, rồi đọc chữ trên màn thật ở vài ca, có ca sát biên.
    Chạy: python3 scripts/may-chu.py & node scripts/kip-test.js   (~40 giây; smoke-test.js tự gọi). Không gọi máy chủ thật. */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const B = process.env.BASE || 'http://localhost:8765/index.html', DAY = 864e5;
 let fail = 0; const say = (ok, t) => { if (!ok) fail++; if (!ok || !/^·/.test(t)) console.log((ok ? 'OK  ' : 'LỖI ') + t); };
 const buy = (cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - 5 * DAY, months: 12, price: 1, paid: 1 });

@@ -2,7 +2,7 @@
      python3 scripts/may-chu.py &  node scripts/dong-bo-test.js            thêm --chat: ảnh Sổ tay cũ cũng tính là lỗi (dùng trước khi báo xong)
    Có repo web đặt cạnh (../itts-app-web-info) thì kiểm thêm link từ app sang web. Phía web: scripts/kiem-tra-dong-bo.js của repo web.
    Phần máy không kiểm được: bảng đầu docs/checklist-dong-bo.md. */
-const fs = require('fs'), path = require('path'); const { chromium } = require('playwright'); const C = require('./dong-bo-chung.js');
+const fs = require('fs'), path = require('path'); const { chromium } = require('./chu-thuong.js'); const C = require('./dong-bo-chung.js');
 const ROOT = path.join(__dirname, '..'), BASE = (process.env.BASE || 'http://localhost:8765/').replace(/index\.html.*$/, '').replace(/\/?$/, '/'), CHAT = process.argv.includes('--chat');
 const WEB = [process.env.WEB, path.join(ROOT, '../itts-app-web-info')].filter(Boolean).find((d) => fs.existsSync(path.join(d, 'src/noi-dung.json')));
 let fail = 0; const check = (ok, t, l = []) => { console.log((ok ? 'ok   ' : 'FAIL ') + t + (ok || !l.length ? '' : ':\n       ' + l.slice(0, 12).join('\n       ') + (l.length > 12 ? `\n       ... và ${l.length - 12} chỗ nữa` : ''))); if (!ok) fail++; };

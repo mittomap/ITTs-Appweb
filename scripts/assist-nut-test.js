@@ -1,7 +1,7 @@
 /* Trợ lý bé: mọi nút dưới câu trả lời phải mở đúng kỳ thi, đúng đầu ra, và mở xong bé phải báo (anh 22/12/2026: "bấm xem học phí toeic mà nhảy vstep").
    Mỗi câu mẫu × VSTEP, APTIS, TOEIC × từng nút; câu hỏi nối tiếp; đang đứng sẵn ở trang; chưa rõ kỳ thi thì hỏi lại; mở không được thì nói thật. Khách và học viên, máy tính và iPhone.
    python3 scripts/may-chu.py & node scripts/assist-nut-test.js   (~1 phút; --loi: chỉ in lỗi; SHOT=/tmp/x để lưu ảnh). Đọc trang bằng mắt người học (tiêu đề, tab đang sáng), không dùng bước kiểm của chính assist-open.js. */
-const { chromium, devices } = require('playwright'), fs = require('fs');
+const { chromium, devices } = require('./chu-thuong.js'), fs = require('fs');
 const BASE = (process.env.BASE || 'http://localhost:8765/').replace(/\/?$/, '/'), SHOT = process.env.SHOT, X3 = ['VSTEP', 'APTIS', 'TOEIC'];
 let bad = 0, n = 0; const check = (ok, t, x) => { n++; if (!ok) bad++; if (!ok || !process.argv.includes('--loi')) console.log((ok ? '  ok   ' : '  LỖI  ') + t + (ok || x === undefined ? '' : ' ' + JSON.stringify(x))); };
 const Q = ['học phí {K} bao nhiêu', 'lộ trình {K} gồm những chặng nào', 'học thử {K} được không', 'có đề luyện {K} không', 'thi thử {K} ở đâu', 'cấu trúc đề {K}', '{K} 3 tháng bao nhiêu tiền', 'khóa {K} có gì'];

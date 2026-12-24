@@ -1,6 +1,6 @@
 /* Việc hằng ngày của học viên (docs/10 mục "Kiểm theo việc"): việc cần làm phải thấy ngay hoặc cách 1-2 lần bấm, không mất bài đang làm, xem lại được bài đã nộp.
    Chạy: python3 scripts/may-chu.py & node scripts/ux-test.js  (smoke-test.js tự gọi). Không gọi máy chủ thật. */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const B = process.env.BASE || 'http://localhost:8765/index.html', DAY = 864e5;
 const buy = (cid, ago, months) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months: months || 6, price: 1, paid: 1 });
 const WHO = { demo: null, moi: [buy('vstep-b1', 0)], hai: [buy('vstep-b1', 20), buy('aptis-b1', 20)], het: [buy('vstep-b1', 240)], toeic: [buy('toeic-450', 5)], chua: [] };

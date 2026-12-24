@@ -2,7 +2,7 @@
    chấm chữ gõ, nhập Excel, đồng hồ thi, lượt nghe, xóa tiến độ, bảo vệ chuỗi, lộ trình khi hết hạn, link hỏng,
    bản nháp admin (dấu đã chuyển đổi, xóa khóa, hai tab cùng sửa), phản ánh gộp mọi tài khoản.
    Chạy: python3 scripts/may-chu.py (ở thư mục gốc), rồi node scripts/audit-test.js  (~40 giây, cần Playwright) */
-const { chromium } = require('playwright'), Q = require('../src/js/qt.js'), I = require('../src/admin/import-parse.js');
+const { chromium } = require('./chu-thuong.js'), Q = require('../src/js/qt.js'), I = require('../src/admin/import-parse.js');
 const O = process.env.ORIGIN || 'http://localhost:8765/', U = O + 'index.html';
 let fail = 0; const check = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') + m + (c || i === undefined ? '' : '  ·  ' + JSON.stringify(i))); if (!c) fail++; };
 

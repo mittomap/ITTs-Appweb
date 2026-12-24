@@ -6,7 +6,7 @@
    2. CHỤP (ANH=/thư/mục): ảnh màn đầu và ảnh cả trang, ba cỡ màn, để người duyệt mù soi (lời giao ở docs/14).
    Trang tự tìm bằng cách đi theo link của từng loại người dùng, thêm trang mới không phải sửa bài này.
    Chạy: python3 scripts/may-chu.py & node scripts/bo-cuc.js [loại người dùng] [cỡ]    (WEB=thư mục web giới thiệu thì soi cả web). Không gọi máy chủ thật. */
-const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+const { chromium } = require('./chu-thuong.js'), fs = require('fs'), path = require('path');
 const B = (process.env.BASE || 'http://localhost:8765/index.html').replace(/[^/]*$/, ''), ANH = process.env.ANH, WEB = process.env.WEB, DAY = 864e5;
 const [ONLY, COO] = process.argv.slice(2);
 const CO = { rong: [1920, 950], laptop: [1366, 700], dt: [390, 844] };

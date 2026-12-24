@@ -1,6 +1,6 @@
 /* Bài đọc, bài nghe, bảng, thẻ từ lấy từ OLMS hiện đúng quy tắc docs/10 mục 52. Cần máy chủ thử ở cổng 8765.
    node scripts/olms/hien-thi-test.js */
-const { chromium } = require('playwright');
+const { chromium } = require('../chu-thuong.js');
 const BASE = process.env.BASE || 'http://localhost:8765/';
 let fail = 0; const ok = (c, n, x) => { if (!c) fail++; console.log((c ? 'ok   ' : 'FAIL ') + n + (c || x === undefined ? '' : '  ·  ' + JSON.stringify(x))); };
 const TXT = 'Words before. '.repeat(30);

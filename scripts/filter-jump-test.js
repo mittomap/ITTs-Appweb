@@ -1,7 +1,7 @@
 /* Bấm nút lọc / đổi kỳ thi / đổi tab trong trang: trang không giật, rồi trượt nhẹ để cả cụm nút lọc nằm sát dưới thanh trên cùng (cách 12px),
    ở 1440, 1024, 390px, dù trước đó hàng nút nằm gần đầu, giữa hay cuối màn hình. Hàng nút cuộn ngang trên điện thoại không bật về đầu hàng.
    Chạy: python3 scripts/may-chu.py, rồi node scripts/filter-jump-test.js. Thêm trang có hàng lọc mới vào CASES. */
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const BASE = process.env.BASE || 'http://localhost:8765/index.html';
 /* Luyện tập, Thi thử không còn ở đây: hàng lọc Luyện tập cố ý đứng yên (data-nosnap, smoke-test kiểm), Thi thử chỉ có hàng chọn kỳ thi khi có hai kỳ thi */
 const CASES = [['#/khoa-hoc/vstep-b1', '.filters button']];
