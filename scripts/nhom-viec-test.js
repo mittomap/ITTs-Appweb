@@ -40,7 +40,7 @@ const doc = (p) => p.evaluate(() => { document.querySelectorAll('details').forEa
     await p.context().close();
   };
   const nhanSu = async (ai, tr) => { const p = await moi(); await p.goto(O + tr); await p.evaluate(() => { localStorage.setItem('itts-mp-key', 'mentor-12345'); ['itts-tour-off', 'itts-admin-tour-off'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('itts-admtour-state', JSON.stringify({ done: 1, off: 1 })); });
-    await p.goto('about:blank'); await p.goto(O + tr); await p.waitForTimeout(900); const M = await p.$$eval('nav a[href^="#/"]', (a) => [...new Set(a.map((x) => x.getAttribute('href')))]);
+    await p.goto('about:blank'); await p.goto(O + tr); await p.waitForFunction(() => document.querySelectorAll('nav a[href^="#/"]').length > 3, null, { timeout: 20000 }).catch(() => {}); /* máy bận thì menu vẽ chậm */ await p.waitForTimeout(500); const M = await p.$$eval('nav a[href^="#/"]', (a) => [...new Set(a.map((x) => x.getAttribute('href')))]);
     for (const h of M) { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(150); soi(ai, h, await doc(p)); } if (M.length < 4) { sai++; console.log(`LỖI ${ai}: chỉ thấy ${M.length} mục`); } await p.context().close(); };
   const V = Object.keys(NGUOI).map((a) => [a, () => hocVien(a)]).concat([['admin', () => nhanSu('admin', 'admin.html')], ['Cổng Mentor', () => nhanSu('Cổng Mentor', 'mentor.html')]]).filter(([a]) => !ONLY || a === ONLY);
   await Promise.all([0, 1, 2, 3].map(async () => { while (V.length) await V.shift()[1](); })); await b.close();

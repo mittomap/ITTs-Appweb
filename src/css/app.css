@@ -5216,8 +5216,8 @@ html:has(.gl-odds) .tutor-bubble,html:has(.gl-res:not(.wait)) .tutor-bubble,html
 .stg-l .cho svg{margin-left:auto;flex:none}
 @media (max-width:760px){.hz-c.hz-rs .hz-stair{display:none}.kc-s.kc-alt{margin-left:16px}}
 /* Cấp bậc khóa > chặng > bài (anh 24/12/2026). Khóa: chữ to nhất. Chặng: ô trình độ + chữ đậm. Bài: chữ nhỏ hơn chặng, nằm thụt trong khung của chặng */
-.o-ch{--p:0;flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--line) 0);font-size:14px;font-weight:700;color:var(--ink2)}
-.o-ch>span{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--card)}
+.o-ch{--p:0;flex:none;width:54px;height:48px;border-radius:13px;display:grid;place-items:center;background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--line) 0);font-size:14px;font-weight:700;color:var(--ink2)}
+.o-ch>span{width:48px;height:42px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--card)}.o-ch>span>small,.o-ch>span>b{display:flex;align-items:center;gap:2px;color:inherit;margin:0}.o-ch>span>small{font-size:11px;font-weight:700;line-height:13px}.o-ch>span>b{font-size:15px;font-weight:700;line-height:17px}
 .o-ch.nay{color:var(--acI)}
 .o-ch.xong,.o-ch.xong>span{background:var(--grn);color:#fff}
 .l-nav .h .l-hd b{font-size:20px;font-weight:700}
@@ -5246,3 +5246,23 @@ html:has(.gl-odds) .tutor-bubble,html:has(.gl-res:not(.wait)) .tutor-bubble,html
 .stg-b .ses:not(.here) .ses-h .k{color:var(--mute)}
 .stg.alt>.stg-h{padding-left:30px}
 .stg-l i{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+/* Khóa học của bạn (trang Khóa học): mỗi khóa một thẻ bấm được, ô màu theo kỳ thi */
+.kh{display:flex;flex-direction:column;gap:10px}.kh h2{font-size:19px;line-height:1.3}
+.kh-l{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}.kh-l.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.kh-l.n1{grid-template-columns:minmax(0,1fr)}
+.kh-c{position:relative;display:flex;align-items:center;gap:12px;min-width:0;padding:12px 14px;border-radius:16px;background:var(--card);box-shadow:0 2px 0 var(--line2),0 0 0 1px var(--line);color:var(--ink);text-decoration:none;transition:transform .15s,background .15s}
+@media (hover:hover){.kh-c:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--ex) 5%,var(--card))}}.kh-c:active{transform:translateY(1px)}
+.kh-i{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:var(--ex);background:color-mix(in srgb,var(--ex) 14%,var(--card))}
+.kh-t{flex:1;min-width:0;display:flex;flex-direction:column}.kh-t b{font-size:18px;font-weight:700;line-height:1.3}.kh-t small{font-size:13px;color:var(--ink2)}
+.kh-t b,.kh-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kh-c .tag{flex:none}.kh-v{flex:none;display:flex;align-items:center;justify-content:center;gap:4px;min-height:38px;padding:0 10px 0 14px;border-radius:12px;font-size:14.5px;font-weight:700;color:var(--ex);background:color-mix(in srgb,var(--ex) 10%,var(--card))}
+.kh-l.n3 .kh-v{width:36px;min-height:36px;padding:0;border-radius:50%}.kh-l.n3 .kh-v>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* đang học: nền cam nhạt (docs/10 mục 59), khác nhãn đỏ Đã hết hạn */
+.kh-c .kh-on{background:var(--acT);color:var(--acI)}
+@media (max-width:1240px){.kh-l.n3 .kh-c{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:10px 12px}.kh-l.n3 .kh-t{grid-column:1/-1;grid-row:2}.kh-l.n3 .kh-c .tag{justify-self:start;grid-column:2;grid-row:1}.kh-l.n3 .kh-i{width:36px;height:36px;border-radius:11px}.kh-l.n3 .kh-v{width:32px;min-height:32px;padding:0;border-radius:50%}.kh-l.n3 .kh-v>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media (max-width:1160px) and (min-width:901px){.kh-l.n2 .kh-v{width:34px;min-height:34px;padding:0;border-radius:50%}.kh-l.n2 .kh-v>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media (max-width:900px){.kh-l.n2 .kh-c{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:10px 12px}.kh-l.n2 .kh-t{grid-column:1/-1;grid-row:2}.kh-l.n2 .kh-c .tag{justify-self:start;grid-column:2;grid-row:1}.kh-l.n2 .kh-i{width:36px;height:36px;border-radius:11px}.kh-l.n2 .kh-v{width:32px;min-height:32px;padding:0;border-radius:50%}.kh-l.n2 .kh-v>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+/* điện thoại: mỗi khóa một hàng ngang, cùng một kiểu dù có mấy khóa */
+@media (max-width:640px){.kh{gap:8px}.kh h2{font-size:17px}.kh-l,.kh-l.n2,.kh-l.n3{gap:8px;grid-template-columns:minmax(0,1fr)}.kh-l.n1 .kh-c,.kh-l.n2 .kh-c,.kh-l.n3 .kh-c{display:flex;gap:10px;padding:9px 10px}.kh-l .kh-i{width:40px;height:40px;border-radius:12px}.kh-t b{font-size:17px}
+  .kh-l .kh-v{width:32px;min-height:32px;padding:0;border-radius:50%}.kh-l .kh-v>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media (max-width:359px){.kh-l .kh-i{display:none}.kh-l .kh-c .kh-t{padding-left:4px}}
+@media (prefers-reduced-motion:reduce){.kh-c{transition:none}}
