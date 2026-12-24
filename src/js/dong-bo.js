@@ -43,13 +43,13 @@
   const items = (a, b, g) => { const K = (x) => x.cid || x.name, M = (L2) => new Map((L2 || []).map((x) => [K(x), x])), x = M(a), y = M(b), z = M(g); return [...new Set([...y.keys(), ...x.keys()])].map((k) => { const u = x.get(k), v = y.get(k), w = z.get(k); if (!u || !v) return u || v; if (w && E(u) === E(w)) return v; if (w && E(v) === E(w)) return u; const n = (+u.at || 0) >= (+v.at || 0) ? u : v; return u.at === v.at ? Object.assign({}, v, u, u.ext || v.ext ? { ext: Math.max(+u.ext || 0, +v.ext || 0) } : {}) : n; }); };
   const merge = (a, b, g) => {
     const r = pick(a, b, g, 2), ca = +a.clearedAt || 0, cb = +b.clearedAt || 0;
-    if (ca !== cb) { const w = ca > cb ? a : b; ['lessons', 'tests', 'xp', 'activity', 'lastLesson', 'clearedAt'].forEach((k) => { r[k] = w[k]; }); }
+    if (ca !== cb) { const w = ca > cb ? a : b; ['lessons', 'tests', 'activity', 'lastLesson', 'clearedAt'].forEach((k) => { r[k] = w[k]; }); }
     else {
       r.lessons = {}; Object.keys(Object.assign({}, a.lessons, b.lessons)).forEach((k) => { r.lessons[k] = more((a.lessons || {})[k], (b.lessons || {})[k]); });
       r.tests = uni(a.tests, b.tests, (x) => (x && x.date) + '|' + (x && x.id)).sort((x, y) => (String(x.date) < String(y.date) ? 1 : -1)).slice(0, 50);
       r.activity = {}; Object.keys(Object.assign({}, a.activity, b.activity)).forEach((d) => { r.activity[d] = Math.max(+(a.activity || {})[d] || 0, +(b.activity || {})[d] || 0); });
-      r.xp = Math.max(+a.xp || 0, +b.xp || 0);
     }
+    delete r.xp; /* bản lưu trước 24/12/2026 còn điểm kinh nghiệm */
     if (a.account || b.account) r.account = Object.assign({}, r.account, { items: items((a.account || {}).items, (b.account || {}).items, ((g || {}).account || {}).items) });
     /* Ngày Mentor trung tâm cấp: có ở một máy là giữ, vì mã đã đánh dấu nhận rồi thì không cấp lại */
     if (r.mentor && r.caps) { const B = r.mentor.buys || [], co = new Set(B.map((x) => x.cap).filter(Boolean)); r.mentor = Object.assign({}, r.mentor, { buys: B.concat([].concat((a.mentor || {}).buys || [], (b.mentor || {}).buys || []).filter((x) => x && x.cap && !co.has(x.cap) && co.add(x.cap))) }); }

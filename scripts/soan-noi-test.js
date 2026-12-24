@@ -35,7 +35,7 @@ const TXT = 'I think technology has made our daily lives better because we can t
     ok(/chưa ghi âm/.test(await p.textContent('.fb-bar')), N + 'chỉ viết: nhắc còn chưa nói'); await p.click('[data-act=rec]'); await p.waitForTimeout(300);
     ok(/Xong! Bạn so với bài mẫu/.test(await p.textContent('.fb-bar')), N + 'chỉ viết: vẫn nói bổ sung được');
     ok(await p.evaluate(() => !App.store.get().lessons['vb2-8'] || !Object.keys(App.store.get().lessons['vb2-8'].parts || {}).length), N + 'câu mẫu không ghi vào tiến độ thật');
-    ok(await p.evaluate(() => !App.store.get().xp && !Object.keys(App.store.get().activity).length), N + 'câu mẫu không cộng XP, không tính ngày học');
+    ok(await p.evaluate(() => !Object.keys(App.store.get().activity).length), N + 'câu mẫu không tính ngày học');
     await p.evaluate(() => { const x = document.createElement('button'); x.dataset.part = '1'; document.querySelector('.lesson').append(x); x.click(); }); await p.waitForTimeout(400);
     ok(!(await p.$('.quiz')) && /phan-2\/$/.test(p.url()), N + 'link câu mẫu: phần khác của buổi vẫn khóa', p.url());
     await p.evaluate(() => { location.hash = '#/khoa-hoc/vstep-b2/buoi-8/phan-11'; }); await p.waitForTimeout(300);
@@ -44,7 +44,7 @@ const TXT = 'I think technology has made our daily lives better because we can t
     /* Học viên mẫu: Tả tranh, Luyện tập, đề Tổng hợp, máy không có micro */
     const [q, er2, c2] = await open(w, h, 'demo', false);
     await q.goto(BASE + 'index.html'); await q.waitForFunction(() => window.App && App.sessionsThen); await q.evaluate(() => new Promise((r) => App.sessionsThen(r)));
-    await q.evaluate(() => { const st = App.store.get(); st.unlockAll = true; const S = App.sessionsOf('toeic-450')[1]; const pi = 4, gi = S.parts[pi].pages.findIndex((x) => x.kind === 'pic'); App.store.lesson(S.id).parts = { [pi]: { qi: gi, res: {}, streak: 0, best: 0, xp: 0 } }; App.store.save(); location.hash = '#/khoa-hoc/toeic-450/buoi-2/phan-5'; });
+    await q.evaluate(() => { const st = App.store.get(); st.unlockAll = true; const S = App.sessionsOf('toeic-450')[1]; const pi = 4, gi = S.parts[pi].pages.findIndex((x) => x.kind === 'pic'); App.store.lesson(S.id).parts = { [pi]: { qi: gi, res: {}, streak: 0, best: 0 } }; App.store.save(); location.hash = '#/khoa-hoc/toeic-450/buoi-2/phan-5'; });
     await q.waitForSelector('.qx-pics'); await q.click('[data-sn=open]'); await q.fill('#sn-t', TXT); ok(!(await q.isDisabled('[data-act=check]')), N + 'Tả tranh: soạn được, chỉ viết cũng xem được bài mẫu');
     await q.click('[data-qa=rrec]'); await q.waitForSelector('[data-qxclk]'); if (await q.$('#sn-t')) await q.click('[data-qa=rrec]');
     ok(await q.$('.sn-run .sn-read'), N + 'Tả tranh: đang nói vẫn thấy bài soạn');

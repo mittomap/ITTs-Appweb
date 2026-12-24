@@ -1,5 +1,5 @@
 /* Dữ liệu mẫu cho bản demo: người dùng hiện tại có sẵn đủ dữ liệu để xem toàn bộ vận hành app
-   (tiến độ khóa, câu sai, kết quả luyện tập và thi thử, chuỗi ngày học, XP, nhịp học, đơn mua, module, sổ tay từ,
+   (tiến độ khóa, câu sai, kết quả luyện tập và thi thử, chuỗi ngày học, nhịp học, đơn mua, module, sổ tay từ,
    đăng ký thi, phản ánh gửi trang quản trị, lộ trình đến ngày thi).
    - Bật/tắt bằng công tắc "Tài khoản mẫu" (admin › Cài đặt › Tài khoản mẫu, khóa RULES.demoAccount).
    - Tự làm mới mỗi ngày: lần đầu mở app trong ngày (hoặc quay lại tab khi đã sang ngày mới), toàn bộ tiến độ trên máy
@@ -25,9 +25,10 @@
   /* Người xem thử đã làm bài thì hôm sau giữ nguyên bài họ làm (vòng chấm 8: mở lại thấy mất điểm, mất bài nộp). Đổi khóa, đổi bản app hoặc quá 14 ngày mới dựng lại */
   const cu = () => { const S = store.get(), a = String(S.demo || '').split('#'), b = stamp().split('#'); if (S.demo === stamp()) return false;
     if (!S.demo0 || a[1] !== b[1] || a[2] !== b[2]) return true;
-    const dung = (+S.xp || 0) !== S.demo0[0] || (S.tests || []).length !== S.demo0[1] || (S.orders || []).length !== S.demo0[2];
+    const dung = luot(S) !== S.demo0[0] || (S.tests || []).length !== S.demo0[1] || (S.orders || []).length !== S.demo0[2];
     return !dung || Date.now() - S.demo0[3] > 14 * 864e5; };
-  const moc = () => { const S = store.get(); S.demo = stamp(); S.demo0 = [+S.xp || 0, (S.tests || []).length, (S.orders || []).length, Date.now()]; };
+  const luot = (S) => Object.values(S.activity || {}).reduce((t, v) => t + (+v || 0), 0); /* số lượt làm bài đã ghi: khác lúc dựng là người xem đã học */
+  const moc = () => { const S = store.get(); S.demo = stamp(); S.demo0 = [luot(S), (S.tests || []).length, (S.orders || []).length, Date.now()]; };
   const at = (n, h, m) => { const x = d0(n); x.setHours(h || 0, m || 0, 0, 0); return +x; };
   const key = (n) => A.dayKey(d0(n));
   /* Số giả ngẫu nhiên cố định theo chuỗi: dữ liệu mẫu giống nhau mỗi ngày, chỉ ngày tháng dời theo hôm nay */
@@ -81,11 +82,11 @@
     return null;
   };
   /* Học một phần: n = số hoạt động đã làm (mặc định hết phần). opt.miss: số câu sai, opt.fixed: đã làm lại đúng
-     (phần đã xong phải đạt mốc mở khóa nên câu sai ở đó đều đã sửa; câu còn sai nằm ở phần đang học dở). Trả về XP */
+     (phần đã xong phải đạt mốc mở khóa nên câu sai ở đó đều đã sửa; câu còn sai nằm ở phần đang học dở). */
   function playPart(S, sid, pi, n, opt) {
     const L = store.lesson(sid), p = S.parts[pi], T = p.pages.length, upto = Math.min(T, n == null ? T : n);
     L.parts = L.parts || {}; L.wrong = L.wrong || {};
-    const ps = L.parts[pi] = { qi: upto >= T ? T : upto, res: {}, streak: 0, best: 0, xp: 0, done: upto >= T };
+    const ps = L.parts[pi] = { qi: upto >= T ? T : upto, res: {}, streak: 0, best: 0, done: upto >= T };
     const pace = store.get().pace, slowK = opt.slow || '', eAll = A.pace && A.pace.est ? p.pages.reduce((x, q) => x + A.pace.est.lesson(q), 0) || 1 : 1;
     /* Chọn câu sai: opt.miss câu trong số câu chấm được, xếp theo số giả ngẫu nhiên */
     const cand = []; for (let gi = 0; gi < upto; gi++) if (!SOFT.includes(p.pages[gi].kind) && wrongPick(p.pages[gi]) != null) cand.push(gi);
@@ -102,8 +103,6 @@
         if (fixed) ps.res[gi] = true;
         ps.streak = 0;
       } else if (!soft) { ps.streak++; ps.best = Math.max(ps.best, ps.streak); }
-      const g = wrong ? 0 : A.xpRule('right') + (!soft && ps.streak >= 3 ? A.xpRule('combo') : 0);
-      ps.xp += g;
       if (q.kind === 'write' && q.sample) { L.writing = L.writing || {}; L.writing[pi + ':' + gi] = String(q.sample); }
       /* Nhịp học: thời gian làm mỗi trang quanh mức dự kiến, dạng nghe chậm hơn một chút */
       if (A.pace && A.pace.est) {
@@ -114,34 +113,31 @@
       }
     }
     if (!ps.done) ps.streak = Math.min(ps.streak, 4);
-    return ps.xp;
   }
 
   function seedLessons(S0, cid, cap, ts) {
     const main = !cid; cid = cid || A.MAIN_COURSE;
     const SS = A.sessionsOf(cid).filter((s) => s.parts && s.parts.some((p) => (p.pages || []).length));
-    if (!SS.length) return 0;
+    if (!SS.length) return;
     const nDone = Math.max(1, Math.min(cap || 3, SS.length - 1)), cur = SS[nDone];
     /* Phần nào dạng nghe thì đo chậm hơn, để thẻ Nhịp học có nhận xét theo dạng */
     const slowKey = ((cur || SS[0]).parts.find((p) => /listen|nghe/i.test(p.key + ' ' + p.name)) || {}).key;
-    let xp = 0;
     SS.slice(0, nDone).forEach((s, i) => {
       const t = at((ts || [-12, -7, -3])[i] || -1, 19, 30);
-      s.parts.forEach((p, pi) => { if ((p.pages || []).length) xp += playPart(s, s.id, pi, null, { miss: hash('m' + s.id + pi) < 0.55 ? 1 : 0, fixed: true, t, slow: slowKey }); });
+      s.parts.forEach((p, pi) => { if ((p.pages || []).length) playPart(s, s.id, pi, null, { miss: hash('m' + s.id + pi) < 0.55 ? 1 : 0, fixed: true, t, slow: slowKey }); });
       const L = store.lesson(s.id);
-      L.part = s.parts.length; L.done = true; L.last = L.did = t; xp += A.xpRule('session');
+      L.part = s.parts.length; L.done = true; L.last = L.did = t;
       L.self = {}; (s.self || []).forEach((r, k) => { L.self[k] = hash('s' + s.id + k) < 0.75 ? 1 : 0; });
       L.notes = [];
     });
     /* Buổi đang học dở: xong phần 1; phần 2 làm hết nhưng còn câu sai, chưa đạt mốc nên phải làm lại câu sai mới mở phần 3 */
     if (cur) {
       const t = main ? Math.min(at(0, 7, 40), Date.now() - 60 * 60e3) /* mở app trước 7:40 sáng thì không ghi giờ học ở tương lai: kỳ thi vừa chọn sẽ bị coi là cũ hơn */ : at(-1, 20, 10), P = cur.parts.map((p, pi) => ({ p, pi })).filter((x) => (x.p.pages || []).length);
-      if (P[0]) xp += playPart(cur, cur.id, P[0].pi, null, { miss: 1, fixed: true, t, slow: slowKey });
-      if (P[1]) xp += playPart(cur, cur.id, P[1].pi, null, { miss: P[1].p.pages.length >= 5 ? 2 : 1, fixed: false, t: t + 20 * 60e3, slow: slowKey });
+      if (P[0]) playPart(cur, cur.id, P[0].pi, null, { miss: 1, fixed: true, t, slow: slowKey });
+      if (P[1]) playPart(cur, cur.id, P[1].pi, null, { miss: P[1].p.pages.length >= 5 ? 2 : 1, fixed: false, t: t + 20 * 60e3, slow: slowKey });
       const L = store.lesson(cur.id); L.part = P[1] ? P[1].pi : P[0] ? P[0].pi : 0; L.last = L.did = t; L.self = {}; L.notes = [];
       if (main) S0.lastLesson = cur.id;
     }
-    return xp;
   }
 
   /* ---------- Luyện tập và thi thử ---------- */
@@ -177,7 +173,6 @@
     S0.tests = tests.sort((a, b) => (a.date < b.date ? 1 : -1));
     /* Luyện nhanh 5 phút hôm qua (hôm nay để trống cho lộ trình còn việc) */
     S0.daily = S0.daily || {}; S0.daily[key(-1)] = { r: 4, n: 5 };
-    return tests.reduce((t, x) => t + (x.score10 != null ? Math.round(x.score10 * 2) * A.xpRule('practiceQ') : A.xpRule('practiceSubmit')), 0);
   }
 
   /* ---------- Đơn mua, module, sổ tay ---------- */
@@ -224,7 +219,7 @@
     const S0 = wipe();
     const who = A.demoWho();
     const t0 = S0.profile.target;
-    Object.assign(S0.profile, { name: who.name, fullName: who.fullName, phone: who.phone, email: who.email, contactSeed: 1, target: 'B1', dailyGoal: 0 });
+    Object.assign(S0.profile, { name: who.name, fullName: who.fullName, phone: who.phone, email: who.email, contactSeed: 1, target: 'B1' });
     const O = own();
     /* Chưa sở hữu khóa nào (demo chọn "tài khoản mới"): chỉ có họ tên và Mentor nếu có chọn (A.mentor), không tiến độ, đơn, hồ sơ thi */
     if (!O.length) { S0.profile.target = t0; /* như tài khoản vừa tạo */ moc(); store.save(); return; }
@@ -234,24 +229,17 @@
     const streakDays = Array.from({ length: 12 }, (x, i) => -11 + i), older = [-14, -15, -17, -19, -20, -22, -24, -27, -29, -32];
     const V = O.includes('VSTEP'); /* chỉ APTIS / TOEIC: mới học vài buổi gần đây, chuỗi ngày khớp số buổi (không mượn chuỗi 12 ngày của VSTEP) */
     const days = V ? older.slice().reverse().concat(streakDays) : [-2, -1, 0];
-    let xp = 0;
-    if (O.includes('VSTEP')) try { xp += seedLessons(S0); } catch (e) { console.warn('Dữ liệu mẫu: bài học', e); }
+    if (O.includes('VSTEP')) try { seedLessons(S0); } catch (e) { console.warn('Dữ liệu mẫu: bài học', e); }
     /* Đủ mọi kỳ thi (RULES.demoAll): mỗi kỳ thi khác học dở chặng đầu có bài (APTIS 2 buổi xong, TOEIC 1 buổi), để không toàn 0% */
     const ownC = () => O.includes((A.findCourse(S0.course) || {}).exam); /* khóa đang chọn (store.course) phải thuộc kỳ thi đang sở hữu, không để VSTEP B1 mặc định */
     if (V && !ownC()) S0.course = A.MAIN_COURSE;
-    ['APTIS', 'TOEIC'].forEach((ex, j) => { if (!O.includes(ex)) return; /* kỳ thi đang sở hữu (A.demoOwn đã bỏ kỳ thi admin tắt) */ try { const id = (A.pathOf ? A.pathOf(ex) : []).find((c) => A.sessionsOf(c).some((s) => s.parts && s.parts.some((p) => (p.pages || []).length))); if (id && !ownC()) S0.course = id; if (id) xp += seedLessons(S0, id, j ? 1 : 2, V ? (j ? [-5] : [-10, -6]) : (j ? [-1] : [-2, -1])); } catch (e) { console.warn('Dữ liệu mẫu: bài học ' + ex, e); } });
-    if (O.includes('VSTEP')) try { xp += seedPractice(S0); } catch (e) { console.warn('Dữ liệu mẫu: luyện tập', e); }
+    ['APTIS', 'TOEIC'].forEach((ex, j) => { if (!O.includes(ex)) return; /* kỳ thi đang sở hữu (A.demoOwn đã bỏ kỳ thi admin tắt) */ try { const id = (A.pathOf ? A.pathOf(ex) : []).find((c) => A.sessionsOf(c).some((s) => s.parts && s.parts.some((p) => (p.pages || []).length))); if (id && !ownC()) S0.course = id; if (id) seedLessons(S0, id, j ? 1 : 2, V ? (j ? [-5] : [-10, -6]) : (j ? [-1] : [-2, -1])); } catch (e) { console.warn('Dữ liệu mẫu: bài học ' + ex, e); } });
+    if (O.includes('VSTEP')) try { seedPractice(S0); } catch (e) { console.warn('Dữ liệu mẫu: luyện tập', e); }
     try { seedShop(S0); } catch (e) { console.warn('Dữ liệu mẫu: đơn mua', e); }
     if (V) try { seedNote(S0); } catch (e) { console.warn('Dữ liệu mẫu: sổ tay', e); }
     if (O.includes('VSTEP')) try { seedShared(S0); } catch (e) { console.warn('Dữ liệu mẫu: hồ sơ thi, phản ánh', e); }
     if (!S0.profile.examDate) S0.profile.examDate = key(45); /* chỉ APTIS, TOEIC: vẫn có ngày thi để thấy Việc hôm nay, đếm ngược (đăng ký thi mẫu là VSTEP) */
-    /* Chia XP vào các ngày đã học; hôm nay mới học một ít (vòng mục tiêu chưa đầy) */
-    const goal = A.dailyGoal(S0.profile), today = Math.round(goal * 0.6);
-    const past = days.filter((n) => n < 0), per = Math.max(20, Math.round(Math.max(0, xp - today) / past.length / 5) * 5);
-    S0.activity = {};
-    past.forEach((n) => { S0.activity[key(n)] = per + Math.round(hash('a' + n) * 6) * 5; });
-    S0.activity[key(0)] = today;
-    S0.xp = Object.values(S0.activity).reduce((t, v) => t + v, 0);
+    S0.activity = {}; days.concat(0).forEach((n) => { S0.activity[key(n)] = 1; }); /* các ngày đã học */
     S0.streakShield = A.rule('streakShields');
     moc();
     store.save();
@@ -271,7 +259,7 @@
     }
   };
   /* 22/12/2026: nội dung buổi của Pre-VSTEP, VSTEP B1, APTIS A2 và 4 buổi đầu VSTEP B2 thay bằng bài trên OLMS (S.src = 'olms'). Tiến độ cũ lưu theo số thứ tự câu nên không khớp bài mới:
-     xóa tiến độ của các buổi đó một lần (giữ XP, chuỗi ngày học). Đổi nội dung kiểu này lần nữa thì tăng số REV. */
+     xóa tiến độ của các buổi đó một lần (giữ chuỗi ngày học). Đổi nội dung kiểu này lần nữa thì tăng số REV. */
   const S0 = store.get();
   if ((S0.contentRev || 0) < REV) {
     [].concat(A.VSTEP_SESSIONS || [], ...Object.values(A.COURSE_SESSIONS || {})).forEach((s) => { if (s && s.src === 'olms' && S0.lessons) delete S0.lessons[s.id]; });

@@ -223,7 +223,7 @@
           const acc = Math.round(p.ok / p.total * 100); A.tieng(acc >= 80 ? 'ok' : 'some'); const B = best(), key = how + ':' + cur.id, prev = B[key];
           if (!prev || acc > prev.acc || (acc === prev.acc && secs < prev.secs)) B[key] = { acc, secs };
           const H = hist(); H[key] = H[key] || []; H[key].push({ acc, secs, hints, at: Date.now() }); if (H[key].length > 30) H[key].shift();
-          store.addXP(acc >= 95 ? 10 : acc >= 80 ? 5 : 2); store.save();
+          store.markDay();
           e.target.readOnly = true;
           document.getElementById('cp-time').textContent = mmss(secs);
           document.getElementById('cp-out').innerHTML = result();

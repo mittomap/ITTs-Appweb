@@ -83,9 +83,9 @@
         if (d.act === 'compare') { stopAll(); say(S.s[qi], () => { myAudio = new Audio(myURL); myAudio.play().catch(() => {}); }); return; }
         if (d.rate != null) { rate[qi] = +d.rate; draw(); return; }
         if (d.act === 'next') {
-          stopAll(); if (rate[qi] != null) store.addXP([1, 2, 3][rate[qi]]);
+          stopAll(); if (rate[qi] != null) store.markDay();
           if (myURL) { URL.revokeObjectURL(myURL); myURL = null; } qi++; phase = 'idle';
-          if (qi >= S.s.length) { const g = rate.filter((r) => r === 2).length; SB()[S.id] = Math.max(SB()[S.id] || 0, g); store.save(); store.addXP(5); }
+          if (qi >= S.s.length) { const g = rate.filter((r) => r === 2).length; SB()[S.id] = Math.max(SB()[S.id] || 0, g); store.save(); }
           draw(); return;
         }
         if (d.act === 'again') { qi = 0; rate = []; draw(); return; }
@@ -207,7 +207,7 @@
         if (d.pick != null) q.built.push(+d.pick);
         else if (d.un != null) q.built.splice(+d.un, 1);
         else if (d.act === 'clear') q.built = [];
-        else if (d.act === 'check') { const ok = q.built.map((k) => q.c[k]).join(' ') === q.p[0]; q.state = ok ? 'ok' : 'no'; if (ok) { ex.right++; store.addXP(3); } if (A.tieng(q.state)) setTimeout(() => { if (root && root.isConnected && q.state) A.tts.play(q.p[0]); }, 500); else A.tts.play(q.p[0]); /* đọc câu mẫu sau tiếng báo, không đè lên nhau */ }
+        else if (d.act === 'check') { const ok = q.built.map((k) => q.c[k]).join(' ') === q.p[0]; q.state = ok ? 'ok' : 'no'; if (ok) { ex.right++; } store.markDay(); if (A.tieng(q.state)) setTimeout(() => { if (root && root.isConnected && q.state) A.tts.play(q.p[0]); }, 500); else A.tts.play(q.p[0]); /* đọc câu mẫu sau tiếng báo, không đè lên nhau */ }
         else if (d.act === 'exnext') { ex.i++; if (ex.i >= ex.Q.length) { PB()[G.id] = Math.max(PB()[G.id] || 0, ex.right); store.save(); } }
         draw();
       }

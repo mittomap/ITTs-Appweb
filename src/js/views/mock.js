@@ -224,7 +224,7 @@
     function finish() {
       D.at = new Date().toISOString(); D.rev = 'L';
       store.addTest({ id: T.id, title: 'Thi thử · ' + T.title + ' (Nghe + Đọc)', skill: 'mock', att: D.at, score10: half((scoreL() + scoreR()) / 2), ...((Object.keys(D.pL).length + Object.keys(D.pR).length) * 2 < LI.length + RI.length ? { phan: 1 } : {}), flags: A.clk.sum(D.clk) }); /* phan: chưa làm tới nửa đề, cùng luật với đề luyện */
-      store.addXP((right(LI, D.pL) + right(RI, D.pR)) * A.xpRule('mockQ') + A.xpRule('mockDone'));
+      store.markDay();
       /* Sổ câu sai của Thi thử: ghi từng câu Nghe, Đọc đã làm; câu để trống không vào sổ (cùng luật với buổi học, đề luyện) */
       if (A.wbook) {
         const base = { src: T.id, src_t: T.title, src_o: A.MOCKS.indexOf(T) };

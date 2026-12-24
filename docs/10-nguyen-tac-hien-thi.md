@@ -192,7 +192,7 @@ Anh mở Quản trị web ở tab thường không thấy nút Đăng nhập, tr
 Người đọc là người đi làm, sinh viên cần chứng chỉ B1, B2, nên chữ trên nút, tiêu đề, thông báo phải nói về **học, làm bài, luyện đề**, không nói về **chơi**.
 
 - Phần thử ngắn trên web giới thiệu gọi là **Học thử** (nút "Học thử 30 giây", nhãn khối "Học thử", "Bạn đã học thử xong!", "Làm bộ khác", "hết lượt học thử"). Không dùng "Chơi thử", "chơi lại", "lượt chơi", "người chơi".
-- Được giữ lối so sánh mô tả cách học có XP, combo: "học như chơi game", nhãn "Học như chơi". Đó là nói cách bài học được làm cho đỡ khô, không phải gọi tên hành động của người học.
+- Được giữ lối so sánh mô tả cách học có combo, chuỗi ngày: "học như chơi game", nhãn "Học như chơi". Đó là nói cách bài học được làm cho đỡ khô, không phải gọi tên hành động của người học.
 - Câu chữ trong bài học (play the guitar = chơi đàn...) là nội dung tiếng Anh, không thuộc nguyên tắc này.
 - Đợt 17/12 đã đổi: web (nút, nhãn khối, màn xong, hết lượt, hỏi đáp, quản trị web, nhãn sự kiện đo lường).
 - Khi audit: tìm "chơi" trên web (mọi trang, landing, quản trị web), app, admin, tour; chỗ nào gọi tên việc người học làm thì đổi sang học, làm, luyện.
@@ -389,7 +389,7 @@ Trang danh mục (khóa học, gói, module...) luôn hiện đủ mục cho ng�
 
 ## 34. Khách (chưa đăng nhập) là một loại học viên; trang chủ khách không bao giờ trống (18/12/2026, anh: "chưa đăng nhập thì chỉ thấy trang mua gói, học thử, muốn mua phải tạo tài khoản")
 - Khách thấy bé nổi (22/12/2026) vì bé là trợ lý trả lời được cả khách. **Trợ lý tự động phải nói rõ là tự động, chỉ trả lời điều chắc; hiểu một phần thì đưa câu để chọn; luôn có đường tới người thật.**
-- Khi soát "giao diện hợp từng loại học viên", thêm vai **khách**: không hiện chỉ số cá nhân (streak, XP, Tiến độ), không hiện nút vô nghĩa (Sổ câu sai, Mở khóa toàn bộ), lời bé không nhắc "bài đang dở".
+- Khi soát "giao diện hợp từng loại học viên", thêm vai **khách**: không hiện chỉ số cá nhân (chuỗi ngày, Tiến độ), không hiện nút vô nghĩa (Sổ câu sai, Mở khóa toàn bộ), lời bé không nhắc "bài đang dở".
 - Khách đi một đường, mua ở một chỗ: menu khách chỉ Trang chủ, Luyện tập, Thi thử; so sánh khóa, module, giá đều nằm ở Trang chủ (không thêm tab danh mục cho khách).
 - Trang đầu của khách phải có ngay nút học thử và giá, kể cả khi khách chưa chọn gì (chọn sẵn theo link hoặc khóa chính), không để người lướt gặp một câu hỏi và khoảng trống.
 - Ổ khóa cho khách (anh 18/12/2026: "không cần thì ẩn; cần cho thấy quy mô thì chỉ mở 1-2 chỗ, còn lại ổ khóa"): mỗi trang chỉ mở 1-2 chỗ; thứ khách không dùng được (nút của tài khoản, sổ, bộ đếm, phản ánh) thì ẩn hẳn; mục để thấy quy mô dùng MỘT kiểu ổ khóa chung (`A.guestLockLine` trong login.js): giữ khung thẻ, bỏ nút, một dòng xám có ổ khóa, bấm cả thẻ; mỗi nhóm tối đa 2 mục khóa rồi gộp "+N nữa". Không tạo kiểu khóa riêng từng trang. Trang cần tài khoản: một thẻ giải thích vì sao cần (không nói kỹ thuật) + Tạo tài khoản (chính) / Đăng nhập (phụ).

@@ -61,11 +61,9 @@
     S('edit', 'ed-form', 'Sửa thẳng vào ô', 'Mỗi ô là chữ hoặc con số học viên nhìn thấy. Sửa xong, bạn bấm Lưu thay đổi ở thanh phía dưới, hoặc bấm Hoàn tác để bỏ.'),
     S('edit', 'ed-status', 'Trạng thái của mục', 'Nội dung gốc là phần chưa ai sửa. Bản nháp đã lưu trên máy này nhưng học viên chưa thấy. Đã xuất bản là phần học viên đang dùng. Muốn trả về như ban đầu, bạn bấm Về nội dung gốc.', 'think'),
 
-    /* Quy tắc học & XP */
+    /* Quy tắc học */
     C('rules', F('RULES', ['unlockPct']), 'Mốc mở khóa', 'Đây là tỷ lệ đúng học viên cần đạt để mở phần sau và bài sau. Khi bạn hạ mốc này, học viên qua bài dễ hơn.', 'hi'),
-    C('rules', F('RULES', ['dailyGoal']), 'Mục tiêu XP mỗi ngày', 'Đây là mức mặc định cho học viên mới. Học viên tự đổi được trong Hồ sơ, theo danh sách Lựa chọn mục tiêu XP bên dưới.'),
     C('demo', F('RULES', ['demoAccount']), 'Tài khoản mẫu', 'Khi bật, người đang dùng có sẵn dữ liệu mẫu, tự làm mới mỗi ngày, để giới thiệu app. Bạn nhớ tắt khi dùng thật.', 'think'),
-    C('rules', `.qtr-card:has([data-p^='RULES:["xp"'])`, 'Điểm XP từng việc', 'Ở đây bạn đặt số XP cho mỗi câu đúng, combo, bài học xong, đề đã nộp. Thay đổi áp dụng cho mọi học viên.'),
     S('rules', 'ed-status', 'Nhớ lưu', 'Sửa xong bấm Lưu thay đổi ở thanh dưới, mở app để thử rồi xuất bản.', 'win'),
 
     /* Thanh toán */
@@ -216,8 +214,8 @@
       'Mở Kỳ thi › Đơn vị tổ chức thi, chọn đơn vị ở nơi học viên muốn thi.', 'Mở link nguồn để xem lịch mới nhất của đơn vị.', 'Lệ phí, địa chỉ, hạn nộp đổi thì sửa luôn và sửa Ngày cập nhật.'], '#/don-vi-thi', 'examregs'),
     G('Học viên & kỳ thi', 'Tìm câu nên sửa', 'Hằng tuần, để nâng chất lượng bài.', [
       'Mở Việc cần xử lý › Câu học viên hay vấp.', 'Xem câu học viên làm lâu hoặc hay sai, đọc gợi ý ở cột Nhận xét.', 'Bấm Sửa nội dung để thêm gợi ý, làm rõ đề hoặc giải thích.'], '#/noi-dung-can-xem-lai', 'pace'),
-    G('Cài đặt', 'Đổi quy tắc học, điểm XP, tài khoản mẫu', 'Khi muốn học dễ hoặc khó hơn, hoặc trước khi dùng thật.', [
-      'Mở Cài đặt › Quy tắc học & điểm XP.', 'Mốc mở khóa: % đúng để mở phần, bài sau.', 'Điểm XP từng việc, các lựa chọn mục tiêu XP và số phút học.', 'Tắt tài khoản mẫu ở Cài đặt › Tài khoản mẫu khi dùng thật để học viên không thấy dữ liệu demo.', 'Lưu, xem trước, xuất bản.'], '#/quy-tac-hoc', 'rules'),
+    G('Cài đặt', 'Đổi quy tắc học, tài khoản mẫu', 'Khi muốn học dễ hoặc khó hơn, hoặc trước khi dùng thật.', [
+      'Mở Cài đặt › Quy tắc học.', 'Mốc mở khóa: % đúng để mở phần, bài sau.', 'Các lựa chọn số phút học mỗi ngày, số lượt giữ chuỗi tặng sẵn.', 'Tắt tài khoản mẫu ở Cài đặt › Tài khoản mẫu khi dùng thật để học viên không thấy dữ liệu demo.', 'Lưu, xem trước, xuất bản.'], '#/quy-tac-hoc', 'rules'),
     G('Cài đặt', 'Thông tin trung tâm, chữ giao diện, danh hiệu', 'Khi đổi hotline, cơ sở, câu chào trang chủ.', [
       'Thông tin trung tâm: tên, hotline, Zalo, email, website, các cơ sở.', 'Trải nghiệm học viên › Chữ trên app: câu chào trang chủ, nhãn độ khó, lý do phản ánh.', 'Trải nghiệm học viên › Danh hiệu › thẻ Cuối phần: tên danh hiệu theo % đúng.', 'Lưu và xuất bản.'], '#/thong-tin-trung-tam', 'edit'),
     G('Bạn đồng hành & hướng dẫn', 'Sửa bé đồng hành và màu nhấn', 'Khi đổi tính cách, câu thoại hay màu của các bé.', [
@@ -259,7 +257,7 @@
     'm-reports': { name: 'Menu: Phản ánh của học viên', side: 'right' },
     'm-examregs': { name: 'Menu: Đăng ký thi', side: 'right' },
     'm-consults': { name: 'Menu: Yêu cầu tư vấn', side: 'right' },
-    'm-RULES': { name: 'Menu: Quy tắc học & điểm XP', side: 'right' },
+    'm-RULES': { name: 'Menu: Quy tắc học', side: 'right' },
     'm-PAYMENT': { name: 'Menu: Thanh toán', side: 'right' },
     'm-BUDDIES': { name: 'Menu: Bạn đồng hành', side: 'right' },
     'm-TOUR': { name: 'Menu: Tour học viên', side: 'right' },
@@ -332,7 +330,7 @@
     'soan-lt': { name: 'Trình soạn: Luyện tập', re: /^#\/soan\/luyen-tap/, go: () => '#/soan/luyen-tap/reading/0' },
     'soan-tt': { name: 'Trình soạn: Thi thử', re: /^#\/soan\/thi-thu/, go: () => '#/soan/thi-thu/0' },
     demo: { name: 'Tài khoản mẫu', re: R('tai-khoan-mau'), go: () => '#/tai-khoan-mau' },
-    rules: { name: 'Quy tắc học & điểm XP', re: R('quy-tac-hoc'), go: () => '#/quy-tac-hoc' },
+    rules: { name: 'Quy tắc học', re: R('quy-tac-hoc'), go: () => '#/quy-tac-hoc' },
     payment: { name: 'Thanh toán', re: R('thanh-toan'), go: () => '#/thanh-toan' },
     plans: { name: 'Bảng giá: Gói khóa học', re: R('goi-app'), go: () => '#/goi-app' },
     promos: { name: 'Mã giới thiệu', re: R('ma-gioi-thieu'), go: () => '#/ma-gioi-thieu' },

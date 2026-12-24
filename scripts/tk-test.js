@@ -29,16 +29,16 @@ const pk = (s) => crypto.createHash('sha256').update(s).digest('hex');
   const loi = async (p) => { await p.waitForSelector('.lg-dlg .er-err'); return p.innerText('.lg-dlg .er-err'); };
   const may1 = await mayMoi(), may2 = await mayMoi();
   await vao(may1, 'signup', { n: 'Trần Hà', ph: '0987111222', pw: 'matkhau1' }); await xong(may1);
-  await may1.evaluate(() => { const s = App.store.get(); App.account(); App.pathOf('VSTEP').forEach((id) => s.account.items.push({ name: id, cid: id, kind: 'Khóa học', at: Date.now(), months: 6, bundle: 'VSTEP', price: 1, paid: 1 })); s.ownedCourses = App.pathOf('VSTEP').slice(); App.store.lesson('vstep-a2-1').done = true; App.store.addXP(40); });
+  await may1.evaluate(() => { const s = App.store.get(); App.account(); App.pathOf('VSTEP').forEach((id) => s.account.items.push({ name: id, cid: id, kind: 'Khóa học', at: Date.now(), months: 6, bundle: 'VSTEP', price: 1, paid: 1 })); s.ownedCourses = App.pathOf('VSTEP').slice(); App.store.lesson('vstep-a2-1').done = true; App.store.markDay(); });
   await may1.evaluate(() => App.tk.sync());
   await vao(may2, 'signup', { n: 'Người Khác', ph: '0987111222', pw: 'matkhac' }); check(/đã có tài khoản/.test(await loi(may2)), 'máy khác tạo trùng số: báo số đã có tài khoản');
   await may2.reload(); await may2.waitForFunction(() => window.App && App.loginDlg);
   await vao(may2, 'login', { u: '0987111222', p: 'saimatkhau' }); check(/Mật khẩu chưa đúng/.test(await loi(may2)), 'máy khác gõ sai mật khẩu: báo đúng lỗi');
   await may2.fill('#lg-p', 'matkhau1'); await may2.click('.lg-go'); await xong(may2);
-  const doc = (p) => p.evaluate(() => { const s = App.store.get(); return { own: App.COURSES.filter((c) => c.owned).length, items: s.account.items.length, done: Object.keys(s.lessons).filter((k) => s.lessons[k].done), xp: s.xp, ten: App.auth.user().name, han: App.account().active.length }; });
-  let d = await doc(may2); check(d.own >= 3 && d.items >= 3 && d.done.includes('vstep-a2-1') && d.xp === 40 && d.ten === 'Trần Hà' && d.han >= 3, 'máy mới đăng nhập: đủ khóa, hạn, bài đã học, tên', d);
+  const doc = (p) => p.evaluate(() => { const s = App.store.get(); return { own: App.COURSES.filter((c) => c.owned).length, items: s.account.items.length, done: Object.keys(s.lessons).filter((k) => s.lessons[k].done), ch: App.store.streak(), ten: App.auth.user().name, han: App.account().active.length }; });
+  let d = await doc(may2); check(d.own >= 3 && d.items >= 3 && d.done.includes('vstep-a2-1') && d.ch === 1 && d.ten === 'Trần Hà' && d.han >= 3, 'máy mới đăng nhập: đủ khóa, hạn, bài đã học, chuỗi ngày, tên', d);
   /* Cả hai máy cùng học khi chưa kịp đồng bộ */
-  await may2.waitForTimeout(1800); await may2.evaluate(() => { App.store.lesson('vstep-a2-2').done = true; App.store.addXP(10); return App.tk.sync(); });
+  await may2.waitForTimeout(1800); await may2.evaluate(() => { App.store.lesson('vstep-a2-2').done = true; App.store.markDay(); return App.tk.sync(); });
   await may1.evaluate(() => { App.store.lesson('vstep-a2-3').done = true; App.store.save(); return App.tk.sync(); }); await may1.waitForTimeout(300); await may2.evaluate(() => App.tk.sync()); await may2.waitForTimeout(300);
   const d1 = await doc(may1), d2 = await doc(may2); check(['vstep-a2-1', 'vstep-a2-2', 'vstep-a2-3'].every((x) => d1.done.includes(x) && d2.done.includes(x)) && d1.items === d.items && d2.items === d.items, 'hai máy cùng học: gộp đủ bài, không nhân đôi khóa', [d1, d2]);
   /* Đổi mật khẩu ở máy 1 */

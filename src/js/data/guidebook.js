@@ -37,7 +37,7 @@
           I('Bấm để nghe bé tự giới thiệu', 'Bạn bấm vào từng bé để đọc lời tự giới thiệu và xem thử màu của bé trên app rồi hãy chọn.', 'text:Chọn Cam đi'),
           I('Chốt lựa chọn', 'Bạn bấm nút Chọn ở cuối thẻ. Nếu muốn xem app trước, bạn bấm Để sau và app tạm chọn Bé Cam.', 'text:Chọn Bé Cam'),
           I('Đổi bé bất cứ lúc nào', 'Ở Trang chủ, bấm Đổi bé cạnh lời bé nói, hoặc vào Hồ sơ, mục Bạn đồng hành. Tiến độ học không bị ảnh hưởng.', '2|buddy')
-        ], 'Khi đổi bé, bạn không mất tiến độ, XP hay danh hiệu.', '#/'),
+        ], 'Khi đổi bé, bạn không mất tiến độ hay danh hiệu.', '#/'),
       P(H, 'Bắt đầu', 'trang-chu', 'Trang chủ: mở app là biết hôm nay học gì',
         'Mỗi ngày, bạn chỉ cần mở Trang chủ để xem bài đang học, việc hôm nay, số ngày còn lại tới ngày thi và khả năng đạt mục tiêu.', [
           I('Học tiếp', 'Đây là nút lớn nhất trang, bấm vào là tới đúng phần bạn đang học dở.', 'resume'),
@@ -47,21 +47,21 @@
           I('Nhà tiên tri', 'Bé đoán khả năng bạn đạt mục tiêu dựa vào điểm làm đề, tiến độ khóa và việc bạn học có đều không. Bấm Dựa vào gì? để xem từng phần.', 'odds'),
           I('Chọn bé đồng hành', 'Bạn đổi bé học cùng ngay tại đây. Màu của app sẽ đổi theo màu của bé.', 'buddy'),
           I('Menu các khu', 'Menu có Khóa học, Lộ trình, Luyện tập, Thi thử, Module khác, Đăng ký thi, Tiến độ, Hồ sơ và Sổ tay hướng dẫn này.', 'nav'),
-          I('Chuỗi ngày và XP', 'Ngọn lửa là số ngày bạn học liền nhau, tia sét là tổng XP. Bạn bấm vào để xem lịch học và XP từng ngày.', 'stats'),
+          I('Chuỗi ngày học', 'Ngọn lửa là số ngày bạn học liền nhau. Bạn bấm vào để xem lịch học.', 'stats'),
           I('Nút dấu hỏi', 'Trang nào cũng có nút này. Bạn bấm vào để xem lại hướng dẫn của trang, mở Sổ tay này, hoặc nhắn, gọi cho trung tâm.', 'help'),
           I('Hỏi bé', 'Muốn hỏi về khóa học, học phí hay cách dùng app, bạn bấm bé ở góc dưới.', 'tutor')
         ], 'Hôm nào bận, bạn làm Luyện nhanh 5 phút để giữ chuỗi ngày học nhé.', '#/'),
-      P(H, 'Bắt đầu', 'chuoi-ngay', 'Chuỗi ngày học, XP và lượt giữ chuỗi',
-        'Bạn học mỗi ngày để giữ chuỗi và làm đúng để nhận XP. Muốn xem lịch học, bạn bấm ngọn lửa ở thanh trên cùng.', [
+      P(H, 'Bắt đầu', 'chuoi-ngay', 'Chuỗi ngày học và lượt giữ chuỗi',
+        'Ngày nào bạn làm bài thì ngày đó được tính vào chuỗi. Muốn xem lịch học, bạn bấm ngọn lửa ở thanh trên cùng.', [
           I('Chuỗi hiện tại', 'Số ngày học liền nhau tính tới hôm nay, kèm chuỗi dài nhất và số ngày đã học trong tháng.', 'text:hiện tại'),
           I('Lịch tháng', 'Những ngày bạn có học được tô màu. Bấm mũi tên để xem tháng trước.', 'css:.dlg-streak table, .dlg-streak [class*=cal]'),
-          I('Bảo vệ chuỗi', 'Nếu bạn lỡ một ngày, app tự dùng một lượt giữ chuỗi để chuỗi không về 0.', 'text:Bảo vệ chuỗi'),
+          I('Bảo vệ chuỗi', 'Nếu bạn lỡ một ngày, app tự dùng một lượt giữ chuỗi để chuỗi không về 0. Học 7 ngày liền, bạn được thêm một lượt, giữ nhiều nhất 3 lượt.', 'text:Bảo vệ chuỗi'),
           I('Chia sẻ', 'Tạo ảnh chuỗi ngày để khoe với bạn bè.', 'text:Chia sẻ')
-        ], 'Một ngày được tính là có học khi bạn làm xong ít nhất một câu có chấm điểm. Cách nhanh nhất là làm Luyện nhanh 5 phút.', '#/'),
+        ], 'Một ngày được tính là có học khi bạn làm xong ít nhất một câu, đúng hay sai đều tính. Cách nhanh nhất là làm Luyện nhanh 5 phút.', '#/'),
       P(H, 'Bắt đầu', 'tren-dien-thoai', 'Dùng app trên điện thoại',
         'Trên điện thoại, menu nằm ở thanh dưới cùng và các nút nhỏ nằm ở thanh trên. Bạn vẫn dùng được mọi tính năng như trên máy tính.', [
           I('Thanh dưới cùng', 'Bạn chạm để chuyển giữa Trang chủ, Khóa học, Luyện tập và Thi thử. Khi có gói Mentor, bạn thấy thêm mục Mentor. Module, Đăng ký thi, Tiến độ và Sổ tay hướng dẫn nằm trong nút Thêm.', 'nav'),
-          I('Chuỗi ngày và XP', 'Chạm để xem lịch chuỗi và XP.', 'stats'),
+          I('Chuỗi ngày học', 'Chạm để xem lịch chuỗi.', 'stats'),
           I('Giỏ hàng', 'Các khóa bạn chọn mua nằm ở đây để thanh toán một lần.', 'cart'),
           I('Nút dấu hỏi', 'Bạn chạm vào để xem lại hướng dẫn của trang, mở Sổ tay, nhắn hoặc gọi cho trung tâm.', 'help'),
           I('Hồ sơ', 'Ở đây bạn xem mục tiêu, thời hạn khóa, đơn hàng, danh hiệu, đổi mật khẩu và chỉnh cài đặt.', 'profile')
@@ -108,7 +108,7 @@
         'Bài học VSTEP, APTIS được chia thành nhiều phần ngắn như ôn bài trước, từ vựng, ngữ pháp, 4 kỹ năng, luyện dạng đề và bài về nhà. Bài học TOEIC gồm video tương tác và bài luyện. Mỗi màn chỉ có một câu, làm xong bạn bấm Tiếp tục. Bài đọc, bài nghe có nhiều câu thì bài vẫn ở cạnh từng câu.', [
           I('Danh sách bài học và phần', 'Đây là các bài và phần của chặng đang học. Các chặng khác thu gọn, bạn bấm vào để xem bài. Chấm màu cho biết phần nào đang làm, đúng, đúng một phần, sai hay chưa làm.', 'lesson-nav'),
           I('Tiến trình phần', 'Mỗi ô là một câu (trên điện thoại, bấm số như 2/6 để mở các ô). Màu xanh là đúng, vàng là đúng một phần, hồng là sai. Với phần dài, bạn bấm … để xem các số khác.', 'lesson-prog'),
-          I('XP và combo', 'Câu có nhiều ý thì được điểm từng ý. Đúng liền 3 câu, bạn được combo và cộng thêm XP.', 'css:.qtop'),
+          I('Combo', 'Bạn đúng liền 3 câu thì được combo. Câu có nhiều ý thì được điểm từng ý.', 'css:.qtop'),
           I('Hỏi Mentor câu này, Phản ánh', 'Nếu đọc giải thích mà vẫn chưa hiểu, bạn bấm Hỏi Mentor. App gửi kèm câu đang làm và đáp án bạn chọn. Nếu thấy đề hoặc đáp án bị sai, bạn bấm Phản ánh.', 'ask-mentor'),
           I('Sổ tay, Câu sai', 'Từ mới, ngữ pháp và câu sai của bài học nằm ở đây để bạn ôn lại.', 'lesson-notes'),
           I('Tiến độ bài học', 'Số phần đã xong trên tổng số phần của bài học. Vòng tròn là phần trăm câu đã làm.', 'css:.l-top .ring')
@@ -129,12 +129,12 @@
           I('Nộp bài', 'Khi thầy chưa chấm, bạn vẫn sửa được bài đã nộp. Nếu mất mạng lúc nộp, bài vẫn còn trong ô để bạn nộp lại.', 'css:#hw-box [data-hw=send]')
         ], 'Khi thầy chấm xong, app sẽ báo lúc bạn mở lại. Điểm và nhận xét nằm ngay ở bài đó.', '#/khoa-hoc/toeic-450/buoi-1/tu-danh-gia'),
       P(H, 'Khóa học và bài học', 'het-phan', 'Hết một phần: kết quả và mở phần sau',
-        'Khi bạn làm hết một phần, app cho biết bạn đúng bao nhiêu, nhận được bao nhiêu XP và nên làm lại hay đi tiếp.', [
+        'Khi bạn làm hết một phần, app cho biết bạn đúng bao nhiêu và nên làm lại hay đi tiếp.', [
           I('Việc nên làm tiếp', 'Nút đậm là việc app gợi ý: làm lại các câu sai, hoặc sang phần sau khi bạn đã đạt mốc.', 'css:.end .done-acts'),
-          I('XP', 'XP cộng thêm của phần và số lần bạn làm đúng liền nhau.', 'css:.end .chips'),
+          I('Đúng liền nhau', 'Số lần bạn làm đúng liền nhau nhiều nhất trong phần.', 'css:.end .chips'),
           I('Số câu đúng', 'Thẻ từ, bài giảng, bài nói, bài viết không chấm điểm nên không tính vào đây. Khi đạt {pct}%, phần sau tự mở.', 'css:.end h3'),
           I('Làm lại câu sai', 'Chỉ làm lại đúng những câu còn sai. Câu đã đúng được giữ nguyên.', 'css:.done-acts [data-act=redo]'),
-          I('Làm lại cả phần', 'Bạn làm lại từ câu 1. Kết quả cũ vẫn được giữ trong lúc làm lại. Làm xong, bạn xem điểm của hai lần rồi chọn dùng kết quả nào. Nếu muốn dừng giữa chừng, bạn chọn Bỏ lượt làm lại. Sổ câu sai và XP đã nhận vẫn được giữ.', 'text:Làm lại cả phần'),
+          I('Làm lại cả phần', 'Bạn làm lại từ câu 1. Kết quả cũ vẫn được giữ trong lúc làm lại. Làm xong, bạn xem điểm của hai lần rồi chọn dùng kết quả nào. Nếu muốn dừng giữa chừng, bạn chọn Bỏ lượt làm lại. Sổ câu sai vẫn được giữ.', 'text:Làm lại cả phần'),
           I('Sang phần sau', 'Nếu chưa đủ mốc, bạn vẫn đi tiếp được sau khi bé hỏi lại một lần.', 'css:.done-acts [data-act=nextpart]'),
           I('Lời gợi ý của bé', 'Bé cho biết phần này cần đúng bao nhiêu và bạn nên làm gì tiếp.', 'css:.hint-tip, .res-note, [class*=note]')
         ], '', '#/khoa-hoc/vstep-b1/buoi-4'),
@@ -171,8 +171,8 @@
       P(H, 'Luyện tập', 'dang-cau', 'Luyện riêng một dạng câu',
         'Bạn bấm dòng Nên luyện thêm ở trang Luyện tập, hoặc bấm một dạng ở bảng Điểm mạnh, yếu trong trang Tiến độ để luyện riêng dạng đó.', [
           I('Dạng đang luyện', 'Câu thứ mấy, tên dạng câu và kỹ năng.', 'text:Câu 1/8'),
-          I('XP và combo', 'Mỗi câu đúng được cộng XP, đúng liền nhiều câu thì được combo.', 'css:.dr-pills'),
-          I('Câu hỏi', 'Bạn làm từng câu và được chấm ngay. Câu sai vẫn được cộng XP vì bạn đang luyện.', 'css:.opts, .opt'),
+          I('Combo', 'Số câu bạn đúng liền nhau trong lượt này.', 'css:.dr-pills'),
+          I('Câu hỏi', 'Bạn làm từng câu và được chấm ngay.', 'css:.opts, .opt'),
           I('Bài đọc', 'Với câu Đọc, bài đọc mở sẵn ngay trên câu hỏi. Bạn bấm Thu gọn nếu muốn ẩn.')
         ], '', '#/luyen-tap/dang-cau/hoi-thoai'),
       P(H, 'Luyện tập', 'de-luyen', 'Làm một đề luyện',
@@ -250,7 +250,7 @@
           I('Tổng quan', 'Bạn xem được khả năng đạt do bé đoán, phần trăm hoàn thành khóa, điểm thi thử gần nhất, điểm luyện tập trung bình và chuỗi ngày học. Nếu có nhiều khóa, bạn chọn khóa ở góc phải.', 'text:Tổng quan'),
           I('Điểm mạnh, yếu theo dạng câu', 'Đây là tỷ lệ đúng của từng dạng câu Đọc, Nghe trong Luyện tập. Dạng nào bạn làm chưa đủ câu thì có thanh sọc xám và chưa hiện %. Bấm vào một dạng để luyện riêng dạng đó.', 'weak'),
           I('Kỹ năng trong bài học', 'Tỷ lệ đúng Nghe, Đọc, Viết, Nói trong các bài của khóa đang chọn.', 'text:Kỹ năng trong bài học'),
-          I('Thói quen học', 'Bạn xem được XP 7 ngày qua. Bấm dòng XP hôm nay để xem chi tiết.', 'text:Thói quen học'),
+          I('Thói quen học', 'Bạn thấy 7 ngày qua mình học những ngày nào. Bấm Xem lịch để xem cả tháng.', 'text:Thói quen học'),
           I('Nhịp học', 'App so thời gian làm bài của bạn với dự kiến, rồi cho biết dạng câu nào bạn làm chậm hoặc làm vội.', 'text:Nhịp học của bạn'),
           I('Lịch sử', '10 bài luyện tập, thi thử gần nhất kèm điểm.', 'text:Lịch sử luyện tập')
         ], 'App chỉ tính thời gian bạn đang học, không tính lúc bạn mở tab khác hay để máy không dùng.', '#/tien-do'),
@@ -265,7 +265,7 @@
 
       P(H, 'Hồ sơ và mua khóa', 'ho-so', 'Hồ sơ của bạn',
         'Bạn xem tên, mục tiêu, thời hạn các khóa, đơn hàng, và đổi mật khẩu, cài đặt ở đây.', [
-          I('Tên và mục tiêu', 'Mục tiêu, tổng XP và tài khoản đang dùng.', 'css:.pf-head h2'),
+          I('Tên và mục tiêu', 'Mục tiêu và tài khoản đang dùng.', 'css:.pf-head h2'),
           I('Cập nhật thông tin, Đăng xuất', 'Bấm Cập nhật thông tin để sửa tên, số điện thoại, email, mục tiêu và ngày thi ngay bên dưới. Nút Đăng xuất nằm bên cạnh.', 'css:.pf-acts'),
           I('Cài đặt và hỗ trợ', 'Gồm danh hiệu, bé đồng hành, giao diện, bật tắt tiếng báo đúng sai và liên hệ trung tâm. Bạn bấm từng dòng để mở.', 'text:Cài đặt và hỗ trợ'),
           I('Thời hạn', 'Mỗi khóa, gói Mentor còn bao nhiêu ngày.', 'text:Tài khoản của bạn'),
@@ -479,10 +479,9 @@
           I('Số liệu mẫu', 'Chưa đủ số liệu thật thì bảng dùng số liệu mẫu và có nhãn ghi rõ.', '')
         ], '', '#/noi-dung-can-xem-lai'),
 
-      P(Q, 'Cài đặt', 'quy-tac-hoc', 'Đổi quy tắc học, điểm XP, tài khoản mẫu',
+      P(Q, 'Cài đặt', 'quy-tac-hoc', 'Đổi quy tắc học, tài khoản mẫu',
         'Khi muốn học dễ hoặc khó hơn, hoặc trước khi dùng thật.', [
           I('Mốc mở khóa', '% đúng để mở phần sau, bài sau.', 'css:.qtr-f:has([data-p=\'RULES:["unlockPct"]\'])'),
-          I('Mục tiêu XP', 'Mức mặc định cho học viên mới.', 'css:.qtr-f:has([data-p=\'RULES:["dailyGoal"]\'])'),
           I('Tài khoản mẫu', 'Bật tắt ở Cài đặt › Tài khoản mẫu. Tài khoản demo tự chọn khóa đang sở hữu ngay sau khi đăng nhập (đổi trong Hồ sơ). Tắt khi dùng thật để học viên không thấy dữ liệu demo.', '')
         ], 'Lưu, xem trước, rồi xuất bản.', '#/quy-tac-hoc'),
       P(Q, 'Cài đặt', 'thong-tin-trung-tam', 'Thông tin trung tâm, chữ giao diện, danh hiệu',

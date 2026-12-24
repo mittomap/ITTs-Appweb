@@ -55,7 +55,7 @@
       'hoc-thu-dang-nhap': 'tạo tài khoản kiểu gì|tạo tài khoản thế nào|đăng nhập ở đâu|đăng ký tài khoản|cách tạo tài khoản',
       'chon-be': 'đổi tên bé|muốn đổi tên con bé|đổi bé khác|đặt tên cho bé|các bé khác nhau chỗ nào|ba bé khác gì nhau|chọn bé nào cũng như nhau hả|bé đào khác bé cam|đổi bé|đổi bé cam|chọn bé đồng hành|đổi màu app|đổi giao diện màu|đổi bạn đồng hành',
       'trang-chu': 'trang chủ có gì|trang chủ xem gì',
-      'chuoi-ngay': 'chuỗi ngày học tính sao|quên học một hôm có mất chuỗi không|học bao nhiêu thì được tính một ngày|lượt giữ chuỗi là gì|chuỗi ngày học là gì|xp là gì|mất chuỗi|ngọn lửa là gì|giữ chuỗi|xp để làm gì|streak|lỡ một ngày có mất chuỗi không',
+      'chuoi-ngay': 'chuỗi ngày học tính sao|quên học một hôm có mất chuỗi không|học bao nhiêu thì được tính một ngày|lượt giữ chuỗi là gì|chuỗi ngày học là gì|mất chuỗi|ngọn lửa là gì|giữ chuỗi|streak|lỡ một ngày có mất chuỗi không',
       'tren-dien-thoai': 'học trên điện thoại được không|dùng trên điện thoại|menu trên điện thoại ở đâu|học bằng điện thoại',
       'khoa-hoc': 'xem khóa đang học ở đâu|khóa của mình ở đâu|trang khóa học|mục tiêu của tôi',
       'mot-khoa': 'xem một khóa có bao nhiêu bài ở đâu|xem danh sách bài học|khóa có những bài nào|danh sách các bài',
