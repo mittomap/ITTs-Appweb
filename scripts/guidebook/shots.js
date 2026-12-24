@@ -35,6 +35,7 @@ module.exports = {
   'nhin-tranh': [{ route: '#/module/nhin-tranh', vp: 'd' }, { route: '#/module/shadowing', vp: 'd' }, { route: '#/module/cau-mau', vp: 'd' }],
   'nha-tien-tri': dm({ route: '#/', thi: 300, click: 'text=Dựa vào gì?', scroll: 'odds' }),
   'dang-ky-thi': [...dm({ route: '#/dang-ky-thi' }), ...dm({ route: '#/dang-ky-thi/moi' })],
+  'ho-so-thi': [{ app: AD, route: '#/ho-so-thi', vp: 'd', click: '[data-era=f][data-v=all]' }], /* máy chụp không có mật khẩu máy chủ: chỉ thấy đăng ký của tài khoản mẫu */
   'hoi-tutor': dm({ route: '#/', click: '[data-tour-at="tutor"]' }),
   'hoi-mentor': [{ route: '#/hoi-mentor', vp: 'd', h: 1800, ls: { 'itts-mq-force': 'open' } }, { route: '#/hoi-mentor', vp: 'm', ls: { 'itts-mq-force': 'open' } }],
   /* cuốn quản trị */

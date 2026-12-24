@@ -13,7 +13,7 @@ const OLD = { '#/plan': '#/lo-trinh', '#/courses': '#/khoa-hoc', '#/course/vstep
   '#/vocab/t/job': '#/module/tu-vung/job', '#/write': '#/module/luyen-go', '#/write/dict': '#/module/nghe-chep', '#/pic': '#/module/nhin-tranh', '#/shadow': '#/module/shadowing', '#/phrases': '#/module/cau-mau',
   '#/progress': '#/tien-do', '#/profile': '#/ho-so', '#/profile/buddy': '#/ho-so/ban-dong-hanh', '#/exam-reg': '#/dang-ky-thi', '#/exam-reg/new': '#/dang-ky-thi/moi', '#/ho-so/dang-ky-thi': '#/dang-ky-thi', '#/ho-so/dang-ky-thi/moi': '#/dang-ky-thi/moi' };
 const ADMIN = { '#/tong-quan': 'Tổng quan', '#/khoa-hoc': 'Khóa học', '#/module': 'Module', '#/su-co-mentor': 'Sự cố Mentor báo', '#/tour-mentor': '', '#/thong-tin-ky-thi': 'Thông tin kỳ thi',
-  '#/thong-tin-ky-thi/vstep-format': '', '#/ho-so-thi': 'Hồ sơ đăng ký thi', '#/lich-thi': 'Lịch thi', '#/xuat-ban': 'Xuất bản', '#/lich-su': 'Lịch sử' };
+  '#/thong-tin-ky-thi/vstep-format': '', '#/ho-so-thi': 'Đăng ký thi', '#/lich-thi': 'Đơn vị tổ chức thi', '#/don-dang-ky-thi': 'Đơn đăng ký thi', '#/xuat-ban': 'Xuất bản', '#/lich-su': 'Lịch sử' };
 const ADMIN_OLD = { '#/s/dash': '#/tong-quan', '#/e/VSTEP_SESSIONS/0': '#/soan/khoa-hoc/vstep-b1/0',
   /* Mục đã gộp vào trình soạn trực quan: link cũ mở đúng chỗ trong trình soạn */
   '#/noi-dung-buoi': '#/soan/khoa-hoc/vstep-b1', '#/noi-dung-buoi/0/~parts/2/~pages/1': '#/soan/khoa-hoc/vstep-b1/0/2/1', '#/lo-trinh-buoi': '#/soan/khoa-hoc',

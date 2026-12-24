@@ -662,3 +662,10 @@ Nút trong dải báo dùng đúng `.btn.btn-sm` kèm kiểu màu có thật (`b
 - Link trỏ tới phần nào thì mở và cuộn tới phần đó, phần khác thu lại. Mở phần khác thì địa chỉ đổi theo để gửi link được.
 - Việc chính ở đầu trang đứng yên, không đổi theo phần đang xem thử.
 - **Cây nhiều cấp phải nhìn ra cấp ngay** (anh, 24/12/2026: "chưa rõ ràng về cấp bậc"): cấp trên chữ to, đậm hơn cấp dưới, không bao giờ ngược lại; cấp dưới thụt vào trong khung của cấp trên; mỗi cấp một dấu riêng (chặng: ô vuông ghi trình độ `A.oChang`, bài: vòng tròn `.pring`, phần: ô số). Hàng nào thu gọn được thì đều có mũi tên, kể cả hàng đang mở. Nền cam nhạt chỉ có nghĩa "đang học", không dùng cho "đang mở". Không dùng vạch màu.
+
+## 60. Hai con số cạnh nhau phải cộng lại khớp, không khớp thì nói phần chênh là gì (24/12/2026, anh: "đúng 69/69 mà thanh tiến trình tới 77???")
+
+- Phần có thẻ từ, bài nói, bài viết, bài giảng thì các câu đó không chấm điểm. Dãy ô đếm mọi câu, "đúng a/b" chỉ đếm câu chấm điểm. Hai số khác nhau thì đầu phần ghi "77 câu · 69 câu chấm điểm", màn xong và cột bài ghi "đúng 69/69 câu chấm điểm", màn xong thêm một dòng "Phần này có 8 câu không chấm điểm: 3 bộ thẻ từ, 3 bài nói, 1 bài viết, 1 bài giảng".
+- Không cộng câu không chấm điểm vào số câu đúng cho đẹp số. Hai số bằng nhau, hoặc phần còn làm dở (đã ghi "còn n câu chưa làm"), thì không ghi thêm gì.
+- Một chữ "câu" chỉ một cách đếm. Trình soạn bài trong admin tính cả bài đọc là một mục thì ghi "22 mục, học viên thấy 77 câu", và ở từng mục ghi học viên thấy câu số mấy.
+- Làm ở `A.khongCham` (`src/js/util.js`). Kiểm: `node scripts/so-cau-test.js` làm hết mọi phần của mọi khóa rồi cộng lại; smoke-test tự gọi.

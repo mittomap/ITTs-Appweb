@@ -14,7 +14,8 @@ const TEN_CU = [
   [/(giao diện|nền|chế độ|chọn) (tối|sáng \/ tối|sáng hay tối)(?! đa)/i, 'app, web luôn nền sáng, không còn nút đổi'],
   [/tiết kiệm \d+ ?%/i, 'không nhắc mức tiết kiệm khi mua nhiều tháng'],
   [/Mentor theo buổi|[Cc]ombo \d+ buổi/, 'Mentor theo ngày, tuần, tháng'],
-  [/đổi trong 7 ngày|Lộ trình (?:VSTEP|APTIS) \d+ tháng|gói của một kỳ thi/, 'một học phí học được cả VSTEP và APTIS (Gói VSTEP và APTIS), đổi mục tiêu lúc nào cũng được']
+  [/đổi trong 7 ngày|Lộ trình (?:VSTEP|APTIS) \d+ tháng|gói của một kỳ thi/, 'một học phí học được cả VSTEP và APTIS (Gói VSTEP và APTIS), đổi mục tiêu lúc nào cũng được'],
+  [/[Hh]ồ sơ đăng ký thi|Đăng ký kỳ thi mới|[Cc]họn đợt thi|Thêm đợt thi|mục Lịch thi/, 'Đăng ký thi: gửi thông tin và tuần muốn thi, trung tâm tìm lịch (docs/luong/dang-ky-thi.md)']
 ];
 const tenCu = (t) => TEN_CU.filter(([re]) => re.test(t)).map(([re, moi]) => `"${(t.match(re) || [''])[0]}" → ${moi}`);
 

@@ -59,6 +59,8 @@ function mentorRoute(e) {
   if (/^mentor_afi_/.test(String(p.action || '')) && typeof afiQuick === 'function') { try { var quick = afiQuick(p); if (quick) return mqOut(quick); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
   /* Tài liệu, bài giao cuối buổi: bai.gs */
   if (/^mentor_bai_/.test(String(p.action || ''))) { if (typeof bnQuick !== 'function') return mqOut({ ok: false, error: 'action' }); try { var bq = bnQuick(p); if (bq) return mqOut(bq); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
+  /* Đăng ký thi: thi.gs */
+  if (/^mentor_thi_/.test(String(p.action || ''))) { if (typeof thiQuick !== 'function') return mqOut({ ok: false, error: 'action' }); try { var tq0 = thiQuick(p); if (tq0) return mqOut(tq0); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
   /* Mật khẩu quản trị, mã Mentor sai: trả lời (và chờ chống dò) trước khi lấy khóa ghi, để một trang nhập sai mật khẩu không làm học viên phải đợi */
   var act0 = String(p.action || '');
   if (MQ_ADM_ACT.test(act0) && !mqWho(p)) return mqOut({ ok: false, error: 'key' });
@@ -74,6 +76,7 @@ function mentorRoute(e) {
     /* Luồng [afi] tài trợ thành viên: action mentor_afi_... xử lý ở afi.gs (cùng khóa ghi) */
     if (/^mentor_afi_/.test(String(p.action || ''))) return mqOut(typeof afiHandle === 'function' ? afiHandle(p) : { ok: false, error: 'action' });
     if (/^mentor_bai_/.test(String(p.action || ''))) return mqOut(bnHandle(p));
+    if (/^mentor_thi_/.test(String(p.action || ''))) return mqOut(thiHandle(p));
     /* Đơn chuyển khoản QR: action mentor_ord_... xử lý ở order.gs (cùng khóa ghi) */
     if (/^mentor_ord_/.test(String(p.action || ''))) return mqOut(typeof ordRoute === 'function' ? ordRoute(p) : { ok: false, error: 'action' });
     /* Tài khoản học viên (đổi máy, mất máy): action mentor_tk_... xử lý ở tk.gs */
