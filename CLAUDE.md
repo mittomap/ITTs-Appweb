@@ -22,6 +22,7 @@
 | Trợ lý bé (bấm bé để hỏi), Thư viện kiến thức trợ lý | `docs/luong/tro-ly-be.md` |
 | Trang quản trị app | `docs/luong/quan-tri.md` |
 | Khung app, tài khoản, bé, tour, build, CI | `docs/luong/nen-chung.md` |
+| Bản Next.js + PostgreSQL (`next/`, chưa chạy trên mạng) | `docs/luong/next-postgres.md` |
 | Web phải theo app chỗ nào | `docs/luong/lien-ket-web.md` |
 
 **Nhiều thread cùng lúc:** mỗi thread giữ một luồng, tính năng mới để ở file riêng của luồng; sửa file chung (`pages.js`, `account.js`, `settings.js`, `admin.js`, `app.css`...) thì theo luật ở docs/00 mục 3.
@@ -76,6 +77,8 @@ node scripts/mentor-noi-test.js                          # khi đụng mentorq.j
 node scripts/olms/cap-nhat-test.js                        # khi đụng scripts/olms/ (tự lấy nội dung OLMS mỗi sáng, docs/06); smoke-test tự gọi
 node scripts/olms/hien-thi-test.js                       # khi đụng bài đọc, bài nghe, bảng trong bài (qt.js, rl.js, rich.js; docs/10 mục 52); smoke-test tự gọi
 ```
+
+Bản Next.js (`next/`): sửa `scripts/apps-script/*.gs` thì sửa cả `next/lib/may-chu/`, kiểm bằng `cd next && npm run kiem` (cần Postgres trống). Lệnh: docs/luong/next-postgres.md.
 
 Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.html`, `mentor.html`, `404.html`, các thư mục trang tĩnh (`luyen-tap/`, `admin/`...), `version.json`, `dist/`, `huong-dan/`, `src/js/data/guidebook-shots.js`, `src/man-dau.html` là file SINH RA, không sửa tay.
 

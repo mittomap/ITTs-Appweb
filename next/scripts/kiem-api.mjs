@@ -1,0 +1,250 @@
+/* Kiểm máy chủ mới trả lời giống máy chủ cũ: cùng một chuỗi yêu cầu gửi cho mã .gs thật (scripts/may-chu-gia.js) và cho máy chủ Postgres, so từng câu trả lời.
+   Giờ và mã ngẫu nhiên được thay bằng ký hiệu trước khi so. Cần một database thử riêng, script XÓA SẠCH dữ liệu các bảng app_ trong đó:
+   TEST_DATABASE_URL=postgres://.../itts_test npm run kiem        (tên database phải kết thúc bằng _test) */
+import { spawnSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { build } from 'esbuild';
+import pg from 'pg';
+import { GOC, sslDb } from './env.mjs';
+
+const U = process.env.TEST_DATABASE_URL || ''; if (!/\/\w+_test(\?|$)/.test(U)) { console.error('Cần TEST_DATABASE_URL trỏ tới database thử có tên kết thúc bằng _test'); process.exit(1); }
+const KEY = 'test-key-123';
+Object.assign(process.env, { URL_DATABASE: U, MENTOR_KEY: KEY, DATA_KEY: '01'.repeat(32), ZOOM_SDK_KEY: 'gia', ZOOM_SDK_SECRET: 'gia', ZOOM_API_ACCOUNT: '', ZOOM_API_ID: '', ZOOM_API_SECRET: '', AFI_WEB_K: '' });
+if (spawnSync(process.execPath, [path.join(GOC, 'scripts/tao-bang.mjs')], { stdio: 'inherit', env: process.env }).status) process.exit(1);
+const cu = createRequire(import.meta.url)('../../scripts/may-chu-gia.js')();
+const ra = path.join(GOC, '.goi/may-chu-kiem.mjs');
+await build({ entryPoints: [path.join(GOC, 'lib/may-chu/index.ts')], bundle: true, platform: 'node', format: 'esm', outfile: ra, external: ['pg'], logLevel: 'error' });
+const { xuLy } = await import(pathToFileURL(ra).href);
+const c = new pg.Client({ connectionString: U, ssl: sslDb(U) }); await c.connect();
+const q = async (s, v) => (await c.query(s, v)).rows;
+const bang = (await q("select tablename t from pg_tables where schemaname = 'public' and starts_with(tablename, 'app_') and tablename <> 'app_migrations'")).map((x) => x.t);
+await c.query('truncate ' + bang.join(', ') + ' cascade');
+for (const [k, v] of [['ROOM_p1', '81234567890|pw1'], ['ROOM_p2', '81234567891|pw2'], ['MENTOR_CFG', cu.props?.MENTOR_CFG || JSON.stringify({ slots: [{ from: '00:00', to: '23:59' }], days: [0, 1, 2, 3, 4, 5, 6] })]]) await c.query('insert into app_settings (key, value) values ($1, $2)', [k, v]);
+
+const moi = async (o) => { const p = {}; for (const k in o) p[k] = typeof o[k] === 'object' ? JSON.stringify(o[k]) : String(o[k]); return JSON.parse(JSON.stringify(await xuLy(p))); };
+/* Thay giờ và mã ngẫu nhiên bằng ký hiệu; vé Zoom (JWT có giờ ký) chỉ so phần cố định */
+const gon = (v, M) => {
+  if (Array.isArray(v)) return v.map((x) => gon(x, M));
+  if (v && typeof v === 'object') return Object.fromEntries(Object.keys(v).sort().map((k) => [k, k === 'signature' ? '<vé>' : k === 'code' || k === 'zc' ? '<số>' : k === 'tam' && v[k] > 1 ? '<mật khẩu tạm>' : k === 'used' && v[k] > 0 && v[k] < 60000 ? '<ms>' : gon(v[k], M)]));
+  if (typeof v === 'number' && v > 1.6e12) return '<giờ>';
+  if (typeof v === 'string' && /^(h?[a-z][0-9a-f]{12}|i[a-z0-9]{8})$/.test(v)) { if (!M.has(v)) M.set(v, v[0] + '#' + (M.size + 1)); return M.get(v); }
+  return v;
+};
+const A = { ten: 'cũ', goi: async (o) => cu.post(o), nho: {}, M: new Map() }, B = { ten: 'mới', goi: moi, nho: {}, M: new Map() };
+let dung = 0; const sai = [];
+/* buoc(tên, o hoặc hàm(nho) → o, giữ lại gì từ câu trả lời) */
+async function buoc(ten, o, giu) {
+  const R = [];
+  for (const m of [A, B]) { const r = await m.goi(typeof o === 'function' ? o(m.nho) : o); if (giu) giu(m.nho, r); R.push(JSON.stringify(gon(r, m.M))); }
+  if (R[0] === R[1]) { dung++; if (process.env.XEM) console.log('✓', ten, R[1].slice(0, 160)); }
+  else { let i = 0; while (R[0][i] === R[1][i]) i++; sai.push(ten); console.log(`✗ ${ten}\n   cũ : …${R[0].slice(Math.max(0, i - 80), i + 160)}\n   mới: …${R[1].slice(Math.max(0, i - 80), i + 160)}`); }
+}
+const dungLa = (ten, ok, them = '') => { if (ok) dung++; else { sai.push(ten); console.log('✗', ten, them); } };
+const U1 = 'hocvien-thu-so-mot-0001', U2 = 'hocvien-thu-so-hai-0002', pk = (n) => String(n).repeat(64).slice(0, 64);
+
+/* ---------- Tài khoản ---------- */
+const tk = (a, o) => ({ action: 'mentor_tk_' + a, phone: '0900000001', pk: pk('a'), dev: 'mayso1aaaa', ...o });
+await buoc('tk ping', { action: 'mentor_tk_ping' });
+await buoc('tk chưa có', tk('get', { rev: 0 }));
+await buoc('tk số sai', tk('get', { phone: '123' }));
+await buoc('tk tạo', tk('up', { rev: 0, data: '{"a":1}', name: 'Nguyễn <b>Thử', what: 'VSTEP' }));
+await buoc('tk dữ liệu hỏng', tk('up', { rev: 1, data: '{a' }));
+await buoc('tk lưu', tk('up', { rev: 1, data: '{"a":2,"chu":"Tiếng Việt"}', name: 'Nguyễn Thử', what: 'VSTEP' }));
+await buoc('tk lưu rev cũ', tk('up', { rev: 1, data: '{"a":3}', name: 'Nguyễn Thử' }));
+await buoc('tk đọc', tk('get', { rev: 0 }));
+await buoc('tk đọc bản đang có', tk('get', { rev: 2 }));
+await buoc('tk máy lạ sai mật khẩu', tk('get', { pk: pk('b'), dev: 'maylabbbb' }));
+await buoc('tk đổi mật khẩu', tk('pass', { nk: pk('c') }));
+await buoc('tk mật khẩu cũ', tk('get', {}));
+await buoc('tk mật khẩu mới', tk('get', { pk: pk('c') }));
+await buoc('tk cấp sai khóa', tk('cap', { key: 'sai', xem: '1' }));
+await buoc('tk cấp khóa', tk('cap', { key: KEY, id: 'capthu001', kt: 'VSTEP', thang: 3, ngay: 7, ly: 'Thử', by: 'QT' }));
+await buoc('tk cấp lại cùng mã', tk('cap', { key: KEY, id: 'capthu001', kt: 'VSTEP', thang: 3, ngay: 7 }));
+await buoc('tk cấp số sai', tk('cap', { key: KEY, id: 'capthu002', kt: 'VSTEP', thang: 99 }));
+await buoc('tk xem các lần cấp', tk('cap', { key: KEY, xem: '1' }));
+await buoc('tk nhận khóa', tk('up', { pk: pk('c'), rev: 2, data: '{"a":4}', name: 'Nguyễn Thử', nhan: 'capthu001' }));
+await buoc('tk thu lại lần đã nhận', tk('cap', { key: KEY, huy: 'capthu001' }));
+await buoc('tk cấp cho số chưa có tài khoản', tk('cap', { phone: '0900000009', key: KEY, id: 'capthu003', kt: 'APTIS', thang: 1 }));
+await buoc('tk thu lại', tk('cap', { phone: '0900000009', key: KEY, huy: 'capthu003' }));
+await buoc('tk mật khẩu tạm', tk('reset', { key: KEY }), (n, r) => { n.tam = r.tam; });
+await buoc('tk mật khẩu tạm, số chưa có', tk('reset', { key: KEY, phone: '0900000008' }));
+const { sha } = { sha: (s) => createRequire(import.meta.url)('node:crypto').createHash('sha256').update(s).digest('hex') };
+const tam = (n) => sha('itts-tk|0900000001|' + n.tam);
+await buoc('tk vào bằng mật khẩu tạm', (n) => tk('get', { pk: tam(n), rev: 0 }));
+await buoc('tk vào lại máy đang dùng', (n) => tk('get', { pk: tam(n), rev: 3 }));
+await buoc('tk đổi sau mật khẩu tạm', (n) => tk('pass', { pk: tam(n), nk: pk('d') }));
+for (let i = 0; i < 11; i++) await buoc('tk dò lần ' + (i + 1), tk('get', { pk: pk('e'), dev: 'maydoxxxxx' }));
+await buoc('tk bị khóa với máy lạ dù đúng', tk('get', { pk: pk('d'), dev: 'maymoi2222' }));
+await buoc('tk máy quen vẫn vào', tk('get', { pk: pk('d'), rev: 3 }));
+
+/* ---------- Đơn chuyển khoản ---------- */
+const T1 = 'tok' + 'x'.repeat(30), od = (a, o) => ({ action: 'mentor_ord_' + a, id: 'DON001', tok: T1, ...o }), oq = (a, o) => ({ action: 'mentor_ord_' + a, id: 'DON001', key: KEY, by: 'QT', ...o });
+await buoc('đơn tạo', od('new', { phone: '0900000001', total: 398000, ref: 'ITTS1', name: 'Thử', email: 'a@b.co', what: 'VSTEP 2 tháng' }));
+await buoc('đơn gửi lại', od('new', { phone: '0900000001', total: 398000 }));
+await buoc('đơn trùng mã, khác người', od('new', { tok: 'y'.repeat(30), phone: '0900000002', total: 1 }));
+await buoc('đơn số tiền sai', od('new', { id: 'DON002', phone: '0900000001', total: 0 }));
+await buoc('đơn đọc sai mã', od('get', { tok: 'z'.repeat(30) }));
+await buoc('đơn đã chuyển', od('said'));
+await buoc('đơn báo thiếu', oq('lack', { got: 200000 }));
+await buoc('đơn học viên thấy thiếu', od('get'));
+await buoc('đơn chuyển nốt', od('said'));
+await buoc('đơn danh sách', oq('list'));
+await buoc('đơn danh sách sai khóa', oq('list', { key: 'x' }));
+await buoc('đơn nhận tiền', oq('paid'));
+await buoc('đơn nhận tiền lần hai', oq('paid'));
+await buoc('đơn hủy khi đã nhận', oq('off', { why: 'x' }));
+await buoc('đơn mở lại', oq('back'));
+await buoc('đơn hủy, đã chuyển một phần', oq('off', { why: 'Khách đổi ý', got: 200000 }));
+await buoc('đơn hoàn tiền', oq('refund'));
+await buoc('đơn hoàn tiền lần hai', oq('refund'));
+await buoc('đơn học viên xem đơn hủy', od('get'));
+await buoc('đơn thứ hai', od('new', { id: 'DON003', phone: '0900000001', total: 199000 }));
+await buoc('đơn học viên bỏ', od('drop', { id: 'DON003' }));
+
+/* ---------- Trợ lý bé, phản ánh ---------- */
+const h = (a, o) => ({ action: 'mentor_hoi_' + a, ...o });
+await buoc('trợ lý ghi', h('add', { o: { id: 'h1', q: 'Học phí bao nhiêu?', why: 'khong', who: 'Khách', page: '#/' } }));
+await buoc('trợ lý ghi trùng câu', h('add', { o: { id: 'h2', q: 'học phí BAO NHIÊU?', why: 'khong' } }));
+await buoc('trợ lý thiếu câu', h('add', { o: { id: 'h3' } }));
+await buoc('trợ lý danh sách', h('list', { key: KEY }));
+await buoc('trợ lý danh sách sai khóa', h('list', {}));
+await buoc('trợ lý xóa', h('del', { key: KEY, id: 'h1' }));
+await buoc('phản ánh gửi', h('rpadd', { o: { id: 'r1', where: 'Buổi 1', key: 'MOCKS', path: [0, 'title'], link: '#/hoc/1', reason: 'Sai chính tả', text: 'abc', name: 'Thử', phone: '0900000001' } }));
+await buoc('phản ánh gửi lại', h('rpadd', { o: { id: 'r1', where: 'Buổi 1' } }));
+await buoc('phản ánh danh sách', h('rplist', { key: KEY }));
+await buoc('phản ánh xử lý', h('rpset', { key: KEY, id: 'r1', st: 'fixed', by: 'QT' }));
+await buoc('phản ánh trạng thái lạ', h('rpset', { key: KEY, id: 'r1', st: 'abc' }));
+await buoc('phản ánh xóa', h('rpdel', { key: KEY, id: 'r1' }));
+await buoc('phản ánh xóa lần hai', h('rpdel', { key: KEY, id: 'r1' }));
+
+/* ---------- Đăng ký thi ---------- */
+const th = (a, o) => ({ action: 'mentor_thi_' + a, uid: U1, id: 'thi1', ...o }), tq = (a, o) => ({ action: 'mentor_thi_' + a, id: 'thi1', key: KEY, by: 'QT', ...o });
+const hs = { exam: 'VSTEP', month: '2027-02', weeks: [1, 3], city: 'TP.HCM', info: { fullName: 'Nguyễn Văn Thử', dob: '2000-01-02', idType: 'CCCD', idNo: '001200000001', phone: '0900 000 001', email: 'a@b.co' } }, giuU = (n, r) => { const o = r.o || (r.list || [])[0]; if (o) n.upd = o.upd; };
+await buoc('thi thiếu thông tin', th('send', { o: { ...hs, info: { ...hs.info, idNo: '12' } } }));
+await buoc('thi gửi', th('send', { o: hs }), giuU);
+await buoc('thi gửi lại y hệt', th('send', { o: hs }));
+await buoc('thi hồ sơ thứ hai', th('send', { id: 'thi2', o: hs }));
+await buoc('thi của tôi', th('my'));
+await buoc('thi người khác xem', th('my', { uid: U2 }));
+await buoc('thi người khác hủy', th('cancel', { uid: U2 }));
+await buoc('thi sửa, giữ số giấy tờ', th('send', { edit: '1', o: { ...hs, city: 'Hà Nội', info: { ...hs.info, idNo: '••••0001' } } }), giuU);
+await buoc('thi quản trị danh sách', tq('list'), giuU);
+await buoc('thi xem số giấy tờ', tq('idno'));
+await buoc('thi lưu bản cũ', tq('set', { upd: 1, o: { status: 'finding' } }));
+await buoc('thi chờ chốt lịch', (n) => tq('set', { upd: n.upd, o: { status: 'agree', place: 'ĐH Thử', date: '2027-02-06', time: '7:30', fee: '1.500.000đ', msg: 'Lịch này được không?' } }), giuU);
+await buoc('thi học viên đồng ý', (n) => th('ok', { upd: n.upd }), giuU);
+await buoc('thi đã đăng ký thiếu ngày', (n) => tq('set', { upd: n.upd, o: { status: 'registered' } }));
+await buoc('thi đã đăng ký', (n) => tq('set', { upd: n.upd, o: { status: 'registered', place: 'ĐH Thử', date: '2027-02-06', sbd: '12' } }), giuU);
+await buoc('thi hủy khi đã đăng ký', th('cancel'));
+await buoc('thi có điểm', (n) => tq('set', { upd: n.upd, o: { status: 'scored', score: 'B2' } }));
+await buoc('thi học viên xóa', th('del'));
+await buoc('thi quản trị xóa', tq('rm'));
+
+/* ---------- Tài liệu, bài nộp ---------- */
+const MT = { key: 'MT-THU-TEST-0001' }, b = (a, o) => ({ action: 'mentor_bai_' + a, uid: U1, bsid: 'buoi1', tid: 'bai1', name: 'Thử', cid: 'main', bt: 'Buổi 1', tt: 'Viết thư', ...o }), giuX = (n, r) => { if (r.x) { n.at = r.x.at; n.gat = r.x.gat || 0; n.id = r.x.id; } };
+await buoc('mentor tạo tài khoản', { action: 'mentor_teamset', key: KEY, team: [{ id: 'm1', name: 'Mentor Thử', on: true, rooms: [], shifts: [] }], codes: { m1: 'MT-THU-TEST-0001' } });
+await buoc('bài nhận tài liệu', b('recv', { tid: 'tl1' }));
+await buoc('bài nhận lần hai', b('recv', { tid: 'tl1' }));
+await buoc('bài trống', b('send'));
+await buoc('bài link sai', b('send', { link: 'abc' }));
+await buoc('bài nộp', b('send', { text: 'Dear Sir <3', link: 'https://a.b/c', imgs: ['aGVsbG8='], de: 'Đề' }), giuX);
+await buoc('bài xem ảnh', (n) => b('img', { id: n.id, n: 0 }));
+await buoc('bài người khác xem ảnh', (n) => b('img', { id: n.id, n: 0, uid: U2 }));
+await buoc('bài nộp lại giữ ảnh', b('send', { text: 'Bản 2', keep: '1' }), giuX);
+await buoc('bài Mentor xem danh sách', { action: 'mentor_bai_list', ...MT });
+await buoc('bài token dùng thử không xem được', { action: 'mentor_bai_list', key: 'mentor-12345' });
+await buoc('bài chấm bản cũ', (n) => ({ action: 'mentor_bai_grade', ...MT, id: n.id, at: 1, gat: 0, sc: 7, max: 10 }));
+await buoc('bài chấm quá thang', (n) => ({ action: 'mentor_bai_grade', ...MT, id: n.id, at: n.at, gat: 0, sc: 11, max: 10 }));
+await buoc('bài chấm, làm lại', (n) => ({ action: 'mentor_bai_grade', ...MT, id: n.id, at: n.at, gat: 0, sc: '5,5', max: 10, note: 'Sửa mở bài', again: '1' }), giuX);
+await buoc('bài hai người chấm', (n) => ({ action: 'mentor_bai_grade', key: KEY, id: n.id, at: n.at, gat: 0, sc: 6, max: 10 }));
+await buoc('bài nộp lại', b('send', { text: 'Bản 3' }), giuX);
+await buoc('bài chấm xong', (n) => ({ action: 'mentor_bai_grade', key: KEY, by: 'QT', id: n.id, at: n.at, gat: 0, sc: 8, max: 10 }), giuX);
+await buoc('bài nộp khi đã chấm', b('send', { text: 'Bản 4' }));
+await buoc('bài của tôi', b('my'));
+await buoc('bài Mentor không được xóa', (n) => ({ action: 'mentor_bai_del', ...MT, id: n.id }));
+await buoc('bài quản trị xóa hết', (n) => ({ action: 'mentor_bai_del', key: KEY, id: n.id, all: '1' }));
+
+/* ---------- Hỏi Mentor ---------- */
+const m = (a, o) => ({ action: 'mentor_' + a, ...o }), hv = (a, o) => m(a, { uid: U1, ...o }), h2 = (a, o) => m(a, { uid: U2, ...o }), may = { cid: 'maymentor1', ...MT }, giuQ = (k) => (n, r) => { const L = r.state?.list || r.list || [], e = L.find((x) => x.mine || x.text) || L[0]; if (e) n[k] = e.id; };
+await buoc('mentor ping', m('ping'));
+await buoc('mentor sai khóa', m('admin', { key: 'saikhoa123' }));
+await buoc('mentor xem trống', hv('state'));
+await buoc('mentor vào hàng khi chưa ai trực', hv('join', { text: 'Câu hỏi thử một' }));
+await buoc('mentor nhắn hỏi', hv('ask', { text: 'Nhờ Mentor xem giúp câu này', rid: 'rid0001', name: 'Thử' }), (n, r) => { n.a1 = (r.asks || r.state?.asks || [])[0]?.id; });
+await buoc('mentor nhắn hỏi gửi lại', hv('ask', { text: 'Nhờ Mentor xem giúp câu này', rid: 'rid0001', name: 'Thử' }));
+await buoc('mentor sửa câu', (n) => hv('askedit', { id: n.a1, text: 'Câu đã sửa' }));
+await buoc('mentor bổ sung', (n) => hv('askadd', { id: n.a1, text: 'Thêm ý' }));
+await buoc('mentor người khác sửa', (n) => h2('askedit', { id: n.a1, text: 'phá' }));
+await buoc('mentor trả lời', (n) => m('answer', { ...may, id: n.a1, text: 'Trả lời đây' }));
+await buoc('mentor hỏi thêm', (n) => hv('followup', { id: n.a1, text: 'Em hỏi thêm' }));
+await buoc('mentor rút câu hỏi thêm', (n) => hv('withdraw', { id: n.a1 }));
+await buoc('mentor đã xem', hv('seen'));
+await buoc('mentor vào trực', m('live', { ...may, room: 'auto', on: '1' }));
+await buoc('mentor vào trực phòng khác máy', m('live', { ...may, cid: 'maymentor2', room: 'auto', on: '1' }));
+await buoc('mentor học viên 1 vào hàng', hv('join', { text: 'Câu hỏi thử một', name: 'Thử 1', skill: 'Writing', rid: 'rid0002', ctx: { a: 1 } }), giuQ('q1'));
+await buoc('mentor vào hàng gửi lại', hv('join', { text: 'Câu hỏi thử một', name: 'Thử 1', rid: 'rid0002' }));
+await buoc('mentor vào hàng hai lần', hv('join', { text: 'Câu hỏi thử hai' }));
+await buoc('mentor học viên 2 vào hàng', h2('join', { text: 'Câu của bạn hai', name: 'Thử 2', want: 'p1' }), giuQ('q2'));
+await buoc('mentor học viên 1 xem', hv('state'));
+await buoc('mentor cổng xem', m('admin', { ...may, live: 'p1' }));
+await buoc('mentor mời', m('next', { ...may, room: 'p1' }));
+await buoc('mentor vé vào phòng', (n) => hv('ticket', { id: n.q1 }));
+await buoc('mentor vé người chưa tới lượt', (n) => h2('ticket', { id: n.q2 }));
+await buoc('mentor vào phòng', (n) => hv('enter', { id: n.q1, session: '1' }));
+await buoc('mentor có mặt', hv('state', { here: '1' }));
+await buoc('mentor thấy trong Zoom', (n) => m('admin', { ...may, live: 'p1', zk: 'p1', zr: '1', zin: n.q1 }));
+await buoc('mentor học viên 2 đổi phòng', (n) => h2('move', { id: n.q2, want: 'p2' }));
+await buoc('mentor đổi phòng lần hai', (n) => h2('move', { id: n.q2, want: 'p1' }));
+await buoc('mentor tạm nghỉ', m('pause', { ...may, room: 'p1', on: '1' }));
+await buoc('mentor xong lượt', (n) => m('finish', { ...may, id: n.q1, room: 'p1' }));
+await buoc('mentor ghi chú, giao bài', (n) => m('turnnote', { ...may, id: n.q1, note: 'Riêng', tip: 'Luyện thêm', rate: '4', tags: 'Viết,Ngữ pháp', docs: [{ t: 'TL', u: 'https://a.b/c' }], hw: { t: 'mcq', n: 10, due: '2027-01-02' } }));
+await buoc('mentor học viên ghi chú', (n) => hv('mynote', { id: n.q1, t: 'Nhớ xem lại' }));
+await buoc('mentor lịch sử', hv('myhist'));
+await buoc('mentor nhận lại', m('pause', { ...may, room: 'p1', on: '0' }));
+await buoc('mentor bỏ học viên', (n) => m('remove', { ...may, id: n.q2 }));
+await buoc('mentor báo sự cố', m('issue', { ...may, text: 'Micro hỏng', kind: 'zoom', room: 'p1' }));
+await buoc('mentor trang của tôi', m('me', may));
+await buoc('mentor cộng bù', (n) => m('credit', { key: KEY, id: n.q1, n: 1, why: 'Mất tiếng', by: 'QT' }));
+await buoc('mentor không được sửa cài đặt', m('cfg', { ...may, cfg: { on: true } }));
+await buoc('mentor cài đặt', m('cfg', { key: KEY, cfg: { on: true, turnMins: 5, slots: [{ from: '00:00', to: '23:59' }], days: [0, 1, 2, 3, 4, 5, 6], rooms: [{ id: 'p1', name: 'Phòng 1' }, { id: 'p2', name: 'Phòng 2' }] } }));
+await buoc('mentor nối phòng số sai', m('roomset', { key: KEY, room: 'p2', num: '12' }));
+await buoc('mentor nối phòng', m('roomset', { key: KEY, room: 'p2', num: '81234567899', pw: 'abc' }));
+await buoc('mentor vé chủ trì', m('host', { ...may, room: 'p1' }));
+await buoc('mentor danh sách tài khoản', m('team', { key: KEY }));
+await buoc('mentor kết thúc ca', m('live', { ...may, room: 'p1', on: '0' }));
+await buoc('mentor quản trị mời ra khi không ai trực', m('kick', { key: KEY, room: 'p1' }));
+await buoc('mentor quản trị xem', m('admin', { key: KEY }));
+await buoc('mentor việc lạ', hv('abcxyz'));
+
+/* ---------- Riêng máy chủ mới: chạy cùng lúc, dữ liệu nhạy cảm, nội dung xuất bản ---------- */
+const nhieu = (n, f) => Promise.all(Array.from({ length: n }, (_, i) => f(i)));
+await moi(m('live', { key: KEY, by: 'QT', cid: 'mayqt1', room: 'p1', on: '1' }));
+const R1 = await nhieu(12, (i) => moi(m('join', { uid: 'nguoi-song-song-' + String(i).padStart(4, '0'), text: 'Vào cùng lúc', name: 'SS' + i })));
+dungLa('12 người vào hàng cùng lúc đều được nhận', R1.every((r) => r.ok) && (await q("select count(distinct id)::int n from app_mentor_entries where data->>'text' = 'Vào cùng lúc'"))[0].n === 12, JSON.stringify(R1.filter((r) => !r.ok)[0]));
+await moi(m('admin', { key: KEY, cid: 'mayqt1', live: 'p1', zk: 'p1', zr: '1' })); await nhieu(4, () => moi(m('next', { key: KEY, cid: 'mayqt1', room: 'p1' }))); const goi1 = (await q("select count(*)::int n from app_mentor_entries where room = 'p1' and status in ('call', 'in')"))[0].n; dungLa('một phòng chỉ mời một người', goi1 === 1, goi1);
+const R2 = await nhieu(8, () => moi(m('join', { uid: 'nguoi-bam-lien-tay-01', text: 'Bấm liền tay' }))); dungLa('một người bấm 8 lần chỉ vào một chỗ', R2.filter((r) => r.ok).length === 1 && (await q("select count(*)::int n from app_mentor_entries where data->>'text' = 'Bấm liền tay'"))[0].n === 1);
+const R3 = await nhieu(6, (i) => moi({ action: 'mentor_tk_up', phone: '0900000077', pk: pk('f'), dev: 'maysong' + i + 'xx', rev: 0, data: `{"i":${i}}` })); dungLa('6 máy tạo cùng một số: một máy tạo, máy khác nhận bản đã có', R3.filter((r) => r.ok).length === 1 && R3.filter((r) => r.error === 'old').length === 5, JSON.stringify(R3.map((r) => r.error)));
+const R4 = await nhieu(5, () => moi({ action: 'mentor_ord_new', id: 'SONG01', tok: 'q'.repeat(30), phone: '0900000077', total: 1000 })); dungLa('gửi đơn 5 lần cùng lúc ra một đơn', R4.every((r) => r.ok) && (await q("select count(*)::int n from app_orders where id = 'SONG01'"))[0].n === 1);
+await moi(th('send', { id: 'thimahoa', o: hs })); const tho = JSON.stringify(await q('select * from app_exam_regs')); dungLa('số giấy tờ không nằm chữ thường trong database', tho.includes('thimahoa') && !tho.includes('001200000001'));
+dungLa('mật khẩu lưu bằng scrypt', (await q('select pass_hash p from app_accounts')).every((x) => /^s1\$/.test(x.p)));
+const nd = (a, o) => moi({ action: 'noi_dung_' + a, key: KEY, by: 'QT', ...o }), x1 = await nd('xuat', { data: '{"BRAND":{"name":"A"}}', goc: 0 }), x2 = await nd('xuat', { data: '{"BRAND":{"name":"B"}}', goc: 0 }), x3 = await nd('xuat', { data: '{"BRAND":{"name":"B"}}', goc: x1.id }), x4 = await nd('lai', { id: x1.id });
+dungLa('xuất bản: bản sau không đè bản người khác, quay lại được', x1.ok && x2.error === 'new' && x3.ok && x4.ok && (await nd('list')).list.length === 3, JSON.stringify([x1, x2, x3, x4]));
+dungLa('xuất bản sai khóa', (await nd('list', { key: 'x' })).error === 'key' && (await nd('xuat', { data: '[1]' })).error === 'data');
+const la = await moi({ action: 'mentor_hoi_add', o: { id: 'nul1', q: 'có ký tự\0lạ', why: 'khong' } }); dungLa('chữ có ký tự rỗng không làm hỏng máy chủ', la.ok, JSON.stringify(la));
+dungLa('ký tự rỗng trong câu hỏi Mentor', (await moi(m('ask', { uid: U2, text: 'có ký tự\0lạ trong câu', ctx: { a: 'x\0y' } }))).ok);
+
+/* Chuyên gia duyệt 24/12/2026: khóa bị giữ lâu, hồ sơ mất khóa giải mã, dò mật khẩu từ mạng khác */
+await c.query('begin'); await c.query("select pg_advisory_xact_lock(hashtextextended('itts-app|mentor', 0))");
+const cho = nhieu(8, (i) => moi(m('join', { uid: 'cho-khoa-hoc-vien-0' + i, text: 'Chờ khóa' }))); await new Promise((r) => setTimeout(r, 300)); const t0 = Date.now(), nhanh = await moi({ action: 'mentor_tk_get', phone: '0900000099', pk: pk('a'), dev: 'maykhac999' }), mat = Date.now() - t0;
+await c.query('commit'); const R5 = await cho; dungLa('hàng chờ Mentor kẹt không làm nghẽn đăng nhập', nhanh.error === 'none' && mat < 1500, JSON.stringify([nhanh, mat])); dungLa('khóa nhả thì 8 người chờ đều vào', R5.every((r) => r.ok), JSON.stringify(R5.find((r) => !r.ok)));
+await q("insert into app_exam_regs (id, owner, exam, status, id_no_enc, data, created_at, updated_at) select 'thihong', owner, exam, status, 'deadbeef.AA.AA.AA', data || '{\"id\":\"thihong\"}', now(), now() from app_exam_regs where id = 'thimahoa'");
+const ds = await moi(th('list', { key: KEY })); dungLa('một hồ sơ không giải mã được: danh sách vẫn mở', ds.ok && ds.list.some((x) => x.id === 'thihong' && x.info.idNo === '' && !x.maLoi) && ds.list.some((x) => x.id === 'thimahoa' && /1$/.test(x.info.idNo)), JSON.stringify(ds.error));
+await moi(th('set', { key: KEY, id: 'thihong', status: 'finding' })); dungLa('sửa hồ sơ đó không làm mất bản mã hóa', (await q("select id_no_enc e from app_exam_regs where id = 'thihong'"))[0].e === 'deadbeef.AA.AA.AA');
+for (let i = 0; i < 11; i++) await moi({ action: 'mentor_tk_get', phone: '0900000077', pk: pk('9'), dev: 'maydoxxxx1', _ip: '1.1.1.1' }); const vao = (ip) => moi({ action: 'mentor_tk_get', phone: '0900000077', pk: pk('f'), dev: 'maymoi' + ip.length + 'yyyy', _ip: ip });
+const v1 = await vao('1.1.1.1'), v2 = await vao('10.2.2.2'); dungLa('dò mật khẩu từ một mạng: chủ tài khoản ở mạng khác vẫn vào', v1.error === 'lock' && v2.ok, JSON.stringify([v1.error, v2.error]));
+
+await c.end();
+console.log(sai.length ? `\n${sai.length} chỗ lệch, ${dung} đúng.` : `\n✓ ${dung} phép so, không lệch.`);
+process.exit(sai.length ? 1 : 0);

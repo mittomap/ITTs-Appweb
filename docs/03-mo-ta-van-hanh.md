@@ -190,7 +190,7 @@ Có 3 nơi chạy, mỗi nơi tự cập nhật khi đẩy `main` của repo tư
 | **Web giới thiệu** https://thetutors.edu.vn/ (Vercel) + bản dự phòng GitHub Pages | `itts-app-web-info`, `.github/workflows/dong-bo-app.yml` | Dựng trang → `kiem-tra.js` (mọi trang, khung xem trước Quản trị web) → đăng Vercel → mở thử tên miền thật (phải trả 200) → đăng Pages | 3 secret `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` trong repo web (README web, mục Triển khai tự động). Chưa có thì chỉ Pages cập nhật |
 | **App học viên + admin cũ** https://mittomap.github.io/ITTs-Appweb/ | `ITTs-Appweb`, `.github/workflows/ci.yml`, việc *Smoke test app* và *Cập nhật GitHub Pages* | `smoke-test.js` trên đúng bản đóng gói đã đẩy (máy tính + điện thoại, file `dist/` có trong git) → qua thì đưa commit sang `claude/project-thread-hwxu91` | Không cần gì |
 | **Nội dung khóa học từ OLMS** (vào app) | `ITTs-Appweb`, `.github/workflows/olms.yml` | Không theo lần đẩy: chạy 4:17 sáng mỗi ngày và nút Run workflow; kiểm đạt mới đẩy `main` + nhánh Pages (docs/06, mục "Nội dung lấy từ OLMS") | Hai ô bí mật `OLMS_USER`, `OLMS_PASS` |
-| **Admin Next.js** (`admin-next/`) | `ITTs-Appweb`, `ci.yml`, việc *Admin Next.js* | Khi `main` có `admin-next/`: `npm ci`, `typecheck`, `build`, `smoke`. **Chưa đưa lên mạng** vì chưa có đăng nhập | Khi có đăng nhập: project Vercel thứ hai (Root Directory `admin-next`, tên miền `admin.thetutors.edu.vn`), secret `VERCEL_ADMIN_PROJECT_ID` (+ `VERCEL_TOKEN`, `VERCEL_ORG_ID`), biến `ADMIN_DEPLOY` = `1` |
+| **Bản Next.js + PostgreSQL** (`next/`) | `itts-appweb`, `ci.yml`, việc *Bản Next.js (PostgreSQL)* | Kiểm kiểu, đối chiếu máy chủ mới với `.gs`, thử nhập từ Sheet, build. Không chặn GitHub Pages. **Chưa đưa lên mạng** | Project Vercel, database, biến môi trường: docs/luong/next-postgres.md mục Đưa lên lần đầu |
 | **Tester thường trực** (23/12/2026) | `ci.yml`, việc *Tester trên bản thật* (sau khi Pages cập nhật) và `tester.yml` (7:00 mỗi sáng, chạy tay được) | `scripts/tester-that.js` mở app, web, máy chủ **đang chạy thật**: đúng bản, máy chủ trả lời kịp, Hỏi Mentor không rơi vào mô phỏng, voucher trường demo, giá và link web sang app. Chỉ đọc, không để lại dữ liệu | Không |
 
 Tester khác bộ kiểm: bộ kiểm dùng máy chủ giả luôn trả lời ngay nên xanh cả khi bản thật hỏng. Lỗi nào người dùng báo mà bộ kiểm không thấy thì thêm một bước vào `tester-that.js`. Luồng hai phía của Hỏi Mentor (cần phòng thử trên máy chủ) và đơn hàng (cần mật khẩu quản trị) chưa có trong tester.
@@ -207,7 +207,7 @@ Ghi chú:
 - Không đưa tay web lên Vercel (`vercel --prod` từ máy cá nhân): bản đó không qua kiểm tra và bị lượt sau đè.
 - Quay lại bản trước: web → Vercel › Deployments › bản cũ › **Promote to Production**; app → `git revert` commit lỗi trên `main` rồi đẩy (CI đưa lại sang Pages).
 - **Tên miền** `thetutors.edu.vn` quản lý ở PA Việt Nam: `@` A `216.150.1.1`, `www` CNAME `cname.vercel-dns.com` (xong 17/12/2026). `www` chuyển hướng 308 **cả trang** về tên chính (luật trong `vercel.json` repo web); chỉ chuyển file CSS, JS mà để trang hiện ở www thì CSP chặn, trang vỡ (lỗi 17/12/2026). Workflow *Kiểm tra tên miền* của repo web soát DNS, trang chủ, CSS, JS mỗi 3 giờ.
-- Việc còn lại để thôi dùng GitHub Pages cho app: đưa app lên Vercel với tên miền `app.thetutors.edu.vn` (cùng cách như admin Next.js), đổi link "Mở app" trong Quản trị web › Cài đặt.
+- Việc còn lại để thôi dùng GitHub Pages cho app: docs/luong/next-postgres.md, mục Đưa lên lần đầu và Chuyển hẳn.
 
 ## 6. Cập nhật nội dung qua admin
 

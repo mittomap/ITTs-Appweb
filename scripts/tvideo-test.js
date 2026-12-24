@@ -12,7 +12,7 @@ let fail = 0; const ok = (c, n, x) => { if (!c) fail++; console.log((c ? 'ok   '
 const LK = 'https://youtu.be/dQw4w9WgXcQ', FIX = '\n;' + require('fs').readFileSync(require('path').join(__dirname, 'fixtures/tvideo-mau.js'), 'utf8');
 (async () => {
   const b = await chromium.launch();
-  const open = async (w, h, real) => { const c = await b.newContext({ viewport: { width: w, height: h } }), p = await c.newPage(), e = []; p.on('pageerror', (x) => e.push(x.message)); await p.route(/script\.google|ytimg|fonts\.g/, (x) => x.abort()); await p.route('**/iframe_api', (r) => (p.__block ? r.abort() : r.fulfill({ contentType: 'text/javascript', body: YT }))); if (!real) await p.route(/\/dist\/.*\.js/, async (r) => { const x = await r.fetch(), t = await x.text(); return r.fulfill({ response: x, body: t.includes('t45s1') ? t + FIX : t }); }); return [p, e, c]; };
+  const open = async (w, h, real) => { const c = await b.newContext({ viewport: { width: w, height: h } }), p = await c.newPage(), e = []; p.on('pageerror', (x) => e.push(x.message)); await p.route(/script\.google|ytimg|fonts\.g/, (x) => x.abort()); await p.route('**/iframe_api', (r) => (p.__block ? r.abort() : r.fulfill({ contentType: 'text/javascript', body: YT }))); if (!real) await p.route(/\/(dist|goi)\/.*\.js/, async (r) => { const x = await r.fetch(), t = await x.text(); return r.fulfill({ response: x, body: t.includes('t45s1') ? t + FIX : t }); }); return [p, e, c]; };
 
   const student = async (w, h) => {
     const [p, errs, c] = await open(w, h), N = w + 'px ';

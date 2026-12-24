@@ -1683,3 +1683,10 @@ Anh: "học APTIS, thì a vào 1 chỗ là xong, chặng chưa tới thì nó th
 - Lời bán phải thật: ghi rõ giọng đọc máy, nội dung theo VSTEP, APTIS. Luyện gõ, Nghe chép không ghi tổng số bài vì kho bài tải sau.
 - Người chỉ học TOEIC không còn thấy gói Chấm, chữa đề thi thử Viết, Nói (`A.comboFit`).
 - Kiểm: smoke-test bài "nút chữ i từng module".
+
+## Bản Next.js + PostgreSQL (24/12/2026)
+
+- Học viên, admin, Mentor dùng như cũ: cùng địa chỉ, cùng màn hình. Khác một chỗ: admin › Xuất bản có nút **Xuất bản**, lên app ngay, kèm các lần xuất bản gần đây và nút dùng lại bản cũ (`xbKhoi` trong `src/admin/admin.js`, chỉ hiện khi có `window.ITTS_MAY_CHU`). Bản GitHub Pages giữ cách tải file.
+- Hai người cùng xuất bản: người sau được báo đã có bản mới hơn, không đè mất.
+- Số giấy tờ ở Đăng ký thi mã hóa trong database. Mật khẩu học viên băm bằng scrypt có muối; tài khoản nhập từ Sheet đăng nhập như cũ.
+- Chi tiết: docs/luong/next-postgres.md.
