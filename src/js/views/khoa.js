@@ -9,6 +9,8 @@
   /* Chặng có danh sách bài để xem (đã có trong tài khoản, chặng cho xem trước, người soạn); còn lại hiện thông tin chặng và lộ trình bài */
   const coBai = (c) => A.courseHasLessons(c) && !!(c.owned || A.viaAlt(c.id) || c.content || soan());
   const stage = (c) => { const r = A.stageRange(c), s = A.speedTx(c); return r ? U('ownStage', { chang: r }) + (s ? ' ' + s : '') : A.courseName(c); };
+  /* Ô trình độ của chặng: ô vuông bo góc, viền chạy theo phần trăm đã học, học xong thì thành dấu tích (vòng tròn là của bài). Dùng ở trang khóa và cột bài màn học */
+  A.oChang = (c, nay) => { const p = A.courseAccess(c.id) !== 'none' ? A.courseProgress(c) : 0, xong = p >= 100; return `<span class="o-ch${nay ? ' nay' : ''}${xong ? ' xong' : ''}" style="--p:${p}" aria-hidden="true"><span>${xong ? icon.check(18) : esc(String(c.target || '').replace(/\+$/, ''))}</span></span>`; };
   /* Các chặng của khóa, từ thấp tới cao. Bản học nhanh (altOf) đứng sau chặng gốc, chỉ hiện khi đã có hoặc đã đủ chương trình. mo: mã chặng vào từ link, luôn có mặt */
   A.examStages = (ex, mo) => {
     const P = A.pathOf(ex), rk = (c) => { const i = P.indexOf(c.altOf || c.id); return (i < 0 ? 99 : i) + (c.altOf ? 0.5 : 0); };
@@ -71,9 +73,9 @@
       return `<div class="kc-b" id="kc-b-${esc(c.id)}">${dang ? '' : `<p class="kc-p">${esc(c.short || '')}</p>${B && on(c) ? A.hzSteps(A.sessionsOf(c.id), A.courseTotalN(c), nx, '', 1) + (A.titles ? A.titles.hint(c.id) : '') : ''}`}
         ${vao || mua || lien ? `<div class="kc-r">${vao}${mua}<span class="kc-l">${lien}</span></div>` : ''}${xem ? chiTiet(c) : baiHoc(c)}</div>`; };
     const nhan = (c, C) => { const ac = A.courseAccess(c.id), h = hoc(); return C && C.id === c.id && !hoi ? ['t-red', U('ownOn')] : !A.courseHasLessons(c) && !A.viaAlt(c.id) ? ['t-gray', U('stageSoon')] : ac === 'on' && A.courseDoneN(c) >= A.courseTotalN(c) ? ['t-grn', U('ckDone')] : h && ac === 'exp' ? ['t-red', U('mapExp')] : h && ac === 'none' ? ['t-gray', 'Chưa mua'] : null; };
-    const hang = (c, C) => { const m = mo === c.id, p = A.courseProgress(c), co = A.courseAccess(c.id) !== 'none', N = nhan(c, C), xong = co && p >= 100;
-      return `<section class="kc-s${m ? ' mo' : ''}${c.altOf ? ' kc-alt' : ''}" data-ckid="${esc(c.id)}"><h3 class="kc-hh"><button type="button" class="kc-h" data-ck="${esc(c.id)}" aria-expanded="${m}" aria-controls="kc-b-${esc(c.id)}">
-        <span class="pring ${xong ? 'passed' : p ? 'doing' : 'new'}" style="--p:${co ? p : 0}"><span>${xong ? icon.check(16) : co ? p + '%' : esc(c.target)}</span></span>
+    const hang = (c, C) => { const m = mo === c.id, nay = !!C && C.id === c.id && !hoi, co = A.courseAccess(c.id) !== 'none', N = nhan(c, C);
+      return `<section class="kc-s${m ? ' mo' : ''}${nay ? ' on' : ''}${c.altOf ? ' kc-alt' : ''}" data-ckid="${esc(c.id)}"><h3 class="kc-hh"><button type="button" class="kc-h" data-ck="${esc(c.id)}" aria-expanded="${m}" aria-controls="kc-b-${esc(c.id)}">
+        ${A.oChang(c, nay)}
         <span class="kc-t"><b>${esc(stage(c))}</b><small>${esc([co ? A.courseDoneTx(c) : A.courseTotalN(c) + ' ' + A.sesW(c), hoc() ? note(c) : c.altOf ? U('ownAlt') : ''].filter(Boolean).join(' · '))}</small></span>
         ${N ? `<span class="tag ${N[0]}">${esc(N[1])}</span>` : ''}<span class="kc-c">${icon.next(18)}</span></button></h3>${m ? than(c, C) : ''}</section>`; };
 

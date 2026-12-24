@@ -657,3 +657,4 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Các phần cùng loại (chặng của một khóa) nằm chung một trang. Mở sẵn phần đang dùng, phần khác còn một dòng có tên và tiến độ, bấm là xem được.
 - Link trỏ tới phần nào thì mở và cuộn tới phần đó, phần khác thu lại. Mở phần khác thì địa chỉ đổi theo để gửi link được.
 - Việc chính ở đầu trang đứng yên, không đổi theo phần đang xem thử.
+- **Cây nhiều cấp phải nhìn ra cấp ngay** (anh, 24/12/2026: "chưa rõ ràng về cấp bậc"): cấp trên chữ to, đậm hơn cấp dưới, không bao giờ ngược lại; cấp dưới thụt vào trong khung của cấp trên; mỗi cấp một dấu riêng (chặng: ô vuông ghi trình độ `A.oChang`, bài: vòng tròn `.pring`, phần: ô số). Hàng nào thu gọn được thì đều có mũi tên, kể cả hàng đang mở. Nền cam nhạt chỉ có nghĩa "đang học", không dùng cho "đang mở". Không dùng vạch màu.

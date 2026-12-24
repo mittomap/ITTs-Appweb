@@ -759,7 +759,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     gtT3mo: 'Khi mua gói tháng',
     tabMine: 'Mục tiêu của tôi',
     goalNewT: 'Tư vấn đạt mục tiêu mới', goalNewBtn: 'Bắt đầu tư vấn', goalAskUp: 'Bạn có muốn học tiếp lên {daura} không?', goalAskEx: 'Bạn có muốn thi thêm {kythi} không?', goalAskAny: 'Bạn có muốn đổi mục tiêu không?', goalAskBtn: 'Xem lộ trình', goalBack: 'Về khóa đang học', goalBackN: 'Về các khóa đang học', /* trang Khóa học: khối tư vấn trên cùng khi đã có khóa (23/12/2026) */
-    ckTitle: 'Khóa {kythi}', ckTab: 'Bài học', ckSum: '{n} chặng, {bai} bài', ckRange: 'Từ {tu} đến {den}', ckLook: 'Bạn mở từng chặng bên dưới để xem trước các bài.', ckDone: 'Đã xong', ckInfo: 'Thông tin chặng', ckBack: 'Về danh sách bài', ckTry: 'Học thử Bài {n}', ckPrev: 'Xem {n} bài trước đó', ckNavAll: 'Xem cả chặng', /* trang khóa: mọi chặng trên một trang (views/khoa.js) */
+    ckTitle: 'Khóa {kythi}', ckAt: 'Đang ở Bài {n}', ckTab: 'Bài học', ckSum: '{n} chặng, {bai} bài', ckRange: 'Từ {tu} đến {den}', ckLook: 'Bạn mở từng chặng bên dưới để xem trước các bài.', ckDone: 'Đã xong', ckInfo: 'Thông tin chặng', ckBack: 'Về danh sách bài', ckTry: 'Học thử Bài {n}', ckPrev: 'Xem {n} bài trước đó', ckNavAll: 'Xem cả chặng', /* trang khóa: mọi chặng trên một trang (views/khoa.js) */
     ownPast: 'Sau mục tiêu {daura}', ownPre: 'Trước mức bắt đầu', /* thẻ mục tiêu: chặng đã có nhưng nằm sau đích đang chọn / trước chặng bắt đầu */
     ownGoal: 'Mục tiêu {kythi} {daura}', ownGoalX: 'Mục tiêu {daura}', ownGoalChg: 'Đổi mục tiêu', ownCur: 'Chặng đang học',
     ownOn: 'Đang học',

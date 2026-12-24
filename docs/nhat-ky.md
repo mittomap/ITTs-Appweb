@@ -2,6 +2,10 @@
 
 Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi tiết ở đâu, còn dở gì. Repo công khai: không ghi mật khẩu, số điện thoại, đường dẫn Quản trị web. Nội dung lấy từ OLMS có nhật ký riêng: `docs/olms-nhat-ky.md`.
 
+## 24/12/2026
+
+- **Cấp bậc khóa, chặng, bài** (anh: "chưa rõ ràng về cấp bậc"): cột bài trong màn học và trang khóa phân cấp bằng cỡ chữ, chỗ thụt và ô trình độ; chặng đang học cũng thu gọn được. docs/10 mục 59, kiểm bằng `khoa-test.js`.
+
 ## 23/12/2026
 
 - **Trang khóa gộp mọi chặng:** mỗi kỳ thi một trang, chặng đang học mở, chặng khác thu gọn, link chặng nào mở đúng chặng đó. Cột bài trong màn học theo cùng cách. docs/02 mục cuối, docs/10 mục 59.

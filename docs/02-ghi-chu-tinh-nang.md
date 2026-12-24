@@ -1644,6 +1644,8 @@ Anh: "học APTIS, thì a vào 1 chỗ là xong, chặng chưa tới thì nó th
 - **Xem trước không đổi quyền học:** `A.courseAccess`, `A.sessionOpen`, gợi ý học bài trước giữ như cũ.
 - **Màn học:** cột bài bên trái có tên khóa, chặng đang học, các chặng khác thu gọn; bấm là xổ danh sách bài. Khách học thử không thấy các chặng khác.
 - Chữ sửa ở admin › Chữ giao diện (`ck...`). Kiểm: `node scripts/khoa-test.js`.
+- **Cấp bậc (24/12/2026):** ô trình độ của chặng (`A.oChang`, viền chạy theo phần trăm, xong thì thành dấu tích) dùng chung ở trang khóa và cột bài màn học. Cột bài: khóa 20px, chặng 16,5px, bài 14,5px thụt 30px; chặng đang học thu gọn được, khi thu gọn ghi thêm "Đang ở Bài n" (`ckAt`, sửa trong admin). Khách học thử và khóa một chặng cũng có hàng chặng. Bản học nhanh lùi vào dưới chặng gốc.
+
 ## Kịp hay chưa kịp: một phép tính cho mọi màn (23/12/2026)
 
 - Trước đây Tư vấn đếm tuần chẵn, Lộ trình đếm ngày, nên cùng một người mà nơi ghi "Chưa kịp", nơi ghi "Vừa kịp". Nay cùng dùng `A.goalStudy` (các ngày học thật tới trước ngày thi), `A.goalWks` (số tuần), `A.goalFit` (kịp, vừa kịp, chưa kịp) ở `goal-calc.js`, web chép theo.
