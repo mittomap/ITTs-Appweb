@@ -140,7 +140,7 @@
     S('mentorcfg', 'mq-text', 'Mới: chữ trên trang Hỏi Mentor', 'Bạn bấm để mở toàn bộ chữ của trang Hỏi Mentor. Mỗi dòng có nhãn cho biết chữ đó hiện ở đâu. Bạn giữ nguyên {n}, {time}, {room} vì app tự điền số, giờ và tên phòng.', 'hi'),
 
     /* Đăng ký thi */
-    S('examregs', 'er-filter', 'Đăng ký theo trạng thái', 'Mục Đang xử lý có mọi đăng ký chưa xong, đăng ký gấp nằm trên cùng. Bạn bấm Mở để xem thông tin và tuần học viên muốn thi.', 'hi'),
+    S('examregs', 'er-filter', 'Đăng ký theo trạng thái', 'Nhập mật khẩu máy chủ xong là thấy danh sách. Mục Đang xử lý có mọi đăng ký chưa xong, đăng ký gấp nằm trên cùng. Bạn bấm Mở để xem thông tin và tuần học viên muốn thi.', 'hi'),
     S('examregs', 'er-links', 'Tra lịch thi', 'Danh bạ đơn vị tổ chức thi có link tới trang lịch của từng nơi. Học viên không thấy danh bạ này.', 'think'),
     S('examreg', 'er-update', 'Cập nhật cho học viên', 'Tìm được lịch thì bạn chọn Chờ học viên chốt lịch, ghi nơi thi, ngày thi, lệ phí. Học viên bấm đồng ý trong app thì bạn đăng ký rồi chuyển sang Đã đăng ký thi.', 'hi'),
 
