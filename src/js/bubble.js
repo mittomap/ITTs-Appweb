@@ -1,5 +1,5 @@
 /* Bong bóng lời bé ở góc phải: kho câu riêng cho từng bé, chọn theo ngữ cảnh.
-   Ưu tiên: sự kiện vừa xảy ra (sai liên tiếp, combo, sắp hết tim, xong buổi, điểm yếu, làm vội, chậm ở một dạng)
+   Ưu tiên: sự kiện vừa xảy ra (sai liên tiếp, combo, xong buổi, điểm yếu, làm vội, chậm ở một dạng)
    → tình trạng (khóa sắp hết hạn, lâu chưa học, streak) → trang đang mở → giờ trong ngày → câu chung.
    Không lặp lại các câu vừa hiện. {n} {t} {c} {d} được thay bằng số liệu thật. */
 (function (A) {
@@ -10,7 +10,6 @@
       slowWrong: ['Dạng “{t}” đang làm bạn vướng nè. Đọc lại giải thích, chưa hiểu thì bấm Hỏi Mentor câu này nha.', 'Cam thấy dạng “{t}” làm hơi lâu mà chưa chắc. Ôn lại lý thuyết của dạng này rồi làm tiếp nha.'],
       slowOk: ['Dạng “{t}” làm đúng rồi mà hơi lâu. Xem mẹo ở trang Tiến độ là nhanh hơn liền.', 'Đúng ngon lành, chỉ là dạng “{t}” còn hơi chậm. Luyện thêm vài câu là quen tay.'],
       wrongStreak: ['Sai 2 câu liền rồi, chậm lại xíu, đọc kỹ đề là ổn liền.', 'Cam cũng sai hoài nè, mình đọc lại giải thích rồi làm tiếp nha.', 'Hít sâu một cái, câu sau Cam cá là bạn làm được.'],
-      lowHeart: ['Còn 1 tim thôi! Câu này làm chắc ăn nha.', 'Tim còn 1, Cam run quá nè. Đọc kỹ từng đáp án nha.', 'Giữ tim cuối giùm Cam với, nhắm kỹ rồi hẵng bấm.'],
       combo: ['Combo x{n}! Tay này là tay vàng rồi.', 'x{n} câu đúng liền! Cam xin chữ ký trước nha.', 'Đúng {n} câu liền, đỉnh thật!'],
       sessionDone: ['Xong bài học rồi! Thưởng một ly trà sữa đi, Cam cho phép.', 'Một bài học nữa xong, bạn đang đi đúng hướng đó.', 'Học xong rồi thì nghỉ xíu, mai mình học tiếp nha.'],
       weak: ['Dạng “{t}” đang hơi đuối nè. Thử Luyện nhanh dạng này 5 phút nha.', 'Cam soi thấy dạng “{t}” hay sai. Luyện riêng vài câu là lên liền.'],
@@ -37,7 +36,6 @@
       slowWrong: ['Dạng “{t}” có vẻ đang khó với bạn. Mình xem lại giải thích nha, chưa hiểu thì bấm Hỏi Mentor câu này nhé.', 'Dạng “{t}” mình ôn lại phần lý thuyết một chút nhé, rồi làm tiếp sẽ dễ hơn.'],
       slowOk: ['Bạn làm dạng “{t}” đúng lắm, chỉ hơi lâu thôi. Xem mẹo ở trang Tiến độ nha.', 'Dạng “{t}” bạn làm chắc rồi, luyện thêm chút là nhanh hơn ngay.'],
       wrongStreak: ['Không sao đâu, sai để nhớ lâu hơn mà. Đào ở đây nè.', 'Mình chậm lại chút nha, đọc giải thích rồi làm tiếp.', 'Sai liên tiếp là dấu hiệu nên nghỉ 1 phút đó, uống nước đã nha.'],
-      lowHeart: ['Còn 1 tim, mình bình tĩnh làm từng câu nha.', 'Đào tin bạn giữ được tim cuối này.', 'Đọc kỹ đề thêm một lần nữa nha, không cần vội.'],
       combo: ['Combo x{n}! Đào tự hào về bạn lắm.', '{n} câu đúng liền, giỏi quá đi!', 'x{n} rồi đó, bạn tiến bộ thấy rõ luôn.'],
       sessionDone: ['Xong một bài rồi, bạn làm tốt lắm.', 'Hôm nay bạn đã cố gắng nhiều rồi, nghỉ ngơi nha.', 'Mỗi bài xong là một bước gần mục tiêu hơn đó.'],
       weak: ['Dạng “{t}” mình luyện thêm chút là ổn ngay, Đào đi cùng bạn.', 'Thử Luyện nhanh dạng “{t}” nha, đọc kỹ mẹo trước khi làm.'],
@@ -64,7 +62,6 @@
       slowWrong: ['Dạng “{t}” làm lâu mà vẫn sai đó. Đọc lại giải thích, không hiểu thì bấm Hỏi Mentor câu này liền.', 'Dạng “{t}” đang yếu đó. Ôn lại lý thuyết rồi làm tiếp, đừng đoán bừa.'],
       slowOk: ['Dạng “{t}” đúng đó, nhưng chậm quá. Xem mẹo ở trang Tiến độ đi.', 'Đúng rồi mà dạng “{t}” còn chậm. Luyện thêm cho nhanh tay.'],
       wrongStreak: ['Sai 2 câu liền rồi đó. Chậm lại, đọc kỹ đề giùm Dâu.', 'Đừng bấm vội nữa. Đọc giải thích xong làm lại là được.', 'Bình tĩnh! Bạn làm được, chỉ là đang hơi vội thôi.'],
-      lowHeart: ['Còn đúng 1 tim. Câu này mà ẩu là Dâu giận thật đó.', 'Tim cuối rồi, tập trung cho Dâu xem nào.', 'Đọc kỹ từng đáp án đi, đừng đoán.'],
       combo: ['Combo x{n}! Được đó, Dâu công nhận.', 'x{n} câu liền? Ờ, giỏi thật đó.', 'Đúng {n} câu liền. Thấy chưa, chịu khó là làm được.'],
       sessionDone: ['Xong bài học rồi. Làm tốt lắm, mai học tiếp đúng giờ nha.', 'Hoàn thành rồi đó. Dâu khen đó, nhớ giữ phong độ.', 'Một bài học nữa xong. Cứ đều vậy là đạt mục tiêu.'],
       weak: ['Dạng “{t}” đang yếu nhất đó. Luyện riêng nó đi, Dâu theo dõi.', 'Dâu thấy hết rồi nha, dạng “{t}” hay sai. Luyện nhanh 5 phút đi.'],
@@ -102,7 +99,7 @@
 
   A.awayDays = () => Math.max(0, (daysIdle() || 0) - 1); /* số ngày trọn không học (học 24, quay lại 27 là nghỉ 25 và 26); hôm nay hoặc hôm qua có học thì 0 */
 
-  /* Báo sự kiện cho bé: kind = wrongStreak | lowHeart | combo | sessionDone | weak | rush | slowWrong | slowOk (nhịp học, pace.js) */
+  /* Báo sự kiện cho bé: kind = wrongStreak | combo | sessionDone | weak | rush | slowWrong | slowOk (nhịp học, pace.js) */
   A.buddyEvent = (kind, data) => {
     A.buddyEventAt = Date.now();
     sessionStorage.setItem(EK, JSON.stringify({ kind, data: data || {}, at: Date.now() }));

@@ -163,7 +163,7 @@
     /* Sau mỗi lần trả lời: chọn tối đa một lời nhắc, đúng lúc, không lặp */
     after(s) {
       if (!s || s.x || s.rd || !A.buddyEvent) return;
-      /* Không đè lên sự kiện bé vừa nói (sai 2 câu liền, còn 1 tim, combo...) */
+      /* Không đè lên sự kiện bé vừa nói (sai 2 câu liền, combo...) */
       if (Date.now() - (A.buddyEventAt || 0) < 3000) return;
       const p = P(), N = p.nudge, t = Date.now();
       if (pace.rushed(s) && t - (N.rush || 0) > RUSH_GAP) {

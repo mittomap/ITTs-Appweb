@@ -84,7 +84,7 @@
   function playPart(S, sid, pi, n, opt) {
     const L = store.lesson(sid), p = S.parts[pi], T = p.pages.length, upto = Math.min(T, n == null ? T : n);
     L.parts = L.parts || {}; L.wrong = L.wrong || {};
-    const ps = L.parts[pi] = { qi: upto >= T ? T : upto, res: {}, hearts: A.rule('hearts'), streak: 0, best: 0, xp: 0, done: upto >= T };
+    const ps = L.parts[pi] = { qi: upto >= T ? T : upto, res: {}, streak: 0, best: 0, xp: 0, done: upto >= T };
     const pace = store.get().pace, slowK = opt.slow || '', eAll = A.pace && A.pace.est ? p.pages.reduce((x, q) => x + A.pace.est.lesson(q), 0) || 1 : 1;
     /* Chọn câu sai: opt.miss câu trong số câu chấm được, xếp theo số giả ngẫu nhiên */
     const cand = []; for (let gi = 0; gi < upto; gi++) if (!SOFT.includes(p.pages[gi].kind) && wrongPick(p.pages[gi]) != null) cand.push(gi);
@@ -99,7 +99,7 @@
         /* Trang toàn câu chọn A, B, C: ghi luôn đáp án đã chọn từng câu, Sổ câu sai hiện "Bạn chọn: ..." như lúc làm thật */
         if (q.kind === 'passage' && q.qs.every((c) => c.kind === 'mc' && typeof c.a === 'number' && (c.opts || []).length > 1)) { const sai = (u.match(/\d+/g) || []).map((x) => x - 1); L.wrong[pi + ':' + gi].x = q.qs.map((c, i) => { const s = A.qt.fresh(c); s.pick = sai.includes(i) ? (c.a + 1) % c.opts.length : c.a; return s; }); }
         if (fixed) ps.res[gi] = true;
-        ps.streak = 0; ps.hearts = Math.max(1, ps.hearts - 1);
+        ps.streak = 0;
       } else if (!soft) { ps.streak++; ps.best = Math.max(ps.best, ps.streak); }
       const g = wrong ? 0 : A.xpRule('right') + (!soft && ps.streak >= 3 ? A.xpRule('combo') : 0);
       ps.xp += g;

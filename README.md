@@ -58,7 +58,7 @@ Kiểm tra: `node scripts/url-test.js` (mở mọi link mới, link cũ, nút qu
 
 Theo handout "Buổi 1 - All about you": mỗi buổi có 5 phần **Vocabulary · Noticing · Grammar · Practice · VSTEP**, cuối buổi có **Đáp án có giải thích** và **Tự đánh giá**. Học viên đi từng trang, **mỗi trang đúng một tương tác**, bấm *Tiếp tục* đến hết bài.
 
-- Thẻ bài tập kiểu trò chơi: thanh tiến độ, combo lửa, 5 tim, linh vật Bé Cam, màn hết tim, màn danh hiệu + XP.
+- Thẻ bài tập kiểu trò chơi: thanh tiến độ, combo lửa, linh vật Bé Cam, màn danh hiệu + XP.
 - Dạng trang: thẻ từ (lật xem nghĩa), lý thuyết + câu kiểm tra, lời thoại có nút nghe, trắc nghiệm, đúng/sai, gõ đáp án, ghép câu, nối cặp, Speaking (đồng hồ, ghi âm nếu trình duyệt cho phép, tự chấm), Writing (đếm từ, tự chấm, bài mẫu).
 - **Mở khóa**: phần sau chỉ mở khi phần trước đúng từ 90% số trang; buổi sau mở khi buổi trước đạt 90%. Mục đang khóa có ổ khóa và làm mờ.
 - Đoạn nghe dùng giọng đọc của trình duyệt (Text-to-Speech) vì bản demo chưa có file audio.
