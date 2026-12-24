@@ -759,7 +759,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     gtT3mo: 'Khi mua gói tháng',
     tabMine: 'Mục tiêu của tôi',
     goalNewT: 'Tư vấn đạt mục tiêu mới', goalNewBtn: 'Bắt đầu tư vấn', goalAskUp: 'Bạn có muốn học tiếp lên {daura} không?', goalAskEx: 'Bạn có muốn thi thêm {kythi} không?', goalAskAny: 'Bạn có muốn đổi mục tiêu không?', goalAskBtn: 'Xem lộ trình', goalBack: 'Về khóa đang học', goalBackN: 'Về các khóa đang học', /* trang Khóa học: khối tư vấn trên cùng khi đã có khóa (23/12/2026) */
-    ckTitle: 'Khóa {kythi}', ckAt: 'Đang ở Bài {n}', ckTab: 'Bài học', ckSum: '{n} chặng, {bai} bài', ckRange: 'Từ {tu} đến {den}', ckLook: 'Bạn mở từng chặng bên dưới để xem trước các bài.', ckDone: 'Đã xong', ckInfo: 'Thông tin chặng', ckBack: 'Về danh sách bài', ckTry: 'Học thử Bài {n}', ckPrev: 'Xem {n} bài trước đó', ckNavAll: 'Xem cả chặng', /* trang khóa: mọi chặng trên một trang (views/khoa.js) */
+    khTitle: 'Khóa học của bạn', khTitle0: 'Khóa bạn đang xem', khGo: 'Xem khóa', khNew: 'Chưa học', khTry: 'Đang học thử', ckTitle: 'Khóa {kythi}', ckAt: 'Đang ở Bài {n}', ckTab: 'Bài học', ckSum: '{n} chặng, {bai} bài', ckRange: 'Từ {tu} đến {den}', ckLook: 'Bạn mở từng chặng bên dưới để xem trước các bài.', ckDone: 'Đã xong', ckInfo: 'Thông tin chặng', ckBack: 'Về danh sách bài', ckTry: 'Học thử Bài {n}', ckPrev: 'Xem {n} bài trước đó', ckNavAll: 'Xem cả chặng', /* trang khóa: mọi chặng trên một trang (views/khoa.js) */
     ownPast: 'Sau mục tiêu {daura}', ownPre: 'Trước mức bắt đầu', /* thẻ mục tiêu: chặng đã có nhưng nằm sau đích đang chọn / trước chặng bắt đầu */
     ownGoal: 'Mục tiêu {kythi} {daura}', ownGoalX: 'Mục tiêu {daura}', ownGoalChg: 'Đổi mục tiêu', ownCur: 'Chặng đang học',
     ownOn: 'Đang học',
@@ -973,7 +973,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
      at: chỗ chỉ vào (mã trong A.TOUR_AT, gắn bằng data-tour-at trên giao diện). Chỗ không có trên màn hình đang dùng thì bước đó tự bỏ qua.
      Trong lời: {be} = tên bé đang chọn, {pct} = mốc mở khóa. */
   /* Trang của tính năng mới: tour trang tự chạy một lần kể cả khi học viên đã bỏ qua tour chính (src/js/tour.js). Bước mới thêm vào trang đã xem thì tự chạy riêng bước mới. */
-  A.TOUR_NEW = ['progress:weak', 'mentor', 'home:home-mentor', 'lesson:ask-mentor', 'mentor:mq-rooms', 'lesson:ask-mentor-self', 'lesson:homework', 'mistakes', 'mentor:mq-dev', 'courses:ctabs', 'courses:goalplan', 'courses:cindex', 'practice:mix', 'home:tutor']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
+  A.TOUR_NEW = ['progress:weak', 'mentor', 'home:home-mentor', 'lesson:ask-mentor', 'mentor:mq-rooms', 'lesson:ask-mentor-self', 'lesson:homework', 'mistakes', 'mentor:mq-dev', 'courses:ctabs', 'courses:kh-list', 'courses:goalplan', 'courses:cindex', 'practice:mix', 'home:tutor']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
   A.TOUR = [
     { page: 'home', at: 'pick', title: 'Chọn một bé học cùng bạn', text: 'Mỗi bé có tính cách và màu riêng. Bạn bấm vào bé để xem thử, sau này muốn đổi lúc nào cũng được.', mood: 'hi', on: true },
     { page: 'home', at: 'resume', title: 'Mình là {be}, bắt đầu nhé!', text: 'Mỗi ngày chỉ cần bấm Học tiếp là vào đúng bài học bạn đang học.', mood: 'ok', on: true },
@@ -985,7 +985,8 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     { page: 'home', at: 'home-mentor', title: 'Hỏi Mentor', text: 'Dòng này cho biết Mentor có đang trực không. Bấm vào để gọi video hoặc nhắn câu hỏi.', mood: 'combo', on: false },
     { page: 'home', at: 'help', title: 'Cần giúp thì bấm đây', text: 'Trang nào cũng có nút này. Bấm vào để xem lại hướng dẫn, mở Sổ tay hoặc liên hệ trung tâm.', mood: 'win', on: true },
 
-    { page: 'courses', at: 'ctabs', title: 'Tư vấn đạt mục tiêu mới', text: 'Muốn học lên mức cao hơn hay thêm kỳ thi khác thì bấm đây. Các khóa bạn đang học nằm ngay bên dưới.', mood: 'think', on: true },
+    { page: 'courses', at: 'ctabs', title: 'Tư vấn đạt mục tiêu mới', text: 'Muốn học lên mức cao hơn hay thêm kỳ thi khác thì bấm đây.', mood: 'think', on: true },
+    { page: 'courses', at: 'kh-list', title: 'Khóa học của bạn', text: 'Bấm một khóa để vào trang của khóa đó, xem đủ các chặng và mọi bài học.', mood: 'happy', on: true },
     { page: 'courses', at: 'goalplan', title: 'Tư vấn đạt mục tiêu', text: 'Trả lời vài câu, app tính số giờ học, số tháng và học phí cho bạn.', mood: 'ok', on: true },
     { page: 'courses', at: 'owned', title: 'Con đường tới mục tiêu', text: 'Mỗi ô là một bài. {be} đứng ở bài nên học tiếp, lá cờ là đầu ra. Bấm ô có dấu + để xem hết các bài.', mood: 'ok', on: true },
     { page: 'courses', at: 'early', title: 'Early bird', text: 'Dải này chỉ hiện khi có ưu đãi. Đồng hồ cho biết còn bao lâu.', mood: 'combo', on: true },

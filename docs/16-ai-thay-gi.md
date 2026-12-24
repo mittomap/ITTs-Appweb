@@ -20,6 +20,7 @@ Anh, 23/12/2026: "thấy gì, ko thấy gì, thêm gì, bỏ gì cũng phải c�
 |---|---|---|---|
 | Nút chính đầu Trang chủ | Chọn lộ trình (đơn đang chờ: học thử) | Gia hạn | Học tiếp |
 | Khối học thử ở Trang chủ | Có | "Bạn vẫn làm được" | Ẩn |
+| Hàng Khóa học của bạn (trang Khóa học) | Chỉ khi đã học thử hoặc đã tư vấn: khóa đó, tiêu đề Khóa bạn đang xem | Có, nhãn Đã hết hạn | Mọi khóa đang có |
 | Lộ trình đến ngày thi (thẻ, mục menu) | Ẩn | Ẩn | Có |
 | Trang `#/lo-trinh` gõ thẳng | Nói cần có khóa, nút Chọn lộ trình | Nút Gia hạn | Lịch từng ngày |
 | Tiến độ, Sổ câu sai trong menu | Có sau khi làm bài đầu tiên | Có | Có |
