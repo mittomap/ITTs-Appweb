@@ -89,8 +89,12 @@ const doi = async (f, ms = 12000) => { const t = Date.now(); let v; while (Date.
   const khoa = async () => { /* 7. mentor.gs: hỏi thử và xem hàng chờ không chờ khóa ghi */
     const may = require('./may-chu-gia')(), uid = 'a'.repeat(32); may.post({ action: 'mentor_admin', key: KEY, live: 'p1', cid: 'x1', by: 'M' }); may.moKhoa(false);
     const g = may.post({ action: 'mentor_ping' }), s = may.post({ action: 'mentor_state', uid }), j = may.post({ action: 'mentor_join', uid, name: 'A', text: 'x' }); ok(g.ok && g.zoom && s.ok && s.live.join() === 'p1' && s.lj.ok, 'Khóa đang bận: ping, xem hàng chờ vẫn trả lời ngay', [g, s]); ok(j.error === 'busy', 'Khóa đang bận: việc phải ghi vẫn chờ khóa', j); };
+  const ma = async () => { /* 9. màn đăng nhập Cổng Mentor vẽ lại lúc máy chủ trả lời: mã vừa điền không được mất (24/12/2026) */
+    const ket = await Promise.all([300, 1200, 1500, 1800, 2100, 2400].map(async (tre) => { const m = await mo(); m.tre = (a) => (a === 'mentor_ping' ? tre : 0); await m.p.goto(O + 'mentor.html'); await m.p.locator('.mp-tokfill').click({ timeout: 20000 });
+      let mat = 0; for (let i = 0; i < 20; i++) { await ngu(100); if (await m.p.locator('#mp-code').inputValue() !== KEY) mat++; } await m.c.close(); return mat; }));
+    ok(!ket.some(Boolean), 'Cổng Mentor: bấm điền mã rồi màn vẽ lại, mã vẫn còn trong ô', ket); };
   const chay = async (f, t) => { try { await f(); } catch (e) { ok(false, t + ': ' + e.message.split('\n')[0]); } };
   await Promise.all([chay(cham, 'cham'), chay(dut, 'dut'), chay(som, 'som')]);
-  await Promise.all([chay(bu, 'bu'), chay(cu, 'cu'), chay(() => thuTu({ width: 1280, height: 900 }, 'may-tinh'), 'may-tinh'), chay(() => thuTu({ width: 390, height: 844 }, 'dien-thoai'), 'dien-thoai'), chay(mcu, 'mcu')]); await chay(khoa, 'khoa'); await chay(chuong, 'chuong');
+  await Promise.all([chay(bu, 'bu'), chay(cu, 'cu'), chay(() => thuTu({ width: 1280, height: 900 }, 'may-tinh'), 'may-tinh'), chay(() => thuTu({ width: 390, height: 844 }, 'dien-thoai'), 'dien-thoai'), chay(mcu, 'mcu')]); await chay(khoa, 'khoa'); await chay(chuong, 'chuong'); await chay(ma, 'ma');
   await b.close(); console.log(hong ? hong + ' lỗi' : 'Đạt hết'); process.exit(hong ? 1 : 0);
 })();

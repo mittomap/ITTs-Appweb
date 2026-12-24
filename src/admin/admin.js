@@ -1992,8 +1992,11 @@
       if (!SEC[id0]) { A.loc.replace(secHref('mhome')); return 0; }
       const mq0 = route === 'mentorq' && !!root.querySelector('.mq-all'); route = id0; mpLoad();
       const y0 = scrollY, fid0 = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.mpq != null;
+      /* Màn đăng nhập vẽ lại (máy chủ vừa trả lời, hẹn giờ chờ chậm...) thì giữ mã đang gõ hoặc vừa bấm điền, và giữ con trỏ */
+      const c0 = root.querySelector('#mp-code'), v0 = c0 ? c0.value : '', cf0 = !!c0 && document.activeElement === c0;
       const html0 = ME ? shell(id0 === 'mhome' ? mpHome() : id0 === 'mentorq' ? mentorQ() : id0 === 'mstud' ? mpStud() : id0 === 'baitap' ? (A.hwAdmin ? A.hwAdmin.page() : '') : mpIssue()) : mpLogin();
       if ((mqSoft || mq0) && id0 === 'mentorq' && A.morph && root.firstChild) mqFlip(() => A.morph(root, html0)); else root.innerHTML = html0;
+      if (c0) { const i = root.querySelector('#mp-code'); if (i && i !== c0) { if (v0) i.value = v0; if (cf0) i.focus(); } }
       document.title = (ME ? (mqMsg() ? 'Tin nhắn hỏi' : SEC[id0].name) + ' · ' : '') + 'Cổng Mentor · The Tutors';
       if (fid0) { const i = root.querySelector('[data-mpq]'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
       return y0;

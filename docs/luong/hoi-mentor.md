@@ -26,6 +26,6 @@ Giá và gói Mentor (`A.MENTOR_UNITS` theo ngày, tuần, tháng; `A.MENTOR` g�
 - **docs/11** (ma trận tình huống hai phía, sửa cùng lần đẩy), docs/07 (đặc tả), docs/08 (nối Zoom), docs/10 mục 12, 24; docs/02 mục 15 đến 15d.
 - Chuông, câu gọi: `mentorq.js` (`tabRing`, `dangVao`, `stopRing`), Cổng Mentor `admin.js` (`mqHush`). Chỉ một tab kêu, bấm Vào phòng là im ở mọi tab, mọi máy.
 - Phía học viên chỉ nói có phòng đang mở hay không, không nói ca trực, giờ trực (anh 24/12/2026).
-- `node scripts/mentor-noi-test.js` (máy chủ chậm, mất mạng, thứ tự khối trên trang, chuông ở nhiều tab và hai máy, ~2 phút).
+- `node scripts/mentor-noi-test.js` (máy chủ chậm, mất mạng, thứ tự khối trên trang, chuông ở nhiều tab và hai máy, mã đăng nhập không mất khi màn vẽ lại, ~2 phút).
 - `node scripts/mentor-e2e.js` (hai phía cùng lúc, khoảng 8 phút; smoke-test tự gọi khi có đổi phần Mentor).
 - Gọi học viên là "bạn", gọi "Mentor", không "Thầy".
