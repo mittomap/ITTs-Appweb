@@ -1313,6 +1313,7 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
   - **Mất mạng:** tải lại trang vẫn mở được app đã từng mở (`sw.js`, docs/03).
 
 - **Đếm theo câu** (`A.partTally`): màn hết phần ghi "Bạn đúng 4/10 câu". "Làm lại 6 câu sai" chỉ hỏi lại đúng những câu còn sai, câu đã đúng giữ nguyên. Bài nói, bài viết tự chấm không tính vào số câu đúng. Danh sách bài học, trang khóa, Tiến độ dùng chung `A.sessionStats`. Dữ liệu mới trong `S.lessons[..].parts[..]`: `qn` (đúng, tổng), `qw` (câu sai), `sf` (tự chấm); bài cũ không có thì suy từ `res`, `pt`.
+- **Câu không chấm điểm (24/12/2026):** đầu phần, màn xong phần, cột bài, tổng kết bài học nói rõ số câu chấm điểm và các câu còn lại là gì (`A.khongCham`, chữ `kc...` trong Chữ trên app; docs/10 mục 60). Admin › Soạn khóa học ghi kèm số câu học viên thấy.
 - **Hết phần:** một nút chính (làm nốt, làm lại câu sai hoặc sang phần sau). Danh hiệu chỉ hiện khi đạt mốc và nhận lần đầu (`S.lsRank`). **Hết bài học:** nút chính Sang Bài kế tiếp, nút phụ Về Trang chủ.
 - **Mini-test, bài kiểm tra** (`A.lessonIsTest`): không trừ tim, không hiện mẹo.
 - **Mẹo:** nằm trong thẻ câu hỏi, ngay dưới hàng nút chuyển trang, gập một dòng (23/12: trước đây nằm trên thẻ nên nút bị đẩy lên xuống). Mẹo chỉ mở sau khi chấm thì hiện dưới phần trả lời. Mẹo có sẵn đáp án của câu đang làm thì ẩn (`A.tipLeaks`), mẹo khác kỹ năng cũng ẩn.
