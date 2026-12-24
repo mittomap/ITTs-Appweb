@@ -2,7 +2,7 @@
 
 > Luồng của repo [app]. Bảng chọn luồng, file dùng chung, quy ước giữa các luồng: `docs/00-so-do-tri-thuc.md`. Đổi file, hàm chính của luồng thì sửa file này cùng lần đẩy.
 
-Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ tay, Đăng ký thi, build, CI. Việc ở đây ảnh hưởng mọi luồng: làm gọn, đẩy sớm.
+Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ tay, build, CI. Việc ở đây ảnh hưởng mọi luồng: làm gọn, đẩy sớm.
 
 ## Bản đồ thư mục
 
@@ -61,14 +61,14 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | Loại học viên, ai thấy khối nào (`A.loaiHV`, `A.hien`, `A.xepKy`; bảng docs/16) | | `loai-hv.js` |
 | Thẻ đơn đang chờ (`A.ordCard`: `hub.js`), bước học tiếp khi chưa mua (`A.planned`: `pages.js`), giờ học mỗi ngày (`A.myHpd`: `plan.js`), điểm dấu phẩy (`A.num1`: `util.js`) | | docs/02 mục cuối |
 | `#/so-tay[/<trang>]` | `guidebook` | `guidebook.js` |
-| `#/dang-ky-thi[/moi\|/<mã>\|/<mã>/sua]` | `examReg*` | `views/examreg.js` |
+| `#/dang-ky-thi[/moi\|/<mã>\|/<mã>/sua]` | `examReg*` | `views/examreg.js`, xem `dang-ky-thi.md` |
 
 ## Dữ liệu
 
 | Dữ liệu | File |
 |---|---|
 | Cài đặt chung: `A.RULES`, `A.DISPLAY`, `A.CONTACT`, `A.CONSULT` (Được tư vấn trước, web cũng dùng), `A.PAYMENT`, `A.HINTS`, `A.MENTOR_ROOM`, `A.COURSE_TITLES`, `A.UI_TEXT`, `A.UI_EDITS`, `A.TOUR` | `settings.js` |
-| Đơn vị, lịch thi `A.EXAM_CENTERS`, `EXAM_SESSIONS` | `examreg.js` |
+| Đơn đăng ký thi `A.EXAM_REG`, danh bạ đơn vị thi `A.EXAM_CENTERS` | `examreg.js` (`dang-ky-thi.md`) |
 | Tour quản trị, Sổ tay | `admin-tour.js`, `guidebook.js`, `guidebook-shots.js` (SINH RA) |
 
 ## Docs và test

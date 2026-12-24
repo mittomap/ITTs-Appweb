@@ -18,6 +18,7 @@
 | Hỏi Mentor, Cổng Mentor | `docs/luong/hoi-mentor.md` |
 | Tài trợ thành viên câu lạc bộ: phần app; quản lý ở repo web `docs/luong/tai-tro.md` | `docs/luong/afi.md` |
 | Tài liệu thầy gửi, bài thầy giao, nộp bài, chấm điểm | `docs/luong/bai-nop.md` |
+| Đăng ký thi: học viên gửi thông tin, tuần muốn thi; trung tâm tìm lịch | `docs/luong/dang-ky-thi.md` |
 | Trợ lý bé (bấm bé để hỏi), Thư viện kiến thức trợ lý | `docs/luong/tro-ly-be.md` |
 | Trang quản trị app | `docs/luong/quan-tri.md` |
 | Khung app, tài khoản, bé, tour, build, CI | `docs/luong/nen-chung.md` |
@@ -37,6 +38,7 @@ node scripts/logic-test.js                               # khi đụng điều h
 node scripts/cuon-test.js                                # khi đụng khối đứng yên (sticky), khung cuộn, hộp thoại dài: 28 màn, 7 cỡ màn hình (~1 phút); smoke-test tự gọi
 node scripts/url-test.js && node scripts/link-test.js     # khi đụng URL / điều hướng (địa chỉ không dấu #: đọc A.loc.hash, không đọc location.hash) (các test khác: docs/03 mục 4)
 node scripts/afi-test.js                                 # khi đụng tài trợ thành viên (afi.*), checkout.js, login.js, mentor.gs (~1 phút, máy chủ web giả)
+node scripts/dang-ky-thi-test.js                         # khi đụng Đăng ký thi (views/examreg.js, admin/examregs.js, thi.gs) (~40 giây, máy chủ giả); smoke-test tự gọi
 node scripts/tieng-test.js                               # khi đụng chỗ chấm từng câu, tiếng báo đúng sai (tieng.js) (~30 giây)
 node scripts/homework-test.js                            # khi đụng tài liệu, bài thầy giao (homework.js, bai.gs, mentor.gs) (~1 phút, máy chủ giả)
 node scripts/assist-test.js && node scripts/assist-ui-test.js && node scripts/assist-nut-test.js   # khi đụng trợ lý bé (assist*.js, hoi.gs) hoặc giá, chặng, Sổ tay mà bé đọc (~2 phút); smoke-test tự gọi

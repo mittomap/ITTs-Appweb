@@ -2,7 +2,7 @@
    - Đăng nhập trên máy lạ: hỏi máy chủ, đúng số và mật khẩu thì dựng tài khoản trên máy này kèm khóa đã mua, tiến độ.
    - Đang học: có thay đổi thì tự lưu lên (vài phút một lần, lúc rời app, ngay sau khi có đơn mới). Mở app thì lấy phần học ở máy kia về.
    - Hai máy cùng đổi: gộp, giữ bài nào làm được nhiều hơn, đơn và khóa của cả hai. Không có mạng thì app chạy như cũ, lần sau lưu bù.
-   Không gửi: hồ sơ đăng ký thi (CCCD, ảnh), phản ánh, bản nháp đang gõ, bản ghi âm. Tài khoản mẫu, khách, trang quản trị không đồng bộ. */
+   Không gửi: đăng ký thi (đã có ở máy chủ riêng, thi.gs, tự tải về), phản ánh, bản nháp đang gõ, bản ghi âm. Tài khoản mẫu, khách, trang quản trị không đồng bộ. */
 (function (A) {
   if (window.ITTS_ADMIN || !A.auth) return;
   const KEYS = /^itts-(app-v1|goal|mq-uid|mq-key|ord-wait|tour-state|mock-[\w-]+)$/, MAX = 260000;

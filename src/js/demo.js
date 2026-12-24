@@ -197,16 +197,13 @@
   /* ---------- Hồ sơ thi, phản ánh (dùng chung với trang quản trị) ---------- */
   function seedShared(S0) {
     const P = S0.profile, exam = A.dayKey(d0(45));
-    const C = (A.EXAM_CENTERS || []).find((c) => c.exam === 'VSTEP' && c.city === 'TP.HCM') || (A.EXAM_CENTERS || [])[0];
-    if (C) {
-      P.examDate = exam;
-      const regs = readL(LS.regs).filter((r) => !r.demo);
-      regs.push({ id: 'erdemo1', demo: 1, at: at(-6, 9, 5), status: 'registered', exam: 'VSTEP', center: C.id, centerName: C.name, session: '', date: exam, test: (C.tests || [''])[0], shift: 'Sáng',
-        info: { fullName: P.fullName, dob: '2001-08-14', gender: 'Nữ', birthPlace: 'TP. Hồ Chí Minh', nationality: 'Việt Nam', idType: 'CCCD', idNo: '079301001234', idIssue: '2021-05-20', idPlace: 'Cục Cảnh sát QLHC về TTXH', idExpiry: '2041-08-14', phone: P.phone, email: P.email, org: 'Trường ĐH Kinh tế TP.HCM', purpose: (A.REG_PURPOSES || ['Chuẩn đầu ra tốt nghiệp'])[0], pickup: 'self' },
-        photo: '', idFront: '', idBack: '', msg: 'Đã nộp hồ sơ và lệ phí cho đơn vị tổ chức. Số báo danh sẽ có khoảng 1 tuần trước ngày thi.', sbd: '', room: '', score: '', level: '', paid: true,
-        hist: [{ s: 'received', at: at(-6, 9, 5), note: 'Học viên gửi hồ sơ' }, { s: 'registering', at: at(-4, 14, 20), note: 'Trung tâm cập nhật' }, { s: 'registered', at: at(-1, 16, 45), note: 'Trung tâm cập nhật' }] });
-      writeL(LS.regs, regs);
-    }
+    P.examDate = exam;
+    const regs = readL(LS.regs).filter((r) => !r.demo), t1 = at(-6, 9, 5), t3 = at(-1, 16, 45);
+    regs.push({ id: 'erdemo1', demo: 1, at: t1, upd: t3, status: 'registered', exam: 'VSTEP', test: '', level: 'B1', month: exam.slice(0, 7), weeks: [Math.min(4, Math.ceil(+exam.slice(8) / 7))], city: 'TP.HCM', need: '', note: '',
+      info: { fullName: P.fullName, dob: '2001-08-14', gender: 'Nữ', birthPlace: 'TP.HCM', ethnic: 'Kinh', nationality: 'Việt Nam', idType: 'CCCD', idNo: '079301001234', idIssue: '2021-05-20', idPlace: 'Cục Cảnh sát QLHC về TTXH', idExpiry: '2041-08-14', phone: P.phone, email: P.email, address: '12 Nguyễn Trãi, TP.HCM', org: 'Trường ĐH Kinh tế TP.HCM', studentId: '', purpose: (A.REG_PURPOSES || ['Chuẩn đầu ra tốt nghiệp'])[0], specialNote: '' },
+      place: 'Trường ĐH Sư phạm TP.HCM', date: exam, time: '7:30', fee: '', sbd: '', score: '', by: '', msg: 'Số báo danh sẽ có khoảng 1 tuần trước ngày thi.',
+      hist: [{ s: 'received', at: t1, note: 'Học viên gửi thông tin' }, { s: 'finding', at: at(-4, 14, 20), note: '' }, { s: 'agree', at: at(-3, 10, 15), note: '' }, { s: 'registered', at: t3, note: '' }] });
+    writeL(LS.regs, regs);
     const SS = A.sessionsOf(A.MAIN_COURSE), s2 = SS[1] || SS[0], g2 = s2 && s2.parts[0] && (s2.parts[0].pages || []).length > 1 ? 1 : 0; /* phản ánh mẫu phải trỏ vào hoạt động có thật */
     const reps = readL(LS.reports).filter((r) => !r.demo);
     if (s2 && s2.parts[0]) {
