@@ -55,7 +55,7 @@
         'Ngày nào bạn làm bài thì ngày đó được tính vào chuỗi. Muốn xem lịch học, bạn bấm ngọn lửa ở thanh trên cùng.', [
           I('Chuỗi hiện tại', 'Số ngày học liền nhau tính tới hôm nay, kèm chuỗi dài nhất và số ngày đã học trong tháng.', 'text:hiện tại'),
           I('Lịch tháng', 'Những ngày bạn có học được tô màu. Bấm mũi tên để xem tháng trước.', 'css:.dlg-streak table, .dlg-streak [class*=cal]'),
-          I('Bảo vệ chuỗi', 'Nếu bạn lỡ một ngày, app tự dùng một lượt giữ chuỗi để chuỗi không về 0. Học 7 ngày liền, bạn được thêm một lượt, giữ nhiều nhất 3 lượt.', 'text:Bảo vệ chuỗi'),
+          I('Lượt giữ chuỗi', 'Nếu bạn lỡ một ngày, app tự dùng một lượt giữ chuỗi để chuỗi không về 0. Học 7 ngày liền, bạn được thêm một lượt, giữ nhiều nhất 3 lượt.', 'css:.stk-shield'),
           I('Chia sẻ', 'Tạo ảnh chuỗi ngày để khoe với bạn bè.', 'text:Chia sẻ')
         ], 'Một ngày được tính là có học khi bạn làm xong ít nhất một câu, đúng hay sai đều tính. Cách nhanh nhất là làm Luyện nhanh 5 phút.', '#/'),
       P(H, 'Bắt đầu', 'tren-dien-thoai', 'Dùng app trên điện thoại',

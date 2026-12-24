@@ -240,7 +240,7 @@
     if (O.includes('VSTEP')) try { seedShared(S0); } catch (e) { console.warn('Dữ liệu mẫu: hồ sơ thi, phản ánh', e); }
     if (!S0.profile.examDate) S0.profile.examDate = key(45); /* chỉ APTIS, TOEIC: vẫn có ngày thi để thấy Việc hôm nay, đếm ngược (đăng ký thi mẫu là VSTEP) */
     S0.activity = {}; days.concat(0).forEach((n) => { S0.activity[key(n)] = 1; }); /* các ngày đã học */
-    S0.streakShield = A.rule('streakShields');
+    S0.streakShield = A.rule('streakShields'); S0.shieldAt = key(0); /* chuỗi dựng sẵn không tự sinh thêm lượt */
     moc();
     store.save();
   }

@@ -56,7 +56,7 @@
         const mins = a2 ? T.secs.reduce((t, x) => t + (x.mins || 0), 0) : 0;
         const lk = !A.guestCan('m', T.id) && !A.testDone('m', T.id); /* đề đã làm vẫn mở lại được */
         const tx = A.uiTx;
-        return A.testCard({
+        return A.testCard({ id: T.id,
           cls: 'mock-card' + (lk ? ' g-locked' : ''), attr: ' data-tour-at="mock-card"' + (lk ? A.guestLockAttr('more', ex) : ''),
           ico: `<span class="ico mk-no">${icon.timer(18)}</span>`,
           kind: A.testKinds((a2 ? T.secs : SECS).map((x) => x.k)),
@@ -224,7 +224,7 @@
     function finish() {
       D.at = new Date().toISOString(); D.rev = 'L';
       store.addTest({ id: T.id, title: 'Thi thử · ' + T.title + ' (Nghe + Đọc)', skill: 'mock', att: D.at, score10: half((scoreL() + scoreR()) / 2), ...((Object.keys(D.pL).length + Object.keys(D.pR).length) * 2 < LI.length + RI.length ? { phan: 1 } : {}), flags: A.clk.sum(D.clk) }); /* phan: chưa làm tới nửa đề, cùng luật với đề luyện */
-      store.markDay();
+      if (Object.keys(D.pL).length + Object.keys(D.pR).length) store.markDay(); /* nộp trắng không giữ chuỗi */
       /* Sổ câu sai của Thi thử: ghi từng câu Nghe, Đọc đã làm; câu để trống không vào sổ (cùng luật với buổi học, đề luyện) */
       if (A.wbook) {
         const base = { src: T.id, src_t: T.title, src_o: A.MOCKS.indexOf(T) };

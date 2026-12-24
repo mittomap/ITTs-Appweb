@@ -33,7 +33,7 @@
           const m = A.skMeta(t.skill), b = best(t.id), lk = !A.guestCan('p', t.id) && !A.testDone('p', t.id), mx = t.skill === 'mixed' ? A.mixState(t) : null, dr = lk ? null : dft(t), on = !!(mx ? mx.on : dr), fin = !!(mx && mx.tot && mx.n >= mx.tot), tx = A.uiTx;
           const sk = mx ? [...new Set((t.blocks || []).map((x) => x.skill))] : [];
           const timer = mx || (A.auth && A.auth.guest) ? '' : `<label class="tc-timer" data-tour-at="timer" title="Tích để tính giờ ${t.mins} phút, nộp bài mới xem đáp án"><input type="checkbox" data-timer="${t.id}" ${tOn(t.id) ? 'checked' : ''}><span>Bấm giờ</span></label>`;
-          return A.testCard({
+          return A.testCard({ id: t.id,
             cls: lk ? 'g-locked' : '', attr: lk ? A.guestLockAttr('more', ex) : '',
             ico: `<span class="ico" style="background:${m.tint};color:${m.color}">${icon[m.icon](18)}</span>`,
             kind: mx ? A.testKinds(sk) : m.name,
@@ -213,7 +213,7 @@
     function submit(auto) {
       stop(); done = true; if (host) saveDraft(); else DS.removeItem(DK);
       if (T.qs) { const { r: right, n: total } = pts(), s10 = Math.round(right / (total || 1) * 20) / 2, trang = !T.qs.some((q, i) => ans(q, i) || (isT(q) && picks[i] && A.qt.filled(q, picks[i]))); /* nộp mà chưa làm câu nào: không có điểm, không kéo điểm trung bình xuống */ T.qs.forEach((q, i) => { if (!ans(q, i) && !(isT(q) && picks[i] && A.qt.filled(q, picks[i]))) return; /* câu chưa làm không vào Sổ câu sai */ if (!pm || (!chk[i] && ans(q, i))) A.recordQ(T, i, ok(q, i), picks[i]); }); /* không bấm giờ: câu đã ghi lúc bấm Kiểm tra; quên bấm thì ghi lúc nộp */ if (!host) A.weakNudge(); if (host) host.done(); else store.addTest({ id: T.id, title: T.title + (pm ? '' : ' (có bấm giờ)'), skill: T.skill, ...(trang ? { trang: 1 } : { score10: s10 }), ...(!trang && T.qs.filter((q, i) => ans(q, i) || (isT(q) && picks[i] && A.qt.filled(q, picks[i]))).length * 2 < T.qs.length ? { phan: 1 } : {}) /* làm chưa tới nửa đề: ghi lịch sử, không tính vào điểm trung bình */, r: right, n: total, flags: A.clk.sum([clk]) }); if (!trang) store.markDay(); }
-      else { if (host) host.done(); else store.addTest({ id: T.id, title: T.title, skill: T.skill, words: A.words(text), flags: A.clk.sum([clk]) }); store.markDay(); }
+      else { if (host) host.done(); else store.addTest({ id: T.id, title: T.title, skill: T.skill, words: A.words(text), flags: A.clk.sum([clk]) }); if (A.words(text)) store.markDay(); }
       if (!host && T.skill !== 'speaking') { saveLast(T, { pm: pm ? 1 : 0, left, clk, picks, text, checks, tmr }); store.save(); }
       if (auto) A.toast('Hết giờ, bài đã được nộp.');
       draw(); window.scrollTo({ top: 0, behavior: 'smooth' });

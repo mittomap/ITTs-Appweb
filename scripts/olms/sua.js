@@ -198,7 +198,7 @@ module.exports = (R, log) => {
       const toW = (q, lead) => ({ kind: 'write', instr: 'Viết câu trả lời rồi so với bài mẫu.', prompt: [lead, q.p].filter(Boolean).join('\n'), min: 4, checks: ['Đủ ý, đúng ngữ pháp', 'Đã đọc lại chính tả'], sample: q.a + (q.ex ? '\n' + q.ex : '') });
       if (g.kind === 'open' && free(g)) return [toW(g, g.instr)];
       if (g.qs && isSet(g) && !g.audio && g.qs.some(free)) { const F = g.qs.filter(free), K = g.qs.filter((q) => !free(q)); return (K.length ? [{ ...g, qs: K }] : []).concat(F.map((q) => toW(q, g.p))); }
-      if (g.kind === 'ar' && viet(g.s)) return [{ kind: 'speak', instr: 'Nói to, rồi tự chấm theo tiêu chí.', q: [g.p, g.s].filter(Boolean).join('\n'), lim: 60, ...(g.audio ? { audio: g.audio } : {}), checks: ['Nói rõ, đủ âm cuối', 'Đã nghe lại bản ghi âm'], sample: '' }];
+      if (g.kind === 'ar' && viet(g.s)) return [{ kind: 'speak', instr: 'Nói to, rồi tự chấm theo tiêu chí.', q: [g.p, g.s].filter(Boolean).join('\n'), lim: 60, ...(g.audio ? { audio: g.audio } : {}), checks: (g.checks || []).length ? g.checks : ['Nói rõ, đủ âm cuối', 'Đã nghe lại bản ghi âm'], sample: '' }];
       return [g];
     });
   });
@@ -284,7 +284,7 @@ module.exports = (R, log) => {
   /* Tên gọi theo app: nút trong bài ghi "lời thoại"; app không có đồng hồ đếm nên không dặn "đặt đồng hồ". Chạy sau cùng để khóa lời giải ở trên không đổi */
   Object.keys(R).forEach((c) => walk(R[c], (x) => x.replace(/(mở|đọc|từ|với|xem) transcript/gi, '$1 lời thoại').replace(/🎧 Transcript/g, '🎧 Lời thoại').replace(/(Đặt đồng hồ|Bấm giờ) (?=\d+ phút)/g, 'Làm trong ').replace(/(đặt đồng hồ|bấm giờ) (?=\d+ phút)/g, 'làm trong ').replace(/🕘 Bấm giờ: Reading = /g, '🕘 Thời gian: Reading = ')));
   /* Câu còn mơ hồ, đáp án lộ, tiếng Anh chưa tự nhiên (người chấm nội dung 23/12): [khóa/buổi, chữ cũ, chữ mới], đổi đúng chuỗi trong buổi đó */
-  SUA_CHU.forEach(([k, a, b]) => { const [c, n] = k.split('/'), s = (R[c] || []).find((x) => String(x.no) === n); let co = 0; if (s) walk(s.parts, (x) => { if (!x.includes(a)) return x; co++; return x.split(a).join(b); }); if (!co) log('sửa chữ không còn khớp', k + ': ' + a.slice(0, 50)); });
+  SUA_CHU.forEach(([k, a, b, thay]) => { const [c, n] = k.split('/'), s = (R[c] || []).find((x) => String(x.no) === n); let co = 0; if (s) walk(s.parts, (x) => { if (!x.includes(a)) return x; co++; return x.split(a).join(b); }); if (co && thay) s._thay = 1; if (!co) log('sửa chữ không còn khớp', k + ': ' + a.slice(0, 50)); });
   Object.keys(R).forEach((c) => R[c].forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => (g.qs || [g]).forEach((q) => { const d = SUA_DE.find(([k, x]) => k === c + '/' + s.no && [q.p, ...(q.opts || [])].includes(x)); if (d) Object.assign(q, d[2]); const w = NHAN_THEM.find(([k, x]) => k === c + '/' + s.no && (q.s || '').includes(x)); if (w && q.blanks) q.blanks[0][1] = [...new Set([...q.blanks[0][1], ...w[2]])]; if (c === 'vstep-b1' && String(s.no) === '5' && q.opts) { if (q.opts[0] === 'fly' && q.opts[1] === 'are flying') q.opts[0] = 'flown'; if (q.p === 'Chọn câu đúng.' && /hiện tại tiếp diễn|lịch tối nay/.test(q.ex || '') && !/be going to/.test(q.ex)) q.p = 'Chọn câu hợp với việc đã hẹn trước.'; } })))));
   /* "Câu 1: …", "Câu 2: …" trùng đúng số thứ tự app tự đánh thì bỏ, không để hiện "1. Câu 1: …" */
   Object.keys(R).forEach((c) => R[c].forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => {
@@ -348,7 +348,15 @@ const SUA_DE = [
 ];
 /* trang không ghi lời dặn nhưng câu hỏi nằm trong đoạn nghe liền trước: khóa/buổi/phần/trang (đếm từ 0) */
 const NGHE_TIEP = ['vstep-b1/4/practice2/2', 'vstep-b1/5/listening/1', 'vstep-b1/7/listening/1', 'aptis-b1/1/practice7/1', 'aptis-b1/2/practice7/1'];
+/* Số 1 ở cuối dòng: app thay tranh OLMS chưa có bằng hình khác, bài đó mang nhãn Demo tới khi OLMS có tranh (dòng không còn khớp) */
 const SUA_CHU = [
+  /* OLMS nhắc "tranh", "biển" mà không kèm hình: thêm hình ngay cạnh số để làm được câu */
+  ['aptis-a2/3', 'Tranh 2 {{1}} · Tranh 3 {{2}} · Tranh 4 {{3}} · Tranh 5 {{4}} · Tranh 6 {{5}} · Tranh 7 {{6}} · Tranh 8 {{7}} · Tranh 9 {{8}} · Tranh 10 {{9}} · Tranh 11 {{10}} · Tranh 12 {{11}}', '2. 😄 {{1}} · 3. 😠 {{2}} · 4. 🥶 {{3}} · 5. 🍴 {{4}} · 6. 😟 {{5}} · 7. 😢 {{6}} · 8. 🥵 {{7}} · 9. 😱 {{8}} · 10. 🥤 {{9}} · 11. 🥱 {{10}} · 12. 😣 {{11}}', 1],
+  ['aptis-a2/3', 'Nối từ với tranh 1–12. Ví dụ mẫu: tranh 1 → tired.', 'Chọn từ đúng với mỗi hình. Ví dụ mẫu: 1. 😴 → tired.'],
+  ['aptis-a2/3', '2. {{1}} {{2}}\n3. {{3}} {{4}}\n4. a {{5}} {{6}}\n5. the {{7}} {{8}}\n6. {{9}} {{10}}', '2. 🍜 {{1}} {{2}}\n3. 🍵 {{3}} {{4}}\n4. 👗 (áo dài) a {{5}} {{6}}\n5. 🏘️ (phố cổ Hội An) the {{7}} {{8}}\n6. ☕ {{9}} {{10}}', 1],
+  ['aptis-a2/3', 'để gọi tên mỗi tranh. Ví dụ mẫu: 1 → a red flag.', 'để gọi tên mỗi hình, mỗi từ dùng một lần. Ví dụ mẫu: 1. 🚩 → a red flag.'],
+  ['aptis-a2/3', 'Biển 2 {{1}} · Biển 3 {{2}} · Biển 4 {{3}} · Biển 5 {{4}} · Biển 6 {{5}} · Biển 7 {{6}} · Biển 8 {{7}} · Biển 9 {{8}}', '2. 🚭 {{1}}\n3. 📵 {{2}}\n4. 🚫🏊 {{3}}\n5. 🚫🅿️ {{4}}\n6. ⚠️ {{5}}\n7. 🚶🟢 {{6}}\n8. 🚫🍔 {{7}}\n9. 🚫📷 {{8}}', 1],
+  ['aptis-a2/3', 'Ví dụ mẫu: 1 → Turn right.', 'Ví dụ mẫu: 1. ➡️ → Turn right.'],
   ['aptis-b2/4', 'Nghe lần 3 và trả lời câu hỏi', 'Nghe lại và trả lời câu hỏi'],
   ['vstep-a2/11', 'Câu hỏi cần trợ động từ (QuASI).', 'Câu hỏi cần trợ động từ: từ để hỏi + do / does + chủ ngữ + động từ.'],
   ['vstep-a2/13', 'Câu hỏi cần did (QuASI).', 'Câu hỏi cần did: từ để hỏi + did + chủ ngữ + động từ nguyên mẫu.'],

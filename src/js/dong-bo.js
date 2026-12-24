@@ -49,7 +49,7 @@
       r.tests = uni(a.tests, b.tests, (x) => (x && x.date) + '|' + (x && x.id)).sort((x, y) => (String(x.date) < String(y.date) ? 1 : -1)).slice(0, 50);
       r.activity = {}; Object.keys(Object.assign({}, a.activity, b.activity)).forEach((d) => { r.activity[d] = Math.max(+(a.activity || {})[d] || 0, +(b.activity || {})[d] || 0); });
     }
-    delete r.xp; /* bản lưu trước 24/12/2026 còn điểm kinh nghiệm */
+    delete r.xp; if (r.profile) delete r.profile.dailyGoal; /* bản lưu trước 24/12/2026 còn điểm kinh nghiệm */
     if (a.account || b.account) r.account = Object.assign({}, r.account, { items: items((a.account || {}).items, (b.account || {}).items, ((g || {}).account || {}).items) });
     /* Ngày Mentor trung tâm cấp: có ở một máy là giữ, vì mã đã đánh dấu nhận rồi thì không cấp lại */
     if (r.mentor && r.caps) { const B = r.mentor.buys || [], co = new Set(B.map((x) => x.cap).filter(Boolean)); r.mentor = Object.assign({}, r.mentor, { buys: B.concat([].concat((a.mentor || {}).buys || [], (b.mentor || {}).buys || []).filter((x) => x && x.cap && !co.has(x.cap) && co.add(x.cap))) }); }

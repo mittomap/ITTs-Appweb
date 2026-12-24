@@ -86,7 +86,7 @@
     const hang = (c, C) => { const m = mo === c.id, nay = !!C && C.id === c.id && !hoi, co = A.courseAccess(c.id) !== 'none', N = nhan(c, C);
       return `<section class="kc-s${m ? ' mo' : ''}${nay ? ' on' : ''}${c.altOf ? ' kc-alt' : ''}" data-ckid="${esc(c.id)}"><h3 class="kc-hh"><button type="button" class="kc-h" data-ck="${esc(c.id)}" aria-expanded="${m}" aria-controls="kc-b-${esc(c.id)}">
         ${A.oChang(c, nay)}
-        <span class="kc-t"><b>${esc(stage(c))}</b><small>${esc([co ? A.courseDoneTx(c) : A.courseTotalN(c) + ' ' + A.sesW(c), hoc() ? note(c) : c.altOf ? U('ownAlt') : ''].filter(Boolean).join(' · '))}</small></span>
+        <span class="kc-t"><b>${esc(stage(c))}${A.nguonChang ? ' ' + A.nguonChang(c) : ''}</b><small>${esc([co ? A.courseDoneTx(c) : A.courseTotalN(c) + ' ' + A.sesW(c), hoc() ? note(c) : c.altOf ? U('ownAlt') : ''].filter(Boolean).join(' · '))}</small></span>
         ${N ? `<span class="tag ${N[0]}">${esc(N[1])}</span>` : ''}<span class="kc-c">${icon.next(18)}</span></button></h3>${m ? than(c, C) : ''}</section>`; };
 
     const cauTruc = () => `<div class="card"><div class="table-wrap"><table class="format"><thead><tr><th>Kỹ năng</th><th>Thời gian</th><th>Số phần / câu</th><th>Nội dung</th></tr></thead><tbody>${FM.map((f) => { const m = A.skMeta(f.skill); return `<tr><td><span class="row" style="justify-content:flex-start;gap:8px;flex-wrap:nowrap"><span class="ico" style="width:32px;height:32px;border-radius:9px;background:${m.tint};color:${m.color}">${icon[m.icon](16)}</span><b>${m.name}</b></span></td><td data-l="Thời gian">${f.time}</td><td data-l="Số phần / câu">${f.parts}</td><td data-l="Nội dung">${esc(f.what)}</td></tr>`; }).join('')}</tbody></table></div>

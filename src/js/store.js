@@ -10,7 +10,7 @@
     lastLesson: null
   });
   const KEEP = ['mig2', 'profile', 'course', 'account', 'ownedCourses', 'orders', 'cart', 'buyer', 'mentor', 'mentorFree', 'modules', 'giftMods', 'gradePacks', 'afi', 'afiGo', 'afiAt', 'gExam', 'goals', 'sets', 'buddy', 'buddyNames', 'upsellSeen', 'intro', 'hw', 'hwSeen', 'afiPick', 'streakShield', 'shieldDays', 'shieldAt'];
-  const load = () => { let n; try { n = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* dữ liệu hỏng: giữ lại một bản để cứu, không để lần lưu sau đè mất */ try { const v = localStorage.getItem(KEY), bk = (A.auth ? A.auth.key(KEY) : KEY) + '-hong'; if (v && !localStorage.getItem(bk)) localStorage.setItem(bk, v); } catch (x) { /* bỏ qua */ } return null; } n.profile = Object.assign(blank().profile, n.profile || {}); delete n.xp; /* điểm kinh nghiệm đã bỏ (anh, 24/12/2026) */ return n; };
+  const load = () => { let n; try { n = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* dữ liệu hỏng: giữ lại một bản để cứu, không để lần lưu sau đè mất */ try { const v = localStorage.getItem(KEY), bk = (A.auth ? A.auth.key(KEY) : KEY) + '-hong'; if (v && !localStorage.getItem(bk)) localStorage.setItem(bk, v); } catch (x) { /* bỏ qua */ } return null; } n.profile = Object.assign(blank().profile, n.profile || {}); delete n.xp; delete n.profile.dailyGoal; /* điểm kinh nghiệm đã bỏ (anh, 24/12/2026) */ return n; };
   let S = load() || blank();
   if (!S.mig2) { S.unlockAll = false; S.mig2 = 1; delete S.mig1; } /* mặc định khóa: học theo thứ tự 90% */
 

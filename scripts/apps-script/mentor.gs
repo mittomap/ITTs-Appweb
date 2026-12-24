@@ -222,7 +222,7 @@ function mqTick(S, C, ch) {
   S.list.forEach(function (e) {
     if (e.status === 'call' && now - (+e.zSeen || 0) < 10000) e.callAt = now; /* Mentor đang thấy học viên trong Zoom (yêu cầu vào phòng còn trên đường): không tính là lỡ gọi */
     if (e.status === 'call' && now - e.callAt >= callMs) {
-      if (e.calls >= maxCalls) { e.status = 'skip'; e.endAt = now; e.endWhy = 'nocall'; } else { e.calls += 1; e.callAt = now; }
+      if (e.calls >= maxCalls) { e.status = 'skip'; e.endAt = now; e.endWhy = 'nocall'; } else { e.calls += 1; e.callAt = now; e.ackAt = 0; }
       ch[e.id] = e;
     }
     /* Thầy rời phòng quá MQ_BACK_MS (mất mạng lâu, kết thúc ca, quản trị kết thúc phòng): học viên đang được mời hoặc đang trong phòng
@@ -316,7 +316,7 @@ function mqCallNext(S, C, roomId, ch) {
   if (S.list.some(function (e) { return e.room === roomId && (e.status === 'in' || e.status === 'call'); })) return null;
   var w = S.list.filter(function (e) { return e.status === 'wait' && mqFits(C, e, roomId, now); }).sort(function (a, b) { return a.at - b.at; })[0];
   if (!w) return null;
-  w.status = 'call'; w.room = roomId; w.calls = (w.calls || 0) + 1; w.callAt = Date.now(); ch[w.id] = w;
+  w.status = 'call'; w.room = roomId; w.calls = (w.calls || 0) + 1; w.callAt = Date.now(); w.ackAt = 0; ch[w.id] = w;
   return w;
 }
 
@@ -581,7 +581,7 @@ function mqHandle(p) {
     var w = find(S.list, p.id);
     if (!mqRoomOpen(C, String(p.room || ''), now) || !(who.admin || (S.live[p.room] || {}).tid === tid)) res = { ok: false, error: 'Phòng này không do bạn trực.' };
     else if (!mqZkOn(String(p.room || ''), now)) res = { ok: false, error: 'Phòng chưa mở xong nên chưa mời được. Bạn mở phòng rồi mời lại nhé.' };
-    else if (w && w.status === 'wait' && !S.list.some(function (e) { return e.room === p.room && (e.status === 'in' || e.status === 'call'); })) { w.status = 'call'; w.room = p.room; w.calls = (w.calls || 0) + 1; w.callAt = now; ch[w.id] = w; }
+    else if (w && w.status === 'wait' && !S.list.some(function (e) { return e.room === p.room && (e.status === 'in' || e.status === 'call'); })) { w.status = 'call'; w.room = p.room; w.calls = (w.calls || 0) + 1; w.callAt = now; w.ackAt = 0; ch[w.id] = w; }
   } else if (act === 'remove') {
     var r0 = find(S.list, p.id); if (r0 && (r0.status === 'wait' || r0.status === 'call')) { r0.status = 'skip'; r0.endAt = now; r0.endWhy = 'mentor'; ch[r0.id] = r0; }
   } else if (act === 'finish') {

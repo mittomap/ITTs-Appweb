@@ -42,6 +42,8 @@
   const BGOC = window.ITTS_ADMIN ? A.CONTENT_DEFAULTS : { VSTEP_SESSIONS: A.VSTEP_SESSIONS, COURSE_SESSIONS: Object.assign({}, A.COURSE_SESSIONS) };
   const goiL = (L, B) => { if (!isA(L) || !isA(B)) return L; const M = {}; B.forEach((s) => { M[s.id] = JSON.stringify(s); }); const r = L.map((s) => (isO(s) && M[s.id] && M[s.id] === JSON.stringify(s) ? { _g: s.id } : s)); return r.length === B.length && r.every((s, i) => s._g && s._g === B[i].id) ? '=' : r; };
   const moL = (L, B) => { if (L === '=') return B; if (!isA(L) || !L.some((s) => isO(s) && s._g)) return L; const r = L.map((s) => (isO(s) && s._g ? (B || []).find((b) => b.id === s._g) : s)).filter(Boolean); if (B && B.__stub) { Object.defineProperty(r, '__stub', { value: true }); Object.defineProperty(r, '__goi', { value: L }); } return r; };
+  /* Buổi này đã sửa trong admin (bản xuất bản hoặc bản nháp) so với nội dung gốc: nhãn OLMS / Demo (nguon.js) dựa vào đây */
+  A.baiSuaTay = (cid, s) => { const G = BGOC || {}, B = cid === (A.MAIN_COURSE || 'vstep-b1') ? G.VSTEP_SESSIONS : (G.COURSE_SESSIONS || {})[cid], g = (B || []).find((b) => b.id === s.id); return g !== s && (!g || JSON.stringify(g) !== JSON.stringify(s)); };
   const quaBuoi = (f) => (d) => { if (!isO(d)) return d; const o = Object.assign({}, d), G = BGOC || {};
     if ('VSTEP_SESSIONS' in o) o.VSTEP_SESSIONS = f(o.VSTEP_SESSIONS, G.VSTEP_SESSIONS);
     if (isO(o.COURSE_SESSIONS)) { const C = o.COURSE_SESSIONS, g = G.COURSE_SESSIONS || {}, r = {}; Object.keys(C).forEach((k) => { const v = f(C[k], g[k]); if (v !== undefined) r[k] = v; }); o.COURSE_SESSIONS = r; }
