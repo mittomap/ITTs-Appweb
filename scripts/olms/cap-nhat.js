@@ -150,6 +150,8 @@ function merge({ gen, repo, moc, fixed, err, nguon: nguon0 }) {
     });
     if (n) doi.push(`${c}: đặt tên ${n} bài học theo đúng tên trên OLMS`);
   });
+  /* tên mọi bài của chặng có bài OLMS: file nguồn chép vào A.SYLLABUS để hộp chương trình, web giới thiệu cũng theo */
+  nguon.ten = {}; Object.keys(out.repo).forEach((c) => { const t = {}; if (!out.repo[c].some((s) => s.src === 'olms')) return; out.repo[c].forEach((s) => { t[s.no] = s.title; }); nguon.ten[c] = t; });
   if (!thieuDe) nguon.de = deMoi.filter((t) => { const m = N.bai['de:' + t.id], r = out.P.find((x) => x.id === t.id); return m && r && m.raw === H(t) && H(r) === m.out; }).map((t) => t.id);
   return { ...out, nguon, lech, doi, giu, nho, thieu, sua: doi.filter((x) => /: cập nhật /.test(x)).length };
 }

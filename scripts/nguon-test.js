@@ -17,6 +17,9 @@ let fail = 0; const ok = (t, c, x) => { if (!c) fail++; console.log((c ? 'OK  ' 
   ok('ảnh tự chụp không có nhãn', !(await dem('#/khoa-hoc/vstep-b2')).length);
   let L = await dem('#/khoa-hoc/vstep-b2', 1); ok('chặng lẫn nguồn ghi đủ hai nhãn kèm số bài', L.some((x) => /^OLMS \d+$/.test(x)) && L.some((x) => /^Demo \d+$/.test(x)), L);
   const h = await p.evaluate(() => { const A = App, c = A.findCourse('vstep-b2'), r = []; A.RULES.nguonOn = false; r.push(A.nguonChang(c)); A.RULES.nguonOn = true; A.RULES.selling = true; r.push(A.nguonChang(c)); A.RULES.selling = false; return r; }); ok('tắt công tắc hoặc bán thật: không còn nhãn', h.join('') === '', h);
+  const lechTen = await p.evaluate(() => { const A = App, r = []; Object.entries(A.NGUON.ten).forEach(([c, t]) => (A.SYLLABUS[c] || []).forEach((x) => { if (t[x[0]] && x[1] !== t[x[0]]) r.push(c + ' ' + x[0]); }));
+    ['vstep-a2', 'vstep-b2', 'aptis-a2'].forEach((c) => A.sessionsOf(c).forEach((s) => { const x = A.SYLLABUS[c].find((y) => y[0] === s.no); if (!x || x[1] !== s.title) r.push(c + ' bài ' + s.no); })); return r; });
+  ok('tên bài trong hộp chương trình (A.SYLLABUS) trùng tên bài học', !lechTen.length, lechTen);
   /* Sửa một bài trong admin (bản nháp, bản xuất bản) thì bài đó về Demo, bài khác giữ nguyên */
   await p.evaluate(() => { const A = App, L = JSON.parse(JSON.stringify(A.sessionsOf('vstep-b2'))); L[0].title = 'Tên sửa tay'; localStorage.setItem('itts-admin-draft', JSON.stringify(A.draftPack({ COURSE_SESSIONS: { 'vstep-b2': L } }))); });
   await dem('#/khoa-hoc/vstep-b2', 1); const t = await p.evaluate(() => { const r = [App.sessionsOf('vstep-b2')[0].title, App.laOlms('vstep-b2', 1), App.laOlms('vstep-b2', 2)]; localStorage.removeItem('itts-admin-draft'); return r; });
