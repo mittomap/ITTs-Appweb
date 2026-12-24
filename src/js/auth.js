@@ -106,6 +106,13 @@
   A.demoWait = () => who === 'demo' && sg(DT) === 'hoi' && !window.ITTS_ADMIN; /* đăng nhập demo rồi mà chưa chọn khóa */
   A.demoWaitEnd = () => sset(DT, 'xong');
   A.demoOwnSet = (L) => ls(OWNK, JSON.stringify(EXS.filter((x) => (L || []).includes(x))));
+  /* Thứ mua kèm của tài khoản demo (anh 24/12/2026), cột hai của khung chọn: mt = cách mua Mentor (day, week, month), mods = mã module. Lưu ở itts-demo-add, tách khỏi khóa.
+     Admin, dùng thử, demo chưa chọn lần nào: bộ mẫu cũ đi cùng VSTEP (Mentor 5 ngày + 1 tháng, module từ vựng). Module chỉ bán kèm khóa nên chưa có khóa thì bỏ module */
+  const ADDK = 'itts-demo-add', MTS = ['day', 'week', 'month'];
+  A.demoAdd = () => { if (!sample) return { mt: [], mods: [] }; const own = A.demoOwn(); let v = null; if (who === 'demo') try { v = JSON.parse(lg(ADDK)); } catch (e) { v = null; }
+    if (!v || !Array.isArray(v.mt) || !Array.isArray(v.mods)) v = own.includes('VSTEP') ? { mt: ['day', 'month'], mods: ['vocab'] } : { mt: [], mods: [] };
+    return { mt: MTS.filter((x) => v.mt.includes(x)), mods: own.length ? v.mods.slice().sort() : [] }; };
+  A.demoAddSet = (o) => ls(ADDK, JSON.stringify({ mt: MTS.filter((x) => ((o || {}).mt || []).includes(x)), mods: ((o || {}).mods || []).slice() }));
   A.auth = {
     who, key,
     guest: !who && !window.ITTS_ADMIN,

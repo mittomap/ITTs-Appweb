@@ -770,9 +770,9 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     coPaidLess: 'Đơn {ma} đã được xác nhận, nhưng số tiền không khớp với đơn trên máy này. Bạn liên hệ trung tâm và gửi kèm mã đơn để được mở khóa.',
     moOne: 'cho 1 tháng',
     /* Tài khoản demo tự chọn khóa đang sở hữu (demo.js, anh 23/12/2026): popup sau khi đăng nhập demo, dòng trong Hồ sơ */
-    demoOwnT: 'Bạn muốn tài khoản demo sở hữu khóa nào?', demoOwnS: 'Bạn chọn được nhiều khóa.', demoOwnS2: 'Bạn chọn được nhiều khóa. Đổi khóa thì phần bạn vừa bấm thử sẽ mất.',
-    demoOwnVSTEP: 'Học 12 ngày liền, có câu sai, đề luyện, hồ sơ thi, Mentor', demoOwnAPTIS: 'Mới bắt đầu, học được 2 bài', demoOwnTOEIC: 'Bài video tương tác, mới học 1 bài',
-    demoOwnGo: 'Xem app', demoOwnMoiT: 'Học viên chưa mua khóa nào', demoOwnMoi: 'Vừa tạo tài khoản, mới có bài học thử và đề thử', demoOwnOut: 'Đăng xuất', demoOwnRow: 'Khóa của tài khoản demo', demoOwnNone: 'Chưa mua khóa nào', demoOwnEdit: 'Đổi',
+    demoOwnT: 'Bạn muốn tài khoản demo có những gì?', demoOwnS: 'Bạn chọn ít nhất một dòng ở phần Khóa học.', demoOwnS2: 'Khi bạn đổi lựa chọn, phần vừa bấm thử sẽ mất.',
+    demoOwnVSTEP: 'Học 12 ngày liền, có câu sai, đề luyện, hồ sơ thi', demoOwnAPTIS: 'Mới bắt đầu, học được 2 bài', demoOwnTOEIC: 'Bài video tương tác, mới học 1 bài',
+    demoOwnGo: 'Xem app', demoOwnMoiT: 'Học viên chưa mua khóa nào', demoOwnMoi: 'Vừa tạo tài khoản, mới có bài học thử và đề thử', demoOwnOut: 'Đăng xuất', modAll: 'Bạn đã có đủ {n} module.', demoCotT: 'Khóa học', demoAddT: 'Mua thêm', demoAddMt: 'Mentor', demoAddMd: 'Module', demoAddN: '{n} module', demoAdd_day: '5 ngày', demoAdd_week: '1 tuần', demoAdd_month: '1 tháng', demoAddAll: 'Chọn cả {n}', demoAddNone: 'Bỏ chọn hết', demoAddNo: 'Mua được khi có khóa học', demoOwnRow: 'Tài khoản demo đang có', demoOwnNone: 'Chưa mua khóa nào', demoOwnEdit: 'Đổi',
     logoutDone: 'Bạn đã đăng xuất. Đăng nhập lại bằng nút ở góc trên.',
     cdMonthBtn: 'Chọn lộ trình',
     stageOpen: 'Đang mở', stageSoon: 'Đang soạn bài', homeMine: 'Chặng đang học',

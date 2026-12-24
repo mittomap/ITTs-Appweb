@@ -4928,6 +4928,12 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 /* Vừa đăng nhập demo, chưa chọn khóa: che cả trang, chỉ hiện khung chọn (auth.js gắn html.do-wait) */
 html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .pf-own .btn{flex:none;margin-left:auto}
+.dlg.dlg-do{width:min(840px,100%);align-items:stretch}.do-2{display:grid;grid-template-columns:1fr 1fr;gap:24px;text-align:left}.do-col{display:flex;flex-direction:column;gap:10px;min-width:0}.do-col h3{font-size:16px;margin:0}
+.do-g{display:flex;flex-direction:column;gap:8px}.do-g+.do-g{margin-top:6px}.do-gh{display:flex;justify-content:space-between;align-items:center;gap:10px}.do-gh{min-height:32px}.do-gh .b-link{min-height:32px;padding:0;border:0;background:none;font:inherit;font-size:14px;font-weight:600}.do-gh [hidden]{display:none}.dlg-do .do-gt{font-size:14px;font-weight:600;color:var(--ink2)}
+.do-mt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.do-md{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.do-kem{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 10px;font:inherit;font-size:14px;font-weight:600;line-height:1.3;text-align:left;color:var(--ink);cursor:pointer}
+.do-kem .do-ck{position:static;transform:none;flex:none;width:20px;height:20px}.do-kem[aria-pressed=true]{border-color:transparent;background:var(--redT)}.do-kem[aria-pressed=true] .do-ck{background:var(--ac);box-shadow:none;color:#fff}.do-kem:disabled{cursor:not-allowed;background:var(--soft);color:var(--mute)}.do-no{font-size:14px}.do-mt .do-kem{white-space:nowrap}
+@media (max-width:759px){.do-2{grid-template-columns:1fr;gap:18px}.do-mt .do-kem{gap:6px;padding-inline:8px}}
 .dlg-do h2{padding:0 26px;text-wrap:balance}.do-must h2{padding:0}
 .say-ds{text-align:left;font-size:18px;line-height:1.5}.say-ds p{margin:0 0 8px;padding-left:24px;text-indent:-24px}
 @media (max-width:759px){.card.quiz>.fb-bar.bo>.btn{white-space:nowrap;padding-inline:8px}}
