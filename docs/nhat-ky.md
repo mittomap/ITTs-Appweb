@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 24/12/2026
 
+- **Ô trống đang chọn ở dạng Điền từ hết rớt dòng**: kiểu của hộp chương trình từng tốc độ đặt tên quá chung (`.cur`) nên đè lên ô trống, ô số câu đang làm. Đổi tên hộp thành `.cur-box` ở app và web, thêm `scripts/lop-chung-test.js` chặn lặp lại.
 - **Trang khóa: chặng chính, 3 tốc độ bên dưới** (anh: "mỗi một nhịp là 1 chương trình khác nhau", chốt cách 1): dưới mỗi chặng luôn có 3 ô, bấm ô nào hiện bài ô đó, có nút học theo ngay tại chỗ. Chọn chặng rồi tốc độ trong một màn (anh: "giờ nó song hành mà"). Cột bài màn học, thẻ mục tiêu, Tiến độ theo cùng. Gói chung mở mọi tốc độ tự học. docs/02 mục trang khóa, docs/10 mục 59.
 - **Bản Next.js + PostgreSQL** (anh: "hãy build source này theo nextjs và database là postgresql"): thư mục `next/`, chung mã giao diện với bản đang chạy, máy chủ viết lại bằng TypeScript, xuất bản nội dung bằng nút trong admin. Chưa lên mạng, chờ project Vercel, database, ngày chuyển. docs/luong/next-postgres.md.
 - **Dải chấm bài học giãn ra** (anh: "giãn nhẹ ra xíu") ở Trang chủ, đầu trang khóa, trong từng chặng, Tiến độ: dải rộng tối đa 700px, chấm nhỏ lại ở khung hẹp, khung dưới 480px thì chia hai hàng. docs/02 mục Màu thẻ khóa.

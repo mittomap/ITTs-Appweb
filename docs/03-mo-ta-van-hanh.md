@@ -102,6 +102,7 @@ node scripts/tvideo-test.js        # khi sửa video tương tác TOEIC (tvideo.
 node scripts/soan-noi-test.js      # khi sửa chỗ soạn bài trước khi nói, link câu mẫu (src/js/soan-noi.js), ~25 giây; smoke-test tự gọi
 node scripts/hoc-test.js           # khi sửa màn học, menu Thêm, Nối cặp, Luyện nhanh, sw.js: đi như học viên trên điện thoại và máy tính; smoke-test tự gọi
 node scripts/mot-cau-test.js       # NGUYÊN TẮC CỨNG: mỗi màn học một câu, quét mọi bài mọi khóa (docs/10 mục 57), khi sửa lesson.js, qt.js hoặc nội dung bài: ~5 phút; smoke-test tự gọi
+node scripts/lop-chung-test.js     # tên lớp trạng thái (.cur, .on, .ok...) không được mang kiểu bố cục đứng một mình (dưới 1 giây); smoke-test tự gọi
 node scripts/bo-tim-test.js        # nháp cũ mở ra không còn chữ, ô nào về tim (content.js); smoke-test tự gọi
 node scripts/so-cau-test.js        # số câu ở đầu phần, dãy ô, màn xong, cột bài khớp nhau (docs/10 mục 60), quét mọi phần mọi khóa, khi sửa lesson.js, util.js (A.partTally, A.khongCham): ~1 phút; smoke-test tự gọi
 node scripts/meo-test.js           # khi sửa màn học (lesson.js), mẹo, Mini-test, đếm câu, nút Quay lại (dialog.js): ~40 giây; smoke-test tự gọi

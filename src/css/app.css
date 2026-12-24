@@ -4918,7 +4918,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .cur-bs{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:14px;color:var(--mute)}
 .dlg.dlg-cur{width:min(640px,100%);max-height:min(88dvh,820px);display:flex;flex-direction:column}
 .dlg-cur h2{padding-right:36px;font-size:20px}
-.cur{display:flex;flex-direction:column;gap:14px;min-height:0;flex:1}
+.cur-box{display:flex;flex-direction:column;gap:14px;min-height:0;flex:1}
 .cur-seg{align-self:stretch}.cur-seg button{flex:1;min-height:40px;white-space:nowrap}
 .cur-sum{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--ink2)}.cur-sum b{font-size:20px;color:var(--ink)}.cur-sum p{margin:0 0 4px;font-size:16px;font-weight:600;color:var(--ink)}
 .cur-st{overflow:auto;min-height:0;flex:1;display:flex;flex-direction:column;gap:18px;overscroll-behavior:contain}
@@ -4928,7 +4928,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .cur-st .n{width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--soft2)}
 .cur-st li.test .n{background:var(--redT);color:var(--redI)}
 .dlg-cur .cur-st li b{font-size:15px;font-weight:600;color:var(--ink)}.cur-st small{display:block;font-size:13px;color:var(--mute);margin-top:2px;line-height:1.45}
-.cur>.btn{flex:none}
+.cur-box>.btn{flex:none}
 .cur-only{margin:0;padding:10px 14px;border-radius:12px;background:var(--soft2);font-size:14px;flex:none}
 .path-cur{align-self:flex-start}
 /* Khóa học khi có từ 2 kỳ thi (pages.js A.goalOwnCard, anh 23/12/2026): mỗi kỳ thi một họa tiết riêng theo màu kỳ thi, nền gần trắng (độ đậm: khối "Cân màu thẻ khóa" cuối file) (--ex = A.EXAMS[ex].color, sửa ở admin),

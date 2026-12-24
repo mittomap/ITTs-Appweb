@@ -92,7 +92,7 @@ Docs riêng của luồng ghi ở cuối file luồng.
 
 ## 7. Tiền tố class
 
-`qt-` dạng câu hỏi, `qtr-` trang quản trị và Cổng Mentor, `st-` trình soạn, `tour-` `tp-` tour, `gb-` sổ tay ảnh. Không dùng `ad-`, `ads`, `banner`. Chi tiết: `docs/luong/quan-tri.md`.
+`qt-` dạng câu hỏi, `qtr-` trang quản trị và Cổng Mentor, `st-` trình soạn, `tour-` `tp-` tour, `gb-` sổ tay ảnh. Tên trạng thái (`cur`, `on`, `ok`, `sel`...) không đặt kiểu bố cục đứng một mình, hộp mới dùng tên có đuôi riêng (`.cur-box`), kiểm bằng `scripts/lop-chung-test.js`. Không dùng `ad-`, `ads`, `banner`. Chi tiết: `docs/luong/quan-tri.md`.
 
 ## 8. Liên kết app ↔ web giới thiệu
 

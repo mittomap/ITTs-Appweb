@@ -38,7 +38,7 @@
   /* Hộp chương trình: đổi tốc độ ngay trong hộp. Mở từ Tư vấn lộ trình thì có nút chọn luôn tốc độ đang xem (vẫn đi qua câu hỏi đầu vào của tốc độ đó) */
   A.curOpen = (cid) => { const L = A.curList(cid), c = A.findCourse(cid); if (!L.length || !c) return; const base = L[0].c, on = document.querySelector('[data-gf="pace"][aria-checked="true"],[data-gq="pace"][aria-checked="true"],[data-gq="pace"][aria-pressed="true"]');
     const sp0 = A.speedOf(c); A.curOpen.cur = on ? on.dataset.gv : document.querySelector('[data-gf="pace"],[data-gq="pace"]') ? '' : sp0; /* tốc độ đang chọn */
-    const p = A.dialog({ title: esc(U('curT', { kythi: base.exam, chang: A.stageRange(base) || base.target })), cls: 'dlg-hub dlg-cur', html: `<div class="cur" data-curl="${esc(cid)}">${body(L, [sp0 === 'mid' && A.curOpen.cur, sp0, L[0].sp].find((k) => L.some((x) => x.sp === k)))}</div>` });
+    const p = A.dialog({ title: esc(U('curT', { kythi: base.exam, chang: A.stageRange(base) || base.target })), cls: 'dlg-hub dlg-cur', html: `<div class="cur-box" data-curl="${esc(cid)}">${body(L, [sp0 === 'mid' && A.curOpen.cur, sp0, L[0].sp].find((k) => L.some((x) => x.sp === k)))}</div>` });
     p.then((v) => { const sp = /^pick:/.test(v) ? String(v).slice(5) : ''; if (!sp) return;
       const go = () => { const b = document.querySelector(optSel(sp)); if (b) b.click(); };
       setTimeout(go, 150); /* hộp đóng thì lùi một mục lịch sử (A.backLayer), xong mới đổi câu trả lời */ }); };
