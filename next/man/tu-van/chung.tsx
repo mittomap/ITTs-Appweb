@@ -1,0 +1,394 @@
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
+import { A } from '../nen/app';
+import { Icon, kieu } from '../nen/chung';
+import { Html } from '../nen/html';
+import type { CauHinh, CauKiemTra, KetQua, LuaChon, S } from './kieu';
+
+/* Mảnh dùng chung của form tư vấn (BoTuVan.tsx) và các màn khách (../khach): nút chọn, thanh trượt, thẻ tốc độ, khả năng đạt */
+export const G = () => (A.GOAL || {}) as CauHinh;
+export const dien = (t: unknown, V: Record<string, unknown>) => String(t || '').replace(/\{(\w+)\}/g, (m, k: string) => (k in V ? String(V[k]) : m));
+export const so = (v: number) => String(Math.round(v * 100) / 100).replace('.', ',');
+export const muot = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') as ScrollBehavior;
+export const nutVao = (nut: Element) => nut.closest('button') || nut;
+
+export type Bam = (giaTri: string, nut: Element) => void;
+
+/* Chọn một giá trị (kỳ thi, đầu ra, trình độ, nhịp, cách học): thẻ trong lưới đều, cùng hàng cao bằng nhau (anh 22/12/2026: "UI UX khoa học và thống nhất").
+   Số cột = số lựa chọn (tối đa 3); điện thoại: thẻ có dòng phụ xếp một cột */
+export function Chon({ q, ds, nay, tat, n, bam }: { q: string; ds: LuaChon[]; nay: string | number; tat?: (v: string | number) => boolean; n?: number; bam: Bam }) {
+  const phu = ds.some((x) => x[2]),
+    cot = n || (phu ? (ds.length === 4 ? 2 : Math.min(3, ds.length)) : Math.min(5, ds.length));
+  return (
+    <div
+      data-cot={cot}
+      className={'gl-opts gl-cards' + (phu ? ' sub' : n ? ' gl-moc' : '')}
+      role="radiogroup"
+      style={kieu({ '--n': cot })}
+    >
+      {ds.map(([v, ten, dong, nhan]) => (
+        <button
+          key={v}
+          type="button"
+          role="radio"
+          data-gq={q}
+          data-gv={v}
+          aria-checked={String(nay) === String(v)}
+          disabled={!!(tat && tat(v))}
+          onClick={(e) => bam(String(v), e.currentTarget)}
+        >
+          {ten}
+          {nhan ? (
+            <>
+              {' '}
+              <i className="sh-best">{nhan}</i>
+            </>
+          ) : null}
+          {dong ? <small>{dong}</small> : null}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/* Thanh trượt theo mốc (anh 22/12/2026: kéo đỡ chán hơn bấm chọn); bản chuỗi cho các hộp chưa chuyển: A.glSlider (goal.js), đổi một bên thì đổi cả hai.
+   Thanh chạy theo chỉ số mốc (0..n-1), không theo giá trị, để các mốc cách đều. Kéo thì chữ đổi ngay, thả tay mới gọi tha(); keo() (nếu có) gọi ở từng nấc.
+   vach: [giá trị, nhãn ngắn] hiện dưới thanh; goiY: mốc app khuyến nghị. Chạm trúng thanh khi vuốt dọc để cuộn: goal.js trả thanh về chỗ cũ và chặn change */
+export function ThanhKeo({
+  q,
+  moc,
+  nay,
+  chu,
+  nhan,
+  vach,
+  goiY = 0,
+  tha,
+  keo,
+  truoc,
+  sau,
+}: {
+  q: string;
+  moc: number[];
+  nay: number;
+  chu: (v: number) => string;
+  nhan: string;
+  vach: [number, string][];
+  goiY?: number;
+  tha?: (v: number) => void;
+  keo?: (v: number) => void;
+  truoc?: ReactNode;
+  sau?: ReactNode;
+}) {
+  const o = useRef<HTMLInputElement>(null),
+    [dangKeo, datKeo] = useState<number | null>(null),
+    n = moc.length - 1,
+    gan = moc.reduce((b, x, i) => (Math.abs(x - nay) < Math.abs(moc[b] - nay) ? i : b), 0),
+    i = dangKeo === null ? gan : Math.min(n, dangKeo),
+    viec = useRef({ moc, tha, keo });
+  useLayoutEffect(() => {
+    viec.current = { moc, tha, keo };
+  });
+  /* Số đổi từ nơi khác (nút Về N tháng, đổi giờ học) thì thanh theo số mới. Kéo đi rồi kéo về đúng chỗ cũ, trình duyệt không báo "đã thả" */
+  const daCo = useRef(gan);
+  useLayoutEffect(() => {
+    if (daCo.current === gan) return;
+    daCo.current = gan;
+    datKeo(null);
+  }, [gan]);
+  useLayoutEffect(() => {
+    const r = o.current!,
+      vao = () =>
+        flushSync(() => {
+          datKeo(+r.value);
+          if (viec.current.keo) viec.current.keo(viec.current.moc[+r.value]);
+        }),
+      xong = () => {
+        const v = viec.current.moc[+r.value];
+        flushSync(() => {
+          datKeo(null);
+          if (viec.current.tha) viec.current.tha(v);
+        });
+      };
+    (r as HTMLInputElement & { _keo?: number })._keo = 1; /* goal.js khỏi tự sửa chữ của thanh này */
+    r.addEventListener('input', vao);
+    r.addEventListener('change', xong);
+    return () => {
+      r.removeEventListener('input', vao);
+      r.removeEventListener('change', xong);
+    };
+  }, []);
+  const cho = (v: number) => {
+    if (!n || v <= moc[0]) return 0;
+    if (v >= moc[n]) return 100;
+    const k = moc.findIndex((x) => x >= v);
+    return ((k - 1 + (v - moc[k - 1]) / (moc[k] - moc[k - 1])) / n) * 100;
+  };
+  const qua = goiY > moc[n]; /* mốc app gợi ý dài hơn cả thanh */
+  return (
+    <div className="gl-sl">
+      <div className="gl-slh">
+        {truoc}
+        <output className="gl-slv" htmlFor={'gl-r-' + q} id={'gl-o-' + q}>
+          {chu(moc[i])}
+        </output>
+        {goiY ? (
+          <small className="gl-recl">
+            {qua ? null : <i />}
+            {qua ? `Cần hơn ${chu(moc[n])}` : `App gợi ý ${chu(Math.round(goiY * 4) / 4)}`}
+          </small>
+        ) : null}
+        {sau}
+      </div>
+      <div className="gl-track">
+        <input
+          ref={o}
+          type="range"
+          className="gl-range"
+          id={'gl-r-' + q}
+          min={0}
+          max={n}
+          step={1}
+          value={i}
+          onChange={() => {}}
+          data-gr={q}
+          data-stops={moc.join(',')}
+          aria-label={nhan}
+          aria-valuetext={chu(moc[i])}
+          style={kieu({ '--p': (n ? (i / n) * 100 : 0) + '%' })}
+        />
+        {goiY && !qua ? <i className="gl-recm" style={{ left: `calc(13px + (100% - 26px) * ${cho(goiY) / 100})` }} /> : null}
+      </div>
+      <div className="gl-ticks" aria-hidden="true">
+        {vach.map(([v, t]) => {
+          const x = cho(v);
+          return (
+            <span key={v} className={x <= 0 ? 'l' : x >= 100 ? 'r' : ''} style={{ left: x + '%' }}>
+              {t}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* Khối Khả năng đạt (anh 23/12/2026): chỉ học app được bao nhiêu, chọn thêm gói thì lên bao nhiêu. Số, chữ: A.goalOdds (goal-calc.js), GOAL.odds */
+export const khaNang = (R: KetQua) => A.goalOdds(R, G(), !!(A.selling && A.selling()));
+function DongKhaNang({ ten, n, on }: { ten: string; n: number; on?: boolean }) {
+  return (
+    <div className={'gl-or' + (on ? ' on' : '')}>
+      <span>{ten}</span>
+      <b>{n + '%'}</b>
+      <i className="gl-meter">
+        <b style={{ width: n + '%' }} />
+      </i>
+    </div>
+  );
+}
+export function KhaNangDat({ R }: { R: KetQua }) {
+  const O = khaNang(R);
+  if (!O) return null;
+  const T = O.tx;
+  return (
+    <div className="gl-odds" aria-live="polite">
+      <h3>
+        {T.t}
+        {O.mode === 'pct' && O.tam ? (
+          <>
+            {' '}
+            <i className="tag t-amb">{T.tam}</i>
+          </>
+        ) : null}
+      </h3>
+      {T.late ? <p className="gl-hint">{T.late}</p> : null}
+      {O.mode === 'help' ? (
+        O.helps.length ? (
+          <ul>
+            {O.helps.map((h) => (
+              <li key={h}>
+                <Icon ve="check" s={16} />
+                <span>{h}</span>
+              </li>
+            ))}
+          </ul>
+        ) : null
+      ) : (
+        <>
+          <DongKhaNang ten={T.app} n={O.app} />
+          {O.names.length ? (
+            O.plus > 0 ? (
+              <DongKhaNang ten={T.add} n={O.all} on />
+            ) : (
+              O.helps.map((h) => (
+                <p key={h} className="gl-hint">
+                  {h}
+                </p>
+              ))
+            )
+          ) : T.hint ? (
+            <p className="gl-hint">{T.hint}</p>
+          ) : null}
+          <p className="gl-hint">{T.note}</p>
+        </>
+      )}
+    </div>
+  );
+}
+
+/* 3 thẻ tốc độ ở phần kết quả (anh chọn 23/12/2026). Tốc độ chặng này chưa có chương trình thì thẻ mờ, không bấm được; chặng chỉ có một tốc độ thì không hiện.
+   Tốc độ có đầu vào riêng thì hỏi lại "đã có điểm chưa" ngay dưới các thẻ: bài kiểm tra ngắn của app không đo được Nghe, Nói, Viết nên học viên tự trả lời.
+   gan: thuộc tính của nút, data-gq ở form tư vấn, data-gf ở màn khách (toc-do.js, assist.js đọc) */
+export const coTheTocDo = (R: KetQua) => !!R.paceLegs || A.goalState!.paceList(R).length > 0;
+export function TheTocDo({ S: tl, R, gan, chon, dat }: { S: S; R: KetQua; gan: 'data-gq' | 'data-gf'; chon: Bam; dat: Bam }) {
+  const GS = A.goalState!,
+    L = R.paceLegs ? [GS.paceTx(R, 'mid')] : GS.paceList(R);
+  if (!L.length) return null;
+  const g = G(),
+    X = g.text || {},
+    HE = A.goalHead(R, g, A.goalSoon(R)),
+    SAY = A.goalSay(R, g),
+    hoi = GS.paceAsk(tl, R),
+    on = hoi ? hoi.id : R.pace,
+    duoi = SAY.recWhy ? SAY.recBelow : SAY.note;
+  return (
+    <div className="gl-paces">
+      <h3 id="gl-pt">{X.paceT || 'Chọn tốc độ học'}</h3>
+      <div role="radiogroup" aria-labelledby="gl-pt">
+        {(g.paceOptions || []).map((o) => {
+          const p = L.find((x) => x.id === o[0]),
+            nhan = HE.pace(o[0]),
+            per = HE.per(o[0]);
+          return (
+            <button
+              key={o[0]}
+              type="button"
+              role="radio"
+              {...{ [gan]: 'pace' }}
+              data-gv={o[0]}
+              aria-checked={on === o[0]}
+              disabled={!p}
+              onClick={(e) => chon(o[0], e.currentTarget)}
+            >
+              {SAY.rec === o[0] ? <em className="gl-prec">{X.advTag || 'App gợi ý'}</em> : null}
+              <span className="gl-ph">
+                <b>{o[1]}</b>
+                {nhan[0] ? <i className={'tag t-' + nhan[1] + ' gl-pf'}>{nhan[0]}</i> : null}
+              </span>
+              <small>{p ? p.sub : (g.paceWhy || {})[o[0]] || ''}</small>
+              {per ? <small className="gl-per">{per}</small> : null}
+              {p && p.needLine ? <small className="gl-need">{p.needLine}</small> : null}
+            </button>
+          );
+        })}
+      </div>
+      {hoi ? (
+        <div className="gl-alt gl-pask" role="group" aria-label={X.paceAskT || ''}>
+          <p>
+            <b>{X.paceAskT || 'Bạn đã có điểm đủ mức này chưa?'}</b>
+            {' ' + dien(X.paceAsk, hoi.V)}
+          </p>
+          <div className="gl-paskb">
+            <button type="button" className="btn btn-sm b-r" data-gpok={hoi.id} onClick={(e) => dat(hoi.id, e.currentTarget)}>
+              {X.paceYes || 'Mình đủ điểm'}
+            </button>
+            <button type="button" className="btn btn-sm b-o" data-gpok="mid" onClick={(e) => dat('mid', e.currentTarget)}>
+              {dien(X.paceNo || 'Chưa có điểm, học {thuong}', hoi.V)}
+            </button>
+          </div>
+        </div>
+      ) : null}
+      {duoi && duoi !== HE.line ? <p className="gl-hint gl-recw">{duoi}</p> : null}
+      <Html h={A.curCmp(R.speeds[0].cid)} />
+    </div>
+  );
+}
+
+/* Câu sai của bài kiểm tra trình độ: xem lại câu đã chọn và đáp án đúng */
+export function CauSaiKiemTra({ ds, ans }: { ds: CauKiemTra[]; ans: Record<number, number> }) {
+  const W = ds.map((q, i) => ({ q, i, a: ans[i] })).filter((x) => x.a != null && +x.a !== +x.q.a);
+  if (!W.length) return null;
+  return (
+    <details className="gt-wrong">
+      <summary>{A.uiTx('gtWrong', { n: W.length })}</summary>
+      <ol>
+        {W.map((x) => (
+          <li key={x.i} value={x.i + 1}>
+            <p>{x.q.q}</p>
+            <p className="muted">
+              {A.uiTx('gtPicked') + ' '}
+              <s>{x.q.o[x.a]}</s>
+            </p>
+            <p>
+              {A.uiTx('gtRight') + ' '}
+              <b>{x.q.o[x.q.a]}</b>
+            </p>
+          </li>
+        ))}
+      </ol>
+    </details>
+  );
+}
+
+/* Bạn muốn thêm gì không (anh 23/12/2026): cùng thành phần, tên, dòng lợi ích và giá với popup Gia hạn, tab Mentor (A.showShop). Tích vào mới tính tiền, bỏ tích được;
+   các gói Mentor chỉ chọn một. Đổi thanh Theo ngày / Theo tuần / Theo tháng chỉ là xem, không tự đổi gói: gói đang chọn ở thẻ bên kia thì ghi ngay trên thanh.
+   Thứ tự cố định theo admin (GOAL.addons) */
+export type ViecThem = { che(mode: string, nut: Element): void; tich(id: string, co: boolean, nut: Element): void; keo(a: { id: string; grp: string; mode: string }, n: number): void };
+export const coMucThem = (R: KetQua) => R.addons.some((a) => !a.soon);
+export function MucThemNua({ S: tl, R, viec }: { S: S; R: KetQua; viec: ViecThem }) {
+  const thuTu = (G().addons || []).map((x) => x.id),
+    AD = R.addons.filter((a) => !a.soon).sort((x, y) => thuTu.indexOf(x.id) - thuTu.indexOf(y.id));
+  if (!AD.length) return null;
+  const MT = AD.filter((a) => a.mode),
+    dangOn = MT.find((a) => a.on),
+    cach = A.mentorModes().filter((m) => MT.some((a) => a.mode === m[0])),
+    md = cach.some((m) => m[0] === tl.mmode) ? tl.mmode : dangOn ? dangOn.mode : (cach[0] || [''])[0],
+    chon = (G().text || {}).addOn || 'đang chọn',
+    pct = (khaNang(R) || { mode: '' }).mode === 'pct',
+    dang = AD.find((a) => a.mode === md);
+  return (
+    <>
+      {cach.length > 1 ? (
+        <div className="sh-seg gl-add-seg" role="radiogroup" aria-label={A.uiTx('mtHow')}>
+          {A.mentorModes().map((m) => (
+            <button key={m[0]} type="button" role="radio" data-gmode={m[0]} aria-checked={m[0] === md} onClick={(e) => viec.che(m[0], e.currentTarget)}>
+              {dangOn && dangOn.mode === m[0] && m[0] !== md ? (
+                <i role="img" title={chon} aria-label={chon}>
+                  <Icon ve="check" s={14} />
+                </i>
+              ) : null}
+              {m[1]}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      <div className="sh-list gl-adds" data-ga={(dang && dang.id) || ''}>
+        {AD.filter((a) => !a.mode || a.mode === md).map((a) => {
+          const m = a.mid ? A.mentorPk(a.mid) : null,
+            T = m ? A.mentorThanh(a.mode) : null;
+          return [
+            <label key={a.id} className={'sh-opt gl-add' + (a.on ? ' on' : '')}>
+              <input type="checkbox" data-gadd={a.id} checked={a.on} onChange={(e) => viec.tich(a.id, e.currentTarget.checked, e.currentTarget)} />
+              <span className="sh-tx">
+                <b>
+                  {m ? m.name : a.name}
+                  <Html h={A.tamMark(m)} />
+                </b>
+                <small>{m ? m.sub : a.desc}</small>
+              </span>
+              <span className="sh-price">
+                {a.consult && !a.up ? 'Được tư vấn' : A.money(a.price)}
+                {a.up ? <small>{'lên ' + A.planName((A.APP_PLANS || []).find((p) => p.id === a.up), R.exam)}</small> : null}
+                {a.gain > 0 && pct ? <small className="gl-gain">{'+' + a.gain + '%'}</small> : null}
+              </span>
+            </label>,
+            T ? (
+              <div key={a.id + ':n'} className="sh-mo mt-sl">
+                <ThanhKeo q="gmq" moc={T.moc} nay={Math.min(a.qty, T.moc.length)} chu={T.chu} nhan={T.nhan} vach={T.vach} tha={(v) => viec.keo(a, v)} />
+              </div>
+            ) : null,
+          ];
+        })}
+      </div>
+    </>
+  );
+}

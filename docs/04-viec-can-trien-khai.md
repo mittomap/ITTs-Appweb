@@ -159,7 +159,7 @@ Còn phải làm:
 1. **Anh:** project Vercel và PostgreSQL cho app, biến môi trường, tên miền, ngày chuyển.
 2. **Trước khi bán thật:** tài khoản riêng cho từng nhân viên (nay dùng chung `MENTOR_KEY`), nhật ký ai đã xem số giấy tờ, xác minh số điện thoại, sao lưu và thử khôi phục.
 3. **Đưa lên máy chủ:** yêu cầu tư vấn (`itts-consults`), nháp admin dùng chung, giá đơn hàng tính ở máy chủ (nay máy chủ giữ con số app gửi lên, nhân viên đối chiếu tiền về).
-4. **Viết lại màn hình bằng React:** đang làm lần lượt từ 24/12/2026 (anh giao), xong 21 trong 44 màn học viên; danh sách, thứ tự tiếp: docs/luong/next-postgres.md mục "Màn React".
+4. **Viết lại màn hình bằng React:** đang làm lần lượt từ 24/12/2026 (anh giao), xong 31 trong 44 màn học viên; danh sách, thứ tự tiếp: docs/luong/next-postgres.md mục "Màn React".
 
 ## Yêu cầu tư vấn từ hộp Mua thêm (15/12/2026)
 - Gửi yêu cầu lên API thay cho `localStorage['itts-consults']` (`sendConsult` trong `account.js`), admin đọc từ API; gộp chung kho với form đăng ký của website giới thiệu để sales thấy một danh sách.

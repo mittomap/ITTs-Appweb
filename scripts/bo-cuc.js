@@ -22,7 +22,7 @@ const BO_QUA = [
 const timBo = () => {
   const hien = (e) => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 8 && r.height > 8 && c.visibility !== 'hidden' && +c.opacity > 0.2; };
   const chon = (e) => /(^| )(on|sel|active|cur)( |$)/.test(typeof e.className === 'string' ? e.className : '') || ['aria-selected', 'aria-pressed', 'aria-checked', 'aria-current'].some((a) => e.getAttribute(a) && e.getAttribute(a) !== 'false') || !!e.querySelector(':scope > input:checked');
-  document.querySelectorAll('[data-bc]').forEach((e) => { e.removeAttribute('data-bc'); }); const out = [];
+  document.querySelectorAll('[data-bc],[data-bcx]').forEach((e) => { e.removeAttribute('data-bc'); e.removeAttribute('data-bcx'); }); const out = []; /* màn React giữ nguyên nút giữa hai lần vẽ: bỏ hết dấu của lượt trước */ document.querySelectorAll('[data-bc],[data-bcx]').forEach((e) => { e.removeAttribute('data-bc'); e.removeAttribute('data-bcx'); }); /* màn React giữ nguyên nút giữa hai lần vẽ: bỏ dấu của lượt trước */
   const ngoai = 'nav,header,footer,aside,.tabbar,.side,.topbar,.dlg-back,#buddy,.bd-chip,[data-hub],.rd,.squares,.tv-top' /* .tv-top: nút điều khiển video; .rd, .squares: bấm là sang bài khác, không phải lựa chọn */;
   for (const k of document.querySelectorAll('body *')) {
     const c = [...k.children].flatMap((x) => (x.matches('button,a,label,[role=tab],[role=radio]') ? [x] : x.children.length === 1 && x.firstElementChild.matches('button,a,label') ? [x.firstElementChild] : [])).filter(hien);
@@ -49,7 +49,7 @@ const soSanh = (a, b) => { /* chữ mới có ở bản sau (chỗ + chữ) mà 
   const tren = moi.filter((x) => x[4] <= kt + 2 && x[5] >= 13 && x[1] < kr && x[3] > kl) /* cột bên cạnh không tính là ở trên */ , conlai = moi.length - tren.length;
   if (tren.length && (tren.length > conlai || tren.some((x) => x[5] >= 22 && /\d/.test(x[0])))) loi.push('kết quả trên: ' + tren.slice(0, 4).map((x) => x[0].slice(0, 30)).join(' / '));
   const TL = Math.min(L, ...b.O.filter((x) => x[2] > kt - 80).map((x) => x[1])), rong = R - TL; if (a.W > 900 && rong > 600 && kl > TL + rong * 0.5) loi.push(`ở góc: bắt đầu ở ${Math.round((kl - TL) / rong * 100)}% bề ngang phần nó đổi`);
-  const trongman = moi.some((x) => x[4] > b.y && x[2] < b.y + b.H); if (!trongman) loi.push('đổi ngoài màn: ' + moi[0][0].slice(0, 40));
+  const trongman = moi.some((x) => x[4] > b.y && x[2] < b.y + b.H) || (T >= kb && T - kb <= 40) /* dòng gợi ý nằm sát ngay dưới bộ nút: mép màn cắt ngang là do bài kiểm cuộn vừa đủ thấy nút, không phải kết quả ở xa */; if (!trongman) loi.push('đổi ngoài màn: ' + moi[0][0].slice(0, 40));
   return loi; };
 
 (async () => {

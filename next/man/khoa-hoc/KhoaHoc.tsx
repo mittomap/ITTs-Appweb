@@ -1,12 +1,14 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { A, chu, type FormTuVan, type KhoaHoc as Khoa } from '../nen/app';
+import { A, chu, type KhoaHoc as Khoa } from '../nen/app';
 import { Icon, MoDau } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho, useNghe } from '../nen/man';
+import { BoTuVan } from '../tu-van/BoTuVan';
+import { MayTuVan } from '../tu-van/may';
 import { HangKhoa, MoiKyThi, TheKhoaGon, TheMucTieu, TheNangCap } from './the';
 
 /* Trang Khóa học. Đã có khóa: các thẻ mục tiêu, trên cùng một khối mời Tư vấn đạt mục tiêu mới; bấm vào thì trang hiện bộ tư vấn, có nút quay về.
-   Chưa có khóa: mở thẳng bộ tư vấn (đó là việc chính của họ). Bộ tư vấn: A.goalUI ở src/js/views/goal.js */
+   Chưa có khóa: mở thẳng bộ tư vấn (đó là việc chính của họ). Bộ tư vấn: ../tu-van/BoTuVan.tsx */
 const t = A.uiTx,
   KHOA = 'itts-courses-tab';
 type LS = { ctab?: string; ctabP?: number } | null;
@@ -19,28 +21,6 @@ const boNho = () => {
     /* trình duyệt chặn lưu: thôi */
   }
 };
-
-/* Bộ tư vấn còn là chuỗi HTML (nhóm màn bán khóa, chuyển sau): sửa đúng chỗ đổi bằng A.morph */
-function BoTuVan({ gui, bam }: { gui: FormTuVan; bam: (nut: HTMLElement) => void }) {
-  useDuLieu();
-  const khung = useRef<HTMLDivElement>(null),
-    giu = useGiuCho(),
-    ve = useDuLieu();
-  useLayoutEffect(() => A.morph(khung.current!, gui.html()));
-  useNghe('change', (e) => {
-    if (khung.current!.contains(e.target as Node) && gui.change(e) === true) giu(e.target as Element, ve);
-  });
-  return (
-    <div
-      data-tour-at="goalplan"
-      ref={khung}
-      onClick={(e) => {
-        const b = (e.target as Element).closest('button');
-        if (b && !b.disabled && b.getAttribute('aria-disabled') !== 'true') bam(b);
-      }}
-    />
-  );
-}
 
 /* Danh sách gọn từng chặng dưới bộ tư vấn: chỉ để xem thông tin */
 function DanhSachChang() {
@@ -134,12 +114,12 @@ function KhoaHoc({ noi }: { noi: { tab: string } }) {
   const giu = useGiuCho(),
     [tabDat, datTab] = useState(noi.tab),
     [doi, datDoi] = useState(false),
-    [gui, datGui] = useState<FormTuVan | null>(() => (A.goalUI ? A.goalUI() : null));
+    [gui, datGui] = useState(() => new MayTuVan());
   const mine = A.COURSES.filter((c) => c.owned),
     co = mine.length > 0,
     MO = A.monthsOn(),
-    hai = co && !!gui,
-    tab = hai ? (tabDat === 'goal' ? 'goal' : 'own') : co ? 'own' : gui ? 'goal' : '';
+    hai = co,
+    tab = hai ? (tabDat === 'goal' ? 'goal' : 'own') : 'goal';
   noi.tab = tab;
   /* tour tự chuyển tab (A.tourReveal) thì không thêm, không lùi mục lịch sử */
   const chuyen = (to: string, nut: Element) => {
@@ -152,7 +132,7 @@ function KhoaHoc({ noi }: { noi: { tab: string } }) {
   const moTuVan = (nut: Element, ask: ReturnType<typeof A.goalAsk>) => {
     if (ask && A.goalState) {
       moSan(ask);
-      datGui(A.goalUI!());
+      datGui(new MayTuVan());
       /* điện thoại: cuộn tới phần gợi ý */
       if (ask.up && innerWidth < 900)
         setTimeout(() => {
@@ -162,23 +142,19 @@ function KhoaHoc({ noi }: { noi: { tab: string } }) {
     }
     chuyen('goal', nut);
   };
-  const bamTuVan = (b: HTMLElement) => {
-    const r = gui!.click(b);
-    /* nhận lộ trình ngay trong trang này: về các thẻ khóa */
-    if (b.hasAttribute('data-gaccept') && /^#\/khoa-hoc\/?$/.test(A.loc.hash)) {
-      if (co && ls().ctabP) {
-        A._veDau = 1;
-        history.back();
-        return;
-      }
-      ghiLS({ ctab: 'own', ctabP: 0 });
-      datGui(A.goalUI!());
-      datTab('own');
-      A.rerenderView();
-      scrollTo(0, 0);
+  /* nhận lộ trình ngay trong trang này: về các thẻ khóa */
+  const nhanLoTrinh = () => {
+    gui.nhan();
+    if (co && ls().ctabP) {
+      A._veDau = 1;
+      history.back();
       return;
     }
-    if (r === true) A.giuCho(b, () => A.rerenderView());
+    ghiLS({ ctab: 'own', ctabP: 0 });
+    datGui(new MayTuVan());
+    datTab('own');
+    A.rerenderView();
+    scrollTo(0, 0);
   };
 
   const X = MO
@@ -242,7 +218,11 @@ function KhoaHoc({ noi }: { noi: { tab: string } }) {
             }
           />
         ) : null}
-        {s && !doi ? null : <BoTuVan gui={gui!} bam={bamTuVan} />}
+        {s && !doi ? null : (
+          <div data-tour-at="goalplan">
+            <BoTuVan M={gui} nhan={nhanLoTrinh} />
+          </div>
+        )}
         <DanhSachChang />
       </>
     );

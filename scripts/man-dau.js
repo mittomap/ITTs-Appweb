@@ -10,7 +10,7 @@ const sv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComp
   let zoom = '1'; /* cỡ hiển thị trên máy tính (DISPLAY.uiZoom), lấy ở lần chụp 1366px */
   const b = await pw.chromium.launch(), lay = async (w) => {
     const c = await b.newContext({ viewport: { width: w, height: 800 } }); await c.addInitScript(() => sessionStorage.setItem('itts-login', '')); await c.route((u) => u.hostname !== '127.0.0.1', (r) => r.abort());
-    const p = await c.newPage(); await p.goto(`http://127.0.0.1:${sv.address().port}/index.html`); await p.waitForFunction(() => window.App && App.curView && document.querySelector('#view')); await p.waitForTimeout(150);
+    const p = await c.newPage(); await p.goto(`http://127.0.0.1:${sv.address().port}/index.html`); await p.waitForFunction(() => window.App && App.curView && App.curView() && !App.curView().cho && document.querySelector('#view')); await p.waitForTimeout(150);
     const h = await p.evaluate(() => document.querySelector('#app').innerHTML); zoom = await p.evaluate(() => document.documentElement.style.zoom || '1'); await c.close(); return h.replace(/\?v=\d+/g, '').replace(/ data-(gxs|gxin|k)="[^"]*"/g, '').replace(/ gx-pop\b/g, '').replace(/[ \t]*\n\s*/g, '\n').trim();
   };
   const h = await lay(390), h2 = await lay(1366); await b.close(); sv.close();

@@ -1,0 +1,556 @@
+import { useLayoutEffect, type ReactNode } from 'react';
+import { A } from '../nen/app';
+import { Icon } from '../nen/chung';
+import { Html } from '../nen/html';
+import { dangKy, useDuLieu, veLai } from '../nen/man';
+import { CauSaiKiemTra, G, muot } from '../tu-van/chung';
+import type { CauKiemTra, LuaChon } from '../tu-van/kieu';
+import { DaChon, Hinh, K, NutZalo, SanKhau, TenBe, U, type TrangThai } from './chung';
+import { KetQuaKhach } from './KetQuaKhach';
+import { TrangKhach } from './TrangKhach';
+
+/* Tư vấn lộ trình của khách (#/tu-van): mỗi màn một câu, 5 câu (tốc độ chọn ở kết quả): Thi gì → Cần đạt mức nào → Cần chứng chỉ khi nào
+   → Trình độ hiện tại (làm bài 10 câu ngay tại chỗ, đề ngẫu nhiên không lặp, hoặc tự chọn) → Mỗi ngày học bao lâu.
+   Máy tính: cột phải là lộ trình hình thành dần. Trả lời xong: màn kết quả (KetQuaKhach.tsx). Câu trả lời lưu trên máy (A.goalState), khách quay lại thì tiếp đúng câu đang dở,
+   hoặc mở thẳng kết quả. Đang ở câu nào: A.khach.nay().step */
+const LOI: Record<string, string> = {
+  exam: 'Mình hỏi vài câu ngắn thôi, xong là có lộ trình cho bạn.',
+  goal: 'Biết mức cần đạt thì mình mới chọn đúng chặng.',
+  when: 'Có hạn thì mình chia tuần cho vừa sức bạn.',
+  now: 'Làm 10 câu là biết bạn đang ở đâu. Hoặc bạn tự chọn cũng được.',
+  hpd: 'Bạn chọn mức mình giữ đều được nha.',
+};
+
+/* ---------- Đi giữa các câu. Nút Back của trình duyệt, vuốt back trên điện thoại: lùi một câu, không thoát trang (mỗi câu là một mục lịch sử) ---------- */
+const lenDau = () =>
+  setTimeout(() => {
+    const e = document.querySelector('.gx-qcol, .gx-res');
+    if (e && e.getBoundingClientRect().top < 0) scrollTo({ top: 0 });
+  }, 0);
+function toi(buoc: string) {
+  const cu = K().buoc() || K().nay().step;
+  K().datBuoc(buoc);
+  const moi = K().nay().step;
+  if (moi !== cu)
+    try {
+      history.pushState({ gx: moi }, '');
+    } catch (e) {
+      /* trình duyệt chặn: thôi */
+    }
+  lenDau();
+}
+/* vòng chấm 2: đi tới câu CHƯA trả lời (trả lời ở màn đầu rồi thì không hỏi lại); sửa một câu cũ khi đã đủ thì về thẳng kết quả */
+function keTiep(vua: string) {
+  K().datBuoc('');
+  const X = K().nay();
+  K().datBuoc(vua);
+  toi(X.done ? 'res' : X.left[0]);
+}
+export type DiToi = (buoc: string, nut: Element | null) => void;
+const diToi: DiToi = (buoc, nut) => {
+  K().de.luu(null);
+  toi(buoc);
+  veLai(nut);
+};
+
+/* ---------- Trả lời một câu ---------- */
+export function traLoi(k: string, v: string, nut: Element | null) {
+  const X = K().nay(),
+    GS = A.goalState!,
+    luu = K().luu;
+  if (k === 'exam') {
+    if (!v || v === '?') {
+      luu({ exam: '', goal: '' }, { unsure: v ? 1 : 0, goal: 0 });
+      K().datBuoc('exam');
+      return veLai(nut);
+    }
+    if (v !== X.S.exam) luu({ exam: v, goal: '', now: '', tested: '', nowMode: 'self' }, { unsure: 0, goal: 0, now: 0, score: '' });
+    else luu({ exam: v }, { unsure: 0 });
+    A.setGuestExam(v);
+    K().de.luu(null);
+  }
+  if (k === 'purpose') {
+    const [ex, goal] = v.split(' '),
+      LD = GS.ladder(ex),
+      bac = (m: string) => LD.findIndex((l) => l[0] === m),
+      giu = ex === X.S.exam && X.now && goal && bac(X.now) < bac(goal); /* cùng kỳ thi, mức đang có còn thấp hơn mục tiêu: giữ, không hỏi lại (vòng chấm 2) */
+    if (giu) luu({ exam: ex, goal }, { unsure: 0, goal: 1 });
+    else luu({ exam: ex, goal: goal || '', now: '', tested: '', nowMode: 'self' }, { unsure: 0, goal: goal ? 1 : 0, now: 0 });
+    A.setGuestExam(ex);
+  }
+  if (k === 'goal') luu({ goal: v }, { goal: 1 });
+  if (k === 'when' && v === 'date') {
+    luu({ whenMode: 'date' }, { wd: 1, when: 0 });
+    K().datBuoc('when');
+    setTimeout(() => {
+      const o = document.getElementById('gx-date');
+      if (o) o.focus();
+    }, 60);
+    return veLai(nut);
+  }
+  if (k === 'when') luu(v === 'none' ? { whenMode: 'none' } : { whenMode: 'range', when: +v, whenAt: A.today() }, { when: 1 });
+  if (k === 'now') {
+    luu({ now: v, nowMode: 'self', tested: '' }, { now: 1, score: '', selfNow: '' });
+    K().de.luu(null);
+  }
+  if (k === 'hpd') {
+    luu({ hpd: +v }, { hpd: 1 });
+    if (X.step === 'res') return veLai(nut);
+  }
+  keTiep(X.step);
+  veLai(nut);
+}
+
+/* ---------- Các lựa chọn của một câu ---------- */
+function LuaChonTo({ k, ds, nay }: { k: string; ds: LuaChon[]; nay: string | number }) {
+  return (
+    <div key={k} className="gx-opts" role="radiogroup">
+      {ds.map(([v, ten, phu]) => (
+        <button key={v} type="button" role="radio" data-gf={k} data-gv={v} aria-checked={String(nay) === String(v)} onClick={(e) => traLoi(k, String(v), e.currentTarget)}>
+          <span>
+            <b>{ten}</b>
+            {phu ? <small>{phu}</small> : null}
+          </span>
+          <Icon ve="next" s={18} />
+        </button>
+      ))}
+    </div>
+  );
+}
+function CauKyThi({ X }: { X: TrangThai }) {
+  if (!X.ex && X.f.unsure)
+    return (
+      <>
+        <LuaChonTo
+          k="purpose"
+          ds={K()
+            .mucDich()
+            .map(([ten, ex, dau]): LuaChon => [ex + ' ' + dau, ten, U('gxSug', 'Gợi ý: {v}', { v: ex + (dau ? ' ' + dau : '') })])}
+          nay=""
+        />
+        <p className="gx-hint">
+          {U('gfWhyHint', 'Mỗi nơi có yêu cầu riêng, bạn nên hỏi lại nơi nhận chứng chỉ.') + (A.zaloNo() ? ' ' : '')}
+          {A.zaloNo() ? <NutZalo cls="btn b-link" chu={U('gfWhyZalo', 'Hỏi tư vấn viên qua Zalo')} /> : null}
+        </p>
+        <div className="gx-nav">
+          <button type="button" className="btn btn-sm b-o" data-gf="exam" data-gv="" onClick={(e) => traLoi('exam', '', e.currentTarget)}>
+            <Icon ve="prev" s={14} />
+            {' ' + U('gfPrev', 'Câu trước')}
+          </button>
+        </div>
+      </>
+    );
+  const D: Record<string, string> = {
+    VSTEP: U('gxExV', 'Bậc 3, bậc 4 để tốt nghiệp, thi công chức, học thạc sĩ'),
+    APTIS: U('gxExA', 'Kỳ thi của British Council, cho người cần B1 hoặc B2'),
+    TOEIC: U('gxExT', 'Thường dùng khi đi làm, từ 450 đến 750 điểm'),
+  };
+  return (
+    <LuaChonTo
+      k="exam"
+      ds={A.tuVan!
+        .kyThi()
+        .map((e): LuaChon => [e, e, D[e] || ''])
+        .concat([['?', U('gUnsure', 'Chưa rõ'), U('gxExU', 'Bạn cho biết mục đích, app gợi ý kỳ thi')]])}
+      nay={X.ex}
+    />
+  );
+}
+function CauNgayThi({ X }: { X: TrangThai }) {
+  const theoNgay = X.S.whenMode === 'date';
+  const dung = (nut: Element) => {
+    const v = (document.getElementById('gx-date') as HTMLInputElement).value;
+    if (!v || v < A.today()) return A.toast(U('gxDateBad', 'Bạn chọn ngày thi sắp tới nhé'));
+    K().luu({ whenMode: 'date', date: v }, { when: 1, wd: 0 });
+    keTiep('when');
+    veLai(nut);
+  };
+  return (
+    <>
+      <LuaChonTo k="when" ds={K().mocNgay(X.when)} nay={X.when || (theoNgay && X.f.wd ? 'date' : '')} />
+      {theoNgay && (X.f.wd || X.when === 'date') ? (
+        <div className="gx-date">
+          <input type="date" className="gl-date" id="gx-date" defaultValue={X.S.date || ''} min={A.today()} aria-label={U('gxDateL', 'Ngày thi')} />
+          <button type="button" className="btn b-r" data-gxdate="" onClick={(e) => dung(e.currentTarget)}>
+            {U('gxDateB', 'Dùng ngày này')}
+          </button>
+        </div>
+      ) : null}
+      <p className="gx-hint">{(G().hint || {}).when || ''}</p>
+    </>
+  );
+}
+
+/* ---------- Trình độ hiện tại, bài kiểm tra ngắn làm ngay trong câu này ---------- */
+function BaiKiemTra() {
+  const D = K().de,
+    t = D.nay()!,
+    QS = D.cau(t.ex, t.set),
+    q = QS[t.i],
+    cuoi = t.i + 1 === QS.length;
+  if (!q) return null;
+  const chon = (j: number, xong: boolean, nut: Element) => {
+    D.traLoi(t, j, xong);
+    veLai(nut);
+  };
+  return (
+    <div className="gf-test" aria-live="polite">
+      <div className="gf-th">
+        <b>{U('gfTestT', 'Kiểm tra trình độ')}</b>
+        <span className="muted">{U('gfTestN', 'Câu {i}/{n}', { i: t.i + 1, n: QS.length })}</span>
+      </div>
+      <i className="gf-bar">
+        <b style={{ width: Math.round((t.i / QS.length) * 100) + '%' }} />
+      </i>
+      <p className="gf-q">{q.q}</p>
+      <div key={t.i} className="gl-opts gf-opts" role="radiogroup">
+        {(t.perm[t.i] || q.o.map((_, j) => j)).map((j) => (
+          <button key={j} type="button" role="radio" data-gfa={j} aria-checked={t.ans[t.i] === j} onClick={(e) => chon(j, false, e.currentTarget)}>
+            {q.o[j]}
+          </button>
+        ))}
+      </div>
+      {cuoi && t.ans[t.i] != null ? (
+        <button type="button" className="btn b-r" data-gfa={t.ans[t.i]} data-gfend="" onClick={(e) => chon(t.ans[t.i], true, e.currentTarget)}>
+          {U('gfEnd', 'Xem kết quả')}
+        </button>
+      ) : null}
+      <div className="gf-tf">
+        {t.i ? (
+          <button
+            type="button"
+            className="btn btn-sm b-o"
+            data-gfprev=""
+            onClick={(e) => {
+              t.i = Math.max(0, t.i - 1);
+              D.luu(t);
+              veLai(e.currentTarget);
+            }}
+          >
+            <Icon ve="prev" s={14} />
+            {' ' + U('gfPrev', 'Câu trước')}
+          </button>
+        ) : (
+          <span />
+        )}
+        <button
+          type="button"
+          className="btn b-link gf-sub"
+          data-gfquit=""
+          onClick={(e) => {
+            D.luu(null);
+            veLai(e.currentTarget);
+          }}
+        >
+          {U('gfQuit', 'Dừng bài để tự chọn trình độ')}
+        </button>
+      </div>
+      <small className="muted">{U('gfTestNote', 'Câu hỏi đi từ dễ đến khó. Câu nào không biết, bạn cứ chọn đáp án thấy hợp lý nhất.')}</small>
+    </div>
+  );
+}
+/* Kết quả bài vừa làm. Bài xếp khác mức khách tự chọn thì nói vì sao và cho chọn (vòng chấm 2) */
+function KetQuaKiemTra({ X }: { X: TrangThai }) {
+  const tuChon = String(X.f.selfNow || ''),
+    cu = X.LD.some((l) => l[0] === tuChon) ? tuChon : '',
+    khac = !!cu && cu !== X.S.tested,
+    can = String(X.f.nextNeed || '')
+      .split('|')
+      .filter(Boolean),
+    vua = K().de.vua(),
+    cauVua: CauKiemTra[] = vua && vua.ex === X.ex ? K().de.cau(vua.ex, vua.set) : [];
+  return (
+    <div className="gx-tres" role="status">
+      <span className="gx-tres-ic">
+        <Icon ve="check" s={20} />
+      </span>
+      <div>
+        <b>{U('gxTestResT', 'Kết quả: đúng {s} câu', { s: X.f.score })}</b>
+        {khac ? (
+          <>
+            <p>
+              {U('gxTestDiff', 'Bạn tự chọn {tu}, bài kiểm tra xếp {muc}.', { tu: cu, muc: X.S.tested }) +
+                (can.length === 2 ? ' ' + U('gxTestNeed', 'Đúng từ {can} câu thì app xếp {tren}.', { can: can[0], tren: can[1] }) : '')}
+            </p>
+            <p className="gx-sm">
+              {U('gxTestWhy', 'Mức đang có khác thì số chặng khác, nên số tuần và học phí đổi theo. Bạn chọn mức nào cũng được.')}
+            </p>
+          </>
+        ) : (
+          <p>
+            {U('gxTestRes', 'App xếp bạn ở mức {muc}. Bạn vẫn đổi được ở danh sách bên dưới.', {
+              muc: (X.LD.find((l) => l[0] === X.S.tested) || [, X.S.tested])[1],
+            })}
+          </p>
+        )}
+        {vua ? <CauSaiKiemTra ds={cauVua} ans={vua.ans} /> : null}
+        <div className="gx-tres-b">
+          <button type="button" className="btn b-r gx-solid" data-gxstep={X.left[0] || 'res'} onClick={(e) => diToi(X.left[0] || 'res', e.currentTarget)}>
+            {(khac ? U('gxTestUse', 'Theo bài kiểm tra: {muc}', { muc: X.S.tested }) : U('gxTestGo', 'Dùng mức này, đi tiếp')) + ' '}
+            <Icon ve="next" s={16} />
+          </button>
+          {khac ? (
+            <button type="button" className="btn b-o" data-gf="now" data-gv={cu} onClick={(e) => traLoi('now', cu, e.currentTarget)}>
+              {U('gxTestKeep', 'Giữ mức tôi chọn: {tu}', { tu: cu })}
+            </button>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  );
+}
+function CauTrinhDo({ X }: { X: TrangThai }) {
+  if (X.testing) return <BaiKiemTra />;
+  const n = K().de.soCau(X.ex),
+    coDe = A.goalState!.testOn() && n > 0,
+    daLam = X.S.nowMode === 'test' && !!X.S.tested,
+    phut = (G().test || {}).minutes || 5;
+  return (
+    <>
+      {daLam && X.f.score ? <KetQuaKiemTra X={X} /> : null}
+      {coDe ? (
+        <>
+          <button
+            type="button"
+            className={'gx-test' + (daLam ? '' : ' rec')}
+            data-gftest=""
+            onClick={(e) => {
+              if (K().de.moi(X.ex)) K().datBuoc('now');
+              veLai(e.currentTarget);
+            }}
+          >
+            <span className="gx-test-ic">
+              <Icon ve="test" s={22} />
+            </span>
+            <span>
+              <b>{daLam ? U('gfRetest', 'Làm đề khác') : U('gxTestT', 'Làm bài {n} câu, khoảng {phut} phút', { n, phut })}</b>
+              <small>
+                {daLam
+                  ? U('gxTestDone', 'Đề mới khác đề vừa làm.', { s: X.f.score || '' })
+                  : U('gxTestS', 'Mất thêm khoảng {phut} phút, nhưng app chọn được chặng bắt đầu sát với bạn hơn.', { phut })}
+              </small>
+            </span>
+            <Icon ve="next" s={18} />
+          </button>
+          <p className="gx-or">{U('gxOr', 'Hoặc bạn tự chọn')}</p>
+        </>
+      ) : null}
+      <LuaChonTo k="now" ds={X.LD.map((l): LuaChon => [l[0], l[1]])} nay={X.now} />
+      {daLam ? <p className="gx-hint">{U('gfTestHint', 'Bài này chưa kiểm tra Nghe, Nói, Viết. Bạn nên học thử Bài 1 để xem có vừa sức không.')}</p> : null}
+    </>
+  );
+}
+function MotCau({ X }: { X: TrangThai }): [string, ReactNode] {
+  switch (X.step) {
+    case 'exam':
+      return [!X.ex && X.f.unsure ? U('gfWhyQ', 'Bạn cần chứng chỉ để làm gì?') : U('gExamQ', 'Bạn thi gì?'), <CauKyThi X={X} />];
+    case 'goal':
+      return [U('gxGoalQ', 'Bạn cần đạt mức nào?'), <LuaChonTo k="goal" ds={X.GL.map((x): LuaChon => [x[0], x[0], x[1]])} nay={X.goal} />];
+    case 'when':
+      return [U('gfWhenQ', 'Khi nào bạn thi?'), <CauNgayThi X={X} />];
+    case 'now':
+      return [U('gfNowQ', 'Hiện bạn đang ở trình độ nào?'), <CauTrinhDo X={X} />];
+    default:
+      return [U('gfHpdQ2', 'Mỗi ngày bạn học được bao lâu?'), <LuaChonTo k="hpd" ds={K().gio()} nay={X.hpd} />];
+  }
+}
+
+/* Cột phải (máy tính): lộ trình hình thành dần theo câu trả lời */
+function LoTrinhDan({ X }: { X: TrangThai }) {
+  if (!X.ex)
+    return (
+      <div className="gx-pv gx-pv0">
+        <div className="gx-eb">{U('gxPvT', 'Lộ trình của bạn sẽ hiện ở đây')}</div>
+        <p>{U('gxPvS', 'Bạn trả lời đến đâu, các chặng, số tuần và học phí hiện ra đến đó.')}</p>
+        <ol className="gx-legs gx-skel" aria-hidden="true">
+          {[1, 2, 3].map((i) => (
+            <li key={i}>
+              <i>{i < 3 ? i : <Icon ve="timer" s={13} />}</i>
+              <b>{i < 3 ? U('gxSkLeg', 'Chặng ? → ?') : U('gfMockLeg', 'Luyện đề trước khi thi')}</b>
+              <span>{'? ' + U('gfWeeks', 'tuần')}</span>
+            </li>
+          ))}
+        </ol>
+        <div className="gx-bub">
+          <Hinh mood="hi" s={40} />
+          <span>
+            <TenBe />
+            {': ' + U('gxPvBub', 'Mình đi cùng bạn trong mỗi bài học nha!')}
+          </span>
+        </div>
+      </div>
+    );
+  let duong = A.pathOf(X.ex).filter((id) => {
+    const c = A.findCourse(id);
+    return !!c && !c.altOf;
+  });
+  /* đầu ra B1: dừng ở chặng tới B1, không hiện B1 → B2 */
+  const cuoi = X.goal ? duong.findIndex((id) => String(A.findCourse(id)!.target) === X.goal) : -1;
+  if (cuoi >= 0) duong = duong.slice(0, cuoi + 1);
+  let L: [string, number][] = duong.map((id) => [id, 0]),
+    ghi = U('gxPvLv', 'Chặng bắt đầu tùy vào trình độ của bạn.');
+  const R = X.goal && X.now ? K().tinh(X) : null;
+  if (R && R.ok && R.courses.length && !R.cls) {
+    const tong = R.ownW || R.weeks,
+      SP = A.goalSplit(Object.assign({}, R, { weeks: tong })),
+      tuan = (id: string) => (X.hpd ? (SP.find((x) => x.id === id) || { weeks: 0 }).weeks : 0);
+    L = [...new Set(R.courses.map((c) => c.id))].map((id) => [id, tuan(id)]);
+    if (tuan('mock')) L.push(['mock', tuan('mock')]);
+    ghi = X.hpd
+      ? U('gxPvWk', 'Tổng cộng khoảng {tuan} tuần nếu bạn học {gio} mỗi ngày.', { tuan: tong, gio: K().tenGio(X.hpd) })
+      : U('gxPvHpd', 'Số tuần sẽ hiện khi bạn chọn giờ học mỗi ngày.');
+  }
+  return (
+    <div className="gx-pv">
+      <div className="gx-eb">{U('gfResT', 'Lộ trình {kythi} {dau} của bạn', { kythi: X.ex, dau: X.goal || '' })}</div>
+      <ol className="gx-legs">
+        {L.map(([id, w], i) => (
+          <li key={id} className={X.now ? undefined : 'dim'}>
+            <i>{id === 'mock' ? <Icon ve="timer" s={13} /> : i + 1}</i>
+            <b>{id === 'mock' ? U('gfMockLeg', 'Luyện đề trước khi thi') : U('gfLeg', 'Chặng {ten}', { ten: K().chang(id) })}</b>
+            {w ? <span>{U('gfLegW', 'khoảng {tuan} tuần', { tuan: w })}</span> : null}
+          </li>
+        ))}
+      </ol>
+      <p className="muted">{ghi}</p>
+    </div>
+  );
+}
+
+/* thoát tư vấn: câu trả lời vẫn giữ, trang chủ có nút Xem tiếp */
+const Thoat = () => (
+  <a className="btn btn-sm b-link gx-exit" href="#/">
+    <Icon ve="x" s={14} />
+    {' ' + U('gxExit', 'Về trang chủ')}
+  </a>
+);
+const NutBuoc = ({ b, i }: { b: string; i: number }) => (
+  <button type="button" className="on" data-gxstep={b} aria-label={U('gxProgGo', 'Về câu {i}', { i: i + 1 })} onClick={(e) => diToi(b, e.currentTarget)} />
+);
+function HoiLoTrinh() {
+  useDuLieu();
+  useLayoutEffect(() => {
+    const nay = K().nay().step,
+      lui = (e: PopStateEvent) => {
+        const k = e.state && e.state.gx;
+        if (!k) return;
+        K().de.luu(null);
+        K().datBuoc(k);
+        A.rerenderView();
+      };
+    try {
+      if (!history.state || history.state.gx !== nay) history.replaceState(Object.assign({}, history.state, { gx: nay }), '');
+    } catch (e) {
+      /* trình duyệt chặn: thôi */
+    }
+    addEventListener('popstate', lui);
+    return () => removeEventListener('popstate', lui);
+  }, []);
+  const X = K().nay(),
+    BUOC = X.steps;
+  if (X.step === 'res')
+    return (
+      <>
+        <Html h={A.earlyBanner()} />
+        <div className="gx-top">
+          <Thoat />
+          <div className="gx-steps">
+            {BUOC.map((b, i) => (
+              <NutBuoc key={b} b={b} i={i} />
+            ))}
+          </div>
+          <DaChon X={X} bam={diToi} />
+        </div>
+        <KetQuaKhach X={X} toi={diToi} />
+      </>
+    );
+  const i = BUOC.indexOf(X.step),
+    dau = i === 0 && !X.f.unsure && !X.ex,
+    [hoi, than] = MotCau({ X }),
+    lui = i > 0 && !X.testing,
+    tien = X.done && !X.testing;
+  return (
+    <>
+      <Html h={A.earlyBanner()} />
+      <div className="gx-ask">
+        <section className="gx-qcol" aria-live="polite">
+          <Thoat />
+          <div
+            className="gx-steps"
+            role="progressbar"
+            aria-valuemin={1}
+            aria-valuemax={BUOC.length}
+            aria-valuenow={i + 1}
+            aria-label={U('gxProg', 'Câu {i} trên {n}', { i: i + 1, n: BUOC.length })}
+          >
+            {BUOC.map((b, j) => (j < i && !X.testing ? <NutBuoc key={b} b={b} i={j} /> : <i key={b} className={j <= i ? 'on' : ''} />))}
+          </div>
+          <DaChon X={X} nay={X.step} bam={diToi} />
+          {X.testing ? null : (
+            <>
+              <div className="gx-askbe">
+                <Hinh mood={i === BUOC.length - 1 ? 'yay' : 'think'} s={40} />
+                <p>
+                  <TenBe />
+                  {': ' + U('gxBe_' + X.step, LOI[X.step] || '')}
+                </p>
+              </div>
+              <div className="gx-eb">{dau ? U('gxQ1Eb', 'Khoảng 1 phút, không cần tài khoản') : U('gxQEb', 'Câu {i}/{n}', { i: i + 1, n: BUOC.length })}</div>
+              <h1 className="gx-q">{hoi}</h1>
+            </>
+          )}
+          {than}
+          {lui || tien ? (
+            <div className="gx-nav">
+              {lui ? (
+                <button type="button" className="btn btn-sm b-o" data-gxstep={BUOC[i - 1]} onClick={(e) => diToi(BUOC[i - 1], e.currentTarget)}>
+                  <Icon ve="prev" s={14} />
+                  {' ' + U('gfPrev', 'Câu trước')}
+                </button>
+              ) : null}
+              {tien ? (
+                <button type="button" className="btn btn-sm b-o" data-gxstep="res" onClick={(e) => diToi('res', e.currentTarget)}>
+                  {U('gxSeeRes', 'Xem lộ trình') + ' '}
+                  <Icon ve="next" s={14} />
+                </button>
+              ) : null}
+            </div>
+          ) : null}
+          {dau ? (
+            <p className="gx-hint">
+              {U('gxSkip', 'Muốn xem trước?') + ' '}
+              <a href="#/hoc-thu">{U('gxSkipTry', 'Học thử ngay')}</a>
+              {' · '}
+              <a href="#/khoa-hoc">{U('gxSkipFee', 'Xem học phí')}</a>
+            </p>
+          ) : null}
+        </section>
+        <aside className="gx-pcol">
+          <LoTrinhDan X={X} />
+          {X.testing ? null : (
+            <figure className="gx-pclip">
+              <SanKhau c="lo-trinh" co={64} />
+              <figcaption>{U('gxTvCap', 'Trả lời xong, lộ trình của bạn nằm trong app như thế này.')}</figcaption>
+            </figure>
+          )}
+        </aside>
+      </div>
+    </>
+  );
+}
+/* Chọn một thẻ tốc độ ở kết quả: thẻ có đầu vào riêng thì hỏi lại dưới thẻ, kéo câu hỏi vào tầm mắt */
+export function chonTocDo(X: TrangThai, id: string, nut: Element) {
+  if (!A.goalState!.pacePick(A.goalState!.get(), X.R!, id))
+    setTimeout(() => {
+      const o = document.querySelector('.gl-pask');
+      if (o && o.getBoundingClientRect().bottom > innerHeight - 90) o.scrollIntoView({ block: 'center', behavior: muot() });
+    }, 60);
+  veLai(nut);
+}
+
+/* 'ask' = #/tu-van; không có = #/ (Trang chủ khách, màn mở đầu) */
+dangKy('guestFind', (che) => ({
+  title: U('gfTitle', 'Tư vấn lộ trình'),
+  edit: () => '#/chu-giao-dien',
+  than: che === 'ask' ? <HoiLoTrinh /> : <TrangKhach />,
+}));

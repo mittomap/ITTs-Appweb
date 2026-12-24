@@ -22,10 +22,11 @@
   A.tamMark = (m) => (m && m.tam ? ` <i class="tag t-amb sh-tam">${esc(U('giaTam', 'Giá tạm'))}</i>` : '');
   /* Thanh chọn cách mua + thanh trượt số lượng. o: { k: cách mua đang xem, n, sl: mã thanh trượt (data-gr), attr: thuộc tính nút (data-...), on: cách mua đang chọn ở thẻ khác } */
   A.mentorSeg = (k, attr, cls, on, onTx) => { const M = A.mentorModes(); return M.length > 1 ? `<div class="sh-seg${cls ? ' ' + cls : ''}" role="radiogroup" aria-label="${esc(U('mtHow', 'Cách mua Mentor'))}">${M.map((m) => `<button type="button" role="radio" ${attr}="${m[0]}" aria-checked="${m[0] === k}">${on && on === m[0] && m[0] !== k ? `<i role="img" title="${esc(onTx || 'đang chọn')}" aria-label="${esc(onTx || 'đang chọn')}">${A.icon.check(14)}</i>` : ''}${esc(m[1])}</button>`).join('')}</div>` : ''; };
-  A.mentorSlider = (k, n, sl) => { const X = unit(k), m = A.mentorModes().find((x) => x[0] === k); if (!X || !m) return ''; const mx = A.unitMax(X), ST = Array.from({ length: mx }, (_, i) => i + 1);
-    A.glFmt[sl] = (v) => v + ' ' + m[2] + ' · ' + A.money(A.unitPrice(X, v));
-    const mid = mx > 6 ? [Math.round(mx / 2)] : ST.slice(1, -1);
-    return `<div class="sh-mo mt-sl">${A.glSlider(sl, ST, Math.min(n, mx), A.glFmt[sl], U('mtQty', 'Số {dv} hỏi Mentor', { dv: m[2] }), ST.filter((v) => v === 1 || v === mx || mid.includes(v)).map((v) => [v, v === mx && mx > 1 ? v + ' ' + m[2] : String(v)]), null)}</div>`; };
+  /* Thanh trượt số ngày, tuần, tháng Mentor: { moc, chu(v), nhan, vach } cho màn React (MucThemNua); A.mentorSlider: bản chuỗi */
+  A.mentorThanh = (k) => { const X = unit(k), m = A.mentorModes().find((x) => x[0] === k); if (!X || !m) return null; const mx = A.unitMax(X), ST = Array.from({ length: mx }, (_, i) => i + 1), mid = mx > 6 ? [Math.round(mx / 2)] : ST.slice(1, -1);
+    return { moc: ST, chu: (v) => v + ' ' + m[2] + ' · ' + A.money(A.unitPrice(X, v)), nhan: U('mtQty', 'Số {dv} hỏi Mentor', { dv: m[2] }), vach: ST.filter((v) => v === 1 || v === mx || mid.includes(v)).map((v) => [v, v === mx && mx > 1 ? v + ' ' + m[2] : String(v)]) }; };
+  A.mentorSlider = (k, n, sl) => { const T = A.mentorThanh(k); if (!T) return ''; A.glFmt[sl] = T.chu;
+    return `<div class="sh-mo mt-sl">${A.glSlider(sl, T.moc, Math.min(n, T.moc.length), T.chu, T.nhan, T.vach, null)}</div>`; };
 
   /* ---------- Chiến dịch ưu đãi ---------- */
   A.campTo = (c) => U('campEnd', 'đến hết {ngay}', { ngay: dmy(c.to) });

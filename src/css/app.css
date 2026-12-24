@@ -1680,7 +1680,7 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 /* Bài đọc tự trượt mở (RULES.passageOpen): khung cao dần từ 0 tới cỡ thật, chữ hiện dần. Máy bật giảm chuyển động thì tắt theo luật chung ở đầu file */
 .dr .passage{max-height:min(300px,30vh)} /* bài đọc mở sẵn vẫn để thấy câu hỏi và đáp án đầu ở màn đầu (cả điện thoại nhỏ, xoay ngang) */
 .dr .passage>h4:first-child{display:none} /* tên bài đã ở thanh Bài đọc ngay trên, không lặp */
-.dr .passage.p-in{animation:pIn .42s cubic-bezier(.2,.7,.2,1);overflow:hidden}
+.dr .passage.p-in{animation:pIn .42s cubic-bezier(.2,.7,.2,1)}
 @keyframes pIn{from{max-height:0;opacity:0;padding-top:0;padding-bottom:0}}
 .dr .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
 .dr .opt{position:relative;transition:transform .12s,border-color .15s}
@@ -3373,7 +3373,7 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .gl-cards button:disabled small{color:var(--faint)}
 @media (max-width:559px){.gl-cards.sub{grid-template-columns:minmax(0,1fr)}}
 /* Điện thoại: 4, 5 lựa chọn mà chia đủ cột thì mỗi ô còn 60px, chữ gãy từng tiếng; xếp 2 cột, số lẻ thì ô đầu cả hàng */
-@media (max-width:559px){.gl-cards:not(.sub,.gl-moc):is([style*="--n:4"],[style*="--n:5"]){grid-template-columns:repeat(2,minmax(0,1fr))}.gl-cards:not(.sub,.gl-moc)[style*="--n:5"]>:first-child{grid-column:1/-1}}
+@media (max-width:559px){.gl-cards:not(.sub,.gl-moc):is([data-cot="4"],[data-cot="5"]){grid-template-columns:repeat(2,minmax(0,1fr))}.gl-cards:not(.sub,.gl-moc)[data-cot="5"]>:first-child{grid-column:1/-1}}
 .gl-date{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);max-width:260px}
 .gl-test{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;border-radius:12px;background:var(--soft2);font-size:14px}
 .gl-mini{display:none}

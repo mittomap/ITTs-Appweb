@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu a89d92121f84550c */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 259988c5e41e5311 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -1991,8 +1991,8 @@
     ] });
   }
   function KhoaMau() {
-    const O3 = import_app10.A.demoOwn(), D = import_app10.A.demoAdd(), n = D.mods.filter((x) => x in import_app10.A.MODULES).length;
-    const dang = [O3.length ? O3.join(", ") : import_app10.A.uiTx("demoOwnNone", {})].concat(
+    const O4 = import_app10.A.demoOwn(), D = import_app10.A.demoAdd(), n = D.mods.filter((x) => x in import_app10.A.MODULES).length;
+    const dang = [O4.length ? O4.join(", ") : import_app10.A.uiTx("demoOwnNone", {})].concat(
       D.mt.length ? import_app10.A.uiTx("demoAddMt", {}) + " " + D.mt.map((k) => import_app10.A.uiTx("demoAdd_" + k, {})).join(", ") : [],
       n ? import_app10.A.uiTx("demoAddN", { n }) : []
     ).join(" · ");
@@ -3298,7 +3298,7 @@
   var theCau = (i, list) => ({ "data-rlq": i, "data-rlp": list ? list.join(",") : void 0, tabIndex: -1 });
   var khungDoc = (K) => ({ "data-rlwrap": K, "data-rlt": import_app18.A.rl.dang(K) });
   var cot = (px) => ({ gridTemplateColumns: `minmax(0,${px}px)`, justifyContent: "center" });
-  var NutDanhDau = ({ ma, bat, bam }) => /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("button", { type: "button", className: "rp-btn rl-flag", "data-flag": ma, "aria-pressed": bat, title: "Đánh dấu để xem lại trước khi nộp", onClick: bam, children: [
+  var NutDanhDau = ({ ma: ma2, bat, bam }) => /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("button", { type: "button", className: "rp-btn rl-flag", "data-flag": ma2, "aria-pressed": bat, title: "Đánh dấu để xem lại trước khi nộp", onClick: bam, children: [
     /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_chung20.Icon, { ve: "mark", s: 14 }),
     /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { children: bat ? "Đã đánh dấu" : "Đánh dấu" })
   ] });
@@ -3327,7 +3327,7 @@
     )) });
   }
   function ONghe({
-    ma,
+    ma: ma2,
     dang,
     nhan,
     ten,
@@ -3338,7 +3338,7 @@
     children
   }) {
     return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "audio", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", { className: "play" + (dang ? " on" : ""), "data-play": ma, disabled: khoa, "aria-label": nhan, onClick: bam, children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_chung20.Icon, { ve: hinh || (dang ? "stop" : "play") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", { className: "play" + (dang ? " on" : ""), "data-play": ma2, disabled: khoa, "aria-label": nhan, onClick: bam, children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_chung20.Icon, { ve: hinh || (dang ? "stop" : "play") }) }),
       ben,
       /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "meta", children: [
         /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("b", { children: ten }),
@@ -4505,8 +4505,8 @@
       /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(LamBai3, { M, phan: phan2 }, M.lan)
     ] }) : /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(ChoBatDau, { M }) });
   }
-  (0, import_man18.dangKy)("exam", (ma, cach) => {
-    const id = ma || "", T = import_app24.A.PRACTICE.find((x) => x.id === id);
+  (0, import_man18.dangKy)("exam", (ma2, cach) => {
+    const id = ma2 || "", T = import_app24.A.PRACTICE.find((x) => x.id === id);
     if (T && import_app24.A.examOff(import_app24.A.examOf(T))) return null;
     if (!import_app24.A.guestCan("p", id) && !import_app24.A.testDone("p", id))
       return () => import_app24.A.testWall("Luyện tập", "p", id);
@@ -4520,48 +4520,823 @@
     return { title: T.title, full: true, edit: () => `#/soan/luyen-tap/${T.skill}/${import_app24.A.PRACTICE.indexOf(T)}`, than: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(MotDe, { M }) };
   });
 
-  // man/thi-thu/ThiThu.tsx
-  var import_react17 = __toESM(require_react());
+  // man/luyen-tap/LuyenNhanh.tsx
   var import_app25 = __toESM(require_app());
   var import_chung24 = __toESM(require_chung());
   var import_html16 = __toESM(require_html());
   var import_man19 = __toESM(require_man());
   var import_jsx_runtime23 = __toESM(require_jsx_runtime());
-  var t3 = import_app25.A.uiTx;
-  var phan = (T) => T.secs || import_app25.A.mockSecs();
+  var GIAY = 300;
+  var MayNhanh = class extends May {
+    constructor(kind, bai, maBai, Q) {
+      super();
+      __publicField(this, "kind", kind);
+      __publicField(this, "bai", bai);
+      __publicField(this, "maBai", maBai);
+      __publicField(this, "Q");
+      __publicField(this, "qi", 0);
+      __publicField(this, "pick", null);
+      /* đáp án đã chấm */
+      __publicField(this, "sel", null);
+      /* đang chọn, chưa chấm: chạm nhầm không mất câu */
+      __publicField(this, "res", []);
+      __publicField(this, "combo", 0);
+      __publicField(this, "best", 0);
+      __publicField(this, "fx", false);
+      /* vừa chấm xong: bé, chấm tiến độ nảy nhẹ một lần */
+      __publicField(this, "dangNghe", false);
+      __publicField(this, "truot", false);
+      /* bài đọc vừa mở ra: chạy hiệu ứng trượt */
+      __publicField(this, "t0", performance.now());
+      __publicField(this, "tEnd", 0);
+      /* Bài đọc mở sẵn theo RULES.passageOpen. muon: học viên bấm Thu gọn, Xem bài đọc thì giữ cho các câu sau của lượt.
+         Chấm xong thì luôn mở để thấy chỗ tô bằng chứng, Thu gọn lúc này chỉ áp cho câu đang xem (muonCau) */
+      __publicField(this, "muon", null);
+      __publicField(this, "muonCau", null);
+      __publicField(this, "daMo", null);
+      __publicField(this, "bamMo", false);
+      __publicField(this, "ma", Date.now().toString(36));
+      __publicField(this, "SK");
+      __publicField(this, "nhipGio", null);
+      __publicField(this, "tiep", false);
+      __publicField(this, "con", () => Math.max(0, GIAY - Math.floor((performance.now() - this.t0) / 1e3)));
+      __publicField(this, "dung", () => this.res.filter(Boolean).length);
+      __publicField(this, "chon", (k) => {
+        if (this.pick != null) return;
+        this.sel = k;
+        this.veCau();
+      });
+      __publicField(this, "kiemTra", () => {
+        if (this.pick != null || this.sel == null || !this.goc) return;
+        const c = this.cau, goc = this.goc, nut = () => goc.querySelector(`[data-pk="${this.pick}"]`), ok = this.sel === c.q.a;
+        this.pick = this.sel;
+        this.sel = null;
+        import_app25.A.tts.stop();
+        this.dangNghe = false;
+        this.res[this.qi] = ok;
+        import_app25.A.tieng(ok ? "ok" : "no");
+        import_app25.A.recordQ(c.T, c.i, ok, this.pick);
+        import_app25.A.store.markDay();
+        if (import_app25.A.pace) import_app25.A.pace.after(import_app25.A.pace.answer(this.maNhip(), ok));
+        const y0 = nut().getBoundingClientRect().top;
+        this.combo = ok ? this.combo + 1 : 0;
+        this.best = Math.max(this.best, this.combo);
+        this.fx = true;
+        this.luu();
+        this.veCau();
+        const n = nut();
+        if (n) window.scrollBy(0, n.getBoundingClientRect().top - y0);
+        if (this.qi + 1 >= this.Q.length) import_app25.A.weakNudge();
+        const m = goc.querySelector("mark.ev"), pv = m && m.closest(".passage");
+        if (pv) pv.scrollTo({ top: Math.max(0, m.offsetTop - pv.offsetTop - 40), behavior: "smooth" });
+      });
+      __publicField(this, "moBai", () => {
+        const nay = !this.mo;
+        if (this.pick != null) this.muonCau = nay;
+        else this.muon = nay;
+        this.bamMo = nay;
+        this.veCau(true);
+      });
+      __publicField(this, "phat", () => {
+        if (this.dangNghe) {
+          import_app25.A.tts.stop();
+          this.dangNghe = false;
+        } else if (import_app25.A.tts.play(this.cau.q.audio, () => {
+          this.dangNghe = false;
+          this.ve();
+        }))
+          this.dangNghe = true;
+        else import_app25.A.toast("Trình duyệt này chưa hỗ trợ đọc to.");
+        this.veCau();
+      });
+      __publicField(this, "sau", () => {
+        if (this.pick == null) return;
+        this.qi++;
+        this.pick = this.sel = this.muonCau = null;
+        this.luu();
+        if (this.xong) {
+          const r = this.dung(), n = this.Q.length;
+          this.tEnd = performance.now();
+          if (this.daily) import_app25.A.luyenNhanh.ghiNgay(r, n);
+          if (this.bai) {
+            this.bai.res = { r, n, at: Date.now() };
+            import_app25.A.store.save();
+          }
+        }
+        this.veCau(true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      __publicField(this, "lai", () => {
+        this.ma = Date.now().toString(36);
+        this.Q = import_app25.A.luyenNhanh.chon(this.kind, this.bai);
+        this.qi = this.tEnd = this.combo = this.best = 0;
+        this.pick = this.sel = this.muon = this.muonCau = null;
+        this.daMo = null;
+        this.res = [];
+        this.t0 = performance.now();
+        this.veCau(true);
+        window.scrollTo({ top: 0 });
+      });
+      this.Q = Q;
+      this.SK = "itts-exam-nhanh-" + (maBai ? "hw" : kind);
+      try {
+        const v = JSON.parse(localStorage.getItem(this.SK) || "null");
+        if (v && v.d === import_app25.A.today() && v.h === maBai && Array.isArray(v.ks) && Array.isArray(v.res) && v.qi < v.ks.length) {
+          const L = v.ks.map((k) => import_app25.A.luyenNhanh.lai(k));
+          if (L.every(Boolean)) {
+            this.Q = L;
+            this.qi = v.qi;
+            this.pick = v.pick;
+            this.res = v.res;
+            this.combo = v.combo || 0;
+            this.best = v.best || 0;
+            this.ma = v.run || this.ma;
+            this.t0 = performance.now() - (v.s || 0) * 1e3;
+            this.tiep = true;
+          }
+        }
+      } catch (e) {
+      }
+      this.tinhMo();
+    }
+    get daily() {
+      return this.kind === "daily";
+    }
+    get xong() {
+      return this.qi >= this.Q.length;
+    }
+    get cau() {
+      return this.Q[this.qi];
+    }
+    get mo() {
+      return this.pick != null ? this.muonCau !== false : this.muon != null ? this.muon : import_app25.A.rule("passageOpen") !== false;
+    }
+    luu() {
+      try {
+        if (this.xong || !this.res.length) localStorage.removeItem(this.SK);
+        else {
+          const { qi, pick, res, combo, best } = this;
+          localStorage.setItem(
+            this.SK,
+            JSON.stringify({ d: import_app25.A.today(), h: this.maBai, ks: this.Q.map((x) => x.k), qi, pick, res, combo, best, run: this.ma, s: Math.round((performance.now() - this.t0) / 1e3) })
+          );
+        }
+      } catch (e) {
+      }
+    }
+    /* Nhịp học: đo từ lúc câu hiện tới lúc chấm */
+    maNhip() {
+      return "q:" + this.cau.k + ":" + this.ma + this.qi;
+    }
+    doNhip() {
+      if (!import_app25.A.pace) return;
+      if (this.xong) return import_app25.A.pace.leave();
+      const c = this.cau;
+      if (this.pick == null) import_app25.A.pace.start(this.maNhip(), { kd: "q." + c.t, sk: c.T.skill, e: import_app25.A.pace.est.drill(c.T, c.q), rd: import_app25.A.luyenNhanh.daGap(c.k) });
+    }
+    /* Câu hỏi nói thẳng tới một đoạn ("What does notice 5 mean?"): khung bài đọc cuộn sẵn tới đoạn đó */
+    toiDoan() {
+      if (this.pick != null || this.xong || !this.goc) return;
+      const pv = this.goc.querySelector(".dr .passage"), m = /\b(?:notice|text|paragraph|email|message|sign|advert|person|đoạn)\s*(\d+)\b/i.exec(this.cau.q.p || ""), e = pv && m && pv.querySelectorAll("p")[+m[1] - 1];
+      if (e) pv.scrollTop = Math.max(0, e.offsetTop - pv.offsetTop - 8);
+    }
+    /* Chỉ trượt khi bài đọc vừa mở ra (đổi bài, bấm mở), không chạy lại khi chọn đáp án */
+    tinhMo() {
+      const T = this.xong ? null : this.cau.T, co = !!T && T.skill === "reading" && this.mo;
+      this.truot = co && this.daMo !== T && (this.pick == null || this.bamMo);
+      this.daMo = co ? T : null;
+      this.bamMo = false;
+    }
+    veCau(doiCau = false) {
+      this.tinhMo();
+      this.ve();
+      this.fx = false;
+      if (doiCau) this.toiDoan();
+      this.doNhip();
+    }
+    vao() {
+      this.toiDoan();
+      this.doNhip();
+      if (this.tiep) import_app25.A.toast(import_app25.A.uiTx("drGo"));
+      this.tiep = false;
+      if (this.daily) this.nhipGio = setInterval(() => this.nhip(), 1e3);
+    }
+    ra() {
+      if (this.nhipGio) clearInterval(this.nhipGio);
+      this.nhipGio = null;
+      import_app25.A.tts.stop();
+      if (import_app25.A.pace) import_app25.A.pace.pause();
+    }
+  };
+  function HangCham({ M }) {
+    const { Q, qi, res, fx } = M;
+    return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("ol", { className: "dr-dots", "aria-label": `Tiến độ ${Math.min(qi + 1, Q.length)}/${Q.length}`, children: Q.map((x, i) => {
+      const st = res[i] === true ? "ok" : res[i] === false ? "no" : i === qi ? "cur" : "";
+      return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("li", { className: st + (fx && i === qi ? " pop" : ""), title: `Câu ${i + 1}: ${import_app25.A.QTYPES[x.t].name}`, children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { children: st === "ok" ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_chung24.Icon, { ve: "check", s: 14 }) : st === "no" ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_chung24.Icon, { ve: "x", s: 14 }) : i + 1 }) }, i);
+    }) });
+  }
+  function GioNhanh({ M }) {
+    useNhip(M);
+    const L = M.con();
+    return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("span", { className: "dr-pill tm" + (L < 60 ? " low" : ""), id: "dr-t", "aria-label": "Thời gian còn lại", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_chung24.Icon, { ve: "clock", s: 15 }),
+      " ",
+      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { children: import_app25.A.fmt(L) })
+    ] });
+  }
+  function DauCau({ M }) {
+    const { pick, combo, qi, fx, cau } = M, ok = pick != null && pick === cau.q.a, D = import_app25.A.QTYPES[cau.t], mood = pick == null ? "think" : ok ? combo >= 3 ? "combo" : "ok" : "sad", noi = pick == null ? import_app25.A.line("think", qi) : ok ? combo >= 3 ? import_app25.A.line("combo", combo, combo) : import_app25.A.line("ok", qi + M.res.length) : import_app25.A.line("no", qi);
+    return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "dr-hero" + (fx ? " fx" : ""), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "dr-bd", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_html16.Html, { h: import_app25.A.buddyArt(mood, 64) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "dr-say", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("small", { children: [
+          `Câu ${qi + 1}/${M.Q.length} · `,
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("b", { children: D.name }),
+          ` · ${D.skill === "reading" ? "Đọc" : "Nghe"}`
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_html16.Html, { h: noi }) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "dr-pills", children: [
+        M.daily ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(GioNhanh, { M }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("span", { className: "dr-pill cb" + (combo >= 2 ? " on" : "") + (fx && combo >= 2 ? " pop" : ""), title: "Số câu đúng liên tiếp", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_chung24.Icon, { ve: "flame", s: 15 }),
+          ` x${combo}`
+        ] })
+      ] })
+    ] });
+  }
+  function BaiDoc({ M, dau: dau2 }) {
+    const { T } = M.cau, P = T.passage, mo = M.mo;
+    return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(import_jsx_runtime23.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "dr-src", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { className: "dr-src-k", children: "Bài đọc" }),
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "dr-src-t", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("b", { children: P.title }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("small", { children: `${P.text.length} đoạn · ${T.title}` })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("button", { className: "btn btn-sm " + (mo || M.pick != null ? "b-o" : "b-r"), "data-act": "ptoggle", "aria-expanded": mo, "aria-controls": "dr-pass", onClick: M.moBai, children: mo ? "Thu gọn" : "Xem bài đọc" })
+      ] }),
+      mo ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "passage" + (M.truot ? " p-in" : ""), id: "dr-pass", tabIndex: 0, children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_html16.Html, { h: import_app25.A.passageHTML(T, dau2 ? [{ n: null, on: true, ...dau2 }] : []) }) }) : null
+    ] });
+  }
+  function BaiNghe({ M, dau: dau2 }) {
+    const { q } = M.cau, loi = M.pick != null ? import_app25.A.qt.scriptOf(q) : "";
+    return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(import_jsx_runtime23.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "audio", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("button", { className: "play" + (M.dangNghe ? " on" : ""), "data-act": "play", "aria-label": "Nghe đoạn", onClick: M.phat, children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_chung24.Icon, { ve: M.dangNghe ? "stop" : "play" }) }),
+        import_app25.A.tts.ok ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_html16.Html, { h: import_app25.A.tts.speedBtn() }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("b", { children: "Bấm để nghe" }),
+          M.pick == null ? "Khi luyện, bạn nghe lại được." : ""
+        ] })
+      ] }),
+      loi ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "transcript", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_html16.Html, { h: import_app25.A.markIn(loi, dau2 ? [{ n: null, on: true, ...dau2 }] : []) }) }) : null
+    ] });
+  }
+  function MotCau({ M }) {
+    const { pick, sel, cau, qi } = M, { T, q, i } = cau, doc3 = T.skill === "reading", dau2 = pick != null ? import_app25.A.qEvidence(T, q) : null, noi = `${T.title} · Câu ${i + 1}`, key = import_app25.A.optTxt(q.opts, q.a);
+    return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(import_jsx_runtime23.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(DauCau, { M }),
+      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(HangCham, { M }),
+      /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("section", { className: "card pad dr", children: [
+        doc3 ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(BaiDoc, { M, dau: dau2 }) : /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(BaiNghe, { M, dau: dau2 }),
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "eq-h", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h4", { children: q.p }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "rl-acts", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
+            import_html16.Html,
+            {
+              h: import_app25.A.askCtx(
+                { where: "Luyện nhanh · " + noi, part: doc3 ? "reading" : "listen", q: q.p || "", mine: import_app25.A.optTxt(q.opts, pick), right: pick != null ? key : "", opts: q.opts, key },
+                "sm"
+              ) + import_app25.A.reportBtn({ where: noi, key: "PRACTICE", path: [import_app25.A.PRACTICE.indexOf(T), "qs", i] }, "sm")
+            }
+          ) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(PhuongAn, { opts: q.opts, chon: pick != null ? pick : sel, dung: pick != null ? q.a : void 0, khoa: (k) => ({ "data-pk": String(k) }), bam: M.chon }),
+        pick != null ? /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(import_jsx_runtime23.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_html16.Html, { h: import_app25.A.qExplain(T, q, pick) }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "chips dr-next", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("button", { className: "btn b-r", "data-act": "next", onClick: M.sau, children: [
+            (qi + 1 < M.Q.length ? "Câu tiếp" : "Xem kết quả") + " ",
+            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_chung24.Icon, { ve: "next", s: 16 })
+          ] }) })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "dr-chk", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("button", { className: "btn " + (sel == null ? "b-x" : "b-g"), "data-act": "check", disabled: sel == null, onClick: M.kiemTra, children: "Kiểm tra" }) })
+      ] }, qi)
+    ] });
+  }
+  var PhaoGiay = () => /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "confetti", "aria-hidden": "true", children: Array.from({ length: 14 }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("i", { style: { "--x": `${i * 37 % 100}%`, "--d": `${i % 5 * 0.12}s`, "--r": `${i * 53 % 360}deg` } }, i)) });
+  var O3 = ({ so: so2, chu: chu6, cls }) => /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "dr-tile " + cls, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("b", { children: so2 }),
+    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("small", { children: chu6 })
+  ] });
+  function KetQua3({ M }) {
+    const { Q, res, daily } = M, r = M.dung(), n = Q.length, k = r >= n - 1 ? "win" : r >= n * 0.7 ? "ok" : r >= n / 2 ? "mid" : "meh";
+    return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("section", { className: "card dr-end", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "dr-end-hero", children: [
+        k === "win" ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(PhaoGiay, {}) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_html16.Html, { h: import_app25.A.buddyArt(k === "win" ? "win" : k === "ok" ? "ok" : k === "mid" ? "think" : "sad", 104) }),
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "eyebrow", children: daily ? "Luyện nhanh 5 phút" : "Luyện dạng " + import_app25.A.QTYPES[M.kind].name }),
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h2", { children: k === "win" ? "Xuất sắc!" : k === "ok" ? "Làm tốt lắm!" : k === "mid" ? import_app25.A.uiTx("drMidT", { r, n }) : "Cố thêm chút nữa nhé!" }),
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { className: "dr-end-say", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_html16.Html, { h: `${import_app25.A.buddyName()}: ${k === "mid" ? import_app25.A.esc(import_app25.A.uiTx("drMidS")) : import_app25.A.line(k, r)}` }) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "dr-end-body", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(HangCham, { M }),
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "dr-tiles", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(O3, { so: `${r}/${n}`, chu: "Câu đúng", cls: "g" }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(O3, { so: "x" + M.best, chu: "Combo", cls: "c" }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(O3, { so: import_app25.A.fmt(Math.round((M.tEnd - M.t0) / 1e3)), chu: "Thời gian", cls: "t" })
+        ] }),
+        daily ? /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("p", { className: "dr-streak", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_chung24.Icon, { ve: "flame", s: 16 }),
+          " Đã giữ chuỗi ngày học hôm nay. Chuỗi hiện tại: ",
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("b", { children: `${import_app25.A.store.streak()} ngày` }),
+          "."
+        ] }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "tb", children: Q.map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("span", { className: res[i] ? "ok" : "no", children: [
+          `${i + 1}. ${import_app25.A.QTYPES[x.t].name} `,
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_chung24.Icon, { ve: res[i] ? "check" : "x", s: 14 })
+        ] }, i)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "chips", children: [
+          import_app25.A.wbook && res.some((x) => x === false) ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_html16.Html, { h: import_app25.A.wbook.link("p", "") }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("a", { className: "btn b-o", href: "#/luyen-tap", children: "Về Luyện tập" }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("button", { className: "btn b-r", "data-act": "again", onClick: M.lai, children: daily ? "Thêm 5 câu" : "Luyện tiếp dạng này" })
+        ] })
+      ] })
+    ] });
+  }
+  function LuyenNhanh({ M }) {
+    const khung = useMay(M);
+    (0, import_man19.useChan)(!M.xong && (M.qi > 0 || M.pick != null) ? "Bạn đang làm dở lượt luyện này. Nếu thoát ra, hôm nay vào lại là làm tiếp từ câu này." : null);
+    return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { id: "dr-root", className: "stack dr-wrap", ...khung, children: M.xong ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(KetQua3, { M }) : /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(MotCau, { M }) });
+  }
+  (0, import_man19.dangKy)("drill", (kind0, maBai) => {
+    const bai = import_app25.A.luyenNhanh.bai(maBai);
+    if (maBai && !bai) return null;
+    const kind = bai ? bai.t : kind0 || "", daily = kind === "daily";
+    if (!daily && !import_app25.A.QTYPES[kind]) return null;
+    const Q = import_app25.A.luyenNhanh.chon(kind, bai);
+    if (!Q.length && !bai) {
+      const de = import_app25.A.luyenNhanh.coDe(kind);
+      if (de) return () => import_app25.A.testWall("Luyện tập", "p", de, !daily);
+    }
+    if (!Q.length) return null;
+    const M = new MayNhanh(kind, bai, maBai || "", Q);
+    return {
+      title: daily ? "Luyện nhanh 5 phút" : bai ? import_app25.A.uiTx("hwTitle") + ": " + import_app25.A.QTYPES[kind].name : "Luyện dạng " + import_app25.A.QTYPES[kind].name,
+      edit: () => daily ? "#/soan/luyen-tap" : "#/dang-cau-hoi",
+      crumb: ["#/luyen-tap", "Luyện tập"],
+      than: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(LuyenNhanh, { M })
+    };
+  });
+
+  // man/luyen-tap/SoCauSaiDe.tsx
+  var import_react17 = __toESM(require_react());
+  var import_app26 = __toESM(require_app());
+  var import_chung25 = __toESM(require_chung());
+  var import_html17 = __toESM(require_html());
+  var import_man20 = __toESM(require_man());
+  var import_jsx_runtime24 = __toESM(require_jsx_runtime());
+  var SO = {
+    p: { ten: "Luyện tập", ve: "#/luyen-tap", phu: "luyện đề và luyện nhanh", cach: "Làm đề Đọc, Nghe hoặc Luyện nhanh", edit: "#/soan/luyen-tap", url: () => import_app26.A.url.practiceWrong() },
+    m: { ten: "Thi thử", ve: "#/thi-thu", phu: "thi thử (Nghe, Đọc)", cach: "Làm xong một đề thi thử", edit: "#/soan/thi-thu", url: () => import_app26.A.url.mockWrong() }
+  };
+  var CHU = "ABCDEFGHIJ";
+  var cacDoan = (t4) => t4 == null ? [] : Array.isArray(t4) ? t4 : [t4];
+  function doanVan(r) {
+    const c = r.ctx;
+    if (!c) return null;
+    if (c.k === "pp") {
+      const T2 = import_app26.A.practiceOf(c.id);
+      return T2 && T2.passage ? /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("b", { children: T2.passage.title }),
+        T2.passage.text.map((p, i) => /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("p", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("b", { children: i + 1 }),
+          " " + p
+        ] }, i))
+      ] }) : null;
+    }
+    const T = import_app26.A.MOCKS.find((x) => x.id === c.id);
+    if (c.k === "mr") {
+      const P2 = T && T.R && T.R[c.pass];
+      return P2 ? /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("b", { children: P2.title }),
+        cacDoan(P2.text).map((p, i) => /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { children: p }, i))
+      ] }) : null;
+    }
+    const P = phanCua(r);
+    if (!P || P.audio != null || !(P.text || P.notices || P.docs)) return null;
+    return /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, { children: [
+      cacDoan(P.text).map((p, i) => /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { children: p }, i)),
+      (P.notices || []).map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("p", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("b", { children: x[0] }),
+        " " + x[1]
+      ] }, "n" + i)),
+      (P.docs || []).map((d, i) => /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("p", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("b", { children: d.h }),
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("br", {}),
+        d.body
+      ] }, "d" + i))
+    ] });
+  }
+  var phanCua = (r) => {
+    const c = r.ctx, T = c.k === "a2" ? import_app26.A.MOCKS.find((x) => x.id === c.id) : void 0;
+    return T && T.secs && T.secs[c.si] ? T.secs[c.si].parts[c.pi] : void 0;
+  };
+  function KemCau({ r, lamLai }) {
+    const nghe = r.au ? /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(
+      "button",
+      {
+        className: "btn btn-sm b-o",
+        "data-wbplay": r.k,
+        onClick: () => {
+          if (!import_app26.A.tts.play(r.au)) import_app26.A.toast("Trình duyệt này chưa hỗ trợ đọc to.");
+        },
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_chung25.Icon, { ve: "headphones", s: 15 }),
+          " Nghe lại"
+        ]
+      }
+    ) : null, P = r.ctx && r.ctx.k === "a2" ? phanCua(r) : void 0, bo = P && P.type === "sets" ? (P.sets || [])[r.ctx.set] : void 0;
+    if (bo)
+      return /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_html17.Html, { h: import_app26.A.mockSets.context(bo) }),
+        nghe
+      ] });
+    const van = doanVan(r);
+    return /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, { children: [
+      van ? (
+        /* đang làm lại câu Đọc thì đoạn văn mở sẵn như Luyện tập (RULES.passageOpen) */
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("details", { className: "ws-ctx", open: lamLai && !r.au && import_app26.A.rule("passageOpen") !== false, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("summary", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_chung25.Icon, { ve: "book", s: 14 }),
+            " Xem đoạn văn"
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "ws-ctx-b", children: van })
+        ] })
+      ) : null,
+      nghe
+    ] });
+  }
+  var ma = (V, r, viec) => (viec ? viec + "|" : "") + V.b + "|" + r.k;
+  var NutKiemTra2 = ({ ma: ma2, co, bam }) => /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("button", { className: "btn btn-sm " + (co ? "b-g" : "b-x"), "data-wbtry": ma2, disabled: !co, onClick: (e) => bam(e.currentTarget), children: "Kiểm tra" });
+  function LamDang({ r, V }) {
+    const qx = import_app26.A.wbook.cauGoc(r), L = V.nho.lam[r.k] = V.nho.lam[r.k] || { v: null, kq: null }, s = L.s = L.s || import_app26.A.qt.fresh(qx), [lan, veCau] = (0, import_react17.useReducer)((n) => n + 1, 0), [, veNut] = (0, import_react17.useReducer)((n) => n + 1, 0), khung = (0, import_react17.useRef)(null), h = (0, import_react17.useMemo)(() => import_app26.A.qt.body(qx, s, { checked: false, qi: "" }), [qx, s, lan]);
+    (0, import_react17.useEffect)(() => () => import_app26.A.qt.stop(), []);
+    return /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(
+      "div",
+      {
+        className: "ws-qx",
+        "data-wbq": ma(V, r),
+        ref: khung,
+        onClick: (e) => {
+          const b = e.target.closest("button[data-qa]");
+          if (!b || b.disabled || b.dataset.qi == null) return;
+          const d = { ...b.dataset };
+          import_app26.A.qt.click(qx, s, b.dataset, veCau);
+          veCau();
+          setTimeout(() => import_app26.A.qt.refocus(khung.current, d), 0);
+        },
+        onInput: (e) => {
+          const o = e.target;
+          if (o.dataset.qin == null) return;
+          import_app26.A.qt.input(qx, s, o);
+          veNut();
+        },
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(KhungCau, { lan: 0, h, style: { display: "contents" } }),
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
+            NutKiemTra2,
+            {
+              ma: ma(V, r) + "|",
+              co: import_app26.A.qt.done(qx, s),
+              bam: (nut) => {
+                if (!import_app26.A.qt.done(qx, s)) return;
+                const p = import_app26.A.qPts(qx, s), dung = import_app26.A.qt.grade(qx, s);
+                import_app26.A.qt.stop();
+                V.cham(r, { v: null, s, kq: dung, pt: !dung && p.r > 0 && p.n > 1 ? [p.r, p.n] : null }, dung, nut);
+              }
+            }
+          )
+        ]
+      }
+    );
+  }
+  function LamChu({ r, V }) {
+    const o = (0, import_react17.useRef)(null), nop = (nut) => {
+      const go = o.current.value;
+      if (!go.trim()) return import_app26.A.toast("Gõ đáp án trước nhé.");
+      const dung = import_app26.A.wbook.dungChu(r, go);
+      V.cham(r, { v: null, kq: dung }, dung, nut);
+    };
+    return /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "ws-fill", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
+        "input",
+        {
+          className: "inp",
+          ref: o,
+          "data-wbin": r.k,
+          placeholder: "Gõ lại đáp án…",
+          autoComplete: "off",
+          spellCheck: false,
+          onKeyDown: (e) => {
+            if (e.key === "Enter" && !e.nativeEvent.isComposing) nop(e.currentTarget);
+          }
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("button", { className: "btn btn-sm b-g", "data-wbtry": ma(V, r) + "|", onClick: (e) => nop(e.currentTarget), children: "Kiểm tra" })
+    ] });
+  }
+  function LamLai({ r, V }) {
+    if (import_app26.A.wbook.cauGoc(r)) return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(LamDang, { r, V });
+    if (!r.opts) return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(LamChu, { r, V });
+    return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "ws-opts", children: r.opts.map((o, i) => /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(
+      "button",
+      {
+        className: "opt",
+        "data-wbtry": ma(V, r) + "|" + i,
+        onClick: (e) => {
+          const dung = i === r.a;
+          V.cham(r, { v: i, kq: dung }, dung, e.currentTarget);
+        },
+        children: [
+          r.letters ? null : /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "key", children: CHU[i] }),
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { children: o })
+        ]
+      },
+      i
+    )) });
+  }
+  var BanChon = ({ chu: chu6 }) => /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("span", { className: "ws-u", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_chung25.Icon, { ve: "x", s: 14 }),
+    " Bạn chọn: ",
+    /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("s", { children: chu6 })
+  ] });
+  function KetQuaLam({ L }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("p", { className: "ws-fb " + (L.kq ? "ok" : L.pt ? "some" : "no"), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_chung25.Icon, { ve: L.kq ? "check" : L.pt ? "info" : "x", s: 15 }),
+      L.kq ? " Đúng rồi! Câu đã chuyển sang mục Đã xong." : L.pt ? ` ${import_app26.A.uiTx("ptNo", { dung: L.pt[0], tong: L.pt[1] })} Bạn xem lại chỗ chưa đúng nhé.` : " Chưa đúng, bạn xem giải thích bên dưới nhé."
+    ] });
+  }
+  function DapAn({ r, L }) {
+    const qx = import_app26.A.wbook.cauGoc(r), ex = r.ex ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "ws-ex", children: r.ex }) : null, dung = r.opts ? r.opts.length > 4 || r.letters ? r.opts[r.a] : `${CHU[r.a]}. ${r.opts[r.a]}` : (r.ans || [])[0];
+    if (qx && L && L.s)
+      return /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(KetQuaLam, { L }),
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(KhungCau, { className: "ws-qx", lan: 0, h: import_app26.A.qt.body(qx, L.s, { checked: true, qi: "" }) }),
+        ex
+      ] });
+    const chon = L && L.kq ? null : L && L.v != null && r.opts ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(BanChon, { chu: r.opts[L.v] }) : r.u === "" ? /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("span", { className: "ws-u", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_chung25.Icon, { ve: "x", s: 14 }),
+      " Bạn chưa làm"
+    ] }) : r.u != null ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(BanChon, { chu: r.u }) : null;
+    if (L)
+      return /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(KetQuaLam, { L }),
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "ws-ans", children: [
+          chon,
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("span", { className: "ws-a", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_chung25.Icon, { ve: "check", s: 14 }),
+            " Đáp án: ",
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("b", { children: dung })
+          ] })
+        ] }),
+        ex
+      ] });
+    return /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "ws-ans", children: chon }),
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("details", { className: "ws-key", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("summary", { children: import_app26.A.uiTx("wsKey") }),
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("span", { className: "ws-a", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_chung25.Icon, { ve: "check", s: 14 }),
+          " ",
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("b", { children: dung })
+        ] }),
+        ex
+      ] })
+    ] });
+  }
+  function TheCau({ r, V, mo }) {
+    const L = V.nho.lam[r.k], con = r.st === "open", lai = V.nho.tatCa && con || !!L, dangLam = lai && (!L || L.kq == null), kin = con && !dangLam && !L && !V.nho.xem[r.k];
+    return /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("details", { className: "ws-card" + (con ? "" : " done"), open: mo || lai, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("summary", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "ws-meta", children: [r.src_t || "", r.pt, r.sk, r.qn ? "Câu " + r.qn : "", r.ty].filter((x, i) => !i || x).join(" · ") }),
+        con ? /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, { children: [
+          r.pr ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "ws-pt", children: import_app26.A.uiTx("ptBook", { dung: r.pr[0], tong: r.pr[1] }) }) : null,
+          r.n > 1 ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "ws-n", children: `Sai ${r.n} lần` }) : null
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("span", { className: "ws-done", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_chung25.Icon, { ve: "check", s: 13 }),
+          r.st === "got" ? " Đã hiểu" : " Đã làm lại đúng"
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "ws-sq", children: r.q })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "ws-q", children: r.q }),
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "ws-ctxrow", children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(KemCau, { r, lamLai: lai }) }),
+      dangLam ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(LamLai, { r, V }) : kin ? r.u ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "ws-ans", children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(BanChon, { chu: r.u }) }) : null : /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(DapAn, { r, L }),
+      kin ? /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "ws-acts", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("button", { className: "btn btn-sm b-o", "data-wb": ma(V, r, "redo"), onClick: (e) => V.lamLai(r, e.currentTarget), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_chung25.Icon, { ve: "redo", s: 15 }),
+          " Làm lại"
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("button", { className: "btn btn-sm b-q", "data-wb": ma(V, r, "see"), onClick: (e) => V.xemDapAn(r, e.currentTarget), children: import_app26.A.uiTx("wbSee") })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(
+        "div",
+        {
+          className: "ws-acts",
+          onClick: (e) => {
+            if (e.target.closest('[data-wb^="ask"]')) V.hoi(r);
+          },
+          children: [
+            dangLam ? null : /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("button", { className: "btn btn-sm b-o", "data-wb": ma(V, r, "redo"), onClick: (e) => V.lamLai(r, e.currentTarget), children: [
+              /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_chung25.Icon, { ve: "redo", s: 15 }),
+              " Làm lại câu này"
+            ] }),
+            con ? /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("button", { className: "btn btn-sm b-o", "data-wb": ma(V, r, "got"), onClick: (e) => V.doi(r, "got", e.currentTarget), children: [
+              /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_chung25.Icon, { ve: "check", s: 15 }),
+              " Đã hiểu"
+            ] }) : /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("button", { className: "btn btn-sm b-o", "data-wb": ma(V, r, "reopen"), onClick: (e) => V.doi(r, "open", e.currentTarget), children: "Đưa lại vào danh sách" }),
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_html17.Html, { h: import_app26.A.askBtn(`data-wb="${import_app26.A.esc(ma(V, r, "ask"))}"`) })
+          ]
+        }
+      )
+    ] });
+  }
+  var docLoc = (b) => ({ src: "all", sk: "all", st: "open", ex: "all", ...JSON.parse(sessionStorage.getItem("itts-wb-" + b) || "{}") });
+  function SoCauSaiDe({ b }) {
+    const ve = (0, import_man20.useDuLieu)(), giu = (0, import_man20.useGiuCho)(), B = SO[b], kho = import_app26.A.wbook.so(b), kyThi = import_app26.A.wbook.kyThi, [luu, datLuu] = (0, import_react17.useState)(() => docLoc(b)), [nho3] = (0, import_react17.useState)(() => ({ lam: {}, xem: {}, tatCa: false })), f = { ...luu };
+    const goc = Object.keys(kho).map((k) => ({ ...kho[k], k })), kys = [...new Set(goc.map(kyThi))].sort();
+    if (f.ex !== "all" && (kys.length < 2 || !kys.includes(f.ex))) f.ex = "all";
+    const all = goc.filter((r) => f.ex === "all" || kyThi(r) === f.ex).sort((x, y) => (x.src_o || 0) - (y.src_o || 0) || (x.o || 0) - (y.o || 0)), des = [...new Map(all.map((r) => [r.src, r.src_t || ""])).entries()];
+    if (f.src !== "all" && !des.some((s) => s[0] === f.src)) f.src = "all";
+    const trongDe = all.filter((r) => f.src === "all" || r.src === f.src), con = trongDe.filter((r) => r.st === "open"), pool = f.st === "done" ? trongDe.filter((r) => r.st !== "open") : con, sks = [...new Set(pool.map((r) => r.sk).filter((x) => !!x))];
+    if (f.sk !== "all" && !sks.includes(f.sk)) f.sk = "all";
+    const hien = pool.filter((r) => f.sk === "all" || r.sk === f.sk), loc = [f.ex, f.src, f.st, f.sk].join("|"), PW = import_app26.A.pager("wb-" + b, hien, { key: loc });
+    const dat = (o) => {
+      const moi = { ...f, ...o };
+      sessionStorage.setItem("itts-wb-" + b, JSON.stringify(moi));
+      datLuu(moi);
+    };
+    const sua = (r, o) => {
+      Object.assign(kho[r.k], o);
+      import_app26.A.store.save();
+    };
+    const V = {
+      b,
+      nho: nho3,
+      cham(r, L, dung, nut) {
+        const dang = !!L.s;
+        import_app26.A.tieng(dung ? "ok" : L.pt ? "some" : "no");
+        nho3.lam[r.k] = L;
+        if (dung) {
+          if (dang) delete kho[r.k].pr;
+          else import_app26.A.toast(import_app26.A.uiTx("wbOk"), "ok");
+          sua(r, { st: "fixed", t: Date.now() });
+        } else {
+          if (dang && !L.pt) delete kho[r.k].pr;
+          sua(r, {
+            n: (r.n || 1) + 1,
+            ...dang ? { u: import_app26.A.qt.userText(import_app26.A.wbook.cauGoc(r), L.s) } : r.opts ? { u: r.opts[L.v] } : {},
+            ...L.pt ? { pr: L.pt } : {}
+          });
+        }
+        giu(nut, ve);
+      },
+      lamLai(r, nut) {
+        nho3.lam[r.k] = { v: null, kq: null };
+        giu(nut, ve);
+      },
+      xemDapAn(r, nut) {
+        nho3.xem[r.k] = 1;
+        giu(nut, ve);
+      },
+      doi(r, st, nut) {
+        delete nho3.lam[r.k];
+        sua(r, { st, t: Date.now() });
+        if (st === "got") import_app26.A.toast("Đã chuyển sang mục Đã xong");
+        giu(nut, ve);
+      },
+      hoi(r) {
+        import_app26.A.mentorAsk({
+          where: `${r.src_t || "Sổ câu sai"}${r.qn ? " · Câu " + r.qn : ""}`,
+          part: r.src_t,
+          q: r.q,
+          mine: r.u || "",
+          right: (r.opts ? r.opts[r.a] : (r.ans || [])[0]) || ""
+        });
+      }
+    };
+    const Nut = (k, v, ten, n) => /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("button", { className: "ws-chip", "data-wbf": `${k}|${v}`, "aria-pressed": f[k] === v, onClick: (e) => giu(e.currentTarget, () => dat(k === "sk" ? { sk: v } : { [k]: v, sk: "all" })), children: [
+      ten,
+      n != null ? /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, { children: [
+        " ",
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("i", { children: n })
+      ] }) : null
+    ] }, v);
+    const conSai = (ky) => goc.filter((r) => r.st === "open" && (!ky || kyThi(r) === ky)).length;
+    return /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "stack ws-page", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
+        import_chung25.DauTrang,
+        {
+          mood: "think",
+          tren: B.ten,
+          ten: "Sổ câu sai",
+          phu: `Câu sai khi ${B.phu}, kèm đáp án và giải thích. Làm lại đúng thì câu đó chuyển sang Đã xong.`,
+          ben: con.length ? /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(
+            "button",
+            {
+              className: "btn b-r",
+              "data-wb": `fix|${b}|`,
+              onClick: (e) => giu(e.currentTarget, () => {
+                nho3.tatCa = !nho3.tatCa;
+                nho3.lam = {};
+                dat({ st: "open" });
+              }),
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_chung25.Icon, { ve: "redo", s: 16 }),
+                nho3.tatCa ? " Thôi làm lại " : " Làm lại câu sai ",
+                /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("i", { className: "ws-badge", children: con.length })
+              ]
+            }
+          ) : null
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_html17.Html, { h: import_app26.A.wrongTabs(b) }),
+      !goc.length ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "card pad", children: /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "ws-empty", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_chung25.Be, { mood: "happy", s: 64 }),
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { children: `Chưa có câu sai nào. ${B.cach}, câu sai sẽ tự được lưu vào đây.` }),
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("a", { className: "btn b-o", href: B.ve, children: "Về " + B.ten })
+      ] }) }) : /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, { children: [
+        kys.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "ws-f", children: [
+          Nut("ex", "all", "Mọi kỳ thi", conSai()),
+          kys.map((k) => Nut("ex", k, k, conSai(k)))
+        ] }) : null,
+        des.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "ws-f", children: [
+          Nut("src", "all", b === "p" ? "Mọi bài" : "Mọi đề"),
+          des.map((s) => Nut("src", s[0], s[1]))
+        ] }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "card pad", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "ws-f", children: [
+            Nut("st", "open", "Còn sai", con.length),
+            Nut("st", "done", "Đã xong", trongDe.length - con.length)
+          ] }),
+          sks.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "ws-f", children: [
+            Nut("sk", "all", "Tất cả", pool.length),
+            sks.map((s) => Nut("sk", s, s, pool.filter((r) => r.sk === s).length))
+          ] }) : null,
+          hien.length ? /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "ws-list", "data-pgl": "wb-" + b, children: PW.rows.map((r, i) => /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(TheCau, { r, V, mo: i === 0 }, r.k)) }, loc + nho3.tatCa),
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_html17.Html, { h: PW.html })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "ws-none", children: f.st === "open" ? "Không còn câu sai nào ở mục này. Giỏi lắm!" : "Chưa có câu nào ở mục này." }),
+          f.st === "open" && hien.length ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "ws-foot", children: "Khi bạn bấm “Đã hiểu” hoặc làm lại đúng, câu đó sẽ chuyển sang mục Đã xong." }) : null
+        ] })
+      ] })
+    ] });
+  }
+  (0, import_man20.dangKy)("wbook", (b0) => {
+    const b = b0 === "m" ? "m" : "p", B = SO[b];
+    return { title: "Sổ câu sai", crumb: [B.ve, B.ten], edit: () => B.edit, path: () => B.url(), than: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(SoCauSaiDe, { b }) };
+  });
+
+  // man/thi-thu/ThiThu.tsx
+  var import_react18 = __toESM(require_react());
+  var import_app27 = __toESM(require_app());
+  var import_chung26 = __toESM(require_chung());
+  var import_html18 = __toESM(require_html());
+  var import_man21 = __toESM(require_man());
+  var import_jsx_runtime25 = __toESM(require_jsx_runtime());
+  var t3 = import_app27.A.uiTx;
+  var phan = (T) => T.secs || import_app27.A.mockSecs();
   var phut = (T) => phan(T).reduce((n, x) => n + (x.mins || 0), 0);
   var dangO = (T) => {
-    const D = import_app25.A.mockDraft(T.id);
+    const D = import_app27.A.mockDraft(T.id);
     return D && D.sec >= 0 && D.sec < phan(T).length ? D.sec : -1;
   };
   var soCau = (T) => T.secs.reduce((n, S) => n + S.parts.reduce((m, P) => m + (P.sets || []).reduce((k, s) => k + (s.qs || []).length, 0), 0), 0);
   function CauTrucDe({ ky }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("details", { className: "card mk-fmt", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("summary", { children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("b", { children: ky === "APTIS" ? t3("mkFmtRut") : (0, import_app25.chu)("guestFmt", "Cấu trúc đề") }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "card", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("table", { className: "format", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("tr", { children: ["Kỹ năng", "Thời gian", "Số phần / câu", "Nội dung"].map((x) => /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("th", { children: x }, x)) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("tbody", { children: (import_app25.A.examFormat(ky) || []).map((f) => {
-          const m = import_app25.A.skMeta(f.skill);
-          return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("tr", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("span", { className: "row", style: { justifyContent: "flex-start", gap: 8, flexWrap: "nowrap" }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { className: "ico", style: { width: 32, height: 32, borderRadius: 9, background: m.tint, color: m.color }, children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_chung24.Icon, { ve: m.icon, s: 16 }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("b", { children: m.name })
+    return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("details", { className: "card mk-fmt", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("summary", { children: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("b", { children: ky === "APTIS" ? t3("mkFmtRut") : (0, import_app27.chu)("guestFmt", "Cấu trúc đề") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "card", children: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("table", { className: "format", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("tr", { children: ["Kỹ năng", "Thời gian", "Số phần / câu", "Nội dung"].map((x) => /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("th", { children: x }, x)) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("tbody", { children: (import_app27.A.examFormat(ky) || []).map((f) => {
+          const m = import_app27.A.skMeta(f.skill);
+          return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("span", { className: "row", style: { justifyContent: "flex-start", gap: 8, flexWrap: "nowrap" }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("span", { className: "ico", style: { width: 32, height: 32, borderRadius: 9, background: m.tint, color: m.color }, children: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(import_chung26.Icon, { ve: m.icon, s: 16 }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("b", { children: m.name })
             ] }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("td", { "data-l": "Thời gian", children: f.time }),
-            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("td", { "data-l": "Số phần / câu", children: f.parts }),
-            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("td", { "data-l": "Nội dung", children: f.what })
+            /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("td", { "data-l": "Thời gian", children: f.time }),
+            /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("td", { "data-l": "Số phần / câu", children: f.parts }),
+            /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("td", { "data-l": "Nội dung", children: f.what })
           ] }, f.skill);
         }) })
       ] }) }) })
     ] });
   }
   function ThiThu({ kyDau }) {
-    (0, import_man19.useDuLieu)();
-    const giu = (0, import_man19.useGiuCho)(), [ky0, datKy] = (0, import_react17.useState)(kyDau), KY = import_app25.A.testExams(import_app25.A.MOCKS), ky = KY.includes(ky0) ? ky0 : KY[0] || "VSTEP", ds = import_app25.A.MOCKS.filter((T) => import_app25.A.examOf(T) === ky), G = import_app25.A.testGroups(ds, ky);
-    const lam = G.flatMap((g) => g.list).filter((T) => import_app25.A.guestCan("m", T.id)), moi = lam.find((T) => dangO(T) >= 0) || lam.find((T) => diemCao(T.id, true) < 0) || lam[0], dang = !!moi && dangO(moi) >= 0;
+    (0, import_man21.useDuLieu)();
+    const giu = (0, import_man21.useGiuCho)(), [ky0, datKy] = (0, import_react18.useState)(kyDau), KY = import_app27.A.testExams(import_app27.A.MOCKS), ky = KY.includes(ky0) ? ky0 : KY[0] || "VSTEP", ds = import_app27.A.MOCKS.filter((T) => import_app27.A.examOf(T) === ky), G = import_app27.A.testGroups(ds, ky);
+    const lam = G.flatMap((g) => g.list).filter((T) => import_app27.A.guestCan("m", T.id)), moi = lam.find((T) => dangO(T) >= 0) || lam.find((T) => diemCao(T.id, true) < 0) || lam[0], dang = !!moi && dangO(moi) >= 0;
     const the = (T) => {
-      const o = dangO(T), b = diemCao(T.id, true), khoa = !import_app25.A.guestCan("m", T.id) && !import_app25.A.testDone("m", T.id);
-      return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
+      const o = dangO(T), b = diemCao(T.id, true), khoa = !import_app27.A.guestCan("m", T.id) && !import_app27.A.testDone("m", T.id);
+      return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
         TheDe,
         {
           id: T.id,
@@ -4569,68 +5344,68 @@
           khoa,
           cls: "mock-card",
           tour: "mock-card",
-          hinh: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { className: "ico mk-no", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_chung24.Icon, { ve: "timer", s: 18 }) }),
-          loai: import_app25.A.testKinds(phan(T).map((x) => x.k)),
+          hinh: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("span", { className: "ico mk-no", children: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(import_chung26.Icon, { ve: "timer", s: 18 }) }),
+          loai: import_app27.A.testKinds(phan(T).map((x) => x.k)),
           dang: o >= 0,
-          tt: o >= 0 ? t3("tcGoing") : import_app25.A.testBest(b),
+          tt: o >= 0 ? t3("tcGoing") : import_app27.A.testBest(b),
           ten: T.title,
           ta: T.theme ? t3("tcTheme", { chude: T.theme }) : "",
           so: [
             T.secs ? t3("tcMins", { phut: phut(T) }) : t3("tcFull"),
             !T.secs ? t3("tcLv") : ky === "TOEIC" ? t3("tcQs", { n: soCau(T) }) : "",
-            o >= 0 && import_app25.A.testBest(b)
+            o >= 0 && import_app27.A.testBest(b)
           ],
-          chan: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("a", { className: "btn btn-sm " + (o >= 0 ? "b-r" : "b-o"), href: import_app25.A.url.mock(T.id), children: o >= 0 ? t3("tcGo", { phan: import_app25.A.skMeta(phan(T)[o].k).name }) : t3(b >= 0 ? "tcAgain" : "tcMock") })
+          chan: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("a", { className: "btn btn-sm " + (o >= 0 ? "b-r" : "b-o"), href: import_app27.A.url.mock(T.id), children: o >= 0 ? t3("tcGo", { phan: import_app27.A.skMeta(phan(T)[o].k).name }) : t3(b >= 0 ? "tcAgain" : "tcMock") })
         },
         T.id
       );
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(import_jsx_runtime23.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(import_jsx_runtime25.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
         ChonKyThi,
         {
           ds: KY,
           ky,
-          de: import_app25.A.MOCKS,
+          de: import_app27.A.MOCKS,
           chon: (e, nut) => giu(nut, () => {
-            import_app25.A.pickExam(e);
+            import_app27.A.pickExam(e);
             datKy(e);
           })
         }
       ),
-      moi ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
-        import_chung24.MoDau,
+      moi ? /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
+        import_chung26.MoDau,
         {
           mood: "think",
           tren: t3(dang ? "hzTestGo" : "hzTestK"),
           ten: moi.title,
-          phu: [import_app25.A.testKinds(phan(moi).map((x) => x.k)), moi.secs ? t3("tcMins", { phut: phut(moi) }) : t3("tcFull")].join(" · "),
-          nut: /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("a", { className: "btn b-r", href: import_app25.A.url.mock(moi.id), children: [
+          phu: [import_app27.A.testKinds(phan(moi).map((x) => x.k)), moi.secs ? t3("tcMins", { phut: phut(moi) }) : t3("tcFull")].join(" · "),
+          nut: /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("a", { className: "btn b-r", href: import_app27.A.url.mock(moi.id), children: [
             t3(dang ? "mixGo" : "tcMock") + " ",
-            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_chung24.Icon, { ve: "next", s: 18 })
+            /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(import_chung26.Icon, { ve: "next", s: 18 })
           ] })
         }
-      ) : /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_chung24.DauTrang, { ten: `Thi thử ${ky}`, phu: ds.length ? void 0 : (0, import_app25.chu)("fmtNoteToeic", "") }),
-      ds.length ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_html16.Html, { h: import_app25.A.testNote(ky) }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(CauTrucDe, { ky }, ky),
-      ds.length ? /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(import_jsx_runtime23.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "row c-tabs", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h3", { className: "sec-h", children: "Chọn đề" }),
-          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(NutSoSai, { loai: "m", ky, tour: "wrongbook" })
+      ) : /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(import_chung26.DauTrang, { ten: `Thi thử ${ky}`, phu: ds.length ? void 0 : (0, import_app27.chu)("fmtNoteToeic", "") }),
+      ds.length ? /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(import_html18.Html, { h: import_app27.A.testNote(ky) }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(CauTrucDe, { ky }, ky),
+      ds.length ? /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(import_jsx_runtime25.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "row c-tabs", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("h3", { className: "sec-h", children: "Chọn đề" }),
+          /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(NutSoSai, { loai: "m", ky, tour: "wrongbook" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "grp-flow" + (G.every((g) => g.list.length < 2) ? " g1" : ""), children: G.map((g) => /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(NhomDe, { loai: "m", ky, ten: g.title, phu: g.sub, ds: g.list, the }, g.id)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { className: "muted mk-note", children: ky === "TOEIC" ? t3("mkNoteToeic") : ky === "APTIS" ? "Đề thi thử do The Tutors tự soạn theo dạng đề APTIS General của Hội đồng Anh, không phải đề thi chính thức. Kết quả chỉ mang tính tham khảo." : "Đề thi thử do The Tutors tự soạn theo định dạng đề VSTEP bậc 3-5 của Bộ GD&ĐT (Quyết định 729/QĐ-BGDĐT) và dạng đề A2, không phải đề thi chính thức. Điểm chỉ mang tính tham khảo." })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_html16.Html, { h: import_app25.A.testEmpty(ky, "thi thử") })
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "grp-flow" + (G.every((g) => g.list.length < 2) ? " g1" : ""), children: G.map((g) => /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(NhomDe, { loai: "m", ky, ten: g.title, phu: g.sub, ds: g.list, the }, g.id)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { className: "muted mk-note", children: ky === "TOEIC" ? t3("mkNoteToeic") : ky === "APTIS" ? "Đề thi thử do The Tutors tự soạn theo dạng đề APTIS General của Hội đồng Anh, không phải đề thi chính thức. Kết quả chỉ mang tính tham khảo." : "Đề thi thử do The Tutors tự soạn theo định dạng đề VSTEP bậc 3-5 của Bộ GD&ĐT (Quyết định 729/QĐ-BGDĐT) và dạng đề A2, không phải đề thi chính thức. Điểm chỉ mang tính tham khảo." })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(import_html18.Html, { h: import_app27.A.testEmpty(ky, "thi thử") })
     ] });
   }
-  (0, import_man19.dangKy)("mocks", () => ({ title: "Thi thử", edit: () => "#/soan/thi-thu", than: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(ThiThu, { kyDau: import_app25.A.pickExam() }) }));
+  (0, import_man21.dangKy)("mocks", () => ({ title: "Thi thử", edit: () => "#/soan/thi-thu", than: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(ThiThu, { kyDau: import_app27.A.pickExam() }) }));
 
   // man/thi-thu/Thi.tsx
-  var import_app32 = __toESM(require_app());
-  var import_man20 = __toESM(require_man());
+  var import_app34 = __toESM(require_app());
+  var import_man22 = __toESM(require_man());
 
   // man/thi-thu/mayNhieuPhan.ts
-  var import_app26 = __toESM(require_app());
+  var import_app28 = __toESM(require_app());
   var TEN = { core: "Core", reading: "Đọc", listening: "Nghe", writing: "Viết", speaking: "Nói" };
   var cong = (L, f) => L.reduce((t4, x) => t4 + f(x), 0);
   var soY = (q) => q.w || 1;
@@ -4665,8 +5440,8 @@
       });
       __publicField(this, "nopPhan", () => {
         const si = this.D.sec, S = this.SX[si], thieu = S.qs.filter((q) => soY(q) > this.daLam(si, q)).map((q) => +q.n);
-        if (thieu.length) this.hoi(import_app26.A.hoiTrong(thieu, import_app26.A.uiTx("lsTrongNop")));
-        else if (!S.qs.length) this.hoi(import_app26.A.hoiNop(TEN[S.k], []));
+        if (thieu.length) this.hoi(import_app28.A.hoiTrong(thieu, import_app28.A.uiTx("lsTrongNop")));
+        else if (!S.qs.length) this.hoi(import_app28.A.hoiNop(TEN[S.k], []));
         else this.sangPhan();
       });
       __publicField(this, "lamLai", () => {
@@ -4677,24 +5452,24 @@
       });
       __publicField(this, "phat", (g) => {
         if (this.dangNghe === g) {
-          import_app26.A.tts.stop();
+          import_app28.A.tts.stop();
           this.dangNghe = null;
         } else if (this.daNop || this.conNghe(g).con > 0) {
-          import_app26.A.tts.stop();
+          import_app28.A.tts.stop();
           this.nghe1(g);
         }
         this.ve();
       });
-      const SX = this.SX = import_app26.A.mockBuild(T);
+      const SX = this.SX = import_app28.A.mockBuild(T);
       this.KEY = "itts-mock-" + T.id;
       this.luotNghe = (SX.find((s) => s.k === "listening") || {}).plays || 2;
-      const ky = import_app26.A.examOf(T);
+      const ky = import_app28.A.examOf(T);
       this.nhanDe = ky === "TOEIC" ? "TOEIC" : (ky === "APTIS" ? "APTIS " : "") + (T.level || "A2");
       this.coCau = SX.map((x2, i) => i).filter((i) => SX[i].qs.length);
-      const D = import_app26.A.mockDraft(T.id, SX.length);
+      const D = import_app28.A.mockDraft(T.id, SX.length);
       this.D = D && Array.isArray(D.ans) ? D : this.moi();
       this.D.fl = this.D.fl || {};
-      const x = import_app26.A.PV && import_app26.A.PV.mock;
+      const x = import_app28.A.PV && import_app28.A.PV.mock;
       if (x && x.id === T.id) this.D = { ...this.moi(), sec: x.sec, tab: x.tab || 0 };
       this.D.ans.forEach(
         (a) => Object.values(a || {}).forEach((v) => {
@@ -4715,14 +5490,14 @@
       return "a|" + this.T.id + "|" + id;
     }
     dung() {
-      import_app26.A.ghi.stop();
+      import_app28.A.ghi.stop();
       if (this.run) this.run();
       this.run = null;
-      import_app26.A.mockSets.clear(this.au);
-      import_app26.A.tts.stop();
+      import_app28.A.mockSets.clear(this.au);
+      import_app28.A.tts.stop();
       this.dangNghe = null;
       this.thoiNoi();
-      import_app26.A.qt.stop();
+      import_app28.A.qt.stop();
     }
     thoiNoi() {
       if (this.spk && this.spk.t) clearInterval(this.spk.t);
@@ -4740,18 +5515,18 @@
       return this.D.ans[si][q.n];
     }
     dung1(q, v) {
-      if (q.kind === "qt") return !!v && import_app26.A.qt.grade(q.Q, v);
+      if (q.kind === "qt") return !!v && import_app28.A.qt.grade(q.Q, v);
       if (v == null || v === "") return false;
-      return q.kind === "fl" ? import_app26.A.mockFill(v, q.ans) : v === q.a;
+      return q.kind === "fl" ? import_app28.A.mockFill(v, q.ans) : v === q.a;
     }
     /* số ý đúng, số ý đã trả lời của một câu */
     duoc(si, q) {
       const v = this.tra(si, q);
-      return q.kind === "qt" ? import_app26.A.qt.raw(q.Q, v || null).r : this.dung1(q, v) ? soY(q) : 0;
+      return q.kind === "qt" ? import_app28.A.qt.raw(q.Q, v || null).r : this.dung1(q, v) ? soY(q) : 0;
     }
     daLam(si, q) {
       const v = this.tra(si, q);
-      return q.kind === "qt" ? import_app26.A.qt.filled(q.Q, v) : v != null && v !== "" ? 1 : 0;
+      return q.kind === "qt" ? import_app28.A.qt.filled(q.Q, v) : v != null && v !== "" ? 1 : 0;
     }
     tong(si) {
       return cong(this.SX[si].qs, soY);
@@ -4776,22 +5551,22 @@
       if (this.D.sec < 0 || this.daNop) return;
       const { D } = this, s = D.sec;
       D.clk = D.clk || [];
-      if (!D.clk[s]) D.clk[s] = import_app26.A.clk.make(D.left[s]);
-      else if (import_app26.A.clk.resume(D.clk[s])) import_app26.A.clk.warn(this.KEY);
-      D.left[s] = import_app26.A.clk.secs(D.clk[s]);
+      if (!D.clk[s]) D.clk[s] = import_app28.A.clk.make(D.left[s]);
+      else if (import_app28.A.clk.resume(D.clk[s])) import_app28.A.clk.warn(this.KEY);
+      D.left[s] = import_app28.A.clk.secs(D.clk[s]);
       this.luu();
       const het = () => {
         D.left[s] = 0;
-        import_app26.A.toast("Hết giờ phần " + TEN[this.SX[s].k] + ", bài đã được nộp.");
+        import_app28.A.toast("Hết giờ phần " + TEN[this.SX[s].k] + ", bài đã được nộp.");
         dongHoiNop();
         this.sangPhan();
       };
       if (D.left[s] <= 0) return het();
       this.nhip();
-      this.run = import_app26.A.clk.run(D.clk[s], {
+      this.run = import_app28.A.clk.run(D.clk[s], {
         save: this.luu,
         end: het,
-        flag: () => import_app26.A.clk.warn(this.KEY),
+        flag: () => import_app28.A.clk.warn(this.KEY),
         tick: (L) => {
           D.left[s] = L;
           this.nhip();
@@ -4819,7 +5594,7 @@
       });
     }
     ketThuc() {
-      const { D, T } = this, S = import_app26.A.store, { ok, all, lam } = this.caDe(), tong = all || 1;
+      const { D, T } = this, S = import_app28.A.store, { ok, all, lam } = this.caDe(), tong = all || 1;
       D.rev = 0;
       S.addTest({
         id: T.id,
@@ -4827,14 +5602,14 @@
         skill: "mock",
         score10: Math.round(ok / tong * 20) / 2,
         ...lam * 2 < tong ? { phan: 1 } : {},
-        flags: import_app26.A.clk.sum(D.clk)
+        flags: import_app28.A.clk.sum(D.clk)
       });
       if (D.ans.some((x) => x && Object.keys(x).length) || D.wb.concat(D.wt).some((x) => x && x.trim())) S.markDay();
       this.ghiCauSai();
     }
     /* Sổ câu sai của Thi thử: ghi từng câu chấm tự động đã làm (câu để trống không vào sổ, cùng luật với buổi học, đề luyện) */
     ghiCauSai() {
-      const { T, D } = this, W = import_app26.A.wbook;
+      const { T, D } = this, W = import_app28.A.wbook;
       if (!W) return;
       this.SX.forEach(
         (S, si) => S.parts.forEach(
@@ -4843,7 +5618,7 @@
             const v = D.ans[si][q.n], base = {
               src: T.id,
               src_t: T.title,
-              src_o: import_app26.A.MOCKS.indexOf(T),
+              src_o: import_app28.A.MOCKS.indexOf(T),
               sk: TEN[S.k],
               qn: soCau2(q),
               ty: P.title,
@@ -4853,7 +5628,7 @@
               au: S.k === "listening" ? q.audio || P.audio || null : null
             };
             W.note("m", `${T.id}:${S.k[0].toUpperCase()}${q.n}`, this.dung1(q, v), () => {
-              if (q.kind === "qt") return { ...import_app26.A.wbSnap(q.Q, v), ...base };
+              if (q.kind === "qt") return { ...import_app28.A.wbSnap(q.Q, v), ...base };
               if (q.kind === "fl") return { q: q.label + (q.pre || q.suf ? ` (${q.pre || ""}…${q.suf || ""})` : ""), ans: q.ans, u: v || "", ...base };
               if (q.kind === "mt") {
                 const L = P.notices.map((x) => x[0]);
@@ -4873,15 +5648,15 @@
       this.luu();
       this.ve();
     }
-    danhDau(ma) {
+    danhDau(ma2) {
       const { fl } = this.D;
-      if (fl[ma]) delete fl[ma];
-      else fl[ma] = 1;
+      if (fl[ma2]) delete fl[ma2];
+      else fl[ma2] = 1;
       this.luu();
       this.ve();
     }
     moTab(i) {
-      import_app26.A.qt.stop();
+      import_app28.A.qt.stop();
       this.D.tab = i;
       this.luu();
       this.veDau();
@@ -4919,16 +5694,16 @@
     /* Đang thi mà phần là bộ câu (TOEIC): hết đoạn tự chờ rồi phát đoạn kế. File không mở được: trả lại lượt nghe */
     nghe1(g) {
       const { D, au } = this, at = D.sec, cut = D.cut = D.cut || {}, nua2 = g in cut && !this.daNop ? cut[g] : null;
-      import_app26.A.mockSets.clear(au);
+      import_app28.A.mockSets.clear(au);
       const xong = () => {
         this.dangNghe = null;
-        const hong = import_app26.A.tts.failed;
+        const hong = import_app28.A.tts.failed;
         if (hong && D.played[g] > 0 && nua2 == null) D.played[g]--;
         if (!hong || nua2 == null) delete cut[g];
         this.luu();
         this.ve();
         if (hong || !this.dangThi(at)) return;
-        import_app26.A.mockSets.ended(au, this.SX[at].parts, g, D.played, this.luotNghe, (pi, s) => {
+        import_app28.A.mockSets.ended(au, this.SX[at].parts, g, D.played, this.luotNghe, (pi, s) => {
           if (!this.dangThi(at)) return;
           const doi = pi !== D.tab;
           D.tab = pi;
@@ -4936,13 +5711,13 @@
           if (doi) this.veDau();
           else this.ve();
           const el2 = this.goc.querySelector(`[data-set="${s.g}"]`);
-          if (el2) el2.scrollIntoView({ block: "center", behavior: import_app26.A.calm && import_app26.A.calm() ? "auto" : "smooth" });
+          if (el2) el2.scrollIntoView({ block: "center", behavior: import_app28.A.calm && import_app28.A.calm() ? "auto" : "smooth" });
         });
       };
-      if (!import_app26.A.tts.play(this.loi(g), xong, import_app26.A.tts.EXAM)) return import_app26.A.toast("Trình duyệt này chưa hỗ trợ đọc to.");
+      if (!import_app28.A.tts.play(this.loi(g), xong, import_app28.A.tts.EXAM)) return import_app28.A.toast("Trình duyệt này chưa hỗ trợ đọc to.");
       this.dangNghe = g;
       if (nua2 == null) D.played[g] = (D.played[g] || 0) + 1;
-      const el = import_app26.A.tts._a;
+      const el = import_app28.A.tts._a;
       if (el && !this.daNop) {
         cut[g] = nua2 || 0;
         if (nua2) el.currentTime = nua2;
@@ -4959,7 +5734,7 @@
     }
     tuPhat(bat) {
       this.au.off = !bat;
-      if (!bat) import_app26.A.mockSets.clear(this.au);
+      if (!bat) import_app28.A.mockSets.clear(this.au);
       this.ve();
     }
     /* ---------- Phần Nói: tự luyện theo đồng hồ. id: "<kỹ năng>:<phần>:<câu>" ---------- */
@@ -4970,8 +5745,8 @@
       this.hetNoi();
     }
     luot(id, phase, giay, lim) {
-      if (phase === "speak") import_app26.A.ghi.start(this.gk(id));
-      else import_app26.A.ghi.stop();
+      if (phase === "speak") import_app28.A.ghi.start(this.gk(id));
+      else import_app28.A.ghi.stop();
       this.thoiNoi();
       const s = { id, phase, time: giay };
       s.t = setInterval(() => {
@@ -4985,48 +5760,48 @@
     }
     hetNoi() {
       this.thoiNoi();
-      import_app26.A.ghi.stop(() => this.goc && this.ve());
+      import_app28.A.ghi.stop(() => this.goc && this.ve());
       this.ve();
     }
     /* ---------- Mảnh dùng chung còn là chuỗi HTML: thanh số câu, câu hỏi của qt.js ---------- */
     cauQT(o) {
       const k = o.closest("[data-mq]"), si = this.D.sec;
       if (!k || this.daNop || si < 0) return null;
-      const ma = k.dataset.mq;
+      const ma2 = k.dataset.mq;
       for (const P of this.SX[si].parts) {
-        const q = P.list.find((x) => String(x.n) === ma);
-        if (q) return { ma, Q: q.Q, v: this.D.ans[si][ma] = this.D.ans[si][ma] || import_app26.A.qt.fresh(q.Q) };
+        const q = P.list.find((x) => String(x.n) === ma2);
+        if (q) return { ma: ma2, Q: q.Q, v: this.D.ans[si][ma2] = this.D.ans[si][ma2] || import_app28.A.qt.fresh(q.Q) };
       }
       return null;
     }
     bam(b) {
       const d = b.dataset;
       if (d.go != null) {
-        if (+d.go !== this.D.tab) import_app26.A.qt.stop();
+        if (+d.go !== this.D.tab) import_app28.A.qt.stop();
         this.D.tab = +d.go;
         this.luu();
         this.ve();
-        return import_app26.A.rl.jump(this.goc.querySelector(".a2-sec"), d.gon);
+        return import_app28.A.rl.jump(this.goc.querySelector(".a2-sec"), d.gon);
       }
       if (d.qa == null || d.qi == null) return;
       const x = this.cauQT(b);
       if (!x) return;
       const dd = Object.assign({}, d), si = this.D.sec;
       if (d.qa === "rrec") this.dangNghe = null;
-      import_app26.A.qt.click(x.Q, x.v, d, () => {
+      import_app28.A.qt.click(x.Q, x.v, d, () => {
         if (!this.dangThi(si)) return;
         this.luu();
         this.ve();
       });
       this.luu();
       this.ve();
-      import_app26.A.qt.refocus(this.goc.querySelector(`[data-mq="${x.ma}"]`), dd);
+      import_app28.A.qt.refocus(this.goc.querySelector(`[data-mq="${x.ma}"]`), dd);
     }
     goChu(o) {
       if (!o.dataset || o.dataset.qin == null) return;
       const x = this.cauQT(o);
       if (!x) return;
-      import_app26.A.qt.input(x.Q, x.v, o);
+      import_app28.A.qt.input(x.Q, x.v, o);
       this.luu();
       if (o.tagName !== "SELECT") return this.nhip("go");
       const qb = o.dataset.qb;
@@ -5037,7 +5812,7 @@
   };
 
   // man/thi-thu/mayVstep.ts
-  var import_app27 = __toESM(require_app());
+  var import_app29 = __toESM(require_app());
   var nua = (x) => Math.round(x * 2) / 2;
   var demDung2 = (I, p) => I.filter((q, i) => p[i] === q.a).length;
   var MayVstep = class extends May {
@@ -5046,7 +5821,7 @@
       __publicField(this, "T", T);
       __publicField(this, "LI");
       __publicField(this, "RI");
-      __publicField(this, "S", import_app27.A.mockSecs());
+      __publicField(this, "S", import_app29.A.mockSecs());
       __publicField(this, "KL");
       __publicField(this, "D");
       __publicField(this, "dangNghe", null);
@@ -5070,13 +5845,13 @@
         const { D, T } = this;
         if (D.sec === 2)
           return this.hoi(
-            import_app27.A.hoiNop(
+            import_app29.A.hoiNop(
               "Viết",
-              T.W.map((w, i) => ({ w, n: import_app27.A.words(D.texts[i]) })).filter((x) => x.n < x.w.min).map((x) => import_app27.A.uiTx("nopViet", { ten: x.w.task, n: x.n, min: x.w.min }))
+              T.W.map((w, i) => ({ w, n: import_app29.A.words(D.texts[i]) })).filter((x) => x.n < x.w.min).map((x) => import_app29.A.uiTx("nopViet", { ten: x.w.task, n: x.n, min: x.w.min }))
             )
           );
         const p = D.sec ? D.pR : D.pL, trong = (D.sec ? this.RI : this.LI).map((q, i) => i in p ? 0 : i + 1).filter(Boolean);
-        if (trong.length) this.hoi(import_app27.A.hoiTrong(trong, import_app27.A.uiTx("lsTrongNop")));
+        if (trong.length) this.hoi(import_app29.A.hoiTrong(trong, import_app29.A.uiTx("lsTrongNop")));
         else this.sangPhan();
       });
       __publicField(this, "lamLai", () => {
@@ -5096,7 +5871,7 @@
       __publicField(this, "cauNoiSau", () => {
         const { D } = this, S = this.T.S;
         if (D.st < S.length - 1) {
-          import_app27.A.ghi.stop();
+          import_app29.A.ghi.stop();
           this.thoiNoi();
           D.st++;
           this.luu();
@@ -5104,17 +5879,17 @@
         }
         const con = S.filter((x, i) => !(D.noi || {})[i]).length;
         if (this.sp && this.sp.phase === "speak") this.noi();
-        this.hoi(import_app27.A.hoiNop("Nói", con ? [import_app27.A.uiTx("nopNoi", { n: con })] : []));
+        this.hoi(import_app29.A.hoiNop("Nói", con ? [import_app29.A.uiTx("nopNoi", { n: con })] : []));
       });
-      this.LI = import_app27.A.mockItems.L(T);
-      this.RI = import_app27.A.mockItems.R(T);
+      this.LI = import_app29.A.mockItems.L(T);
+      this.RI = import_app29.A.mockItems.R(T);
       this.KL = "m:" + T.id + ":l";
       this.KEY = "itts-mock-" + T.id;
-      const D = import_app27.A.mockDraft(T.id) || this.moi();
+      const D = import_app29.A.mockDraft(T.id) || this.moi();
       D.tm = D.tm || this.moi().tm;
       D.fl = D.fl || {};
       this.D = D;
-      const x = import_app27.A.PV && import_app27.A.PV.mock;
+      const x = import_app29.A.PV && import_app29.A.PV.mock;
       if (x && x.id === T.id) this.D = { ...this.moi(), sec: x.sec, tab: x.tab || 0, st: x.st || 0 };
     }
     moi() {
@@ -5130,7 +5905,7 @@
         st: 0,
         self: {},
         at: null,
-        tm: { L: import_app27.A.tm.blank(), R: import_app27.A.tm.blank(), tab: { R: [0, 0, 0, 0], W: [0, 0] }, mk: 0 }
+        tm: { L: import_app29.A.tm.blank(), R: import_app29.A.tm.blank(), tab: { R: [0, 0, 0, 0], W: [0, 0] }, mk: 0 }
       };
     }
     get daNop() {
@@ -5149,13 +5924,13 @@
       const e = this.daDung(s), B = D.tm.tab[s === 1 ? "R" : "W"], t4 = D.tab || 0;
       B[t4] = (B[t4] || 0) + Math.max(0, e - (D.tm.mk || 0));
       D.tm.mk = e;
-      if (s === 1) import_app27.A.tm.mark(D.tm.R, e);
+      if (s === 1) import_app29.A.tm.mark(D.tm.R, e);
     }
     dung() {
-      import_app27.A.ghi.stop();
+      import_app29.A.ghi.stop();
       if (this.run) this.run();
       this.run = null;
-      import_app27.A.tts.stop();
+      import_app29.A.tts.stop();
       this.dangNghe = null;
       this.thoiNoi();
     }
@@ -5198,22 +5973,22 @@
       const { D } = this, s = D.sec;
       if (s < 0 || s > 2) return;
       D.clk = D.clk || [];
-      if (!D.clk[s]) D.clk[s] = import_app27.A.clk.make(D.left[s]);
-      else if (import_app27.A.clk.resume(D.clk[s])) import_app27.A.clk.warn(this.KEY);
-      D.left[s] = import_app27.A.clk.secs(D.clk[s]);
+      if (!D.clk[s]) D.clk[s] = import_app29.A.clk.make(D.left[s]);
+      else if (import_app29.A.clk.resume(D.clk[s])) import_app29.A.clk.warn(this.KEY);
+      D.left[s] = import_app29.A.clk.secs(D.clk[s]);
       this.luu();
       const het = () => {
         D.left[s] = 0;
-        import_app27.A.toast("Hết giờ phần " + this.S[s].name + ", bài đã được nộp.");
+        import_app29.A.toast("Hết giờ phần " + this.S[s].name + ", bài đã được nộp.");
         dongHoiNop();
         this.sangPhan();
       };
       if (D.left[s] <= 0) return het();
       this.nhip();
-      this.run = import_app27.A.clk.run(D.clk[s], {
+      this.run = import_app29.A.clk.run(D.clk[s], {
         save: this.luu,
         end: het,
-        flag: () => import_app27.A.clk.warn(this.KEY),
+        flag: () => import_app29.A.clk.warn(this.KEY),
         tick: (L) => {
           D.left[s] = L;
           this.nhip();
@@ -5244,7 +6019,7 @@
       });
     }
     ketThuc() {
-      const { D, T, LI, RI } = this, S = import_app27.A.store, lam = this.soLam();
+      const { D, T, LI, RI } = this, S = import_app29.A.store, lam = this.soLam();
       D.at = (/* @__PURE__ */ new Date()).toISOString();
       D.rev = "L";
       S.addTest({
@@ -5254,11 +6029,11 @@
         att: D.at,
         score10: nua((this.diemL() + this.diemR()) / 2),
         ...lam * 2 < LI.length + RI.length ? { phan: 1 } : {},
-        flags: import_app27.A.clk.sum(D.clk)
+        flags: import_app29.A.clk.sum(D.clk)
       });
       if (lam) S.markDay();
-      if (!import_app27.A.wbook) return;
-      const W = import_app27.A.wbook, base = { src: T.id, src_t: T.title, src_o: import_app27.A.MOCKS.indexOf(T) };
+      if (!import_app29.A.wbook) return;
+      const W = import_app29.A.wbook, base = { src: T.id, src_t: T.title, src_o: import_app29.A.MOCKS.indexOf(T) };
       const ghi = (I, p, k, them) => I.forEach((q, i) => {
         if (p[i] == null) return;
         W.note("m", `${T.id}:${k}${i}`, p[i] === q.a, () => ({ q: q.q, opts: q.opts, a: q.a, u: q.opts[p[i]], ex: q.ex, qn: i + 1, ...them(q, i), ...base }));
@@ -5271,7 +6046,7 @@
     tuCham(k, v) {
       const { D, T } = this;
       D.self[k] = v === "" ? void 0 : +v;
-      const t4 = import_app27.A.store.get().tests.find((x) => x.id === T.id && x.att && x.att === D.at), all = this.diemTong();
+      const t4 = import_app29.A.store.get().tests.find((x) => x.id === T.id && x.att && x.att === D.at), all = this.diemTong();
       if (t4) {
         t4.score10 = all != null ? all : nua((this.diemL() + this.diemR()) / 2);
         t4.title = "Thi thử · " + T.title + (all != null ? "" : " (Nghe + Đọc)");
@@ -5283,15 +6058,15 @@
     chon(k, i, v) {
       const { D } = this, s = k === "L" ? 0 : 1, p = k === "L" ? D.pL : D.pR;
       if (D.sec !== s) return;
-      import_app27.A.tm.pick(D.tm[k], i, v, p[i], this.daDung(s));
+      import_app29.A.tm.pick(D.tm[k], i, v, p[i], this.daDung(s));
       p[i] = v;
       this.luu();
       this.ve();
     }
-    danhDau(ma) {
+    danhDau(ma2) {
       const { fl } = this.D;
-      if (fl[ma]) delete fl[ma];
-      else fl[ma] = 1;
+      if (fl[ma2]) delete fl[ma2];
+      else fl[ma2] = 1;
       this.luu();
       this.ve();
     }
@@ -5320,23 +6095,23 @@
     phat(g) {
       const { D } = this;
       if (this.dangNghe === g) {
-        import_app27.A.tts.stop();
+        import_app29.A.tts.stop();
         this.dangNghe = null;
       } else if (!D.played[g] || this.daNop) {
-        import_app27.A.tts.stop();
+        import_app29.A.tts.stop();
         const xong = () => {
           this.dangNghe = null;
-          if (import_app27.A.tts.failed && !this.daNop) {
+          if (import_app29.A.tts.failed && !this.daNop) {
             delete D.played[g];
             this.luu();
           }
           this.ve();
         };
-        if (import_app27.A.tts.play(this.loi(g), xong, import_app27.A.tts.EXAM)) {
+        if (import_app29.A.tts.play(this.loi(g), xong, import_app29.A.tts.EXAM)) {
           this.dangNghe = g;
           D.played[g] = 1;
           this.luu();
-        } else import_app27.A.toast("Trình duyệt này chưa hỗ trợ đọc to.");
+        } else import_app29.A.toast("Trình duyệt này chưa hỗ trợ đọc to.");
       }
       this.ve();
     }
@@ -5346,8 +6121,8 @@
       if (phase === "speak") {
         (D.noi = D.noi || {})[D.st] = 1;
         this.luu();
-        import_app27.A.ghi.start(this.gk(D.st));
-      } else import_app27.A.ghi.stop();
+        import_app29.A.ghi.start(this.gk(D.st));
+      } else import_app29.A.ghi.stop();
       const sp = { phase, time: giay };
       sp.t = setInterval(() => {
         sp.time--;
@@ -5361,7 +6136,7 @@
     }
     het(sp) {
       this.sp = sp;
-      import_app27.A.ghi.stop(() => this.goc && this.ve());
+      import_app29.A.ghi.stop(() => this.goc && this.ve());
       this.ve();
     }
     /* Thanh số câu (A.rl.nav): tới đúng phần chứa câu đó */
@@ -5384,19 +6159,19 @@
   };
 
   // man/thi-thu/ThiNhieuPhan.tsx
+  var import_app32 = __toESM(require_app());
+  var import_chung29 = __toESM(require_chung());
+  var import_html21 = __toESM(require_html());
+
+  // man/thi-thu/BoCau.tsx
+  var import_app31 = __toESM(require_app());
+  var import_html20 = __toESM(require_html());
+
+  // man/thi-thu/chung.tsx
   var import_app30 = __toESM(require_app());
   var import_chung27 = __toESM(require_chung());
   var import_html19 = __toESM(require_html());
-
-  // man/thi-thu/BoCau.tsx
-  var import_app29 = __toESM(require_app());
-  var import_html18 = __toESM(require_html());
-
-  // man/thi-thu/chung.tsx
-  var import_app28 = __toESM(require_app());
-  var import_chung25 = __toESM(require_chung());
-  var import_html17 = __toESM(require_html());
-  var import_jsx_runtime24 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime26 = __toESM(require_jsx_runtime());
   function ThanhThi({
     M,
     T,
@@ -5408,7 +6183,7 @@
     giua
   }) {
     const xong = nay >= ten.length, dang = nay >= 0 && !xong;
-    return /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(
       ThanhDe,
       {
         ve: "#/thi-thu",
@@ -5417,11 +6192,11 @@
         chanTen: "Bạn đang thi, thoát ra?",
         tren,
         ten: T.title,
-        baoLoi: { where: T.title, key: "MOCKS", path: [import_app28.A.MOCKS.indexOf(T)], ask: true },
+        baoLoi: { where: T.title, key: "MOCKS", path: [import_app30.A.MOCKS.indexOf(T)], ask: true },
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(BuocThi, { ten, nay }),
-          dang && cachLam && import_app28.A.hintBtn ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_html17.Html, { h: import_app28.A.hintBtn(cachLam) }) : null,
-          dang && con ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(GioLam, { M, con, thap: 120 }) : xong ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "tag t-grn", children: "Đã nộp bài" }) : giua
+          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(BuocThi, { ten, nay }),
+          dang && cachLam && import_app30.A.hintBtn ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(import_html19.Html, { h: import_app30.A.hintBtn(cachLam) }) : null,
+          dang && con ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(GioLam, { M, con, thap: 120 }) : xong ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "tag t-grn", children: "Đã nộp bài" }) : giua
         ]
       }
     );
@@ -5434,37 +6209,37 @@
     luuY,
     batDau
   }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "exam", style: cot(760), children: /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "card pad stack mk-intro", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_chung25.Be, { mood: "happy", s: 88 }),
-      nhan ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "tag t-grn", children: nhan }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("h2", { children: T.title }),
-      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "muted", children: phu }),
-      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "mk-rows", children: phan2.map((x, i) => {
-        const m = import_app28.A.skMeta(x.k);
-        return /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "ico", style: { background: m.tint, color: m.color }, children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_chung25.Icon, { ve: m.icon, s: 18 }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("b", { children: `${i + 1}. ${m.name}` }),
-          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { children: x.chu })
+    return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "exam", style: cot(760), children: /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "card pad stack mk-intro", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(import_chung27.Be, { mood: "happy", s: 88 }),
+      nhan ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "tag t-grn", children: nhan }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("h2", { children: T.title }),
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("p", { className: "muted", children: phu }),
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "mk-rows", children: phan2.map((x, i) => {
+        const m = import_app30.A.skMeta(x.k);
+        return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "ico", style: { background: m.tint, color: m.color }, children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(import_chung27.Icon, { ve: m.icon, s: 18 }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("b", { children: `${i + 1}. ${m.name}` }),
+          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { children: x.chu })
         ] }, i);
       }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "eyebrow", children: "Lưu ý khi thi" }),
-      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("ul", { className: "mk-ul", children: luuY.map((x) => /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("li", { children: x }, x)) }),
-      import_app28.A.examHow ? /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("details", { className: "mk-how", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("summary", { children: import_app28.A.uiTx("mkHow") }),
-        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_html17.Html, { h: import_app28.A.examHow(T) })
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "eyebrow", children: "Lưu ý khi thi" }),
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("ul", { className: "mk-ul", children: luuY.map((x) => /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("li", { children: x }, x)) }),
+      import_app30.A.examHow ? /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("details", { className: "mk-how", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("summary", { children: import_app30.A.uiTx("mkHow") }),
+        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(import_html19.Html, { h: import_app30.A.examHow(T) })
       ] }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "row clk-acts", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("a", { className: "btn b-o", href: "#/thi-thu", children: "Hủy" }),
-        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("button", { className: "btn b-r", "data-act": "start", onClick: batDau, children: "Bắt đầu thi" })
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "row clk-acts", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("a", { className: "btn b-o", href: "#/thi-thu", children: "Hủy" }),
+        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("button", { className: "btn b-r", "data-act": "start", onClick: batDau, children: "Bắt đầu thi" })
       ] })
     ] }) });
   }
   function ODiem({ k, so: so2, children }) {
-    const m = import_app28.A.skMeta(k);
-    return /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "mk-sc", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "ico", style: { background: m.tint, color: m.color }, children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_chung25.Icon, { ve: m.icon, s: 18 }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("small", { children: m.name }),
-      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("b", { children: so2 }),
+    const m = import_app30.A.skMeta(k);
+    return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "mk-sc", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "ico", style: { background: m.tint, color: m.color }, children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(import_chung27.Icon, { ve: m.icon, s: 18 }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("small", { children: m.name }),
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("b", { children: so2 }),
       children
     ] });
   }
@@ -5477,36 +6252,36 @@
     phat,
     children
   }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "mk-tr-audio", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(ONghe, { ma: g, dang, nhan: `${dang ? "Dừng" : "Nghe lại"} ${ten}`, ten, bam: () => phat(g), children: dang ? "Đang phát…" : "Nghe lại không giới hạn" }),
-      /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("details", { className: "mk-tr", open: mo, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("summary", { children: `Xem lời thoại · ${ten}` }),
-        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "transcript" + (cls ? " " + cls : ""), children })
+    return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "mk-tr-audio", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(ONghe, { ma: g, dang, nhan: `${dang ? "Dừng" : "Nghe lại"} ${ten}`, ten, bam: () => phat(g), children: dang ? "Đang phát…" : "Nghe lại không giới hạn" }),
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("details", { className: "mk-tr", open: mo, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("summary", { children: `Xem lời thoại · ${ten}` }),
+        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "transcript" + (cls ? " " + cls : ""), children })
       ] })
     ] });
   }
-  var LoiGiai = ({ dung, dap, ex, trong }) => /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_html17.Html, { h: import_app28.A.rl.explain(dung, dap, ex, trong) });
-  var VaoSoSai = ({ id, chu: chu6 }) => import_app28.A.wbook && import_app28.A.wbook.count("m", id) ? /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "ws-res", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_html17.Html, { h: import_app28.A.wbook.link("m", id) }),
-    /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "muted", children: chu6 })
+  var LoiGiai = ({ dung, dap, ex, trong }) => /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(import_html19.Html, { h: import_app30.A.rl.explain(dung, dap, ex, trong) });
+  var VaoSoSai = ({ id, chu: chu6 }) => import_app30.A.wbook && import_app30.A.wbook.count("m", id) ? /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "ws-res", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(import_html19.Html, { h: import_app30.A.wbook.link("m", id) }),
+    /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "muted", children: chu6 })
   ] }) : null;
-  var HangTab = ({ kieu: kieu4, ds, nay, mo }) => /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "mk-tabs", children: ds.map((x) => /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("button", { ...{ ["data-" + kieu4]: x.ma }, "aria-pressed": x.ma === nay, onClick: () => mo(x.ma), children: x.ten }, x.ma)) });
+  var HangTab = ({ kieu: kieu4, ds, nay, mo }) => /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "mk-tabs", children: ds.map((x) => /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("button", { ...{ ["data-" + kieu4]: x.ma }, "aria-pressed": x.ma === nay, onClick: () => mo(x.ma), children: x.ten }, x.ma)) });
 
   // man/thi-thu/BoCau.tsx
-  var import_jsx_runtime25 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime27 = __toESM(require_jsx_runtime());
   var soBo = (s) => s.items.length > 1 ? `${s.items[0].n}–${s.items[s.items.length - 1].n}` : String(s.items[0].n);
   var coNghe = (s) => !!(s.audio || s.tr);
   function NgheBo({ M, s }) {
-    const ten = import_app29.A.uiTx(s.items.length > 1 ? "tsNghe2" : "tsNghe", { cau: soBo(s) }), dang = M.dangNghe === s.g;
+    const ten = import_app31.A.uiTx(s.items.length > 1 ? "tsNghe2" : "tsNghe", { cau: soBo(s) }), dang = M.dangNghe === s.g;
     if (M.daNop)
-      return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(NgheLai, { g: s.g, dang, ten, cls: "ts-tr", phat: M.phat, children: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(import_html18.Html, { h: import_app29.A.mockSets.lines(s.tr) }) });
+      return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(NgheLai, { g: s.g, dang, ten, cls: "ts-tr", phat: M.phat, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_html20.Html, { h: import_app31.A.mockSets.lines(s.tr) }) });
     const { nua: nua2, con } = M.conNghe(s.g);
-    return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(ONghe, { ma: s.g, dang, hinh: dang ? "volume" : void 0, khoa: con <= 0 || dang, nhan: ten, ten, bam: () => M.phat(s.g), children: dang ? "Đang phát…" : nua2 ? import_app29.A.uiTx("tsCut") : con > 0 ? import_app29.A.uiTx("tsPlay", { n: con }) : import_app29.A.uiTx("tsHeard") });
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ONghe, { ma: s.g, dang, hinh: dang ? "volume" : void 0, khoa: con <= 0 || dang, nhan: ten, ten, bam: () => M.phat(s.g), children: dang ? "Đang phát…" : nua2 ? import_app31.A.uiTx("tsCut") : con > 0 ? import_app31.A.uiTx("tsPlay", { n: con }) : import_app31.A.uiTx("tsHeard") });
   }
   function Chon2({ M, si, q }) {
     const v = M.tra(si, q), done = M.daNop, hien = done || !q.heard;
-    return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(import_jsx_runtime25.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "opts a2-opts" + (hien ? q.opts.length === 4 ? " ts-4" : "" : " ts-abc"), children: q.opts.map((o, k) => /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "opts a2-opts" + (hien ? q.opts.length === 4 ? " ts-4" : "" : " ts-abc"), children: q.opts.map((o, k) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(
         "button",
         {
           className: "opt " + (done ? k === q.a ? "good" : v === k ? "bad" : "" : v === k ? "sel" : ""),
@@ -5516,114 +6291,114 @@
           "aria-label": hien ? void 0 : `Câu ${q.n}, đáp án ${"ABCD"[k]}`,
           onClick: () => M.chon(q, k),
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("span", { className: "key", children: "ABCD"[k] }),
-            hien ? /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("span", { children: o }) : null
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "key", children: "ABCD"[k] }),
+            hien ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: o }) : null
           ]
         },
         k
       )) }),
-      done ? /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(LoiGiai, { dung: v === q.a, dap: "ABCD"[q.a], ex: q.ex, trong: v == null }) : null
+      done ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LoiGiai, { dung: v === q.a, dap: "ABCD"[q.a], ex: q.ex, trong: v == null }) : null
     ] });
   }
-  function BaiDoc({ M, si, s }) {
+  function BaiDoc2({ M, si, s }) {
     const doan = (t4) => t4.split(/\(\((\d+)\)\)/).map((x, i) => {
       if (!(i % 2)) return x;
       const q = s.items[+x - 1];
       if (!q) return `((${x}))`;
       const v = M.tra(si, q), o = v != null ? q.opts[v] : M.daNop ? q.opts[q.a] : "";
-      return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("mark", { className: "a2-gap" + (v != null ? " on" : ""), children: `(${q.n}) ${o || "______"}` }, i);
+      return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("mark", { className: "a2-gap" + (v != null ? " on" : ""), children: `(${q.n}) ${o || "______"}` }, i);
     });
-    return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "ts-docs", children: s.docs.map((d, i) => /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "card pad ts-doc", children: [
-      d.h ? /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("b", { className: "ts-doc-h", children: d.h }) : null,
-      (d.text || []).map((p, j) => /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { children: doan(p) }, j))
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "ts-docs", children: s.docs.map((d, i) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "card pad ts-doc", children: [
+      d.h ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { className: "ts-doc-h", children: d.h }) : null,
+      (d.text || []).map((p, j) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { children: doan(p) }, j))
     ] }, i)) });
   }
   function MotBo({ M, si, s }) {
-    const cau = (q) => /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(import_jsx_runtime25.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(DauCau, { M, si, q, chu: q.q }),
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Chon2, { M, si, q })
-    ] }), ruot = /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(import_jsx_runtime25.Fragment, { children: [
-      coNghe(s) ? /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(NgheBo, { M, s }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(import_html18.Html, { h: import_app29.A.mockSets.hinh(s) }),
-      s.items.map((q) => /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "ts-q" + (q.heard && !M.daNop ? " ts-h" : ""), ...theCau(q.n), children: cau(q) }, q.n))
+    const cau = (q) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(DauCau2, { M, si, q, chu: q.q }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Chon2, { M, si, q })
+    ] }), ruot = /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+      coNghe(s) ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(NgheBo, { M, s }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_html20.Html, { h: import_app31.A.mockSets.hinh(s) }),
+      s.items.map((q) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "ts-q" + (q.heard && !M.daNop ? " ts-h" : ""), ...theCau(q.n), children: cau(q) }, q.n))
     ] });
     if (s.docs)
-      return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("section", { className: "ts-read", "data-set": s.g, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("h3", { className: "sec-h ts-rh", children: import_app29.A.uiTx(s.items.length > 1 ? "tsCau2" : "tsCau", { cau: soBo(s) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "ts-two", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(BaiDoc, { M, si, s }),
-          /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "card eq ts-set", children: ruot })
+      return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("section", { className: "ts-read", "data-set": s.g, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h3", { className: "sec-h ts-rh", children: import_app31.A.uiTx(s.items.length > 1 ? "tsCau2" : "tsCau", { cau: soBo(s) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "ts-two", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(BaiDoc2, { M, si, s }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "card eq ts-set", children: ruot })
         ] })
       ] });
     if (s.items.length > 4)
-      return s.items.map((q) => /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("article", { className: "card eq a2-q" + import_app29.A.rl.cur(khoaDoc(M, si), q.n), ...theCau(q.n), children: cau(q) }, q.n));
-    return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("article", { className: "card eq ts-set", "data-set": s.g, children: ruot });
+      return s.items.map((q) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("article", { className: "card eq a2-q" + import_app31.A.rl.cur(khoaDoc(M, si), q.n), ...theCau(q.n), children: cau(q) }, q.n));
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("article", { className: "card eq ts-set", "data-set": s.g, children: ruot });
   }
   function ChoPhat({ M }) {
     useNhip(M);
     const { au } = M;
-    return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "ts-next", id: "ts-next", children: au.t ? /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(import_jsx_runtime25.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("span", { role: "status", children: import_app29.A.uiTx("tsWait", { cau: au.name, giay: au.left }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("button", { className: "btn btn-sm b-o", "data-tsact": "now", onClick: () => au.go && au.go(), children: import_app29.A.uiTx("tsNow") }),
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "ts-next", id: "ts-next", children: au.t ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { role: "status", children: import_app31.A.uiTx("tsWait", { cau: au.name, giay: au.left }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "btn btn-sm b-o", "data-tsact": "now", onClick: () => au.go && au.go(), children: import_app31.A.uiTx("tsNow") }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
         "button",
         {
           className: "btn btn-sm b-o",
           "data-tsact": "hold",
           onClick: () => {
-            import_app29.A.mockSets.clear(au);
+            import_app31.A.mockSets.clear(au);
             M.nhip();
           },
-          children: import_app29.A.uiTx("tsHold")
+          children: import_app31.A.uiTx("tsHold")
         }
       )
     ] }) : null });
   }
   function BoCau({ M, si, P }) {
     const L = P._sets;
-    return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(import_jsx_runtime25.Fragment, { children: [
-      !M.daNop && L.some(coNghe) ? /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "card pad ts-auto", id: "ts-auto", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("label", { className: "ts-sw", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("input", { type: "checkbox", "data-tsauto": "", checked: !M.au.off, onChange: (e) => M.tuPhat(e.target.checked) }),
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+      !M.daNop && L.some(coNghe) ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "card pad ts-auto", id: "ts-auto", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("label", { className: "ts-sw", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("input", { type: "checkbox", "data-tsauto": "", checked: !M.au.off, onChange: (e) => M.tuPhat(e.target.checked) }),
           " ",
-          /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("span", { children: import_app29.A.uiTx("tsAuto") })
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: import_app31.A.uiTx("tsAuto") })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(ChoPhat, { M })
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ChoPhat, { M })
       ] }) : null,
-      L.map((s) => /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(MotBo, { M, si, s }, s.g))
+      L.map((s) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MotBo, { M, si, s }, s.g))
     ] });
   }
 
   // man/thi-thu/ThiNhieuPhan.tsx
-  var import_jsx_runtime26 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime28 = __toESM(require_jsx_runtime());
   var dongTab = (M, si) => Math.min(M.D.tab || 0, M.SX[si].parts.length - 1);
   var khoaDoc = (M, si) => `a2:${M.T.id}:${si}:${M.D.tab || 0}`;
-  function DauCau({ M, si, q, chu: chu6, hl = null }) {
-    const v = M.tra(si, q), ma = si + ":" + q.n, k = M.SX[si].k;
-    return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "eq-h", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("h4", { children: `${q.n}.${chu6 ? " " + chu6 : ""}` }),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "rl-acts", children: M.daNop ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
-        import_html19.Html,
+  function DauCau2({ M, si, q, chu: chu6, hl = null }) {
+    const v = M.tra(si, q), ma2 = si + ":" + q.n, k = M.SX[si].k;
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "eq-h", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("h4", { children: `${q.n}.${chu6 ? " " + chu6 : ""}` }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "rl-acts", children: M.daNop ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
+        import_html21.Html,
         {
-          h: import_app30.A.rl.chip(hl) + import_app30.A.askCtx(
+          h: import_app32.A.rl.chip(hl) + import_app32.A.askCtx(
             {
               where: `Thi thử · ${M.T.title} · ${TEN[k]} câu ${q.n}`,
               part: k,
               q: chu6 || q.q || "",
-              mine: v == null || v === "" ? "Bỏ trống" : q.opts ? import_app30.A.optTxt(q.opts, v) : String(v),
-              right: q.opts ? import_app30.A.optTxt(q.opts, q.a) : "",
+              mine: v == null || v === "" ? "Bỏ trống" : q.opts ? import_app32.A.optTxt(q.opts, v) : String(v),
+              right: q.opts ? import_app32.A.optTxt(q.opts, q.a) : "",
               opts: q.opts
             },
             "sm"
           )
         }
-      ) : /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(NutDanhDau, { ma, bat: !!M.D.fl[ma], bam: () => M.danhDau(ma) }) })
+      ) : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(NutDanhDau, { ma: ma2, bat: !!M.D.fl[ma2], bam: () => M.danhDau(ma2) }) })
     ] });
   }
   function ChonABCD({ M, si, q }) {
     const v = M.tra(si, q);
-    return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(import_jsx_runtime26.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
         PhuongAn,
         {
           opts: q.opts,
@@ -5634,101 +6409,101 @@
           bam: (k) => M.chon(q, k)
         }
       ),
-      M.daNop ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(LoiGiai, { dung: v === q.a, dap: "ABCD"[q.a], ex: q.ex, trong: v == null }) : null
+      M.daNop ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(LoiGiai, { dung: v === q.a, dap: "ABCD"[q.a], ex: q.ex, trong: v == null }) : null
     ] });
   }
   function DoanNghe({ M, g, loi, ten }) {
     const dang = M.dangNghe === g;
     if (M.daNop)
-      return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(NgheLai, { g, dang, ten, phat: M.phat, children: loi });
+      return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(NgheLai, { g, dang, ten, phat: M.phat, children: loi });
     const { nua: nua2, con } = M.conNghe(g);
-    return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(ONghe, { ma: g, dang, khoa: con <= 0 && !dang, nhan: "Nghe " + ten, ten, bam: () => M.phat(g), children: dang ? "Đang phát…" : nua2 ? import_app30.A.uiTx("tsCut") : con > 0 ? `Bấm để nghe. Còn ${con}/${M.luotNghe} lượt nghe.` : `Đã nghe đủ ${M.luotNghe} lượt.` });
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ONghe, { ma: g, dang, khoa: con <= 0 && !dang, nhan: "Nghe " + ten, ten, bam: () => M.phat(g), children: dang ? "Đang phát…" : nua2 ? import_app32.A.uiTx("tsCut") : con > 0 ? `Bấm để nghe. Còn ${con}/${M.luotNghe} lượt nghe.` : `Đã nghe đủ ${M.luotNghe} lượt.` });
   }
-  var TheNghe = ({ M, P }) => /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "card pad", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(DoanNghe, { M, g: P.g, loi: P.audio, ten: P.title }) });
+  var TheNghe = ({ M, P }) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "card pad", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(DoanNghe, { M, g: P.g, loi: P.audio, ten: P.title }) });
   function HaiCot({ M, si, P, children }) {
     const K = khoaDoc(M, si);
-    return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "exam a2-two", ...khungDoc(K), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(import_html19.Html, { h: import_app30.A.rl.tabs(K, M.soLam(si, P.items), P.items.reduce((t4, q) => t4 + soY(q), 0)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "sticky rl-col-p", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(import_html19.Html, { h: import_app30.A.rl.passage({ key: K, paras: P.text }) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "stack rl-col-q", children })
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "exam a2-two", ...khungDoc(K), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_html21.Html, { h: import_app32.A.rl.tabs(K, M.soLam(si, P.items), P.items.reduce((t4, q) => t4 + soY(q), 0)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sticky rl-col-p", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_html21.Html, { h: import_app32.A.rl.passage({ key: K, paras: P.text }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "stack rl-col-q", children })
     ] });
   }
   function TheQT({ M, si, q }) {
-    const done = M.daNop, Q = q.Q, v = M.tra(si, q) || import_app30.A.qt.fresh(Q), tu = q.kind === "sf", ten = import_app30.A.qt.name(Q.kind), de = Q.p || Q.instr || "", ma = si + ":" + q.n, n = soCau2(q);
-    return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("article", { className: "card eq" + import_app30.A.rl.cur(khoaDoc(M, si), q.n), ...theCau(q.n), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "eq-h", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("h4", { children: tu ? de || ten : `${n}.${de ? " " + de : ""}` }),
-        tu ? null : /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "rl-acts", children: done ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
-          import_html19.Html,
+    const done = M.daNop, Q = q.Q, v = M.tra(si, q) || import_app32.A.qt.fresh(Q), tu = q.kind === "sf", ten = import_app32.A.qt.name(Q.kind), de = Q.p || Q.instr || "", ma2 = si + ":" + q.n, n = soCau2(q);
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("article", { className: "card eq" + import_app32.A.rl.cur(khoaDoc(M, si), q.n), ...theCau(q.n), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "eq-h", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("h4", { children: tu ? de || ten : `${n}.${de ? " " + de : ""}` }),
+        tu ? null : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "rl-acts", children: done ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
+          import_html21.Html,
           {
-            h: import_app30.A.askCtx(
+            h: import_app32.A.askCtx(
               {
                 where: `Thi thử · ${M.T.title} · ${TEN[M.SX[si].k]} câu ${n}`,
                 part: M.SX[si].k,
                 q: de || ten,
-                mine: M.daLam(si, q) ? import_app30.A.qt.userText(Q, v) : "Bỏ trống",
-                right: import_app30.A.qt.answerText(Q)
+                mine: M.daLam(si, q) ? import_app32.A.qt.userText(Q, v) : "Bỏ trống",
+                right: import_app32.A.qt.answerText(Q)
               },
               "sm"
             )
           }
-        ) : /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(NutDanhDau, { ma, bat: !!M.D.fl[ma], bam: () => M.danhDau(ma) }) })
+        ) : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(NutDanhDau, { ma: ma2, bat: !!M.D.fl[ma2], bam: () => M.danhDau(ma2) }) })
       ] }),
-      q.audio ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(DoanNghe, { M, g: q.g, loi: q.audio, ten: tu ? ten : "Câu " + n }) : null,
-      Q.ctx ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "sent ctx", children: Q.ctx }) : null,
-      Q.s && !import_app30.A.qt.ownsS(Q.kind) ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "sent", children: Q.s }) : null,
-      Q.img ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "pic pic-img", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("img", { src: Q.img, alt: "", loading: "lazy" }) }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(KhungCau, { "data-mq": q.n, lan: 0, h: import_app30.A.qt.body(Q, v, { checked: done, exam: !done, qi: "", n0: tu ? 0 : +q.n - 1 }) }),
-      done && !tu ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(KetQuaQT, { M, si, q }) : null,
-      done && tu ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(CauMau, { chu: Q.sample }) : null
+      q.audio ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(DoanNghe, { M, g: q.g, loi: q.audio, ten: tu ? ten : "Câu " + n }) : null,
+      Q.ctx ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sent ctx", children: Q.ctx }) : null,
+      Q.s && !import_app32.A.qt.ownsS(Q.kind) ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sent", children: Q.s }) : null,
+      Q.img ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "pic pic-img", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("img", { src: Q.img, alt: "", loading: "lazy" }) }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KhungCau, { "data-mq": q.n, lan: 0, h: import_app32.A.qt.body(Q, v, { checked: done, exam: !done, qi: "", n0: tu ? 0 : +q.n - 1 }) }),
+      done && !tu ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KetQuaQT, { M, si, q }) : null,
+      done && tu ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(CauMau, { chu: Q.sample }) : null
     ] });
   }
   function KetQuaQT({ M, si, q }) {
-    const Q = q.Q, g = M.duoc(si, q), w = soY(q), du = g === w, x = import_app30.A.qt.EXT[Q.kind];
-    return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: `fb ${du ? "ok" : g ? "some" : "no"} qx`, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "fbs-res", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(import_chung27.Icon, { ve: du ? "check" : g ? "info" : "x", s: 18 }),
+    const Q = q.Q, g = M.duoc(si, q), w = soY(q), du = g === w, x = import_app32.A.qt.EXT[Q.kind];
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: `fb ${du ? "ok" : g ? "some" : "no"} qx`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "fbs-res", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_chung29.Icon, { ve: du ? "check" : g ? "info" : "x", s: 18 }),
         " ",
-        du ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { children: "Chính xác" + (w > 1 ? `, đúng cả ${w} ý` : "") }) : M.daLam(si, q) ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(import_html19.Html, { h: import_app30.A.qt.noText(Q, M.tra(si, q)) }) : x && x.partial ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { children: "Bỏ trống. " + import_app30.A.uiTx("qxFix") }) : /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("span", { children: [
+        du ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "Chính xác" + (w > 1 ? `, đúng cả ${w} ý` : "") }) : M.daLam(si, q) ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_html21.Html, { h: import_app32.A.qt.noText(Q, M.tra(si, q)) }) : x && x.partial ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "Bỏ trống. " + import_app32.A.uiTx("qxFix") }) : /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { children: [
           "Bỏ trống. Đáp án đúng: ",
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("b", { children: import_app30.A.qt.answerText(Q) })
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { children: import_app32.A.qt.answerText(Q) })
         ] })
       ] }),
-      Q.ex ? /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "qx-say", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(import_chung27.Be, { mood: du ? "ok" : "think", s: 36 }),
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("p", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(import_html19.Html, { h: import_app30.A.buddyName() }),
+      Q.ex ? /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "qx-say", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_chung29.Be, { mood: du ? "ok" : "think", s: 36 }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("p", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_html21.Html, { h: import_app32.A.buddyName() }),
           ": " + Q.ex
         ] })
       ] }) : null
     ] });
   }
   function DienDoan({ M, si, P }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(import_jsx_runtime26.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "card pad passage a2-pass", tabIndex: 0, children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("p", { children: String(P.text).split(/(\(\d+\) ___)/).map((t4, i) => {
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "card pad passage a2-pass", tabIndex: 0, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { children: String(P.text).split(/(\(\d+\) ___)/).map((t4, i) => {
         const m = i % 2 ? P.items[parseInt(t4.slice(1)) - 1] : null;
         if (!m) return t4;
         const v = M.tra(si, m);
-        return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("mark", { className: "a2-gap" + (v != null ? " on" : ""), children: `(${m.n}) ${v != null ? m.opts[v] : "______"}` }, i);
+        return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("mark", { className: "a2-gap" + (v != null ? " on" : ""), children: `(${m.n}) ${v != null ? m.opts[v] : "______"}` }, i);
       }) }) }),
-      P.items.map((q) => /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("article", { className: "card eq a2-q" + import_app30.A.rl.cur(khoaDoc(M, si), q.n), ...theCau(q.n), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(DauCau, { M, si, q }),
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(ChonABCD, { M, si, q })
+      P.items.map((q) => /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("article", { className: "card eq a2-q" + import_app32.A.rl.cur(khoaDoc(M, si), q.n), ...theCau(q.n), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(DauCau2, { M, si, q }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ChonABCD, { M, si, q })
       ] }, q.n))
     ] });
   }
   function GhepThongBao({ M, si, P }) {
     const N = P.notices;
-    return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(import_jsx_runtime26.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "a2-notices", children: N.map((x) => /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "a2-notice", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("b", { children: x[0] }),
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { children: x[1] })
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "a2-notices", children: N.map((x) => /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "a2-notice", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { children: x[0] }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: x[1] })
       ] }, x[0])) }),
       P.items.map((q) => {
         const v = M.tra(si, q);
-        return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("article", { className: "card eq a2-q" + import_app30.A.rl.cur(khoaDoc(M, si), q.n), ...theCau(q.n), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(DauCau, { M, si, q, chu: q.q }),
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "a2-letters", children: N.map(([l]) => /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
+        return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("article", { className: "card eq a2-q" + import_app32.A.rl.cur(khoaDoc(M, si), q.n), ...theCau(q.n), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(DauCau2, { M, si, q, chu: q.q }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "a2-letters", children: N.map(([l]) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
             "button",
             {
               className: M.daNop ? l === q.a ? "good" : v === l ? "bad" : "" : v === l ? "sel" : "",
@@ -5739,28 +6514,28 @@
             },
             l
           )) }),
-          M.daNop ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(LoiGiai, { dung: v === q.a, dap: q.a, ex: q.ex, trong: v == null }) : null
+          M.daNop ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(LoiGiai, { dung: v === q.a, dap: q.a, ex: q.ex, trong: v == null }) : null
         ] }, q.n);
       })
     ] });
   }
   function DienMau({ M, si, P }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "card pad a2-form", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "eyebrow", children: P.formTitle || "Notes" }),
-      (P.given || []).map((g, i) => /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "a2-fill given", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("label", { children: g[0] }),
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "a2-in", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("i", { children: g[1] }) })
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "card pad a2-form", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "eyebrow", children: P.formTitle || "Notes" }),
+      (P.given || []).map((g, i) => /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "a2-fill given", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("label", { children: g[0] }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "a2-in", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("i", { children: g[1] }) })
       ] }, "g" + i)),
       P.items.map((q) => {
         const v = M.tra(si, q) || "", ok = M.dung1(q, v);
-        return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "a2-fill", ...theCau(q.n), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("label", { htmlFor: "f" + q.n, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("b", { children: q.n + "." }),
+        return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "a2-fill", ...theCau(q.n), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("label", { htmlFor: "f" + q.n, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { children: q.n + "." }),
             " " + q.label
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("span", { className: "a2-in", children: [
-            q.pre ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { children: q.pre }) : null,
-            /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { className: "a2-in", children: [
+            q.pre ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: q.pre }) : null,
+            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
               "input",
               {
                 id: "f" + q.n,
@@ -5773,11 +6548,11 @@
                 onChange: (e) => M.chon(q, e.target.value)
               }
             ),
-            q.suf ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { children: q.suf }) : null
+            q.suf ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: q.suf }) : null
           ] }),
-          M.daNop ? /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "fb " + (ok ? "ok" : "no"), children: [
+          M.daNop ? /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "fb " + (ok ? "ok" : "no"), children: [
             ok ? null : "Đáp án: ",
-            ok ? null : /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("b", { children: q.ans[0] }),
+            ok ? null : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { children: q.ans[0] }),
             (ok ? "" : ". ") + (q.ex || "")
           ] }) : null
         ] }, q.n);
@@ -5785,9 +6560,9 @@
     ] });
   }
   function VietCau({ M, P }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "card pad stack", children: P.raw.map((it, i) => /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "a2-build", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "cue", children: `${i + 1}. ${it[0]}` }),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "card pad stack", children: P.raw.map((it, i) => /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "a2-build", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "cue", children: `${i + 1}. ${it[0]}` }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
         "input",
         {
           "data-wb": i,
@@ -5798,15 +6573,15 @@
           onChange: (e) => M.vietCau(i, e.target.value)
         }
       ),
-      M.daNop ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "fb ok", children: "Câu mẫu: " + it[1] }) : null
+      M.daNop ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "fb ok", children: "Câu mẫu: " + it[1] }) : null
     ] }, i)) });
   }
   function VietBai({ M, si, P }) {
-    const wi = M.SX[si].parts.indexOf(P), t4 = M.D.wt[wi] || "", n = import_app30.A.words(t4);
-    return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "exam a2-two ex-write", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "stack", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "card pad", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("p", { style: { fontSize: 17, lineHeight: 1.6, whiteSpace: "pre-line" }, children: P.prompt }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
+    const wi = M.SX[si].parts.indexOf(P), t4 = M.D.wt[wi] || "", n = import_app32.A.words(t4);
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "exam a2-two ex-write", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "stack", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "card pad", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { style: { fontSize: 17, lineHeight: 1.6, whiteSpace: "pre-line" }, children: P.prompt }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
           "textarea",
           {
             className: "write",
@@ -5818,14 +6593,14 @@
             onChange: (e) => M.vietBai(wi, e.target.value)
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "wc" + (n >= P.min ? " ok" : ""), id: "wc" + wi, children: `${n} / ${P.min} từ` })
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "wc" + (n >= P.min ? " ok" : ""), id: "wc" + wi, children: `${n} / ${P.min} từ` })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "stack sticky", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "card pad stack", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("b", { children: "Tiêu chí" }),
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("ul", { className: "mk-ul", children: P.checks.map((c, i) => /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("li", { children: c }, i)) })
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "stack sticky", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "card pad stack", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { children: "Tiêu chí" }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("ul", { className: "mk-ul", children: P.checks.map((c, i) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("li", { children: c }, i)) })
         ] }),
-        M.daNop ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(BaiMau, { ten: "Bài mẫu", chu: P.sample }) : null
+        M.daNop ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(BaiMau, { ten: "Bài mẫu", chu: P.sample }) : null
       ] })
     ] });
   }
@@ -5833,81 +6608,81 @@
     const pi = M.SX[si].parts.indexOf(P);
     return P.raw.map((x, i) => {
       const it = x, id = `${si}:${pi}:${i}`, on = M.spk && M.spk.id === id ? M.spk : null, cb = on && on.phase === "prep";
-      return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("article", { className: "card q-card", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "q-head", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "tag t-red", children: `${P.title} · ${i + 1}` }),
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "muted", style: { fontSize: 14 }, children: `${it.prep ? "Chuẩn bị " + import_app30.A.fmt(it.prep) : "Nói ngay, không có giờ chuẩn bị"} · Nói ${import_app30.A.fmt(it.lim)}` })
+      return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("article", { className: "card q-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "q-head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "tag t-red", children: `${P.title} · ${i + 1}` }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "muted", style: { fontSize: 14 }, children: `${it.prep ? "Chuẩn bị " + import_app32.A.fmt(it.prep) : "Nói ngay, không có giờ chuẩn bị"} · Nói ${import_app32.A.fmt(it.lim)}` })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "q-stage", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "ask", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "bub", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(import_chung27.Icon, { ve: "chat" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "who", children: "Giám khảo hỏi" }),
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "say", style: { whiteSpace: "pre-line" }, children: it.q })
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "q-stage", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "ask", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "bub", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_chung29.Icon, { ve: "chat" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "who", children: "Giám khảo hỏi" }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "say", style: { whiteSpace: "pre-line" }, children: it.q })
         ] }) }),
-        M.daNop ? null : /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "rec", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("button", { className: "btn btn-sm " + (on && !cb ? "b-dark" : "b-r"), "data-spk": id, onClick: () => M.noi(id, it), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(import_chung27.Icon, { ve: "mic" }),
+        M.daNop ? null : /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "rec", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("button", { className: "btn btn-sm " + (on && !cb ? "b-dark" : "b-r"), "data-spk": id, onClick: () => M.noi(id, it), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_chung29.Icon, { ve: "mic" }),
             " " + (cb ? "Bỏ qua chuẩn bị" : on ? "Dừng" : "Bắt đầu")
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "hint", children: cb ? "Đang chuẩn bị, ghi nhanh ý chính…" : on ? "Đang tính giờ nói…" : "Bấm để bắt đầu, nói to câu trả lời." }),
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(DongHo, { M, id: "spk-" + id.replace(/:/g, "-"), cls: "clock", con: () => M.spk && M.spk.id === id ? M.spk.time : it.prep || it.lim })
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "hint", children: cb ? "Đang chuẩn bị, ghi nhanh ý chính…" : on ? "Đang tính giờ nói…" : "Bấm để bắt đầu, nói to câu trả lời." }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(DongHo, { M, id: "spk-" + id.replace(/:/g, "-"), cls: "clock", con: () => M.spk && M.spk.id === id ? M.spk.time : it.prep || it.lim })
         ] }),
-        on ? null : /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(import_html19.Html, { h: import_app30.A.ghi.html(M.gk(id)) }),
-        M.daNop ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(CauMau, { chu: it.sample }) : null
+        on ? null : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_html21.Html, { h: import_app32.A.ghi.html(M.gk(id)) }),
+        M.daNop ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(CauMau, { chu: it.sample }) : null
       ] }, i);
     });
   }
   function RuotPhan(x) {
     const { M, si, P } = x;
     if (P.type === "qt") {
-      const L = P.list.map((q) => /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(TheQT, { M, si, q }, q.n));
-      return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(import_jsx_runtime26.Fragment, { children: [
-        P.audio ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(TheNghe, { M, P }) : null,
-        P.text && P.text.length ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(HaiCot, { ...x, children: L }) : L
+      const L = P.list.map((q) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(TheQT, { M, si, q }, q.n));
+      return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        P.audio ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(TheNghe, { M, P }) : null,
+        P.text && P.text.length ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(HaiCot, { ...x, children: L }) : L
       ] });
     }
-    if (P.type === "sets") return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(BoCau, { ...x });
-    if (P.type === "cloze") return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(DienDoan, { ...x });
-    if (P.type === "match") return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(GhepThongBao, { ...x });
+    if (P.type === "sets") return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(BoCau, { ...x });
+    if (P.type === "cloze") return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(DienDoan, { ...x });
+    if (P.type === "match") return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(GhepThongBao, { ...x });
     if (P.type === "fill")
-      return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(import_jsx_runtime26.Fragment, { children: [
-        P.docs ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "a2-docs", children: P.docs.map((d, i) => /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "card pad", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("b", { children: d.h }),
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("p", { children: d.body })
-        ] }, i)) }) : /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(TheNghe, { M, P }),
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(DienMau, { ...x })
+      return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        P.docs ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "a2-docs", children: P.docs.map((d, i) => /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "card pad", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { children: d.h }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { children: d.body })
+        ] }, i)) }) : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(TheNghe, { M, P }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(DienMau, { ...x })
       ] });
     if (P.type === "mcq" && P.text) {
       const K = khoaDoc(M, si);
-      return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(HaiCot, { ...x, children: P.items.map((q) => {
-        const hl = M.daNop ? import_app30.A.rl.paras(P.text, { para: q.para, q: q.q, ex: q.ex, ev: q.ev }) : null;
-        return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("article", { className: "card eq" + import_app30.A.rl.cur(K, q.n), ...theCau(q.n, hl), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(DauCau, { M, si, q, chu: q.q, hl }),
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(ChonABCD, { M, si, q })
+      return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(HaiCot, { ...x, children: P.items.map((q) => {
+        const hl = M.daNop ? import_app32.A.rl.paras(P.text, { para: q.para, q: q.q, ex: q.ex, ev: q.ev }) : null;
+        return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("article", { className: "card eq" + import_app32.A.rl.cur(K, q.n), ...theCau(q.n, hl), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(DauCau2, { M, si, q, chu: q.q, hl }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ChonABCD, { M, si, q })
         ] }, q.n);
       }) });
     }
     if (P.type === "mcq" || P.type === "mcq1")
-      return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(import_jsx_runtime26.Fragment, { children: [
-        P.type === "mcq1" ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(TheNghe, { M, P }) : null,
-        P.items.map((q) => /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("article", { className: "card eq" + import_app30.A.rl.cur(khoaDoc(M, si), q.n), ...theCau(q.n), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(DauCau, { M, si, q, chu: q.q }),
-          P.type === "mcq" && q.audio ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(DoanNghe, { M, g: q.g, loi: q.audio, ten: "Đoạn " + q.n }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(ChonABCD, { M, si, q })
+      return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+        P.type === "mcq1" ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(TheNghe, { M, P }) : null,
+        P.items.map((q) => /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("article", { className: "card eq" + import_app32.A.rl.cur(khoaDoc(M, si), q.n), ...theCau(q.n), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(DauCau2, { M, si, q, chu: q.q }),
+          P.type === "mcq" && q.audio ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(DoanNghe, { M, g: q.g, loi: q.audio, ten: "Đoạn " + q.n }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ChonABCD, { M, si, q })
         ] }, q.n))
       ] });
-    if (P.type === "build") return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(VietCau, { ...x });
-    if (P.type === "write") return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(VietBai, { ...x });
-    if (P.type === "speak") return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(PhanNoi, { ...x });
+    if (P.type === "build") return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(VietCau, { ...x });
+    if (P.type === "write") return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(VietBai, { ...x });
+    if (P.type === "speak") return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(PhanNoi, { ...x });
     return null;
   }
   function ThanhSo({ M, si }) {
     useNhip(M, "go");
     const S = M.SX[si], t4 = dongTab(M, si), done = M.daNop, P = S.parts[t4];
     if (!S.qs.length) return null;
-    return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
-      import_html19.Html,
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
+      import_html21.Html,
       {
-        h: import_app30.A.rl.nav(
+        h: import_app32.A.rl.nav(
           (P.type === "sets" ? P.items : S.qs).map((q) => {
             const did = M.daLam(si, q), w = soY(q), got = done ? M.duoc(si, q) : 0;
             return {
@@ -5930,12 +6705,12 @@
   function DaLam({ M, si }) {
     useNhip(M, "go");
     const S = M.SX[si];
-    return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "muted", children: S.qs.length ? `Đã làm ${M.soLam(si)}/${M.tong(si)} câu` : S.k === "speaking" ? "Phần Nói tự luyện theo đồng hồ, câu mẫu hiện sau khi nộp" : "Phần Viết tự chấm theo tiêu chí và bài mẫu" });
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "muted", children: S.qs.length ? `Đã làm ${M.soLam(si)}/${M.tong(si)} câu` : S.k === "speaking" ? "Phần Nói tự luyện theo đồng hồ, câu mẫu hiện sau khi nộp" : "Phần Viết tự chấm theo tiêu chí và bài mẫu" });
   }
   function MotPhan({ M, si }) {
     const S = M.SX[si], t4 = dongTab(M, si), P = S.parts[t4], sau = S.parts[t4 + 1];
-    return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "stack a2-sec", ...khungDoc(khoaDoc(M, si)), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "stack a2-sec", ...khungDoc(khoaDoc(M, si)), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
         HangTab,
         {
           kieu: "tab",
@@ -5947,16 +6722,16 @@
           })
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(ThanhSo, { M, si }),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "card pad a2-note", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("b", { children: P.title }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ThanhSo, { M, si }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "card pad a2-note", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { children: P.title }),
         " · " + (P.note || "")
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(RuotPhan, { M, si, P }),
-      M.daNop ? null : /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "mk-foot", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(DaLam, { M, si }),
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("button", { className: "btn " + (sau ? "b-q" : "b-r"), "data-act": "submitsec", onClick: M.nopPhan, children: "Nộp bài " + TEN[S.k] }),
-        sau ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("button", { className: "btn b-r", "data-act": "nexttab", onClick: () => M.moTab(t4 + 1), children: sau.title + " ›" }) : null
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(RuotPhan, { M, si, P }),
+      M.daNop ? null : /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mk-foot", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(DaLam, { M, si }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { className: "btn " + (sau ? "b-q" : "b-r"), "data-act": "submitsec", onClick: M.nopPhan, children: "Nộp bài " + TEN[S.k] }),
+        sau ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { className: "btn b-r", "data-act": "nexttab", onClick: () => M.moTab(t4 + 1), children: sau.title + " ›" }) : null
       ] })
     ] });
   }
@@ -5971,48 +6746,48 @@
     const k = Object.keys(g).sort((x, y) => g[y] - g[x])[0];
     return k && g[k] > 1 ? k : "";
   }
-  function KetQua3({ M }) {
-    const { SX, D, T } = M, { ok, all, lam } = M.caDe(), rv = Math.min(D.rev || 0, SX.length - 1), tuCham = SX.filter((x) => !x.qs.length).map((x) => TEN[x.k]).join(" và "), est = import_app30.A.mockSets.score(T, (k) => {
+  function KetQua4({ M }) {
+    const { SX, D, T } = M, { ok, all, lam } = M.caDe(), rv = Math.min(D.rev || 0, SX.length - 1), tuCham = SX.filter((x) => !x.qs.length).map((x) => TEN[x.k]).join(" và "), est = import_app32.A.mockSets.score(T, (k) => {
       const i = SX.findIndex((x) => x.k === k);
       return i < 0 ? null : [M.diem(i), M.tong(i)];
     });
-    return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "stack mk-res", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("section", { className: "card pad score rl-score", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "eyebrow", children: "Kết quả thi thử " + M.nhanDe }),
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "big", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "stack mk-res", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("section", { className: "card pad score rl-score", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "eyebrow", children: "Kết quả thi thử " + M.nhanDe }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "big", children: [
             ok,
-            /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("small", { style: { fontSize: 20, color: "var(--mute)" }, children: "/" + all })
+            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("small", { style: { fontSize: 20, color: "var(--mute)" }, children: "/" + all })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("p", { className: "muted", children: `Đúng ${all ? Math.round(ok / all * 100) : 0}% phần ${M.tenCham()}.` + (tuCham ? ` Phần ${tuCham} tự đối chiếu với bài mẫu.` : "") }),
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(import_html19.Html, { h: import_app30.A.rl.say({ right: ok, total: all, skip: all - lam, where: saiNhieu(M) }) })
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "muted", children: `Đúng ${all ? Math.round(ok / all * 100) : 0}% phần ${M.tenCham()}.` + (tuCham ? ` Phần ${tuCham} tự đối chiếu với bài mẫu.` : "") }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_html21.Html, { h: import_app32.A.rl.say({ right: ok, total: all, skip: all - lam, where: saiNhieu(M) }) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "chips", style: { marginLeft: "auto" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("button", { className: "btn b-o", "data-act": "again", onClick: M.lamLai, children: "Thi lại" }),
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("a", { className: "btn b-r", href: "#/thi-thu", children: "Đề khác" })
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "chips", style: { marginLeft: "auto" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { className: "btn b-o", "data-act": "again", onClick: M.lamLai, children: "Thi lại" }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("a", { className: "btn b-r", href: "#/thi-thu", children: "Đề khác" })
         ] })
       ] }),
-      est ? /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "ts-score", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("small", { children: import_app30.A.uiTx("tsEst") }),
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("b", { children: `${est.lo} – ${est.hi}` }),
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { children: import_app30.A.uiTx("tsEstLR", { nghe: est.l, doc: est.r }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("p", { className: "muted", children: import_app30.A.uiTx("tsEstNote") })
+      est ? /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "ts-score", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("small", { children: import_app32.A.uiTx("tsEst") }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { children: `${est.lo} – ${est.hi}` }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: import_app32.A.uiTx("tsEstLR", { nghe: est.l, doc: est.r }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "muted", children: import_app32.A.uiTx("tsEstNote") })
       ] }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(import_html19.Html, { h: import_app30.A.clk.note(import_app30.A.clk.sum(D.clk)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "mk-scores", children: SX.map((x, si) => /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(ODiem, { k: x.k, so: x.qs.length ? `${M.diem(si)}/${M.tong(si)}` : x.parts.length + " phần", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("small", { children: x.qs.length ? "câu đúng" : x.k === "speaking" ? "xem câu mẫu bên dưới" : "xem bài mẫu bên dưới" }) }, si)) }),
-      tuCham ? /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "mk-note-row", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("p", { className: "muted mk-note", children: `Phần ${tuCham} hãy tự đối chiếu với bài mẫu, hoặc chọn gói Chấm, chữa đề thi thử 1-1 để Mentor chấm và chữa chi tiết.` }),
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(import_html19.Html, { h: import_app30.A.comboBtn() })
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_html21.Html, { h: import_app32.A.clk.note(import_app32.A.clk.sum(D.clk)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mk-scores", children: SX.map((x, si) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ODiem, { k: x.k, so: x.qs.length ? `${M.diem(si)}/${M.tong(si)}` : x.parts.length + " phần", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("small", { children: x.qs.length ? "câu đúng" : x.k === "speaking" ? "xem câu mẫu bên dưới" : "xem bài mẫu bên dưới" }) }, si)) }),
+      tuCham ? /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mk-note-row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "muted mk-note", children: `Phần ${tuCham} hãy tự đối chiếu với bài mẫu, hoặc chọn gói Chấm, chữa đề thi thử 1-1 để Mentor chấm và chữa chi tiết.` }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_html21.Html, { h: import_app32.A.comboBtn() })
       ] }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(VaoSoSai, { id: T.id, chu: "Ôn lại các câu làm sai của đề này, làm lại ngay trong sổ." }),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(HangTab, { kieu: "rev", nay: rv, mo: (i) => M.xemLai(i), ds: SX.map((x, i) => ({ ma: i, ten: "Xem lại " + TEN[x.k] })) }),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(MotPhan, { M, si: rv }, `${rv}-${D.tab}`)
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(VaoSoSai, { id: T.id, chu: "Ôn lại các câu làm sai của đề này, làm lại ngay trong sổ." }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(HangTab, { kieu: "rev", nay: rv, mo: (i) => M.xemLai(i), ds: SX.map((x, i) => ({ ma: i, ten: "Xem lại " + TEN[x.k] })) }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(MotPhan, { M, si: rv }, `${rv}-${D.tab}`)
     ] });
   }
   function ThiNhieuPhan({ M }) {
     const { D, T, SX } = M, s = D.sec, S = SX[s];
-    return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "lesson mock", ...useMay(M), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "lesson mock", ...useMay(M), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
         ThanhThi,
         {
           M,
@@ -6020,11 +6795,11 @@
           tren: "Thi thử · " + M.nhanDe,
           ten: SX.map((x) => TEN[x.k]),
           nay: s,
-          cachLam: S && import_app30.A.examHowOf ? import_app30.A.examHowOf(S.k, S.parts[dongTab(M, s)]) : "",
+          cachLam: S && import_app32.A.examHowOf ? import_app32.A.examHowOf(S.k, S.parts[dongTab(M, s)]) : "",
           con: () => D.left[s]
         }
       ),
-      s === -1 ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
+      s === -1 ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
         TruocThi,
         {
           T,
@@ -6041,43 +6816,43 @@
           ],
           batDau: M.batDau
         }
-      ) : M.daNop ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(KetQua3, { M }) : /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(MotPhan, { M, si: s }, `${s}-${D.tab}`)
+      ) : M.daNop ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KetQua4, { M }) : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(MotPhan, { M, si: s }, `${s}-${D.tab}`)
     ] });
   }
 
   // man/thi-thu/ThiVstep.tsx
-  var import_app31 = __toESM(require_app());
-  var import_html20 = __toESM(require_html());
-  var import_jsx_runtime27 = __toESM(require_jsx_runtime());
+  var import_app33 = __toESM(require_app());
+  var import_html22 = __toESM(require_html());
+  var import_jsx_runtime29 = __toESM(require_jsx_runtime());
   var soTu = (ix) => ix.length ? ` (${ix[0]}–${ix[ix.length - 1]})` : "";
   var coSo = (v) => v.toFixed(1).replace(".", ",");
-  function MotCau({ M, q, i, k, hl = null }) {
-    const { D, T, daNop } = M, v = (k === "L" ? D.pL : D.pR)[i], ma = k + i;
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "eq-h", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h4", { children: `${i + 1}. ${q.q}` }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "rl-acts", children: daNop ? (
+  function MotCau2({ M, q, i, k, hl = null }) {
+    const { D, T, daNop } = M, v = (k === "L" ? D.pL : D.pR)[i], ma2 = k + i;
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "eq-h", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("h4", { children: `${i + 1}. ${q.q}` }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "rl-acts", children: daNop ? (
           /* Hỏi Mentor câu này chỉ có ở màn xem lại sau khi nộp (đang thi thì không, như phòng thi thật) */
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
-            import_html20.Html,
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
+            import_html22.Html,
             {
-              h: import_app31.A.rl.chip(hl) + import_app31.A.askCtx(
+              h: import_app33.A.rl.chip(hl) + import_app33.A.askCtx(
                 {
                   where: `Thi thử · ${T.title} · ${k === "L" ? "Nghe" : "Đọc"} câu ${i + 1}`,
                   part: k === "L" ? "listen" : "reading",
                   q: q.q || "",
-                  mine: v == null ? "Chưa làm" : import_app31.A.optTxt(q.opts, v),
-                  right: import_app31.A.optTxt(q.opts, q.a),
+                  mine: v == null ? "Chưa làm" : import_app33.A.optTxt(q.opts, v),
+                  right: import_app33.A.optTxt(q.opts, q.a),
                   opts: q.opts
                 },
                 "sm"
               )
             }
           )
-        ) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(NutDanhDau, { ma, bat: !!D.fl[ma], bam: () => M.danhDau(ma) }) })
+        ) : /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(NutDanhDau, { ma: ma2, bat: !!D.fl[ma2], bam: () => M.danhDau(ma2) }) })
       ] }),
-      k === "L" && q.part === 1 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(DoanNghe2, { M, g: q.g, ten: "Đoạn " + (i + 1) }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+      k === "L" && q.part === 1 ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(DoanNghe2, { M, g: q.g, ten: "Đoạn " + (i + 1) }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
         PhuongAn,
         {
           opts: q.opts,
@@ -6087,16 +6862,16 @@
           bam: (o) => M.chon(k, i, o)
         }
       ),
-      daNop ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LoiGiai, { dung: v === q.a, dap: "ABCD"[q.a], ex: q.ex, trong: v == null }) : null
+      daNop ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(LoiGiai, { dung: v === q.a, dap: "ABCD"[q.a], ex: q.ex, trong: v == null }) : null
     ] });
   }
   function DoanNghe2({ M, g, ten }) {
     const dang = M.dangNghe === g, da = !!M.D.played[g], phat = (x) => M.phat(x);
     if (M.daNop) {
-      const loi = M.loi(g), dau2 = M.LI.map((q, i) => q.g === g ? { n: i, text: import_app31.A.rl.evText(loi, q.ex, q.ev) } : null).filter((x) => x && x.text);
-      return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(NgheLai, { g, dang, ten, mo: true, phat, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_html20.Html, { h: import_app31.A.markIn(loi, dau2) }) });
+      const loi = M.loi(g), dau2 = M.LI.map((q, i) => q.g === g ? { n: i, text: import_app33.A.rl.evText(loi, q.ex, q.ev) } : null).filter((x) => x && x.text);
+      return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(NgheLai, { g, dang, ten, mo: true, phat, children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_html22.Html, { h: import_app33.A.markIn(loi, dau2) }) });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ONghe, { ma: g, dang, khoa: da && !dang, nhan: "Nghe " + ten, ten, bam: () => phat(g), children: dang ? "Đang phát…" : da ? "Bạn đã nghe đoạn này. Khi thi, mỗi đoạn chỉ phát một lần." : "Bấm để nghe. Đoạn này chỉ phát một lần." });
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(ONghe, { ma: g, dang, khoa: da && !dang, nhan: "Nghe " + ten, ten, bam: () => phat(g), children: dang ? "Đang phát…" : da ? "Bạn đã nghe đoạn này. Khi thi, mỗi đoạn chỉ phát một lần." : "Bấm để nghe. Đoạn này chỉ phát một lần." });
   }
   function ThanhSo2({ M, k, trong, chi }) {
     const { D, daNop } = M, p = k === "L" ? D.pL : D.pR, o = (k === "L" ? M.LI : M.RI).map(
@@ -6109,20 +6884,20 @@
         res: daNop ? p[i] == null ? "skip" : p[i] === q.a ? "good" : "bad" : null
       }
     );
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_html20.Html, { h: import_app31.A.rl.nav(o.filter((x) => x !== null), { sticky: chi, hint: daNop ? "Bấm số câu để xem lại lời giải." : "Bấm số câu để nhảy tới câu đó." }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_html22.Html, { h: import_app33.A.rl.nav(o.filter((x) => x !== null), { sticky: chi, hint: daNop ? "Bấm số câu để xem lại lời giải." : "Bấm số câu để nhảy tới câu đó." }) });
   }
   function Chan({ M, ten, k, con }) {
     if (M.daNop) return null;
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mk-foot", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "muted", children: `Đã làm ${Object.keys(k === "L" ? M.D.pL : M.D.pR).length}/${(k === "L" ? M.LI : M.RI).length} câu` }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "btn " + (con ? "b-q" : "b-r"), "data-act": "submitsec", onClick: M.nopPhan, children: "Nộp bài " + ten }),
-      con ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "btn b-r", "data-act": "nexttab", onClick: () => M.moTab((M.D.tab || 0) + 1), children: "Phần tiếp ›" }) : null
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "mk-foot", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "muted", children: `Đã làm ${Object.keys(k === "L" ? M.D.pL : M.D.pR).length}/${(k === "L" ? M.LI : M.RI).length} câu` }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("button", { className: "btn " + (con ? "b-q" : "b-r"), "data-act": "submitsec", onClick: M.nopPhan, children: "Nộp bài " + ten }),
+      con ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("button", { className: "btn b-r", "data-act": "nexttab", onClick: () => M.moTab((M.D.tab || 0) + 1), children: "Phần tiếp ›" }) : null
     ] });
   }
   function Nghe2({ M }) {
     const { LI, KL, T } = M, o = M.D.tab || 0, so2 = o + 1;
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "exam", style: cot(860), ...khungDoc(KL), children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "stack", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "exam", style: cot(860), ...khungDoc(KL), children: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "stack", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
         HangTab,
         {
           kieu: "tab",
@@ -6134,26 +6909,26 @@
           }))
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ThanhSo2, { M, k: "L", trong: (q) => q.part === so2 }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(ThanhSo2, { M, k: "L", trong: (q) => q.part === so2 }),
       so2 === 1 ? LI.map(
-        (q, i) => q.part === 1 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("article", { className: "card eq" + import_app31.A.rl.cur(KL, i), ...theCau(i), children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MotCau, { M, q, i, k: "L" }) }, i) : null
+        (q, i) => q.part === 1 ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("article", { className: "card eq" + import_app33.A.rl.cur(KL, i), ...theCau(i), children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(MotCau2, { M, q, i, k: "L" }) }, i) : null
       ) : (so2 === 2 ? T.L.p2 : T.L.p3).map((c, ci) => {
         const g = `p${so2}-${ci}`;
-        return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("article", { className: "card eq", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "eyebrow", children: c.title }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(DoanNghe2, { M, g, ten: c.title }),
+        return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("article", { className: "card eq", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "eyebrow", children: c.title }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(DoanNghe2, { M, g, ten: c.title }),
           LI.map(
-            (q, i) => q.g === g ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mk-sub" + import_app31.A.rl.cur(KL, i), ...theCau(i), children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MotCau, { M, q, i, k: "L" }) }, i) : null
+            (q, i) => q.g === g ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "mk-sub" + import_app33.A.rl.cur(KL, i), ...theCau(i), children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(MotCau2, { M, q, i, k: "L" }) }, i) : null
           )
         ] }, g);
       }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Chan, { M, ten: "Nghe", k: "L", con: o < 2 })
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Chan, { M, ten: "Nghe", k: "L", con: o < 2 })
     ] }) });
   }
   function Doc({ M }) {
     const { RI, T, D, daNop } = M, p = D.tab || 0, Pg = T.R[p], K = `m:${T.id}:r${p}`;
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "stack mk-read", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "stack mk-read", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
         HangTab,
         {
           kieu: "tab",
@@ -6162,25 +6937,25 @@
           ds: T.R.map((x, i) => ({ ma: i, ten: `Bài ${i + 1}` + soTu(RI.map((q, j) => q.pass === i ? j + 1 : 0).filter(Boolean)) }))
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "exam", ...khungDoc(K), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_html20.Html, { h: import_app31.A.rl.tabs(K, RI.filter((q, i) => q.pass === p && D.pR[i] != null).length, RI.filter((q) => q.pass === p).length) }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "sticky rl-col-p", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_html20.Html, { h: import_app31.A.rl.passage({ key: K, title: Pg.title, paras: Pg.text }) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "stack rl-col-q", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ThanhSo2, { M, k: "R", trong: (q) => q.pass === p, chi: true }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "exam", ...khungDoc(K), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_html22.Html, { h: import_app33.A.rl.tabs(K, RI.filter((q, i) => q.pass === p && D.pR[i] != null).length, RI.filter((q) => q.pass === p).length) }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "sticky rl-col-p", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_html22.Html, { h: import_app33.A.rl.passage({ key: K, title: Pg.title, paras: Pg.text }) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "stack rl-col-q", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(ThanhSo2, { M, k: "R", trong: (q) => q.pass === p, chi: true }),
           RI.map((q, i) => {
             if (q.pass !== p) return null;
-            const hl = daNop ? import_app31.A.rl.paras(Pg.text, { para: q.para, q: q.q, ex: q.ex, ev: q.ev }) : null;
-            return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("article", { className: "card eq" + import_app31.A.rl.cur(K, i), id: "rq" + i, ...theCau(i, hl), children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MotCau, { M, q, i, k: "R", hl }) }, i);
+            const hl = daNop ? import_app33.A.rl.paras(Pg.text, { para: q.para, q: q.q, ex: q.ex, ev: q.ev }) : null;
+            return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("article", { className: "card eq" + import_app33.A.rl.cur(K, i), id: "rq" + i, ...theCau(i, hl), children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(MotCau2, { M, q, i, k: "R", hl }) }, i);
           }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Chan, { M, ten: "Đọc", k: "R", con: p < T.R.length - 1 })
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Chan, { M, ten: "Đọc", k: "R", con: p < T.R.length - 1 })
         ] })
       ] })
     ] });
   }
   function Viet({ M }) {
-    const { D, T, daNop } = M, o = D.tab || 0, W = T.W[o], n = import_app31.A.words(D.texts[o]);
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "stack", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+    const { D, T, daNop } = M, o = D.tab || 0, W = T.W[o], n = import_app33.A.words(D.texts[o]);
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "stack", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
         HangTab,
         {
           kieu: "tab",
@@ -6188,22 +6963,22 @@
           mo: (i) => M.moTab(i),
           ds: T.W.map((w, i) => ({
             ma: i,
-            ten: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+            ten: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
               `${w.task} · ${w.min}+ từ (`,
-              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { "data-wn": i, children: import_app31.A.words(D.texts[i]) }),
+              /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { "data-wn": i, children: import_app33.A.words(D.texts[i]) }),
               " từ)"
             ] })
           }))
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "exam ex-write", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "stack", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "card pad stack", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "eyebrow", children: `${W.task} · gợi ý ${W.mins} phút · chiếm ${o ? "2/3" : "1/3"} điểm Viết` }),
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { style: { fontSize: 17, lineHeight: 1.6 }, children: W.prompt })
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "exam ex-write", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "stack", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "card pad stack", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "eyebrow", children: `${W.task} · gợi ý ${W.mins} phút · chiếm ${o ? "2/3" : "1/3"} điểm Viết` }),
+            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { style: { fontSize: 17, lineHeight: 1.6 }, children: W.prompt })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("label", { htmlFor: "essay", className: "vh", children: "Bài viết" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("label", { htmlFor: "essay", className: "vh", children: "Bài viết" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
             "textarea",
             {
               id: "essay",
@@ -6215,53 +6990,53 @@
               onChange: (e) => M.viet(e.target.value)
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "row", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "wc" + (n >= W.min ? " ok" : ""), id: "wc", children: `${n} / ${W.min} từ` }),
-            daNop ? null : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "row", style: { gap: 8 }, children: [
-              o === 0 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "btn b-o", "data-act": "nexttab", onClick: () => M.moTab(1), children: "Task 2 ›" }) : null,
-              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "btn b-r", "data-act": "submitsec", onClick: M.nopPhan, children: "Nộp bài Viết" })
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "row", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "wc" + (n >= W.min ? " ok" : ""), id: "wc", children: `${n} / ${W.min} từ` }),
+            daNop ? null : /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "row", style: { gap: 8 }, children: [
+              o === 0 ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("button", { className: "btn b-o", "data-act": "nexttab", onClick: () => M.moTab(1), children: "Task 2 ›" }) : null,
+              /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("button", { className: "btn b-r", "data-act": "submitsec", onClick: M.nopPhan, children: "Nộp bài Viết" })
             ] })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "stack sticky", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "card pad stack", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: "Tiêu chí chấm" }),
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("ul", { className: "mk-ul", children: W.checks.map((c, i) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("li", { children: c }, i)) })
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "stack sticky", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "card pad stack", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("b", { children: "Tiêu chí chấm" }),
+            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("ul", { className: "mk-ul", children: W.checks.map((c, i) => /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("li", { children: c }, i)) })
           ] }),
-          daNop ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(BaiMau, { chu: W.sample }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "card pad muted", style: { fontSize: 14 }, children: "Bài mẫu hiện sau khi nộp toàn bộ bài thi." })
+          daNop ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(BaiMau, { chu: W.sample }) : /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "card pad muted", style: { fontSize: 14 }, children: "Bài mẫu hiện sau khi nộp toàn bộ bài thi." })
         ] })
       ] })
     ] });
   }
   function Noi({ M }) {
     const { D, T } = M, s = T.S[D.st];
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "exam", style: cot(820), children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "card q-card", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "q-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tag t-red", children: s.part }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "muted", style: { fontSize: 14 }, children: `${s.prep ? "Chuẩn bị " + import_app31.A.fmt(s.prep) : "Nói ngay, không có giờ chuẩn bị"} · Nói ${import_app31.A.fmt(s.lim)}` })
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "exam", style: cot(820), children: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "card q-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "q-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "tag t-red", children: s.part }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "muted", style: { fontSize: 14 }, children: `${s.prep ? "Chuẩn bị " + import_app33.A.fmt(s.prep) : "Nói ngay, không có giờ chuẩn bị"} · Nói ${import_app33.A.fmt(s.lim)}` })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(DeNoi, { s, moRong: true }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ThanhNoi, { M, sp: () => M.sp, chuanBi: () => s.prep || 0, lim: s.lim }),
-      M.sp && M.sp.phase === "end" ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_html20.Html, { h: import_app31.A.ghi.html(M.gk(D.st)) }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "q-foot", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", {}),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mid", children: `${D.st + 1}/${T.S.length}` }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "btn b-r", "data-act": "snext", onClick: M.cauNoiSau, children: D.st === T.S.length - 1 ? "Nộp bài thi" : "Tiếp →" })
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(DeNoi, { s, moRong: true }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(ThanhNoi, { M, sp: () => M.sp, chuanBi: () => s.prep || 0, lim: s.lim }),
+      M.sp && M.sp.phase === "end" ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_html22.Html, { h: import_app33.A.ghi.html(M.gk(D.st)) }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "q-foot", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "mid", children: `${D.st + 1}/${T.S.length}` }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("button", { className: "btn b-r", "data-act": "snext", onClick: M.cauNoiSau, children: D.st === T.S.length - 1 ? "Nộp bài thi" : "Tiếp →" })
       ] })
     ] }, D.st) });
   }
   function nhanXetGio(M) {
     const { D, LI, RI, S, T } = M, han = (k) => S[k].mins * 60, dung = (k) => Math.min(han(k), Math.max(0, M.daDung(k)));
-    return import_app31.A.tm.mock({
-      L: { S: import_app31.A.tm.mcq(D.tm.L, LI, D.pL, han(0), dung(0), true) },
+    return import_app33.A.tm.mock({
+      L: { S: import_app33.A.tm.mcq(D.tm.L, LI, D.pL, han(0), dung(0), true) },
       R: {
-        S: import_app31.A.tm.mcq(D.tm.R, RI, D.pR, han(1), dung(1), false),
+        S: import_app33.A.tm.mcq(D.tm.R, RI, D.pR, han(1), dung(1), false),
         pass: T.R.map((p, i) => {
           const ids = RI.map((q, j) => j).filter((j) => RI[j].pass === i);
           return { t: D.tm.tab.R[i] || 0, n: ids.length, r: ids.filter((j) => D.pR[j] === RI[j].a).length };
         })
       },
-      W: { used: dung(2), limit: han(2), tasks: T.W.map((w, i) => ({ t: D.tm.tab.W[i] || 0, w: import_app31.A.words(D.texts[i]), min: w.min })) }
+      W: { used: dung(2), limit: han(2), tasks: T.W.map((w, i) => ({ t: D.tm.tab.W[i] || 0, w: import_app33.A.words(D.texts[i]), min: w.min })) }
     });
   }
   function saiNhieu2(M) {
@@ -6273,7 +7048,7 @@
   }
   function TuCham({ M, k }) {
     const v = M.D.self[k];
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(
       "select",
       {
         className: "mk-sel",
@@ -6282,47 +7057,47 @@
         value: v == null ? "" : v,
         onChange: (e) => M.tuCham(k, e.target.value),
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("option", { value: "", children: "Tự chấm…" }),
-          Array.from({ length: 21 }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("option", { value: i / 2, children: coSo(i / 2) }, i))
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("option", { value: "", children: "Tự chấm…" }),
+          Array.from({ length: 21 }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("option", { value: i / 2, children: coSo(i / 2) }, i))
         ]
       }
     );
   }
-  function KetQua4({ M }) {
-    const { D, T, LI, RI } = M, all = M.diemTong(), muc = all == null ? "" : import_app31.A.mockBand(all), rev = D.rev || "L", dL = M.dungL(), dR = M.dungR(), diem5 = (v) => v == null ? "—" : coSo(v);
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "stack mk-res", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("section", { className: "card pad score rl-score", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "eyebrow", children: "Kết quả thi thử" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "big", children: [
+  function KetQua5({ M }) {
+    const { D, T, LI, RI } = M, all = M.diemTong(), muc = all == null ? "" : import_app33.A.mockBand(all), rev = D.rev || "L", dL = M.dungL(), dR = M.dungR(), diem5 = (v) => v == null ? "—" : coSo(v);
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "stack mk-res", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("section", { className: "card pad score rl-score", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "eyebrow", children: "Kết quả thi thử" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "big", children: [
             all == null ? "…" : coSo(all),
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("small", { style: { fontSize: 20, color: "var(--mute)" }, children: "/10" })
+            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("small", { style: { fontSize: 20, color: "var(--mute)" }, children: "/10" })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "muted", children: all == null ? "Bạn tự chấm phần Viết và Nói để xem điểm tổng và trình độ ước tính nhé." : (/^Chưa/.test(muc) ? muc : "Ước tính " + muc) + ". Điểm tổng là trung bình 4 kỹ năng, làm tròn 0,5." }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_html20.Html, { h: import_app31.A.rl.say({ right: dL + dR, total: LI.length + RI.length, skip: LI.length + RI.length - M.soLam(), where: saiNhieu2(M) }) })
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "muted", children: all == null ? "Bạn tự chấm phần Viết và Nói để xem điểm tổng và trình độ ước tính nhé." : (/^Chưa/.test(muc) ? muc : "Ước tính " + muc) + ". Điểm tổng là trung bình 4 kỹ năng, làm tròn 0,5." }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_html22.Html, { h: import_app33.A.rl.say({ right: dL + dR, total: LI.length + RI.length, skip: LI.length + RI.length - M.soLam(), where: saiNhieu2(M) }) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "chips", style: { marginLeft: "auto" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "btn b-o", "data-act": "again", onClick: M.lamLai, children: "Thi lại" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("a", { className: "btn b-o", href: "#/thi-thu", children: "Đề khác" })
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "chips", style: { marginLeft: "auto" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("button", { className: "btn b-o", "data-act": "again", onClick: M.lamLai, children: "Thi lại" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("a", { className: "btn b-o", href: "#/thi-thu", children: "Đề khác" })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_html20.Html, { h: import_app31.A.clk.note(import_app31.A.clk.sum(D.clk)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mk-scores", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ODiem, { k: "listening", so: diem5(M.diemL()), children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("small", { children: `${dL}/${LI.length} câu đúng` }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ODiem, { k: "reading", so: diem5(M.diemR()), children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("small", { children: `${dR}/${RI.length} câu đúng` }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ODiem, { k: "writing", so: diem5(D.self.W), children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(TuCham, { M, k: "W" }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ODiem, { k: "speaking", so: diem5(D.self.S), children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(TuCham, { M, k: "S" }) })
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_html22.Html, { h: import_app33.A.clk.note(import_app33.A.clk.sum(D.clk)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "mk-scores", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(ODiem, { k: "listening", so: diem5(M.diemL()), children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("small", { children: `${dL}/${LI.length} câu đúng` }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(ODiem, { k: "reading", so: diem5(M.diemR()), children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("small", { children: `${dR}/${RI.length} câu đúng` }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(ODiem, { k: "writing", so: diem5(D.self.W), children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(TuCham, { M, k: "W" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(ODiem, { k: "speaking", so: diem5(D.self.S), children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(TuCham, { M, k: "S" }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mk-note-row", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "muted mk-note", children: (0, import_app31.chu)(
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "mk-note-row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "muted mk-note", children: (0, import_app33.chu)(
           "mkScoreNote",
           "Điểm Nghe và Đọc được quy đổi từ số câu đúng sang thang 10, nên có thể lệch một chút so với bảng quy đổi chính thức. Với phần Viết và Nói, bạn tự chấm theo tiêu chí và bài mẫu bên dưới, hoặc chọn gói Chấm, chữa đề thi thử 1-1 để Mentor chấm."
         ) }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_html20.Html, { h: import_app31.A.comboBtn() })
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_html22.Html, { h: import_app33.A.comboBtn() })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_html20.Html, { h: nhanXetGio(M) }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(VaoSoSai, { id: T.id, chu: "Bạn xem lại và làm lại những câu Nghe, Đọc đã sai của đề này ngay trong sổ." }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_html22.Html, { h: nhanXetGio(M) }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(VaoSoSai, { id: T.id, chu: "Bạn xem lại và làm lại những câu Nghe, Đọc đã sai của đề này ngay trong sổ." }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
         HangTab,
         {
           kieu: "rev",
@@ -6336,10 +7111,10 @@
           ]
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Ruot, { M, k: rev }, rev + D.tab)
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Ruot, { M, k: rev }, rev + D.tab)
     ] });
   }
-  var Ruot = ({ M, k }) => k === "L" ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Nghe2, { M }) : k === "R" ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Doc, { M }) : k === "W" ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Viet, { M }) : M.daNop ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_html20.Html, { h: import_app31.A.ghi.list(M.T.S.map((s, i) => ({ t: s.q, k: M.gk(i), s: s.sample || "" }))) }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Noi, { M });
+  var Ruot = ({ M, k }) => k === "L" ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Nghe2, { M }) : k === "R" ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Doc, { M }) : k === "W" ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Viet, { M }) : M.daNop ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_html22.Html, { h: import_app33.A.ghi.list(M.T.S.map((s, i) => ({ t: s.q, k: M.gk(i), s: s.sample || "" }))) }) : /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Noi, { M });
   var LUU_Y = [
     "Làm lần lượt Nghe → Đọc → Viết → Nói. Khi đã nộp một phần, bạn không quay lại phần đó được.",
     "Mỗi đoạn nghe chỉ phát một lần, nên bạn đeo tai nghe và chuẩn bị sẵn trước khi bấm nghe.",
@@ -6349,8 +7124,8 @@
   ];
   function ThiVstep({ M }) {
     const { D, T, S } = M, s = D.sec;
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "lesson mock", ...useMay(M), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "lesson mock", ...useMay(M), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
         ThanhThi,
         {
           M,
@@ -6358,12 +7133,12 @@
           tren: "Thi thử VSTEP",
           ten: S.map((x) => x.name),
           nay: s,
-          cachLam: S[s] && import_app31.A.examHowOf ? import_app31.A.examHowOf(S[s].k) : "",
+          cachLam: S[s] && import_app33.A.examHowOf ? import_app33.A.examHowOf(S[s].k) : "",
           con: s < 3 ? () => D.left[s] : void 0,
-          giua: s === 3 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tag t-red", children: `Nói ${D.st + 1}/${T.S.length}` }) : null
+          giua: s === 3 ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "tag t-red", children: `Nói ${D.st + 1}/${T.S.length}` }) : null
         }
       ),
-      s === -1 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+      s === -1 ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
         TruocThi,
         {
           T,
@@ -6375,24 +7150,24 @@
           luuY: LUU_Y,
           batDau: M.batDau
         }
-      ) : s === 4 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(KetQua4, { M }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Ruot, { M, k: ["L", "R", "W", "S"][s] }, s + "-" + D.tab)
+      ) : s === 4 ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(KetQua5, { M }) : /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Ruot, { M, k: ["L", "R", "W", "S"][s] }, s + "-" + D.tab)
     ] });
   }
 
   // man/thi-thu/Thi.tsx
-  var import_jsx_runtime28 = __toESM(require_jsx_runtime());
-  (0, import_man20.dangKy)("mock", (ma) => {
-    const id = ma || "";
-    if (!import_app32.A.guestCan("m", id) && !import_app32.A.testDone("m", id))
-      return () => import_app32.A.testWall("Thi thử", "m", id);
-    const T = import_app32.A.MOCKS.find((x) => x.id === id);
+  var import_jsx_runtime30 = __toESM(require_jsx_runtime());
+  (0, import_man22.dangKy)("mock", (ma2) => {
+    const id = ma2 || "";
+    if (!import_app34.A.guestCan("m", id) && !import_app34.A.testDone("m", id))
+      return () => import_app34.A.testWall("Thi thử", "m", id);
+    const T = import_app34.A.MOCKS.find((x) => x.id === id);
     if (!T) return null;
-    const soan = (phan2) => "#/soan/thi-thu/" + import_app32.A.MOCKS.indexOf(T) + (phan2 === "" ? "" : "/" + phan2);
+    const soan = (phan2) => "#/soan/thi-thu/" + import_app34.A.MOCKS.indexOf(T) + (phan2 === "" ? "" : "/" + phan2);
     if (T.secs) {
       const M2 = new MayNhieuPhan(T);
-      return { title: T.title, full: true, edit: () => soan(M2.D.sec >= 0 && !M2.daNop ? M2.D.sec : ""), than: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ThiNhieuPhan, { M: M2 }) };
+      return { title: T.title, full: true, edit: () => soan(M2.D.sec >= 0 && !M2.daNop ? M2.D.sec : ""), than: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(ThiNhieuPhan, { M: M2 }) };
     }
     const M = new MayVstep(T);
-    return { title: T.title, full: true, edit: () => soan(M.D.sec < 0 || M.daNop ? "" : M.D.sec + (M.D.sec < 2 ? "/" + (M.D.tab || 0) : "")), than: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ThiVstep, { M }) };
+    return { title: T.title, full: true, edit: () => soan(M.D.sec < 0 || M.daNop ? "" : M.D.sec + (M.D.sec < 2 ? "/" + (M.D.tab || 0) : "")), than: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(ThiVstep, { M }) };
   });
 })();

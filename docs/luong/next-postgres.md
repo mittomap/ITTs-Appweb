@@ -66,16 +66,24 @@ Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src
 | `man/thi/*.tsx` | Đăng ký thi: danh sách, một đăng ký, biểu mẫu 3 bước. Dữ liệu, ngày tuần, máy chủ ở `A.thi` (`src/js/views/examreg.js`, admin dùng chung) |
 | `man/nen/duong.tsx` | Đường bài học: đường to, đường nhỏ, bậc thang. Khung thông tin bài vẫn ở `src/js/duong-buoi.js` |
 | `man/lo-trinh/*.tsx` | Lộ trình, thẻ Lộ trình ở Trang chủ, Nhà tiên tri. Lịch, số phút: `A.loTrinh` (`src/js/views/plan.js`) |
-| `man/trang-chu/TrangChu.tsx` | Trang chủ người đã đăng nhập (khách: `A.homeGuest`, chưa chuyển) |
-| `man/khoa-hoc/*.tsx` | Khóa học, trang khóa, thẻ khóa (`the.tsx`), danh sách bài và chi tiết chặng (`bai.tsx`). Phần tính: `src/js/views/khoa.js`, `account.js`. Bộ câu hỏi tư vấn vẫn là `A.goalUI` |
+| `man/trang-chu/TrangChu.tsx` | Trang chủ người đã đăng nhập (khách: `man/khach/TrangKhach.tsx`) |
+| `man/khoa-hoc/*.tsx` | Khóa học, trang khóa, thẻ khóa (`the.tsx`), danh sách bài và chi tiết chặng (`bai.tsx`). Phần tính: `src/js/views/khoa.js`, `account.js`. Bộ câu hỏi tư vấn: `man/tu-van/` |
+| `man/tu-van/*` | Tư vấn đạt mục tiêu (trang riêng, tab ở Khóa học), kiểm tra đầu vào. `BoTuVan.tsx` vẽ, `may.ts` giữ câu đang làm, `chung.tsx` có nút chọn `Chon` và thanh kéo `ThanhKeo`. Phần tính: `goal-calc.js`, câu trả lời: `src/js/views/goal.js` (`A.tuVan`, `A.goalState`) |
+| `man/khach/*` | Màn khách: Trang chủ, Tư vấn từng câu (`HoiLoTrinh.tsx`), kết quả (`KetQuaKhach.tsx`), Học thử, Học phí. Phần tính: `src/js/views/guest.js` |
+| `man/mua/*` | Giỏ hàng, thanh toán (chọn gói `ChonGoi.tsx`, trả tiền `ThanhToan.tsx`), biên nhận. Tính tiền, tạo đơn, chờ trung tâm xác nhận: `src/js/views/checkout.js` (`A.mua`, `A.orderCalc`) |
 | `man/hoc-vien/*.tsx` | Tiến độ (phần tính ở `A.tienDo`, `src/js/views/pages.js`), Sổ câu sai (thẻ câu, danh sách ở `src/js/views/mistakes.js`, chung với ngăn Sổ tay trong màn học), Hồ sơ |
 | `man/nen/may.tsx`, `lam-bai.tsx` | Màn có đồng hồ, ghi âm, nghe: việc chạy ngoài React nằm trong một "máy" (lớp `May`), màn chỉ đọc máy mà vẽ. `ve()` vẽ lại cả bài, `nhip()` chỉ vẽ lại đồng hồ hay số câu đã làm. Mảnh chung của phòng thi: thanh đầu bài, phương án, ô nghe, bài mẫu, câu nói |
-| `man/luyen-tap/*` | Danh sách đề (`LuyenTap.tsx`, thẻ đề `the-de.tsx`), làm một đề (`MotDe.tsx`, `CauDe.tsx`, máy `may.ts`), đề Tổng hợp (`TongHop.tsx`, `mayTongHop.ts`). Bài làm dở, bài đã nộp: `src/js/views/practice.js`, `mix.js` |
+| `man/luyen-tap/*` | Danh sách đề (`LuyenTap.tsx`, thẻ đề `the-de.tsx`), làm một đề (`MotDe.tsx`, `CauDe.tsx`, máy `may.ts`), đề Tổng hợp (`TongHop.tsx`, `mayTongHop.ts`), Luyện nhanh và luyện theo dạng (`LuyenNhanh.tsx`, chọn câu ở `qbank.js`), Sổ câu sai của đề (`SoCauSaiDe.tsx`, ghi câu ở `wbook.js`). Bài làm dở, bài đã nộp: `src/js/views/practice.js`, `mix.js` |
 | `man/thi-thu/*` | Chọn đề (`ThiThu.tsx`), mở một đề (`Thi.tsx`), đề VSTEP (`ThiVstep.tsx`, `mayVstep.ts`), đề nhiều phần A2, APTIS, TOEIC (`ThiNhieuPhan.tsx`, `BoCau.tsx`, `mayNhieuPhan.ts`). Đánh số câu, giờ từng phần, tự phát câu kế, điểm ước lượng: `src/js/views/mock.js`, `mock-a2.js`, `mock-sets.js` |
 
-**Đã chuyển (24/12/2026):** Module khác, Bộ sưu tập từ vựng, Sổ tay từ vựng, Luyện gõ nhanh và Nghe chép, Nhìn tranh, Shadowing, Câu mẫu Writing, Đăng ký thi (3 màn), Tiến độ, Sổ câu sai, Hồ sơ, Lộ trình, Trang chủ, Khóa học, trang khóa, Luyện tập (danh sách, làm đề, đề Tổng hợp), Thi thử (danh sách, VSTEP, A2, APTIS, TOEIC). **Thứ tự tiếp:** Luyện nhanh, Sổ câu sai của đề → tư vấn, giá, thanh toán → màn học, Hỏi Mentor → khung app (`app.js`) → admin, Cổng Mentor. Khi cả khung app là React thì trang Next.js nạp thẳng, bỏ bước gói.
+**Đã chuyển (24/12/2026):** Module khác, Bộ sưu tập từ vựng, Sổ tay từ vựng, Luyện gõ nhanh và Nghe chép, Nhìn tranh, Shadowing, Câu mẫu Writing, Đăng ký thi (3 màn), Tiến độ, Sổ câu sai, Hồ sơ, Lộ trình, Trang chủ, Khóa học, trang khóa, Luyện tập (danh sách, làm đề, đề Tổng hợp, Luyện nhanh, Sổ câu sai), Thi thử (danh sách, VSTEP, A2, APTIS, TOEIC), Tư vấn, kiểm tra đầu vào, màn khách (Trang chủ, Tư vấn, Học thử, Học phí), giỏ hàng, thanh toán, biên nhận: 31 trong 44 màn. **Thứ tự tiếp:** màn học, Hỏi Mentor → khung app (`app.js`) → admin, Cổng Mentor. Khi cả khung app là React thì trang Next.js nạp thẳng, bỏ bước gói.
+
+Màn khách cần gói `react`: lúc gói đang tải thì giữ màn có sẵn trong `index.html` (`src/man-dau.html`), khách bấm sớm thì app bấm giúp khi vẽ xong; tải lỗi mới hiện nút Thử lại (`app.js` `render`, `sessionsload.js` `A.goiCan`).
 
 Luật khi chuyển một màn:
+- CSS chọn theo chữ trong `style` (`[style*="--n:5"]`) không trúng kiểu do React ghi: dùng thuộc tính `data-*`.
+- Thanh kéo: trạng thái đang kéo phải bỏ khi số đổi từ nơi khác (nút Về N tháng, đổi giờ học), xem `ThanhKeo`.
+- Bài kiểm đánh dấu phần tử bằng thuộc tính thì tự xóa dấu lượt trước: React giữ nguyên phần tử giữa hai lần vẽ.
 - Giữ nguyên thẻ, class, `data-*` (CSS và bộ kiểm bám vào), dựng bản cũ cạnh bản mới rồi so từng trạng thái.
 - Một câu chữ là một chuỗi (`{`Đúng ${n}/8 từ`}`), không để JSX cắt thành nhiều mảnh: sửa trực tiếp trên app và ngắt dòng làm việc theo từng mảnh chữ.
 - `key` trong danh sách phải là mã không trùng.

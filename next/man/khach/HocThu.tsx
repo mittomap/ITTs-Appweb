@@ -1,0 +1,189 @@
+import { useMemo, useState } from 'react';
+import { A } from '../nen/app';
+import { Icon } from '../nen/chung';
+import { Html } from '../nen/html';
+import { dangKy, useDuLieu, veLai } from '../nen/man';
+import { K, OChang, SanKhau, ThanhKyThi, U, canhKy, chonKy } from './chung';
+import { XemAppMau } from './TrangKhach';
+
+/* Học thử (#/hoc-thu): đầu trang là clip app thật của kỳ thi đang xem và lối vào Bài 1 (anh 22/12/2026 chê thẻ làm thử một câu là "nhảm nhí"; docs/10 mục 49),
+   rồi Bài 1 từng chặng, đề luyện, thi thử, module */
+const HET = 'itts-gx-mall';
+/* Ảnh chụp app thật (assets/gioi-thieu/). Đổi ảnh: admin › Chữ trên app, khóa gxImg_<tên> = đường dẫn ảnh */
+function O({ anh, ten, phu, href }: { anh: string; ten: string; phu: string; href: string }) {
+  return (
+    <a className="gx-ti" href={href}>
+      <div className="gx-thb">
+        <div className="gx-dev ph">
+          <img src={U('gxImg_' + anh.replace(/-/g, '_'), `assets/gioi-thieu/${anh}.webp`)} alt="" loading="lazy" decoding="async" />
+        </div>
+      </div>
+      <b>{ten}</b>
+      <small>{phu}</small>
+    </a>
+  );
+}
+function HocThu() {
+  useDuLieu();
+  useMemo(() => K().traCu(), []);
+  const [het, datHet] = useState(() => {
+    try {
+      return sessionStorage.getItem(HET) === '1';
+    } catch (e) {
+      return false;
+    }
+  });
+  const XS = A.tuVan!.kyThi(),
+    ex = chonKy(XS),
+    duong = A.pathOf(ex)
+      .map((id) => A.findCourse(id))
+      .filter((c) => !!c && A.courseHasLessons(c))
+      .map((c) => c!),
+    hop = K().changHop(ex),
+    L1 = K().baiDau(hop.length ? hop : duong.map((c) => c.id)),
+    TC = A.tryCount(ex),
+    lo = ex.toLowerCase(),
+    /* đề Tổng hợp làm thử của kỳ thi này */
+    mix = A.PRACTICE.find((t) => t && t.skill === 'mixed' && A.guestCan('p', t.id) && A.testExam('p', t.id) === ex),
+    MD = Object.values(A.MODULES || {});
+  const module = A.gModsSection(het ? MD : MD.slice(0, 3), U('gModsTry', 'Thử ngay module luyện thêm'), U('gxModsS', 'Bạn làm thử ngay trong thẻ, chưa cần tài khoản.'));
+  return (
+    <>
+      <section className="gx-paper gx-bleed gx-thero">
+        <div className="gx-in gx-thg">
+          <div className="gx-thl">
+            <div className="gx-eb">{U('gxTryEb', 'Học thử miễn phí, chưa cần tài khoản')}</div>
+            <h1 className="gx-h1">{U('gxTryH', 'Thử app như một học viên thật')}</h1>
+            <p className="gx-lead">{U('gxTryS', 'Học thử Bài 1 từng chặng, làm đề luyện, thi thử. Chưa cần tài khoản.')}</p>
+            {XS.length > 1 ? (
+              <div className="gx-fex gx-fex0">
+                <b>{U('gExamQ', 'Bạn thi gì?')}</b>
+                <ThanhKyThi
+                  XS={XS}
+                  ex={ex}
+                  bam={(e, nut) => {
+                    A.setGuestExam(e);
+                    veLai(nut);
+                  }}
+                />
+              </div>
+            ) : null}
+            <div className="gx-oacts gx-tacts">
+              {L1 ? (
+                <a className="btn b-r gx-solid" href={A.url.lesson(L1.s.id)}>
+                  {U('gxTrial', 'Học thử Bài 1 chặng {ten}', { ten: K().chang(L1.c.id) }) + ' '}
+                  <Icon ve="next" s={16} />
+                </a>
+              ) : null}
+              <a className="btn b-link" href="#/tu-van">
+                {U('gxTryFind', 'Tư vấn lộ trình')}
+              </a>
+            </div>
+          </div>
+          <div className="gx-ostage">
+            <SanKhau c={ex === 'VSTEP' ? 'thi-thu-diem' : canhKy(ex)} co={80} />
+          </div>
+        </div>
+      </section>
+      {A.tryCan() ? (
+        <section className="gx-sec" aria-labelledby="gt-thu-h">
+          <XemAppMau id="gt-thu-h" muiTen />
+        </section>
+      ) : null}
+      {duong.length ? (
+        <section className="gx-sec" aria-labelledby="gt-ses-h">
+          <div className="gx-sech">
+            <h2 id="gt-ses-h" className="gx-h2">
+              {U('gtSesT', 'Bài 1 của từng chặng')}
+            </h2>
+          </div>
+          {hop.length ? null : (
+            <p className="muted">
+              {U('gtWhich', 'Chưa biết nên bắt đầu từ chặng nào?') + ' '}
+              <a href="#/tu-van">{U('gtWhichA', 'Trả lời vài câu để biết')}</a>
+            </p>
+          )}
+          <div className="gx-legc">
+            {duong.map((c, i) => {
+              const s = A.sessionsOf(c.id)[0],
+                xong = A.sessionStats(s).done;
+              return (
+                <OChang
+                  key={c.id}
+                  c={c}
+                  i={i}
+                  hop={hop.includes(c.id)}
+                  href={A.url.lesson(s.id)}
+                  nho={<small>{(A.COURSE_INFO[c.id] || {}).fit || ''}</small>}
+                  chan={
+                    <>
+                      <Icon ve={xong ? 'check' : 'play'} s={14} />
+                      {' ' + (xong ? U('gtSesDone', 'Đã học thử Bài 1') : U('gtSes1', 'Bài 1: {ten}', { ten: s.title || '' }))}
+                    </>
+                  }
+                />
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
+      <section className="gx-sec" aria-labelledby="gt-ts-h">
+        <h2 id="gt-ts-h" className="gx-h2">
+          {U('gtTestT', 'Đề luyện và thi thử')}
+        </h2>
+        <div className="gx-tis">
+          {mix ? (
+            <O
+              anh={'tong-hop' + (ex === 'VSTEP' ? '' : '-' + lo)}
+              ten={U('gxMixT', 'Đề Tổng hợp')}
+              phu={U('gxMixV', 'Nhiều dạng bài trong một đề, chấm ngay')}
+              href={'#/luyen-tap/tong-hop/' + mix.id}
+            />
+          ) : null}
+          {TC.p ? (
+            <O anh={'luyen-tap-' + lo} ten={U('gtS2', 'Luyện tập')} phu={U('gxPracV', '{n} đề luyện {kythi}, chấm ngay từng câu', { n: TC.p, kythi: ex })} href="#/luyen-tap" />
+          ) : null}
+          {TC.m ? (
+            <O anh={'thi-thu-' + lo} ten={U('gtS3', 'Thi thử')} phu={U('gxMockV', '{n} đề thi thử {kythi}, có giờ như thi thật', { n: TC.m, kythi: ex })} href="#/thi-thu" />
+          ) : null}
+          <O anh="so-cau-sai" ten={U('gxS4', 'Sổ câu sai')} phu={U('gxS4v', 'App lưu lại câu sai để bạn ôn')} href="#/luyen-tap" />
+        </div>
+      </section>
+      <div className="gx-mods">
+        <Html h={module} />
+        {!het && MD.length > 3 ? (
+          <button
+            type="button"
+            className="btn b-o gx-more"
+            data-gxmall=""
+            onClick={(e) => {
+              try {
+                sessionStorage.setItem(HET, '1');
+              } catch (x) {
+                /* trình duyệt chặn lưu: thôi */
+              }
+              const nut = e.currentTarget;
+              datHet(true);
+              veLai(nut);
+            }}
+          >
+            {U('gxModsMore', 'Xem thêm {n} module', { n: MD.length - 3 })}
+          </button>
+        ) : null}
+      </div>
+      <section className="gx-night gx-bleed">
+        <div className="gx-in gx-endg">
+          <div>
+            <h2 className="gx-h2">{U('gtHubFindT', 'Muốn biết mình cần học gì?')}</h2>
+            <p className="gx-lead">{U('gtHubFindS', 'Bạn trả lời vài câu, app gợi ý lộ trình và học phí.')}</p>
+          </div>
+          <a className="btn b-r gx-solid" href="#/tu-van">
+            {U('gtHubFind', 'Tư vấn lộ trình') + ' '}
+            <Icon ve="next" s={16} />
+          </a>
+        </div>
+      </section>
+    </>
+  );
+}
+dangKy('tryHub', () => ({ title: U('gxTryTitle', 'Học thử'), edit: () => '#/chu-giao-dien', than: <HocThu /> }));

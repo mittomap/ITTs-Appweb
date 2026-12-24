@@ -14,5 +14,7 @@ import './thi/MotDangKy';
 import './thi/FormThi';
 import './luyen-tap/LuyenTap';
 import './luyen-tap/MotDe';
+import './luyen-tap/LuyenNhanh';
+import './luyen-tap/SoCauSaiDe';
 import './thi-thu/ThiThu';
 import './thi-thu/Thi';

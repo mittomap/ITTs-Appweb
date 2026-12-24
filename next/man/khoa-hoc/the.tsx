@@ -335,10 +335,10 @@ export function TheMucTieu({ ex }: { ex: string }) {
   const mau = (A.EXAMS[ex] || {}).color || '',
     nhieu = !!mau && new Set(A.COURSES.filter((c) => c && c.owned).map((c) => c.exam)).size > 1;
   /* Đã nhận lộ trình mà hạn không đủ (bấm Học luôn, chưa gia hạn): nhắc đúng con số của form tư vấn, chỉ ở kỳ thi đang theo */
-  const FS = !het && !hoi && A.goalLeft && A.goalState && A.focusExam() === ex ? A.goalState.saved() : null,
+  const FS = !het && !hoi && A.goalState && A.focusExam() === ex ? A.goalState.saved() : null,
     FR =
       FS && FS.exam === ex && String(FS.goal) === String(dich) && (FS.now || FS.tested)
-        ? A.goalLeft!(A.goalState!.run(Object.assign(A.goalState!.get(), { whenMode: 'none' })))
+        ? A.goalLeft(A.goalState!.run(Object.assign(A.goalState!.get(), { whenMode: 'none' })))
         : null;
   return (
     <section

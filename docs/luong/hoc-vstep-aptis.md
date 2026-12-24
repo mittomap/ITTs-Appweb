@@ -15,10 +15,10 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | Ghi âm, nghe lại bài Nói (Luyện tập, Thi thử) | | `ghi-am.js` (`A.ghi`); bản ghi chỉ nằm trong phiên, không gửi đi |
 | `#/luyen-tap`, `#/luyen-tap/<doc\|nghe\|viet\|noi\|core>/<đề>[/khong-bam-gio]` | `practice`, `exam` | React `next/man/luyen-tap/` (`LuyenTap.tsx`, `MotDe.tsx`); bài làm dở, bài đã nộp: `views/practice.js` |
 | `#/luyen-tap/tong-hop/<đề>` | `exam` | React `next/man/luyen-tap/TongHop.tsx`, `mayTongHop.ts` (mỗi phần chạy như một đề một kỹ năng, `MotDe.tsx`); đề con, tình trạng đề: `views/mix.js` |
-| `#/luyen-tap/luyen-nhanh`, `/dang-cau/<dạng>`, `/bai-mentor/<mã>` | `drill` | `views/qbank.js` (cả `A.QTYPES` dạng câu) |
+| `#/luyen-tap/luyen-nhanh`, `/dang-cau/<dạng>`, `/bai-mentor/<mã>` | `drill` | React `next/man/luyen-tap/LuyenNhanh.tsx`; chọn câu (`A.luyenNhanh`), dạng câu (`A.QTYPES`), thống kê: `views/qbank.js` |
 | `#/luyen-tap/<kỹ năng>/<đề>/ket-qua` | `exam` (xem lại bài đã nộp) | `next/man/luyen-tap/MotDe.tsx`, `A.lastResult` ở `views/practice.js` |
 | Hàng thẻ nối ba sổ câu sai | `A.wrongTabs` | `views/hub.js` |
-| `#/luyen-tap/so-cau-sai`, `#/thi-thu/so-cau-sai` | `wbook` | `views/wbook.js` |
+| `#/luyen-tap/so-cau-sai`, `#/thi-thu/so-cau-sai` | `wbook` | React `next/man/luyen-tap/SoCauSaiDe.tsx`; ghi câu sai: `views/wbook.js` |
 | `#/thi-thu`, `#/thi-thu/<đề>` | `mocks`, `mock` | React `next/man/thi-thu/` (`ThiThu.tsx`, `ThiVstep.tsx`; đề nhiều phần A2, APTIS: `ThiNhieuPhan.tsx`); đánh số câu, giờ: `views/mock.js`, `views/mock-a2.js` |
 | `#/module` | `more` | `next/man/module/ModuleKhac.tsx` (React) |
 | `#/module/tu-vung[/<topic>\|/so-tay]` | `vocab`, `vocabMine` | `next/man/module/TuVung.tsx`, `SoTayTu.tsx`; gom từ: `views/tools.js` |

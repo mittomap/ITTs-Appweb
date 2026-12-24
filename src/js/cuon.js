@@ -44,6 +44,7 @@
   let raf = 0; const hen = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; A.xemCuon(); }); };
   document.addEventListener('scroll', (e) => { const t = e.target; if (t === document) { if (document.querySelector(COT)) hen(); } else if (t && t.nodeType === 1 && t.matches(A.CUON)) { nhoCho(t); xem(t); } }, { capture: true, passive: true });
   addEventListener('resize', hen);
+  addEventListener('animationend', (e) => { if (e.target.matches && e.target.matches(A.CUON)) hen(); }); /* bài đọc vừa trượt mở xong: lúc trượt chưa đo được còn chữ bên dưới hay không */
   /* A.morph vẽ lại trang thì gỡ mất data-con, style: gắn lại ngay trong khung hình đó */
   new MutationObserver(hen).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-con', 'data-rlt', 'open'] });
   document.addEventListener('click', (e) => {

@@ -101,7 +101,7 @@ export function useChan(cau: string | null) {
   }, [cau]);
 }
 /* Nghe click, change nổi lên từ cả màn: dành cho mảnh còn là chuỗi HTML (<Html>) và ô nhập chỉ lưu khi rời ô (React gọi onChange ở từng phím) */
-export function useNghe(loai: 'click' | 'change', fn: (e: Event) => void) {
+export function useNghe(loai: 'click' | 'change' | 'input', fn: (e: Event) => void) {
   const nay = useRef(fn);
   useLayoutEffect(() => {
     nay.current = fn;

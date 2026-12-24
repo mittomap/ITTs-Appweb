@@ -3,7 +3,7 @@
    - hv      gói mở đầu: khung app, Trang chủ, trang khách, Khóa học, giỏ hàng; khung buổi học và khung đề (không có nội dung)
    - hoc     mã học một buổi (bài học, video tương tác)
    - sau     mã các trang mở sau (luyện tập, thi thử, Hỏi Mentor, Sổ tay, trợ lý bé...), tải ngay khi trang đầu đã hiện
-   - react   React và các màn viết bằng React mở ngay sau khi đăng nhập (next/man/index.ts: Trang chủ, Khóa học, trang khóa, Lộ trình)
+   - react   React và các màn viết bằng React khách và người vừa đăng nhập gặp ngay (next/man/index.ts: màn khách, Tư vấn, Trang chủ, Khóa học, trang khóa, Lộ trình, giỏ hàng, thanh toán)
    - man     các màn viết bằng React khác (next/man/sau.ts: Module khác, Tiến độ, Sổ câu sai, Hồ sơ, Đăng ký thi, Luyện tập, Thi thử), chạy sau gói react
    - de      nội dung đề luyện, đề thi thử (câu hỏi, bài đọc, bài mẫu)
    - bai-<x> nội dung buổi học của một file data/sessions-<x>.js (mỗi khóa một gói)

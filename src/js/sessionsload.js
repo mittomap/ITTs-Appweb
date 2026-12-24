@@ -53,15 +53,15 @@
   A.goiCho = (ks) => {
     ks = [].concat(ks); if (A.goiCo(ks)) return null;
     const fail = failed, trang = ks.every((k) => k === 'react'); failed = false; /* trang: không chờ nội dung bài học nào */
-    if (!fail) { waits = waits.filter((x) => !x.ve); waits.push({ ks, ve: 1, f: () => { if (document.querySelector('.ss-wait') && A.reroute) A.reroute(); } }); A.goiTai(ks); }
+    if (!fail) { waits = waits.filter((x) => !x.ve); waits.push({ ks, ve: 1, f: () => { if (document.querySelector('.ss-wait, #app[data-cho]') && A.reroute) A.reroute(); } }); A.goiTai(ks); }
     const esc = A.esc || ((x) => x);
     return `<section class="card empty ss-wait" aria-busy="${!fail}">${A.cam ? A.cam(fail ? 'sad' : 'think', 72) : ''}<p class="muted">${esc(trang ? T(fail ? 'pageLoadFail' : 'pageLoading', fail ? 'Chưa mở được trang. Kiểm tra mạng rồi thử lại.' : 'Đang mở trang…') : fail ? T('lessonLoadFail', 'Chưa tải được bài học. Kiểm tra mạng rồi thử lại.') : T('lessonLoading', 'Đang mở bài học…'))}</p>${fail ? `<button type="button" class="btn b-r" onclick="App.reroute()">${esc(T('lessonLoadRetry', 'Thử lại'))}</button>` : ''}</section>`;
   };
-  /* Gói cần cho một đường dẫn. Trang của khách, giỏ hàng: không cần gì thêm; Trang chủ (đã đăng nhập), Khóa học, trang khóa: chỉ cần 'react' (màn React khác: 'react' và 'man'); buổi học cần 'hoc' và nội dung khóa đó; mọi trang khác cần cả 'hoc', 'sau' */
+  /* Gói cần cho một đường dẫn. Trang của khách, Tư vấn, Trang chủ, Khóa học, trang khóa, giỏ hàng: chỉ cần 'react' (màn React khác: 'react' và 'man'); buổi học cần 'hoc' và nội dung khóa đó; mọi trang khác cần cả 'hoc', 'sau' */
   const NHE = /^#\/?$|^#\/(tu-van|hoc-thu|khoa-hoc|khoa-hoc\/[\w-]+|(chon-lo-trinh|kiem-tra-dau-vao)(\/[\w-]+)?|gio-hang|thanh-toan(\/.*)?)\/?$/;
   A.goiCan = (h) => {
     if (A.adminMode && A.adminMode()) return Object.keys(G); /* Sửa trực tiếp: dò chữ trong mọi nội dung nên cần đủ */
-    h = String(h || '#/').split('?')[0]; if (NHE.test(h)) return /^#\/khoa-hoc\/[\w-]/.test(h) || (/^#\/(khoa-hoc\/?)?$/.test(h) && !(A.auth && A.auth.guest)) ? ['react'] : []; /* khách mở #/, #/khoa-hoc: trang của khách (guest.js) */
+    h = String(h || '#/').split('?')[0]; if (NHE.test(h) || (/^#\/module\/?$/.test(h) && A.auth && A.auth.guest)) return ['react']; /* khách mở #/module: trang Học thử */
     const m = h.match(/^#\/khoa-hoc\/([\w-]+)\/(buoi-)?/), r = m && m[2] ? ['hoc'] : ['hoc', 'sau'];
     if (m) r.push(ten(m[1]));
     if (/^#\/(luyen-tap|thi-thu|tien-do)/.test(h)) r.push('de');

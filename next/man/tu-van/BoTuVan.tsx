@@ -1,0 +1,756 @@
+import type { ReactNode } from 'react';
+import { A } from '../nen/app';
+import { Icon } from '../nen/chung';
+import { Html } from '../nen/html';
+import { useDuLieu, veLai } from '../nen/man';
+import { CauSaiKiemTra, Chon, G, KhaNangDat, MucThemNua, TheTocDo, ThanhKeo, coMucThem, coTheTocDo, dien, muot, so } from './chung';
+import type { KetQua, LoiKetQua, DauKetQua, LuaChon } from './kieu';
+import type { Buoc, MayTuVan } from './may';
+
+/* Form Tư vấn đạt mục tiêu (trang #/chon-lo-trinh và khối tư vấn ở trang Khóa học): bên trái các câu hỏi, bên phải lộ trình tính ngay theo câu trả lời.
+   Lam: chạy một việc của máy rồi vẽ lại, nút vừa bấm đứng yên; đánh dấu đang chọn dở để lần sau mở lại từ đúng câu hỏi đó thì còn nguyên (S.nhap, KhoaHoc.tsx) */
+type Lam = (nut: Element | null, f: () => void) => void;
+const TV = () => A.tuVan!;
+const X = () => G().text || {};
+
+/* Bài kiểm tra trình độ, nhiều đề, mỗi lần lấy ngẫu nhiên một đề của kỳ thi đang chọn (GOAL.test.sets; exam trống = mọi kỳ thi).
+   trang: trang riêng #/kiem-tra-dau-vao; không thì nằm trong form (máy tính ở khung kết quả bên phải, điện thoại ngay dưới câu 3) */
+export function KiemTra({ ex, trang, lam, dung }: { ex: string; trang?: boolean; lam: Lam; dung: (muc: string) => void }) {
+  const D = TV().de,
+    v = D.nay(ex),
+    T = G().test || {},
+    QS = D.cau(v),
+    BO = D.bo(ex),
+    de = BO.find((x) => x.id === v.set),
+    n = Object.keys(v.ans).length;
+  /* Bài ngắn lại (kết quả) hoặc đổi đề: kéo phần bài đang hiện (khung phải hay dưới câu 3) vào tầm mắt, không để màn hình trống */
+  const thay = () => {
+    setTimeout(() => {
+      const x = [...document.querySelectorAll<HTMLElement>('.gl-tres, .gl-tq')].find((e) => e.offsetParent);
+      if (x && x.getBoundingClientRect().top < 70) x.scrollIntoView({ behavior: muot(), block: 'center' });
+    }, 30);
+    if (trang) setTimeout(() => scrollTo(0, 0), 0);
+  };
+  if (v.done) {
+    const L = D.muc(v);
+    return (
+      <div className="gl-tres">
+        <span className="tag t-grn">
+          <Icon ve="check" s={13} />
+          {` Đúng ${D.dung(v)}/${QS.length} câu`}
+        </span>
+        <h3>{dien(T.resTitle || 'Bạn nên bắt đầu từ mức {muc}', { muc: L[1] })}</h3>
+        <p className="muted">
+          {T.resNote ||
+            'App ước tính từ bài ngắn về ngữ pháp, từ vựng và đọc, chưa có phần nghe, nói, viết. Nếu muốn chắc hơn, bạn làm một đề Thi thử đủ 4 kỹ năng nhé.'}
+        </p>
+        <CauSaiKiemTra ds={QS} ans={v.ans} />
+        <div className="gl-acts">
+          <button type="button" className="btn b-r" data-gtuse={L[0]} onClick={() => dung(L[0])}>
+            {T.useBtn || 'Dùng kết quả này'}
+          </button>
+          <button
+            type="button"
+            className="btn b-o"
+            data-gtredo=""
+            onClick={(e) =>
+              lam(e.currentTarget, () => {
+                D.moi(ex, v.set);
+                thay();
+              })
+            }
+          >
+            {BO.length > 1 ? T.redoBtn || 'Làm đề khác' : T.redoOne || 'Làm lại'}
+          </button>
+        </div>
+      </div>
+    );
+  }
+  const rieng = String((de && de.exam) || '').toUpperCase() === ex.toUpperCase(),
+    da = `Đã làm ${n}/${QS.length} câu`;
+  return (
+    <>
+      <p className={trang ? 'gl-intro' : 'muted gl-tintro'}>
+        {dien(T.intro, { n: QS.length, phut: T.minutes || 5 })}
+        {BO.length > 1 && rieng ? (
+          <>
+            {' '}
+            <span className="tag t-gray">{dien(T.setTag || 'Đề {so}/{tong}', { so: BO.indexOf(de!) + 1, tong: BO.length })}</span>
+          </>
+        ) : null}
+      </p>
+      <ol key={v.set} className={'gl-tq' + (trang ? '' : ' in')}>
+        {QS.map((q, i) => (
+          <li key={i} className={trang ? 'card pad' : 'gl-tqi'}>
+            <p>
+              <b>{i + 1 + '.'}</b>
+              {' ' + q.q}
+            </p>
+            <div className="gl-opts" role="radiogroup" aria-label={'Câu ' + (i + 1)}>
+              {q.o.map((o, j) => (
+                <button
+                  key={j}
+                  type="button"
+                  role="radio"
+                  data-gt={i}
+                  data-gtv={j}
+                  aria-checked={v.ans[i] === j}
+                  onClick={(e) =>
+                    lam(e.currentTarget, () => {
+                      v.ans[i] = j;
+                      D.luu(v);
+                    })
+                  }
+                >
+                  {o}
+                </button>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div className={'gl-tbar' + (trang ? ' card pad' : '')}>
+        <span>{da}</span>
+        {trang ? null : (
+          <span className="vh" aria-live="polite">
+            {da}
+          </span>
+        )}
+        <button
+          type="button"
+          className={'btn ' + (n < QS.length ? 'b-o' : 'b-r')}
+          data-gtdone=""
+          disabled={n < QS.length}
+          onClick={(e) =>
+            lam(e.currentTarget, () => {
+              v.done = true;
+              D.luu(v);
+              thay();
+            })
+          }
+        >
+          {T.doneBtn || 'Xem kết quả'}
+        </button>
+      </div>
+    </>
+  );
+}
+
+/* ---------- Bên trái: các câu hỏi ---------- */
+function TrinhDo({ M, R, B, lam }: { M: MayTuVan; R: KetQua; B: Buoc; lam: Lam }) {
+  const S = M.S,
+    T = G().test || {},
+    ex = R.exam,
+    LD = A.goalState!.ladder(ex),
+    bac = (x: string) => LD.findIndex((l) => l[0] === x),
+    coDe = TV().de.co(ex);
+  if (S.nowMode === 'test')
+    return B.cho === 'kiem-tra' ? (
+      <>
+        <span className="muted gl-tside">{T.sideNote || 'Bạn làm bài ở khung bên phải, làm xong là có gợi ý ngay.'}</span>
+        {S.tested ? (
+          <button type="button" className="btn btn-sm b-o gl-tkeep" data-gtkeep="" onClick={(e) => lam(e.currentTarget, () => M.giuKetQuaCu())}>
+            {T.keepBtn || 'Giữ kết quả cũ'}
+          </button>
+        ) : null}
+        <div className="gl-tin">
+          <KiemTra ex={ex} lam={lam} dung={(m) => lam(null, () => M.dungKetQua(m))} />
+        </div>
+      </>
+    ) : (
+      <div className="gl-test">
+        <span className="tag t-grn">
+          <Icon ve="check" s={13} />
+          {' Kết quả: ' + (LD.find((l) => l[0] === S.tested) || [, S.tested])[1]}
+        </span>
+        <button type="button" className="btn btn-sm b-o" data-gtagain="" onClick={(e) => lam(e.currentTarget, () => M.lamLaiKiemTra())}>
+          {T.againBtn || 'Làm lại bài kiểm tra'}
+        </button>
+      </div>
+    );
+  return (
+    <>
+      {/* mức bằng hay cao hơn đầu ra thì không chào, như web */}
+      <Chon
+        q="now"
+        ds={LD.filter((l) => !B.biet.dich || bac(R.goal) < 0 || bac(l[0]) < bac(R.goal) || (B.biet.nay && l[0] === R.now)).map((l): LuaChon => [l[0], l[1]])}
+        nay={B.biet.nay ? R.now : ''}
+        bam={(v, nut) => lam(nut, () => M.traLoi('now', v))}
+      />
+      {/* Thẻ thấy rõ ngay dưới các mức, như màn khách (anh nhắc 23/12/2026: form mới không được mất bài kiểm tra nhanh). Bấm là làm tại chỗ, xong tự điền trình độ */}
+      {coDe ? (
+        <button type="button" className="gx-test gl-testc" data-gq="nowMode" data-gv="test" onClick={(e) => lam(e.currentTarget, () => M.traLoi('nowMode', 'test'))}>
+          <span className="gx-test-ic">
+            <Icon ve="test" s={20} />
+          </span>
+          <span>
+            <b>{S.tested ? T.redoBtn || 'Làm đề khác' : T.cardT || 'Chưa chắc trình độ?'}</b>
+            <small>{dien(T.cardS, { n: TV().de.cau(M.de()).length, phut: T.minutes || 5 })}</small>
+          </span>
+          <Icon ve="next" s={18} />
+        </button>
+      ) : null}
+      {coDe && (G().hint || {}).now ? <small className="gl-hint">{(G().hint || {}).now}</small> : null}
+    </>
+  );
+}
+/* Nút mốc (anh chọn 23/12/2026). Giá trị cũ, hoặc mốc chọn từ trước nay còn ít tuần hơn, không trùng mốc nào thì hiện thêm một nút cho đúng số đang tính */
+const them = (L: number[], v: number) => (v > 0 && !L.includes(v) ? L.concat(v) : L).sort((a, b) => a - b);
+function NgayThi({ M, lam }: { M: MayTuVan; lam: Lam }) {
+  const S = M.S,
+    g = G(),
+    moc = them((g.whenWeeks || [4, 8, 13, 26]).map(Number).filter((x) => x > 0), S.whenMode === 'range' ? +(S.when || 0) : 0),
+    con = TV().tuan(S);
+  return (
+    <>
+      <Chon
+        q="whenPick"
+        ds={moc.map((w): LuaChon => [w, A.goalWhenTx(w)]).concat([['date', g.whenDate || 'Chọn ngày'], ['none', g.whenNone || 'Chưa có lịch']])}
+        nay={S.whenMode === 'range' ? +(S.when || 0) : S.whenMode || ''}
+        n={3}
+        bam={(v, nut) => lam(nut, () => M.traLoi('whenPick', v))}
+      />
+      {S.whenMode === 'date' ? (
+        <>
+          <input
+            type="date"
+            className="gl-date"
+            id="gl-date"
+            value={S.date || ''}
+            min={A.today()}
+            aria-label="Ngày thi"
+            onChange={(e) => {
+              const o = e.currentTarget;
+              lam(o, () => M.ngayThi(o.value));
+            }}
+          />
+          <small className="gl-hint">
+            {!S.date ? 'Chọn ngày thi bạn đã đăng ký.' : con < 0 ? 'Ngày này đã qua, bạn chọn lại ngày thi sắp tới nhé.' : `Còn khoảng ${con} tuần tới ngày thi.`}
+          </small>
+        </>
+      ) : S.whenMode === 'none' ? (
+        <small className="gl-hint">
+          App tính theo số giờ bạn chọn và để dành sẵn thời gian ôn. Khi có ngày thi, bạn quay lại chọn để app tính sát hơn.
+        </small>
+      ) : (g.hint || {}).when ? (
+        <small className="gl-hint">{(g.hint || {}).when}</small>
+      ) : null}
+    </>
+  );
+}
+/* Số tháng (bán theo tháng), học phí lớp, hoặc các gói khóa lẻ */
+const chang = (R: KetQua, c: { id: string }) => TV().chang(c.id, c.id === (R.courses[0] || {}).id ? R.nowFrom : '');
+function SoThang({ M, R, lam }: { M: MayTuVan; R: KetQua; lam: Lam }) {
+  const P = R.plan || {},
+    co = R.courses.filter((c) => c.owned).map((c) => chang(R, c)),
+    dangCo = co.join(', ');
+  const nutToiUu = (
+    <div className="gl-optrow">
+      {R.own ? (
+        <button type="button" className="btn btn-sm b-o" data-gbest="" onClick={(e) => lam(e.currentTarget, () => M.theoGoiY())}>
+          <Icon ve="sparkle" s={14} />
+          {' ' + (X().optBtn || 'Theo gợi ý tối ưu')}
+        </button>
+      ) : (
+        <>
+          <span className="gl-opton">
+            <Icon ve="check" s={14} />
+            {' ' + (X().optOn || 'Đang theo gợi ý tối ưu')}
+          </span>
+          {M.S.undo ? (
+            <>
+              {' '}
+              <button type="button" className="b-link" data-gundo="" onClick={(e) => lam(e.currentTarget, () => M.hoanTac())}>
+                {X().optUndo || 'Hoàn tác'}
+              </button>
+            </>
+          ) : null}
+        </>
+      )}
+    </div>
+  );
+  if (R.byMonth && !R.cls) {
+    const MX = R.plans.length,
+      MS = Array.from({ length: MX }, (_, i) => i + 1),
+      m = P.months || R.needMonths,
+      gia = (x: number) => TV().giaThang(x, R.exam, R.goal),
+      E = P.early && A.early();
+    return (
+      <>
+        {co.length ? (
+          <p className="gl-note" style={{ margin: '0 0 8px' }}>
+            {`Bạn đã có phần lộ trình ${dangCo}. Khi mua gói tháng, bạn học được mọi đầu ra và số tháng mới được cộng vào thời hạn đang có.`}
+          </p>
+        ) : null}
+        <ThanhKeo
+          q="months"
+          moc={MS}
+          nay={m}
+          chu={(x) => x + ' tháng · ' + A.money(gia(x))}
+          nhan="Số tháng học"
+          vach={A.moMarks(MS, 'tháng')}
+          goiY={R.sugMonths}
+          tha={(x) => lam(null, () => M.goi('mo:' + x))}
+        />
+        <p className="gl-note">
+          {A.moFit(m, A.moNeedOf(R)) || A.moTier()}
+          {E ? <b>{` ${E.label}: giảm thêm ${E.moPct}% (${A.money(P.pre || 0)} còn ${A.money(P.price || 0)}).`}</b> : null}
+        </p>
+        <Html h={A.campLine(m, R.exam, gia, 'months', R.goal, false, R.needMonths)} />
+        {nutToiUu}
+      </>
+    );
+  }
+  return (
+    <>
+      {R.cls ? (
+        <div className="sh-list">
+          <div className="sh-opt on">
+            <span className="sh-tx">
+              <b>{((A.UI_TEXT || {}).gfClsT || 'Lớp cấp tốc') + ' ' + TV().tenMuc(R.cls.cid)}</b>
+              <small>{`${R.courses[0].sessions} buổi trực tuyến có giáo viên, ${R.perWeek} buổi mỗi tuần, tự học thêm ${R.cls.selfMin} phút mỗi ngày`}</small>
+            </span>
+            <span className="sh-price">{R.cls.fee ? A.money(R.cls.fee) : 'Được tư vấn'}</span>
+          </div>
+        </div>
+      ) : R.done ? (
+        <p className="gl-note">{(X().doneT || 'Bạn đã học hết các bài của chặng này') + ', không cần mua thêm.'}</p>
+      ) : !R.plans.length ? (
+        <p className="gl-note">
+          {`Bạn đã có đủ phần lộ trình ${dangCo} nên không cần mua thêm. Nếu muốn học xong sớm hơn, bạn chọn thêm cách ở phía trên.`}
+        </p>
+      ) : (
+        <>
+          {co.length ? (
+            <p className="gl-note" style={{ margin: '0 0 8px' }}>
+              {`Đã có phần lộ trình ${dangCo} nên app không tính tiền phần này.`}
+            </p>
+          ) : null}
+          <div className="sh-list">
+            {R.plans.map((p) => (
+              <label key={p.id} className={'sh-opt' + (P.id === p.id ? ' on' : '')}>
+                <input type="radio" name="gl-plan" data-gplan={p.id} checked={P.id === p.id} onChange={(e) => lam(e.currentTarget, () => M.goi(p.id))} />
+                <span className="sh-tx">
+                  <b>
+                    {p.bundle
+                      ? A.planName((A.APP_PLANS || []).find((x) => x.id === p.id), R.exam)
+                      : (p.n > 1 ? p.n + ' khóa lẻ ' : 'Khóa lẻ ') + p.months + ' tháng'}
+                    {p.id === R.suggestedPlan ? (
+                      <>
+                        {' '}
+                        <i className="sh-best">App gợi ý</i>
+                      </>
+                    ) : null}
+                  </b>
+                  <small>
+                    {p.bundle ? `Cả lộ trình ${R.exam}, hạn chung ${p.months} tháng` : `${p.n > 1 ? 'Mỗi khóa hạn riêng ' : 'Hạn '}${p.months} tháng`}
+                  </small>
+                </span>
+                <span className="sh-price">{A.money(p.price)}</span>
+              </label>
+            ))}
+          </div>
+        </>
+      )}
+      {nutToiUu}
+    </>
+  );
+}
+function CacCau({ M, R, B, lam }: { M: MayTuVan; R: KetQua; B: Buoc; lam: Lam }) {
+  const g = G(),
+    Q = g.q || {},
+    H = g.hint || {},
+    S = M.S,
+    GS = A.goalState!,
+    LD = GS.ladder(R.exam),
+    bac = (x: string | number) => LD.findIndex((l) => l[0] === x),
+    XS = TV().kyThi(),
+    tran = +(g.mHpdCap || 0) > 0 ? +g.mHpdCap! : 3 /* không cho chọn quá trần giờ/ngày */,
+    gio = them((g.hpdOptions || [0.5, 1, 1.5, 2, 3]).map(Number).filter((x) => x > 0 && x <= tran), +(S.hpd || 0)),
+    tl = (q: string) => (v: string, nut: Element) => lam(nut, () => M.traLoi(q, v));
+  const L: [string | undefined, ReactNode, ReactNode?][] = [
+    [
+      Q.exam,
+      <>
+        {XS.length > 1 ? <Chon q="exam" ds={XS.map((e): LuaChon => [e, e])} nay={R.exam} bam={tl('exam')} /> : <b>{R.exam}</b>}
+        <Html h={A.afiNote ? A.afiNote(R.exam) : ''} />
+      </>,
+    ],
+    [
+      Q.goal,
+      <Chon
+        q="goal"
+        ds={GS.goals(R.exam).map((x): LuaChon => [x[0], x[0], x[1]])}
+        nay={B.biet.dich ? R.goal : ''}
+        tat={(v) => bac(v) >= 0 && bac(v) <= bac(R.now)}
+        bam={tl('goal')}
+      />,
+    ],
+    [
+      Q.now,
+      <div className="gl-pick">
+        {TV().de.co(R.exam) && S.nowMode === 'test' ? (
+          <div className="sh-seg" role="radiogroup">
+            {[
+              ['self', 'Tự chọn'],
+              ['test', 'Làm bài kiểm tra'],
+            ].map(([v, t]) => (
+              <button key={v} type="button" role="radio" data-gq="nowMode" data-gv={v} aria-checked={S.nowMode === v} onClick={(e) => tl('nowMode')(v, e.currentTarget)}>
+                {t}
+              </button>
+            ))}
+          </div>
+        ) : null}
+        <TrinhDo M={M} R={R} B={B} lam={lam} />
+      </div>,
+    ],
+    [
+      Q.when,
+      <div className="gl-pick">
+        <NgayThi M={M} lam={lam} />
+      </div>,
+    ],
+    [
+      Q.hpd,
+      <>
+        <Chon q="hpd" ds={gio.map((h): LuaChon => [h, A.goalHpdTx(h)])} nay={+(S.hpd || 0)} n={5} bam={tl('hpd')} />
+        {H.hpd ? <small className="gl-hint">{dien(H.hpd, { ngay: R.days })}</small> : null}
+      </>,
+    ],
+  ];
+  /* lớp đã có giáo viên, không hỏi cách học */
+  if (!R.cls) L.push([Q.focus, <Chon q="focus" ds={(g.focusOptions || []).filter((o) => o[0] !== 'class')} nay={R.focus} bam={tl('focus')} />]);
+  /* hai câu chọn cuối nằm ở cột câu hỏi, cột kết quả chỉ để xem */
+  if (!B.cho) {
+    L.push([R.cls ? X().classFee || 'Học phí lớp' : X().planTitle || 'Bạn học mấy tháng?', <SoThang M={M} R={R} lam={lam} />]);
+    if (coMucThem(R))
+      L.push([
+        X().addTitle || 'Bạn muốn thêm gì không?',
+        <MucThemNua
+          S={S}
+          R={R}
+          viec={{
+            che: (m, nut) => lam(nut, () => M.xemCach(m)),
+            tich: (id, co, nut) => lam(nut, () => M.themBot(id, co)),
+            keo: (a, n) => lam(null, () => M.soLuong(a, n)),
+          }}
+        />,
+        <Html h={A.addonTipBtn ? A.addonTipBtn(R.exam) : ''} />,
+      ]);
+  }
+  return L.map(([ten, than, meo], i) => (
+    <div key={i} className="gl-q">
+      <h3>
+        <span>{i + 1}</span>
+        {ten || ''}
+        {meo}
+      </h3>
+      {than}
+    </div>
+  ));
+}
+
+/* ---------- Bên phải: kết quả ---------- */
+/* Đường lộ trình theo tuần: từng chặng, luyện đề, dự phòng; ghim ngày thi */
+function DuongTuan({ R }: { R: KetQua }) {
+  const RW = R.cls ? R.weeks : R.ownW || R.weeks /* cùng số tuần với câu "xong sau khoảng" */,
+    span = Math.max(RW, R.W || 0) || 1,
+    con = (c: KetQua['courses'][0]) => c.sessions - (c.doneN || 0),
+    tuHoc = R.courses.reduce((s, c) => s + (c.cls ? 0 : con(c)), 0) || 1,
+    appW = RW * (R.appH / Math.max(1, R.appH + R.mockH)),
+    pt = (w: number) => ((w / span) * 100).toFixed(2) + '%';
+  const D = R.courses.map((c) => ({
+    w: c.cls ? Math.ceil(c.sessions / R.perWeek) : (appW * con(c)) / tuHoc,
+    cls: c.cls ? 'gv' : 'app',
+    t: chang(R, c),
+    d: (c.doneN ? 'còn ' + con(c) : c.sessions) + (c.cls ? ' buổi' : ' bài' + (c.owned ? ' · đã có' : c.content ? '' : ' · sắp mở')),
+  }));
+  /* kỳ thi chưa có đề thi thử (GOAL.noMock, vd TOEIC) thì không hứa luyện đề */
+  if (R.mocks > 0) D.push({ w: Math.max(0.3, RW - D.reduce((s, x) => s + x.w, 0)), cls: 'de', t: 'Luyện đề', d: R.mocks + ' đề' });
+  if (R.W > RW) D.push({ w: R.W - RW, cls: 'free', t: 'Ôn', d: 'dự phòng' });
+  return (
+    <>
+      <div className="gl-road">
+        {D.map((x, i) => (
+          <div key={i} className={'gl-s-' + x.cls} style={{ flex: `0 0 calc(${pt(x.w)} - 3px)` }} title={x.t + ': ' + x.d}>
+            {x.w / span > 0.18 ? (
+              <>
+                <b>{x.t}</b>
+                <small>{x.d}</small>
+              </>
+            ) : null}
+          </div>
+        ))}
+        {R.W ? <i className="gl-pin" style={{ left: `calc(${pt(R.W)} - 1px)` }} /> : null}
+      </div>
+      <div className="gl-axis">
+        <span>Hôm nay</span>
+        <span
+          className={'gl-end' + (R.W ? ' gl-ex' : '')}
+          style={R.W && R.W / span <= 0.8 ? { left: pt(R.W), transform: 'translateX(-50%)' } : { right: 0 }}
+        >
+          {R.W ? 'Thi · tuần ' + R.W : 'Xong · tuần ' + RW}
+        </span>
+      </div>
+    </>
+  );
+}
+function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nhan: () => void }) {
+  const muaTx = R.cls ? 'Đăng ký lớp' : R.own ? 'Mua theo lựa chọn của tôi' : 'Mua theo gợi ý',
+    muaDuoc = !!(R.cls || R.cart.items.length || R.cart.mentor || R.cart.grade);
+  if (R.done)
+    return (
+      <>
+        <div className="gl-verdict">
+          <h2>{X().doneT || 'Bạn đã học hết các bài của chặng này'}</h2>
+        </div>
+        <p className="gl-why">{X().doneS || 'Bạn có thể làm lại các câu sai, hoặc chọn mức cao hơn ở câu 2.'}</p>
+        <div className="gl-sec gl-buy">
+          {R.totalPrice ? (
+            <div className="gl-total">
+              <div>
+                <b>{A.money(R.totalPrice)}</b>
+                <span>tổng tiền</span>
+              </div>
+            </div>
+          ) : null}
+          <div className="gl-acts">
+            {muaDuoc ? (
+              <button type="button" className="btn b-r" data-gbuy="" onClick={() => M.mua()}>
+                {muaTx}
+              </button>
+            ) : null}
+            <a className={'btn ' + (muaDuoc ? 'b-o' : 'b-r')} href="#/luyen-tap">
+              {X().doneBtn2 || 'Vào Luyện tập'}
+            </a>
+          </div>
+        </div>
+      </>
+    );
+  const g = G(),
+    P = R.plan || {},
+    SAY: LoiKetQua = A.goalSay(R, g),
+    HE: DauKetQua = A.goalHead(R, g, A.goalSoon(R)),
+    theToc = coTheTocDo(R),
+    motToc = R.speeds.length < 2 && !R.paceLegs,
+    C = R.courses,
+    sapMo = [...new Set(C.filter((c) => !c.content).map((c) => chang(R, c)))].join(', '),
+    co = C.some((c) => c.owned),
+    L = A.goalLeft(R) /* người đã mua: thời gian còn lại so với lộ trình này. Đủ hạn thì nút chính là nhận lộ trình, thiếu thì gia hạn, vẫn cho học luôn */,
+    LT = A.goalLeftTx,
+    cuaMinh = !!L && L.st !== 'khac',
+    muaL = !L ? muaTx : L.st === 'khac' ? LT('buy', { kythi: R.exam }) : L.st === 'du' ? LT('extra') : LT('renew', { thang: P.months || L.thang });
+  const nutNhan = (cls: string, k: string) => (
+    <button type="button" className={'btn ' + cls} data-gaccept="" onClick={nhan}>
+      {LT(k)}
+    </button>
+  );
+  const nutMua = (cls: string) => (
+    <button type="button" className={'btn ' + cls} data-gbuy="" onClick={() => M.mua()}>
+      {muaL}
+    </button>
+  );
+  const nutTraLoi = (q: string, v: string | number, t: string) => (
+    <button type="button" className="btn btn-sm b-o gl-minb" data-gq={q} data-gv={v} onClick={(e) => lam(e.currentTarget, () => M.traLoi(q, String(v)))}>
+      {t}
+    </button>
+  );
+  return (
+    <>
+      <div className="gl-verdict">
+        <h2>{HE.big}</h2>
+        {motToc && HE.tag ? <span className={'tag t-' + HE.tone}>{HE.tag}</span> : null}
+      </div>
+      <p className="gl-sub">{HE.sub}</p>
+      <p className="gl-why">{[HE.say, HE.line].filter(Boolean).join(' ')}</p>
+      {SAY.minH
+        ? nutTraLoi('hpd', SAY.minH, SAY.minBtn)
+        : (HE.fit === 'late' || SAY.note) && R.W
+          ? nutTraLoi('whenPick', 'date', X().whenBtn || 'Chọn lại ngày thi')
+          : null}
+      {HE.open ? <p className="gl-hint gl-open">{HE.open}</p> : null}
+      {L ? (
+        <div className={'gl-left ' + (L.tre && L.st !== 'het' ? '' : { du: 'ok', thieu: 'low', het: 'low', khac: '' }[L.st])} role="status">
+          <Icon ve="clock" s={18} />
+          <div>
+            <p>{L.cau}</p>
+            {L.nhanh ? (
+              <p className="gl-lf">
+                {L.nhanh + ' '}
+                <button type="button" className="btn b-link" data-gq="hpd" data-gv={L.gio} onClick={(e) => lam(e.currentTarget, () => M.traLoi('hpd', String(L.gio)))}>
+                  {LT('nhanhBtn', { gio: A.goalHm(L.gio!) })}
+                </button>
+              </p>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+      <p className="gl-fix">
+        <Icon ve="book" s={18} />
+        <span>{SAY.hours}</span>
+      </p>
+      {/* có thẻ tốc độ: câu này đã nằm dưới thẻ */}
+      {motToc && SAY.note && SAY.note !== HE.line ? (
+        <div className="gl-alt">
+          <p>{SAY.note}</p>
+        </div>
+      ) : null}
+      {theToc ? (
+        <TheTocDo S={M.S} R={R} gan="data-gq" chon={(v, nut) => lam(nut, () => M.tocDo(v))} dat={(v, nut) => lam(nut, () => M.datTocDo(v))} />
+      ) : null}
+      <KhaNangDat R={R} />
+      <div className="gl-sec gl-buy">
+        {cuaMinh && !muaDuoc ? null : (
+          <div className="gl-total">
+            <div>
+              <b>{R.totalPrice ? A.money(R.totalPrice) : R.cls ? 'Được tư vấn' : '0đ'}</b>
+              <span>{R.soonOn.length ? 'chưa gồm phần sắp có' : !R.totalPrice && co ? 'đã có khóa' : 'tổng tiền'}</span>
+            </div>
+            {!R.cls && P.months ? (
+              <div>
+                <b>{P.months + ' tháng'}</b>
+                <span>{X().buyMo || 'thời hạn học'}</span>
+              </div>
+            ) : null}
+          </div>
+        )}
+        <div className="gl-acts">
+          {cuaMinh ? (
+            <>
+              {L!.st === 'du' ? nutNhan('b-r', 'accept') : null}
+              {muaDuoc ? nutMua(L!.st === 'du' || (L!.tre && L!.st === 'thieu') ? 'b-o' : 'b-r') : null}
+              {L!.st === 'thieu' ? nutNhan('b-o', 'acceptLow') : null}
+            </>
+          ) : muaDuoc ? (
+            nutMua('b-r')
+          ) : (
+            <a className="btn b-r" href={'#/khoa-hoc/' + C[0].id}>
+              Vào học
+            </a>
+          )}
+          {A.consultOn() ? (
+            <button type="button" className="btn b-o" data-gconsult="" onClick={() => M.hoiTuVan()}>
+              {A.consultZalo() ? (
+                <>
+                  <Icon ve="zalo" s={16} />
+                  {' ' + (A.consultCfg().zaloBtn || 'Nhắn Zalo tư vấn')}
+                </>
+              ) : (
+                A.consultCfg().title || 'Hỏi tư vấn trước'
+              )}
+            </button>
+          ) : null}
+        </div>
+        {R.renew && !R.byMonth ? (
+          <p className="gl-note">
+            {dien(X().renewNote || 'Chặng {chang} của bạn còn {ngay} ngày, chưa đủ để học hết, nên app tính thêm thời gian cho chặng này.', {
+              chang: TV().cacChang(R.renew),
+              ngay: R.renew.map((c) => c.left).join(', '),
+            })}
+          </p>
+        ) : null}
+        {/* gói tháng: câu A.moFit dưới thanh trượt đã nói thiếu / dư, không lặp */}
+        {R.planShort && !R.byMonth ? (
+          <p className="gl-note">{`Lộ trình của bạn dài hơn gói này khoảng ${R.planShort} tháng, nên khi gần hết hạn, bạn sẽ cần gia hạn thêm.`}</p>
+        ) : null}
+        {sapMo && !R.cls ? (
+          <p className="gl-note">{`Phần ${sapMo} đang được mở dần theo lịch. Bạn vẫn mua trước và học được những bài đã mở.`}</p>
+        ) : null}
+      </div>
+      <div className="gl-sec">
+        <h4>Lộ trình của bạn</h4>
+        <DuongTuan R={R} />
+        <div className="cur-bs">
+          {C.map((c, i) => (
+            <span key={i}>
+              {C.length > 1 && A.curBtn(c.id) ? chang(R, c) + ' ' : null}
+              <Html h={A.curBtn(c.id)} />
+            </span>
+          ))}
+        </div>
+      </div>
+      <p className="gl-note">{dien((R.cls && X().noteCls) || X().note, { hb: so(R.hb), hd: so(R.hd) })}</p>
+    </>
+  );
+}
+
+export function BoTuVan({ M, nhan }: { M: MayTuVan; nhan?: () => void }) {
+  useDuLieu();
+  const R = M.xem();
+  if (!R.ok) return <div className="card pad">Chưa có khóa nào để gợi ý.</div>;
+  const B = M.buoc(R),
+    T = G().test || {},
+    lam: Lam = (nut, f) => {
+      f();
+      M.S.nhap = 1;
+      veLai(nut);
+    },
+    xong = !B.cho,
+    L = xong ? A.goalLeft(R) : null,
+    /* người đã mua: dải nổi trên điện thoại nói đủ hay thiếu ngày, không chỉ ghi giá */
+    conLai = !L || L.st === 'khac' || L.tre ? '' : L.st === 'du' ? A.goalLeftTx('miniDu') : L.st === 'thieu' ? A.goalLeftTx('mini', { thieu: L.thieuNgay }) : '';
+  return (
+    <>
+      <div className="gl-wrap">
+        <section className="card gl-qs" aria-label="Câu hỏi">
+          <CacCau M={M} R={R} B={B} lam={lam} />
+          {xong ? (
+            <button type="button" className="gl-mini" data-gmini="" onClick={() => M.toiKetQua()}>
+              <span>
+                <b>{A.goalHead(R, G()).big}</b>
+                {' · ' + (conLai || (R.totalPrice ? A.money(R.totalPrice) : 'tư vấn'))}
+              </span>
+              <span>
+                {'Xem gợi ý '}
+                <Icon ve="next" s={14} />
+              </span>
+            </button>
+          ) : null}
+        </section>
+        <section
+          className={'card gl-res' + (B.cho === 'kiem-tra' ? ' testing' : B.cho === 'chua-du' ? ' wait' : '')}
+          id="gl-res"
+          aria-live={B.cho === 'kiem-tra' ? undefined : 'polite'}
+        >
+          {B.cho === 'kiem-tra' ? (
+            <>
+              <div className="gl-tright">
+                <div className="gl-verdict">
+                  <h2>{T.title || 'Kiểm tra trình độ'}</h2>
+                </div>
+                <KiemTra ex={R.exam} lam={lam} dung={(m) => lam(null, () => M.dungKetQua(m))} />
+              </div>
+              <p className="gl-why gl-tnote">
+                {T.phoneNote ||
+                  'Bạn làm bài kiểm tra ở câu 3 phía trên, làm xong thì gợi ý lộ trình sẽ hiện ở đây. Nếu đã biết trình độ của mình, bạn bấm "Tự chọn" nhé.'}
+              </p>
+            </>
+          ) : B.cho === 'qua-ngay' ? (
+            <>
+              <div className="gl-verdict">
+                <h2>Ngày thi đã qua</h2>
+                <span className="tag t-amb">Chọn lại</span>
+              </div>
+              <p className="gl-why">Bạn chọn ngày thi sắp tới, hoặc chọn số tháng nếu chưa biết ngày.</p>
+            </>
+          ) : B.cho === 'chua-du' ? (
+            <div className="gl-wait">
+              <Html h={A.cam('happy', 150)} />
+              <h2>{X().waitT || 'Lộ trình của bạn hiện ở đây'}</h2>
+              <p>
+                {B.biet.dich
+                  ? X().waitNow || 'Bạn chọn trình độ hiện tại ở câu 3 nhé.'
+                  : B.biet.nay
+                    ? X().waitGoal || 'Bạn chọn mức cần đạt ở câu 2 nhé.'
+                    : X().waitBoth || 'Bạn chọn mức cần đạt và trình độ hiện tại nhé.'}
+              </p>
+            </div>
+          ) : (
+            <KetQuaTuVan M={M} R={R} lam={lam} nhan={nhan || (() => M.nhan())} />
+          )}
+        </section>
+      </div>
+      {xong && !R.cls && !R.done ? <Html h={A.tutorCard(R.exam, R.goal)} /> : null}
+    </>
+  );
+}

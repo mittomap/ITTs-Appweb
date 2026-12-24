@@ -377,7 +377,7 @@ function MotKhoa({ id, theoKy, c0, noi }: { id: string; theoKy: boolean; c0: Kho
       ) : null;
     }
     /* vào thẳng chặng ở dưới: khối giá đã cuộn khỏi màn nên có một lối chữ sang tư vấn. Hai chặng đầu vẫn thấy khối giá */
-    return A.url.goal && S.filter((x) => !x.altOf).findIndex((x) => x.id === A.gocChang(c).id) > 1 ? (
+    return S.filter((x) => !x.altOf).findIndex((x) => x.id === A.gocChang(c).id) > 1 ? (
       <a className="btn b-link" href={A.url.goal(ex)}>
         {t(khach() ? 'gNavFind' : 'cdMonthBtn')}
       </a>

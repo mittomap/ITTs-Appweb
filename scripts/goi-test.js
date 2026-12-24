@@ -23,7 +23,7 @@ const GOI = /\/(dist|goi)\/(sau|de|bai)-/;
     await c.route(/script\.google|youtube|ytimg|googletag|fonts\.|facebook/, (r) => r.abort()); return p;
   };
   /* vẽ mới từng trang: mở lại cả app để không dính trạng thái màn trước */
-  const ve = async (p, u, xong) => { await p.goto('about:blank'); await p.goto(O + u); await p.waitForFunction(() => window.App && App.curView && document.querySelector('#view, #full')); if (xong) await p.waitForFunction(() => !document.querySelector('.ss-wait'), null, { timeout: 20000 }); await p.waitForTimeout(120);
+  const ve = async (p, u, xong) => { await p.goto('about:blank'); await p.goto(O + u); await p.waitForFunction(() => window.App && App.curView && App.curView() && document.querySelector('#view, #full')); await p.waitForFunction(() => !document.querySelector('.ss-wait'), null, { timeout: 20000 }); await p.waitForTimeout(120);
     return p.evaluate(() => { const v = document.querySelector('#view, #full').cloneNode(true); v.querySelectorAll('style, script').forEach((x) => x.remove()); return v.innerHTML.replace(/&nbsp;|\u00a0/g, ' ').replace(/\?v=\d+/g, '').replace(/\b(rl|id|u)-?[a-z]*\d{6,}\b/g, '').replace(/\d+:\d\d(:\d\d)?/g, '').replace(/ (class|style|data-k|data-gx\w+|aria-valuenow)="[^"]*"/g, ''); }); };
   const lech = (a, c) => { let i = 0; while (i < a.length && a[i] === c[i]) i++; return `…${a.slice(Math.max(0, i - 60), i + 90)}… ≠ …${c.slice(Math.max(0, i - 60), i + 90)}…`.replace(/\n/g, ' '); };
   const NHE = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/aptis-b1', '#/khoa-hoc/toeic-450', '#/chon-lo-trinh', '#/gio-hang', '#/thanh-toan'];
@@ -59,7 +59,7 @@ const GOI = /\/(dist|goi)\/(sau|de|bai)-/;
   if (!AI.length || AI.includes('mang')) { /* màn mở đầu có sẵn + bấm sớm */
     const p = await mo('khách', 390); await p.ctx.route(/\/(dist|goi)\/hv-/, async (r) => { await new Promise((k) => setTimeout(k, 1500)); r.continue(); }); await p.goto(O + 'index.html', { waitUntil: 'commit' });
     const s = await p.waitForSelector('#app .shell #view', { timeout: 1400 }).catch(() => null); check(s && !(await p.evaluate(() => !!window.App)), 'khách: thấy màn mở đầu khi JS chưa tới');
-    const cu = await p.evaluate(() => document.querySelector('#view') && document.querySelector('#view').innerText.replace(/\s+/g, ' ')); await p.waitForFunction(() => window.App && App.curView); const moi = await p.evaluate(() => document.querySelector('#view').innerText.replace(/\s+/g, ' '));
+    const cu = await p.evaluate(() => document.querySelector('#view') && document.querySelector('#view').innerText.replace(/\s+/g, ' ')); await p.waitForFunction(() => window.App && App.curView && App.curView()); const moi = await p.evaluate(() => document.querySelector('#view').innerText.replace(/\s+/g, ' '));
     check(cu === moi, `màn có sẵn trùng màn thật (lệch thì chạy build.sh)${cu === moi ? '' : ': ' + lech(cu || '', moi)}`); await p.ctx.close();
   }
   await b.close(); console.log(fail ? `${fail} lỗi` : 'Chia gói: đạt'); process.exitCode = fail ? 1 : 0;

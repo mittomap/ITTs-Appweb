@@ -23,6 +23,8 @@
 
   A.url.checkout = (cid) => '#/thanh-toan' + (cid ? '/' + cid : '');
   A.url.order = (id) => '#/thanh-toan/don-hang/' + id;
+  /* Bán theo tháng là bán cả gói của kỳ thi: link thanh toán của khóa ngoài lộ trình (lớp cấp tốc cũ) tính như chặng đầu, không để thanh kéo có giá mà đơn 0đ */
+  const trongGoi = (c) => { const L = A.monthsOn && A.monthsOn() && A.pathOf ? A.pathOf(c.exam) : []; return !L.length || L.includes(c.id) ? c.id : L[0]; };
   const P0 = (cid) => (A.monthsOn && A.monthsOn() ? 'mo:' + Math.max(1, Math.round((A.moNeed && cid ? A.moSug(A.moNeed((A.findCourse(cid) || {}).exam)) : 0) || +(A.GOAL || {}).mStart || 1)) : ((A.APP_PLANS || []).find((p) => p.id === 'pkg01') || (A.APP_PLANS || [])[0] || {}).id); /* bán theo tháng: chọn sẵn số tháng gợi ý theo lộ trình đã tư vấn (A.moNeed), chưa tư vấn thì GOAL.mStart (1 tháng) */
   /* Mở trang thanh toán với đơn chọn sẵn: { cid, plan } (1 khóa) hoặc { items: [{cid, plan}], fromCart }, kèm { mentor, qty, grade, mods } */
   /* Đơn đang chọn dở (vòng chấm 1: bỏ ngang Thanh toán rồi mở lại thì giỏ trống): giữ trong dữ liệu tài khoản 30 ngày, giỏ hàng trống thì mời làm tiếp */
@@ -238,74 +240,14 @@
     return { lines: L, sub, modOff, modOffLabel, promo, promoOff, total: Math.max(0, left - promoOff), lockAt: S.lockAt || 0 };
   };
 
-  /* QR minh họa (không quét được): khung 3 ô định vị + chấm giả theo mã đơn */
-  const fakeQR = (seed) => {
-    let h = 2166136261; for (const ch of String(seed)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
-    const N = 25, rnd = () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return (h >>> 0) / 4294967296; };
-    const fin = (x, y) => (x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9);
-    let r = '';
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { if (!fin(x, y) && rnd() < 0.47) r += `<rect x="${x}" y="${y}" width="1" height="1"/>`; }
-    const box = (x, y) => `<rect x="${x + 0.5}" y="${y + 0.5}" width="6" height="6" fill="none" stroke="currentColor"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3"/>`;
-    return `<svg class="co-qr-svg" viewBox="-1 -1 ${N + 2} ${N + 2}" role="img" aria-label="Mã QR minh họa, không quét được"><rect x="-1" y="-1" width="${N + 2}" height="${N + 2}" fill="#fff"/><g fill="currentColor">${r}${box(0, 0)}${box(N - 7, 0)}${box(0, N - 7)}</g></svg>`;
-  };
-
-  const STEPS = ['Chọn gói', 'Người mua', 'Thanh toán', 'Hoàn tất'];
-  const stepsBar = (step) => `<ol class="er-wsteps co-steps">${STEPS.map((t, i) => `<li class="${i < step ? 'done' : i === step ? 'cur' : ''}"><i>${i < step ? icon.check(12) : i + 1}</i><span>${t}</span></li>`).join('')}</ol>`;
-  const demoNote = () => `<div class="exp-note warn co-demo"><span class="exp-ic" aria-hidden="true">${icon.shield(20)}</span><p><b>Thanh toán mô phỏng.</b> <span class="co-demo-l">Đây là bản demo nên không trừ tiền thật và không cần nhập thẻ. Bạn bấm xác nhận là gói mở ngay ${A.auth && A.auth.user() && !A.auth.sample ? 'trong tài khoản này' : A.auth && A.auth.guest ? 'sau khi bạn tạo tài khoản' : 'trong tài khoản demo trên máy này'}.</span><span class="co-demo-s">Bản demo, không trừ tiền thật.</span></p></div>`;
-  const opt = (name, o, on, type, extra) => `<label class="sh-opt${on ? ' on' : ''}${o.dis ? ' owned' : ''}${o.hero ? ' hero' : ''}"><input type="${type || 'radio'}" name="${name}" value="${esc(o.id)}" ${on ? 'checked' : ''} ${o.dis ? 'disabled' : ''}>${o.ic ? `<span class="co-pic" aria-hidden="true">${icon[o.ic](20)}</span>` : ''}
-      <span class="sh-tx"><b>${esc(o.name)}${o.hero || o.best ? A.bestMark() : ''}${A.tamMark(o)}</b>${o.sub ? `<small>${o.sub}</small>` : ''}</span>${extra || ''}${o.price != null ? `<span class="sh-price">${typeof o.price === 'number' ? A.money(o.price) : o.price}</span>` : ''}</label>`;
-
   /* Các gói chọn được cho khóa k: khóa thuộc Trọn bộ đang có thì chỉ có gia hạn cả bộ; còn lại là Khóa lẻ 6 / 12 tháng và Trọn bộ của kỳ thi */
   const plansFor = (k) => { const it = A.account().items.find((x) => x.cid === k.id), inB = it && it.bundle, has = (P) => P.bundle && A.bundleQuote(P, k.exam).has;
     return (A.afiPlans ? A.afiPlans(k) : []).concat((A.APP_PLANS || []).map((p) => A.planFor(p, k.exam)).filter((p) => (inB ? !p.bundle && !p.mentorMonths : !has(p)))); };
-  /* Câu "không hoàn tiền" ở mọi đường mua (gia hạn, nâng cấp, giỏ nhiều khóa). swap: kèm chính sách đổi khóa (đơn có khóa mua mới) */
-  const noRefund = (swap) => { const T = A.UI_TEXT || {}, t = swap && T.swapNote ? T.swapNote : T.noRefund == null ? 'Học phí không hoàn lại.' : T.noRefund; return t ? `<p class="sh-note">${esc(t)}</p>` : ''; };
   const lineOf = (cid, plan) => A.orderCalc({ items: [{ cid, plan }] }).lines[0] || null;
-  /* Một dòng khóa trong giỏ / trong đơn nhiều khóa: tên, hạn, chọn gói, bỏ */
-  const cartRow = (it, pre, list) => {
-    const k = A.findCourse(it.cid), own = A.account().items.find((x) => x.cid === k.id), Ln = lineOf(k.id, it.plan) || {};
-    /* Khóa cùng kỳ thi với một Trọn bộ trong cùng đơn: đã nằm trong Trọn bộ, không tính tiền riêng */
-    const planOf = (id) => A.planOf(id, k.exam), inTb = !A.isBundle(planOf(it.plan)) && (list || []).some((o) => o !== it && A.isBundle(planOf(o.plan)) && (A.findCourse(o.cid) || {}).exam === k.exam);
-    return `<div class="co-item"><a class="co-it-n" href="${A.url.course(k.id)}">${A.levelBadge ? A.levelBadge(k) : ''}<span><b>${esc(A.courseName(k))}</b><small>${own && own.left > 0 ? (own.wait ? 'Gia hạn · hạn ' : 'Gia hạn · đang có đến ') + A.endTx(own) : own ? 'Đã hết hạn ' + A.fmtDate(own.end) + ' · mua lại' : esc(k.targetName) + ' · ' + k.sessions + ' bài học'}</small></span></a>
-      <div class="field co-it-p"><label for="${pre}-p-${k.id}" class="vh">Gói cho ${esc(A.courseName(k))}</label><select id="${pre}-p-${k.id}" data-${pre}plan="${k.id}">${plansFor(k).map((p) => `<option value="${p.id}" ${p.id === it.plan ? 'selected' : ''}>${esc(own && own.bundle ? 'Gia hạn Trọn bộ ' + p.months + ' tháng' : A.planName(p, k.exam))} · ${A.money(p.price)}</option>`).join('')}</select></div>
-      <b class="co-it-pr">${inTb ? `<small class="co-intb">${esc((A.UI_TEXT || {}).inBundle || 'Đã gồm trong Trọn bộ')}</small>` : `${Ln.full ? `<s class="co-was">${A.money(Ln.full)}</s>` : ''}${A.money(Ln.price || 0)}`}</b><button class="ib co-it-x" data-${pre}rm="${k.id}" aria-label="Bỏ ${esc(A.courseName(k))}" title="Bỏ khỏi ${pre === 'co' ? 'đơn' : 'giỏ'}">${icon.x(18)}</button></div>`;
-  };
 
-  /* Dòng nhỏ dưới tổng tiền nói vì sao giá giảm (giống popup đăng ký trên website): Early bird đếm ngược theo giây, mã giới thiệu giảm bao nhiêu */
-  const whyOff = (O) => {
-    const T = A.UI_TEXT || {}, E = O.lines.some((x) => x.early) && A.early(O.lockAt), out = [];
-    /* Đơn đã chốt giá mà Early bird vừa hết giờ: không đếm ngược nữa (đồng hồ hết giờ sẽ vẽ lại trang liên tục), ghi giá được giữ */
-    if (E && E.end <= Date.now()) out.push(esc(T.whyLocked || '{label} · giá đã giữ cho đơn này').replace('{label}', esc(E.label)));
-    else if (E) out.push(esc(T.whyEarly || '{label} · còn {con}').replace('{label}', esc(E.label)).replace('{con}', `<b data-upcd="${E.end}">${A.upLeft(E.end)}</b>`));
-    const CP = O.lines.find((x) => x.camp); if (CP) out.push(esc(CP.camp.name + ' · ' + A.campTo(CP.camp)));
-    if (O.promo) out.push(!O.promoOff && CP ? esc(A.uiTx('whyPromoCamp', { ma: O.promo.code })) : O.promoOff ? esc(T.whyPromo || 'Mã {ma} · giảm {tien}').replace('{ma}', esc(O.promo.code)).replace('{tien}', A.money(O.promoOff)) : esc(T.whyPromoNone || 'Mã {ma} · mã không giảm thêm').replace('{ma}', esc(O.promo.code)));
-    return out.length ? `<small class="co-why" role="note">${out.join('<br>')}</small>` : '';
-  };
-  /* Trang giỏ hàng */
-  A.views.cart = () => ({
-    title: 'Giỏ hàng', edit: () => '#/goi-app', crumb: [A.url.courses(), A.shopName()],
-    html() {
-      const L = A.cart.items(), OW = A.ordCard ? A.ordCard() : '';
-      /* Đơn vừa báo đã chuyển thì không mời thanh toán lại chính đơn đó: tránh chuyển tiền hai lần */
-      const D0 = !L.length && getDraft(), D = D0 && liveW().some((w) => w.said && w.snap && (w.snap.route === D0.route || JSON.stringify(w.snap.items) === JSON.stringify(D0.items))) ? null : D0;
-      if (D) { const O = A.orderCalc(Object.assign({ items: D.items }, draftAdd(D))); return OW + `<div class="card empty">${A.cam('think', 88)}<h2>${esc((A.UI_TEXT || {}).coDraftT || 'Bạn đang chọn dở một đơn')}</h2><p class="muted">${esc(O.lines.map((x) => x.name + (x.course && !x.name.includes(x.course) ? ' · ' + x.course : '')).join(' + '))} · ${A.money(O.total)}</p><div class="row" style="justify-content:center;gap:8px"><a class="btn b-r" href="${esc(D.route)}" data-codraft>${esc((A.UI_TEXT || {}).coDraftGo || 'Thanh toán tiếp')}</a><button type="button" class="btn b-o" data-codraftx>${esc((A.UI_TEXT || {}).coDraftX || 'Bỏ đơn này')}</button></div></div>`; }
-      if (!L.length) return OW + `<div class="card empty">${A.cam('think', 88)}<h2>${esc((A.UI_TEXT || {}).cartEmptyTitle || 'Giỏ hàng đang trống')}</h2><p class="muted">${esc((A.UI_TEXT || {}).cartEmptyText || 'Bạn bấm “Thêm vào giỏ” ở khóa muốn học. Chọn được nhiều khóa rồi thanh toán một lần.')}</p>${A.auth && A.auth.guest && A.url.goal ? `<div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap"><a class="btn b-r" href="${A.url.goal()}">${esc((A.UI_TEXT || {}).gNavFind || 'Tư vấn lộ trình')}</a><a class="btn b-o" href="#/khoa-hoc">${esc((A.UI_TEXT || {}).cartFee || 'Xem học phí')}</a></div>` : `<a class="btn b-r" href="${A.url.courses()}">Xem khóa học</a>`}</div>`;
-      const O = A.orderCalc({ items: L });
-      return OW + `<div class="co-grid"><section class="card pad stack co-main"><div><h2 style="font-size:18px">${L.length} khóa trong giỏ</h2><p class="muted" style="font-size:14px">Bạn chọn gói cho từng khóa. Mã giới thiệu nhập ở bước thanh toán và dùng cho cả đơn.</p></div>
-        <div class="co-items">${L.map((it) => cartRow(it, 'cart', L)).join('')}</div>${noRefund(true)}
-        <div class="row er-nav"><a class="btn b-o" href="${A.url.courses()}">Chọn thêm khóa</a><button class="btn b-r" data-cartgo>Thanh toán · ${A.money(O.total)}</button></div></section>
-        <aside class="card pad stack co-sum"><h2 style="font-size:18px">Tạm tính</h2><div class="co-lines">${O.lines.map((x) => `<div class="co-line"><div><b>${esc(x.course)}</b><small>${esc(x.name === x.course ? x.sub : x.name)}</small></div><span>${x.full ? `<s class="co-was">${A.money(x.full)}</s>` : ''}${A.money(x.price)}</span></div>`).join('')}</div><div class="co-tot"><div class="co-sumrow"><span>Tổng</span><b>${A.money(O.total)}</b></div>${whyOff(O)}</div></aside></div>`;
-    },
-    onClick(b) {
-      if (b.dataset.cartrm) { A.cart.remove(b.dataset.cartrm); return true; }
-      if (b.hasAttribute('data-codraftx')) { putDraft(null); return true; }
-      if (b.hasAttribute('data-codraft')) { const D = getDraft(); if (D) { A.checkout(Object.assign({ items: D.items }, draftAdd(D), { fromCart: !/\/thanh-toan\/[\w-]+$/.test(D.route) })); return; } }
-      if (b.hasAttribute('data-cartgo')) { A.checkout({ items: A.cart.items(), fromCart: true }); }
-    },
-    onChange(e) { const t = e.target; if (t.dataset.cartplan) { A.cart.setPlan(t.dataset.cartplan, t.value); return true; } }
-  });
-
-  A.views.checkout = (cid) => {
+  /* ---------- Phần vẽ: React ở next/man/mua/ (GioHang, ThanhToan, BienNhan) đọc qua A.mua ----------
+     donMua(mã khóa) là một đơn đang chọn: S là dữ liệu đơn (lưu ở sessionStorage 'itts-checkout'), mỗi việc bấm là một hàm; hàm trả true thì màn vẽ lại. */
+  const donMua = (cid) => {
     applyOwned();
     const c = cid ? A.findCourse(cid) : null;
     if (cid && !c) return null;
@@ -313,7 +255,7 @@
     if (saved && (saved.route !== A.url.checkout(cid) || (saved.who && saved.who !== ((A.auth && A.auth.who) || '')))) saved = null; /* đơn dở của người đăng nhập trước trên cùng tab thì bỏ; đơn của khách thì giữ để thanh toán sau khi đăng nhập */
     const st = store.get(), buyer0 = st.buyer || {}, pf = st.profile;
     const D0 = !saved && getDraft(); if (D0 && D0.route === A.url.checkout(cid)) saved = Object.assign({ items: D0.items, route: D0.route }, draftAdd(D0));
-    const S = Object.assign({ items: c ? [{ cid: c.id, plan: ((A.afiPlans && A.afiPlans(c)[0]) || {}).id || P0(c.id) }] : [], mentor: '', qty: 1, grade: false, mods: [], promo: '', pay: 'bank', step: 0 }, saved || {});
+    const S = Object.assign({ items: c ? [{ cid: trongGoi(c), plan: ((A.afiPlans && A.afiPlans(c)[0]) || {}).id || P0(c.id) }] : [], mentor: '', qty: 1, grade: false, mods: [], promo: '', pay: 'bank', step: 0 }, saved || {});
     if (!PAY().some((p) => p.id === S.pay)) S.pay = PAY()[0].id; /* cách thanh toán vừa bị tắt trong admin */
     S.items = (S.items || []).filter((x) => A.findCourse(x.cid)).map((x) => ({ cid: x.cid, plan: (A.APP_PLANS || []).some((p) => p.id === x.plan) || A.planOf(x.plan, A.findCourse(x.cid).exam) ? x.plan : P0(x.cid) }));
     if (S.step > 2) S.step = 0;
@@ -327,8 +269,7 @@
     S.who = (A.auth && A.auth.who) || '';
     if (S.editBuyer == null) S.editBuyer = !okB(S.buyer);
 
-    const showMods = (S.mods || []).length > 0;
-    let errs = {}, promoMsg = '', promoBad = false, promoIn = S.promo || '', tick = 0, busy = false;
+    let errs = {}, promoMsg = '', promoBad = false, promoIn = S.promo || '', busy = false, hien = '';
     const isOff = () => !!S.tok && waits().some((w) => w.oid === S.oid && w.off);
     const livePay = () => A.payLive(S.pay);
     /* Đang bán thật mà chưa đủ chỗ nhận tiền: không mở khóa giả, mời khách nhắn tư vấn viên kèm đúng đơn đang chọn */
@@ -342,86 +283,7 @@
     const acc = A.account(), item = c && acc.items.find((x) => x.cid === c.id);
     const mode = c ? (item ? 'renew' : 'buy') : S.fromCart ? 'cart' : 'extra';
 
-    const summary = (O) => `<aside class="card pad stack co-sum co-sum-co" aria-label="Tóm tắt đơn hàng"><h2 style="font-size:18px">Đơn hàng</h2>
-      ${O.lines.length ? `<div class="co-lines">${O.lines.map((x) => `<div class="co-line"><div><b>${esc(x.name)}</b><small>${esc(x.sub || '')}${x.end ? ` · ${x.wait ? 'hạn' : x.renew || x.ext || x.extD ? 'hạn mới' : 'học tới'} ${A.endTx(x)}` : ''}</small></div><span>${x.full ? `<s class="co-was">${A.money(x.full)}</s>` : ''}${A.money(x.price)}</span></div>`).join('')}</div>` : '<p class="muted" style="font-size:14px">Chưa chọn gói nào.</p>'}
-      <div class="co-tot">${O.modOff ? `<div><span>${esc(O.modOffLabel)}</span><span>−${A.money(O.modOff)}</span></div>` : ''}${O.promo && O.promoOff ? `<div class="co-promo-ok"><span>Mã ${esc(O.promo.code)}${O.promo.name ? ' · ' + esc(O.promo.name) : ''}</span><span>−${A.money(O.promoOff)}</span></div>` : ''}
-        <div class="co-sumrow"><span>Tổng thanh toán</span><b>${A.money(O.total)}</b></div>${whyOff(O)}</div>
-      </aside>`;
-
-    const stepPick = (O) => {
-      let h = '';
-      const its = S.items;
-      if (its.length === 1) {
-        const k = A.findCourse(its[0].cid), it0 = acc.items.find((x) => x.cid === k.id), inB = it0 && it0.bundle, unit = inB ? A.units().find((u) => A.packSame(u.bundle, it0.bundle)) : it0;
-        const PL = plansFor(k); if (!/^mo:\d+$/.test(its[0].plan) && !PL.some((p) => p.id === its[0].plan) && PL[0]) its[0].plan = PL[0].id;
-        const row = (p) => { const Ln = lineOf(k.id, p.id); if (!Ln) return ''; if (p.afi) return opt('co-plan', { id: p.id, name: p.name, sub: esc(p.sub), price: `<s class="co-was">${A.money(Ln.full)}</s>${A.money(Ln.price)}` }, true); return opt('co-plan', { id: p.id, name: inB ? 'Gia hạn ' + p.months + ' tháng' : it0 && !p.bundle ? 'Gia hạn ' + p.months + ' tháng' : p.bundle && Ln.upgrade ? 'Nâng lên ' + Ln.name : Ln.name, sub: p.bundle ? (Ln.upgrade ? Ln.sub : A.priceSub(p, k.exam)) : inB ? 'Cộng cho cả ' + unit.title : A.priceSub(p, k.exam), price: Ln.full ? `<s class="co-was">${A.money(Ln.full)}</s>${A.money(Ln.price)}` : Ln.price, best: p.best }, its[0].plan === p.id); };
-        const one = PL.filter((p) => !p.bundle), all = PL.filter((p) => p.bundle), sw = (A.UI_TEXT || {}).swapNote;
-        /* Đang chọn Trọn bộ (vd. bấm từ thẻ nâng cấp): nhóm Cả lộ trình lên trước để gói đã chọn nằm ngay màn đầu, tiêu đề nói đúng việc nâng cấp */
-        const tbFirst = all.some((p) => p.id === its[0].plan), upTb = tbFirst && A.bundleQuote(all.find((p) => p.id === its[0].plan), k.exam).from.length > 0;
-        /* Vào từ suất tài trợ thành viên: chỉ hiện mức tài trợ, gói khác thu gọn */
-        if (/^afi:/.test(its[0].plan)) { const mo = A.monthsOn && A.monthsOn() && A.url.goal, P1 = A.planOf(its[0].plan, k.exam) || {}; h += `<section class="stack"><h2 style="font-size:18px">${esc(P1.bundle ? A.afi.tx('ltName', { kythi: k.exam }) : A.courseName(k))}</h2><div class="sh-list">${PL.filter((p) => p.afi).map(row).join('')}</div>${mo ? `<a class="btn b-link" href="${A.url.goal(k.exam)}">Xem gói khác</a>` : `<details class="co-more"><summary>Xem gói khác</summary><div class="sh-list" style="margin-top:10px">${PL.filter((p) => !p.afi).map(row).join('')}</div></details>`}${noRefund()}</section>`; }
-        /* Bán theo tháng: chỉ các mốc tháng của cả lộ trình (GOAL.mMarks, cộng số tháng đang chọn từ trang chọn lộ trình) */
-        else if (/^mo:/.test(its[0].plan)) { const G = A.GOAL || {}, cur = +its[0].plan.slice(3);
-          const IT = acc.items.filter((x) => A.packSame((A.findCourse(x.cid) || {}).exam, k.exam)), far = IT.slice().sort((x, y) => (+y.end || 0) - (+x.end || 0))[0];
-          const mrow = (m) => { const id = 'mo:' + m, Ln = lineOf(k.id, id); if (!Ln) return ''; const P = A.monthPlan(m, k.exam); return opt('co-plan', { id, name: (far && far.left > 0 ? 'Gia hạn ' : 'Học ') + m + ' tháng', sub: A.packTitle(k.exam), price: Ln.full ? `<s class="co-was">${A.money(Ln.full)}</s>${A.money(Ln.price)}` : Ln.price }, its[0].plan === id); };
-          /* Số tháng: thanh trượt 1..mMax dùng chung (A.glSlider) như trang chọn lộ trình và hộp Mua thêm (anh 22/12/2026) */
-          const MX = A.goalMonthMax ? A.goalMonthMax(G) : 12, Lc = lineOf(k.id, its[0].plan) || {}, U = A.UI_TEXT || {};
-          const moSl = A.glSlider ? (() => { A.glFmt.cos = (m) => m + ' tháng · ' + A.money((lineOf(k.id, 'mo:' + m) || A.monthPlan(m, k.exam)).price); const ST = Array.from({ length: MX }, (x, i) => i + 1);
-            return `<div class="sh-mo">${A.glSlider('cos', ST, cur, A.glFmt.cos, 'Số tháng', A.moMarks(ST), null)}<p class="sh-mo-i">${Lc.early ? `<span class="tag t-red">${esc(A.early().label)} −${A.early().moPct}%</span>` : ''}</p><p class="sh-mo-fit">${esc(A.moFit(cur, A.moNeed(k.exam))) || A.moTierH(k.exam)}</p>${A.campLine(cur, k.exam, (m) => (lineOf(k.id, 'mo:' + m) || A.monthPlan(m, k.exam)).price, 'cos', '', false, (A.moNeed(k.exam) || {}).gm)}</div>`; })() : `<div class="sh-list">${String((A.GOAL || {}).mMarks || '1, 3, 6, 12').split(',').map((x) => Math.round(+x)).filter((m) => m >= 1).map(mrow).join('')}</div>`;
-          h += `<section class="stack"><div><h2 style="font-size:18px">${esc(A.packTitle(k.exam))}</h2><p class="muted" style="font-size:14px">${esc(A.packNote(k.exam))}${far ? ' ' : ''}${far ? (far.left > 0 ? `Đang có đến ${A.fmtDate(far.end)}, số tháng bạn mua được cộng thêm sau ngày này.` : `Đã hết hạn từ ${A.fmtDate(far.end)}, gói mới tính từ hôm nay.`) : A.openNote(k.exam) ? ' ' + esc(A.openNote(k.exam)) : ''}</p></div>${moSl}${A.url.goal && A.canUp(k.exam) && A.moFit(cur, A.moNeed(k.exam)) /* chưa tư vấn thì câu dưới thanh trượt đã có lối này */ ? `<p class="sh-note">${esc((A.UI_TEXT || {}).shopGoalUp || 'Bạn muốn học lên mức cao hơn?')} <a href="${A.url.goal(k.exam)}">${esc(A.auth && A.auth.guest ? (A.UI_TEXT || {}).gNavFind || 'Tư vấn lộ trình' : (A.UI_TEXT || {}).shopGoalLink || 'Tư vấn đạt mục tiêu')}</a></p>` : ''}${noRefund()}</section>`; }
-        else h += `<section class="stack"><div><h2 style="font-size:18px">${inB ? 'Gia hạn ' + esc(unit.title) : upTb ? 'Nâng lên Trọn bộ ' + esc(k.exam) : (it0 ? 'Gia hạn ' : '') + esc(A.courseName(k)) + (!it0 && all.length ? ' hoặc Trọn bộ ' + esc(k.exam) : '')}</h2><p class="muted" style="font-size:14px">${upTb ? 'Bạn đã có ' + esc(A.bundleQuote(all.find((p) => p.id === its[0].plan), k.exam).from.map((x) => x.short).join(', ')) + '. Nếu lên Trọn bộ, bạn học được cả lộ trình với cùng một thời hạn.' : unit ? (unit.wait ? `Hạn ${A.endTx(unit)}, gói mới cộng thêm vào thời hạn đang có.` : unit.left > 0 ? `Đang có đến ${A.fmtDate(unit.end)}, gói mới được cộng thêm sau ngày này.` : `Đã hết hạn từ ${A.fmtDate(unit.end)}, gói mới tính từ hôm nay.`) : `${esc(k.targetName)} · ${k.sessions} bài · ${A.termNote(k.exam)}`}</p></div>
-          ${(() => { const g1 = `${all.length ? `<div class="eyebrow co-q">${inB ? '' : upTb ? 'Hoặc chỉ mua ' + esc(A.courseName(k)) : 'Chỉ khóa này'}</div>` : ''}<div class="sh-list">${one.map(row).join('')}</div>`,
-            g2 = all.length ? `<div class="eyebrow co-q">Cả lộ trình ${esc(k.exam)} · ${A.pathOf(k.exam).length} khóa</div>${A.bundleInc(k.exam, all[0])}<div class="sh-list">${all.map(row).join('')}</div>` : '';
-            return tbFirst ? g2 + g1 : g1 + g2; })()}
-          ${!it0 && sw !== '' ? `<p class="sh-note">${esc(sw || 'Học phí không hoàn lại.')}</p>` : noRefund()}</section>`;
-      } else if (its.length > 1) {
-        h += `<section class="stack"><div><h2 style="font-size:18px">${its.length} khóa học</h2><p class="muted" style="font-size:14px">Chọn gói cho từng khóa. ${its.some((x) => A.termByOpen((A.findCourse(x.cid) || {}).exam)) ? 'Mỗi khóa có thời hạn riêng, tính từ ngày mua. Khóa đang mở dần thì tính từ ngày mở đủ bài.' : 'Mỗi khóa có thời hạn riêng, tính từ ngày mua.'}</p></div>
-          <div class="co-items">${its.map((it) => cartRow(it, 'co', its)).join('')}</div>${noRefund(true)}</section>`;
-      }
-      const combo = O.lines.some((x) => x.mentorMonths);
-      /* Mentor theo ngày, tuần, tháng: cùng thanh chọn, thanh trượt với hộp Mua thêm (ban.js). S.mmode: cách đang xem, S.mqn: số lượng đã kéo ở từng cách */
-      const mid = A.mentorId(S.mentor, S.qty), MODE = A.mentorModes().map((m) => m[0]), mk = MODE.includes(S.mmode) ? S.mmode : A.mentorMode(mid) || MODE[0], mCur = mk && (A.mentorMode(mid) === mk ? A.mentorPk(mid) : A.mentorPk(A.mentorIdOf(mk, (S.mqn || {})[mk] || 1)));
-      /* Vào từ hộp Mua thêm với gói Mentor đã chọn: chỉ hiện gói đó, muốn đổi thì mở danh sách */
-      if (S.gon && O.lines.length && !S.items.length && !(S.mods || []).length && (S.mentor || S.grade)) return h + `<section class="stack co-gon"><div class="row"><div><h2 style="font-size:18px">${esc(O.lines.map((x) => x.name).join(', '))}</h2><p class="muted" style="font-size:14px">${esc(O.lines.map((x) => x.sub || '').filter(Boolean).join(' · '))}</p></div><b>${A.money(O.total)}</b></div><p><button type="button" class="btn btn-sm b-o" data-gonx>${esc(A.uiTx('coGonDoi'))}</button></p></section>`;
-      const mSel = mCur && A.mentorMode(mid) === mk && !(combo && mk !== 'day') ? mCur.id : '', mOth = mid && A.mentorMode(mid) && A.mentorMode(mid) !== mk && !combo;
-      const G = S.grade || S.items.length || A.comboFit() ? (A.MENTOR || []).find((m) => m.id === 'combo') : null; /* chỉ học TOEIC thì không mời gói chấm Viết, Nói */
-      const more = !S.items.length || !!S.mentor || !!S.grade;
-      h += `<details class="co-more"${more ? ' open' : ''}><summary>${S.items.length ? 'Thêm Mentor hoặc chấm bài' : 'Mentor và chấm bài'} <small>${S.items.length ? 'không bắt buộc' : ''}</small></summary><div class="stack" style="margin-top:10px"><p class="muted" style="font-size:14px">Mentor trả lời câu hỏi, chữa bài Viết và Nói cho bạn. ${esc(A.uiTx('coMentTurn', { n: +(A.MENTOR_ROOM || {}).turnMins || 5 }))}${A.addonTipBtn ? ' ' + A.addonTipBtn('') : ''}</p>
-        ${A.mentorSeg(mk, 'data-commode', '', mid ? A.mentorMode(mid) : '')}<div class="sh-list">${opt('co-mentor', { id: '', name: 'Không thêm Mentor', price: null }, !mSel && !mOth, 'radio')}${mCur ? opt('co-mentor', { id: mCur.id, tam: mCur.tam, name: mCur.name, sub: combo && mk !== 'day' ? 'Đã có Mentor trong gói Trọn bộ + Mentor' : mCur.sub, price: mCur.price, dis: combo && mk !== 'day' }, mSel === mCur.id, 'radio') + (combo && mk !== 'day' ? '' : A.mentorSlider(mk, mCur.n, 'coq')) : ''}</div>
-        ${G ? `<div class="sh-list">${opt('co-grade', { id: 'combo', name: G.name, sub: G.sub, price: G.price }, !!S.grade, 'checkbox')}</div>` : ''}</div></details>`;
-      if (showMods) h += `<section class="stack"><div><h2 style="font-size:18px">Module</h2><p class="muted" style="font-size:14px">${A.giftMods() ? `Bạn có ${A.giftMods()} module quà tặng: module đầu tiên giá 0đ. ` : ''}Khi mua từ 2 module, bạn được giảm ${Math.round((A.MODULE_OFF || 0) * 100)}% tổng.${A.appActive() ? '' : ' ' + esc((A.UI_TEXT || {}).coModWith || 'Bạn cần có khóa học còn hạn để dùng module, nên module được mua cùng khóa ở trên.')}</p></div><div class="sh-list">${Object.values(A.MODULES).map((m) => A.modTipRow(m.id, opt('co-mod', { id: m.id, name: m.name, sub: A.modOwned(m.id) ? 'Bạn đã sở hữu' : A.modSub(m), price: A.modOwned(m.id) ? 'Đã có' : m.price, dis: A.modOwned(m.id) }, S.mods.includes(m.id), 'checkbox'))).join('')}</div>${A.modRuleBox()}</section>`;
-      return h + (errs.cart ? `<p class="er-err">${esc(errs.cart)}</p>` : '');
-    };
-
-    const field = (k, label, attrs, hint) => `<div class="field${errs[k] ? ' er-bad' : ''}"><label for="co-${k}">${label}</label><input id="co-${k}" data-buyer="${k}" value="${esc(S.buyer[k] || '')}" ${attrs || ''}>${errs[k] ? `<small class="er-err">${esc(errs[k])}</small>` : hint ? `<small class="muted">${hint}</small>` : ''}</div>`;
-    const codeBox = (O) => `<section class="co-code"><label for="co-promo">${esc((A.UI_TEXT || {}).coCode || 'Mã giới thiệu hoặc mã kích hoạt')}</label><div class="row" style="gap:8px;flex-wrap:nowrap"><input id="co-promo" data-co="promoIn" value="${esc(promoIn)}" placeholder="Nhập mã nếu có" autocomplete="off" autocapitalize="characters" maxlength="30"><button class="btn btn-sm b-o" data-promo>${O.promo ? 'Đổi mã' : 'Áp dụng'}</button></div>${promoMsg ? `<small class="${O.promo && !promoBad ? 'co-ok' : 'er-err'}"${promoBad ? ' role="alert"' : ''}>${esc(promoMsg)}</small>` : ''}${O.promo ? '<button class="btn b-link" data-promo-x>Bỏ mã</button>' : ''}</section>`;
-    const stepBuyer = (O) => `<section class="stack co-sec"><div><h2 style="font-size:18px">Người mua</h2>${S.editBuyer ? '<p class="muted" style="font-size:14px">Trung tâm dùng thông tin này để nhận ra đơn và liên hệ khi cần.</p>' : ''}</div>
-        ${S.editBuyer ? `<div class="form">${field('name', 'Họ và tên', 'autocomplete="name" maxlength="60"')}${field('phone', 'Số điện thoại', 'type="tel" inputmode="tel" maxlength="11" autocomplete="tel"')}${field('email', 'Email (không bắt buộc)', 'type="email" autocomplete="email" maxlength="80"')}</div>
-          ${A.auth && A.auth.guest ? '' : `<p class="er-priv">${icon.user(13)} Khi bạn sửa ở đây, thông tin trong Hồ sơ cũng đổi theo.</p>`}`
-        : `<div class="co-acct"><span class="avatar" aria-hidden="true">${esc(S.buyer.name.trim().split(/\s+/).pop().charAt(0).toUpperCase())}</span><div><small>Mua bằng tài khoản</small><b>${esc(S.buyer.name)}</b><span>${esc([S.buyer.phone, S.buyer.email].filter(Boolean).join(' · '))}</span></div><button class="btn btn-sm b-o" data-editbuyer>${icon.pen(16)} Sửa</button></div>`}</section>
-      ${codeBox(O)}
-      ${askPay(O) ? '' : O.total > 0 ? `<section class="stack co-sec"><div><h2 style="font-size:18px">Thanh toán bằng</h2></div><div class="co-paygrid" style="--n:${((n) => n <= 3 ? n : n === 4 ? 2 : 3)(PAY().length)}" role="radiogroup" aria-label="Phương thức thanh toán">${PAY().map((p) => `<label class="sh-opt co-pm${S.pay === p.id ? ' on' : ''}"><input type="radio" name="co-pay" value="${p.id}" ${S.pay === p.id ? 'checked' : ''}><span class="co-pic" aria-hidden="true">${icon[p.ic](18)}</span><span class="sh-tx"><b>${esc(p.short)}</b></span></label>`).join('')}</div><p class="sh-note">${esc((PAY().find((p) => p.id === S.pay) || PAY()[0]).sub)}</p></section>`
-        : O.promo ? '' : `<div class="mup-ok">${icon.check(16)}<span>Đơn của bạn là <b>0đ</b>, không cần thanh toán.</span></div>`}`;
-
     if (S.step === 2 && !S.tok && A.selling()) { S.step = 0; delete S.oid; delete S.lockAt; } /* đơn mô phỏng dở từ trước khi bán thật */
-    /* Đã báo chuyển khoản: việc đã xong phía học viên, nói ngay đầu trang */
-    const saidBox = () => { const d = new Date(+S.said || Date.now()), p = (n) => String(n).padStart(2, '0'); return `<div class="mup-ok co-wait co-said" role="status">${icon.check(20)}<span><b>${esc(A.uiTx('ordSaidAt', { gio: p(d.getHours()) + ':' + p(d.getMinutes()), ngay: p(d.getDate()) + '/' + p(d.getMonth() + 1) }))}</b> ${esc(A.uiTx('coSaid') + ' ' + A.ordWhen())}</span></div>${A.zaloNo && A.zaloNo() ? `<p style="margin:0"><button type="button" class="btn btn-sm b-o" data-ordzalo="${esc(S.oid)}">${icon.zalo(16)} ${esc((A.UI_TEXT || {}).ordWaitZalo || 'Nhắn Zalo kèm mã đơn')}</button></p>` : ''}`; };
-    const stepPay = (O) => {
-      const P = PAY().find((p) => p.id === S.pay) || PAY()[0], ref = REF(S.oid), BK = A.payInfo(), live = !!S.tok;
-      if (isOff()) return `<div class="exp-note warn" role="alert"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>${esc(A.uiTx(((w) => +w.got > 0 || +w.back > 0)(waits().find((w) => w.oid === S.oid) || {}) ? 'ordOffK' : 'ordOff', { ma: S.oid }))}${esc(A.ordOffMore(waits().find((w) => w.oid === S.oid) || {}))}</p></div>`;
-      const row = (k, v, copy) => `<div class="co-kv-r"><span>${k}</span><b>${v}</b>${copy ? `<button class="btn btn-sm b-o" data-copy="${esc(copy)}" aria-label="Chép ${k}">${icon.copy(14)} Chép</button>` : ''}</div>`;
-      const how = S.pay === 'bank' ? `<span class="co-how-d">Bạn mở app ngân hàng và chọn Quét QR. Số tiền và nội dung chuyển khoản đã được điền sẵn. Bạn giữ nguyên nội dung để trung tâm nhận ra đơn nhé.</span><span class="co-how-m">${esc(A.uiTx('coHowM'))}</span>`
-        : S.pay === 'vnpay' ? 'Khi có cổng thật, bạn được chuyển sang trang VNPay để quét QR hoặc nhập thẻ. App không bao giờ hỏi số thẻ.'
-          : `Mở ứng dụng ${esc(P.name.replace('Ví ', ''))}, chọn Quét mã và xác nhận thanh toán.`;
-      return `<section class="stack"><div><h2 style="font-size:18px">${esc(P.name)}</h2><p class="muted" style="font-size:14px">${how}</p></div>
-        ${due(O) < O.total && needMore(O) ? `<div class="exp-note warn" role="status"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>${esc(A.uiTx('ordLackS', { co: A.money(got()), tien: A.money(due(O)) }))}</p></div>` : ''}
-        ${live && S.said && !needMore(O) ? saidBox() : ''}<div class="co-pay"><figure class="co-qr">${live ? `<img src="${esc(qrUrl(due(O), ref))}" width="220" height="220" alt="Mã QR chuyển khoản ${esc(A.money(due(O)))}, nội dung ${esc(ref)}">` : fakeQR(S.oid + S.pay + O.total)}<figcaption>${live ? 'Quét bằng app ngân hàng bất kỳ' : 'QR minh họa · không quét được'}</figcaption>${live ? `<button type="button" class="btn btn-sm b-o co-qrsave" data-qrsave="${esc(qrUrl(due(O), ref))}" data-qrname="QR-${esc(S.oid)}.png">${icon.image(14)} ${esc((A.UI_TEXT || {}).coQrSave || 'Lưu ảnh QR')}</button>` : ''}</figure>
-          <div class="co-kv">${row(due(O) < O.total ? esc(A.uiTx('ordLackK')) : 'Số tiền', A.money(due(O)), String(due(O)))}${S.pay === 'bank' ? (String(BK.accountNo || '').trim() ? row('Ngân hàng', esc(BK.bankName || '')) + row('Số tài khoản', esc(BK.accountNo), String(BK.accountNo).replace(/\s+/g, '')) + row('Chủ tài khoản', esc(BK.accountName || '')) : `<p class="sh-note">Trung tâm đang cập nhật số tài khoản nhận tiền.${A.contact().hotline ? ` Gọi hotline <a href="tel:${esc(String(A.contact().hotline).replace(/[^\d+]/g, ''))}">${esc(A.contact().hotline)}</a> để được hướng dẫn chuyển khoản.` : ''}</p>`) : ''}${row(S.pay === 'bank' ? 'Nội dung chuyển khoản' : 'Mã đơn', ref, ref)}
-            ${live ? '' : `<p class="co-hold">${icon.clock(14)} Đơn được giữ trong <b id="co-left">${A.fmt(Math.max(0, HOLD() - Math.round((Date.now() - S.oAt) / 1000)))}</b></p>`}</div></div>
-        ${live ? (S.said ? '' : `<div class="mup-ok co-wait"><span class="co-spin" aria-hidden="true"></span><span>${esc(A.uiTx('coWait') + ' ' + A.ordWhen())}</span></div>`)
-          : busy ? `<div class="mup-ok co-busy"><span class="co-spin" aria-hidden="true"></span><span>Đang xác nhận thanh toán…</span></div>` : ''}
-        ${live ? '' : '<p class="sh-note">Ở bản thật, bạn chuyển khoản qua QR và đơn tự hoàn tất khi trung tâm xác nhận đã nhận tiền. Ở bản demo, bạn bấm nút bên dưới để giả lập đã nhận tiền.</p>'}</section>`;
-    };
 
     const validate = (O) => {
       errs = {};
@@ -445,7 +307,7 @@
       if (dup) { putWaits(waits().filter((w) => w.oid !== S.oid)); try { sessionStorage.removeItem(KEY); } catch (e) { /* bỏ qua */ } applyOwned(); A.loc.hash = A.url.order(dup.id); return; }
       const O = A.orderCalc(S), st = store.get(), now = d0(Date.now()), at = Date.now();
       /* Đơn chuyển khoản: chỉ mở quyền lợi khi số tiền máy chủ ghi nhận (nhân viên đã đối chiếu) đủ cho đơn trên máy; thiếu (đơn trên máy bị sửa, giá đã tăng) thì giữ đơn chờ, nhờ liên hệ */
-      if (S.autoFinish && S.paidTotal != null && O.total > +S.paidTotal) { busy = false; delete S.autoFinish; keep(); putWaits(waits().filter((w) => w.oid !== S.oid)); A.toast(String((A.UI_TEXT || {}).coPaidLess || 'Đơn {ma} đã được xác nhận, nhưng số tiền không khớp với đơn trên máy này. Bạn liên hệ trung tâm và gửi kèm mã đơn để được mở khóa.').replace('{ma}', S.oid || ''), { type: 'warn' }); return; }
+      if (S.autoFinish && S.paidTotal != null && O.total > +S.paidTotal) { busy = false; delete S.autoFinish; keep(); putWaits(waits().filter((w) => w.oid !== S.oid)); A.toast(String((A.UI_TEXT || {}).coPaidLess || 'Đơn {ma} đã được xác nhận, nhưng số tiền không khớp với đơn trên máy này. Bạn liên hệ trung tâm và gửi kèm mã đơn để được mở khóa.').replace('{ma}', S.oid || ''), { type: 'warn' }); A.rerenderView(); return; }
       A.account(); A.mentor();
       const starts = O.lines.filter((x) => x.k === 'app' && x.bundle && !x.renew).map((x) => [x.bundle, A.startFrom ? (A.startFast && A.startFast(x.bundle)) || A.startFrom(x.bundle) : '']);
       const ends = [];
@@ -501,123 +363,87 @@
     const finishOne = () => { if (navigator.locks && S.oid) navigator.locks.request('itts-don-' + S.oid, () => finish()).catch(() => { busy = false; }); else finish(); };
     /* Hết thời gian giữ đơn: bỏ giá đã chốt, quay về bước chọn gói (giá tính lại theo giờ hiện tại), không cho xác nhận đơn cũ */
     const holdLeft = () => Math.max(0, HOLD() - Math.round((Date.now() - (S.oAt || 0)) / 1000));
-    const expire = () => { clearInterval(tick); busy = false; S.step = 0; delete S.lockAt; delete S.oid; keep(); errs = { hold: (A.UI_TEXT || {}).holdExpired || 'Đơn đã hết thời gian giữ nên giá vừa được tính lại. Bạn kiểm tra rồi bấm Thanh toán để tạo đơn mới nhé.' }; };
+    const expire = () => { busy = false; S.step = 0; delete S.lockAt; delete S.oid; keep(); errs = { hold: (A.UI_TEXT || {}).holdExpired || 'Đơn đã hết thời gian giữ nên giá vừa được tính lại. Bạn kiểm tra rồi bấm Thanh toán để tạo đơn mới nhé.' }; };
     if (S.step === 2 && !S.tok && holdLeft() <= 0) expire(); /* đơn đã gửi máy chủ (S.tok) không hết hạn giữ: mở lại từ thẻ Đơn đang chờ vẫn thấy mã QR */
-    const startTick = () => { clearInterval(tick); tick = setInterval(() => { const el = document.getElementById('co-left'); if (!el) return; const s = holdLeft(); el.textContent = A.fmt(s); if (s <= 0 && !busy && !S.tok) { expire(); scrollTo(0, 0); A.rerenderView(); A.toast(errs.hold); } }, 1000); };
-
-    return {
-      title: mode === 'renew' ? 'Gia hạn khóa học' : 'Thanh toán', edit: () => (S.step >= 2 ? '#/thanh-toan' : '#/goi-app'), crumb: c && A.isBundle(A.planOf((S.items[0] || {}).plan, c.exam)) ? [A.url.courses(), A.shopName()] : c ? [A.url.course(c.id), A.courseName(c)] : S.fromCart ? [A.url.cart(), 'Giỏ hàng'] : [A.url.courses(), A.shopName()],
-      path: () => A.url.checkout(cid),
-      mount() { document.body.classList.add('co-page'); if (S.step === 2) startTick();
-        /* Vòng chấm 2: khách bấm "Đăng nhập và thanh toán", tạo tài khoản xong trang tải lại đúng đơn: đi tiếp luôn tới bước thanh toán, không bắt bấm lần nữa (hiệu lực 15 phút) */
-        let go = 0; try { go = +sessionStorage.getItem('itts-co-go') || 0; if (go && !(A.auth && A.auth.guest)) sessionStorage.removeItem('itts-co-go'); } catch (e) { /* bỏ qua */ }
-        if (go && Date.now() - go < 9e5 && S.step === 0 && !(A.auth && A.auth.guest)) setTimeout(() => { const n = document.querySelector('.co-bar [data-nav="1"]'); if (n && !n.disabled) n.click(); }, 350); },
-      unmount() { clearInterval(tick); document.body.classList.remove('co-page'); },
-      html() {
-        const O = A.orderCalc(S);
-        if (S.step === 0 && !c && !O.lines.length && (!saved || S.fromCart)) {
-          return `<div class="card empty">${A.cam('think', 88)}<h2>Chưa có gì để thanh toán</h2><p class="muted">Bạn chọn lộ trình theo mục tiêu, hoặc bấm Mua thêm để chọn Mentor và Module.</p><div class="row" style="justify-content:center;gap:10px"><a class="btn b-r" href="${A.url.courses()}">Xem khóa học</a><button class="btn b-o" data-renew>Mua thêm</button></div></div>`;
+    const tien = (b) => {
+      const O = A.orderCalc(S);
+      /* Khách (chưa đăng nhập): thanh toán phải đăng nhập hoặc tạo tài khoản; xong trang tải lại đúng đơn này (anh 18/12/2026) */
+      if (A.auth && A.auth.guest) { try { sessionStorage.setItem('itts-co-go', String(Date.now())); } catch (e) { /* bỏ qua */ } A.loginDlg('buy'); return; }
+      if (!validate(O)) { A.toast(errs.cart || 'Bạn kiểm tra lại thông tin người mua nhé'); if (!errs.cart) setTimeout(() => { const f = document.querySelector('.co-main .er-bad input'); if (f) f.focus(); }, 0); return true; }
+      if (S.step === 0) {
+        /* Ưu đãi vừa bắt đầu hoặc vừa hết khi trang đang mở: báo số mới, không đổi giá lặng lẽ */
+        { if (hien !== A.money(due(O))) { A.toast(A.uiTx('coPriceNew', { gia: A.money(due(O)) }), { type: 'warn' }); return true; } }
+        if (O.total <= 0) { finish(); return; }
+        if (askPay(O)) { const names = O.lines.map((x) => A.lowF(x.name) + (x.course && !x.name.includes(x.course) ? ' ' + x.course : '')).join(', '); A.zaloGo('đặt mua ' + names, [A.uiTx('zoSum', { tien: A.money(O.total) }), accTx(S.buyer.name, S.buyer.phone)], 'app', { ask: A.uiTx('zoBuy', { goi: names }), end: A.uiTx('zoBuyEnd') }); return; }
+        S.oid = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join(''); /* mã đơn ngẫu nhiên 8 ký tự, bỏ chữ dễ nhầm (0/O, 1/I) */ S.oAt = S.lockAt = Date.now(); S.step = 2; delete S.tok; delete S.said;
+        if (livePay()) {
+          /* Chuyển khoản thật: gửi đơn về máy chủ trước, lỗi mạng thì ở lại bước chọn */
+          const tk = Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => ('0' + x.toString(16)).slice(-2)).join(''), B = S.buyer;
+          busy = true; A.rerenderView();
+          ordSend('new', { id: S.oid, tok: tk, total: O.total, ref: REF(S.oid), name: B.name.trim(), phone: B.phone.replace(/\s/g, ''), email: B.email.trim(), what: O.lines.map((x) => x.name).join(' + ').slice(0, 380) }).then((r) => {
+            busy = false;
+            if (!r.ok) { S.step = 0; delete S.lockAt; keep(); A.toast(r.error === 'many' ? 'Bạn đang có nhiều đơn chờ xác nhận. Bạn liên hệ trung tâm để được hỗ trợ nhé.' : 'Chưa gửi được đơn. Bạn kiểm tra mạng rồi thử lại nhé.', { type: 'warn' }); A.rerenderView(); return; }
+            /* Đổi đơn: đơn trước không còn chờ tiền (nhân viên thấy Đã hủy, mở lại được nếu học viên lỡ chuyển vào đơn đó) */
+            const old = S.old; delete S.old; if (old) { ordSend('drop', old); putWaits(waits().map((w) => (w.oid === old.id ? Object.assign(w, { off: Date.now() }) : w))); }
+            S.tok = tk; S.fx = JSON.parse(JSON.stringify(Object.assign({}, O, { promo: O.promo ? { code: O.promo.code } : null }))); keep(); putWaits(waits().filter((w) => w.oid !== S.oid).concat({ oid: S.oid, tok: tk, at: Date.now(), tot: O.total, cids: O.lines.every((x) => x.cid && !x.renew && !(A.findCourse(x.cid) || {}).owned) ? O.lines.map((x) => x.cid) : [], /* chỉ khi mọi gói chưa mở lúc đặt: sau này thấy đã mở là đơn thừa */ what: O.lines.map((x) => x.name).join(' + ').slice(0, 120), snap: Object.assign({}, S) }));
+            scrollTo(0, 0); A.rerenderView();
+          });
+          return;
         }
-        if (S.step === 1) S.step = 0;
-        const body = S.step === 0 ? (A.ordSaid && A.ordSaid() && A.ordCard ? A.ordCard() : '') /* đã có đơn đang chờ: nói trước khi trả thêm lần nữa */ + stepPick(O) + stepBuyer(O) : `<button class="btn b-link co-back" data-nav="-1"${busy ? ' disabled' : ''}>${icon.back(16)} Đổi phương thức hoặc sửa đơn</button>` + stepPay(O);
-        const next = S.step === 0 && A.auth && A.auth.guest ? esc((A.UI_TEXT || {}).coLoginBtn || 'Tiếp tục thanh toán') : S.step === 0 ? (askPay(O) ? esc((A.UI_TEXT || {}).coAskBtn || 'Nhắn tư vấn viên để đặt mua') : O.total > 0 ? `Thanh toán ${A.money(O.total)}` : O.lines.length ? 'Xác nhận đơn 0đ' : 'Thanh toán') : isOff() ? esc((A.UI_TEXT || {}).ordOffBtn || 'Đặt đơn mới') : S.tok && S.said && needMore(O) ? esc(A.uiTx('ordMoreBtn', { tien: A.money(due(O)) })) : S.tok && S.said ? esc((A.UI_TEXT || {}).coHomeBtn || 'Về Trang chủ') : S.tok ? esc((A.UI_TEXT || {}).coPaidBtn || 'Tôi đã chuyển khoản') : 'Tôi đã thanh toán<span class="co-bar-amt"> (mô phỏng)</span>';
-        if (S.autoFinish && S.step === 2 && !busy) { busy = true; setTimeout(finishOne, 0); }
-        return `${S.tok || livePay() || A.selling() ? '' : demoNote()}${A.afiNote ? ((X) => A.afiPickNote(X) + A.afiNote(X))([...new Set(O.lines.map((l) => (A.findCourse(l.cid) || {}).exam).filter(Boolean))]) : ''}${errs.hold ? `<div class="exp-note warn" role="alert"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>${esc(errs.hold)}</p></div>` : ''}${A.earlyBanner ? A.earlyBanner(true) : ''}<div class="co-grid"><section class="card pad stack co-main">${body}
-          <div class="co-bar"><div class="co-bar-t"><small>${S.step === 0 ? 'Tổng' : due(O) < O.total ? esc(A.uiTx('ordLackK')) : 'Số tiền'}</small><b>${A.money(due(O))}</b>${whyOff(O).replace('co-why', 'co-why co-why-bar')}</div><button class="btn b-r" data-nav="1"${busy ? ' disabled' : ''}>${next.replace(/ [\d.]+đ$/, '<span class="co-bar-amt">$&</span>')}</button></div></section>${summary(O)}</div>`;
-      },
-      onClick(b) {
-        if (b.dataset.nav) {
-          const d = +b.dataset.nav, O = A.orderCalc(S);
-          if (d < 0) { if (S.tok) S.old = { id: S.oid, tok: S.tok }; S.step = 0; delete S.lockAt; delete S.tok; delete S.said; delete S.fx; errs = {}; clearInterval(tick); keep(); scrollTo(0, 0); return true; } /* đơn đã gửi máy chủ vẫn nằm trong danh sách chờ: chuyển rồi thì vẫn tự mở */
-          /* Khách (chưa đăng nhập): thanh toán phải đăng nhập hoặc tạo tài khoản; xong trang tải lại đúng đơn này (anh 18/12/2026) */
-          if (A.auth && A.auth.guest) { try { sessionStorage.setItem('itts-co-go', String(Date.now())); } catch (e) { /* bỏ qua */ } A.loginDlg('buy'); return; }
-          if (!validate(O)) { A.toast(errs.cart || 'Bạn kiểm tra lại thông tin người mua nhé'); if (!errs.cart) setTimeout(() => { const f = document.querySelector('.co-main .er-bad input'); if (f) f.focus(); }, 0); return true; }
-          if (S.step === 0) {
-            /* Ưu đãi vừa bắt đầu hoặc vừa hết khi trang đang mở: báo số mới, không đổi giá lặng lẽ */
-            { const el = document.querySelector('.co-bar-t b'); if (el && A.ngat.bo(el.textContent) !== A.money(due(O))) { A.toast(A.uiTx('coPriceNew', { gia: A.money(due(O)) }), { type: 'warn' }); return true; } }
-            if (O.total <= 0) { finish(); return; }
-            if (askPay(O)) { const names = O.lines.map((x) => A.lowF(x.name) + (x.course && !x.name.includes(x.course) ? ' ' + x.course : '')).join(', '); A.zaloGo('đặt mua ' + names, [A.uiTx('zoSum', { tien: A.money(O.total) }), accTx(S.buyer.name, S.buyer.phone)], 'app', { ask: A.uiTx('zoBuy', { goi: names }), end: A.uiTx('zoBuyEnd') }); return; }
-            S.oid = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join(''); /* mã đơn ngẫu nhiên 8 ký tự, bỏ chữ dễ nhầm (0/O, 1/I) */ S.oAt = S.lockAt = Date.now(); S.step = 2; delete S.tok; delete S.said;
-            if (livePay()) {
-              /* Chuyển khoản thật: gửi đơn về máy chủ trước, lỗi mạng thì ở lại bước chọn */
-              const tk = Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => ('0' + x.toString(16)).slice(-2)).join(''), B = S.buyer;
-              busy = true; A.rerenderView();
-              ordSend('new', { id: S.oid, tok: tk, total: O.total, ref: REF(S.oid), name: B.name.trim(), phone: B.phone.replace(/\s/g, ''), email: B.email.trim(), what: O.lines.map((x) => x.name).join(' + ').slice(0, 380) }).then((r) => {
-                busy = false;
-                if (!r.ok) { S.step = 0; delete S.lockAt; keep(); A.toast(r.error === 'many' ? 'Bạn đang có nhiều đơn chờ xác nhận. Bạn liên hệ trung tâm để được hỗ trợ nhé.' : 'Chưa gửi được đơn. Bạn kiểm tra mạng rồi thử lại nhé.', { type: 'warn' }); A.rerenderView(); return; }
-                /* Đổi đơn: đơn trước không còn chờ tiền (nhân viên thấy Đã hủy, mở lại được nếu học viên lỡ chuyển vào đơn đó) */
-                const old = S.old; delete S.old; if (old) { ordSend('drop', old); putWaits(waits().map((w) => (w.oid === old.id ? Object.assign(w, { off: Date.now() }) : w))); }
-                S.tok = tk; S.fx = JSON.parse(JSON.stringify(Object.assign({}, O, { promo: O.promo ? { code: O.promo.code } : null }))); keep(); putWaits(waits().filter((w) => w.oid !== S.oid).concat({ oid: S.oid, tok: tk, at: Date.now(), tot: O.total, cids: O.lines.every((x) => x.cid && !x.renew && !(A.findCourse(x.cid) || {}).owned) ? O.lines.map((x) => x.cid) : [], /* chỉ khi mọi gói chưa mở lúc đặt: sau này thấy đã mở là đơn thừa */ what: O.lines.map((x) => x.name).join(' + ').slice(0, 120), snap: Object.assign({}, S) }));
-                scrollTo(0, 0); A.rerenderView();
-              });
-              return;
-            }
-            keep(); scrollTo(0, 0); A.rerenderView(); startTick(); return;
-          }
-          if (S.step === 2 && isOff()) { S.step = 0; delete S.lockAt; delete S.tok; delete S.said; delete S.fx; keep(); scrollTo(0, 0); return true; }
-          if (S.step === 2 && S.tok && S.said && !needMore(A.orderCalc(S))) { A.loc.hash = '#/'; return; }
-          if (S.step === 2 && S.tok) { S.said = Date.now(); keep(); putWaits(waits().map((w) => (w.oid === S.oid ? Object.assign(w, { said: S.said, snap: Object.assign({}, w.snap || {}, { said: S.said }) }) : w))); ordSend('said', { id: S.oid, tok: S.tok }); pollWaits(); setTimeout(() => scrollTo({ top: 0, behavior: 'auto' }), 60); return true; }
-          if (S.step === 2) { if (holdLeft() <= 0) { expire(); scrollTo(0, 0); A.toast(errs.hold); return true; } busy = true; setTimeout(finishOne, 1200); return true; }
-        }
-        if (b.hasAttribute('data-gonx')) { delete S.gon; keep(); return true; }
-        if (b.dataset.commode) { S.mmode = b.dataset.commode; keep(); return true; }
-        if (b.hasAttribute('data-promo')) {
-          promoBad = false;
-          /* Mã kích hoạt: hỏi máy chủ trước. Không dùng được cho đơn này thì báo tại ô, đơn giữ nguyên; dùng được thì sang trang mã */
-          if (A.afi && A.afi.isCode(promoIn)) { const F = A.afi, cv = promoIn, ex = [...new Set(A.orderCalc(S).lines.map((l) => (A.findCourse(l.cid) || {}).exam).filter(Boolean))];
-            A.busyBtn(F.send('look', { code: F.codeOf(cv), dev: F.dev() }).then((r) => { if (promoIn !== cv || !document.getElementById('co-promo')) return; const g = r.g || {}, has = F.exams(g.cids), ph = String((A.store.get().profile || {}).phone || '').replace(/\D/g, ''), v = { clb: g.club, duoi: g.tail, co: has.join(', '), kt: ex.join(', ') };
-              const bad = !r.ok ? F.tx({ code: 'errCode', old: 'errOld' }[r.error] || 'errNet') : g.st === 'off' || g.st === 'exp' ? F.tx(g.st === 'off' ? 'errOff' : 'errExp', v) : g.tail && !g.mine && ph && ph.slice(-3) !== g.tail ? F.tx('errPhone', v) : ex.length && has.length && !ex.some((x) => has.includes(x)) ? F.tx('errExam', v) : '';
-              if (bad) { promoMsg = bad; promoBad = true; if (A.rerenderView) A.rerenderView(); return; }
-              const one = ex.length === 1 && g.cids.includes('lt-' + ex[0]); if (one) F.picked[F.codeOf(cv)] = 'lt-' + ex[0]; F.putGo(cv); A.loc.hash = A.url.afi(cv); }), b); return; }
-          const p = A.findPromo(promoIn);
-          if (!p) { promoMsg = 'Nhập mã giới thiệu'; return true; }
-          if (p.err) { promoMsg = p.err; S.promo = ''; } else { S.promo = p.code; promoIn = p.code; const O = A.orderCalc(S); promoMsg = O.total === 0 ? 'Đã áp dụng mã. Đơn còn 0đ nên bạn chỉ cần bấm ' + (A.auth && A.auth.guest ? ((A.UI_TEXT || {}).coLoginBtn || 'Tiếp tục thanh toán') : 'Xác nhận đơn 0đ') : 'Đã áp dụng mã, giảm ' + A.money(O.promoOff); }
-          keep(); return true;
-        }
-        if (b.hasAttribute('data-editbuyer')) { S.editBuyer = true; keep(); return true; }
-        if (b.dataset.corm) { S.items = S.items.filter((x) => x.cid !== b.dataset.corm); keep(); return true; }
-        if (b.hasAttribute('data-promo-x')) { S.promo = ''; promoIn = ''; promoMsg = ''; keep(); return true; }
-        if (b.dataset.copy) { const t = b.dataset.copy; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => A.toast('Đã chép ' + t), () => A.toast(t)); }
-      },
-      onInput(e) {
-        const t = e.target;
-        if (t.dataset.buyer) { S.buyer[t.dataset.buyer] = t.value; keep(); const pk = { name: 'fullName', phone: 'phone', email: 'email' }[t.dataset.buyer]; store.get().profile[pk] = t.value.trim(); store.save(); }
-        if (t.dataset.co === 'promoIn') promoIn = t.value;
-      },
-      onKey(e) { if (e.key === 'Enter' && e.target && e.target.id === 'co-promo') { e.preventDefault(); const b = document.querySelector('[data-promo]'); if (b) b.click(); } },
-      onChange(e) {
-        const t = e.target, n = t.name;
-        if (t.dataset.gr === 'coq') { const st = t.dataset.stops.split(',').map(Number), k = S.mmode || A.mentorMode(A.mentorId(S.mentor, S.qty)) || A.mentorModes()[0][0]; S.mqn = Object.assign({}, S.mqn, { [k]: st[+t.value] }); S.mentor = A.mentorIdOf(k, st[+t.value]); }
-        else if (t.dataset.gr === 'cos') { const st = t.dataset.stops.split(',').map(Number); S.items[0].plan = 'mo:' + st[+t.value]; }
-        else if (t.dataset.coplan) { const it = S.items.find((x) => x.cid === t.dataset.coplan); if (it) { it.plan = t.value; syncBundle(S.items, it.cid, it.plan); } }
-        else if (n === 'co-plan') S.items[0].plan = t.value;
-        else if (n === 'co-mentor') S.mentor = t.value;
-        else if (n === 'co-grade') S.grade = t.checked;
-        else if (n === 'co-mod') S.mods = t.checked ? [...new Set(S.mods.concat(t.value))] : S.mods.filter((x) => x !== t.value);
-        else if (n === 'co-pay') S.pay = t.value;
-        else return;
-        errs = {}; keep(); return true;
+        keep(); scrollTo(0, 0); A.rerenderView(); return;
       }
+      if (S.step === 2 && isOff()) { S.step = 0; delete S.lockAt; delete S.tok; delete S.said; delete S.fx; keep(); scrollTo(0, 0); return true; }
+      if (S.step === 2 && S.tok && S.said && !needMore(A.orderCalc(S))) { A.loc.hash = '#/'; return; }
+      if (S.step === 2 && S.tok) { S.said = Date.now(); keep(); putWaits(waits().map((w) => (w.oid === S.oid ? Object.assign(w, { said: S.said, snap: Object.assign({}, w.snap || {}, { said: S.said }) }) : w))); ordSend('said', { id: S.oid, tok: S.tok }); pollWaits(); setTimeout(() => scrollTo({ top: 0, behavior: 'auto' }), 60); return true; }
+      if (S.step === 2) { if (holdLeft() <= 0) { expire(); scrollTo(0, 0); A.toast(errs.hold); return true; } busy = true; setTimeout(finishOne, 1200); return true; }
+    };
+    const datMa = (b) => {
+      promoBad = false;
+      /* Mã kích hoạt: hỏi máy chủ trước. Không dùng được cho đơn này thì báo tại ô, đơn giữ nguyên; dùng được thì sang trang mã */
+      if (A.afi && A.afi.isCode(promoIn)) { const F = A.afi, cv = promoIn, ex = [...new Set(A.orderCalc(S).lines.map((l) => (A.findCourse(l.cid) || {}).exam).filter(Boolean))];
+        A.busyBtn(F.send('look', { code: F.codeOf(cv), dev: F.dev() }).then((r) => { if (promoIn !== cv || !document.getElementById('co-promo')) return; const g = r.g || {}, has = F.exams(g.cids), ph = String((A.store.get().profile || {}).phone || '').replace(/\D/g, ''), v = { clb: g.club, duoi: g.tail, co: has.join(', '), kt: ex.join(', ') };
+          const bad = !r.ok ? F.tx({ code: 'errCode', old: 'errOld' }[r.error] || 'errNet') : g.st === 'off' || g.st === 'exp' ? F.tx(g.st === 'off' ? 'errOff' : 'errExp', v) : g.tail && !g.mine && ph && ph.slice(-3) !== g.tail ? F.tx('errPhone', v) : ex.length && has.length && !ex.some((x) => has.includes(x)) ? F.tx('errExam', v) : '';
+          if (bad) { promoMsg = bad; promoBad = true; if (A.rerenderView) A.rerenderView(); return; }
+          const one = ex.length === 1 && g.cids.includes('lt-' + ex[0]); if (one) F.picked[F.codeOf(cv)] = 'lt-' + ex[0]; F.putGo(cv); A.loc.hash = A.url.afi(cv); }), b); return; }
+      const p = A.findPromo(promoIn);
+      if (!p) { promoMsg = 'Nhập mã giới thiệu'; return true; }
+      if (p.err) { promoMsg = p.err; S.promo = ''; } else { S.promo = p.code; promoIn = p.code; const O = A.orderCalc(S); promoMsg = O.total === 0 ? 'Đã áp dụng mã. Đơn còn 0đ nên bạn chỉ cần bấm ' + (A.auth && A.auth.guest ? ((A.UI_TEXT || {}).coLoginBtn || 'Tiếp tục thanh toán') : 'Xác nhận đơn 0đ') : 'Đã áp dụng mã, giảm ' + A.money(O.promoOff); }
+      keep(); return true;
+    };
+    const lam = () => { errs = {}; keep(); return true; };
+    return {
+      S, c, acc, mode, okB, isOff, livePay, got, needMore, due, askPay, holdLeft, validate, tien, datMa,
+      get errs() { return errs; }, get busy() { return busy; }, get promoMsg() { return promoMsg; }, get promoBad() { return promoBad; }, get promoIn() { return promoIn; }, set promoIn(v) { promoIn = v; },
+      set hien(v) { hien = v; }, /* số tiền đang hiện ở thanh đáy */
+      showMods: (S.mods || []).length > 0,
+      trong: (O) => S.step === 0 && !c && !O.lines.length && (!saved || S.fromCart),
+      don: () => waits().find((w) => w.oid === S.oid) || {}, /* đơn chờ trên máy */
+      /* Đơn vừa được trung tâm xác nhận (A.ordPoll mở lại trang này): tự ghi đơn */
+      tuXong() { if (!S.autoFinish || S.step !== 2 || busy) return false; busy = true; setTimeout(finishOne, 0); return true; },
+      hetGiu() { expire(); return errs.hold; },
+      lui() { if (S.tok) S.old = { id: S.oid, tok: S.tok }; S.step = 0; delete S.lockAt; delete S.tok; delete S.said; delete S.fx; errs = {}; keep(); scrollTo(0, 0); return true; }, /* đơn đã gửi máy chủ vẫn nằm trong danh sách chờ: chuyển rồi thì vẫn tự mở */
+      boGon() { delete S.gon; keep(); return true; },
+      suaNguoiMua() { S.editBuyer = true; keep(); return true; },
+      nguoiMua(k, v) { S.buyer[k] = v; keep(); store.get().profile[{ name: 'fullName', phone: 'phone', email: 'email' }[k]] = v.trim(); store.save(); },
+      boMa() { S.promo = ''; promoIn = ''; promoMsg = ''; keep(); return true; },
+      boKhoa(id) { S.items = S.items.filter((x) => x.cid !== id); keep(); return true; },
+      goiKhoa(id, plan) { const it = S.items.find((x) => x.cid === id); if (it) { it.plan = plan; syncBundle(S.items, id, plan); } return lam(); },
+      goi(plan) { S.items[0].plan = plan; return lam(); },
+      cachMentor(k) { S.mmode = k; keep(); return true; }, /* S.mmode: cách đang xem, S.mqn: số lượng đã kéo ở từng cách */
+      soMentor(k, n) { S.mqn = Object.assign({}, S.mqn, { [k]: n }); S.mentor = A.mentorIdOf(k, n); return lam(); },
+      mentor(id) { S.mentor = id; return lam(); },
+      cham(on) { S.grade = on; return lam(); },
+      module(id, on) { S.mods = on ? [...new Set(S.mods.concat(id))] : S.mods.filter((x) => x !== id); return lam(); },
+      cachTra(id) { S.pay = id; return lam(); }
     };
   };
-
-  /* Biên nhận đơn hàng */
-  A.views.order = (id) => {
-    const o = (store.get().orders || []).find((x) => x.id === id);
-    if (!o) return null;
-    const app = o.lines.find((x) => x.k === 'app'), my = A.myCourse(), goC = app && app.bundle && (app.cids || []).includes(my) ? my : app && app.cid; /* mua cả lộ trình: vào đúng chặng đang học, không phải chặng thấp nhất */
-    const kv = (k, v) => `<div><span>${k}</span><b>${v}</b></div>`;
-    return {
-      title: 'Đơn ' + o.id, edit: () => '#/thanh-toan', crumb: [A.url.profile(), 'Hồ sơ'],
-      html: () => `<div class="co-grid"><section class="card pad stack co-main">${stepsBar(4)}
-        <div class="row co-done" style="justify-content:flex-start;gap:16px;flex-wrap:nowrap">${A.cam('win', 80)}<div><h2 style="font-size:22px">${o.total > 0 ? 'Thanh toán thành công' : 'Đã xác nhận đơn 0đ'}</h2><p class="muted" style="font-size:14px">${o.lines.filter((x) => x.endAt || x.waitTx).map((x) => { /* chờ mở bài: đọc lại từ tài khoản, vì khóa có thể đã mở sau khi mua */ const e = x.waitTx && A.account().items.find((i) => i.cid === x.cid); return e ? Object.assign({}, x, { endAt: +e.end, waitTx: e.wait ? A.endTx(e) : '' }) : x; }).map((x) => x.waitTx ? `${esc(x.bundle ? x.course : 'Khóa ' + x.course)}: hạn <b>${esc(x.waitTx)}</b>` : `${esc(x.k === 'app' ? (x.bundle ? x.course : 'Khóa ' + x.course) : x.name)} dùng đến <b>${A.fmtDate(x.endAt)}</b>`).join(' · ') || 'Gói đã được thêm vào tài khoản của bạn.'}</p></div></div>
-        ${o.lines.some((x) => x.giftMentor || x.giftModule || x.mentorMonths) ? `<div class="mup-ok co-gifts"><span>${icon.sparkle(16)} ${[o.lines.some((x) => x.giftMentor) ? 'Quà tặng: ' + (o.lines.find((x) => x.giftMentor) || {}).giftMentor + ' ngày Mentor định hướng (đã cộng vào số ngày Mentor)' : '', A.giftMods() ? A.giftMods() + ' module tự chọn, chọn lúc nào cũng được' : '', A.mentor().pend ? 'Mentor ' + A.mentor().pend + ' tháng chưa bắt đầu, bấm Bắt đầu Mentor khi bạn cần' : ''].filter(Boolean).join('. ')}.</span><span class="row" style="gap:8px">${A.giftMods() ? '<button class="btn btn-sm b-o" data-shop="module">Chọn module</button>' : ''}${A.mentor().pend ? '<button class="btn btn-sm b-r" data-mentorstart>Bắt đầu Mentor</button>' : ''}</span></div>` : ''}
-        <div class="er-kv">${kv('Mã đơn', esc(o.id))}${kv('Ngày mua', A.fmtDate(o.at))}${kv('Người mua', esc(o.buyer.name))}${(o.buyer.email ? kv('Email', esc(o.buyer.email)) : '')}${kv('Đã thanh toán', A.money(o.total))}${kv('Phương thức', esc(payName(o.pay)))}${o.promo ? kv('Mã giới thiệu', esc(o.promo)) : ''}</div>
-        ${o.demo ? '<p class="sh-note">Đơn mô phỏng trong bản demo, không có tiền thật được chuyển.</p>' : ''}
-        <div class="row er-nav" style="justify-content:flex-start;gap:10px">${app ? `<a class="btn b-r" href="${A.url.course(goC)}">${app.bundle ? 'Vào ' + esc(A.courseName(A.findCourse(goC))) : 'Vào ' + esc(app.course)}</a>` : `<a class="btn b-r" href="#/">Về trang chủ</a>`}<a class="btn b-o" href="${A.url.profile()}">Xem lịch sử mua</a></div></section>
-        <aside class="card pad stack co-sum"><h2 style="font-size:18px">Chi tiết</h2><div class="co-lines">${o.lines.map((x) => `<div class="co-line"><div><b>${esc(x.name)}</b><small>${esc(x.sub || '')}</small></div><span>${A.money(x.price)}</span></div>`).join('')}</div>
-        <div class="co-tot">${o.modOff ? `<div><span>${esc(o.modOffLabel || 'Giảm khi mua nhiều module')}</span><span>−${A.money(o.modOff)}</span></div>` : ''}${o.promo ? `<div class="co-promo-ok"><span>Mã ${esc(o.promo)}</span><span>−${A.money(o.promoOff)}</span></div>` : ''}<div class="co-sumrow"><span>Đã thanh toán</span><b>${A.money(o.total)}</b></div></div></aside></div>`
-    };
+  A.mua = {
+    don: donMua, goi: plansFor, dong: lineOf, cachTra: PAY, tenCachTra: payName, noiDung: REF, qr: qrUrl,
+    /* Đơn chọn dở. Đơn vừa báo đã chuyển thì không mời thanh toán lại chính đơn đó: tránh chuyển tiền hai lần */
+    donDo() { const D = getDraft(); return D && liveW().some((w) => w.said && w.snap && (w.snap.route === D.route || JSON.stringify(w.snap.items) === JSON.stringify(D.items))) ? null : D; },
+    tinhDo: (D) => A.orderCalc(Object.assign({ items: D.items }, draftAdd(D))),
+    moDo() { const D = getDraft(); if (D) A.checkout(Object.assign({ items: D.items }, draftAdd(D), { fromCart: !/\/thanh-toan\/[\w-]+$/.test(D.route) })); },
+    boDo: () => putDraft(null)
   };
 
   /* Lịch sử mua ở trang Hồ sơ: mọi đơn qua trang thanh toán + các gói có sẵn của tài khoản mẫu */

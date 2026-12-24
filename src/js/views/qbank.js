@@ -173,110 +173,21 @@
     return out;
   }
 
-  /* Luyện nhanh / luyện theo dạng: từng câu một, chấm ngay */
-  A.views.drill = (kind, hwKey) => {
-    const H = hwKey ? MHW()[hwKey] : null; if (hwKey && !H) return A.views.notFound(); if (H) kind = H.t;
-    const daily = kind === 'daily';
-    if (!daily && !A.QTYPES[kind]) return A.views.notFound();
-    /* Bài Mentor giao: đủ số câu Mentor chọn, câu chưa làm hoặc làm sai trước */
-    const make = () => daily ? pickDaily() : H ? (() => { const seen = ST().qseen, all = shuffle(A.allQs().filter((x) => x.t === kind)); return all.filter((x) => seen[x.k] !== 1).concat(all.filter((x) => seen[x.k] === 1)).slice(0, Math.max(1, +H.n || 10)); })() : shuffle(A.openQs().filter((x) => x.t === kind)).slice(0, 8);
-    let Q = make();
-    if (!Q.length && !H) { const x = A.allQs().find((y) => daily || y.t === kind); if (x) return A.testWall('Luyện tập', 'p', x.T.id, !daily); } /* dạng này chỉ có trong đề đang khóa */
-    /* Bài đọc tự mở (16/12/2026, anh duyệt): mặc định khối Bài đọc trượt mở sẵn (RULES.passageOpen, tắt ở admin › Quy tắc học).
-       showP = null là theo mặc định; học viên bấm Thu gọn/Xem bài đọc thì giữ lựa chọn đó cho các câu sau của lượt Chọn đáp án xong thì bài đọc luôn mở (không trượt, giữ đáp án vừa bấm đứng yên) để thấy chỗ tô bằng chứng; sau đó bấm Thu gọn chỉ áp cho câu đang xem (qOpen). pShown = bài đọc đang mở ở lần vẽ trước, để chỉ chạy hiệu ứng trượt khi bài đọc vừa mở ra (đổi bài hoặc bấm mở), không chạy lại khi chọn đáp án */
-    let qi = 0, pick = null, sel = null, res = [], t0 = performance.now(), tEnd = 0, tick = null, root, showP = null, qOpen = null, pShown = null, pTog = false, playing = false;
-    let combo = 0, best = 0, fx = false, started = true; /* đã bấm Bắt đầu ở trang trước thì vào thẳng câu 1, không bắt đọc nội quy (người duyệt 22/12/2026) */
-    const left = () => Math.max(0, 300 - Math.floor((performance.now() - t0) / 1000));
-    let run = Date.now().toString(36);
-    /* Lượt đang dở giữ trên máy trong ngày: tải lại trang, điện thoại tắt tab, thoát ra rồi vào lại đều làm tiếp đúng câu đó */
-    const SK = 'itts-exam-nhanh-' + (hwKey ? 'hw' : kind), keep = () => { try { if (qi >= Q.length || !res.length) localStorage.removeItem(SK); else localStorage.setItem(SK, JSON.stringify({ d: A.today(), h: hwKey || '', ks: Q.map((x) => x.k), qi, pick, res, combo, best, run, s: Math.round((performance.now() - t0) / 1000) })); } catch (e) { /* đầy bộ nhớ: bỏ qua */ } };
-    let resumed = false;
-    { let v = null; try { v = JSON.parse(localStorage.getItem(SK) || 'null'); } catch (e) { v = null; }
-      if (v && v.d === A.today() && v.h === (hwKey || '') && Array.isArray(v.ks) && Array.isArray(v.res) && v.qi < v.ks.length) { const L = v.ks.map((k) => { const [id, i] = [k.slice(0, k.lastIndexOf(':')), +k.slice(k.lastIndexOf(':') + 1)], T = A.PRACTICE.find((x) => x.id === id), q = T && (T.qs || [])[i]; return q ? { T, q, i, t: A.qtype(T, q), k } : null; });
-        if (L.every(Boolean)) { Q = L; qi = v.qi; pick = v.pick; res = v.res; combo = v.combo || 0; best = v.best || 0; run = v.run || run; t0 = performance.now() - (v.s || 0) * 1000; resumed = true; } } }
-    /* Nhịp học: đo từ lúc câu hiện tới lúc chọn đáp án (chỉ thời gian thao tác thật) */
-    const track = () => { if (!A.pace) return; if (!started || qi >= Q.length) return A.pace.leave(); if (pick == null) { const c = Q[qi]; A.pace.start('q:' + c.k + ':' + run + qi, { kd: 'q.' + c.t, sk: c.T.skill, e: A.pace.est.drill(c.T, c.q), rd: ST().qseen[c.k] != null }); } };
-    /* Câu hỏi nói thẳng tới một đoạn ("What does notice 5 mean?"): khung bài đọc cuộn sẵn tới đoạn đó */
-    const toPara = () => { if (pick != null || qi >= Q.length) return; const pv = root.querySelector('.dr .passage'), m = /\b(?:notice|text|paragraph|email|message|sign|advert|person|đoạn)\s*(\d+)\b/i.exec(Q[qi].q.p || ''); if (!pv || !m) return; const e = pv.querySelectorAll('p')[+m[1] - 1]; if (e) pv.scrollTop = Math.max(0, e.offsetTop - pv.offsetTop - 8); };
-    const draw = () => { if (!root) return; root.innerHTML = qi >= Q.length ? end() : one(); fx = false; toPara(); track(); };
-    /* Hàng chấm tiến độ: mỗi câu một chấm, đúng xanh, sai đỏ, câu đang làm viền màu bé */
-    const dots = () => `<ol class="dr-dots" aria-label="Tiến độ ${Math.min(qi + 1, Q.length)}/${Q.length}">${Q.map((x, i) => { const st = res[i] === true ? 'ok' : res[i] === false ? 'no' : i === qi ? 'cur' : ''; return `<li class="${st}${fx && i === qi ? ' pop' : ''}" title="Câu ${i + 1}: ${esc(A.QTYPES[x.t].name)}"><span>${st === 'ok' ? icon.check(14) : st === 'no' ? icon.x(14) : i + 1}</span></li>`; }).join('')}</ol>`;
-    function hero() {
-      const ok = pick != null && pick === Q[qi].q.a, M = A.QTYPES[Q[qi].t];
-      const mood = pick == null ? 'think' : ok ? (combo >= 3 ? 'combo' : 'ok') : 'sad';
-      const say = pick == null ? A.line('think', qi) : ok ? (combo >= 3 ? A.line('combo', combo, combo) : A.line('ok', qi + res.length)) : A.line('no', qi);
-      const L = left();
-      return `<div class="dr-hero${fx ? ' fx' : ''}">
-        <div class="dr-bd">${A.buddyArt(mood, 64)}</div>
-        <div class="dr-say"><small>Câu ${qi + 1}/${Q.length} · <b>${esc(M.name)}</b> · ${M.skill === 'reading' ? 'Đọc' : 'Nghe'}</small><p>${say}</p></div>
-        <div class="dr-pills">${daily ? `<span class="dr-pill tm${L < 60 ? ' low' : ''}" id="dr-t" aria-label="Thời gian còn lại">${icon.clock(15)} <span>${A.fmt(L)}</span></span>` : ''}
-          <span class="dr-pill cb${combo >= 2 ? ' on' : ''}${fx && combo >= 2 ? ' pop' : ''}" title="Số câu đúng liên tiếp">${icon.flame(15)} x${combo}</span></div>
-      </div>`;
-    }
-    function one() {
-      const { T, q } = Q[qi], R = T.skill === 'reading', ev = pick != null ? A.qEvidence(T, q) : null, open = pick != null ? qOpen !== false : showP != null ? showP : A.rule('passageOpen') !== false;
-      const slide = R && open && pShown !== T && (pick == null || pTog); pShown = R && open ? T : null; pTog = false;
-      const ctx = R ? `<div class="dr-src"><span class="dr-src-k">Bài đọc</span><div class="dr-src-t"><b>${esc(T.passage.title)}</b><small>${T.passage.text.length} đoạn · ${esc(T.title)}</small></div><button class="btn btn-sm ${open || pick != null ? 'b-o' : 'b-r'}" data-act="ptoggle" aria-expanded="${open}" aria-controls="dr-pass">${open ? 'Thu gọn' : 'Xem bài đọc'}</button></div>${open ? `<div class="passage${slide ? ' p-in' : ''}" id="dr-pass" tabindex="0">${A.passageHTML(T, ev ? [Object.assign({ n: null, on: true }, ev)] : [])}</div>` : ''}`
-        : `<div class="audio"><button class="play${playing ? ' on' : ''}" data-act="play" aria-label="Nghe đoạn">${playing ? icon.stop() : icon.play()}</button>${A.tts.ok ? A.tts.speedBtn() : ''}<div class="meta"><b>Bấm để nghe</b>${pick == null ? 'Khi luyện, bạn nghe lại được.' : ''}</div></div>${pick != null && A.qt.scriptOf(q) ? `<div class="transcript">${A.markIn(A.qt.scriptOf(q), ev ? [Object.assign({ n: null, on: true }, ev)] : [])}</div>` : ''}`;
-      return `${hero()}${dots()}<section class="card pad dr">
-        ${ctx}
-        <div class="eq-h"><h4>${esc(q.p)}</h4><div class="rl-acts">${A.askCtx({ where: `Luyện nhanh · ${T.title} · Câu ${Q[qi].i + 1}`, part: R ? 'reading' : 'listen', q: q.p || '', mine: A.optTxt(q.opts, pick), right: pick != null ? A.optTxt(q.opts, q.a) : '', opts: q.opts, key: A.optTxt(q.opts, q.a) }, 'sm')}${A.reportBtn({ where: `${T.title} · Câu ${Q[qi].i + 1}`, key: 'PRACTICE', path: [A.PRACTICE.indexOf(T), 'qs', Q[qi].i] }, 'sm')}</div></div>
-        <div class="opts">${q.opts.map((o, k) => { let cl = ''; if (pick != null && k === q.a) cl = 'good'; else if (pick === k) cl = 'bad'; else if (pick == null && sel === k) cl = 'sel'; return `<button class="opt ${cl}" data-pk="${k}" ${pick != null ? 'disabled' : ''}><span class="key">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`; }).join('')}</div>
-        ${pick != null ? A.qExplain(T, q, pick) + `<div class="chips dr-next"><button class="btn b-r" data-act="next">${qi + 1 < Q.length ? 'Câu tiếp' : 'Xem kết quả'} ${icon.next(16)}</button></div>` : `<div class="dr-chk"><button class="btn ${sel == null ? 'b-x' : 'b-g'}" data-act="check" ${sel == null ? 'disabled' : ''}>Kiểm tra</button></div>`}</section>`;
-    }
-    function end() {
-      const r = res.filter(Boolean).length, n = Q.length, k = r >= n - 1 ? 'win' : r >= n * 0.7 ? 'ok' : r >= n / 2 ? 'mid' : 'meh';
-      const sec = Math.round(((tEnd || performance.now()) - t0) / 1000);
-      const conf = k === 'win' ? `<div class="confetti" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 5) * 0.12}s;--r:${(i * 53) % 360}deg"></i>`).join('')}</div>` : '';
-      const tile = (v, l, c) => `<div class="dr-tile ${c}"><b>${v}</b><small>${l}</small></div>`;
-      return `<section class="card dr-end">
-        <div class="dr-end-hero">${conf}${A.buddyArt(k === 'win' ? 'win' : k === 'ok' ? 'ok' : k === 'mid' ? 'think' : 'sad', 104)}
-          <div class="eyebrow">${daily ? 'Luyện nhanh 5 phút' : 'Luyện dạng ' + esc(A.QTYPES[kind].name)}</div>
-          <h2>${k === 'win' ? 'Xuất sắc!' : k === 'ok' ? 'Làm tốt lắm!' : k === 'mid' ? esc(A.uiTx('drMidT', { r, n })) : 'Cố thêm chút nữa nhé!'}</h2>
-          <p class="dr-end-say">${A.buddyName()}: ${k === 'mid' ? esc(A.uiTx('drMidS')) : A.line(k, r)}</p></div>
-        <div class="dr-end-body">
-          ${dots()}
-          <div class="dr-tiles">${tile(`${r}/${n}`, 'Câu đúng', 'g')}${tile('x' + best, 'Combo', 'c')}${tile(A.fmt(sec), 'Thời gian', 't')}</div>
-          ${daily ? `<p class="dr-streak">${icon.flame(16)} Đã giữ chuỗi ngày học hôm nay. Chuỗi hiện tại: <b>${store.streak()} ngày</b>.</p>` : ''}
-          <div class="tb">${Q.map((x, i) => `<span class="${res[i] ? 'ok' : 'no'}">${i + 1}. ${esc(A.QTYPES[x.t].name)} ${res[i] ? icon.check(14) : icon.x(14)}</span>`).join('')}</div>
-          <div class="chips">${A.wbook && res.some((x) => x === false) ? A.wbook.link('p', '') : ''}<a class="btn b-o" href="#/luyen-tap">Về Luyện tập</a><button class="btn b-r" data-act="again">${daily ? 'Thêm 5 câu' : 'Luyện tiếp dạng này'}</button></div></div></section>`;
-    }
-    return {
-      title: daily ? 'Luyện nhanh 5 phút' : H ? A.uiTx('hwTitle') + ': ' + A.QTYPES[kind].name : 'Luyện dạng ' + A.QTYPES[kind].name, edit: () => (daily ? '#/soan/luyen-tap' : '#/dang-cau-hoi'),
-      crumb: ['#/luyen-tap', 'Luyện tập'],
-      html: () => `<div id="dr-root" class="stack dr-wrap"></div>`,
-      mount() {
-        root = document.getElementById('dr-root'); draw(); if (resumed) A.toast(A.uiTx('drGo'));
-        if (daily) tick = setInterval(() => { if (!started) return; const el = document.getElementById('dr-t'); if (!el) return; const L = left(); el.lastElementChild.textContent = A.fmt(L); el.classList.toggle('low', L < 60); }, 1000);
-      },
-      guard: () => (started && qi < Q.length && (qi > 0 || pick != null) ? 'Bạn đang làm dở lượt luyện này. Nếu thoát ra, hôm nay vào lại là làm tiếp từ câu này.' : null),
-      unmount() { if (tick) clearInterval(tick); A.tts.stop(); if (A.pace) A.pace.pause(); },
-      onClick(b) {
-        const d = b.dataset, cur = Q[qi];
-        if (d.act === 'begin') { started = true; t0 = performance.now(); draw(); window.scrollTo({ top: 0 }); return; }
-        if (d.pk != null && pick == null) { sel = +d.pk; const y = scrollY, pv = root.querySelector('.dr .passage'), py = pv ? pv.scrollTop : 0; draw(); window.scrollTo(0, y); const p2 = root.querySelector('.dr .passage'); if (p2) p2.scrollTop = py; return; } /* chọn trước, bấm Kiểm tra mới chấm: chạm nhầm không mất câu */
-        if (d.act === 'check' && pick == null && sel != null) {
-          b = root.querySelector(`[data-pk="${sel}"]`) || b; pick = sel; sel = null; A.tts.stop(); playing = false; const ok = pick === cur.q.a; res[qi] = ok; A.tieng(ok ? 'ok' : 'no');
-          A.recordQ(cur.T, cur.i, ok, pick); store.markDay();
-          if (A.pace) A.pace.after(A.pace.answer('q:' + cur.k + ':' + run + qi, ok));
-          /* Bài đọc đang thu gọn mà nay mở ra để thấy bằng chứng: giữ đáp án vừa bấm đứng yên trên màn (bù phần bài đọc cao thêm) */
-          const y0 = b.getBoundingClientRect().top;
-          combo = ok ? combo + 1 : 0; best = Math.max(best, combo); fx = true; keep(); draw();
-          const nb = root.querySelector(`[data-pk="${pick}"]`); if (nb) window.scrollBy(0, nb.getBoundingClientRect().top - y0);
-          if (qi + 1 >= Q.length) A.weakNudge();
-          const m = root.querySelector('mark.ev'), pv = m && m.closest('.passage'); if (pv) pv.scrollTo({ top: Math.max(0, m.offsetTop - pv.offsetTop - 40), behavior: 'smooth' });
-          return;
-        }
-        if (d.act === 'ptoggle') { const now = !root.querySelector('.dr .passage'); if (pick != null) qOpen = now; else showP = now; pTog = now; draw(); const t = root.querySelector('[data-act=ptoggle]'); if (t) t.focus({ preventScroll: true }); return; }
-        if (d.act === 'play') { if (playing) { A.tts.stop(); playing = false; } else if (A.tts.play(cur.q.audio, () => { playing = false; draw(); })) playing = true; else A.toast('Trình duyệt này chưa hỗ trợ đọc to.'); draw(); return; }
-        if (d.act === 'next') {
-          qi++; pick = null; sel = null; qOpen = null; keep();
-          if (qi >= Q.length && daily) { const s = ST(), r = res.filter(Boolean).length, p = s.daily[A.today()]; s.daily[A.today()] = { r: Math.max(r, p ? p.r : 0), n: Q.length }; store.save(); }
-          if (qi >= Q.length) { tEnd = performance.now(); if (H) { H.res = { r: res.filter(Boolean).length, n: Q.length, at: Date.now() }; store.save(); } }
-          draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
-        }
-        if (d.act === 'again') { run = Date.now().toString(36); Q = make(); qi = 0; pick = null; sel = null; qOpen = null; showP = null; pShown = null; res = []; t0 = performance.now(); tEnd = 0; combo = 0; best = 0; draw(); window.scrollTo({ top: 0 }); }
-      }
-    };
+  /* Luyện nhanh, luyện theo dạng: chọn câu. Màn làm bài: next/man/luyen-tap/LuyenNhanh.tsx.
+     Bài Mentor giao: đủ số câu Mentor chọn, câu chưa làm hoặc làm sai trước */
+  A.luyenNhanh = {
+    chon(kind, bai) {
+      if (kind === 'daily') return pickDaily();
+      if (!bai) return shuffle(A.openQs().filter((x) => x.t === kind)).slice(0, 8);
+      const seen = ST().qseen, all = shuffle(A.allQs().filter((x) => x.t === kind));
+      return all.filter((x) => seen[x.k] !== 1).concat(all.filter((x) => seen[x.k] === 1)).slice(0, Math.max(1, +bai.n || 10));
+    },
+    /* Lượt đang dở lưu theo khóa "<đề>:<số>" */
+    lai(k) { const id = k.slice(0, k.lastIndexOf(':')), i = +k.slice(k.lastIndexOf(':') + 1), T = A.PRACTICE.find((x) => x.id === id), q = T && (T.qs || [])[i]; return q ? { T, q, i, t: A.qtype(T, q), k } : null; },
+    /* Dạng này chỉ có trong đề đang khóa: trả mã đề để hiện lời mời */
+    coDe(kind) { const x = A.allQs().find((y) => kind === 'daily' || y.t === kind); return x ? x.T.id : null; },
+    bai: (k) => (k && MHW()[k]) || null,
+    ghiNgay(r, n) { const s = ST(), p = s.daily[A.today()]; s.daily[A.today()] = { r: Math.max(r, p ? p.r : 0), n }; store.save(); },
+    daGap: (k) => ST().qseen[k] != null
   };
 })(window.App);

@@ -406,7 +406,7 @@
   A.sesLen = (c, cap) => { const x = c && typeof c === 'object' ? c : A.findCourse(c), m = A.sesMins(x || c), t = m >= 60 && m % 60 === 0 ? m / 60 + ' giờ' : m + ' phút', s = t; return cap ? s[0].toUpperCase() + s.slice(1) : s; };
   /* ---------- Danh sách khóa học ----------
      Anh 22/12/2026: bỏ hết các kiểu sơ đồ (A bảng lộ trình, D chọn theo mục tiêu ở tab kỳ thi, E bản đồ tuyến) và thanh "Xem thử kiểu trang".
-     Trang Khóa học chỉ còn: Đã sở hữu (khi có khóa) + Theo mục tiêu (views/goal.js, A.goalUI), dưới cùng là danh sách gọn từng khóa để xem thông tin. */
+     Trang Khóa học chỉ còn: Đã sở hữu (khi có khóa) + Theo mục tiêu (next/man/tu-van), dưới cùng là danh sách gọn từng khóa để xem thông tin. */
   const T_ = (k, d) => (A.UI_TEXT || {})[k] || d;
   /* Tour, Sổ tay: chỗ chỉ nằm ở tab khác của trang Khóa học (khóa đã có ở tab Đã sở hữu, bộ câu hỏi ở tab Theo mục tiêu) thì bấm lần lượt các tab tới khi thấy */
   A.tourReveal = (at) => {
