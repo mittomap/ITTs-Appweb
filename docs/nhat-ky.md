@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 24/12/2026
 
+- **Ba thẻ khóa ở trang Khóa học nhẹ màu lại** (anh: màu thẻ làm mờ các phần khác): nền gần trắng, màu kỳ thi và họa tiết chỉ ở góc quanh bé, nút học là màu đậm duy nhất. Đầu trang khóa theo cùng. Bố cục giữ nguyên. docs/10 cạnh mục mỗi kỳ thi một họa tiết, docs/02 mục Bố cục thẻ khóa.
 - **Hỏi Mentor** (anh: bấm vào phòng mà còn vọng tiếng gọi, chuông kêu mấy lần; học viên không cần biết ca trực): chuông chỉ kêu ở một tab, bấm Vào phòng là im ở mọi tab, mọi máy; phía học viên chỉ báo có phòng đang mở hay không; nút trong dải báo có kiểu lại. docs/02 (tìm "Chuông chỉ kêu ở một nơi"), docs/10 mục 61.
 - **Bỏ tim trong bài học** (anh chốt): bỏ ở màn học, lời bé, tour, Sổ tay, trợ lý bé, admin và khối Học thử trên web. Làm sai vẫn vào Sổ câu sai; chuỗi ngày, combo, XP giữ nguyên. docs/02 mục "Màn học, đề luyện".
 - **Lộ trình sát mốc tháng:** 9 tuần thì gợi ý 2 tháng thay vì 3 (5, 14, 18, 22 tuần… cùng cách), kèm một câu vì sao vẫn đủ. App và web. docs/02 mục "Lộ trình nằm sát mốc tháng".
