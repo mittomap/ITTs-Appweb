@@ -64,7 +64,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 - **Admin:** "Đang chờ xử lý" đầu Tổng quan, Đơn chuyển khoản nằm ở Việc cần xử lý, tìm theo tên, số điện thoại, mã đơn, giá tháng ở đầu Bảng giá, nút "Xuất bản n" ở mọi trang. **Cổng Mentor:** gọn trên điện thoại.
 - **Màn hai cột** (docs/10 mục 42): bài đọc dính theo khi cuộn ở bài học, Luyện tập, Thi thử, xem lại bài; điện thoại có thẻ Bài đọc / Câu hỏi nhớ chỗ (`rl.js`, `app.css`).
 - **Khung cao hơn màn hình** (`src/js/cuon.js`, docs/10 mục 42): còn chữ thì đáy mờ dần và có dòng "Xem tiếp bên dưới" (chữ sửa ở admin › Chữ trên app, `cuonTiep`); cột bài đọc cao vừa phần màn còn thấy (`--cao`); cột tạm tính, kết quả, học phí trượt tới lộ đáy rồi mới dính (`--dinh`); chọn đáp án thì bài đọc giữ chỗ đang đọc.
-- **Đăng ký thi, Phản ánh** (docs/10 mục 43): lưu trên máy rồi mở Zalo kèm tóm tắt (`A.zaloGo`, không kèm số CCCD, ảnh). Hồ sơ mới có trạng thái `new` "Chờ bạn gửi"; quản trị đổi sang "Đã nhận hồ sơ" khi nhận Zalo.
+- **Phản ánh** (docs/10 mục 43): lưu trên máy rồi mở Zalo kèm tóm tắt (`A.zaloGo`). Đăng ký thi gửi thẳng lên máy chủ từ 24/12/2026 (mục 16).
 - **Luyện tập không bấm giờ:** bài làm dở lưu `localStorage itts-exam-<đề>-l` theo tài khoản (`A.practiceDraft`), thẻ đề ghi "Đang làm n/N", nút Làm tiếp. Có bộ đếm thì chỉ giữ trong tab.
 - **Sổ câu sai Luyện tập, Thi thử:** ẩn đáp án tới khi bấm Xem đáp án. **Thi thử:** bảng cấu trúc đề gập lại. **Nhắc hết hạn:** từ 14 ngày cuối.
 - **Tài khoản thử:** cặp "tài khoản / mật khẩu" trong `UI_TEXT.loginHint` là nút bấm vào luôn; để trống ô này trong admin là tắt (phải tắt trước khi bán thật).
@@ -338,10 +338,10 @@ Anh chốt: coi như app đã ra mắt; vào app mà chưa đăng nhập là **k
 - **Khác:** ghi chú cuối buổi cũ chuyển sang Mentor giữ cả ghi chú ngắn, kỹ năng đoán theo tên phần; ngữ cảnh câu hỏi bỏ ngoặc kép lồng; dòng "Gửi lúc" nằm ngay dưới câu hỏi; nút Rút lại có icon; lời mời mua gói trong hộp hỏi dùng nền trung tính (không giống báo lỗi); gợi ý ô hỏi nhanh bỏ "đáp án B" (hiện cả ở flashcard). Admin: ngày trực là ô tích Thứ 2 … Chủ nhật; trên điện thoại các bảng Điều hành buổi thành thẻ. Chữ "hỏi giáo viên" trong gợi ý Tự đánh giá của các khóa và "gửi cho Tutor chấm" ở Thi thử đổi thành Mentor; gói Chấm Mock ghi "Mentor chấm và chữa 1-1".
 
 ### 16. Đăng ký thi
-- **Mô tả:** Học viên chọn kỳ thi (VSTEP, APTIS), đơn vị, đợt thi; điền hồ sơ (thông tin cá nhân, CCCD, ảnh giấy tờ thu nhỏ); xem, sửa, hủy, theo dõi trạng thái. Trung tâm đăng ký hộ và cập nhật trạng thái, số báo danh, điểm trong admin.
-- **File chính:** `src/js/views/examreg.js`, dữ liệu `src/js/data/examreg.js` (`EXAM_CENTERS`, `EXAM_SESSIONS`).
-- **Dữ liệu:** `localStorage['itts-exam-regs']` (**gồm số CCCD và ảnh**), nháp `itts-exam-reg-draft[-<mã>]`.
-- **Giới hạn:** dữ liệu nhạy cảm lưu không mã hóa trên trình duyệt; admin chỉ thấy hồ sơ trên **cùng trình duyệt**; lịch thi nhập tay.
+- **Mô tả (đổi 24/12/2026):** học viên gửi thông tin cá nhân kỳ thi cần, kèm tuần, tháng muốn thi VSTEP, APTIS. Trung tâm tìm lịch, liên hệ, ghi nơi thi và ngày thi; học viên bấm Đồng ý lịch này thì trung tâm mới đăng ký. App không còn bày lịch thi, chọn trường, tải ảnh giấy tờ.
+- **Luồng, file, luật bảo mật:** [docs/luong/dang-ky-thi.md](luong/dang-ky-thi.md).
+- **Dữ liệu:** máy chủ (`thi.gs`), máy học viên giữ bản sao có số giấy tờ đã che (`itts-exam-regs`), nháp `itts-exam-reg-draft[-<mã>]`.
+- **Giới hạn:** chưa tự báo cho nhân viên khi có đơn mới (chỉ có số đỏ trong admin); ảnh giấy tờ xin qua Zalo.
 
 ### 17. Phản ánh
 - **Mô tả:** Nút cờ ở bài, câu, hoạt động; học viên chọn lý do (đáp án chưa đúng, chính tả, giải thích, âm thanh, hiển thị, khác), số câu, mô tả. Admin xem ở mục Phản ánh, đổi trạng thái Mới / Đang xử lý / Đã sửa / Bỏ qua, mở thẳng tới chỗ cần sửa.
@@ -489,7 +489,6 @@ Anh chốt: coi như app đã ra mắt; vào app mà chưa đăng nhập là **k
 Nguyên tắc: mỗi đoạn chữ phải hợp với người đọc thật (học viên hay nhân sự soạn nội dung), trang trống phải nói vì sao trống và làm gì để có dữ liệu, ghi chú kỹ thuật (máy chủ, backend, ngưỡng tính) để trong mục thu gọn hoặc trong docs/, không để ở phần giới thiệu trang.
 
 - Admin “Tốc độ học” → **“Câu học viên hay vấp”** (xem mục Nhịp học ở trên).
-- Admin Hồ sơ đăng ký thi: bỏ câu “Cần backend…” khỏi phần giới thiệu (đã có trong docs/04 mục 4, 13). Bảng trống nói rõ hồ sơ đến từ đâu.
 - Admin Phản ánh, Lịch sử thay đổi: bảng trống nói rõ vì sao trống và dữ liệu đến từ đâu; phân biệt “chưa có gì” với “bộ lọc này không có”.
 - Admin Lời nhắn theo ngữ cảnh: nút thêm là “Thêm tình huống” (trước ghi nhầm “Thêm bé”).
 - App: bài học chưa có nội dung ghi **“Sắp mở”** (trước “Đang cập nhật”, dễ hiểu là lỗi tải); thẻ khóa “x bài đã mở · y bài sắp mở”.
@@ -908,7 +907,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
   - Hôm nay: Tổng quan.
   - Việc cần xử lý: Yêu cầu tư vấn, Phản ánh của học viên, Hồ sơ đăng ký thi, **Sự cố Mentor báo** (mới, `#/su-co-mentor`, tách khỏi trang Tài khoản Mentor, có số đỏ), **Câu học viên hay vấp** (tên cũ Nội dung cần xem lại, link `#/noi-dung-can-xem-lai` giữ nguyên).
   - Nội dung học: **Khóa học** (`#/khoa-hoc`), Luyện tập, Thi thử, **Module** (`#/module`), Dạng câu hỏi.
-  - Kỳ thi: Thông tin kỳ thi, Đơn vị tổ chức thi, Lịch thi.
+  - Kỳ thi: Thông tin kỳ thi, Đơn đăng ký thi, Đơn vị tổ chức thi.
   - Bán hàng: **Bảng giá** (thẻ Gói khóa học `APP_PLANS`, Mentor, Module = giá chung của module), Early bird, Mã giới thiệu, Gợi ý học tiếp (khi bán lẻ khóa), Được tư vấn trước, Thanh toán.
   - Mentor: Điều hành buổi (cùng tên với Cổng Mentor), Tài khoản Mentor, Khung giờ & phòng.
   - Trải nghiệm học viên: Bạn đồng hành, Lời nhắn theo ngữ cảnh, **Danh hiệu** (thẻ Sưu tầm, Cuối phần), **Chữ trên app** (thẻ Theo trang = `UI_TEXT` và các chữ khác, Đã sửa trực tiếp trên app = `UI_EDITS`).

@@ -309,8 +309,8 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `itts-exam-<mã>[-l]` | Bài luyện tập làm dở + đồng hồ | `practice.js` |
 | `itts-mock-<mã>` | Bài thi thử làm dở + đồng hồ | `mock.js`, `mock-a2.js` |
 | `itts-timer-per` | Đề nào bật bấm giờ | `practice.js` |
-| `itts-exam-regs` | Hồ sơ đăng ký thi (**CCCD, ảnh giấy tờ**) | `examreg.js`, admin |
-| `itts-exam-reg-draft[-<mã>]` | Nháp hồ sơ đăng ký thi | `examreg.js` |
+| `itts-exam-regs` | Đăng ký thi, bản sao từ máy chủ, số giấy tờ đã che | `examreg.js` |
+| `itts-exam-reg-draft[-<mã>]` | Đơn đăng ký thi đang điền dở (**có số giấy tờ**, gửi xong tự xóa) | `examreg.js` |
 | `itts-reports`, `itts-report-draft` | Phản ánh, nháp phản ánh | `report.js`, admin |
 | `itts-consults` | Yêu cầu tư vấn (lựa chọn Được tư vấn trước trong hộp Mua thêm) | `account.js`, admin |
 | `itts-mentor-q` | Điều hành buổi trong ngày, tin nhắn hỏi Mentor và câu trả lời, lịch sử lượt, cộng bù `cred` (app và admin cùng trình duyệt dùng chung; chỉ dùng khi chưa điền máy chủ) | `mentorq.js`, `views/mentor.js`, admin |
