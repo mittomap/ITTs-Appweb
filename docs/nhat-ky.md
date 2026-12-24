@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 24/12/2026
 
+- **Lộ trình sát mốc tháng:** 9 tuần thì gợi ý 2 tháng thay vì 3 (5, 14, 18, 22 tuần… cùng cách), kèm một câu vì sao vẫn đủ. App và web. docs/02 mục "Lộ trình nằm sát mốc tháng".
 - **Cấp bậc khóa, chặng, bài** (anh: "chưa rõ ràng về cấp bậc"): cột bài trong màn học và trang khóa phân cấp bằng cỡ chữ, chỗ thụt và ô trình độ; chặng đang học cũng thu gọn được. docs/10 mục 59, kiểm bằng `khoa-test.js`.
 - **Tài khoản demo mở trước 7:40 sáng:** bài học gần nhất không còn ghi giờ ở tương lai, nên đổi mục tiêu sang kỳ thi khác thì thẻ khóa và ngày thi theo đúng.
 - **APTIS B1 → B2 đủ file nghe:** kéo 338 file từ OLMS (187 bài), 6 phần nghe còn thiếu đã lên. Nút nghe nằm ngay ở câu cần nghe, câu sắp xếp và nối cũng có. docs/06 mục Nội dung lấy từ OLMS, docs/olms-nhat-ky.md.
