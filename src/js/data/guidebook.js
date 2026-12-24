@@ -70,6 +70,7 @@
       P(H, 'Khóa học và bài học', 'khoa-hoc', 'Trang Khóa học: mục tiêu của bạn và chọn lộ trình',
         'Trang này có một thẻ cho kỳ thi bạn đang theo: lộ trình, kèm tiến độ và thời hạn. Khối Tư vấn đạt mục tiêu mới ở trên cùng giúp bạn chọn lộ trình mới. Bạn chỉ cần cho biết mức cần đạt, ngày thi và giờ học mỗi ngày, app sẽ gợi ý lộ trình, số tháng nên học và khả năng đạt.', [
           I('Tư vấn đạt mục tiêu mới', 'Khi đã có khóa, thanh này luôn nằm trên cùng, cuộn trang vẫn thấy, kèm một câu gợi ý theo mục tiêu của bạn. Bấm nút trên thanh để mở bộ câu hỏi, bấm Về khóa đang học để quay lại. Nếu chưa có khóa, trang mở thẳng vào bộ tư vấn.', 'ctabs'),
+          I('Khóa học của bạn', 'Mỗi khóa bạn đang có hoặc đang học thử là một thẻ. Bấm vào thẻ để mở trang khóa, xem đủ các chặng và mọi bài học.', 'kh-list'),
           I('Mục tiêu của bạn', 'Kỳ thi bạn đang theo có một thẻ, ghi mức bạn cần đạt, thời hạn, tiến độ và bài học nên học tiếp. Trên đường đi, mỗi ô là một bài, chọn một ô để xem bài đó học gì. Bấm ô có dấu + để xem hết các bài. Bạn bấm Học tiếp để vào bài, hoặc bấm vào từng chặng để xem kỹ hơn.', 'owned'),
           I('Gia hạn, chọn mục tiêu cao hơn', 'Bấm Gia hạn thì số tháng mới được cộng vào thời hạn đang có. Dưới thanh trượt, app cho biết số tháng bạn chọn vừa, thiếu hay dư so với lộ trình của bạn. Gói VSTEP và APTIS cho bạn đổi mục tiêu lúc nào cũng được, bạn bấm Đổi mục tiêu để chọn lại.', 'goal-more'),
           I('Tư vấn đạt mục tiêu', 'Bạn trả lời vài câu về kỳ thi, mức cần đạt, trình độ, ngày thi, giờ học mỗi ngày và cách học. Kết quả nêu số bài, số giờ của chương trình rồi tới thẻ chọn tốc độ. Nếu chưa rõ trình độ, bạn làm bài kiểm tra ngay trong trang. App tính luôn ngày học xong và gói nên chọn.', '2|goalplan'),
@@ -210,7 +211,7 @@
         'Module là phần học thêm ngoài khóa chính. Bạn dùng thử miễn phí được vài bài của mỗi module. Bạn mua một lần để mở toàn bộ và dùng khi có khóa học còn hạn. Nếu chưa có khóa còn hạn, bạn mua module cùng khóa trong một đơn.', [
           I('Thời hạn', 'Module dùng được khi bạn còn ít nhất một khóa còn hạn. Nếu module đang tạm khóa, bạn gia hạn một khóa bất kỳ là dùng lại được.', 'text:Bạn dùng module được trong bao lâu?'),
           I('Module đã sở hữu', 'Nhãn Đã sở hữu và nút Vào học.', 'box:Bộ sưu tập từ vựng'),
-          I('Module dùng thử', 'Nhãn Dùng thử cho biết số bài miễn phí. Bấm để học thử.', 'box:Luyện gõ nhanh'),
+          I('Module dùng thử', 'Nhãn Dùng thử cho biết số bài miễn phí. Bấm để học thử. Lúc mua, bạn bấm nút chữ i cuối mỗi module để xem module đó học gì.', 'box:Luyện gõ nhanh'),
           I('Giá', 'Giá mua một lần. Mua từ 2 module được giảm thêm.', 'text:/ module')
         ], '', '#/module'),
       P(H, 'Module khác', 'tu-vung', 'Bộ sưu tập từ vựng và Sổ tay của tôi',

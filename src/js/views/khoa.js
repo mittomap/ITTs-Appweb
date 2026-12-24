@@ -10,11 +10,21 @@
   const coBai = (c) => A.courseHasLessons(c) && !!(c.owned || A.viaAlt(c.id) || c.content || soan());
   const stage = (c) => { const r = A.stageRange(c), s = A.speedTx(c); return r ? U('ownStage', { chang: r }) + (s ? ' ' + s : '') : A.courseName(c); };
   /* Ô trình độ của chặng: ô vuông bo góc, viền chạy theo phần trăm đã học, học xong thì thành dấu tích (vòng tròn là của bài). Dùng ở trang khóa và cột bài màn học */
-  A.oChang = (c, nay) => { const p = A.courseAccess(c.id) !== 'none' ? A.courseProgress(c) : 0, xong = p >= 100; return `<span class="o-ch${nay ? ' nay' : ''}${xong ? ' xong' : ''}" style="--p:${p}" aria-hidden="true"><span>${xong ? icon.check(18) : esc(String(c.target || '').replace(/\+$/, ''))}</span></span>`; };
+  A.oChang = (c, nay) => { const p = A.courseAccess(c.id) !== 'none' ? A.courseProgress(c) : 0, xong = p >= 100; return `<span class="o-ch${nay ? ' nay' : ''}${xong ? ' xong' : ''}" style="--p:${p}" aria-hidden="true"><span><small>${esc(c.exam)}</small><b>${xong ? icon.check(12) : ''}${esc(String(c.target || '').replace(/\+$/, ''))}</b></span></span>`; }; /* ghi đủ "VSTEP B1" (anh 24/12/2026) */
   /* Các chặng của khóa, từ thấp tới cao. Bản học nhanh (altOf) đứng sau chặng gốc, chỉ hiện khi đã có hoặc đã đủ chương trình. mo: mã chặng vào từ link, luôn có mặt */
   A.examStages = (ex, mo) => {
     const P = A.pathOf(ex), rk = (c) => { const i = P.indexOf(c.altOf || c.id); return (i < 0 ? 99 : i) + (c.altOf ? 0.5 : 0); };
     return A.COURSES.filter((c) => c && c.exam === ex && (c.id === mo || c.owned || (!c.draft && P.includes(c.id) && (!c.altOf || A.curReady(c))))).sort((a, b) => rk(a) - rk(b));
+  };
+  /* Hàng "Khóa học của bạn" ở trang Khóa học (anh 24/12/2026: "liệt kê các khoá học đã chọn hoặc đã học, bấm vào thì nó vào trang khoá học, để người ta xem theo cách thông thường", "vẫn đủ nổi bật nhé").
+     Mỗi kỳ thi một thẻ, bấm cả thẻ là vào trang khóa, mở đúng chặng đang học. Không ghi số bài đã học: thẻ mục tiêu bên dưới đã ghi theo chặng, hai số khác mẫu số dễ rối */
+  A.khoaList = (X) => {
+    const L = X.map((ex) => { const S = A.examStages(ex); return { ex, S, cs: S.filter((c) => !c.altOf) }; }).filter((x) => x.cs.length); if (!L.length) return '';
+    const the = ({ ex, S, cs }) => {
+      const own = S.filter((c) => c.owned), het = own.length && !own.some(on), hocRoi = S.some((c) => A.sessionsOf(c.id).some((s) => A.sessionStats(s).started || A.sessionStats(s).done)), L0 = own.length ? A.goalLegs(ex).L : [], xong = L0.length && L0.every((c) => A.courseTotalN(c) && A.courseDoneN(c) >= A.courseTotalN(c)); /* xong = xong các chặng tới mục tiêu, như thẻ mục tiêu bên dưới */
+      const [mau, chu] = !own.length ? (hocRoi ? ['t-gray', U('khTry')] : []) : het ? ['t-red', U('mapExp')] : xong ? ['t-grn', U('ckDone')] : hocRoi ? ['kh-on', U('ownOn')] : ['t-gray', U('khNew')];
+      return `<a class="kh-c" data-kh="${esc(ex)}" href="${A.url.course(ex.toLowerCase())}" style="--ex:${esc(((A.EXAMS || {})[ex] || {}).color || 'var(--ac)')}"><span class="kh-i" aria-hidden="true">${icon.book(22)}</span><span class="kh-t"><b>${esc(U('ckTitle', { kythi: ex }))}</b><small>${esc(U('ckSum', { n: cs.length, bai: cs.reduce((n, c) => n + A.courseTotalN(c), 0) }))}</small></span>${chu ? `<span class="tag ${mau}">${esc(chu)}</span>` : ''}<span class="kh-v"><span>${esc(U('khGo'))}</span>${icon.next(18)}</span></a>`; };
+    return `<section class="kh" data-tour-at="kh-list" aria-labelledby="khH"><h2 id="khH">${esc(U(L.some((x) => x.S.some((c) => c.owned)) ? 'khTitle' : 'khTitle0'))}</h2><div class="kh-l n${Math.min(3, L.length)}">${L.map(the).join('')}</div></section>`;
   };
   /* Chặng đang học trong một kỳ thi: cùng thứ tự với thẻ mục tiêu (A.goalOwnCard) */
   A.examCur = (ex) => {

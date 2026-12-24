@@ -5,16 +5,18 @@
   /* Mở thẳng link một mục đang khóa: thay mục lịch sử bằng trang danh sách rồi mới hiện chỗ mua, để nút Back không quay lại mục khóa và bị đẩy đi lần nữa */
   A.lockedLink = (id) => { const at = A.loc.hash; setTimeout(() => { if (A.loc.hash !== at) return; A.loc.replace((A.MODULES[id] || {}).href || '#/module'); setTimeout(() => A.showModule(id), 80); }, 50); };
   A.MODULES = {
-    vocab: { id: 'vocab', name: 'Bộ sưu tập từ vựng', unit: 'topic', href: '#/module/tu-vung', price: A.MODULE_PRICE, trial: 3, desc: 'Từ vựng theo topic có hình, phiên âm, nghĩa Anh, Việt và câu ví dụ.', color: '#C2410C', tint: '#FFF1E4' },
-    type: { id: 'type', name: 'Luyện gõ nhanh', href: '#/module/luyen-go', price: A.MODULE_PRICE, trial: 3, desc: 'Bạn nhìn câu mẫu và chép lại, app tính số từ mỗi phút.', color: '#1D4ED8', tint: '#E8F0FE' },
-    dict: { id: 'dict', name: 'Nghe chép chính tả', href: '#/module/nghe-chep', price: A.MODULE_PRICE, trial: 3, desc: 'Bạn nghe đoạn mẫu rồi gõ lại.', color: '#9333EA', tint: '#F3E8FF' },
-    pic: { id: 'pic', name: 'Nhìn tranh gõ từ vựng', href: '#/module/nhin-tranh', price: A.MODULE_PRICE, trial: 2, desc: 'Bạn nhìn hình và gõ đúng từ tiếng Anh.', color: '#0F766E', tint: '#E0F5F2' }
+    vocab: { id: 'vocab', name: 'Bộ sưu tập từ vựng', unit: 'topic', href: '#/module/tu-vung', price: A.MODULE_PRICE, trial: 3, desc: 'Từ vựng theo topic có hình, phiên âm, nghĩa Anh, Việt và câu ví dụ.', tips: ['{n} chủ đề, mỗi chủ đề 8 đến 10 từ', 'Có xin việc, du lịch, sức khỏe, môi trường và các chủ đề hay gặp khác'], color: '#C2410C', tint: '#FFF1E4' },
+    type: { id: 'type', name: 'Luyện gõ nhanh', href: '#/module/luyen-go', price: A.MODULE_PRICE, trial: 3, desc: 'Bạn nhìn câu mẫu và chép lại, app tính số từ mỗi phút.', tips: ['Gõ sai chữ nào thì chữ đó hiện màu vàng', 'Câu ngắn, đoạn văn và bài viết theo nội dung VSTEP', 'Hợp khi bạn thi trên máy mà gõ còn chậm'], color: '#1D4ED8', tint: '#E8F0FE' },
+    dict: { id: 'dict', name: 'Nghe chép chính tả', href: '#/module/nghe-chep', price: A.MODULE_PRICE, trial: 3, desc: 'Bạn nghe đoạn mẫu rồi gõ lại.', tips: ['Chỉnh được tốc độ đọc, bí thì bấm Gợi ý hoặc Xem đáp án', 'Câu ngắn, đoạn văn và bài viết theo nội dung VSTEP, chung kho bài với Luyện gõ nhanh', 'Giọng đọc là giọng máy'], color: '#9333EA', tint: '#F3E8FF' },
+    pic: { id: 'pic', name: 'Nhìn tranh gõ từ vựng', href: '#/module/nhin-tranh', price: A.MODULE_PRICE, trial: 2, desc: 'Bạn nhìn hình và gõ đúng từ tiếng Anh.', tips: ['{n} bài, mỗi bài 8 hình cùng chủ đề', 'Bí thì bấm Gợi ý để mở từng chữ cái, bấm Nghe để nghe giọng máy đọc', 'Hợp khi bạn mới bắt đầu, còn ít từ'], color: '#0F766E', tint: '#E0F5F2' }
   };
   const owned = (id) => !!((store.get().modules || {})[id]);
   A.modOwned = owned;
   A.modHetAll = () => Object.keys(A.MODULES).every(owned); /* đã có đủ module: không nhắc giá, dùng thử, mức giảm nữa */
   /* Số bài thử của một module, một nguồn cho mọi màn: Luyện gõ, Nghe chép có 3 mức, mỗi mức thử M.trial bài */
   A.modTryN = (M) => (M.id === 'type' || M.id === 'dict' ? 3 : 1) * M.trial;
+  /* Tổng số bài của một module cho popup nút chữ i. Luyện gõ, Nghe chép không ghi số (trả 0): kho bài lấy từ bài học tải sau và cả từ học viên tự lưu nên số đổi theo máy */
+  A.modTotal = (id) => (({ vocab: A.VTOPICS, pic: A.PIC_SETS, shadow: A.SHADOW, phrase: A.PHRASES })[id] || []).length;
   A.modLocked = (id, idx) => idx >= A.MODULES[id].trial && ((A.auth && A.auth.trial) || !owned(id) || (A.appActive && !A.appActive()));
   A.lockTag = () => `<span class="tag t-gray mod-lock">${icon.lock(12)} Mua để mở</span>`;
   /* A.showModule (mua module): account.js, theo quy tắc chỉ bán khi có khóa còn hạn hoặc mua kèm khóa */
