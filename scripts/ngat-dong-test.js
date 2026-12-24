@@ -2,7 +2,7 @@
    Mở mọi trang của từng loại người dùng, admin, Cổng Mentor ở máy tính, máy tính bảng và điện thoại, đo chỗ xuống dòng thật trên màn (ngat-dong-do.js):
    chữ rớt lẻ ở dòng cuối, cụm bị tách (30 / phút, VSTEP / B1, A2 / → B1), khung chữ hẹp làm xuống dòng sớm khi còn chỗ, chữ tràn khung.
      python3 scripts/may-chu.py &  node scripts/ngat-dong-test.js [loại người dùng] [cỡ]     (~2 phút; smoke-test tự gọi). GHI=file.json: ghi mọi chỗ tìm thấy. */
-const { chromium } = require('./chu-thuong.js'), fs = require('fs'), DO = require('./ngat-dong-do.js');
+const { chromium } = require('playwright'), fs = require('fs'), DO = require('./ngat-dong-do.js');
 const O = (process.env.BASE || 'http://localhost:8765/index.html').replace(/index\.html.*$/, ''), [ONLY, COO] = process.argv.slice(2), DAY = 864e5;
 const CO = { rong: [1920, 950], mt: [1366, 768], bang: [820, 1100], dt: [390, 844], nho: [360, 740] };
 const goi = (ids, ago) => ids.map((cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months: 6, bundle: cid.split('-')[0].toUpperCase(), price: 1, paid: 1 }));
@@ -32,7 +32,7 @@ const TH = new Map(); let man = 0, hong = 0;
     if (W) for (const t of ['app', 'mentor', 'module']) { await p.evaluate((t) => { location.hash = '#/khoa-hoc'; App.showShop({ tab: t }); }, t).catch(() => {}); await p.waitForTimeout(220); await soi(p, ai, co, 'Mua thêm, ' + t); await p.keyboard.press('Escape'); await p.waitForTimeout(80); }
     await p.context().close(); };
   const nhanSu = async (ai, tr, co) => { const p = await mo(co); await p.goto(O + tr); await p.evaluate(() => { localStorage.setItem('itts-mp-key', 'mentor-12345'); ['itts-tour-off', 'itts-admin-tour-off'].forEach((k) => localStorage.setItem(k, '1')); });
-    await p.goto('about:blank'); await p.goto(O + tr); await p.waitForTimeout(900); const M = await p.$$eval('nav a[href^="#/"]', (a) => [...new Set(a.map((x) => x.getAttribute('href')))]); if (M.length < 4) { hong++; console.log('LỖI ' + ai + ': chỉ thấy ' + M.length + ' mục'); }
+    await p.goto('about:blank'); await p.goto(O + tr); await p.waitForFunction(() => document.querySelectorAll('nav a[href^="#/"]').length > 3, null, { timeout: 10000 }).catch(() => {}); await p.waitForTimeout(300); const M = await p.$$eval('nav a[href^="#/"]', (a) => [...new Set(a.map((x) => x.getAttribute('href')))]); if (M.length < 4) { hong++; console.log('LỖI ' + ai + ': chỉ thấy ' + M.length + ' mục'); }
     for (const h of M) { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(200); await soi(p, ai, co, h); } await p.context().close(); };
   const V = []; for (const co of Object.keys(CO)) { if (COO && !COO.split(',').includes(co)) continue; Object.keys(NGUOI).forEach((a) => { if (!ONLY || a === ONLY) V.push(() => hocVien(a, co)); }); [['admin', 'admin.html'], ['Cổng Mentor', 'mentor.html']].forEach(([a, tr]) => { if ((!ONLY || a === ONLY) && (co === 'mt' || co === 'dt')) V.push(() => nhanSu(a, tr, co)); }); }
   await Promise.all([0, 1, 2, 3].map(async () => { while (V.length) await V.shift()(); })); await b.close();
