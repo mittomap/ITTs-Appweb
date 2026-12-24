@@ -18,7 +18,7 @@ function thiHas() { return !!SpreadsheetApp.getActiveSpreadsheet().getSheetByNam
 function thiGet(id) { return thiAll().filter(function (x) { return x.id === id; })[0]; }
 function thiAdm(p) { return typeof afiAdminOk === 'function' ? afiAdminOk(p.key) : (mqProp('MENTOR_KEY').length >= 8 && String(p.key || '') === mqProp('MENTOR_KEY')); }
 function thiWant(o) { return o.month ? (o.weeks && o.weeks.length ? 'Tuần ' + o.weeks.join(', ') + ' ' : '') + 'tháng ' + o.month.slice(5) + '/' + o.month.slice(0, 4) : 'Chưa rõ, cần tư vấn'; }
-function thiRow(o) { var i = o.info; return [o.id, mqTime(o.at), mqTxt(i.fullName), "'" + i.phone, mqTxt(o.exam + ' ' + o.test), thiWant(o), mqTxt(o.city), THI_ST[o.status] || o.status, mqTxt([o.place, o.date].filter(Boolean).join(', ')), mqTxt(o.by || ''), JSON.stringify(o)]; }
+function thiRow(o) { var i = o.info; return [o.id, mqTime(o.at), mqTxt(i.fullName + (o.demo ? ' (mẫu)' : '')), "'" + i.phone, mqTxt(o.exam + ' ' + o.test), thiWant(o), mqTxt(o.city), THI_ST[o.status] || o.status, mqTxt([o.place, o.date].filter(Boolean).join(', ')), mqTxt(o.by || ''), JSON.stringify(o)]; }
 function thiSave(o) { var sh = thiTab(), row = thiRow(o), f = sh.getRange('A:A').createTextFinder(o.id).matchEntireCell(true).findNext(); if (f) sh.getRange(f.getRow(), 1, 1, row.length).setValues([row]); else sh.appendRow(row); }
 function thiDrop(id) { var sh = thiTab(), f = sh.getRange('A:A').createTextFinder(id).matchEntireCell(true).findNext(); if (f && f.getRow() > 1) sh.deleteRow(f.getRow()); }
 /* Bản gửi ra ngoài: bỏ mã chủ, che số giấy tờ */
@@ -26,7 +26,7 @@ function thiOut(o, adm) { var r = JSON.parse(JSON.stringify(o)), n = String(r.in
 function thiAdmOut(o) { return thiOut(o, true); }
 function thiHist(o, note, now) { o.hist = (o.hist || []).concat([{ s: o.status, at: now, note: note }]).slice(-40); o.upd = now; }
 /* Mỗi tài khoản 20 lượt trong 6 giờ, cả hệ thống 200 lượt mỗi giờ: người lạ không đổ đầy được danh sách */
-function thiFlood(owner) { var C = CacheService.getScriptCache(), g = 'thiall_' + Math.floor(Date.now() / 3600000), k = 'thi_' + owner.slice(0, 24), m = +C.get(g) || 0, n = +C.get(k) || 0; if (m >= 200 || n >= 20) return true; C.put(g, String(m + 1), 3700); C.put(k, String(n + 1), 21600); return false; }
+function thiFlood(owner, max) { /* tài khoản mẫu được 100 lượt để thử */ var C = CacheService.getScriptCache(), g = 'thiall_' + Math.floor(Date.now() / 3600000), k = 'thi_' + owner.slice(0, 24), m = +C.get(g) || 0, n = +C.get(k) || 0; if (m >= 200 || n >= max) return true; C.put(g, String(m + 1), 3700); C.put(k, String(n + 1), 21600); return false; }
 function thiClean(now) { var C = CacheService.getScriptCache(); if (C.get('thi_clean')) return; thiAll().filter(function (x) { return now - (x.upd || x.at) > THI_KEEP; }).slice(0, 20).forEach(function (x) { thiDrop(x.id); }); C.put('thi_clean', '1', 21600); }
 
 function thiQuick(p) {
@@ -93,7 +93,7 @@ function thiRun(p) {
   var khac = o && Object.keys(want).some(function (k) { return JSON.stringify(want[k]) !== JSON.stringify(o[k]); });
   /* Gửi lại vì mạng chập chờn: y hệt bản đã nhận thì thôi; khác (học viên quay lại sửa rồi gửi) thì tính là sửa */
   if (o && p.edit !== '1' && !khac && Object.keys(info).every(function (k) { return info[k] === (o.info[k] || ''); })) return { ok: true, o: thiOut(o) };
-  if (thiFlood(owner)) return thiErr('many');
+  if (thiFlood(p.demo === '1' ? 'mau' + owner : owner, p.demo === '1' ? 100 : 20)) return thiErr('many');
   var n = o || { id: id, owner: owner, at: now, status: 'received', hist: [], msg: '', place: '', date: '', time: '', fee: '', sbd: '', score: '' };
   Object.keys(want).forEach(function (k) { n[k] = want[k]; }); n.info = info; n.agree = now;
   if (o && n.status === 'fix') n.status = 'received';

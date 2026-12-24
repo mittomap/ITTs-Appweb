@@ -1,6 +1,6 @@
 /* Luồng đăng ký thi: admin › Việc cần xử lý › Đăng ký thi (docs/luong/dang-ky-thi.md). Học viên gửi thông tin và tuần muốn thi (src/js/views/examreg.js),
    nhân viên tìm lịch, liên hệ, rồi ghi lịch đã chốt ở đây; app của học viên tự thấy. Dữ liệu ở máy chủ (scripts/apps-script/thi.gs, mentor_thi_...),
-   mở bằng mật khẩu máy chủ như Đơn chuyển khoản. Đăng ký của tài khoản mẫu chỉ nằm trên trình duyệt này, có nhãn Mẫu.
+   mở bằng mật khẩu máy chủ như Đơn chuyển khoản. Đăng ký của tài khoản mẫu (demo) và bản chỉ nằm trên trình duyệt này (dùng thử) có nhãn Mẫu.
    admin.js gọi A.admPages.examregs(id) để vẽ; nút dùng data-era. */
 (function (A) {
   if (!window.ITTS_ADMIN) return;
@@ -38,7 +38,7 @@
     const chips = [['open', 'Đang xử lý']].concat(ST().map((s) => [s.id, name(s)]), [['all', 'Tất cả']]);
     const M = L.filter((r) => inF(r, X.f) && hit(r, X.q)), P = A.pager('examregs', M, { admin: true, key: X.f + X.q });
     const row = (r) => { const i = r.info || {}, d = r.date ? days(r.date) : null, fixed = r.date && ['agree', 'registered', 'scored'].includes(r.status);
-      return `<tr><td data-l="Gửi lúc" class="qtr-nowrap">${esc(U().dtx(r.at))}</td><td data-l="Học viên"><b>${esc(i.fullName || '')}</b>${r.local ? ' <span class="tag t-gray">Mẫu</span>' : ''}<br><small class="qtr-mute">${esc(i.phone || '')}</small></td>
+      return `<tr><td data-l="Gửi lúc" class="qtr-nowrap">${esc(U().dtx(r.at))}</td><td data-l="Học viên"><b>${esc(i.fullName || '')}</b>${r.local || r.demo ? ' <span class="tag t-gray">Mẫu</span>' : ''}<br><small class="qtr-mute">${esc(i.phone || '')}</small></td>
         <td data-l="Kỳ thi">${esc(r.exam)}${r.level ? ' ' + esc(r.level) : ''}${r.test ? `<br><small class="qtr-mute">${esc(r.test)}</small>` : ''}</td>
         <td data-l="${fixed ? 'Đã chốt' : 'Muốn thi'}">${fixed ? `<b>${esc(A.regDmy(r.date))}</b>${d >= 0 ? ` <span class="qtr-mute">còn ${d} ngày</span>` : ''}<br><small class="qtr-mute">${esc(r.place)}</small>` : `${esc(A.regWant(r, true))} ${A.regSoon(r) && WAIT.includes(r.status) ? '<span class="tag er-t-red">Gấp</span>' : ''}<br><small class="qtr-mute">${esc(r.city || '')}${r.need ? ' · cần chứng chỉ trước ' + esc(A.regDmy(r.need)) : ''}</small>`}</td>
         <td data-l="Trạng thái">${tag(r.status)}${okTag(r)}${r.by ? `<br><small class="qtr-mute">${esc(r.by)}</small>` : ''}</td><td class="act"><a class="qtr-btn ghost sm" href="${esc(H('examregs', r.id))}">Mở</a></td></tr>`; };
@@ -58,7 +58,7 @@
       return `<div class="qtr-ph"><div>${back}<h1>${need ? 'Đăng ký thi' : 'Không tìm thấy đăng ký này'}</h1>${need ? '' : `<p class="qtr-mute">${esc(X.err ? errText(X.err) : 'Có thể học viên đã xóa.')}</p>`}</div></div>${need ? keyCard() : ''}`; }
     const v = val(r), i = r.info || {}, inp = (k, t, ph, type) => `<label class="qtr-f"><span>${t}</span><input class="qtr-in" data-erf="${k}" type="${type || 'text'}" value="${esc(v[k] || '')}" placeholder="${esc(ph || '')}"></label>`;
     const kv = (k, x) => `<div><span>${esc(k)}</span><b>${x}</b></div>`;
-    return `<div class="qtr-ph"><div>${back}<h1>${esc(i.fullName || '')} ${tag(r.status)}${okTag(r)}${A.regSoon(r) && WAIT.includes(r.status) ? ' <span class="tag er-t-red">Gấp</span>' : ''}</h1><p class="qtr-mute">${esc([r.exam, r.level, r.test].filter(Boolean).join(' · '))} · gửi lúc ${esc(U().dtx(r.at))}${r.local ? ' · tài khoản mẫu, chỉ nằm trên máy này' : ''}</p></div>
+    return `<div class="qtr-ph"><div>${back}<h1>${esc(i.fullName || '')} ${tag(r.status)}${okTag(r)}${A.regSoon(r) && WAIT.includes(r.status) ? ' <span class="tag er-t-red">Gấp</span>' : ''}</h1><p class="qtr-mute">${esc([r.exam, r.level, r.test].filter(Boolean).join(' · '))} · gửi lúc ${esc(U().dtx(r.at))}${r.local ? ' · chỉ nằm trên máy này' : r.demo ? ' · tài khoản mẫu' : ''}</p></div>
         <div class="qtr-ra">${/^0\d{9}$/.test(i.phone || '') ? `<a class="qtr-btn ghost" href="tel:${esc(i.phone)}">Gọi ${esc(i.phone)}</a><button type="button" class="qtr-btn ghost" data-era="zalo">Nhắn Zalo</button>` : ''}<button type="button" class="qtr-ib danger" data-era="rm" aria-label="Xóa đăng ký">${U().IC.trash}</button></div></div>
       <div class="er-qtr-grid"><div class="er-qtr-col"><section class="qtr-card"><h2>Học viên muốn</h2><div class="er-kv">${A.regWantRows(r)}</div></section>
         <section class="qtr-card" data-tour-at="er-update"><h2>Cập nhật cho học viên</h2>

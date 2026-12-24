@@ -9,6 +9,11 @@
    Ảnh điện thoại thuộc cùng nhóm với ảnh máy tính ngay trước nó; tiền tố "2|" ở chỗ chỉ nghĩa là nhóm ảnh thứ 2. */
 const A = 'index.html', AD = 'admin.html';
 const dm = (o) => [Object.assign({ vp: 'd' }, o), Object.assign({ vp: 'm' }, o)];
+/* Đăng ký thi: app không tạo đăng ký mẫu nữa (anh 24/12/2026), máy chụp tự đặt một đăng ký để ảnh có nội dung */
+const DKT = (() => { const d = new Date(Date.now() + 45 * 864e5), N = d.toISOString().slice(0, 10), t = (n) => Date.now() - n * 864e5;
+  return (k, x) => ({ [k]: JSON.stringify([Object.assign({ id: 'eranh1', at: t(6), upd: t(1), status: 'registered', exam: 'VSTEP', test: '', level: 'B1', month: N.slice(0, 7), weeks: [Math.min(4, Math.ceil(+N.slice(8) / 7))], city: 'TP.HCM', need: '', note: '',
+    info: { fullName: 'Trần Thị Hà', dob: '2002-03-04', gender: 'Nữ', birthPlace: 'Đồng Nai', ethnic: 'Kinh', nationality: 'Việt Nam', idType: 'CCCD', idNo: '••••1234', idIssue: '2021-05-20', idPlace: 'Bộ Công an', idExpiry: '', phone: '0987111222', email: 'ha@example.com', address: '1 Lê Lợi, TP.HCM', org: 'Trường ĐH Mở TP.HCM', studentId: '', purpose: 'Chuẩn đầu ra tốt nghiệp', specialNote: '' },
+    place: 'Trường ĐH Sư phạm TP.HCM', date: N, time: '7:30', fee: '', sbd: '', score: '', by: '', msg: 'Số báo danh sẽ có khoảng 1 tuần trước ngày thi.', hist: [{ s: 'received', at: t(6), note: 'Học viên gửi thông tin' }, { s: 'registered', at: t(1), note: '' }] }, x)]) }); })(), DKT1 = DKT('itts-exam-regs', { srv: 1 }), DKT2 = DKT('itts-exam-regs~uanh', {});
 const RE = ['button:has-text("Làm lại cả phần")', '.dlg [data-dlg="1"]']; /* Làm lại cả phần giờ hỏi trước (docs/10 mục 27): bấm đồng ý */
 module.exports = {
   /* nhóm 1 tab Đã sở hữu; nhóm 2 tab APTIS (bản mẫu chưa có khóa APTIS), mục tiêu B1: các đường + khóa cấp tốc; nhóm 3 mục tiêu B2: đường có Trọn bộ. Kiểu D (Chọn theo mục tiêu) */
@@ -34,8 +39,8 @@ module.exports = {
   'tu-vung': [...dm({ route: '#/module/tu-vung' }), ...dm({ route: '#/module/tu-vung/so-tay' })],
   'nhin-tranh': [{ route: '#/module/nhin-tranh', vp: 'd' }, { route: '#/module/shadowing', vp: 'd' }, { route: '#/module/cau-mau', vp: 'd' }],
   'nha-tien-tri': dm({ route: '#/', thi: 300, click: 'text=Dựa vào gì?', scroll: 'odds' }),
-  'dang-ky-thi': [...dm({ route: '#/dang-ky-thi' }), ...dm({ route: '#/dang-ky-thi/moi' })],
-  'ho-so-thi': [{ app: AD, route: '#/ho-so-thi', vp: 'd', click: '[data-era=f][data-v=all]' }], /* máy chụp không có mật khẩu máy chủ: chỉ thấy đăng ký của tài khoản mẫu */
+  'dang-ky-thi': [...dm({ route: '#/dang-ky-thi', ls: DKT1 }), ...dm({ route: '#/dang-ky-thi/moi', ls: DKT1 })],
+  'ho-so-thi': [{ app: AD, route: '#/ho-so-thi', vp: 'd', ls: DKT2, click: '[data-era=f][data-v=all]' }], /* máy chụp không có mật khẩu máy chủ: chỉ thấy đăng ký nằm trên máy */
   'hoi-tutor': dm({ route: '#/', click: '[data-tour-at="tutor"]' }),
   'hoi-mentor': [{ route: '#/hoi-mentor', vp: 'd', h: 1800, ls: { 'itts-mq-force': 'open' } }, { route: '#/hoi-mentor', vp: 'm', ls: { 'itts-mq-force': 'open' } }],
   /* cuốn quản trị */
