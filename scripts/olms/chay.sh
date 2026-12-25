@@ -42,7 +42,8 @@ for lan in 1 2 3; do
     ./scripts/build.sh > "$TMP/build.log" 2>&1 || { tail -15 "$TMP/build.log"; hong "Build lỗi."; }
     git add src dist *.html version.json huong-dan
     if [ -z "$SRV" ]; then python3 scripts/may-chu.py >/dev/null 2>&1 & SRV=$!; sleep 1; fi
-    MENTOR_E2E=0 node scripts/smoke-test.js > "$TMP/smoke.log" 2>&1 || { grep FAIL "$TMP/smoke.log" | head -20 | tee -a "$SUM"; hong "Kiểm tự động không đạt (danh sách ở trên)."; }
+    # chạy song song (~30 phút): kiểm tuần tự mất 45 phút, main có bản mới giữa chừng phải làm lại là quá giờ
+    LAI=1 ./scripts/kiem-nhanh.sh > "$TMP/smoke.log" 2>&1 || { grep -E "FAIL|LỖI" "$TMP/smoke.log" | head -20 | tee -a "$SUM"; hong "Kiểm tự động không đạt (danh sách ở trên)."; }
   fi
   git add src docs scripts/olms/moc.json
   git diff --cached --quiet && { bao "Không có gì mới."; exit 0; }

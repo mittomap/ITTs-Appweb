@@ -5,6 +5,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 ## 25/12/2026
 
 - **Màn học viết bằng React** (VSTEP, APTIS, TOEIC, link câu mẫu): 36 trong 44 màn học viên. Dùng và nhìn như cũ; so với bản cũ bằng cách cho máy bấm ngẫu nhiên cùng một đường trên cả hai bản. Mẹo đang mở không tự đóng lại khi bấm câu trả lời trên điện thoại; bấm Đã hiểu thì lời chỉ dẫn không hiện lại. docs/luong/next-postgres.md mục Màn React. Còn khung app, vài màn nhỏ, admin, Cổng Mentor.
+- **Bộ kiểm trên GitHub không treo nữa**: sáng nay một bài kiểm đứng im 64 phút làm cả lượt quá giờ, và nội dung OLMS mới (118 mục) không lên app. Giờ mỗi bài kiểm có hạn 20 phút rồi tự chạy lại; lượt cập nhật OLMS kiểm song song, còn khoảng 30 phút thay vì 45. scripts/kiem-nhanh.sh, scripts/olms/chay.sh.
 - **Màn học: ba lỗi đã có từ trước, sửa cùng lúc.** (1) Đang viết bài luận mà rời trang rồi quay lại thì ô trống, gõ một chữ là đè mất bài: giờ bài còn nguyên. (2) Tài khoản đồng bộ từ máy khác về giữa buổi thì các câu làm sau đó không được lưu: màn học luôn đọc bản dữ liệu mới nhất. (3) Màn thấp, cột bài thò dưới mép 60px tới lúc cuộn. Thêm: chấm xong bằng bàn phím thì con trỏ đứng ở nút Tiếp tục, trình đọc màn hình đọc nhận xét. Kiểm: scripts/man-react-test.js, phần Màn học.
 - **Hỏi Mentor, Bộ sưu tập danh hiệu, Tài liệu và bài thầy giao viết bằng React**: 34 trong 44 màn học viên. Dùng và nhìn như cũ, đã so từng bước với bản cũ và chạy bài kiểm hai phía học viên, Mentor. docs/luong/next-postgres.md mục Màn React. Còn màn học, khung app, admin, Cổng Mentor.
 
