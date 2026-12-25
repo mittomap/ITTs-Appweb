@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 25/12/2026
 
+- **Trang quản trị và Cổng Mentor viết bằng React** (trừ trình soạn bài, làm tiếp sau). Nhìn và dùng như cũ: so 260 trang, 200 thao tác bấm, gõ và từng bước trực của Mentor với bản cũ. docs/luong/next-postgres.md mục Màn quản trị.
 - **Mọi màn học viên và khung app viết bằng React**: thêm menu, thanh trên, thanh tab, trang nhận voucher tài trợ, thẻ mời đăng nhập, đề và bài đang khóa, bài đang soạn, không tìm thấy. Nhìn và dùng như cũ, đã so 156 lượt mở trang với bản cũ. Bỏ Trang chủ khách đời cũ (chỉ hiện khi tắt Trang chọn lộ trình trong admin) cùng 97 câu chữ của nó; giờ tắt trang đó thì Trang chủ khách là trang Học thử. Ruột Sổ tay viết lại cùng lúc với admin. docs/luong/next-postgres.md mục Màn React. Còn admin, Cổng Mentor.
 - **Sửa kèm**: khách mở trang cần đăng nhập không còn thấy menu của học viên lúc trang đang tải; địa chỉ lạ báo Không tìm thấy ngay, không chờ tải hết app; đang dùng thử mà mở Giỏ hàng thì màn đang xem không bị trắng; câu ở trang đăng nhập Mentor ngắn lại (bộ kiểm GitHub báo dư dòng). Kiểm: scripts/man-react-test.js.
 - **Màn học viết bằng React** (VSTEP, APTIS, TOEIC, link câu mẫu): 36 trong 44 màn học viên. Dùng và nhìn như cũ; so với bản cũ bằng cách cho máy bấm ngẫu nhiên cùng một đường trên cả hai bản. Mẹo đang mở không tự đóng lại khi bấm câu trả lời trên điện thoại; bấm Đã hiểu thì lời chỉ dẫn không hiện lại. docs/luong/next-postgres.md mục Màn React. Còn khung app, vài màn nhỏ, admin, Cổng Mentor.

@@ -9,8 +9,6 @@
   const KEY = () => (A.mq && A.mq.AKEY) || 'itts-mq-key', key = () => localStorage.getItem(KEY()) || '', WK = 'itts-adm-ten', me = () => String(localStorage.getItem(WK) || '').trim();
   const api = () => (A.afi && A.afi.api ? A.afi.api() : '');
   const ST = () => A.REG_STATUS, st = (id) => ST().find((s) => s.id === id) || ST()[0], name = (s) => s.adm || s.name;
-  const tag = (id) => `<span class="tag er-t-${st(id).tone}">${esc(name(st(id)))}</span>`;
-  const okTag = (r) => (r.status === 'agree' && r.ok ? ' <span class="tag er-t-grn">Học viên đã đồng ý</span>' : '');
   const OPEN = ['received', 'finding', 'agree', 'fix'], WAIT = ['received', 'finding'];
   const on = () => U() && String(U().route()).split('/')[0] === 'examregs';
   const redraw = () => { if (on() && !X.ed) U().rerender(); };
@@ -27,52 +25,13 @@
   const hit = (r, q) => { const k = nrm(q).trim(), i = r.info || {}; return !k || [i.fullName, i.phone, i.email, r.exam, r.city, r.place].some((x) => nrm(x).includes(k)); };
   const inF = (r, f) => f === 'all' || (f === 'open' ? OPEN.includes(r.status) : r.status === f);
   const days = (d) => Math.round((new Date(d + 'T00:00:00') - new Date(A.today() + 'T00:00:00')) / 864e5);
-  const keyCard = () => `<section class="qtr-card" style="max-width:560px"><h2>Nhập mật khẩu máy chủ để xem đăng ký thi</h2><p class="qtr-mute">${U().keyHint}</p>
-      <form data-eraform="key" class="qtr-ra"><label class="vh" for="era-key">Mật khẩu máy chủ</label>${U().pwBox('<input id="era-key" class="qtr-in" type="password" autocomplete="off" placeholder="Mật khẩu máy chủ">', 'max-width:280px')}<button class="qtr-btn pri">Mở</button></form>${X.err === 'key' ? `<p class="mq-err" role="alert">${errText('key')}</p>` : ''}</section>`;
 
-  const page = (id) => {
-    if (id) return one(id); X.ed = null; X.id = X.no = '';
-    const H = U().secHref, need = !key() || X.err === 'key', L = list();
-    if (!need && !X.list && !X.err) load(true); else if (!need) load();
-    const head = `<div class="qtr-ph"><div><h1>Đăng ký thi</h1><p class="qtr-mute">Học viên gửi thông tin và tuần muốn thi. Bạn tìm lịch, gọi hoặc nhắn Zalo cho học viên, chốt xong thì ghi nơi thi, ngày thi vào đây để học viên thấy trong app.</p></div><div class="qtr-ra" data-tour-at="er-links">${need ? '' : '<button type="button" class="qtr-btn ghost" data-era="reload">Tải lại</button>'}<a class="qtr-btn ghost" href="${H('EXAM_CENTERS')}">Đơn vị tổ chức thi</a></div></div>`;
-    const chips = [['open', 'Đang xử lý']].concat(ST().map((s) => [s.id, name(s)]), [['all', 'Tất cả']]);
-    const M = L.filter((r) => inF(r, X.f) && hit(r, X.q)), P = A.pager('examregs', M, { admin: true, key: X.f + X.q });
-    const row = (r) => { const i = r.info || {}, d = r.date ? days(r.date) : null, fixed = r.date && ['agree', 'registered', 'scored'].includes(r.status);
-      return `<tr><td data-l="Gửi lúc" class="qtr-nowrap">${esc(U().dtx(r.at))}</td><td data-l="Học viên"><b>${esc(i.fullName || '')}</b>${r.local || r.demo ? ' <span class="tag t-gray">Mẫu</span>' : ''}<br><small class="qtr-mute">${esc(i.phone || '')}</small></td>
-        <td data-l="Kỳ thi">${esc(r.exam)}${r.level ? ' ' + esc(r.level) : ''}${r.test ? `<br><small class="qtr-mute">${esc(r.test)}</small>` : ''}</td>
-        <td data-l="${fixed ? 'Đã chốt' : 'Muốn thi'}">${fixed ? `<b>${esc(A.regDmy(r.date))}</b>${d >= 0 ? ` <span class="qtr-mute">còn ${d} ngày</span>` : ''}<br><small class="qtr-mute">${esc(r.place)}</small>` : `${esc(A.regWant(r, true))} ${A.regSoon(r) && WAIT.includes(r.status) ? '<span class="tag er-t-red">Gấp</span>' : ''}<br><small class="qtr-mute">${esc(r.city || '')}${r.need ? ' · cần chứng chỉ trước ' + esc(A.regDmy(r.need)) : ''}</small>`}</td>
-        <td data-l="Trạng thái">${tag(r.status)}${okTag(r)}${r.by ? `<br><small class="qtr-mute">${esc(r.by)}</small>` : ''}</td><td class="act"><a class="qtr-btn ghost sm" href="${esc(H('examregs', r.id))}">Mở</a></td></tr>`; };
-    const wait = !need && !X.list && !X.err;
-    return head + (need ? (L.length ? keyCard() : keyCard().replace('<section ', '<section data-tour-at="er-filter" ')) : X.err ? `<section class="qtr-card"><p class="mq-err" role="alert">${esc(errText(X.err))}</p></section>` : '') + (need && !L.length ? '' : `<div class="qtr-chips" data-tour-at="er-filter" role="group" aria-label="Lọc theo trạng thái">${chips.map(([f, t]) => `<button type="button" class="qtr-chip" data-era="f" data-v="${f}" aria-pressed="${X.f === f}">${esc(t)} <small>${L.filter((r) => inF(r, f)).length}</small></button>`).join('')}
-      <label class="vh" for="era-q">Tìm đăng ký</label><input id="era-q" class="qtr-in" data-eraq placeholder="Tìm tên, số điện thoại" value="${esc(X.q)}" style="max-width:240px"></div>
-      ${wait ? `<section class="qtr-card">${U().busy('Đang tải đăng ký thi…')}</section>` : M.length ? `<section class="qtr-card flush" data-pgl="examregs"><table class="qtr-tbl xep"><thead><tr><th>Gửi lúc</th><th>Học viên</th><th>Kỳ thi</th><th>Lịch thi</th><th>Trạng thái</th><th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>${P.rows.map(row).join('')}</tbody></table>${P.html}</section>`
-        : `<section class="qtr-card"><p class="qtr-mute">${X.q ? 'Không tìm thấy ai. Bạn thử số điện thoại, hoặc bấm Tất cả.' : need ? 'Bạn nhập mật khẩu ở trên thì thấy đăng ký học viên gửi.' : L.length ? 'Không có đăng ký nào ở mục này.' : 'Chưa có đăng ký nào. Học viên gửi ở trang Đăng ký thi trong app thì hiện ở đây.'}</p></section>`}`);
-  };
 
   const FLD = ['status', 'msg', 'place', 'date', 'time', 'fee', 'sbd', 'score'];
   const val = (r) => Object.assign({}, r, X.ed && X.ed.id === r.id ? X.ed.v : {});
-  const one = (id) => {
-    if (X.id !== id) { X.id = id; X.no = ''; X.ed = null; }
-    const H = U().secHref, back = `<p><a href="${H('examregs')}">‹ Đăng ký thi</a></p>`, r = list().find((x) => x.id === id);
-    if (!r) { const need = !key() || X.err === 'key'; if (!need && !X.list && !X.err) { load(true); return `<div class="qtr-ph"><div>${back}<h1>Đăng ký thi</h1></div></div><section class="qtr-card">${U().busy('Đang tải đăng ký thi…')}</section>`; }
-      return `<div class="qtr-ph"><div>${back}<h1>${need ? 'Đăng ký thi' : 'Không tìm thấy đăng ký này'}</h1>${need ? '' : `<p class="qtr-mute">${esc(X.err ? errText(X.err) : 'Có thể học viên đã xóa.')}</p>`}</div></div>${need ? keyCard() : ''}`; }
-    const v = val(r), i = r.info || {}, inp = (k, t, ph, type) => `<label class="qtr-f"><span>${t}</span><input class="qtr-in" data-erf="${k}" type="${type || 'text'}" value="${esc(v[k] || '')}" placeholder="${esc(ph || '')}"></label>`;
-    const kv = (k, x) => `<div><span>${esc(k)}</span><b>${x}</b></div>`;
-    return `<div class="qtr-ph"><div>${back}<h1>${esc(i.fullName || '')} ${tag(r.status)}${okTag(r)}${A.regSoon(r) && WAIT.includes(r.status) ? ' <span class="tag er-t-red">Gấp</span>' : ''}</h1><p class="qtr-mute">${esc([r.exam, r.level, r.test].filter(Boolean).join(' · '))} · gửi lúc ${esc(U().dtx(r.at))}${r.local ? ' · chỉ nằm trên máy này' : r.demo ? ' · tài khoản mẫu' : ''}</p></div>
-        <div class="qtr-ra">${/^0\d{9}$/.test(i.phone || '') ? `<a class="qtr-btn ghost" href="tel:${esc(i.phone)}">Gọi ${esc(i.phone)}</a><button type="button" class="qtr-btn ghost" data-era="zalo">Nhắn Zalo</button>` : ''}<button type="button" class="qtr-ib danger" data-era="rm" aria-label="Xóa đăng ký">${U().IC.trash}</button></div></div>
-      <div class="er-qtr-grid"><div class="er-qtr-col"><section class="qtr-card"><h2>Học viên muốn</h2><div class="er-kv">${A.regWantRows(r)}</div></section>
-        <section class="qtr-card" data-tour-at="er-update"><h2>Cập nhật cho học viên</h2>
-        <label class="qtr-f"><span>Trạng thái</span><select class="qtr-in" data-erf="status">${ST().map((x) => `<option value="${x.id}" ${v.status === x.id ? 'selected' : ''}>${esc(name(x))}</option>`).join('')}</select></label>
-        ${inp('place', 'Nơi thi', 'Ví dụ: Trường ĐH Sư phạm TP.HCM, 280 An Dương Vương')}<div class="er-qtr-2">${inp('date', 'Ngày thi', '', 'date')}${inp('time', 'Giờ, phòng thi', 'Ví dụ: 7:30, phòng 302')}</div>
-        <div class="er-qtr-2">${inp('fee', 'Lệ phí thi', 'Ví dụ: 1.800.000đ')}${inp('sbd', 'Số báo danh')}</div>${v.status === 'scored' || v.score ? inp('score', 'Điểm thi', r.exam === 'APTIS' ? 'Ví dụ: 152/200, B2' : 'Ví dụ: 6.5, bậc 4 (B2)') : ''}
-        <label class="qtr-f"><span>Lời nhắn (học viên đọc được)</span><textarea class="qtr-in" data-erf="msg" rows="3" maxlength="800" placeholder="Ví dụ: Trường còn đợt 17/1, lệ phí 1.800.000đ. Bạn thi được ngày này không?">${esc(v.msg || '')}</textarea></label>
-        <label class="qtr-f"><span>Tên bạn</span><input class="qtr-in" data-erwho maxlength="60" autocomplete="name" placeholder="Ví dụ: Hoa" value="${esc(me())}"></label>
-        <div class="qtr-ra"><button type="button" class="qtr-btn pri" data-era="save">Lưu cập nhật</button></div></section></div>
-      <section class="qtr-card"><div class="qtr-ch"><h2>Thông tin cá nhân</h2><div class="qtr-ra"><button type="button" class="qtr-btn ghost sm" data-era="copy">Chép để điền đơn</button></div></div>
-        <div class="er-kv">${kv(A.regLabel('idNo'), r.loiSo ? 'Chưa đọc được số đã lưu. Bạn báo người phụ trách kỹ thuật.' : `${esc(X.no || A.regMask(i.idNo))} <button type="button" class="qtr-btn ghost sm" data-era="no">${X.no ? 'Ẩn' : 'Hiện'}</button>`)}${A.regInfoRows(Object.assign({}, i, { idNo: '' }), r.exam)}</div>${(r.xem || []).length ? `<p class="qtr-mute">Đã xem số giấy tờ: ${r.xem.slice(-3).reverse().map((x) => esc(x.by || '?') + ', ' + esc(U().dtx(x.at))).join('; ')}</p>` : ''}</section></div>
-      <section class="qtr-card flush"><table class="qtr-tbl"><thead><tr><th>Thời gian</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead><tbody>${(r.hist || []).slice().reverse().map((h) => `<tr><td class="qtr-nowrap">${esc(U().dtx(h.at))}</td><td>${tag(h.s)}</td><td>${esc(h.note || '')}</td></tr>`).join('')}</tbody></table></section>`;
-  };
-  A.admPages = Object.assign(A.admPages || {}, { examregs: page });
+  /* Phần vẽ ở next/man/quan-tri đọc dữ liệu qua đây */
+  A.thiQt = { ST, U, WAIT, X, days, errText, hit, inF, key, list, load, me, name, st, val };
+  A.admPages = Object.assign(A.admPages || {}, { examregs: A.qtrMan.dangKyThi });
   /* Số chờ xử lý ở menu, Tổng quan; danh sách cho ô tìm trên cùng (admin.js) */
   A.erAdmin = { waiting: () => (X.list || []).concat(local()).filter((r) => r.status === 'received' || (r.status === 'finding' && A.regSoon(r)) || (r.status === 'agree' && r.ok)).length, list, load, reset: () => { X.err = ''; X.list = null; X.at = 0; load(true); } };
 

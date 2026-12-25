@@ -42,7 +42,7 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 | `src/js/account.js` | Trang bán | Đọc qua hàm `A.*`; không chép lại cách tính giá |
 | `src/js/data/courses.js`, `roadmap.js` | Trang bán (cấu trúc trường) | Thêm khóa, lộ trình của kỳ thi mình; thêm trường mới thì báo luồng trang bán |
 | `src/js/data/settings.js`, `src/js/content.js` (`KEYS`, `SHAPE`) | Nền chung, quản trị | Thêm khóa mới có mặc định; không đổi khóa cũ |
-| `src/admin/admin.js` | Quản trị (phần `mq*` của Hỏi Mentor) | Thêm dòng `SECTIONS`; trang dài để ở file riêng |
+| `src/admin/admin.js` | Quản trị (phần `mq*` của Hỏi Mentor); phần vẽ ở `next/man/quan-tri/` | Thêm dòng `SECTIONS`; trang dài để ở file riêng |
 | `src/css/app.css` | Nền chung | Thêm một khối có chú thích tên luồng, tiền tố class riêng |
 | `src/js/app.js`, `routes.js`, `dev.html`, `admin.html` | Nền chung | Thêm route, `A.url.*`, thẻ `<script>` |
 | `src/js/views/plan.js` (chỉ phần tính, màn ở `next/man/lo-trinh/`), `practice.js`, `mix.js`, `mock.js`, `mock-a2.js` (chỉ phần tính, màn ở `next/man/luyen-tap/`, `next/man/thi-thu/`) | Học VSTEP, APTIS | TOEIC chỉ sửa chỗ viết cứng kỳ thi, thang mục tiêu; đề TOEIC nằm riêng ở `mock-sets.js`, `mock-toeic.js` |

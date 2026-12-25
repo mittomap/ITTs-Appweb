@@ -2,7 +2,7 @@
    Bật thì app tự bỏ mọi thứ của bản dùng thử: thanh toán mô phỏng, nút điền thông tin mẫu, tài khoản mẫu, mã giảm 100%. Danh sách bên dưới tự kiểm những việc phải làm tay. */
 (function (A) {
   if (!window.ITTS_ADMIN) return;
-  const { esc } = A, U = () => A.adm;
+  const U = () => A.adm;
   const has = (v) => !!String(v == null ? '' : v).trim();
   /* { ok, t: việc, s: đang ra sao, go: nơi sửa, must: phải xong trước khi bán } */
   /* Bản đang sửa (nháp), không phải bản học viên đang thấy: tải lại trang mà chưa xuất bản thì công tắc vẫn đúng */
@@ -39,27 +39,9 @@
     ['Mã dùng thử của Cổng Mentor đã tắt chưa?', 'Mã này ai cũng biết và vào được phòng thật.', 'mteam', () => !U().demoTok || U().demoTok() === null], /* đọc được từ máy chủ thì đã nằm ở App tự kiểm */
     ['Đã xóa hai trường demo và đổi mã ITTs chưa?', 'Quản trị web › Tài trợ thành viên. Văn Hiến, Văn Lang: xóa ở Cài đặt. ITTs giữ lại, mở Trưởng Phòng Tư vấn, bấm Gửi mã đăng nhập rồi Tạo mã mới.', 'AFI']
   ];
-  const page = () => {
-    const on = sell(), L = checks(), pay = L.slice(0, 2).filter((x) => !x.ok), T1 = L.filter((x) => x.must), T2 = L.filter((x) => !x.must), done = (l) => `${l.filter((x) => x.ok).length}/${l.length} việc xong`;
-    /* Chưa bật bán thật mà đã đủ tài khoản nhận tiền thì đơn vẫn phải chờ duyệt (A.payLive): nói đúng theo cấu hình */
-    const live = !L.slice(0, 2).some((x) => !x.ok), pub = (A.CONTENT_PUBLISHED || {}).RULES || {};
-    const now = on ? (pub.selling === true ? 'App đang bán thật.' : 'Bạn đã bật bán thật nhưng chưa xuất bản, học viên vẫn thấy bản cũ.') : live ? 'Chưa bật bán thật. Khách mua phải chuyển khoản và chờ duyệt đơn, nhưng tài khoản mẫu và mã giảm 100% vẫn dùng được.' : 'App đang ở chế độ dùng thử: khách bấm mua là khóa mở, không thu tiền.';
-    const row = (x) => `<li><span><b>${esc(x.t)}</b><br><span class="qtr-mute">${esc(x.s)}</span></span><span class="tag ${x.ok ? 'er-t-grn' : x.must ? 'er-t-red' : 'er-t-amb'}">${x.ok ? 'Xong' : x.must ? 'Còn thiếu' : 'Nên xem'}</span>${x.go ? `<a class="qtr-btn ghost sm" href="${x.go}">Mở</a>` : ''}</li>`;
-    return `<div class="qtr-ph"><div><h1>Sẵn sàng mở bán</h1><p class="qtr-mute">${esc(now)}</p></div></div>
-      <section class="qtr-card"><div class="mt-top"><b>Đang bán thật</b><label class="qtr-sw"><input type="checkbox" data-mb="on" ${on ? 'checked' : ''}><i></i><span>${on ? 'Đang bật' : 'Đang tắt'}</span></label></div>
-        <p class="qtr-help">Bật thì app bỏ thanh toán mô phỏng, nút điền thông tin mẫu, tài khoản mẫu và mã giảm 100%. Trang quản trị đăng nhập bằng mật khẩu máy chủ. Học viên thấy sau khi bạn xuất bản.</p>
-        ${on && pay.length ? `<p class="qtr-help"><b>Khách chưa tự trả tiền được:</b> còn thiếu ${esc(pay.map((x) => x.t.toLowerCase()).join(', '))}. Nút mua đang mời khách nhắn tư vấn viên.</p>` : ''}</section>
-      <section class="qtr-card"><div class="mt-top"><b>Hiện trên Google</b><label class="qtr-sw"><input type="checkbox" data-mb="gg" ${gg() ? 'checked' : ''}><i></i><span>${gg() ? 'Đang bật' : 'Đang tắt'}</span></label></div>
-        <p class="qtr-help">Tắt thì Google gỡ dần app khỏi kết quả tìm kiếm, ai có link vẫn mở và học bình thường. Bật hay tắt đều mất vài ngày tới vài tuần mới thấy. Web giới thiệu có công tắc riêng ở Quản trị web.</p>
-        ${gg() !== (pub.googleOn === true) ? `<p class="qtr-help"><b>Bạn đã ${gg() ? 'bật' : 'tắt'} nhưng chưa xuất bản.</b> Xuất bản xong, nhờ người phụ trách kỹ thuật đưa bản mới lên app thì Google mới thấy.</p>` : ''}
-        ${on && !gg() ? '<p class="qtr-help"><b>App đang bán thật mà khách chưa tìm thấy trên Google.</b> Bạn bật công tắc này rồi xuất bản.</p>' : ''}</section>
-      <section class="qtr-card"><div class="mt-top"><b>Nhãn OLMS và Demo</b><label class="qtr-sw"><input type="checkbox" data-mb="ng" ${ng() ? 'checked' : ''}><i></i><span>${ng() ? 'Đang bật' : 'Đang tắt'}</span></label></div>
-        <p class="qtr-help">Để đội mình kiểm nội dung. Nhãn OLMS là bài app đã so và giống OLMS. Nhãn Demo là bài tự soạn, bài chưa giống OLMS, hoặc bài bạn đã sửa tay trong trang quản trị. App tự ẩn nhãn khi bạn bật Đang bán thật.</p></section>
-      <section class="qtr-card flush"><div class="qtr-ch"><h2>Phải xong trước khi bán</h2><span class="qtr-mute">${done(T1)}</span></div><ul class="qtr-ul in mb-ul">${T1.map(row).join('')}</ul></section>
-      <section class="qtr-card flush"><div class="qtr-ch"><h2>Nên xem</h2><span class="qtr-mute">${done(T2)}</span></div><ul class="qtr-ul in mb-ul">${T2.map(row).join('')}</ul></section>
-      <section class="qtr-card flush"><div class="qtr-ch"><h2>Cần người trả lời</h2></div><ul class="qtr-ul in mb-ul">${ASK.filter((x) => !x[3] || x[3]()).map(([q, why, k]) => `<li><span><b>${esc(q)}</b><br><span class="qtr-mute">${esc(why)}</span></span><a class="qtr-btn ghost sm" href="${U().secHref(k)}">Mở</a></li>`).join('')}</ul></section>`;
-  };
-  A.admPages = Object.assign(A.admPages || {}, { moban: page });
+  /* Phần vẽ ở next/man/quan-tri đọc dữ liệu qua đây */
+  A.moQt = { ASK, U, checks, gg, ng, sell };
+  A.admPages = Object.assign(A.admPages || {}, { moban: A.qtrMan.moBan });
   document.addEventListener('change', (e) => { const t = e.target; if (!t.dataset || t.dataset.mb !== 'ng') return; const W = U().W, v = t.checked;
     (W.RULES = W.RULES || {}).nguonOn = v; A.RULES.nguonOn = v; if (U().saveKeys(['RULES']) < 0) { A.toast('Trình duyệt hết chỗ lưu nên chưa lưu được.', { type: 'err' }); return; }
     U().log(v ? 'Hiện nhãn OLMS và Demo' : 'Ẩn nhãn OLMS và Demo'); A.toast((v ? 'Đã bật.' : 'Đã tắt.') + ' Bạn nhớ xuất bản nhé.', 'ok'); U().rerender(); });
@@ -72,7 +54,7 @@
     if (v) { /* từ lúc bật, trang quản trị đăng nhập bằng mật khẩu máy chủ: máy này phải có mật khẩu đúng rồi mới cho bật, để không tự khóa mình ở ngoài */
       const url = A.afi && A.afi.api ? A.afi.api() : '', k = localStorage.getItem((A.mq && A.mq.AKEY) || 'itts-mq-key') || ''; if (!url) return set();
       if (!k) { A.toast('Bạn nhập mật khẩu máy chủ ở mục Đơn chuyển khoản trước đã. Khi bán thật, trang này đăng nhập bằng mật khẩu đó.', { type: 'warn', long: true }); return U().rerender(); }
-      t.disabled = true; fetch(url, { method: 'POST', body: new URLSearchParams({ action: 'mentor_ord_list', key: k }) }).then((r) => r.json()).catch(() => ({ error: 'net' })).then((r) => { if (r.ok) { A.auth.adminOk(); return set(); } A.toast(r.error === 'key' ? 'Mật khẩu máy chủ trên máy này chưa đúng. Bạn nhập lại ở mục Đơn chuyển khoản.' : 'Chưa kết nối được máy chủ nên chưa bật được. Bạn thử lại nhé.', { type: 'warn', long: true }); U().rerender(); }); return; }
+      t.disabled = true; t.dataset.tat = '1'; fetch(url, { method: 'POST', body: new URLSearchParams({ action: 'mentor_ord_list', key: k }) }).then((r) => r.json()).catch(() => ({ error: 'net' })).then((r) => { if (r.ok) { A.auth.adminOk(); return set(); } A.toast(r.error === 'key' ? 'Mật khẩu máy chủ trên máy này chưa đúng. Bạn nhập lại ở mục Đơn chuyển khoản.' : 'Chưa kết nối được máy chủ nên chưa bật được. Bạn thử lại nhé.', { type: 'warn', long: true }); U().rerender(); }); return; }
     A.dialog({ cls: 'dlg-sm', title: 'Quay lại chế độ dùng thử?', html: '<p class="muted">Sau khi xuất bản, ai bấm mua cũng được mở khóa mà không trả tiền.</p>', ok: 'Tắt bán thật', cancel: 'Giữ nguyên' }).then((ok) => { if (ok) set(); else U().rerender(); }); });
   if (U() && U().route() === 'moban') U().rerender();
 })(window.App);

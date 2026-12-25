@@ -12,7 +12,8 @@
 | File | Việc |
 |---|---|
 | `admin.html` | Khung trang (sửa tay được); build tự đổi số phiên bản |
-| `src/admin/admin.js` | Menu `SECTIONS`, mọi trang quản trị, cả Cổng Mentor |
+| `src/admin/admin.js` | Menu `SECTIONS`, dữ liệu, nút bấm, chọn trang (`render`) của mọi trang quản trị, cả Cổng Mentor |
+| `next/man/quan-tri/*.tsx` | **Phần vẽ** của các trang đó, viết bằng React: file nào, luật gì ở `next-postgres.md` mục Màn quản trị. Gói thành `src/admin/man-qt.js` (sinh ra) |
 | `src/admin/mo-ban.js` | Tổng quan › Sẵn sàng mở bán: công tắc Đang bán thật (`RULES.selling`, đọc bằng `A.selling()`), công tắc Hiện trên Google (`RULES.googleOn`, `scripts/trang-tinh.js` đọc lúc build), danh sách tự kiểm. Bật rồi thì đăng nhập quản trị bằng mật khẩu máy chủ (`A.auth.adminSafe`) |
 | `src/admin/studio.js`, `studio.css` | Trình soạn `#/soan/...` |
 | `src/admin/qt-them.js` | Form soạn 8 dạng câu thêm (`A.qxStudio`), nối vào `studio.js` qua biến `QXS`, nạp trước `studio.js` |
@@ -25,7 +26,7 @@
 - Phản ánh của học viên: `rpAll`, `rpLoad`, `rpSet`, `rpPin` trong `src/admin/admin.js`; máy chủ `scripts/apps-script/hoi.gs` (`rpRoute`); học viên gửi ở `src/js/report.js`. Học viên chọn câu nhỏ (`nq`), trình soạn tô đúng câu (`A.rpMark`), trạng thái `pub` là chờ xuất bản.
 - Đơn hủy cần hoàn: `due`, `offDlg` trong `orders.js`; đếm ở Tổng quan qua `A.ordAdmin.refunds()` (`TODO.refund` trong `admin.js`).
 - Tên khóa hiện cho nhân sự: `courseName` (`admin.js`, `studio.js`) gọi `A.courseName`; tên mục nháp: `drName`.
-- Nhập mật khẩu máy chủ tại chỗ: `keyForm` (admin.js), lưu ở `orders.js` (`data-odaform="key"`).
+- Nhập mật khẩu máy chủ tại chỗ: `keyForm` (`next/man/quan-tri/chung.tsx`), lưu ở `orders.js` (`data-odaform="key"`).
 
 ## Cách làm
 

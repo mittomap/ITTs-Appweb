@@ -81,10 +81,31 @@ Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src
 | `man/bai-hoc/*` | Màn học một bài: `BaiHoc.tsx` ráp trang, `ThanhTren.tsx` thanh trên và dãy số câu, `MucLuc.tsx` cột bài, `CauHoi.tsx` thẻ câu hỏi, `ThanCau.tsx` thân câu theo từng dạng, `PhanHoi.tsx` hàng nút và nhận xét, `HetPhan.tsx`, `CuoiBai.tsx`. Đang ở câu nào, chấm, lưu, làm lại, bấm giờ, ghi âm: `may.ts` (`MayBaiHoc`), kiểu dữ liệu `kieu.ts`. Các dạng câu của `qt.js` và trình phát video tương tác `src/js/views/tvideo.js` vẫn tự vẽ trong khung React chừa sẵn. Chọn mẹo: `src/js/views/lesson.js` |
 | `man/luyen-tap/*` | Danh sách đề (`LuyenTap.tsx`, thẻ đề `the-de.tsx`), làm một đề (`MotDe.tsx`, `CauDe.tsx`, máy `may.ts`), đề Tổng hợp (`TongHop.tsx`, `mayTongHop.ts`), Luyện nhanh và luyện theo dạng (`LuyenNhanh.tsx`, chọn câu ở `qbank.js`), Sổ câu sai của đề (`SoCauSaiDe.tsx`, ghi câu ở `wbook.js`). Bài làm dở, bài đã nộp: `src/js/views/practice.js`, `mix.js` |
 | `man/thi-thu/*` | Chọn đề (`ThiThu.tsx`), mở một đề (`Thi.tsx`), đề VSTEP (`ThiVstep.tsx`, `mayVstep.ts`), đề nhiều phần A2, APTIS, TOEIC (`ThiNhieuPhan.tsx`, `BoCau.tsx`, `mayNhieuPhan.ts`). Đánh số câu, giờ từng phần, tự phát câu kế, điểm ước lượng: `src/js/views/mock.js`, `mock-a2.js`, `mock-sets.js` |
+| `man/quan-tri/*` | Trang quản trị và Cổng Mentor, gói riêng `src/admin/man-qt.js` (đầu vào `index.ts`), xem mục **Màn quản trị** bên dưới |
 
 **Đã chuyển (24/12/2026):** Module khác, Bộ sưu tập từ vựng, Sổ tay từ vựng, Luyện gõ nhanh và Nghe chép, Nhìn tranh, Shadowing, Câu mẫu Writing, Đăng ký thi (3 màn), Tiến độ, Sổ câu sai, Hồ sơ, Lộ trình, Trang chủ, Khóa học, trang khóa, Luyện tập (danh sách, làm đề, đề Tổng hợp, Luyện nhanh, Sổ câu sai), Thi thử (danh sách, VSTEP, A2, APTIS, TOEIC), Tư vấn, kiểm tra đầu vào, màn khách (Trang chủ, Tư vấn, Học thử, Học phí), giỏ hàng, thanh toán, biên nhận, Bộ sưu tập danh hiệu, Tài liệu và bài thầy giao, Hỏi Mentor, màn học (mọi khóa, cả TOEIC và link câu mẫu), trang nhận voucher tài trợ, thẻ mời đăng nhập, đề đang khóa, bài đang khóa, bài đang soạn, không tìm thấy, khung app: **mọi màn học viên**. Sổ tay hướng dẫn đã nằm trong màn React nhưng ruột còn là chuỗi `A.gbHtml` vì admin dùng chung, viết lại cùng lúc với admin. Trang chủ khách đời cũ (`guestHome`) đã bỏ. **Thứ tự tiếp:** admin, Cổng Mentor.
 
 Màn khách cần gói `react`: lúc gói đang tải thì giữ màn có sẵn trong `index.html` (`src/man-dau.html`), khách bấm sớm thì app bấm giúp khi vẽ xong; tải lỗi mới hiện nút Thử lại (`app.js` `render`, `sessionsload.js` `A.goiCan`).
+
+### Màn quản trị (`next/man/quan-tri/`)
+
+Vẽ ở đây, dữ liệu và nút bấm ở `src/admin/*.js`. `admin.js` nghe mọi thao tác ở gốc trang (`data-a`, `data-p`...), đổi dữ liệu rồi gọi `rerender()`: cả trang dựng lại, React chỉ sửa chỗ đổi.
+
+| File | Việc |
+|---|---|
+| `index.ts` | Nối vào `A.qtrMan` (các hàm vẽ), `A.qtrVe` (đưa lên trang), `A.qtrGo` (gỡ khi vào trình soạn). `render()` trong `admin.js` chọn trang theo địa chỉ |
+| `nen.tsx` | `Qt.tên` đọc, ghi biến của `admin.js` (danh sách ở `A.qtr`, cuối file đó); `qua('donQt')` cho file riêng; ô nhập `O`, `OVan`, `Chon`; `Song` (mảnh đổi theo từng phím) |
+| `goc.tsx` | Gốc React, ruột trang (`Ruot`), gỡ dấu tạm trên nút |
+| `khung.tsx`, `trang.tsx`, `chung.tsx` | Menu, thanh trên, đăng nhập; các trang có bố cục riêng; mảnh dùng chung |
+| `o-nhap.tsx`, `form.tsx` | Trang sửa dữ liệu: ô nhập theo kiểu giá trị, bảng, nhóm ô |
+| `don-chuyen-khoan.tsx`, `bai-nop.tsx`, `dang-ky-thi.tsx`, `tro-ly.tsx`, `mo-ban.tsx` | Cặp với `orders.js`, `homework.js`, `examregs.js`, `assist.js`, `mo-ban.js` |
+| `mentor-cong.tsx`, `mentor-phong.tsx`, `mentor-admin.tsx` | Cổng Mentor; Điều hành buổi; phân ca, máy chủ, theo dõi buổi |
+
+- Biến, hàm mới của `admin.js` mà phần vẽ cần: thêm vào `A.qtr`. Biến bị gán lại thì thêm dạng `get x() { return x; }`.
+- Khóa tạm một nút thì kèm `b.dataset.tat = '1'`, hỏi lại trên nút thì dùng `data-sure`: lần vẽ sau tự gỡ. Không đổi chữ, lớp, không gỡ thẻ con bằng tay.
+- `navRedraw()` chỉ vẽ lại menu, ruột trang giữ nguyên: dùng khi số đỏ đổi mà người ta có thể đang gõ.
+- Hộp thoại (`A.dialog`) vẫn nhận chuỗi HTML, nhớ `esc`.
+- Chưa chuyển: trình soạn bài (`studio.js`, `toeic.js`, `qt-them.js`), thẻ soạn tài liệu ở `homework.js` (`edit`).
 
 Luật khi chuyển một màn:
 - Mã ngoài React không chèn thẻ vào khung (menu, thanh trên). Số trên khung đổi (chuỗi ngày, giỏ hàng) thì gọi `A.veKhung()`.

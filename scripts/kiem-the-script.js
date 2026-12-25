@@ -8,6 +8,7 @@ const ls = (d) => fs.readdirSync(path.join(R, d)).filter((f) => f.endsWith('.js'
 const read = (f) => fs.readFileSync(path.join(R, f), 'utf8'), has = (h, f) => h.includes('src="' + f + '?') || h.includes('src="' + f + '"');
 let adm = read('admin.html'); const v = (adm.match(/admin\.js\?v=(\d+)/) || [])[1] || '1';
 const lost = ls('src/admin').filter((f) => !/flag-(mentor|standalone)\.js$/.test(f) && !has(adm, f));
+if (lost.includes('src/admin/man-qt.js')) { lost.splice(lost.indexOf('src/admin/man-qt.js'), 1); adm = adm.replace(/(<script src="src\/admin\/admin\.js)/, '<script src="src/admin/man-qt.js?v=' + v + '"></script>\n$1'); fs.writeFileSync(path.join(R, 'admin.html'), adm); } /* admin.js gọi phần vẽ ngay khi nạp nên man-qt.js phải đứng trước */
 if (lost.length) { adm = adm.replace(/(<script src="src\/admin\/studio\.js)/, lost.map((f) => `<script src="${f}?v=${v}"></script>\n`).join('') + '$1'); fs.writeFileSync(path.join(R, 'admin.html'), adm); console.log('admin.html: thêm lại ' + lost.join(', ')); }
 const dev = read('dev.html'), miss = [].concat(ls('src/js'), ls('src/js/data'), ls('src/js/views')).filter((f) => !has(dev, f));
 if (/^(<<<<<<<|>>>>>>>)/m.test(dev + '\n' + adm)) { console.error('dev.html hoặc admin.html còn dấu xung đột'); process.exit(1); }

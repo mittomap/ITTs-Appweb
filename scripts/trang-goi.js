@@ -25,7 +25,7 @@ fs.writeFileSync('index.html', idx);
    không nạp nội dung bài học, đề thi (chỉ có khung) */
 let mt = R('admin.html').replace('src/admin/flag.js', 'src/admin/flag-mentor.js').replace(/<title>[^<]*<\/title>/, '<title>Cổng Mentor · The Tutors</title>')
   .replace(/(<meta name="robots"[^>]*>)/, '$1\n<meta name="description" content="Cổng Mentor The Tutors: điều hành buổi Mentor qua Zoom, học viên đã gặp, báo sự cố.">');
-mt = cat(mt, /<script src="dist\/app-/, [tag('hv'), tag('hoc'), tag('sau')]);
+mt = cat(mt, /<script src="dist\/app-/, [tag('hv'), tag('hoc'), tag('sau'), tag('react')]);
 mt = cat(mt, /<script src="src\/admin\/(?!flag|guard)/, [tag('admin')]);
 mt = mt.replace('<div id="admin">', '<div id="admin"><p style="margin:40vh 0 0;text-align:center;font:600 17px/1.5 Lexend,system-ui,sans-serif;color:#5B6472" role="status">Đang mở Cổng Mentor…</p>');
 fs.writeFileSync('mentor.html', mt);

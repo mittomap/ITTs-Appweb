@@ -1,0 +1,238 @@
+import type { ReactNode } from 'react';
+import { Ruot, trangDang } from './goc';
+import { portalShell } from './mentor-cong';
+import { tabHead } from './trang';
+import { Fragment } from 'react';
+import { Html } from '../nen/html';
+import { pwBox } from './chung';
+import { search } from './trang';
+import { A, chuoi, O, Qt, rong } from './nen';
+
+/* Khung trang quản trị (menu, thanh trên, thanh Lưu), màn đăng nhập */
+export function nav() {
+  const dk = Qt.dirtyKeys(),
+    drk = Qt.draftKeys();
+  return Qt.SECTIONS.filter((g?: any) => !g.hidden).map((g: any, gi: any) => {
+    let nrSum: any = 0,
+      chSum: any = 0;
+    const items = rong(
+      g.items.filter(Qt.shown).map((s: any, iK: number) => {
+        const mn = s.id === 'mentorq' && Qt.PORTAL && A.mq ? Qt.mpNavN() : null,
+          nr = Qt.TODO[s.id] ? Qt.TODO[s.id]() + (s.id === 'orders' ? Qt.TODO.refund() : 0) : mn ? mn.w : 0;
+        const ch = [
+          'orders',
+          'moban',
+          'baitap',
+          'dash',
+          'publish',
+          'history',
+          'reports',
+          'consults',
+          'examregs',
+          'pace',
+          'mentorq',
+          'mteam',
+          'mtiss',
+          'mhome',
+          'mstud',
+          'missue',
+        ].includes(s.id)
+          ? 0
+          : Qt.navKeys(s).filter((k?: any) => drk.includes(k) || dk.includes(k)).length;
+        const on = Qt.navOn(s) && !(s.id === 'mentorq' && Qt.mqMsg());
+        nrSum += nr;
+        chSum += ch;
+        return (
+          <Fragment key={iK}>
+            <a href={Qt.secHref(s.id)} data-tour-at={chuoi`m-${s.id}`} className={chuoi`qtr-ni${on ? ' on' : ''}`} aria-current={on ? 'page' : undefined}>
+              <Html h={Qt.IC[s.ic || g.ic]} />
+              <span>{s.name}</span>
+              {ch ? <i className="qtr-dot" title="Có thay đổi chưa xuất bản" /> : null}
+              {nr ? (
+                <b className="qtr-badge" title={mn ? mn.t : Qt.TODO_N[s.id] || ''}>
+                  {nr}
+                </b>
+              ) : null}
+            </a>
+            {mn ? (
+              <a
+                href={Qt.secHref('mentorq', 'tin-nhan')}
+                data-tour-at="m-asks"
+                className={chuoi`qtr-ni${Qt.mqMsg() ? ' on' : ''}`}
+                aria-current={Qt.mqMsg() ? 'page' : undefined}
+              >
+                {A.icon && A.icon.chat ? <Html h={A.icon.chat(18)} /> : null}
+                <span>Tin nhắn hỏi</span>
+                {mn.a ? (
+                  <b className="qtr-badge" title={mn.t}>
+                    {mn.a}
+                  </b>
+                ) : null}
+              </a>
+            ) : null}
+          </Fragment>
+        );
+      }),
+    );
+    if (!gi || g.items.filter(Qt.shown).length === 1)
+      return (
+        <div key={gi} className="qtr-g qtr-g0">
+          {items}
+        </div>
+      );
+    const open = Qt.navOpenG(g);
+    return (
+      <div key={gi} className={chuoi`qtr-g${open ? ' open' : ''}`}>
+        <button type="button" className="qtr-gh" data-a="navg" data-g={g.g} aria-expanded={open} data-tour-at={chuoi`g-${gi}`}>
+          <Html h={Qt.IC[g.ic]} />
+          <span>{g.g}</span>
+          {!open && nrSum ? <b className="qtr-badge">{nrSum}</b> : null}
+          {!open && chSum ? <i className="qtr-dot" title="Có thay đổi chưa xuất bản" /> : null}
+          <Html h={Qt.IC.chev} />
+        </button>
+        <div className="qtr-gi">{items}</div>
+      </div>
+    );
+  });
+}
+
+export function shell(main: ReactNode, trang = trangDang()) {
+  if (Qt.PORTAL) return portalShell(main);
+  if (Qt.EMBED)
+    return (
+      <div className="qtr-main">
+        <Ruot
+          trang={trang}
+          dau={
+            <div className="qtr-embh">
+              <span id="qtr-emb-st" role="status" className={Qt.embCls()}>
+                {Qt.embTx()}
+              </span>
+            </div>
+          }
+        >
+          {main}
+        </Ruot>
+      </div>
+    );
+  const dk = Qt.dirtyKeys(),
+    cx = trang === 'tim' ? null : Qt.dauThe,
+    note = cx && cx.tabs && cx.tabs[cx.act] && Qt.MOD_NOTE[cx.tabs[cx.act][2]],
+    dau = (
+      <>
+        {/^e\//.test(Qt.route) ? <Html h={A.rpPin()} /> : null}
+        {cx ? tabHead(cx) : null}
+      </>
+    );
+  return (
+    <>
+      <aside className="qtr-side" id="qtr-side" data-tour-at="nav">
+        <a className="qtr-brand" href={Qt.secHref('dash')}>
+          <img src="assets/logo.png" alt="The Tutors, về Tổng quan" width={320} height={164} />
+        </a>
+        <nav aria-label="Mục quản trị">{nav()}</nav>
+        {A.auth && A.auth.isAdmin ? (
+          <button className="qtr-ni qtr-out-m" data-a="admlogout">
+            <Html h={Qt.IC.logout} />
+            <span>Đăng xuất</span>
+          </button>
+        ) : null}
+      </aside>
+      <div className="qtr-scrim" data-a="menu" />
+      <div className="qtr-main">
+        <header className="qtr-top">
+          <button className="qtr-ib qtr-menu" data-a="menu" data-tour-at="nav" aria-label="Mở menu">
+            <Html h={Qt.IC.menu} />
+          </button>
+          <label className="qtr-search" data-tour-at="search">
+            <Html h={Qt.IC.search} />
+            <O
+              id="qtr-q"
+              type="search"
+              placeholder="Tìm học viên, đơn, trang, nội dung…"
+              value={Qt.q}
+              autoComplete="off"
+              aria-label="Tìm học viên, đơn, trang, nội dung"
+            />
+          </label>
+          {Qt.APP_URL ? null : (
+            <label className="qtr-prev" data-tour-at="preview" title="Bật để app trên máy này dùng bản nháp">
+              <O type="checkbox" data-a="preview" checked={!!(localStorage.getItem(Qt.PK) !== '0')} />
+              <span>Xem trước bản nháp</span>
+              <span className="qtr-s-m">Bản nháp</span>
+            </label>
+          )}
+          {Qt.draftKeys().length ? (
+            <a className="qtr-btn pri" href={Qt.secHref('publish')} title="Nội dung đã lưu nháp, học viên chưa thấy. Bấm để xem các bước đưa lên app">
+              <span>Bản nháp</span> <small>{Qt.draftKeys().length}</small>
+            </a>
+          ) : null}
+          <a className="qtr-btn ghost" data-tour-at="openapp" href={Qt.appHref('')} {...Qt.appTarget}>
+            <Html h={Qt.IC.ext} />
+            {' Mở app'}
+          </a>
+          {A.admTourBtn ? <Html h={A.admTourBtn()} /> : null}
+          {A.auth && A.auth.isAdmin ? (
+            <button className="qtr-btn ghost qtr-out" data-a="admlogout" title="Đăng xuất tài khoản quản trị trên tab này" aria-label="Đăng xuất">
+              <Html h={Qt.IC.logout} />
+              {' Đăng xuất'}
+            </button>
+          ) : null}
+        </header>
+        <Ruot trang={trang} dau={dau} cuoi={note ? <p className="qtr-help">{note}</p> : null}>
+          {main}
+        </Ruot>
+        {dk.length ? (
+          <div className="qtr-save" data-tour-at="savebar" role="region" aria-label="Thay đổi chưa lưu">
+            <span>
+              <b>{dk.length}</b>
+              {chuoi` mục có thay đổi chưa lưu: ${dk.map((k?: any) => Qt.KEY_NAME[k] || k).join(', ')}`}
+            </span>
+            <div>
+              <button className="qtr-btn ghost" data-a="revert">
+                <Html h={Qt.IC.undo} />
+                {' Hoàn tác'}
+              </button>
+              <button className="qtr-btn pri" data-a="save">
+                Lưu thay đổi
+              </button>
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </>
+  );
+}
+
+export function admLogin() {
+  const T = A.UI_TEXT || {};
+  return (
+    <div className="mp-login">
+      <form className="mp-login-card" data-admform="" noValidate>
+        <img src="assets/logo.png" alt="The Tutors" className="mp-logo" width={320} height={164} />
+        <div className="eyebrow">Dành cho nhân sự trung tâm</div>
+        <h1>Trang quản trị</h1>
+        <p className="qtr-mute">Đăng nhập tài khoản quản trị để sửa nội dung, giá, Mentor và theo dõi học viên.</p>
+        <label className="qtr-f">
+          <span>Tài khoản</span>
+          <O id="adm-u" className="qtr-in" autoComplete="username" spellCheck={false} />
+        </label>
+        <label className="qtr-f">
+          <span>Mật khẩu</span>
+          {pwBox(<O id="adm-p" className="qtr-in" type="password" autoComplete="current-password" />)}
+        </label>
+        {Qt.ADMERR ? (
+          <p className="mq-err" role="alert">
+            {Qt.ADMERR}
+          </p>
+        ) : null}
+        <button className="qtr-btn pri mp-go" type="submit">
+          Đăng nhập
+        </button>
+        {T.admLoginHint && !A.auth.adminSafe()
+          ? A.demoHint(T.admLoginHint, ['#adm-u', '#adm-p']) || <p className="qtr-mute mp-small">{T.admLoginHint}</p>
+          : null}
+      </form>
+    </div>
+  );
+}
