@@ -9,7 +9,7 @@ import { ThiVstep } from './ThiVstep';
 dangKy('mock', (ma) => {
   const id = ma || '';
   if (!A.guestCan('m', id) && !A.testDone('m', id))
-    return () => A.testWall('Thi thử', 'm', id); /* chưa có khóa còn hạn của kỳ thi: chỉ đề thử đầu; đề đã nộp vẫn mở để xem lại */
+    return () => A.views.testWall('Thi thử', 'm', id); /* chưa có khóa còn hạn của kỳ thi: chỉ đề thử đầu; đề đã nộp vẫn mở để xem lại */
   const T = A.MOCKS.find((x) => x.id === id);
   if (!T) return null;
   const soan = (phan: number | string) => '#/soan/thi-thu/' + A.MOCKS.indexOf(T) + (phan === '' ? '' : '/' + phan);

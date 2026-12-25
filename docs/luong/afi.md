@@ -31,7 +31,7 @@ Mã còn vào được từ: ô mã ở hộp Tạo tài khoản, ô mã trang t
 | File | Việc |
 |---|---|
 | `src/js/afi.js` | Gọi `<A.AFI.web>/api/tai-tro` (`send`), link sang web, mở khóa, đồng bộ, gói `afi:<mã>` cho thanh toán |
-| `src/js/views/afi.js` | `A.views.afi` (voucher, tạo tài khoản, mở khóa), `A.views.afiWeb` (chuyển sang web) |
+| `next/man/tai-tro/` (React) | `TaiTro.tsx`: `A.views.afi` (voucher, tạo tài khoản, mở khóa), `A.views.afiWeb` (chuyển sang web); `may.ts`: hỏi máy chủ, giữ chỗ, kích hoạt |
 | `src/js/data/afi.js` | `A.AFI`: bật tắt, `web` (tên miền web), `slug`, `oldSlugs`, chữ phần app. Sửa ở admin › Tài trợ thành viên (`#/tai-tro`), cần Xuất bản |
 | `src/js/login.js` | Ô mã, điền sẵn số, chuyển thẻ Đăng nhập |
 | `scripts/apps-script/afi.gs` | Chỉ còn: gửi dữ liệu cũ sang web một lần (`afiChuyen`), chuyển tiếp yêu cầu của app đang mở bản cũ, báo web khi quản trị cấp lại mật khẩu (`afiQuen`). **Không ghi vào ba tab Tai tro... nữa**, giữ làm bản lưu |

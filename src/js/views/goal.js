@@ -147,8 +147,7 @@
     de: { co: ptOk, bo: ptSets, nay: ptCur, moi: ptNew, cau: ptQs, dung: ptScore, muc: ptLevel, luu: ptSave, daDung: ptUsed }
   };
 
-  /* Trang chủ khách (pages.js guestHome) hỏi 2 câu đầu (kỳ thi, đầu ra) rồi hiện gợi ý rút gọn: dùng chung câu trả lời đã lưu với trang này,
-     bấm "Xem lộ trình đầy đủ" là sang đây với 2 câu đã chọn (chuyên gia trải nghiệm 22/12/2026) */
+  /* Câu trả lời tư vấn: màn khách (next/man/khach/) và trang này dùng chung */
   A.goalState = {
     get: S0, saved: load, fit, paceList, paceAsk, paceTx, paceSig, pacePick: (S, R, id) => { const ok = pacePick(S, R, id); save(S); return ok; }, paceSet: (S, id) => { paceSet(S, id); save(S); },
     set: (p, quiet) => { /* quiet: chỉ mở sẵn trang chọn lộ trình, không ghi thành mục tiêu của học viên */ const S = Object.assign(S0(), p); if (p.exam && S.gf && S.gf.trong) S.gf = Object.assign({}, S.gf, { trong: 0 }); if (p.pace) S.paceFor = paceSig(S); S.tk = Object.assign({}, S.tk, p.goal ? { goal: 1 } : {}, p.now ? { now: 1 } : {}); if ('exam' in p && !p.now && 'now' in p) delete S.tk.now; if ('exam' in p && !p.goal && 'goal' in p) delete S.tk.goal; if ('exam' in p || 'goal' in p) { S.picks = null; S.mmode = ''; S.plan = null; } save(S); if (p.goal && !quiet) toProfile(S, 'goal'); return S; },

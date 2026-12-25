@@ -2,6 +2,7 @@ import { useLayoutEffect } from 'react';
 import { A } from '../nen/app';
 import { useMay } from '../nen/may';
 import { dangKy } from '../nen/man';
+import { baiKhoa } from './ChuaMo';
 import { CauHoi, DapAn } from './CauHoi';
 import { CuoiBai } from './CuoiBai';
 import { HetPhan } from './HetPhan';
@@ -66,7 +67,7 @@ dangKy('lesson', (sid, part0) => {
     CID = A.courseOfSession(sid!) || A.MAIN_COURSE,
     khoa = A.findCourse(CID);
   if (!S || !khoa) return null; /* kỳ thi đang tắt trong admin: findCourse không trả khóa */
-  if (!A.sessionOpen(CID, S.id)) return () => A.lessonLockView(CID, S);
+  if (!A.sessionOpen(CID, S.id)) return baiKhoa(CID, S);
   const L = A.store.lesson(S.id) as LamBuoi,
     NP = S.parts.length,
     tu = part0 == null ? null : +part0;

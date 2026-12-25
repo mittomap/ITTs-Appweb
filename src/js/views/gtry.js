@@ -1,6 +1,6 @@
 /* Thử ngay trên Trang chủ khách (anh 18/12/2026: "Trang chủ khách quan trọng, khối Module chưa đẹp, cơ chế trải nghiệm chưa đủ tốt").
    Mỗi module có một khung thử nhỏ chạy bằng dữ liệu thật của app (bài dùng thử đầu tiên): khách thao tác ngay trong thẻ, không cần tài khoản.
-   A.gTryMini(id): khung thử của một module. A.gTryStrip(exam): 4 lối thử (Khóa, Luyện tập, Thi thử, Module). A.gTiers(): ba mức Khách / Tài khoản miễn phí / Đã mua.
+   A.gTryMini(id): khung thử của một module.
    Thao tác bắt bằng một bộ nghe chung (data-gt), không vẽ lại trang. Chữ: admin › Chữ trên app (gt*). */
 (function (A) {
   const { esc, icon } = A;
@@ -70,31 +70,6 @@
       <div class="gm-f"><a class="btn btn-sm b-o" href="${M.href}">${esc(T('gtOpen', 'Vào module'))} ${icon.next(14)}</a><button type="button" class="b-link gm-buy" data-buymod="${M.id}">${esc(A.modCanBuy && A.modCanBuy() ? T('gtBuy', 'Mua {gia}', { gia: A.money(M.price) }) : T('gtBuyWith', 'Mua kèm khóa · {gia}', { gia: A.money(M.price) }))}</button></div></article>`;
   };
 
-  /* 4 lối thử: mỗi ô là một việc làm được ngay, có số lượng, dẫn thẳng tới chỗ thử */
-  A.gTryStrip = (exam, c, t1, done) => {
-    const TC = A.tryCount ? A.tryCount(exam || A.examList()[0]) : { p: Math.max(0, A.rule('guestPractice')), m: Math.max(0, A.rule('guestMocks')) }, nP = TC.p, nM = TC.m; /* số đề thử của đúng kỳ thi (TOEIC khác VSTEP, APTIS) */
-    const it = [
-      done && exam ? ['book', T('gtS1', 'Khóa học'), T('gtS1d', 'Đã học thử, xem các khóa'), '#g-cmp', 'ses'] : ['book', T('gtS1', 'Khóa học'), T('gtS1v', 'Học thử Bài 1'), t1 ? A.url.lesson(t1.id) : '#/', 'ses'],
-      ['test', T('gtS2', 'Luyện tập'), T('gtS2v', '{n} đề luyện', { n: nP }), '#/luyen-tap', 'prac'],
-      ['timer', T('gtS3', 'Thi thử'), T('gtS3v', '{n} đề đủ 4 kỹ năng', { n: nM }), '#/thi-thu', 'mock'],
-      ['grid', T('gtS4', 'Module'), T('gtS4v', 'Bài đầu của {n} module', { n: Object.keys(A.MODULES || {}).length }), '#g-mods', 'mod']
-    ];
-    return `<section class="gt-strip" aria-label="${esc(T('gtStripL', 'Bạn được thử miễn phí'))}"><div class="gt-strip-h"><b>${esc(T('gtStripT', 'Bạn được thử miễn phí'))}</b><span class="tag t-grn">${icon.check(12)} ${esc(T('gtNoAcc', 'Không cần tài khoản'))}</span></div>
-      <div class="gt-strip-g">${it.map((x) => `<a class="gt-s" href="${x[3]}"${x[3][0] === '#' && x[3][1] === 'g' ? ` data-gtscroll="${x[3].slice(1)}"` : ''}><span class="gt-s-ic">${icon[x[0]](20)}</span><span><b>${esc(x[1])}</b><small>${esc(x[2])}</small></span>${icon.next(16)}</a>`).join('')}</div></section>`;
-  };
-
-  /* Ba mức: khách thử gì, tài khoản miễn phí thêm gì, mua thì mở gì (khách hiểu vì sao nên tạo tài khoản, vì sao nên mua) */
-  A.gTiers = (exam) => {
-    const MO = A.monthsOn && A.monthsOn(); /* bán theo tháng: giá 1 tháng của cả lộ trình */
-    const TC = A.tryCount ? A.tryCount(exam || A.examList()[0]) : { p: Math.max(0, A.rule('guestPractice')), m: Math.max(0, A.rule('guestMocks')) }, nP = TC.p, nM = TC.m; /* số đề thử của đúng kỳ thi (TOEIC khác VSTEP, APTIS) */
-    const col = (h, sub, L, cta, on) => `<div class="gt-tier${on ? ' on' : ''}"><b>${esc(h)}</b><small class="muted">${esc(sub)}</small><ul>${L.map((x) => `<li>${icon.check(14)}<span>${esc(x)}</span></li>`).join('')}</ul>${cta}</div>`;
-    return `<section class="card pad gt-tiers" aria-labelledby="gt-tiers-h"><h2 id="gt-tiers-h">${esc(T('gtTiersT', 'Bạn dùng được gì khi chưa có tài khoản, có tài khoản và đã mua khóa'))}</h2><div class="gt-tier-g">
-      ${col(T('gtT1', 'Bây giờ'), T('gtT1s', 'Không cần tài khoản'), [T('gtT1a', 'Bài 1 của các khóa đã có bài'), nM ? T('gtT1b', '{p} đề luyện, {m} đề thi thử', { p: nP, m: nM }) : T('gtT1bP', '{p} đề luyện', { p: nP }), T('gtT1c', 'Bài đầu của {n} module', { n: Object.keys(A.MODULES || {}).length })], '', true)}
-      ${col(T('gtT2', 'Tài khoản miễn phí'), T('gtT2s', 'Tạo mất khoảng 1 phút và phần đã thử vẫn được giữ'), [T('gtT2a', 'Kết quả đề thử được lưu trên tài khoản'), T('gtT2b', 'Có Tiến độ và Sổ câu sai'), T('gtT2c', 'Hỏi Mentor 1 câu miễn phí')], `<button type="button" class="btn btn-sm b-o" data-login="" data-login-tab="signup">${esc(T('gtT2btn', 'Tạo tài khoản miễn phí'))}</button>`)}
-      ${col(MO ? T('gtT3mo', 'Khi mua gói tháng') : T('gtT3', 'Khi mua khóa'), MO ? T('gtT3m', '{gia} cho 1 tháng', { gia: A.money((A.monthPlan(1, exam || A.examList()[0]) || {}).price || 0) }) : T('gtT3s', 'Từ {gia}', { gia: A.money(Math.min(...A.coursePlans(exam).map((p) => +p.price))) }), [T('gtT3a', 'Mọi bài học, đề luyện và thi thử của kỳ thi đã mua'), T('gtT3b', 'Mua thêm module và dùng khi khóa còn hạn'), T('gtT3c', 'Gói có Mentor để hỏi bài và chữa bài')], MO && exam && A.url.goal ? `<a class="btn btn-sm b-o" href="${A.url.goal(exam)}">${esc(T('cdMonthBtn', 'Chọn lộ trình'))}</a>` : `<button type="button" class="btn btn-sm b-o" ${exam === '' ? 'data-gexam="VSTEP"' : 'data-gtscroll="g-cmp"'}>${esc(T('gtT3btn', 'Xem các khóa'))}</button>`)}
-    </div></section>`;
-  };
-
   /* Khối "Thử ngay 6 module": tiêu đề, lời mời tạo tài khoản khi khách đã thử từ 2 module (lấy ý phương án C, anh chọn 18/12/2026), lưới thẻ.
      L: danh sách module (mặc định mọi module); khách thì có lời mời, đã đăng nhập thì không. */
   A.gTryN = () => Object.keys(A.gTried()).filter((k) => A.MODULES && A.MODULES[k]).length;
@@ -118,8 +93,7 @@
   let rec = null, mine = null;
   const res = (b, html, ok) => { const r = b.closest('.gt-box').querySelector('.gt-res'); if (r) { r.innerHTML = html; r.classList.toggle('ok', !!ok); } };
   document.addEventListener('click', (e) => {
-    const b = e.target.closest && e.target.closest('[data-gt],[data-gtscroll]'); if (!b) return;
-    if (b.dataset.gtscroll) { const el = document.getElementById(b.dataset.gtscroll); if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
+    const b = e.target.closest && e.target.closest('[data-gt]'); if (!b) return;
     const k = b.dataset.gt, bx = b.closest('.gt-box'), id = bx && bx.dataset.gtm;
     if (k === 'say') { if (A.tts) A.tts.play(b.dataset.say); if (id === 'dict' || id === 'shadow') mark(id + '-l'); return; }
     if (k === 'flip' || k === 'vnext') {

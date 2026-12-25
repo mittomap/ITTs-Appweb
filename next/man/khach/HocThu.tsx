@@ -33,6 +33,7 @@ function HocThu() {
       return false;
     }
   });
+  const tuVan = A.goalState!.on(); /* admin tắt Trang chọn lộ trình thì không mời tư vấn */
   const XS = A.tuVan!.kyThi(),
     ex = chonKy(XS),
     duong = A.pathOf(ex)
@@ -46,7 +47,11 @@ function HocThu() {
     /* đề Tổng hợp làm thử của kỳ thi này */
     mix = A.PRACTICE.find((t) => t && t.skill === 'mixed' && A.guestCan('p', t.id) && A.testExam('p', t.id) === ex),
     MD = Object.values(A.MODULES || {});
-  const module = A.gModsSection(het ? MD : MD.slice(0, 3), U('gModsTry', 'Thử ngay module luyện thêm'), U('gxModsS', 'Bạn làm thử ngay trong thẻ, chưa cần tài khoản.'));
+  const module = A.gModsSection(
+    het ? MD : MD.slice(0, 3),
+    U('gModsTry', 'Thử ngay module luyện thêm'),
+    U('gxModsS', 'Bạn làm thử ngay trong thẻ, chưa cần tài khoản.'),
+  );
   return (
     <>
       <section className="gx-paper gx-bleed gx-thero">
@@ -75,9 +80,11 @@ function HocThu() {
                   <Icon ve="next" s={16} />
                 </a>
               ) : null}
-              <a className="btn b-link" href="#/tu-van">
-                {U('gxTryFind', 'Tư vấn lộ trình')}
-              </a>
+              {tuVan ? (
+                <a className="btn b-link" href="#/tu-van">
+                  {U('gxTryFind', 'Tư vấn lộ trình')}
+                </a>
+              ) : null}
             </div>
           </div>
           <div className="gx-ostage">
@@ -97,7 +104,7 @@ function HocThu() {
               {U('gtSesT', 'Bài 1 của từng chặng')}
             </h2>
           </div>
-          {hop.length ? null : (
+          {hop.length || !tuVan ? null : (
             <p className="muted">
               {U('gtWhich', 'Chưa biết nên bắt đầu từ chặng nào?') + ' '}
               <a href="#/tu-van">{U('gtWhichA', 'Trả lời vài câu để biết')}</a>
@@ -141,10 +148,20 @@ function HocThu() {
             />
           ) : null}
           {TC.p ? (
-            <O anh={'luyen-tap-' + lo} ten={U('gtS2', 'Luyện tập')} phu={U('gxPracV', '{n} đề luyện {kythi}, chấm ngay từng câu', { n: TC.p, kythi: ex })} href="#/luyen-tap" />
+            <O
+              anh={'luyen-tap-' + lo}
+              ten={U('gtS2', 'Luyện tập')}
+              phu={U('gxPracV', '{n} đề luyện {kythi}, chấm ngay từng câu', { n: TC.p, kythi: ex })}
+              href="#/luyen-tap"
+            />
           ) : null}
           {TC.m ? (
-            <O anh={'thi-thu-' + lo} ten={U('gtS3', 'Thi thử')} phu={U('gxMockV', '{n} đề thi thử {kythi}, có giờ như thi thật', { n: TC.m, kythi: ex })} href="#/thi-thu" />
+            <O
+              anh={'thi-thu-' + lo}
+              ten={U('gtS3', 'Thi thử')}
+              phu={U('gxMockV', '{n} đề thi thử {kythi}, có giờ như thi thật', { n: TC.m, kythi: ex })}
+              href="#/thi-thu"
+            />
           ) : null}
           <O anh="so-cau-sai" ten={U('gxS4', 'Sổ câu sai')} phu={U('gxS4v', 'App lưu lại câu sai để bạn ôn')} href="#/luyen-tap" />
         </div>
@@ -171,18 +188,20 @@ function HocThu() {
           </button>
         ) : null}
       </div>
-      <section className="gx-night gx-bleed">
-        <div className="gx-in gx-endg">
-          <div>
-            <h2 className="gx-h2">{U('gtHubFindT', 'Muốn biết mình cần học gì?')}</h2>
-            <p className="gx-lead">{U('gtHubFindS', 'Bạn trả lời vài câu, app gợi ý lộ trình và học phí.')}</p>
+      {tuVan ? (
+        <section className="gx-night gx-bleed">
+          <div className="gx-in gx-endg">
+            <div>
+              <h2 className="gx-h2">{U('gtHubFindT', 'Muốn biết mình cần học gì?')}</h2>
+              <p className="gx-lead">{U('gtHubFindS', 'Bạn trả lời vài câu, app gợi ý lộ trình và học phí.')}</p>
+            </div>
+            <a className="btn b-r gx-solid" href="#/tu-van">
+              {U('gtHubFind', 'Tư vấn lộ trình') + ' '}
+              <Icon ve="next" s={16} />
+            </a>
           </div>
-          <a className="btn b-r gx-solid" href="#/tu-van">
-            {U('gtHubFind', 'Tư vấn lộ trình') + ' '}
-            <Icon ve="next" s={16} />
-          </a>
-        </div>
-      </section>
+        </section>
+      ) : null}
     </>
   );
 }

@@ -50,8 +50,8 @@ let fail = 0; const check = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') +
 
   const khach = async () => {
     const p = await box(); await di(p, '#/khoa-hoc');
-    const L = await p.evaluate(() => { const el = document.createElement('div'); el.innerHTML = App.gMoInfo(4, 'TOEIC'); const w = App.termInfo(App.pathOf('TOEIC')[0], 'TOEIC', Date.now()).wait; const e2 = document.createElement('div'); e2.innerHTML = App.gMoInfo(4, 'VSTEP'); return { w, t: el.innerText, v: e2.innerText }; });
-    check(!L.w || (!/đến hết ngày/.test(L.t) && /mở đủ bài/.test(L.t)), 'TOEIC đang mở bài dần: Học phí không hứa ngày hết hạn trái với trang thanh toán', L.t); check(/đến hết ngày/.test(L.v), 'VSTEP: Học phí vẫn ghi ngày hết hạn', L.v);
+    const gia = async (ky) => { await p.evaluate((ky) => { App.setGuestExam(ky); App.goalState.set({ exam: ky }); App.rerenderView(); }, ky); await p.waitForTimeout(200); if (!(await p.$(".gx-mo"))) await p.click('#view button:has-text("Tự chọn số tháng")'); await p.waitForSelector(".gx-mo"); return p.evaluate((ky) => { const o = document.querySelector(".gx-mo"); return { ky: o.dataset.ex, t: o.innerText.replace(/\s+/g, ' '), w: App.termInfo(App.pathOf(ky)[0], ky, Date.now()).wait }; }, ky); };
+    const T = await gia('TOEIC'), V = await gia('VSTEP'); check(T.ky === 'TOEIC' && (!T.w || (!/Học tới \d/.test(T.t) && /mở đủ bài/.test(T.t))), 'TOEIC đang mở bài dần: Học phí không hứa ngày hết hạn trái với trang thanh toán', T); check(V.ky === 'VSTEP' && /Học tới \d/.test(V.t), 'VSTEP: Học phí vẫn ghi ngày hết hạn', V);
     await di(p, '#/chon-lo-trinh/vstep'); await p.waitForTimeout(300);
     if (await p.$('.gl-mini')) { const h = await p.evaluate(() => App.loc.hash); await p.click('.gl-mini'); await p.waitForTimeout(600); const s = await p.evaluate(() => ({ h: App.loc.hash, top: document.getElementById('gl-res').getBoundingClientRect().top })); check(s.h === h && s.top < 500, 'nút Xem gợi ý cuộn tới kết quả, không nhảy trang', s); }
   };

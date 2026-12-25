@@ -324,7 +324,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `itts-mq-uid`, `itts-mq-remote` | Có máy chủ chạy thử: mã ngẫu nhiên của học viên trên trình duyệt này, bản hàng chờ gần nhất lấy từ máy chủ | `mentorq.js` |
 | `itts-mq-key`, `itts-mq-cfgsent`, `itts-mq-by` | Admin, có máy chủ: mật khẩu máy chủ, cài đặt đã gửi lên máy chủ, tên người cộng bù gần nhất | `admin.js` |
 | `itts-app-v1` › `hw`, `hwD`; `itts-hw-by` | Bài thầy giao: trạng thái lấy từ máy chủ, chữ đang viết dở; admin: tên người chấm gần nhất | `homework.js`, `admin/homework.js` |
-| `itts-afi-dev` | Tài trợ thành viên: mã máy (riêng từng tài khoản); suất đã kích hoạt ở `itts-app-v1` › `afi` | `afi.js`, `views/afi.js` |
+| `itts-afi-dev` | Tài trợ thành viên: mã máy (riêng từng tài khoản); suất đã kích hoạt ở `itts-app-v1` › `afi` | `afi.js`, `next/man/tai-tro/` |
 | `itts-mq-force` | Bản demo: xem như trong giờ / ngoài giờ trực | `mentorq.js` |
 | `itts-tutor-bubble`, `itts-tutor-draft` | Trạng thái nút Tutor, nháp câu hỏi | `tutor.js` |
 | `itts-as-miss`; `sessionStorage itts-as-chat-*` | Câu trợ lý bé chưa trả lời được (đã che số); đoạn chat đang mở | `assist.js`, `admin/assist.js` |

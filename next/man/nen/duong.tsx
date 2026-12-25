@@ -248,13 +248,7 @@ export function DuongNho({ c, cur, chu, anChu, khoa }: { c: KhoaHoc; cur?: Bai |
                   <Icon ve="flag" s={12} />
                 </span>
               ) : s && !khoa ? (
-                <a
-                  href={A.url.lesson(s.id)}
-                  tabIndex={i === Math.max(0, ci) ? 0 : -1}
-                  aria-label={tt}
-                  data-rds={s.id}
-                  aria-current={nay ? 'step' : undefined}
-                >
+                <a href={A.url.lesson(s.id)} tabIndex={i === Math.max(0, ci) ? 0 : -1} aria-label={tt} data-rds={s.id} aria-current={nay ? 'step' : undefined}>
                   {ruot}
                 </a>
               ) : (
@@ -309,11 +303,7 @@ export function BacThang({ L, dang, mood = 'happy', bam }: { L: Bac[]; dang: num
           </>
         );
         return (
-          <li
-            key={i}
-            style={{ '--i': i } as CSSProperties}
-            className={(i === dang ? 'cur' : '') + (cuoi ? ' dich' : '') + (x.p >= 100 ? ' on' : '')}
-          >
+          <li key={i} style={{ '--i': i } as CSSProperties} className={(i === dang ? 'cur' : '') + (cuoi ? ' dich' : '') + (x.p >= 100 ? ' on' : '')}>
             <span className="hz-sb">
               {cuoi ? <Icon ve="flag" s={26} /> : null}
               {i === dang ? <Be mood={mood} s={120} /> : null}

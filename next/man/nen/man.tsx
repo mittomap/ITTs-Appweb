@@ -6,8 +6,8 @@ import { A, type Man } from './app';
 /* Nối màn React vào bảng đường dẫn của app (src/js/app.js). app.js gọi A.views.<tên>(tham số), nhận { title, crumb, guard... } rồi mount() vào #view.
    - Mỗi lần vào màn là một gốc React mới, rời màn thì gỡ: việc gì cần còn khi quay lại thì lưu ở A.store hoặc sessionStorage, không để trong useState.
    - re(): app báo dữ liệu chung vừa đổi (A.rerenderView: mua xong, đồng bộ, đổi bé, bấm chia trang), màn vẽ lại, giữ nguyên trạng thái đang làm. */
-/* full: màn chiếm cả trang, không có khung app (đang làm đề, đang thi) */
-export type Mo = { title: string; crumb?: [string, string]; edit?: () => string; path?: () => string; full?: boolean; than: ReactNode };
+/* full: màn chiếm cả trang, không có khung app (đang làm đề, đang thi). bare: thanh trên chỉ có logo, không menu (nhập mã voucher) */
+export type Mo = { title: string; crumb?: [string, string]; edit?: () => string; path?: () => string; full?: boolean; bare?: boolean; than: ReactNode };
 const vung = () => (document.getElementById('full') || document.getElementById('view'))!;
 let chan: string | null = null; /* câu hỏi trước khi rời màn đang mở */
 
@@ -35,8 +35,8 @@ export function dangKy(ten: string, mo: (...x: (string | undefined)[]) => Mo | (
       edit: m.edit,
       ...(m.path ? { path: m.path } : {}),
       ...(m.full ? { full: true } : {}),
+      ...(m.bare ? { bare: true } : {}),
       guard: () => chan,
-      html: () => '',
       re: ve,
       mount(o) {
         chan = null;

@@ -458,7 +458,7 @@ dangKy('drill', (kind0, maBai) => {
   const Q = A.luyenNhanh.chon(kind, bai);
   if (!Q.length && !bai) {
     const de = A.luyenNhanh.coDe(kind);
-    if (de) return () => A.testWall('Luyện tập', 'p', de, !daily); /* dạng này chỉ có trong đề đang khóa */
+    if (de) return () => A.views.testWall('Luyện tập', 'p', de, daily ? '' : '1'); /* dạng này chỉ có trong đề đang khóa */
   }
   if (!Q.length) return null; /* ngân hàng không còn câu nào của dạng này */
   const M = new MayNhanh(kind, bai, maBai || '', Q);

@@ -1,5 +1,5 @@
 /* Phần chưa đăng nhập: phép tính và trạng thái. Các màn vẽ bằng React ở next/man/khach/ (Trang chủ khách và Tư vấn: guestFind, Học thử: tryHub, Học phí: guestFee),
-   đọc ở đây qua A.khach. Bản cũ (tắt trang chọn lộ trình trong admin): A.views.guestHome, pages.js.
+   đọc ở đây qua A.khach. Tắt trang chọn lộ trình trong admin: Trang chủ khách là trang Học thử, menu không có mục Tư vấn (app.js tuVanMo).
    - Tư vấn: mỗi màn một câu, 5 câu (tốc độ chọn ở kết quả): Thi gì → Cần đạt mức nào → Cần chứng chỉ khi nào → Trình độ hiện tại (làm bài 10 câu tại chỗ, đề ngẫu nhiên
      không lặp, hoặc tự chọn) → Mỗi ngày học bao lâu, rồi kết quả. Câu trả lời lưu trên máy (A.goalState, localStorage 'itts-goal'), khách quay lại thì tiếp đúng câu đang dở, hoặc mở thẳng kết quả.
    - Vì sao thiết kế như vậy: docs/luong/ban-khoa.md mục Phần khách. Bài kiểm tra: A.GOAL.test.sets (data/goal.js). Chữ: admin › Chữ trên app (gf*, gx*, gt*, zs*). */
@@ -143,17 +143,10 @@
      Thanh "Bạn đang dùng thử" luôn ở đầu trang, có 3 chỗ nên xem và nút Thoát. Thoát: xóa dữ liệu ~thu, về Trải nghiệm.
      Tắt: admin › Cài đặt › Tài khoản mẫu (RULES.demoAccount) thì nút vào cũng ẩn. ---------- */
   A.tryCan = () => !!(A.auth && A.auth.guest && A.auth.tryStart && (A.RULES || {}).demoAccount !== false);
-  const STOPS = () => [['#/', 'home', U('tryStop1', 'Trang chủ'), U('tryStop1S', 'Hôm nay học gì, còn bao nhiêu ngày tới kỳ thi.'), /^#\/?$/],
-    ['#/luyen-tap/so-cau-sai', 'book', U('tryStop2', 'Sổ câu sai'), U('tryStop2S', 'App gom câu bạn làm sai để ôn lại.'), /so-cau-sai/],
-    ['#/hoi-mentor', 'mentor', U('tryStop3', 'Hỏi Mentor'), U('tryStop3S', 'Bí chỗ nào thì hỏi Mentor. Ở bản dùng thử, Mentor trả lời mẫu.'), /^#\/hoi-mentor/]];
-  A.tryBar = (hash) => { if (!(A.auth && A.auth.trial)) return ''; const h = hash || A.loc.hash || '#/', S = STOPS(), at = S.find((x) => x[4].test(h));
-    return `<div class="try-bar" role="region" aria-label="${esc(U('tryBarT', 'Bạn đang dùng thử'))}"><div class="try-r1"><span class="try-dot" aria-hidden="true"></span><p><b>${esc(U('tryBarT', 'Bạn đang dùng thử'))}</b> <span class="try-s">${esc(U('tryBarS', 'với dữ liệu của một học viên mẫu. Phần bạn làm ở đây không được lưu.'))}</span></p>
-      <button type="button" class="btn btn-sm b-o try-su" data-login="save" data-login-tab="signup">${esc(U('trySignup', 'Tạo tài khoản'))}</button><button type="button" class="btn btn-sm b-link try-x" data-tryend>${icon.x(14)} ${esc(U('tryExit', 'Thoát dùng thử'))}</button></div>
-      <div class="try-r2"><span class="try-l">${esc(U('tryStops', 'Nên xem:'))}</span>${S.map((x, i) => `<a class="try-c${x === at ? ' on' : ''}" href="${x[0]}"${x === at ? ' aria-current="page"' : ''}><i>${i + 1}</i>${esc(x[2])}</a>`).join('')}${at ? `<span class="try-h">${esc(at[3])}</span>` : ''}</div></div>`; };
-  if (A.auth && A.auth.trial) window.addEventListener('hashchange', () => setTimeout(() => { const o = document.querySelector('.try-bar'); if (o) o.outerHTML = A.tryBar(A.loc.hash); }, 0)); /* khung app không vẽ lại mỗi trang: đổi chỗ đang xem trên thanh */
-  /* Buổi chưa mở trong bản dùng thử */
-  A.tryLockView = (title, crumb) => ({ title, crumb, html: () => `<div class="card empty les-lock">${cam('think', 88)}<h2>${esc(U('tryLockT', 'Bản dùng thử mở tới đây'))}</h2><p class="muted">${esc(U('tryLockS', 'Các bài sau mở khi bạn mua lộ trình. Bạn thoát dùng thử để tìm lộ trình hợp với mình.'))}</p>
-    <div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap"><button type="button" class="btn b-r gx-solid" data-tryend="#/tu-van">${esc(U('tryLockFind', 'Tư vấn lộ trình'))}</button><button type="button" class="btn b-o" data-tryend="#/khoa-hoc">${esc(U('tryLockFee', 'Xem học phí'))}</button></div></div>` });
+  /* Thanh dùng thử ở đầu mọi trang: next/man/nen/Khung.tsx */
+  A.tryStops = () => [{ href: '#/', ten: U('tryStop1', 'Trang chủ'), loi: U('tryStop1S', 'Hôm nay học gì, còn bao nhiêu ngày tới kỳ thi.'), re: /^#\/?$/ },
+    { href: '#/luyen-tap/so-cau-sai', ten: U('tryStop2', 'Sổ câu sai'), loi: U('tryStop2S', 'App gom câu bạn làm sai để ôn lại.'), re: /so-cau-sai/ },
+    { href: '#/hoi-mentor', ten: U('tryStop3', 'Hỏi Mentor'), loi: U('tryStop3S', 'Bí chỗ nào thì hỏi Mentor. Ở bản dùng thử, Mentor trả lời mẫu.'), re: /^#\/hoi-mentor/ }];
   document.addEventListener('click', (e) => {
     const t = e.target.closest && e.target.closest('[data-trystart],[data-tryend]'); if (!t) return; e.preventDefault(); e.stopPropagation();
     if (t.hasAttribute('data-trystart')) A.auth.tryStart('#/'); else A.auth.tryEnd(t.dataset.tryend || '#/hoc-thu');

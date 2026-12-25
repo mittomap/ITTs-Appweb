@@ -67,13 +67,15 @@ function HocPhi() {
   useDuLieu();
   useMemo(() => K().traCu(), []);
   const giu = useGiuCho(),
-    [tu, datTu] = useState(() => {
+    tuVan = A.goalState!.on() /* admin tắt Trang chọn lộ trình: không mời tư vấn, mở sẵn thanh số tháng */,
+    [mo, datTu] = useState(() => {
       try {
         return sessionStorage.getItem(TU) === '1';
       } catch (e) {
         return false;
       }
-    });
+    }),
+    tu = mo || !tuVan;
   const XS = A.tuVan!.kyThi(),
     ex = chonKy(XS),
     duong = A.pathOf(ex)
@@ -159,18 +161,28 @@ function HocPhi() {
                   <HocPhiGom ex={ex} />
                   {cuaBan}
                   <div className="gx-ask1">
-                    {daTuVan ? null : (
+                    {daTuVan || !tuVan ? null : (
                       <p>
                         <b>{U('gxFeeNoT', 'Chưa biết cần mấy tháng?')}</b>
                         {' ' + U('gxFeeNoS', 'Bạn trả lời vài câu, app tính theo trình độ và ngày thi.')}
                       </p>
                     )}
-                    <button type="button" className="btn b-r gx-solid" data-gxask={ex} onClick={() => sangTuVan(ex)}>
-                      {daTuVan ? U('gxHomeBuy', 'Xem lại lộ trình') : U('gNavFind', 'Tư vấn lộ trình')}
-                    </button>
-                    <button type="button" className={`btn ${tu ? 'b-link' : 'b-o'} gx-selfb`} data-gxself="" aria-expanded={tu} onClick={(e) => moTu(e.currentTarget)}>
-                      {tu ? U('gxSelfX', 'Ẩn phần chọn số tháng') : U('gxSelf', 'Tự chọn số tháng')}
-                    </button>
+                    {tuVan ? (
+                      <>
+                        <button type="button" className="btn b-r gx-solid" data-gxask={ex} onClick={() => sangTuVan(ex)}>
+                          {daTuVan ? U('gxHomeBuy', 'Xem lại lộ trình') : U('gNavFind', 'Tư vấn lộ trình')}
+                        </button>
+                        <button
+                          type="button"
+                          className={`btn ${tu ? 'b-link' : 'b-o'} gx-selfb`}
+                          data-gxself=""
+                          aria-expanded={tu}
+                          onClick={(e) => moTu(e.currentTarget)}
+                        >
+                          {tu ? U('gxSelfX', 'Ẩn phần chọn số tháng') : U('gxSelf', 'Tự chọn số tháng')}
+                        </button>
+                      </>
+                    ) : null}
                     {tu ? (
                       <div className="gx-selfo">
                         <HocPhiThang key={ex} ex={ex} gm={0} N={null} />

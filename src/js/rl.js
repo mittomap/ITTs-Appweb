@@ -181,7 +181,8 @@
     el.scrollIntoView({ block: 'start', behavior: 'smooth' }); el.focus({ preventScroll: true });
   };
   /* Thanh số câu, tab Bài đọc / Câu hỏi dính ngay dưới thanh đầu bài (cao thấp tùy màn hình) */
-  let raf = 0; const topVar = () => { raf = 0; const b = document.querySelector('.exam-bar') || document.querySelector('.l-top'); if (b) document.documentElement.style.setProperty('--rl-top', b.offsetHeight + 'px'); };
+  let raf = 0, dangDo = null; const topVar = () => { raf = 0; const b = document.querySelector('.exam-bar') || document.querySelector('.l-top'); if (!b) return; document.documentElement.style.setProperty('--rl-top', b.offsetHeight + 'px'); if (doi && b !== dangDo) { doi.disconnect(); doi.observe(dangDo = b); } };
+  const doi = window.ResizeObserver ? new ResizeObserver(() => { if (!raf) raf = requestAnimationFrame(topVar); }) : null; /* thanh đổi chiều cao sau khi vẽ (phông chữ vừa tải xong nên tên bài xuống dòng): đo lại, không đợi tới lúc cuộn */
   A.rlTop = topVar; /* màn học gọi ngay khi vẽ xong: gói màn tải chậm thì mốc 60ms bên dưới chạy trước khi có thanh đầu bài */
   ['scroll', 'resize'].forEach((ev) => addEventListener(ev, () => { if (!raf) raf = requestAnimationFrame(topVar); }, { passive: true }));
   addEventListener('hashchange', () => setTimeout(topVar, 60)); setTimeout(topVar, 300);

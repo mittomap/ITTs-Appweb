@@ -348,7 +348,7 @@ dangKy('exam', (ma, cach) => {
     T = A.PRACTICE.find((x) => x.id === id);
   if (T && A.examOff(A.examOf(T))) return null; /* kỳ thi đang ẩn */
   if (!A.guestCan('p', id) && !A.testDone('p', id))
-    return () => A.testWall('Luyện tập', 'p', id); /* chưa có khóa còn hạn của kỳ thi: chỉ bộ đề thử; đề đã nộp vẫn mở để xem lại */
+    return () => A.views.testWall('Luyện tập', 'p', id); /* chưa có khóa còn hạn của kỳ thi: chỉ bộ đề thử; đề đã nộp vẫn mở để xem lại */
   if (!T) return null;
   const cu = cach === 'xem' ? A.lastResult(id) : null;
   if (T.skill === 'mixed') {

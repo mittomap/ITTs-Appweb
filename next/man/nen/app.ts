@@ -53,6 +53,41 @@ export type GioiThieu = {
 };
 export type DongLoTrinh = [string | number, string, string, string];
 export type GoiCo = { cid?: string; left: number; end?: number; wait?: boolean; bundle?: string };
+/* Tài trợ thành viên: tính toán, gọi máy chủ ở src/js/afi.js; kiểu của một suất ở man/tai-tro/may.ts */
+export type SuatDaMo = { cids: string[]; pct: number; months: number; how: Record<string, string>; at: number; off?: number; paid?: number };
+export type DonViKhoa = { id: string; cid: string; cids: string[]; name: string; sub: string; ex?: string };
+export type TaiTroCu = {
+  cfg(): { on?: boolean };
+  tx(k: string, v?: Record<string, string | number>): string;
+  codeOf(ma: string): string;
+  show(ma: string): string;
+  isTok(ma: string): boolean;
+  link(ma?: string): string;
+  leadLink(): string;
+  units(g: { cids: string[]; pct: number }): DonViKhoa[];
+  orNames(g: unknown): string;
+  dmy(t?: number): string;
+  dev(): string;
+  fullPrice(thang: number, ky: string): number;
+  payPrice(thang: number, ky: string, giam: number): number;
+  steps(ten: string, L: { t: string; done: boolean; go?: string }[]): string;
+  send(viec: string, x: Record<string, unknown>): Promise<{ ok?: boolean; error?: string; g?: unknown }>;
+  activate(ma: string, sdt: string, khoa: string, mk?: string): Promise<{ ok?: boolean; error?: string; g?: unknown }>;
+  apply(g: unknown): void;
+  mine(): Record<string, SuatDaMo>;
+  wait(g: unknown): void;
+  unwait(ma: string): void;
+  dropOrder(cids: string[]): void;
+  go(ma: string): void;
+  takeGo(ma: string): { cid?: string } | null;
+  here(): string;
+  ves: Record<string, string>;
+  phs: Record<string, string | undefined>;
+  picked: Record<string, string>;
+  demoOn(): boolean;
+  askVh(): void;
+  sampleCode(): Promise<{ ok?: boolean; c?: string; error?: string }>;
+};
 export type HocTiep = {
   note: string;
   href: string;
@@ -62,6 +97,11 @@ export type HocTiep = {
   started?: boolean;
   mine?: 1;
   renew?: string;
+  small?: string;
+  side?: string;
+  pct?: number;
+  none?: 1;
+  pick?: 1;
   alt?: { href: string; btn: string } | null;
 };
 /* Câu trả lời ở Tư vấn (A.goalState). tk: câu học viên đã tự chọn; gf: câu khách đã trả lời ở #/tu-van; undo: lựa chọn trước khi bấm Theo gợi ý tối ưu */
@@ -559,12 +599,35 @@ export type Man = {
   path?: () => string;
   guard?: () => string | null;
   full?: boolean;
-  html: () => string;
+  bare?: boolean;
+  cho?: number /* đang chờ gói: ruột là chuỗi html (sessionsload.js) */;
+  html?: () => string;
   mount: (o?: HTMLElement) => void;
   unmount: () => void;
   re: () => void;
 };
+export type MucMenu = { href: string; ten: string; ngan: string; icon: string; on: boolean; tour?: string; so: number };
 export interface AppCu {
+  /* Khung app (src/js/app.js) */
+  LOGO: string;
+  khung: (o: HTMLElement, v: Man, hash: string, moi: boolean) => void;
+  menuCua(hash: string): { trai: MucMenu[]; duoi: MucMenu[]; them: boolean };
+  tryStops(): { href: string; ten: string; loi: string; re: RegExp }[];
+  adminToggle?: () => string;
+  /* Sổ tay (src/js/guidebook.js) */
+  gbQ?: string;
+  gbHref: (cuon: string, trang?: string) => string;
+  gbHtml(o: {
+    books: string[];
+    book: string;
+    page?: string;
+    q: string;
+    href: AppCu['gbHref'];
+    open(p: { open?: string }): string;
+    print(cuon: string): string;
+  }): string;
+  gbTitle(cuon: string, trang: string): string;
+  gbEdit(trang: string): string;
   store: {
     lesson(bai: string): LamBuoi;
     get(): DuLieu;
@@ -604,7 +667,6 @@ export interface AppCu {
   rlTop?: () => void;
   sauDongBo?: () => boolean;
   meoHopKyNang(h: MeoLanDau | undefined, q: Cau): boolean;
-  lessonLockView(khoa: string, s: Bai): unknown;
   lowerCourse(khoa: string): KhoaHoc | null;
   studioSi(khoa: string, s: Bai): number;
   notesHas(s: Bai): { vocab?: unknown; grammar?: unknown };
@@ -636,6 +698,7 @@ export interface AppCu {
     goal(ky?: string): string;
     cart(): string;
     courses(): string;
+    afi(ma?: string): string;
     profile(): string;
     checkout(khoa?: string): string;
     write: (cach: string, bai?: string) => string;
@@ -829,6 +892,7 @@ export interface AppCu {
     paceAsk(S: TraLoiTuVan, R: KetQua): { id: string; V: Record<string, string> } | null;
     pacePick(S: TraLoiTuVan, R: KetQua, id: string): boolean;
     paceSet(S: TraLoiTuVan, id: string): void;
+    on(): boolean;
     testOn(): boolean;
   };
   tuVan?: {
@@ -918,12 +982,17 @@ export interface AppCu {
     boDo(): void;
   };
   orderCalc(S: unknown): Don;
-  cart: { items(): MucGio[]; setPlan(khoa: string, goi: string): void; remove(khoa: string): void };
+  cart: { count(): number; items(): MucGio[]; setPlan(khoa: string, goi: string): void; remove(khoa: string): void };
   shopName(): string;
   payInfo(): { bankName?: string; accountNo?: string; accountName?: string };
   ordWhen(): string;
   ordOffMore(w: DonCho): string;
-  afi?: { tx(k: string, v?: Record<string, string>): string };
+  afi?: TaiTroCu;
+  afiPlans(c: KhoaHoc): { afi: string }[];
+  packOf(ky: string): string[];
+  ordFor?(ky: string): { oid: string } | null;
+  demoFill(nhan: string, L: { t: string; get: string; in: string }[]): string;
+  demoGet: Record<string, () => Promise<string>>;
   planOf(id: string, ky: string): Goi | undefined;
   isBundle(p: Goi | undefined): boolean;
   bundleQuote(p: Goi, ky: string): { from: { short: string }[] };
@@ -979,6 +1048,7 @@ export interface AppCu {
   setGuestExam(ky: string): void;
   gfPlanNeed(ky: string): NhuCauThang | null;
   tryCan(): boolean;
+  examExp(ky: string): string;
   tryCount(ky: string): { p: number; m: number };
   testExam(loai: 'p' | 'm', id: string): string;
   assistOpen?: () => void;
@@ -1030,8 +1100,7 @@ export interface AppCu {
   mentor?: () => { pend?: unknown; total?: number; unl?: unknown };
   mentorLimits?(): string;
   showShop(muc?: string): void;
-  loginDlg(ly?: string): void;
-  loginWall(ten: string, ly: string): { html(): string };
+  loginDlg(ly?: string, the?: string): void;
   xemVideo?(id: string, khoa: string): string;
   zaloGo(chu: string, ds: string[], x: string, o: { ask: string; end: string }): void;
   mentorGoi(x: unknown): string;
@@ -1139,7 +1208,6 @@ export interface AppCu {
   examOn(ky: string): boolean;
   examOff(ky: string): boolean;
   testDone(loai: string, id: string): boolean;
-  testWall(ten: string, loai: string, id: string, theoDang?: boolean): unknown;
   testKinds(k: string[]): string;
   testBest(d: number): string;
   nguonDe?: (id: string) => string;

@@ -13,7 +13,7 @@ const fs = require('fs'), vm = require('vm'), path = require('path');
 const out = process.argv[2], W = (n, s) => fs.writeFileSync(path.join(out, n + '.src.js'), s), CB = require('./chu-bai.js') /* nội dung bài: Buổi 5 (chữ OLMS) thành Bài học 5 */, R = (f) => (CB.la(f) ? CB.doi(fs.readFileSync(f, 'utf8')) : fs.readFileSync(f, 'utf8'));
 /* File mã, dữ liệu để sang gói sau. Điều kiện: không file nào ở gói mở đầu cần tới lúc khởi động hay lúc vẽ các trang không phải chờ (A.goiCan trong sessionsload.js).
    Thêm file vào đây thì chạy node scripts/goi-test.js. Dữ liệu có trong CONTENT_KEYS (content.js) phải kể thêm ở A.GOI_SAU_KEYS bên dưới */
-const SAU = ['data/admin-tour', 'data/guidebook', 'data/guidebook-shots', 'data/assist', 'views/practice', 'views/mix', 'views/mock', 'views/mock-a2', 'views/mentor', 'views/afi',
+const SAU = ['data/admin-tour', 'data/guidebook', 'data/guidebook-shots', 'data/assist', 'views/practice', 'views/mix', 'views/mock', 'views/mock-a2', 'views/mentor',
   'guidebook', 'assist-core', 'assist-kb', 'assist-open', 'assist'].map((x) => `src/js/${x}.js`);
 const HOC = ['views/tvideo', 'views/lesson', 'soan-noi', 'ghi-am', 'xem-video'].map((x) => `src/js/${x}.js`); /* mã học một buổi: gói riêng để mở thẳng link bài học nhanh hơn */
 const REACT = ['react-nen', 'man-react'].map((x) => `src/js/${x}.js`); /* React và các màn viết bằng React (next/man): gói riêng, chỉ trang cần mới phải chờ */

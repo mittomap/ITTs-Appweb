@@ -130,8 +130,7 @@ export function GioLam({ M, con, thap }: { M: May; con: () => number; thap: numb
   useNhip(M);
   return (
     <div className={'timer' + (con() <= thap ? ' low' : '')} role="timer">
-      <Icon ve="clock" s={20} />{' '}
-      <span id="tleft">{A.fmt(con())}</span>
+      <Icon ve="clock" s={20} /> <span id="tleft">{A.fmt(con())}</span>
     </div>
   );
 }
@@ -222,7 +221,17 @@ export function DeNoi({ s, moRong }: { s: CauNoi; moRong?: boolean }) {
   );
 }
 /* Thanh nói theo đồng hồ của đề luyện một kỹ năng và đề thi VSTEP. chuanBi: số giây chuẩn bị còn áp dụng (0: nói luôn) */
-export function ThanhNoi({ M, sp, chuanBi, lim }: { M: May & { noi: () => void }; sp: () => { phase: string; time: number; cut?: 1 } | null; chuanBi: () => number; lim: number }) {
+export function ThanhNoi({
+  M,
+  sp,
+  chuanBi,
+  lim,
+}: {
+  M: May & { noi: () => void };
+  sp: () => { phase: string; time: number; cut?: 1 } | null;
+  chuanBi: () => number;
+  lim: number;
+}) {
   useNhip(M, 'go');
   const x = sp(),
     cb = chuanBi(),

@@ -119,13 +119,7 @@
   document.addEventListener('input', (e) => { const t = e.target; if (!t.matches || !t.matches('[data-gbq]')) return; A.gbQ = t.value;
     const box = t.closest('.gb').querySelector('[data-gbres]'); if (box) box.innerHTML = A.gbSearch(t.dataset.gbbook, t.value, A.gbHref || ((b, p) => '#/so-tay' + (p ? '/' + p : ''))); });
 
-  /* Trang trong app: chỉ cuốn học viên */
-  A.views.guidebook = (page) => ({
-    title: (() => { const p = page && A.gbPages('hoc-vien').find((x) => x.id === page); return p ? A.esc(fill(p.title)) : 'Sổ tay hướng dẫn'; })(), crumb: page ? ['#/so-tay', 'Sổ tay hướng dẫn'] : null,
-    edit: () => { const L = GB().pages || [], i = L.findIndex((x) => x && x.id === page); return '#/noi-dung-so-tay' + (i >= 0 ? '/' + i : ''); },
-    html() {
-      A.gbHref = (b, p) => '#/so-tay' + (p ? '/' + encodeURIComponent(p) : '');
-      return A.gbHtml({ books: ['hoc-vien'], book: 'hoc-vien', page, q: A.gbQ || '', href: A.gbHref, open: (p) => p.open || '', print: (b) => 'huong-dan/index.html#' + b });
-    }
-  });
+  /* Cho màn Sổ tay trong app (next/man/so-tay/SoTay.tsx): tên một trang, phần đuôi địa chỉ mở đúng trang đó trong admin */
+  A.gbTitle = (book, id) => { const p = A.gbPages(book).find((x) => x.id === id); return p ? fill(p.title) : ''; };
+  A.gbEdit = (id) => { const i = (GB().pages || []).findIndex((x) => x && x.id === id); return i >= 0 ? '/' + i : ''; };
 })(window.App);

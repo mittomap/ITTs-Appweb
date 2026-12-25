@@ -185,12 +185,7 @@
   /* Bấm thẻ đề đang khóa (đã đăng nhập): kỳ thi từng có khóa thì mở Gia hạn đúng khóa đó, chưa có thì sang Khóa học của kỳ thi đó */
   A.testBuy = (ex) => { const cid = A.examExp(ex); if (cid) return A.showShop(cid); A.loc.hash = A.url.goal ? A.url.goal(ex) : '#/khoa-hoc'; };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-testbuy]'); if (b) { e.preventDefault(); e.stopPropagation(); A.testBuy(b.dataset.testbuy); } }, true);
-  /* Mở thẳng một đề đang khóa (link, Kế hoạch...): khách thấy hộp Tạo tài khoản, người đã đăng nhập thấy lý do và nút mua / gia hạn đúng kỳ thi */
-  A.testWall = (title, kind, id, q) => { /* q: mở từ Luyện theo dạng câu (dạng này chỉ có trong đề đang khóa) */
-    const ex = A.testExam(kind, id), exp = A.examExp(ex), back = kind === 'm' ? '#/thi-thu' : '#/luyen-tap';
-    const R = (k, d) => T(k, d).replace(/\{ky\}/g, ex);
-    return { title, crumb: [back, title], html: () => `<div class="card empty les-lock">${A.cam ? A.cam('think', 88) : ''}<h2>${esc(exp ? R('testLockExpT', 'Khóa {ky} của bạn đã hết hạn') : q ? R('testLockQ', 'Dạng câu này nằm trong các đề của khóa {ky}') : R('testLockT', 'Đề này mở khi bạn có khóa {ky} còn hạn'))}</h2><p class="muted">${esc(exp ? R('testLockExpX', 'Bài đã làm vẫn được giữ. Bạn gia hạn khóa để làm tiếp nhé.') : (((C) => C.p || C.m)(A.tryCount(ex)) ? R('testLockX', 'Bạn đang dùng thử vài đề {ky}. Các đề còn lại nằm trong khóa học.') : R('testNoTry', 'Khi có khóa {ky} còn hạn, bạn làm được các đề {ky}.')))}</p><div class="row" style="justify-content:center;gap:10px"><button class="btn b-r" data-testbuy="${esc(ex)}">${A.icon.cart(18)} ${esc(exp ? T('testLockExpB', 'Gia hạn khóa') : R('testLockB', 'Xem khóa {ky}'))}</button><a class="btn b-o" href="${back}">${esc(T('testLockBack', 'Về danh sách đề'))}</a></div></div>` };
-  };
+  /* Màn báo đề đang khóa, thẻ mời đăng nhập: next/man/nen/TheChan.tsx */
   /* Thẻ khóa bấm được bằng bàn phím (Enter, Space) như nút */
   document.addEventListener('keydown', (e) => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.getAttribute && t.getAttribute('role') === 'button' && (t.hasAttribute('data-login') || t.hasAttribute('data-checkout') || t.hasAttribute('data-shop') || t.hasAttribute('data-testbuy')) && t.tagName !== 'BUTTON') { e.preventDefault(); t.click(); } });
   A.guestLockBtn = () => A.guestLockLine(); /* tên cũ: giờ là dòng ổ khóa chung, không còn nút riêng mỗi thẻ */
@@ -200,10 +195,4 @@
     return `<p class="muted g-try">${A.icon.info ? A.icon.info(15) : ''}<span>${esc((exp ? T(C.m ? 'testTryExp' : 'testTryExpP', 'Khóa {ky} của bạn đã hết hạn. Bạn vẫn làm được {luyen} đề luyện, {thithu} đề thi thử miễn phí và mở lại các đề đã làm.') : T(C.m ? 'guestTryNote' : 'guestTryNoteP', 'Bạn đang dùng thử {luyen} đề luyện và {thithu} đề thi thử {ky}. Khi có khóa {ky}, bạn làm được mọi đề.')).replace(/\{ky\}/g, ex).replace('{luyen}', C.p).replace('{thithu}', C.m))}</span></p>`; };
   A.guestTryNote = () => (A.auth && A.auth.guest ? A.testNote('VSTEP') : ''); /* tên cũ */
 
-  /* Trang cần đăng nhập (khách mở link Tiến độ, Hồ sơ, Đăng ký thi, Lộ trình, Module...): một thẻ giải thích + nút Đăng nhập, Tạo tài khoản */
-  A.loginWall = (title, why, text) => ({
-    title,
-    html: () => `<section class="card pad empty lg-wall">${A.cam ? A.cam('hi', 96) : ''}<h2>${A.icon.lock(20)} ${esc(T('guestWallTitle', 'Đăng nhập để dùng phần này'))}</h2><p class="muted">${esc(text || T('loginWhy_' + why, '') || T('guestWallText', 'Phần này cần tài khoản để lưu tiến độ của bạn. Bạn tạo tài khoản miễn phí, phần đã học thử vẫn được giữ lại.'))}</p>
-      <div class="acts"><button class="btn b-r" data-login="${esc(why)}" data-login-tab="signup">${esc(T('signupBtn', 'Tạo tài khoản'))}</button><button class="btn b-o" data-login="${esc(why)}">${esc(T('loginBtn', 'Đăng nhập'))}</button></div></section>`
-  });
 })(window.App);

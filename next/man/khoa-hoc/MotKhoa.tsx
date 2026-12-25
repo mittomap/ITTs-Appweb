@@ -580,7 +580,7 @@ dangKy('course', (id = '') => {
   const noi = { mo: c0.id };
   return {
     title: t('ckTitle', { kythi: c0.exam }),
-    crumb: ['#/khoa-hoc', khach() ? A.esc(t('gNavFee')) : 'Khóa học'],
+    crumb: ['#/khoa-hoc', khach() ? t('gNavFee') : 'Khóa học'],
     edit: () => '#/soan/khoa-hoc/' + noi.mo,
     path: () => A.url.course(noi.mo),
     than: <MotKhoa id={id} theoKy={!!ky} c0={c0} noi={noi} />,

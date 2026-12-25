@@ -62,6 +62,10 @@ Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src
 | `man/nen/man.tsx` | `dangKy(tên, ...)` nối vào `A.views`; `useDuLieu` (vẽ lại khi dữ liệu chung đổi), `useChan` (hỏi trước khi rời bài dở), `useNghe` (nghe bấm, rời ô nhập trên cả màn, cho mảnh còn là chuỗi HTML), `useGiuCho` (bấm lọc mà trang không nhảy), `ChanLoi` (màn vẽ hỏng thì hiện `UI_TEXT.manLoi` và nút Thử lại) |
 | `man/nen/html.tsx` | `<Html h={...}>`: mảnh chung còn trả chuỗi HTML (icon, bé, chia trang) thành phần tử React |
 | `man/nen/chung.tsx` | Mảnh dùng chung: đầu trang, lời bé, khung dùng thử module... |
+| `man/nen/Khung.tsx` | Khung app: menu trái, thanh trên, thanh dùng thử, thanh tab, chỗ đặt màn (`#view`, `#full`). `app.js` gọi `A.khung(ô, màn, địa chỉ, sang màn mới?)`; mục nào hiện trên menu tính ở `A.menuCua` (`app.js`). Gói React chưa tới thì `app.js` vẽ `khungCho`: menu bấm được, chưa có cụm nút bên phải |
+| `man/nen/TheChan.tsx`, `KhongThay.tsx`, `man/bai-hoc/ChuaMo.tsx` | Thẻ mời đăng nhập, đề đang khóa; không tìm thấy; bài đang khóa, bài đang soạn |
+| `man/tai-tro/*` | [afi] Trang nhập mã, nhận voucher |
+| `man/so-tay/SoTay.tsx` | Sổ tay hướng dẫn |
 | `man/module/*.tsx` | 7 màn Module khác |
 | `man/thi/*.tsx` | Đăng ký thi: danh sách, một đăng ký, biểu mẫu 3 bước. Dữ liệu, ngày tuần, máy chủ ở `A.thi` (`src/js/views/examreg.js`, admin dùng chung) |
 | `man/nen/duong.tsx` | Đường bài học: đường to, đường nhỏ, bậc thang. Khung thông tin bài vẫn ở `src/js/duong-buoi.js` |
@@ -78,11 +82,13 @@ Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src
 | `man/luyen-tap/*` | Danh sách đề (`LuyenTap.tsx`, thẻ đề `the-de.tsx`), làm một đề (`MotDe.tsx`, `CauDe.tsx`, máy `may.ts`), đề Tổng hợp (`TongHop.tsx`, `mayTongHop.ts`), Luyện nhanh và luyện theo dạng (`LuyenNhanh.tsx`, chọn câu ở `qbank.js`), Sổ câu sai của đề (`SoCauSaiDe.tsx`, ghi câu ở `wbook.js`). Bài làm dở, bài đã nộp: `src/js/views/practice.js`, `mix.js` |
 | `man/thi-thu/*` | Chọn đề (`ThiThu.tsx`), mở một đề (`Thi.tsx`), đề VSTEP (`ThiVstep.tsx`, `mayVstep.ts`), đề nhiều phần A2, APTIS, TOEIC (`ThiNhieuPhan.tsx`, `BoCau.tsx`, `mayNhieuPhan.ts`). Đánh số câu, giờ từng phần, tự phát câu kế, điểm ước lượng: `src/js/views/mock.js`, `mock-a2.js`, `mock-sets.js` |
 
-**Đã chuyển (24/12/2026):** Module khác, Bộ sưu tập từ vựng, Sổ tay từ vựng, Luyện gõ nhanh và Nghe chép, Nhìn tranh, Shadowing, Câu mẫu Writing, Đăng ký thi (3 màn), Tiến độ, Sổ câu sai, Hồ sơ, Lộ trình, Trang chủ, Khóa học, trang khóa, Luyện tập (danh sách, làm đề, đề Tổng hợp, Luyện nhanh, Sổ câu sai), Thi thử (danh sách, VSTEP, A2, APTIS, TOEIC), Tư vấn, kiểm tra đầu vào, màn khách (Trang chủ, Tư vấn, Học thử, Học phí), giỏ hàng, thanh toán, biên nhận, Bộ sưu tập danh hiệu, Tài liệu và bài thầy giao, Hỏi Mentor, màn học (mọi khóa, cả TOEIC và link câu mẫu): 36 trong 44 màn. **Thứ tự tiếp:** khung app (`app.js`) → admin, Cổng Mentor. Khi cả khung app là React thì trang Next.js nạp thẳng, bỏ bước gói.
+**Đã chuyển (24/12/2026):** Module khác, Bộ sưu tập từ vựng, Sổ tay từ vựng, Luyện gõ nhanh và Nghe chép, Nhìn tranh, Shadowing, Câu mẫu Writing, Đăng ký thi (3 màn), Tiến độ, Sổ câu sai, Hồ sơ, Lộ trình, Trang chủ, Khóa học, trang khóa, Luyện tập (danh sách, làm đề, đề Tổng hợp, Luyện nhanh, Sổ câu sai), Thi thử (danh sách, VSTEP, A2, APTIS, TOEIC), Tư vấn, kiểm tra đầu vào, màn khách (Trang chủ, Tư vấn, Học thử, Học phí), giỏ hàng, thanh toán, biên nhận, Bộ sưu tập danh hiệu, Tài liệu và bài thầy giao, Hỏi Mentor, màn học (mọi khóa, cả TOEIC và link câu mẫu), trang nhận voucher tài trợ, thẻ mời đăng nhập, đề đang khóa, bài đang khóa, bài đang soạn, không tìm thấy, khung app: **mọi màn học viên**. Sổ tay hướng dẫn đã nằm trong màn React nhưng ruột còn là chuỗi `A.gbHtml` vì admin dùng chung, viết lại cùng lúc với admin. Trang chủ khách đời cũ (`guestHome`) đã bỏ. **Thứ tự tiếp:** admin, Cổng Mentor.
 
 Màn khách cần gói `react`: lúc gói đang tải thì giữ màn có sẵn trong `index.html` (`src/man-dau.html`), khách bấm sớm thì app bấm giúp khi vẽ xong; tải lỗi mới hiện nút Thử lại (`app.js` `render`, `sessionsload.js` `A.goiCan`).
 
 Luật khi chuyển một màn:
+- Mã ngoài React không chèn thẻ vào khung (menu, thanh trên). Số trên khung đổi (chuỗi ngày, giỏ hàng) thì gọi `A.veKhung()`.
+- `title`, `crumb` của màn là chữ thường, không `A.esc`: React tự lo.
 - CSS chọn theo chữ trong `style` (`[style*="--n:5"]`) không trúng kiểu do React ghi: dùng thuộc tính `data-*`.
 - Thanh kéo: trạng thái đang kéo phải bỏ khi số đổi từ nơi khác (nút Về N tháng, đổi giờ học), xem `ThanhKeo`.
 - Bài kiểm đánh dấu phần tử bằng thuộc tính thì tự xóa dấu lượt trước: React giữ nguyên phần tử giữa hai lần vẽ.

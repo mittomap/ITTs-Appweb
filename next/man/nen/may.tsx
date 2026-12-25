@@ -1,4 +1,14 @@
-import { useLayoutEffect, useMemo, useReducer, useRef, type ChangeEvent, type FormEvent, type HTMLAttributes, type KeyboardEvent, type MouseEvent } from 'react';
+import {
+  useLayoutEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  type ChangeEvent,
+  type FormEvent,
+  type HTMLAttributes,
+  type KeyboardEvent,
+  type MouseEvent,
+} from 'react';
 import { flushSync } from 'react-dom';
 import { A } from './app';
 import { useDuLieu } from './man';
@@ -82,7 +92,21 @@ export function useNhip(M: May, k: Kenh = 'giay') {
   useLayoutEffect(() => M.nghe(k, f), [M, k, f]);
 }
 /* Số giây còn lại; thap: từ mấy giây trở xuống thì báo gấp */
-export function DongHo({ M, id, con, thap, cls, role }: { M: May; id: string; con: () => number; thap?: (giay: number) => boolean; cls?: string; role?: string }) {
+export function DongHo({
+  M,
+  id,
+  con,
+  thap,
+  cls,
+  role,
+}: {
+  M: May;
+  id: string;
+  con: () => number;
+  thap?: (giay: number) => boolean;
+  cls?: string;
+  role?: string;
+}) {
   useNhip(M);
   const n = con();
   return (

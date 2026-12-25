@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { A } from '../nen/app';
 import { Be, Icon } from '../nen/chung';
 import { Html } from '../nen/html';
+import { TheDangNhap } from '../nen/TheChan';
 import { dangKy, useChan, useDuLieu, useGiuCho, useNghe, veLai } from '../nen/man';
 import { C, Q, T } from './chung';
 import { guiLaiGhiChu } from './ghi-chu';
@@ -240,7 +241,7 @@ function HoiMentor() {
       {boDau ? null : <DauTrangMentor mo={mo} />}
       {khach ? (
         <>
-          <Html h={A.loginWall('Hỏi Mentor', 'mentor').html()} />
+          <TheDangNhap ly="mentor" />
           <CachDung />
         </>
       ) : (

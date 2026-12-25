@@ -194,8 +194,8 @@ export function KhungModule({ id, thu, moi }: { id: MaModule; thu: string; moi: 
     <div className="mod-trial exp">
       <Icon ve="lock" s={16} />
       <span>
-        Module này vẫn là của bạn, nhưng tất cả khóa học đã hết hạn (khóa cuối hết hạn ngày <b>{A.fmtDate(A.account().end)}</b>), nên hiện bạn chỉ mở
-        được bài dùng thử. Bạn gia hạn một khóa bất kỳ là dùng lại được, không cần mua lại module.
+        Module này vẫn là của bạn, nhưng tất cả khóa học đã hết hạn (khóa cuối hết hạn ngày <b>{A.fmtDate(A.account().end)}</b>), nên hiện bạn chỉ mở được bài
+        dùng thử. Bạn gia hạn một khóa bất kỳ là dùng lại được, không cần mua lại module.
       </span>
       <button className="btn btn-sm b-r" data-renew="">
         Gia hạn khóa học
@@ -204,19 +204,7 @@ export function KhungModule({ id, thu, moi }: { id: MaModule; thu: string; moi: 
   );
 }
 /* Thẻ kết quả cuối một bài */
-export function CuoiBai({
-  dung,
-  moc,
-  ten,
-  giua,
-  children,
-}: {
-  dung: number;
-  moc: [string, string];
-  ten: string;
-  giua?: ReactNode;
-  children: ReactNode;
-}) {
+export function CuoiBai({ dung, moc, ten, giua, children }: { dung: number; moc: [string, string]; ten: string; giua?: ReactNode; children: ReactNode }) {
   return (
     <section className="card pad pic-end">
       <Be mood={moc[0]} s={96} />
