@@ -2,6 +2,130 @@
 
 Do `scripts/olms/chay.sh` ghi (GitHub Actions › "Cập nhật nội dung từ OLMS"), lượt mới ở trên, giữ 30 lượt có thay đổi gần nhất. Lượt không có gì mới chỉ hiện ở tab Actions. Cách vận hành: docs/06, mục "Nội dung lấy từ OLMS".
 
+## 25/12/2026 11:11
+
+**Đã đưa vào app (118):**
+- aptis-b1 buổi 1: cập nhật “Mini-test: Core Mini-test”
+- aptis-b1 buổi 1: cập nhật “Vocabulary: Cụm động từ thường dùng”
+- aptis-b1 buổi 1: cập nhật “Listening: Kenta gặp Linh ở câu lạc bộ tiếng Anh”
+- aptis-b1 buổi 1: cập nhật “Grammar: Trật tự từ trong câu hỏi”
+- aptis-b1 buổi 1: cập nhật “Pronunciation: Bảng chữ cái và nghe đánh vần”
+- aptis-b1 buổi 1: cập nhật “Vocabulary: Tả người: ngoại hình và tính cách”
+- aptis-b1 buổi 1: cập nhật “Listening: Phúc tả bà nội”
+- aptis-b1 buổi 1: cập nhật “Grammar: Hiện tại đơn và cách tả người”
+- aptis-b1 buổi 1: cập nhật “Exam overview: Tổng quan bài thi Aptis và bài đọc Who makes the Aptis test?”
+- aptis-b1 buổi 1: cập nhật “Writing: Viết Aptis Writing Part 1 Câu lạc bộ Riverside”
+- aptis-b1 buổi 1: cập nhật “Exam practice: Aptis Speaking Part 1 lần 1”
+- aptis-b1 buổi 1: cập nhật “Task: Tìm bạn học cùng”
+- aptis-b1 buổi 2: cập nhật “Listening: Tấm ảnh chụp lại của gia đình Nhi”
+- aptis-b1 buổi 2: cập nhật “Grammar: Hiện tại tiếp diễn và giới từ”
+- aptis-b1 buổi 2: cập nhật “Reading: Huế, thành phố của các vị vua”
+- aptis-b1 buổi 2: cập nhật “Listening: Tuấn mất túi trên đường đi Sa Pa”
+- aptis-b1 buổi 2: cập nhật “Grammar: Quá khứ đơn và kỳ nghỉ”
+- aptis-b1 buổi 2: cập nhật “Lỗi hay mắc: Lỗi người Việt hay mắc Buổi 2”
+- aptis-b1 buổi 2: cập nhật “Strategy: Speaking Part 2 và Writing Part 2”
+- aptis-b1 buổi 2: cập nhật “Practice: Sắp xếp bài tả ảnh và sửa bài viết”
+- aptis-b1 buổi 3: cập nhật “Reading: Bức ảnh cho ta thấy Trái Đất”
+- aptis-b1 buổi 3: cập nhật “Grammar: Quá khứ tiếp diễn”
+- aptis-b1 buổi 3: cập nhật “Pronunciation: Was, were và trọng âm từ”
+- aptis-b1 buổi 3: cập nhật “Reading & Listening: The umbrella”
+- aptis-b1 buổi 3: cập nhật “Grammar: Từ trình tự và từ nối”
+- aptis-b1 buổi 3: cập nhật “Strategy: Reading Part 2 và Listening Part 1”
+- aptis-b1 buổi 3: cập nhật “Exam practice: Aptis Listening Part 1 lần 1”
+- aptis-b1 buổi 3: cập nhật “Exam practice: Làm lại Truyện lần 2 và đề mới Reading, Listening”
+- aptis-b1 buổi 4: cập nhật “Reading: Sân bay có thác nước”
+- aptis-b1 buổi 4: cập nhật “Listening: Minh Anh gặp Ingrid ở sân bay”
+- aptis-b1 buổi 4: cập nhật “Grammar: Be going to”
+- aptis-b1 buổi 4: cập nhật “Pronunciation: Chữ g và nối âm”
+- aptis-b1 buổi 4: cập nhật “Listening: Đức gọi điện hẹn lịch với Priya”
+- aptis-b1 buổi 4: cập nhật “Grammar: Hiện tại tiếp diễn cho lịch hẹn”
+- aptis-b1 buổi 4: cập nhật “Strategy: Listening Part 1 và Writing Part 3”
+- aptis-b1 buổi 4: cập nhật “Exam practice: Aptis Listening Part 1 lần 1”
+- aptis-b1 buổi 4: cập nhật “Writing: Viết Aptis Writing Part 3 Travel Club”
+- aptis-b1 buổi 4: cập nhật “Task: Lên kế hoạch đi chơi với Sophie”
+- aptis-b1 buổi 4: cập nhật “Exam practice: Làm lại Đề mới Listening Part 1, Writing Part 3 và nói”
+- aptis-b1 buổi 5: cập nhật “Listening: Trò đoán từ trên radio”
+- aptis-b1 buổi 5: cập nhật “Reading: Cuốn từ điển năm 1651”
+- aptis-b1 buổi 5: cập nhật “Grammar: Mệnh đề quan hệ who, which, where”
+- aptis-b1 buổi 5: cập nhật “Listening: Bố mẹ của Sofía sắp tới”
+- aptis-b1 buổi 5: cập nhật “Grammar: Hiện tại hoàn thành với yet, just, already”
+- aptis-b1 buổi 5: cập nhật “Strategy: Core từ vựng và Reading Part 1”
+- aptis-b1 buổi 5: cập nhật “Exam practice: Đọc và Core Làm lần 1 có bấm giờ”
+- aptis-b1 buổi 5: cập nhật “Task: Đoán từ cùng Camila”
+- aptis-b1 buổi 5: cập nhật “Exam practice: Làm lại Đề mới Core, Reading Part 1 và viết, nói”
+- aptis-b1 buổi 6: cập nhật “Listening: Tú mua giày qua livestream”
+- aptis-b1 buổi 6: cập nhật “Grammar: Hiện tại hoàn thành hay quá khứ đơn”
+- aptis-b1 buổi 6: cập nhật “Reading: Khu chợ có chiếc đồng hồ”
+- aptis-b1 buổi 6: cập nhật “Strategy: Listening Part 2 và Writing Part 4 thân mật”
+- aptis-b1 buổi 6: cập nhật “Task: Cuối tuần tuyệt nhất”
+- aptis-b1 buổi 6: cập nhật “Exam practice: Làm lại Đề mới Writing Part 4 và nói”
+- aptis-b1 buổi 7: cập nhật “Reading: Vì sao làm đề giúp nhớ lâu”
+- aptis-b1 buổi 7: cập nhật “Task: Làm giảng viên chữa bài cho Lan”
+- aptis-b1 buổi 7: cập nhật “Review: Clinic C Nghe lại có lời”
+- aptis-b1 buổi 8: cập nhật “Grammar: So sánh hơn, tính từ và trạng từ”
+- aptis-b1 buổi 8: cập nhật “Reading: Hang động lớn nhất thế giới”
+- aptis-b1 buổi 8: cập nhật “Listening: Vy và Kofi gọi tới City Talk”
+- aptis-b1 buổi 8: cập nhật “Strategy: Speaking Part 3”
+- aptis-b1 buổi 8: cập nhật “Practice: So sánh hai ảnh thành phố và làng quê”
+- aptis-b1 buổi 8: cập nhật “Exam practice: Aptis Speaking Part 3 lần 1”
+- aptis-b1 buổi 8: cập nhật “Speaking: Làm lại Part 3, đề mới và 3-2-1”
+- aptis-b1 buổi 9: cập nhật “Grammar: Lượng từ, too và enough”
+- aptis-b1 buổi 9: cập nhật “Reading: Bao nhiêu là đủ?”
+- aptis-b1 buổi 9: cập nhật “Grammar: Will và won’t để dự đoán”
+- aptis-b1 buổi 9: cập nhật “Exam practice: Core lượng từ và Reading Part 3”
+- aptis-b1 buổi 9: cập nhật “Exam practice: Đề mới, viết lại và 3-2-1”
+- aptis-b1 buổi 10: cập nhật “Reading: Những lá thư trong hộp”
+- aptis-b1 buổi 10: cập nhật “Grammar: Will, won’t, shall trong đời thường”
+- aptis-b1 buổi 10: cập nhật “Reading: Khi nào ta nằm mơ?”
+- aptis-b1 buổi 10: cập nhật “Strategy: Core và Speaking Part 2”
+- aptis-b1 buổi 10: cập nhật “Exam practice: Core 25 câu và Speaking Part 2”
+- aptis-b1 buổi 10: cập nhật “Task: Phỏng vấn Rosa”
+- aptis-b1 buổi 10: cập nhật “Exam practice: Đề mới, viết lại và 3-2-1”
+- aptis-b1 buổi 11: cập nhật “Grammar: To + động từ”
+- aptis-b1 buổi 11: cập nhật “Reading: Nơi nào người ta hạnh phúc nhất?”
+- aptis-b1 buổi 12: cập nhật “Grammar: Have to, must, mustn’t”
+- aptis-b1 buổi 12: cập nhật “Reading: Học một ngoại ngữ mất bao lâu?”
+- aptis-b1 buổi 12: cập nhật “Reading: Thư của Duy gửi chuyên mục tư vấn”
+- aptis-b1 buổi 12: cập nhật “Listening: Priya khuyên Duy”
+- aptis-b1 buổi 12: cập nhật “Grammar: Should và những nghĩa của get”
+- aptis-b1 buổi 12: cập nhật “Task: Hội đồng tư vấn cho Tomás”
+- aptis-b1 buổi 13: cập nhật “Reading: Ngủ hay thức học trước ngày thi?”
+- aptis-b1 buổi 14: cập nhật “Reading: Bạn có biết mình giỏi đến đâu?”
+- aptis-b1 buổi 14: cập nhật “Grammar: Ôn tập Buổi 8–12”
+- aptis-b1 buổi 15: cập nhật “Reading: Vì sao bánh mì luôn rơi úp mặt bơ?”
+- aptis-b1 buổi 15: cập nhật “Grammar: Câu điều kiện loại 1”
+- aptis-b1 buổi 15: cập nhật “Reading: Đọc truyện Whose umbrella?”
+- aptis-b1 buổi 15: cập nhật “Task: Định luật Murphy ngày thi”
+- aptis-b1 buổi 16: cập nhật “Reading: Kỳ lân châu Á: con sao la”
+- aptis-b1 buổi 16: cập nhật “Grammar: Câu điều kiện loại 2”
+- aptis-b1 buổi 16: cập nhật “Lỗi hay mắc: Lỗi người Việt hay mắc if loại 2, for / since”
+- aptis-b1 buổi 17: cập nhật “Reading: Bác sĩ Thuỵ Sĩ yêu Việt Nam”
+- aptis-b1 buổi 17: cập nhật “Grammar: Quá khứ đơn hay hiện tại hoàn thành?”
+- aptis-b1 buổi 18: cập nhật “Grammar: Cụm động từ: it và them đứng đâu?”
+- aptis-b1 buổi 18: cập nhật “Reading: Ô vuông thay đổi cách ta trả tiền”
+- aptis-b1 buổi 18: cập nhật “Grammar: Câu bị động”
+- aptis-b1 buổi 19: cập nhật “Grammar: Used to: hồi đó thường”
+- aptis-b1 buổi 19: cập nhật “Reading: Hai mươi bốn hũ mứt”
+- aptis-b1 buổi 19: cập nhật “Grammar: Might: có thể, chưa chắc”
+- aptis-b1 buổi 19: cập nhật “Speaking: Nhiệm vụ: Ngày ấy, bây giờ”
+- aptis-b1 buổi 20: cập nhật “Reading: Chú chó đi bộ về nhà”
+- aptis-b1 buổi 20: cập nhật “Writing: Viết Part 3: từ câu cụt đến câu 30 từ”
+- aptis-b1 buổi 20: cập nhật “Writing: Viết Part 3 bấm giờ: Language Exchange Club”
+- aptis-b1 buổi 20: cập nhật “Speaking: Nhiệm vụ: Tìm người giống mình”
+- aptis-b1 buổi 21: cập nhật “Grammar: Câu tường thuật: kể lại lời người khác”
+- aptis-b1 buổi 21: cập nhật “Reading: Đố vui Việt Nam”
+- aptis-b1 buổi 21: cập nhật “Grammar: Who wrote it? Câu hỏi không cần did”
+- aptis-b1 buổi 21: cập nhật “Listening: Part 3: ý này của ai?”
+- aptis-b1 buổi 21: cập nhật “Writing: Viết Part 4: một tin, hai giọng văn”
+- aptis-b1 buổi 22: cập nhật “Reading: Viết nỗi lo ra giấy rồi hãy thi”
+- aptis-b1 buổi 23: cập nhật “Reading: Tự kiểm tra, đừng chỉ đọc lại”
+- aptis-b1 buổi 23: cập nhật “Writing: Viết Làm giám khảo: chấm thư của Omar”
+- aptis-b1 buổi 23: cập nhật “Grammar: Ôn tập Buổi 15–21”
+- aptis-b1 buổi 23: cập nhật “Task: Hội đồng xếp bậc”
+- aptis-b1 buổi 24: cập nhật “Strategy: Core 5 câu và phá đảo ngữ pháp”
+
+Không có bài nào bị giữ lại.
+
 ## 24/12/2026 (sáng, đủ file nghe APTIS B1 → B2)
 
 OLMS thêm 338 file nghe cho 187 bài của APTIS B2, khóa khác không đổi. Đã lên đủ 338 file: 6 phần nghe trước đây giữ lại (bài 1, 3, 4, 5, 6, 8), bài nghe trong đề giữa khóa, cuối khóa, câu hỏi giám khảo ở phần nói, bài mẫu. Tối ưu khi kéo về (áp cho mọi khóa): nút nghe nằm ngay ở câu cần nghe (274 trang APTIS B2, 12 trang APTIS B1, 2 trang APTIS A2 có thêm nút nghe), gộp 28 trang đệm "Nghe giám khảo hỏi", trả gợi ý của câu điền đầu về đúng câu (76 trang). Giữ bản app: APTIS A2 bài 6 phần bài về nhà.
@@ -16,15 +140,11 @@ Anh chốt màn học luôn một câu mỗi màn: các câu nghe gộp chiều 
 
 Pre-VSTEP 1.774 → 1.433 hoạt động (Buổi 1: 191 → 121), VSTEP B1 1.300 → 1.097, VSTEP B2 908 → 883, APTIS B1 1.444 → 1.401, APTIS A2 877 → 871, APTIS B2 không có câu nào cần gộp.
 
-
-
 ## 23/12/2026 (6:12 sáng)
 
 (Chạy tay. OLMS có 632 bài mới, 111 bài sửa.)
 
 **Lên mới:** APTIS B2 đủ 24 buổi; APTIS B1 buổi 11–24; 12 phần nghe APTIS B1 (buổi 4, 5, 6, 8, 9, 10) đã có file nghe. Thêm 15 lời giải cho câu APTIS B2 OLMS để trống.
-
-
 
 ## 23/12/2026 (khuya)
 
