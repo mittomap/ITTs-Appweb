@@ -14,6 +14,7 @@
 | `admin.html` | Khung trang (sửa tay được); build tự đổi số phiên bản |
 | `src/admin/admin.js` | Menu `SECTIONS`, dữ liệu, nút bấm, chọn trang (`render`) của mọi trang quản trị, cả Cổng Mentor |
 | `next/man/quan-tri/*.tsx` | **Phần vẽ** của các trang đó, viết bằng React: file nào, luật gì ở `next-postgres.md` mục Màn quản trị. Gói thành `src/admin/man-qt.js` (sinh ra) |
+| `src/admin/kho.js` | Chỉ ở bản Next.js: Kho bài tập, chọn mục để xuất bản, hộp hỏi khi hai người sửa trùng. Bài nằm trong PostgreSQL: `next-postgres.md` mục Kho bài |
 | `src/admin/mo-ban.js` | Tổng quan › Sẵn sàng mở bán: công tắc Đang bán thật (`RULES.selling`, đọc bằng `A.selling()`), công tắc Hiện trên Google (`RULES.googleOn`, `scripts/trang-tinh.js` đọc lúc build), danh sách tự kiểm. Bật rồi thì đăng nhập quản trị bằng mật khẩu máy chủ (`A.auth.adminSafe`) |
 | `src/admin/studio.js`, `studio.css` | Trình soạn `#/soan/...` |
 | `src/admin/qt-them.js` | Form soạn 8 dạng câu thêm (`A.qxStudio`), nối vào `studio.js` qua biến `QXS`, nạp trước `studio.js` |

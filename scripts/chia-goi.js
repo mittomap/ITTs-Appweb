@@ -10,6 +10,7 @@
    - admin   mã trang quản trị cho Cổng Mentor (gộp src/admin/*.js trong admin.html)
    Tên gói → gói nào cần cho trang nào, tải, thử lại, màn chờ: src/js/sessionsload.js. In ra: danh sách "<mã khóa>=<tên gói>" cho window.ITTS_GOI. */
 const fs = require('fs'), vm = require('vm'), path = require('path');
+const KHONG_BAI = process.argv[3] === '--khong-bai'; /* bản Next.js: bài học, đề nằm trong PostgreSQL (next/lib/may-chu/kho.ts), không gói bài từ mã nguồn */
 const out = process.argv[2], W = (n, s) => fs.writeFileSync(path.join(out, n + '.src.js'), s), CB = require('./chu-bai.js') /* nội dung bài: Buổi 5 (chữ OLMS) thành Bài học 5 */, R = (f) => (CB.la(f) ? CB.doi(fs.readFileSync(f, 'utf8')) : fs.readFileSync(f, 'utf8'));
 /* File mã, dữ liệu để sang gói sau. Điều kiện: không file nào ở gói mở đầu cần tới lúc khởi động hay lúc vẽ các trang không phải chờ (A.goiCan trong sessionsload.js).
    Thêm file vào đây thì chạy node scripts/goi-test.js. Dữ liệu có trong CONTENT_KEYS (content.js) phải kể thêm ở A.GOI_SAU_KEYS bên dưới */
@@ -19,27 +20,15 @@ const HOC = ['views/tvideo', 'views/lesson', 'soan-noi', 'ghi-am', 'xem-video'].
 const REACT = ['react-nen', 'man-react'].map((x) => `src/js/${x}.js`); /* React và các màn viết bằng React (next/man): gói riêng, chỉ trang cần mới phải chờ */
 const MAN = ['src/js/man-sau.js'];
 const SAU_KEYS = ['ADMIN_TOUR', 'MENTOR_TOUR', 'ADMIN_GUIDES', 'GUIDEBOOK', 'GUIDEBOOK_BOOKS', 'ASSIST'];
-const isDe = (f) => /\/data\/(practice[\w-]*|mock[\w-]*)\.js$/.test(f), isBai = (f) => /\/data\/sessions-[\w-]+\.js$/.test(f), EX = 'src/js/data/extra.js'; /* extra.js: vừa có đề luyện vừa có từ vựng, chạy ở cả hai gói */
+const isDe = (f) => /\/data\/(practice[\w-]*|mock[\w-]*)\.js$/.test(f), isBai = (f) => /\/data\/sessions-[\w-]+\.js$/.test(f);
 const list = (html, re) => [...R(html).matchAll(re)].map((m) => m[1]);
-const F = list('dev.html', /src="(src\/js\/[^"?]*)/g);
-SAU.concat(HOC, REACT, MAN, EX).forEach((f) => { if (!F.includes(f)) { console.error('chia-goi.js: dev.html không có ' + f); process.exit(1); } });
+const F = list('dev.html', /src="(src\/js\/[^"?]*)/g).filter((f) => !KHONG_BAI || !(isBai(f) || isDe(f)));
+SAU.concat(HOC, REACT, MAN).forEach((f) => { if (!F.includes(f)) { console.error('chia-goi.js: dev.html không có ' + f); process.exit(1); } });
 const body = (fs2) => fs2.map((f) => `\n;/* ${f} */\n` + R(f)).join('\n');
 const hidden = (v) => `JSON.parse(${JSON.stringify(JSON.stringify(v))})`; /* chuỗi JSON: trình duyệt đọc nhanh hơn mã */
 
-/* ---------- Khung buổi học: tên, số buổi, phút, trọng tâm, tên phần, loại từng trang. Đủ để vẽ danh sách buổi, phần trăm, mở khóa, đếm câu sai */
-const TVM = require('../src/js/views/tvideo.js').main, tvN = (g) => { const M = TVM(g); return (g.segs || []).filter((x) => x && x.ask && M.has(x.id)).length || 1; }; /* số câu trên mạch chính, như A.tvCount */
-const S = {}, NAMES = {}; let main = null;
-const stub = (ss, isMain) => ss.map((s, si) => {
-  const o = {}; Object.keys(s).forEach((x) => { if (!['parts', 'self'].includes(x)) o[x] = s[x]; });
-  o.parts = (s.parts || []).map((p) => {
-    const q = {}; Object.keys(p).forEach((x) => { if (!['pages', 'tips'].includes(x)) q[x] = p[x]; });
-    /* loại trang; thêm dấu ! khi trang có tiếng (tính tiến độ kỹ năng Nghe); Buổi 1 khóa chính giữ thẻ từ (câu gõ thử ở trang Trải nghiệm của khách lấy từ đây) */
-    q.pages = (p.pages || []).map((g) => (isMain && !si && g.kind === 'cards' ? { kind: g.kind, items: g.items } : g.kind + (g.kind === 'passage' ? '#' + (g.qs || []).length : g.kind === 'tvideo' ? '#' + tvN(g) + (g.fast ? '~' : '') : '') + (g.audio ? '!' : ''))); /* #n: số câu con, để đếm câu đúng (A.partTally) khớp trước và sau khi tải nội dung */
-    if ((p.pages || []).some((g) => g.kind === 'passage' && g.plain)) q.th = 1; /* có bài giảng: nút Sổ ngữ pháp hiện được trước khi tải nội dung */
-    return q;
-  });
-  return o;
-});
+/* ---------- Khung buổi học */
+const { khung: stub, the: card, MO } = require('./khung-bai.js'), S = {}, NAMES = {}; let main = null;
 F.filter(isBai).forEach((f) => {
   const w = { App: { COURSE_SESSIONS: {} } }, n = 'bai-' + f.match(/sessions-([\w-]+)\.js/)[1];
   vm.runInNewContext(R(f), { window: w });
@@ -53,32 +42,30 @@ A.sessionsArrive(c, v); })();\n`);
 const stubJs = `
 ;/* khung buổi học (scripts/chia-goi.js) */
 (function (A) {
-  const open = (a) => { a.forEach((s) => s.parts.forEach((p) => { p.pages = p.pages.map((k) => { if (typeof k !== 'string') return k; const m = k.match(/^(\\w+)(?:#(\\d+))?(~?)(!?)$/), o = { kind: m[1] }; if (m[2]) o.nq = +m[2]; if (m[3]) o.fast = true; if (m[4]) o.audio = 1; return o; }); })); Object.defineProperty(a, '__stub', { value: true }); return a; };
+  const open = ${MO};
   A.COURSE_SESSIONS = A.COURSE_SESSIONS || {};
   const D = ${hidden(S)}; Object.keys(D).forEach((k) => { A.COURSE_SESSIONS[k] = open(D[k]); });
   A.VSTEP_SESSIONS = open(${hidden(main)});
 })(window.App);\n`;
 
 /* ---------- Khung đề: thông tin trên thẻ đề (tên, kỹ năng, khóa, phút, mô tả), không có câu hỏi, bài đọc */
-const DE = F.filter((f) => isDe(f) || f === EX), dw = { App: {} };
+const DE = F.filter(isDe), dw = { App: { PRACTICE: [], MOCKS: [] } };
 DE.forEach((f) => vm.runInNewContext(R(f), { window: dw }));
-const card = (t) => { const o = {}; Object.keys(t).forEach((k) => { const v = t[k]; if (k === 'prompt' || k === 'sample') return; if (k === 'blocks') o[k] = v.map((b) => ({ skill: b.skill })); else if (Array.isArray(v)) o[k] = []; else if (v === null || typeof v !== 'object') o[k] = v; }); return o; };
 const deStub = `
 ;/* khung đề luyện, đề thi thử (scripts/chia-goi.js) */
 (function (A) { const D = ${hidden({ P: dw.App.PRACTICE.map(card), M: dw.App.MOCKS.map(card) })}; A.PRACTICE = D.P; A.MOCKS = D.M; })(window.App);\n`;
-W('de', `(function () { const A = window.App, B = Object.create(A); B.PRACTICE = undefined; B.MOCKS = undefined; window.App = B;
+if (!KHONG_BAI) W('de', `(function () { const A = window.App, B = Object.create(A); B.PRACTICE = undefined; B.MOCKS = undefined; window.App = B;
 try {${body(DE)}
 ;} finally { window.App = A; }
 A.contentLate({ PRACTICE: B.PRACTICE, MOCKS: B.MOCKS }); A.goiXong('de'); })();\n`);
 
 /* ---------- Gói mở đầu, gói sau */
 let hv = `window.App = window.App || {}; window.App.GOI_SAU_KEYS = ${JSON.stringify(SAU_KEYS)};\n`, seenB = false;
-const lastDe = DE.filter((f) => f !== EX).pop();
+const lastDe = DE[DE.length - 1];
 F.forEach((f) => {
   if (SAU.includes(f) || HOC.includes(f) || REACT.includes(f) || MAN.includes(f)) return;
   if (isBai(f)) { if (!seenB) hv += stubJs; seenB = true; return; }
   if (isDe(f)) { if (f === lastDe) hv += deStub; return; }
-  if (f === EX) hv += '\n;window.App.PRACTICE = [];';
   hv += body([f]);
 });
 W('hv', hv);

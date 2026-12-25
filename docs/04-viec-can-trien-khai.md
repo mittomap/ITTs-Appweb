@@ -54,7 +54,7 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 4 | Bảo mật dữ liệu CCCD | **Bản tạm đã chạy (24/12/2026):** `thi.gs`, lưu Google Sheet, trả về 4 số cuối, có ô đồng ý, tự xóa sau 12 tháng. Còn phải làm: mã hóa khi lưu, tài khoản riêng cho từng nhân viên, nhật ký ai đã xem số đầy đủ; rà với luật bảo vệ dữ liệu cá nhân đang hiệu lực | `scripts/apps-script/thi.gs`, `src/admin/examregs.js` |
 | 5 | Đồng bộ tiến độ nhiều máy | **Bản tạm đã chạy (22/12/2026):** `tk.gs` + `src/js/dong-bo.js`, lưu ở Google Sheet, mật khẩu băm, chưa xác minh số điện thoại, máy chủ ghi lần lượt từng người (ước tính chịu được vài trăm người học cùng lúc, chưa đo thật). Bản chính thức: Lưu tiến độ lên máy chủ, gộp khi học trên nhiều thiết bị (theo thời gian cập nhật từng bài học / từng câu), làm được khi mất mạng rồi đồng bộ lại. Chuyển dữ liệu `localStorage` hiện có lên tài khoản ở lần đăng nhập đầu | `store.js`, `itts-exam-*`, `itts-mock-*` |
 | 6 | Báo khi có việc mới | Đăng ký thi, phản ánh đã về máy chủ. Còn thiếu: báo cho nhân viên khi có đơn mới, báo cho học viên khi trạng thái đổi mà không cần mở app | `thi.gs`, `report.js` |
-| 7 | Xuất bản nội dung qua API | **Đã có ở bản Next.js** (nút xuất bản, lịch sử, dùng lại bản cũ); nháp chung chưa có. Thay việc tải và thay tay `content-data.js` bằng lưu nội dung trên máy chủ có phiên bản, duyệt trước khi xuất bản, quay lại bản cũ. Bản nháp dùng chung giữa các admin (không còn theo từng trình duyệt) | `src/js/content.js`, `admin.js` (Xuất bản), `studio.js` |
+| 7 | Xuất bản nội dung qua API | **Đã có ở bản Next.js** (nút xuất bản, lịch sử, dùng lại bản cũ, nháp chung của cả đội, bài học và đề nằm trong PostgreSQL). Thay việc tải và thay tay `content-data.js` bằng lưu nội dung trên máy chủ có phiên bản, duyệt trước khi xuất bản, quay lại bản cũ. Bản nháp dùng chung giữa các admin (không còn theo từng trình duyệt) | `src/js/content.js`, `admin.js` (Xuất bản), `studio.js` |
 | 8 | Hạ tầng triển khai | **Đã có (16/12/2026):** web giới thiệu ở `thetutors.edu.vn` (Vercel, HTTPS), CI `smoke-test` + tự đưa app sang Pages, CI web tự đăng Vercel, bản Next.js + PostgreSQL trong `next/` (24/12/2026, chưa lên mạng) ([03, mục 5a](03-mo-ta-van-hanh.md)). **Còn lại:** dev cài 3 secret Vercel và sửa DNS `127.0.0.1`; đưa app lên `app.thetutors.edu.vn` và admin Next.js lên `admin.thetutors.edu.vn` (sau khi có đăng nhập), thôi dùng nhánh `hwxu91` / artifact làm nơi chạy chính; môi trường staging (Vercel Preview), sao lưu CSDL, giám sát lỗi (Sentry…) | `.github/workflows/ci.yml`, `scripts/build.sh`, `scripts/*-test.js` |
 | 9 | Dữ liệu mẫu khi có máy chủ | Bản demo dựng dữ liệu mẫu trên trình duyệt, tự làm mới mỗi ngày (`src/js/demo.js`, công tắc Tài khoản mẫu). Khi có backend: tắt công tắc cho học viên thật; nếu cần tài khoản demo cho sales, làm một tài khoản riêng trên máy chủ, dựng lại dữ liệu bằng job hằng ngày theo cùng kịch bản | `src/js/demo.js`, `RULES.demoAccount` |
 
@@ -153,13 +153,15 @@ Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà 
 
 ## Bản Next.js + PostgreSQL (24/12/2026)
 
-Đã viết trong `next/` (docs/luong/next-postgres.md): trang, máy chủ, 14 bảng, xuất bản nội dung, nhập từ Google Sheet. Bản thử `admin-next/` trước đây đã hủy 15/12/2026, không liên quan.
+Đã viết trong `next/` (docs/luong/next-postgres.md): trang, máy chủ, 24 bảng, kho bài tập và đề trong database, nâng cấp database theo phiên bản, xuất bản nội dung, nhập từ Google Sheet. Bản thử `admin-next/` trước đây đã hủy 15/12/2026, không liên quan.
 
 Còn phải làm:
 1. **Anh:** project Vercel và PostgreSQL cho app, biến môi trường, tên miền, ngày chuyển.
 2. **Trước khi bán thật:** tài khoản riêng cho từng nhân viên (nay dùng chung `MENTOR_KEY`), nhật ký ai đã xem số giấy tờ, xác minh số điện thoại, sao lưu và thử khôi phục.
-3. **Đưa lên máy chủ:** yêu cầu tư vấn (`itts-consults`), nháp admin dùng chung, giá đơn hàng tính ở máy chủ (nay máy chủ giữ con số app gửi lên, nhân viên đối chiếu tiền về).
-4. **Viết lại màn hình bằng React:** đang làm lần lượt từ 24/12/2026 (anh giao), xong 34 trong 44 màn học viên; danh sách, thứ tự tiếp: docs/luong/next-postgres.md mục "Màn React".
+3. **Đưa lên máy chủ:** yêu cầu tư vấn (`itts-consults`), giá đơn hàng tính ở máy chủ (nay máy chủ giữ con số app gửi lên, nhân viên đối chiếu tiền về).
+4. **Viết lại màn hình bằng React:** xong hết 25/12/2026 (học viên, khung app, Cổng Mentor, trang quản trị, trình soạn bài). Danh sách: docs/luong/next-postgres.md mục "Màn React".
+5. **Bỏ bài học, đề khỏi mã nguồn:** chỉ làm khi database thật đã đủ bài và app đã chuyển hẳn sang Next.js (các bước: docs/luong/next-postgres.md).
+6. **Đề xuất OOP:** nằm trong file Excel báo cáo kỹ thuật 25/12/2026, chờ anh duyệt từng dòng, chưa sửa mã.
 
 ## Yêu cầu tư vấn từ hộp Mua thêm (15/12/2026)
 - Gửi yêu cầu lên API thay cho `localStorage['itts-consults']` (`sendConsult` trong `account.js`), admin đọc từ API; gộp chung kho với form đăng ký của website giới thiệu để sales thấy một danh sách.

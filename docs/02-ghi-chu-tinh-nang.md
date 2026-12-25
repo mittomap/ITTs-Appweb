@@ -102,7 +102,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 - **Chia theo kỳ thi và khóa:** hàng nút VSTEP / APTIS (mặc định theo kỳ thi của khóa đang học), rồi lọc kỹ năng; đề xếp thành nhóm theo **đầu ra** (`A.testGroups`, từ 22/12/2026: "VSTEP B1", "VSTEP B2"..., khóa cùng đầu ra chung một nhóm, không hiện tên khóa), chặng đang học rồi mục tiêu của học viên lên đầu. Trang soạn trong admin vẫn nhóm theo khóa (trường `course`). Đề APTIS và VSTEP A2 không quy đổi bậc VSTEP, không tính vào thống kê dạng câu và Luyện nhanh (`A.isV35`).
 - **Gọn trên điện thoại (16/12/2026):** ở bộ lọc Tất cả, mỗi khóa chỉ hiện vài đề đầu (điện thoại 3, máy tính 6), nút **Xem đủ N đề** / **Thu gọn** như danh sách bài học ở trang khóa học. Lọc theo một kỹ năng thì hiện hết.
 - **Hiện có (chưa tính Tổng hợp):** VSTEP B1 15 đề, B2 14, A2 7; APTIS A2 10, B1 11, B2 11 (chặng B1 tốc độ nhanh dùng chung bộ B1). Đường dẫn Core: `#/luyen-tap/core/<mã đề>`.
-- **File chính:** `next/man/luyen-tap/`, `src/js/views/practice.js` (bài làm dở, bài đã nộp), dữ liệu `src/js/data/practice.js`, `practice2.js`, `extra.js`, `practice-aptis.js` (APTIS + VSTEP A2).
+- **File chính:** `next/man/luyen-tap/`, `src/js/views/practice.js` (bài làm dở, bài đã nộp), dữ liệu `src/js/data/practice.js`, `practice2.js`, `practice-them.js`, `practice-aptis.js` (APTIS + VSTEP A2).
 - **Dữ liệu:** bài làm dở `localStorage['itts-exam-<mã đề>']` (thêm `-l` khi không bấm giờ), lựa chọn bấm giờ `itts-timer-per`, kết quả `S.tests` (50 bài gần nhất).
 - **Giới hạn:** chấm Viết/Nói chưa có giáo viên hoặc AI.
 

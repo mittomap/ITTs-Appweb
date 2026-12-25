@@ -1,0 +1,30 @@
+/* Unit test: nhập câu hỏi từ Word, Excel, CSV, chữ dán vào (src/admin/import-parse.js) và đổi qua lại mẫu câu của đặc tả (qt.js, qt-them.js) */
+const { test } = require('node:test'), assert = require('node:assert/strict'), zlib = require('zlib'), { napApp, thuong } = require('../nap.cjs');
+const w = napApp(['src/admin/import-parse.js']), A = w.App, P = w.ITTS_PARSE; Object.assign(w, { Blob, DecompressionStream, Response });
+/* File zip nhỏ như Word, Excel ghi ra: file lẻ nén, file chẵn để nguyên, để thử cả hai đường đọc */
+const zip = (F) => { const D = [], M = []; let vt = 0; Object.entries(F).forEach(([ten, s], i) => { const n = Buffer.from(ten), goc = Buffer.from(s), d = i % 2 ? zlib.deflateRawSync(goc) : goc, h = Buffer.alloc(30), m = Buffer.alloc(46), kieu = i % 2 ? 8 : 0;
+    h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(kieu, 8); h.writeUInt32LE(d.length, 18); h.writeUInt32LE(goc.length, 22); h.writeUInt16LE(n.length, 26);
+    m.writeUInt32LE(0x02014b50, 0); m.writeUInt16LE(kieu, 10); m.writeUInt32LE(d.length, 20); m.writeUInt32LE(goc.length, 24); m.writeUInt16LE(n.length, 28); m.writeUInt32LE(vt, 42); D.push(h, n, d); M.push(m, n); vt += 30 + n.length + d.length; });
+  const mc = Buffer.concat(M), e = Buffer.alloc(22); e.writeUInt32LE(0x06054b50, 0); e.writeUInt16LE(Object.keys(F).length, 8); e.writeUInt16LE(Object.keys(F).length, 10); e.writeUInt32LE(mc.length, 12); e.writeUInt32LE(vt, 16); const b = Buffer.concat([...D, mc, e]); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); };
+
+test('chữ kiểu handout: trắc nghiệm, đúng sai, gõ đáp án, lời đọc, giải thích, đoạn liên quan', () => {
+  const L = thuong(P.parseText('BÀI TẬP TUẦN 3\n\n1. She ___ to school.\nA. go\nB. goes *\nC. going\nGiải thích: Ngôi thứ ba\nsố ít.\n\n2) Tom is tall.\nA. Đúng\nB. Sai\nĐáp án: B\nĐoạn: 2, 3\n\nCâu 3: Trái nghĩa với big\nAnswer: small / little\nLời đọc: The box is big.'));
+  assert.deepEqual(L.map((x) => x.t), ['mc', 'tf', 'type']); assert.deepEqual([L[0].a, L[0].opts, L[0].ex], [1, ['go', 'goes', 'going'], 'Ngôi thứ ba số ít.']); assert.deepEqual([L[1].a, L[1].para], [1, [2, 3]]); assert.deepEqual([L[2].acc, L[2].audio], [['small', 'little'], 'The box is big.']); });
+test('đoạn liên quan: số, nhiều số, cả bài, chữ lạ', () => { assert.deepEqual(thuong(['2', '2, 3', 'cả bài', '0', 'abc', '', null].map(P.paraVal)), [2, [2, 3], 0, 0, '', '', '']); });
+test('CSV: ô có dấu phẩy, xuống dòng, ngoặc kép; ngăn bằng chấm phẩy hoặc tab cũng đọc được', () => {
+  assert.deepEqual(thuong(P.csvRows('a,b\n"x, y","dòng 1\ndòng 2"\n"nói ""hi""",z')), [['a', 'b'], ['x, y', 'dòng 1\ndòng 2'], ['nói "hi"', 'z']]); assert.deepEqual(thuong(P.csvRows('a;b\n1;2')), [['a', 'b'], ['1', '2']]); assert.deepEqual(thuong(P.csvRows('a\tb\n1\t2')), [['a', 'b'], ['1', '2']]); });
+test('file mẫu tải từ admin nhập lại được: đủ mọi dạng, không câu nào thiếu', () => {
+  const L = P.rowsToItems(P.csvRows(P.TEMPLATE_CSV)); assert.ok(L.length >= 19, 'chỉ đọc được ' + L.length); const thieu = thuong(L).map((x) => { const q = x.spec || P.convert(x, 'page'); return [q.kind, thuong(A.qt.err(A.qt.migrate(q)))]; }).filter((x) => x[1].length); assert.deepEqual(thieu, []); });
+test('Word: số câu và chữ A, B, C do Word tự đánh vẫn ra đúng câu, đúng phương án', async () => {
+  const p = (t, lv) => `<w:p><w:pPr>${lv == null ? '' : `<w:numPr><w:ilvl w:val="${lv}"/><w:numId w:val="1"/></w:numPr>`}</w:pPr><w:r><w:t>${t}</w:t></w:r></w:p>`;
+  const f = zip({ 'word/document.xml': `<w:document><w:body>${p('She ___ to school &amp; home.', 0) + p('go', 1) + p('goes *', 1) + p('He ___ late.', 0) + p('is *', 1) + p('are', 1)}</w:body></w:document>`, 'word/numbering.xml': '<w:numbering><w:abstractNum w:abstractNumId="0"><w:lvl w:ilvl="0"><w:numFmt w:val="decimal"/></w:lvl><w:lvl w:ilvl="1"><w:numFmt w:val="upperLetter"/></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>' });
+  const L = thuong(P.parseText(await P.docxText(f))); assert.deepEqual(L.map((x) => [x.p, x.opts, x.a]), [['She ___ to school & home.', ['go', 'goes'], 1], ['He ___ late.', ['is', 'are'], 0]]); });
+test('Excel: chữ dùng chung, chữ trong ô, số, đúng / sai, ô trống ở giữa', async () => {
+  const f = zip({ 'xl/sharedStrings.xml': '<sst><si><t>Câu hỏi</t></si><si><t>A &amp; B</t></si></sst>', 'xl/worksheets/sheet1.xml': '<worksheet><sheetData><row r="1"><c r="A1" t="s"><v>0</v></c><c r="C1" t="inlineStr"><is><t>Đáp án</t></is></c></row><row r="2"><c r="A2" t="s"><v>1</v></c><c r="B2"><v>12</v></c><c r="C2" t="b"><v>1</v></c></row></sheetData></worksheet>' });
+  assert.deepEqual(thuong(await P.xlsxRows(f)), [['Câu hỏi', '', 'Đáp án'], ['A & B', '12', 'TRUE']]); });
+test('file không phải Word, Excel thì báo rõ, không treo', async () => { await assert.rejects(P.docxText(new ArrayBuffer(40)), /zip/); await assert.rejects(P.docxText(zip({ 'a.txt': 'x' })), /Word/); await assert.rejects(P.xlsxRows(zip({ 'a.txt': 'x' })), /trang tính/); });
+/* Dạng riêng của app (thẻ từ, bài viết, bài nói, lý thuyết, hội thoại) không có trong đặc tả nên không xét. Câu thật đổi sang mẫu của đặc tả rồi đổi ngược lại phải còn đúng dạng, đúng đáp án */
+test('đổi mọi câu thật sang mẫu đặc tả rồi đổi lại: còn nguyên dạng và đáp án', () => {
+  const L = []; [A.COURSE_SESSIONS, { v: A.VSTEP_SESSIONS }].forEach((O) => Object.values(O || {}).forEach((S) => S.forEach((s) => (s.parts || []).forEach((x) => (x.pages || []).forEach((q) => L.push(q)))))); assert.ok(L.length > 5000);
+  const lech = new Map(); let n = 0; for (let i = 0; i < L.length; i += 200) { const goc = L.slice(i, i + 200).filter((q) => q.kind !== 'passage' && A.qt.toSpec(q).question_type !== q.kind.toUpperCase()), ve = A.qt.fromSpecList(thuong(A.qt.toSpecList(goc))); assert.equal(ve.length, goc.length); goc.forEach((q, j) => { n++; const g = A.qt.migrate(thuong(q)), v = ve[j], s = (x) => JSON.stringify([x.kind, x.a === undefined ? null : x.a]); if (s(g) !== s(v) && !lech.has(g.kind)) lech.set(g.kind, [s(g), s(v), g.id]); }); }
+  assert.ok(n > 1500, "chỉ có " + n + " câu"); assert.deepEqual([...lech], []); });

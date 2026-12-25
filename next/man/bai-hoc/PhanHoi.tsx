@@ -183,7 +183,7 @@ export function PhanHoi({ M, q: q0 }: { M: MayBaiHoc; q: Cau }) {
             .join(' ')}
         </p>
       );
-    if (q.kind === 'ar' && mem) return <p>Bạn nghe lại giọng đọc mẫu để so cách phát âm nhé.</p>;
+    if (q.kind === 'ar' && mem) return <p>Bạn nghe lại giọng đọc mẫu để so cách phát âm nhé.{q.ex ? ' ' + q.ex : ''}</p>;
     if (q.kind === 'speak' || q.kind === 'pic')
       return (
         <>

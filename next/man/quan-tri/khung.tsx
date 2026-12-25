@@ -8,6 +8,12 @@ import { pwBox } from './chung';
 import { search } from './trang';
 import { A, chuoi, O, Qt, rong } from './nen';
 
+/* Số nháp chờ xuất bản, đúng bằng số dòng ở trang Xuất bản: mỗi bài, mỗi đề một nháp (bản Next), mục khác mỗi mục một */
+const soNhap = () => {
+  const K = (window as any).ITTS_KHO,
+    d = Qt.draftKeys();
+  return K ? d.filter((k: string) => !K.laKho(k)).length + K.nhap().filter((x: any) => !x.u.startsWith('tt:')).length : d.length;
+};
 /* Khung trang quản trị (menu, thanh trên, thanh Lưu), màn đăng nhập */
 export function nav() {
   const dk = Qt.dirtyKeys(),
@@ -164,7 +170,7 @@ export function shell(main: ReactNode, trang = trangDang()) {
           )}
           {Qt.draftKeys().length ? (
             <a className="qtr-btn pri" href={Qt.secHref('publish')} title="Nội dung đã lưu nháp, học viên chưa thấy. Bấm để xem các bước đưa lên app">
-              <span>Bản nháp</span> <small>{Qt.draftKeys().length}</small>
+              <span>Bản nháp</span> <small>{soNhap()}</small>
             </a>
           ) : null}
           <a className="qtr-btn ghost" data-tour-at="openapp" href={Qt.appHref('')} {...Qt.appTarget}>

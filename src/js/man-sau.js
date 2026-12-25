@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 0fef70e43be47755 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 3fc04335d1197027 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -10733,7 +10733,10 @@
           pp.skip ? thay((0, import_app48.chu)("tvSkipN", "Còn {n} câu chưa làm."), { n: pp.skip }) : "",
           q.ex || ""
         ].filter(Boolean).join(" ") });
-      if (q.kind === "ar" && mem) return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { children: "Bạn nghe lại giọng đọc mẫu để so cách phát âm nhé." });
+      if (q.kind === "ar" && mem) return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("p", { children: [
+        "Bạn nghe lại giọng đọc mẫu để so cách phát âm nhé.",
+        q.ex ? " " + q.ex : ""
+      ] });
       if (q.kind === "speak" || q.kind === "pic")
         return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
           G.wrote && !M.daNoi(q0) ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { children: import_app48.A.uiTx("snWroteX") }) : null,

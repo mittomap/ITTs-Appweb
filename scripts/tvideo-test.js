@@ -145,16 +145,17 @@ const LK = 'https://youtu.be/dQw4w9WgXcQ', FIX = '\n;' + require('fs').readFileS
 
   const admin = async () => {
     const [p, errs, c] = await open(1500, 950, true), N = 'admin ';
-    const Q = async (si) => { await p.waitForTimeout(600); return p.evaluate(() => { const d = JSON.parse(localStorage.getItem('itts-admin-draft')); return (d.data || d).COURSE_SESSIONS['toeic-450'][0].parts[0].pages[0]; }); };
+    /* Nháp tự lưu sau một nhịp. Truyền điều kiện thì chờ tới khi thấy (nhiều nhất 6 giây): máy bận lưu chậm hơn 0,6 giây, không phải lỗi */
+    const Q = async (co) => { let r; for (let i = 0; i < 12; i++) { await p.waitForTimeout(i ? 500 : 600); r = await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('itts-admin-draft')); return (d.data || d).COURSE_SESSIONS['toeic-450'][0].parts[0].pages[0]; }); if (!co || co(r)) break; } return r; };
     try {
       await p.goto(BASE + 'admin.html#/soan/khoa-hoc/toeic-450/0/0/0'); await p.waitForSelector('.st-tvl', { timeout: 20000 }); await p.evaluate(() => document.querySelectorAll('[class^=tour]').forEach((x) => x.remove()));
       await p.fill('[data-tvlink="0"]', 'https://www.youtube.com/watch?list=x&v=dQw4w9WgXcQ&t=3'); ok((await p.textContent('[data-tvlinkm]')).includes('dQw4w9WgXcQ'), N + 'dán link YouTube: nhận đúng mã');
       await p.click('[data-tva=open] >> nth=0'); await p.click('[data-tva=panel]'); await p.waitForTimeout(500); await p.evaluate(() => window.__yt.seekTo(12.3)); await p.waitForTimeout(250); await p.click('.st-tvs.on [data-tva=stamp] >> nth=1');
       let q = await Q(); ok(q.segs[0].to >= 12.3 && q.segs[0].to < 14 && q.segs[1].from === q.segs[0].to, N + 'Lấy mốc: ghi giờ đang xem, đoạn kế nối theo', q.segs.slice(0, 2).map((g) => [g.from, g.to])); ok(!!(await p.$('.st-tvp')), N + 'khung video không mất khi form vẽ lại');
       await p.fill('.st-tvs.on [data-tvt] >> nth=1', '1:05'); await p.keyboard.press('Tab'); for (let i = 0; i < 20; i++) { q = await Q(); if (q.segs[0].to === 65) break; await p.waitForTimeout(100); } /* máy chậm: chờ ô ghi xong */ ok(q.segs[0].to === 65, N + 'gõ giờ 1:05');
-      await p.click('.st-tvs.on [data-sa=rmopt] >> nth=0'); q = await Q(); ok(JSON.stringify(q.segs[0].goBy) === '["m1b","m1c","m1d"]', N + 'xóa phương án A: đường rẽ B, C không lệch', q.segs[0].goBy);
-      await p.selectOption('.st-tvs.on [data-tvgo] >> nth=1', '@het'); q = await Q(); ok(q.segs[0].goNo === '@het', N + 'đặt nhánh khi trả lời sai');
-      await p.click('.st-tvs [data-tva=rm] >> nth=3'); q = await Q(); ok(q.segs.length === 23 && q.segs[0].goBy[1] === '', N + 'xóa đoạn: gỡ luôn các nhánh trỏ tới đoạn đó');
+      await p.click('.st-tvs.on [data-sa=rmopt] >> nth=0'); q = await Q((x) => x.segs[0].goBy.length === 3); ok(JSON.stringify(q.segs[0].goBy) === '["m1b","m1c","m1d"]', N + 'xóa phương án A: đường rẽ B, C không lệch', q.segs[0].goBy);
+      await p.selectOption('.st-tvs.on [data-tvgo] >> nth=1', '@het'); q = await Q((x) => x.segs[0].goNo === '@het'); ok(q.segs[0].goNo === '@het', N + 'đặt nhánh khi trả lời sai');
+      await p.click('.st-tvs [data-tva=rm] >> nth=3'); q = await Q((x) => x.segs.length === 23); ok(q.segs.length === 23 && q.segs[0].goBy[1] === '', N + 'xóa đoạn: gỡ luôn các nhánh trỏ tới đoạn đó');
       await p.click('[data-tva=add]'); await p.click('.st-tvs.on [data-sa=set] >> nth=1'); q = await Q(); ok(q.segs.length === 24 && !!q.segs[23].ask, N + 'thêm đoạn, thêm câu hỏi');
       await p.click('[data-tva=paste]'); await p.fill('#st-tvx', '2:00 | 2:30 | Đoạn dán\nsai mẫu'); await p.click('.st-modal footer [data-m="1"]'); q = await Q(); ok(q.segs.length === 25 && q.segs[24].from === 120, N + 'dán danh sách đoạn');
       await p.click('.st-tvs [data-tva=open] >> nth=0'); await p.waitForTimeout(200); if (!(await p.$('.st-tvs.on[data-di="0"]'))) await p.click('.st-tvs [data-tva=open] >> nth=0'); const n0 = q.segs.length; await p.click('.st-tvs.on [data-tva=exps]'); q = await Q(); const g0 = q.segs[0], own = g0.goBy.map((x) => q.segs.find((y) => y.id === x)); ok(q.segs.length > n0 && own.every((x) => x && !x.ask && x.next), N + 'tạo đoạn giải thích cho từng câu trả lời: đủ phương án, nối sẵn đường về', [g0.goBy, q.segs.length]);

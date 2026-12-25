@@ -51,6 +51,7 @@ export function TrangQuanTri({ mentor }: { mentor?: boolean }) {
   const x = mentor ? { t: 'Cổng Mentor · The Tutors', d: 'Cổng Mentor The Tutors: điều hành buổi Mentor qua Zoom, học viên đã gặp, báo sự cố.', r: 'noindex, nofollow' } : { t: 'Quản trị · The Tutors', r: 'noindex, nofollow' };
   return <><Dau x={x} css={['app', 'admin', 'studio']} /><Than html={
     `<div id="admin"><p style="margin:40vh 0 0;text-align:center;font:600 17px/1.5 Lexend,system-ui,sans-serif;color:#5B6472" role="status">Đang mở ${mentor ? 'Cổng Mentor' : 'trang quản trị'}…</p><noscript>Cần bật JavaScript để dùng trang quản trị.</noscript></div>`
-    + `<script>document.body.className='qtr';window.ITTS_GOC='/'</script>${LAI}${FONTJS}${goi(mentor ? 'co-mentor' : 'co-qt')}<script>document.write('<script src="/content-data.js?t='+Date.now()+'"><\\/script>')</script>` /* trang quản trị luôn lấy bản xuất bản mới nhất, không qua bộ đệm */
-    + (mentor ? ['hv', 'hoc', 'sau', 'react', 'admin'] : ['app', 'admin']).map(goi).join('')} /></>;
+    + `<script>document.body.className='qtr';window.ITTS_GOC='/'</script>${LAI}${FONTJS}${goi(mentor ? 'co-mentor' : 'co-qt')}`
+    /* Trang quản trị: khach/kho.ts tải bản mới nhất từ database (khóa, bài, đề, nháp chung) rồi mới nạp mã. Cổng Mentor chỉ cần nội dung đã xuất bản, không qua bộ đệm */
+    + (mentor ? `<script>document.write('<script src="/content-data.js?t='+Date.now()+'"><\\/script>')</script>` + ['hv', 'hoc', 'sau', 'react', 'admin'].map(goi).join('') : `<script>ITTS_KHO.mo(['app','admin'].map(function(n){return '/goi/'+n+'-${V}.js'}))</script>`)} /></>;
 }

@@ -77,13 +77,13 @@ export function Chon(p: ComponentProps<'select'>) {
 export const Muc = ({ selected, ...p }: ComponentProps<'option'>) => <option {...p} data-chon={selected ? '' : undefined} />;
 
 /* Mảnh đổi theo từng phím gõ (dòng số tiền, khung xem trước): chỉ vẽ lại mảnh này, không vẽ lại cả trang */
-export function Song({ ve }: { ve: () => ReactNode }) {
+export function Song({ ve, khi = 'qtr:go' }: { ve: () => ReactNode; khi?: string }) {
   const cu = useRef<ReactNode>(null);
   const lai = useReducer((n: number) => n + 1, 0)[1];
   useLayoutEffect(() => {
-    window.addEventListener('qtr:go', lai);
-    return () => window.removeEventListener('qtr:go', lai);
-  }, [lai]);
+    window.addEventListener(khi, lai);
+    return () => window.removeEventListener(khi, lai);
+  }, [lai, khi]);
   try {
     cu.current = ve();
   } catch (e) {

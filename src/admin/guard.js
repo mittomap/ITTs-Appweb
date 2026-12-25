@@ -29,5 +29,5 @@
       };
     }, 0);
   }
-  window.addEventListener('load', function () { var r = document.getElementById('admin'); if (r && r.textContent.trim().length < 80) { if (!errs.length) errs.push('Trang không vẽ được nội dung (không có thông báo lỗi).'); show(); } });
+  window.addEventListener('load', function () { var r = document.getElementById('admin'); if (r && !window.ITTS_CHO /* bản Next.js: đang tải bài từ database (next/khach/kho.ts) */ && r.textContent.trim().length < 80 && !r.querySelector('button,a[href]') /* trang ngắn nhưng đã vẽ */) { if (!errs.length) errs.push('Trang không vẽ được nội dung (không có thông báo lỗi).'); show(); } });
 })();

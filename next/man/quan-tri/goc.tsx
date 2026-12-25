@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import { A, Qt } from './nen';
@@ -7,6 +7,15 @@ import { A, Qt } from './nen';
 let goc: Root | null = null;
 /* chiKhung: chỉ vẽ lại menu, thanh trên (navRedraw), nút trong ruột trang đang chờ máy chủ thì vẫn khóa */
 export function ve(o: HTMLElement, than: ReactNode, chiKhung = false) {
+  /* Khung báo lỗi (guard.js) đã thay ruột trang: bỏ gốc cũ, vẽ lại từ đầu, kẻo các lần sau vẽ vào chỗ không còn trên trang */
+  if (goc && o.querySelector(':scope > .qtr-crash')) {
+    try {
+      goc.unmount();
+    } catch {
+      /* thẻ cũ đã bị gỡ */
+    }
+    goc = null;
+  }
   if (!goc) {
     o.textContent = '';
     goc = createRoot(o);
@@ -21,43 +30,38 @@ export function ve(o: HTMLElement, than: ReactNode, chiKhung = false) {
 }
 /* admin.js khóa tạm nút vừa bấm, đánh dấu đã hỏi lại. React giữ nguyên thẻ nên phải gỡ dấu tạm mỗi lần vẽ lại, kẻo hàng khác dùng lại đúng nút đó */
 function nha(o: HTMLElement) {
-  o.querySelectorAll<HTMLButtonElement>('[data-tat],[data-sure],[data-di]').forEach((b) => {
+  o.querySelectorAll<HTMLButtonElement>('[data-tat],[data-sure],[data-dang]').forEach((b) => {
     const d = b.dataset;
     if (d.tat) b.disabled = d.tat === 'mo';
-    if (d.di) A.busyMark(b, false);
+    if (d.dang) A.busyMark(b, false);
     delete d.tat;
     delete d.sure;
-    delete d.di;
+    delete d.dang;
   });
 }
-/* Trình soạn bài tự vẽ vào cùng ô: gỡ gốc React trước */
-export function goVe() {
-  if (goc) goc.unmount();
-  goc = null;
+/* Vẽ một mảnh vào thẻ riêng ngoài trang (hộp thoại, khung nổi). than = null thì gỡ */
+const rieng = new WeakMap<HTMLElement, Root>();
+export function gan(o: HTMLElement, than: ReactNode) {
+  let g = rieng.get(o);
+  if (than == null) {
+    if (g) g.unmount();
+    rieng.delete(o);
+    return;
+  }
+  if (!g) {
+    o.textContent = '';
+    rieng.set(o, (g = createRoot(o)));
+  }
+  flushSync(() => g.render(than));
 }
-
-/* Ruột trang. key theo địa chỉ: sang trang khác thì dựng mới, không giữ ô nhập, thẻ gập của trang trước.
-   Trang còn trả chuỗi HTML (src/admin/*.js chưa viết lại) thì ghi thẳng vào ô */
+/* Ruột trang. key theo địa chỉ: sang trang khác thì dựng mới, không giữ ô nhập, thẻ gập của trang trước */
 export function Ruot({ trang, dau, cuoi, children }: { trang: string; dau?: ReactNode; cuoi?: ReactNode; children: ReactNode }) {
-  return typeof children === 'string' ? (
-    <main key={trang} className="qtr-content" id="qtr-content">
-      {dau}
-      <Chuoi h={dau ? children.replace(/^\s*<nav class="qtr-crumb"[\s\S]*?<\/nav>/, '') : children} />
-      {cuoi}
-    </main>
-  ) : (
+  return (
     <main key={trang} className="qtr-content" id="qtr-content">
       {dau}
       {children}
       {cuoi}
     </main>
   );
-}
-function Chuoi({ h }: { h: string }) {
-  const o = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    o.current!.innerHTML = h;
-  }, [h]);
-  return <div ref={o} style={{ display: 'contents' }} />;
 }
 export const trangDang = () => String(Qt.route) + (Qt.mqMsg() ? '/tin' : '');

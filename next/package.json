@@ -11,12 +11,18 @@
     "chuan-bi": "node scripts/goi-man.mjs && node scripts/chuan-bi.mjs",
     "dev": "npm run chuan-bi && next dev -p 3100",
     "build": "npm run chuan-bi && next build",
-    "vercel-build": "npm run tao-bang && npm run build",
+    "vercel-build": "npm run tao-bang && node scripts/bai.mjs nap --neu-co && npm run build",
     "start": "next start -p 3100",
     "typecheck": "next typegen && tsc --noEmit",
     "tao-bang": "node scripts/tao-bang.mjs",
     "nhap-sheet": "node scripts/nhap-sheet.mjs",
-    "kiem": "node scripts/kiem-api.mjs"
+    "bai": "node scripts/bai.mjs",
+    "kiem": "node scripts/kiem-bang.mjs && node scripts/kiem-api.mjs && node scripts/kiem-bai.mjs",
+    "kiem-don-vi": "node --test ../test/don-vi/cham-bai.test.cjs ../test/don-vi/gia-lo-trinh.test.cjs ../test/don-vi/hoc-tap.test.cjs ../test/don-vi/nhap-tai-lieu.test.cjs ../test/don-vi/tien-ich.test.cjs ../test/don-vi/may-chu.test.mjs",
+    "kiem-tich-hop": "node --test ../test/tich-hop/may-chu.test.mjs",
+    "kiem-bang": "node scripts/kiem-bang.mjs",
+    "kiem-10-bai": "node scripts/kiem-10-bai.mjs",
+    "kiem-bai": "node scripts/kiem-bai.mjs"
   },
   "dependencies": {
     "next": "^16.5.3",

@@ -1,9 +1,9 @@
 /* Bài học viên nộp (docs/luong/bai-nop.md): admin › Việc cần xử lý, và Cổng Mentor. Xem bài, chấm điểm, nhận xét, cho nộp lại; xem ai đã nhận tài liệu.
    Dữ liệu ở máy chủ (scripts/apps-script/bai.gs): lưu là học viên thấy ngay, không qua Xuất bản. admin.js gọi A.hwAdmin.page() để vẽ; nút dùng data-hwa.
-   Người vào được: quản trị (mật khẩu máy chủ) và Mentor có mã riêng. File này còn vẽ thẻ soạn tài liệu, bài giao ở trang buổi học (A.hwAdmin.edit, studio.js gọi). */
+   Người vào được: quản trị (mật khẩu máy chủ) và Mentor có mã riêng. Thẻ soạn tài liệu, bài giao ở trang buổi học: next/man/quan-tri/soan-bai.tsx. */
 (function (A) {
   if (!A.hw || !window.ITTS_ADMIN) return;
-  const { esc } = A, H = A.hw, U = () => A.adm, PORTAL = window.ITTS_PORTAL === 'mentor';
+  const H = A.hw, U = () => A.adm, PORTAL = window.ITTS_PORTAL === 'mentor';
   const X = { list: null, err: '', busy: false, at: 0, f: 'sent', q: '', cur: '', d: null, fe: '', dr: {} }; /* dr: nhận xét đang viết dở theo từng bài */
   const KEY = () => (A.mq && A.mq.AKEY) || 'itts-mq-key', key = () => localStorage.getItem(KEY()) || '';
   const on = () => U().route() === 'baitap', redraw = () => { if (on()) U().rerender(); };
@@ -36,15 +36,9 @@
   /* Số bài chờ chấm cạnh tên mục trong menu */
   const waiting = () => (X.list ? X.list.filter((x) => inF(x, 'sent')).length : 0);
 
-  /* ---------- Soạn: thẻ Tài liệu thầy gửi, Bài thầy giao ở trang buổi học (studio.js truyền bộ ô nhập của nó) ---------- */
-  const rid = () => Math.random().toString(36).slice(2, 9);
-  const edit = (sp, T) => { const one = (f, title, cols, add, blank, note) => { const p = sp.concat(f), L = T.gv(p), v = esc(JSON.stringify(Object.assign({ id: f[0] + rid() }, blank)));
-      return T.card(title, `<p class="st-hint wide">${note}</p>` + (Array.isArray(L) ? L : []).map((r, i) => `<div class="st-hw wide">${String((r || {}).name || '').trim() ? '' : '<p class="st-hint wide"><b>Chưa có tên, học viên chưa thấy mục này.</b></p>'}${cols(p.concat(i))}<button type="button" class="st-btn ghost sm danger" data-sa="rm" data-sp="${T.PA(p)}" data-i="${i}">${T.I.trash} Xóa</button></div>`).join('') + (Array.isArray(L) ? `<div class="st-row-add wide"><button type="button" class="st-btn ghost sm" data-sa="addrow" data-sp="${T.PA(p)}" data-blank="${v}">${T.I.plus} ${add}</button></div>` : `<div class="st-row-add wide"><button type="button" class="st-btn ghost sm" data-sa="set" data-sp="${T.PA(p)}" data-val="[${v}]">${T.I.plus} ${add}</button></div>`)); };
-    return one('docs', 'Tài liệu gửi học viên', (p) => T.text(p.concat('name'), 'Tên tài liệu') + T.text(p.concat('url'), 'Link tài liệu (Google Drive, PDF...)', { ph: 'https://', hint: 'Đặt quyền xem cho mọi người có link.' }) + T.text(p.concat('note'), 'Ghi chú', { opt: true, wide: true }), 'Thêm tài liệu', { name: '', url: '', note: '' }, 'Hiện ở trang cuối bài học. Học viên mở tài liệu là được ghi Đã nhận.')
-      + one('tasks', 'Bài thầy giao', (p) => T.text(p.concat('name'), 'Tên bài') + T.text(p.concat('url'), 'Link đề bài', { opt: true, ph: 'https://' }) + T.text(p.concat('text'), 'Yêu cầu', { area: true, wide: true, rows: 3 }), 'Thêm bài thầy giao', { name: '', text: '', url: '' }, 'Học viên viết bài, dán link hoặc chụp ảnh rồi nộp ở trang cuối bài học. Bài nộp nằm ở mục Bài học viên nộp để chấm.'); };
   /* Phần vẽ ở next/man/quan-tri đọc dữ liệu qua đây */
   A.baiQt = { FIL, H, PORTAL, U, X, cname, errText, goTask, inF, key, load, task };
-  A.hwAdmin = { page: A.qtrMan.baiNop, waiting, edit };
+  A.hwAdmin = { page: A.qtrMan.baiNop, waiting };
   if (U() && on()) redraw();
   /* Có mật khẩu sẵn thì tải một lần để hiện số bài chờ chấm ở menu */
   if (key()) setTimeout(() => load().then(() => { if (U() && waiting() && !on() && /^(dash|mhome)$/.test(U().route())) U().rerender(); }), 3000);

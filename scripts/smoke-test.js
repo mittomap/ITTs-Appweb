@@ -345,7 +345,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     const miss = refs.filter((r) => !fs.existsSync(path.join(ROOT, r)));
     check(!miss.length, `${f}: đủ ${refs.length} file được trỏ tới${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);
     /* Và phải nằm trong git (đã add): 16/12 một lần đẩy quên dist/, GitHub Pages trỏ tới file không có, admin báo chưa mở được */
-    let inGit = []; try { inGit = require('child_process').execSync('git ls-files --cached -- dist', { cwd: ROOT }).toString().split('\n'); } catch (e) { inGit = null; }
+    let inGit = []; try { require('child_process').execSync('git check-ignore -q dist/x.js', { cwd: ROOT }); inGit = null; /* bài đã chuyển vào database, dist/ không còn trong git */ } catch (e) { try { inGit = require('child_process').execSync('git ls-files --cached -- dist', { cwd: ROOT }).toString().split('\n'); } catch (e) { inGit = null; } }
     if (inGit) { const nog = refs.filter((r) => /^dist\//.test(r) && !inGit.includes(r)); check(!nog.length, `${f}: file đóng gói đã có trong git${nog.length ? ', chưa git add: ' + nog.join(', ') : ''}`); }
   }
   fs.writeFileSync(path.join(ROOT, 'admin-standalone.test.html'), fs.readFileSync(path.join(ROOT, 'admin.html'), 'utf8').replace('src/admin/flag.js', 'src/admin/flag-standalone.js'));

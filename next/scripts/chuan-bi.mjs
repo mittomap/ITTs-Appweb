@@ -6,8 +6,9 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { transformSync } from 'esbuild';
+import { buildSync, transformSync } from 'esbuild';
 import { GOC } from './env.mjs';
+import { goiKhung } from './goi-ts.mjs';
 
 const R = path.resolve(GOC, '..'), doc = (f) => readFileSync(path.join(R, f), 'utf8'), P = path.join(GOC, 'public'), G = path.join(GOC, '.goi'), V = String(Math.floor(Date.now() / 1000));
 const dung = (m) => { console.error('chuan-bi: ' + m); process.exit(1); };
@@ -16,20 +17,29 @@ rmSync(P, { recursive: true, force: true }); mkdirSync(path.join(P, 'goi'), { re
 
 /* Sửa địa chỉ máy chủ quanh content.js */
 const DAU = '\n;/* src/js/content.js */\n', truoc = readFileSync(path.join(GOC, 'khach/truoc-noi-dung.js'), 'utf8'), sau = readFileSync(path.join(GOC, 'khach/sau-noi-dung.js'), 'utf8');
-const chen = (s) => { const i = s.indexOf(DAU), j = s.indexOf('\n;/* ', i + DAU.length); if (i < 0 || j < 0 || s.indexOf(DAU, i + 1) > 0) dung('không tìm đúng một chỗ của content.js để chèn'); return s.slice(0, i) + '\n;' + truoc + s.slice(i, j) + '\n;' + sau + s.slice(j); };
+const chen = (s, them = '') => { const i = s.indexOf(DAU), j = s.indexOf('\n;/* ', i + DAU.length); if (i < 0 || j < 0 || s.indexOf(DAU, i + 1) > 0) dung('không tìm đúng một chỗ của content.js để chèn'); return s.slice(0, i) + them + '\n;' + truoc + s.slice(i, j) + '\n;' + sau + s.slice(j); };
 const nen = (s, loader = 'js', them = {}) => transformSync(s, { loader, minify: true, legalComments: 'none', logLevel: 'error', ...(loader === 'js' ? { target: 'es2019' } : {}), ...them }).code;
 const ghi = (ten, s) => writeFileSync(path.join(P, 'goi', ten), s);
 
+/* Phần chung với máy chủ: khung bài, thẻ đề, đổi "Buổi 5" thành "Bài học 5" (scripts/khung-bai.js, scripts/chu-bai.js của bản tĩnh) */
+const goiTs = (f) => buildSync({ entryPoints: [path.join(GOC, f)], bundle: true, write: false, platform: 'browser', format: 'iife', target: 'es2019', logLevel: 'error' }).outputFiles[0].text;
+goiKhung();
+
+/* Câu hướng dẫn xuất bản của bản tĩnh đổi sang cách của bản này; câu gốc đã sửa mà bảng đổi chưa theo thì dừng */
+const chuXb = readFileSync(path.join(GOC, 'khach/chu-xuat-ban.js'), 'utf8'), hdan = doc('src/js/data/admin-tour.js') + doc('src/js/data/guidebook.js');
+for (const m of chuXb.matchAll(/^ {4}\['([^']+)', '/gm)) if (!hdan.includes(m[1])) dung('khach/chu-xuat-ban.js còn câu cũ không có trong hướng dẫn: ' + m[1].slice(0, 80));
+
 /* Gói mã */
-const tmp = mkdtempSync(path.join(tmpdir(), 'goi-')), ten = execFileSync(process.execPath, ['scripts/chia-goi.js', tmp], { cwd: R, encoding: 'utf8' }).trim().split(/\s+/);
-const GOI = Object.fromEntries([['hoc', 'hoc'], ['sau', 'sau'], ['de', 'de'], ['react', 'react'], ['man', 'man'], ...ten.map((x) => x.split('='))].map(([k, f]) => [k, `/goi/${f}-${V}.js`]));
+const tmp = mkdtempSync(path.join(tmpdir(), 'goi-')), ten = execFileSync(process.execPath, ['scripts/chia-goi.js', tmp, '--khong-bai'], { cwd: R, encoding: 'utf8' }).trim().split(/\s+/).filter(Boolean);
+const GOI = Object.fromEntries([['hoc', 'hoc'], ['sau', 'sau'], ['react', 'react'], ['man', 'man'], ...ten.map((x) => x.split('='))].map(([k, f]) => [k, `/goi/${f}-${V}.js`]));
 for (const f of readdirSync(tmp)) { const n = f.replace(/\.src\.js$/, ''), s = readFileSync(path.join(tmp, f), 'utf8'); ghi(`${n}-${V}.js`, nen(n === 'hv' ? `window.ITTS_GOI = ${JSON.stringify(GOI)};\n` + chen(s) : s, 'js', { logOverride: { 'duplicate-object-key': n === 'admin' ? 'silent' : 'error' } })); }
 rmSync(tmp, { recursive: true, force: true });
-/* Trang quản trị nạp đủ nội dung một lần (để soạn bài) */
-const ds = (html, re) => [...html.matchAll(re)].map((m) => m[1]), dev = ds(doc('dev.html'), /src="(src\/js\/[^"?]*)/g), qt = ds(doc('admin.html'), /src="(src\/admin\/[^"?]*)/g);
+/* Bài học, đề nằm trong PostgreSQL: không gói từ mã nguồn, trang quản trị tải thẳng từ /bai/ (khach/kho.ts) */
+const LA_BAI = /\/data\/(sessions-|practice|mock)[\w-]*\.js$/;
+const ds = (html, re) => [...html.matchAll(re)].map((m) => m[1]), dev = ds(doc('dev.html'), /src="(src\/js\/[^"?]*)/g).filter((f) => !LA_BAI.test(f)), qt = ds(doc('admin.html'), /src="(src\/admin\/[^"?]*)/g);
 if (dev.length < 50 || qt[0] !== 'src/admin/flag.js' || qt[1] !== 'src/admin/guard.js') dung('danh sách <script> trong dev.html, admin.html khác mong đợi');
-ghi(`app-${V}.js`, nen(chen(dev.map((f) => `\n;/* ${f} */\n` + doc(f)).join('\n') + '\n;/* hết */')));
-ghi(`co-qt-${V}.js`, nen(doc('src/admin/flag.js') + '\n;' + doc('src/admin/guard.js'))); ghi(`co-mentor-${V}.js`, nen(doc('src/admin/flag-mentor.js') + '\n;' + doc('src/admin/guard.js')));
+ghi(`app-${V}.js`, nen(chen(dev.map((f) => `\n;/* ${f} */\n` + doc(f)).join('\n') + '\n;/* hết */', '\n;' + chuXb)));
+ghi(`co-qt-${V}.js`, nen(doc('src/admin/flag.js') + '\n;' + doc('src/admin/guard.js') + '\n;' + goiTs('khach/kho.ts'))); ghi(`co-mentor-${V}.js`, nen(doc('src/admin/flag-mentor.js') + '\n;' + doc('src/admin/guard.js')));
 for (const [n, f] of [['app', 'src/css/app.css'], ['admin', 'src/admin/admin.css'], ['studio', 'src/admin/studio.css']]) ghi(`${n}-${V}.css`, nen(doc(f), 'css'));
 
 /* File tĩnh */

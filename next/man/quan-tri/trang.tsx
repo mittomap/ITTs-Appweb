@@ -1,3 +1,4 @@
+import { khoXuat } from './kho';
 import { Fragment } from 'react';
 import { Html } from '../nen/html';
 import { crumbHtml, descHtml, keyAsk, keyForm, qtrBusy } from './chung';
@@ -554,7 +555,7 @@ export function dash() {
                   </li>
                 ))}
               </ul>
-              <p className="qtr-help">{chuoi`Bản nháp chỉ lưu trên máy này. ${localStorage.getItem(Qt.PK) !== '0' ? 'App trên máy này đang hiển thị bản nháp.' : 'Bạn bật “Xem trước bản nháp” để xem trong app.'}`}</p>
+              <p className="qtr-help">{chuoi`${(window as any).ITTS_KHO ? 'Nháp bài học, đề lưu trên máy chủ, mục khác lưu trên máy này.' : 'Bản nháp chỉ lưu trên máy này.'} ${localStorage.getItem(Qt.PK) !== '0' ? 'App trên máy này đang hiển thị bản nháp.' : 'Bạn bật “Xem trước bản nháp” để xem trong app.'}`}</p>
             </>
           ) : (
             <p className="qtr-mute">Máy này không có bản nháp nào chờ xuất bản. Bản nháp ở máy khác không hiện ở đây.</p>
@@ -683,14 +684,20 @@ export function guides() {
       <section className="qtr-card er-alert" data-tour-at="gd-limits">
         <h2>Giới hạn hiện tại của bản này</h2>
         <ul className="qtr-ol">
-          <li>
-            {
-              'Trang quản trị chưa có máy chủ riêng nên bản nháp và lịch sử thay đổi nằm trong trình duyệt đang dùng. Dữ liệu này sẽ mất nếu bạn xóa dữ liệu duyệt web hoặc đổi máy, nên '
-            }
-            <a href={Qt.secHref('publish')}>tải bản sao lưu</a>
-            {' sau mỗi buổi làm việc.'}
-          </li>
-          <li>Bạn chưa tự đưa nội dung lên app bằng một nút. Bạn tải file rồi gửi người phụ trách kỹ thuật.</li>
+          {(window as any).ITTS_KHO ? (
+            <li>Nháp bài học, đề nằm trên máy chủ. Nháp các mục khác và lịch sử thay đổi chỉ nằm trong trình duyệt đang dùng.</li>
+          ) : (
+            <>
+              <li>
+                {
+                  'Trang quản trị chưa có máy chủ riêng nên bản nháp và lịch sử thay đổi nằm trong trình duyệt đang dùng. Dữ liệu này sẽ mất nếu bạn xóa dữ liệu duyệt web hoặc đổi máy, nên '
+                }
+                <a href={Qt.secHref('publish')}>tải bản sao lưu</a>
+                {' sau mỗi buổi làm việc.'}
+              </li>
+              <li>Bạn chưa tự đưa nội dung lên app bằng một nút. Bạn tải file rồi gửi người phụ trách kỹ thuật.</li>
+            </>
+          )}
           <li>{chuoi`Ở mục Câu học viên hay vấp, bạn chỉ thấy những gì gửi từ trình duyệt này${Qt.APP_URL ? ' (trang quản trị chạy riêng không thấy dữ liệu của app)' : ''}.`}</li>
           <li>Đoạn nghe dùng giọng đọc của máy nếu chưa dán link file ghi âm.</li>
         </ul>
@@ -756,7 +763,7 @@ export function sotay(book?: any, page?: any) {
   );
 }
 
-export function xbKhoi(n?: any) {
+export function xbKhoi(n?: any, co?: boolean) {
   return (
     <section className="qtr-card" data-tour-at="pub-file">
       <h2>2. Xuất bản cho học viên</h2>
@@ -771,6 +778,7 @@ export function xbKhoi(n?: any) {
         <p>Học viên thấy nội dung mới sau khoảng một phút, khi mở hoặc tải lại app.</p>
       )}
       {Qt.XB.err === 'key' ? keyForm() : null}
+      {co ? khoXuat() : null}
       {n || (Qt.XB.err && Qt.XB.err !== 'key') ? (
         <div className="qtr-row">
           {n ? <button className="qtr-btn pri" data-a="xuatban" disabled={!!Qt.XB.err}>{chuoi`Xuất bản ${n} mục đã sửa`}</button> : null}
@@ -831,7 +839,9 @@ export function xbKhoi(n?: any) {
 export function publish() {
   const dr = Qt.draftKeys(),
     m = Qt.merged(),
-    MC = !!(window as any).ITTS_MAY_CHU;
+    MC = !!(window as any).ITTS_MAY_CHU,
+    KHO = (window as any).ITTS_KHO,
+    may = KHO ? A.khoQt.ngoai() : dr; /* mục chỉ nằm trên máy này: giá, chữ, tour... Bài học, đề là nháp chung trên máy chủ */
   if (MC && !Qt.XB.list && !Qt.XB.busy) Qt.xbTai();
   return (
     <>
@@ -839,23 +849,23 @@ export function publish() {
         <div>
           <h1>Xuất bản & sao lưu</h1>
           <p className="qtr-mute">
-            {'Nội dung bạn lưu mới là bản nháp trên máy này. Học viên thấy sau khi '}
+            {KHO ? 'Nội dung bạn lưu mới là bản nháp. Học viên thấy sau khi ' : 'Nội dung bạn lưu mới là bản nháp trên máy này. Học viên thấy sau khi '}
             {MC ? <>bạn bấm Xuất bản</> : Qt.techWho() ? <b>{Qt.techWho()}</b> : <>người phụ trách kỹ thuật</>}
             {chuoi`${MC ? '' : ' đưa file lên app'}.`}
           </p>
         </div>
       </div>
-      {dr.length ? (
+      {may.length ? (
         <div className="exp-note warn" role="status">
           <span className="exp-ic" aria-hidden="true">
             <Html h={A.icon.info(18)} />
           </span>
           <p>
-            <b>{chuoi`Học viên chưa thấy ${dr.length} mục bạn đã sửa:`}</b>
-            {chuoi` ${dr.map(Qt.drName).join(', ')}. Các mục này chỉ có trên máy này, máy khác không thấy.`}
+            <b>{chuoi`Học viên chưa thấy ${may.length} mục bạn đã sửa:`}</b>
+            {chuoi` ${may.map(Qt.drName).join(', ')}. Các mục này chỉ có trên máy này, máy khác không thấy.`}
           </p>
         </div>
-      ) : (
+      ) : KHO && KHO.nhap().length ? null : (
         <div className="exp-note" role="status">
           <span className="exp-ic" aria-hidden="true">
             <Html h={A.icon.check(18)} />
@@ -868,7 +878,7 @@ export function publish() {
         <p>Bạn bật “Xem trước bản nháp” ở thanh trên rồi bấm “Mở app”. Chỉ app trên máy này dùng bản nháp, học viên khác chưa bị ảnh hưởng.</p>
       </section>
       {MC ? (
-        xbKhoi(dr.length)
+        xbKhoi(KHO ? may.length + A.khoQt.chon().length : dr.length, !!KHO)
       ) : (
         <section className="qtr-card" data-tour-at="pub-file">
           <h2>2. Tải file và nhờ đưa lên app</h2>
@@ -927,7 +937,7 @@ export function publish() {
             <O type="file" accept=".json,application/json" data-a="import" hidden />
           </label>
           <button className="qtr-btn ghost danger" data-a="dropdraft">
-            Bỏ toàn bộ bản nháp
+            {KHO ? 'Bỏ nháp của tôi' : 'Bỏ toàn bộ bản nháp'}
           </button>
         </div>
         <p className="qtr-help">

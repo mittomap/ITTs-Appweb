@@ -301,7 +301,7 @@
     await bring(els);
     if (!root) return;
     pin(); busy = false; place();
-    if (first) { await frame(); root.classList.remove('tour-noanim'); }
+    if (first) { await frame(); if (!root) return; /* đóng ngay lúc vừa mở */ root.classList.remove('tour-noanim'); }
     card.classList.remove('swap');
     const nb = card.querySelector('.b-r[data-tour="next"]'); if (nb) nb.focus({ preventScroll: true });
   }

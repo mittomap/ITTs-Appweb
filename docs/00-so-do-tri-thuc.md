@@ -26,7 +26,7 @@
 | Trang quản trị app, trình soạn, nhập Word / Excel, nháp, xuất bản, sửa trực tiếp | `docs/luong/quan-tri.md` |
 | Đăng ký thi: học viên gửi thông tin và tuần muốn thi, admin tìm lịch, chốt lịch | `docs/luong/dang-ky-thi.md` |
 | Khung app, menu, URL, đăng nhập, Trang chủ người đã mua, Hồ sơ, Tiến độ, bé, tour, Sổ tay, danh hiệu, build, test, CI, **tìm một file để ở đâu** | `docs/luong/nen-chung.md` |
-| **Bản Next.js + PostgreSQL** (`next/`): màn viết bằng React (`next/man/`), máy chủ, database, chuyển hẳn khỏi GitHub Pages và Google Sheet | `docs/luong/next-postgres.md` |
+| **Bản Next.js + PostgreSQL** (`next/`): màn viết bằng React (`next/man/`), máy chủ, database, **kho bài tập và đề**, nâng cấp database, chuyển hẳn khỏi GitHub Pages và Google Sheet | `docs/luong/next-postgres.md` |
 | Web giới thiệu có phải sửa theo không | `docs/luong/lien-ket-web.md` |
 
 Thêm luồng mới: tạo `docs/luong/<tên>.md` cùng khuôn (trang, file, dữ liệu, docs và test), thêm một dòng ở bảng trên.
@@ -82,6 +82,7 @@ Docs riêng của luồng ghi ở cuối file luồng.
 | Làm ô "Soạn bài trước khi nói" (đặc tả cho dev OLMS) | docs/13-soan-bai-truoc-khi-noi.md |
 | Chấm điểm giao diện, trải nghiệm theo 10 hạng mục | docs/15-thang-cham.md (thang, cách chấm, bảng điểm từng vòng); đóng vai: `scripts/dong-vai.js`, docs/14 |
 | Đổi một nhóm việc (giá, Mentor, hạn học, tên gọi...) thì màn nào phải theo | bảng đầu docs/checklist-dong-bo.md; `NHOM` trong `scripts/dong-bo-chung.js`; kiểm `scripts/nhom-viec-test.js` |
+| Unit test, integration test theo từng hàm (chấm bài, giá, lộ trình, hạn, mã hóa, máy chủ + PostgreSQL) | `test/don-vi/`, `test/tich-hop/` (nạp cả app vào Node: `test/nap.cjs`); lệnh: docs/luong/next-postgres.md |
 | Đi thử trên bản đang chạy thật | `scripts/tester-that.js`; tự chạy: docs/03 mục 5a |
 | Loại học viên nào thấy khối nào (chưa mua, còn hạn, hết hạn, một gói hết một gói còn) | docs/16-ai-thay-gi.md; mã `src/js/loai-hv.js`; kiểm `scripts/loai-hv-test.js` |
 | Biết ngày nào đổi gì, việc gì còn dở (cuối ngày làm việc ghi thêm) | docs/nhat-ky.md |

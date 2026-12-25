@@ -59,6 +59,12 @@ jobs:
           npm install --no-save playwright@1
           npx playwright install --with-deps chromium
 
+      # Bài học, đề đã chuyển hẳn vào PostgreSQL thì lấy ra để kiểm; mã nguồn còn giữ bài thì bước này không làm gì
+      - name: Lấy bài từ database nếu mã nguồn không còn giữ
+        run: scripts/lay-bai.sh --dung
+        env:
+          URL_DATABASE: ${{ secrets.URL_DATABASE }}
+
       # Web giới thiệu đặt cạnh để dong-bo-test.js bắt link web đang trỏ vào trang app vừa bỏ (repo web công khai)
       - name: Lấy repo web để đối chiếu
         run: git clone --quiet --depth 1 https://github.com/mittomap/itts-app-web-info ../itts-app-web-info || true
@@ -101,6 +107,12 @@ jobs:
           npm install --no-save playwright@1
           npx playwright install --with-deps chromium
 
+      # Bài học, đề đã chuyển hẳn vào PostgreSQL thì lấy ra để kiểm; mã nguồn còn giữ bài thì bước này không làm gì
+      - name: Lấy bài từ database nếu mã nguồn không còn giữ
+        run: scripts/lay-bai.sh --dung
+        env:
+          URL_DATABASE: ${{ secrets.URL_DATABASE }}
+
       - name: Chạy scripts/mentor-e2e.js
         timeout-minutes: 35
         run: |
@@ -125,7 +137,10 @@ jobs:
           fetch-depth: 0
 
       - name: Đưa commit đã qua kiểm tra sang nhánh Pages
+        id: dua
         run: |
+          # Bài đã chuyển hẳn vào database: trang GitHub không dựng được nữa, giữ bản cuối cùng
+          if [ -z "$(git ls-files 'dist/app-*.js')" ]; then echo "Mã nguồn không còn giữ bài, trang GitHub giữ bản cuối."; echo "bo=1" >> "$GITHUB_OUTPUT"; exit 0; fi
           B=claude/project-thread-hwxu91
           git fetch origin "$B"
           if git merge-base --is-ancestor HEAD "origin/$B"; then
@@ -140,7 +155,7 @@ jobs:
           fi
 
       - id: dat
-        run: echo "dat=1" >> "$GITHUB_OUTPUT"
+        run: echo "dat=${{ steps.dua.outputs.bo && 'het' || '1' }}" >> "$GITHUB_OUTPUT"
 
   # Bản Next.js + PostgreSQL (thư mục next/, docs/luong/next-postgres.md). Không chặn GitHub Pages; chưa đưa lên mạng
   ban-next:
@@ -183,11 +198,20 @@ jobs:
         timeout-minutes: 8
         run: |
           PGPASSWORD=thu psql -h localhost -U postgres -c 'create database nhap_test'
+          npm run kiem-don-vi
           TEST_DATABASE_URL=postgres://postgres:thu@localhost:5432/itts_test npm run kiem
+          TEST_DATABASE_URL=postgres://postgres:thu@localhost:5432/itts_test npm run kiem-tich-hop
           TEST_DATABASE_URL=postgres://postgres:thu@localhost:5432/nhap_test node scripts/kiem-nhap.mjs
       - name: Build
         timeout-minutes: 8
         run: npm run build
+      - name: Thử qua HTTP trên bản vừa dựng
+        timeout-minutes: 4
+        run: |
+          export URL_DATABASE=postgres://postgres:thu@localhost:5432/itts_test TEST_DATABASE_URL=postgres://postgres:thu@localhost:5432/itts_test MENTOR_KEY=khoa-kiem-12345 DATA_KEY=$(printf 'a1%.0s' $(seq 32))
+          npx next start -p 3100 > /tmp/next.log 2>&1 &
+          for i in $(seq 30); do curl -sf -o /dev/null localhost:3100/ && break; sleep 1; done
+          U=http://localhost:3100 npm run kiem-tich-hop
       - id: dat
         run: echo "dat=1" >> "$GITHUB_OUTPUT"
 
@@ -195,7 +219,7 @@ jobs:
   tester:
     name: Tester trên bản thật
     needs: [xep-hang, dua-len-pages]
-    if: needs.dua-len-pages.outputs.dat
+    if: needs.dua-len-pages.outputs.dat == '1'
     continue-on-error: true   # kết quả thật: outputs.dat, việc Báo kết quả đọc
     runs-on: ubuntu-latest
     timeout-minutes: 45

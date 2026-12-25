@@ -19,6 +19,7 @@ const NHOM: [RegExp, (p: P) => Promise<TraLoi>][] = [[/^mentor_tk_/, taiKhoan], 
 
 export async function xuLy(p: P): Promise<TraLoi> {
   p.action = String(p.action || '');
+  for (const k in p) if (typeof p[k] === 'string' && p[k].includes('\0')) p[k] = p[k].replaceAll('\0', ''); /* PostgreSQL không nhận ký tự NUL */
   const n = NHOM.find(([re]) => re.test(p.action)); if (!n) return loi('action');
   try { return await n[1](p); }
   catch (e: any) {

@@ -1,5 +1,6 @@
 # Tự lấy nội dung khóa học mới từ OLMS, không cần ai yêu cầu. Cách vận hành: docs/06, mục "Nội dung lấy từ OLMS".
 # Kết quả từng lượt: trang của lượt chạy (tab Actions) và docs/olms-nhat-ky.md.
+# Bài đã chuyển hẳn vào PostgreSQL (docs/luong/next-postgres.md) thì cần thêm ô URL_DATABASE, bài mới ghi thẳng vào database.
 # Cần 2 ô bí mật (Settings › Secrets and variables › Actions): OLMS_USER, OLMS_PASS. Repo công khai: không in nội dung thô, cookie, mật khẩu.
 name: Cập nhật nội dung từ OLMS
 
@@ -64,6 +65,7 @@ jobs:
         env:
           OLMS_USER: ${{ secrets.OLMS_USER }}
           OLMS_PASS: ${{ secrets.OLMS_PASS }}
+          URL_DATABASE: ${{ secrets.URL_DATABASE }} # chỉ cần khi bài đã chuyển hẳn vào PostgreSQL
           XEM: ${{ inputs.cach_chay == 'Chỉ xem, không đưa lên' && '1' || '' }}
           LAI: ${{ (inputs.cach_chay && inputs.cach_chay != 'Cập nhật') && '1' || '' }}
         run: scripts/olms/chay.sh

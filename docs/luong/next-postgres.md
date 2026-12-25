@@ -12,7 +12,8 @@ Thư mục `next/` là app học viên, trang quản trị, Cổng Mentor và m�
 | Màn hình (bài học, thi thử, admin...) | Đang viết lại bằng React từng nhóm (anh yêu cầu 24/12/2026), mã ở `next/man/`, xem mục **Màn React**. Màn chưa tới lượt vẫn là mã trong `src/` |
 | Máy chủ (tài khoản, đơn, thi, bài nộp, Hỏi Mentor, trợ lý bé, phản ánh) | Viết lại bằng TypeScript, cùng cách hỏi đáp với `scripts/apps-script/*.gs` nên giao diện không phải đổi |
 | Xuất bản nội dung | Bấm nút trong admin là lên ngay, có lịch sử, dùng lại bản cũ được (bản tĩnh: vẫn tải file, đẩy lên GitHub) |
-| Yêu cầu tư vấn (`itts-consults`), nháp admin | Vẫn nằm trong trình duyệt như bản cũ, chưa lên máy chủ |
+| Bài học, câu hỏi, đề luyện, đề thi thử | Nằm trong bảng, admin thêm, sửa, xóa thẳng vào database (25/12/2026), xem mục **Kho bài** |
+| Yêu cầu tư vấn (`itts-consults`), nháp admin ngoài bài học và đề | Vẫn nằm trong trình duyệt như bản cũ, chưa lên máy chủ |
 
 ## File
 
@@ -22,9 +23,10 @@ Thư mục `next/` là app học viên, trang quản trị, Cổng Mentor và m�
 | `next/pages/` | Trang app, admin, Cổng Mentor. `[[...duong]].tsx` = mọi trang học viên; `khac.tsx` = địa chỉ sâu (bài học, đơn hàng, voucher) |
 | `next/app/` | API `/api/may-chu` (mọi action `mentor_...`), `/api/suc-khoe` (kiểm sống), `/content-data.js` (nội dung đã xuất bản), trang không tìm thấy |
 | `next/lib/db.ts` | Kết nối, giao dịch có khóa theo tên |
-| `next/lib/may-chu/` | `tai-khoan` ← `tk.gs`, `don` ← `order.gs`, `thi` ← `thi.gs`, `bai` ← `bai.gs`, `hoi` ← `hoi.gs`, `mentor` ← `mentor.gs`, `noi-dung` (xuất bản, mới), `nhap` (nhập từ Sheet), `index` (cửa vào) |
+| `next/lib/may-chu/` | `tai-khoan` ← `tk.gs`, `don` ← `order.gs`, `thi` ← `thi.gs`, `bai` ← `bai.gs`, `hoi` ← `hoi.gs`, `mentor` ← `mentor.gs`, `noi-dung` (xuất bản, mới), `kho` + `don-vi` (kho bài, mới), `nhap` (nhập từ Sheet), `index` (cửa vào) |
 | `next/bang/*.sql` | Bảng. Đổi bảng thì **thêm file mới** `002_...sql`, không sửa file đã chạy |
-| `next/khach/` | Hai đoạn chạy quanh `content.js`: đặt địa chỉ máy chủ là chính trang đang mở |
+| `next/khach/` | Đoạn chạy quanh `content.js`: đặt địa chỉ máy chủ là chính trang đang mở, lấy bài từ database; `kho.ts` (admin: tải bài, gửi nháp); `chu-xuat-ban.js` (câu hướng dẫn xuất bản khác bản tĩnh) |
+| `next/app/bai/[goi]/` | Gói bài học viên tải: `/bai/<khóa>-<bản>.js`, mỗi bản một địa chỉ, giữ được trong bộ nhớ đệm mãi mãi |
 | `next/scripts/chuan-bi.mjs` | Đóng gói `src/` vào `next/public/` (sinh ra, không vào git). Đọc bản đã build của app, nên `./scripts/build.sh` chạy trước |
 | `next/scripts/kiem-*.mjs`, `tao-bang.mjs`, `xuat-sheet.gs`, `nhap-sheet.mjs` | Bên dưới |
 
@@ -32,11 +34,18 @@ Thư mục `next/` là app học viên, trang quản trị, Cổng Mentor và m�
 
 ```bash
 npm ci && cp .env.example .env.local     # điền URL_DATABASE, MENTOR_KEY, DATA_KEY
-npm run tao-bang                         # tạo, nâng cấp bảng; chạy lại không sao
+npm run tao-bang                         # tạo, nâng cấp bảng lên phiên bản mới nhất; chạy lại không sao. --xem: chỉ xem; --toi N: dừng ở phiên bản N; --moi ten-viec: tạo file nâng cấp mới
 npm run dev                              # http://localhost:3100
 npm run typecheck && npm run build && npm run start
 TEST_DATABASE_URL=postgres://.../itts_test npm run kiem           # máy chủ mới trả lời giống .gs từng câu (XÓA dữ liệu trong đó; tên database phải kết thúc bằng _test)
 TEST_DATABASE_URL=postgres://.../itts_test node scripts/kiem-nhap.mjs   # nhập từ Sheet
+npm run kiem-don-vi                      # unit test: phép tính, chấm bài, giá, hạn, mã hóa (test/don-vi/, ~20 giây, không cần database, trình duyệt)
+TEST_DATABASE_URL=postgres://.../itts_hop_test npm run kiem-tich-hop   # integration test: máy chủ + PostgreSQL thật, quyền từng lệnh, dữ liệu rác, bấm cùng lúc (test/tich-hop/; thêm U=http://localhost:3100 thì thử cả đường HTTP)
+node ../test/tich-hop/bam-het.cjs         # bấm hết mọi nút của 7 vai trên trình duyệt (thêm tên vai, cỡ màn để chạy một phần; cần may-chu.py cổng 8765); cùng nhóm: sua-truc-tiep.cjs, don-hang.cjs
+TEST_DATABASE_URL=postgres://.../itts_test npm run kiem-bai       # riêng kho bài (~2 giây); npm run kiem đã gọi sẵn
+TEST_DATABASE_URL=postgres://.../itts_test npm run kiem-bang      # riêng việc nâng cấp database từng phiên bản
+MENTOR_KEY=... npm run kiem-10-bai       # cần next start: tạo 10 bài đủ 26 dạng trong admin thật, xuất bản, làm như học viên, rồi trả kho về như cũ (~3 phút, chỉ database thử)
+npm run bai -- nap | so | lay | xuat <file> | khoi-phuc <file> | go   # kho bài, xem mục Kho bài
 node scripts/kiem-that.mjs               # đi trên trình duyệt với Postgres thật: hai máy, admin, Mentor
 node scripts/kiem-giao-dien.mjs &        # rồi ../scripts/kiem-nhanh.sh: bộ kiểm sẵn có của app, chạy trên bản Next
 ```
@@ -83,7 +92,7 @@ Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src
 | `man/thi-thu/*` | Chọn đề (`ThiThu.tsx`), mở một đề (`Thi.tsx`), đề VSTEP (`ThiVstep.tsx`, `mayVstep.ts`), đề nhiều phần A2, APTIS, TOEIC (`ThiNhieuPhan.tsx`, `BoCau.tsx`, `mayNhieuPhan.ts`). Đánh số câu, giờ từng phần, tự phát câu kế, điểm ước lượng: `src/js/views/mock.js`, `mock-a2.js`, `mock-sets.js` |
 | `man/quan-tri/*` | Trang quản trị và Cổng Mentor, gói riêng `src/admin/man-qt.js` (đầu vào `index.ts`), xem mục **Màn quản trị** bên dưới |
 
-**Đã chuyển (24/12/2026):** Module khác, Bộ sưu tập từ vựng, Sổ tay từ vựng, Luyện gõ nhanh và Nghe chép, Nhìn tranh, Shadowing, Câu mẫu Writing, Đăng ký thi (3 màn), Tiến độ, Sổ câu sai, Hồ sơ, Lộ trình, Trang chủ, Khóa học, trang khóa, Luyện tập (danh sách, làm đề, đề Tổng hợp, Luyện nhanh, Sổ câu sai), Thi thử (danh sách, VSTEP, A2, APTIS, TOEIC), Tư vấn, kiểm tra đầu vào, màn khách (Trang chủ, Tư vấn, Học thử, Học phí), giỏ hàng, thanh toán, biên nhận, Bộ sưu tập danh hiệu, Tài liệu và bài thầy giao, Hỏi Mentor, màn học (mọi khóa, cả TOEIC và link câu mẫu), trang nhận voucher tài trợ, thẻ mời đăng nhập, đề đang khóa, bài đang khóa, bài đang soạn, không tìm thấy, khung app: **mọi màn học viên**. Sổ tay hướng dẫn đã nằm trong màn React nhưng ruột còn là chuỗi `A.gbHtml` vì admin dùng chung, viết lại cùng lúc với admin. Trang chủ khách đời cũ (`guestHome`) đã bỏ. **Thứ tự tiếp:** admin, Cổng Mentor.
+**Đã chuyển (24/12/2026):** Module khác, Bộ sưu tập từ vựng, Sổ tay từ vựng, Luyện gõ nhanh và Nghe chép, Nhìn tranh, Shadowing, Câu mẫu Writing, Đăng ký thi (3 màn), Tiến độ, Sổ câu sai, Hồ sơ, Lộ trình, Trang chủ, Khóa học, trang khóa, Luyện tập (danh sách, làm đề, đề Tổng hợp, Luyện nhanh, Sổ câu sai), Thi thử (danh sách, VSTEP, A2, APTIS, TOEIC), Tư vấn, kiểm tra đầu vào, màn khách (Trang chủ, Tư vấn, Học thử, Học phí), giỏ hàng, thanh toán, biên nhận, Bộ sưu tập danh hiệu, Tài liệu và bài thầy giao, Hỏi Mentor, màn học (mọi khóa, cả TOEIC và link câu mẫu), trang nhận voucher tài trợ, thẻ mời đăng nhập, đề đang khóa, bài đang khóa, bài đang soạn, không tìm thấy, khung app: **mọi màn học viên**. Sổ tay hướng dẫn đã nằm trong màn React nhưng ruột còn là chuỗi `A.gbHtml` vì admin dùng chung, viết lại cùng lúc với admin. Trang chủ khách đời cũ (`guestHome`) đã bỏ.
 
 Màn khách cần gói `react`: lúc gói đang tải thì giữ màn có sẵn trong `index.html` (`src/man-dau.html`), khách bấm sớm thì app bấm giúp khi vẽ xong; tải lỗi mới hiện nút Thử lại (`app.js` `render`, `sessionsload.js` `A.goiCan`).
 
@@ -93,19 +102,22 @@ Vẽ ở đây, dữ liệu và nút bấm ở `src/admin/*.js`. `admin.js` nghe
 
 | File | Việc |
 |---|---|
-| `index.ts` | Nối vào `A.qtrMan` (các hàm vẽ), `A.qtrVe` (đưa lên trang), `A.qtrGo` (gỡ khi vào trình soạn). `render()` trong `admin.js` chọn trang theo địa chỉ |
+| `index.ts` | Nối vào `A.qtrMan` (các hàm vẽ), `A.qtrVe` (đưa lên trang, dùng chung với trình soạn). `render()` trong `admin.js` chọn trang theo địa chỉ |
 | `nen.tsx` | `Qt.tên` đọc, ghi biến của `admin.js` (danh sách ở `A.qtr`, cuối file đó); `qua('donQt')` cho file riêng; ô nhập `O`, `OVan`, `Chon`; `Song` (mảnh đổi theo từng phím) |
 | `goc.tsx` | Gốc React, ruột trang (`Ruot`), gỡ dấu tạm trên nút |
 | `khung.tsx`, `trang.tsx`, `chung.tsx` | Menu, thanh trên, đăng nhập; các trang có bố cục riêng; mảnh dùng chung |
 | `o-nhap.tsx`, `form.tsx` | Trang sửa dữ liệu: ô nhập theo kiểu giá trị, bảng, nhóm ô |
 | `don-chuyen-khoan.tsx`, `bai-nop.tsx`, `dang-ky-thi.tsx`, `tro-ly.tsx`, `mo-ban.tsx` | Cặp với `orders.js`, `homework.js`, `examregs.js`, `assist.js`, `mo-ban.js` |
+| `soan.tsx` + `soan-*.tsx` | Trình soạn bài, cặp với `studio.js`, `toeic.js`, `qt-them.js`, thẻ tài liệu ở `homework.js`: khung (`soan`), ô nhập (`soan-o`), câu hỏi (`soan-cau`, `soan-cau-them`), khóa, đề, video, tài liệu và bài giao |
+| `kho.tsx` | Kho bài tập, phần bài học ở trang Xuất bản, cặp với `src/admin/kho.js` (chỉ hiện ở bản Next) |
 | `mentor-cong.tsx`, `mentor-phong.tsx`, `mentor-admin.tsx` | Cổng Mentor; Điều hành buổi; phân ca, máy chủ, theo dõi buổi |
 
 - Biến, hàm mới của `admin.js` mà phần vẽ cần: thêm vào `A.qtr`. Biến bị gán lại thì thêm dạng `get x() { return x; }`.
 - Khóa tạm một nút thì kèm `b.dataset.tat = '1'`, hỏi lại trên nút thì dùng `data-sure`: lần vẽ sau tự gỡ. Không đổi chữ, lớp, không gỡ thẻ con bằng tay.
 - `navRedraw()` chỉ vẽ lại menu, ruột trang giữ nguyên: dùng khi số đỏ đổi mà người ta có thể đang gõ.
 - Hộp thoại (`A.dialog`) vẫn nhận chuỗi HTML, nhớ `esc`.
-- Chưa chuyển: trình soạn bài (`studio.js`, `toeic.js`, `qt-them.js`), thẻ soạn tài liệu ở `homework.js` (`edit`).
+- Dấu tạm trên nút là `data-tat`, `data-sure`, `data-dang`: đừng dùng mấy tên này cho dữ liệu, lần vẽ sau sẽ bị gỡ.
+- **Mọi trang quản trị đã chuyển xong (25/12/2026)**, cả trình soạn bài. Trong trình soạn, `Mieng` là mảnh vẽ lại riêng (trạng thái lưu, đếm lỗi, cây), còn lại vẽ cả trang qua `render()` ở `studio.js`.
 
 Luật khi chuyển một màn:
 - Mã ngoài React không chèn thẻ vào khung (menu, thanh trên). Số trên khung đổi (chuỗi ngày, giỏ hàng) thì gọi `A.veKhung()`.
@@ -126,6 +138,47 @@ Luật khi chuyển một màn:
 - Máy trạng thái không giữ `store.lesson()`, `store.get()` trong biến qua nhiều lượt: tài khoản đồng bộ về thì `store.reload()` thay cả bản dữ liệu. Đọc lại mỗi lần dùng (`get L()` ở `man/bai-hoc/may.ts`).
 - Mã cũ không được gỡ, thay phần tử bên trong `#view[data-re]`, `#full[data-re]`; chỉ được sửa chữ và thuộc tính.
 
+## Kho bài: bài học, câu hỏi, đề trong PostgreSQL (25/12/2026)
+
+Anh yêu cầu: bài tập trong khóa và kho đề nằm trong database, admin quản lý, bỏ hết bài viết cứng trong mã nguồn.
+
+| Bảng (`next/bang/002_bai_tap.sql`) | Giữ gì |
+|---|---|
+| `app_courses`, `app_lessons`, `app_lesson_parts` | Khóa và lộ trình, bài học, từng phần của bài |
+| `app_tests`, `app_questions` | Đề luyện, đề thi thử; từng câu, từng trang học (tìm được theo chữ) |
+| `app_content_drafts` | Nháp chung của đội: ai sửa, lúc nào, mỗi mục một dòng |
+| `app_content_log` | Mỗi lần xuất bản đổi mục nào, bản trước và bản sau |
+| `app_content_packs` | Gói đã dựng cho học viên, mỗi khóa một gói, không sửa lại |
+| `app_content_src` | Dấu của bản lấy từ mã nguồn hoặc OLMS lần gần nhất, để biết mục nào đã sửa tay |
+
+- **Mục** (đơn vị sửa, khóa, xuất bản): `khoa:<mã>`, `bai:<khóa>:<mã bài>`, `de:<mã>`, `thi:<mã>`, `tt:...` (thứ tự). Tách và ghép ở `don-vi.ts`, ghép lại phải đúng từng ký tự.
+- **Soạn:** Admin › Nội dung học › Khóa học, Luyện tập, Thi thử như cũ. Sửa xong tự gửi nháp lên máy chủ. Hai người sửa cùng một mục thì app hỏi giữ bản nào, không đè âm thầm. Admin › Kho bài tập: số lượng, tìm câu, các lần sửa, dùng lại bản trước.
+- **Xuất bản:** tích mục muốn đưa lên rồi bấm. Cả lượt nằm trong một giao dịch: gói học viên dựng xong mới đổi bản. Dùng lại một bản cũ thì giá, chữ, cài đặt về bản đó; bài học giữ nguyên trừ khi tích ô "Đưa cả bài học, đề về bản này" (kẻo mất bài đồng nghiệp vừa soạn). Nháp vừa bị người khác sửa thì hỏi lại trước khi xuất bản. Giữ 50 bản gần nhất.
+- **Chữ "Buổi":** database giữ nguyên chữ gốc, `scripts/chu-bai.js` đổi thành "Bài học" lúc dựng gói.
+- Đổi cách tính khung bài, thẻ đề thì sửa `scripts/khung-bai.js` (bản tĩnh và máy chủ dùng chung), rồi xuất bản lại một lần để dựng gói mới.
+
+Lệnh `npm run bai -- ...` (cần `URL_DATABASE`):
+
+| Lệnh | Việc |
+|---|---|
+| `nap` | Đưa bài trong `src/js/data/` vào database. Mục đã sửa trong admin hoặc đang có nháp thì giữ, ghi dấu để trang Kho báo. Vercel tự chạy mỗi lần triển khai bản chính (`--neu-co`), nên lần đầu triển khai là có đủ bài |
+| `so` | Đối chiếu từng ký tự giữa file và database |
+| `lay` | Viết lại file bài từ database, cho công cụ OLMS, bộ kiểm |
+| `xuat`, `khoi-phuc` | Sao lưu ra một file; nạp vào database trống |
+| `go`, `go --that --database=<tên lệnh in ra>` | Kiểm đủ điều kiện, sao lưu ra `../sao-luu-bai-*.json` cạnh repo rồi **bỏ bài khỏi mã nguồn**, kể cả `dist/` (bên trong có bài). Bài nào chưa vào database thì dừng |
+
+**Bỏ bài khỏi mã nguồn, làm theo thứ tự:** (1) bản Next chạy trên mạng, database thật đã đủ bài (`so` khớp); (2) đội ngũ đã chuyển sang bản Next, vì trang GitHub Pages đọc bài từ `dist/`, bỏ là hết cập nhật (giữ bản cuối); (3) đặt ô bí mật `URL_DATABASE` ở GitHub › Settings › Secrets › Actions; (4) `npm run bai -- go` để xem tên database, rồi `go --that --database=<tên>`, cất file sao lưu, commit. Lịch sử git vẫn còn bài cũ: repo đang công khai, muốn giấu hẳn thì chuyển repo sang riêng tư.
+
+Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `scripts/olms/chay.sh`; OLMS có bài mới thì ghi thẳng vào database bằng `nap --sau-lay`.
+
+## Nâng cấp database theo phiên bản
+
+- Mỗi phiên bản là một file `next/bang/NNN_ten_viec.sql`, chạy đúng một lần, theo thứ tự, mỗi file một giao dịch: hỏng giữa chừng thì database ở nguyên phiên bản trước. Bảng `app_migrations` ghi số, tên, dấu của file, giờ chạy, bao lâu.
+- Đổi bảng thì **tạo file mới** (`npm run tao-bang -- --moi ten-viec`), không sửa file đã chạy: lệnh so dấu, lệch thì dừng. Chỉ thêm; bỏ hay đổi tên cột thì làm hai lần triển khai (thêm cột mới và chép sang trước, bỏ cột cũ sau), vì lúc triển khai bản mới và bản cũ cùng chạy vài phút.
+- Vercel tự nâng cấp khi triển khai bản chính. Database mới hơn mã (vừa quay về bản triển khai cũ) thì lệnh dừng và báo.
+- `/api/suc-khoe` trả `phienBan` (database đang ở) và `phienBanCan` (mã cần); thiếu thì `ok: false`.
+- Lùi phiên bản: khôi phục từ bản sao của Neon, không viết lệnh lùi.
+
 ## Biến môi trường
 
 Danh sách và giải thích: `next/.env.example`. Bắt buộc: `URL_DATABASE`, `MENTOR_KEY`, `DATA_KEY`. Giá trị chỉ nhập ở Vercel › Settings › Environment Variables, không gửi qua chat, không đưa vào repo.
@@ -139,7 +192,7 @@ Danh sách và giải thích: `next/.env.example`. Bắt buộc: `URL_DATABASE`,
 
 1. Vercel: tạo project mới từ repo app, Root Directory `next`, giữ bật "Include files outside the root directory", Node 22.
 2. Tạo PostgreSQL (Vercel Storage › Neon, vùng Singapore), nối vào project.
-3. Điền biến môi trường. Lệnh build `vercel-build` tự tạo bảng rồi build.
+3. Điền biến môi trường. Lệnh build `vercel-build` tự tạo bảng, đưa mọi bài học và đề vào database rồi build.
 4. Mở `/api/suc-khoe` thấy `ok`, rồi đi thử tạo tài khoản, đặt đơn, hỏi Mentor, xuất bản **trên bản thử có database riêng** (nhánh Neon, tự chạy `npm run tao-bang` với địa chỉ của nhánh đó; xem lại biến môi trường Preview không trỏ vào database chính). Database chính để trống: lệnh nhập từ Sheet từ chối khi bảng đã có dữ liệu.
 5. Tên miền `app.thetutors.edu.vn` (chưa trỏ thì dùng địa chỉ Vercel cấp để thử).
 
@@ -150,7 +203,7 @@ Danh sách và giải thích: `next/.env.example`. Bắt buộc: `URL_DATABASE`,
 3. `npm run nhap-sheet -- <file>`: đếm lại từng bảng, lệch thì không ghi gì. Xuất Sheet thêm một lần rồi chạy với `--so-sanh`, làm **trước khi trỏ tên miền**: liệt kê dòng thiếu và dòng Sheet sửa sau lần xuất đầu. Giờ sửa chỉ so được ở tài khoản, đơn, đăng ký thi, bài nộp; các phần khác chỉ thấy dòng mới. Có lệch thì tạo database trống khác rồi nhập lại từ file mới nhất. `docMa` ở `/api/suc-khoe` phải là true.
 4. Nhập lại nội dung đã xuất bản nếu có; đặt lại mật khẩu quản trị, khóa Zoom ở biến môi trường (không có trong file).
 5. Trỏ tên miền. `appUrl` trong Quản trị web đổi sang địa chỉ mới; chạy đồng bộ web. Bản GitHub Pages đặt `MENTOR_ROOM.api` sang `<địa chỉ mới>/api/may-chu` để ai mở link cũ vẫn dùng chung dữ liệu.
-6. Sửa theo: Sổ tay, tour admin chỗ "Tải file xuất bản"; `scripts/tester-that.js`; trang gom link; QR; docs/03.
+6. Bỏ bài khỏi mã nguồn (mục Kho bài). Sửa theo: ảnh Sổ tay trang Xuất bản (chữ đã tự đổi ở bản Next: `next/khach/chu-xuat-ban.js`); `scripts/tester-that.js`; trang gom link; QR; docs/03.
 
 Dữ liệu nằm riêng trong từng trình duyệt (học thử, nháp admin, yêu cầu tư vấn) không theo sang tên miền mới. Tài khoản tạo bằng số điện thoại thì theo.
 

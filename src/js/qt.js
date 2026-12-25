@@ -307,6 +307,7 @@
     return hit / T.length;
   }
   const AR_PASS = 0.7;
+  const AR_IM = 'Chưa nghe thấy gì, bấm Thu âm và đọc to hơn nhé.';
   const canSR = () => typeof window !== 'undefined' && !!(window.SpeechRecognition || window.webkitSpeechRecognition);
   function done(q, s) {
     if (!q || !s) return false;
@@ -494,13 +495,13 @@
       return `${!c ? `<div class="bank qt-pool">${pool || '<span class="muted" style="font-size:14px">Đã xếp hết thẻ. Bấm thẻ trong nhóm để đưa ra lại.</span>'}</div>` : ''}<div class="qt-cat" style="--n:${G.length}">${G.map((g, gi) => `<div class="qt-bucket${!c && s.cur != null ? ' ready' : ''}"><button class="qt-bh" ${at('grp', gi)} ${c ? 'disabled' : ''}>${esc(g[0])}${!c && s.cur != null ? ' <small>Đặt vào đây</small>' : ''}</button><div class="qt-bin">${I.map((x, i) => (s.place[i] === gi ? tile(x, i) : '')).join('')}</div></div>`).join('')}</div>`;
     }
     if (q.kind === 'ar') {
-      const sr = canSR(), pct = s.score == null ? null : Math.round(s.score * 100);
+      const sr = canSR(), cho = !!REC && REC.cho === s, pct = s.score == null ? null : Math.round(s.score * 100);
       return `<div class="qt-ar"><div class="say qt-say">“${esc(q.s)}”</div>${(q.checks || []).length ? `<div class="qt-tc"><b>${esc((A.UI_TEXT || {}).arChecks || 'Tự nghe lại theo từng ý')}</b><ul>${q.checks.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
         <div class="rec"><button class="btn btn-sm b-o" ${at('arplay')}>${s.playing ? icon.stop(16) : icon.play(16)} ${s.playing ? 'Dừng' : 'Nghe mẫu'}</button>${A.tts.ok ? A.tts.speedBtn() : ''}
-        <button class="btn btn-sm ${s.rec ? 'b-dark' : 'b-r'}" ${at('ar')} ${c ? 'disabled' : ''}>${icon.mic()} ${s.rec ? 'Dừng thu' : s.said != null || s.self ? 'Thu lại' : 'Thu âm'}</button>
-        <span class="qt-wave${s.rec ? ' on' : ''}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="hint">${s.rec ? 'Đang nghe, đọc to câu trên…' : sr ? 'Bạn bấm Thu âm rồi đọc to câu trên. App sẽ nghe và chấm theo câu chuẩn.' : 'Trình duyệt này chưa nhận được giọng nói. Bạn đọc to rồi bấm “Tôi đã đọc xong” nhé.'}</span></div>
+        <button class="btn btn-sm ${s.rec ? 'b-dark' : 'b-r'}" ${at('ar')} ${c || cho ? 'disabled' : ''}>${icon.mic()} ${cho ? 'Đang chấm…' : s.rec ? 'Dừng thu' : s.said != null || s.self ? 'Thu lại' : 'Thu âm'}</button>
+        <span class="qt-wave${s.rec ? ' on' : ''}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="hint">${s.rec ? 'Đang nghe, đọc to câu trên…' : sr && s.err && !c ? 'Bạn thu lại, hoặc bấm “Tôi đã đọc xong”.' : sr ? 'Bạn bấm Thu âm rồi đọc to câu trên. App sẽ nghe và chấm theo câu chuẩn.' : 'Trình duyệt này chưa nhận được giọng nói. Bạn đọc to rồi bấm “Tôi đã đọc xong” nhé.'}</span></div>
         ${s.said != null ? `<div class="qt-said${c ? (s.score >= AR_PASS ? ' good' : ' bad') : ''}"><b>App nghe được:</b> ${esc(s.said || '(không nghe rõ)')} <span class="pill">${pct}% khớp</span></div>` : ''}
-        ${(!sr || s.err) && !c && s.said == null ? `<button class="ck" ${at('arself')} aria-pressed="${!!s.self}">${s.self ? icon.check(16) : icon.circle(16)} Tôi đã đọc xong</button>` : ''}${s.err ? `<p class="muted" style="font-size:13px">${esc(s.err)}</p>` : ''}${c && q.note ? `<p class="qt-tc"><b>${esc((A.UI_TEXT || {}).arGuide || 'Cách đọc')}:</b> ${esc(q.note)}</p>` : ''}</div>`;
+        ${(!sr || s.err) && !c && s.said == null ? `<button class="ck" ${at('arself')} aria-pressed="${!!s.self}">${s.self ? icon.check(16) : icon.circle(16)} Tôi đã đọc xong</button>` : ''}${s.err && !c ? `<p class="muted" style="font-size:13px">${esc(s.err)}</p>` : ''}${c && q.note ? `<p class="qt-tc"><b>${esc((A.UI_TEXT || {}).arGuide || 'Cách đọc')}:</b> ${esc(q.note)}</p>` : ''}</div>`;
     }
     if (q.kind === 'passage') return passage(q, s, o);
     if (q.kind === 'tvideo') return TV().body(q, s, o);
@@ -648,14 +649,15 @@
       case 'arplay': if (s.playing) { A.tts.stop(); s.playing = false; } else if (A.tts.play(q.audio || q.s, () => { s.playing = false; redraw && redraw(); })) s.playing = true; else A.toast('Trình duyệt này chưa hỗ trợ đọc to.'); break;
       case 'arself': s.self = !s.self; break;
       case 'ar': {
-        if (s.rec) { stopRec(); s.rec = false; break; }
+        if (s.rec) { s.rec = false; const r = REC; if (r) r.cho = s; try { r.stop(); } catch (e) { stopRec(); } /* dừng chứ không bỏ: câu vừa đọc vẫn được chấm */
+          setTimeout(() => { if (REC === r && r) { stopRec(); if (s.said == null) s.err = s.err || AR_IM; redraw && redraw(); } }, 3000); break; } /* máy treo không trả lời: thôi chờ */
         const SR = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition);
         if (!SR) { s.err = 'Trình duyệt này chưa nhận được giọng nói (nên dùng Chrome). Bạn đọc to rồi bấm “Tôi đã đọc xong” nhé.'; break; }
         A.tts.stop(); s.playing = false; stopRec(); s.err = '';
         const r = new SR(); REC = r; r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 3;
-        r.onresult = (e) => { const alts = Array.from(e.results[0] || []).map((x) => x.transcript); let best = alts[0] || '', bs = -1; alts.forEach((t) => { const sc = sayScore(q.ref || q.s, t); if (sc > bs) { bs = sc; best = t; } }); s.said = best; s.score = Math.max(0, bs); };
-        r.onerror = (e) => { s.err = e.error === 'not-allowed' ? 'App chưa được dùng micro. Bạn bấm biểu tượng ổ khóa trên thanh địa chỉ để cho phép rồi thu lại nhé.' : e.error === 'no-speech' ? 'Chưa nghe thấy gì, bấm Thu âm và đọc to hơn nhé.' : 'Không nhận được giọng nói, thử thu lại nhé.'; };
-        r.onend = () => { s.rec = false; if (REC === r) REC = null; redraw && redraw(); };
+        r.onresult = (e) => { if (REC !== r) return; /* lượt thu cũ trả lời muộn: không đụng lượt đang thu */ const alts = Array.from(e.results[0] || []).map((x) => x.transcript); let best = alts[0] || '', bs = -1; alts.forEach((t) => { const sc = sayScore(q.ref || q.s, t); if (sc > bs) { bs = sc; best = t; } }); s.said = best; s.score = Math.max(0, bs); };
+        r.onerror = (e) => { if (REC === r) s.err = e.error === 'not-allowed' ? 'App chưa được dùng micro. Bạn bấm biểu tượng ổ khóa trên thanh địa chỉ để cho phép rồi thu lại nhé.' : e.error === 'no-speech' ? AR_IM : 'Không nhận được giọng nói, thử thu lại nhé.'; };
+        r.onend = () => { if (REC && REC !== r) return; s.rec = false; if (REC === r) { REC = null; if (s.said == null && !s.err) s.err = AR_IM; } /* máy im lặng kết thúc, không báo lỗi: vẫn mở nút Tôi đã đọc xong, kẻo kẹt ở câu này */ redraw && redraw(); };
         try { r.start(); s.rec = true; } catch (e) { s.err = 'Không mở được micro.'; }
         break;
       }

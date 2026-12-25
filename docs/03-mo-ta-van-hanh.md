@@ -30,7 +30,7 @@ src/css/app.css       Toàn bộ giao diện app
 src/js/               Lõi: util, routes, store, content, examclock, timing, buddy, bubble, report, account, streak, update, rl (bài Đọc / Nghe dùng chung)...
 src/js/data/          Nội dung: courses, roadmap, vstep, practice*, extra, mock1-5, vtopics, wordpics, examreg
 src/js/views/         Các trang: pages, lesson, practice, qbank, mock, mock-a2, mistakes, wbook, notes, plan, tools, modules*, examreg (màn viết bằng React: next/man/)
-src/admin/            admin.js, studio.js (trình soạn), toeic.js (soạn video tương tác), qt-them.js (soạn 8 dạng câu thêm theo OLMS), guard.js, flag.js, flag-standalone.js, css
+src/admin/            admin.js, studio.js (trình soạn), toeic.js (soạn video tương tác), qt-them.js (soạn 8 dạng câu thêm theo OLMS), kho.js (Kho bài tập, chỉ bản Next.js), guard.js, flag.js, flag-standalone.js, css
 scripts/              build.sh, các script kiểm thử Playwright, guidebook/ (dựng Sổ tay hướng dẫn bằng ảnh)
 huong-dan/            Sổ tay hướng dẫn bằng ảnh (SINH RA bởi scripts/guidebook/build.js)
 docs/                 Tài liệu bàn giao này
@@ -141,6 +141,7 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | `order-test.js` | Đơn chuyển khoản QR: luật máy chủ (`order.gs`: tạo, tra bằng khóa bí mật, xác nhận, hủy, chặn quá 20 đơn chờ), rồi trình duyệt: QR thật, admin bấm Đã nhận tiền, app tự mở lộ trình |
 | `url-test.js` | Mọi link mới mở đúng trang, link cũ chuyển sang link mới, tiêu đề tab, nút quay lại, URL theo phần học, URL trang quản trị |
 | `cover-test.js` | Bìa thẻ khóa, ảnh bìa từ admin, link ảnh hỏng không vỡ. **Đang không chạy được** (23/12/2026): bài kiểm chờ thẻ khóa ở trang Khóa học của khách, trang đó giờ là màn tư vấn. Cần viết lại, chưa nằm trong bộ kiểm chính |
+| `muc-tieu-test.js` | Mục tiêu ở Hồ sơ, Lộ trình đi theo form chọn lộ trình. **3 mục đang sai** (25/12/2026): bài kiểm chờ bấm mục tiêu là áp dụng ngay, từ 23/12 form chỉ áp dụng khi làm xong. Cần viết lại, chưa nằm trong bộ kiểm chính |
 | `cover-levels-test.js` | Cờ + logo nằm trọn trong bìa ở mọi trình độ và độ rộng. **Đang không chạy được**, cùng lý do |
 | `rl-test.js` | Bài Đọc / Nghe: bấm câu sáng đúng đoạn, nút Đoạn / Cả bài, đánh dấu hiện trên thanh số câu, nhảy câu, có bộ đếm và đang thi thử thì không gợi ý, màn kết quả có bé nhận xét + lọc câu sai, tab Bài đọc / Câu hỏi trên điện thoại |
 | `filter-jump-test.js` | Bấm nút lọc ở Luyện tập, Thi thử, Khóa học, trang khóa (máy tính, máy tính bảng, điện thoại): trang không giật, rồi trượt cụm nút lọc lên sát dưới thanh trên cùng; hàng nút kéo ngang không bật về đầu |

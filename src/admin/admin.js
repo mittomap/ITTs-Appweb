@@ -7,7 +7,16 @@
 (function (A) {
   const esc = A.esc;
   const clone = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
-  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  /* Bằng nhau khi hai bản JSON giống hệt nhau (cả thứ tự khóa). So từng ô và dừng ở chỗ khác đầu tiên, không ghép ra hai chuỗi: gõ một chữ là so cả kho bài hơn 10.000 câu nên phải nhẹ */
+  const same = (a, b) => {
+    if (a === b) return true;
+    if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || a.toJSON || b.toJSON) return JSON.stringify(a) === JSON.stringify(b);
+    if (Array.isArray(a) !== Array.isArray(b)) return false;
+    if (Array.isArray(a)) { if (a.length !== b.length) return false; for (let i = 0; i < a.length; i++) if (!same(a[i] === undefined ? null : a[i], b[i] === undefined ? null : b[i])) return false; return true; }
+    let x = Object.keys(a), y = Object.keys(b); if (x.length !== y.length) { x = x.filter((k) => a[k] !== undefined); y = y.filter((k) => b[k] !== undefined); if (x.length !== y.length) return false; }
+    for (let i = 0; i < x.length; i++) if (x[i] !== y[i] || !same(a[x[i]], b[x[i]])) return x.some((k) => a[k] === undefined) || y.some((k) => b[k] === undefined) ? JSON.stringify(a) === JSON.stringify(b) : false;
+    return true;
+  };
   const DK = 'itts-admin-draft', LK = 'itts-admin-log', PK = 'itts-admin-preview';
   const KEYS = A.CONTENT_KEYS, DEF = A.CONTENT_DEFAULTS;
   /* Bản đã xuất bản: file content-data.js trên website, cộng mốc “đã xuất bản” ghi trên máy này */
@@ -46,7 +55,7 @@
     cur._mv = mv;
     const ghi = () => localStorage.setItem(DK, JSON.stringify(A.draftPack(cur)));
     try { try { ghi(); } catch (e) { localStorage.removeItem('itts-admin-snap'); ghi(); } /* đầy bộ nhớ: bỏ các bản chụp cũ, ưu tiên bản nháp */ } catch (e) { A.toast('Chưa lưu được vì bộ nhớ trình duyệt đã đầy. Bạn thay ảnh tải lên bằng link ảnh, hoặc xuất bản rồi thử lại.', { type: 'err', sticky: true, key: 'draft-full' }); return false; }
-    Object.keys(next).forEach((k) => { W[k] = clone(next[k]); }); const old = DRAFT; DRAFT = cur;
+    Object.keys(next).forEach((k) => { W[k] = clone(next[k]); }); const old = DRAFT; DRAFT = cur; if (window.ITTS_KHO) window.ITTS_KHO.doi(); /* bản Next.js: gửi mục vừa sửa lên máy chủ */
     clean.forEach((k) => { if (!same(old[k], cur[k])) W[k] = clone(saved(k)); });
     return true;
   }
@@ -135,6 +144,7 @@
       { id: 'courses', name: 'Khóa học', ic: 'course', desc: 'Mỗi khóa có một trang riêng, gồm bài học, trang giới thiệu, đề và thông tin khóa.' },
       { id: 'soan-lt', name: 'Luyện tập', ic: 'test', href: '#/soan/luyen-tap' },
       { id: 'soan-tt', name: 'Thi thử', ic: 'test', href: '#/soan/thi-thu' },
+      { id: 'kho', name: 'Kho bài tập', ic: 'inbox', hidden: !window.ITTS_KHO }, /* bản Next.js: bài nằm trong PostgreSQL (kho.js) */
       { id: 'modhub', name: 'Module', ic: 'module', desc: 'Mỗi module có một trang riêng, gồm nội dung, thông tin, giá và số bài dùng thử.' },
       { id: 'QTYPES', name: 'Dạng câu hỏi', ic: 'test', desc: 'Tên từng dạng câu và mẹo hiện cạnh lời giải thích. App cũng dùng các tên này để thống kê điểm yếu của học viên.', cols: ['name', 'skill', 'tip'], one: 'dạng câu' },
       /* Các trang con (ẩn khỏi menu): mở từ trang Khóa học, trang Module hoặc trình soạn. Giữ để link cũ và tìm kiếm vẫn chạy. */,
@@ -415,7 +425,7 @@
      #/<nhóm>/<khóa>/<đường dẫn>  mục gồm nhiều khóa dữ liệu (vd. #/thong-tin-ky-thi/vstep-format)
      #/ho-so-thi/<mã>             một hồ sơ đăng ký thi
      Link cũ #/s/... và #/e/... tự chuyển sang link mới. Bên trong vẫn dùng dạng 's/<id>' và 'e/<KHÓA>/...' (biến route). */
-  const SLUG = { assist: 'thu-vien-tro-ly', assistq: 'tro-ly-chua-tra-loi', ASSIST: 'tro-ly-chu', baitap: 'bai-nop', HOMEWORK: 'bai-nop-chu', orders: 'don-chuyen-khoan', moban: 'mo-ban', AFI: 'tai-tro', mteam: 'mentor-phan-ca', mhome: 'trang-chinh', mstud: 'hoc-vien-da-gap', missue: 'bao-su-co', UI_EDITS: 'chu-anh-tren-app', dash: 'tong-quan', reports: 'phan-anh', courses: 'khoa-hoc', COURSES: 'thong-tin-khoa', modhub: 'module', mtiss: 'su-co-mentor', COURSE_INFO: 'gioi-thieu-khoa', SYLLABUS: 'lo-trinh-buoi', VSTEP_SESSIONS: 'noi-dung-buoi', examinfo: 'thong-tin-ky-thi',
+  const SLUG = { kho: 'kho-bai-tap', assist: 'thu-vien-tro-ly', assistq: 'tro-ly-chua-tra-loi', ASSIST: 'tro-ly-chu', baitap: 'bai-nop', HOMEWORK: 'bai-nop-chu', orders: 'don-chuyen-khoan', moban: 'mo-ban', AFI: 'tai-tro', mteam: 'mentor-phan-ca', mhome: 'trang-chinh', mstud: 'hoc-vien-da-gap', missue: 'bao-su-co', UI_EDITS: 'chu-anh-tren-app', dash: 'tong-quan', reports: 'phan-anh', courses: 'khoa-hoc', COURSES: 'thong-tin-khoa', modhub: 'module', mtiss: 'su-co-mentor', COURSE_INFO: 'gioi-thieu-khoa', SYLLABUS: 'lo-trinh-buoi', VSTEP_SESSIONS: 'noi-dung-buoi', examinfo: 'thong-tin-ky-thi',
     PRACTICE: 'de-luyen-tap', MOCKS: 'de-thi-thu', QTYPES: 'dang-cau-hoi', VTOPICS: 'bo-tu-vung', VOCAB_TOPICS: 'tu-theo-chu-de', flash: 'hinh-flashcard',
     GOAL: 'chon-lo-trinh', MODULES: 'thong-tin-module', MENTOR_TOUR: 'tour-mentor', PIC_SETS: 'nhin-tranh', SHADOW: 'shadowing', PHRASES: 'cau-mau', COPY_EXTRA: 'bai-chep', APP_PLANS: 'goi-app', PROMOS: 'ma-gioi-thieu', UPSELL: 'uu-dai-khoa-them', EARLY: 'early-bird', CAMPS: 'chien-dich', TUTOR: 'hoc-1-1', CONSULT: 'tu-van-truoc', consults: 'yeu-cau-tu-van', mentor: 'mentor', mentorq: 'hang-cho-mentor', mqhost: 'dieu-hanh-mentor', MENTOR_ROOM: 'khung-gio-mentor', pricing: 'gia-uu-dai',
     CONTACT: 'thong-tin-trung-tam', RULES: 'quy-tac-hoc', DISPLAY: 'co-hien-thi', PAYMENT: 'thanh-toan', LESSON_RANKS: 'danh-hieu', COURSE_TITLES: 'danh-hieu-suu-tam', demo: 'tai-khoan-mau', uitext: 'chu-giao-dien',
@@ -686,16 +696,18 @@
     if (!r._s) { const L = A.reports(), x = L.find((y) => y.id === id); x.status = st; A.saveReports(L); say(); navRedraw(); return Promise.resolve(true); }
     return rpSend('rpset', { id, st, by: localStorage.getItem('itts-adm-ten') || '' }).then((z) => { if (!z.ok && st === 'pub' && z.error === 'data') return rpSet(id, 'fixed'); /* máy chủ bản cũ chưa có trạng thái này */ if (!z.ok) { A.toast('Chưa lưu được trạng thái lên máy chủ. Bạn thử lại nhé.', { type: 'warn' }); return false; } const x = RP.list.find((y) => y.id === id); if (x) Object.assign(x, z.r); say(); navRedraw(); return true; });
   }
+  /* Vừa xuất bản: phản ánh đã sửa, chờ xuất bản thành Đã sửa */
+  const rpXong = () => rpAll().filter((x) => x.status === 'pub').reduce((q, x) => q.then(() => rpSet(x.id, 'fixed')), Promise.resolve());
   /* Phản ánh đang sửa: ghim lời học viên ở đầu trình soạn, sửa xong bấm Đã sửa ngay tại đó. Nhớ theo tab; chỉ hiện khi còn ở đúng buổi, đề đó */
   const PIN = 'itts-rp-pin', pinAt = (h) => String(h || '').split('/').slice(0, 4).join('/');
   A.rpPin = () => { let p = null; try { p = JSON.parse(sessionStorage.getItem(PIN) || 'null'); } catch (e) { p = null; } if (!p || EMBED || pinAt(A.loc.hash) !== p.at) return ''; const r = rpAll().find((x) => x.id === p.id) || p.r; if (!r) return '';
     return `<section class="qtr-pin" role="note" aria-label="Phản ánh đang sửa"><span class="qtr-pin-i" aria-hidden="true">${A.icon.info(18)}</span><div><b>${esc(r.name || 'Học viên')} phản ánh: ${esc(r.reason)}</b><p>${esc(r.where)}${r.q ? ' · Câu ' + esc(r.q) : ''}</p>${r.text ? `<p class="qtr-pin-t" title="${esc(r.text)}">“${esc(r.text)}”</p>` : '<p class="qtr-mute">Học viên không ghi thêm mô tả.</p>'}</div><div class="qtr-ra">${/^(fixed|pub)$/.test(r.status) ? `<span class="tag er-t-${r.status === 'pub' ? 'amb' : 'grn'}">${RST.find((x) => x[0] === r.status)[1]}</span>` : `<button type="button" class="qtr-btn pri sm" data-rpfix="${esc(r.id)}">Đã sửa</button>`}<a class="qtr-btn ghost sm" href="${secHref('reports')}">Về danh sách</a><button type="button" class="qtr-btn ghost sm" data-rpunpin>Ẩn</button></div></section>`; };
   document.addEventListener('click', (e) => { const t = e.target.closest && e.target.closest('[data-rpgo],[data-rpfix],[data-rpunpin]'); if (!t) return;
-    if (t.dataset.rpgo) { rpMk = ''; if (!e.ctrlKey && !e.metaKey && !e.button) { /* trình soạn mở mất một hai giây: báo ngay ở nút rồi mới chuyển trang */ e.preventDefault(); e.stopPropagation(); const go = t.getAttribute('href'); if (t.dataset.di) return; t.dataset.di = '1'; t._busySpin = true; A.busyMark(t, true); setTimeout(() => { A.loc.hash = go; }, 60); } sessionStorage.setItem(PIN, JSON.stringify({ id: t.dataset.rpgo, at: pinAt(t.getAttribute('href')), r: rpAll().find((x) => x.id === t.dataset.rpgo) })); return; }
-    if ('rpunpin' in t.dataset) { sessionStorage.removeItem(PIN); if (document.body.classList.contains('st-on')) t.closest('.qtr-pin').remove(); else rerender(); return; }
+    if (t.dataset.rpgo) { rpMk = ''; if (!e.ctrlKey && !e.metaKey && !e.button) { /* trình soạn mở mất một hai giây: báo ngay ở nút rồi mới chuyển trang */ e.preventDefault(); e.stopPropagation(); const go = t.getAttribute('href'); if (t.dataset.dang) return; t.dataset.dang = '1'; t._busySpin = true; A.busyMark(t, true); setTimeout(() => { A.loc.hash = go; }, 60); } sessionStorage.setItem(PIN, JSON.stringify({ id: t.dataset.rpgo, at: pinAt(t.getAttribute('href')), r: rpAll().find((x) => x.id === t.dataset.rpgo) })); return; }
+    if ('rpunpin' in t.dataset) { sessionStorage.removeItem(PIN); if (document.body.classList.contains('st-on')) dispatchEvent(new Event('st:ghim')); else rerender(); return; }
     const r1 = rpAll().find((x) => x.id === t.dataset.rpfix) || {}; if (r1.key && !draftKeys().includes(r1.key) && t.dataset.chac !== '1') { A.dialog({ title: 'Bạn chưa sửa gì ở nội dung này', html: '<p class="muted">Ghi là đã sửa thì phản ánh rời khỏi danh sách cần làm.</p>', ok: 'Để tôi sửa', cancel: 'Đã sửa từ trước', cancelV: 'co', cls: 'dlg-sm' }).then((v) => { if (v === 'co' && t.isConnected) { t.dataset.chac = '1'; t.click(); } }); return; }
     const cho = r1.key ? draftKeys().includes(r1.key) : draftKeys().length > 0; /* còn nằm trong bản nháp: học viên chưa thấy */
-    A.busyBtn(rpSet(t.dataset.rpfix, cho ? 'pub' : 'fixed').then((ok) => { if (!ok) return; const box = document.querySelector('.qtr-pin'); if (box && !document.body.classList.contains('st-on')) rerender(); else if (box) { box.outerHTML = A.rpPin(); } A.toast(cho ? `Đã ghi. Học viên thấy bản sửa sau khi ${techWho() || 'người phụ trách kỹ thuật'} đưa file xuất bản lên app.` : 'Đã ghi là đã sửa.', 'ok'); }), t); }, true);
+    A.busyBtn(rpSet(t.dataset.rpfix, cho ? 'pub' : 'fixed').then((ok) => { if (!ok) return; if (document.body.classList.contains('st-on')) dispatchEvent(new Event('st:ghim')); else if (document.querySelector('.qtr-pin')) rerender(); A.toast(cho ? `Đã ghi. Học viên thấy bản sửa sau khi ${techWho() || 'người phụ trách kỹ thuật'} đưa file xuất bản lên app.` : 'Đã ghi là đã sửa.', 'ok'); }), t); }, true);
   /* Câu nhỏ học viên báo (r.q): tô nền và cuộn tới đúng câu một lần khi mở trình soạn */
   let rpMk = '';
   A.rpMark = (main) => { let p = null; try { p = JSON.parse(sessionStorage.getItem(PIN) || 'null'); } catch (e) { p = null; } if (!p || !main.querySelector('.qtr-pin')) return; const r = rpAll().find((x) => x.id === p.id) || p.r || {}, el = +r.q > 0 && main.querySelectorAll('.st-child')[+r.q - 1]; if (!el || (r.ed && A.loc.hash !== rpEdit(r))) return;
@@ -1079,7 +1091,7 @@
   };
   function render() {
     if (A.applyUiZoom) A.applyUiZoom(); /* cỡ hiển thị trên máy tính, như app (Cài đặt › Cỡ hiển thị) */
-    if (/^#\/soan(\/|$)/.test(A.loc.hash) && A.studio) { A.qtrGo(); A.studio.render(root); return 0; }
+    if (/^#\/soan(\/|$)/.test(A.loc.hash) && A.studio) { A.studio.render(root); return 0; }
     document.body.classList.remove('st-on');
     const M = A.qtrMan, h = toInternal(A.loc.hash);
     /* Cổng Mentor: chỉ 5 trang; chưa đăng nhập thì hiện màn đăng nhập */
@@ -1309,7 +1321,7 @@
     localStorage.setItem(A.mq.BYK, v.slice(0, 60));
     try { if (window.Notification && Notification.permission === 'default') Notification.requestPermission(); } catch (e) { /* bỏ qua */ }
     mqUnlock(); /* mở khóa âm thanh, giọng đọc bằng lần bấm này và kiểm có kêu thật không */
-    if (b) b.disabled = true; b.dataset.tat = '1';
+    if (b) { b.disabled = true; b.dataset.tat = '1'; } /* từ Tổng quan của Mentor thì không có nút */
     A.mq.setLive('auto', true).then((res) => {
       if (!res.ok) { A.toast(/đều đã có Mentor/.test(res.error || '') ? A.mq.tx('mpFullShort') : res.error || 'Chưa gửi được lên máy chủ, thử lại', { type: /đều đã có Mentor/.test(res.error || '') ? 'warn' : 'err', long: true }); return rerender(); }
       mqShiftMark(null); /* vào trực được rồi: bỏ dòng báo ca trước tự kết thúc */
@@ -1456,7 +1468,7 @@
     isDraft: (k) => draftKeys().includes(k),
     appUrl: APP_URL,
     /* trang vẽ ở file riêng (orders.js, homework.js, assist.js...) */
-    navRedraw, secHref, pwBox, dtx, searchOff, keyIn: (er) => { teamLoad(true); XB.list = null; XB.err = ''; rpLoad(true); if (A.erAdmin && er !== true) A.erAdmin.reset(); }, demoTok: () => (teamSrc === 'srv' ? TEAMDEMO.tok : null), /* mã dùng thử của Cổng Mentor trên máy chủ; null: chưa đọc được */ get keyHint() { return keyWhy() + ' ' + keyAsk(); }, techWho: () => techWho(), busy: qtrBusy, route: () => route
+    navRedraw, secHref, pwBox, dtx, searchOff, keyIn: (er) => { if (window.ITTS_KHO && window.ITTS_KHO.st === 'khoa') return location.reload(); /* mở lại để lấy nháp chung trên máy chủ */ teamLoad(true); XB.list = null; XB.err = ''; rpLoad(true); if (A.erAdmin && er !== true) A.erAdmin.reset(); }, demoTok: () => (teamSrc === 'srv' ? TEAMDEMO.tok : null), /* mã dùng thử của Cổng Mentor trên máy chủ; null: chưa đọc được */ get keyHint() { return keyWhy() + ' ' + keyAsk(); }, techWho: () => techWho(), busy: qtrBusy, route: () => route
   };
   /* Mục đang mở không còn (vừa hoàn tác hoặc xóa) thì lùi về mục cha gần nhất */
   const goExisting = () => { const h = toInternal(A.loc.hash); if (h.startsWith('e/')) { const parts = h.slice(2).split('/'), key = parts[0]; let path = dec(parts.slice(1)); while (path.length && get(key, path) === undefined) path = path.slice(0, -1); const to = enc(key, path); if (to !== A.loc.hash) { A.loc.hash = to; return; } } rerender(); };
@@ -1665,17 +1677,19 @@
     if (a === 'reset') { A.dialog({ title: 'Đưa về nội dung gốc?', html: `<p class="muted">${esc(KEY_NAME[b.dataset.k])} sẽ quay về nội dung gốc trong code. Bạn vẫn cần bấm Lưu thay đổi.</p>`, ok: 'Đưa về gốc', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { W[b.dataset.k] = clone(DEF[b.dataset.k]); rerender(); } }); return; }
     if (a === 'xbtai') { XB.list = null; XB.err = ''; rerender(); return; }
     if (a === 'xuatban' && A.studio && A.studio.errors().length && !b.dataset.force) { A.studio.blockPublish(b); return; }
+    if (a === 'xuatban' && A.khoXuat) { A.khoXuat(b); return; }
     if (a === 'xuatban') { const dr = draftKeys(), ten = dr.map(drName).join(', '); A.dialog({ title: 'Xuất bản cho học viên?', html: `<p class="muted">${esc(ten)}. Mọi học viên sẽ thấy nội dung này. Cần quay lại thì chọn bản cũ ở danh sách bên dưới.</p>`, ok: 'Xuất bản', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return;
       const m = merged(); A.busyBtn(xbGoi('xuat', { data: JSON.stringify(A.draftPack(m)), goc: window.ITTS_CONTENT_ID || 0, by: localStorage.getItem('itts-adm-ten') || '', note: ten.slice(0, 200) }).then((r) => {
         if (!r.ok) { if (r.error === 'key') { XB.err = 'key'; XB.list = []; rerender(); return; } A.toast(xbLoi(r.error), { type: 'warn', long: true }); return; }
-        window.ITTS_CONTENT_ID = r.id; Object.assign(PUB, m); localStorage.removeItem('itts-admin-pub'); DRAFT = {}; localStorage.setItem(DK, '{}'); log('Xuất bản cho học viên: ' + ten); rpAll().filter((x) => x.status === 'pub').reduce((q, x) => q.then(() => rpSet(x.id, 'fixed')), Promise.resolve());
+        window.ITTS_CONTENT_ID = r.id; Object.assign(PUB, m); localStorage.removeItem('itts-admin-pub'); DRAFT = {}; localStorage.setItem(DK, '{}'); log('Xuất bản cho học viên: ' + ten); rpXong();
         A.toast('Đã xuất bản. Khoảng một phút nữa học viên mở app là thấy.', { type: 'ok', long: true }); XB.list = null; rerender(); }), b); }); return; }
-    if (a === 'xblai') { const x = XB.list.find((y) => String(y.id) === b.dataset.id); A.dialog({ title: 'Dùng lại bản ' + xbLuc(x.at) + '?', html: `<p class="muted">Toàn bộ nội dung app trở về lúc đó, kể cả những mục khác được sửa sau đó. Bản đang dùng vẫn nằm trong danh sách.</p>${draftKeys().length ? `<p class="muted">Bạn còn ${draftKeys().length} mục nháp chưa xuất bản, nháp vẫn giữ nguyên.</p>` : ''}`, ok: 'Dùng lại', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) A.busyBtn(xbGoi('lai', { id: String(x.id), by: localStorage.getItem('itts-adm-ten') || '' }).then((r) => { if (!r.ok) { A.toast(xbLoi(r.error), { type: 'warn' }); return; } localStorage.removeItem('itts-admin-pub'); log('Dùng lại bản xuất bản cũ'); location.reload(); }), b); }); return; }
+    if (a === 'xblai') { const x = XB.list.find((y) => String(y.id) === b.dataset.id); if (A.khoLai) { A.khoLai(x, b); return; } A.dialog({ title: 'Dùng lại bản ' + xbLuc(x.at) + '?', html: `<p class="muted">Toàn bộ nội dung app trở về lúc đó, kể cả những mục khác được sửa sau đó. Bản đang dùng vẫn nằm trong danh sách.</p>${draftKeys().length ? `<p class="muted">Bạn còn ${draftKeys().length} mục nháp chưa xuất bản, nháp vẫn giữ nguyên.</p>` : ''}`, ok: 'Dùng lại', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) A.busyBtn(xbGoi('lai', { id: String(x.id), by: localStorage.getItem('itts-adm-ten') || '' }).then((r) => { if (!r.ok) { A.toast(xbLoi(r.error), { type: 'warn' }); return; } localStorage.removeItem('itts-admin-pub'); log('Dùng lại bản xuất bản cũ'); location.reload(); }), b); }); return; }
     if (a === 'dlpub' && A.studio && A.studio.errors().length && !b.dataset.force) { A.studio.blockPublish(b); return; }
     if (a === 'dlpub') { const m = merged(); dl('content-data.js', '/* Nội dung đã xuất bản từ trang quản trị The Tutors · ' + new Date().toLocaleString('vi-VN') + ' */\nwindow.ITTS_CONTENT = ' + JSON.stringify(m) + ';\n', 'text/javascript'); log('Tải file xuất bản (cả ' + nKeys(m) + ' mục khác bản gốc)'); A.toast('Đã tải file content-data.js về máy. Học viên chưa thấy cho tới khi file được đưa lên app.', { type: 'info', long: true }); return; }
-    if (a === 'markpub') { A.dialog({ title: 'Đánh dấu đã xuất bản?', html: '<p class="muted">Chỉ bấm khi file nội dung đã được đưa lên app. Nút này không tự gửi nội dung cho học viên, chỉ tắt lời nhắc bản nháp trên máy này.</p>', ok: 'File đã lên app', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; Object.assign(PUB, merged()); localStorage.setItem('itts-admin-pub', JSON.stringify(A.draftPack(PUB))); DRAFT = {}; localStorage.setItem(DK, '{}'); log('Đánh dấu đã xuất bản'); rpAll().filter((r) => r.status === 'pub').reduce((p, r) => p.then(() => rpSet(r.id, 'fixed')), Promise.resolve()); /* bản sửa đã tới học viên */ A.toast('Đã ghi nhận. Khoảng 10 phút sau khi app được đăng lại, học viên mở app là thấy.', { type: 'ok', long: true }); rerender(); }); return; }
+    if (a === 'markpub') { A.dialog({ title: 'Đánh dấu đã xuất bản?', html: '<p class="muted">Chỉ bấm khi file nội dung đã được đưa lên app. Nút này không tự gửi nội dung cho học viên, chỉ tắt lời nhắc bản nháp trên máy này.</p>', ok: 'File đã lên app', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; Object.assign(PUB, merged()); localStorage.setItem('itts-admin-pub', JSON.stringify(A.draftPack(PUB))); DRAFT = {}; localStorage.setItem(DK, '{}'); log('Đánh dấu đã xuất bản'); rpXong(); /* bản sửa đã tới học viên */ A.toast('Đã ghi nhận. Khoảng 10 phút sau khi app được đăng lại, học viên mở app là thấy.', { type: 'ok', long: true }); rerender(); }); return; }
     if (a === 'backup') { dl('the-tutors-noi-dung-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ app: 'the-tutors', at: new Date().toISOString(), content: merged() }, null, 1), 'application/json'); return; }
     if (a === 'backto') { backTo(+b.dataset.at); return; }
+    if (a === 'dropdraft' && A.khoBo) { A.khoBo(); return; }
     if (a === 'dropdraft') { A.dialog({ title: 'Bỏ toàn bộ bản nháp?', html: '<p class="muted">Mọi thay đổi chưa xuất bản sẽ mất. Không hoàn tác được.</p>', ok: 'Bỏ bản nháp', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; DRAFT = {}; localStorage.setItem(DK, '{}'); KEYS.forEach((k) => { W[k] = clone(saved(k)); }); log('Bỏ toàn bộ bản nháp'); rerender(); }); return; }
     const c = ctx(b); if (!c) return;
     const [key, path] = c, arr = get(key, path);
@@ -1771,7 +1785,7 @@
     mqFiles, mqGoneWarn, mqHush, mqLS, mqLive, mqMsg, mqN, mqNm, mqPlay, mqSS, mqShiftSeen, mqSigNow, mqStars, mqTHint0, mqTestLabel, mqTime,
     mqTypeAvail, mqWeakest, mqZAttach, mqZOpen, mqZkSync, mtTokErr, navKeys, navOn, navOpenG, ngay, norm, paceSample, pat, portalUrl, readJSON, render,
     rerender, rpAll, rpApi, rpCourse, rpEdit, rpKey, rpLoad, same, secHref, secOfKey, shown, snaps, splitLabel, studioHash, summary, teamLive, teamLoad,
-    techWho, titleOf, tupleLabels, vnDay, xbLoi, xbLuc, xbTai,
+    techWho, titleOf, tupleLabels, vnDay, rpXong, xbLoi, xbLuc, xbTai,
     get ADMERR() { return ADMERR; }, get DRAFT() { return DRAFT; }, get ME() { return ME; }, get MEERR() { return MEERR; },
     get MEISS() { return MEISS; }, get TEAM() { return TEAM; }, get TEAMDEMO() { return TEAMDEMO; }, get TEAMISS() { return TEAMISS; },
     get csFilter() { return csFilter; }, get dauThe() { return dauThe; }, get filt() { return filt; }, get mpBusy() { return mpBusy; },

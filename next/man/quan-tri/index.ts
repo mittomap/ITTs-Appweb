@@ -6,12 +6,15 @@ import { mentorTeam } from './mentor-admin';
 import { mpHome, mpIssue, mpLogin, mpStud } from './mentor-cong';
 import { mentorQ } from './mentor-phong';
 import { A } from './nen';
-import { goVe, ve } from './goc';
+import { gan, ve } from './goc';
+import { kho } from './kho';
 import * as trang from './trang';
 import { page as baiNop } from './bai-nop';
 import { page as dangKyThi } from './dang-ky-thi';
 import { page as don } from './don-chuyen-khoan';
 import { page as moBan } from './mo-ban';
+import { soan, soanBang, soanChuyen, soanDan, soanHop, soanLoi, soanNhap } from './soan';
+import { soanDanDoan, soanLayMoc, soanVideo } from './soan-video';
 import { page as troLy, pageQ as troLyHoi } from './tro-ly';
 
 A.qtrMan = {
@@ -29,10 +32,21 @@ A.qtrMan = {
   mentorQ,
   baiNop,
   dangKyThi,
+  kho,
   don,
   moBan,
   troLy,
   troLyHoi,
+  soan,
+  soanBang,
+  soanChuyen,
+  soanDan,
+  soanDanDoan,
+  soanHop,
+  soanLayMoc,
+  soanLoi,
+  soanNhap,
+  soanVideo,
 };
 A.qtrVe = ve;
-A.qtrGo = goVe;
+A.qtrGan = gan;
