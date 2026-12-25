@@ -152,7 +152,7 @@ Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không 
 - **Video thật** phủ kín khung; màn chờ nằm dưới.
 - Code:
   - Mentor: `zBe` và `.mqh-zcall` (admin.js, admin.css).
-  - Học viên: `.mq-zoom`, `.mq-z-stage`, `.mq-zheld`, `.mq-zring` (app.css, views/mentor.js).
+  - Học viên: `.mq-zoom`, `.mq-z-stage`, `.mq-zheld`, `.mq-zring` (app.css, next/man/hoi-mentor/TrongPhong.tsx).
 
 ## 13. Nút nổi và thanh trên cùng: không đè việc cần làm
 Lỗi gốc 16/12/2026: Bé Cam nổi đè đáp án, nút Nộp bài, nút Đã hoàn thành bài học; bánh răng Quản trị đè nút quay lại trên điện thoại. Cùng một gốc: thứ cố định trên màn hình chiếm chỗ mà trang không chừa ra.

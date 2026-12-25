@@ -26,7 +26,7 @@ Stack đã chốt: **TypeScript, Next.js, Supabase, Vercel**.
 
 | Phần | File | Ghi chú |
 |---|---|---|
-| Trang học viên `#/hoi-mentor` | `src/js/views/mentor.js` | Giờ trực, các phòng, ô ghi câu hỏi (kỹ năng, câu hỏi, đính kèm, chép câu đã ghi khi học), vị trí trong hàng + giờ dự kiến, đến lượt (đếm ngược), phòng Zoom mô phỏng (đồng hồ lượt, mic, camera, rời phòng), tin nhắn hỏi Mentor + câu trả lời, lịch sử lượt |
+| Trang học viên `#/hoi-mentor` | `next/man/hoi-mentor/` | Giờ trực, các phòng, ô ghi câu hỏi (kỹ năng, câu hỏi, đính kèm, chép câu đã ghi khi học), vị trí trong hàng + giờ dự kiến, đến lượt (đếm ngược), phòng Zoom mô phỏng (đồng hồ lượt, mic, camera, rời phòng), tin nhắn hỏi Mentor + câu trả lời, lịch sử lượt |
 | Luật hàng chờ, dữ liệu | `src/js/mentorq.js` (`A.mq`) | Dùng chung cho app và admin. Lưu ở `localStorage['itts-mentor-q']` |
 | Hỏi Mentor câu này (trong bài học, Sổ câu sai, Tự đánh giá) | `A.mentorAsk` (`views/mentor.js`), nút `A.askBtn` (`report.js`) | Kèm ngữ cảnh `ctx` (`where`, `q`, `mine`, `right`), gửi chữ hoặc xếp hàng Zoom; chưa có gói: mời mua + `freeAsks` câu hỏi thử |
 | Sửa, bổ sung, rút lại, hỏi thêm | `A.mq.editAsk`, `addTo`, `withdraw`, `followUp`, `threadHTML` | Chỉ khi câu còn Chờ trả lời (Hỏi thêm khi đã trả lời); câu trả lời đi vào phần mới nhất (`A.mq.cur`) |
@@ -67,7 +67,7 @@ Trạng thái một lượt (`entry.status`): `wait` (đang chờ) › `call` (�
 - Tạo một ứng dụng Meeting SDK (Zoom Marketplace, loại General app) **trong cùng tài khoản Zoom của trung tâm**. Theo quy định Zoom áp từ 2/3/2026, SDK vào cuộc họp **của chính tài khoản chủ ứng dụng** chỉ cần chữ ký JWT; vào cuộc họp của tài khoản khác mới cần thêm OBF/ZAK. Vì vậy các phòng phải thuộc tài khoản của trung tâm (xem [FAQ Zoom](https://developers.zoom.us/docs/meeting-sdk/obf-faq/)).
 - Bật phòng chờ (Waiting Room) của Zoom để chặn người lạ có link. Học viên không bao giờ thấy số phòng, mật khẩu: máy chủ chỉ trả về cho người đang ở trạng thái `call` của đúng phòng.
 - Chữ ký (JWT) ký ở máy chủ bằng SDK Secret (biến môi trường, không đưa xuống trình duyệt), `role = 0` (người tham gia), hạn ngắn (vd. 5 phút).
-- Chỗ nối trong code: `A.mq.zoom.join()` / `leave()` trong `src/js/mentorq.js` (có sẵn đoạn mẫu trong chú thích), gọi từ nút Vào phòng / Rời phòng ở `src/js/views/mentor.js`.
+- Chỗ nối trong code: `A.mq.zoom.join()` / `leave()` trong `src/js/mentorq.js` (có sẵn đoạn mẫu trong chú thích), gọi từ nút Vào phòng / Rời phòng ở `next/man/hoi-mentor/phong-zoom.ts`.
 - Khi học viên rời cuộc họp (sự kiện `connection-change` của SDK) hoặc mentor đưa học viên ra, gọi API kết thúc lượt. Có thể nghe webhook `meeting.participant_left` để chắc chắn.
 
 ## 4. Máy chủ (Next.js trên Vercel + Supabase)

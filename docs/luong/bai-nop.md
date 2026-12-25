@@ -42,7 +42,7 @@ Tên chung ở mọi nơi: **Bài thầy giao**. Mentor chưa tự giao được
 
 `node scripts/homework-test.js` (~1 phút, máy chủ giả): luật máy chủ và luồng học viên, quản trị, Cổng Mentor.
 
-**Trang gom bài** `#/bai-giao` (`views/hub.js`, `A.views.homework`, dữ liệu `A.hw.rec`/`pull`): mọi bài thầy giao đã tới lượt, kèm trạng thái, điểm. Sửa trạng thái bài thì kiểm cả trang này.
+**Trang gom bài** `#/bai-giao` (`next/man/hoc-vien/BaiGiao.tsx`, gom dòng ở `views/hub.js` `A.baiGiao`, dữ liệu `A.hw.rec`/`pull`): mọi bài thầy giao đã tới lượt, kèm trạng thái, điểm. Sửa trạng thái bài thì kiểm cả trang này.
 
 **Bài học đang khóa (khóa hết hạn), bài học thử:** bài đã nộp vẫn nằm trong trang gom. Khóa rồi thì bấm vào mở hộp xem điểm, nhận xét, bài làm (`A.hw.xem`), không giục nộp lại, không hiện tài liệu; thầy nhờ nộp lại mà khóa hết hạn thì hộp nói rõ và có nút gia hạn. Mở hộp là tính đã xem điểm (`hwSeen`).
 

@@ -7,7 +7,8 @@ Hàng chờ và phòng gặp Mentor qua Zoom, hai phía: học viên (`#/hoi-men
 | File | Việc |
 |---|---|
 | `mentorq.js` | Luật hàng chờ Hỏi Mentor qua Zoom (dùng chung app + admin + Cổng Mentor) |
-| `views/mentor.js` | Trang `#/hoi-mentor` (`A.views.mentor`) |
+| `next/man/hoi-mentor/` | Trang `#/hoi-mentor`, viết bằng React (từng file làm gì: `next-postgres.md` mục Màn React) |
+| `views/mentor.js` | Hộp Hỏi Mentor câu này (`A.mentorAsk`), hộp sửa và hỏi thêm một câu, gửi câu hỏi, câu đang viết dở (`A.hoiMentor`) |
 | `views/pages.js` `A.homeMentorState`, `A.homeMentor` | Dòng Mentor ở Trang chủ (đang trực / giờ mở lại / gói hết / câu hỏi thử), chữ `hmM*` |
 | `tutor.js`, `bubble.js` | Bé nổi mở trợ lý bé (`tro-ly-be.md`; từ đó có nút sang Hỏi Mentor), bong bóng lời |
 | `src/admin/admin.js` | Cổng Mentor và mục Mentor trong admin; tìm hàm: `grep -noE "(const\|function\|let) mq[A-Za-z]+" src/admin/admin.js` (trong bảng `\|` là dấu gạch đứng). Chính: `mqHostBlock` (điều hành buổi), `mqStudent` (hồ sơ học viên), `mqWatch` (admin theo dõi), `mqDock` (khung gọi nổi), `mqGoLive`, `mqEndShift`, `mqShiftBox` (ca trực), `mqNoteSave` (ghi chú) |

@@ -65,7 +65,7 @@
     const m = h.match(/^#\/khoa-hoc\/([\w-]+)\/(buoi-)?/), r = m && m[2] ? ['hoc'] : ['hoc', 'sau'];
     if (m) r.push(ten(m[1]));
     if (/^#\/(luyen-tap|thi-thu|tien-do)/.test(h)) r.push('de');
-    if (/^#\/(module|tien-do|ho-so|dang-ky-thi|lo-trinh|luyen-tap|thi-thu)|\/so-cau-sai$/.test(h)) r.push(...(/^#\/lo-trinh/.test(h) ? ['react'] : ['react', 'man'])); /* màn viết bằng React */
+    if (/^#\/(module|tien-do|ho-so|dang-ky-thi|lo-trinh|luyen-tap|thi-thu|bai-giao|hoi-mentor)|\/so-cau-sai$/.test(h)) r.push(...(/^#\/lo-trinh/.test(h) ? ['react'] : ['react', 'man'])); /* màn viết bằng React */
     if (/^#\/module/.test(h)) r.push('main'); /* từ, bài mẫu của module lấy từ các buổi khóa chính */
     return r;
   };

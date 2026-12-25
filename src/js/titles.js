@@ -160,31 +160,9 @@
 
   /* Có danh hiệu đủ điều kiện mà chưa nhận (chưa ghi nhận gì) */
   const pending = () => { const T = st(); return !!T && list().some((t) => !T.got[t.id] && prog(t).ok); };
-  A.titles = { count, pending, list, prog, how, sync, check, show, chip, profileCard, hint, medal, worn };
+  /* Mọi thứ trang Danh hiệu cần: ngày nhận theo mã, mã đang đeo, các danh hiệu hiện cho học viên này */
+  const boSuuTap = () => { const T = init(); return { got: T.got, wear: T.wear, ds: shown() }; };
+  A.titles = { boSuuTap, count, pending, list, prog, how, sync, check, show, chip, profileCard, hint, medal, worn };
 
-  /* Trang Danh hiệu */
-  A.views.titles = () => ({
-    title: 'Danh hiệu', crumb: [A.url.profile(), 'Hồ sơ'], edit: () => '#/danh-hieu-suu-tam',
-    html() {
-      const T = init(), L = shown(), w = worn();
-      const got = L.filter((t) => T.got[t.id]), not = L.filter((t) => !T.got[t.id]), adm = A.adminMode && A.adminMode();
-      const card = (t) => {
-        const g = T.got[t.id], p = g ? null : prog(t), on = T.wear === t.id;
-        const inner = `${medal(t, 64, !g)}<span class="tt-tx"><b>${esc(t.title)}</b><small>${esc(g ? t.desc || '' : how(t))}</small>
-          ${g ? `<span class="tt-meta">${on ? `<span class="tag t-grn">${icon.check(13)} Đang đeo</span>` : ''}<span class="muted">Nhận ngày ${A.fmtDate(g)}</span></span>`
-            : `<span class="tt-prog"><span class="bar"><i style="width:${Math.round(p.p * 100)}%"></i></span><span class="muted">${esc(p.left)}</span></span>`}</span>`;
-        return g || adm ? `<button type="button" class="tt-card${g ? '' : ' off'}${on ? ' on' : ''}" data-tt="${esc(t.id)}" aria-label="${esc(t.title)}${g ? ', xem lại và đeo' : ', xem trước'}">${inner}</button>` : `<div class="tt-card off">${inner}</div>`;
-      };
-      const near = not.map((t) => ({ t, p: prog(t) })).sort((a, b) => b.p.p - a.p.p)[0];
-      return `<section class="hero tt-hero" data-tour-at="titles-wear">
-          <div class="tt-hero-m">${w ? medal(w, 96) : near ? medal(near.t, 96, true) : ''}</div>
-          <div class="stack" style="gap:6px"><div class="eyebrow">${w ? 'Danh hiệu đang đeo' : 'Bộ sưu tập danh hiệu'}</div><h2>${w ? esc(w.title) : got.length ? 'Chọn một danh hiệu để đeo' : 'Danh hiệu đầu tiên đang chờ bạn'}</h2>
-            <p>${w ? 'Danh hiệu này hiện cạnh tên bạn ở Hồ sơ và Trang chủ. Muốn đổi, bạn bấm vào danh hiệu khác bên dưới.' : near ? `Gần nhất: <b>${esc(near.t.title)}</b>. ${esc(how(near.t))}.` : 'Khi học xong một bài, xong chặng hay đạt điểm thi thử, bạn sẽ nhận được danh hiệu.'}</p>
-            <div class="tt-count"><span class="bar"><i style="width:${L.length ? Math.round(got.length / L.length * 100) : 0}%"></i></span><span><b>${got.length}/${L.length}</b> danh hiệu</span></div></div></section>
-        ${L.length ? '' : `<div class="card empty">${A.cam ? A.cam('think', 72) : ''}<p class="muted">Trung tâm chưa mở danh hiệu nào. Khi có, danh hiệu sẽ hiện ở đây.</p></div>`}
-        ${got.length ? `<section class="stack" style="gap:10px"${not.length ? '' : ' data-tour-at="titles-grid"'}><h3 class="tt-h">Đã đạt <span class="muted">${got.length}</span></h3><div class="tt-grid">${got.map(card).join('')}</div></section>` : ''}
-        ${not.length ? `<section class="stack" style="gap:10px" data-tour-at="titles-grid"><h3 class="tt-h">Chưa đạt <span class="muted">${not.length}</span></h3><div class="tt-grid">${not.map(card).join('')}</div></section>` : ''}`;
-    },
-    onClick(b) { if (b.dataset.tt) { const t = find(b.dataset.tt); if (t) show(t); } }
-  });
+  /* Trang Danh hiệu viết bằng React: next/man/hoc-vien/DanhHieu.tsx */
 })(window.App);

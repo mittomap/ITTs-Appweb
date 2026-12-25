@@ -966,9 +966,11 @@
       else if (!seen) localStorage.setItem('itts-mq-tipseen', 1);
     } catch (x) { /* bỏ qua */ }
     if (onPage && autoGo) { const b = document.querySelector('[data-mqa="enter"]'); if (b) { autoGo = false; b.click(); } else if (!e || e.status !== 'call') autoGo = false; }
-    if (onPage && A.curView && A.curView() && A.curView().tickMq) A.curView().tickMq(d);
+    ngheGiay.forEach((f) => f(d));
   };
-  Object.assign(A.mq, { ring, engage, stopRing });
+  /* Trang Hỏi Mentor đang mở (next/man/hoi-mentor) nghe nhịp mỗi giây; trả về hàm thôi nghe */
+  const ngheGiay = new Set(), moiGiay = (f) => { ngheGiay.add(f); return () => ngheGiay.delete(f); };
+  Object.assign(A.mq, { ring, engage, stopRing, moiGiay });
   setInterval(loop, 1000);
   addEventListener('storage', (ev) => { if (ev.key === KEY || ev.key === 'itts-mq-an' || ev.key === tabKey('vao')) loop(); });
   subs.push(loop);

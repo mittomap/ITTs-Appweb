@@ -2,6 +2,10 @@
 
 Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi tiết ở đâu, còn dở gì. Repo công khai: không ghi mật khẩu, số điện thoại, đường dẫn Quản trị web. Nội dung lấy từ OLMS có nhật ký riêng: `docs/olms-nhat-ky.md`.
 
+## 25/12/2026
+
+- **Hỏi Mentor, Bộ sưu tập danh hiệu, Tài liệu và bài thầy giao viết bằng React**: 34 trong 44 màn học viên. Dùng và nhìn như cũ, đã so từng bước với bản cũ và chạy bài kiểm hai phía học viên, Mentor. docs/luong/next-postgres.md mục Màn React. Còn màn học, khung app, admin, Cổng Mentor.
+
 ## 24/12/2026
 
 - **Viết lại màn hình bằng React** (anh: "viết lại sang mã React cho tui"): xong 31 trong 44 màn học viên (Luyện tập, làm đề luyện, Luyện nhanh, Sổ câu sai của đề, Thi thử, phòng thi VSTEP, APTIS, TOEIC, 7 màn Module khác, 3 màn Đăng ký thi, Tiến độ, Sổ câu sai, Hồ sơ, Lộ trình, Trang chủ, Khóa học, trang khóa, Tư vấn, kiểm tra đầu vào, màn khách, giỏ hàng, thanh toán, biên nhận), một nguồn ở `next/man/` cho cả hai bản, mã cũ của màn đó đã xóa. Còn màn học, Hỏi Mentor, khung app, admin. Sửa luôn hai lỗi có từ trước ở đề bấm giờ: hết giờ trong lúc hộp hỏi nộp đang mở thì đóng hộp, không ghi điểm hai lần; hết giờ trên điện thoại thì hiện điểm ngay. Luyện nhanh: bài đọc cuộn được ngay từ đầu (trước đây phải chọn đáp án rồi mới cuộn được). Kèm theo: form Đăng ký thi sang bước mới thì mở từ đầu bước; chọn số phút, ngày học ở Lộ trình thì trang đứng yên, không tự cuộn. docs/luong/next-postgres.md mục "Màn React".

@@ -95,7 +95,7 @@ Lập 22/12/2026 sau lần sót popup Mua thêm còn nút 1/3/6/12 tháng. Đổ
 | 12 | Khung học thử | `views/gtry.js` `gTiers` | "Khi mua gói tháng" |
 | 13 | Dải Early bird | `account.js` `A.earlyBanner`, `A.early` | chữ `EARLY.textMo`, nút mở trang chọn lộ trình |
 | 14 | Gợi ý nâng cấp | `account.js` `A.upsellFor`; thẻ `TheNangCap` ở `next/man/khoa-hoc/the.tsx` | tắt (null) |
-| 15 | Mentor, Module mua ở trang riêng | `views/mentor.js`, `views/modules.js` | không nhắc Trọn bộ |
+| 15 | Mentor, Module mua ở trang riêng | `next/man/hoi-mentor/The.tsx`, `next/man/module/ModuleKhac.tsx` | không nhắc Trọn bộ |
 | 16 | Tài trợ thành viên | `views/afi.js`, `afi.js` (gói `mo:N`); dòng "voucher không áp dụng" và dòng nhắc chọn khóa (`A.afiNote`, `A.afiPickNote`) ở `goal.js`, `pages.js`, `checkout.js` | theo gói tháng; kỳ thi ngoài voucher giữ nguyên học phí |
 | 17 | Admin | `src/admin/admin.js` nhóm Trang chọn lộ trình › Bán theo tháng, Early bird, Được tư vấn trước, Đơn chuyển khoản | ô mới đủ nhãn |
 | 18 | Tour, Sổ tay | `settings.js` `A.TOUR` (courses), `data/guidebook.js` (khoa-hoc, thanh-toan) | chữ theo tên mới |

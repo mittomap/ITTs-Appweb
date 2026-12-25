@@ -1,8 +1,13 @@
+import type { HopHoi, Mq } from '../hoi-mentor/kieu';
 import type { CachTra, ChienDich, Don, DonCho, DonDo, Dong, DonXong, Goi, MayDon, MucGio } from '../mua/kieu';
 import type { BaiKiemTra, CauHinh, CauKiemTra, DauKetQua, DeKiemTra, HetHan, KetQua, KhaNang, LoiKetQua, LuaChon, NhuCauThang, The } from '../tu-van/kieu';
 
 /* Phần tính toán dùng chung (dữ liệu bài, tài khoản, giá, lưu tiến độ, đọc to...) vẫn nằm ở src/js, gắn vào window.App. Màn React chỉ đọc và gọi, không chép công thức sang đây.
    Khai kiểu những gì các màn đã chuyển dùng tới; chuyển thêm màn nào thì khai thêm. */
+export type DanhHieuST = { id: string; title: string; desc?: string; pic?: string; color?: string };
+export type ViecGiao = { id: string; name: string };
+/* Một dòng ở trang Tài liệu và bài thầy giao: x = bài đã nộp, st = [mã trạng thái, màu, chữ] */
+export type DongGiao = { c: KhoaHoc; S: Bai; t: ViecGiao; x?: { gat?: number; sc?: number; max?: number }; st?: string[] };
 export type ChuTu = { w: string; m: string; ex: string; sno?: number; stitle?: string; sid?: string; topic?: string };
 export type BaiChep = { id: string; lv: 'short' | 'para' | 'essay'; title: string; sub: string; text: string };
 export type Topic = { id: string; name: string; vi: string; level: string; c1: string; c2: string; art: string[]; words: string[][] };
@@ -47,7 +52,17 @@ export type GioiThieu = {
 };
 export type DongLoTrinh = [string | number, string, string, string];
 export type GoiCo = { cid?: string; left: number; end?: number; wait?: boolean; bundle?: string };
-export type HocTiep = { note: string; href: string; btn: string; c?: KhoaHoc; s?: Bai; started?: boolean; mine?: 1; renew?: string; alt?: { href: string; btn: string } | null };
+export type HocTiep = {
+  note: string;
+  href: string;
+  btn: string;
+  c?: KhoaHoc;
+  s?: Bai;
+  started?: boolean;
+  mine?: 1;
+  renew?: string;
+  alt?: { href: string; btn: string } | null;
+};
 /* Câu trả lời ở Tư vấn (A.goalState). tk: câu học viên đã tự chọn; gf: câu khách đã trả lời ở #/tu-van; undo: lựa chọn trước khi bấm Theo gợi ý tối ưu */
 export type TraLoiTuVan = {
   exam: string;
@@ -187,6 +202,7 @@ export interface Thi {
   zalo(r: DangKy): void;
 }
 export type DuLieu = {
+  mentor?: { day?: string }; /* ngày đã dùng buổi Mentor gần nhất */
   orders?: DonXong[];
   gExam?: string; /* kỳ thi khách chọn */
   profile: HoSo;
@@ -338,7 +354,18 @@ export type DeThi = {
   S?: NonNullable<DeLuyen['stages']>;
 };
 /* Một câu của đề VSTEP (A.mockItems) */
-export type CauThi = { q: string; opts: string[]; a: number; ex?: string; ev?: string; para?: number; part?: number; g?: string; audio?: string; pass?: number };
+export type CauThi = {
+  q: string;
+  opts: string[];
+  a: number;
+  ex?: string;
+  ev?: string;
+  para?: number;
+  part?: number;
+  g?: string;
+  audio?: string;
+  pass?: number;
+};
 /* Đề nhiều phần sau khi đánh số câu (A.mockBuild). kind: ch trắc nghiệm, mt ghép chữ cái, fl điền, qt dạng của qt.js, sf dạng tự chấm không số câu */
 export type CauPhan = {
   kind: 'ch' | 'mt' | 'fl' | 'qt' | 'sf';
@@ -526,7 +553,15 @@ export interface AppCu {
     examRegEdit(id: string): string;
     titles(): string;
   };
-  auth?: { sample?: boolean; guest?: boolean; trial?: boolean; who?: string; canPass?: boolean; user(): { id: string; phone?: string } | null; removeAccount(): void };
+  auth?: {
+    sample?: boolean;
+    guest?: boolean;
+    trial?: boolean;
+    who?: string;
+    canPass?: boolean;
+    user(): { id: string; phone?: string } | null;
+    removeAccount(): void;
+  };
   UI_TEXT?: Record<string, string>;
   uiTx(k: string, v?: Record<string, string | number>): string;
   cam(mood: string, cao?: number): string;
@@ -534,12 +569,13 @@ export interface AppCu {
   bName(): string;
   lineText(kieu: string, hat?: number, n?: number): string;
   buddyChips(): string;
-  toast(t: string, o?: string | { type?: string; day?: 1 }): void;
+  toast(t: string, o?: string | { type?: string; day?: 1; long?: boolean; key?: string }): void;
+  toastClose(key: string): void;
   tieng(k: 'ok' | 'no' | 'some'): boolean;
   words(t: string): number;
   money(n: number): string;
   fmtDate(d: number | Date): string;
-  pager<T>(id: string, ds: T[], o?: { per?: number; key?: string }): { rows: T[]; html: string };
+  pager<T>(id: string, ds: T[], o?: { per?: number; key?: string; prev?: string; next?: string; pageT?: string }): { rows: T[]; html: string };
   pagerPer(): number;
   DIFFS: [string, string][];
   diff(lv?: string): { key: string; name: string };
@@ -599,7 +635,21 @@ export interface AppCu {
   notesBtns?: (s: Bai, cls: string) => string;
   nguonBai?: (khoa: string, s: Bai) => string;
   nguonChang?: (c: KhoaHoc) => string;
-  hw?: { nav(s: Bai): { left: number; c: string; t: string } | null };
+  hw?: {
+    nav(s: Bai): { left: number; c: string; t: string } | null;
+    pull(ngay?: boolean): void;
+    cids(): string[];
+    tasks(s: Bai): ViecGiao[];
+    xem(s: Bai, t: ViecGiao): void;
+    go(bai: string): void;
+    tag(st: string[]): string;
+    tx(k: string): string;
+    num(n: number): string;
+  };
+  /* Tài liệu, bài thầy giao của mọi buổi (views/hub.js) */
+  baiGiao?(): { tasks: DongGiao[]; docs: DongGiao[] };
+  sessionsFull(khoa?: string): boolean;
+  sessionsWait(khoa: string): string | null;
   /* Đường bài học (duong-buoi.js) */
   rdStt(s: Bai, nay: boolean): string;
   rdTen(s: Bai | undefined, i: number, nay: boolean): string;
@@ -863,7 +913,15 @@ export interface AppCu {
   gModsSection(L: Module[], ten: string, phu: string): string;
   homeMentorState(coKhoa: boolean): object | null;
   homeMentor(S: object | null): string;
-  mentor?: () => { pend?: unknown };
+  mentor?: () => { pend?: unknown; total?: number; unl?: unknown };
+  mentorLimits?(): string;
+  showShop(muc?: string): void;
+  loginDlg(ly?: string): void;
+  loginWall(ten: string, ly: string): { html(): string };
+  xemVideo?(id: string, khoa: string): string;
+  zaloGo(chu: string, ds: string[], x: string, o: { ask: string; end: string }): void;
+  mentorGoi(x: unknown): string;
+  MENTOR_VALID: number;
   courseAccess(khoa: string): string;
   courseDoneN(c: KhoaHoc): number;
   courseTotalN(c: KhoaHoc): number;
@@ -916,7 +974,13 @@ export interface AppCu {
   rl: Rl;
   tm: Tm;
   qt: Qt;
-  ghi: { has(k: string): boolean; start(k: string): void; stop(xong?: () => void): void; html(k: string): string; list(L: { t: string; k: string; s: string }[]): string };
+  ghi: {
+    has(k: string): boolean;
+    start(k: string): void;
+    stop(xong?: () => void): void;
+    html(k: string): string;
+    list(L: { t: string; k: string; s: string }[]): string;
+  };
   sn: {
     key(de: string, cau: string): string;
     text(k: string): string;
@@ -1003,7 +1067,7 @@ export interface AppCu {
     daGap(ma: string): boolean;
   };
   practiceOf(id?: string): DeLuyen | null;
-  mentorAsk(o: { where: string; part?: string; q: string; mine: string; right: string }): void;
+  mentorAsk(o: { title?: string; where?: string; part?: string; q?: string; mine?: string; right?: string }): Promise<unknown>;
   askBtn(attr: string, cls?: string): string;
   buddyArt(mood: string, cao: number): string;
   line(kieu: string, hat?: number, n?: number): string;
@@ -1027,7 +1091,17 @@ export interface AppCu {
   targetInputs(id: string, attr: string, nhan: string, nhap?: NhapLoTrinh): string;
   setProfile(f: string, v: string): void;
   hien(k: string): boolean;
-  titles?: { chip(): string; hint(khoa: string): string; count?: () => Record<string, number> };
+  titles?: {
+    chip(): string;
+    hint(khoa: string): string;
+    count?: () => Record<string, number>;
+    boSuuTap(): { got: Record<string, string>; wear: string; ds: DanhHieuST[] };
+    medal(t: DanhHieuST, s: number, mo?: boolean): string;
+    prog(t: DanhHieuST): { p: number; left: string };
+    how(t: DanhHieuST): string;
+    worn(): DanhHieuST | null;
+    show(t: DanhHieuST): void;
+  };
   demoOwnAsk?: unknown;
   demoOwn(): string[];
   demoAdd(): { mods: string[]; mt: string[] };
@@ -1063,7 +1137,8 @@ export interface AppCu {
   regWantRows(r: DangKy): string;
   REG_PURPOSES: string[];
   MENTOR_ROOM?: unknown;
-  mq?: { tx?: (k: string) => string; right(): { ok?: boolean }; freeLeft?: () => number; poll?: (ngay: boolean) => void; onSync?: (f: () => void) => void };
+  mq?: Mq; /* luật hàng chờ, dữ liệu Hỏi Mentor (src/js/mentorq.js) */
+  hoiMentor?: HopHoi; /* src/js/views/mentor.js */
   zaloNum(): string;
   lowF(s: string): string;
   dialog(o: Record<string, string>): Promise<unknown>;
