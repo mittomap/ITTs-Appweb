@@ -21,7 +21,7 @@
 | Kỳ thi, 4 khóa, giới thiệu, lộ trình, cấu trúc đề | `src/js/data/toeic.js` (`toeic-450` ... `toeic-750`, `COURSES[].format = 'video'`) |
 | Nội dung bài học | `src/js/data/sessions-toeic-<mức>.js` (450: Bài 1 đến 6; 550, 650, 750: Bài 1); thêm file thì thêm vào `dev.html` |
 | Trình phát, đường đi, chấm điểm, màn học | `src/js/views/tvideo.js` (`A.tv`); mô tả cấu trúc dữ liệu ở đầu file |
-| Nối vào hệ câu hỏi, bài học | `qt.js` (dạng `tvideo`, mã `VIDEO_BRANCH`), `views/lesson.js` (`tvKey`, `QX`, `tvagain`) |
+| Nối vào hệ câu hỏi, bài học | `qt.js` (dạng `tvideo`, mã `VIDEO_BRANCH`), `next/man/bai-hoc/` (`KhungVideo` ở `ThanCau.tsx`; `khoaCau`, `X`, `gan1Video`, `xemLaiVideo` ở `may.ts`) |
 | Trang soạn | `src/admin/toeic.js` (`A.tvStudio`), nối vào `studio.js` qua biến `TV`; nạp trước `studio.js` trong `admin.html` |
 | Kiểu dáng | khối `tv-` cuối `app.css`; `st-tv*` cuối `studio.css` |
 | Chữ, luật | `settings.js`: `UI_TEXT.tv*`, `RULES.tvPass / tvOkSecs / tvNoSecs / tvBrSecs / tvLoop / tvCueSecs / tvBeat / tvBackSecs`, mẹo `kind:tvideo`; nhãn ô sửa ở `admin.js` |

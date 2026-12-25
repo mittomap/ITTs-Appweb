@@ -100,7 +100,7 @@ window.App = window.App || {};
   document.addEventListener('error', (e) => { const m = e.target; if (!m || m.tagName !== 'IMG') return; const bi = m.closest('.pic-img'); if (bi && !bi.querySelector('.pic-loi')) { /* tranh của câu hỏi không tải được: nói ra và cho tải lại, không để trống */ m.hidden = true; bi.insertAdjacentHTML('beforeend', `<p class="pic-loi muted">${A.esc(A.uiTx('picLoi'))} <button type="button" class="b-link" data-pictai>${A.esc(A.uiTx('picTai'))}</button></p>`); return; } if (!m.closest('.fc-pic')) return; HONG.add(m.getAttribute('src')); const c = m.closest('.fc'); if (c) c.classList.add('no-pic'); }, true);
   A.picBad = (u) => HONG.has(u);
   /* Kết quả một phần đếm theo CÂU, một cách tính cho mọi màn: { ok, n: câu đúng / câu có chấm đã làm, pt: điểm lẻ của câu đúng một phần, some: số câu đúng một phần, todo: hoạt động chưa làm, done, total: hoạt động }.
-     ps.qn[gi] = [câu đúng, tổng câu] ghi lúc kiểm tra (lesson.js); bài làm trước 22/12/2026 không có thì suy từ ps.res, ps.pt. now: tính lượt đang làm thay cho kết quả đang ghi nhận */
+     ps.qn[gi] = [câu đúng, tổng câu] ghi lúc kiểm tra (next/man/bai-hoc/may.ts); bài làm trước 22/12/2026 không có thì suy từ ps.res, ps.pt. now: tính lượt đang làm thay cho kết quả đang ghi nhận */
   A.partTally = (p, ps, now) => {
     const top = ps && !now && ps.top, res = !ps ? {} : now ? ps.res || {} : A.bestRes(ps), pt = !ps ? {} : now ? ps.pt || {} : A.bestPt(ps), qn = (ps && (top ? ps.topQn : ps.qn)) || {}, sf = (ps && (top ? ps.topSf : ps.sf)) || {};
     const qb = (ps && (top ? ps.topQb : ps.qb)) || {}, t = { ok: 0, n: 0, skip: 0, pt: 0, some: 0, todo: 0, done: 0, total: p.pages.length };

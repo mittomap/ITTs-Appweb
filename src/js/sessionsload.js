@@ -57,15 +57,15 @@
     const esc = A.esc || ((x) => x);
     return `<section class="card empty ss-wait" aria-busy="${!fail}">${A.cam ? A.cam(fail ? 'sad' : 'think', 72) : ''}<p class="muted">${esc(trang ? T(fail ? 'pageLoadFail' : 'pageLoading', fail ? 'Chưa mở được trang. Kiểm tra mạng rồi thử lại.' : 'Đang mở trang…') : fail ? T('lessonLoadFail', 'Chưa tải được bài học. Kiểm tra mạng rồi thử lại.') : T('lessonLoading', 'Đang mở bài học…'))}</p>${fail ? `<button type="button" class="btn b-r" onclick="App.reroute()">${esc(T('lessonLoadRetry', 'Thử lại'))}</button>` : ''}</section>`;
   };
-  /* Gói cần cho một đường dẫn. Trang của khách, Tư vấn, Trang chủ, Khóa học, trang khóa, giỏ hàng: chỉ cần 'react' (màn React khác: 'react' và 'man'); buổi học cần 'hoc' và nội dung khóa đó; mọi trang khác cần cả 'hoc', 'sau' */
+  /* Gói cần cho một đường dẫn. Trang của khách, Tư vấn, Trang chủ, Khóa học, trang khóa, giỏ hàng: chỉ cần 'react' (màn React khác: 'react' và 'man'); buổi học cần thêm 'hoc' và nội dung khóa đó; mọi trang khác cần cả 'hoc', 'sau' */
   const NHE = /^#\/?$|^#\/(tu-van|hoc-thu|khoa-hoc|khoa-hoc\/[\w-]+|(chon-lo-trinh|kiem-tra-dau-vao)(\/[\w-]+)?|gio-hang|thanh-toan(\/.*)?)\/?$/;
   A.goiCan = (h) => {
     if (A.adminMode && A.adminMode()) return Object.keys(G); /* Sửa trực tiếp: dò chữ trong mọi nội dung nên cần đủ */
     h = String(h || '#/').split('?')[0]; if (NHE.test(h) || (/^#\/module\/?$/.test(h) && A.auth && A.auth.guest)) return ['react']; /* khách mở #/module: trang Học thử */
-    const m = h.match(/^#\/khoa-hoc\/([\w-]+)\/(buoi-)?/), r = m && m[2] ? ['hoc'] : ['hoc', 'sau'];
+    const m = h.match(/^#\/khoa-hoc\/([\w-]+)\/(buoi-)?/), r = m && m[2] ? ['hoc', 'react', 'man'] : ['hoc', 'sau'];
     if (m) r.push(ten(m[1]));
     if (/^#\/(luyen-tap|thi-thu|tien-do)/.test(h)) r.push('de');
-    if (/^#\/(module|tien-do|ho-so|dang-ky-thi|lo-trinh|luyen-tap|thi-thu|bai-giao|hoi-mentor)|\/so-cau-sai$/.test(h)) r.push(...(/^#\/lo-trinh/.test(h) ? ['react'] : ['react', 'man'])); /* màn viết bằng React */
+    if (/^#\/(module|tien-do|ho-so|dang-ky-thi|lo-trinh|luyen-tap|thi-thu|bai-giao|hoi-mentor|cau-mau)|\/so-cau-sai$/.test(h)) r.push(...(/^#\/lo-trinh/.test(h) ? ['react'] : ['react', 'man'])); /* màn viết bằng React */
     if (/^#\/module/.test(h)) r.push('main'); /* từ, bài mẫu của module lấy từ các buổi khóa chính */
     return r;
   };

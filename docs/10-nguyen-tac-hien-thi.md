@@ -645,7 +645,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Một câu có nhiều ô trống, nhiều cặp nối** vẫn là một câu, theo đúng cách OLMS tách.
 - **Con số cho học viên:** trong một phần thì đếm câu ("4/21"); cả bài học thì đếm phần ("Xong 2/12 phần"), không hiện tổng mấy trăm câu của bài. Số trên ô, ở Sổ câu sai và ở admin là cùng một số (`A.sttMan`).
 - **Không áp dụng:** Thi thử và đề Luyện tập giữ đúng dạng đề thi thật.
-- Làm ở `src/js/views/lesson.js` (`mot`, `siNow`, `keCau`, `ttCau`); dữ liệu vẫn giữ bài và các câu của nó chung một chỗ (`passage` có `qs`). Kiểm: `node scripts/mot-cau-test.js` mở từng câu của mọi bài, mọi khóa, có màn hai câu là trượt; smoke-test tự gọi nên không đẩy lên được.
+- Làm ở `next/man/bai-hoc/may.ts` (`mot`, `si`, `keCau`, `ttCau`); dữ liệu vẫn giữ bài và các câu của nó chung một chỗ (`passage` có `qs`). Kiểm: `node scripts/mot-cau-test.js` mở từng câu của mọi bài, mọi khóa, có màn hai câu là trượt; smoke-test tự gọi nên không đẩy lên được.
 
 ## 58. Khối nào cũng phải hỏi: loại học viên này có dùng tới không (23/12/2026, anh: "hiển thị rất nhiều thứ", "thấy gì, ko thấy gì... phải cân nhắc kỹ cho logic")
 

@@ -1,0 +1,373 @@
+import type { ReactNode } from 'react';
+import { A, chu, type KhoaHoc } from '../nen/app';
+import { Icon, kieu } from '../nen/chung';
+import { Html } from '../nen/html';
+import { useNhip } from '../nen/may';
+import { EPS, type MayBaiHoc } from './may';
+import { cauCham, LoaiPhan, MuiXuong, soCauPhan, tenCuoi } from './ThanhTren';
+import type { BuoiHoc } from './kieu';
+
+const t = A.uiTx;
+/* Cột trái, dạng cây: khóa (tiêu đề) › chặng (ô trình độ, tên, 3 ô tốc độ) › bài › phần › thanh chia theo hoạt động */
+function DongPhan({ M, s, si, pi }: { M: MayBaiHoc; s: BuoiHoc; si: number; pi: number }) {
+  const p = s.parts[pi],
+    day = s.id === M.S.id,
+    lam = (M.baiCua(s).parts || {})[pi],
+    mo = M.phanMo(s, si, pi),
+    n = p.pages.reduce((x, q) => x + A.soMan(q), 0),
+    d = A.manXong(p, lam),
+    tl = A.partTally(p, lam),
+    kc = A.khongCham(p, lam),
+    dat = M.diemCua(s, pi) >= M.PASS - EPS /* kết quả ghi nhận, kể cả trước khi làm lại cả phần */,
+    res = A.bestRes(lam),
+    pt = A.bestPt(lam),
+    dung = tl.n
+      ? ` · đúng ${tl.ok}/${tl.n}${d < n ? ' câu' : cauCham(kc)}${tl.skip ? ', ' + chu('lsSkipN', '{n} câu chưa làm').replace('{n}', String(tl.skip)) : ''}`
+      : '',
+    dong = !mo
+      ? null
+      : lam && lam.top
+        ? chu('rsSide', 'Đang làm lại · kết quả cũ {ok}/{n}')
+            .replace(/\{ok\}/g, String(tl.n ? tl.ok : d))
+            .replace(/\{n\}/g, String(tl.n || n))
+        : dat
+          ? d < n
+            ? `Đã làm ${d}/${n}${dung}`
+            : tl.skip || kc.n
+              ? dung.replace(' · đúng', 'Đúng')
+              : 'Đã xong' + dung
+          : d
+            ? `Đã làm ${d}/${n}${dung}`
+            : `${soCauPhan(p)} · ${p.mins} phút`;
+  return (
+    <button
+      className={'l-item st-' + (!mo ? 'locked' : dat ? 'passed' : d ? 'doing' : 'new')}
+      {...(day ? { 'data-part': pi } : { 'data-goto': `${s.id}:${pi}` })}
+      aria-current={day && pi === M.L.part ? 'page' : 'false'}
+      aria-label={`Bài ${s.no}, phần ${pi + 1}: ${p.name}. ${mo ? d + ' trên ' + n + ' câu đã làm' : 'Chưa tới lượt, bấm để mở trước'}`}
+      onClick={() => (day ? M.chonPhan(pi) : M.sangBai(s, pi))}
+    >
+      <span className="dot">{dat ? <Icon ve="check" s={16} /> : pi + 1}</span>
+      <span className="l-tx">
+        <span className="part-k">
+          {`Phần ${pi + 1} `}
+          <LoaiPhan p={p} />
+        </span>
+        <span className="t">
+          <b>{p.title}</b>
+        </span>
+        <span className="segs" aria-hidden="true">
+          {p.pages.map((_, gi) => (
+            <i key={gi} className={!mo ? '' : res[gi] === true ? 'ok' : A.ptOf(res[gi], pt[gi]) > 0 ? 'some' : res[gi] === false ? 'no' : ''} />
+          ))}
+        </span>
+        <span className="m">{mo ? dong : <ChuaToi truoc={'phần ' + pi} />}</span>
+      </span>
+    </button>
+  );
+}
+const ChuaToi = ({ truoc }: { truoc: string }) => (
+  <>
+    <Icon ve="bulb" s={12} />
+    {' ' + A.skipText('skipBadge', { prev: truoc })}
+  </>
+);
+/* Mục cuối buổi. Còn bài chưa nộp thì chưa có dấu tích, dù đã bấm Hoàn thành buổi học. Kết quả chấm về giữa lúc đang mở trang: homework.js báo, mục này tự vẽ lại */
+function MucCuoi({ M }: { M: MayBaiHoc }) {
+  useNhip(M, 'go');
+  const { S, L, NP } = M,
+    H = A.hw ? A.hw.nav(S) : null,
+    mo = M.moKhoa(NP),
+    con = !!(H && H.left),
+    st = !mo ? 'locked' : con ? 'left' : L.done ? 'passed' : 'new';
+  return (
+    <button
+      className={'l-item l-end st-' + st}
+      data-part={NP}
+      aria-current={M.cuoiBai ? 'page' : 'false'}
+      aria-disabled={mo ? undefined : true}
+      onClick={() => M.chonPhan(NP)}
+    >
+      <span className="dot">{st === 'passed' ? <Icon ve="check" s={16} /> : <Icon ve={H ? 'clip' : 'pen'} s={H ? 15 : 14} />}</span>
+      <span className="l-tx">
+        <span className="part-k">{chu('lsEndK', 'Cuối bài học')}</span>
+        <span className="t">
+          <b>{tenCuoi(M)}</b>
+        </span>
+        <span className="m">
+          {!mo ? (
+            <ChuaToi truoc={'phần ' + NP} />
+          ) : H ? (
+            <>
+              <span className={'tag er-t-' + H.c}>{H.t}</span>
+              {!con && !L.done && (S.self || []).length ? chu('lsEndSelf', 'Còn phần tự đánh giá') : null}
+            </>
+          ) : L.done ? (
+            chu('lsEndDone', 'Đã hoàn thành')
+          ) : (
+            chu('lsEndNew', 'Sẵn sàng')
+          )}
+        </span>
+      </span>
+    </button>
+  );
+}
+function DongBai({ M, s, si }: { M: MayBaiHoc; s: BuoiHoc; si: number }) {
+  const day = s.id === M.S.id,
+    mo = A.sessionUnlocked(si, M.SS) || day,
+    st = A.sessionStats(s),
+    xo = M.moBai.has(s.id) && mo,
+    tt = !mo ? 'locked' : st.pct >= M.PASS - EPS ? 'passed' : st.started ? 'doing' : 'new',
+    H = A.hw && mo && (st.done || st.doneN >= st.total) && !day ? A.hw.nav(s) : null; /* buổi khác đã học xong mà còn bài chưa nộp */
+  return (
+    <div className={'ses' + (xo ? ' open' : '') + (day ? ' here' : '')}>
+      <button className={'ses-h st-' + tt} data-ses={s.id} aria-expanded={xo} aria-disabled={mo ? undefined : true} onClick={() => M.chonBai(s)}>
+        <span className={'pring ' + tt} style={kieu({ '--p': mo ? st.prog : 0 })}>
+          <span>{tt === 'passed' ? <Icon ve="check" s={16} /> : st.prog + '%'}</span>
+        </span>
+        <span className="l-tx">
+          <span className="k">
+            {'Bài ' + s.no}
+            {day ? (
+              <>
+                {' '}
+                <em className="now-pill">Đang học</em>
+              </>
+            ) : null}
+            {A.nguonBai ? <Html h={' ' + A.nguonBai(M.CID, s)} /> : null}
+          </span>
+          <span className="t">{s.title}</span>
+          <span className="m">{s.parts.length + ' phần' + (M.khoa.mins ? '' : ` · ${s.mins} phút`)}</span>
+          {H && H.left ? (
+            <span className="m">
+              <span className={'tag er-t-' + H.c}>{H.t}</span>
+            </span>
+          ) : null}
+        </span>
+        <span className="chev">{mo ? <MuiXuong s={16} /> : null}</span>
+      </button>
+      {xo ? (
+        <div className="parts">
+          {s.parts.map((_, pi) => (
+            <DongPhan key={pi} M={M} s={s} si={si} pi={pi} />
+          ))}
+          {day ? <MucCuoi M={M} /> : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+const tenChang = (c: KhoaHoc) => {
+  const r = A.stageRange(c),
+    x = A.speedTx(c);
+  return r ? t('ownStage', { chang: r }) + (x ? ' ' + x : '') : A.courseName(c);
+};
+/* Một chặng. Dưới tên chặng là 3 ô tốc độ như ở trang khóa, bấm ô nào hiện bài của ô đó; khách chỉ học thử nên không hiện */
+function DongChang({ M, c, trong }: { M: MayBaiHoc; c: KhoaHoc; trong: ReactNode }) {
+  const { CID } = M,
+    nay = c.id === A.gocChang(M.khoa).id,
+    mo = nay ? M.moNay : M.moChang.has(c.id),
+    khach = !!(A.auth && A.auth.guest),
+    O = A.tocDoCua(c, CID),
+    hocDuoc = (x: KhoaHoc | null): x is KhoaHoc => !!x && (x.id === CID || (A.courseHasLessons(x) && A.courseAccess(x.id) === 'on')),
+    dangHoc = !khach && A.examCur ? A.examCur(c.exam) : null,
+    theoId = dangHoc ? dangHoc.id : undefined,
+    co = O.map((o) => o.c).filter(hocDuoc),
+    theo = (nay ? M.khoa : co.slice().sort((a, b) => A.courseDoneN(b) - A.courseDoneN(a))[0]) || c,
+    xem = co.find((x) => x.id === M.xemTocDo[c.id]) || theo,
+    day = xem.id === CID,
+    phu = [mo || !theo.altOf ? '' : A.tenTocDo(A.speedOf(theo)), nay && !mo ? t('ckAt', { n: M.S.no }) : A.courseDoneTx(theo)].filter(Boolean).join(' · '),
+    bai = mo && !day ? A.sessionsOf(xem.id) : [];
+  return (
+    <section className={'stg' + (mo ? ' mo' : '') + (nay ? ' on' : '')}>
+      <button
+        type="button"
+        className="stg-h"
+        data-stg={c.id}
+        aria-expanded={mo}
+        aria-controls={mo ? 'stg-' + c.id : undefined}
+        onClick={() => M.batChang(c.id, nay)}
+      >
+        <Html h={A.oChang(theo, nay)} />
+        <span className="stg-t">
+          <b>
+            {tenChang(c)}
+            {A.nguonChang ? <Html h={' ' + A.nguonChang(theo)} /> : null}
+          </b>
+          <small>{phu}</small>
+        </span>
+        <span className="chev">
+          <MuiXuong s={16} />
+        </span>
+      </button>
+      {mo && !khach ? (
+        <div className="sp-g stg-sp" role="group" aria-label={t('spGroup', { chang: A.stageRange(c) || c.target || '' })}>
+          {O.map((o) => (
+            <Html
+              key={o.sp}
+              h={A.oTocDo(o, {
+                hep: 1,
+                chon: 1,
+                nay: !!o.c && o.c.id === theoId,
+                mo: !!o.c && o.c.id === xem.id,
+                tat: !!o.c && !hocDuoc(o.c),
+                at: o.c ? `data-stgsp="${A.esc(c.id)}:${A.esc(o.c.id)}"` : '',
+              })}
+            />
+          ))}
+        </div>
+      ) : null}
+      {/* Xem bài của tốc độ, chặng khác chỗ đang theo: có nút đổi hẳn sang đó, để Trang chủ, Lộ trình theo cùng. Làm thử một bài thì chỗ đang theo không đổi */}
+      {mo && dangHoc && xem.id !== theoId && A.startValid(xem.exam, xem.id) && A.courseAccess(xem.id) === 'on' && A.courseDoneN(xem) < A.courseTotalN(xem) ? (
+        <div className="stg-ch">
+          <button type="button" className="btn btn-sm b-o" data-stghoc={xem.id} onClick={() => M.hocChang(xem)}>
+            {t(A.gocChang(dangHoc) === c ? 'spPick' : 'stPick')}
+          </button>
+        </div>
+      ) : null}
+      {!mo ? null : day ? (
+        <div className="stg-b" id={'stg-' + c.id}>
+          {trong}
+        </div>
+      ) : (
+        <div className="stg-l" id={'stg-' + c.id}>
+          {bai.map((s, i) => {
+            const xong = A.sessionStats(s).done;
+            return A.sessionUnlocked(i, bai) ? (
+              <a key={s.id} className={xong ? 'xong' : ''} href={A.url.lesson(s.id)}>
+                <i>{xong ? <Icon ve="check" s={15} /> : s.no}</i>
+                <span>
+                  {s.title}
+                  {A.nguonBai ? <Html h={' ' + A.nguonBai(xem.id, s)} /> : null}
+                </span>
+              </a>
+            ) : (
+              <button key={s.id} type="button" className="cho" data-stgs={`${xem.id}:${i}`} onClick={() => M.sangChang(xem, i, tenChang(xem))}>
+                <i>{s.no}</i>
+                <span>{s.title}</span>
+                <Icon ve="lock" s={13} />
+              </button>
+            );
+          })}
+          <a className="het" href={A.url.course(xem.id)}>
+            {t('ckNavAll') + ' '}
+            <Icon ve="next" s={14} />
+          </a>
+        </div>
+      )}
+    </section>
+  );
+}
+export function MucLuc({ M }: { M: MayBaiHoc }) {
+  const { SS, CID, khoa, S } = M,
+    khach = !!(A.auth && A.auth.guest),
+    goc = A.gocChang(khoa),
+    /* Các chặng khác của khóa: thu gọn, bấm là xổ danh sách bài. Khách chỉ học thử nên chỉ thấy chặng đang mở */
+    CH = !A.examStages
+      ? []
+      : khach
+        ? [goc]
+        : A.examStages(khoa.exam, CID).filter((c) => !c.altOf && (c.id === goc.id || (A.courseHasLessons(c) && A.courseAccess(c.id) === 'on'))),
+    ky = CH.find((c) => c.id === goc.id),
+    UP = A.upcomingOf(CID),
+    moHet = !!A.store.get().unlockAll;
+  const trong = (
+    <>
+      {SS.map((s, si) => (
+        <DongBai key={s.id} M={M} s={s} si={si} />
+      ))}
+      {UP.slice(0, 3).map((u) => (
+        <div className="ses" key={'up' + u.no}>
+          <div className="ses-h st-locked" aria-disabled="true">
+            <span className="pring locked">
+              <span>
+                <Icon ve="lock" s={14} />
+              </span>
+            </span>
+            <span className="l-tx">
+              <span className="k">{`Bài ${u.no} · Sắp mở`}</span>
+              <span className="t">{u.title}</span>
+              <span className="m">{u.focus}</span>
+            </span>
+          </div>
+        </div>
+      ))}
+      {UP.length > 3 ? <a className="l-more" href={'#/khoa-hoc/' + CID}>{`+ ${UP.length - 3} bài nữa sắp mở · xem lộ trình`}</a> : null}
+    </>
+  );
+  return (
+    <nav className={'l-nav' + (M.moMucLuc ? ' show' : '')} data-tour-at="lesson-nav" aria-label="Nội dung khóa học">
+      <Html
+        h={
+          '<div class="l-grip" role="separator" aria-orientation="vertical" aria-valuenow="320" aria-valuemin="0" aria-valuemax="560" tabindex="0" aria-label="Bấm để thu gọn hoặc mở mục lục, kéo để đổi độ rộng" title="Bấm để thu gọn/mở · kéo để đổi độ rộng"><i></i></div>'
+        }
+      />
+      <button className="l-toggle" data-act="navtoggle" aria-expanded={M.moMucLuc} onClick={M.batMucLuc}>
+        <span>
+          <span className="k">{`Bài ${S.no} › ${M.cuoiBai ? tenCuoi(M) : `Phần ${M.L.part + 1}: ${M.phan.name}`}`}</span>
+          <b>Nội dung khóa học</b>
+        </span>
+        <span className="chev">
+          <MuiXuong />
+        </span>
+      </button>
+      <div className="l-panel">
+        <div className="h">
+          <div className="l-hd">
+            <b>{ky ? t('ckTitle', { kythi: ky.exam }) : 'Khóa ' + (A.courseName(khoa) || 'khóa học')}</b>
+          </div>
+          <small>
+            {khach
+              ? t('guestLessonSub') || 'Học thử Bài 1, chưa cần tài khoản'
+              : CH.length > 1
+                ? t('ckSum', { n: CH.length, bai: CH.reduce((n, c) => n + A.courseTotalN(c), 0) })
+                : `${SS.length + UP.length} bài${UP.length ? ` · ${SS.length} bài đang mở` : ''}`}
+          </small>
+        </div>
+        {ky ? CH.map((c) => <DongChang key={c.id} M={M} c={c} trong={trong} />) : trong}
+        <div className="l-foot">
+          <Html h={A.tiengSw()} />
+          {khach ? null : (
+            <button className="switch" role="switch" data-act="unlockall" aria-checked={moHet} title="Mở khóa toàn bộ các bài và phần" onClick={M.batMoHet}>
+              <span className="sw-l">Mở khóa toàn bộ</span>
+              <span className="sw" aria-hidden="true">
+                <i />
+              </span>
+            </button>
+          )}
+          <div className="legend">
+            <span>
+              <i style={{ background: 'var(--red)' }} />
+              Đang làm
+            </span>
+            <span>
+              <i style={{ background: 'var(--grn)' }} />
+              Đúng
+            </span>
+            {A.rule('partial') !== false ? (
+              <span>
+                <i style={{ background: '#F5C26B' }} />
+                Đúng một phần
+              </span>
+            ) : null}
+            <span>
+              <i style={{ background: '#F4A6AC' }} />
+              Sai
+            </span>
+            <span>
+              <i style={{ background: 'var(--soft)', border: '1px solid var(--line2)' }} />
+              Chưa làm
+            </span>
+          </div>
+        </div>
+        <p className="l-rule">
+          <Icon ve="bulb" s={13} />
+          {' ' +
+            (moHet
+              ? `Các bài và phần đang mở hết. Bạn tắt nút gạt nếu muốn học theo thứ tự (cần đạt ${A.passPct()}%).`
+              : `Bạn nên học lần lượt và làm đúng từ ${A.passPct()}% rồi sang phần sau. Nếu muốn học trước phần nào, bạn bấm vào phần đó để mở.`)}
+        </p>
+      </div>
+    </nav>
+  );
+}

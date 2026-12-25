@@ -1,3 +1,4 @@
+import type { Cau, DemPhan, KhongCham, LamBuoi, LamPhan, PhanHoc } from '../bai-hoc/kieu';
 import type { HopHoi, Mq } from '../hoi-mentor/kieu';
 import type { CachTra, ChienDich, Don, DonCho, DonDo, Dong, DonXong, Goi, MayDon, MucGio } from '../mua/kieu';
 import type { BaiKiemTra, CauHinh, CauKiemTra, DauKetQua, DeKiemTra, HetHan, KetQua, KhaNang, LoiKetQua, LuaChon, NhuCauThang, The } from '../tu-van/kieu';
@@ -202,6 +203,8 @@ export interface Thi {
   zalo(r: DangKy): void;
 }
 export type DuLieu = {
+  lastLesson?: string; /* bài mở gần nhất */
+  lsRank?: Record<string, string>; /* danh hiệu cuối phần đã nhận → phần đã nhận */
   mentor?: { day?: string }; /* ngày đã dùng buổi Mentor gần nhất */
   orders?: DonXong[];
   gExam?: string; /* kỳ thi khách chọn */
@@ -447,6 +450,8 @@ export interface Rl {
   on(khoa: string, cau: number): boolean;
   veCau(wrap: Element | null): void;
   reset(K: string): void;
+  set(K: string, cau: number | null, doan?: number[] | null): void;
+  tab(K: string, the: 'q' | 'p'): void;
   dang(K: string): string | undefined;
   start(K: string, tab: string): void;
   cur(K: string, i: number | string): string;
@@ -473,22 +478,53 @@ export interface Tm {
   mock(o: object): string;
   practice(T: DeLuyen, t: DoGio, picks: Record<number, unknown>, con: number, bai?: string): string;
 }
+/* Dạng câu thêm (src/js/qt-them.js) */
+export type DangThem = { k?: string; name?: string; tone?: string; doneLabel?: string; doneMsg?: string; ownsAudio?: boolean; partial?: unknown };
 /* Các dạng câu (src/js/qt.js) */
 export interface Qt {
-  EXT: Record<string, { partial?: unknown } | undefined>;
+  EXT: Record<string, DangThem | undefined>;
+  owns(kind: string): boolean;
+  soft(q: CauQT, v: unknown): boolean; /* tự chấm, không có đúng sai */
+  partial(q: CauQT, v: unknown): { right: number; total: number; skip?: number } | null;
+  partOn(): boolean;
+  ngan(opts?: string[]): string;
+  haiThe(q: CauQT): boolean;
+  exCau(q: CauQT): string;
+  exText(q: CauQT): string;
+  laDe(q: CauQT): boolean;
+  tenGiang(q: CauQT): string;
+  boHinhT(t: string): string;
+  khoaBtn(a: AppCu): string;
+  isUrl(t: string): boolean;
   fresh(q: CauQT): LamQT;
   done(q: CauQT, v: unknown): boolean;
   filled(q: CauQT, v: unknown): number;
   raw(q: CauQT, v: unknown): { r: number; n: number };
   grade(q: CauQT, v: unknown): boolean;
-  body(q: CauQT, v: unknown, o: { checked: boolean; exam?: boolean; qi: string; n0?: number }): string;
+  body(
+    q: CauQT,
+    v: unknown,
+    o: {
+      checked: boolean;
+      exam?: boolean;
+      qi?: string;
+      n0?: number;
+      main?: boolean;
+      sn?: string;
+      again?: boolean;
+      khoaSc?: boolean;
+      gon?: boolean;
+      noTitle?: boolean;
+      key?: string;
+    },
+  ): string;
   name(kind: string): string;
   ownsS(kind: string): boolean;
   scriptOf(q: CauQT): string;
   userText(q: CauQT, v: unknown): string;
   answerText(q: CauQT): string;
   noText(q: CauQT, v: unknown): string;
-  click(q: CauQT, v: unknown, d: DOMStringMap, ve: () => void): void;
+  click(q: CauQT, v: unknown, d: DOMStringMap, ve: () => void): boolean | void;
   input(q: CauQT, v: unknown, o: HTMLElement): void;
   refocus(khung: Element | null | undefined, d: DOMStringMap): void;
   stop(): void;
@@ -505,6 +541,16 @@ export interface MockSets {
 }
 type OSoan = { key: string; lim: number; hints?: string[]; run?: boolean; done?: boolean };
 type OHoi = { where: string; part: string; q: string; mine: string; right?: string; key?: string; opts?: string[] };
+export type MeoLanDau = { id: string; name: string; text?: string; on?: boolean };
+/* Trình phát video tương tác (src/js/views/tvideo.js) */
+export interface TrinhVideo {
+  has(q: Cau): boolean;
+  busy(): boolean;
+  hold(): () => void; /* dừng video, trả về hàm cho chạy tiếp */
+  desc(q: Cau): string;
+  mount(khung: HTMLElement, q: Cau, x: unknown, o: { title: { k: string; t: string }; save(): void; end(): void }): void;
+  stop(): void;
+}
 export type KyNang = { name: string; icon: string; tint: string; color: string; tag?: string };
 export type Man = {
   title: string;
@@ -514,20 +560,74 @@ export type Man = {
   guard?: () => string | null;
   full?: boolean;
   html: () => string;
-  mount: () => void;
+  mount: (o?: HTMLElement) => void;
   unmount: () => void;
   re: () => void;
 };
 export interface AppCu {
-  store: { get(): DuLieu; addTest(o: Record<string, unknown>): void; save(): void; markDay(): void; streak(): number; reset(): void };
+  store: {
+    lesson(bai: string): LamBuoi;
+    get(): DuLieu;
+    addTest(o: Record<string, unknown>): void;
+    save(): void;
+    markDay(): void;
+    streak(): number;
+    reset(): void;
+  };
   loc: { hash: string; replace(k: string): void };
   icon: Record<string, (s?: number) => string>;
+  /* Màn học một bài (next/man/bai-hoc/). Cách đếm câu, kết quả từng phần: src/js/util.js, store.js */
+  norm(s?: string | null): string;
+  nhieuCau(q: Cau): boolean;
+  soMan(q: Cau): number;
+  sttMan(p: PhanHoc, gi: number, si: number): number;
+  qnOf(q: Cau, qn: [number, number]): [number, number];
+  ptOf(dung?: boolean, pt?: [number, number]): number;
+  ptSum(res: LamPhan['res'], pt: LamPhan['pt']): number;
+  resPts(ps?: LamPhan): number;
+  bestRes(ps?: LamPhan): LamPhan['res'];
+  bestPt(ps?: LamPhan): NonNullable<LamPhan['pt']>;
+  pgLeft(ps: LamPhan, gi: number): boolean;
+  phanCoBai(ps?: LamPhan): boolean;
+  partTally(p: PhanHoc, ps?: LamPhan, luotNay?: boolean): DemPhan;
+  tallyPct(t: DemPhan): number;
+  khongCham(p: PhanHoc, ps?: LamPhan, luotNay?: boolean): KhongCham;
+  manXong(p: PhanHoc, ps?: LamPhan): number;
+  selfMark(q: Cau): boolean;
+  partType(p: PhanHoc): string;
+  passPct(): number;
+  sesFree(bai: string): boolean;
+  lessonRank(ti: number): { title: string };
+  lessonIsTest(p: PhanHoc): boolean;
+  lessonIsEntry(p: PhanHoc): boolean;
+  lessonTips(p: PhanHoc, q: Cau, xong: boolean): string[];
+  rlTop?: () => void;
+  sauDongBo?: () => boolean;
+  meoHopKyNang(h: MeoLanDau | undefined, q: Cau): boolean;
+  lessonLockView(khoa: string, s: Bai): unknown;
+  lowerCourse(khoa: string): KhoaHoc | null;
+  studioSi(khoa: string, s: Bai): number;
+  notesHas(s: Bai): { vocab?: unknown; grammar?: unknown };
+  deBai(t: string): [string, string];
+  picBad(url: string): boolean;
+  sqFit(khung: Element | null, d?: number): void;
+  zf?: () => number;
+  buddySay(kieu: string, hat?: number, mood?: string): string;
+  buddyEvent?: (viec: string, v?: { n: number }) => void;
+  HINTS?: MeoLanDau[];
+  hintSay?: (ma: string[], khoa: string, phan?: string) => string;
+  tourBtn?: () => string;
+  tourCheck?: () => void;
+  _demoSid?: string; /* link câu mẫu (soan-noi.js) */
+  _demoPi?: number;
+  tv?: TrinhVideo;
   views: Record<string, (...x: (string | undefined)[]) => unknown>;
   tts: {
     ok: boolean;
     play(t: string, xong?: (() => void) | null, cach?: unknown): boolean;
     stop(): void;
     speedBtn(cls?: string): string;
+    seekHTML(file: string): string;
     failed?: boolean;
     EXAM?: unknown;
     _a?: HTMLAudioElement | null; /* file nghe đang chạy */
@@ -540,7 +640,7 @@ export interface AppCu {
     checkout(khoa?: string): string;
     write: (cach: string, bai?: string) => string;
     mistakes(khoa: string): string;
-    lesson(bai: string): string;
+    lesson(bai: string, phan?: number): string;
     course(ma: string): string;
     exam(de: string, khongBamGio?: boolean): string;
     result(de: string): string;
@@ -613,7 +713,18 @@ export interface AppCu {
   myCourse(): string;
   sessionsOf(khoa: string): Bai[];
   findSession(id: string): Bai | undefined;
-  sessionStats(s: Bai): { done: boolean; started: boolean; pct: number; prog: number; acc: number | null; doneN: number; total: number };
+  sessionStats(s: Bai): {
+    done: boolean;
+    started: boolean;
+    pct: number;
+    prog: number;
+    acc: number | null;
+    doneN: number;
+    total: number;
+    pXong: number;
+    qN: number;
+    qOk: number;
+  };
   courseOfSession(bai: string): string;
   sessionOpen(khoa: string, bai: string): boolean;
   sessionUnlocked(i: number, S: Bai[]): boolean;
@@ -636,6 +747,9 @@ export interface AppCu {
   nguonBai?: (khoa: string, s: Bai) => string;
   nguonChang?: (c: KhoaHoc) => string;
   hw?: {
+    onNav?: () => void; /* kết quả chấm về: mục lục màn học vẽ lại mục cuối bài */
+    name(s: Bai): string;
+    card(s: Bai): string;
     nav(s: Bai): { left: number; c: string; t: string } | null;
     pull(ngay?: boolean): void;
     cids(): string[];
@@ -643,7 +757,7 @@ export interface AppCu {
     xem(s: Bai, t: ViecGiao): void;
     go(bai: string): void;
     tag(st: string[]): string;
-    tx(k: string): string;
+    tx(k: string, v?: Record<string, string>): string;
     num(n: number): string;
   };
   /* Tài liệu, bài thầy giao của mọi buổi (views/hub.js) */
@@ -946,11 +1060,11 @@ export interface AppCu {
   pace?: {
     card(): string;
     start(ma: string, o: Record<string, unknown>): void;
-    answer(ma: string, dung: boolean): unknown;
+    answer(ma: string, dung: boolean | null): unknown;
     after(x: unknown): void;
     leave(): void;
     pause(): void;
-    est: { drill(T: DeLuyen, q: CauDe): unknown };
+    est: { drill(T: DeLuyen, q: CauDe): unknown; lesson(q: Cau): unknown };
   };
   num1(n?: number | null): string;
   examOf(T: { id: string }): string;
@@ -982,7 +1096,7 @@ export interface AppCu {
     list(L: { t: string; k: string; s: string }[]): string;
   };
   sn: {
-    key(de: string, cau: string): string;
+    key(de: string, cau: string, hinh?: string[]): string;
     text(k: string): string;
     html(o: OSoan): string;
     click(d: DOMStringMap, o: OSoan): void;
@@ -1067,7 +1181,7 @@ export interface AppCu {
     daGap(ma: string): boolean;
   };
   practiceOf(id?: string): DeLuyen | null;
-  mentorAsk(o: { title?: string; where?: string; part?: string; q?: string; mine?: string; right?: string }): Promise<unknown>;
+  mentorAsk(o: { title?: string; where?: string; part?: string; q?: string; mine?: string; right?: string; opts?: string[]; key?: string }): Promise<unknown>;
   askBtn(attr: string, cls?: string): string;
   buddyArt(mood: string, cao: number): string;
   line(kieu: string, hat?: number, n?: number): string;
@@ -1080,6 +1194,7 @@ export interface AppCu {
   /* Sổ câu sai (views/mistakes.js) */
   mistakes: {
     items(S: Bai): CauSai[];
+    record(bai: string, pi: number, gi: number, q: Cau, dung: boolean, lam: object, coDung?: boolean, pt?: [number, number] | null): void;
     sum(L: CauSai[]): number;
     count(S: Bai): number;
     total(khoa: string): number;
@@ -1092,6 +1207,8 @@ export interface AppCu {
   setProfile(f: string, v: string): void;
   hien(k: string): boolean;
   titles?: {
+    pending(): unknown;
+    check(cho?: number): void;
     chip(): string;
     hint(khoa: string): string;
     count?: () => Record<string, number>;
@@ -1144,7 +1261,7 @@ export interface AppCu {
   dialog(o: Record<string, string>): Promise<unknown>;
   busyBtn<T>(p: Promise<T>, nut: Element): Promise<T>;
   rerenderView(): void;
-  wordArt(w: string, topic: string): { c1: string; c2: string; pic: string; own?: boolean };
+  wordArt(w: string, topic?: string): { c1: string; c2: string; pic: string; own?: boolean };
 }
 declare global {
   interface Window {

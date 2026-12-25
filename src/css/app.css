@@ -4603,7 +4603,7 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
   .hz-r .hz-a>.btn.b-o{background:none;min-height:44px;padding:4px}
 }
 
-/* Mẹo làm bài: đứng trên câu hỏi, thu gọn còn một dòng (views/lesson.js, tipBar) */
+/* Mẹo làm bài: đứng trên câu hỏi, thu gọn còn một dòng (next/man/bai-hoc/CauHoi.tsx, Meo) */
 .ls-tip{margin:10px 24px 0;border-radius:12px;background:var(--ambT)}.ls-tip+.foot,.ls-tip+.fb-bar,.q-more+.ls-tip{margin-top:12px}.ls-tip:has(+.fb-bar){margin-bottom:12px}
 @media (max-width:759px){.ls-tip{margin-inline:14px}}
 .ls-tip>summary{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 16px;cursor:pointer;list-style:none}

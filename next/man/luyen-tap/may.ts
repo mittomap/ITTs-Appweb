@@ -264,7 +264,7 @@ export class MayDe extends May {
     const Q = this.T.qs,
       trong = Q ? Q.map((q, i) => (this.daLam(q, i) ? -1 : i)).filter((i) => i >= 0) : [];
     if (!trong.length) return this.nop(false);
-    /* cùng hộp hỏi với buổi học (lesson.js hoiCham) */
+    /* cùng hộp hỏi với buổi học (bai-hoc/may.ts, hoiBoCau) */
     A.hoiTrong(
       trong.map((i) => i + 1),
       A.uiTx(this.pm ? 'lsTrongXem' : 'lsTrongNop'),

@@ -1,7 +1,7 @@
 /* =========================================================
    Dạng bài tập (Question Templates) theo "Tài liệu Đặc tả Dạng bài tập cho IT".
    Một chỗ duy nhất cho: tên dạng, chuyển nội dung cũ sang dạng mới, kiểm tra lỗi, chấm điểm,
-   vẽ phần làm bài và xử lý thao tác. Dùng chung cho Buổi học (lesson.js), Luyện tập (practice.js),
+   vẽ phần làm bài và xử lý thao tác. Dùng chung cho Buổi học (next/man/bai-hoc/), Luyện tập (next/man/luyen-tap/),
    trình soạn (studio.js), công cụ nhập (scripts/import-content.js) và kiểm tra (scripts/check-sessions.js).
 
    Mã dạng (question_type)  kind trong dữ liệu app   Tên hiện trên giao diện
@@ -50,7 +50,7 @@
   PAGES.forEach((t) => { BY_K[t.k] = t; });
   /* Dạng làm được bên trong Bài đọc / nghe và trong đề Luyện tập */
   const SUB = ['mc', 'ms', 'tf', 'fill', 'dd', 'open', 'hot'];
-  /* Câu hỏi khi video dừng (Video tương tác): các dạng trả lời gọn ngay dưới video. Dạng viết dài, ghi âm, bài đọc nhiều câu, và match, order (do lesson.js vẽ) làm ở trang riêng */
+  /* Câu hỏi khi video dừng (Video tương tác): các dạng trả lời gọn ngay dưới video. Dạng viết dài, ghi âm, bài đọc nhiều câu, và match, order (do màn học vẽ) làm ở trang riêng */
   const ASK = SUB.concat('cat', 'tn', 'lm', 'tb', 'lb', 'seq');
   /* Dạng khai ở file khác (qt-them.js): EXT[kind] = { done, grade, answer, user, est, body, click, input, err, migrate, toSpec, fromSpec, partial, soft, sub } */
   const EXT = {};

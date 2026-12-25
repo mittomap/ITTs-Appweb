@@ -85,7 +85,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
   - Trong trang học: bấm bài học/phần chưa tới lượt ở mục lục, hoặc nút "Sang phần ..." ở màn kết quả phần chưa đạt, cũng hỏi như trên. Bài đã tự mở thì mọi phần trong bài học mở hết.
   - Nút gạt "Mở khóa toàn bộ" ở đầu mục lục trang học vẫn giữ (`S.unlockAll`), tắt đi thì các bài đã tự mở vẫn mở.
   - Chữ trên nhãn, nút và hộp hỏi sửa ở admin › Quy tắc học (`RULES.skipBadge`, `skipBtn`, `skipTitle`, `skipAsk`, `skipOk`, `skipBack`, `skipAll`; `{s}` = bài học/phần định mở, `{prev}` = bài học/phần nên học trước, `{pct}` = mốc, `{be}` = tên bé). Bật Sửa trực tiếp trên app thì hộp hỏi có nút "Sửa lời nhắc này" mở ngay ngăn soạn tại Quy tắc học.
-- **File chính:** `src/js/views/lesson.js`, `src/js/views/pages.js` (trang chủ, danh sách khóa, chi tiết khóa), dữ liệu `src/js/data/courses.js`, `vstep.js`, `roadmap.js`.
+- **File chính:** `next/man/bai-hoc/`, `src/js/views/pages.js` (trang chủ, danh sách khóa, chi tiết khóa), dữ liệu `src/js/data/courses.js`, `vstep.js`, `roadmap.js`.
 - **Dữ liệu:** `S.lessons[<mã bài học>]` (đáp án, phần, combo, `done`; `notes` cũ đã chuyển sang câu hỏi Mentor), `S.lastLesson`.
 - **Bài học mọi khóa:** khóa nào có bài đã soạn (`COURSE_SESSIONS`) thì trang khóa hiện danh sách bài học, vào học từng phần như B1, có Sổ câu sai riêng (`#/khoa-hoc/<khóa>/so-cau-sai`). Khóa chưa mua chỉ hiện bài học khi xem trước trong trình soạn hoặc bật Sửa trực tiếp.
 - **Nội dung mẫu:** Pre-VSTEP (id `vstep-a2`) đủ 24 bài (`data/sessions-vstep-a2.js`), VSTEP B1 đủ 27 bài (Sheet sale 17/12/2026 tô đỏ và ghi "BỎ" bài 28 Full Mock 2 trên máy, 29 Chữa Mock 2, 30 Tổng kết; anh xác nhận B1 còn 27 bài) (`data/sessions-vstep-b1.js` nối tiếp bài 1–2 trong `vstep.js`), VSTEP B2 36 bài (`data/sessions-vstep-b2.js`); VSTEP B1 Cấp tốc (`vstep-b1ct`, 12 bài) mới có lộ trình bài học và trang giới thiệu, chưa có bài trong app (khóa Luyện đề `vstep-ld` cũ đã bỏ cùng `sessions-vstep-ld.js`); APTIS A2 24 bài, APTIS B1 24 bài, B1 Fast Track 16 bài, APTIS B2 24 bài (`sessions-aptis-a2.js`, `sessions-aptis-b1.js`, `sessions-aptis-b1ft.js`, `sessions-aptis-b2.js`, lộ trình APTIS ở `syllabus-aptis.js`); nguồn, khuôn và danh sách cần giáo viên soát ở [06-noi-dung-mau-cac-khoa.md](06-noi-dung-mau-cac-khoa.md). Kiểm tra: `node scripts/check-sessions.js`.
@@ -143,7 +143,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
   - **Điện thoại (≤ 900px):** hai tab "Bài đọc / Câu hỏi" dính dưới thanh đầu bài, tab Câu hỏi có số câu đã làm; nút "Đoạn 2" chuyển sang tab Bài đọc và cuộn tới đoạn đó. Trang Đọc trong bài học không chia tab (mỗi trang một câu).
   - **Kết quả:** bé đồng hành (Cam / Đào / Dâu theo lựa chọn) nhận xét theo tỉ lệ đúng, nhắc câu bỏ trống và dạng câu (hoặc phần đề) sai nhiều nhất; mỗi câu có lời giải bé nói; Luyện tập có bộ lọc "Câu sai, bỏ trống".
 - **Dữ liệu nội dung:** trường `para` (đoạn liên quan) của câu Đọc, xem [quy ước nhập](05-quy-trinh-nhap-tai-lieu.md#trường-đoạn-liên-quan-para). Không có `para` thì app tự nhận: câu hỏi ghi "paragraph 2 / the last paragraph", câu hỏi về cả bài (mainly about, best title…), giải thích ghi "đoạn 2 / đoạn cuối", hoặc câu trích “…” trong giải thích nằm nguyên văn trong bài. Hiện 283/283 câu Đọc có bài nhiều đoạn đã nhận được đoạn (6 câu ghi `para` tay). Kiểm tra: `node scripts/para-coverage.js --list`.
-- **File chính:** `src/js/rl.js` (dùng chung: `A.rl.paras/guess`, `passage`, `nav`, `tabs`, `flagBtn`, `say`, `explain`), gắn vào `next/man/luyen-tap/`, `next/man/thi-thu/`, `views/lesson.js`; CSS cuối `src/css/app.css` (mục "Đọc – Nghe sinh động").
+- **File chính:** `src/js/rl.js` (dùng chung: `A.rl.paras/guess`, `passage`, `nav`, `tabs`, `flagBtn`, `say`, `explain`), gắn vào `next/man/luyen-tap/`, `next/man/thi-thu/`, `next/man/bai-hoc/`; CSS cuối `src/css/app.css` (mục "Đọc – Nghe sinh động").
 - **Lưu trên máy:** đánh dấu nằm trong bài làm dở (`fl` trong `itts-exam-*` và `itts-mock-*`). Trạng thái câu đang chọn / tab chỉ trong phiên.
 - **Giới hạn:** câu Nghe chưa gắn mốc thời gian audio (khi có file audio thật nên tô theo đúng đoạn đang phát). Bài điền từ (cloze), nối thông báo, điền form của đề A2 không có đoạn liên quan.
 
@@ -166,7 +166,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 - **Mô tả (22/12/2026):** câu nhiều ý (ghép, điền từ, điền bảng, sơ đồ, sắp xếp đoạn, phân loại, nối cặp, chọn nhiều đáp án, tô từ, bài đọc nhiều câu) thì mỗi ý đúng được tính điểm riêng thay vì sai một ý là mất cả câu.
 - **Công thức** (`A.qt.raw`, `A.qt.points` trong `src/js/qt.js`, trả `{ r: ý đúng, n: tổng ý }`): chọn nhiều đáp án, tô từ = ý đúng trừ ý chọn thừa, không dưới 0; bấm hết mọi ô được 0. Câu một đáp án: 1 ý. Câu tự chấm: 0 ý, không tính điểm.
 - **Công tắc:** admin › Cài đặt › Quy tắc học › **Chấm từng phần** (`RULES.partial`, mặc định bật) và **mốc % bé không tính là sai liên tiếp** (`RULES.partialKeep`, mặc định 60). Tắt thì sai một ý là cả câu sai. Thi thử luôn tính từng ý.
-- **Bấm giờ trong bài học (23/12/2026):** lời dặn có số phút thì hiện nút Bấm giờ, đếm ngược tại chỗ, hết giờ chỉ nhắc (`gioHTML` trong `lesson.js`; chữ: `lsClock…`). Đúng dưới 50% thì Xem câu sai là nút chính.
+- **Bấm giờ trong bài học (23/12/2026):** lời dặn có số phút thì hiện nút Bấm giờ, đếm ngược tại chỗ, hết giờ chỉ nhắc (`BamGio` trong `next/man/bai-hoc/CauHoi.tsx`; chữ: `lsClock…`). Đúng dưới 50% thì Xem câu sai là nút chính.
 - **Bài học:** ô vàng "Đúng một phần"; tiến độ, mốc qua phần tính theo phần lẻ (vd 2/3 hoạt động). Luôn đứt chuỗi combo và vào Sổ câu sai. Làm lại thì theo kết quả mới nhất.
 - **Luyện tập, đề Tổng hợp:** điểm cộng theo ý, đơn vị ghi là "ý" khi đề có câu nhiều ý. **Luyện nhanh, thống kê điểm yếu:** cộng phần lẻ. **Sổ câu sai:** nhãn "Đúng 2/3 ý"; câu dạng khác làm lại ngay trong sổ bằng đúng dạng đó.
 - **Dữ liệu:** `S.lessons[..].parts[..].pt = { trang: [đúng, tổng] }` cạnh `res`; bài cũ không có `pt` thì tính như trước, không chấm lại. Hàm chung: `A.ptOf, A.ptSum, A.resPts` (`src/js/util.js`), `A.qPts, A.setPts` (`qbank.js`). Chỗ nào cần điểm thì gọi các hàm này, đừng đếm `res === true`.
@@ -197,7 +197,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
   - **Mốc so sánh:** thời gian dự kiến ước theo độ dài nội dung (`A.pace.est`: số từ cần đọc, độ dài audio, số thẻ, số cặp, số từ phải viết) và trung vị nhịp của chính học viên.
   - **Ngưỡng kết luận:** ≥ 15 lần đo hợp lệ mới tính nhịp chung; ≥ 5 lần cùng dạng mới nói về dạng đó; ≥ 3 phần học đo đủ (≥ 80% số trang) mới chỉnh lộ trình.
   - **Dùng vào:** (1) Lộ trình: thời lượng bài học nhân hệ số = trung vị (thời gian thật của phần / thời lượng chuẩn của phần), giới hạn 0,7–1,6, làm tròn 5 phút. (2) Bong bóng bé nhắc `rush` khi 3/6 câu gần nhất làm dưới 1/3 thời gian dự kiến mà sai (tối đa 1 lần / 15 phút). (3) `slowWrong` / `slowOk` khi một dạng chậm hơn 1,6 lần nhịp chung (và hơn 1,3 lần dự kiến), tùy còn sai nhiều (< 70% đúng) hay không; mỗi dạng tối đa 1 lần / 3 ngày; không đè lời nhắc khác vừa hiện. (4) Thẻ "Nhịp học của bạn" ở trang Tiến độ. (5) Admin › Việc cần xử lý › Câu học viên hay vấp (`#/noi-dung-can-xem-lai`, link cũ `#/toc-do-hoc` vẫn mở được; trước đây tên là “Tốc độ học”): dành cho người soạn nội dung, liệt kê hoạt động học viên làm lâu bất thường hoặc hay sai, kèm nhận xét bằng lời (Lâu và hay sai, Hay sai, Hay làm vội, Lâu hơn dự kiến) và gợi ý nên sửa gì, nút Sửa nội dung mở đúng hoạt động. Chưa đủ 15 lượt làm thật (bản demo không có máy chủ) thì trang hiện **số liệu mẫu** có nhãn rõ, sinh từ các hoạt động thật của 3 bài đầu và đề luyện tập (`paceSample()` trong `src/admin/admin.js`). Cách tính và ngưỡng nằm trong mục thu gọn “Cách tính số liệu (dành cho kỹ thuật)”. `A.pace.stats(list)` nhận danh sách mẫu tùy chọn.
-- **File chính:** `src/js/pace.js` (`A.pace`); gắn vào `views/lesson.js`, `views/qbank.js` (Luyện nhanh / Luyện dạng), `views/plan.js`, `views/pages.js` (Tiến độ), `bubble.js` (câu `rush`, `slowWrong`, `slowOk`), `src/admin/admin.js` (`paceReport`). Kiểm thử: `scripts/pace-test.js`.
+- **File chính:** `src/js/pace.js` (`A.pace`); gắn vào `next/man/bai-hoc/`, `views/qbank.js` (Luyện nhanh / Luyện dạng), `views/plan.js`, `views/pages.js` (Tiến độ), `bubble.js` (câu `rush`, `slowWrong`, `slowOk`), `src/admin/admin.js` (`paceReport`). Kiểm thử: `scripts/pace-test.js`.
 - **Dữ liệu:** `S.pace.s` (tối đa 500 mẫu `{ k, kd, sk, t, e, ok, at, d?, x?, dx?, rd?, rl? }`), `S.pace.nudge` (lần nhắc gần nhất), `sessionStorage itts-pace-cur` (phần đang đo, để cộng tiếp khi tải lại).
 - **Giới hạn:** chưa đo đề Luyện tập có bộ đếm và Thi thử (đã có Nhận xét thời gian riêng), chưa đo module. Số liệu chỉ trên một máy; admin chỉ thấy số liệu của trình duyệt đang mở (admin chạy riêng không thấy). Mốc dự kiến là ước tính, cần dữ liệu nhiều học viên để hiệu chỉnh.
 
@@ -309,7 +309,7 @@ Anh chốt: coi như app đã ra mắt; vào app mà chưa đăng nhập là **k
   - Câu hỏi cũ: ghi chú "hỏi giáo viên" còn trong máy học viên (`S.lessons[id].notes`) được chuyển một lần thành tin nhắn hỏi gửi Mentor (nguồn "từ sổ hỏi giáo viên cũ"); dòng chỉ có vị trí mà chưa ghi gì thì bỏ.
 - **Admin:** câu hỏi hiện kèm khối ngữ cảnh, nguồn (từ nút trong bài, từ sổ cũ, từ hàng chờ khi hết ca) và nhãn "hỏi thử miễn phí". Chữ trên nút, gợi ý trong ô, lời mời mua gói, số câu hỏi thử sửa ở Mentor › Khung giờ & phòng (`qBtn`, `qPh`, `qBuy`, `freeAsks`).
 - **Tour:** bước mới `lesson:ask-mentor` (trong `A.TOUR_NEW`, tự chạy cả với học viên đã xem tour bài học, chạy khi nút hiện).
-- **File chính:** `src/js/report.js` (`A.askBtn`), `views/lesson.js`, `mistakes.js`, `wbook.js`, `views/mentor.js` (`A.mentorAsk`), `mentorq.js` (`ctx`, `freeLeft`, chuyển ghi chú cũ).
+- **File chính:** `src/js/report.js` (`A.askBtn`), `next/man/bai-hoc/`, `mistakes.js`, `wbook.js`, `views/mentor.js` (`A.mentorAsk`), `mentorq.js` (`ctx`, `freeLeft`, chuyển ghi chú cũ).
 - **Dữ liệu:** câu hỏi nằm trong `localStorage['itts-mentor-q'].asks` (thêm `ctx`, `trial`, `from: 'lesson' | 'note'`), lượt hỏi thử đã dùng `S.mentorFree`.
 
 ### 15b. Hỏi Mentor qua Zoom (hàng chờ)
@@ -646,7 +646,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Lỗi cũ:** trang Tự đánh giá dùng bảng 4 cột (Tôi có thể… / Chắc chắn / Chưa chắc / Nếu chưa chắc). Trên điện thoại bảng bị chuyển thành khối và ẩn dòng tiêu đề, nên mỗi tiêu chí còn 2 nút tròn xếp dọc không có chữ, lệch và rớt hàng.
 - **Bây giờ:** mỗi tiêu chí là một dòng: chữ tiêu chí, bên phải là thanh chọn dạng viên `.sh-seg` (cùng mẫu với thanh chọn bé, chọn khóa gia hạn) gồm **Chắc chắn** (xanh) / **Chưa chắc** (vàng), bấm lại để bỏ chọn. Dưới là dòng gợi ý có icon bóng đèn “Nếu chưa chắc: …”, đậm hơn khi đã chọn Chưa chắc. Điện thoại: thanh chọn nằm ngay dưới tiêu chí, thẳng lề trái (không đủ chỗ đứng cạnh chữ).
 - **Sửa được:** tiêu chí và gợi ý ôn lại vẫn ở admin › bài học › Tự đánh giá cuối bài học (hoặc Sửa trang này trên app). Chữ 2 nút và nhãn “Nếu chưa chắc:” ở admin › Cài đặt › Quy tắc học (`selfYes`, `selfNo`, `selfTip`).
-- **File:** `src/js/views/lesson.js` (`selfPage`), `src/css/app.css` (`.self-row`, `.self-seg`, `.self-tip`), `src/js/data/settings.js`.
+- **File:** `next/man/bai-hoc/` (`CuoiBai.tsx`), `src/css/app.css` (`.self-row`, `.self-seg`, `.self-tip`), `src/js/data/settings.js`.
 
 ## Early bird: giá ưu đãi chung trong một khung giờ (14/12/2026)
 - **Sửa 16/12/2026 (Early bird bán 0đ)**: trước đây ô giá trong admin là ô số không xóa trống được, giá mặc định 0, nên bật Early bird là thành tặng miễn phí. Nay: ô trống = giữ giá thường (`A.ebNum`, cả `priceFull`); gõ "1.990.000" hiểu là 1990000; dưới ô có nút **Giữ giá thường** và dòng nhắc đỏ khi để 0đ hoặc thấp hơn 10% giá thường; khung xem trước nhắc khi 0đ và khi bật mà chưa có giá nào. Cả hai ô trống thì không có ưu đãi, dải không hiện. Ô nào trống thì chữ trên dải tự bỏ vế câu nói về giá đó (`A.ebDrop`), không ghi "Khóa lẻ còn <giá thường>". Website dùng đúng quy tắc này (site.js, render.js, sync-from-app.js). Đợt 0đ đang chạy đã tắt theo lựa chọn của anh.
@@ -1001,16 +1001,16 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Sửa trong admin:** Chữ trên app: `lsExit`, `lsExitShort`, `rsTitle`, `rsBody`, `rsBodyAgain`, `rsOk`, `rsCancel`, `rsToast`, `rsSide`, `rsPick`, `rsPrev`, `rsNow`, `rsPickHint`, `rsKeepOld`, `rsUseNew`, `rsKeptOld`, `rsKeptNew`, `rsDoneTitle`, `rsPickLock`, `rsLeftHead`, `rsLeftTitle`, `rsLeft`, `rsGo`, `rsQuit`. Dữ liệu theo cách cũ (tự giữ điểm cao nhất) được `A.rsMig` chuyển một lần, không tụt điểm. Sổ tay mục "Làm lại cả phần".
 - **Dữ liệu mẫu:** `VER` trong `demo.js` lên 2 (17/12) để dựng lại bộ mẫu một lần, trả Phần 1 Bài 1 anh lỡ xóa bằng bản cũ.
 - **Người duyệt độc lập** (bản đầu) bắt được: mục lục và dãy số mâu thuẫn khi đang làm lại, số đã làm tụt giữa chừng, lời nhắc chưa đạt khi phần sau đã mở, X chỉ có icon, chữ "XP vẫn giữ" chưa đúng, câu sai dữ liệu cũ mất khỏi sổ. Còn để sau: nội dung phần bị bớt/đổi thứ tự trang thì `top` vẫn theo số trang cũ (lỗi có sẵn với `res`).
-- **File:** `src/js/util.js` (`A.bestRes`), `src/js/views/lesson.js`, `src/js/views/pages.js`, `src/css/app.css` (`.q-exit`, `.rs-pick`), `src/js/data/settings.js`, `src/js/data/guidebook.js`, `src/admin/admin.js`, `src/js/demo.js`, `scripts/guidebook/shots.js`.
+- **File:** `src/js/util.js` (`A.bestRes`), `next/man/bai-hoc/`, `src/js/views/pages.js`, `src/css/app.css` (`.q-exit`, `.rs-pick`), `src/js/data/settings.js`, `src/js/data/guidebook.js`, `src/admin/admin.js`, `src/js/demo.js`, `scripts/guidebook/shots.js`.
 
 ## Dãy số hoạt động trong bài học gọn một dòng (17/12/2026)
 
 - **Vì sao:** anh gửi ảnh phần có 29 hoạt động, ô số 1–29 xuống hai dòng. Muốn: nhiều số thì ẩn bớt, gần tới thì hiện tuần tự, ẩn số đã qua, gọn một dòng. Nguyên tắc: docs/10 mục 26.
-- **Mô tả:** thẻ tiến trình phần (`squares()` trong `views/lesson.js`) in đủ ô số, `A.sqFit` đo bề ngang rồi chỉ hiện số vừa một dòng (máy tính 1440: khoảng 16 số; điện thoại 390: 8 số; 320: 6 số), trượt theo hoạt động đang làm; nút "…" hai đầu để lật xem nhóm số trước/sau; dải màu mảnh bên dưới hiện đúng/sai của cả phần. Đổi cỡ cửa sổ, thu/mở mục lục thì tự đo lại (ResizeObserver). Thay cách cũ (luôn hiện số đầu, số cuối và 2 số quanh số đang làm, giữa là "…" tĩnh).
+- **Mô tả:** thẻ tiến trình phần (`DaySo` trong `next/man/bai-hoc/`) in đủ ô số, `A.sqFit` đo bề ngang rồi chỉ hiện số vừa một dòng (máy tính 1440: khoảng 16 số; điện thoại 390: 8 số; 320: 6 số), trượt theo hoạt động đang làm; nút "…" hai đầu để lật xem nhóm số trước/sau; dải màu mảnh bên dưới hiện đúng/sai của cả phần. Đổi cỡ cửa sổ, thu/mở mục lục thì tự đo lại (ResizeObserver). Thay cách cũ (luôn hiện số đầu, số cuối và 2 số quanh số đang làm, giữa là "…" tĩnh).
 - **Sửa trong admin:** Chữ trên app: `sqPrevAria`, `sqNextAria` (nhãn nút …), `sqShown`, `sqTally` (câu đọc cho trình đọc màn hình); tour bước "Tiến trình phần học" (TOUR) và Sổ tay đã ghi cách dùng nút ….
 - **Đã rà:** bảng số câu Thi thử, Luyện tập, đề APTIS (`A.rl.nav`) giữ hiện đủ vì là bảng soát bài trước khi nộp (docs/10 mục 26); Sổ câu sai dùng chia trang (mục trên); admin, trình soạn, Cổng Mentor không có dãy số kiểu này.
 - **Người duyệt độc lập bắt được:** mất ô chọn bàn phím sau khi bấm "…", "…" có lúc chỉ che một số, màn cuối phần dãy nhảy về đầu, nút "…" khó nhận ra, theo dõi khung cũ không gỡ, trình đọc màn hình không biết đúng/sai của số bị ẩn. Đã sửa hết; còn để sau: dải màu khi phần trên 60 hoạt động sẽ rất mảnh.
-- **File:** `src/js/util.js` (`A.sqFit`), `src/js/views/lesson.js`, `src/css/app.css` (`.sq-more`, `.squares [hidden]`), `src/js/data/settings.js`, `src/js/data/guidebook.js`, `src/admin/admin.js`.
+- **File:** `src/js/util.js` (`A.sqFit`), `next/man/bai-hoc/`, `src/css/app.css` (`.sq-more`, `.squares [hidden]`), `src/js/data/settings.js`, `src/js/data/guidebook.js`, `src/admin/admin.js`.
 
 ## Thông báo nổi mới, thông báo Mentor phân loại (17/12/2026)
 
@@ -1304,13 +1304,13 @@ Quy tắc: docs/10 mục 50. Cách soi: docs/14 mục 4. Bài kiểm: `bo-cuc-te
 
 ## Màn học (22/12/2026)
 
-File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm: `meo-test.js`, `hoc-test.js`, `cham-diem-test.js`.
+File: `next/man/bai-hoc/`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm: `meo-test.js`, `hoc-test.js`, `cham-diem-test.js`.
 
 - **Vòng chấm 2 (23/12/2026):**
   - Mở phần đang học dở thì vào đúng hoạt động đang dở (`toResume`). Bấm phần chưa mở: có nút mở thẳng phần cần làm trước, địa chỉ đổi theo, không còn hộp hỏi "Mở phần 2 luôn nhé?".
   - Chọn xong mới bấm **Kiểm tra**, ở cả bài học, Luyện nhanh và Luyện tập không bấm giờ. Trên điện thoại, thanh Bỏ qua / Kiểm tra ghim ở đáy.
   - **Nối cặp:** nối hết các cặp, soát lại, đổi được, rồi mới chấm. Kết quả ghi từng cặp, cặp sai hiện cặp đúng.
-  - Đếm theo đúng thứ học viên thấy: câu, ô, ý hoặc cặp (`dv` ở `lesson.js`); Sổ câu sai ghi cùng đơn vị. Bỏ câu "tính chung là 82%".
+  - Đếm theo đúng thứ học viên thấy: câu, ô, ý hoặc cặp (`donVi` ở `next/man/bai-hoc/PhanHoi.tsx`); Sổ câu sai ghi cùng đơn vị. Bỏ câu "tính chung là 82%".
   - Bài có đoạn văn ở Luyện nhanh tự cuộn tới đoạn đang hỏi. Bảng nhiều cột trên điện thoại xếp thành thẻ dọc (`rich.js`, lớp `the`). Thẻ từ và trang chỉ đọc: một nút để qua trang.
   - **Mất mạng:** tải lại trang vẫn mở được app đã từng mở (`sw.js`, docs/03).
 
@@ -1616,7 +1616,7 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
 
 ## Màn học: mũi tên sang trang đứng yên khi đang ở đầu trang (23/12/2026)
 
-- Sang hoạt động mới, `goTop` (`views/lesson.js`) đưa thẻ câu hỏi lên dưới thanh trên cùng nếu thẻ nằm thấp hơn 30% màn. Đang ở đầu trang thì mốc này là 45%, nên máy hiện phần đầu trang cao hơn vài dòng (máy GitHub, máy phóng chữ) cũng không cuộn, mũi tên ở nguyên dưới con trỏ.
+- Sang hoạt động mới, `cuonToiCau` (`next/man/bai-hoc/`) đưa thẻ câu hỏi lên dưới thanh trên cùng nếu thẻ nằm thấp hơn 30% màn. Đang ở đầu trang thì mốc này là 45%, nên máy hiện phần đầu trang cao hơn vài dòng (máy GitHub, máy phóng chữ) cũng không cuộn, mũi tên ở nguyên dưới con trỏ.
 - Kiểm: `node scripts/bam-test.js`; giả phần đầu trang cao hơn: thêm `CAO=60` (px).
 
 ## Màn học: mỗi màn một câu (23/12/2026, anh: "luôn là 1 câu mỗi màn")

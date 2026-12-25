@@ -55,7 +55,7 @@ node scripts/mot-cau-test.js                              # NGUYÊN TẮC CỨNG
 node scripts/lop-chung-test.js                           # khi thêm lớp CSS: tên trạng thái (.cur, .on, .ok) không mang kiểu bố cục đứng một mình (dưới 1 giây); smoke-test tự gọi
 node scripts/bo-tim-test.js                               # khi đụng content.js (mở nháp cũ), lời bé, tour, Sổ tay: không còn chữ, ô nào về tim, XP (~5 giây); smoke-test tự gọi
 node scripts/so-cau-test.js                              # khi đụng cách đếm câu, đầu phần, màn xong phần, cột bài (docs/10 mục 60): số câu cộng lại phải khớp, mọi khóa (~1 phút); smoke-test tự gọi
-node scripts/meo-test.js                                 # khi đụng màn học (lesson.js), mẹo (lộ đáp án), Mini-test, đếm câu, nút Quay lại (dialog.js); smoke-test tự gọi
+node scripts/meo-test.js                                 # khi đụng màn học (next/man/bai-hoc/), mẹo (lộ đáp án), Mini-test, đếm câu, nút Quay lại (dialog.js); smoke-test tự gọi
 node scripts/khuyen-nghi-test.js                         # khi đụng gợi ý tốc độ, số giờ ít nhất, câu chưa kịp (goal-calc.js: R.adv, A.goalSay): quét mọi tổ hợp, so app với web (~30 giây); smoke-test tự gọi
 node scripts/ban-test.js                                 # khi đụng giá tháng, chiến dịch ưu đãi, gói Mentor, học 1-1, gói chung VSTEP + APTIS (goal-calc.js, ban.js, account.js, checkout.js, afi.js) (~20 giây); smoke-test tự gọi
 node scripts/toc-do-test.js                              # khi đụng tốc độ học, chương trình từng tốc độ (toc-do.js, goal-calc.js, bảng ở admin); smoke-test tự gọi (~15 giây)

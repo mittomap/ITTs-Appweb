@@ -1,6 +1,6 @@
 /* =========================================================
    Soạn bài trước khi nói (A.sn, 22/12/2026): chỗ viết nằm ngay trên thanh ghi âm của mọi câu Nói tự luyện.
-   Dùng ở: Luyện nói, Tả tranh trong buổi học (views/lesson.js), phần Nói ở Luyện tập không bấm giờ và đề Tổng hợp (next/man/luyen-tap/MotDe.tsx).
+   Dùng ở: Luyện nói, Tả tranh trong buổi học (next/man/bai-hoc/), phần Nói ở Luyện tập không bấm giờ và đề Tổng hợp (next/man/luyen-tap/MotDe.tsx).
    Không dùng ở: Thi thử, Luyện tập có Bộ đếm (giữ như đi thi), Đọc đoạn văn / Đọc to / Shadowing (đã có sẵn chữ để đọc).
    Đặc tả cho dev OLMS: docs/13-soan-bai-truoc-khi-noi.md.
 
@@ -83,7 +83,7 @@
     L.parts[D.pi] = { qi: D.qi, res: {}, streak: 0, best: 0, done: false };
     const own = (id) => (id === D.sid ? L : real(id));
     const md = st.markDay, pace = A.pace;
-    /* Chỉ mở đúng phần có câu mẫu: sang phần khác thì lesson.js (goPart) chuyển về địa chỉ thật, có màn khóa như thường */
+    /* Chỉ mở đúng phần có câu mẫu: sang phần khác thì màn học (toiPhan) chuyển về địa chỉ thật, có màn khóa như thường */
     const on = () => { A._demoSid = D.sid; A._demoPi = D.pi; st.lesson = own; st.markDay = () => {}; A.pace = null; }, off = () => { A._demoSid = null; st.lesson = real; st.markDay = md; A.pace = pace; };
     let v; on(); try { v = A.views.lesson(D.sid, D.pi); } finally { off(); }
     const mount = v.mount, un = v.unmount;

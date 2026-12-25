@@ -8,7 +8,7 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 
 | URL | Hàm | File |
 |---|---|---|
-| `#/khoa-hoc/<mã>/buoi-N[/phan-M\|/tu-danh-gia]` | `lesson` | `views/lesson.js` (+ `notes.js` ngăn sổ tay) |
+| `#/khoa-hoc/<mã>/buoi-N[/phan-M\|/tu-danh-gia]` | `lesson` | React `next/man/bai-hoc/` (trạng thái, chấm, lưu: `may.ts`; + `notes.js` ngăn sổ tay) |
 | `#/khoa-hoc/<mã>/so-cau-sai` | `mistakes` | React `next/man/hoc-vien/SoCauSai.tsx`; thẻ câu, danh sách `views/mistakes.js` |
 | `#/lo-trinh` | `plan` | React `next/man/lo-trinh/LoTrinh.tsx`, thẻ và mảnh `manh.tsx`; lịch, số phút, Nhà tiên tri: `A.loTrinh` ở `views/plan.js` |
 | Chặng bắt đầu, chọn chặng rồi tốc độ, hộp Đổi chặng, tốc độ | | `start-stage.js` (`A.startOf`, `A.startNeed`, `A.startAsk`, `A.startPick`, `A.startGo`, `A.startFast`: chặng tốc độ Nhanh) |
@@ -33,12 +33,12 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | `qt.js` | Dạng bài tập (question templates), dùng tiền tố class `qt-` |
 | `util.js` | Con số của một phần, một bài: `A.partTally(p, ps)` (đếm theo câu), `A.tallyPct`, `A.selfMark` (câu tự chấm), `A.khongCham` (câu không chấm điểm, docs/10 mục 60; kiểm `scripts/so-cau-test.js`); cả bài học: `A.sessionStats` (`pages.js`). Màn nào cần số thì gọi các hàm này |
 | Mẹo trong bài (`A.lessonTips`, `A.tipLeaks` ở `lesson.js`), Mini-test (`A.lessonIsTest`) | Lọc mẹo có sẵn đáp án, đúng kỹ năng, không hiện ở bài kiểm tra; kiểm `scripts/meo-test.js` |
-| Bấm nhanh hai lần (`bamT` ở `util.js`, `data-mot`), nút chuyển trang đứng yên, chỗ đặt mẹo (`tipBar`) | docs/10 mục 56; kiểm `scripts/bam-test.js` |
-| Mở tiếp chỗ đang dở (`toResume`), Nối cặp (`G.mp`), đơn vị đếm (`dv`) ở `lesson.js` | Bài kiểm `scripts/hoc-test.js` |
+| Bấm nhanh hai lần (`bamT` ở `util.js`, `data-mot`), nút chuyển trang đứng yên, chỗ đặt mẹo (`Meo` ở `next/man/bai-hoc/CauHoi.tsx`) | docs/10 mục 56; kiểm `scripts/bam-test.js` |
+| Mở tiếp chỗ đang dở (`toiChoDangDo`), Nối cặp (`G.mp`) ở `next/man/bai-hoc/may.ts`, đơn vị đếm (`donVi`) ở `PhanHoi.tsx` | Bài kiểm `scripts/hoc-test.js` |
 | `dialog.js` (`A.backLayer`) | Nút Quay lại chỉ đóng hộp thoại, tour, ngăn sổ tay đang mở |
 | `rich.js` | Bài giảng dạng chữ (`A.rich`: tiêu đề, gạch đầu dòng, bảng) cho trang `passage` có `plain` |
-| `qt.js` › `passage()` | Vẽ bài đọc, bài nghe và câu hỏi của nó. Màn học đưa vào từng câu một (`mot()` ở `lesson.js`), Thi thử và Luyện tập đưa cả bộ |
-| Một câu mỗi màn (NGUYÊN TẮC CỨNG, docs/10 mục 57) | `lesson.js`: `siNow`, `keCau`, `ttCau`; `util.js`: `A.nhieuCau`, `A.soMan`, `A.manXong`, `A.sttMan`; kiểm `scripts/mot-cau-test.js` |
+| `qt.js` › `passage()` | Vẽ bài đọc, bài nghe và câu hỏi của nó. Màn học đưa vào từng câu một (`mot()` ở `next/man/bai-hoc/may.ts`), Thi thử và Luyện tập đưa cả bộ |
+| Một câu mỗi màn (NGUYÊN TẮC CỨNG, docs/10 mục 57) | `next/man/bai-hoc/may.ts`: `si`, `keCau`, `ttCau`; `util.js`: `A.nhieuCau`, `A.soMan`, `A.manXong`, `A.sttMan`; kiểm `scripts/mot-cau-test.js` |
 | `qt-them.js` | 8 dạng thêm theo OLMS (`tn, lm, tb, lb, seq, mw, pic, rd`), cắm vào `qt.js` qua `A.qt.ext`, class `qx-`; soạn ở `src/admin/qt-them.js`; kiểm `scripts/qt-them-test.js`. Thêm dạng mới thì thêm vào file này |
 | `soan-noi.js` | Chỗ soạn bài trước khi nói (`A.sn`, class `sn-`) cho Luyện nói, Tả tranh, Luyện tập nói không Bộ đếm; link câu mẫu `#/cau-mau` (`A.views.demoQ`). Đặc tả: docs/13; kiểm `scripts/soan-noi-test.js` |
 | `data/mock-aptis-2.js`, loại phần `qt` (đánh số ở `views/mock-a2.js`, vẽ ở `TheQT` trong `next/man/thi-thu/ThiNhieuPhan.tsx`) | Đề APTIS B1 số 2 và dạng câu khác trong Thi thử. Chấm từng phần: docs/02 mục 5d, hàm `A.qt.points`, `A.resPts`, `A.setPts`; kiểm `scripts/cham-diem-test.js` |

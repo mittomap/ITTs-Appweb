@@ -36,7 +36,7 @@ const TXT = 'I think technology has made our daily lives better because we can t
     ok(/Xong! Bạn so với bài mẫu/.test(await p.textContent('.fb-bar')), N + 'chỉ viết: vẫn nói bổ sung được');
     ok(await p.evaluate(() => !App.store.get().lessons['vb2-8'] || !Object.keys(App.store.get().lessons['vb2-8'].parts || {}).length), N + 'câu mẫu không ghi vào tiến độ thật');
     ok(await p.evaluate(() => !Object.keys(App.store.get().activity).length), N + 'câu mẫu không tính ngày học');
-    await p.evaluate(() => { const x = document.createElement('button'); x.dataset.part = '1'; document.querySelector('.lesson').append(x); x.click(); }); await p.waitForTimeout(400);
+    await p.evaluate(() => { document.querySelector('.l-item[data-part="1"]').click(); }); await p.waitForTimeout(400);
     ok(!(await p.$('.quiz')) && /phan-2\/$/.test(p.url()), N + 'link câu mẫu: phần khác của buổi vẫn khóa', p.url());
     await p.evaluate(() => { location.hash = '#/khoa-hoc/vstep-b2/buoi-8/phan-11'; }); await p.waitForTimeout(300);
     ok(!(await p.$('.sn, .quiz')), N + 'link câu mẫu không mở khóa buổi thật'); ok(!errs.length, N + 'không lỗi JS', errs); await c.close();

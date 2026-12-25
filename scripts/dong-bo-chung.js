@@ -31,9 +31,9 @@ const chuCu = (N, t, ai) => (N.cu || []).filter(([re, , tru]) => !(tru && tru.te
 
 /* Màn nào do file nào vẽ (đường dẫn từ src/). Dùng để biết ảnh, clip, video có cũ hơn màn nó chụp không */
 const MAN = [
-  [/buoi-\d+\/phan-\d+.*tvideo|toeic-\d+\/buoi/, ['js/views/tvideo.js', 'js/data/sessions-toeic-450.js']],
+  [/buoi-\d+\/phan-\d+.*tvideo|toeic-\d+\/buoi/, ['../next/man/bai-hoc', 'js/views/tvideo.js', 'js/data/sessions-toeic-450.js']],
   [/\/so-cau-sai/, ['../next/man/hoc-vien/SoCauSai.tsx', 'js/views/mistakes.js']],
-  [/\/buoi-/, ['js/views/lesson.js', 'js/qt.js']],
+  [/\/buoi-/, ['../next/man/bai-hoc', 'js/qt.js']],
   [/khoa-hoc\/[\w-]+$/, ['../next/man/khoa-hoc', 'js/views/khoa.js', 'js/views/pages.js']],
   [/khoa-hoc|\/tu-van|hoc-thu/, ['../next/man/khoa-hoc', '../next/man/tu-van', '../next/man/khach', 'js/views/pages.js', 'js/views/goal.js', 'js/views/guest.js']],
   [/lo-trinh/, ['../next/man/lo-trinh', 'js/views/plan.js']],

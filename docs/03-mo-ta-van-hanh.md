@@ -103,12 +103,12 @@ node scripts/thi-toeic-test.js     # khi sửa đề thi thử TOEIC (next/man/t
 node scripts/tvideo-test.js        # khi sửa video tương tác TOEIC (tvideo.js, src/admin/toeic.js): YouTube giả, ~30 giây; smoke-test tự gọi
 node scripts/soan-noi-test.js      # khi sửa chỗ soạn bài trước khi nói, link câu mẫu (src/js/soan-noi.js), ~25 giây; smoke-test tự gọi
 node scripts/hoc-test.js           # khi sửa màn học, menu Thêm, Nối cặp, Luyện nhanh, sw.js: đi như học viên trên điện thoại và máy tính; smoke-test tự gọi
-node scripts/mot-cau-test.js       # NGUYÊN TẮC CỨNG: mỗi màn học một câu, quét mọi bài mọi khóa (docs/10 mục 57), khi sửa lesson.js, qt.js hoặc nội dung bài: ~5 phút; smoke-test tự gọi
+node scripts/mot-cau-test.js       # NGUYÊN TẮC CỨNG: mỗi màn học một câu, quét mọi bài mọi khóa (docs/10 mục 57), khi sửa next/man/bai-hoc/, qt.js hoặc nội dung bài: ~5 phút; smoke-test tự gọi
 node scripts/lop-chung-test.js     # tên lớp trạng thái (.cur, .on, .ok...) không được mang kiểu bố cục đứng một mình (dưới 1 giây); smoke-test tự gọi
 node scripts/bo-tim-test.js        # nháp cũ mở ra không còn chữ, ô nào về tim (content.js); smoke-test tự gọi
-node scripts/so-cau-test.js        # số câu ở đầu phần, dãy ô, màn xong, cột bài khớp nhau (docs/10 mục 60), quét mọi phần mọi khóa, khi sửa lesson.js, util.js (A.partTally, A.khongCham): ~1 phút; smoke-test tự gọi
-node scripts/meo-test.js           # khi sửa màn học (lesson.js), mẹo, Mini-test, đếm câu, nút Quay lại (dialog.js): ~40 giây; smoke-test tự gọi
-node scripts/cham-diem-test.js     # khi đụng cách chấm (qt.js points, lesson.js finish), sổ câu sai, loại phần qt trong Thi thử, đề APTIS B1 số 2: ~60 giây; smoke-test tự gọi
+node scripts/so-cau-test.js        # số câu ở đầu phần, dãy ô, màn xong, cột bài khớp nhau (docs/10 mục 60), quét mọi phần mọi khóa, khi sửa next/man/bai-hoc/, util.js (A.partTally, A.khongCham): ~1 phút; smoke-test tự gọi
+node scripts/meo-test.js           # khi sửa màn học (next/man/bai-hoc/), mẹo, Mini-test, đếm câu, nút Quay lại (dialog.js): ~40 giây; smoke-test tự gọi
+node scripts/cham-diem-test.js     # khi đụng cách chấm (qt.js points, `xongCau` ở next/man/bai-hoc/may.ts), sổ câu sai, loại phần qt trong Thi thử, đề APTIS B1 số 2: ~60 giây; smoke-test tự gọi
 node scripts/qt-them-test.js       # khi sửa 8 dạng câu thêm (src/js/qt-them.js, src/admin/qt-them.js): học viên + trình soạn, ~40 giây; smoke-test tự gọi
 node scripts/cover-test.js         # khi sửa thẻ khóa / ảnh bìa
 node scripts/cover-levels-test.js  # bìa mặc định mọi trình độ (ảnh ở /tmp/shots)
@@ -369,12 +369,12 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 
 ### Kết quả phần bài học khi làm lại (A.bestRes, 17/12/2026)
 
-- Bài đã chấm giữ ở `store.lessons[sid].kq['phần:hoạt động']` (câu đã chọn, kết quả) để mở lại xem; bỏ khi bấm Làm lại, làm lại cả phần, hoặc nội dung câu đổi (`kqSave`, `kqLoad` trong `lesson.js`). Nói, viết, video có chỗ lưu riêng.
+- Bài đã chấm giữ ở `store.lessons[sid].kq['phần:hoạt động']` (câu đã chọn, kết quả) để mở lại xem; bỏ khi bấm Làm lại, làm lại cả phần, hoặc nội dung câu đổi (`luuKetQua`, `napKetQua` ở `next/man/bai-hoc/may.ts`). Nói, viết, video có chỗ lưu riêng.
 - Lưu trong `store.lessons[sid].parts[pi]`: `res` (lượt đang làm), `top` (kết quả ghi nhận cất lại khi bấm Làm lại cả phần), `topDone`, `topQi`, `topBest`, `rsV` (=2: `top` theo cách mới). Có `top` nghĩa là đang làm lại hoặc chờ học viên chọn ở màn cuối (`data-act="rsold"` khôi phục `top` vào `res`; `rsnew` bỏ `top`). Code mới đọc kết quả phần thì gọi `A.bestRes(ps)` (trả `top` nếu có), không đọc thẳng `ps.res` (trừ dãy số, màn cuối của lượt đang làm, Làm lại câu sai). Dữ liệu cũ không có `top` vẫn chạy như trước; có `top` mà không có `rsV` (bản tự giữ điểm cao nhất) thì `A.rsMig` (gọi trong `A.bestRes`) chuyển: đã xong thì giữ lần tốt hơn và bỏ `top`, đang dở thì đặt `rsV=2`. Màn cuối khi còn `top`: làm hết mọi hoạt động mới hỏi chọn (`rsold`/`rsnew`), còn sót thì `rsgo` (tới hoạt động chưa làm đầu tiên) hoặc `rsold`.
 
 ### Dãy số gọn một dòng (A.sqFit, 17/12/2026)
 
-- Gọi `A.sqFit(root)` sau mỗi lần vẽ (lesson.js `draw()`), `A.sqFit(root, ±1)` khi bấm nút `data-sqmv`. Vị trí cửa sổ nhớ theo khóa `data-sqfit` (bài học:phần) trong bộ nhớ trang. Chỉ một ResizeObserver, theo dõi khung đang hiện. Đo bằng `offsetWidth`/`clientWidth` (cùng hệ px trang nên không cần chia `A.zf()`).
+- Gọi `A.sqFit(root)` sau mỗi lần vẽ (`sauVe()` ở `next/man/bai-hoc/may.ts`), `A.sqFit(root, ±1)` khi bấm nút `data-sqmv`. Vị trí cửa sổ nhớ theo khóa `data-sqfit` (bài học:phần) trong bộ nhớ trang. Chỉ một ResizeObserver, theo dõi khung đang hiện. Đo bằng `offsetWidth`/`clientWidth` (cùng hệ px trang nên không cần chia `A.zf()`).
 
 ### Cỡ hiển thị trên máy tính (CSS zoom)
 
@@ -486,7 +486,7 @@ Cùng bộ máy với tour học viên (mục 11): cùng quy tắc tự chạy l
 
 - **File:** logic và trang ở `src/js/titles.js`; dữ liệu mặc định `A.COURSE_TITLES` trong `src/js/data/settings.js`; admin › nhóm **Danh hiệu** (`COURSE_TITLES`, cùng nhóm với Danh hiệu cuối phần `LESSON_RANKS`); CSS `.tt-*` cuối `src/css/app.css`.
 - **Điều kiện** (`rule`): `ses` số bài xong, `pct` % số bài của một khóa, `done` xong trọn khóa, `ace` xong khóa với trung bình % đúng, `count` số khóa xong, `mock` điểm cao nhất một đề thi thử (thang 10). `course`/`exam` giới hạn khóa, kỳ thi. Tổng bài học của khóa = bài đã mở trên app + bài sắp mở (`A.upcomingOf`), nên khóa còn bài chưa soạn thì chưa tính là xong. Bài học xong = `lessons[id].done` (đã gửi Tự đánh giá).
-- **Khi nào chúc mừng:** sau khi bấm Hoàn thành bài học (`lesson.js`, đi trước gợi ý Mentor), sau khi lưu kết quả thi thử (`store.addTest` với `skill: 'mock'`), và mỗi lần vẽ một trang không phải màn toàn trang (`app.js` render). Không hiện khi tour đang chạy, khi đang có hộp thoại khác, hoặc khi trang đang chặn thoát (bài đang làm); lúc đó để lần sau, chưa ghi nhận. Nhận nhiều cái cùng lúc thì chúc mừng cái lớn nhất (đếm khóa, học bá, xong khóa theo kỳ thi...), cái còn lại ghi nhận và báo số lượng.
+- **Khi nào chúc mừng:** sau khi bấm Hoàn thành bài học (`next/man/bai-hoc/may.ts`, đi trước gợi ý Mentor), sau khi lưu kết quả thi thử (`store.addTest` với `skill: 'mock'`), và mỗi lần vẽ một trang không phải màn toàn trang (`app.js` render). Không hiện khi tour đang chạy, khi đang có hộp thoại khác, hoặc khi trang đang chặn thoát (bài đang làm); lúc đó để lần sau, chưa ghi nhận. Nhận nhiều cái cùng lúc thì chúc mừng cái lớn nhất (đếm khóa, học bá, xong khóa theo kỳ thi...), cái còn lại ghi nhận và báo số lượng.
 - **Lần đầu** (chưa có `titles`, kể cả dữ liệu mẫu): ghi nhận lặng lẽ những cái đã đủ, đeo cái cuối cùng, không bật chúc mừng.
 - **Đổi mã `id`** của một danh hiệu làm học viên mất ngày nhận (vẫn tự đạt lại nếu đủ điều kiện, và sẽ được chúc mừng lại).
 - **Gợi ý trên thẻ khóa:** khóa đã sở hữu, đã học từ `RULES.titleHint`% số bài (mặc định 80) thì hiện "Còn n bài nữa là nhận danh hiệu ...", chọn danh hiệu theo khóa gần nhất chưa nhận.

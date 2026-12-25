@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 66f25630265cd88c */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 55c7f961ce677094 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -220,9 +220,9 @@
         guard: () => chan,
         html: () => "",
         re: ve,
-        mount() {
+        mount(o) {
           chan = null;
-          goc = (0, import_client.createRoot)(vung());
+          goc = (0, import_client.createRoot)(o || vung());
           ve();
           window.addEventListener("buddy:change", ve);
         },

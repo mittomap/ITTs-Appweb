@@ -1,5 +1,5 @@
 /* Sổ câu sai: gom mọi câu làm sai trong các buổi học về MỘT chỗ.
-   - Ghi lại khi làm bài (lesson.js gọi A.mistakes.record): đáp án đã chọn, trạng thái còn sai / đã hiểu / đã làm lại đúng.
+   - Ghi lại khi làm bài (màn học gọi A.mistakes.record): đáp án đã chọn, trạng thái còn sai / đã hiểu / đã làm lại đúng.
    - Ba lối vào cùng một dữ liệu: ngăn Sổ tay trong buổi (tab Sổ câu sai), dòng nhắc ở trang Tự đánh giá, trang toàn khóa #/khoa-hoc/<khóa>/so-cau-sai.
    - Bài Viết, Nói, Flashcard là tự chấm nên không đưa vào. */
 (function (A) {

@@ -182,6 +182,7 @@
   };
   /* Thanh số câu, tab Bài đọc / Câu hỏi dính ngay dưới thanh đầu bài (cao thấp tùy màn hình) */
   let raf = 0; const topVar = () => { raf = 0; const b = document.querySelector('.exam-bar') || document.querySelector('.l-top'); if (b) document.documentElement.style.setProperty('--rl-top', b.offsetHeight + 'px'); };
+  A.rlTop = topVar; /* màn học gọi ngay khi vẽ xong: gói màn tải chậm thì mốc 60ms bên dưới chạy trước khi có thanh đầu bài */
   ['scroll', 'resize'].forEach((ev) => addEventListener(ev, () => { if (!raf) raf = requestAnimationFrame(topVar); }, { passive: true }));
   addEventListener('hashchange', () => setTimeout(topVar, 60)); setTimeout(topVar, 300);
   document.addEventListener('focusin', (e) => { const el = e.target.closest && e.target.closest('[data-rlq]'); if (el) pick(el); });

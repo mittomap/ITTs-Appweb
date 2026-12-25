@@ -38,9 +38,9 @@ export function dangKy(ten: string, mo: (...x: (string | undefined)[]) => Mo | (
       guard: () => chan,
       html: () => '',
       re: ve,
-      mount() {
+      mount(o) {
         chan = null;
-        goc = createRoot(vung());
+        goc = createRoot(o || vung());
         ve();
         window.addEventListener('buddy:change', ve);
       },

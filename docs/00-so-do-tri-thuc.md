@@ -46,7 +46,7 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 | `src/css/app.css` | Nền chung | Thêm một khối có chú thích tên luồng, tiền tố class riêng |
 | `src/js/app.js`, `routes.js`, `dev.html`, `admin.html` | Nền chung | Thêm route, `A.url.*`, thẻ `<script>` |
 | `src/js/views/plan.js` (chỉ phần tính, màn ở `next/man/lo-trinh/`), `practice.js`, `mix.js`, `mock.js`, `mock-a2.js` (chỉ phần tính, màn ở `next/man/luyen-tap/`, `next/man/thi-thu/`) | Học VSTEP, APTIS | TOEIC chỉ sửa chỗ viết cứng kỳ thi, thang mục tiêu; đề TOEIC nằm riêng ở `mock-sets.js`, `mock-toeic.js` |
-| `src/js/views/lesson.js`, `qt.js`, `qt-them.js` | Học VSTEP, APTIS | TOEIC gọi `A.qt`; cần sửa `qt.js` thì thử lại cả bài VSTEP, APTIS |
+| `next/man/bai-hoc/` (màn học), `qt.js`, `qt-them.js` | Học VSTEP, APTIS | TOEIC gọi `A.qt`; cần sửa `qt.js` thì thử lại cả bài VSTEP, APTIS |
 | `src/js/views/checkout.js` | Trang bán | Luồng [afi] giữ các dòng có `afi` (gói tài trợ) |
 | `scripts/apps-script/mentor.gs` | Hỏi Mentor | Luồng [bán khóa] giữ đoạn rẽ `mentor_ord_` (đơn chuyển khoản, `order.gs`), luồng bài nộp giữ hai đoạn rẽ `mentor_bai_` (`bai.gs`), luồng trợ lý bé giữ đoạn rẽ `mentor_hoi_` (`hoi.gs`). Luồng [afi] chỉ giữ hai đoạn rẽ `mentor_afi_` trong `mentorRoute`; `afi.gs` nay chỉ chuyển tiếp sang web |
 | `scripts/smoke-test.js` | Nền chung | Thêm bước của luồng mình |

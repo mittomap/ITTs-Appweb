@@ -1,4 +1,4 @@
-/* Trang khóa: mọi chặng của một kỳ thi trên một trang (src/js/views/khoa.js, cột danh sách bài trong views/lesson.js).
+/* Trang khóa: mọi chặng của một kỳ thi trên một trang (src/js/views/khoa.js, cột danh sách bài trong next/man/bai-hoc/MucLuc.tsx).
    Chặng đang học mở sẵn, chặng khác thu gọn; link của chặng nào mở đúng chặng đó; quyền vào bài không đổi. Máy tính và điện thoại.
    Chạy: python3 scripts/may-chu.py & node scripts/khoa-test.js   (~30 giây; smoke-test.js tự gọi). Không gọi máy chủ thật. */
 const { chromium } = require('./chu-thuong.js');

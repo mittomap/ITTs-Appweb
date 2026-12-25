@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useReducer, useRef, type ChangeEvent, type FormEvent, type HTMLAttributes, type MouseEvent } from 'react';
+import { useLayoutEffect, useMemo, useReducer, useRef, type ChangeEvent, type FormEvent, type HTMLAttributes, type KeyboardEvent, type MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { A } from './app';
 import { useDuLieu } from './man';
@@ -49,6 +49,9 @@ export abstract class May {
   goChu(o: HTMLInputElement): void {
     void o;
   }
+  phim(e: KeyboardEvent): void {
+    void e;
+  }
 }
 
 /* Gắn máy vào khung của màn: <div {...useMay(M)}> */
@@ -68,6 +71,9 @@ export function useMay(M: May) {
     onInput(e: FormEvent) {
       M.goChu(e.target as HTMLInputElement);
     },
+    onKeyDown(e: KeyboardEvent) {
+      M.phim(e);
+    },
   };
 }
 /* Mảnh vẽ lại theo nhịp của máy mà cả bài không phải vẽ lại */
@@ -76,11 +82,11 @@ export function useNhip(M: May, k: Kenh = 'giay') {
   useLayoutEffect(() => M.nghe(k, f), [M, k, f]);
 }
 /* Số giây còn lại; thap: từ mấy giây trở xuống thì báo gấp */
-export function DongHo({ M, id, con, thap, cls }: { M: May; id: string; con: () => number; thap?: (giay: number) => boolean; cls?: string }) {
+export function DongHo({ M, id, con, thap, cls, role }: { M: May; id: string; con: () => number; thap?: (giay: number) => boolean; cls?: string; role?: string }) {
   useNhip(M);
   const n = con();
   return (
-    <span className={[cls, thap && thap(n) ? 'low' : ''].filter(Boolean).join(' ') || undefined} id={id}>
+    <span className={[cls, thap && thap(n) ? 'low' : ''].filter(Boolean).join(' ') || undefined} id={id} role={role}>
       {A.fmt(n)}
     </span>
   );

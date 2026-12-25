@@ -21,3 +21,4 @@ import './luyen-tap/SoCauSaiDe';
 import './thi-thu/ThiThu';
 import './thi-thu/Thi';
 import './hoi-mentor/HoiMentor';
+import './bai-hoc/BaiHoc';

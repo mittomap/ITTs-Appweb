@@ -37,9 +37,10 @@ const ok = (c, t, x) => { console.log((c ? 'ok   ' : 'FAIL ') + t + (c || x === 
   ok(await p.evaluate(() => { const o = App.RULES.ansSound; App.RULES.ansSound = false; const r = App.tieng('ok') === false && App.tiengSw() === ''; App.RULES.ansSound = o; return r; }), 'admin tắt thì cả app im, không còn công tắc');
   /* Mã: màn nào chấm từng câu cũng gọi A.tieng; Thi thử thì không */
   const fs = require('fs'), R = (f) => fs.readFileSync(__dirname + '/../src/js/views/' + f + '.js', 'utf8');
-  ['lesson', 'tvideo', 'gtry'].forEach((f) => ok(/A\.tieng\(/.test(R(f)), f + '.js có báo tiếng'));
+  ['tvideo', 'gtry'].forEach((f) => ok(/A\.tieng\(/.test(R(f)), f + '.js có báo tiếng'));
   ['NhinTranh', 'CauMau', 'LuyenGo'].forEach((f) => ok(/A\.tieng\(/.test(fs.readFileSync(__dirname + '/../next/man/module/' + f + '.tsx', 'utf8')), f + '.tsx có báo tiếng'));
   const M = (f) => fs.readFileSync(__dirname + '/../next/man/' + f, 'utf8');
+  ok(/A\.tieng\(/.test(M('bai-hoc/may.ts')), 'bai-hoc/may.ts có báo tiếng');
   ['may.ts', 'LuyenNhanh.tsx', 'SoCauSaiDe.tsx'].forEach((f) => ok(/A\.tieng\(/.test(M('luyen-tap/' + f)), 'luyen-tap/' + f + ' có báo tiếng'));
   ['mayVstep.ts', 'ThiVstep.tsx', 'mayNhieuPhan.ts', 'ThiNhieuPhan.tsx', 'BoCau.tsx', 'chung.tsx'].forEach((f) => ok(!/A\.tieng\(/.test(M('thi-thu/' + f)), f + ' không báo tiếng lúc thi'));
   ['mock', 'mock-a2', 'mock-sets', 'goal'].forEach((f) => ok(!/A\.tieng\(/.test(R(f)), f + '.js không báo tiếng lúc thi'));

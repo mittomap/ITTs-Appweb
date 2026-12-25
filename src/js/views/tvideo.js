@@ -141,7 +141,7 @@
   let cur = null, rateI = 0, fastOn = true; /* ô Cho phép bấm nhanh: chỉ có ở bài bật q.fast (bài demo), tích sẵn, nhớ tới khi tải lại trang */
 
   /* ---------- Màn xem video trong bài học ----------
-     mount(el, q, s, cb): el = [data-tv] do tv.body vẽ, s = trạng thái (lesson.js giữ trong tiến độ buổi), cb = { save, end } */
+     mount(el, q, s, cb): el = [data-tv] do tv.body vẽ, s = trạng thái (màn học giữ trong tiến độ buổi), cb = { save, end } */
   tv.body = (q, s, o) => (o && o.checked ? review(q, s) : `<div class="q-body tv-wrap"><div class="tv" data-tv="1"></div></div>`);
   tv.busy = () => !!(cur && cur.playing);
   tv.stop = () => { if (!cur) return; const c = cur; cur = null; c.kill(); };

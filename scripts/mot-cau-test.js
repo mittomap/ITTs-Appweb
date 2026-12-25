@@ -15,14 +15,14 @@ let bad = 0; const ok = (c, t, x) => { if (!c) { bad++; console.log('✗', t, x 
     if (chi && !chi.split(',').includes(c)) continue; if (!await p.evaluate((c) => !!App.findCourse(c), c)) continue;
     const r = await p.evaluate(async (c) => {
       const out = { man: 0, cau: 0, loi: [] }, S = App.sessionsOf(c), d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;top:0;width:1280px'; document.body.appendChild(d);
-      const bam = (v, ds) => v.onClick({ dataset: ds, closest: () => null });
+      const bam = (j) => d.querySelector(`[data-jump="${j}"]`).click();
       for (const s of S) {
         for (let pi = 0; pi < s.parts.length; pi++) {
           const v = App.views.lesson(s.id, pi); if (!v.mount) continue; v.mount(d);
           const J = [...d.querySelectorAll('[data-jump]')].map((x) => x.dataset.jump), nq = s.parts[pi].pages.reduce((t, q) => t + (q.kind === 'passage' ? Math.max(1, (q.qs || []).length) : 1), 0);
           if (J.length > 0 && J.length !== nq) out.loi.push(`${s.id} phần ${pi + 1}: ${J.length} ô, ${nq} câu`); out.cau += nq;
           for (const j of J.length ? J : [`${pi}:0:0`]) {
-            bam(v, { jump: j }); out.man++; const z = d.querySelector('.card.quiz'), n = z ? z.querySelectorAll('.eq').length : -1, o = z ? z.querySelectorAll('.opts').length : 0, nut = z ? z.querySelectorAll('[data-act=check]').length : 0, so = z ? z.querySelectorAll('.rl-navw').length : 0;
+            if (J.length) bam(j); out.man++; const z = d.querySelector('.card.quiz'), n = z ? z.querySelectorAll('.eq').length : -1, o = z ? z.querySelectorAll('.opts').length : 0, nut = z ? z.querySelectorAll('[data-act=check]').length : 0, so = z ? z.querySelectorAll('.rl-navw').length : 0;
             if (n < 0 || n > 1 || o > 1 || nut > 1 || so) out.loi.push(`${s.id} phần ${pi + 1} ${j}: ${n} câu, ${o} bộ lựa chọn, ${nut} nút`);
           }
           v.unmount(); App.store.get().lessons = {};
