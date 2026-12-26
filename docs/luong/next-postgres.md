@@ -188,6 +188,14 @@ Danh sách và giải thích: `next/.env.example`. Bắt buộc: `URL_DATABASE`,
 - Bản thử (Preview) dùng database riêng; Vercel chỉ tự tạo bảng khi triển khai bản chính.
 - `URL_DATABASE` lấy địa chỉ có bộ gom kết nối (Neon ghi là pooled).
 
+## Repo bản chép cho Vercel (anh chốt 26/12/2026)
+
+Project Vercel của app nối với một repo riêng tư chép từ repo này. **Repo này là bản gốc, chỉ sửa mã ở đây.** Mỗi lần đẩy `main` xong thì chạy `scripts/day-ban-chep.sh <địa chỉ>` để xem trước, thêm `--day` để đẩy.
+
+- Bản chép không có `.github/workflows`, để việc đưa lên GitHub Pages và lấy bài OLMS không chạy hai lần.
+- Có ai sửa thẳng trên bản chép thì lệnh dừng và kể tên file, không ghi đè. Đưa chỗ sửa đó về bản gốc rồi chạy lại.
+- Bài OLMS tự về `main` mỗi sáng chưa tự sang bản chép: lần đẩy sau mới sang.
+
 ## Đưa lên lần đầu
 
 1. Vercel: tạo project mới từ repo app, Root Directory `next`, giữ bật "Include files outside the root directory", Node 22.

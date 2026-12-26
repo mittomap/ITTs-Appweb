@@ -83,6 +83,7 @@ Docs riêng của luồng ghi ở cuối file luồng.
 | Chấm điểm giao diện, trải nghiệm theo 10 hạng mục | docs/15-thang-cham.md (thang, cách chấm, bảng điểm từng vòng); đóng vai: `scripts/dong-vai.js`, docs/14 |
 | Đổi một nhóm việc (giá, Mentor, hạn học, tên gọi...) thì màn nào phải theo | bảng đầu docs/checklist-dong-bo.md; `NHOM` trong `scripts/dong-bo-chung.js`; kiểm `scripts/nhom-viec-test.js` |
 | Unit test, integration test theo từng hàm (chấm bài, giá, lộ trình, hạn, mã hóa, máy chủ + PostgreSQL) | `test/don-vi/`, `test/tich-hop/` (nạp cả app vào Node: `test/nap.cjs`); lệnh: docs/luong/next-postgres.md |
+| Đẩy main sang repo bản chép cho Vercel | `scripts/day-ban-chep.sh`; docs/luong/next-postgres.md mục Repo bản chép |
 | Đi thử trên bản đang chạy thật | `scripts/tester-that.js`; tự chạy: docs/03 mục 5a |
 | Loại học viên nào thấy khối nào (chưa mua, còn hạn, hết hạn, một gói hết một gói còn) | docs/16-ai-thay-gi.md; mã `src/js/loai-hv.js`; kiểm `scripts/loai-hv-test.js` |
 | Biết ngày nào đổi gì, việc gì còn dở (cuối ngày làm việc ghi thêm) | docs/nhat-ky.md |
