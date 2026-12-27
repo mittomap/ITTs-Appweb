@@ -221,6 +221,8 @@ await buoc('mentor việc lạ', hv('abcxyz'));
 /* ---------- Riêng máy chủ mới: chạy cùng lúc, dữ liệu nhạy cảm, nội dung xuất bản ---------- */
 const nhieu = (n, f) => Promise.all(Array.from({ length: n }, (_, i) => f(i)));
 await moi(m('live', { key: KEY, by: 'QT', cid: 'mayqt1', room: 'p1', on: '1' }));
+/* Lượt 1 phút: hơn 20 người vào hàng ở đoạn này. Để lượt 5 phút thì chạy sau 22:00 là hết chỗ trước giờ đóng cửa 23:59, máy chủ báo 'late' (hỏng thật lúc 22:28 ngày 27/12/2026) */
+await moi(m('cfg', { key: KEY, cfg: { on: true, turnMins: 1, lastMins: 0, slots: [{ from: '00:00', to: '23:59' }], days: [0, 1, 2, 3, 4, 5, 6], rooms: [{ id: 'p1', name: 'Phòng 1' }, { id: 'p2', name: 'Phòng 2' }] } }));
 const R1 = await nhieu(12, (i) => moi(m('join', { uid: 'nguoi-song-song-' + String(i).padStart(4, '0'), text: 'Vào cùng lúc', name: 'SS' + i })));
 dungLa('12 người vào hàng cùng lúc đều được nhận', R1.every((r) => r.ok) && (await q("select count(distinct id)::int n from app_mentor_entries where data->>'text' = 'Vào cùng lúc'"))[0].n === 12, JSON.stringify(R1.filter((r) => !r.ok)[0]));
 await moi(m('admin', { key: KEY, cid: 'mayqt1', live: 'p1', zk: 'p1', zr: '1' })); await nhieu(4, () => moi(m('next', { key: KEY, cid: 'mayqt1', room: 'p1' }))); const goi1 = (await q("select count(*)::int n from app_mentor_entries where room = 'p1' and status in ('call', 'in')"))[0].n; dungLa('một phòng chỉ mời một người', goi1 === 1, goi1);
