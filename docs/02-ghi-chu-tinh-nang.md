@@ -34,7 +34,7 @@ Anh: "đọc nhiều chỗ ghê thật sự". Đã viết lại chữ học viê
 18. [Lưu nháp](#18-lưu-nháp)
 19. [Tốc độ audio](#19-tốc-độ-audio)
 20. [Hệ thống URL](#20-hệ-thống-url)
-21. [Nhắc tải lại khi có bản mới](#21-nhắc-tải-lại-khi-có-bản-mới)
+21. [Lấy bản mới](#21-lấy-bản-mới)
 
 **Quản trị**
 
@@ -364,9 +364,10 @@ Anh chốt: coi như app đã ra mắt; vào app mà chưa đăng nhập là **k
 - **Mô tả:** Mọi màn hình có URL `#/...` tiếng Việt không dấu, có thứ bậc; nút quay lại và tiêu đề tab đổi theo trang; link cũ tự chuyển. Sơ đồ ở [Mô tả vận hành](03-mo-ta-van-hanh.md#7-sơ-đồ-url).
 - **File chính:** `src/js/routes.js` (`A.url.*`, `A.parseRoute`, `A.legacyHash`), `src/js/app.js`.
 
-### 21. Nhắc tải lại khi có bản mới
-- **Mô tả:** So phiên bản đang chạy với `version.json` mỗi 5 phút và khi quay lại tab; có bản mới thì nhắc, đang làm bài dở thì hỏi trước.
-- **File chính:** `src/js/update.js`.
+### 21. Lấy bản mới
+- **Đã bỏ nhắc "Đã có bản mới" (anh, 27/12/2026)**, cả thanh nổi, lượt hỏi phiên bản chạy ngầm và lượt tự tải lại lúc mở trang, ở app, admin và Cổng Mentor. Không thêm lại.
+- **Người dùng nhận bản mới:** lần mở hoặc tải lại trang kế tiếp. App học viên hỏi thẳng máy chủ (`sw.js`, từ lần mở thứ hai, khi ô "Mở được khi mất mạng" đang bật). Còn lại, gồm admin và Cổng Mentor, trên GitHub Pages có thể chậm tối đa 10 phút do bộ nhớ đệm.
+- **Còn giữ:** gói bài học của bản cũ đã bị xóa khỏi máy chủ thì trang tự lấy bản mới để mở được bài (`sessionsload.js`, dùng `version.json`), mỗi phiên bản một lần, không tải lại khi đang làm bài dở.
 
 ### 21b. Rà soát 16/12/2026 (trải nghiệm, truy cập)
 - Lời chào trang chủ lấy số phút một bài theo khóa đang học: `UI_TEXT.heroNote` có biến `{phut}` (trước ghi cứng 45 phút trong khi khóa B1 khoảng 55 phút).
@@ -1069,7 +1070,6 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Lỗi bộ kiểm bắt được, đã sửa:** (1) máy chủ phải chờ 40 giây mới biết học viên rời, nên Mentor F5 lúc học viên vắng thì thanh lại báo "trong phòng": nay 6 giây (`MQ_ZOUT_MS`); (2) Mentor F5 sau khi đã bíp vắng 30 giây thì khối vàng không bao giờ hiện lại: thêm hẹn giờ vẽ lại; (3) học viên vào lại mà thanh Mentor kẹt "chưa ở trong phòng, đồng hồ dừng": dấu vẽ lại (`mqSigNow`) thiếu `run` / `pz`.
 - **Camera Mentor tự tắt khi hết lượt** (anh: "kick học viên ra rồi thì tự tắt cam luôn"): app tự bấm Dừng video khi phòng không còn ai được gọi / đang trong phòng, bật lại khi gọi người kế. Nhận cả nhiều tên nút (Stop Video, Stop my video, Dừng video, Tắt video...), chưa thấy nút thì thử lại mỗi giây (trước đây thử một lần, thanh công cụ Zoom chưa dựng xong là bỏ). Tắt cả cài đặt `autoAV` thì không tự làm.
 - **Mọi thông báo là bong bóng neo trỏ chuột** (anh: "tưởng tất cả thông báo bắt đầu neo theo trỏ chuột rồi"): kể cả tin tự đến ở Cổng Mentor (học viên vào phòng, rời phòng, có người mới, người lạ) và "còn 1 phút" ở học viên (trước là thẻ ở tới khi đóng). Thẻ góc chỉ còn cho tin có nút bấm. docs/10 mục 22, 24.
-- **Admin, Cổng Mentor tự lấy bản mới** (`update.js`): trước đây chỉ app học viên tự tải lại khi có bản mới, nên anh mở Cổng Mentor vẫn thấy thẻ cũ.
 
 ## Thời lượng bài học và số bài mỗi tuần theo chính sách khóa (17/12/2026)
 

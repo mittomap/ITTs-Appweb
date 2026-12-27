@@ -1,6 +1,7 @@
 /* Giữ bài đang học khi mất mạng (vòng chấm 2, 23/12/2026): đang làm bài mà rớt mạng, tải lại trang vẫn mở được phần đã tải.
    Nguyên tắc: có mạng thì LUÔN lấy trang mới từ máy chủ (không bao giờ giữ bản cũ); bộ nhớ chỉ dùng khi mạng hỏng.
-   Không đụng trang quản trị, Cổng Mentor, version.json, âm thanh, video, máy chủ khác. Đăng ký: src/js/update.js (RULES.offline).
+   Trang hỏi máy chủ bằng 'no-cache' (27/12/2026, khi bỏ nhắc tải bản mới): mở hay tải lại là ra bản mới, không chờ hết 10 phút bộ nhớ đệm của GitHub Pages.
+   Không đụng trang quản trị, Cổng Mentor, version.json, âm thanh, video, máy chủ khác. Đăng ký: src/js/mat-mang.js (RULES.offline).
    Muốn tắt: RULES.offline = false, hoặc thay file này bằng bản chỉ còn self.registration.unregister(). */
 const KHO = 'tt-app-1', GOC = new URL('./', self.location).pathname;
 const boQua = (u) => u.origin !== location.origin || u.pathname.indexOf(GOC) !== 0 || /^(admin|mentor)(\/|\.html|$)/.test(u.pathname.slice(GOC.length)) || /version\.json$|content-data\.js$|\.(mp3|mp4|m4a|webm|ogg|wav)$/.test(u.pathname);
@@ -13,7 +14,7 @@ self.addEventListener('fetch', (e) => {
   const q = e.request, u = new URL(q.url); if (q.method !== 'GET' || q.headers.has('range') || boQua(u)) return;
   const trang = q.mode === 'navigate' || /\.html$|\/$/.test(u.pathname);
   if (!trang && coBan(u)) { e.respondWith(caches.match(q.url).then((c) => c || fetch(q).then((r) => { const b = r.clone(); e.waitUntil(cat(q.url, b).catch(() => {})); return r; }))); return; }
-  e.respondWith(fetch(q).then((r) => { const b = r.clone(); e.waitUntil(cat(khoa(u, trang), b).catch(() => {})); return r; })
+  e.respondWith((trang ? fetch(q, { cache: 'no-cache' }) : fetch(q)).then((r) => { const b = r.clone(); e.waitUntil(cat(khoa(u, trang), b).catch(() => {})); return r; })
     .catch(async (x) => { const c = await caches.match(khoa(u, trang)) || (trang ? await caches.match(self.location.origin + GOC + '404.html') : null); if (c) return c; throw x; }));
 });
 /* Trang vừa mở báo các file nó đang dùng: cất vào kho (lần đầu mở chưa qua sw), bỏ gói của bản cũ */

@@ -4,7 +4,7 @@
 #   ./scripts/build.sh            (cần Node; esbuild được tải tự động qua npx)
 # Mỗi lần build đổi số phiên bản: tên file đóng gói mang số phiên bản (dist/app-<V>.js, dist/app-<V>.css) nên trình duyệt
 # và máy chủ không thể dùng lại bản cũ trong bộ nhớ đệm (thêm ?v= là chưa đủ: có nơi lưu đệm bỏ qua phần ?v=).
-# Ghi version.json để app đang mở nhận ra có bản mới.
+# Ghi version.json: gói tải lỗi thì app so số này để biết file cũ đã bị thay (sessionsload.js).
 set -e
 cd "$(dirname "$0")/.."
 # Gộp main còn sót dấu xung đột thì dừng, không đóng gói (23/12/2026: từng đẩy nhầm bản như vậy, app trắng trang vài phút)
@@ -22,7 +22,7 @@ sed -i -E "s/\?v=[0-9]+/?v=$V/g" dev.html admin.html src/js/app.js
 sed -i -E "s#dist/app(-[0-9]+)?\.(js|css)#dist/app-$V.\2#g" admin.html
 grep -q 'dist/app-[0-9]*\.js[^"]*" onerror' admin.html || sed -i -E 's#(<script src="dist/app-[0-9]+\.js\?v=[0-9]+")>#\1 onerror="if(!/[?\&]r=/.test(location.search))location.replace(location.pathname+\x27?r=\x27+Date.now()+location.hash)">#' admin.html
 # Giữ lại các bản đóng gói trong 1 giờ gần nhất (ít nhất 12 bản): trang HTML cũ còn trong bộ nhớ đệm của trình duyệt
-# (GitHub Pages cho đệm 10 phút; gói nào lỗi vì đã xóa thì trang tự tải lại; update.js nhắc tải bản mới) vẫn tìm thấy đúng file
+# (GitHub Pages cho đệm 10 phút; gói nào lỗi vì đã xóa thì trang tự tải lại) vẫn tìm thấy đúng file
 # nó trỏ tới, không bị trang trắng. Bản cũ hơn thì xóa, kể cả gói hv/hoc/sau/de/bai/css mồ côi không còn app-<V>.js đi kèm.
 # (17/12/2026: giữ 2 ngày làm dist/ phình 1841 file, 5,3 GB, gấp 5 lần giới hạn 1 GB của GitHub Pages.)
 # (22/12/2026: nhiều thread đẩy liên tục, 6 giờ đã là 1.085 file, 3,6 GB, nên hạ còn 1 giờ.)

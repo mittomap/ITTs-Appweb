@@ -1558,16 +1558,10 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .dif small{opacity:1}
 .dif.d1 small{color:#2A6B45}.dif.d2 small{color:#7A4A00}.dif.d3 small{color:#55309E}
 
-/* Dải nhắc có bản mới */
-.upd-bar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;background:var(--card);border:1.5px solid var(--line2);box-shadow:0 8px 24px rgba(20,24,40,.14);font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
-.upd-go{border:0;background:var(--redT);color:var(--redI);font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer}
-.upd-x{border:0;background:none;color:var(--mute);font-size:20px;line-height:1;width:30px;height:30px;border-radius:50%;cursor:pointer}
-@media (max-width:860px){.upd-bar{bottom:calc(76px + env(safe-area-inset-bottom))}}
 .tutor-fab.in-lesson.ev .tutor-bubble{display:flex}
 /* Bong bóng lời bé: câu dài thì xuống dòng, không tràn mép */
 .tutor-bubble{max-width:min(320px,calc(calc(100vw * var(--vf, 1)) - 64px))}
 .tb-txt{white-space:normal;text-align:left;line-height:1.4}
-@media (max-width:860px){.upd-bar{left:12px;transform:none;max-width:calc(calc(100vw * var(--vf, 1)) - 100px)}}
 /* Bài bị khóa: làm mờ nội dung nhưng giữ nhãn khóa và tên bài đọc rõ */
 .cp-item.locked,.pic-set.locked,.sh-set.locked,.ph-set.locked{opacity:1}
 .cp-item.locked>:not(.row),.pic-set.locked>:not(.row),.sh-set.locked>:not(.row):not(b),.ph-set.locked>:not(.row):not(b){opacity:.6}
@@ -1887,8 +1881,8 @@ a.er-opt{text-decoration:none}.er-soon{margin:0;padding:10px 14px;border-radius:
 .stk-shield>span{color:#2563EB;display:grid;place-items:center}
 .kpi-ic{display:inline-flex;vertical-align:-2px}
 .mod-art span{display:grid;place-items:center}
-.fbs-res,.mup-ok,.upd-t,.cb-badge{display:flex;align-items:center;gap:6px}
-.upd-t,.cb-badge{display:inline-flex}
+.fbs-res,.mup-ok,.cb-badge{display:flex;align-items:center;gap:6px}
+.cb-badge{display:inline-flex}
 .ck,.tb span,.tm-slow span{gap:6px}
 .ck{display:inline-flex;align-items:center}
 .tb span,.tm-slow span{display:inline-flex;align-items:center}

@@ -49,6 +49,13 @@ const GOI = /\/(dist|goi)\/(sau|de|bai)-/;
     }
     await p.ctx.close();
   }
+  if (!AI.length || AI.includes('mang')) { /* đã bỏ nhắc "Đã có bản mới" (anh 27/12/2026): máy chủ có bản mới thì app không hỏi, không hiện gì; chỉ khi gói bài đã bị xóa mới tự lấy bản mới, mỗi phiên bản một lần, kể cả địa chỉ còn ?r= */
+    const p = await mo('vstep', 390); let hoi = 0, tai = 0, chan = false; await p.ctx.route('**/version.json*', (r) => { hoi++; r.fulfill({ json: { v: '9999999999' } }); }); await p.ctx.route(GOI, (r) => (chan ? r.abort() : r.continue())); p.on('load', () => tai++);
+    await p.goto(O + 'index.html#/khoa-hoc'); await p.waitForFunction(() => window.App && App.curView && App.goiCo(['sau', 'main'])); await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await p.waitForTimeout(500);
+    check(!hoi && !(await p.$('.upd-bar')) && !(await p.getByText('Đã có bản mới').count()), `có bản mới: không nhắc, không hỏi phiên bản (${hoi} lượt hỏi)`);
+    chan = true; await p.goto('about:blank'); tai = 0; await p.goto(O + 'index.html?r=1#/khoa-hoc/vstep-b1/buoi-1'); const nut = await p.waitForSelector('.ss-wait .btn', { timeout: 10000 }).catch(() => null); await p.waitForTimeout(800);
+    check(nut && tai === 2, `gói bài đã bị xóa, địa chỉ còn ?r=: tự lấy bản mới đúng một lần rồi mới báo (mở trang ${tai} lần)`); await p.ctx.close();
+  }
   if (!AI.length || AI.includes('mang')) { /* bản nháp admin đè nội dung tải sau */
     const d = await mo('vstep', 390); await d.goto(O + 'dev.html'); await d.waitForFunction(() => window.App && App.curView);
     const nhap = await d.evaluate(() => { const c = (x) => JSON.parse(JSON.stringify(x)), P = c(App.PRACTICE), M = c(App.MOCKS), V = c(App.VSTEP_SESSIONS).map((s, i) => (i ? { _g: s.id } : s)), S = c(App.ASSIST), G = c(App.GUIDEBOOK); P[0].title = 'Đề nháp'; P[0].qs[0].p = 'Câu nháp?'; M[0].title = 'Thi nháp'; V[0].title = 'Buổi nháp'; S.text.title = 'Bé nháp'; G[0].title = 'Sổ nháp'; return JSON.stringify({ PRACTICE: P, MOCKS: M, VSTEP_SESSIONS: V, ASSIST: S, GUIDEBOOK: G }); });

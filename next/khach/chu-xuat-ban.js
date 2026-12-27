@@ -10,7 +10,7 @@
     ['Bấm Lưu thay đổi (trình soạn tự lưu): thay đổi vào bản nháp, chỉ máy này thấy.', 'Bấm Lưu thay đổi (trình soạn tự lưu): thay đổi vào bản nháp, học viên chưa thấy.'],
     ['Mở Xuất bản & sao lưu, bấm Tải file xuất bản.', 'Mở Xuất bản & sao lưu, tích các mục muốn đưa lên.'],
     ['Gửi file cho người phụ trách kỹ thuật (tên ghi ngay ở trang đó) để đưa lên website.', 'Bấm Xuất bản. Khoảng một phút sau học viên mở app là thấy.'],
-    ['Bấm Đánh dấu đã xuất bản. Học viên đang mở app sẽ được báo có bản mới.', 'Lỡ xuất bản sai: chọn bản cũ ở Các lần xuất bản gần đây, bấm Dùng lại.'],
+    ['Bấm Đánh dấu đã xuất bản. Học viên thấy nội dung mới khi mở hoặc tải lại app.', 'Lỡ xuất bản sai: chọn bản cũ ở Các lần xuất bản gần đây, bấm Dùng lại.'],
     ['Bước 2: Tải file xuất bản', 'Bước 2: Xuất bản'],
     ['Bạn bấm Tải file xuất bản, gửi file cho người phụ trách kỹ thuật đưa lên website, xong thì bấm Đánh dấu đã xuất bản. Trước đó học viên vẫn thấy bản cũ.', 'Bạn tích các mục muốn đưa lên rồi bấm Xuất bản. Khoảng một phút sau học viên mở app là thấy.'],
     ['Bản nháp chỉ nằm trong trình duyệt này nên bạn nên tải bản sao lưu sau mỗi buổi làm việc. Khi sang máy khác, bạn chọn Nhập từ file sao lưu.', 'Nháp bài học, đề nằm trên máy chủ. Nháp các mục khác chỉ nằm trong trình duyệt này nên bạn tải bản sao lưu trước khi đổi máy.'],

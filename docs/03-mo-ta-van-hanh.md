@@ -21,8 +21,8 @@ index.html            App học viên, bản đóng gói (SINH RA bởi build, k
 dev.html              App học viên nạp từng file nguồn; thứ tự <script> ở đây là thứ tự đóng gói
 admin.html            Trang quản trị (nạp bản đóng gói app + src/admin/*)
 content-data.js       Nội dung đã xuất bản từ admin (window.ITTS_CONTENT). {} = dùng nội dung gốc trong code
-version.json          Số phiên bản hiện tại, app đọc để nhắc tải lại
-sw.js                 Giữ bản app gần nhất trong máy để mất mạng vẫn mở được (viết tay, không sinh ra). Trang luôn hỏi mạng trước; file có số phiên bản mới lấy từ máy. Không đụng admin, mentor, version.json, âm thanh, video. Tắt: admin, ô "Mở được khi mất mạng" (`RULES.offline`), máy đã cài tự gỡ. Đăng ký ở `src/js/update.js`, chỉ chạy trên https
+version.json          Số phiên bản hiện tại; app chỉ đọc khi một gói tải lỗi (sessionsload.js), tester-that.js đọc để biết đúng bản
+sw.js                 Giữ bản app gần nhất trong máy để mất mạng vẫn mở được (viết tay, không sinh ra). Trang luôn hỏi mạng trước; file có số phiên bản mới lấy từ máy. Không đụng admin, mentor, version.json, âm thanh, video. Tắt: admin, ô "Mở được khi mất mạng" (`RULES.offline`), máy đã cài tự gỡ. Đăng ký ở `src/js/mat-mang.js`, chỉ chạy trên https
 dist/app-<V>.js|css   Bản đóng gói theo phiên bản (giữ các bản trong 1 giờ gần nhất, ít nhất 12 bản); app-<V>.js đủ nội dung, dùng cho admin
 dist/hv-<V>.js        Gói mở đầu của app học viên; hoc, sau, de, bai-<khóa>: gói tải sau; admin: mã quản trị cho Cổng Mentor (mục 3)
 assets/               Logo, favicon
@@ -334,7 +334,6 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `itts-navw` | Độ rộng sidebar khóa học | `navgrip.js` |
 | `itts-tour-state` | Tour đã xem theo từng trang, mã các bước đã gặp, số lần bị cắt ngang, cờ đã bỏ qua tour chính (`itts-tour-seen` là cờ của bản đầu, vẫn đọc được) | `tour.js` |
 | `itts-hints-seen` | Mẹo lần đầu đã hiện (theo mã `kind:…`, `part:…`) | `tour.js` |
-| `itts-reload-<V>` | Đã tự tải lại cho phiên bản V | `update.js` |
 | `itts-admin-draft` | Bản nháp nội dung | admin, `content.js` |
 | `itts-admin-log`, `itts-admin-pub` | Lịch sử thay đổi, bản đã đánh dấu xuất bản | admin |
 | `itts-admin-preview`, `itts-admin-mode` | Xem trước bản nháp, quyền admin trên app | `content.js`, `adminmode.js` |

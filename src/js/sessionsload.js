@@ -30,14 +30,15 @@
     if (m && ks.includes(ten(m[1])) && A.rerenderView && !document.querySelector('.ss-wait')) A.rerenderView();
   };
 
-  /* Tải lỗi: file không còn trên máy chủ vì vừa có bản mới thì tải lại trang lấy bản mới; mất mạng thì báo, cho Thử lại */
+  /* Tải lỗi: file không còn trên máy chủ vì vừa có bản mới thì tải lại trang lấy bản mới; mất mạng thì báo, cho Thử lại.
+     Mỗi phiên bản chỉ tự tải lại một lần (nhớ theo tab, không theo ?r= trên địa chỉ: tab mở lâu qua nhiều lần đăng vẫn cứu được). Đang làm bài dở thì không tải lại */
   const hong = (k) => {
     st[k] = 'idle';
     const w = waits.filter((x) => x.ks.includes(k)); waits = waits.filter((x) => !w.includes(x));
     const bao = () => { failed = w.some((x) => x.ve); w.filter((x) => x.ve).forEach((x) => x.f()); failed = false; if (w.some((x) => !x.ve) && A.toast) A.toast(T('lessonLoadFail', 'Chưa tải được bài học. Kiểm tra mạng rồi thử lại.')); };
     const run = ((document.querySelector('meta[name="app-version"]') || {}).content || '').replace(/^\?v=/, '');
-    if (!w.length || !window.fetch) return bao();
-    fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => { if (j && j.v && String(j.v) !== run && !/[?&]r=/.test(location.search)) location.replace(location.pathname + '?r=' + Date.now() + A.loc.hash); else bao(); }).catch(bao);
+    if (!w.length || !window.fetch || (!w.some((x) => x.ve) && A.guardMsg && A.guardMsg())) return bao();
+    fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => { const k = 'itts-goi-' + (j && j.v); if (j && j.v && String(j.v) !== run && !sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); location.replace(location.pathname + '?r=' + Date.now() + A.loc.hash); } else bao(); }).catch(bao);
   };
   A.goiTai = (ks) => [].concat(ks).forEach((k) => {
     if (co(k) || st[k] === 'loading' || !G[k]) return;
