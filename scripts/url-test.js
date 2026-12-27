@@ -4,7 +4,7 @@
 const { chromium } = require('./chu-thuong.js');
 const BASE = process.env.BASE || 'http://localhost:8765/';
 const NEW = ['#/', '#/lo-trinh', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b2', '#/khoa-hoc/vstep-b1/buoi-1', '#/khoa-hoc/vstep-b1/buoi-1/phan-1',
-  '#/luyen-tap/kho-de-vstep', '#/luyen-tap/kho-de-aptis', '#/luyen-tap/kho-de-toeic', '#/luyen-tap/doc/de-1', '#/luyen-tap/nghe/de-4/khong-bam-gio', '#/luyen-tap/viet/de-1', '#/luyen-tap/noi/de-1', '#/luyen-tap/luyen-nhanh', '#/luyen-tap/dang-cau/suy-luan',
+  '#/luyen-tap/kho-de-aptis', '#/luyen-tap/kho-de-toeic', '#/luyen-tap/kho-de-vstep' /* để cuối: #/luyen-tap mở lại kho xem gần nhất */, '#/luyen-tap/doc/de-1', '#/luyen-tap/nghe/de-4/khong-bam-gio', '#/luyen-tap/viet/de-1', '#/luyen-tap/noi/de-1', '#/luyen-tap/luyen-nhanh', '#/luyen-tap/dang-cau/suy-luan',
   '#/thi-thu', '#/thi-thu/de-1', '#/thi-thu/de-5', '#/module', '#/module/tu-vung', '#/module/tu-vung/so-tay', '#/module/tu-vung/job', '#/module/luyen-go', '#/module/nghe-chep',
   '#/module/nhin-tranh', '#/module/nhin-tranh/animals', '#/module/shadowing', '#/module/cau-mau', '#/tien-do', '#/ho-so', '#/ho-so/ban-dong-hanh', '#/dang-ky-thi', '#/dang-ky-thi/moi'];
 const OLD = { '#/plan': '#/lo-trinh', '#/courses': '#/khoa-hoc', '#/course/vstep-b1': '#/khoa-hoc/vstep-b1', '#/learn/v2': '#/khoa-hoc/vstep-b1/buoi-2/phan-1',
@@ -46,7 +46,7 @@ const ADMIN_OLD = { '#/s/dash': '#/tong-quan', '#/e/VSTEP_SESSIONS/0': '#/soan/k
   await p.evaluate(() => { location.hash = '#/mock'; }); await p.waitForTimeout(250);
   check(await p.evaluate(() => App.loc.hash) === '#/thi-thu', 'bấm link cũ trong app → URL mới');
   await p.goBack(); await p.waitForTimeout(250);
-  check(await p.evaluate(() => App.loc.hash) === '#/luyen-tap/kho-de-vstep' && /Luyện tập/.test(await p.title()), 'quay lại về Luyện tập');
+  check(await p.evaluate(() => App.loc.hash) === '#/luyen-tap/kho-de-vstep' && /Kho đề VSTEP/.test(await p.title()), 'quay lại về Luyện tập');
   await p.goForward(); await p.waitForTimeout(250);
   check(await p.evaluate(() => App.loc.hash) === '#/thi-thu', 'tiến tới Thi thử');
   /* Bấm menu: aria-current đúng mục */
