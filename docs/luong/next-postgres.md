@@ -175,6 +175,7 @@ Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `sc
 
 - Mỗi phiên bản là một file `next/bang/NNN_ten_viec.sql`, chạy đúng một lần, theo thứ tự, mỗi file một giao dịch: hỏng giữa chừng thì database ở nguyên phiên bản trước. Bảng `app_migrations` ghi số, tên, dấu của file, giờ chạy, bao lâu.
 - Đổi bảng thì **tạo file mới** (`npm run tao-bang -- --moi ten-viec`), không sửa file đã chạy: lệnh so dấu, lệch thì dừng. Chỉ thêm; bỏ hay đổi tên cột thì làm hai lần triển khai (thêm cột mới và chép sang trước, bỏ cột cũ sau), vì lúc triển khai bản mới và bản cũ cùng chạy vài phút.
+- Lần đầu database phải trống: thấy bảng của ứng dụng khác thì lệnh dừng, triển khai báo hỏng.
 - Vercel tự nâng cấp khi triển khai bản chính. Database mới hơn mã (vừa quay về bản triển khai cũ) thì lệnh dừng và báo.
 - `/api/suc-khoe` trả `phienBan` (database đang ở) và `phienBanCan` (mã cần); thiếu thì `ok: false`.
 - Lùi phiên bản: khôi phục từ bản sao của Neon, không viết lệnh lùi.

@@ -14,7 +14,8 @@ const xoa = async () => { for (const { t } of (await c.query("select tablename t
 const hinh = async () => JSON.stringify([(await c.query("select table_name, column_name, data_type, is_nullable, column_default from information_schema.columns where table_schema = 'public' and starts_with(table_name, 'app_') order by 1, ordinal_position")).rows, (await c.query("select indexdef from pg_indexes where schemaname = 'public' and starts_with(tablename, 'app_') order by 1")).rows, (await c.query("select conrelid::regclass::text t, conname, pg_get_constraintdef(oid) d from pg_constraint where connamespace = 'public'::regnamespace order by 1, 2")).rows]);
 let dung = 0, sai = 0; const la = (t, ok, x = '') => { if (ok) dung++; else { sai++; console.log('✗', t, String(x).slice(0, 400)); } };
 
-await xoa(); let r = chay('--xem'); la('database trống: --xem báo phiên bản 0, không tạo gì', /phiên bản 0/.test(r.ra) && !(await c.query("select to_regclass('app_migrations') t")).rows[0].t, r.ra);
+await xoa(); await c.query('create table if not exists nguoi_la (id int)'); let r = chay(); la('database của ứng dụng khác thì dừng, không tạo gì', r.ma === 1 && /nguoi_la/.test(r.ra) && !(await c.query("select to_regclass('app_migrations') t")).rows[0].t, r.ra); await c.query('drop table nguoi_la');
+r = chay('--xem'); la('database trống: --xem báo phiên bản 0, không tạo gì', /phiên bản 0/.test(r.ra) && !(await c.query("select to_regclass('app_migrations') t")).rows[0].t, r.ra);
 r = chay(); la('nâng một mạch', r.ma === 0 && r.ra.includes(`Database ở phiên bản ${N}.`), r.ra); const H = await hinh(); r = chay(); la('chạy lại không đổi gì', r.ma === 0 && !r.ra.includes('Lên phiên bản') && (await hinh()) === H, r.ra);
 await xoa();
 for (let i = 1; i <= N; i++) { r = chay('--toi', String(i)); la('lên phiên bản ' + i, r.ma === 0 && r.ra.includes('Lên phiên bản ' + i) && !r.ra.includes('Lên phiên bản ' + (i + 1)), r.ra);

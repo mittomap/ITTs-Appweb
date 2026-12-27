@@ -36,6 +36,9 @@ try {
   }
   if (la.length) throw new Error(`Database mới hơn mã nguồn (có ${la.join(', ')}). Lấy mã mới nhất rồi chạy lại`);
   if (!xem) {
+    /* Lần đầu: database phải trống. Gắn nhầm database của ứng dụng khác thì dừng, không trộn bảng */
+    const coSan = D0.size ? [] : (await c.query("select tablename n from pg_tables where schemaname = 'public' order by 1")).rows.map((x) => x.n);
+    if (coSan.length) throw new Error(`Database này đang có ${coSan.length} bảng của ứng dụng khác (${coSan.slice(0, 8).join(', ')}). App cần một database trống riêng`);
     await c.query('create table if not exists app_migrations (name text primary key, sum text not null, at timestamptz not null default now())');
     for (const f of F.slice(0, den)) {
       const sql = readFileSync(path.join(thuMuc, f.name), 'utf8'), sum = createHash('sha256').update(sql).digest('hex'), t0 = Date.now();
