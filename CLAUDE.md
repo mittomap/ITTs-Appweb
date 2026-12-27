@@ -22,7 +22,7 @@
 | Trợ lý bé (bấm bé để hỏi), Thư viện kiến thức trợ lý | `docs/luong/tro-ly-be.md` |
 | Trang quản trị app | `docs/luong/quan-tri.md` |
 | Khung app, tài khoản, bé, tour, build, CI | `docs/luong/nen-chung.md` |
-| Bản Next.js + PostgreSQL (`next/`, chưa chạy trên mạng) | `docs/luong/next-postgres.md` |
+| Bản Next.js + PostgreSQL (`next/`, đã chạy trên Vercel để thử, đội ngũ chưa chuyển sang) | `docs/luong/next-postgres.md` |
 | Web phải theo app chỗ nào | `docs/luong/lien-ket-web.md` |
 
 **Nhiều thread cùng lúc:** mỗi thread giữ một luồng, tính năng mới để ở file riêng của luồng; sửa file chung (`pages.js`, `account.js`, `settings.js`, `admin.js`, `app.css`...) thì theo luật ở docs/00 mục 3.

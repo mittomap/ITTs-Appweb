@@ -199,6 +199,8 @@ Project Vercel của app nối với một repo riêng tư chép từ repo này.
 
 ## Đưa lên lần đầu
 
+**Đã làm 27/12/2026** (bước 1 đến 3, và `/api/suc-khoe` trả `ok`). Database ở phiên bản 3, nạp 13 khóa, 184 bài học, 2.108 phần, 112 đề luyện, 10 đề thi thử, 10.573 câu và trang học; gói bài tải từ mạng khớp bản nạp từ mã nguồn. Bản này để thử: học viên và đội ngũ vẫn dùng bản GitHub Pages. Còn bước 4 (đi thử có ghi dữ liệu, cần nhánh Neon riêng) và bước 5.
+
 1. Vercel: tạo project mới từ repo app, Root Directory `next`, giữ bật "Include files outside the root directory", Node 22.
 2. Tạo PostgreSQL (Vercel Storage › Neon, vùng Singapore), nối vào project.
 3. Điền biến môi trường. Lệnh build `vercel-build` tự tạo bảng, đưa mọi bài học và đề vào database rồi build.

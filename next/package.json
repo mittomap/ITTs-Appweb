@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "App học The Tutors: Next.js + PostgreSQL",
   "engines": {
-    "node": ">=20.9.0"
+    "node": "22.x"
   },
   "scripts": {
     "goi-man": "node scripts/goi-man.mjs",

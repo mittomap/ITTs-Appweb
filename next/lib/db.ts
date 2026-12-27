@@ -1,7 +1,8 @@
 /* Kết nối Postgres. Tên biến giống repo web: URL_DATABASE, dự phòng DATABASE_URL / POSTGRES_URL (Vercel, Neon tự đặt). */
 import { Pool, type PoolClient, type QueryResult, type QueryResultRow } from 'pg';
 
-const url = () => process.env.URL_DATABASE || process.env.DATABASE_URL || process.env.POSTGRES_URL || '';
+/* Neon ghi sslmode=require; thư viện pg hiểu là verify-full và in cảnh báo mỗi lần nối (Vercel ghi thành lỗi). Ghi rõ verify-full: cách nối như cũ, hết cảnh báo */
+const url = () => (process.env.URL_DATABASE || process.env.DATABASE_URL || process.env.POSTGRES_URL || '').replace(/([?&]sslmode=)(?:prefer|require|verify-ca)(?=&|$)/, '$1verify-full');
 export const coDb = () => !!url();
 
 /* Giữ trên globalThis: next dev nạp lại file này sau mỗi lần sửa, không thì mỗi lần thêm một bộ kết nối */
