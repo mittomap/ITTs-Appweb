@@ -83,6 +83,7 @@ export type TaiTroCu = {
   here(): string;
   ves: Record<string, string>;
   phs: Record<string, string | undefined>;
+  duoi: Record<string, string | undefined>;
   picked: Record<string, string>;
   demoOn(): boolean;
   askVh(): void;

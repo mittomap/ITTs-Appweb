@@ -11,7 +11,7 @@ Anh chốt 22/12/2026: quản lý ở web để dùng thật ngay; kích hoạt 
 3. Tạo tài khoản hoặc đăng nhập xong: `A.afi.takeGo` → `activate` → máy chủ web `act` → khóa mở. Đổi số lúc tạo tài khoản thì mã ghi theo số mới. Số đã có tài khoản thì hộp tự sang thẻ Đăng nhập.
 4. Link cũ `.../ITTs-Appweb/thanh-vien-dac-biet/...` (voucher, QR đã gửi) chưa có vé thì chuyển sang web; người đã đăng nhập mở khóa ngay trong app. Trang trưởng nhóm cũ, mục admin cũ đều dẫn sang web.
 
-Mã còn vào được từ: ô mã ở hộp Tạo tài khoản, ô mã trang thanh toán (`A.afi.isCode`), Hồ sơ › Lịch sử mua › Nhập mã kích hoạt.
+**Hộp Tạo tài khoản không có ô nhập mã** (anh bỏ 27/12/2026). Mã vào từ: link, QR voucher (tự mở hộp Tạo tài khoản, không hỏi mã), ô mã trang thanh toán (`A.afi.isCode`), Hồ sơ › Lịch sử mua › Nhập mã kích hoạt.
 
 ## Luật phía app
 
@@ -33,7 +33,7 @@ Mã còn vào được từ: ô mã ở hộp Tạo tài khoản, ô mã trang t
 | `src/js/afi.js` | Gọi `<A.AFI.web>/api/tai-tro` (`send`), link sang web, mở khóa, đồng bộ, gói `afi:<mã>` cho thanh toán |
 | `next/man/tai-tro/` (React) | `TaiTro.tsx`: `A.views.afi` (voucher, tạo tài khoản, mở khóa), `A.views.afiWeb` (chuyển sang web); `may.ts`: hỏi máy chủ, giữ chỗ, kích hoạt |
 | `src/js/data/afi.js` | `A.AFI`: bật tắt, `web` (tên miền web), `slug`, `oldSlugs`, chữ phần app. Sửa ở admin › Tài trợ thành viên (`#/tai-tro`), cần Xuất bản |
-| `src/js/login.js` | Ô mã, điền sẵn số, chuyển thẻ Đăng nhập |
+| `src/js/login.js` | Hộp mở từ trang voucher: đưa mã trong link vào tài khoản, điền sẵn số, soát 3 số cuối khi mã đã có người giữ (`A.afi.duoi`), chuyển thẻ Đăng nhập |
 | `scripts/apps-script/afi.gs` | Chỉ còn: gửi dữ liệu cũ sang web một lần (`afiChuyen`), chuyển tiếp yêu cầu của app đang mở bản cũ, báo web khi quản trị cấp lại mật khẩu (`afiQuen`). **Không ghi vào ba tab Tai tro... nữa**, giữ làm bản lưu |
 | Đoạn nối | `account.js` (`planOf`), `views/checkout.js`, `app.js` (`afiRoute`), `auth.js`, `order.gs` |
 

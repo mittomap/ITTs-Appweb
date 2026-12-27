@@ -4,7 +4,7 @@
 (function (A) {
   A.AFI = {
     on: true,
-    demo: true, /* nút điền mã nhanh ở hộp Tạo tài khoản và ô nhập mã; tắt trước khi mở bán */
+    demo: true, /* nút điền mã nhanh ở trang nhập mã; tắt trước khi mở bán */
     web: 'https://thetutors.edu.vn', /* web giữ danh sách mã; đổi khi web đổi tên miền */
     text: {
       veNote: 'Voucher giữ cho số {sdt} trong 3 ngày.', webGo: 'Đang mở trang nhận mã…', leadGo: 'Đang mở trang trưởng nhóm…', webBtn: 'Mở trang',
@@ -18,9 +18,9 @@
       phoneLabel: 'Số điện thoại của bạn', phoneHint: 'Bạn sẽ cần số này để mở lại khóa khi đổi máy',
       actBtn: 'Mở khóa học', claimBtn: 'Nhận mức giảm {giam}%', guestBtn: 'Tạo tài khoản để nhận', guestHave: 'Mình đã có tài khoản',
       extNote: '{khoa} của bạn đang còn hạn. Khi dùng mã, bạn được cộng thêm {thang} tháng.', payLeft: 'Bạn trả', profLink: 'Nhập mã kích hoạt',
-      signErrLen: 'Mã kích hoạt gồm TV- và 8 ký tự.', signErrTok: 'Đây là mã trưởng nhóm. Bạn để trống ô này rồi mở trang trưởng nhóm để dùng nhé.', signErrRef: 'Đây là mã giới thiệu, bạn nhập ở trang thanh toán nhé.',
+      signErrLen: 'Mã kích hoạt gồm TV- và 8 ký tự.',
       usedBtn: 'Tạo tài khoản bằng số đó', otherBtn: 'Nhập mã khác', sampleNote: 'Bạn đang dùng tài khoản mẫu nên chưa dùng mã được. Bạn đăng xuất rồi tạo tài khoản riêng nhé, mã vẫn được giữ nguyên.', sampleBtn: 'Đăng xuất để tạo tài khoản',
-      signLabel: 'Mã kích hoạt (nếu có)', signNote2: 'Voucher {ma} mở ngay sau khi bạn tạo tài khoản.', hasAcc: 'Số này đã có tài khoản. Bạn nhập mật khẩu để đăng nhập nhé.', signNote: 'Mã {ma} được đưa vào tài khoản sau khi bạn đăng nhập.', accNote: 'Dùng cho tài khoản {tk}', backApp: 'Về trang học',
+      signNote2: 'Voucher {ma} mở ngay sau khi bạn tạo tài khoản.', hasAcc: 'Số này đã có tài khoản. Bạn nhập mật khẩu để đăng nhập nhé.', signNote: 'Mã {ma} được đưa vào tài khoản sau khi bạn đăng nhập.', accNote: 'Dùng cho tài khoản {tk}', backApp: 'Về trang học',
       usedTitle: 'Mã đã có người dùng', usedNote: 'Mã này đã được dùng với số điện thoại có đuôi {duoi}. Nếu đó là số của bạn, bạn đăng nhập bằng đúng số và mật khẩu cũ để học tiếp.', usedNoteIn: 'Mã này đã được dùng với số điện thoại có đuôi {duoi}, khác với số của tài khoản bạn đang mở.',
       seeNote: 'Trung tâm thấy họ tên và số điện thoại của bạn. {clb} chỉ thấy họ tên và 3 số cuối.',
       doneTitle: 'Đã mở {khoa}', doneExt: 'Đã cộng thêm {thang} tháng', 

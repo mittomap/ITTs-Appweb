@@ -138,7 +138,7 @@
     adminSafe: () => !!(A.selling && A.selling() && A.afi && A.afi.api && A.afi.api()),
     enterAdmin() { ls(OK, String(Date.now())); go('admin'); },
     adminOk() { ls(OK, String(Date.now())); },
-    /* Soát ô nhập khi tạo tài khoản, '' là đúng (hộp đăng nhập gọi trước khi hỏi máy chủ mã kích hoạt) */
+    /* Soát ô nhập khi tạo tài khoản, '' là đúng (hộp đăng nhập gọi trước khi hỏi máy chủ số này có tài khoản chưa) */
     signupErr(f) {
       const name = String(f.name || '').trim(), phone = digits(f.phone), pw = String(f.pass || '');
       if (name.length < 2) return 'Bạn nhập họ tên nhé.';

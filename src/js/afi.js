@@ -16,7 +16,7 @@
   const codeOf = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^TV/, '');
   const show = (c) => 'TV-' + codeOf(c);
 
-  /* Nút điền mã nhanh ở hộp Tạo tài khoản: mã trưởng nhóm của trường demo Văn Hiến, và một mã thành viên lấy từ chính nhóm đó.
+  /* Nút điền mã nhanh ở trang nhập mã: mã trưởng nhóm của trường demo Văn Hiến, và một mã thành viên lấy từ chính nhóm đó.
      Chạy trên máy chủ như mọi mã khác. Tắt ở admin app › Tài trợ thành viên (A.AFI.demo), hoặc xóa trường demo ở Quản trị web */
   const NOVH = 'itts-afi-novh', demoOn = () => { if (cfg().demo === false || A.selling()) return false; try { return !sessionStorage.getItem(NOVH); } catch (e) { return true; } }, DEMO_TOK = 'TN-SMVH-2026-SAOM', isOld = (c) => /^DEMO[A-Z0-9]{4}$/.test(codeOf(c)); /* DEMO....: mã thử đời đầu, chỉ còn để dọn */
   /* Chương trình đó đã bị xóa thì tự ẩn nút, không chờ Xuất bản. Hỏi máy chủ một lần mỗi lượt mở app */
@@ -70,14 +70,14 @@
   if (window.ITTS_ADMIN) return;
 
   /* Mã chờ dùng sau khi tạo tài khoản / đăng nhập (trang tải lại): login.js đặt, trang nhận voucher (next/man/tai-tro/may.ts) lấy ra rồi tự kích hoạt. Theo tab */
-  const GK = 'itts-afi-go'; A.afi.picked = {}; A.afi.ves = {}; A.afi.phs = {}; /* theo mã: khóa đã chọn, số điện thoại đã nhập, và vé web cấp cho người vừa kích hoạt (?ve=) */
+  const GK = 'itts-afi-go'; A.afi.picked = {}; A.afi.ves = {}; A.afi.phs = {}; A.afi.duoi = {}; /* theo mã: khóa đã chọn, số điện thoại đã nhập, 3 số cuối của số đang giữ mã, và vé web cấp cho người vừa kích hoạt (?ve=) */
   A.afi.putGo = (code) => { const c = codeOf(code); try { if (c) sessionStorage.setItem(GK, JSON.stringify({ c, cid: A.afi.picked[c] || '', ve: A.afi.ves[c] || '' })); else sessionStorage.removeItem(GK); } catch (e) { /* bỏ qua */ } };
   A.afi.setGo = (code) => { const c = codeOf(code); A.afi.putGo(c); history.replaceState(null, '', location.pathname + location.search + '#/' + slug() + '/' + show(c)); };
   A.afi.go = (code) => { try { const g = JSON.parse(sessionStorage.getItem(GK) || 'null'); if (g && g.c === codeOf(code) && g.ve) A.afi.ves[g.c] = g.ve; } catch (e) { /* bỏ qua */ } }; /* trang vừa tải lại sau khi tạo tài khoản: lấy lại vé trước khi hỏi máy chủ */
   A.afi.takeGo = (code) => { try { const g = JSON.parse(sessionStorage.getItem(GK) || 'null'); if (!g || g.c !== codeOf(code)) return null; sessionStorage.removeItem(GK); return g; } catch (e) { return null; } };
   /* Phần đầu đường dẫn (vd 'thanh-vien-dac-biet') có phải trang Thành viên đặc biệt không */
   A.afi.la = (s) => { try { s = decodeURIComponent(s); } catch (e) { /* giữ nguyên */ } return slugs().includes(slugify(s)); };
-  /* Mã đang mở trên trang Thành viên đặc biệt ('' nếu không ở đó): hộp Tạo tài khoản điền sẵn */
+  /* Mã đang mở trên trang Thành viên đặc biệt ('' nếu không ở đó): hộp Đăng nhập, Tạo tài khoản đưa mã này vào tài khoản */
   A.afi.here = () => { const m = A.loc.hash.split('?')[0].match(/^#\/([^/?]+)\/([^/?]+)\/?$/); let s = m ? m[1] : ''; try { s = decodeURIComponent(s); } catch (e) { /* giữ nguyên */ } return m && m[2] !== 'truong-nhom' && slugs().includes(slugify(s)) && codeOf(m[2]).length === 8 ? show(m[2]) : ''; };
   /* Ô mã ở trang thanh toán: có phải mã kích hoạt không */
   A.afi.isCode = (v) => cfg().on !== false && /^TV[A-HJ-NP-Z2-9]{8}$/.test(String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''));

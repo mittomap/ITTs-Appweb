@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 3fc04335d1197027 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu e2f64f7c1d9caa3e */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -12071,6 +12071,7 @@
         return this.ve();
       }
       this.g = g;
+      F.duoi[this.ma] = !g.ve || g.acc ? g.tail : "";
       if (g.pick === "one" && !g.got && !nhieuKhoa(g) && !this.khoa) this.khoa = g.cids[0];
       if (g.ve) {
         F.phs[this.ma] = g.ph;

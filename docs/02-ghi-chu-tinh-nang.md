@@ -1151,6 +1151,7 @@ Anh: "vẫn phải hiện đủ khoá, mà đổi trạng thái thành đã sở
 **Tối 22/12/2026 chuyển toàn bộ quản lý sang web** (anh: "các thao tác quản lý này nọ toàn bộ ở web, khi học viên kích hoạt xong thì nhảy qua tạo tài khoản trên app"). Web giữ danh sách mã duy nhất trong Postgres; mã, link, QR đã phát vẫn dùng được, link cũ trên app dẫn sang web. Phần app: `docs/luong/afi.md`. Mô hình trường, câu lạc bộ, trưởng nhóm, trần, bàn giao: repo web `docs/luong/tai-tro.md`.
 
 - **Từ web sang app:** hộp Tạo tài khoản tự mở, điền sẵn số, không hỏi lại mã, khối các bước nối tiếp từ web (bước 3 trên 4). Số đã có tài khoản thì sang thẻ Đăng nhập.
+- **Hộp Tạo tài khoản bỏ ô Mã kích hoạt (anh 27/12/2026)** cùng nút điền mã thử và phần báo lỗi mã; chỉ còn họ tên, số điện thoại, mật khẩu. Có mã thì mở link voucher, hoặc nhập ở Hồ sơ › Lịch sử mua, trang thanh toán.
 - Đã bỏ khỏi app: trang trưởng nhóm, ảnh voucher, trang quản trị tài trợ, video cách cấp mã.
 - **Đợt này chỉ tặng VSTEP, APTIS**, đổi được trong admin. Người có voucher xem TOEIC thấy một dòng voucher không áp dụng, học phí như bình thường.
 - **Màn nhập mã chỉ còn đúng cái form (22/12/2026):** trang trưởng nhóm và trang thành viên bỏ menu bán hàng, gộp tiêu đề vào thẻ form giữa màn hình, cùng khung với đăng nhập admin và Cổng Mentor; nút chính ở các màn này, voucher, hộp Đăng nhập / Tạo tài khoản tô đậm sẵn (docs/10 mục 41).

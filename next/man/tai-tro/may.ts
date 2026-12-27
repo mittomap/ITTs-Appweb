@@ -19,6 +19,7 @@ export type Suat = {
   tail?: string; /* 3 số cuối của số điện thoại đã nhận mã */
   mine?: boolean;
   held?: boolean;
+  acc?: number; /* mã đã nằm trong một tài khoản */
   any?: boolean; /* chương trình có sẵn: tài khoản mẫu cũng nhận được */
   note?: string;
   st: string; /* new, act, claim, off, exp */
@@ -124,6 +125,7 @@ export class Voucher {
       return this.ve();
     }
     this.g = g;
+    F.duoi[this.ma] = !g.ve || g.acc ? g.tail : ''; /* hộp Tạo tài khoản soát đúng số đang giữ mã */
     if (g.pick === 'one' && !g.got && !nhieuKhoa(g) && !this.khoa) this.khoa = g.cids[0]; /* máy chủ vẫn cần biết một khóa */
     if (g.ve) {
       F.phs[this.ma] = g.ph;
