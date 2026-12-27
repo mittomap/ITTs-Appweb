@@ -152,7 +152,7 @@ function HocThu() {
               anh={'luyen-tap-' + lo}
               ten={U('gtS2', 'Luyện tập')}
               phu={U('gxPracV', '{n} đề luyện {kythi}, chấm ngay từng câu', { n: TC.p, kythi: ex })}
-              href="#/luyen-tap"
+              href={A.url.kho(ex)}
             />
           ) : null}
           {TC.m ? (
@@ -163,7 +163,7 @@ function HocThu() {
               href="#/thi-thu"
             />
           ) : null}
-          <O anh="so-cau-sai" ten={U('gxS4', 'Sổ câu sai')} phu={U('gxS4v', 'App lưu lại câu sai để bạn ôn')} href="#/luyen-tap" />
+          <O anh="so-cau-sai" ten={U('gxS4', 'Sổ câu sai')} phu={U('gxS4v', 'App lưu lại câu sai để bạn ôn')} href={A.url.kho(ex)} />
         </div>
       </section>
       <div className="gx-mods">

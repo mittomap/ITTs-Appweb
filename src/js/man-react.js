@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu e2f64f7c1d9caa3e */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 62860417eaf20fcb */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -4547,7 +4547,7 @@
               anh: "luyen-tap-" + lo,
               ten: U("gtS2", "Luyện tập"),
               phu: U("gxPracV", "{n} đề luyện {kythi}, chấm ngay từng câu", { n: TC.p, kythi: ex }),
-              href: "#/luyen-tap"
+              href: A.url.kho(ex)
             }
           ) : null,
           TC.m ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
@@ -4559,7 +4559,7 @@
               href: "#/thi-thu"
             }
           ) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(O, { anh: "so-cau-sai", ten: U("gxS4", "Sổ câu sai"), phu: U("gxS4v", "App lưu lại câu sai để bạn ôn"), href: "#/luyen-tap" })
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(O, { anh: "so-cau-sai", ten: U("gxS4", "Sổ câu sai"), phu: U("gxS4v", "App lưu lại câu sai để bạn ôn"), href: A.url.kho(ex) })
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-mods", children: [

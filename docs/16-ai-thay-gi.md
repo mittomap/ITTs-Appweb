@@ -24,6 +24,7 @@ Anh, 23/12/2026: "thấy gì, ko thấy gì, thêm gì, bỏ gì cũng phải c�
 | Lộ trình đến ngày thi (thẻ, mục menu) | Ẩn | Ẩn | Có |
 | Trang `#/lo-trinh` gõ thẳng | Nói cần có khóa, nút Chọn lộ trình | Nút Gia hạn | Lịch từng ngày |
 | Tiến độ, Sổ câu sai trong menu | Có sau khi làm bài đầu tiên | Có | Có |
+| Tab kho đề ở Luyện tập (từ hai kho mới có) | Mọi kỳ thi đang mở | Theo khóa đã mua | Theo khóa đã mua: VSTEP hay APTIS thì cả hai kho, chỉ TOEIC thì không có tab |
 | Module ở Trang chủ | Hàng gọn, không ghi giá | Hàng gọn | 3 thẻ làm thử ngay |
 | Nút Mua thêm | Ẩn | Ẩn, chỉ có Gia hạn | Có |
 | Ô Mentor, Module ghi "Chưa mua" | Ẩn | Ẩn | Ẩn |

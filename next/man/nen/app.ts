@@ -707,6 +707,7 @@ export interface AppCu {
     lesson(bai: string, phan?: number): string;
     course(ma: string): string;
     exam(de: string, khongBamGio?: boolean): string;
+    kho(ky: string): string;
     result(de: string): string;
     mock(de: string): string;
     practiceWrong(): string;

@@ -102,22 +102,20 @@ export function NhomDe<T extends { id: string }>({
     </section>
   );
 }
-/* Hàng chọn kỳ thi: chỉ hiện khi học viên có từ hai kỳ thi */
+/* Hàng chọn kỳ thi của Thi thử: chỉ hiện khi học viên có từ hai kỳ thi. Luyện tập chia hẳn thành kho đề (TabKho ở LuyenTap.tsx) */
 export const ChonKyThi = ({
   ds,
   ky,
   de,
-  yen,
   chon,
 }: {
   ds: string[];
   ky: string;
   de: { id: string }[];
-  yen?: boolean; /* trang đứng yên khi bấm (anh dặn 16/12/2026) */
   chon: (e: string, nut: Element) => void;
 }) =>
   ds.length > 1 ? (
-    <div className="filters" role="group" aria-label="Chọn kỳ thi" data-nosnap={yen ? '' : undefined}>
+    <div className="filters" role="group" aria-label="Chọn kỳ thi">
       {ds.map((e) => (
         <button key={e} data-ex={e} aria-pressed={ky === e} onClick={(x) => chon(e, x.currentTarget)}>
           {e + ' '}

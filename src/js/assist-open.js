@@ -3,9 +3,9 @@
    Trang nào có tab kỳ thi thì thêm vào PAGE: đặt kỳ thi trước khi mở (set), cách nhận ra trang đang ở đúng kỳ thi (ok). Chữ: A.ASSIST.btn, pages, open, next. */
 (function (A) {
   const S = () => A.ASSIST || {}, guest = () => !!(A.auth && A.auth.guest), GS = () => (A.goalState && A.goalState.on() ? A.goalState : null), $ = (q) => document.querySelector(q);
-  const on = (attr, ex) => !![...document.querySelectorAll(attr)].find((b) => (b.dataset.gtex || b.dataset.ex || b.dataset.gexam || b.dataset.gv) === ex && (b.getAttribute('aria-checked') === 'true' || b.getAttribute('aria-pressed') === 'true'));
+  const on = (attr, ex) => !![...document.querySelectorAll(attr)].find((b) => (b.dataset.gtex || b.dataset.ex || b.dataset.gexam || b.dataset.gv) === ex && (b.getAttribute('aria-current') === 'page' || b.getAttribute('aria-checked') === 'true' || b.getAttribute('aria-pressed') === 'true'));
   const count = (L, ex) => (L || []).filter((t) => A.examOf(t) === ex).length;
-  const test = (o) => on('.filters [data-ex]', o.ex) || (!$('.filters [data-ex]') && A.pickExam() === o.ex); /* chỉ có một kỳ thi thì trang không có tab */
+  const test = (o) => on('.filters [data-ex],.pr-kho [data-ex]', o.ex) || (!$('.filters [data-ex],.pr-kho [data-ex]') && A.pickExam() === o.ex); /* chỉ có một kỳ thi thì trang không có tab */
   const goalSet = (o, quiet) => { /* đổi kỳ thi thì bỏ câu trả lời của kỳ thi cũ; cùng kỳ thi thì giữ những gì người học đã chọn */
     const G = GS(); if (!G || !o.ex) return; const s = G.get(), same = s.exam === o.ex, goal = o.goal && G.goals(o.ex).some((x) => String(x[0]) === String(o.goal)) ? String(o.goal) : '';
     const pg = ((A.store.get().profile || {}).goals || {})[o.ex], p = same ? {} : { exam: o.ex, goal: goal || (pg && pg.v ? G.fit(o.ex, pg.v) : ''), now: '', tested: '', nowMode: 'self', gf: Object.assign({}, s.gf, { goal: 0, now: 0, unsure: 0 }) };
@@ -18,7 +18,7 @@
     'lo-trinh-mt': { g: { href: () => '#/tu-van', set: (o) => { A.setGuestExam(o.ex); goalSet(o); }, ok: (o) => A.goalState.get().exam === o.ex && !!$('.gx-ask,.gx-res,.gx-top,.g-seg') }, s: goalPage },
     'hoc-thu': { ask: 1, g: { href: () => '#/hoc-thu', set: (o) => A.setGuestExam(o.ex), ok: (o) => on('[data-gtex],[data-gexam]', o.ex) }, s: { cid: course, href: (o) => A.url.course(course(o)), ok: (o) => (A.findCourse(course(o)) || {}).exam === o.ex && !!$('h1') } },
     chang: { ask: 1, a: { cid: course, href: (o) => A.url.course(course(o)), ok: (o) => (A.findCourse(course(o)) || {}).exam === o.ex && !!$('h1') } },
-    'luyen-tap': { ask: 1, has: (ex) => A.testExams(A.PRACTICE).includes(ex) && count(A.PRACTICE, ex), a: { href: () => '#/luyen-tap', set: (o) => A.pickExam(o.ex), ok: test } },
+    'luyen-tap': { ask: 1, has: (ex) => A.testExams(A.PRACTICE).includes(ex) && count(A.PRACTICE, ex), a: { href: (o) => (o.ex && A.testExams(A.PRACTICE).length > 1 ? A.url.kho(o.ex) : '#/luyen-tap'), set: (o) => A.pickExam(o.ex), ok: test } },
     'thi-thu': { ask: 1, has: (ex) => A.testExams(A.MOCKS).includes(ex) && count(A.MOCKS, ex), a: { href: () => '#/thi-thu', set: (o) => A.pickExam(o.ex), ok: test } }
   };
   const how = (g) => { const P = PAGE[g]; return P && (P.a || P[guest() ? 'g' : 's']); };
@@ -30,7 +30,7 @@
   A.assistExamHere = () => { try {
     const X = A.examList(), m = A.loc.hash.match(/^#\/khoa-hoc\/([\w-]+)/), c = m && A.findCourse(m[1]); if (c && X.includes(c.exam)) return c.exam;
     if (guest()) return A.guestPicked(); const own = [...new Set(A.COURSES.filter((x) => x && x.owned).map((x) => x.exam))];
-    const tab = X.find((e) => on('[data-gq=exam],[data-gexam],.filters [data-ex]', e)); if (tab && (own.length || tab !== 'VSTEP' || A.guestPicked())) return tab; /* tab đang sáng trên trang đi trước kỳ thi đã mua */
+    const tab = X.find((e) => on('[data-gq=exam],[data-gexam],.filters [data-ex],.pr-kho [data-ex]', e)); if (tab && (own.length || tab !== 'VSTEP' || A.guestPicked())) return tab; /* tab đang sáng trên trang đi trước kỳ thi đã mua */
     if (own.length === 1) return own[0];
     const g = A.loc.hash.match(/^#\/chon-lo-trinh\/([\w-]+)/), s = sessionStorage.getItem('itts-ex') || (own.length ? '' : A.guestPicked()); return X.find((e) => g && e.toLowerCase() === g[1]) || (X.includes(s) ? s : ''); } catch (x) { return ''; } };
 
@@ -55,7 +55,7 @@
   A.assistGoTo = (g, o) => {
     const one = A.examList().length === 1 ? A.examList()[0] : ''; o = Object.assign({}, o, { ex: o.ex || one }); const H = how(g), G = A.assistGo()[g] || [], from = A.loc.hash || '#/';
     const href = g[0] === '@' ? g.slice(1) : g[0] === '#' ? '#/so-tay/' + g.slice(1) : H ? H.href(o) : guest() && G[2] ? G[2] : G[1] || o.href;
-    const at = () => (A.legacyHash && A.legacyHash(A.loc.hash)) || A.loc.hash || '#/', same = () => at().replace(/\/$/, '') === href.replace(/\/$/, '') || A.loc.hash === href;
+    const at = () => (A.legacyHash && A.legacyHash(A.loc.hash)) || A.loc.hash || '#/', same = () => at().replace(/\/$/, '') === href.replace(/\/$/, '') || A.loc.hash === href || (href === '#/luyen-tap' && /^#\/luyen-tap\/kho-de-/.test(at()));
     const good = () => same() && (!H || !o.ex || H.ok(o)), name = () => { const t = String(((A.curView && A.curView()) || {}).title || '').trim(); return fill((S().pages || {})[H && H.cid ? 'chang' : g === 'gia' && !guest() ? 'giaHv' : g] || (t ? 'trang ' + t : 'trang này'), H && H.cid ? Object.assign({}, o, { cid: H.cid(o) }) : o); };
     const was = same() && (!H || !o.ex || H.ok(o)); try { if (H && H.set && o.ex) H.set(o); } catch (x) { /* để bước kiểm báo */ }
     if (same()) { if (H && !was) A.reroute(); } else A.loc.hash = href; /* cùng đường dẫn mà khác kỳ thi, đầu ra: dựng lại trang từ đầu, vì trang có thể giữ lựa chọn cũ */ if (was) window.scrollTo(0, 0);

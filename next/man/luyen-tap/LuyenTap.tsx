@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { A, type DeLuyen } from '../nen/app';
 import { Be, DauTrang, Icon, MoDau } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
-import { ChonKyThi, NhomDe, NutSoSai, TheDe, diemCao } from './the-de';
+import { NhomDe, NutSoSai, TheDe, diemCao } from './the-de';
 
-/* Luyện tập: đề theo kỹ năng và đề Tổng hợp */
+/* Luyện tập: mỗi kỳ thi là một kho đề riêng, có địa chỉ riêng (A.url.kho, anh 27/12/2026). Trong kho: đề theo kỹ năng và đề Tổng hợp */
 const t = A.uiTx,
   BG = 'itts-timer-per';
 /* Ô Bấm giờ: mặc định không tích, nhớ riêng từng đề */
@@ -16,42 +16,54 @@ const docGio = (): Record<string, 1> => {
     return {};
   }
 };
-let giuLoc: { loc: string; ky: string } | null = null; /* mở đề Tổng hợp rồi quay lại: giữ bộ lọc đang chọn (một lần) */
+const locCua: Record<string, string> = {}; /* bộ lọc kỹ năng của từng kho: sang kho khác, mở một đề rồi quay lại thì còn; vào bằng menu Luyện tập thì về Tất cả */
+let tuDe = false; /* vừa mở một đề: quay lại thì giữ bộ lọc, kể cả khi chỉ có một kho */
+/* Hàng tab ba kho đề: chỉ hiện khi học viên mở được từ hai kho (A.testExams) */
+function TabKho({ ds, ky }: { ds: string[]; ky: string }) {
+  if (ds.length < 2) return null;
+  return (
+    <nav className="sh-seg pr-kho" data-tour-at="kho" aria-label={t('prKhoAria')}>
+      {ds.map((e) => (
+        <a key={e} data-ex={e} href={A.url.kho(e)} aria-current={ky === e ? 'page' : undefined}>
+          <span>{t('prKho', { kythi: e })}</span> <i>{A.PRACTICE.filter((x) => A.examOf(x) === e).length}</i>
+        </a>
+      ))}
+    </nav>
+  );
+}
 const dau = (s: string) => s.split('**').map((x, i) => (i % 2 ? <b key={i}>{x}</b> : x)); /* **chữ đậm** gõ trong admin */
 
-function LuyenTap({ dauTien }: { dauTien: { loc: string; ky: string } }) {
+/* thieu: kỳ thi ghi trên link mà người này không mở được kho */
+function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
   useDuLieu();
   const giu = useGiuCho(),
-    [loc0, datLoc] = useState(dauTien.loc),
-    [ky0, datKy] = useState(dauTien.ky),
+    [loc0, datLoc0] = useState(locCua[ky] || 'all'),
     [mo, datMo] = useState<string[]>([]) /* nhóm đang mở hết đề */,
     [gio, datGio] = useState(docGio);
-  const KY = A.testExams(A.PRACTICE),
-    ky = KY.includes(ky0) ? ky0 : KY[0] || 'VSTEP',
-    trong = A.PRACTICE.filter((x) => A.examOf(x) === ky),
+  const datLoc = (k: string) => datLoc0((locCua[ky] = k));
+  useEffect(() => {
+    if (A.testExams(A.PRACTICE).length > 1) document.title = t('prKho', { kythi: ky }) + ' · The Tutors'; /* lịch sử trình duyệt phân biệt được ba kho */
+  }, []);
+  const trong = A.PRACTICE.filter((x) => A.examOf(x) === ky),
     khach = !!(A.auth && A.auth.guest);
   /* Khối trên cùng (Bài Mentor giao, Luyện nhanh) lấy câu VSTEP nên chỉ hiện ở VSTEP; kỳ thi khác thì mời đúng đề của kỳ thi đó (23/12/2026).
-     Chọn kỳ thi đứng trên cùng: mọi thứ bên dưới đổi theo, và thanh chọn không nhảy khi bấm */
+     Hàng tab kho đề đứng trên cùng, không nhảy khi sang kho khác */
   const tren = ky === 'VSTEP',
     baiGiao = <Html h={A.mhwCard()} />,
-    chonKy =
-      KY.length > 1 ? (
-        <div className="pr-ex">
-          <ChonKyThi
-            ds={KY}
-            ky={ky}
-            de={A.PRACTICE}
-            yen
-            chon={(e, nut) =>
-              giu(nut, () => {
-                A.pickExam(e);
-                datKy(e);
-                if (!A.PRACTICE.some((x) => A.examOf(x) === e && x.skill === loc0)) datLoc('all');
-              })
-            }
-          />
-        </div>
-      ) : null;
+    chonKy = (
+      <>
+        <TabKho ds={A.testExams(A.PRACTICE)} ky={ky} />
+        {thieu ? (
+          <p className="muted g-try pr-khono" role="status">
+            <Icon ve="info" s={15} />
+            <span>
+              {t('prKhoNo', { can: thieu, kythi: ky }) + ' '}
+              <a href="#/khoa-hoc">{t('prKhoNoB', { can: thieu })}</a>
+            </span>
+          </p>
+        ) : null}
+      </>
+    );
   if (!trong.length)
     return (
       <>
@@ -70,7 +82,7 @@ function LuyenTap({ dauTien }: { dauTien: { loc: string; ky: string } }) {
   const ds = trong.filter((x) => loc === 'all' || x.skill === loc).sort((a, b) => (dang(a) ? 0 : 1) - (dang(b) ? 0 : 1)) /* đề đang làm dở lên đầu nhóm */,
     G = A.testGroups(ds, ky) /* theo đầu ra, mục tiêu của học viên lên đầu */;
   const vao = (x: DeLuyen) => {
-    if (x.skill === 'mixed') giuLoc = { loc, ky };
+    tuDe = true;
     A.loc.hash = A.url.exam(x.id, !batGio(x));
   };
   const the = (x: DeLuyen) => {
@@ -232,8 +244,22 @@ function LuyenTap({ dauTien }: { dauTien: { loc: string; ky: string } }) {
     </>
   );
 }
-dangKy('practice', () => {
-  const d = giuLoc || { loc: 'all', ky: A.pickExam() };
-  giuLoc = null;
-  return { title: 'Luyện tập', edit: () => '#/soan/luyen-tap', than: <LuyenTap dauTien={d} /> };
+/* maKho: kho ghi trên địa chỉ (#/luyen-tap/kho-de-aptis). #/luyen-tap mở kho của kỳ thi đang theo; có từ hai kho thì địa chỉ đổi theo kho đang xem */
+dangKy('practice', (maKho) => {
+  const can = maKho && maKho.toUpperCase();
+  if (can && !(can in A.EXAMS)) return null;
+  const KY = A.testExams(A.PRACTICE),
+    muon = can || A.pickExam(),
+    ky = KY.includes(muon) ? muon : KY[0] || 'VSTEP',
+    tat = !!can && !A.examList().includes(can) /* admin đang ẩn kỳ thi này: không nhắc tên nó */,
+    thieu = can && can !== ky && !tat ? can : undefined;
+  if (!can && !tuDe) Object.keys(locCua).forEach((k) => delete locCua[k]);
+  tuDe = false;
+  if (can === ky) A.pickExam(ky); /* Thi thử, trợ lý bé theo kỳ thi vừa chọn */
+  return {
+    title: 'Luyện tập',
+    edit: () => '#/soan/luyen-tap',
+    path: () => (A.testExams(A.PRACTICE).length > 1 ? A.url.kho(ky) : '#/luyen-tap'),
+    than: <LuyenTap ky={ky} thieu={thieu} />,
+  };
 });

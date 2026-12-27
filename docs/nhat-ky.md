@@ -2,6 +2,10 @@
 
 Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi tiết ở đâu, còn dở gì. Repo công khai: không ghi mật khẩu, số điện thoại, đường dẫn Quản trị web. Nội dung lấy từ OLMS có nhật ký riêng: `docs/olms-nhat-ky.md`.
 
+## 27/12/2026
+
+- **Luyện tập chia ba kho đề** VSTEP, APTIS, TOEIC: mỗi kho một tab, một địa chỉ, đề và bộ lọc riêng. docs/02 mục 3, bài kiểm `scripts/kho-de-test.js`.
+
 ## 25/12/2026
 
 - **Bài tập, đề nằm trong PostgreSQL** (bản Next.js; anh: "dựng 1 admin theo postgre các bài tập trong khóa học và kho đề"): admin soạn, nháp chung cả đội lưu ở máy chủ, xuất bản và dùng lại bản cũ từng phần, trang Kho bài tập mới. Mã nguồn vẫn còn bài tới khi database thật chạy, vì trang đội ngũ đang dùng đọc bài từ đó; lệnh bỏ đã sẵn (`npm run bai -- go`). docs/luong/next-postgres.md mục Kho bài tập.

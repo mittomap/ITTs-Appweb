@@ -54,7 +54,7 @@ function Diem({ M }: { M: MayDe }) {
           <button className="btn b-o" data-act="again" onClick={M.lamLai}>
             Làm lại
           </button>
-          <a className="btn b-r" href="#/luyen-tap">
+          <a className="btn b-r" href={A.url.kho(A.examOf(T))}>
             Đề khác
           </a>
         </div>
@@ -229,7 +229,7 @@ function DeNoiXong({ M, phan }: { M: MayDe; phan?: KhungPhan }) {
             <button className="btn b-o" data-act="again" onClick={M.lamLai}>
               Làm lại
             </button>
-            <a className="btn b-r" href="#/luyen-tap">
+            <a className="btn b-r" href={A.url.kho(A.examOf(M.T))}>
               Đề khác
             </a>
           </div>
@@ -274,7 +274,7 @@ function Thanh({ M }: { M: MayDe }) {
   const { T, pm, done } = M;
   return (
     <ThanhDe
-      ve="#/luyen-tap"
+      ve={A.url.kho(A.examOf(T))}
       nhan="Thoát bài luyện"
       chan={!done && !pm ? 'Bài làm dở được giữ trong tab này nhưng đồng hồ vẫn chạy khi bạn thoát. Khi hết giờ, bài tự nộp.' : undefined}
       tren={`${A.skMeta(T.skill).name} · ${A.examOf(T)}`}
@@ -311,7 +311,7 @@ function ChoBatDau({ M }: { M: MayDe }) {
           <Html h={A.clk.RULE} />
         </ul>
         <div className="row clk-acts">
-          <a className="btn b-o" href="#/luyen-tap" data-noguard="">
+          <a className="btn b-o" href={A.url.kho(A.examOf(T))} data-noguard="">
             Hủy
           </a>
           <button className="btn b-r" data-act="begin" onClick={M.batDau}>

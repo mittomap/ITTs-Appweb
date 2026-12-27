@@ -204,7 +204,7 @@ function TienDo() {
                 {H.btn}
               </a>
               {coDe ? (
-                <a className="btn b-o" href="#/luyen-tap">
+                <a className="btn b-o" href={A.url.kho(ky)}>
                   {A.uiTx('hzPrac')}
                 </a>
               ) : null}
@@ -300,7 +300,7 @@ function TienDo() {
                 <p className="muted">{A.uiTx(coDe ? 'hzNoDataS' : 'progFreshLes')}</p>
               </div>
               {coDe ? (
-                <a className="btn b-o" href="#/luyen-tap">
+                <a className="btn b-o" href={A.url.kho(ky)}>
                   {A.uiTx('hzPrac')}
                 </a>
               ) : null}
@@ -378,7 +378,7 @@ function TienDo() {
         <div className="sec-h">
           <h2>{A.uiTx('hzSkill')}</h2>
           {coDe ? (
-            <a className="muted" style={{ fontSize: 14 }} href="#/luyen-tap">
+            <a className="muted" style={{ fontSize: 14 }} href={A.url.kho(ky)}>
               Mở Luyện tập
             </a>
           ) : null}
@@ -394,7 +394,7 @@ function TienDo() {
                 </a>
               ) : null}
               {coDe ? (
-                <a className={'btn ' + (s1 ? 'b-o' : 'b-r')} href="#/luyen-tap">
+                <a className={'btn ' + (s1 ? 'b-o' : 'b-r')} href={A.url.kho(ky)}>
                   Làm đề luyện
                 </a>
               ) : null}

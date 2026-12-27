@@ -13,7 +13,8 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | `#/lo-trinh` | `plan` | React `next/man/lo-trinh/LoTrinh.tsx`, thẻ và mảnh `manh.tsx`; lịch, số phút, Nhà tiên tri: `A.loTrinh` ở `views/plan.js` |
 | Chặng bắt đầu, chọn chặng rồi tốc độ, hộp Đổi chặng, tốc độ | | `start-stage.js` (`A.startOf`, `A.startNeed`, `A.startAsk`, `A.startPick`, `A.startGo`, `A.startFast`: chặng tốc độ Nhanh) |
 | Ghi âm, nghe lại bài Nói (Luyện tập, Thi thử) | | `ghi-am.js` (`A.ghi`); bản ghi chỉ nằm trong phiên, không gửi đi |
-| `#/luyen-tap`, `#/luyen-tap/<doc\|nghe\|viet\|noi\|core>/<đề>[/khong-bam-gio]` | `practice`, `exam` | React `next/man/luyen-tap/` (`LuyenTap.tsx`, `MotDe.tsx`); bài làm dở, bài đã nộp: `views/practice.js` |
+| `#/luyen-tap/kho-de-<vstep\|aptis\|toeic>` (`#/luyen-tap`: kho đang theo) | `practice` | Ba kho đề, tab `TabKho`: `next/man/luyen-tap/LuyenTap.tsx`; kiểm `scripts/kho-de-test.js` |
+| `#/luyen-tap/<doc\|nghe\|viet\|noi\|core>/<đề>[/khong-bam-gio]` | `exam` | React `next/man/luyen-tap/` (`MotDe.tsx`); bài làm dở, bài đã nộp: `views/practice.js` |
 | `#/luyen-tap/tong-hop/<đề>` | `exam` | React `next/man/luyen-tap/TongHop.tsx`, `mayTongHop.ts` (mỗi phần chạy như một đề một kỹ năng, `MotDe.tsx`); đề con, tình trạng đề: `views/mix.js` |
 | `#/luyen-tap/luyen-nhanh`, `/dang-cau/<dạng>`, `/bai-mentor/<mã>` | `drill` | React `next/man/luyen-tap/LuyenNhanh.tsx`; chọn câu (`A.luyenNhanh`), dạng câu (`A.QTYPES`), thống kê: `views/qbank.js` |
 | `#/luyen-tap/<kỹ năng>/<đề>/ket-qua` | `exam` (xem lại bài đã nộp) | `next/man/luyen-tap/MotDe.tsx`, `A.lastResult` ở `views/practice.js` |

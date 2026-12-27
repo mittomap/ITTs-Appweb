@@ -23,7 +23,7 @@ function Thanh({ H }: { H: MayTongHop }) {
     <header className="exam-bar mx-bar">
       <div className="row" style={{ gap: 12 }}>
         {at < 0 ? (
-          <a className="ib" href="#/luyen-tap" aria-label="Thoát bài luyện">
+          <a className="ib" href={A.url.kho(A.examOf(P))} aria-label="Thoát bài luyện">
             <Icon ve="back" />
           </a>
         ) : (
@@ -168,7 +168,7 @@ function DanhSachPhan({ H }: { H: MayTongHop }) {
                 <button className="btn b-o" data-mixall="" onClick={() => H.lamLaiHet()}>
                   {t('mixRedoAll')}
                 </button>
-                <a className={'btn ' + (mua || (A.wbook && A.wbook.count('p', P.id)) ? 'b-o' : 'b-r')} href="#/luyen-tap">
+                <a className={'btn ' + (mua || (A.wbook && A.wbook.count('p', P.id)) ? 'b-o' : 'b-r')} href={A.url.kho(A.examOf(P))}>
                   {t('mixOther')}
                 </a>
                 {mua ? (

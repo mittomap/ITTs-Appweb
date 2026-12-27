@@ -29,6 +29,8 @@
       return base + (part >= s.parts.length ? '/tu-danh-gia' : '/phan-' + (part + 1));
     },
     practice: () => '#/luyen-tap',
+    /* Kho đề luyện của một kỳ thi (tab ở trang Luyện tập) */
+    kho: (ex) => '#/luyen-tap/kho-de-' + String(ex || 'VSTEP').toLowerCase(),
     /* Sổ câu sai riêng của Luyện tập và của Thi thử */
     practiceWrong: () => '#/luyen-tap/so-cau-sai',
     mockWrong: () => '#/thi-thu/so-cau-sai',

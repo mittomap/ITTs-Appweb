@@ -4072,6 +4072,11 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 .dlg-hub{align-items:stretch;text-align:left;gap:14px}.dlg-hub>.dlg-acts:empty{display:none}
 .sh-seg a{padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mute);text-decoration:none;white-space:nowrap}.sh-seg a[aria-current=page]{background:var(--redT);color:var(--redI)}.sh-seg a i{font-style:normal;font-size:12px;opacity:.8}
 .ws-books{max-width:100%}@media (max-width:480px){.ws-books{display:flex;align-self:stretch}.ws-books a{flex:1;text-align:center;padding:8px 6px}}
+/* Tab kho đề ở trang Luyện tập (LuyenTap.tsx, 27/12/2026): .sh-seg cỡ lớn hơn vì là tab của cả trang; điện thoại chia đều, số đề xuống dòng dưới */
+.pr-kho{max-width:100%}.pr-kho a{display:flex;align-items:center;gap:8px;padding:9px 18px;font-size:15px}
+@media (hover:hover){.pr-kho a:not([aria-current]):hover{background:var(--soft2)}}
+@media (max-width:560px){.pr-kho{display:flex;align-self:stretch;border-radius:18px}.pr-kho a{flex:1 1 0;min-width:0;white-space:normal;flex-direction:column;justify-content:center;gap:0;padding:7px 4px;font-size:13.5px;line-height:1.35;border-radius:14px;text-align:center}}
+@media (max-width:350px){.pr-kho a{font-size:12.5px;padding:7px 2px}}
 a.ws-chip{text-decoration:none}
 @media (max-width:860px){.hb-todo.f-open-g{grid-template-columns:1fr}}
 .hb-todo:has(>:only-child){grid-template-columns:1fr}

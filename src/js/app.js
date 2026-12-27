@@ -40,7 +40,7 @@
       return A.views.lesson(sid, m[4] ? A.findSession(sid).parts.length : m[3] ? +m[3] - 1 : null);
     }],
     [/^#\/cau-mau$/, () => { const D = A.demoQ(); return D ? waitV(A.courseOfSession(D.sid) || 'vstep-b2') || A.views.demoQ() : null; }],
-    [/^#\/luyen-tap$/, () => A.views.practice()],
+    [/^#\/luyen-tap(?:\/kho-de-([\w-]+))?$/, (m) => A.views.practice(m[1])], /* một mẫu cho mọi kho đề: đổi kho không chạy hiệu ứng chuyển trang */
     [/^#\/luyen-tap\/so-cau-sai$/, () => A.views.wbook('p')],
     [/^#\/thi-thu\/so-cau-sai$/, () => A.views.wbook('m')],
     [/^#\/luyen-tap\/luyen-nhanh$/, () => A.views.drill('daily')],
@@ -82,12 +82,12 @@
   /* Mục trên menu: khung React (next/man/nen/Khung.tsx) và khung chờ bên dưới cùng đọc ở đây.
      trai: menu trái máy tính; duoi: thanh dưới điện thoại (bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm, views/hub.js); them: trang đang mở nằm trong nút Thêm */
   const TOUR = { '#/so-tay': 'guidebook', '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-  A.LOGO = 'assets/logo.png?v=1798383278';
+  A.LOGO = 'assets/logo.png?v=1798388489';
   A.menuCua = (hash) => {
     const mOn = !G0 && !!A.mentor && !(A.MENTOR_ROOM && A.MENTOR_ROOM.on === false) && (() => { const M = A.mentor(); return (M.unl && M.uLeft > 0) || M.left > 0 || !!M.pend; })(); /* M.pend: Mentor tháng đã mua, chưa bấm Bắt đầu */
     const so = A.mhwList ? A.mhwList().filter((h) => !h.res).length : 0; /* bài Mentor giao chưa làm: số đỏ trên mục Luyện tập */
     const hien = (n) => (n[0] !== '#/dang-ky-thi' || !A.examRegFor || A.examRegFor()) && (!A.hien || ((n[0] !== '#/lo-trinh' || A.hien('lotrinh')) && (n[0] !== '#/tien-do' || A.hien('tiendo')))); /* ai thấy mục nào: loai-hv.js */
-    const L = (!G0 ? NAV.filter(hien) : tuVanMo() ? GNAV() : GNAV().slice(1).map((n) => (n[0] === '#/hoc-thu' ? ['#/', n[1], n[2], /^#\/?$|^#\/(hoc-thu|luyen-tap|thi-thu|module|tu-van)/] : n))).map((n) => ({ href: n[0], ten: n[1], ngan: n[4] || n[1], icon: n[2], on: n[3].test(hash), tour: TOUR[n[0]], so: n[0] === '#/luyen-tap' ? so : 0 }));
+    const L = (!G0 ? NAV.filter(hien) : tuVanMo() ? GNAV() : GNAV().slice(1).map((n) => (n[0] === '#/hoc-thu' ? ['#/', n[1], n[2], /^#\/?$|^#\/(hoc-thu|luyen-tap|thi-thu|module|tu-van)/] : n))).map((n) => ({ href: n[0] === '#/luyen-tap' && /^#\/luyen-tap\/kho-de-/.test(hash) ? hash : n[0] /* đang ở một kho đề: bấm lại không thêm lịch sử */, ten: n[1], ngan: n[4] || n[1], icon: n[2], on: n[3].test(hash), tour: TOUR[n[0]], so: n[0] === '#/luyen-tap' ? so : 0 }));
     return { trai: L, duoi: G0 ? L : L.filter((x) => !/^#\/(lo-trinh|tien-do|ho-so|so-tay|module|dang-ky-thi)$/.test(x.href) && (x.href !== '#/hoi-mentor' || mOn)), them: /^#\/(tien-do|ho-so|so-tay|module|dang-ky-thi|bai-giao|lo-trinh|danh-hieu)/.test(hash) || (!mOn && /^#\/hoi-mentor/.test(hash)) };
   };
   /* Khung chờ lúc gói React chưa tới: cùng lớp với khung thật nên không xê dịch, menu bấm được ngay; cụm nút bên phải để một ô trống giữ chiều cao, có thật khi khung React tới */
@@ -111,6 +111,7 @@
   const syncPath = () => {
     const p = cur && cur.path && cur.path(); if (!p || p === A.loc.hash || A.loc.hash !== shown) return; /* đang chuyển trang thì thôi */
     history.replaceState(history.state, '', p); if (trail[trail.length - 1] === shown) trail[trail.length - 1] = p; shown = p;
+    if (/^#\/luyen-tap\/kho-de-/.test(p)) A.veKhung(); /* mục Luyện tập trên menu trỏ theo kho đang mở */
   };
   A.syncPath = syncPath;
   let shown = canon();

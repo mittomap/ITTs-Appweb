@@ -10,7 +10,7 @@
     streakShields: 1, /* lượt giữ chuỗi tặng sẵn cho học viên mới */
     offline: true, /* mất mạng giữa bài: máy giữ trang và phần đã tải để tải lại vẫn học tiếp (sw.js, mat-mang.js) */
     passageOpen: true, /* Luyện tập (Luyện nhanh, luyện theo dạng, bài Mentor giao): khối Bài đọc tự trượt mở sẵn ở mỗi câu Đọc. Tắt thì đóng sẵn, học viên bấm Xem bài đọc mới mở */
-    ownExamsOnly: true, /* Luyện tập, Thi thử chỉ hiện kỳ thi của khóa học viên đã mua (mua mỗi VSTEP thì không thấy hàng chọn VSTEP/APTIS). Chưa mua khóa nào thì thấy mọi kỳ thi */
+    ownExamsOnly: true, /* Luyện tập, Thi thử chỉ hiện kỳ thi của khóa học viên đã mua (mua mỗi VSTEP thì không thấy tab kho đề của kỳ thi khác). Chưa mua khóa nào thì thấy mọi kỳ thi */
     /* Tên học viên mẫu (anh 17/12/2026: "random theo mỗi máy"): mỗi trình duyệt bốc ngẫu nhiên một tên trong danh sách và giữ cố định trên máy đó (src/js/demo.js A.demoWho), để thử hàng chờ Mentor từ nhiều máy thấy nhiều học viên khác nhau. Bỏ khi chạy thật: docs/04 */
     demoNames: 'Nguyễn Minh Anh, Trần Gia Huy, Lê Thảo Vy, Phạm Quốc Bảo, Võ Ngọc Hân, Đặng Khánh Linh, Hoàng Đức Minh, Bùi Thu Trang, Ngô Tuấn Kiệt, Đỗ Bảo Ngọc, Huỳnh Anh Thư, Phan Nhật Nam',
     selling: false, /* Đang bán thật (admin › Tổng quan › Sẵn sàng mở bán, đọc bằng A.selling()): bỏ thanh toán mô phỏng, nút điền mẫu, tài khoản mẫu, mã giảm 100% */
@@ -887,6 +887,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     ownedAllDone: 'Đã học xong chặng này',
     ownedDone: 'Đã học {n}/{tong} bài',
     modPaused: 'Tạm khóa vì bạn chưa có khóa học còn hạn',
+    prKho: 'Kho đề {kythi}', prKhoAria: 'Chọn kho đề', prKhoNo: 'Bạn chưa có khóa {can} nên app mở kho đề {kythi}.', prKhoNoB: 'Xem khóa {can}', /* tab ở trang Luyện tập, mỗi kỳ thi một kho */
     practiceMore: 'Xem đủ {n} đề',
     practiceLess: 'Thu gọn',
     prIntro: 'Bạn luyện từng kỹ năng, hoặc làm đề Tổng hợp.', /* câu đầu trang Luyện tập */
@@ -997,6 +998,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     { page: 'mistakes', at: 'ws-redo', title: 'Làm lại cho tới khi đúng', text: 'Bấm Làm lại câu này, làm đúng thì câu tự chuyển sang Đã xong.', mood: 'combo', on: true },
     { page: 'mistakes', at: 'ask-mentor', title: 'Vẫn chưa hiểu thì hỏi Mentor', text: 'Bấm nút này để gửi Mentor câu bạn sai. Câu trả lời hiện ở trang Hỏi Mentor.', mood: 'hi', on: true },
 
+    { page: 'practice', at: 'kho', title: 'Mỗi kỳ thi một kho đề', text: 'Bấm tên kho để đổi. Đề và câu sai của từng kho tính riêng.', mood: 'hi', on: true }, /* chỉ có một kho thì tour tự bỏ bước này */
     { page: 'practice', at: 'daily', title: 'Luyện nhanh 5 phút', text: 'App chọn 5 câu theo dạng bạn còn yếu. Hôm nào bận, bạn làm phần này để giữ chuỗi ngày học.', mood: 'combo', on: true },
     { page: 'progress', at: 'weak', title: 'Điểm mạnh, yếu', text: 'Tỷ lệ đúng theo từng dạng câu Đọc, Nghe. Bấm vào một dạng để luyện riêng dạng đó.', mood: 'think', on: true },
     { page: 'practice', at: 'mix', title: 'Đề Tổng hợp', text: 'Nếu muốn luyện nhiều dạng trong một bài, bạn chọn Tổng hợp.', mood: 'ok', on: true },

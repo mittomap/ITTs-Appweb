@@ -1,6 +1,7 @@
 /* Link không dấu # (src/js/duong-dan.js, scripts/trang-tinh.js). Chặn: code đọc location.hash, link ra ngoài còn '/#/', trang tĩnh thiếu hay cũ.
    Kiểm thật như GitHub Pages: app nằm ở thư mục con /ITTs-Appweb/ và ở gốc tên miền; mở thẳng, tải lại, link cũ, Back, chuột phải, tab mới, admin, Mentor, khung nhúng.
    Chạy: python3 scripts/may-chu.py & node scripts/link-test.js   (~40 giây; smoke-test.js tự gọi; tự mở thêm máy chủ thư mục con) */
+/* Tài khoản mẫu mở được nhiều kỳ thi nên #/luyen-tap đổi thành kho đề đang xem (kho-de-vstep) */
 const { chromium } = require('./chu-thuong.js'), fs = require('fs'), path = require('path'), { spawn, execSync } = require('child_process');
 const R = path.join(__dirname, '..'), CON = +process.env.CONG_CON || 8767; let fail = 0;
 const ok = (c, m) => { if (!c) fail++; console.log((c ? 'ok   ' : 'FAIL ') + m); };
@@ -30,7 +31,7 @@ const dup = MF.filter((f) => /\?v=\d{6}|dist\/hv-/.test(fs.readFileSync(path.joi
       const mo = async (u) => { await p.goto('about:blank'); const r = await p.goto(G + u); await cho(); await p.waitForTimeout(150); return r.status(); };
       const dang = async (u, m) => { await p.waitForTimeout(250); const h = await p.evaluate(() => App.loc.hash), nf = /Không tìm thấy/.test(await p.locator('#app').innerText()); ok(url() === u && !nf && !errs.length, `${ten} ${m} → ${url()} (${h})${nf ? ' KHÔNG TÌM THẤY' : ''} ${errs.join(' | ')}`); errs.length = 0; };
       await mo(''); await p.evaluate(() => { sessionStorage.setItem('itts-login', 'demo'); localStorage.setItem('itts-login-last', 'demo'); });
-      ok(await mo('luyen-tap/') === 200, ten + ' trang chính trả mã 200'); await dang('/luyen-tap/', 'mở thẳng');
+      ok(await mo('luyen-tap/') === 200, ten + ' trang chính trả mã 200'); await dang('/luyen-tap/kho-de-vstep/', 'mở thẳng');
       ok(await mo('luyen-tap/nghe/de-4/') === 200, ten + ' đề luyện trả mã 200'); await dang('/luyen-tap/nghe/de-4/', 'mở thẳng link sâu');
       { const cn = await p.evaluate(() => [...document.querySelectorAll('link[rel="canonical"]')].map((x) => x.getAttribute('href'))); ok(cn.length === 1 && cn[0].endsWith('/luyen-tap/nghe/de-4/'), ten + ' trang con giữ địa chỉ chuẩn của mình sau khi nạp app: ' + cn); }
       await p.reload(); await cho(); await dang('/luyen-tap/nghe/de-4/', 'tải lại');
@@ -40,19 +41,19 @@ const dup = MF.filter((f) => /\?v=\d{6}|dist\/hv-/.test(fs.readFileSync(path.joi
       /* Link cũ */
       await mo('#/thi-thu'); await dang('/thi-thu/', 'link cũ #/thi-thu');
       await mo('index.html#/luyen-tap/doc/de-1'); await dang('/luyen-tap/doc/de-1/', 'link cũ index.html#/…');
-      await mo('index.html?v=123&utm_source=zalo#/practice'); await dang('/luyen-tap/?utm_source=zalo', 'link cũ đời đầu, giữ utm, bỏ số phiên bản');
+      await mo('index.html?v=123&utm_source=zalo#/practice'); await dang('/luyen-tap/kho-de-vstep/?utm_source=zalo', 'link cũ đời đầu, giữ utm, bỏ số phiên bản');
       const ve = 'abcdefghijklmnopqrstuvwx'; await mo('#/thanh-vien-dac-biet/TV-ABCD-2345?ve=' + ve); await dang('/thanh-vien-dac-biet/TV-ABCD-2345/?ve=' + ve, 'voucher cũ giữ mã và vé');
-      ok(await p.evaluate(() => App.loc.hash) === '#/thanh-vien-dac-biet/TV-ABCD-2345?ve=' + ve, ten + ' app đọc được vé'); await p.evaluate(() => { App._skipGuard = true; App.loc.hash = '#/luyen-tap'; }); await dang('/luyen-tap/', 'rời trang voucher thì bỏ vé');
+      ok(await p.evaluate(() => App.loc.hash) === '#/thanh-vien-dac-biet/TV-ABCD-2345?ve=' + ve, ten + ' app đọc được vé'); await p.evaluate(() => { App._skipGuard = true; App.loc.hash = '#/luyen-tap'; }); await dang('/luyen-tap/kho-de-vstep/', 'rời trang voucher thì bỏ vé');
       await mo('thanh-vien-dac-biet/TV-ABCD-2345'); await dang('/thanh-vien-dac-biet/TV-ABCD-2345/', 'voucher địa chỉ sạch');
       await mo('tu-van/'); await dang('/khoa-hoc/', 'đã đăng nhập mở link Tư vấn'); ok(await p.locator('.co-back[data-ctab="own"]').count() === 1, ten + ' mở đúng tab Tư vấn đạt mục tiêu');
-      await mo('luyen-tap//'); await dang('/luyen-tap/', 'thừa dấu / cuối');
+      await mo('luyen-tap//'); await dang('/luyen-tap/kho-de-vstep/', 'thừa dấu / cuối');
       await mo('?ky=aptis&utm_source=fb'); await p.evaluate(() => { App.loc.hash = '#/thi-thu'; }); await dang('/thi-thu/', 'sang trang khác thì bỏ tham số từ web');
       /* Đi lại trong app */
       await mo(''); const n0 = await p.evaluate(() => { window.__song = 1; return history.length; });
-      await p.click('.side a[href="#/luyen-tap"]'); await dang('/luyen-tap/', 'bấm menu'); await p.click('.side a[href="#/luyen-tap"]'); await p.waitForTimeout(100);
+      await p.click('.side a[href="#/luyen-tap"]'); await dang('/luyen-tap/kho-de-vstep/', 'bấm menu'); await p.click('.side a[href*="luyen-tap"]'); await p.waitForTimeout(100);
       ok(await p.evaluate(() => history.length) === n0 + 1, ten + ' bấm lại mục đang mở không thêm lịch sử');
-      await p.click('.side a[href="#/thi-thu"]'); await dang('/thi-thu/', 'bấm mục khác'); await p.goBack(); await dang('/luyen-tap/', 'Back');
-      ok(/Luyện tập/.test(await p.title()), ten + ' Back đổi cả nội dung'); await p.goForward(); await dang('/thi-thu/', 'tiến');
+      await p.click('.side a[href="#/thi-thu"]'); await dang('/thi-thu/', 'bấm mục khác'); await p.goBack(); await dang('/luyen-tap/kho-de-vstep/', 'Back');
+      ok(/Kho đề VSTEP/.test(await p.title()), ten + ' Back đổi cả nội dung'); await p.goForward(); await dang('/thi-thu/', 'tiến');
       await p.goBack(); await p.goBack(); await dang('/', 'Back về Trang chủ'); ok(await p.evaluate(() => window.__song === 1), ten + ' đi lại không tải lại trang');
       /* Địa chỉ người dùng thấy: rê chuột, chuột phải, tab mới */
       const link = p.locator('.side a[href="#/thi-thu"], .side a[href$="/thi-thu/"]').first(); await p.mouse.move(900, 600); await link.hover();

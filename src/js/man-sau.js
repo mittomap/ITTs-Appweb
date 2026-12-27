@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu e2f64f7c1d9caa3e */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 62860417eaf20fcb */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -1793,7 +1793,7 @@
             phu: import_app9.A.uiTx(coDe ? "progFresh" : "progFreshLes"),
             nut: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
               /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("a", { className: "btn b-r", href: H2.href, children: H2.btn }),
-              coDe ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("a", { className: "btn b-o", href: "#/luyen-tap", children: import_app9.A.uiTx("hzPrac") }) : null
+              coDe ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("a", { className: "btn b-o", href: import_app9.A.url.kho(ky), children: import_app9.A.uiTx("hzPrac") }) : null
             ] })
           }
         ),
@@ -1840,7 +1840,7 @@
               /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: import_app9.A.uiTx("hzNoData") }),
               /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "muted", children: import_app9.A.uiTx(coDe ? "hzNoDataS" : "progFreshLes") })
             ] }),
-            coDe ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("a", { className: "btn b-o", href: "#/luyen-tap", children: import_app9.A.uiTx("hzPrac") }) : null
+            coDe ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("a", { className: "btn b-o", href: import_app9.A.url.kho(ky), children: import_app9.A.uiTx("hzPrac") }) : null
           ] })
         ] });
       const thi = tests.filter((t5) => {
@@ -1892,14 +1892,14 @@
       /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "stack pg-sec", children: [
         /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "sec-h", children: [
           /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h2", { children: import_app9.A.uiTx("hzSkill") }),
-          coDe ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("a", { className: "muted", style: { fontSize: 14 }, href: "#/luyen-tap", children: "Mở Luyện tập" }) : null
+          coDe ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("a", { className: "muted", style: { fontSize: 14 }, href: import_app9.A.url.kho(ky), children: "Mở Luyện tập" }) : null
         ] }),
         moi2 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "card empty", children: [
           /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_chung9.Be, { mood: "think", s: 64 }),
           /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "muted", children: import_app9.A.uiTx(coDe ? "progFresh" : "progFreshLes") }),
           /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "row", style: { justifyContent: "center", gap: 8 }, children: [
             s1 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("a", { className: "btn b-r", href: import_app9.A.url.lesson(s1.id), children: "Học Bài 1" }) : null,
-            coDe ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("a", { className: "btn " + (s1 ? "b-o" : "b-r"), href: "#/luyen-tap", children: "Làm đề luyện" }) : null
+            coDe ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("a", { className: "btn " + (s1 ? "b-o" : "b-r"), href: import_app9.A.url.kho(ky), children: "Làm đề luyện" }) : null
           ] })
         ] }) : /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "pg-two", children: [
           import_app9.A.weakCard && import_app9.A.myExams(import_app9.A.examList()).includes("VSTEP") && import_app9.A.weakTypes().some((x) => x.n) ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_html5.Html, { h: import_app9.A.weakCard() }) : null,
@@ -3173,9 +3173,8 @@
     ds,
     ky,
     de,
-    yen,
     chon
-  }) => ds.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "filters", role: "group", "aria-label": "Chọn kỳ thi", "data-nosnap": yen ? "" : void 0, children: ds.map((e) => /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("button", { "data-ex": e, "aria-pressed": ky === e, onClick: (x) => chon(e, x.currentTarget), children: [
+  }) => ds.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "filters", role: "group", "aria-label": "Chọn kỳ thi", children: ds.map((e) => /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("button", { "data-ex": e, "aria-pressed": ky === e, onClick: (x) => chon(e, x.currentTarget), children: [
     e + " ",
     /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("small", { children: de.filter((t5) => import_app17.A.examOf(t5) === e).length })
   ] }, e)) }) : null;
@@ -3205,26 +3204,35 @@
       return {};
     }
   };
-  var giuLoc = null;
+  var locCua = {};
+  var tuDe = false;
+  function TabKho({ ds, ky }) {
+    if (ds.length < 2) return null;
+    return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("nav", { className: "sh-seg pr-kho", "data-tour-at": "kho", "aria-label": t("prKhoAria"), children: ds.map((e) => /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("a", { "data-ex": e, href: import_app18.A.url.kho(e), "aria-current": ky === e ? "page" : void 0, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { children: t("prKho", { kythi: e }) }),
+      " ",
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("i", { children: import_app18.A.PRACTICE.filter((x) => import_app18.A.examOf(x) === e).length })
+    ] }, e)) });
+  }
   var dau = (s) => s.split("**").map((x, i) => i % 2 ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("b", { children: x }, i) : x);
-  function LuyenTap({ dauTien }) {
+  function LuyenTap({ ky, thieu }) {
     (0, import_man16.useDuLieu)();
-    const giu = (0, import_man16.useGiuCho)(), [loc0, datLoc] = (0, import_react14.useState)(dauTien.loc), [ky0, datKy] = (0, import_react14.useState)(dauTien.ky), [mo2, datMo] = (0, import_react14.useState)([]), [gio2, datGio] = (0, import_react14.useState)(docGio);
-    const KY = import_app18.A.testExams(import_app18.A.PRACTICE), ky = KY.includes(ky0) ? ky0 : KY[0] || "VSTEP", trong = import_app18.A.PRACTICE.filter((x) => import_app18.A.examOf(x) === ky), khach2 = !!(import_app18.A.auth && import_app18.A.auth.guest);
-    const tren = ky === "VSTEP", baiGiao = /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_html13.Html, { h: import_app18.A.mhwCard() }), chonKy = KY.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "pr-ex", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
-      ChonKyThi,
-      {
-        ds: KY,
-        ky,
-        de: import_app18.A.PRACTICE,
-        yen: true,
-        chon: (e, nut2) => giu(nut2, () => {
-          import_app18.A.pickExam(e);
-          datKy(e);
-          if (!import_app18.A.PRACTICE.some((x) => import_app18.A.examOf(x) === e && x.skill === loc0)) datLoc("all");
-        })
-      }
-    ) }) : null;
+    const giu = (0, import_man16.useGiuCho)(), [loc0, datLoc0] = (0, import_react14.useState)(locCua[ky] || "all"), [mo2, datMo] = (0, import_react14.useState)([]), [gio2, datGio] = (0, import_react14.useState)(docGio);
+    const datLoc = (k) => datLoc0(locCua[ky] = k);
+    (0, import_react14.useEffect)(() => {
+      if (import_app18.A.testExams(import_app18.A.PRACTICE).length > 1) document.title = t("prKho", { kythi: ky }) + " · The Tutors";
+    }, []);
+    const trong = import_app18.A.PRACTICE.filter((x) => import_app18.A.examOf(x) === ky), khach2 = !!(import_app18.A.auth && import_app18.A.auth.guest);
+    const tren = ky === "VSTEP", baiGiao = /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_html13.Html, { h: import_app18.A.mhwCard() }), chonKy = /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(TabKho, { ds: import_app18.A.testExams(import_app18.A.PRACTICE), ky }),
+      thieu ? /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("p", { className: "muted g-try pr-khono", role: "status", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_chung21.Icon, { ve: "info", s: 15 }),
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("span", { children: [
+          t("prKhoNo", { can: thieu, kythi: ky }) + " ",
+          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("a", { href: "#/khoa-hoc", children: t("prKhoNoB", { can: thieu }) })
+        ] })
+      ] }) : null
+    ] });
     if (!trong.length)
       return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_chung21.DauTrang, { dau: null, ten: `Luyện tập ${ky}` }),
@@ -3236,7 +3244,7 @@
     const batGio = (x) => gio2[x.id] === 1, nhap = (x) => x.skill === "mixed" || batGio(x) ? null : import_app18.A.practiceDraft(x), dang = (x) => x.skill === "mixed" ? import_app18.A.mixState(x).on : !!nhap(x);
     const ds = trong.filter((x) => loc === "all" || x.skill === loc).sort((a, b) => (dang(a) ? 0 : 1) - (dang(b) ? 0 : 1)), G = import_app18.A.testGroups(ds, ky);
     const vao = (x) => {
-      if (x.skill === "mixed") giuLoc = { loc, ky };
+      tuDe = true;
       import_app18.A.loc.hash = import_app18.A.url.exam(x.id, !batGio(x));
     };
     const the = (x) => {
@@ -3360,10 +3368,19 @@
       ] })
     ] });
   }
-  (0, import_man16.dangKy)("practice", () => {
-    const d = giuLoc || { loc: "all", ky: import_app18.A.pickExam() };
-    giuLoc = null;
-    return { title: "Luyện tập", edit: () => "#/soan/luyen-tap", than: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(LuyenTap, { dauTien: d }) };
+  (0, import_man16.dangKy)("practice", (maKho) => {
+    const can = maKho && maKho.toUpperCase();
+    if (can && !(can in import_app18.A.EXAMS)) return null;
+    const KY = import_app18.A.testExams(import_app18.A.PRACTICE), muon = can || import_app18.A.pickExam(), ky = KY.includes(muon) ? muon : KY[0] || "VSTEP", tat2 = !!can && !import_app18.A.examList().includes(can), thieu = can && can !== ky && !tat2 ? can : void 0;
+    if (!can && !tuDe) Object.keys(locCua).forEach((k) => delete locCua[k]);
+    tuDe = false;
+    if (can === ky) import_app18.A.pickExam(ky);
+    return {
+      title: "Luyện tập",
+      edit: () => "#/soan/luyen-tap",
+      path: () => import_app18.A.testExams(import_app18.A.PRACTICE).length > 1 ? import_app18.A.url.kho(ky) : "#/luyen-tap",
+      than: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(LuyenTap, { ky, thieu })
+    };
   });
 
   // man/luyen-tap/MotDe.tsx
@@ -4310,7 +4327,7 @@
     }, [at]);
     return /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("header", { className: "exam-bar mx-bar", children: [
       /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "row", style: { gap: 12 }, children: [
-        at < 0 ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("a", { className: "ib", href: "#/luyen-tap", "aria-label": "Thoát bài luyện", children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(import_chung23.Icon, { ve: "back" }) }) : /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("button", { className: "ib", "data-mix": -1, "aria-label": t2("mixBack"), title: t2("mixBack"), onClick: () => H2.toi(-1), children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(import_chung23.Icon, { ve: "back" }) }),
+        at < 0 ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("a", { className: "ib", href: import_app24.A.url.kho(import_app24.A.examOf(P)), "aria-label": "Thoát bài luyện", children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(import_chung23.Icon, { ve: "back" }) }) : /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("button", { className: "ib", "data-mix": -1, "aria-label": t2("mixBack"), title: t2("mixBack"), onClick: () => H2.toi(-1), children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(import_chung23.Icon, { ve: "back" }) }),
         /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "eyebrow", children: `${import_app24.A.mixMeta.name} · ${import_app24.A.examOf(P)}` }),
           /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("b", { children: P.title })
@@ -4398,7 +4415,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "row mx-acts", children: het ? /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(import_jsx_runtime22.Fragment, { children: [
           import_app24.A.wbook && !(import_app24.A.auth && import_app24.A.auth.guest) ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(import_html16.Html, { h: import_app24.A.wbook.link("p", P.id) }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("button", { className: "btn b-o", "data-mixall": "", onClick: () => H2.lamLaiHet(), children: t2("mixRedoAll") }),
-          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("a", { className: "btn " + (mua || import_app24.A.wbook && import_app24.A.wbook.count("p", P.id) ? "b-o" : "b-r"), href: "#/luyen-tap", children: t2("mixOther") }),
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("a", { className: "btn " + (mua || import_app24.A.wbook && import_app24.A.wbook.count("p", P.id) ? "b-o" : "b-r"), href: import_app24.A.url.kho(import_app24.A.examOf(P)), children: t2("mixOther") }),
           mua ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("button", { className: "btn b-r", "data-testbuy": EX, children: (t2("testLockB") || "Xem khóa {ky}").replace("{ky}", EX) }) : null
         ] }) : /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("button", { className: "btn b-r", "data-mix": ke, onClick: () => H2.toi(ke), children: t2(import_app24.A.mixState(P).on ? "mixGoPart" : "mixStart", { phan: H2.nhan(ke) }) + " ›" }) })
       ] })
@@ -4509,7 +4526,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "chips", style: { marginLeft: "auto" }, children: [
           import_app26.A.wbook ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_html17.Html, { h: import_app26.A.wbook.link("p", T2.id) }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("button", { className: "btn b-o", "data-act": "again", onClick: M.lamLai, children: "Làm lại" }),
-          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("a", { className: "btn b-r", href: "#/luyen-tap", children: "Đề khác" })
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("a", { className: "btn b-r", href: import_app26.A.url.kho(import_app26.A.examOf(T2)), children: "Đề khác" })
         ] })
       ] }),
       pm ? null : /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_html17.Html, { h: import_app26.A.tm.practice(T2, M.tmr, picks, M.left) })
@@ -4617,7 +4634,7 @@
       ) }) : null,
       phan2 ? phan2.chan : /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "chips", children: [
         /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("button", { className: "btn b-o", "data-act": "again", onClick: M.lamLai, children: "Làm lại" }),
-        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("a", { className: "btn b-r", href: "#/luyen-tap", children: "Đề khác" })
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("a", { className: "btn b-r", href: import_app26.A.url.kho(import_app26.A.examOf(M.T)), children: "Đề khác" })
       ] })
     ] }) });
   }
@@ -4646,7 +4663,7 @@
     return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
       ThanhDe,
       {
-        ve: "#/luyen-tap",
+        ve: import_app26.A.url.kho(import_app26.A.examOf(T2)),
         nhan: "Thoát bài luyện",
         chan: !done && !pm ? "Bài làm dở được giữ trong tab này nhưng đồng hồ vẫn chạy khi bạn thoát. Khi hết giờ, bài tự nộp." : void 0,
         tren: `${import_app26.A.skMeta(T2.skill).name} · ${import_app26.A.examOf(T2)}`,
@@ -4670,7 +4687,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_html17.Html, { h: import_app26.A.clk.RULE })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "row clk-acts", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("a", { className: "btn b-o", href: "#/luyen-tap", "data-noguard": "", children: "Hủy" }),
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("a", { className: "btn b-o", href: import_app26.A.url.kho(import_app26.A.examOf(T2)), "data-noguard": "", children: "Hủy" }),
         /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("button", { className: "btn b-r", "data-act": "begin", onClick: M.batDau, children: "Bắt đầu" })
       ] })
     ] }) });

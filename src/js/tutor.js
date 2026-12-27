@@ -39,7 +39,7 @@
     } catch (x) { /* bỏ qua */ }
   }, 0);
   /* Màn làm bài: buổi học, đề, Thi thử, sổ câu sai, mọi màn câu hỏi trong Luyện tập (dưới 1024px bé ẩn hẳn, app.css) */
-  const task = (h) => ['lesson', 'exam', 'mockTest', 'mistakes'].includes(A.routeArea(h)) || /^#\/(luyen-tap|thi-thu)\/./.test(h);
+  const task = (h) => ['lesson', 'exam', 'mockTest', 'mistakes'].includes(A.routeArea(h)) || /^#\/(luyen-tap|thi-thu)\/(?!kho-de-)./.test(h);
   /* Đo chỗ bé đang chiếm ở đáy màn (0 khi bé ẩn, vd. trang thanh toán) để trang chừa đúng chừng đó, không thừa không thiếu */
   const pad = () => { const c = el.querySelector('.tutor-cam'), r = c && c.getClientRects().length ? Math.max(0, innerHeight - c.getBoundingClientRect().top) : 0; document.documentElement.style.setProperty('--fab-h', Math.round(r) + 'px'); };
   const sync = () => { el.classList.toggle('g-off', !asOn() && !!(A.auth && A.auth.guest)); /* khách hỏi được trợ lý; chỉ khi trợ lý tắt mới ẩn bé (khách không có Hỏi Mentor, docs/10 mục 34) */ el.classList.toggle('in-lesson', task(A.legacyHash(A.loc.hash) || A.loc.hash || '#/')); requestAnimationFrame(() => requestAnimationFrame(pad)); };
