@@ -2,14 +2,14 @@
 
 > Luồng của repo [app]. Bảng chọn luồng: `docs/00-so-do-tri-thuc.md`. Đổi file, lệnh chính thì sửa file này cùng lần đẩy.
 
-Thư mục `next/` là app học viên, trang quản trị, Cổng Mentor và máy chủ chạy trên **Next.js**, dữ liệu trong **PostgreSQL** (anh yêu cầu 24/12/2026). Thay cho GitHub Pages + Google Apps Script + Google Sheet khi anh quyết chuyển hẳn. **Chưa chạy trên mạng**: chưa có project Vercel và database cho app. Đội ngũ vẫn dùng bản cũ, hai bản cùng một mã giao diện.
+Thư mục `next/` là app học viên, trang quản trị, Cổng Mentor và máy chủ chạy trên **Next.js**, dữ liệu trong **PostgreSQL** (anh yêu cầu 24/12/2026). Thay cho GitHub Pages + Google Apps Script + Google Sheet khi anh quyết chuyển hẳn. **Đã chạy trên Vercel để thử** từ 27/12/2026 (https://itts-alpha.vercel.app, database Neon, phiên bản 3). Đội ngũ vẫn dùng bản cũ, hai bản cùng một mã giao diện.
 
 ## Đã đổi gì, chưa đổi gì
 
 | Phần | Bản Next.js |
 |---|---|
 | Trang, tiêu đề, thẻ chia sẻ, màn mở đầu | Next.js dựng sẵn hơn 190 trang; địa chỉ như cũ |
-| Màn hình (bài học, thi thử, admin...) | Đang viết lại bằng React từng nhóm (anh yêu cầu 24/12/2026), mã ở `next/man/`, xem mục **Màn React**. Màn chưa tới lượt vẫn là mã trong `src/` |
+| Màn hình (bài học, thi thử, admin...) | Đã viết lại bằng React (xong 25/12/2026), mã ở `next/man/`, xem mục **Màn React**. Phần tính vẫn ở `src/` |
 | Máy chủ (tài khoản, đơn, thi, bài nộp, Hỏi Mentor, trợ lý bé, phản ánh) | Viết lại bằng TypeScript, cùng cách hỏi đáp với `scripts/apps-script/*.gs` nên giao diện không phải đổi |
 | Xuất bản nội dung | Bấm nút trong admin là lên ngay, có lịch sử, dùng lại bản cũ được (bản tĩnh: vẫn tải file, đẩy lên GitHub) |
 | Bài học, câu hỏi, đề luyện, đề thi thử | Nằm trong bảng, admin thêm, sửa, xóa thẳng vào database (25/12/2026), xem mục **Kho bài** |
@@ -29,6 +29,7 @@ Thư mục `next/` là app học viên, trang quản trị, Cổng Mentor và m�
 | `next/app/bai/[goi]/` | Gói bài học viên tải: `/bai/<khóa>-<bản>.js`, mỗi bản một địa chỉ, giữ được trong bộ nhớ đệm mãi mãi |
 | `next/scripts/chuan-bi.mjs` | Đóng gói `src/` vào `next/public/` (sinh ra, không vào git). Đọc bản đã build của app, nên `./scripts/build.sh` chạy trước |
 | `next/scripts/kiem-*.mjs`, `tao-bang.mjs`, `xuat-sheet.gs`, `nhap-sheet.mjs` | Bên dưới |
+| `docs/so-do-database/` | **Sơ đồ database**: mở `index.html` bằng trình duyệt là xem (mọi bảng, cột, kiểu, khóa, trường trong cột JSON, 3 kho đề, ô tìm). `mo-ta.mjs`: lời mô tả viết tay. `du-lieu.js`: sinh ra bởi `next/scripts/so-do.mjs`, không sửa tay |
 
 ## Lệnh (trong `next/`, Node 22)
 
@@ -44,6 +45,8 @@ TEST_DATABASE_URL=postgres://.../itts_hop_test npm run kiem-tich-hop   # integra
 node ../test/tich-hop/bam-het.cjs         # bấm hết mọi nút của 7 vai trên trình duyệt (thêm tên vai, cỡ màn để chạy một phần; cần may-chu.py cổng 8765); cùng nhóm: sua-truc-tiep.cjs, don-hang.cjs
 TEST_DATABASE_URL=postgres://.../itts_test npm run kiem-bai       # riêng kho bài (~2 giây); npm run kiem đã gọi sẵn
 TEST_DATABASE_URL=postgres://.../itts_test npm run kiem-bang      # riêng việc nâng cấp database từng phiên bản
+URL_DATABASE=postgres://.../so_do_test npm run so-do      # vẽ lại sơ đồ database (chỉ đọc; database phải đã nạp bài)
+URL_DATABASE=postgres://.../so_do_test npm run kiem-so-do # nâng cấp, nạp bài vào database thử rồi kiểm: cột, trường nào chưa có lời mô tả, sơ đồ có cũ không
 MENTOR_KEY=... npm run kiem-10-bai       # cần next start: tạo 10 bài đủ 26 dạng trong admin thật, xuất bản, làm như học viên, rồi trả kho về như cũ (~3 phút, chỉ database thử)
 npm run bai -- nap | so | lay | xuat <file> | khoi-phuc <file> | go   # kho bài, xem mục Kho bài
 node scripts/kiem-that.mjs               # đi trên trình duyệt với Postgres thật: hai máy, admin, Mentor
@@ -54,6 +57,7 @@ CI: việc *Bản Next.js* trong `ci.yml` (kiểm kiểu, đối chiếu máy ch
 
 ## Luật khi còn hai bản
 
+- Thêm, đổi bảng, cột, trường trong cột JSON, dạng câu hay mục nội dung thì viết nghĩa vào `docs/so-do-database/mo-ta.mjs`, chạy `npm run so-do`, đẩy cùng lần. CI kiểm bằng `kiem-so-do`.
 - Sửa `scripts/apps-script/*.gs` thì sửa file tương ứng trong `next/lib/may-chu/` cùng lần đẩy. `npm run kiem` bắt được chỗ lệch.
 - Sửa `src/` hay `next/man/` thì cả hai bản cùng có. Khác nhau giữa hai bản hỏi `window.ITTS_MAY_CHU`.
 - Thêm file JS vào `dev.html`, `admin.html`: `chuan-bi.mjs` tự đọc danh sách, không phải khai thêm.

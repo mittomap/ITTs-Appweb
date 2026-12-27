@@ -84,7 +84,7 @@ node scripts/olms/cap-nhat-test.js                        # khi đụng scripts/
 node scripts/olms/hien-thi-test.js                       # khi đụng bài đọc, bài nghe, bảng trong bài (qt.js, rl.js, rich.js; docs/10 mục 52); smoke-test tự gọi
 ```
 
-Bản Next.js (`next/`): sửa `scripts/apps-script/*.gs` thì sửa cả `next/lib/may-chu/`, kiểm bằng `cd next && npm run kiem` (cần Postgres trống; gồm `kiem-bang`, `kiem-api`, `kiem-bai`); đụng trình soạn, kho bài, dạng câu thì thêm `npm run kiem-10-bai`. Đụng công thức, chấm bài, giá, hạn, mã hóa thì `npm run kiem-don-vi` (~20 giây, `test/don-vi/`), đụng máy chủ thì `npm run kiem-tich-hop` (`test/tich-hop/`). Lệnh: docs/luong/next-postgres.md.
+Bản Next.js (`next/`): sửa `scripts/apps-script/*.gs` thì sửa cả `next/lib/may-chu/`, kiểm bằng `cd next && npm run kiem` (cần Postgres trống; gồm `kiem-bang`, `kiem-api`, `kiem-bai`); đụng trình soạn, kho bài, dạng câu thì thêm `npm run kiem-10-bai`; thêm bảng, cột, trường JSON thì `npm run so-do` (sơ đồ `docs/so-do-database/`). Đụng công thức, chấm bài, giá, hạn, mã hóa thì `npm run kiem-don-vi` (~20 giây, `test/don-vi/`), đụng máy chủ thì `npm run kiem-tich-hop` (`test/tich-hop/`). Lệnh: docs/luong/next-postgres.md.
 
 Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.html`, `mentor.html`, `404.html`, các thư mục trang tĩnh (`luyen-tap/`, `admin/`...), `version.json`, `dist/`, `huong-dan/`, `src/js/data/guidebook-shots.js`, `src/man-dau.html`, `src/js/man-react.js`, `src/js/man-sau.js`, `src/js/react-nen.js`, `src/admin/man-qt.js` (gói từ `next/man/`, các màn viết bằng React: docs/luong/next-postgres.md) là file SINH RA, không sửa tay.
 

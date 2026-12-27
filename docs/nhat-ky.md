@@ -2,6 +2,10 @@
 
 Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi tiết ở đâu, còn dở gì. Repo công khai: không ghi mật khẩu, số điện thoại, đường dẫn Quản trị web. Nội dung lấy từ OLMS có nhật ký riêng: `docs/olms-nhat-ky.md`.
 
+## 27/12/2026
+
+- **Sơ đồ database** (anh: "vẽ lại sơ đồ database tất cả các biến và kiểu dữ liệu"): `docs/so-do-database/index.html`, 26 bảng, 181 cột, mọi trường trong cột JSON, chỗ chứa 3 kho đề. Máy đọc thẳng cấu trúc và bài thật nên code đổi mà thiếu mô tả thì CI báo. Chưa đổi gì trong database.
+
 ## 25/12/2026
 
 - **Bài tập, đề nằm trong PostgreSQL** (bản Next.js; anh: "dựng 1 admin theo postgre các bài tập trong khóa học và kho đề"): admin soạn, nháp chung cả đội lưu ở máy chủ, xuất bản và dùng lại bản cũ từng phần, trang Kho bài tập mới. Mã nguồn vẫn còn bài tới khi database thật chạy, vì trang đội ngũ đang dùng đọc bài từ đó; lệnh bỏ đã sẵn (`npm run bai -- go`). docs/luong/next-postgres.md mục Kho bài tập.
