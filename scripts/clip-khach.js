@@ -38,6 +38,7 @@ const tap = `(()=>{if(document.getElementById('ck-tap'))return;const s=document.
 
 async function quay(b, ten, C) {
   const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: DSF, isMobile: true, hasTouch: true });
+  await p.addInitScript(require('./ngay-chup.js'));
   await p.addInitScript((v) => { if (!sessionStorage.getItem('ck-init')) { localStorage.clear(); sessionStorage.clear(); sessionStorage.setItem('ck-init', '1'); if (v === 'khach') sessionStorage.setItem('itts-login', ''); } localStorage.setItem('itts-tour-off', '1'); }, C.vai);
   await p.goto(BASE + C.duong); await p.waitForTimeout(2200); await p.evaluate(() => { window.App.toast = () => null; });
   for (const c of [].concat(C.chuanBi || [])) { if (/^#\//.test(c)) await p.evaluate((h) => { location.hash = h; }, c); else await p.evaluate((x) => { (0, eval)(x); }, c); await p.waitForTimeout(700); }

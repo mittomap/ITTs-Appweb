@@ -30,7 +30,7 @@ Build chạy `scripts/build.sh`, đọc sổ tay từ app, chụp từng trang (
 - `huong-dan/img/<id>-<n>.jpg` (xóa ảnh không dùng),
 - `src/js/data/guidebook-shots.js` (ảnh nào, kích thước, vị trí số theo %; SINH RA, không sửa tay),
 - `huong-dan/index.html` từ `template.html`,
-rồi chạy `build.sh` lần nữa. Build in ra chỗ chỉ nào không thấy trên ảnh; `scripts/smoke-test.js` cũng báo lỗi nếu thiếu ảnh hoặc thiếu số.
+rồi chạy `build.sh` lần nữa. Chụp vào Chủ nhật thì trang thấy ngày thứ Hai (`scripts/ngay-chup.js`), để ảnh có bài học trong ngày. Build in ra chỗ chỉ nào không thấy trên ảnh; `scripts/smoke-test.js` cũng báo lỗi nếu thiếu ảnh hoặc thiếu số.
 
 Trang cần chụp khác mặc định (bấm gì trước, cuộn, khung cao hơn, cắt một vùng, nhiều ảnh): khai báo trong `shots.js` (chú thích đầu file).
 
