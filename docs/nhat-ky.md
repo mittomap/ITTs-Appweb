@@ -5,6 +5,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 ## 27/12/2026
 
 - **Luyện tập chia ba kho đề** VSTEP, APTIS, TOEIC: mỗi kho một tab, một địa chỉ, đề và bộ lọc riêng. docs/02 mục 3, bài kiểm `scripts/kho-de-test.js`.
+- **Sơ đồ database** (anh: "vẽ lại sơ đồ database tất cả các biến và kiểu dữ liệu"): `docs/so-do-database/index.html`, 26 bảng, 181 cột, 1.263 trường trong cột JSON, 632 trường nội dung admin (đã đối chiếu từng trường với code), chỗ chứa 3 kho đề. Máy đọc thẳng cấu trúc và bài thật nên code đổi mà thiếu mô tả thì CI báo. Chưa đổi gì trong database.
 
 ## 25/12/2026
 

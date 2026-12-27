@@ -202,6 +202,8 @@ jobs:
           TEST_DATABASE_URL=postgres://postgres:thu@localhost:5432/itts_test npm run kiem
           TEST_DATABASE_URL=postgres://postgres:thu@localhost:5432/itts_test npm run kiem-tich-hop
           TEST_DATABASE_URL=postgres://postgres:thu@localhost:5432/nhap_test node scripts/kiem-nhap.mjs
+          PGPASSWORD=thu psql -h localhost -U postgres -c 'create database so_do_test'
+          URL_DATABASE=postgres://postgres:thu@localhost:5432/so_do_test npm run kiem-so-do
       - name: Build
         timeout-minutes: 8
         run: npm run build
