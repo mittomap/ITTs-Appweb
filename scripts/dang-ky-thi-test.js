@@ -46,7 +46,7 @@ const mayChu = () => {
   const di = async (p, h) => { await p.evaluate((h) => { App.loc.hash = h; }, h); await p.waitForTimeout(350); };
   const tk = async (p, sdt, own) => { await p.addInitScript(() => { if (sessionStorage.getItem('itts-login') == null && !localStorage.getItem('itts-login-last')) sessionStorage.setItem('itts-login', ''); });
     await p.goto(O); await p.waitForFunction(() => window.App && App.loginDlg); await p.evaluate(() => App.loginDlg('', 'signup'));
-    for (const [k, v] of [['n', 'Trần Thị Hà'], ['ph', sdt], ['pw', 'matkhau1']]) await p.fill('#lg-' + k, v); await p.click('.lg-go');
+    for (const [k, v] of [['n', 'Trần Thị Hà'], ['ph', sdt], ['pw', 'matkhau1'], ['pw2', 'matkhau1']]) await p.fill('#lg-' + k, v); await p.click('.lg-go');
     await p.waitForFunction(() => window.App && App.auth && App.auth.who && App.store && document.getElementById('view') && !document.querySelector('.lg-dlg'), null, { timeout: 15000 });
     await p.evaluate((own) => { const s = App.store.get(); s.ownedCourses = [].concat(...own.map((x) => App.pathOf(x))); App.store.save(); }, own); await p.reload(); await p.waitForFunction(() => window.App && App.store && document.getElementById('view') && document.getElementById('view').children.length); await p.waitForTimeout(500); };
   const bam = async (p, s) => { await p.click(s); await p.waitForTimeout(120); };

@@ -168,11 +168,14 @@
     },
     /* Đổi mật khẩu: chỉ tài khoản tự tạo (tài khoản mẫu dùng chung thì không đổi). '' là xong. Bản thật đổi ở máy chủ (docs/04) */
     canPass: !!who && !BUILTIN[who],
-    changePass(old, nw) {
+    /* Câu báo khi ô nhập lại mật khẩu trống hoặc không khớp (hộp Tạo tài khoản, Đổi mật khẩu) */
+    pass2Err(v) { const U = A.UI_TEXT || {}; return v ? U.pass2Bad || 'Hai lần nhập mật khẩu chưa giống nhau.' : U.pass2None || 'Bạn nhập lại mật khẩu nhé.'; },
+    changePass(old, nw, nw2) { /* nw2: ô nhập lại mật khẩu mới */
       const L2 = accounts(), a = L2.find((x) => x.id === who); if (!a) return { f: 'old', m: 'Chưa đăng nhập.' };
       if (a.pw !== hash(String(old || ''))) return { f: 'old', m: 'Mật khẩu hiện tại chưa đúng.' };
       if (String(nw || '').length < 5) return { f: 'new', m: 'Mật khẩu mới cần có ít nhất 5 ký tự.' };
       if (String(nw) === String(old)) return { f: 'new', m: 'Mật khẩu mới trùng với mật khẩu cũ. Bạn chọn mật khẩu khác nhé.' };
+      if (nw2 != null && String(nw2) !== String(nw)) return { f: 'new2', m: this.pass2Err(nw2) };
       a.pw = hash(String(nw)); ls(AK, JSON.stringify(L2)); return null;
     },
     /* Xóa tài khoản đang đăng nhập khỏi máy này (chỉ tài khoản tự tạo, không xóa demo, admin): bỏ khỏi itts-accounts và xóa mọi dữ liệu ~u<id>, rồi về khách */

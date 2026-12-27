@@ -17,7 +17,7 @@
   const T = (k, d) => { const v = (A.UI_TEXT || {})[k]; return v != null && v !== '' ? String(v) : d || ''; };
   const esc = (s) => A.esc(s);
   /* Dòng gợi ý tài khoản demo (anh 18/12/2026: đang demo nên ghi thẳng tài khoản và mật khẩu) */
-  A.loginHint = (mode) => { const h = T('loginHint'); if (h && mode === 'signup') { const f = { '#lg-n': 'Nguyễn Minh Anh', '#lg-ph': '09' + String(Math.random()).slice(2, 10).padEnd(8, '7'), '#lg-pw': '12345' };
+  A.loginHint = (mode) => { const h = T('loginHint'); if (h && mode === 'signup') { const f = { '#lg-n': 'Nguyễn Minh Anh', '#lg-ph': '09' + String(Math.random()).slice(2, 10).padEnd(8, '7'), '#lg-pw': '12345', '#lg-pw2': '12345' };
     return A.demoFill(T('signupDemo', 'Bấm để điền:'), [{ t: T('signupDemoInfo', 'Thông tin'), f }]); }
     const d = A.demoHint(h, ['#lg-u', '#lg-p']); if (d) return d; return h ? `<p class="lg-hint">${A.icon.info ? A.icon.info(16) : ''}<span>${esc(h)}</span></p>` : ''; };
   /* '' là đã vào (trang tự tải lại); khác '' là câu báo lỗi */
@@ -35,7 +35,7 @@
     const prev = document.activeElement;
     const el = document.createElement('div');
     el.className = 'dlg-back';
-    const fld = (id, label, type, ac, ph) => `<div class="field${err && err.f === id ? ' er-bad' : ''}"><label for="lg-${id}">${label}</label><input id="lg-${id}" type="${type}" autocomplete="${ac}"${ph ? ` placeholder="${esc(ph)}"` : ''}${type === 'tel' ? ' inputmode="numeric"' : ''}></div>`;
+    const fld = (id, label, type, ac, ph) => `<div class="field${err && err.f === id ? ' er-bad' : ''}"><label for="lg-${id}">${label}</label><input id="lg-${id}" type="${type}" autocomplete="${ac}"${ph ? ` placeholder="${esc(ph)}"` : ''}${type === 'tel' ? ' inputmode="numeric"' : ''}${err && err.f === id ? ' aria-describedby="lg-er" aria-invalid="true"' : ''}>${err && err.f === id ? `<p class="er-err" id="lg-er" role="alert">${esc(err.m)}</p>` : ''}</div>`; /* câu báo nằm ngay dưới ô sai: màn nhỏ khỏi cuộn mới thấy */
     const paint = (keep) => {
       const vals = {}; if (keep) el.querySelectorAll('input').forEach((i) => { vals[i.id] = i.value; });
       const lead = mode === 'signup' && why !== 'afi' ? T('signupLead', 'Tạo tài khoản miễn phí để lưu tiến độ, mua khóa và hỏi Mentor.') : T('loginWhy_' + (why || ''), '') || T('loginLead', 'Bạn đăng nhập để mua khóa, lưu tiến độ và hỏi Mentor.');
@@ -44,9 +44,9 @@
         <div class="sh-seg lg-seg" role="tablist" aria-label="Đăng nhập hoặc tạo tài khoản"><button type="button" role="tab" data-lg="login" aria-selected="${mode === 'login'}">${esc(T('loginTab', 'Đăng nhập'))}</button><button type="button" role="tab" data-lg="signup" aria-selected="${mode === 'signup'}">${esc(T('signupTab', 'Tạo tài khoản'))}</button></div>
         <form class="stack lg-form" novalidate>${mode === 'login'
           ? fld('u', esc(T('loginUser', 'Tài khoản hoặc số điện thoại')), 'text', 'username') + fld('p', esc(T('loginPass', 'Mật khẩu')), 'password', 'current-password')
-          : fld('n', esc(T('signupName', 'Họ và tên')), 'text', 'name') + fld('ph', esc(T('signupPhone', 'Số điện thoại')), 'tel', 'tel', '0901234567') + fld('pw', esc(T('signupPass', 'Mật khẩu (ít nhất 5 ký tự)')), 'password', 'new-password') + (code && F.ves[F.codeOf(code)] ? `<p class="muted lg-small">${esc(F.tx('signNote2', { ma: F.show(code) }))}</p>` : '')}
+          : fld('n', esc(T('signupName', 'Họ và tên')), 'text', 'name') + fld('ph', esc(T('signupPhone', 'Số điện thoại')), 'tel', 'tel', '0901234567') + fld('pw', esc(T('signupPass', 'Mật khẩu (ít nhất 5 ký tự)')), 'password', 'new-password') + fld('pw2', esc(T('signupPass2', 'Nhập lại mật khẩu')), 'password', 'new-password') + (code && F.ves[F.codeOf(code)] ? `<p class="muted lg-small">${esc(F.tx('signNote2', { ma: F.show(code) }))}</p>` : '')}
           ${mode === 'login' && code && F.codeOf(code).length === 8 ? `<p class="muted lg-small">${esc(F.tx('signNote', { ma: F.show(code) }))}</p>` : ''}
-          ${mode === 'signup' ? `<p class="muted lg-small lg-priv">${esc(T('signupPrivacy', 'The Tutors dùng họ tên và số điện thoại để quản lý tài khoản, lưu tiến độ học và hỗ trợ bạn khi mua khóa.'))} <a href="${esc(T('privacyUrl', 'https://thetutors.edu.vn/chinh-sach-bao-mat/'))}" target="_blank" rel="noopener">${esc(T('privacyLink', 'Chính sách bảo mật'))}</a></p>` : ''}${err ? `<p class="er-err" role="alert">${esc(err.m)}</p>` : ''}<button class="btn b-r lg-go" type="submit">${esc(mode === 'login' ? T('loginBtn', 'Đăng nhập') : T('signupBtn', 'Tạo tài khoản'))}</button></form>
+          ${mode === 'signup' ? `<p class="muted lg-small lg-priv">${esc(T('signupPrivacy', 'The Tutors dùng họ tên và số điện thoại để quản lý tài khoản, lưu tiến độ học và hỗ trợ bạn khi mua khóa.'))} <a href="${esc(T('privacyUrl', 'https://thetutors.edu.vn/chinh-sach-bao-mat/'))}" target="_blank" rel="noopener">${esc(T('privacyLink', 'Chính sách bảo mật'))}</a></p>` : ''}${err && !err.f ? `<p class="er-err" role="alert">${esc(err.m)}</p>` : ''}<button class="btn b-r lg-go" type="submit">${esc(mode === 'login' ? T('loginBtn', 'Đăng nhập') : T('signupBtn', 'Tạo tài khoản'))}</button></form>
         ${mode === 'login' && A.zaloNum && A.zaloNum() ? `<button type="button" class="b-link lg-forgot" data-lg="forgot">${esc(T('forgotBtn', 'Quên mật khẩu?'))}</button>` : ''}
         ${mode === 'signup' ? `<p class="muted lg-small">${esc(T('signupNote', 'Phần bạn đã học thử trên máy này sẽ được chuyển sang tài khoản mới.'))}</p>` : ''}${A.loginHint(mode)}</section>`;
       if (!keep && mode === 'signup') { /* đang ở trang thanh toán: lấy sẵn họ tên, số điện thoại vừa nhập để khỏi gõ lại */
@@ -57,6 +57,7 @@
       if (mode === 'signup' && F && !vals['lg-ph'] && F.phs[F.codeOf(code)]) vals['lg-ph'] = F.phs[F.codeOf(code)]; /* số đã nhập lúc kích hoạt trên web */
       Object.keys(vals).forEach((id) => { const i = el.querySelector('#' + id); if (i) i.value = vals[id]; });
       const f = (err && err.f && el.querySelector('#lg-' + err.f)) || [...el.querySelectorAll('input')].find((i) => !i.value) || el.querySelector('input'); if (f) f.focus({ preventScroll: true });
+      const er = el.querySelector('.er-err'); if (er) er.scrollIntoView({ block: 'center' }); /* màn thấp: câu báo phải nằm trong khung nhìn */
     };
     /* Nút Quay lại của máy chỉ đóng hộp, không rời trang đang xem */
     const pop = () => end({ type: 'hashchange' });
@@ -83,6 +84,8 @@
       /* Mở từ trang voucher: mã có trong link, không hỏi lại. Mã đã giữ cho một số thì phải đúng số đó */
       const kem = mode === 'signup' && code && !A.auth.signupErr(N), duoi = kem && F.duoi[F.codeOf(code)];
       if (duoi && N.phone.replace(/\D/g, '').slice(-3) !== duoi) { err = { m: F.tx('errPhone', { duoi }), f: 'ph' }; paint(true); return; }
+      /* Các ô khác đã đúng thì soát ô nhập lại mật khẩu */
+      if (mode === 'signup' && !A.auth.signupErr(N) && val('pw2') !== N.pass) { err = { m: A.auth.pass2Err(val('pw2')), f: 'pw2' }; paint(true); return; }
       if (mode === 'login' && code) F.setGo(code);
       /* Số điện thoại: hỏi cả máy chủ (js/dong-bo.js), để đăng nhập được trên máy khác và không tạo trùng. demo, admin: chỉ có trên máy */
       const phone = mode === 'login' ? val('u').replace(/\D/g, '') : N.phone.replace(/\D/g, '');
@@ -97,7 +100,8 @@
       if (!m) return; /* đúng: trang tải lại với tài khoản mới */
       /* Mở từ trang voucher mà số đã có tài khoản (trên máy này hoặc trên máy chủ): sang thẻ Đăng nhập, điền sẵn số */
       if (mode === 'signup' && code && (/^Số này đã có/.test(m) || m === T('tkTaken', 'Số này đã có tài khoản. Bạn bấm Đăng nhập nhé.'))) { mode = 'login'; err = { m: F.tx('hasAcc'), f: 'p' }; paint(); el.querySelector('#lg-u').value = N.phone.trim(); el.querySelector('#lg-p').focus(); return; }
-      const f = mode === 'login' ? (/Mật khẩu/.test(m) ? 'p' : 'u') : /họ tên/i.test(m) ? 'n' : /điện thoại|Số này/.test(m) ? 'ph' : 'pw';
+      /* Mạng trục trặc, trình duyệt cũ, bị khóa tạm: không phải ô nào sai, câu báo nằm cạnh nút */
+      const f = A.tkErr && ['net', 'cu', 'lock'].some((k) => m === A.tkErr(k)) ? '' : mode === 'login' ? (/Mật khẩu/.test(m) ? 'p' : 'u') : /họ tên/i.test(m) ? 'n' : /điện thoại|Số này/.test(m) ? 'ph' : 'pw';
       err = { m, f }; paint(true);
       }
     });
@@ -109,12 +113,12 @@
   /* Hộp Đổi mật khẩu (Hồ sơ): nút có data-passdlg */
   A.passDlg = (tam) => { /* tam: vừa vào bằng mật khẩu tạm trung tâm cấp */
     const f = (id, l, ac) => `<div class="field"><label for="pw-${id}">${esc(l)}</label><input id="pw-${id}" type="password" autocomplete="${ac}"><p class="er-err" role="alert" hidden></p></div>`;
-    A.dialog({ title: esc(tam ? T('passTamT', 'Đặt mật khẩu mới của bạn') : T('passT', 'Đổi mật khẩu')), cls: 'dlg-hub', html: `<form class="stack lg-form" data-passform novalidate>${f('old', tam ? T('passTam', 'Mật khẩu tạm bạn vừa dùng') : T('passOld', 'Mật khẩu hiện tại'), 'current-password')}${f('new', T('passNew', 'Mật khẩu mới (ít nhất 5 ký tự)'), 'new-password')}<label class="row" style="justify-content:flex-start;gap:8px"><input type="checkbox" data-passshow><span>${esc(T('passShow', 'Hiện mật khẩu'))}</span></label><button type="submit" class="btn b-r">${esc(T('passBtn', 'Đổi mật khẩu'))}</button></form>` });
+    A.dialog({ title: esc(tam ? T('passTamT', 'Đặt mật khẩu mới của bạn') : T('passT', 'Đổi mật khẩu')), cls: 'dlg-hub', html: `<form class="stack lg-form" data-passform novalidate>${f('old', tam ? T('passTam', 'Mật khẩu tạm bạn vừa dùng') : T('passOld', 'Mật khẩu hiện tại'), 'current-password')}${f('new', T('passNew', 'Mật khẩu mới (ít nhất 5 ký tự)'), 'new-password')}${f('new2', T('passNew2', 'Nhập lại mật khẩu mới'), 'new-password')}<label class="row" style="justify-content:flex-start;gap:8px"><input type="checkbox" data-passshow><span>${esc(T('passShow', 'Hiện mật khẩu'))}</span></label><button type="submit" class="btn b-r">${esc(T('passBtn', 'Đổi mật khẩu'))}</button></form>` });
     setTimeout(() => { const i = document.getElementById('pw-old'); if (i) i.focus(); }, 0);
   };
-  document.addEventListener('change', (e) => { const t = e.target; if (t.dataset && t.dataset.passshow != null) t.form.querySelectorAll('#pw-old,#pw-new').forEach((i) => { i.type = t.checked ? 'text' : 'password'; }); });
+  document.addEventListener('change', (e) => { const t = e.target; if (t.dataset && t.dataset.passshow != null) t.form.querySelectorAll('#pw-old,#pw-new,#pw-new2').forEach((i) => { i.type = t.checked ? 'text' : 'password'; }); });
   document.addEventListener('submit', (e) => { const f = e.target; if (!f.matches || !f.matches('[data-passform]')) return; e.preventDefault(); e.stopPropagation();
-    const v = (id) => f.querySelector('#pw-' + id), r = A.auth.changePass(v('old').value, v('new').value); if (!r && A.tk) A.tk.pass(v('old').value, v('new').value);
+    const v = (id) => f.querySelector('#pw-' + id), r = A.auth.changePass(v('old').value, v('new').value, v('new2').value); if (!r && A.tk) A.tk.pass(v('old').value, v('new').value);
     f.querySelectorAll('.er-err').forEach((x) => { x.hidden = true; }); if (r) { const p = v(r.f).parentElement.querySelector('.er-err'); p.textContent = r.m; p.hidden = false; v(r.f).focus(); return; }
     const x = document.querySelector('.dlg-back .dlg-x'); if (x) x.click(); A.toast(T('passOk', 'Bạn đã đổi mật khẩu. Lần sau, bạn đăng nhập bằng mật khẩu mới nhé.'), 'ok'); }, true);
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-passdlg]'); if (b) { e.preventDefault(); e.stopPropagation(); A.passDlg(b.dataset.passdlg === 'tam'); } }, true);

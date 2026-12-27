@@ -24,11 +24,16 @@ const pk = (s) => crypto.createHash('sha256').update(s).digest('hex');
 
   /* ---------- Trình duyệt: hai máy ---------- */
   const b = await chromium.launch(); const mayMoi = async () => { const c = await b.newContext({ viewport: { width: 390, height: 800 } }); await may.noi(c); await c.addInitScript(() => { if (location.protocol !== 'about:' && sessionStorage.getItem('itts-login') == null && !localStorage.getItem('itts-login-last')) sessionStorage.setItem('itts-login', ''); }); const p = await c.newPage(); p.on('pageerror', (e) => check(false, 'lỗi trang', String(e))); await p.goto(O + 'index.html#/'); await p.waitForFunction(() => window.App && App.loginDlg); return p; };
-  const vao = async (p, tab, F) => { await p.evaluate((t) => App.loginDlg('', t), tab); for (const k of Object.keys(F)) await p.fill('#lg-' + k, F[k]); await p.click('.lg-go'); };
+  const vao = async (p, tab, F) => { await p.evaluate((t) => App.loginDlg('', t), tab); for (const k of Object.keys(F)) await p.fill('#lg-' + k, F[k]); if (F.pw && F.pw2 == null) await p.fill('#lg-pw2', F.pw); await p.click('.lg-go'); };
   const xong = (p) => p.waitForFunction(() => window.App && App.auth && App.auth.who && App.store && document.getElementById('view') && !document.querySelector('.lg-dlg'), null, { timeout: 15000 });
   const loi = async (p) => { await p.waitForSelector('.lg-dlg .er-err'); return p.innerText('.lg-dlg .er-err'); };
   const may1 = await mayMoi(), may2 = await mayMoi();
-  await vao(may1, 'signup', { n: 'Trần Hà', ph: '0987111222', pw: 'matkhau1' }); await xong(may1);
+  /* Ô nhập lại mật khẩu (anh 27/12/2026): trống, lệch thì chưa tạo, chữ đã gõ còn nguyên */
+  { const bad = () => may1.evaluate(() => ({ o: document.querySelector('.lg-dlg .er-bad input').id, n: document.querySelector('#lg-n').value, tk: JSON.parse(localStorage.getItem('itts-accounts') || '[]').length }));
+    await vao(may1, 'signup', { n: 'Trần Hà', ph: '0987111222', pw: 'matkhau1', pw2: '' }); let m = await loi(may1), o = await bad(); check(/nhập lại mật khẩu/.test(m) && o.o === 'lg-pw2' && !o.tk, 'tạo tài khoản: ô nhập lại mật khẩu trống thì báo', [m, o]);
+    await may1.fill('#lg-pw2', 'matkhau2'); await may1.click('.lg-go'); m = await loi(may1); o = await bad(); check(/chưa giống/.test(m) && o.o === 'lg-pw2' && o.n === 'Trần Hà' && !o.tk, 'hai lần nhập mật khẩu khác nhau thì chưa tạo', [m, o]);
+    await may1.setViewportSize({ width: 320, height: 568 }); await may1.click('.lg-go'); await may1.waitForTimeout(200); { const y = await may1.evaluate(() => { const e = document.querySelector('.lg-dlg .er-err').getBoundingClientRect(), d = document.querySelector('.lg-dlg').getBoundingClientRect(); return [e.top - d.top, d.bottom - e.bottom]; }); check(y[0] > 0 && y[1] > 60, 'điện thoại nhỏ 320×568: câu báo nằm trong khung nhìn', y); } await may1.setViewportSize({ width: 390, height: 800 });
+    await may1.fill('#lg-pw2', 'matkhau1'); await may1.click('.lg-go'); await xong(may1); }
   await may1.evaluate(() => { const s = App.store.get(); App.account(); App.pathOf('VSTEP').forEach((id) => s.account.items.push({ name: id, cid: id, kind: 'Khóa học', at: Date.now(), months: 6, bundle: 'VSTEP', price: 1, paid: 1 })); s.ownedCourses = App.pathOf('VSTEP').slice(); App.store.lesson('vstep-a2-1').done = true; App.store.markDay(); });
   await may1.evaluate(() => App.tk.sync());
   await vao(may2, 'signup', { n: 'Người Khác', ph: '0987111222', pw: 'matkhac' }); check(/đã có tài khoản/.test(await loi(may2)), 'máy khác tạo trùng số: báo số đã có tài khoản');
@@ -41,8 +46,10 @@ const pk = (s) => crypto.createHash('sha256').update(s).digest('hex');
   await may2.waitForTimeout(1800); await may2.evaluate(() => { App.store.lesson('vstep-a2-2').done = true; App.store.markDay(); return App.tk.sync(); });
   await may1.evaluate(() => { App.store.lesson('vstep-a2-3').done = true; App.store.save(); return App.tk.sync(); }); await may1.waitForTimeout(300); await may2.evaluate(() => App.tk.sync()); await may2.waitForTimeout(300);
   const d1 = await doc(may1), d2 = await doc(may2); check(['vstep-a2-1', 'vstep-a2-2', 'vstep-a2-3'].every((x) => d1.done.includes(x) && d2.done.includes(x)) && d1.items === d.items && d2.items === d.items, 'hai máy cùng học: gộp đủ bài, không nhân đôi khóa', [d1, d2]);
-  /* Đổi mật khẩu ở máy 1 */
-  await may1.evaluate(() => { App.auth.changePass('matkhau1', 'matkhau2'); return App.tk.pass('matkhau1', 'matkhau2'); }); await may1.waitForTimeout(300);
+  /* Đổi mật khẩu ở máy 1, qua hộp thật */
+  await may1.evaluate(() => App.passDlg()); await may1.fill('#pw-old', 'matkhau1'); await may1.fill('#pw-new', 'matkhau2'); await may1.fill('#pw-new2', 'matkhau3'); await may1.click('[data-passform] [type=submit]');
+  check(/chưa giống/.test(await may1.innerText('[data-passform]')) && await may1.evaluate(() => App.auth.samePw('matkhau1')), 'đổi mật khẩu: hai lần nhập khác nhau thì chưa đổi');
+  await may1.fill('#pw-new2', 'matkhau2'); await may1.click('[data-passform] [type=submit]'); check(await may1.evaluate(() => App.auth.samePw('matkhau2')), 'đổi mật khẩu: khớp thì đổi'); await may1.waitForTimeout(300);
   const may3 = await mayMoi(); await vao(may3, 'login', { u: '0987111222', p: 'matkhau1' }); check(/Mật khẩu chưa đúng/.test(await loi(may3)), 'đổi mật khẩu ở máy 1: mật khẩu cũ không vào được ở máy khác');
   await may3.fill('#lg-p', 'matkhau2'); await may3.click('.lg-go'); await xong(may3); check((await doc(may3)).own >= 3, 'mật khẩu mới vào được');
   /* Xóa tiến độ thì không bị máy khác trả lại */
