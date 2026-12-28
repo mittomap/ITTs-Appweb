@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path'); const { chromium } = require('./chu-thuong.js'); const C = require('./dong-bo-chung.js');
 const ROOT = path.join(__dirname, '..'), BASE = (process.env.BASE || 'http://localhost:8765/').replace(/index\.html.*$/, '').replace(/\/?$/, '/'), CHAT = process.argv.includes('--chat');
 const WEB = [process.env.WEB, path.join(ROOT, '../itts-app-web-info')].filter(Boolean).find((d) => fs.existsSync(path.join(d, 'src/noi-dung.json')));
-let fail = 0; const check = (ok, t, l = []) => { console.log((ok ? 'ok   ' : 'FAIL ') + t + (ok || !l.length ? '' : ':\n       ' + l.slice(0, 12).join('\n       ') + (l.length > 12 ? `\n       ... và ${l.length - 12} chỗ nữa` : ''))); if (!ok) fail++; };
+let fail = 0; const check = (ok, t, l = []) => { console.log((ok ? 'ok   ' : 'FAIL ') + t + (ok || !l.length ? '' : ':\n       ' + l.slice(0, 40).join('\n       ') + (l.length > 40 ? `\n       ... và ${l.length - 40} chỗ nữa` : ''))); if (!ok) fail++; };
 const canh = (l, t) => { if (!l.length) return check(true, t); if (CHAT) return check(false, t, l); console.log(`XEM  ${t}:\n       ` + l.join('\n       ')); };
 const di = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? di(path.join(d, e.name)) : [path.join(d, e.name)]);
 const boChuThich = (s) => s.replace(/\/\*[\s\S]*?\*\//g, (x) => x.replace(/[^\n]/g, ' '));
