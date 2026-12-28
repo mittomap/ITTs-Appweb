@@ -20,7 +20,7 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 2 | Quyết định ẩn hay hiện TOEIC theo số bài đã có | TOEIC có 6/20 bài ở chặng 250-450, mỗi chặng sau 1 bài; anh để hiện bình thường vì chưa mở bán. Công tắc ẩn: admin, mục kỳ thi (`exam-off`). |
 | 3 | Điền số tài khoản ngân hàng thật | admin › Bán hàng › Thanh toán (`A.PAYMENT`); mã QR chuyển khoản đọc từ đây. |
 | 4 | Chốt giá | admin › Bán hàng › Bảng giá (giá 1 tháng mỗi kỳ thi, mức giảm mỗi tháng thêm, mức giảm tối đa, Early bird). |
-| 5 | Giáo viên soát đề do AI soạn | 12 đề Tổng hợp, đề APTIS B1 số 2, đề thi thử TOEIC số 1, 9 bài TOEIC bé giảng (cả giọng đọc trong video). |
+| 5 | Giáo viên soát đề do AI soạn | 4 đề Tổng hợp TOEIC, đề thi thử TOEIC số 1, 9 bài TOEIC bé giảng (cả giọng đọc trong video). |
 | 5b | Khóa bớt bài học mẫu TOEIC | 9 bài TOEIC đang đặt `free: '1'` (ai cũng học được) để anh xem. Trước khi bán: trang soạn bài, ô Ai được học, chỉ để Bài 1 mở. |
 | 6 | Mở admin › Tổng quan › **Sẵn sàng mở bán**, làm hết dòng đỏ rồi bật Đang bán thật | Từ lúc bật, trang quản trị app đăng nhập bằng **mật khẩu máy chủ** (`MENTOR_KEY`), `admin / 12345` hết dùng. Máy bật phải có sẵn mật khẩu đúng. |
 | 7 | Phân người: ai xem đơn chuyển khoản, ai giữ Zalo, khung giờ nào | App chưa nhắn tin khi có đơn mới (docs/14 mục 5). Có giờ rồi thì ghi vào chữ "trong giờ làm việc" ở trang chuyển khoản (`coWait`). |
@@ -42,6 +42,9 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 12 | Xóa hai trường demo Văn Hiến, Văn Lang, đổi mã ITTs và tắt nút điền mã nhanh (anh giao 22, 23/12/2026) | Quản trị web › Tài trợ thành viên › Cài đặt, xóa từng trường demo; Chữ và đường dẫn › tắt nút điền mã, Xuất bản. Mã trưởng nhóm in công khai trên trang nên ai cũng lấy được mã học 6 tháng. **ITTs (Trưởng Phòng Tư vấn, 100 suất) dùng thật: giữ lại**, vào Trưởng nhóm › Trưởng Phòng Tư vấn › Gửi mã đăng nhập › Tạo mã mới (mã cũ hết dùng, nút ITTs tự mất), rồi vào Mã đã phát tìm "Xem thử" thu hồi mã học lúc xem thử, và xóa mã cố định `ITTS.tok` trong `server/tai-tro.js` (repo web công khai). |
 | 13 | Kiểm lại địa chỉ và mật khẩu các trang quản trị (22/12/2026) | Trang quản trị app, Cổng Mentor, Quản trị web. Không ghi địa chỉ, mật khẩu hay tình trạng vào repo (công khai). Repo web: `docs/bao-mat.md` mục Vận hành. |
 | 14 | Chuyển ảnh, file nghe OLMS sang kho riêng | Đã xong phần chép (28/12/2026): ảnh, file nghe của OLMS đã nén, nằm trong `assets/olms/` của repo app (khoảng 0,5 GB). Trang GitHub Pages giới hạn 1 GB và khoảng 100 GB lượt tải mỗi tháng, nên trước khi bán thật cần chuyển sang kho như Vercel Blob hoặc Cloudflare R2, rồi đổi đầu địa chỉ `assets/olms/`. Trước lần đồng bộ sang Vercel: kiểm dung lượng gói Vercel đang dùng chứa được số file này. |
+| 14b | **Chuyển file nghe, ảnh của ĐỀ sang kho riêng (Vercel)** | Anh dặn nhắc (28/12/2026). Đề Luyện tập, Thi thử đang phát thẳng từ OLMS: file nặng gấp 3 đến 4 lần bản nén, OLMS nghẽn thì học viên mất tiếng. Làm khi lên Vercel hoặc trước khi mở bán: tải, nén, đưa lên kho, rồi đổi một ô `UI_TEXT.deGoc` (admin › Chữ giao diện). Vercel Blob gói miễn phí chỉ có 1 GB lưu và 10 GB tải ra mỗi tháng, đông học viên thì phải trả phí hoặc dùng Cloudflare R2. |
+| 14c | Bài đọc APTIS Đọc Part 4, Core, đề VSTEP A2 | OLMS chưa có (docs/06 mục OLMS còn thiếu). Nhờ học thuật nhập trên OLMS. |
+| 14d | Mở lại đề TOEIC | Đang tạm khóa (`RULES.deTam`). Giáo viên soát xong thì mở. |
 | 15 | Quy định trả góp, bảo lưu, dùng chung tài khoản | Có rồi thì nhập vào admin › Thư viện kiến thức trợ lý để bé trả lời học viên. |
 | 16 | Thử ghi âm trên iPhone thật | Máy kiểm tự động chỉ giả lập được. |
 

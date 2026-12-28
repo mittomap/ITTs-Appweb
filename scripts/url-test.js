@@ -45,7 +45,7 @@ const ADMIN_OLD = { '#/s/dash': '#/tong-quan', '#/e/VSTEP_SESSIONS/0': '#/soan/k
   await p.evaluate(() => { location.hash = '#/mock'; }); await p.waitForTimeout(250);
   check(await p.evaluate(() => App.loc.hash) === '#/thi-thu/kho-de-vstep', 'bấm link cũ trong app → URL mới');
   await p.goBack(); await p.waitForTimeout(250);
-  check(await p.evaluate(() => App.loc.hash) === '#/luyen-tap/kho-de-vstep' && /Kho đề VSTEP/.test(await p.title()), 'quay lại về Luyện tập');
+  check(await p.evaluate(() => App.loc.hash) === '#/luyen-tap/kho-de-vstep' && /Luyện tập VSTEP/.test(await p.title()), 'quay lại về Luyện tập');
   await p.goForward(); await p.waitForTimeout(250);
   check(await p.evaluate(() => App.loc.hash) === '#/thi-thu/kho-de-vstep', 'tiến tới Thi thử');
   /* Bấm menu: aria-current đúng mục */

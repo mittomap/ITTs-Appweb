@@ -19,7 +19,7 @@ Anh chốt: nội dung khóa học trên app lấy từ OLMS, nơi học thuật
 | APTIS B2 | 24/24 buổi (đủ file nghe từ sáng 24/12) | |
 | APTIS B1 Fast Track | chưa có trên OLMS | toàn bộ |
 
-Ngoài buổi học: đề Đọc, Nghe của OLMS thành **bài về nhà** (phần `homework` cuối buổi: 23 buổi B1, 32 buổi B2; buổi kiểm tra không có) và **32 đề luyện** `src/js/data/practice-olms.js`. Tên buổi, trọng tâm, bảng Tự đánh giá của B1 ở `scripts/olms/ten-buoi.json`; các khóa khác giữ của app.
+Ngoài buổi học: đề Đọc, Nghe của OLMS thành **bài về nhà** (phần `homework` cuối buổi: 23 buổi B1, 32 buổi B2; buổi kiểm tra không có). Đề Luyện tập, Thi thử VSTEP, APTIS: mục "Luyện tập và Thi thử" bên dưới. Tên buổi, trọng tâm, bảng Tự đánh giá của B1 ở `scripts/olms/ten-buoi.json`; các khóa khác giữ của app.
 
 **Tự cập nhật (công cụ, không cần Claude):** GitHub Actions › [Cập nhật nội dung từ OLMS](https://github.com/mittomap/itts-appweb/actions/workflows/olms.yml) (`.github/workflows/olms.yml` → `scripts/olms/chay.sh`) chạy 4:17 mỗi sáng; muốn chạy ngay thì mở trang đó, bấm **Run workflow**. Ba cách chạy: Cập nhật; Chỉ xem, không đưa lên; Tải lại từ đầu rồi cập nhật.
 - **Đã điền 24/12/2026, máy tự chạy được.** Đổi tài khoản thì điền lại ở [Settings › Secrets › Actions](https://github.com/mittomap/itts-appweb/settings/secrets/actions): `OLMS_USER`, `OLMS_PASS` (nên là tài khoản học viên thường, đã mở đủ các khóa cần lấy và kho đề VSTEP; không dùng tài khoản quản trị). Đổi mật khẩu OLMS thì đổi ở đây.
@@ -241,27 +241,20 @@ Người dùng chốt 28/12/2026: ô Bình thường của cả 3 chặng hiện
 
 ## Luyện tập và Thi thử
 
-Mỗi đề có trường `course`; trang soạn nhóm theo khóa, app nhóm theo đầu ra của khóa (`A.testGroups`). Câu trong đề thi thử không được trùng đề luyện. Đề mới (Core, Đọc, Nghe, Viết, Nói) ở `src/js/data/practice-aptis.js` và `mock-aptis.js`, cùng nguồn tự soạn và quy tắc như bài học.
+Từ 28/12/2026 toàn bộ đề VSTEP, APTIS lấy từ OLMS, đề demo cũ đã xóa (anh yêu cầu). TOEIC giữ đề cũ, nhãn Demo, tạm khóa.
 
-| Khóa | Luyện tập | Thi thử |
+| | OLMS | App |
 |---|---|---|
-| VSTEP A2 | 7 đề mới (Đọc 2, Nghe 2, Viết 2, Nói 1) | đề 5 |
-| VSTEP B1, B2 (từ OLMS) | thêm 32 đề Đọc, Nghe (`practice-olms.js`) | |
-| VSTEP B1 | 15 đề có sẵn | đề 1 |
-| VSTEP B2 | 6 đề có sẵn | đề 2 |
-| VSTEP Luyện đề | 8 đề có sẵn (B2–C1) | đề 3, 4 |
-| APTIS A2 | 10 đề mới | đề 6 |
-| APTIS B1 (và B1 Fast Track) | 11 đề mới | đề 7, đề 9 (`mock-aptis-2.js`, đủ dạng câu như đề thật) |
-| APTIS B2 | 11 đề mới | đề 8 |
+| Thi thử VSTEP, APTIS | `vstep_periodic_tests`, `aptis_periodic_tests` (50 đề mỗi kỳ thi, đủ 4 kỹ năng) | `src/js/data/mock-olms-vstep.js`, `mock-olms-aptis.js` |
+| Luyện tập | cùng bộ câu với `vstep_tests`, `aptis_tests` (mỗi đề một kỹ năng) | tách từ đề thi thử lúc app chạy: `src/js/de-luyen.js`, docs/02 mục 3 |
 
-**Đề luyện Tổng hợp (22/12/2026, `practice-mix.js`):** VSTEP A2 1 đề, B1 2, B2 2; APTIS A2, B1, B2 mỗi khóa 1; TOEIC 450, 550, 650, 750 mỗi mức 1 (At the office, Orders and deliveries, Hiring and training, Contracts and suppliers) (cộng thêm vào bảng trên). Chủ đề: Daily life, Travel, Work and study, Technology, Environment, Free time, Clubs and communities, Changes at work. Tự soạn, không lấy câu từ đề thi thử. Đã qua một lượt duyệt đáp án độc lập (AI đóng vai giáo viên); giáo viên trung tâm nên đọc lại trước khi giới thiệu rộng. Chỗ cố ý khác đề thật đều ghi trong lời dặn của phần: nghe điền từ ở VSTEP, hội thoại ngắn hơn, email viết ngắn hơn.
+**Vì sao tách từ Thi thử:** 200 đề một kỹ năng trên OLMS chính là bốn phần của 50 đề thi thử, lấy cả hai là trùng hết câu. Chuyên gia ra đề đề xuất để dành 10 đề không đụng tới ở Luyện tập, để điểm thi thử còn đúng sức.
 
-**Đã rà soát đề có sẵn (29 đề luyện tập, đề thi thử 1–5):** không có câu sai đáp án. Đã sửa: đáp án đề luyện tập dồn vào B (50/88 câu) nay chia đều A–D; 2 câu mơ hồ (listening-4 câu 4, reading-6 câu 2); bài mẫu writing-3 thiếu từ; dạng câu của câu 6 reading-4, 5, 7, 8; đề 3 câu Nghe 1 có phương án gây nhiễu cũng đúng; đề 5 thêm các cách viết đáp án được chấp nhận ở phần điền (level two, on Sunday, Mr. Hung, 2.5 million…), bỏ "a apron", sửa lời giải "where"; đề 1 tiêu chí Viết bài 2 khớp thứ tự với dàn ý mẫu. Đề thi thử VSTEP vốn được app đảo phương án khi hiện nên không cần chia lại đáp án.
+**Tự lấy mỗi sáng:** `scripts/olms/chay.sh` gọi `tai-de.sh` (tải, chỉ đọc) rồi `de.js` (kiểm và ghi hai file trên). Đề sai cấu trúc (thiếu đáp án, thiếu file nghe, sai số câu, lời giải nói khác đáp án) thì giữ nguyên bản cũ và ghi vào nhật ký, bài học vẫn cập nhật như thường. Thấy ít đề hơn lần trước cũng dừng; OLMS bỏ đề thật thì chạy với `BOT_DE=1`.
 
-### Giáo viên cần soát (Luyện tập, Thi thử)
-- Bài mẫu Viết của writing-2, 4, 5, 6, 7, 8 là dàn ý tiếng Việt, chưa phải bài viết hoàn chỉnh. Nên bổ sung bài mẫu đầy đủ (250 từ cho bài luận, 120 từ cho email).
-- Đề 1 (Đọc bài 3 câu 8) hỏi "it" chỉ cái gì nhưng "it" là chủ ngữ giả; nên đổi câu hỏi.
-- Đề luyện tập APTIS: thang 0–5, mốc Core 40/50 và các mô tả bậc là quy ước của trung tâm. Một số câu nâng cao có ghi "câu nâng cao" trong lời giải (B1 Core câu "will have left", B2 Core "needn't have / It's high time").
-- APTIS A2: Viết Part 3 yêu cầu 20–30 từ/câu, email trang trọng 80–100 từ (thấp hơn đề thật cho vừa sức A2). Listening Part 2 dùng "he/she" cho người nói, giọng đọc máy chỉ có một giọng.
-- Đề thi thử APTIS: Reading Part 3 mỗi câu chỉ hiện 3 trong 4 tên người (app hiện tối đa 3 phương án ở đề dạng nhiều phần); Reading Part 2 làm dạng chọn câu tiếp theo, không kéo thả 6 câu.
-- Một số dữ kiện thực tế cần đối chiếu: đường sắt Bắc Nam (APTIS B1 Reading P4), thời tiết Hà Nội tháng 3 (VSTEP A2 viết), Ngũ Hành Sơn (APTIS A2 nói).
+**File nghe, ảnh của đề đang phát thẳng từ OLMS**, không nằm trong repo (anh chọn 28/12/2026, tạm thời). Địa chỉ gốc nằm một chỗ: `UI_TEXT.deGoc`, sửa được trong admin. OLMS nghẽn hay đổi tên file thì đề mất tiếng.
+
+### OLMS còn thiếu
+- APTIS Đọc Part 4 (ghép tiêu đề): cả 50 đề (`APTIS - READING - 01` đến `50`) có danh sách tiêu đề nhưng không có bài đọc. App tạm ẩn phần này, bài Đọc còn 22 trên 29 câu, 25 phút. OLMS nhập bài đọc thì sáng hôm sau tự hiện lại.
+- APTIS chưa có Core (ngữ pháp, từ vựng).
+- VSTEP chưa có đề riêng cho bậc A2.

@@ -80,7 +80,7 @@ const Q = require('../src/js/qt.js');
   const practice = async (w, h) => {
     const [p, errs, c] = await open(w, h), N = w + 'px luyện tập: ';
     try {
-      await p.goto(BASE + 'index.html#/luyen-tap'); await p.waitForFunction(() => window.App && App.PRACTICE);
+      await p.goto(BASE + 'index.html#/luyen-tap'); await p.waitForFunction(() => window.App && App.PRACTICE && App.goiCo(['de']));
       await p.evaluate(() => { App.PRACTICE.push({ id: 'thu-pt', course: 'vstep-b1', skill: 'reading', title: 'Đề thử', mins: 10, level: 'B1', desc: '', passage: { title: 'Bài thử', text: ['One.', 'Two.'], vocab: [] }, qs: [
         { kind: 'lm', p: 'Ghép', list: ['a', 'b', 'c', 'd'], items: [['one', 0], ['two', 1], ['three', 2]], ex: 'x' }, { p: 'Chọn', opts: ['a', 'b', 'c', 'd'], a: 0, ex: 'y' }] }); location.hash = App.url.exam('thu-pt', true); });
       if (await p.locator('.rl-tabs [data-rltab=q]').isVisible()) await p.click('.rl-tabs [data-rltab=q]'); /* điện thoại mở ở thẻ Bài đọc */
@@ -100,10 +100,12 @@ const Q = require('../src/js/qt.js');
   };
 
   /* ---------- Thi thử ---------- */
-  const MID = 'mock-aptis-b1-2';
+  const MID = 'mock-aptis-b1-2', THEM = require('fs').readFileSync(__dirname + '/fixtures/de-thu-aptis.js', 'utf8'); /* đề thử đủ mọi dạng, có Core: chỉ dùng cho bài kiểm, không có trong app */
+  const them = (p) => p.route(/\/dist\/de-\d+\.js/, async (r) => { const x = await r.fetch(); await r.fulfill({ response: x, body: (await x.text()).replace(/\w+\.goiXong\("de"\)/, (m) => '(()=>{' + THEM + '})(),' + m) }); });
   const mock = async (w, h) => {
     const [p, errs, c] = await open(w, h), N = w + 'px thi thử: ';
     try {
+      await them(p);
       await p.goto(BASE + 'index.html#/thi-thu'); await p.waitForFunction(() => window.App && App.MOCKS && App.store);
       await p.evaluate(() => { App.store.get().account.items.push({ name: 'Khóa APTIS B1', cid: 'aptis-b1', kind: 'Khóa học', at: Date.now(), months: 6, price: 490000 }); App.store.save(); });
       const openM = async () => { await p.evaluate(() => { location.hash = '#/ho-so'; }); await p.waitForTimeout(150); await p.evaluate((m) => { location.hash = '#/thi-thu/' + m; }, MID); await p.waitForSelector('.lesson.mock'); await p.waitForTimeout(100); };
@@ -133,7 +135,7 @@ const Q = require('../src/js/qt.js');
   const studio = async () => {
     const [p, errs, c] = await open(1440, 900), N = 'trình soạn: ';
     try {
-      await p.goto(BASE + 'admin.html#/soan/thi-thu'); await p.waitForFunction(() => window.App && App.MOCKS);
+      await p.goto(BASE + 'admin.html#/soan/thi-thu'); await p.waitForFunction(() => window.App && App.MOCKS); await p.evaluate(THEM);
       const mi = await p.evaluate((m) => App.MOCKS.findIndex((x) => x.id === m), MID);
       await p.evaluate((h) => { location.hash = h; }, '#/soan/thi-thu/' + mi + '/1/1/0'); await p.waitForSelector('#st-kind'); ok(await p.inputValue('#st-kind') === 'seq', N + 'mở câu sắp xếp trong đề thi thử'); ok(await p.locator('.st-fit').count() === 0, N + 'dạng có trong đề APTIS thật: không nhắc'); await shot(p, 'admin-thi-thu');
       const n0 = await p.locator('.st-strip').nth(1).locator('a.st-tile').count(), S = p.locator('.st-strip').nth(1); await S.locator('[data-menu]').click(); await S.locator('[data-tpl="tn"]').click(); await p.waitForTimeout(200);

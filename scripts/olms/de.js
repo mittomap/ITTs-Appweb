@@ -44,6 +44,8 @@ function khop(opts, a, ex, o) {
 const doan = (s) => T(s).split(/\n\s*\n|\n(?=\[\d+\]\s)/).map((x) => x.replace(/^\[\d+\]\s*/, '').trim()).filter(Boolean);
 const phan = (t, k, i, o) => { const p = (t[k] || [])[i]; if (!p) { L(o, 'thiếu phần ' + (i + 1)); return { content: [] }; } return p; };
 
+const Y_CHINH = /mainly (about|discuss)|main (idea|point|topic|purpose|aim)|best title|passage as a whole|whole passage|purpose of the passage|summar/i;
+
 /* ---------- VSTEP ---------- */
 function vstep(no, B) {
   const so = String(no).padStart(2, '0'), o = 'VSTEP ' + so, T0 = { id: 'mock-olms-v' + so, course: 'vstep-b1', exam: 'VSTEP', src: 'olms', fixed: 1, no, title: 'Đề thi thử VSTEP ' + so, theme: '' };
@@ -53,7 +55,7 @@ function vstep(no, B) {
   P.forEach((x, i) => { if (x.length !== 3) L(o + ' Nghe P' + (i + 2), `có ${x.length} đoạn, đúng phải là 3`); });
   T0.L = { p1: P1.map((q, i) => { const od = `${o} Nghe P1 câu ${i + 1}`, x = chon(q, od, 4), s = T(q.transcript) || (/“([^”]+)”/.exec(T(q.answerLocation)) || [])[0] || ''; return [tep(q.audio, od), bo(q.question), x.opts, x.a, x.ex, T(q.transcript) || '', T(q.transcript) ? '' : s]; }), p2: P[0], p3: P[1] };
   T0.R = [0, 1, 2, 3].map((i) => { const od = `${o} Đọc bài ${i + 1}`, b = phan(B.reading, 'reading', i, od).content[0] || {}, text = doan(b.passageContent), van = text.join('\n'); if (text.length < 3) L(od, `chỉ có ${text.length} đoạn`);
-    const qs = (b.questions || []).map((q, j) => { const x = chonDoc(q, `${od} câu ${j + 1}`, 4), h = T(q.highlightText), d = +q.highlightParagraph || 0; if (d > text.length) L(`${od} câu ${j + 1}`, `chỉ tới đoạn ${d} nhưng bài có ${text.length} đoạn`); return [bo(q.question), x.opts, x.a, x.ex, d, h.length > 3 && van.includes(h) ? h : '']; }); nCau(od, qs.length, 10); return { title: T(b.passageTitle), text, qs }; });
+    const qs = (b.questions || []).map((q, j) => { const x = chonDoc(q, `${od} câu ${j + 1}`, 4), h = T(q.highlightText), d = +q.highlightParagraph || 0; if (d > text.length) L(`${od} câu ${j + 1}`, `chỉ tới đoạn ${d} nhưng bài có ${text.length} đoạn`); return [bo(q.question), x.opts, x.a, x.ex, Y_CHINH.test(q.question) ? 0 /* hỏi cả bài: không chỉ vào một đoạn */ : d || '', h.length > 3 && van.includes(h) ? h : '']; }); nCau(od, qs.length, 10); return { title: T(b.passageTitle), text, qs }; });
   /* Đáp án sai trong kho đề OLMS (chuyên gia VSTEP soát 22/12/2026): bài nói rõ "it would be wrong to exaggerate". OLMS sửa rồi thì điều kiện này tự hết khớp */
   { const q = no === 8 && T0.R[1].qs[9]; if (q && q[2] === 1 && /Balanced/.test(q[1][0])) { q[2] = 0; q[3] = q[3].replace(/\bB\b(?=[^B]*$)/, 'A'); } }
   T0.W = [0, 1].map((i) => { const od = `${o} Viết ${i + 1}`, q = (phan(B.writing, 'writing', i, od).content[0] || { questions: [] }).questions[0] || {}, min = i ? 250 : 120, s = T(q.sampleAnswer); if (!T(q.prompt)) L(od, 'đề trống'); if (s.split(/\s+/).length < min * 0.9) N('bài mẫu Viết ngắn hơn đề yêu cầu', od);

@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 28/12/2026
 
+- **Kho đề đổi tên thành Luyện tập, đề demo VSTEP, APTIS thay bằng đề OLMS** (anh yêu cầu). Luyện tập có Theo dạng và Đề mini, tách từ 50 đề thi thử mỗi kỳ thi, chừa 10 đề cho Thi thử. TOEIC giữ nhãn Demo, tạm khóa. File nghe, ảnh phát từ OLMS, sẽ chuyển lên Vercel (docs/04 dòng 14b). Còn thiếu APTIS Đọc Part 4, Core. docs/02 mục 3, 5; docs/06 mục Luyện tập và Thi thử.
 - **Sửa app chỉ đẩy lên repo này, không tự lên Vercel** (anh: "khi nào anh nói đồng bộ hoặc deploy thì mới cần lên vercel"). CLAUDE.md mục Đẩy code, docs/luong/next-postgres.md mục Repo bản chép.
 - **Sơ đồ database có chú thích từng trường** (anh: "chú thích từng trường trong ảnh, liệt kê khóa chính và khóa ngoại và các trường tại sao sử dụng"): đủ 27 bảng, 191 cột, kèm nhãn chỗ nối ngầm, trùng, không dùng, nên xem lại và 8 điểm nên bàn. Chưa đổi cấu trúc. `docs/so-do-database/vi-sao.mjs`, `chu-thich.html`, lệnh `npm run so-do-anh`.
 - **Gộp `mentor_desk` vào `mentor_rooms`, `mentor_credits` vào `mentor_sessions`** (anh yêu cầu). Còn 26 bảng. App, Cổng Mentor, trang quản trị không đổi. Chưa lên Vercel. docs/luong/next-postgres.md mục Gộp bảng Mentor.
@@ -16,7 +17,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 - **Khóa chính của `app_accounts`, `app_profiles`, `app_account_grants` là `id`**, không dùng số điện thoại (anh). docs/luong/next-postgres.md mục Tài khoản và hồ sơ.
 - **Bảng `app_profiles` giữ thông tin cá nhân học viên**, quan hệ 1 - 1 với `app_accounts` (anh: "thêm 1 bảng profile giữ thông tin cá nhân học viên chứ không bỏ vào data"). Bản Next.js. docs/luong/next-postgres.md mục Tài khoản và hồ sơ.
 - **Thi thử chia ba tab** theo kỳ thi, cùng hàng tab với Luyện tập (anh: "nguyên tắc đồng bộ"). docs/02 mục 5.
-- **Menu trái có nhánh Kho đề** mở, gập được, bên trong là từng kỳ thi, thay cho mục Luyện tập (máy tính, học viên có từ hai kỳ thi). docs/02 mục 3.
+- **Menu trái có nhánh Kho đề** (chiều cùng ngày đổi tên thành Luyện tập) mở, gập được, bên trong là từng kỳ thi, thay cho mục Luyện tập (máy tính, học viên có từ hai kỳ thi). docs/02 mục 3.
 - **Thẻ đề không còn gãy chữ** khi có đủ nhãn Demo và Cao nhất. docs/10 mục 62.
 - **Hàng tab đứng yên khi trượt** ở cả Luyện tập và Thi thử (`.pr-khod`). docs/02 mục 3, docs/10 mục 42, bài kiểm `scripts/kho-de-test.js`.
 

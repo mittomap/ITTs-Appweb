@@ -53,7 +53,7 @@ const dup = MF.filter((f) => /\?v=\d{6}|dist\/hv-/.test(fs.readFileSync(path.joi
       await p.click('.side .nav-kho[href$="kho-de-vstep"]'); await dang('/luyen-tap/kho-de-vstep/', 'bấm menu'); await p.click('.side .nav-kho[href$="kho-de-vstep"]'); await p.waitForTimeout(100);
       ok(await p.evaluate(() => history.length) === n0 + 1, ten + ' bấm lại mục đang mở không thêm lịch sử');
       await p.click('.side a[href="#/thi-thu"]'); await dang('/thi-thu/kho-de-vstep/', 'bấm mục khác'); await p.goBack(); await dang('/luyen-tap/kho-de-vstep/', 'Back');
-      ok(/Kho đề VSTEP/.test(await p.title()), ten + ' Back đổi cả nội dung'); await p.goForward(); await dang('/thi-thu/kho-de-vstep/', 'tiến');
+      ok(/Luyện tập VSTEP/.test(await p.title()), ten + ' Back đổi cả nội dung'); await p.goForward(); await dang('/thi-thu/kho-de-vstep/', 'tiến');
       await p.goBack(); await p.goBack(); await dang('/', 'Back về Trang chủ'); ok(await p.evaluate(() => window.__song === 1), ten + ' đi lại không tải lại trang');
       /* Địa chỉ người dùng thấy: rê chuột, chuột phải, tab mới */
       const link = p.locator('.side a[href="#/thi-thu"], .side a[href$="/thi-thu/"]').first(); await p.mouse.move(900, 600); await link.hover();

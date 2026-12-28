@@ -77,7 +77,7 @@ export function TheDe({
 /* Dòng đầu trang khi kỳ thi đang tạm khóa đề (RULES.deTam) */
 export function TamKhoa({ ky }: { ky: string }) {
   return (
-    <p className="muted g-try" role="status">
+    <p className="muted g-try" role="status" data-tam={ky}>
       <Icon ve="lock" s={15} />
       <span>{A.uiTx('deTamS', { ky })}</span>
     </p>

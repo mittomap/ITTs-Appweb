@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 81a1f7cf8e587299 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 8d1b5f582f5c8e20 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3612,7 +3612,7 @@
     );
   }
   function TamKhoa({ ky }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("p", { className: "muted g-try", role: "status", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("p", { className: "muted g-try", role: "status", "data-tam": ky, children: [
       /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_chung21.Icon, { ve: "lock", s: 15 }),
       /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { children: import_app18.A.uiTx("deTamS", { ky }) })
     ] });
