@@ -4490,6 +4490,11 @@ th .r-sai,th .r-dung{color:inherit;font-weight:inherit}
   .shell:has(.b-top) .content{max-width:1200px;padding-inline:32px}.topbar.b-top{padding-inline:32px}.topbar.g-top{--gxPad:52px}
   .tutor-fab{right:0}.tutor-fab .tutor-cam,.tutor-fab.in-lesson .tutor-cam{width:44px;height:44px;border-radius:22px 0 0 22px}.tutor-fab .tutor-cam svg,.tutor-fab.in-lesson .tutor-cam svg{width:36px;height:36px}.tutor-bubble{margin-right:10px}
 }
+/* Máy tính bảng: chỗ quý hơn, lề 40px, bé 36px; vùng chạm vẫn 44px */
+@media (min-width:760px) and (max-width:1023px){
+  .content,.topbar{padding-inline:40px}.topbar.g-top{--gxPad:40px}.shell:has(.b-top) .content,.topbar.b-top{padding-inline:32px}
+  .tutor-fab .tutor-cam,.tutor-fab.in-lesson .tutor-cam{position:relative;width:36px;height:40px}.tutor-fab .tutor-cam::before{content:"";position:absolute;inset:-4px 0 -4px -8px}.tutor-fab .tutor-cam svg,.tutor-fab.in-lesson .tutor-cam svg{width:30px;height:30px}
+}
 @media (max-width:759px){
   .tutor-fab{right:0;bottom:76px}.tutor-fab .tutor-cam{width:44px;height:44px;border-radius:22px 0 0 22px;opacity:.94}.tutor-fab .tutor-cam svg{width:36px;height:36px}
 }
