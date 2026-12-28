@@ -1611,15 +1611,21 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
 
 Anh dặn 28/12/2026: từ giờ học, tốc độ, ngày thi khách chọn, phải nói nên chọn gì; không theo được thì với lựa chọn hiện tại khả năng cao sẽ ra sao. Khối đứng đầu kết quả tư vấn ở app, màn khách và web, dùng chung một hàm nên ba nơi nói giống nhau.
 
-- **Khối gồm:** kết quả của lựa chọn đang có (phần trăm chương trình học được, số tuần dư để ôn), nhiều nhất 3 cách đổi, mỗi cách ghi kết quả và số tiền chênh, bấm là đổi, có Hoàn tác. Cuối khối là nhiều nhất một gợi ý người kèm.
+- **Khối gồm:** kết quả của lựa chọn đang có (phần trăm chương trình học được, thời gian dư để ôn), nhiều nhất 3 cách đổi, mỗi cách ghi kết quả và **số tháng tối thiểu nên đăng ký** (không ghi tiền chênh), bấm là đổi, có Hoàn tác. Cuối khối là nhiều nhất một gợi ý người kèm.
 - **Thứ tự cách đổi:** không tốn tiền trước (đổi tốc độ, học thêm giờ), rồi dời ngày thi, rồi cách khá nặng.
 - **Chưa kịp ngày thi:** gói chỉ dài tới ngày thi. Mua dài hơn không giúp kịp, trừ khi khách dời ngày thi.
 - **Gói ngắn hơn lộ trình:** nói hết gói học được bao nhiêu phần trăm, mời chọn gói đủ. **Gói dài hơn mức cần:** nói dư bao lâu, mời gói vừa đủ.
-- **Mentor không thay được giờ học.** Sát ngày thi thì gợi ý 3 buổi, lộ trình dài thì gợi ý 4 buổi, thiếu giờ học nhiều thì không mời Mentor mà gợi ý buổi 1-1 đầu tiên để chọn phần cần ôn trước.
+- **Mentor không thay được giờ học.** Sát ngày thi thì gợi ý 3 buổi, lộ trình từ 3 tháng thì gợi ý 4 buổi, thiếu giờ học nhiều thì không mời Mentor mà gợi ý buổi 1-1 đầu tiên để chọn phần cần ôn trước.
 - **Đang chọn App kèm Mentor dài hơn mức cần:** nếu gói app đủ dùng cộng vài buổi Mentor rẻ hơn thì nói ra.
 - Chữ sửa ở admin › Trang chọn lộ trình (`GOAL.text.kn...`), ngưỡng: `advLongWeeks` (26 tuần là khá dài), `advMaxH`, `advReview`.
 - Kiểm: `node scripts/goi-y-goi-test.js` quét hơn 15.000 tổ hợp, có so app với web.
 - Khung chọn khóa của tài khoản demo: chọn Học viên chưa mua khóa nào thì Mentor, module khóa lại, vì không bán riêng Mentor.
+- **Anh góp ý tối 28/12/2026 (ảnh chụp màn tư vấn), áp cho app, màn khách, web:**
+  - **Dấu ★ mốc giảm sâu** dưới mọi thanh chọn số tháng, số buổi: `GOAL.mStars` (tháng, dùng cả cho App kèm Mentor), `MENTOR_UNITS.*.stars`. Chú thích: chữ `moStar`. Hàm `A.starList`, `A.vachMoc`.
+  - **Bên phải mỗi cách** (`o.dk`, chữ `knDk...`): "tối thiểu 4 tháng"; đang còn hạn thì "gia hạn tối thiểu 2 tháng" hoặc "không cần gia hạn".
+  - **Tốc độ chọn sẵn là thẻ App gợi ý:** `pace: 'auto'` trong `A.goalCalc`, đọc `adv.tu`. Học viên tự bấm thì giữ, tới khi đổi kỳ thi, mức cần đạt hoặc trình độ (`paceSig`). Đang học dở bản nào thì chọn bản đó. Lớp Cấp tốc, Mentor, 1-1 không bao giờ tự chọn. Tốc độ nào cũng trễ mà bản Bình thường chưa mở bài thì chọn bản đã mở.
+  - **Thời gian ghi theo tháng**, làm tròn nửa tháng, dưới 4 tuần mới ghi tuần: `A.lauTx`, `A.lauNgay`, cả lộ trình thì `A.lauR(R)`. Phép tính bên trong vẫn theo ngày, tuần. Chữ dùng `{tuan}` tự có đơn vị, `A.dien` bỏ chữ "tuần" thừa của bản nháp cũ.
+  - **Theo từng người:** đơn đang chờ thì nút chính là Xem đơn đang chờ (`A.ordFor`); đang có Mentor thì không mời mua Mentor nữa; còn hạn thì nói gia hạn; còn Mentor mà hết gói app thì nói cần gói app. Kiểm: `scripts/tu-van-loai-test.js` (`BANG=1` in bảng app khuyên gì).
 - Trạng thái lời khuyên `better`: gói đang chọn đủ dùng nhưng gói dài hơn lại rẻ hơn (vd 5 và 6 tháng) thì nói rõ, cho bấm đổi.
 
 ## Cách bán 23/12/2026 (anh chốt)

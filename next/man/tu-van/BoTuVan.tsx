@@ -311,7 +311,7 @@ function SoThang({ M, R, lam }: { M: MayTuVan; R: KetQua; lam: Lam }) {
         <p className="gl-note">{(X().doneT || 'Bạn đã học hết các bài của chặng này') + ', không cần mua thêm.'}</p>
       ) : !R.plans.length ? (
         <p className="gl-note">
-          {`Bạn đã có đủ phần lộ trình ${dangCo} nên không cần mua thêm. Nếu muốn học xong sớm hơn, bạn chọn thêm cách ở phía trên.`}
+          {`Bạn đã có đủ phần lộ trình ${dangCo} nên không cần mua thêm. Nếu muốn học xong sớm hơn, bạn chọn thêm cách ở phần gợi ý.`}
         </p>
       ) : (
         <>
@@ -539,11 +539,17 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
       {LT(k)}
     </button>
   );
-  const nutMua = (cls: string) => (
-    <button type="button" className={'btn ' + cls} data-gbuy="" onClick={() => M.mua()}>
-      {muaL}
-    </button>
-  );
+  const don = A.ordFor ? A.ordFor(R.exam) : null; /* đơn của kỳ thi này đang chờ xác nhận: nút chính mở đơn, không tạo đơn thứ hai */
+  const nutMua = (cls: string) =>
+    don ? (
+      <button type="button" className={'btn ' + cls} data-ordwait={don.oid}>
+        {A.uiTx('ordSee')}
+      </button>
+    ) : (
+      <button type="button" className={'btn ' + cls} data-gbuy="" onClick={() => M.mua()}>
+        {muaL}
+      </button>
+    );
   return (
     <>
       {/* đã báo chuyển khoản, đang chờ trung tâm xác nhận: nhắc trước, kẻo mua thêm lần nữa */}
@@ -673,7 +679,8 @@ export function BoTuVan({ M, nhan }: { M: MayTuVan; nhan?: () => void }) {
     xong = !B.cho,
     L = xong ? A.goalLeft(R) : null,
     /* người đã mua: dải nổi trên điện thoại nói đủ hay thiếu ngày, không chỉ ghi giá */
-    conLai = !L || L.st === 'khac' || L.tre ? '' : L.st === 'du' ? A.goalLeftTx('miniDu') : L.st === 'thieu' ? A.goalLeftTx('mini', { thieu: L.thieuNgay, thieuT: A.lauNgay(L.thieuNgay) }) : '';
+    choDon = xong && A.ordFor ? A.ordFor(R.exam) : null,
+    conLai = choDon ? A.uiTx('ordWaitTitle').toLowerCase() : !L || L.st === 'khac' ? '' : L.tre ? (L.conNgay ? A.goalLeftTx('miniTre', { con: L.conNgay }) : '') : L.st === 'du' ? A.goalLeftTx('miniDu') : L.st === 'thieu' ? A.goalLeftTx('mini', { thieu: L.thieuNgay, thieuT: A.lauNgay(L.thieuNgay) }) : '';
   return (
     <>
       <div className="gl-wrap">

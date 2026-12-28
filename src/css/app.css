@@ -5164,7 +5164,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .sh-mt0{padding:16px;border-radius:14px;background:var(--soft2)}.sh-mt0 p{margin:0 0 8px;line-height:1.5}.sh-mt0 .btn{margin-top:4px}
 .gx-kem{display:flex;margin:8px 0 14px}.gx-kem button{flex:1}
 /* Lời khuyên chọn gói (A.goalAdvise, 28/12/2026): với lựa chọn đang có thì ra sao, nên đổi gì. Web dùng cùng lớp */
-.gl-kn{padding:16px;border-radius:16px;background:var(--soft2)}.gl-kn.grn{background:var(--grnT)}.gl-kn.amb,.gl-kn.red{background:var(--ambT)}
+.od-w+.gl-kn{margin-top:12px}.gl-kn{padding:16px;border-radius:16px;background:var(--soft2)}.gl-kn.grn{background:var(--grnT)}.gl-kn.amb,.gl-kn.red{background:var(--ambT)}
 .gl-kn-h{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-size:13.5px;font-weight:600;color:var(--mute)}.gl-kn-h::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--faint)}.gl-kn.grn .gl-kn-h::before{background:var(--grn)}
 .gl-kn .gl-verdict h2{flex:1;font-size:clamp(20px,1.9vw,25px)}.gl-kn-s{margin:8px 0 0;font-size:15px;line-height:1.5}
 .gl-kn-u{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:14px}.gl-kn-u .b-link{border:0;background:none;padding:6px 2px;font:inherit;font-weight:600;color:var(--ac);text-decoration:underline;cursor:pointer}

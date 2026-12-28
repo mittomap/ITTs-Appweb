@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu b4f3837ea104fc09 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 712e022f5891c4db */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -2291,7 +2291,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("small", { children: `${R.courses[0].sessions} buổi trực tuyến có giáo viên, ${R.perWeek} buổi mỗi tuần, tự học thêm ${R.cls.selfMin} phút mỗi ngày` })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "sh-price", children: R.cls.fee ? A.money(R.cls.fee) : "Được tư vấn" })
-      ] }) }) : R.done ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "gl-note", children: (X().doneT || "Bạn đã học hết các bài của chặng này") + ", không cần mua thêm." }) : !R.plans.length ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "gl-note", children: `Bạn đã có đủ phần lộ trình ${dangCo} nên không cần mua thêm. Nếu muốn học xong sớm hơn, bạn chọn thêm cách ở phía trên.` }) : /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
+      ] }) }) : R.done ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "gl-note", children: (X().doneT || "Bạn đã học hết các bài của chặng này") + ", không cần mua thêm." }) : !R.plans.length ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "gl-note", children: `Bạn đã có đủ phần lộ trình ${dangCo} nên không cần mua thêm. Nếu muốn học xong sớm hơn, bạn chọn thêm cách ở phần gợi ý.` }) : /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
         co.length ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "gl-note", style: { margin: "0 0 8px" }, children: `Đã có phần lộ trình ${dangCo} nên app không tính tiền phần này.` }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "sh-list", children: R.plans.map((p) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { className: "sh-opt" + (P.id === p.id ? " on" : ""), children: [
           /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("input", { type: "radio", name: "gl-plan", "data-gplan": p.id, checked: P.id === p.id, onChange: (e) => lam(e.currentTarget, () => M.goi(p.id)) }),
@@ -2436,7 +2436,8 @@
       ] });
     const g = G(), P = R.plan || {}, SAY = A.goalSay(R, g), HE = A.goalHead(R, g, A.goalSoon(R)), theToc = coTheTocDo(R), C = R.courses, sapMo = [...new Set(C.filter((c) => !c.content).map((c) => chang(R, c)))].join(", "), co = C.some((c) => c.owned), L3 = A.goalLeft(R), LT = A.goalLeftTx, cuaMinh = !!L3 && L3.st !== "khac", muaL = !L3 ? muaTx : L3.st === "khac" ? LT("buy", { kythi: R.exam }) : L3.st === "du" ? LT("extra") : LT("renew", { thang: P.months || L3.thang });
     const nutNhan = (cls, k) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", className: "btn " + cls, "data-gaccept": "", onClick: nhan, children: LT(k) });
-    const nutMua = (cls) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", className: "btn " + cls, "data-gbuy": "", onClick: () => M.mua(), children: muaL });
+    const don = A.ordFor ? A.ordFor(R.exam) : null;
+    const nutMua = (cls) => don ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", className: "btn " + cls, "data-ordwait": don.oid, children: A.uiTx("ordSee") }) : /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", className: "btn " + cls, "data-gbuy": "", onClick: () => M.mua(), children: muaL });
     return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Html, { h: A.ordSaid && A.ordSaid() && A.ordCard ? A.ordCard() : "" }),
       KN ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
@@ -2514,7 +2515,7 @@
       f();
       M.S.nhap = 1;
       veLai(nut);
-    }, xong = !B.cho, L3 = xong ? A.goalLeft(R) : null, conLai = !L3 || L3.st === "khac" || L3.tre ? "" : L3.st === "du" ? A.goalLeftTx("miniDu") : L3.st === "thieu" ? A.goalLeftTx("mini", { thieu: L3.thieuNgay, thieuT: A.lauNgay(L3.thieuNgay) }) : "";
+    }, xong = !B.cho, L3 = xong ? A.goalLeft(R) : null, choDon = xong && A.ordFor ? A.ordFor(R.exam) : null, conLai = choDon ? A.uiTx("ordWaitTitle").toLowerCase() : !L3 || L3.st === "khac" ? "" : L3.tre ? L3.conNgay ? A.goalLeftTx("miniTre", { con: L3.conNgay }) : "" : L3.st === "du" ? A.goalLeftTx("miniDu") : L3.st === "thieu" ? A.goalLeftTx("mini", { thieu: L3.thieuNgay, thieuT: A.lauNgay(L3.thieuNgay) }) : "";
     return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "gl-wrap", children: [
         /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("section", { className: "card gl-qs", "aria-label": "Câu hỏi", children: [

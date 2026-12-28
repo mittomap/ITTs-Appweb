@@ -6,7 +6,7 @@
      day: theo buổi, mỗi buổi là một ngày vào phòng, gọi video mấy lượt cũng được, dùng trong hạn MENTOR_ROOM.validMonths. month: ngày nào cũng gọi được, tính từ ngày mua. week: bảng giá mới không bán theo tuần nên tắt, gói đã mua vẫn dùng tới hết hạn.
      {n} số lượng, {hanMentor} hạn dùng buổi Mentor (tháng) */
   A.MENTOR_UNITS = {
-    day: { on: true, tam: false, table: [120000, 230000, 320000, 425000, 530000, 570000, 665000, 760000, 790000], stars: '3, 6, 9', price: 120000, step: 2, maxOff: 20, max: 9, name: 'Mentor {n} buổi', sub: 'Mỗi buổi là một ngày vào phòng, gọi video mấy lượt cũng được. Dùng trong {hanMentor} tháng.' },
+    day: { on: true, tam: false, table: [120000, 230000, 320000, 425000, 530000, 570000, 665000, 760000, 790000], stars: '3, 6, 9', price: 120000, step: 2, maxOff: 20, max: 9, name: 'Mentor {n} buổi', sub: 'Mỗi buổi là một ngày vào phòng, gọi video mấy lượt cũng được. Dùng trong {hanMentor} tháng, khi gói app còn hạn.' },
     week: { on: false, tam: false, price: 240000, step: 12, maxOff: 24, max: 3, name: 'Mentor {n} tuần', sub: 'Ngày nào cũng gọi video hỏi bài, chữa bài ngắn được. Tính từ ngày mua.' },
     month: { on: true, tam: false, table: [490000, 950000, 1260000, 1680000, 2100000, 2250000, 2625000, 3000000, 3150000, 3500000, 3850000, 3990000], stars: '3, 6, 9, 12', price: 490000, step: 3, maxOff: 33, max: 12, name: 'Mentor {n} tháng', sub: 'Ngày nào cũng gọi video hỏi bài, chữa bài ngắn được. Tính từ ngày mua.' }
   };
