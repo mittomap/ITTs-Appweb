@@ -162,7 +162,10 @@
     const st = A.stageOf('VSTEP'), S = A.goalState ? A.goalState.saved() : {}, now = S.exam === 'VSTEP' ? String(S.tested || S.now || '') : '', c = st && A.findCourse(A.myCourse()), lv = st || (/^(0|A1|A2)$/.test(now) ? (now === 'A2' ? 'B1' : 'A2') : '');
     const early = lv === 'B1' && (st ? A.courseDoneN(c) < A.courseTotalN(c) / 3 && (!now || /^(0|A)/.test(now)) : true), v35 = A.openQs(), top = { A2: 0, B1: 1, B2: 2 }[lv] ?? 3;
     const a2 = lv === 'A2' || early ? [].concat(...A.PRACTICE.filter((T) => A.examOf(T) === 'VSTEP' && !A.isV35(T) && A.courseOfT(T) === 'vstep-a2' && A.guestCan('p', T.id) && /^(reading|listening)$/.test(T.skill)).map((T) => (T.qs || []).map((q, i) => ({ T, q, i, t: A.qtype(T, q), k: T.id + ':' + i })))).filter((x) => !A.qIsT(x.q) && x.q.p && x.q.opts && (x.T.skill === 'reading' ? x.T.passage && Array.isArray(x.T.passage.text) : x.q.audio)) : [];
-    const hi = v35.filter((x) => A.diff(x.T.level).n <= Math.max(1, top)); /* chưa đủ câu A2 (tài khoản dùng thử) thì bù bằng câu dễ nhất đang mở */
+    /* Kho OLMS chưa có đề VSTEP A2: người mới lấy phần dễ nhất của đề, là Nghe Part 1 (thông báo ngắn) và bài đọc số 1. Có đề A2 (vstep-a2) thì câu đó được ưu tiên */
+    const de = v35.filter((x) => x.T._ol === 'VTb' || (x.T._ol === 'VDoc' && /-1$/.test(x.T.id)));
+    if (a2.length < 5 && de.length >= 5) a2.push(...de);
+    const hi = v35.filter((x) => A.diff(x.T.level).n <= Math.max(1, top)); /* chưa đủ câu dễ (tài khoản dùng thử) thì bù bằng câu dễ nhất đang mở */
     return a2.length >= 5 && lv === 'A2' ? { all: a2, easy: [] } : { all: hi.length ? hi : v35, easy: early || lv === 'A2' ? a2 : [] };
   }
   function pickDaily() {
