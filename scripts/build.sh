@@ -21,15 +21,16 @@ node scripts/kiem-the-script.js # gộp main làm rơi thẻ <script> thì thêm
 sed -i -E "s/\?v=[0-9]+/?v=$V/g" dev.html admin.html src/js/app.js
 sed -i -E "s#dist/app(-[0-9]+)?\.(js|css)#dist/app-$V.\2#g" admin.html
 grep -q 'dist/app-[0-9]*\.js[^"]*" onerror' admin.html || sed -i -E 's#(<script src="dist/app-[0-9]+\.js\?v=[0-9]+")>#\1 onerror="if(!/[?\&]r=/.test(location.search))location.replace(location.pathname+\x27?r=\x27+Date.now()+location.hash)">#' admin.html
-# Giữ lại các bản đóng gói trong 1 giờ gần nhất (ít nhất 12 bản): trang HTML cũ còn trong bộ nhớ đệm của trình duyệt
+# Giữ lại các bản đóng gói trong 1 giờ gần nhất (ít nhất 6 bản): trang HTML cũ còn trong bộ nhớ đệm của trình duyệt
 # (GitHub Pages cho đệm 10 phút; gói nào lỗi vì đã xóa thì trang tự tải lại) vẫn tìm thấy đúng file
 # nó trỏ tới, không bị trang trắng. Bản cũ hơn thì xóa, kể cả gói hv/hoc/sau/de/bai/css mồ côi không còn app-<V>.js đi kèm.
 # (17/12/2026: giữ 2 ngày làm dist/ phình 1841 file, 5,3 GB, gấp 5 lần giới hạn 1 GB của GitHub Pages.)
 # (22/12/2026: nhiều thread đẩy liên tục, 6 giờ đã là 1.085 file, 3,6 GB, nên hạ còn 1 giờ.)
+# (28/12/2026: ảnh, file nghe OLMS nằm trong assets/olms/ khoảng 0,5 GB, nên giữ ít nhất 6 bản thay vì 12.)
 rm -f dist/app.js dist/app.css
 KEEP_AFTER=$((V - 3600))
-KEEP_LAST=$(ls dist/app-*.js 2>/dev/null | sed -E 's#.*app-([0-9]+)\.js#\1#' | sort -n | tail -n 12 | tr '\n' ' ')
-for f in dist/app-*.js dist/app-*.css dist/hv-*.js dist/hoc-*.js dist/sau-*.js dist/de-*.js dist/react-*.js dist/man-*.js dist/admin-*.js dist/bai-*.js; do
+KEEP_LAST=$(ls dist/app-*.js 2>/dev/null | sed -E 's#.*app-([0-9]+)\.js#\1#' | sort -n | tail -n 6 | tr '\n' ' ')
+for f in dist/app-*.js dist/app-*.css dist/hv-*.js dist/hoc-*.js dist/sau-*.js dist/de-*.js dist/react-*.js dist/man-*.js dist/kho*-*.js dist/admin-*.js dist/bai-*.js; do
   [ -e "$f" ] || continue
   n=$(basename "$f"); n=${n%%.*}; n=${n##*-} # số phiên bản đứng cuối tên file
   case "$n" in *[!0-9]*|'') continue;; esac
@@ -47,7 +48,7 @@ $ESB dist/app.src.js --minify --target=es2019 --legal-comments=none --log-overri
 # Trang quản trị vẫn dùng dist/app-<V>.js (đủ nội dung).
 GOI_TMP=$(mktemp -d)
 NAMES=$(node scripts/chia-goi.js "$GOI_TMP")
-GOI=$(node -e 'const [v,...n]=process.argv.slice(1),o={};n.forEach((x)=>{const [k,f]=x.split("=");o[k]="dist/"+f+"-"+v+".js?v="+v});console.log(JSON.stringify(o))' $V hoc=hoc sau=sau de=de react=react man=man $NAMES)
+GOI=$(node -e 'const [v,...n]=process.argv.slice(1),o={};n.forEach((x)=>{const [k,f]=x.split("=");o[k]="dist/"+f+"-"+v+".js?v="+v});console.log(JSON.stringify(o))' $V hoc=hoc sau=sau khotu=khotu khochep=khochep de=de react=react man=man $NAMES)
 printf '%s' "$GOI" > dist/goi.json
 { printf 'window.ITTS_GOI = %s;\n' "$GOI"; cat "$GOI_TMP/hv.src.js"; } > "$GOI_TMP/hv2" && mv "$GOI_TMP/hv2" "$GOI_TMP/hv.src.js"
 for f in "$GOI_TMP"/*.src.js; do

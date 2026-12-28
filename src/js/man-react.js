@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 679c2aa01eb987f3 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 64b51c2c87afcebb */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -82,6 +82,7 @@
   // man/nen/chung.tsx
   var chung_exports = {};
   __export(chung_exports, {
+    AnhKho: () => AnhKho,
     Be: () => Be,
     CauBe: () => CauBe,
     CuoiBai: () => CuoiBai,
@@ -92,6 +93,7 @@
     LocDoKho: () => LocDoKho,
     LoiBe: () => LoiBe,
     MoDau: () => MoDau,
+    NhanKho: () => NhanKho,
     NhanKhoa: () => NhanKhoa,
     TenBe: () => TenBe,
     TocDoDoc: () => TocDoDoc,
@@ -393,6 +395,29 @@
       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: dem[k] })
     ] }, k)) }) : null;
   }
+  function AnhKho({ u, w, cls, alt = "" }) {
+    if (!u) return null;
+    if (!/[/.]/.test(u)) return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "anh-chu" + (cls ? " " + cls : ""), children: u });
+    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+      "img",
+      {
+        className: cls,
+        src: A.anhNho(u, w),
+        alt,
+        loading: "lazy",
+        decoding: "async",
+        onError: (e) => {
+          const o = e.currentTarget;
+          if (o.src !== u && !o.dataset.goc) {
+            o.dataset.goc = "1";
+            o.src = u;
+          } else o.style.visibility = "hidden";
+        }
+      },
+      u
+    );
+  }
+  var NhanKho = ({ k, x }) => A.nguonKho ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Html, { h: A.nguonKho(k, x) }) : null;
   var NhanKhoa = () => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "tag t-gray mod-lock", children: [
     /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { ve: "lock", s: 12 }),
     " Mua để mở"
@@ -1659,7 +1684,7 @@
     ] });
   }
   function ModuleThem() {
-    const L3 = Object.values(A.MODULES || {}).filter((M) => !A.modOwned(M.id)), ac = A.account(), ten = chu("mineMods", "Module luyện thêm"), gia2 = A.money(A.MODULE_PRICE || 0);
+    const L3 = A.modBan().filter((M) => !A.modOwned(M.id)), ac = A.account(), ten = chu("mineMods", "Module luyện thêm"), gia2 = A.money(A.MODULE_PRICE || 0);
     const phu = !ac.endWait && ac.left > 0 && ac.left <= 30 ? t3("mineModsHan", { gia: gia2, ngay: A.fmtDate(ac.end) }) : chu("mineModsSub", "Bạn thử được ngay tại đây. Mỗi module giá {gia}, dùng được khi bạn có khóa học còn hạn.").replace("{gia}", gia2);
     if (!L3.length) return null;
     if (!A.hien("moduleThu")) return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Html, { h: A.gModsRow(L3, ten) });
@@ -4493,7 +4518,7 @@
       }
     });
     const tuVan = A.goalState.on();
-    const XS = A.tuVan.kyThi(), ex = chonKy(XS), duong = A.pathOf(ex).map((id) => A.findCourse(id)).filter((c) => !!c && A.courseHasLessons(c)).map((c) => c), hop = K().changHop(ex), L1 = K().baiDau(hop.length ? hop : duong.map((c) => c.id)), TC = A.tryCount(ex), lo = ex.toLowerCase(), mix = A.PRACTICE.find((t7) => t7 && t7.skill === "mixed" && A.guestCan("p", t7.id) && A.testExam("p", t7.id) === ex), MD = Object.values(A.MODULES || {});
+    const XS = A.tuVan.kyThi(), ex = chonKy(XS), duong = A.pathOf(ex).map((id) => A.findCourse(id)).filter((c) => !!c && A.courseHasLessons(c)).map((c) => c), hop = K().changHop(ex), L1 = K().baiDau(hop.length ? hop : duong.map((c) => c.id)), TC = A.tryCount(ex), lo = ex.toLowerCase(), mix = A.PRACTICE.find((t7) => t7 && t7.skill === "mixed" && A.guestCan("p", t7.id) && A.testExam("p", t7.id) === ex), MD = A.modBan();
     const module = A.gModsSection(
       het ? MD : MD.slice(0, 3),
       U("gModsTry", "Thử ngay module luyện thêm"),
@@ -5188,7 +5213,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("h2", { style: T18, children: "Module" }),
         /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { className: "muted", style: T14, children: (A.giftMods() ? `Bạn có ${A.giftMods()} module quà tặng: module đầu tiên giá 0đ. ` : "") + `Khi mua từ 2 module, bạn được giảm ${Math.round((A.MODULE_OFF || 0) * 100)}% tổng.` + (A.appActive() ? "" : " " + chu("coModWith", "Bạn cần có khóa học còn hạn để dùng module, nên module được mua cùng khóa ở trên.")) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "sh-list", children: Object.values(A.MODULES).map((m) => {
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "sh-list", children: A.modBan().map((m) => {
         const co = A.modOwned(m.id), t7 = A.uiTx("modTipBtn", { ten: m.name });
         return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "sh-optw", children: [
           /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(

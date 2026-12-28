@@ -76,7 +76,8 @@
       'vao-thi': 'chuẩn bị trước khi thi thử|làm đề thi thử thế nào|nghe lại được không khi thi thử',
       module: 'trang module|dùng module thế nào',
       'tu-vung': 'từ vựng có chia theo chủ đề không|module từ vựng học kiểu gì|có ôn lại từ cũ không|học từ vựng ở đâu|bộ từ vựng ở đâu|sổ tay từ vựng|flashcard|bộ sưu tập từ vựng|lưu từ vựng',
-      'luyen-go': 'luyện gõ|nghe chép chính tả|luyện gõ nhanh|chép chính tả',
+      'nghe-chep': 'nghe chép chính tả|chép chính tả|nghe rồi gõ lại|luyện nghe từng câu|dictation',
+      'luyen-go': 'luyện gõ|luyện gõ nhanh',
       'nhin-tranh': 'nhìn tranh gõ từ|shadowing|shadowing là gì|câu mẫu writing',
       'lo-trinh': 'đặt ngày thi ở đâu|đổi ngày thi|lộ trình đến ngày thi|sửa ngày thi|xếp lịch học|lịch học mỗi ngày|đổi số phút học mỗi ngày',
       'tien-do': 'xem tiến độ học ở đâu|xem lại đáp án bài thi thử|xem điểm từng kỹ năng ở đâu|trang tiến độ|xem tiến độ ở đâu|xem điểm ở đâu|xem kết quả học|lịch sử làm bài|điểm mạnh yếu|xem lại bài đã làm',
@@ -93,7 +94,7 @@
     /* Gợi ý theo trang đang mở (đoạn đầu của đường dẫn), dùng thay ba hàng trên khi có */
     chipsAt: {
       'chon-lo-trinh': 'may-thang, doi-khoa, hoc-phi', 'thanh-toan': 'thanh-toan-cach, ma-giam, doi-khoa', 'gio-hang': 'thanh-toan-cach, ma-giam, doi-khoa', 'luyen-tap': 'cham-viet-noi, hd-luyen-nhanh, hd-so-cau-sai',
-      'thi-thu': 'hd-thi-thu, de-that, cham-viet-noi', module: 'gia-module, hd-tu-vung, hd-luyen-go', 'dang-ky-thi': 'dang-ky-thi, hd-dang-ky-thi, cap-bang', 'hoi-mentor': 'mentor-la-gi, gia-mentor, con-mentor', 'tien-do': 'hd-nha-tien-tri, tien-do-may, hd-so-cau-sai',
+      'thi-thu': 'hd-thi-thu, de-that, cham-viet-noi', module: 'gia-module, hd-tu-vung, hd-nghe-chep', 'dang-ky-thi': 'dang-ky-thi, hd-dang-ky-thi, cap-bang', 'hoi-mentor': 'mentor-la-gi, gia-mentor, con-mentor', 'tien-do': 'hd-nha-tien-tri, tien-do-may, hd-so-cau-sai',
       'ho-so': 'han-goi, gia-han, hd-chon-be', buoi: 'hd-so-cau-sai, mo-buoi, loi-am-thanh'
     },
     chipsExam: 'loi-am-thanh, loi-nop-bai, thoat-de',

@@ -9,9 +9,13 @@ export type DanhHieuST = { id: string; title: string; desc?: string; pic?: strin
 export type ViecGiao = { id: string; name: string };
 /* Một dòng ở trang Tài liệu và bài thầy giao: x = bài đã nộp, st = [mã trạng thái, màu, chữ] */
 export type DongGiao = { c: KhoaHoc; S: Bai; t: ViecGiao; x?: { gat?: number; sc?: number; max?: number }; st?: string[] };
-export type ChuTu = { w: string; m: string; ex: string; sno?: number; stitle?: string; sid?: string; topic?: string };
+export type ChuTu = { w: string; m: string; ex: string; sno?: number; stitle?: string; sid?: string; topic?: string; img?: string };
 export type BaiChep = { id: string; lv: 'short' | 'para' | 'essay'; title: string; sub: string; text: string };
-export type Topic = { id: string; name: string; vi: string; level: string; c1: string; c2: string; art: string[]; words: string[][] };
+/* Topic từ vựng, bài nghe chép: kho lấy từ OLMS (scripts/olms/kho.js). img: địa chỉ ảnh, hoặc emoji khi thêm tay trong admin */
+export type Topic = { id: string; name: string; level: string; img: string; src?: string; words: string[][] };
+export type BaiNghe = { id: string; title: string; nhom: 'talk' | 'story'; canh: string; img: string; src?: string; s: string[][] };
+/* Bài nghe chép đang làm dở: i câu đang mở; a[câu] = [chữ đã gõ, các từ đã mở xem, đã kiểm tra chưa] */
+export type ChepDo = { i: number; g: number; at: number; a: [string, number[], number, (readonly [number, number])?][] };
 export type MaModule = 'vocab' | 'type' | 'dict' | 'pic' | 'shadow' | 'phrase';
 export type Module = {
   id: MaModule;
@@ -23,6 +27,7 @@ export type Module = {
   desc: string;
   color: string;
   tint: string;
+  tam?: boolean; /* tạm khóa cả module (admin) */
 };
 export type LuotChep = { acc: number; secs: number; hints: number; at: number };
 export type KhoaHoc = {
@@ -263,6 +268,7 @@ export type DuLieu = {
   mix?: Record<string, unknown>; /* bài làm đề Tổng hợp */
   copyBest?: Record<string, { acc: number; secs: number }>;
   copyHist?: Record<string, LuotChep[]>;
+  chepDo?: Record<string, ChepDo>;
 };
 /* Lộ trình đến ngày thi: phần tính ở src/js/views/plan.js (A.loTrinh) */
 export type Viec = { key: string; kind: string; ic: string; title: string; mins: number; href: string; note?: string; manual?: boolean };
@@ -694,6 +700,7 @@ export interface AppCu {
     seekHTML(file: string): string;
     failed?: boolean;
     EXAM?: unknown;
+    _pos?: Record<string, number>; /* chỗ đang nghe dở của từng file */
     _a?: HTMLAudioElement | null; /* file nghe đang chạy */
   };
   url: {
@@ -759,6 +766,8 @@ export interface AppCu {
   MODULE_OFF?: number;
   modOwned(id: string): boolean;
   modHetAll(): boolean;
+  modTam(id: string): boolean;
+  modBan(): Module[];
   modCanBuy(): boolean;
   modLocked(id: string, i: number): boolean;
   showModule(id: string): void;
@@ -769,6 +778,10 @@ export interface AppCu {
   SHADOW: { id: string; name: string; lv: string; s: string[] }[];
   PHRASES: { id: string; name: string; use: string; p: [string, string, string][] }[];
   VTOPICS: Topic[];
+  CHEP: BaiNghe[];
+  khoSo(k: 'VTOPICS' | 'CHEP'): number;
+  anhNho(u: string, w: number): string;
+  nguonKho?: (k: 'VTOPICS' | 'CHEP', x: Topic | BaiNghe) => string;
   vtopic(id: string): Topic | undefined;
   vocabList(): ChuTu[];
   copyTexts(): BaiChep[];

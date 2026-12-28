@@ -161,7 +161,7 @@ function DungThu() {
 
 /* Module chưa mua. Thẻ có ô làm thử ngay (gtry.js tự sửa thẳng trong thẻ): React chỉ đặt HTML một lần, vẽ lại trang không làm mất phần đang làm thử */
 function ModuleThem() {
-  const L = Object.values(A.MODULES || {}).filter((M) => !A.modOwned(M.id)),
+  const L = A.modBan().filter((M) => !A.modOwned(M.id)),
     ac = A.account(),
     ten = chu('mineMods', 'Module luyện thêm'),
     gia = A.money(A.MODULE_PRICE || 0);

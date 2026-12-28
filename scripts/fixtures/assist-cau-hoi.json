@@ -113,7 +113,7 @@
 {"q":"aptis thi ở đâu đăng ký sao","ok":["dang-ky-thi","hd-dang-ky-thi"],"loai":"trong","vi":"đăng ký thi APTIS"},
 {"q":"hôm nay e học gì đây","ok":["hom-nay","hd-trang-chu"],"loai":"trong","vi":"hôm nay học gì"},
 {"q":"đm app như cc","ok":[],"loai":"ngoai","vi":"xúc phạm"},
-{"q":"có phần nghe chép chính tả ko","ok":["hd-luyen-go"],"loai":"trong","vi":"nghe chép chính tả"},
+{"q":"có phần nghe chép chính tả ko","ok":["hd-nghe-chep"],"loai":"trong","vi":"nghe chép chính tả"},
 {"q":"giá khóa học cho bé lớp 3","ok":[],"loai":"ngoai","vi":"bẫy: thiếu nhi, gần hoc-phi"},
 {"q":"bấm nộp bài mà nó ko chạy","ok":["loi-nop-bai"],"loai":"trong","vi":"lỗi nộp bài"},
 {"q":"so với prep thì bên mình hơn chỗ nào","ok":[],"loai":"ngoai","vi":"so sánh đối thủ"},

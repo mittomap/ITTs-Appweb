@@ -50,7 +50,9 @@ export function modHub() {
           return (
             <a key={iK} className="qtr-card qtr-link qtr-mod" href={Qt.modTabs(id)[0][1]}>
               <div>
-                <h3>{m.name || id}</h3>
+                <h3>
+                  {m.name || id} {m.tam ? <span className="tag t-gray">Tạm khóa</span> : null}
+                </h3>
                 <p className="qtr-mute">
                   {String(m.desc || '').slice(0, 110)}
                   {String(m.desc || '').length > 110 ? '…' : ''}

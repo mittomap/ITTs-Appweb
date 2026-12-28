@@ -71,11 +71,11 @@
   A.modTipRow = (id, row) => { const M = (A.MODULES || {})[id]; if (id !== '__all' && !M) return row; const t = M ? A.uiTx('modTipBtn', { ten: M.name }) : A.uiTx('modTipBtnAll');
     return `<div class="sh-optw">${row}<button type="button" class="tip-i" data-modtip="${A.esc(id)}" aria-haspopup="dialog" aria-label="${A.esc(t)}" title="${A.esc(t)}">${A.icon.info(20)}</button></div>`; };
   A.modSub = (M) => A.esc(String(M.desc || '').replace(/\.$/, ''));
-  A.showModTip = (id) => { const e = A.esc, ML = Object.values(A.MODULES || {}), M = (A.MODULES || {})[id]; if (id !== '__all' && !M) return;
+  A.showModTip = (id) => { const e = A.esc, ML = A.modBan(), M = (A.MODULES || {})[id]; if (id !== '__all' && !M) return;
     const n = M && A.modTotal(id), tips = M ? (M.tips || []).filter((t) => t && (n || !/\{n\}/.test(t))).map((t) => String(t).replace(/\{n\}/g, n)) : [];
     const html = M ? `<p>${e(M.desc || '')}</p>${tips.length ? `<ul>${tips.map((t) => `<li>${e(t)}</li>`).join('')}</ul>` : ''}` : ML.map((m) => `<section><h3>${e(m.name)}${A.modTotal(m.id) ? ` <small class="muted">${e(A.uiTx('modTipN', { n: A.modTotal(m.id), dv: m.unit || 'bài' }))}</small>` : ''}</h3><p>${A.modSub(m)}</p></section>`).join('');
     /* Link học thử: đổi trang thì mọi hộp đang mở tự đóng (hashchange) */
-    const thu = M && !A.modOwned(id) && M.trial > 0 ? [M.href, A.uiTx('modTipTry', { n: A.modTryN(M), dv: M.unit || 'bài' })] : M ? null : ['#/module', A.uiTx('modTipTryAll')];
+    const thu = M && !A.modTam(id) && !A.modOwned(id) && M.trial > 0 ? [M.href, A.uiTx('modTipTry', { n: A.modTryN(M), dv: M.unit || 'bài' })] : M ? null : ['#/module', A.uiTx('modTipTryAll')];
     return A.dialog({ stack: true, cls: 'dlg-tip', title: e(M ? M.name : A.uiTx('modTipAll', { n: ML.length })), html: `<div class="tip-l">${html}</div>${thu ? `<p><a href="${e(thu[0])}">${e(thu[1])}</a></p>` : ''}`, ok: e(A.uiTx('modTipOk')) }); };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-modtip]'); if (b) { e.preventDefault(); e.stopPropagation(); A.showModTip(b.dataset.modtip); } }, true);
 

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 679c2aa01eb987f3 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 64b51c2c87afcebb */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -705,7 +705,7 @@
       const v = r[c];
       if (c === "skill") return Qt.SKILL[v] || v;
       if (c === "kind") return Qt.KIND[v] || v;
-      if (Qt.TOURISH(key) && Qt.enumOf(key, c)[1]) return Qt.enumOf(key, c)[1][v] || v;
+      if ((Qt.TOURISH(key) || key === "CHEP") && Qt.enumOf(key, c)[1]) return Qt.enumOf(key, c)[1][v] || v;
       if (typeof v === "boolean") return v ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_html3.Html, { h: Qt.SVG('<path d="M5 12l5 5L20 7"/>', 16) }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_jsx_runtime4.Fragment, { children: "–" });
       if (typeof v === "number" && /price/i.test(c))
         return A.money(v) + (key === "APP_PLANS" && r.priceBy ? Object.keys(r.priceBy).filter((e) => r.priceBy[e] !== "" && r.priceBy[e] != null).map((e) => " · " + e + " " + A.money(+r.priceBy[e])).join("") : "");
@@ -3338,7 +3338,11 @@
         const m = M[id] || {}, t = Qt.MOD_TABS[id] || [];
         return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("a", { className: "qtr-card qtr-link qtr-mod", href: Qt.modTabs(id)[0][1], children: [
           /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h3", { children: m.name || id }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("h3", { children: [
+              m.name || id,
+              " ",
+              m.tam ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "tag t-gray", children: "Tạm khóa" }) : null
+            ] }),
             /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("p", { className: "qtr-mute", children: [
               String(m.desc || "").slice(0, 110),
               String(m.desc || "").length > 110 ? "…" : ""

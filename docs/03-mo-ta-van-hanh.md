@@ -25,7 +25,7 @@ version.json          Số phiên bản hiện tại; app chỉ đọc khi một
 sw.js                 Giữ bản app gần nhất trong máy để mất mạng vẫn mở được (viết tay, không sinh ra). Trang luôn hỏi mạng trước; file có số phiên bản mới lấy từ máy. Không đụng admin, mentor, version.json, âm thanh, video. Tắt: admin, ô "Mở được khi mất mạng" (`RULES.offline`), máy đã cài tự gỡ. Đăng ký ở `src/js/mat-mang.js`, chỉ chạy trên https
 dist/app-<V>.js|css   Bản đóng gói theo phiên bản (giữ các bản trong 1 giờ gần nhất, ít nhất 12 bản); app-<V>.js đủ nội dung, dùng cho admin
 dist/hv-<V>.js        Gói mở đầu của app học viên; hoc, sau, de, bai-<khóa>: gói tải sau; admin: mã quản trị cho Cổng Mentor (mục 3)
-assets/               Logo, favicon
+assets/               Logo, favicon; assets/olms/: ảnh, file nghe của OLMS đã nén (máy ghi, docs/06)
 src/css/app.css       Toàn bộ giao diện app
 src/js/               Lõi: util, routes, store, content, examclock, timing, buddy, bubble, report, account, streak, update, rl (bài Đọc / Nghe dùng chung)...
 src/js/data/          Nội dung: courses, roadmap, vstep, practice*, extra, mock1-5, vtopics, wordpics, examreg
@@ -69,13 +69,14 @@ Script làm:
    | `react-<V>.js` | React, Trang chủ, Khóa học, trang khóa, Lộ trình (`next/man/index.ts`) | Đã đăng nhập mà mở Trang chủ, Khóa học, Lộ trình...: nạp ngay từ đầu. Khách: tải ngầm sau `sau`, hoặc khi mở trang khóa |
    | `bai-<khóa>-<V>.js` | Nội dung bài học của một khóa | Khóa đang học (khách: khóa học thử) tải ngầm; khóa khác khi mở, hoặc tải ngầm nếu mạng 4G |
    | `de-<V>.js` | Câu hỏi đề luyện, đề thi thử | Tải ngầm sau khóa đang học, hoặc khi mở Luyện tập, Thi thử |
+   | `khotu-<V>.js`, `khochep-<V>.js` | Bộ sưu tập từ vựng; bài nghe chép | Khi mở module đó (hoặc Sổ tay từ vựng) |
    | `admin-<V>.js` | Mã trang quản trị đã nén, chỉ `mentor.html` dùng | |
 
    Trang nào cần gói nào: `A.goiCan` trong `src/js/sessionsload.js`. Thiếu gói thì hiện màn chờ "Đang mở bài học…" rồi tự vẽ, mất mạng thì có nút Thử lại (chữ ở `UI_TEXT.lessonLoading`, `lessonLoadFail`, `lessonLoadRetry`; trang chỉ chờ mã màn hình, như Trang chủ, thì dùng `pageLoading`, `pageLoadFail`). Bản admin đã xuất bản và bản nháp vẫn đè lên nội dung tải sau (`A.contentLate`, `A.draftJoin` trong `content.js`). `dev.html`, `admin.html` nạp đủ ngay, không chia gói.
    **Thêm file JS:** mặc định vào gói đầu. Trang ít mở, file nặng thì kể tên trong `SAU` hoặc `HOC` của `chia-goi.js`, rồi chạy `node scripts/goi-test.js` (so từng trang với `dev.html`, thử mất mạng, bản nháp). Đo tốc độ: `node scripts/toc-do.js`.
 3. `scripts/trang-goi.js` sinh `index.html` từ `dev.html`, `mentor.html` từ `admin.html` (mỗi thẻ script có `onerror` tự tải lại một lần nếu file đóng gói không tồn tại). `index.html` kèm sẵn HTML màn mở đầu của khách (`src/man-dau.html`, `scripts/man-dau.js` chụp từ app vừa dựng; máy không có Playwright thì giữ bản đã lưu): khách thấy chữ và nút ngay, bấm sớm thì app tới sẽ bấm giúp. Khách, link `#/` mới dùng màn này.
 4. Ghi `version.json`.
-5. Xóa bản đóng gói (app, hv, hoc, sau, de, bai, admin, css, kể cả file mồ côi) cũ hơn 1 giờ (luôn giữ ít nhất 12 bản) để trang HTML cũ còn trong bộ nhớ đệm (Pages đệm 10 phút) vẫn tìm thấy file; `git add -A dist/` đưa cả việc xóa vào git. Trước 17/12/2026 giữ 2 ngày làm `dist/` lên 1841 file, 5,3 GB (giới hạn GitHub Pages 1 GB).
+5. Xóa bản đóng gói (app, hv, hoc, sau, de, bai, admin, css, kể cả file mồ côi) cũ hơn 1 giờ (luôn giữ ít nhất 6 bản) để trang HTML cũ còn trong bộ nhớ đệm (Pages đệm 10 phút) vẫn tìm thấy file; `git add -A dist/` đưa cả việc xóa vào git. Trước 17/12/2026 giữ 2 ngày làm `dist/` lên 1841 file, 5,3 GB (giới hạn GitHub Pages 1 GB).
 
 Tên file mang số phiên bản để không trình duyệt / CDN nào dùng lại bản cũ (chỉ thêm `?v=` là chưa đủ). Commit cả thư mục `dist/` sau khi build.
 
@@ -180,6 +181,7 @@ git push origin main:claude/project-thread-hwxu91   # không bắt buộc nữa:
 - **Bản nháp cũ phải mở được:** `smoke-test.js` mở admin với bản nháp lưu từ bản 15/12 (`scripts/fixtures/admin-draft-15-12.json`) và nhóm menu tên cũ. Không bao giờ hướng dẫn người dùng xóa nháp để sửa lỗi; thêm cài đặt mới thì code phải tự điền giá trị mặc định khi nháp cũ thiếu.
 - **GitHub Pages**: Settings › Pages › Deploy from branch `claude/project-thread-hwxu91`, thư mục gốc. Pages cho đệm khoảng 10 phút.
 - **Artifact app** (`LSCkJMtjztdv6jK8soFxGh`): đăng các file của bản đã gộp `main`: `index.html`, `admin.html`, `dev.html`, `404.html`, `content-data.js`, `version.json`, `assets/*`, `dist/app-<V>.*`, mọi `dist/*-<V>.js` mới (hv, hoc, sau, de, bai-*, admin), `src/**` (cần cho `dev.html` và admin).
+- **Ảnh, file nghe `assets/olms/` không đăng lên artifact** (hơn 14.000 file): trong bản đăng, đổi `"assets/olms/` thành `"https://mittomap.github.io/itts-appweb/assets/olms/` ở các file `dist/*-<V>.js`, `src/js/data/*.js` (làm trên bản sao, không sửa repo).
 - **Artifact đầy** (tối đa 256 MB một bản, mỗi bản dựng khoảng 30 MB): mỗi lần đăng thì đưa các file `dist/*-<V cũ>` vào `remove`, chỉ giữ 2 đến 3 bản dựng mới nhất. Artifact báo file đã đổi từ lần đọc trước thì `read_file` các file đó, đối chiếu sha256 với `git show <mốc main>:<file>`; khớp một mốc đã gộp thì đăng tiếp được. Đăng báo quá 256 MiB thì gỡ (`remove`) bộ `dist/*-<V>` cũ nhất. File đăng phải nằm trong /home/user, không để ở /tmp.
 - **Artifact admin** (`3hkMLTCkHBXALd3whKPkYc`, khi có đổi admin): `index.html` = `admin.html` nhưng thay `src/admin/flag.js` bằng `src/admin/flag-standalone.js`; `app.html` = bản sao `index.html` của app (khung xem trước của trình soạn); kèm `dist/app-<V>.*`, `dist/hv|hoc|sau|de|bai-*-<V>.js` (khung xem trước `app.html` dùng), `content-data.js`, `assets/*`, `src/admin/*`.
 - Không đăng từ nhánh riêng chưa gộp `main`.
@@ -271,7 +273,7 @@ App học viên (tiếng Việt không dấu; tạo link bằng `A.url.*` trong 
 | `#/luyen-tap/tong-hop/<mã đề>` | Đề luyện Tổng hợp; đang ở phần nào nằm trong `history.state` (`{ mx, i }`), không nằm trong địa chỉ |
 | `#/luyen-tap/luyen-nhanh`, `#/luyen-tap/dang-cau/<dạng>` | Luyện nhanh, luyện theo dạng |
 | `#/thi-thu`, `#/thi-thu/de-<n>` | Thi thử |
-| `#/module`, `#/module/<tu-vung|luyen-go|nghe-chep|nhin-tranh|shadowing|cau-mau>[/...]` | Module |
+| `#/module`, `#/module/<tu-vung|luyen-go|nghe-chep|nhin-tranh|shadowing|cau-mau>[/...]` | Module (module tạm khóa thì về `#/module`) |
 | `#/tien-do` | Tiến độ |
 | `#/ho-so`, `#/ho-so/ban-dong-hanh`, `#/ho-so/danh-hieu` | Hồ sơ, Bạn đồng hành, Bộ sưu tập danh hiệu |
 | `#/dang-ky-thi`, `/moi`, `/<mã>`, `/<mã>/sua` | Đăng ký thi |

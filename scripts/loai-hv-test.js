@@ -71,11 +71,12 @@ let fail = 0; const say = (ok, t) => { if (!ok) fail++; console.log((ok ? 'OK  '
     co(!/^Tài khoản của bạn\s*\n+\s*(Bạn có mã|Lịch sử|Đăng ký|Cài đặt)/m.test(ho.t), 'Hồ sơ không có thẻ Tài khoản trống');
     const mo = await xem('#/module'); if (moi) co(!/các khóa đã hết hạn/.test(mo.t) && !mo.renew.length, 'trang Module không nói hết hạn với người chưa từng mua khóa');
     /* Mua kèm (cột hai của khung chọn demo cũng bấm ra các ca này): thứ đang có thì thấy ở Hồ sơ, không mời mua lại; chưa có thì không nói là có */
-    const cM = Object.keys((W.st || {}).modules || {}).length, cT = !!(W.st || {}).mentor;
+    const cM = Object.keys((W.st || {}).modules || {}).length, BAN = await p.evaluate(() => App.modBan().map((m) => m.id)), cB = BAN.filter((k) => ((W.st || {}).modules || {})[k]).length, cT = !!(W.st || {}).mentor;
     co(/mentor theo (ngày|tuần|tháng)/.test(ho.low) === cT, 'Hồ sơ có thẻ Mentor đúng khi có Mentor'); co((ho.low.match(/đã sở hữu (\d+)/) || [])[1] === (cM ? String(cM) : undefined), `Hồ sơ ghi đúng số module (${cM})`);
-    co((mo.t.match(/^Đã mua$/gm) || []).length + (mo.t.match(/^Tạm khóa/gm) || []).length >= cM && (mo.t.match(/^Mua$/gm) || []).length === MODS.length - cM, `trang Module: ${MODS.length - cM} nút Mua cho module chưa có`);
-    co(/đã có đủ 6 module/.test(mo.t) === (cM === 6) && (cM < 6 || !/giảm 10%|một module/.test(mo.t)), 'đủ module thì không nhắc giá, mức giảm'); if (cM === 6 && hoc) co(!/Module luyện thêm/.test(home.t), 'đủ module thì Trang chủ không mời mua module');
-    if (!hoc && cM < 6) { const so = (t, x) => (t.replace(/\n/g, ' ').match(new RegExp('Luyện gõ nhanh ' + x + ' (\\d+)')) || [])[1]; const a = so(home.t, 'Thử'), b2 = so(mo.t, 'Dùng thử'); co(a && a === b2, `số bài thử module ở Trang chủ và trang Module như nhau (${a}, ${b2})`); }
+    co((mo.t.match(/^Đã mua$/gm) || []).length + (mo.t.match(/^Tạm khóa/gm) || []).length >= cB && (mo.t.match(/^Mua$/gm) || []).length === BAN.length - cB, `trang Module: ${BAN.length - cB} nút Mua cho module đang bán mà chưa có`);
+    co((mo.t.match(/^Tạm khóa$/gm) || []).length >= MODS.length - BAN.length && (mo.t.match(/Bạn đã mua\. Module đang cập nhật/g) || []).length === cM - cB, 'module đang tạm khóa: có nhãn, người đã mua thấy lời báo không phải mua lại');
+    co(new RegExp(`đã có đủ ${BAN.length} module`).test(mo.t) === (cB === BAN.length) && (cB < BAN.length || !/giảm 10%|một module/.test(mo.t)), 'đủ module thì không nhắc giá, mức giảm'); if (cB === BAN.length && hoc) co(!/Module luyện thêm/.test(home.t), 'đủ module thì Trang chủ không mời mua module');
+    if (!hoc && !cB) { const so = (t, x) => (t.replace(/\n/g, ' ').match(new RegExp('Nghe chép chính tả ' + x + ' (\\d+)')) || [])[1]; const a = so(home.t, 'Thử'), b2 = so(mo.t, 'Dùng thử'); co(a && a === b2, `số bài thử module ở Trang chủ và trang Module như nhau (${a}, ${b2})`); }
     const kh = await xem('#/khoa-hoc'); if (/TOEIC còn/.test(who)) co(/Mục tiêu TOEIC/.test(kh.t) && kh.t.indexOf('Mục tiêu TOEIC') < kh.t.indexOf('Đã hết hạn học'), 'trang Khóa học: khóa còn hạn đứng trước khóa đã hết');
     await xem('#/hoi-mentor');
     co(!errs.length, 'không lỗi JS ' + (errs[0] || '')); await c.close(); return out;

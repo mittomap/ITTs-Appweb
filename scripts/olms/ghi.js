@@ -77,15 +77,16 @@ module.exports = ({ A, G, part, T, W, root }) => {
 /* Ghi file dữ liệu của những khóa có thay đổi (gọi từ cap-nhat.js) */
 const HEAD = (x) => `/* ${x}\n   File do scripts/olms/ ghi từ nội dung bộ phận học thuật nhập trên OLMS (docs/06, mục "Nội dung lấy từ OLMS"). Phần nào sửa trong admin hay sửa tay thì lần cập nhật sau giữ nguyên phần đó. */\n`;
 const J = (x) => JSON.stringify(x).replace(/\u2028|\u2029/g, ' ');
+const TEP = require('./tep.js'), viet = (f, s) => fs.writeFileSync(f, TEP.xuong(s)); /* tệp đã nén thì ghi địa chỉ trong app (tep.js) */
 module.exports.save = (x, root) => {
   if (!x) return;
   const D = path.join(root, 'src/js/data');
   Object.keys(x.R).forEach((c) => {
     if (J(x.R[c]) === J(x.cu.R[c])) return;
     const main = c === 'vstep-b1', body = x.R[c].map((s) => '    ' + J(s)).join(',\n');
-    fs.writeFileSync(path.join(D, `sessions-${c}.js`), HEAD(`Nội dung buổi học khóa ${c} (${x.R[c].length} buổi).`) + (main ? `(function (A) {\n  A.VSTEP_SESSIONS = [\n${body}\n  ];\n})(window.App);\n` : `(function (A) {\n  A.COURSE_SESSIONS = A.COURSE_SESSIONS || {};\n  A.COURSE_SESSIONS['${c}'] = [\n${body}\n  ];\n})(window.App);\n`));
+    viet(path.join(D, `sessions-${c}.js`), HEAD(`Nội dung buổi học khóa ${c} (${x.R[c].length} buổi).`) + (main ? `(function (A) {\n  A.VSTEP_SESSIONS = [\n${body}\n  ];\n})(window.App);\n` : `(function (A) {\n  A.COURSE_SESSIONS = A.COURSE_SESSIONS || {};\n  A.COURSE_SESSIONS['${c}'] = [\n${body}\n  ];\n})(window.App);\n`));
   });
-  if (J(x.P) !== J(x.cu.P)) fs.writeFileSync(path.join(D, 'practice-olms.js'), HEAD(`Đề luyện Đọc, Nghe VSTEP B1, B2 (${x.P.length} đề).`) + `(function (A) {\n  A.PRACTICE.push(\n${x.P.map((t) => '    ' + J(t)).join(',\n')}\n  );\n})(window.App);\n`);
+  if (J(x.P) !== J(x.cu.P)) viet(path.join(D, 'practice-olms.js'), HEAD(`Đề luyện Đọc, Nghe VSTEP B1, B2 (${x.P.length} đề).`) + `(function (A) {\n  A.PRACTICE.push(\n${x.P.map((t) => '    ' + J(t)).join(',\n')}\n  );\n})(window.App);\n`);
 };
 /* Bài, đề được nhãn OLMS (đã so, giống OLMS). Bài không có tên trong danh sách là Demo */
 module.exports.nguon = (x, root) => fs.writeFileSync(path.join(root, 'src/js/data/nguon.js'), `/* Bài học, đề luyện đã so và giống OLMS. File do scripts/olms/cap-nhat.js ghi, không sửa tay. Dùng ở src/js/nguon.js để gắn nhãn OLMS / Demo. */\n(function (A) {\n  A.NGUON = ${JSON.stringify(x)};\n  /* Danh sách bài của chặng (hộp chương trình ở Tư vấn, web giới thiệu) dùng đúng tên bài OLMS */\n  Object.keys(A.NGUON.ten || {}).forEach((c) => ((A.SYLLABUS || {})[c] || []).forEach((r) => { if (A.NGUON.ten[c][r[0]]) r[1] = A.NGUON.ten[c][r[0]]; }));\n})(window.App);\n`);

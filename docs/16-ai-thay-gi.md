@@ -44,7 +44,7 @@ Khung chọn demo bấm ra được mọi tổ hợp khóa, Mentor, module. Bả
 |---|---|---|---|
 | Trang chủ (còn khóa) | 3 thẻ làm thử | Chỉ thẻ module chưa có | Ẩn |
 | Trang chủ (hết hạn) | Hàng gọn | Hàng gọn | Ẩn |
-| Trang Module, Mua thêm | Giá, mức giảm | Đã mua và nút Mua cho phần còn lại | "Bạn đã có đủ 6 module", không nhắc giá |
+| Trang Module, Mua thêm | Giá, mức giảm | Đã mua và nút Mua cho phần còn lại | "Bạn đã có đủ module" (chỉ đếm module đang mở, `A.modBan`), không nhắc giá |
 | Hồ sơ | Ẩn | Đã sở hữu n | Đã sở hữu 6 |
 
 Chưa có khóa mà có Mentor: vẫn là loại `moi`, dùng Mentor được. Hết hạn khóa mà có module: module tạm khóa.

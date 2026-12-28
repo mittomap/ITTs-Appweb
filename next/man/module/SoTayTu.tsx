@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { A, type ChuTu } from '../nen/app';
-import { Be, DauTrang, Icon, kieu, TocDoDoc } from '../nen/chung';
+import { AnhKho, Be, DauTrang, Icon, kieu, TocDoDoc } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
 
@@ -66,7 +66,7 @@ function SoTayTu() {
         }
         tren="Từ vựng của bạn"
         ten={`${k}/${het.length} từ đã thuộc`}
-        phu="Đây là từ trong các bài học và các chủ đề hay gặp trong đề. Bạn bấm loa để nghe và đánh dấu từ đã thuộc để ôn phần còn lại."
+        phu="Đây là từ trong các bài học và từ bạn thêm từ Bộ sưu tập từ vựng. Bạn bấm loa để nghe và đánh dấu từ đã thuộc để ôn phần còn lại."
       />
       <div className="v-mode">
         <div className="sh-seg v-seg" role="tablist" aria-label="Cách xem">
@@ -244,12 +244,18 @@ function TheLat({
         onClick={() => setLat(!lat)}
       >
         <span className="f-front">
-          <i className="vf-wm" aria-hidden="true">
-            {hinh.pic}
-          </i>
-          <i className="vf-pic" aria-hidden="true">
-            {hinh.pic}
-          </i>
+          {v.img ? null : (
+            <i className="vf-wm" aria-hidden="true">
+              {hinh.pic}
+            </i>
+          )}
+          {v.img ? (
+            <AnhKho u={v.img} w={256} cls="vf-img" />
+          ) : (
+            <i className="vf-pic" aria-hidden="true">
+              {hinh.pic}
+            </i>
+          )}
           <small>{v.topic ? nguon(v) : `${nguon(v)} · ${v.stitle}`}</small>
           <b>{v.w}</b>
           <em>Bấm để xem nghĩa</em>

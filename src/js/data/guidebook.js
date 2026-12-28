@@ -213,31 +213,43 @@
         'Module là phần học thêm ngoài khóa chính. Bạn dùng thử miễn phí được vài bài của mỗi module. Bạn mua một lần để mở toàn bộ và dùng khi có khóa học còn hạn. Nếu chưa có khóa còn hạn, bạn mua module cùng khóa trong một đơn.', [
           I('Thời hạn', 'Module dùng được khi bạn còn ít nhất một khóa còn hạn. Nếu module đang tạm khóa, bạn gia hạn một khóa bất kỳ là dùng lại được.', 'text:Bạn dùng module được trong bao lâu?'),
           I('Module đã sở hữu', 'Nhãn Đã sở hữu và nút Vào học.', 'box:Bộ sưu tập từ vựng'),
-          I('Module dùng thử', 'Nhãn Dùng thử cho biết số bài miễn phí. Bấm để học thử. Lúc mua, bạn bấm nút chữ i cuối mỗi module để xem module đó học gì.', 'box:Luyện gõ nhanh'),
+          I('Module dùng thử', 'Nhãn Dùng thử cho biết số bài miễn phí. Bấm để học thử. Lúc mua, bạn bấm nút chữ i cuối mỗi module để xem module đó học gì.', 'box:Nghe chép chính tả'),
+          I('Module tạm khóa', 'Thẻ có hình ổ khóa và nhãn Tạm khóa là module đang được cập nhật nội dung, chưa vào học và chưa mua được.', 'css:.mod-tam'),
           I('Giá', 'Giá mua một lần. Mua từ 2 module được giảm thêm.', 'text:/ module')
         ], '', '#/module'),
       P(H, 'Module khác', 'tu-vung', 'Bộ sưu tập từ vựng và Sổ tay của tôi',
-        'Từ vựng được chia theo topic, có hình, phiên âm, nghĩa tiếng Anh, tiếng Việt và ví dụ. Sổ tay của tôi có từ trong các bài học để bạn ôn lại.', [
+        'Từ vựng được chia theo topic và xếp theo trình độ từ A1 tới C2, có hình, phiên âm, nghĩa tiếng Anh, tiếng Việt và ví dụ. Sổ tay của tôi có từ trong các bài học và từ bạn tự thêm để ôn lại.', [
           I('Sổ tay của tôi', 'Từ đã lưu và từ của các bài học.', '1|text:Sổ tay của tôi'),
-          I('Lọc theo mức', 'Cơ bản, Trung bình.', '1|css:.filters'),
-          I('Một topic', 'Số từ đã thuộc trên tổng số từ của topic. Bấm để học.', '1|box:Applying for a job'),
+          I('Lọc theo trình độ', 'A1, A2, B1, B2, C1, C2. Ô bên cạnh tìm theo tên topic hoặc theo một từ.', '1|css:.filters'),
+          I('Một topic', 'Số từ đã thuộc trên tổng số từ của topic. Bấm để học.', '1|css:.vt-card'),
           I('Tiến độ thuộc từ', 'Số từ đã thuộc trên tổng số từ trong sổ.', '2|text:từ đã thuộc'),
           I('Lọc theo nguồn', 'Từ của từng bài học hoặc từng chủ đề.', '2|text:Tất cả nguồn'),
           I('Danh sách, Flashcard', 'Học dạng danh sách hoặc lật thẻ.', '2|text:Flashcard'),
           I('Đánh dấu thuộc', 'Từ đã thuộc chuyển sang mục Đã thuộc.', '2|text:Đánh dấu thuộc')
         ], '', '#/module/tu-vung'),
-      P(H, 'Module khác', 'luyen-go', 'Luyện gõ nhanh và Nghe chép chính tả',
-        'Với Luyện gõ nhanh, bạn nhìn câu mẫu rồi chép lại. Với Nghe chép chính tả, bạn nghe rồi chép. Cả hai giúp bạn gõ nhanh hơn, nhớ chính tả và mẫu câu.', [
+      P(H, 'Module khác', 'nghe-chep', 'Nghe chép chính tả',
+        'Bạn nghe từng câu rồi gõ lại. Có hội thoại giao tiếp và câu chuyện ngắn, đi từ dễ tới khó. Chép xong mỗi câu, bạn thấy từ nghe sai, bản dịch và từ mới.', [
+          I('Loại bài', 'Giao tiếp hoặc Câu chuyện. Ô bên cạnh tìm theo tên bài.', '1|css:.filters'),
+          I('Một bài', 'Nhãn dưới tên bài cho biết số câu, bài đang làm dở hoặc kết quả tốt nhất.', '1|css:.vt-card'),
+          I('Nghe câu', 'Bấm để nghe, bấm lại để nghe lần nữa. Nút 1x bên cạnh đổi tốc độ. Trên máy tính, Ctrl + Enter là nghe lại.', '2|css:.audio'),
+          I('Ô gõ', 'Gõ câu bạn nghe được. App không tính viết hoa và dấu câu. I am hay I\'m đều được.', '2|css:.cp-in'),
+          I('Gợi ý từng từ', 'Hiện số từ của câu. Bấm vào một ô để xem từ đó. Từ đã mở thì không tính là tự nghe được.', '2|css:[data-hint]'),
+          I('Các câu', 'Màu cho biết câu nào đúng, câu nào sai. Bấm số để tới câu đó.', '2|css:.nc-so')
+        ], 'Điểm tính theo lần kiểm tra đầu của mỗi câu. Bài làm dở được lưu lại, lần sau vào là làm tiếp đúng câu đó.', '#/module/nghe-chep'),
+      /* module đang tạm khóa (28/12/2026): mở lại module thì bật trang này trong admin, mục Sổ tay bằng ảnh */
+      Object.assign(P(H, 'Module khác', 'luyen-go', 'Luyện gõ nhanh',
+        'Bạn nhìn câu mẫu rồi chép lại để gõ nhanh hơn, nhớ chính tả và mẫu câu.', [
           I('Mức bài', 'Câu ngắn, Đoạn văn, Bài viết.', 'css:.filters'),
           I('Dùng thử', 'Số bài miễn phí và nút mua module.', 'text:Mua module'),
           I('Một bài', 'Câu mẫu và bài học có câu đó. Bài khóa có nhãn Mua để mở.', 'box:go abroad')
-        ], 'Chữ gõ đúng có màu xanh, chữ sai có màu vàng. Đồng hồ chạy khi bạn bắt đầu gõ.', '#/module/luyen-go'),
-      P(H, 'Module khác', 'nhin-tranh', 'Nhìn tranh gõ từ, Shadowing, Câu mẫu Writing',
+        ], 'Chữ gõ đúng có màu xanh, chữ sai có màu vàng. Đồng hồ chạy khi bạn bắt đầu gõ.', '#/module/luyen-go'), { on: false }),
+      /* module đang tạm khóa (28/12/2026): mở lại module thì bật trang này trong admin, mục Sổ tay bằng ảnh */
+      Object.assign(P(H, 'Module khác', 'nhin-tranh', 'Nhìn tranh gõ từ, Shadowing, Câu mẫu Writing',
         'Ba module luyện kỹ năng ngắn, mỗi bài vài phút.', [
           I('Nhìn tranh gõ từ', 'Mỗi bài có 8 từ cùng chủ đề. Bạn gõ xong thì bấm Enter, nếu chưa nhớ ra thì bấm Gợi ý để mở từng chữ.', '1|box:Đồ ăn'),
           I('Shadowing', 'Bạn nghe câu mẫu, ghi âm nói theo rồi nghe lại để so sánh. Bản ghi âm chỉ lưu tạm trên máy của bạn.', '2|box:Giới thiệu bản thân'),
           I('Câu mẫu Writing', 'Các câu mẫu cho thư và bài luận, kèm nghĩa và cách dùng. Học xong, bạn làm bài ghép câu.', '3|box:Mở thư')
-        ], '', '#/module/nhin-tranh'),
+        ], '', '#/module/nhin-tranh'), { on: false }),
 
       P(H, 'Lộ trình và tiến độ', 'lo-trinh', 'Lộ trình đến ngày thi',
         'Bạn đặt ngày thi và số phút học mỗi ngày, app sẽ xếp các bài còn lại, đề luyện và đề thi thử vào từng ngày.', [
