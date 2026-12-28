@@ -15,6 +15,8 @@ const dapAn = (ca, KH) => {
   for (const n of ['mid', 'fast', 'rush']) { if (!ch.length || !ch.every((c) => c[n])) continue; let con = 0, ca0 = 0; ch.forEach((c, k) => { const [bai, gio] = c[n], xong = k || n !== 'mid' ? 0 : ca.daHoc; con += (bai - xong) * gio; ca0 += bai * gio; });
     const con2 = con + Math.max(0, KH.de - ca.deDaLam) * KH.gioDe; nhip[n] = { con: con2, tong: ca0 + KH.de * KH.gioDe, moiNgay: ngayHoc ? con2 / ngayHoc : 0, xong: Math.ceil(con2 / ca.gio / 6 * 7) }; }
   const ds = Object.keys(nhip), vua = ds.filter((n) => nhip[n].moiNgay <= ca.gio), nen = vua[0] || ds.slice().sort((a, b) => nhip[a].con - nhip[b].con)[0];
+  /* Còn trên 8 tuần mà chỉ Cấp tốc mới vừa: thêm tới 30 phút mỗi ngày để học nhịp kỹ hơn (hội đồng 28/12/2026, ca 8) */
+  const ky = ca.ngay > 62 && nen === 'rush' && ds.filter((n) => n !== 'rush').find((n) => nhip[n].moiNgay <= ca.gio + 0.5); if (ky) return { nhip, duoc: [ky], thieu: true };
   /* Vừa mà không còn tuần ôn thì nhịp gọn hơn cũng là lời khuyên tốt */
   const duoc = [nen]; if (ca.ngay && vua.length > 1 && (nhip[nen].xong > ca.ngay - 14 || nhip[nen].moiNgay > ca.gio * 0.85)) duoc.push(vua[1]);
   return { nhip, duoc, thieu: !!ca.ngay && !vua.length };

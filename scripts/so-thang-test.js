@@ -30,7 +30,7 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html';
   const read = () => p.evaluate(() => { const q = (s) => document.querySelector(s), t = (s) => ((q(s) || {}).innerText || '').trim();
     const r = q('[data-gr="gxmo"]'), m = r ? r.dataset.stops.split(',').map(Number)[+r.value] : null, box = q('.gx-mo');
     const R0 = App.goalState.run(App.goalState.get()), kn = q('.gl-kn'), KN = t('.gl-kn'); /* phần đầu kết quả là khối lời khuyên (A.goalAdvise): câu nào nêu số tuần thì phải đúng số tuần của lộ trình */
-    return { big: kn || q('.gx-cls') ? String(((KN.match(/(?:cần|sau) khoảng (\d+) tuần/i) || [])[1]) || (R0.cls ? R0.weeks : R0.ownW || R0.weeks)) : '', bigs: KN, hpdOn: t('.gx-hpd [aria-checked="true"]'), legs: App.goalSplit(R0).map((x) => x.weeks) /* màn ghi theo tháng, so bằng số tuần của phép tính */,
+    return { big: kn || q('.gx-cls') ? String(((KN.match(/(?:cần|sau) khoảng (\d+) tuần/i) || [])[1]) || (R0.cls ? R0.weeks : R0.ownW || R0.weeks)) : '', bigs: KN, hpdOn: t('.gx-hpd [aria-checked="true"]'), tong: R0.weeks, legs: App.goalSplit(R0).map((x) => x.weeks) /* màn ghi theo tháng, so bằng số tuần của phép tính */,
       m, gm: box ? +box.dataset.gm : 0, fit: t('.gx-fit'), buy: t('[data-gxbuy]'), mop: (q('.gx-mop') || {}).innerHTML || '', info: t('#gx-mo-info'), back: !!q('[data-gxmo-to]'), cls: !!q('.gx-cls'), nh: (q('[data-gf="pace"][aria-checked="true"] .gl-pf') || {}).textContent || '', dot: ((kn || {}).className || '').match(/gl-kn (\w+)/) ? kn.className.match(/gl-kn (\w+)/)[1] : '', st: kn ? kn.dataset.kn : '' }; });
   const show = async (c, stale) => {
     await p.evaluate(([c, stale]) => { localStorage.setItem('itts-goal', JSON.stringify({ exam: c.ex, goal: c.g, nowMode: 'self', now: c.now, whenMode: c.wm, when: c.w, hpd: c.h, pace: 'mid', focus: 'app', tk: {}, gf: { goal: 1, when: 1, now: 1, hpd: 1 } }));
@@ -48,7 +48,7 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html';
       check(o.wk.replace(/\s+/g, ' ').trim() === (await p.evaluate((w) => App.lauTx(w), W)).replace(/\s+/g, ' ') && om === s.gm && !/ôn lại|dự phòng/.test(o.fee), `${k}: màn đầu "${o.wk}", "${o.fee}" khác Tư vấn ${W} tuần, ${s.gm} tháng`);
       await p.evaluate(() => { location.hash = '#/tu-van'; }); await p.waitForTimeout(350); }
     check(!/^Học .* mỗi ngày thì/m.test(s.bigs) || s.bigs.includes(s.hpdOn.replace(/\s+/g, ' ').trim()) || s.bigs.includes(s.hpdOn), `${k}: giờ trên nút (${s.hpdOn}) khác dòng dưới số tuần (${s.bigs})`);
-    if (s.legs.length) check(Math.abs(s.legs.reduce((a, x) => a + x, 0) - W) <= 1, `${k}: tổng tuần các chặng ${s.legs.join('+')} khác ${W} tuần`);
+    if (s.legs.length) check(Math.abs(s.legs.reduce((a, x) => a + x, 0) - s.tong) <= 1, `${k}: tổng tuần các chặng ${s.legs.join('+')} khác ${s.tong} tuần`);
     if (s.gm) check(s.m === s.gm, `${k}: vừa ra kết quả, thanh ở ${s.m} tháng, số gợi ý ${s.gm}`);
     check(s.buy.includes(s.m + ' tháng'), `${k}: nút mua "${s.buy}" khác thanh ${s.m}`);
     check(!s.fit || /^Chưa biết/.test(s.fit) || s.fit.startsWith(s.m + ' tháng') || s.fit.includes('gói ' + s.m + ' tháng') || /^Hạn bạn/.test(s.fit), `${k}: câu dưới thanh "${s.fit}" khác thanh ${s.m}`);
