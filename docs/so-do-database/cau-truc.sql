@@ -1,5 +1,5 @@
 -- SINH RA bởi next/scripts/so-do.mjs (cd next && npm run so-do), không sửa tay, không chạy file này. Muốn đổi bảng thì thêm file trong next/bang.
--- Database app The Tutors, phiên bản 14: 26 bảng, 237 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
+-- Database app The Tutors, phiên bản 15: 27 bảng, 245 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
 
 -- ==================== Kho bài học và kho đề ====================
 -- Khóa, bài học, đề Luyện tập, đề Thi thử, từng câu hỏi
@@ -163,22 +163,18 @@ create table content_sources (
 -- ==================== Học viên ====================
 -- Tài khoản, thông tin cá nhân, dữ liệu học
 
--- Tài khoản học viên. Mỗi học viên một dòng: đăng nhập và dữ liệu học. Thông tin cá nhân nằm ở profiles; trong data chỉ còn tên, số, email người mua ghi kèm từng đơn.
+-- Tài khoản học viên. Mỗi học viên một dòng, chỉ giữ việc đăng nhập. Thông tin cá nhân ở profiles, dữ liệu học ở learning_records.
 create table accounts (
-  id                      uuid not null default gen_random_uuid(), -- PK. FK. Khóa chính, uuid máy chủ tự sinh, không bao giờ đổi
-  login_phone             text not null,                           -- Số đăng nhập, không trùng. Bảng khác nối bằng id, không nối bằng số này
-  password_hash           text not null,                           -- Mật khẩu đã băm (scrypt), không đọc ngược được
-  temp_password_hash      text not null default '',                -- Mật khẩu tạm đã băm, trung tâm cấp
-  temp_password_issued_at timestamptz,                             -- Lúc cấp mật khẩu tạm, dùng được 24 giờ
-  temp_password_used_at   timestamptz,                             -- Lúc vào bằng mật khẩu tạm mà chưa đổi
-  device_codes            text[] not null default '{}',            -- Mã 8 máy gần nhất đăng nhập đúng
-  owned_courses_text      text not null default '',                -- Khóa đang có, ghi bằng chữ cho người đọc
-  revision                int not null default 0,                  -- Số lần lưu, để hai máy không đè nhau
-  data                    json not null default '{}',              -- Dữ liệu học, khóa đã mua, đơn, Mentor còn lại...
-  created_at              timestamptz not null default now(),      -- Lúc tạo
-  updated_at              timestamptz not null default now(),      -- Lúc lưu gần nhất
-  failed_logins           jsonb not null default '{}'::jsonb,      -- Số lần sai mật khẩu trong một giờ, theo từng mạng
-  is_granted              boolean not null default false,          -- Có khóa hay ngày Mentor do trung tâm cấp. Từng lần cấp nằm ở orders, status granted
+  id                 uuid not null default gen_random_uuid(), -- PK. FK. Khóa chính, uuid máy chủ tự sinh, không bao giờ đổi
+  login_phone        text not null,                           -- Số đăng nhập, không trùng. Bảng khác nối bằng id, không nối bằng số này
+  password_hash      text not null,                           -- Mật khẩu đã băm (scrypt), không đọc ngược được
+  temp_password_hash text not null default '',                -- Mật khẩu tạm trung tâm cấp lại, đã băm, chưa ai dùng. Trống là không có
+  device_codes       text[] not null default '{}',            -- Mã 8 máy gần nhất đăng nhập đúng
+  owned_courses_text text not null default '',                -- Khóa đang có, ghi bằng chữ cho người đọc
+  revision           int not null default 0,                  -- Số lần lưu, để hai máy không đè nhau
+  created_at         timestamptz not null default now(),      -- Lúc tạo
+  updated_at         timestamptz not null default now(),      -- Lúc lưu gần nhất
+  is_granted         boolean not null default false,          -- Có khóa hay ngày Mentor do trung tâm cấp. Từng lần cấp nằm ở orders, status granted
   CHECK ((login_phone ~ '^0[0-9]{9}$'::text)),
   FOREIGN KEY (id) REFERENCES profiles(id) DEFERRABLE INITIALLY DEFERRED,
   PRIMARY KEY (id),
@@ -196,9 +192,28 @@ create table profiles (
   email           text,                     -- Email học viên điền ở trang Hồ sơ
   exam_date       date,                     -- Ngày thi dự kiến của kỳ thi đang theo
   goals           json,                     -- Trình độ mục tiêu từng kỳ thi
-  updated_at      timestamptz,              -- Lúc app lưu hồ sơ gần nhất. Trống là thông tin cá nhân chưa tách khỏi accounts.data
+  updated_at      timestamptz,              -- Lúc app lưu hồ sơ gần nhất. Trống là thông tin cá nhân chưa tách khỏi dữ liệu học
   FOREIGN KEY (id) REFERENCES accounts(id) ON DELETE CASCADE,
   PRIMARY KEY (id)
+);
+
+-- Dữ liệu học của học viên. Mỗi bài học, đề đã làm, câu sai, khóa đã mua, cài đặt là một dòng. Máy chủ chẻ gói app gửi lên thành dòng, trả về thì ghép lại đúng như cũ.
+create table learning_records (
+  id               uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  account_id       uuid not null,                           -- FK. Của tài khoản nào
+  record_type      text not null,                           -- lesson bài học, test_result lượt làm đề, test_answer bài làm gần nhất của một đề, mixed_test đề Tổng hợp, mock_exam bài Thi thử đang mở, practice_mistake câu sai Luyện tập, mock_mistake câu sai Thi thử, owned_course khóa đã mua, purchase đơn đã xong, setting mục khác của app, store ô lưu riêng trên máy, raw gói chưa chẻ được
+  record_code      text not null,                           -- Mã bài, mã đề, mã câu, mã khóa hoặc tên mục, không trùng trong cùng tài khoản và loại
+  sort_order       int not null default 0,                  -- Thứ tự trong gói app gửi lên
+  is_done          boolean,                                 -- Bài đã xong, câu sai đã làm lại đúng. Trống khi loại dòng không có ý này
+  correct_count    numeric,                                 -- Số câu đúng, có số lẻ khi đúng một phần
+  total_count      numeric,                                 -- Tổng số câu đã chấm
+  score            numeric,                                 -- Điểm quy về thang 10
+  last_activity_at timestamptz,                             -- Lần học, lần làm gần nhất. Khóa đã mua thì là ngày bắt đầu
+  state            json not null,                           -- Chi tiết của riêng dòng này: đáp án từng câu, đang ở phần mấy
+  updated_at       timestamptz not null default now(),      -- Lần dòng này đổi gần nhất
+  FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE,
+  PRIMARY KEY (id),
+  UNIQUE (account_id, record_type, record_code)
 );
 
 -- ==================== Đơn hàng và thanh toán ====================

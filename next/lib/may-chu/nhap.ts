@@ -5,6 +5,7 @@ import { cacMon, ghiMon, ghiTien, so as soDon } from './don';
 import { giaoDich, type Db } from '../db';
 import { bamMatKhau, maHoa } from './chung';
 import { CONG_BU, ghiKho } from './kho-mentor';
+import { bung, ghiHoc } from './hoc';
 import { tachHoSo } from './ho-so';
 import { ghiCap, ghiHoSo } from './tai-khoan';
 
@@ -29,10 +30,10 @@ export async function nhap(f: TepXuat): Promise<{ tab: string; sheet: number; pg
     for (const b of new Set(Object.values(BANG))) if ((await c.query(`select 1 from ${b} limit 1`)).rows[0]) khongDuCho(`Bảng ${b} đã có dữ liệu. Chỉ nhập vào database mới tạo bảng, chưa ai dùng.`);
     for (const o of doc(f, 'Tai khoan')) {
       const data = o._r.slice(6).map((x: unknown) => String(x ?? '').replace(/^~/, '')).join('') || '{}'; try { JSON.parse(data); } catch { khongDuCho(`tài khoản đuôi ${String(o.phone).slice(-3)}: dữ liệu học không đọc được`); }
-      const t = await tachHoSo(data);
-      const id = (await c.query('insert into accounts (login_phone, password_hash, temp_password_hash, temp_password_issued_at, temp_password_used_at, device_codes, owned_courses_text, revision, data, created_at, updated_at) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) returning id',
-        [o.phone, await bamMatKhau(o.h), o.tmp ? await bamMatKhau(o.tmp) : '', luc(o.reset), luc(o.tam), o.devs || [], String(o._r[4] || '').replace(/^'/, ''), so(o.rev), t.data, luc(o.at), luc(o.up) || luc(o.at)])).rows[0].id;
-      await ghiHoSo(c, id, o.name || '', t.hs);
+      const t = await tachHoSo(await bung(data));
+      const id = (await c.query('insert into accounts (login_phone, password_hash, temp_password_hash, device_codes, owned_courses_text, revision, created_at, updated_at) values ($1,$2,$3,$4,$5,$6,$7,$8) returning id',
+        [o.phone, await bamMatKhau(o.h), o.tmp && so(o.reset) > Date.now() - 864e5 ? await bamMatKhau(o.tmp) : '', o.devs || [], String(o._r[4] || '').replace(/^'/, ''), so(o.rev), luc(o.at), luc(o.up) || luc(o.at)])).rows[0].id;
+      await ghiHoc(c, id, t.data); await ghiHoSo(c, id, o.name || '', t.hs);
       for (const g of o.cap || []) await cap(c, id, o.phone, g);
     }
     for (const r of f.tab['Cap cho tai khoan moi'] || []) { const p = String(r[0]).replace(/\D/g, ''); for (const g of JSON.parse(String(r[2] || '[]'))) await cap(c, null, p, g); }
