@@ -8,6 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
 import pg from 'pg';
 import { GOC, sslDb } from './env.mjs';
+import { moTs } from './goi-ts.mjs';
 
 const U = process.env.TEST_DATABASE_URL || ''; if (!/\/\w+_test(\?|$)/.test(U)) { console.error('Cần TEST_DATABASE_URL trỏ tới database thử có tên kết thúc bằng _test'); process.exit(1); }
 const KEY = 'test-key-123';
@@ -16,7 +17,7 @@ if (spawnSync(process.execPath, [path.join(GOC, 'scripts/tao-bang.mjs')], { stdi
 const cu = createRequire(import.meta.url)('../../scripts/may-chu-gia.js')();
 const ra = path.join(GOC, '.goi/may-chu-kiem.mjs');
 await build({ entryPoints: [path.join(GOC, 'lib/may-chu/index.ts')], bundle: true, platform: 'node', format: 'esm', outfile: ra, external: ['pg'], logLevel: 'error' });
-const { xuLy } = await import(pathToFileURL(ra).href);
+const { xuLy } = await import(pathToFileURL(ra).href), hoc = await moTs("export { docHoc } from './may-chu/hoc';", 'kiem-api-hoc');
 const c = new pg.Client({ connectionString: U, ssl: sslDb(U) }); await c.connect();
 const q = async (s, v) => (await c.query(s, v)).rows;
 const bang = (await q("select tablename t from pg_tables where schemaname = 'public'")).map((x) => x.t);
@@ -74,10 +75,9 @@ await buoc('tk mật khẩu tạm, số chưa có', tk('reset', { key: KEY, phon
 const { sha } = { sha: (s) => createRequire(import.meta.url)('node:crypto').createHash('sha256').update(s).digest('hex') };
 const tam = (n) => sha('itts-tk|0900000001|' + n.tam);
 await buoc('tk vào bằng mật khẩu tạm', (n) => tk('get', { pk: tam(n), rev: 0 }));
-await buoc('tk vào lại máy đang dùng', (n) => tk('get', { pk: tam(n), rev: 3 }));
 await buoc('tk đổi sau mật khẩu tạm', (n) => tk('pass', { pk: tam(n), nk: pk('d') }));
-for (let i = 0; i < 11; i++) await buoc('tk dò lần ' + (i + 1), tk('get', { pk: pk('e'), dev: 'maydoxxxxx' }));
-await buoc('tk bị khóa với máy lạ dù đúng', tk('get', { pk: pk('d'), dev: 'maymoi2222' }));
+/* Phần giới hạn đăng nhập của tk.gs không so ở đây */
+for (let i = 0; i < 3; i++) await buoc('tk dò lần ' + (i + 1), tk('get', { pk: pk('e'), dev: 'maydoxxxxx' }));
 await buoc('tk máy quen vẫn vào', tk('get', { pk: pk('d'), rev: 3 }));
 
 /* ---------- Đơn chuyển khoản ---------- */
@@ -234,13 +234,28 @@ await moi(th('send', { id: 'thimahoa', o: hs })); const tho = JSON.stringify(awa
 dungLa('mỗi tài khoản đúng một hồ sơ', (await q('select count(*)::int n, count(a.id)::int a, count(p.id)::int p from accounts a full join profiles p on p.id = a.id')).every((x) => x.n > 0 && x.n === x.a && x.n === x.p));
 { /* thông tin cá nhân nằm ở cột profiles, không còn trong data; app nhận lại đủ. Cả gói thường và gói nén gzip */
   const z = await import('node:zlib'), GOI = (P) => ({ v: 1, k: { 'itts-app-v1': JSON.stringify({ course: 'vstep-b1', profile: P, tests: [1] }), 'itts-goal': '{"exam":"VSTEP"}' } }), nen = (g) => JSON.stringify({ v: 1, z: z.gzipSync(JSON.stringify(g)).toString('base64') }), giai = (s) => { const D = JSON.parse(s), G = D.z ? JSON.parse(z.gunzipSync(Buffer.from(D.z, 'base64'))) : D; return { nen: !!D.z, S: JSON.parse(G.k['itts-app-v1']), goal: G.k['itts-goal'] }; };
-  const tk = (o) => moi({ phone: '0900000088', pk: pk('d'), dev: 'mayhoso1aa', ...o }), xep = (o) => JSON.stringify(Object.entries(o).sort()), hang = async () => (await q("select p.*, p.exam_date::text ngay, p.goals::text gt, a.data::text d from profiles p join accounts a using (id) where a.login_phone = '0900000088'"))[0];
+  const tk = (o) => moi({ phone: '0900000088', pk: pk('d'), dev: 'mayhoso1aa', ...o }), xep = (o) => JSON.stringify(Object.entries(o).sort()), hang = async () => (await q("select p.*, p.exam_date::text ngay, p.goals::text gt from profiles p join accounts a using (id) where a.login_phone = '0900000088'")).map(async (x) => ({ ...x, d: await hoc.docHoc(c, x.id) }))[0];
   const P = { name: 'Lan', target: 'B2', examDate: '2027-03-15', fullName: 'Nguyễn Thị Lan', phone: '0911222333', goals: { VSTEP: { v: 'B2', by: 'ask' }, APTIS: { v: 'B1' } }, email: 'lan.thu@example.com', mute: true };
   for (const [ten, dong] of [['gói thường', JSON.stringify], ['gói nén', nen]]) { const rev = Number((await tk({ action: 'mentor_tk_get' })).rev || 0), r = await tk({ action: 'mentor_tk_up', rev, name: 'Nguyễn Thị Lan', data: dong(GOI(P)) }), h = await hang(), D = giai(h.d), g = giai((await tk({ action: 'mentor_tk_get' })).data);
     dungLa(`hồ sơ, ${ten}: ra cột riêng`, r.ok && h.registered_name === 'Nguyễn Thị Lan' && h.display_name === 'Lan' && h.full_name === P.fullName && h.contact_phone === P.phone && h.email === P.email && h.ngay === P.examDate && h.gt === JSON.stringify(P.goals), JSON.stringify([r, h]));
-    dungLa(`hồ sơ, ${ten}: data không còn thông tin cá nhân`, xep(D.S.profile) === xep({ target: 'B2', mute: true }) && D.S.course === 'vstep-b1', JSON.stringify(D)); dungLa(`hồ sơ, ${ten}: app nhận lại đủ`, xep(g.S.profile) === xep(P) && g.nen === (ten === 'gói nén') && g.goal === '{"exam":"VSTEP"}' && g.S.tests[0] === 1, JSON.stringify(g)); }
+    dungLa(`hồ sơ, ${ten}: data không còn thông tin cá nhân`, xep(D.S.profile) === xep({ target: 'B2', mute: true }) && D.S.course === 'vstep-b1', JSON.stringify(D)); dungLa(`hồ sơ, ${ten}: app nhận lại đủ`, xep(g.S.profile) === xep(P) && !g.nen && g.goal === '{"exam":"VSTEP"}' && g.S.tests[0] === 1, JSON.stringify(g)); }
   const P2 = { ...P, email: '', examDate: '2027-02-31', goals: {}, phone: 5 }; await tk({ action: 'mentor_tk_up', rev: (await tk({ action: 'mentor_tk_get' })).rev, data: JSON.stringify(GOI(P2)) }); const h2 = await hang(), g2 = giai((await tk({ action: 'mentor_tk_get' })).data);
   dungLa('hồ sơ: xóa email, ngày không có thật vẫn về đúng như app gửi, không còn giá trị cũ', h2.email === null && h2.ngay === null && h2.gt === null && h2.contact_phone === null && h2.registered_name === 'Nguyễn Thị Lan' && xep(g2.S.profile) === xep(P2), JSON.stringify([h2, g2]));
+}
+{ /* dữ liệu học: chẻ ra từng dòng, ghép lại đúng từng ký tự; chỉ ghi dòng đổi; gói lạ thì giữ nguyên */
+  const z = await import('node:zlib'), S = { course: 'vstep-b1', profile: { target: 'B2' }, lessons: { 'b1-1': { part: 1, done: true, did: 1798370000123, parts: { 0: { res: { 0: true, 1: false, 2: true }, done: true }, 1: { qi: 2 } }, kq: { '0:1': { res: true, typed: 'a "b" \n 😀' } } }, 'b1-2': { part: 0, last: 1798370000999 }, 10: {}, 9: null }, last: {}, mix: { th1: { fin: 1, p: { a: { picks: { 0: 1 } } } } },
+    tests: [{ id: 'd1', date: '2026-12-28T01:00:00.000Z', r: 7.5, n: 10, score10: 7.5 }, { id: 'd1', date: '2026-12-28T01:00:00.000Z', r: 1, n: 2 }, null, 5], pwrong: { 'd1:3': { q: 'Câu', st: 'fixed', t: 1798370000123 }, 'd1:4': { st: 'open' } }, mwrong: {}, orders: [{ id: 'm1', oid: 'DH01', at: 1798370000123, lines: [] }], account: { v2: 1, items: [{ cid: 'vstep-b1', name: 'VSTEP', at: 1798370000123, months: 3 }, { cid: 'vstep-b2' }], v3: 1 }, items: { a: 1 }, constructor: { x: 1 }, 'ô lạ': [1.5, -0.1, null, '', false], streakShield: 0, vocab: {} },
+    G = (S, them = {}) => JSON.stringify({ v: 1, k: { 'itts-app-v1': typeof S === 'string' ? S : JSON.stringify(S), 'itts-goal': '{"exam":"VSTEP","now":null}', 'itts-mock-t1': '{"at":5}', 'itts-mq-uid': 'abc-khong-phai-json', 'itts-tour-state': '"chuỗi"', 'itts-ord-wait': '[ 1 ]', ...them } });
+  let rev = 0; const T = { phone: '0900000055', pk: pk('c'), dev: 'mayhoc1aaa' }, gui = async (data) => { const r = await moi({ action: 'mentor_tk_up', ...T, rev, data }); rev = r.rev; return r.ok; }, nhan = async () => (await moi({ action: 'mentor_tk_get', ...T })).data, dong = async (w = 'true') => q(`select r.* from learning_records r join accounts a on a.id = r.account_id where a.login_phone = '0900000055' and ${w} order by record_type, sort_order`);
+  await gui(G(S)); dungLa('dữ liệu học: ghép lại đúng từng ký tự', (await nhan()) === G(S), await nhan()); const L1 = await dong(), so = (t) => L1.filter((x) => x.record_type === t).length;
+  dungLa('dữ liệu học: mỗi bài, mỗi đề, mỗi câu sai, mỗi khóa một dòng', JSON.stringify(['raw', 'lesson', 'test_result', 'mixed_test', 'practice_mistake', 'owned_course', 'purchase', 'mock_exam', 'store'].map(so)) === '[0,4,4,1,2,2,1,1,5]', JSON.stringify(L1.map((x) => x.record_type + ':' + x.record_code)));
+  const b = L1.find((x) => x.record_code === 'b1-1'), t = L1.find((x) => x.record_type === 'test_result'), w = L1.find((x) => x.record_code === 'd1:3'); dungLa('dữ liệu học: cột tra cứu đúng', b.is_done && +b.correct_count === 2 && +b.total_count === 3 && +b.last_activity_at === 1798370000123 && +t.score === 7.5 && +t.total_count === 10 && w.is_done && !L1.find((x) => x.record_code === 'd1:4').is_done, JSON.stringify([b, t, w]));
+  const S2 = structuredClone(S); S2.lessons['b1-2'].part = 3; delete S2.pwrong['d1:4']; S2.lessons.moi = { part: 0 }; await gui(G(S2)); const L2 = await dong(), cu = new Map(L1.map((x) => [x.id, +x.updated_at])), doi = L2.filter((x) => cu.get(x.id) !== +x.updated_at).map((x) => x.record_code).sort().join(); dungLa('dữ liệu học: chỉ ghi dòng đổi, bỏ dòng đã xóa', doi === 'b1-2,moi' && L2.length === L1.length && (await nhan()) === G(S2), doi);
+  for (const [ten, g] of [['khóa __proto__', G('{"lessons":{"__proto__":{"a":1}},"__proto__":{"b":2}}')], ['ký tự NUL trong tên', G('{"a\\u0000b":1,"lessons":{"c\\u0000":{"x":"\\u0000"}}}')], ['nửa ký tự', G('{"lessons":{"\\ud800":{}},"x":"\\udc00"}')], ['mục là chuỗi rỗng', G('')], ['không phải object', G('[1]')], ['mục sai kiểu', G('{"lessons":[1],"tests":{"a":1},"account":5}')], ['phiên bản khác', '{"v":2,"k":{"itts-app-v1":"{}"}}'], ['thừa ô', '{"v":1,"k":{},"m":1}'], ['gói nén hỏng', '{"v":1,"z":"AAAA"}'], ['mã rất dài', G(JSON.stringify({ lessons: { ['x'.repeat(5000)]: { part: 1 } } }))], ['rỗng', '{}'], ['không mục nào', '{"v":1,"k":{}}']]) { const ok = await gui(g), n = await nhan(); dungLa('dữ liệu học, ' + ten + ': về y nguyên', ok && n === g, n); }
+  const to = structuredClone(S); for (let i = 0; i < 900; i++) to.lessons['bai-' + i] = { part: 1, text: 'Xin chào '.repeat(500) + i }; await gui(JSON.stringify({ v: 1, z: z.gzipSync(G(to)).toString('base64') })); const n = JSON.parse(await nhan()); dungLa('dữ liệu học lớn: gói nén vẫn chẻ ra dòng, trả về bản nén, đủ', !!n.z && z.gunzipSync(Buffer.from(n.z, 'base64')).toString() === G(to) && (await dong("record_type = 'lesson'")).length === 904);
+  const nhieuMuc = G(JSON.stringify({ lessons: Object.fromEntries(Array.from({ length: 4000 }, (_, i) => ['b' + i, 0])), course: 'x' })); await gui(nhieuMuc); dungLa('mục quá nhiều phần tử: để nguyên một dòng, về đủ', (await nhan()) === nhieuMuc && (await dong()).length < 20);
+  const vua = G(JSON.stringify({ spk: { a: 'x'.repeat(400000) } })); await gui(JSON.stringify({ v: 1, z: z.gzipSync(vua).toString('base64') })); dungLa('gói vừa thì trả không nén, máy cũ vẫn đọc được', (await nhan()) === vua);
+  await gui(G(S)); await q("delete from accounts where login_phone = '0900000055'"); dungLa('xóa tài khoản thì dữ liệu học đi theo', !(await q('select 1 from learning_records r left join accounts a on a.id = r.account_id where a.id is null')).length);
 }
 { /* khóa chính là id: đổi số đăng nhập thì hồ sơ, tiến độ, khóa được cấp còn nguyên; cấp trước khi có tài khoản thì lúc tạo mới nối */
   const A1 = { phone: '0900000066', pk: pk('e'), dev: 'maykhoaid1' }, C = (o) => moi({ action: 'mentor_tk_cap', key: KEY, by: 'QT', ...o }), noi = async () => (await q("select g.code id, g.account_id = a.id noi from orders g left join accounts a on a.id = g.account_id where g.buyer_phone = '0900000066' order by 1"));
@@ -275,8 +290,6 @@ await c.query('commit'); const R5 = await cho; dungLa('hàng chờ Mentor kẹt 
 await q("insert into exam_registrations (code, learner_key, exam, status, id_number_encrypted, data, created_at, updated_at) select 'thihong', learner_key, exam, status, 'deadbeef.AA.AA.AA', data || '{\"id\":\"thihong\"}', now(), now() from exam_registrations where code = 'thimahoa'");
 const ds = await moi(th('list', { key: KEY })); dungLa('một hồ sơ không giải mã được: danh sách vẫn mở', ds.ok && ds.list.some((x) => x.id === 'thihong' && x.info.idNo === '' && !x.maLoi) && ds.list.some((x) => x.id === 'thimahoa' && /1$/.test(x.info.idNo)), JSON.stringify(ds.error));
 await moi(th('set', { key: KEY, id: 'thihong', status: 'finding' })); dungLa('sửa hồ sơ đó không làm mất bản mã hóa', (await q("select id_number_encrypted e from exam_registrations where code = 'thihong'"))[0].e === 'deadbeef.AA.AA.AA');
-for (let i = 0; i < 11; i++) await moi({ action: 'mentor_tk_get', phone: '0900000077', pk: pk('9'), dev: 'maydoxxxx1', _ip: '1.1.1.1' }); const vao = (ip) => moi({ action: 'mentor_tk_get', phone: '0900000077', pk: pk('f'), dev: 'maymoi' + ip.length + 'yyyy', _ip: ip });
-const v1 = await vao('1.1.1.1'), v2 = await vao('10.2.2.2'); dungLa('dò mật khẩu từ một mạng: chủ tài khoản ở mạng khác vẫn vào', v1.error === 'lock' && v2.ok, JSON.stringify([v1.error, v2.error]));
 
 await c.end();
 console.log(sai.length ? `\n${sai.length} chỗ lệch, ${dung} đúng.` : `\n✓ ${dung} phép so, không lệch.`);

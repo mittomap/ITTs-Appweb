@@ -36,6 +36,7 @@
 python3 scripts/may-chu.py & node scripts/smoke-test.js # BẮT BUỘC trước khi đẩy (Playwright, cổng 8765)
 node scripts/dong-bo-test.js --chat                      # TRƯỚC KHI BÁO XONG: tour, link chết, tên gọi cũ, sơ đồ, ảnh Sổ tay cũ; kèm phía web khi repo web đặt cạnh (~30 giây); smoke-test tự gọi (không --chat)
 node scripts/logic-test.js                               # khi đụng điều hướng, nút, con số (tiến độ, hạn, giá): 8 loại học viên + admin + Mentor (~1 phút); smoke-test tự gọi
+node scripts/man-rong-test.js                            # khi đụng cỡ hiển thị, lề trang, thanh trên, bé nổi (util.js applyUiZoom, .content, .topbar; docs/10 mục 63) (~20 giây); smoke-test tự gọi
 node scripts/cuon-test.js                                # khi đụng khối đứng yên (sticky), khung cuộn, hộp thoại dài: 28 màn, 7 cỡ màn hình (~1 phút); smoke-test tự gọi
 node scripts/ngat-dong-test.js                             # khi thêm khối, đổi cột, cỡ chữ, bề rộng: chữ rớt lẻ, gãy cụm, xuống dòng khi còn chỗ, tràn (docs/10 mục 62; ~2 phút; thêm loại người dùng, cỡ mt,bang,dt,nho để chạy một phần); smoke-test tự gọi
 node scripts/url-test.js && node scripts/link-test.js     # khi đụng URL / điều hướng (địa chỉ không dấu #: đọc A.loc.hash, không đọc location.hash) (các test khác: docs/03 mục 4)
@@ -43,7 +44,7 @@ node scripts/afi-test.js                                 # khi đụng tài tr�
 node scripts/dang-ky-thi-test.js                         # khi đụng Đăng ký thi (views/examreg.js, admin/examregs.js, thi.gs) (~40 giây, máy chủ giả); smoke-test tự gọi
 node scripts/tieng-test.js                               # khi đụng chỗ chấm từng câu, tiếng báo đúng sai (tieng.js) (~30 giây)
 node scripts/homework-test.js                            # khi đụng tài liệu, bài thầy giao (homework.js, bai.gs, mentor.gs) (~1 phút, máy chủ giả)
-node scripts/assist-test.js && node scripts/assist-ui-test.js && node scripts/assist-nut-test.js   # khi đụng trợ lý bé (assist*.js, hoi.gs) hoặc giá, chặng, Sổ tay mà bé đọc (~2 phút); smoke-test tự gọi
+node scripts/assist-test.js && node scripts/assist-ui-test.js && node scripts/assist-nut-test.js && node scripts/assist-mo-test.js   # khi đụng trợ lý bé (assist*.js, hoi.gs) hoặc giá, chặng, Sổ tay mà bé đọc (~2 phút); smoke-test tự gọi
 ./scripts/kiem-nhanh.sh                                  # chạy trọn bộ kiểm song song (~12 phút thay vì ~30), thay cho smoke-test.js; nhật ký /tmp/kiem/
 node scripts/bo-cuc-test.js                               # khi đụng bố cục, chỗ chọn, khối đầu trang (docs/14 mục 4); soi đủ mọi loại người dùng: bo-cuc.js; smoke-test tự gọi
 node scripts/toc-do.js                                   # đo tốc độ như máy yếu, mạng 3G nhanh (~3 phút); chấm điểm 10 hạng mục theo docs/15-thang-cham.md

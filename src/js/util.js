@@ -211,11 +211,25 @@ window.App = window.App || {};
      nên outerWidth / innerWidth ≈ mức zoom (0,9 khi thu 90%). Ở 100% hoặc phóng to thì tỉ số ≥ 1, không đổi gì.
      Firefox báo cả hai theo px CSS nên tỉ số luôn ≈ 1: ở đó app giữ cỡ như cài đặt. */
   A.browserZoom = () => { const o = window.outerWidth, i = window.innerWidth; if (!o || !i) return 1; const r = o / i; return r < 0.97 && r > 0.2 ? r : 1; };
+  /* Màn hình rộng (anh duyệt 28/12/2026, docs/10 mục 63): cả giao diện phóng theo cửa sổ, màn nào cũng đầy như trên laptop, không chừa hai bên trống.
+     Lấy cửa sổ 1680 × 860 px trang làm chuẩn, chiều nào chật hơn thì theo chiều đó; nhỏ hơn chuẩn thì giữ cỡ gọn đặt trong admin. Tắt ở admin › Cỡ hiển thị (DISPLAY.uiFill).
+     Trình duyệt thu nhỏ thì app vẫn đầy như cũ; người dùng phóng to (Ctrl/Cmd +) thì chữ vẫn to lên thật. Trang quản trị, Cổng Mentor không áp.
+     Khung bên của trình duyệt cũng làm trang hẹp hơn cửa sổ nhưng không làm trang thấp đi: không tính là phóng to. Đổi công thức thì đổi cả màn chờ của khách (scripts/trang-goi.js). */
+  A.rongZoom = (ui) => {
+    if (window.ITTS_ADMIN || (A.DISPLAY || {}).uiFill === false) return 0;
+    /* Phóng to thật thì phần cửa sổ ngoài trang (thanh địa chỉ, tab) tính ra khoảng 60px trở lên, toàn màn hình thì đúng 0. Firefox không báo tỉ số này: ở đó phải phóng quá mức app đang phóng thì chữ mới to thêm */
+    const r = innerWidth ? outerWidth / innerWidth : 1, thanh = outerHeight - innerHeight * r, to = r > 1.03 && (thanh >= 60 || Math.abs(thanh) <= 4) ? r : 1;
+    return Math.min(2, Math.round(Math.min((innerWidth * to) / 1680, (innerHeight * to) / 860) * (ui / 0.9) * 100) / 100);
+  };
+  let goc = '';
   A.applyUiZoom = () => {
     const de = document.documentElement; if (!de) return;
     const ui = Math.max(70, Math.min(110, Number((A.DISPLAY || {}).uiZoom) || 100)) / 100, bz = A.browserZoom();
     /* Mục tiêu: cỡ thật trên màn = cỡ đặt trong admin (90%). Trình duyệt đã thu sẵn bao nhiêu thì app thu bớt bấy nhiêu, không bao giờ phóng to hơn 100% */
-    const want = DESK && DESK.matches ? (ui < 1 ? Math.round(Math.min(1, ui / bz) * 100) / 100 : ui) : 1;
+    const nen = DESK && DESK.matches ? (ui < 1 ? Math.round(Math.min(1, ui / bz) * 100) / 100 : ui) : 1, want = DESK && DESK.matches ? Math.max(nen, A.rongZoom(ui)) : 1;
+    goc = String(nen);
+    /* Menu trái theo chiều cao thật của trang: dưới 1000px thì các mục sát lại, dưới 911px thì ẩn thêm thẻ Tiếp tục học */
+    const cao = innerHeight / want, muc = cao < 911 ? 'thap' : cao <= 1000 ? 'vua' : ''; if (muc) de.dataset.cao = muc; else delete de.dataset.cao;
     if (String(want) !== (de.style.zoom || '1')) de.style.zoom = want === 1 ? '' : String(want);
     /* Đo lại: hộp 1000px trang hiện ra bao nhiêu px màn hình; 100vh hiện ra bao nhiêu so với cao màn hình */
     const p = document.createElement('div'); p.style.cssText = 'position:fixed;left:0;top:0;width:1000px;height:100vh;visibility:hidden;pointer-events:none';
@@ -225,7 +239,7 @@ window.App = window.App || {};
     de.style.setProperty('--vf', Math.abs(vf - 1) < 0.002 ? '1' : vf.toFixed(4));
   };
   /* Đổi mức zoom trình duyệt thì cửa sổ báo resize: tính lại */
-  let rzT = 0; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { const before = document.documentElement.style.zoom; A.applyUiZoom(); if (document.documentElement.style.zoom !== before && A.reroute && !window.ITTS_ADMIN) A.reroute(); }, 150); });
+  let rzT = 0; let gocCu = null; window.addEventListener('resize', () => { if (gocCu === null) gocCu = goc; A.applyUiZoom(); /* áp ngay: các chỗ khác nghe resize sau đó đo đúng cỡ mới */ clearTimeout(rzT); rzT = setTimeout(() => { const before = gocCu; gocCu = null; if (goc !== before /* kéo cửa sổ rộng hẹp chỉ đổi cỡ, không vẽ lại trang */ && A.reroute && !window.ITTS_ADMIN) A.reroute(); }, 150); });
   if (DESK) { const re = () => A.applyUiZoom(); if (DESK.addEventListener) DESK.addEventListener('change', re); else if (DESK.addListener) DESK.addListener(re); }
 
   const svg = (d, s = 20, w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;

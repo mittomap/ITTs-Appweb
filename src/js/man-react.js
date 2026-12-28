@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 00fed3db845bea67 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 9b801930ea5bfe05 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -221,6 +221,7 @@
         ...m.path ? { path: m.path } : {},
         ...m.full ? { full: true } : {},
         ...m.bare ? { bare: true } : {},
+        ...m.none ? { none: true } : {},
         guard: () => chan,
         re: ve,
         mount(o) {
@@ -563,11 +564,13 @@
       n ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("i", { className: "cart-n", children: n }) : null
     ] });
   }
+  var NutQuanTri = () => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Html, { h: A.adminToggle ? A.adminToggle() : "" });
   function CumNut() {
     var _a;
     const chung = /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(NutGio, {}),
-      A.tourBtn ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Html, { h: A.tourBtn() }) : null
+      A.tourBtn ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Html, { h: A.tourBtn() }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(NutQuanTri, {})
     ] });
     return ((_a = A.auth) == null ? void 0 : _a.guest) ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
       chung,
@@ -611,8 +614,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h1", { children: v.title })
         ] })
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h1", { children: v.title }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Html, { h: A.adminToggle ? A.adminToggle() : "" }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "stats", children: gon2 ? null : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(CumNut, {}) })
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "stats", children: gon2 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(NutQuanTri, {}) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(CumNut, {}) })
     ] });
   }
   function Khung({ v, hash, lan: lan2 }) {
@@ -5790,6 +5792,8 @@
     const h = A.loc.hash;
     return {
       title: "Không tìm thấy",
+      none: true,
+      /* trợ lý bé biết trang này không có (assist-open.js) */
       than: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KhongThay, { rieng: /^#\/(thanh-toan\/don-hang|luyen-tap\/bai-mentor|dang-ky-thi)\//.test(h), khu: KHU.find((x) => h.indexOf(x[0] + "/") === 0) })
     };
   });

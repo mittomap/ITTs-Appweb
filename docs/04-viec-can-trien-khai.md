@@ -23,6 +23,7 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 5 | Giáo viên soát đề do AI soạn | 4 đề Tổng hợp TOEIC, đề thi thử TOEIC số 1, 9 bài TOEIC bé giảng (cả giọng đọc trong video). |
 | 5b | Khóa bớt bài học mẫu TOEIC | 9 bài TOEIC đang đặt `free: '1'` (ai cũng học được) để anh xem. Trước khi bán: trang soạn bài, ô Ai được học, chỉ để Bài 1 mở. |
 | 6 | Mở admin › Tổng quan › **Sẵn sàng mở bán**, làm hết dòng đỏ rồi bật Đang bán thật | Từ lúc bật, trang quản trị app đăng nhập bằng **mật khẩu máy chủ** (`MENTOR_KEY`), `admin / 12345` hết dùng. Máy bật phải có sẵn mật khẩu đúng. |
+| 6b | Chặn dò mật khẩu, hạn của mật khẩu tạm trên bản Next.js | Chờ phương án của anh (28/12/2026). |
 | 7 | Phân người: ai xem đơn chuyển khoản, ai giữ Zalo, khung giờ nào | App chưa nhắn tin khi có đơn mới (docs/14 mục 5). Có giờ rồi thì ghi vào chữ "trong giờ làm việc" ở trang chuyển khoản (`coWait`). |
 | 8 | Quyết cách báo đơn mới tới điện thoại nhân viên | Đề xuất: bot Telegram gọi từ `order.gs`, không tốn tiền. Cần anh tạo bot và đồng ý. |
 | 8b | Gói Chấm, chữa đề thi thử 1-1 (10 bài) chưa có chỗ dùng trong app | Mua xong app chỉ cộng `gradePacks` + 10, chưa màn nào hiện số bài còn lại, chỗ nộp hay lịch chữa (thấy 23/12/2026 khi viết popup nút chữ i). Trước khi bán: thêm chỗ nộp bài và trừ số bài, hoặc phân người nhắn Zalo hẹn lịch và ghi rõ ở biên nhận. |
@@ -157,7 +158,7 @@ Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà 
 
 ## Bản Next.js + PostgreSQL (24/12/2026)
 
-Đã viết trong `next/` (docs/luong/next-postgres.md): trang, máy chủ, database 26 bảng, kho bài tập và đề trong database, nâng cấp database theo phiên bản, xuất bản nội dung, nhập từ Google Sheet. Bản thử `admin-next/` trước đây đã hủy 15/12/2026, không liên quan.
+Đã viết trong `next/` (docs/luong/next-postgres.md): trang, máy chủ, database 27 bảng, kho bài tập và đề trong database, nâng cấp database theo phiên bản, xuất bản nội dung, nhập từ Google Sheet. Bản thử `admin-next/` trước đây đã hủy 15/12/2026, không liên quan.
 
 Còn phải làm:
 1. **Anh:** tên miền, ngày chuyển. Project Vercel, PostgreSQL, biến môi trường xong 27/12/2026; bài học, đề đã nằm trong database.

@@ -4,9 +4,12 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 28/12/2026
 
+- **Trợ lý bé báo đúng trang đã mở hay chưa** (anh: "logic trợ lý hình như gặp lỗi"): đang ở Bài 4 bấm Học tiếp Bài 4 thì bé nói đang ở đó, không còn nói chưa mở được. Rà mọi nút, thêm câu cho trang khóa, cần đăng nhập, mạng yếu. docs/luong/tro-ly-be.md, bài kiểm `scripts/assist-mo-test.js`.
+- **Màn hình rộng: app phóng theo cửa sổ cho đầy**, hai lề bằng nhau, bé không đè viền (anh duyệt mẫu). Nút Quản trị về cạnh nút Hồ sơ. docs/10 mục 63, bài kiểm `man-rong-test.js`.
 - **Kho đề đổi tên thành Luyện tập, đề demo VSTEP, APTIS thay bằng đề OLMS** (anh yêu cầu). Luyện tập có Theo dạng và Đề mini, tách từ 50 đề thi thử mỗi kỳ thi, chừa 10 đề cho Thi thử. TOEIC giữ nhãn Demo, tạm khóa. File nghe, ảnh phát từ OLMS, sẽ chuyển lên Vercel (docs/04 dòng 14b). Còn thiếu APTIS Đọc Part 4, Core. docs/02 mục 3, 5; docs/06 mục Luyện tập và Thi thử.
 - **Sửa app chỉ đẩy lên repo này, không tự lên Vercel** (anh: "khi nào anh nói đồng bộ hoặc deploy thì mới cần lên vercel"). CLAUDE.md mục Đẩy code, docs/luong/next-postgres.md mục Repo bản chép.
 - **Sơ đồ database có chú thích từng trường** (anh: "chú thích từng trường trong ảnh, liệt kê khóa chính và khóa ngoại và các trường tại sao sử dụng"): đủ 27 bảng, 191 cột, kèm nhãn chỗ nối ngầm, trùng, không dùng, nên xem lại và 8 điểm nên bàn. Chưa đổi cấu trúc. `docs/so-do-database/vi-sao.mjs`, `chu-thich.html`, lệnh `npm run so-do-anh`.
+- **Dọn bảng `accounts`** (anh yêu cầu): bỏ `data`, hai giờ của mật khẩu tạm, `failed_logins`. Dữ liệu học chuyển sang bảng `learning_records`, mỗi bài, mỗi đề một dòng. App không đổi. Chưa lên Vercel. docs/luong/next-postgres.md mục Dữ liệu học.
 - **Gộp `mentor_desk` vào `mentor_rooms`, `mentor_credits` vào `mentor_sessions`** (anh yêu cầu). Còn 26 bảng. App, Cổng Mentor, trang quản trị không đổi. Chưa lên Vercel. docs/luong/next-postgres.md mục Gộp bảng Mentor.
 - **Gộp `account_grants` vào `accounts`** bằng cột `is_granted` (anh yêu cầu). Mỗi lần trung tâm cấp khóa là một đơn 0 đồng trong `orders`. Trang quản trị, app không đổi. Chưa lên Vercel. docs/luong/next-postgres.md mục Tài khoản và hồ sơ.
 - **Thêm `payments`, `payment_events`, tách `order_items` khỏi `orders`** (anh gửi mẫu bảng). Chuyển khoản hiện nay ghi vào `payments`; `payment_events` để trống tới khi nối cổng. App gửi thêm từng món khi tạo đơn. Chưa lên Vercel. docs/luong/next-postgres.md mục Món trong đơn, thanh toán.

@@ -4,7 +4,7 @@
    2. Cột đứng yên không cuộn riêng (bài giảng, tạm tính, kết quả, học phí): cao hơn màn thì trượt tới khi lộ đáy rồi mới dính (--dinh). Cùng cách với web giới thiệu (.pl-in).
    3. Cột bài đọc chưa dính (mới mở bài, đầu trang còn chiếm chỗ): cao vừa phần màn còn thấy (--cao), để đáy bài và dấu báo luôn nằm trong màn.
    4. Trang vẽ lại (chọn đáp án, đánh dấu) thay khung mới: trả lại đúng chỗ đang đọc.
-   5. Bảng, hàng trượt ngang (anh 28/12/2026, bảng từ vựng bị cắt cột cuối mà không ai biết còn trượt được): còn nội dung phía nào thì mép phía đó mờ dần
+   5. Bảng, hàng trượt ngang (anh 28/12/2026, bảng từ vựng bị cắt cột cuối mà không ai biết còn trượt được): còn nội dung phía nào thì mép phía đó mờ dần, bảng thì đổ bóng ánh đỏ kèm mũi tên
       (data-ng: r, l, lr; app.css), trượt tới cuối thì mất. Thêm khung trượt ngang mới thì ghi vào A.NGANG; ngat-dong-test.js báo chỗ sót. */
 (function () {
   const A = (window.App = window.App || {});
@@ -23,12 +23,22 @@
     if (!el.hasAttribute('tabindex') && !el.querySelector('a[href],button,input,textarea,select,[tabindex]')) el.tabIndex = 0;
   }
   const BANG = '.table-wrap,.vt-table-wrap,.acc-table-wrap,.qtr-scroll,.st-tbl';
+  /* Bảng còn cột bên phải, vừa hiện trên màn: mũi tên nhún một lần (app.css), đứng giữa phần đang thấy; đã trượt ngang rồi thì thôi */
+  const NHUN = '.table-wrap,.vt-table-wrap,.acc-table-wrap,.qtr-scroll', nhun = new WeakSet();
+  const IO = window.IntersectionObserver ? new IntersectionObserver((es) => es.forEach((e) => {
+    const el = e.target, r = e.boundingClientRect; if (!e.isIntersecting || nhun.has(el)) return;
+    nhun.add(el); IO.unobserve(el); const z = r.width / el.offsetWidth || 1, y = (Math.max(r.top, 0) + Math.min(r.bottom, innerHeight)) / 2 - r.top - 14 * z;
+    el.style.setProperty('--ngy', Math.round(Math.max(4, Math.min(r.height - 32 * z, y)) / z) + 'px'); el.setAttribute('data-ngn', '');
+  }), { rootMargin: '0px 0px -90px' }) : null;
+  addEventListener('animationend', (e) => { if (e.animationName === 'ngchi') { e.target.removeAttribute('data-ngn'); e.target.style.removeProperty('--ngy'); } });
   function ngang(el) {
     const du = el.scrollWidth - el.clientWidth, co = du > 8 && /auto|scroll/.test(getComputedStyle(el).overflowX), trai = co ? el.scrollLeft : 0, phai = co ? du - trai : 0;
     /* Dải mờ rộng theo phần đang khuất: khuất ít mờ ít, gần tới cuối thì tan dần; khung hẹp không mờ quá 14% mỗi bên */
     const tran = Math.min(el.matches(BANG) ? 88 : 44, el.clientWidth * 0.14), rong = (x) => (x > 4 ? Math.round(Math.min(tran, x * 2)) + 'px' : '');
     [['--ngl', rong(trai)], ['--ngr', rong(phai)]].forEach(([k, v]) => { if (el.style.getPropertyValue(k) !== v) { if (v) el.style.setProperty(k, v); else el.style.removeProperty(k); } });
     gan(el, 'data-ng', (trai > 4 ? 'l' : '') + (phai > 4 ? 'r' : '') || null);
+    if (IO && el.matches(NHUN) && !nhun.has(el)) { if (trai > 4) { nhun.add(el); IO.unobserve(el); } else if (phai > 4) IO.observe(el); }
+    if (trai > 4) gan(el, 'data-ngn', null);
     if (co && !el.hasAttribute('tabindex') && !el.querySelector('a[href],button,input,textarea,select,[tabindex]')) el.tabIndex = 0;
   }
   /* Hàng thẻ vừa hiện mà thẻ đang mở nằm khuất hay nằm trong dải mờ: đưa vào giữa khung */

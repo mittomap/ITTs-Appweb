@@ -99,14 +99,14 @@
     /* Cuộn sao cho câu vừa hỏi nằm trên cùng, đọc câu trả lời từ đầu */
     const x = L[L.length - 1], me = box.querySelectorAll('.as-me'), m = me[me.length - 1]; box.scrollTop = x && x.end ? box.scrollHeight : m ? Math.max(0, m.offsetTop - 12) : 0;
   };
-  const fit = (t) => { t.style.height = 'auto'; t.style.height = Math.min(110, t.scrollHeight + 2) + 'px'; };
+  const fit = (t) => { t.style.height = 'auto'; t.style.height = Math.min(110, t.scrollHeight + 4) + 'px'; };
   const kbd = () => { if (!el || !window.visualViewport) return; const v = visualViewport, h = Math.max(0, innerHeight - v.height - v.offsetTop); el.style.setProperty('--as-kb', (h > 80 ? Math.round(h) : 0) + 'px'); };
   /* Bấm nút: mở đúng trang, đúng kỳ thi, rồi bé báo. Điện thoại: khung chat che trang nên thu lại, câu báo hiện ở bong bóng cạnh bé (tutor.js), bấm vào bong bóng là mở lại đoạn chat */
   const open = (g, m, ex) => {
     const o = { ex: ex || m.ex || '', cid: ex && ex !== m.ex ? '' : m.cid || '', goal: ex && ex !== m.ex ? '' : m.goal || '', href: m.link && g === 'link' ? m.link[1] : '' }, ph = phone(), k = key; if (ex) { m.exams = null; m.ex = ex; m.said = true; m.clr = 0; L.push({ me: 1, t: ex }); } save(); if (ph) shut();
     going = 1; A.assistGoTo(g, o).then((r) => {
-      going = 0; if (r.stay || k !== KEY()) return; const t = A.assistSay(r), z = L[L.length - 1]; if (z && z.end && z.t === t) { if (ph) A.tutorSay(t); return; }
-      L.push({ t, end: 1, soft: 1, ex: r.o.ex, said: !!r.o.ex, cid: r.o.cid, goal: r.o.goal, pick: r.ok ? A.assistNext(r, byId, L.map((x) => x.id0).filter(Boolean)) : null, go: r.ok || g === 'link' ? [] : [g] }); save(); paint(); if (ph) A.tutorSay(t);
+      if (r.old) return; going = 0; if (r.stay || k !== KEY()) return; const t = A.assistSay(r), z = L[L.length - 1]; if (z && z.end && z.t === t) { if (ph) A.tutorSay(t); return; }
+      L.push({ t, end: 1, soft: 1, ex: r.o.ex, said: !!r.o.ex, cid: r.o.cid, goal: r.o.goal, pick: r.ok ? A.assistNext(r, byId, L.map((x) => x.id0).filter(Boolean)) : null, link: !r.ok && g === 'link' && (!r.why || r.why === 'load') ? m.link : undefined, go: r.why === 'login' ? ['!login'] : r.ok || r.why === 'khoa' || g === 'link' ? [] : [g] }); save(); paint(); if (ph) A.tutorSay(t);
     });
   };
   let nha = null; const shut = () => { if (nha) { nha(); nha = null; } if (!el) return; clearTimeout(busy); busy = 0; el.remove(); el = null; document.documentElement.classList.remove('as-open'); const b = back; back = null; if (b && b.isConnected) try { b.focus({ preventScroll: true }); } catch (x) { /* bỏ qua */ } };

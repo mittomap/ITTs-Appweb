@@ -7,7 +7,7 @@
 export const NHOM = [
   { id: 'kho', ten: 'Kho bài học và kho đề', mo: 'Khóa, bài học, đề Luyện tập, đề Thi thử, từng câu hỏi', bang: ['courses', 'lessons', 'lesson_parts', 'questions', 'tests', 'orphan_lessons'] },
   { id: 'xb', ten: 'Soạn và xuất bản', mo: 'Nháp chung của đội soạn bài, các bản đã xuất bản, gói học viên tải', bang: ['content_versions', 'content_changes', 'content_drafts', 'content_packs', 'content_sources'] },
-  { id: 'tk', ten: 'Học viên', mo: 'Tài khoản, thông tin cá nhân, dữ liệu học', bang: ['accounts', 'profiles'] },
+  { id: 'tk', ten: 'Học viên', mo: 'Tài khoản, thông tin cá nhân, dữ liệu học', bang: ['accounts', 'profiles', 'learning_records'] },
   { id: 'don', ten: 'Đơn hàng và thanh toán', mo: 'Đơn mua, khóa trung tâm cấp, từng món trong đơn, từng lần thanh toán, thông báo của cổng thanh toán', bang: ['orders', 'order_items', 'payments', 'payment_events'] },
   { id: 'nop', ten: 'Đăng ký thi và bài nộp', mo: 'Hồ sơ đăng ký thi, tài liệu thầy gửi, bài học viên nộp', bang: ['exam_registrations', 'homework'] },
   { id: 'mt', ten: 'Hỏi Mentor', mo: 'Mentor, phòng, giờ trực, lượt xếp hàng gọi video, câu hỏi nhắn, buổi cộng bù, sự cố', bang: ['mentors', 'mentor_rooms', 'mentor_sessions', 'mentor_questions', 'mentor_issues'] },
@@ -44,12 +44,15 @@ export const BANG = {
   content_sources: { ten: 'Dấu lần nhập từ file', mo: 'Để lần kéo bài từ OLMS sau không đè mục đã sửa tay.', cot: {
     item_key: 'Mã mục đã nhập', content_hash: 'Dấu nội dung lúc nhập', source_file: 'Nhập từ file nào', has_newer_source: 'Nguồn có bản mới nhưng mục đã sửa tay nên giữ', imported_at: 'Lúc nhập' } },
 
-  accounts: { ten: 'Tài khoản học viên', mo: 'Mỗi học viên một dòng: đăng nhập và dữ liệu học. Thông tin cá nhân nằm ở profiles; trong data chỉ còn tên, số, email người mua ghi kèm từng đơn.', cot: {
-    id: 'Khóa chính, uuid máy chủ tự sinh, không bao giờ đổi', login_phone: 'Số đăng nhập, không trùng. Bảng khác nối bằng id, không nối bằng số này', is_granted: 'Có khóa hay ngày Mentor do trung tâm cấp. Từng lần cấp nằm ở orders, status granted', password_hash: 'Mật khẩu đã băm (scrypt), không đọc ngược được', temp_password_hash: 'Mật khẩu tạm đã băm, trung tâm cấp', temp_password_issued_at: 'Lúc cấp mật khẩu tạm, dùng được 24 giờ', temp_password_used_at: 'Lúc vào bằng mật khẩu tạm mà chưa đổi',
-    device_codes: 'Mã 8 máy gần nhất đăng nhập đúng', failed_logins: 'Số lần sai mật khẩu trong một giờ, theo từng mạng', owned_courses_text: 'Khóa đang có, ghi bằng chữ cho người đọc', revision: 'Số lần lưu, để hai máy không đè nhau', data: 'Dữ liệu học, khóa đã mua, đơn, Mentor còn lại...', created_at: 'Lúc tạo', updated_at: 'Lúc lưu gần nhất' } },
+  accounts: { ten: 'Tài khoản học viên', mo: 'Mỗi học viên một dòng, chỉ giữ việc đăng nhập. Thông tin cá nhân ở profiles, dữ liệu học ở learning_records.', cot: {
+    id: 'Khóa chính, uuid máy chủ tự sinh, không bao giờ đổi', login_phone: 'Số đăng nhập, không trùng. Bảng khác nối bằng id, không nối bằng số này', is_granted: 'Có khóa hay ngày Mentor do trung tâm cấp. Từng lần cấp nằm ở orders, status granted', password_hash: 'Mật khẩu đã băm (scrypt), không đọc ngược được', temp_password_hash: 'Mật khẩu tạm trung tâm cấp lại, đã băm, chưa ai dùng. Trống là không có',
+    device_codes: 'Mã 8 máy gần nhất đăng nhập đúng', owned_courses_text: 'Khóa đang có, ghi bằng chữ cho người đọc', revision: 'Số lần lưu, để hai máy không đè nhau', created_at: 'Lúc tạo', updated_at: 'Lúc lưu gần nhất' } },
+  learning_records: { ten: 'Dữ liệu học của học viên', mo: 'Mỗi bài học, đề đã làm, câu sai, khóa đã mua, cài đặt là một dòng. Máy chủ chẻ gói app gửi lên thành dòng, trả về thì ghép lại đúng như cũ.', cot: {
+    id: 'Khóa chính, uuid máy chủ tự sinh', account_id: 'Của tài khoản nào', record_type: 'lesson bài học, test_result lượt làm đề, test_answer bài làm gần nhất của một đề, mixed_test đề Tổng hợp, mock_exam bài Thi thử đang mở, practice_mistake câu sai Luyện tập, mock_mistake câu sai Thi thử, owned_course khóa đã mua, purchase đơn đã xong, setting mục khác của app, store ô lưu riêng trên máy, raw gói chưa chẻ được', record_code: 'Mã bài, mã đề, mã câu, mã khóa hoặc tên mục, không trùng trong cùng tài khoản và loại', sort_order: 'Thứ tự trong gói app gửi lên',
+    is_done: 'Bài đã xong, câu sai đã làm lại đúng. Trống khi loại dòng không có ý này', correct_count: 'Số câu đúng, có số lẻ khi đúng một phần', total_count: 'Tổng số câu đã chấm', score: 'Điểm quy về thang 10', last_activity_at: 'Lần học, lần làm gần nhất. Khóa đã mua thì là ngày bắt đầu', state: 'Chi tiết của riêng dòng này: đáp án từng câu, đang ở phần mấy', updated_at: 'Lần dòng này đổi gần nhất' } },
   profiles: { ten: 'Thông tin cá nhân học viên', mo: 'Quan hệ 1 - 1 với accounts: mỗi tài khoản đúng một hồ sơ, xóa tài khoản thì hồ sơ xóa theo.', cot: {
     id: 'Chung với accounts.id', registered_name: 'Họ tên trên tài khoản, app gửi lại mỗi lần lưu', display_name: 'Tên hiển thị, vd Lan', full_name: 'Họ và tên đầy đủ, học viên sửa ở trang Hồ sơ', contact_phone: 'Số điện thoại liên hệ, có thể khác số đăng nhập', email: 'Email học viên điền ở trang Hồ sơ',
-    exam_date: 'Ngày thi dự kiến của kỳ thi đang theo', goals: 'Trình độ mục tiêu từng kỳ thi', updated_at: 'Lúc app lưu hồ sơ gần nhất. Trống là thông tin cá nhân chưa tách khỏi accounts.data' } },
+    exam_date: 'Ngày thi dự kiến của kỳ thi đang theo', goals: 'Trình độ mục tiêu từng kỳ thi', updated_at: 'Lúc app lưu hồ sơ gần nhất. Trống là thông tin cá nhân chưa tách khỏi dữ liệu học' } },
   orders: { ten: 'Đơn mua, khóa trung tâm cấp', mo: 'Học viên quét QR, nhân viên xác nhận đã nhận tiền. Mỗi lần trung tâm cấp khóa là một đơn 0 đồng, status granted, cấp được trước khi số đó có tài khoản.', cot: {
     id: 'Khóa chính, uuid máy chủ tự sinh', account_id: 'Của tài khoản nào. Hiện mới ghi cho đơn trung tâm cấp; trống là số đó chưa có tài khoản, tạo tài khoản thì tự điền', note: 'Ghi chú của trung tâm. Đơn trung tâm cấp thì là lý do cấp', code: 'Mã đơn, không trùng. Đơn mua: nằm trong nội dung chuyển khoản. Đơn trung tâm cấp: mã lượt cấp do trang quản trị sinh', token_hash: 'Mã riêng của đơn đã băm, để đúng người mua mới xem được. Đơn trung tâm cấp thì trống', status: 'wait chờ tiền, paid đã nhận, off đã hủy, granted trung tâm cấp', total_amount: 'Số tiền phải chuyển, đồng. Đơn trung tâm cấp là 0', transfer_note: 'Nội dung chuyển khoản', buyer_name: 'Tên người mua', buyer_phone: 'Số điện thoại người mua, hoặc số được cấp', buyer_email: 'Email',
     received_amount: 'Số tiền khách đã chuyển khi còn thiếu hoặc đơn hủy chờ hoàn. Nhận đủ hay hoàn xong thì về 0; tính doanh thu bằng total_amount của đơn paid', cancel_reason: 'Lý do hủy, học viên đọc được', refunded_amount: 'Số tiền đã hoàn', refunded_by: 'Người hoàn tiền, là tên gõ tay', processed_by: 'Người xác nhận, hủy hoặc cấp, là tên gõ tay. Học viên tự bỏ đơn thì ghi Học viên đổi đơn', created_at: 'Lúc đặt, hoặc lúc cấp', payment_reported_at: 'Lúc học viên báo đã chuyển', underpaid_at: 'Lúc báo chuyển thiếu', processed_at: 'Lúc xác nhận hoặc hủy. Đơn trung tâm cấp: lúc app của học viên nhận, trống là chưa nhận', refunded_at: 'Lúc hoàn tiền' } },
@@ -82,8 +85,8 @@ export const BANG = {
 export const LIEN = [
   ['courses.last_changed_version', 'content_versions.version_number', 'bản xuất bản đổi gần nhất'], ['lessons.last_changed_version', 'content_versions.version_number', 'bản xuất bản đổi gần nhất'], ['tests.last_changed_version', 'content_versions.version_number', 'bản xuất bản đổi gần nhất'], ['content_packs.version_number', 'content_versions.version_number', 'gói dựng cho bản nào'],
   ['order_items.course_code', 'courses.code', 'mã khóa ghi bằng chữ, để khóa đổi hay xóa thì đơn cũ vẫn còn'],
-  ['orders.code', 'accounts.data', 'mã đơn nằm trong dữ liệu của học viên đã mua'],
-  ['exam_registrations.learner_key', 'accounts.data', 'băm từ mã riêng của học viên (itts-mq-uid) nằm trong data'], ['homework.learner_key', 'accounts.data', 'băm từ mã riêng của học viên (itts-mq-uid) nằm trong data'], ['mentor_sessions.learner_key', 'accounts.data', 'băm từ mã riêng của học viên (itts-mq-uid) nằm trong data'], ['mentor_questions.learner_key', 'accounts.data', 'băm từ mã riêng của học viên (itts-mq-uid) nằm trong data'],
+  ['orders.code', 'learning_records.record_code', 'mã đơn trong dòng purchase của học viên đã mua'],
+  ['exam_registrations.learner_key', 'learning_records.state', 'băm từ mã riêng của học viên, dòng store itts-mq-uid'], ['homework.learner_key', 'learning_records.state', 'băm từ mã riêng của học viên, dòng store itts-mq-uid'], ['mentor_sessions.learner_key', 'learning_records.state', 'băm từ mã riêng của học viên, dòng store itts-mq-uid'], ['mentor_questions.learner_key', 'learning_records.state', 'băm từ mã riêng của học viên, dòng store itts-mq-uid'],
   ['mentors.room_codes', 'mentor_rooms.code', 'mã các phòng được trực'], ['mentor_sessions.room_code', 'mentor_rooms.code', 'mã phòng đã gặp'],
   ...['drafts', 'changes', 'sources'].map((x) => [`content_${x}.item_key`, 'lessons.code', 'mã ghép: khoa:<khóa>, bai:<khóa>:<bài>, de:<đề>, thi:<đề>', 'khóa, bài học hoặc đề']), ['content_packs.name', 'courses.code', 'mã khóa nằm trong tên gói']
 ];
@@ -456,23 +459,25 @@ docs[].text | chữ[] | Từng đoạn
 qs | [câu hỏi, phương án[], đáp án, giải thích][] | Các câu của nhóm`) }
 ];
 
-/* ================= Dữ liệu học viên: accounts.data ================= */
+/* ================= Dữ liệu học viên: learning_records.state ================= */
 Object.assign(JSON_, {
-  'accounts.data': { ten: 'Túi dữ liệu của học viên', mo: 'Bên trong là các mục app lưu trên máy học viên, gửi lên nguyên văn. Quá 260.000 ký tự thì nén lại.', cay: `
-v | số | Phiên bản cách lưu, đang là 1
-k | object | Các mục, mỗi mục là một chuỗi JSON
-k.itts-app-v1 | chữ JSON | Kho chính: tiến độ, khóa đã mua, điểm, câu sai. Xem bảng ngay dưới
-k.itts-goal | chữ JSON | Câu trả lời ở form Tư vấn đạt mục tiêu
-k.itts-mock-{đề} | chữ JSON | Bài Thi thử đang làm hoặc đã nộp
-k.itts-ord-wait | chữ JSON | Đơn chuyển khoản đang chờ
-k.itts-tour-state | chữ JSON | Hướng dẫn đã xem tới đâu
-k.itts-mq-uid | chữ | Mã riêng của học viên ở phòng Mentor. Băm mã này ra cột learner_key của các bảng Mentor, bài nộp, đăng ký thi
-z | chữ, base64 | Bản nén gzip của k, dùng thay k khi dữ liệu lớn` },
+  'learning_records.state': { ten: 'Chi tiết của một dòng dữ liệu học', mo: 'Hình dạng tùy record_type. Từng trường xem ở các bảng dưới.', cay: `
+lesson | object | Một mục lessons.{bài} của Kho chính
+test_result | object | Một phần tử tests[]
+test_answer | object | Một mục last.{đề}
+mixed_test | object | Một mục mix.{đề}
+practice_mistake, mock_mistake | object | Một mục pwrong.{câu}, mwrong.{câu}
+owned_course | object | Một phần tử account.items[]
+purchase | object | Một phần tử orders[]
+setting | chữ, số, danh sách hoặc object | Mục còn lại của Kho chính, record_code là tên mục. Mục đã chẻ ra dòng riêng thì chỉ còn vỏ trống
+mock_exam | object | Bài Thi thử itts-mock-{đề}
+store | object hoặc chữ | Ô lưu riêng trên máy: itts-goal, itts-tour-state, itts-ord-wait. itts-mq-uid là mã riêng của học viên ở phòng Mentor, băm ra cột learner_key. itts-app-v1 là trống vì đã chẻ ra
+raw | object | Nguyên gói app gửi, khi máy chủ không chẻ được` },
   'profiles.goals': { ten: 'Trình độ mục tiêu', cay: `
 {kỳ thi} | object | VSTEP, APTIS hoặc TOEIC
 {kỳ thi}.v | chữ | Đầu ra, vd B2
 {kỳ thi}.by | chữ | ask từ form tư vấn, self tự chọn` },
-  'itts-app-v1': { ten: 'Kho chính của học viên', o: 'accounts.data.k', nhom: [
+  'itts-app-v1': { ten: 'Kho chính của học viên', o: 'learning_records.state', nhom: [
     ['Hồ sơ, mục tiêu', `
 profile | object | Cài đặt học tập. Tên, số điện thoại, email, ngày thi, đầu ra nằm ở bảng profiles; ô nào học viên để trống thì chỉ có chuỗi rỗng ở đây
 profile.target | chữ | Đầu ra của bản lưu cũ, nay dùng profiles.goals
@@ -812,7 +817,7 @@ demo0 | [lượt làm bài, bài test, đơn, ms] | Số liệu lúc nạp mẫu
   'Trạng thái một câu': { ten: 'Trạng thái một câu đang làm', o: 'lessons.{bài}.dr, kq, wrong', mo: 'Dùng chung cho mọi dạng câu mới.', cay: `
 &cau
 sub | object[] | Bài nhiều câu nhỏ: trạng thái từng câu nhỏ, cùng bộ trường này` },
-  'itts-goal': { ten: 'Form Tư vấn đạt mục tiêu', o: 'accounts.data.k', cay: `
+  'itts-goal': { ten: 'Form Tư vấn đạt mục tiêu', o: 'learning_records.state', cay: `
 exam | chữ | Kỳ thi
 goal | chữ | Mức cần đạt
 nowMode | chữ | self tự chọn trình độ, test làm bài kiểm tra
@@ -840,7 +845,7 @@ nhap | số | 1 là đang chọn dở
 nhapK | chữ | Dở từ câu hỏi nào
 tOpen | đúng/sai | Đang mở bài kiểm tra
 undo | object hoặc trống | Lựa chọn trước khi bấm Theo gợi ý tối ưu` },
-  'itts-mock-{đề}': { ten: 'Bài Thi thử', o: 'accounts.data.k', cay: `
+  'itts-mock-{đề}': { ten: 'Bài Thi thử', o: 'learning_records.state', cay: `
 ans | object[] | Đáp án từng phần của đề nhiều phần. Câu Nói và câu dạng mới thì xem Trạng thái một câu
 wb | chữ[] | Các câu viết lại ở phần Viết câu, đề nhiều phần
 wt | chữ[] | Bài viết của từng part, đề nhiều phần
@@ -866,7 +871,7 @@ tm.L | object | Phần Nghe
 tm.R | object | Phần Đọc, cùng bộ trường với tm.L
 tm.tab | {phần: số[]} | Giây ở từng thẻ
 tm.mk | số | Mốc đang tính dở` },
-  'itts-ord-wait': { ten: 'Đơn chuyển khoản đang chờ', o: 'accounts.data.k', mo: 'Là một danh sách, mỗi đơn một phần tử.', cay: `
+  'itts-ord-wait': { ten: 'Đơn chuyển khoản đang chờ', o: 'learning_records.state', mo: 'Là một danh sách, mỗi đơn một phần tử.', cay: `
 [].oid | chữ | Mã đơn, khớp orders.id
 [].tok | chữ | Mã riêng của đơn, để hỏi máy chủ
 [].at | số, ms | Lúc đặt
@@ -928,7 +933,7 @@ tm.mk | số | Mốc đang tính dở` },
 [].snap.fx.lines[].days | số | Số ngày Mentor
 [].snap.fx.lines[].gift | đúng/sai | Module tặng, giá 0 đồng
 [].snap.fx.lines[].wait | đúng/sai | Khóa đang mở dần` },
-  'itts-tour-state': { ten: 'Hướng dẫn đã xem', o: 'accounts.data.k', cay: `
+  'itts-tour-state': { ten: 'Hướng dẫn đã xem', o: 'learning_records.state', cay: `
 pages | {trang: object} | Từng trang
 pages.{trang}.done | số | 1 là đã xem xong hoặc đã đóng
 pages.{trang}.ids | chữ[] | Các bước đã xem
@@ -1197,11 +1202,6 @@ mq_ztok | object | Vé gọi Zoom, hết hạn sau khoảng một giờ
 mq_nowr2_{phòng Zoom} | object | Đã tắt phòng chờ của phòng Zoom này chưa
 {tên}.v | chữ | Giá trị
 {tên}.e | số, ms | Hết hạn lúc nào` },
-  'accounts.failed_logins': { ten: 'Đếm sai mật khẩu học viên', mo: 'Đúng mật khẩu thì mạng đó về 0. Cấp mật khẩu tạm thì xóa hết.', cay: `
-|{mạng} | object | Một mạng, sai 10 lần thì chờ một giờ
-chung | object | Mọi mạng cộng lại, sai 60 lần thì khóa chung một giờ, máy quen vẫn vào được
-{mạng}.n | số | Sai mấy lần
-{mạng}.e | số, ms | Hết hạn lúc nào` },
   'mentor_rooms.failed_logins': { ten: 'Đếm sai mật khẩu quản trị, mã Mentor', mo: 'Giữ 500 mạng, ưu tiên mạng đang bị chặn.', cay: `
 {mạng}.k | chữ[] | Dấu của các mật khẩu khác nhau đã thử, đủ 20 thì mạng đó chờ 10 phút
 {mạng}.e | số, ms | Hết hạn lúc nào` },
@@ -1222,7 +1222,7 @@ export const ND = {
   VSTEP_LEVELS: ['Khóa, kỳ thi', 'Quy điểm VSTEP ra bậc', { band: 'Khoảng điểm. Số nhỏ nhất là mốc xếp bậc cho thi thử, luyện tập', level: 'Bậc', note: 'Ghi chú' }],
   QTYPES: ['Khóa, kỳ thi', 'Các dạng câu để thống kê điểm mạnh, yếu', { name: 'Tên dạng', skill: 'Kỹ năng', tip: 'Cách làm' }],
   RULES: ['Quy tắc học', 'Các quy tắc, bật tắt, thời gian', { seo: 'Tiêu đề, mô tả từng trang khi cho Google hiện app', unlockPct: '% câu đúng để gợi ý học phần sau', typeMin: 'Cần ít nhất mấy câu mới đánh giá một dạng', typeRecent: 'Chỉ tính mấy câu gần nhất của mỗi dạng', planMins: 'Các lựa chọn số phút học mỗi ngày', streakShields: 'Lượt giữ chuỗi tặng sẵn', offline: 'Mất mạng vẫn học tiếp phần đã tải', passageOpen: 'Mở sẵn bài đọc ở Luyện nhanh, Luyện dạng câu, bài Mentor giao, Sổ câu sai', ownExamsOnly: 'Luyện tập, Thi thử chỉ hiện kỳ thi đã mua', demoNames: 'Tên học viên mẫu', selling: 'Đang bán thật', nguonOn: 'Hiện nhãn OLMS / Demo', googleOn: 'Cho Google hiện app', demoAll: 'Tài khoản admin, Dùng thử có đủ mọi khóa', demoAccount: 'Nạp dữ liệu mẫu cho tài khoản demo và admin. Tự tắt khi đang bán thật', trialSes: 'Số bài học thử khi chưa mua hoặc khóa đã hết hạn', termOpenEx: 'Kỳ thi có khóa đang mở dần', demoQ: 'Câu mẫu để gửi người khác xem', spkDraft: 'Cho soạn bài trước khi nói', spkWpm: 'Tốc độ nói, từ mỗi phút', ansSound: 'Tiếng báo đúng, sai', ansVol: 'Âm lượng tiếng báo', partial: 'Chấm từng phần câu nhiều ý', partialKeep: 'Câu nhiều ý: đúng từ bao nhiêu % thì bé không tính là sai liên tiếp', tvPass: '% câu đúng để đạt một video', setPass: 'Bài nhiều câu trên một trang: đúng từ bao nhiêu % thì được trọn điểm', tvOkSecs: 'Video: đúng thì chạy tiếp sau mấy giây', tvBrSecs: 'Video: mấy giây thì sang đoạn giảng riêng', tvNoSecs: 'Video: sai thì chờ mấy giây', tvCueSecs: 'Video: báo trước câu hỏi mấy giây', tvBeat: 'Video: dừng xong nghỉ mấy giây', tvBackSecs: 'Video: trả lời xong lùi mấy giây', tvLoop: 'Video: xem lại một đoạn tối đa mấy lần', guestPractice: 'Khách làm thử mấy đề Luyện tập', guestMocks: 'Khách làm thử mấy đề Thi thử', titleHint: 'Học tới bao nhiêu % thì nhắc danh hiệu', odds: 'Nhà tiên tri: cách tính tỷ lệ đậu', wScore: 'Trọng số điểm', wProgress: 'Trọng số tiến độ', wHabit: 'Trọng số đều đặn', wTime: 'Trọng số thời gian còn lại', minTests: 'Cần ít nhất mấy bài có điểm', recent: 'Tính mấy bài gần nhất', lv1: 'Mốc đổi lời 1', lv2: 'Mốc đổi lời 2', lv3: 'Mốc đổi lời 3' }],
-  DISPLAY: ['Quy tắc học', 'Cỡ chữ, số dòng mỗi trang, thời gian thông báo', { uiZoom: 'Cỡ chữ, khoảng cách trên máy tính, 70 đến 110 %', greetPhone: 'Hiện lời chào trên điện thoại', perPage: 'Số dòng mỗi trang ở app', perPageAdmin: 'Số dòng mỗi trang ở admin', toastSecs: 'Thông báo ngắn hiện mấy giây', toastLongSecs: 'Thông báo dài hiện mấy giây', toastNearSecs: 'Thông báo cạnh nút hiện mấy giây' }],
+  DISPLAY: ['Quy tắc học', 'Cỡ chữ, số dòng mỗi trang, thời gian thông báo', { uiZoom: 'Cỡ chữ, khoảng cách trên máy tính, 70 đến 110 %', uiFill: 'Màn hình rộng thì phóng app theo cho đầy', greetPhone: 'Hiện lời chào trên điện thoại', perPage: 'Số dòng mỗi trang ở app', perPageAdmin: 'Số dòng mỗi trang ở admin', toastSecs: 'Thông báo ngắn hiện mấy giây', toastLongSecs: 'Thông báo dài hiện mấy giây', toastNearSecs: 'Thông báo cạnh nút hiện mấy giây' }],
   LESSON_RANKS: ['Quy tắc học', 'Danh hiệu cuối mỗi phần', { min: 'Từ bao nhiêu % đúng', title: 'Tên danh hiệu', desc: 'Lời kèm' }], COURSE_TITLES: ['Quy tắc học', 'Danh hiệu sưu tầm', { id: 'Mã', title: 'Tên danh hiệu', desc: 'Lời kèm', pic: 'Hình', color: 'Màu', rule: 'Loại điều kiện', n: 'Mốc cần đạt', course: 'Tính ở khóa nào', exam: 'Tính ở kỳ thi nào', how: 'Lời giải thích cách đạt', on: 'Đang dùng' }],
   APP_PLANS: ['Giá, ưu đãi', 'Gói theo khóa, cách bán cũ', { id: 'Mã gói', name: 'Tên gói', sub: 'Dòng phụ', price: 'Giá, đồng', priceBy: 'Giá riêng theo kỳ thi', months: 'Số tháng', bundle: 'Là gói trọn bộ', giftMentor: 'Tặng mấy ngày Mentor', giftModule: 'Tặng mấy module', best: 'Gắn nhãn nên chọn', mentorMonths: 'Tặng mấy tháng Mentor' }],
   PROMOS: ['Giá, ưu đãi', 'Mã giảm giá', { code: 'Mã', name: 'Tên', pct: 'Giảm %', amount: 'Giảm số tiền', camp: 'Dùng chung được với chiến dịch', until: 'Hạn dùng', active: 'Đang dùng', note: 'Ghi chú' }],

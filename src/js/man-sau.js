@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 00fed3db845bea67 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 9b801930ea5bfe05 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -11382,6 +11382,11 @@
             " ",
             /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { className: "pl", children: q.sample })
           ] }) : /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("p", { children: (0, import_app50.chu)("lsNoSample", "Bạn nghe lại phần ghi âm rồi so với tiêu chí tự chấm nhé.") }),
+          q.sampleAudio ? /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("button", { type: "button", className: "btn btn-sm b-o", "data-nghemau": "", onClick: () => M.phat(q.sampleAudio), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_chung53.Icon, { ve: G.playing ? "stop" : "play", s: 16 }),
+            " ",
+            G.playing ? (0, import_app50.chu)("lsMauDung", "Dừng") : (0, import_app50.chu)("lsMauNghe", "Nghe bài mẫu")
+          ] }) }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(LuuY, { q })
         ] });
       if (q.kind === "mw") return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("p", { children: (0, import_app50.chu)("qxMwDone", "Bài mẫu hiện dưới từng ô để bạn so.") });
@@ -11553,6 +11558,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("b", { children: (0, import_app51.chu)("lsNote", "Lưu ý") }),
         /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("p", { className: "pl", children: q.note })
       ] }) : null,
+      q.audio ? /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(ONghe2, { M, q, doc: q.audio, ten: (0, import_app51.chu)("lsNgheBo", "Nghe cả bộ") }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("div", { className: "flash", children: q.items.map((w, i) => {
         const mo2 = G.flipped.includes(i) && !(G.up || []).includes(i), pic = duHinh && hinh(w), art = import_app51.A.wordArt(w[0], "Bài " + M.S.no);
         return /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(

@@ -1,27 +1,20 @@
 /* Tài khoản học viên: đổi máy, mất máy vẫn còn khóa và tiến độ (chuyển từ tk.gs). Phía app: src/js/dong-bo.js, action mentor_tk_*.
-   Hai bảng quan hệ 1 - 1, chung khóa chính id (login_phone chỉ là số đăng nhập, không trùng): accounts (đăng nhập, tiến độ học), profiles (thông tin cá nhân, ho-so.ts). Thiếu một bên thì database từ chối.
-   Hai máy cùng học: revision (app gọi là rev) là số lần lưu, máy gửi rev cũ nhận lại bản mới để tự gộp rồi gửi lại. Sai 10 lần trong một giờ từ một mạng thì mạng đó chờ một giờ (máy quen vẫn vào được). */
+   Hai bảng quan hệ 1 - 1, chung khóa chính id (login_phone chỉ là số đăng nhập, không trùng): accounts (đăng nhập), profiles (thông tin cá nhân, ho-so.ts). Thiếu một bên thì database từ chối.
+   Tiến độ học, khóa đã mua nằm ở learning_records, mỗi bài, mỗi đề một dòng (hoc.ts).
+   Hai máy cùng học: revision (app gọi là rev) là số lần lưu, máy gửi rev cũ nhận lại bản mới để tự gộp rồi gửi lại. */
 import { randomInt } from 'node:crypto';
 import { db, giaoDich, type Db } from '../db';
 import { bam, bamMatKhau, chu, chuTho, dungMatKhau, laQuanTri, loi, ngayGio, SAI_KHOA, sha, type P, type TraLoi } from './chung';
 import { ghiMon } from './don';
+import { bung, docHoc, ghiHoc, goiTra } from './hoc';
 import { COT_HO_SO, ghepHoSo, tachHoSo, type HoSo } from './ho-so';
 
 const TO_DA = 4_000_000; /* một tài khoản tối đa 4 triệu ký tự; app tự nén khi quá 260.000 */
-const NGAY = 864e5;
-type TK = { id: string; login_phone: string; registered_name: string; password_hash: string; temp_password_hash: string; temp_password_issued_at: Date | null; temp_password_used_at: Date | null; device_codes: string[]; owned_courses_text: string; revision: number; failed_logins: Sai; created_at: Date; updated_at: Date; data: string /* đã tách hồ sơ */ } & HoSo;
+type TK = { id: string; login_phone: string; registered_name: string; password_hash: string; temp_password_hash: string; device_codes: string[]; owned_courses_text: string; revision: number; created_at: Date; updated_at: Date; } & HoSo;
 const soDT = (v: unknown) => { const s = String(v || '').replace(/\D/g, ''); return /^0\d{9}$/.test(s) ? s : ''; };
 const dauBam = (v: unknown) => (/^[a-f0-9]{64}$/.test(String(v || '')) ? String(v) : '');
 const may = (v: unknown) => (/^[a-z0-9]{8,40}$/.test(String(v || '')) ? String(v) : '');
-const tim = async (c: Db, phone: string): Promise<TK | undefined> => (await c.query('select a.id, a.login_phone, a.password_hash, a.temp_password_hash, a.temp_password_issued_at, a.temp_password_used_at, a.device_codes, a.owned_courses_text, a.revision, a.failed_logins, a.created_at, a.updated_at, a.data::text as data, p.registered_name, p.display_name, p.full_name, p.contact_phone, p.email, p.exam_date::text as exam_date, p.goals::text as goals from accounts a join profiles p on p.id = a.id where a.login_phone = $1 for update', [phone])).rows[0];
-/* Sai 10 lần từ một mạng thì mạng đó chờ một giờ, chủ tài khoản ở mạng khác vẫn vào được; sai 60 lần từ mọi nơi mới khóa chung */
-type Sai = Record<string, { n: number; e: number }>; /* mạng, hoặc 'chung' cho mọi nơi cộng lại: sai mấy lần, hết hạn lúc nào (một giờ sau lần sai gần nhất) */
-const conHan = (o: TK): Sai => Object.fromEntries(Object.entries(o.failed_logins).filter(([, x]) => x.e > Date.now()));
-const biKhoa = (o: TK, ip = '') => { const S = conHan(o); return (S['|' + ip]?.n || 0) >= 10 || (S.chung?.n || 0) >= 60; };
-const ghiSai = async (c: Db, o: TK, S: Sai) => { o.failed_logins = S; await c.query('update accounts set failed_logins = $2 where id = $1', [o.id, JSON.stringify(S)]); };
-/* Trả lỗi là trả về, không ném, nên giao dịch vẫn ghi lần đếm này; dòng tài khoản đang được giữ (for update) nên không mất lần nào. Trong giao dịch chỉ dùng c: xin thêm kết nối từ db là nghẽn khi đông người */
-const sai = async (c: Db, o: TK, ip = '') => { const S = conHan(o); for (const k of ['|' + ip, 'chung']) S[k] = { n: (S[k]?.n || 0) + 1, e: Date.now() + 3600e3 }; await ghiSai(c, o, S); return loi(biKhoa(o, ip) ? 'lock' : 'pass'); };
-
+const tim = async (c: Db, phone: string): Promise<TK | undefined> => (await c.query('select a.id, a.login_phone, a.password_hash, a.temp_password_hash, a.device_codes, a.owned_courses_text, a.revision, a.created_at, a.updated_at, p.registered_name, p.display_name, p.full_name, p.contact_phone, p.email, p.exam_date::text as exam_date, p.goals::text as goals from accounts a join profiles p on p.id = a.id where a.login_phone = $1 for update', [phone])).rows[0];
 /* Mỗi lần trung tâm cấp là một đơn 0 đồng: orders.status 'granted', created_at lúc cấp, processed_at lúc app nhận, món ở order_items. accounts.is_granted chỉ để biết nhanh ai từng được cấp.
    Nối với tài khoản bằng account_id; cấp trước khi có tài khoản thì trống, tìm theo số. $1: id tài khoản hoặc null, $2: số */
 const CUA = "status = 'granted' and (account_id = $1 or (account_id is null and processed_at is null and buyer_phone = $2))";
@@ -38,31 +31,25 @@ export async function ghiCap(c: Db, id: string | null, phone: string, g: { id: s
   await ghiMon(c, d.id, [...(g.thang ? [{ ...mon, item_type: 'course', name: `${g.kt} ${g.thang} tháng`, exam: g.kt, months: g.thang, quantity: 1 }] : []), ...(g.ngay ? [{ ...mon, item_type: 'mentor', name: `${g.ngay} ngày Mentor`, exam: '', months: 0, quantity: g.ngay }] : [])]);
   if (id) await danhDau(c, id); return true;
 }
-const ra = async (c: Db, o: TK, rev: unknown): Promise<TraLoi> => ({ ok: true, name: o.registered_name, at: ngayGio(o.created_at), up: ngayGio(o.updated_at), rev: o.revision, tam: o.temp_password_used_at ? 1 : 0, same: Number(rev) === o.revision ? 1 : 0, cap: await cap(c, o.id, o.login_phone), data: Number(rev) === o.revision ? '' : await ghepHoSo(o.data, o) });
+const ra = async (c: Db, o: TK, rev: unknown, tam = false): Promise<TraLoi> => ({ ok: true, name: o.registered_name, at: ngayGio(o.created_at), up: ngayGio(o.updated_at), rev: o.revision, tam: tam ? 1 : 0, same: Number(rev) === o.revision ? 1 : 0, cap: await cap(c, o.id, o.login_phone), data: Number(rev) === o.revision ? '' : await goiTra(await ghepHoSo(await docHoc(c, o.id), o)) });
 
 /* Mở tài khoản. e: câu lỗi; moi: có thay đổi phải ghi (máy mới, vừa dùng mật khẩu tạm) */
 async function mo(c: Db, o: TK, p: P): Promise<{ e?: TraLoi; moi?: Partial<TK> }> {
   const pk = dauBam(p.pk), dev = may(p.dev), biet = !!dev && o.device_codes.includes(dev), s = bam('tk|' + pk);
-  if (!biet && biKhoa(o, p._ip)) return { e: loi('lock') };
-  if (o.temp_password_hash && (await dungMatKhau(s, o.temp_password_hash))) {
-    if (Date.now() - ngayGio(o.temp_password_issued_at) > NGAY) return { e: loi('het') };
-    return { moi: { password_hash: o.temp_password_hash, temp_password_hash: '', temp_password_issued_at: null, temp_password_used_at: new Date(), device_codes: dev ? [dev] : [] } };
-  }
-  if (!(await dungMatKhau(s, o.password_hash))) return { e: await sai(c, o, p._ip) };
-  if (o.temp_password_used_at && !biet && Date.now() - ngayGio(o.temp_password_used_at) > 3 * NGAY) return { e: loi('het') }; /* mật khẩu tạm chưa đổi sau 3 ngày: chỉ máy đang dùng còn vào được */
-  if (!biet && o.failed_logins['|' + (p._ip || '')]) { const { ['|' + (p._ip || '')]: _bo, ...S } = conHan(o); await ghiSai(c, o, S); } /* gõ nhầm vài lần rồi đúng: đếm lại từ đầu */
+  if (o.temp_password_hash && (await dungMatKhau(s, o.temp_password_hash))) return { moi: { password_hash: o.temp_password_hash, temp_password_hash: '', device_codes: dev ? [dev] : [] } }; /* dùng xong thành mật khẩu chính, mật khẩu cũ và máy cũ hết hiệu lực */
+  if (!(await dungMatKhau(s, o.password_hash))) return { e: loi('pass') };
   return dev && !biet ? { moi: { device_codes: [...o.device_codes, dev].slice(-8) } } : {};
 }
-const ghi = async (c: Db, o: TK) => { await c.query('update accounts set password_hash=$2, temp_password_hash=$3, temp_password_issued_at=$4, temp_password_used_at=$5, device_codes=$6, owned_courses_text=$7, revision=$8, updated_at=$9, data=$10 where id=$1',
-  [o.id, o.password_hash, o.temp_password_hash, o.temp_password_issued_at, o.temp_password_used_at, o.device_codes, o.owned_courses_text, o.revision, o.updated_at, o.data]); };
+const ghi = async (c: Db, o: TK) => { await c.query('update accounts set password_hash=$2, temp_password_hash=$3, device_codes=$4, owned_courses_text=$5, revision=$6, updated_at=$7 where id=$1',
+  [o.id, o.password_hash, o.temp_password_hash, o.device_codes, o.owned_courses_text, o.revision, o.updated_at]); };
 export const ghiHoSo = async (c: Db, id: string, name: string, hs: HoSo) => { await c.query(`insert into profiles (id, registered_name, ${COT_HO_SO.join(', ')}, updated_at) values ($1,$2,$3,$4,$5,$6,$7,$8,now())
   on conflict (id) do update set registered_name = excluded.registered_name, ${COT_HO_SO.map((k) => `${k} = excluded.${k}`).join(', ')}, updated_at = excluded.updated_at`, [id, name, ...COT_HO_SO.map((k) => hs[k])]); };
 
-/* Tài khoản có từ trước khi có profiles: tách một lần (scripts/tach-ho-so.mjs). Không đổi rev: máy học viên không phải tải lại */
-export async function tachHoSoCu(): Promise<number> {
-  const L = (await db.query('select a.login_phone from profiles p join accounts a on a.id = p.id where p.updated_at is null order by a.created_at')).rows;
-  for (const { login_phone: phone } of L) await giaoDich('tk:' + phone, async (c) => { const o = await tim(c, phone); if (!o) return; const t = await tachHoSo(await ghepHoSo(o.data, o)); await c.query('update accounts set data = $2 where id = $1', [o.id, t.data]); await ghiHoSo(c, o.id, o.registered_name, t.hs); });
-  return L.length;
+/* Tài khoản có từ trước khi có profiles, learning_records: tách một lần (scripts/tach-ho-so.mjs). Không đổi rev: máy học viên không phải tải lại. Gói không chẻ được thì còn nguyên, lần sau thử lại. Trả về số tài khoản vừa tách */
+export async function tachHocCu(): Promise<number> {
+  const L = (await db.query("select a.login_phone, p.updated_at is null moi from accounts a join profiles p on p.id = a.id where p.updated_at is null or exists (select 1 from learning_records r where r.account_id = a.id and r.record_type = 'raw') order by a.created_at")).rows; let n = 0;
+  for (const { login_phone: phone, moi } of L) await giaoDich('tk:' + phone, async (c) => { const o = await tim(c, phone); if (!o) return; const t = await tachHoSo(await ghepHoSo(await bung(await docHoc(c, o.id)), o)); if ((await ghiHoc(c, o.id, t.data)) || moi) n++; await ghiHoSo(c, o.id, o.registered_name, t.hs); });
+  return n;
 }
 
 /* Học viên được cấp lại mật khẩu: báo web giới thiệu bỏ dấu mật khẩu cũ trên các suất tài trợ của số này (afi.gs afiQuen) */
@@ -78,7 +65,7 @@ export async function taiKhoan(p: P): Promise<TraLoi> {
     if (!laQuanTri(p.key)) return SAI_KHOA;
     if (act === 'reset') {
       const tam = String(randomInt(100000, 1000000)), h = await bamMatKhau(bam('tk|' + sha('itts-tk|' + phone + '|' + tam))); /* app băm giống js/dong-bo.js (mark) */
-      const r = phone ? await db.query('update accounts a set temp_password_hash = $2, temp_password_issued_at = now(), failed_logins = default from profiles p where a.login_phone = $1 and p.id = a.id returning p.registered_name', [phone, h]) : null;
+      const r = phone ? await db.query('update accounts a set temp_password_hash = $2 from profiles p where a.login_phone = $1 and p.id = a.id returning p.registered_name', [phone, h]) : null;
       if (!r?.rows[0]) return loi('none');
       await baoTaiTro(phone);
       return { ok: true, name: r.rows[0].registered_name, tam };
@@ -90,10 +77,10 @@ export async function taiKhoan(p: P): Promise<TraLoi> {
   return giaoDich('tk:' + phone, async (c) => {
     const o = await tim(c, phone); if (!o) return loi('none');
     const m = await mo(c, o, p); if (m.e) return m.e; Object.assign(o, m.moi);
-    if (act === 'get') { if (m.moi) await ghi(c, o); return ra(c, o, p.rev); }
+    if (act === 'get') { if (m.moi) await ghi(c, o); return ra(c, o, p.rev, !!m.moi?.password_hash); }
     if (act !== 'pass') return loi('action');
     const nk = dauBam(p.nk), dev = may(p.dev); if (!nk) return loi('bad');
-    Object.assign(o, { password_hash: await bamMatKhau(bam('tk|' + nk)), temp_password_hash: '', temp_password_issued_at: null, temp_password_used_at: null, device_codes: dev ? [dev] : [] });
+    Object.assign(o, { password_hash: await bamMatKhau(bam('tk|' + nk)), temp_password_hash: '', device_codes: dev ? [dev] : [] });
     await ghi(c, o); return { ok: true };
   });
 }
@@ -107,12 +94,12 @@ async function luuLen(p: P, phone: string): Promise<TraLoi> {
     if (o) {
       const m = await mo(c, o, p); if (m.e) return m.e;
       if (Number(p.rev) !== o.revision) return { ...(await ra(c, o, -1)), ok: false, error: 'old' };
-      const t = await tachHoSo(data); rev = o.revision + 1; Object.assign(o, m.moi, { registered_name: name || (p.name ? '' : o.registered_name), owned_courses_text: owned, revision: rev, updated_at: new Date(), data: t.data }); await ghi(c, o); await ghiHoSo(c, o.id, o.registered_name, t.hs);
+      const t = await tachHoSo(await bung(data)); rev = o.revision + 1; Object.assign(o, m.moi, { registered_name: name || (p.name ? '' : o.registered_name), owned_courses_text: owned, revision: rev, updated_at: new Date() }); await ghi(c, o); await ghiHoc(c, o.id, t.data); await ghiHoSo(c, o.id, o.registered_name, t.hs);
     } else {
       /* Người lạ tạo tài khoản hàng loạt: cả hệ thống tối đa 600 tài khoản mới mỗi giờ */
       if ((await c.query("select count(*)::int n from accounts where created_at > now() - interval '1 hour'")).rows[0].n >= 600) return loi('busy');
-      const t = await tachHoSo(data);
-      id = (await c.query('insert into accounts (login_phone, password_hash, device_codes, owned_courses_text, revision, data) values ($1,$2,$3,$4,1,$5) returning id', [phone, await bamMatKhau(bam('tk|' + dauBam(p.pk))), dev ? [dev] : [], owned, t.data])).rows[0].id; await ghiHoSo(c, id, name, t.hs);
+      const t = await tachHoSo(await bung(data));
+      id = (await c.query('insert into accounts (login_phone, password_hash, device_codes, owned_courses_text, revision) values ($1,$2,$3,$4,1) returning id', [phone, await bamMatKhau(bam('tk|' + dauBam(p.pk))), dev ? [dev] : [], owned])).rows[0].id; await ghiHoc(c, id, t.data); await ghiHoSo(c, id, name, t.hs);
     }
     if ((await c.query("update orders set account_id = $1 where status = 'granted' and account_id is null and processed_at is null and buyer_phone = $2", [id, phone])).rowCount) await danhDau(c, id);
     const nhan = String(p.nhan || '').split(',').filter((x) => /^[a-z0-9]{8,24}$/.test(x)); /* mã app đã nhận */
