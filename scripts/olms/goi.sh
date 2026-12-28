@@ -17,7 +17,7 @@ case "${1:-}" in
     exec "${C[@]}" -m 60 -H 'Content-Type: application/json' --data-binary @- "$B/api/users/login" ;;
   doc)
     MUC=${2:-}; OUT=${3:-}; shift 3 || chan "thiếu tham số"
-    case "$MUC" in online_lectures|online_lessons|vstep_tests|media|vocabulary|words|dictations) ;; *) chan "mục \"$MUC\" không nằm trong danh sách được đọc" ;; esac
+    case "$MUC" in online_lectures|online_lessons|vstep_tests|aptis_tests|vstep_periodic_tests|aptis_periodic_tests|media|vocabulary|words|dictations) ;; *) chan "mục \"$MUC\" không nằm trong danh sách được đọc" ;; esac
     case "$OUT" in ''|-?*) chan "file lưu không hợp lệ" ;; esac
     Q=(); for t in "$@"; do
       # depth tối đa 1: sâu hơn thì OLMS có thể kèm hồ sơ người dùng liên kết
