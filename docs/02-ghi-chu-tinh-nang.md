@@ -751,7 +751,8 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - Trên màn từ 1024px trở lên, app và trang quản trị mặc định hiện ở cỡ 90%, giống như người dùng tự thu nhỏ trình duyệt xuống 90%: chữ, nút, khoảng cách đều nhỏ lại theo cùng tỉ lệ, mỗi màn chứa được nhiều nội dung hơn, trông thoáng hơn.
 - Điện thoại và máy tính bảng dọc (dưới 1024px) giữ 100% để chữ không quá nhỏ.
 - Chỉnh trong admin: Cài đặt › Cỡ hiển thị (`A.DISPLAY.uiZoom`, 70 đến 110; 100 = cỡ gốc). Lưu xong, chuyển sang trang khác là thấy cỡ mới.
-- Người học vẫn tự phóng to, thu nhỏ trình duyệt được như bình thường; mức của app nhân thêm vào mức của trình duyệt.
+- **Màn hình rộng (28/12/2026):** app học viên và trang khách phóng theo cửa sổ cho đầy, hai lề bằng nhau, bé nổi không đè viền thẻ. Tắt ở admin › Cỡ hiển thị › Màn hình rộng (`uiFill`). Trang quản trị, Cổng Mentor không đổi. docs/10 mục 63.
+- Người học phóng to trình duyệt thì chữ to lên như bình thường; thu nhỏ thì app vẫn giữ độ đầy.
 
 ## Bố cục admin mới (15/12/2026, menu thay lại 16/12/2026)
 

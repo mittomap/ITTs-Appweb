@@ -11,7 +11,7 @@ const sv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComp
   const b = await pw.chromium.launch(), lay = async (w) => {
     const c = await b.newContext({ viewport: { width: w, height: 800 } }); await c.addInitScript(() => sessionStorage.setItem('itts-login', '')); await c.route((u) => u.hostname !== '127.0.0.1', (r) => r.abort());
     const p = await c.newPage(); await p.goto(`http://127.0.0.1:${sv.address().port}/index.html`); await p.waitForFunction(() => window.App && App.curView && App.curView() && !App.curView().cho && document.querySelector('#view')); await p.waitForTimeout(150);
-    const h = await p.evaluate(() => document.querySelector('#app').innerHTML); zoom = await p.evaluate(() => document.documentElement.style.zoom || '1'); await c.close(); return h.replace(/\?v=\d+/g, '').replace(/ data-(gxs|gxin|k)="[^"]*"/g, '').replace(/ gx-pop\b/g, '').replace(/[ \t]*\n\s*/g, '\n').trim();
+    const h = await p.evaluate(() => document.querySelector('#app').innerHTML); zoom = await p.evaluate(() => (document.documentElement.style.zoom || '1') + ((App.DISPLAY || {}).uiFill === false ? '' : ' rong')); await c.close(); return h.replace(/\?v=\d+/g, '').replace(/ data-(gxs|gxin|k)="[^"]*"/g, '').replace(/ gx-pop\b/g, '').replace(/[ \t]*\n\s*/g, '\n').trim();
   };
   const h = await lay(390), h2 = await lay(1366); await b.close(); sv.close();
   if (h !== h2) { console.error('man-dau.js: màn mở đầu dựng khác nhau theo bề rộng, dùng bản điện thoại'); if (process.argv[2]) { let i = 0; while (h[i] === h2[i]) i++; console.error(h.slice(i - 80, i + 120), '\n≠\n', h2.slice(i - 80, i + 120)); } }
