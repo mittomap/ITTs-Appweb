@@ -61,7 +61,7 @@ const thang = (ngay) => Math.max(0, Math.ceil((ngay - 7) / 30.44));
     }, ca);
     if (r.bo) { await c.close(); return { ca, bo: r.bo }; }
     await q.waitForTimeout(500); if (process.env.ANH) { fs.mkdirSync(process.env.ANH, { recursive: true }); for (let i = 0; i < 4 && await q.$('.dlg-back'); i++) { await q.keyboard.press('Escape'); await q.waitForTimeout(250); }
-      for (const [ten, w, h] of [['may-tinh', 1366, 900], ['dien-thoai', 390, 844]]) { await q.setViewportSize({ width: w, height: h }); await q.waitForTimeout(250); await q.screenshot({ path: `${process.env.ANH}/ca-${ca.id}-${ten}.jpg`, type: 'jpeg', quality: 80, fullPage: true }); } }
+      await q.evaluate(() => document.querySelectorAll('.dlg-back, .dlg-wrap, .dlg').forEach((x) => x.remove())); /* hộp danh hiệu che màn cần soi */ for (const [ten, w, h] of [['may-tinh', 1366, 900], ['dien-thoai', 390, 844]]) { await q.setViewportSize({ width: w, height: h }); await q.waitForTimeout(250); await q.screenshot({ path: `${process.env.ANH}/ca-${ca.id}-${ten}.jpg`, type: 'jpeg', quality: 80, fullPage: true }); } }
     const man = await q.evaluate(() => document.querySelector('#view').innerText.replace(/\u2060/g, '').replace(/\u00a0/g, ' ')); await c.close();
 
     /* 0. Cùng một người chưa có khóa: khách, web phải khuyên y như lúc đã đăng nhập */

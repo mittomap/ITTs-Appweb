@@ -587,7 +587,7 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
           {cuaMinh ? (
             <>
               {L!.st === 'du' ? nutNhan('b-r', 'accept') : null}
-              {muaDuoc ? nutMua(L!.st === 'du' || (L!.tre && L!.st === 'thieu') ? 'b-o' : 'b-r') : null}
+              {muaDuoc ? nutMua(L!.st === 'du' ? 'b-o' : 'b-r') : null}
               {L!.st === 'thieu' ? nutNhan('b-o', 'acceptLow') : null}
             </>
           ) : muaDuoc ? (

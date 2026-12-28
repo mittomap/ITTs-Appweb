@@ -78,6 +78,7 @@ function TheHoc() {
     h = A.loc.hash,
     dau = /^(#\/?)?$/.test(h);
   if (!khach && /^#\/?(khoa-hoc|tien-do)?\/?$/.test(h)) return null; /* khối đầu trang đã có nút vào đúng buổi này */
+  if (!A.myCourse() && /^#\/?(chon-lo-trinh|tu-van|gio-hang|thanh-toan)/.test(h)) return null; /* đang tư vấn, mua thì không mời học thử (anh 28/12/2026) */
   const H = A.heroCta();
   if (!H || H.pick) return null;
   const di = (chu: string) => (
