@@ -40,6 +40,9 @@ for lan in 1 2 3; do
   cat "$TMP/bao-kho.md" >> "$TMP/bao.md"
   # Ảnh, file nghe mới: tải về, nén, dùng bản trong app. Tệp nào chưa tải được thì bài tạm dùng địa chỉ OLMS, lượt sau thử lại
   node scripts/olms/tep.js "$TMP/olms" | tee "$TMP/tep.log" || hong "Nén ảnh, file nghe bị lỗi."
+  # GitHub Pages tối đa 1 GB: gần ngưỡng thì dừng, không đẩy, báo ở lượt chạy
+  node scripts/dung-luong.js > "$TMP/dl.log" || { cat "$TMP/dl.log"; hong "$(tail -1 "$TMP/dl.log")"; }
+  bao "$(tr '\n' ' ' < "$TMP/dl.log")"
   GM=$(sed -n 's/^GIU_MOI=//p' "$TMP/cn.log"); DOI=$(($(sed -n 's/^SO_DOI=//p' "$TMP/cn.log") + $(sed -n 's/^SO_DOI=//p' "$TMP/kho.log") + $(sed -n 's/^SO_DOI=//p' "$TMP/tep.log")))
   # nhật ký chỉ ghi lượt có thay đổi, hoặc danh sách đang giữ khác lần trước
   if [ "$DOI$GM" != 00 ]; then
