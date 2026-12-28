@@ -50,7 +50,7 @@ const dup = MF.filter((f) => /\?v=\d{6}|dist\/hv-/.test(fs.readFileSync(path.joi
       await mo('?ky=aptis&utm_source=fb'); await p.evaluate(() => { App.loc.hash = '#/thi-thu'; }); await dang('/thi-thu/kho-de-vstep/', 'sang trang khác thì bỏ tham số từ web');
       /* Đi lại trong app */
       await mo(''); const n0 = await p.evaluate(() => { window.__song = 1; return history.length; });
-      await p.click('.side a[href="#/luyen-tap"]'); await dang('/luyen-tap/kho-de-vstep/', 'bấm menu'); await p.click('.side a[href*="luyen-tap"]'); await p.waitForTimeout(100);
+      await p.click('.side .nav-kho[href$="kho-de-vstep"]'); await dang('/luyen-tap/kho-de-vstep/', 'bấm menu'); await p.click('.side .nav-kho[href$="kho-de-vstep"]'); await p.waitForTimeout(100);
       ok(await p.evaluate(() => history.length) === n0 + 1, ten + ' bấm lại mục đang mở không thêm lịch sử');
       await p.click('.side a[href="#/thi-thu"]'); await dang('/thi-thu/kho-de-vstep/', 'bấm mục khác'); await p.goBack(); await dang('/luyen-tap/kho-de-vstep/', 'Back');
       ok(/Kho đề VSTEP/.test(await p.title()), ten + ' Back đổi cả nội dung'); await p.goForward(); await dang('/thi-thu/kho-de-vstep/', 'tiến');

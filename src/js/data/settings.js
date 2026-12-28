@@ -874,7 +874,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     mkNoteToeic: 'Đề do The Tutors tự soạn theo cấu trúc TOEIC Listening & Reading, không phải đề của ETS. Độ khó ở mức vừa.',
     fmtNoteToeic: 'Tổng 200 câu, khoảng 120 phút, thang điểm 10–990 (Nghe 5–495, Đọc 5–495). Bài thi do ETS xây dựng. The Tutors không đại diện cho ETS.',
     earlyOther: 'Khóa {kythi} cũng được giảm đúng số tiền này.', /* dòng thêm ở dải Early bird khi có kỳ thi bán giá riêng */
-    testEmptyT: 'Chưa có đề {loai} {kythi}', testEmptyXP: 'Đề thi thử {kythi} đang được soạn. Trong lúc chờ, bạn luyện bằng video bài học và đề Tổng hợp ở mục Luyện tập nhé.', testEmptyX: 'Đề {kythi} đang được soạn. Trong lúc chờ, bạn luyện bằng các câu hỏi có sẵn trong video bài học nhé.', testEmptyB: 'Mở bài học video', testEmptyC: 'Xem lộ trình',
+    testEmptyT: 'Chưa có đề {loai} {kythi}', testEmptyXP: 'Đề thi thử {kythi} đang được soạn. Trong lúc chờ, bạn luyện bằng video bài học và đề Tổng hợp ở trang Luyện tập nhé.', testEmptyX: 'Đề {kythi} đang được soạn. Trong lúc chờ, bạn luyện bằng các câu hỏi có sẵn trong video bài học nhé.', testEmptyB: 'Mở bài học video', testEmptyC: 'Xem lộ trình',
     tvCourse: 'Mỗi bài là một video có câu hỏi xen giữa.',
     heroNote: 'Mỗi bài {thoiluong}.', /* {thoiluong}: thời lượng một buổi của khóa đang học ("2 giờ" nếu khóa ghi cố định, không thì "khoảng N phút"); {phut}: số phút */
     lessonLoading: 'Đang mở bài học…', pageLoading: 'Đang mở trang…', pageLoadFail: 'Chưa mở được trang. Kiểm tra mạng rồi thử lại.',

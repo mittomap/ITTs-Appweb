@@ -49,9 +49,13 @@ let hong = 0; const cl = (e) => 'kho-de-' + e.toLowerCase();
       await p.goBack(); const truoc = W.kho[W.kho.length - 1]; await cho('#/luyen-tap/' + cl(truoc)); v = await xem(); co(v.on === truoc, `Back về kho ${truoc} (${v.h})`);
       /* Mở một đề của kho khác VSTEP rồi thoát: về đúng kho đó */
       await p.click('.grp-flow [data-start]'); await p.waitForFunction(() => /luyen-tap\/(?!kho-de)/.test(App.loc.hash)); await p.waitForTimeout(250); await p.click('.exam-bar a.ib'); await cho('#/luyen-tap/' + cl(truoc)); v = await xem(); co(v.on === truoc, `thoát đề thì về kho ${truoc} (${v.h})`);
-      const n0 = await p.evaluate(() => history.length), menu = p.locator('.side a[href*="luyen-tap"], .tabbar a[href*="luyen-tap"]').locator('visible=true').first();
+      const n0 = await p.evaluate(() => history.length), menu = p.locator('.side a[href*="luyen-tap"][aria-current=page], .tabbar a[href*="luyen-tap"]').locator('visible=true').first();
       if (await menu.count()) { await menu.click(); await p.waitForTimeout(150); co(await p.evaluate(() => history.length) === n0 && (await xem()).on === truoc, 'bấm lại mục Luyện tập không thêm lịch sử'); }
       await treo('Luyện tập', W.kho[0]); await bam(truoc);
+      /* Menu trái: mỗi kho một mục, sáng đúng một mục (anh 28/12/2026) */
+      const mn = () => p.evaluate(() => [...document.querySelectorAll('.side .nav-a')].filter((x) => x.offsetWidth && /luyen-tap/.test(x.getAttribute('href'))).map((x) => [x.innerText.trim(), x.getAttribute('aria-current') === 'page']));
+      if (w >= 1024 && !W.khach) { for (const e of W.kho) { await p.click(`.side .nav-kho[href$="${cl(e)}"]`); await cho('#/luyen-tap/' + cl(e)); v = await xem(); const m = await mn(); co(v.on === e && v.ky === e && m.map((x) => x[0]).join() === W.kho.map((x) => 'Kho đề ' + x).join() && m.filter((x) => x[1]).map((x) => x[0]).join() === 'Kho đề ' + e, `menu mục Kho đề ${e}: mở đúng kho, sáng đúng mục (${JSON.stringify(m)})`); }
+        await p.setViewportSize({ width: 900, height: 700 }); const g = await mn(); co(g.length === 1 && g[0][1], 'menu chỉ có biểu tượng: một mục Luyện tập'); await p.setViewportSize({ width: w, height: 800 }); }
     } else {
       const khac = W.ky === 'TOEIC' ? 'VSTEP' : 'TOEIC'; await toi('#/luyen-tap/' + cl(khac), '#/luyen-tap'); const bao = await p.waitForFunction((k) => ((document.querySelector('.pr-khono') || {}).innerText || '').includes(k), khac, { timeout: 5000 }).then(() => 1, () => 0); v = await xem(); await chup('link-khac');
       co(v.ky === W.ky && bao, `link kho ${khac} mà chưa có khóa: mở kho ${W.ky} và nói rõ`);
@@ -74,7 +78,7 @@ let hong = 0; const cl = (e) => 'kho-de-' + e.toLowerCase();
         await treo('Thi thử', W.kho[0]); await p.click(`.pr-kho [data-ex=${cuoi}]`); await ct(lk);
         await p.click('.mock-card:not(.g-locked) .tc-acts a'); await p.waitForFunction(() => /thi-thu\/(?!kho-de)/.test(App.loc.hash)); await p.waitForTimeout(250); await p.click('.exam-bar a.ib'); await ct(lk); x = await xt(); co(x.h === lk && x.on === cuoi, `thoát đề thi thì về tab ${cuoi} (${x.h})`);
         await p.evaluate(() => { App.loc.hash = '#/luyen-tap'; }); await cho('#/luyen-tap/' + cl(cuoi)); co((await xem()).on === cuoi, 'sang Luyện tập vẫn đúng kỳ thi vừa xem');
-      } else { const khac = W.ky === 'TOEIC' ? 'VSTEP' : 'TOEIC'; await tt('#/thi-thu/' + cl(khac), '#/thi-thu'); x = await xt(); await chup('thi-link-khac'); co(x.ky === W.ky && ((await p.locator('.pr-khono').innerText().catch(() => '')) || '').includes(khac), `link Thi thử ${khac} mà chưa có khóa: mở ${W.ky} và nói rõ`); const mh = await p.evaluate(() => [...document.querySelectorAll('.side a,.tabbar a')].map((a) => a.getAttribute('href')).filter((h) => /luyen-tap|thi-thu/.test(h))); co(mh.length && mh.every((h) => !/kho-de/.test(h)), 'một kỳ thi: mục trên menu trỏ địa chỉ gọn (' + mh + ')'); }
+      } else { const khac = W.ky === 'TOEIC' ? 'VSTEP' : 'TOEIC'; await tt('#/thi-thu/' + cl(khac), '#/thi-thu'); x = await xt(); await chup('thi-link-khac'); co(x.ky === W.ky && ((await p.locator('.pr-khono').innerText().catch(() => '')) || '').includes(khac), `link Thi thử ${khac} mà chưa có khóa: mở ${W.ky} và nói rõ`); const mh = await p.evaluate(() => [...document.querySelectorAll('.side a,.tabbar a')].map((a) => a.getAttribute('href')).filter((h) => /luyen-tap|thi-thu/.test(h))); co(mh.length && mh.every((h) => !/kho-de/.test(h)), 'một kỳ thi: mục trên menu trỏ địa chỉ gọn (' + mh + ')'); co(!await p.locator('.nav-kho').count(), 'một kỳ thi: menu là mục Luyện tập, không tách kho'); }
     }
     co(!loi.length, 'không lỗi JS ' + loi.slice(0, 2).join(' | ')); await c.close(); return ra;
   };
