@@ -6,7 +6,7 @@
   const { esc } = A, Q = () => A.qtr, ten = () => String(localStorage.getItem('itts-adm-ten') || '').trim(), XM = 'itts-kho-bao';
   const X = { d: null, su: null, err: '', busy: false, q: '', kq: null, tim: false, bo: new Set(), them: new Set() };
   const on = (r) => A.adm && [].concat(r).includes(A.adm.route()), ve = () => { if (on(['kho', 'publish']) && !(document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) && document.activeElement.type !== 'checkbox')) A.adm.rerender(); };
-  const loi = (e) => ({ nhap: 'Mục này đang có nháp chưa xuất bản.', hong: 'Có bài chưa đủ nội dung nên máy chủ không nhận.', data: 'Nội dung vừa sửa không đúng cấu trúc nên máy chủ không nhận.', trung: 'Có người khác vừa sửa cùng mục.', mo: 'Khóa của bài này chưa xuất bản, bạn chọn cả khóa rồi xuất bản lại.' }[e] || Q().xbLoi(e));
+  const loi = (e) => ({ nhap: 'Mục này đang có nháp chưa xuất bản.', hong: 'Có bài chưa đủ nội dung nên máy chủ không nhận.', data: 'Nội dung vừa sửa không đúng cấu trúc nên máy chủ không nhận.', trung: 'Có người khác vừa sửa cùng mục.', mo: 'Khóa của bài này chưa xuất bản, bạn chọn cả khóa rồi xuất bản lại.', ky_thi: 'Đề chưa chọn kỳ thi. Bạn mở đề, chọn ô Kỳ thi rồi xuất bản lại:' }[e] || Q().xbLoi(e));
   const tai = () => { X.busy = true; X.err = ''; return Promise.all([K.goi('kho', {}), K.goi('su', {})]).then(([a, b]) => { X.busy = false; X.err = a.ok ? '' : a.error || 'net'; X.d = a.ok ? a : null; X.su = b.ok ? b.list : []; ve(); }); };
 
   /* Nháp trong kho được tích sẵn khi do chính người này sửa (hoặc chưa ghi tên); nháp của người khác thì tự tích */
@@ -26,7 +26,7 @@
     const m = Q().merged(); Object.keys(m).forEach((k) => { if (K.laKho(k)) delete m[k]; }); if (m._mv) Object.keys(m._mv).forEach((k) => { if (K.laKho(k)) delete m._mv[k]; });
     const viec = K.goi('xuat', { data: JSON.stringify(m), goc: String(window.ITTS_CONTENT_ID || 0), muc: JSON.stringify(us.map((u) => ({ u, v: thay[u] }))), by: ten(), note: L.join(', ').slice(0, 200) }); A.busyBtn(viec, b); const r = await viec;
     if (r.error === 'cu') { A.dialog({ title: 'Nháp vừa đổi', html: `<p class="muted">${esc(r.muc.map(doiTen).join(', '))} vừa được ${esc(r.by || 'người khác')} sửa tiếp. Bạn tải lại trang để xem bản mới rồi xuất bản.</p>`, ok: 'Tải lại trang', cancel: 'Để sau', cls: 'dlg-sm' }).then((y) => { if (y) location.reload(); }); return; }
-    if (!r.ok) { A.toast(/hong|mo/.test(r.error) && r.muc ? loi(r.error) + ' ' + r.muc.map(doiTen).join(', ') : loi(r.error), { type: 'warn', long: true }); return; }
+    if (!r.ok) { A.toast(/hong|mo|ky_thi/.test(r.error) && r.muc ? loi(r.error) + ' ' + r.muc.map(doiTen).join(', ') : loi(r.error), { type: 'warn', long: true }); return; }
     let d = {}; try { d = JSON.parse(localStorage.getItem('itts-admin-draft') || '{}') || {}; } catch (e) { d = {}; } Object.keys(d).forEach((k) => { if (k !== '_mv' && !K.laKho(k)) { delete d[k]; if (d._mv) delete d._mv[k]; } }); localStorage.setItem('itts-admin-draft', JSON.stringify(d)); localStorage.removeItem('itts-admin-pub');
     A.adm.log('Xuất bản cho học viên: ' + L.join(', ').slice(0, 300)); await Q().rpXong(); bao('Đã xuất bản. Khoảng một phút nữa học viên mở app là thấy.');
   };

@@ -1,8 +1,8 @@
 -- SINH RA bởi next/scripts/so-do.mjs (cd next && npm run so-do), không sửa tay, không chạy file này. Muốn đổi bảng thì thêm file trong next/bang.
--- Database app The Tutors, phiên bản 16: 26 bảng, 240 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
+-- Database app The Tutors, phiên bản 17: 31 bảng, 373 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
 
--- ==================== Kho bài học và kho đề ====================
--- Khóa, bài học, đề Luyện tập, đề Thi thử, từng câu hỏi
+-- ==================== Kho bài học ====================
+-- Khóa, bài học, từng câu hỏi trong bài
 
 -- Khóa học. Mỗi dòng là một chặng, vd VSTEP A2 lên B1.
 create table courses (
@@ -47,45 +47,19 @@ create table lesson_parts (
   PRIMARY KEY (lesson_id, part_index)
 );
 
--- Câu hỏi, trang học. Một câu thuộc một phần bài học, hoặc thuộc một đề. Không bao giờ cả hai.
+-- Câu hỏi, trang học của bài. Mỗi câu thuộc một phần bài học. Câu của đề nằm ở bảng câu của từng kỳ thi.
 create table questions (
   id            uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
-  part_index    int,                                     -- FK. Câu của bài học: phần thứ mấy
-  block_path    text not null default '',                -- Chỗ của câu trong đề, vd blocks/0/qs. Câu của bài học thì để trống
-  sort_order    int not null,                            -- Thứ tự trong phần, trong đề
-  question_type text not null default '',                -- Dạng câu: mc, dd, match... Câu của đề thường để trống, dạng suy ra từ cột block_path
+  part_index    int not null,                            -- FK. Phần thứ mấy của bài, đếm từ 0
+  sort_order    int not null,                            -- Thứ tự trong phần
+  question_type text not null default '',                -- Dạng câu: mc, dd, match...
   search_text   text not null default '',                -- Chữ gom từ câu hỏi, chỉ để tìm kiếm
   data          json not null,                           -- Nội dung câu, mỗi dạng có bộ trường riêng
-  lesson_id     uuid,                                    -- FK. Câu của bài học: bài nào
-  test_id       uuid,                                    -- FK. Câu của đề: đề nào
-  CHECK ((((lesson_id IS NULL) <> (test_id IS NULL)) AND ((lesson_id IS NULL) = (part_index IS NULL)))),
+  lesson_id     uuid not null,                           -- FK. Câu của bài học nào
   FOREIGN KEY (lesson_id, part_index) REFERENCES lesson_parts(lesson_id, part_index) ON DELETE CASCADE,
-  FOREIGN KEY (test_id) REFERENCES tests(id) ON DELETE CASCADE,
   PRIMARY KEY (id)
 );
-create unique index questions_lesson_order_key on questions (lesson_id, part_index, sort_order) WHERE (lesson_id IS NOT NULL);
-create unique index questions_test_order_key on questions (test_id, block_path, sort_order) WHERE (test_id IS NOT NULL);
-
--- Đề Luyện tập, đề Thi thử. Cả 3 kho đề VSTEP, TOEIC, APTIS nằm ở bảng này, chia bằng cột exam.
-create table tests (
-  id                   uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh. Sửa đề thì id giữ nguyên
-  test_type            text not null,                           -- de là đề Luyện tập, thi là đề Thi thử
-  code                 text not null,                           -- Mã đề, không trùng trong mỗi loại, vd reading-1, mix-toeic-450-1
-  sort_order           int not null default 0,                  -- Thứ tự hiện trên app
-  exam                 text not null default '',                -- Đề thuộc kho nào: VSTEP, TOEIC, APTIS. Máy chủ tự tính mỗi lần xuất bản
-  skill                text not null default '',                -- reading, listening, writing, speaking, core, mixed (Tổng hợp). Đề Thi thử để trống
-  title                text not null default '',                -- Tên đề
-  data                 json not null,                           -- Phần còn lại của đề: bài đọc, đề Viết, thời gian. Câu hỏi nằm ở questions
-  last_changed_version bigint not null,                         -- Số bản xuất bản gần nhất đã đổi đề này (content_versions.version_number)
-  updated_by           text not null default '',                -- Ai sửa gần nhất, tên gõ tay. nguon là nhập từ file, chưa ai sửa trong admin
-  updated_at           timestamptz not null default now(),      -- Lúc sửa gần nhất
-  course_id            uuid,                                    -- FK. Khóa mà đề đi kèm. Xóa khóa thì đề còn, ô này trống
-  CHECK ((test_type = ANY (ARRAY['de'::text, 'thi'::text]))),
-  FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE SET NULL,
-  PRIMARY KEY (id),
-  UNIQUE (test_type, code)
-);
-create index tests_course_id_idx on tests (course_id);
+create unique index questions_lesson_order_key on questions (lesson_id, part_index, sort_order);
 
 -- Bài học không còn khóa. Bản cất giữ lúc nâng cấp lên phiên bản 3. Database mới dựng thì trống. App không đọc bảng này.
 create table orphan_lessons (
@@ -99,6 +73,204 @@ create table orphan_lessons (
   updated_by           text,        -- Người sửa
   updated_at           timestamptz, -- Lúc sửa
   moved_at             timestamptz  -- Lúc chuyển sang bảng này
+);
+
+-- ==================== Kho đề từng kỳ thi ====================
+-- Đề Luyện tập, đề Thi thử. Mỗi kỳ thi một bảng đề, một bảng câu hỏi
+
+-- Đề VSTEP. Đề Luyện tập, đề Thi thử VSTEP. Đoạn nghe, bài đọc dùng chung nhiều câu nằm ở đây.
+create table vstep_tests (
+  id                   uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  test_type            text not null,                           -- de là đề Luyện tập, thi là đề Thi thử
+  code                 text not null,                           -- Mã đề, không trùng trong mỗi loại. Máy chủ giữ cho mã không trùng cả giữa ba kỳ thi
+  sort_order           int not null default 0,                  -- Thứ tự hiện trên app, tính chung cả ba kỳ thi
+  course_id            uuid,                                    -- FK. Khóa mà đề đi kèm. Xóa khóa thì đề còn, ô này trống
+  skill                text,                                    -- Chỉ đề Luyện tập: reading, listening, writing, speaking, core, mixed (Tổng hợp nhiều phần)
+  source               text,                                    -- Nguồn đề: olms là lấy từ OLMS
+  keep_order           boolean not null default false,          -- Giữ nguyên thứ tự phương án, app không trộn
+  test_number          int,                                     -- Đề số mấy
+  level                text,                                    -- Mức của đề: A2, B1, 450...
+  title                text,                                    -- Tên đề
+  theme                text,                                    -- Chủ đề của đề
+  minutes              int,                                     -- Số phút làm cả đề. Đề Thi thử thì số phút nằm ở từng kỹ năng
+  description          text,                                    -- Mô tả ngắn hiện trên thẻ đề
+  is_free              boolean not null default false,          -- Khách chưa mua làm thử được
+  practice_parts       json,                                    -- Chỉ đề Luyện tập: các phần của đề, kèm bài đọc của phần. qs là số câu
+  conversations        json,                                    -- Nghe Part 2: tên, file nghe, lời của từng hội thoại. qs là số câu
+  talks                json,                                    -- Nghe Part 3: tên, file nghe, lời của từng bài nói. qs là số câu
+  passages             json,                                    -- Đọc: tên, các đoạn của từng bài đọc. qs là số câu
+  sections             json,                                    -- Chỉ đề A2 soạn trong admin: từng kỹ năng và các part. Đề B1 đến C1 để trống
+  section_order        text,                                    -- Thứ tự kỹ năng trong đề Thi thử, vd reading,listening,writing,speaking
+  extra                json,                                    -- Trường chưa có cột riêng. Bình thường để trống
+  last_changed_version bigint not null,                         -- Số bản xuất bản gần nhất đã đổi đề này (content_versions.version_number)
+  updated_by           text not null default '',                -- Ai sửa gần nhất, tên gõ tay. nguon là nhập từ file, chưa ai sửa trong admin
+  updated_at           timestamptz not null default now(),      -- Lúc sửa gần nhất
+  CHECK ((test_type = ANY (ARRAY['de'::text, 'thi'::text]))),
+  FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE SET NULL,
+  PRIMARY KEY (id),
+  UNIQUE (test_type, code)
+);
+create index vstep_tests_course_id_idx on vstep_tests (course_id);
+
+-- Câu hỏi của đề VSTEP. Mỗi câu một dòng, đủ bốn kỹ năng.
+create table vstep_questions (
+  id                  uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh. Đổi mỗi lần xuất bản đề
+  test_id             uuid not null,                           -- FK. Câu của đề nào. Xóa đề thì câu xóa theo
+  skill               text not null default '',                -- Kỹ năng: listening, reading, writing, speaking, core
+  part_number         int not null,                            -- Part mấy, đếm từ 1
+  group_number        int not null default 0,                  -- Nhóm mấy trong part (hội thoại, bài nói, bộ câu), đếm từ 1. 0 là câu không theo nhóm
+  sort_order          int not null,                            -- Thứ tự câu trong nhóm, đếm từ 0. Không theo nhóm thì là thứ tự trong part
+  question_type       text not null default '',                -- Dạng câu: mc trắc nghiệm, speak nói, write viết, cloze điền chỗ trống, seq sắp xếp, lm ghép, mw nhiều ô viết, pic tả tranh
+  prompt              text,                                    -- Câu hỏi, lời đề
+  options             json,                                    -- Các phương án. Nói Part 2: các lựa chọn để bàn
+  answer              int,                                     -- Đáp án đúng, đếm từ 0
+  explanation         text,                                    -- Giải thích đáp án
+  audio               text,                                    -- File nghe của câu Part 1. Part 2, 3 nằm ở conversations, talks của đề
+  script              text,                                    -- Lời của đoạn nghe riêng
+  paragraph_number    int,                                     -- Câu hỏi về đoạn mấy của bài đọc, đếm từ 0
+  evidence            text,                                    -- Câu trong bài làm chứng cho đáp án
+  preparation_seconds int,                                     -- Nói: số giây chuẩn bị
+  speaking_seconds    int,                                     -- Nói: số giây được nói
+  sample_answer       text,                                    -- Bài mẫu Viết, Nói
+  checklist           json,                                    -- Các ý để học viên tự kiểm bài Viết, Nói
+  part_title          text,                                    -- Nói: tên phần thi
+  mind_map            json,                                    -- Nói Part 3: các ý gợi ý quanh chủ đề
+  task_name           text,                                    -- Viết: Task 1, Task 2
+  minimum_words       int,                                     -- Viết: số từ ít nhất
+  task_minutes        int,                                     -- Viết: số phút cho bài này
+  search_text         text not null default '',                -- Chữ gom từ câu, chỉ để tìm kiếm. Câu đầu nhóm gom thêm chữ của bài đọc, đoạn nghe chung
+  extra               json,                                    -- Trường chưa có cột riêng. Bình thường để trống
+  FOREIGN KEY (test_id) REFERENCES vstep_tests(id) ON DELETE CASCADE,
+  PRIMARY KEY (id),
+  UNIQUE (test_id, skill, part_number, group_number, sort_order)
+);
+
+-- Đề APTIS. Đề Luyện tập, đề Thi thử APTIS. Mỗi kỹ năng một cột.
+create table aptis_tests (
+  id                   uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  test_type            text not null,                           -- de là đề Luyện tập, thi là đề Thi thử
+  code                 text not null,                           -- Mã đề, không trùng trong mỗi loại. Máy chủ giữ cho mã không trùng cả giữa ba kỳ thi
+  sort_order           int not null default 0,                  -- Thứ tự hiện trên app, tính chung cả ba kỳ thi
+  course_id            uuid,                                    -- FK. Khóa mà đề đi kèm. Xóa khóa thì đề còn, ô này trống
+  skill                text,                                    -- Chỉ đề Luyện tập: reading, listening, writing, speaking, core, mixed (Tổng hợp nhiều phần)
+  source               text,                                    -- Nguồn đề: olms là lấy từ OLMS
+  keep_order           boolean not null default false,          -- Giữ nguyên thứ tự phương án, app không trộn
+  test_number          int,                                     -- Đề số mấy
+  level                text,                                    -- Mức của đề: A2, B1, 450...
+  title                text,                                    -- Tên đề
+  theme                text,                                    -- Chủ đề của đề
+  minutes              int,                                     -- Số phút làm cả đề. Đề Thi thử thì số phút nằm ở từng kỹ năng
+  description          text,                                    -- Mô tả ngắn hiện trên thẻ đề
+  is_free              boolean not null default false,          -- Khách chưa mua làm thử được
+  practice_parts       json,                                    -- Chỉ đề Luyện tập: các phần của đề, kèm bài đọc của phần. qs là số câu
+  grammar_vocabulary   json,                                    -- Core, Ngữ pháp và Từ vựng: số phút, các part
+  reading              json,                                    -- Đọc: số phút, các part kèm lời dặn, bài đọc
+  listening            json,                                    -- Nghe: số phút, số lần nghe, các part kèm lời dặn, đoạn nghe chung nhiều câu
+  writing              json,                                    -- Viết: số phút, các part kèm lời dặn
+  speaking             json,                                    -- Nói: số phút, các part kèm lời dặn
+  section_order        text,                                    -- Thứ tự kỹ năng trong đề Thi thử, vd reading,listening,writing,speaking
+  extra                json,                                    -- Trường chưa có cột riêng. Bình thường để trống
+  last_changed_version bigint not null,                         -- Số bản xuất bản gần nhất đã đổi đề này (content_versions.version_number)
+  updated_by           text not null default '',                -- Ai sửa gần nhất, tên gõ tay. nguon là nhập từ file, chưa ai sửa trong admin
+  updated_at           timestamptz not null default now(),      -- Lúc sửa gần nhất
+  CHECK ((test_type = ANY (ARRAY['de'::text, 'thi'::text]))),
+  FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE SET NULL,
+  PRIMARY KEY (id),
+  UNIQUE (test_type, code)
+);
+create index aptis_tests_course_id_idx on aptis_tests (course_id);
+
+-- Câu hỏi của đề APTIS. Mỗi câu một dòng, đủ các dạng riêng của APTIS.
+create table aptis_questions (
+  id                  uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh. Đổi mỗi lần xuất bản đề
+  test_id             uuid not null,                           -- FK. Câu của đề nào. Xóa đề thì câu xóa theo
+  skill               text not null default '',                -- Kỹ năng: listening, reading, writing, speaking, core
+  part_number         int not null,                            -- Part mấy, đếm từ 1. Nghe Part 4 có hai bài nói nên tính là 4 và 5
+  group_number        int not null default 0,                  -- Nhóm mấy trong part (hội thoại, bài nói, bộ câu), đếm từ 1. 0 là câu không theo nhóm
+  sort_order          int not null,                            -- Thứ tự câu trong nhóm, đếm từ 0. Không theo nhóm thì là thứ tự trong part
+  question_type       text not null default '',                -- Dạng câu: mc trắc nghiệm, speak nói, write viết, cloze điền chỗ trống, seq sắp xếp, lm ghép, mw nhiều ô viết, pic tả tranh
+  title               text,                                    -- Tả tranh: tên câu, vd Question 1
+  prompt              text,                                    -- Câu hỏi, lời đề
+  options             json,                                    -- Các phương án. Câu ghép: danh sách để chọn
+  answer              int,                                     -- Đáp án đúng, đếm từ 0
+  explanation         text,                                    -- Giải thích đáp án
+  audio               text,                                    -- File nghe riêng của câu. Đoạn nghe chung nhiều câu thì nằm ở bảng đề
+  script              text,                                    -- Lời của đoạn nghe riêng
+  paragraph_number    int,                                     -- Câu hỏi về đoạn mấy của bài đọc, đếm từ 0
+  evidence            text,                                    -- Câu trong bài làm chứng cho đáp án
+  preparation_seconds int,                                     -- Nói: số giây chuẩn bị
+  speaking_seconds    int,                                     -- Nói: số giây được nói
+  sample_answer       text,                                    -- Bài mẫu Viết, Nói
+  checklist           json,                                    -- Các ý để học viên tự kiểm bài Viết, Nói
+  first_sentence      text,                                    -- Sắp xếp câu: câu đầu cho sẵn
+  items               json,                                    -- Sắp xếp: các câu đúng thứ tự. Ghép: từng ý và số của lựa chọn đúng
+  situation           text,                                    -- Viết: tình huống, email nhận được
+  answer_boxes        json,                                    -- Viết: từng ô trả lời, gồm lời hỏi, số từ, bài mẫu
+  pictures            json,                                    -- Nói: các ảnh của câu
+  search_text         text not null default '',                -- Chữ gom từ câu, chỉ để tìm kiếm. Câu đầu nhóm gom thêm chữ của bài đọc, đoạn nghe chung
+  extra               json,                                    -- Trường chưa có cột riêng. Bình thường để trống
+  FOREIGN KEY (test_id) REFERENCES aptis_tests(id) ON DELETE CASCADE,
+  PRIMARY KEY (id),
+  UNIQUE (test_id, skill, part_number, group_number, sort_order)
+);
+
+-- Đề TOEIC. Đề Luyện tập, đề Thi thử TOEIC. Hai kỹ năng Nghe, Đọc.
+create table toeic_tests (
+  id                   uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  test_type            text not null,                           -- de là đề Luyện tập, thi là đề Thi thử
+  code                 text not null,                           -- Mã đề, không trùng trong mỗi loại. Máy chủ giữ cho mã không trùng cả giữa ba kỳ thi
+  sort_order           int not null default 0,                  -- Thứ tự hiện trên app, tính chung cả ba kỳ thi
+  course_id            uuid,                                    -- FK. Khóa mà đề đi kèm. Xóa khóa thì đề còn, ô này trống
+  skill                text,                                    -- Chỉ đề Luyện tập: reading, listening, writing, speaking, core, mixed (Tổng hợp nhiều phần)
+  source               text,                                    -- Nguồn đề: olms là lấy từ OLMS
+  keep_order           boolean not null default false,          -- Giữ nguyên thứ tự phương án, app không trộn
+  test_number          int,                                     -- Đề số mấy
+  level                text,                                    -- Mức của đề: A2, B1, 450...
+  title                text,                                    -- Tên đề
+  theme                text,                                    -- Chủ đề của đề
+  minutes              int,                                     -- Số phút làm cả đề. Đề Thi thử thì số phút nằm ở từng kỹ năng
+  description          text,                                    -- Mô tả ngắn hiện trên thẻ đề
+  is_free              boolean not null default false,          -- Khách chưa mua làm thử được
+  practice_parts       json,                                    -- Chỉ đề Luyện tập: các phần của đề, kèm bài đọc của phần. qs là số câu
+  is_scaled            boolean not null default false,          -- Điểm quy theo thang TOEIC
+  listening            json,                                    -- Nghe: số phút, số lần nghe, các part kèm lời dặn, đoạn nghe chung nhiều câu
+  reading              json,                                    -- Đọc: số phút, các part kèm lời dặn, bài đọc
+  section_order        text,                                    -- Thứ tự kỹ năng trong đề Thi thử, vd reading,listening,writing,speaking
+  extra                json,                                    -- Trường chưa có cột riêng. Bình thường để trống
+  last_changed_version bigint not null,                         -- Số bản xuất bản gần nhất đã đổi đề này (content_versions.version_number)
+  updated_by           text not null default '',                -- Ai sửa gần nhất, tên gõ tay. nguon là nhập từ file, chưa ai sửa trong admin
+  updated_at           timestamptz not null default now(),      -- Lúc sửa gần nhất
+  CHECK ((test_type = ANY (ARRAY['de'::text, 'thi'::text]))),
+  FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE SET NULL,
+  PRIMARY KEY (id),
+  UNIQUE (test_type, code)
+);
+create index toeic_tests_course_id_idx on toeic_tests (course_id);
+
+-- Câu hỏi của đề TOEIC. Mỗi câu một dòng.
+create table toeic_questions (
+  id               uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh. Đổi mỗi lần xuất bản đề
+  test_id          uuid not null,                           -- FK. Câu của đề nào. Xóa đề thì câu xóa theo
+  skill            text not null default '',                -- Kỹ năng: listening, reading, writing, speaking, core
+  part_number      int not null,                            -- Phần mấy của kỹ năng, đếm từ 1. Đọc: 1, 2, 3 là Part 5, 6, 7
+  group_number     int not null default 0,                  -- Nhóm mấy trong part (hội thoại, bài nói, bộ câu), đếm từ 1. 0 là câu không theo nhóm
+  sort_order       int not null,                            -- Thứ tự câu trong nhóm, đếm từ 0. Không theo nhóm thì là thứ tự trong part
+  question_type    text not null default '',                -- Dạng câu: mc trắc nghiệm
+  prompt           text,                                    -- Câu hỏi, lời đề
+  options          json,                                    -- Các phương án
+  answer           int,                                     -- Đáp án đúng, đếm từ 0
+  explanation      text,                                    -- Giải thích đáp án
+  audio            text,                                    -- File nghe riêng của câu (Part 1, 2). Part 3, 4 nằm ở listening của đề
+  script           text,                                    -- Lời của đoạn nghe riêng
+  paragraph_number int,                                     -- Câu hỏi về đoạn mấy của bài đọc, đếm từ 0
+  picture          text,                                    -- Tranh của câu (Part 1)
+  focus            text,                                    -- Đề Luyện tập: dạng câu để thống kê, vd ann, conv, detail
+  insert_position  int,                                     -- Đọc Part 6, 7: chỗ chèn câu trong văn bản
+  search_text      text not null default '',                -- Chữ gom từ câu, chỉ để tìm kiếm. Câu đầu nhóm gom thêm chữ của bài đọc, đoạn nghe chung
+  extra            json,                                    -- Trường chưa có cột riêng. Bình thường để trống
+  FOREIGN KEY (test_id) REFERENCES toeic_tests(id) ON DELETE CASCADE,
+  PRIMARY KEY (id),
+  UNIQUE (test_id, skill, part_number, group_number, sort_order)
 );
 
 -- ==================== Soạn và xuất bản ====================

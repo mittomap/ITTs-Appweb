@@ -17,7 +17,7 @@ const R = path.resolve(GOC, '..'), D = 'src/js/data/', LA = /\/data\/(?:sessions
 const [viec, ...doi_] = process.argv.slice(2), co = (k) => doi_.includes(k), dung = (m) => { console.error('✗ ' + m); process.exit(1); };
 if (!urlDb()) dung('Chưa đặt URL_DATABASE');
 process.env.URL_DATABASE = urlDb();
-const T = await moTs("export * from './may-chu/don-vi'; export { docMuc, napNguon, boKhoKhoiBlob } from './may-chu/kho'; export { db, pool } from './db';", 'bai-kho');
+const T = await moTs("export * from './may-chu/don-vi'; export { tachCot } from './may-chu/de-thi'; export { docMuc, napNguon, boKhoKhoiBlob } from './may-chu/kho'; export { db, pool } from './db';", 'bai-kho');
 
 /* Đọc bài như app đọc: chạy các file dữ liệu theo thứ tự trong dev.html */
 function docFile() {
@@ -29,7 +29,7 @@ function docFile() {
 }
 const docDb = () => T.docMuc(T.db);
 function soSanh(A, B) { const L = []; new Set([...Object.keys(A), ...Object.keys(B)]).forEach((u) => { if (!(u in A)) L.push(['chỉ có trong database', u]); else if (!(u in B)) L.push(['chỉ có trong file', u]); else if (JSON.stringify(A[u]) !== JSON.stringify(B[u])) L.push(['khác nhau', u]); }); return L; }
-const dem = (M) => { const n = (d) => Object.keys(M).filter((u) => u.startsWith(d)).length; let phan = 0, cau = 0; Object.keys(M).forEach((u) => { if (u.startsWith('bai:')) { phan += M[u].parts.length; M[u].parts.forEach((p) => { cau += p.pages.length; }); } else if (/^(de|thi):/.test(u)) cau += T.tachDe(M[u]).cau.length; }); return `${n('khoa:')} khóa, ${n('bai:')} bài học, ${phan} phần, ${n('de:')} đề luyện, ${n('thi:')} đề thi thử, ${cau} câu và trang học`; };
+const dem = (M) => { const n = (d) => Object.keys(M).filter((u) => u.startsWith(d)).length; let phan = 0, cau = 0; Object.keys(M).forEach((u) => { if (u.startsWith('bai:')) { phan += M[u].parts.length; M[u].parts.forEach((p) => { cau += p.pages.length; }); } else if (/^(de|thi):/.test(u)) cau += T.tachCot(u.split(':')[0], M[u]).cau.length; }); return `${n('khoa:')} khóa, ${n('bai:')} bài học, ${phan} phần, ${n('de:')} đề luyện, ${n('thi:')} đề thi thử, ${cau} câu và trang học`; };
 const inL = (L, n = 20) => { L.slice(0, n).forEach((x) => console.log('  -', [].concat(x).join(': '))); if (L.length > n) console.log(`  … và ${L.length - n} mục nữa`); };
 /* Nội dung đã xuất bản kèm trong mã nguồn (content-data.js): thành bản đầu tiên của phần ngoài kho bài */
 const blob = () => { const w = { window: {} }; vm.runInNewContext(readFileSync(path.join(R, 'content-data.js'), 'utf8'), w); return JSON.stringify(T.boKhoKhoiBlob(w.window.ITTS_CONTENT || {})); };
@@ -50,7 +50,7 @@ try {
     const f = doi_.find((x) => !x.startsWith('-')); if (!f) dung('Thiếu tên file'); const M = await docDb(); writeFileSync(f, JSON.stringify({ app: 'the-tutors-bai', at: new Date().toISOString(), muc: M })); console.log(`Đã ghi ${f}: ${dem(M)}.`);
   } else if (viec === 'khoi-phuc') {
     const f = doi_.find((x) => !x.startsWith('-')), v = JSON.parse(readFileSync(f, 'utf8')); if (v.app !== 'the-tutors-bai') dung('Không phải file sao lưu bài'); if (Object.keys(await docDb()).some((u) => !u.startsWith('tt:'))) dung('Database đang có bài. Lệnh này chỉ dùng cho database trống.');
-    const r = await T.napNguon(v.muc, { blob: blob(), by: 'Khôi phục' }); console.log(`Đã khôi phục ${r.doi.length} mục: ${dem(v.muc)}.`);
+    const r = await T.napNguon(v.muc, { blob: blob(), by: 'Khôi phục', khoiPhuc: true }); console.log(`Đã khôi phục ${r.doi.length} mục: ${dem(v.muc)}.`);
   } else if (viec === 'lay') {
     const M = await docDb(), K = T.ghep(M), F = [...readFileSync(path.join(R, 'dev.html'), 'utf8').matchAll(/src="(src\/js\/data\/[^"?]+)/g)].map((m) => m[1]).filter((f) => LA.test(f)), G = Object.fromEntries(F.map((f) => [f, []]));
     const dau = (x) => `/* ${x} Lấy từ database bằng lệnh npm run bai -- lay, không sửa tay. */\n(function (A) {\n`, cuoi = '})(window.App);\n', cid = (f) => (f.match(/sessions-([\w-]+)\.js/) || [])[1];

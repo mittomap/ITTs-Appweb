@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 28/12/2026
 
+- **Đề mỗi kỳ thi một bảng** (anh chọn phương án 2): `tests` tách thành `vstep_tests`, `aptis_tests`, `toeic_tests`, mỗi kỳ thi thêm một bảng câu hỏi, mỗi trường một cột. `questions` chỉ còn câu của bài học. Còn 31 bảng. App không đổi; trình soạn đề thêm ô Kỳ thi. Chưa lên Vercel. docs/luong/next-postgres.md mục Đề từng kỳ thi.
 - **Trợ lý bé báo đúng trang đã mở hay chưa** (anh: "logic trợ lý hình như gặp lỗi"): đang ở Bài 4 bấm Học tiếp Bài 4 thì bé nói đang ở đó, không còn nói chưa mở được. Rà mọi nút, thêm câu cho trang khóa, cần đăng nhập, mạng yếu. docs/luong/tro-ly-be.md, bài kiểm `scripts/assist-mo-test.js`.
 - **Màn hình rộng: app phóng theo cửa sổ cho đầy**, hai lề bằng nhau, bé không đè viền kể cả cửa sổ hẹp (anh duyệt mẫu). Trang quản trị, Cổng Mentor phóng cùng. Nút Quản trị về cạnh nút Hồ sơ. docs/10 mục 63, bài kiểm `man-rong-test.js`.
 - **Kho đề đổi tên thành Luyện tập, đề demo VSTEP, APTIS thay bằng đề OLMS** (anh yêu cầu). Luyện tập có Theo dạng và Đề mini, tách từ 50 đề thi thử mỗi kỳ thi, chừa 10 đề cho Thi thử. TOEIC giữ nhãn Demo, tạm khóa. File nghe, ảnh phát từ OLMS, sẽ chuyển lên Vercel (docs/04 dòng 14b). Còn thiếu APTIS Đọc Part 4, Core. docs/02 mục 3, 5; docs/06 mục Luyện tập và Thi thử.

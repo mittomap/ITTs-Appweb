@@ -136,6 +136,8 @@
   /* Các nhóm khóa hiện ở cây (mọi khóa, thêm "Dùng chung" nếu có đề không thuộc khóa nào) */
   const groupsOf = (arr) => W.COURSES.map((c) => c.id).concat(arr.some((t) => courseOfT(t) === '') ? [''] : []);
   const curGroup = (kind) => { const r = R; if (kind === 'p' && r.ti != null && W.PRACTICE[r.ti]) return courseOfT(W.PRACTICE[r.ti]); if (kind === 'm' && r.mi != null && W.MOCKS[r.mi]) return courseOfT(W.MOCKS[r.mi]); const v = ui[kind + 'c']; return v != null && (v === '' || W.COURSES.some((c) => c.id === v)) ? v : MAIN(); };
+  /* Đề phải thuộc một kỳ thi: database mỗi kỳ thi một bảng. Đề cũ chưa ghi thì hiện Chưa chọn; đề bốn kỹ năng kiểu VSTEP chỉ có VSTEP */
+  const examOpts = (T, vstep) => (/^(VSTEP|APTIS|TOEIC)$/.test(T.exam) ? [] : [[T.exam || '', 'Chưa chọn']]).concat((vstep ? ['VSTEP'] : ['VSTEP', 'APTIS', 'TOEIC']).map((x) => [x, x]));
   const courseOpts = () => [['', 'Tự theo trình độ']].concat(W.COURSES.map((c) => [c.id, courseName(c)]));
 
   /* ---------------- Tiện ích dữ liệu ---------------- */
@@ -819,10 +821,10 @@
       const own = d.cid !== MAIN() && sesAt(d.cid, i).sp;
       return A.dialog({ title: 'Xóa bài học khỏi lộ trình?', html: '<p class="muted">' + (own ? 'Nội dung của bài này cũng bị xóa. ' : '') + 'Có thể bấm Hoàn tác ngay sau khi xóa.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; snap(); if (own) CSO()[d.cid].splice(own[2], 1); syl(d.cid).splice(i, 1); changed(false); A.loc.hash = H.k(d.cid); });
     }
-    if (a === 'addtest') { snap(); const t = PTPL[d.sk](); const cg = d.cid != null ? d.cid : curGroup('p'); if (cg) { t.course = cg; const co = W.COURSES.find((c) => c.id === cg); if (co && /^(A2|B1|B2|C1)$/.test(co.target)) t.level = co.target; } t.id = uniq(W.PRACTICE, d.sk); W.PRACTICE.push(t); changed(false); A.loc.hash = H.l(d.sk, W.PRACTICE.length - 1); return; }
+    if (a === 'addtest') { snap(); const t = PTPL[d.sk](); const cg = d.cid != null ? d.cid : curGroup('p'); if (cg) { t.course = cg; const co = W.COURSES.find((c) => c.id === cg); if (co && /^(A2|B1|B2|C1)$/.test(co.target)) t.level = co.target; } if (cg || !t.exam) t.exam = exOfG(cg); t.id = uniq(W.PRACTICE, d.sk); W.PRACTICE.push(t); changed(false); A.loc.hash = H.l(d.sk, W.PRACTICE.length - 1); return; }
     if (a === 'duptest') { snap(); const t = clone(W.PRACTICE[i]); t.id = uniq(W.PRACTICE, t.skill); t.title += ' (bản sao)'; W.PRACTICE.splice(i + 1, 0, t); changed(false); A.loc.hash = H.l(t.skill, i + 1); return; }
     if (a === 'deltest') { const t = W.PRACTICE[i]; return A.dialog({ title: 'Xóa đề “' + esc(t.title) + '”?', html: '<p class="muted">Có thể bấm Hoàn tác ngay sau khi xóa.</p>', ok: 'Xóa đề', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; snap(); W.PRACTICE.splice(i, 1); changed(false); A.loc.hash = H.l(t.skill); }); }
-    if (a === 'addmock') { snap(); const t = d.k === 'a2' ? { id: '', no: 0, level: 'A2', title: 'Đề A2 mới', theme: '', secs: [{ k: 'reading', mins: 40, parts: [A2PT[0][2]()] }, { k: 'listening', mins: 25, plays: 2, parts: [A2PT[1][2]()] }, { k: 'writing', mins: 35, parts: [A2PT[7][2]()] }] } : MTPL(); t.id = uniq(W.MOCKS, 'mock'); t.no = W.MOCKS.length + 1; { const cg = d.cid != null ? d.cid : curGroup('m'); if (cg) t.course = cg; } W.MOCKS.push(t); changed(false); A.loc.hash = H.t(W.MOCKS.length - 1); return; }
+    if (a === 'addmock') { snap(); const t = d.k === 'a2' ? { id: '', no: 0, level: 'A2', title: 'Đề A2 mới', theme: '', secs: [{ k: 'reading', mins: 40, parts: [A2PT[0][2]()] }, { k: 'listening', mins: 25, plays: 2, parts: [A2PT[1][2]()] }, { k: 'writing', mins: 35, parts: [A2PT[7][2]()] }] } : MTPL(); t.id = uniq(W.MOCKS, 'mock'); t.no = W.MOCKS.length + 1; { const cg = d.cid != null ? d.cid : curGroup('m'); if (cg) t.course = cg; t.exam = t.secs ? exOfG(cg) : 'VSTEP'; } W.MOCKS.push(t); changed(false); A.loc.hash = H.t(W.MOCKS.length - 1); return; }
     if (a === 'dupmock') { snap(); const t = clone(W.MOCKS[i]); t.id = uniq(W.MOCKS, 'mock'); t.no = W.MOCKS.length + 1; t.title += ' (bản sao)'; W.MOCKS.push(t); changed(false); A.loc.hash = H.t(W.MOCKS.length - 1); return; }
     if (a === 'delmock') { const t = W.MOCKS[i]; return A.dialog({ title: 'Xóa “' + esc(t.title) + '”?', html: '<p class="muted">Có thể bấm Hoàn tác ngay sau khi xóa.</p>', ok: 'Xóa đề', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; snap(); W.MOCKS.splice(i, 1); changed(false); A.loc.hash = H.t(); }); }
     if (a === 'adda2sec') { const T = W.MOCKS[i], have = T.secs.map((s) => s.k), apt = String(T.exam || '').toUpperCase() === 'APTIS', k = (apt ? ['core', 'reading', 'listening', 'writing', 'speaking'] : ['reading', 'listening', 'writing']).find((x) => !have.includes(x)); if (!k) return A.toast(apt ? 'Đề APTIS đã đủ 5 phần' : 'Đề A2 đã đủ Đọc, Nghe, Viết'); snap(); T.secs.push({ k, mins: 30, parts: [k === 'writing' ? A2PT[7][2]() : k === 'speaking' ? A2PT[8][2]() : k === 'listening' ? A2PT[1][2]() : k === 'core' ? Object.assign(A2PT[0][2](), { text: undefined }) : A2PT[0][2]()] }); changed(false); A.loc.hash = H.t(i, T.secs.length - 1); return; }
@@ -898,7 +900,7 @@
   /* Phần vẽ ở next/man/quan-tri/soan*.tsx đọc dữ liệu qua đây */
   A.soan = {
     A2PT, CZ, EMBED, H, I, KGROUPS, KINDS, KN, MAIN, PV_URL, QXS, S, SKILLS, SKN, SPS, SUBK, SUBTPL, TQ, TQ1, TV, VSEC, blankS, courseName, courseOfT,
-    courseOpts, cshort, curGroup, curState, errAt, errors, fid, findIndex, fitNote, fold, fold1, goNow, groupsOf, gv, isVid, kindAdds, kindOf, mixAdds,
+    courseOpts, examOpts, cshort, curGroup, curState, errAt, errors, fid, findIndex, fitNote, fold, fold1, goNow, groupsOf, gv, isVid, kindAdds, kindOf, mixAdds,
     mockCount, orderChunks, pageErr, pageSub, qErr, sesAt, sessionsOf, skillsOf, soCau, spName, spOf, stTx, syl, tName, tenMuc, thayCau, treeOn, ui,
     get R() { return R; }, get undo() { return undo; }, get redo() { return redo; }, get status() { return status; }, get findQ() { return findQ; }
   };

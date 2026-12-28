@@ -11,9 +11,9 @@ test('moHoc, moNeedDays: khoảng ngày tìm được vừa đủ số buổi, b
   for (const wd of [[1, 2, 3, 4, 5, 6], [1, 3, 5], [0, 6], [2]]) for (const n of [1, 5, 11, 30, 48]) { const r = A.moNeedDays(n, wd, 0); assert.ok(A.moHoc(r.nat, wd) >= n); if (r.nat > n) assert.ok(A.moHoc(r.nat - 1, wd) < n); assert.ok(r.min <= r.nat); }
   assert.equal(A.moHoc(7, [1, 2, 3, 4, 5, 6]), 6); assert.equal(A.moHoc(0, [1]), 0);
 });
-test('goalMonthPrice: bảng giá đang bán (đổi giá trong settings.js thì sửa số ở đây), 199.000đ tháng đầu, mua nhiều không bao giờ có tổng thấp hơn mua ít', () => {
-  for (const ex of A.goalExams(G, A.goalData())) { let t = 0; for (let n = 1; n <= A.goalMonthMax(G); n++) { const q = A.goalMonthPrice(G, n, ex, null, 0); assert.equal(q.full, q.base * n); assert.ok(q.price >= t, ex + ' ' + n); assert.ok(q.price <= q.full && q.price % 1000 === 0); t = q.price; } }
-  assert.equal(A.goalMonthPrice(G, 1, 'VSTEP', null, 0).price, 199000);
+test('goalMonthPrice: bảng giá đang bán (đổi giá trong settings.js thì sửa số ở đây), 149.000đ tháng đầu; tổng chỉ thấp hơn mốc ít hơn ở gói 6 tháng (sale cố ý, data/goal.js)', () => {
+  for (const ex of A.goalExams(G, A.goalData())) { let t = 0; for (let n = 1; n <= A.goalMonthMax(G); n++) { const q = A.goalMonthPrice(G, n, ex, null, 0); assert.equal(q.full, q.base * n); assert.ok(q.price >= t || n === 6, ex + ' ' + n); assert.ok(q.price <= q.full && q.price % 1000 === 0); t = q.price; } }
+  assert.equal(A.goalMonthPrice(G, 1, 'VSTEP', null, 0).price, 149000);
 });
 test('goalMonthPrice: số tháng sai, bảng giá trống vẫn trả số hợp lệ', () => { for (const n of [0, -3, null, undefined, 'x', 2.6]) { const q = A.goalMonthPrice(G, n, 'VSTEP'); assert.ok(q.months >= 1 && q.price > 0); } assert.equal(A.goalMonthPrice({}, 3, 'VSTEP').price, 0); });
 test('chiến dịch ưu đãi: chỉ trong khoảng ngày, đúng mốc tháng, thấp hơn giá thường', () => {

@@ -55,6 +55,9 @@ export function ghep(M: Muc): Kho {
   return K;
 }
 
+/* Đề thuộc kỳ thi nào: ô exam, không có thì theo mã khóa (vstep-b1, aptis-b2...). Không rõ thì trả chuỗi rỗng, máy chủ không cho xuất bản */
+export function kyThiCua(t: any): string { const e = String(t?.exam || (/^(vstep|aptis|toeic)-/.exec(String(t?.course || '')) || ['', ''])[1]).toUpperCase(); return /^(VSTEP|APTIS|TOEIC)$/.test(e) && (!t.exam || t.exam === e) ? e : ''; }
+
 /* Kiểm hình dạng trước khi nhận, cùng điều kiện với app (content.js, SHAPE): sai thì app bỏ cả khóa đó, học viên mất bài */
 const moi = (a: any, f: (x: any) => boolean) => isA(a) && a.every(f), trang = (p: any) => isO(p) && moi(p.pages, (g) => isO(g) && typeof g.kind === 'string');
 const MA = /^(?!goc-)[\w-]{1,80}$/; /* mã khóa, bài, đề: nằm trong địa chỉ /bai/<mã>-<bản>.js nên chỉ chữ không dấu, số, gạch */

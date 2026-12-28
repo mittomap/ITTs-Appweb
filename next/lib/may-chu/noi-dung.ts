@@ -26,7 +26,7 @@ export async function noiDung(p: P): Promise<TraLoi> {
     return giaoDich('noi-dung', async (c) => {
       const cu = (await c.query('select version_number id, data::text d from content_versions order by version_number desc limit 1')).rows[0], goc = Number(p.goc ?? (cu ? cu.id : 0)), by = tenNguoi(p.by);
       if (cu && Number(cu.id) !== goc && p.de !== '1' && moi !== cu.d) { const g = (await c.query('select data::text d from content_versions where version_number = $1', [goc])).rows[0]; if ((g ? g.d : '') !== cu.d) return loi('new'); }
-      const N = us.length ? await layNhap(c, us) : { doi: [], hong: [], cu: [], mo: [] }; if (N.cu.length) return { ...loi('cu'), muc: N.cu.map((x) => x.u), by: N.cu[0].by }; if (N.mo.length) return { ...loi('mo'), muc: N.mo }; if (N.hong.length) return { ...loi('hong'), muc: N.hong };
+      const N = us.length ? await layNhap(c, us) : { doi: [], hong: [], cu: [], mo: [], ky: [] }; if (N.cu.length) return { ...loi('cu'), muc: N.cu.map((x) => x.u), by: N.cu[0].by }; if (N.mo.length) return { ...loi('mo'), muc: N.mo }; if (N.hong.length) return { ...loi('hong'), muc: N.hong }; if (N.ky.length) return { ...loi('ky_thi'), muc: N.ky };
       const id = Number((await c.query('insert into content_versions (data, note, published_by) values ($1, $2, $3) returning version_number id', [moi, chu(p.note, 200), by])).rows[0].id);
       const doi = await apDung(c, N.doi, id, by); await boNhap(c, N.doi);
       await c.query(CAT);

@@ -5,7 +5,8 @@
 
 /* ================= Nhóm bảng ================= */
 export const NHOM = [
-  { id: 'kho', ten: 'Kho bài học và kho đề', mo: 'Khóa, bài học, đề Luyện tập, đề Thi thử, từng câu hỏi', bang: ['courses', 'lessons', 'lesson_parts', 'questions', 'tests', 'orphan_lessons'] },
+  { id: 'kho', ten: 'Kho bài học', mo: 'Khóa, bài học, từng câu hỏi trong bài', bang: ['courses', 'lessons', 'lesson_parts', 'questions', 'orphan_lessons'] },
+  { id: 'de', ten: 'Kho đề từng kỳ thi', mo: 'Đề Luyện tập, đề Thi thử. Mỗi kỳ thi một bảng đề, một bảng câu hỏi', bang: ['vstep_tests', 'vstep_questions', 'aptis_tests', 'aptis_questions', 'toeic_tests', 'toeic_questions'] },
   { id: 'xb', ten: 'Soạn và xuất bản', mo: 'Nháp chung của đội soạn bài, các bản đã xuất bản, gói học viên tải', bang: ['content_versions', 'content_changes', 'content_drafts', 'content_packs'] },
   { id: 'tk', ten: 'Học viên', mo: 'Tài khoản, thông tin cá nhân, dữ liệu học', bang: ['accounts', 'profiles', 'learning_records'] },
   { id: 'don', ten: 'Đơn hàng và thanh toán', mo: 'Đơn mua, khóa trung tâm cấp, từng món trong đơn, từng lần thanh toán, thông báo của cổng thanh toán', bang: ['orders', 'order_items', 'payments', 'payment_events'] },
@@ -24,12 +25,15 @@ export const BANG = {
     last_changed_version: 'Số bản xuất bản gần nhất đã đổi bài này (content_versions.version_number)', updated_by: 'Ai sửa gần nhất, tên gõ tay. nguon là nhập từ file, chưa ai sửa trong admin', updated_at: 'Lúc sửa gần nhất' } },
   lesson_parts: { ten: 'Phần trong bài học', mo: 'Một buổi chia nhiều phần: Từ vựng, Nghe, Mini-test...', cot: {
     lesson_id: 'Thuộc bài nào', part_index: 'Phần thứ mấy trong bài, đếm từ 0', name: 'Tên ngắn, vd Mini-test', title: 'Tiêu đề phần', data: 'Loại phần, số phút, mẹo' } },
-  questions: { ten: 'Câu hỏi, trang học', mo: 'Một câu thuộc một phần bài học, hoặc thuộc một đề. Không bao giờ cả hai.', cot: {
-    id: 'Khóa chính, uuid máy chủ tự sinh', lesson_id: 'Câu của bài học: bài nào', part_index: 'Câu của bài học: phần thứ mấy', test_id: 'Câu của đề: đề nào',
-    block_path: 'Chỗ của câu trong đề, vd blocks/0/qs. Câu của bài học thì để trống', sort_order: 'Thứ tự trong phần, trong đề', question_type: 'Dạng câu: mc, dd, match... Câu của đề thường để trống, dạng suy ra từ cột block_path', search_text: 'Chữ gom từ câu hỏi, chỉ để tìm kiếm', data: 'Nội dung câu, mỗi dạng có bộ trường riêng' } },
-  tests: { ten: 'Đề Luyện tập, đề Thi thử', mo: 'Cả 3 kho đề VSTEP, TOEIC, APTIS nằm ở bảng này, chia bằng cột exam.', cot: {
-    test_type: 'de là đề Luyện tập, thi là đề Thi thử', id: 'Khóa chính, uuid máy chủ tự sinh. Sửa đề thì id giữ nguyên', code: 'Mã đề, không trùng trong mỗi loại, vd reading-1, mix-toeic-450-1', sort_order: 'Thứ tự hiện trên app', exam: 'Đề thuộc kho nào: VSTEP, TOEIC, APTIS. Máy chủ tự tính mỗi lần xuất bản', skill: 'reading, listening, writing, speaking, core, mixed (Tổng hợp). Đề Thi thử để trống', course_id: 'Khóa mà đề đi kèm. Xóa khóa thì đề còn, ô này trống',
-    title: 'Tên đề', data: 'Phần còn lại của đề: bài đọc, đề Viết, thời gian. Câu hỏi nằm ở questions', last_changed_version: 'Số bản xuất bản gần nhất đã đổi đề này (content_versions.version_number)', updated_by: 'Ai sửa gần nhất, tên gõ tay. nguon là nhập từ file, chưa ai sửa trong admin', updated_at: 'Lúc sửa gần nhất' } },
+  questions: { ten: 'Câu hỏi, trang học của bài', mo: 'Mỗi câu thuộc một phần bài học. Câu của đề nằm ở bảng câu của từng kỳ thi.', cot: {
+    id: 'Khóa chính, uuid máy chủ tự sinh', lesson_id: 'Câu của bài học nào', part_index: 'Phần thứ mấy của bài, đếm từ 0', sort_order: 'Thứ tự trong phần', question_type: 'Dạng câu: mc, dd, match...', search_text: 'Chữ gom từ câu hỏi, chỉ để tìm kiếm', data: 'Nội dung câu, mỗi dạng có bộ trường riêng' } },
+  /* Sáu bảng đề: lời mô tả từng cột lấy thẳng từ comment on trong bang/017_tach_de_theo_ky_thi.sql, không chép lại ở đây */
+  vstep_tests: { ten: 'Đề VSTEP', mo: 'Đề Luyện tập, đề Thi thử VSTEP. Đoạn nghe, bài đọc dùng chung nhiều câu nằm ở đây.' },
+  vstep_questions: { ten: 'Câu hỏi của đề VSTEP', mo: 'Mỗi câu một dòng, đủ bốn kỹ năng.' },
+  aptis_tests: { ten: 'Đề APTIS', mo: 'Đề Luyện tập, đề Thi thử APTIS. Mỗi kỹ năng một cột.' },
+  aptis_questions: { ten: 'Câu hỏi của đề APTIS', mo: 'Mỗi câu một dòng, đủ các dạng riêng của APTIS.' },
+  toeic_tests: { ten: 'Đề TOEIC', mo: 'Đề Luyện tập, đề Thi thử TOEIC. Hai kỹ năng Nghe, Đọc.' },
+  toeic_questions: { ten: 'Câu hỏi của đề TOEIC', mo: 'Mỗi câu một dòng.' },
   orphan_lessons: { ten: 'Bài học không còn khóa', mo: 'Bản cất giữ lúc nâng cấp lên phiên bản 3. Database mới dựng thì trống. App không đọc bảng này.', cot: {
     course_code: 'Mã khóa đã mất', code: 'Mã bài', sort_order: 'Thứ tự', lesson_number: 'Số buổi', title: 'Tên bài', data: 'Giống lessons.data', last_changed_version: 'Bản xuất bản', updated_by: 'Người sửa', updated_at: 'Lúc sửa', moved_at: 'Lúc chuyển sang bảng này' } },
 
@@ -81,7 +85,7 @@ export const BANG = {
 
 /* Liên hệ có thật nhưng database chưa khai khóa ngoại (code tự khớp): [từ, tới, nghĩa, tới đâu nói bằng chữ khi trỏ tới nhiều bảng] */
 export const LIEN = [
-  ['courses.last_changed_version', 'content_versions.version_number', 'bản xuất bản đổi gần nhất'], ['lessons.last_changed_version', 'content_versions.version_number', 'bản xuất bản đổi gần nhất'], ['tests.last_changed_version', 'content_versions.version_number', 'bản xuất bản đổi gần nhất'], ['content_packs.version_number', 'content_versions.version_number', 'gói dựng cho bản nào'],
+  ['courses.last_changed_version', 'content_versions.version_number', 'bản xuất bản đổi gần nhất'], ['lessons.last_changed_version', 'content_versions.version_number', 'bản xuất bản đổi gần nhất'], ['vstep_tests.last_changed_version', 'content_versions.version_number', 'bản xuất bản đổi gần nhất'], ['aptis_tests.last_changed_version', 'content_versions.version_number', 'bản xuất bản đổi gần nhất'], ['toeic_tests.last_changed_version', 'content_versions.version_number', 'bản xuất bản đổi gần nhất'], ['content_packs.version_number', 'content_versions.version_number', 'gói dựng cho bản nào'],
   ['order_items.course_code', 'courses.code', 'mã khóa ghi bằng chữ, để khóa đổi hay xóa thì đơn cũ vẫn còn'],
   ['orders.code', 'learning_records.record_code', 'mã đơn trong dòng purchase của học viên đã mua'],
   ['exam_registrations.learner_key', 'learning_records.state', 'băm từ mã riêng của học viên, dòng store itts-mq-uid'], ['homework.learner_key', 'learning_records.state', 'băm từ mã riêng của học viên, dòng store itts-mq-uid'], ['mentor_sessions.learner_key', 'learning_records.state', 'băm từ mã riêng của học viên, dòng store itts-mq-uid'], ['mentor_questions.learner_key', 'learning_records.state', 'băm từ mã riêng của học viên, dòng store itts-mq-uid'],
@@ -250,88 +254,74 @@ title | chữ | Tiêu đề
 mins | số | Số phút
 tips | chữ[] | Mẹo của phần
 pages | số | Luôn là 0. Chỗ của các câu, nội dung nằm ở questions` },
-  'tests.data (Luyện tập)': { bang: 'tests', cot: 'data', ten: 'Một đề Luyện tập', mo: 'Đề một kỹ năng để câu hỏi ở qs hoặc stages. Đề Tổng hợp gồm nhiều phần trong blocks.', cay: `
-id | chữ | Mã đề
-course | chữ | Khóa đi kèm
-exam | chữ | Kỳ thi. Thiếu thì lấy theo mã khóa
-skill | chữ | reading, listening, writing, speaking, core, mixed
-title | chữ | Tên đề
-level | chữ | Mức: B1, B2, 450...
-desc | chữ | Mô tả
-mins | số | Số phút
-free | chữ | 1 là khách làm thử được
-passage | object | Bài đọc
-&baidoc passage.
-qs | [] | Chỗ của câu hỏi, nội dung nằm ở questions
-prompt | chữ | Đề Viết
-min | số | Số từ ít nhất
-checks | chữ[] | Các ý cần có trong bài Viết
-sample | chữ | Bài mẫu
-stages | [] | Chỗ của câu Nói, nội dung nằm ở questions
-blocks | object[] | Các phần của đề Tổng hợp
-blocks[].skill | chữ | Kỹ năng của phần
-blocks[].title | chữ | Tên phần
-blocks[].note | chữ | Lời dặn
-blocks[].qs | [] | Chỗ của câu hỏi
-blocks[].passage | object | Bài đọc
-&baidoc blocks[].passage.
-blocks[].min | số | Số từ ít nhất
-blocks[].prompt | chữ | Đề Viết
-blocks[].checks | chữ[] | Các ý cần có
-blocks[].sample | chữ | Bài mẫu
-blocks[].stages | [] | Chỗ của câu Nói` },
-  'tests.data (Thi thử)': { bang: 'tests', cot: 'data', ten: 'Một đề Thi thử', mo: 'Đề VSTEP chính chia 4 kỹ năng L, R, W, S. Đề APTIS, TOEIC, VSTEP A2 chia phần trong secs.', cay: `
-id | chữ | Mã đề
-course | chữ | Khóa đi kèm
-exam | chữ | Kỳ thi. Đề VSTEP để trống, lấy theo khóa đi kèm
-src | chữ | Nguồn đề: olms là lấy từ OLMS
-fixed | số | 1 là không trộn thứ tự câu, phương án
-no | số | Đề số mấy
-title | chữ | Tên đề
-theme | chữ | Chủ đề
-level | chữ | Mức
-scale | số | 1 là quy điểm theo thang của kỳ thi
-L | object | Phần Nghe
-L.p1 | [] | Chỗ câu Part 1, nội dung nằm ở questions
-L.p2 | [] | Chỗ câu Part 2
-L.p3 | [] | Chỗ câu Part 3
-R | object[] | Phần Đọc, mỗi phần tử một bài đọc
-R[].title | chữ | Tên bài đọc
-R[].text | chữ[] | Từng đoạn
-R[].qs | [] | Chỗ của câu hỏi
-W | [] | Chỗ của đề Viết
-S | [] | Chỗ của câu Nói
-secs | object[] | Các phần thi
-secs[].k | chữ | Kỹ năng
-secs[].mins | số | Số phút
-secs[].thieu | chữ | Part OLMS chưa có dữ liệu nên app ẩn, vd Part 4
-secs[].plays | số | Được nghe mấy lần
-secs[].start | số | Câu đầu của phần mang số mấy, vd Đọc TOEIC bắt đầu từ 101
-secs[].parts | object[] | Các part
-secs[].parts[].type | chữ | Kiểu part: cloze, match, mcq, build, speak, qt...
-secs[].parts[].title | chữ | Tên part
-secs[].parts[].note | chữ | Hướng dẫn
-secs[].parts[].head | chữ | Tiêu đề bài đọc
-secs[].parts[].script | chữ | Lời của đoạn nghe
-secs[].parts[].text | chữ hoặc chữ[] | Bài đọc
-secs[].parts[].qs | [] | Chỗ của câu hỏi
-secs[].parts[].notices | [mã, thông báo][] | Các thông báo để ghép
-secs[].parts[].docs | object[] | Văn bản đi kèm
-secs[].parts[].docs[].h | chữ | Tiêu đề văn bản
-secs[].parts[].docs[].body | chữ | Nội dung
-secs[].parts[].formTitle | chữ | Tên bảng ghi chú
-secs[].parts[].form | [nhãn, đáp án[], giải thích, chữ trước ô, chữ sau ô][] | Các dòng cần điền, hai ô chữ cuối có thể thiếu
-secs[].parts[].items | [] | Chỗ của câu hỏi
-secs[].parts[].audio | chữ | File nghe hoặc lời đọc
-secs[].parts[].given | [nhãn, giá trị][] | Các dòng cho sẵn
-secs[].parts[].min | số | Số từ ít nhất
-secs[].parts[].prompt | chữ | Đề Viết
-secs[].parts[].checks | chữ[] | Các ý cần có
-secs[].parts[].sample | chữ | Bài mẫu
-secs[].parts[].fixed | đúng/sai hoặc chữ | Giữ nguyên thứ tự phương án. Ở đề TOEIC: phương án chỉ đọc trong đoạn nghe, không in chữ
-secs[].parts[].gap | số | Chờ mấy giây ở mỗi câu trước khi phát đoạn kế. 0 là mặc định
-secs[].parts[].sets | [] | Chỗ của nhóm câu TOEIC` }
 };
+
+/* ================= Cột json của sáu bảng đề ================= */
+const NHOM_NGHE = `
+[].title | chữ | Tên đoạn nghe
+[].audio | chữ | File nghe
+[].script | chữ | Lời của đoạn nghe
+[].qs | số | Đoạn này có mấy câu`, BAI_DOC = `
+[].title | chữ | Tên bài đọc
+[].text | chữ[] | Từng đoạn
+[].qs | số | Bài này có mấy câu`;
+const KY_NANG = (p) => `
+mins | số | Số phút
+thieu | chữ | Part OLMS chưa có dữ liệu nên app ẩn, vd Part 4
+plays | số | Được nghe mấy lần
+start | số | Câu đầu mang số mấy, vd Đọc TOEIC bắt đầu từ 101
+parts | object[] | Các part
+parts[].type | chữ | Kiểu part: mcq, mcq1, cloze, match, speak, sets, qt...
+parts[].title | chữ | Tên part
+parts[].note | chữ | Lời dặn
+parts[].head | chữ | Tiêu đề bài đọc
+parts[].text | chữ hoặc chữ[] | Bài đọc
+parts[].audio | chữ | File nghe chung cả part
+parts[].script | chữ | Lời của đoạn nghe chung
+parts[].fixed | đúng/sai hoặc chữ hoặc số | Giữ nguyên thứ tự phương án. Ở đề TOEIC: phương án chỉ đọc trong đoạn nghe, không in chữ
+parts[].gap | số | Chờ mấy giây ở mỗi câu trước khi phát đoạn kế. 0 là mặc định
+parts[].qs | số | Part này có mấy câu
+parts[].items | số | Part này có mấy câu, mỗi câu một đoạn nghe hoặc một lượt nói
+parts[].notices | [mã, thông báo][] | Các thông báo để ghép
+parts[].formTitle | chữ | Tên bảng ghi chú
+parts[].form | [nhãn, đáp án[], giải thích, chữ trước ô, chữ sau ô][] | Các dòng cần điền
+parts[].given | [nhãn, giá trị][] | Các dòng cho sẵn
+parts[].docs | object[] | Văn bản đi kèm
+parts[].docs[].h | chữ | Tiêu đề văn bản
+parts[].docs[].body | chữ | Nội dung
+parts[].prompt | chữ | Đề Viết
+parts[].min | số | Số từ ít nhất
+parts[].checks | chữ[] | Các ý cần có
+parts[].sample | chữ | Bài mẫu
+parts[].sets | object[] hoặc số | Các bộ câu TOEIC. Là một con số khi mỗi bộ chỉ có một câu, tranh và đoạn nghe nằm ở dòng của câu
+parts[].sets[].audio | chữ | File nghe chung của bộ
+parts[].sets[].tr | chữ | Lời của đoạn nghe
+parts[].sets[].pic | chữ | Tranh chung của bộ
+parts[].sets[].table | object | Bảng hiện cùng đoạn nghe
+parts[].sets[].table.title | chữ | Tên bảng
+parts[].sets[].table.rows | chữ[][] | Các dòng
+parts[].sets[].docs | object[] | Các văn bản đọc
+parts[].sets[].docs[].h | chữ | Tiêu đề
+parts[].sets[].docs[].text | chữ[] | Từng đoạn
+parts[].sets[].qs | số | Bộ này có mấy câu`.replace(/\n(?=[a-z])/g, '\n' + p);
+const PHAN_LUYEN = `
+[].skill | chữ | Kỹ năng của phần. Đề một kỹ năng thì không có ô này
+[].title | chữ | Tên phần
+[].note | chữ | Lời dặn
+[].passage | object | Bài đọc
+&baidoc [].passage.
+[].qs | số | Phần này có mấy câu
+[].stages | số | Phần Nói có mấy câu`;
+const DE_JSON = (t, c, ten, cay, mo = '') => { JSON_[`${t}.${c}`] = { bang: t, cot: c, ten, mo, cay }; }, TUNG = (y) => `\n[] | chữ | ${y}`;
+DE_JSON('vstep_tests', 'conversations', 'Nghe Part 2 của đề VSTEP', NHOM_NGHE); DE_JSON('vstep_tests', 'talks', 'Nghe Part 3 của đề VSTEP', NHOM_NGHE); DE_JSON('vstep_tests', 'passages', 'Bài đọc của đề VSTEP', BAI_DOC);
+DE_JSON('vstep_tests', 'sections', 'Các kỹ năng của đề VSTEP A2', '\n{kỹ năng} | object | reading, listening, writing' + KY_NANG('{kỹ năng}.'), 'Chỉ đề A2 soạn trong admin.');
+for (const [c, ten] of [['grammar_vocabulary', 'Ngữ pháp và Từ vựng'], ['reading', 'Đọc'], ['listening', 'Nghe'], ['writing', 'Viết'], ['speaking', 'Nói']]) DE_JSON('aptis_tests', c, `${ten} của đề APTIS`, KY_NANG(''));
+for (const [c, ten] of [['listening', 'Nghe'], ['reading', 'Đọc']]) DE_JSON('toeic_tests', c, `${ten} của đề TOEIC`, KY_NANG(''));
+for (const [e, E] of [['vstep', 'VSTEP'], ['aptis', 'APTIS'], ['toeic', 'TOEIC']]) { DE_JSON(e + '_tests', 'practice_parts', `Các phần của đề Luyện tập ${E}`, PHAN_LUYEN); DE_JSON(e + '_questions', 'options', `Phương án của câu ${E}`, TUNG('Một phương án')); }
+for (const e of ['vstep', 'aptis']) DE_JSON(e + '_questions', 'checklist', `Ý tự kiểm của câu ${e.toUpperCase()}`, TUNG('Một ý'));
+DE_JSON('vstep_questions', 'mind_map', 'Ý gợi ý Nói Part 3 VSTEP', TUNG('Một ý')); DE_JSON('aptis_questions', 'pictures', 'Ảnh của câu APTIS', TUNG('Địa chỉ ảnh'));
+DE_JSON('aptis_questions', 'items', 'Các ý của câu sắp xếp, câu ghép APTIS', '\n[] | chữ hoặc [ý, số lựa chọn đúng] | Câu sắp xếp: một câu. Câu ghép: một ý và số của lựa chọn đúng');
+DE_JSON('aptis_questions', 'answer_boxes', 'Ô viết của câu Viết APTIS', '\n[] | [tên người hỏi, lời hỏi, số từ ít nhất, số từ nhiều nhất, bài mẫu] | Một ô trả lời');
 
 /* ================= Câu hỏi: questions.data theo từng dạng ================= */
 const CHUNG = {
@@ -397,75 +387,6 @@ segs[].goOk | chữ | Đúng thì tới đoạn nào
 segs[].goNo | chữ | Sai thì tới đoạn nào
 segs[].next | chữ | Đoạn kế tiếp` })
 ];
-/* Câu trong đề không ghi kind: hình dạng tùy chỗ đứng (cột block_path) */
-export const CAU_DE = [
-  { id: 'de.qs', ten: 'Câu Đọc, Nghe, Core của đề Luyện tập', o: 'duong = qs hoặc blocks/#/qs', kieu: 'object', cay: chen(`
-p | chữ | Câu hỏi
-opts | chữ[] | Các phương án
-a | số | Đáp án đúng, đếm từ 0
-ex | chữ | Giải thích
-s | chữ | Đoạn, từ hiện trên câu hỏi
-t | chữ | Dạng câu để thống kê: main, detail, vocab, infer, purpose, ann, conv, talk
-para | số | Câu hỏi về đoạn mấy
-ev | chữ | Câu trong bài làm chứng cho đáp án
-audio | chữ | File nghe, hoặc lời để máy đọc
-script | chữ | Lời thoại
-pic | chữ | Mã hình vẽ sẵn trong app`) },
-  { id: 'de.stages', ten: 'Câu Nói của đề Luyện tập', o: 'duong = stages hoặc blocks/#/stages', kieu: 'object', cay: chen(`
-part | chữ | Tên phần thi
-q | chữ | Câu hỏi
-prep | số | Số giây chuẩn bị
-lim | số | Số giây được nói
-sample | chữ | Bài mẫu
-options | chữ[] | Các lựa chọn để nói
-mind | chữ[] | Ý gợi ý quanh chủ đề`) },
-  { id: 'thi.L', ten: 'Thi thử VSTEP: Nghe', o: 'duong = L/p1, L/p2, L/p3', kieu: '[âm thanh, câu hỏi, phương án[], đáp án, giải thích] hoặc object', mo: 'Part 1 mỗi câu là một danh sách theo thứ tự. Part 2, 3 mỗi dòng là một đoạn nghe có nhiều câu.', cay: chen(`
-title | chữ | Tên đoạn nghe
-audio | chữ | Lời đọc, file nghe
-script | chữ | Lời của đoạn nghe
-qs | [câu hỏi, phương án[], đáp án, giải thích][] | Các câu của đoạn`) },
-  { id: 'thi.R', ten: 'Thi thử VSTEP: Đọc', o: 'duong = R/#/qs', kieu: '[câu hỏi, phương án[], đáp án, giải thích, đoạn mấy]', cay: [] },
-  { id: 'thi.W', ten: 'Thi thử VSTEP: Viết', o: 'duong = W', kieu: 'object', cay: chen(`
-task | chữ | Task 1, Task 2
-min | số | Số từ ít nhất
-mins | số | Số phút
-prompt | chữ | Đề bài
-checks | chữ[] | Các ý cần có
-sample | chữ | Bài mẫu`) },
-  { id: 'thi.S', ten: 'Thi thử VSTEP: Nói', o: 'duong = S', kieu: 'object', cay: chen(`
-part | chữ | Tên phần thi
-q | chữ | Câu hỏi
-prep | số | Số giây chuẩn bị
-lim | số | Số giây được nói
-options | chữ[] | Các lựa chọn để nói
-mind | chữ[] | Ý gợi ý
-follow | chữ[] | Câu hỏi thêm của giám khảo
-sample | chữ | Bài mẫu`) },
-  { id: 'thi.qs', ten: 'Thi thử APTIS, VSTEP A2: câu trong phần', o: 'duong = secs/#/parts/#/qs', kieu: 'danh sách theo thứ tự', mo: 'cloze: [phương án[], đáp án, giải thích]. match: [câu, mã đáp án, giải thích]. mcq: [câu hỏi, phương án[], đáp án, giải thích, đoạn mấy]. Phần kiểu qt thì là một dạng câu ở trên (lm, seq, mw, pic).', cay: [] },
-  { id: 'thi.items', ten: 'Thi thử APTIS, VSTEP A2: câu Nghe, Nói, dựng câu', o: 'duong = secs/#/parts/#/items', kieu: 'object hoặc [từ gợi ý, câu mẫu]', cay: chen(`
-audio | chữ | Lời đọc, file nghe
-script | chữ | Lời của đoạn nghe
-img | chữ | Tranh của câu Nói
-q | chữ | Câu hỏi
-opts | chữ[] | Các phương án
-a | số | Đáp án đúng
-ex | chữ | Giải thích
-prep | số | Số giây chuẩn bị
-lim | số | Số giây được nói
-sample | chữ | Câu mẫu`) },
-  { id: 'thi.sets', ten: 'Thi thử TOEIC: nhóm câu', o: 'duong = secs/#/parts/#/sets', kieu: 'object', mo: 'Một nhóm chung một đoạn nghe, một tranh hoặc các văn bản.', cay: chen(`
-audio | chữ, link | File nghe
-tr | chữ | Lời thoại
-pic | chữ | Mã tranh
-table | object | Bảng hiện cùng đoạn nghe
-table.title | chữ | Tên bảng
-table.rows | chữ[][] | Các dòng
-docs | object[] | Các văn bản đọc
-docs[].h | chữ | Tiêu đề
-docs[].text | chữ[] | Từng đoạn
-qs | [câu hỏi, phương án[], đáp án, giải thích][] | Các câu của nhóm`) }
-];
-
 /* ================= Dữ liệu học viên: learning_records.state ================= */
 Object.assign(JSON_, {
   'learning_records.state': { ten: 'Chi tiết của một dòng dữ liệu học', mo: 'Hình dạng tùy record_type. Từng trường xem ở các bảng dưới.', cay: `
@@ -1236,11 +1157,11 @@ export const ND = {
   UPSELL: ['Giá, ưu đãi', 'Mời nâng gói', { on: 'Bật', off: 'Giảm thêm bao nhiêu đồng khi nâng gói. 0 là không giảm', hours: 'Đếm ngược mấy giờ', until: 'Ngày kết thúc. Có thì dùng thay số giờ đếm ngược', label: 'Nhãn', text: 'Lời mời', textEarly: 'Lời mời khi có Early bird', btn: 'Chữ trên nút', recoOn: 'Bật gợi ý khóa', reco: 'Khóa trung tâm chọn sẵn', recoMax: 'Gợi ý tối đa mấy khóa', recoLabel: 'Nhãn trên khóa được gợi ý', recoWhy: 'Lý do gợi ý', recoWhyPick: 'Lý do khi trung tâm chọn' }],
   EARLY: ['Giá, ưu đãi', 'Early bird', { on: 'Bật', start: 'Bắt đầu', hours: 'Kéo dài mấy giờ', price: 'Giá khóa lẻ. Trống là giữ giá thường, 0 là miễn phí', priceFull: 'Giá trọn bộ. Trống là giữ giá thường', label: 'Nhãn', title: 'Tiêu đề', text: 'Nội dung', btn: 'Chữ trên nút', moPct: 'Giảm % gói tháng, tối đa 50. Trống là không giảm', textMo: 'Nội dung cho gói tháng', btnMo: 'Chữ nút gói tháng' }],
   CAMPS: ['Giá, ưu đãi', 'Chiến dịch ưu đãi', { id: 'Mã', on: 'Bật', name: 'Tên', from: 'Từ ngày', to: 'Tới ngày', marks: 'Áp cho các mốc tháng', pct: 'Giảm %', exams: 'Kỳ thi áp dụng', renew: 'Áp cho gia hạn', promo: 'Dùng chung với mã giảm giá', text: 'Lời giới thiệu' }],
-  MENTOR: ['Giá, ưu đãi', 'Gói chấm, chữa đề', { id: 'Mã', name: 'Tên', price: 'Giá, đồng', months: 'Số tháng', sub: 'Dòng phụ' }], MENTOR_UNITS: ['Giá, ưu đãi', 'Mentor theo ngày, tuần, tháng', { on: 'Bật', tam: 'Giá tạm', price: 'Giá ngày, tuần, tháng đầu tiên, đồng', step: 'Mỗi ngày, tuần, tháng mua thêm thì giảm thêm mấy %', maxOff: 'Giảm tối đa %', max: 'Mua tối đa mấy đơn vị', name: 'Tên', sub: 'Dòng phụ' }],
-  TUTOR: ['Giá, ưu đãi', 'Học 1-1', { on: 'Bật', tam: 'Giá tạm', mins: 'Số phút mỗi buổi', mentorDays: 'Tặng mấy ngày Mentor', appMonths: 'Tặng mấy tháng app', title: 'Tiêu đề', sub: 'Dòng phụ', row: 'Mẫu dòng giá', gifts: 'Quà kèm', btn: 'Chữ trên nút', ask: 'Tin gửi tư vấn viên', goals: 'Giá theo đầu ra', exam: 'Kỳ thi', goal: 'Đầu ra', sessions: 'Số buổi', price: 'Giá, đồng' }],
+  MENTOR: ['Giá, ưu đãi', 'Gói chấm, chữa đề', { id: 'Mã', name: 'Tên', price: 'Giá, đồng', months: 'Số tháng', sub: 'Dòng phụ' }], MENTOR_UNITS: ['Giá, ưu đãi', 'Mentor theo ngày, tuần, tháng', { on: 'Bật', tam: 'Giá tạm', price: 'Giá ngày, tuần, tháng đầu tiên, đồng', step: 'Mỗi ngày, tuần, tháng mua thêm thì giảm thêm mấy %', maxOff: 'Giảm tối đa %', max: 'Mua tối đa mấy đơn vị', table: 'Bảng giá từng số lượng, đồng', name: 'Tên', sub: 'Dòng phụ' }],
+  TUTOR: ['Giá, ưu đãi', 'Học 1-1', { on: 'Bật', tam: 'Giá tạm', mins: 'Số phút mỗi buổi', mentorDays: 'Tặng mấy ngày Mentor', appMonths: 'Tặng mấy tháng app', title: 'Tiêu đề', sub: 'Dòng phụ', row: 'Mẫu dòng giá', gifts: 'Quà kèm', first: 'Mức buổi đầu tiên: tên hoặc giá', many: 'Tên các mức nhiều buổi', p1: 'Giá 1 buổi, đồng', p5: 'Giá 5 buổi, đồng', p10: 'Giá 10 buổi, đồng', btn: 'Chữ trên nút', ask: 'Tin gửi tư vấn viên', goals: 'Giá theo đầu ra', exam: 'Kỳ thi', goal: 'Đầu ra', sessions: 'Số buổi', price: 'Giá, đồng' }],
   MODULE_PRICE: ['Giá, ưu đãi', 'Giá chung của một module, đồng, để hiện và gợi ý. Giá tính tiền nằm ở MODULES'], MODULE_OFF: ['Giá, ưu đãi', 'Giảm khi mua nhiều module, 0.1 là 10%'], MODULE_ALL: ['Giá, ưu đãi', 'Giá mua cùng lúc cả bộ module, đồng. 0 là không bán cả bộ'],
   PAYMENT: ['Giá, ưu đãi', 'Tài khoản nhận tiền, cách trả', { bankName: 'Tên ngân hàng', bankCode: 'Mã ngân hàng', accountNo: 'Số tài khoản', accountName: 'Chủ tài khoản', refPrefix: 'Đầu nội dung chuyển khoản', holdMins: 'Giữ đơn chờ chuyển khoản mấy phút', qrLive: 'Dùng QR thật', methods: 'Các cách trả', id: 'Mã cách trả', on: 'Bật', short: 'Tên ngắn', name: 'Tên', sub: 'Dòng phụ', ic: 'Hình' }],
-  GOAL: ['Tư vấn', 'Form Tư vấn đạt mục tiêu, giá theo tháng, cách tính lộ trình', { tabName: 'Tên thẻ. Hiện app chưa dùng', title: 'Tiêu đề', intro: 'Lời dẫn', q: 'Các câu hỏi', hint: 'Gợi ý dưới câu hỏi', whenWeeks: 'Lựa chọn số tuần tới ngày thi', hpdOptions: 'Lựa chọn số giờ mỗi ngày', whenDate: 'Chữ nút Chọn ngày', whenNone: 'Chữ nút Chưa có lịch', mOn: 'Bán theo tháng', mPrice: 'Giá tháng đầu của từng kỳ thi', mStep: 'Mỗi tháng thêm giảm mấy %', mMaxOff: 'Giảm tối đa %', mMax: 'Mua tối đa mấy tháng', mMarks: 'Các mốc tháng', mStart: 'Mốc chọn sẵn', mPacks: 'Kỳ thi chung một gói', mName: 'Tên gói', mSub: 'Dòng phụ của gói', paceOptions: 'Ba tốc độ học: mã, tên, mô tả', paceWhy: 'Tốc độ nào hợp với ai', paceNeed: 'Đầu vào của khóa Nhanh, Cấp tốc', focusOptions: 'Các cách học: mã, tên, mô tả', ladders: 'Thang trình độ hiện tại', goals: 'Các đầu ra chọn được', hoursPerSession: 'Số giờ mỗi bài học', hoursPerMock: 'Số giờ mỗi đề thi thử', mocksB1: 'Số đề thi thử cho B1', mocksB2: 'Số đề thi thử cho B2', mocksOther: 'Số đề thi thử cho đầu ra khác', daysPerWeek: 'Học mấy ngày mỗi tuần', bufferWeeks: 'Chừa mấy tuần ôn', classes: 'Lớp có giáo viên', cid: 'Mã khóa', selfMin: 'Tự học thêm mấy phút mỗi ngày', fee: 'Học phí lớp, đồng', classPerWeek: 'Lớp học mấy buổi mỗi tuần', classWaitWeeks: 'Chờ khai giảng mấy tuần', askUpPct: 'Học tới bao nhiêu % thì hỏi học tiếp', advMaxH: 'Quá mấy giờ mỗi ngày thì báo là nặng', advMinWeeks: 'Còn dưới mấy tuần thì khuyên dời ngày thi', advRushWeeks: 'Còn dưới mấy tuần thì gợi ý Cấp tốc', moRestCut: 'Bớt được mấy ngày nghỉ khi tính số tháng', mHpdCap: 'Số giờ mỗi ngày tối đa khi tính số tháng', noMock: 'Kỳ thi chưa có đề Thi thử', odds: 'Cách tính khả năng đạt', tam: 'Là số tạm', base: 'Mức gốc %', min: 'Thấp nhất %', max: 'Cao nhất %', jump: 'Trừ mỗi bậc phải nhảy thêm', shortK: 'Trừ khi thiếu giờ', extraK: 'Cộng khi dư giờ', extraMax: 'Cộng tối đa khi dư giờ', classBonus: 'Cộng khi học lớp', noDate: 'Hệ số khi chưa có ngày thi', addons: 'Các gói chọn thêm', id: 'Mã', on: 'Bật', name: 'Tên', buy: 'Cách thêm vào đơn', unit: 'Đơn vị: day, week, month', qty: 'Số lượng đặt sẵn', grade: 'Là gói chấm đề', per: 'Đủ mấy đơn vị thì tính trọn', gain: 'Cộng mấy điểm %', cut: 'Bớt phần giờ tự học', grp: 'Cùng nhóm chỉ chọn một', tipT: 'Tên trong hộp giải thích', tips: 'Các dòng giải thích', desc: 'Mô tả', notFor: 'Không áp cho kỳ thi nào', order: 'Thứ tự gợi ý gói theo cách học', auto: 'Tích sẵn mấy gói theo cách học', autoTo: 'Dừng tích khi đạt mấy %', text: 'Các câu chữ của form', test: 'Bài kiểm tra trình độ', minutes: 'Số phút', cardT: 'Tiêu đề thẻ', cardS: 'Dòng phụ thẻ', sets: 'Các đề', exam: 'Dành cho kỳ thi nào', questions: 'Các câu hỏi', o: 'Các phương án', a: 'Đáp án đúng', sideNote: 'Lời dặn trên máy tính', phoneNote: 'Lời dặn trên điện thoại' }],
+  GOAL: ['Tư vấn', 'Form Tư vấn đạt mục tiêu, giá theo tháng, cách tính lộ trình', { tabName: 'Tên thẻ. Hiện app chưa dùng', title: 'Tiêu đề', intro: 'Lời dẫn', q: 'Các câu hỏi', hint: 'Gợi ý dưới câu hỏi', whenWeeks: 'Lựa chọn số tuần tới ngày thi', hpdOptions: 'Lựa chọn số giờ mỗi ngày', whenDate: 'Chữ nút Chọn ngày', whenNone: 'Chữ nút Chưa có lịch', mOn: 'Bán theo tháng', mPrice: 'Giá tháng đầu của từng kỳ thi', mTable: 'Giá gói app theo từng số tháng, đồng', mCombo: 'Giá App kèm Mentor theo từng số tháng, đồng. 0 là không bán', advReview: 'Học xong còn không quá mấy tuần tới ngày thi thì gói phải dùng được tới ngày thi', advLongWeeks: 'Lộ trình dài hơn mấy tuần thì gợi ý rút ngắn', mStep: 'Mỗi tháng thêm giảm mấy %', mMaxOff: 'Giảm tối đa %', mMax: 'Mua tối đa mấy tháng', mMarks: 'Các mốc tháng', mStart: 'Mốc chọn sẵn', mPacks: 'Kỳ thi chung một gói', mName: 'Tên gói', mSub: 'Dòng phụ của gói', paceOptions: 'Ba tốc độ học: mã, tên, mô tả', paceWhy: 'Tốc độ nào hợp với ai', paceNeed: 'Đầu vào của khóa Nhanh, Cấp tốc', focusOptions: 'Các cách học: mã, tên, mô tả', ladders: 'Thang trình độ hiện tại', goals: 'Các đầu ra chọn được', hoursPerSession: 'Số giờ mỗi bài học', hoursPerMock: 'Số giờ mỗi đề thi thử', mocksB1: 'Số đề thi thử cho B1', mocksB2: 'Số đề thi thử cho B2', mocksOther: 'Số đề thi thử cho đầu ra khác', daysPerWeek: 'Học mấy ngày mỗi tuần', bufferWeeks: 'Chừa mấy tuần ôn', classes: 'Lớp có giáo viên', cid: 'Mã khóa', selfMin: 'Tự học thêm mấy phút mỗi ngày', fee: 'Học phí lớp, đồng', classPerWeek: 'Lớp học mấy buổi mỗi tuần', classWaitWeeks: 'Chờ khai giảng mấy tuần', askUpPct: 'Học tới bao nhiêu % thì hỏi học tiếp', advMaxH: 'Quá mấy giờ mỗi ngày thì báo là nặng', advMinWeeks: 'Còn dưới mấy tuần thì khuyên dời ngày thi', advRushWeeks: 'Còn dưới mấy tuần thì gợi ý Cấp tốc', moRestCut: 'Bớt được mấy ngày nghỉ khi tính số tháng', mHpdCap: 'Số giờ mỗi ngày tối đa khi tính số tháng', noMock: 'Kỳ thi chưa có đề Thi thử', odds: 'Cách tính khả năng đạt', tam: 'Là số tạm', base: 'Mức gốc %', min: 'Thấp nhất %', max: 'Cao nhất %', jump: 'Trừ mỗi bậc phải nhảy thêm', shortK: 'Trừ khi thiếu giờ', extraK: 'Cộng khi dư giờ', extraMax: 'Cộng tối đa khi dư giờ', classBonus: 'Cộng khi học lớp', noDate: 'Hệ số khi chưa có ngày thi', addons: 'Các gói chọn thêm', id: 'Mã', on: 'Bật', name: 'Tên', buy: 'Cách thêm vào đơn', unit: 'Đơn vị: day, week, month', qty: 'Số lượng đặt sẵn', grade: 'Là gói chấm đề', per: 'Đủ mấy đơn vị thì tính trọn', gain: 'Cộng mấy điểm %', cut: 'Bớt phần giờ tự học', grp: 'Cùng nhóm chỉ chọn một', tipT: 'Tên trong hộp giải thích', tips: 'Các dòng giải thích', desc: 'Mô tả', notFor: 'Không áp cho kỳ thi nào', order: 'Thứ tự gợi ý gói theo cách học', auto: 'Tích sẵn mấy gói theo cách học', autoTo: 'Dừng tích khi đạt mấy %', text: 'Các câu chữ của form', test: 'Bài kiểm tra trình độ', minutes: 'Số phút', cardT: 'Tiêu đề thẻ', cardS: 'Dòng phụ thẻ', sets: 'Các đề', exam: 'Dành cho kỳ thi nào', questions: 'Các câu hỏi', o: 'Các phương án', a: 'Đáp án đúng', sideNote: 'Lời dặn trên máy tính', phoneNote: 'Lời dặn trên điện thoại' }],
   CONSULT: ['Tư vấn', 'Nút và khung Hỏi tư vấn', { on: 'Bật', mode: 'zalo nhắn Zalo, form để lại số', zalo: 'Số Zalo tư vấn' }],
   ASSIST: ['Tư vấn', 'Trợ lý bé và Thư viện kiến thức trợ lý', { on: 'Bật', text: 'Các câu chữ của trợ lý', btn: 'Chữ trên nút theo từng đích', open: 'Lời khi mở trang giúp', pages: 'Cách gọi tên từng trang', next: 'Gợi ý hỏi tiếp', more: 'Cách hỏi thêm cho các câu app tự dựng: giá, chặng, cấu trúc đề', block: 'Gặp cụm từ này trong câu hỏi thì chuyển tư vấn viên', guide: 'Cách hỏi cho từng trang Sổ tay', chipsGuest: 'Câu gợi ý cho khách', chipsNew: 'Câu gợi ý cho người chưa mua', chipsOwn: 'Câu gợi ý cho người đã mua', chipsAt: 'Câu gợi ý theo trang', chipsExam: 'Câu gợi ý khi đang làm đề', faq: 'Câu hỏi và trả lời', id: 'Mã', g: 'Nhóm', q: 'Câu hỏi', k: 'Các cách hỏi khác', a: 'Câu trả lời', go: 'Nút dẫn tới đâu', human: '1 là mời gặp người thật', exam: 'Hiện app chưa dùng', my: 'Lấy số liệu riêng của học viên' }],
   CONTACT: ['Tư vấn', 'Thông tin liên hệ', { techWho: 'Người hỗ trợ kỹ thuật', company: 'Tên công ty', brand: 'Tên thương hiệu', hotline: 'Hotline', zalo: 'Zalo', hours: 'Giờ nhân viên xác nhận đơn, hiện ở đơn đang chờ', email: 'Email', website: 'Website', facebook: 'Fanpage IELTS The Tutors', facebook2: 'Fanpage The Tutors Education', branches: 'Các cơ sở' }],

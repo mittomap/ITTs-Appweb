@@ -266,6 +266,7 @@ export function practiceMain() {
     <>
       {text(tp.concat('title'), 'Tên đề', { wide: true })}
       {text(tp.concat('level'), 'Trình độ', { cls: 'sm' })}
+      {sel(tp.concat('exam'), 'Kỳ thi', St.examOpts(T))}
       {sel(tp.concat('course'), 'Thuộc khóa', St.courseOpts())}
       {num(tp.concat('mins'), 'Thời gian', { suf: 'phút' })}
       {sel(tp.concat('free'), 'Ai được làm', [
@@ -391,6 +392,7 @@ export function mockMain() {
       {num(mp.concat('no'), 'Số thứ tự')}
       {text(mp.concat('theme'), 'Chủ đề')}
       {T.secs ? text(mp.concat('level'), 'Trình độ', { cls: 'sm' }) : null}
+      {sel(mp.concat('exam'), 'Kỳ thi', St.examOpts(T, !T.secs))}
       {sel(mp.concat('course'), 'Thuộc khóa', St.courseOpts())}
       {text(mp.concat('id'), 'Mã đề', { mono: true, hint: 'Dùng để lưu kết quả học viên, hạn chế đổi.' })}
     </>,

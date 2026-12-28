@@ -32,7 +32,7 @@ for (const t of bangDb) if (!M.BANG[t]) loi(`bảng ${t} chưa có lời mô t�
 for (const t of Object.keys(M.BANG)) if (!bangDb.includes(t)) loi(`mô tả bảng ${t} nhưng database không có`);
 for (const t of bangDb) if (M.NHOM.filter((g) => g.bang.includes(t)).length !== 1) loi(`bảng ${t} chưa xếp vào đúng một nhóm`);
 const bang = Object.fromEntries(bangDb.map((t) => {
-  const B = M.BANG[t] || { cot: {} }, ra = RANG.filter((x) => x.t === t), pk = (ra.find((x) => x.l === 'p') || {}).cot || [], fk = ra.filter((x) => x.l === 'f'), L = COT.filter((x) => x.t === t);
+  const B0 = M.BANG[t] || { cot: {} }, B = B0.cot ? B0 : { ...B0, cot: Object.fromEntries(COT.filter((x) => x.t === t).map((x) => [x.c, x.ct])) }, ra = RANG.filter((x) => x.t === t), pk = (ra.find((x) => x.l === 'p') || {}).cot || [], fk = ra.filter((x) => x.l === 'f'), L = COT.filter((x) => x.t === t);
   for (const x of L) { if (!B.cot[x.c]) loi(`cột ${t}.${x.c} chưa có lời mô tả`); if (!V.VI_SAO[t]?.[x.c]) loi(`cột ${t}.${x.c} chưa ghi vì sao cần (vi-sao.mjs)`); if (!x.ct) loi(`cột ${t}.${x.c} chưa có comment on trong bang/*.sql`); }
   for (const k of Object.keys(B.cot)) if (!L.some((x) => x.c === k)) loi(`mô tả cột ${t}.${k} nhưng database không có`);
   return [t, { ten: B.ten, mo: B.mo, vk: V.KHOA[t], cot: L.map((x) => { const f = fk.find((y) => y.cot.includes(x.c)); return { c: x.c, k: GON[x.k] || x.k, nul: x.nul, md: x.tu ? 'tự tăng' : x.sinh ? 'tính từ name' : x.md.replace(/::[\w ]+(\[\])?/g, ''), pk: pk.includes(x.c), ...(f ? { fk: f.toi + '.' + f.cottoi[f.cot.indexOf(x.c)] } : {}), mo: B.cot[x.c], vs: V.VI_SAO[t]?.[x.c], ...(V.CO[t + '.' + x.c] ? { co: V.CO[t + '.' + x.c] } : {}) }; }),
@@ -56,20 +56,21 @@ function soi(n, x, ten, p = '') {
   if (l === '[') { if (n.con['[]']) x.forEach((y) => soi(n.con['[]'], y, ten, p + '[]')); else if (co) x.forEach((y) => soi({ con: n.con }, y, ten, p + '[]')); }
   else if (l === '{') { const tu = Object.keys(n.con).find((s) => s[0] === '{'); for (const s of Object.keys(x)) { const m = n.con[s] || (tu && n.con[tu]); if (m) soi(m, x[s], ten, p ? p + '.' + s : s); else if (co || !p) loi(`${ten}: trường ${p ? p + '.' : ''}${s} chưa có lời mô tả`); else if (/^object/.test(n.k || '')) loi(`${ten}: ${p} có trường ${s} chưa có lời mô tả`); } }
 }
-const J = M.JSON_, C = Object.fromEntries([...M.DANG, ...M.CAU_DE].map((x) => [x.id, { ...x, g: cay(x.cay), n: 0 }])), G = (k) => cay(J[k].cay);
-const cap = [['courses', 'courses.data', ''], ['lessons', 'lessons.data', ''], ['lesson_parts', 'lesson_parts.data', ''], ['tests', 'tests.data (Luyện tập)', "where test_type = 'de'"], ['tests', 'tests.data (Thi thử)', "where test_type = 'thi'"]];
-for (const [t, k, w] of cap) { const g = G(k), L = await hoi(`select data from ${t} ${w}`); J[k].n = L.length; if (!L.length) loi(`${t} trống: nạp bài trước (npm run bai -- nap)`); L.forEach((x) => soi(g, x.data, k)); }
-const cho = (r) => (r.lesson_id != null || r.kind ? r.kind : r.test_type === 'de' ? (/stages$/.test(r.block_path) ? 'de.stages' : 'de.qs') : /^L\//.test(r.block_path) ? 'thi.L' : /^R\//.test(r.block_path) ? 'thi.R' : /^[WS]$/.test(r.block_path) ? 'thi.' + r.block_path : 'thi.' + r.block_path.split('/').pop());
-for (const r of await hoi('select q.lesson_id, t.test_type, q.block_path, q.question_type kind, q.data from questions q left join tests t on t.id = q.test_id')) {
-  const m = C[cho(r)]; if (!m) { loi(`dạng câu ${cho(r)} chưa có lời mô tả`); continue; } m.n++;
-  if (Array.isArray(r.data)) { if (!/\[|danh sách/.test(m.kieu || '')) loi(`${m.id}: có câu là danh sách mà chưa mô tả`); } else if (r.lesson_id != null || !r.kind) soi(m.g, r.data, m.id); else { const { t, ...d } = r.data; soi(m.g, d, m.id + ' trong đề'); }
-}
+const J = M.JSON_, C = Object.fromEntries(M.DANG.map((x) => [x.id, { ...x, g: cay(x.cay), n: 0 }])), G = (k) => cay(J[k].cay);
+for (const [t, k] of [['courses', 'courses.data'], ['lessons', 'lessons.data'], ['lesson_parts', 'lesson_parts.data']]) { const g = G(k), L = await hoi(`select data from ${t}`); J[k].n = L.length; if (!L.length) loi(`${t} trống: nạp bài trước (npm run bai -- nap)`); L.forEach((x) => soi(g, x.data, k)); }
+/* Sáu bảng đề: mỗi cột json một mục mô tả <bảng>.<cột>. extra có dữ liệu tức là đề có trường chưa có cột */
+const BANG_DE = M.NHOM.find((x) => x.id === 'de').bang;
+for (const t of BANG_DE) for (const { c: cot } of COT.filter((x) => x.t === t && x.k === 'json')) {
+  const L = await hoi(`select ${cot} v from ${t} where ${cot} is not null`), k = t + '.' + cot;
+  if (cot === 'extra') { L.forEach((x) => loi(`${t}: trường ${Object.keys(x.v).join(', ')} chưa có cột riêng (thêm vào next/lib/may-chu/de-thi.ts và một phiên bản database mới)`)); continue; }
+  if (!J[k]) { loi(`cột ${k} chưa mô tả trong mo-ta.mjs`); continue; } J[k].n = L.length; const g = G(k); L.forEach((x) => soi(g, x.v, k)); }
+for (const r of await hoi('select question_type kind, data from questions')) { const m = C[r.kind]; if (!m) { loi(`dạng câu ${r.kind} chưa có lời mô tả`); continue; } m.n++; if (Array.isArray(r.data)) loi(`${m.id}: có câu là danh sách mà chưa mô tả`); else soi(m.g, r.data, m.id); }
 
 /* ---------- 3 kho đề ---------- */
 const kho = {};
-for (const x of await hoi(`select t.exam, t.test_type loai, t.skill, count(distinct t.id)::int de, count(q.id)::int cau from tests t left join questions q on q.test_id = t.id group by 1, 2, 3 order by 1, 2, 4 desc`)) {
+for (const e of ['VSTEP', 'APTIS', 'TOEIC']) for (const x of await hoi(`select '${e}' exam, t.test_type loai, t.skill, count(distinct t.id)::int de, count(q.id)::int cau from ${e.toLowerCase()}_tests t left join ${e.toLowerCase()}_questions q on q.test_id = t.id group by 2, 3 order by 2, 4 desc`)) {
   const k = kho[x.exam] = kho[x.exam] || { de: 0, cau: 0, thi: 0, cauThi: 0, kn: [] }; if (x.loai === 'de') { k.de += x.de; k.cau += x.cau; k.kn.push([x.skill, x.de, x.cau]); } else { k.thi += x.de; k.cauThi += x.cau; } }
-const dem = (await hoi(`select (select count(*) from courses)::int khoa, (select count(*) from lessons)::int bai, (select count(*) from lesson_parts)::int phan, (select count(*) from questions where lesson_id is not null)::int cauBai, (select count(*) from questions where test_id is not null)::int cauDe, (select count(*) from migrations.pgmigrations)::int pb`))[0];
+const dem = (await hoi(`select (select count(*) from courses)::int khoa, (select count(*) from lessons)::int bai, (select count(*) from lesson_parts)::int phan, (select count(*) from questions)::int cauBai, (select count(*) from vstep_questions)::int + (select count(*) from aptis_questions)::int + (select count(*) from toeic_questions)::int cauDe, (select count(*) from migrations.pgmigrations)::int pb`))[0];
 await c.end();
 
 /* ---------- Nội dung sửa ở admin: kiểu và giá trị mặc định lấy từ mã nguồn ---------- */

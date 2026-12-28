@@ -382,7 +382,7 @@
       P(Q, 'Soạn nội dung', 'de-luyen-tap', 'Soạn đề luyện tập',
         'Khi thêm đề luyện Nghe, Đọc, Viết, Nói cho một khóa. Các đề theo dạng và đề mini VSTEP, APTIS app tự tách từ đề thi thử, bạn sửa ở đề thi thử gốc.', [
           I('Chọn khóa và kỹ năng', 'Đề xếp theo khóa rồi theo kỹ năng. Bấm một đề để sửa.', 'st-tree'),
-          I('Thông tin đề', 'Tên, trình độ, thời gian, Thuộc khóa. Mã đề dùng để lưu kết quả, hạn chế đổi.', 'st-meta'),
+          I('Thông tin đề', 'Tên, trình độ, thời gian, Kỳ thi, Thuộc khóa. Mã đề dùng để lưu kết quả, hạn chế đổi.', 'st-meta'),
           I('Các câu của đề', 'Dưới bài đọc là các câu của đề. Bạn bấm vào số để sửa câu, kéo để đổi thứ tự, bấm ô + để thêm. Đề nghe cần có lời đọc hoặc link mp3.', '2|st-strip'),
           I('Nhập nhiều câu', 'Dán cả bộ câu hỏi từ Word hoặc Excel, app tự tách câu, phương án và đáp án.', '2|st-import'),
           I('Xem trước', 'Thử bấm giờ và chấm điểm như học viên.', '1|st-pv')
@@ -390,7 +390,7 @@
       P(Q, 'Soạn nội dung', 'de-thi-thu', 'Soạn đề thi thử',
         'Khi thêm đề thi thử đủ kỹ năng.', [
           I('Các đề', 'Đề được xếp theo khóa. Bạn bấm Thêm đề rồi chọn dạng VSTEP, A2 hoặc APTIS, hoặc nhân bản một đề có sẵn.', 'st-tree'),
-          I('Thông tin đề', 'Tên, số thứ tự, chủ đề, khóa.', 'st-meta'),
+          I('Thông tin đề', 'Tên, số thứ tự, chủ đề, Kỳ thi, Thuộc khóa.', 'st-meta'),
           I('Kỹ năng của đề', 'Bạn bấm vào một kỹ năng để soạn phần, bài và câu. Bài đọc, bài nghe chỉ cần soạn một lần cho các câu hỏi đi kèm. Số đỏ là số lỗi còn lại.', 'st-skills'),
           I('Kiểm tra lỗi', 'Nút này đếm lỗi của cả đề để bạn không bỏ sót câu nào. Khi hết lỗi, bạn mới xuất bản được.', 'st-errs')
         ], '', '#/soan/thi-thu/0'),

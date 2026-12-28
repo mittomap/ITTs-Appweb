@@ -150,7 +150,9 @@ Anh yêu cầu: bài tập trong khóa và kho đề nằm trong database, admin
 | Bảng (`next/bang/002_bai_tap.sql`) | Giữ gì |
 |---|---|
 | `courses`, `lessons`, `lesson_parts` | Khóa và lộ trình, bài học, từng phần của bài |
-| `tests`, `questions` | Đề luyện, đề thi thử; từng câu, từng trang học (tìm được theo chữ) |
+| `questions` | Từng câu, từng trang học của bài học (tìm được theo chữ) |
+| `vstep_tests`, `aptis_tests`, `toeic_tests` | Đề Luyện tập, đề Thi thử, mỗi kỳ thi một bảng (mục Đề từng kỳ thi) |
+| `vstep_questions`, `aptis_questions`, `toeic_questions` | Câu của đề, mỗi câu một dòng, mỗi trường một cột |
 | `content_drafts` | Nháp chung của đội: ai sửa, lúc nào, mỗi mục một dòng |
 | `content_changes` | Mỗi lần xuất bản đổi mục nào, bản trước và bản sau |
 | `content_packs` | Gói đã dựng cho học viên, mỗi khóa một gói, không sửa lại |
@@ -186,6 +188,19 @@ Lệnh `npm run bai -- ...` (cần `URL_DATABASE`):
 
 Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `scripts/olms/chay.sh`; OLMS có bài mới thì ghi thẳng vào database bằng `nap --sau-lay`.
 
+## Đề từng kỳ thi (phiên bản 17, 28/12/2026)
+
+Anh chọn phương án 2: tách bảng `tests` theo kỳ thi, vì nhìn cột `data` không phân biệt được đề VSTEP, APTIS, TOEIC.
+
+- **Cột nào lấy từ trường nào của app khai ở một chỗ:** `KY` trong `next/lib/may-chu/de-thi.ts`. Đọc, ghi, tìm đều qua file này, không viết riêng cho từng kỳ thi. App, trình soạn, gói học viên, nháp, lịch sử sửa vẫn dùng đề đúng hình dạng cũ, mã `de:<mã>`, `thi:<mã>` không đổi.
+- **Một câu một dòng.** Đoạn nghe, bài đọc dùng chung nhiều câu nằm ở bảng đề (VSTEP: `conversations`, `talks`, `passages`; APTIS, TOEIC: mỗi kỹ năng một cột), câu trỏ tới bằng `part_number`, `group_number`. Trong các cột json của đề, `qs` là số câu.
+- **Ghép lại phải đúng từng ký tự.** Trường chưa có cột thì vào `extra`; đề không theo mẫu thì giữ nguyên khối ở `extra._goc`, app vẫn đọc được. Đề trong mã nguồn không đề nào có `extra`; bài kiểm (`npm run kiem-don-vi`, `kiem-so-do`) báo ngay khi có trường mới chưa có cột.
+- **Thêm trường cho đề, cho câu:** thêm cột bằng một phiên bản database mới (kèm `comment on`), thêm dòng vào `KY`, rồi `npm run so-do`.
+- **Đề phải ghi kỳ thi** (ô Kỳ thi trong trình soạn, trường `exam`) hoặc gắn khóa `vstep-`, `aptis-`, `toeic-`. Thiếu thì không xuất bản, không nhập được, máy báo đúng tên đề. Đổi kỳ thi của đề thì đề sang bảng kia, `id` giữ nguyên.
+- Mã đề không trùng giữa ba bảng là do máy chủ giữ (xóa mã cũ ở cả ba bảng rồi ghi, chung một giao dịch); database chỉ chặn trùng trong một bảng.
+- **Lên từ phiên bản 16:** `017_tach_de_theo_ky_thi.sql` chép nguyên khối, `npm run tach-de` rã ra cột ngay sau lệnh nạp bài (Vercel tự gọi, chạy lại không sao). Đề cũ chưa ghi hay ghi sai kỳ thi vẫn nằm trong kho, app hiện như cũ, nhật ký triển khai liệt kê để vào trình soạn chọn lại.
+- **Tìm câu trong admin:** chữ của bài đọc, đoạn nghe chung gom vào câu đầu nhóm (`search_text`).
+
 ## Nâng cấp database theo phiên bản
 
 - Dùng migration chuẩn: thư viện `node-pg-migrate`, mỗi phiên bản là một file `next/bang/NNN_ten_viec.sql`, chạy đúng một lần, theo thứ tự. Các file còn thiếu chạy chung một giao dịch: hỏng ở đâu thì database đứng nguyên như trước khi chạy.
@@ -204,7 +219,7 @@ Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `sc
 - Cần biết trước sau thì dùng cột số tự tăng (`content_versions.version_number`, `content_changes.change_number`), không xếp theo `id`. Cột `last_changed_version` là số bản xuất bản, không phải khóa ngoại.
 - Xuất bản lại một bài, một đề thì `id` của bài, đề giữ nguyên; `id` của câu thì đổi.
 - Chưa có cột `id`: `lesson_parts`, `content_packs` (khóa ghép), `content_drafts` (tên là khóa), `orphan_lessons` (không khóa). Chờ anh quyết.
-- **Lần triển khai đầu tiên lên phiên bản 8 tới 16:** bản app cũ không đọc được bảng mới, nên máy chủ báo lỗi từ lúc nâng cấp tới lúc bản mới lên (không ghi sai dữ liệu). `vercel-build` dựng app xong mới nâng cấp để khoảng này ngắn. Trước đó tạo một nhánh Neon làm bản lưu, chọn lúc không ai xuất bản nội dung. Lệnh sau bước nâng cấp mà hỏng thì sửa rồi triển khai lại ngay, không lùi được.
+- **Lần triển khai đầu tiên lên phiên bản 8 tới 17:** bản app cũ không đọc được bảng mới, nên máy chủ báo lỗi từ lúc nâng cấp tới lúc bản mới lên (không ghi sai dữ liệu). `vercel-build` dựng app xong mới nâng cấp để khoảng này ngắn. Trước đó tạo một nhánh Neon làm bản lưu, chọn lúc không ai xuất bản nội dung. Lệnh sau bước nâng cấp mà hỏng thì sửa rồi triển khai lại ngay, không lùi được.
 
 ## Tên bảng, tên cột (phiên bản 9, 28/12/2026)
 

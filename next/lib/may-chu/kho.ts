@@ -5,7 +5,8 @@ import { randomUUID } from 'node:crypto';
 import { db, giaoDich, type Db } from '../db';
 import { doi, khung, MO, the } from '../../.goi/khung-bai.mjs';
 import { chu, loi, ngayGio, type P, type TraLoi } from './chung';
-import { bam, bamChu, CHINH, chuTrong, ghepBai, ghepDe, hinhDung, KHOA_KHO, tachBai, tachDe, xep, type Muc } from './don-vi';
+import { bam, bamChu, CHINH, chuTrong, ghepBai, hinhDung, KHOA_KHO, kyThiCua, tachBai, xep, type Muc } from './don-vi';
+import { bangCau, bangDe, choCau, docDeSql as docDe, ghiDeSql, MOI_DE, noiKhoa, tachCot, TEN_KY, truocXoaKhoa, xoaDeSql, type DeGhi } from './de-thi';
 
 const J = (v: any) => JSON.stringify(v), TO_DA = 4_000_000, TO_TRA = 3_000_000;
 /* updated_by của mục nhập từ file; published_by của lượt nhập */
@@ -27,14 +28,9 @@ async function docBai(c: Db, cid: string, ids?: string[]): Promise<Record<string
   const phan: Record<string, { data: any; trang: any[] }[]> = {}; H.forEach((h) => (phan[h.l] = phan[h.l] || []).push({ data: h.data, trang: [] })); T.forEach((t) => phan[t.l][t.part].trang.push(t.data));
   return Object.fromEntries(B.map((b) => [b.id, ghepBai(b.data, phan[b.id] || [])]));
 }
-async function docDe(c: Db, loai: string, ids?: string[]): Promise<Record<string, any>> {
-  const v = ids ? [loai, ids] : [loai], D = (await c.query('select code id, data from tests where test_type = $1' + (ids ? ' and code = any($2)' : '') + ' order by sort_order, code', v)).rows, Q = (await c.query('select t.code t, q.block_path duong, q.data from tests t join questions q on q.test_id = t.id where t.test_type = $1' + (ids ? ' and t.code = any($2)' : '') + ' order by t.code, q.block_path, q.sort_order', v)).rows;
-  const cau: Record<string, any[]> = {}; Q.forEach((q) => (cau[q.t] = cau[q.t] || []).push(q));
-  return Object.fromEntries(D.map((d) => [d.id, ghepDe(d.data, cau[d.id] || [])]));
-}
 async function docTT(c: Db, u: string): Promise<string[]> {
   const [, a, cid] = u.split(':');
-  const r = a === 'khoa' ? await c.query("select code id from courses where data::jsonb ? 'c' order by sort_order, code") : a === 'bai' ? await c.query('select l.code id from lessons l join courses k on k.id = l.course_id where k.code = $1 order by l.sort_order, l.code', [cid]) : await c.query('select code id from tests where test_type = $1 order by sort_order, code', [a]);
+  const r = a === 'khoa' ? await c.query("select code id from courses where data::jsonb ? 'c' order by sort_order, code") : a === 'bai' ? await c.query('select l.code id from lessons l join courses k on k.id = l.course_id where k.code = $1 order by l.sort_order, l.code', [cid]) : await c.query(`select code id from ${MOI_DE} t where test_type = $1 order by sort_order, code`, [a]);
   return r.rows.map((x) => x.id);
 }
 export async function docKhoa(c: Db): Promise<{ id: string; data: any }[]> { return (await c.query('select code id, data from courses order by sort_order, code')).rows; }
@@ -57,15 +53,15 @@ export async function docMuc(c: Db, us?: string[]): Promise<Muc> {
 }
 /* Bản xuất bản gần nhất đã đổi từng mục */
 async function docRev(c: Db, us: string[]): Promise<Record<string, number>> {
-  const r = await c.query("select u, rev from (select 'khoa:' || code u, last_changed_version rev from courses union all select 'bai:' || k.code || ':' || l.code, l.last_changed_version from lessons l join courses k on k.id = l.course_id union all select test_type || ':' || code, last_changed_version from tests) x where u = any($1)", [us]);
+  const r = await c.query(`select u, rev from (select 'khoa:' || code u, last_changed_version rev from courses union all select 'bai:' || k.code || ':' || l.code, l.last_changed_version from lessons l join courses k on k.id = l.course_id union all select test_type || ':' || code, last_changed_version from ${MOI_DE} t) x where u = any($1)`, [us]);
   return Object.fromEntries(r.rows.map((x) => [x.u, Number(x.rev)]));
 }
 
 /* ---------- Ghi ---------- */
-const COT_CAU = 'lesson_id uuid, part int, test_id uuid, duong text, pos int, kind text, chu text, data json';
+const COT_CAU = 'lesson_id uuid, part int, pos int, kind text, chu text, data json';
 async function ghiMuc(c: Db, doi_: Doi[], rev: number, by: string) {
-  const L = { khoa: [] as any[], bai: [] as any[], phan: [] as any[], de: [] as any[], cau: [] as any[] }, xoa = { khoa: [] as string[], bai: [] as string[], de: [] as string[] }, tt: Doi[] = [];
-  /* cha: bài hoặc đề chứa câu; id của cha điền sau khi biết mục cũ đang mang id nào */
+  const L = { khoa: [] as any[], bai: [] as any[], phan: [] as any[], de: [] as DeGhi[], cau: [] as any[] }, xoa = { khoa: [] as string[], bai: [] as string[], de: [] as string[] }, tt: Doi[] = [];
+  /* cha: bài chứa câu; id của cha điền sau khi biết mục cũ đang mang id nào */
   const cau = (o: any) => { L.cau.push({ ...o, kind: chu(o.data && o.data.kind, 40), chu: chuTrong(o.data) }); };
   for (const { u, data } of doi_) {
     const [l, a, b] = u.split(':');
@@ -75,33 +71,32 @@ async function ghiMuc(c: Db, doi_: Doi[], rev: number, by: string) {
     if (l === 'bai') {
       const t = tachBai(data); if (J(ghepBai(t.data, t.phan)) !== J(data)) throw new Error('Tách bài học không ghép lại được: ' + u);
       const cha: any = { khoa: a, code: b, no: String(data.no ?? ''), title: chu(data.title, 300), data: t.data }; xoa.bai.push(u); L.bai.push(cha);
-      t.phan.forEach((p, i) => { L.phan.push({ cha, pos: i, name: chu(p.data.name, 100), title: chu(p.data.title, 300), data: p.data }); p.trang.forEach((g, k) => cau({ cha, part: i, duong: '', pos: k, data: g })); });
+      t.phan.forEach((p, i) => { L.phan.push({ cha, pos: i, name: chu(p.data.name, 100), title: chu(p.data.title, 300), data: p.data }); p.trang.forEach((g, k) => cau({ cha, part: i, pos: k, data: g })); });
       continue;
     }
-    const t = tachDe(data); if (J(ghepDe(t.data, t.cau)) !== J(data)) throw new Error('Tách đề không ghép lại được: ' + u);
-    const cha: any = { loai: l, code: a, exam: chu(data.exam || (/^(aptis|toeic)-/.exec(data.course || '') || ['', 'vstep'])[1].toUpperCase(), 40), skill: chu(data.skill, 40), khoa: chu(data.course, 80), title: chu(data.title || data.name, 300), data: t.data }; xoa.de.push(u); L.de.push(cha);
-    t.cau.forEach((x) => cau({ cha, ...x }));
+    xoa.de.push(u); L.de.push({ id: '', loai: l, code: a, pos: 0, khoa: chu(data.course, 80), rev, by, ...tachCot(l, data) }); /* cột từng kỳ thi: de-thi.ts */
   }
   /* Giữ id và chỗ đứng cũ: đọc trước khi thay; mục mới nằm cuối */
   const cu = new Map<string, { id: string; pos: number }>();
   if (xoa.bai.length) (await c.query("delete from lessons l using courses k where k.id = l.course_id and 'bai:' || k.code || ':' || l.code = any($1) returning 'bai:' || k.code || ':' || l.code u, l.id, l.sort_order pos", [xoa.bai])).rows.forEach((x) => cu.set(x.u, x));
-  if (xoa.de.length) (await c.query("delete from tests where test_type || ':' || code = any($1) returning test_type || ':' || code u, id, sort_order pos", [xoa.de])).rows.forEach((x) => cu.set(x.u, x));
+  if (xoa.de.length) (await xoaDeSql(c, xoa.de)).forEach((x) => cu.set(x.u, x));
+  if (xoa.khoa.length) await truocXoaKhoa(c, xoa.khoa.map((u) => u.slice(5)));
   if (xoa.khoa.length) await c.query("delete from courses where 'khoa:' || code = any($1)", [xoa.khoa]);
   const nhan = (x: any, u: string, i: number) => { const o = cu.get(u); x.id = o?.id || randomUUID(); x.pos = o?.pos ?? 100000 + i; };
   L.bai.forEach((x, i) => nhan(x, `bai:${x.khoa}:${x.code}`, i)); L.de.forEach((x, i) => nhan(x, x.loai + ':' + x.code, i));
   if (L.khoa.length) await c.query('insert into courses (code, sort_order, exam, title, data, last_changed_version, updated_by) select code, 100000 + ord, exam, title, data, $2, $3 from json_to_recordset($1) as x(code text, ord int, exam text, title text, data json) on conflict (code) do update set exam = excluded.exam, title = excluded.title, data = excluded.data, last_changed_version = excluded.last_changed_version, updated_by = excluded.updated_by, updated_at = now()', [dong(L.khoa.map((x, i) => ({ ...x, ord: i }))), rev, by]);
   if (L.bai.length) await c.query('insert into lessons (id, course_id, code, sort_order, lesson_number, title, data, last_changed_version, updated_by) select x.id, k.id, x.code, x.pos, x.no, x.title, x.data, $2, $3 from json_to_recordset($1) as x(id uuid, khoa text, code text, pos int, no text, title text, data json) left join courses k on k.code = x.khoa', [dong(L.bai), rev, by]);
   if (L.phan.length) await c.query('insert into lesson_parts (lesson_id, part_index, name, title, data) select * from json_to_recordset($1) as x(lesson_id uuid, pos int, name text, title text, data json)', [dong(L.phan.map(({ cha, ...x }) => ({ lesson_id: cha.id, ...x })))]);
-  if (L.de.length) await c.query('insert into tests (id, test_type, code, sort_order, exam, skill, course_id, title, data, last_changed_version, updated_by) select x.id, x.loai, x.code, x.pos, x.exam, x.skill, k.id, x.title, x.data, $2, $3 from json_to_recordset($1) as x(id uuid, loai text, code text, pos int, exam text, skill text, khoa text, title text, data json) left join courses k on k.code = x.khoa', [dong(L.de), rev, by]);
-  for (let i = 0; i < L.cau.length; i += 1500) await c.query(`insert into questions (lesson_id, part_index, test_id, block_path, sort_order, question_type, search_text, data) select * from json_to_recordset($1) as x(${COT_CAU})`, [dong(L.cau.slice(i, i + 1500).map(({ cha, ...x }) => ({ [cha.loai ? 'test_id' : 'lesson_id']: cha.id, ...x })))]);
+  await ghiDeSql(c, L.de);
+  for (let i = 0; i < L.cau.length; i += 1500) await c.query(`insert into questions (lesson_id, part_index, sort_order, question_type, search_text, data) select * from json_to_recordset($1) as x(${COT_CAU})`, [dong(L.cau.slice(i, i + 1500).map(({ cha, ...x }) => ({ lesson_id: cha.id, ...x })))]);
   /* Đề có trước khóa của nó (hoặc khóa bị xóa rồi thêm lại): nối lại */
-  if (L.khoa.length) await c.query("update tests t set course_id = k.id from courses k where t.course_id is null and k.code = any($1) and t.data ->> 'course' = k.code", [L.khoa.map((x) => x.code)]);
+  if (L.khoa.length) await noiKhoa(c, L.khoa.map((x) => x.code));
   /* Thứ tự: đánh số lại cả nhóm vừa đổi */
   const nhom = new Set(tt.map((x) => x.u)); doi_.forEach((x) => nhom.add(nhomCua(x.u)));
   for (const u of nhom) {
     const [, a, cid] = u.split(':'), co = a === 'khoa' ? (await docKhoa(c)).map((x) => x.id) : await docTT(c, u), L2 = xep(tt.find((x) => x.u === u)?.data || co, co);
     const w = 'from unnest($1::text[]) with ordinality x(i, o) where t.code = x.i';
-    if (a === 'khoa') await c.query('update courses t set sort_order = x.o ' + w, [L2]); else if (a === 'bai') await c.query('update lessons t set sort_order = x.o ' + w + ' and t.course_id = (select id from courses where code = $2)', [L2, cid]); else await c.query('update tests t set sort_order = x.o ' + w + ' and t.test_type = $2', [L2, a]);
+    if (a === 'khoa') await c.query('update courses t set sort_order = x.o ' + w, [L2]); else if (a === 'bai') await c.query('update lessons t set sort_order = x.o ' + w + ' and t.course_id = (select id from courses where code = $2)', [L2, cid]); else for (const e of TEN_KY) await c.query(`update ${bangDe(e)} t set sort_order = x.o ${w} and t.test_type = $2`, [L2, a]);
   }
 }
 
@@ -157,14 +152,14 @@ export async function apDung(c: Db, doi_: Doi[], rev: number, by: string): Promi
   return that.map((x) => x.u);
 }
 /* Lấy nháp us ra để áp; thứ tự còn nhắc tới mục chưa xuất bản thì giữ lại nháp thứ tự đó */
-export async function layNhap(c: Db, L: { u: string; v?: number }[]): Promise<{ doi: Doi[]; hong: string[]; cu: { u: string; by: string }[]; mo: string[] }> {
+export async function layNhap(c: Db, L: { u: string; v?: number }[]): Promise<{ doi: Doi[]; hong: string[]; cu: { u: string; by: string }[]; mo: string[]; ky: string[] }> {
   const us = L.map((x) => x.u);
   const nhom = [...new Set(us.map(nhomCua))];
   const R = (await c.query('select item_key u, revision v, updated_by, data from content_drafts where item_key = any($1) order by item_key for update', [us.concat(nhom)])).rows;
   /* cu: nháp không còn là bản người bấm đang thấy (người khác vừa sửa hoặc vừa bỏ). mo: bài thuộc khóa chưa có, cũng không xuất bản cùng lượt */
   const cu = L.filter((x) => x.v !== undefined && Number(R.find((r) => r.u === x.u)?.v || 0) !== x.v).map((x) => ({ u: x.u, by: R.find((r) => r.u === x.u)?.updated_by || '' }));
   const K = new Set((await c.query('select code id from courses')).rows.map((x) => x.id)); R.forEach((x) => { if (x.u.startsWith('khoa:') && x.data !== null) K.add(x.u.slice(5)); });
-  return { doi: R.map((x) => ({ u: x.u, data: x.data })), hong: R.filter((x) => x.data !== null && !hinhDung(x.u, x.data)).map((x) => x.u), cu, mo: R.filter((x) => x.u.startsWith('bai:') && x.data !== null && !K.has(x.u.split(':')[1])).map((x) => x.u) };
+  return { doi: R.map((x) => ({ u: x.u, data: x.data })), hong: R.filter((x) => x.data !== null && !hinhDung(x.u, x.data)).map((x) => x.u), ky: R.filter((x) => /^(de|thi):/.test(x.u) && x.data !== null && !kyThiCua(x.data)).map((x) => x.u), cu, mo: R.filter((x) => x.u.startsWith('bai:') && x.data !== null && !K.has(x.u.split(':')[1])).map((x) => x.u) };
 }
 export async function boNhap(c: Db, doi_: Doi[]) {
   const giu: string[] = [];
@@ -202,17 +197,18 @@ export async function kho(act: string, p: P): Promise<TraLoi> {
   }
   if (act === 'kho') { /* kho đang có gì */
     const q = async (s: string) => (await db.query(s)).rows;
-    const [khoa, bai, phan, cau, de, nhap, ban] = await Promise.all([q('select code id, exam, title from courses order by sort_order, code'), q('select k.code c, count(*)::int n, max(l.updated_at) at from lessons l join courses k on k.id = l.course_id group by 1'), q('select k.code c, count(*)::int n from lesson_parts p join lessons l on l.id = p.lesson_id join courses k on k.id = l.course_id group by 1'), q('select coalesce(k.code, t.test_type) c, count(*)::int n from questions q left join lessons l on l.id = q.lesson_id left join courses k on k.id = l.course_id left join tests t on t.id = q.test_id group by 1'),
-      q('select test_type loai, exam, skill, count(*)::int n, max(updated_at) at from tests group by 1, 2, 3 order by 1, 2, 3'), q(TEN_NHAP + ' from content_drafts order by updated_at desc limit 500'), q('select max(version_number) id from content_versions')]);
-    const so = (L: any[], c: string) => L.find((x) => x.c === c)?.n || 0;
+    const [khoa, bai, phan, cau, de, nhap, ban] = await Promise.all([q('select code id, exam, title from courses order by sort_order, code'), q('select k.code c, count(*)::int n, max(l.updated_at) at from lessons l join courses k on k.id = l.course_id group by 1'), q('select k.code c, count(*)::int n from lesson_parts p join lessons l on l.id = p.lesson_id join courses k on k.id = l.course_id group by 1'), q('select k.code c, count(*)::int n from questions q join lessons l on l.id = q.lesson_id join courses k on k.id = l.course_id group by 1' + TEN_KY.map((e) => ` union all select t.test_type, count(*)::int from ${bangCau(e)} q join ${bangDe(e)} t on t.id = q.test_id group by 1`).join('')),
+      q(`select test_type loai, exam, coalesce(skill, '') skill, count(*)::int n, max(updated_at) at from ${MOI_DE} t group by 1, 2, 3 order by 1, 2, 3`), q(TEN_NHAP + ' from content_drafts order by updated_at desc limit 500'), q('select max(version_number) id from content_versions')]);
+    const so = (L: any[], c: string) => L.filter((x) => x.c === c).reduce((n, x) => n + x.n, 0);
     return { ok: true, ban: Number(ban[0]?.id || 0), khoa: khoa.map((k) => ({ id: k.id, exam: k.exam, title: k.title, bai: so(bai, k.id), phan: so(phan, k.id), cau: so(cau, k.id), at: ngayGio(bai.find((x) => x.c === k.id)?.at) })), de: de.map((d) => ({ loai: d.loai, exam: d.exam, skill: d.skill, n: d.n, at: ngayGio(d.at) })), cauDe: { de: so(cau, 'de'), thi: so(cau, 'thi') }, nhap: nhap.map(gonNhap) };
   }
   if (act === 'tim') {
     const t = String(p.q || '').replace(/\0/g, '').trim().slice(0, 120); if (t.length < 2) return loi('data');
-    const r = await db.query(`select k.code course_id, l.code lesson_id, q.part_index part, q.sort_order pos, q.question_type kind, q.search_text chu, d.test_type loai, d.code test_id, q.block_path duong, l.title lt, l.lesson_number no, d.title dt from questions q left join lessons l on l.id = q.lesson_id left join courses k on k.id = l.course_id left join tests d on d.id = q.test_id
-      where q.search_text ilike $1 order by k.code nulls last, l.sort_order, q.part_index, d.sort_order, q.block_path, q.sort_order limit 61`, ['%' + t.replace(/[\\%_]/g, '\\$&') + '%']);
+    const v = ['%' + t.replace(/[\\%_]/g, '\\$&') + '%'], bai = (await db.query(`select k.code cid, l.code bai, l.lesson_number no, q.part_index part, q.sort_order pos, q.question_type kind, q.search_text chu, l.title ten from questions q join lessons l on l.id = q.lesson_id join courses k on k.id = l.course_id
+      where q.search_text ilike $1 order by k.code, l.sort_order, q.part_index, q.sort_order limit 61`, v)).rows, R: any[] = bai;
+    for (const e of TEN_KY) if (R.length < 61) (await db.query(`select to_json(d) d, q.skill, q.part_number, q.group_number, q.sort_order, q.question_type kind, q.search_text chu, q.extra from ${bangCau(e)} q join ${bangDe(e)} d on d.id = q.test_id where q.search_text ilike $1 order by d.sort_order, q.skill, q.part_number, q.group_number, q.sort_order limit 61`, v)).rows.forEach((x) => R.push({ kind: x.kind, chu: x.chu, loai: x.d.test_type, de: x.d.code, ten: x.d.title, ...choCau(e, x.d, x) }));
     const doan = (s: string) => { const i = Math.max(0, s.toLowerCase().indexOf(t.toLowerCase())); return (i > 50 ? '…' : '') + s.slice(Math.max(0, i - 50), i + 130) + (s.length > i + 130 ? '…' : ''); };
-    return { ok: true, con: r.rows.length > 60, list: r.rows.slice(0, 60).map((x) => ({ cid: x.course_id, bai: x.lesson_id, no: x.no, part: x.part, pos: x.pos, kind: x.kind, loai: x.loai, de: x.test_id, duong: x.duong, ten: x.lt || x.dt || '', chu: doan(x.chu) })) };
+    return { ok: true, con: R.length > 60, list: R.slice(0, 60).map((x) => ({ cid: x.cid ?? null, bai: x.bai ?? null, no: x.no ?? null, part: x.part ?? null, pos: x.pos, kind: x.kind, loai: x.loai ?? null, de: x.de ?? null, duong: x.duong ?? '', ten: x.ten || '', chu: doan(x.chu) })) };
   }
   if (act === 'su') { /* lịch sử sửa: một mục, hoặc các lần gần nhất */
     const u = String(p.u || '').slice(0, 200), r = await db.query(`select g.change_number id, v.version_number ban, g.item_key u, g.data_before is null them, g.data_after is null xoa, v.published_by, v.published_at, coalesce(g.data_after ->> 'title', g.data_after -> 'c' ->> 'title', g.data_before ->> 'title', g.data_before -> 'c' ->> 'title', '') ten
@@ -236,12 +232,13 @@ export const NHAP_DAU = 'Chuyển bài học, đề từ mã nguồn vào databa
    - đã sửa trong admin: updated_by khác 'nguon'; đang có nháp; đã xóa trong admin, thứ tự đã xếp lại: có dòng của người trong content_changes (noi-dung.ts không dọn các dòng này)
    - moc: dấu từng mục lúc lấy kho ra file (lệnh lay). Có thì chỉ nhận mục công cụ vừa đổi, và chỉ khi trong kho vẫn đúng bản đã lấy ra
    thu: chỉ tính, không ghi (lệnh go) */
-export async function napNguon(M: Muc, o: { moc?: Record<string, string>; blob?: string; by?: string; thu?: boolean; bo?: RegExp }) { /* bo: mã file đã bỏ hẳn, dọn khỏi database nếu chưa ai sửa, không có nháp. Kết quả học viên nằm ở learning_records, không nối tới tests nên còn nguyên */
+export async function napNguon(M: Muc, o: { moc?: Record<string, string>; blob?: string; by?: string; thu?: boolean; bo?: RegExp; khoiPhuc?: boolean }) { /* bo: mã file đã bỏ hẳn, dọn khỏi database nếu chưa ai sửa, không có nháp. Kết quả học viên nằm ở learning_records, không nối tới bảng đề nên còn nguyên */
   return giaoDich('noi-dung', async (c) => {
     const co = await docMuc(c), q = async (s: string, v?: any[]) => new Set((await c.query(s, v)).rows.map((x) => x.u)), dau = !Object.keys(co).some((u) => !u.startsWith('tt:'));
-    const nhap = await q('select item_key u from content_drafts'), tay = await q("select 'khoa:' || code u from courses where updated_by <> $1 union all select 'bai:' || k.code || ':' || l.code from lessons l join courses k on k.id = l.course_id where l.updated_by <> $1 union all select test_type || ':' || code from tests where updated_by <> $1", [NGUON]);
+    const nhap = await q('select item_key u from content_drafts'), tay = await q(`select 'khoa:' || code u from courses where updated_by <> $1 union all select 'bai:' || k.code || ':' || l.code from lessons l join courses k on k.id = l.course_id where l.updated_by <> $1 union all select test_type || ':' || code from ${MOI_DE} t where updated_by <> $1`, [NGUON]);
     const doiTay = await q("select distinct g.item_key u from content_changes g join content_versions v on v.id = g.version_id where v.published_by <> $1 and (g.data_after is null or starts_with(g.item_key, 'tt:'))", [TU_DONG]);
     const sai = Object.keys(M).filter((u) => !hinhDung(u, M[u])); if (sai.length) throw new Error('Nội dung sai cấu trúc: ' + sai.slice(0, 5).join(', '));
+    const ky = Object.keys(M).filter((u) => /^(de|thi):/.test(u) && !kyThiCua(M[u])); if (ky.length && !o.khoiPhuc) throw new Error('Đề chưa ghi kỳ thi (ô exam: VSTEP, APTIS hoặc TOEIC): ' + ky.slice(0, 20).join(', '));
     const doi_: Doi[] = [], giu: string[] = [], nhan: string[] = []; let giong = 0;
     for (const u of Object.keys(M)) {
       const h = bam(M[u]), trong = !(u in co) || (u.startsWith('tt:') && !co[u].length), hc = trong ? '' : bam(co[u]);
@@ -258,7 +255,7 @@ export async function napNguon(M: Muc, o: { moc?: Record<string, string>; blob?:
     const kq = { id: 0, dau, bo, boGiu, doi: doi_.map((x) => x.u), giu, giong, tong: Object.keys(M).length }; if (o.thu) return kq;
     if (dau && (await c.query('select 1 from content_versions where data::jsonb ?| $1 limit 1', [[...KHOA_KHO]])).rows.length) throw new Error('Database đang có bản xuất bản cũ chứa bài học. Tải bản sao lưu trong admin, nhập lại sau khi nạp, rồi xóa các bản đó trước khi chạy tiếp');
     /* Bản trong admin giống hệt bản trong file (vd dùng lại bản cũ): coi như bản của file, lần sau file đổi thì nhận tiếp */
-    if (nhan.length) for (const [b, k] of [['courses', "'khoa:' || t.code"], ['lessons', "'bai:' || (select code from courses where id = t.course_id) || ':' || t.code"], ['tests', "t.test_type || ':' || t.code"]]) await c.query(`update ${b} t set updated_by = $2 where ${k} = any($1)`, [nhan, NGUON]);
+    if (nhan.length) for (const [b, k] of [['courses', "'khoa:' || t.code"], ['lessons', "'bai:' || (select code from courses where id = t.course_id) || ':' || t.code"], ...TEN_KY.map((e) => [bangDe(e), "t.test_type || ':' || t.code"])]) await c.query(`update ${b} t set updated_by = $2 where ${k} = any($1)`, [nhan, NGUON]);
     const lon = Number((await c.query('select coalesce(max(version_number), 0) id from content_versions')).rows[0].id);
     if (doi_.length) {
       const ghi = dau ? NHAP_DAU : 'Bài mới từ OLMS, mã nguồn: ' + doi_.length + ' mục', by = o.by || NGUON;
@@ -267,6 +264,19 @@ export async function napNguon(M: Muc, o: { moc?: Record<string, string>; blob?:
       kq.id = id;
     }
     return kq;
+  });
+}
+/* Đề chuyển từ bảng chung của phiên bản 16 sang (bang/017_tach_de_theo_ky_thi.sql) còn nằm nguyên khối trong extra._goc: rã ra cột. Chạy lại không sao, không đổi nội dung nên không sinh bản xuất bản mới */
+export async function tachDeCu(): Promise<{ xong: number; nguyen: string[]; chuaRo: string[] }> {
+  return giaoDich('noi-dung', async (c) => {
+    const L: DeGhi[] = [], nguyen: string[] = [], chuaRo: string[] = [];
+    for (const l of ['de', 'thi']) {
+      const T = (await c.query(`select t.*, k.code khoa from ${MOI_DE} t left join courses k on k.id = t.course_id where t.test_type = $1 and exists (select 1 from (${TEN_KY.map((e) => `select id from ${bangDe(e)} where extra -> '_goc' is not null`).join(' union all ')}) x where x.id = t.id)`, [l])).rows; if (!T.length) continue;
+      const D = await docDe(c, l, T.map((x) => x.code));
+      for (const t of T) { const d = D[t.code], u = `${l}:${t.code}`; if (!kyThiCua(d)) { chuaRo.push(u); continue; } const x = tachCot(l, d); if (x.dong.extra?._goc) { nguyen.push(u); continue; } L.push({ id: t.id, loai: l, code: t.code, pos: t.sort_order, khoa: chu(d.course, 80), rev: Number(t.last_changed_version), by: t.updated_by, at: t.updated_at, ...x }); }
+    }
+    if (L.length) { await xoaDeSql(c, L.map((x) => `${x.loai}:${x.code}`)); await ghiDeSql(c, L); }
+    return { xong: L.length, nguyen, chuaRo };
   });
 }
 export const boKhoKhoiBlob = (v: any) => { const r = { ...v }; KHOA_KHO.forEach((k) => { delete r[k]; }); if (r._mv) { r._mv = { ...r._mv }; KHOA_KHO.forEach((k) => { delete r._mv[k]; }); } return r; };
