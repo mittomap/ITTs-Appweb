@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 64b51c2c87afcebb */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu e1df2a988528de57 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -1017,9 +1017,10 @@
     const gop = (n, M, ok) => Array.from({ length: n }, (_, i) => M.every((m, k) => m[1] !== i || ok[k]));
     return { tu: a, dung: gop(a.length, A1, dung), go: b, khop: gop(b.length, B1, khop) };
   }
+  var soThua = (dung, khop) => Math.max(0, khop.filter((k) => !k).length - dung.filter((d) => !d).length);
   var diem = (cau, x) => {
     const { dung, khop } = soCau(cau, x ? x[0] : "");
-    return [dung.filter((d, i) => d && !x[1].includes(i)).length, dung.length + khop.filter((k) => !k).length];
+    return [dung.filter((d, i) => d && !x[1].includes(i)).length, dung.length + soThua(dung, khop)];
   };
   var mau = (cau, x) => {
     if (!x || !x[2]) return "";
@@ -1243,7 +1244,7 @@
       (_a = nhap.current) == null ? void 0 : _a.focus({ preventScroll: true });
     };
     if (kq) return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(KetQua2, { x, D, kq, lamLai });
-    const thua = S.khop.filter((k) => !k).length, dungHet = xong && S.dung.every(Boolean) && !thua, tuDung = xong ? S.dung.filter(Boolean).length : 0, con = chuaLam() >= 0;
+    const thua = soThua(S.dung, S.khop), dungHet = xong && S.dung.every(Boolean) && !thua, tuDung = xong ? S.dung.filter(Boolean).length : 0, con = chuaLam() >= 0;
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "nc", children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "card pad nc-main", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "row nc-top", children: [

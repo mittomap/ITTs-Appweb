@@ -67,12 +67,14 @@ function soCau(cau: string, go: string) {
   const gop = (n: number, M: readonly (readonly [string, number])[], ok: boolean[]) => Array.from({ length: n }, (_, i) => M.every((m, k) => m[1] !== i || ok[k]));
   return { tu: a, dung: gop(a.length, A1, dung), go: b, khop: gop(b.length, B1, khop) };
 }
+/* Gõ thừa: từ gõ không khớp nhiều hơn từ nghe sót bao nhiêu (gõ "sing" thay cho "morning" là sai một từ, không phải thừa) */
+const soThua = (dung: boolean[], khop: boolean[]) => Math.max(0, khop.filter((k) => !k).length - dung.filter((d) => !d).length);
 /* [chữ đã gõ, từ đã mở gợi ý, đã kiểm tra chưa, điểm lần kiểm tra đầu]: làm lại sau khi xem đáp án là để luyện, không đổi điểm */
 type O = [string, number[], number, (readonly [number, number])?];
 /* Một câu đã kiểm tra: số từ tự nghe đúng (từ đã mở xem thì không tính) trên tổng số từ, gõ thừa từ nào thì tổng thêm từ đó */
 const diem = (cau: string, x?: O) => {
   const { dung, khop } = soCau(cau, x ? x[0] : '');
-  return [dung.filter((d, i) => d && !x![1].includes(i)).length, dung.length + khop.filter((k) => !k).length] as const;
+  return [dung.filter((d, i) => d && !x![1].includes(i)).length, dung.length + soThua(dung, khop)] as const;
 };
 const mau = (cau: string, x?: O) => {
   if (!x || !x[2]) return '';
@@ -355,7 +357,7 @@ function LamBai({ x }: { x: BaiNghe }) {
   };
 
   if (kq) return <KetQua x={x} D={D} kq={kq} lamLai={lamLai} />;
-  const thua = S.khop.filter((k) => !k).length,
+  const thua = soThua(S.dung, S.khop),
     dungHet = xong && S.dung.every(Boolean) && !thua,
     tuDung = xong ? S.dung.filter(Boolean).length : 0,
     con = chuaLam() >= 0;
