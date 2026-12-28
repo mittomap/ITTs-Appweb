@@ -13,7 +13,7 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | `#/lo-trinh` | `plan` | React `next/man/lo-trinh/LoTrinh.tsx`, thẻ và mảnh `manh.tsx`; lịch, số phút, Nhà tiên tri: `A.loTrinh` ở `views/plan.js` |
 | Chặng bắt đầu, chọn chặng rồi tốc độ, hộp Đổi chặng, tốc độ | | `start-stage.js` (`A.startOf`, `A.startNeed`, `A.startAsk`, `A.startPick`, `A.startGo`, `A.startFast`: chặng tốc độ Nhanh) |
 | Ghi âm, nghe lại bài Nói (Luyện tập, Thi thử) | | `ghi-am.js` (`A.ghi`); bản ghi chỉ nằm trong phiên, không gửi đi |
-| `#/luyen-tap/kho-de-<vstep\|aptis\|toeic>` (`#/luyen-tap`: kho đang theo) | `practice` | Ba kho đề: `next/man/luyen-tap/LuyenTap.tsx`, tab `TabKho` ở `the-de.tsx`; kiểm `scripts/kho-de-test.js` |
+| `#/luyen-tap/kho-de-<vstep\|aptis\|toeic>` (`#/luyen-tap`: kho đang theo) | `practice` | Ba tab kỳ thi: `next/man/luyen-tap/LuyenTap.tsx`, theo dạng và đề mini: `TheoDang.tsx`, tab `TabKho` ở `the-de.tsx`; kiểm `scripts/kho-de-test.js` |
 | `#/luyen-tap/<doc\|nghe\|viet\|noi\|core>/<đề>[/khong-bam-gio]` | `exam` | React `next/man/luyen-tap/` (`MotDe.tsx`); bài làm dở, bài đã nộp: `views/practice.js` |
 | `#/luyen-tap/tong-hop/<đề>` | `exam` | React `next/man/luyen-tap/TongHop.tsx`, `mayTongHop.ts` (mỗi phần chạy như một đề một kỹ năng, `MotDe.tsx`); đề con, tình trạng đề: `views/mix.js` |
 | `#/luyen-tap/luyen-nhanh`, `/dang-cau/<dạng>`, `/bai-mentor/<mã>` | `drill` | React `next/man/luyen-tap/LuyenNhanh.tsx`; chọn câu (`A.luyenNhanh`), dạng câu (`A.QTYPES`), thống kê: `views/qbank.js` |
@@ -43,7 +43,7 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | Một câu mỗi màn (NGUYÊN TẮC CỨNG, docs/10 mục 57) | `next/man/bai-hoc/may.ts`: `si`, `keCau`, `ttCau`; `util.js`: `A.nhieuCau`, `A.soMan`, `A.manXong`, `A.sttMan`; kiểm `scripts/mot-cau-test.js` |
 | `qt-them.js` | 8 dạng thêm theo OLMS (`tn, lm, tb, lb, seq, mw, pic, rd`), cắm vào `qt.js` qua `A.qt.ext`, class `qx-`; soạn ở `src/admin/qt-them.js`; kiểm `scripts/qt-them-test.js`. Thêm dạng mới thì thêm vào file này |
 | `soan-noi.js` | Chỗ soạn bài trước khi nói (`A.sn`, class `sn-`) cho Luyện nói, Tả tranh, Luyện tập nói không Bộ đếm; link câu mẫu `#/cau-mau` (`A.views.demoQ`). Đặc tả: docs/13; kiểm `scripts/soan-noi-test.js` |
-| `data/mock-aptis-2.js`, loại phần `qt` (đánh số ở `views/mock-a2.js`, vẽ ở `TheQT` trong `next/man/thi-thu/ThiNhieuPhan.tsx`) | Đề APTIS B1 số 2 và dạng câu khác trong Thi thử. Chấm từng phần: docs/02 mục 5d, hàm `A.qt.points`, `A.resPts`, `A.setPts`; kiểm `scripts/cham-diem-test.js` |
+| Loại phần `qt` (đánh số ở `views/mock-a2.js`, vẽ ở `TheQT` trong `next/man/thi-thu/ThiNhieuPhan.tsx`) | Dạng câu khác trong Thi thử APTIS. Chấm từng phần: docs/02 mục 5d, hàm `A.qt.points`, `A.resPts`, `A.setPts`; kiểm `scripts/cham-diem-test.js` |
 | `rl.js` | Bài Đọc / Nghe dùng chung (đoạn liên quan, thanh số câu, đánh dấu) |
 | `cuon.js` | Khung cuộn, cột đứng yên cao hơn màn hình: dấu báo còn chữ, giữ chỗ đang đọc (dùng chung app, admin) |
 | `pace.js`, `timing.js`, `examclock.js` | Đo nhịp học, nhận xét thời gian, đồng hồ thi chống gian lận |
@@ -59,8 +59,8 @@ Kỳ thi, khóa của một đề: `A.examOf`, `A.courseOfT` (`data/courses.js`)
 |---|---|
 | Nội dung bài học khóa chính `A.VSTEP_SESSIONS` (vstep-b1) | `sessions-vstep-b1.js` (từ OLMS, tự cập nhật mỗi sáng: `.github/workflows/olms.yml` → `scripts/olms/chay.sh`, docs/06 mục "Nội dung lấy từ OLMS"). Công cụ trong `scripts/olms/`: `chuyen.js` đổi định dạng, `khung.js` + `khung.json` danh mục dạng bài đã biết, `sua.js` + `sua-cau*.js` luật sửa (`sua-cau-pre.js`: Pre-VSTEP), `loi-giai.js` + `loi-giai.json` lời giải, bài mẫu, mẹo soạn thêm, `cap-nhat.js` gộp vào app |
 | Nội dung bài học khóa phụ `A.COURSE_SESSIONS[<mã>]` (tải sau ở bản đóng gói) | `sessions-vstep-{a2,b2}.js`, `sessions-aptis-{a2,a2ft,b1ft,b1ct,b2ft}.js`. `aptis-{a2,b1,b2}` là 36 bài tự soạn (Bình thường, B1 và B2 chưa có bài nên chưa có file), `aptis-{a2,b1,b2}ft` là 24 bài OLMS (Nhanh), `aptis-b1ct` là bản nháp 16 bài, docs/06. Khóa `vstep-b1ct`, `vstep-b2ct` (Cấp tốc) chưa có file nội dung bài học, chỉ có lộ trình trong `roadmap.js`. `vstep-ld` (Luyện đề) đã bỏ 17/12, `content.js` (`GONE`) tự lọc khỏi nháp cũ |
-| Đề luyện `A.PRACTICE` | `practice.js`, `practice2.js`, `practice-olms.js` (sinh từ OLMS), `practice-them.js`, `practice-aptis.js`; đề Tổng hợp (`skill: 'mixed'`, `blocks`): `practice-mix.js` |
-| Đề thi thử `A.MOCKS` | `mock1.js` … `mock5.js`, `mock-aptis.js` |
+| Đề luyện `A.PRACTICE` | VSTEP, APTIS: `src/js/de-luyen.js` tách từ đề thi thử OLMS lúc app chạy (docs/02 mục 3). TOEIC: `practice-mix.js` |
+| Đề thi thử `A.MOCKS` | `mock-olms-vstep.js`, `mock-olms-aptis.js` (sinh ra bởi `scripts/olms/de.js`, không sửa tay), `mock-toeic.js`. File nghe, ảnh ghi `~/<tên>`, địa chỉ gốc ở `UI_TEXT.deGoc`, đọc qua `A.tep` |
 | Nhãn OLMS / Demo cạnh chặng, bài, đề | `src/js/nguon.js`, danh sách `src/js/data/nguon.js` (máy ghi, không sửa tay), kèm tên bài chép vào A.SYLLABUS cho hộp chương trình, web; docs/06 |
 | Bài nghe chép `A.CHEP` | `chep.js` (máy ghi từ OLMS: `scripts/olms/kho.js`) |
 | File nghe Aptis tốc độ Bình thường (trung tâm tự tạo bằng Voice1) | `assets/aptis/<chặng>/bai-NN-<phần>-<câu>.mp3`, mono 64 kbps; gắn vào `audio` (bộ thẻ, lời thoại, bài đọc) hoặc `sampleAudio` (câu nói: nút Nghe bài mẫu hiện sau khi nói xong, `PhanHoi.tsx`) |

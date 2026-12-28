@@ -39,7 +39,7 @@
       return { key, kind: 'learn', ic: 'book', title: `Học Bài ${s.no}${legs().length > 1 ? ` (${legName(A.courseOfSession(s.id))})` : ''}, ${lo === b ? 'phần ' + (b + 1) : `phần ${lo + 1} đến ${b + 1}`}: ${s.title}`, mins: r5(lenOf(s, lo, b)), href: A.url.lesson(id, (() => { const L = store.get().lessons[id] || {}, p = L.part, x = (L.parts || {})[p] || {}; return p >= a && p <= b && (x.qi > 0 || Object.keys(x.res || {}).length) && !partsDone(s, p, p) ? p : n0 < 0 ? a : n0; })()) /* phần đã làm dở câu nào thì mở đúng phần đó; chỉ mở ra xem thì không tính */, done: () => partsDone(s, a, b) }; }
     if (k === 's') { const s = A.findSession(id); return s && { key, kind: 'learn', ic: 'book', title: `Học Bài ${s.no}${legs().length > 1 ? ` (${legName(A.courseOfSession(s.id))})` : ''}: ${s.title}`, mins: r5(lenOf(s)), note: (() => { const c = A.courseOfSession && A.findCourse(A.courseOfSession(s.id)); return c && A.partScale(c.id) > 1.3 ? (A.UI_TEXT || {}).appPart || '' : ''; })(), href: A.url.lesson(id), done: () => A.sessionStats(s).done }; }
     if (k === 'p' || k === 'pr') {
-      const T = A.PRACTICE.find((x) => x.id === id); if (!T) return null; const m = A.skMeta(T.skill);
+      const T = A.PRACTICE.find((x) => x.id === id); if (!T) return null; const m = A.skMeta(T.kn || T.skill);
       return { key, kind: T.skill, ic: m.icon, title: `${k === 'pr' ? 'Làm lại đề' : 'Luyện đề'} ${T.skill === 'mixed' ? T.title.charAt(0).toLowerCase() + T.title.slice(1) : m.name + ': ' + T.title}`, mins: T.mins + 5, href: A.url.exam(id), note: T.skill === 'mixed' ? A.uiTx('mixPlan') : T.skill === 'speaking' ? 'Ghi âm và tự chấm' : 'Có bấm giờ, xem nhận xét về thời gian sau khi nộp', done: () => tested(id, k === 'pr' ? P().day : null) };
     }
     if (k === 'm1' || k === 'm2') {
@@ -75,7 +75,7 @@
     const skills = Object.keys(A.skillMeta).sort((a, b) => sc(a) - sc(b)).concat('mixed'); /* đề Tổng hợp xếp sau mỗi vòng đủ 4 kỹ năng */
     const by = skills.map((k) => pool.filter((T) => T.skill === k).sort((x, y) => lvl(x) - lvl(y) || Math.abs(A.diff(x.level).n - tn) - Math.abs(A.diff(y.level).n - tn) || A.diff(x.level).n - A.diff(y.level).n));
     const out = []; for (let i = 0; by.some((L) => L[i]); i++) by.forEach((L) => { if (L[i]) out.push(L[i]); });
-    return out;
+    return out.slice(0, 60); /* có hơn 500 đề mỗi kỳ thi, lịch không dùng tới nhiều hơn vậy */
   }
 
   /* Số đề thi thử còn phải làm = số đề Tư vấn đã tính cho mục tiêu này (GOAL.mocksB1, mocksB2...) trừ các đề đã làm, để hai màn nói cùng một số. APTIS chưa xếp đề vào lịch nhưng vẫn chừa giờ. Đề còn dư là việc làm thêm khi rảnh */
@@ -91,7 +91,7 @@
     /* 1) Các buổi chưa xong, theo thứ tự, từng phần một (khóa hết hạn: không xếp buổi đang khóa vào lộ trình) */
     const ses = MS().filter((s) => !A.sessionStats(s).done && A.sessionOpen(A.courseOfSession(s.id), s.id)), U = [];
     ses.forEach((s, n) => { const M = raw(s); if (!M) { if (!sk.has('s:' + s.id)) U.push({ s, i: -1, m: lenOf(s), n }); return; } M.forEach((m, i) => { if (!skipPart(s.id, i) && !partsDone(s, i, i)) U.push({ s, i, m, n }); }); });
-    const mkAll = vOn() ? A.MOCKS.filter((T) => !T.secs && !tested(T.id) && A.guestCan('m', T.id)) : [], mkN = deCan(), mk = mkAll.slice(0, mkN), pr = practiceOrder().filter((T) => !sk.has('p:' + T.id));
+    const mkAll = vOn() ? A.MOCKS.filter((T) => !T.secs && !tested(T.id) && A.guestCan('m', T.id)).sort((x, y) => (A.deGiu(y) ? 1 : 0) - (A.deGiu(x) ? 1 : 0)) /* đề để dành cho Thi thử trước, không trùng câu với Luyện tập */ : [], mkN = deCan(), mk = mkAll.slice(0, mkN), pr = practiceOrder().filter((T) => !sk.has('p:' + T.id));
     const sesM = U.reduce((t, x) => t + x.m, 0), need = sesM + mkN * MOCKM(), have = N * cap;
     if (opt.sum) return { days: [], over: [], N, need, have, sesM }; /* chỉ cần số giờ, không xếp ngày */
     /* Còn dư giờ thì cứ vài buổi xen một đề luyện, không dồn hết đề về cuối */

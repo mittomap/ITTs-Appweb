@@ -347,7 +347,7 @@ function MotCau({ M }: { M: MayNhanh }) {
                 A.askCtx(
                   { where: 'Luyện nhanh · ' + noi, part: doc ? 'reading' : 'listen', q: q.p || '', mine: A.optTxt(q.opts, pick), right: pick != null ? key : '', opts: q.opts, key },
                   'sm',
-                ) + A.reportBtn({ where: noi, key: 'PRACTICE', path: [A.PRACTICE.indexOf(T), 'qs', i] }, 'sm')
+                ) + A.reportBtn({ where: noi, ...A.duongDe(T, i) }, 'sm')
               }
             />
           </div>

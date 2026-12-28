@@ -183,6 +183,9 @@ window.App = window.App || {};
     });
   };
   A.esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  /* File nghe, ảnh của đề lấy từ OLMS ghi gọn là "~/tên file". Địa chỉ kho nằm ở MỘT chỗ: UI_TEXT.deGoc (admin › Chữ trên app); chuyển kho sang nơi khác thì chỉ đổi ô đó */
+  A.TEP0 = 'https://olms.ieltsthetutors.edu.vn/api/media/file/';
+  A.tep = (p) => { if (typeof p !== 'string' || !/^~\//.test(p)) return p; const u = String((A.UI_TEXT || {}).deGoc || '').trim(); return (/^https:\/\//.test(u) ? u.replace(/\/*$/, '/') : A.TEP0) + encodeURIComponent(p.slice(2)); };
   /* Giữ nguyên một khối các dải số như “4.0–5.5”, “A1–A2” để không bị ngắt dòng giữa chừng */
   A.escNw = (t) => A.esc(t).replace(/(\S+[–-]\S+)/g, '<span class="nw">$1</span>');
   /* Link gõ tay hay bị cắt (…%E1%BA) không làm app dừng */
@@ -210,10 +213,10 @@ window.App = window.App || {};
   A.browserZoom = () => { const o = window.outerWidth, i = window.innerWidth; if (!o || !i) return 1; const r = o / i; return r < 0.97 && r > 0.2 ? r : 1; };
   /* Màn hình rộng (anh duyệt 28/12/2026, docs/10 mục 63): cả giao diện phóng theo cửa sổ, màn nào cũng đầy như trên laptop, không chừa hai bên trống.
      Lấy cửa sổ 1680 × 860 px trang làm chuẩn, chiều nào chật hơn thì theo chiều đó; nhỏ hơn chuẩn thì giữ cỡ gọn đặt trong admin. Tắt ở admin › Cỡ hiển thị (DISPLAY.uiFill).
-     Trình duyệt thu nhỏ thì app vẫn đầy như cũ; người dùng phóng to (Ctrl/Cmd +) thì chữ vẫn to lên thật. Trang quản trị, Cổng Mentor không áp.
+     Trình duyệt thu nhỏ thì app vẫn đầy như cũ; người dùng phóng to (Ctrl/Cmd +) thì chữ vẫn to lên thật. Trang quản trị, Cổng Mentor phóng cùng.
      Khung bên của trình duyệt cũng làm trang hẹp hơn cửa sổ nhưng không làm trang thấp đi: không tính là phóng to. Đổi công thức thì đổi cả màn chờ của khách (scripts/trang-goi.js). */
   A.rongZoom = (ui) => {
-    if (window.ITTS_ADMIN || (A.DISPLAY || {}).uiFill === false) return 0;
+    if ((A.DISPLAY || {}).uiFill === false) return 0;
     /* Phóng to thật thì phần cửa sổ ngoài trang (thanh địa chỉ, tab) tính ra khoảng 60px trở lên, toàn màn hình thì đúng 0. Firefox không báo tỉ số này: ở đó phải phóng quá mức app đang phóng thì chữ mới to thêm */
     const r = innerWidth ? outerWidth / innerWidth : 1, thanh = outerHeight - innerHeight * r, to = r > 1.03 && (thanh >= 60 || Math.abs(thanh) <= 4) ? r : 1;
     return Math.min(2, Math.round(Math.min((innerWidth * to) / 1680, (innerHeight * to) / 860) * (ui / 0.9) * 100) / 100);
@@ -225,8 +228,8 @@ window.App = window.App || {};
     /* Mục tiêu: cỡ thật trên màn = cỡ đặt trong admin (90%). Trình duyệt đã thu sẵn bao nhiêu thì app thu bớt bấy nhiêu, không bao giờ phóng to hơn 100% */
     const nen = DESK && DESK.matches ? (ui < 1 ? Math.round(Math.min(1, ui / bz) * 100) / 100 : ui) : 1, want = DESK && DESK.matches ? Math.max(nen, A.rongZoom(ui)) : 1;
     goc = String(nen);
-    /* Menu trái theo chiều cao thật của trang: dưới 1000px thì các mục sát lại, dưới 911px thì ẩn thêm thẻ Tiếp tục học */
-    const cao = innerHeight / want, muc = cao < 911 ? 'thap' : cao <= 1000 ? 'vua' : ''; if (muc) de.dataset.cao = muc; else delete de.dataset.cao;
+    /* Menu trái theo chiều cao thật của trang: dưới 1000px (vua) các mục sát lại, dưới 960 (thap) thẻ Tiếp tục học gọn lại, dưới 840 (lun) gọn thêm một nấc, dưới 785 (het) mới ẩn thẻ vì menu phải cuộn. Nấc sau gồm cả nấc trước: CSS dùng [data-cao~=thap] */
+    const cao = innerHeight / want, muc = cao > 1000 ? '' : 'vua' + (cao < 960 ? ' thap' : '') + (cao < 840 ? ' lun' : '') + (cao < 785 ? ' het' : ''); if (muc) de.dataset.cao = muc; else delete de.dataset.cao;
     if (String(want) !== (de.style.zoom || '1')) de.style.zoom = want === 1 ? '' : String(want);
     /* Đo lại: hộp 1000px trang hiện ra bao nhiêu px màn hình; 100vh hiện ra bao nhiêu so với cao màn hình */
     const p = document.createElement('div'); p.style.cssText = 'position:fixed;left:0;top:0;width:1000px;height:100vh;visibility:hidden;pointer-events:none';
@@ -391,7 +394,7 @@ window.App = window.App || {};
   A.tts = {
     _dur: {}, /* độ dài file đã nghe, để vẽ thanh tua cả khi đang dừng */
     /* Thanh tua khi đang dừng giữa chừng (trang vẽ lại): đặt trong ô .audio. Chưa nghe lần nào hoặc đã nghe hết thì không có */
-    seekHTML(text) { const k = String(text || '').trim(), t = this._pos[k], d = this._dur[k]; if (!t || !d) return ''; const s = auT(t) + ' / ' + auT(d), v = Math.round(t / d * 1000); return auInp(k).replace('value="0"', `value="${v}" style="--v:${v / 10}%" aria-valuetext="${s}"`).replace('></span>', `>${s}</span>`); },
+    seekHTML(text) { const k = A.tep(String(text || '').trim()), t = this._pos[k], d = this._dur[k]; if (!t || !d) return ''; const s = auT(t) + ' / ' + auT(d), v = Math.round(t / d * 1000); return auInp(k).replace('value="0"', `value="${v}" style="--v:${v / 10}%" aria-valuetext="${s}"`).replace('></span>', `>${s}</span>`); },
     _pos: {}, /* bấm dừng rồi nghe tiếp: file chạy tiếp chỗ đang dở (đi thi thì luôn từ đầu) */
     ok: 'speechSynthesis' in window,
     speaking: false,
@@ -403,6 +406,7 @@ window.App = window.App || {};
     /* Nút chọn tốc độ gọn, đặt cạnh nút nghe. Bấm để đổi vòng 0.5x → 0.75x → 1x → 1.25x. */
     speedBtn(cls) { const v = this.speed(); return `<button type="button" class="tts-spd${cls ? ' ' + cls : ''}${v !== 1 ? ' alt' : ''}" data-ttsspd aria-label="Tốc độ đọc ${this.label(v)}, bấm để đổi" title="Tốc độ đọc">${this.label(v)}</button>`; },
     play(text, onEnd, rate) {
+      text = A.tep(text);
       /* Question template có file âm thanh thật (audio_url theo đặc tả): trường audio là đường dẫn http(s) thì phát file */
       if (/^(https?:\/\/|assets\/)\S+$/i.test(String(text || '').trim())) {
         this.stop(); this.failed = false; /* true khi file không mở được: đề thi trả lại lượt nghe */

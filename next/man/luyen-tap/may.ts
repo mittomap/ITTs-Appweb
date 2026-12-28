@@ -298,10 +298,9 @@ export class MayDe extends May {
           id: T.id,
           title: T.title + (pm ? '' : ' (có bấm giờ)'),
           skill: T.skill,
-          ...(trang ? { trang: 1 } : { score10: Math.round((r / (n || 1)) * 20) / 2 }),
+          ...(trang ? { trang: 1 } : n ? { score10: Math.round((r / n) * 20) / 2 } : {}) /* n = 0: đề chỉ có câu tự chấm (Viết) */,
           ...(!trang && dong.filter(Boolean).length * 2 < Q.length ? { phan: 1 } : {}) /* chưa làm tới nửa đề: ghi lịch sử, không tính vào điểm trung bình */,
-          r,
-          n,
+          ...(n ? { r, n } : {}),
           flags: A.clk.sum([clk]),
         });
       }

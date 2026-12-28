@@ -41,7 +41,7 @@ export class MayNhieuPhan extends May {
     this.KEY = 'itts-mock-' + T.id;
     this.luotNghe = (SX.find((s) => s.k === 'listening') || {}).plays || 2;
     const ky = A.examOf(T);
-    this.nhanDe = ky === 'TOEIC' ? 'TOEIC' : (ky === 'APTIS' ? 'APTIS ' : '') + (T.level || 'A2');
+    this.nhanDe = ky === 'TOEIC' ? 'TOEIC' : T.src === 'olms' ? ky : (ky === 'APTIS' ? 'APTIS ' : '') + (T.level || 'A2');
     this.coCau = SX.map((x, i) => i).filter((i) => SX[i].qs.length);
     const D = A.mockDraft(T.id, SX.length) as BaiThiNhieuPhan | null;
     this.D = D && Array.isArray(D.ans) ? D : this.moi();

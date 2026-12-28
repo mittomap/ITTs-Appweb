@@ -30,7 +30,7 @@
   const DEF0 = {}; KEYS.forEach((k) => { DEF0[k] = kind(A[k]); });
   /* Bản đóng gói (index.html, mentor.html): khóa nằm ở gói tải sau (scripts/chia-goi.js). Bản xuất bản, bản nháp áp lúc này được ghi lại ở GHI,
      gói tới thì A.contentLate đặt nội dung gốc rồi áp lại đúng thứ tự, kết quả như khi mọi thứ nạp cùng lúc */
-  const KHO = ['VTOPICS', 'CHEP']; /* kho lớn lấy từ OLMS (scripts/olms/kho.js), gói 'khotu', 'khochep' */
+  const KHO = ['VTOPICS', 'CHEP'], GON = KHO.concat('MOCKS'); /* kho lớn lấy từ OLMS (scripts/olms/kho.js), gói 'khotu', 'khochep' */
   const SAU = new Set(window.ITTS_GOI ? (A.GOI_SAU_KEYS || []).concat(KHO) : []), GHI = window.ITTS_GOI ? {} : null, DE = new Set(['PRACTICE', 'MOCKS']);
   A.contentOK = (k, v) => { try { return v !== undefined && (DEF0[k] === 'undefined' || kind(v) === DEF0[k]) && (!SHAPE[k] || SHAPE[k](v)); } catch (e) { return false; } };
   /* Question template theo đặc tả: nội dung cũ (kind type, mc Đúng/Sai…) chuyển sang dạng mới trước khi dùng */
@@ -40,7 +40,7 @@
   /* Bản nháp chỉ giữ buổi đã sửa: buổi giống nội dung gốc cất bằng dấu { _g: mã buổi }, khóa giống hết thì cất '='. Nội dung các khóa hơn 5 triệu ký tự,
      cất nguyên thì vượt bộ nhớ trình duyệt và không lưu được gì. Buổi không sửa vì thế cũng tự theo nội dung gốc mới (vd bài vừa kéo từ OLMS).
      Mở trong app khi nội dung gốc còn là khung (__stub) thì ghép tạm bằng khung, gói nội dung tới thì ghép lại (sessionsload.js) */
-  const BGOC = window.ITTS_ADMIN ? A.CONTENT_DEFAULTS : { VSTEP_SESSIONS: A.VSTEP_SESSIONS, COURSE_SESSIONS: Object.assign({}, A.COURSE_SESSIONS), VTOPICS: A.VTOPICS, CHEP: A.CHEP };
+  const BGOC = window.ITTS_ADMIN ? A.CONTENT_DEFAULTS : { VSTEP_SESSIONS: A.VSTEP_SESSIONS, COURSE_SESSIONS: Object.assign({}, A.COURSE_SESSIONS), VTOPICS: A.VTOPICS, CHEP: A.CHEP, MOCKS: A.MOCKS };
   const goiL = (L, B) => { if (!isA(L) || !isA(B)) return L; const M = {}; B.forEach((s) => { M[s.id] = JSON.stringify(s); }); const r = L.map((s) => (isO(s) && M[s.id] && M[s.id] === JSON.stringify(s) ? { _g: s.id } : s)); return r.length === B.length && r.every((s, i) => s._g && s._g === B[i].id) ? '=' : r; };
   const moL = (L, B) => { if (L === '=') return B; if (!isA(L) || !L.some((s) => isO(s) && s._g)) return L; const r = L.map((s) => (isO(s) && s._g ? (B || []).find((b) => b.id === s._g) : s)).filter(Boolean); if (B && B.__stub) { Object.defineProperty(r, '__stub', { value: true }); Object.defineProperty(r, '__goi', { value: L }); } return r; };
   /* Buổi này đã sửa trong admin (bản xuất bản hoặc bản nháp) so với nội dung gốc: nhãn OLMS / Demo (nguon.js) dựa vào đây */
@@ -49,7 +49,8 @@
   A.khoGoc = (k, x) => { const g = ((BGOC || {})[k] || []).find((b) => b.id === x.id); return !!g && (g === x || JSON.stringify(g) === JSON.stringify(x)); };
   const quaBuoi = (f) => (d) => { if (!isO(d)) return d; const o = Object.assign({}, d), G = BGOC || {};
     if ('VSTEP_SESSIONS' in o) o.VSTEP_SESSIONS = f(o.VSTEP_SESSIONS, G.VSTEP_SESSIONS);
-    KHO.forEach((k) => { if (k in o) o[k] = f(o[k], G[k]); }); /* topic, bài chép: cũng chỉ cất mục đã sửa */
+    GON.forEach((k) => { if (k in o) o[k] = f(o[k], G[k]); }); /* topic, bài chép, đề thi thử: cũng chỉ cất mục đã sửa */
+    if (isA(o.PRACTICE) && o.PRACTICE.some((t) => t && t._ol)) o.PRACTICE = o.PRACTICE.filter((t) => !(t && t._ol)); /* đề trích từ Thi thử: app tự dựng (de-luyen.js), không cất */
     if (isO(o.COURSE_SESSIONS)) { const C = o.COURSE_SESSIONS, g = G.COURSE_SESSIONS || {}, r = {}; Object.keys(C).forEach((k) => { const v = f(C[k], g[k]); if (v !== undefined) r[k] = v; }); o.COURSE_SESSIONS = r; }
     return o; };
   A.draftPack = quaBuoi(goiL); A.draftOpen = quaBuoi(moL); A.draftJoin = moL; A.draftBase = (k, v, main) => { const x = window.ITTS_ADMIN ? clone(v) : v; if (main) BGOC.VSTEP_SESSIONS = x; else BGOC.COURSE_SESSIONS[k] = x; };
@@ -69,9 +70,14 @@
      cũng là ý của người sửa, không đổi lại nữa (vd lượt 15 phút, bỏ trống số điện thoại, xóa một khóa, bớt một buổi). COURSES, tour: cất mã đã biết, để mục thêm vào code về sau vẫn tự có */
   const tourId = (s) => (s && (s.page || '') + ':' + (s.sel || s.at)) || '';
   /* Dấu = 1. Viết chuyển đổi mới sau này: đổi số dấu thành 2 ở đây và so (+mv || 0) < 2 ở chuyển đổi đó, vì bản đã lưu trước đang mang dấu 1 */
-  A.contentStamp = (k) => (k === 'COURSES' ? FILLP.COURSES.map((c) => c.id) : k === 'TOUR' || k === 'ADMIN_TOUR' ? (FILL0[k] || []).map(tourId) : 1);
+  A.contentStamp = (k) => (k === 'COURSES' ? FILLP.COURSES.map((c) => c.id) : k === 'TOUR' || k === 'ADMIN_TOUR' ? (FILL0[k] || []).map(tourId) : k === 'MOCKS' ? ((BGOC || {}).MOCKS || []).map((t) => t.id) : k === 'PRACTICE' ? 2 : 1);
+  /* Đề demo VSTEP, APTIS đã bỏ 28/12/2026 (thay bằng đề OLMS): bản nháp, bản xuất bản lưu trước đó còn giữ thì lọc đi, kể cả đề đã sửa tay */
+  A.deCu = (id) => /^(mock-[1-5]|mock-aptis-(a2|b1|b2|b1-2)|(reading|listening)-[1-8]|writing-[1-8]|speaking-[1-5]|(reading|listening)-olms-b[12]-[1-8]|(vp-a2|ap-(a2|b1|b2))-(core|reading|listening|writing|speaking)-\d|mix-(vstep|aptis)-(a2|b1|b2)-\d)$/.test(String(id || ''));
   A.contentFill = (k, v, def, mv) => {
     def = def || FILL0[k]; const known = isA(mv) ? mv : [];
+    if (k === 'PRACTICE' && isA(v) && (+mv || 0) < 2) v = v.filter((t) => !(t && A.deCu(t.id)));
+    /* Đề thi thử: bản lưu trước 28/12/2026 (dấu = 1) thì bỏ đề demo cũ; đề có trong nội dung gốc mà bản lưu chưa từng thấy thì thêm vào đúng thứ tự */
+    if (k === 'MOCKS' && isA(v)) { const B = (BGOC || {}).MOCKS || [], co = new Set(v.map((t) => t && t.id)), cu = isA(mv) ? v : v.filter((t) => !(t && A.deCu(t.id))), moi = B.filter((t) => !co.has(t.id) && !known.includes(t.id) && (isA(mv) || t.src === 'olms')); return moi.length ? moi.concat(cu) : cu; }
     /* 22/12/2026: đề Tổng hợp thêm sau: kỳ thi nào trong bản đã lưu chưa có đề Tổng hợp thì thêm bộ mẫu của kỳ thi đó, giữ nguyên mọi đề đã sửa */
     if (k === 'PRACTICE' && isA(v) && !mv) { const mx = v.filter((t) => t && t.skill === 'mixed'), exT = (t) => t.exam || (/^(aptis|toeic)-/.exec(t.course || '') || ['', 'vstep'])[1].toUpperCase(), has = new Set(mx.map(exT));
       /* bản lưu trước khi có ô "Ai được làm" (chưa đề nào của kỳ thi có khóa free): mở đề mẫu mặc định cho khách; admin đã chọn thì giữ */
@@ -233,7 +239,7 @@
     return go(clone(v), GOC[k]); };
   const ap1 = (k, v, mv) => { if (A.contentOK(k, v)) A[k] = A.contentFill(k, v, undefined, mv); };
   const apply = (src0) => { const src = A.draftOpen(src0); Object.keys(src).forEach((k) => { if (!KEYS.includes(k)) return; const mv = isO(src._mv) ? src._mv[k] : 0;
-    if (GHI && (SAU.has(k) || DE.has(k))) (GHI[k] = GHI[k] || []).push([KHO.includes(k) ? src0[k] : src[k], mv]); /* kho: ghép khi gói tới, lúc này mới có khung */
+    if (GHI && (SAU.has(k) || DE.has(k))) (GHI[k] = GHI[k] || []).push([GON.includes(k) ? src0[k] : src[k], mv]); /* kho: ghép khi gói tới, lúc này mới có khung */
     if (!SAU.has(k)) ap1(k, src[k], mv); }); };
   /* Nội dung gốc của gói tải sau vừa tới (cuối gói dist/sau, dist/de): D = { khóa: nội dung gốc } */
   A.contentLate = (D) => {
@@ -241,27 +247,28 @@
     Object.keys(D).forEach((k) => {
       A[k] = D[k]; DEF0[k] = kind(A[k]); SAU.delete(k);
       if (A.CONTENT_DEFAULTS) A.CONTENT_DEFAULTS[k] = clone(A[k]);
-      if (KHO.includes(k)) BGOC[k] = A.CONTENT_DEFAULTS ? A.CONTENT_DEFAULTS[k] : D[k];
+      if (GON.includes(k)) BGOC[k] = A.CONTENT_DEFAULTS ? A.CONTENT_DEFAULTS[k] : D[k];
       if (k in FILL0) FILL0[k] = clone(A[k]);
       if (TIM_K.includes(k)) GTIM[k] = clone(A[k]);
       if ((A.CHU_CU || {})[k]) { GOC[k] = clone(A[k]); delete cauMoi[k]; delete dd[k]; }
       if (k === 'PRACTICE') MIX0 = A.PRACTICE.filter((t) => t && t.skill === 'mixed').map(clone);
     });
-    Object.keys(D).forEach((k) => { const L = (GHI && GHI[k]) || []; if (GHI) delete GHI[k]; L.forEach(([v, mv]) => { try { ap1(k, KHO.includes(k) ? moL(v, BGOC[k]) : v, mv); } catch (e) { /* bản lưu hỏng: giữ nội dung gốc */ } }); });
-    const M = {}; Object.keys(D).forEach((k) => { DE.delete(k); M[k] = A[k]; }); if (A.qt) A.qt.migrateAll(M);
+    Object.keys(D).forEach((k) => { const L = (GHI && GHI[k]) || []; if (GHI) delete GHI[k]; L.forEach(([v, mv]) => { try { ap1(k, GON.includes(k) ? moL(v, BGOC[k]) : v, mv); } catch (e) { /* bản lưu hỏng: giữ nội dung gốc */ } }); });
+    const M = {}; Object.keys(D).forEach((k) => { DE.delete(k); M[k] = A[k]; }); if (A.qt) A.qt.migrateAll(M); if (D.MOCKS || D.PRACTICE) A.deLuyenDung();
   };
   /* Khóa đã bỏ (IELTS): bản nháp / bản xuất bản cũ còn giữ thì lọc đi */
   const GONE = (id) => /^ielts-|^vstep-ld$/.test(String(id || '')); /* vstep-ld: khóa Luyện đề cấp tốc, sale bỏ 17/12/2026 (thay bằng VSTEP B1 Cấp tốc) */
   const prune = () => { if (Array.isArray(A.COURSES)) A.COURSES = A.COURSES.filter((c) => !(c && (GONE(c.id) || c.exam === 'IELTS'))); ['SYLLABUS', 'COURSE_INFO', 'COURSE_SESSIONS'].forEach((k) => { const o = A[k]; if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).forEach((id) => { if (GONE(id)) delete o[id]; }); }); if (A.EXAMS && A.EXAMS.IELTS) delete A.EXAMS.IELTS; if (A.PATHS && A.PATHS.IELTS) delete A.PATHS.IELTS; if (A.PATHS) Object.keys(A.PATHS).forEach((e) => { if (Array.isArray(A.PATHS[e])) A.PATHS[e] = A.PATHS[e].filter((id) => !GONE(id)); }); };
   const upcoming = () => { const m = A.MAIN_COURSE || 'vstep-b1'; if (A.SYLLABUS && A.SYLLABUS[m] && A.VSTEP_SESSIONS) A.VSTEP_UPCOMING = A.SYLLABUS[m].slice(A.VSTEP_SESSIONS.length).map((x) => ({ no: x[0], title: x[1], focus: x[2] })); };
   /* Áp nội dung mới khi app đang chạy (khung xem trước của trình soạn, hoặc sửa trực tiếp bằng quyền admin) */
-  A.applyContent = (src) => { try { apply(src || {}); mig(); prune(); upcoming(); } catch (e) { /* bỏ qua */ } };
+  A.applyContent = (src) => { try { apply(src || {}); mig(); prune(); upcoming(); A.deLuyenDung(); } catch (e) { /* bỏ qua */ } };
   try {
-    apply(pub);
+    apply(window.ITTS_CONTENT || {}); /* bản chưa mở gọn: gói tải sau tới còn ghép lại được với nội dung gốc */
     A.CONTENT_PUBLISHED = pub;
     if (preview && !window.ITTS_ADMIN) { apply(draft); A.draftShown = Object.keys(draft).length; }
     mig();
     prune();
     upcoming();
+    A.deLuyenDung();
   } catch (e) { /* dữ liệu chỉnh hỏng thì vẫn chạy bằng nội dung gốc */ }
 })(window.App);

@@ -5,8 +5,10 @@ const BASE = process.env.BASE || 'http://localhost:8765/', ID = 'mock-toeic-1'; 
 const ok = (c, m, x) => { if (!c) { bad++; console.log('LỖI: ' + m + (x !== undefined ? ' ' + JSON.stringify(x) : '')); } };
 (async () => {
   const b = await chromium.launch(), errs = [];
+  /* Đề TOEIC đang tạm khóa (RULES.deTam, anh 28/12/2026): mở khóa trong bài kiểm, để lúc bật lại là chạy được ngay */
+  const mo = async (p) => { await p.route(/\/dist\/hv-\d+\.js/, async (r) => { const x = await r.fetch(), s = await x.text(); await r.fulfill({ response: x, body: s.replace(/deTam: ?(["'])TOEIC\1/, 'deTam: ""') }); }); return p; };
   for (const [w, h] of [[1280, 850], [390, 844]]) {
-    const p = await b.newPage({ viewport: { width: w, height: h } }), N = w + 'px '; p.on('pageerror', (e) => errs.push(e.message));
+    const p = await mo(await b.newPage({ viewport: { width: w, height: h } })), N = w + 'px '; p.on('pageerror', (e) => errs.push(e.message));
     await p.addInitScript(() => { try { sessionStorage.setItem('itts-tour-off', '1'); } catch (e) { /* bỏ qua */ } window.__p = []; window.Audio = class { constructor(s) { this.src = s; } play() { window.__p.push(this.src.split('/').pop()); setTimeout(() => this.onended && this.onended(), 200); return Promise.resolve(); } pause() {} }; });
     await p.goto(BASE + 'index.html'); await p.waitForFunction(() => window.App && App.MOCKS && App.url); await p.evaluate((k) => localStorage.removeItem('itts-mock-' + k), ID);
     if (w > 1000) {
@@ -33,7 +35,7 @@ const ok = (c, m, x) => { if (!c) { bad++; console.log('LỖI: ' + m + (x !== un
     await p.close();
   }
   { /* Đang nghe mà tải lại trang: không mất lượt nghe, bấm là nghe tiếp từ chỗ dừng */
-    const q = await b.newPage({ viewport: { width: 390, height: 844 } }); q.on('pageerror', (e) => errs.push('ngắt: ' + e.message));
+    const q = await mo(await b.newPage({ viewport: { width: 390, height: 844 } })); q.on('pageerror', (e) => errs.push('ngắt: ' + e.message));
     await q.addInitScript(() => { try { sessionStorage.setItem('itts-tour-off', '1'); } catch (e) { /* bỏ qua */ } window.Audio = class { constructor(s) { this.src = s; this.currentTime = 0; window.__a = this; } play() { return Promise.resolve(); } pause() {} }; });
     await q.goto(BASE + 'index.html'); await q.waitForFunction(() => window.App && App.MOCKS && App.url); await q.evaluate((id) => { localStorage.removeItem('itts-mock-' + id); App.loc.hash = App.url.mock(id); }, ID);
     await q.waitForSelector('[data-act=start]'); await q.click('[data-act=start]'); await q.click('[data-play]'); await q.evaluate(() => { __a.currentTime = 7; __a.ontimeupdate(); }); await q.reload(); await q.waitForSelector('[data-play]');
@@ -41,7 +43,7 @@ const ok = (c, m, x) => { if (!c) { bad++; console.log('LỖI: ' + m + (x !== un
     await q.evaluate(() => __a.onended()); await q.waitForTimeout(150); ok(await q.locator('[data-play]').first().isDisabled(), 'nghe hết rồi thì thôi'); await q.reload(); await q.waitForSelector('[data-play]'); ok(await q.locator('[data-play]').first().isDisabled(), 'nghe hết rồi tải lại: không được nghe thêm');
     await q.click('[data-act=submitsec]'); await q.waitForSelector('.dlg-dam'); ok(/Còn 100 câu chưa làm/.test(await q.textContent('.dlg-dam')), 'nộp khi còn trống: báo số câu chưa làm'); await q.close();
   }
-  const p = await b.newPage({ viewport: { width: 1400, height: 900 } }); p.on('pageerror', (e) => errs.push('admin: ' + e.message)); await p.goto(BASE + 'admin.html'); await p.waitForFunction(() => window.App && App.MOCKS);
+  const p = await mo(await b.newPage({ viewport: { width: 1400, height: 900 } })); p.on('pageerror', (e) => errs.push('admin: ' + e.message)); await p.goto(BASE + 'admin.html'); await p.waitForFunction(() => window.App && App.MOCKS);
   const i = await p.evaluate((id) => App.MOCKS.findIndex((x) => x.id === id), ID); await p.evaluate((i) => { App.loc.hash = '#/soan/thi-thu/' + i + '/0/2/10'; }, i); await p.waitForTimeout(1500);
   const H = await p.evaluate(() => document.body.innerText); ok(/Đề TOEIC/.test(H) && /Các bộ câu/.test(H) && /Lời thoại/.test(H) && /Bộ 11/.test(H), 'trang soạn: mở đúng bộ câu, đủ ô');
   await b.close(); ok(!errs.length, 'không lỗi JS', errs.slice(0, 3)); console.log(bad ? bad + ' lỗi' : 'thi-toeic-test: all passed'); process.exit(bad ? 1 : 0);

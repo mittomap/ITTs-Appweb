@@ -309,7 +309,7 @@ function TheCau({ r, V, mo }: { r: CauSo; V: Viec; mo: boolean }) {
   return (
     <details className={'ws-card' + (con ? '' : ' done')} open={mo || lai}>
       <summary>
-        <span className="ws-meta">{[r.src_t || '', r.pt, r.sk, r.qn ? 'Câu ' + r.qn : '', r.ty].filter((x, i) => !i || x).join(' · ')}</span>
+        <span className="ws-meta">{[r.src_t || '', r.pt, r.sk, r.qn ? 'Câu ' + r.qn : '', r.ty && (r.src_t || '').startsWith(r.ty) ? '' : r.ty].filter((x, i) => !i || x).join(' · ')}</span>
         {con ? (
           <>
             {r.pr ? <span className="ws-pt">{A.uiTx('ptBook', { dung: r.pr[0], tong: r.pr[1] })}</span> : null}

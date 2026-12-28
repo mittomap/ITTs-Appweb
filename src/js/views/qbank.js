@@ -20,7 +20,7 @@
   A.qtype = (T, q) => {
     if (q.t) return q.t;
     if (T.skill === 'listening') return /^(Man|Woman):/.test(q.script || q.audio) || /Phần 2/.test(T.desc) ? 'conv' : /Part 3|Phần 3/.test(T.desc) ? 'talk' : 'ann';
-    const p = q.p.toLowerCase();
+    const p = String(q.p || '').toLowerCase();
     if (/mainly about|main idea|best title/.test(p)) return 'main';
     if (/closest in meaning|refers to/.test(p)) return 'vocab';
     if (/infer|imply|suggest/.test(p)) return 'infer';
@@ -62,6 +62,7 @@
   /* Bản chụp câu hỏi khác Trắc nghiệm để vào sổ câu sai và làm lại đúng dạng (views/wbook.js) */
   A.wbSnap = (q, pick) => { const p = A.qPts(q, pick); return Object.assign({ q: [q.p, q.ctx, q.s && String(q.s).replace(/\{\{[^}]*\}\}/g, '____').replace(/\[\[|\]\]/g, ''), !q.p && !q.s ? A.qt.name(q.kind) : ''].filter(Boolean).join(' · '), qx: q, opts: [A.qt.answerText(q)], a: 0, u: pick ? A.qt.userText(q, pick) : '' }, p.r > 0 && p.n > 1 ? { pr: [p.r, p.n] } : {}); };
   A.recordQ = (T, i, ok, pick) => {
+    if (A.qIsT(T.qs[i]) && A.qt.soft(T.qs[i], pick)) return; /* câu tự chấm (Viết): không có đúng sai để ghi */
     const s = ST(), q = T.qs[i], P = A.qPts(q, pick), fr = ok ? 1 : P.n ? P.r / P.n : 0, t = A.qtype(T, q), k = T.id + ':' + i;
     /* Thống kê theo dạng câu chỉ tính đề VSTEP bậc 3-5 (các dạng câu ở Luyện dạng) */
     if (A.isV35(T)) { const r = s.qstat[t] = s.qstat[t] || { r: 0, n: 0 }; r.n++; r.r += fr; const L = s.qlog[t] = s.qlog[t] || []; L.push(ok ? 1 : Math.round(fr * 100) / 100); if (L.length > 40) L.splice(0, L.length - 40); } /* qlog: 40 câu gần nhất mỗi dạng, để tính theo lần làm gần đây */

@@ -32,7 +32,7 @@ function Thanh({ H }: { H: MayTongHop }) {
           </button>
         )}
         <div>
-          <div className="eyebrow">{`${A.mixMeta.name} · ${A.examOf(P)}`}</div>
+          <div className="eyebrow">{[P.kn ? t('ltMini') : A.mixMeta.name, A.examOf(P), A.deGoc(P) ? t('ltTrich', { de: A.deGoc(P)!.title }) : ''].filter(Boolean).join(' · ')}</div>
           <b>{P.title}</b>
         </div>
       </div>
@@ -58,7 +58,7 @@ function Thanh({ H }: { H: MayTongHop }) {
       )}
       <Html
         h={A.reportBtn(
-          { where: P.title + (at < 0 ? '' : ' · ' + H.nhan(at)), key: 'PRACTICE', path: [A.PRACTICE.indexOf(P)].concat(at < 0 ? [] : (['blocks', at] as never[])) },
+          { where: P.title + (at < 0 ? '' : ' · ' + H.nhan(at)), ...A.duongDe(at < 0 ? P : A.mixPart(P, at)) },
           'bar',
         )}
       />
@@ -79,7 +79,7 @@ function DanhSachPhan({ H }: { H: MayTongHop }) {
     /* Phần đúng thấp nhất (dưới 70%): gợi ý xem lại */
     yeu = B.reduce((w, b, i) => (tl(i) < 0.7 && (w < 0 || tl(i) < tl(w)) ? i : w), -1),
     mua = !A.examOn(EX) /* khách, chưa có khóa còn hạn: xong đề thử thì có lối xem khóa */,
-    tuCham = B.some((b) => !b.qs) /* có phần Viết, Nói tự so bài mẫu (TOEIC Nghe Đọc thì không) */,
+    tuCham = B.some((b) => !b.qs || b.skill === 'writing') /* có phần Viết, Nói tự so bài mẫu (TOEIC Nghe Đọc thì không) */,
     bo = B.filter((b, i) => H.xong(i) && H.boQua(i)).length,
     cu = het ? null : A.store.get().tests.find((x) => x.id === P.id && x.score10 != null); /* đang làm lại: nhắc kết quả đã ghi */
   return (
@@ -158,7 +158,7 @@ function DanhSachPhan({ H }: { H: MayTongHop }) {
           {het ? null : (
             <p className="muted mx-note">
               <Icon ve="info" s={15} />
-              <span>{t('mixNote') + (tuCham ? ' ' + t('mixNoteOwn') : '')}</span>
+              <span>{t('mixNote') + (tuCham ? ' ' + t(B.every((b) => b.skill === 'writing') ? 'mixNoteViet' : B.every((b) => b.skill === 'speaking') ? 'mixNoteNoi' : 'mixNoteOwn') : '')}</span>
             </p>
           )}
           <div className="row mx-acts">

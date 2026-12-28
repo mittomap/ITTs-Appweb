@@ -66,9 +66,9 @@
   /* Đọc các đoạn có mã nội dung trong link mới */
   A.routeIds = {
     session: (n, cid) => { const s = ((A.sessionsOf && cid ? A.sessionsOf(cid) : A.VSTEP_SESSIONS) || []).find((x) => String(x.no) === n); return s ? s.id : null; },
-    exam: (skSlug, slug) => { const sk = SKR[skSlug]; if (!sk) return null; const id = idOf(slug, sk); return (A.PRACTICE || []).some((x) => x.id === id) ? id : A.decURI(slug); },
+    exam: (skSlug, slug) => { const sk = SKR[skSlug]; if (!sk) return null; const id = idOf(slug, sk); const L = A.PRACTICE || []; if (L.some((x) => x.id === id)) return id; /* link cũ .../doc/de-4 (đề mẫu đã thay ngày 28/12/2026): mở đề VSTEP thứ 4 của kỹ năng đó */ const c = /^de-(\d+)$/.exec(slug), T = c && L.filter((x) => x.skill === sk && A.examOf(x) === 'VSTEP')[c[1] - 1]; return T ? T.id : A.decURI(slug); },
     drill: (slug) => QTR[slug] || slug,
-    mock: (slug) => { const id = idOf(slug, 'mock'); return (A.MOCKS || []).some((x) => x.id === id) ? id : A.decURI(slug); },
+    mock: (slug) => { const id = idOf(slug, 'mock'); const co = (x) => (A.MOCKS || []).some((m) => m.id === x), moi = 'mock-olms-v' + String(slug).slice(3).padStart(2, '0'); return co(id) ? id : /^de-\d+$/.test(slug) && co(moi) ? moi /* link cũ thi-thu/de-1 */ : A.decURI(slug); },
     write: (slug) => (slug === WR.dict ? 'dict' : 'copy')
   };
 

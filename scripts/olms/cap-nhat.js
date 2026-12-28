@@ -120,7 +120,7 @@ function merge({ gen, repo, moc, fixed, err, nguon: nguon0 }) {
   });
   /* Đề luyện: mỗi đề một mã */
   const cur = repo.P, by = {}; cur.forEach((t) => { by[t.id] = t; });
-  out.P = cur.slice(); const deMoi = thieuDe ? [] : gen.P;
+  out.P = cur.slice(); const deMoi = thieuDe || gen.deRieng ? [] : gen.P; /* deRieng: từ 28/12/2026 đề lấy từ kho đề thi (de.js), gen.P chỉ để biết tài khoản có thấy kho đề, vì bài về nhà lấy từ đó */
   deMoi.forEach((t) => {
     const id = 'de:' + t.id, m = moc.bai[id], h = H(t), i = out.P.findIndex((x) => x.id === t.id);
     if (m && m.raw === h) return;

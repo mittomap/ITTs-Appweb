@@ -41,7 +41,7 @@
     S('soan', 'st-publish', 'Xuất bản', 'Xong thì bấm đây để sang trang Xuất bản, tải file và gửi cho người phụ trách kỹ thuật. File được đưa lên app thì học viên mới thấy.', 'win'),
 
     /* Trình soạn: Luyện tập */
-    S('soan-lt', 'st-tree', 'Chọn khóa và kỹ năng', 'Đề luyện được xếp theo khóa, rồi theo kỹ năng Nghe, Đọc, Viết, Nói. Mục Tổng hợp là các đề có nhiều dạng bài. Bạn bấm vào một đề để sửa.', 'hi'),
+    S('soan-lt', 'st-tree', 'Chọn khóa và kỹ năng', 'Đề luyện được xếp theo khóa, rồi theo kỹ năng Nghe, Đọc, Viết, Nói. Đề VSTEP, APTIS app tự trích từ đề Thi thử, muốn sửa câu thì sửa ở Thi thử.', 'hi'),
     S('soan-lt', 'st-meta', 'Thông tin đề', 'Bạn sửa tên đề, trình độ, thời gian làm bài và khóa của đề ở đây. Khi đổi Thuộc khóa, đề sẽ chuyển sang khóa khác. Bạn không nên đổi mã đề vì app dùng mã để lưu kết quả.'),
     S('soan-lt', 'st-strip', 'Các câu của đề', 'Bấm số để sửa câu, kéo để đổi thứ tự, ô + để thêm câu.'),
     S('soan-lt', 'st-import', 'Nhập nhiều câu', 'Bạn dán cả bộ câu hỏi từ Word hoặc Excel, app sẽ tự tách câu, phương án và đáp án.', 'think'),
@@ -176,7 +176,7 @@
       'Trong trình soạn chọn khóa, rồi bài còn trống.', 'Bấm Thêm phần, hoặc Tạo khung 5 phần (Vocabulary, Noticing, Grammar, Practice, phần kỳ thi). Khóa TOEIC thì bấm Tạo khung Video + Bài luyện.', 'Đổi tên phần, số phút cho đúng handout.', 'Thêm câu cho từng phần bằng ô + hoặc Nhập nhiều câu.'], '#/soan/khoa-hoc', 'soan'),
     G('Soạn nội dung', 'Soạn đề luyện tập', 'Khi thêm đề luyện Nghe, Đọc, Viết, Nói cho một khóa.', [
       'Mở Nội dung học › Luyện tập.', 'Chọn khóa và kỹ năng ở cây bên trái, mở đề hoặc thêm đề.', 'Điền Thông tin đề: tên, trình độ, thời gian, Thuộc khóa.', 'Thêm câu bằng ô + hoặc Nhập nhiều câu; đề nghe cần lời đọc hoặc link file mp3.', 'Xem trước để thử bấm giờ và chấm điểm.'], '#/soan/luyen-tap', 'soan-lt'),
-    G('Soạn nội dung', 'Soạn đề luyện Tổng hợp', 'Khi muốn một đề luyện trộn nhiều dạng bài. Đây là đề luyện: không bấm giờ, xem đáp án ngay, khác đề thi thử.', [
+    G('Soạn nội dung', 'Soạn đề luyện Tổng hợp', 'Khi muốn thêm một đề luyện trộn nhiều dạng bài. Đề VSTEP, APTIS đã được app trích sẵn từ đề Thi thử.', [
       'Mở Nội dung học › Luyện tập, chọn khóa rồi mục Tổng hợp ở cây bên trái, bấm Thêm đề (có sẵn 4 phần Nghe, Đọc, Viết, Nói).', 'Ở dải Các phần của đề: ô + để thêm phần và chọn kỹ năng, kéo để đổi thứ tự, Xóa để bỏ phần.', 'Mỗi phần điền Dạng bài và Gợi ý cách làm, rồi soạn câu như đề một kỹ năng (dán nhiều câu cũng được).', 'Đừng lấy lại câu của đề thi thử, để lúc thi thử học viên gặp câu mới.', 'Xem trước để thử từng phần. Xóa hết đề Tổng hợp thì app hiện lại bộ đề mẫu, nên giữ ít nhất một đề.'], '#/soan/luyen-tap/mixed', 'soan-lt'),
     G('Soạn nội dung', 'Soạn đề thi thử', 'Khi thêm đề thi thử đủ kỹ năng.', [
       'Mở Nội dung học › Thi thử, bấm Thêm đề và chọn dạng (VSTEP, A2, APTIS), hoặc nhân bản một đề có sẵn.', 'Đi lần lượt từng kỹ năng, phần, bài, câu.', 'Bài đọc, bài nghe soạn một lần, các câu con dùng chung.', 'Không còn lỗi mới xuất bản được.'], '#/soan/thi-thu', 'soan-tt'),
@@ -327,7 +327,7 @@
     main: { name: 'Tổng quan (tour chính)', re: /^#\/?(tong-quan)?$/, go: () => '#/tong-quan' },
     guide: { name: 'Hướng dẫn sử dụng (sổ tay công việc)', re: R('huong-dan'), go: () => '#/huong-dan' },
     soan: { name: 'Trình soạn: Khóa học & bài học', re: /^#\/soan(\/khoa-hoc.*)?$/, go: () => '#/soan/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/0/0' },
-    'soan-lt': { name: 'Trình soạn: Luyện tập', re: /^#\/soan\/luyen-tap/, go: () => '#/soan/luyen-tap/reading/0' },
+    'soan-lt': { name: 'Trình soạn: Luyện tập', re: /^#\/soan\/luyen-tap/, go: () => { const i = Math.max(0, (A.PRACTICE || []).filter((x) => !x._ol).findIndex((x) => x.blocks)); return '#/soan/luyen-tap/mixed/' + i + '/0'; } },
     'soan-tt': { name: 'Trình soạn: Thi thử', re: /^#\/soan\/thi-thu/, go: () => '#/soan/thi-thu/0' },
     demo: { name: 'Tài khoản mẫu', re: R('tai-khoan-mau'), go: () => '#/tai-khoan-mau' },
     rules: { name: 'Quy tắc học', re: R('quy-tac-hoc'), go: () => '#/quy-tac-hoc' },

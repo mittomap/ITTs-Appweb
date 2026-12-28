@@ -148,15 +148,20 @@
   };
   const exOf = (t) => { if (A.examOf) return A.examOf(t); const c = A.courseOfT && A.findCourse(A.courseOfT(t)); return t.exam || (c && c.exam) || 'VSTEP'; }; /* cùng thứ tự với A.examOf (tab kỳ thi) */
   A.testExam = (kind, id) => { const T0 = ((kind === 'm' ? A.MOCKS : A.PRACTICE) || []).find((t) => t && t.id === id); return T0 ? exOf(T0) : ''; };
+  const nho = {};
   A.guestCan = (kind, id) => {
     const L = (kind === 'm' ? A.MOCKS : A.PRACTICE) || [], n = Math.max(0, A.rule(kind === 'm' ? 'guestMocks' : 'guestPractice'));
-    const T0 = L.find((t) => t && t.id === id); if (!T0) return true;
-    if (A.examOn(exOf(T0))) return true;
+    /* hơn 1.000 đề, mỗi thẻ hỏi một lần: nhớ bảng tra mã đề và bộ đề thử của từng kỳ thi tới khi danh sách đổi */
+    let N = nho[kind]; if (!N || N.L !== L || N.len !== L.length || N.n !== n || N.g !== A.rule('deGiu')) { N = nho[kind] = { L, len: L.length, n, g: A.rule('deGiu'), id: new Map(L.filter(Boolean).map((t) => [t.id, t])), pick: {} }; }
+    const T0 = N.id.get(id); if (!T0) return true;
+    const ex = exOf(T0); if (A.deTam(ex)) return false; /* kỳ thi đang tạm khóa đề */
+    if (A.examOn(ex)) return true;
     /* Thi thử: n đề đầu của kỳ thi. Luyện tập: n đề đầu của kỳ thi, mỗi đề một kỹ năng khác nhau (thấy được nhiều dạng mà chỉ mở 1-2 chỗ) */
-    const same = L.filter((t) => t && exOf(t) === exOf(T0)), pick = [];
     if (kind === 'p' && T0.free === '1') return true; /* đề mở cho mọi người (soạn đề › Ai được làm), vd 1 đề Tổng hợp mỗi kỳ thi */
+    if (N.pick[ex]) return N.pick[ex].has(id);
+    let same = L.filter((t) => t && exOf(t) === ex); const pick = []; if (kind === 'm') same = same.filter(A.deGiu).concat(same.filter((t) => !A.deGiu(t))); /* đề để dành cho Thi thử đứng trước */
     for (const t of same) { if (pick.length >= n) break; if (kind === 'p' && (t.free === '1' || t.skill === 'mixed')) continue; if (kind === 'm' || !pick.some((x) => x.skill === t.skill)) pick.push(t); }
-    return pick.some((t) => t.id === id);
+    return (N.pick[ex] = new Set(pick.map((t) => t.id))).has(id);
   };
   A.testCan = A.guestCan;
   /* Số đề khách, người chưa mua làm được của một kỳ thi: { p: luyện tập (kể cả đề Tổng hợp mở sẵn), mix: trong đó đề Tổng hợp, m: thi thử }. Câu mời học thử dùng hàm này, không tự đọc A.rule('guestPractice') */

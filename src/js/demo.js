@@ -287,14 +287,14 @@
     let mt = must ? [] : DA.mt.slice(), md = must ? [] : DA.mods.filter((x) => MD.includes(x)), pick = must ? [] : cur.length ? EX.filter((x) => nhom(x).some((y) => cur.includes(y))) : [MOI];
     const mau = (x) => { const c = String(((A.EXAMS || {})[x] || {}).color || ''); return /^#[0-9a-f]{3,8}$/i.test(c) ? c : 'var(--ink2)'; };
     const card = (x) => `<button type="button" class="card pad er-opt do-opt" data-doex="${x}" style="--ex:${mau(x)}" aria-pressed="${pick.includes(x)}"><span class="do-ck" aria-hidden="true">${A.icon.check(16)}</span><b>${x === MOI ? esc(tx('demoOwnMoiT')) : esc(A.packName(x))}</b><span class="muted">${esc(x === MOI ? tx('demoOwnMoi') : nhom(x).map((y) => (nhom(x).length > 1 ? y + ': ' : '') + tx('demoOwn' + y).replace(/^./, (c) => (nhom(x).length > 1 ? c.toLowerCase() : c))).join('. '))}</span></button>`;
-    /* Cột Mua thêm: không bắt buộc, chọn được nhiều. Module chỉ bán kèm khóa: chọn "chưa mua khóa" thì khóa lại, giữ dấu chọn để đổi ý */
+    /* Cột Mua thêm: không bắt buộc, chọn được nhiều. Mentor, module chỉ bán khi có khóa (28/12/2026): chọn "chưa mua khóa" thì khóa lại, giữ dấu chọn để đổi ý */
     const o1 = (k, id, ten) => `<button type="button" class="card do-kem" data-do${k}="${esc(id)}" aria-pressed="false"><span class="do-ck" aria-hidden="true">${A.icon.check(12)}</span><span>${esc(ten)}</span></button>`;
-    const cot2 = `<section class="do-col" aria-labelledby="do-h2"><h3 id="do-h2">${esc(tx('demoAddT'))}</h3>${MT.length ? `<div class="do-g" role="group" aria-label="${esc(tx('demoAddMt'))}"><b class="do-gt">${esc(tx('demoAddMt'))}</b><div class="do-mt">${MT.map((k) => o1('mt', k, tx('demoAdd_' + k))).join('')}</div></div>` : ''}${MD.length ? `<div class="do-g" role="group" aria-label="${esc(tx('demoAddMd'))}"><div class="do-gh"><b class="do-gt">${esc(tx('demoAddMd'))}</b><button type="button" class="b-link" data-domall></button><span class="muted do-no" hidden>${esc(tx('demoAddNo'))}</span></div><div class="do-md">${MD.map((k) => o1('md', k, A.MODULES[k].name)).join('')}</div></div>` : ''}</section>`;
+    const cot2 = `<section class="do-col" aria-labelledby="do-h2"><h3 id="do-h2">${esc(tx('demoAddT'))}</h3>${MT.length ? `<div class="do-g" role="group" aria-label="${esc(tx('demoAddMt'))}"><div class="do-gh"><b class="do-gt">${esc(tx('demoAddMt'))}</b><span class="muted do-no" hidden>${esc(tx('demoAddNo'))}</span></div><div class="do-mt">${MT.map((k) => o1('mt', k, tx('demoAdd_' + k))).join('')}</div></div>` : ''}${MD.length ? `<div class="do-g" role="group" aria-label="${esc(tx('demoAddMd'))}"><div class="do-gh"><b class="do-gt">${esc(tx('demoAddMd'))}</b><button type="button" class="b-link" data-domall></button><span class="muted do-no" hidden>${esc(tx('demoAddNo'))}</span></div><div class="do-md">${MD.map((k) => o1('md', k, A.MODULES[k].name)).join('')}</div></div>` : ''}</section>`;
     const ve = () => { const D = document.querySelector('.dlg-do'); if (!D) return; const moi = pick.includes(MOI);
-      D.querySelectorAll('[data-domt]').forEach((c) => c.setAttribute('aria-pressed', mt.includes(c.dataset.domt)));
+      D.querySelectorAll('[data-domt]').forEach((c) => { c.disabled = moi; c.setAttribute('aria-pressed', !moi && mt.includes(c.dataset.domt)); });
       D.querySelectorAll('[data-domd]').forEach((c) => { c.disabled = moi; c.setAttribute('aria-pressed', !moi && md.includes(c.dataset.domd)); });
       const a = D.querySelector('[data-domall]'); if (a) { a.hidden = moi; a.textContent = md.length === MD.length ? tx('demoAddNone') : A.uiTx('demoAddAll', { n: MD.length }); }
-      const p = D.querySelector('.do-no'); if (p) p.hidden = !moi; };
+      D.querySelectorAll('.do-no').forEach((p) => { p.hidden = !moi; }); };
     const nut = () => { ve(); const ok = document.querySelector('.dlg-do [data-dlg="1"]'); if (ok) ok.disabled = !pick.length; };
     const doi1 = (L, x) => (L.includes(x) ? L.filter((y) => y !== x) : L.concat(x));
     const tg = (e) => { const c = e.target.closest && e.target.closest('.dlg-do [data-domt],.dlg-do [data-domd],.dlg-do [data-domall]');
@@ -311,7 +311,7 @@
       if (r !== true || !pick.length) return; /* mở từ Hồ sơ rồi đóng: giữ lựa chọn đang có */
       const L = [].concat(...pick.filter((x) => x !== MOI).map(nhom));
       A.demoOwnSet(L.concat(L.length ? (A.demoOwnSaved() || []).filter((x) => !ON.includes(x)) : [])); /* giữ kỳ thi admin đang tắt, bật lại thì có lại */
-      A.demoAddSet({ mt, mods: L.length ? md : [] });
+      A.demoAddSet({ mt: L.length ? mt : [], mods: L.length ? md : [] });
       A.demoWaitEnd();
       /* Khung hỏi "sở hữu khóa nào" thì vào app phải đúng như vậy: đổi lựa chọn, hoặc lần trước đã mua thử thêm khóa, thì dựng lại từ đầu, bỏ cả câu trả lời tư vấn và bài làm dở */
       const S = store.get(), doi = own().join('.') !== cur.join('.') || kem() !== kem0, muaThu = must && ((S.orders || []).some((o) => !o.demo) || (S.ownedCourses || []).length || ((S.account || {}).items || []).some((x) => !x.demo));

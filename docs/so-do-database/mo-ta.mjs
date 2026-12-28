@@ -284,6 +284,8 @@ blocks[].stages | [] | Chỗ của câu Nói` },
 id | chữ | Mã đề
 course | chữ | Khóa đi kèm
 exam | chữ | Kỳ thi. Đề VSTEP để trống, lấy theo khóa đi kèm
+src | chữ | Nguồn đề: olms là lấy từ OLMS
+fixed | số | 1 là không trộn thứ tự câu, phương án
 no | số | Đề số mấy
 title | chữ | Tên đề
 theme | chữ | Chủ đề
@@ -302,12 +304,15 @@ S | [] | Chỗ của câu Nói
 secs | object[] | Các phần thi
 secs[].k | chữ | Kỹ năng
 secs[].mins | số | Số phút
+secs[].thieu | chữ | Part OLMS chưa có dữ liệu nên app ẩn, vd Part 4
 secs[].plays | số | Được nghe mấy lần
 secs[].start | số | Câu đầu của phần mang số mấy, vd Đọc TOEIC bắt đầu từ 101
 secs[].parts | object[] | Các part
 secs[].parts[].type | chữ | Kiểu part: cloze, match, mcq, build, speak, qt...
 secs[].parts[].title | chữ | Tên part
 secs[].parts[].note | chữ | Hướng dẫn
+secs[].parts[].head | chữ | Tiêu đề bài đọc
+secs[].parts[].script | chữ | Lời của đoạn nghe
 secs[].parts[].text | chữ hoặc chữ[] | Bài đọc
 secs[].parts[].qs | [] | Chỗ của câu hỏi
 secs[].parts[].notices | [mã, thông báo][] | Các thông báo để ghép
@@ -417,6 +422,7 @@ mind | chữ[] | Ý gợi ý quanh chủ đề`) },
   { id: 'thi.L', ten: 'Thi thử VSTEP: Nghe', o: 'duong = L/p1, L/p2, L/p3', kieu: '[âm thanh, câu hỏi, phương án[], đáp án, giải thích] hoặc object', mo: 'Part 1 mỗi câu là một danh sách theo thứ tự. Part 2, 3 mỗi dòng là một đoạn nghe có nhiều câu.', cay: chen(`
 title | chữ | Tên đoạn nghe
 audio | chữ | Lời đọc, file nghe
+script | chữ | Lời của đoạn nghe
 qs | [câu hỏi, phương án[], đáp án, giải thích][] | Các câu của đoạn`) },
   { id: 'thi.R', ten: 'Thi thử VSTEP: Đọc', o: 'duong = R/#/qs', kieu: '[câu hỏi, phương án[], đáp án, giải thích, đoạn mấy]', cay: [] },
   { id: 'thi.W', ten: 'Thi thử VSTEP: Viết', o: 'duong = W', kieu: 'object', cay: chen(`
@@ -433,10 +439,13 @@ prep | số | Số giây chuẩn bị
 lim | số | Số giây được nói
 options | chữ[] | Các lựa chọn để nói
 mind | chữ[] | Ý gợi ý
-follow | chữ[] | Câu hỏi thêm của giám khảo`) },
+follow | chữ[] | Câu hỏi thêm của giám khảo
+sample | chữ | Bài mẫu`) },
   { id: 'thi.qs', ten: 'Thi thử APTIS, VSTEP A2: câu trong phần', o: 'duong = secs/#/parts/#/qs', kieu: 'danh sách theo thứ tự', mo: 'cloze: [phương án[], đáp án, giải thích]. match: [câu, mã đáp án, giải thích]. mcq: [câu hỏi, phương án[], đáp án, giải thích, đoạn mấy]. Phần kiểu qt thì là một dạng câu ở trên (lm, seq, mw, pic).', cay: [] },
   { id: 'thi.items', ten: 'Thi thử APTIS, VSTEP A2: câu Nghe, Nói, dựng câu', o: 'duong = secs/#/parts/#/items', kieu: 'object hoặc [từ gợi ý, câu mẫu]', cay: chen(`
 audio | chữ | Lời đọc, file nghe
+script | chữ | Lời của đoạn nghe
+img | chữ | Tranh của câu Nói
 q | chữ | Câu hỏi
 opts | chữ[] | Các phương án
 a | số | Đáp án đúng
@@ -1219,8 +1228,8 @@ export const ND = {
   VSTEP_FORMAT: ['Khóa, kỳ thi', 'Cấu trúc bài thi VSTEP', { skill: 'Kỹ năng', time: 'Thời gian. Số phút đầu tiên cũng là giờ làm bài của đề thi thử', parts: 'Số phần, số câu', what: 'Gồm những gì' }], APTIS_FORMAT: ['Khóa, kỳ thi', 'Cấu trúc bài thi APTIS', { skill: 'Kỹ năng', time: 'Thời gian', parts: 'Số phần, số câu', what: 'Gồm những gì' }], TOEIC_FORMAT: ['Khóa, kỳ thi', 'Cấu trúc bài thi TOEIC', { skill: 'Kỹ năng', time: 'Thời gian', parts: 'Số phần, số câu', what: 'Gồm những gì' }],
   VSTEP_LEVELS: ['Khóa, kỳ thi', 'Quy điểm VSTEP ra bậc', { band: 'Khoảng điểm. Số nhỏ nhất là mốc xếp bậc cho thi thử, luyện tập', level: 'Bậc', note: 'Ghi chú' }],
   QTYPES: ['Khóa, kỳ thi', 'Các dạng câu để thống kê điểm mạnh, yếu', { name: 'Tên dạng', skill: 'Kỹ năng', tip: 'Cách làm' }],
-  RULES: ['Quy tắc học', 'Các quy tắc, bật tắt, thời gian', { seo: 'Tiêu đề, mô tả từng trang khi cho Google hiện app', unlockPct: '% câu đúng để gợi ý học phần sau', typeMin: 'Cần ít nhất mấy câu mới đánh giá một dạng', typeRecent: 'Chỉ tính mấy câu gần nhất của mỗi dạng', planMins: 'Các lựa chọn số phút học mỗi ngày', streakShields: 'Lượt giữ chuỗi tặng sẵn', offline: 'Mất mạng vẫn học tiếp phần đã tải', passageOpen: 'Mở sẵn bài đọc ở Luyện nhanh, Luyện dạng câu, bài Mentor giao, Sổ câu sai', ownExamsOnly: 'Luyện tập, Thi thử chỉ hiện kỳ thi đã mua', demoNames: 'Tên học viên mẫu', selling: 'Đang bán thật', nguonOn: 'Hiện nhãn OLMS / Demo', googleOn: 'Cho Google hiện app', demoAll: 'Tài khoản admin, Dùng thử có đủ mọi khóa', demoAccount: 'Nạp dữ liệu mẫu cho tài khoản demo và admin. Tự tắt khi đang bán thật', trialSes: 'Số bài học thử khi chưa mua hoặc khóa đã hết hạn', termOpenEx: 'Kỳ thi có khóa đang mở dần', demoQ: 'Câu mẫu để gửi người khác xem', spkDraft: 'Cho soạn bài trước khi nói', spkWpm: 'Tốc độ nói, từ mỗi phút', ansSound: 'Tiếng báo đúng, sai', ansVol: 'Âm lượng tiếng báo', partial: 'Chấm từng phần câu nhiều ý', partialKeep: 'Câu nhiều ý: đúng từ bao nhiêu % thì bé không tính là sai liên tiếp', tvPass: '% câu đúng để đạt một video', setPass: 'Bài nhiều câu trên một trang: đúng từ bao nhiêu % thì được trọn điểm', tvOkSecs: 'Video: đúng thì chạy tiếp sau mấy giây', tvBrSecs: 'Video: mấy giây thì sang đoạn giảng riêng', tvNoSecs: 'Video: sai thì chờ mấy giây', tvCueSecs: 'Video: báo trước câu hỏi mấy giây', tvBeat: 'Video: dừng xong nghỉ mấy giây', tvBackSecs: 'Video: trả lời xong lùi mấy giây', tvLoop: 'Video: xem lại một đoạn tối đa mấy lần', guestPractice: 'Khách làm thử mấy đề Luyện tập', guestMocks: 'Khách làm thử mấy đề Thi thử', titleHint: 'Học tới bao nhiêu % thì nhắc danh hiệu', odds: 'Nhà tiên tri: cách tính tỷ lệ đậu', wScore: 'Trọng số điểm', wProgress: 'Trọng số tiến độ', wHabit: 'Trọng số đều đặn', wTime: 'Trọng số thời gian còn lại', minTests: 'Cần ít nhất mấy bài có điểm', recent: 'Tính mấy bài gần nhất', lv1: 'Mốc đổi lời 1', lv2: 'Mốc đổi lời 2', lv3: 'Mốc đổi lời 3' }],
-  DISPLAY: ['Quy tắc học', 'Cỡ chữ, số dòng mỗi trang, thời gian thông báo', { uiZoom: 'Cỡ chữ, khoảng cách trên máy tính, 70 đến 110 %', uiFill: 'Màn hình rộng thì phóng app theo cho đầy', greetPhone: 'Hiện lời chào trên điện thoại', perPage: 'Số dòng mỗi trang ở app', perPageAdmin: 'Số dòng mỗi trang ở admin', toastSecs: 'Thông báo ngắn hiện mấy giây', toastLongSecs: 'Thông báo dài hiện mấy giây', toastNearSecs: 'Thông báo cạnh nút hiện mấy giây' }],
+  RULES: ['Quy tắc học', 'Các quy tắc, bật tắt, thời gian', { deGiu: 'Đề Thi thử số mấy để dành riêng, không đưa câu sang Luyện tập', deMini: 'Đề Thi thử số mấy tách thành đề mini', deTam: 'Kỳ thi tạm khóa đề', seo: 'Tiêu đề, mô tả từng trang khi cho Google hiện app', unlockPct: '% câu đúng để gợi ý học phần sau', typeMin: 'Cần ít nhất mấy câu mới đánh giá một dạng', typeRecent: 'Chỉ tính mấy câu gần nhất của mỗi dạng', planMins: 'Các lựa chọn số phút học mỗi ngày', streakShields: 'Lượt giữ chuỗi tặng sẵn', offline: 'Mất mạng vẫn học tiếp phần đã tải', passageOpen: 'Mở sẵn bài đọc ở Luyện nhanh, Luyện dạng câu, bài Mentor giao, Sổ câu sai', ownExamsOnly: 'Luyện tập, Thi thử chỉ hiện kỳ thi đã mua', demoNames: 'Tên học viên mẫu', selling: 'Đang bán thật', nguonOn: 'Hiện nhãn OLMS / Demo', googleOn: 'Cho Google hiện app', demoAll: 'Tài khoản admin, Dùng thử có đủ mọi khóa', demoAccount: 'Nạp dữ liệu mẫu cho tài khoản demo và admin. Tự tắt khi đang bán thật', trialSes: 'Số bài học thử khi chưa mua hoặc khóa đã hết hạn', termOpenEx: 'Kỳ thi có khóa đang mở dần', demoQ: 'Câu mẫu để gửi người khác xem', spkDraft: 'Cho soạn bài trước khi nói', spkWpm: 'Tốc độ nói, từ mỗi phút', ansSound: 'Tiếng báo đúng, sai', ansVol: 'Âm lượng tiếng báo', partial: 'Chấm từng phần câu nhiều ý', partialKeep: 'Câu nhiều ý: đúng từ bao nhiêu % thì bé không tính là sai liên tiếp', tvPass: '% câu đúng để đạt một video', setPass: 'Bài nhiều câu trên một trang: đúng từ bao nhiêu % thì được trọn điểm', tvOkSecs: 'Video: đúng thì chạy tiếp sau mấy giây', tvBrSecs: 'Video: mấy giây thì sang đoạn giảng riêng', tvNoSecs: 'Video: sai thì chờ mấy giây', tvCueSecs: 'Video: báo trước câu hỏi mấy giây', tvBeat: 'Video: dừng xong nghỉ mấy giây', tvBackSecs: 'Video: trả lời xong lùi mấy giây', tvLoop: 'Video: xem lại một đoạn tối đa mấy lần', guestPractice: 'Khách làm thử mấy đề Luyện tập', guestMocks: 'Khách làm thử mấy đề Thi thử', titleHint: 'Học tới bao nhiêu % thì nhắc danh hiệu', odds: 'Nhà tiên tri: cách tính tỷ lệ đậu', wScore: 'Trọng số điểm', wProgress: 'Trọng số tiến độ', wHabit: 'Trọng số đều đặn', wTime: 'Trọng số thời gian còn lại', minTests: 'Cần ít nhất mấy bài có điểm', recent: 'Tính mấy bài gần nhất', lv1: 'Mốc đổi lời 1', lv2: 'Mốc đổi lời 2', lv3: 'Mốc đổi lời 3' }],
+  DISPLAY: ['Quy tắc học', 'Cỡ chữ, số dòng mỗi trang, thời gian thông báo', { uiZoom: 'Cỡ chữ, khoảng cách trên máy tính, 70 đến 110 %', uiFill: 'Màn hình rộng thì phóng app, trang quản trị theo cho đầy', greetPhone: 'Hiện lời chào trên điện thoại', perPage: 'Số dòng mỗi trang ở app', perPageAdmin: 'Số dòng mỗi trang ở admin', toastSecs: 'Thông báo ngắn hiện mấy giây', toastLongSecs: 'Thông báo dài hiện mấy giây', toastNearSecs: 'Thông báo cạnh nút hiện mấy giây' }],
   LESSON_RANKS: ['Quy tắc học', 'Danh hiệu cuối mỗi phần', { min: 'Từ bao nhiêu % đúng', title: 'Tên danh hiệu', desc: 'Lời kèm' }], COURSE_TITLES: ['Quy tắc học', 'Danh hiệu sưu tầm', { id: 'Mã', title: 'Tên danh hiệu', desc: 'Lời kèm', pic: 'Hình', color: 'Màu', rule: 'Loại điều kiện', n: 'Mốc cần đạt', course: 'Tính ở khóa nào', exam: 'Tính ở kỳ thi nào', how: 'Lời giải thích cách đạt', on: 'Đang dùng' }],
   APP_PLANS: ['Giá, ưu đãi', 'Gói theo khóa, cách bán cũ', { id: 'Mã gói', name: 'Tên gói', sub: 'Dòng phụ', price: 'Giá, đồng', priceBy: 'Giá riêng theo kỳ thi', months: 'Số tháng', bundle: 'Là gói trọn bộ', giftMentor: 'Tặng mấy ngày Mentor', giftModule: 'Tặng mấy module', best: 'Gắn nhãn nên chọn', mentorMonths: 'Tặng mấy tháng Mentor' }],
   PROMOS: ['Giá, ưu đãi', 'Mã giảm giá', { code: 'Mã', name: 'Tên', pct: 'Giảm %', amount: 'Giảm số tiền', camp: 'Dùng chung được với chiến dịch', until: 'Hạn dùng', active: 'Đang dùng', note: 'Ghi chú' }],
