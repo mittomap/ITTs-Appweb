@@ -191,7 +191,7 @@ Lệnh `npm run bai -- ...` (cần `URL_DATABASE`):
 
 Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `scripts/olms/chay.sh`; OLMS có bài mới thì ghi thẳng vào database bằng `nap --sau-lay`.
 
-**Phiên bản 18 (28/12/2026):** `orders.terms_agreed_at`, lúc khách đánh dấu đồng ý điều khoản khi gửi đơn, theo giờ máy chủ (Sheet: trường `dongY` của `order.gs`).
+**Database phiên bản 18 (28/12/2026):** `orders.terms_agreed_at`, lúc khách đánh dấu đồng ý điều khoản khi gửi đơn, theo giờ máy chủ (Sheet: trường `dongY` của `order.gs`).
 
 ## Đề từng kỳ thi (phiên bản 17, 28/12/2026)
 
