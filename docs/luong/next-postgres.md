@@ -194,7 +194,7 @@ Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `sc
 - Cần biết trước sau thì dùng cột số tự tăng (`content_versions.version_number`, `content_changes.change_number`), không xếp theo `id`. Cột `last_changed_version` là số bản xuất bản, không phải khóa ngoại.
 - Xuất bản lại một bài, một đề thì `id` của bài, đề giữ nguyên; `id` của câu thì đổi.
 - Chưa có cột `id`: `lesson_parts`, `content_packs` (khóa ghép), `content_drafts`, `content_sources` (tên là khóa), `orphan_lessons` (không khóa). Chờ anh quyết.
-- **Lần triển khai đầu tiên lên phiên bản 8 tới 13:** bản app cũ không đọc được bảng mới, nên máy chủ báo lỗi từ lúc nâng cấp tới lúc bản mới lên (không ghi sai dữ liệu). `vercel-build` dựng app xong mới nâng cấp để khoảng này ngắn. Trước đó tạo một nhánh Neon làm bản lưu, chọn lúc không ai xuất bản nội dung. Lệnh sau bước nâng cấp mà hỏng thì sửa rồi triển khai lại ngay, không lùi được.
+- **Lần triển khai đầu tiên lên phiên bản 8 tới 14:** bản app cũ không đọc được bảng mới, nên máy chủ báo lỗi từ lúc nâng cấp tới lúc bản mới lên (không ghi sai dữ liệu). `vercel-build` dựng app xong mới nâng cấp để khoảng này ngắn. Trước đó tạo một nhánh Neon làm bản lưu, chọn lúc không ai xuất bản nội dung. Lệnh sau bước nâng cấp mà hỏng thì sửa rồi triển khai lại ngay, không lùi được.
 
 ## Tên bảng, tên cột (phiên bản 9, 28/12/2026)
 
@@ -213,13 +213,21 @@ Anh yêu cầu bỏ ba bảng này, phần còn dùng chuyển sang chỗ khác.
 |---|---|
 | `settings`: danh sách Mentor, thống kê | `mentors`, mỗi Mentor một dòng |
 | `settings`: phòng Zoom, ca đang mở | `mentor_rooms`, mỗi phòng một dòng |
-| `settings`: giờ trực, mã dùng thử, tình hình trong ngày | `mentor_desk`, đúng một dòng |
+| `settings`: giờ trực, mã dùng thử, tình hình trong ngày | dòng `code = '*'` của `mentor_rooms` (phiên bản 10 tới 13 là bảng `mentor_desk`) |
 | `cache`: đếm sai mật khẩu, gửi dồn | `rate_limits`, tới phiên bản 11 thì bỏ (mục dưới) |
-| `cache`: tên phòng, vé gọi Zoom | `mentor_desk.zoom_cache` |
+| `cache`: tên phòng, vé gọi Zoom | `mentor_rooms.zoom_cache`, dòng `*` |
 | `schema_migrations` | sổ của `node-pg-migrate`, ngoài các bảng của app |
 
 - `lib/may-chu/kho-mentor.ts` đổi qua lại giữa tên cũ (`MENTOR_CFG`, `ROOM_p1`...) mà `mentor.ts` dùng và cột trong bảng. Thêm một cài đặt mới thì sửa cả chiều đọc và chiều ghi ở file này, không thì máy chủ báo lỗi.
 - Xóa Mentor ở admin: dòng vẫn còn với `in_team` là false để giữ thống kê, mã đăng nhập bị xóa.
+
+## Gộp bảng Mentor (phiên bản 14, 28/12/2026)
+
+Anh yêu cầu gộp `mentor_desk` vào `mentor_rooms`, `mentor_credits` vào `mentor_sessions`.
+
+- **`mentor_rooms`:** mỗi phòng một dòng, thêm đúng một dòng `code = '*'` giữ cài đặt chung. Đọc danh sách phòng thì lọc `code <> '*'`. Database từ chối dòng phòng mang cài đặt chung và ngược lại.
+- **`mentor_sessions`:** lần cộng bù là một dòng `status = 'credit'`, `credited_session_id` trỏ tới lượt được bù (trống là cộng tay). Một lượt bù nhiều lần được.
+- **Mọi câu đọc lượt gặp phải loại `status = 'credit'`** hoặc nêu rõ trạng thái cần lấy, không thì hàng chờ và số lượt bị sai. Ghi lần cộng qua `CONG_BU` ở `kho-mentor.ts`. `kiem-api` có ca cộng bù để bắt lỗi này.
 
 ## Bỏ `rate_limits`, `homework_images` (phiên bản 11, 28/12/2026)
 
@@ -228,7 +236,7 @@ Anh yêu cầu bỏ hai bảng này. Việc chặn vẫn giữ, chỉ đổi ch�
 | Chặn gì | Mức | Đếm ở đâu |
 |---|---|---|
 | Dò mật khẩu học viên | 10 lần sai một giờ từ một mạng, 60 lần từ mọi nơi | `accounts.failed_logins` |
-| Dò mật khẩu quản trị, mã Mentor | 20 mật khẩu khác nhau trong 10 phút từ một mạng | `mentor_desk.failed_logins`, giữ 500 mạng, ưu tiên mạng đang bị chặn |
+| Dò mật khẩu quản trị, mã Mentor | 20 mật khẩu khác nhau trong 10 phút từ một mạng | `mentor_rooms.failed_logins` dòng `*`, giữ 500 mạng, ưu tiên mạng đang bị chặn |
 | Tạo tài khoản hàng loạt | 600 tài khoản một giờ, cả hệ thống | đếm dòng mới ở `accounts` |
 | Gửi bài nộp dồn | 60 lượt trong 6 giờ mỗi học viên; người mới bị chặn khi cả hệ thống có 400 bài một giờ | đếm ở `homework`, theo `data.luot` (giờ của từng lần nộp) |
 | Gửi hồ sơ thi dồn | 20 lượt trong 6 giờ mỗi học viên, 200 lượt một giờ cả hệ thống | đếm lịch sử trong `exam_registrations.data.hist` |
