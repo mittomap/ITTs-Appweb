@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 8a47a9ef3979e820 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 81a1f7cf8e587299 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3657,7 +3657,7 @@
     }, [ky]);
     return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
       ds.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "pr-khod", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("nav", { ref: hang, className: "sh-seg pr-kho", "data-tour-at": "kho", "aria-label": import_app18.A.uiTx(L.nhom), children: ds.map((e) => /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("a", { "data-ex": e, href: L.ve(e), "aria-current": ky === e ? "page" : void 0, onClick: () => vuaBam = ky !== e, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { children: import_app18.A.uiTx(L.ten, { kythi: e }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { children: import_app18.A.uiTx(L.ten, { kythi: e }).split(e).flatMap((x, i) => i ? [e, x ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "kho-chu", children: x }, i) : ""] : [x ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "kho-chu", children: x }, i) : ""]) }),
         " ",
         /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("i", { children: L.de().filter((x) => import_app18.A.examOf(x) === e).length })
       ] }, e)) }) }) : null,
@@ -4987,7 +4987,7 @@
         }) }),
         het ? null : /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("p", { className: "muted mx-note", children: [
           /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_chung25.Icon, { ve: "info", s: 15 }),
-          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { children: t4("mixNote") + (tuCham2 ? " " + t4("mixNoteOwn") : "") })
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { children: t4("mixNote") + (tuCham2 ? " " + t4(B.every((b) => b.skill === "writing") ? "mixNoteViet" : B.every((b) => b.skill === "speaking") ? "mixNoteNoi" : "mixNoteOwn") : "") })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "row mx-acts", children: het ? /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, { children: [
           import_app26.A.wbook && !(import_app26.A.auth && import_app26.A.auth.guest) ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_html18.Html, { h: import_app26.A.wbook.link("p", P.id) }) : null,

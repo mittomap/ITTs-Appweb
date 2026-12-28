@@ -8,7 +8,7 @@
 import { createHmac, randomUUID } from 'node:crypto';
 import { db, giaoDich, type Db } from '../db';
 import { bam, chuNhan, laQuanTri, ngayVN, SAI_KHOA, type P, type TraLoi } from './chung';
-import { chuCa, docKho, ghiDem, ghiKho } from './kho-mentor';
+import { chuCa, CONG_BU, docKho, ghiDem, ghiKho } from './kho-mentor';
 
 export const MQ_ADM_ACT = /^mentor_(admin|cfg|pause|next|callto|remove|finish|answer|credit|host|live|roomset|turnnote|me|issue|team|teamset|issuedone|kick)$/;
 var MQ_MIN = 60000;
@@ -42,10 +42,10 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
     const st = JSON.parse(K0.get('mentor_state') || '{}'), day = st.day || mqDay(Date.now()), v = owner ? [owner] : [], W = owner ? 'learner_key = $1 and ' : '';
     const S = {
       day, live: st.live || {}, late: st.late || [], off: st.off || {},
-      list: lay(await c.query('select data from mentor_sessions where session_date = $1 order by created_at, code', [day])),
+      list: lay(await c.query("select data from mentor_sessions where session_date = $1 and status <> 'credit' order by created_at, code", [day])),
       hist: lay(await c.query(`select data from (select data, created_at from mentor_sessions where ${W} session_date <> $${v.length + 1} and (status in ('done', 'skip') or (status = 'left' and data->>'endWhy' = 'closed')) order by created_at desc limit 150) x order by created_at`, [...v, day])),
       asks: lay(await c.query(`select data from mentor_questions where ${W} (status = 'new' or created_at >= coalesce((select created_at from mentor_questions where ${W} true order by created_at desc offset 149 limit 1), '-infinity')) order by created_at`, v)),
-      cred: lay(await c.query(`select data from (select data, created_at from mentor_credits where ${W} true order by created_at desc limit 300) x order by created_at`, v))
+      cred: lay(await c.query(`select data from (select data, created_at from mentor_sessions where ${W} status = 'credit' order by created_at desc limit 300) x order by created_at`, v))
     };
     for (const L of [S.list, S.hist, S.asks, S.cred]) for (const x of L) TRUOC.set(x.id, chuoi(x));
     return S;
@@ -54,9 +54,9 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
   async function mqSave(S) {
     for (const [bang, L] of [['entries', [...S.list, ...S.hist]], ['asks', S.asks], ['credits', S.cred || []]]) for (const x of L) {
       const s = chuoi(x); if (TRUOC.get(x.id) === s) continue; TRUOC.set(x.id, s);
-      if (bang === 'entries') await c.query('insert into mentor_sessions (code, session_date, learner_key, status, room_code, data, created_at) values ($1,$2,$3,$4,$5,$6,to_timestamp($7::float8 / 1000)) on conflict (code) do update set session_date = excluded.session_date, status = excluded.status, room_code = excluded.room_code, data = excluded.data, created_at = excluded.created_at', [x.id, x.day || S.day, x.owner, x.status, x.room || '', s, x.at]);
+      if (bang === 'entries') await c.query("insert into mentor_sessions (code, session_date, learner_key, status, room_code, data, created_at) values ($1,$2,$3,$4,$5,$6,to_timestamp($7::float8 / 1000)) on conflict (code) do update set session_date = excluded.session_date, status = excluded.status, room_code = excluded.room_code, data = excluded.data, created_at = excluded.created_at where mentor_sessions.status <> 'credit'", [x.id, x.day || S.day, x.owner, x.status, x.room || '', s, x.at]);
       else if (bang === 'asks') await c.query('insert into mentor_questions (code, learner_key, status, data, created_at) values ($1,$2,$3,$4,to_timestamp($5::float8 / 1000)) on conflict (code) do update set status = excluded.status, data = excluded.data', [x.id, x.owner, x.status, s, x.at]);
-      else await c.query('insert into mentor_credits (code, learner_key, mentor_session_id, data, created_at) values ($1,$2,(select id from mentor_sessions where code = $3),$4,to_timestamp($5::float8 / 1000)) on conflict (code) do update set data = excluded.data', [x.id, x.owner, x.entry || '', s, x.at]);
+      else await c.query(CONG_BU, [x.id, x.owner, x.entry || '', s, x.at]);
     }
     const st = chuCa(S); if (st !== K0.get('mentor_state')) K.dat('mentor_state', st);
     await luu();

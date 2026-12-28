@@ -12,6 +12,9 @@ const TRANG = Object.keys(JSON.parse(fs.readFileSync(__dirname + '/../src/dia-ch
   .concat('#/khoa-hoc/vstep-b1', '#/khoa-hoc/aptis-b1', '#/khoa-hoc/toeic-450', '#/khoa-hoc/vstep-b1/buoi-1', '#/khoa-hoc/vstep-b1/buoi-1/phan-1', '#/ket-qua', '#/don-hang');
 /* Chỗ đã xem tận mắt và để nguyên: ghi lý do */
 const BO_QUA = [];
+/* Khung trượt ngang còn nội dung bị khuất mà mép không mờ dần (cuon.js, A.NGANG; anh 28/12/2026) */
+const NGANG = () => [...document.querySelectorAll('body *')].filter((e) => e.scrollWidth - e.clientWidth > 12 && e.clientWidth && /auto|scroll/.test(getComputedStyle(e).overflowX) && e.getBoundingClientRect().height && !e.dataset.ng)
+  .map((e) => ({ loai: 'trượt ngang thiếu mép mờ', ten: e.tagName.toLowerCase() + '.' + [...e.classList].join('.'), chu: `${e.scrollWidth} trong ${e.clientWidth}px`, cho: '' }));
 const TH = new Map(); let man = 0, hong = 0;
 /* Mã đọc chữ từ trang rồi so với một câu có dấu cách: phải qua A.ngat.bo, vì chu-thuong.js che lỗi này ở các bài kiểm khác */
 { const S = __dirname + '/../src/'; ['js', 'js/views', 'admin'].forEach((d) => fs.readdirSync(S + d).filter((f) => /\.js$/.test(f)).forEach((f) => fs.readFileSync(S + d + '/' + f, 'utf8').split('\n').forEach((l, i) => {
@@ -22,7 +25,7 @@ const TH = new Map(); let man = 0, hong = 0;
   const mo = async (co) => { const [w, h] = CO[co], c = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 700, hasTouch: w < 700, locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh', reducedMotion: 'reduce' }), p = await c.newPage();
     p.on('pageerror', (e) => { hong++; console.log('LỖI JS ' + p.url() + ' ' + e.message); });
     await p.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (r) => (/fonts\.g/.test(r.request().url()) ? r.continue() : r.request().isNavigationRequest() ? r.fulfill({ contentType: 'text/html', body: 'ngoai' }) : r.abort())); return p; };
-  const soi = async (p, ai, co, h) => { man++; for (const x of await p.evaluate(DO)) { if (BO_QUA.some((q) => q.test(x.ten + ' ' + x.chu))) continue; const k = [x.loai, x.ten, x.loai === 'tràn' ? x.chu : x.cho].join('|'); if (!TH.has(k)) TH.set(k, Object.assign(x, { o: [] })); TH.get(k).o.push(`${ai}, ${co}, ${h}`); } };
+  const soi = async (p, ai, co, h) => { man++; for (const x of [...await p.evaluate(DO), ...await p.evaluate(NGANG)]) { if (BO_QUA.some((q) => q.test(x.ten + ' ' + x.chu))) continue; const k = [x.loai, x.ten, x.loai === 'tràn' ? x.chu : x.cho].join('|'); if (!TH.has(k)) TH.set(k, Object.assign(x, { o: [] })); TH.get(k).o.push(`${ai}, ${co}, ${h}`); } };
   const hocVien = async (ai, co) => { const W = NGUOI[ai], p = await mo(co); await p.goto(O + 'index.html');
     await p.evaluate((W) => { localStorage.clear(); localStorage.setItem('itts-tour-off', '1'); localStorage.setItem('itts-hints-seen', '["x"]'); if (!W) { sessionStorage.setItem('itts-login', ''); return; } if (W.demo) { localStorage.setItem('itts-nhan', '1'); /* nhãn OLMS / Demo mặc định không vẽ khi chạy tự động, mà đội ngũ thì thấy (anh 28/12/2026: "Đọ/c") */ sessionStorage.setItem('itts-login', 'demo'); sessionStorage.setItem('itts-demo-tab', 'xong'); return; }
       sessionStorage.setItem('itts-login', 'u1'); localStorage.setItem('itts-accounts', JSON.stringify([{ id: 'u1', name: 'Lan', phone: '0900000001', pw: 'x' }]));
