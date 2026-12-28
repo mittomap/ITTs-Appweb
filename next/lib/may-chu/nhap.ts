@@ -27,7 +27,7 @@ export async function nhap(f: TepXuat): Promise<{ tab: string; sheet: number; pg
       const data = o._r.slice(6).map((x: unknown) => String(x ?? '').replace(/^~/, '')).join('') || '{}'; try { JSON.parse(data); } catch { khongDuCho(`tài khoản đuôi ${String(o.phone).slice(-3)}: dữ liệu học không đọc được`); }
       const t = await tachHoSo(data);
       await c.query('insert into app_accounts (phone, pass_hash, temp_hash, temp_at, temp_used_at, devices, owned, rev, data, created_at, updated_at) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)',
-        [o.phone, await bamMatKhau(o.h), o.tmp ? await bamMatKhau(o.tmp) : '', luc(o.reset), luc(o.tam), o.devs || [], String(o._r[4] || '').replace(/^'/, ''), so(o.rev), data, luc(o.at), luc(o.up) || luc(o.at)]);
+        [o.phone, await bamMatKhau(o.h), o.tmp ? await bamMatKhau(o.tmp) : '', luc(o.reset), luc(o.tam), o.devs || [], String(o._r[4] || '').replace(/^'/, ''), so(o.rev), t.data, luc(o.at), luc(o.up) || luc(o.at)]);
       await ghiHoSo(c, o.phone, o.name || '', t.hs);
       for (const g of o.cap || []) await cap(c, o.phone, g);
     }

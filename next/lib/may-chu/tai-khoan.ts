@@ -39,9 +39,15 @@ async function mo(c: Db, o: TK, p: P): Promise<{ e?: TraLoi; moi?: Partial<TK> }
 }
 const ghi = async (c: Db, o: TK) => { await c.query('update app_accounts set pass_hash=$2, temp_hash=$3, temp_at=$4, temp_used_at=$5, devices=$6, owned=$7, rev=$8, updated_at=$9, data=$10 where phone=$1',
   [o.phone, o.pass_hash, o.temp_hash, o.temp_at, o.temp_used_at, o.devices, o.owned, o.rev, o.updated_at, o.data]); };
-/* Đợt 1: ghi cả cột app_profiles lẫn gói data đầy đủ, vì bản app cũ còn chạy vài phút lúc triển khai. Đợt 2 mới gỡ khỏi data; updated_at trống = chưa gỡ */
-export const ghiHoSo = async (c: Db, phone: string, name: string, hs: HoSo) => { await c.query(`insert into app_profiles (phone, name, ${COT_HO_SO.join(', ')}, updated_at) values ($1,$2,$3,$4,$5,$6,$7,$8,null)
+export const ghiHoSo = async (c: Db, phone: string, name: string, hs: HoSo) => { await c.query(`insert into app_profiles (phone, name, ${COT_HO_SO.join(', ')}, updated_at) values ($1,$2,$3,$4,$5,$6,$7,$8,now())
   on conflict (phone) do update set name = excluded.name, ${COT_HO_SO.map((k) => `${k} = excluded.${k}`).join(', ')}, updated_at = excluded.updated_at`, [phone, name, ...COT_HO_SO.map((k) => hs[k])]); };
+
+/* Tài khoản có từ trước khi có app_profiles: tách một lần (scripts/tach-ho-so.mjs). Không đổi rev: máy học viên không phải tải lại */
+export async function tachHoSoCu(): Promise<number> {
+  const L = (await db.query('select phone from app_profiles where updated_at is null order by phone')).rows;
+  for (const { phone } of L) await giaoDich('tk:' + phone, async (c) => { const o = await tim(c, phone); if (!o) return; const t = await tachHoSo(await ghepHoSo(o.data, o)); await c.query('update app_accounts set data = $2 where phone = $1', [phone, t.data]); await ghiHoSo(c, phone, o.name, t.hs); });
+  return L.length;
+}
 
 /* Học viên được cấp lại mật khẩu: báo web giới thiệu bỏ dấu mật khẩu cũ trên các suất tài trợ của số này (afi.gs afiQuen) */
 async function baoTaiTro(phone: string) {
@@ -85,12 +91,12 @@ async function luuLen(p: P, phone: string): Promise<TraLoi> {
     if (o) {
       const m = await mo(c, o, p); if (m.e) return m.e;
       if (Number(p.rev) !== o.rev) return { ...(await ra(c, o, -1)), ok: false, error: 'old' };
-      const t = await tachHoSo(data); rev = o.rev + 1; Object.assign(o, m.moi, { name: name || (p.name ? '' : o.name), owned, rev, updated_at: new Date(), data }); await ghi(c, o); await ghiHoSo(c, phone, o.name, t.hs);
+      const t = await tachHoSo(data); rev = o.rev + 1; Object.assign(o, m.moi, { name: name || (p.name ? '' : o.name), owned, rev, updated_at: new Date(), data: t.data }); await ghi(c, o); await ghiHoSo(c, phone, o.name, t.hs);
     } else {
       /* Người lạ tạo tài khoản hàng loạt: cả hệ thống tối đa 600 tài khoản mới mỗi giờ */
       if ((await dem(c, 'tk_moi_' + Math.floor(Date.now() / 3600e3), 3700)) > 600) return loi('busy');
       const t = await tachHoSo(data);
-      await c.query('insert into app_accounts (phone, pass_hash, devices, owned, rev, data) values ($1,$2,$3,$4,1,$5)', [phone, await bamMatKhau(bam('tk|' + dauBam(p.pk))), dev ? [dev] : [], owned, data]); await ghiHoSo(c, phone, name, t.hs);
+      await c.query('insert into app_accounts (phone, pass_hash, devices, owned, rev, data) values ($1,$2,$3,$4,1,$5)', [phone, await bamMatKhau(bam('tk|' + dauBam(p.pk))), dev ? [dev] : [], owned, t.data]); await ghiHoSo(c, phone, name, t.hs);
     }
     const nhan = String(p.nhan || '').split(',').filter((x) => /^[a-z0-9]{8,24}$/.test(x)); /* mã app đã nhận */
     if (nhan.length) await c.query('update app_account_grants set received_at = now() where phone = $1 and received_at is null and id = any($2)', [phone, nhan]);
