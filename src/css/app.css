@@ -255,6 +255,7 @@ button.ses-h:hover{background:var(--soft2)}
 .lock-msg{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:14px;color:var(--amb);background:var(--ambT);padding:10px 14px;border-radius:12px;max-width:560px}
 @media (max-width:860px){
   .l-nav{max-width:none;flex-basis:100%;border-right:0;border-bottom:1px solid var(--line)}
+  .l-body{align-content:flex-start} /* máy tính bảng: hàng Nội dung khóa học không giãn cao thành khoảng trống */
   .l-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 16px;border:0;background:var(--card);text-align:left;color:var(--ink)}
   .l-toggle b{display:block;font-size:16px}.l-toggle .k{font-size:12px;font-weight:600;color:var(--ac)}
   .l-toggle .chev{transition:transform .2s}
@@ -4483,6 +4484,12 @@ th .r-sai,th .r-dung{color:inherit;font-weight:inherit}
   .topbar.b-top{padding-inline:32px}
   .l-main>.in{max-width:1200px}.l-main{padding-inline:72px}
 }
+/* Dưới 1360 không đủ chỗ cho lề 96px: bé nhỏ lại, áp sát mép phải như trên điện thoại, hai lề 52px nên vẫn không đè lên viền */
+@media (min-width:760px) and (max-width:1359px){
+  .content{max-width:1720px;padding-inline:52px}.topbar{padding-inline:52px}
+  .shell:has(.b-top) .content{max-width:1200px;padding-inline:32px}.topbar.b-top{padding-inline:32px}.topbar.g-top{--gxPad:52px}
+  .tutor-fab{right:0}.tutor-fab .tutor-cam,.tutor-fab.in-lesson .tutor-cam{width:44px;height:44px;border-radius:22px 0 0 22px}.tutor-fab .tutor-cam svg,.tutor-fab.in-lesson .tutor-cam svg{width:36px;height:36px}.tutor-bubble{margin-right:10px}
+}
 @media (max-width:759px){
   .tutor-fab{right:0;bottom:76px}.tutor-fab .tutor-cam{width:44px;height:44px;border-radius:22px 0 0 22px;opacity:.94}.tutor-fab .tutor-cam svg{width:36px;height:36px}
 }
@@ -4844,7 +4851,9 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 .hz .pg-csel{display:block;max-width:calc(100% - 84px)}.pg-csel select{height:44px;padding:0 34px 0 12px;width:auto;min-width:248px;font-weight:700;max-width:100%;margin:0}
 .acc-all{align-self:flex-start;font-size:14px}.lg-forgot{align-self:flex-start;border:0;background:none;padding:10px 0;font:inherit;font-size:14px;font-weight:600;color:var(--accent-ink,var(--orange));cursor:pointer}.pl-app{font-size:14px;margin:6px 0 0}
 .hz-stair b{white-space:nowrap}.hz-stair li>a b{font-size:14px;padding:2px 7px}
-[data-cao=thap] .side-course{display:none}
+/* Màn thấp: menu và thẻ Tiếp tục học gọn lại từng nấc, vẫn đủ tên khóa, bài và nút học tiếp; chỉ màn quá thấp (het) mới ẩn thẻ */
+[data-cao~=thap] .side-course{padding:10px 14px;gap:3px;flex:none}[data-cao~=thap] .side-course .sc-t,[data-cao~=thap] .side-course .bar,[data-cao~=lun] .side-course small,[data-cao~=het] .side-course{display:none}
+@media (min-width:1024px){[data-cao~=thap] .side:has(.nav-cay) .nav-a{height:38px}[data-cao~=thap] .side .nav-con .nav-a{height:32px}[data-cao~=lun] .side:has(.nav-cay) .nav-a{height:35px}[data-cao~=lun] .side .nav-con .nav-a{height:30px}[data-cao~=lun] .side{padding-block:12px}}
 @media (max-width:759px){.od-w{grid-template-columns:auto 1fr}.od-w .od-a{grid-column:1/-1;justify-content:stretch}.od-w .od-a .btn{flex:1 1 auto;min-height:44px}
   .tabbar a>span,.tabbar button.tab>span{white-space:nowrap;letter-spacing:-.02em}.tabbar a,.tabbar button.tab{font-size:10.5px}}
 /* Buổi học và đề luyện: chung kiểu số câu, bớt khung lồng, màn hết phần có một nút chính, một nút phụ, còn lại chữ nhẹ */
