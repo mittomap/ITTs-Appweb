@@ -247,7 +247,7 @@
   const lineOf = (cid, plan) => A.orderCalc({ items: [{ cid, plan }] }).lines[0] || null;
 
   /* Câu có link chính sách trên web: {dieukhoan}, {hoantien}, {baomat}. Trả HTML đã an toàn */
-  A.csTx = (t) => esc(t).replace(/\{(dieukhoan|hoantien|baomat)\}/g, (m, k) => { const [x, u] = { dieukhoan: ['termsLink', 'termsUrl'], hoantien: ['refundLink', 'refundUrl'], baomat: ['privacyLink', 'privacyUrl'] }[k]; return `<a href="${esc(A.uiTx(u))}" target="_blank" rel="noopener">${esc(A.uiTx(x))}</a>`; });
+  A.csTx = (t) => esc(t).replace(/\{(dieukhoan|hoantien|baomat|doanhnghiep)\}/g, (m, k) => { const [x, u] = { dieukhoan: ['termsLink', 'termsUrl'], hoantien: ['refundLink', 'refundUrl'], baomat: ['privacyLink', 'privacyUrl'], doanhnghiep: ['bizLink', 'bizUrl'] }[k]; return `<a href="${esc(A.uiTx(u))}" target="_blank" rel="noopener">${esc(A.uiTx(x))}</a>`; });
   /* Câu hoàn học phí ở mọi chỗ mua; trong admin để trống thì ẩn */
   A.hoanTx = () => { const t = A.uiTx('noRefund'); return t ? esc(t) + ' ' + A.csTx('{hoantien}') : ''; };
 

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 44ab02f011cba6a4 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu fad7529b6532bf7a */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -4178,7 +4178,8 @@
     return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(MoDauKhach, {}),
       /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(TrongApp, { coToeic: K().moDau().XS.includes("TOEIC") }),
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(AiSoanBai, {})
+      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(AiSoanBai, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { className: "muted lg-small cs-chan", dangerouslySetInnerHTML: { __html: A.csTx(A.uiTx("csChan")) } })
     ] });
   }
 

@@ -1762,3 +1762,4 @@ Anh duyệt đăng 7 trang chính sách, app bổ sung những điều chính s�
 - **Đổi, bảo lưu, dừng gói** (`data-doigoi`): một dòng ở Hồ sơ, chọn một trong ba việc, app soạn sẵn tin Zalo có gói, mã đơn, số điện thoại. Nhân viên xử lý theo docs/03.
 - **Tối đa 3 thiết bị:** đăng nhập máy thứ tư thì máy lâu không lưu bài nhất đăng xuất ở lần đồng bộ kế tiếp, bài đã học vẫn nằm trên máy và tự gộp khi đăng nhập lại. Đang làm bài thì đợi xong. Máy chủ: `tkOpen` (`tk.gs`), `mo` (`tai-khoan.ts`).
 - Chữ sửa ở admin › Cài đặt › Chữ giao diện (`noRefund`, `swapNote`, `coAgree*`, `hd*`, `ds*`, `tkDev`, `termsUrl`, `refundUrl`).
+- **Dòng cuối trang khách** (`csChan`): tên công ty và link Thông tin doanh nghiệp, Điều khoản, Bảo mật, Hoàn tiền trên web.

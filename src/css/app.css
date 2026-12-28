@@ -1869,6 +1869,7 @@ a.er-opt{text-decoration:none}.er-soon{margin:0;padding:10px 14px;border-radius:
 .er-chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer}
 .er-chk input{width:20px;height:20px;flex:none;margin-top:2px}
 .er-chk.er-bad span{color:var(--redI)}
+.cs-chan{text-align:center;text-wrap:balance;margin:20px 0 0;line-height:1.8}.cs-chan a{color:inherit;white-space:nowrap}
 .co-agree .er-err{margin:4px 0 0 34px}
 .er-nav{border-top:1px solid var(--line);padding-top:16px}
 .er-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px 20px}
