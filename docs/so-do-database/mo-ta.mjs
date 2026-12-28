@@ -1345,7 +1345,6 @@ export const ND_THEM = {
     ['paceWhy.mid', null, 'Tốc độ Bình thường hợp với ai'],
     ['paceWhy.fast', null, 'Tốc độ Nhanh hợp với ai'],
     ['paceWhy.rush', null, 'Tốc độ Cấp tốc hợp với ai'],
-    ['paceNeed.aptis-b1ft', null, 'Đầu vào cần có của khóa APTIS B1 rút gọn'],
     ['paceNeed.vstep-b2ct', null, 'Đầu vào cần có của khóa VSTEP B2 cấp tốc'],
     ['test.resTitle', null, 'Màn kết quả: tiêu đề'],
     ['test.resNote', null, 'Màn kết quả: lời ghi chú'],
