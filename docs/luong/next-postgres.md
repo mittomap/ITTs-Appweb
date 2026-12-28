@@ -194,7 +194,7 @@ Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `sc
 - Cần biết trước sau thì dùng cột số tự tăng (`content_versions.version_number`, `content_changes.change_number`), không xếp theo `id`. Cột `last_changed_version` là số bản xuất bản, không phải khóa ngoại.
 - Xuất bản lại một bài, một đề thì `id` của bài, đề giữ nguyên; `id` của câu thì đổi.
 - Chưa có cột `id`: `lesson_parts`, `content_packs` (khóa ghép), `content_drafts`, `content_sources` (tên là khóa), `orphan_lessons` (không khóa). Chờ anh quyết.
-- **Lần triển khai đầu tiên lên phiên bản 8 tới 12:** bản app cũ không đọc được bảng mới, nên máy chủ báo lỗi từ lúc nâng cấp tới lúc bản mới lên (không ghi sai dữ liệu). `vercel-build` dựng app xong mới nâng cấp để khoảng này ngắn. Trước đó tạo một nhánh Neon làm bản lưu, chọn lúc không ai xuất bản nội dung. Lệnh sau bước nâng cấp mà hỏng thì sửa rồi triển khai lại ngay, không lùi được.
+- **Lần triển khai đầu tiên lên phiên bản 8 tới 13:** bản app cũ không đọc được bảng mới, nên máy chủ báo lỗi từ lúc nâng cấp tới lúc bản mới lên (không ghi sai dữ liệu). `vercel-build` dựng app xong mới nâng cấp để khoảng này ngắn. Trước đó tạo một nhánh Neon làm bản lưu, chọn lúc không ai xuất bản nội dung. Lệnh sau bước nâng cấp mà hỏng thì sửa rồi triển khai lại ngay, không lùi được.
 
 ## Tên bảng, tên cột (phiên bản 9, 28/12/2026)
 
@@ -253,7 +253,11 @@ Anh gửi mẫu `payments`, `payment_events` và yêu cầu tách `order_items` 
 - Quan hệ 1 - 1: hồ sơ dùng chung `id` với tài khoản, khóa ngoại hai chiều. Thiếu một bên thì database từ chối, xóa tài khoản thì hồ sơ xóa theo.
 - App không đổi, vẫn gửi và nhận cả gói như với Google Sheet. `lib/may-chu/ho-so.ts` tách ra cột lúc lưu, ghép lại lúc trả. Ô trống, ngày sai, chữ quá 200 ký tự thì ở lại trong gói.
 - Từ phiên bản 9 không bấm Rollback trên Vercel về bản triển khai trước đó: bản cũ còn đọc cột đã bỏ. Tài khoản cũ được `npm run tach-ho-so` tách một lần, Vercel tự chạy khi triển khai.
-- `account_grants` nối bằng `account_id`; cấp trước khi có tài khoản thì trống, tìm theo số, lần lưu kế tiếp của tài khoản tự điền. `orders.buyer_phone` là số người mua tự gõ, không phải khóa nối.
+- **Khóa trung tâm cấp** (phiên bản 13, anh yêu cầu gộp `account_grants` vào `accounts` bằng `is_granted`): mỗi lần cấp là một đơn 0 đồng, `orders.status = 'granted'`, món ở `order_items`, lý do ở `note`, `processed_at` là lúc app học viên nhận, không có dòng `payments`. Đọc, ghi ở `tai-khoan.ts` (`cap`, `ghiCap`). `accounts.is_granted` chỉ để lọc nhanh, `danhDau` giữ cho khớp.
+- Cấp trước cho số chưa có tài khoản: đơn để trống `account_id`, tìm theo `buyer_phone`, tài khoản tạo xong tự nối. Không tạo sẵn tài khoản.
+- Đếm doanh thu, số món đã bán: lọc `status = 'paid'`. `don.ts` bỏ qua mọi đơn `granted`.
+- Xóa tài khoản bằng SQL: đơn còn lại, `account_id` trống. Lần cấp chưa nhận sẽ thuộc về người đăng ký lại số đó, không muốn thì thu lại trước khi xóa.
+- `orders.account_id` mới ghi cho đơn được cấp. Với đơn mua, `buyer_phone` là số người mua tự gõ, không phải khóa nối.
 - Thêm ô cá nhân mới: thêm cột bằng phiên bản mới, thêm một dòng ở `TRUONG` và `COT_HO_SO` (`ho-so.ts`), câu đọc `tim` (`tai-khoan.ts`), lời mô tả (`mo-ta.mjs`).
 - Tên, số, email người mua ghi trong từng đơn (`orders`, `buyer`, `itts-ord-wait`) là thông tin của đơn, vẫn nằm trong `data`.
 
