@@ -305,7 +305,7 @@ function Module({ M, bam }: { M: MayDon; bam: Bam }) {
         </p>
       </div>
       <div className="sh-list">
-        {Object.values(A.MODULES).map((m) => {
+        {A.modBan().map((m) => {
           const co = A.modOwned(m.id),
             t = A.uiTx('modTipBtn', { ten: m.name });
           return (

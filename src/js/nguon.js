@@ -16,5 +16,7 @@
   /* Một chặng: một nhãn nếu mọi bài cùng nguồn, hai nhãn kèm số bài nếu lẫn */
   A.nguonChang = (c) => { if (!A.nguonOn()) return ''; const L = A.sessionsOf(c.id); if (!L.length) return ''; const n = L.filter((s) => la(c.id, s)).length;
     return n && n < L.length ? `<span class="ng-hai">${tag(1, n)} ${tag(0, L.length - n)}</span>` : tag(n); };
+  /* Topic từ vựng, bài nghe chép (k: 'VTOPICS', 'CHEP') */
+  A.nguonKho = (k, x) => (A.nguonOn() ? tag(x.src === 'olms' && A.khoGoc(k, x)) : '');
   A.nguonDe = (id) => (A.nguonOn() ? tag((N().de || []).includes(id)) : '');
 })(window.App);

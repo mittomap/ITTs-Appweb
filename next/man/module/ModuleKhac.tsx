@@ -12,7 +12,9 @@ function The({ id, so, hinh, nhan, thu }: { id: MaModule; so: number; hinh: stri
     con = A.appActive(),
     tung = A.account().items.length > 0;
   let dong: ReactNode;
-  if (!co)
+  const tam = !!M.tam;
+  if (tam) dong = null;
+  else if (!co)
     dong = (
       <>
         {`${so} ${dv} · ${thu} ${dv} miễn phí, ${so - thu} ${dv} đang khóa `}
@@ -23,17 +25,22 @@ function The({ id, so, hinh, nhan, thu }: { id: MaModule; so: number; hinh: stri
     dong =
       `${so} ${dv} · ` + (con ? 'đã mở toàn bộ' : tung ? 'các khóa đã hết hạn, gia hạn 1 khóa để mở lại' : A.uiTx('limModNo').replace(/^D/, 'd'));
   return (
-    <article className="card mod-card" style={kieu({ '--mc': M.color, '--mt': M.tint })}>
+    <article className={'card mod-card' + (tam ? ' mod-tam' : '')} data-mod={id} style={kieu({ '--mc': M.color, '--mt': M.tint })}>
       <div className="mod-art">
         <span>
-          <Icon ve={hinh} s={48} />
+          <Icon ve={tam ? 'lock' : hinh} s={48} />
         </span>
-        <small>{nhan}</small>
+        {tam ? null : <small>{nhan}</small>}
       </div>
       <div className="mod-body">
         <div className="row" style={{ justifyContent: 'flex-start', gap: 8 }}>
           <h3>{M.name}</h3>
-          {!co ? (
+          {tam ? (
+            <span className="tag t-gray">
+              <Icon ve="lock" s={12} />
+              {' ' + chu('modTam', 'Tạm khóa')}
+            </span>
+          ) : !co ? (
             <span className="tag mod-try">{`Dùng thử ${thu} ${dv}`}</span>
           ) : con ? (
             <span className="tag t-grn">Đã sở hữu</span>
@@ -45,10 +52,12 @@ function The({ id, so, hinh, nhan, thu }: { id: MaModule; so: number; hinh: stri
           )}
         </div>
         <p className="muted">{M.desc}</p>
-        <p className="mod-n">{dong}</p>
+        {dong ? <p className="mod-n">{dong}</p> : null}
         <div className="mod-foot">
           <div className="mod-price">
-            {co ? (
+            {tam ? (
+              <small>{co ? chu('modTamCo', 'Bạn đã mua. Module đang cập nhật nội dung, mở lại là bạn học tiếp, không phải mua lại.') : chu('modTamNote', 'Module đang tạm khóa để cập nhật nội dung')}</small>
+            ) : co ? (
               <small>{con ? chu('modOwned', 'Đã mua') : chu('modPaused', 'Tạm khóa: chưa có khóa học còn hạn')}</small>
             ) : (
               <>
@@ -57,6 +66,7 @@ function The({ id, so, hinh, nhan, thu }: { id: MaModule; so: number; hinh: stri
               </>
             )}
           </div>
+          {tam ? null : (
           <div className="row" style={{ gap: 8 }}>
             <a className="btn b-r" href={M.href}>
               {co ? 'Vào học' : 'Dùng thử'}
@@ -76,6 +86,7 @@ function The({ id, so, hinh, nhan, thu }: { id: MaModule; so: number; hinh: stri
               </a>
             )}
           </div>
+          )}
         </div>
       </div>
     </article>
@@ -86,8 +97,16 @@ function ModuleKhac() {
   useDuLieu();
   const chep = A.copyTexts(),
     M = A.MODULES,
-    ids = Object.keys(M) as MaModule[],
+    ids = A.modBan().map((x) => x.id),
     chepThu = ['short', 'para', 'essay'].reduce((n, l) => n + Math.min(M.type.trial, chep.filter((x) => x.lv === l).length), 0);
+  const the: [MaModule, number, string, string, number][] = [
+    ['vocab', A.khoSo('VTOPICS'), 'cards', `${A.khoSo('VTOPICS')} topic · sổ tay riêng`, M.vocab.trial],
+    ['dict', A.khoSo('CHEP'), 'headphones', 'Nghe · gõ · so đáp án', M.dict.trial],
+    ['type', chep.length, 'keyboard', '60 từ/phút', chepThu],
+    ['pic', A.PIC_SETS.length, 'image', 'apple · dog · bicycle', M.pic.trial],
+    ['shadow', A.SHADOW.length, 'mic', 'Nghe · nói theo · nghe lại', M.shadow.trial],
+    ['phrase', A.PHRASES.length, 'quote', 'I look forward to…', M.phrase.trial],
+  ];
   const phu = A.modHetAll() ? (
     A.uiTx('modAll', { n: ids.length })
   ) : (
@@ -109,12 +128,11 @@ function ModuleKhac() {
       <MoDau mood="hi" tren="Module khác" ten={A.uiTx('modPageT')} phu={phu} />
       <Html h={A.expiryNote()} />
       <div className="mod-grid">
-        <The id="vocab" so={A.VTOPICS.length} hinh="cards" nhan={`${A.VTOPICS.length} topic · sổ tay riêng`} thu={M.vocab.trial} />
-        <The id="type" so={chep.length} hinh="keyboard" nhan="60 từ/phút" thu={chepThu} />
-        <The id="dict" so={chep.length} hinh="headphones" nhan="Nghe · gõ · so đáp án" thu={chepThu} />
-        <The id="pic" so={A.PIC_SETS.length} hinh="image" nhan="apple · dog · bicycle" thu={M.pic.trial} />
-        <The id="shadow" so={A.SHADOW.length} hinh="mic" nhan="Nghe · nói theo · nghe lại" thu={M.shadow.trial} />
-        <The id="phrase" so={A.PHRASES.length} hinh="quote" nhan="I look forward to…" thu={M.phrase.trial} />
+        {the
+          .sort((x, y) => Number(!!M[x[0]].tam) - Number(!!M[y[0]].tam)) /* module đang mở đứng trước */
+          .map(([id, so, hinh, nhan, thu]) => (
+            <The key={id} id={id} so={so} hinh={hinh} nhan={nhan} thu={thu} />
+          ))}
       </div>
       <Html h={A.modRuleBox()} />
     </>

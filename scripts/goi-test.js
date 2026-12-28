@@ -33,7 +33,7 @@ const GOI = /\/(dist|goi)\/(sau|de|bai)-/;
     const L1 = NHE.concat(who === 'khách' ? ['#/tu-van', '#/hoc-thu', '#/module', '#/tien-do'] : []); let ok = 0;
     for (const h of L1) { const x = await ve(D, 'dev.html' + h, true), y = await ve(K, 'index.html' + h); if (x === y) ok++; else check(false, `${who} ${h}: chưa có gói sau mà vẽ khác bản đủ: ${lech(x, y)}`); }
     check(ok === L1.length, `${who}: ${ok}/${L1.length} trang mở đầu vẽ đúng khi chưa có gói nào khác`);
-    const L2 = who === 'khách' ? ['#/khoa-hoc/vstep-b1/buoi-1', '#/luyen-tap', '#/thi-thu'] : ['#/khoa-hoc/vstep-b1/buoi-1', '#/luyen-tap', '#/thi-thu', '#/module', '#/module/luyen-go', '#/tien-do', '#/ho-so', '#/ho-so/danh-hieu', '#/lo-trinh', '#/bai-giao', '#/hoi-mentor', '#/so-tay', '#/dang-ky-thi', '#/khoa-hoc/vstep-b1/so-cau-sai', '#/luyen-tap/so-cau-sai']; ok = 0;
+    const L2 = who === 'khách' ? ['#/khoa-hoc/vstep-b1/buoi-1', '#/luyen-tap', '#/thi-thu'] : ['#/khoa-hoc/vstep-b1/buoi-1', '#/luyen-tap', '#/thi-thu', '#/module', '#/module/tu-vung', '#/module/nghe-chep', '#/tien-do', '#/ho-so', '#/ho-so/danh-hieu', '#/lo-trinh', '#/bai-giao', '#/hoi-mentor', '#/so-tay', '#/dang-ky-thi', '#/khoa-hoc/vstep-b1/so-cau-sai', '#/luyen-tap/so-cau-sai']; ok = 0;
     for (const h of L2) { const x = await ve(D, 'dev.html' + h, true), y = await ve(J, 'index.html' + h, true); if (x === y) ok++; else check(false, `${who} ${h}: tải theo gói mà vẽ khác bản đủ: ${lech(x, y)}`); }
     check(ok === L2.length, `${who}: ${ok}/${L2.length} trang tải theo gói vẽ đúng như bản đủ`);
     const E = [...new Set([...K.errs, ...J.errs])]; check(!E.length, `${who}: không lỗi JS ${E.slice(0, 3).join(' | ')}`);

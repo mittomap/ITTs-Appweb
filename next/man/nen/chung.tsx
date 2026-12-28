@@ -150,6 +150,31 @@ export function LocDoKho<T>({ ds, muc, dang, doi }: { ds: T[]; muc: (x: T) => st
   ) : null;
 }
 
+/* Ảnh trong kho từ vựng, nghe chép: bản thu nhỏ trước, hỏng thì ảnh gốc, vẫn hỏng thì ẩn. Không phải địa chỉ ảnh (emoji) thì viết ra chữ */
+export function AnhKho({ u, w, cls, alt = '' }: { u: string; w: number; cls?: string; alt?: string }) {
+  if (!u) return null;
+  if (!/[/.]/.test(u)) return <span className={'anh-chu' + (cls ? ' ' + cls : '')}>{u}</span>;
+  return (
+    <img
+      key={u}
+      className={cls}
+      src={A.anhNho(u, w)}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      onError={(e) => {
+        const o = e.currentTarget;
+        if (o.src !== u && !o.dataset.goc) {
+          o.dataset.goc = '1';
+          o.src = u;
+        } else o.style.visibility = 'hidden';
+      }}
+    />
+  );
+}
+export const NhanKho = ({ k, x }: { k: 'VTOPICS' | 'CHEP'; x: Parameters<NonNullable<typeof A.nguonKho>>[1] }) =>
+  A.nguonKho ? <Html h={A.nguonKho(k, x)} /> : null;
+
 /* ---------- Module mua thêm ---------- */
 /* Bấm phần tử có data-buymod: views/modules.js mở hộp mua */
 export const NhanKhoa = () => (

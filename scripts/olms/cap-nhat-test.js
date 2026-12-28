@@ -81,10 +81,10 @@ r = run([G0[0], part('b', 6, 'r2', { _hong: 'dạng bài mới “kéo thả”'
   const goi = path.join(__dirname, 'goi.sh'), src = (f) => fs.readFileSync(path.join(__dirname, f), 'utf8').split('\n').filter((x) => !/^\s*(#|\/\/)/.test(x)).join('\n');
   const net = fs.readdirSync(__dirname).filter((f) => /\.(sh|js)$/.test(f) && !['goi.sh', 'cap-nhat-test.js'].includes(f) && /\b(curl|wget|axios|XMLHttpRequest)\b|\bfetch\s*\(|require\(['"](?:node:)?(?:https?|net|tls)['"]\)|\/dev\/tcp/.test(src(f)));
   ok('chỉ goi.sh được gọi mạng', !net.length, net);
-  const g = src('goi.sh'); ok('goi.sh: không có lệnh ghi, sửa, xóa', !/\b(POST|PUT|PATCH|DELETE)\b|--upload-file|\s-T\s|--next|_method/i.test(g) && (g.match(/\/api\//g) || []).length === 3 && (g.match(/--request/g) || []).length === (g.match(/--request GET/g) || []).length && !/ -K |--config/.test(g));
+  const g = src('goi.sh'); ok('goi.sh: không có lệnh ghi, sửa, xóa', !/\b(POST|PUT|PATCH|DELETE)\b|--upload-file|\s-T\s|--next|_method/i.test(g) && (g.match(/\/api\//g) || []).length === 4 && (g.match(/--request/g) || []).length === (g.match(/--request GET/g) || []).length && !/ -K |--config/.test(g));
   { const f = path.join(require('os').tmpdir(), 'ck-thu-' + process.pid); fs.writeFileSync(f, 'abc"\nrequest = "DELETE"\n'); const st = spawnSync('bash', [goi, 'doc', 'online_lessons', '-', 'limit=1'], { env: { PATH: process.env.PATH, OLMS_COOKIE_CFG: f } }).status; fs.unlinkSync(f); ok('goi.sh từ chối file mã đăng nhập có chèn lệnh', st === 9, st); }
   ok('workflow không tự gọi OLMS', !/curl|wget/.test(fs.readFileSync(path.join(__dirname, '../../.github/workflows/olms.yml'), 'utf8')));
-  const chan = [['xoa'], ['doc', 'users', '-'], ['doc', 'orders', '-'], ['doc', 'student_profiles', '-'], ['doc', 'admins', '-'], ['doc', 'media/../users', '-'], ['doc', 'online_lessons/1', '-'], ['doc', 'online_lessons', '-', '_method=DELETE'], ['doc', 'online_lessons', '-', '--request=DELETE'], ['doc', 'online_lessons', '-XDELETE'], ['doc', 'online_lessons', '-', 'depth=5'], ['doc', 'online_lessons', '-', 'sort=-password'], ['doc', 'online_lessons', '-', 'limit=1\n--request\nDELETE'], ['doc', 'online_lessons', '-', 'where[id][in]=1'], ['dang-nhap', 'x'], []];
+  const chan = [['xoa'], ['tep', '../users', '-x'], ['tep', 'a?b', '/tmp/x'], ['tep', '..%2Fusers', '/tmp/x'], ['doc', 'personal-vocab', '-'], ['doc', 'vocab-progress', '-'], ['doc', 'users', '-'], ['doc', 'orders', '-'], ['doc', 'student_profiles', '-'], ['doc', 'admins', '-'], ['doc', 'media/../users', '-'], ['doc', 'online_lessons/1', '-'], ['doc', 'online_lessons', '-', '_method=DELETE'], ['doc', 'online_lessons', '-', '--request=DELETE'], ['doc', 'online_lessons', '-XDELETE'], ['doc', 'online_lessons', '-', 'depth=5'], ['doc', 'online_lessons', '-', 'sort=-password'], ['doc', 'online_lessons', '-', 'limit=1\n--request\nDELETE'], ['doc', 'online_lessons', '-', 'where[id][in]=1'], ['dang-nhap', 'x'], []];
   const lot = chan.filter((a) => spawnSync('bash', [goi, ...a], { env: { PATH: process.env.PATH, OLMS_COOKIE_CFG: '/dev/null' }, input: '' }).status !== 9); ok(`goi.sh chặn ${chan.length} kiểu gọi ngoài phạm vi`, !lot.length, lot);
 }
 { /* bài đang có trong app: trang dặn nghe thì phải có nút nghe ngay trên màn, không có trang đệm chỉ để nghe giám khảo (người duyệt 24/12/2026) */
@@ -94,5 +94,25 @@ r = run([G0[0], part('b', 6, 'r2', { _hong: 'dạng bài mới “kéo thả”'
       if (co && !g.audio && ['passage', 'order', 'match'].includes(g.kind) && (g.kind !== 'passage' || ((g.qs || []).length && !g.qs.some((q) => q.audio))) && /(?:^|\n)Nghe (?:lại|và)/.test(g.p || '')) thieu.push(o);
       if (/^\P{L}*Nghe giám khảo hỏi/u.test(g.title || '') && (p.pages[i + 1] || {}).kind === 'speak' && !p.pages[i + 1].audio) dem.push(o); }); }))); });
   ok('trang dặn "Nghe lại", "Nghe và…" đều có nút nghe', !thieu.length, thieu); ok('câu hỏi của giám khảo nghe ngay ở câu nói, không có trang đệm', !dem.length, dem);
+}
+{ /* ảnh, file nghe đã nén (tep.js): địa chỉ nào trong bài cũng có tệp, có trong sổ, và đổi về địa chỉ OLMS được */
+  const fs = require('fs'), path = require('path'), T = require('./tep.js'), R0 = path.join(__dirname, '../..'), D = path.join(R0, 'src/js/data'), L = new Set();
+  fs.readdirSync(D).filter((f) => f.endsWith('.js')).forEach((f) => [...fs.readFileSync(path.join(D, f), 'utf8').matchAll(/"(assets\/olms\/[^"]+)"/g)].forEach((m) => L.add(m[1])));
+  const thieu = [...L].filter((x) => !fs.existsSync(path.join(R0, x))), la = T.goc([...L]).filter((x) => !x.startsWith('https://olms.')); ok(`${L.size} ảnh, file nghe: đủ tệp, đủ sổ`, L.size > 0 && !thieu.length && !la.length, [...thieu.slice(0, 3), ...la.slice(0, 3)]);
+  const m = [...L][0]; ok('địa chỉ OLMS đổi sang tệp trong app rồi đổi lại đúng như cũ', T.xuong(JSON.stringify(T.goc([m]))) === JSON.stringify([m]) && T.xuong('"https://olms.ieltsthetutors.edu.vn/api/media/file/chua-co.mp3"').includes('https://'));
+}
+{ /* hai kho luyện thêm: Bộ sưu tập từ vựng, Nghe chép chính tả (kho.js) */
+  const K = require('./kho.js'), id = (n) => String(n).repeat(8) + '-x';
+  const tho = { T: [{ id: id(2), name: 'travel', level: 'B1', thumbnail: 'h', words: ['w1', 'w1', 'w9', 'w2'] }, { id: id(1), name: 'Higher ducation', level: 'A1', words: ['w1'] }],
+    W: [{ id: 'w1', word: 'trip ', type: 'n', 'meaning-vn': 'chuyến đi', level: 'A2', synonyms: ['w2'], image: 'nho' }, { id: 'w2', word: 'set off', type: 'phr_v', 'meaning-vn': 'khởi hành', image: 'h' }],
+    D: [{ id: id(4), title: 'Giao tiếp | Taxi: To the Airport', createdAt: '2', sentences: [{ text: 'Hello.', audio: 'a', scriptTranslate: { text: 'Xin chào.' }, vocabulary: ['w1'] }, { text: ' ' }] }, { id: id(3), title: 'My Dog', createdAt: '1', sentences: [{ text: 'Hi.' }] }],
+    M: [{ id: 'h', url: '/api/media/file/h.png', filesize: 9000 }, { id: 'nho', url: '/api/media/file/n.png', filesize: 2145 }, { id: 'a', url: '/api/media/file/a.mp3', filesize: 900 }] };
+  const R = K.chuyen(tho), [t1, t2] = R.VTOPICS, [c1, c2] = R.CHEP;
+  ok('kho từ vựng: xếp theo trình độ, sửa tên gõ sai, bỏ từ trùng và từ không còn, hình trắng coi như chưa có', t1.name === 'Higher education' && t2.name === 'Travel' && t2.words.length === 2 && t2.words[0][0] === 'trip' && t2.words[0][3] === '' && t2.words[0][8] === 'set off' && t2.words[1][1] === 'phr v' && /h\.png$/.test(t2.words[1][3]), R.VTOPICS);
+  ok('kho nghe chép: bài nhập trước đứng trước, tách tình huống, bỏ câu trống, có file nghe, bản dịch, từ mới', c1.nhom === 'story' && c2.nhom === 'talk' && c2.canh === 'Taxi' && c2.title === 'To the Airport' && c2.s.length === 1 && /a\.mp3$/.test(c2.s[0][1]) && c2.s[0][2] === 'Xin chào.' && c2.s[0][3] === 'trip: chuyến đi', R.CHEP);
+  const cu = Array.from({ length: 10 }, (_, i) => ({ id: 'x' + i, name: 'T' + i, src: 'olms' }));
+  ok('kho tụt hẳn số mục: dừng, không ghi đè', !!K.so('VTOPICS', cu, cu.slice(0, 7)).dung && !K.so('VTOPICS', cu, cu.slice(0, 9)).dung && K.so('VTOPICS', cu, cu).n === 0);
+  const that = ['VTOPICS', 'CHEP'].map((k) => K.doc(k, require('path').join(__dirname, '../..'))), trung = that.flatMap(K.trungMa), demo = that.flat().filter((x) => x.src !== 'olms').map((x) => x.id), thieu = that[1].filter((x) => x.s.some((c) => !c[1])).map((x) => x.title);
+  ok(`kho trong app: ${that[0].length} topic, ${that[1].length} bài chép, mã không trùng, không còn bài demo, câu nào cũng có file nghe`, that[0].length > 400 && that[1].length > 200 && !trung.length && !demo.length && !thieu.length, [trung, demo, thieu]);
 }
 console.log(bad ? bad + ' lỗi' : 'all passed'); process.exit(bad ? 1 : 0);

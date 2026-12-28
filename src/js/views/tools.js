@@ -3,6 +3,10 @@
   const { store } = A;
 
   /* ---------- Bộ sưu tập từ vựng ---------- */
+  A.vtopic = (id) => A.VTOPICS.find((t) => t.id === id);
+  A.khoSo = (k) => (A.KHO_SO || {})[k] || (A[k] || []).length; /* số topic, số bài chép: đúng cả khi gói 'khotu', 'khochep' chưa tải (sessionsload.js) */
+  /* Ảnh trên OLMS nặng (bìa 100 KB đến vài MB): lấy bản thu nhỏ do chính máy chủ OLMS làm sẵn. Ảnh khác giữ nguyên địa chỉ */
+  A.anhNho = (u, w) => { const m = /^(https:\/\/olms\.[\w.-]+)(\/api\/media\/file\/.+)$/.exec(String(u || '')); return m ? m[1] + '/_next/image?url=' + encodeURIComponent(m[2]) + '&w=' + w + '&q=75' : u; };
   A.vocabList = () => {
     const out = [], seen = new Set();
     A.VSTEP_SESSIONS.forEach((s) => s.parts.forEach((p) => p.pages.forEach((q) => {
@@ -12,10 +16,11 @@
         out.push({ w: it[0], m: it[1], ex: it[2] || '', sno: s.no, stitle: s.title, sid: s.id });
       });
     })));
-    const NB = (store.get().notebook || {});
+    const NB = (store.get().notebook || {}), co = {};
     (A.VTOPICS || []).forEach((t) => t.words.forEach((w) => {
-      if (!NB[w[0]]) return; const k = w[0].toLowerCase(); if (seen.has(k)) return; seen.add(k);
-      out.push({ w: w[0], m: w[5], ex: w[9], topic: t.name });
+      if (!NB[w[0]]) return; const k = w[0].toLowerCase(), cu = co[k]; if (cu && !cu.m.toLowerCase().split('; ').includes(String(w[5]).toLowerCase())) cu.m += '; ' + w[5]; /* một từ ở hai topic, hai nghĩa (shower): giữ cả hai */
+      if (seen.has(k)) return; seen.add(k);
+      out.push(co[k] = { w: w[0], m: w[5], ex: w[9], topic: t.name, img: /[/.]/.test(w[3]) ? w[3] : '' });
     }));
     const PV = (store.get().pvocab || {});
     Object.keys(PV).forEach((w) => { const k = w.toLowerCase(); if (seen.has(k)) return; seen.add(k); out.push({ w, m: PV[w][0], ex: '', topic: 'Luyện tập' }); });

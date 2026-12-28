@@ -103,7 +103,7 @@ function DauHoSo({ sua, doi }: { sua: boolean; doi: () => void }) {
 function KhoaMau() {
   const O = A.demoOwn(),
     D = A.demoAdd(),
-    n = D.mods.filter((x) => x in A.MODULES).length;
+    n = D.mods.filter((x) => x in A.MODULES && !A.modTam(x)).length;
   const dang = [O.length ? O.join(', ') : A.uiTx('demoOwnNone', {})]
     .concat(
       D.mt.length ? A.uiTx('demoAddMt', {}) + ' ' + D.mt.map((k) => A.uiTx('demoAdd_' + k, {})).join(', ') : [],

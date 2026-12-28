@@ -1,6 +1,7 @@
 import { Fragment, useState } from 'react';
-import { A, type Topic } from '../nen/app';
-import { DauTrang, Icon, KhungModule, LocDoKho, TocDoDoc } from '../nen/chung';
+import { A, chu, type Topic } from '../nen/app';
+import { AnhKho, DauTrang, Icon, KhungModule, NhanKho, TocDoDoc } from '../nen/chung';
+import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
 
 /* Bộ sưu tập từ vựng: lưới topic và bảng từ của một topic. Sổ tay của tôi: store.notebook[từ] = id topic */
@@ -20,44 +21,26 @@ const Loa = () => (
   </svg>
 );
 
-/* Ảnh bìa tự vẽ: nền chuyển màu, vài hình khối và 3 hình minh họa */
-function AnhBia({ t }: { t: Topic }) {
-  return (
-    <svg className="vt-cover" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" role="img" aria-label={'Ảnh bìa topic ' + t.name}>
-      <defs>
-        <linearGradient id={'g-' + t.id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor={t.c1} />
-          <stop offset="1" stopColor={t.c2} />
-        </linearGradient>
-      </defs>
-      <rect width="400" height="190" fill={`url(#g-${t.id})`} />
-      <circle cx="340" cy="30" r="70" fill="#fff" opacity=".45" />
-      <circle cx="40" cy="180" r="60" fill="#fff" opacity=".4" />
-      <rect x="150" y="120" width="120" height="120" rx="30" fill="#fff" opacity=".35" transform="rotate(18 210 180)" />
-      <text x="95" y="128" fontSize="74" textAnchor="middle">
-        {t.art[0]}
-      </text>
-      <text x="210" y="112" fontSize="88" textAnchor="middle">
-        {t.art[1]}
-      </text>
-      <text x="315" y="138" fontSize="62" textAnchor="middle">
-        {t.art[2]}
-      </text>
-    </svg>
-  );
-}
-
-let locNho = 'all'; /* giữ mức đang lọc khi vào một topic rồi quay ra */
+let locNho = 'all',
+  timNho = ''; /* giữ mức đang lọc, chữ đang tìm khi vào một topic rồi quay ra */
+const CAP = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 function DanhSach() {
   useDuLieu();
   const [loc, setLoc] = useState(locNho),
+    [tim, setTim] = useState(timNho),
     giu = useGiuCho(),
-    luu = Object.keys(so()).length;
+    luu = new Set(A.VTOPICS.flatMap((x) => x.words.map((w) => w[0]!)).filter((w) => so()[w])).size /* từ của bộ cũ không còn trong kho thì Sổ tay cũng không hiện */,
+    q = tim.trim().toLowerCase(),
+    /* tìm theo tên chủ đề hoặc theo một từ (tiếng Anh, tiếng Việt) có trong chủ đề */
+    khop = (t: Topic) => t.name.toLowerCase().includes(q) || t.words.some((w) => w[0]!.toLowerCase().startsWith(q) || (q.length > 1 && w[5]!.toLowerCase().includes(q))),
+    ds = A.VTOPICS.map((t, i) => ({ t, i })).filter(({ t }) => (loc === 'all' || t.level === loc) && (!q || khop(t)));
+  if (q) ds.sort((a, b) => Number(b.t.name.toLowerCase().includes(q)) - Number(a.t.name.toLowerCase().includes(q))); /* trùng tên chủ đề đứng trước */
+  const P = A.pager('vtopics', ds, { per: 12, key: loc + q });
   return (
     <div className="stack vt">
       <DauTrang
         ten={`${A.VTOPICS.length} chủ đề từ vựng`}
-        phu="Mỗi chủ đề 8 đến 10 từ, có hình, phiên âm và câu ví dụ."
+        phu={chu('vtS', 'Xếp từ A1 tới C2. Mỗi từ có phiên âm, nghĩa và câu ví dụ.')}
         ben={
           <a className="btn b-o" href="#/module/tu-vung/so-tay">
             <Icon ve="cards" s={16} />
@@ -70,17 +53,37 @@ function DanhSach() {
         thu={`${A.MODULES.vocab.trial} topic đầu`}
         moi={`miễn phí. Mở khóa cả ${A.VTOPICS.length} topic với giá ${A.money(A.MODULES.vocab.price)}. Sổ tay của tôi luôn dùng miễn phí.`}
       />
-      <LocDoKho ds={A.VTOPICS} muc={(t) => t.level} dang={loc} doi={(k, nut) => giu(nut, () => setLoc((locNho = k)))} />
-      <div className="vt-grid">
-        {A.VTOPICS.map((t, i) => {
-          if (!A.diffOk(loc, t.level)) return null;
-          const n = t.words.filter((w) => so()[w[0]]).length,
+      <div className="row v-tools">
+        <div className="filters" role="group" aria-label="Trình độ">
+          {['all', ...CAP].map((k) => {
+            const n = k === 'all' ? A.VTOPICS.length : A.VTOPICS.filter((t) => t.level === k).length;
+            return n ? (
+              <button key={k} data-lvl={k} aria-pressed={loc === k} onClick={(e) => giu(e.currentTarget, () => setLoc((locNho = k)))}>
+                {(k === 'all' ? 'Tất cả' : k) + ' '}
+                <small>{n}</small>
+              </button>
+            ) : null;
+          })}
+        </div>
+        <input
+          className="v-search"
+          type="search"
+          placeholder={chu('vtFind', 'Tìm chủ đề hoặc từ')}
+          aria-label={chu('vtFind', 'Tìm chủ đề hoặc từ')}
+          value={tim}
+          onChange={(e) => setTim((timNho = e.target.value))}
+        />
+      </div>
+      <div className="vt-grid" data-pgl="vtopics">
+        {P.rows.map(({ t, i }) => {
+          const n = t.words.filter((w) => so()[w[0]!]).length,
             N = t.words.length,
             khoa = A.modLocked('vocab', i);
           return (
             <a key={t.id} className={'vt-card' + (khoa ? ' locked' : '')} href={'#/module/tu-vung/' + t.id} data-buymod={khoa ? 'vocab' : undefined}>
               <div className="vt-img">
-                <AnhBia t={t} />
+                <AnhKho u={t.img} w={640} cls="vt-cover" />
+                {t.level ? <span className="vt-lvl">{t.level}</span> : null}
                 {khoa ? (
                   <span className="vt-lock">
                     <Icon ve="lock" s={14} />
@@ -90,7 +93,7 @@ function DanhSach() {
               </div>
               <div className="vt-body">
                 <h3>{t.name}</h3>
-                <small>{t.vi}</small>
+                <NhanKho k="VTOPICS" x={t} />
                 <div className="vt-prog">
                   <span className="vt-bar">
                     <i style={{ width: Math.round((n / N) * 100) + '%' }} />
@@ -102,6 +105,12 @@ function DanhSach() {
           );
         })}
       </div>
+      {ds.length ? null : (
+        <section className="card pad empty">
+          <p className="muted">{A.uiTx('vtNone', { q: tim.trim() })}</p>
+        </section>
+      )}
+      <Html h={P.html} />
     </div>
   );
 }
@@ -137,9 +146,14 @@ function MotTopic({ t }: { t: Topic }) {
   return (
     <div className="stack vt">
       <DauTrang
-        dau={<span className="vt-hd">{t.words[0][3]}</span>}
-        ten={t.name}
-        phu={`${t.vi} · ${t.words.length} từ · Đã lưu ${n}/${t.words.length} vào sổ tay`}
+        dau={<AnhKho u={t.img} w={256} cls="vt-hd" />}
+        ten={
+          <>
+            {t.name + ' '}
+            <NhanKho k="VTOPICS" x={t} />
+          </>
+        }
+        phu={`${t.level ? 'Trình độ ' + t.level + ' · ' : ''}${t.words.length} từ · Đã lưu ${n}/${t.words.length} vào sổ tay`}
         ben={
           <>
             <TocDoDoc />
@@ -171,10 +185,10 @@ function MotTopic({ t }: { t: Topic }) {
             </tr>
           </thead>
           <tbody>
-            {t.words.map(([w, loai, ipa, hinh, en, vi, muc, trai, dong, vd]) => {
+            {t.words.map(([w, loai, ipa, hinh, en, vi, muc, trai, dong, vd], i) => {
               const co = !!S[w];
               return (
-                <tr key={w} className={co ? 'on' : ''}>
+                <tr key={i} className={co ? 'on' : ''}>
                   <td className="c-add">
                     <button
                       className={'vt-plus' + (co ? ' on' : '')}
@@ -191,7 +205,7 @@ function MotTopic({ t }: { t: Topic }) {
                       <div>
                         <b>
                           {w + ' '}
-                          <em>{`(${loai})`}</em>
+                          {loai ? <em>{`(${loai})`}</em> : null}
                         </b>
                         <span className="ipa">{ipa}</span>
                       </div>
@@ -201,9 +215,7 @@ function MotTopic({ t }: { t: Topic }) {
                     </div>
                   </td>
                   <td className="c-img">
-                    <span className="vt-pic" role="img" aria-label={'Hình minh họa ' + w}>
-                      {hinh}
-                    </span>
+                    {hinh ? <AnhKho u={hinh} w={256} cls="vt-pic" alt={'Hình minh họa ' + w} /> : null}
                   </td>
                   <td data-h="Nghĩa (Anh)" className="c-en">
                     {en}
@@ -217,9 +229,9 @@ function MotTopic({ t }: { t: Topic }) {
                   <td data-h="Trái nghĩa">{trai || trong}</td>
                   <td data-h="Đồng nghĩa">
                     {dong
-                      ? dong.split(', ').map((x, i) => (
-                          <Fragment key={i}>
-                            {i ? <br /> : null}
+                      ? dong.split(', ').map((x, j) => (
+                          <Fragment key={j}>
+                            {j ? <br /> : null}
                             {x}
                           </Fragment>
                         ))
@@ -246,6 +258,6 @@ dangKy('vocab', (id) => {
     t = undefined;
   }
   return t
-    ? { title: 'Topic ' + t.name, crumb: ['#/module/tu-vung', 'Bộ sưu tập từ vựng'], edit: () => '#/bo-tu-vung', than: <MotTopic t={t} /> }
+    ? { title: t.name, crumb: ['#/module/tu-vung', 'Bộ sưu tập từ vựng'], edit: () => '#/bo-tu-vung', than: <MotTopic t={t} /> }
     : { title: 'Bộ sưu tập từ vựng', crumb: ['#/module', 'Module khác'], edit: () => '#/bo-tu-vung', than: <DanhSach /> };
 });

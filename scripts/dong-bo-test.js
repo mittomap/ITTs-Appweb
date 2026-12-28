@@ -65,6 +65,11 @@ const boChuThich = (s) => s.replace(/\/\*[\s\S]*?\*\//g, (x) => x.replace(/[^\n]
     const cu6 = Object.entries(J).map(([t, l]) => [t, l, C.suaLuc(ROOT, C.fileCua(mau(t)))]).filter(([, l, m]) => m && m > l).map(([t, l, m]) => `${t}: chụp ${C.gio(l)}, màn sửa ${C.gio(m)}`);
     canh(cu6, 'ảnh, clip phần khách mới bằng màn hình (node scripts/anh-khach.js, node scripts/clip-khach.js <tên>)'); }
 
+  /* 6b. GitHub Pages giới hạn 1 GB cho cả nhánh: ảnh, file nghe OLMS cộng các bản đóng gói rất dễ vượt (28/12/2026) */
+  try { const r = require('child_process').execSync('git ls-files -z', { cwd: ROOT, maxBuffer: 1 << 26 }).toString().split('\0').filter(Boolean);
+    const mb = Math.round(r.reduce((t, f) => { try { return t + fs.statSync(path.join(ROOT, f)).size; } catch (e) { return t; } }, 0) / 1048576);
+    check(mb < 950, `cả repo nặng ${mb} MB, GitHub Pages cho tối đa 1024 MB (quá thì chuyển assets/olms/ sang kho riêng, docs/04 dòng 14)`); } catch (e) {}
+
   /* 7. Phía web: app đổi mà web còn trỏ link cũ thì lỗi ở đây; giá, ảnh web chậm hơn app thì báo XEM (--chat: lỗi) */
   const kw = WEB && path.join(WEB, 'scripts/kiem-tra-dong-bo.js');
   /* CI chỉ cài Playwright ở repo app: chỉ cho phía web chỗ tìm, không thì mọi lượt CI đỏ */

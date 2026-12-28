@@ -2,52 +2,9 @@
    Trung tâm tự soạn theo dạng đề VSTEP, không phải đề thi chính thức. */
 (function (A) {
   /* ---------- Từ vựng theo chủ đề (ngoài các buổi học) ---------- */
-  A.VOCAB_TOPICS = [
-    ['Công việc', [
-      ['apply for a job', 'nộp đơn xin việc', 'She applied for a job at a bank last month.'],
-      ['colleague', 'đồng nghiệp', 'My colleagues are friendly and helpful.'],
-      ['deadline', 'hạn chót', 'We have to finish the report before the deadline.'],
-      ['salary', 'lương', 'The salary is good, but the hours are long.'],
-      ['work overtime', 'làm thêm giờ', 'I often work overtime at the end of the month.'],
-      ['promotion', 'sự thăng chức', 'He got a promotion after two years.']]],
-    ['Du lịch', [
-      ['destination', 'điểm đến', 'Da Nang is a popular destination for families.'],
-      ['book in advance', 'đặt trước', 'It is cheaper to book flights in advance.'],
-      ['sightseeing', 'tham quan', 'We spent the morning sightseeing in the Old Quarter.'],
-      ['souvenir', 'quà lưu niệm', 'I bought a small souvenir for my mother.'],
-      ['local cuisine', 'ẩm thực địa phương', 'Trying the local cuisine is the best part of travelling.'],
-      ['jet lag', 'mệt do lệch múi giờ', 'I had terrible jet lag after the flight to London.']]],
-    ['Sức khỏe', [
-      ['balanced diet', 'chế độ ăn cân bằng', 'A balanced diet includes fruit and vegetables.'],
-      ['work out', 'tập thể dục', 'I work out at the gym three times a week.'],
-      ['stay up late', 'thức khuya', 'Try not to stay up late before an exam.'],
-      ['stressed', 'căng thẳng', 'Many students feel stressed during exam season.'],
-      ['recover', 'hồi phục', 'It took her a week to recover from the flu.'],
-      ['symptom', 'triệu chứng', 'A high temperature is a common symptom of flu.']]],
-    ['Giáo dục', [
-      ['tuition fee', 'học phí', 'Tuition fees at private universities are quite high.'],
-      ['take notes', 'ghi chép', 'Remember to take notes during the lecture.'],
-      ['revise', 'ôn tập', 'I revise vocabulary for twenty minutes every evening.'],
-      ['scholarship', 'học bổng', 'She won a scholarship to study in Australia.'],
-      ['graduate', 'tốt nghiệp', 'He graduated from university in 2020.'],
-      ['online course', 'khóa học trực tuyến', 'Online courses let you study at your own pace.']]],
-    ['Môi trường', [
-      ['pollution', 'sự ô nhiễm', 'Air pollution is a serious problem in big cities.'],
-      ['recycle', 'tái chế', 'We recycle paper, glass and plastic at home.'],
-      ['renewable energy', 'năng lượng tái tạo', 'Solar power is a type of renewable energy.'],
-      ['climate change', 'biến đổi khí hậu', 'Climate change causes more floods and storms.'],
-      ['reduce waste', 'giảm rác thải', 'Bringing your own bag helps reduce waste.'],
-      ['endangered', 'có nguy cơ tuyệt chủng', 'Many endangered animals live in this forest.']]],
-    ['Công nghệ', [
-      ['device', 'thiết bị', 'Please turn off all electronic devices.'],
-      ['download', 'tải xuống', 'You can download the app for free.'],
-      ['social media', 'mạng xã hội', 'Teenagers spend hours on social media every day.'],
-      ['addicted to', 'nghiện', 'Some children are addicted to video games.'],
-      ['go online', 'lên mạng', 'I usually go online to check the news.'],
-      ['password', 'mật khẩu', 'Never share your password with anyone.']]]
-  ];
+  A.VOCAB_TOPICS = [];
 
-  /* ---------- Bài chép chính tả bổ sung ---------- */
+  /* ---------- Bài chép mẫu cho Luyện gõ nhanh (Nghe chép chính tả có kho riêng: data/chep.js) ---------- */
   A.COPY_EXTRA = [
     { lv: 'short', title: 'Giới thiệu bản thân', text: 'My name is Lan and I come from a small town near Hanoi.' },
     { lv: 'short', title: 'Thói quen', text: 'I usually have breakfast at home before I go to work.' },
