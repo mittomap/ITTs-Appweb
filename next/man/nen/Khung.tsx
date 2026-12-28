@@ -153,12 +153,15 @@ function NutGio() {
     </a>
   );
 }
+/* Nút Quản trị đứng ngay trước nút Hồ sơ (khách: trước nút Đăng nhập), anh 28/12/2026 */
+const NutQuanTri = () => <Html h={A.adminToggle ? A.adminToggle() : ''} />;
 /* Cụm nút bên phải thanh trên. Sự kiện bấm nghe chung ở document (login.js, hub.js, streak.js) */
 function CumNut() {
   const chung = (
     <>
       <NutGio />
       {A.tourBtn ? <Html h={A.tourBtn()} /> : null}
+      <NutQuanTri />
     </>
   );
   return A.auth?.guest ? (
@@ -214,8 +217,7 @@ function ThanhTren({ v, L, gon }: { v: Man; L: MucMenu[] | null; gon: boolean })
       ) : (
         <h1>{v.title}</h1>
       )}
-      <Html h={A.adminToggle ? A.adminToggle() : ''} />
-      <div className="stats">{gon ? null : <CumNut />}</div>
+      <div className="stats">{gon ? <NutQuanTri /> : <CumNut />}</div>
     </header>
   );
 }

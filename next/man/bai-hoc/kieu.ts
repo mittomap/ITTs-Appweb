@@ -10,6 +10,7 @@ export type Cau = CauDe & {
   note?: string;
   plain?: unknown;
   script?: string;
+  sampleAudio?: string; /* câu nói: file đọc bài mẫu, nghe được sau khi nói xong */
   text?: string[];
   qs?: Cau[];
   acc?: string[];

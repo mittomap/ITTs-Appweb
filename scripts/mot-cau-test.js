@@ -9,7 +9,7 @@ let bad = 0; const ok = (c, t, x) => { if (!c) { bad++; console.log('✗', t, x 
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 850 } }); p.setDefaultTimeout(8000); const loi = []; p.on('pageerror', (e) => loi.push(e.message));
   const sach = () => p.evaluate(() => { const s = App.store.get(); s.lessons = {}; s.unlockAll = true; App.store.save(); });
   await p.goto(B); await p.waitForFunction(() => window.App && App.store && App.VSTEP_SESSIONS); await p.waitForTimeout(600); await sach();
-  const khoa = await p.evaluate(() => [App.MAIN_COURSE].concat(Object.keys(App.COURSE_SESSIONS)));
+  const khoa = await p.evaluate(() => [App.MAIN_COURSE].concat(Object.keys(App.COURSE_SESSIONS)).filter((c) => !(App.findCourse(c) || {}).draft));
   /* 1. Mọi câu của mọi bài */
   for (const c of khoa) {
     if (chi && !chi.split(',').includes(c)) continue; if (!await p.evaluate((c) => !!App.findCourse(c), c)) continue;
