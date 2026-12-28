@@ -19,9 +19,10 @@ await build({ entryPoints: [path.join(GOC, 'lib/may-chu/index.ts')], bundle: tru
 const { xuLy } = await import(pathToFileURL(ra).href);
 const c = new pg.Client({ connectionString: U, ssl: sslDb(U) }); await c.connect();
 const q = async (s, v) => (await c.query(s, v)).rows;
-const bang = (await q("select tablename t from pg_tables where schemaname = 'public' and tablename <> 'schema_migrations'")).map((x) => x.t);
+const bang = (await q("select tablename t from pg_tables where schemaname = 'public'")).map((x) => x.t);
 await c.query('truncate ' + bang.join(', ') + ' cascade');
-for (const [k, v] of [['ROOM_p1', '81234567890|pw1'], ['ROOM_p2', '81234567891|pw2'], ['MENTOR_CFG', cu.props?.MENTOR_CFG || JSON.stringify({ slots: [{ from: '00:00', to: '23:59' }], days: [0, 1, 2, 3, 4, 5, 6] })]]) await c.query('insert into settings (key, value) values ($1, $2)', [k, v]);
+await c.query("insert into mentor_rooms (code, zoom_meeting_number, zoom_passcode) values ('p1', '81234567890', 'pw1'), ('p2', '81234567891', 'pw2')");
+await c.query('insert into mentor_desk (schedule) values ($1)', [cu.props?.MENTOR_CFG || JSON.stringify({ slots: [{ from: '00:00', to: '23:59' }], days: [0, 1, 2, 3, 4, 5, 6] })]);
 
 const moi = async (o) => { const p = {}; for (const k in o) p[k] = typeof o[k] === 'object' ? JSON.stringify(o[k]) : String(o[k]); return JSON.parse(JSON.stringify(await xuLy(p))); };
 /* Thay giờ và mã ngẫu nhiên bằng ký hiệu; vé Zoom (JWT có giờ ký) chỉ so phần cố định */

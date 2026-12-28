@@ -1,5 +1,5 @@
 -- SINH RA bởi next/scripts/so-do.mjs (cd next && npm run so-do), không sửa tay, không chạy file này. Muốn đổi bảng thì thêm file trong next/bang.
--- Database app The Tutors, phiên bản 9: 27 bảng, 203 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
+-- Database app The Tutors, phiên bản 11: 26 bảng, 224 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
 
 -- ==================== Kho bài học và kho đề ====================
 -- Khóa, bài học, đề Luyện tập, đề Thi thử, từng câu hỏi
@@ -177,11 +177,13 @@ create table accounts (
   data                    json not null default '{}',              -- Dữ liệu học, khóa đã mua, đơn, Mentor còn lại...
   created_at              timestamptz not null default now(),      -- Lúc tạo
   updated_at              timestamptz not null default now(),      -- Lúc lưu gần nhất
+  failed_logins           jsonb not null default '{}'::jsonb,      -- Số lần sai mật khẩu trong một giờ, theo từng mạng
   CHECK ((login_phone ~ '^0[0-9]{9}$'::text)),
   FOREIGN KEY (id) REFERENCES profiles(id) DEFERRABLE INITIALLY DEFERRED,
   PRIMARY KEY (id),
   UNIQUE (login_phone)
 );
+create index accounts_created_at_idx on accounts (created_at);
 
 -- Thông tin cá nhân học viên. Quan hệ 1 - 1 với accounts: mỗi tài khoản đúng một hồ sơ, xóa tài khoản thì hồ sơ xóa theo.
 create table profiles (
@@ -279,6 +281,7 @@ create table homework (
   graded_at         timestamptz,                             -- Lúc chấm. Trống là chưa chấm
   data              jsonb not null,                          -- Bài làm, điểm, lời nhận xét
   last_submitted_at timestamptz not null default now(),      -- Lần nộp gần nhất. Với tài liệu là lúc nhận
+  images            bytea[] not null default '{}'::bytea[],  -- Ảnh bài nộp theo thứ tự, tối đa 3 ảnh. Danh sách bài không đọc cột này
   CHECK ((entry_type = ANY (ARRAY['d'::text, 't'::text]))),
   PRIMARY KEY (id),
   UNIQUE (code)
@@ -286,17 +289,61 @@ create table homework (
 create index homework_entry_type_last_submitted_at_idx on homework (entry_type, last_submitted_at DESC);
 create index homework_learner_key_idx on homework (learner_key);
 
--- Ảnh bài nộp. Mỗi bài tối đa 3 ảnh.
-create table homework_images (
-  sort_order  int not null,   -- PK. Ảnh thứ mấy
-  homework_id uuid not null,  -- PK. FK. Của bài nộp nào
-  image       bytea not null, -- File ảnh
-  FOREIGN KEY (homework_id) REFERENCES homework(id) ON DELETE CASCADE,
-  PRIMARY KEY (homework_id, sort_order)
+-- ==================== Hỏi Mentor ====================
+-- Mentor, phòng, giờ trực, lượt xếp hàng gọi video, câu hỏi nhắn, buổi cộng bù, sự cố
+
+-- Mentor. Tài khoản Mentor, ca trực, số lượt đã gặp. Thêm một dòng mã admin để đếm lượt do quản trị trực.
+create table mentors (
+  id              uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  code            text not null,                           -- Mã Mentor trong app, không trùng
+  name            text not null default '',                -- Tên
+  in_team         boolean not null default true,           -- Có trong danh sách ở admin. Mentor đã xóa và dòng admin là false, chỉ còn giữ thống kê
+  is_active       boolean not null default true,           -- Đang dùng. Tắt thì mã đăng nhập không vào được Cổng Mentor
+  is_trial        boolean not null default false,          -- Tài khoản dùng thử
+  pronoun         text not null default '',                -- Gọi là thầy hay cô
+  voice           text not null default '',                -- Giọng câu gọi vào phòng: nu, nam
+  room_codes      text[] not null default '{}',            -- Được trực phòng nào
+  shifts          json not null default '[]',              -- Ca trực trong tuần
+  login_code_hash text not null default '',                -- Mã đăng nhập đã băm. Trống là chưa có mã
+  locked_at       timestamptz,                             -- Lúc quản trị mời ra và khóa
+  sort_order      int not null default 0,                  -- Thứ tự trong danh sách
+  session_count   int not null default 0,                  -- Số lượt đã gặp
+  total_minutes   int not null default 0,                  -- Tổng số phút
+  daily_sessions  json not null default '{}',              -- Số lượt mỗi ngày, 35 ngày gần nhất
+  rating_total    int not null default 0,                  -- Tổng điểm đánh giá
+  rating_count    int not null default 0,                  -- Số lần đánh giá
+  PRIMARY KEY (id),
+  UNIQUE (code)
 );
 
--- ==================== Hỏi Mentor ====================
--- Lượt xếp hàng gọi video, câu hỏi nhắn, buổi cộng bù, sự cố
+-- Phòng Mentor. Phòng Zoom đã nối và ai đang trực. Mật mã phòng Zoom nằm ở đây, ai đọc được bảng là thấy.
+create table mentor_rooms (
+  id                  uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  code                text not null,                           -- Mã phòng trong app, không trùng, vd p1
+  zoom_meeting_number text,                                    -- Số phòng họp Zoom. Chữ rỗng là đã gỡ, null là chưa nối lần nào
+  zoom_passcode       text,                                    -- Mật mã phòng Zoom
+  zoom_url            text,                                    -- Link mời vào Zoom
+  zoom_name           text,                                    -- Tên phòng, dùng khi không hỏi được Zoom
+  current_shift       json,                                    -- Ca đang mở: ai trực, nhịp báo gần nhất. Null là không ai trực
+  PRIMARY KEY (id),
+  UNIQUE (code)
+);
+
+-- Quầy trực Mentor. Chỉ một dòng: giờ trực chung và tình hình trong ngày.
+create table mentor_desk (
+  id             uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  is_single      boolean not null default true,           -- Luôn đúng và không trùng, để bảng chỉ có một dòng
+  schedule       json,                                    -- Khung giờ trực, danh sách phòng, luật hàng chờ, admin gửi sang. Null là dùng mặc định
+  demo_login     json,                                    -- Mã dùng thử của Cổng Mentor. Null là dùng mặc định
+  shift_date     date,                                    -- Hàng chờ đang là của ngày nào
+  late_requests  json not null default '[]',              -- Người xin vào lúc sắp hết ca
+  closed_devices json not null default '{}',              -- Máy vừa kết thúc ca, không cho tự mở lại
+  zoom_cache     jsonb not null default '{}'::jsonb,      -- Bản đệm hỏi Zoom: tên phòng, vé gọi Zoom, có hạn. Xóa thì máy chủ hỏi lại Zoom
+  failed_logins  jsonb not null default '{}'::jsonb,      -- Mạng nào đang thử sai mật khẩu quản trị, mã Mentor trong 10 phút
+  CHECK (is_single),
+  PRIMARY KEY (id),
+  UNIQUE (is_single)
+);
 
 -- Lượt gặp Mentor. Mỗi lần xếp hàng gọi video là một dòng.
 create table mentor_sessions (
@@ -356,8 +403,8 @@ create table mentor_issues (
   UNIQUE (code)
 );
 
--- ==================== Phản ánh và hệ thống ====================
--- Phản ánh lỗi, câu trợ lý chưa trả lời được, cài đặt máy chủ, sổ nâng cấp
+-- ==================== Phản ánh, trợ lý ====================
+-- Phản ánh lỗi, câu trợ lý chưa trả lời được
 
 -- Phản ánh lỗi nội dung. Học viên bấm báo câu sai. Giữ 500 dòng mới nhất.
 create table content_reports (
@@ -385,32 +432,3 @@ create table assistant_misses (
   UNIQUE (code)
 );
 create index assistant_misses_question_miss_type_idx on assistant_misses (lower(question), miss_type);
-
--- Cài đặt máy chủ. Mỗi cài đặt một dòng. Khóa máy chủ, khóa Zoom API không nằm ở đây. Mật mã phòng Zoom và mã dùng thử Mentor thì có, ai đọc được bảng là thấy.
-create table settings (
-  key        text not null,                      -- PK. Tên cài đặt
-  value      text not null,                      -- Giá trị ở dạng chữ hoặc JSON, tùy tên
-  updated_at timestamptz not null default now(), -- Lúc sửa gần nhất
-  PRIMARY KEY (key)
-);
-
--- Bộ đếm và bản đệm. Dữ liệu tạm, tự hết hạn. Xóa hết cũng không mất gì.
-create table cache (
-  key        text not null,        -- PK. Tên bộ đếm
-  value      text not null,        -- Giá trị
-  expires_at timestamptz not null, -- Hết hạn lúc nào
-  PRIMARY KEY (key)
-);
-create index cache_expires_at_idx on cache (expires_at);
-
--- Sổ nâng cấp database. Database đang ở phiên bản nào.
-create table schema_migrations (
-  name           text not null,                                               -- PK. Tên file nâng cấp
-  checksum       text not null,                                               -- Dấu nội dung file, để biết file bị sửa
-  applied_at     timestamptz not null default now(),                          -- Lúc chạy
-  schema_version int generated always as (("left"(name, 3))::integer) stored, -- Số phiên bản, lấy từ tên file
-  duration_ms    int,                                                         -- Chạy mất bao lâu, mili giây
-  app_version    text not null default '',                                    -- Bản app nào chạy
-  PRIMARY KEY (name)
-);
-create unique index schema_migrations_schema_version_idx on schema_migrations (schema_version);

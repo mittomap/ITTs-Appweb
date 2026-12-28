@@ -178,8 +178,10 @@ Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `sc
 
 ## Nâng cấp database theo phiên bản
 
-- Mỗi phiên bản là một file `next/bang/NNN_ten_viec.sql`, chạy đúng một lần, theo thứ tự, mỗi file một giao dịch: hỏng giữa chừng thì database ở nguyên phiên bản trước. Bảng `schema_migrations` ghi số, tên, dấu của file, giờ chạy, bao lâu.
-- Đổi bảng thì **tạo file mới** (`npm run tao-bang -- --moi ten-viec`), không sửa file đã chạy: lệnh so dấu, lệch thì dừng. Chỉ thêm; bỏ hay đổi tên cột thì làm hai lần triển khai (thêm cột mới và chép sang trước, bỏ cột cũ sau), vì lúc triển khai bản mới và bản cũ cùng chạy vài phút.
+- Dùng migration chuẩn: thư viện `node-pg-migrate`, mỗi phiên bản là một file `next/bang/NNN_ten_viec.sql`, chạy đúng một lần, theo thứ tự. Các file còn thiếu chạy chung một giao dịch: hỏng ở đâu thì database đứng nguyên như trước khi chạy.
+- Sổ ghi đã chạy file nào do thư viện tự giữ ở `migrations.pgmigrations`, ngoài schema `public` nên không lẫn với bảng của app. Không sửa tay, không xóa: mất sổ thì lần triển khai sau dừng lại. Sao lưu bằng `pg_dump` thì lấy cả hai schema, không thêm `-n public`.
+- `npm run tao-bang` bọc thư viện này để thêm: chép sổ kiểu cũ (`app_migrations`) sang một lần, dừng khi gặp database của ứng dụng khác, `--xem`, `--toi`, `--moi`. Kết nối thẳng tới Neon, không qua bộ gom, để khóa chống chạy hai lượt giữ được; lượt sau chờ tối đa một phút.
+- Đổi bảng thì **tạo file mới** (`npm run tao-bang -- --moi ten-viec`), không sửa file đã chạy, vì không ai chạy lại nó: database thật và database mới sẽ khác nhau. `kiem-bang` giữ dấu các file đã chạy thật, triển khai xong thì thêm dấu file mới vào đó. Chỉ thêm; bỏ hay đổi tên cột thì làm hai lần triển khai (thêm cột mới và chép sang trước, bỏ cột cũ sau), vì lúc triển khai bản mới và bản cũ cùng chạy vài phút.
 - Lần đầu database phải trống: thấy bảng của ứng dụng khác thì lệnh dừng, triển khai báo hỏng.
 - Vercel tự nâng cấp khi triển khai bản chính. Database mới hơn mã (vừa quay về bản triển khai cũ) thì lệnh dừng và báo.
 - `/api/suc-khoe` trả `phienBan` (database đang ở) và `phienBanCan` (mã cần); thiếu thì `ok: false`.
@@ -191,8 +193,8 @@ Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `sc
 - Mã có nghĩa (mã khóa, bài, đề, đơn, hồ sơ, lượt gặp...) nằm ở cột `code`, không trùng. **App, admin, file bài vẫn gọi bằng mã này dưới tên `id`**; máy chủ đổi qua lại (`code id` trong câu select). uuid không ra khỏi máy chủ.
 - Cần biết trước sau thì dùng cột số tự tăng (`content_versions.version_number`, `content_changes.change_number`), không xếp theo `id`. Cột `last_changed_version` là số bản xuất bản, không phải khóa ngoại.
 - Xuất bản lại một bài, một đề thì `id` của bài, đề giữ nguyên; `id` của câu thì đổi.
-- Chưa có cột `id`: `lesson_parts`, `homework_images`, `content_packs` (khóa ghép), `settings`, `cache`, `content_drafts`, `content_sources`, `schema_migrations` (tên là khóa), `orphan_lessons` (không khóa). Chờ anh quyết.
-- **Lần triển khai đầu tiên lên phiên bản 8, 9:** bản app cũ không đọc được bảng mới, nên máy chủ báo lỗi từ lúc nâng cấp tới lúc bản mới lên (không ghi sai dữ liệu). `vercel-build` dựng app xong mới nâng cấp để khoảng này ngắn. Trước đó tạo một nhánh Neon làm bản lưu, chọn lúc không ai xuất bản nội dung. Lệnh sau bước nâng cấp mà hỏng thì sửa rồi triển khai lại ngay, không lùi được.
+- Chưa có cột `id`: `lesson_parts`, `content_packs` (khóa ghép), `content_drafts`, `content_sources` (tên là khóa), `orphan_lessons` (không khóa). Chờ anh quyết.
+- **Lần triển khai đầu tiên lên phiên bản 8, 9, 10, 11:** bản app cũ không đọc được bảng mới, nên máy chủ báo lỗi từ lúc nâng cấp tới lúc bản mới lên (không ghi sai dữ liệu). `vercel-build` dựng app xong mới nâng cấp để khoảng này ngắn. Trước đó tạo một nhánh Neon làm bản lưu, chọn lúc không ai xuất bản nội dung. Lệnh sau bước nâng cấp mà hỏng thì sửa rồi triển khai lại ngay, không lùi được.
 
 ## Tên bảng, tên cột (phiên bản 9, 28/12/2026)
 
@@ -202,6 +204,38 @@ Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `sc
 - Thêm bảng, thêm cột: viết `comment on` trong cùng file nâng cấp, thêm lời mô tả ở `mo-ta.mjs`, `vi-sao.mjs`. `npm run kiem-so-do` báo chỗ thiếu.
 - App, admin vẫn gửi, nhận tên trường như cũ; chỉ câu lệnh SQL trong `lib/may-chu/` đổi. Trường bên trong cột `data`, giá trị `de`, `thi` không đổi.
 - Không còn tiền tố nên database của app phải riêng, không dùng chung với web giới thiệu.
+
+## Bỏ `settings`, `cache`, `schema_migrations` (phiên bản 10, 28/12/2026)
+
+Anh yêu cầu bỏ ba bảng này, phần còn dùng chuyển sang chỗ khác. Dữ liệu cũ được `010_bo_ba_bang.sql` chép sang; gặp cài đặt lạ thì dừng, không xóa.
+
+| Trước | Nay |
+|---|---|
+| `settings`: danh sách Mentor, thống kê | `mentors`, mỗi Mentor một dòng |
+| `settings`: phòng Zoom, ca đang mở | `mentor_rooms`, mỗi phòng một dòng |
+| `settings`: giờ trực, mã dùng thử, tình hình trong ngày | `mentor_desk`, đúng một dòng |
+| `cache`: đếm sai mật khẩu, gửi dồn | `rate_limits`, tới phiên bản 11 thì bỏ (mục dưới) |
+| `cache`: tên phòng, vé gọi Zoom | `mentor_desk.zoom_cache` |
+| `schema_migrations` | sổ của `node-pg-migrate`, ngoài các bảng của app |
+
+- `lib/may-chu/kho-mentor.ts` đổi qua lại giữa tên cũ (`MENTOR_CFG`, `ROOM_p1`...) mà `mentor.ts` dùng và cột trong bảng. Thêm một cài đặt mới thì sửa cả chiều đọc và chiều ghi ở file này, không thì máy chủ báo lỗi.
+- Xóa Mentor ở admin: dòng vẫn còn với `in_team` là false để giữ thống kê, mã đăng nhập bị xóa.
+
+## Bỏ `rate_limits`, `homework_images` (phiên bản 11, 28/12/2026)
+
+Anh yêu cầu bỏ hai bảng này. Việc chặn vẫn giữ, chỉ đổi chỗ đếm:
+
+| Chặn gì | Mức | Đếm ở đâu |
+|---|---|---|
+| Dò mật khẩu học viên | 10 lần sai một giờ từ một mạng, 60 lần từ mọi nơi | `accounts.failed_logins` |
+| Dò mật khẩu quản trị, mã Mentor | 20 mật khẩu khác nhau trong 10 phút từ một mạng | `mentor_desk.failed_logins`, giữ 500 mạng, ưu tiên mạng đang bị chặn |
+| Tạo tài khoản hàng loạt | 600 tài khoản một giờ, cả hệ thống | đếm dòng mới ở `accounts` |
+| Gửi bài nộp dồn | 60 lượt trong 6 giờ mỗi học viên; người mới bị chặn khi cả hệ thống có 400 bài một giờ | đếm ở `homework`, theo `data.luot` (giờ của từng lần nộp) |
+| Gửi hồ sơ thi dồn | 20 lượt trong 6 giờ mỗi học viên, 200 lượt một giờ cả hệ thống | đếm lịch sử trong `exam_registrations.data.hist` |
+
+- Hai mục gửi dồn chỉ đếm lượt đã nhận: gửi sai, gửi lại y hệt không tính. Học viên xóa hồ sơ thi vừa gửi thì thông tin mất ngay, còn cái vỏ trống có `data.an` để vẫn đếm được, dọn sau 6 giờ; danh sách không hiện dòng này. Đổi câu "Học viên gửi thông tin", "Học viên sửa thông tin" thì sửa ở hằng `GUI`, `SUA` trong `thi.ts`.
+- Xóa bài, hồ sơ quá 12 tháng: mỗi máy chủ tự nhớ, 6 giờ làm một lần (`toiLuot`).
+- `homework.images` là danh sách ảnh theo thứ tự (`bytea[]`, tối đa 3). Đọc danh sách bài thì chọn đúng cột `data`, không `select *`, không thì kéo cả ảnh. Một ảnh: `images[số ảnh + 1]`.
 
 ## Tài khoản và hồ sơ (28/12/2026)
 

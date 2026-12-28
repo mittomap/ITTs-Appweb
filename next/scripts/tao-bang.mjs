@@ -1,17 +1,17 @@
-/* Phiên bản database. Mỗi lần đổi bảng là một file bang/<số>_<tên>.sql, chạy lần lượt theo số, mỗi file một giao dịch: hỏng giữa chừng thì database đứng nguyên ở phiên bản trước.
+/* Phiên bản database. Mỗi lần đổi bảng là một file bang/<số>_<tên>.sql, chạy lần lượt theo số bằng node-pg-migrate, chung một giao dịch: hỏng ở đâu thì database đứng nguyên như trước khi chạy.
    npm run tao-bang                     nâng lên phiên bản mới nhất (Vercel tự gọi khi triển khai bản chính); chạy lại nhiều lần không sao
    npm run tao-bang -- --xem            đang ở phiên bản nào, còn phiên bản nào chưa chạy; không đổi gì
    npm run tao-bang -- --toi 2          chỉ nâng tới phiên bản 2 (để thử từng bước)
    npm run tao-bang -- --moi them_diem  tạo sẵn file cho phiên bản kế tiếp
    Cần URL_DATABASE (trừ --moi). File đã chạy thì không sửa nữa: muốn đổi hay quay lại thì thêm phiên bản mới. */
-import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { runner } from 'node-pg-migrate';
 import pg from 'pg';
 import { GOC, sslDb, urlDb } from './env.mjs';
 
 const lay = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] || '' : undefined; }, dung = (m) => { console.error('✗', m); process.exit(1); };
-const thuMuc = process.env.THU_MUC_BANG || path.join(GOC, 'bang'), F = readdirSync(thuMuc).filter((x) => /^\d{3}_.*\.sql$/.test(x)).sort().map((name) => ({ name, so: +name.slice(0, 3) }));
+const thuMuc = process.env.THU_MUC_BANG || path.join(GOC, 'bang'), F = readdirSync(thuMuc).filter((x) => /^\d{3}_.*\.sql$/.test(x)).sort().map((name) => ({ name, ten: name.slice(0, -4), so: +name.slice(0, 3) }));
 F.forEach((f, i) => { if (f.so !== i + 1) dung(`Số phiên bản phải liền nhau: chờ ${i + 1}, gặp ${f.name}`); });
 
 const moi = lay('--moi'), toi = lay('--toi'), xem = process.argv.includes('--xem');
@@ -24,38 +24,40 @@ const den = toi === undefined ? F.length : +toi; if (!Number.isInteger(den) || d
 /* Bản thử của Vercel (Preview) không tự sửa bảng: lỡ dùng chung database với bản chính thì bản chính hỏng */
 if (!xem && process.env.VERCEL_ENV && process.env.VERCEL_ENV !== 'production') { console.log('Bản thử: bỏ qua tạo bảng. Cần thì chạy tay npm run tao-bang với database thử.'); process.exit(0); }
 const u = urlDb(); if (!u) dung('Chưa đặt URL_DATABASE');
-const VF = path.join(GOC, '..', 'version.json'), appV = existsSync(VF) ? String(JSON.parse(readFileSync(VF, 'utf8')).v || '') : '';
-const c = new pg.Client({ connectionString: u, ssl: sslDb(u), connectionTimeoutMillis: 10000 });
-/* Sổ nâng cấp: từ phiên bản 9 là schema_migrations, trước đó là app_migrations với tên cột cũ */
-const SO_MOI = { bang: 'schema_migrations', sum: 'checksum', at: 'applied_at', ms: 'duration_ms', app: 'app_version' }, SO_CU = { bang: 'app_migrations', sum: 'sum', at: 'at', ms: 'ms', app: 'app_v' };
-const co = async (t) => (await c.query('select to_regclass($1) t', ['public.' + t])).rows[0].t !== null, soSach = async () => ((await co(SO_MOI.bang)) ? SO_MOI : SO_CU);
-const daChay = async () => { const S = await soSach(); return new Map((await co(S.bang)) ? (await c.query(`select * from ${S.bang} order by name`)).rows.map((x) => [x.name, { at: x[S.at], ms: x[S.ms] }]) : []); };
+/* Sổ "đã chạy file nào" do node-pg-migrate tự giữ ở migrations.pgmigrations, ngoài schema public nên không lẫn với bảng của app.
+   Database nâng cấp từ trước 28/12/2026 có sổ cũ (app_migrations): chép sang một lần, các phiên bản đã chạy không chạy lại */
+const SO = 'migrations.pgmigrations', im = () => {};
+/* Khóa chống hai lượt cùng chạy của node-pg-migrate theo kết nối: qua bộ gom kết nối của Neon thì không giữ được, nên nối thẳng */
+const c = new pg.Client({ connectionString: u.replace(/(@ep-[\w-]+?)-pooler\./, '$1.'), ssl: sslDb(u), connectionTimeoutMillis: 10000 });
+const hoi = async (s, v) => (await c.query(s, v)).rows, co = async (t) => (await hoi('select to_regclass($1) t', [t]))[0].t !== null;
+const soCu = async () => { for (const [t, at] of [['public.schema_migrations', 'applied_at'], ['public.app_migrations', 'at']]) if (await co(t)) return hoi(`select replace(name, '.sql', '') name, ${at} as at from ${t} order by name`); return []; };
+const daChay = async () => ((await co(SO)) ? hoi(`select name, run_on at time zone 'UTC' as at from ${SO} order by id`) : soCu());
 try {
-  await c.connect();
-  const D0 = await daChay().catch((e) => { if (e.code === '42P01') return daChay(); throw e; }), /* lượt triển khai khác vừa đổi tên sổ: đọc lại */ la = [...D0.keys()].filter((n) => !F.some((f) => f.name === n));
+  await c.connect(); await c.query("set lock_timeout = '60s'; set timezone = 'UTC'"); /* lượt khác đang nâng cấp, hoặc bảng đang bận: chờ tối đa một phút rồi báo lỗi */
+  if (!xem) await c.query("select pg_advisory_lock(hashtextextended('itts-app|tao-bang', 0))"); /* hai lần triển khai cùng lúc thì chạy lần lượt; ngắt kết nối là nhả */
+  const D0 = await daChay(), la = D0.filter((x) => !F.some((f) => f.ten === x.name));
   if (xem) {
-    console.log(`Database đang ở phiên bản ${D0.size}, mã nguồn có ${F.length} phiên bản.`);
-    F.forEach((f) => { const x = D0.get(f.name); console.log(x ? '✓' : '○', f.name, x ? `${x.at.toISOString().slice(0, 16).replace('T', ' ')} UTC${x.ms ? `, ${x.ms} ms` : ''}` : 'chưa chạy'); });
+    console.log(`Database đang ở phiên bản ${D0.length}, mã nguồn có ${F.length} phiên bản.`);
+    F.forEach((f) => { const x = D0.find((y) => y.name === f.ten); console.log(x ? '✓' : '○', f.name, x ? `${x.at.toISOString().slice(0, 16).replace('T', ' ')} UTC` : 'chưa chạy'); });
   }
-  if (la.length) throw new Error(`Database mới hơn mã nguồn (có ${la.join(', ')}). Lấy mã mới nhất rồi chạy lại`);
+  if (la.length) throw new Error(`Database mới hơn mã nguồn (có ${la.map((x) => x.name).join(', ')}). Lấy mã mới nhất rồi chạy lại`);
   if (!xem) {
+    const bang = (await hoi("select tablename n from pg_tables where schemaname = 'public' order by 1")).map((x) => x.n);
     /* Lần đầu: database phải trống. Gắn nhầm database của ứng dụng khác thì dừng, không trộn bảng */
-    const coSan = D0.size ? [] : (await c.query("select tablename n from pg_tables where schemaname = 'public' order by 1")).rows.map((x) => x.n);
-    if (coSan.length) throw new Error(`Database này đang có ${coSan.length} bảng của ứng dụng khác (${coSan.slice(0, 8).join(', ')}). App cần một database trống riêng`);
-    if (!D0.size && !(await co(SO_MOI.bang))) await c.query('create table if not exists app_migrations (name text primary key, sum text not null, at timestamptz not null default now())');
-    for (const f of F.slice(0, den)) {
-      const sql = readFileSync(path.join(thuMuc, f.name), 'utf8'), sum = createHash('sha256').update(sql).digest('hex'), t0 = Date.now();
-      await c.query('begin');
-      try {
-        await c.query("select pg_advisory_xact_lock(hashtextextended('itts-app|tao-bang', 0))"); /* hai lần triển khai cùng lúc thì chạy lần lượt */
-        await c.query("set local lock_timeout = '30s'"); /* bảng đang bận quá lâu thì báo lỗi, không treo lượt triển khai */
-        const S = await soSach(), cu = (await c.query(`select ${S.sum} dau from ${S.bang} where name = $1`, [f.name])).rows[0];
-        if (cu) { if (cu.dau !== sum) throw new Error(f.name + ' đã chạy rồi mà nội dung bị sửa: thêm phiên bản mới, không sửa file cũ'); await c.query('commit'); continue; }
-        await c.query(sql); const S2 = await soSach(); await c.query(`insert into ${S2.bang} (name, ${S2.sum}) values ($1, $2)`, [f.name, sum]);
-        if (f.so >= 3) await c.query(`update ${S2.bang} set ${S2.ms} = $2, ${S2.app} = $3 where name = $1`, [f.name, Date.now() - t0, appV]); /* hai cột này có từ phiên bản 3 */
-        await c.query('commit'); console.log(`✓ Lên phiên bản ${f.so}: ${f.name}`);
-      } catch (e) { await c.query('rollback'); throw new Error(`${f.name}: ${e.message}. Database vẫn ở phiên bản trước đó`); }
+    if (!D0.length && bang.length) throw new Error(`Database này đang có ${bang.length} bảng của ứng dụng khác (${bang.slice(0, 8).join(', ')}). App cần một database trống riêng`);
+    /* Sổ còn mà bảng của app mất (khôi phục thiếu): dừng, không báo là đã đủ phiên bản */
+    if (D0.length && !bang.some((x) => /^(app_)?accounts$/.test(x))) throw new Error(`Sổ nâng cấp ghi phiên bản ${D0.length} nhưng không thấy bảng của app. Khôi phục lại từ bản sao của Neon, lấy cả schema public và migrations`);
+    if (D0.length && !(await co(SO))) {
+      await c.query('begin'); await c.query('create schema if not exists migrations'); await c.query(`create table ${SO} (id serial primary key, name varchar(255) not null, run_on timestamp not null)`); /* đúng dạng node-pg-migrate tự tạo */
+      for (const x of D0) await c.query(`insert into ${SO} (name, run_on) values ($1, $2::timestamptz at time zone 'UTC')`, [x.name, x.at]);
+      await c.query('commit'); console.log(`Đã chép sổ cũ: ${D0.length} phiên bản đã chạy, không chạy lại.`);
     }
-    console.log(`Database ở phiên bản ${Math.max(den, D0.size)}.`);
+    if (den > D0.length) {
+      /* Mọi file còn thiếu chạy chung một giao dịch: hỏng ở đâu thì database đứng nguyên như trước khi chạy, app đang chạy không bị ảnh hưởng */
+      const R = await runner({ dbClient: c, dir: thuMuc, ignorePattern: '(?!\\d{3}_.*\\.sql$).*', direction: 'up', count: den - D0.length, migrationsSchema: 'migrations', createMigrationsSchema: true, migrationsTable: 'pgmigrations', singleTransaction: true, advisoryLockMode: 'wait', logger: { info: im, warn: im, debug: im, error: im } })
+        .catch((e) => { throw new Error(`${e.message}${e.where ? ' (' + e.where.split('\n')[0] + ')' : ''}. Database vẫn ở phiên bản ${D0.length}`); });
+      for (const m of R) console.log(`✓ Lên phiên bản ${+m.name.slice(0, 3)}: ${m.name}.sql`);
+    }
+    console.log(`Database ở phiên bản ${Math.max(den, D0.length)}.`);
   }
 } catch (e) { console.error('✗', e.message); process.exitCode = 1; } finally { await c.end().catch(() => {}); }
