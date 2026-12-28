@@ -7,15 +7,15 @@ const TT = ['received', 'finding', 'agree', 'registered', 'scored', 'fix', 'canc
 const O_TIN: Record<string, number> = { fullName: 60, dob: 10, gender: 10, birthPlace: 60, ethnic: 30, nationality: 40, idType: 20, idNo: 14, idIssue: 10, idPlace: 80, idExpiry: 10, phone: 15, email: 80, address: 160, org: 100, studentId: 30, purpose: 80, specialNote: 200 };
 type HS = Record<string, any>;
 
-const mo = (r: any): HS => { const o = r.data as HS; o.owner = r.owner; try { o.info.idNo = giaiMa(r.id_no_enc, 'thi:' + r.id); } catch { o.maLoi = r.id_no_enc; console.error('Không giải mã được số giấy tờ của hồ sơ', r.id); } return o; };
-const tim = async (c: Db, id: string) => { const r = (await c.query('select * from app_exam_regs where id = $1 for update', [id])).rows[0]; return r ? mo(r) : null; };
-const bo = (c: Db, id: string) => c.query('delete from app_exam_regs where id = $1', [id]);
+const mo = (r: any): HS => { const o = r.data as HS; o.owner = r.learner_key; try { o.info.idNo = giaiMa(r.id_number_encrypted, 'thi:' + r.code); } catch { o.maLoi = r.id_number_encrypted; console.error('Không giải mã được số giấy tờ của hồ sơ', r.code); } return o; };
+const tim = async (c: Db, id: string) => { const r = (await c.query('select * from exam_registrations where code = $1 for update', [id])).rows[0]; return r ? mo(r) : null; };
+const bo = (c: Db, id: string) => c.query('delete from exam_registrations where code = $1', [id]);
 async function ghi(c: Db, o: HS) {
   const { owner, maLoi, ...d } = o, /* maLoi: thiếu khóa cũ, giữ nguyên bản mã hóa, không ghi đè */
     ma = maLoi && !o.info.idNo ? maLoi : maHoa(o.info.idNo || '', 'thi:' + o.id),
     data = { ...d, info: { ...o.info, idNo: '' } };
-  await c.query(`insert into app_exam_regs (id, owner, exam, status, id_no_enc, data, created_at, updated_at) values ($1,$2,$3,$4,$5,$6,$7,$8)
-    on conflict (id) do update set exam = excluded.exam, status = excluded.status, id_no_enc = excluded.id_no_enc, data = excluded.data, updated_at = excluded.updated_at`,
+  await c.query(`insert into exam_registrations (code, learner_key, exam, status, id_number_encrypted, data, created_at, updated_at) values ($1,$2,$3,$4,$5,$6,$7,$8)
+    on conflict (code) do update set exam = excluded.exam, status = excluded.status, id_number_encrypted = excluded.id_number_encrypted, data = excluded.data, updated_at = excluded.updated_at`,
     [o.id, owner, o.exam, o.status, ma, JSON.stringify(data), new Date(o.at), new Date(o.upd || o.at)]);
 }
 const ra = (o: HS, admin = false) => { const r = structuredClone(o), n = String(r.info.idNo || ''); if (admin && o.maLoi && !n) r.loiSo = 1; delete r.maLoi; delete r.owner; if (!admin) delete r.xem; r.info.idNo = n ? '••••' + n.slice(-4) : ''; return r; };
@@ -27,9 +27,9 @@ export async function thi(p: P): Promise<TraLoi> {
   const admin = /^(list|idno|set|rm)$/.test(act); if (!admin && !/^(my|send|ok|cancel|del)$/.test(act)) return loi('action');
   if (admin && !laQuanTri(p.key)) return SAI_KHOA;
   const owner = admin ? '' : chuNhan(p.uid); if (!admin && !owner) return loi('uid');
-  if (await toiLuot(db, 'thi_clean', 21600)) await db.query("delete from app_exam_regs where updated_at < now() - interval '365 days'");
-  if (act === 'list') return { ok: true, list: (await db.query('select * from app_exam_regs order by created_at')).rows.map((r) => ra(mo(r), true)) };
-  if (act === 'my') return { ok: true, list: (await db.query('select * from app_exam_regs where owner = $1 order by created_at', [owner])).rows.map((r) => ra(mo(r))) };
+  if (await toiLuot(db, 'thi_clean', 21600)) await db.query("delete from exam_registrations where updated_at < now() - interval '365 days'");
+  if (act === 'list') return { ok: true, list: (await db.query('select * from exam_registrations order by created_at')).rows.map((r) => ra(mo(r), true)) };
+  if (act === 'my') return { ok: true, list: (await db.query('select * from exam_registrations where learner_key = $1 order by created_at', [owner])).rows.map((r) => ra(mo(r))) };
   return giaoDich('thi:' + (admin ? id : owner), (c) => (admin ? quanTri(c, act, id, p) : hocVien(c, act, id, owner, p)));
 }
 
@@ -68,7 +68,7 @@ async function hocVien(c: Db, act: string, id: string, owner: string, p: P): Pro
   info.phone = info.phone.replace(/\D/g, ''); info.idNo = /^•/.test(info.idNo) ? '' : info.idNo.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
   if (o && !info.idNo && info.idType === o.info.idType) info.idNo = o.info.idNo; /* sửa mà để trống số giấy tờ: giữ số đã gửi */
   if (info.fullName.split(/\s+/).length < 2 || !/^0\d{9}$/.test(info.phone) || !laNgay(info.dob) || !(info.idType === 'CCCD' ? /^\d{12}$/ : /^[A-Z0-9]{6,12}$/).test(info.idNo) || !/^[A-Z]{3,10}$/.test(String(v.exam || ''))) return loi('data');
-  if (!o && (await c.query("select 1 from app_exam_regs where owner = $1 and exam = $2 and (status in ('received','finding','agree','fix') or (status = 'registered' and not (coalesce(data->>'date', '') <> '' and data->>'date' < $3))) limit 1", [owner, v.exam, ngayVN(now)])).rows[0]) return loi('open');
+  if (!o && (await c.query("select 1 from exam_registrations where learner_key = $1 and exam = $2 and (status in ('received','finding','agree','fix') or (status = 'registered' and not (coalesce(data->>'date', '') <> '' and data->>'date' < $3))) limit 1", [owner, v.exam, ngayVN(now)])).rows[0]) return loi('open');
   const muon: HS = { exam: o ? o.exam : v.exam, test: chu(v.test, 80), level: chu(v.level, 40), month: /^\d{4}-\d{2}$/.test(String(v.month || '')) ? v.month : '', city: chu(v.city, 80), need: laNgay(v.need), note: chu(v.note, 400) };
   muon.weeks = muon.month && Array.isArray(v.weeks) ? [1, 2, 3, 4].filter((w) => v.weeks.includes(w)) : [];
   const khac = !!o && Object.keys(muon).some((k) => JSON.stringify(muon[k]) !== JSON.stringify(o[k]));

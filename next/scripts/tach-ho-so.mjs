@@ -1,4 +1,4 @@
-/* Tài khoản có từ trước phiên bản 4: chuyển thông tin cá nhân từ app_accounts.data sang cột của app_profiles. Mỗi tài khoản một giao dịch, chạy lại không sao.
+/* Tài khoản có từ trước phiên bản 4: chuyển thông tin cá nhân từ accounts.data sang cột của profiles. Mỗi tài khoản một giao dịch, chạy lại không sao.
    npm run tach-ho-so      (cần URL_DATABASE; Vercel tự gọi khi triển khai bản chính) */
 import { urlDb } from './env.mjs';
 import { moTs } from './goi-ts.mjs';

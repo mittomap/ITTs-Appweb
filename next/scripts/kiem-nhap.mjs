@@ -1,5 +1,5 @@
 /* Kiểm việc chuyển dữ liệu: cho máy chủ cũ (mã .gs thật) có đủ loại dữ liệu, xuất như xuat-sheet.gs, nhập vào Postgres, rồi hỏi cả hai bên cùng câu và so.
-   TEST_DATABASE_URL=postgres://.../nhap_test node scripts/kiem-nhap.mjs   (tên database kết thúc bằng _test; script XÓA SẠCH các bảng app_ trong đó) */
+   TEST_DATABASE_URL=postgres://.../nhap_test node scripts/kiem-nhap.mjs   (tên database kết thúc bằng _test; script XÓA SẠCH mọi bảng trong đó) */
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -11,7 +11,7 @@ const KEY = 'test-key-123'; Object.assign(process.env, { URL_DATABASE: U, MENTOR
 if (spawnSync(process.execPath, [path.join(GOC, 'scripts/tao-bang.mjs')], { stdio: 'inherit', env: process.env }).status) process.exit(1);
 const cu = createRequire(import.meta.url)('../../scripts/may-chu-gia.js')();
 const { nhap, soSanh, xuLy, db, pool } = await moTs("export * from './may-chu/nhap'; export { xuLy } from './may-chu'; export { db, pool } from './db';", 'kiem-nhap');
-await db.query('truncate app_accounts, app_profiles, app_account_grants, app_orders, app_exam_regs, app_homework, app_homework_images, app_assist_misses, app_reports, app_mentor_entries, app_mentor_asks, app_mentor_credits, app_mentor_issues, app_settings, app_cache');
+await db.query('truncate accounts, profiles, account_grants, orders, exam_registrations, homework, homework_images, assistant_misses, content_reports, mentor_sessions, mentor_questions, mentor_credits, mentor_issues, settings, cache');
 const g = (action, o) => { const t = Date.now(); while (Date.now() === t); return cu.post({ action, ...o }); } /* mỗi việc một mili giây riêng: hai lượt trùng giờ thì thứ tự hai bên không so được */, pk = (n) => n.repeat(64), may = { key: 'MT-THU-TEST-0001', cid: 'maymentor1' }, U1 = 'hocvien-thu-so-mot-0001', U2 = 'hocvien-thu-so-hai-0002', A = { phone: '0900000001', pk: pk('a'), dev: 'mayso1aaaa' };
 g('mentor_tk_up', { ...A, rev: 0, data: JSON.stringify({ x: 'ă'.repeat(60000) }), name: '=Thử', what: 'VSTEP' }); g('mentor_tk_cap', { key: KEY, phone: A.phone, id: 'capthu001', kt: 'VSTEP', thang: 3, ngay: 2, ly: 'Thử', by: 'QT' }); g('mentor_tk_cap', { key: KEY, phone: '0900000009', id: 'capthu003', kt: 'APTIS', thang: 1 });
 g('mentor_tk_up', { phone: '0900000002', pk: pk('b'), dev: 'mayso2bbbb', rev: 0, data: '{}' }); const tam = g('mentor_tk_reset', { key: KEY, phone: '0900000002' }).tam;
@@ -27,7 +27,7 @@ g('mentor_roomset', { key: KEY, room: 'p1', num: '81234567899', pw: 'abc' }); g(
 const cai = { MENTOR_CFG: JSON.stringify({ slots: [{ from: '00:00', to: '23:59' }], days: [0, 1, 2, 3, 4, 5, 6] }), ROOM_p1: '81234567890|pw1', ROOM_p2: '81234567891|pw2', MENTOR_TEAM: JSON.stringify([{ id: 'm1', name: 'Mentor Thử', on: true, rooms: [], shifts: [] }]) };
 const tep = () => JSON.parse(JSON.stringify({ luc: Date.now(), tab: Object.fromEntries(Object.entries(cu.sheets).map(([k, s]) => [k, s.rows.slice(1)])), prop: cai }));
 let hong = 0; const la = (t, ok, x = '') => { console.log(ok ? '✓' : '✗', t, ok ? '' : x); if (!ok) hong++; }, thuLoi = (f) => f.then(() => '', (e) => e.message);
-const hu = tep(); hu.tab['Don hang'][1][11] = '{hỏng'; const l1 = await thuLoi(nhap(hu)); la('một dòng hỏng thì không ghi gì', /dòng 3/.test(l1) && !(await db.query('select 1 from app_accounts')).rows.length, l1);
+const hu = tep(); hu.tab['Don hang'][1][11] = '{hỏng'; const l1 = await thuLoi(nhap(hu)); la('một dòng hỏng thì không ghi gì', /dòng 3/.test(l1) && !(await db.query('select 1 from accounts')).rows.length, l1);
 for (const x of await nhap(tep())) la(`${x.tab}: ${x.pg} dòng`, x.pg > 0 && x.pg === x.sheet, JSON.stringify(x));
 la('nhập lần hai bị từ chối', /đã có dữ liệu/.test(await thuLoi(nhap(tep()))));
 const moi = async (action, o) => { const p = { action }; for (const k in o) p[k] = String(o[k]); return JSON.parse(JSON.stringify(await xuLy(p))); };
@@ -35,7 +35,7 @@ const xep = (v) => (Array.isArray(v) ? v.map(xep) : v && typeof v === 'object' ?
 const bo = (r) => { const s = r.state || r; delete s.now; delete r.now; return JSON.stringify(xep(r)); };
 for (const [t, a, o] of [['tài khoản: đúng mật khẩu, đủ dữ liệu 60.000 chữ', 'mentor_tk_get', { ...A, rev: 0 }], ['lần cấp cho số chưa có tài khoản', 'mentor_tk_cap', { key: KEY, phone: '0900000009', xem: 1 }], ['đơn của học viên', 'mentor_ord_get', { id: 'DON001', tok: T }], ['danh sách đơn', 'mentor_ord_list', { key: KEY }],
   ['đăng ký thi', 'mentor_thi_list', { key: KEY }], ['bài nộp', 'mentor_bai_my', { uid: U1 }], ['câu trợ lý chưa biết', 'mentor_hoi_list', { key: KEY }], ['phản ánh', 'mentor_hoi_rplist', { key: KEY }], ['lịch sử gặp Mentor', 'mentor_myhist', { uid: U1 }]]) { const x = bo(cu.post({ action: a, ...o })), y = bo(await moi(a, o)); la(t, x === y, '\n cũ  ' + x.slice(0, 300) + '\n mới ' + y.slice(0, 300)); }
-const kid = (await db.query("select id from app_homework where kind = 't'")).rows[0].id; la('ảnh bài nộp', cu.post({ action: 'mentor_bai_img', uid: U1, id: kid, n: 0 }).img === (await moi('mentor_bai_img', { uid: U1, id: kid, n: 0 })).img);
+const kid = (await db.query("select code id from homework where entry_type = 't'")).rows[0].id; la('ảnh bài nộp', cu.post({ action: 'mentor_bai_img', uid: U1, id: kid, n: 0 }).img === (await moi('mentor_bai_img', { uid: U1, id: kid, n: 0 })).img);
 la('số giấy tờ giải mã đúng', (await moi('mentor_thi_idno', { key: KEY, id: 'thi1' })).idNo === '001200000001');
 const { createHash } = await import('node:crypto'); la('mật khẩu tạm vẫn dùng được', (await moi('mentor_tk_get', { phone: '0900000002', dev: 'maymoi3333', pk: createHash('sha256').update('itts-tk|0900000002|' + tam).digest('hex') })).tam === 1);
 la('mật khẩu sai vẫn bị chặn', (await moi('mentor_tk_get', { ...A, pk: pk('c'), dev: 'maylacccc' })).error === 'pass');

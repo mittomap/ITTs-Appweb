@@ -13,11 +13,11 @@ const env = { ...process.env, URL_DATABASE: U, MENTOR_KEY: 'test-key-123', DATA_
 if (spawnSync(process.execPath, [path.join(GOC, 'scripts/tao-bang.mjs')], { stdio: 'inherit', env }).status) process.exit(1);
 const c = new pg.Client({ connectionString: U, ssl: sslDb(U) }); await c.connect();
 let sai = 0; const ok = (x, m) => { if (!x) sai++; console.log((x ? 'ok   ' : 'SAI  ') + m); }, ngu = (n) => new Promise((r) => setTimeout(r, n));
-const xuat = (o) => c.query('insert into app_content_versions (data, note, by_name) values ($1, $2, $3)', [JSON.stringify(o), 'thử', 'thử']);
+const xuat = (o) => c.query('insert into content_versions (data, note, published_by) values ($1, $2, $3)', [JSON.stringify(o), 'thử', 'thử']);
 const lay = async (p, h = {}) => { const r = await fetch(B + p, { headers: h, redirect: 'manual' }), t = await r.text(); return { s: r.status, t, x: r.headers.get('x-robots-tag') || '', r: (t.match(/<meta name="robots" content="([^"]*)/) || [])[1] || '', c: (t.match(/rel="canonical" href="([^"]*)/) || [])[1] || '', tt: (t.match(/<title[^>]*>([^<]*)/) || [])[1] || '' }; };
 const moi = async (p) => { await lay(p); await ngu(2300); await lay(p); await ngu(700); return lay(p); }; /* lần đầu trả bản cũ rồi dựng lại phía sau */
 const { trang, seo } = JSON.parse(readFileSync(path.join(GOC, '.goi/trang.json'), 'utf8')), MO = Object.keys(seo.seo), KIN = ['tien-do', 'ho-so', 'gio-hang', '', 'tu-van', 'khoa-hoc', 'chon-lo-trinh/vstep', 'luyen-tap', 'thi-thu', 'thi-thu/de-2', 'khoa-hoc/vstep-b1'], BO = ['so-tay', 'thi-thu/kho-de-vstep'], d = (p) => '/' + (p ? p + '/' : '');
-await c.query('delete from app_content_versions'); await xuat({ RULES: { googleOn: false } });
+await c.query('delete from content_versions'); await xuat({ RULES: { googleOn: false } });
 const sv = spawn('npx', ['next', 'start', '-p', '3199'], { cwd: GOC, env, stdio: 'ignore', detached: true });
 try {
   for (let i = 0; i < 40; i++) { try { await fetch(B + '/robots.txt'); break; } catch { await ngu(500); } }
@@ -40,5 +40,5 @@ try {
   const gui = (o) => fetch(B + '/api/may-chu', { method: 'POST', body: new URLSearchParams({ action: 'noi_dung_xuat', key: 'test-key-123', de: '1', data: JSON.stringify(o), muc: '[]', by: 'thử', note: '' }) }).then((x) => x.json());
   const x1 = await gui({ RULES: { googleOn: false } }); await ngu(2500); const y = await Promise.all(MO.map((p) => lay(d(p)))); ok(x1.ok && y.every((x) => /^noindex/.test(x.r)), 'tắt lại qua trang quản trị: lượt vào đầu tiên đã chặn ' + (x1.error || ''));
   ok((await fetch(B + '/api/google-lai', { method: 'POST' })).status === 403, 'gọi dựng lại mà không có mật khẩu thì bị từ chối');
-} finally { try { process.kill(-sv.pid); } catch { /* đã dừng */ } await c.query('delete from app_content_versions'); await c.end(); }
+} finally { try { process.kill(-sv.pid); } catch { /* đã dừng */ } await c.query('delete from content_versions'); await c.end(); }
 console.log(sai ? sai + ' lỗi' : 'đạt hết'); process.exit(sai ? 1 : 0);

@@ -52,7 +52,7 @@ try {
     const f = doi_.find((x) => !x.startsWith('-')), v = JSON.parse(readFileSync(f, 'utf8')); if (v.app !== 'the-tutors-bai') dung('Không phải file sao lưu bài'); if (Object.keys(await docDb()).some((u) => !u.startsWith('tt:'))) dung('Database đang có bài. Lệnh này chỉ dùng cho database trống.');
     const r = await T.napNguon(v.muc, { file: () => '', blob: blob() }); console.log(`Đã khôi phục ${r.doi.length} mục: ${dem(v.muc)}.`);
   } else if (viec === 'lay') {
-    const M = await docDb(), K = T.ghep(M), SRC = Object.fromEntries((await T.db.query('select u, file from app_content_src')).rows.map((x) => [x.u, x.file])), F = [...readFileSync(path.join(R, 'dev.html'), 'utf8').matchAll(/src="(src\/js\/data\/[^"?]+)/g)].map((m) => m[1]).filter((f) => LA.test(f)), G = Object.fromEntries(F.map((f) => [f, []]));
+    const M = await docDb(), K = T.ghep(M), SRC = Object.fromEntries((await T.db.query('select item_key u, source_file file from content_sources')).rows.map((x) => [x.u, x.file])), F = [...readFileSync(path.join(R, 'dev.html'), 'utf8').matchAll(/src="(src\/js\/data\/[^"?]+)/g)].map((m) => m[1]).filter((f) => LA.test(f)), G = Object.fromEntries(F.map((f) => [f, []]));
     const dau = (x) => `/* ${x} Lấy từ database bằng lệnh npm run bai -- lay, không sửa tay. */\n(function (A) {\n`, cuoi = '})(window.App);\n', cid = (f) => (f.match(/sessions-([\w-]+)\.js/) || [])[1];
     /* đề giữ đúng file cũ để thứ tự trong app không đổi; đề tạo trong admin nằm ở file cuối cùng loại */
     [['PRACTICE', 'de', /practice/], ['MOCKS', 'thi', /mock/]].forEach(([k, l, re]) => { const L = F.filter((f) => re.test(f)); let nay = 0; K[k].forEach((t) => { const i = L.indexOf(SRC[l + ':' + t.id]); if (i > nay) nay = i; G[L[nay]].push(t); }); });
@@ -65,10 +65,10 @@ try {
     const S = docFile().M; writeFileSync(MOC, JSON.stringify(Object.fromEntries(Object.keys(S).map((u) => [u, T.bam(S[u])])))); console.log(`Đã viết ${F.length} file: ${dem(M)}.`);
   } else if (viec === 'go') {
     const url = new URL(urlDb()), DB = url.hostname + url.pathname;
-    const { M, F } = docFile(), B = await docDb(), L = soSanh(M, B).filter((x) => x[0] !== 'chỉ có trong database'), SRC = Object.fromEntries((await T.db.query('select u, bam from app_content_src')).rows.map((x) => [x.u, x.bam]));
+    const { M, F } = docFile(), B = await docDb(), L = soSanh(M, B).filter((x) => x[0] !== 'chỉ có trong database'), SRC = Object.fromEntries((await T.db.query('select item_key u, content_hash bam from content_sources')).rows.map((x) => [x.u, x.bam]));
     const chuaVao = L.filter((x) => SRC[x[1]] !== T.bam(M[x[1]])), ds = F.filter((f) => LA.test(f)), dist = execFileSync('git', ['ls-files', 'dist'], { cwd: R, encoding: 'utf8' }).split('\n').filter((f) => f && f !== 'dist/trang-tinh.json'); /* dist/ là bản dựng của trang GitHub, bên trong có nguyên nội dung bài; Next chỉ cần danh sách trang tĩnh */
     if (chuaVao.length) { inL(chuaVao); dung(`${chuaVao.length} mục trong mã nguồn chưa vào database. Chạy: npm run bai -- nap`); } /* mục đã nhập rồi được sửa, xóa trong admin thì không tính là thiếu */
-    const co = new Set((await T.db.query('select distinct ten from app_content_packs')).rows.map((x) => x.ten)), thieu = ['khung', 'de', ...new Set(Object.keys(B).filter((u) => u.startsWith('bai:')).map((u) => u.slice(0, u.lastIndexOf(':'))))].filter((x) => !co.has(x)); if (thieu.length) dung('Database chưa có gói cho học viên: ' + thieu.join(', '));
+    const co = new Set((await T.db.query('select distinct name ten from content_packs')).rows.map((x) => x.ten)), thieu = ['khung', 'de', ...new Set(Object.keys(B).filter((u) => u.startsWith('bai:')).map((u) => u.slice(0, u.lastIndexOf(':'))))].filter((x) => !co.has(x)); if (thieu.length) dung('Database chưa có gói cho học viên: ' + thieu.join(', '));
     console.log(`Mọi bài trong mã nguồn đã có trong database (${dem(B)}). Mục đã sửa trong admin sau khi chuyển: ${L.length}.`);
     console.log(`Sẽ bỏ ${ds.length} file:`); inL(ds, 60); console.log(`và ${dist.length} file dựng sẵn trong dist/ (trang GitHub Pages sẽ hết bài từ lần đẩy này, chỉ chạy khi app đã chuyển hẳn sang bản Next).`);
     if (!co('--that')) { console.log(`Chưa bỏ gì. Database đang kiểm: ${DB}. Đúng là database app đang chạy thật thì chạy: npm run bai -- go --that --database=${DB}`); }

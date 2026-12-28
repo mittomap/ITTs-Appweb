@@ -17,13 +17,13 @@ const c = new pg.Client({ connectionString: U, ssl: sslDb(U) }); await c.connect
 const hoi = async (s) => (await c.query(s)).rows;
 
 /* ---------- Bảng, cột, khóa ---------- */
-const COT = await hoi(`select r.relname t, a.attname c, format_type(a.atttypid, a.atttypmod) k, not a.attnotnull nul, coalesce(pg_get_expr(d.adbin, d.adrelid), '') md, a.attidentity <> '' tu, a.attgenerated <> '' sinh
+const COT = await hoi(`select r.relname t, a.attname c, format_type(a.atttypid, a.atttypmod) k, not a.attnotnull nul, coalesce(pg_get_expr(d.adbin, d.adrelid), '') md, a.attidentity <> '' tu, a.attgenerated <> '' sinh, col_description(r.oid, a.attnum) ct
   from pg_class r join pg_attribute a on a.attrelid = r.oid and a.attnum > 0 and not a.attisdropped left join pg_attrdef d on d.adrelid = r.oid and d.adnum = a.attnum
-  where r.relnamespace = 'public'::regnamespace and r.relkind = 'r' and starts_with(r.relname, 'app_') order by 1, not exists (select 1 from pg_constraint k where k.conrelid = r.oid and k.contype = 'p' and a.attnum = any(k.conkey)), a.attnum`);
+  where r.relnamespace = 'public'::regnamespace and r.relkind = 'r' order by 1, not exists (select 1 from pg_constraint k where k.conrelid = r.oid and k.contype = 'p' and a.attnum = any(k.conkey)), a.attnum`);
 const RANG = await hoi(`select r.relname t, o.contype l, pg_get_constraintdef(o.oid) d, f.relname toi, (select array_agg(a.attname::text order by k.n) from unnest(o.conkey) with ordinality k(i, n) join pg_attribute a on a.attrelid = o.conrelid and a.attnum = k.i) cot,
   (select array_agg(a.attname::text order by k.n) from unnest(o.confkey) with ordinality k(i, n) join pg_attribute a on a.attrelid = o.confrelid and a.attnum = k.i) cotToi
-  from pg_constraint o join pg_class r on r.oid = o.conrelid left join pg_class f on f.oid = o.confrelid where starts_with(r.relname, 'app_') and o.contype in ('p', 'f', 'c', 'u') order by 1, 2, o.conname`);
-const CHIMUC = await hoi(`select tablename t, indexname n, indexdef d from pg_indexes where starts_with(tablename, 'app_') and indexname !~ '_pkey$' order by 1, 2`);
+  from pg_constraint o join pg_class r on r.oid = o.conrelid left join pg_class f on f.oid = o.confrelid where r.relnamespace = 'public'::regnamespace and o.contype in ('p', 'f', 'c', 'u') order by 1, 2, o.conname`);
+const CHIMUC = await hoi(`select tablename t, indexname n, indexdef d from pg_indexes where schemaname = 'public' and indexname !~ '_pkey$' order by 1, 2`);
 const GON = { 'timestamp with time zone': 'timestamptz', integer: 'int' }, bangDb = [...new Set(COT.map((x) => x.t))];
 for (const t of bangDb) if (!V.KHOA[t]) loi(`bảng ${t} chưa ghi vì sao chọn khóa chính (vi-sao.mjs)`);
 for (const [t, B] of Object.entries(V.VI_SAO)) for (const k of Object.keys(B)) if (!COT.some((x) => x.t === t && x.c === k)) loi(`vi-sao.mjs có cột ${t}.${k} nhưng database không có`);
@@ -33,7 +33,7 @@ for (const t of Object.keys(M.BANG)) if (!bangDb.includes(t)) loi(`mô tả bả
 for (const t of bangDb) if (M.NHOM.filter((g) => g.bang.includes(t)).length !== 1) loi(`bảng ${t} chưa xếp vào đúng một nhóm`);
 const bang = Object.fromEntries(bangDb.map((t) => {
   const B = M.BANG[t] || { cot: {} }, ra = RANG.filter((x) => x.t === t), pk = (ra.find((x) => x.l === 'p') || {}).cot || [], fk = ra.filter((x) => x.l === 'f'), L = COT.filter((x) => x.t === t);
-  for (const x of L) { if (!B.cot[x.c]) loi(`cột ${t}.${x.c} chưa có lời mô tả`); if (!V.VI_SAO[t]?.[x.c]) loi(`cột ${t}.${x.c} chưa ghi vì sao cần (vi-sao.mjs)`); }
+  for (const x of L) { if (!B.cot[x.c]) loi(`cột ${t}.${x.c} chưa có lời mô tả`); if (!V.VI_SAO[t]?.[x.c]) loi(`cột ${t}.${x.c} chưa ghi vì sao cần (vi-sao.mjs)`); if (!x.ct) loi(`cột ${t}.${x.c} chưa có comment on trong bang/*.sql`); }
   for (const k of Object.keys(B.cot)) if (!L.some((x) => x.c === k)) loi(`mô tả cột ${t}.${k} nhưng database không có`);
   return [t, { ten: B.ten, mo: B.mo, vk: V.KHOA[t], cot: L.map((x) => { const f = fk.find((y) => y.cot.includes(x.c)); return { c: x.c, k: GON[x.k] || x.k, nul: x.nul, md: x.tu ? 'tự tăng' : x.sinh ? 'tính từ name' : x.md.replace(/::[\w ]+(\[\])?/g, ''), pk: pk.includes(x.c), ...(f ? { fk: f.toi + '.' + f.cottoi[f.cot.indexOf(x.c)] } : {}), mo: B.cot[x.c], vs: V.VI_SAO[t]?.[x.c], ...(V.CO[t + '.' + x.c] ? { co: V.CO[t + '.' + x.c] } : {}) }; }),
     rang: ra.filter((x) => x.l === 'c' || x.l === 'u').map((x) => x.d), chimuc: CHIMUC.filter((x) => x.t === t).map((x) => x.d.replace(/^CREATE /, '').replace(/ON public\.\w+ USING btree /, '').replace('INDEX ', '')) }];
@@ -57,19 +57,19 @@ function soi(n, x, ten, p = '') {
   else if (l === '{') { const tu = Object.keys(n.con).find((s) => s[0] === '{'); for (const s of Object.keys(x)) { const m = n.con[s] || (tu && n.con[tu]); if (m) soi(m, x[s], ten, p ? p + '.' + s : s); else if (co || !p) loi(`${ten}: trường ${p ? p + '.' : ''}${s} chưa có lời mô tả`); else if (/^object/.test(n.k || '')) loi(`${ten}: ${p} có trường ${s} chưa có lời mô tả`); } }
 }
 const J = M.JSON_, C = Object.fromEntries([...M.DANG, ...M.CAU_DE].map((x) => [x.id, { ...x, g: cay(x.cay), n: 0 }])), G = (k) => cay(J[k].cay);
-const cap = [['app_courses', 'app_courses.data', ''], ['app_lessons', 'app_lessons.data', ''], ['app_lesson_parts', 'app_lesson_parts.data', ''], ['app_tests', 'app_tests.data (Luyện tập)', "where loai = 'de'"], ['app_tests', 'app_tests.data (Thi thử)', "where loai = 'thi'"]];
+const cap = [['courses', 'courses.data', ''], ['lessons', 'lessons.data', ''], ['lesson_parts', 'lesson_parts.data', ''], ['tests', 'tests.data (Luyện tập)', "where test_type = 'de'"], ['tests', 'tests.data (Thi thử)', "where test_type = 'thi'"]];
 for (const [t, k, w] of cap) { const g = G(k), L = await hoi(`select data from ${t} ${w}`); J[k].n = L.length; if (!L.length) loi(`${t} trống: nạp bài trước (npm run bai -- nap)`); L.forEach((x) => soi(g, x.data, k)); }
-const cho = (r) => (r.lesson_id != null || r.kind ? r.kind : r.test_loai === 'de' ? (/stages$/.test(r.duong) ? 'de.stages' : 'de.qs') : /^L\//.test(r.duong) ? 'thi.L' : /^R\//.test(r.duong) ? 'thi.R' : /^[WS]$/.test(r.duong) ? 'thi.' + r.duong : 'thi.' + r.duong.split('/').pop());
-for (const r of await hoi('select lesson_id, test_loai, duong, kind, data from app_questions')) {
+const cho = (r) => (r.lesson_id != null || r.kind ? r.kind : r.test_type === 'de' ? (/stages$/.test(r.block_path) ? 'de.stages' : 'de.qs') : /^L\//.test(r.block_path) ? 'thi.L' : /^R\//.test(r.block_path) ? 'thi.R' : /^[WS]$/.test(r.block_path) ? 'thi.' + r.block_path : 'thi.' + r.block_path.split('/').pop());
+for (const r of await hoi('select q.lesson_id, t.test_type, q.block_path, q.question_type kind, q.data from questions q left join tests t on t.id = q.test_id')) {
   const m = C[cho(r)]; if (!m) { loi(`dạng câu ${cho(r)} chưa có lời mô tả`); continue; } m.n++;
   if (Array.isArray(r.data)) { if (!/\[|danh sách/.test(m.kieu || '')) loi(`${m.id}: có câu là danh sách mà chưa mô tả`); } else if (r.lesson_id != null || !r.kind) soi(m.g, r.data, m.id); else { const { t, ...d } = r.data; soi(m.g, d, m.id + ' trong đề'); }
 }
 
 /* ---------- 3 kho đề ---------- */
 const kho = {};
-for (const x of await hoi(`select t.exam, t.loai, t.skill, count(distinct t.id)::int de, count(q.id)::int cau from app_tests t left join app_questions q on q.test_loai = t.loai and q.test_id = t.id group by 1, 2, 3 order by 1, 2, 4 desc`)) {
+for (const x of await hoi(`select t.exam, t.test_type loai, t.skill, count(distinct t.id)::int de, count(q.id)::int cau from tests t left join questions q on q.test_id = t.id group by 1, 2, 3 order by 1, 2, 4 desc`)) {
   const k = kho[x.exam] = kho[x.exam] || { de: 0, cau: 0, thi: 0, cauThi: 0, kn: [] }; if (x.loai === 'de') { k.de += x.de; k.cau += x.cau; k.kn.push([x.skill, x.de, x.cau]); } else { k.thi += x.de; k.cauThi += x.cau; } }
-const dem = (await hoi(`select (select count(*) from app_courses)::int khoa, (select count(*) from app_lessons)::int bai, (select count(*) from app_lesson_parts)::int phan, (select count(*) from app_questions where lesson_id is not null)::int cauBai, (select count(*) from app_questions where test_id is not null)::int cauDe, (select max(so) from app_migrations)::int pb`))[0];
+const dem = (await hoi(`select (select count(*) from courses)::int khoa, (select count(*) from lessons)::int bai, (select count(*) from lesson_parts)::int phan, (select count(*) from questions where lesson_id is not null)::int cauBai, (select count(*) from questions where test_id is not null)::int cauDe, (select max(schema_version) from schema_migrations)::int pb`))[0];
 await c.end();
 
 /* ---------- Nội dung sửa ở admin: kiểu và giá trị mặc định lấy từ mã nguồn ---------- */
@@ -93,13 +93,20 @@ for (const k of Object.keys(M.ND)) if (!A.CONTENT_KEYS.includes(k)) loi(`mô t�
 const TU = { 'chữ': 'string', 'số': 'number', 'đúng/sai': 'boolean', 'trống': 'null', 'danh sách': 'array', 'chữ JSON': 'string (JSON)' };
 const kieu = (k) => String(k || '').split(/(\[\]|[[\]{}|():,]| hoặc )/).map((s) => (s === ' hoặc ' ? ' | ' : TU[s.trim()] ? s.replace(s.trim(), TU[s.trim()]) : s)).join('').replace(/^(string|number)(\[\])?, ([^,|[\]]+)/, '$1$2 ($3)');
 const dong = (L) => L.map((d) => { if (d[0] === '#') return { g: d.slice(2) }; const [p, k, y] = d.split(' | '); return { p, k: kieu(k), y }; });
-const json = Object.entries(J).map(([id, j]) => ({ id, ten: j.ten, o: j.o || '', mo: j.mo || '', n: j.n, bang: j.bang || (/^app_\w+/.exec(id) || /^app_\w+/.exec(j.o || '') || ['app_accounts'])[0], cay: dong(j.cay) }));
+const json = Object.entries(J).map(([id, j]) => ({ id, ten: j.ten, o: j.o || '', mo: j.mo || '', n: j.n, bang: j.bang || [id, j.o || ''].map((x) => x.split('.')[0]).find((x) => bangDb.includes(x)) || 'accounts', cay: dong(j.cay) }));
 const cau = Object.values(C).map(({ id, ten, mo, o, kieu: k, cay: L, n }) => ({ id, ten, mo: mo || '', o: o || '', k: k ? kieu(k) : '', n, cay: dong(L) }));
 const D = { pb: dem.pb, dem, nhom: M.NHOM, bang, lien, kho, json, cau, nd: nd.map((x) => ({ ...x, k: kieu(x.k), cay: x.cay.map((y) => ({ ...y, k: kieu(y.k) })) })), may: M.TREN_MAY, ban: V.BAN };
 const chu = '/* SINH RA bởi next/scripts/so-do.mjs (cd next && npm run so-do). Sửa lời mô tả ở mo-ta.mjs, không sửa file này */\nwindow.SO_DO = {\n' + Object.entries(D).map(([k, v]) => `${JSON.stringify(k)}: ${Array.isArray(v) && v.length ? '[\n' + v.map((x) => JSON.stringify(x)).join(',\n') + '\n]' : JSON.stringify(v)}`).join(',\n') + '\n};\n';
 const file = path.join(RA, 'du-lieu.js'), cu = existsSync(file) ? readFileSync(file, 'utf8') : '';
 if (KIEM) { if (readdirSync(path.join(GOC, 'bang')).filter((x) => x.endsWith('.sql')).length !== dem.pb) loi('database thử chưa ở phiên bản mới nhất'); const goc = (x) => JSON.stringify([x.pb, x.nhom, x.bang, x.lien, x.json.map(({ n, ...y }) => y), x.cau.map(({ n, ...y }) => y), x.may, x.ban]); /* số đề, số câu đổi theo OLMS mỗi sáng nên không tính là cũ */
   if (!cu || goc(JSON.parse(cu.slice(cu.indexOf('{'), cu.lastIndexOf('}') + 1))) !== goc(JSON.parse(JSON.stringify(D)))) loi('docs/so-do-database/du-lieu.js đã cũ: chạy npm run so-do rồi đẩy lên'); } else writeFileSync(file, chu);
+/* Cả cấu trúc hiện tại ở dạng SQL, mỗi bảng, mỗi cột một dòng chú thích: đọc một file thay cho lần lượt các file nâng cấp trong next/bang */
+const rong = (L) => { const w = L[0].map((_, i) => Math.max(...L.map((x) => x[i].length))); return L.map((x) => x.map((y, i) => (i === x.length - 1 ? y : y.padEnd(w[i]))).join(' ')); };
+const sql = `-- SINH RA bởi next/scripts/so-do.mjs (cd next && npm run so-do), không sửa tay, không chạy file này. Muốn đổi bảng thì thêm file trong next/bang.
+-- Database app The Tutors, phiên bản ${dem.pb}: ${bangDb.length} bảng, ${COT.length} cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.\n` + M.NHOM.map((g) => `\n-- ==================== ${g.ten} ====================\n-- ${g.mo}\n` + g.bang.filter((t) => bang[t]).map((t) => { const B = bang[t], L = B.cot, R = RANG.filter((x) => x.t === t).map((x) => x.d), het = L.length + R.length;
+  const cot = rong(L.map((x, i) => { const k = COT.find((y) => y.t === t && y.c === x.c); return [x.c, x.k + (k.sinh ? ` generated always as (${k.md}) stored` : k.tu ? ' generated always as identity' : (x.nul ? '' : ' not null') + (k.md ? ' default ' + k.md.replace(/::(text|json|text\[\]|"char")$/, '') : '')) + (i + 1 < het ? ',' : ''), '-- ' + (x.pk ? 'PK. ' : '') + (x.fk ? 'FK. ' : '') + x.mo]; }));
+  return `\n-- ${B.ten}. ${B.mo}\ncreate table ${t} (\n${[...cot, ...R.map((x, i) => x + (i + 1 < R.length ? ',' : ''))].map((x) => '  ' + x).join('\n')}\n);\n` + CHIMUC.filter((x) => x.t === t && !RANG.some((y) => y.l === 'u' && x.n.endsWith('_key') && y.t === t && x.d.endsWith(`(${y.cot.join(', ')})`))).map((x) => x.d.replace(/ON public\./, 'on ').replace(/^CREATE /, 'create ').replace('UNIQUE INDEX', 'unique index').replace('INDEX', 'index').replace(' USING btree', '') + ';\n').join(''); }).join('')).join('');
+const fSql = path.join(RA, 'cau-truc.sql'); if (!KIEM) writeFileSync(fSql, sql); else if (!existsSync(fSql) || readFileSync(fSql, 'utf8') !== sql) loi('docs/so-do-database/cau-truc.sql đã cũ: chạy npm run so-do rồi đẩy lên');
 const dongDem = `${bangDb.length} bảng, ${COT.length} cột, ${json.reduce((a, x) => a + x.cay.filter((y) => y.p).length, 0) + cau.reduce((a, x) => a + x.cay.length, 0)} trường JSON, ${nd.length} mục nội dung`;
 LOI.slice(0, 60).forEach((x) => console.log('✗', x)); if (LOI.length > 60) console.log(`… và ${LOI.length - 60} chỗ nữa`);
 console.log(LOI.length ? `✗ Sơ đồ database: ${LOI.length} chỗ chưa khớp` : `✓ Sơ đồ database: ${dongDem}, đều có lời mô tả${KIEM ? '' : '. Đã viết ' + path.relative(R, file)}`); process.exit(LOI.length ? 1 : 0);

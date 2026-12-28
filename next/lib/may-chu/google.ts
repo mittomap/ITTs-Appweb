@@ -12,7 +12,7 @@ export const GOC = D.goc.replace(/\/*$/, '/');
 export async function google(): Promise<Gg> {
   const g: Gg = { on: D.seo.googleOn, seo: { ...D.seo.seo } };
   if (!coDb()) return g;
-  const r = (await db.query("select data::jsonb->'RULES'->'googleOn' g, data::jsonb->'RULES'->'seo' s from app_content_versions order by id desc limit 1")).rows[0];
+  const r = (await db.query("select data::jsonb->'RULES'->'googleOn' g, data::jsonb->'RULES'->'seo' s from content_versions order by version_number desc limit 1")).rows[0];
   if (!r) return g;
   if (r.g != null) g.on = r.g === true;
   if (r.s && typeof r.s === 'object') for (const [k, v] of Object.entries(r.s)) { if (k in g.seo && Array.isArray(v)) g.seo[k] = [String(v[0] || '').trim(), String(v[1] || '').trim()]; }

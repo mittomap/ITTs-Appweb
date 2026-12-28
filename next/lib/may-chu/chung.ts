@@ -53,12 +53,12 @@ export function giaiMa(s: string, gan: string) {
 
 /* Bộ đếm có hạn: cộng một, trả về số đếm mới. Hạn tính từ lần đếm gần nhất, như CacheService.put */
 export async function dem(c: Db, key: string, giay: number) {
-  if (Math.random() < 0.01) await c.query("delete from app_cache where expires_at < now() - interval '1 day'");
-  const r = await c.query(`insert into app_cache (key, value, expires_at) values ($1, '1', now() + make_interval(secs => $2))
-    on conflict (key) do update set value = case when app_cache.expires_at < now() then '1' else (app_cache.value::int + 1)::text end, expires_at = excluded.expires_at returning value`, [key, giay]);
+  if (Math.random() < 0.01) await c.query("delete from cache where expires_at < now() - interval '1 day'");
+  const r = await c.query(`insert into cache (key, value, expires_at) values ($1, '1', now() + make_interval(secs => $2))
+    on conflict (key) do update set value = case when cache.expires_at < now() then '1' else (cache.value::int + 1)::text end, expires_at = excluded.expires_at returning value`, [key, giay]);
   return Number(r.rows[0].value);
 }
-export async function docDem(c: Db, key: string) { const r = await c.query('select value from app_cache where key = $1 and expires_at > now()', [key]); return r.rows[0] ? Number(r.rows[0].value) || 0 : 0; }
-export const xoaDem = (c: Db, key: string) => c.query('delete from app_cache where key = $1', [key]);
+export async function docDem(c: Db, key: string) { const r = await c.query('select value from cache where key = $1 and expires_at > now()', [key]); return r.rows[0] ? Number(r.rows[0].value) || 0 : 0; }
+export const xoaDem = (c: Db, key: string) => c.query('delete from cache where key = $1', [key]);
 /* true: tới lượt làm (và giữ chỗ trong số giây đó) */
 export async function toiLuot(c: Db, key: string, giay: number) { return !(await docDem(c, key)) && (await dem(c, key, giay)) >= 1; }

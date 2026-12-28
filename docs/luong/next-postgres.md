@@ -29,7 +29,7 @@ Thư mục `next/` là app học viên, trang quản trị, Cổng Mentor và m�
 | `next/app/bai/[goi]/` | Gói bài học viên tải: `/bai/<khóa>-<bản>.js`, mỗi bản một địa chỉ, giữ được trong bộ nhớ đệm mãi mãi |
 | `next/scripts/chuan-bi.mjs` | Đóng gói `src/` vào `next/public/` (sinh ra, không vào git). Đọc bản đã build của app, nên `./scripts/build.sh` chạy trước |
 | `next/scripts/kiem-*.mjs`, `tao-bang.mjs`, `xuat-sheet.gs`, `nhap-sheet.mjs` | Bên dưới |
-| `docs/so-do-database/` | **Sơ đồ database**: mở `index.html` bằng trình duyệt là xem (mọi bảng, cột, kiểu, khóa, trường trong cột JSON, 3 kho đề, ô tìm). `mo-ta.mjs`: nghĩa từng cột, từng trường, viết tay. `vi-sao.mjs`: vì sao cần từng cột, vì sao chọn khóa chính đó, nhãn Nối ngầm / Trùng / Không dùng / Nên xem lại, những điểm nên bàn. `chu-thich.html`: bản xuất ảnh, mỗi nhóm bảng một tờ (`npm run so-do-anh -- <thư mục>`). `du-lieu.js`: sinh ra bởi `next/scripts/so-do.mjs`, không sửa tay |
+| `docs/so-do-database/` | **Sơ đồ database**: `cau-truc.sql` là cả cấu trúc kèm chú thích từng cột (sinh ra); mở `index.html` bằng trình duyệt là xem (mọi bảng, cột, kiểu, khóa, trường trong cột JSON, 3 kho đề, ô tìm). `mo-ta.mjs`: nghĩa từng cột, từng trường, viết tay. `vi-sao.mjs`: vì sao cần từng cột, vì sao chọn khóa chính đó, nhãn Nối ngầm / Trùng / Không dùng / Nên xem lại, những điểm nên bàn. `chu-thich.html`: bản xuất ảnh, mỗi nhóm bảng một tờ (`npm run so-do-anh -- <thư mục>`). `du-lieu.js`: sinh ra bởi `next/scripts/so-do.mjs`, không sửa tay |
 
 ## Lệnh (trong `next/`, Node 22)
 
@@ -149,12 +149,12 @@ Anh yêu cầu: bài tập trong khóa và kho đề nằm trong database, admin
 
 | Bảng (`next/bang/002_bai_tap.sql`) | Giữ gì |
 |---|---|
-| `app_courses`, `app_lessons`, `app_lesson_parts` | Khóa và lộ trình, bài học, từng phần của bài |
-| `app_tests`, `app_questions` | Đề luyện, đề thi thử; từng câu, từng trang học (tìm được theo chữ) |
-| `app_content_drafts` | Nháp chung của đội: ai sửa, lúc nào, mỗi mục một dòng |
-| `app_content_log` | Mỗi lần xuất bản đổi mục nào, bản trước và bản sau |
-| `app_content_packs` | Gói đã dựng cho học viên, mỗi khóa một gói, không sửa lại |
-| `app_content_src` | Dấu của bản lấy từ mã nguồn hoặc OLMS lần gần nhất, để biết mục nào đã sửa tay |
+| `courses`, `lessons`, `lesson_parts` | Khóa và lộ trình, bài học, từng phần của bài |
+| `tests`, `questions` | Đề luyện, đề thi thử; từng câu, từng trang học (tìm được theo chữ) |
+| `content_drafts` | Nháp chung của đội: ai sửa, lúc nào, mỗi mục một dòng |
+| `content_changes` | Mỗi lần xuất bản đổi mục nào, bản trước và bản sau |
+| `content_packs` | Gói đã dựng cho học viên, mỗi khóa một gói, không sửa lại |
+| `content_sources` | Dấu của bản lấy từ mã nguồn hoặc OLMS lần gần nhất, để biết mục nào đã sửa tay |
 
 - **Mục** (đơn vị sửa, khóa, xuất bản): `khoa:<mã>`, `bai:<khóa>:<mã bài>`, `de:<mã>`, `thi:<mã>`, `tt:...` (thứ tự). Tách và ghép ở `don-vi.ts`, ghép lại phải đúng từng ký tự.
 - **Soạn:** Admin › Nội dung học › Khóa học, Luyện tập, Thi thử như cũ. Sửa xong tự gửi nháp lên máy chủ. Hai người sửa cùng một mục thì app hỏi giữ bản nào, không đè âm thầm. Admin › Kho bài tập: số lượng, tìm câu, các lần sửa, dùng lại bản trước.
@@ -178,21 +178,39 @@ Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `sc
 
 ## Nâng cấp database theo phiên bản
 
-- Mỗi phiên bản là một file `next/bang/NNN_ten_viec.sql`, chạy đúng một lần, theo thứ tự, mỗi file một giao dịch: hỏng giữa chừng thì database ở nguyên phiên bản trước. Bảng `app_migrations` ghi số, tên, dấu của file, giờ chạy, bao lâu.
+- Mỗi phiên bản là một file `next/bang/NNN_ten_viec.sql`, chạy đúng một lần, theo thứ tự, mỗi file một giao dịch: hỏng giữa chừng thì database ở nguyên phiên bản trước. Bảng `schema_migrations` ghi số, tên, dấu của file, giờ chạy, bao lâu.
 - Đổi bảng thì **tạo file mới** (`npm run tao-bang -- --moi ten-viec`), không sửa file đã chạy: lệnh so dấu, lệch thì dừng. Chỉ thêm; bỏ hay đổi tên cột thì làm hai lần triển khai (thêm cột mới và chép sang trước, bỏ cột cũ sau), vì lúc triển khai bản mới và bản cũ cùng chạy vài phút.
 - Lần đầu database phải trống: thấy bảng của ứng dụng khác thì lệnh dừng, triển khai báo hỏng.
 - Vercel tự nâng cấp khi triển khai bản chính. Database mới hơn mã (vừa quay về bản triển khai cũ) thì lệnh dừng và báo.
 - `/api/suc-khoe` trả `phienBan` (database đang ở) và `phienBanCan` (mã cần); thiếu thì `ok: false`.
 - Lùi phiên bản: khôi phục từ bản sao của Neon, không viết lệnh lùi.
 
+## Khóa chính uuid (phiên bản 8, 28/12/2026)
+
+- Anh yêu cầu: khóa chính `id` là uuid hết, không để chữ hay số. Khóa ngoại đổi theo. Bảng mới cũng vậy: `id uuid primary key default gen_random_uuid()`.
+- Mã có nghĩa (mã khóa, bài, đề, đơn, hồ sơ, lượt gặp...) nằm ở cột `code`, không trùng. **App, admin, file bài vẫn gọi bằng mã này dưới tên `id`**; máy chủ đổi qua lại (`code id` trong câu select). uuid không ra khỏi máy chủ.
+- Cần biết trước sau thì dùng cột số tự tăng (`content_versions.version_number`, `content_changes.change_number`), không xếp theo `id`. Cột `last_changed_version` là số bản xuất bản, không phải khóa ngoại.
+- Xuất bản lại một bài, một đề thì `id` của bài, đề giữ nguyên; `id` của câu thì đổi.
+- Chưa có cột `id`: `lesson_parts`, `homework_images`, `content_packs` (khóa ghép), `settings`, `cache`, `content_drafts`, `content_sources`, `schema_migrations` (tên là khóa), `orphan_lessons` (không khóa). Chờ anh quyết.
+- **Lần triển khai đầu tiên lên phiên bản 8, 9:** bản app cũ không đọc được bảng mới, nên máy chủ báo lỗi từ lúc nâng cấp tới lúc bản mới lên (không ghi sai dữ liệu). `vercel-build` dựng app xong mới nâng cấp để khoảng này ngắn. Trước đó tạo một nhánh Neon làm bản lưu, chọn lúc không ai xuất bản nội dung. Lệnh sau bước nâng cấp mà hỏng thì sửa rồi triển khai lại ngay, không lùi được.
+
+## Tên bảng, tên cột (phiên bản 9, 28/12/2026)
+
+- Anh yêu cầu: bảng không còn tiền tố `app_`; mỗi cột một tên tiếng Anh gọn, dễ hiểu; có chú thích trong source. Bảng cũ sang tên mới: đọc mục 1 của `next/bang/009_dat_ten.sql`. Các file 001 tới 008 dùng tên cũ, không sửa.
+- Đọc cả cấu trúc hiện tại kèm chú thích từng cột trong một file: `docs/so-do-database/cau-truc.sql` (sinh ra bởi `npm run so-do`). Chú thích cũng nằm trong database (`comment on`), mở bằng công cụ nào cũng thấy.
+- Quy ước: mã chữ là `code`; số thứ tự là `sort_order`; lúc tạo `created_at`, lúc sửa `updated_at`; cột tận cùng `_by` là tên người gõ tay; học viên ẩn danh là `learner_key`; phần chung một ô JSON là `data`. Cùng nghĩa thì cùng tên ở mọi bảng, khác nghĩa thì khác tên. Không dùng từ khóa dành riêng của PostgreSQL (`kiem-bang` chặn).
+- Thêm bảng, thêm cột: viết `comment on` trong cùng file nâng cấp, thêm lời mô tả ở `mo-ta.mjs`, `vi-sao.mjs`. `npm run kiem-so-do` báo chỗ thiếu.
+- App, admin vẫn gửi, nhận tên trường như cũ; chỉ câu lệnh SQL trong `lib/may-chu/` đổi. Trường bên trong cột `data`, giá trị `de`, `thi` không đổi.
+- Không còn tiền tố nên database của app phải riêng, không dùng chung với web giới thiệu.
+
 ## Tài khoản và hồ sơ (28/12/2026)
 
-- `app_accounts`: số đăng nhập, mật khẩu, máy đã vào, tiến độ học (`data`). `app_profiles`: họ tên lúc đăng ký (`name`), tên hiển thị, họ tên đầy đủ, số liên hệ, email, ngày thi, trình độ mục tiêu, mỗi thứ một cột.
-- Khóa chính là `id` (anh yêu cầu 28/12/2026), không dùng số điện thoại. `phone` là số đăng nhập, không trùng; đổi số thì hồ sơ, tiến độ, khóa được cấp vẫn nối đúng. Chưa có nút đổi số trong admin.
+- `accounts`: số đăng nhập, mật khẩu, máy đã vào, tiến độ học (`data`). `profiles`: họ tên trên tài khoản (`registered_name`), tên hiển thị, họ tên đầy đủ, số liên hệ, email, ngày thi, trình độ mục tiêu, mỗi thứ một cột.
+- Khóa chính là `id` kiểu uuid (anh yêu cầu 28/12/2026), không dùng số điện thoại. `login_phone` là số đăng nhập, không trùng; đổi số thì hồ sơ, tiến độ, khóa được cấp vẫn nối đúng. Chưa có nút đổi số trong admin.
 - Quan hệ 1 - 1: hồ sơ dùng chung `id` với tài khoản, khóa ngoại hai chiều. Thiếu một bên thì database từ chối, xóa tài khoản thì hồ sơ xóa theo.
 - App không đổi, vẫn gửi và nhận cả gói như với Google Sheet. `lib/may-chu/ho-so.ts` tách ra cột lúc lưu, ghép lại lúc trả. Ô trống, ngày sai, chữ quá 200 ký tự thì ở lại trong gói.
-- Từ phiên bản 7 không bấm Rollback trên Vercel về bản triển khai trước đó: bản cũ còn đọc cột đã bỏ. Tài khoản cũ được `npm run tach-ho-so` tách một lần, Vercel tự chạy khi triển khai.
-- `app_account_grants` nối bằng `account_id`; cấp trước khi có tài khoản thì trống, tìm theo số, lần lưu kế tiếp của tài khoản tự điền. `app_orders.phone` là số người mua tự gõ, không phải khóa nối.
+- Từ phiên bản 9 không bấm Rollback trên Vercel về bản triển khai trước đó: bản cũ còn đọc cột đã bỏ. Tài khoản cũ được `npm run tach-ho-so` tách một lần, Vercel tự chạy khi triển khai.
+- `account_grants` nối bằng `account_id`; cấp trước khi có tài khoản thì trống, tìm theo số, lần lưu kế tiếp của tài khoản tự điền. `orders.buyer_phone` là số người mua tự gõ, không phải khóa nối.
 - Thêm ô cá nhân mới: thêm cột bằng phiên bản mới, thêm một dòng ở `TRUONG` và `COT_HO_SO` (`ho-so.ts`), câu đọc `tim` (`tai-khoan.ts`), lời mô tả (`mo-ta.mjs`).
 - Tên, số, email người mua ghi trong từng đơn (`orders`, `buyer`, `itts-ord-wait`) là thông tin của đơn, vẫn nằm trong `data`.
 
@@ -221,7 +239,7 @@ Project Vercel của app nối với một repo riêng tư chép từ repo này.
 
 1. Vercel: tạo project mới từ repo app, Root Directory `next`, giữ bật "Include files outside the root directory", Node 22.
 2. Tạo PostgreSQL (Vercel Storage › Neon, vùng Singapore), nối vào project.
-3. Điền biến môi trường. Lệnh build `vercel-build` tự tạo bảng, đưa mọi bài học và đề vào database rồi build.
+3. Điền biến môi trường. Lệnh build `vercel-build` build, tự tạo bảng, rồi đưa mọi bài học và đề vào database.
 4. Mở `/api/suc-khoe` thấy `ok`, rồi đi thử tạo tài khoản, đặt đơn, hỏi Mentor, xuất bản **trên bản thử có database riêng** (nhánh Neon, tự chạy `npm run tao-bang` với địa chỉ của nhánh đó; xem lại biến môi trường Preview không trỏ vào database chính). Database chính để trống: lệnh nhập từ Sheet từ chối khi bảng đã có dữ liệu.
 5. Tên miền `app.thetutors.edu.vn`: đã trỏ 28/12/2026, đang chặn Google (docs/04 dòng 8g).
 

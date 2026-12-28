@@ -6,6 +6,8 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 - **Sửa app chỉ đẩy lên repo này, không tự lên Vercel** (anh: "khi nào anh nói đồng bộ hoặc deploy thì mới cần lên vercel"). CLAUDE.md mục Đẩy code, docs/luong/next-postgres.md mục Repo bản chép.
 - **Sơ đồ database có chú thích từng trường** (anh: "chú thích từng trường trong ảnh, liệt kê khóa chính và khóa ngoại và các trường tại sao sử dụng"): đủ 27 bảng, 191 cột, kèm nhãn chỗ nối ngầm, trùng, không dùng, nên xem lại và 8 điểm nên bàn. Chưa đổi cấu trúc. `docs/so-do-database/vi-sao.mjs`, `chu-thich.html`, lệnh `npm run so-do-anh`.
+- **Đặt tên lại mọi bảng, mọi cột trong database** (anh: "không cần chữ app chỉ và các trường 1 tên tiếng anh gọn gàng dễ hiểu + chú thích trong source"). Đọc cả cấu trúc kèm chú thích: `docs/so-do-database/cau-truc.sql`. Các dòng nhật ký cũ hơn còn tên cũ. Chưa lên Vercel. docs/luong/next-postgres.md mục Tên bảng, tên cột.
+- **Mọi khóa chính `id` là uuid** (anh: "các khóa chính id chuyển sang hết uuid"), khóa ngoại đổi theo, mã cũ giữ ở cột `code`. Chưa lên Vercel. docs/luong/next-postgres.md mục Khóa chính uuid.
 - **Khóa chính của `app_accounts`, `app_profiles`, `app_account_grants` là `id`**, không dùng số điện thoại (anh). docs/luong/next-postgres.md mục Tài khoản và hồ sơ.
 - **Bảng `app_profiles` giữ thông tin cá nhân học viên**, quan hệ 1 - 1 với `app_accounts` (anh: "thêm 1 bảng profile giữ thông tin cá nhân học viên chứ không bỏ vào data"). Bản Next.js. docs/luong/next-postgres.md mục Tài khoản và hồ sơ.
 - **Thi thử chia ba tab** theo kỳ thi, cùng hàng tab với Luyện tập (anh: "nguyên tắc đồng bộ"). docs/02 mục 5.

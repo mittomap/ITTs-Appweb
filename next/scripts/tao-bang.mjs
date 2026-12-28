@@ -17,7 +17,7 @@ F.forEach((f, i) => { if (f.so !== i + 1) dung(`Số phiên bản phải liền 
 const moi = lay('--moi'), toi = lay('--toi'), xem = process.argv.includes('--xem');
 if (moi !== undefined) {
   if (!/^[a-z0-9_]{3,40}$/.test(moi)) dung('Tên phiên bản: chữ thường không dấu, số, gạch dưới. Ví dụ: npm run tao-bang -- --moi them_diem');
-  const so = F.length + 1, f = path.join(thuMuc, String(so).padStart(3, '0') + '_' + moi + '.sql'); writeFileSync(f, `-- Phiên bản ${so}: đổi gì, vì sao.\n-- Chỉ thêm bảng, thêm cột có giá trị mặc định: bản app cũ vẫn chạy trong lúc triển khai. Bỏ cột thì để phiên bản sau, khi app đã thôi dùng.\n`, { flag: 'wx' }); console.log('Đã tạo', path.relative(process.cwd(), f)); process.exit(0);
+  const so = F.length + 1, f = path.join(thuMuc, String(so).padStart(3, '0') + '_' + moi + '.sql'); writeFileSync(f, `-- Phiên bản ${so}: đổi gì, vì sao.\n-- Tên bảng, tên cột: tiếng Anh, theo quy ước ở đầu 009_dat_ten.sql; bảng, cột nào thêm cũng kèm comment on.\n-- Chỉ thêm bảng, thêm cột có giá trị mặc định: bản app cũ vẫn chạy trong lúc triển khai. Bỏ cột thì để phiên bản sau, khi app đã thôi dùng.\n`, { flag: 'wx' }); console.log('Đã tạo', path.relative(process.cwd(), f)); process.exit(0);
 }
 const den = toi === undefined ? F.length : +toi; if (!Number.isInteger(den) || den < 1 || den > F.length) dung(`--toi nhận số từ 1 tới ${F.length}`);
 
@@ -26,10 +26,13 @@ if (!xem && process.env.VERCEL_ENV && process.env.VERCEL_ENV !== 'production') {
 const u = urlDb(); if (!u) dung('Chưa đặt URL_DATABASE');
 const VF = path.join(GOC, '..', 'version.json'), appV = existsSync(VF) ? String(JSON.parse(readFileSync(VF, 'utf8')).v || '') : '';
 const c = new pg.Client({ connectionString: u, ssl: sslDb(u), connectionTimeoutMillis: 10000 });
-const daChay = async () => new Map(((await c.query("select to_regclass('app_migrations') t")).rows[0].t ? (await c.query('select * from app_migrations order by name')).rows : []).map((x) => [x.name, x]));
+/* Sổ nâng cấp: từ phiên bản 9 là schema_migrations, trước đó là app_migrations với tên cột cũ */
+const SO_MOI = { bang: 'schema_migrations', sum: 'checksum', at: 'applied_at', ms: 'duration_ms', app: 'app_version' }, SO_CU = { bang: 'app_migrations', sum: 'sum', at: 'at', ms: 'ms', app: 'app_v' };
+const co = async (t) => (await c.query('select to_regclass($1) t', ['public.' + t])).rows[0].t !== null, soSach = async () => ((await co(SO_MOI.bang)) ? SO_MOI : SO_CU);
+const daChay = async () => { const S = await soSach(); return new Map((await co(S.bang)) ? (await c.query(`select * from ${S.bang} order by name`)).rows.map((x) => [x.name, { at: x[S.at], ms: x[S.ms] }]) : []); };
 try {
   await c.connect();
-  const D0 = await daChay(), la = [...D0.keys()].filter((n) => !F.some((f) => f.name === n));
+  const D0 = await daChay().catch((e) => { if (e.code === '42P01') return daChay(); throw e; }), /* lượt triển khai khác vừa đổi tên sổ: đọc lại */ la = [...D0.keys()].filter((n) => !F.some((f) => f.name === n));
   if (xem) {
     console.log(`Database đang ở phiên bản ${D0.size}, mã nguồn có ${F.length} phiên bản.`);
     F.forEach((f) => { const x = D0.get(f.name); console.log(x ? '✓' : '○', f.name, x ? `${x.at.toISOString().slice(0, 16).replace('T', ' ')} UTC${x.ms ? `, ${x.ms} ms` : ''}` : 'chưa chạy'); });
@@ -39,17 +42,17 @@ try {
     /* Lần đầu: database phải trống. Gắn nhầm database của ứng dụng khác thì dừng, không trộn bảng */
     const coSan = D0.size ? [] : (await c.query("select tablename n from pg_tables where schemaname = 'public' order by 1")).rows.map((x) => x.n);
     if (coSan.length) throw new Error(`Database này đang có ${coSan.length} bảng của ứng dụng khác (${coSan.slice(0, 8).join(', ')}). App cần một database trống riêng`);
-    await c.query('create table if not exists app_migrations (name text primary key, sum text not null, at timestamptz not null default now())');
+    if (!D0.size && !(await co(SO_MOI.bang))) await c.query('create table if not exists app_migrations (name text primary key, sum text not null, at timestamptz not null default now())');
     for (const f of F.slice(0, den)) {
       const sql = readFileSync(path.join(thuMuc, f.name), 'utf8'), sum = createHash('sha256').update(sql).digest('hex'), t0 = Date.now();
       await c.query('begin');
       try {
         await c.query("select pg_advisory_xact_lock(hashtextextended('itts-app|tao-bang', 0))"); /* hai lần triển khai cùng lúc thì chạy lần lượt */
         await c.query("set local lock_timeout = '30s'"); /* bảng đang bận quá lâu thì báo lỗi, không treo lượt triển khai */
-        const cu = (await c.query('select sum from app_migrations where name = $1', [f.name])).rows[0];
-        if (cu) { if (cu.sum !== sum) throw new Error(f.name + ' đã chạy rồi mà nội dung bị sửa: thêm phiên bản mới, không sửa file cũ'); await c.query('commit'); continue; }
-        await c.query(sql); await c.query('insert into app_migrations (name, sum) values ($1, $2)', [f.name, sum]);
-        if (f.so >= 3) await c.query('update app_migrations set ms = $2, app_v = $3 where name = $1', [f.name, Date.now() - t0, appV]); /* hai cột này có từ phiên bản 3 */
+        const S = await soSach(), cu = (await c.query(`select ${S.sum} dau from ${S.bang} where name = $1`, [f.name])).rows[0];
+        if (cu) { if (cu.dau !== sum) throw new Error(f.name + ' đã chạy rồi mà nội dung bị sửa: thêm phiên bản mới, không sửa file cũ'); await c.query('commit'); continue; }
+        await c.query(sql); const S2 = await soSach(); await c.query(`insert into ${S2.bang} (name, ${S2.sum}) values ($1, $2)`, [f.name, sum]);
+        if (f.so >= 3) await c.query(`update ${S2.bang} set ${S2.ms} = $2, ${S2.app} = $3 where name = $1`, [f.name, Date.now() - t0, appV]); /* hai cột này có từ phiên bản 3 */
         await c.query('commit'); console.log(`✓ Lên phiên bản ${f.so}: ${f.name}`);
       } catch (e) { await c.query('rollback'); throw new Error(`${f.name}: ${e.message}. Database vẫn ở phiên bản trước đó`); }
     }

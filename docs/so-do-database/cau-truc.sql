@@ -1,0 +1,416 @@
+-- SINH RA bởi next/scripts/so-do.mjs (cd next && npm run so-do), không sửa tay, không chạy file này. Muốn đổi bảng thì thêm file trong next/bang.
+-- Database app The Tutors, phiên bản 9: 27 bảng, 203 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
+
+-- ==================== Kho bài học và kho đề ====================
+-- Khóa, bài học, đề Luyện tập, đề Thi thử, từng câu hỏi
+
+-- Khóa học. Mỗi dòng là một chặng, vd VSTEP A2 lên B1.
+create table courses (
+  id                   uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  code                 text not null,                           -- Mã khóa, không trùng, vd vstep-b1, toeic-450
+  sort_order           int not null default 0,                  -- Thứ tự hiện trên app
+  exam                 text not null default '',                -- Kỳ thi: VSTEP, APTIS, TOEIC
+  title                text not null default '',                -- Tên khóa
+  data                 json not null,                           -- Thông tin khóa, trang giới thiệu, danh sách buổi
+  last_changed_version bigint not null,                         -- Số bản xuất bản gần nhất đã đổi khóa này (content_versions.version_number)
+  updated_by           text not null default '',                -- Người sửa gần nhất, là tên gõ tay
+  updated_at           timestamptz not null default now(),      -- Lúc sửa gần nhất
+  PRIMARY KEY (id),
+  UNIQUE (code)
+);
+
+-- Bài học. Mỗi dòng là một buổi trong khóa.
+create table lessons (
+  id                   uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh. Sửa bài thì id giữ nguyên
+  code                 text not null,                           -- Mã bài, không trùng trong một khóa, vd vb2-18
+  sort_order           int not null default 0,                  -- Thứ tự trong khóa
+  lesson_number        text not null default '',                -- Số buổi hiện cho học viên
+  title                text not null default '',                -- Tên bài
+  data                 json not null,                           -- Phần còn lại của bài: mục tiêu, tự đánh giá, tài liệu, bài thầy giao
+  last_changed_version bigint not null,                         -- Số bản xuất bản gần nhất đã đổi bài này (content_versions.version_number)
+  updated_by           text not null default '',                -- Người sửa gần nhất, là tên gõ tay
+  updated_at           timestamptz not null default now(),      -- Lúc sửa gần nhất
+  course_id            uuid not null,                           -- FK. Thuộc khóa nào
+  FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE DEFERRABLE INITIALLY DEFERRED,
+  PRIMARY KEY (id),
+  UNIQUE (course_id, code)
+);
+
+-- Phần trong bài học. Một buổi chia nhiều phần: Từ vựng, Nghe, Mini-test...
+create table lesson_parts (
+  part_index int not null,             -- PK. Phần thứ mấy trong bài, đếm từ 0
+  lesson_id  uuid not null,            -- PK. FK. Thuộc bài nào
+  name       text not null default '', -- Tên ngắn, vd Mini-test
+  title      text not null default '', -- Tiêu đề phần
+  data       json not null,            -- Loại phần, số phút, mẹo
+  FOREIGN KEY (lesson_id) REFERENCES lessons(id) ON DELETE CASCADE,
+  PRIMARY KEY (lesson_id, part_index)
+);
+
+-- Câu hỏi, trang học. Một câu thuộc một phần bài học, hoặc thuộc một đề. Không bao giờ cả hai.
+create table questions (
+  id            uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  part_index    int,                                     -- FK. Câu của bài học: phần thứ mấy
+  block_path    text not null default '',                -- Chỗ của câu trong đề, vd blocks/0/qs. Câu của bài học thì để trống
+  sort_order    int not null,                            -- Thứ tự trong phần, trong đề
+  question_type text not null default '',                -- Dạng câu: mc, dd, match... Câu của đề thường để trống, dạng suy ra từ cột block_path
+  search_text   text not null default '',                -- Chữ gom từ câu hỏi, chỉ để tìm kiếm
+  data          json not null,                           -- Nội dung câu, mỗi dạng có bộ trường riêng
+  lesson_id     uuid,                                    -- FK. Câu của bài học: bài nào
+  test_id       uuid,                                    -- FK. Câu của đề: đề nào
+  CHECK ((((lesson_id IS NULL) <> (test_id IS NULL)) AND ((lesson_id IS NULL) = (part_index IS NULL)))),
+  FOREIGN KEY (lesson_id, part_index) REFERENCES lesson_parts(lesson_id, part_index) ON DELETE CASCADE,
+  FOREIGN KEY (test_id) REFERENCES tests(id) ON DELETE CASCADE,
+  PRIMARY KEY (id)
+);
+create unique index questions_lesson_order_key on questions (lesson_id, part_index, sort_order) WHERE (lesson_id IS NOT NULL);
+create unique index questions_test_order_key on questions (test_id, block_path, sort_order) WHERE (test_id IS NOT NULL);
+
+-- Đề Luyện tập, đề Thi thử. Cả 3 kho đề VSTEP, TOEIC, APTIS nằm ở bảng này, chia bằng cột exam.
+create table tests (
+  id                   uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh. Sửa đề thì id giữ nguyên
+  test_type            text not null,                           -- de là đề Luyện tập, thi là đề Thi thử
+  code                 text not null,                           -- Mã đề, không trùng trong mỗi loại, vd reading-1, mix-toeic-450-1
+  sort_order           int not null default 0,                  -- Thứ tự hiện trên app
+  exam                 text not null default '',                -- Đề thuộc kho nào: VSTEP, TOEIC, APTIS. Máy chủ tự tính mỗi lần xuất bản
+  skill                text not null default '',                -- reading, listening, writing, speaking, core, mixed (Tổng hợp). Đề Thi thử để trống
+  title                text not null default '',                -- Tên đề
+  data                 json not null,                           -- Phần còn lại của đề: bài đọc, đề Viết, thời gian. Câu hỏi nằm ở questions
+  last_changed_version bigint not null,                         -- Số bản xuất bản gần nhất đã đổi đề này (content_versions.version_number)
+  updated_by           text not null default '',                -- Người sửa gần nhất, là tên gõ tay
+  updated_at           timestamptz not null default now(),      -- Lúc sửa gần nhất
+  course_id            uuid,                                    -- FK. Khóa mà đề đi kèm. Xóa khóa thì đề còn, ô này trống
+  CHECK ((test_type = ANY (ARRAY['de'::text, 'thi'::text]))),
+  FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE SET NULL,
+  PRIMARY KEY (id),
+  UNIQUE (test_type, code)
+);
+create index tests_course_id_idx on tests (course_id);
+
+-- Bài học không còn khóa. Bản cất giữ lúc nâng cấp lên phiên bản 3. Database mới dựng thì trống. App không đọc bảng này.
+create table orphan_lessons (
+  course_code          text,        -- Mã khóa đã mất
+  code                 text,        -- Mã bài
+  sort_order           int,         -- Thứ tự
+  lesson_number        text,        -- Số buổi
+  title                text,        -- Tên bài
+  data                 json,        -- Giống lessons.data
+  last_changed_version bigint,      -- Bản xuất bản
+  updated_by           text,        -- Người sửa
+  updated_at           timestamptz, -- Lúc sửa
+  moved_at             timestamptz  -- Lúc chuyển sang bảng này
+);
+
+-- ==================== Soạn và xuất bản ====================
+-- Nháp chung của đội soạn bài, các bản đã xuất bản, gói học viên tải
+
+-- Các bản đã xuất bản. Mỗi lần bấm Xuất bản thêm một dòng. Dòng mới nhất là bản học viên đang dùng.
+create table content_versions (
+  id             uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  version_number bigint generated always as identity,     -- Số bản, tự tăng, không trùng. Số lớn nhất là bản đang dùng
+  data           json not null,                           -- Mọi nội dung sửa được trong admin, trừ bài học và đề (nằm ở bảng riêng)
+  note           text not null default '',                -- Ghi chú lúc xuất bản
+  published_by   text not null default '',                -- Người xuất bản, là tên gõ tay
+  published_at   timestamptz not null default now(),      -- Lúc xuất bản
+  PRIMARY KEY (id),
+  UNIQUE (version_number)
+);
+
+-- Mỗi bản đã đổi mục nào. Giữ nội dung trước và sau, để lấy lại bản cũ của một bài.
+create table content_changes (
+  id            uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  change_number bigint generated always as identity,     -- Số thứ tự lần sửa, tự tăng
+  item_key      text not null,                           -- Mã mục đã đổi
+  data_before   json,                                    -- Nội dung trước khi đổi. Trống là mục mới
+  data_after    json,                                    -- Nội dung sau khi đổi. Trống là đã xóa
+  version_id    uuid not null,                           -- FK. Thuộc bản xuất bản nào
+  FOREIGN KEY (version_id) REFERENCES content_versions(id) ON DELETE CASCADE,
+  PRIMARY KEY (id),
+  UNIQUE (change_number)
+);
+create index content_changes_item_key_change_number_idx on content_changes (item_key, change_number DESC);
+create index content_changes_version_id_idx on content_changes (version_id);
+
+-- Nháp chung. Bài đang soạn, chưa xuất bản. Cả đội soạn bài thấy chung.
+create table content_drafts (
+  item_key   text not null,                      -- PK. Mã mục đang soạn, vd khoa:<khóa>, bai:<khóa>:<bài>, de:<đề>, thi:<đề>
+  data       json,                               -- Nội dung nháp. Trống là sẽ xóa mục khi xuất bản
+  revision   bigint not null,                    -- Tăng mỗi lần lưu, để biết hai người cùng sửa
+  updated_by text not null default '',           -- Người lưu gần nhất, là tên gõ tay
+  updated_at timestamptz not null default now(), -- Lúc lưu gần nhất
+  PRIMARY KEY (item_key)
+);
+
+-- Gói học viên tải. Dựng sẵn một lần khi xuất bản, để app tải nhanh. Mỗi gói giữ 4 bản mới nhất.
+create table content_packs (
+  name           text not null,                      -- PK. Tên gói: khung, khung:<khóa>, bai:<khóa>, khung:de, de
+  version_number bigint not null,                    -- PK. Số bản xuất bản (content_versions.version_number)
+  content        text not null,                      -- Cả gói ở dạng chữ JSON
+  created_at     timestamptz not null default now(), -- Lúc dựng
+  PRIMARY KEY (name, version_number)
+);
+
+-- Dấu lần nhập từ file. Để lần kéo bài từ OLMS sau không đè mục đã sửa tay.
+create table content_sources (
+  item_key         text not null,                      -- PK. Mã mục đã nhập
+  content_hash     text not null,                      -- Dấu nội dung lúc nhập
+  source_file      text not null default '',           -- Nhập từ file nào
+  has_newer_source boolean not null default false,     -- Nguồn có bản mới nhưng mục đã sửa tay nên giữ
+  imported_at      timestamptz not null default now(), -- Lúc nhập
+  PRIMARY KEY (item_key)
+);
+
+-- ==================== Học viên và mua khóa ====================
+-- Tài khoản, thông tin cá nhân, dữ liệu học, khóa được cấp, đơn chuyển khoản
+
+-- Tài khoản học viên. Mỗi học viên một dòng: đăng nhập và dữ liệu học. Thông tin cá nhân nằm ở profiles; trong data chỉ còn tên, số, email người mua ghi kèm từng đơn.
+create table accounts (
+  id                      uuid not null default gen_random_uuid(), -- PK. FK. Khóa chính, uuid máy chủ tự sinh, không bao giờ đổi
+  login_phone             text not null,                           -- Số đăng nhập, không trùng. Bảng khác nối bằng id, không nối bằng số này
+  password_hash           text not null,                           -- Mật khẩu đã băm (scrypt), không đọc ngược được
+  temp_password_hash      text not null default '',                -- Mật khẩu tạm đã băm, trung tâm cấp
+  temp_password_issued_at timestamptz,                             -- Lúc cấp mật khẩu tạm, dùng được 24 giờ
+  temp_password_used_at   timestamptz,                             -- Lúc vào bằng mật khẩu tạm mà chưa đổi
+  device_codes            text[] not null default '{}',            -- Mã 8 máy gần nhất đăng nhập đúng
+  owned_courses_text      text not null default '',                -- Khóa đang có, ghi bằng chữ cho người đọc
+  revision                int not null default 0,                  -- Số lần lưu, để hai máy không đè nhau
+  data                    json not null default '{}',              -- Dữ liệu học, khóa đã mua, đơn, Mentor còn lại...
+  created_at              timestamptz not null default now(),      -- Lúc tạo
+  updated_at              timestamptz not null default now(),      -- Lúc lưu gần nhất
+  CHECK ((login_phone ~ '^0[0-9]{9}$'::text)),
+  FOREIGN KEY (id) REFERENCES profiles(id) DEFERRABLE INITIALLY DEFERRED,
+  PRIMARY KEY (id),
+  UNIQUE (login_phone)
+);
+
+-- Thông tin cá nhân học viên. Quan hệ 1 - 1 với accounts: mỗi tài khoản đúng một hồ sơ, xóa tài khoản thì hồ sơ xóa theo.
+create table profiles (
+  id              uuid not null,            -- PK. FK. Chung với accounts.id
+  registered_name text not null default '', -- Họ tên trên tài khoản, app gửi lại mỗi lần lưu
+  display_name    text,                     -- Tên hiển thị, vd Lan
+  full_name       text,                     -- Họ và tên đầy đủ, học viên sửa ở trang Hồ sơ
+  contact_phone   text,                     -- Số điện thoại liên hệ, có thể khác số đăng nhập
+  email           text,                     -- Email học viên điền ở trang Hồ sơ
+  exam_date       date,                     -- Ngày thi dự kiến của kỳ thi đang theo
+  goals           json,                     -- Trình độ mục tiêu từng kỳ thi
+  updated_at      timestamptz,              -- Lúc app lưu hồ sơ gần nhất. Trống là thông tin cá nhân chưa tách khỏi accounts.data
+  FOREIGN KEY (id) REFERENCES accounts(id) ON DELETE CASCADE,
+  PRIMARY KEY (id)
+);
+
+-- Khóa trung tâm cấp. Cấp được trước khi số đó có tài khoản.
+create table account_grants (
+  id          uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  login_phone text not null,                           -- Số điện thoại lúc cấp
+  code        text not null,                           -- Mã lượt cấp, không trùng
+  exam        text not null default '',                -- Cấp gói kỳ thi nào
+  months      int not null default 0,                  -- Số tháng, 0 đến 36
+  mentor_days int not null default 0,                  -- Số ngày Mentor, 0 đến 60
+  reason      text not null default '',                -- Lý do cấp
+  granted_by  text not null default '',                -- Người cấp, là tên gõ tay
+  granted_at  timestamptz not null default now(),      -- Lúc cấp
+  received_at timestamptz,                             -- Lúc app của học viên nhận
+  account_id  uuid,                                    -- FK. Cấp cho tài khoản nào. Trống là số đó chưa có tài khoản, tài khoản lưu lần đầu thì tự điền
+  CHECK (((mentor_days >= 0) AND (mentor_days <= 60))),
+  CHECK (((months >= 0) AND (months <= 36))),
+  FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE,
+  PRIMARY KEY (id),
+  UNIQUE (code)
+);
+create index account_grants_account_id_idx on account_grants (account_id);
+create index account_grants_pending_idx on account_grants (login_phone) WHERE (account_id IS NULL);
+
+-- Đơn chuyển khoản. Học viên quét QR, nhân viên xác nhận đã nhận tiền.
+create table orders (
+  id                  uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  code                text not null,                           -- Mã đơn, không trùng, nằm trong nội dung chuyển khoản
+  token_hash          text not null,                           -- Mã riêng của đơn đã băm, để đúng người mua mới xem được
+  status              text not null default 'wait',            -- wait chờ tiền, paid đã nhận, off đã hủy
+  total_amount        bigint not null,                         -- Số tiền phải chuyển, đồng
+  transfer_note       text not null default '',                -- Nội dung chuyển khoản
+  buyer_name          text not null default '',                -- Tên người mua
+  buyer_phone         text not null,                           -- Số điện thoại người mua
+  buyer_email         text not null default '',                -- Email
+  item_summary        text not null default '',                -- Mua gì, ghi bằng chữ
+  received_amount     bigint not null default 0,               -- Số tiền khách đã chuyển khi còn thiếu hoặc đơn hủy chờ hoàn. Nhận đủ hay hoàn xong thì về 0; tính doanh thu bằng total_amount của đơn paid
+  cancel_reason       text not null default '',                -- Lý do hủy, học viên đọc được
+  refunded_amount     bigint not null default 0,               -- Số tiền đã hoàn
+  refunded_by         text not null default '',                -- Người hoàn tiền, là tên gõ tay
+  processed_by        text not null default '',                -- Người xác nhận hoặc hủy, là tên gõ tay. Học viên tự bỏ đơn thì ghi Học viên đổi đơn
+  created_at          timestamptz not null default now(),      -- Lúc đặt
+  payment_reported_at timestamptz,                             -- Lúc học viên báo đã chuyển
+  underpaid_at        timestamptz,                             -- Lúc báo chuyển thiếu
+  processed_at        timestamptz,                             -- Lúc xác nhận hoặc hủy
+  refunded_at         timestamptz,                             -- Lúc hoàn tiền
+  CHECK ((status = ANY (ARRAY['wait'::text, 'paid'::text, 'off'::text]))),
+  CHECK ((total_amount > 0)),
+  PRIMARY KEY (id),
+  UNIQUE (code)
+);
+create index orders_buyer_phone_status_idx on orders (buyer_phone, status);
+create index orders_created_at_idx on orders (created_at DESC);
+
+-- ==================== Đăng ký thi và bài nộp ====================
+-- Hồ sơ đăng ký thi, tài liệu thầy gửi, bài học viên nộp
+
+-- Hồ sơ đăng ký thi. Tự xóa sau 12 tháng kể từ lần cập nhật cuối.
+create table exam_registrations (
+  id                  uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  code                text not null,                           -- Mã hồ sơ, không trùng
+  learner_key         text not null,                           -- Học viên nào, là mã ẩn danh đi theo tài khoản. Khách chưa đăng nhập thì theo máy
+  exam                text not null,                           -- Kỳ thi
+  status              text not null,                           -- received đã nhận, finding đang tìm lịch, agree chờ học viên đồng ý, registered đã đăng ký, scored có điểm, fix cần sửa, cancelled đã hủy
+  id_number_encrypted text not null default '',                -- Số giấy tờ đã mã hóa AES-256-GCM
+  data                jsonb not null,                          -- Thông tin thí sinh, tuần muốn thi, lịch, điểm
+  created_at          timestamptz not null default now(),      -- Lúc gửi
+  updated_at          timestamptz not null default now(),      -- Lúc cập nhật gần nhất
+  PRIMARY KEY (id),
+  UNIQUE (code)
+);
+create index exam_registrations_learner_key_idx on exam_registrations (learner_key);
+create index exam_registrations_updated_at_idx on exam_registrations (updated_at);
+
+-- Tài liệu đã nhận, bài đã nộp. Mỗi tài liệu đã nhận, mỗi bài đã nộp là một dòng. Tự xóa sau 12 tháng.
+create table homework (
+  id                uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  code              text not null,                           -- Mã bài nộp, không trùng
+  entry_type        text not null,                           -- d là tài liệu đã nhận, t là bài đã nộp
+  learner_key       text not null,                           -- Học viên nào, là mã ẩn danh đi theo tài khoản. Khách chưa đăng nhập thì theo máy
+  graded_at         timestamptz,                             -- Lúc chấm. Trống là chưa chấm
+  data              jsonb not null,                          -- Bài làm, điểm, lời nhận xét
+  last_submitted_at timestamptz not null default now(),      -- Lần nộp gần nhất. Với tài liệu là lúc nhận
+  CHECK ((entry_type = ANY (ARRAY['d'::text, 't'::text]))),
+  PRIMARY KEY (id),
+  UNIQUE (code)
+);
+create index homework_entry_type_last_submitted_at_idx on homework (entry_type, last_submitted_at DESC);
+create index homework_learner_key_idx on homework (learner_key);
+
+-- Ảnh bài nộp. Mỗi bài tối đa 3 ảnh.
+create table homework_images (
+  sort_order  int not null,   -- PK. Ảnh thứ mấy
+  homework_id uuid not null,  -- PK. FK. Của bài nộp nào
+  image       bytea not null, -- File ảnh
+  FOREIGN KEY (homework_id) REFERENCES homework(id) ON DELETE CASCADE,
+  PRIMARY KEY (homework_id, sort_order)
+);
+
+-- ==================== Hỏi Mentor ====================
+-- Lượt xếp hàng gọi video, câu hỏi nhắn, buổi cộng bù, sự cố
+
+-- Lượt gặp Mentor. Mỗi lần xếp hàng gọi video là một dòng.
+create table mentor_sessions (
+  id           uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  code         text not null,                           -- Mã lượt, không trùng
+  session_date date not null,                           -- Ngày của lượt, tính theo giờ Việt Nam
+  learner_key  text not null,                           -- Học viên nào, là mã ẩn danh đi theo tài khoản. Khách chưa đăng nhập thì theo máy
+  status       text not null,                           -- wait đang chờ, call đang gọi, in trong phòng, done xong, skip bị bỏ lượt, left đã rời
+  room_code    text not null default '',                -- Phòng, vd p1
+  data         jsonb not null,                          -- Câu hỏi, đồng hồ lượt, nhận xét của Mentor
+  created_at   timestamptz not null,                    -- Lúc xếp hàng
+  PRIMARY KEY (id),
+  UNIQUE (code)
+);
+create index mentor_sessions_learner_key_created_at_idx on mentor_sessions (learner_key, created_at DESC);
+create index mentor_sessions_session_date_created_at_idx on mentor_sessions (session_date, created_at);
+
+-- Câu hỏi nhắn cho Mentor. Nhắn khi không có phòng nào mở.
+create table mentor_questions (
+  id          uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  code        text not null,                           -- Mã câu hỏi, không trùng
+  learner_key text not null,                           -- Học viên nào, là mã ẩn danh đi theo tài khoản. Khách chưa đăng nhập thì theo máy
+  status      text not null,                           -- new chờ trả lời, ans đã trả lời, off học viên rút lại
+  data        jsonb not null,                          -- Câu hỏi, câu trả lời, câu hỏi thêm
+  created_at  timestamptz not null,                    -- Lúc gửi
+  PRIMARY KEY (id),
+  UNIQUE (code)
+);
+create index mentor_questions_created_at_idx on mentor_questions (created_at DESC);
+create index mentor_questions_learner_key_created_at_idx on mentor_questions (learner_key, created_at DESC);
+create index mentor_questions_new_idx on mentor_questions (created_at) WHERE (status = 'new'::text);
+
+-- Buổi cộng bù. Trung tâm cộng khi lượt gặp bị lỗi.
+create table mentor_credits (
+  id                uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  code              text not null,                           -- Mã lượt cộng, không trùng
+  learner_key       text not null,                           -- Cộng cho học viên nào
+  data              jsonb not null,                          -- Số buổi, lý do, ai cộng
+  created_at        timestamptz not null,                    -- Lúc cộng
+  mentor_session_id uuid,                                    -- FK. Bù cho lượt gặp nào. Trống là cộng tay
+  FOREIGN KEY (mentor_session_id) REFERENCES mentor_sessions(id) ON DELETE SET NULL,
+  PRIMARY KEY (id),
+  UNIQUE (code)
+);
+create index mentor_credits_created_at_idx on mentor_credits (created_at DESC);
+create index mentor_credits_learner_key_created_at_idx on mentor_credits (learner_key, created_at DESC);
+create index mentor_credits_mentor_session_id_idx on mentor_credits (mentor_session_id);
+
+-- Sự cố Mentor báo. Mentor báo trung tâm khi phòng Zoom trục trặc.
+create table mentor_issues (
+  id         uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  code       text not null,                           -- Mã sự cố, không trùng
+  status     text not null,                           -- new mới, done đã xử lý
+  data       jsonb not null,                          -- Loại sự cố, nội dung, phòng
+  created_at timestamptz not null,                    -- Lúc báo
+  PRIMARY KEY (id),
+  UNIQUE (code)
+);
+
+-- ==================== Phản ánh và hệ thống ====================
+-- Phản ánh lỗi, câu trợ lý chưa trả lời được, cài đặt máy chủ, sổ nâng cấp
+
+-- Phản ánh lỗi nội dung. Học viên bấm báo câu sai. Giữ 500 dòng mới nhất.
+create table content_reports (
+  id         uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  code       text not null,                           -- Mã phản ánh, không trùng
+  status     text not null default 'new',             -- new mới, doing đang sửa, pub đã xuất bản, fixed đã sửa, skip bỏ qua
+  data       jsonb not null,                          -- Lỗi ở đâu, học viên viết gì
+  created_at timestamptz not null default now(),      -- Lúc gửi
+  PRIMARY KEY (id),
+  UNIQUE (code)
+);
+
+-- Câu trợ lý chưa trả lời được. Để trung tâm bổ sung Thư viện kiến thức trợ lý. Giữ 500 dòng mới nhất.
+create table assistant_misses (
+  id            uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  code          text not null,                           -- Mã, không trùng
+  question      text not null,                           -- Câu học viên hỏi
+  miss_type     text not null,                           -- khong chưa có câu trả lời, nguoi cần người thật, chon chưa chắc nên hỏi lại, sai trả lời chưa đúng ý
+  answer        text not null default '',                -- Trợ lý đã trả lời gì
+  learner_type  text not null default '',                -- Loại học viên
+  page          text not null default '',                -- Đang ở trang nào
+  ask_count     int not null default 1,                  -- Bị hỏi mấy lần
+  last_asked_at timestamptz not null default now(),      -- Lần hỏi gần nhất
+  PRIMARY KEY (id),
+  UNIQUE (code)
+);
+create index assistant_misses_question_miss_type_idx on assistant_misses (lower(question), miss_type);
+
+-- Cài đặt máy chủ. Mỗi cài đặt một dòng. Khóa máy chủ, khóa Zoom API không nằm ở đây. Mật mã phòng Zoom và mã dùng thử Mentor thì có, ai đọc được bảng là thấy.
+create table settings (
+  key        text not null,                      -- PK. Tên cài đặt
+  value      text not null,                      -- Giá trị ở dạng chữ hoặc JSON, tùy tên
+  updated_at timestamptz not null default now(), -- Lúc sửa gần nhất
+  PRIMARY KEY (key)
+);
+
+-- Bộ đếm và bản đệm. Dữ liệu tạm, tự hết hạn. Xóa hết cũng không mất gì.
+create table cache (
+  key        text not null,        -- PK. Tên bộ đếm
+  value      text not null,        -- Giá trị
+  expires_at timestamptz not null, -- Hết hạn lúc nào
+  PRIMARY KEY (key)
+);
+create index cache_expires_at_idx on cache (expires_at);
+
+-- Sổ nâng cấp database. Database đang ở phiên bản nào.
+create table schema_migrations (
+  name           text not null,                                               -- PK. Tên file nâng cấp
+  checksum       text not null,                                               -- Dấu nội dung file, để biết file bị sửa
+  applied_at     timestamptz not null default now(),                          -- Lúc chạy
+  schema_version int generated always as (("left"(name, 3))::integer) stored, -- Số phiên bản, lấy từ tên file
+  duration_ms    int,                                                         -- Chạy mất bao lâu, mili giây
+  app_version    text not null default '',                                    -- Bản app nào chạy
+  PRIMARY KEY (name)
+);
+create unique index schema_migrations_schema_version_idx on schema_migrations (schema_version);

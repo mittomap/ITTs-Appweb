@@ -1,5 +1,5 @@
 /* Kiểm kho bài trong PostgreSQL: nhập từ file, tách ghép, nháp, hai người sửa trùng, xuất bản, dùng lại bản cũ, nguồn đổi sau khi đã sửa tay, gói học viên tải.
-   TEST_DATABASE_URL=postgres://.../itts_test npm run kiem-bai        (tên database kết thúc bằng _test; script XÓA SẠCH bảng app_ trong đó) */
+   TEST_DATABASE_URL=postgres://.../itts_test npm run kiem-bai        (tên database kết thúc bằng _test; script XÓA SẠCH mọi bảng trong đó) */
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -11,7 +11,7 @@ Object.assign(process.env, { URL_DATABASE: U, MENTOR_KEY: 'khoa-kiem-123' }); if
 const T = await moTs("export * from './may-chu/don-vi'; export { docMuc, napNguon, layGoi, khungHien } from './may-chu/kho'; export { noiDung, banDangDung } from './may-chu/noi-dung'; export { db, pool } from './db';", 'kiem-bai');
 let dung = 0; const sai = [], la = (t, ok, x) => { if (ok) dung++; else { sai.push(t); console.log('✗', t, x === undefined ? '' : JSON.stringify(x).slice(0, 300)); } }, J = JSON.stringify, sao = (v) => JSON.parse(J(v));
 const goi = (act, p = {}) => T.noiDung({ action: 'noi_dung_' + act, key: 'khoa-kiem-123', ...Object.fromEntries(Object.entries(p).map(([k, v]) => [k, typeof v === 'object' ? J(v) : String(v)])) });
-await T.db.query('truncate app_courses, app_lessons, app_lesson_parts, app_tests, app_questions, app_content_drafts, app_content_log, app_content_src, app_content_packs, app_content_versions restart identity cascade');
+await T.db.query('truncate courses, lessons, lesson_parts, tests, questions, content_drafts, content_changes, content_sources, content_packs, content_versions restart identity cascade');
 
 /* Bài mẫu nhỏ, đủ kiểu: thứ tự khóa lạ, ký tự đặc biệt, trang có mảng con, đề có nhiều lớp */
 const bai = (id, no, chu) => ({ no, id, title: 'Bài ' + no, z: 1, a: null, parts: [{ name: 'Phần 1', pages: [{ kind: 'mc', p: chu, opts: ['b', 'a'], a: 0 }, { p: '“Buổi 5” \u2028 <script>', kind: 'passage', qs: [{ kind: 'tf', a: true }], text: ['x'] }], tips: [] }, { pages: [], name: 'Trống' }], self: [] });
@@ -36,9 +36,10 @@ la('học viên chưa thấy nháp', !(await T.layGoi('vstep-b1', 1, false)).js.
 await luu([{ u: 'de:p1', v: 0, data: null }, { u: 'bai:aptis-a2:a2', v: 0, data: bai('a2', 2, 'moi them') }]); await luu([{ u: 'khoa:aptis-a2', v: 0, data: { c: { id: 'aptis-a2', exam: 'APTIS', title: 'Của Minh' }, s: [] } }], 'Minh');
 
 /* Xuất bản phần đã chọn */
+const idBai = async () => (await T.db.query("select l.id from lessons l join courses k on k.id = l.course_id where k.code = 'vstep-b1' and l.code = 'v1'")).rows[0].id, id0 = await idBai();
 const X = await goi('xuat', { data: { RULES: { x: 2 }, PRACTICE: [1] }, goc: 1, muc: ['bai:vstep-b1:v1', 'de:p1', 'bai:aptis-a2:a2'], by: 'Lan', note: 'thử' }); la('xuất bản', X.ok && X.id === 2 && X.doi.length === 3, X);
-la('nháp chưa chọn còn nguyên', (await goi('nhap')).list.map((x) => x.u).join() === 'khoa:aptis-a2'); la('bài, đề không lẫn vào bản nội dung khác', !(await T.db.query('select data::text d from app_content_versions where id = 2')).rows[0].d.includes('PRACTICE'));
-const D2 = await T.docMuc(T.db); la('đổi đúng 3 mục', J(D2['bai:vstep-b1:v1']) === J(v1b) && !('de:p1' in D2) && 'bai:aptis-a2:a2' in D2 && D2['tt:bai:aptis-a2'].join() === 'a1,a2' && D2['tt:de'].join() === 'p2,p3', D2['tt:de']);
+la('nháp chưa chọn còn nguyên', (await goi('nhap')).list.map((x) => x.u).join() === 'khoa:aptis-a2'); la('bài, đề không lẫn vào bản nội dung khác', !(await T.db.query('select data::text d from content_versions where version_number = 2')).rows[0].d.includes('PRACTICE'));
+const D2 = await T.docMuc(T.db); la('sửa bài thì id trong database giữ nguyên', (await idBai()) === id0); la('đổi đúng 3 mục', J(D2['bai:vstep-b1:v1']) === J(v1b) && !('de:p1' in D2) && 'bai:aptis-a2:a2' in D2 && D2['tt:bai:aptis-a2'].join() === 'a1,a2' && D2['tt:de'].join() === 'p2,p3', D2['tt:de']);
 la('máy còn mở bản cũ thì không đè mục vừa xuất bản', (await luu([{ u: 'bai:vstep-b1:v1', v: 0, data: bai('v1', 1, 'cu') }], 'Minh', 1)).kq[0].xb === 1);
 la('bản nội dung khác vừa đổi thì báo', (await goi('xuat', { data: { RULES: { x: 3 } }, goc: 1, muc: [] })).error === 'new');
 
@@ -62,7 +63,7 @@ const x5 = await goi('xuat', { data: {}, muc: [{ u: nh.u, v: nh.v }], de: 1 }); 
 const v5 = (await goi('nhap')).list.find((x) => x.u === nh.u).v, x6 = await goi('xuat', { data: { GIA: 1 }, muc: [{ u: nh.u, v: v5 }], de: 1, by: 'Minh' }); la('đúng bản đang thấy thì xuất bản', x6.ok && x6.doi.join() === nh.u, x6);
 const x7 = await goi('xuat', { data: { GIA: 2 }, muc: [], de: 1 }), xem = await goi('lai', { id: lai.id, xem: 1 }); la('xem trước bài sẽ bị lùi', xem.ok && xem.muc.join() === nh.u && !xem.giong, xem);
 await goi('lai', { id: lai.id }); la('dùng lại bản cũ mặc định không đụng bài học', J((await T.docMuc(T.db))[nh.u]).includes('Minh sua tiep')); await goi('lai', { id: lai.id, bai: 1 }); la('chọn lùi cả bài thì lùi', !(await khop(M0)).length);
-const sua5 = JSON.parse((await T.db.query("select body from app_content_packs where ten = 'khung' order by rev desc limit 1")).rows[0].body).sua; la('về đúng bản nguồn thì không còn nhãn sửa tay', !sua5.includes('aptis-a2:a1') && x7.ok, sua5);
+const sua5 = JSON.parse((await T.db.query("select content body from content_packs where name = 'khung' order by version_number desc limit 1")).rows[0].body).sua; la('về đúng bản nguồn thì không còn nhãn sửa tay', !sua5.includes('aptis-a2:a1') && x7.ok, sua5);
 for (const u of ['bai:vstep-b1:x y', 'de:a<b', 'khoa:goc-a', 'bai:a:b:c']) la('từ chối mã lạ ' + u, (await luu([{ u, data: bai(u.split(':')[2], 9, '') }])).error === 'data');
 await luu([{ u: 'bai:khong-co:x1', v: 0, data: bai('x1', 1, '') }]); la('bài của khóa chưa có thì không xuất bản', (await goi('xuat', { data: {}, muc: ['bai:khong-co:x1'], de: 1 })).error === 'mo'); await luu([{ u: 'bai:khong-co:x1', bo: 1, de: 1 }]);
 await luu([{ u: 'bai:aptis-a2:a1', v: 0, data: null, de: 1 }], 'Lan', 99); await goi('xuat', { data: {}, muc: ['bai:aptis-a2:a1'], de: 1 }); la('khóa hết bài vẫn có gói rỗng', (await T.layGoi('aptis-a2', 999, false)).js.includes('[]')); await goi('lai', { id: lai.id, bai: 1 });
