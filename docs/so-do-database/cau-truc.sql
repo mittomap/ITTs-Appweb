@@ -1,5 +1,5 @@
 -- SINH RA bởi next/scripts/so-do.mjs (cd next && npm run so-do), không sửa tay, không chạy file này. Muốn đổi bảng thì thêm file trong next/bang.
--- Database app The Tutors, phiên bản 12: 29 bảng, 252 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
+-- Database app The Tutors, phiên bản 13: 28 bảng, 244 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
 
 -- ==================== Kho bài học và kho đề ====================
 -- Khóa, bài học, đề Luyện tập, đề Thi thử, từng câu hỏi
@@ -161,7 +161,7 @@ create table content_sources (
 );
 
 -- ==================== Học viên ====================
--- Tài khoản, thông tin cá nhân, dữ liệu học, khóa được cấp
+-- Tài khoản, thông tin cá nhân, dữ liệu học
 
 -- Tài khoản học viên. Mỗi học viên một dòng: đăng nhập và dữ liệu học. Thông tin cá nhân nằm ở profiles; trong data chỉ còn tên, số, email người mua ghi kèm từng đơn.
 create table accounts (
@@ -178,6 +178,7 @@ create table accounts (
   created_at              timestamptz not null default now(),      -- Lúc tạo
   updated_at              timestamptz not null default now(),      -- Lúc lưu gần nhất
   failed_logins           jsonb not null default '{}'::jsonb,      -- Số lần sai mật khẩu trong một giờ, theo từng mạng
+  is_granted              boolean not null default false,          -- Có khóa hay ngày Mentor do trung tâm cấp. Từng lần cấp nằm ở orders, status granted
   CHECK ((login_phone ~ '^0[0-9]{9}$'::text)),
   FOREIGN KEY (id) REFERENCES profiles(id) DEFERRABLE INITIALLY DEFERRED,
   PRIMARY KEY (id),
@@ -200,59 +201,46 @@ create table profiles (
   PRIMARY KEY (id)
 );
 
--- Khóa trung tâm cấp. Cấp được trước khi số đó có tài khoản.
-create table account_grants (
-  id          uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
-  login_phone text not null,                           -- Số điện thoại lúc cấp
-  code        text not null,                           -- Mã lượt cấp, không trùng
-  exam        text not null default '',                -- Cấp gói kỳ thi nào
-  months      int not null default 0,                  -- Số tháng, 0 đến 36
-  mentor_days int not null default 0,                  -- Số ngày Mentor, 0 đến 60
-  reason      text not null default '',                -- Lý do cấp
-  granted_by  text not null default '',                -- Người cấp, là tên gõ tay
-  granted_at  timestamptz not null default now(),      -- Lúc cấp
-  received_at timestamptz,                             -- Lúc app của học viên nhận
-  account_id  uuid,                                    -- FK. Cấp cho tài khoản nào. Trống là số đó chưa có tài khoản, tài khoản lưu lần đầu thì tự điền
-  CHECK (((mentor_days >= 0) AND (mentor_days <= 60))),
-  CHECK (((months >= 0) AND (months <= 36))),
-  FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE,
-  PRIMARY KEY (id),
-  UNIQUE (code)
-);
-create index account_grants_account_id_idx on account_grants (account_id);
-create index account_grants_pending_idx on account_grants (login_phone) WHERE (account_id IS NULL);
-
 -- ==================== Đơn hàng và thanh toán ====================
--- Đơn, từng món trong đơn, từng lần thanh toán, thông báo của cổng thanh toán
+-- Đơn mua, khóa trung tâm cấp, từng món trong đơn, từng lần thanh toán, thông báo của cổng thanh toán
 
--- Đơn chuyển khoản. Học viên quét QR, nhân viên xác nhận đã nhận tiền.
+-- Đơn mua, khóa trung tâm cấp. Học viên quét QR, nhân viên xác nhận đã nhận tiền. Mỗi lần trung tâm cấp khóa là một đơn 0 đồng, status granted, cấp được trước khi số đó có tài khoản.
 create table orders (
   id                  uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
-  code                text not null,                           -- Mã đơn, không trùng, nằm trong nội dung chuyển khoản
-  token_hash          text not null,                           -- Mã riêng của đơn đã băm, để đúng người mua mới xem được
-  status              text not null default 'wait',            -- wait chờ tiền, paid đã nhận, off đã hủy
-  total_amount        bigint not null,                         -- Số tiền phải chuyển, đồng
+  code                text not null,                           -- Mã đơn, không trùng. Đơn mua: nằm trong nội dung chuyển khoản. Đơn trung tâm cấp: mã lượt cấp do trang quản trị sinh
+  token_hash          text not null,                           -- Mã riêng của đơn đã băm, để đúng người mua mới xem được. Đơn trung tâm cấp thì trống
+  status              text not null default 'wait',            -- wait chờ tiền, paid đã nhận, off đã hủy, granted trung tâm cấp
+  total_amount        bigint not null,                         -- Số tiền phải chuyển, đồng. Đơn trung tâm cấp là 0
   transfer_note       text not null default '',                -- Nội dung chuyển khoản
   buyer_name          text not null default '',                -- Tên người mua
-  buyer_phone         text not null,                           -- Số điện thoại người mua
+  buyer_phone         text not null,                           -- Số điện thoại người mua, hoặc số được cấp
   buyer_email         text not null default '',                -- Email
   received_amount     bigint not null default 0,               -- Số tiền khách đã chuyển khi còn thiếu hoặc đơn hủy chờ hoàn. Nhận đủ hay hoàn xong thì về 0; tính doanh thu bằng total_amount của đơn paid
   cancel_reason       text not null default '',                -- Lý do hủy, học viên đọc được
   refunded_amount     bigint not null default 0,               -- Số tiền đã hoàn
   refunded_by         text not null default '',                -- Người hoàn tiền, là tên gõ tay
-  processed_by        text not null default '',                -- Người xác nhận hoặc hủy, là tên gõ tay. Học viên tự bỏ đơn thì ghi Học viên đổi đơn
-  created_at          timestamptz not null default now(),      -- Lúc đặt
+  processed_by        text not null default '',                -- Người xác nhận, hủy hoặc cấp, là tên gõ tay. Học viên tự bỏ đơn thì ghi Học viên đổi đơn
+  created_at          timestamptz not null default now(),      -- Lúc đặt, hoặc lúc cấp
   payment_reported_at timestamptz,                             -- Lúc học viên báo đã chuyển
   underpaid_at        timestamptz,                             -- Lúc báo chuyển thiếu
-  processed_at        timestamptz,                             -- Lúc xác nhận hoặc hủy
+  processed_at        timestamptz,                             -- Lúc xác nhận hoặc hủy. Đơn trung tâm cấp: lúc app của học viên nhận, trống là chưa nhận
   refunded_at         timestamptz,                             -- Lúc hoàn tiền
-  CHECK ((status = ANY (ARRAY['wait'::text, 'paid'::text, 'off'::text]))),
-  CHECK ((total_amount > 0)),
+  account_id          uuid,                                    -- FK. Của tài khoản nào. Hiện mới ghi cho đơn trung tâm cấp; trống là số đó chưa có tài khoản, tạo tài khoản thì tự điền
+  note                text not null default '',                -- Ghi chú của trung tâm. Đơn trung tâm cấp thì là lý do cấp
+  CHECK ((status = ANY (ARRAY['wait'::text, 'paid'::text, 'off'::text, 'granted'::text]))),
+  CHECK (
+CASE
+    WHEN (status = 'granted'::text) THEN (total_amount = 0)
+    ELSE (total_amount > 0)
+END),
+  FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE SET NULL,
   PRIMARY KEY (id),
   UNIQUE (code)
 );
+create index orders_account_id_idx on orders (account_id);
 create index orders_buyer_phone_status_idx on orders (buyer_phone, status);
 create index orders_created_at_idx on orders (created_at DESC);
+create index orders_granted_pending_idx on orders (buyer_phone) WHERE ((status = 'granted'::text) AND (account_id IS NULL) AND (processed_at IS NULL));
 
 -- Món trong đơn. Cộng price rồi trừ total_amount của đơn là phần được giảm trên cả đơn.
 create table order_items (

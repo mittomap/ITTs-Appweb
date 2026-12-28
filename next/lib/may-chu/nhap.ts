@@ -6,7 +6,7 @@ import { giaoDich, type Db } from '../db';
 import { bamMatKhau, maHoa } from './chung';
 import { ghiKho } from './kho-mentor';
 import { tachHoSo } from './ho-so';
-import { ghiHoSo } from './tai-khoan';
+import { ghiCap, ghiHoSo } from './tai-khoan';
 
 type Dong = unknown[]; export type TepXuat = { luc: number; tab: Record<string, Dong[]>; prop: Record<string, string> };
 const luc = (t: unknown) => (Number(t) > 0 ? new Date(Number(t)) : null), so = (v: unknown) => Number(v) || 0;
@@ -18,13 +18,13 @@ const khongDuCho = (e: string) => { throw new Error(e); };
 export function doc(f: TepXuat, tab: string): any[] {
   return (f.tab[tab] || []).flatMap((r, i) => { const s = r[COT[tab]]; if (r.every((x) => x === '' || x == null)) return []; try { return [{ ...JSON.parse(String(s)), _r: r }]; } catch { return khongDuCho(`tab "${tab}" dòng ${i + 2}: cột dữ liệu không đọc được`); } });
 }
-const cap = (c: Db, tk: string | null, phone: string, g: any) => c.query('insert into account_grants (account_id, login_phone, code, exam, months, mentor_days, reason, granted_by, granted_at, received_at) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)', [tk, phone, g.id, g.kt || '', so(g.thang), so(g.ngay), g.ly || '', g.by || '', luc(g.at), luc(g.nhan)]);
+const cap = async (c: Db, tk: string | null, phone: string, g: any) => { if (!tk && g.nhan) khongDuCho(`Lượt cấp ${g.id} ghi đã nhận mà số đó chưa có tài khoản`); if (!(await ghiCap(c, tk, phone, { id: g.id, kt: g.kt || '', thang: so(g.thang), ngay: so(g.ngay), ly: g.ly || '', by: g.by || '', at: luc(g.at), nhan: luc(g.nhan) }))) khongDuCho(`Mã lượt cấp ${g.id} bị trùng`); };
 const sach = (o: any) => { const { _r, ...x } = o; return JSON.stringify(x, (_k, v) => (typeof v === 'string' ? v.replace(/\0/g, '') : v)); };
 
 export async function nhap(f: TepXuat): Promise<{ tab: string; sheet: number; pg: number }[]> {
   if (!f?.tab || !f.prop) khongDuCho('File không đúng dạng xuatDuLieu tạo ra');
   return giaoDich('nhap', async (c) => {
-    for (const b of [...new Set(Object.values(BANG)), 'account_grants']) if ((await c.query(`select 1 from ${b} limit 1`)).rows[0]) khongDuCho(`Bảng ${b} đã có dữ liệu. Chỉ nhập vào database mới tạo bảng, chưa ai dùng.`);
+    for (const b of new Set(Object.values(BANG))) if ((await c.query(`select 1 from ${b} limit 1`)).rows[0]) khongDuCho(`Bảng ${b} đã có dữ liệu. Chỉ nhập vào database mới tạo bảng, chưa ai dùng.`);
     for (const o of doc(f, 'Tai khoan')) {
       const data = o._r.slice(6).map((x: unknown) => String(x ?? '').replace(/^~/, '')).join('') || '{}'; try { JSON.parse(data); } catch { khongDuCho(`tài khoản đuôi ${String(o.phone).slice(-3)}: dữ liệu học không đọc được`); }
       const t = await tachHoSo(data);
@@ -50,7 +50,7 @@ export async function nhap(f: TepXuat): Promise<{ tab: string; sheet: number; pg
     for (const o of doc(f, 'Mentor cong bu')) await c.query('insert into mentor_credits (code, learner_key, mentor_session_id, data, created_at) values ($1,$2,(select id from mentor_sessions where code = $3),$4,$5)', [o.id, o.owner, o.entry || '', sach(o), luc(o.at)]);
     for (const o of doc(f, 'Mentor su co')) await c.query('insert into mentor_issues (code, status, data, created_at) values ($1,$2,$3,$4)', [o.id, o.st, sach(o), luc(o.at)]);
     const cai = new Map(Object.entries(f.prop).filter(([, v]) => v)); await ghiKho(c, cai.keys(), cai);
-    const ra = []; for (const [tab, b] of Object.entries(BANG)) ra.push({ tab, sheet: doc2(f, tab), pg: (await c.query(`select count(*)::int n from ${b}`)).rows[0].n });
+    const ra = []; for (const [tab, b] of Object.entries(BANG)) ra.push({ tab, sheet: doc2(f, tab), pg: (await c.query(`select count(*)::int n from ${b}${b === 'orders' ? " where status <> 'granted'" : ''}`)).rows[0].n });
     ra.push({ tab: 'Bai nop anh', sheet: (f.tab['Bai nop anh'] || []).length - moCoi, pg: (await c.query('select coalesce(sum((select count(x) from unnest(images) x)), 0)::int n from homework')).rows[0].n });
     const lech = ra.filter((x) => x.sheet !== x.pg); if (lech.length) khongDuCho('Số dòng không khớp: ' + lech.map((x) => `${x.tab} ${x.sheet} ≠ ${x.pg}`).join(', '));
     return ra;
