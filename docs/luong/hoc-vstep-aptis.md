@@ -13,14 +13,14 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | `#/lo-trinh` | `plan` | React `next/man/lo-trinh/LoTrinh.tsx`, thẻ và mảnh `manh.tsx`; lịch, số phút, Nhà tiên tri: `A.loTrinh` ở `views/plan.js` |
 | Chặng bắt đầu, chọn chặng rồi tốc độ, hộp Đổi chặng, tốc độ | | `start-stage.js` (`A.startOf`, `A.startNeed`, `A.startAsk`, `A.startPick`, `A.startGo`, `A.startFast`: chặng tốc độ Nhanh) |
 | Ghi âm, nghe lại bài Nói (Luyện tập, Thi thử) | | `ghi-am.js` (`A.ghi`); bản ghi chỉ nằm trong phiên, không gửi đi |
-| `#/luyen-tap/kho-de-<vstep\|aptis\|toeic>` (`#/luyen-tap`: kho đang theo) | `practice` | Ba kho đề, tab `TabKho`: `next/man/luyen-tap/LuyenTap.tsx`; kiểm `scripts/kho-de-test.js` |
+| `#/luyen-tap/kho-de-<vstep\|aptis\|toeic>` (`#/luyen-tap`: kho đang theo) | `practice` | Ba kho đề: `next/man/luyen-tap/LuyenTap.tsx`, tab `TabKho` ở `the-de.tsx`; kiểm `scripts/kho-de-test.js` |
 | `#/luyen-tap/<doc\|nghe\|viet\|noi\|core>/<đề>[/khong-bam-gio]` | `exam` | React `next/man/luyen-tap/` (`MotDe.tsx`); bài làm dở, bài đã nộp: `views/practice.js` |
 | `#/luyen-tap/tong-hop/<đề>` | `exam` | React `next/man/luyen-tap/TongHop.tsx`, `mayTongHop.ts` (mỗi phần chạy như một đề một kỹ năng, `MotDe.tsx`); đề con, tình trạng đề: `views/mix.js` |
 | `#/luyen-tap/luyen-nhanh`, `/dang-cau/<dạng>`, `/bai-mentor/<mã>` | `drill` | React `next/man/luyen-tap/LuyenNhanh.tsx`; chọn câu (`A.luyenNhanh`), dạng câu (`A.QTYPES`), thống kê: `views/qbank.js` |
 | `#/luyen-tap/<kỹ năng>/<đề>/ket-qua` | `exam` (xem lại bài đã nộp) | `next/man/luyen-tap/MotDe.tsx`, `A.lastResult` ở `views/practice.js` |
 | Hàng thẻ nối ba sổ câu sai | `A.wrongTabs` | `views/hub.js` |
 | `#/luyen-tap/so-cau-sai`, `#/thi-thu/so-cau-sai` | `wbook` | React `next/man/luyen-tap/SoCauSaiDe.tsx`; ghi câu sai: `views/wbook.js` |
-| `#/thi-thu`, `#/thi-thu/<đề>` | `mocks`, `mock` | React `next/man/thi-thu/` (`ThiThu.tsx`, `ThiVstep.tsx`; đề nhiều phần A2, APTIS: `ThiNhieuPhan.tsx`); đánh số câu, giờ: `views/mock.js`, `views/mock-a2.js` |
+| `#/thi-thu/kho-de-<vstep\|aptis\|toeic>` (`#/thi-thu`: kỳ thi đang theo), `#/thi-thu/<đề>` | `mocks`, `mock` | Tab `TabKho` chung với Luyện tập (`luyen-tap/the-de.tsx`). React `next/man/thi-thu/` (`ThiThu.tsx`, `ThiVstep.tsx`; đề nhiều phần A2, APTIS: `ThiNhieuPhan.tsx`); đánh số câu, giờ: `views/mock.js`, `views/mock-a2.js` |
 | `#/module` | `more` | `next/man/module/ModuleKhac.tsx` (React) |
 | `#/module/tu-vung[/<topic>\|/so-tay]` | `vocab`, `vocabMine` | `next/man/module/TuVung.tsx`, `SoTayTu.tsx`; gom từ: `views/tools.js` |
 | `#/module/luyen-go[/<bài>]`, `/nghe-chep[/<bài>]` | `write` | `next/man/module/LuyenGo.tsx`; kho bài `A.copyTexts`: `views/tools.js` |

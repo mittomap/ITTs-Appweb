@@ -23,7 +23,9 @@
       'luyen-tap/kho-de-vstep': ['Đề luyện VSTEP 4 kỹ năng, có giải thích | App The Tutors', 'Kho đề VSTEP mức A2, B1, B2 chia theo kỹ năng. Làm xong từng câu là xem được lời giải. Có đề mẫu làm được ngay, chưa cần tài khoản.'],
       'luyen-tap/kho-de-aptis': ['Đề luyện APTIS Core và 4 kỹ năng | App The Tutors', 'Kho đề APTIS mức A2, B1, B2: Core, Nghe, Đọc, Viết, Nói. Làm xong từng câu là xem được lời giải. Có đề mẫu làm được ngay, chưa cần tài khoản.'],
       'luyen-tap/kho-de-toeic': ['Đề TOEIC theo dạng câu, xem đáp án ngay | App The Tutors', 'Đề TOEIC tổng hợp phần Nghe và Đọc: tả tranh, hỏi đáp, hội thoại, điền câu, đọc thông báo. Làm từng phần, xem đáp án ngay. Có đề mẫu cho khách.'],
-      'thi-thu': ['Thi thử VSTEP, APTIS, TOEIC có bấm giờ | App The Tutors', 'Vào thi là đồng hồ chạy. Nộp bài là có điểm Nghe, Đọc; phần Viết, Nói có bài mẫu để tự chấm. Mỗi kỳ thi có một đề mẫu cho khách.'],
+      'thi-thu/kho-de-vstep': ['Thi thử VSTEP online 4 kỹ năng, bấm giờ | App The Tutors', 'Đề thi thử VSTEP mức A2, B1, B2. Vào thi là đồng hồ chạy. Nộp bài là có điểm Nghe, Đọc; phần Viết, Nói có bài mẫu để tự chấm. Có một đề cho khách.'],
+      'thi-thu/kho-de-aptis': ['Thi thử APTIS online đủ 5 phần, bấm giờ | App The Tutors', 'Đề thi thử APTIS mức A2, B1, B2 đủ Core, Nghe, Đọc, Viết, Nói. Vào thi là đồng hồ chạy, nộp bài là xem được đáp án. Có một đề cho khách.'],
+      'thi-thu/kho-de-toeic': ['Thi thử TOEIC Nghe, Đọc online, bấm giờ | App The Tutors', 'Đề thi thử TOEIC đủ 200 câu Nghe và Đọc. Vào thi là đồng hồ chạy, nộp bài là xem được đáp án. Khách làm được ngay, chưa cần tài khoản.'],
       'module/tu-vung': ['Từ vựng tiếng Anh có hình và phiên âm | App The Tutors', 'Từ vựng theo chủ đề như xin việc, trường học, tiền bạc, du lịch. Mỗi từ có hình, phiên âm và câu ví dụ.'],
       'module/luyen-go': ['Luyện gõ câu tiếng Anh nhanh và đúng | App The Tutors', 'Nhìn câu mẫu và gõ lại. Chữ đúng màu xanh, chữ sai màu vàng, có đồng hồ tính giờ.'],
       'module/nghe-chep': ['Nghe chép chính tả tiếng Anh online | App The Tutors', 'Bấm loa, nghe rồi gõ lại câu tiếng Anh, từ câu ngắn tới đoạn văn. App tô màu chữ đúng, chữ sai ngay khi bạn gõ.'],
@@ -890,7 +892,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     mkNoteToeic: 'Đề do The Tutors tự soạn theo cấu trúc TOEIC Listening & Reading, không phải đề của ETS. Độ khó ở mức vừa.',
     fmtNoteToeic: 'Tổng 200 câu, khoảng 120 phút, thang điểm 10–990 (Nghe 5–495, Đọc 5–495). Bài thi do ETS xây dựng. The Tutors không đại diện cho ETS.',
     earlyOther: 'Khóa {kythi} cũng được giảm đúng số tiền này.', /* dòng thêm ở dải Early bird khi có kỳ thi bán giá riêng */
-    testEmptyT: 'Chưa có đề {loai} {kythi}', testEmptyXP: 'Đề thi thử {kythi} đang được soạn. Trong lúc chờ, bạn luyện bằng video bài học và đề Tổng hợp ở mục Luyện tập nhé.', testEmptyX: 'Đề {kythi} đang được soạn. Trong lúc chờ, bạn luyện bằng các câu hỏi có sẵn trong video bài học nhé.', testEmptyB: 'Mở bài học video', testEmptyC: 'Xem lộ trình',
+    testEmptyT: 'Chưa có đề {loai} {kythi}', testEmptyXP: 'Đề thi thử {kythi} đang được soạn. Trong lúc chờ, bạn luyện bằng video bài học và đề Tổng hợp ở trang Luyện tập nhé.', testEmptyX: 'Đề {kythi} đang được soạn. Trong lúc chờ, bạn luyện bằng các câu hỏi có sẵn trong video bài học nhé.', testEmptyB: 'Mở bài học video', testEmptyC: 'Xem lộ trình',
     tvCourse: 'Mỗi bài là một video có câu hỏi xen giữa.',
     heroNote: 'Mỗi bài {thoiluong}.', /* {thoiluong}: thời lượng một buổi của khóa đang học ("2 giờ" nếu khóa ghi cố định, không thì "khoảng N phút"); {phut}: số phút */
     lessonLoading: 'Đang mở bài học…', pageLoading: 'Đang mở trang…', pageLoadFail: 'Chưa mở được trang. Kiểm tra mạng rồi thử lại.',
@@ -904,6 +906,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     ownedDone: 'Đã học {n}/{tong} bài',
     modPaused: 'Tạm khóa vì bạn chưa có khóa học còn hạn',
     prKho: 'Kho đề {kythi}', prKhoAria: 'Chọn kho đề', prKhoNo: 'Bạn chưa có khóa {can} nên app mở kho đề {kythi}.', prKhoNoB: 'Xem khóa {can}', /* tab ở trang Luyện tập, mỗi kỳ thi một kho */
+    mkKho: 'Thi thử {kythi}', mkKhoAria: 'Chọn kỳ thi', mkKhoNo: 'Bạn chưa có khóa {can} nên app mở đề thi thử {kythi}.', /* tab ở trang Thi thử */
     practiceMore: 'Xem đủ {n} đề',
     practiceLess: 'Thu gọn',
     prIntro: 'Bạn luyện từng kỹ năng, hoặc làm đề Tổng hợp.', /* câu đầu trang Luyện tập */
@@ -978,7 +981,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
      at: chỗ chỉ vào (mã trong A.TOUR_AT, gắn bằng data-tour-at trên giao diện). Chỗ không có trên màn hình đang dùng thì bước đó tự bỏ qua.
      Trong lời: {be} = tên bé đang chọn, {pct} = mốc mở khóa. */
   /* Trang của tính năng mới: tour trang tự chạy một lần kể cả khi học viên đã bỏ qua tour chính (src/js/tour.js). Bước mới thêm vào trang đã xem thì tự chạy riêng bước mới. */
-  A.TOUR_NEW = ['progress:weak', 'mentor', 'home:home-mentor', 'lesson:ask-mentor', 'mentor:mq-rooms', 'lesson:ask-mentor-self', 'lesson:homework', 'mistakes', 'mentor:mq-dev', 'courses:ctabs', 'courses:kh-list', 'courses:goalplan', 'courses:cindex', 'practice:mix', 'home:tutor']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
+  A.TOUR_NEW = ['progress:weak', 'mentor', 'home:home-mentor', 'lesson:ask-mentor', 'mentor:mq-rooms', 'lesson:ask-mentor-self', 'lesson:homework', 'mistakes', 'mentor:mq-dev', 'courses:ctabs', 'courses:kh-list', 'courses:goalplan', 'courses:cindex', 'practice:mix', 'practice:kho', 'mock:kho', 'home:tutor']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
   A.TOUR = [
     { page: 'home', at: 'pick', title: 'Chọn một bé học cùng bạn', text: 'Mỗi bé có tính cách và màu riêng. Bạn bấm vào bé để xem thử, sau này muốn đổi lúc nào cũng được.', mood: 'hi', on: true },
     { page: 'home', at: 'resume', title: 'Mình là {be}, bắt đầu nhé!', text: 'Mỗi ngày chỉ cần bấm Học tiếp là vào đúng bài học bạn đang học.', mood: 'ok', on: true },
@@ -1020,6 +1023,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     { page: 'practice', at: 'mix', title: 'Đề Tổng hợp', text: 'Nếu muốn luyện nhiều dạng trong một bài, bạn chọn Tổng hợp.', mood: 'ok', on: true },
     { page: 'practice', at: 'timer', title: 'Có bấm giờ hay không', text: 'Bình thường app không tính giờ, bấm Kiểm tra là xem được lời giải. Nếu muốn làm như đi thi, bạn tích ô Bấm giờ.', mood: 'think', on: true },
 
+    { page: 'mock', at: 'kho', title: 'Mỗi kỳ thi một tab', text: 'Bấm tên kỳ thi để đổi. Cấu trúc đề, danh sách đề và câu sai của từng kỳ thi tính riêng.', mood: 'hi', on: true }, /* chỉ có một kỳ thi thì tour tự bỏ bước này */
     { page: 'mock', at: 'mock-card', title: 'Thi như thật', text: 'Mỗi kỹ năng có đồng hồ riêng, bài nghe chỉ phát một lần. Nộp phần nào rồi thì không sửa phần đó được nữa.', mood: 'think', on: true },
     { page: 'mock', at: 'wrongbook', title: 'Chữa câu sai', text: 'Các câu sai trong đề thi thử nằm ở đây, có kèm lời giải để bạn làm lại.', mood: 'ok', on: true },
     { page: 'titles', at: 'titles-wear', title: 'Danh hiệu đang đeo', text: 'Danh hiệu bạn chọn sẽ hiện cạnh tên ở Hồ sơ và Trang chủ. Muốn đổi, bạn bấm vào một danh hiệu đã đạt.', mood: 'win', on: true },

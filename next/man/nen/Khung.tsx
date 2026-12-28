@@ -21,7 +21,7 @@ function Menu({ L, lop }: { L: MucMenu[]; lop: 'nav-a' | 'tab' | 'g-tn' }) {
   return (
     <>
       {L.map((x) => (
-        <a key={x.href} className={lop} href={x.href} data-tour-at={x.tour} aria-label={x.ten} aria-current={x.on ? 'page' : 'false'}>
+        <a key={x.ten + (x.lop || '')} className={lop + (x.lop ? ' ' + x.lop : '')} href={x.href} data-tour-at={x.tour} aria-label={x.ten} aria-current={x.on ? 'page' : 'false'}>
           <Icon ve={x.icon} s={lop === 'nav-a' ? 20 : 22} />
           <span>{lop === 'nav-a' ? x.ten : x.ngan}</span>
           {x.so ? (

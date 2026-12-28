@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { A } from '../nen/app';
 import { Icon } from '../nen/chung';
 import { Html } from '../nen/html';
@@ -102,28 +102,63 @@ export function NhomDe<T extends { id: string }>({
     </section>
   );
 }
-/* Hàng chọn kỳ thi của Thi thử: chỉ hiện khi học viên có từ hai kỳ thi. Luyện tập chia hẳn thành kho đề (TabKho ở LuyenTap.tsx) */
-export const ChonKyThi = ({
-  ds,
-  ky,
-  de,
-  chon,
-}: {
-  ds: string[];
-  ky: string;
-  de: { id: string }[];
-  chon: (e: string, nut: Element) => void;
-}) =>
-  ds.length > 1 ? (
-    <div className="filters" role="group" aria-label="Chọn kỳ thi">
-      {ds.map((e) => (
-        <button key={e} data-ex={e} aria-pressed={ky === e} onClick={(x) => chon(e, x.currentTarget)}>
-          {e + ' '}
-          <small>{de.filter((t) => A.examOf(t) === e).length}</small>
-        </button>
-      ))}
-    </div>
-  ) : null;
+/* Hàng tab theo kỳ thi, dùng chung cho Luyện tập (p) và Thi thử (m): mỗi kỳ thi một địa chỉ, chỉ hiện khi học viên mở được từ hai kỳ thi */
+const TAB = {
+  p: { de: () => A.PRACTICE as { id: string }[], ve: (e: string) => A.url.kho(e), goc: '#/luyen-tap', ten: 'prKho', nhom: 'prKhoAria', khong: 'prKhoNo' },
+  m: { de: () => A.MOCKS as { id: string }[], ve: (e: string) => A.url.khoThi(e), goc: '#/thi-thu', ten: 'mkKho', nhom: 'mkKhoAria', khong: 'mkKhoNo' },
+};
+let vuaBam = false; /* vừa bấm một tab: vẽ xong thì trả con trỏ bàn phím về tab đang mở */
+/* thieu: kỳ thi ghi trên link mà người này không mở được */
+export function TabKho({ loai, ky, thieu }: { loai: 'p' | 'm'; ky: string; thieu?: string }) {
+  const L = TAB[loai],
+    ds = A.testExams(L.de()),
+    ten = A.uiTx(L.ten, { kythi: ky });
+  useEffect(() => {
+    if (ds.length > 1) A.datTieuDe(ten); /* lịch sử trình duyệt phân biệt được từng tab */
+  }, [ten]);
+  const hang = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!vuaBam) return;
+    vuaBam = false;
+    hang.current?.querySelector<HTMLElement>('[aria-current=page]')?.focus({ preventScroll: true });
+  }, [ky]);
+  return (
+    <>
+      {ds.length > 1 ? (
+        <div className="pr-khod">
+          <nav ref={hang} className="sh-seg pr-kho" data-tour-at="kho" aria-label={A.uiTx(L.nhom)}>
+            {ds.map((e) => (
+              <a key={e} data-ex={e} href={L.ve(e)} aria-current={ky === e ? 'page' : undefined} onClick={() => (vuaBam = ky !== e)}>
+                <span>{A.uiTx(L.ten, { kythi: e })}</span> <i>{L.de().filter((x) => A.examOf(x) === e).length}</i>
+              </a>
+            ))}
+          </nav>
+        </div>
+      ) : null}
+      {thieu ? (
+        <p className="muted g-try pr-khono" role="status">
+          <Icon ve="info" s={15} />
+          <span>
+            {A.uiTx(L.khong, { can: thieu, kythi: ky }) + ' '}
+            <a href="#/khoa-hoc">{A.uiTx('prKhoNoB', { can: thieu })}</a>
+          </span>
+        </p>
+      ) : null}
+    </>
+  );
+}
+/* Mở trang theo kỳ thi ghi trên địa chỉ (…/kho-de-aptis); không ghi thì theo kỳ thi đang theo. Kỳ thi không có thật: null */
+export function moKho(loai: 'p' | 'm', ma?: string) {
+  const L = TAB[loai],
+    can = ma && ma.toUpperCase();
+  if (can && !(can in A.EXAMS)) return null;
+  const KY = A.testExams(L.de()),
+    muon = can || A.pickExam(),
+    ky = KY.includes(muon) ? muon : KY[0] || 'VSTEP',
+    tat = !!can && !A.examList().includes(can); /* admin đang ẩn kỳ thi này: không nhắc tên nó */
+  if (can === ky) A.pickExam(ky); /* trang kia và trợ lý bé theo kỳ thi vừa chọn */
+  return { ky, thieu: can && can !== ky && !tat ? can : undefined, path: () => (A.testExams(L.de()).length > 1 ? L.ve(ky) : L.goc) };
+}
 /* Nút vào Sổ câu sai của Luyện tập (p), Thi thử (m), lọc sẵn theo kỳ thi đang xem */
 export function NutSoSai({ loai, ky, tour }: { loai: 'p' | 'm'; ky: string; tour?: string }) {
   if (!A.wbook || (A.auth && A.auth.guest)) return null;

@@ -30,7 +30,7 @@ export function ThanhThi({
     dang = nay >= 0 && !xong;
   return (
     <ThanhDe
-      ve="#/thi-thu"
+      ve={A.url.khoThi(A.examOf(T))}
       nhan={xong ? 'Về danh sách đề' : 'Thoát (bài làm được giữ lại)'}
       chan={dang ? 'Bài làm được lưu, nhưng đồng hồ vẫn chạy như phòng thi thật. Hết giờ, phần đang làm sẽ tự nộp.' : undefined}
       chanTen="Bạn đang thi, thoát ra?"
@@ -94,7 +94,7 @@ export function TruocThi({
           </details>
         ) : null}
         <div className="row clk-acts">
-          <a className="btn b-o" href="#/thi-thu">
+          <a className="btn b-o" href={A.url.khoThi(A.examOf(T))}>
             Hủy
           </a>
           <button className="btn b-r" data-act="start" onClick={batDau}>

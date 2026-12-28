@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu eda389e22124778c */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu d3ccfc62b606be59 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -447,11 +447,11 @@
   var TEN_LOGO = "The Tutors – You deserve better";
   var Logo = () => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { className: "brand", href: "#/", "aria-label": TEN_LOGO + ", về trang chủ", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "brand-logo", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("img", { className: "lg-light", src: A.LOGO, alt: TEN_LOGO, width: "160", height: "82" }) }) });
   function Menu({ L: L3, lop }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_jsx_runtime4.Fragment, { children: L3.map((x) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("a", { className: lop, href: x.href, "data-tour-at": x.tour, "aria-label": x.ten, "aria-current": x.on ? "page" : "false", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_jsx_runtime4.Fragment, { children: L3.map((x) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("a", { className: lop + (x.lop ? " " + x.lop : ""), href: x.href, "data-tour-at": x.tour, "aria-label": x.ten, "aria-current": x.on ? "page" : "false", children: [
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { ve: x.icon, s: lop === "nav-a" ? 20 : 22 }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: lop === "nav-a" ? x.ten : x.ngan }),
       x.so ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("i", { className: "nav-n", title: A.uiTx("hwBadge", { n: x.so }), children: x.so }) : null
-    ] }, x.href)) });
+    ] }, x.ten + (x.lop || ""))) });
   }
   function TheHoc() {
     var _a;
@@ -636,8 +636,8 @@
     ] });
   }
   dangKy("testWall", (ten, loai, id, dang) => {
-    const ve = loai === "m" ? "#/thi-thu" : "#/luyen-tap";
-    return { title: ten, crumb: [ve, ten], than: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(DeKhoa, { ky: A.testExam(loai, id), dang: !!dang, ve }) };
+    const ky = A.testExam(loai, id), ve = loai === "m" ? A.url.khoThi(ky) : A.url.kho(ky);
+    return { title: ten, crumb: [ve, ten], than: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(DeKhoa, { ky, dang: !!dang, ve }) };
   });
 
   // man/lo-trinh/LoTrinh.tsx
@@ -1505,7 +1505,7 @@
                 het ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { type: "button", className: "btn b-r", "data-renew": top.id, children: chu("mapRenew", "Gia hạn") }) : nx && !hoi ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("a", { className: "btn b-r", href: A.url.lesson(nx.id), children: [
                   t2(A.sessionStats(nx).started ? "hzGoOn" : "hzStart") + " ",
                   /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Icon, { ve: "next", s: 18 })
-                ] }) : xong ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("a", { className: "btn b-r", href: "#/thi-thu", children: [
+                ] }) : xong ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("a", { className: "btn b-r", href: A.url.khoThi(cur.c.exam), children: [
                   chu("heroDoneBtn", "Vào thi thử") + " ",
                   /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Icon, { ve: "next", s: 18 })
                 ] }) : null,
@@ -3993,7 +3993,7 @@
   function TrongApp({ coToeic }) {
     const DS = [
       coToeic ? { c: "video-hoi", k: "gxShow1", ten: "Video tương tác", phu: "Video dừng lại hỏi, bạn trả lời rồi học tiếp.", href: "#/hoc-thu", ky: "TOEIC" } : { c: "lo-trinh", k: "gxShow1b", ten: "Lộ trình tới ngày thi", phu: "Mở app là biết hôm nay học gì.", href: "#/tu-van" },
-      { c: "thi-thu-diem", k: "gxShow2", ten: "Thi thử có điểm ngay", phu: "Nghe, Đọc có điểm ngay. Viết, Nói tự chấm.", href: "#/thi-thu" },
+      { c: "thi-thu-diem", k: "gxShow2", ten: "Thi thử có điểm ngay", phu: "Nghe, Đọc có điểm ngay. Viết, Nói tự chấm.", href: A.guestExam() === "?" ? "#/thi-thu" : A.url.khoThi(A.guestExam()) },
       { c: "so-cau-sai", k: "gxShow3", ten: "Sổ câu sai", phu: "Câu nào sai, app gom lại cho bạn ôn.", href: "#/hoc-thu" }
     ];
     return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("section", { className: "gx-show gx-bleed", "aria-labelledby": "gx-show-h", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "gx-in", children: [
@@ -4556,7 +4556,7 @@
               anh: "thi-thu-" + lo,
               ten: U("gtS3", "Thi thử"),
               phu: U("gxMockV", "{n} đề thi thử {kythi}, có giờ như thi thật", { n: TC.m, kythi: ex }),
-              href: "#/thi-thu"
+              href: A.url.khoThi(ex)
             }
           ) : null,
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(O, { anh: "so-cau-sai", ten: U("gxS4", "Sổ câu sai"), phu: U("gxS4v", "App lưu lại câu sai để bạn ôn"), href: A.url.kho(ex) })

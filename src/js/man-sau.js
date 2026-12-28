@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu eda389e22124778c */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu d3ccfc62b606be59 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3097,13 +3097,14 @@
   });
 
   // man/luyen-tap/LuyenTap.tsx
-  var import_react14 = __toESM(require_react());
+  var import_react15 = __toESM(require_react());
   var import_app18 = __toESM(require_app());
   var import_chung21 = __toESM(require_chung());
   var import_html13 = __toESM(require_html());
   var import_man16 = __toESM(require_man());
 
   // man/luyen-tap/the-de.tsx
+  var import_react14 = __toESM(require_react());
   var import_app17 = __toESM(require_app());
   var import_chung20 = __toESM(require_chung());
   var import_html12 = __toESM(require_html());
@@ -3169,15 +3170,45 @@
       khach2 ? null : them
     ] });
   }
-  var ChonKyThi = ({
-    ds,
-    ky,
-    de,
-    chon
-  }) => ds.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "filters", role: "group", "aria-label": "Chọn kỳ thi", children: ds.map((e) => /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("button", { "data-ex": e, "aria-pressed": ky === e, onClick: (x) => chon(e, x.currentTarget), children: [
-    e + " ",
-    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("small", { children: de.filter((t5) => import_app17.A.examOf(t5) === e).length })
-  ] }, e)) }) : null;
+  var TAB = {
+    p: { de: () => import_app17.A.PRACTICE, ve: (e) => import_app17.A.url.kho(e), goc: "#/luyen-tap", ten: "prKho", nhom: "prKhoAria", khong: "prKhoNo" },
+    m: { de: () => import_app17.A.MOCKS, ve: (e) => import_app17.A.url.khoThi(e), goc: "#/thi-thu", ten: "mkKho", nhom: "mkKhoAria", khong: "mkKhoNo" }
+  };
+  var vuaBam = false;
+  function TabKho({ loai, ky, thieu }) {
+    const L = TAB[loai], ds = import_app17.A.testExams(L.de()), ten = import_app17.A.uiTx(L.ten, { kythi: ky });
+    (0, import_react14.useEffect)(() => {
+      if (ds.length > 1) import_app17.A.datTieuDe(ten);
+    }, [ten]);
+    const hang = (0, import_react14.useRef)(null);
+    (0, import_react14.useEffect)(() => {
+      var _a, _b;
+      if (!vuaBam) return;
+      vuaBam = false;
+      (_b = (_a = hang.current) == null ? void 0 : _a.querySelector("[aria-current=page]")) == null ? void 0 : _b.focus({ preventScroll: true });
+    }, [ky]);
+    return /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(import_jsx_runtime17.Fragment, { children: [
+      ds.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "pr-khod", children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("nav", { ref: hang, className: "sh-seg pr-kho", "data-tour-at": "kho", "aria-label": import_app17.A.uiTx(L.nhom), children: ds.map((e) => /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("a", { "data-ex": e, href: L.ve(e), "aria-current": ky === e ? "page" : void 0, onClick: () => vuaBam = ky !== e, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { children: import_app17.A.uiTx(L.ten, { kythi: e }) }),
+        " ",
+        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("i", { children: L.de().filter((x) => import_app17.A.examOf(x) === e).length })
+      ] }, e)) }) }) : null,
+      thieu ? /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("p", { className: "muted g-try pr-khono", role: "status", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_chung20.Icon, { ve: "info", s: 15 }),
+        /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("span", { children: [
+          import_app17.A.uiTx(L.khong, { can: thieu, kythi: ky }) + " ",
+          /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("a", { href: "#/khoa-hoc", children: import_app17.A.uiTx("prKhoNoB", { can: thieu }) })
+        ] })
+      ] }) : null
+    ] });
+  }
+  function moKho(loai, ma2) {
+    const L = TAB[loai], can = ma2 && ma2.toUpperCase();
+    if (can && !(can in import_app17.A.EXAMS)) return null;
+    const KY = import_app17.A.testExams(L.de()), muon = can || import_app17.A.pickExam(), ky = KY.includes(muon) ? muon : KY[0] || "VSTEP", tat2 = !!can && !import_app17.A.examList().includes(can);
+    if (can === ky) import_app17.A.pickExam(ky);
+    return { ky, thieu: can && can !== ky && !tat2 ? can : void 0, path: () => import_app17.A.testExams(L.de()).length > 1 ? L.ve(ky) : L.goc };
+  }
   function NutSoSai({ loai, ky, tour }) {
     if (!import_app17.A.wbook || import_app17.A.auth && import_app17.A.auth.guest) return null;
     import_app17.A.wbook.exam(loai, ky);
@@ -3206,33 +3237,13 @@
   };
   var locCua = {};
   var tuDe = false;
-  function TabKho({ ds, ky }) {
-    if (ds.length < 2) return null;
-    return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("nav", { className: "sh-seg pr-kho", "data-tour-at": "kho", "aria-label": t("prKhoAria"), children: ds.map((e) => /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("a", { "data-ex": e, href: import_app18.A.url.kho(e), "aria-current": ky === e ? "page" : void 0, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { children: t("prKho", { kythi: e }) }),
-      " ",
-      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("i", { children: import_app18.A.PRACTICE.filter((x) => import_app18.A.examOf(x) === e).length })
-    ] }, e)) });
-  }
   var dau = (s) => s.split("**").map((x, i) => i % 2 ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("b", { children: x }, i) : x);
   function LuyenTap({ ky, thieu }) {
     (0, import_man16.useDuLieu)();
-    const giu = (0, import_man16.useGiuCho)(), [loc0, datLoc0] = (0, import_react14.useState)(locCua[ky] || "all"), [mo2, datMo] = (0, import_react14.useState)([]), [gio2, datGio] = (0, import_react14.useState)(docGio);
+    const giu = (0, import_man16.useGiuCho)(), [loc0, datLoc0] = (0, import_react15.useState)(locCua[ky] || "all"), [mo2, datMo] = (0, import_react15.useState)([]), [gio2, datGio] = (0, import_react15.useState)(docGio);
     const datLoc = (k) => datLoc0(locCua[ky] = k);
-    (0, import_react14.useEffect)(() => {
-      if (import_app18.A.testExams(import_app18.A.PRACTICE).length > 1) import_app18.A.datTieuDe(t("prKho", { kythi: ky }));
-    }, []);
     const trong = import_app18.A.PRACTICE.filter((x) => import_app18.A.examOf(x) === ky), khach2 = !!(import_app18.A.auth && import_app18.A.auth.guest);
-    const tren = ky === "VSTEP", baiGiao = /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_html13.Html, { h: import_app18.A.mhwCard() }), chonKy = /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(TabKho, { ds: import_app18.A.testExams(import_app18.A.PRACTICE), ky }),
-      thieu ? /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("p", { className: "muted g-try pr-khono", role: "status", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_chung21.Icon, { ve: "info", s: 15 }),
-        /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("span", { children: [
-          t("prKhoNo", { can: thieu, kythi: ky }) + " ",
-          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("a", { href: "#/khoa-hoc", children: t("prKhoNoB", { can: thieu }) })
-        ] })
-      ] }) : null
-    ] });
+    const tren = ky === "VSTEP", baiGiao = /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_html13.Html, { h: import_app18.A.mhwCard() }), chonKy = /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(TabKho, { loai: "p", ky, thieu });
     if (!trong.length)
       return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_chung21.DauTrang, { dau: null, ten: `Luyện tập ${ky}` }),
@@ -3369,22 +3380,15 @@
     ] });
   }
   (0, import_man16.dangKy)("practice", (maKho) => {
-    const can = maKho && maKho.toUpperCase();
-    if (can && !(can in import_app18.A.EXAMS)) return null;
-    const KY = import_app18.A.testExams(import_app18.A.PRACTICE), muon = can || import_app18.A.pickExam(), ky = KY.includes(muon) ? muon : KY[0] || "VSTEP", tat2 = !!can && !import_app18.A.examList().includes(can), thieu = can && can !== ky && !tat2 ? can : void 0;
-    if (!can && !tuDe) Object.keys(locCua).forEach((k) => delete locCua[k]);
+    const M = moKho("p", maKho);
+    if (!M) return null;
+    if (!maKho && !tuDe) Object.keys(locCua).forEach((k) => delete locCua[k]);
     tuDe = false;
-    if (can === ky) import_app18.A.pickExam(ky);
-    return {
-      title: "Luyện tập",
-      edit: () => "#/soan/luyen-tap",
-      path: () => import_app18.A.testExams(import_app18.A.PRACTICE).length > 1 ? import_app18.A.url.kho(ky) : "#/luyen-tap",
-      than: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(LuyenTap, { ky, thieu })
-    };
+    return { title: "Luyện tập", edit: () => "#/soan/luyen-tap", path: M.path, than: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(LuyenTap, { ky: M.ky, thieu: M.thieu }) };
   });
 
   // man/luyen-tap/MotDe.tsx
-  var import_react17 = __toESM(require_react());
+  var import_react18 = __toESM(require_react());
   var import_app26 = __toESM(require_app());
   var import_chung25 = __toESM(require_chung());
   var import_html17 = __toESM(require_html());
@@ -3396,7 +3400,7 @@
   var import_man18 = __toESM(require_man());
 
   // man/nen/may.tsx
-  var import_react15 = __toESM(require_react());
+  var import_react16 = __toESM(require_react());
   var import_react_dom = __toESM(require_react_dom());
   var import_app19 = __toESM(require_app());
   var import_man17 = __toESM(require_man());
@@ -3446,8 +3450,8 @@
     }
   };
   function useMay(M) {
-    const goc = (0, import_react15.useRef)(null), ve3 = (0, import_man17.useDuLieu)();
-    (0, import_react15.useLayoutEffect)(() => {
+    const goc = (0, import_react16.useRef)(null), ve3 = (0, import_man17.useDuLieu)();
+    (0, import_react16.useLayoutEffect)(() => {
       M.gan(goc.current, ve3);
       return () => M.go();
     }, [M, ve3]);
@@ -3466,8 +3470,8 @@
     };
   }
   function useNhip(M, k = "giay") {
-    const f = (0, import_react15.useReducer)((n) => n + 1, 0)[1];
-    (0, import_react15.useLayoutEffect)(() => M.nghe(k, f), [M, k, f]);
+    const f = (0, import_react16.useReducer)((n) => n + 1, 0)[1];
+    (0, import_react16.useLayoutEffect)(() => M.nghe(k, f), [M, k, f]);
   }
   function DongHo({
     M,
@@ -3482,7 +3486,7 @@
     return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { className: [cls, thap && thap(n) ? "low" : ""].filter(Boolean).join(" ") || void 0, id, role, children: import_app19.A.fmt(n) });
   }
   function KhungCau({ h, lan, ...x }) {
-    const ruot = (0, import_react15.useMemo)(() => ({ __html: h }), [h]);
+    const ruot = (0, import_react16.useMemo)(() => ({ __html: h }), [h]);
     return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { ...x, dangerouslySetInnerHTML: ruot }, lan);
   }
 
@@ -4312,7 +4316,7 @@
   };
 
   // man/luyen-tap/TongHop.tsx
-  var import_react16 = __toESM(require_react());
+  var import_react17 = __toESM(require_react());
   var import_app24 = __toESM(require_app());
   var import_chung23 = __toESM(require_chung());
   var import_html16 = __toESM(require_html());
@@ -4320,8 +4324,8 @@
   var t2 = import_app24.A.uiTx;
   function Thanh({ H: H2 }) {
     useNhip(H2, "go");
-    const { P, B, at } = H2, day = (0, import_react16.useRef)(null);
-    (0, import_react16.useLayoutEffect)(() => {
+    const { P, B, at } = H2, day = (0, import_react17.useRef)(null);
+    (0, import_react17.useLayoutEffect)(() => {
       const n = day.current, on = n && n.querySelector(".mk-step.on");
       if (on) n.scrollLeft = on.offsetLeft - n.offsetLeft - 40;
     }, [at]);
@@ -4697,7 +4701,7 @@
   }
   function MotDe({ M, phan: phan2 }) {
     const khung = useMay(M);
-    (0, import_react17.useLayoutEffect)(() => import_app26.A.sn.after(khung.ref.current));
+    (0, import_react18.useLayoutEffect)(() => import_app26.A.sn.after(khung.ref.current));
     return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "lesson", ...khung, children: M.started ? /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, { children: [
       phan2 ? phan2.tren : /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Thanh2, { M }),
       /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(LamBai3, { M, phan: phan2 }, M.lan)
@@ -5087,7 +5091,7 @@
   });
 
   // man/luyen-tap/SoCauSaiDe.tsx
-  var import_react18 = __toESM(require_react());
+  var import_react19 = __toESM(require_react());
   var import_app28 = __toESM(require_app());
   var import_chung27 = __toESM(require_chung());
   var import_html19 = __toESM(require_html());
@@ -5177,8 +5181,8 @@
   var ma = (V, r, viec) => (viec ? viec + "|" : "") + V.b + "|" + r.k;
   var NutKiemTra2 = ({ ma: ma2, co, bam }) => /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("button", { className: "btn btn-sm " + (co ? "b-g" : "b-x"), "data-wbtry": ma2, disabled: !co, onClick: (e) => bam(e.currentTarget), children: "Kiểm tra" });
   function LamDang({ r, V }) {
-    const qx = import_app28.A.wbook.cauGoc(r), L = V.nho.lam[r.k] = V.nho.lam[r.k] || { v: null, kq: null }, s = L.s = L.s || import_app28.A.qt.fresh(qx), [lan, veCau] = (0, import_react18.useReducer)((n) => n + 1, 0), [, veNut] = (0, import_react18.useReducer)((n) => n + 1, 0), khung = (0, import_react18.useRef)(null), h = (0, import_react18.useMemo)(() => import_app28.A.qt.body(qx, s, { checked: false, qi: "" }), [qx, s, lan]);
-    (0, import_react18.useEffect)(() => () => import_app28.A.qt.stop(), []);
+    const qx = import_app28.A.wbook.cauGoc(r), L = V.nho.lam[r.k] = V.nho.lam[r.k] || { v: null, kq: null }, s = L.s = L.s || import_app28.A.qt.fresh(qx), [lan, veCau] = (0, import_react19.useReducer)((n) => n + 1, 0), [, veNut] = (0, import_react19.useReducer)((n) => n + 1, 0), khung = (0, import_react19.useRef)(null), h = (0, import_react19.useMemo)(() => import_app28.A.qt.body(qx, s, { checked: false, qi: "" }), [qx, s, lan]);
+    (0, import_react19.useEffect)(() => () => import_app28.A.qt.stop(), []);
     return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(
       "div",
       {
@@ -5219,7 +5223,7 @@
     );
   }
   function LamChu({ r, V }) {
-    const o = (0, import_react18.useRef)(null), nop = (nut) => {
+    const o = (0, import_react19.useRef)(null), nop = (nut) => {
       const go = o.current.value;
       if (!go.trim()) return import_app28.A.toast("Gõ đáp án trước nhé.");
       const dung = import_app28.A.wbook.dungChu(r, go);
@@ -5359,7 +5363,7 @@
   }
   var docLoc = (b) => ({ src: "all", sk: "all", st: "open", ex: "all", ...JSON.parse(sessionStorage.getItem("itts-wb-" + b) || "{}") });
   function SoCauSaiDe({ b }) {
-    const ve3 = (0, import_man22.useDuLieu)(), giu = (0, import_man22.useGiuCho)(), B = SO[b], kho = import_app28.A.wbook.so(b), kyThi = import_app28.A.wbook.kyThi, [luu, datLuu] = (0, import_react18.useState)(() => docLoc(b)), [nho3] = (0, import_react18.useState)(() => ({ lam: {}, xem: {}, tatCa: false })), f = { ...luu };
+    const ve3 = (0, import_man22.useDuLieu)(), giu = (0, import_man22.useGiuCho)(), B = SO[b], kho = import_app28.A.wbook.so(b), kyThi = import_app28.A.wbook.kyThi, [luu, datLuu] = (0, import_react19.useState)(() => docLoc(b)), [nho3] = (0, import_react19.useState)(() => ({ lam: {}, xem: {}, tatCa: false })), f = { ...luu };
     const goc = Object.keys(kho).map((k) => ({ ...kho[k], k })), kys = [...new Set(goc.map(kyThi))].sort();
     if (f.ex !== "all" && (kys.length < 2 || !kys.includes(f.ex))) f.ex = "all";
     const all = goc.filter((r) => f.ex === "all" || kyThi(r) === f.ex).sort((x, y) => (x.src_o || 0) - (y.src_o || 0) || (x.o || 0) - (y.o || 0)), des = [...new Map(all.map((r) => [r.src, r.src_t || ""])).entries()];
@@ -5494,7 +5498,6 @@
   });
 
   // man/thi-thu/ThiThu.tsx
-  var import_react19 = __toESM(require_react());
   var import_app29 = __toESM(require_app());
   var import_chung28 = __toESM(require_chung());
   var import_html20 = __toESM(require_html());
@@ -5528,9 +5531,9 @@
       ] }) }) })
     ] });
   }
-  function ThiThu({ kyDau }) {
+  function ThiThu({ ky, thieu }) {
     (0, import_man23.useDuLieu)();
-    const giu = (0, import_man23.useGiuCho)(), [ky0, datKy] = (0, import_react19.useState)(kyDau), KY = import_app29.A.testExams(import_app29.A.MOCKS), ky = KY.includes(ky0) ? ky0 : KY[0] || "VSTEP", ds = import_app29.A.MOCKS.filter((T2) => import_app29.A.examOf(T2) === ky), G = import_app29.A.testGroups(ds, ky);
+    const ds = import_app29.A.MOCKS.filter((T2) => import_app29.A.examOf(T2) === ky), G = import_app29.A.testGroups(ds, ky);
     const lam = G.flatMap((g) => g.list).filter((T2) => import_app29.A.guestCan("m", T2.id)), moi2 = lam.find((T2) => dangO(T2) >= 0) || lam.find((T2) => diemCao(T2.id, true) < 0) || lam[0], dang = !!moi2 && dangO(moi2) >= 0;
     const the = (T2) => {
       const o = dangO(T2), b = diemCao(T2.id, true), khoa = !import_app29.A.guestCan("m", T2.id) && !import_app29.A.testDone("m", T2.id);
@@ -5559,18 +5562,7 @@
       );
     };
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
-        ChonKyThi,
-        {
-          ds: KY,
-          ky,
-          de: import_app29.A.MOCKS,
-          chon: (e, nut) => giu(nut, () => {
-            import_app29.A.pickExam(e);
-            datKy(e);
-          })
-        }
-      ),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(TabKho, { loai: "m", ky, thieu }),
       moi2 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
         import_chung28.MoDau,
         {
@@ -5596,7 +5588,10 @@
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_html20.Html, { h: import_app29.A.testEmpty(ky, "thi thử") })
     ] });
   }
-  (0, import_man23.dangKy)("mocks", () => ({ title: "Thi thử", edit: () => "#/soan/thi-thu", than: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ThiThu, { kyDau: import_app29.A.pickExam() }) }));
+  (0, import_man23.dangKy)("mocks", (maKho) => {
+    const M = moKho("m", maKho);
+    return M && { title: "Thi thử", edit: () => "#/soan/thi-thu", path: M.path, than: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ThiThu, { ky: M.ky, thieu: M.thieu }) };
+  });
 
   // man/thi-thu/Thi.tsx
   var import_app36 = __toESM(require_app());
@@ -6384,7 +6379,7 @@
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(
       ThanhDe,
       {
-        ve: "#/thi-thu",
+        ve: import_app32.A.url.khoThi(import_app32.A.examOf(T2)),
         nhan: xong ? "Về danh sách đề" : "Thoát (bài làm được giữ lại)",
         chan: dang ? "Bài làm được lưu, nhưng đồng hồ vẫn chạy như phòng thi thật. Hết giờ, phần đang làm sẽ tự nộp." : void 0,
         chanTen: "Bạn đang thi, thoát ra?",
@@ -6427,7 +6422,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_html21.Html, { h: import_app32.A.examHow(T2) })
       ] }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "row clk-acts", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("a", { className: "btn b-o", href: "#/thi-thu", children: "Hủy" }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("a", { className: "btn b-o", href: import_app32.A.url.khoThi(import_app32.A.examOf(T2)), children: "Hủy" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { className: "btn b-r", "data-act": "start", onClick: batDau, children: "Bắt đầu thi" })
       ] })
     ] }) });
@@ -6962,7 +6957,7 @@
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "chips", style: { marginLeft: "auto" }, children: [
           /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { className: "btn b-o", "data-act": "again", onClick: M.lamLai, children: "Thi lại" }),
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("a", { className: "btn b-r", href: "#/thi-thu", children: "Đề khác" })
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("a", { className: "btn b-r", href: import_app34.A.url.khoThi(import_app34.A.examOf(T2)), children: "Đề khác" })
         ] })
       ] }),
       est ? /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "ts-score", children: [
@@ -7276,7 +7271,7 @@
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "chips", style: { marginLeft: "auto" }, children: [
           /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { className: "btn b-o", "data-act": "again", onClick: M.lamLai, children: "Thi lại" }),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("a", { className: "btn b-o", href: "#/thi-thu", children: "Đề khác" })
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("a", { className: "btn b-o", href: import_app35.A.url.khoThi("VSTEP"), children: "Đề khác" })
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_html24.Html, { h: import_app35.A.clk.note(import_app35.A.clk.sum(D.clk)) }),

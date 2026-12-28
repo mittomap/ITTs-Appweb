@@ -47,7 +47,7 @@
     [/^#\/luyen-tap\/dang-cau\/([\w-]+)$/, (m) => A.views.drill(ID.drill(m[1]))],
     [/^#\/luyen-tap\/bai-mentor\/([^/]+)$/, (m) => A.views.drill('', D(m[1]))],
     [/^#\/luyen-tap\/(core|doc|nghe|viet|noi|tong-hop)\/([^/]+)(\/khong-bam-gio|\/ket-qua)?$/, (m) => A.views.exam(ID.exam(m[1], m[2]), m[3] === '/ket-qua' ? 'xem' : m[3] ? 'luyen' : undefined)],
-    [/^#\/thi-thu$/, () => A.views.mocks()],
+    [/^#\/thi-thu(?:\/kho-de-([\w-]+))?$/, (m) => A.views.mocks(m[1])],
     [/^#\/thi-thu\/([^/]+)$/, (m) => A.views.mock(ID.mock(m[1]))],
     [/^#\/module$/, () => (A.views.more ? A.views.more() : null)], /* khách không tải gói này: rẽ sang trang Học thử ở dưới */
     [/^#\/module\/tu-vung$/, () => A.views.vocab()],
@@ -85,18 +85,22 @@
   /* Mục trên menu: khung React (next/man/nen/Khung.tsx) và khung chờ bên dưới cùng đọc ở đây.
      trai: menu trái máy tính; duoi: thanh dưới điện thoại (bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm, views/hub.js); them: trang đang mở nằm trong nút Thêm */
   const TOUR = { '#/so-tay': 'guidebook', '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-  A.LOGO = 'assets/logo.png?v=1798426461';
+  A.LOGO = 'assets/logo.png?v=1798426597';
   A.menuCua = (hash) => {
     const mOn = !G0 && !!A.mentor && !(A.MENTOR_ROOM && A.MENTOR_ROOM.on === false) && (() => { const M = A.mentor(); return (M.unl && M.uLeft > 0) || M.left > 0 || !!M.pend; })(); /* M.pend: Mentor tháng đã mua, chưa bấm Bắt đầu */
     const so = A.mhwList ? A.mhwList().filter((h) => !h.res).length : 0; /* bài Mentor giao chưa làm: số đỏ trên mục Luyện tập */
     const hien = (n) => (n[0] !== '#/dang-ky-thi' || !A.examRegFor || A.examRegFor()) && (!A.hien || ((n[0] !== '#/lo-trinh' || A.hien('lotrinh')) && (n[0] !== '#/tien-do' || A.hien('tiendo')))); /* ai thấy mục nào: loai-hv.js */
-    const L = (!G0 ? NAV.filter(hien) : tuVanMo() ? GNAV() : GNAV().slice(1).map((n) => (n[0] === '#/hoc-thu' ? ['#/', n[1], n[2], /^#\/?$|^#\/(hoc-thu|luyen-tap|thi-thu|module|tu-van)/] : n))).map((n) => ({ href: n[0] === '#/luyen-tap' && /^#\/luyen-tap\/kho-de-/.test(hash) ? hash : n[0] /* đang ở một kho đề: bấm lại không thêm lịch sử */, ten: n[1], ngan: n[4] || n[1], icon: n[2], on: n[3].test(hash), tour: TOUR[n[0]], so: n[0] === '#/luyen-tap' ? so : 0 }));
-    return { trai: L, duoi: G0 ? L : L.filter((x) => !/^#\/(lo-trinh|tien-do|ho-so|so-tay|module|dang-ky-thi)$/.test(x.href) && (x.href !== '#/hoi-mentor' || mOn)), them: /^#\/(tien-do|ho-so|so-tay|module|dang-ky-thi|bai-giao|lo-trinh|danh-hieu)/.test(hash) || (!mOn && /^#\/hoi-mentor/.test(hash)) };
+    const L = (!G0 ? NAV.filter(hien) : tuVanMo() ? GNAV() : GNAV().slice(1).map((n) => (n[0] === '#/hoc-thu' ? ['#/', n[1], n[2], /^#\/?$|^#\/(hoc-thu|luyen-tap|thi-thu|module|tu-van)/] : n))).map((n) => ({ href: hash.indexOf(n[0] + '/kho-de-') === 0 ? hash : n[0] /* đang ở một tab của Luyện tập, Thi thử: bấm lại không thêm lịch sử */, ten: n[1], ngan: n[4] || n[1], icon: n[2], on: n[3].test(hash), tour: TOUR[n[0]], so: n[0] === '#/luyen-tap' ? so : 0 }));
+    /* Menu trái máy tính: mỗi kho đề một mục thay cho mục Luyện tập (anh 28/12/2026), cùng danh sách và thứ tự với hàng tab trong trang (A.testExams). Chỉ một kỳ thi thì vẫn là mục Luyện tập.
+       Menu thu còn biểu tượng (dưới 1024px) và thanh dưới điện thoại không đủ chỗ cho tên kho: giữ một mục Luyện tập, đổi kho ở hàng tab (gon, rong: app.css) */
+    const tachKho = () => { const KY = A.testExams(A.PRACTICE || []); if (KY.length < 2) return L; const muon = (/^#\/luyen-tap\/kho-de-([\w-]+)$/.exec(hash) || [0, A.pickExam()])[1].toUpperCase(), dang = KY.includes(muon) ? muon : KY[0];
+      return L.flatMap((x) => (x.tour !== 'practice' ? [x] : [Object.assign({}, x, { lop: 'nav-gon' })].concat(KY.map((e) => ({ href: A.url.kho(e), ten: A.uiTx('prKho', { kythi: e }), ngan: e, icon: x.icon, on: x.on && e === dang, tour: e === dang ? 'practice' : undefined, so: e === dang ? x.so : 0 /* bài Mentor giao hiện ở mọi kho: số nằm ở kho đang mở hoặc vừa xem */, lop: 'nav-kho' }))))); };
+    return { trai: G0 ? L : tachKho(), duoi: G0 ? L : L.filter((x) => !/^#\/(lo-trinh|tien-do|ho-so|so-tay|module|dang-ky-thi)$/.test(x.href) && (x.href !== '#/hoi-mentor' || mOn)), them: /^#\/(tien-do|ho-so|so-tay|module|dang-ky-thi|bai-giao|lo-trinh|danh-hieu)/.test(hash) || (!mOn && /^#\/hoi-mentor/.test(hash)) };
   };
   /* Khung chờ lúc gói React chưa tới: cùng lớp với khung thật nên không xê dịch, menu bấm được ngay; cụm nút bên phải để một ô trống giữ chiều cao, có thật khi khung React tới */
   function khungCho(v, hash) {
     const M = A.menuCua(hash), brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="${A.LOGO}" alt="The Tutors – You deserve better" width="160" height="82"></span></a>`;
-    const muc = (L, cls) => L.map((x) => `<a class="${cls}" href="${x.href}" aria-label="${A.esc(x.ten)}" aria-current="${x.on ? 'page' : 'false'}">${icon[x.icon](cls === 'nav-a' ? 20 : 22)}<span>${A.esc(cls === 'nav-a' ? x.ten : x.ngan)}</span></a>`).join('');
+    const muc = (L, cls) => L.map((x) => `<a class="${cls}${x.lop ? ' ' + x.lop : ''}" href="${x.href}" aria-label="${A.esc(x.ten)}" aria-current="${x.on ? 'page' : 'false'}">${icon[x.icon](cls === 'nav-a' ? 20 : 22)}<span>${A.esc(cls === 'nav-a' ? x.ten : x.ngan)}</span></a>`).join('');
     return `<div class="shell"><aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px">${muc(M.trai, 'nav-a')}</nav></aside><div class="page"><header class="topbar${v.bare ? ' b-top' : G0 ? ' g-top' : ''}">${brand}${G0 && !v.bare ? `<nav class="g-tnav" aria-label="Điều hướng khách">${muc(M.duoi, 'g-tn')}</nav>` : ''}<h1>${A.esc(v.title)}</h1><div class="stats">${G0 && !v.bare ? `<button type="button" class="chip-stat chip-btn chip-login" data-login="">${icon.user(18)}<span>${A.esc((A.UI_TEXT || {}).loginTitle || 'Đăng nhập')}</span></button>` : `<span class="chip-stat" style="visibility:hidden" aria-hidden="true">${icon.user(18)}</span>`}</div></header>
       <main class="content" id="view">${v.html()}</main></div><nav class="tabbar" aria-label="Điều hướng chính">${muc(M.duoi, 'tab')}${G0 ? '' : `<button type="button" class="tab" data-hub="more" aria-haspopup="dialog" aria-current="${M.them ? 'page' : 'false'}">${icon.more(22)}<span>${A.esc(A.uiTx('hbMore'))}</span></button>`}</nav></div>`;
   }
@@ -112,9 +116,9 @@
     if (n && n !== h) { history.replaceState(null, '', n); return n; } return h; };
   /* Màn hình tự đổi trạng thái bên trong (vd. chuyển phần trong buổi học) thì cập nhật URL theo, không thêm mục lịch sử */
   const syncPath = () => {
-    const p = cur && cur.path && cur.path(); if (!p || p === A.loc.hash || A.loc.hash !== shown) return; /* đang chuyển trang thì thôi */
+    const cu = shown, p = cur && cur.path && cur.path(); if (!p || p === A.loc.hash || A.loc.hash !== shown) return; /* đang chuyển trang thì thôi */
     history.replaceState(history.state, '', p); if (trail[trail.length - 1] === shown) trail[trail.length - 1] = p; shown = p;
-    if (/^#\/luyen-tap\/kho-de-/.test(p)) A.veKhung(); /* mục Luyện tập trên menu trỏ theo kho đang mở */
+    if (/\/kho-de-/.test(cu + p)) A.veKhung(); /* mục Luyện tập, Thi thử trên menu trỏ theo tab đang mở */
   };
   A.syncPath = syncPath;
   let shown = canon();

@@ -5,11 +5,11 @@ const { chromium } = require('./chu-thuong.js');
 const BASE = process.env.BASE || 'http://localhost:8765/';
 const NEW = ['#/', '#/lo-trinh', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b2', '#/khoa-hoc/vstep-b1/buoi-1', '#/khoa-hoc/vstep-b1/buoi-1/phan-1',
   '#/luyen-tap/kho-de-aptis', '#/luyen-tap/kho-de-toeic', '#/luyen-tap/kho-de-vstep' /* để cuối: #/luyen-tap mở lại kho xem gần nhất */, '#/luyen-tap/doc/de-1', '#/luyen-tap/nghe/de-4/khong-bam-gio', '#/luyen-tap/viet/de-1', '#/luyen-tap/noi/de-1', '#/luyen-tap/luyen-nhanh', '#/luyen-tap/dang-cau/suy-luan',
-  '#/thi-thu', '#/thi-thu/de-1', '#/thi-thu/de-5', '#/module', '#/module/tu-vung', '#/module/tu-vung/so-tay', '#/module/tu-vung/job', '#/module/luyen-go', '#/module/nghe-chep',
+  '#/thi-thu/kho-de-aptis', '#/thi-thu/kho-de-toeic', '#/thi-thu/kho-de-vstep', '#/thi-thu/de-1', '#/thi-thu/de-5', '#/module', '#/module/tu-vung', '#/module/tu-vung/so-tay', '#/module/tu-vung/job', '#/module/luyen-go', '#/module/nghe-chep',
   '#/module/nhin-tranh', '#/module/nhin-tranh/animals', '#/module/shadowing', '#/module/cau-mau', '#/tien-do', '#/ho-so', '#/ho-so/ban-dong-hanh', '#/dang-ky-thi', '#/dang-ky-thi/moi'];
 const OLD = { '#/plan': '#/lo-trinh', '#/courses': '#/khoa-hoc', '#/course/vstep-b1': '#/khoa-hoc/vstep-b1', '#/learn/v2': '#/khoa-hoc/vstep-b1/buoi-2/phan-1',
   '#/practice': '#/luyen-tap/kho-de-vstep', '#/exam/reading-4': '#/luyen-tap/doc/de-4', '#/exam/listening-1/luyen': '#/luyen-tap/nghe/de-1/khong-bam-gio', '#/drill/daily': '#/luyen-tap/luyen-nhanh',
-  '#/drill/conv': '#/luyen-tap/dang-cau/hoi-thoai', '#/mock': '#/thi-thu', '#/mock/mock-2': '#/thi-thu/de-2', '#/more': '#/module', '#/vocab': '#/module/tu-vung', '#/vocab/mine': '#/module/tu-vung/so-tay',
+  '#/drill/conv': '#/luyen-tap/dang-cau/hoi-thoai', '#/mock': '#/thi-thu/kho-de-vstep', '#/mock/mock-2': '#/thi-thu/de-2', '#/more': '#/module', '#/vocab': '#/module/tu-vung', '#/vocab/mine': '#/module/tu-vung/so-tay',
   '#/vocab/t/job': '#/module/tu-vung/job', '#/write': '#/module/luyen-go', '#/write/dict': '#/module/nghe-chep', '#/pic': '#/module/nhin-tranh', '#/shadow': '#/module/shadowing', '#/phrases': '#/module/cau-mau',
   '#/progress': '#/tien-do', '#/profile': '#/ho-so', '#/profile/buddy': '#/ho-so/ban-dong-hanh', '#/exam-reg': '#/dang-ky-thi', '#/exam-reg/new': '#/dang-ky-thi/moi', '#/ho-so/dang-ky-thi': '#/dang-ky-thi', '#/ho-so/dang-ky-thi/moi': '#/dang-ky-thi/moi' };
 const ADMIN = { '#/tong-quan': 'Tổng quan', '#/khoa-hoc': 'Khóa học', '#/module': 'Module', '#/su-co-mentor': 'Sự cố Mentor báo', '#/tour-mentor': '', '#/thong-tin-ky-thi': 'Thông tin kỳ thi',
@@ -44,11 +44,11 @@ const ADMIN_OLD = { '#/s/dash': '#/tong-quan', '#/e/VSTEP_SESSIONS/0': '#/soan/k
   /* Nút quay lại: link cũ không làm kẹt lịch sử */
   await open(BASE + 'index.html#/luyen-tap');
   await p.evaluate(() => { location.hash = '#/mock'; }); await p.waitForTimeout(250);
-  check(await p.evaluate(() => App.loc.hash) === '#/thi-thu', 'bấm link cũ trong app → URL mới');
+  check(await p.evaluate(() => App.loc.hash) === '#/thi-thu/kho-de-vstep', 'bấm link cũ trong app → URL mới');
   await p.goBack(); await p.waitForTimeout(250);
   check(await p.evaluate(() => App.loc.hash) === '#/luyen-tap/kho-de-vstep' && /Kho đề VSTEP/.test(await p.title()), 'quay lại về Luyện tập');
   await p.goForward(); await p.waitForTimeout(250);
-  check(await p.evaluate(() => App.loc.hash) === '#/thi-thu', 'tiến tới Thi thử');
+  check(await p.evaluate(() => App.loc.hash) === '#/thi-thu/kho-de-vstep', 'tiến tới Thi thử');
   /* Bấm menu: aria-current đúng mục */
   await p.click('.side a[href="#/module"]'); await p.waitForTimeout(250);
   check(await p.evaluate(() => App.loc.hash) === '#/module' && await p.locator('.side a[aria-current="page"]').getAttribute('href') === '#/module', 'menu Module khác');

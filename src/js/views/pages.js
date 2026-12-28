@@ -154,7 +154,7 @@
     const sesCard = (s, small) => { const st = A.sessionStats(s); return { s, small, pct: st.prog, started: st.started }; };
     if (my && A.courseAccess(my) === 'exp') return { note: U('heroExp', { khoa: kh }), href: A.url.course(c.id), btn: U('heroExpBtn'), c, renew: my, small: U('sideMineC'), soon: 1, side: U('heroExpBtn') };
     /* Học xong hết các buổi đang có: không mời "Học tiếp" buổi cuối nữa */
-    if (my && ns && A.sessionStats(ns).done) { const more = A.courseDoneN(c) < A.courseTotalN(c), mk = !more && (A.MOCKS || []).some((t) => A.examOf(t) === c.exam); return { note: U(more ? 'heroWait' : 'heroDone', { khoa: kh }), href: mk ? '#/thi-thu' : A.url.course(c.id), btn: U(mk ? 'heroDoneBtn' : 'heroWaitBtn'), c, small: U('sideMineC'), soon: 1, side: U(more ? 'heroWaitSide' : 'heroDoneSide') }; }
+    if (my && ns && A.sessionStats(ns).done) { const more = A.courseDoneN(c) < A.courseTotalN(c), mk = !more && (A.MOCKS || []).some((t) => A.examOf(t) === c.exam); return { note: U(more ? 'heroWait' : 'heroDone', { khoa: kh }), href: mk ? A.url.khoThi(c.exam) : A.url.course(c.id), btn: U(mk ? 'heroDoneBtn' : 'heroWaitBtn'), c, small: U('sideMineC'), soon: 1, side: U(more ? 'heroWaitSide' : 'heroDoneSide') }; }
     if (my && ns) return Object.assign(sesCard(ns, U('sideMine')), { note: U('heroMine', { khoa: kh }), href: A.url.lesson(ns.id), btn: `${A.sessionStats(ns).started ? 'Học tiếp' : 'Bắt đầu'} Bài ${ns.no}`, c, mine: 1 });
     if (my) return { note: U('heroSoon', { khoa: kh }), href: A.url.course(c.id), btn: U('heroSoonBtn'), c, small: U('sideMineC'), soon: 1, side: U('heroSoonSide') };
     /* Chưa mua khóa nào: học thử các buổi đầu (RULES.trialSes) của khóa chính; học thử xong thì mời chọn khóa */

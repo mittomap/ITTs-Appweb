@@ -1,7 +1,7 @@
 /* Link không dấu # (src/js/duong-dan.js, scripts/trang-tinh.js). Chặn: code đọc location.hash, link ra ngoài còn '/#/', trang tĩnh thiếu hay cũ.
    Kiểm thật như GitHub Pages: app nằm ở thư mục con /ITTs-Appweb/ và ở gốc tên miền; mở thẳng, tải lại, link cũ, Back, chuột phải, tab mới, admin, Mentor, khung nhúng.
    Chạy: python3 scripts/may-chu.py & node scripts/link-test.js   (~40 giây; smoke-test.js tự gọi; tự mở thêm máy chủ thư mục con) */
-/* Tài khoản mẫu mở được nhiều kỳ thi nên #/luyen-tap đổi thành kho đề đang xem (kho-de-vstep) */
+/* Tài khoản mẫu mở được nhiều kỳ thi nên #/luyen-tap, #/thi-thu đổi thành tab đang xem (kho-de-vstep) */
 const { chromium } = require('./chu-thuong.js'), fs = require('fs'), path = require('path'), { spawn, execSync } = require('child_process');
 const R = path.join(__dirname, '..'), CON = +process.env.CONG_CON || 8767; let fail = 0;
 const ok = (c, m) => { if (!c) fail++; console.log((c ? 'ok   ' : 'FAIL ') + m); };
@@ -39,7 +39,7 @@ const dup = MF.filter((f) => /\?v=\d{6}|dist\/hv-/.test(fs.readFileSync(path.joi
       await mo('khoa-hoc/vstep-b1/buoi-1/phan-1'); await dang('/khoa-hoc/vstep-b1/buoi-1/phan-1/', 'thiếu dấu / cuối');
       const anh = await p.evaluate(() => [...document.images].filter((x) => x.complete && !x.naturalWidth && x.src).map((x) => x.src)); ok(!anh.length, ten + ' ảnh ở địa chỉ nhiều cấp ' + anh.slice(0, 3));
       /* Link cũ */
-      await mo('#/thi-thu'); await dang('/thi-thu/', 'link cũ #/thi-thu');
+      await mo('#/thi-thu'); await dang('/thi-thu/kho-de-vstep/', 'link cũ #/thi-thu');
       await mo('index.html#/luyen-tap/doc/de-1'); await dang('/luyen-tap/doc/de-1/', 'link cũ index.html#/…');
       await mo('index.html?v=123&utm_source=zalo#/practice'); await dang('/luyen-tap/kho-de-vstep/?utm_source=zalo', 'link cũ đời đầu, giữ utm, bỏ số phiên bản');
       const ve = 'abcdefghijklmnopqrstuvwx'; await mo('#/thanh-vien-dac-biet/TV-ABCD-2345?ve=' + ve); await dang('/thanh-vien-dac-biet/TV-ABCD-2345/?ve=' + ve, 'voucher cũ giữ mã và vé');
@@ -47,13 +47,13 @@ const dup = MF.filter((f) => /\?v=\d{6}|dist\/hv-/.test(fs.readFileSync(path.joi
       await mo('thanh-vien-dac-biet/TV-ABCD-2345'); await dang('/thanh-vien-dac-biet/TV-ABCD-2345/', 'voucher địa chỉ sạch');
       await mo('tu-van/'); await dang('/khoa-hoc/', 'đã đăng nhập mở link Tư vấn'); ok(await p.locator('.co-back[data-ctab="own"]').count() === 1, ten + ' mở đúng tab Tư vấn đạt mục tiêu');
       await mo('luyen-tap//'); await dang('/luyen-tap/kho-de-vstep/', 'thừa dấu / cuối');
-      await mo('?ky=aptis&utm_source=fb'); await p.evaluate(() => { App.loc.hash = '#/thi-thu'; }); await dang('/thi-thu/', 'sang trang khác thì bỏ tham số từ web');
+      await mo('?ky=aptis&utm_source=fb'); await p.evaluate(() => { App.loc.hash = '#/thi-thu'; }); await dang('/thi-thu/kho-de-vstep/', 'sang trang khác thì bỏ tham số từ web');
       /* Đi lại trong app */
       await mo(''); const n0 = await p.evaluate(() => { window.__song = 1; return history.length; });
-      await p.click('.side a[href="#/luyen-tap"]'); await dang('/luyen-tap/kho-de-vstep/', 'bấm menu'); await p.click('.side a[href*="luyen-tap"]'); await p.waitForTimeout(100);
+      await p.click('.side .nav-kho[href$="kho-de-vstep"]'); await dang('/luyen-tap/kho-de-vstep/', 'bấm menu'); await p.click('.side .nav-kho[href$="kho-de-vstep"]'); await p.waitForTimeout(100);
       ok(await p.evaluate(() => history.length) === n0 + 1, ten + ' bấm lại mục đang mở không thêm lịch sử');
-      await p.click('.side a[href="#/thi-thu"]'); await dang('/thi-thu/', 'bấm mục khác'); await p.goBack(); await dang('/luyen-tap/kho-de-vstep/', 'Back');
-      ok(/Kho đề VSTEP/.test(await p.title()), ten + ' Back đổi cả nội dung'); await p.goForward(); await dang('/thi-thu/', 'tiến');
+      await p.click('.side a[href="#/thi-thu"]'); await dang('/thi-thu/kho-de-vstep/', 'bấm mục khác'); await p.goBack(); await dang('/luyen-tap/kho-de-vstep/', 'Back');
+      ok(/Kho đề VSTEP/.test(await p.title()), ten + ' Back đổi cả nội dung'); await p.goForward(); await dang('/thi-thu/kho-de-vstep/', 'tiến');
       await p.goBack(); await p.goBack(); await dang('/', 'Back về Trang chủ'); ok(await p.evaluate(() => window.__song === 1), ten + ' đi lại không tải lại trang');
       /* Địa chỉ người dùng thấy: rê chuột, chuột phải, tab mới */
       const link = p.locator('.side a[href="#/thi-thu"], .side a[href$="/thi-thu/"]').first(); await p.mouse.move(900, 600); await link.hover();
@@ -70,7 +70,7 @@ const dup = MF.filter((f) => /\?v=\d{6}|dist\/hv-/.test(fs.readFileSync(path.joi
       await pa.goto('about:blank'); await pa.goto(G + 'mentor/lich-ca/'); await pa.waitForTimeout(700); ok(pa.url().indexOf(G + 'mentor/') === 0 && /Mentor/.test(await pa.title()), ten + ' Cổng Mentor mở thẳng: ' + await pa.title());
       /* Khung nhúng (như artifact) giữ #, vẫn đi lại được */
       await pa.goto('about:blank'); await pa.goto(G + 'version.json'); await pa.evaluate((g) => { document.body.innerHTML = `<iframe src="${g}index.html" style="width:1200px;height:700px"></iframe>`; }, G); await pa.waitForTimeout(1500);
-      const f = pa.frames()[1]; await f.evaluate(() => { location.hash = '#/thi-thu'; }); await pa.waitForTimeout(300); ok(/#\/thi-thu$/.test(f.url()), ten + ' khung nhúng giữ #');
+      const f = pa.frames()[1]; await f.evaluate(() => { location.hash = '#/thi-thu'; }); await pa.waitForTimeout(300); ok(/#\/thi-thu\/kho-de-vstep$/.test(f.url()), ten + ' khung nhúng giữ #');
       const r4 = await p.request.get(G + 'dist/khong-co.js'); ok(r4.status() === 404, ten + ' file thiếu trả 404');
       await c.close();
     }

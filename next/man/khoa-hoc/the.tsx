@@ -416,7 +416,7 @@ export function TheMucTieu({ ex }: { ex: string }) {
                 <Icon ve="next" s={18} />
               </a>
             ) : xong ? (
-              <a className="btn b-r" href="#/thi-thu">
+              <a className="btn b-r" href={A.url.khoThi(cur.c.exam)}>
                 {chu('heroDoneBtn', 'Vào thi thử') + ' '}
                 <Icon ve="next" s={18} />
               </a>

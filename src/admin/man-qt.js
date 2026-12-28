@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu eda389e22124778c */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu d3ccfc62b606be59 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -5244,7 +5244,9 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
     "luyen-tap/kho-de-vstep": "Kho đề VSTEP",
     "luyen-tap/kho-de-aptis": "Kho đề APTIS",
     "luyen-tap/kho-de-toeic": "Kho đề TOEIC",
-    "thi-thu": "Thi thử",
+    "thi-thu/kho-de-vstep": "Thi thử VSTEP",
+    "thi-thu/kho-de-aptis": "Thi thử APTIS",
+    "thi-thu/kho-de-toeic": "Thi thử TOEIC",
     "module/tu-vung": "Từ vựng",
     "module/luyen-go": "Luyện gõ",
     "module/nghe-chep": "Nghe chép",

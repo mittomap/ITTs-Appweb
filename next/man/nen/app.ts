@@ -607,7 +607,7 @@ export type Man = {
   unmount: () => void;
   re: () => void;
 };
-export type MucMenu = { href: string; ten: string; ngan: string; icon: string; on: boolean; tour?: string; so: number };
+export type MucMenu = { href: string; ten: string; ngan: string; icon: string; on: boolean; tour?: string; so: number; lop?: string };
 export interface AppCu {
   /* Khung app (src/js/app.js) */
   LOGO: string;
@@ -709,6 +709,7 @@ export interface AppCu {
     course(ma: string): string;
     exam(de: string, khongBamGio?: boolean): string;
     kho(ky: string): string;
+    khoThi(ky: string): string;
     result(de: string): string;
     mock(de: string): string;
     practiceWrong(): string;

@@ -1,9 +1,8 @@
-import { useState } from 'react';
 import { A, chu, type DeThi } from '../nen/app';
 import { DauTrang, Icon, MoDau } from '../nen/chung';
 import { Html } from '../nen/html';
-import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
-import { ChonKyThi, NhomDe, NutSoSai, TheDe, diemCao } from '../luyen-tap/the-de';
+import { dangKy, useDuLieu } from '../nen/man';
+import { NhomDe, NutSoSai, TabKho, TheDe, diemCao, moKho } from '../luyen-tap/the-de';
 
 /* Thi thử: cấu trúc đề và danh sách đề của một kỳ thi. Làm đề: ThiVstep.tsx (VSTEP bậc 3-5), ThiNhieuPhan.tsx (A2, APTIS, TOEIC) */
 const t = A.uiTx;
@@ -58,13 +57,9 @@ function CauTrucDe({ ky }: { ky: string }) {
     </details>
   );
 }
-function ThiThu({ kyDau }: { kyDau: string }) {
+function ThiThu({ ky, thieu }: { ky: string; thieu?: string }) {
   useDuLieu();
-  const giu = useGiuCho(),
-    [ky0, datKy] = useState(kyDau),
-    KY = A.testExams(A.MOCKS),
-    ky = KY.includes(ky0) ? ky0 : KY[0] || 'VSTEP',
-    ds = A.MOCKS.filter((T) => A.examOf(T) === ky) /* kỳ thi chưa có đề: vẫn hiện cấu trúc đề, phần danh sách nói rõ vì sao trống */,
+  const ds = A.MOCKS.filter((T) => A.examOf(T) === ky) /* kỳ thi chưa có đề: vẫn hiện cấu trúc đề, phần danh sách nói rõ vì sao trống */,
     G = A.testGroups(ds, ky);
   /* Mở đầu: đúng một đề nên làm trước (đang thi dở, không thì đề đầu chưa làm của mục tiêu) */
   const lam = G.flatMap((g) => g.list).filter((T) => A.guestCan('m', T.id)),
@@ -107,17 +102,7 @@ function ThiThu({ kyDau }: { kyDau: string }) {
   };
   return (
     <>
-      <ChonKyThi
-        ds={KY}
-        ky={ky}
-        de={A.MOCKS}
-        chon={(e, nut) =>
-          giu(nut, () => {
-            A.pickExam(e);
-            datKy(e);
-          })
-        }
-      />
+      <TabKho loai="m" ky={ky} thieu={thieu} />
       {moi ? (
         <MoDau
           mood="think"
@@ -161,4 +146,8 @@ function ThiThu({ kyDau }: { kyDau: string }) {
     </>
   );
 }
-dangKy('mocks', () => ({ title: 'Thi thử', edit: () => '#/soan/thi-thu', than: <ThiThu kyDau={A.pickExam()} /> }));
+/* maKho: kỳ thi ghi trên địa chỉ (#/thi-thu/kho-de-aptis), cùng cách với Luyện tập */
+dangKy('mocks', (maKho) => {
+  const M = moKho('m', maKho);
+  return M && { title: 'Thi thử', edit: () => '#/soan/thi-thu', path: M.path, than: <ThiThu ky={M.ky} thieu={M.thieu} /> };
+});
