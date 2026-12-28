@@ -1,4 +1,4 @@
-/* Dùng chung cho mọi phần máy chủ: đọc yêu cầu, giờ Việt Nam, băm, mã hóa, đếm chống gửi dồn. */
+/* Dùng chung cho mọi phần máy chủ: đọc yêu cầu, giờ Việt Nam, băm, mã hóa, chặn dò mật khẩu. */
 import { createCipheriv, createDecipheriv, createHash, randomBytes, scrypt as scryptCb, timingSafeEqual } from 'node:crypto';
 import type { Db } from '../db';
 
@@ -51,14 +51,16 @@ export function giaiMa(s: string, gan: string) {
   return Buffer.concat([c.update(Buffer.from(b, 'base64')), c.final()]).toString('utf8');
 }
 
-/* Bộ đếm có hạn: cộng một, trả về số đếm mới. Hạn tính từ lần đếm gần nhất, như CacheService.put */
-export async function dem(c: Db, key: string, giay: number) {
-  if (Math.random() < 0.01) await c.query("delete from rate_limits where expires_at < now() - interval '1 day'");
-  const r = await c.query(`insert into rate_limits (name, attempt_count, expires_at) values ($1, 1, now() + make_interval(secs => $2))
-    on conflict (name) do update set attempt_count = case when rate_limits.expires_at < now() then 1 else rate_limits.attempt_count + 1 end, expires_at = excluded.expires_at returning attempt_count`, [key, giay]);
-  return Number(r.rows[0].attempt_count);
-}
-export async function docDem(c: Db, key: string) { const r = await c.query('select attempt_count from rate_limits where name = $1 and expires_at > now()', [key]); return r.rows[0] ? r.rows[0].attempt_count : 0; }
-export const xoaDem = (c: Db, key: string) => c.query('delete from rate_limits where name = $1', [key]);
-/* true: tới lượt làm (và giữ chỗ trong số giây đó) */
-export async function toiLuot(c: Db, key: string, giay: number) { return !(await docDem(c, key)) && (await dem(c, key, giay)) >= 1; }
+/* Mật khẩu quản trị, mã Mentor: mỗi mạng thử 20 mật khẩu khác nhau trong 10 phút thì phải chờ. Trang mở sẵn với mật khẩu cũ hỏi đi hỏi lại chỉ tính một lần.
+   Giữ ở mentor_desk.failed_logins: { mạng: { e: hết hạn lúc nào, k: [dấu các mật khẩu đã thử] } }, tối đa 500 mạng, mạng đang bị chặn được giữ trước. Mật khẩu học viên đếm riêng ở accounts.failed_logins (tai-khoan.ts) */
+const THU = 20, HAN = 600;
+export async function mangBiChan(c: Db, mang: string): Promise<boolean> { const x = (await c.query('select failed_logins->$1::text x from mentor_desk', [mang])).rows[0]?.x; return !!x && x.e > Date.now() && x.k.length >= THU; }
+/* Một câu lệnh duy nhất nên nhiều yêu cầu cùng lúc không mất lần đếm nào */
+export const demSaiKhoa = (c: Db, mang: string, khoa: string) => c.query(`insert into mentor_desk as d (failed_logins) values (jsonb_build_object($1::text, jsonb_build_object('e', $3::bigint, 'k', jsonb_build_array($2::text))))
+  on conflict (is_single) do update set failed_logins = (select jsonb_object_agg(x.key, x.value) from (
+      (select key, value from jsonb_each(d.failed_logins) where key <> $1::text and (value->>'e')::bigint > $4::bigint order by jsonb_array_length(value->'k') >= ${THU} desc, (value->>'e')::bigint desc limit 499)
+      union all select $1::text, jsonb_build_object('e', $3::bigint, 'k', case when (d.failed_logins->$1::text->>'e')::bigint > $4::bigint then d.failed_logins->$1::text->'k' else '[]' end || jsonb_build_array($2::text))) x)
+    where not (((d.failed_logins->$1::text->'k') @> jsonb_build_array($2::text) or jsonb_array_length(d.failed_logins->$1::text->'k') >= ${THU}) and (d.failed_logins->$1::text->>'e')::bigint > $4::bigint) is true`, [mang, sha(khoa).slice(0, 12), Date.now() + HAN * 1000, Date.now()]);
+/* Việc dọn dẹp định kỳ: mỗi máy chủ làm nhiều nhất một lần trong số giây đó */
+const LAN = new Map<string, number>();
+export function toiLuot(viec: string, giay: number) { const n = Date.now(); if ((LAN.get(viec) || 0) > n) return false; LAN.set(viec, n + giay * 1000); return true; }
