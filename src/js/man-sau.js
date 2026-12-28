@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 563208d10cc8cf49 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 8c53a1aa41c31962 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -9262,9 +9262,13 @@
   }
   function SapMo({ khoa, no, chuDe }) {
     const thu = import_app46.A.courseAccess(khoa) !== "on" ? import_app46.A.sessionsOf(khoa).find((x) => import_app46.A.sessionOpen(khoa, x.id)) : void 0;
-    return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(The4, { ten: import_app46.A.uiTx("sesSoonT", { n: no }), phu: chuDe, wrap: true, children: [
+    const goc = import_app46.A.gocChang(import_app46.A.findCourse(khoa));
+    const khac = import_app46.A.tocDoCua(goc, khoa).find((x) => x.c && x.c.id !== khoa && import_app46.A.courseAccess(x.c.id) === "on" && import_app46.A.sessionsOf(x.c.id).length > 0 && !import_app46.A.upcomingOf(x.c.id).length);
+    const tx2 = khac && { tocdo: khac.ten, n: import_app46.A.sessionsOf(khac.c.id).length };
+    return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(The4, { ten: import_app46.A.uiTx("sesSoonT", { n: no }), phu: khac ? chuDe + (/[.?!…]$/.test(chuDe) ? " " : ". ") + import_app46.A.uiTx("sesSoonAlt", tx2) : chuDe, wrap: true, children: [
       thu ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("a", { className: "btn b-r", href: `#/khoa-hoc/${khoa}/buoi-${thu.no}`, children: import_app46.A.uiTx("sesSoonTry", { n: thu.no }) }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("a", { className: "btn " + (thu ? "b-o" : "b-r"), href: "#/khoa-hoc/" + khoa, children: import_app46.A.uiTx("sesSoonGo") })
+      khac ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("a", { className: "btn b-r", href: "#/khoa-hoc/" + khac.c.id, children: import_app46.A.uiTx("sesSoonAltGo", tx2) }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("a", { className: "btn " + (thu || khac ? "b-o" : "b-r"), href: "#/khoa-hoc/" + khoa, children: import_app46.A.uiTx("sesSoonGo") })
     ] });
   }
   (0, import_man27.dangKy)("lessonSoon", (khoa, no) => {
@@ -11515,7 +11519,7 @@
     ] }) : null });
   }
   function CuoiBai4({ M }) {
-    const { S, L, NP, SS, CID } = M, st = import_app52.A.sessionStats(S), ke = SS[SS.indexOf(S) + 1], sai = import_app52.A.mistakes ? import_app52.A.mistakes.count(S) : 0, tuCham2 = S.parts.some((p2, i) => p2.pages.some(import_app52.A.selfMark) || Object.keys((L.parts[i] || {}).sf || {}).length), mq = import_app52.A.mq;
+    const { S, L, NP, SS, CID } = M, st = import_app52.A.sessionStats(S), ke = SS[SS.indexOf(S) + 1], sap = ke ? void 0 : import_app52.A.upcomingOf(CID).find((x) => +x.no > +S.no), sai = import_app52.A.mistakes ? import_app52.A.mistakes.count(S) : 0, tuCham2 = S.parts.some((p2, i) => p2.pages.some(import_app52.A.selfMark) || Object.keys((L.parts[i] || {}).sf || {}).length), mq = import_app52.A.mq;
     return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "exh", children: [
         /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", { className: "tag up", style: { background: "var(--pur)", color: "#fff" }, children: (0, import_app52.chu)("lsEndK", "Cuối bài học") }),
@@ -11576,7 +11580,7 @@
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "row", children: [
           /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("a", { className: "btn b-o", href: "#/", children: (0, import_app52.chu)("lsHome", "Về Trang chủ") }),
-          ke && import_app52.A.sessionOpen(CID, ke.id) ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("a", { className: "btn b-r", href: import_app52.A.url.lesson(ke.id), children: "Sang Bài " + ke.no }) : /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("a", { className: "btn b-r", href: "#/khoa-hoc/" + CID, children: (0, import_app52.chu)("lsToCourse", "Xem các bài của khóa") })
+          ke && import_app52.A.sessionOpen(CID, ke.id) ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("a", { className: "btn b-r", href: import_app52.A.url.lesson(ke.id), children: "Sang Bài " + ke.no }) : sap ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("a", { className: "btn b-r", href: `#/khoa-hoc/${CID}/buoi-${sap.no}`, children: import_app52.A.uiTx("sesSoonT", { n: sap.no }) }) : /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("a", { className: "btn b-r", href: "#/khoa-hoc/" + CID, children: (0, import_app52.chu)("lsToCourse", "Xem các bài của khóa") })
         ] })
       ] }) : null
     ] });

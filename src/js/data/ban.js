@@ -28,7 +28,7 @@
   /* Chiến dịch ưu đãi: từ from tới hết ngày to (năm-tháng-ngày, giờ Việt Nam), mua ĐÚNG số tháng ở marks thì học phí = số tháng × giá tháng đầu, giảm pct %, thay cho mức giảm mỗi tháng thêm.
      exams trống = mọi kỳ thi. renew: người đang học gia hạn cũng được giá này. promo: cho dùng chung mã giới thiệu (mã giảm 100% để dùng thử luôn dùng được).
      Trước ngày bắt đầu khách không thấy gì; hết ngày thì giá tự về như thường. Đơn đã tạo trước giờ hết ưu đãi giữ giá trong thời gian giữ đơn. {moc} các mốc tháng, {gia} giá mỗi tháng */
-  A.CAMPS = [
-    { id: 'dau-nam-2027', on: true, name: 'Ưu đãi đầu năm', from: '2027-01-01', to: '2027-06-30', marks: '3, 6, 12', pct: 50, exams: '', renew: true, promo: false, text: 'Mua {moc} tháng, mỗi tháng {gia}.' }
-  ];
+  /* Đang KHÔNG có chiến dịch nào: anh hủy chiến dịch đầu năm 2027 ngày 28/12/2026. Mở chiến dịch mới: admin › Bán hàng › Chiến dịch ưu đãi › Thêm, bắt đầu từ khung A.CAMP_NEW */
+  A.CAMPS = [];
+  A.CAMP_NEW = { id: 'chien-dich', on: false, name: '', from: '', to: '', marks: '', pct: 0, exams: '', renew: true, promo: false, text: 'Mua {moc} tháng, mỗi tháng {gia}.' };
 })(window.App = window.App || {});

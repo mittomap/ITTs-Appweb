@@ -91,7 +91,7 @@ export function baiKhoa(khoa: string, S: Bai): Mo {
 function SapMo({ khoa, no, chuDe }: { khoa: string; no: string; chuDe: string }) {
   const thu = A.courseAccess(khoa) !== 'on' ? A.sessionsOf(khoa).find((x) => A.sessionOpen(khoa, x.id)) : undefined;
   /* Tốc độ khác của cùng chặng đã mở đủ bài: lối đi tiếp trong lúc chờ */
-  const goc = A.gocChang(A.findCourse(khoa));
+  const goc = A.gocChang(A.findCourse(khoa)!);
   const khac = A.tocDoCua(goc, khoa).find((x) => x.c && x.c.id !== khoa && A.courseAccess(x.c.id) === 'on' && A.sessionsOf(x.c.id).length > 0 && !A.upcomingOf(x.c.id).length);
   const tx = khac && { tocdo: khac.ten, n: A.sessionsOf(khac.c!.id).length };
   return (

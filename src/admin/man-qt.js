@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 563208d10cc8cf49 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 8c53a1aa41c31962 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -827,6 +827,7 @@
         ) }),
         Qt.KEY_HELP[key] ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "qtr-help", children: Qt.KEY_HELP[key] }) : null
       ] });
+    if (Array.isArray(v) && !v.length && !path.length && Qt.SEC[key] && Qt.SEC[key].cols) return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("section", { className: "qtr-card flush", children: table(key, path, v) });
     if (Array.isArray(v) && (!v.length || v.every(Qt.isScalar))) return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("section", { className: "qtr-card", children: scalarList(key, path, v, "") });
     if (Array.isArray(v) && !(path.length && typeof path[path.length - 1] === "number" && Qt.tupleLabels(key, path)))
       return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("section", { className: "qtr-card flush", children: table(key, path, v) });

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 563208d10cc8cf49 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 8c53a1aa41c31962 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -1474,11 +1474,11 @@
       return N.find((x) => GL.L.some((c) => c.id === x.c.id)) || N.find((x) => x.done) || N.find((x) => x.c === g) || N[0];
     }), RL = GL.L.map((c) => rk(A.gocChang(c)));
     const phuChang = (x) => {
-      const it = IT.find((y) => y.cid === x.c.id), v = rk(A.gocChang(x.c));
+      const it = IT.find((y) => y.cid === x.c.id), v = rk(A.gocChang(x.c)), truoc = RL.length > 0 && v < Math.min(...RL);
       return [
-        x.c.altOf || SS.some((y) => y.c.altOf === x.c.id) ? A.tenTocDo(A.speedOf(x.c)) : "",
+        truoc ? "" : x.c.altOf || SS.some((y) => y.c.altOf === x.c.id) ? A.tenTocDo(A.speedOf(x.c)) : "",
         thay(chu("ownedDone", "Đã học {n}/{tong} bài"), { n: x.done, tong: x.c.sessions }),
-        RL.length && v < 99 && v > Math.max(...RL) ? thay(chu("ownPast", "Sau mục tiêu {daura}"), { daura: dich }) : RL.length && v < Math.min(...RL) ? chu("ownPre", "Trước mức bắt đầu") : "",
+        RL.length && v < 99 && v > Math.max(...RL) ? thay(chu("ownPast", "Sau mục tiêu {daura}"), { daura: dich }) : truoc ? chu("ownPre", "Trước mức bắt đầu") : "",
         soHan > 1 && it && it.end ? it.left > 0 ? it.wait ? A.endTx(it) : t2("ownTill", { ngay: A.endTx(it) }) : hetHan : ""
       ].filter(Boolean).join(" · ");
     };
@@ -3121,7 +3121,7 @@
   }
   function DanhSachBai({ c, du, doiDu, moKhoa }) {
     const S = A.sessionsOf(c.id), UP = A.upcomingOf(c.id), G3 = khach2(), gt = A.guestTrim(S, (s) => A.sessionOpen(c.id, s.id)), cuoiMo = S.reduce((n, s, i) => A.sessionOpen(c.id, s.id) && A.sessionUnlocked(i, S) ? i : n, 0), n0 = baiToi(c), i0 = n0 ? S.indexOf(n0) : -1, gon2 = !G3 && !du;
-    const a = gon2 && i0 > 3 ? i0 - 1 : 0, moHet = A.store.get().unlockAll || cuoiMo > (i0 < 0 ? S.length : i0) + 3, k = (moHet && i0 >= 0 ? i0 : cuoiMo) + 4, b = gon2 && S.length > k + 2 ? k : S.length, con2 = b < S.length || gon2 && UP.length > 2 && c.format === "video";
+    const a = gon2 && i0 > 3 ? i0 - 1 : 0, moHet = A.store.get().unlockAll || cuoiMo > (i0 < 0 ? S.length : i0) + 3, k = (moHet && i0 >= 0 ? i0 : cuoiMo) + 4, b = gon2 && S.length > k + 2 ? k : S.length, con2 = b < S.length || gon2 && UP.length > 2 && c.exam === "TOEIC";
     const nut = (chu2) => /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("button", { type: "button", className: "btn b-o", "data-allses": "", style: { alignSelf: "center" }, onClick: (e) => doiDu(e.currentTarget), children: chu2 });
     return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "path", children: [
       a ? nut(t6("ckPrev", { n: a })) : null,

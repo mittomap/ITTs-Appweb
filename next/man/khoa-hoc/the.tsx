@@ -305,13 +305,14 @@ export function TheMucTieu({ ex }: { ex: string }) {
     RL = GL.L.map((c) => rk(A.gocChang(c)));
   const phuChang = (x: (typeof SS)[0]) => {
     const it = IT.find((y) => y.cid === x.c.id),
-      v = rk(A.gocChang(x.c));
+      v = rk(A.gocChang(x.c)),
+      truoc = RL.length > 0 && v < Math.min(...RL);
     return [
-      x.c.altOf || SS.some((y) => y.c.altOf === x.c.id) ? A.tenTocDo(A.speedOf(x.c)) : '',
+      truoc ? '' : x.c.altOf || SS.some((y) => y.c.altOf === x.c.id) ? A.tenTocDo(A.speedOf(x.c)) : '',
       thay(chu('ownedDone', 'Đã học {n}/{tong} bài'), { n: x.done, tong: x.c.sessions }),
       RL.length && v < 99 && v > Math.max(...RL)
         ? thay(chu('ownPast', 'Sau mục tiêu {daura}'), { daura: dich })
-        : RL.length && v < Math.min(...RL)
+        : truoc
           ? chu('ownPre', 'Trước mức bắt đầu')
           : '',
       soHan > 1 && it && it.end ? (it.left > 0 ? (it.wait ? A.endTx(it) : t('ownTill', { ngay: A.endTx(it) })) : hetHan) : '',
