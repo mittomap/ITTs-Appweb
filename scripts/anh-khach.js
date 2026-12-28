@@ -22,7 +22,7 @@ const bam = (chu) => async (p) => { await p.locator('button:visible,a:visible').
 const de = (id) => `App.url.exam('${id}',true)`, thi = (id) => `App.url.mock('${id}')`, tong = (ex) => `'#/luyen-tap/tong-hop/'+App.PRACTICE.find(t=>t.skill==='mixed'&&App.guestCan('p',t.id)&&t.exam==='${ex}').id`;
 const ANH = {
   'tong-hop': { duong: tong('VSTEP'), toi: '.mx-row', cach: 14 }, 'tong-hop-aptis': { duong: tong('APTIS'), toi: '.mx-row', cach: 14 }, 'tong-hop-toeic': { duong: tong('TOEIC'), toi: '.mx-row', cach: 14 },
-  'luyen-tap-vstep': { duong: de('vstep-bai-doc-01-1'), vao: bam(/^\s*Câu\shỏi/), cham: true }, 'luyen-tap-aptis': { duong: de('aptis-thong-tin-ngan-01-1'), cham: true },
+  'luyen-tap-vstep': { duong: de('vstep-bai-doc-01-1'), vao: bam(/^\s*Câu\shỏi/), cham: true }, 'luyen-tap-aptis': { duong: de('aptis-bon-nguoi-01'), vao: bam(/^\s*Câu\shỏi/), cham: true },
   'luyen-tap-toeic': { duong: tong('TOEIC'), vao: bam(/Điền\scâu/), cham: true },
   'thi-thu-vstep': { duong: thi('mock-olms-v05'), vao: bam(/Bắt\sđầu\sthi|Làm\slại|Thi\slại/) }, 'thi-thu-aptis': { duong: thi('mock-olms-a05'), vao: bam(/Bắt\sđầu\sthi|Làm\slại|Thi\slại/) }, 'thi-thu-toeic': { duong: thi('mock-toeic-1'), vao: bam(/Bắt\sđầu\sthi|Làm\slại|Thi\slại/) },
   'so-cau-sai': { duong: "'#/khoa-hoc/vstep-b1/so-cau-sai'", toi: '.card:has(.ws-card)', cach: 12 },
@@ -33,6 +33,7 @@ async function chup(b, ten, C, i = 0) {
   const p = await (await b.newContext({ viewport: { width: W, height: 900 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })).newPage();
   await p.addInitScript(() => localStorage.setItem('itts-tour-off', '1'));
   await p.goto(BASE + '#/'); await san(p);
+  if (/toeic/.test(ten)) await p.evaluate(() => { App.RULES.deTam = ''; }); /* TOEIC đang tạm khóa: mở riêng lúc chụp để ảnh còn đúng khi mở lại */
   const h = await p.evaluate((x) => (0, eval)(x), C.duong);
   await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(1500); if (C.vao) await C.vao(p);
   let toi = C.toi, cach = C.cach || 0;
