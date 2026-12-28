@@ -466,6 +466,7 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Còn nội dung bên dưới thì đáy mờ dần, bài đọc và hộp thoại có dòng "Xem tiếp bên dưới" (bấm được); tới cuối thì mất. Dấu báo phải nằm trong màn ngay từ lúc mở bài.
 - Trang vẽ lại (chọn đáp án, đánh dấu) phải giữ đúng chỗ đang đọc.
 - Bấm số câu thì đầu câu nằm ngay dưới thanh đang dính; dưới thanh dính có dải mờ, chữ không bị cắt ngang.
+- Hàng tab đổi cả nội dung trang (kho đề ở Luyện tập, Thi thử) đứng yên dưới thanh đầu trang (anh 28/12/2026). Trang mới có hàng tab kiểu này thì dùng lại khung `.pr-khod`. Màn thấp (điện thoại xoay ngang) thì thanh đầu trang trượt đi, chỉ còn hàng tab đứng yên. Hàng lọc bên trong một tab không đứng yên, để màn điện thoại còn chỗ cho danh sách.
 - Thanh dính đáy đặt theo `--tabh` (menu dưới chỉ có trên điện thoại đứng), không viết cứng 76px; chừa chỗ cho bé nổi ở góc phải.
 - Khung cuộn mới thì thêm vào `A.CUON`, cột đứng yên mới thì thêm vào `A.TREO` (`src/js/cuon.js`). `scripts/cuon-test.js` tự soát 28 màn ở 7 cỡ màn hình và mọi mục admin.
 

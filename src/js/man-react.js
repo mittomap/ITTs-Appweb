@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu b466f4b1eb136f68 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 3de1f035f7d5ee0c */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -3993,7 +3993,7 @@
   function TrongApp({ coToeic }) {
     const DS = [
       coToeic ? { c: "video-hoi", k: "gxShow1", ten: "Video tương tác", phu: "Video dừng lại hỏi, bạn trả lời rồi học tiếp.", href: "#/hoc-thu", ky: "TOEIC" } : { c: "lo-trinh", k: "gxShow1b", ten: "Lộ trình tới ngày thi", phu: "Mở app là biết hôm nay học gì.", href: "#/tu-van" },
-      { c: "thi-thu-diem", k: "gxShow2", ten: "Thi thử có điểm ngay", phu: "Nghe, Đọc có điểm ngay. Viết, Nói tự chấm.", href: "#/thi-thu" },
+      { c: "thi-thu-diem", k: "gxShow2", ten: "Thi thử có điểm ngay", phu: "Nghe, Đọc có điểm ngay. Viết, Nói tự chấm.", href: A.guestExam() === "?" ? "#/thi-thu" : A.url.khoThi(A.guestExam()) },
       { c: "so-cau-sai", k: "gxShow3", ten: "Sổ câu sai", phu: "Câu nào sai, app gom lại cho bạn ôn.", href: "#/hoc-thu" }
     ];
     return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("section", { className: "gx-show gx-bleed", "aria-labelledby": "gx-show-h", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "gx-in", children: [

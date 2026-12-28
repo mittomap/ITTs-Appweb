@@ -82,7 +82,7 @@
   /* Mục trên menu: khung React (next/man/nen/Khung.tsx) và khung chờ bên dưới cùng đọc ở đây.
      trai: menu trái máy tính; duoi: thanh dưới điện thoại (bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm, views/hub.js); them: trang đang mở nằm trong nút Thêm */
   const TOUR = { '#/so-tay': 'guidebook', '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-  A.LOGO = 'assets/logo.png?v=1798419445';
+  A.LOGO = 'assets/logo.png?v=1798420683';
   A.menuCua = (hash) => {
     const mOn = !G0 && !!A.mentor && !(A.MENTOR_ROOM && A.MENTOR_ROOM.on === false) && (() => { const M = A.mentor(); return (M.unl && M.uLeft > 0) || M.left > 0 || !!M.pend; })(); /* M.pend: Mentor tháng đã mua, chưa bấm Bắt đầu */
     const so = A.mhwList ? A.mhwList().filter((h) => !h.res).length : 0; /* bài Mentor giao chưa làm: số đỏ trên mục Luyện tập */
@@ -109,9 +109,9 @@
     if (n && n !== h) { history.replaceState(null, '', n); return n; } return h; };
   /* Màn hình tự đổi trạng thái bên trong (vd. chuyển phần trong buổi học) thì cập nhật URL theo, không thêm mục lịch sử */
   const syncPath = () => {
-    const p = cur && cur.path && cur.path(); if (!p || p === A.loc.hash || A.loc.hash !== shown) return; /* đang chuyển trang thì thôi */
+    const cu = shown, p = cur && cur.path && cur.path(); if (!p || p === A.loc.hash || A.loc.hash !== shown) return; /* đang chuyển trang thì thôi */
     history.replaceState(history.state, '', p); if (trail[trail.length - 1] === shown) trail[trail.length - 1] = p; shown = p;
-    if (/\/kho-de-/.test(p)) A.veKhung(); /* mục Luyện tập, Thi thử trên menu trỏ theo tab đang mở */
+    if (/\/kho-de-/.test(cu + p)) A.veKhung(); /* mục Luyện tập, Thi thử trên menu trỏ theo tab đang mở */
   };
   A.syncPath = syncPath;
   let shown = canon();

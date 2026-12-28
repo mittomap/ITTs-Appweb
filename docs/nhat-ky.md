@@ -5,6 +5,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 ## 28/12/2026
 
 - **Thi thử chia ba tab** theo kỳ thi, cùng hàng tab với Luyện tập (anh: "nguyên tắc đồng bộ"). docs/02 mục 5.
+- **Hàng tab đứng yên khi trượt** ở cả Luyện tập và Thi thử (`.pr-khod`). docs/02 mục 3, docs/10 mục 42, bài kiểm `scripts/kho-de-test.js`.
 
 ## 27/12/2026
 

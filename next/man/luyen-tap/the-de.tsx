@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { A } from '../nen/app';
 import { Icon } from '../nen/chung';
 import { Html } from '../nen/html';
@@ -107,6 +107,7 @@ const TAB = {
   p: { de: () => A.PRACTICE as { id: string }[], ve: (e: string) => A.url.kho(e), goc: '#/luyen-tap', ten: 'prKho', nhom: 'prKhoAria', khong: 'prKhoNo' },
   m: { de: () => A.MOCKS as { id: string }[], ve: (e: string) => A.url.khoThi(e), goc: '#/thi-thu', ten: 'mkKho', nhom: 'mkKhoAria', khong: 'mkKhoNo' },
 };
+let vuaBam = false; /* vừa bấm một tab: vẽ xong thì trả con trỏ bàn phím về tab đang mở */
 /* thieu: kỳ thi ghi trên link mà người này không mở được */
 export function TabKho({ loai, ky, thieu }: { loai: 'p' | 'm'; ky: string; thieu?: string }) {
   const L = TAB[loai],
@@ -115,16 +116,24 @@ export function TabKho({ loai, ky, thieu }: { loai: 'p' | 'm'; ky: string; thieu
   useEffect(() => {
     if (ds.length > 1) document.title = ten + ' · The Tutors'; /* lịch sử trình duyệt phân biệt được từng tab */
   }, [ten]);
+  const hang = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!vuaBam) return;
+    vuaBam = false;
+    hang.current?.querySelector<HTMLElement>('[aria-current=page]')?.focus({ preventScroll: true });
+  }, [ky]);
   return (
     <>
       {ds.length > 1 ? (
-        <nav className="sh-seg pr-kho" data-tour-at="kho" aria-label={A.uiTx(L.nhom)}>
-          {ds.map((e) => (
-            <a key={e} data-ex={e} href={L.ve(e)} aria-current={ky === e ? 'page' : undefined}>
-              <span>{A.uiTx(L.ten, { kythi: e })}</span> <i>{L.de().filter((x) => A.examOf(x) === e).length}</i>
-            </a>
-          ))}
-        </nav>
+        <div className="pr-khod">
+          <nav ref={hang} className="sh-seg pr-kho" data-tour-at="kho" aria-label={A.uiTx(L.nhom)}>
+            {ds.map((e) => (
+              <a key={e} data-ex={e} href={L.ve(e)} aria-current={ky === e ? 'page' : undefined} onClick={() => (vuaBam = ky !== e)}>
+                <span>{A.uiTx(L.ten, { kythi: e })}</span> <i>{L.de().filter((x) => A.examOf(x) === e).length}</i>
+              </a>
+            ))}
+          </nav>
+        </div>
       ) : null}
       {thieu ? (
         <p className="muted g-try pr-khono" role="status">

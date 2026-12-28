@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu b466f4b1eb136f68 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 3de1f035f7d5ee0c */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3174,17 +3174,25 @@
     p: { de: () => import_app17.A.PRACTICE, ve: (e) => import_app17.A.url.kho(e), goc: "#/luyen-tap", ten: "prKho", nhom: "prKhoAria", khong: "prKhoNo" },
     m: { de: () => import_app17.A.MOCKS, ve: (e) => import_app17.A.url.khoThi(e), goc: "#/thi-thu", ten: "mkKho", nhom: "mkKhoAria", khong: "mkKhoNo" }
   };
+  var vuaBam = false;
   function TabKho({ loai, ky, thieu }) {
     const L = TAB[loai], ds = import_app17.A.testExams(L.de()), ten = import_app17.A.uiTx(L.ten, { kythi: ky });
     (0, import_react14.useEffect)(() => {
       if (ds.length > 1) document.title = ten + " · The Tutors";
     }, [ten]);
+    const hang = (0, import_react14.useRef)(null);
+    (0, import_react14.useEffect)(() => {
+      var _a, _b;
+      if (!vuaBam) return;
+      vuaBam = false;
+      (_b = (_a = hang.current) == null ? void 0 : _a.querySelector("[aria-current=page]")) == null ? void 0 : _b.focus({ preventScroll: true });
+    }, [ky]);
     return /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(import_jsx_runtime17.Fragment, { children: [
-      ds.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("nav", { className: "sh-seg pr-kho", "data-tour-at": "kho", "aria-label": import_app17.A.uiTx(L.nhom), children: ds.map((e) => /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("a", { "data-ex": e, href: L.ve(e), "aria-current": ky === e ? "page" : void 0, children: [
+      ds.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "pr-khod", children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("nav", { ref: hang, className: "sh-seg pr-kho", "data-tour-at": "kho", "aria-label": import_app17.A.uiTx(L.nhom), children: ds.map((e) => /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("a", { "data-ex": e, href: L.ve(e), "aria-current": ky === e ? "page" : void 0, onClick: () => vuaBam = ky !== e, children: [
         /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { children: import_app17.A.uiTx(L.ten, { kythi: e }) }),
         " ",
         /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("i", { children: L.de().filter((x) => import_app17.A.examOf(x) === e).length })
-      ] }, e)) }) : null,
+      ] }, e)) }) }) : null,
       thieu ? /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("p", { className: "muted g-try pr-khono", role: "status", children: [
         /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_chung20.Icon, { ve: "info", s: 15 }),
         /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("span", { children: [
