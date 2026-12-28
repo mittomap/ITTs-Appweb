@@ -604,6 +604,12 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     /* Tư vấn lộ trình (views/guest.js, thiết kế lại 22/12/2026): khung riêng không menu trái, mỗi màn một câu, bài kiểm tra chạy ngay tại chỗ,
        quay lại thì tiếp đúng câu, kết quả có Học thử Buổi 1 đúng kỳ thi, tóm tắt Zalo chỉ ghi điều khách đã chọn */
     check(await p.evaluate(() => { const s = document.querySelector('.side'); return (!s || getComputedStyle(s).display === 'none') && document.querySelectorAll(innerWidth > 759 ? '.g-tnav a' : '.tabbar a').length === 3; }), `${vp.width}px khách: khung riêng, không menu trái, 3 mục điều hướng`);
+    /* Thanh trên của khách đứng yên một chỗ ở mọi trang, không nút quay lại hay đường dẫn chen vào khi đã có menu trên thanh (anh 28/12/2026: Giỏ hàng) */
+    if (vp.width > 759) { const q = await p.context().newPage(), LOI = []; for (const w of [760, 800, 1023, vp.width]) { await q.setViewportSize({ width: w, height: vp.height }); let goc = null;
+        for (const h of w === vp.width ? ['#/khoa-hoc', '#/gio-hang', '#/thanh-toan', '#/chon-lo-trinh', '#/khoa-hoc/vstep-b1', '#/so-tay/bat-dau'] : ['#/khoa-hoc', '#/gio-hang']) { await q.goto(BASE + h); await q.waitForSelector('.topbar.g-top .stats'); await q.waitForTimeout(500);
+          const m = await q.evaluate(() => { const x = (s) => { const r = document.querySelector('.topbar ' + s).getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right)]; }, c = document.querySelector('.topbar .crumb .ib'); return { v: [x('.brand'), x('.g-tnav'), x('.g-tnav a:last-child'), x('.stats')], c: !!(c && c.getClientRects().length) }; }), [lg, mn, cuoi, nut] = m.v;
+          goc = goc || JSON.stringify(m.v); if (m.c || JSON.stringify(m.v) !== goc || mn[0] < lg[1] || nut[0] < cuoi[1]) LOI.push(`${w}px ${h} ${JSON.stringify(m)}`); } }
+      await q.close(); check(!LOI.length, `${vp.width}px khách: logo, menu, nút Đăng nhập đứng yên ở mọi trang, không đè nhau, không có đường dẫn trên thanh` + (LOI.length ? ': ' + LOI.join(' ; ') : '')); }
     await p.click('[data-gxstep="exam"]'); await p.waitForSelector('[data-gf="exam"][data-gv="APTIS"]', { timeout: 8000 }); /* bấm chấm câu 1 để sửa kỳ thi */
     await p.click('[data-gf="exam"][data-gv="APTIS"]'); await p.waitForTimeout(300); await p.click('[data-gf="goal"]'); await p.waitForTimeout(200);
     await p.reload(); await p.waitForTimeout(800); check(!!(await p.$('[data-gf="when"]')) && !(await p.$('[data-gf="goal"]')), `${vp.width}px khách mở lại app: tiếp đúng câu đang dở`);

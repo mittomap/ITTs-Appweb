@@ -7,7 +7,7 @@
 export const NHOM = [
   { id: 'kho', ten: 'Kho bài học và kho đề', mo: 'Khóa, bài học, đề Luyện tập, đề Thi thử, từng câu hỏi', bang: ['app_courses', 'app_lessons', 'app_lesson_parts', 'app_questions', 'app_tests', 'app_lessons_mo_coi'] },
   { id: 'xb', ten: 'Soạn và xuất bản', mo: 'Nháp chung của đội soạn bài, các bản đã xuất bản, gói học viên tải', bang: ['app_content_versions', 'app_content_log', 'app_content_drafts', 'app_content_packs', 'app_content_src'] },
-  { id: 'tk', ten: 'Học viên và mua khóa', mo: 'Tài khoản, toàn bộ dữ liệu học, khóa được cấp, đơn chuyển khoản', bang: ['app_accounts', 'app_account_grants', 'app_orders'] },
+  { id: 'tk', ten: 'Học viên và mua khóa', mo: 'Tài khoản, thông tin cá nhân, dữ liệu học, khóa được cấp, đơn chuyển khoản', bang: ['app_accounts', 'app_profiles', 'app_account_grants', 'app_orders'] },
   { id: 'nop', ten: 'Đăng ký thi và bài nộp', mo: 'Hồ sơ đăng ký thi, tài liệu thầy gửi, bài học viên nộp', bang: ['app_exam_regs', 'app_homework', 'app_homework_images'] },
   { id: 'mt', ten: 'Hỏi Mentor', mo: 'Lượt xếp hàng gọi video, câu hỏi nhắn, buổi cộng bù, sự cố', bang: ['app_mentor_entries', 'app_mentor_asks', 'app_mentor_credits', 'app_mentor_issues'] },
   { id: 'ht', ten: 'Phản ánh và hệ thống', mo: 'Phản ánh lỗi, câu trợ lý chưa trả lời được, cài đặt máy chủ, sổ nâng cấp', bang: ['app_reports', 'app_assist_misses', 'app_settings', 'app_cache', 'app_migrations'] }
@@ -43,9 +43,12 @@ export const BANG = {
   app_content_src: { ten: 'Dấu lần nhập từ file', mo: 'Để lần kéo bài từ OLMS sau không đè mục đã sửa tay.', cot: {
     u: 'Mã mục đã nhập', bam: 'Dấu nội dung lúc nhập', file: 'Nhập từ file nào', moi: 'Nguồn có bản mới nhưng mục đã sửa tay nên giữ', at: 'Lúc nhập' } },
 
-  app_accounts: { ten: 'Tài khoản học viên', mo: 'Mỗi học viên một dòng. Toàn bộ dữ liệu học nằm trong cột data.', cot: {
-    phone: 'Số điện thoại, cũng là tên đăng nhập', name: 'Họ tên', pass_hash: 'Mật khẩu đã băm (scrypt), không đọc ngược được', temp_hash: 'Mật khẩu tạm đã băm, trung tâm cấp', temp_at: 'Lúc cấp mật khẩu tạm, dùng được 24 giờ', temp_used_at: 'Lúc vào bằng mật khẩu tạm mà chưa đổi',
+  app_accounts: { ten: 'Tài khoản học viên', mo: 'Mỗi học viên một dòng: đăng nhập và dữ liệu học. Thông tin cá nhân nằm ở app_profiles.', cot: {
+    phone: 'Số điện thoại, cũng là tên đăng nhập', name: 'Họ tên bản cũ, sắp bỏ, nay dùng app_profiles.name', pass_hash: 'Mật khẩu đã băm (scrypt), không đọc ngược được', temp_hash: 'Mật khẩu tạm đã băm, trung tâm cấp', temp_at: 'Lúc cấp mật khẩu tạm, dùng được 24 giờ', temp_used_at: 'Lúc vào bằng mật khẩu tạm mà chưa đổi',
     devices: 'Mã 8 máy gần nhất đăng nhập đúng', owned: 'Khóa đang có, ghi bằng chữ cho người đọc', rev: 'Số lần lưu, để hai máy không đè nhau', data: 'Dữ liệu học, khóa đã mua, đơn, Mentor còn lại...', created_at: 'Lúc tạo', updated_at: 'Lúc lưu gần nhất' } },
+  app_profiles: { ten: 'Thông tin cá nhân học viên', mo: 'Quan hệ 1 - 1 với app_accounts: mỗi tài khoản đúng một hồ sơ, xóa tài khoản thì hồ sơ xóa theo.', cot: {
+    phone: 'Số đăng nhập, chung với app_accounts.phone', name: 'Họ tên lúc đăng ký', call_name: 'Tên hiển thị, vd Lan', full_name: 'Họ và tên đầy đủ, học viên sửa ở trang Hồ sơ', contact_phone: 'Số điện thoại liên hệ, có thể khác số đăng nhập', email: 'Email nhận biên nhận',
+    exam_date: 'Ngày thi dự kiến của kỳ thi đang theo', goals: 'Trình độ mục tiêu từng kỳ thi', updated_at: 'Lúc app lưu hồ sơ gần nhất. Trống là thông tin cá nhân chưa tách khỏi app_accounts.data' } },
   app_account_grants: { ten: 'Khóa trung tâm cấp', mo: 'Cấp được trước khi số đó có tài khoản.', cot: {
     phone: 'Cấp cho số nào', id: 'Mã lượt cấp', exam: 'Cấp gói kỳ thi nào', months: 'Số tháng, 0 đến 36', mentor_days: 'Số ngày Mentor, 0 đến 60', reason: 'Lý do cấp', by_name: 'Người cấp', created_at: 'Lúc cấp', received_at: 'Lúc app của học viên nhận' } },
   app_orders: { ten: 'Đơn chuyển khoản', mo: 'Học viên quét QR, nhân viên xác nhận đã nhận tiền.', cot: {
@@ -460,19 +463,15 @@ k.itts-ord-wait | chữ JSON | Đơn chuyển khoản đang chờ
 k.itts-tour-state | chữ JSON | Hướng dẫn đã xem tới đâu
 k.itts-mq-uid | chữ | Mã riêng của học viên ở phòng Mentor. Băm mã này ra cột owner của các bảng Mentor, bài nộp, đăng ký thi
 z | chữ, base64 | Bản nén gzip của k, dùng thay k khi dữ liệu lớn` },
+  'app_profiles.goals': { ten: 'Trình độ mục tiêu', cay: `
+{kỳ thi} | object | VSTEP, APTIS hoặc TOEIC
+{kỳ thi}.v | chữ | Đầu ra, vd B2
+{kỳ thi}.by | chữ | ask từ form tư vấn, self tự chọn` },
   'itts-app-v1': { ten: 'Kho chính của học viên', o: 'app_accounts.data.k', nhom: [
     ['Hồ sơ, mục tiêu', `
-profile | object | Hồ sơ
-profile.name | chữ | Tên hiển thị
-profile.fullName | chữ | Họ tên đầy đủ
-profile.phone | chữ | Số điện thoại
-profile.email | chữ | Email
-profile.target | chữ | Đầu ra của bản lưu cũ, nay dùng profile.goals
-profile.examDate | chữ, ngày | Ngày thi của kỳ thi đang theo
+profile | object | Cài đặt học tập. Tên, số điện thoại, email, ngày thi, đầu ra nằm ở bảng app_profiles; ô nào học viên để trống thì chỉ có chuỗi rỗng ở đây
+profile.target | chữ | Đầu ra của bản lưu cũ, nay dùng app_profiles.goals
 profile.examDates | {kỳ thi: ngày} | Ngày thi cất lại của các kỳ thi đang không theo
-profile.goals | {kỳ thi: object} | Đầu ra của từng kỳ thi
-profile.goals.{kỳ thi}.v | chữ | Đầu ra
-profile.goals.{kỳ thi}.by | chữ | ask từ form tư vấn, self tự chọn
 profile.starts | {kỳ thi: mã khóa} | Bắt đầu từ chặng nào
 profile.focus | object hoặc trống | Gói chung VSTEP, APTIS: đang tập trung kỳ thi nào
 profile.focus.ex | chữ | Kỳ thi
@@ -487,7 +486,7 @@ profile.targetScore | chữ | Điểm mục tiêu của bản cũ, chỉ còn đ
 course | chữ | Khóa đang học
 gExam | chữ | Kỳ thi người chưa mua khóa đã chọn. Dấu ? là chưa chọn
 gExPick | số | 1 là học viên tự chọn kỳ thi đó
-goals | {kỳ thi: chữ} | Ô của bản app cũ, nay dùng profile.goals
+goals | {kỳ thi: chữ} | Ô của bản app cũ, nay dùng app_profiles.goals
 sets, intro | object, số | Ô của bản app cũ, còn giữ nhưng không dùng
 xp, profile.dailyGoal, mig1 | số | Điểm kinh nghiệm của bản cũ, app tự xóa khi mở
 tutorMsgs | object[] | Tin nhắn cho Tutor của bản cũ, app chuyển thành tin gửi Mentor rồi xóa
