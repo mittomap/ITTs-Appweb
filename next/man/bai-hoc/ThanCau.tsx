@@ -172,6 +172,7 @@ function TheTu({ M, q }: O) {
           <p className="pl">{q.note}</p>
         </div>
       ) : null}
+      {q.audio ? <ONghe M={M} q={q} doc={q.audio} ten={chu('lsNgheBo', 'Nghe cả bộ')} /> : null}
       <div className="flash">
         {q.items!.map((w, i) => {
           const mo = G.flipped.includes(i) && !(G.up || []).includes(i),

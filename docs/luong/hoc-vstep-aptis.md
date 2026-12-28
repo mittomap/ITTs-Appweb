@@ -63,6 +63,7 @@ Kỳ thi, khóa của một đề: `A.examOf`, `A.courseOfT` (`data/courses.js`)
 | Đề thi thử `A.MOCKS` | `mock1.js` … `mock5.js`, `mock-aptis.js` |
 | Nhãn OLMS / Demo cạnh chặng, bài, đề | `src/js/nguon.js`, danh sách `src/js/data/nguon.js` (máy ghi, không sửa tay), kèm tên bài chép vào A.SYLLABUS cho hộp chương trình, web; docs/06 |
 | Bài nghe chép `A.CHEP` | `chep.js` (máy ghi từ OLMS: `scripts/olms/kho.js`) |
+| File nghe Aptis tốc độ Bình thường (trung tâm tự tạo bằng Voice1) | `assets/aptis/<chặng>/bai-NN-<phần>-<câu>.mp3`, mono 64 kbps; gắn vào `audio` (bộ thẻ, lời thoại, bài đọc) hoặc `sampleAudio` (câu nói: nút Nghe bài mẫu hiện sau khi nói xong, `PhanHoi.tsx`) |
 | Ảnh, file nghe của OLMS | `assets/olms/`, sổ `scripts/olms/tep.json` (máy tải và nén: `scripts/olms/tep.js`, docs/06) |
 | Từ vựng | `vtopics.js` (Topic, máy ghi từ OLMS), `extra.js` (`VOCAB_TOPICS`), `wordpics.js` (hình flashcard) |
 

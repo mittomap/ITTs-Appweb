@@ -195,6 +195,13 @@ export function PhanHoi({ M, q: q0 }: { M: MayBaiHoc; q: Cau }) {
           ) : (
             <p>{chu('lsNoSample', 'Bạn nghe lại phần ghi âm rồi so với tiêu chí tự chấm nhé.')}</p>
           )}
+          {q.sampleAudio ? (
+            <p>
+              <button type="button" className="btn btn-sm b-o" data-nghemau="" onClick={() => M.phat(q.sampleAudio!)}>
+                <Icon ve={G.playing ? 'stop' : 'play'} s={16} /> {G.playing ? chu('lsMauDung', 'Dừng') : chu('lsMauNghe', 'Nghe bài mẫu')}
+              </button>
+            </p>
+          ) : null}
           <LuuY q={q} />
         </>
       );
