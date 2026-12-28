@@ -10,7 +10,7 @@ export const NHOM = [
   { id: 'tk', ten: 'Học viên', mo: 'Tài khoản, thông tin cá nhân, dữ liệu học', bang: ['accounts', 'profiles'] },
   { id: 'don', ten: 'Đơn hàng và thanh toán', mo: 'Đơn mua, khóa trung tâm cấp, từng món trong đơn, từng lần thanh toán, thông báo của cổng thanh toán', bang: ['orders', 'order_items', 'payments', 'payment_events'] },
   { id: 'nop', ten: 'Đăng ký thi và bài nộp', mo: 'Hồ sơ đăng ký thi, tài liệu thầy gửi, bài học viên nộp', bang: ['exam_registrations', 'homework'] },
-  { id: 'mt', ten: 'Hỏi Mentor', mo: 'Mentor, phòng, giờ trực, lượt xếp hàng gọi video, câu hỏi nhắn, buổi cộng bù, sự cố', bang: ['mentors', 'mentor_rooms', 'mentor_desk', 'mentor_sessions', 'mentor_questions', 'mentor_credits', 'mentor_issues'] },
+  { id: 'mt', ten: 'Hỏi Mentor', mo: 'Mentor, phòng, giờ trực, lượt xếp hàng gọi video, câu hỏi nhắn, buổi cộng bù, sự cố', bang: ['mentors', 'mentor_rooms', 'mentor_sessions', 'mentor_questions', 'mentor_issues'] },
   { id: 'ht', ten: 'Phản ánh, trợ lý', mo: 'Phản ánh lỗi, câu trợ lý chưa trả lời được', bang: ['content_reports', 'assistant_misses'] }
 ];
 
@@ -66,17 +66,16 @@ export const BANG = {
   homework: { ten: 'Tài liệu đã nhận, bài đã nộp', mo: 'Mỗi tài liệu đã nhận, mỗi bài đã nộp là một dòng. Tự xóa sau 12 tháng.', cot: {
     id: 'Khóa chính, uuid máy chủ tự sinh', code: 'Mã bài nộp, không trùng', entry_type: 'd là tài liệu đã nhận, t là bài đã nộp', learner_key: 'Học viên nào, là mã ẩn danh đi theo tài khoản. Khách chưa đăng nhập thì theo máy', graded_at: 'Lúc chấm. Trống là chưa chấm', data: 'Bài làm, điểm, lời nhận xét', last_submitted_at: 'Lần nộp gần nhất. Với tài liệu là lúc nhận', images: 'Ảnh bài nộp theo thứ tự, tối đa 3 ảnh. Danh sách bài không đọc cột này' } },
 
-  mentor_sessions: { ten: 'Lượt gặp Mentor', mo: 'Mỗi lần xếp hàng gọi video là một dòng.', cot: {
-    id: 'Khóa chính, uuid máy chủ tự sinh', code: 'Mã lượt, không trùng', session_date: 'Ngày của lượt, tính theo giờ Việt Nam', learner_key: 'Học viên nào, là mã ẩn danh đi theo tài khoản. Khách chưa đăng nhập thì theo máy', status: 'wait đang chờ, call đang gọi, in trong phòng, done xong, skip bị bỏ lượt, left đã rời', room_code: 'Phòng, vd p1', data: 'Câu hỏi, đồng hồ lượt, nhận xét của Mentor', created_at: 'Lúc xếp hàng' } },
+  mentor_sessions: { ten: 'Lượt gặp Mentor và lần cộng bù', mo: 'Mỗi lần xếp hàng gọi video là một dòng. Mỗi lần trung tâm cộng bù cũng là một dòng, status credit.', cot: {
+    id: 'Khóa chính, uuid máy chủ tự sinh', code: 'Mã lượt gặp hoặc mã lượt cộng, không trùng', session_date: 'Ngày của lượt gặp, hoặc ngày cộng bù, tính theo giờ Việt Nam', learner_key: 'Học viên nào, là mã ẩn danh đi theo tài khoản. Khách chưa đăng nhập thì theo máy', status: 'wait đang chờ, call đang gọi, in trong phòng, done xong, skip bị bỏ lượt, left đã rời, credit trung tâm cộng bù', room_code: 'Phòng, vd p1. Lần cộng bù thì trống', data: 'Lượt gặp: câu hỏi, đồng hồ lượt, nhận xét của Mentor. Lần cộng bù: số buổi, lý do, ai cộng', created_at: 'Lúc xếp hàng, hoặc lúc cộng bù', credited_session_id: 'Lần cộng bù này bù cho lượt gặp nào. Trống là cộng tay, hoặc dòng này là lượt gặp' } },
   mentor_questions: { ten: 'Câu hỏi nhắn cho Mentor', mo: 'Nhắn khi không có phòng nào mở.', cot: { id: 'Khóa chính, uuid máy chủ tự sinh', code: 'Mã câu hỏi, không trùng', learner_key: 'Học viên nào, là mã ẩn danh đi theo tài khoản. Khách chưa đăng nhập thì theo máy', status: 'new chờ trả lời, ans đã trả lời, off học viên rút lại', data: 'Câu hỏi, câu trả lời, câu hỏi thêm', created_at: 'Lúc gửi' } },
-  mentor_credits: { ten: 'Buổi cộng bù', mo: 'Trung tâm cộng khi lượt gặp bị lỗi.', cot: { id: 'Khóa chính, uuid máy chủ tự sinh', code: 'Mã lượt cộng, không trùng', learner_key: 'Cộng cho học viên nào', mentor_session_id: 'Bù cho lượt gặp nào. Trống là cộng tay', data: 'Số buổi, lý do, ai cộng', created_at: 'Lúc cộng' } },
   mentor_issues: { ten: 'Sự cố Mentor báo', mo: 'Mentor báo trung tâm khi phòng Zoom trục trặc.', cot: { id: 'Khóa chính, uuid máy chủ tự sinh', code: 'Mã sự cố, không trùng', status: 'new mới, done đã xử lý', data: 'Loại sự cố, nội dung, phòng', created_at: 'Lúc báo' } },
 
   content_reports: { ten: 'Phản ánh lỗi nội dung', mo: 'Học viên bấm báo câu sai. Giữ 500 dòng mới nhất.', cot: { id: 'Khóa chính, uuid máy chủ tự sinh', code: 'Mã phản ánh, không trùng', status: 'new mới, doing đang sửa, pub đã xuất bản, fixed đã sửa, skip bỏ qua', data: 'Lỗi ở đâu, học viên viết gì', created_at: 'Lúc gửi' } },
   assistant_misses: { ten: 'Câu trợ lý chưa trả lời được', mo: 'Để trung tâm bổ sung Thư viện kiến thức trợ lý. Giữ 500 dòng mới nhất.', cot: { id: 'Khóa chính, uuid máy chủ tự sinh', code: 'Mã, không trùng', question: 'Câu học viên hỏi', miss_type: 'khong chưa có câu trả lời, nguoi cần người thật, chon chưa chắc nên hỏi lại, sai trả lời chưa đúng ý', answer: 'Trợ lý đã trả lời gì', learner_type: 'Loại học viên', page: 'Đang ở trang nào', ask_count: 'Bị hỏi mấy lần', last_asked_at: 'Lần hỏi gần nhất' } },
   mentors: { ten: 'Mentor', mo: 'Tài khoản Mentor, ca trực, số lượt đã gặp. Thêm một dòng mã admin để đếm lượt do quản trị trực.', cot: { id: 'Khóa chính, uuid máy chủ tự sinh', code: 'Mã Mentor trong app, không trùng', name: 'Tên', in_team: 'Có trong danh sách ở admin. Mentor đã xóa và dòng admin là false, chỉ còn giữ thống kê', is_active: 'Đang dùng. Tắt thì mã đăng nhập không vào được Cổng Mentor', is_trial: 'Tài khoản dùng thử', pronoun: 'Gọi là thầy hay cô', voice: 'Giọng câu gọi vào phòng: nu, nam', room_codes: 'Được trực phòng nào', shifts: 'Ca trực trong tuần', login_code_hash: 'Mã đăng nhập đã băm. Trống là chưa có mã', locked_at: 'Lúc quản trị mời ra và khóa', sort_order: 'Thứ tự trong danh sách', session_count: 'Số lượt đã gặp', total_minutes: 'Tổng số phút', daily_sessions: 'Số lượt mỗi ngày, 35 ngày gần nhất', rating_total: 'Tổng điểm đánh giá', rating_count: 'Số lần đánh giá' } },
-  mentor_rooms: { ten: 'Phòng Mentor', mo: 'Phòng Zoom đã nối và ai đang trực. Mật mã phòng Zoom nằm ở đây, ai đọc được bảng là thấy.', cot: { id: 'Khóa chính, uuid máy chủ tự sinh', code: 'Mã phòng trong app, không trùng, vd p1', zoom_meeting_number: 'Số phòng họp Zoom. Chữ rỗng là đã gỡ, null là chưa nối lần nào', zoom_passcode: 'Mật mã phòng Zoom', zoom_url: 'Link mời vào Zoom', zoom_name: 'Tên phòng, dùng khi không hỏi được Zoom', current_shift: 'Ca đang mở: ai trực, nhịp báo gần nhất. Null là không ai trực' } },
-  mentor_desk: { ten: 'Quầy trực Mentor', mo: 'Chỉ một dòng: giờ trực chung và tình hình trong ngày.', cot: { id: 'Khóa chính, uuid máy chủ tự sinh', is_single: 'Luôn đúng và không trùng, để bảng chỉ có một dòng', schedule: 'Khung giờ trực, danh sách phòng, luật hàng chờ, admin gửi sang. Null là dùng mặc định', demo_login: 'Mã dùng thử của Cổng Mentor. Null là dùng mặc định', shift_date: 'Hàng chờ đang là của ngày nào', late_requests: 'Người xin vào lúc sắp hết ca', closed_devices: 'Máy vừa kết thúc ca, không cho tự mở lại', zoom_cache: 'Bản đệm hỏi Zoom: tên phòng, vé gọi Zoom, có hạn. Xóa thì máy chủ hỏi lại Zoom', failed_logins: 'Mạng nào đang thử sai mật khẩu quản trị, mã Mentor trong 10 phút' } },
+  mentor_rooms: { ten: 'Phòng Mentor và cài đặt chung', mo: 'Mỗi phòng một dòng, thêm một dòng cài đặt chung có code là *. Mật mã phòng Zoom nằm ở đây, ai đọc được bảng là thấy.', cot: { id: 'Khóa chính, uuid máy chủ tự sinh', code: 'Mã phòng trong app, không trùng, vd p1. Dấu * là dòng cài đặt chung cho mọi phòng', zoom_meeting_number: 'Số phòng họp Zoom. Chữ rỗng là đã gỡ, null là chưa nối lần nào', zoom_passcode: 'Mật mã phòng Zoom', zoom_url: 'Link mời vào Zoom', zoom_name: 'Tên phòng, dùng khi không hỏi được Zoom', current_shift: 'Ca đang mở: ai trực, nhịp báo gần nhất. Null là không ai trực',
+    schedule: 'Dòng chung: khung giờ trực, danh sách phòng, luật hàng chờ', demo_login: 'Dòng chung: mã dùng thử của Cổng Mentor', shift_date: 'Dòng chung: hàng chờ đang là của ngày nào', late_requests: 'Dòng chung: người xin vào lúc sắp hết ca', closed_devices: 'Dòng chung: máy vừa kết thúc ca, không cho tự mở lại', zoom_cache: 'Dòng chung: bản đệm hỏi Zoom gồm tên phòng, vé gọi Zoom, có hạn', failed_logins: 'Dòng chung: mạng nào đang thử sai mật khẩu quản trị, mã Mentor trong 10 phút' } },
 };
 
 /* Liên hệ có thật nhưng database chưa khai khóa ngoại (code tự khớp): [từ, tới, nghĩa, tới đâu nói bằng chữ khi trỏ tới nhiều bảng] */
@@ -84,7 +83,7 @@ export const LIEN = [
   ['courses.last_changed_version', 'content_versions.version_number', 'bản xuất bản đổi gần nhất'], ['lessons.last_changed_version', 'content_versions.version_number', 'bản xuất bản đổi gần nhất'], ['tests.last_changed_version', 'content_versions.version_number', 'bản xuất bản đổi gần nhất'], ['content_packs.version_number', 'content_versions.version_number', 'gói dựng cho bản nào'],
   ['order_items.course_code', 'courses.code', 'mã khóa ghi bằng chữ, để khóa đổi hay xóa thì đơn cũ vẫn còn'],
   ['orders.code', 'accounts.data', 'mã đơn nằm trong dữ liệu của học viên đã mua'],
-  ['exam_registrations.learner_key', 'accounts.data', 'băm từ mã riêng của học viên (itts-mq-uid) nằm trong data'], ['homework.learner_key', 'accounts.data', 'băm từ mã riêng của học viên (itts-mq-uid) nằm trong data'], ['mentor_sessions.learner_key', 'accounts.data', 'băm từ mã riêng của học viên (itts-mq-uid) nằm trong data'], ['mentor_questions.learner_key', 'accounts.data', 'băm từ mã riêng của học viên (itts-mq-uid) nằm trong data'], ['mentor_credits.learner_key', 'accounts.data', 'băm từ mã riêng của học viên (itts-mq-uid) nằm trong data'],
+  ['exam_registrations.learner_key', 'accounts.data', 'băm từ mã riêng của học viên (itts-mq-uid) nằm trong data'], ['homework.learner_key', 'accounts.data', 'băm từ mã riêng của học viên (itts-mq-uid) nằm trong data'], ['mentor_sessions.learner_key', 'accounts.data', 'băm từ mã riêng của học viên (itts-mq-uid) nằm trong data'], ['mentor_questions.learner_key', 'accounts.data', 'băm từ mã riêng của học viên (itts-mq-uid) nằm trong data'],
   ['mentors.room_codes', 'mentor_rooms.code', 'mã các phòng được trực'], ['mentor_sessions.room_code', 'mentor_rooms.code', 'mã phòng đã gặp'],
   ...['drafts', 'changes', 'sources'].map((x) => [`content_${x}.item_key`, 'lessons.code', 'mã ghép: khoa:<khóa>, bai:<khóa>:<bài>, de:<đề>, thi:<đề>', 'khóa, bài học hoặc đề']), ['content_packs.name', 'courses.code', 'mã khóa nằm trong tên gói']
 ];
@@ -1082,7 +1081,11 @@ hw.at | số, ms | Lúc giao
 noteBy | chữ | Ai ghi chú
 noteAt | số, ms | Lúc ghi chú
 myNote | chữ | Ghi chú riêng của học viên, Mentor không thấy
-myNoteAt | số, ms | Lúc học viên ghi` },
+myNoteAt | số, ms | Lúc học viên ghi
+entry | chữ | Lần cộng bù: bù cho mã lượt nào, trống là cộng tay
+n | số | Lần cộng bù: số buổi cộng
+why | chữ | Lần cộng bù: lý do
+by | chữ | Lần cộng bù: người cộng` },
   'mentor_questions.data': { ten: 'Một câu hỏi nhắn', cay: `
 id | chữ | Mã câu hỏi
 rid | chữ | Mã lần bấm, để gửi lại không tạo hai câu
@@ -1116,15 +1119,6 @@ more[].files | object[] | File
 more[].at | số, ms | Lúc hỏi
 more[].trial | đúng/sai | Dùng câu hỏi thử
 more[].answer, ansBy, ansTid, ansAt | như trên | Câu trả lời cho lượt hỏi thêm` },
-  'mentor_credits.data': { ten: 'Một lần cộng bù', cay: `
-id | chữ | Mã lượt cộng
-owner | chữ | Học viên nào
-entry | chữ | Bù cho lượt nào
-name | chữ | Tên học viên
-n | số | Số buổi cộng
-why | chữ | Lý do
-by | chữ | Người cộng
-at | số, ms | Lúc cộng` },
   'mentor_issues.data': { ten: 'Một sự cố', cay: `
 id | chữ | Mã sự cố
 at | số, ms | Lúc báo
@@ -1168,7 +1162,7 @@ op | số | 1 là tài khoản dùng thử
 zk | số, ms | Trang Mentor đang mở Zoom
 zr | số, ms | Danh sách người trong Zoom tin được
 pause | số, ms | Tạm nghỉ tới lúc nào` },
-  'mentor_desk.schedule': { ten: 'Giờ trực và luật hàng chờ', cay: `
+  'mentor_rooms.schedule': { ten: 'Giờ trực và luật hàng chờ', cay: `
 on | đúng/sai | Cho gọi video hay không
 slots | object[] | Khung giờ trực
 slots[].name | chữ | Tên ca
@@ -1187,17 +1181,17 @@ callSecs | số | Mỗi lần gọi chờ mấy giây
 maxCalls | số | Gọi mấy lần không vào thì chuyển người kế tiếp
 breakSecs | số | Tạm nghỉ giữa hai lượt mấy giây
 maxQueue | số | Hàng chờ tối đa mấy người, 0 là không giới hạn` },
-  'mentor_desk.demo_login': { ten: 'Mã dùng thử Cổng Mentor', cay: `
+  'mentor_rooms.demo_login': { ten: 'Mã dùng thử Cổng Mentor', cay: `
 tok | chữ | Mã, trống là tắt
 id | chữ | Vào với tên Mentor nào` },
-  'mentor_desk.late_requests': { ten: 'Người xin vào lúc sắp hết ca', cay: `
+  'mentor_rooms.late_requests': { ten: 'Người xin vào lúc sắp hết ca', cay: `
 [].owner | chữ | Học viên
 [].day | chữ, ngày | Ngày
 [].at | số, ms | Lúc xin
 [].okAt | số, ms | Lúc được báo có chỗ, giữ 3 phút` },
-  'mentor_desk.closed_devices': { ten: 'Máy vừa kết thúc ca', cay: `
+  'mentor_rooms.closed_devices': { ten: 'Máy vừa kết thúc ca', cay: `
 {máy} | số, ms | Lúc kết thúc` },
-  'mentor_desk.zoom_cache': { ten: 'Bản đệm hỏi Zoom', cay: `
+  'mentor_rooms.zoom_cache': { ten: 'Bản đệm hỏi Zoom', cay: `
 mq_rooms | object | Tên các phòng
 mq_ztok | object | Vé gọi Zoom, hết hạn sau khoảng một giờ
 mq_nowr2_{phòng Zoom} | object | Đã tắt phòng chờ của phòng Zoom này chưa
@@ -1208,7 +1202,7 @@ mq_nowr2_{phòng Zoom} | object | Đã tắt phòng chờ của phòng Zoom này
 chung | object | Mọi mạng cộng lại, sai 60 lần thì khóa chung một giờ, máy quen vẫn vào được
 {mạng}.n | số | Sai mấy lần
 {mạng}.e | số, ms | Hết hạn lúc nào` },
-  'mentor_desk.failed_logins': { ten: 'Đếm sai mật khẩu quản trị, mã Mentor', mo: 'Giữ 500 mạng, ưu tiên mạng đang bị chặn.', cay: `
+  'mentor_rooms.failed_logins': { ten: 'Đếm sai mật khẩu quản trị, mã Mentor', mo: 'Giữ 500 mạng, ưu tiên mạng đang bị chặn.', cay: `
 {mạng}.k | chữ[] | Dấu của các mật khẩu khác nhau đã thử, đủ 20 thì mạng đó chờ 10 phút
 {mạng}.e | số, ms | Hết hạn lúc nào` },
   'content_changes.data_before, data_after': { bang: 'content_changes', ten: 'Nội dung của một mục', mo: 'Cột data của content_drafts cũng theo mẫu này. Hình dạng tùy đầu mã ở cột item_key.', cay: `
@@ -1351,7 +1345,6 @@ export const ND_THEM = {
     ['paceWhy.mid', null, 'Tốc độ Bình thường hợp với ai'],
     ['paceWhy.fast', null, 'Tốc độ Nhanh hợp với ai'],
     ['paceWhy.rush', null, 'Tốc độ Cấp tốc hợp với ai'],
-    ['paceNeed.aptis-b1ft', null, 'Đầu vào cần có của khóa APTIS B1 rút gọn'],
     ['paceNeed.vstep-b2ct', null, 'Đầu vào cần có của khóa VSTEP B2 cấp tốc'],
     ['test.resTitle', null, 'Màn kết quả: tiêu đề'],
     ['test.resNote', null, 'Màn kết quả: lời ghi chú'],

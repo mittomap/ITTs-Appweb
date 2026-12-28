@@ -52,12 +52,12 @@ export function giaiMa(s: string, gan: string) {
 }
 
 /* Mật khẩu quản trị, mã Mentor: mỗi mạng thử 20 mật khẩu khác nhau trong 10 phút thì phải chờ. Trang mở sẵn với mật khẩu cũ hỏi đi hỏi lại chỉ tính một lần.
-   Giữ ở mentor_desk.failed_logins: { mạng: { e: hết hạn lúc nào, k: [dấu các mật khẩu đã thử] } }, tối đa 500 mạng, mạng đang bị chặn được giữ trước. Mật khẩu học viên đếm riêng ở accounts.failed_logins (tai-khoan.ts) */
+   Giữ ở mentor_rooms.failed_logins, dòng code '*': { mạng: { e: hết hạn lúc nào, k: [dấu các mật khẩu đã thử] } }, tối đa 500 mạng, mạng đang bị chặn được giữ trước. Mật khẩu học viên đếm riêng ở accounts.failed_logins (tai-khoan.ts) */
 const THU = 20, HAN = 600;
-export async function mangBiChan(c: Db, mang: string): Promise<boolean> { const x = (await c.query('select failed_logins->$1::text x from mentor_desk', [mang])).rows[0]?.x; return !!x && x.e > Date.now() && x.k.length >= THU; }
+export async function mangBiChan(c: Db, mang: string): Promise<boolean> { const x = (await c.query("select failed_logins->$1::text x from mentor_rooms where code = '*'", [mang])).rows[0]?.x; return !!x && x.e > Date.now() && x.k.length >= THU; }
 /* Một câu lệnh duy nhất nên nhiều yêu cầu cùng lúc không mất lần đếm nào */
-export const demSaiKhoa = (c: Db, mang: string, khoa: string) => c.query(`insert into mentor_desk as d (failed_logins) values (jsonb_build_object($1::text, jsonb_build_object('e', $3::bigint, 'k', jsonb_build_array($2::text))))
-  on conflict (is_single) do update set failed_logins = (select jsonb_object_agg(x.key, x.value) from (
+export const demSaiKhoa = (c: Db, mang: string, khoa: string) => c.query(`insert into mentor_rooms as d (code, failed_logins) values ('*', jsonb_build_object($1::text, jsonb_build_object('e', $3::bigint, 'k', jsonb_build_array($2::text))))
+  on conflict (code) do update set failed_logins = (select jsonb_object_agg(x.key, x.value) from (
       (select key, value from jsonb_each(d.failed_logins) where key <> $1::text and (value->>'e')::bigint > $4::bigint order by jsonb_array_length(value->'k') >= ${THU} desc, (value->>'e')::bigint desc limit 499)
       union all select $1::text, jsonb_build_object('e', $3::bigint, 'k', case when (d.failed_logins->$1::text->>'e')::bigint > $4::bigint then d.failed_logins->$1::text->'k' else '[]' end || jsonb_build_array($2::text))) x)
     where not (((d.failed_logins->$1::text->'k') @> jsonb_build_array($2::text) or jsonb_array_length(d.failed_logins->$1::text->'k') >= ${THU}) and (d.failed_logins->$1::text->>'e')::bigint > $4::bigint) is true`, [mang, sha(khoa).slice(0, 12), Date.now() + HAN * 1000, Date.now()]);

@@ -154,7 +154,7 @@ Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà 
 
 ## Bản Next.js + PostgreSQL (24/12/2026)
 
-Đã viết trong `next/` (docs/luong/next-postgres.md): trang, máy chủ, database 28 bảng, kho bài tập và đề trong database, nâng cấp database theo phiên bản, xuất bản nội dung, nhập từ Google Sheet. Bản thử `admin-next/` trước đây đã hủy 15/12/2026, không liên quan.
+Đã viết trong `next/` (docs/luong/next-postgres.md): trang, máy chủ, database 26 bảng, kho bài tập và đề trong database, nâng cấp database theo phiên bản, xuất bản nội dung, nhập từ Google Sheet. Bản thử `admin-next/` trước đây đã hủy 15/12/2026, không liên quan.
 
 Còn phải làm:
 1. **Anh:** tên miền, ngày chuyển. Project Vercel, PostgreSQL, biến môi trường xong 27/12/2026; bài học, đề đã nằm trong database.

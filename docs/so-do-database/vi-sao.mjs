@@ -28,15 +28,13 @@ export const KHOA = {
   payment_events: 'uuid. Cổng gửi trùng thì chỉ giữ một dòng.',
   exam_registrations: 'uuid. Mã do app sinh ở cột code: gửi lại không thành hai hồ sơ.',
   homework: 'uuid. Cột code tính từ học viên, bài học và bài giao: nộp lại thì ghi vào đúng dòng cũ.',
-  mentor_sessions: 'uuid. Mã ngẫu nhiên của từng lượt mà app đang dùng nằm ở cột code.',
+  mentor_sessions: 'uuid. Mã ngẫu nhiên của từng lượt, từng lần cộng bù mà app đang dùng nằm ở cột code.',
   mentor_questions: 'uuid. Mã ngẫu nhiên của từng câu hỏi mà app đang dùng nằm ở cột code.',
-  mentor_credits: 'uuid. Mã ngẫu nhiên của từng lần cộng mà app đang dùng nằm ở cột code.',
   mentor_issues: 'uuid. Mã ngẫu nhiên của từng sự cố mà app đang dùng nằm ở cột code.',
   content_reports: 'uuid. Mã do app sinh ở cột code: gửi lại không thành hai phản ánh.',
   assistant_misses: 'uuid. Mã do app sinh ở cột code: gửi lại không thành hai dòng.',
   mentors: 'uuid. Mã Mentor mà app đang dùng nằm ở cột code.',
-  mentor_rooms: 'uuid. Mã phòng mà app đang dùng nằm ở cột code.',
-  mentor_desk: 'uuid. Bảng chỉ có một dòng.',
+  mentor_rooms: 'uuid. Mã phòng mà app đang dùng nằm ở cột code, dòng cài đặt chung có code là *.',
 };
 
 export const VI_SAO = {
@@ -71,16 +69,14 @@ export const VI_SAO = {
   exam_registrations: { id: 'Để mỗi dòng có một khóa chính', code: 'Để học viên và trung tâm mở đúng hồ sơ', learner_key: CHU_HV, exam: 'Để biết đăng ký kỳ thi nào', status: 'Để biết hồ sơ đang ở bước nào', id_number_encrypted: 'Tách riêng và mã hóa để lộ database cũng không lộ số giấy tờ', data: 'Để thêm ô trong form đăng ký mà không phải thêm cột', created_at: 'Để xếp theo thứ tự gửi', updated_at: 'Để tự xóa sau 12 tháng' },
   homework: { id: 'Để mỗi dòng có một khóa chính', code: 'Để app và người chấm mở đúng bài', entry_type: 'Để tách bài cần chấm với tài liệu chỉ để biết đã nhận', learner_key: CHU_HV, graded_at: 'Để lấy riêng bài chưa chấm', data: 'Giữ cả bài làm, điểm và các lần chấm trước', last_submitted_at: 'Để xếp bài mới lên đầu, xóa bài quá 12 tháng', images: 'Để người chấm xem ảnh bài làm' },
 
-  mentor_sessions: { id: 'Để buổi cộng bù nối tới', code: 'Để máy học viên và máy Mentor nói về cùng một lượt', session_date: 'Để lấy nhanh hàng chờ hôm nay', learner_key: CHU_HV, status: 'Để lọc lượt đã xong, đã bỏ', room_code: 'Định dùng để lọc lượt theo phòng', data: 'Để dữ liệu giống hệt bản chạy trên Google Sheet', created_at: 'Để ai vào trước gọi trước' },
+  mentor_sessions: { id: 'Để buổi cộng bù nối tới', code: 'Để máy học viên và máy Mentor nói về cùng một lượt', session_date: 'Để lấy nhanh hàng chờ hôm nay', learner_key: CHU_HV, status: 'Để lọc lượt đã xong, đã bỏ, và tách lần cộng bù với lượt gặp', room_code: 'Định dùng để lọc lượt theo phòng', data: 'Để dữ liệu giống hệt bản chạy trên Google Sheet', created_at: 'Để ai vào trước gọi trước', credited_session_id: 'Để biết cộng bù cho lượt gặp nào' },
   mentor_questions: { id: 'Để mỗi dòng có một khóa chính', code: 'Để Mentor trả lời đúng câu', learner_key: CHU_HV, status: 'Để lấy riêng câu chưa trả lời', data: 'Gom cả câu hỏi, trả lời, câu hỏi thêm', created_at: 'Để trả lời câu cũ trước' },
-  mentor_credits: { id: 'Để mỗi dòng có một khóa chính', code: 'Để mỗi lần cộng chỉ ghi một dòng', learner_key: 'Để cộng đúng học viên', mentor_session_id: 'Để biết bù cho lượt gặp nào', data: 'Giữ lý do để đối chiếu khi học viên hỏi', created_at: 'Để lấy lần cộng gần nhất' },
   mentor_issues: { id: 'Để mỗi dòng có một khóa chính', code: 'Để đánh dấu đúng sự cố đã xử lý', status: 'Định dùng để lọc sự cố chưa xử lý', data: 'Mỗi loại sự cố kèm thông tin khác nhau', created_at: 'Để lấy sự cố mới nhất' },
 
   content_reports: { id: 'Để mỗi dòng có một khóa chính', code: 'Để cập nhật đúng phản ánh', status: 'Định dùng để lọc phản ánh chưa sửa', data: 'Giữ đường dẫn tới đúng câu bị báo sai', created_at: 'Để giữ 500 dòng mới nhất' },
   assistant_misses: { id: 'Để mỗi dòng có một khóa chính', code: 'Để xóa đúng dòng đã bổ sung kiến thức', question: 'Là câu cần bổ sung vào Thư viện kiến thức', miss_type: 'Để biết cần viết thêm, sửa lại hay chuyển người thật', answer: 'Để thấy trợ lý trả lời lệch chỗ nào', learner_type: 'Khách và học viên cần câu trả lời khác nhau', page: 'Để hiểu câu hỏi trong ngữ cảnh', ask_count: 'Để bổ sung câu nhiều người hỏi trước', last_asked_at: 'Để giữ 500 dòng mới nhất' },
   mentors: { id: 'Để mỗi dòng có một khóa chính', code: 'Để ca trực, lượt gặp trỏ tới đúng Mentor', name: 'Để học viên biết đang gặp ai', in_team: 'Để xóa Mentor mà vẫn còn thống kê', is_active: 'Để tạm khóa mà không phải xóa', is_trial: 'Để tài khoản dùng thử không mở phòng người khác đang trực', pronoun: 'Để app xưng hô đúng', voice: 'Để câu gọi vào phòng đúng giọng', room_codes: 'Để biết ai hay trực phòng nào', shifts: 'Để xếp lịch trực từng người', login_code_hash: 'Để vào Cổng Mentor mà không ai đọc được mã thật', locked_at: 'Để máy đang mở danh sách cũ không vô tình mở khóa lại', sort_order: 'Để giữ thứ tự ở admin', session_count: 'Để admin thấy ai đã gặp bao nhiêu lượt', total_minutes: 'Để tính thời lượng trung bình', daily_sessions: 'Để vẽ lượt gặp theo ngày', rating_total: 'Để tính điểm trung bình', rating_count: 'Để tính điểm trung bình' },
-  mentor_rooms: { id: 'Để mỗi dòng có một khóa chính', code: 'Để ca trực, lượt gặp trỏ tới đúng phòng', zoom_meeting_number: 'Để mở đúng phòng Zoom', zoom_passcode: 'Để học viên vào thẳng, không phải gõ', zoom_url: 'Để có đường vào khi Zoom trong app lỗi', zoom_name: 'Để vẫn có tên phòng khi Zoom không trả lời', current_shift: 'Để biết phòng nào đang có Mentor mà mời học viên vào' },
-  mentor_desk: { id: 'Để mỗi dòng có một khóa chính', is_single: 'Để không có hai bộ giờ trực trái nhau', schedule: 'Để biết lúc nào mở hàng chờ, mỗi lượt mấy phút', demo_login: 'Để đội ngũ vào thử Cổng Mentor', shift_date: 'Để sang ngày mới thì dọn hàng chờ hôm trước', late_requests: 'Để giữ chỗ lượt cuối cho đúng người xin trước', closed_devices: 'Để trang cũ còn mở không tự vào trực lại', zoom_cache: 'Để không hỏi Zoom mỗi lần có người mở trang', failed_logins: 'Để chặn người dò mật khẩu quản trị, mã Mentor' },
+  mentor_rooms: { id: 'Để mỗi dòng có một khóa chính', code: 'Để ca trực, lượt gặp trỏ tới đúng phòng', zoom_meeting_number: 'Để mở đúng phòng Zoom', zoom_passcode: 'Để học viên vào thẳng, không phải gõ', zoom_url: 'Để có đường vào khi Zoom trong app lỗi', zoom_name: 'Để vẫn có tên phòng khi Zoom không trả lời', current_shift: 'Để biết phòng nào đang có Mentor mà mời học viên vào', schedule: 'Để biết lúc nào mở hàng chờ, mỗi lượt mấy phút', demo_login: 'Để đội ngũ vào thử Cổng Mentor', shift_date: 'Để sang ngày mới thì dọn hàng chờ hôm trước', late_requests: 'Để giữ chỗ lượt cuối cho đúng người xin trước', closed_devices: 'Để trang cũ còn mở không tự vào trực lại', zoom_cache: 'Để không hỏi Zoom mỗi lần có người mở trang', failed_logins: 'Để chặn người dò mật khẩu quản trị, mã Mentor' },
 };
 
 export const CO = {
@@ -106,18 +102,18 @@ export const CO = {
   'homework.learner_key': NGAM_HV, 'homework.entry_type': ['trung', 'data.k cũng giữ giá trị này'], 'homework.graded_at': ['trung', 'data.gat cũng giữ giá trị này'], 'homework.data': ['ngam', 'Mã khóa, mã bài học nằm trong này, không nối với lessons'], 'homework.images': ['xem', 'Ảnh nằm thẳng trong database, nhiều bài nộp thì database phình nhanh'],
 
   'mentor_sessions.learner_key': NGAM_HV, 'mentor_sessions.status': ['trung', TT_TRUNG], 'mentor_sessions.room_code': ['thua', 'data.room đã giữ. Cột này chỉ ghi, không chỗ nào đọc'], 'mentor_sessions.session_date': ['trung', 'data.day cũng giữ giá trị này'], 'mentor_sessions.data': ['xem', 'Mentor nào phụ trách chỉ có trong này, chưa nối với bảng mentors'],
-  'mentor_questions.learner_key': NGAM_HV, 'mentor_questions.status': ['trung', TT_TRUNG], 'mentor_credits.learner_key': NGAM_HV, 'mentor_credits.mentor_session_id': ['trung', 'data.entry cũng giữ mã lượt này. App chỉ ghi, khi cần thì đọc data.entry'],
+  'mentor_questions.learner_key': NGAM_HV, 'mentor_questions.status': ['trung', TT_TRUNG], 'mentor_sessions.credited_session_id': ['trung', 'data.entry cũng giữ mã lượt này. App chỉ ghi, khi cần thì đọc data.entry'],
   'mentor_issues.status': ['thua', 'data.st đã giữ. Cột này chỉ ghi, không chỗ nào đọc'],
   'content_reports.data': ['xem', 'Người báo nằm trong này, không nối với tài khoản'], 'content_reports.status': ['thua', 'data.status đã giữ. Cột này chỉ ghi, không chỗ nào đọc'],
   'mentors.room_codes': ['ngam', 'Danh sách mã phòng trong một ô, database không kiểm'], 'mentors.is_trial': ['xem', 'App đã bỏ kiểu tài khoản này, luôn là false'], 'mentors.shifts': ['xem', 'Ca trực nằm chung một ô. Muốn lọc theo giờ thì tách bảng riêng'],
-  'mentor_desk.schedule': ['xem', 'Danh sách phòng nằm trong này, còn phòng Zoom ở mentor_rooms, nối nhau bằng mã'], 'mentor_rooms.zoom_passcode': ['xem', 'Lưu nguyên chữ, vì phải gửi cho Zoom khi vào phòng']
+  'mentor_rooms.schedule': ['xem', 'Danh sách phòng, tên phòng nằm trong này, còn phòng Zoom là từng dòng của bảng, nối nhau bằng mã'], 'mentor_rooms.zoom_passcode': ['xem', 'Lưu nguyên chữ, vì phải gửi cho Zoom khi vào phòng']
 };
 
 /* Những điểm đụng tới cấu trúc, xếp theo mức ảnh hưởng: [tiêu đề, đang ra sao, có thể đổi thế nào] */
 export const BAN = [
   ['Khóa đã mua chưa có bảng riêng', 'Khóa đã mua, hạn học nằm chung ô accounts.data với tiến độ. Không tra được ai đang có khóa nào, khi nào hết hạn.', 'Tách bảng khóa đã mua: mỗi khóa của một học viên một dòng, có ngày hết hạn, máy chủ ghi khi đơn được xác nhận hoặc khi trung tâm cấp.'],
   ['Đơn học viên mua chưa nối với tài khoản', 'Cột orders.account_id mới ghi cho khóa trung tâm cấp. Đơn mua chỉ có số điện thoại người mua, có thể khác số đăng nhập.', 'Ghi account_id cho cả đơn mua.'],
-  ['Mentor, bài nộp, đăng ký thi không nối với tài khoản', 'Năm bảng dùng cột learner_key, là mã ẩn danh app tự sinh cho từng học viên.', 'Thêm account_id cho năm bảng. Khách chưa đăng nhập thì để trống.'],
+  ['Mentor, bài nộp, đăng ký thi không nối với tài khoản', 'Bốn bảng dùng cột learner_key, là mã ẩn danh app tự sinh cho từng học viên.', 'Thêm account_id cho bốn bảng. Khách chưa đăng nhập thì để trống.'],
   ['Chưa có bảng nhân viên', 'Người xác nhận tiền, người cấp khóa là tên gõ tay. Lượt gặp chưa nối với bảng mentors bằng khóa ngoại.', 'Thêm bảng nhân viên, rồi nối các cột người làm vào đó. Thêm mentor_id cho mentor_sessions.'],
   ['Câu hỏi không có mã cố định', 'Mỗi lần xuất bản một bài, các câu của bài được xóa rồi ghi lại nên questions.id đổi.', 'Cho mỗi câu một mã cố định. Cần khi muốn thống kê câu nào học viên hay sai.'],
   ['Năm bảng chưa có cột id', 'lesson_parts, content_packs dùng khóa ghép. content_drafts, content_sources lấy luôn tên làm khóa. orphan_lessons không có khóa chính.', 'Thêm id uuid cho lesson_parts. Giữ nguyên các bảng lấy tên làm khóa, vì mỗi tên chỉ có một dòng. Bỏ orphan_lessons.'],

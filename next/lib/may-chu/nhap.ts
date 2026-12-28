@@ -4,7 +4,7 @@
 import { cacMon, ghiMon, ghiTien, so as soDon } from './don';
 import { giaoDich, type Db } from '../db';
 import { bamMatKhau, maHoa } from './chung';
-import { ghiKho } from './kho-mentor';
+import { CONG_BU, ghiKho } from './kho-mentor';
 import { tachHoSo } from './ho-so';
 import { ghiCap, ghiHoSo } from './tai-khoan';
 
@@ -12,7 +12,9 @@ type Dong = unknown[]; export type TepXuat = { luc: number; tab: Record<string, 
 const luc = (t: unknown) => (Number(t) > 0 ? new Date(Number(t)) : null), so = (v: unknown) => Number(v) || 0;
 /* Cột JSON của từng tab (đếm từ 0), khớp các dòng *_HEAD trong scripts/apps-script/*.gs */
 const COT: Record<string, number> = { 'Tai khoan': 5, 'Cap cho tai khoan moi': 2, 'Don hang': 11, 'Dang ky thi': 10, 'Bai nop': 11, 'Tro ly chua biet': 7, 'Phan anh': 9, 'Mentor hang cho': 13, 'Mentor cau hoi': 11, 'Mentor cong bu': 7, 'Mentor su co': 8 };
-const BANG: Record<string, string> = { 'Tai khoan': 'accounts', 'Don hang': 'orders', 'Dang ky thi': 'exam_registrations', 'Bai nop': 'homework', 'Tro ly chua biet': 'assistant_misses', 'Phan anh': 'content_reports', 'Mentor hang cho': 'mentor_sessions', 'Mentor cau hoi': 'mentor_questions', 'Mentor cong bu': 'mentor_credits', 'Mentor su co': 'mentor_issues' };
+const BANG: Record<string, string> = { 'Tai khoan': 'accounts', 'Don hang': 'orders', 'Dang ky thi': 'exam_registrations', 'Bai nop': 'homework', 'Tro ly chua biet': 'assistant_misses', 'Phan anh': 'content_reports', 'Mentor hang cho': 'mentor_sessions', 'Mentor cau hoi': 'mentor_questions', 'Mentor cong bu': 'mentor_sessions', 'Mentor su co': 'mentor_issues' };
+/* Bảng chứa hai loại dòng: tab nào đếm loại nấy */
+const LOC: Record<string, string> = { 'Don hang': " where status <> 'granted'", 'Mentor hang cho': " where status <> 'credit'", 'Mentor cong bu': " where status = 'credit'" };
 const khongDuCho = (e: string) => { throw new Error(e); };
 
 export function doc(f: TepXuat, tab: string): any[] {
@@ -47,10 +49,10 @@ export async function nhap(f: TepXuat): Promise<{ tab: string; sheet: number; pg
     for (const o of doc(f, 'Phan anh')) await c.query('insert into content_reports (code, status, data, created_at) values ($1,$2,$3,$4)', [o.id, o.status, sach(o), luc(o.at)]);
     for (const o of doc(f, 'Mentor hang cho')) await c.query('insert into mentor_sessions (code, session_date, learner_key, status, room_code, data, created_at) values ($1,$2,$3,$4,$5,$6,$7)', [o.id, o.day, o.owner, o.status, o.room || '', sach(o), luc(o.at)]);
     for (const o of doc(f, 'Mentor cau hoi')) await c.query('insert into mentor_questions (code, learner_key, status, data, created_at) values ($1,$2,$3,$4,$5)', [o.id, o.owner, o.status, sach(o), luc(o.at)]);
-    for (const o of doc(f, 'Mentor cong bu')) await c.query('insert into mentor_credits (code, learner_key, mentor_session_id, data, created_at) values ($1,$2,(select id from mentor_sessions where code = $3),$4,$5)', [o.id, o.owner, o.entry || '', sach(o), luc(o.at)]);
+    for (const o of doc(f, 'Mentor cong bu')) await c.query(CONG_BU, [o.id, o.owner, o.entry || '', sach(o), luc(o.at) && so(o.at)]);
     for (const o of doc(f, 'Mentor su co')) await c.query('insert into mentor_issues (code, status, data, created_at) values ($1,$2,$3,$4)', [o.id, o.st, sach(o), luc(o.at)]);
     const cai = new Map(Object.entries(f.prop).filter(([, v]) => v)); await ghiKho(c, cai.keys(), cai);
-    const ra = []; for (const [tab, b] of Object.entries(BANG)) ra.push({ tab, sheet: doc2(f, tab), pg: (await c.query(`select count(*)::int n from ${b}${b === 'orders' ? " where status <> 'granted'" : ''}`)).rows[0].n });
+    const ra = []; for (const [tab, b] of Object.entries(BANG)) ra.push({ tab, sheet: doc2(f, tab), pg: (await c.query(`select count(*)::int n from ${b}${LOC[tab] || ''}`)).rows[0].n });
     ra.push({ tab: 'Bai nop anh', sheet: (f.tab['Bai nop anh'] || []).length - moCoi, pg: (await c.query('select coalesce(sum((select count(x) from unnest(images) x)), 0)::int n from homework')).rows[0].n });
     const lech = ra.filter((x) => x.sheet !== x.pg); if (lech.length) khongDuCho('Số dòng không khớp: ' + lech.map((x) => `${x.tab} ${x.sheet} ≠ ${x.pg}`).join(', '));
     return ra;
@@ -67,7 +69,7 @@ export async function soSanh(c: Db, f: TepXuat) {
   const ra: Record<string, string[]> = {};
   for (const [tab, b] of Object.entries(BANG)) {
     const k = b === 'accounts' ? 'phone' : 'id', cot = k === 'id' ? 'code' : 'login_phone', S = SUA[tab], ten = (o: any) => (k === 'phone' ? 'số đuôi ' + String(o.phone).slice(-3) : o.id);
-    const co = new Map((await c.query(`select ${cot} k, ${S ? S[0] : 'null::timestamptz'} t from ${b}`)).rows.map((x) => [x.k, x.t ? new Date(x.t).getTime() : 0]));
+    const co = new Map((await c.query(`select ${cot} k, ${S ? S[0] : 'null::timestamptz'} t from ${b}${LOC[tab] || ''}`)).rows.map((x) => [x.k, x.t ? new Date(x.t).getTime() : 0]));
     const t = doc(f, tab).flatMap((o) => (!co.has(o[k]) ? [ten(o)] : S && S[1](o) > co.get(o[k])! ? [ten(o) + ' (Sheet mới hơn)'] : [])); if (t.length) ra[tab] = t;
   }
   return ra;
