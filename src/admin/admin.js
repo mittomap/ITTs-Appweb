@@ -1126,9 +1126,9 @@
     if (cx && cx.mid && MOD_TABS[cx.mid]) { lastMod = cx.mid; sessionStorage.setItem('itts-adm-mod', cx.mid); }
     const y = scrollY, than = M.shell(...(ruotCu = [main, tim ? 'tim' : route])), ve = () => A.qtrVe(root, than);
     if (route === 'mentorq') mqFlip(ve); else ve();
-    /* Thanh thẻ hẹp (điện thoại): cuộn thẻ đang mở vào khung, làm mờ mép phải khi còn thẻ phía sau */
+    /* Thanh thẻ hẹp (điện thoại): cuộn thẻ đang mở vào khung (mép mờ: cuon.js) */
     const tb = root.querySelector('.qtr-tabs');
-    if (tb && !tb._cuon) { tb._cuon = true; const fit = () => { if (tb.scrollWidth <= tb.clientWidth + 2) return tb.classList.remove('more'); const on = tb.querySelector('.on'); if (on) tb.scrollLeft = Math.max(0, on.offsetLeft - tb.offsetLeft - 24); edge(); }, edge = () => tb.classList.toggle('more', tb.scrollLeft + tb.clientWidth < tb.scrollWidth - 4); fit(); setTimeout(fit, 400); /* chữ tải xong thì thẻ rộng ra */ tb.addEventListener('scroll', edge, { passive: true }); }
+    if (tb && !tb._cuon) { tb._cuon = true; const fit = () => { if (tb.scrollWidth <= tb.clientWidth + 2) return; const on = tb.querySelector('.on'); if (on) tb.scrollLeft = Math.max(0, on.offsetLeft - tb.offsetLeft - 24); }; fit(); setTimeout(fit, 400); /* chữ tải xong thì thẻ rộng ra */ }
     /* Tiêu đề tab theo trang đang mở */
     const tk = h.startsWith('e/') ? parts[0] : null, ts = tk ? null : SEC[parts[0]];
     const tName = tim ? 'Tìm kiếm' : tk ? KEY_NAME[tk] || (secOfKey(tk) || {}).name || tk : ts ? ts.name : '';
