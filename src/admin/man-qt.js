@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu c8a3365938edc9d2 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu fad7529b6532bf7a */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -5074,7 +5074,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
       !String(P.accountNo || "").trim() && "Số tài khoản",
       !Don.api() && "địa chỉ máy chủ"
     ].filter(Boolean);
-    return P.qrLive === false ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-help", children: 'Đang tắt "Nhận tiền thật" ở Bán hàng › Thanh toán: học viên đang thanh toán mô phỏng, chưa có đơn mới ở đây.' }) : miss.length ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-help", children: chuoi`Còn thiếu ${miss.join(", ")} (Bán hàng › Thanh toán) nên trang thanh toán của học viên vẫn là mô phỏng. Điền đủ thì QR quét được và đơn về đây.` }) : null;
+    return P.qrLive === false ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-help", children: 'Đang tắt "Nhận tiền thật" ở Bán hàng › Thanh toán: nút mua của học viên đang mời nhắn tư vấn viên, chưa có đơn mới ở đây.' }) : miss.length ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-help", children: chuoi`Còn thiếu ${miss.join(", ")} (Bán hàng › Thanh toán) nên nút mua của học viên đang mời nhắn tư vấn viên. Điền đủ thì QR quét được và đơn về đây.` }) : null;
   }
   function page3() {
     const head2 = /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
@@ -5156,6 +5156,10 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
         o.st === "wait" ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("br", {}),
           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "qtr-mute", children: o.said ? "Học viên báo đã chuyển " + (o.more ? "nốt phần thiếu " : "") + Don.when(o.said) : "Mới mở mã QR, chưa báo đã chuyển" })
+        ] }) : null,
+        o.dongY ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("br", {}),
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "qtr-mute", children: "Khách đồng ý điều khoản " + Don.when(o.dongY) })
         ] }) : null,
         o.doneAt ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("br", {}),
@@ -5297,7 +5301,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
             /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: on ? "Đang bật" : "Đang tắt" })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("p", { className: "qtr-help", children: "Bật thì app bỏ thanh toán mô phỏng, nút điền thông tin mẫu, tài khoản mẫu và mã giảm 100%. Trang quản trị đăng nhập bằng mật khẩu máy chủ. Học viên thấy sau khi bạn xuất bản." }),
+        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("p", { className: "qtr-help", children: "Bật thì app bỏ nút điền thông tin mẫu, tài khoản mẫu và mã giảm 100%. Trang quản trị đăng nhập bằng mật khẩu máy chủ. Học viên thấy sau khi bạn xuất bản." }),
         on && pay.length ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("p", { className: "qtr-help", children: [
           /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("b", { children: "Khách chưa tự trả tiền được:" }),
           chuoi` còn thiếu ${pay.map((x) => x.t.toLowerCase()).join(", ")}. Nút mua đang mời khách nhắn tư vấn viên.`

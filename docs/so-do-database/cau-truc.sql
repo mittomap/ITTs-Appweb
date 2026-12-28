@@ -1,5 +1,5 @@
 -- SINH RA bởi next/scripts/so-do.mjs (cd next && npm run so-do), không sửa tay, không chạy file này. Muốn đổi bảng thì thêm file trong next/bang.
--- Database app The Tutors, phiên bản 17: 31 bảng, 373 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
+-- Database app The Tutors, phiên bản 18: 31 bảng, 374 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
 
 -- ==================== Kho bài học ====================
 -- Khóa, bài học, từng câu hỏi trong bài
@@ -404,6 +404,7 @@ create table orders (
   refunded_at         timestamptz,                             -- Lúc hoàn tiền
   account_id          uuid,                                    -- FK. Của tài khoản nào. Hiện mới ghi cho đơn trung tâm cấp; trống là số đó chưa có tài khoản, tạo tài khoản thì tự điền
   note                text not null default '',                -- Ghi chú của trung tâm. Đơn trung tâm cấp thì là lý do cấp
+  terms_agreed_at     timestamptz,                             -- Lúc khách đánh dấu đồng ý điều khoản và chính sách hoàn tiền, theo giờ máy chủ. Đơn trung tâm cấp thì trống
   CHECK ((status = ANY (ARRAY['wait'::text, 'paid'::text, 'off'::text, 'granted'::text]))),
   CHECK (
 CASE

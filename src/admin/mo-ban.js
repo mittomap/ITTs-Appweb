@@ -1,5 +1,5 @@
 /* Trang quản trị › Tổng quan › Sẵn sàng mở bán (docs/luong/ban-khoa.md, docs/14). Một công tắc cho cả app: "Đang bán thật" (RULES.selling, đọc bằng A.selling()).
-   Bật thì app tự bỏ mọi thứ của bản dùng thử: thanh toán mô phỏng, nút điền thông tin mẫu, tài khoản mẫu, mã giảm 100%. Danh sách bên dưới tự kiểm những việc phải làm tay. */
+   Bật thì app tự bỏ mọi thứ của bản dùng thử: nút điền thông tin mẫu, tài khoản mẫu, mã giảm 100%. Danh sách bên dưới tự kiểm những việc phải làm tay. */
 (function (A) {
   if (!window.ITTS_ADMIN) return;
   const U = () => A.adm;

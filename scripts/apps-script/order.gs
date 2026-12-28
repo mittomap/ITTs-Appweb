@@ -20,7 +20,7 @@ function ordSave(o) {
 }
 /* App học viên đọc: short = còn thiếu bao nhiêu, canceled = trung tâm hủy đơn (học viên tự đổi đơn thì không tính), why = lý do hủy, refunded = đã hoàn bao nhiêu. App bản cũ bỏ qua các trường này */
 function ordPub(o) { var g = +o.got || 0, off = o.st === 'off' && o.by !== 'Học viên đổi đơn'; return { id: o.id, at: o.at, st: o.st, total: o.total, ref: o.ref, doneAt: o.doneAt || 0, got: g, short: o.st === 'wait' && g > 0 && g < o.total ? o.total - g : 0, canceled: off, why: off ? o.why || '' : '', refunded: off ? +o.refd || 0 : 0 }; }
-function ordAdm(o) { return { id: o.id, at: o.at, st: o.st, total: o.total, ref: o.ref, name: o.name, phone: o.phone, email: o.email, what: o.what, doneAt: o.doneAt || 0, by: o.by || '', said: o.said || 0, more: !!(o.lackAt && o.said > o.lackAt), got: +o.got || 0, why: o.why || '', refunded: +o.refd || 0, refundAt: o.refAt || 0, refundBy: o.refBy || '' }; }
+function ordAdm(o) { return { id: o.id, at: o.at, st: o.st, total: o.total, ref: o.ref, name: o.name, phone: o.phone, email: o.email, what: o.what, doneAt: o.doneAt || 0, by: o.by || '', said: o.said || 0, dongY: o.dongY || 0, more: !!(o.lackAt && o.said > o.lackAt), got: +o.got || 0, why: o.why || '', refunded: +o.refd || 0, refundAt: o.refAt || 0, refundBy: o.refBy || '' }; }
 
 /* Gọi từ mentorRoute, đã giữ khóa ghi */
 function ordRoute(p) {
@@ -48,7 +48,7 @@ function ordRoute(p) {
     var phone = ordStr(p.phone, 15).replace(/\D/g, ''), total = Math.round(+p.total);
     if (!/^0\d{9}$/.test(phone) || !(total > 0) || total > 100000000) return ordErr('bad');
     if (ordRows().filter(function (x) { return x.phone === phone && x.st === 'wait'; }).length >= 20) return ordErr('many');
-    o = { id: id, h: mqHash('ord|' + tok), at: now, st: 'wait', total: total, ref: ordStr(p.ref, 40), name: ordStr(p.name, 80), phone: phone, email: ordStr(p.email, 120), what: ordStr(p.what, 400) };
+    o = { id: id, h: mqHash('ord|' + tok), at: now, st: 'wait', total: total, ref: ordStr(p.ref, 40), name: ordStr(p.name, 80), phone: phone, email: ordStr(p.email, 120), what: ordStr(p.what, 400), dongY: +p.dongY > 0 ? now : 0 }; /* dongY: khách đã đánh dấu đồng ý điều khoản, ghi theo giờ máy chủ */
     ordSave(o); SpreadsheetApp.flush(); return { ok: true, o: ordPub(o) };
   }
   /* Học viên đổi sang đơn khác: đơn cũ thôi chờ tiền, nhân viên vẫn mở lại được */

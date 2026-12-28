@@ -48,7 +48,9 @@ function tkOpen(o, p) {
   if (o.tmp && o.tmp === h) { if (Date.now() - o.reset > 864e5) return tkErr('het'); o.h = h; o.tmp = ''; o.reset = 0; o.tam = Date.now(); o.devs = dev ? [dev] : []; o._moi = 1; return null; }
   if (o.h !== h) return tkMiss(o.phone);
   if (o.tam && !biet && Date.now() - o.tam > 3 * 864e5) return tkErr('het'); /* mật khẩu tạm chưa đổi sau 3 ngày: chỉ máy đang dùng còn vào được */
-  if (dev && !biet) { o.devs = (o.devs || []).concat(dev).slice(-8); o._moi = 1; } return null;
+  /* Mỗi tài khoản tối đa 3 thiết bị (Điều khoản sử dụng). Người vừa đăng nhập (vao) thì thiết bị lâu không lưu bài nhất bị đẩy ra; máy bị đẩy ra tự đồng bộ thì nhận 'dev' và đăng xuất. App bản cũ không gửi dv: vẫn đọc, lưu được nhưng không chen vào danh sách */
+  if (dev && !biet && p.dv === '1' && p.vao !== '1' && (o.devs || []).length >= 3) return tkErr('dev');
+  if (dev && !biet && (p.vao === '1' || (o.devs || []).length < 3)) { o.devs = (o.devs || []).concat(dev).slice(-3); o._moi = 1; } return null;
 }
 function tkCapRa(o) { return (o.cap || []).map(function (c) { return { id: c.id, at: c.at, kt: c.kt, thang: c.thang, ngay: c.ngay, ly: c.ly }; }); }
 function tkOut(o, rev) { return { ok: true, name: o.name, at: o.at, up: o.up, rev: o.rev, tam: o.tam ? 1 : 0, same: +rev === o.rev ? 1 : 0, cap: tkCapRa(o), data: +rev === o.rev ? '' : o._data }; }
@@ -95,6 +97,7 @@ function tkRoute(p) {
     else { o = { phone: phone, h: mqHash('tk|' + tkMark(p.pk)), at: now, rev: 0, devs: tkDev(p.dev) ? [tkDev(p.dev)] : [], cap: tkCho(phone) }; moiTao = o.cap.length; }
     var nh = String(p.nhan || '').split(','); (o.cap || []).forEach(function (c) { if (!c.nhan && nh.indexOf(c.id) >= 0) c.nhan = now; }); /* mã app đã nhận */
     o.name = String(p.name || o.name || '').replace(/[<>]/g, '').trim().slice(0, 80); o.what = String(p.what || '').replace(/[<>]/g, '').slice(0, 200); o.up = now; o.rev++;
+    if (tkDev(p.dev) && o.devs && o.devs.indexOf(tkDev(p.dev)) >= 0) o.devs = o.devs.filter(function (x) { return x !== tkDev(p.dev); }).concat(tkDev(p.dev)); /* máy vừa lưu bài đứng cuối, máy lâu không dùng bị đẩy ra trước */
     tkSave(o, data); if (moiTao) tkCho(phone, []); SpreadsheetApp.flush(); return { ok: true, rev: o.rev, cap: tkCapRa(o) };
   }
   if (!o) return tkErr('none'); if ((e = tkOpen(o, p))) return e;

@@ -221,7 +221,7 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, R: R0 }: { ex: string; gm: n
     P = A.monthPlan(m, ex),
     X = G().text || {},
     them = R && R.ok ? R.totalPrice - R.planPrice : 0,
-    khongHoan = (A.UI_TEXT || {}).swapNote ?? 'Học phí không hoàn lại.';
+    hoan = A.hoanTx();
   const dat = (v: number) => {
     K().thang.dat(ex, Math.min(mx, Math.max(1, v)), gm, sig);
     ve();
@@ -334,8 +334,12 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, R: R0 }: { ex: string; gm: n
         {MK ? U('gxBuyKem', 'Mua {thang} tháng kèm Mentor', { thang: m }) : U('gxBuy', 'Mua {thang} tháng', { thang: m })}
       </button>
       <p className="gx-sm gx-pack">{A.packNote(ex)}</p>
-      {/* vòng chấm 2: trang Học phí chưa nói không hoàn tiền; câu chung với giỏ hàng (UI_TEXT.swapNote) */}
-      {khongHoan ? <p className="gx-sm gx-norf">{khongHoan}</p> : null}
+      {/* câu chung với trang thanh toán (UI_TEXT.noRefund) */}
+      {hoan ? (
+        <p className="gx-sm gx-norf">
+          <Html h={hoan} />
+        </p>
+      ) : null}
     </div>
   );
 }
