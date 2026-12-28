@@ -1,6 +1,7 @@
 /* Nhập dữ liệu Google Sheet (file do scripts/xuat-sheet.gs xuất) vào PostgreSQL. Gọi qua scripts/nhap-sheet.mjs.
    Mỗi tab giữ nguyên dữ liệu gốc dạng JSON ở một cột, nên không mất số 0 đầu số điện thoại hay lệch ngày như khi xuất CSV.
    Tất cả nằm trong một giao dịch: một dòng hỏng thì báo dòng đó và không ghi gì. */
+import { cacMon, ghiMon, ghiTien, so as soDon } from './don';
 import { giaoDich, type Db } from '../db';
 import { bamMatKhau, maHoa } from './chung';
 import { ghiKho } from './kho-mentor';
@@ -33,8 +34,11 @@ export async function nhap(f: TepXuat): Promise<{ tab: string; sheet: number; pg
       for (const g of o.cap || []) await cap(c, id, o.phone, g);
     }
     for (const r of f.tab['Cap cho tai khoan moi'] || []) { const p = String(r[0]).replace(/\D/g, ''); for (const g of JSON.parse(String(r[2] || '[]'))) await cap(c, null, p, g); }
-    for (const o of doc(f, 'Don hang')) await c.query('insert into orders (code, token_hash, status, total_amount, transfer_note, buyer_name, buyer_phone, buyer_email, item_summary, received_amount, cancel_reason, refunded_amount, refunded_by, processed_by, created_at, payment_reported_at, underpaid_at, processed_at, refunded_at) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19)',
-      [o.id, o.h, o.st, o.total, o.ref || '', o.name || '', o.phone, o.email || '', o.what || '', so(o.got), o.why || '', so(o.refd), o.refBy || '', o.by || '', luc(o.at), luc(o.said), luc(o.lackAt), luc(o.doneAt), luc(o.refAt)]);
+    for (const o of doc(f, 'Don hang')) {
+      const d = soDon((await c.query('insert into orders (code, token_hash, status, total_amount, transfer_note, buyer_name, buyer_phone, buyer_email, received_amount, cancel_reason, refunded_amount, refunded_by, processed_by, created_at, payment_reported_at, underpaid_at, processed_at, refunded_at) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18) returning *',
+      [o.id, o.h, o.st, o.total, o.ref || '', o.name || '', o.phone, o.email || '', so(o.got), o.why || '', so(o.refd), o.refBy || '', o.by || '', luc(o.at), luc(o.said), luc(o.lackAt), luc(o.doneAt), luc(o.refAt)])).rows[0]);
+      await ghiMon(c, d.id, cacMon({ what: o.what || '', items: o.items ? JSON.stringify(o.items) : '' }, d.total_amount)); if (d.refunded_amount) await ghiTien(c, d, d.refunded_amount); await ghiTien(c, d);
+    }
     for (const { _r, owner, ...o } of doc(f, 'Dang ky thi')) await c.query('insert into exam_registrations (code, learner_key, exam, status, id_number_encrypted, data, created_at, updated_at) values ($1,$2,$3,$4,$5,$6,$7,$8)', [o.id, owner, o.exam, o.status, maHoa(String(o.info.idNo || ''), 'thi:' + o.id), sach({ ...o, info: { ...o.info, idNo: '' } }), luc(o.at), luc(o.upd) || luc(o.at)]);
     const bai = new Set<string>();
     for (const o of doc(f, 'Bai nop')) { bai.add(o.id); await c.query('insert into homework (code, entry_type, learner_key, graded_at, data, last_submitted_at) values ($1,$2,$3,$4,$5,$6)', [o.id, o.k, o.owner, luc(o.gat), sach(o), luc(o.at)]); }

@@ -379,7 +379,8 @@
           /* Chuyển khoản thật: gửi đơn về máy chủ trước, lỗi mạng thì ở lại bước chọn */
           const tk = Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => ('0' + x.toString(16)).slice(-2)).join(''), B = S.buyer;
           busy = true; A.rerenderView();
-          ordSend('new', { id: S.oid, tok: tk, total: O.total, ref: REF(S.oid), name: B.name.trim(), phone: B.phone.replace(/\s/g, ''), email: B.email.trim(), what: O.lines.map((x) => x.name).join(' + ').slice(0, 380) }).then((r) => {
+          ordSend('new', { id: S.oid, tok: tk, total: O.total, ref: REF(S.oid), name: B.name.trim(), phone: B.phone.replace(/\s/g, ''), email: B.email.trim(), what: O.lines.map((x) => x.name).join(' + ').slice(0, 380),
+            items: JSON.stringify(O.lines.map((x) => ({ k: x.k, id: x.id, cid: x.cid || '', name: x.name, exam: x.bundle || (A.findCourse(x.cid) || {}).exam || '', months: x.months || 0, n: x.n || 1, price: x.price }))) /* từng món, máy chủ PostgreSQL ghi bảng order_items; Google Sheet bỏ qua */ }).then((r) => {
             busy = false;
             if (!r.ok) { S.step = 0; delete S.lockAt; keep(); A.toast(r.error === 'many' ? 'Bạn đang có nhiều đơn chờ xác nhận. Bạn liên hệ trung tâm để được hỗ trợ nhé.' : 'Chưa gửi được đơn. Bạn kiểm tra mạng rồi thử lại nhé.', { type: 'warn' }); A.rerenderView(); return; }
             /* Đổi đơn: đơn trước không còn chờ tiền (nhân viên thấy Đã hủy, mở lại được nếu học viên lỡ chuyển vào đơn đó) */

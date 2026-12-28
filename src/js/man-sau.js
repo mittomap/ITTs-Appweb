@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 44eee2124fae6a47 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 30232cf7d6404614 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -9713,12 +9713,10 @@
   }
   function SapMo({ khoa, no, chuDe }) {
     const thu = import_app47.A.courseAccess(khoa) !== "on" ? import_app47.A.sessionsOf(khoa).find((x) => import_app47.A.sessionOpen(khoa, x.id)) : void 0;
-    const goc = import_app47.A.gocChang(import_app47.A.findCourse(khoa));
-    const khac = import_app47.A.tocDoCua(goc, khoa).find((x) => x.c && x.c.id !== khoa && import_app47.A.courseAccess(x.c.id) === "on" && import_app47.A.sessionsOf(x.c.id).length > 0 && !import_app47.A.upcomingOf(x.c.id).length);
-    const tx2 = khac && { tocdo: khac.ten, n: import_app47.A.sessionsOf(khac.c.id).length };
-    return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(The4, { ten: import_app47.A.uiTx("sesSoonT", { n: no }), phu: khac ? chuDe + (/[.?!…]$/.test(chuDe) ? " " : ". ") + import_app47.A.uiTx("sesSoonAlt", tx2) : chuDe, wrap: true, children: [
+    const khac = import_app47.A.tocDoThay(import_app47.A.findCourse(khoa));
+    return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(The4, { ten: import_app47.A.uiTx("sesSoonT", { n: no }), phu: khac ? chuDe + (/[.?!…]$/.test(chuDe) ? " " : ". ") + import_app47.A.uiTx("sesSoonAlt", khac) : chuDe, wrap: true, children: [
       thu ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("a", { className: "btn b-r", href: `#/khoa-hoc/${khoa}/buoi-${thu.no}`, children: import_app47.A.uiTx("sesSoonTry", { n: thu.no }) }) : null,
-      khac ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("a", { className: "btn b-r", href: "#/khoa-hoc/" + khac.c.id, children: import_app47.A.uiTx("sesSoonAltGo", tx2) }) : null,
+      khac ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("a", { className: "btn b-r", href: "#/khoa-hoc/" + khac.id, children: import_app47.A.uiTx("sesSoonAltGo", khac) }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("a", { className: "btn " + (thu || khac ? "b-o" : "b-r"), href: "#/khoa-hoc/" + khoa, children: import_app47.A.uiTx("sesSoonGo") })
     ] });
   }
