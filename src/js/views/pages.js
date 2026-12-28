@@ -235,7 +235,9 @@
   A.goalLegs = (ex) => {
     const did = (c) => A.sessionsOf(c.id).some((s) => A.didSes(s.id));
     const own = A.COURSES.filter((c) => c.owned && c.exam === ex), on = own.filter((c) => A.courseAccess(c.id) === 'on'), P = A.pathOf ? A.pathOf(ex) : [], rk = (c) => { const i = P.indexOf(c.id); return i >= 0 ? i : c.altOf && P.includes(c.altOf) ? P.indexOf(c.altOf) + 0.5 : 99; };
-    const L = (on.length ? on : own).sort((a, b) => rk(a) - rk(b)).filter((c, i, all) => (c.id === (A.startOf ? A.startOf(ex) : '') ? true : !(c.altOf && all.some((x) => x.id === c.altOf)) && !all.some((x) => x.altOf === c.id && A.startOf && A.startOf(ex) === x.id))); /* đang học nhịp nhanh thì bỏ chặng gốc cùng đoạn, còn lại bỏ nhịp nhanh */
+    /* Mỗi chặng tính đúng một chương trình: tốc độ học viên đang theo, rồi cùng tốc độ với chặng đang theo, rồi chặng gốc; chặng chưa có bài nào thì lấy tốc độ đã có bài (28/12/2026) */
+    const s1 = A.startOf ? A.startOf(ex) : '', sp1 = s1 ? A.speedOf(A.findCourse(s1)) : 'mid', goc = (c) => (P.includes(c.altOf) ? c.altOf : c.id), O = (on.length ? on : own).sort((a, b) => rk(a) - rk(b));
+    const L = [...new Set(O.map(goc))].map((g) => { const N = O.filter((c) => goc(c) === g), co = N.filter((c) => A.courseHasLessons(c)), T = co.length ? co : N; return T.find((c) => c.id === s1) || T.find((c) => sp1 !== 'mid' && A.speedOf(c) === sp1) || T.find((c) => c.id === g) || T[0]; });
     { const s0 = (A.startOf ? A.startOf(ex) : '') || (L.length > 1 && !did(L[0]) ? (L.find(did) || {}).id : '') /* chưa chọn chặng bắt đầu, đã làm bài ở chặng trên mà chưa động tới chặng dưới: tính từ chặng đang học */, i0 = L.findIndex((c) => c.id === s0); if (i0 > 0) L.splice(0, i0); } /* chặng thấp hơn chỗ bắt đầu: vẫn mở được, không tính vào lộ trình */
     const g = String((A.targetField ? A.targetField(ex).val : '') || ''), k = L.findIndex((c) => String(c.target) === g), cut = k < 0 ? L : L.slice(0, k + 1);
     const met = k >= 0 && k < L.length - 1 && cut.every((c) => A.courseHasLessons(c) && A.courseDoneN(c) >= A.courseTotalN(c));

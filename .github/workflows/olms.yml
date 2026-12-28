@@ -58,6 +58,8 @@ jobs:
         run: |
           npm install --no-save playwright@1
           npx playwright install --with-deps chromium
+          # nén ảnh, file nghe tải từ OLMS (scripts/olms/tep.js)
+          command -v ffmpeg >/dev/null || sudo apt-get install -y ffmpeg
 
       - name: Cập nhật
         timeout-minutes: 90

@@ -53,7 +53,8 @@
     [/^#\/module\/tu-vung$/, () => A.views.vocab()],
     [/^#\/module\/tu-vung\/so-tay$/, () => A.views.vocabMine()],
     [/^#\/module\/tu-vung\/([^/]+)$/, (m) => A.views.vocab(D(m[1]))],
-    [/^#\/module\/(luyen-go|nghe-chep)(?:\/([^/]+))?$/, (m) => A.views.write(ID.write(m[1]), m[2] && D(m[2]))],
+    [/^#\/module\/luyen-go(?:\/([^/]+))?$/, (m) => A.views.write(m[1] && D(m[1]))],
+    [/^#\/module\/nghe-chep(?:\/([^/]+))?$/, (m) => A.views.chep(m[1] && D(m[1]))],
     [/^#\/module\/nhin-tranh(?:\/([^/]+))?$/, (m) => A.views.pic(m[1] && D(m[1]))],
     [/^#\/module\/shadowing(?:\/([^/]+))?$/, (m) => A.views.shadow(m[1] && D(m[1]))],
     [/^#\/module\/cau-mau(?:\/([^/]+))?$/, (m) => A.views.phrases(m[1] && D(m[1]))],
@@ -85,7 +86,7 @@
   /* Mục trên menu: khung React (next/man/nen/Khung.tsx) và khung chờ bên dưới cùng đọc ở đây.
      trai: menu trái máy tính; duoi: thanh dưới điện thoại (bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm, views/hub.js); them: trang đang mở nằm trong nút Thêm */
   const TOUR = { '#/so-tay': 'guidebook', '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-  A.LOGO = 'assets/logo.png?v=1798443425';
+  A.LOGO = 'assets/logo.png?v=1798444828';
   const khoMo = () => { try { return localStorage.getItem('itts-nav-kho') !== '0'; } catch (e) { return true; } };
   document.addEventListener('click', (e) => { const n = e.target.closest && e.target.closest('[data-navkho]'); if (!n) return; try { localStorage.setItem('itts-nav-kho', khoMo() ? '0' : '1'); } catch (er) { /* máy chặn lưu: giữ nguyên */ } A.veKhung(); });
   A.menuCua = (hash) => {
@@ -166,6 +167,7 @@
     if (A.tts) A.tts.stop(); /* rời màn hình nào thì tắt tiếng đang đọc */
     let v = null, ri = -1;
     const wall = G0 && GUEST_WALL.find((x) => x[0].test(hash)); /* khách mở trang cần tài khoản: chỉ có thẻ mời đăng nhập, khỏi tải gói của trang đó */
+    const tam = A.modTamO && A.modTamO(hash); if (tam && !(A.adminMode && A.adminMode())) { A.loc.replace('#/module'); A.modTamNote(tam); return; } /* module đang tạm khóa: link cũ, dấu trang vẫn tới được trang Module */
     const w8 = cho(hash, wall ? ['react'] : null); if (w8) v = w8;
     /* Khách mở trang đầu: màn có sẵn trong index.html đang hiện thì giữ nguyên, gói React tới mới vẽ đè (không nháy màn chờ). Tải lỗi thì hiện nút Thử lại như trang khác */
     if (w8 && window.__bamNghe && !cur && w8.dang && /^#\/?(\?|$)/.test(hash)) { app.dataset.cho = '1'; return; }

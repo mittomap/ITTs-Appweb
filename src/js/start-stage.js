@@ -20,20 +20,23 @@
   /* Chặng nhịp nhanh (altOf) có bài thật: đứng thay chặng gốc trong lộ trình khi tư vấn đã chọn nhịp này, để số buổi sau khi mua đúng số buổi lúc tư vấn (vòng chấm 6: tư vấn 16 buổi, mua xong ra 24 buổi) */
   const fastOk = (ex, id) => { const c = A.findCourse(id); return !!(c && c.altOf && path(ex).includes(c.altOf) && A.courseHasLessons(c)); };
   A.startFast = (ex) => { const v = A.startFrom(ex, true); return v && fastOk(ex, v) ? v : ''; };
-  const valid = (ex, id) => path(ex).includes(id) || (fastOk(ex, id) && (!!(A.findCourse(id) || {}).owned || whole(ex) || A.courseAccess(id) === 'on'));
-  /* 28/12/2026: chặng A1→A2 của APTIS có chương trình mới ở tốc độ Bình thường (aa2-tc-N); 24 bài cũ (aa2-N) thành tốc độ Nhanh.
-     Ai đã có khóa từ trước ngày đổi và đang học dở 24 bài cũ thì theo tiếp chương trình đó, không bị đưa về Bài 1. Học viên tự chọn tốc độ rồi (cờ doiA2) thì thôi xét. */
-  const NGAY_DOI = Date.UTC(2026, 11, 28, 17);
-  const doiA2 = () => {
-    const p = pf(); if (p.doiA2 || !items().some((i) => i.left > 0 && +i.at < NGAY_DOI && (i.bundle === 'APTIS' || i.cid === 'aptis-a2'))) return;
-    const s = p.starts || {}, da = (re) => Object.keys(A.store.get().lessons || {}).some((id) => re.test(id) && A.didSes(id));
-    if ((s.APTIS && s.APTIS !== 'aptis-a2') || !da(/^aa2-\d/) || da(/^aa2-tc-/) || (!s.APTIS && da(/^ab[12]-/))) return;
-    p.doiA2 = 1; p.starts = Object.assign({}, s, { APTIS: 'aptis-a2ft' }); A.store.save();
+  /* Chặng gốc chưa có bài nào mà tốc độ Nhanh đã có bài: học bản Nhanh, không để học viên chọn vào chỗ trống. '' nếu không cần đổi */
+  const thayRong = A.startThay = (id) => { const c = A.findCourse(id); if (!c || c.altOf || A.courseHasLessons(c)) return ''; const f = A.COURSES.find((x) => x && x.altOf === id && !(A.curClass && A.curClass(x)) && A.curReady(x)); return f ? f.id : ''; };
+  const valid = (ex, id) => (path(ex).includes(id) && !thayRong(id)) || (fastOk(ex, id) && (!!(A.findCourse(id) || {}).owned || whole(ex) || A.courseAccess(id) === 'on'));
+  /* 28/12/2026: ba chặng APTIS có chương trình mới ở tốc độ Bình thường (mã bài có -tc-); 24 bài OLMS của từng chặng (aa2-N, ab1-N, ab2-N) thành tốc độ Nhanh.
+     Ai đã có khóa từ trước ngày đổi và đang học dở 24 bài đó thì theo tiếp chương trình đó, không bị đưa về Bài 1. Học viên tự chọn tốc độ rồi (cờ doiTocDo) thì thôi xét. */
+  const NGAY_DOI = Date.UTC(2026, 11, 28, 17), BAI_CU = { 'aptis-a2': 'aa2', 'aptis-b1': 'ab1', 'aptis-b2': 'ab2' };
+  const doiCu = () => {
+    const p = pf(); if (p.doiTocDo || !items().some((i) => i.left > 0 && +i.at < NGAY_DOI && (i.bundle === 'APTIS' || BAI_CU[i.cid]))) return;
+    const s = p.starts || {}, L = Object.keys(A.store.get().lessons || {}).filter((id) => A.didSes(id)), da = (re) => L.some((id) => re.test(id));
+    const id = s.APTIS || Object.keys(BAI_CU).reverse().find((k) => da(new RegExp('^' + BAI_CU[k] + '-\\d'))), m = BAI_CU[id];
+    if (!m || !da(new RegExp('^' + m + '-\\d')) || da(new RegExp('^' + m + '-tc-'))) return;
+    p.doiTocDo = 1; p.starts = Object.assign({}, s, { APTIS: id + 'ft' }); A.store.save();
   };
-  A.startOf = (ex) => { if (ex === 'APTIS') doiA2(); const v = (pf().starts || {})[ex]; if (!v) return ''; if (valid(ex, v)) return v; const b = (A.findCourse(v) || {}).altOf; return b && path(ex).includes(b) ? b : ''; };
-  A.setStart = (ex, cid) => { if (!valid(ex, cid)) return; const p = pf(); if (ex === 'APTIS') p.doiA2 = 1; p.starts = Object.assign({}, p.starts, { [ex]: cid }); /* đổi chặng: thôi theo buổi gần nhất của chặng khác */ const st = A.store.get(), lc = st.lastLesson && A.courseOfSession ? A.courseOfSession(st.lastLesson) : ''; if (lc && lc !== cid && (A.findCourse(lc) || {}).exam === ex) st.lastLesson = null; A.store.save(); if (fastOk(ex, cid) && !(A.findCourse(cid) || {}).owned && A.applyOwned) A.applyOwned(); /* chặng nhịp nhanh của gói chung mở theo chặng vừa chọn */ };
+  A.startOf = (ex) => { if (ex === 'APTIS') doiCu(); const v = (pf().starts || {})[ex]; if (!v) return ''; if (valid(ex, v)) return v; const n = thayRong(v); if (n && valid(ex, n)) return n; const b = (A.findCourse(v) || {}).altOf; return b && path(ex).includes(b) ? b : ''; };
+  A.setStart = (ex, cid0) => { const cid = thayRong(cid0) || cid0; if (!valid(ex, cid)) return; const p = pf(); if (ex === 'APTIS') p.doiTocDo = 1; p.starts = Object.assign({}, p.starts, { [ex]: cid }); /* đổi chặng: thôi theo buổi gần nhất của chặng khác */ const st = A.store.get(), lc = st.lastLesson && A.courseOfSession ? A.courseOfSession(st.lastLesson) : ''; if (lc && lc !== cid && (A.findCourse(lc) || {}).exam === ex) st.lastLesson = null; A.store.save(); if (fastOk(ex, cid) && !(A.findCourse(cid) || {}).owned && A.applyOwned) A.applyOwned(); /* chặng nhịp nhanh của gói chung mở theo chặng vừa chọn */ };
   /* Chặng đầu theo câu trả lời đã lưu ở tư vấn lộ trình; '' nếu chưa trả lời trình độ hoặc đang tư vấn kỳ thi khác */
-  A.startFrom = (ex, any) => { try { /* any: kể cả chặng nhịp nhanh chưa có trong tài khoản (lúc đang mua) */ const G = A.goalState, S = G && G.saved(); if (!S || S.exam !== ex || !(S.now || S.tested) || !S.goal) return ''; const R = G.run(G.get()), P = path(ex), c = R && R.ok ? (R.courses || []).map((x) => (fastOk(ex, x.id) && (any || valid(ex, x.id)) ? x.id : (A.findCourse(x.id) || {}).altOf || x.id)).find((id) => P.includes(id) || fastOk(ex, id)) : ''; return c || ''; } catch (e) { return ''; } };
+  A.startFrom = (ex, any) => { try { /* any: kể cả chặng nhịp nhanh chưa có trong tài khoản (lúc đang mua) */ const G = A.goalState, S = G && G.saved(); if (!S || S.exam !== ex || !(S.now || S.tested) || !S.goal) return ''; const R = G.run(G.get()), P = path(ex), c = R && R.ok ? (R.courses || []).map((x) => (fastOk(ex, x.id) && (any || valid(ex, x.id)) ? x.id : (A.findCourse(x.id) || {}).altOf || x.id)).find((id) => P.includes(id) || fastOk(ex, id)) : ''; return thayRong(c) || c || ''; } catch (e) { return ''; } };
   /* Vừa mua, hoặc vừa trả lời trình độ sau khi đã có khóa: nhận chặng đầu nếu chưa có và chưa học buổi nào */
   A.startAdopt = (ex, cid) => { const c = cid || A.startFrom(ex); if (c && !A.startOf(ex) && !begun(ex)) A.setStart(ex, c); };
   A.startNeed = (ex) => !!(A.auth && !A.auth.guest && whole(ex) && !A.startOf(ex) && !begun(ex) && A.studyExams().includes(ex)); /* kỳ thi kia trong gói chung chưa theo thì không hỏi */
@@ -57,7 +60,7 @@
     ${chonHtml(ex)}
     ${A.url.placement && A.goalState && A.goalState.testOn() ? `<a class="b-link" href="${A.url.placement(ex)}">${esc(U('stAskTest'))}</a>` : ''}</section>` : '');
   /* Đổi chặng, tốc độ sau khi đã chọn (thẻ Mục tiêu của tôi, Lộ trình): bài đã học vẫn giữ, lộ trình xếp lại từ chỗ mới */
-  A.startPick = (ex) => { dangChon[ex] = A.startOf(ex) || (A.examCur && (A.examCur(ex) || {}).id) || path(ex)[0]; A.dialog({ title: esc(U('stChangeT', { kythi: ex })), cls: 'dlg-hub dlg-ch', html: `<p class="muted">${esc(U('stChangeS'))}</p>${chonHtml(ex)}` }); };
+  A.startPick = (ex) => { dangChon[ex] = A.startOf(ex) || (A.examCur && (A.examCur(ex) || {}).id) || thayRong(path(ex)[0]) || path(ex)[0]; A.dialog({ title: esc(U('stChangeT', { kythi: ex })), cls: 'dlg-hub dlg-ch', html: `<p class="muted">${esc(U('stChangeS'))}</p>${chonHtml(ex)}` }); };
   /* Trả lời lại trình độ ở tư vấn sau khi đã có khóa: hỏi có xếp lại lộ trình theo chặng mới không */
   A.startOffer = (ex) => { const c = A.startFrom(ex); if (!c || !whole(ex) || !A.startOf(ex) || A.startOf(ex) === c) return; A.dialog({ title: esc(U('stOfferT', { chang: stage(c) })), html: `<p class="muted">${esc(U('stChangeS'))}</p>`, ok: U('stOfferOk'), cancel: U('stOfferNo'), cls: 'dlg-sm' }).then((ok) => { if (ok) { A.setStart(ex, c); A.toast(U('stAskDone', { chang: stage(c) }), 'ok'); if (A.rerenderView) A.rerenderView(); } }); };
   /* Chọn chặng, tốc độ để học: MỘT cửa cho trang khóa (nút Học chặng này, Học theo tốc độ này), hộp Đổi chặng, câu hỏi lúc đầu. Chặng cao hơn mục tiêu đang đặt thì nâng mục tiêu theo (A.startLift: mức mới, '' nếu không phải đổi) */
@@ -67,7 +70,7 @@
     A.toast(U('stAskDone', { chang: A.changTen(c) }) + (len ? ' ' + U('stLifted', { daura: len }) : ''), 'ok'); };
   A.startAskAll = () => (A.examList ? A.examList() : []).map(A.startAsk).join('');
   document.addEventListener('click', (e) => { const q = e.target.closest && e.target.closest('[data-stpick]'); if (q) { e.preventDefault(); A.startPick(q.dataset.stpick); return; } const k = e.target.closest && e.target.closest('[data-stex]'); if (k) { e.preventDefault(); A.setFocus(k.dataset.stex); if (A.rerenderView) A.rerenderView(); return; } const b = e.target.closest && e.target.closest('[data-ststage],[data-stspeed],[data-stgo]'); if (!b) return; e.preventDefault(); const box = b.closest('[data-chbox]');
-    if (!b.dataset.stgo) { const chang = b.dataset.ststage, [ex, id] = (chang || b.dataset.stspeed).split('|'), cu = dangChon[ex]; if (!chang || !cu || A.gocChang(A.findCourse(cu)).id !== id) { const dang = A.startOf(ex), nhanh = chang && (dang && A.gocChang(A.findCourse(dang)).id === id ? dang : A.startFast(ex)); dangChon[ex] = nhanh === id ? id : nhanh && A.findCourse(nhanh).altOf === id && valid(ex, nhanh) ? nhanh : id; } /* tốc độ đang theo, rồi tốc độ đã chọn ở tư vấn, thì chọn sẵn */
+    if (!b.dataset.stgo) { const chang = b.dataset.ststage, [ex, id] = (chang || b.dataset.stspeed).split('|'), cu = dangChon[ex]; if (!chang || !cu || A.gocChang(A.findCourse(cu)).id !== id) { const dang = A.startOf(ex), nhanh = chang && (dang && A.gocChang(A.findCourse(dang)).id === id ? dang : A.startFast(ex)); dangChon[ex] = nhanh === id ? id : nhanh && A.findCourse(nhanh).altOf === id && valid(ex, nhanh) ? nhanh : chang ? thayRong(id) || id : id; } /* tốc độ đang theo, rồi tốc độ đã chọn ở tư vấn, thì chọn sẵn */
       if (box.closest('#view[data-re]')) A.rerenderView(); /* màn React tự sửa đúng chỗ đổi */ else box.outerHTML = chonHtml(ex);
       const m = document.querySelector(`[data-chbox="${ex}"] [${chang ? 'data-ststage' : 'data-stspeed'}="${ex}|${id}"]`); if (m) m.focus({ preventScroll: true }); return; }
     const ex = b.dataset.stgo, id = dangChon[ex], dx = b.closest('.dlg-back'); if (!id) return; if (dx) { const x = dx.querySelector('.dlg-x'); if (x) x.click(); } A.startGo(ex, id); delete dangChon[ex]; if (A.rerenderView) A.rerenderView(); });

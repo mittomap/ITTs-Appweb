@@ -37,6 +37,7 @@ module.exports = {
   'luyen-nhanh': [...dm({ route: '#/luyen-tap/luyen-nhanh' })],
   'de-luyen': [...dm({ route: '#/luyen-tap/doc/de-4' }), ...dm({ route: '#/luyen-tap/doc/de-4', click: 'button:has-text("Bắt đầu")' })],
   'tu-vung': [...dm({ route: '#/module/tu-vung' }), ...dm({ route: '#/module/tu-vung/so-tay' })],
+  'nghe-chep': [...dm({ route: '#/module/nghe-chep' }), ...dm({ route: '#/module/nghe-chep/a-cake-for-grandma-f623', click: '[data-hint]' })],
   'nhin-tranh': [{ route: '#/module/nhin-tranh', vp: 'd' }, { route: '#/module/shadowing', vp: 'd' }, { route: '#/module/cau-mau', vp: 'd' }],
   'nha-tien-tri': dm({ route: '#/', thi: 300, click: 'text=Dựa vào gì?', scroll: 'odds' }),
   'dang-ky-thi': [...dm({ route: '#/dang-ky-thi', ls: DKT1 }), ...dm({ route: '#/dang-ky-thi/moi', ls: DKT1 })],

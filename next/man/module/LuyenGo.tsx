@@ -4,16 +4,14 @@ import { Be, DauTrang, Icon, KhungModule, LoiBe, NhanKhoa, TocDoDoc } from '../n
 import { Html } from '../nen/html';
 import { dangKy, di, tinhNgayHoc, useChan, useDuLieu, useGiuCho } from '../nen/man';
 
-/* Luyện gõ nhanh (copy) và Nghe chép chính tả (dict): cùng kho bài A.copyTexts(), cùng cách tính.
-   Lưu: store.copyBest['cách:bài'] kết quả tốt nhất, store.copyHist['cách:bài'] 30 lượt gần nhất */
-type Cach = 'copy' | 'dict';
+/* Luyện gõ nhanh: nhìn mẫu, chép lại (kho A.copyTexts()). Nghe chép chính tả là màn riêng: NgheChep.tsx.
+   Lưu: store.copyBest['copy:bài'] kết quả tốt nhất, store.copyHist['copy:bài'] 30 lượt gần nhất */
 const MUC = [
     ['short', 'Câu ngắn'],
     ['para', 'Đoạn văn'],
     ['essay', 'Bài viết'],
   ] as const,
   NHO_MUC = 'itts-write-lv';
-const maMod = (c: Cach) => (c === 'dict' ? 'dict' : 'type');
 const chuan = (c: string) => c.replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/\r/g, '');
 const tot = () => {
   const s = A.store.get();
@@ -25,9 +23,9 @@ const lichSu = () => {
 };
 const tocDo = (text: string, giay: number) => Math.round((A.words(text) / Math.max(giay, 1)) * 60);
 const cungMuc = (lv: string) => A.copyTexts().filter((x) => x.lv === lv);
-const biKhoa = (c: Cach, x: BaiChep) =>
+const biKhoa = (x: BaiChep) =>
   A.modLocked(
-    maMod(c),
+    'type',
     cungMuc(x.lv).findIndex((y) => y.id === x.id),
   );
 const demDung = (T: string, U: string) => {
@@ -37,12 +35,11 @@ const demDung = (T: string, U: string) => {
 };
 
 /* ---------- Danh sách bài ---------- */
-function DanhSach({ cach }: { cach: Cach }) {
+function DanhSach() {
   useDuLieu();
   const [muc, setMuc] = useState<string>(() => sessionStorage.getItem(NHO_MUC) || 'short'),
     giu = useGiuCho(),
-    id = maMod(cach),
-    nghe = cach === 'dict',
+    id = 'type',
     bai = A.copyTexts();
   const L = bai.filter((x) => x.lv === muc),
     khoa = L.filter((_, i) => A.modLocked(id, i)),
@@ -50,18 +47,18 @@ function DanhSach({ cach }: { cach: Cach }) {
   return (
     <>
       <DauTrang
-        tren={'Module · ' + (nghe ? 'Nghe chép chính tả' : 'Luyện gõ nhanh')}
-        ten={nghe ? 'Nghe và gõ lại thật chuẩn' : 'Chép lại câu mẫu thật nhanh, thật chuẩn'}
+        tren="Module · Luyện gõ nhanh"
+        ten="Chép lại câu mẫu thật nhanh, thật chuẩn"
         phu={
           <>
-            {(nghe ? 'Bấm loa, nghe rồi gõ lại. ' : '') + 'Chữ bạn gõ đúng có màu '}
+            {'Chữ bạn gõ đúng có màu '}
             <b style={{ color: 'var(--grnI)' }}>xanh</b>
             {', chữ sai có màu '}
             <b className="tx-amb">vàng</b>. Đồng hồ chạy khi bạn bắt đầu gõ.
           </>
         }
       />
-      <TongKet cach={cach} bai={bai} />
+      <TongKet bai={bai} />
       <div className="filters">
         {MUC.map(([m, t]) => (
           <button
@@ -87,7 +84,7 @@ function DanhSach({ cach }: { cach: Cach }) {
       />
       <div className="grid g-other">
         {mo.map((x) => (
-          <TheBai key={x.id} x={x} cach={cach} />
+          <TheBai key={x.id} x={x} />
         ))}
       </div>
       {khoa.length ? (
@@ -103,7 +100,7 @@ function DanhSach({ cach }: { cach: Cach }) {
                   <NhanKhoa />
                 </span>
                 <small className="muted">{x.sub}</small>
-                {nghe ? null : <p>{x.text.slice(0, 60) + '…'}</p>}
+                <p>{x.text.slice(0, 60) + '…'}</p>
               </button>
             ))}
           </div>
@@ -112,12 +109,12 @@ function DanhSach({ cach }: { cach: Cach }) {
     </>
   );
 }
-function TheBai({ x, cach }: { x: BaiChep; cach: Cach }) {
-  const k = cach + ':' + x.id,
+function TheBai({ x }: { x: BaiChep }) {
+  const k = 'copy:' + x.id,
     b = tot()[k],
     n = (lichSu()[k] || []).length;
   return (
-    <button className="card cp-item" data-pick={x.id} onClick={() => di(A.url.write(cach, x.id))}>
+    <button className="card cp-item" data-pick={x.id} onClick={() => di(A.url.write('copy', x.id))}>
       <span className="row">
         <b>{x.title}</b>
         {b ? (
@@ -130,14 +127,7 @@ function TheBai({ x, cach }: { x: BaiChep; cach: Cach }) {
         )}
       </span>
       <small className="muted">{x.sub}</small>
-      {cach === 'dict' ? (
-        <p className="cp-ear">
-          <Icon ve="volume" s={18} />
-          {' ' + A.uiTx('cpEar')}
-        </p>
-      ) : (
-        <p>{x.text.slice(0, 110) + (x.text.length > 110 ? '…' : '')}</p>
-      )}
+      <p>{x.text.slice(0, 110) + (x.text.length > 110 ? '…' : '')}</p>
     </button>
   );
 }
@@ -148,15 +138,15 @@ const O = ({ ten, so, duoi }: { ten: string; so: ReactNode; duoi: ReactNode }) =
     <span>{duoi}</span>
   </div>
 );
-function TongKet({ cach, bai }: { cach: Cach; bai: BaiChep[] }) {
-  const L = Object.entries(lichSu()).filter(([k]) => k.startsWith(cach + ':'));
+function TongKet({ bai }: { bai: BaiChep[] }) {
+  const L = Object.entries(lichSu()).filter(([k]) => k.startsWith('copy:'));
   if (!L.length) return null;
   let cao = 0,
     ten = '',
     luot = 0,
     tong = 0;
   L.forEach(([k, H]) => {
-    const x = bai.find((y) => cach + ':' + y.id === k);
+    const x = bai.find((y) => 'copy:' + y.id === k);
     if (x)
       H.forEach((h) => {
         luot++;
@@ -172,14 +162,14 @@ function TongKet({ cach, bai }: { cach: Cach; bai: BaiChep[] }) {
     <section className="cp-stats">
       <O ten="Tốc độ cao nhất" so={`${cao} từ/phút`} duoi={ten} />
       <O ten="Bài đã chép" so={L.length} duoi={`${luot} lượt`} />
-      <O ten="Chính xác trung bình" so={`${Math.round(tong / Math.max(luot, 1))}%`} duoi={cach === 'dict' ? 'Nghe chép' : 'Chép theo mẫu'} />
+      <O ten="Chính xác trung bình" so={`${Math.round(tong / Math.max(luot, 1))}%`} duoi="Chép theo mẫu" />
     </section>
   );
 }
 
 /* ---------- Chép một bài ---------- */
-/* Đoạn mẫu tô màu từng chữ. mo: số chữ đầu được mở ở bài nghe chép (nhờ gợi ý) */
-const DoanMau = memo(function DoanMau({ T, U, nghe, mo }: { T: string; U: string; nghe: boolean; mo: number }) {
+/* Đoạn mẫu tô màu từng chữ */
+const DoanMau = memo(function DoanMau({ T, U }: { T: string; U: string }) {
   return (
     <div className="cp-model" id="cp-model" aria-label="Đoạn mẫu">
       {T.split('').map((c, i) => {
@@ -190,10 +180,9 @@ const DoanMau = memo(function DoanMau({ T, U, nghe, mo }: { T: string; U: string
               {ch}
             </span>
           );
-        const an = nghe && i >= mo && /[A-Za-z0-9]/.test(c);
         return (
-          <span key={i} className={(i === U.length ? 'c-cur' : '') + (an ? ' c-hid' : i < mo && nghe ? ' c-hint' : '')}>
-            {an ? '•' : ch}
+          <span key={i} className={i === U.length ? 'c-cur' : ''}>
+            {ch}
           </span>
         );
       })}
@@ -202,12 +191,10 @@ const DoanMau = memo(function DoanMau({ T, U, nghe, mo }: { T: string; U: string
 });
 type GoiY = { lech: number; chu: string } | 'dapan' | null;
 
-function ChepBai({ x, cach }: { x: BaiChep; cach: Cach }) {
-  const nghe = cach === 'dict',
-    T = chuan(x.text),
+function ChepBai({ x }: { x: BaiChep }) {
+  const T = chuan(x.text),
     [go, setGo] = useState(''),
     [giay, setGiay] = useState(0),
-    [mo, setMo] = useState(0),
     [soGoiY, setSoGoiY] = useState(0),
     [goiY, setGoiY] = useState<GoiY>(null),
     [xong, setXong] = useState<{ acc: number; giay: number } | null>(null),
@@ -222,7 +209,7 @@ function ChepBai({ x, cach }: { x: BaiChep; cach: Cach }) {
     clearInterval(dem.current);
     dem.current = 0;
   };
-  /* Bắt đầu tính giờ khi bấm Nghe hoặc khi gõ chữ đầu tiên */
+  /* Bắt đầu tính giờ khi gõ chữ đầu tiên */
   const batGio = () => {
     if (t0.current || xong) return;
     t0.current = Date.now();
@@ -247,7 +234,7 @@ function ChepBai({ x, cach }: { x: BaiChep; cach: Cach }) {
     dungGio();
     const s = Math.max(1, Math.round((Date.now() - t0.current) / 1000)),
       acc = Math.round((demDung(T, V) / T.length) * 100),
-      k = cach + ':' + x.id,
+      k = 'copy:' + x.id,
       B = tot(),
       cu = B[k],
       H = lichSu();
@@ -267,7 +254,6 @@ function ChepBai({ x, cach }: { x: BaiChep; cach: Cach }) {
     const tu = T.slice(k, e).trim(),
       lech = k < U.length;
     setSoGoiY(soGoiY + 1);
-    setMo(Math.max(mo, e));
     setGoiY({ lech: lech ? k + 1 : 0, chu: tu || (lech ? T.slice(k, k + 12) : '') });
     o.current?.focus();
   };
@@ -277,7 +263,6 @@ function ChepBai({ x, cach }: { x: BaiChep; cach: Cach }) {
       return;
     }
     setSoGoiY(soGoiY + 1);
-    setMo(T.length);
     setGoiY('dapan');
   };
   const lamLai = () => {
@@ -287,20 +272,19 @@ function ChepBai({ x, cach }: { x: BaiChep; cach: Cach }) {
     setChay(false);
     setGo('');
     setGiay(0);
-    setMo(0);
     setSoGoiY(0);
     setGoiY(null);
     setXong(null);
   };
   const ve = () => {
     sessionStorage.setItem(NHO_MUC, x.lv);
-    di(A.url.write(cach));
+    di(A.url.write('copy'));
   };
   const baiSau = () => {
     const L = cungMuc(x.lv),
       y = L[(L.findIndex((z) => z.id === x.id) + 1) % L.length];
-    if (biKhoa(cach, y)) A.showModule(maMod(cach));
-    else di(A.url.write(cach, y.id));
+    if (biKhoa(y)) A.showModule('type');
+    else di(A.url.write('copy', y.id));
   };
 
   return (
@@ -319,26 +303,10 @@ function ChepBai({ x, cach }: { x: BaiChep; cach: Cach }) {
       <Html h={A.buddyChips()} />
       <div className="row" style={{ alignItems: 'flex-end' }}>
         <div>
-          <div className="eyebrow">{`${x.sub} · ${nghe ? 'Nghe chép chính tả' : 'Chép theo mẫu'}`}</div>
+          <div className="eyebrow">{`${x.sub} · Chép theo mẫu`}</div>
           <h2 style={{ fontSize: 20 }}>{x.title}</h2>
         </div>
         <div className="row" style={{ gap: 8 }}>
-          {nghe ? (
-            <>
-              <button
-                className="btn b-o btn-sm"
-                data-listen=""
-                onClick={() => {
-                  batGio();
-                  A.tts.play(T.replace(/\n+/g, ' '), null);
-                }}
-              >
-                <Icon ve="ear" s={16} />
-                {' Nghe' + (A.tts.ok ? '' : ' (trình duyệt chưa hỗ trợ)')}
-              </button>
-              <TocDoDoc cls="sm" />
-            </>
-          ) : null}
           <button className="btn b-o btn-sm" data-hint="" onClick={moGoiY}>
             <Icon ve="bulb" s={16} />
             {' Gợi ý'}
@@ -363,7 +331,7 @@ function ChepBai({ x, cach }: { x: BaiChep; cach: Cach }) {
           </>
         ) : null}
       </div>
-      <DoanMau T={T} U={U} nghe={nghe} mo={mo} />
+      <DoanMau T={T} U={U} />
       <div className="cp-bar">
         <div className="bar">
           <i id="cp-prog" style={{ width: Math.round((n / T.length) * 100) + '%' }} />
@@ -389,7 +357,7 @@ function ChepBai({ x, cach }: { x: BaiChep; cach: Cach }) {
         }}
       />
       <div id="cp-out">
-        {xong ? <KetQua x={x} cach={cach} acc={xong.acc} giay={xong.giay} goiY={soGoiY} lamLai={lamLai} baiSau={baiSau} /> : null}
+        {xong ? <KetQua x={x} acc={xong.acc} giay={xong.giay} goiY={soGoiY} lamLai={lamLai} baiSau={baiSau} /> : null}
       </div>
     </section>
   );
@@ -397,7 +365,6 @@ function ChepBai({ x, cach }: { x: BaiChep; cach: Cach }) {
 
 function KetQua({
   x,
-  cach,
   acc,
   giay,
   goiY,
@@ -405,7 +372,6 @@ function KetQua({
   baiSau,
 }: {
   x: BaiChep;
-  cach: Cach;
   acc: number;
   giay: number;
   goiY: number;
@@ -423,7 +389,7 @@ function KetQua({
         : kha
           ? 'Khá lắm rồi! Soát lại mấy chỗ tô vàng là chuẩn.'
           : 'Không sao đâu, chậm mà chắc. Thử lại lần nữa nhé, mình tin bạn làm được!';
-  const L = lichSu()[cach + ':' + x.id] || [],
+  const L = lichSu()['copy:' + x.id] || [],
     g = L.map((h) => h.secs),
     nhanh = Math.min(...g),
     cham = Math.max(...g);
@@ -513,17 +479,16 @@ function SoVoiTruoc({ L }: { L: LuotChep[] }) {
   );
 }
 
-dangKy('write', (c, id) => {
-  const cach: Cach = c === 'dict' ? 'dict' : 'copy';
+dangKy('write', (id) => {
   let x = id ? A.copyTexts().find((y) => y.id === id) : undefined;
-  if (x && biKhoa(cach, x)) {
-    A.lockedLink(maMod(cach));
+  if (x && biKhoa(x)) {
+    A.lockedLink('type');
     x = undefined;
   }
   return {
-    title: cach === 'dict' ? 'Nghe chép chính tả' : 'Luyện gõ nhanh',
+    title: 'Luyện gõ nhanh',
     crumb: ['#/module', 'Module khác'],
     edit: () => '#/bai-chep',
-    than: x ? <ChepBai x={x} cach={cach} /> : <DanhSach cach={cach} />,
+    than: x ? <ChepBai x={x} /> : <DanhSach />,
   };
 });

@@ -8,7 +8,7 @@ if (!refs.length) { console.error('Thiếu mốc git. Ví dụ: node scripts/chu
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png' };
 const serve = (dir) => new Promise((ok) => { const s = http.createServer((q, r) => { const f = path.join(dir, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': TYPE[path.extname(f)] || 'application/octet-stream' }); r.end(e ? '' : b); }); }).listen(0, () => ok(s)); });
 /* Bài học, đề, từ vựng không phải chữ giao diện: không so */
-const SKIP = ['VSTEP_SESSIONS', 'COURSE_SESSIONS', 'PRACTICE', 'MOCKS', 'VTOPICS', 'VOCAB_TOPICS', 'WORD_PIC', 'TOPIC_ART', 'POS', 'PIC_SETS', 'SHADOW', 'PHRASES', 'COPY_EXTRA', 'SYLLABUS'];
+const SKIP = ['VSTEP_SESSIONS', 'COURSE_SESSIONS', 'PRACTICE', 'MOCKS', 'VTOPICS', 'CHEP', 'VOCAB_TOPICS', 'WORD_PIC', 'TOPIC_ART', 'POS', 'PIC_SETS', 'SHADOW', 'PHRASES', 'COPY_EXTRA', 'SYLLABUS'];
 const dump = async (br, dir) => {
   const s = await serve(dir), pg = await br.newPage();
   await pg.route('**/content-data.js*', (r) => r.fulfill({ contentType: 'text/javascript', body: '' }));

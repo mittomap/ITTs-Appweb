@@ -193,6 +193,7 @@ let thieuDau = 0; /* mọi buổi OLMS đều mang dấu, để lần đổi đ�
 const gen = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), MF = path.join(__dirname, 'moc.json'), moc = JSON.parse(fs.readFileSync(MF, 'utf8'));
 Object.values(gen.R).forEach((L) => L.forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => { if (g.kind === 'order') QT.migrate(g); }))));
 const repo = { R: { ...A.COURSE_SESSIONS, 'vstep-b1': A.VSTEP_SESSIONS }, P: A.PRACTICE.filter((t) => /-olms-/.test(t.id)) };
+require('./tep.js').goc(repo); /* ảnh, file nghe đã nén trong app: so bài bằng địa chỉ OLMS */
 const cu = JSON.parse(JSON.stringify(repo));
 Object.values(repo.R).forEach((L) => L.forEach((s) => { if (s.src === 'olms' && !s.r) { s.r = dau(s.parts); thieuDau = 1; } }));
 const R = merge({ gen, repo: JSON.parse(JSON.stringify(repo)), moc, fixed, nguon: A.NGUON, err: (g) => { try { return QT.owns(g.kind) || ['mc', 'match', 'order'].includes(g.kind) ? QT.err(g, {}) : []; } catch (e) { return ['sai cấu trúc']; } } });

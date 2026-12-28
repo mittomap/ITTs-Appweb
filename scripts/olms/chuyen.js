@@ -256,7 +256,7 @@ function part(d, used, w) {
 }
 const sha = (x) => crypto.createHash('sha1').update(JSON.stringify(x)).digest('hex').slice(0, 12), rawOf = (d) => sha([d.title, d.duration, d.tip, d.content]);
 /* Danh mục OLMS (online_lectures): khóa › mục "Buổi N: …" › danh sách bài. Tên khóa trên OLMS → mã khóa của app */
-const KHOA = { 'pre vstep': 'vstep-a2', 'b1 vstep': 'vstep-b1', 'b2 vstep': 'vstep-b2', 'b1 vstep cấp tốc': 'vstep-b1ct', 'b2 vstep cấp tốc': 'vstep-b2ct', 'pre aptis': 'aptis-a2ft', 'b1 aptis': 'aptis-b1', 'b1 aptis cấp tốc': 'aptis-b1ft', 'b2 aptis': 'aptis-b2' };
+const KHOA = { 'pre vstep': 'vstep-a2', 'b1 vstep': 'vstep-b1', 'b2 vstep': 'vstep-b2', 'b1 vstep cấp tốc': 'vstep-b1ct', 'b2 vstep cấp tốc': 'vstep-b2ct', 'pre aptis': 'aptis-a2ft', 'b1 aptis': 'aptis-b1ft', 'b1 aptis cấp tốc': 'aptis-b1ct', 'b2 aptis': 'aptis-b2ft' };
 const byId = {}; read('ol').forEach((d) => { byId[d.id] = d; });
 const chua = [], idOf = (x) => (x && typeof x === 'object' ? x.id || (x.value && (x.value.id || x.value)) || (x.lesson && (x.lesson.id || x.lesson)) : x);
 /* G[khóa] = [{ no, ds: [bài], on: [bài ôn tập theo sau buổi] }] */

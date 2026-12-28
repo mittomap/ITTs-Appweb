@@ -1419,22 +1419,22 @@
   "aptis-a2ft|who talks about the cheapest food|y yuna": "Yuna viết “the cheapest and the most delicious lunch”: quán phở gà, một tô chỉ 40.000 đồng. Fatima thì nói cà phê không rẻ.",
   "aptis-a2ft|who says the weekend is the worst time to go|l lars": "Lars dặn “don’t go at the weekend: that’s the worst time”, vì lúc đó hồ Tây đông nhất.",
   "aptis-a2ft|a difficult moment|m giữa": "A difficult moment là một lần gặp khó khăn, thuộc phần trải nghiệm nên thường nằm ở giữa bài.",
-  "aptis-b2|world|ɜː như shirt": "World có chữ wor nên đọc /ɜː/, môi thả lỏng như shirt.",
-  "aptis-b2|worse|ɜː như shirt": "Worse cũng có chữ wor nên đọc /ɜː/, không chu môi như ball.",
-  "aptis-b2|work out|ɜː như shirt": "Work có chữ wor nên đọc /ɜː/. Đọc thành /ɔː/ sẽ giống walk out.",
-  "aptis-b2|mình không có xe if i 1 a car i d drive you to the airport have|had": "Bạn không có xe, đây là chuyện trái hiện tại, nên động từ sau if lùi về quá khứ đơn: have thành had.",
-  "aptis-b2|lời khuyên 2 từ i 1 that flat if i were you not take|wouldn t take": "If I were you dùng để khuyên. Vế còn lại dùng would; khuyên đừng làm thì là wouldn’t + động từ nguyên mẫu: wouldn’t take.",
-  "aptis-b2|bố mẹ tốt lắm if my parents 1 so kind i d move out not be|weren t": "Thật ra bố mẹ rất tốt, nên điều giả định là “nếu bố mẹ không tốt như vậy”: not be thành weren’t.",
-  "aptis-b2|if i had a garden i 1 vegetables|d grow": "Sau if là had (loại 2) nên vế chính dùng would + grow. Khi nói nhanh, I would rút thành I’d.",
-  "aptis-b2|2 từ we 1 if the rent was cheaper|wouldn t move": "Sau if là was (loại 2) nên vế chính dùng wouldn’t + move. Âm t cuối wouldn’t đọc rất nhẹ.",
-  "aptis-b2|2 từ what would you do if you 1|lived alone": "Vế hỏi có would nên sau if là quá khứ đơn: lived. Âm d cuối lived nối liền sang alone.",
-  "aptis-b2|application|application": "Từ đuôi -tion nhấn vào âm ngay trước đuôi: appliCAtion.",
-  "aptis-b2|qualifications|qualifications": "Bỏ -s đi vẫn là đuôi -tion, nhấn vào âm ngay trước đuôi: qualifiCAtions.",
-  "aptis-b2|promotion|promotion": "Đuôi -tion nhấn vào âm ngay trước: proMOtion.",
-  "aptis-b2|information|information": "Inform nhấn FORM, nhưng thêm -ation thì trọng âm dời sang MA: inforMAtion.",
-  "aptis-b2|satisfaction|satisfaction": "Satisfy nhấn SA, còn danh từ đuôi -tion nhấn ngay trước đuôi: satisFACtion.",
-  "aptis-b2|compensation|compensation": "Compensate nhấn COM, sang danh từ thì trọng âm dời về ngay trước -tion: compenSAtion.",
-  "aptis-b2|explanation|explanation": "Explain nhấn PLAIN, sang danh từ thì trọng âm dời về ngay trước -tion: explaNAtion."
+  "aptis-b2ft|world|ɜː như shirt": "World có chữ wor nên đọc /ɜː/, môi thả lỏng như shirt.",
+  "aptis-b2ft|worse|ɜː như shirt": "Worse cũng có chữ wor nên đọc /ɜː/, không chu môi như ball.",
+  "aptis-b2ft|work out|ɜː như shirt": "Work có chữ wor nên đọc /ɜː/. Đọc thành /ɔː/ sẽ giống walk out.",
+  "aptis-b2ft|mình không có xe if i 1 a car i d drive you to the airport have|had": "Bạn không có xe, đây là chuyện trái hiện tại, nên động từ sau if lùi về quá khứ đơn: have thành had.",
+  "aptis-b2ft|lời khuyên 2 từ i 1 that flat if i were you not take|wouldn t take": "If I were you dùng để khuyên. Vế còn lại dùng would; khuyên đừng làm thì là wouldn’t + động từ nguyên mẫu: wouldn’t take.",
+  "aptis-b2ft|bố mẹ tốt lắm if my parents 1 so kind i d move out not be|weren t": "Thật ra bố mẹ rất tốt, nên điều giả định là “nếu bố mẹ không tốt như vậy”: not be thành weren’t.",
+  "aptis-b2ft|if i had a garden i 1 vegetables|d grow": "Sau if là had (loại 2) nên vế chính dùng would + grow. Khi nói nhanh, I would rút thành I’d.",
+  "aptis-b2ft|2 từ we 1 if the rent was cheaper|wouldn t move": "Sau if là was (loại 2) nên vế chính dùng wouldn’t + move. Âm t cuối wouldn’t đọc rất nhẹ.",
+  "aptis-b2ft|2 từ what would you do if you 1|lived alone": "Vế hỏi có would nên sau if là quá khứ đơn: lived. Âm d cuối lived nối liền sang alone.",
+  "aptis-b2ft|application|application": "Từ đuôi -tion nhấn vào âm ngay trước đuôi: appliCAtion.",
+  "aptis-b2ft|qualifications|qualifications": "Bỏ -s đi vẫn là đuôi -tion, nhấn vào âm ngay trước đuôi: qualifiCAtions.",
+  "aptis-b2ft|promotion|promotion": "Đuôi -tion nhấn vào âm ngay trước: proMOtion.",
+  "aptis-b2ft|information|information": "Inform nhấn FORM, nhưng thêm -ation thì trọng âm dời sang MA: inforMAtion.",
+  "aptis-b2ft|satisfaction|satisfaction": "Satisfy nhấn SA, còn danh từ đuôi -tion nhấn ngay trước đuôi: satisFACtion.",
+  "aptis-b2ft|compensation|compensation": "Compensate nhấn COM, sang danh từ thì trọng âm dời về ngay trước -tion: compenSAtion.",
+  "aptis-b2ft|explanation|explanation": "Explain nhấn PLAIN, sang danh từ thì trọng âm dời về ngay trước -tion: explaNAtion."
  },
  "mau": {
   "aptis-a2ft|q2 tell me about your favourite place to eat": {
@@ -1782,16 +1782,16 @@
   }
  },
  "meo": {
-  "aptis-b1/5/practice7": {
+  "aptis-b1ft/5/practice7": {
    "Mẹo nhớ: make là tạo ra thứ gì đó, do là làm một nhiệm vụ. Có ngoại lệ make the bed.": "make là tạo ra thứ gì đó, do là làm một nhiệm vụ. Có một cụm việc nhà không theo quy tắc này, để ý nhé."
   },
-  "aptis-b1/10/notice": {
+  "aptis-b1ft/10/notice": {
    "I help you nghe như đang tả lịch làm việc. Người bản ngữ nói I’ll help you.": "Đề nghị giúp ngay lúc đang nói thì không dùng hiện tại đơn. Đọc cột Vì sao trước khi làm."
   },
-  "aptis-b1/8/practice4": {
+  "aptis-b1ft/8/practice4": {
    "than gần như biến mất trong câu. Dồn sức nhấn vào tính từ, đừng nhấn than.": "Đọc to cả câu so sánh hai lần. Để ý chỗ nào bạn đọc rõ, chỗ nào bạn lướt."
   },
-  "aptis-b1/3/practice6": {
+  "aptis-b1ft/3/practice6": {
    "Nghe was và were như hai tiếng rất ngắn, lướt qua. Tập nhại theo cả câu, đừng dừng ở từng từ.": "Nhại theo cả câu, đừng dừng ở từng từ. So was, were ở giữa câu với was, were ở cuối câu."
   },
   "vstep-b2/18/practice": {

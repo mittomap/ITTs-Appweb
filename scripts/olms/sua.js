@@ -76,7 +76,7 @@ module.exports = (R, log) => {
   /* 0. VSTEP B1, B2: buổi đánh số bài 1, 2, 3... liền nhau thì bài N trên OLMS = Phần N trong app, nên đổi "bài 8" thành "Phần 8" (dấu \u2060 giữ số khỏi luật "phần trước" ở CUT, bỏ ở cuối).
      Số 1–4 chỉ đổi khi rõ là phần của buổi ("cụm từ ở bài 4", "học ở bài 3"). Không đụng "Phần 1–4" của đề thi, "bài đọc 3–4", "thân bài 2" */
   const walk = (o, f) => { if (Array.isArray(o)) o.forEach((x, i) => { if (typeof x === 'string') o[i] = f(x); else walk(x, f); }); else if (o && typeof o === 'object') Object.keys(o).forEach((k) => { if (k[0] === '_' || k === 'audio' || k === 'img' || k === 'key') return; if (typeof o[k] === 'string') o[k] = f(o[k]); else walk(o[k], f); }); };
-  Object.keys(R).filter((c) => /^(?:vstep-(?:a2|b[12])|aptis-b1)$/.test(c)).forEach((c) => R[c].forEach((s) => {
+  Object.keys(R).filter((c) => /^(?:vstep-(?:a2|b[12])|aptis-b1ft)$/.test(c)).forEach((c) => R[c].forEach((s) => {
     if (!s.parts.every((p, i) => p.key === 'homework' || p._n === i + 1)) return;
     const n = s.parts.length, SO = /(?<![\p{L}\d]|mở )(?:[Bb]ài|[Pp]hần) (\d{1,2})(?:[a-h](?![\p{L}\d]))?(?:(–| và (?:bài |phần )?)(\d{1,2}))?(?!\d|[.:]\d|[%/]| từ(?! vựng)| phút| câu| ô(?!n))/gu;
     const f = (x) => (/^Mốc bài/.test(x) ? x.replace(/(Mốc|làm lại) bài (\d+)(?:(–| và )(\d+))?/g, (m, a, b, c2, d) => `${a} Phần \u2060${b}${d ? (c2 === '–' ? '–\u2060' : ' và Phần \u2060') + d : ''}`) : x).replace(SO, (m, a, b, d, i, t) => ((Math.max(+a, +d || 0) < 5 && !(/^b/.test(m) && /(?:cụm[^.\n]{0,20} (?:ở|của)|từ (?:ở|của)|học ở|chia 2 lần:|collocation ở|^Mốc|^Tóm tắt) $/.test(t.slice(Math.max(0, i - 40), i)))) || Math.max(+a, +d || 0) > n ? m : 'Phần \u2060' + a + (d ? (b[0] === '–' ? '–\u2060' : ' và Phần \u2060') + d : '')));
@@ -306,7 +306,7 @@ module.exports = (R, log) => {
     n.audio = g.audio; return false;
   }); })));
   /* APTIS B2 buổi 6: OLMS cho "Nghe lại và chọn từ đúng" trước lượt nghe đầu tiên "Nghe và ghép": đổi chỗ, nghe hiểu ý trước rồi mới nghe lại từng từ */
-  (R['aptis-b2'] || []).forEach((s) => s.parts.forEach((p) => { const [a, b] = p.pages; if (!b || b.kind !== 'match' || !/^Nghe và ghép/.test(b.p || '') || !a.audio || (a.qs || []).length !== 1 || !/^Nghe lại/.test(a.qs[0].p || '')) return;
+  (R['aptis-b2ft'] || []).forEach((s) => s.parts.forEach((p) => { const [a, b] = p.pages; if (!b || b.kind !== 'match' || !/^Nghe và ghép/.test(b.p || '') || !a.audio || (a.qs || []).length !== 1 || !/^Nghe lại/.test(a.qs[0].p || '')) return;
     const { qs, ...dau } = a; p.pages.splice(0, 2, { ...dau, qs: [] }, b, { kind: 'passage', p: a.qs[0].p, audio: a.audio, ...(a.script ? { script: a.script } : {}), qs: [{ ...qs[0], p: '' }] }); }));
   /* Trong phần nghe (và mọi trang dặn "Nghe lại…", "Nghe và…"), câu hỏi nằm sau trang có đoạn ghi âm thì mang nút nghe theo: học viên không phải nhớ hay lùi lại (người duyệt 24/12).
      Trang soi lỗi, so hai lần làm, giảng ngữ pháp không cần nghe lại thì thôi */
@@ -347,7 +347,7 @@ const SUA_DE = [
   ['vstep-b1/10', 'What will they buy for their mother?', { instr: 'Nghe hội thoại, chọn đáp án đúng.' }]
 ];
 /* trang không ghi lời dặn nhưng câu hỏi nằm trong đoạn nghe liền trước: khóa/buổi/phần/trang (đếm từ 0) */
-const NGHE_TIEP = ['vstep-b1/4/practice2/2', 'vstep-b1/5/listening/1', 'vstep-b1/7/listening/1', 'aptis-b1/1/practice7/1', 'aptis-b1/2/practice7/1'];
+const NGHE_TIEP = ['vstep-b1/4/practice2/2', 'vstep-b1/5/listening/1', 'vstep-b1/7/listening/1', 'aptis-b1ft/1/practice7/1', 'aptis-b1ft/2/practice7/1'];
 /* Số 1 ở cuối dòng: app thay tranh OLMS chưa có bằng hình khác, bài đó mang nhãn Demo tới khi OLMS có tranh (dòng không còn khớp) */
 const SUA_CHU = [
   /* OLMS nhắc "tranh", "biển" mà không kèm hình: thêm hình ngay cạnh số để làm được câu */
@@ -357,7 +357,7 @@ const SUA_CHU = [
   ['aptis-a2ft/3', 'để gọi tên mỗi tranh. Ví dụ mẫu: 1 → a red flag.', 'để gọi tên mỗi hình, mỗi từ dùng một lần. Ví dụ mẫu: 1. 🚩 → a red flag.'],
   ['aptis-a2ft/3', 'Biển 2 {{1}} · Biển 3 {{2}} · Biển 4 {{3}} · Biển 5 {{4}} · Biển 6 {{5}} · Biển 7 {{6}} · Biển 8 {{7}} · Biển 9 {{8}}', '2. 🚭 {{1}}\n3. 📵 {{2}}\n4. 🚫🏊 {{3}}\n5. 🚫🅿️ {{4}}\n6. ⚠️ {{5}}\n7. 🚶🟢 {{6}}\n8. 🚫🍔 {{7}}\n9. 🚫📷 {{8}}', 1],
   ['aptis-a2ft/3', 'Ví dụ mẫu: 1 → Turn right.', 'Ví dụ mẫu: 1. ➡️ → Turn right.'],
-  ['aptis-b2/4', 'Nghe lần 3 và trả lời câu hỏi', 'Nghe lại và trả lời câu hỏi'],
+  ['aptis-b2ft/4', 'Nghe lần 3 và trả lời câu hỏi', 'Nghe lại và trả lời câu hỏi'],
   ['vstep-a2/11', 'Câu hỏi cần trợ động từ (QuASI).', 'Câu hỏi cần trợ động từ: từ để hỏi + do / does + chủ ngữ + động từ.'],
   ['vstep-a2/13', 'Câu hỏi cần did (QuASI).', 'Câu hỏi cần did: từ để hỏi + did + chủ ngữ + động từ nguyên mẫu.'],
   ['vstep-b2/7', 'Đọc đoạn thân bài cho đề ở Phần 8.', 'Đọc đoạn thân bài cho đề ở Phần 8: Working from home will soon replace working in an office completely. To what extent do you agree or disagree?'],

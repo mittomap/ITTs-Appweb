@@ -177,9 +177,9 @@
   /* ---------- Đơn mua, module, sổ tay ---------- */
   function seedShop(S0) {
     A.account(); A.mentor(); /* khóa mẫu và Mentor mẫu, tính theo hôm nay */
-    const t = at(-20, 10, 12), L = A.demoAdd().mods.map((id) => A.MODULES[id]).filter(Boolean); /* module theo cột Mua thêm của khung chọn demo */
+    const t = at(-20, 10, 12), L = A.demoAdd().mods.map((id) => A.MODULES[id]).filter((M) => M && !M.tam); /* module theo cột Mua thêm của khung chọn demo */
     if (L.length) {
-      const sum = L.reduce((n, M) => n + M.price, 0), het = L.length === Object.keys(A.MODULES).length && +A.MODULE_ALL ? Math.max(0, sum - A.MODULE_ALL) : 0, off = Math.max(het, L.length > 1 ? Math.round(sum * (A.MODULE_OFF || 0)) : 0); /* mức giảm mua nhiều module như ở Thanh toán (checkout.js) */
+      const sum = L.reduce((n, M) => n + M.price, 0), het = L.length === A.modBan().length && A.modAllGia() ? Math.max(0, sum - A.modAllGia()) : 0, off = Math.max(het, L.length > 1 ? Math.round(sum * (A.MODULE_OFF || 0)) : 0); /* mức giảm mua nhiều module như ở Thanh toán (checkout.js) */
       S0.modules = {}; L.forEach((M) => { S0.modules[M.id] = t; });
       S0.orders = [{ id: 'DHDEMO1', at: t, lines: L.map((M) => ({ k: 'mod', id: M.id, name: 'Module ' + M.name, sub: 'Sở hữu vĩnh viễn', price: M.price, cid: '', course: '', months: 0, endAt: 0, renew: false })),
         sub: sum, modOff: off, promo: '', promoOff: 0, total: sum - off, pay: 'momo', ref: (A.payInfo().refPrefix || 'TT') + 'DEMO1',
@@ -283,7 +283,7 @@
   A.demoOwnAsk = (must) => {
     if (!A.auth || A.auth.who !== 'demo' || !A.dialog) return;
     const tx = (k) => A.uiTx(k, {}), esc = A.esc, ON = ['VSTEP', 'APTIS', 'TOEIC'].filter((x) => ((A.EXAMS || {})[x] || {}).on !== false), nhom = (x) => ON.filter((y) => A.packSame(x, y)), EX = ON.filter((x) => nhom(x)[0] === x) /* mỗi gói một thẻ: VSTEP và APTIS chung */, cur = own(), kem0 = kem();
-    const MT = A.mentorModes().map((m) => m[0]), MD = Object.keys(A.MODULES || {}), DA = A.demoAdd();
+    const MT = A.mentorModes().map((m) => m[0]), MD = A.modBan().map((M) => M.id), DA = A.demoAdd();
     let mt = must ? [] : DA.mt.slice(), md = must ? [] : DA.mods.filter((x) => MD.includes(x)), pick = must ? [] : cur.length ? EX.filter((x) => nhom(x).some((y) => cur.includes(y))) : [MOI];
     const mau = (x) => { const c = String(((A.EXAMS || {})[x] || {}).color || ''); return /^#[0-9a-f]{3,8}$/i.test(c) ? c : 'var(--ink2)'; };
     const card = (x) => `<button type="button" class="card pad er-opt do-opt" data-doex="${x}" style="--ex:${mau(x)}" aria-pressed="${pick.includes(x)}"><span class="do-ck" aria-hidden="true">${A.icon.check(16)}</span><b>${x === MOI ? esc(tx('demoOwnMoiT')) : esc(A.packName(x))}</b><span class="muted">${esc(x === MOI ? tx('demoOwnMoi') : nhom(x).map((y) => (nhom(x).length > 1 ? y + ': ' : '') + tx('demoOwn' + y).replace(/^./, (c) => (nhom(x).length > 1 ? c.toLowerCase() : c))).join('. '))}</span></button>`;

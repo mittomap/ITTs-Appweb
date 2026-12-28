@@ -227,12 +227,12 @@
     const G = S.grade && (A.MENTOR || []).find((m) => m.id === 'combo');
     if (G) L.push({ k: 'grade', id: 'combo', name: G.name, sub: G.sub, price: G.price });
     /* Module: module quà tặng của Trọn bộ (A.giftMods) giá 0đ trước; phần còn lại giảm theo số lượng, hoặc giá cả bộ module (A.MODULE_ALL) nếu mua đủ */
-    const mods = (S.mods || []).filter((id) => A.MODULES[id] && !A.modOwned(id)), gifts = Math.min(mods.length, A.giftMods ? A.giftMods() : 0);
+    const mods = (S.mods || []).filter((id) => A.MODULES[id] && !A.modTam(id) && !A.modOwned(id)), gifts = Math.min(mods.length, A.giftMods ? A.giftMods() : 0);
     mods.forEach((id, i) => L.push({ k: 'mod', id, name: 'Module ' + A.MODULES[id].name, sub: i < gifts ? 'Quà tặng của Trọn bộ' : A.uiTx('modKeep'), price: i < gifts ? 0 : A.MODULES[id].price, full: i < gifts ? A.MODULES[id].price : 0, gift: i < gifts }));
     const sub = L.reduce((t, x) => t + x.price, 0);
-    const paidMods = mods.slice(gifts), modSum = paidMods.reduce((t, id) => t + A.MODULES[id].price, 0), allN = Object.keys(A.MODULES).length;
-    const allOff = +A.MODULE_ALL > 0 && !gifts && paidMods.length === allN ? Math.max(0, modSum - +A.MODULE_ALL) : 0, pctOff = paidMods.length >= 2 ? Math.round(modSum * (A.MODULE_OFF || 0)) : 0;
-    const modOff = Math.max(allOff, pctOff), modOffLabel = allOff >= pctOff && allOff ? `Giá cả ${allN} module ${A.money(+A.MODULE_ALL)}` : `Giảm ${Math.round((A.MODULE_OFF || 0) * 100)}% khi mua từ 2 module`;
+    const paidMods = mods.slice(gifts), modSum = paidMods.reduce((t, id) => t + A.MODULES[id].price, 0), allN = A.modBan().length, giaBo = A.modAllGia();
+    const allOff = giaBo && !gifts && paidMods.length === allN ? Math.max(0, modSum - giaBo) : 0, pctOff = paidMods.length >= 2 ? Math.round(modSum * (A.MODULE_OFF || 0)) : 0;
+    const modOff = Math.max(allOff, pctOff), modOffLabel = allOff >= pctOff && allOff ? `Giá cả ${allN} module ${A.money(giaBo)}` : `Giảm ${Math.round((A.MODULE_OFF || 0) * 100)}% khi mua từ 2 module`;
     const pr = S.promo && A.findPromo(S.promo), promo = pr && !pr.err ? pr : null;
     const left = sub - modOff, pLeft = Math.max(0, left - L.reduce((t, x) => t + (x.afi || (x.camp && !x.camp.promo && !(promo && (promo.camp === true || +promo.pct >= 100))) ? x.price : 0), 0)); /* mã giới thiệu không cộng dồn lên phần đã được tài trợ, phần đang có giá chiến dịch (trừ mã dùng thử giảm 100%, mã hoặc chiến dịch cho dùng chung) */
     const promoOff = promo ? Math.max(0, Math.min(pLeft, Math.round(pLeft * (+promo.pct || 0) / 100) + (+promo.amount || 0))) : 0;

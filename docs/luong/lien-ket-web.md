@@ -27,7 +27,7 @@ Repo web: `itts-app-web-info`. Đọc file này khi đổi khóa, giá, route, c
 | Bên | Giữ ý tìm kiếm | Trang |
 |---|---|---|
 | Web `thetutors.edu.vn` | Mua khóa: luyện thi, khóa học, học phí, lộ trình, kiểm tra trình độ | `/`, `/vstep/`, `/aptis/`, `/toeic/` |
-| App `app.thetutors.edu.vn` | Làm ngay: học thử, đề luyện, thi thử, công cụ luyện (từ vựng, nghe chép, shadowing...), hướng dẫn dùng app | 14 trang trong `RULES.seo` (`src/js/data/settings.js`; sửa chữ ở admin › Sẵn sàng mở bán) |
+| App `app.thetutors.edu.vn` | Làm ngay: học thử, đề luyện, thi thử, công cụ luyện (từ vựng, nghe chép), hướng dẫn dùng app | 10 trang (14 trang trong `RULES.seo`, trừ 4 module đang tạm khóa: `trang-tinh.js` tự bỏ) (`src/js/data/settings.js`; sửa chữ ở admin › Sẵn sàng mở bán) |
 
 - Trang app trùng ý web thì khách vẫn mở được nhưng luôn noindex: Trang chủ khách, Tư vấn lộ trình, Học phí, trang khóa, Chọn lộ trình, Kiểm tra đầu vào. Trang cần đăng nhập, từng đề lẻ (đa số khóa, ít chữ) cũng noindex.
 - Tiêu đề, mô tả có cụm từ của web thì máy chủ tự không cho trang đó lên (`CUM` trong `next/lib/may-chu/google.ts` và `src/admin/mo-ban.js`, sửa thì sửa cả hai). Web thêm trang, đổi từ khóa thì xem lại bảng này và `CUM`.

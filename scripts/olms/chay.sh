@@ -22,11 +22,12 @@ export OLMS_IDX
 if [ -z "${LAI:-}" ] && [ "$OLMS_IDX" = "$(node -p 'require("./scripts/olms/moc.json").idx||""')" ]; then bao "OLMS không có gì mới so với lần trước, app giữ nguyên."; exit 0; fi
 
 for i in 1 2 3; do LAI= scripts/olms/tai-ve.sh "$TMP/olms" && break; [ "$i" = 3 ] && hong "Tải nội dung OLMS bị lỗi giữa chừng, lần chạy sau sẽ thử lại."; sleep 20; done
+for i in 1 2 3; do LAI= scripts/olms/tai-kho.sh "$TMP/olms" && break; [ "$i" = 3 ] && hong "Tải từ vựng, bài chép chính tả từ OLMS bị lỗi giữa chừng, lần chạy sau sẽ thử lại."; sleep 20; done
 node scripts/olms/chuyen.js "$TMP/olms" --xuat "$TMP/gen.json" > "$TMP/chuyen.log" || { tail -5 "$TMP/chuyen.log"; hong "Chuyển nội dung OLMS sang dạng của app bị lỗi."; }
 # Mã nguồn không còn giữ bài thì bài nằm trong PostgreSQL: lấy ra file, gộp, kiểm, rồi ghi lại vào database. Mục đã sửa trong admin thì giữ nguyên
 KHO=""; git fetch -q origin main; git cat-file -e origin/main:src/js/data/sessions-vstep-b1.js 2>/dev/null || KHO=1
 lay_bai() { [ -z "$KHO" ] || LAI_BAI=1 scripts/lay-bai.sh || hong "Không lấy được bài từ database (kiểm ô bí mật URL_DATABASE)."; }
-if [ -n "${XEM:-}" ]; then lay_bai; node scripts/olms/cap-nhat.js "$TMP/gen.json" --bao "$TMP/bao.md"; cat "$TMP/bao.md" >> "$SUM"; bao "Lượt xem thử, chưa ghi gì."; exit 0; fi
+if [ -n "${XEM:-}" ]; then lay_bai; node scripts/olms/cap-nhat.js "$TMP/gen.json" --bao "$TMP/bao.md"; node scripts/olms/kho.js "$TMP/olms" --bao "$TMP/bao-kho.md"; cat "$TMP/bao.md" "$TMP/bao-kho.md" >> "$SUM"; bao "Lượt xem thử, chưa ghi gì."; exit 0; fi
 
 git config user.name >/dev/null || { git config user.name itts-olms; git config user.email itts-olms@users.noreply.github.com; }
 # Gộp trên main mới nhất → build → kiểm; lúc đẩy mà main vừa có bản khác thì làm lại từ bản đó
@@ -34,7 +35,12 @@ for lan in 1 2 3; do
   git fetch -q origin main && git checkout -q -B olms-tu-dong origin/main
   lay_bai
   node scripts/olms/cap-nhat.js "$TMP/gen.json" --ghi --bao "$TMP/bao.md" | tee "$TMP/cn.log" || hong "$(sed -n "s/^DUNG=//p" "$TMP/cn.log" | grep . || echo "Gộp nội dung bị lỗi.")"
-  GM=$(sed -n 's/^GIU_MOI=//p' "$TMP/cn.log"); DOI=$(sed -n 's/^SO_DOI=//p' "$TMP/cn.log")
+  # Bộ sưu tập từ vựng, Nghe chép chính tả: thay cả kho theo OLMS (bản sửa trong admin nằm ở bản xuất bản, không bị đè)
+  node scripts/olms/kho.js "$TMP/olms" --ghi --bao "$TMP/bao-kho.md" | tee "$TMP/kho.log" || hong "$(sed -n "s/^DUNG=//p" "$TMP/kho.log" | grep . || echo "Ghi từ vựng, bài chép chính tả bị lỗi.")"
+  cat "$TMP/bao-kho.md" >> "$TMP/bao.md"
+  # Ảnh, file nghe mới: tải về, nén, dùng bản trong app. Tệp nào chưa tải được thì bài tạm dùng địa chỉ OLMS, lượt sau thử lại
+  node scripts/olms/tep.js "$TMP/olms" | tee "$TMP/tep.log" || hong "Nén ảnh, file nghe bị lỗi."
+  GM=$(sed -n 's/^GIU_MOI=//p' "$TMP/cn.log"); DOI=$(($(sed -n 's/^SO_DOI=//p' "$TMP/cn.log") + $(sed -n 's/^SO_DOI=//p' "$TMP/kho.log") + $(sed -n 's/^SO_DOI=//p' "$TMP/tep.log")))
   # nhật ký chỉ ghi lượt có thay đổi, hoặc danh sách đang giữ khác lần trước
   if [ "$DOI$GM" != 00 ]; then
   { echo "## $NGAY"; cat "$TMP/bao.md"; } > "$TMP/muc.md"
@@ -44,14 +50,14 @@ for lan in 1 2 3; do
   if [ "$DOI" != 0 ]; then
     node scripts/check-sessions.js > "$TMP/kt.log" || { grep -v "^  !" "$TMP/kt.log" | tail -30 | tee -a "$SUM"; hong "Nội dung mới không qua bài kiểm buổi học (danh sách ở trên)."; }
     ./scripts/build.sh > "$TMP/build.log" 2>&1 || { tail -15 "$TMP/build.log"; hong "Build lỗi."; }
-    git add src dist *.html version.json huong-dan
+    git add src assets/olms dist *.html version.json huong-dan
     if [ -z "$SRV" ]; then python3 scripts/may-chu.py >/dev/null 2>&1 & SRV=$!; sleep 1; fi
     # chạy song song (~30 phút): kiểm tuần tự mất 45 phút, main có bản mới giữa chừng phải làm lại là quá giờ
     LAI=1 ./scripts/kiem-nhanh.sh > "$TMP/smoke.log" 2>&1 || { grep -E "FAIL|LỖI" "$TMP/smoke.log" | head -20 | tee -a "$SUM"; hong "Kiểm tự động không đạt (danh sách ở trên)."; }
   fi
   # Ghi vào database trước khi đẩy mốc: ghi lại lần nữa cũng không sao, còn đẩy mốc mà chưa ghi thì lần sau tưởng đã có
   if [ -n "$KHO" ] && [ "$DOI" != 0 ]; then (cd next && npm run -s bai -- nap --sau-lay) || hong "Không ghi được bài mới vào database."; fi
-  git add src docs scripts/olms/moc.json
+  git add src docs assets/olms scripts/olms/moc.json scripts/olms/tep.json
   git diff --cached --quiet && { bao "Không có gì mới."; exit 0; }
   git commit -q -m "[app] Tự cập nhật nội dung từ OLMS: $DOI chỗ"
   if git push -q origin HEAD:main; then

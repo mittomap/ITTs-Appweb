@@ -1,6 +1,7 @@
 /* Hình cho flashcard: emoji cho từ cụ thể, hình và màu chủ đề cho từ trừu tượng.
    Chỉ dùng emoji hệ thống và màu tự chọn, không dùng ảnh có bản quyền. */
 (function (A) {
+  A.POS = { n: 'n', v: 'v', adj: 'adj', adv: 'adv', 'phr v': 'phr v' };
   /* Từ có hình riêng (từ trong buổi học và từ theo chủ đề) */
   A.WORD_PIC = {
     'grow up': '🌱', 'live with': '👨‍👩‍👧', 'get up': '⏰', 'commute': '🚌', 'have lunch': '🍱', 'free time': '🎮',
@@ -21,8 +22,9 @@
     'Luyện tập': ['📖', '#FDECEC', '#FFF7F7']
   };
   const DEF = ['📘', '#EEF2FF', '#F8FAFF'];
-  let VT = null;
-  const vt = () => { if (VT) return VT; VT = {}; (A.VTOPICS || []).forEach((t) => { A.TOPIC_ART[t.name] = A.TOPIC_ART[t.name] || [t.art[0], t.c1, t.c2]; t.words.forEach((w) => { VT[w[0].toLowerCase()] = w[3]; }); }); return VT; };
+  let VT = null, VTcu = null;
+  /* Hình emoji của từ trong topic (topic thêm trong admin). Ảnh thật của topic OLMS không đi đường này: thẻ lật lấy ở A.vocabList()[].img */
+  const vt = () => { if (VT && VTcu === A.VTOPICS) return VT; VT = {}; VTcu = A.VTOPICS; (A.VTOPICS || []).forEach((t) => t.words.forEach((w) => { if (w[3] && !/[/.]/.test(w[3])) VT[w[0].toLowerCase()] = w[3]; })); return VT; };
   /* topic: tên chủ đề hoặc 'Buổi n' */
   A.wordArt = (word, topic) => {
     const k = String(word || '').toLowerCase(), own = A.WORD_PIC[k] || vt()[k], T = A.TOPIC_ART[topic] || A.TOPIC_ART[String(topic || '').replace('Bài học', 'Buổi')] || DEF; /* bản nháp cũ ghi khóa "Buổi 1" */

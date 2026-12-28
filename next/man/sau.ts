@@ -3,6 +3,7 @@ import './module/ModuleKhac';
 import './module/TuVung';
 import './module/SoTayTu';
 import './module/LuyenGo';
+import './module/NgheChep';
 import './module/NhinTranh';
 import './module/Shadowing';
 import './module/CauMau';

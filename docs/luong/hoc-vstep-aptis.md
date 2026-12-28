@@ -23,9 +23,10 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | `#/thi-thu/kho-de-<vstep\|aptis\|toeic>` (`#/thi-thu`: kỳ thi đang theo), `#/thi-thu/<đề>` | `mocks`, `mock` | Tab `TabKho` chung với Luyện tập (`luyen-tap/the-de.tsx`). React `next/man/thi-thu/` (`ThiThu.tsx`, `ThiVstep.tsx`; đề nhiều phần A2, APTIS: `ThiNhieuPhan.tsx`); đánh số câu, giờ: `views/mock.js`, `views/mock-a2.js` |
 | `#/module` | `more` | `next/man/module/ModuleKhac.tsx` (React) |
 | `#/module/tu-vung[/<topic>\|/so-tay]` | `vocab`, `vocabMine` | `next/man/module/TuVung.tsx`, `SoTayTu.tsx`; gom từ: `views/tools.js` |
-| `#/module/luyen-go[/<bài>]`, `/nghe-chep[/<bài>]` | `write` | `next/man/module/LuyenGo.tsx`; kho bài `A.copyTexts`: `views/tools.js` |
-| `#/module/nhin-tranh[/<bộ>]` | `pic` | `next/man/module/NhinTranh.tsx`; `views/modules.js` (`A.PIC_SETS`, `A.MODULES`, `A.MODULE_PRICE`) |
-| `#/module/shadowing[/<mã>]`, `/cau-mau[/<mã>]` | `shadow`, `phrases` | `next/man/module/Shadowing.tsx`, `CauMau.tsx`; nội dung: `views/modules2.js` |
+| `#/module/nghe-chep[/<bài>]` | `chep` | `next/man/module/NgheChep.tsx`; bài: `A.CHEP` |
+| `#/module/luyen-go[/<bài>]` (tạm khóa) | `write` | `next/man/module/LuyenGo.tsx`; kho bài `A.copyTexts`: `views/tools.js` |
+| `#/module/nhin-tranh[/<bộ>]` (tạm khóa) | `pic` | `next/man/module/NhinTranh.tsx`; `views/modules.js` (`A.PIC_SETS`, `A.MODULES`, `A.MODULE_PRICE`) |
+| `#/module/shadowing[/<mã>]`, `/cau-mau[/<mã>]` (tạm khóa: `MODULES.<mã>.tam`, `A.modBan`) | `shadow`, `phrases` | `next/man/module/Shadowing.tsx`, `CauMau.tsx`; nội dung: `views/modules2.js` |
 
 ## Lõi của luồng
 
@@ -61,7 +62,9 @@ Kỳ thi, khóa của một đề: `A.examOf`, `A.courseOfT` (`data/courses.js`)
 | Đề luyện `A.PRACTICE` | `practice.js`, `practice2.js`, `practice-olms.js` (sinh từ OLMS), `practice-them.js`, `practice-aptis.js`; đề Tổng hợp (`skill: 'mixed'`, `blocks`): `practice-mix.js` |
 | Đề thi thử `A.MOCKS` | `mock1.js` … `mock5.js`, `mock-aptis.js` |
 | Nhãn OLMS / Demo cạnh chặng, bài, đề | `src/js/nguon.js`, danh sách `src/js/data/nguon.js` (máy ghi, không sửa tay), kèm tên bài chép vào A.SYLLABUS cho hộp chương trình, web; docs/06 |
-| Từ vựng | `vtopics.js` (Topic), `extra.js` (`VOCAB_TOPICS`), `wordpics.js` (hình flashcard) |
+| Bài nghe chép `A.CHEP` | `chep.js` (máy ghi từ OLMS: `scripts/olms/kho.js`) |
+| Ảnh, file nghe của OLMS | `assets/olms/`, sổ `scripts/olms/tep.json` (máy tải và nén: `scripts/olms/tep.js`, docs/06) |
+| Từ vựng | `vtopics.js` (Topic, máy ghi từ OLMS), `extra.js` (`VOCAB_TOPICS`), `wordpics.js` (hình flashcard) |
 
 `A.COURSES`, `A.SYLLABUS`, `A.PATHS`, `VSTEP_FORMAT`, `APTIS_FORMAT` dùng chung với trang bán: xem `luong/ban-khoa.md`.
 

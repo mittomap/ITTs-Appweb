@@ -595,7 +595,7 @@ export function table(key?: any, path?: any, arr?: any, opt: any = {}) {
     const v = r[c];
     if (c === 'skill') return Qt.SKILL[v] || v;
     if (c === 'kind') return Qt.KIND[v] || v;
-    if (Qt.TOURISH(key) && Qt.enumOf(key, c)[1]) return Qt.enumOf(key, c)[1][v] || v;
+    if ((Qt.TOURISH(key) || key === 'CHEP') && Qt.enumOf(key, c)[1]) return Qt.enumOf(key, c)[1][v] || v;
     if (typeof v === 'boolean') return v ? <Html h={Qt.SVG('<path d="M5 12l5 5L20 7"/>', 16)} /> : <>–</>;
     if (typeof v === 'number' && /price/i.test(c))
       return (

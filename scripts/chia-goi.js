@@ -5,6 +5,7 @@
    - sau     mã các trang mở sau (luyện tập, thi thử, Hỏi Mentor, Sổ tay, trợ lý bé...), tải ngay khi trang đầu đã hiện
    - react   React và các màn viết bằng React khách và người vừa đăng nhập gặp ngay (next/man/index.ts: màn khách, Tư vấn, Trang chủ, Khóa học, trang khóa, Lộ trình, giỏ hàng, thanh toán)
    - man     các màn viết bằng React khác (next/man/sau.ts: Module khác, Tiến độ, Sổ câu sai, Hồ sơ, Đăng ký thi, Luyện tập, Thi thử), chạy sau gói react
+   - khotu, khochep   topic từ vựng; bài nghe chép (data/vtopics.js, data/chep.js, lấy từ OLMS); gói mở đầu chỉ có topic đầu, bài đầu và số lượng
    - de      nội dung đề luyện, đề thi thử (câu hỏi, bài đọc, bài mẫu)
    - bai-<x> nội dung buổi học của một file data/sessions-<x>.js (mỗi khóa một gói)
    - admin   mã trang quản trị cho Cổng Mentor (gộp src/admin/*.js trong admin.html)
@@ -19,11 +20,12 @@ const SAU = ['data/admin-tour', 'data/guidebook', 'data/guidebook-shots', 'data/
 const HOC = ['views/tvideo', 'views/lesson', 'soan-noi', 'ghi-am', 'xem-video'].map((x) => `src/js/${x}.js`); /* mã học một buổi: gói riêng để mở thẳng link bài học nhanh hơn */
 const REACT = ['react-nen', 'man-react'].map((x) => `src/js/${x}.js`); /* React và các màn viết bằng React (next/man): gói riêng, chỉ trang cần mới phải chờ */
 const MAN = ['src/js/man-sau.js'];
+const KHO = { VTOPICS: 'src/js/data/vtopics.js', CHEP: 'src/js/data/chep.js' };
 const SAU_KEYS = ['ADMIN_TOUR', 'MENTOR_TOUR', 'ADMIN_GUIDES', 'GUIDEBOOK', 'GUIDEBOOK_BOOKS', 'ASSIST'];
 const isDe = (f) => /\/data\/(practice[\w-]*|mock[\w-]*)\.js$/.test(f), isBai = (f) => /\/data\/sessions-[\w-]+\.js$/.test(f);
 const list = (html, re) => [...R(html).matchAll(re)].map((m) => m[1]);
 const F = list('dev.html', /src="(src\/js\/[^"?]*)/g).filter((f) => !KHONG_BAI || !(isBai(f) || isDe(f)));
-SAU.concat(HOC, REACT, MAN).forEach((f) => { if (!F.includes(f)) { console.error('chia-goi.js: dev.html không có ' + f); process.exit(1); } });
+SAU.concat(HOC, REACT, MAN, Object.values(KHO)).forEach((f) => { if (!F.includes(f)) { console.error('chia-goi.js: dev.html không có ' + f); process.exit(1); } });
 const body = (fs2) => fs2.map((f) => `\n;/* ${f} */\n` + R(f)).join('\n');
 const hidden = (v) => `JSON.parse(${JSON.stringify(JSON.stringify(v))})`; /* chuỗi JSON: trình duyệt đọc nhanh hơn mã */
 
@@ -59,11 +61,22 @@ try {${body(DE)}
 ;} finally { window.App = A; }
 A.contentLate({ PRACTICE: B.PRACTICE, MOCKS: B.MOCKS }); A.goiXong('de'); })();\n`);
 
+/* ---------- Kho từ vựng, nghe chép: khung chỉ có mục đầu (ô làm thử của khách dùng) và số lượng A.KHO_SO */
+const kw = { App: {} }; Object.values(KHO).forEach((f) => vm.runInNewContext(R(f), { window: kw }));
+const khoStub = `
+;/* khung kho từ vựng, nghe chép (scripts/chia-goi.js) */
+(function (A) { const D = ${hidden(Object.fromEntries(Object.keys(KHO).map((k) => [k, kw.App[k].slice(0, 1).map((x) => (x.s ? Object.assign({}, x, { s: x.s.slice(0, 1) }) : x))])))}; Object.assign(A, D); A.KHO_SO = ${JSON.stringify(Object.fromEntries(Object.keys(KHO).map((k) => [k, kw.App[k].length])))}; })(window.App);\n`;
+[['khotu', 'VTOPICS'], ['khochep', 'CHEP']].forEach(([g, k]) => W(g, `(function () { const A = window.App, B = {}; window.App = B;
+try {${body([KHO[k]])}
+;} finally { window.App = A; }
+delete A.KHO_SO.${k}; A.contentLate(B); A.goiXong('${g}'); })();\n`));
+
 /* ---------- Gói mở đầu, gói sau */
 let hv = `window.App = window.App || {}; window.App.GOI_SAU_KEYS = ${JSON.stringify(SAU_KEYS)};\n`, seenB = false;
 const lastDe = DE[DE.length - 1];
 F.forEach((f) => {
   if (SAU.includes(f) || HOC.includes(f) || REACT.includes(f) || MAN.includes(f)) return;
+  if (Object.values(KHO).includes(f)) { if (f === KHO.VTOPICS) hv += khoStub; return; }
   if (isBai(f)) { if (!seenB) hv += stubJs; seenB = true; return; }
   if (isDe(f)) { if (f === lastDe) hv += deStub; return; }
   hv += body([f]);
