@@ -1,5 +1,5 @@
 -- SINH RA bởi next/scripts/so-do.mjs (cd next && npm run so-do), không sửa tay, không chạy file này. Muốn đổi bảng thì thêm file trong next/bang.
--- Database app The Tutors, phiên bản 11: 26 bảng, 224 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
+-- Database app The Tutors, phiên bản 12: 29 bảng, 252 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
 
 -- ==================== Kho bài học và kho đề ====================
 -- Khóa, bài học, đề Luyện tập, đề Thi thử, từng câu hỏi
@@ -160,8 +160,8 @@ create table content_sources (
   PRIMARY KEY (item_key)
 );
 
--- ==================== Học viên và mua khóa ====================
--- Tài khoản, thông tin cá nhân, dữ liệu học, khóa được cấp, đơn chuyển khoản
+-- ==================== Học viên ====================
+-- Tài khoản, thông tin cá nhân, dữ liệu học, khóa được cấp
 
 -- Tài khoản học viên. Mỗi học viên một dòng: đăng nhập và dữ liệu học. Thông tin cá nhân nằm ở profiles; trong data chỉ còn tên, số, email người mua ghi kèm từng đơn.
 create table accounts (
@@ -222,6 +222,9 @@ create table account_grants (
 create index account_grants_account_id_idx on account_grants (account_id);
 create index account_grants_pending_idx on account_grants (login_phone) WHERE (account_id IS NULL);
 
+-- ==================== Đơn hàng và thanh toán ====================
+-- Đơn, từng món trong đơn, từng lần thanh toán, thông báo của cổng thanh toán
+
 -- Đơn chuyển khoản. Học viên quét QR, nhân viên xác nhận đã nhận tiền.
 create table orders (
   id                  uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
@@ -233,7 +236,6 @@ create table orders (
   buyer_name          text not null default '',                -- Tên người mua
   buyer_phone         text not null,                           -- Số điện thoại người mua
   buyer_email         text not null default '',                -- Email
-  item_summary        text not null default '',                -- Mua gì, ghi bằng chữ
   received_amount     bigint not null default 0,               -- Số tiền khách đã chuyển khi còn thiếu hoặc đơn hủy chờ hoàn. Nhận đủ hay hoàn xong thì về 0; tính doanh thu bằng total_amount của đơn paid
   cancel_reason       text not null default '',                -- Lý do hủy, học viên đọc được
   refunded_amount     bigint not null default 0,               -- Số tiền đã hoàn
@@ -251,6 +253,65 @@ create table orders (
 );
 create index orders_buyer_phone_status_idx on orders (buyer_phone, status);
 create index orders_created_at_idx on orders (created_at DESC);
+
+-- Món trong đơn. Cộng price rồi trừ total_amount của đơn là phần được giảm trên cả đơn.
+create table order_items (
+  id          uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  order_id    uuid not null,                           -- FK. Của đơn nào
+  sort_order  int not null,                            -- Món thứ mấy trong đơn, từ 0
+  item_type   text not null,                           -- course gói học, module, mentor gói Mentor, grading gói chấm bài, other đơn cũ chỉ có tên
+  item_code   text not null default '',                -- Mã gói trong app, vd mo:6
+  course_code text not null default '',                -- Mã khóa, như courses.code. Gói cả kỳ thi thì là chặng đầu. Trống là món không gắn khóa
+  name        text not null default '',                -- Tên món lúc mua
+  exam        text not null default '',                -- Kỳ thi. Trống là món không theo kỳ thi
+  months      int not null default 0,                  -- Số tháng. 0 là món không tính theo tháng
+  quantity    int not null default 1,                  -- Số lượng. Gói Mentor theo ngày là số ngày
+  price       bigint not null,                         -- Tiền của cả món lúc mua, đồng, trước khi trừ phần giảm trên cả đơn
+  CHECK ((item_type = ANY (ARRAY['course'::text, 'module'::text, 'mentor'::text, 'grading'::text, 'other'::text]))),
+  CHECK ((months >= 0)),
+  CHECK ((price >= 0)),
+  CHECK ((quantity > 0)),
+  FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+  PRIMARY KEY (id),
+  UNIQUE (order_id, sort_order)
+);
+
+-- Lần thanh toán. Một đơn có thể có nhiều lần. Chuyển khoản do nhân viên xác nhận cũng ghi ở đây.
+create table payments (
+  id              uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  order_id        uuid not null,                           -- FK. Trả cho đơn nào
+  provider        text not null,                           -- Trả qua đâu: bank_transfer chuyển khoản nhân viên xác nhận; sau này vnpay, momo...
+  merchant_ref    text not null,                           -- Mã mình gửi sang cổng. Chuyển khoản thì là mã đơn, lần sau thêm -2, -3
+  provider_txn_id text,                                    -- Mã giao dịch cổng trả về. Chuyển khoản thì trống
+  amount          bigint not null,                         -- Số tiền, đồng. Đã nhận hay đã hoàn thì là số tiền thật
+  status          text not null default 'pending',         -- pending chờ tiền, succeeded đã nhận (đơn còn thiếu thì amount là phần đã nhận), failed cổng báo hỏng, expired đơn hủy khi chưa nhận tiền, refunded đã hoàn
+  paid_at         timestamptz,                             -- Lúc nhận tiền. Trống là chưa nhận
+  created_at      timestamptz not null default now(),      -- Lúc tạo
+  CHECK ((amount > 0)),
+  CHECK ((status = ANY (ARRAY['pending'::text, 'succeeded'::text, 'failed'::text, 'expired'::text, 'refunded'::text]))),
+  FOREIGN KEY (order_id) REFERENCES orders(id),
+  PRIMARY KEY (id),
+  UNIQUE (provider, merchant_ref),
+  UNIQUE (provider, provider_txn_id)
+);
+create index payments_order_id_idx on payments (order_id);
+
+-- Thông báo của cổng. Giữ nguyên bản gốc cổng gửi về. Trống tới khi nối cổng thanh toán.
+create table payment_events (
+  id           uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  payment_id   uuid,                                    -- FK. Của lần thanh toán nào. Trống là chưa khớp được
+  provider     text not null,                           -- Cổng nào gửi
+  event_key    text not null,                           -- Mã để nhận ra thông báo trùng
+  payload      jsonb not null,                          -- Nội dung gốc cổng gửi
+  signature_ok boolean not null,                        -- Chữ ký của cổng có đúng không
+  received_at  timestamptz not null default now(),      -- Lúc nhận
+  processed_at timestamptz,                             -- Lúc xử lý xong. Trống là chưa xử lý xong
+  error        text,                                    -- Lỗi khi xử lý. Trống là không lỗi
+  FOREIGN KEY (payment_id) REFERENCES payments(id),
+  PRIMARY KEY (id),
+  UNIQUE (provider, event_key)
+);
+create index payment_events_payment_id_idx on payment_events (payment_id);
 
 -- ==================== Đăng ký thi và bài nộp ====================
 -- Hồ sơ đăng ký thi, tài liệu thầy gửi, bài học viên nộp

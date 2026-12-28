@@ -194,7 +194,7 @@ Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `sc
 - Cần biết trước sau thì dùng cột số tự tăng (`content_versions.version_number`, `content_changes.change_number`), không xếp theo `id`. Cột `last_changed_version` là số bản xuất bản, không phải khóa ngoại.
 - Xuất bản lại một bài, một đề thì `id` của bài, đề giữ nguyên; `id` của câu thì đổi.
 - Chưa có cột `id`: `lesson_parts`, `content_packs` (khóa ghép), `content_drafts`, `content_sources` (tên là khóa), `orphan_lessons` (không khóa). Chờ anh quyết.
-- **Lần triển khai đầu tiên lên phiên bản 8, 9, 10, 11:** bản app cũ không đọc được bảng mới, nên máy chủ báo lỗi từ lúc nâng cấp tới lúc bản mới lên (không ghi sai dữ liệu). `vercel-build` dựng app xong mới nâng cấp để khoảng này ngắn. Trước đó tạo một nhánh Neon làm bản lưu, chọn lúc không ai xuất bản nội dung. Lệnh sau bước nâng cấp mà hỏng thì sửa rồi triển khai lại ngay, không lùi được.
+- **Lần triển khai đầu tiên lên phiên bản 8 tới 12:** bản app cũ không đọc được bảng mới, nên máy chủ báo lỗi từ lúc nâng cấp tới lúc bản mới lên (không ghi sai dữ liệu). `vercel-build` dựng app xong mới nâng cấp để khoảng này ngắn. Trước đó tạo một nhánh Neon làm bản lưu, chọn lúc không ai xuất bản nội dung. Lệnh sau bước nâng cấp mà hỏng thì sửa rồi triển khai lại ngay, không lùi được.
 
 ## Tên bảng, tên cột (phiên bản 9, 28/12/2026)
 
@@ -236,6 +236,15 @@ Anh yêu cầu bỏ hai bảng này. Việc chặn vẫn giữ, chỉ đổi ch�
 - Hai mục gửi dồn chỉ đếm lượt đã nhận: gửi sai, gửi lại y hệt không tính. Học viên xóa hồ sơ thi vừa gửi thì thông tin mất ngay, còn cái vỏ trống có `data.an` để vẫn đếm được, dọn sau 6 giờ; danh sách không hiện dòng này. Đổi câu "Học viên gửi thông tin", "Học viên sửa thông tin" thì sửa ở hằng `GUI`, `SUA` trong `thi.ts`.
 - Xóa bài, hồ sơ quá 12 tháng: mỗi máy chủ tự nhớ, 6 giờ làm một lần (`toiLuot`).
 - `homework.images` là danh sách ảnh theo thứ tự (`bytea[]`, tối đa 3). Đọc danh sách bài thì chọn đúng cột `data`, không `select *`, không thì kéo cả ảnh. Một ảnh: `images[số ảnh + 1]`.
+
+## Món trong đơn, thanh toán (phiên bản 12, 28/12/2026)
+
+Anh gửi mẫu `payments`, `payment_events` và yêu cầu tách `order_items` khỏi `orders`. Khóa chính để uuid như mọi bảng khác (mẫu ghi bigint).
+
+- `order_items`: mỗi món một dòng, app gửi trong trường `items` khi tạo đơn (`views/checkout.js`). Cột `orders.item_summary` đã bỏ; admin vẫn thấy câu "mua gì", máy chủ nối từ tên các món. App bản cũ, đơn cũ, đơn nhập từ Sheet hay món gửi sai thì thành một món `other`. Tổng `price` trừ `orders.total_amount` là phần được giảm trên cả đơn.
+- `payments`: chuyển khoản nhân viên xác nhận là `provider = 'bank_transfer'`, `ghiTien` trong `lib/may-chu/don.ts` ghi cho khớp mỗi khi đơn đổi. Còn thiếu tiền thì `amount` là phần đã nhận; hoàn tiền xong mà mua lại thì thêm dòng mới (`merchant_ref` thêm `-2`). Tiền đang giữ là tổng `amount` của các dòng `succeeded`.
+- `payment_events`: chưa có dòng nào tới khi nối cổng. Khi nối VNPay, MoMo: thông báo tới thì ghi bảng này trước (trùng `event_key` thì bỏ qua), kiểm chữ ký, khớp `payments` bằng `merchant_ref`, rồi mới đổi đơn. Đơn trả qua cổng thì dòng `bank_transfer` đang chờ phải thành `expired`, sửa `ghiTien` cùng lúc, không thì tính tiền hai lần. Hoàn một phần, mã giao dịch hoàn: chưa có chỗ ghi.
+- Số tiền và giá từng món vẫn do app gửi lên, máy chủ chưa tự tính lại theo bảng giá.
 
 ## Tài khoản và hồ sơ (28/12/2026)
 

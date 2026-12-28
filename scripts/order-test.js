@@ -63,7 +63,8 @@ check(api('new', Object.assign({}, base, { id: 'ZZZ999', tok: tok() })).error ==
 (async () => {
   if (process.env.CHI_MAY_CHU) { console.log(fails ? fails + ' lỗi' : 'all passed'); process.exit(fails ? 1 : 0); }
   Object.keys(sheets).forEach((k) => delete sheets[k]);
-  const srv = http.createServer((q, r) => { let b = ''; q.on('data', (d) => { b += d; }); q.on('end', () => { const p = Object.fromEntries(new URLSearchParams(b)); r.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }); r.end(gas(p)); }); }).listen(0);
+  let guiMon = null;
+  const srv = http.createServer((q, r) => { let b = ''; q.on('data', (d) => { b += d; }); q.on('end', () => { const p = Object.fromEntries(new URLSearchParams(b)); if (p.items) guiMon = p; r.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }); r.end(gas(p)); }); }).listen(0);
   const API = 'http://localhost:' + srv.address().port + '/x';
   const { chromium } = require('./chu-thuong.js'); const br = await chromium.launch(), ctx = await br.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage(), errs = [];
   p.on('pageerror', (e) => errs.push(e.message));
@@ -77,6 +78,7 @@ check(api('new', Object.assign({}, base, { id: 'ZZZ999', tok: tok() })).error ==
   const st = await p.evaluate(() => ({ qr: !!document.querySelector('.co-qr img'), wait: !!document.querySelector('.co-wait'), demo: /giả lập/.test(document.body.innerText) }));
   check(st.qr && st.wait && !st.demo, 'bước chuyển khoản: QR thật, báo đang chờ trung tâm xác nhận, không còn nút giả lập', st);
   const L2 = api('list', { key: KEY }); check(L2.list.length === 1 && L2.list[0].st === 'wait' && L2.list[0].total > 0, 'đơn đã vào máy chủ (admin thấy) với số tiền ' + t0, L2);
+  const mon = JSON.parse(guiMon ? guiMon.items : '[]'); check(mon.length > 0 && mon.every((x) => x.k && x.name && x.price > 0) && mon[0].cid && mon.reduce((t, x) => t + x.price, 0) >= +guiMon.total, 'đơn gửi kèm từng món: loại, mã khóa, tên, giá', mon);
   /* Vòng chấm 1: mới mở QR chưa phải đơn chờ; bấm "Tôi đã chuyển khoản" mới thành thẻ đơn ở Trang chủ (thay thẻ "chưa mua khóa nào") */
   const rt = await p.evaluate(() => App.loc.hash); await p.evaluate(() => { App.loc.hash = '#/'; }); await p.waitForTimeout(800);
   const h0 = await p.evaluate(() => ({ the: !!document.querySelector('.od-w'), chua: /chưa mua khóa nào/i.test(document.body.innerText) }));
