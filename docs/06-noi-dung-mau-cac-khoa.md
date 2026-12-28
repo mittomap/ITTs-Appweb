@@ -102,9 +102,11 @@ File nghe, hình phát thẳng từ địa chỉ OLMS: OLMS đổi địa chỉ 
 | VSTEP B1 Cấp tốc (`vstep-b1ct`) | chưa có file bài | 0/12 | Đã có lộ trình 12 buổi (roadmap.js) và trang giới thiệu theo Sheet sale 17/12/2026; bài chưa soạn. Khóa Luyện đề cũ (`sessions-vstep-ld.js`) đã bỏ |
 | APTIS A2 tốc độ Bình thường, tự học | `src/js/data/sessions-aptis-a2.js` | 3/36 | Mã bài `aa2-tc-N`. Mỗi bài 3 giờ gồm luyện đề, Nói và Viết tự chấm theo bài mẫu. Bài 4 đến 36 hiện tên, ghi Sắp mở |
 | APTIS A2 tốc độ Nhanh (GĐ1 Foundation) | `src/js/data/sessions-aptis-a2ft.js` | 24/24 | 11, 21 ôn tập; 12 kiểm tra giữa giai đoạn; 22 Mini Test 1 (Core, Đọc, Nghe); 23 Mini Test 2 (Nói, Viết); 24 tổng kết, xét chuyển GĐ2 |
-| APTIS B1 (GĐ2 B1 Target) | `src/js/data/sessions-aptis-b1.js` | 24/24 | buổi 1 theo Handout B1 Booster Buổi 1; Mock giữa khóa và cuối khóa theo lộ trình; buổi 24 xét thi B1 |
-| APTIS B1 Fast Track | `src/js/data/sessions-aptis-b1ft.js` | 16/16 | rút gọn, mỗi buổi gộp 2 kỹ năng; 8 và 16 là bài kiểm tra/đánh giá sẵn sàng |
-| APTIS B2 (GĐ3 B2) | `src/js/data/sessions-aptis-b2.js` | 24/24 | 11 Mock giữa khóa đủ 5 phần (rút gọn); 12 chữa Mock, chọn 2 kỹ năng ưu tiên; 23 Mock cuối khóa; 24 chữa Mock, xét đăng ký thi B2 |
+| APTIS B1 tốc độ Bình thường, tự học | chưa có file | 0/36 | Mới có tên 36 bài (`syllabus-aptis.js`), ghi Sắp mở |
+| APTIS B1 tốc độ Nhanh (GĐ2 B1 Target) | `src/js/data/sessions-aptis-b1ft.js` | 24/24 | buổi 1 theo Handout B1 Booster Buổi 1; Mock giữa khóa và cuối khóa theo lộ trình; buổi 24 xét thi B1 |
+| APTIS B1, bản nháp 16 bài | `src/js/data/sessions-aptis-b1ct.js` | 16/16 | `draft`, học viên không thấy; rút gọn, mỗi buổi gộp 2 kỹ năng; 8 và 16 là bài kiểm tra/đánh giá sẵn sàng |
+| APTIS B2 tốc độ Bình thường, tự học | chưa có file | 0/36 | Mới có tên 36 bài, ghi Sắp mở |
+| APTIS B2 tốc độ Nhanh (GĐ3 B2) | `src/js/data/sessions-aptis-b2ft.js` | 24/24 | 11 Mock giữa khóa đủ 5 phần (rút gọn); 12 chữa Mock, chọn 2 kỹ năng ưu tiên; 23 Mock cuối khóa; 24 chữa Mock, xét đăng ký thi B2 |
 
 Lộ trình từng buổi của 4 khóa APTIS (trước đây chưa có) nằm ở `src/js/data/syllabus-aptis.js`, nạp sau `roadmap.js`; tên buổi, mục tiêu theo Syllabus Aptis nội bộ.
 
@@ -173,12 +175,12 @@ Chung cho mọi khóa:
 - Buổi 12, Task 1: gọi quản lý bằng tên ("Dear Mr Long") theo thói quen công sở Việt Nam, đáp án kết thư "Yours sincerely".
 - Bài mẫu Task 2 buổi 2, 4 dài 256 từ, vừa trên mức 250.
 
-### APTIS A2, tốc độ Bình thường (28/12/2026)
-Người dùng chốt 28/12/2026: ô Bình thường của chặng A1→A2 hiện đủ 36 bài; 24 bài đang có chuyển sang ô Nhanh (`aptis-a2ft`, `altOf: 'aptis-a2'`).
-- Danh sách 36 bài ở `A.SYLLABUS['aptis-a2']` (`syllabus-aptis.js`). Bài nào chưa có trong `A.COURSE_SESSIONS` thì app tự ghi Sắp mở; soạn xong thêm bài là tự mở, không sửa gì khác.
+### APTIS, tốc độ Bình thường (28/12/2026)
+Người dùng chốt 28/12/2026: ô Bình thường của cả 3 chặng hiện đủ 36 bài; 24 bài đã nhập trên OLMS của cả 3 chặng nằm ở ô Nhanh (`aptis-a2ft`, `aptis-b1ft`, `aptis-b2ft`, `altOf` là khóa gốc). Mã bài OLMS giữ nguyên (`aa2-N`, `ab1-N`, `ab2-N`), bài mới là `aa2-tc-N`, `ab1-tc-N`, `ab2-tc-N`.
+- Danh sách 36 bài ở `A.SYLLABUS['aptis-a2']`, `['aptis-b1']`, `['aptis-b2']` (`syllabus-aptis.js`). Bài nào chưa có trong `A.COURSE_SESSIONS` thì app tự ghi Sắp mở; soạn xong thêm bài là tự mở, không sửa gì khác.
 - Số giờ một bài đọc ở `COURSES[].hours` (108 giờ cho 36 bài). Khóa không khai `hours` vẫn tính 2 giờ một bài. Hàm chung: `A.HBM(c)`; web đọc qua ô `gio` của `sync-from-app.js`.
 - Còn bài chưa mở thì tư vấn ghi "Tùy lịch mở bài" thay cho kịp hay chưa kịp.
-- Ai học dở 24 bài cũ (`aa2-N`) thì theo tiếp tốc độ Nhanh, xét một lần (`doiA2` ở `start-stage.js`).
+- Ai học dở 24 bài cũ của chặng nào thì theo tiếp tốc độ Nhanh của chặng đó, xét một lần (`doiCu` ở `start-stage.js`).
 - Chuẩn soạn: lý thuyết, từ vựng trước bài tập; mỗi phần 8 đến 12 phút; lời giải nói vì sao đúng và bẫy ở đâu; gợi ý không lộ đáp án; không có lệnh dành cho lớp học; câu cần chấm chữ hoa thì làm dạng chọn, vì máy chấm chữ gõ không phân biệt hoa thường.
 
 ### APTIS A2, tốc độ Nhanh

@@ -881,6 +881,9 @@ export interface AppCu {
   coBai(c: KhoaHoc): boolean;
   dangSoan(): boolean;
   viaAlt(khoa: string): boolean;
+  startThay(khoa: string): string;
+  tocDoThay(c: KhoaHoc): { id: string; tocdo: string; n: number } | null;
+  hocCho(c: KhoaHoc): { id: string; tocdo: string; n: number } | null;
   courseHasLessons(c: KhoaHoc): boolean;
   courseCover(c: KhoaHoc): string;
   courseThumb(c: KhoaHoc, co: number): string;

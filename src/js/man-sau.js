@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 826d26321c69ad5e */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 44eee2124fae6a47 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -12299,7 +12299,10 @@
     ] });
   }
   function MucLuc({ M }) {
-    const { SS, CID, khoa, S } = M, khach2 = !!(import_app55.A.auth && import_app55.A.auth.guest), goc = import_app55.A.gocChang(khoa), CH = !import_app55.A.examStages ? [] : khach2 ? [goc] : import_app55.A.examStages(khoa.exam, CID).filter((c) => !c.altOf && (c.id === goc.id || import_app55.A.courseHasLessons(c) && import_app55.A.courseAccess(c.id) === "on")), ky = CH.find((c) => c.id === goc.id), UP = import_app55.A.upcomingOf(CID), moHet = !!import_app55.A.store.get().unlockAll;
+    const { SS, CID, khoa, S } = M, khach2 = !!(import_app55.A.auth && import_app55.A.auth.guest), goc = import_app55.A.gocChang(khoa), CH = !import_app55.A.examStages ? [] : khach2 ? [goc] : import_app55.A.examStages(khoa.exam, CID).filter(
+      (c) => !c.altOf && (c.id === goc.id || import_app55.A.tocDoCua(c, CID).some((o2) => !!o2.c && import_app55.A.courseHasLessons(o2.c) && import_app55.A.courseAccess(o2.c.id) === "on"))
+      /* tính cả tốc độ khác: chặng gốc có thể chưa mở bài */
+    ), ky = CH.find((c) => c.id === goc.id), UP = import_app55.A.upcomingOf(CID), moHet = !!import_app55.A.store.get().unlockAll;
     const trong = /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
       SS.map((s, si) => /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(DongBai, { M, s, si }, s.id)),
       UP.slice(0, 3).map((u) => /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("div", { className: "ses", children: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "ses-h st-locked", "aria-disabled": "true", children: [

@@ -9,7 +9,7 @@
   /* Đang có trọn các chặng của kỳ thi, còn hạn */
   const whole = (ex) => items().some((i) => i.bundle === ex && i.left > 0) && path(ex).length > 1;
   A.startWhole = whole;
-  const begun = (ex) => path(ex).some((id) => A.sessionsOf(id).some((s) => A.sessionStats(s).started));
+  const begun = (ex) => { const P = path(ex); return P.concat((A.COURSES || []).filter((c) => c && P.includes(c.altOf)).map((c) => c.id)) /* cả bài của tốc độ khác */.some((id) => A.sessionsOf(id).some((s) => A.sessionStats(s).started)); };
   /* Gói chung VSTEP và APTIS: mua một lần có cả hai, nhưng học viên thường chỉ theo một. profile.focus = { ex, at }: kỳ thi đang theo, đặt khi mua (kỳ thi đã tư vấn), khi chọn chặng bắt đầu, khi đổi mục tiêu.
      Làm bài của kỳ thi khác sau lúc đó thì theo kỳ thi vừa học. A.focusExam(): '' nếu chưa rõ */
   A.setFocus = (ex) => { if (!ex) return; pf().focus = { ex, at: Date.now() }; A.store.save(); };
@@ -67,11 +67,12 @@
   A.startValid = valid;
   A.startLift = (ex, id) => { const T = A.targetField ? A.targetField(ex) : null, c = A.findCourse(id) || {}, i = T && T.set ? T.opts.indexOf(String(T.val)) : -1, j = T ? T.opts.indexOf(String(c.target)) : -1; return i >= 0 && j > i ? String(c.target) : ''; };
   A.startGo = (ex, id) => { const c = A.findCourse(id), len = A.startLift(ex, id); if (!c || !valid(ex, id)) return; A.setStart(ex, id); A.setFocus(ex); if (len) A.setProfile('target:' + ex, len);
-    A.toast(U('stAskDone', { chang: A.changTen(c) }) + (len ? ' ' + U('stLifted', { daura: len }) : ''), 'ok'); };
+    A.toast(U('stAskDone', { chang: A.changTen(c) + (c.altOf && !/tốc độ/.test(A.changTen(c)) ? ', ' + A.tenTocDo(A.speedOf(c)) : '') }) + (len ? ' ' + U('stLifted', { daura: len }) : ''), 'ok'); };
   A.startAskAll = () => (A.examList ? A.examList() : []).map(A.startAsk).join('');
   document.addEventListener('click', (e) => { const q = e.target.closest && e.target.closest('[data-stpick]'); if (q) { e.preventDefault(); A.startPick(q.dataset.stpick); return; } const k = e.target.closest && e.target.closest('[data-stex]'); if (k) { e.preventDefault(); A.setFocus(k.dataset.stex); if (A.rerenderView) A.rerenderView(); return; } const b = e.target.closest && e.target.closest('[data-ststage],[data-stspeed],[data-stgo]'); if (!b) return; e.preventDefault(); const box = b.closest('[data-chbox]');
     if (!b.dataset.stgo) { const chang = b.dataset.ststage, [ex, id] = (chang || b.dataset.stspeed).split('|'), cu = dangChon[ex]; if (!chang || !cu || A.gocChang(A.findCourse(cu)).id !== id) { const dang = A.startOf(ex), nhanh = chang && (dang && A.gocChang(A.findCourse(dang)).id === id ? dang : A.startFast(ex)); dangChon[ex] = nhanh === id ? id : nhanh && A.findCourse(nhanh).altOf === id && valid(ex, nhanh) ? nhanh : chang ? thayRong(id) || id : id; } /* tốc độ đang theo, rồi tốc độ đã chọn ở tư vấn, thì chọn sẵn */
       if (box.closest('#view[data-re]')) A.rerenderView(); /* màn React tự sửa đúng chỗ đổi */ else box.outerHTML = chonHtml(ex);
       const m = document.querySelector(`[data-chbox="${ex}"] [${chang ? 'data-ststage' : 'data-stspeed'}="${ex}|${id}"]`); if (m) m.focus({ preventScroll: true }); return; }
     const ex = b.dataset.stgo, id = dangChon[ex], dx = b.closest('.dlg-back'); if (!id) return; if (dx) { const x = dx.querySelector('.dlg-x'); if (x) x.click(); } A.startGo(ex, id); delete dangChon[ex]; if (A.rerenderView) A.rerenderView(); });
+  if (A.applyOwned) A.applyOwned(); /* A.startThay có rồi thì tính lại khóa đang có (checkout.js nạp trước file này) */
 })(window.App);

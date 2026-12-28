@@ -66,10 +66,11 @@
     return rest.length ? out.concat({ id: '_', title: A.uiTx('grpAll'), sub: '', list: rest }) : out;
   };
   /* Khóa đang học của học viên này: khóa chính (MAIN_COURSE) nếu đã mua, không thì khóa đã mua có bài học, rồi khóa đã mua đầu tiên; chưa mua khóa nào thì '' */
+  A.choMoBai = (c) => A.startOf && A.startOf(c.exam) === c.id && A.sessionsOf(c.id).length < +c.sessions; /* chặng học viên đã chọn, chưa mở đủ bài */
   A.myCourse = () => {
     const own = (A.COURSES || []).filter((c) => c && c.owned); if (!own.length) return '';
     const live = own.filter((c) => A.courseAccess(c.id) === 'on'), pool = live.length ? live : own;
-    const left = (c) => A.sessionsOf(c.id).some((s) => !A.sessionStats(s).done);
+    const left = (c) => A.sessionsOf(c.id).some((s) => !A.sessionStats(s).done) || A.choMoBai(c); /* học hết bài đã mở mà chặng còn bài sắp mở: vẫn ở chặng này, không nhảy lên chặng khó hơn */
     /* Kỳ thi: theo buổi có làm bài gần nhất (chỉ mở xem thì không tính, A.lastWork), rồi kỳ thi của khóa chính. Trong một kỳ thi: chặng sớm nhất của lộ trình (A.goalLegs) còn buổi chưa xong,
        nên Trang chủ, Khóa học, Tiến độ, Lộ trình luôn nói cùng một buổi (22/12/2026) */
     const lx = (A.findCourse(A.lastWork()) || {}).exam, main = (A.findCourse(A.MAIN_COURSE) || {}).exam, EX = [...new Set([A.focusExam && A.focusExam(), lx, main].concat(pool.map((c) => c.exam)).filter(Boolean))].filter((e) => pool.some((c) => c.exam === e));
@@ -91,7 +92,7 @@
     if (on(ls)) return of(ls);
     const k = Object.keys(st.lessons).filter((id) => (st.lessons[id] || {}).last && on(id)).sort((a, b) => st.lessons[b].last - st.lessons[a].last)[0]; return of(k || ls);
   };
-  A.courseAccess = (cid) => { const it = A.account ? A.account().items.find((x) => x.cid === cid) : null; if (it && it.left > 0) return 'on'; if (viaAlt(cid)) return 'on'; if (it) return 'exp'; const c = A.findCourse(cid); return c && c.owned ? 'on' : 'none'; };
+  A.courseAccess = (cid) => { const I = A.account ? A.account().items : [], it = I.find((x) => x.cid === cid) || (A.startThay && I.find((x) => A.startThay(x.cid) === cid)) /* mua lẻ chặng gốc mà chặng đó chưa có bài: học ở tốc độ đã có bài */; if (it && it.left > 0) return 'on'; if (viaAlt(cid)) return 'on'; if (it) return 'exp'; const c = A.findCourse(cid); return c && c.owned ? 'on' : 'none'; };
   /* Có khóa nhịp nhanh cũ còn hạn (altOf) mà khóa đó chưa có bài trên app: mở chặng gốc để có bài học ngay, không để hạn trôi */
   const viaAlt = A.viaAlt = (cid) => !!A.account && A.account().items.some((x) => x.left > 0 && (A.findCourse(x.cid) || {}).altOf === cid && !A.sessionsOf(x.cid).length);
   /* Buổi có free = '1' (trình soạn › Thông tin buổi › Ai được học): mở cho mọi người, không cần mua khóa hay học theo thứ tự. Đang dùng cho 3 buổi mẫu TOEIC 450 */
@@ -154,7 +155,7 @@
     const sesCard = (s, small) => { const st = A.sessionStats(s); return { s, small, pct: st.prog, started: st.started }; };
     if (my && A.courseAccess(my) === 'exp') return { note: U('heroExp', { khoa: kh }), href: A.url.course(c.id), btn: U('heroExpBtn'), c, renew: my, small: U('sideMineC'), soon: 1, side: U('heroExpBtn') };
     /* Học xong hết các buổi đang có: không mời "Học tiếp" buổi cuối nữa */
-    if (my && ns && A.sessionStats(ns).done) { const more = A.courseDoneN(c) < A.courseTotalN(c), mk = !more && (A.MOCKS || []).some((t) => A.examOf(t) === c.exam); return { note: U(more ? 'heroWait' : 'heroDone', { khoa: kh }), href: mk ? A.url.khoThi(c.exam) : A.url.course(c.id), btn: U(mk ? 'heroDoneBtn' : 'heroWaitBtn'), c, small: U('sideMineC'), soon: 1, side: U(more ? 'heroWaitSide' : 'heroDoneSide') }; }
+    if (my && ns && A.sessionStats(ns).done) { const more = A.courseDoneN(c) < A.courseTotalN(c), mk = !more && (A.MOCKS || []).some((t) => A.examOf(t) === c.exam); const cho = more && A.hocCho ? A.hocCho(c) : null; if (cho) return { note: U('heroWait', { khoa: kh }), href: '#/khoa-hoc/' + cho.id, btn: U('sesSoonAltGo', cho), c, small: U('sideMineC'), soon: 1, side: U('heroWaitSide') }; return { note: U(more ? 'heroWait' : 'heroDone', { khoa: kh }), href: mk ? A.url.khoThi(c.exam) : A.url.course(c.id), btn: U(mk ? 'heroDoneBtn' : 'heroWaitBtn'), c, small: U('sideMineC'), soon: 1, side: U(more ? 'heroWaitSide' : 'heroDoneSide') }; }
     if (my && ns) return Object.assign(sesCard(ns, U('sideMine')), { note: U('heroMine', { khoa: kh }), href: A.url.lesson(ns.id), btn: `${A.sessionStats(ns).started ? 'Học tiếp' : 'Bắt đầu'} Bài ${ns.no}`, c, mine: 1 });
     if (my) return { note: U('heroSoon', { khoa: kh }), href: A.url.course(c.id), btn: U('heroSoonBtn'), c, small: U('sideMineC'), soon: 1, side: U('heroSoonSide') };
     /* Chưa mua khóa nào: học thử các buổi đầu (RULES.trialSes) của khóa chính; học thử xong thì mời chọn khóa */
@@ -191,7 +192,7 @@
   /* Kỳ thi đang xem ở Luyện tập, Thi thử, Tiến độ: chọn một lần, sang trang kia vẫn giữ (theo tab trình duyệt) */
   A.pickExam = (ex) => { if (ex) sessionStorage.setItem('itts-ex', ex); const v = sessionStorage.getItem('itts-ex'); return v && A.examList().includes(v) ? v : A.startExam(); };
   /* Khóa học thử của kỳ thi: khóa chính (B1) nếu có bài, không thì khóa đầu tiên có bài trong lộ trình */
-  A.trialCourse = (exam) => { const P = (A.pathOf ? A.pathOf(exam) : []).map(A.findCourse).filter((c) => c && A.courseHasLessons(c)); return (exam === 'VSTEP' && A.findCourse(A.MAIN_COURSE)) || P.find((c) => /b1$/.test(c.id)) || P[0] || (exam && A.pathOf ? A.findCourse(A.pathOf(exam)[0]) : null) || A.findCourse(A.MAIN_COURSE); };
+  A.trialCourse = (exam) => { const P = (A.pathOf ? A.pathOf(exam) : []).map((id) => A.findCourse((A.startThay && A.startThay(id)) || id) /* chặng gốc chưa có bài thì học thử ở tốc độ đã có bài */).filter((c) => c && A.courseHasLessons(c)); return (exam === 'VSTEP' && A.findCourse(A.MAIN_COURSE)) || P.find((c) => /-b1(ft)?$/.test(c.id)) || P[0] || (exam && A.pathOf ? A.findCourse(A.pathOf(exam)[0]) : null) || A.findCourse(A.MAIN_COURSE); };
   /* ---------- Trang chủ ---------- */
   /* Dòng Mentor ở Trang chủ (anh chọn 18/12/2026, chuyên gia điện thoại: tab Mentor + dòng ở Trang chủ; người duyệt 22/12/2026): tài khoản đã đăng nhập.
      A.homeMentorState() trả { k (mã trạng thái), top (đặt ngay dưới lời chào), t, sub, on } hoặc null:
@@ -237,7 +238,7 @@
     const own = A.COURSES.filter((c) => c.owned && c.exam === ex), on = own.filter((c) => A.courseAccess(c.id) === 'on'), P = A.pathOf ? A.pathOf(ex) : [], rk = (c) => { const i = P.indexOf(c.id); return i >= 0 ? i : c.altOf && P.includes(c.altOf) ? P.indexOf(c.altOf) + 0.5 : 99; };
     /* Mỗi chặng tính đúng một chương trình: tốc độ học viên đang theo, rồi cùng tốc độ với chặng đang theo, rồi chặng gốc; chặng chưa có bài nào thì lấy tốc độ đã có bài (28/12/2026) */
     const s1 = A.startOf ? A.startOf(ex) : '', sp1 = s1 ? A.speedOf(A.findCourse(s1)) : 'mid', goc = (c) => (P.includes(c.altOf) ? c.altOf : c.id), O = (on.length ? on : own).sort((a, b) => rk(a) - rk(b));
-    const L = [...new Set(O.map(goc))].map((g) => { const N = O.filter((c) => goc(c) === g), co = N.filter((c) => A.courseHasLessons(c)), T = co.length ? co : N; return T.find((c) => c.id === s1) || T.find((c) => sp1 !== 'mid' && A.speedOf(c) === sp1) || T.find((c) => c.id === g) || T[0]; });
+    const L = [...new Set(O.map(goc))].map((g) => { const N = O.filter((c) => goc(c) === g), co = N.filter((c) => A.courseHasLessons(c)), T = co.length ? co : N; return T.find((c) => c.id === s1) || (s1 && sp1 === 'mid' && N.find((c) => c.id === g)) /* đang theo Bình thường: chặng sau cũng Bình thường, kể cả khi chưa mở bài, để tổng số bài khớp Tư vấn */ || T.find((c) => sp1 !== 'mid' && A.speedOf(c) === sp1) || T.find((c) => c.id === g) || T[0]; });
     { const s0 = (A.startOf ? A.startOf(ex) : '') || (L.length > 1 && !did(L[0]) ? (L.find(did) || {}).id : '') /* chưa chọn chặng bắt đầu, đã làm bài ở chặng trên mà chưa động tới chặng dưới: tính từ chặng đang học */, i0 = L.findIndex((c) => c.id === s0); if (i0 > 0) L.splice(0, i0); } /* chặng thấp hơn chỗ bắt đầu: vẫn mở được, không tính vào lộ trình */
     const g = String((A.targetField ? A.targetField(ex).val : '') || ''), k = L.findIndex((c) => String(c.target) === g), cut = k < 0 ? L : L.slice(0, k + 1);
     const met = k >= 0 && k < L.length - 1 && cut.every((c) => A.courseHasLessons(c) && A.courseDoneN(c) >= A.courseTotalN(c));

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 826d26321c69ad5e */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 44eee2124fae6a47 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -1499,11 +1499,11 @@
       return N.find((x) => GL.L.some((c) => c.id === x.c.id)) || N.find((x) => x.done) || N.find((x) => x.c === g) || N[0];
     }), RL = GL.L.map((c) => rk(A.gocChang(c)));
     const phuChang = (x) => {
-      const it = IT.find((y) => y.cid === x.c.id), v = rk(A.gocChang(x.c)), truoc = RL.length > 0 && v < Math.min(...RL);
+      const it = IT.find((y) => y.cid === x.c.id), v = rk(A.gocChang(x.c)), truoc = RL.length > 0 && v < Math.min(...RL), sau = RL.length > 0 && v < 99 && v > Math.max(...RL);
       return [
-        truoc ? "" : x.c.altOf || SS.some((y) => y.c.altOf === x.c.id) ? A.tenTocDo(A.speedOf(x.c)) : "",
+        truoc || sau && !x.done ? "" : x.c.altOf || SS.some((y) => y.c.altOf === x.c.id) ? A.tenTocDo(A.speedOf(x.c)) : "",
         thay(chu("ownedDone", "Đã học {n}/{tong} bài"), { n: x.done, tong: x.c.sessions }),
-        RL.length && v < 99 && v > Math.max(...RL) ? thay(chu("ownPast", "Sau mục tiêu {daura}"), { daura: dich }) : truoc ? chu("ownPre", "Trước mức bắt đầu") : "",
+        sau ? thay(chu("ownPast", "Sau mục tiêu {daura}"), { daura: dich }) : truoc ? chu("ownPre", "Trước mức bắt đầu") : "",
         soHan > 1 && it && it.end ? it.left > 0 ? it.wait ? A.endTx(it) : t2("ownTill", { ngay: A.endTx(it) }) : hetHan : ""
       ].filter(Boolean).join(" · ");
     };
@@ -3364,7 +3364,7 @@
     const nhanO = (c) => C && C.id === c.id && !hoi ? ["t-red", t6("ownOn")] : con(c) && xongChang(c) ? ["t-grn", t6("ckDone")] : !C && !hoi && !khach2() && c.owned && A.startOf(ex) === c.id ? ["t-gray", t6("spFollow")] : null;
     const nhanChang = (g) => {
       const ac = A.courseAccess(g.id);
-      return !A.courseHasLessons(g) && !A.viaAlt(g.id) ? ["t-gray", t6("stageSoon")] : hoc && ac === "exp" ? ["t-red", t6("mapExp")] : hoc && ac === "none" ? ["t-gray", "Chưa mua"] : null;
+      return !A.courseHasLessons(g) && !A.viaAlt(g.id) && !A.startThay(g.id) ? ["t-gray", t6("stageSoon")] : hoc && ac === "exp" ? ["t-red", t6("mapExp")] : hoc && ac === "none" ? ["t-gray", "Chưa mua"] : null;
     };
     const ghiChu = (c) => {
       const G3 = A.goalLegs(ex), P = A.pathOf(ex), rk = (x) => P.indexOf(x.altOf || x.id), R = G3.L.map(rk), v = rk(c);
@@ -4518,7 +4518,7 @@
       }
     });
     const tuVan = A.goalState.on();
-    const XS = A.tuVan.kyThi(), ex = chonKy(XS), duong = A.pathOf(ex).map((id) => A.findCourse(id)).filter((c) => !!c && A.courseHasLessons(c)).map((c) => c), hop = K().changHop(ex), L1 = K().baiDau(hop.length ? hop : duong.map((c) => c.id)), TC = A.tryCount(ex), lo = ex.toLowerCase(), mix = A.PRACTICE.find((t7) => t7 && t7.skill === "mixed" && A.guestCan("p", t7.id) && A.testExam("p", t7.id) === ex), MD = A.modBan();
+    const XS = A.tuVan.kyThi(), ex = chonKy(XS), duong = A.pathOf(ex).map((id) => A.findCourse(A.startThay(id) || id)).filter((c) => !!c && A.courseHasLessons(c)).map((c) => c), hop = K().changHop(ex), L1 = K().baiDau(hop.length ? hop : duong.map((c) => c.id)), TC = A.tryCount(ex), lo = ex.toLowerCase(), mix = A.PRACTICE.find((t7) => t7 && t7.skill === "mixed" && A.guestCan("p", t7.id) && A.testExam("p", t7.id) === ex), MD = A.modBan();
     const module = A.gModsSection(
       het ? MD : MD.slice(0, 3),
       U("gModsTry", "Thử ngay module luyện thêm"),
@@ -4790,7 +4790,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { className: "muted", children: U("gCcWkNote", "Số tuần tính khi học {gio} giờ mỗi ngày", { gio: so(hpd) }) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "gx-legc", children: duong.map((c, i) => {
-          const hopVoi = (A.COURSE_INFO[c.id] || {}).fit, s = A.courseHasLessons(c) ? A.sessionsOf(c.id)[0] : null, dai = U("gCcDurMo", "{buoi} bài · khoảng {tuan} tuần", { buoi: "", tuan: A.goalLegWeeks(c.id, hpd) }).replace(" bài", A.sesTx(c)).replace("", String(c.sessions));
+          const hopVoi = (A.COURSE_INFO[c.id] || {}).fit, thu = A.findCourse(A.startThay(c.id)) || c, s = A.courseHasLessons(thu) ? A.sessionsOf(thu.id)[0] : null, dai = U("gCcDurMo", "{buoi} bài · khoảng {tuan} tuần", { buoi: "", tuan: A.goalLegWeeks(c.id, hpd) }).replace(" bài", A.sesTx(c)).replace("", String(c.sessions));
           return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(
             OChang,
             {

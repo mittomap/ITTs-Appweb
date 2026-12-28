@@ -60,7 +60,9 @@
   /* Các chặng tính vào mục tiêu: A.goalLegs (views/pages.js), chung với trang Khóa học */
   const tenThi = () => { const c = A.findCourse(A.myCourse()); return c && c.exam ? ' ' + c.exam : ''; }; /* học từ hai kỳ thi trở lên: số ngày phải nói là kỳ nào */
   const legs = () => { const my = A.myCourse(), c = my && A.findCourse(my); if (!c) return []; const L = A.goalLegs(c.exam).L.map((x) => x.id); return L.length ? L : [my]; };
-  const MS = () => (A.myCourse() ? [].concat(...legs().map((id) => A.sessionsOf(id))) : A.sessionsOf(A.MAIN_COURSE).slice(0, Math.max(0, A.rule('trialSes')))); /* chưa mua khóa: chỉ các buổi học thử */
+  /* Chặng đang học còn bài sắp mở thì chưa xếp bài của chặng sau: lịch không được đưa học viên từ Bài 3 của A1 → A2 thẳng lên A2 → B1 (28/12/2026) */
+  const tiep = () => { const L = legs(), i = L.findIndex((id) => A.choMoBai && A.choMoBai(A.findCourse(id))); return i < 0 ? L : L.slice(0, i + 1); };
+  const MS = () => (A.myCourse() ? [].concat(...tiep().map((id) => A.sessionsOf(id))) : A.sessionsOf(A.MAIN_COURSE).slice(0, Math.max(0, A.rule('trialSes')))); /* chưa mua khóa: chỉ các buổi học thử */
   const soonN = () => (A.myCourse() ? legs().reduce((n, id) => n + Math.max(0, A.courseTotalN(A.findCourse(id)) - A.sessionsOf(id).length), 0) : 0); /* buổi trong lộ trình nhưng bài chưa mở trên app */
   /* Đề luyện, thi thử, Luyện nhanh trong lộ trình là đề VSTEP: chỉ xếp khi đang học VSTEP (học cả hai kỳ mà đang ở APTIS thì không trộn đề VSTEP vào) */
   const vOn = () => { const c = A.findCourse(A.myCourse() || ''); return c ? c.exam === 'VSTEP' : A.myExams(A.examList()).includes('VSTEP'); };

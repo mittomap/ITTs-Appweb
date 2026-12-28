@@ -4,7 +4,7 @@ const B = process.env.BASE || 'http://localhost:8765/index.html';
 let fail = 0; const ok = (t, c, x) => { if (!c) fail++; console.log((c ? 'OK  ' : 'LỖI ') + t + (c || x == null ? '' : ': ' + JSON.stringify(x).slice(0, 300))); };
 (async () => {
   /* Dữ liệu: bài mang nhãn OLMS phải đúng là bản công cụ kéo về; ai sửa tay sau đó thì phải chạy lại công cụ (hoặc bỏ bài khỏi data/nguon.js) */
-  global.window = { App: {} }; const D = path.join(R, 'src/js/data/'), A = window.App, { hash } = require('./olms/cap-nhat.js'), GOC = require('./olms/tep.js').goc, moc = require('./olms/moc.json'), C = ['vstep-a2', 'vstep-b1', 'vstep-b2', 'aptis-a2', 'aptis-b1', 'aptis-b2'];
+  global.window = { App: {} }; const D = path.join(R, 'src/js/data/'), A = window.App, { hash } = require('./olms/cap-nhat.js'), GOC = require('./olms/tep.js').goc, moc = require('./olms/moc.json'), C = ['vstep-a2', 'vstep-b1', 'vstep-b2', 'aptis-a2ft', 'aptis-b1ft', 'aptis-b2ft'];
   C.forEach((c) => require(D + 'sessions-' + c + '.js')); require(D + 'nguon.js'); A.PRACTICE = []; require(D + 'practice-olms.js');
   C.forEach((c) => GOC(c === 'vstep-b1' ? A.VSTEP_SESSIONS : A.COURSE_SESSIONS[c])); /* ảnh, file nghe đã nén trong app: so bằng địa chỉ OLMS */
   const S = { ...A.COURSE_SESSIONS, 'vstep-b1': A.VSTEP_SESSIONS }, sai = [];

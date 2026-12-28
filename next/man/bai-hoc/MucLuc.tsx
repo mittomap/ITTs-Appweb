@@ -267,7 +267,7 @@ export function MucLuc({ M }: { M: MayBaiHoc }) {
       ? []
       : khach
         ? [goc]
-        : A.examStages(khoa.exam, CID).filter((c) => !c.altOf && (c.id === goc.id || (A.courseHasLessons(c) && A.courseAccess(c.id) === 'on'))),
+        : A.examStages(khoa.exam, CID).filter((c) => !c.altOf && (c.id === goc.id || A.tocDoCua(c, CID).some((o) => !!o.c && A.courseHasLessons(o.c) && A.courseAccess(o.c.id) === 'on')) /* tính cả tốc độ khác: chặng gốc có thể chưa mở bài */),
     ky = CH.find((c) => c.id === goc.id),
     UP = A.upcomingOf(CID),
     moHet = !!A.store.get().unlockAll;

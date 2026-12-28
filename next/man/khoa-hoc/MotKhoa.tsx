@@ -31,6 +31,7 @@ const TiepBai = ({ c, s, cls, co }: { c: string; s: { id: string; no: number }; 
 /* ---------- Khối đầu trang ---------- */
 function DauDangHoc({ ex, c, bam }: { ex: string; c: KhoaHoc; bam: (c: KhoaHoc, e: MouseEvent) => void }) {
   const nx = baiToi(c),
+    cho = nx ? null : A.hocCho(c) /* hết bài đang mở: học tiếp ở tốc độ khác trong lúc chờ */,
     G = A.goalLegs(ex).L,
     at = G.findIndex((x) => x.id === c.id),
     bac = at >= 0 && G.length > 1 ? bacCua(G) : null; /* bậc thang các chặng tới mục tiêu, như thẻ ở trang Khóa học: bấm bậc nào thì mở chặng đó */
@@ -54,7 +55,15 @@ function DauDangHoc({ ex, c, bam }: { ex: string; c: KhoaHoc; bam: (c: KhoaHoc, 
           </>
         ) : null
       }
-      nut={nx ? <TiepBai c="course-go" s={nx} cls="b-r" co={18} /> : null}
+      nut={
+        nx ? (
+          <TiepBai c="course-go" s={nx} cls="b-r" co={18} />
+        ) : cho ? (
+          <a className="btn b-r" href={'#/khoa-hoc/' + cho.id}>
+            {t('sesSoonAltGo', cho)}
+          </a>
+        ) : null
+      }
     />
   );
 }
@@ -464,10 +473,12 @@ function MotKhoa({ id, theoKy, c0, noi }: { id: string; theoKy: boolean; c0: Kho
         ? ['t-grn', t('ckDone')]
         : !C && !hoi && !khach() && c.owned && A.startOf(ex) === c.id
           ? ['t-gray', t('spFollow')]
-          : null;
+          : !A.courseHasLessons(c) && A.startThay(c.id)
+            ? ['t-gray', t('stageSoon')]
+            : null;
   const nhanChang = (g: KhoaHoc): [string, string] | null => {
     const ac = A.courseAccess(g.id);
-    return !A.courseHasLessons(g) && !A.viaAlt(g.id)
+    return !A.courseHasLessons(g) && !A.viaAlt(g.id) && !A.startThay(g.id)
       ? ['t-gray', t('stageSoon')]
       : hoc && ac === 'exp'
         ? ['t-red', t('mapExp')]

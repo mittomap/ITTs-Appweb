@@ -306,11 +306,12 @@ export function TheMucTieu({ ex }: { ex: string }) {
   const phuChang = (x: (typeof SS)[0]) => {
     const it = IT.find((y) => y.cid === x.c.id),
       v = rk(A.gocChang(x.c)),
-      truoc = RL.length > 0 && v < Math.min(...RL);
+      truoc = RL.length > 0 && v < Math.min(...RL),
+      sau = RL.length > 0 && v < 99 && v > Math.max(...RL);
     return [
-      truoc ? '' : x.c.altOf || SS.some((y) => y.c.altOf === x.c.id) ? A.tenTocDo(A.speedOf(x.c)) : '',
+      truoc || (sau && !x.done) /* chặng chưa theo thì chưa cần ghi tốc độ */ ? '' : x.c.altOf || SS.some((y) => y.c.altOf === x.c.id) ? A.tenTocDo(A.speedOf(x.c)) : '',
       thay(chu('ownedDone', 'Đã học {n}/{tong} bài'), { n: x.done, tong: x.c.sessions }),
-      RL.length && v < 99 && v > Math.max(...RL)
+      sau
         ? thay(chu('ownPast', 'Sau mục tiêu {daura}'), { daura: dich })
         : truoc
           ? chu('ownPre', 'Trước mức bắt đầu')
@@ -327,6 +328,7 @@ export function TheMucTieu({ ex }: { ex: string }) {
       LG.findIndex((c) => c.id === cur.c.id),
     ),
     xong = !het && !nx && cur.S.length > 0 && LG.every(xongChang),
+    cho = het || hoi || nx ? null : A.hocCho(cur.c),
     keTiep = LG[iC + 1],
     bac = hoi ? null : bacCua(LG);
   const sap = !het && !!best && !best.wait && best.left <= 14; /* sắp hết hạn mới nhắc gia hạn bằng nút; còn xa thì chỉ là một dòng link */
@@ -371,7 +373,7 @@ export function TheMucTieu({ ex }: { ex: string }) {
               : xong
                 ? t('hzGoalDone', { muc: dich })
                 : cur.S.length && !hoi
-                  ? t('hzAllDone')
+                  ? t(A.upcomingOf(cur.c.id).length ? 'hzOpenDone' : 'hzAllDone')
                   : tenDich
         }
         phu={
@@ -415,6 +417,10 @@ export function TheMucTieu({ ex }: { ex: string }) {
               <a className="btn b-r" href={A.url.lesson(nx.id)}>
                 {t(A.sessionStats(nx).started ? 'hzGoOn' : 'hzStart') + ' '}
                 <Icon ve="next" s={18} />
+              </a>
+            ) : cho ? (
+              <a className="btn b-r" href={'#/khoa-hoc/' + cho.id}>
+                {t('sesSoonAltGo', cho)}
               </a>
             ) : xong ? (
               <a className="btn b-r" href={A.url.khoThi(cur.c.exam)}>
