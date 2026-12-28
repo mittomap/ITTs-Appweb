@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 28/12/2026
 
+- **Khóa chính của `app_accounts`, `app_profiles`, `app_account_grants` là `id`**, không dùng số điện thoại (anh). docs/luong/next-postgres.md mục Tài khoản và hồ sơ.
 - **Bảng `app_profiles` giữ thông tin cá nhân học viên**, quan hệ 1 - 1 với `app_accounts` (anh: "thêm 1 bảng profile giữ thông tin cá nhân học viên chứ không bỏ vào data"). Bản Next.js. docs/luong/next-postgres.md mục Tài khoản và hồ sơ.
 - **Thi thử chia ba tab** theo kỳ thi, cùng hàng tab với Luyện tập (anh: "nguyên tắc đồng bộ"). docs/02 mục 5.
 - **Menu trái có nhánh Kho đề** mở, gập được, bên trong là từng kỳ thi, thay cho mục Luyện tập (máy tính, học viên có từ hai kỳ thi). docs/02 mục 3.
