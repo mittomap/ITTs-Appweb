@@ -46,7 +46,6 @@ export function TheDe({
       <div className="tc-top">
         {hinh}
         <span className="tc-kind">{loai}</span>
-        <Html h={A.nguonDe ? A.nguonDe(id) : ''} />
         {tt ? <span className={'tc-st ' + (dang ? 'on' : 'ok')}>{tt}</span> : null}
       </div>
       <h3 title={ten}>{ten}</h3>
@@ -55,6 +54,7 @@ export function TheDe({
         {so.filter(Boolean).map((x, i) => (
           <span key={i}>{x}</span>
         ))}
+        <Html h={A.nguonDe ? A.nguonDe(id) : ''} /> {/* nhãn cho đội kiểm nội dung: không chen vào hàng đầu, chỗ đó để loại đề và điểm */}
         {xem ? (
           <a className="tc-see" href={xem}>
             {A.uiTx('tcView')}

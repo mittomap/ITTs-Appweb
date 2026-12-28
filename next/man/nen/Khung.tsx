@@ -17,20 +17,58 @@ const Logo = () => (
     </span>
   </a>
 );
+const SoBai = ({ n }: { n: number }) =>
+  n ? (
+    <i className="nav-n" title={A.uiTx('hwBadge', { n })}>
+      {n}
+    </i>
+  ) : null;
+/* Nhánh Kho đề ở menu trái: bấm hàng cha để mở, gập (data-navkho: app.js), hàng con mở từng kho */
+function Nhanh({ x }: { x: MucMenu }) {
+  return (
+    <div className="nav-cay">
+      <button
+        type="button"
+        className={'nav-a nav-cha' + (x.trong ? ' trong' : '')}
+        data-navkho=""
+        data-tour-at={x.tour}
+        aria-expanded={x.mo}
+        aria-controls={x.mo ? 'nav-kho' : undefined}
+        aria-current={x.on ? 'true' : 'false'}
+      >
+        <Icon ve={x.icon} s={20} />
+        <span>{x.ten}</span>
+        <SoBai n={x.so} />
+        <i className="chev">
+          <Icon ve="down" s={16} />
+        </i>
+      </button>
+      {x.mo ? (
+        <div className="nav-con" id="nav-kho" role="group" aria-label={x.ten}>
+          {x.con!.map((c) => (
+            <a key={c.href} className="nav-a nav-kho" href={c.href} aria-label={c.ngan} aria-current={c.on ? 'page' : 'false'}>
+              <span>{c.ten}</span>
+            </a>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
 function Menu({ L, lop }: { L: MucMenu[]; lop: 'nav-a' | 'tab' | 'g-tn' }) {
   return (
     <>
-      {L.map((x) => (
-        <a key={x.ten + (x.lop || '')} className={lop + (x.lop ? ' ' + x.lop : '')} href={x.href} data-tour-at={x.tour} aria-label={x.ten} aria-current={x.on ? 'page' : 'false'}>
-          <Icon ve={x.icon} s={lop === 'nav-a' ? 20 : 22} />
-          <span>{lop === 'nav-a' ? x.ten : x.ngan}</span>
-          {x.so ? (
-            <i className="nav-n" title={A.uiTx('hwBadge', { n: x.so })}>
-              {x.so}
-            </i>
-          ) : null}
-        </a>
-      ))}
+      {L.map((x) =>
+        x.con ? (
+          <Nhanh key={x.ten} x={x} />
+        ) : (
+          <a key={x.ten + (x.lop || '')} className={lop + (x.lop ? ' ' + x.lop : '')} href={x.href} data-tour-at={x.tour} aria-label={x.ten} aria-current={x.on ? 'page' : 'false'}>
+            <Icon ve={x.icon} s={lop === 'nav-a' ? 20 : 22} />
+            <span>{lop === 'nav-a' ? x.ten : x.ngan}</span>
+            <SoBai n={x.so} />
+          </a>
+        ),
+      )}
     </>
   );
 }

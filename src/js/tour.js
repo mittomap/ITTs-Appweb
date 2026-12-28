@@ -22,7 +22,7 @@
     today: { name: 'Trang chủ: Việc hôm nay' },
     odds: { name: 'Trang chủ: Nhà tiên tri (khả năng đạt)' },
     courses: { name: 'Menu: Khóa học', side: 'right' },
-    practice: { name: 'Menu: Luyện tập', side: 'right' },
+    practice: { name: 'Menu: Luyện tập (Kho đề)', side: 'right' },
     mock: { name: 'Menu: Thi thử', side: 'right' },
     modules: { name: 'Menu: Module khác', side: 'right' },
     examreg: { name: 'Menu: Đăng ký thi (điện thoại: chỉ khi chưa có gói Mentor dùng được; có gói thì tab Mentor thay chỗ, Đăng ký thi mở ở Hồ sơ)', side: 'right' },

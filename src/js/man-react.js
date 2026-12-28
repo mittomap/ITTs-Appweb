@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 4eedf57cc5364d84 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu d52b75c0018a4352 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -446,12 +446,38 @@
   var import_jsx_runtime4 = __toESM(require_jsx_runtime());
   var TEN_LOGO = "The Tutors – You deserve better";
   var Logo = () => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { className: "brand", href: "#/", "aria-label": TEN_LOGO + ", về trang chủ", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "brand-logo", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("img", { className: "lg-light", src: A.LOGO, alt: TEN_LOGO, width: "160", height: "82" }) }) });
+  var SoBai = ({ n }) => n ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("i", { className: "nav-n", title: A.uiTx("hwBadge", { n }), children: n }) : null;
+  function Nhanh({ x }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "nav-cay", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+        "button",
+        {
+          type: "button",
+          className: "nav-a nav-cha" + (x.trong ? " trong" : ""),
+          "data-navkho": "",
+          "data-tour-at": x.tour,
+          "aria-expanded": x.mo,
+          "aria-controls": x.mo ? "nav-kho" : void 0,
+          "aria-current": x.on ? "true" : "false",
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { ve: x.icon, s: 20 }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: x.ten }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(SoBai, { n: x.so }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("i", { className: "chev", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { ve: "down", s: 16 }) })
+          ]
+        }
+      ),
+      x.mo ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "nav-con", id: "nav-kho", role: "group", "aria-label": x.ten, children: x.con.map((c) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { className: "nav-a nav-kho", href: c.href, "aria-label": c.ngan, "aria-current": c.on ? "page" : "false", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: c.ten }) }, c.href)) }) : null
+    ] });
+  }
   function Menu({ L: L3, lop }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_jsx_runtime4.Fragment, { children: L3.map((x) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("a", { className: lop + (x.lop ? " " + x.lop : ""), href: x.href, "data-tour-at": x.tour, "aria-label": x.ten, "aria-current": x.on ? "page" : "false", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { ve: x.icon, s: lop === "nav-a" ? 20 : 22 }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: lop === "nav-a" ? x.ten : x.ngan }),
-      x.so ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("i", { className: "nav-n", title: A.uiTx("hwBadge", { n: x.so }), children: x.so }) : null
-    ] }, x.ten + (x.lop || ""))) });
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_jsx_runtime4.Fragment, { children: L3.map(
+      (x) => x.con ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Nhanh, { x }, x.ten) : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("a", { className: lop + (x.lop ? " " + x.lop : ""), href: x.href, "data-tour-at": x.tour, "aria-label": x.ten, "aria-current": x.on ? "page" : "false", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { ve: x.icon, s: lop === "nav-a" ? 20 : 22 }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: lop === "nav-a" ? x.ten : x.ngan }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(SoBai, { n: x.so })
+      ] }, x.ten + (x.lop || ""))
+    ) });
   }
   function TheHoc() {
     var _a;

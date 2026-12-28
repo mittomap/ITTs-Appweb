@@ -157,7 +157,7 @@
 
       P(H, 'Luyện tập', 'luyen-tap', 'Trang Luyện tập',
         'Ở đây có các đề rút gọn theo đúng dạng bài thi. Bạn luyện riêng từng kỹ năng, hoặc làm đề Tổng hợp có nhiều dạng bài. Phần Đọc và Nghe được chấm ngay theo thang 10, phần Viết và Nói có bài mẫu để bạn tự chấm. Khi có khóa còn hạn, bạn làm được mọi đề của kỳ thi đó. Khi chưa có khóa, bạn làm thử được vài đề.', [
-          I('Kho đề', 'Mỗi kỳ thi có một kho đề riêng, bấm tên kho để đổi. Hàng này đứng yên khi bạn trượt trang. Trên máy tính, menu bên trái cũng có sẵn từng kho. Nếu bạn chỉ có khóa TOEIC thì trang mở thẳng Kho đề TOEIC, không có hàng này.', 'kho'),
+          I('Kho đề', 'Mỗi kỳ thi có một kho đề riêng, bấm tên kho để đổi. Hàng này đứng yên khi bạn trượt trang. Trên máy tính, menu bên trái có nhánh Kho đề, bấm mũi tên để mở hoặc gập. Nếu bạn chỉ có khóa TOEIC thì trang mở thẳng Kho đề TOEIC, không có hàng này.', 'kho'),
           I('Lọc theo kỹ năng', 'Trong mỗi kho, bạn chọn Nghe, Đọc, Viết, Nói hoặc Tổng hợp.', 'css:#pr-filter .filters'),
           I('Luyện nhanh 5 phút', 'App chọn 5 câu theo dạng bạn còn yếu, rất hợp để giữ chuỗi vào ngày bận. Dòng Nên luyện thêm bên dưới cho biết dạng câu yếu nhất, bạn bấm vào là luyện được ngay. Bảng điểm mạnh, yếu đầy đủ nằm ở trang Tiến độ.', 'daily'),
           I('Thẻ đề', 'Mỗi thẻ ghi thời gian, nội dung, mức độ và điểm cao nhất của bạn. Bấm Bắt đầu để làm.', 'box:Reading mini test 1'),

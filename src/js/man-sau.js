@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 4eedf57cc5364d84 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu d52b75c0018a4352 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3135,13 +3135,14 @@
           /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "tc-top", children: [
             hinh,
             /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { className: "tc-kind", children: loai }),
-            /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_html12.Html, { h: import_app17.A.nguonDe ? import_app17.A.nguonDe(id) : "" }),
             tt ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { className: "tc-st " + (dang ? "on" : "ok"), children: tt }) : null
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("h3", { title: ten, children: ten }),
           ta ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { title: ta, children: ta }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "tc-facts", children: [
             so2.filter(Boolean).map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { children: x }, i)),
+            /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_html12.Html, { h: import_app17.A.nguonDe ? import_app17.A.nguonDe(id) : "" }),
+            " ",
             xem ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("a", { className: "tc-see", href: xem, children: import_app17.A.uiTx("tcView") }) : null
           ] }),
           khoa ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_html12.Html, { h: import_app17.A.guestLockLine(0, ky) }) : /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "tc-acts", children: chan })

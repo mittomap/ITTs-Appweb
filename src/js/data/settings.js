@@ -887,7 +887,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     ownedAllDone: 'Đã học xong chặng này',
     ownedDone: 'Đã học {n}/{tong} bài',
     modPaused: 'Tạm khóa vì bạn chưa có khóa học còn hạn',
-    prKho: 'Kho đề {kythi}', prKhoAria: 'Chọn kho đề', prKhoNo: 'Bạn chưa có khóa {can} nên app mở kho đề {kythi}.', prKhoNoB: 'Xem khóa {can}', /* tab ở trang Luyện tập, mỗi kỳ thi một kho */
+    navKho: 'Kho đề', prKho: 'Kho đề {kythi}', prKhoAria: 'Chọn kho đề', prKhoNo: 'Bạn chưa có khóa {can} nên app mở kho đề {kythi}.', prKhoNoB: 'Xem khóa {can}', /* tab ở trang Luyện tập, mỗi kỳ thi một kho */
     mkKho: 'Thi thử {kythi}', mkKhoAria: 'Chọn kỳ thi', mkKhoNo: 'Bạn chưa có khóa {can} nên app mở đề thi thử {kythi}.', /* tab ở trang Thi thử */
     practiceMore: 'Xem đủ {n} đề',
     practiceLess: 'Thu gọn',
