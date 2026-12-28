@@ -34,8 +34,6 @@ export function CauDe({ M, q, i }: { M: MayDe; q: Cau; i: number }) {
       ? { mine: c ? A.qt.userText(q, v || A.qt.fresh(q)) : '', opts: q.opts, key: A.qt.answerText(q) }
       : { mine: A.optTxt(q.opts, v as number), right: c ? A.optTxt(q.opts, q.a) : '', opts: q.opts, key: A.optTxt(q.opts, q.a) }),
   };
-  /* Đề Tổng hợp: đường dẫn dữ liệu có thêm phần đang làm */
-  const duong = T.mixOf ? [A.PRACTICE.indexOf(T.mixOf), 'blocks', T.bi] : [A.PRACTICE.indexOf(T)];
   return (
     <article className={'card eq' + A.rl.cur(M.K, i)} {...theCau(i, hl)}>
       <div className="eq-h">
@@ -44,7 +42,7 @@ export function CauDe({ M, q, i }: { M: MayDe; q: Cau; i: number }) {
           {x ? <span className="tag t-gray">{A.qt.name(q.kind!)}</span> : null}
           <Html h={A.rl.chip(hl, doan)} />
           {done ? null : <NutDanhDau ma={i} bat={!!M.fl[i]} bam={() => M.danhDau(i)} />}
-          <Html h={A.askCtx(hoi, 'sm') + A.reportBtn({ where: noi, key: 'PRACTICE', path: duong.concat('qs', i) }, 'sm')} />
+          <Html h={A.askCtx(hoi, 'sm') + A.reportBtn({ where: noi, ...A.duongDe(T, i) }, 'sm')} />
         </div>
       </div>
       {q.audio ? <Nghe M={M} q={q} i={i} c={c} ev={ev} x={x} /> : null}
@@ -70,7 +68,8 @@ export function CauDe({ M, q, i }: { M: MayDe; q: Cau; i: number }) {
 function Nghe({ M, q, i, c, ev, x }: { M: MayDe; q: Cau; i: number; c: boolean; ev: { text: string } | null; x: boolean }) {
   const g = M.chungNghe(q),
     dang = M.dangNghe === i,
-    loi = c && M.hienLoi(q) ? A.qt.scriptOf(q) : '';
+    mo = c && M.hienLoi(q),
+    loi = mo ? A.qt.scriptOf(q) : '';
   return (
     <>
       <ONghe
@@ -87,6 +86,11 @@ function Nghe({ M, q, i, c, ev, x }: { M: MayDe; q: Cau; i: number; c: boolean; 
         <div className="transcript">
           <small>Lời thoại</small>
           {x ? loi : <Html h={A.markIn(loi, ev ? [{ n: null, on: true, ...ev }] : [])} />}
+        </div>
+      ) : mo && !x && q.ev ? (
+        <div className="transcript">
+          <small>{A.uiTx('mkEv')}</small> {/* đề OLMS chưa có lời thoại đầy đủ: hiện câu chứa đáp án */}
+          {q.ev}
         </div>
       ) : null}
     </>

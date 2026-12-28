@@ -3,9 +3,11 @@ import { A, type DeLuyen } from '../nen/app';
 import { Be, DauTrang, Icon, MoDau } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
-import { NhomDe, NutSoSai, TabKho, TheDe, diemCao, moKho } from './the-de';
+import { TheoDang, quenTheoDang } from './TheoDang';
+import { NhomDe, NutSoSai, TabKho, TamKhoa, TheDe, diemCao, moKho } from './the-de';
 
-/* Luyện tập: mỗi kỳ thi là một kho đề riêng, có địa chỉ riêng (A.url.kho, anh 27/12/2026). Trong kho: đề theo kỹ năng và đề Tổng hợp */
+/* Luyện tập: mỗi kỳ thi một tab, có địa chỉ riêng (A.url.kho, anh 27/12/2026). VSTEP, APTIS: luyện theo dạng, đề mini trích từ đề Thi thử (TheoDang.tsx, anh 28/12/2026);
+   đề soạn tay trong admin và đề TOEIC: danh sách thẻ như cũ */
 const t = A.uiTx,
   BG = 'itts-timer-per';
 /* Ô Bấm giờ: mặc định không tích, nhớ riêng từng đề */
@@ -27,14 +29,17 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
     [mo, datMo] = useState<string[]>([]) /* nhóm đang mở hết đề */,
     [gio, datGio] = useState(docGio);
   const datLoc = (k: string) => datLoc0((locCua[ky] = k));
-  const trong = A.PRACTICE.filter((x) => A.examOf(x) === ky),
+  const caKy = A.PRACTICE.filter((x) => A.examOf(x) === ky),
+    trich = caKy.some((x) => x._ol),
+    trong = trich ? caKy.filter((x) => !x._ol) : caKy /* đề soạn tay */,
+    tam = A.deTam(ky),
     khach = !!(A.auth && A.auth.guest);
   /* Khối trên cùng (Bài Mentor giao, Luyện nhanh) lấy câu VSTEP nên chỉ hiện ở VSTEP; kỳ thi khác thì mời đúng đề của kỳ thi đó (23/12/2026).
      Hàng tab kho đề đứng trên cùng, không nhảy khi sang kho khác */
   const tren = ky === 'VSTEP',
     baiGiao = <Html h={A.mhwCard()} />,
     chonKy = <TabKho loai="p" ky={ky} thieu={thieu} />;
-  if (!trong.length)
+  if (!caKy.length)
     return (
       <>
         <DauTrang dau={null} ten={`Luyện tập ${ky}`} />
@@ -55,6 +60,13 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
     tuDe = true;
     A.loc.hash = A.url.exam(x.id, !batGio(x));
   };
+  const datMotGio = (ma: string, bat: boolean) => {
+    const M = docGio();
+    if (bat) M[ma] = 1;
+    else delete M[ma];
+    localStorage.setItem(BG, JSON.stringify(M));
+    datGio(M);
+  };
   const the = (x: DeLuyen) => {
     const m = A.skMeta(x.skill),
       b = diemCao(x.id),
@@ -69,6 +81,7 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
         id={x.id}
         ky={ky}
         khoa={khoa}
+        tam={tam}
         hinh={
           <span className="ico" style={{ background: m.tint, color: m.color }}>
             <Icon ve={m.icon} s={18} />
@@ -102,13 +115,7 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
                   type="checkbox"
                   data-timer={x.id}
                   checked={batGio(x)}
-                  onChange={(e) => {
-                    const M = docGio();
-                    if (e.target.checked) M[x.id] = 1;
-                    else delete M[x.id];
-                    localStorage.setItem(BG, JSON.stringify(M));
-                    datGio(M);
-                  }}
+                  onChange={(e) => datMotGio(x.id, e.target.checked)}
                 />
                 <span>Bấm giờ</span>
               </label>
@@ -149,7 +156,7 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
     );
   };
   /* Kỳ thi khác VSTEP: mời đúng một đề nên làm trước (đang làm dở, không thì đề đầu chưa làm của mục tiêu) */
-  const lam = G.flatMap((g) => g.list).filter((x) => A.guestCan('p', x.id)),
+  const lam = (trich ? A.dangLuyen(ky, true).flatMap((d) => d.ds) : G.flatMap((g) => g.list)).filter((x) => A.guestCan('p', x.id)) /* đề trích: mời đề mini */,
     moi = lam.find(dang) || lam.find((x) => !A.testDone('p', x.id)) || lam[0];
   const nut = (k: string, ten: string) => (
     <button
@@ -188,7 +195,10 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
           ) : null}
         </>
       )}
-      <Html h={A.testNote(ky)} />
+      {tam ? <TamKhoa ky={ky} /> : <Html h={A.testNote(ky)} />}
+      {trich ? <TheoDang key={ky} ky={ky} batGio={(ma) => gio[ma] === 1} datGio={datMotGio} /> : null}
+      {trich && trong.length ? <h2 className="sec-h">{t('ltKhac')}</h2> : null}
+      {trich || tam ? null : (
       <div className="pr-filters">
         <div className="row c-tabs" id="pr-filter" data-nosnap="">
           <div className="filters pr-sk" role="group" aria-label="Lọc theo kỹ năng">
@@ -204,8 +214,9 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
               : dau(t('prNote'))}
         </p>
       </div>
+      )}
       <div className={'grp-flow' + (G.every((g) => g.list.length < 2) ? ' g1' : '')}>{G.map(nhom)}</div>
-      {ds.length ? null : (
+      {ds.length || trich ? null : (
         <div className="card empty">
           <Be mood="think" s={72} />
           <p>{`Chưa có đề ${ky} cho kỹ năng này.`}</p>
@@ -218,7 +229,10 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
 dangKy('practice', (maKho) => {
   const M = moKho('p', maKho);
   if (!M) return null;
-  if (!maKho && !tuDe) Object.keys(locCua).forEach((k) => delete locCua[k]);
+  if (!maKho && !tuDe) {
+    Object.keys(locCua).forEach((k) => delete locCua[k]);
+    quenTheoDang();
+  }
   tuDe = false;
   return { title: 'Luyện tập', edit: () => '#/soan/luyen-tap', path: M.path, than: <LuyenTap ky={M.ky} thieu={M.thieu} /> };
 });

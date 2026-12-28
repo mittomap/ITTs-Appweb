@@ -183,6 +183,9 @@ window.App = window.App || {};
     });
   };
   A.esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  /* File nghe, ảnh của đề lấy từ OLMS ghi gọn là "~/tên file". Địa chỉ kho nằm ở MỘT chỗ: UI_TEXT.deGoc (admin › Chữ trên app); chuyển kho sang nơi khác thì chỉ đổi ô đó */
+  A.TEP0 = 'https://olms.ieltsthetutors.edu.vn/api/media/file/';
+  A.tep = (p) => { if (typeof p !== 'string' || !/^~\//.test(p)) return p; const u = String((A.UI_TEXT || {}).deGoc || '').trim(); return (/^https:\/\//.test(u) ? u.replace(/\/*$/, '/') : A.TEP0) + encodeURIComponent(p.slice(2)); };
   /* Giữ nguyên một khối các dải số như “4.0–5.5”, “A1–A2” để không bị ngắt dòng giữa chừng */
   A.escNw = (t) => A.esc(t).replace(/(\S+[–-]\S+)/g, '<span class="nw">$1</span>');
   /* Link gõ tay hay bị cắt (…%E1%BA) không làm app dừng */

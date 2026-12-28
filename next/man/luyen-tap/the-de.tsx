@@ -10,6 +10,7 @@ export function TheDe({
   id,
   ky,
   khoa,
+  tam,
   cls,
   tour,
   hinh,
@@ -25,6 +26,7 @@ export function TheDe({
   id: string;
   ky: string;
   khoa: boolean;
+  tam?: boolean; /* cả kỳ thi đang tạm khóa đề (A.deTam): không mời mua */
   cls?: string;
   tour?: string;
   hinh: ReactNode;
@@ -41,7 +43,7 @@ export function TheDe({
     <article
       className={['test-card', cls, khoa && 'g-locked'].filter(Boolean).join(' ')}
       data-tour-at={tour}
-      {...(khoa ? { 'data-testbuy': ky, role: 'button', tabIndex: 0 } : {})}
+      {...(khoa && !tam ? { 'data-testbuy': ky, role: 'button', tabIndex: 0 } : {})}
     >
       <div className="tc-top">
         {hinh}
@@ -61,8 +63,24 @@ export function TheDe({
           </a>
         ) : null}
       </div>
-      {khoa ? <Html h={A.guestLockLine(0, ky)} /> : <div className="tc-acts">{chan}</div>}
+      {khoa && tam ? (
+        <p className="g-lock-l">
+          <Icon ve="lock" s={15} />
+          <span>{A.uiTx('modTam')}</span>
+        </p>
+      ) : khoa ? (
+        <Html h={A.guestLockLine(0, ky)} />
+      ) : <div className="tc-acts">{chan}</div>}
     </article>
+  );
+}
+/* Dòng đầu trang khi kỳ thi đang tạm khóa đề (RULES.deTam) */
+export function TamKhoa({ ky }: { ky: string }) {
+  return (
+    <p className="muted g-try" role="status">
+      <Icon ve="lock" s={15} />
+      <span>{A.uiTx('deTamS', { ky })}</span>
+    </p>
   );
 }
 /* Một nhóm đề theo đầu ra. Chưa có khóa còn hạn của kỳ thi: đề mở, thêm 2 đề khóa, còn lại gộp thành dòng "+N" (A.guestTrim) */
@@ -85,7 +103,7 @@ export function NhomDe<T extends { id: string }>({
   the: (x: T) => ReactNode;
   them?: ReactNode;
 }) {
-  const g = A.guestTrim(ds, (x) => A.guestCan(loai, x.id) || A.testDone(loai, x.id)),
+  const g = A.guestTrim(ds, (x) => A.deTam(ky) || A.guestCan(loai, x.id) || A.testDone(loai, x.id)),
     khach = g.show !== ds,
     L = khach || hien == null ? g.show : ds.slice(0, hien);
   return (

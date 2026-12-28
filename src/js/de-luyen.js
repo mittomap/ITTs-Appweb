@@ -18,7 +18,7 @@
   const viet = (T, i) => { const w = (T.W || [])[i] || {}; return { prompt: w.prompt, min: w.min, checks: w.checks || [], sample: w.sample, _g: ['W', i] }; };
   /* Phần của đề APTIS theo kỹ năng, số thứ tự */
   const P = (T, k, i) => { const si = (T.secs || []).findIndex((s) => s.k === k), p = si < 0 ? null : (T.secs[si].parts || [])[i]; return [p || {}, ['secs', si, 'parts', i]]; };
-  const qtBo = ([p, g]) => (p.qs || []).map((q, i) => [p.audio ? Object.assign({}, q, { audio: p.audio, script: p.script || '' }) : q, g.concat('qs', i)]);
+  const qtBo = ([p, g]) => (p.qs || []).map((q, i) => [Object.assign({}, q, { ctx: q.ctx || p.note || '' } /* lời dặn của phần: tình huống, thời gian */, p.audio ? { audio: p.audio, script: p.script || '' } : {}), g.concat('qs', i)]);
   const nghe13 = (T, du) => { const [p, g] = P(T, 'listening', 0); return (p.items || []).map((q, i) => [Object.assign({ p: q.q }, q), g.concat('items', i)]).filter((x, i) => i % 2 === du); };
   const nghe34 = (T, i) => { const [p, g] = P(T, 'listening', i); return ngheBo(p, g); };
   const noiA = (T, i) => { const [p] = P(T, 'speaking', i), L = p.items || p.qs || []; return { stages: L.map((s) => ({ part: p.title, q: s.q, prep: s.prep || 0, lim: s.lim, sample: s.sample, img: s.img || (s.pics || [])[0] })) }; };
@@ -102,5 +102,5 @@
   /* Đã luyện mấy phần trăm câu của một đề Thi thử ở Luyện tập (đề đã nộp / đề trích từ nó) */
   A.daLuyen = (T) => { const L = A.PRACTICE.filter((x) => x._t === T.id), D = new Set((A.store.get().tests || []).map((x) => x.id)); return L.length ? Math.round((L.filter((x) => D.has(x.id)).length / L.length) * 100) : 0; };
   /* Kỳ thi đang tạm khóa đề (RULES.deTam, mặc định TOEIC): thẻ hiện Tạm khóa, không mời mua; đề đã nộp vẫn xem lại được */
-  A.deTam = (ex) => String(A.rule('deTam') || '').toUpperCase().split(/[\s,;]+/).includes(ex);
+  A.deTam = (ex) => !A.PV && !(A.adminMode && A.adminMode()) && String(A.rule('deTam') || '').toUpperCase().split(/[\s,;]+/).includes(ex);
 })(window.App);

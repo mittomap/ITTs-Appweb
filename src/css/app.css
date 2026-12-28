@@ -4430,6 +4430,16 @@ th .r-sai,th .r-dung{color:inherit;font-weight:inherit}
 .g-own-info{display:flex;flex-direction:column;gap:14px}
 .g-own-l2{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px}.g-own-l2>span:not(.g-own-l){display:flex;flex-direction:column}.g-own-l2 small{color:var(--mute);font-size:13px}.g-own-l2 .g-own-l{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
 .pr-how{margin:-4px 0 0;font-size:14.5px}
+/* Luyện tập theo dạng, đề mini (TheoDang.tsx, 28/12/2026): hàng nút + ô Bấm giờ; hộp chọn đề là lưới số */
+.ltd-dau{gap:10px 18px;justify-content:flex-start;flex-wrap:wrap}
+.ltd-chon{flex:none;padding:8px 4px;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ltd-hop{max-width:560px}
+.ltd-luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;width:100%;max-height:min(52vh,420px);overflow:auto;padding:2px}
+.ltd-o{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;text-decoration:none;cursor:pointer}
+.ltd-o b{font-size:15px;line-height:1.2}.ltd-o small{font-size:12px;line-height:1.2}
+.ltd-o.xong{background:var(--grnT);color:var(--grnI);border-color:transparent}.ltd-o.dang{background:var(--ambT);color:#8A4B00;border-color:transparent}.ltd-o.khoa{color:var(--mute);background:var(--soft2)}
+@media (hover:hover){.ltd-o:hover{background:var(--soft)}}
+.ltd-o:active{transform:scale(.96)}
 @media (max-width:1100px){.hz-next{grid-template-columns:repeat(2,minmax(0,1fr))}.hz-say{display:none}}
 @media (max-width:640px){
   .hz{grid-template-columns:minmax(0,1fr);min-height:0;border-radius:22px;background:radial-gradient(260px 220px at 90% 8%,color-mix(in srgb,var(--ac) 28%,transparent) 0%,transparent 75%),color-mix(in srgb,var(--ac) 8%,var(--gxP))}

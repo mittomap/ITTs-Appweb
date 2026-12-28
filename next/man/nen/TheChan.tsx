@@ -33,6 +33,17 @@ function DeKhoa({ ky, dang, ve }: { ky: string; dang: boolean; ve: string }) {
   const t = (k: string, d: string) => chu(k, d).replace(/\{ky\}/g, ky),
     het = A.examExp(ky),
     thu = A.tryCount(ky);
+  if (A.deTam(ky))
+    return (
+      <div className="card empty les-lock">
+        <Be mood="think" s={88} />
+        <h2>{A.uiTx('deTamT', { ky })}</h2>
+        <p className="muted">{A.uiTx('deTamS', { ky })}</p>
+        <a className="btn b-o" href={ve}>
+          {t('testLockBack', 'Về danh sách đề')}
+        </a>
+      </div>
+    );
   return (
     <div className="card empty les-lock">
       <Be mood="think" s={88} />

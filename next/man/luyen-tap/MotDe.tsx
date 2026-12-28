@@ -14,6 +14,25 @@ import { TuDangNho } from './TuDangNho';
 /* Làm một đề một kỹ năng (Luyện tập), xem lại đề đã nộp. Đang làm một phần của đề Tổng hợp thì TongHop.tsx đưa vào: thanh đầu bài, kết quả của phần, chân trang */
 export type KhungPhan = { tren: ReactNode; ketQua: (diem: string, noi: string) => ReactNode; chan: ReactNode };
 
+/* Đề chỉ có câu tự chấm (Viết nhiều ô): không có điểm, học viên so với bài mẫu */
+function DaNopTuCham({ M }: { M: MayDe }) {
+  return (
+    <section className="card pad score rl-score">
+      <div>
+        <h3>{A.uiTx('ltVietXong')}</h3>
+        <p className="muted">{A.uiTx('ltVietSo')}</p>
+      </div>
+      <div className="chips" style={{ marginLeft: 'auto' }}>
+        <button className="btn b-o" data-act="again" onClick={M.lamLai}>
+          Làm lại
+        </button>
+        <a className="btn b-r" href={A.url.kho(A.examOf(M.T))}>
+          Đề khác
+        </a>
+      </div>
+    </section>
+  );
+}
 function Diem({ M }: { M: MayDe }) {
   const { T, picks, pm } = M,
     Q = T.qs!,
@@ -42,7 +61,7 @@ function Diem({ M }: { M: MayDe }) {
           </div>
           <p className="muted">
             {`Đúng ${r}/${n} ${u}` +
-              (v35
+              (v35 && n >= 10 /* vài câu thì không quy ra bậc được */
                 ? ` · ${/^Chưa/.test(muc) ? muc.replace(/^C/, 'c') : 'ước tính ' + muc} (đề rút gọn chỉ mang tính tham khảo)`
                 : ' (đề rút gọn, điểm quy về thang 10 chỉ để theo dõi tiến bộ)')}
           </p>
@@ -65,6 +84,7 @@ function Diem({ M }: { M: MayDe }) {
 }
 function KetQua({ M, phan }: { M: MayDe; phan?: KhungPhan }) {
   if (!M.done) return null;
+  if (!M.diem().n) return phan ? null : <DaNopTuCham M={M} />;
   if (!phan) return <Diem M={M} />;
   const { r, n, u } = M.diem(),
     trong = M.T.qs!.reduce((t, q, i) => t + (u === 'ý' && A.qIsT(q) ? A.qt.raw(q, null).n - A.qt.filled(q, M.picks[i]) : M.daLam(q, i) ? 0 : 1), 0);
@@ -279,7 +299,7 @@ function Thanh({ M }: { M: MayDe }) {
       chan={!done && !pm ? 'Bài làm dở được giữ trong tab này nhưng đồng hồ vẫn chạy khi bạn thoát. Khi hết giờ, bài tự nộp.' : undefined}
       tren={`${A.skMeta(T.skill).name} · ${A.examOf(T)}`}
       ten={T.title}
-      baoLoi={{ where: T.title, key: 'PRACTICE', path: [A.PRACTICE.indexOf(T)], ask: !!T.qs }}
+      baoLoi={{ where: T.title, ...A.duongDe(T), ask: !!T.qs }}
     >
       {done ? (
         <span className="tag t-grn">Đã nộp bài</span>
@@ -351,10 +371,11 @@ dangKy('exam', (ma, cach) => {
     return () => A.views.testWall('Luyện tập', 'p', id); /* chưa có khóa còn hạn của kỳ thi: chỉ bộ đề thử; đề đã nộp vẫn mở để xem lại */
   if (!T) return null;
   const cu = cach === 'xem' ? A.lastResult(id) : null;
+  const goc = T._t ? '#/soan/thi-thu/' + A.duongDe(T).path[0] : ''; /* đề trích: sửa ở đề Thi thử gốc */
   if (T.skill === 'mixed') {
     const H = new MayTongHop(T);
-    return { title: T.title, full: true, edit: () => '#/soan/luyen-tap/mixed/' + A.PRACTICE.indexOf(T) + (H.at < 0 ? '' : '/' + H.at), than: <TongHop H={H} /> };
+    return { title: T.title, full: true, edit: () => goc || '#/soan/luyen-tap/mixed/' + A.PRACTICE.indexOf(T) + (H.at < 0 ? '' : '/' + H.at), than: <TongHop H={H} /> };
   }
   const M = new MayDe(T, cu ? !!cu.pm : !!cach, null, cu);
-  return { title: T.title, full: true, edit: () => `#/soan/luyen-tap/${T.skill}/${A.PRACTICE.indexOf(T)}`, than: <MotDe M={M} /> };
+  return { title: T.title, full: true, edit: () => goc || `#/soan/luyen-tap/${T.skill}/${A.PRACTICE.indexOf(T)}`, than: <MotDe M={M} /> };
 });

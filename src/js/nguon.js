@@ -18,5 +18,6 @@
     return n && n < L.length ? `<span class="ng-hai">${tag(1, n)} ${tag(0, L.length - n)}</span>` : tag(n); };
   /* Topic từ vựng, bài nghe chép (k: 'VTOPICS', 'CHEP') */
   A.nguonKho = (k, x) => (A.nguonOn() ? tag(x.src === 'olms' && A.khoGoc(k, x)) : '');
-  A.nguonDe = (id) => (A.nguonOn() ? tag((N().de || []).includes(id)) : '');
+  /* Đề: src 'olms' do scripts/olms/de.js ghi; đã sửa trong admin thì về Demo. Đề Luyện tập trích từ đề Thi thử (_t) thì theo đề gốc */
+  A.nguonDe = (id) => { if (!A.nguonOn()) return ''; const f = (L) => (L || []).find((x) => x && x.id === id), t = f(A.PRACTICE) || f(A.MOCKS), m = t && t._t ? (A.MOCKS || []).find((x) => x.id === t._t) : t; return tag(!!m && m.src === 'olms' && A.khoGoc('MOCKS', m)); };
 })(window.App);

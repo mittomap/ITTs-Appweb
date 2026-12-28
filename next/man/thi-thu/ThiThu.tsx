@@ -1,8 +1,9 @@
+import { useState } from 'react';
 import { A, chu, type DeThi } from '../nen/app';
 import { DauTrang, Icon, MoDau } from '../nen/chung';
 import { Html } from '../nen/html';
-import { dangKy, useDuLieu } from '../nen/man';
-import { NhomDe, NutSoSai, TabKho, TheDe, diemCao, moKho } from '../luyen-tap/the-de';
+import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
+import { NhomDe, NutSoSai, TabKho, TamKhoa, TheDe, diemCao, moKho } from '../luyen-tap/the-de';
 
 /* Thi thử: cấu trúc đề và danh sách đề của một kỳ thi. Làm đề: ThiVstep.tsx (VSTEP bậc 3-5), ThiNhieuPhan.tsx (A2, APTIS, TOEIC) */
 const t = A.uiTx;
@@ -59,12 +60,23 @@ function CauTrucDe({ ky }: { ky: string }) {
 }
 function ThiThu({ ky, thieu }: { ky: string; thieu?: string }) {
   useDuLieu();
+  const giu = useGiuCho(),
+    [mo, datMo] = useState(false),
+    tam = A.deTam(ky);
   const ds = A.MOCKS.filter((T) => A.examOf(T) === ky) /* kỳ thi chưa có đề: vẫn hiện cấu trúc đề, phần danh sách nói rõ vì sao trống */,
-    G = A.testGroups(ds, ky);
+    olms = ds.filter((T) => T.src === 'olms'),
+    /* Đề OLMS: đề để dành (không câu nào có ở Luyện tập) đứng trước, rồi tới các đề đã trích câu sang Luyện tập (de-luyen.js) */
+    giuDe = olms.filter(A.deGiu),
+    conDe = olms.filter((T) => !A.deGiu(T)),
+    G = A.testGroups(
+      ds.filter((T) => T.src !== 'olms'),
+      ky,
+    );
   /* Mở đầu: đúng một đề nên làm trước (đang thi dở, không thì đề đầu chưa làm của mục tiêu) */
-  const lam = G.flatMap((g) => g.list).filter((T) => A.guestCan('m', T.id)),
+  const lam = [...giuDe, ...conDe, ...G.flatMap((g) => g.list)].filter((T) => A.guestCan('m', T.id)),
     moi = lam.find((T) => dangO(T) >= 0) || lam.find((T) => diemCao(T.id, true) < 0) || lam[0],
     dang = !!moi && dangO(moi) >= 0;
+  const it = matchMedia('(max-width: 700px)').matches ? 3 : 6;
   const the = (T: DeThi) => {
     const o = dangO(T),
       b = diemCao(T.id, true),
@@ -75,6 +87,7 @@ function ThiThu({ ky, thieu }: { ky: string; thieu?: string }) {
         id={T.id}
         ky={ky}
         khoa={khoa}
+        tam={tam}
         cls="mock-card"
         tour="mock-card"
         hinh={
@@ -89,7 +102,7 @@ function ThiThu({ ky, thieu }: { ky: string; thieu?: string }) {
         ta={T.theme ? t('tcTheme', { chude: T.theme }) : ''}
         so={[
           T.secs ? t('tcMins', { phut: phut(T) }) : t('tcFull'),
-          !T.secs ? t('tcLv') : ky === 'TOEIC' ? t('tcQs', { n: soCau(T) }) : '' /* số câu từng phần đã có ở bảng cấu trúc đề phía trên */,
+          !T.secs ? t('tcLv') : T.src === 'olms' && T.no && !A.deGiu(T) && !khoa && A.daLuyen(T) >= 30 ? t('mkDaLuyen', { n: A.daLuyen(T) }) : ky === 'TOEIC' ? t('tcQs', { n: soCau(T) }) : '' /* số câu từng phần đã có ở bảng cấu trúc đề phía trên */,
           o >= 0 && A.testBest(b),
         ]}
         chan={
@@ -117,9 +130,9 @@ function ThiThu({ ky, thieu }: { ky: string; thieu?: string }) {
           }
         />
       ) : (
-        <DauTrang ten={`Thi thử ${ky}`} phu={ds.length ? undefined : chu('fmtNoteToeic', '')} />
+        <DauTrang ten={`Thi thử ${ky}`} phu={ds.length || tam ? undefined : chu('fmtNoteToeic', '')} />
       )}
-      {ds.length ? <Html h={A.testNote(ky)} /> : null}
+      {tam ? <TamKhoa ky={ky} /> : ds.length ? <Html h={A.testNote(ky)} /> : null}
       <CauTrucDe key={ky} ky={ky} />
       {ds.length ? (
         <>
@@ -127,17 +140,32 @@ function ThiThu({ ky, thieu }: { ky: string; thieu?: string }) {
             <h3 className="sec-h">Chọn đề</h3>
             <NutSoSai loai="m" ky={ky} tour="wrongbook" />
           </div>
-          <div className={'grp-flow' + (G.every((g) => g.list.length < 2) ? ' g1' : '')}>
+          <div className={'grp-flow' + (!olms.length && G.every((g) => g.list.length < 2) ? ' g1' : '')}>
+            {giuDe.length ? <NhomDe loai="m" ky={ky} ten={t('mkGiu')} phu={t('mkGiuS') + ' '} ds={giuDe} the={the} /> : null}
+            {conDe.length ? (
+              <NhomDe
+                loai="m"
+                ky={ky}
+                ten={t('mkCon')}
+                phu={t('mkConS') + ' '}
+                ds={conDe}
+                hien={mo ? undefined : it}
+                the={the}
+                them={
+                  conDe.length > it ? (
+                    <button className="btn b-o btn-sm" data-allg="con" style={{ alignSelf: 'center' }} onClick={(e) => giu(e.currentTarget, () => datMo(!mo))}>
+                      {mo ? t('practiceLess') : t('practiceMore', { n: conDe.length })}
+                    </button>
+                  ) : null
+                }
+              />
+            ) : null}
             {G.map((g) => (
               <NhomDe key={g.id} loai="m" ky={ky} ten={g.title} phu={g.sub} ds={g.list} the={the} />
             ))}
           </div>
           <p className="muted mk-note">
-            {ky === 'TOEIC'
-              ? t('mkNoteToeic')
-              : ky === 'APTIS'
-                ? 'Đề thi thử do The Tutors tự soạn theo dạng đề APTIS General của Hội đồng Anh, không phải đề thi chính thức. Kết quả chỉ mang tính tham khảo.'
-                : 'Đề thi thử do The Tutors tự soạn theo định dạng đề VSTEP bậc 3-5 của Bộ GD&ĐT (Quyết định 729/QĐ-BGDĐT) và dạng đề A2, không phải đề thi chính thức. Điểm chỉ mang tính tham khảo.'}
+            {t(ky === 'TOEIC' ? 'mkNoteToeic' : ky === 'APTIS' ? 'mkNoteAptis' : 'mkNoteVstep')}
           </p>
         </>
       ) : (
