@@ -1704,7 +1704,7 @@
       if (Array.isArray(arr)) {
         let item;
         if (b.dataset.t) item = b.dataset.t === 'number' ? 0 : '';
-        else { const from = b.dataset.from != null ? arr.find((r) => r && [r.kind, r.skill, r.exam].includes(b.dataset.from)) : arr[0]; item = from !== undefined ? blank(from) : ''; if (item && item.id !== undefined) item.id = uniqId(arr, (from && from.id) || 'moi'); if (item && item.no !== undefined && typeof item.no === 'number') item.no = arr.length + 1; }
+        else { const from = b.dataset.from != null ? arr.find((r) => r && [r.kind, r.skill, r.exam].includes(b.dataset.from)) : arr[0]; item = key === 'CAMPS' && !path.length ? clone(A.CAMP_NEW) /* danh sách trống vẫn thêm được, mặc định đang tắt */ : from !== undefined ? blank(from) : !path.length && Array.isArray(DEF[key]) && DEF[key][0] !== undefined ? blank(DEF[key][0]) /* đã xóa hết thì lấy khung từ nội dung gốc */ : ''; if (item && item.id !== undefined) item.id = uniqId(arr, (from && from.id) || 'moi'); if (item && item.no !== undefined && typeof item.no === 'number') item.no = arr.length + 1; }
         delete filt[fid(key, path)]; arr.push(item); A.pagerSet(fid(key, path), 1e9); rerender(); /* bảng chia trang: mở trang cuối để thấy mục vừa thêm */
         if (!isScalar(item) && !(Array.isArray(item) && item.every(isScalar) && item.length <= 4)) A.loc.hash = enc(key, path.concat(arr.length - 1));
         else { const li = document.querySelectorAll(`[data-key="${key}"] .qtr-li .qtr-in, [data-key="${key}"] tbody tr:last-child .qtr-in`); const last = li[li.length - 1]; if (last) last.focus(); }
