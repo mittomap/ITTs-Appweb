@@ -1067,7 +1067,6 @@ export interface AppCu {
   campLine(thang: number, ky: string, gia: (m: number) => number, thanh: string, dau?: string, khongGach?: boolean, can?: number): string;
   campWas(thang: number, ky: string, gia: number): string;
   packNote(ky: string): string;
-  openNote(ky: string): string;
   termByOpen(ky: string): boolean;
   APP_PLANS?: Goi[];
   planName(p: { id: string } | undefined, ky: string): string;

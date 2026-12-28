@@ -58,6 +58,13 @@ const hienKetQua = () =>
     if (o && o.getBoundingClientRect().bottom > innerHeight - 70)
       o.scrollIntoView({ block: o.offsetHeight > innerHeight - 200 ? 'start' : 'center', behavior: muot() });
   }, 60);
+/* Từ thẻ lộ trình ở Trang chủ khách tới thẳng gói gợi ý: câu chưa trả lời lấy đúng số thẻ đang tính (giờ học đang hiện, chưa có lịch thi), khách đổi lại được ở màn kết quả */
+const xemGoi = (hpd: number) => {
+  const X = K().nay();
+  if (!X.hpd) datGf({ hpd }, { hpd: 1 });
+  if (X.when === '') datGf({ whenMode: 'none' }, { when: 1 });
+  toiTuVan('res');
+};
 const datGf = (p: Record<string, unknown>, f: Record<string, unknown>) =>
   A.goalState!.set(Object.assign(p, { gf: Object.assign({}, A.goalState!.get().gf || {}, f) }));
 /* Mỗi lần chọn = trả lời luôn câu đó của Tư vấn */
@@ -108,9 +115,8 @@ function MoDauKhach() {
     tuan = (id: string) => (SP.find((x) => x.id === id) || { weeks: 0 }).weeks,
     gm = R && ok && !R.cls ? +(R.sugMonths || (R.plan || {}).months || 0) : 0,
     P = gm ? (R!.plan && +(R!.plan.months || 0) === gm ? R!.plan : A.monthPlan(gm, ex)) : null /* giá đúng gói của R (theo đầu ra, có Early bird) như Tư vấn */,
-    L1 = ok ? K().baiDau(ids) : null,
     tuHoc = ok && !!ids.length && !R!.cls,
-    hocThu = L1 && !R!.cls ? L1 : null;
+    raLoTrinh = du && ok && !R!.cls;
   /* chặng đầu bắt đầu từ mức đang có (TOEIC 300 → 450), cùng cách ghi với Tư vấn */
   const tenChang = (id: string, i: number) => {
     const I = A.COURSE_INFO[id];
@@ -176,7 +182,7 @@ function MoDauKhach() {
       </ol>
       {R!.W && RW > R!.W ? (
         <p className="gx-olate">
-          {U('gxOpenLate', 'Bạn thi sau {w}, học {gio} mỗi ngày thì chưa kịp. Bấm Tính theo ngày thi để xem cách học cho kịp.', { w: A.goalWhenTx(R!.W!), gio: gioTx })}
+          {U('gxOpenLate', 'Bạn thi sau {w}. Gói gợi ý có cách học hợp với ngày thi này.', { w: A.goalWhenTx(R!.W!) })}
         </p>
       ) : null}
       {P ? (
@@ -191,15 +197,12 @@ function MoDauKhach() {
     loi = !ex
       ? ''
       : du && tuHoc
-        ? L1
-          ? U('gxOpenSay', 'Từ {co} lên {dau} mất khoảng {tuan}. Học thử Bài 1 cùng mình nha!', V)
-          : U('gxOpenSay2', 'Từ {co} lên {dau} mất khoảng {tuan}. Cho mình biết ngày thi để tính sát hơn nha!', V)
+        ? U('gxOpenSay2', 'Từ {co} lên {dau} mất khoảng {tuan}. Bạn xem gói gợi ý bên dưới nha!', V)
         : !goal
           ? U('gxOpenAsk2', 'Bạn cần đạt mức nào của {kythi}?', { kythi: ex })
           : !now
             ? U('gxOpenAsk3', 'Còn bây giờ bạn đang ở mức nào?')
             : U('gxOpenAsk4', 'Mức này cần tư vấn kỹ hơn một chút nha.'),
-    raLoTrinh = du && ok && !R!.cls,
     hang: ReactNode[] = [];
   if (XS.length > 1 && ex) hang.push(<HangDaChon key="ex" k="gxoex" ds={XS.map((e): Muc => [e, e])} ten={U('gxRowEx', 'Kỳ thi')} nay={ex} bam={lam(chonKyThi)} />);
   if (goal && GL.length > 1) hang.push(<HangDaChon key="g" k="gxog" ds={GL.map((g): Muc => [g[0], g[0]])} ten={U('gxRowGoal', 'Cần đạt')} nay={goal} bam={lam(chonDauRa)} />);
@@ -227,24 +230,27 @@ function MoDauKhach() {
               <div className="gx-ores2 gx-rise">
                 {lo}
                 <div className="gx-oacts">
-                  {hocThu ? (
-                    <a className="btn b-r gx-solid" href={A.url.lesson(hocThu.s.id)}>
-                      {U('gxTrial', 'Học thử Bài 1 chặng {ten}', { ten: tenChang(hocThu.c.id, ids.indexOf(hocThu.c.id)) }) + ' '}
+                  {/* đang tư vấn thì nút chính dẫn tới gói gợi ý, không có Học thử (anh 28/12/2026) */}
+                  {raLoTrinh ? (
+                    <button type="button" className="btn b-r gx-solid" data-gxgoi="" onClick={() => xemGoi(hpd)}>
+                      {U('gxOpenPack', 'Xem gói gợi ý cho bạn') + ' '}
                       <Icon ve="next" s={16} />
-                    </a>
+                    </button>
                   ) : null}
-                  <button
-                    type="button"
-                    className={'btn ' + (hocThu ? 'b-link' : 'b-r gx-solid')}
-                    data-gxroute=""
-                    onClick={() => {
-                      const X1 = K().nay();
-                      K().datBuoc(X1.done ? 'res' : X1.left[0]);
-                      A.loc.hash = '#/tu-van';
-                    }}
-                  >
-                    {X.done ? U('gxOpenRes', 'Xem lại lộ trình đầy đủ của bạn') : U('gxOpenMore', 'Tính theo ngày thi của bạn')}
-                  </button>
+                  {X.done && raLoTrinh ? null : (
+                    <button
+                      type="button"
+                      className={'btn ' + (raLoTrinh ? 'b-link' : 'b-r gx-solid')}
+                      data-gxroute=""
+                      onClick={() => {
+                        const X1 = K().nay();
+                        K().datBuoc(X1.done ? 'res' : X1.left[0]);
+                        A.loc.hash = '#/tu-van';
+                      }}
+                    >
+                      {U('gxOpenMore', 'Tính theo ngày thi của bạn')}
+                    </button>
+                  )}
                 </div>
               </div>
             ) : (

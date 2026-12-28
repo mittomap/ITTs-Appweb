@@ -62,10 +62,8 @@
     if (m > +N.gm && N.gm) return f('moFitLong', '{thang} tháng dài hơn lộ trình của bạn khoảng {duT}. Bạn có thêm thời gian để ôn lại hoặc học chậm hơn.', V);
     const ok = have > 0 && N.buy ? f('moFitUnlock', '{thang} tháng cộng với {ngay} ngày bạn còn là đủ cho lộ trình khoảng {tuan}, học được mọi đầu ra.', V) : have > 0 ? f('moFitOkHave', '{thang} tháng, cộng với {ngay} ngày bạn còn hạn, vừa với lộ trình khoảng {tuan} của bạn (học {gio} mỗi ngày).', V) : N.W && m * 4.35 - nw >= 2 ? f('moFitOkOn', '{thang} tháng đủ để học hết lộ trình khoảng {tuan}, còn lại để ôn.', V) : f('moFitOk', '{thang} tháng vừa với lộ trình khoảng {tuan} của bạn (học {gio} mỗi ngày).', V);
     const sat = A.moTight ? A.moTight(days, N) : { k: '' }; V.bot = sat.bot; if (sat.k) { const x = sat.k === 'early' ? f('moFitEarly', '{thang} tháng là vừa đủ để bạn học hết lộ trình.', V) : f('moFitRest', '{thang} tháng là vừa đủ để học hết lộ trình, nếu bạn bớt {bot} ngày nghỉ.', V); if (!have) return x; if (sat.k === 'rest') return f('moFitRestHave', '{thang} tháng, cộng với {ngay} ngày bạn còn hạn, vừa đủ để học hết lộ trình nếu bạn bớt {bot} ngày nghỉ.', V); }
-    return ok + (N.W && N.W * 7 - days >= 30 ? ' ' + f('moFitExam', 'Gói hết hạn trước ngày thi khoảng {truoc}; bạn gia hạn sau nếu muốn ôn sát ngày thi.', V) : ''); };
+    return ok; };
   A.moTier = () => String((A.UI_TEXT || {}).moTier || 'Chưa biết cần mấy tháng? Trả lời vài câu tư vấn, app gợi ý số tháng theo lộ trình của bạn.');
-  /* Kỳ thi đang mở dần bài: nói rõ hiện có bao nhiêu buổi ở chỗ có giá (Học phí, Thanh toán) */
-  A.openNote = (exam) => (A.termByOpen(exam) ? String((A.UI_TEXT || {}).gxGetOpen || 'Bài đang mở dần, hiện có {n} bài.').replace('{n}', (A.pathOf(exam) || []).reduce((n, id) => n + A.sessionsOf(id).length, 0)) : '');
   /* Câu trên kèm lối sang tư vấn: dùng ở Thanh toán, Mua thêm khi chưa có lộ trình của kỳ thi đó */
   A.moTierH = (exam) => esc(A.moTier()) + (A.url.goal ? ` <a href="${A.url.goal(exam)}">${esc(A.auth && A.auth.guest ? (A.UI_TEXT || {}).gNavFind || 'Tư vấn lộ trình' : (A.UI_TEXT || {}).shopGoalLink || 'Tư vấn đạt mục tiêu')}</a>` : '');
   A.planOf = (id, exam) => /^mo:\d+$/.test(id) ? A.monthPlan(+id.slice(3), exam) : /^afi:/.test(id) ? (A.afiPlan ? A.afiPlan(id, exam) : undefined) /* mức tài trợ thành viên, src/js/afi.js */ : A.planFor((A.APP_PLANS || []).find((p) => p.id === id), exam);
@@ -239,7 +237,7 @@
   /* Khóa đang mở dần (22/12/2026, TOEIC): thời hạn tính từ ngày khóa mở đủ bài, không trừ thời gian chờ. Kỳ thi áp dụng: A.RULES.termOpenEx (tên kỳ thi, cách nhau dấu phẩy);
      ngày mở đủ bài của từng khóa: COURSES[].openDate (năm-tháng-ngày, trống = chưa mở đủ). Trọn bộ tính từ ngày khóa cuối cùng của lộ trình mở đủ. Mua sau ngày đó thì tính từ ngày mua.
      Trả { start, wait, known }: wait = chưa bắt đầu tính, known = đã có ngày mở */
-  A.termByOpen = (exam) => String(A.rule('termOpenEx') || '').split(',').map((x) => x.trim().toUpperCase()).includes(String(exam || '').toUpperCase());
+  A.termByOpen = (exam) => !!(A.selling && A.selling()) && String(A.rule('termOpenEx') || '').split(',').map((x) => x.trim().toUpperCase()).includes(String(exam || '').toUpperCase());
   A.termInfo = (cid, bundle, at, ids) => { /* ids: các khóa của Trọn bộ đã mua; bỏ trống (chưa mua) thì lấy lộ trình đang bán */
     const c = A.findCourse(cid), ex = bundle || (c && c.exam), now = +d0(Date.now());
     if (!ex || !A.termByOpen(ex)) return { start: +at, wait: false };

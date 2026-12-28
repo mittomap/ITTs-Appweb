@@ -21,7 +21,7 @@ export type MucThem = {
   consult: boolean;
 };
 export type GoiThang = { id: string; n: number; bundle?: boolean; months: number; price: number; pre?: number; early?: boolean };
-export type TocDo = { id: string; cid: string; sessions: number; weeks: number; total: number };
+export type TocDo = { id: string; tam?: boolean; cid: string; sessions: number; weeks: number; total: number };
 /* Kết quả A.goalRun */
 export type KetQua = {
   ok: boolean;
@@ -29,9 +29,9 @@ export type KetQua = {
   goal: string;
   now: string;
   nowFrom?: string;
-  courses: { id: string; sessions: number; doneN?: number; owned?: boolean; content?: boolean; cls?: boolean; left?: number }[];
+  courses: { id: string; sessions: number; doneN?: number; owned?: boolean; content?: boolean; cls?: boolean; left?: number; tam?: string }[];
   speeds: TocDo[];
-  paceLegs?: unknown;
+  lop?: { cid: string; fee: number; sessions: number; weeks: number; selfMin: number } | null;
   pace: string;
   hpd: number;
   focus: string;
@@ -68,6 +68,8 @@ export type KetQua = {
   planPrice: number;
   done?: boolean;
   doneN?: number;
+  dangSp?: string;
+  nhieu?: boolean;
 };
 export type HetHan = { st: 'khac' | 'du' | 'thieu' | 'het'; cau: string; nhanh?: string; gio?: number; thang: number; tre?: boolean; thieuNgay: number };
 /* Cách nói kết quả (A.goalHead, A.goalSay), khả năng đạt (A.goalOdds) */
@@ -80,8 +82,8 @@ export type DauKetQua = {
   tag: string;
   tone: string;
   open: string;
-  pace(id: string): [string, string];
-  per(id: string): string;
+  cot: { can: string; lau: string };
+  so(id: string): { can: string; nang: boolean; lau: string } | null;
 };
 export type LoiKetQua = { rec: string; recWhy: string; recBelow: string; note: string; minH?: number; minBtn: string; hours: string };
 /* A.goalAdvise: với lựa chọn đang có thì ra sao, nên đổi gì. set = phần câu trả lời phải đổi */
@@ -95,7 +97,7 @@ export type LoiKhuyen = {
   k: number;
   optT: string;
   opts: { set: DoiCau; t: string; s: string; dk: string; nang: boolean; d: number }[];
-  nguoi: { kind: 'buoi' | 'kem' | 'tutor' | 'note'; s: string; btn?: string; set?: DoiCau; key?: string } | null;
+  nguoi: { kind: 'buoi' | 'kem' | 'tutor'; s: string; t?: string; dk?: string; btn?: string; set?: DoiCau; key?: string } | null;
 };
 export type KhaNang = {
   mode: 'pct' | 'help';
@@ -127,6 +129,7 @@ export type CauHinh = {
   mStart?: number;
   paceOptions?: [string, string, string][];
   paceWhy?: Record<string, string>;
+  paceNeed?: Record<string, string>;
   focusOptions?: LuaChon[];
   addons?: { id: string; grp?: string }[];
 };

@@ -3,7 +3,7 @@ import { A, type KhoaHoc } from '../nen/app';
 import { Icon } from '../nen/chung';
 import { Html } from '../nen/html';
 import { useDuLieu, veLai } from '../nen/man';
-import { G, KhaNangDat, MucThemNua, ThanhKeo, coMucThem } from '../tu-van/chung';
+import { G, MucThemNua, ThanhKeo, coMucThem } from '../tu-van/chung';
 import type { KetQua, NhuCauThang } from '../tu-van/kieu';
 import { MayTuVan } from '../tu-van/may';
 
@@ -314,11 +314,11 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, R: R0 }: { ex: string; gm: n
               che: (c, o) => doi(o, (M) => M.xemCach(c)),
               tich: (id, co, o) => doi(o, (M) => M.themBot(id, co)),
               keo: (a, n) => doi(null, (M) => M.soLuong(a, n)),
+              lop: (co, o) => doi(o, (M) => M.lop(co)),
             }}
           />
         </div>
       ) : null}
-      {R ? <KhaNangDat R={R} /> : null}
       <div className="gx-tot" id="gx-tot" data-add={them} aria-live="polite">
         {P && them > 0 ? (
           <>

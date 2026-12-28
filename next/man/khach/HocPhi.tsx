@@ -8,7 +8,7 @@ import { DaChon, HocPhiThang, K, OChang, SanKhau, ThanhKyThi, U, chonKy, toiTuVa
 
 /* Học phí của khách (#/khoa-hoc). Anh 23/12/2026: "chưa qua tư vấn lộ trình mà vào luôn chỗ học phí, nhìn như kiểu ko biết giá này là sao, tại sao mua luôn".
    Thẻ có 2 trạng thái theo kỳ thi đang xem:
-   - chưa tư vấn: giá 1 tháng → học phí gồm gì → Tư vấn lộ trình (nút chính) → Tự chọn số tháng (mở thanh trượt, nút Mua viền nhẹ) hoặc học thử;
+   - chưa tư vấn: giá 1 tháng → học phí gồm gì → Tư vấn lộ trình (nút chính) → Tự chọn số tháng (mở thanh trượt, nút Mua viền nhẹ);
    - đã tư vấn: lộ trình khách đã chọn (bấm sửa được) → thanh trượt đặt ở số tháng gợi ý kèm lý do → Mua (nút chính) → học phí gồm gì. */
 const TU = 'itts-gx-self';
 const GOM = [
@@ -32,7 +32,7 @@ function HocPhiGom({ ex }: { ex: string }) {
             <Icon ve="check" s={16} />
             <span>
               <b>{U(k + 'T', ten, { kythi: ex, goi: A.packName(ex) }) + ':'}</b>
-              {' ' + U(k + 'S', phu, V) + (!i && A.termByOpen(ex) ? ' ' + A.openNote(ex) : '')}
+              {' ' + U(k + 'S', phu, V)}
             </span>
           </li>
         ))}
@@ -89,7 +89,6 @@ function HocPhi() {
     hop = K().changHop(ex),
     daTuVan = !!(X.ex === ex && X.goal && X.now) /* đã đủ câu trả lời để có lộ trình của kỳ thi đang xem */,
     P1 = A.monthPlan(1, ex),
-    TC = A.tryCount(ex),
     eb = (A.UI_TEXT || {}).gxFeeEb;
   const cuaBan = daTuVan ? (
     <div className="gx-mine">
@@ -97,11 +96,6 @@ function HocPhi() {
       <DaChon X={X} bam={toiTuVan} />
     </div>
   ) : null;
-  const hocThu = (
-    <a className="btn b-link" href="#/hoc-thu">
-      {U('gxFeeTry', 'Học thử Bài 1 miễn phí')}
-    </a>
-  );
   const moTu = (nut: Element) => {
     try {
       sessionStorage.setItem(TU, tu ? '0' : '1');
@@ -146,7 +140,6 @@ function HocPhi() {
                 <>
                   {cuaBan}
                   <HocPhiThang key={ex} ex={ex} gm={gm} N={NE} dam />
-                  <p className="gx-atry">{hocThu}</p>
                   <div className="gx-sep" />
                   <HocPhiGom ex={ex} />
                 </>
@@ -189,7 +182,6 @@ function HocPhi() {
                         <HocPhiThang key={ex} ex={ex} gm={0} N={null} />
                       </div>
                     ) : null}
-                    {hocThu}
                   </div>
                 </>
               )}
@@ -218,8 +210,6 @@ function HocPhi() {
         <div className="gx-legc">
           {duong.map((c, i) => {
             const hopVoi = (A.COURSE_INFO[c.id] || {}).fit,
-              thu = A.findCourse(A.startThay(c.id)) || c /* chặng gốc chưa có bài thì thử ở tốc độ đã có bài */,
-              s = A.courseHasLessons(thu) ? A.sessionsOf(thu.id)[0] : null,
               dai = U('gCcDurMo', '{buoi} bài · khoảng {tuan}', { buoi: '\u0001', tuan: A.lauTx(A.goalLegWeeks(c.id, hpd), 'con') })
                 .replace('\u0001 bài', A.sesTx(c))
                 .replace('\u0001', String(c.sessions));
@@ -237,13 +227,6 @@ function HocPhi() {
                 }
                 chan={
                   <>
-                    {s ? (
-                      <a href={A.url.lesson(s.id)}>
-                        <Icon ve="play" s={14} />
-                        {' ' + U('gxTry1', 'Học thử Bài 1')}
-                      </a>
-                    ) : null}
-                    {(s ? '' : U('gxSoon1', 'Đang soạn bài')) + ' · '}
                     <a href={A.url.course(c.id)}>{U('gCcMoreMo', 'Xem chi tiết chặng')}</a>
                   </>
                 }
@@ -254,11 +237,6 @@ function HocPhi() {
       </section>
       <Html h={A.tutorCard(ex)} />
       <section className="gx-sec">
-        <p className="muted gx-incl">
-          {TC.m
-            ? U('gxIncl', 'Trước khi mua, bạn học thử miễn phí Bài 1 mỗi chặng, {luyen} đề luyện và {thithu} đề thi thử.', { thithu: TC.m, luyen: TC.p })
-            : U('gxInclP', 'Trước khi mua, bạn học thử miễn phí Bài 1 mỗi chặng và {luyen} đề luyện.', { luyen: TC.p })}
-        </p>
         <p className="muted">
           {U('gHaveAcc', 'Đã có tài khoản?') + ' '}
           <button type="button" className="btn b-link" data-login="">

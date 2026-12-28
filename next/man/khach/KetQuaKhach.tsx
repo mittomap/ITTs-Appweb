@@ -3,12 +3,13 @@ import { A } from '../nen/app';
 import { Icon } from '../nen/chung';
 import { Html } from '../nen/html';
 import { veLai } from '../nen/man';
-import { G, KhuyenChonGoi, TheTocDo, coTheTocDo } from '../tu-van/chung';
+import { G, KhaNangDat, KhuyenChonGoi, TheTocDo, coTheTocDo } from '../tu-van/chung';
 import { MayTuVan } from '../tu-van/may';
 import { HocPhiThang, K, NutZalo, U, type TrangThai } from './chung';
 import { chonTocDo, traLoi, type DiToi } from './HoiLoTrinh';
 
-/* Kết quả tư vấn của khách: số tuần, các chặng, học phí với thanh trượt số tháng; Học thử Bài 1 là nút chính, Zalo kèm tóm tắt.
+/* Kết quả tư vấn của khách: số tuần, các chặng, học phí với thanh trượt số tháng, phần mua thêm, nút Mua là nút chính duy nhất; Zalo để nhẹ.
+   Không có Học thử ở đây (anh 28/12/2026: "mục tiêu tư vấn để khách chốt mua"): Học thử nằm ở trang riêng trên menu.
    Một nguồn số: số tuần ở đúng số giờ khách đang chọn (R.ownW), lớp có giáo viên giữ R.weeks; chặng chia theo cùng số tuần, số tháng gợi ý, câu dưới thanh tháng cũng từ đây */
 const NutTaoTaiKhoan = ({ cls, children }: { cls: string; children: ReactNode }) => (
   <button type="button" className={cls} data-login="save" data-login-tab="signup">
@@ -61,22 +62,13 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
     coThe = coTheTocDo(R);
   const ghi = [
     !coNhanh && bacNay >= 0 && bacDau > bacNay
-      ? U('gfBelow', 'Chặng đầu tiên dành cho người ở mức {muc} nên vài bài đầu có thể hơi khó. Bạn học thử Bài 1 trước nhé.', { muc: X.LD[bacDau][1] })
-      : '',
-    !R.cls &&
-    !HE.open &&
-    R.courses.some((c) => {
-      const k = A.findCourse(c.id);
-      return !k || !A.courseHasLessons(k);
-    })
-      ? U('gfSoon', 'Lộ trình này có chặng đang soạn bài và sẽ mở dần.')
+      ? U('gfBelow', 'Chặng đầu tiên dành cho người ở mức {muc} nên vài bài đầu có thể hơi khó.', { muc: X.LD[bacDau][1] })
       : '',
     !R.cls && X.S.nowMode === 'test' && X.S.tested
-      ? U('gfTestHint', 'Bài này chưa kiểm tra Nghe, Nói, Viết. Bạn nên học thử Bài 1 để xem có vừa sức không.')
+      ? U('gfTestHint', 'Bài này chưa kiểm tra Nghe, Nói, Viết.')
       : '',
   ].filter(Boolean);
-  const L1 = K().baiDau(ids),
-    gm = R.cls ? 0 : +(R.sugMonths || (R.plan || {}).months || (R.plan || {}).mo || 0),
+  const gm = R.cls ? 0 : +(R.sugMonths || (R.plan || {}).months || (R.plan || {}).mo || 0),
     GIO = K()
       .gio()
       .map((x) => +x[0]);
@@ -110,15 +102,6 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
                 }
               />
             ) : null}
-            <p className="gl-sub">{HE.sub}</p>
-            <p className="gl-why">{HE.big}</p>
-            {HE.open && KN && KN.s !== HE.open ? <p className="gl-hint gl-open">{HE.open}</p> : null}
-            {R.cls ? (
-              <p className="gl-fix">
-                <Icon ve="book" s={18} />
-                <span>{SAY.hours}</span>
-              </p>
-            ) : null}
             {coThe ? (
               <TheTocDo
                 S={X.S}
@@ -144,7 +127,14 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
                 </div>
               </div>
             )}
-            <ol className="gx-legs">
+            <details className="gl-more">
+              <summary>
+                {(G().text || {}).moreT}
+                <Icon ve="down" s={18} />
+              </summary>
+              <p className="gl-sub">{HE.sub}</p>
+              <p className="gl-why">{R.cls ? SAY.hours : HE.big}</p>
+              <ol className="gx-legs">
               {ids.map((id, i) => (
                 <li key={id}>
                   <i>{i + 1}</i>
@@ -164,7 +154,10 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
                   <span>{U('gfLegW', 'khoảng {tuan}', { tuan: A.lauTx(tuan('mock'), 'con') })}</span>
                 </li>
               ) : null}
-            </ol>
+              </ol>
+              <Html h={A.curCmp(R.speeds[0].cid)} />
+              <KhaNangDat R={R} />
+            </details>
             {ghi.map((n) => (
               <p key={n} className="gx-note">
                 {n}
@@ -172,23 +165,13 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
             ))}
           </div>
           <div className="gx-after">
-            <a className="gx-tile" href="#/hoc-thu">
-              <span className="gx-tile-ic">
-                <Icon ve="play" s={20} />
-              </span>
-              <span>
-                <b>{U('gxAfterTry', 'Thử thêm đề luyện và thi thử')}</b>
-                <small>{U('gxAfterTryS', 'Vẫn chưa cần tài khoản')}</small>
-              </span>
-              <Icon ve="next" s={16} />
-            </a>
             <NutTaoTaiKhoan cls="gx-tile">
               <span className="gx-tile-ic">
                 <Icon ve="user" s={20} />
               </span>
               <span>
                 <b>{U('gfSaveLink', 'Tạo tài khoản miễn phí')}</b>
-                <small>{U('gfSaveHint', 'Lộ trình và phần đã học thử được giữ lại')}</small>
+                <small>{U('gfSaveHint', 'Lộ trình của bạn được giữ lại')}</small>
               </span>
               <Icon ve="next" s={16} />
             </NutTaoTaiKhoan>
@@ -199,28 +182,7 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
             zalo ? (
               <NutZalo cls="btn b-r gx-cta gx-solid" chu={U('gfClsBtn', 'Hỏi lịch lớp qua Zalo')} />
             ) : null
-          ) : L1 && !L1.done ? (
-            <a className="btn b-r gx-cta gx-solid" href={A.url.lesson(L1.s.id)}>
-              {U('gxTrial', 'Học thử Bài 1 chặng {ten}', { ten: A.stageRange(L1.c) || K().chang(L1.c.id) }) + ' '}
-              <Icon ve="next" s={16} />
-            </a>
-          ) : (
-            <>
-              <NutTaoTaiKhoan cls="btn b-r gx-cta gx-solid">{U('gfSave', 'Tạo tài khoản để lưu lộ trình')}</NutTaoTaiKhoan>
-              <p className="gx-sm">
-                {/* chưa có bài để học thử thì không nói đã học */}
-                {L1 ? (
-                  <>
-                    <span className="tag t-grn">
-                      <Icon ve="check" s={13} />
-                      {' ' + U('gfTried', 'Bạn đã học thử Bài 1')}
-                    </span>{' '}
-                  </>
-                ) : null}
-                <a href="#/hoc-thu">{U('gfTryMore', 'Thử thêm đề luyện và module')}</a>
-              </p>
-            </>
-          )}
+          ) : null}
           {R.cls ? (
             <div className="gx-cls">
               <b>{[U('gfClsT', 'Lớp cấp tốc'), X.ex, R.goal].join(' ')}</b>
@@ -232,8 +194,7 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
             </div>
           ) : (
             <>
-              <div className="gx-sep" />
-              <HocPhiThang ex={R.exam} gm={gm} N={gm ? A.moNeedOf(R) : null} nhan={U('gxFeeT', 'Học phí')} R={K().tinhCaThem(X)} />
+              <HocPhiThang ex={R.exam} gm={gm} N={gm ? A.moNeedOf(R) : null} nhan={U('gxFeeT', 'Học phí')} dam R={K().tinhCaThem(X)} />
               <p className="gx-sm">{U('gxFeeNote', 'Chưa gồm lệ phí thi.')}</p>
               {zalo ? (
                 <NutZalo

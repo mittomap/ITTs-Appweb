@@ -3352,7 +3352,7 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .gl-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
 .gl-qs{padding:6px 20px}
 .gl-res{padding:20px;position:sticky;top:var(--dinh,76px);scroll-margin-top:76px}
-.gl-q{padding:14px 0;border-bottom:1px solid var(--line)}.gl-q:last-child{border:0}
+.gl-q{padding:14px 0;border-bottom:1px solid var(--line)}.gl-q:last-child,.gl-q:has(+.gl-mini){border:0}
 .gl-q h3{display:flex;gap:8px;align-items:baseline;margin:0 0 10px;font-size:15px;font-weight:600}
 .gl-q h3 span{font-size:13px;font-weight:500;color:var(--faint)}
 .gl-hint{display:block;margin-top:8px;font-size:13px;color:var(--faint)}
@@ -4151,7 +4151,7 @@ a.ws-chip{text-decoration:none}
 .gx-mo .gl-sl,.sh-mo .gl-sl,.g-mos .gl-sl{max-width:none} /* thanh tháng dài bằng bề ngang thẻ, thẳng mép nút Mua (anh 22/12/2026) */
 
 /* Màn kết quả tư vấn: cột trái gồm lộ trình + 2 lối tiếp theo để hai cột cao gần bằng nhau (anh 22/12/2026) */
-.gx-resl{display:flex;flex-direction:column;gap:12px;min-width:0}.gx-resl .gx-after{grid-template-columns:1fr 1fr}
+.gx-resl{display:flex;flex-direction:column;gap:12px;min-width:0}.gx-resl .gx-after{grid-template-columns:1fr}
 .gx-buyc .gx-moh{align-items:center}.gx-buyc .gx-moh .gx-eb{margin:0}
 /* Màn hai cột (docs/10 mục 42, anh 22/12/2026: "bên trái lệch bên phải"): cột đề bài dính theo khi cuộn, cao tối đa một màn, bài dài thì cuộn riêng bên trong; thanh số câu dính trên cột câu hỏi.
    .card.quiz để overflow:clip vì overflow:hidden làm mất sticky. --rl-top = chiều cao thanh đầu bài (rl.js topVar) */
@@ -4336,7 +4336,9 @@ a.ws-chip{text-decoration:none}
 .gx-thero{background:radial-gradient(1000px 420px at 90% 0%,color-mix(in srgb,var(--bac,#C2410C) 16%,transparent) 0%,transparent 62%),var(--gxP)}
 .gx-thg{align-items:start}.gx-thl{display:flex;flex-direction:column;gap:10px}.gx-tacts{align-items:flex-start;margin-top:8px}.gx-tacts .b-link{align-self:flex-start}
 .gx-thu.gx-demo{margin-top:0}
-.gx-olegs li{min-width:128px}.gx-olegs span{white-space:nowrap}
+/* Thẻ lộ trình: tối đa 3 ô một hàng, 4 ô trở lên (mọi chặng + Luyện đề) thành hai cột, không lòi khỏi thẻ (ngat-dong-do.js "lòi thẻ") */
+@media (min-width:760px){.gx-olegs:has(>li:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}.gx-olegs span{white-space:nowrap}
+.gx-fzalo .btn{white-space:normal;text-align:center}
 @media (max-width:759px){body:has(.gx-ostage,.gx-fside) .tutor-cam{width:52px;height:52px}body:has(.gx-ostage,.gx-fside) .tutor-cam svg{width:44px;height:44px}body:has(.gx-ostage,.gx-fside) .tutor-fab{right:8px}} /* trang khách đã có bé sân khấu: bé nổi nhỏ lại, ít che thẻ */
 /* Sân khấu vòng 2 (.gx-stg, guest.js stageOf): khung điện thoại chiếu cảnh cận quay từ app thật, bé đứng cạnh khung nói theo từng lúc của cảnh. Bé không đè lên khung. */
 .gx-stg{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:14px}
@@ -4964,7 +4966,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .gl-paces button[role=radio]:disabled{cursor:default;color:var(--faint)}
 .gl-paces button[role=radio] small{display:block;margin-top:4px;font-size:14px;line-height:1.45;color:var(--mute)}
 .gl-paces button[role=radio]:disabled small{color:var(--faint)}
-.gl-ph{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.gl-ph b{font-size:17px}.gl-ph .tag{font-style:normal}.gl-pf{margin-left:auto}
+.gl-ph{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.gl-ph b{font-size:17px}.gl-ph .tag{font-style:normal}
 .gx-route>.gx-big{font-size:clamp(28px,3.4vw,40px);line-height:1.1}.gx-route .gx-st{display:block;margin:8px 0 0}.gx-route .gx-hpd{margin-top:20px}.gx-date{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 @media (max-width:559px){.gl-cards.gl-moc{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .cur-bs{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:14px;color:var(--mute)}
@@ -5165,7 +5167,6 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .gx-kem{display:flex;margin:8px 0 14px}.gx-kem button{flex:1}
 /* Lời khuyên chọn gói (A.goalAdvise, 28/12/2026): với lựa chọn đang có thì ra sao, nên đổi gì. Web dùng cùng lớp */
 .od-w+.gl-kn{margin-top:12px}.gl-kn{padding:16px;border-radius:16px;background:var(--soft2)}.gl-kn.grn{background:var(--grnT)}.gl-kn.amb,.gl-kn.red{background:var(--ambT)}
-.gl-kn-h{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-size:13.5px;font-weight:600;color:var(--mute)}.gl-kn-h::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--faint)}.gl-kn.grn .gl-kn-h::before{background:var(--grn)}
 .gl-kn .gl-verdict h2{flex:1;font-size:clamp(20px,1.9vw,25px)}.gl-kn-s{margin:8px 0 0;font-size:15px;line-height:1.5}
 .gl-kn-u{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:14px}.gl-kn-u .b-link{border:0;background:none;padding:6px 2px;font:inherit;font-weight:600;color:var(--ac);text-decoration:underline;cursor:pointer}
 .gl-kn h3{margin:16px 0 8px;font-size:15px}.gl-kn-o{display:flex;flex-direction:column;gap:8px}
@@ -5181,11 +5182,19 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .gx-pack{margin-top:8px}
 /* Chuyên gia thiết kế 23/12/2026: đang chọn = nền nhạt + chấm chọn; App gợi ý = chấm xanh trên tên; kịp hay chưa = một nhãn bên phải */
 .gl-fix{display:flex;gap:10px;align-items:flex-start}.gl-fix>svg{flex:none;margin-top:2px;color:var(--acI)}
-.gl-paces button[role=radio]{display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:12px;align-items:start}.gl-paces button[role=radio]>*{grid-column:2}
-.gl-paces button[role=radio]::before{content:"";grid-column:1;grid-row:1/span 3;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--faint)}
+.gl-paces button[role=radio],.gl-pcot{display:grid;grid-template-columns:20px minmax(0,1fr) 84px 92px;column-gap:12px;align-items:center}.gl-paces .mot button[role=radio],.gl-paces .mot .gl-pcot{grid-template-columns:20px minmax(0,1fr) 92px}
+.gl-mini b{display:block}
+.gl-pcot{margin:0;padding:0 16px;font-size:13px;line-height:1.35;color:var(--mute)}.gl-pcot span{text-align:right}.gl-pcot span:first-child{grid-column:1/3}
+.gl-paces button[role=radio] small{grid-column:2/-1}
+.gl-paces button[role=radio]::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--faint)}
 .gl-paces button[role=radio][aria-checked=true]::before{box-shadow:inset 0 0 0 6px var(--ac)}.gl-paces button[role=radio]:disabled::before{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
-.gl-prec{display:flex;align-items:center;gap:6px;margin-bottom:2px;font-size:13px;font-weight:600;font-style:normal;color:var(--grnI)}.gl-prec::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.gl-ph{flex-wrap:nowrap}.gl-ph b{flex:1;min-width:0}.gl-ph .tag{flex:none;margin-left:0}
+.gl-pso{font-size:15.5px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.gl-pso.nang{color:var(--ambI)}
+.gl-prec{font-size:13px;font-weight:600;font-style:normal;color:var(--grnI);white-space:nowrap}
+@media (max-width:480px){.gl-paces button[role=radio],.gl-pcot{grid-template-columns:20px minmax(0,1fr) 70px 76px;column-gap:8px}.gl-paces .mot button[role=radio],.gl-paces .mot .gl-pcot{grid-template-columns:20px minmax(0,1fr) 84px}.gl-paces button[role=radio],.gl-pcot{padding-left:12px;padding-right:12px}.gl-pso{font-size:14.5px}}
+@media (max-width:389px){.gl-paces button[role=radio],.gl-pcot{grid-template-columns:18px minmax(0,1fr) 66px 58px;column-gap:6px}.gl-paces button[role=radio]{padding-left:10px;padding-right:10px}.gl-pso{font-size:13.5px;letter-spacing:-.01em}.gl-paces button[role=radio] b{font-size:15px}}
+@media (min-width:1024px) and (min-height:840px){.gl-qs{position:sticky;top:76px}}
+.gl-more{margin-top:20px;border-top:1px solid var(--line)}.gl-more summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;font-size:15px;font-weight:600;cursor:pointer;list-style:none}.gl-more summary::-webkit-details-marker{display:none}.gl-more[open] summary svg{transform:rotate(180deg)}
+.gl-sec>h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:16px;font-weight:600}
 .gl-paces .gl-need{color:var(--ink)!important}.gl-total>div:only-child{grid-column:1/-1}.gl-add .sh-price{font-variant-numeric:tabular-nums}
 @media (max-width:560px){.gl-add{flex-wrap:wrap}.gl-add .sh-tx{flex:1 1 200px}.gl-add:not(.has-q) .sh-price{flex:1 0 100%;text-align:right}}
 .gl-paces .gl-ph{flex-wrap:wrap}.gl-ph b{white-space:nowrap}
@@ -5197,7 +5206,6 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .gl-odds{display:block;margin:16px 0 0;padding:14px 16px;border-radius:14px;background:var(--soft2)}.gl-odds h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.gl-odds h3 .tag{font-style:normal}
 .gl-or{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline;margin-top:10px;font-size:14px}.gl-or>b{font-size:17px}.gl-or.on>b{font-size:22px;color:var(--grnI)}.gl-or .gl-meter{grid-column:1/-1;display:block;height:8px;margin:0;border-radius:99px;background:var(--line);overflow:hidden}.gl-or .gl-meter b{display:block;height:100%;border-radius:99px;background:var(--faint)}.gl-or.on .gl-meter b{background:var(--grnI)}
 .gl-odds ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;line-height:1.5}.gl-odds li{display:flex;gap:8px}.gl-odds li svg{flex:none;margin-top:3px;color:var(--grnI)}.gl-odds .gl-hint{font-size:13px;margin-top:10px}
-.gl-paces .gl-per{color:var(--ink)!important;font-weight:600}
 /* Hàng nút ở kết quả tư vấn: mọi nút cao bằng nhau, kể cả khi xuống dòng (anh 23/12/2026) */
 .gl-res .gl-buy .gl-acts>.btn{min-height:50px}
 /* Hàng module gọn ở Trang chủ người chưa mua, đã hết hạn (A.gModsRow) */

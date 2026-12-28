@@ -105,6 +105,11 @@ export class MayTuVan {
     if (TV().tuan(this.S) > 0) TV().vaoHoSo(this.S, 'date');
   }
   /* Có đầu vào riêng thì hỏi trước, chưa đổi lộ trình */
+  /* Lớp Cấp tốc có giáo viên: tích thì học theo lớp, bỏ tích thì về tốc độ app gợi ý */
+  lop(co: boolean) {
+    if (co) A.goalState!.paceSet(this.S, 'lop');
+    else Object.assign(this.S, { pace: '', paceFor: '', picks: null, plan: null });
+  }
   tocDo(id: string) {
     TV().chonTocDo(this.S, this.tinh(), id);
   }

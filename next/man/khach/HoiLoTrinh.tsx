@@ -336,7 +336,7 @@ function CauTrinhDo({ X }: { X: TrangThai }) {
         </>
       ) : null}
       <LuaChonTo k="now" ds={X.LD.map((l): LuaChon => [l[0], l[1]])} nay={X.now} />
-      {daLam ? <p className="gx-hint">{U('gfTestHint', 'Bài này chưa kiểm tra Nghe, Nói, Viết. Bạn nên học thử Bài 1 để xem có vừa sức không.')}</p> : null}
+      {daLam ? <p className="gx-hint">{U('gfTestHint', 'Bài này chưa kiểm tra Nghe, Nói, Viết.')}</p> : null}
     </>
   );
 }
@@ -519,8 +519,6 @@ function HoiLoTrinh() {
           {dau ? (
             <p className="gx-hint">
               {U('gxSkip', 'Muốn xem trước?') + ' '}
-              <a href="#/hoc-thu">{U('gxSkipTry', 'Học thử ngay')}</a>
-              {' · '}
               <a href="#/khoa-hoc">{U('gxSkipFee', 'Xem học phí')}</a>
             </p>
           ) : null}

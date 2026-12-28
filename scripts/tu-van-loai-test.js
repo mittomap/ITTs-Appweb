@@ -69,13 +69,13 @@ const doc = (p, chon) => p.evaluate((chon) => { const A = App, S = A.goalState.g
       if (hoc && R.exam === (W.hocNhanh ? 'APTIS' : 'VSTEP')) { co(R.doneN > 0 || R.legs.length < 2 || !R.legs.includes('vstep-b1'), 'có trừ phần đã học'); co(R.w < X.moi.w, `thời gian còn lại ngắn hơn học từ đầu (${R.w} / ${X.moi.w} tuần)`); }
       if (W.hocNhanh) co(R.pace === 'fast', 'đang học bản nhanh thì chọn sẵn bản nhanh: ' + R.pace);
       if (con) { const chu = K.opts.join(' '); co(!/ tối thiểu| nên đăng ký/.test(chu.replace(/gia hạn tối thiểu/g, '')), 'đang còn hạn thì nói gia hạn, không nói đăng ký lại: ' + chu); if (R.byMonth) co(R.M * 30.5 + R.have <= R.w * 7 + 95 || R.W, 'số tháng gia hạn đã trừ hạn đang có'); co(L && (L.st === 'du' || L.st === 'thieu' || L.st === 'tre'), 'có câu so với hạn còn lại: ' + (L && L.cau)); }
-      if (/ảnh anh gửi/.test(who)) co(/Còn 24 bài học/.test(man.t) && !/27 bài học, tối thiểu/.test(man.t) && /Gói của bạn còn \d+ ngày, đủ để học và ôn tới ngày thi/.test(man.t) && /Học 2 giờ mỗi ngày là kịp ngày thi/.test(man.t) && !/lộ trình \d+ ngày/.test(man.t), 'đang học dở: ghi phần còn lại, hạn gói rõ là của gói, giờ học đang chọn là kịp');
+      if (/ảnh anh gửi/.test(who)) co(/Còn khoảng 57 giờ/.test(man.t) && !/27 bài học, tối thiểu/.test(man.t) && /Gói của bạn còn \d+ ngày, đủ để học và ôn tới ngày thi/.test(man.t) && !/lộ trình \d+ ngày/.test(man.t), 'đang học dở: ghi phần còn lại, hạn gói rõ là của gói, giờ học đang chọn là kịp');
       if (/hết hạn/.test(who) && !/sắp/.test(who)) co(!con && R.byMonth, 'hết hạn thì tính như chưa còn ngày nào');
       if (/chỉ có TOEIC/.test(who)) co(!con && L && L.st === 'khac', 'TOEIC không tính cho VSTEP: ' + (L && L.cau));
       if (/đơn đang chờ/.test(who)) co(/chờ|xác nhận|kiểm tra/i.test(man.t), 'có nhắc đơn đang chờ trước khi mời mua');
       if (/đơn đang chờ/.test(who)) co(man.cho && !man.mua, 'đơn đang chờ thì nút chính mở đơn, không mời mua lần nữa');
       if (L && L.st === 'du' && R.have && /tháng/.test(R.lau) && !R.W) co(+R.lau.replace(',', '.').split(' ')[0] * 30.4 <= R.have + 3, `ghi đủ hạn thì lộ trình không dài hơn hạn: ${R.lau} / ${R.have} ngày`);
-      if (/APTIS thi trong 1/.test(who)) co(R.pace === 'fast', 'tốc độ nào cũng trễ thì chọn sẵn bản đã mở bài: ' + R.pace);
+      if (/APTIS thi trong 1/.test(who)) co(R.pace === 'rush' && /4 giờ 30/.test(man.t) && /đăng ký học 1.?-.?1/.test(man.t), 'không tốc độ nào học hết trước ngày thi: chọn sẵn tốc độ ít giờ nhất, nói số giờ thật và cách học 1-1: ' + R.pace);
       co(!errs.length, 'không lỗi JS ' + errs.join(' | ').slice(0, 200)); KQ.push([who, X, man]);
     } catch (e) { co(false, 'dừng giữa chừng: ' + e.message.slice(0, 300)); }
     await c.close(); out.forEach(([ok, t]) => say(ok, t));

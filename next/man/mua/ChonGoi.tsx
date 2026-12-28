@@ -76,9 +76,7 @@ function TheoThang({ M, bam }: { M: MayDon; bam: Bam }) {
               ? xa.left > 0
                 ? ` Đang có đến ${A.fmtDate(xa.end!)}, số tháng bạn mua được cộng thêm sau ngày này.`
                 : ` Đã hết hạn từ ${A.fmtDate(xa.end!)}, gói mới tính từ hôm nay.`
-              : A.openNote(k.exam)
-                ? ' ' + A.openNote(k.exam)
-                : '')}
+              : '')}
         </p>
       </div>
       <div className="sh-mo">
