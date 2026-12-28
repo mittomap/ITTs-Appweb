@@ -19,7 +19,7 @@ const hoi = async (s) => (await c.query(s)).rows;
 /* ---------- Bảng, cột, khóa ---------- */
 const COT = await hoi(`select r.relname t, a.attname c, format_type(a.atttypid, a.atttypmod) k, not a.attnotnull nul, coalesce(pg_get_expr(d.adbin, d.adrelid), '') md, a.attidentity <> '' tu, a.attgenerated <> '' sinh
   from pg_class r join pg_attribute a on a.attrelid = r.oid and a.attnum > 0 and not a.attisdropped left join pg_attrdef d on d.adrelid = r.oid and d.adnum = a.attnum
-  where r.relnamespace = 'public'::regnamespace and r.relkind = 'r' and starts_with(r.relname, 'app_') order by 1, a.attnum`);
+  where r.relnamespace = 'public'::regnamespace and r.relkind = 'r' and starts_with(r.relname, 'app_') order by 1, not exists (select 1 from pg_constraint k where k.conrelid = r.oid and k.contype = 'p' and a.attnum = any(k.conkey)), a.attnum`);
 const RANG = await hoi(`select r.relname t, o.contype l, pg_get_constraintdef(o.oid) d, f.relname toi, (select array_agg(a.attname::text order by k.n) from unnest(o.conkey) with ordinality k(i, n) join pg_attribute a on a.attrelid = o.conrelid and a.attnum = k.i) cot,
   (select array_agg(a.attname::text order by k.n) from unnest(o.confkey) with ordinality k(i, n) join pg_attribute a on a.attrelid = o.confrelid and a.attnum = k.i) cotToi
   from pg_constraint o join pg_class r on r.oid = o.conrelid left join pg_class f on f.oid = o.confrelid where starts_with(r.relname, 'app_') and o.contype in ('p', 'f', 'c', 'u') order by 1, 2, o.conname`);

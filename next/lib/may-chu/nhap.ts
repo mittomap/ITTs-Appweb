@@ -16,7 +16,7 @@ const khongDuCho = (e: string) => { throw new Error(e); };
 export function doc(f: TepXuat, tab: string): any[] {
   return (f.tab[tab] || []).flatMap((r, i) => { const s = r[COT[tab]]; if (r.every((x) => x === '' || x == null)) return []; try { return [{ ...JSON.parse(String(s)), _r: r }]; } catch { return khongDuCho(`tab "${tab}" dòng ${i + 2}: cột dữ liệu không đọc được`); } });
 }
-const cap = (c: Db, phone: string, g: any) => c.query('insert into app_account_grants (phone, id, exam, months, mentor_days, reason, by_name, created_at, received_at) values ($1,$2,$3,$4,$5,$6,$7,$8,$9)', [phone, g.id, g.kt || '', so(g.thang), so(g.ngay), g.ly || '', g.by || '', luc(g.at), luc(g.nhan)]);
+const cap = (c: Db, tk: string | null, phone: string, g: any) => c.query('insert into app_account_grants (account_id, phone, id, exam, months, mentor_days, reason, by_name, created_at, received_at) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)', [tk, phone, g.id, g.kt || '', so(g.thang), so(g.ngay), g.ly || '', g.by || '', luc(g.at), luc(g.nhan)]);
 const sach = (o: any) => { const { _r, ...x } = o; return JSON.stringify(x, (_k, v) => (typeof v === 'string' ? v.replace(/\0/g, '') : v)); };
 
 export async function nhap(f: TepXuat): Promise<{ tab: string; sheet: number; pg: number }[]> {
@@ -26,12 +26,12 @@ export async function nhap(f: TepXuat): Promise<{ tab: string; sheet: number; pg
     for (const o of doc(f, 'Tai khoan')) {
       const data = o._r.slice(6).map((x: unknown) => String(x ?? '').replace(/^~/, '')).join('') || '{}'; try { JSON.parse(data); } catch { khongDuCho(`tài khoản đuôi ${String(o.phone).slice(-3)}: dữ liệu học không đọc được`); }
       const t = await tachHoSo(data);
-      await c.query('insert into app_accounts (phone, pass_hash, temp_hash, temp_at, temp_used_at, devices, owned, rev, data, created_at, updated_at) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)',
-        [o.phone, await bamMatKhau(o.h), o.tmp ? await bamMatKhau(o.tmp) : '', luc(o.reset), luc(o.tam), o.devs || [], String(o._r[4] || '').replace(/^'/, ''), so(o.rev), t.data, luc(o.at), luc(o.up) || luc(o.at)]);
-      await ghiHoSo(c, o.phone, o.name || '', t.hs);
-      for (const g of o.cap || []) await cap(c, o.phone, g);
+      const id = (await c.query('insert into app_accounts (phone, pass_hash, temp_hash, temp_at, temp_used_at, devices, owned, rev, data, created_at, updated_at) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) returning id',
+        [o.phone, await bamMatKhau(o.h), o.tmp ? await bamMatKhau(o.tmp) : '', luc(o.reset), luc(o.tam), o.devs || [], String(o._r[4] || '').replace(/^'/, ''), so(o.rev), t.data, luc(o.at), luc(o.up) || luc(o.at)])).rows[0].id;
+      await ghiHoSo(c, id, o.name || '', t.hs);
+      for (const g of o.cap || []) await cap(c, id, o.phone, g);
     }
-    for (const r of f.tab['Cap cho tai khoan moi'] || []) { const p = String(r[0]).replace(/\D/g, ''); for (const g of JSON.parse(String(r[2] || '[]'))) await cap(c, p, g); }
+    for (const r of f.tab['Cap cho tai khoan moi'] || []) { const p = String(r[0]).replace(/\D/g, ''); for (const g of JSON.parse(String(r[2] || '[]'))) await cap(c, null, p, g); }
     for (const o of doc(f, 'Don hang')) await c.query('insert into app_orders (id, token_hash, status, total, ref, name, phone, email, what, got, why, refunded, refund_by, done_by, created_at, said_at, lack_at, done_at, refund_at) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19)',
       [o.id, o.h, o.st, o.total, o.ref || '', o.name || '', o.phone, o.email || '', o.what || '', so(o.got), o.why || '', so(o.refd), o.refBy || '', o.by || '', luc(o.at), luc(o.said), luc(o.lackAt), luc(o.doneAt), luc(o.refAt)]);
     for (const { _r, owner, ...o } of doc(f, 'Dang ky thi')) await c.query('insert into app_exam_regs (id, owner, exam, status, id_no_enc, data, created_at, updated_at) values ($1,$2,$3,$4,$5,$6,$7,$8)', [o.id, owner, o.exam, o.status, maHoa(String(o.info.idNo || ''), 'thi:' + o.id), sach({ ...o, info: { ...o.info, idNo: '' } }), luc(o.at), luc(o.upd) || luc(o.at)]);

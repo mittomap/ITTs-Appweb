@@ -188,9 +188,11 @@ Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `sc
 ## Tài khoản và hồ sơ (28/12/2026)
 
 - `app_accounts`: số đăng nhập, mật khẩu, máy đã vào, tiến độ học (`data`). `app_profiles`: họ tên lúc đăng ký (`name`), tên hiển thị, họ tên đầy đủ, số liên hệ, email, ngày thi, trình độ mục tiêu, mỗi thứ một cột.
-- Quan hệ 1 - 1: chung khóa chính `phone`, khóa ngoại hai chiều. Thiếu một bên thì database từ chối, xóa tài khoản thì hồ sơ xóa theo.
+- Khóa chính là `id` (anh yêu cầu 28/12/2026), không dùng số điện thoại. `phone` là số đăng nhập, không trùng; đổi số thì hồ sơ, tiến độ, khóa được cấp vẫn nối đúng. Chưa có nút đổi số trong admin.
+- Quan hệ 1 - 1: hồ sơ dùng chung `id` với tài khoản, khóa ngoại hai chiều. Thiếu một bên thì database từ chối, xóa tài khoản thì hồ sơ xóa theo.
 - App không đổi, vẫn gửi và nhận cả gói như với Google Sheet. `lib/may-chu/ho-so.ts` tách ra cột lúc lưu, ghép lại lúc trả. Ô trống, ngày sai, chữ quá 200 ký tự thì ở lại trong gói.
-- Từ phiên bản 5 không bấm Rollback trên Vercel về bản triển khai trước 28/12/2026: bản đó còn đọc cột đã bỏ. Tài khoản cũ được `npm run tach-ho-so` tách một lần, Vercel tự chạy khi triển khai.
+- Từ phiên bản 7 không bấm Rollback trên Vercel về bản triển khai trước đó: bản cũ còn đọc cột đã bỏ. Tài khoản cũ được `npm run tach-ho-so` tách một lần, Vercel tự chạy khi triển khai.
+- `app_account_grants` nối bằng `account_id`; cấp trước khi có tài khoản thì trống, tìm theo số, lần lưu kế tiếp của tài khoản tự điền. `app_orders.phone` là số người mua tự gõ, không phải khóa nối.
 - Thêm ô cá nhân mới: thêm cột bằng phiên bản mới, thêm một dòng ở `TRUONG` và `COT_HO_SO` (`ho-so.ts`), câu đọc `tim` (`tai-khoan.ts`), lời mô tả (`mo-ta.mjs`).
 - Tên, số, email người mua ghi trong từng đơn (`orders`, `buyer`, `itts-ord-wait`) là thông tin của đơn, vẫn nằm trong `data`.
 
