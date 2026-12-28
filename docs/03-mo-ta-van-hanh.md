@@ -113,7 +113,7 @@ node scripts/meo-test.js           # khi sửa màn học (next/man/bai-hoc/), m
 node scripts/cham-diem-test.js     # khi đụng cách chấm (qt.js points, `xongCau` ở next/man/bai-hoc/may.ts), sổ câu sai, loại phần qt trong Thi thử, đề APTIS B1 số 2: ~60 giây; smoke-test tự gọi
 node scripts/qt-them-test.js       # khi sửa 8 dạng câu thêm (src/js/qt-them.js, src/admin/qt-them.js): học viên + trình soạn, ~40 giây; smoke-test tự gọi
 node scripts/cover-test.js         # khi sửa thẻ khóa / ảnh bìa
-node scripts/cover-levels-test.js  # bìa mặc định mọi trình độ (ảnh ở /tmp/shots)
+node scripts/cover-levels-test.js  # bìa mặc định mọi trình độ (ảnh ở /tmp/levels-*.png)
 node scripts/logic-test.js         # vào được, ra được, Back đúng, nút tới đúng chỗ, con số khớp: 8 loại học viên, admin, Mentor (~1 phút; smoke-test tự gọi; thêm tên loại để chạy riêng)
 node scripts/bam-test.js           # khi sửa màn học, nút, hộp thoại: bấm nhanh hai lần không nhảy câu, nút chuyển trang đứng yên; mọi dạng câu, 7 khóa, máy tính + điện thoại (~2 phút; KHOA=vstep-b1 chạy một khóa; smoke-test tự gọi)
 node scripts/cuon-test.js          # khung cao hơn màn hình vẫn đọc hết, có dấu báo, không che câu: 28 màn, 7 cỡ (~1 phút; smoke-test tự gọi; ANH=/thư/mục để chụp mọi màn)
@@ -142,10 +142,10 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | `afi-test.js` | Tài trợ thành viên, phần app: từ web sang (vé, số điền sẵn, đổi số, số đã có tài khoản), link cũ dẫn sang web, hộp Tạo tài khoản không có ô mã, mã ở trang nhập mã, Đăng nhập, thanh toán; mức 100% và một phần; tự chọn khóa; thu hồi; mất mạng, đóng tab giữa chừng; gửi dữ liệu cũ sang web. Luật trần, quyền kiểm ở repo web `scripts/tai-tro-test.js` |
 | `order-test.js` | Đơn chuyển khoản QR: luật máy chủ (`order.gs`: tạo, tra bằng khóa bí mật, xác nhận, hủy, chặn quá 20 đơn chờ), rồi trình duyệt: QR thật, admin bấm Đã nhận tiền, app tự mở lộ trình |
 | `url-test.js` | Mọi link mới mở đúng trang, link cũ chuyển sang link mới, tiêu đề tab, nút quay lại, URL theo phần học, URL trang quản trị |
-| `cover-test.js` | Bìa thẻ khóa, ảnh bìa từ admin, link ảnh hỏng không vỡ. **Đang không chạy được** (23/12/2026): bài kiểm chờ thẻ khóa ở trang Khóa học của khách, trang đó giờ là màn tư vấn. Cần viết lại, chưa nằm trong bộ kiểm chính |
+| `cover-test.js` | Bìa thẻ khóa ở Trang chủ của học viên đã mua: không chữ, ảnh bìa từ admin, link ảnh hỏng không vỡ. Viết lại 28/12/2026, smoke-test tự gọi (~15 giây) |
 | `muc-tieu-test.js` | Mục tiêu, giờ học ở Tư vấn đi theo vào Hồ sơ, Lộ trình, dự đoán đậu, nhóm đề. smoke-test tự gọi từ 28/12/2026, cùng `so-gio-test.js`, `order-test.js`, `url-test.js`, `term-test.js`, `rl-test.js`, `filter-jump-test.js` |
 | `so-do-test.js` | Bản đồ tri thức và bảng "đổi cái này thì xem những nơi này" có theo kịp code không (dưới 2 giây, không cần máy chủ). `--doi`: file vừa đổi thuộc file luồng nào, hàng nào của bảng. Danh sách nối file với hàng: `scripts/so-do-hang.js` |
-| `cover-levels-test.js` | Cờ + logo nằm trọn trong bìa ở mọi trình độ và độ rộng. **Đang không chạy được**, cùng lý do |
+| `cover-levels-test.js` | Cờ + logo nằm trọn trong bìa ở mọi trình độ và độ rộng. Smoke-test tự gọi từ 28/12/2026 |
 | `rl-test.js` | Bài Đọc / Nghe: bấm câu sáng đúng đoạn, nút Đoạn / Cả bài, đánh dấu hiện trên thanh số câu, nhảy câu, có bộ đếm và đang thi thử thì không gợi ý, màn kết quả có bé nhận xét + lọc câu sai, tab Bài đọc / Câu hỏi trên điện thoại |
 | `filter-jump-test.js` | Bấm nút lọc ở Luyện tập, Thi thử, Khóa học, trang khóa (máy tính, máy tính bảng, điện thoại): trang không giật, rồi trượt cụm nút lọc lên sát dưới thanh trên cùng; hàng nút kéo ngang không bật về đầu |
 | `khuyen-nghi-test.js` | Khuyến nghị tốc độ: quét hơn 16.000 tổ hợp (kỳ thi, mức đang có, mức cần đạt, ngày thi, giờ mỗi ngày, tốc độ), tự tính lại giờ và tuần, so từng câu giữa app và web, rồi bấm thử màn khách và học viên. ~30 giây; smoke-test tự gọi |
