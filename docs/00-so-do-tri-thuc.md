@@ -86,6 +86,7 @@ Docs riêng của luồng ghi ở cuối file luồng.
 | Đổi một nhóm việc (giá, Mentor, hạn học, tên gọi...) thì màn nào phải theo | bảng đầu docs/checklist-dong-bo.md; `NHOM` trong `scripts/dong-bo-chung.js`; kiểm `scripts/nhom-viec-test.js` |
 | Unit test, integration test theo từng hàm (chấm bài, giá, lộ trình, hạn, mã hóa, máy chủ + PostgreSQL) | `test/don-vi/`, `test/tich-hop/` (nạp cả app vào Node: `test/nap.cjs`); lệnh: docs/luong/next-postgres.md |
 | Bản đồ này, bảng "đổi cái này" có theo kịp code không | `scripts/so-do-test.js`; thiếu thì commit mang dấu ✗ |
+| Hội đồng audit: ca mẫu người thật có đáp án viết trước, ai duyệt gì, khi nào mời | docs/14 mục 9; ca: `test/ca-mau/`; chạy: `scripts/ca-mau-test.js` |
 | Đẩy main sang repo bản chép cho Vercel (chỉ khi anh nói "đồng bộ", "deploy") | `scripts/day-ban-chep.sh`; docs/luong/next-postgres.md mục Repo bản chép |
 | Đi thử trên bản đang chạy thật | `scripts/tester-that.js`; tự chạy: docs/03 mục 5a |
 | Loại học viên nào thấy khối nào (chưa mua, còn hạn, hết hạn, một gói hết một gói còn) | docs/16-ai-thay-gi.md; mã `src/js/loai-hv.js`; kiểm `scripts/loai-hv-test.js` |

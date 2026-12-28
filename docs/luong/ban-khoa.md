@@ -19,7 +19,7 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 
 > **Đợt 4 (28/12/2026): bảng giá mới, App kèm Mentor, lời khuyên chọn gói.** Đầy đủ: docs/02 mục "Bảng giá 28/12/2026 và lời khuyên chọn gói".
 > - Giá app theo bảng `GOAL.mTable`, App kèm Mentor `GOAL.mCombo` (`A.comboPrice / comboMarks / comboUp / comboMentor`). Không bán riêng Mentor: `A.mentorCap()` (-1 chưa có app còn hạn, 0 còn dưới một tháng).
-> - Lời khuyên: `A.goalAdvise(ans, run, G, soon)` ở `goal-calc.js`; app vẽ bằng `KhuyenChonGoi` (`next/man/tu-van/chung.tsx`), web `knPaint` (`site.js`). Kiểm: `node scripts/goi-y-goi-test.js`, `node scripts/ban-test.js`.
+> - Lời khuyên: `A.goalAdvise(ans, run, G, soon)` ở `goal-calc.js`; app vẽ bằng `KhuyenChonGoi` (`next/man/tu-van/chung.tsx`), web `knPaint` (`site.js`). Kiểm: `node scripts/ca-mau-test.js` (18 người thật có đáp án viết sẵn, docs/14 mục 9; đổi lời khuyên hay luật chọn nhịp thì sửa ca trước), `node scripts/goi-y-goi-test.js`, `node scripts/ban-test.js`.
 
 ## Trang và hàm
 
