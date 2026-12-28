@@ -26,7 +26,7 @@ const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').
     if (done) { await p.evaluate((n) => { const A = App, S = A.store.get(); A.sessionsOf(S.course).slice(0, n).forEach((s) => { A.store.lesson(s.id).done = true; }); A.store.save(); }, done); await p.reload(); await p.waitForTimeout(400); }
     p.shut = async () => { for (let i = 0; i < 3 && await p.$('.dlg-back'); i++) { await p.keyboard.press('Escape'); await p.waitForTimeout(90); } };
     p.at = async () => { await p.waitForFunction(() => window.App && App.loc && App.curView && App.curView()); return p.evaluate(() => App.loc.hash || '#/'); };
-    p.hop = async (h) => { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(130); await p.shut(); };
+    p.hop = async (h) => { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(130); await p.waitForFunction(() => !document.querySelector('.ss-wait'), null, { timeout: 15000 }).catch(() => {}) /* máy đang bận thì gói bài tải chậm: chờ tải xong mới đọc chữ */; await p.shut(); };
     await p.shut(); return p;
   };
   const look = (p) => p.evaluate(() => { const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && getComputedStyle(e).visibility !== 'hidden'; }, v = document.querySelector('#view') || document.querySelector('#full') || document.body, all = [...document.querySelectorAll('a[href^="#/"]')].filter(vis);
