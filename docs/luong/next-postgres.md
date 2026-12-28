@@ -180,7 +180,7 @@ Lệnh `npm run bai -- ...` (cần `URL_DATABASE`):
 - Bản trong admin giống hệt file (vd vừa dùng lại bản cũ) thì tính là bản của file, lần sau file đổi sẽ nhận tiếp.
 - Trang Kho bài tập không còn khung "OLMS có bản mới". Muốn biết mục nào đang khác file thì chạy `npm run bai -- so`; muốn lấy bản trong file thì sửa lại trong admin cho giống.
 - Khôi phục từ file sao lưu thì mọi bài, đề được giữ như đã sửa tay, vì file sao lưu không ghi ai sửa. Thứ tự và mục từng xóa thì theo file.
-- `lay` xếp đề có mã `-olms-` vào `practice-olms.js`, đề khác vào file ngay trước hoặc sau; đề thi thử vào `mock1.js`.
+- `lay` xếp đề thi thử `mock-olms-v…` vào `mock-olms-vstep.js`, `mock-olms-a…` vào `mock-olms-aptis.js`, đề khác vào `mock-toeic.js`; đề Luyện tập soạn tay vào `practice-mix.js`.
 
 **Bỏ bài khỏi mã nguồn, làm theo thứ tự:** (1) bản Next chạy trên mạng, database thật đã đủ bài (`so` khớp); (2) đội ngũ đã chuyển sang bản Next, vì trang GitHub Pages đọc bài từ `dist/`, bỏ là hết cập nhật (giữ bản cuối); (3) đặt ô bí mật `URL_DATABASE` ở GitHub › Settings › Secrets › Actions; (4) `npm run bai -- go` để xem tên database, rồi `go --that --database=<tên>`, cất file sao lưu, commit. Lịch sử git vẫn còn bài cũ: repo đang công khai, muốn giấu hẳn thì chuyển repo sang riêng tư.
 

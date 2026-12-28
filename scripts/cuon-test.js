@@ -90,7 +90,7 @@ const soat = async () => {
   /* Trang quản trị: đi hết menu trái, kể cả hộp soạn dài */
   await Promise.all([['admin.html', 1366, 600]].map(async ([t, w, h]) => {
     const c = await b.newContext({ viewport: { width: w, height: h } }), p = await c.newPage(), U = B.replace(/[^/]*$/, t); p.on('pageerror', (e) => check(false, t + ': lỗi JS ' + e.message));
-    await p.route(/script\.google\.com|youtube|ytimg/, (r) => r.abort()); await p.goto(U); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('itts-admin-tour-off', '1'); localStorage.setItem('itts-admtour-state', JSON.stringify({ done: 1, off: 1 })); }); await p.reload(); await p.waitForTimeout(900);
+    await p.route(/script\.google\.com|youtube|ytimg/, (r) => r.abort()); await p.goto(U); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('itts-admin-tour-off', '1'); localStorage.setItem('itts-admtour-state', JSON.stringify({ done: 1, off: 1 })); }); await p.reload(); await p.waitForFunction(() => window.App && document.querySelector(".qtr-side a"), null, { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(400);
     const L = [...new Set(await p.$$eval('.qtr-side a[href^="#/"]', (a) => a.map((x) => x.getAttribute('href'))))]; if (t === 'admin.html') { check(L.length > 10, 'admin: đọc được menu'); L.push('#/soan/luyen-tap/reading/0/1', '#/khoa-hoc/vstep-b1'); }
     for (const x of L.length ? L : ['#/']) { await p.evaluate((k) => { location.hash = k; }, x); await p.waitForTimeout(350); const E = await p.evaluate(soat); check(!E.length, `${t} ${w}x${h} ${x}: ${E.join(' | ')}`); }
     await c.close();

@@ -54,10 +54,9 @@ try {
   } else if (viec === 'lay') {
     const M = await docDb(), K = T.ghep(M), F = [...readFileSync(path.join(R, 'dev.html'), 'utf8').matchAll(/src="(src\/js\/data\/[^"?]+)/g)].map((m) => m[1]).filter((f) => LA.test(f)), G = Object.fromEntries(F.map((f) => [f, []]));
     const dau = (x) => `/* ${x} Lấy từ database bằng lệnh npm run bai -- lay, không sửa tay. */\n(function (A) {\n`, cuoi = '})(window.App);\n', cid = (f) => (f.match(/sessions-([\w-]+)\.js/) || [])[1];
-    /* Đề OLMS (mã có -olms-) phải ở practice-olms.js vì công cụ OLMS viết lại nguyên file đó; đề khác nằm trước hoặc sau file đó để giữ thứ tự */
-    const FP = F.filter((f) => /practice/.test(f)), io = FP.findIndex((f) => f.endsWith('practice-olms.js')); let sauO = 0;
-    K.PRACTICE.forEach((t) => { if (io >= 0 && /-olms-/.test(t.id)) { sauO = Math.min(io + 1, FP.length - 1); G[FP[io]].push(t); } else G[FP[sauO]].push(t); });
-    K.MOCKS.forEach((t) => G[F.find((f) => /mock/.test(f))].push(t));
+    /* Đề thi thử OLMS mỗi kỳ thi một file, vì công cụ OLMS (scripts/olms/de.js) viết lại nguyên file đó; đề còn lại ở file sau cùng */
+    const tep = (r) => F.filter((f) => r.test(f)), FM = tep(/mock/), FP = tep(/practice/); K.PRACTICE.forEach((t) => G[FP[0]].push(t));
+    K.MOCKS.forEach((t) => { const k = (/^mock-olms-([va])\d/.exec(t.id) || [])[1]; G[(k && FM.find((f) => f.endsWith(k === 'v' ? 'mock-olms-vstep.js' : 'mock-olms-aptis.js'))) || FM[FM.length - 1]].push(t); });
     F.forEach((f) => { const c = cid(f); let s = dau('Nội dung bài.');
       if (c) { const L = c === T.CHINH ? K.VSTEP_SESSIONS : K.COURSE_SESSIONS[c] || []; s += (c === T.CHINH ? '  A.VSTEP_SESSIONS = [' : `  A.COURSE_SESSIONS = A.COURSE_SESSIONS || {};\n  A.COURSE_SESSIONS['${c}'] = [`) + `\n${L.map((x) => '    ' + J(x)).join(',\n')}\n  ];\n`; delete K.COURSE_SESSIONS[c]; }
       else { const k = /mock/.test(f) ? 'MOCKS' : 'PRACTICE'; s += `  A.${k} = A.${k} || [];\n` + (G[f].length ? `  A.${k}.push(\n${G[f].map((x) => '    ' + J(x)).join(',\n')}\n  );\n` : ''); }
