@@ -21,3 +21,15 @@ Repo web: `itts-app-web-info`. Đọc file này khi đổi khóa, giá, route, c
 **Bài kiểm tra trình độ trên web (22/12/2026):** web chép `GOAL.test.sets` (qua `sync-from-app.js`) và dùng `A.goalTestSets`, `A.goalTestLevel` trong `goal-calc.js`. Đổi đề, mốc xếp bậc ở app thì web tự theo sau lần đồng bộ; đổi tên hai hàm này thì báo thread web.
 
 **Link web trỏ sang app (22/12/2026):** không có dấu #, dạng `<appUrl>hoc-thu/?ky=vstep` (`appLink` trong `render.js`), voucher `<appUrl>thanh-vien-dac-biet/TV-…/`, quản trị `<appUrl>admin/<mục>/`. Trang mới phải lên app trước, web trỏ tới sau.
+
+**Google: app và web không giành từ khóa của nhau (anh 28/12/2026: "Không xung đột lợi ích SEO với web info nhé").**
+
+| Bên | Giữ ý tìm kiếm | Trang |
+|---|---|---|
+| Web `thetutors.edu.vn` | Mua khóa: luyện thi, khóa học, học phí, lộ trình, kiểm tra trình độ | `/`, `/vstep/`, `/aptis/`, `/toeic/` |
+| App `app.thetutors.edu.vn` | Làm ngay: học thử, đề luyện, thi thử, công cụ luyện (từ vựng, nghe chép, shadowing...), hướng dẫn dùng app | 12 trang trong `RULES.seo` (`src/js/data/settings.js`; sửa chữ ở admin › Sẵn sàng mở bán) |
+
+- Trang app trùng ý web thì khách vẫn mở được nhưng luôn noindex: Trang chủ khách, Tư vấn lộ trình, Học phí, trang khóa, Chọn lộ trình, Kiểm tra đầu vào. Trang cần đăng nhập, từng đề lẻ (đa số khóa, ít chữ) cũng noindex.
+- Tiêu đề, mô tả có cụm từ của web thì máy chủ tự không cho trang đó lên (`CUM` trong `next/lib/may-chu/google.ts` và `src/admin/mo-ban.js`, sửa thì sửa cả hai). Web thêm trang, đổi từ khóa thì xem lại bảng này và `CUM`.
+- Thêm trang cho khách: thêm dòng vào `RULES.seo`, tên trang vào `TEN` ở `next/man/quan-tri/mo-ban.tsx`, chạy `link-test.js`.
+- App chính thức chạy ở tên miền này thì Google thấy khách thật: `navigator.webdriver` không còn tự đăng nhập admin trên tên miền `.edu.vn`.

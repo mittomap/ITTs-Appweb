@@ -42,7 +42,7 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
     [gio, datGio] = useState(docGio);
   const datLoc = (k: string) => datLoc0((locCua[ky] = k));
   useEffect(() => {
-    if (A.testExams(A.PRACTICE).length > 1) document.title = t('prKho', { kythi: ky }) + ' · The Tutors'; /* lịch sử trình duyệt phân biệt được ba kho */
+    if (A.testExams(A.PRACTICE).length > 1) A.datTieuDe(t('prKho', { kythi: ky })); /* lịch sử trình duyệt phân biệt được ba kho */
   }, []);
   const trong = A.PRACTICE.filter((x) => A.examOf(x) === ky),
     khach = !!(A.auth && A.auth.guest);

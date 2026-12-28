@@ -21,11 +21,15 @@ EX.forEach((x) => { const s = x.toLowerCase(); P['chon-lo-trinh/' + s] = { t: 'C
 (A.PRACTICE || []).forEach((x) => { P['luyen-tap/' + (SK[x.skill] || x.skill) + '/' + de(x.id, x.skill)] = { t: x.title || 'Luyện tập', a: og(x.exam) }; });
 (A.MOCKS || []).forEach((x) => { P['thi-thu/' + de(x.id, 'mock')] = { t: x.title || 'Thi thử', a: og(x.exam) }; });
 
-/* Cho Google hiện app (RULES.googleOn, admin › Sẵn sàng mở bán): giá trị gốc trong settings.js, bản đã xuất bản trong content-data.js đè lên. Khác true thì mọi trang noindex.
+/* Cho Google hiện app (RULES.googleOn, RULES.seo; admin › Sẵn sàng mở bán): giá trị gốc trong settings.js, bản đã xuất bản trong content-data.js đè lên.
    Không chặn bằng robots.txt: Google phải vào đọc được trang mới thấy noindex mà gỡ khỏi kết quả tìm kiếm. */
 const s0 = { App: {} }; s0.window = s0; vm.createContext(s0);
 ['src/js/data/settings.js', 'content-data.js'].forEach((f) => { try { vm.runInContext(fs.readFileSync(path.join(R, f), 'utf8'), s0); } catch (e) { console.error('trang-tinh: không đọc được ' + f + ': ' + e.message); process.exit(1); } });
-const GG = Object.assign({}, s0.App.RULES, (s0.ITTS_CONTENT || {}).RULES).googleOn === true, ROBOTS = GG ? '' : '<meta name="robots" content="noindex,follow">\n';
+/* Bản GitHub Pages là bản để đội ngũ thử: LUÔN chặn, kể cả khi công tắc bật, để Google không thấy hai app giống nhau. Bản chính (Next, tên miền D.chinh) đọc dist/seo.json và công tắc đã xuất bản */
+const R0 = s0.App.RULES || {}, R1 = (s0.ITTS_CONTENT || {}).RULES || {}, SEO = {}, ROBOTS = '<meta name="robots" content="noindex,follow">\n';
+Object.entries(Object.assign({}, R0.seo, R1.seo)).forEach(([k, v]) => { const p = k; if (!P[p]) { console.error('trang-tinh: RULES.seo có trang không tồn tại: ' + k); process.exit(1); }
+  SEO[p] = v; if (v && v[0]) { P[p].t = v[0]; P[p].d = v[1] || P[p].d; P[p].du = 1; } });
+fs.writeFileSync(path.join(R, 'dist/seo.json'), JSON.stringify({ googleOn: (R1.googleOn == null ? R0.googleOn : R1.googleOn) === true, seo: SEO }) + '\n');
 
 /* Đoạn nạp app: lấy trang gốc mới nhất rồi vẽ vào chính địa chỉ này */
 const boot = (goc, trang) => `<script>
@@ -43,7 +47,7 @@ const boot = (goc, trang) => `<script>
 })();
 </script>`;
 const CSS = '<style>:root{color-scheme:only light}body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.6 Lexend,system-ui,sans-serif;color:#1f2430;background:#faf8f6;text-align:center}main{padding:24px}h1{font-size:22px;margin:0 0 6px}p{margin:0 0 18px;color:#5d6472}a{display:inline-block;padding:11px 20px;border-radius:999px;background:#b3202c;color:#fff;text-decoration:none;font-weight:600}</style>';
-const the = (p, x) => { const t = p ? x.t + ' · The Tutors' : x.t, d = x.d || D.moTa, u = GOC + (p ? p + '/' : ''), a = D.anh + (x.a || 'og-trang-chu.jpg');
+const the = (p, x) => { const t = p && !x.du ? x.t + ' · The Tutors' : x.t, d = x.d || D.moTa, u = GOC + (p ? p + '/' : ''), a = D.anh + (x.a || 'og-trang-chu.jpg');
   return `${ROBOTS}<title>${esc(t)}</title>
 <meta name="description" content="${esc(d)}">
 <link rel="canonical" href="${esc(u)}">

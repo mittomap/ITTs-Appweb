@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 62860417eaf20fcb */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu eda389e22124778c */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3645,6 +3645,13 @@
     return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "qtr-ph", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h1", { children: "Tổng quan" }) }) }),
       todoCard(),
+      (Qt.W.RULES || {}).selling === true && (Qt.W.RULES || {}).googleOn !== true ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "qtr-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "qtr-ch", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h2", { children: "App đang bán thật nhưng còn chặn Google" }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("a", { className: "qtr-btn pri sm", href: Qt.secHref("moban"), children: "Mở lại cho Google" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "qtr-help", children: "Khách tìm trên Google chưa thấy app. Bật xong, bạn nhớ xuất bản." })
+      ] }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "qtr-cols", children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "qtr-card", "data-tour-at": "dash-draft", children: [
           /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "qtr-ch", children: [
@@ -5232,6 +5239,20 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
   var import_react10 = __toESM(require_react());
   var import_jsx_runtime15 = __toESM(require_jsx_runtime());
   var Mo = qua("moQt");
+  var TEN = {
+    "hoc-thu": "Học thử",
+    "luyen-tap/kho-de-vstep": "Kho đề VSTEP",
+    "luyen-tap/kho-de-aptis": "Kho đề APTIS",
+    "luyen-tap/kho-de-toeic": "Kho đề TOEIC",
+    "thi-thu": "Thi thử",
+    "module/tu-vung": "Từ vựng",
+    "module/luyen-go": "Luyện gõ",
+    "module/nghe-chep": "Nghe chép",
+    "module/nhin-tranh": "Nhìn tranh",
+    "module/shadowing": "Shadowing",
+    "module/cau-mau": "Câu mẫu",
+    "so-tay": "Sổ tay hướng dẫn"
+  };
   function page4() {
     const on = Mo.sell(), L = Mo.checks(), pay = L.slice(0, 2).filter((x) => !x.ok), T1 = L.filter((x) => x.must), T2 = L.filter((x) => !x.must), done = (l) => `${l.filter((x) => x.ok).length}/${l.length} việc xong`;
     const live = !L.slice(0, 2).some((x) => !x.ok), pub = (A.CONTENT_PUBLISHED || {}).RULES || {};
@@ -5274,15 +5295,31 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
             /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: Mo.gg() ? "Đang bật" : "Đang tắt" })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("p", { className: "qtr-help", children: "Tắt thì Google gỡ dần app khỏi kết quả tìm kiếm, ai có link vẫn mở và học bình thường. Bật hay tắt đều mất vài ngày tới vài tuần mới thấy. Web giới thiệu có công tắc riêng ở Quản trị web." }),
-        Mo.gg() !== (pub.googleOn === true) ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("p", { className: "qtr-help", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("b", { children: chuoi`Bạn đã ${Mo.gg() ? "bật" : "tắt"} nhưng chưa xuất bản.` }),
-          " Xuất bản xong, nhờ người phụ trách kỹ thuật đưa bản mới lên app thì Google mới thấy."
-        ] }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("p", { className: "qtr-help", children: "Tắt thì app không lên Google, ai có link vẫn mở và học bình thường. Bật rồi xuất bản ở app.thetutors.edu.vn, Google đọc được ngay, còn khách tìm thấy thì mất vài ngày tới vài tuần. Web giới thiệu có công tắc riêng ở Quản trị web." }),
+        Mo.gg() !== (pub.googleOn === true) ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("p", { className: "qtr-help", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("b", { children: chuoi`Bạn đã ${Mo.gg() ? "bật" : "tắt"} nhưng chưa xuất bản.` }) }) : null,
         on && !Mo.gg() ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("p", { className: "qtr-help", children: [
           /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("b", { children: "App đang bán thật mà khách chưa tìm thấy trên Google." }),
           " Bạn bật công tắc này rồi xuất bản."
-        ] }) : null
+        ] }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("details", { className: "qtr-desc", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("summary", { children: chuoi`Tiêu đề, mô tả của ${Mo.seo().length} trang được lên Google` }),
+          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("p", { className: "qtr-help", children: "Chỉ trang khách mở được mới có ở đây. Trang cần đăng nhập, và trang trùng ý với web giới thiệu (trang chủ, học phí, tư vấn lộ trình), không bao giờ lên Google. Xóa trống tiêu đề thì trang đó cũng không lên." }),
+          Mo.seo().map((x) => /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "qtr-f", style: css("margin-top:18px"), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("b", { children: TEN[x.k] || x.k }),
+            /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("label", { className: "qtr-f", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: "Tiêu đề (nên dưới 60 ký tự)" }),
+              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(O, { className: "qtr-in", "data-seo": x.k + "|0", maxLength: 90, value: x.v[0] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("label", { className: "qtr-f", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: "Mô tả (nên dưới 155 ký tự)" }),
+              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(OVan, { className: "qtr-in", "data-seo": x.k + "|1", rows: 2, maxLength: 200, value: x.v[1] })
+            ] }),
+            x.cum || !x.v[0] ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("p", { className: "qtr-help", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("b", { children: "Trang này sẽ không lên Google." }),
+              x.cum ? chuoi` Cụm “${x.cum}” là của web giới thiệu. Bạn đổi cách nói khác để app và web không giành khách của nhau.` : " Bạn điền tiêu đề thì trang mới lên."
+            ] }) : null
+          ] }, x.k))
+        ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("section", { className: "qtr-card", children: [
         /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "mt-top", children: [

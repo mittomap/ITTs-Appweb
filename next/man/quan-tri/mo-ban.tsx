@@ -1,8 +1,22 @@
 import { Fragment } from 'react';
-import { A, chuoi, O, qua } from './nen';
+import { A, chuoi, css, O, OVan, qua } from './nen';
 
 /* Sẵn sàng mở bán. Dữ liệu và nút bấm: src/admin/mo-ban.js */
 const Mo = qua('moQt');
+const TEN: Record<string, string> = {
+  'hoc-thu': 'Học thử',
+  'luyen-tap/kho-de-vstep': 'Kho đề VSTEP',
+  'luyen-tap/kho-de-aptis': 'Kho đề APTIS',
+  'luyen-tap/kho-de-toeic': 'Kho đề TOEIC',
+  'thi-thu': 'Thi thử',
+  'module/tu-vung': 'Từ vựng',
+  'module/luyen-go': 'Luyện gõ',
+  'module/nghe-chep': 'Nghe chép',
+  'module/nhin-tranh': 'Nhìn tranh',
+  'module/shadowing': 'Shadowing',
+  'module/cau-mau': 'Câu mẫu',
+  'so-tay': 'Sổ tay hướng dẫn'
+};
 
 export function page() {
   const on = Mo.sell(),
@@ -73,13 +87,12 @@ export function page() {
           </label>
         </div>
         <p className="qtr-help">
-          Tắt thì Google gỡ dần app khỏi kết quả tìm kiếm, ai có link vẫn mở và học bình thường. Bật hay tắt đều mất vài ngày tới vài tuần mới thấy. Web giới
-          thiệu có công tắc riêng ở Quản trị web.
+          Tắt thì app không lên Google, ai có link vẫn mở và học bình thường. Bật rồi xuất bản ở app.thetutors.edu.vn, Google đọc được ngay, còn khách tìm thấy
+          thì mất vài ngày tới vài tuần. Web giới thiệu có công tắc riêng ở Quản trị web.
         </p>
         {Mo.gg() !== (pub.googleOn === true) ? (
           <p className="qtr-help">
             <b>{chuoi`Bạn đã ${Mo.gg() ? 'bật' : 'tắt'} nhưng chưa xuất bản.`}</b>
-            {' Xuất bản xong, nhờ người phụ trách kỹ thuật đưa bản mới lên app thì Google mới thấy.'}
           </p>
         ) : null}
         {on && !Mo.gg() ? (
@@ -88,6 +101,34 @@ export function page() {
             {' Bạn bật công tắc này rồi xuất bản.'}
           </p>
         ) : null}
+        <details className="qtr-desc">
+          <summary>{chuoi`Tiêu đề, mô tả của ${Mo.seo().length} trang được lên Google`}</summary>
+          <p className="qtr-help">
+            Chỉ trang khách mở được mới có ở đây. Trang cần đăng nhập, và trang trùng ý với web giới thiệu (trang chủ, học phí, tư vấn lộ trình), không bao giờ lên Google. Xóa
+            trống tiêu đề thì trang đó cũng không lên.
+          </p>
+          {Mo.seo().map((x: any) => (
+            <div key={x.k} className="qtr-f" style={css('margin-top:18px')}>
+              <b>{TEN[x.k] || x.k}</b>
+              <label className="qtr-f">
+                <span>Tiêu đề (nên dưới 60 ký tự)</span>
+                <O className="qtr-in" data-seo={x.k + '|0'} maxLength={90} value={x.v[0]} />
+              </label>
+              <label className="qtr-f">
+                <span>Mô tả (nên dưới 155 ký tự)</span>
+                <OVan className="qtr-in" data-seo={x.k + '|1'} rows={2} maxLength={200} value={x.v[1]} />
+              </label>
+              {x.cum || !x.v[0] ? (
+                <p className="qtr-help">
+                  <b>Trang này sẽ không lên Google.</b>
+                  {x.cum
+                    ? chuoi` Cụm “${x.cum}” là của web giới thiệu. Bạn đổi cách nói khác để app và web không giành khách của nhau.`
+                    : ' Bạn điền tiêu đề thì trang mới lên.'}
+                </p>
+              ) : null}
+            </div>
+          ))}
+        </details>
       </section>
       <section className="qtr-card">
         <div className="mt-top">

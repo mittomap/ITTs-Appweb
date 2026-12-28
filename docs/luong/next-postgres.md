@@ -60,6 +60,7 @@ CI: việc *Bản Next.js* trong `ci.yml` (kiểm kiểu, đối chiếu máy ch
 - Thêm, đổi bảng, cột, trường trong cột JSON, dạng câu hay mục nội dung thì viết nghĩa vào `docs/so-do-database/mo-ta.mjs`, chạy `npm run so-do`, đẩy cùng lần. CI kiểm bằng `kiem-so-do`.
 - Sửa `scripts/apps-script/*.gs` thì sửa file tương ứng trong `next/lib/may-chu/` cùng lần đẩy. `npm run kiem` bắt được chỗ lệch.
 - Sửa `src/` hay `next/man/` thì cả hai bản cùng có. Khác nhau giữa hai bản hỏi `window.ITTS_MAY_CHU`.
+- Google: `lib/may-chu/google.ts` quyết định trang nào lên Google; `pages/[[...duong]].tsx` dựng lại tối đa 5 phút một lần và ngay sau khi xuất bản; `app/robots.txt`, `app/sitemap.xml`. Kiểm: `npm run kiem-google`. Chi tiết: docs/03, mục Chặn hay cho Google hiện app.
 - Thêm file JS vào `dev.html`, `admin.html`: `chuan-bi.mjs` tự đọc danh sách, không phải khai thêm.
 - **Không chạy Sheet và Postgres song song cho học viên thật**: hai bên không đồng bộ với nhau.
 
@@ -209,7 +210,7 @@ Project Vercel của app nối với một repo riêng tư chép từ repo này.
 2. Tạo PostgreSQL (Vercel Storage › Neon, vùng Singapore), nối vào project.
 3. Điền biến môi trường. Lệnh build `vercel-build` tự tạo bảng, đưa mọi bài học và đề vào database rồi build.
 4. Mở `/api/suc-khoe` thấy `ok`, rồi đi thử tạo tài khoản, đặt đơn, hỏi Mentor, xuất bản **trên bản thử có database riêng** (nhánh Neon, tự chạy `npm run tao-bang` với địa chỉ của nhánh đó; xem lại biến môi trường Preview không trỏ vào database chính). Database chính để trống: lệnh nhập từ Sheet từ chối khi bảng đã có dữ liệu.
-5. Tên miền `app.thetutors.edu.vn` (chưa trỏ thì dùng địa chỉ Vercel cấp để thử).
+5. Tên miền `app.thetutors.edu.vn`: đã trỏ 28/12/2026, đang chặn Google (docs/04 dòng 8g).
 
 ## Chuyển hẳn (chỉ khi anh chốt ngày)
 

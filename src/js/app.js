@@ -74,6 +74,9 @@
   /* Trang cần tài khoản: khách chỉ thấy thẻ mời đăng nhập (anh 18/12/2026: khách chỉ thấy các gói và học thử) */
   const G0 = A.auth && A.auth.guest;
   const GUEST_WALL = [[/^#\/tien-do/, 'Tiến độ', 'page'], [/^#\/ho-so/, 'Hồ sơ', 'page'], [/^#\/dang-ky-thi/, 'Đăng ký thi', 'page'], [/^#\/lo-trinh$/, 'Lộ trình', 'page'], [/^#\/(luyen-tap|thi-thu|khoa-hoc\/[\w-]+)\/so-cau-sai$/, 'Sổ câu sai', 'page'], [/^#\/bai-giao/, 'Bài thầy giao', 'page'], [/^#\/hoi-mentor/, 'Hỏi Mentor', 'mentor']];
+  /* Tiêu đề thẻ trình duyệt. Khách vào thẳng từ Google (bản Next): giữ tiêu đề máy chủ đã ghi (RULES.seo), vì Google lấy tiêu đề sau khi app vẽ xong */
+  const cat = (p) => p.replace(/\/+$/, '');
+  A.datTieuDe = (t) => { const S = window.ITTS_TT; document.title = G0 && S && cat(location.pathname) === cat(S.p) ? S.t : t + ' · The Tutors'; };
   const app = document.getElementById('app');
   let cur = null;
   /* Admin tắt Trang chọn lộ trình (A.GOAL.on): khách không có mục, không có lời mời Tư vấn; Trang chủ là trang Học thử */
@@ -82,7 +85,7 @@
   /* Mục trên menu: khung React (next/man/nen/Khung.tsx) và khung chờ bên dưới cùng đọc ở đây.
      trai: menu trái máy tính; duoi: thanh dưới điện thoại (bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm, views/hub.js); them: trang đang mở nằm trong nút Thêm */
   const TOUR = { '#/so-tay': 'guidebook', '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-  A.LOGO = 'assets/logo.png?v=1798390757';
+  A.LOGO = 'assets/logo.png?v=1798426461';
   A.menuCua = (hash) => {
     const mOn = !G0 && !!A.mentor && !(A.MENTOR_ROOM && A.MENTOR_ROOM.on === false) && (() => { const M = A.mentor(); return (M.unl && M.uLeft > 0) || M.left > 0 || !!M.pend; })(); /* M.pend: Mentor tháng đã mua, chưa bấm Bắt đầu */
     const so = A.mhwList ? A.mhwList().filter((h) => !h.res).length : 0; /* bài Mentor giao chưa làm: số đỏ trên mục Luyện tập */
@@ -175,7 +178,7 @@
     else if (G1 && /^#\/module\/?$/.test(hash)) { v = A.views.tryHub(); gGo = 'g-mods'; history.replaceState(history.state, '', location.pathname + location.search + '#/hoc-thu'); }
     v = v || A.views.notFound();
     cur = v;
-    document.title = v.title + ' · The Tutors';
+    A.datTieuDe(v.title);
     /* Hiệu ứng chuyển trang (18/12/2026, anh: "chuyển trang hơi kém"): chỉ khi sang màn khác (khác mẫu đường dẫn), không khi lần đầu mở app,
        vẽ lại sau khi sửa nội dung (A.reroute) hay bấm chương / mục con trong cùng một màn (Sổ tay, Từ vựng...) */
     const anim = !A._noPageIn && lastRi !== null && ri !== lastRi;

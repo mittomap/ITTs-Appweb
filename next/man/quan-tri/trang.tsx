@@ -532,6 +532,18 @@ export function dash() {
         </div>
       </div>
       {todoCard()}
+      {/* Đã bán thật mà app còn chặn Google: nhắc ở đây tới khi bật (src/admin/mo-ban.js) */}
+      {(Qt.W.RULES || {}).selling === true && (Qt.W.RULES || {}).googleOn !== true ? (
+        <section className="qtr-card">
+          <div className="qtr-ch">
+            <h2>App đang bán thật nhưng còn chặn Google</h2>
+            <a className="qtr-btn pri sm" href={Qt.secHref('moban')}>
+              Mở lại cho Google
+            </a>
+          </div>
+          <p className="qtr-help">Khách tìm trên Google chưa thấy app. Bật xong, bạn nhớ xuất bản.</p>
+        </section>
+      ) : null}
       <div className="qtr-cols">
         <section className="qtr-card" data-tour-at="dash-draft">
           <div className="qtr-ch">

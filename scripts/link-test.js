@@ -77,12 +77,19 @@ const dup = MF.filter((f) => /\?v=\d{6}|dist\/hv-/.test(fs.readFileSync(path.joi
     /* Thẻ chia sẻ */
     const h = fs.readFileSync(path.join(R, 'thi-thu/index.html'), 'utf8'); ok(h.includes(`content="${gocs}thi-thu/"`) && /og:image/.test(h), 'thẻ chia sẻ có địa chỉ, ảnh'); ok(/og:image/.test(fs.readFileSync(path.join(R, 'index.html'), 'utf8')), 'trang gốc có thẻ chia sẻ');
     { const t = fs.readFileSync(path.join(R, 'index.html'), 'utf8').split('</head>')[0]; ok(['rel="canonical"', 'og:title', 'og:image"', 'twitter:card'].every((x) => t.split(x).length === 2), 'trang gốc: mỗi thẻ chia sẻ đúng một dòng'); }
-    /* Công tắc Cho Google hiện app (RULES.googleOn): tắt thì mọi trang công khai có noindex, bật thì không trang nào có; robots.txt không được cấm cả app */
-    { const vm = require('vm'), s = { App: {} }; s.window = s; vm.createContext(s); ['src/js/data/settings.js', 'content-data.js'].forEach((x) => vm.runInContext(fs.readFileSync(path.join(R, x), 'utf8'), s));
-      const on = Object.assign({}, s.App.RULES, (s.ITTS_CONTENT || {}).RULES).googleOn === true, all = JSON.parse(fs.readFileSync(path.join(R, 'dist/trang-tinh.json'), 'utf8')).filter((x) => !/^(admin|mentor)\/|^404/.test(x)).concat('index.html', 'huong-dan/index.html');
-      const sai = all.filter((x) => /<meta name="robots" content="noindex/.test(fs.readFileSync(path.join(R, x), 'utf8').split('</head>')[0]) === on);
-      ok(all.length > 20 && !sai.length, `Google: ${all.length} trang ${on ? 'cho hiện' : 'đang chặn'}` + (sai.length ? ', sai (chạy lại ./scripts/build.sh): ' + sai.slice(0, 5).join(', ') : ''));
-      ok(!fs.existsSync(path.join(R, 'robots.txt')) || !/^Disallow: \/\s*$/m.test(fs.readFileSync(path.join(R, 'robots.txt'), 'utf8')), 'robots.txt không cấm cả app'); }
+    /* Google (docs/luong/lien-ket-web.md): bản GitHub Pages luôn noindex. Trang được lên Google ở bản chính là RULES.seo: chỉ trang khách mở được, không mang từ khóa của web giới thiệu.
+       Bản chính bật, tắt đúng chưa: next/scripts/kiem-google.mjs */
+    { const all = JSON.parse(fs.readFileSync(path.join(R, 'dist/trang-tinh.json'), 'utf8')).filter((x) => !/^(admin|mentor)\/|^404/.test(x)).concat('index.html', 'huong-dan/index.html');
+      const sai = all.filter((x) => !/<meta name="robots" content="noindex/.test(fs.readFileSync(path.join(R, x), 'utf8').split('</head>')[0]));
+      ok(all.length > 20 && !sai.length, `Google: ${all.length} trang bản Pages đang chặn` + (sai.length ? ', sai (chạy lại ./scripts/build.sh): ' + sai.slice(0, 5).join(', ') : ''));
+      ok(!fs.existsSync(path.join(R, 'robots.txt')) || !/^Disallow: \/\s*$/m.test(fs.readFileSync(path.join(R, 'robots.txt'), 'utf8')), 'robots.txt không cấm cả app');
+      const S = JSON.parse(fs.readFileSync(path.join(R, 'dist/seo.json'), 'utf8')).seo, K = Object.keys(S).filter((k) => S[k] && S[k][0]);
+      const kin = K.filter((k) => /^(tien-do|ho-so|dang-ky-thi|lo-trinh|bai-giao|hoi-mentor|gio-hang|thanh-toan|admin|mentor)|so-cau-sai/.test(k)); ok(!kin.length, 'Google: không có trang cần đăng nhập' + ' ' + kin.join(', '));
+      const web = K.filter((k) => /^(tu-van|khoa-hoc|chon-lo-trinh|kiem-tra-dau-vao)/.test(k) || /luyện thi|khóa học|học phí|lộ trình|kiểm tra (trình độ|đầu vào)/i.test(S[k].join(' '))); ok(!web.length, 'Google: app không nhắm từ khóa của web giới thiệu' + ' ' + web.join(', '));
+      const dai = K.filter((k) => S[k][0].length > 62 || S[k][1].length < 60 || S[k][1].length > 165); ok(K.length > 5 && !dai.length && new Set(K.map((k) => S[k][0])).size === K.length, `Google: ${K.length} trang có tiêu đề riêng, mô tả vừa độ dài` + ' ' + dai.join(', '));
+      const c = await b.newContext(); await c.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false })); const q = await c.newPage(), tuong = [];
+      for (const k of K) { await q.goto(`${process.env.BASE || 'http://localhost:8765/'}` + (k ? k + '/' : '')); await q.waitForFunction(() => { const m = document.querySelector('main'); return m && m.innerText.trim().length > 60; }, null, { timeout: 15000 }).catch(() => {}); if (await q.evaluate(() => { const t = (document.querySelector('main') || document.body).innerText, h = [...document.querySelectorAll('h1')].map((x) => x.textContent).join(' '); return t.length < 200 || /Đăng nhập để dùng phần này/.test(t) || /luyện thi|học phí|lộ trình/i.test(h); })) tuong.push(k); }
+      ok(!tuong.length, 'Google: trang được lên thì khách đọc được, tiêu đề lớn không trùng ý web' + ' ' + tuong.join(', ')); await c.close(); }
   } catch (e) { ok(false, 'dừng giữa chừng: ' + e.message.split('\n')[0]); }
   await b.close(); sv.kill(); console.log(fail ? fail + ' lỗi' : 'all passed'); process.exit(fail ? 1 : 0);
 })();

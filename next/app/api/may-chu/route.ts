@@ -1,3 +1,4 @@
+import { after } from 'next/server';
 import { xuLy } from '../../../lib/may-chu';
 import { dem, docDem, loi, sha, type P, type TraLoi } from '../../../lib/may-chu/chung';
 import { coDb, db } from '../../../lib/db';
@@ -16,6 +17,7 @@ async function tra(req: Request, p: P) {
     try { if (dem1 && (await dem(db, 'sk1|' + ip + '|' + sha(p.key).slice(0, 16), HAN)) === 1) await dem(db, 'sk|' + ip, HAN); } catch { /* bỏ qua */ }
     await new Promise((ok) => setTimeout(ok, 1200)); /* chống dò mật khẩu, chờ ngoài mọi khóa */
   }
+  if (r.ok && /^noi_dung_(xuat|lai)$/.test(p.action) && p.xem !== '1') after(() => fetch(new URL('/api/google-lai', req.url), { method: 'POST', headers: { 'x-khoa': encodeURI(p.key) } }).then((x) => { if (!x.ok) console.error('google-lai', x.status); }, (e) => console.error('google-lai', e?.message)));
   return new Response(JSON.stringify(r), { headers: DAU });
 }
 export async function GET(req: Request) { return tra(req, Object.fromEntries(new URL(req.url).searchParams)); }

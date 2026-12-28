@@ -26,6 +26,7 @@
     /* Bản đang chạy còn mở cửa thử nghiệm không: chỉ báo điều đọc được từ dữ liệu */
     const seen = ((A.CONTENT_PUBLISHED || {}).RULES || {}).selling === true;
     L.push({ must: 1, ok: seen && sell(), t: 'Tài khoản mẫu', s: seen && sell() ? 'Đã khóa. Trang quản trị vào bằng mật khẩu máy chủ.' : sell() ? 'Bạn đã bật bán thật nhưng chưa xuất bản, nên tài khoản mẫu và mật khẩu mẫu ngoài app thật vẫn dùng được.' : 'Đang mở: ai biết mật khẩu mẫu cũng vào được, kể cả trang quản trị. Bật Đang bán thật rồi xuất bản thì app tự khóa.', go: h(sell() ? 'publish' : 'RULES') });
+    L.push({ ok: gg(), t: 'Hiện trên Google', s: gg() ? 'Đã bật. Xuất bản xong thì Google bắt đầu đọc app.' : 'Đang chặn từ lúc chạy thử. Khi chạy chính thức, bạn bật ở thẻ Hiện trên Google ngay trong trang này, rồi xuất bản.' });
     const tok = U().demoTok ? U().demoTok() : null;
     if (tok !== null) L.push({ must: 1, ok: !tok, t: 'Mã dùng thử của Cổng Mentor', s: tok ? 'Đang bật và hiện ngay ở màn đăng nhập, ai cũng vào được phòng thật. Tắt ở thẻ Tài khoản.' : 'Đã tắt.', go: h('mteam') });
     const key = String(localStorage.getItem((A.mq && A.mq.AKEY) || 'itts-mq-key') || '');
@@ -40,17 +41,26 @@
     ['Đã xóa hai trường demo và đổi mã ITTs chưa?', 'Quản trị web › Tài trợ thành viên. Văn Hiến, Văn Lang: xóa ở Cài đặt. ITTs giữ lại, mở Trưởng Phòng Tư vấn, bấm Gửi mã đăng nhập rồi Tạo mã mới.', 'AFI']
   ];
   /* Phần vẽ ở next/man/quan-tri đọc dữ liệu qua đây */
-  A.moQt = { ASK, U, checks, gg, ng, sell };
+  A.moQt = { ASK, U, checks, gg, ng, sell, seo: () => seo() };
   A.admPages = Object.assign(A.admPages || {}, { moban: A.qtrMan.moBan });
+  /* Vừa bật bán thật mà app còn chặn Google: nhắc ngay lúc đó (anh 28/12/2026: "tạo nhắc nhở cho anh khi chính thức để mở lại") */
+  const hoiGg = () => A.dialog({ cls: 'dlg-sm', title: 'Cho Google hiện app luôn không?', html: '<p class="muted">App đang chặn Google từ lúc chạy thử. Mở bây giờ thì vài ngày tới vài tuần nữa khách mới tìm thấy. Web giới thiệu có công tắc riêng ở Quản trị web, bạn nhớ mở cả bên đó.</p>', ok: 'Cho Google hiện app', cancel: 'Để sau' }).then((ok) => { if (!ok) return A.toast('Đã bật bán thật. Bạn xuất bản để học viên thấy.', 'ok'); const W = U().W; (W.RULES = W.RULES || {}).googleOn = true; A.RULES.googleOn = true;
+    if (U().saveKeys(['RULES']) < 0) { A.toast('Trình duyệt hết chỗ lưu nên chưa lưu được.', { type: 'err' }); return; } U().log('Cho Google hiện app'); A.toast('Đã bật bán thật và cho Google hiện app. Bạn nhớ xuất bản nhé.', 'ok'); U().rerender(); });
   document.addEventListener('change', (e) => { const t = e.target; if (!t.dataset || t.dataset.mb !== 'ng') return; const W = U().W, v = t.checked;
     (W.RULES = W.RULES || {}).nguonOn = v; A.RULES.nguonOn = v; if (U().saveKeys(['RULES']) < 0) { A.toast('Trình duyệt hết chỗ lưu nên chưa lưu được.', { type: 'err' }); return; }
     U().log(v ? 'Hiện nhãn OLMS và Demo' : 'Ẩn nhãn OLMS và Demo'); A.toast((v ? 'Đã bật.' : 'Đã tắt.') + ' Bạn nhớ xuất bản nhé.', 'ok'); U().rerender(); });
-  /* Hiện trên Google: scripts/trang-tinh.js đọc lúc build để ghi hay bỏ thẻ noindex */
+  /* Hiện trên Google: bản chính trên Vercel đọc bản vừa xuất bản (next/lib/may-chu/google.ts), xuất bản xong là đổi. Bản GitHub Pages luôn chặn */
   document.addEventListener('change', (e) => { const t = e.target; if (!t.dataset || t.dataset.mb !== 'gg') return; const W = U().W, v = t.checked;
     (W.RULES = W.RULES || {}).googleOn = v; A.RULES.googleOn = v; if (U().saveKeys(['RULES']) < 0) { A.toast('Trình duyệt hết chỗ lưu nên chưa lưu được.', { type: 'err' }); return; }
     U().log(v ? 'Cho Google hiện app' : 'Chặn Google hiện app'); A.toast((v ? 'Đã bật.' : 'Đã tắt.') + ' Bạn nhớ xuất bản nhé.', 'ok'); U().rerender(); });
+  /* Tiêu đề, mô tả trên Google của từng trang (RULES.seo). Cụm từ của web giới thiệu thì nhắc, vì hai bên cùng nhắm một từ khóa là giành khách của nhau */
+  const CUM = /luyện thi|khóa học|học phí|lộ trình|kiểm tra (trình độ|đầu vào)/i;
+  const seo = () => { const W = U().W, D = (A.CONTENT_DEFAULTS.RULES || {}).seo || {}, S = (W.RULES || {}).seo || {}; return Object.keys(D).map((k) => ({ k, v: S[k] || D[k], cum: (String((S[k] || D[k]).join(' ')).match(CUM) || [])[0] || '' })); };
+  document.addEventListener('change', (e) => { const t = e.target; if (!t.dataset || !t.dataset.seo) return; const [k, i] = t.dataset.seo.split('|'), R = (U().W.RULES = U().W.RULES || {}), x = seo().find((y) => y.k === k); if (!x) return;
+    const v = [x.v[0] || '', x.v[1] || '']; v[+i] = t.value.trim(); R.seo = Object.assign({}, R.seo, { [k]: v }); if (U().saveKeys(['RULES']) < 0) { A.toast('Trình duyệt hết chỗ lưu nên chưa lưu được.', { type: 'err' }); return; }
+    U().log('Sửa tiêu đề trên Google: ' + k); U().rerender(); });
   document.addEventListener('change', (e) => { const t = e.target; if (!t.dataset || t.dataset.mb !== 'on') return; const W = U().W, v = t.checked;
-    const set = () => { (W.RULES = W.RULES || {}).selling = v; A.RULES.selling = v; const n = U().saveKeys(['RULES']); if (n < 0) { A.toast('Trình duyệt hết chỗ lưu nên chưa lưu được.', { type: 'err' }); return; } U().log(v ? 'Bật chế độ bán thật' : 'Tắt chế độ bán thật'); A.toast(v ? 'Đã bật. Bạn xuất bản để học viên thấy.' : 'Đã tắt. Bạn xuất bản để học viên thấy.', 'ok'); U().rerender(); };
+    const set = () => { (W.RULES = W.RULES || {}).selling = v; A.RULES.selling = v; const n = U().saveKeys(['RULES']); if (n < 0) { A.toast('Trình duyệt hết chỗ lưu nên chưa lưu được.', { type: 'err' }); return; } U().log(v ? 'Bật chế độ bán thật' : 'Tắt chế độ bán thật'); U().rerender(); if (v && !gg()) return hoiGg(); A.toast(v ? 'Đã bật. Bạn xuất bản để học viên thấy.' : 'Đã tắt. Bạn xuất bản để học viên thấy.', 'ok'); };
     if (v) { /* từ lúc bật, trang quản trị đăng nhập bằng mật khẩu máy chủ: máy này phải có mật khẩu đúng rồi mới cho bật, để không tự khóa mình ở ngoài */
       const url = A.afi && A.afi.api ? A.afi.api() : '', k = localStorage.getItem((A.mq && A.mq.AKEY) || 'itts-mq-key') || ''; if (!url) return set();
       if (!k) { A.toast('Bạn nhập mật khẩu máy chủ ở mục Đơn chuyển khoản trước đã. Khi bán thật, trang này đăng nhập bằng mật khẩu đó.', { type: 'warn', long: true }); return U().rerender(); }

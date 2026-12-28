@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 62860417eaf20fcb */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu eda389e22124778c */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3220,7 +3220,7 @@
     const giu = (0, import_man16.useGiuCho)(), [loc0, datLoc0] = (0, import_react14.useState)(locCua[ky] || "all"), [mo2, datMo] = (0, import_react14.useState)([]), [gio2, datGio] = (0, import_react14.useState)(docGio);
     const datLoc = (k) => datLoc0(locCua[ky] = k);
     (0, import_react14.useEffect)(() => {
-      if (import_app18.A.testExams(import_app18.A.PRACTICE).length > 1) document.title = t("prKho", { kythi: ky }) + " · The Tutors";
+      if (import_app18.A.testExams(import_app18.A.PRACTICE).length > 1) import_app18.A.datTieuDe(t("prKho", { kythi: ky }));
     }, []);
     const trong = import_app18.A.PRACTICE.filter((x) => import_app18.A.examOf(x) === ky), khach2 = !!(import_app18.A.auth && import_app18.A.auth.guest);
     const tren = ky === "VSTEP", baiGiao = /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_html13.Html, { h: import_app18.A.mhwCard() }), chonKy = /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
