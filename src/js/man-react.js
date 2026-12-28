@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 30232cf7d6404614 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 4e271548be41ae65 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -563,11 +563,13 @@
       n ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("i", { className: "cart-n", children: n }) : null
     ] });
   }
+  var NutQuanTri = () => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Html, { h: A.adminToggle ? A.adminToggle() : "" });
   function CumNut() {
     var _a;
     const chung = /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(NutGio, {}),
-      A.tourBtn ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Html, { h: A.tourBtn() }) : null
+      A.tourBtn ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Html, { h: A.tourBtn() }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(NutQuanTri, {})
     ] });
     return ((_a = A.auth) == null ? void 0 : _a.guest) ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
       chung,
@@ -611,8 +613,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h1", { children: v.title })
         ] })
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h1", { children: v.title }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Html, { h: A.adminToggle ? A.adminToggle() : "" }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "stats", children: gon2 ? null : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(CumNut, {}) })
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "stats", children: gon2 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(NutQuanTri, {}) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(CumNut, {}) })
     ] });
   }
   function Khung({ v, hash, lan: lan2 }) {
