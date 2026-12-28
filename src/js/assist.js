@@ -99,7 +99,7 @@
     /* Cuộn sao cho câu vừa hỏi nằm trên cùng, đọc câu trả lời từ đầu */
     const x = L[L.length - 1], me = box.querySelectorAll('.as-me'), m = me[me.length - 1]; box.scrollTop = x && x.end ? box.scrollHeight : m ? Math.max(0, m.offsetTop - 12) : 0;
   };
-  const fit = (t) => { t.style.height = 'auto'; t.style.height = Math.min(110, t.scrollHeight + 2) + 'px'; };
+  const fit = (t) => { t.style.height = 'auto'; t.style.height = Math.min(110, t.scrollHeight + 4) + 'px'; };
   const kbd = () => { if (!el || !window.visualViewport) return; const v = visualViewport, h = Math.max(0, innerHeight - v.height - v.offsetTop); el.style.setProperty('--as-kb', (h > 80 ? Math.round(h) : 0) + 'px'); };
   /* Bấm nút: mở đúng trang, đúng kỳ thi, rồi bé báo. Điện thoại: khung chat che trang nên thu lại, câu báo hiện ở bong bóng cạnh bé (tutor.js), bấm vào bong bóng là mở lại đoạn chat */
   const open = (g, m, ex) => {
