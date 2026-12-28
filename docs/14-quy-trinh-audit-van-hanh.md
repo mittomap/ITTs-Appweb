@@ -17,7 +17,7 @@ Lập 22/12/2026. Anh: *"đủ để nhận ra app vận hành thật sẽ khôn
 | Mức | Khi nào | Làm gì | Tốn |
 |---|---|---|---|
 | **A. Tự hỏi** | Mọi lần đẩy có đổi màn, luồng, chữ | Người làm tự đi hết câu chuyện chứa chỗ vừa đổi bằng `dong-vai.js` (từ cửa vào thật tới xong việc, không mở thẳng màn vừa sửa), trả lời 5 câu, ghi 1 dòng mỗi câu vào báo cáo. Thêm một ca xấu trời | Không mời ai |
-| **B. Đóng vai** | Luồng mới, đổi cách bán, đổi đường đi; trước mỗi đợt đưa lên lớn | 1 đến 2 người đóng vai độc lập (Fable, mục 3) trên đúng câu chuyện đó | Mỗi vai một lượt |
+| **B. Đóng vai, hội đồng** (mục 9: chạy ca mẫu trước rồi mới mời người) | Luồng mới, đổi cách bán, đổi đường đi; trước mỗi đợt đưa lên lớn | 1 đến 2 người đóng vai độc lập (Fable, mục 3) trên đúng câu chuyện đó | Mỗi vai một lượt |
 | **C. Tổng duyệt** | Trước khi mở bán, hoặc anh yêu cầu | Đủ các câu chuyện mục 6 + kiểm Sổ vận hành + kiểm mọi điểm nối app và web | Mọi vai, gom sửa một lượt |
 
 ## 3. Cách đóng vai (mức B, C)
@@ -80,7 +80,7 @@ Mỗi câu chuyện đi trọn, kể cả đoạn ở web và đoạn chờ ngư
 - **Đề xuất, chờ anh:** tốn tiền, gửi tin cho khách, xóa dữ liệu thật, đổi công thức giá, đổi điều anh đã chốt (ghi rõ anh chốt khi nào).
 - Một chỗ sai là ví dụ của một loại sai: tìm hết chỗ cùng loại ở app, admin, Cổng Mentor, web rồi mới coi là xong.
 - Máy kiểm được thì viết thành bài kiểm (`logic-test.js` cho số và lối đi, `cuon-test.js` cho khối cao, `cau-chu-test.js` cho câu chữ, `audit-test.js` cho lỗi từng sửa). Lần sau không tốn người đóng vai cho lỗi đó nữa.
-- Anh bắt được lỗi mà quy trình bỏ sót thì thêm một dòng vào mục 7: loại lỗi, câu hỏi nào đáng lẽ phải bắt, vì sao trượt, đã sửa quy trình thế nào.
+- Anh bắt được lỗi mà quy trình bỏ sót thì thêm ca mẫu (mục 9) và một dòng vào mục 8: loại lỗi, câu hỏi nào đáng lẽ phải bắt, vì sao trượt, đã sửa quy trình thế nào.
 
 ## 8. Bài thử của chính quy trình này
 
@@ -95,5 +95,32 @@ Chấm quy trình bằng chính những góp ý của anh ngày 22/12: người 
 | Vào tư vấn rồi không có lối ra | Trượt | Nay mỗi màn bắt buộc thử rời đi một lần |
 | Số tháng, giá, số bài ở hai màn khác nhau | Bắt được | Nhờ sổ đối chiếu |
 | Nút, tính năng không giúp gì | Bắt được một phần | Câu "bỏ đi có mất gì" phải trả lời cho từng màn |
+| Số giờ, số ngày sai ở màn tư vấn của người đang học dở (28/12) | Trượt | Bộ quét và ảnh đưa hội đồng đều là người chưa học bài nào. Nay ca mẫu phủ từng tình trạng người dùng, mục 9 |
 
 Vòng 2 bắt được những chỗ mà bộ kiểm tự động không thấy: đổi máy là mất khóa đã mua, nhân viên nhập đúng mật khẩu vẫn không vào được mục đơn, lộ trình khuyên tăng giờ học nhưng tăng rồi vẫn không kịp, luyện Nói xong không nghe lại được, bấm Lưu trong admin làm 12 câu chữ khác tự đổi. Người duyệt đọc mã sau đó bắt thêm 6 lỗi nặng ở phần đổi máy vừa làm: **tính năng mới dính tới tài khoản, tiền thì luôn cần cả người đóng vai lẫn người đọc mã.**
+
+## 9. Hội đồng: soi đúng người trước, mời chuyên gia sau
+
+Anh, 28/12/2026: *"em cần sắp xếp và nghiên cứu lại logic hội đồng chuyên gia, audit luôn gặp vấn đề"*. Phần tư vấn vừa quét 15.072 tổ hợp, nhiều chuyên gia báo đạt, anh mở một màn là thấy số sai.
+
+**Vì sao sót (ba nguyên nhân đã thấy):**
+- Không ai đưa hội đồng màn của người đang học dở. Thử lại: đưa đúng ảnh anh chụp cho hai người duyệt mới, lời giao cũ hay mới đều thấy các số sai. Mới thử một ảnh, nhưng đủ để thấy thêm chuyên gia mà không đưa đúng màn thì vô ích.
+- Bộ quét chỉ hỏi app có khớp với chính nó. Không có đáp án viết riêng nên lời khuyên sai mà nhất quán vẫn xanh.
+- Bài đo khung mở màn lúc chưa chọn gì, nên thẻ kết quả ba chặng lòi ô ra ngoài mà không ai thấy.
+
+**Ba bước:**
+
+1. **Kể người, viết đáp án trước.** Dòng đầu chốt màn này giúp người ta quyết định gì, lấy lời anh. Mỗi tình trạng người dùng ít nhất một ca (tư vấn: web, khách, chưa có khóa, có khóa chưa học, học ít, học nhiều, hết hạn), kèm điều phải nói, điều không được nói. Người viết phần lời chỉ nhận số bài, giờ, giá và lời anh, không xem app trả lời gì. Phần số do máy cộng riêng, không gọi hàm tính của app.
+2. **Máy chạy hết ca, chụp màn từng ca** ở trạng thái đã chọn xong, có ca nội dung dài nhất, cả điện thoại. Ca không chạy được tính là trượt. Con số máy bắt sai thì sửa xong mới mời người, khỏi tốn chuyên gia cho việc máy làm được.
+3. **Một người duyệt đúng nghề** (giáo vụ, kế toán, Mentor... tùy màn), nhận ảnh các ca ở bước 2, không nhận ảnh người làm tự chọn. Trả lời từng ca: *người này ngồi trước mặt thì mình nói gì, app nói gì*; rồi *ai nghe theo lời này thì thiệt* và nộp ít nhất một ca mới. Màn chưa có ca mẫu, hoặc có khối con số mới, thì thêm một người chỉ đọc số: bảng mọi con số trên màn, nó là gì, cộng lại có khớp không.
+
+**Luật:**
+- Không ai được viết "đạt" trống không. Báo cáo ghi ba phần: đã soi ca nào, sai gì, tình trạng nào chưa soi.
+- Không nói với người duyệt "đã quét bao nhiêu tổ hợp", "đợt trước đạt", hay mình vừa sửa gì.
+- Không thêm người cho chắc. Thêm ca trước, thêm người sau.
+- Anh bắt được lỗi nào thì viết thành ca mẫu trước khi sửa, rồi rà các tình trạng khác có cùng lỗi không.
+- Không bắt anh chờ: gửi bản xem được ngay, kèm một dòng ca nào còn sai hay chưa soi. Không gọi đó là "xong".
+
+**Bộ ca đang có:** tư vấn chọn khóa, 18 ca, `node scripts/ca-mau-test.js` (~25 giây; `CHU=1 ANH=/tmp/ca` để in lời khuyên, điều người duyệt phải đọc và chụp màn). Lần chạy đầu 28/12/2026, trước khi sửa: 4 ca máy qua, 14 ca sai. Chưa nằm trong smoke-test: khung tư vấn mới xanh hết thì đưa vào.
+
+**Chưa có ca:** màn thật của web và khách (mới so lời khuyên với lúc đã đăng nhập), đang học APTIS hoặc TOEIC, có khóa kỳ thi này hỏi kỳ thi khác, đang học nhịp Nhanh hoặc Cấp tốc, trình độ lấy từ bài kiểm tra, đã có Mentor.
