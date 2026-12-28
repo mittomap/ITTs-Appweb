@@ -465,7 +465,7 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 **Khối đứng yên cao hơn màn hình** (anh 22/12/2026: "lỡ nội dung vượt quá chiều cao màn hình thì sao, người dùng đọc hết được không"):
 - Khối nào đứng yên khi cuộn thì hoặc tự cuộn bên trong (cao tối đa phần màn còn thấy), hoặc trượt tới lộ đáy rồi mới dính. Không có cách thứ ba.
 - Còn nội dung bên dưới thì đáy mờ dần, bài đọc và hộp thoại có dòng "Xem tiếp bên dưới" (bấm được); tới cuối thì mất. Dấu báo phải nằm trong màn ngay từ lúc mở bài.
-- **Bảng, hàng trượt ngang** (anh 28/12/2026, bảng từ vựng bị cắt cột cuối): còn nội dung bên nào thì mép bên đó mờ dần, trượt tới cuối thì mất. Dùng chung `data-ng` của `cuon.js`; khung trượt ngang mới thì thêm vào `A.NGANG`, không tự vẽ kiểu khác. `ngat-dong-test.js` báo chỗ sót.
+- **Bảng, hàng trượt ngang** (anh 28/12/2026, bảng từ vựng bị cắt cột cuối): bảng còn cột bên nào thì mép bên đó đổ bóng ánh đỏ, bảng vừa hiện trên màn thì mũi tên nhỏ ở mép phải nhún 3 nhịp rồi trượt khuất (mỗi bảng một lần, chỉ là hiệu ứng, không bấm); hàng thẻ, hàng nút thì mép mờ dần; trượt tới cuối thì mất. Dùng chung `data-ng` của `cuon.js`; khung trượt ngang mới thì thêm vào `A.NGANG`, không tự vẽ kiểu khác. `ngat-dong-test.js` báo chỗ sót.
 - Trang vẽ lại (chọn đáp án, đánh dấu) phải giữ đúng chỗ đang đọc.
 - Bấm số câu thì đầu câu nằm ngay dưới thanh đang dính; dưới thanh dính có dải mờ, chữ không bị cắt ngang.
 - Hàng tab đổi cả nội dung trang (kho đề ở Luyện tập, Thi thử) đứng yên dưới thanh đầu trang (anh 28/12/2026). Trang mới có hàng tab kiểu này thì dùng lại khung `.pr-khod`. Màn thấp (điện thoại xoay ngang) thì thanh đầu trang trượt đi, chỉ còn hàng tab đứng yên. Hàng lọc bên trong một tab không đứng yên, để màn điện thoại còn chỗ cho danh sách.
