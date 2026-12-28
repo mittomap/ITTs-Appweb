@@ -66,9 +66,9 @@ r = run([G0[0], part('b', 6, 'r2', { _hong: 'dạng bài mới “kéo thả”'
 /* Chỉ đọc OLMS: mọi lệnh gọi mạng nằm ở goi.sh, goi.sh từ chối mọi thứ ngoài đăng nhập và đọc bài học (từ chối trước khi gọi mạng) */
 { /* lời giải, bài mẫu, mẹo soạn thêm (loi-giai.json) */
   const L = require('./loi-giai.js'), D = require('./loi-giai.json');
-  const [k, ex] = Object.entries(D.ex).find(([x]) => x.startsWith('aptis-a2|') && x.endsWith('|hi')), chu = k.split('|')[1];
-  const mau = (o) => ({ 'aptis-a2': [{ no: 1, parts: [{ key: 'x', tips: [], pages: [{ kind: 'passage', qs: [{ kind: 'fill', s: chu.replace(/ 1 /, ' {{1}} '), blanks: [['Hi', []]], ...o }] }] }] }] });
-  const thu = (o) => { const R = mau(o); L.gan(R, () => {}); return R['aptis-a2'][0].parts[0].pages[0].qs[0].ex; };
+  const [k, ex] = Object.entries(D.ex).find(([x]) => x.startsWith('aptis-a2ft|') && x.endsWith('|hi')), chu = k.split('|')[1];
+  const mau = (o) => ({ 'aptis-a2ft': [{ no: 1, parts: [{ key: 'x', tips: [], pages: [{ kind: 'passage', qs: [{ kind: 'fill', s: chu.replace(/ 1 /, ' {{1}} '), blanks: [['Hi', []]], ...o }] }] }] }] });
+  const thu = (o) => { const R = mau(o); L.gan(R, () => {}); return R['aptis-a2ft'][0].parts[0].pages[0].qs[0].ex; };
   ok('lời giải soạn thêm: câu trống hoặc chỉ chép đáp án thì gắn', thu({}) === ex && thu({ ex: 'Hi.' }) === ex, thu({}));
   ok('lời giải soạn thêm: OLMS đã viết lời giải thật thì giữ của OLMS', thu({ ex: 'Câu chào thân mật khi gặp bạn bè hằng ngày.' }) === 'Câu chào thân mật khi gặp bạn bè hằng ngày.');
   ok('lời giải soạn thêm: đáp án đổi thì không gắn lời giải cũ', !thu({ blanks: [['Bye', []]] }));
@@ -89,7 +89,7 @@ r = run([G0[0], part('b', 6, 'r2', { _hong: 'dạng bài mới “kéo thả”'
 }
 { /* bài đang có trong app: trang dặn nghe thì phải có nút nghe ngay trên màn, không có trang đệm chỉ để nghe giám khảo (người duyệt 24/12/2026) */
   const fs = require('fs'), path = require('path'), vm = require('vm'), dir = path.join(__dirname, '../../src/js/data'), thieu = [], dem = [];
-  fs.readdirSync(dir).filter((f) => /^sessions-aptis-b[12]\.js$/.test(f)).forEach((f) => { const w = { App: {} }; w.window = w; vm.runInNewContext(fs.readFileSync(path.join(dir, f), 'utf8'), w); const C = w.App.COURSE_SESSIONS;
+  fs.readdirSync(dir).filter((f) => /^sessions-aptis-b[12]ft\.js$/.test(f)).forEach((f) => { const w = { App: {} }; w.window = w; vm.runInNewContext(fs.readFileSync(path.join(dir, f), 'utf8'), w); const C = w.App.COURSE_SESSIONS;
     Object.keys(C).forEach((c) => C[c].forEach((s) => s.parts.forEach((p, j) => { let co = false; p.pages.forEach((g, i) => { if (/^https?:/.test(g.audio || '')) co = true; const o = [c, s.no, j + 1, i + 1].join('/');
       if (co && !g.audio && ['passage', 'order', 'match'].includes(g.kind) && (g.kind !== 'passage' || ((g.qs || []).length && !g.qs.some((q) => q.audio))) && /(?:^|\n)Nghe (?:lại|và)/.test(g.p || '')) thieu.push(o);
       if (/^\P{L}*Nghe giám khảo hỏi/u.test(g.title || '') && (p.pages[i + 1] || {}).kind === 'speak' && !p.pages[i + 1].audio) dem.push(o); }); }))); });

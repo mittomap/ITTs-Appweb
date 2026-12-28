@@ -155,7 +155,7 @@ function ThoiLuong({ c }: { c: KhoaHoc }) {
   const h = A.myHpd(),
     gm = Math.round(h * 60),
     de = A.goalMockWeeks ? A.goalMockWeeks(c.id, h) : 0,
-    buoi = (+(A.GOAL.hoursPerSession || 0) || 2) * 60,
+    buoi = A.HBM(c),
     bai = A.lessonMins(c),
     gio = gm % 60 ? (gm > 60 ? Math.floor(gm / 60) + ' giờ ' : '') + (gm % 60) + ' phút' : gm / 60 + ' giờ';
   return (

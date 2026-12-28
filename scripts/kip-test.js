@@ -5,30 +5,30 @@ const { chromium } = require('./chu-thuong.js');
 const B = process.env.BASE || 'http://localhost:8765/index.html', DAY = 864e5;
 let fail = 0; const say = (ok, t) => { if (!ok) fail++; if (!ok || !/^·/.test(t)) console.log((ok ? 'OK  ' : 'LỖI ') + t); };
 const buy = (cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - 5 * DAY, months: 12, price: 1, paid: 1 });
-const WHO = { 'VSTEP B1': ['VSTEP', 'B1', 'A2', ['vstep-b1']], 'VSTEP B2 hai chặng': ['VSTEP', 'B2', 'A2', ['vstep-b1', 'vstep-b2']], 'APTIS B1': ['APTIS', 'B1', 'A2', ['aptis-b1']] };
+const WHO = { 'VSTEP B1': ['VSTEP', 'B1', 'A2', ['vstep-b1']], 'VSTEP B2 hai chặng': ['VSTEP', 'B2', 'A2', ['vstep-b1', 'vstep-b2']], 'APTIS B1': ['APTIS', 'B1', 'A2', ['aptis-b1ft'], 'fast'] /* Bình thường chưa mở bài: kiểm tốc độ Nhanh */ };
 
 (async () => {
   const b = await chromium.launch();
   for (const who of Object.keys(WHO)) {
-    const [exam, goal, now, own] = WHO[who], c = await b.newContext({ viewport: { width: 1280, height: 800 } }), p = await c.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+    const [exam, goal, now, own, nhip = 'mid'] = WHO[who], c = await b.newContext({ viewport: { width: 1280, height: 800 } }), p = await c.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
     await p.route(/script\.google\.com|youtube|ytimg|vietqr/, (r) => r.abort()); await p.goto(B);
     await p.evaluate(([own, L, exam, goal]) => { localStorage.clear(); sessionStorage.setItem('itts-login', 'k1'); localStorage.setItem('itts-tour-off', '1'); localStorage.setItem('itts-accounts', JSON.stringify([{ id: 'k1', name: 'Lan', phone: '0900000001', pw: 'x' }]));
       localStorage.setItem('itts-app-v1~uk1', JSON.stringify({ ownedCourses: own, course: own[0], profile: { name: 'Lan', fullName: 'Nguyễn Lan', phone: '0900000001', target: goal, targets: { [exam]: goal }, starts: { [exam]: own[0] } }, purchases: L, orders: L })); }, [own, own.map(buy), exam, goal]);
     await p.goto('about:blank'); await p.goto(B); await p.waitForFunction(() => window.App && App.goalState && App.passOdds && App.curView && App.curView()); await p.waitForTimeout(500);
-    const kq = await p.evaluate(([exam, goal, now]) => {
+    const kq = await p.evaluate(([exam, goal, now, nhip]) => {
       const A = App, S = A.store.get(), out = { n: 0, bad: [], st: {} }, day = (n) => { const d = new Date(A.today() + 'T00:00:00'); d.setDate(d.getDate() + n); return A.dayKey(d); }, F0 = A.pace.factor, DK = [0, 3, 10];
       const ses = A.sessionsOf(A.myCourse());
       DK.forEach((done) => { ses.slice(0, done).forEach((s) => { A.store.lesson(s.id).done = true; });
         [1, 1.1, 1.6].forEach((rate) => { A.pace.factor = () => rate;
           for (const n of [1, 2, 3, 5, 8, 11, 16, 22, 29, 37, 45, 46, 52, 60, 61, 75, 90, 120, 150]) for (const h of [0.5, 1, 1.5, 2, 3]) {
-            S.profile.examDate = day(n); A.goalState.set({ exam, goal, now, nowMode: 'self', whenMode: 'date', date: day(n), hpd: h, pace: 'mid', tk: { goal: 1, now: 1, when: 1, hpd: 1 } }); (S.plan || {}).mins = h * 60;
-            const R = A.goalState.run(A.goalState.get()), t = (R.speeds.find((x) => x.id === 'mid') || {}).fit, l = A.planState(), k = `học ${done} bài, nhịp ${rate}, còn ${n} ngày, ${h} giờ`; out.n++; out.st[l] = (out.st[l] || 0) + 1;
+            S.profile.examDate = day(n); A.goalState.set({ exam, goal, now, nowMode: 'self', whenMode: 'date', date: day(n), hpd: h, tk: { goal: 1, now: 1, when: 1, hpd: 1 } }); A.goalState.paceSet(A.goalState.get(), nhip); (S.plan || {}).mins = h * 60;
+            const R = A.goalState.run(A.goalState.get()), t = (R.speeds.find((x) => x.id === nhip) || {}).fit, l = A.planState(), k = `học ${done} bài, nhịp ${rate}, còn ${n} ngày, ${h} giờ`; out.n++; out.st[l] = (out.st[l] || 0) + 1;
             if (!R.same) { out.bad.push(k + ': Tư vấn không dùng số liệu thật của học viên'); continue; }
             if (t !== (l === 'short' ? 'late' : l)) out.bad.push(`${k}: Tư vấn ${t}, Lộ trình ${l} (${Math.round(R.total * 10) / 10} giờ, ${R.studyN} ngày học)`);
             if ((t === 'late') !== (R.ownW > R.W)) out.bad.push(`${k}: ghi ${t} mà nêu ${R.ownW} tuần, còn ${R.W} tuần`);
-            const m = R.adv.midH; if (t === 'late' && m && !['tight', 'ok'].includes(A.planState(m * 60))) out.bad.push(`${k}: Tư vấn nói ${m} giờ là kịp, Lộ trình không`);
+            const m = nhip === 'mid' ? R.adv.midH : R.minH; if (t === 'late' && m && !['tight', 'ok'].includes(A.planState(m * 60))) out.bad.push(`${k}: Tư vấn nói ${m} giờ là kịp, Lộ trình không`);
           } }); });
-      A.pace.factor = F0; return out; }, [exam, goal, now]);
+      A.pace.factor = F0; return out; }, [exam, goal, now, nhip]);
     say(!kq.bad.length, `${who}: ${kq.n} tổ hợp, Tư vấn và Lộ trình nói giống nhau ${JSON.stringify(kq.st)}`); kq.bad.slice(0, 6).forEach((x) => console.log('     ' + x));
     if (exam === 'VSTEP' && own.length === 1) {
       /* Khả năng đạt: chữ trên màn thật, chọn giờ khác nhau */

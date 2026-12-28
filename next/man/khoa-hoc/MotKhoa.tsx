@@ -31,6 +31,7 @@ const TiepBai = ({ c, s, cls, co }: { c: string; s: { id: string; no: number }; 
 /* ---------- Khối đầu trang ---------- */
 function DauDangHoc({ ex, c, bam }: { ex: string; c: KhoaHoc; bam: (c: KhoaHoc, e: MouseEvent) => void }) {
   const nx = baiToi(c),
+    cho = nx ? null : A.hocCho(c) /* hết bài đang mở: học tiếp ở tốc độ khác trong lúc chờ */,
     G = A.goalLegs(ex).L,
     at = G.findIndex((x) => x.id === c.id),
     bac = at >= 0 && G.length > 1 ? bacCua(G) : null; /* bậc thang các chặng tới mục tiêu, như thẻ ở trang Khóa học: bấm bậc nào thì mở chặng đó */
@@ -54,7 +55,15 @@ function DauDangHoc({ ex, c, bam }: { ex: string; c: KhoaHoc; bam: (c: KhoaHoc, 
           </>
         ) : null
       }
-      nut={nx ? <TiepBai c="course-go" s={nx} cls="b-r" co={18} /> : null}
+      nut={
+        nx ? (
+          <TiepBai c="course-go" s={nx} cls="b-r" co={18} />
+        ) : cho ? (
+          <a className="btn b-r" href={'#/khoa-hoc/' + cho.id}>
+            {t('sesSoonAltGo', cho)}
+          </a>
+        ) : null
+      }
     />
   );
 }
@@ -121,7 +130,7 @@ function DanhSachBai({ c, du, doiDu, moKhoa }: { c: KhoaHoc; du: boolean; doiDu:
     moHet = A.store.get().unlockAll || cuoiMo > (i0 < 0 ? S.length : i0) + 3,
     k = (moHet && i0 >= 0 ? i0 : cuoiMo) + 4,
     b = gon && S.length > k + 2 ? k : S.length,
-    con = b < S.length || (gon && UP.length > 2); /* bài sắp mở (TOEIC) cũng nằm sau nút Xem đủ */
+    con = b < S.length || (gon && UP.length > 2 && c.exam === 'TOEIC'); /* TOEIC: bài sắp mở nằm sau nút Xem đủ. Chặng khác hiện luôn cả lộ trình, vd APTIS A1 → A2 bình thường đủ 36 bài (anh 28/12/2026) */
   const nut = (chu: string) => (
     <button type="button" className="btn b-o" data-allses="" style={{ alignSelf: 'center' }} onClick={(e) => doiDu(e.currentTarget)}>
       {chu}
@@ -464,10 +473,12 @@ function MotKhoa({ id, theoKy, c0, noi }: { id: string; theoKy: boolean; c0: Kho
         ? ['t-grn', t('ckDone')]
         : !C && !hoi && !khach() && c.owned && A.startOf(ex) === c.id
           ? ['t-gray', t('spFollow')]
-          : null;
+          : !A.courseHasLessons(c) && A.startThay(c.id)
+            ? ['t-gray', t('stageSoon')]
+            : null;
   const nhanChang = (g: KhoaHoc): [string, string] | null => {
     const ac = A.courseAccess(g.id);
-    return !A.courseHasLessons(g) && !A.viaAlt(g.id)
+    return !A.courseHasLessons(g) && !A.viaAlt(g.id) && !A.startThay(g.id)
       ? ['t-gray', t('stageSoon')]
       : hoc && ac === 'exp'
         ? ['t-red', t('mapExp')]

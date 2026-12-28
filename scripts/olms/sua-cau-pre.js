@@ -2,7 +2,7 @@
    Cùng cách dùng với sua-cau.js, thêm:
    LENH [buổi, số phần, loại câu, lệnh]: OLMS tách một bài nhiều câu thành nhiều trang thì chỉ trang đầu còn lệnh; trang nào trong phần không còn chữ tiếng Việt thì gắn lệnh này lên trên.
    NGHE [buổi, số phần, chữ có trong trang]: trang hỏi về bài nghe ở trang trước mà không có file nghe → lấy file nghe của trang trước. */
-const a = 'vstep-a2/', b1 = 'vstep-b1/', b2 = 'vstep-b2/', a2 = 'aptis-a2/';
+const a = 'vstep-a2/', b1 = 'vstep-b1/', b2 = 'vstep-b2/', a2 = 'aptis-a2ft/';
 const LENH = [
   [a + 3, 10, 'open', 'Nghe 2 lần rồi gõ lại cả câu.'], [a + 6, 3, 'open', 'Nghe và viết giờ bằng số, ví dụ 9.30.'], [a + 6, 4, 'open', 'Nghe và gõ lại cả câu.'],
   [a + 8, 8, 'open', 'Thay phần danh từ bằng him, her, it, us, them hoặc you rồi viết lại cả câu. Nghe để kiểm tra.'],

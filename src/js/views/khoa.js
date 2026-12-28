@@ -16,6 +16,9 @@
      Một chặng là khóa gốc + các khóa altOf. Dùng ở trang khóa và cột bài màn học */
   A.gocChang = (c) => (c && c.altOf && A.findCourse(c.altOf)) || c;
   A.tocDoCua = (goc, mo) => ((A.GOAL || {}).paceOptions || [['mid', 'Bình thường'], ['fast', 'Nhanh'], ['rush', 'Cấp tốc']]).map(([sp, ten]) => ({ sp, ten, c: sp === 'mid' ? goc : A.COURSES.find((c) => c && c.altOf === goc.id && A.speedOf(c) === sp && (c.id === mo || c.owned || A.curReady(c))) || null }));
+  /* Học hết bài đã mở mà chặng còn bài sắp mở: tốc độ khác của cùng chặng đã mở đủ bài để học trong lúc chờ. Trả { id, tocdo, n }, không có thì null */
+  A.tocDoThay = (c) => { const x = A.tocDoCua(A.gocChang(c), c.id).find((o) => o.c && o.c.id !== c.id && A.courseAccess(o.c.id) === 'on' && A.sessionsOf(o.c.id).length > 0 && !A.upcomingOf(o.c.id).length); return x ? { id: x.c.id, tocdo: x.ten, n: A.sessionsOf(x.c.id).length } : null; };
+  A.hocCho = (c) => (A.courseAccess(c.id) === 'on' && A.upcomingOf(c.id).length && A.sessionsOf(c.id).every((s) => A.sessionStats(s).done) ? A.tocDoThay(c) : null);
   A.tenTocDo = (sp) => U('spName', { ten: String((((A.GOAL || {}).paceOptions || []).find((x) => x[0] === sp) || [sp, sp])[1]).toLowerCase() });
   /* Dòng nhỏ trong ô tốc độ: số bài, hoặc đã học tới đâu. ngan: ô hẹp (điện thoại, cột bài) */
   const soBai = (c, ngan) => { const n = A.courseTotalN(c), d = A.courseDoneN(c); return d ? (ngan ? `${d}/${n} ${A.sesW(c)}` : A.courseDoneTx(c)) : n + ' ' + A.sesW(c); };

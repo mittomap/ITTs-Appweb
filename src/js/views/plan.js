@@ -26,9 +26,9 @@
   /* Một việc trong lộ trình, theo khóa: s:buổi, p:đề luyện, pr:làm lại đề, m1/m2:nửa đầu/nửa sau đề thi thử, q:luyện nhanh, d:luyện dạng, r:ôn nhẹ */
   /* Buổi học chia theo phần, nối tiếp nhau cho đầy số phút mỗi ngày: khóa việc là s:<buổi> hoặc s:<buổi>:<phần đầu>-<phần cuối> (đếm từ 0).
      Số phút mỗi phần lấy từ A.partMins (views/pages.js): cộng cả chặng đúng bằng số buổi × số giờ một buổi của tư vấn, nên lúc tư vấn nói kịp thì ở đây cũng kịp; nhịp học thật (A.pace) chỉnh thêm */
-  const SM = () => (+(A.GOAL || {}).hoursPerSession || 2) * 60, MOCKM = () => (+(A.GOAL || {}).hoursPerMock || 3) * 60, pf = () => (A.pace ? A.pace.factor() : 1);
+  const SM = (c) => A.HBM(c), MOCKM = () => (+(A.GOAL || {}).hoursPerMock || 3) * 60, pf = () => (A.pace ? A.pace.factor() : 1);
   const raw = (s) => { const M = A.partMins(s), f = pf(); return M && M.map((m) => m * f); };
-  const lenOf = (s, a, b) => { const M = raw(s); return !M ? SM() * pf() : (a == null ? M : M.slice(a, b + 1)).reduce((x, y) => x + y, 0); };
+  const lenOf = (s, a, b) => { const M = raw(s); return !M ? SM(A.courseOfSession(s.id)) * pf() : (a == null ? M : M.slice(a, b + 1)).reduce((x, y) => x + y, 0); };
   const r5 = (m) => Math.max(5, Math.round(m / 5) * 5);
   const partsDone = (s, a, b) => { const L = store.get().lessons[s.id] || {}; if (L.done) return true; for (let i = a; i <= b; i++) if (!A.partFull(s.parts[i], (L.parts || {})[i])) return false; return true; };
   function task(key) {
@@ -60,7 +60,9 @@
   /* Các chặng tính vào mục tiêu: A.goalLegs (views/pages.js), chung với trang Khóa học */
   const tenThi = () => { const c = A.findCourse(A.myCourse()); return c && c.exam ? ' ' + c.exam : ''; }; /* học từ hai kỳ thi trở lên: số ngày phải nói là kỳ nào */
   const legs = () => { const my = A.myCourse(), c = my && A.findCourse(my); if (!c) return []; const L = A.goalLegs(c.exam).L.map((x) => x.id); return L.length ? L : [my]; };
-  const MS = () => (A.myCourse() ? [].concat(...legs().map((id) => A.sessionsOf(id))) : A.sessionsOf(A.MAIN_COURSE).slice(0, Math.max(0, A.rule('trialSes')))); /* chưa mua khóa: chỉ các buổi học thử */
+  /* Chặng đang học còn bài sắp mở thì chưa xếp bài của chặng sau: lịch không được đưa học viên từ Bài 3 của A1 → A2 thẳng lên A2 → B1 (28/12/2026) */
+  const tiep = () => { const L = legs(), i = L.findIndex((id) => A.choMoBai && A.choMoBai(A.findCourse(id))); return i < 0 ? L : L.slice(0, i + 1); };
+  const MS = () => (A.myCourse() ? [].concat(...tiep().map((id) => A.sessionsOf(id))) : A.sessionsOf(A.MAIN_COURSE).slice(0, Math.max(0, A.rule('trialSes')))); /* chưa mua khóa: chỉ các buổi học thử */
   const soonN = () => (A.myCourse() ? legs().reduce((n, id) => n + Math.max(0, A.courseTotalN(A.findCourse(id)) - A.sessionsOf(id).length), 0) : 0); /* buổi trong lộ trình nhưng bài chưa mở trên app */
   /* Đề luyện, thi thử, Luyện nhanh trong lộ trình là đề VSTEP: chỉ xếp khi đang học VSTEP (học cả hai kỳ mà đang ở APTIS thì không trộn đề VSTEP vào) */
   const vOn = () => { const c = A.findCourse(A.myCourse() || ''); return c ? c.exam === 'VSTEP' : A.myExams(A.examList()).includes('VSTEP'); };
@@ -239,7 +241,7 @@
       hetHan: thieu > 0 ? { ngay: uE.end, n: thieu, cid: uE.cid || 'app' } : null,
       khoaHet: legs().find((id) => A.courseAccess(id) === 'exp') || '',
       nhip: pf !== 1 ? { that: A.pace.mins(A.sesMins(my)), du: A.sesMins(my) } : null, /* thời lượng bài học đã chỉnh theo nhịp học thật (pace.js) */
-      gioBuoi: A.lessonMins(my) <= SM() * 0.75 ? SM() : 0,
+      gioBuoi: A.lessonMins(my) <= SM(my) * 0.75 ? SM(my) : 0,
       muc: (A.targetField().label ? A.targetField().label + ' ' : '') + (legs().length ? A.goalLegs(A.findCourse(A.myCourse()).exam).goal : A.targetField().val),
       ph: phases(pj), nghiNay: !pl.wd.includes(td.getDay()), ngay: fut.days.map(vA), truoc: f0 ? { d: f0.d, t: task(f0.keys.find((k) => k !== 'q') || 'q') } : null
     };

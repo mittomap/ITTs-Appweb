@@ -37,7 +37,7 @@ function HocThu() {
   const XS = A.tuVan!.kyThi(),
     ex = chonKy(XS),
     duong = A.pathOf(ex)
-      .map((id) => A.findCourse(id))
+      .map((id) => A.findCourse(A.startThay(id) || id)) /* chặng gốc chưa có bài thì thử ở tốc độ đã có bài */
       .filter((c) => !!c && A.courseHasLessons(c))
       .map((c) => c!),
     hop = K().changHop(ex),
