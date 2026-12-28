@@ -154,7 +154,6 @@ Anh yêu cầu: bài tập trong khóa và kho đề nằm trong database, admin
 | `content_drafts` | Nháp chung của đội: ai sửa, lúc nào, mỗi mục một dòng |
 | `content_changes` | Mỗi lần xuất bản đổi mục nào, bản trước và bản sau |
 | `content_packs` | Gói đã dựng cho học viên, mỗi khóa một gói, không sửa lại |
-| `content_sources` | Dấu của bản lấy từ mã nguồn hoặc OLMS lần gần nhất, để biết mục nào đã sửa tay |
 
 - **Mục** (đơn vị sửa, khóa, xuất bản): `khoa:<mã>`, `bai:<khóa>:<mã bài>`, `de:<mã>`, `thi:<mã>`, `tt:...` (thứ tự). Tách và ghép ở `don-vi.ts`, ghép lại phải đúng từng ký tự.
 - **Soạn:** Admin › Nội dung học › Khóa học, Luyện tập, Thi thử như cũ. Sửa xong tự gửi nháp lên máy chủ. Hai người sửa cùng một mục thì app hỏi giữ bản nào, không đè âm thầm. Admin › Kho bài tập: số lượng, tìm câu, các lần sửa, dùng lại bản trước.
@@ -166,11 +165,21 @@ Lệnh `npm run bai -- ...` (cần `URL_DATABASE`):
 
 | Lệnh | Việc |
 |---|---|
-| `nap` | Đưa bài trong `src/js/data/` vào database. Mục đã sửa trong admin hoặc đang có nháp thì giữ, ghi dấu để trang Kho báo. Vercel tự chạy mỗi lần triển khai bản chính (`--neu-co`), nên lần đầu triển khai là có đủ bài |
+| `nap` | Đưa bài trong `src/js/data/` vào database. Mục đã sửa, đã xóa trong admin hoặc đang có nháp thì giữ (xem dưới bảng). Vercel tự chạy mỗi lần triển khai bản chính (`--neu-co`), nên lần đầu triển khai là có đủ bài |
 | `so` | Đối chiếu từng ký tự giữa file và database |
 | `lay` | Viết lại file bài từ database, cho công cụ OLMS, bộ kiểm |
 | `xuat`, `khoi-phuc` | Sao lưu ra một file; nạp vào database trống |
 | `go`, `go --that --database=<tên lệnh in ra>` | Kiểm đủ điều kiện, sao lưu ra `../sao-luu-bai-*.json` cạnh repo rồi **bỏ bài khỏi mã nguồn**, kể cả `dist/` (bên trong có bài). Bài nào chưa vào database thì dừng |
+
+**Nhập từ file mà không đè bài sửa tay** (`napNguon` ở `kho.ts`; phiên bản 16 bỏ bảng `content_sources` theo yêu cầu của anh 28/12/2026):
+
+- Bài, đề, khóa có `updated_by = 'nguon'` là chưa ai sửa trong admin: file đổi thì nhận bản mới. Tên khác là có người sửa: giữ bản trong admin.
+- Mục đã xóa, thứ tự đã xếp lại trong admin: nhận bằng `content_changes`. Vì vậy lúc dọn bớt bản cũ (`CAT` ở `noi-dung.ts`) phải giữ lại lần xóa, lần xếp gần nhất của từng mục. File 016 ghi bù lần xóa cho mục đã mất mà lịch sử không còn.
+- Khóa đã xóa trong admin thì bài mới của khóa đó trong file cũng không vào kho.
+- Bản trong admin giống hệt file (vd vừa dùng lại bản cũ) thì tính là bản của file, lần sau file đổi sẽ nhận tiếp.
+- Trang Kho bài tập không còn khung "OLMS có bản mới". Muốn biết mục nào đang khác file thì chạy `npm run bai -- so`; muốn lấy bản trong file thì sửa lại trong admin cho giống.
+- Khôi phục từ file sao lưu thì mọi bài, đề được giữ như đã sửa tay, vì file sao lưu không ghi ai sửa. Thứ tự và mục từng xóa thì theo file.
+- `lay` xếp đề có mã `-olms-` vào `practice-olms.js`, đề khác vào file ngay trước hoặc sau; đề thi thử vào `mock1.js`.
 
 **Bỏ bài khỏi mã nguồn, làm theo thứ tự:** (1) bản Next chạy trên mạng, database thật đã đủ bài (`so` khớp); (2) đội ngũ đã chuyển sang bản Next, vì trang GitHub Pages đọc bài từ `dist/`, bỏ là hết cập nhật (giữ bản cuối); (3) đặt ô bí mật `URL_DATABASE` ở GitHub › Settings › Secrets › Actions; (4) `npm run bai -- go` để xem tên database, rồi `go --that --database=<tên>`, cất file sao lưu, commit. Lịch sử git vẫn còn bài cũ: repo đang công khai, muốn giấu hẳn thì chuyển repo sang riêng tư.
 
@@ -193,8 +202,8 @@ Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `sc
 - Mã có nghĩa (mã khóa, bài, đề, đơn, hồ sơ, lượt gặp...) nằm ở cột `code`, không trùng. **App, admin, file bài vẫn gọi bằng mã này dưới tên `id`**; máy chủ đổi qua lại (`code id` trong câu select). uuid không ra khỏi máy chủ.
 - Cần biết trước sau thì dùng cột số tự tăng (`content_versions.version_number`, `content_changes.change_number`), không xếp theo `id`. Cột `last_changed_version` là số bản xuất bản, không phải khóa ngoại.
 - Xuất bản lại một bài, một đề thì `id` của bài, đề giữ nguyên; `id` của câu thì đổi.
-- Chưa có cột `id`: `lesson_parts`, `content_packs` (khóa ghép), `content_drafts`, `content_sources` (tên là khóa), `orphan_lessons` (không khóa). Chờ anh quyết.
-- **Lần triển khai đầu tiên lên phiên bản 8 tới 15:** bản app cũ không đọc được bảng mới, nên máy chủ báo lỗi từ lúc nâng cấp tới lúc bản mới lên (không ghi sai dữ liệu). `vercel-build` dựng app xong mới nâng cấp để khoảng này ngắn. Trước đó tạo một nhánh Neon làm bản lưu, chọn lúc không ai xuất bản nội dung. Lệnh sau bước nâng cấp mà hỏng thì sửa rồi triển khai lại ngay, không lùi được.
+- Chưa có cột `id`: `lesson_parts`, `content_packs` (khóa ghép), `content_drafts` (tên là khóa), `orphan_lessons` (không khóa). Chờ anh quyết.
+- **Lần triển khai đầu tiên lên phiên bản 8 tới 16:** bản app cũ không đọc được bảng mới, nên máy chủ báo lỗi từ lúc nâng cấp tới lúc bản mới lên (không ghi sai dữ liệu). `vercel-build` dựng app xong mới nâng cấp để khoảng này ngắn. Trước đó tạo một nhánh Neon làm bản lưu, chọn lúc không ai xuất bản nội dung. Lệnh sau bước nâng cấp mà hỏng thì sửa rồi triển khai lại ngay, không lùi được.
 
 ## Tên bảng, tên cột (phiên bản 9, 28/12/2026)
 

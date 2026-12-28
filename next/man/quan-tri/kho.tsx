@@ -239,18 +239,6 @@ export function kho() {
                 ))}
             </Bang>
           </section>
-          {D.moi.length ? (
-            <section className="qtr-card">
-              <h2>{chuoi`OLMS có bản mới, app đang giữ bản bạn sửa: ${D.moi.length}`}</h2>
-              <ul className="qtr-ol">
-                {D.moi.slice(0, 30).map((u: string) => (
-                  <li key={u}>
-                    <Ten u={u} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
           <section className="qtr-card">
             <h2>Các lần sửa gần đây</h2>
             {X.su && X.su.length ? (

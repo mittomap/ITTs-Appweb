@@ -8,9 +8,14 @@ import { chu, loi, ngayGio, type P, type TraLoi } from './chung';
 import { bam, bamChu, CHINH, chuTrong, ghepBai, ghepDe, hinhDung, KHOA_KHO, tachBai, tachDe, xep, type Muc } from './don-vi';
 
 const J = (v: any) => JSON.stringify(v), TO_DA = 4_000_000, TO_TRA = 3_000_000;
+/* updated_by của mục nhập từ file; published_by của lượt nhập */
+const NGUON = 'nguon', TU_DONG = 'Tự động';
 type Doi = { u: string; data: any }; /* data null = xóa */
 /* json trong chữ JSON: database giữ nguyên từng ký tự */
 const dong = (R: any[]) => J(R).replace(/\\u0000/g, '');
+
+/* Tên người gõ trùng tên dành cho máy thì đổi, kẻo bài họ sửa bị tính là bản nhập từ file */
+export const tenNguoi = (v: any) => { const s = chu(v, 60).trim(); return s === NGUON || s === TU_DONG ? s + ' (admin)' : s; };
 
 /* Danh sách thứ tự chứa mục này */
 const nhomCua = (u: string) => { const [l, a] = u.split(':'); return l === 'tt' ? u : l === 'bai' ? 'tt:bai:' + a : 'tt:' + l; };
@@ -115,7 +120,7 @@ async function dungGoi(c: Db, rev: number, us: string[]) {
   if (de) { const D = Object.values(await docDe(c, 'de')), T = Object.values(await docDe(c, 'thi')); await cat('de', `window.App.contentLate({ PRACTICE: ${chuBai(D)}, MOCKS: ${chuBai(T)} }); window.App.goiXong('de');\n`); await cat('khung:de', chuBai({ P: D.map(the), M: T.map(the) })); }
   /* Khung chung: khóa, lộ trình, khung bài từng khóa, thẻ đề, bản của từng gói */
   const G = (await c.query('select distinct on (name) name ten, version_number rev, case when starts_with(name, \'khung:\') then content end body from content_packs where name <> \'khung\' order by name, version_number desc')).rows, K = await docKhoa(c), tt = K.map((x) => x.id);
-  const kh = G.filter((g) => g.body && g.ten !== 'khung:de').map((g) => ({ cid: g.ten.slice(6), body: g.body })).sort((a, b) => tt.indexOf(a.cid) - tt.indexOf(b.cid)), SUA = (await c.query("select s.item_key u, s.content_hash bam from lessons l join courses k on k.id = l.course_id join content_sources s on s.item_key = 'bai:' || k.code || ':' || l.code where l.updated_by <> 'nguon'")).rows, NOW = await docMuc(c, SUA.map((x) => x.u)), sua = SUA.filter((x) => bam(NOW[x.u]) !== x.bam).map((x) => x.u.slice(4)); /* dùng lại bản cũ về đúng bản nguồn thì không còn là sửa tay */
+  const kh = G.filter((g) => g.body && g.ten !== 'khung:de').map((g) => ({ cid: g.ten.slice(6), body: g.body })).sort((a, b) => tt.indexOf(a.cid) - tt.indexOf(b.cid)), sua = (await c.query("select k.code || ':' || l.code u from lessons l join courses k on k.id = l.course_id where l.updated_by <> $1 order by 1", [NGUON])).rows.map((x) => x.u); /* bài có người sửa trong admin: app không gắn nhãn OLMS */
   const goi = Object.fromEntries(G.filter((g) => !g.body).map((g) => [g.ten === 'de' ? 'de' : g.ten.slice(4), Number(g.rev)]));
   const o = (f: (x: any) => any, k: string) => J(Object.fromEntries(K.filter((x) => x.data[k] !== undefined).map((x) => [x.id, f(x.data[k])])));
   await cat('khung', `{"rev":${rev},"chinh":"${CHINH}","COURSES":${J(K.filter((x) => x.data.c).map((x) => x.data.c))},"COURSE_INFO":${o((x) => x, 'i')},"SYLLABUS":${o((x) => x, 's')},"goi":${J(goi)},"sua":${J(sua)},"khung":{${kh.map((x) => J(x.cid) + ':' + x.body).join(',')}},"the":${G.find((g) => g.ten === 'khung:de')?.body || '{"P":[],"M":[]}'}}`);
@@ -197,10 +202,10 @@ export async function kho(act: string, p: P): Promise<TraLoi> {
   }
   if (act === 'kho') { /* kho đang có gì */
     const q = async (s: string) => (await db.query(s)).rows;
-    const [khoa, bai, phan, cau, de, moi, nhap, ban] = await Promise.all([q('select code id, exam, title from courses order by sort_order, code'), q('select k.code c, count(*)::int n, max(l.updated_at) at from lessons l join courses k on k.id = l.course_id group by 1'), q('select k.code c, count(*)::int n from lesson_parts p join lessons l on l.id = p.lesson_id join courses k on k.id = l.course_id group by 1'), q('select coalesce(k.code, t.test_type) c, count(*)::int n from questions q left join lessons l on l.id = q.lesson_id left join courses k on k.id = l.course_id left join tests t on t.id = q.test_id group by 1'),
-      q('select test_type loai, exam, skill, count(*)::int n, max(updated_at) at from tests group by 1, 2, 3 order by 1, 2, 3'), q('select item_key u from content_sources where has_newer_source order by item_key limit 200'), q(TEN_NHAP + ' from content_drafts order by updated_at desc limit 500'), q('select max(version_number) id from content_versions')]);
+    const [khoa, bai, phan, cau, de, nhap, ban] = await Promise.all([q('select code id, exam, title from courses order by sort_order, code'), q('select k.code c, count(*)::int n, max(l.updated_at) at from lessons l join courses k on k.id = l.course_id group by 1'), q('select k.code c, count(*)::int n from lesson_parts p join lessons l on l.id = p.lesson_id join courses k on k.id = l.course_id group by 1'), q('select coalesce(k.code, t.test_type) c, count(*)::int n from questions q left join lessons l on l.id = q.lesson_id left join courses k on k.id = l.course_id left join tests t on t.id = q.test_id group by 1'),
+      q('select test_type loai, exam, skill, count(*)::int n, max(updated_at) at from tests group by 1, 2, 3 order by 1, 2, 3'), q(TEN_NHAP + ' from content_drafts order by updated_at desc limit 500'), q('select max(version_number) id from content_versions')]);
     const so = (L: any[], c: string) => L.find((x) => x.c === c)?.n || 0;
-    return { ok: true, ban: Number(ban[0]?.id || 0), khoa: khoa.map((k) => ({ id: k.id, exam: k.exam, title: k.title, bai: so(bai, k.id), phan: so(phan, k.id), cau: so(cau, k.id), at: ngayGio(bai.find((x) => x.c === k.id)?.at) })), de: de.map((d) => ({ loai: d.loai, exam: d.exam, skill: d.skill, n: d.n, at: ngayGio(d.at) })), cauDe: { de: so(cau, 'de'), thi: so(cau, 'thi') }, moi: moi.map((x) => x.u), nhap: nhap.map(gonNhap) };
+    return { ok: true, ban: Number(ban[0]?.id || 0), khoa: khoa.map((k) => ({ id: k.id, exam: k.exam, title: k.title, bai: so(bai, k.id), phan: so(phan, k.id), cau: so(cau, k.id), at: ngayGio(bai.find((x) => x.c === k.id)?.at) })), de: de.map((d) => ({ loai: d.loai, exam: d.exam, skill: d.skill, n: d.n, at: ngayGio(d.at) })), cauDe: { de: so(cau, 'de'), thi: so(cau, 'thi') }, nhap: nhap.map(gonNhap) };
   }
   if (act === 'tim') {
     const t = String(p.q || '').replace(/\0/g, '').trim().slice(0, 120); if (t.length < 2) return loi('data');
@@ -227,26 +232,38 @@ export async function kho(act: string, p: P): Promise<TraLoi> {
 
 /* ---------- Nhập từ file (scripts/bai.mjs): bài trong mã nguồn, công cụ kéo OLMS ---------- */
 export const NHAP_DAU = 'Chuyển bài học, đề từ mã nguồn vào database';
-/* M: nội dung trong file. moc: dấu từng mục lúc lấy kho ra file (lệnh lay); không có thì so với lần nhập trước. Mục đã sửa tay, đang có nháp thì giữ và ghi dấu */
-export async function napNguon(M: Muc, o: { file: (u: string) => string; moc?: Record<string, string>; blob?: string }) {
+/* M: nội dung trong file. Mục nào đang giữ (không nhận bản trong file):
+   - đã sửa trong admin: updated_by khác 'nguon'; đang có nháp; đã xóa trong admin, thứ tự đã xếp lại: có dòng của người trong content_changes (noi-dung.ts không dọn các dòng này)
+   - moc: dấu từng mục lúc lấy kho ra file (lệnh lay). Có thì chỉ nhận mục công cụ vừa đổi, và chỉ khi trong kho vẫn đúng bản đã lấy ra
+   thu: chỉ tính, không ghi (lệnh go) */
+export async function napNguon(M: Muc, o: { moc?: Record<string, string>; blob?: string; by?: string; thu?: boolean }) {
   return giaoDich('noi-dung', async (c) => {
-    const co = await docMuc(c), SRC = new Map((await c.query('select item_key u, content_hash bam from content_sources')).rows.map((x) => [x.u, x.bam])), nhap = new Set((await c.query('select item_key u from content_drafts')).rows.map((x) => x.u)), dau = SRC.size === 0;
+    const co = await docMuc(c), q = async (s: string, v?: any[]) => new Set((await c.query(s, v)).rows.map((x) => x.u)), dau = !Object.keys(co).some((u) => !u.startsWith('tt:'));
+    const nhap = await q('select item_key u from content_drafts'), tay = await q("select 'khoa:' || code u from courses where updated_by <> $1 union all select 'bai:' || k.code || ':' || l.code from lessons l join courses k on k.id = l.course_id where l.updated_by <> $1 union all select test_type || ':' || code from tests where updated_by <> $1", [NGUON]);
+    const doiTay = await q("select distinct g.item_key u from content_changes g join content_versions v on v.id = g.version_id where v.published_by <> $1 and (g.data_after is null or starts_with(g.item_key, 'tt:'))", [TU_DONG]);
     const sai = Object.keys(M).filter((u) => !hinhDung(u, M[u])); if (sai.length) throw new Error('Nội dung sai cấu trúc: ' + sai.slice(0, 5).join(', '));
-    const doi_: Doi[] = [], giu: string[] = [], src: any[] = []; let giong = 0;
+    const doi_: Doi[] = [], giu: string[] = [], nhan: string[] = []; let giong = 0;
     for (const u of Object.keys(M)) {
-      const h = bam(M[u]), hc = u in co && !(u.startsWith('tt:') && !co[u].length) ? bam(co[u]) : '', cu = o.moc ? o.moc[u] || '' : SRC.get(u) || '';
-      if (h === hc) giong++; else if (h === cu) { if (!o.moc) continue; } /* nguồn không đổi: giữ bản đã sửa trong admin */ else if (hc === cu && !nhap.has(u)) doi_.push({ u, data: M[u] }); else { giu.push(u); src.push({ u, bam: h, file: o.file(u), moi: true }); continue; }
-      if (SRC.get(u) !== h) src.push({ u, bam: h, file: o.file(u), moi: false });
+      const h = bam(M[u]), trong = !(u in co) || (u.startsWith('tt:') && !co[u].length), hc = trong ? '' : bam(co[u]);
+      if (h === hc) { giong++; if (!o.moc && tay.has(u)) nhan.push(u); continue; }
+      if (o.moc && h === (o.moc[u] || '')) continue; /* công cụ không đụng mục này */
+      if (nhap.has(u) || (o.moc ? hc !== (o.moc[u] || '') : trong ? doiTay.has(u) && !u.startsWith('tt:') : tay.has(u) || doiTay.has(u) && u.startsWith('tt:'))) giu.push(u); else doi_.push({ u, data: M[u] });
     }
+    /* Khóa đã xóa trong admin: bài mới của khóa đó cũng giữ; nhóm không còn mục nào thì khỏi ghi thứ tự */
+    const sap = new Set(doi_.map((x) => x.u)); for (let i = doi_.length; i--; ) { const { u } = doi_[i], [l, a] = u.split(':'); if (l === 'bai' && !('khoa:' + a in co) && !sap.has('khoa:' + a)) { giu.push(u); sap.delete(u); doi_.splice(i, 1); } }
+    for (let i = doi_.length; i--; ) { const { u, data } = doi_[i]; if (u.startsWith('tt:') && !data.some((id: string) => `${u.slice(3)}:${id}` in co || sap.has(`${u.slice(3)}:${id}`))) doi_.splice(i, 1); }
+    const kq = { id: 0, dau, doi: doi_.map((x) => x.u), giu, giong, tong: Object.keys(M).length }; if (o.thu) return kq;
     if (dau && (await c.query('select 1 from content_versions where data::jsonb ?| $1 limit 1', [[...KHOA_KHO]])).rows.length) throw new Error('Database đang có bản xuất bản cũ chứa bài học. Tải bản sao lưu trong admin, nhập lại sau khi nạp, rồi xóa các bản đó trước khi chạy tiếp');
-    let id = 0; const lon = Number((await c.query('select coalesce(max(version_number), 0) id from content_versions')).rows[0].id);
+    /* Bản trong admin giống hệt bản trong file (vd dùng lại bản cũ): coi như bản của file, lần sau file đổi thì nhận tiếp */
+    if (nhan.length) for (const [b, k] of [['courses', "'khoa:' || t.code"], ['lessons', "'bai:' || (select code from courses where id = t.course_id) || ':' || t.code"], ['tests', "t.test_type || ':' || t.code"]]) await c.query(`update ${b} t set updated_by = $2 where ${k} = any($1)`, [nhan, NGUON]);
+    const lon = Number((await c.query('select coalesce(max(version_number), 0) id from content_versions')).rows[0].id);
     if (doi_.length) {
-      const ghi = dau ? NHAP_DAU : 'Bài mới từ OLMS, mã nguồn: ' + doi_.length + ' mục';
-      id = Number((lon ? await c.query('insert into content_versions (data, note, published_by) select data, $2, $3 from content_versions where version_number = $1 returning version_number id', [lon, ghi, 'Tự động']) : await c.query('insert into content_versions (data, note, published_by) values ($1, $2, $3) returning version_number id', [o.blob || '{}', ghi, 'Tự động'])).rows[0].id);
-      if (dau) { await ghiMuc(c, doi_, id, 'nguon'); await dungGoi(c, id, doi_.map((x) => x.u)); } /* lần đầu: không ghi lịch sử từng mục, trước đó kho trống */ else await apDung(c, doi_, id, 'nguon');
+      const ghi = dau ? NHAP_DAU : 'Bài mới từ OLMS, mã nguồn: ' + doi_.length + ' mục', by = o.by || NGUON;
+      const id = Number((lon ? await c.query('insert into content_versions (data, note, published_by) select data, $2, $3 from content_versions where version_number = $1 returning version_number id', [lon, ghi, TU_DONG]) : await c.query('insert into content_versions (data, note, published_by) values ($1, $2, $3) returning version_number id', [o.blob || '{}', ghi, TU_DONG])).rows[0].id);
+      if (dau) { await ghiMuc(c, doi_, id, by); await dungGoi(c, id, doi_.map((x) => x.u)); } /* lần đầu: không ghi lịch sử từng mục, trước đó kho trống */ else await apDung(c, doi_, id, by);
+      kq.id = id;
     }
-    if (src.length) await c.query('insert into content_sources (item_key, content_hash, source_file, has_newer_source) select * from json_to_recordset($1) as x(u text, bam text, file text, moi boolean) on conflict (item_key) do update set content_hash = excluded.content_hash, source_file = excluded.source_file, has_newer_source = excluded.has_newer_source, imported_at = now()', [dong(src)]);
-    return { id, dau, doi: doi_.map((x) => x.u), giu, giong, tong: Object.keys(M).length };
+    return kq;
   });
 }
 export const boKhoKhoiBlob = (v: any) => { const r = { ...v }; KHOA_KHO.forEach((k) => { delete r[k]; }); if (r._mv) { r._mv = { ...r._mv }; KHOA_KHO.forEach((k) => { delete r._mv[k]; }); } return r; };

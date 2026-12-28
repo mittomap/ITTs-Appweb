@@ -1289,7 +1289,7 @@ Anh: "ko có cần khuyến khích mua nhiều làm gì, vì mình tư vấn cá
 Quy trình: docs/14. Bài kiểm giữ lại: `van-hanh-test.js`, `tk-test.js`.
 
 - **Đổi máy không mất khóa, tiến độ.** Đăng nhập bằng số điện thoại ở máy nào cũng có đủ khóa, hạn, bài đã học, đơn đang chờ. Rời bài học, có đơn mới, đăng xuất là lưu; còn lại 10 phút một lần. Hai máy cùng học thì gộp: mỗi bên đổi một chuyện thì giữ cả hai. Hồ sơ đăng ký thi (CCCD), bản ghi âm, phản ánh không gửi lên.
-- **Quên mật khẩu.** Admin › Đơn chuyển khoản › Học viên quên mật khẩu: cấp mật khẩu tạm 6 số, dùng trong 24 giờ, gửi vào đúng Zalo của số đó. Máy còn mật khẩu cũ thì thôi gửi, hiện thẻ Nhập lại.
+- **Quên mật khẩu.** Admin › Đơn chuyển khoản › Học viên quên mật khẩu: cấp mật khẩu tạm 6 số, chỉ dùng một lần (bản Google Sheet còn tự hết hạn sau 24 giờ, bản Next.js thì không), gửi vào đúng Zalo của số đó. Máy còn mật khẩu cũ thì thôi gửi, hiện thẻ Nhập lại.
 - **Chặng bắt đầu.** Chưa biết trình độ thì hỏi chặng rồi tốc độ trong một màn ở Trang chủ, Khóa học, Lộ trình; đổi lúc nào cũng được. Trang chủ, Lộ trình, Khóa học đọc chung `A.myCourse`.
 - **Lộ trình.** Chỉ khuyên điều bấm vào là kịp thật (app xếp thử rồi mới gợi ý). Báo trước khi khóa hết hạn trước ngày thi. Nghỉ nhiều ngày thì nói rõ số ngày.
 - **Luyện Nói, Thi thử phần Nói** nghe lại được bài vừa nói.

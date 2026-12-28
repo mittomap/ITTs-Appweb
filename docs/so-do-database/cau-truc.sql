@@ -1,5 +1,5 @@
 -- SINH RA bởi next/scripts/so-do.mjs (cd next && npm run so-do), không sửa tay, không chạy file này. Muốn đổi bảng thì thêm file trong next/bang.
--- Database app The Tutors, phiên bản 15: 27 bảng, 245 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
+-- Database app The Tutors, phiên bản 16: 26 bảng, 240 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
 
 -- ==================== Kho bài học và kho đề ====================
 -- Khóa, bài học, đề Luyện tập, đề Thi thử, từng câu hỏi
@@ -13,7 +13,7 @@ create table courses (
   title                text not null default '',                -- Tên khóa
   data                 json not null,                           -- Thông tin khóa, trang giới thiệu, danh sách buổi
   last_changed_version bigint not null,                         -- Số bản xuất bản gần nhất đã đổi khóa này (content_versions.version_number)
-  updated_by           text not null default '',                -- Người sửa gần nhất, là tên gõ tay
+  updated_by           text not null default '',                -- Ai sửa gần nhất, tên gõ tay. nguon là nhập từ file, chưa ai sửa trong admin
   updated_at           timestamptz not null default now(),      -- Lúc sửa gần nhất
   PRIMARY KEY (id),
   UNIQUE (code)
@@ -28,7 +28,7 @@ create table lessons (
   title                text not null default '',                -- Tên bài
   data                 json not null,                           -- Phần còn lại của bài: mục tiêu, tự đánh giá, tài liệu, bài thầy giao
   last_changed_version bigint not null,                         -- Số bản xuất bản gần nhất đã đổi bài này (content_versions.version_number)
-  updated_by           text not null default '',                -- Người sửa gần nhất, là tên gõ tay
+  updated_by           text not null default '',                -- Ai sửa gần nhất, tên gõ tay. nguon là nhập từ file, chưa ai sửa trong admin
   updated_at           timestamptz not null default now(),      -- Lúc sửa gần nhất
   course_id            uuid not null,                           -- FK. Thuộc khóa nào
   FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE DEFERRABLE INITIALLY DEFERRED,
@@ -77,7 +77,7 @@ create table tests (
   title                text not null default '',                -- Tên đề
   data                 json not null,                           -- Phần còn lại của đề: bài đọc, đề Viết, thời gian. Câu hỏi nằm ở questions
   last_changed_version bigint not null,                         -- Số bản xuất bản gần nhất đã đổi đề này (content_versions.version_number)
-  updated_by           text not null default '',                -- Người sửa gần nhất, là tên gõ tay
+  updated_by           text not null default '',                -- Ai sửa gần nhất, tên gõ tay. nguon là nhập từ file, chưa ai sửa trong admin
   updated_at           timestamptz not null default now(),      -- Lúc sửa gần nhất
   course_id            uuid,                                    -- FK. Khóa mà đề đi kèm. Xóa khóa thì đề còn, ô này trống
   CHECK ((test_type = ANY (ARRAY['de'::text, 'thi'::text]))),
@@ -148,16 +148,6 @@ create table content_packs (
   content        text not null,                      -- Cả gói ở dạng chữ JSON
   created_at     timestamptz not null default now(), -- Lúc dựng
   PRIMARY KEY (name, version_number)
-);
-
--- Dấu lần nhập từ file. Để lần kéo bài từ OLMS sau không đè mục đã sửa tay.
-create table content_sources (
-  item_key         text not null,                      -- PK. Mã mục đã nhập
-  content_hash     text not null,                      -- Dấu nội dung lúc nhập
-  source_file      text not null default '',           -- Nhập từ file nào
-  has_newer_source boolean not null default false,     -- Nguồn có bản mới nhưng mục đã sửa tay nên giữ
-  imported_at      timestamptz not null default now(), -- Lúc nhập
-  PRIMARY KEY (item_key)
 );
 
 -- ==================== Học viên ====================
