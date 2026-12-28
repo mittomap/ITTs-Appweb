@@ -4,6 +4,7 @@
 import { randomInt } from 'node:crypto';
 import { db, giaoDich, type Db } from '../db';
 import { bam, bamMatKhau, chu, chuTho, dungMatKhau, laQuanTri, loi, ngayGio, SAI_KHOA, sha, type P, type TraLoi } from './chung';
+import { ghiMon } from './don';
 import { COT_HO_SO, ghepHoSo, tachHoSo, type HoSo } from './ho-so';
 
 const TO_DA = 4_000_000; /* một tài khoản tối đa 4 triệu ký tự; app tự nén khi quá 260.000 */
@@ -21,11 +22,22 @@ const ghiSai = async (c: Db, o: TK, S: Sai) => { o.failed_logins = S; await c.qu
 /* Trả lỗi là trả về, không ném, nên giao dịch vẫn ghi lần đếm này; dòng tài khoản đang được giữ (for update) nên không mất lần nào. Trong giao dịch chỉ dùng c: xin thêm kết nối từ db là nghẽn khi đông người */
 const sai = async (c: Db, o: TK, ip = '') => { const S = conHan(o); for (const k of ['|' + ip, 'chung']) S[k] = { n: (S[k]?.n || 0) + 1, e: Date.now() + 3600e3 }; await ghiSai(c, o, S); return loi(biKhoa(o, ip) ? 'lock' : 'pass'); };
 
-/* Lần cấp nối với tài khoản bằng account_id; cấp trước khi có tài khoản thì account_id trống, tìm theo số. $1: id tài khoản hoặc null, $2: số */
-const CUA = '(account_id = $1 or (account_id is null and login_phone = $2))';
+/* Mỗi lần trung tâm cấp là một đơn 0 đồng: orders.status 'granted', created_at lúc cấp, processed_at lúc app nhận, món ở order_items. accounts.is_granted chỉ để biết nhanh ai từng được cấp.
+   Nối với tài khoản bằng account_id; cấp trước khi có tài khoản thì trống, tìm theo số. $1: id tài khoản hoặc null, $2: số */
+const CUA = "status = 'granted' and (account_id = $1 or (account_id is null and processed_at is null and buyer_phone = $2))";
+const danhDau = (c: Db, id: string | null) => c.query("update accounts set is_granted = exists (select 1 from orders where account_id = $1 and status = 'granted') where id = $1", [id]);
 /* Các lần cấp của một học viên, cùng dạng tk.gs trả về */
-const cap = async (c: Db, id: string | null, phone: string, admin = false) => (await c.query(`select * from (select * from account_grants where ${CUA} order by granted_at desc limit 30) x order by granted_at`, [id, phone])).rows
-  .map((g) => ({ id: g.code, at: ngayGio(g.granted_at), kt: g.exam, thang: g.months, ngay: g.mentor_days, ly: g.reason, ...(admin ? { by: g.granted_by, ...(g.received_at ? { nhan: ngayGio(g.received_at) } : {}) } : {}) }));
+const cap = async (c: Db, id: string | null, phone: string, admin = false) => (await c.query(`select o.*, k.exam, coalesce(k.months, 0) months, coalesce(m.quantity, 0) mentor_days from (select * from orders where ${CUA} order by created_at desc limit 30) o
+  left join order_items k on k.order_id = o.id and k.item_type = 'course' left join order_items m on m.order_id = o.id and m.item_type = 'mentor' order by o.created_at`, [id, phone])).rows
+  .map((g) => ({ id: g.code, at: ngayGio(g.created_at), kt: g.exam || '', thang: g.months, ngay: g.mentor_days, ly: g.note, ...(admin ? { by: g.processed_by, ...(g.processed_at ? { nhan: ngayGio(g.processed_at) } : {}) } : {}) }));
+/* Ghi một lần cấp. Mã đã có thì không ghi gì, trả false */
+export async function ghiCap(c: Db, id: string | null, phone: string, g: { id: string; kt: string; thang: number; ngay: number; ly: string; by: string; at?: Date | null; nhan?: Date | null }): Promise<boolean> {
+  if (!(g.thang >= 0 && g.thang <= 36 && g.ngay >= 0 && g.ngay <= 60)) throw new Error(`Lượt cấp ${g.id}: số tháng từ 0 đến 36, số ngày Mentor từ 0 đến 60`);
+  const d = (await c.query("insert into orders (code, token_hash, status, total_amount, account_id, buyer_phone, note, processed_by, created_at, processed_at) values ($1,'','granted',0,$2,$3,$4,$5,coalesce($6, now()),$7) on conflict (code) do nothing returning id", [g.id, id, phone, g.ly, g.by, g.at || null, g.nhan || null])).rows[0]; if (!d) return false;
+  const mon = { item_code: '', course_code: '', price: 0 };
+  await ghiMon(c, d.id, [...(g.thang ? [{ ...mon, item_type: 'course', name: `${g.kt} ${g.thang} tháng`, exam: g.kt, months: g.thang, quantity: 1 }] : []), ...(g.ngay ? [{ ...mon, item_type: 'mentor', name: `${g.ngay} ngày Mentor`, exam: '', months: 0, quantity: g.ngay }] : [])]);
+  if (id) await danhDau(c, id); return true;
+}
 const ra = async (c: Db, o: TK, rev: unknown): Promise<TraLoi> => ({ ok: true, name: o.registered_name, at: ngayGio(o.created_at), up: ngayGio(o.updated_at), rev: o.revision, tam: o.temp_password_used_at ? 1 : 0, same: Number(rev) === o.revision ? 1 : 0, cap: await cap(c, o.id, o.login_phone), data: Number(rev) === o.revision ? '' : await ghepHoSo(o.data, o) });
 
 /* Mở tài khoản. e: câu lỗi; moi: có thay đổi phải ghi (máy mới, vừa dùng mật khẩu tạm) */
@@ -102,9 +114,9 @@ async function luuLen(p: P, phone: string): Promise<TraLoi> {
       const t = await tachHoSo(data);
       id = (await c.query('insert into accounts (login_phone, password_hash, device_codes, owned_courses_text, revision, data) values ($1,$2,$3,$4,1,$5) returning id', [phone, await bamMatKhau(bam('tk|' + dauBam(p.pk))), dev ? [dev] : [], owned, t.data])).rows[0].id; await ghiHoSo(c, id, name, t.hs);
     }
-    await c.query('update account_grants set account_id = $1 where account_id is null and login_phone = $2', [id, phone]);
+    if ((await c.query("update orders set account_id = $1 where status = 'granted' and account_id is null and processed_at is null and buyer_phone = $2", [id, phone])).rowCount) await danhDau(c, id);
     const nhan = String(p.nhan || '').split(',').filter((x) => /^[a-z0-9]{8,24}$/.test(x)); /* mã app đã nhận */
-    if (nhan.length) await c.query('update account_grants set received_at = now() where ' + CUA + ' and received_at is null and code = any($3)', [id, phone, nhan]);
+    if (nhan.length) await c.query('update orders set processed_at = now() where ' + CUA + ' and processed_at is null and code = any($3)', [id, phone, nhan]);
     return { ok: true, rev, cap: await cap(c, id, phone) };
   });
 }
@@ -115,12 +127,11 @@ async function capKhoa(c: Db, phone: string, p: P): Promise<TraLoi> {
   const xong = async (): Promise<TraLoi> => ({ ok: true, co: o ? 1 : 0, name: o ? o.registered_name : '', what: o ? o.owned_courses_text : '', cap: await cap(c, tk, phone, true) });
   if (p.xem === '1') return xong();
   if (p.huy) {
-    const m = [tk, phone, chuTho(p.huy, 40)], g = (await c.query('select received_at from account_grants where ' + CUA + ' and code = $3', m)).rows[0]; if (g?.received_at) return loi('nhan');
-    await c.query('delete from account_grants where ' + CUA + ' and code = $3', m); return xong();
+    const m = [tk, phone, chuTho(p.huy, 40)], g = (await c.query('select processed_at from orders where ' + CUA + ' and code = $3', m)).rows[0]; if (g?.processed_at) return loi('nhan');
+    await c.query('delete from orders where ' + CUA + ' and processed_at is null and code = $3', m); if (tk) await danhDau(c, tk); return xong();
   }
   const id = String(p.id || ''), kt = /^[A-Z0-9]{2,12}$/.test(p.kt || '') ? p.kt : '', th = Math.round(Number(p.thang) || 0), ng = Math.round(Number(p.ngay) || 0);
-  if (!/^[a-z0-9]{8,24}$/.test(id) || th < 0 || th > 36 || ng < 0 || ng > 60 || (!th && !ng) || (th && !kt)) return loi('bad');
-  await c.query('insert into account_grants (account_id, login_phone, code, exam, months, mentor_days, reason, granted_by) values ($1,$2,$3,$4,$5,$6,$7,$8) on conflict do nothing', [tk, phone, id, th ? kt : '', th, ng, chu(p.ly, 80), chu(p.by, 60)]);
-  if (!(await c.query('select 1 from account_grants where ' + CUA + ' and code = $3', [tk, phone, id])).rows[0]) return loi('bad'); /* mã này đã cấp cho số khác */
+  if (!/^(?=.*[a-z])[a-z0-9]{8,24}$/.test(id) /* có chữ thường nên không trùng mã đơn mua */ || th < 0 || th > 36 || ng < 0 || ng > 60 || (!th && !ng) || (th && !kt)) return loi('bad');
+  if (!(await ghiCap(c, tk, phone, { id, kt: th ? kt : '', thang: th, ngay: ng, ly: chu(p.ly, 80), by: chu(p.by, 60) })) && !(await c.query('select 1 from orders where ' + CUA + ' and code = $3', [tk, phone, id])).rows[0]) return loi('bad'); /* mã này đã cấp cho số khác */
   return xong();
 }
