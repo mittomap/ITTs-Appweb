@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 5fa02bc4d67b5cbb */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 83762a4f8f00d8f6 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -2537,7 +2537,7 @@
           xong ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("button", { type: "button", className: "gl-mini", "data-gmini": "", onClick: () => M.toiKetQua(), children: [
             /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { children: [
               /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { children: (A.goalState.khuyen(M.S) || { t: A.goalHead(R, G()).big }).t }),
-              " · " + (conLai || (R.totalPrice ? A.money(R.totalPrice) : "tư vấn"))
+              conLai || (R.totalPrice ? A.money(R.totalPrice) : "tư vấn")
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { children: [
               "Xem gợi ý ",

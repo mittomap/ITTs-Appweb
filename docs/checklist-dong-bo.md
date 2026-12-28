@@ -104,6 +104,7 @@ Thói quen ngoài lần đẩy: dùng Chrome của anh (khi được phép) thì
 - **Thêm dữ liệu học viên lưu ở khóa `itts-...` mới** → thêm vào `USER` (`auth.js`) và quyết có đồng bộ không (`KEYS` ở `dong-bo.js`); dữ liệu nhạy cảm thì không; trang bảo mật của web phải nói đúng → `tk-test.js`.
 - **Thêm câu hứa cần người làm** (trả lời, xác nhận, chấm) → thêm dòng ở docs/14 mục 5: ai, biết tin bằng gì, bao lâu.
 - **Mọi lần đổi màn, luồng** → 5 câu hỏi ở docs/14 mục 1.
+- **Đổi con số, lời khuyên, luồng** → ca mẫu cho từng tình trạng người dùng trước, người duyệt sau (docs/14 mục 9). Tư vấn: `node scripts/ca-mau-test.js`.
 
 ## C. Kiểm tự động đang có (để biết dòng nào máy đã lo)
 
