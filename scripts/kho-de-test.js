@@ -1,5 +1,5 @@
-/* Luyện tập chia ba kho đề (anh 27/12/2026): mỗi kỳ thi một tab, một địa chỉ, đề và bộ lọc riêng; ai chỉ có một kho thì không thấy tab.
-   Chạy: python3 scripts/may-chu.py & node scripts/kho-de-test.js   (~20 giây; smoke-test.js tự gọi). ANH=/tmp/thu-muc: chụp luôn ảnh. Không gọi máy chủ thật. */
+/* Luyện tập chia ba kho đề (anh 27/12/2026), Thi thử ba tab cùng cách (anh 28/12/2026): mỗi kỳ thi một tab, một địa chỉ, đề và bộ lọc riêng; ai chỉ có một kỳ thi thì không thấy tab.
+   Chạy: python3 scripts/may-chu.py & node scripts/kho-de-test.js   (~60 giây; smoke-test.js tự gọi). ANH=/tmp/thu-muc: chụp luôn ảnh. Không gọi máy chủ thật. */
 const { chromium } = require('./chu-thuong.js'), fs = require('fs');
 const B = process.env.BASE || 'http://localhost:8765/index.html', ANH = process.env.ANH, NGAY = 864e5;
 const goi = (ids) => ids.map((cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - 5 * NGAY, months: 6, bundle: cid.split('-')[0].toUpperCase(), price: 1, paid: 1 }));
@@ -51,6 +51,21 @@ let hong = 0; const cl = (e) => 'kho-de-' + e.toLowerCase();
     if (who === 'ca-ba') {
       await p.goto('about:blank'); await p.goto(B + '#/luyen-tap/kho-de-ielts'); await p.waitForTimeout(700); co(/Không tìm thấy trang/.test(await p.innerText('body')), 'kho không có thật thì báo Không tìm thấy trang');
       await toi('#/luyen-tap', goc); await p.evaluate(() => { App.PATHS.TOEIC && (App.examOff = (e) => e === 'TOEIC'); App.loc.hash = '#/'; }); await p.waitForTimeout(250); await p.evaluate(() => { App.loc.hash = '#/luyen-tap/kho-de-toeic'; }); await cho('#/luyen-tap/' + cl('VSTEP')); v = await xem(); co(!await p.locator('.pr-khono').count(), 'kỳ thi admin đã ẩn thì không nhắc tên'); co(!v.kho.includes('TOEIC') && v.kho.length === 2 && v.ky !== 'TOEIC', 'admin ẩn TOEIC: mất tab TOEIC, link TOEIC về kho khác');
+    }
+    /* Thi thử: cùng hàng tab, cùng cách đi */
+    { const xt = () => p.evaluate(() => { const A = App, N = [...document.querySelectorAll('.pr-kho a')], m = document.querySelector('.pr-kho [aria-current=page]'), T = [...document.querySelectorAll('.mock-card h3')].map((x) => x.textContent.trim());
+        return { h: A.loc.hash, kho: N.map((x) => x.dataset.ex), so: N.every((x) => +x.querySelector('i').textContent === A.MOCKS.filter((t) => A.examOf(t) === x.dataset.ex).length), on: m ? m.dataset.ex : '', ky: [...new Set(T.map((x) => A.examOf(A.MOCKS.find((t) => t.title === x) || {})))].join(), n: T.length, ten: document.title,
+          tran: document.documentElement.scrollWidth > innerWidth + 1, y: N[0] ? Math.round(N[0].getBoundingClientRect().top + scrollY) : 0, hang: new Set(N.map((x) => Math.round(x.getBoundingClientRect().top))).size, rong: N.every((x) => x.scrollWidth <= x.clientWidth + 1), cu: !!document.querySelector('.filters [data-ex]') }; });
+      const ct = (h) => p.waitForFunction((h) => window.App && App.loc && App.loc.hash === h && document.querySelector('.mk-fmt'), h, { timeout: 9000 }).then(() => p.waitForTimeout(120), () => 0), tt = async (h, d) => { await p.evaluate(() => sessionStorage.removeItem('itts-ex')); await p.goto('about:blank'); await p.goto(B + h); await ct(d); }, G = nhieu ? '#/thi-thu/' + cl(W.ky) : '#/thi-thu';
+      await tt('#/thi-thu', G); let x = await xt(); await chup('thi-mo'); co(x.h === G && x.ky === W.ky && x.n && !x.cu, `Thi thử mở đúng ${W.ky} (${x.h}, ${x.n} đề ${x.ky})`); co(x.kho.join() === W.kho.join() && x.so && !x.tran, nhieu ? 'Thi thử: đủ tab, số đề đúng' : 'Thi thử: không có tab');
+      if (nhieu) {
+        co(x.on === W.ky && x.hang === 1 && x.rong && x.ten.includes('Thi thử ' + W.ky), 'Thi thử: tab sáng đúng, một hàng, không cắt chữ, tên trang theo tab');
+        const y0 = x.y; for (const e of W.kho.slice(1)) { await p.click(`.pr-kho [data-ex=${e}]`); await ct('#/thi-thu/' + cl(e)); x = await xt(); await chup('thi-' + e); co(x.on === e && x.ky === e && x.n && x.y === y0 && !x.tran, `Thi thử sang ${e}: ${x.n} đề ${x.ky}, đứng yên ${y0}/${x.y}`); }
+        const cuoi = W.kho[W.kho.length - 1], lk = '#/thi-thu/' + cl(cuoi), n0 = await p.evaluate(() => history.length), menu = p.locator('.side a[href*="thi-thu"], .tabbar a[href*="thi-thu"]').locator('visible=true').first();
+        if (await menu.count()) { await menu.click(); await p.waitForTimeout(150); co(await p.evaluate(() => history.length) === n0 && (await xt()).on === cuoi, 'bấm lại mục Thi thử không thêm lịch sử'); }
+        await p.click('.mock-card:not(.g-locked) .tc-acts a'); await p.waitForFunction(() => /thi-thu\/(?!kho-de)/.test(App.loc.hash)); await p.waitForTimeout(250); await p.click('.exam-bar a.ib'); await ct(lk); x = await xt(); co(x.h === lk && x.on === cuoi, `thoát đề thi thì về tab ${cuoi} (${x.h})`);
+        await p.evaluate(() => { App.loc.hash = '#/luyen-tap'; }); await cho('#/luyen-tap/' + cl(cuoi)); co((await xem()).on === cuoi, 'sang Luyện tập vẫn đúng kỳ thi vừa xem');
+      } else { const khac = W.ky === 'TOEIC' ? 'VSTEP' : 'TOEIC'; await tt('#/thi-thu/' + cl(khac), '#/thi-thu'); x = await xt(); await chup('thi-link-khac'); co(x.ky === W.ky && ((await p.locator('.pr-khono').innerText().catch(() => '')) || '').includes(khac), `link Thi thử ${khac} mà chưa có khóa: mở ${W.ky} và nói rõ`); }
     }
     co(!loi.length, 'không lỗi JS ' + loi.slice(0, 2).join(' | ')); await c.close(); return ra;
   };

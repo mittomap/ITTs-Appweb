@@ -160,7 +160,7 @@ function HocThu() {
               anh={'thi-thu-' + lo}
               ten={U('gtS3', 'Thi thử')}
               phu={U('gxMockV', '{n} đề thi thử {kythi}, có giờ như thi thật', { n: TC.m, kythi: ex })}
-              href="#/thi-thu"
+              href={A.url.khoThi(ex)}
             />
           ) : null}
           <O anh="so-cau-sai" ten={U('gxS4', 'Sổ câu sai')} phu={U('gxS4v', 'App lưu lại câu sai để bạn ôn')} href={A.url.kho(ex)} />

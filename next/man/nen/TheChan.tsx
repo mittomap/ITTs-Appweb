@@ -63,6 +63,7 @@ function DeKhoa({ ky, dang, ve }: { ky: string; dang: boolean; ve: string }) {
   );
 }
 dangKy('testWall', (ten, loai, id, dang) => {
-  const ve = loai === 'm' ? '#/thi-thu' : '#/luyen-tap';
-  return { title: ten!, crumb: [ve, ten!], than: <DeKhoa ky={A.testExam(loai as 'm' | 'p', id!)} dang={!!dang} ve={ve} /> };
+  const ky = A.testExam(loai as 'm' | 'p', id!),
+    ve = loai === 'm' ? A.url.khoThi(ky) : A.url.kho(ky);
+  return { title: ten!, crumb: [ve, ten!], than: <DeKhoa ky={ky} dang={!!dang} ve={ve} /> };
 });

@@ -195,6 +195,7 @@
 
       P(H, 'Thi thử', 'thi-thu', 'Trang Thi thử',
         'Đề thi thử có đủ 4 kỹ năng như bài thi thật. Mỗi kỹ năng có đồng hồ riêng, bài nghe chỉ phát một lần và phần đã nộp thì không sửa lại được. Khi có khóa còn hạn, bạn làm được mọi đề thi thử của kỳ thi đó.', [
+          I('Chọn kỳ thi', 'Mỗi kỳ thi có một tab riêng, bấm để đổi. Nếu bạn chỉ có khóa TOEIC thì trang mở thẳng đề TOEIC, không có hàng này.', 'kho'),
           I('Cấu trúc đề', 'Thời gian, số phần, số câu và nội dung từng kỹ năng của kỳ thi.', 'css:table'),
           I('Thẻ đề', 'Trình độ, thời lượng, chủ đề, các kỹ năng của đề và điểm cao nhất bạn đạt.', 'mock-card'),
           I('Vào thi', 'Mở trang chuẩn bị của đề.', 'text:Vào thi'),

@@ -60,7 +60,7 @@
     daily: { name: 'Luyện tập: Luyện nhanh 5 phút' },
     weak: { name: 'Tiến độ: điểm mạnh, yếu theo dạng câu (chuyển từ Luyện tập sang 16/12/2026)' },
     timer: { name: 'Luyện tập: ô Bấm giờ trên thẻ đề' },
-    kho: { name: 'Luyện tập: hàng tab kho đề (chỉ có khi mở được từ hai kho)' },
+    kho: { name: 'Luyện tập, Thi thử: hàng tab theo kỳ thi (chỉ có khi mở được từ hai kỳ thi)' },
     mix: { name: 'Luyện tập: nút lọc Tổng hợp' },
     'mock-card': { name: 'Thi thử: thẻ đề đầu tiên' },
     'titles-wear': { name: 'Danh hiệu: danh hiệu đang đeo' },
@@ -79,7 +79,7 @@
     mistakes: { name: 'Sổ câu sai của khóa', re: /^#\/khoa-hoc\/[\w-]+\/so-cau-sai/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/so-cau-sai' },
     lesson: { name: 'Trong bài học', re: /^#\/khoa-hoc\/[\w-]+\/buoi-\d+/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/buoi-1' },
     practice: { name: 'Luyện tập', re: /^#\/luyen-tap(\/kho-de-[\w-]+)?$/, go: () => '#/luyen-tap' },
-    mock: { name: 'Thi thử', re: /^#\/thi-thu$/, go: () => '#/thi-thu' },
+    mock: { name: 'Thi thử', re: /^#\/thi-thu(\/kho-de-[\w-]+)?$/, go: () => '#/thi-thu' },
     titles: { name: 'Danh hiệu (Hồ sơ)', re: /^#\/ho-so\/danh-hieu$/, go: () => '#/ho-so/danh-hieu' },
     mentor: { name: 'Hỏi Mentor', re: /^#\/hoi-mentor$/, go: () => '#/hoi-mentor' },
     progress: { name: 'Tiến độ', re: /^#\/tien-do$/, go: () => '#/tien-do' }

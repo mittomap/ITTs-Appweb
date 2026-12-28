@@ -113,7 +113,7 @@
   const zalo = () => { const cx = ctx(), c = cx.cid && A.findCourse(cx.cid), Q = [...new Set(L.filter((m) => m.me).slice(-3).map((m) => m.t.slice(0, 200)))], ex = guest() ? '' : mine(); if (phone()) shut(); A.zaloGo(A.uiTx('zmTopic'), [cx.ex ? A.uiTx('zmSee', { khoa: c ? A.assistStage(c.id) : cx.ex + (cx.goal ? ' ' + cx.goal : '') }) : '', ex && ex !== cx.ex ? A.uiTx('zmLearn', { ky: ex }) : ''], '', { quote: Q, ask: Q.length ? A.uiTx('zmAsk') : '', end: Q.length ? A.uiTx('zmAnswer') : '' }); };
   /* Người dùng tự bấm tab kỳ thi trên trang: từ đó đoạn chat nói về kỳ thi vừa chọn (cái mới hơn thắng) */
   document.addEventListener('click', (e) => {
-    const b = e.target.closest && e.target.closest('[data-gtex],[data-gexam],[data-gq=exam],[data-gf=exam],.filters [data-ex],.pr-kho [data-ex]'); if (!b || b.closest('.as-box')) return; const v = b.dataset.gtex || b.dataset.gexam || b.dataset.ex || b.dataset.gv;
+    const b = e.target.closest && e.target.closest('[data-gtex],[data-gexam],[data-gq=exam],[data-gf=exam],.pr-kho [data-ex]'); if (!b || b.closest('.as-box')) return; const v = b.dataset.gtex || b.dataset.gexam || b.dataset.ex || b.dataset.gv;
     if (!el) { key = KEY(); try { L = JSON.parse(sessionStorage.getItem(key)) || []; } catch (x) { L = []; } } if (!L.length) return; const ok = A.examList().includes(v); L.push({ mark: 1, ex: ok ? v : '', said: ok, clr: !ok }); save();
   }, true);
   A.assistClose = shut;

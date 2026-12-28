@@ -370,7 +370,7 @@ function KetQua({ M }: P) {
           <button className="btn b-o" data-act="again" onClick={M.lamLai}>
             Thi lại
           </button>
-          <a className="btn b-o" href="#/thi-thu">
+          <a className="btn b-o" href={A.url.khoThi('VSTEP')}>
             Đề khác
           </a>
         </div>

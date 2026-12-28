@@ -888,6 +888,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     ownedDone: 'Đã học {n}/{tong} bài',
     modPaused: 'Tạm khóa vì bạn chưa có khóa học còn hạn',
     prKho: 'Kho đề {kythi}', prKhoAria: 'Chọn kho đề', prKhoNo: 'Bạn chưa có khóa {can} nên app mở kho đề {kythi}.', prKhoNoB: 'Xem khóa {can}', /* tab ở trang Luyện tập, mỗi kỳ thi một kho */
+    mkKho: 'Thi thử {kythi}', mkKhoAria: 'Chọn kỳ thi', mkKhoNo: 'Bạn chưa có khóa {can} nên app mở đề thi thử {kythi}.', /* tab ở trang Thi thử */
     practiceMore: 'Xem đủ {n} đề',
     practiceLess: 'Thu gọn',
     prIntro: 'Bạn luyện từng kỹ năng, hoặc làm đề Tổng hợp.', /* câu đầu trang Luyện tập */
@@ -962,7 +963,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
      at: chỗ chỉ vào (mã trong A.TOUR_AT, gắn bằng data-tour-at trên giao diện). Chỗ không có trên màn hình đang dùng thì bước đó tự bỏ qua.
      Trong lời: {be} = tên bé đang chọn, {pct} = mốc mở khóa. */
   /* Trang của tính năng mới: tour trang tự chạy một lần kể cả khi học viên đã bỏ qua tour chính (src/js/tour.js). Bước mới thêm vào trang đã xem thì tự chạy riêng bước mới. */
-  A.TOUR_NEW = ['progress:weak', 'mentor', 'home:home-mentor', 'lesson:ask-mentor', 'mentor:mq-rooms', 'lesson:ask-mentor-self', 'lesson:homework', 'mistakes', 'mentor:mq-dev', 'courses:ctabs', 'courses:kh-list', 'courses:goalplan', 'courses:cindex', 'practice:mix', 'home:tutor']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
+  A.TOUR_NEW = ['progress:weak', 'mentor', 'home:home-mentor', 'lesson:ask-mentor', 'mentor:mq-rooms', 'lesson:ask-mentor-self', 'lesson:homework', 'mistakes', 'mentor:mq-dev', 'courses:ctabs', 'courses:kh-list', 'courses:goalplan', 'courses:cindex', 'practice:mix', 'practice:kho', 'mock:kho', 'home:tutor']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
   A.TOUR = [
     { page: 'home', at: 'pick', title: 'Chọn một bé học cùng bạn', text: 'Mỗi bé có tính cách và màu riêng. Bạn bấm vào bé để xem thử, sau này muốn đổi lúc nào cũng được.', mood: 'hi', on: true },
     { page: 'home', at: 'resume', title: 'Mình là {be}, bắt đầu nhé!', text: 'Mỗi ngày chỉ cần bấm Học tiếp là vào đúng bài học bạn đang học.', mood: 'ok', on: true },
@@ -1004,6 +1005,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     { page: 'practice', at: 'mix', title: 'Đề Tổng hợp', text: 'Nếu muốn luyện nhiều dạng trong một bài, bạn chọn Tổng hợp.', mood: 'ok', on: true },
     { page: 'practice', at: 'timer', title: 'Có bấm giờ hay không', text: 'Bình thường app không tính giờ, bấm Kiểm tra là xem được lời giải. Nếu muốn làm như đi thi, bạn tích ô Bấm giờ.', mood: 'think', on: true },
 
+    { page: 'mock', at: 'kho', title: 'Mỗi kỳ thi một tab', text: 'Bấm tên kỳ thi để đổi. Cấu trúc đề, danh sách đề và câu sai của từng kỳ thi tính riêng.', mood: 'hi', on: true }, /* chỉ có một kỳ thi thì tour tự bỏ bước này */
     { page: 'mock', at: 'mock-card', title: 'Thi như thật', text: 'Mỗi kỹ năng có đồng hồ riêng, bài nghe chỉ phát một lần. Nộp phần nào rồi thì không sửa phần đó được nữa.', mood: 'think', on: true },
     { page: 'mock', at: 'wrongbook', title: 'Chữa câu sai', text: 'Các câu sai trong đề thi thử nằm ở đây, có kèm lời giải để bạn làm lại.', mood: 'ok', on: true },
     { page: 'titles', at: 'titles-wear', title: 'Danh hiệu đang đeo', text: 'Danh hiệu bạn chọn sẽ hiện cạnh tên ở Hồ sơ và Trang chủ. Muốn đổi, bạn bấm vào một danh hiệu đã đạt.', mood: 'win', on: true },

@@ -42,6 +42,8 @@
     result: (id) => A.url.exam(id) + '/ket-qua',
     drill: (kind) => (kind === 'daily' ? '#/luyen-tap/luyen-nhanh' : '#/luyen-tap/dang-cau/' + (QT[kind] || kind)),
     mocks: () => '#/thi-thu',
+    /* Tab Thi thử của một kỳ thi */
+    khoThi: (ex) => '#/thi-thu/kho-de-' + String(ex || 'VSTEP').toLowerCase(),
     mock: (id) => '#/thi-thu/' + deOf(id, 'mock'),
     more: () => '#/module',
     vocab: (tid) => sub('#/module/tu-vung', tid),
@@ -116,7 +118,7 @@
     if (/^#\/(luyen-tap|thi-thu)\/so-cau-sai/.test(h)) return h.indexOf('#/thi-thu') === 0 ? 'mock' : 'practice';
     if (/^#\/luyen-tap\/(core|doc|nghe|viet|noi)\//.test(h)) return 'exam';
     if (/^#\/luyen-tap/.test(h)) return 'practice';
-    if (/^#\/thi-thu\/./.test(h)) return 'mockTest';
+    if (/^#\/thi-thu\/(?!kho-de-)./.test(h)) return 'mockTest';
     if (/^#\/thi-thu/.test(h)) return 'mock';
     if (/^#\/module\/tu-vung\/so-tay/.test(h)) return 'notebook';
     if (/^#\/module/.test(h)) return 'modules';

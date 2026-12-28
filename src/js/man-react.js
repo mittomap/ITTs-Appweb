@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 62860417eaf20fcb */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu b466f4b1eb136f68 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -636,8 +636,8 @@
     ] });
   }
   dangKy("testWall", (ten, loai, id, dang) => {
-    const ve = loai === "m" ? "#/thi-thu" : "#/luyen-tap";
-    return { title: ten, crumb: [ve, ten], than: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(DeKhoa, { ky: A.testExam(loai, id), dang: !!dang, ve }) };
+    const ky = A.testExam(loai, id), ve = loai === "m" ? A.url.khoThi(ky) : A.url.kho(ky);
+    return { title: ten, crumb: [ve, ten], than: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(DeKhoa, { ky, dang: !!dang, ve }) };
   });
 
   // man/lo-trinh/LoTrinh.tsx
@@ -1505,7 +1505,7 @@
                 het ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { type: "button", className: "btn b-r", "data-renew": top.id, children: chu("mapRenew", "Gia hạn") }) : nx && !hoi ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("a", { className: "btn b-r", href: A.url.lesson(nx.id), children: [
                   t2(A.sessionStats(nx).started ? "hzGoOn" : "hzStart") + " ",
                   /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Icon, { ve: "next", s: 18 })
-                ] }) : xong ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("a", { className: "btn b-r", href: "#/thi-thu", children: [
+                ] }) : xong ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("a", { className: "btn b-r", href: A.url.khoThi(cur.c.exam), children: [
                   chu("heroDoneBtn", "Vào thi thử") + " ",
                   /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Icon, { ve: "next", s: 18 })
                 ] }) : null,
@@ -4556,7 +4556,7 @@
               anh: "thi-thu-" + lo,
               ten: U("gtS3", "Thi thử"),
               phu: U("gxMockV", "{n} đề thi thử {kythi}, có giờ như thi thật", { n: TC.m, kythi: ex }),
-              href: "#/thi-thu"
+              href: A.url.khoThi(ex)
             }
           ) : null,
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(O, { anh: "so-cau-sai", ten: U("gxS4", "Sổ câu sai"), phu: U("gxS4v", "App lưu lại câu sai để bạn ôn"), href: A.url.kho(ex) })
