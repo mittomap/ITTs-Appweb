@@ -5,7 +5,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 ## 28/12/2026
 
 - **Trợ lý bé báo đúng trang đã mở hay chưa** (anh: "logic trợ lý hình như gặp lỗi"): đang ở Bài 4 bấm Học tiếp Bài 4 thì bé nói đang ở đó, không còn nói chưa mở được. Rà mọi nút, thêm câu cho trang khóa, cần đăng nhập, mạng yếu. docs/luong/tro-ly-be.md, bài kiểm `scripts/assist-mo-test.js`.
-- **Màn hình rộng: app phóng theo cửa sổ cho đầy**, hai lề bằng nhau, bé không đè viền (anh duyệt mẫu). Nút Quản trị về cạnh nút Hồ sơ. docs/10 mục 63, bài kiểm `man-rong-test.js`.
+- **Màn hình rộng: app phóng theo cửa sổ cho đầy**, hai lề bằng nhau, bé không đè viền kể cả cửa sổ hẹp (anh duyệt mẫu). Trang quản trị, Cổng Mentor phóng cùng. Nút Quản trị về cạnh nút Hồ sơ. docs/10 mục 63, bài kiểm `man-rong-test.js`.
 - **Sửa app chỉ đẩy lên repo này, không tự lên Vercel** (anh: "khi nào anh nói đồng bộ hoặc deploy thì mới cần lên vercel"). CLAUDE.md mục Đẩy code, docs/luong/next-postgres.md mục Repo bản chép.
 - **Sơ đồ database có chú thích từng trường** (anh: "chú thích từng trường trong ảnh, liệt kê khóa chính và khóa ngoại và các trường tại sao sử dụng"): đủ 27 bảng, 191 cột, kèm nhãn chỗ nối ngầm, trùng, không dùng, nên xem lại và 8 điểm nên bàn. Chưa đổi cấu trúc. `docs/so-do-database/vi-sao.mjs`, `chu-thich.html`, lệnh `npm run so-do-anh`.
 - **Bỏ bảng `content_sources`** (anh yêu cầu): lần nhập bài từ OLMS, từ file vẫn không đè bài đã sửa, đã xóa trong admin, giờ nhận bằng `updated_by` và lịch sử sửa. Trang Kho bài tập bỏ khung "OLMS có bản mới". Chưa lên Vercel. docs/luong/next-postgres.md mục Kho bài.
