@@ -5183,6 +5183,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .gl-paces button[role=radio] small{grid-column:2/-1}
 .gl-paces button[role=radio]::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--faint)}
 .gl-paces button[role=radio][aria-checked=true]::before{box-shadow:inset 0 0 0 6px var(--ac)}.gl-paces button[role=radio]:disabled::before{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
+.gl-pmore{border:0;padding:10px 0;min-height:44px;font-family:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .gl-pso{font-size:15.5px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.gl-pso.nang{color:var(--ambI)}
 .gl-prec{font-size:13px;font-weight:600;font-style:normal;color:var(--grnI);white-space:nowrap}
 @media (max-width:480px){.gl-paces button[role=radio],.gl-pcot{grid-template-columns:20px minmax(0,1fr) 70px 76px;column-gap:8px}.gl-paces .mot button[role=radio],.gl-paces .mot .gl-pcot{grid-template-columns:20px minmax(0,1fr) 84px}.gl-paces button[role=radio],.gl-pcot{padding-left:12px;padding-right:12px}.gl-pso{font-size:14.5px}}

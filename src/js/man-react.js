@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 6bbff154f486ff59 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 6a9a23a6bd7cf7fa */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -1983,18 +1983,19 @@
   }
   var coTheTocDo = (R) => A.goalState.paceList(R).length > 0;
   function TheTocDo({ S: tl, R, gan, chon, dat }) {
-    const GS = A.goalState, L3 = GS.paceList(R);
+    const [mo, datMo] = (0, import_react6.useState)(false), GS = A.goalState, L3 = GS.paceList(R);
     if (!L3.length) return null;
     const g = G(), X2 = g.text || {}, HE = A.goalHead(R, g, A.goalSoon(R)), SAY = A.goalSay(R, g), hoi = GS.paceAsk(tl, R), on = hoi ? hoi.id : R.pace;
+    const toi3 = R.speeds.find((s) => s.id === R.dangSp), gon2 = !mo && !hoi && !!toi3 && R.pace === R.dangSp && R.speeds.every((s) => s.cls || s.id === toi3.id || s.gio > toi3.gio * 1.5);
     return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "gl-paces", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { id: "gl-pt", children: X2.paceT }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { id: "gl-pt", children: gon2 ? X2.paceT1 : X2.paceT }),
       /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { role: "radiogroup", "aria-labelledby": "gl-pt", className: HE.cot.can ? "" : "mot", children: [
         /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("p", { className: "gl-pcot", "aria-hidden": "true", children: [
           /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", {}),
           HE.cot.can ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: HE.cot.can }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: HE.cot.lau })
         ] }),
-        (g.paceOptions || []).map((o) => {
+        (g.paceOptions || []).filter((o) => !gon2 || o[0] === on).map((o) => {
           const p = L3.find((x) => x.id === o[0]), n = HE.so(o[0]);
           return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
             "button",
@@ -2027,7 +2028,7 @@
           );
         })
       ] }),
-      R.dangSp ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "gl-hint", children: X2.doiNhip }) : null,
+      gon2 ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { type: "button", className: "b-link gl-pmore", "data-gpmore": "", onClick: () => datMo(true), children: X2.paceMore }) : R.dangSp ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "gl-hint", children: X2.doiNhip }) : null,
       hoi ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "gl-alt gl-pask", role: "group", "aria-label": X2.paceAskT || "", children: [
         /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("p", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("b", { children: X2.paceAskT || "Bạn đã có điểm đủ mức này chưa?" }),
@@ -2266,14 +2267,14 @@
     ] });
   }
   var chang = (R, c) => TV().chang(c.id, c.id === (R.courses[0] || {}).id ? R.nowFrom : "");
-  function SoThang({ M, R, lam }) {
+  function SoThang({ M, R, lam, coLoiKhuyen }) {
     const P = R.plan || {}, co = R.courses.filter((c) => c.owned).map((c) => chang(R, c)), dangCo = co.join(", ");
     const nutToiUu = R.own ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "gl-optrow", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("button", { type: "button", className: "btn btn-sm b-o", "data-gbest": "", onClick: (e) => lam(e.currentTarget, () => M.theoGoiY()), children: [
       /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Icon, { ve: "sparkle", s: 14 }),
       " " + (X().optBtn || "Theo gợi ý tối ưu")
     ] }) }) : null;
     if (R.byMonth && !R.cls) {
-      const MX = R.plans.length, kem = R.kemMarks || null, MS = kem || Array.from({ length: MX }, (_, i) => i + 1), m = P.months || R.needMonths, gia2 = (x) => TV().giaThang(x, R.exam, R.goal), giaT = (x) => (kem ? A.comboPrice(G(), R.exam, x) : 0) || gia2(x), E = P.early && A.early();
+      const MX = R.plans.length, kem = R.kemMarks || null, MS = kem || Array.from({ length: MX }, (_, i) => i + 1), m = P.months || R.needMonths, gia2 = (x) => TV().giaThang(x, R.exam, R.goal), giaT = (x) => (kem ? A.comboPrice(G(), R.exam, x) : 0) || gia2(x), E = P.early && A.early(), uuDai = kem ? "" : A.campLine(m, R.exam, gia2, "months", R.goal, false, R.needMonths), hienUuDai = !!uuDai && (!coLoiKhuyen || A.campLive(R.exam).length > 0 || m === R.sugMonths && !/camp-l trong/.test(uuDai)), N = A.moNeedOf(R);
       return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
           ThanhKeo,
@@ -2290,10 +2291,10 @@
           kem ? "kem" : "app"
         ),
         /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("p", { className: "gl-note", children: [
-          A.moFit(m, A.moNeedOf(R)) || A.moTier(),
+          coLoiKhuyen ? A.endLine(R.exam, m, A.moHet(R, m, A.UI_TEXT.gxMoEnd, A.UI_TEXT.gxMoEndT)) : A.moFit(m, N) || A.moTier(),
           E ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { children: ` ${E.label}: giảm thêm ${E.moPct}% (${A.money(P.pre || 0)} còn ${A.money(P.price || 0)}).` }) : null
         ] }),
-        kem ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "gl-note", children: A.uiTx("mtKemMoc", { ds: kem.join(", ") }) }) : /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Html, { h: A.campLine(m, R.exam, gia2, "months", R.goal, false, R.needMonths) }),
+        kem ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "gl-note", children: A.uiTx("mtKemMoc", { ds: kem.join(", ") }) }) : hienUuDai ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Html, { h: uuDai }) : null,
         nutToiUu
       ] });
     }
@@ -2452,7 +2453,7 @@
       theToc ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(TheTocDo, { S: M.S, R, gan: "data-gq", chon: (v, nut) => lam(nut, () => M.tocDo(v)), dat: (v, nut) => lam(nut, () => M.datTocDo(v)) }) : null,
       R.cls || R.done || R.plans.length ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "gl-sec", children: [
         /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h3", { children: R.cls ? X().classFee || "Học phí lớp" : L3 && L3.st !== "khac" ? X().planTitleH : X().planTitle }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(SoThang, { M, R, lam })
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(SoThang, { M, R, lam, coLoiKhuyen: !!KN })
       ] }) : null,
       coMucThem(R) ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "gl-sec", children: [
         /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("h3", { children: [
@@ -2529,15 +2530,15 @@
       f();
       M.S.nhap = 1;
       veLai(nut);
-    }, xong = !B.cho, L3 = xong ? A.goalLeft(R) : null, choDon = xong && A.ordFor ? A.ordFor(R.exam) : null, conLai = choDon ? A.uiTx("ordWaitTitle").toLowerCase() : !L3 || L3.st === "khac" ? "" : L3.tre ? L3.conNgay ? A.goalLeftTx("miniTre", { con: L3.conNgay }) : "" : L3.st === "du" ? A.goalLeftTx("miniDu") : L3.st === "thieu" ? A.goalLeftTx("mini", { thieu: L3.thieuNgay, thieuT: A.lauNgay(L3.thieuNgay) }) : "";
+    }, xong = !B.cho, L3 = xong ? A.goalLeft(R) : null, choDon = xong && A.ordFor ? A.ordFor(R.exam) : null, conLai = choDon ? A.uiTx("ordWaitTitle").toLowerCase() : !L3 || L3.st === "khac" ? "" : L3.tre ? L3.conNgay ? A.goalLeftTx("miniTre", { con: L3.conNgay }) : "" : L3.st === "du" ? A.goalLeftTx("miniTre", { con: L3.conNgay }) : L3.st === "thieu" ? A.goalLeftTx("mini", { thieu: L3.thieuNgay, thieuT: A.lauNgay(L3.thieuNgay) }) : "";
     return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "gl-wrap", children: [
         /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("section", { className: "card gl-qs", "aria-label": "Câu hỏi", children: [
           /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(CacCau, { M, R, B, lam }),
           xong ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("button", { type: "button", className: "gl-mini", "data-gmini": "", onClick: () => M.toiKetQua(), children: [
             /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { children: (A.goalState.khuyen(M.S) || { t: A.goalHead(R, G()).big }).t }),
-              conLai || (R.totalPrice ? A.money(R.totalPrice) : "tư vấn")
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { children: R.done ? X().doneT : (A.goalState.khuyen(M.S) || { t: A.goalHead(R, G()).big }).t }),
+              conLai || (R.totalPrice ? A.money(R.totalPrice) : R.done ? "" : "tư vấn")
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { children: [
               "Xem gợi ý ",
@@ -3725,7 +3726,7 @@
       /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(DienThoai, { c, luc: loi ? void 0 : doi2 })
     ] });
   }
-  function HocPhiThang({ ex, gm, N, nhan, dam, R: R0 }) {
+  function HocPhiThang({ ex, gm, N, nhan, dam, gon: gon2, R: R0 }) {
     const ve = useDuLieu(), sig = String((N || {}).sig || ""), mx = Math.max(1, Math.round(+(G().mMax || 0) || 12)), [kemTu, datKemTu] = (0, import_react10.useState)(false), coKem = !R0 && !!A.mentorKem(ex, 1) && A.comboMarks(A.GOAL, ex).length > 0, kem = R0 && R0.ok && R0.kemMarks || (coKem && kemTu ? A.comboMarks(A.GOAL, ex) : null), m0 = K().thang.nay(ex, gm, sig), m = kem ? kem.find((x) => x >= m0) || kem[kem.length - 1] : m0, MK = coKem && kemTu ? A.mentorKem(ex, m) : void 0, R = R0 && R0.ok && !R0.cls ? K().tinhCaThem(K().nay(), m) : R0, ST = kem || Array.from({ length: mx }, (_, k) => k + 1), P = A.monthPlan(m, ex), X2 = G().text || {}, them2 = R && R.ok ? R.totalPrice - R.planPrice : 0, hoan = A.hoanTx();
     const dat = (v) => {
       K().thang.dat(ex, Math.min(mx, Math.max(1, v)), gm, sig);
@@ -3763,15 +3764,15 @@
       ),
       /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { id: "gx-mo-info", "aria-live": "polite", children: P ? /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "gx-moi", children: [
         /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { children: A.endLine(ex, m, U("gxMoEnd", "Học tới {ngay}.", { kythi: ex, ngay: A.moEnd(m).toLocaleDateString("vi-VN") })) }),
+          /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { children: A.endLine(ex, m, gon2 && R0 ? A.moHet(R0, m, A.UI_TEXT.gxMoEnd, A.UI_TEXT.gxMoEndT) : U("gxMoEnd", "Học tới {ngay}.", { kythi: ex, ngay: A.moEnd(m).toLocaleDateString("vi-VN") })) }),
           /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("p", { className: "gx-fit", children: [
-            gm ? A.moFit(m, N || { gm }) : null,
+            gm && !gon2 ? A.moFit(m, N || { gm }) : null,
             gm && m !== gm && !(kem && !kem.includes(gm)) ? /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(import_jsx_runtime17.Fragment, { children: [
               " ",
               /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("button", { type: "button", className: "b-link gx-mo-back", "data-gxmo-to": gm, onClick: () => dat(gm), children: U("gxMoBack", "Về {thang} tháng", { thang: gm }) })
             ] }) : null
           ] }),
-          kem ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { className: "gx-fit", children: MK ? MK.sub : A.uiTx("mtKemMoc", { ds: kem.join(", ") }) }) : /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Html, { h: A.campLine(m, ex, (x) => A.monthPlan(x, ex).price, "gxmo", "", true, (N || { gm: void 0 }).gm) })
+          kem ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { className: "gx-fit", children: MK ? MK.sub : A.uiTx("mtKemMoc", { ds: kem.join(", ") }) }) : ((h) => !gon2 || A.campLive(ex).length || m === gm && !/camp-l trong/.test(h) ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Html, { h }) : null)(A.campLine(m, ex, (x) => A.monthPlan(x, ex).price, "gxmo", "", true, (N || { gm: void 0 }).gm))
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "gx-mop", children: [
           gm ? null : /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("small", { children: U("gxMoSum", "Tổng {thang} tháng", { thang: m }) }),
@@ -3933,7 +3934,7 @@
             /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("b", { children: [U("gfClsT", "Lớp cấp tốc"), X2.ex, R.goal].join(" ") }),
             /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("p", { className: "muted", children: R.cls.fee ? U("gfFeeCls1", "Học phí lớp {gia}. Tư vấn viên sẽ báo lịch học.", { gia: A.money(R.cls.fee) }) : U("gfFeeCls", "Tư vấn viên sẽ báo riêng học phí và lịch lớp.") })
           ] }) : /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(HocPhiThang, { ex: R.exam, gm, N: gm ? A.moNeedOf(R) : null, nhan: U("gxFeeT", "Học phí"), dam: true, R: K().tinhCaThem(X2) }),
+            /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(HocPhiThang, { ex: R.exam, gm, N: gm ? A.moNeedOf(R) : null, nhan: U("gxFeeT", "Học phí"), dam: true, gon: !!gm, R: K().tinhCaThem(X2) }),
             /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("p", { className: "gx-sm", children: U("gxFeeNote", "Chưa gồm lệ phí thi.") }),
             zalo ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
               NutZalo,

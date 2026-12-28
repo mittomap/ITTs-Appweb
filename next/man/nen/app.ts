@@ -1013,7 +1013,8 @@ export interface AppCu {
   moTier(): string;
   moSug(N: NhuCauThang | null): number;
   moMarks(moc: number[], dv?: string, het?: boolean): [number, string][];
-  moEnd(thang: number): Date;
+  moEnd(thang: number, tu?: number): Date;
+  moHet(R: unknown, thang: number, mau: string, mauTruoc: string): string;
   endLine(ky: string, thang: number, macDinh: string): string;
   /* Giỏ hàng, thanh toán: src/js/views/checkout.js */
   mua: {
@@ -1067,6 +1068,7 @@ export interface AppCu {
   campTo(c: ChienDich): string;
   fmt(giay: number): string;
   monthPlan(thang: number, ky: string): { price: number } | undefined;
+  campLive(kythi: string): unknown[];
   campLine(thang: number, ky: string, gia: (m: number) => number, thanh: string, dau?: string, khongGach?: boolean, can?: number): string;
   campWas(thang: number, ky: string, gia: number): string;
   packNote(ky: string): string;

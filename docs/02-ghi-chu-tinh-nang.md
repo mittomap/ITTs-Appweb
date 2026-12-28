@@ -1635,11 +1635,16 @@ Anh dặn: khung tư vấn giúp khách chọn số tháng và phần mua thêm 
 - **Thứ tự trong kết quả:** lời khuyên (tốc độ và số tháng), các cách nếu thiếu giờ, bảng so ba tốc độ, thanh số tháng, phần mua thêm, tổng tiền ngay trên nút mua. Số liệu chi tiết và lộ trình từng chặng nằm trong Xem chi tiết.
 - **Không có Học thử** ở tư vấn, giỏ hàng, thanh toán của khách. Nút chính luôn là "Mua N tháng", Zalo là nút nhẹ. Người đang có gói đủ dùng thì nút chính là "Học theo lộ trình này".
 - **Coi như mọi chặng đã đủ ba tốc độ.** Tốc độ chưa có chương trình thật tính bằng số tạm: `GOAL.paceTam` (Nhanh 67%, Cấp tốc 44% số bài bản Bình thường), hàm `A.goalTam`. Khi chưa bán, tư vấn không hiện chữ báo chưa đủ bài. Danh sách phải đắp vào: docs/04 mục "Khung chương trình còn thiếu".
-- **Bảng ba tốc độ** (`A.paceTable`): mỗi tốc độ cần học mấy giờ mỗi ngày và học bao lâu thì xong, theo số giờ tối thiểu của tốc độ đó. Khách chọn tốc độ nào cũng được.
+- **Bảng ba tốc độ** (`A.goalHead`, `so`): mỗi tốc độ cần học mấy giờ mỗi ngày (cột Cần mỗi ngày) và học đúng số giờ đang chọn thì bao lâu xong (cột Xong sau), theo số giờ tối thiểu của tốc độ đó. Khách chọn tốc độ nào cũng được.
 - **App khuyên tốc độ kỹ nhất mà vừa giờ học.** Chỉ Cấp tốc mới vừa nhưng còn trên 8 tuần (`advRushWeeks`) và thêm tới 30 phút mỗi ngày là theo được bản kỹ hơn thì khuyên bản kỹ hơn (`kyHon`).
 - **Đang học dở:** trừ bài, đề đã làm. Học từ 33% trở lên (`GOAL.dkNhieu`) thì giữ tốc độ đang học, dưới mức đó thì được khuyên bản kỹ hơn nếu còn đủ thời gian.
 - **Giờ học không đủ tới ngày thi:** học đủ số giờ cần mỗi ngày (tới 4 giờ 30, `GOAL.mHpdMax`), hoặc giữ giờ học và đăng ký học 1-1 để giáo viên chọn lọc lại chương trình, hoặc dời ngày thi.
 - **Thời gian dư để ôn** tính theo ngày (`A.goalDu`), không theo tuần làm tròn.
+- **Không nhắc lại số tháng:** khối lời khuyên đã nói số tháng vừa, thiếu hay dư. Dưới thanh số tháng chỉ ghi "Học tới ngày nào" (`A.moHet`, chữ `gxMoEnd`, `gxMoEndT` khi hết hạn trước ngày thi). Câu `A.moFit` chỉ còn ở Thanh toán, Mua thêm, Học phí, nơi không có khối lời khuyên.
+- **Học xong sớm hơn ngày thi từ 2 tuần** thì gói được hết hạn trước ngày thi nhiều nhất 3 ngày (`GOAL.moRestCut`), không bắt mua thêm một tháng vì vài ngày. Màn ghi rõ hết trước mấy ngày.
+- **Sắp học xong** (tốc độ khác đều phải học lại nhiều hơn 1,5 lần phần còn lại): bảng chỉ hiện tốc độ đang học, bấm "Xem tốc độ khác" mới mở hết.
+- **Từng có gói, kể cả hết hạn,** thì lời khuyên nói "gia hạn" (`R.tungCo`), khớp nút.
+- **Mentor theo buổi:** app và web cùng một thanh trượt có mốc ★ (`ThanhKeo`, `mentorSl` ở web), kéo là chọn.
 - **Lớp trực tuyến Cấp tốc** là một dòng trong phần mua thêm. Ẩn khi lớp xong sau ngày thi hoặc học viên đã học phần lớn.
 - **Kiểm:** `node scripts/ca-mau-test.js` (20 ca, `test/ca-mau/tu-van.json`) so ba nơi: web, khách trên app, đã đăng nhập.
 

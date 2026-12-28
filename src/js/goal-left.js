@@ -17,7 +17,7 @@
     const gio = thieu && tuan > 0 ? stops.find((h) => Math.ceil(tong / (h * du) - 1e-9) <= tuan) || 0 : 0;
     const tre = +R.W > 0 && (R.ownW || R.weeks) > +R.W; /* xong sau ngày thi: chọn đủ giờ hoặc dời ngày thi trước, chưa vội nói đủ hạn hay mời gia hạn */
     const sat = A.moTight(con, { nw: R.ownW || R.weeks, nm: min, nc: R.needDay, wd: R.wd });
-    const st = !con ? 'het' : thieu ? 'thieu' : 'du', V = { con, can, thieu, thieuT: A.lauNgay(thieu), thang, kythi: R.exam, gio: gio ? A.goalHm(gio) : '', tuan: A.lauR(R), bot: sat.bot };
+    const st = !con ? 'het' : thieu ? 'thieu' : 'du', V = { con, can, thieu, thieuT: A.lauNgay(thieu), thang, kythi: R.exam, gio: gio ? A.goalHm(gio) : '', tuan: A.lauR(R), bot: sat.bot, toi: con < (+R.exD || 0) ? 'sát ngày thi' : 'ngày thi' };
     return { st, du: st === 'du', conNgay: con, canNgay: can, thieuNgay: thieu, thang, gio, tre, cau: A.goalLeftTx(st === 'thieu' && !tre && R.W && con >= (R.lesD || 0) && A.goalLeftTx('thieuThi') ? 'thieuThi' : tre ? (st === 'het' ? 'hetTre' : thieu ? 'treHan' : 'tre') : st === 'du' && con < can ? (sat.bot ? 'duBot' : 'duSat') : st === 'du' && R.W && A.goalLeftTx('duThi') ? 'duThi' : st, V), nhanh: gio && !tre ? A.goalLeftTx('nhanh', V) : '' };
   };
 })(window.App);

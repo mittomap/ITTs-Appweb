@@ -21,7 +21,7 @@ export type MucThem = {
   consult: boolean;
 };
 export type GoiThang = { id: string; n: number; bundle?: boolean; months: number; price: number; pre?: number; early?: boolean };
-export type TocDo = { id: string; tam?: boolean; cid: string; sessions: number; weeks: number; total: number };
+export type TocDo = { id: string; tam?: boolean; cls?: boolean; gio: number; cid: string; sessions: number; weeks: number; total: number };
 /* Kết quả A.goalRun */
 export type KetQua = {
   ok: boolean;
@@ -58,6 +58,7 @@ export type KetQua = {
   adv?: { pace: string; kind: string };
   needMonths: number;
   sugMonths: number;
+  haveD?: number;
   kemMarks?: number[] | null;
   mentorMax?: number;
   planShort?: number;

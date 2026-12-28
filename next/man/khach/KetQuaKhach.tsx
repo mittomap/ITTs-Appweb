@@ -194,7 +194,7 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
             </div>
           ) : (
             <>
-              <HocPhiThang ex={R.exam} gm={gm} N={gm ? A.moNeedOf(R) : null} nhan={U('gxFeeT', 'Học phí')} dam R={K().tinhCaThem(X)} />
+              <HocPhiThang ex={R.exam} gm={gm} N={gm ? A.moNeedOf(R) : null} nhan={U('gxFeeT', 'Học phí')} dam gon={!!gm} R={K().tinhCaThem(X)} />
               <p className="gx-sm">{U('gxFeeNote', 'Chưa gồm lệ phí thi.')}</p>
               {zalo ? (
                 <NutZalo

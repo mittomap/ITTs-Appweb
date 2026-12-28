@@ -240,7 +240,7 @@ function NgayThi({ M, lam }: { M: MayTuVan; lam: Lam }) {
 }
 /* Số tháng (bán theo tháng), học phí lớp, hoặc các gói khóa lẻ */
 const chang = (R: KetQua, c: { id: string }) => TV().chang(c.id, c.id === (R.courses[0] || {}).id ? R.nowFrom : '');
-function SoThang({ M, R, lam }: { M: MayTuVan; R: KetQua; lam: Lam }) {
+function SoThang({ M, R, lam, coLoiKhuyen }: { M: MayTuVan; R: KetQua; lam: Lam; coLoiKhuyen: boolean }) {
   const P = R.plan || {},
     co = R.courses.filter((c) => c.owned).map((c) => chang(R, c)),
     dangCo = co.join(', ');
@@ -259,7 +259,10 @@ function SoThang({ M, R, lam }: { M: MayTuVan; R: KetQua; lam: Lam }) {
       m = P.months || R.needMonths,
       gia = (x: number) => TV().giaThang(x, R.exam, R.goal),
       giaT = (x: number) => (kem ? A.comboPrice(G(), R.exam, x) : 0) || gia(x) /* số trên thanh: đang kèm Mentor thì là giá trọn gói App kèm Mentor */,
-      E = P.early && A.early();
+      E = P.early && A.early(),
+      uuDai = kem ? '' : A.campLine(m, R.exam, gia, 'months', R.goal, false, R.needMonths),
+      hienUuDai = !!uuDai && (!coLoiKhuyen || A.campLive(R.exam).length > 0 || (m === R.sugMonths && !/camp-l trong/.test(uuDai))) /* mời đổi sang mốc rẻ hơn: khối lời khuyên đã nói, kèm nút */,
+      N = A.moNeedOf(R);
     return (
       <>
         <ThanhKeo
@@ -274,10 +277,11 @@ function SoThang({ M, R, lam }: { M: MayTuVan; R: KetQua; lam: Lam }) {
           tha={(x) => lam(null, () => M.goi('mo:' + x))}
         />
         <p className="gl-note">
-          {A.moFit(m, A.moNeedOf(R)) || A.moTier()}
+          {/* khối lời khuyên phía trên đã nói số tháng này vừa, thiếu hay dư: ở đây chỉ ghi học được tới ngày nào, không nhắc lại */}
+          {coLoiKhuyen ? A.endLine(R.exam, m, A.moHet(R, m, A.UI_TEXT!.gxMoEnd, A.UI_TEXT!.gxMoEndT)) : A.moFit(m, N) || A.moTier()}
           {E ? <b>{` ${E.label}: giảm thêm ${E.moPct}% (${A.money(P.pre || 0)} còn ${A.money(P.price || 0)}).`}</b> : null}
         </p>
-        {kem ? <p className="gl-note">{A.uiTx('mtKemMoc', { ds: kem.join(', ') })}</p> : <Html h={A.campLine(m, R.exam, gia, 'months', R.goal, false, R.needMonths)} />}
+        {kem ? <p className="gl-note">{A.uiTx('mtKemMoc', { ds: kem.join(', ') })}</p> : hienUuDai ? <Html h={uuDai} /> : null}
         {nutToiUu}
       </>
     );
@@ -550,7 +554,7 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
       {R.cls || R.done || R.plans.length ? (
         <div className="gl-sec">
           <h3>{R.cls ? X().classFee || 'Học phí lớp' : L && L.st !== 'khac' ? X().planTitleH : X().planTitle}</h3>
-          <SoThang M={M} R={R} lam={lam} />
+          <SoThang M={M} R={R} lam={lam} coLoiKhuyen={!!KN} />
         </div>
       ) : null}
       {coMucThem(R) ? (
@@ -666,7 +670,7 @@ export function BoTuVan({ M, nhan }: { M: MayTuVan; nhan?: () => void }) {
     L = xong ? A.goalLeft(R) : null,
     /* người đã mua: dải nổi trên điện thoại nói đủ hay thiếu ngày, không chỉ ghi giá */
     choDon = xong && A.ordFor ? A.ordFor(R.exam) : null,
-    conLai = choDon ? A.uiTx('ordWaitTitle').toLowerCase() : !L || L.st === 'khac' ? '' : L.tre ? (L.conNgay ? A.goalLeftTx('miniTre', { con: L.conNgay }) : '') : L.st === 'du' ? A.goalLeftTx('miniDu') : L.st === 'thieu' ? A.goalLeftTx('mini', { thieu: L.thieuNgay, thieuT: A.lauNgay(L.thieuNgay) }) : '';
+    conLai = choDon ? A.uiTx('ordWaitTitle').toLowerCase() : !L || L.st === 'khac' ? '' : L.tre ? (L.conNgay ? A.goalLeftTx('miniTre', { con: L.conNgay }) : '') : L.st === 'du' ? A.goalLeftTx('miniTre', { con: L.conNgay }) : L.st === 'thieu' ? A.goalLeftTx('mini', { thieu: L.thieuNgay, thieuT: A.lauNgay(L.thieuNgay) }) : '';
   return (
     <>
       <div className="gl-wrap">
@@ -675,8 +679,8 @@ export function BoTuVan({ M, nhan }: { M: MayTuVan; nhan?: () => void }) {
           {xong ? (
             <button type="button" className="gl-mini" data-gmini="" onClick={() => M.toiKetQua()}>
               <span>
-                <b>{(A.goalState!.khuyen(M.S) || { t: A.goalHead(R, G()).big }).t}</b>
-                {(conLai || (R.totalPrice ? A.money(R.totalPrice) : 'tư vấn'))}
+                <b>{R.done ? X().doneT : (A.goalState!.khuyen(M.S) || { t: A.goalHead(R, G()).big }).t}</b>
+                {conLai || (R.totalPrice ? A.money(R.totalPrice) : R.done ? '' : 'tư vấn')}
               </span>
               <span>
                 {'Xem gợi ý '}

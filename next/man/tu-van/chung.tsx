@@ -308,7 +308,8 @@ export function KhuyenChonGoi({ K, doi, hoanTac }: { K: LoiKhuyen; doi: (d: DoiC
    gan: thuộc tính của nút, data-gq ở form tư vấn, data-gf ở màn khách (toc-do.js, assist.js đọc) */
 export const coTheTocDo = (R: KetQua) => A.goalState!.paceList(R).length > 0;
 export function TheTocDo({ S: tl, R, gan, chon, dat }: { S: S; R: KetQua; gan: 'data-gq' | 'data-gf'; chon: Bam; dat: Bam }) {
-  const GS = A.goalState!,
+  const [mo, datMo] = useState(false),
+    GS = A.goalState!,
     L = GS.paceList(R);
   if (!L.length) return null;
   const g = G(),
@@ -317,16 +318,19 @@ export function TheTocDo({ S: tl, R, gan, chon, dat }: { S: S; R: KetQua; gan: '
     SAY = A.goalSay(R, g),
     hoi = GS.paceAsk(tl, R),
     on = hoi ? hoi.id : R.pace;
+  /* Sắp học xong: tốc độ nào khác cũng phải học lại nhiều giờ hơn phần còn lại thì chỉ hiện tốc độ đang học, bấm mới xem hết */
+  const toi = R.speeds.find((s) => s.id === R.dangSp),
+    gon = !mo && !hoi && !!toi && R.pace === R.dangSp && R.speeds.every((s) => s.cls || s.id === toi.id || s.gio > toi.gio * 1.5);
   return (
     <div className="gl-paces">
-      <h3 id="gl-pt">{X.paceT}</h3>
+      <h3 id="gl-pt">{gon ? X.paceT1 : X.paceT}</h3>
       <div role="radiogroup" aria-labelledby="gl-pt" className={HE.cot.can ? '' : 'mot'}>
         <p className="gl-pcot" aria-hidden="true">
           <span />
           {HE.cot.can ? <span>{HE.cot.can}</span> : null}
           <span>{HE.cot.lau}</span>
         </p>
-        {(g.paceOptions || []).map((o) => {
+        {(g.paceOptions || []).filter((o) => !gon || o[0] === on).map((o) => {
           const p = L.find((x) => x.id === o[0]),
             n = HE.so(o[0]);
           return (
@@ -362,7 +366,13 @@ export function TheTocDo({ S: tl, R, gan, chon, dat }: { S: S; R: KetQua; gan: '
           );
         })}
       </div>
-      {R.dangSp ? <p className="gl-hint">{X.doiNhip}</p> : null}
+      {gon ? (
+        <button type="button" className="b-link gl-pmore" data-gpmore="" onClick={() => datMo(true)}>
+          {X.paceMore}
+        </button>
+      ) : R.dangSp ? (
+        <p className="gl-hint">{X.doiNhip}</p>
+      ) : null}
       {hoi ? (
         <div className="gl-alt gl-pask" role="group" aria-label={X.paceAskT || ''}>
           <p>
