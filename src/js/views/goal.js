@@ -45,7 +45,7 @@
     return x; };
   /* q = câu học viên vừa trả lời: chỉ ghi câu đó (giá trị app điền sẵn không tính là học viên chọn); 'buy' = bấm mua theo gợi ý thì ghi cả đầu ra và giờ học đang hiện.
      Đầu ra lưu riêng từng kỳ thi (A.targetField, pages.js), giờ học mỗi ngày sang Lộ trình (views/plan.js) */
-  /* Đã có khóa: bấm thử các câu chỉ là xem, mục tiêu thật chỉ đổi khi bấm Nhận lộ trình này hoặc mua, gia hạn (anh 23/12/2026) */
+  /* Đã có khóa: bấm thử các câu chỉ là xem, mục tiêu thật chỉ đổi khi bấm Học theo lộ trình này hoặc mua, gia hạn (anh 23/12/2026) */
   const toProfile = (S, q) => { const st = A.store.get(), pf = st.profile || (st.profile = {}), all = q === 'buy'; if (!all && A.COURSES.some((c) => c && c.owned)) return;
     const had = (pf.goals || {})[S.exam], keep = all && had && had.by === 'self' && fit(S.exam, had.v) !== String(had.v); /* đích tự đặt cao hơn mức đang bán: mua chặng đầu không hạ đích */
     if ((q === 'goal' || all) && S.exam && S.goal && !keep) (pf.goals = pf.goals || {})[S.exam] = { v: String(S.goal), by: 'ask' };

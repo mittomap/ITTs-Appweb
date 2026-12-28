@@ -5191,7 +5191,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .gl-pso{font-size:15.5px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.gl-pso.nang{color:var(--ambI)}
 .gl-prec{font-size:13px;font-weight:600;font-style:normal;color:var(--grnI);white-space:nowrap}
 @media (max-width:480px){.gl-paces button[role=radio],.gl-pcot{grid-template-columns:20px minmax(0,1fr) 70px 76px;column-gap:8px}.gl-paces .mot button[role=radio],.gl-paces .mot .gl-pcot{grid-template-columns:20px minmax(0,1fr) 84px}.gl-paces button[role=radio],.gl-pcot{padding-left:12px;padding-right:12px}.gl-pso{font-size:14.5px}}
-@media (max-width:389px){.gl-paces button[role=radio],.gl-pcot{grid-template-columns:18px minmax(0,1fr) 66px 58px;column-gap:6px}.gl-paces button[role=radio]{padding-left:10px;padding-right:10px}.gl-pso{font-size:13.5px;letter-spacing:-.01em}.gl-paces button[role=radio] b{font-size:15px}}
+@media (max-width:389px){.gl-paces button[role=radio],.gl-pcot{grid-template-columns:18px minmax(0,1fr) 64px 70px;column-gap:6px}.gl-paces button[role=radio]{padding-left:10px;padding-right:10px}.gl-pso{font-size:13.5px;letter-spacing:-.01em}.gl-pso+.gl-pso{white-space:nowrap}.gl-paces button[role=radio] b{font-size:15px}}
 @media (min-width:1024px) and (min-height:840px){.gl-qs{position:sticky;top:76px}}
 .gl-more{margin-top:20px;border-top:1px solid var(--line)}.gl-more summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;font-size:15px;font-weight:600;cursor:pointer;list-style:none}.gl-more summary::-webkit-details-marker{display:none}.gl-more[open] summary svg{transform:rotate(180deg)}
 .gl-sec>h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:16px;font-weight:600}

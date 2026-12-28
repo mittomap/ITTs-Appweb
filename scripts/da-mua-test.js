@@ -22,7 +22,7 @@ let bad = 0; const check = (ok, m) => { if (!ok) { bad++; console.log('  ✗ ' +
   console.log('Mua VSTEP B1, đổi qua APTIS B1');
   p = await open(PC, ['VSTEP'], 300); g0 = await goals(p); await form(p, { exam: 'APTIS', goal: 'B1', now: 'A2' }); x = await st(p); await snap(p, 'du');
   check(x.G && x.G.st === 'du' && x.G.conNgay === 300 && !x.items.length, 'còn 300 ngày: đủ, không bắt mua ' + JSON.stringify(x.G));
-  check(!x.money && x.acts[0] === 'Nhận lộ trình này', 'đủ hạn: không hiện giá, nút chính là nhận lộ trình ' + x.acts);
+  check(!x.money && x.acts[0] === 'Học theo lộ trình này', 'đủ hạn: không hiện giá, nút chính là nhận lộ trình ' + x.acts);
   await p.click('[data-gq="goal"][data-gv="B2"]'); await p.waitForTimeout(300); check(JSON.stringify(await goals(p)) === JSON.stringify(g0), 'bấm thử đầu ra khác: mục tiêu thật chưa đổi');
   await p.click('[data-gq="goal"][data-gv="B1"]'); await p.waitForTimeout(300); await p.click('[data-gaccept]'); await p.waitForTimeout(700); x = await goals(p);
   check(x.APTIS && x.APTIS.v === 'B1' && /khoa-hoc/.test(await p.evaluate(() => App.loc.hash)), 'bấm nhận: mục tiêu APTIS B1, về trang Khóa học'); check(JSON.stringify(x.VSTEP) === JSON.stringify(g0.VSTEP), 'mục tiêu VSTEP cũ giữ nguyên'); await p.context().close();
