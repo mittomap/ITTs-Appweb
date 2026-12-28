@@ -170,7 +170,14 @@ export const BaiMau = ({ ten = 'Bài mẫu / dàn ý', chu, children }: { ten?: 
   </div>
 );
 /* Câu hỏi phần Nói: câu hỏi, các lựa chọn của tình huống, gợi ý triển khai */
-export type CauNoi = { q: string; part?: string; prep?: number; lim: number; mind?: string[]; options?: string[]; follow?: string[]; sample?: string };
+export type CauNoi = { q: string; part?: string; prep?: number; lim: number; mind?: string[]; options?: string[]; follow?: string[]; sample?: string; img?: string };
+/* Ảnh của câu hỏi ("~/tên file": kho của đề, A.tep) */
+export const AnhDe = ({ src }: { src?: string }) =>
+  src ? (
+    <div className="pic pic-img">
+      <img src={A.anhNho(A.tep(src), 1080)} alt="" loading="lazy" />
+    </div>
+  ) : null;
 export function DeNoi({ s, moRong }: { s: CauNoi; moRong?: boolean }) {
   return (
     <div className="q-stage">
@@ -179,7 +186,8 @@ export function DeNoi({ s, moRong }: { s: CauNoi; moRong?: boolean }) {
           <Icon ve="chat" />
         </span>
         <span className="who">{s.mind ? 'Chủ đề' : s.options ? 'Tình huống' : 'Giám khảo hỏi'}</span>
-        <div className="say">{`“${s.q}”`}</div>
+        <div className="say" style={{ whiteSpace: 'pre-line' }}>{`“${s.q}”`}</div>
+        <AnhDe src={s.img} />
         {s.options ? (
           <>
             <div className="options3">

@@ -23,7 +23,7 @@
     const words = (t) => (String(t || '').trim().match(/\S+/g) || []).length;
     const T = (k, d, o) => { let s = ((root.App && root.App.UI_TEXT) || {})[k] || d; Object.keys(o || {}).forEach((x) => { s = s.split('{' + x + '}').join(o[x]); }); return s; };
     const at = (qi, a, v) => `data-qa="${a}" data-qi="${qi}"${v != null ? ` data-qv="${v}"` : ''}`;
-    const picHTML = (p) => { const A = root.App; return !p ? '' : A.art && A.art[p] ? A.art[p]() : `<img src="${A.esc(p)}" alt="" loading="lazy">`; };
+    const picHTML = (p) => { const A = root.App; return !p ? '' : A.art && A.art[p] ? A.art[p]() : `<img src="${A.esc(A.anhNho(A.tep(p), 1080))}" alt="" loading="lazy">`; };
     const checksHTML = (q, s, qi) => { const A = root.App, L = strs(q.checks); return L.length ? `<div class="checks"><span>Tự chấm:</span>${L.map((l, i) => `<button class="ck" ${at(qi, 'ck', i)} aria-pressed="${!!s.ck[i]}">${s.ck[i] ? A.icon.check(16) : A.icon.circle(16)} ${A.esc(l)}</button>`).join('')}</div>` : ''; };
 
     /* ---------- Đúng / Sai / Không có thông tin ---------- */

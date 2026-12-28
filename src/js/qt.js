@@ -417,7 +417,7 @@
   }
   /* Thời gian dự kiến (giây), dùng cho Nhịp học */
   /* Đoạn nghe là file ghi âm (đường dẫn) hay lời đọc cho máy; lời thoại để hiện: script, không có thì chính lời đọc */
-  const isUrl = (v) => /^(https?:)?\/\/|^assets\/|^data:audio/i.test(String(v || '').trim());
+  const isUrl = (v) => /^(https?:)?\/\/|^assets\/|^~\/|^data:audio/i.test(String(v || '').trim());
   const scriptOf = (q) => (q && q.script) || (q && !isUrl(q.audio) ? q.audio : '') || '';
   function est(q) {
     const W = (t) => (t ? String(Array.isArray(t) ? t.join(' ') : t).trim().split(/\s+/).filter(Boolean).length : 0);

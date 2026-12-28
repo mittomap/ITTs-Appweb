@@ -127,6 +127,7 @@ export function NgheLai({
   mo,
   cls,
   phat,
+  chuMo,
   children,
 }: {
   g: string;
@@ -135,6 +136,7 @@ export function NgheLai({
   mo?: boolean;
   cls?: string;
   phat: (g: string) => void;
+  chuMo?: string; /* thay chữ Xem lời thoại */
   children: ReactNode;
 }) {
   return (
@@ -143,7 +145,7 @@ export function NgheLai({
         {dang ? 'Đang phát…' : 'Nghe lại không giới hạn'}
       </ONghe>
       <details className="mk-tr" open={mo}>
-        <summary>{`Xem lời thoại · ${ten}`}</summary>
+        <summary>{`${chuMo || 'Xem lời thoại'} · ${ten}`}</summary>
         <div className={'transcript' + (cls ? ' ' + cls : '')}>{children}</div>
       </details>
     </div>
