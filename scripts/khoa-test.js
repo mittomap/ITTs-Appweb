@@ -70,5 +70,15 @@ let fail = 0; const say = (ok, t) => { if (!ok) fail++; console.log((ok ? 'OK  '
   };
   const DS = Object.keys(WHO).flatMap((k) => [[k, 390], [k, 1366]]);
   await Promise.all([0, 1, 2, 3].map(async () => { for (let k; (k = DS.shift());) try { await chay(...k); } catch (e) { say(false, k.join(' ') + ': ' + e.message.split('\n')[0]); } }));
+  /* 28/12/2026: chặng A1→A2 APTIS đổi chương trình tốc độ Bình thường, 24 bài cũ thành tốc độ Nhanh: ai học dở bài cũ thì theo tiếp tốc độ Nhanh (doiA2, start-stage.js) */
+  const doi = async (ten, muon, bai, at, chon) => {
+    const c = await b.newContext(), p = await c.newPage(), L = goi(VA, 0).map((i) => Object.assign(i, { at }));
+    await p.goto(B); await p.evaluate(([L, bai]) => { localStorage.clear(); localStorage.setItem('itts-tour-off', '1'); sessionStorage.setItem('itts-login', 'u1'); localStorage.setItem('itts-accounts', JSON.stringify([{ id: 'u1', name: 'Lan', phone: '0900000001', pw: 'x' }]));
+      localStorage.setItem('itts-app-v1~uu1', JSON.stringify({ contentRev: 999, ownedCourses: L.map((i) => i.cid), profile: { name: 'Lan', starts: { APTIS: 'aptis-a2' } }, lessons: Object.fromEntries(bai.map((x) => [x, { picks: {}, typed: {}, spoken: {}, checks: {}, writing: {}, idx: 0, done: true, did: 1 }])), account: { v2: 1, v3: 1, items: L } })); }, [L, bai]);
+    await p.goto('about:blank'); await p.goto(B); await p.waitForFunction(() => window.App && App.curView);
+    const v = await p.evaluate((chon) => { if (chon) App.setStart('APTIS', chon); return App.goalLegs('APTIS').L[0].id; }, chon); say(v === muon, `đổi chương trình A1→A2, ${ten}: ${v}`); await c.close();
+  };
+  const CU = Date.UTC(2026, 10, 1), MOI = Date.UTC(2026, 11, 30);
+  try { await doi('học dở bài cũ', 'aptis-a2ft', ['aa2-1'], CU); await doi('chưa học bài nào', 'aptis-a2', [], CU); await doi('tự chọn Bình thường', 'aptis-a2', ['aa2-1'], CU, 'aptis-a2'); await doi('học thử bài cũ, mua sau ngày đổi', 'aptis-a2', ['aa2-1'], MOI); } catch (e) { say(false, 'đổi chương trình A1→A2: ' + e.message.split('\n')[0]); }
   await b.close(); console.log(fail ? `\n${fail} lỗi` : '\nTrang khóa: đạt'); process.exit(fail ? 1 : 0);
 })();

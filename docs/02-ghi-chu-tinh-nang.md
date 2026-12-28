@@ -1489,9 +1489,10 @@ Tên theo biên bản họp 21/12/2026, anh duyệt áp dụng 23/12. Thay bộ 
 | Tốc độ | Mã `pace` | Lấy từ đâu | Đang có |
 |---|---|---|---|
 | Bình thường | `mid` | các chặng trong `A.PATHS` | mọi chặng |
-| Nhanh | `fast` | khóa có `altOf` (`speed: 'fast'`, hoặc để trống và không nằm trong `GOAL.classes`) | APTIS A2 → B1, 16 bài |
+| Nhanh | `fast` | khóa có `altOf` (`speed: 'fast'`, hoặc để trống và không nằm trong `GOAL.classes`) | APTIS A1 → A2, 24 bài; A2 → B1, 16 bài |
 | Cấp tốc | `rush` | khóa có `altOf` (`speed: 'rush'`, hoặc nằm trong `GOAL.classes`). Đang có đều là lớp trực tuyến có giáo viên, học phí riêng | VSTEP A2 → B1 12 bài, B1 → B2 15 bài |
 
+- (28/12/2026) **APTIS A1 → A2 Bình thường là chương trình 36 bài tự soạn**, mở dần; 24 bài cũ thành tốc độ Nhanh (docs/06). Mở bài chưa có thì màn Bài sắp mở mời sang tốc độ khác đã đủ bài (chữ `sesSoonAlt`, `sesSoonAltGo` ở admin). Trang khóa hiện luôn mọi bài sắp mở, riêng TOEIC giấu sau nút Xem đủ. Thẻ khóa: chặng trước mức bắt đầu không ghi tốc độ.
 - **Chỉ hiện tốc độ đã có chương trình:** `goalCalc` trả `R.speeds`. Chỉ một tốc độ thì không hỏi. Thêm khóa mới có `altOf`, đủ chương trình là tốc độ đó tự hiện, không sửa mã. Lộ trình đi từ 2 chặng trở lên chỉ có Bình thường.
 - **Chọn ở đâu:** 3 thẻ ở kết quả của Tư vấn lộ trình (khách), Tư vấn đạt mục tiêu (học viên), form trên web. Xem mục Form nút mốc bên dưới.
 - **Đầu vào riêng** (`GOAL.paceNeed`, theo mã khóa): bấm Nhanh hoặc Cấp tốc thì app hỏi "Bạn đã có điểm thi thật hoặc thi thử đủ mức này chưa?". Chưa có thì học Bình thường. Bài kiểm tra ngắn không đo được Nghe, Nói, Viết nên app không tự kết luận.

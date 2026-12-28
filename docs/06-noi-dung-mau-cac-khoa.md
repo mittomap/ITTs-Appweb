@@ -12,7 +12,8 @@ Anh chốt: nội dung khóa học trên app lấy từ OLMS, nơi học thuật
 |---|---|---|
 | Pre-VSTEP (`vstep-a2`) | 24/24 buổi | |
 | VSTEP B1 | 27/27 buổi (buổi 26 Full Mock 2, buổi 27 Full Mock 3) | |
-| APTIS A2 | 24/24 buổi | |
+| APTIS A2, tốc độ Nhanh (`aptis-a2ft`, Pre Aptis trên OLMS) | 24/24 buổi | Từ 28/12/2026 đổi mã từ `aptis-a2` |
+| APTIS A2, tốc độ Bình thường (`aptis-a2`) | không lấy từ OLMS | Tự soạn 36 bài, xem mục APTIS A2 tốc độ Bình thường |
 | VSTEP B2 | buổi 1–30 (buổi 18 là Mock 1, buổi 30 là Mock 2) | buổi 31–36 (OLMS chưa nhập tới; nhập tới đâu công cụ tự đưa lên tới đó) |
 | APTIS B1 | 24/24 buổi | |
 | APTIS B2 | 24/24 buổi (đủ file nghe từ sáng 24/12) | |
@@ -85,7 +86,7 @@ File nghe, hình phát thẳng từ địa chỉ OLMS: OLMS đổi địa chỉ 
 ## Nguồn và khuôn
 
 - **Khuôn mỗi buổi:** theo bài mẫu *Handout B1 Booster Buổi 1* anh gửi: 1 Vocabulary (đoán nghĩa từ câu ví dụ) → 2 Noticing (tự tìm quy tắc) → 3 Grammar (bảng, lỗi người Việt hay mắc) → 4 Practice → 5 phần thi (VSTEP hoặc APTIS), mỗi phần 3 mẹo, cuối buổi bảng Tự đánh giá. Khoảng 22–26 hoạt động một buổi.
-- **Lộ trình từng buổi:** VSTEP theo file Excel *Course Map – Lộ trình VSTEP 4 khóa* (đã có ở `SYLLABUS` trong `src/js/data/roadmap.js`); APTIS theo *Syllabus Aptis tổng hợp (nội bộ)*: GĐ1 Foundation (`aptis-a2`), GĐ2 B1 Target (`aptis-b1`), B1 Fast Track (`aptis-b1ft`), GĐ3 B2 (`aptis-b2`).
+- **Lộ trình từng buổi:** VSTEP theo file Excel *Course Map – Lộ trình VSTEP 4 khóa* (đã có ở `SYLLABUS` trong `src/js/data/roadmap.js`); APTIS theo *Syllabus Aptis tổng hợp (nội bộ)*: GĐ1 Foundation (`aptis-a2ft`; bản Bình thường `aptis-a2` theo khung 9 chặng tự soạn 28/12/2026), GĐ2 B1 Target (`aptis-b1`), B1 Fast Track (`aptis-b1ft`), GĐ3 B2 (`aptis-b2`).
 - **Dạng đề:** VSTEP.3-5 (Nghe 3 phần 35 câu, Đọc 4 bài 40 câu, Viết thư ≥120 từ + luận ≥250 từ, Nói 3 phần 12 phút); VSTEP.2 cho khóa A2 (Nghe trắc nghiệm + điền thông tin, Đọc biển báo / điền từ / trả lời ngắn, Viết câu – tin nhắn – thư, Nói 4 phần); APTIS General (Core 25 ngữ pháp + 25 từ vựng 3 lựa chọn, Đọc 4 phần, Nghe 4 phần, Viết 4 phần, Nói 4 phần).
 - **Buổi kiểm tra / Mock** là bản rút gọn đúng thứ tự và dạng câu của đề thật; đề đầy đủ nằm ở mục Thi thử.
 
@@ -97,7 +98,8 @@ File nghe, hình phát thẳng từ địa chỉ OLMS: OLMS đổi địa chỉ 
 | VSTEP B1 | `src/js/data/sessions-vstep-b1.js` | 27/27 | 15 Mini Mock, 16 điều kiện loại 2 + chữa Mini Mock; 25 Full Mock 1; 26 chữa Mock (Sheet gọi "Full Mock 2"); 27 clinic kỹ năng yếu (Sheet gọi "Full Mock 3"). Buổi 28 Full Mock 2, 29 chữa Mock 2, 30 tổng kết đã bỏ theo Sheet sale 17/12/2026 (anh xác nhận B1 27 buổi). |
 | VSTEP B2 | `src/js/data/sessions-vstep-b2.js` | 36/36 | 12 Mini Test; 18, 30, 35 Mock; 19, 31, 36 chữa Mock; 25, 32, 33 clinic. Ngữ pháp theo unit Destination B2 ghi trong course map; unit từ vựng thì chọn điểm ngữ pháp B2 phù hợp (ghi ở mục G của buổi) |
 | VSTEP B1 Cấp tốc (`vstep-b1ct`) | chưa có file bài | 0/12 | Đã có lộ trình 12 buổi (roadmap.js) và trang giới thiệu theo Sheet sale 17/12/2026; bài chưa soạn. Khóa Luyện đề cũ (`sessions-vstep-ld.js`) đã bỏ |
-| APTIS A2 (GĐ1 Foundation) | `src/js/data/sessions-aptis-a2.js` | 24/24 | 11, 21 ôn tập; 12 kiểm tra giữa giai đoạn; 22 Mini Test 1 (Core, Đọc, Nghe); 23 Mini Test 2 (Nói, Viết); 24 tổng kết, xét chuyển GĐ2 |
+| APTIS A2 tốc độ Bình thường, tự học | `src/js/data/sessions-aptis-a2.js` | 3/36 | Mã bài `aa2-tc-N`. Mỗi bài 3 giờ gồm luyện đề, Nói và Viết tự chấm theo bài mẫu. Bài 4 đến 36 hiện tên, ghi Sắp mở |
+| APTIS A2 tốc độ Nhanh (GĐ1 Foundation) | `src/js/data/sessions-aptis-a2ft.js` | 24/24 | 11, 21 ôn tập; 12 kiểm tra giữa giai đoạn; 22 Mini Test 1 (Core, Đọc, Nghe); 23 Mini Test 2 (Nói, Viết); 24 tổng kết, xét chuyển GĐ2 |
 | APTIS B1 (GĐ2 B1 Target) | `src/js/data/sessions-aptis-b1.js` | 24/24 | buổi 1 theo Handout B1 Booster Buổi 1; Mock giữa khóa và cuối khóa theo lộ trình; buổi 24 xét thi B1 |
 | APTIS B1 Fast Track | `src/js/data/sessions-aptis-b1ft.js` | 16/16 | rút gọn, mỗi buổi gộp 2 kỹ năng; 8 và 16 là bài kiểm tra/đánh giá sẵn sàng |
 | APTIS B2 (GĐ3 B2) | `src/js/data/sessions-aptis-b2.js` | 24/24 | 11 Mock giữa khóa đủ 5 phần (rút gọn); 12 chữa Mock, chọn 2 kỹ năng ưu tiên; 23 Mock cuối khóa; 24 chữa Mock, xét đăng ký thi B2 |
@@ -169,7 +171,15 @@ Chung cho mọi khóa:
 - Buổi 12, Task 1: gọi quản lý bằng tên ("Dear Mr Long") theo thói quen công sở Việt Nam, đáp án kết thư "Yours sincerely".
 - Bài mẫu Task 2 buổi 2, 4 dài 256 từ, vừa trên mức 250.
 
-### APTIS A2
+### APTIS A2, tốc độ Bình thường (28/12/2026)
+Người dùng chốt 28/12/2026: ô Bình thường của chặng A1→A2 hiện đủ 36 bài; 24 bài đang có chuyển sang ô Nhanh (`aptis-a2ft`, `altOf: 'aptis-a2'`).
+- Danh sách 36 bài ở `A.SYLLABUS['aptis-a2']` (`syllabus-aptis.js`). Bài nào chưa có trong `A.COURSE_SESSIONS` thì app tự ghi Sắp mở; soạn xong thêm bài là tự mở, không sửa gì khác.
+- Số giờ một bài đọc ở `COURSES[].hours` (108 giờ cho 36 bài). Khóa không khai `hours` vẫn tính 2 giờ một bài. Hàm chung: `A.HBM(c)`; web đọc qua ô `gio` của `sync-from-app.js`.
+- Còn bài chưa mở thì tư vấn ghi "Tùy lịch mở bài" thay cho kịp hay chưa kịp.
+- Ai học dở 24 bài cũ (`aa2-N`) thì theo tiếp tốc độ Nhanh, xét một lần (`doiA2` ở `start-stage.js`).
+- Chuẩn soạn: lý thuyết, từ vựng trước bài tập; mỗi phần 8 đến 12 phút; lời giải nói vì sao đúng và bẫy ở đâu; gợi ý không lộ đáp án; không có lệnh dành cho lớp học; câu cần chấm chữ hoa thì làm dạng chọn, vì máy chấm chữ gõ không phân biệt hoa thường.
+
+### APTIS A2, tốc độ Nhanh
 - Mọi câu Core và Nghe đúng 3 phương án; Đọc P3, P4 có 4 phương án (tên 4 người / 4 tiêu đề).
 - Buổi 3, 20: Đọc P4 là bản nhập môn (4 đoạn, 4 tiêu đề), chưa đủ 7 đoạn / 8 tiêu đề như đề thật.
 - Buổi 4, 12: Đọc P1 khe 1 kiểm tra dạng động từ hơn là nghĩa (đề thật thiên về nghĩa).

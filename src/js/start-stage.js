@@ -20,17 +20,18 @@
   /* Chặng nhịp nhanh (altOf) có bài thật: đứng thay chặng gốc trong lộ trình khi tư vấn đã chọn nhịp này, để số buổi sau khi mua đúng số buổi lúc tư vấn (vòng chấm 6: tư vấn 16 buổi, mua xong ra 24 buổi) */
   const fastOk = (ex, id) => { const c = A.findCourse(id); return !!(c && c.altOf && path(ex).includes(c.altOf) && A.courseHasLessons(c)); };
   A.startFast = (ex) => { const v = A.startFrom(ex, true); return v && fastOk(ex, v) ? v : ''; };
-  const valid = (ex, id) => path(ex).includes(id) || (fastOk(ex, id) && (!!(A.findCourse(id) || {}).owned || whole(ex)));
+  const valid = (ex, id) => path(ex).includes(id) || (fastOk(ex, id) && (!!(A.findCourse(id) || {}).owned || whole(ex) || A.courseAccess(id) === 'on'));
   /* 28/12/2026: chặng A1→A2 của APTIS có chương trình mới ở tốc độ Bình thường (aa2-tc-N); 24 bài cũ (aa2-N) thành tốc độ Nhanh.
-     Người đang học dở 24 bài cũ thì theo tiếp chương trình đó, không bị đưa về Bài 1. Xét một lần cho mỗi tài khoản, sau đó học viên đổi tốc độ thế nào cũng giữ. */
+     Ai đã có khóa từ trước ngày đổi và đang học dở 24 bài cũ thì theo tiếp chương trình đó, không bị đưa về Bài 1. Học viên tự chọn tốc độ rồi (cờ doiA2) thì thôi xét. */
+  const NGAY_DOI = Date.UTC(2026, 11, 28, 17);
   const doiA2 = () => {
-    const p = pf(); if (p.doiA2) return; p.doiA2 = 1;
+    const p = pf(); if (p.doiA2 || !items().some((i) => i.left > 0 && +i.at < NGAY_DOI && (i.bundle === 'APTIS' || i.cid === 'aptis-a2'))) return;
     const s = p.starts || {}, da = (re) => Object.keys(A.store.get().lessons || {}).some((id) => re.test(id) && A.didSes(id));
-    if ((!s.APTIS || s.APTIS === 'aptis-a2') && da(/^aa2-\d/) && !da(/^aa2-tc-/) && (s.APTIS || !da(/^ab[12]-/))) p.starts = Object.assign({}, s, { APTIS: 'aptis-a2ft' });
-    A.store.save();
+    if ((s.APTIS && s.APTIS !== 'aptis-a2') || !da(/^aa2-\d/) || da(/^aa2-tc-/) || (!s.APTIS && da(/^ab[12]-/))) return;
+    p.doiA2 = 1; p.starts = Object.assign({}, s, { APTIS: 'aptis-a2ft' }); A.store.save();
   };
   A.startOf = (ex) => { if (ex === 'APTIS') doiA2(); const v = (pf().starts || {})[ex]; if (!v) return ''; if (valid(ex, v)) return v; const b = (A.findCourse(v) || {}).altOf; return b && path(ex).includes(b) ? b : ''; };
-  A.setStart = (ex, cid) => { if (!valid(ex, cid)) return; if (ex === 'APTIS') doiA2(); const p = pf(); p.starts = Object.assign({}, p.starts, { [ex]: cid }); /* đổi chặng: thôi theo buổi gần nhất của chặng khác */ const st = A.store.get(), lc = st.lastLesson && A.courseOfSession ? A.courseOfSession(st.lastLesson) : ''; if (lc && lc !== cid && (A.findCourse(lc) || {}).exam === ex) st.lastLesson = null; A.store.save(); if (fastOk(ex, cid) && !(A.findCourse(cid) || {}).owned && A.applyOwned) A.applyOwned(); /* chặng nhịp nhanh của gói chung mở theo chặng vừa chọn */ };
+  A.setStart = (ex, cid) => { if (!valid(ex, cid)) return; const p = pf(); if (ex === 'APTIS') p.doiA2 = 1; p.starts = Object.assign({}, p.starts, { [ex]: cid }); /* đổi chặng: thôi theo buổi gần nhất của chặng khác */ const st = A.store.get(), lc = st.lastLesson && A.courseOfSession ? A.courseOfSession(st.lastLesson) : ''; if (lc && lc !== cid && (A.findCourse(lc) || {}).exam === ex) st.lastLesson = null; A.store.save(); if (fastOk(ex, cid) && !(A.findCourse(cid) || {}).owned && A.applyOwned) A.applyOwned(); /* chặng nhịp nhanh của gói chung mở theo chặng vừa chọn */ };
   /* Chặng đầu theo câu trả lời đã lưu ở tư vấn lộ trình; '' nếu chưa trả lời trình độ hoặc đang tư vấn kỳ thi khác */
   A.startFrom = (ex, any) => { try { /* any: kể cả chặng nhịp nhanh chưa có trong tài khoản (lúc đang mua) */ const G = A.goalState, S = G && G.saved(); if (!S || S.exam !== ex || !(S.now || S.tested) || !S.goal) return ''; const R = G.run(G.get()), P = path(ex), c = R && R.ok ? (R.courses || []).map((x) => (fastOk(ex, x.id) && (any || valid(ex, x.id)) ? x.id : (A.findCourse(x.id) || {}).altOf || x.id)).find((id) => P.includes(id) || fastOk(ex, id)) : ''; return c || ''; } catch (e) { return ''; } };
   /* Vừa mua, hoặc vừa trả lời trình độ sau khi đã có khóa: nhận chặng đầu nếu chưa có và chưa học buổi nào */
