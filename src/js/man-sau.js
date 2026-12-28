@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 819fcd58f5ccb5d2 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 8a47a9ef3979e820 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -4233,7 +4233,7 @@
     };
     return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("article", { className: "card eq" + import_app23.A.rl.cur(M.K, i), ...theCau(i, hl), children: [
       /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "eq-h", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h4", { children: `${i + 1}. ${q.p || ""}` }),
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h4", { children: q.p ? `${i + 1}. ${q.p}` : `Câu ${i + 1}` }),
         /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "rl-acts", children: [
           x ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { className: "tag t-gray", children: import_app23.A.qt.name(q.kind) }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_html17.Html, { h: import_app23.A.rl.chip(hl, doan) }),
@@ -6178,14 +6178,14 @@
           /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(NutSoSai, { loai: "m", ky, tour: "wrongbook" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "grp-flow" + (!olms.length && G.every((g) => g.list.length < 2) ? " g1" : ""), children: [
-          giuDe.length ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(NhomDe, { loai: "m", ky, ten: t5("mkGiu"), phu: t5("mkGiuS") + " ", ds: giuDe, the }) : null,
+          giuDe.length ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(NhomDe, { loai: "m", ky, ten: t5("mkGiu"), phu: t5("mkGiuS") + " · ", ds: giuDe, the }) : null,
           conDe.length ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
             NhomDe,
             {
               loai: "m",
               ky,
               ten: t5("mkCon"),
-              phu: t5("mkConS") + " ",
+              phu: t5("mkConS") + " · ",
               ds: conDe,
               hien: mo2 ? void 0 : it,
               the,
@@ -7240,7 +7240,7 @@
   function TheQT({ M, si, q }) {
     const done = M.daNop, Q2 = q.Q, v = M.tra(si, q) || import_app36.A.qt.fresh(Q2), tu = q.kind === "sf", ten = import_app36.A.qt.name(Q2.kind), de = Q2.p || Q2.instr || "", ma2 = si + ":" + q.n, n = soCau3(q);
     return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("article", { className: "card eq" + import_app36.A.rl.cur(khoaDoc(M, si), q.n), ...theCau(q.n), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "eq-h", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "eq-h", hidden: Q2.kind === "mw" && !de, children: [
         /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h4", { children: tu ? de || ten : `${n}.${de ? " " + de : ""}` }),
         tu ? null : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "rl-acts", children: done ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           import_html25.Html,

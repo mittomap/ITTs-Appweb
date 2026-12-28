@@ -37,7 +37,7 @@ export function CauDe({ M, q, i }: { M: MayDe; q: Cau; i: number }) {
   return (
     <article className={'card eq' + A.rl.cur(M.K, i)} {...theCau(i, hl)}>
       <div className="eq-h">
-        <h4>{`${i + 1}. ${q.p || ''}`}</h4>
+        <h4>{q.p ? `${i + 1}. ${q.p}` : `Câu ${i + 1}`}</h4>
         <div className="rl-acts">
           {x ? <span className="tag t-gray">{A.qt.name(q.kind!)}</span> : null}
           <Html h={A.rl.chip(hl, doan)} />

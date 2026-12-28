@@ -156,11 +156,12 @@
         ], 'Bạn cũng mở được sổ này bằng nút Sổ câu sai ở trang khóa học, Luyện tập và Thi thử.', '#/khoa-hoc/vstep-b1/so-cau-sai'),
 
       P(H, 'Luyện tập', 'luyen-tap', 'Trang Luyện tập',
-        'Ở đây có các đề rút gọn theo đúng dạng bài thi. Bạn luyện riêng từng kỹ năng, hoặc làm đề Tổng hợp có nhiều dạng bài. Phần Đọc và Nghe được chấm ngay theo thang 10, phần Viết và Nói có bài mẫu để bạn tự chấm. Khi có khóa còn hạn, bạn làm được mọi đề của kỳ thi đó. Khi chưa có khóa, bạn làm thử được vài đề.', [
-          I('Kho đề', 'Mỗi kỳ thi có một kho đề riêng, bấm tên kho để đổi. Hàng này đứng yên khi bạn trượt trang. Trên máy tính, menu bên trái có nhánh Kho đề, bấm mũi tên để mở hoặc gập. Nếu bạn chỉ có khóa TOEIC thì trang mở thẳng Kho đề TOEIC, không có hàng này.', 'kho'),
-          I('Lọc theo kỹ năng', 'Trong mỗi kho, bạn chọn Nghe, Đọc, Viết, Nói hoặc Tổng hợp.', 'css:#pr-filter .filters'),
+        'Bạn luyện riêng từng dạng bài, hoặc làm đề mini đủ các dạng của một kỹ năng. Phần Đọc và Nghe được chấm ngay theo thang 10, phần Viết và Nói có bài mẫu để bạn tự chấm. Khi có khóa còn hạn, bạn làm được mọi đề của kỳ thi đó. Khi chưa có khóa, bạn làm thử được vài đề.', [
+          I('Chọn kỳ thi', 'Mỗi kỳ thi có một tab riêng, bấm để đổi. Hàng này đứng yên khi bạn trượt trang. Trên máy tính, menu bên trái có nhánh Luyện tập, bấm mũi tên để mở hoặc gập. Nếu bạn chỉ có khóa TOEIC thì trang mở thẳng đề TOEIC, không có hàng này.', 'kho'),
+          I('Theo dạng, Đề mini', 'Theo dạng là luyện riêng một dạng bài. Đề mini là một kỹ năng đủ các dạng nhưng ngắn hơn đề thật.', 'css:.ltd-tab'),
+          I('Lọc theo kỹ năng', 'Bạn chọn Nghe, Đọc, Viết hoặc Nói.', 'css:#pr-filter .filters'),
           I('Luyện nhanh 5 phút', 'App chọn 5 câu theo dạng bạn còn yếu, rất hợp để giữ chuỗi vào ngày bận. Dòng Nên luyện thêm bên dưới cho biết dạng câu yếu nhất, bạn bấm vào là luyện được ngay. Bảng điểm mạnh, yếu đầy đủ nằm ở trang Tiến độ.', 'daily'),
-          I('Thẻ đề', 'Mỗi thẻ ghi thời gian, nội dung, mức độ và điểm cao nhất của bạn. Bấm Bắt đầu để làm.', 'box:Reading mini test 1'),
+          I('Thẻ dạng bài', 'Mỗi thẻ là một dạng bài, ghi số câu, thời gian mỗi đề và số đề bạn đã làm. Bấm Làm đề để vào đề kế tiếp, bấm Chọn đề để chọn đề khác.', 'css:.ltd-o'),
           I('Bấm giờ', 'Bình thường app không tính giờ, làm câu nào bạn bấm Kiểm tra là xem được lời giải câu đó. Nếu muốn làm như đi thi, bạn tích ô Bấm giờ.', 'timer'),
           I('Câu sai Luyện tập', 'Các câu sai trong đề luyện nằm ở đây, số bên cạnh là số câu còn sai.', 'text:Câu sai Luyện tập')
         ], '', '#/luyen-tap'),
@@ -184,14 +185,14 @@
           I('Câu hỏi', 'Chọn đáp án, chuyển câu bằng các ô số.', '2|css:.opts, .opt'),
           I('Hỏi Mentor câu này', 'Khi có câu chưa hiểu, bạn bấm nút này. App gửi kèm tên đề, số câu và đáp án bạn chọn.', '2|css:.ask-btn'),
           I('Nộp bài', 'Nộp xong, bạn xem được điểm theo thang 10, đáp án và giải thích từng câu.', '2|text:Nộp')
-        ], '', '#/luyen-tap/doc/de-4'),
+        ], '', '#/luyen-tap/doc/vstep-bai-doc-01-1'),
 
       P(H, 'Luyện tập', 'de-tong-hop', 'Làm đề Tổng hợp',
-        'Mỗi đề có nhiều dạng bài quanh một chủ đề. Đề này khác thi thử ở chỗ không bấm giờ, xem được đáp án ngay và làm phần nào trước cũng được.', [
+        'Mỗi đề có nhiều dạng bài quanh một chủ đề. Hiện có ở kỳ thi TOEIC. Đề này khác thi thử ở chỗ không bấm giờ, xem được đáp án ngay và làm phần nào trước cũng được.', [
           I('Các phần của đề', 'Mỗi dòng là một dạng bài, bạn bấm vào để làm. Nhãn bên phải cho biết bạn chưa làm, đang làm hay đúng mấy câu.', 'css:.mx-list'),
           I('Bắt đầu, làm tiếp', 'Nút này mở phần kế tiếp bạn chưa làm. Khi thoát ra rồi vào lại, bài làm dở vẫn còn.', 'css:.mx-acts'),
           I('Chuyển phần', 'Trong lúc làm, bạn chuyển qua lại giữa các phần ở thanh trên cùng. Phần đã xong có dấu tích.')
-        ], 'Phần Viết và Nói thì bạn tự chấm. Bài mẫu của phần Viết hiện sau khi bạn bấm Xong phần này.', '#/luyen-tap/tong-hop/mix-vstep-b1-1'),
+        ], 'Phần Viết và Nói thì bạn tự chấm. Bài mẫu của phần Viết hiện sau khi bạn bấm Xong phần này.', '#/luyen-tap/tong-hop/mix-toeic-450-1'),
 
       P(H, 'Thi thử', 'thi-thu', 'Trang Thi thử',
         'Đề thi thử có đủ 4 kỹ năng như bài thi thật. Mỗi kỹ năng có đồng hồ riêng, bài nghe chỉ phát một lần và phần đã nộp thì không sửa lại được. Khi có khóa còn hạn, bạn làm được mọi đề thi thử của kỳ thi đó.', [
@@ -379,7 +380,7 @@
           I('Thêm câu', 'Bạn thêm câu cho từng phần bằng ô + hoặc nút Nhập nhiều câu.', 'st-strip')
         ], '', '#/soan/khoa-hoc'),
       P(Q, 'Soạn nội dung', 'de-luyen-tap', 'Soạn đề luyện tập',
-        'Khi thêm đề luyện Nghe, Đọc, Viết, Nói cho một khóa.', [
+        'Khi thêm đề luyện Nghe, Đọc, Viết, Nói cho một khóa. Các đề theo dạng và đề mini VSTEP, APTIS app tự tách từ đề thi thử, bạn sửa ở đề thi thử gốc.', [
           I('Chọn khóa và kỹ năng', 'Đề xếp theo khóa rồi theo kỹ năng. Bấm một đề để sửa.', 'st-tree'),
           I('Thông tin đề', 'Tên, trình độ, thời gian, Thuộc khóa. Mã đề dùng để lưu kết quả, hạn chế đổi.', 'st-meta'),
           I('Các câu của đề', 'Dưới bài đọc là các câu của đề. Bạn bấm vào số để sửa câu, kéo để đổi thứ tự, bấm ô + để thêm. Đề nghe cần có lời đọc hoặc link mp3.', '2|st-strip'),

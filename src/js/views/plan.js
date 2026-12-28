@@ -75,7 +75,7 @@
     const skills = Object.keys(A.skillMeta).sort((a, b) => sc(a) - sc(b)).concat('mixed'); /* đề Tổng hợp xếp sau mỗi vòng đủ 4 kỹ năng */
     const by = skills.map((k) => pool.filter((T) => T.skill === k).sort((x, y) => lvl(x) - lvl(y) || Math.abs(A.diff(x.level).n - tn) - Math.abs(A.diff(y.level).n - tn) || A.diff(x.level).n - A.diff(y.level).n));
     const out = []; for (let i = 0; by.some((L) => L[i]); i++) by.forEach((L) => { if (L[i]) out.push(L[i]); });
-    return out;
+    return out.slice(0, 60); /* có hơn 500 đề mỗi kỳ thi, lịch không dùng tới nhiều hơn vậy */
   }
 
   /* Số đề thi thử còn phải làm = số đề Tư vấn đã tính cho mục tiêu này (GOAL.mocksB1, mocksB2...) trừ các đề đã làm, để hai màn nói cùng một số. APTIS chưa xếp đề vào lịch nhưng vẫn chừa giờ. Đề còn dư là việc làm thêm khi rảnh */
@@ -91,7 +91,7 @@
     /* 1) Các buổi chưa xong, theo thứ tự, từng phần một (khóa hết hạn: không xếp buổi đang khóa vào lộ trình) */
     const ses = MS().filter((s) => !A.sessionStats(s).done && A.sessionOpen(A.courseOfSession(s.id), s.id)), U = [];
     ses.forEach((s, n) => { const M = raw(s); if (!M) { if (!sk.has('s:' + s.id)) U.push({ s, i: -1, m: lenOf(s), n }); return; } M.forEach((m, i) => { if (!skipPart(s.id, i) && !partsDone(s, i, i)) U.push({ s, i, m, n }); }); });
-    const mkAll = vOn() ? A.MOCKS.filter((T) => !T.secs && !tested(T.id) && A.guestCan('m', T.id)) : [], mkN = deCan(), mk = mkAll.slice(0, mkN), pr = practiceOrder().filter((T) => !sk.has('p:' + T.id));
+    const mkAll = vOn() ? A.MOCKS.filter((T) => !T.secs && !tested(T.id) && A.guestCan('m', T.id)).sort((x, y) => (A.deGiu(y) ? 1 : 0) - (A.deGiu(x) ? 1 : 0)) /* đề để dành cho Thi thử trước, không trùng câu với Luyện tập */ : [], mkN = deCan(), mk = mkAll.slice(0, mkN), pr = practiceOrder().filter((T) => !sk.has('p:' + T.id));
     const sesM = U.reduce((t, x) => t + x.m, 0), need = sesM + mkN * MOCKM(), have = N * cap;
     if (opt.sum) return { days: [], over: [], N, need, have, sesM }; /* chỉ cần số giờ, không xếp ngày */
     /* Còn dư giờ thì cứ vài buổi xen một đề luyện, không dồn hết đề về cuối */

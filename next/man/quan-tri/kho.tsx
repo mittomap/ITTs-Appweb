@@ -221,7 +221,7 @@ export function kho() {
             </Bang>
           </section>
           <section className="qtr-card">
-            <h2>{chuoi`Kho đề: ${so(D.de.reduce((t: number, k: any) => t + k.n, 0))} đề`}</h2>
+            <h2>{chuoi`Đề luyện và đề thi: ${so(D.de.reduce((t: number, k: any) => t + k.n, 0))} đề`}</h2>
             <Bang cot={['Loại', 'Kỳ thi', 'Số đề', 'Sửa lần cuối']}>
               {[...D.de]
                 .sort((a: any, b: any) => thuTu(a) - thuTu(b))

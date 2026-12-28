@@ -23,7 +23,7 @@ const SoBai = ({ n }: { n: number }) =>
       {n}
     </i>
   ) : null;
-/* Nhánh Kho đề ở menu trái: bấm hàng cha để mở, gập (data-navkho: app.js), hàng con mở từng kho */
+/* Nhánh Luyện tập ở menu trái: bấm hàng cha để mở, gập (data-navkho: app.js), hàng con mở từng kho */
 function Nhanh({ x }: { x: MucMenu }) {
   return (
     <div className="nav-cay">

@@ -62,7 +62,7 @@
   const MINI = {
     VSTEP: [
       ['MVN', 'listening', 'mini-nghe', 14, 2, (T, i) => [b('VTb', 'listening', bo(p1V(T, i * 4, i * 4 + 4))), b('VHt', 'listening', bo(p23(T, 'p2', i))), b('VBn', 'listening', bo(p23(T, 'p3', i)))]],
-      ['MVD', 'reading', 'mini-doc', 30, 2, (T, i) => [b('VDoc', 'reading', docV(T, i)), b('VDoc', 'reading', docV(T, i + 2))]],
+      ['MVD', 'reading', 'mini-doc', 30, 2, (T, i) => [0, 1].map((j) => ({ ...b('VDoc', 'reading', docV(T, i + j * 2)), title: ten('VDoc') + ' ' + (j + 1) }))],
       ['MVS', 'speaking', 'mini-noi', 12, 1, (T) => [b('VN1', 'speaking', noiV(T, /^Part 1/)), b('VN2', 'speaking', noiV(T, /^Part 2/)), b('VN3', 'speaking', noiV(T, /^Part 3/))]]
     ],
     APTIS: [
@@ -85,7 +85,7 @@
       (M ? MINI : DANG)[ex].forEach(([k, kn, chu, phut, n, f]) => {
         for (let i = 0; i < n; i++) {
           const stt = (dem[k] = (dem[k] || 0) + 1), sk = M ? 'mixed' : kn, ma = `${ex.toLowerCase()}-${chu}-${z(no)}${n > 1 ? '-' + (i + 1) : ''}`;
-          const o = { id: sk + '-' + ma, skill: sk, exam: ex, course: T.course, level: 'B1–B2', src: 'olms', _ol: k, _t: T.id, so: stt, title: `${ten(k)} ${z(stt)}`, desc: ta(k), mins: phut };
+          const o = { id: ma, skill: sk, exam: ex, course: T.course, level: 'B1–B2', src: 'olms', _ol: k, _t: T.id, so: stt, title: `${ten(k)} ${z(stt)}`, desc: ta(k), mins: phut };
           if (M) { o.kn = kn; o.blocks = f(T, i); if (!dau[ex]) { dau[ex] = 1; o.free = '1'; } } else Object.assign(o, f(T, i));
           ra.push(o);
         }

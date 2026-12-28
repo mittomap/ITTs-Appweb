@@ -111,7 +111,8 @@ function TheQT({ M, si, q }: PQ) {
     n = soCau(q);
   return (
     <article className={'card eq' + A.rl.cur(khoaDoc(M, si), q.n)} {...theCau(q.n)}>
-      <div className="eq-h">
+      {/* Bài Viết APTIS: đề nằm ở đầu phần và trên từng ô, không ghi thêm tên dạng câu */}
+      <div className="eq-h" hidden={Q.kind === 'mw' && !de}>
         <h4>{tu ? de || ten : `${n}.${de ? ' ' + de : ''}`}</h4>
         {tu ? null : (
           <div className="rl-acts">

@@ -126,7 +126,18 @@ const RA_FILE = [];
   di(ds); Object.entries(dem).forEach(([n, g]) => { const t = g.reduce((a, b) => a + b, 0); console.log(`${k}: ${t} câu ${n} phương án, đáp án A/B/C/D: ${g.join(' / ')}`); if (Math.max(...g) / t > (n > 3 ? 0.4 : 0.5)) N('chữ cái đáp án rải lệch', `${k} ${n} phương án`); });
   RA_FILE.push([k, ds]);
 });
-if (thieuP4.length) N('APTIS Đọc Part 4 chưa có đoạn văn trên OLMS (phần này tạm ẩn)', thieuP4.join(', '));
+thieuP4.forEach((x) => N('APTIS Đọc Part 4 chưa có đoạn văn trên OLMS (phần này tạm ẩn)', x));
 Object.entries(nhac).forEach(([k, v]) => console.log(`Nhắc: ${k}: ${v.length}${v.length > 3 ? ' chỗ, vd ' + v.slice(0, 3).join('; ') : ' · ' + v.join('; ').slice(0, 300)}`));
+/* So với file đang dùng: đề nào mới, đề nào đổi. Thấy ít đề hơn lần trước thì coi như tài khoản đọc thiếu, không ghi (OLMS bỏ đề thật thì chạy với BOT_DE=1) */
+const doiDe = [], GHI = RA_FILE.map(([k, ds]) => {
+  const f = path.join(RA, `mock-olms-${k}.js`), w = { App: {} }; if (fs.existsSync(f)) new Function('window', fs.readFileSync(f, 'utf8'))(w);
+  const cu = Object.fromEntries((w.App.MOCKS || []).map((x) => [x.id, JSON.stringify(x)]));
+  if (ds.length < Object.keys(cu).length && !process.env.BOT_DE) L(k, `chỉ thấy ${ds.length} đề, app đang có ${Object.keys(cu).length} đề`);
+  ds.forEach((x) => { if (!cu[x.id]) doiDe.push('thêm ' + x.title); else if (cu[x.id] !== JSON.stringify(x)) doiDe.push('cập nhật ' + x.title); });
+  return [f, `/* FILE SINH RA từ OLMS (scripts/olms/de.js), không sửa tay: ${ds.length} đề thi thử ${k.toUpperCase()}. Sửa đề trên OLMS, máy kéo lại mỗi sáng. */\n(function (A) {\n  A.MOCKS = A.MOCKS || [];\n  A.MOCKS.push(\n${ds.map((x) => '    ' + JSON.stringify(x)).join(',\n')}\n  );\n})(window.App);\n`];
+});
+const iB = process.argv.indexOf('--bao'), gon = (V) => V.slice(0, 12).join('; ') + (V.length > 12 ? `; và ${V.length - 12} chỗ nữa` : '');
+if (iB > 0) fs.writeFileSync(process.argv[iB + 1], ['', '**Đề thi thử, Luyện tập:** ' + (loi.length ? `có ${loi.length} chỗ sai trên OLMS, app giữ đề cũ: ${gon(loi)}` : doiDe.length ? gon(doiDe) : 'không có gì mới.'), ...Object.entries(nhac).map(([k, v]) => `- ${k}: ${v.length} chỗ`), ''].join('\n'));
 if (loi.length) { console.error(`${loi.length} lỗi, không ghi file:\n  ` + loi.slice(0, 40).join('\n  ')); process.exit(1); }
-if (!XEM) RA_FILE.forEach(([k, ds]) => { const f = path.join(RA, `mock-olms-${k}.js`), s = `/* FILE SINH RA từ OLMS (scripts/olms/de.js), không sửa tay: ${ds.length} đề thi thử ${k.toUpperCase()}. Sửa đề trên OLMS, máy kéo lại mỗi sáng. */\n(function (A) {\n  A.MOCKS = A.MOCKS || [];\n  A.MOCKS.push(\n${ds.map((x) => '    ' + JSON.stringify(x)).join(',\n')}\n  );\n})(window.App);\n`; if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== s) fs.writeFileSync(f, s); console.log(path.basename(f), ds.length, 'đề,', Math.round(s.length / 1024), 'KB'); });
+if (!XEM) GHI.forEach(([f, s]) => fs.writeFileSync(f, s));
+console.log('SO_DOI=' + doiDe.length);

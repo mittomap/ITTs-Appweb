@@ -86,7 +86,7 @@
   /* Mục trên menu: khung React (next/man/nen/Khung.tsx) và khung chờ bên dưới cùng đọc ở đây.
      trai: menu trái máy tính; duoi: thanh dưới điện thoại (bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm, views/hub.js); them: trang đang mở nằm trong nút Thêm */
   const TOUR = { '#/so-tay': 'guidebook', '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-  A.LOGO = 'assets/logo.png?v=1798449561';
+  A.LOGO = 'assets/logo.png?v=1798450178';
   const khoMo = () => { try { return localStorage.getItem('itts-nav-kho') !== '0'; } catch (e) { return true; } };
   document.addEventListener('click', (e) => { const n = e.target.closest && e.target.closest('[data-navkho]'); if (!n) return; try { localStorage.setItem('itts-nav-kho', khoMo() ? '0' : '1'); } catch (er) { /* máy chặn lưu: giữ nguyên */ } A.veKhung(); });
   A.menuCua = (hash) => {
@@ -94,7 +94,7 @@
     const so = A.mhwList ? A.mhwList().filter((h) => !h.res).length : 0; /* bài Mentor giao chưa làm: số đỏ trên mục Luyện tập */
     const hien = (n) => (n[0] !== '#/dang-ky-thi' || !A.examRegFor || A.examRegFor()) && (!A.hien || ((n[0] !== '#/lo-trinh' || A.hien('lotrinh')) && (n[0] !== '#/tien-do' || A.hien('tiendo')))); /* ai thấy mục nào: loai-hv.js */
     const L = (!G0 ? NAV.filter(hien) : tuVanMo() ? GNAV() : GNAV().slice(1).map((n) => (n[0] === '#/hoc-thu' ? ['#/', n[1], n[2], /^#\/?$|^#\/(hoc-thu|luyen-tap|thi-thu|module|tu-van)/] : n))).map((n) => ({ href: hash.indexOf(n[0] + '/kho-de-') === 0 ? hash : n[0] /* đang ở một tab của Luyện tập, Thi thử: bấm lại không thêm lịch sử */, ten: n[1], ngan: n[4] || n[1], icon: n[2], on: n[3].test(hash), tour: TOUR[n[0]], so: n[0] === '#/luyen-tap' ? so : 0 }));
-    /* Menu trái máy tính: mục Luyện tập thành một nhánh Kho đề mở, gập được, bên trong là từng kỳ thi (anh 28/12/2026: "ghi kho đề, rồi có cây thư mục con"), cùng danh sách và thứ tự với hàng tab trong trang (A.testExams).
+    /* Menu trái máy tính: mục Luyện tập là một nhánh mở, gập được, bên trong là từng kỳ thi (anh 28/12/2026), cùng danh sách và thứ tự với hàng tab trong trang (A.testExams).
        Mặc định mở, nhớ lần bấm gần nhất. Chỉ một kỳ thi thì vẫn là mục Luyện tập. Menu thu còn biểu tượng (dưới 1024px) và thanh dưới điện thoại không đủ chỗ: giữ một mục Luyện tập, đổi kho ở hàng tab (nav-gon, nav-cay: app.css) */
     const tachKho = () => { const KY = A.testExams(A.PRACTICE || []); if (KY.length < 2) return L; const muon = (/^#\/luyen-tap\/kho-de-([\w-]+)$/.exec(hash) || [0, A.pickExam()])[1].toUpperCase(), dang = KY.includes(muon) ? muon : KY[0], mo = khoMo();
       return L.flatMap((x) => (x.tour !== 'practice' ? [x] : [Object.assign({}, x, { lop: 'nav-gon' }), { href: '', ten: A.uiTx('navKho'), ngan: x.ngan, icon: x.icon, on: x.on && !mo, trong: x.on, tour: 'practice', so: x.so, mo, con: KY.map((e) => ({ href: A.url.kho(e), ten: e, ngan: A.uiTx('prKho', { kythi: e }), icon: '', on: x.on && e === dang, so: 0 })) }])); };

@@ -5,9 +5,9 @@ import { A, chuoi, css, O, OVan, qua } from './nen';
 const Mo = qua('moQt');
 const TEN: Record<string, string> = {
   'hoc-thu': 'Học thử',
-  'luyen-tap/kho-de-vstep': 'Kho đề VSTEP',
-  'luyen-tap/kho-de-aptis': 'Kho đề APTIS',
-  'luyen-tap/kho-de-toeic': 'Kho đề TOEIC',
+  'luyen-tap/kho-de-vstep': 'Luyện tập VSTEP',
+  'luyen-tap/kho-de-aptis': 'Luyện tập APTIS',
+  'luyen-tap/kho-de-toeic': 'Luyện tập TOEIC',
   'thi-thu/kho-de-vstep': 'Thi thử VSTEP',
   'thi-thu/kho-de-aptis': 'Thi thử APTIS',
   'thi-thu/kho-de-toeic': 'Thi thử TOEIC',

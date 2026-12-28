@@ -158,7 +158,7 @@ function DanhSachPhan({ H }: { H: MayTongHop }) {
           {het ? null : (
             <p className="muted mx-note">
               <Icon ve="info" s={15} />
-              <span>{t('mixNote') + (tuCham ? ' ' + t('mixNoteOwn') : '')}</span>
+              <span>{t('mixNote') + (tuCham ? ' ' + t(B.every((b) => b.skill === 'writing') ? 'mixNoteViet' : B.every((b) => b.skill === 'speaking') ? 'mixNoteNoi' : 'mixNoteOwn') : '')}</span>
             </p>
           )}
           <div className="row mx-acts">

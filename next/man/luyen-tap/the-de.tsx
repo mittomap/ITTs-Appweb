@@ -147,7 +147,13 @@ export function TabKho({ loai, ky, thieu }: { loai: 'p' | 'm'; ky: string; thieu
           <nav ref={hang} className="sh-seg pr-kho" data-tour-at="kho" aria-label={A.uiTx(L.nhom)}>
             {ds.map((e) => (
               <a key={e} data-ex={e} href={L.ve(e)} aria-current={ky === e ? 'page' : undefined} onClick={() => (vuaBam = ky !== e)}>
-                <span>{A.uiTx(L.ten, { kythi: e })}</span> <i>{L.de().filter((x) => A.examOf(x) === e).length}</i>
+                <span>
+                  {/* điện thoại: trang đã là Luyện tập / Thi thử nên tab chỉ còn tên kỳ thi, đọc màn hình vẫn đủ câu */}
+                  {A.uiTx(L.ten, { kythi: e })
+                    .split(e)
+                    .flatMap((x, i) => (i ? [e, x ? <span key={i} className="kho-chu">{x}</span> : ''] : [x ? <span key={i} className="kho-chu">{x}</span> : '']))}
+                </span>{' '}
+                <i>{L.de().filter((x) => A.examOf(x) === e).length}</i>
               </a>
             ))}
           </nav>

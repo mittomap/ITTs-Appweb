@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 819fcd58f5ccb5d2 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 8a47a9ef3979e820 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3278,7 +3278,7 @@
           ] }, k.id)) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "qtr-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h2", { children: chuoi`Kho đề: ${so(D.de.reduce((t, k) => t + k.n, 0))} đề` }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h2", { children: chuoi`Đề luyện và đề thi: ${so(D.de.reduce((t, k) => t + k.n, 0))} đề` }),
           /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Bang, { cot: ["Loại", "Kỳ thi", "Số đề", "Sửa lần cuối"], children: [...D.de].sort((a, b) => thuTu(a) - thuTu(b)).map((d, i) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("a", { href: d.loai === "de" ? "#/soan/luyen-tap/" + d.skill : "#/soan/thi-thu", children: d.loai === "de" ? chuoi`Luyện ${KN[d.skill] === "Core" ? "Core" : (KN[d.skill] || "").toLowerCase()}` : "Thi thử" }) }),
             /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: d.exam }),
@@ -5246,9 +5246,9 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
   var Mo = qua("moQt");
   var TEN = {
     "hoc-thu": "Học thử",
-    "luyen-tap/kho-de-vstep": "Kho đề VSTEP",
-    "luyen-tap/kho-de-aptis": "Kho đề APTIS",
-    "luyen-tap/kho-de-toeic": "Kho đề TOEIC",
+    "luyen-tap/kho-de-vstep": "Luyện tập VSTEP",
+    "luyen-tap/kho-de-aptis": "Luyện tập APTIS",
+    "luyen-tap/kho-de-toeic": "Luyện tập TOEIC",
     "thi-thu/kho-de-vstep": "Thi thử VSTEP",
     "thi-thu/kho-de-aptis": "Thi thử APTIS",
     "thi-thu/kho-de-toeic": "Thi thử TOEIC",
