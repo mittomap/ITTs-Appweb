@@ -37,7 +37,9 @@ const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').
     let mine = 0; const check = (ok, t) => { if (!say(ok, t)) mine++; }; const p = await open(who), EX = ['VSTEP', 'APTIS', 'TOEIC'], Q = [['#/', '', '']], seen = new Set(['#/']); let n = 0;
     while (Q.length && n < 60) {
       const [h, from, tx] = Q.shift(), w = `${who}: ở ${from} bấm "${tx}" (${h})`; n++;
-      if (from) await p.hop(from); const a0 = await p.at(); if (h !== '#/') await p.hop(h); const i = await look(p), a1 = await p.at();
+      if (from) await p.hop(from); const a0 = await p.at(); if (h !== '#/') await p.hop(h);
+      /* Trang có gói tải sau (kho từ, bài nghe chép): chờ gói về, quá 5 giây mà vẫn trống mới là lỗi */
+      await p.waitForFunction(() => (document.querySelector('#view') || document.querySelector('#full') || document.body).innerText.trim().length > 40, null, { timeout: 5000 }).catch(() => {}); const i = await look(p), a1 = await p.at();
       check(!i.hole, `· ${w} có chữ chưa điền: ${i.hole}`);
       check(!i.nf, `· ${w} tới trang không tồn tại`); check(i.len > 40, `· ${w} ra trang trống`); check(i.out > 0, `· ${w} vào rồi không có lối ra`);
       const want = EX.filter((x) => tx.includes(x)); if (want.length === 1 && EX.some((x) => i.head.includes(x))) check(i.head.includes(want[0]), `· ${w} mở nhầm kỳ thi: ${i.head.slice(0, 60)}`);
