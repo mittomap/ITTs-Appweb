@@ -1,5 +1,5 @@
 -- SINH RA bởi next/scripts/so-do.mjs (cd next && npm run so-do), không sửa tay, không chạy file này. Muốn đổi bảng thì thêm file trong next/bang.
--- Database app The Tutors, phiên bản 10: 28 bảng, 228 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
+-- Database app The Tutors, phiên bản 11: 26 bảng, 224 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
 
 -- ==================== Kho bài học và kho đề ====================
 -- Khóa, bài học, đề Luyện tập, đề Thi thử, từng câu hỏi
@@ -177,11 +177,13 @@ create table accounts (
   data                    json not null default '{}',              -- Dữ liệu học, khóa đã mua, đơn, Mentor còn lại...
   created_at              timestamptz not null default now(),      -- Lúc tạo
   updated_at              timestamptz not null default now(),      -- Lúc lưu gần nhất
+  failed_logins           jsonb not null default '{}'::jsonb,      -- Số lần sai mật khẩu trong một giờ, theo từng mạng
   CHECK ((login_phone ~ '^0[0-9]{9}$'::text)),
   FOREIGN KEY (id) REFERENCES profiles(id) DEFERRABLE INITIALLY DEFERRED,
   PRIMARY KEY (id),
   UNIQUE (login_phone)
 );
+create index accounts_created_at_idx on accounts (created_at);
 
 -- Thông tin cá nhân học viên. Quan hệ 1 - 1 với accounts: mỗi tài khoản đúng một hồ sơ, xóa tài khoản thì hồ sơ xóa theo.
 create table profiles (
@@ -279,21 +281,13 @@ create table homework (
   graded_at         timestamptz,                             -- Lúc chấm. Trống là chưa chấm
   data              jsonb not null,                          -- Bài làm, điểm, lời nhận xét
   last_submitted_at timestamptz not null default now(),      -- Lần nộp gần nhất. Với tài liệu là lúc nhận
+  images            bytea[] not null default '{}'::bytea[],  -- Ảnh bài nộp theo thứ tự, tối đa 3 ảnh. Danh sách bài không đọc cột này
   CHECK ((entry_type = ANY (ARRAY['d'::text, 't'::text]))),
   PRIMARY KEY (id),
   UNIQUE (code)
 );
 create index homework_entry_type_last_submitted_at_idx on homework (entry_type, last_submitted_at DESC);
 create index homework_learner_key_idx on homework (learner_key);
-
--- Ảnh bài nộp. Mỗi bài tối đa 3 ảnh.
-create table homework_images (
-  sort_order  int not null,   -- PK. Ảnh thứ mấy
-  homework_id uuid not null,  -- PK. FK. Của bài nộp nào
-  image       bytea not null, -- File ảnh
-  FOREIGN KEY (homework_id) REFERENCES homework(id) ON DELETE CASCADE,
-  PRIMARY KEY (homework_id, sort_order)
-);
 
 -- ==================== Hỏi Mentor ====================
 -- Mentor, phòng, giờ trực, lượt xếp hàng gọi video, câu hỏi nhắn, buổi cộng bù, sự cố
@@ -345,6 +339,7 @@ create table mentor_desk (
   late_requests  json not null default '[]',              -- Người xin vào lúc sắp hết ca
   closed_devices json not null default '{}',              -- Máy vừa kết thúc ca, không cho tự mở lại
   zoom_cache     jsonb not null default '{}'::jsonb,      -- Bản đệm hỏi Zoom: tên phòng, vé gọi Zoom, có hạn. Xóa thì máy chủ hỏi lại Zoom
+  failed_logins  jsonb not null default '{}'::jsonb,      -- Mạng nào đang thử sai mật khẩu quản trị, mã Mentor trong 10 phút
   CHECK (is_single),
   PRIMARY KEY (id),
   UNIQUE (is_single)
@@ -408,8 +403,8 @@ create table mentor_issues (
   UNIQUE (code)
 );
 
--- ==================== Phản ánh và chống dò ====================
--- Phản ánh lỗi, câu trợ lý chưa trả lời được, bộ đếm chống dò mật khẩu
+-- ==================== Phản ánh, trợ lý ====================
+-- Phản ánh lỗi, câu trợ lý chưa trả lời được
 
 -- Phản ánh lỗi nội dung. Học viên bấm báo câu sai. Giữ 500 dòng mới nhất.
 create table content_reports (
@@ -437,14 +432,3 @@ create table assistant_misses (
   UNIQUE (code)
 );
 create index assistant_misses_question_miss_type_idx on assistant_misses (lower(question), miss_type);
-
--- Bộ đếm chặn dò mật khẩu, gửi dồn. Hết hạn thì tính lại từ đầu. Xóa hết thì các bộ đếm về 0.
-create table rate_limits (
-  id            uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
-  name          text not null,                           -- Đếm việc gì, của ai: số điện thoại và mạng, mạng, học viên, giờ
-  attempt_count int not null default 1,                  -- Đã thử mấy lần
-  expires_at    timestamptz not null,                    -- Hết hạn lúc nào
-  PRIMARY KEY (id),
-  UNIQUE (name)
-);
-create index rate_limits_expires_at_idx on rate_limits (expires_at);

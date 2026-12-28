@@ -9,7 +9,7 @@ export const chuCa = (s: Partial<Ca>) => JSON.stringify({ day: s.day, live: Obje
 const doi = (s: string | undefined) => { try { return JSON.parse(s || 'null'); } catch { return null; } };
 
 export async function docKho(c: Db) {
-  const r = (await c.query(`select (select json_agg(m order by m.sort_order, m.code) from mentors m) m, (select json_agg(r) from mentor_rooms r) r, (select row_to_json(d) from mentor_desk d) d`)).rows[0];
+  const r = (await c.query(`select (select json_agg(m order by m.sort_order, m.code) from mentors m) m, (select json_agg(r) from mentor_rooms r) r, (select row_to_json(x) from (select schedule, demo_login, shift_date, late_requests, closed_devices, zoom_cache from mentor_desk) x) d`)).rows[0];
   const K = new Map<string, string>(), D = new Map<string, string>(), d = r.d, M = r.m || [], R = r.r || [];
   const doiNgu = M.filter((m: any) => m.in_team).map((m: any) => ({ id: m.code, name: m.name, on: m.is_active, xung: m.pronoun, voice: m.voice, open: m.is_trial, rooms: m.room_codes, shifts: m.shifts, h: m.login_code_hash, k: m.locked_at ? new Date(m.locked_at).getTime() : 0 }));
   if (M.length) K.set('MENTOR_TEAM', JSON.stringify(doiNgu));
