@@ -30,6 +30,8 @@ Không gõ tay giá, số điện thoại, quy định đổi trả trong câu t
 - Mỗi câu trong đoạn chat ghi kèm `ex` (kỳ thi), `goal` (đầu ra), `cid` (chặng). Thứ tự lấy kỳ thi: tên trong câu hỏi (hoặc mức điểm TOEIC) → kỳ thi đang nói trong chat → tab đang sáng, kỳ thi đã mua hay đã tự chọn (`A.assistExamHere`). Người dùng tự bấm đổi tab thì từ đó theo tab mới. Nhắc nhiều kỳ thi một lúc, hay hỏi B1, B2 sau TOEIC thì coi như chưa rõ.
 - Chưa rõ kỳ thi mà bấm nút cần kỳ thi: bé hỏi lại, **không tự mở VSTEP**. `A.guestExam()` luôn trả về một kỳ thi (VSTEP nếu khách chưa chọn), nên muốn biết khách đã tự chọn chưa thì dùng `A.guestPicked()`; đổi kỳ thi của khách thì gọi `A.setGuestExam()`.
 - Mở trang xong phải kiểm trang đúng kỳ thi rồi mới báo "Mình vừa mở...". Không đúng thì nói chưa mở được, để lại nút. Trang mới có tab kỳ thi: thêm vào `PAGE` (cách đặt kỳ thi, cách nhận ra trang đúng).
+- **"Đã tới trang chưa" so với `A.shownHash()` (màn app đã vẽ), không so thẳng `A.loc.hash`** (28/12/2026, anh gặp: đang ở Bài 4 mà bé nói chưa mở được Bài 4). Trang được phép tự nối thêm vào đường dẫn: bài học nối `/phan-3`, `/tu-danh-gia`, kho đề nối `/kho-de-vstep` (danh sách `DEEP` trong `assist-open.js`; màn mới có `path()` nối đuôi khác thì thêm vào đó). Trang đang tải thì chờ. Bé báo theo điều thật thấy: mở được, đang ở sẵn, app đưa sang trang khác (`moved`), phần đang khóa (`khoa`, nhận theo `.les-lock`), cần đăng nhập (`login`, `.lg-wall`), mạng yếu (`load`), không mở được (`fail`). Chữ ở `A.ASSIST.open`.
+- Nút ở câu soạn sẵn ghi mã (`khoa-hoc`, `ho-so`); lỡ ghi cả đường dẫn `#/ho-so` thì app tự hiểu là trang đó. `#ma-trang` (không có `/`) là một trang Sổ tay.
 - Số bài nói với học viên lấy từ `A.sesTx(khóa)` (đếm bài đang có), không lấy thẳng `sessions` là số dự kiến.
 
 ## Dữ liệu, riêng tư
@@ -43,3 +45,4 @@ Không gõ tay giá, số điện thoại, quy định đổi trả trong câu t
 - `node scripts/assist-test.js`: bộ câu hỏi mẫu `scripts/fixtures/assist-cau-hoi.json`. Đạt khi trả lời sai = 0 và từ 85% câu trong phạm vi được giúp. Thêm câu trả lời hay sửa luật thì chạy; muốn biết độ đúng thật thì nhờ người khác soạn bộ câu mới, đừng dùng bộ đã chỉnh theo.
 - `node scripts/assist-ui-test.js`: máy chủ `hoi.gs` giả + khung chat máy tính, iPhone, khách, học viên. Smoke-test tự gọi cả ba.
 - `node scripts/assist-nut-test.js`: từng câu mẫu × ba kỳ thi × từng nút, câu nối tiếp, tự đổi tab, hỏi lại, câu báo, bong bóng điện thoại. Sửa nút, trang có tab kỳ thi thì chạy.
+- `node scripts/assist-mo-test.js`: mọi nút của mọi câu trả lời × học viên, chưa mua, khách, bấm hai lần; đứng giữa bài, trang khóa, trang không có, hỏi thoát bài, mạng chậm, mất mạng (~40 giây). Sửa đường dẫn, thêm trang, thêm màn khóa thì chạy.

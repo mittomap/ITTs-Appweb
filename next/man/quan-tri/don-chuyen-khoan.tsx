@@ -254,7 +254,7 @@ export function page() {
       <section className="qtr-card" style={css('max-width:560px')}>
         <h2>Học viên quên mật khẩu</h2>
         <p className="qtr-mute">
-          Hỏi đúng tên và đơn đã mua trước khi đặt lại. App cấp mật khẩu tạm 6 số, dùng được 24 giờ. Chỉ gửi vào đúng số Zalo của tài khoản đó.
+          Hỏi đúng tên và đơn đã mua trước khi đặt lại. App cấp mật khẩu tạm 6 số, chỉ dùng một lần. Chỉ gửi vào đúng số Zalo của tài khoản đó.
         </p>
         <form data-odaform="reset" className="qtr-ra">
           <label className="vh" htmlFor="oda-ph">

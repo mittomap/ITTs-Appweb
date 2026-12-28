@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu e7de4efe51c02564 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 25862fc9b7f3bce0 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -5196,7 +5196,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
       ] }) }) : /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("section", { className: "qtr-card", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-mute", children: nq ? "Không tìm thấy đơn nào. Bạn thử số điện thoại hoặc tên khách." : Don.X.f === "wait" ? "Không có đơn nào chưa xác nhận tiền." : Don.X.f === "due" ? "Không còn đơn nào cần hoàn tiền." : "Chưa có đơn nào ở mục này." }) }),
       /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("section", { className: "qtr-card", style: css("max-width:560px"), children: [
         /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("h2", { children: "Học viên quên mật khẩu" }),
-        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-mute", children: "Hỏi đúng tên và đơn đã mua trước khi đặt lại. App cấp mật khẩu tạm 6 số, dùng được 24 giờ. Chỉ gửi vào đúng số Zalo của tài khoản đó." }),
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-mute", children: "Hỏi đúng tên và đơn đã mua trước khi đặt lại. App cấp mật khẩu tạm 6 số, chỉ dùng một lần. Chỉ gửi vào đúng số Zalo của tài khoản đó." }),
         /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("form", { "data-odaform": "reset", className: "qtr-ra", children: [
           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("label", { className: "vh", htmlFor: "oda-ph", children: "Số điện thoại học viên" }),
           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(O, { id: "oda-ph", className: "qtr-in", type: "tel", inputMode: "numeric", placeholder: "Số điện thoại học viên", style: css("max-width:240px") }),

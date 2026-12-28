@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu e7de4efe51c02564 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 25862fc9b7f3bce0 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -221,6 +221,7 @@
         ...m.path ? { path: m.path } : {},
         ...m.full ? { full: true } : {},
         ...m.bare ? { bare: true } : {},
+        ...m.none ? { none: true } : {},
         guard: () => chan,
         re: ve,
         mount(o) {
@@ -5784,6 +5785,8 @@
     const h = A.loc.hash;
     return {
       title: "Không tìm thấy",
+      none: true,
+      /* trợ lý bé biết trang này không có (assist-open.js) */
       than: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(KhongThay, { rieng: /^#\/(thanh-toan\/don-hang|luyen-tap\/bai-mentor|dang-ky-thi)\//.test(h), khu: KHU.find((x) => h.indexOf(x[0] + "/") === 0) })
     };
   });

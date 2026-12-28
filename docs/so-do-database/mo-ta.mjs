@@ -333,7 +333,7 @@ secs[].parts[].sets | [] | Chỗ của nhóm câu TOEIC` }
 /* ================= Câu hỏi: questions.data theo từng dạng ================= */
 const CHUNG = {
   kind: ['chữ', 'Mã dạng câu'], p: ['chữ', 'Câu hỏi, lời đề'], instr: ['chữ', 'Hướng dẫn làm'], ex: ['chữ', 'Giải thích đáp án'], audio: ['chữ', 'File nghe, hoặc lời để máy đọc'], script: ['chữ', 'Lời thoại, hiện sau khi làm'], img: ['chữ, link', 'Ảnh minh họa'],
-  opts: ['chữ[]', 'Các phương án'], a: ['số', 'Đáp án đúng, đếm từ 0'], s: ['chữ', 'Câu có chỗ trống'], note: ['chữ', 'Ghi chú'], checks: ['chữ[]', 'Các ý để học viên tự kiểm'], sample: ['chữ', 'Bài mẫu'], title: ['chữ', 'Tiêu đề'], lim: ['số', 'Số giây được nói'], prep: ['số', 'Số giây chuẩn bị'],
+  opts: ['chữ[]', 'Các phương án'], a: ['số', 'Đáp án đúng, đếm từ 0'], s: ['chữ', 'Câu có chỗ trống'], note: ['chữ', 'Ghi chú'], checks: ['chữ[]', 'Các ý để học viên tự kiểm'], sample: ['chữ', 'Bài mẫu'], sampleAudio: ['chữ', 'File nghe của bài mẫu'], title: ['chữ', 'Tiêu đề'], lim: ['số', 'Số giây được nói'], prep: ['số', 'Số giây chuẩn bị'],
   blanks: ['[đáp án, cách viết khác[], phương án nhiễu[]][]', 'Đáp án từng chỗ trống {{1}}, {{2}}...'], pic: ['chữ', 'Mã hình vẽ sẵn trong app'], para: ['số', 'Câu hỏi về đoạn mấy'], ev: ['chữ', 'Câu trong bài làm chứng cho đáp án'], t: ['chữ', 'Dạng câu để thống kê: main, detail, vocab, infer...'], near: ['số', '1 là câu nghe âm gần giống nhau'], q: ['chữ', 'Câu hỏi nói'], loose: ['số', '1 là viết đủ ý thì đúng, không bắt đúng từng chữ'],
   items: ['chữ[]', 'Các câu, đúng thứ tự'], list: ['chữ[]', 'Danh sách để chọn'], dist: ['chữ[]', 'Từ gây nhiễu'], pins: ['[ngang %, dọc %, đáp án, cách khác[]][]', 'Các chỗ đánh số trên hình'], set: ['chữ', 'tf là Đúng / Sai, yn là Có / Không'], head: ['chữ[]', 'Tên các cột'], rows: ['chữ[][]', 'Các dòng của bảng'], ctx: ['chữ', 'Đoạn văn đi kèm'],
   options: ['chữ[]', 'Các lựa chọn để nói'], mind: ['chữ[]', 'Ý gợi ý quanh chủ đề'], follow: ['chữ[]', 'Câu hỏi thêm của giám khảo'], part: ['chữ', 'Tên phần thi']
@@ -373,10 +373,10 @@ qs[].chu | chữ | Chữ cái phương án, khi đề gốc không đánh A, B, 
   D('ar', 'Đọc to, app chấm phát âm', '', 'kind p s audio checks ex note instr', { s: 'Câu cần đọc' }),
   D('rd', 'Đọc đoạn văn', 'Đọc thầm rồi đọc to.', 'kind instr p s prep lim checks ex', { s: 'Đoạn cần đọc' }),
   D('pic', 'Tả tranh', '', 'kind pics instr p q prep lim checks sample', { pics: ['chữ[]', 'Mã các hình'] }),
-  D('speak', 'Nói câu trả lời', 'Soạn ý, thu âm, so với bài mẫu.', 'kind instr q lim hints checks sample note audio img', { hints: ['chữ[]', 'Gợi ý mở đầu'] }),
+  D('speak', 'Nói câu trả lời', 'Soạn ý, thu âm, so với bài mẫu.', 'kind instr q lim hints checks sample sampleAudio note audio img', { hints: ['chữ[]', 'Gợi ý mở đầu'] }),
   D('write', 'Viết câu trả lời', '', 'kind instr prompt min max checks sample note lim', { prompt: ['chữ', 'Đề bài'], min: ['số', 'Số từ ít nhất'], max: ['số', 'Số từ nhiều nhất'], lim: 'Số ký tự nhiều nhất' }),
   D('mw', 'Viết nhiều ô', 'Như Writing Part 2, 3 của APTIS.', 'kind instr p sit boxes checks ex', { sit: ['chữ', 'Tình huống'], boxes: ['[tên, câu hỏi, từ ít nhất, từ nhiều nhất, bài mẫu][]', 'Các ô cần viết'] }),
-  D('cards', 'Thẻ từ vựng', 'Không chấm.', 'kind instr items p note', { items: ['[từ, nghĩa, ví dụ, dịch ví dụ, file nghe][]', 'Các thẻ, mỗi thẻ 3 hoặc 5 phần'] }),
+  D('cards', 'Thẻ từ vựng', 'Không chấm.', 'kind instr items p note audio', { items: ['[từ, nghĩa, ví dụ, dịch ví dụ, file nghe][]', 'Các thẻ, mỗi thẻ 3 hoặc 5 phần'] }),
   D('theory', 'Lý thuyết', 'Có thể kèm một câu hỏi nhỏ.', 'kind instr title head rows note p opts a ex s'),
   D('dialogue', 'Hội thoại', 'Đọc hội thoại rồi trả lời.', 'kind instr lines p opts a ex', { lines: ['[người nói, câu][]', 'Lời thoại'] }),
   D('tvideo', 'Video tương tác (TOEIC)', 'Video chia đoạn, hết đoạn thì hỏi. Trả lời đúng hay sai đi tới đoạn khác nhau.', 'kind fast p instr src ex', { fast: ['đúng/sai', 'Cho tua nhanh'], p: 'Tên video', src: ['chữ, link', 'File video'], '+': `
