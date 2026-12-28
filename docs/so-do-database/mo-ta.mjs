@@ -29,7 +29,7 @@ export const BANG = {
   app_tests: { ten: 'Đề Luyện tập, đề Thi thử', mo: 'Cả 3 kho đề VSTEP, TOEIC, APTIS nằm ở bảng này, chia bằng cột exam.', cot: {
     loai: 'de là đề Luyện tập, thi là đề Thi thử', id: 'Mã đề, vd reading-1, mix-toeic-450-1', pos: 'Thứ tự hiện trên app', exam: 'Đề thuộc kho nào: VSTEP, TOEIC, APTIS. Máy chủ tự tính mỗi lần xuất bản', skill: 'reading, listening, writing, speaking, core, mixed (Tổng hợp). Đề Thi thử để trống', course_id: 'Khóa mà đề đi kèm. Chưa có khóa ngoại',
     title: 'Tên đề', data: 'Phần còn lại của đề: bài đọc, đề Viết, thời gian. Câu hỏi nằm ở app_questions', rev: 'Bản xuất bản gần nhất đã đổi đề này', by_name: 'Người sửa gần nhất', updated_at: 'Lúc sửa gần nhất' } },
-  app_lessons_mo_coi: { ten: 'Bài học không còn khóa', mo: 'Bản cất giữ lúc nâng cấp lên phiên bản 3, đang trống. App không đọc bảng này.', cot: {
+  app_lessons_mo_coi: { ten: 'Bài học không còn khóa', mo: 'Bản cất giữ lúc nâng cấp lên phiên bản 3. Database mới dựng thì trống. App không đọc bảng này.', cot: {
     course_id: 'Mã khóa đã mất', id: 'Mã bài', pos: 'Thứ tự', no: 'Số buổi', title: 'Tên bài', data: 'Giống app_lessons.data', rev: 'Bản xuất bản', by_name: 'Người sửa', updated_at: 'Lúc sửa', luc: 'Lúc chuyển sang bảng này' } },
 
   app_content_versions: { ten: 'Các bản đã xuất bản', mo: 'Mỗi lần bấm Xuất bản thêm một dòng. Dòng mới nhất là bản học viên đang dùng.', cot: {
@@ -44,16 +44,16 @@ export const BANG = {
     u: 'Mã mục đã nhập', bam: 'Dấu nội dung lúc nhập', file: 'Nhập từ file nào', moi: 'Nguồn có bản mới nhưng mục đã sửa tay nên giữ', at: 'Lúc nhập' } },
 
   app_accounts: { ten: 'Tài khoản học viên', mo: 'Mỗi học viên một dòng: đăng nhập và dữ liệu học. Thông tin cá nhân nằm ở app_profiles; trong data chỉ còn tên, số, email người mua ghi kèm từng đơn.', cot: {
-    id: 'Mã tài khoản, tự tăng, không bao giờ đổi', phone: 'Số đăng nhập, không trùng. Đổi số thì dữ liệu ở bảng khác vẫn nối đúng vì nối bằng id', pass_hash: 'Mật khẩu đã băm (scrypt), không đọc ngược được', temp_hash: 'Mật khẩu tạm đã băm, trung tâm cấp', temp_at: 'Lúc cấp mật khẩu tạm, dùng được 24 giờ', temp_used_at: 'Lúc vào bằng mật khẩu tạm mà chưa đổi',
+    id: 'Mã tài khoản, tự tăng, không bao giờ đổi', phone: 'Số đăng nhập, không trùng. Bảng khác nối bằng id, không nối bằng số này', pass_hash: 'Mật khẩu đã băm (scrypt), không đọc ngược được', temp_hash: 'Mật khẩu tạm đã băm, trung tâm cấp', temp_at: 'Lúc cấp mật khẩu tạm, dùng được 24 giờ', temp_used_at: 'Lúc vào bằng mật khẩu tạm mà chưa đổi',
     devices: 'Mã 8 máy gần nhất đăng nhập đúng', owned: 'Khóa đang có, ghi bằng chữ cho người đọc', rev: 'Số lần lưu, để hai máy không đè nhau', data: 'Dữ liệu học, khóa đã mua, đơn, Mentor còn lại...', created_at: 'Lúc tạo', updated_at: 'Lúc lưu gần nhất' } },
   app_profiles: { ten: 'Thông tin cá nhân học viên', mo: 'Quan hệ 1 - 1 với app_accounts: mỗi tài khoản đúng một hồ sơ, xóa tài khoản thì hồ sơ xóa theo.', cot: {
-    id: 'Chung với app_accounts.id', name: 'Họ tên lúc đăng ký', call_name: 'Tên hiển thị, vd Lan', full_name: 'Họ và tên đầy đủ, học viên sửa ở trang Hồ sơ', contact_phone: 'Số điện thoại liên hệ, có thể khác số đăng nhập', email: 'Email nhận biên nhận',
+    id: 'Chung với app_accounts.id', name: 'Họ tên lúc đăng ký', call_name: 'Tên hiển thị, vd Lan', full_name: 'Họ và tên đầy đủ, học viên sửa ở trang Hồ sơ', contact_phone: 'Số điện thoại liên hệ, có thể khác số đăng nhập', email: 'Email học viên điền ở trang Hồ sơ',
     exam_date: 'Ngày thi dự kiến của kỳ thi đang theo', goals: 'Trình độ mục tiêu từng kỳ thi', updated_at: 'Lúc app lưu hồ sơ gần nhất. Trống là thông tin cá nhân chưa tách khỏi app_accounts.data' } },
   app_account_grants: { ten: 'Khóa trung tâm cấp', mo: 'Cấp được trước khi số đó có tài khoản.', cot: {
     id: 'Mã lượt cấp', account_id: 'Cấp cho tài khoản nào. Trống là số đó chưa có tài khoản, tài khoản lưu lần đầu thì tự điền', phone: 'Số điện thoại lúc cấp', exam: 'Cấp gói kỳ thi nào', months: 'Số tháng, 0 đến 36', mentor_days: 'Số ngày Mentor, 0 đến 60', reason: 'Lý do cấp', by_name: 'Người cấp', created_at: 'Lúc cấp', received_at: 'Lúc app của học viên nhận' } },
   app_orders: { ten: 'Đơn chuyển khoản', mo: 'Học viên quét QR, nhân viên xác nhận đã nhận tiền.', cot: {
     id: 'Mã đơn', token_hash: 'Mã riêng của đơn đã băm, để đúng người mua mới xem được', status: 'wait chờ tiền, paid đã nhận, off đã hủy', total: 'Số tiền phải chuyển, đồng', ref: 'Nội dung chuyển khoản', name: 'Tên người mua', phone: 'Số điện thoại người mua', email: 'Email', what: 'Mua gì, ghi bằng chữ',
-    got: 'Số tiền đã nhận khi chuyển thiếu hoặc đơn hủy', why: 'Lý do hủy, lý do chuyển thiếu', refunded: 'Số tiền đã hoàn', refund_by: 'Người hoàn tiền', done_by: 'Người xác nhận hoặc hủy', created_at: 'Lúc đặt', said_at: 'Lúc học viên báo đã chuyển', lack_at: 'Lúc báo chuyển thiếu', done_at: 'Lúc xác nhận hoặc hủy', refund_at: 'Lúc hoàn tiền' } },
+    got: 'Số tiền đã nhận khi chuyển thiếu hoặc đơn hủy', why: 'Lý do hủy, học viên đọc được', refunded: 'Số tiền đã hoàn', refund_by: 'Người hoàn tiền', done_by: 'Người xác nhận hoặc hủy', created_at: 'Lúc đặt', said_at: 'Lúc học viên báo đã chuyển', lack_at: 'Lúc báo chuyển thiếu', done_at: 'Lúc xác nhận hoặc hủy', refund_at: 'Lúc hoàn tiền' } },
 
   app_exam_regs: { ten: 'Hồ sơ đăng ký thi', mo: 'Tự xóa sau 12 tháng kể từ lần cập nhật cuối.', cot: {
     id: 'Mã hồ sơ', owner: 'Học viên nào, là mã ẩn danh đi theo tài khoản. Khách chưa đăng nhập thì theo máy', exam: 'Kỳ thi', status: 'received đã nhận, finding đang tìm lịch, agree chờ học viên đồng ý, registered đã đăng ký, scored có điểm, fix cần sửa, cancelled đã hủy', id_no_enc: 'Số giấy tờ đã mã hóa AES-256-GCM', data: 'Thông tin thí sinh, tuần muốn thi, lịch, điểm', created_at: 'Lúc gửi', updated_at: 'Lúc cập nhật gần nhất' } },
@@ -74,13 +74,14 @@ export const BANG = {
   app_migrations: { ten: 'Sổ nâng cấp database', mo: 'Database đang ở phiên bản nào.', cot: { name: 'Tên file nâng cấp', sum: 'Dấu nội dung file, để biết file bị sửa', at: 'Lúc chạy', so: 'Số phiên bản, lấy từ tên file', ms: 'Chạy mất bao lâu, mili giây', app_v: 'Bản app nào chạy' } }
 };
 
-/* Liên hệ có thật nhưng database chưa khai khóa ngoại (code tự khớp) */
+/* Liên hệ có thật nhưng database chưa khai khóa ngoại (code tự khớp): [từ, tới, nghĩa, tới đâu nói bằng chữ khi trỏ tới nhiều bảng] */
 export const LIEN = [
   ['app_tests.course_id', 'app_courses.id', 'đề đi kèm khóa nào'],
   ['app_courses.rev', 'app_content_versions.id', 'bản xuất bản đổi gần nhất'], ['app_lessons.rev', 'app_content_versions.id', 'bản xuất bản đổi gần nhất'], ['app_tests.rev', 'app_content_versions.id', 'bản xuất bản đổi gần nhất'], ['app_content_packs.rev', 'app_content_versions.id', 'gói dựng cho bản nào'],
   ['app_orders.id', 'app_accounts.data', 'mã đơn nằm trong dữ liệu của học viên đã mua'],
-  ['app_exam_regs.owner', 'app_accounts.data', 'băm từ itts-mq-uid'], ['app_homework.owner', 'app_accounts.data', 'băm từ itts-mq-uid'], ['app_mentor_entries.owner', 'app_accounts.data', 'băm từ itts-mq-uid'], ['app_mentor_asks.owner', 'app_accounts.data', 'băm từ itts-mq-uid'], ['app_mentor_credits.owner', 'app_accounts.data', 'băm từ itts-mq-uid'],
-  ['app_mentor_credits.entry', 'app_mentor_entries.id', 'bù cho lượt nào'], ['app_content_drafts.u', 'app_content_src.u', 'cùng cách đặt mã mục'], ['app_content_log.u', 'app_content_src.u', 'cùng cách đặt mã mục']
+  ['app_exam_regs.owner', 'app_accounts.data', 'băm từ mã riêng của học viên (itts-mq-uid) nằm trong data'], ['app_homework.owner', 'app_accounts.data', 'băm từ mã riêng của học viên (itts-mq-uid) nằm trong data'], ['app_mentor_entries.owner', 'app_accounts.data', 'băm từ mã riêng của học viên (itts-mq-uid) nằm trong data'], ['app_mentor_asks.owner', 'app_accounts.data', 'băm từ mã riêng của học viên (itts-mq-uid) nằm trong data'], ['app_mentor_credits.owner', 'app_accounts.data', 'băm từ mã riêng của học viên (itts-mq-uid) nằm trong data'],
+  ['app_mentor_credits.entry', 'app_mentor_entries.id', 'bù cho lượt nào'], ['app_account_grants.phone', 'app_accounts.phone', 'dùng khi account_id còn trống'],
+  ...['drafts', 'log', 'src'].map((x) => [`app_content_${x}.u`, 'app_lessons.id', 'mã ghép: khoa:<khóa>, bai:<khóa>:<bài>, de:<đề>, thi:<đề>', 'khóa, bài học hoặc đề']), ['app_content_packs.ten', 'app_courses.id', 'mã khóa nằm trong tên gói']
 ];
 
 /* ================= Mảnh dùng chung ================= */

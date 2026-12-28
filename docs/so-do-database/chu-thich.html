@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chú thích database app</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+<!-- Bản để in, để xuất ảnh: mỗi nhóm bảng một tờ. Chữ lấy từ du-lieu.js (mo-ta.mjs, vi-sao.mjs). Xuất ảnh: cd next && npm run so-do-anh -- <thư mục> -->
+<style>
+:root{--chu:#1D2430;--mo:#566074;--ke:#E0E4EA;--nhat:#F3F5F8;--ma:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:#F6F7F9;color:var(--chu);font:400 15px/1.45 Lexend,system-ui,sans-serif}
+.to{width:1640px;padding:40px;margin:0 auto}.to+.to{border-top:1px solid var(--ke)}
+h1{font-size:30px;line-height:1.25;margin:0;font-weight:700}h1+p{margin:4px 0 0;font-size:17px;color:var(--mo)}h2{font-size:22px;margin:36px 0 12px;font-weight:600}
+.cg{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:18px;font-size:14px;color:var(--mo)}
+.gt{margin:10px 0 0;font-size:14px;color:var(--mo)}.gt b{font-weight:600}.cg span{display:inline-flex;gap:8px;align-items:center}
+.n{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12.5px;font-weight:600;line-height:1.55;white-space:nowrap}
+.PK{background:#1D2430;color:#fff}.FK{background:#D9E6FB;color:#143F86}.trung{background:#FCEBC5;color:#6B4700}.thua{background:#E3E6EB;color:#3D4554}.ngam{background:#DCEFEA;color:#0C5546}.xem{background:#FBDDE0;color:#8E0F1A}
+.b{background:#fff;border:1px solid var(--ke);border-radius:16px;margin-top:22px;overflow:hidden}
+.d{padding:18px 22px 14px;background:var(--nhat)}.d h3{margin:0;font-size:20px;font-weight:600}.d h3 code{font-size:19px;font-weight:700;margin-right:10px}.d>p{margin:3px 0 0;color:var(--mo)}
+.kh{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin-top:12px;font-size:14px}.kh>div:nth-child(odd){padding-top:1px}
+code{font-family:var(--ma);font-size:.93em;font-weight:600;overflow-wrap:anywhere}.p{color:var(--mo)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th{text-align:left;font-weight:500;font-size:13px;color:var(--mo);padding:9px 14px 8px 0;border-bottom:1px solid var(--ke)}td{vertical-align:top;padding:9px 16px 9px 0;border-bottom:1px solid var(--ke);overflow-wrap:break-word}tr:last-child td{border-bottom:0}th:first-child,td:first-child{padding-left:22px}
+td code{font-size:14px}td .n{margin-right:5px}.k{font-family:var(--ma);font-size:13px;color:var(--mo)}.k small{display:block;font:400 12.5px/1.4 Lexend,sans-serif}.nk{display:block;margin-top:4px}
+.c1{width:210px}.c2{width:178px}.c4{width:398px}.c5{width:370px}
+.y{display:grid;grid-template-columns:1fr 1fr;gap:16px}.y>div{background:#fff;border:1px solid var(--ke);border-radius:16px;padding:18px 22px}.y h3{margin:0 0 6px;font-size:17px;font-weight:600}.y p{margin:0}.y p+p{margin-top:8px}
+</style>
+</head>
+<body>
+<script src="du-lieu.js"></script>
+<script>
+{
+const D = window.SO_DO, e = (s) => String(s ?? '').replace(/[&<>"]/g, (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[x]), n = (l, c) => `<span class="n ${l}">${c}</span>`;
+const NHAN = { trung: 'Trùng', thua: 'Không dùng', ngam: 'Nối ngầm', xem: 'Nên xem lại' }, B = Object.entries(D.bang), cot = B.flatMap(([, b]) => b.cot), that = D.lien.filter((l) => l.that), dem = (l) => cot.filter((c) => c.co && c.co[0] === l).length;
+const toi = (l) => (l.nh ? e(l.nh) : `<code>${e(l.toi)} (${e(l.cotToi)})</code>`), pk = (b) => b.cot.filter((c) => c.pk).map((c) => c.c).join(' + ');
+/* Tự tăng, mặc định: nói bằng chữ thường */
+const them = (c) => [c.nul ? 'được để trống' : '', c.md === 'tự tăng' ? 'tự tăng' : /^now\(\)/.test(c.md) ? 'tự ghi giờ hiện tại' : c.md && c.md !== "''" ? 'mặc định ' + c.md : ''].filter(Boolean).join(', ');
+const noi = (t, l) => `<div>${n(l.that ? 'FK' : 'ngam', l.that ? 'Khóa ngoại' : 'Nối ngầm')}</div><div><code>${e(l.cot)}</code> trỏ tới ${toi(l)}<span class="p">${l.that ? (l.xoa ? '. Xóa dòng gốc thì dòng này xóa theo' : l.tu === 'app_accounts' ? '. Tài khoản còn thì không xóa riêng hồ sơ được' : '. Còn dòng này thì không xóa được dòng gốc') : '. ' + e(l.y[0].toUpperCase() + l.y.slice(1))}</span></div>`;
+const the = (t) => { const b = D.bang[t], L = D.lien.filter((l) => l.tu === t), p = pk(b);
+  return `<div class="b"><div class="d"><h3><code>${t}</code>${e(b.ten)}</h3><p>${e(b.mo)}</p><div class="kh"><div>${n('PK', 'Khóa chính')}</div><div>${p ? `<code>${p}</code><span class="p">. ` : '<span class="p">'}${e(b.vk)}</span></div>${L.map((l) => noi(t, l)).join('')}${L.some((l) => l.that) ? '' : `<div>${n('FK', 'Khóa ngoại')}</div><div class="p">Không có</div>`}</div></div>
+  <table><colgroup><col class="c1"><col class="c2"><col><col class="c4"><col class="c5"></colgroup><thead><tr><th>Trường</th><th>Kiểu</th><th>Ý nghĩa</th><th>Vì sao cần</th><th>Ghi chú</th></tr></thead><tbody>${b.cot.map((c) => `<tr><td><code>${e(c.c)}</code>${c.pk || c.fk ? `<span class="nk">${c.pk ? n('PK', 'PK') : ''}${c.fk ? n('FK', 'FK') : ''}</span>` : ''}</td><td class="k">${e(c.k)}<small>${e(them(c))}</small></td><td>${e(c.mo)}</td><td>${e(c.vs)}</td><td>${c.co ? n(c.co[0], NHAN[c.co[0]]) + e(c.co[1]) : ''}</td></tr>`).join('')}</tbody></table></div>`; };
+/* Nhóm nhiều trường thì chia hai tờ để ảnh không quá dài */
+const chia = (L) => { const so = (t) => D.bang[t].cot.length, T = L.reduce((a, t) => a + so(t), 0), R = [[]]; let n0 = 0; for (const t of L) { if (T > 40 && R.length === 1 && n0 && n0 + so(t) / 2 > T / 2) R.push([]); R.at(-1).push(t); n0 += so(t); } return R; };
+const cg = `<div class="cg"><span>${n('PK', 'PK')}Khóa chính</span><span>${n('FK', 'FK')}Khóa ngoại thật, database tự kiểm</span><span>${n('ngam', 'Nối ngầm')}Có liên hệ nhưng chỉ code biết, database không kiểm</span><span>${n('trung', 'Trùng')}Giá trị đã có ở chỗ khác</span><span>${n('thua', 'Không dùng')}App không đọc</span><span>${n('xem', 'Nên xem lại')}Thiết kế nên cân nhắc</span></div><p class="gt"><b>Kiểu dữ liệu:</b> text là chữ, int và bigint là số nguyên, timestamptz là ngày giờ, date là ngày, boolean là đúng hoặc sai, json và jsonb là một ô chứa nhiều trường con, bytea là file, có [] là danh sách. <b>Băm</b> là đổi thành chuỗi không đọc ngược lại được.</p>`;
+document.body.insertAdjacentHTML('afterbegin', `<div class="to" id="tong"><h1>Database app The Tutors: khóa chính, khóa ngoại</h1><p>${B.length} bảng, ${cot.length} trường, ${that.length} khóa ngoại thật. ${dem('ngam')} trường nối ngầm, ${dem('trung')} trường trùng, ${dem('thua')} trường không dùng, ${dem('xem')} trường nên xem lại.</p>${cg}
+<div class="b"><table><colgroup><col style="width:230px"><col style="width:220px"><col style="width:260px"><col style="width:490px"><col></colgroup><thead><tr><th>Bảng</th><th>Để làm gì</th><th>Khóa chính</th><th>Khóa ngoại thật</th><th>Nối ngầm, chưa có khóa ngoại</th></tr></thead><tbody>${D.nhom.flatMap((g) => g.bang).map((t) => { const L = D.lien.filter((l) => l.tu === t), f = (v) => L.filter((l) => !!l.that === v).map((l) => `<div><code>${e(l.cot)}</code> <span class="p">trỏ tới</span> ${toi(l)}</div>`).join('') || '<span class="p">Không có</span>'; return `<tr><td><code>${t}</code></td><td>${e(D.bang[t].ten)}</td><td><code>${pk(D.bang[t]) || ''}</code>${pk(D.bang[t]) ? '' : '<span class="p">Không có</span>'}</td><td>${f(true)}</td><td>${f(false)}</td></tr>`; }).join('')}</tbody></table></div></div>
+<div class="to" id="ban"><h1>Những điểm nên bàn về cấu trúc</h1><p>Xếp theo mức ảnh hưởng. Chưa đổi gì, chờ anh quyết.</p><div class="y" style="margin-top:22px">${D.ban.map(([a, b, c], i) => `<div><h3>${i + 1}. ${e(a)}</h3><p>${e(b)}</p><p><b style="font-weight:600">Có thể đổi:</b> ${e(c)}</p></div>`).join('')}</div></div>` + D.nhom.flatMap((g) => { const T = chia(g.bang); return T.map((L, i) => `<div class="to" id="${g.id}${i ? i + 1 : ''}"><h1>${e(g.ten)}${T.length > 1 ? `, tờ ${i + 1} trên ${T.length}` : ''}</h1><p>${T.length > 1 ? L.map((t) => e(D.bang[t].ten)).join(', ') : e(g.mo)}. ${L.length} bảng, ${L.reduce((a, t) => a + D.bang[t].cot.length, 0)} trường.</p>${cg}${L.map(the).join('')}</div>`); }).join(''));
+}
+</script>
+</body>
+</html>

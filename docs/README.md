@@ -11,7 +11,7 @@ Bộ tài liệu cho đội phát triển tiếp nhận bản demo app luyện t
 | 3 | [Mô tả vận hành](03-mo-ta-van-hanh.md) | Build, test, đăng bản mới, cập nhật nội dung, xử lý sự cố, URL, dữ liệu |
 | 4 | [Việc dev còn phải triển khai](04-viec-can-trien-khai.md) | Danh sách việc theo mức ưu tiên để đưa lên bản thật; việc dở ghi nhanh: [04-viec-dev-con-lam.md](04-viec-dev-con-lam.md) |
 | 5 | [Quy trình nhập tài liệu](05-quy-trinh-nhap-tai-lieu.md) | Định dạng nội dung khi import, công cụ `scripts/import-content.js`, các bước Claude làm khi nhận file Word / Excel / PDF |
-| | [Sơ đồ database](so-do-database/index.html) | Mở bằng trình duyệt: mọi bảng, cột, kiểu dữ liệu, trường trong cột JSON, 3 kho đề nằm ở đâu |
+| | [Sơ đồ database](so-do-database/index.html) | Mở bằng trình duyệt: mọi bảng, cột, kiểu dữ liệu, vì sao cần từng cột, khóa chính, khóa ngoại, trường trong cột JSON, 3 kho đề nằm ở đâu. Bản xuất ảnh: [chu-thich.html](so-do-database/chu-thich.html) |
 | | [Nhật ký](nhat-ky.md) | Mỗi ngày đã đổi gì, vì sao, còn dở gì; đọc khi cần biết một thay đổi có từ hôm nào |
 | 7 | [Đặc tả Mentor Zoom](07-dac-ta-mentor-zoom.md) | Hàng chờ gặp Mentor qua Zoom và tin nhắn hỏi Mentor: luật, bảng, API, nối Zoom Meeting SDK |
 | 8 | [Hướng dẫn nối Zoom chạy thử](08-huong-dan-noi-zoom-chay-thu.md) | Từng bước cho trung tâm: app Meeting SDK trên Zoom, Script Properties, file mentor.gs, triển khai, bật trong admin |

@@ -1,5 +1,5 @@
 /* Sơ đồ database cho người đọc: docs/so-do-database/index.html (mở thẳng bằng trình duyệt).
-   npm run so-do              đọc cấu trúc bảng và bài học trong database, ghép với lời mô tả ở docs/so-do-database/mo-ta.mjs, viết docs/so-do-database/du-lieu.js
+   npm run so-do              đọc cấu trúc bảng và bài học trong database, ghép với lời mô tả ở docs/so-do-database/mo-ta.mjs và vì sao có từng cột ở vi-sao.mjs, viết docs/so-do-database/du-lieu.js
    npm run so-do -- --kiem    chỉ kiểm: bảng, cột, trường trong bài học và đề, mục nội dung nào chưa có lời mô tả, kiểu nào ghi sai, file du-lieu.js có cũ không (thoát 1 nếu có); npm run kiem-so-do dựng database trống rồi kiểm
    Cần URL_DATABASE (hoặc TEST_DATABASE_URL) trỏ tới database đã nâng cấp và nạp bài (npm run tao-bang, npm run bai -- nap). Chỉ đọc, không ghi gì vào database.
    Phần dữ liệu học viên, máy chủ (tiến độ, đơn, Mentor...) không đọc từ database thật: lời mô tả viết tay theo code. */
@@ -12,7 +12,7 @@ import { GOC, sslDb, urlDb } from './env.mjs';
 
 const R = path.resolve(GOC, '..'), RA = path.join(R, 'docs/so-do-database'), KIEM = process.argv.includes('--kiem'), U = urlDb() || process.env.TEST_DATABASE_URL || '';
 if (!U) { console.error('✗ Chưa đặt URL_DATABASE'); process.exit(1); }
-const M = await import(pathToFileURL(path.join(RA, 'mo-ta.mjs')).href), LOI = [], loi = (s) => { if (!LOI.includes(s)) LOI.push(s); };
+const M = await import(pathToFileURL(path.join(RA, 'mo-ta.mjs')).href), V = await import(pathToFileURL(path.join(RA, 'vi-sao.mjs')).href), LOI = [], loi = (s) => { if (!LOI.includes(s)) LOI.push(s); };
 const c = new pg.Client({ connectionString: U, ssl: sslDb(U) }); await c.connect(); await c.query('set default_transaction_read_only = on');
 const hoi = async (s) => (await c.query(s)).rows;
 
@@ -25,17 +25,20 @@ const RANG = await hoi(`select r.relname t, o.contype l, pg_get_constraintdef(o.
   from pg_constraint o join pg_class r on r.oid = o.conrelid left join pg_class f on f.oid = o.confrelid where starts_with(r.relname, 'app_') and o.contype in ('p', 'f', 'c', 'u') order by 1, 2, o.conname`);
 const CHIMUC = await hoi(`select tablename t, indexname n, indexdef d from pg_indexes where starts_with(tablename, 'app_') and indexname !~ '_pkey$' order by 1, 2`);
 const GON = { 'timestamp with time zone': 'timestamptz', integer: 'int' }, bangDb = [...new Set(COT.map((x) => x.t))];
+for (const t of bangDb) if (!V.KHOA[t]) loi(`bảng ${t} chưa ghi vì sao chọn khóa chính (vi-sao.mjs)`);
+for (const [t, B] of Object.entries(V.VI_SAO)) for (const k of Object.keys(B)) if (!COT.some((x) => x.t === t && x.c === k)) loi(`vi-sao.mjs có cột ${t}.${k} nhưng database không có`);
+for (const k of Object.keys(V.CO)) if (!COT.some((x) => x.t + '.' + x.c === k)) loi(`vi-sao.mjs đánh dấu ${k} nhưng database không có`);
 for (const t of bangDb) if (!M.BANG[t]) loi(`bảng ${t} chưa có lời mô tả`);
 for (const t of Object.keys(M.BANG)) if (!bangDb.includes(t)) loi(`mô tả bảng ${t} nhưng database không có`);
 for (const t of bangDb) if (M.NHOM.filter((g) => g.bang.includes(t)).length !== 1) loi(`bảng ${t} chưa xếp vào đúng một nhóm`);
 const bang = Object.fromEntries(bangDb.map((t) => {
   const B = M.BANG[t] || { cot: {} }, ra = RANG.filter((x) => x.t === t), pk = (ra.find((x) => x.l === 'p') || {}).cot || [], fk = ra.filter((x) => x.l === 'f'), L = COT.filter((x) => x.t === t);
-  for (const x of L) if (!B.cot[x.c]) loi(`cột ${t}.${x.c} chưa có lời mô tả`);
+  for (const x of L) { if (!B.cot[x.c]) loi(`cột ${t}.${x.c} chưa có lời mô tả`); if (!V.VI_SAO[t]?.[x.c]) loi(`cột ${t}.${x.c} chưa ghi vì sao cần (vi-sao.mjs)`); }
   for (const k of Object.keys(B.cot)) if (!L.some((x) => x.c === k)) loi(`mô tả cột ${t}.${k} nhưng database không có`);
-  return [t, { ten: B.ten, mo: B.mo, cot: L.map((x) => { const f = fk.find((y) => y.cot.includes(x.c)); return { c: x.c, k: GON[x.k] || x.k, nul: x.nul, md: x.tu ? 'tự tăng' : x.sinh ? 'tính từ name' : x.md.replace(/::[\w ]+(\[\])?/g, ''), pk: pk.includes(x.c), ...(f ? { fk: f.toi + '.' + f.cottoi[f.cot.indexOf(x.c)] } : {}), mo: B.cot[x.c] }; }),
+  return [t, { ten: B.ten, mo: B.mo, vk: V.KHOA[t], cot: L.map((x) => { const f = fk.find((y) => y.cot.includes(x.c)); return { c: x.c, k: GON[x.k] || x.k, nul: x.nul, md: x.tu ? 'tự tăng' : x.sinh ? 'tính từ name' : x.md.replace(/::[\w ]+(\[\])?/g, ''), pk: pk.includes(x.c), ...(f ? { fk: f.toi + '.' + f.cottoi[f.cot.indexOf(x.c)] } : {}), mo: B.cot[x.c], vs: V.VI_SAO[t]?.[x.c], ...(V.CO[t + '.' + x.c] ? { co: V.CO[t + '.' + x.c] } : {}) }; }),
     rang: ra.filter((x) => x.l === 'c' || x.l === 'u').map((x) => x.d), chimuc: CHIMUC.filter((x) => x.t === t).map((x) => x.d.replace(/^CREATE /, '').replace(/ON public\.\w+ USING btree /, '').replace('INDEX ', '')) }];
 }));
-const lien = [...RANG.filter((x) => x.l === 'f').map((x) => ({ tu: x.t, cot: x.cot.join(', '), toi: x.toi, cotToi: x.cottoi.join(', '), that: 1, xoa: /ON DELETE CASCADE/.test(x.d) ? 1 : 0 })), ...M.LIEN.map(([a, b, y]) => { const [t, k] = a.split('.'), [t2, k2] = b.split('.'); for (const [p, q] of [[t, k], [t2, k2]]) if (!COT.some((x) => x.t === p && x.c === q)) loi(`liên hệ trỏ tới cột không có: ${p}.${q}`); return { tu: t, cot: k, toi: t2, cotToi: k2, y }; })];
+const lien = [...RANG.filter((x) => x.l === 'f').map((x) => ({ tu: x.t, cot: x.cot.join(', '), toi: x.toi, cotToi: x.cottoi.join(', '), that: 1, xoa: /ON DELETE CASCADE/.test(x.d) ? 1 : 0 })), ...M.LIEN.map(([a, b, y, nh]) => { const [t, k] = a.split('.'), [t2, k2] = b.split('.'); for (const [p, q] of [[t, k], [t2, k2]]) if (!COT.some((x) => x.t === p && x.c === q)) loi(`liên hệ trỏ tới cột không có: ${p}.${q}`); return { tu: t, cot: k, toi: t2, cotToi: k2, y, ...(nh ? { nh } : {}) }; })];
 
 /* ---------- Trường trong cột JSON: đối chiếu lời mô tả với dữ liệu thật ---------- */
 const doan = (p) => p.replace(/\[\]/g, '.[]').split('.').filter(Boolean);
@@ -92,10 +95,10 @@ const kieu = (k) => String(k || '').split(/(\[\]|[[\]{}|():,]| hoặc )/).map((s
 const dong = (L) => L.map((d) => { if (d[0] === '#') return { g: d.slice(2) }; const [p, k, y] = d.split(' | '); return { p, k: kieu(k), y }; });
 const json = Object.entries(J).map(([id, j]) => ({ id, ten: j.ten, o: j.o || '', mo: j.mo || '', n: j.n, bang: j.bang || (/^app_\w+/.exec(id) || /^app_\w+/.exec(j.o || '') || ['app_accounts'])[0], cay: dong(j.cay) }));
 const cau = Object.values(C).map(({ id, ten, mo, o, kieu: k, cay: L, n }) => ({ id, ten, mo: mo || '', o: o || '', k: k ? kieu(k) : '', n, cay: dong(L) }));
-const D = { pb: dem.pb, dem, nhom: M.NHOM, bang, lien, kho, json, cau, nd: nd.map((x) => ({ ...x, k: kieu(x.k), cay: x.cay.map((y) => ({ ...y, k: kieu(y.k) })) })), may: M.TREN_MAY };
+const D = { pb: dem.pb, dem, nhom: M.NHOM, bang, lien, kho, json, cau, nd: nd.map((x) => ({ ...x, k: kieu(x.k), cay: x.cay.map((y) => ({ ...y, k: kieu(y.k) })) })), may: M.TREN_MAY, ban: V.BAN };
 const chu = '/* SINH RA bởi next/scripts/so-do.mjs (cd next && npm run so-do). Sửa lời mô tả ở mo-ta.mjs, không sửa file này */\nwindow.SO_DO = {\n' + Object.entries(D).map(([k, v]) => `${JSON.stringify(k)}: ${Array.isArray(v) && v.length ? '[\n' + v.map((x) => JSON.stringify(x)).join(',\n') + '\n]' : JSON.stringify(v)}`).join(',\n') + '\n};\n';
 const file = path.join(RA, 'du-lieu.js'), cu = existsSync(file) ? readFileSync(file, 'utf8') : '';
-if (KIEM) { if (readdirSync(path.join(GOC, 'bang')).filter((x) => x.endsWith('.sql')).length !== dem.pb) loi('database thử chưa ở phiên bản mới nhất'); const goc = (x) => JSON.stringify([x.pb, x.nhom, x.bang, x.lien, x.json.map(({ n, ...y }) => y), x.cau.map(({ n, ...y }) => y), x.may]); /* số đề, số câu đổi theo OLMS mỗi sáng nên không tính là cũ */
+if (KIEM) { if (readdirSync(path.join(GOC, 'bang')).filter((x) => x.endsWith('.sql')).length !== dem.pb) loi('database thử chưa ở phiên bản mới nhất'); const goc = (x) => JSON.stringify([x.pb, x.nhom, x.bang, x.lien, x.json.map(({ n, ...y }) => y), x.cau.map(({ n, ...y }) => y), x.may, x.ban]); /* số đề, số câu đổi theo OLMS mỗi sáng nên không tính là cũ */
   if (!cu || goc(JSON.parse(cu.slice(cu.indexOf('{'), cu.lastIndexOf('}') + 1))) !== goc(JSON.parse(JSON.stringify(D)))) loi('docs/so-do-database/du-lieu.js đã cũ: chạy npm run so-do rồi đẩy lên'); } else writeFileSync(file, chu);
 const dongDem = `${bangDb.length} bảng, ${COT.length} cột, ${json.reduce((a, x) => a + x.cay.filter((y) => y.p).length, 0) + cau.reduce((a, x) => a + x.cay.length, 0)} trường JSON, ${nd.length} mục nội dung`;
 LOI.slice(0, 60).forEach((x) => console.log('✗', x)); if (LOI.length > 60) console.log(`… và ${LOI.length - 60} chỗ nữa`);
