@@ -184,7 +184,7 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
               mood="hi"
               tren={t(dang(moi) ? 'hzTestGo' : 'hzTestK')}
               ten={moi.title}
-              phu={[A.skMeta(moi.skill).name, t(moi.skill === 'mixed' ? 'tcAbout' : 'tcMins', { phut: moi.mins })].join(' · ')}
+              phu={[A.skMeta(moi.kn || moi.skill).name, t(moi.skill === 'mixed' ? 'tcAbout' : 'tcMins', { phut: moi.mins })].join(' · ')}
               nut={
                 <button className="btn b-r" data-start={moi.id} onClick={() => vao(moi)}>
                   {t(dang(moi) ? 'mixGo' : 'hzStart') + ' '}

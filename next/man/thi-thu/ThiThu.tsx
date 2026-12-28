@@ -141,7 +141,7 @@ function ThiThu({ ky, thieu }: { ky: string; thieu?: string }) {
             <NutSoSai loai="m" ky={ky} tour="wrongbook" />
           </div>
           <div className={'grp-flow' + (!olms.length && G.every((g) => g.list.length < 2) ? ' g1' : '')}>
-            {giuDe.length ? <NhomDe loai="m" ky={ky} ten={t('mkGiu')} phu={t('mkGiuS') + ' · '} ds={giuDe} the={the} /> : null}
+            {giuDe.length ? <NhomDe loai="m" ky={ky} ten={t('mkGiu')} phu="" moTa={t('mkGiuS') + '.'} ds={giuDe} the={the} /> : null}
             {conDe.length ? (
               <NhomDe
                 loai="m"

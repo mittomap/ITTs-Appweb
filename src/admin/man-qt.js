@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 8d1b5f582f5c8e20 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 0b79631ce77a86a7 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -7142,12 +7142,21 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
   function practiceMain() {
     const r = St.R;
     const cg = St.curGroup("p"), inG = (t) => St.courseOfT(t) === cg;
+    const trich = /vstep|aptis/i.test(String(cg)) && /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("p", { className: "st-note", "data-trich": "", children: [
+      "Đề Luyện tập VSTEP, APTIS app tự trích từ ",
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("a", { href: St.H.t(), children: "đề Thi thử" }),
+      ", nên con số ở đây chỉ đếm đề soạn thêm. Muốn sửa câu thì sửa ở đề Thi thử. Chọn đề nào làm đề mini, đề nào để dành thì vào",
+      " ",
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("a", { href: "#/quy-tac-hoc", children: "Quy tắc học" }),
+      "."
+    ] });
     if (!r.sk)
       return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
         head(
           "Luyện tập · " + St.cshort(cg),
           "Đề luyện của khóa này theo từng kỹ năng, và đề Tổng hợp trộn nhiều dạng bài. Chọn khóa khác ở cây bên trái; mỗi đề đổi được khóa ở mục Thuộc khóa."
         ),
+        trich,
         /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "st-cards", children: St.skillsOf(cg).map(([k, n], iK) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("a", { className: "st-ccard", href: St.H.l(k), "data-pc": cg, children: [
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "st-pill", children: n }),
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: chuoi`${W.PRACTICE.filter((t) => t.skill === k && inG(t)).length} đề` }),
@@ -7159,6 +7168,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
     if (!T || T.skill !== r.sk) {
       return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
         head("Luyện tập · " + St.cshort(cg) + " · " + St.SKN[r.sk], "Bấm một đề để soạn. Thêm đề mới bằng nút +, đề mới thuộc khóa đang chọn."),
+        trich,
         card(
           "Các đề " + St.SKN[r.sk],
           /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "st-sess", children: [

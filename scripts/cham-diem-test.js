@@ -88,7 +88,7 @@ const Q = require('../src/js/qt.js');
       await p.click('[data-pchk="0"]'); ok(await p.locator('.fb.some').count() === 1 && /2\/3 ý/.test(await p.innerText('.fb.some')), N + 'câu đúng một phần báo 2/3 ý');
       await p.click('[data-q="1:0"]'); await p.click('[data-act=submit]'); const t = await p.innerText('.rl-score'); ok(/3\/4 ý/.test(t) && /7[.,]5/.test(t), N + 'điểm = ý đúng / tổng ý', t);
       await shot(p, 'luyen-tap-' + w);
-      await p.evaluate(() => { location.hash = App.url.practiceWrong(); }); await p.waitForSelector('.ws-page');
+      await p.evaluate(() => { location.hash = App.url.practiceWrong(); }); await p.waitForSelector('.ws-page'); await p.locator('.ws-page button', { hasText: /^\s*Đề thử\s*$/ }).first().click(); /* nhiều câu sai thì sổ chia trang: lọc đúng đề thử */
       const cd = p.locator('.ws-card', { hasText: 'Đề thử · ' }).first(); ok(/Đúng 2\/3 ý/.test(await cd.innerText()), N + 'sổ câu sai ghi Đúng 2/3 ý');
       if (!await cd.evaluate((x) => x.open)) await cd.locator('summary').first().click(); await cd.locator('[data-wb^="redo"]').click(); await p.waitForSelector('.ws-qx select');
       ok(await p.locator('.ws-qx select').count() === 3, N + 'làm lại trong sổ đúng dạng câu gốc'); for (const [i, v] of [[0, '0'], [1, '2'], [2, '1']]) await p.locator('.ws-qx select').nth(i).selectOption(v);
@@ -136,7 +136,7 @@ const Q = require('../src/js/qt.js');
     const [p, errs, c] = await open(1440, 900), N = 'trình soạn: ';
     try {
       await p.goto(BASE + 'admin.html#/soan/thi-thu'); await p.waitForFunction(() => window.App && App.MOCKS); await p.evaluate(THEM);
-      const mi = await p.evaluate((m) => App.MOCKS.findIndex((x) => x.id === m), MID);
+      const mi = await p.evaluate((m) => { const W = App.adm.W.MOCKS; if (!W.some((x) => x.id === m)) W.push(JSON.parse(JSON.stringify(App.MOCKS.find((x) => x.id === m)))); return W.findIndex((x) => x.id === m); }, MID);
       await p.evaluate((h) => { location.hash = h; }, '#/soan/thi-thu/' + mi + '/1/1/0'); await p.waitForSelector('#st-kind'); ok(await p.inputValue('#st-kind') === 'seq', N + 'mở câu sắp xếp trong đề thi thử'); ok(await p.locator('.st-fit').count() === 0, N + 'dạng có trong đề APTIS thật: không nhắc'); await shot(p, 'admin-thi-thu');
       const n0 = await p.locator('.st-strip').nth(1).locator('a.st-tile').count(), S = p.locator('.st-strip').nth(1); await S.locator('[data-menu]').click(); await S.locator('[data-tpl="tn"]').click(); await p.waitForTimeout(200);
       ok(await p.locator('.st-strip').nth(1).locator('a.st-tile').count() === n0 + 1 && await p.inputValue('#st-kind') === 'tn', N + 'thêm câu dạng khác'); ok(await p.locator('.st-fit').count() === 1, N + 'dạng không có trong đề APTIS thật: có lời nhắc'); ok(await p.locator('.st-strip').nth(1).locator('[data-tpl="passage"], [data-tpl="tvideo"], [data-tpl="cards"]').count() === 0, N + 'không cho thêm video, trang học vào đề thi');

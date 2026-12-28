@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 8d1b5f582f5c8e20 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 0b79631ce77a86a7 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3622,6 +3622,7 @@
     ky,
     ten,
     phu,
+    moTa,
     ds,
     hien,
     the,
@@ -3633,6 +3634,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("h2", { children: ten }),
         /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "muted", style: { fontSize: 14 }, children: phu && ds.length === 1 ? phu.replace(/ · $/, "") : phu + ds.length + " đề" })
       ] }),
+      moTa ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("p", { className: "muted", style: { margin: 0 }, children: moTa }) : null,
       L.length ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "grid g-auto", children: L.map(the) }) : null,
       khach2 ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_html14.Html, { h: import_app18.A.guestMore(g.more, "", "", ky, !L.length) }) : null,
       khach2 ? null : them
@@ -3918,7 +3920,7 @@
             mood: "hi",
             tren: t3(dang(moi2) ? "hzTestGo" : "hzTestK"),
             ten: moi2.title,
-            phu: [import_app20.A.skMeta(moi2.skill).name, t3(moi2.skill === "mixed" ? "tcAbout" : "tcMins", { phut: moi2.mins })].join(" · "),
+            phu: [import_app20.A.skMeta(moi2.kn || moi2.skill).name, t3(moi2.skill === "mixed" ? "tcAbout" : "tcMins", { phut: moi2.mins })].join(" · "),
             nut: /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("button", { className: "btn b-r", "data-start": moi2.id, onClick: () => vao(moi2), children: [
               t3(dang(moi2) ? "mixGo" : "hzStart") + " ",
               /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_chung23.Icon, { ve: "next", s: 18 })
@@ -5907,7 +5909,7 @@
     const L = V.nho.lam[r.k], con = r.st === "open", lai = V.nho.tatCa && con || !!L, dangLam = lai && (!L || L.kq == null), kin = con && !dangLam && !L && !V.nho.xem[r.k];
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("details", { className: "ws-card" + (con ? "" : " done"), open: mo2 || lai, children: [
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("summary", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "ws-meta", children: [r.src_t || "", r.pt, r.sk, r.qn ? "Câu " + r.qn : "", r.ty].filter((x, i) => !i || x).join(" · ") }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "ws-meta", children: [r.src_t || "", r.pt, r.sk, r.qn ? "Câu " + r.qn : "", r.ty && (r.src_t || "").startsWith(r.ty) ? "" : r.ty].filter((x, i) => !i || x).join(" · ") }),
         con ? /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
           r.pr ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "ws-pt", children: import_app30.A.uiTx("ptBook", { dung: r.pr[0], tong: r.pr[1] }) }) : null,
           r.n > 1 ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "ws-n", children: `Sai ${r.n} lần` }) : null
@@ -6178,7 +6180,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(NutSoSai, { loai: "m", ky, tour: "wrongbook" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "grp-flow" + (!olms.length && G.every((g) => g.list.length < 2) ? " g1" : ""), children: [
-          giuDe.length ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(NhomDe, { loai: "m", ky, ten: t5("mkGiu"), phu: t5("mkGiuS") + " · ", ds: giuDe, the }) : null,
+          giuDe.length ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(NhomDe, { loai: "m", ky, ten: t5("mkGiu"), phu: "", moTa: t5("mkGiuS") + ".", ds: giuDe, the }) : null,
           conDe.length ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
             NhomDe,
             {

@@ -194,6 +194,13 @@ export function practiceMain() {
   const r = St.R;
   const cg = St.curGroup('p'),
     inG = (t?: any) => St.courseOfT(t) === cg;
+  /* VSTEP, APTIS: đề Luyện tập do app trích từ đề Thi thử (de-luyen.js), không nằm trong W.PRACTICE nên phải nói rõ vì sao thấy 0 đề */
+  const trich = /vstep|aptis/i.test(String(cg)) && (
+    <p className="st-note" data-trich="">
+      Đề Luyện tập VSTEP, APTIS app tự trích từ <a href={St.H.t()}>đề Thi thử</a>, nên con số ở đây chỉ đếm đề soạn thêm. Muốn sửa câu thì sửa ở đề Thi thử. Chọn đề nào làm đề mini, đề nào để dành thì vào{' '}
+      <a href="#/quy-tac-hoc">Quy tắc học</a>.
+    </p>
+  );
   if (!r.sk)
     return (
       <>
@@ -201,6 +208,7 @@ export function practiceMain() {
           'Luyện tập · ' + St.cshort(cg),
           'Đề luyện của khóa này theo từng kỹ năng, và đề Tổng hợp trộn nhiều dạng bài. Chọn khóa khác ở cây bên trái; mỗi đề đổi được khóa ở mục Thuộc khóa.',
         )}
+        {trich}
         <div className="st-cards">
           {St.skillsOf(cg).map(([k, n]: any, iK: number) => (
             <a key={iK} className="st-ccard" href={St.H.l(k)} data-pc={cg}>
@@ -218,6 +226,7 @@ export function practiceMain() {
     return (
       <>
         {head('Luyện tập · ' + St.cshort(cg) + ' · ' + St.SKN[r.sk], 'Bấm một đề để soạn. Thêm đề mới bằng nút +, đề mới thuộc khóa đang chọn.')}
+        {trich}
         {card(
           'Các đề ' + St.SKN[r.sk],
           <div className="st-sess">

@@ -89,6 +89,7 @@ export function NhomDe<T extends { id: string }>({
   ky,
   ten,
   phu,
+  moTa,
   ds,
   hien,
   the,
@@ -98,6 +99,7 @@ export function NhomDe<T extends { id: string }>({
   ky: string;
   ten: string;
   phu: string;
+  moTa?: string; /* câu dài về nhóm: đặt dưới tên nhóm, không ép tên nhóm trên điện thoại */
   ds: T[];
   hien?: number; /* chỉ hiện chừng này đề, còn lại có nút Xem đủ */
   the: (x: T) => ReactNode;
@@ -114,6 +116,11 @@ export function NhomDe<T extends { id: string }>({
           {phu && ds.length === 1 ? phu.replace(/ · $/, '') : phu + ds.length + ' đề'}
         </span>
       </div>
+      {moTa ? (
+        <p className="muted" style={{ margin: 0 }}>
+          {moTa}
+        </p>
+      ) : null}
       {L.length ? <div className="grid g-auto">{L.map(the)}</div> : null}
       {khach ? <Html h={A.guestMore(g.more, '', '', ky, !L.length)} /> : null}
       {khach ? null : them}
