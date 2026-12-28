@@ -102,7 +102,6 @@ function BienNhan({ o }: { o: DonXong }) {
           <Dong ten="Phương thức">{A.mua.tenCachTra(o.pay)}</Dong>
           {o.promo ? <Dong ten="Mã giới thiệu">{o.promo}</Dong> : null}
         </div>
-        {o.demo ? <p className="sh-note">Đơn mô phỏng trong bản demo, không có tiền thật được chuyển.</p> : null}
         <div className="row er-nav" style={{ justifyContent: 'flex-start', gap: 10 }}>
           {app ? (
             <a className="btn b-r" href={A.url.course(vao)}>
@@ -116,6 +115,11 @@ function BienNhan({ o }: { o: DonXong }) {
           <a className="btn b-o" href={A.url.profile()}>
             Xem lịch sử mua
           </a>
+          {A.coHopDong(o.id) && (
+            <button type="button" className="btn b-o" data-hopdong={o.id}>
+              {A.uiTx('hdBtn')}
+            </button>
+          )}
         </div>
       </section>
       <aside className="card pad stack co-sum">

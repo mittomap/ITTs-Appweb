@@ -156,58 +156,6 @@ function CachTra({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
   );
 }
 
-/* QR minh họa (không quét được): khung 3 ô định vị và chấm giả theo mã đơn */
-function QrGia({ hat }: { hat: string }) {
-  let h = 2166136261;
-  for (const ch of hat) {
-    h ^= ch.charCodeAt(0);
-    h = Math.imul(h, 16777619);
-  }
-  const N = 25,
-    ke = () => {
-      h ^= h << 13;
-      h ^= h >>> 17;
-      h ^= h << 5;
-      return (h >>> 0) / 4294967296;
-    },
-    goc = (x: number, y: number) => (x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9),
-    cham: ReactNode[] = [];
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!goc(x, y) && ke() < 0.47) cham.push(<rect key={y * N + x} x={x} y={y} width={1} height={1} />);
-  return (
-    <svg className="co-qr-svg" viewBox={`-1 -1 ${N + 2} ${N + 2}`} role="img" aria-label="Mã QR minh họa, không quét được">
-      <rect x={-1} y={-1} width={N + 2} height={N + 2} fill="#fff" />
-      <g fill="currentColor">
-        {cham}
-        {[
-          [0, 0],
-          [N - 7, 0],
-          [0, N - 7],
-        ].map(([x, y]) => [
-          <rect key={`v${x}-${y}`} x={x + 0.5} y={y + 0.5} width={6} height={6} fill="none" stroke="currentColor" />,
-          <rect key={`o${x}-${y}`} x={x + 2} y={y + 2} width={3} height={3} />,
-        ])}
-      </g>
-    </svg>
-  );
-}
-/* Đếm ngược giờ giữ đơn (chỉ ở thanh toán mô phỏng); hết giờ thì về bước chọn gói, giá tính lại */
-function DemGiu({ M }: { M: MayDon }) {
-  const [con, dat] = useState(M.holdLeft);
-  useEffect(() => {
-    const t = setInterval(() => {
-      const s = M.holdLeft();
-      dat(s);
-      if (s > 0 || M.busy) return;
-      clearInterval(t);
-      const loi = M.hetGiu();
-      scrollTo(0, 0);
-      A.rerenderView();
-      A.toast(loi);
-    }, 1000);
-    return () => clearInterval(t);
-  }, [M]);
-  return <b id="co-left">{A.fmt(con)}</b>;
-}
 const Luu = ({ ic, children, ...p }: { ic: string; children: ReactNode } & HTMLAttributes<HTMLDivElement>) => (
   <div className="exp-note warn" {...p}>
     <span className="exp-ic" aria-hidden="true">
@@ -274,7 +222,6 @@ function ChuyenTien({ M, D }: { M: MayDon; D: Don }) {
     P = A.mua.cachTra().find((p) => p.id === S.pay) || A.mua.cachTra()[0],
     ma = A.mua.noiDung(S.oid),
     BK = A.payInfo(),
-    that = !!S.tok,
     due = M.due(D),
     thieu = M.needMore(D),
     tel = A.contact().hotline;
@@ -310,20 +257,14 @@ function ChuyenTien({ M, D }: { M: MayDon; D: Don }) {
           {A.uiTx('ordLackS', { co: A.money(M.got()), tien: A.money(due) })}
         </Luu>
       ) : null}
-      {that && S.said && !thieu ? <DaBao M={M} /> : null}
+      {S.said && !thieu ? <DaBao M={M} /> : null}
       <div className="co-pay">
         <figure className="co-qr">
-          {that ? (
-            <img src={A.mua.qr(due, ma)} width={220} height={220} alt={`Mã QR chuyển khoản ${A.money(due)}, nội dung ${ma}`} />
-          ) : (
-            <QrGia hat={S.oid + S.pay + D.total} />
-          )}
-          <figcaption>{that ? 'Quét bằng app ngân hàng bất kỳ' : 'QR minh họa · không quét được'}</figcaption>
-          {that ? (
-            <button type="button" className="btn btn-sm b-o co-qrsave" data-qrsave={A.mua.qr(due, ma)} data-qrname={`QR-${S.oid}.png`}>
-              <Icon ve="image" s={14} /> {chu('coQrSave', 'Lưu ảnh QR')}
-            </button>
-          ) : null}
+          <img src={A.mua.qr(due, ma)} width={220} height={220} alt={`Mã QR chuyển khoản ${A.money(due)}, nội dung ${ma}`} />
+          <figcaption>Quét bằng app ngân hàng bất kỳ</figcaption>
+          <button type="button" className="btn btn-sm b-o co-qrsave" data-qrsave={A.mua.qr(due, ma)} data-qrname={`QR-${S.oid}.png`}>
+            <Icon ve="image" s={14} /> {chu('coQrSave', 'Lưu ảnh QR')}
+          </button>
         </figure>
         <div className="co-kv">
           <DongChep ten={due < D.total ? A.uiTx('ordLackK') : 'Số tiền'} chep={String(due)}>
@@ -350,32 +291,34 @@ function ChuyenTien({ M, D }: { M: MayDon; D: Don }) {
           <DongChep ten={S.pay === 'bank' ? 'Nội dung chuyển khoản' : 'Mã đơn'} chep={ma}>
             {ma}
           </DongChep>
-          {that ? null : (
-            <p className="co-hold">
-              <Icon ve="clock" s={14} /> Đơn được giữ trong <DemGiu M={M} />
-            </p>
-          )}
         </div>
       </div>
-      {that && !S.said ? (
+      {!S.said ? (
         <div className="mup-ok co-wait">
           <span className="co-spin" aria-hidden="true" />
           <span>{A.uiTx('coWait') + ' ' + A.ordWhen()}</span>
         </div>
-      ) : !that && M.busy ? (
-        <div className="mup-ok co-busy">
-          <span className="co-spin" aria-hidden="true" />
-          <span>Đang xác nhận thanh toán…</span>
-        </div>
       ) : null}
-      {that ? null : (
-        <p className="sh-note">
-          Ở bản thật, bạn chuyển khoản qua QR và đơn tự hoàn tất khi trung tâm xác nhận đã nhận tiền. Ở bản demo, bạn bấm nút bên dưới để giả lập đã nhận tiền.
-        </p>
-      )}
     </section>
   );
 }
+
+/* Đồng ý điều khoản trước khi gửi đơn; không đánh dấu sẵn */
+const DongY = ({ M, bam }: { M: MayDon; bam: Bam }) => (
+  <div className={'co-agree' + (M.errs.agree ? ' er-bad' : '')}>
+    <label className="er-chk">
+      <input type="checkbox" data-co="agree" checked={!!M.S.dongY} onChange={(e) => bam(() => M.dongY(e.target.checked), null)} />
+      <span>
+        <Html h={A.csTx(A.uiTx('coAgree'))} />
+      </span>
+    </label>
+    {M.errs.agree ? (
+      <p className="er-err" role="alert">
+        {M.errs.agree}
+      </p>
+    ) : null}
+  </div>
+);
 
 const TomTat = ({ D }: { D: Don }) => (
   <aside className="card pad stack co-sum co-sum-co" aria-label="Tóm tắt đơn hàng">
@@ -427,7 +370,6 @@ function chuNut(M: MayDon, D: Don): [string, string?] {
               : 'Thanh toán',
     );
   if (M.isOff()) return tach(chu('ordOffBtn', 'Đặt đơn mới'));
-  if (!S.tok) return ['Tôi đã thanh toán', ' (mô phỏng)'];
   if (!S.said) return tach(chu('coPaidBtn', 'Tôi đã chuyển khoản'));
   return tach(M.needMore(D) ? A.uiTx('ordMoreBtn', { tien: A.money(M.due(D)) }) : chu('coHomeBtn', 'Về Trang chủ'));
 }
@@ -488,32 +430,7 @@ function ThanhToan({ M }: { M: MayDon }) {
     );
   return (
     <>
-      {S.tok || M.livePay() || (A.selling && A.selling()) ? null : (
-        <div className="exp-note warn co-demo">
-          <span className="exp-ic" aria-hidden="true">
-            <Icon ve="shield" s={20} />
-          </span>
-          <p>
-            <b>Thanh toán mô phỏng.</b>{' '}
-            <span className="co-demo-l">
-              {`Đây là bản demo nên không trừ tiền thật và không cần nhập thẻ. Bạn bấm xác nhận là gói mở ngay ${
-                A.auth && A.auth.user() && !A.auth.sample
-                  ? 'trong tài khoản này'
-                  : A.auth && A.auth.guest
-                    ? 'sau khi bạn tạo tài khoản'
-                    : 'trong tài khoản demo trên máy này'
-              }.`}
-            </span>
-            <span className="co-demo-s">Bản demo, không trừ tiền thật.</span>
-          </p>
-        </div>
-      )}
       <Html h={A.afiNote ? A.afiPickNote!(KT) + A.afiNote(KT) : ''} />
-      {M.errs.hold ? (
-        <Luu ic="clock" role="alert">
-          {M.errs.hold}
-        </Luu>
-      ) : null}
       <Html h={A.earlyBanner(true)} />
       <div className="co-grid">
         <section className="card pad stack co-main">
@@ -534,6 +451,7 @@ function ThanhToan({ M }: { M: MayDon }) {
               <ChuyenTien M={M} D={D} />
             </>
           )}
+          {S.step === 0 && D.lines.length && !M.askPay(D) ? <DongY M={M} bam={bam} /> : null}
           <div className="co-bar">
             <div className="co-bar-t">
               <small>{S.step === 0 ? 'Tổng' : M.due(D) < D.total ? A.uiTx('ordLackK') : 'Số tiền'}</small>

@@ -757,6 +757,9 @@ export interface AppCu {
   };
   UI_TEXT?: Record<string, string>;
   uiTx(k: string, v?: Record<string, string | number>): string;
+  csTx(t: string): string; /* câu có link chính sách, trả HTML an toàn */
+  hoanTx(): string;
+  coHopDong(id: string): boolean;
   cam(mood: string, cao?: number): string;
   buddyInfo(): { color: string };
   bName(): string;

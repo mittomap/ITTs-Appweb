@@ -100,11 +100,12 @@ export type MayDon = {
     oid: string;
     tok?: string;
     said?: number;
+    dongY?: number;
   };
   c: KhoaHoc | null;
   acc: { items: GoiCo[] };
   mode: 'renew' | 'buy' | 'cart' | 'extra';
-  readonly errs: Partial<Record<OMua | 'cart' | 'hold', string>>;
+  readonly errs: Partial<Record<OMua | 'cart' | 'agree', string>>;
   readonly busy: boolean;
   readonly promoMsg: string;
   readonly promoBad: boolean;
@@ -117,11 +118,10 @@ export type MayDon = {
   needMore(O: Don): boolean;
   due(O: Don): number;
   askPay(O: Don): boolean;
-  holdLeft(): number;
   trong(O: Don): boolean;
   don(): DonCho;
   tuXong(): boolean;
-  hetGiu(): string;
+  dongY(on: boolean): Lam;
   tien(nut: Element): Lam;
   lui(): Lam;
   datMa(nut: Element): Lam;

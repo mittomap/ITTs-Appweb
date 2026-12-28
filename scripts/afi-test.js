@@ -106,6 +106,6 @@ const ui = async () => {
   check(!errs.length, 'không lỗi JS', errs); await b.close();
 };
 const payFlow = async (p) => { for (const [k, v] of [['name', 'Phạm Chi'], ['phone', '0933333333'], ['email', 'chi@example.com']]) { const f = p.locator('#co-' + k); if (await f.count()) await f.fill(v); }
-  for (let i = 0; i < 5; i++) { if (await p.evaluate(() => (App.store.get().ownedCourses || []).includes('vstep-b2'))) return; const b = p.locator('[data-nav="1"]:visible').last(); if (await b.count()) await b.click().catch(() => {}); await p.waitForTimeout(1500); } };
+  await require('./tra-tien-gia')(p); };
 
 (async () => { chuyen(); await ui(); console.log(fails ? `\n${fails} mục CHƯA đạt` : '\nĐạt hết'); process.exit(fails ? 1 : 0); })().catch((e) => { console.error(e); process.exit(1); });

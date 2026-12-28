@@ -23,7 +23,7 @@ Anh đổi cách làm ngày 24/12/2026: app **không bày lịch thi, không cho
 
 ## Luật
 - **Số giấy tờ:** máy chủ chỉ trả 4 số cuối. Số đầy đủ chỉ lấy bằng `idno` kèm mật khẩu máy chủ. Gửi xong máy học viên không giữ số đầy đủ. Tin Zalo không kèm số giấy tờ. Trong Sheet, số nằm ở cột dữ liệu: ai mở được Sheet thì đọc được, nên chỉ chia sẻ Sheet cho người xử lý.
-- **Giữ 12 tháng** kể từ lần cập nhật cuối rồi tự xóa (`THI_KEEP`). Đổi số này thì đổi chính sách bảo mật trên web (`src/noi-dung.json`, mục s3). Học viên tự xóa được đơn đã hủy hoặc đã có điểm.
+- **Giữ 12 tháng** kể từ lần cập nhật cuối rồi tự xóa (`THI_KEEP`). Đổi số này thì đổi chính sách bảo mật trên web (`src/noi-dung.json`, `policies`). Học viên tự xóa được đơn đã hủy hoặc đã có điểm.
 - **Mỗi kỳ thi một đơn đang mở** cho mỗi tài khoản. Máy chủ từ chối đơn thứ hai (`open`).
 - **Không đè nhau:** `set`, `ok` gửi kèm `upd`; bản đã đổi thì máy chủ trả `new` và bản mới. Đổi nơi, ngày, giờ, lệ phí thì phải hỏi lại học viên (`o.ok` về 0).
 - Học viên đổi tuần, nơi thi, lời dặn khi đang chờ chốt lịch thì đơn về "Đã nhận thông tin", bỏ dấu đồng ý.

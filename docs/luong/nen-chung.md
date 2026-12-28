@@ -18,7 +18,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `src/js/views/*.js` | Từng trang học viên (bảng Trang bên dưới + file từng luồng) |
 | `src/js/data/*.js` | Nội dung và cài đặt (bảng Dữ liệu bên dưới + file từng luồng) |
 | `src/admin/` | `admin.js` (menu `SECTIONS`, dữ liệu, nút bấm của trang quản trị, Cổng Mentor; phần vẽ ở `next/man/quan-tri/`, gói thành `man-qt.js`), `studio.js` + `studio.css` (trình soạn `#/soan/...`), `import-parse.js` (tách Word/Excel/văn bản), `admin.css`, `guard.js` (chống trang trắng), `flag*.js` |
-| `scripts/` | `build.sh`, `chia-goi.js` (chia gói tải trước, tải sau), `dung-luong.js` (đo dung lượng trang trên GitHub Pages, chặn từ 900 MB), `chu-bai.js` (đổi chữ "Buổi" của OLMS thành "Bài" lúc đóng gói), `trang-goi.js` (sinh `index.html`, `mentor.html`), `man-dau.js` (chụp màn mở đầu của khách → `src/man-dau.html`, SINH RA), `kiem-the-script.js` (build gọi), `goi-test.js` (kiểm chia gói), `toc-do.js` (đo máy yếu, 3G), `logic-test.js` (4 câu hỏi logic, docs/10), `dong-bo-test.js` + `dong-bo-chung.js` (đổi một nơi thì mọi nơi đổi theo, bảng đầu `docs/checklist-dong-bo.md`), test Playwright (`smoke-test.js`, `url-test.js`, `mentor-e2e.js` (buổi Mentor hai phía, máy chủ giả + Zoom giả, docs/11 mục 5), `rl-test.js`, `pace-test.js`, `sang-test.js` (máy chế độ tối vẫn nền sáng), `muc-tieu-test.js` (mục tiêu lúc mua đi theo vào phần học), `filter-jump-test.js`, `cover*-test.js`, `float-audit.js`), `check-sessions.js`, `para-coverage.js`, `import-content.js`, `adblock-lists.js` + `fixtures/`, `viec-kem-theo.js` (in việc kèm theo theo file vừa đổi) |
+| `scripts/` | `build.sh`, `chia-goi.js` (chia gói tải trước, tải sau), `dung-luong.js` (đo dung lượng trang trên GitHub Pages, chặn từ 900 MB), `chu-bai.js` (đổi chữ "Buổi" của OLMS thành "Bài" lúc đóng gói), `trang-goi.js` (sinh `index.html`, `mentor.html`), `man-dau.js` (chụp màn mở đầu của khách → `src/man-dau.html`, SINH RA), `kiem-the-script.js` (build gọi), `goi-test.js` (kiểm chia gói), `toc-do.js` (đo máy yếu, 3G), `logic-test.js` (4 câu hỏi logic, docs/10), `dong-bo-test.js` + `dong-bo-chung.js` (đổi một nơi thì mọi nơi đổi theo, bảng đầu `docs/checklist-dong-bo.md`), `so-do-test.js` + `so-do-hang.js` (bản đồ tri thức có theo kịp code không, file nào thuộc hàng nào của bảng đó), `audit-test.js` (lỗi đã gặp ngày 22/12, giữ để không tái phát), `may-chu-gia.js` (máy chủ giả dùng chung: chạy mọi file .gs thật trong Node), test Playwright (`smoke-test.js`, `url-test.js`, `mentor-e2e.js` (buổi Mentor hai phía, máy chủ giả + Zoom giả, docs/11 mục 5), `rl-test.js`, `pace-test.js`, `sang-test.js` (máy chế độ tối vẫn nền sáng), `muc-tieu-test.js` (mục tiêu lúc mua đi theo vào phần học), `filter-jump-test.js`, `cover*-test.js`, `float-audit.js`), `check-sessions.js`, `para-coverage.js`, `import-content.js`, `adblock-lists.js` + `fixtures/`, `viec-kem-theo.js` (in việc kèm theo theo file vừa đổi) |
 | `scripts/guidebook/` | Dựng Sổ tay bằng ảnh → `huong-dan/` và `src/js/data/guidebook-shots.js` (README riêng trong thư mục) |
 | `scripts/ngay-chup.js` | Chụp Sổ tay, quay clip khách vào Chủ nhật thì cho app thấy ngày thứ Hai, tránh ảnh ngày nghỉ |
 | `scripts/apps-script/` | `mentor.gs` (máy chủ chạy thử Hỏi Mentor trên Google Apps Script), `sync.js` (workflow `apps-script.yml` dùng) |
@@ -35,7 +35,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `ngat-dong.js` | Xuống dòng đúng chỗ cho mọi chữ (docs/10 mục 62): số với đơn vị, A2 → B1, hai chữ cuối đi cùng nhau; `A.ngat.bo(chữ)` để so chữ đọc từ trang. Web chép nguyên file. Test `ngat-dong-test.js`, máy đo `ngat-dong-do.js`; bài kiểm khác đọc chữ qua `chu-thuong.js` |
 | `auth.js` | Đăng nhập bản demo (nạp ngay sau `duong-dan.js`): tài khoản `demo`/`admin` (mật khẩu 12345), tài khoản dùng thử `thu` (khách bấm Xem thử, dữ liệu `~thu`, không đăng nhập bằng mật khẩu), tài khoản tự tạo, phiên riêng từng tab, demo không nhớ đăng nhập (đóng tab là hết), tách dữ liệu học viên theo tài khoản; `A.auth` (docs/02 mục 14c, docs/03 mục 8b) |
 | `sessionsload.js` | Tải sau mã và nội dung: `A.goiCan(hash)` trang nào cần gói nào, `A.goiCho` màn chờ + Thử lại, `A.goiKhi(gói, f)` chạy khi đủ gói. Hàm nằm ở gói sau mà trang mở đầu gọi tới thì phải đi qua `A.goiKhi` (docs/03 mục 3) |
-| `dong-bo.js` + `scripts/apps-script/tk.gs` | Tài khoản theo số điện thoại: đăng nhập máy khác, tự lưu, gộp ba chiều (`A.tkMerge`), mật khẩu tạm, thẻ nhắc `A.tkNote`. Khóa đồng bộ ở `KEYS` trong `dong-bo.js`: thêm dữ liệu học viên mới dạng khóa riêng thì thêm vào đây. Test `tk-test.js` |
+| `dong-bo.js` + `scripts/apps-script/tk.gs` | Tài khoản theo số điện thoại: đăng nhập máy khác, tự lưu, gộp ba chiều (`A.tkMerge`), mật khẩu tạm, tối đa 3 thiết bị (lỗi `dev`), thẻ nhắc `A.tkNote`. Khóa đồng bộ ở `KEYS` trong `dong-bo.js`: thêm dữ liệu học viên mới dạng khóa riêng thì thêm vào đây. Test `tk-test.js` |
 | `app.js` (khách) | Khung khách riêng: thanh trên `.g-top` có 3 mục `GNAV` (Tư vấn lộ trình, Trải nghiệm, Học phí; chữ `gNav*`), ẩn menu trái; tắt Trang chọn lộ trình (`A.GOAL.on = false`) thì bỏ mục Tư vấn, Trang chủ khách là trang Học thử; khách mở `#/khoa-hoc` = `A.views.guestFee`, `#/module` → `#/hoc-thu`, `#/kiem-tra-dau-vao` → bài kiểm tra tại chỗ ở Tư vấn lộ trình (luồng bán khóa, `views/guest.js`) | Trang chủ khách `#/` = màn mở đầu; tư vấn `#/tu-van` (GNAV mục 1).
 | `login.js` | Hộp Đăng nhập / Tạo tài khoản (`A.loginDlg`), khách làm thử (`A.guestCan`) |
 | `app.js` | Định tuyến theo khóa `#/...` (bảng route ở đầu file = nguồn đúng nhất cho URL), mục trên menu (`A.menuCua`), cuộn và chặn rời bài. Khung vẽ bằng React: `next/man/nen/Khung.tsx` |
@@ -44,13 +44,14 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `duong-buoi.js` | Khung thông tin bài `.rd-tip` khi rê, chạm, dùng bàn phím trên đường bài học. Đường vẽ bằng React ở `next/man/nen/duong.tsx`: `DuongTo` (thẻ khóa, mở ra thu lại), `DuongNho` (đường nhỏ), `BacThang` (bậc tới đầu ra) |
 | `store.js` | Tiến độ học trong `localStorage 'itts-app-v1'` |
 | `tour.js` | Tour hướng dẫn, mẹo lần đầu (dữ liệu `A.TOUR` trong `data/settings.js`, `A.ADMIN_TOUR` trong `data/admin-tour.js`) |
-| `guidebook.js` | Sổ tay hướng dẫn bằng ảnh (`#/so-tay`, admin) |
+| `js/guidebook.js` | Sổ tay hướng dẫn bằng ảnh (`#/so-tay`, admin) |
 | `buddy.js`, `bubble.js`, `tutor.js` | Ba bé (`A.BUDDIES`), bong bóng lời bé (`A.BUBBLES`), bé nổi mở trợ lý bé (`tro-ly-be.md`) |
 | `tieng.js` | Tiếng báo đúng, sai khi chấm từng câu: `A.tieng('ok'\|'some'\|'no')`, công tắc `A.tiengSw()`; admin › Quy tắc học (`ansSound`, `ansVol`). Màn mới có chấm từng câu thì gọi hàm này; Thi thử, bài kiểm tra trình độ thì không. Kiểm: `scripts/tieng-test.js` |
 | `titles.js`, `streak.js` | Danh hiệu, lịch chuỗi ngày, khối 7 ngày ở Tiến độ |
 | `demo.js` | Dữ liệu mẫu tự làm mới mỗi ngày, theo kỳ thi tài khoản demo đang sở hữu và Mentor, module chọn kèm (`A.demoOwn`, `A.demoAdd` ở auth.js); khung chọn hai cột bắt buộc sau mỗi lần đăng nhập demo `A.demoOwnAsk`, dòng Đổi trong Hồ sơ (pages.js) |
 | `xem-video.js` | Nút và hộp xem video hướng dẫn `A.xemVideo('<phim>', '<khóa chữ>')`. Video dựng, tự quay lại ở repo web (docs/video.md), file ở `assets/vd/` của web; không tải được thì nút tự ẩn. Chữ, địa chỉ kho: admin › Chữ trên app, khóa `vd*` (gõ dấu - để ẩn nút) |
 | `report.js`, `dialog.js`, `navgrip.js`, `art.js` | Phản ánh, hộp thoại chung, tai thu gọn, kéo rộng sidebar, tranh SVG |
+| `qr.js` | Vẽ mã QR không cần thư viện (`A.qr`, `A.qrDraw`). Hiện chưa màn nào gọi: voucher đã sang web, thanh toán dùng ảnh VietQR |
 | `sw.js` (gốc repo), đăng ký ở `mat-mang.js` | Mất mạng vẫn mở được app; tắt bằng `RULES.offline` (docs/03) |
 
 ## Trang
@@ -72,7 +73,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 |---|---|
 | Cài đặt chung: `A.RULES`, `A.DISPLAY`, `A.CONTACT`, `A.CONSULT` (Được tư vấn trước, web cũng dùng), `A.PAYMENT`, `A.HINTS`, `A.MENTOR_ROOM`, `A.COURSE_TITLES`, `A.UI_TEXT`, `A.UI_EDITS`, `A.TOUR` | `settings.js` |
 | Đơn đăng ký thi `A.EXAM_REG`, danh bạ đơn vị thi `A.EXAM_CENTERS` | `examreg.js` (`dang-ky-thi.md`) |
-| Tour quản trị, Sổ tay | `admin-tour.js`, `guidebook.js`, `guidebook-shots.js` (SINH RA) |
+| Tour quản trị, Sổ tay | `admin-tour.js`, `data/guidebook.js`, `guidebook-shots.js` (SINH RA) |
 
 ## Docs và test
 

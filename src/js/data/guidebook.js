@@ -433,7 +433,6 @@
         'Trước khi mở bán thật.', [
           I('Tài khoản nhận tiền', 'Khi bạn điền đủ ngân hàng, số tài khoản và chủ tài khoản, app tự tạo mã VietQR có sẵn số tiền và nội dung.', 'css:.qtr-f:has([data-p=\'PAYMENT:["bankName"]\'])'),
           I('Nội dung chuyển khoản', 'Tiền tố trước mã đơn để kế toán đối soát.', 'css:.qtr-f:has([data-p=\'PAYMENT:["refPrefix"]\'])'),
-          I('Giữ đơn', 'Số phút đơn chờ thanh toán trước khi tự hủy.', 'css:.qtr-f:has([data-p=\'PAYMENT:["holdMins"]\'])'),
           I('Cách thanh toán', 'Tắt Đang dùng để ẩn một cách, mũi tên để đổi thứ tự.', 'css:.qtr-tbl-wrap[data-key="PAYMENT"]')
         ], 'Lưu, xuất bản, rồi thử một đơn trên app.', '#/thanh-toan'),
 

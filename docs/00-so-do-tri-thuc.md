@@ -2,7 +2,7 @@
 
 > Phạm vi: **[app]** = app học viên + trang quản trị app (`admin.html`) + Cổng Mentor (`mentor.html`). Repo `mittomap/itts-appweb`.
 > Web giới thiệu thetutors.edu.vn và **Quản trị web** ở repo khác: `mittomap/itts-app-web-info` (có `docs/00-so-do-tri-thuc.md` riêng).
-> Từ 22/12/2026 sơ đồ chia theo luồng: file này chỉ để **chọn luồng**, chi tiết nằm ở `docs/luong/`. Đổi cấu trúc thì sửa file luồng đó (và file này nếu đổi luồng, file dùng chung, docs) cùng lần đẩy.
+> Từ 22/12/2026 sơ đồ chia theo luồng: file này chỉ để **chọn luồng**, chi tiết nằm ở `docs/luong/`. Lần đẩy nào cũng chạy `node scripts/so-do-test.js --doi` rồi đọc lại dòng nó chỉ ra; dòng nào còn tả kiểu cũ thì sửa cùng lần đẩy.
 
 ## 1. Cách đọc (tiết kiệm token)
 
@@ -10,23 +10,24 @@
 2. Sửa file có tên ở mục 3 thì đọc luật ở đó trước.
 3. Cần tính năng cũ, lý do: `grep -n` tên trong docs/02, đọc đoạn quanh đó.
 4. Trong file luồng, `views/...`, `data/...`, `account.js`... là đường dẫn tính từ `src/js/`; trang admin tính từ `src/admin/`.
-5. Không tìm thấy trong file luồng: `grep` trong `src/`, rồi ghi thêm vào file luồng.
+5. Không tìm thấy trong file luồng: `grep` trong `src/`, `next/man/`, rồi ghi thêm vào file luồng.
+6. Sửa xong muốn biết còn chỗ nào phải theo: bảng đầu `docs/checklist-dong-bo.md` (`--doi` in sẵn các hàng đụng tới).
 
 ## 2. Chọn luồng
 
 | Việc nói tới | Mở |
 |---|---|
-| Buổi học, câu hỏi, luyện tập, thi thử, sổ câu sai, lộ trình đến ngày thi, module, nội dung khóa **VSTEP, APTIS** | `docs/luong/hoc-vstep-aptis.md` |
+| Bài học, câu hỏi, sổ câu sai, lộ trình đến ngày thi, module, nội dung khóa **VSTEP, APTIS**; **Thi thử** (đề lấy từ OLMS), **Luyện tập** (tách từ đề thi thử, theo dạng, đề mini) | `docs/luong/hoc-vstep-aptis.md` |
 | **TOEIC**, video tương tác, điểm dừng, rẽ nhánh | `docs/luong/hoc-toeic.md` |
-| Trang Khóa học, bán theo đầu ra, % khả năng đạt, kiểm tra đầu vào, giá, gói, Early bird, Mua thêm, giỏ hàng, thanh toán, trang khách, chính sách khóa | `docs/luong/ban-khoa.md` |
+| Trang Khóa học, tư vấn theo đầu ra, **lời khuyên chọn gói, số tháng, tốc độ học**, % khả năng đạt, kiểm tra đầu vào, **bảng giá theo tháng, App kèm Mentor**, Early bird, Mua thêm, giỏ hàng, thanh toán, trang khách, chính sách khóa | `docs/luong/ban-khoa.md` |
 | Hỏi Mentor, Zoom, Cổng Mentor, ca trực, `mentor.gs` | `docs/luong/hoi-mentor.md` |
 | **Tài trợ, affiliate, câu lạc bộ**: quản lý, lấy mã, trang nhập mã ở **repo web** `docs/luong/tai-tro.md`; phần app (tạo tài khoản, mở khóa bằng mã) | `docs/luong/afi.md` |
 | **Tài liệu thầy gửi, bài thầy giao**, nộp bài, chấm điểm cuối buổi, `bai.gs` | `docs/luong/bai-nop.md` |
 | **Trợ lý bé**, bấm bé để hỏi, Thư viện kiến thức trợ lý, câu chưa trả lời được, `hoi.gs` (giữ cả phản ánh lỗi nội dung) | `docs/luong/tro-ly-be.md` |
 | Trang quản trị app, trình soạn, nhập Word / Excel, nháp, xuất bản, sửa trực tiếp | `docs/luong/quan-tri.md` |
 | Đăng ký thi: học viên gửi thông tin và tuần muốn thi, admin tìm lịch, chốt lịch | `docs/luong/dang-ky-thi.md` |
-| Khung app, menu, URL, đăng nhập, Trang chủ người đã mua, Hồ sơ, Tiến độ, bé, tour, Sổ tay, danh hiệu, build, test, CI, **tìm một file để ở đâu** | `docs/luong/nen-chung.md` |
-| **Bản Next.js + PostgreSQL** (`next/`): màn viết bằng React (`next/man/`), máy chủ, database, **kho bài tập và đề**, nâng cấp database, sơ đồ database (`docs/so-do-database/`), chuyển hẳn khỏi GitHub Pages và Google Sheet | `docs/luong/next-postgres.md` |
+| Khung app, menu, URL, đăng nhập, Trang chủ người đã mua, Hồ sơ, Tiến độ, bé, tour, Sổ tay, danh hiệu, **màn hình rộng, cỡ hiển thị** (luật: docs/10 mục 63), build, test, CI, **tìm một file để ở đâu** | `docs/luong/nen-chung.md` |
+| **Bản Next.js + PostgreSQL** (`next/`): màn viết bằng React (`next/man/`), máy chủ, database (tài khoản, dữ liệu học, đơn, Mentor), **kho bài tập, đề từng kỳ thi**, nâng cấp database, sơ đồ database (`docs/so-do-database/`), chuyển hẳn khỏi GitHub Pages và Google Sheet | `docs/luong/next-postgres.md` |
 | Web giới thiệu có phải sửa theo không | `docs/luong/lien-ket-web.md` |
 
 Thêm luồng mới: tạo `docs/luong/<tên>.md` cùng khuôn (trang, file, dữ liệu, docs và test), thêm một dòng ở bảng trên.
@@ -38,7 +39,8 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 | File chung | Luồng giữ chính | Luồng khác được làm |
 |---|---|---|
 | `src/js/views/pages.js` | Trang bán (Khóa học, trang khách); phần tính của Trang chủ, Khóa học, Tiến độ (giao diện là React ở `next/man/`) | Thêm lời gọi sang file của mình |
-| `src/js/ban.js`, `src/js/data/ban.js` | Trang bán | Mentor theo ngày / tuần / tháng, Học 1-1, Chiến dịch ưu đãi; kỳ thi nào chung gói hỏi `A.packSame`, `A.packOf` (`account.js`) |
+| `src/js/ban.js`, `src/js/data/ban.js` | Trang bán | Mentor theo buổi, tháng, Học 1-1, Chiến dịch ưu đãi; kỳ thi nào chung gói hỏi `A.packSame`, `A.packOf` (`account.js`) |
+| `src/js/goal-calc.js` (nhịp học, số tháng, giá tháng, lời khuyên chọn gói) | Trang bán | Màn nào cần số thì gọi hàm ở đây. Web chép nguyên file: đổi xong phải đồng bộ web |
 | `src/js/account.js` | Trang bán | Đọc qua hàm `A.*`; không chép lại cách tính giá |
 | `src/js/data/courses.js`, `roadmap.js` | Trang bán (cấu trúc trường) | Thêm khóa, lộ trình của kỳ thi mình; thêm trường mới thì báo luồng trang bán |
 | `src/js/data/settings.js`, `src/js/content.js` (`KEYS`, `SHAPE`) | Nền chung, quản trị | Thêm khóa mới có mặc định; không đổi khóa cũ |
@@ -50,7 +52,7 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 | `src/js/views/checkout.js` | Trang bán | Luồng [afi] giữ các dòng có `afi` (gói tài trợ) |
 | `scripts/apps-script/mentor.gs` | Hỏi Mentor | Luồng [bán khóa] giữ đoạn rẽ `mentor_ord_` (đơn chuyển khoản, `order.gs`), luồng bài nộp giữ hai đoạn rẽ `mentor_bai_` (`bai.gs`), luồng trợ lý bé giữ đoạn rẽ `mentor_hoi_` (`hoi.gs`). Luồng [afi] chỉ giữ hai đoạn rẽ `mentor_afi_` trong `mentorRoute`; `afi.gs` nay chỉ chuyển tiếp sang web |
 | `scripts/smoke-test.js` | Nền chung | Thêm bước của luồng mình |
-| `scripts/dong-bo-chung.js` | Nền chung | Đổi tên gọi thì thêm dòng vào `TEN_CU`, thêm màn thì thêm dòng vào `MAN` |
+| `scripts/dong-bo-chung.js`, `scripts/so-do-hang.js` | Nền chung | Đổi tên gọi thì thêm dòng vào `TEN_CU`, thêm màn thì thêm dòng vào `MAN`; thêm file nguồn thì nối vào hàng của nó trong `so-do-hang.js` |
 | `index.html`, `mentor.html`, `version.json`, `dist/` | Không ai: SINH RA | Xung đột thì lấy bản nào cũng được rồi chạy lại `build.sh` |
 
 ## 4. Quy ước giữa các luồng
@@ -83,6 +85,7 @@ Docs riêng của luồng ghi ở cuối file luồng.
 | Chấm điểm giao diện, trải nghiệm theo 10 hạng mục | docs/15-thang-cham.md (thang, cách chấm, bảng điểm từng vòng); đóng vai: `scripts/dong-vai.js`, docs/14 |
 | Đổi một nhóm việc (giá, Mentor, hạn học, tên gọi...) thì màn nào phải theo | bảng đầu docs/checklist-dong-bo.md; `NHOM` trong `scripts/dong-bo-chung.js`; kiểm `scripts/nhom-viec-test.js` |
 | Unit test, integration test theo từng hàm (chấm bài, giá, lộ trình, hạn, mã hóa, máy chủ + PostgreSQL) | `test/don-vi/`, `test/tich-hop/` (nạp cả app vào Node: `test/nap.cjs`); lệnh: docs/luong/next-postgres.md |
+| Bản đồ này, bảng "đổi cái này" có theo kịp code không | `scripts/so-do-test.js`; thiếu thì commit mang dấu ✗ |
 | Hội đồng audit: ca mẫu người thật có đáp án viết trước, ai duyệt gì, khi nào mời | docs/14 mục 9; ca: `test/ca-mau/`; chạy: `scripts/ca-mau-test.js` |
 | Đẩy main sang repo bản chép cho Vercel (chỉ khi anh nói "đồng bộ", "deploy") | `scripts/day-ban-chep.sh`; docs/luong/next-postgres.md mục Repo bản chép |
 | Đi thử trên bản đang chạy thật | `scripts/tester-that.js`; tự chạy: docs/03 mục 5a |

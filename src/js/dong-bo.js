@@ -12,7 +12,7 @@
   const url = () => { const u = A.afi && A.afi.api ? A.afi.api() : ''; return !u || (navigator.webdriver && !window.ITTS_TK_THU) ? '' : u; };
   const send = (act, p, keep) => {
     const u = url(); if (!u) return Promise.resolve({ ok: false, error: 'net' });
-    const body = new URLSearchParams({ action: 'mentor_tk_' + act }); body.set('dev', may()); Object.keys(p).forEach((k) => body.set(k, String(p[k] == null ? '' : p[k])));
+    const body = new URLSearchParams({ action: 'mentor_tk_' + act }); body.set('dev', may()); body.set('dv', '1'); /* app biết giới hạn 3 thiết bị: máy lạ mà không phải vừa đăng nhập thì máy chủ trả lỗi 'dev' (tk.gs tkOpen) */ Object.keys(p).forEach((k) => body.set(k, String(p[k] == null ? '' : p[k])));
     const ac = window.AbortController ? new AbortController() : null, tm = setTimeout(() => ac && ac.abort(), 25000);
     return fetch(u, { method: 'POST', body, signal: ac ? ac.signal : undefined, keepalive: !!keep && String(body).length < 60000 }).then((r) => r.json()).then((r) => (r && typeof r === 'object' ? r : { ok: false, error: 'net' })).catch(() => ({ ok: false, error: 'net' })).finally(() => clearTimeout(tm));
   };
@@ -81,7 +81,7 @@
     mark,
     /* Tài khoản chưa có trên máy, hoặc mật khẩu khác bản trên máy: hỏi máy chủ. '' là vào được */
     async login(phone, pw) {
-      const p = dig(phone); if (!/^0\d{9}$/.test(p)) return 'no'; const pk = await mark(p, pw), r = pk ? await send('get', { phone: p, pk }) : { error: 'net' };
+      const p = dig(phone); if (!/^0\d{9}$/.test(p)) return 'no'; const pk = await mark(p, pw), r = pk ? await send('get', { phone: p, pk, vao: 1 }) : { error: 'net' };
       if (!r.ok) return r.error || 'net';
       const D0 = await mo(r.data); if (D0.loi) return 'cu'; const id = au.adopt({ phone: p, name: r.name, pw, sk: pk, at: r.at }), D = D0.k || {}, mk = 'itts-tk' + sfx(id), m0 = J(raw.getItem.call(L, mk)), co = raw.getItem.call(L, 'itts-app-v1' + sfx(id));
       ghep(id, D, m0, !!co); raw.setItem.call(L, mk, JSON.stringify(Object.assign({ rev: r.rev, sig: '', tam: r.tam || 0 }, moc(D)))); au.enter(id); return '';
@@ -113,7 +113,8 @@
     return giu;
   };
   /* Máy chủ không nhận mật khẩu của máy này: thôi gửi (gửi mãi thì khóa cả số), hiện thẻ xin nhập lại (A.tkNote) */
-  const bad = (r) => { const m = meta(), l0 = m.loi || ''; m.loi = r.error === 'pass' || r.error === 'lock' || r.error === 'big' ? r.error : ''; if (r.error === 'pass') m.sai = (au.user() || {}).sk; if (m.loi !== l0) { setMeta(m); if (!inWork() && A.rerenderView && !document.querySelector('.dlg-back')) A.rerenderView(); } };
+  const VAO = 'itts-tk-vao', vua = () => raw.getItem.call(L, VAO) === au.who;
+  const bad = (r) => { if (r.error === 'dev') { /* tài khoản đã đăng nhập ở 3 thiết bị khác: đăng xuất máy này, bài chưa gửi vẫn nằm trên máy, đăng nhập lại là gộp. Đang làm bài thì đợi xong */ if (inWork()) return; thoat.call(au); try { sessionStorage.setItem('itts-bye', 'dev'); } catch (e) { /* bỏ qua */ } return; } const m = meta(), l0 = m.loi || ''; m.loi = r.error === 'pass' || r.error === 'lock' || r.error === 'big' ? r.error : ''; if (r.error === 'pass') m.sai = (au.user() || {}).sk; if (m.loi !== l0) { setMeta(m); if (!inWork() && A.rerenderView && !document.querySelector('.dlg-back')) A.rerenderView(); } };
   /* Trung tâm cấp khóa, buổi Mentor từ trang quản trị (tk.gs act cap): mỗi mã nhận một lần, ghi nhớ ở store.caps nên máy thứ hai không cộng lần nữa. Giờ cấp lấy của máy chủ để hai máy ra cùng một hạn */
   const nhanCap = (L) => {
     const st = A.store.get(), co = st.caps || {}, moi = (Array.isArray(L) ? L : []).filter((c) => c && c.id && !co[c.id] && (!(+c.thang > 0) || A.packPath(c.kt).length) && (+c.thang > 0 || +c.ngay > 0)); if (!moi.length || !A.afi || !A.afi.moCap) return false;
@@ -125,7 +126,7 @@
     const u = au.user(); if (!url() || !u || !u.sk || meta().sai === u.sk) return;
     if (!await fix()) return;
     hoi = Date.now(); const m = meta(); delete m.sai; let s = pack(au.who), dirty = h32(s) !== m.sig;
-    if (!keep || !m.rev) { const r = await send('get', { phone: u.phone, pk: u.sk, rev: m.rev || 0 });
+    if (!keep || !m.rev) { const r = await send('get', { phone: u.phone, pk: u.sk, rev: m.rev || 0, ...(vua() ? { vao: 1 } : {}) }); if (r.ok) raw.removeItem.call(L, VAO);
       if (r.ok && !r.same) { const D = await mo(r.data); if (D.loi) return; s = pack(au.who); dirty = h32(s) !== m.sig; if (m.rev && !inWork()) A.toast(T('tkPull', 'Đã lấy bài bạn vừa học ở máy khác.'), 'ok'); const giu = adopt(D, dirty, m); m.rev = r.rev; s = pack(au.who); Object.assign(m, moc(D.k)); if (giu) dirty = true; else if (!dirty) m.sig = h32(s); m.tam = r.tam || 0; m.loi = ''; m.luc = Date.now(); setMeta(m); }
       else if (r.ok) { if (m.loi || !!m.tam !== !!r.tam) { m.loi = ''; m.tam = r.tam || 0; setMeta(m); } }
       else if (r.error !== 'none') { bad(r); return; }
@@ -151,7 +152,7 @@
   let own = ''; const sig = () => { const s = A.store.get(); return JSON.stringify([(s.account || {}).items, s.orders, (A.ordWaits ? A.ordWaits() : []).map((w) => w.oid + (w.off ? '-' : '')), /* lựa chọn của người học: bé, mục tiêu, ngày thi, chặng bắt đầu, giờ học, tour đã xem; sang máy khác phải có ngay */ s.buddy, s.buddyNames, (s.profile || {}).mute, (s.profile || {}).goals, (s.profile || {}).examDate, (s.profile || {}).starts, (s.plan || {}).mins, (s.plan || {}).wd, localStorage.getItem('itts-goal'), localStorage.getItem('itts-tour-state')]); };
   setTimeout(() => { own = sig(); setInterval(() => { const n = sig(); if (n !== own) { own = n; sync(); } }, 3000); }, 2500);
   /* Đăng xuất, đổi người: lưu lần cuối rồi mới thoát (chờ tối đa 6 giây) */
-  const thoat = au.logout; au.logout = function () { if (!url() || !dirtyNow()) return thoat.call(au); A.toast(T('tkSaving', 'Đang lưu tiến độ…')); return Promise.race([sync(), new Promise((r) => setTimeout(r, 6000))]).then(() => thoat.call(au), () => thoat.call(au)); };
+  const thoat = au.logout; au.logout = function () { if (!url() || !dirtyNow()) return thoat.call(au); A.toast(T('tkSaving', 'Đang lưu tiến độ…')); return Promise.race([sync(), new Promise((r) => setTimeout(r, 6000))]).then(() => 0, () => 0).then(() => { let d = ''; try { d = sessionStorage.getItem('itts-bye'); } catch (e) { /* bỏ qua */ } if (d !== 'dev') thoat.call(au); }); /* 'dev': lượt đồng bộ vừa đăng xuất máy này rồi */ };
 
   /* ---------- Thẻ nhắc ở Trang chủ, Hồ sơ: máy này chưa lưu được lên tài khoản, hoặc đang dùng mật khẩu tạm ---------- */
   A.tkNote = () => {
@@ -165,7 +166,7 @@
   document.addEventListener('submit', (e) => { const f = e.target; if (!f.matches || !f.matches('[data-tkform]')) return; e.preventDefault(); e.stopPropagation();
     const pw = f.querySelector('input').value, er = f.querySelector('.er-err'), noi = (t) => { er.hidden = !t; er.textContent = t; f.querySelector('.field').classList.toggle('er-bad', !!t); }; if (!pw) return noi(T('tkReNone', 'Bạn nhập mật khẩu nhé.'));
     const cu = !au.user().sk; /* tài khoản tạo từ trước, máy chủ chưa có: mật khẩu phải đúng với máy này */
-    A.busyBtn((async () => { const p = me.phone, pk = await mark(p, pw), r = pk ? await send('get', { phone: p, pk }) : { error: 'net' };
+    A.busyBtn((async () => { const p = me.phone, pk = await mark(p, pw), r = pk ? await send('get', { phone: p, pk, vao: 1 }) : { error: 'net' };
       if (r.error === 'none' && cu && !au.samePw(pw)) return noi(T('tkBad', 'Mật khẩu chưa đúng.'));
       if (!r.ok && r.error !== 'none') return noi(A.tkErr(r.error));
       au.adopt({ phone: p, name: me.name, pw, sk: pk, at: me.at }); const m = meta(); delete m.sai; m.loi = ''; m.tam = r.tam || 0; setMeta(m); await sync(); const x = f.closest('.dlg').querySelector('.dlg-x'); if (x) x.click(); A.toast(T('tkReOk', 'Xong, tiến độ đã lưu lên tài khoản.'), { type: 'ok' }); if (A.rerenderView) A.rerenderView();

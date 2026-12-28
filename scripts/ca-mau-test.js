@@ -62,7 +62,7 @@ const thang = (ngay) => Math.max(0, Math.ceil((ngay - 7) / 30.44));
       return { that, KH: { bac, chang, de: (G.noMock || []).includes(ca.exam) ? 0 : ca.goal === 'B2' ? G.mocksB2 : G.mocksB1, gioDe: G.hoursPerMock }, pace: R.pace, lop: !!R.cls, con: R.appH + R.mockH, sp: R.speeds.map((s) => ({ id: s.id, cls: s.cls, needH: s.needH })), mua: R.own ? 0 : R.plan ? R.sugMonths || 0 : 0, chu: chu.replace(/\u2060/g, '').replace(/\u00a0/g, ' ') };
     }, ca);
     if (r.bo) { await c.close(); return { ca, bo: r.bo }; }
-    await q.waitForTimeout(500); if (process.env.ANH) { fs.mkdirSync(process.env.ANH, { recursive: true }); for (let i = 0; i < 4 && await q.$('.dlg-back'); i++) { await q.keyboard.press('Escape'); await q.waitForTimeout(250); }
+    await q.waitForTimeout(500); if (process.env.ANH) { fs.mkdirSync(process.env.ANH, { recursive: true }); await q.addStyleTag({ content: '.dlg-back,.dlg-back+*[class*=conf],[class*=badge-pop],[class*=confetti]{display:none!important}' }); /* khung danh hiệu hiện vì ca mẫu tự đánh dấu xong bài */
       await q.addStyleTag({ content: '.dlg-back{display:none!important}' }); await q.evaluate(() => document.body.classList.remove('dlg-open')); /* hộp danh hiệu che màn cần soi */ for (const [ten, w, h] of [['may-tinh', 1366, 900], ['dien-thoai', 390, 844]]) { await q.setViewportSize({ width: w, height: h }); await q.waitForTimeout(250); await q.screenshot({ path: `${process.env.ANH}/ca-${ca.id}-${ten}.jpg`, type: 'jpeg', quality: 80, fullPage: true }); } }
     const man = await q.evaluate(() => document.querySelector('#view').innerText.replace(/\u2060/g, '').replace(/\u00a0/g, ' ')); await c.close();
 

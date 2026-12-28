@@ -25,6 +25,8 @@
 | Bản Next.js + PostgreSQL (`next/`, đã chạy trên Vercel để thử, đội ngũ chưa chuyển sang) | `docs/luong/next-postgres.md` |
 | Web phải theo app chỗ nào | `docs/luong/lien-ket-web.md` |
 
+**Bản đồ tri thức đi cùng mọi lần đẩy (anh, 28/12/2026):** không chỉ khi đổi cấu trúc. Trước khi đẩy chạy `node scripts/so-do-test.js --doi`: đọc lại dòng nó chỉ ra trong `docs/00`, `docs/luong/` và bảng "Đổi cái này", dòng nào còn tả kiểu cũ thì sửa trong lần đẩy đó. Báo cáo nào cũng có dòng **"Bản đồ tri thức"**: đã sửa gì, hoặc vì sao không cần. File, trang mới chưa ai nhắc thì commit mang dấu ✗.
+
 **Nhiều thread cùng lúc:** mỗi thread giữ một luồng, tính năng mới để ở file riêng của luồng; sửa file chung (`pages.js`, `account.js`, `settings.js`, `admin.js`, `app.css`...) thì theo luật ở docs/00 mục 3.
 
 **Tiết kiệm token (anh dặn, bắt buộc):** đi từ sơ đồ tới đúng luồng, đúng file, không đọc hết các luồng, không dò cả repo. Không đọc trọn file dài (docs/02 hơn 1.000 dòng, `admin.js`, `app.css`...): `grep -n` tên trong sơ đồ rồi đọc đoạn quanh đó. Lệnh in nhiều thì cắt bằng `| head`, `| tail`, `| cut -c1-200`; không in `git diff` của `dist/`, `dev.html`, `index.html`. Test lỗi thì chạy lại phần lỗi. Sơ đồ sai hay thiếu chỗ mình vừa phải tự dò thì sửa sơ đồ luôn trong lần đẩy đó.
@@ -34,6 +36,7 @@
 ```bash
 ./scripts/build.sh                                       # sau mọi sửa trong src/, dev.html, admin.html (cần Node; tự git add dist/ + trang HTML)
 python3 scripts/may-chu.py & node scripts/smoke-test.js # BẮT BUỘC trước khi đẩy (Playwright, cổng 8765)
+node scripts/so-do-test.js --doi                           # MỌI LẦN ĐẨY: bản đồ tri thức, bảng "đổi cái này" có theo kịp code không, file vừa đổi phải đọc lại dòng nào (dưới 2 giây)
 node scripts/dong-bo-test.js --chat                      # TRƯỚC KHI BÁO XONG: tour, link chết, tên gọi cũ, sơ đồ, ảnh Sổ tay cũ; kèm phía web khi repo web đặt cạnh (~30 giây); smoke-test tự gọi (không --chat)
 node scripts/logic-test.js                               # khi đụng điều hướng, nút, con số (tiến độ, hạn, giá): 8 loại học viên + admin + Mentor (~1 phút); smoke-test tự gọi
 node scripts/man-rong-test.js                            # khi đụng cỡ hiển thị, lề trang, thanh trên, bé nổi (util.js applyUiZoom, .content, .topbar; docs/10 mục 63) (~30 giây); smoke-test tự gọi
@@ -76,10 +79,11 @@ node scripts/cao-the-test.js                             # khi đụng thẻ kh�
 node scripts/da-mua-test.js                              # khi đụng form tư vấn của người đã mua, hạn gói, khối mua thêm ở màn khách (goal-left.js, goal.js, guest.js) (~1 phút); smoke-test tự gọi
 node scripts/kip-test.js                                 # khi đụng kịp / chưa kịp, khả năng đạt (goal-calc.js, plan.js): Tư vấn, Lộ trình, Trang chủ phải nói giống nhau (~20 giây); smoke-test tự gọi
 node scripts/sat-thang-test.js                           # khi đụng số tháng gợi ý, câu dưới thanh số tháng (goal-calc.js, A.moFit, goal-left.js) (~20 giây); smoke-test tự gọi
-node scripts/so-gio-test.js                              # khi đụng số phút, số buổi, số tuần (A.partMins, plan.js, goal-calc.js): tư vấn, trang chặng, Lộ trình phải khớp (~20 giây)
+node scripts/so-gio-test.js                              # khi đụng số phút, số buổi, số tuần (A.partMins, plan.js, goal-calc.js): tư vấn, trang chặng, Lộ trình phải khớp (~20 giây); smoke-test tự gọi
 node scripts/tk-test.js                                  # khi đụng tài khoản, đăng nhập, đồng bộ (auth.js, login.js, dong-bo.js, tk.gs); smoke-test tự gọi
 node scripts/dong-vai.js                                 # đóng vai người thật từng bước, nhiều người chung một máy chủ giả (cách dùng: đầu file, docs/14 mục 3)
-node scripts/order-test.js                               # khi đụng chuyển khoản QR (checkout.js, order.gs, admin Đơn chuyển khoản): máy chủ giả + trình duyệt
+node scripts/order-test.js                               # khi đụng chuyển khoản QR (checkout.js, order.gs, admin Đơn chuyển khoản): máy chủ giả + trình duyệt; smoke-test tự gọi
+node scripts/chinh-sach-test.js                          # khi đụng ô đồng ý, hợp đồng, đổi gói, bảo lưu, 3 thiết bị (hop-dong.js, checkout.js, dong-bo.js, tk.gs) (~20 giây, máy chủ giả); smoke-test tự gọi
 node scripts/mentor-e2e.js                               # khi đụng Hỏi Mentor / Cổng Mentor / mentor.gs: học viên + Mentor cùng lúc, máy chủ giả (~8 phút; smoke-test tự gọi khi có đổi phần Mentor, CI chạy riêng)
 node scripts/mentor-noi-test.js                          # khi đụng mentorq.js, mentor.js, mentor.gs: máy chủ chậm, mất mạng thì không được chạy hàng chờ mẫu; phòng Mentor luôn trên câu hỏi cũ (~1 phút); smoke-test tự gọi
 node test/tich-hop/bam-het.cjs                            # bấm mọi kiểu nút, ô ở mọi màn của 7 vai: không lỗi JS, không màn trắng (~8 phút cả bộ, chỉ một vai: thêm tên vai và mt hoặc dt); kiem-nhanh tự gọi
@@ -101,7 +105,7 @@ Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.htm
 1. `git fetch origin main && git merge origin/main` ngay trước khi đẩy (nhiều thread song song). Xung đột ở `index.html`, `admin.html`, `mentor.html`, `dev.html`, `version.json`, `dist/`: `index.html`, `mentor.html`, `404.html`, thư mục trang tĩnh, `version.json`, `dist/` lấy bản nào cũng được; **`dev.html`, `admin.html` có danh sách `<script>` viết tay: giữ đủ dòng của cả hai bên** (chỉ số `?v=` là tự đổi). Rồi chạy lại `build.sh` (tự dừng nếu rơi file).
 2. `build.sh` → `smoke-test.js` → commit → `git push origin HEAD:main` và `git push origin HEAD:claude/project-thread-hwxu91` (GitHub Pages chạy từ nhánh này; CI `ci.yml` cũng tự đưa sau khi smoke qua). **Dừng ở đây: không tự lên Vercel** (anh chốt 28/12/2026). Chỉ khi anh nói "đồng bộ" hoặc "deploy" mới chạy `scripts/day-ban-chep.sh <địa chỉ repo bản chép> --day`; repo này là bản gốc, bản chép là repo mà project Vercel của app đang nối, địa chỉ nằm ở bộ nhớ dự án, không ghi vào repo công khai. Không mở PR.
 3. Đăng artifact app `LSCkJMtjztdv6jK8soFxGh` (và artifact admin `3hkMLTCkHBXALd3whKPkYc` nếu đổi admin) từ bản đã gộp main. Danh sách file: docs/03 mục 5.
-4. Cùng lần đẩy: cập nhật docs/ (02 tính năng, 03 vận hành, 04 việc dev còn làm), tour (`src/js/tour.js`, `TOUR` trong settings), Sổ tay nếu đổi giao diện; **đổi cấu trúc (thêm/bỏ/đổi tên file, thư mục, trang, mục admin) thì sửa luôn file luồng trong docs/luong/ (và docs/00, file này nếu đổi luồng, file chung)**.
+4. Cùng lần đẩy: cập nhật docs/ (02 tính năng, 03 vận hành, 04 việc dev còn làm), tour (`src/js/tour.js`, `TOUR` trong settings), Sổ tay nếu đổi giao diện; **bản đồ tri thức theo `so-do-test.js --doi` (và docs/00, file này nếu đổi luồng, file chung)**.
 5. Đổi tính năng / giao diện học viên → kiểm web giới thiệu có phải sửa theo không (repo web đọc `index.html` đã build của app, ảnh chụp; docs/luong/lien-ket-web.md). Báo cáo có mục "Web giới thiệu" và danh sách file docs/ đã sửa.
 
 **Hiệu quả trước, tiết kiệm sau (anh dặn 22/12/2026):**

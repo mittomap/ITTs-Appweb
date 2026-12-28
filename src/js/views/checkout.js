@@ -1,8 +1,8 @@
 /* Trang thanh toán: mọi nút mua (thẻ khóa, trang khóa, bảng Mua thêm, Module, gợi ý Mentor, gói chấm bài) đều dẫn về đây.
    Link: #/thanh-toan/<mã khóa> (mua hoặc gia hạn khóa), #/thanh-toan (Mentor, Module, chấm bài), #/thanh-toan/don-hang/<mã đơn> (biên nhận).
    Một màn hình (gói từng khóa, thêm Mentor thu gọn, người mua = tài khoản Hồ sơ, mã giới thiệu, phương thức, 1 nút) › màn QR › biên nhận. Mã giới thiệu (A.PROMOS, sửa trong admin: Bán hàng › Mã giới thiệu) giảm tiền;
-   tổng 0đ thì bỏ bước thanh toán. THANH TOÁN MÔ PHỎNG: không có cổng thật, không thu thẻ, QR chỉ là hình minh họa.
-   Xác nhận xong: mở khóa trong tài khoản demo, đặt hạn dùng, lưu đơn vào S.orders (Hồ sơ › Lịch sử mua). Việc cần làm khi nối cổng thật: docs/04. */
+   tổng 0đ thì bỏ bước thanh toán. Trả tiền bằng chuyển khoản QR vào tài khoản trung tâm (A.PAYMENT), không còn thanh toán mô phỏng (anh 28/12/2026).
+   Trung tâm xác nhận đã nhận tiền: mở khóa, đặt hạn dùng, lưu đơn vào S.orders (Hồ sơ › Lịch sử mua). */
 (function (A) {
   if (window.ITTS_ADMIN) return;
   const { esc, icon, store } = A;
@@ -78,13 +78,12 @@
 
   /* Cách thanh toán, tài khoản nhận tiền, thời gian giữ đơn: admin › Bán hàng › Thanh toán (A.PAYMENT ở src/js/data/settings.js) */
   const PAY = () => A.payMethods().map((p) => Object.assign({}, p, { ic: icon[p.ic] ? p.ic : 'card', short: p.short || p.name || p.id, name: p.name || p.short || p.id, sub: p.sub || '' }));
-  const HOLD = () => Math.max(1, +A.payInfo().holdMins || 15) * 60;
   const REF = (oid) => (String(A.payInfo().refPrefix || '').trim() || 'TT') + ' ' + oid;
   /* Chuyển khoản thật qua VietQR (anh chốt 22/12/2026): đủ Mã ngân hàng + Số tài khoản + máy chủ (A.afi.api, chung máy chủ Hỏi Mentor) và không tắt "Nhận tiền thật"
      thì QR quét được, đơn gửi về máy chủ (scripts/apps-script/order.gs), nhân viên bấm Đã nhận tiền ở admin › Việc cần xử lý › Đơn chuyển khoản, app tự mở quyền lợi.
-     Thiếu một trong các thứ đó: thanh toán mô phỏng như cũ */
+     Thiếu một trong các thứ đó: nút mua mời khách nhắn tư vấn viên kèm đơn đang chọn. Trình duyệt tự động (bài kiểm, chụp ảnh) không được tạo đơn trên máy chủ thật: chỉ gọi máy chủ giả, hoặc khi đặt window.ITTS_TK_THU */
   const ACCT = () => String(A.payInfo().accountNo || '').replace(/\s+/g, '');
-  const ordApi = () => (A.afi && A.afi.api ? A.afi.api() : '');
+  const ordApi = () => { const u = A.afi && A.afi.api ? A.afi.api() : ''; return navigator.webdriver && !window.ITTS_TK_THU && /script\.google\.com/.test(u) ? '' : u; };
   A.payLive = (pay) => { const B = A.payInfo(); return B.qrLive !== false && (pay || 'bank') === 'bank' && /^[A-Za-z0-9]{2,12}$/.test(String(B.bankCode || '').trim()) && /^\d{6,20}$/.test(ACCT()) && !!ordApi(); };
   const qrUrl = (total, ref) => { const B = A.payInfo(); return 'https://img.vietqr.io/image/' + encodeURIComponent(String(B.bankCode).trim()) + '-' + ACCT() + '-compact2.png?amount=' + Math.round(total) + '&addInfo=' + encodeURIComponent(ref) + '&accountName=' + encodeURIComponent(String(B.accountName || '').trim()); };
   const ordSend = (act, p) => {
@@ -247,6 +246,11 @@
     return (A.afiPlans ? A.afiPlans(k) : []).concat((A.APP_PLANS || []).map((p) => A.planFor(p, k.exam)).filter((p) => (inB ? !p.bundle && !p.mentorMonths : !has(p)))); };
   const lineOf = (cid, plan) => A.orderCalc({ items: [{ cid, plan }] }).lines[0] || null;
 
+  /* Câu có link chính sách trên web: {dieukhoan}, {hoantien}, {baomat}. Trả HTML đã an toàn */
+  A.csTx = (t) => esc(t).replace(/\{(dieukhoan|hoantien|baomat|doanhnghiep)\}/g, (m, k) => { const [x, u] = { dieukhoan: ['termsLink', 'termsUrl'], hoantien: ['refundLink', 'refundUrl'], baomat: ['privacyLink', 'privacyUrl'], doanhnghiep: ['bizLink', 'bizUrl'] }[k]; return `<a href="${esc(A.uiTx(u))}" target="_blank" rel="noopener">${esc(A.uiTx(x))}</a>`; });
+  /* Câu hoàn học phí ở mọi chỗ mua; trong admin để trống thì ẩn */
+  A.hoanTx = () => { const t = A.uiTx('noRefund'); return t ? esc(t) + ' ' + A.csTx('{hoantien}') : ''; };
+
   /* ---------- Phần vẽ: React ở next/man/mua/ (GioHang, ThanhToan, BienNhan) đọc qua A.mua ----------
      donMua(mã khóa) là một đơn đang chọn: S là dữ liệu đơn (lưu ở sessionStorage 'itts-checkout'), mỗi việc bấm là một hàm; hàm trả true thì màn vẽ lại. */
   const donMua = (cid) => {
@@ -280,21 +284,26 @@
     let errs = {}, promoMsg = '', promoBad = false, promoIn = S.promo || '', busy = false, hien = '';
     const isOff = () => !!S.tok && waits().some((w) => w.oid === S.oid && w.off);
     const livePay = () => A.payLive(S.pay);
-    /* Đang bán thật mà chưa đủ chỗ nhận tiền: không mở khóa giả, mời khách nhắn tư vấn viên kèm đúng đơn đang chọn */
+    /* Chưa đủ chỗ nhận tiền: không mở khóa giả, mời khách nhắn tư vấn viên kèm đúng đơn đang chọn */
     /* Số tiền phải chuyển của đơn này: trung tâm đã ghi nhận một phần thì chỉ còn phần thiếu (ô số tiền, nút Chép, mã QR, thanh đáy cùng một số) */
     const got = () => +(S.tok && S.step === 2 && !isOff() && waits().find((w) => w.oid === S.oid) || {}).got || 0;
     /* Còn thiếu mà lần báo chuyển gần nhất là trước lúc trung tâm ghi thiếu: phải cho báo lại sau khi chuyển nốt (vòng chấm 6) */
     const needMore = (O) => { const w = waits().find((x) => x.oid === S.oid) || {}; return got() > 0 && got() < O.total && !((+w.said || 0) > (+w.gotAt || 0)); };
     const due = (O) => (got() > 0 && got() < O.total ? O.total - got() : O.total);
-    const askPay = (O) => A.selling() && !livePay() && !S.tok && O.total > 0;
-    const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* bỏ qua */ } if (S.step === 0 && S.route && !S.autoFinish) putDraft(S); };
+    const askPay = (O) => !livePay() && !S.tok && O.total > 0;
+    const xetY = () => { if (S.step === 0 && S.dongY && (S.dongG !== gio() || Date.now() - S.dongY > 864e5)) S.dongY = 0; };
+    const keep = () => { xetY(); try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* bỏ qua */ } if (S.step === 0 && S.route && !S.autoFinish) putDraft(S); };
     const acc = A.account(), item = c && acc.items.find((x) => x.cid === c.id);
     const mode = c ? (item ? 'renew' : 'buy') : S.fromCart ? 'cart' : 'extra';
 
-    if (S.step === 2 && !S.tok && A.selling()) { S.step = 0; delete S.oid; delete S.lockAt; } /* đơn mô phỏng dở từ trước khi bán thật */
+    if (S.step === 2 && !S.tok) { S.step = 0; delete S.oid; delete S.lockAt; } /* đơn mô phỏng dở từ trước 28/12/2026 */
+
+    /* Dấu đồng ý thuộc về đúng giỏ đang chọn, trong 24 giờ: đổi gói hay quay lại đơn cũ thì đánh dấu lại */
+    const gio = () => S.items.map((x) => x.cid + ':' + x.plan).join('|');
+    xetY();
 
     const validate = (O) => {
-      errs = {};
+      errs = {}; xetY();
       if (S.step === 0 && !O.lines.length) errs.cart = 'Bạn chọn ít nhất một gói để tiếp tục nhé.';
       if (S.step === 0) {
         const B = S.buyer;
@@ -302,6 +311,7 @@
         if (!String(B.name || '').trim()) errs.name = 'Bạn cần điền mục này'; else if (B.name.trim().split(/\s+/).length < 2) errs.name = 'Bạn ghi đủ họ và tên nhé';
         if (!String(B.phone || '').trim()) errs.phone = 'Bạn cần điền mục này'; else if (!/^0\d{9}$/.test(B.phone.replace(/\s/g, ''))) errs.phone = 'Số điện thoại cần đủ 10 số và bắt đầu bằng 0';
         if (String(B.email || '').trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(B.email.trim())) errs.email = 'Email chưa đúng';
+        if (O.lines.length && !askPay(O) && !S.dongY) errs.agree = A.uiTx('coAgreeErr'); /* đồng ý điều khoản, chính sách hoàn tiền; giờ đồng ý ghi vào đơn */
       }
       if (!errs.email) delete errs.email;
       return !Object.keys(errs).length;
@@ -354,7 +364,7 @@
       const id = S.oid || 'DH' + at.toString(36).toUpperCase().slice(-6); /* một mã đơn: mã trong nội dung chuyển khoản cũng là mã ở màn xong (vòng chấm 1) */
       const order = { id, at, lines: O.lines.map((x) => ({ k: x.k, id: x.id, name: x.name, sub: x.sub, price: x.price, cid: x.cid || '', course: x.course || '', months: x.months || 0, endAt: x.endAt || x.mentorEnd || 0, waitTx: x.waitTx || '', renew: !!x.renew, bundle: x.bundle || '', cids: x.cids || [], mentorMonths: x.mentorMonths || 0, giftModule: x.giftModule || 0, giftMentor: x.giftMentor || 0 })),
         sub: O.sub, modOff: O.modOff, modOffLabel: O.modOffLabel || '', promo: O.promo ? O.promo.code : '', promoOff: O.promoOff, total: O.total, pay: O.total > 0 ? S.pay : 'free', ref: REF(S.oid),
-        buyer: { name: S.buyer.name.trim(), phone: S.buyer.phone.replace(/\s/g, ''), email: S.buyer.email.trim() }, status: 'paid', demo: !S.tok, oid: S.oid || '' };
+        buyer: { name: S.buyer.name.trim(), phone: S.buyer.phone.replace(/\s/g, ''), email: S.buyer.email.trim() }, status: 'paid', dongY: S.dongY || 0, oid: S.oid || '' };
       if (S.tok) putWaits(waits().filter((w) => w.oid !== S.oid));
       if (A.afi && O.lines.some((x) => x.afi)) A.afi.paid(O.lines, id);
       st.orders = [order].concat(st.orders || []).slice(0, 100); delete st.coDraft;
@@ -369,42 +379,36 @@
 
     /* Hai tab cùng thấy đơn đã xác nhận: lần lượt từng tab ghi đơn */
     const finishOne = () => { if (navigator.locks && S.oid) navigator.locks.request('itts-don-' + S.oid, () => finish()).catch(() => { busy = false; }); else finish(); };
-    /* Hết thời gian giữ đơn: bỏ giá đã chốt, quay về bước chọn gói (giá tính lại theo giờ hiện tại), không cho xác nhận đơn cũ */
-    const holdLeft = () => Math.max(0, HOLD() - Math.round((Date.now() - (S.oAt || 0)) / 1000));
-    const expire = () => { busy = false; S.step = 0; delete S.lockAt; delete S.oid; keep(); errs = { hold: (A.UI_TEXT || {}).holdExpired || 'Đơn đã hết thời gian giữ nên giá vừa được tính lại. Bạn kiểm tra rồi bấm Thanh toán để tạo đơn mới nhé.' }; };
-    if (S.step === 2 && !S.tok && holdLeft() <= 0) expire(); /* đơn đã gửi máy chủ (S.tok) không hết hạn giữ: mở lại từ thẻ Đơn đang chờ vẫn thấy mã QR */
+    const toiO = () => setTimeout(() => { const f = document.querySelector('.co-main .er-bad input'); if (f) f.focus(); }, 0); /* đưa mắt tới ô sai đầu tiên */
     const tien = (b) => {
       const O = A.orderCalc(S);
       /* Khách (chưa đăng nhập): thanh toán phải đăng nhập hoặc tạo tài khoản; xong trang tải lại đúng đơn này (anh 18/12/2026) */
-      if (A.auth && A.auth.guest) { try { sessionStorage.setItem('itts-co-go', String(Date.now())); } catch (e) { /* bỏ qua */ } A.loginDlg('buy'); return; }
-      if (!validate(O)) { A.toast(errs.cart || 'Bạn kiểm tra lại thông tin người mua nhé'); if (!errs.cart) setTimeout(() => { const f = document.querySelector('.co-main .er-bad input'); if (f) f.focus(); }, 0); return true; }
+      if (A.auth && A.auth.guest) { if (O.lines.length && !S.dongY && !askPay(O)) { errs = { agree: A.uiTx('coAgreeErr') }; toiO(); return true; } try { sessionStorage.setItem('itts-co-go', String(Date.now())); } catch (e) { /* bỏ qua */ } A.loginDlg('buy'); return; }
+      if (!validate(O)) { A.toast(errs.cart || (errs.name || errs.phone || errs.email ? 'Bạn kiểm tra lại thông tin người mua nhé' : errs.agree)); if (!errs.cart) toiO(); return true; }
       if (S.step === 0) {
         /* Ưu đãi vừa bắt đầu hoặc vừa hết khi trang đang mở: báo số mới, không đổi giá lặng lẽ */
         { if (hien !== A.money(due(O))) { A.toast(A.uiTx('coPriceNew', { gia: A.money(due(O)) }), { type: 'warn' }); return true; } }
         if (O.total <= 0) { finish(); return; }
         if (askPay(O)) { const names = O.lines.map((x) => A.lowF(x.name) + (x.course && !x.name.includes(x.course) ? ' ' + x.course : '')).join(', '); A.zaloGo('đặt mua ' + names, [A.uiTx('zoSum', { tien: A.money(O.total) }), accTx(S.buyer.name, S.buyer.phone)], 'app', { ask: A.uiTx('zoBuy', { goi: names }), end: A.uiTx('zoBuyEnd') }); return; }
+        if (A.auth && A.auth.sample && !window.ITTS_TK_THU) { A.toast(A.uiTx('coMau'), { type: 'warn' }); return; } /* tài khoản mẫu ai cũng vào được: chuyển tiền ở đây là mất gói */
         S.oid = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join(''); /* mã đơn ngẫu nhiên 8 ký tự, bỏ chữ dễ nhầm (0/O, 1/I) */ S.oAt = S.lockAt = Date.now(); S.step = 2; delete S.tok; delete S.said;
-        if (livePay()) {
-          /* Chuyển khoản thật: gửi đơn về máy chủ trước, lỗi mạng thì ở lại bước chọn */
-          const tk = Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => ('0' + x.toString(16)).slice(-2)).join(''), B = S.buyer;
-          busy = true; A.rerenderView();
-          ordSend('new', { id: S.oid, tok: tk, total: O.total, ref: REF(S.oid), name: B.name.trim(), phone: B.phone.replace(/\s/g, ''), email: B.email.trim(), what: O.lines.map((x) => x.name).join(' + ').slice(0, 380),
-            items: JSON.stringify(O.lines.map((x) => ({ k: x.k, id: x.id, cid: x.cid || '', name: x.name, exam: x.bundle || (A.findCourse(x.cid) || {}).exam || '', months: x.months || 0, n: x.n || 1, price: x.price }))) /* từng món, máy chủ PostgreSQL ghi bảng order_items; Google Sheet bỏ qua */ }).then((r) => {
-            busy = false;
-            if (!r.ok) { S.step = 0; delete S.lockAt; keep(); A.toast(r.error === 'many' ? 'Bạn đang có nhiều đơn chờ xác nhận. Bạn liên hệ trung tâm để được hỗ trợ nhé.' : 'Chưa gửi được đơn. Bạn kiểm tra mạng rồi thử lại nhé.', { type: 'warn' }); A.rerenderView(); return; }
-            /* Đổi đơn: đơn trước không còn chờ tiền (nhân viên thấy Đã hủy, mở lại được nếu học viên lỡ chuyển vào đơn đó) */
-            const old = S.old; delete S.old; if (old) { ordSend('drop', old); putWaits(waits().map((w) => (w.oid === old.id ? Object.assign(w, { off: Date.now() }) : w))); }
-            S.tok = tk; S.fx = JSON.parse(JSON.stringify(Object.assign({}, O, { promo: O.promo ? { code: O.promo.code } : null }))); keep(); putWaits(waits().filter((w) => w.oid !== S.oid).concat({ oid: S.oid, tok: tk, at: Date.now(), tot: O.total, cids: O.lines.every((x) => x.cid && !x.renew && !(A.findCourse(x.cid) || {}).owned) ? O.lines.map((x) => x.cid) : [], /* chỉ khi mọi gói chưa mở lúc đặt: sau này thấy đã mở là đơn thừa */ what: O.lines.map((x) => x.name).join(' + ').slice(0, 120), snap: Object.assign({}, S) }));
-            scrollTo(0, 0); A.rerenderView();
-          });
-          return;
-        }
-        keep(); scrollTo(0, 0); A.rerenderView(); return;
+        /* Chuyển khoản thật: gửi đơn về máy chủ trước, lỗi mạng thì ở lại bước chọn */
+        const tk = Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => ('0' + x.toString(16)).slice(-2)).join(''), B = S.buyer;
+        busy = true; A.rerenderView();
+        ordSend('new', { id: S.oid, tok: tk, total: O.total, ref: REF(S.oid), name: B.name.trim(), phone: B.phone.replace(/\s/g, ''), email: B.email.trim(), dongY: S.dongY || 0, what: O.lines.map((x) => x.name).join(' + ').slice(0, 380),
+          items: JSON.stringify(O.lines.map((x) => ({ k: x.k, id: x.id, cid: x.cid || '', name: x.name, exam: x.bundle || (A.findCourse(x.cid) || {}).exam || '', months: x.months || 0, n: x.n || 1, price: x.price }))) /* từng món, máy chủ PostgreSQL ghi bảng order_items; Google Sheet bỏ qua */ }).then((r) => {
+          busy = false;
+          if (!r.ok) { S.step = 0; delete S.lockAt; keep(); A.toast(r.error === 'many' ? 'Bạn đang có nhiều đơn chờ xác nhận. Bạn liên hệ trung tâm để được hỗ trợ nhé.' : 'Chưa gửi được đơn. Bạn kiểm tra mạng rồi thử lại nhé.', { type: 'warn' }); A.rerenderView(); return; }
+          /* Đổi đơn: đơn trước không còn chờ tiền (nhân viên thấy Đã hủy, mở lại được nếu học viên lỡ chuyển vào đơn đó) */
+          const old = S.old; delete S.old; if (old) { ordSend('drop', old); putWaits(waits().map((w) => (w.oid === old.id ? Object.assign(w, { off: Date.now() }) : w))); }
+          S.tok = tk; S.fx = JSON.parse(JSON.stringify(Object.assign({}, O, { promo: O.promo ? { code: O.promo.code } : null }))); keep(); putWaits(waits().filter((w) => w.oid !== S.oid).concat({ oid: S.oid, tok: tk, at: Date.now(), tot: O.total, cids: O.lines.every((x) => x.cid && !x.renew && !(A.findCourse(x.cid) || {}).owned) ? O.lines.map((x) => x.cid) : [], /* chỉ khi mọi gói chưa mở lúc đặt: sau này thấy đã mở là đơn thừa */ what: O.lines.map((x) => x.name).join(' + ').slice(0, 120), snap: Object.assign({}, S) }));
+          scrollTo(0, 0); A.rerenderView();
+        });
+        return;
       }
       if (S.step === 2 && isOff()) { S.step = 0; delete S.lockAt; delete S.tok; delete S.said; delete S.fx; keep(); scrollTo(0, 0); return true; }
       if (S.step === 2 && S.tok && S.said && !needMore(A.orderCalc(S))) { A.loc.hash = '#/'; return; }
       if (S.step === 2 && S.tok) { S.said = Date.now(); keep(); putWaits(waits().map((w) => (w.oid === S.oid ? Object.assign(w, { said: S.said, snap: Object.assign({}, w.snap || {}, { said: S.said }) }) : w))); ordSend('said', { id: S.oid, tok: S.tok }); pollWaits(); setTimeout(() => scrollTo({ top: 0, behavior: 'auto' }), 60); return true; }
-      if (S.step === 2) { if (holdLeft() <= 0) { expire(); scrollTo(0, 0); A.toast(errs.hold); return true; } busy = true; setTimeout(finishOne, 1200); return true; }
     };
     const datMa = (b) => {
       promoBad = false;
@@ -421,7 +425,7 @@
     };
     const lam = () => { errs = {}; khop(); keep(); return true; };
     return {
-      S, c, acc, mode, okB, isOff, livePay, got, needMore, due, askPay, holdLeft, validate, tien, datMa,
+      S, c, acc, mode, okB, isOff, livePay, got, needMore, due, askPay, validate, tien, datMa,
       get errs() { return errs; }, get busy() { return busy; }, get promoMsg() { return promoMsg; }, get promoBad() { return promoBad; }, get promoIn() { return promoIn; }, set promoIn(v) { promoIn = v; },
       set hien(v) { hien = v; }, /* số tiền đang hiện ở thanh đáy */
       showMods: (S.mods || []).length > 0,
@@ -429,14 +433,14 @@
       don: () => waits().find((w) => w.oid === S.oid) || {}, /* đơn chờ trên máy */
       /* Đơn vừa được trung tâm xác nhận (A.ordPoll mở lại trang này): tự ghi đơn */
       tuXong() { if (!S.autoFinish || S.step !== 2 || busy) return false; busy = true; setTimeout(finishOne, 0); return true; },
-      hetGiu() { expire(); return errs.hold; },
-      lui() { if (S.tok) S.old = { id: S.oid, tok: S.tok }; S.step = 0; delete S.lockAt; delete S.tok; delete S.said; delete S.fx; errs = {}; keep(); scrollTo(0, 0); return true; }, /* đơn đã gửi máy chủ vẫn nằm trong danh sách chờ: chuyển rồi thì vẫn tự mở */
+      lui() { if (S.tok) S.old = { id: S.oid, tok: S.tok }; S.step = 0; S.dongY = 0; delete S.lockAt; delete S.tok; delete S.said; delete S.fx; errs = {}; keep(); scrollTo(0, 0); return true; }, /* đơn đã gửi máy chủ vẫn nằm trong danh sách chờ: chuyển rồi thì vẫn tự mở */
       boGon() { delete S.gon; keep(); return true; },
       suaNguoiMua() { S.editBuyer = true; keep(); return true; },
       nguoiMua(k, v) { S.buyer[k] = v; keep(); store.get().profile[{ name: 'fullName', phone: 'phone', email: 'email' }[k]] = v.trim(); store.save(); },
       boMa() { S.promo = ''; promoIn = ''; promoMsg = ''; keep(); return true; },
       boKhoa(id) { S.items = S.items.filter((x) => x.cid !== id); keep(); return true; },
       goiKhoa(id, plan) { const it = S.items.find((x) => x.cid === id); if (it) { it.plan = plan; syncBundle(S.items, id, plan); } return lam(); },
+      dongY(on) { S.dongY = on ? Date.now() : 0; S.dongG = gio(); if (on) delete errs.agree; keep(); return true; },
       goi(plan) { S.items[0].plan = plan; return lam(); },
       cachMentor(k) { S.mmode = k; keep(); return true; }, /* S.mmode: cách đang xem, S.mqn: số lượng đã kéo ở từng cách */
       soMentor(k, n) { S.mqn = Object.assign({}, S.mqn, { [k]: n }); S.mentor = A.mentorIdOf(k, n); return lam(); },
@@ -482,7 +486,7 @@
     if (!rows.length) return A.afi && A.afi.cfg().on !== false ? `<section class="card pad row" id="lich-su-mua"><h2 style="font-size:18px">${esc(A.uiTx('ohCodeT'))}</h2><a class="btn btn-sm b-o" href="${A.url.afi()}">${esc(A.afi.tx('profLink'))}</a></section>` : '';
     return `<section class="card pad stack" id="lich-su-mua"><div class="row"><h2 style="font-size:18px">Lịch sử mua</h2><span class="row" style="gap:8px">${A.afi && A.afi.cfg().on !== false ? `<a class="btn btn-sm b-o" href="${A.url.afi()}">${esc(A.afi.tx('profLink'))}</a>` : ''}${A.hien('muaThem') ? `<a class="btn btn-sm b-o" href="${A.url.goal ? A.url.goal(A.startExam()) : A.url.courses()}">Chọn lộ trình</a>` : '' /* hết hạn, chưa mua: thẻ Tài khoản phía trên đã có nút */}</span></div>
       ${rows.length ? `<details class="co-hd"${PO.used ? ' open' : ''}><summary>${esc(A.uiTx('ohShow', { n: G.length }))}</summary><div class="table-wrap" data-pgl="orders"><table class="format co-hist"><thead><tr><th>Ngày mua</th><th>Sản phẩm</th><th>Gói</th><th>Đã trả</th><th>Mã giới thiệu</th><th>Hạn dùng</th><th>Trạng thái</th></tr></thead><tbody>${shownRows.map((r) => `<tr>
-        ${r.span || !r.id ? `<td${r.span > 1 ? ` rowspan="${r.span}" class="co-ord"` : ''}>${A.fmtDate(r.at)}${r.id ? `<br><a href="${A.url.order(r.id)}" class="co-oid">Đơn ${esc(r.id)}</a>${r.n > 1 ? `<br><small class="muted">${r.n} mục · ${A.money(r.total)}</small>` : ''}` : ''}</td>` : ''}<td><b>${esc(r.what)}</b></td><td data-l="Gói">${esc(r.pkg)}</td><td data-l="Đã trả">${A.money(r.paid)}</td>${r.span || !r.id ? `<td data-l="Mã giới thiệu"${r.span > 1 ? ` rowspan="${r.span}"` : ''} class="${r.span > 1 ? 'co-ord' : ''}${r.code ? '' : ' co-none'}">${r.code ? esc(r.code) : '–'}</td>` : ''}<td data-l="Hạn dùng">${r.wait ? esc(r.wait.replace(/^./, (c) => c.toUpperCase())) : r.end ? A.fmtDate(r.end) : 'Không giới hạn'}</td>
+        ${r.span || !r.id ? `<td${r.span > 1 ? ` rowspan="${r.span}" class="co-ord"` : ''}>${A.fmtDate(r.at)}${r.id ? `<br><a href="${A.url.order(r.id)}" class="co-oid">Đơn ${esc(r.id)}</a>${A.coHopDong && A.coHopDong(r.id) ? `<br><a href="#" class="co-oid" data-hopdong="${esc(r.id)}">${esc(A.uiTx('hdBtn'))}</a>` : ''}${r.n > 1 ? `<br><small class="muted">${r.n} mục · ${A.money(r.total)}</small>` : ''}` : ''}</td>` : ''}<td><b>${esc(r.what)}</b></td><td data-l="Gói">${esc(r.pkg)}</td><td data-l="Đã trả">${A.money(r.paid)}</td>${r.span || !r.id ? `<td data-l="Mã giới thiệu"${r.span > 1 ? ` rowspan="${r.span}"` : ''} class="${r.span > 1 ? 'co-ord' : ''}${r.code ? '' : ' co-none'}">${r.code ? esc(r.code) : '–'}</td>` : ''}<td data-l="Hạn dùng">${r.wait ? esc(r.wait.replace(/^./, (c) => c.toUpperCase())) : r.end ? A.fmtDate(r.end) : 'Không giới hạn'}</td>
         <td data-l="Trạng thái"><span class="tag ${r.st[0]}">${r.st[1]}</span>${r.sample ? '<br><small class="muted">Tài khoản mẫu</small>' : ''}</td></tr>`).join('')}</tbody></table></div>${PO.html}</details>` : `<p class="muted">Bạn chưa mua gói nào.</p>`}</section>`;
   };
 })(window.App);

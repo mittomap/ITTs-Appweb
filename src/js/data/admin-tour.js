@@ -69,7 +69,6 @@
     /* Thanh toán */
     C('payment', F('PAYMENT', ['bankName']), 'Tài khoản nhận tiền', 'Bạn điền ngân hàng, số tài khoản và tên chủ tài khoản để bước chuyển khoản có mã VietQR quét được. Nếu để trống, app hiện thông tin liên hệ của trung tâm.', 'hi'),
     C('payment', F('PAYMENT', ['refPrefix']), 'Nội dung chuyển khoản', 'Tiền tố đứng trước mã đơn (vd. TT1234) để kế toán đối soát.'),
-    C('payment', F('PAYMENT', ['holdMins']), 'Thời gian giữ đơn', 'Số phút đơn chờ thanh toán trước khi tự hủy.'),
     C('payment', `.qtr-tbl-wrap[data-key="PAYMENT"]`, 'Cách thanh toán', 'Đây là các cách thanh toán học viên thấy. Bạn tắt Đang dùng để ẩn một cách, và bấm mũi tên để đổi thứ tự.', 'think'),
 
     /* Gói & giá */
