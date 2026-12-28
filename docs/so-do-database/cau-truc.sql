@@ -1,5 +1,5 @@
 -- SINH RA bởi next/scripts/so-do.mjs (cd next && npm run so-do), không sửa tay, không chạy file này. Muốn đổi bảng thì thêm file trong next/bang.
--- Database app The Tutors, phiên bản 13: 28 bảng, 244 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
+-- Database app The Tutors, phiên bản 14: 26 bảng, 237 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
 
 -- ==================== Kho bài học và kho đề ====================
 -- Khóa, bài học, đề Luyện tập, đề Thi thử, từng câu hỏi
@@ -365,48 +365,49 @@ create table mentors (
   UNIQUE (code)
 );
 
--- Phòng Mentor. Phòng Zoom đã nối và ai đang trực. Mật mã phòng Zoom nằm ở đây, ai đọc được bảng là thấy.
+-- Phòng Mentor và cài đặt chung. Mỗi phòng một dòng, thêm một dòng cài đặt chung có code là *. Mật mã phòng Zoom nằm ở đây, ai đọc được bảng là thấy.
 create table mentor_rooms (
   id                  uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
-  code                text not null,                           -- Mã phòng trong app, không trùng, vd p1
+  code                text not null,                           -- Mã phòng trong app, không trùng, vd p1. Dấu * là dòng cài đặt chung cho mọi phòng
   zoom_meeting_number text,                                    -- Số phòng họp Zoom. Chữ rỗng là đã gỡ, null là chưa nối lần nào
   zoom_passcode       text,                                    -- Mật mã phòng Zoom
   zoom_url            text,                                    -- Link mời vào Zoom
   zoom_name           text,                                    -- Tên phòng, dùng khi không hỏi được Zoom
   current_shift       json,                                    -- Ca đang mở: ai trực, nhịp báo gần nhất. Null là không ai trực
+  schedule            json,                                    -- Dòng chung: khung giờ trực, danh sách phòng, luật hàng chờ
+  demo_login          json,                                    -- Dòng chung: mã dùng thử của Cổng Mentor
+  shift_date          date,                                    -- Dòng chung: hàng chờ đang là của ngày nào
+  late_requests       json,                                    -- Dòng chung: người xin vào lúc sắp hết ca
+  closed_devices      json,                                    -- Dòng chung: máy vừa kết thúc ca, không cho tự mở lại
+  zoom_cache          jsonb,                                   -- Dòng chung: bản đệm hỏi Zoom gồm tên phòng, vé gọi Zoom, có hạn
+  failed_logins       jsonb,                                   -- Dòng chung: mạng nào đang thử sai mật khẩu quản trị, mã Mentor trong 10 phút
+  CHECK (
+CASE
+    WHEN (code = '*'::text) THEN (num_nonnulls(zoom_meeting_number, zoom_passcode, zoom_url, zoom_name, current_shift) = 0)
+    ELSE (num_nonnulls(schedule, demo_login, shift_date, late_requests, closed_devices, zoom_cache, failed_logins) = 0)
+END),
   PRIMARY KEY (id),
   UNIQUE (code)
 );
 
--- Quầy trực Mentor. Chỉ một dòng: giờ trực chung và tình hình trong ngày.
-create table mentor_desk (
-  id             uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
-  is_single      boolean not null default true,           -- Luôn đúng và không trùng, để bảng chỉ có một dòng
-  schedule       json,                                    -- Khung giờ trực, danh sách phòng, luật hàng chờ, admin gửi sang. Null là dùng mặc định
-  demo_login     json,                                    -- Mã dùng thử của Cổng Mentor. Null là dùng mặc định
-  shift_date     date,                                    -- Hàng chờ đang là của ngày nào
-  late_requests  json not null default '[]',              -- Người xin vào lúc sắp hết ca
-  closed_devices json not null default '{}',              -- Máy vừa kết thúc ca, không cho tự mở lại
-  zoom_cache     jsonb not null default '{}'::jsonb,      -- Bản đệm hỏi Zoom: tên phòng, vé gọi Zoom, có hạn. Xóa thì máy chủ hỏi lại Zoom
-  failed_logins  jsonb not null default '{}'::jsonb,      -- Mạng nào đang thử sai mật khẩu quản trị, mã Mentor trong 10 phút
-  CHECK (is_single),
-  PRIMARY KEY (id),
-  UNIQUE (is_single)
-);
-
--- Lượt gặp Mentor. Mỗi lần xếp hàng gọi video là một dòng.
+-- Lượt gặp Mentor và lần cộng bù. Mỗi lần xếp hàng gọi video là một dòng. Mỗi lần trung tâm cộng bù cũng là một dòng, status credit.
 create table mentor_sessions (
-  id           uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
-  code         text not null,                           -- Mã lượt, không trùng
-  session_date date not null,                           -- Ngày của lượt, tính theo giờ Việt Nam
-  learner_key  text not null,                           -- Học viên nào, là mã ẩn danh đi theo tài khoản. Khách chưa đăng nhập thì theo máy
-  status       text not null,                           -- wait đang chờ, call đang gọi, in trong phòng, done xong, skip bị bỏ lượt, left đã rời
-  room_code    text not null default '',                -- Phòng, vd p1
-  data         jsonb not null,                          -- Câu hỏi, đồng hồ lượt, nhận xét của Mentor
-  created_at   timestamptz not null,                    -- Lúc xếp hàng
+  id                  uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  code                text not null,                           -- Mã lượt gặp hoặc mã lượt cộng, không trùng
+  session_date        date not null,                           -- Ngày của lượt gặp, hoặc ngày cộng bù, tính theo giờ Việt Nam
+  learner_key         text not null,                           -- Học viên nào, là mã ẩn danh đi theo tài khoản. Khách chưa đăng nhập thì theo máy
+  status              text not null,                           -- wait đang chờ, call đang gọi, in trong phòng, done xong, skip bị bỏ lượt, left đã rời, credit trung tâm cộng bù
+  room_code           text not null default '',                -- Phòng, vd p1. Lần cộng bù thì trống
+  data                jsonb not null,                          -- Lượt gặp: câu hỏi, đồng hồ lượt, nhận xét của Mentor. Lần cộng bù: số buổi, lý do, ai cộng
+  created_at          timestamptz not null,                    -- Lúc xếp hàng, hoặc lúc cộng bù
+  credited_session_id uuid,                                    -- FK. Lần cộng bù này bù cho lượt gặp nào. Trống là cộng tay, hoặc dòng này là lượt gặp
+  CHECK (((status = 'credit'::text) OR (credited_session_id IS NULL))),
+  FOREIGN KEY (credited_session_id) REFERENCES mentor_sessions(id) ON DELETE SET NULL,
   PRIMARY KEY (id),
   UNIQUE (code)
 );
+create index mentor_sessions_credit_created_at_idx on mentor_sessions (created_at DESC) WHERE (status = 'credit'::text);
+create index mentor_sessions_credited_session_id_idx on mentor_sessions (credited_session_id) WHERE (credited_session_id IS NOT NULL);
 create index mentor_sessions_learner_key_created_at_idx on mentor_sessions (learner_key, created_at DESC);
 create index mentor_sessions_session_date_created_at_idx on mentor_sessions (session_date, created_at);
 
@@ -424,22 +425,6 @@ create table mentor_questions (
 create index mentor_questions_created_at_idx on mentor_questions (created_at DESC);
 create index mentor_questions_learner_key_created_at_idx on mentor_questions (learner_key, created_at DESC);
 create index mentor_questions_new_idx on mentor_questions (created_at) WHERE (status = 'new'::text);
-
--- Buổi cộng bù. Trung tâm cộng khi lượt gặp bị lỗi.
-create table mentor_credits (
-  id                uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
-  code              text not null,                           -- Mã lượt cộng, không trùng
-  learner_key       text not null,                           -- Cộng cho học viên nào
-  data              jsonb not null,                          -- Số buổi, lý do, ai cộng
-  created_at        timestamptz not null,                    -- Lúc cộng
-  mentor_session_id uuid,                                    -- FK. Bù cho lượt gặp nào. Trống là cộng tay
-  FOREIGN KEY (mentor_session_id) REFERENCES mentor_sessions(id) ON DELETE SET NULL,
-  PRIMARY KEY (id),
-  UNIQUE (code)
-);
-create index mentor_credits_created_at_idx on mentor_credits (created_at DESC);
-create index mentor_credits_learner_key_created_at_idx on mentor_credits (learner_key, created_at DESC);
-create index mentor_credits_mentor_session_id_idx on mentor_credits (mentor_session_id);
 
 -- Sự cố Mentor báo. Mentor báo trung tâm khi phòng Zoom trục trặc.
 create table mentor_issues (
