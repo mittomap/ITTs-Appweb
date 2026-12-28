@@ -43,8 +43,8 @@ export const BANG = {
   app_content_src: { ten: 'Dấu lần nhập từ file', mo: 'Để lần kéo bài từ OLMS sau không đè mục đã sửa tay.', cot: {
     u: 'Mã mục đã nhập', bam: 'Dấu nội dung lúc nhập', file: 'Nhập từ file nào', moi: 'Nguồn có bản mới nhưng mục đã sửa tay nên giữ', at: 'Lúc nhập' } },
 
-  app_accounts: { ten: 'Tài khoản học viên', mo: 'Mỗi học viên một dòng: đăng nhập và dữ liệu học. Thông tin cá nhân nằm ở app_profiles.', cot: {
-    phone: 'Số điện thoại, cũng là tên đăng nhập', name: 'Họ tên bản cũ, sắp bỏ, nay dùng app_profiles.name', pass_hash: 'Mật khẩu đã băm (scrypt), không đọc ngược được', temp_hash: 'Mật khẩu tạm đã băm, trung tâm cấp', temp_at: 'Lúc cấp mật khẩu tạm, dùng được 24 giờ', temp_used_at: 'Lúc vào bằng mật khẩu tạm mà chưa đổi',
+  app_accounts: { ten: 'Tài khoản học viên', mo: 'Mỗi học viên một dòng: đăng nhập và dữ liệu học. Thông tin cá nhân nằm ở app_profiles; trong data chỉ còn tên, số, email người mua ghi kèm từng đơn.', cot: {
+    phone: 'Số điện thoại, cũng là tên đăng nhập', pass_hash: 'Mật khẩu đã băm (scrypt), không đọc ngược được', temp_hash: 'Mật khẩu tạm đã băm, trung tâm cấp', temp_at: 'Lúc cấp mật khẩu tạm, dùng được 24 giờ', temp_used_at: 'Lúc vào bằng mật khẩu tạm mà chưa đổi',
     devices: 'Mã 8 máy gần nhất đăng nhập đúng', owned: 'Khóa đang có, ghi bằng chữ cho người đọc', rev: 'Số lần lưu, để hai máy không đè nhau', data: 'Dữ liệu học, khóa đã mua, đơn, Mentor còn lại...', created_at: 'Lúc tạo', updated_at: 'Lúc lưu gần nhất' } },
   app_profiles: { ten: 'Thông tin cá nhân học viên', mo: 'Quan hệ 1 - 1 với app_accounts: mỗi tài khoản đúng một hồ sơ, xóa tài khoản thì hồ sơ xóa theo.', cot: {
     phone: 'Số đăng nhập, chung với app_accounts.phone', name: 'Họ tên lúc đăng ký', call_name: 'Tên hiển thị, vd Lan', full_name: 'Họ và tên đầy đủ, học viên sửa ở trang Hồ sơ', contact_phone: 'Số điện thoại liên hệ, có thể khác số đăng nhập', email: 'Email nhận biên nhận',
