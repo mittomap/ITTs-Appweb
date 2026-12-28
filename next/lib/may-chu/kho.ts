@@ -107,7 +107,7 @@ async function ghiMuc(c: Db, doi_: Doi[], rev: number, by: string) {
 
 /* ---------- Gói học viên tải ---------- */
 /* "Buổi 5" của OLMS hiện là "Bài học 5" (scripts/chu-bai.js): đổi lúc dựng gói, trong bảng giữ đúng chữ gốc */
-const chuBai = (v: any) => doi(J(v)).replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+const nguyen = (s: string) => s.replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029'), chuBai = (v: any) => nguyen(doi(J(v))), chuDe = (v: any) => nguyen(J(v)); /* đề luyện, đề thi không nhắc tới buổi học nào, "cuối buổi" trong lời giải là nghĩa thường: giữ nguyên chữ */
 async function dungGoi(c: Db, rev: number, us: string[]) {
   const khoa = new Set<string>(); let de = false; us.forEach((u) => { const [l, a, b] = u.split(':'); if (l === 'bai') khoa.add(a); else if (l === 'tt' && a === 'bai') khoa.add(b); else if (l !== 'khoa' && u !== 'tt:khoa') de = true; });
   const cat = async (ten: string, body: string) => { await c.query('insert into content_packs (name, version_number, content) values ($1, $2, $3) on conflict (name, version_number) do update set content = excluded.content', [ten, rev, body]); await c.query('delete from content_packs where name = $1 and version_number not in (select version_number from content_packs where name = $1 order by version_number desc limit 4)', [ten]); };
@@ -117,7 +117,7 @@ async function dungGoi(c: Db, rev: number, us: string[]) {
     if (!L.length && !(await c.query('select 1 from courses where code = $1', [cid])).rows.length) { await c.query('delete from content_packs where name = any($1)', [['bai:' + cid, 'khung:' + cid]]); continue; }
     await cat('bai:' + cid, `window.App.sessionsArrive(${main ? '{}, ' + chuBai(L) : chuBai({ [cid]: L })});\n`); await cat('khung:' + cid, chuBai(khung(L, main)));
   }
-  if (de) { const D = Object.values(await docDe(c, 'de')), T = Object.values(await docDe(c, 'thi')); await cat('de', `window.App.contentLate({ PRACTICE: ${chuBai(D)}, MOCKS: ${chuBai(T)} }); window.App.goiXong('de');\n`); await cat('khung:de', chuBai({ P: D.map(the), M: T.map(the) })); }
+  if (de) { const D = Object.values(await docDe(c, 'de')), T = Object.values(await docDe(c, 'thi')); await cat('de', `window.App.contentLate({ PRACTICE: ${chuDe(D)}, MOCKS: ${chuDe(T)} }); window.App.goiXong('de');\n`); await cat('khung:de', chuDe({ P: D.map(the), M: T.map(the) })); }
   /* Khung chung: khóa, lộ trình, khung bài từng khóa, thẻ đề, bản của từng gói */
   const G = (await c.query('select distinct on (name) name ten, version_number rev, case when starts_with(name, \'khung:\') then content end body from content_packs where name <> \'khung\' order by name, version_number desc')).rows, K = await docKhoa(c), tt = K.map((x) => x.id);
   const kh = G.filter((g) => g.body && g.ten !== 'khung:de').map((g) => ({ cid: g.ten.slice(6), body: g.body })).sort((a, b) => tt.indexOf(a.cid) - tt.indexOf(b.cid)), sua = (await c.query("select k.code || ':' || l.code u from lessons l join courses k on k.id = l.course_id where l.updated_by <> $1 order by 1", [NGUON])).rows.map((x) => x.u); /* bài có người sửa trong admin: app không gắn nhãn OLMS */
