@@ -174,6 +174,7 @@ Lệnh `npm run bai -- ...` (cần `URL_DATABASE`):
 **Nhập từ file mà không đè bài sửa tay** (`napNguon` ở `kho.ts`; phiên bản 16 bỏ bảng `content_sources` theo yêu cầu của anh 28/12/2026):
 
 - Bài, đề, khóa có `updated_by = 'nguon'` là chưa ai sửa trong admin: file đổi thì nhận bản mới. Tên khác là có người sửa: giữ bản trong admin.
+- Đề demo VSTEP, APTIS đã thay bằng đề OLMS (28/12/2026): lệnh `bai.mjs nap` dọn đúng các mã trong `DE_BO` (`don-vi.ts`, cùng danh sách `A.deCu` ở `content.js`). Đề đã sửa trong admin hoặc đang có nháp thì để lại, nhật ký triển khai liệt kê. TOEIC và kết quả học viên (`learning_records`) không đụng.
 - Mục đã xóa, thứ tự đã xếp lại trong admin: nhận bằng `content_changes`. Vì vậy lúc dọn bớt bản cũ (`CAT` ở `noi-dung.ts`) phải giữ lại lần xóa, lần xếp gần nhất của từng mục. File 016 ghi bù lần xóa cho mục đã mất mà lịch sử không còn.
 - Khóa đã xóa trong admin thì bài mới của khóa đó trong file cũng không vào kho.
 - Bản trong admin giống hệt file (vd vừa dùng lại bản cũ) thì tính là bản của file, lần sau file đổi sẽ nhận tiếp.
