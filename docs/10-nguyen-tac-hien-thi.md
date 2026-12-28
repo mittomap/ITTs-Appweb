@@ -23,8 +23,8 @@ Cỡ thật = cỡ trong CSS × cỡ hiển thị của trang (admin › Cỡ hi
 Công cụ dò (`scripts/float-audit.js`) báo **CHỮ NHỎ** khi cỡ thật dưới 11px. Đợt 16/12 đã nâng 34 chỗ ở app, 8 chỗ ở web và 2 chỗ ở admin lên 12px.
 
 ## 2. Tự điều chỉnh theo zoom trình duyệt
-- Trang chỉ thu 90% trên màn rộng từ 1024px. Điện thoại và máy tính bảng dọc giữ 100%.
-- **Người dùng đã tự thu nhỏ trình duyệt (Ctrl/Cmd −) thì trang bớt phần thu của mình**, để cỡ thật không nhỏ hơn mức đặt trong admin. Ví dụ trình duyệt 90% thì trang về 100%; trình duyệt 80% hoặc nhỏ hơn thì trang cũng chỉ về 100%, không phóng to thêm để chống lại lựa chọn của người dùng. Trình duyệt 100% hoặc phóng to thì giữ 90% như cũ.
+- Trang chỉ thu 90% trên màn từ 1024px; app học viên trên màn rộng hơn laptop thì phóng dần lên cho đầy (mục 63). Điện thoại và máy tính bảng dọc giữ 100%.
+- **Người dùng đã tự thu nhỏ trình duyệt (Ctrl/Cmd −) thì trang bớt phần thu của mình**, để cỡ thật không nhỏ hơn mức đặt trong admin. Ví dụ trình duyệt 90% thì trang về 100%; trình duyệt 80% hoặc nhỏ hơn thì trang cũng chỉ về 100%, không phóng to thêm để chống lại lựa chọn của người dùng. (Trang quản trị, Cổng Mentor. App học viên từ 28/12/2026 phóng tiếp cho đầy màn theo ý anh: mục 63.) Trình duyệt 100% hoặc phóng to thì giữ 90% như cũ.
 - Đổi zoom giữa chừng thì trang tự tính lại (nghe sự kiện resize).
 - Cách dò: tỉ số `outerWidth / innerWidth` (khi thu nhỏ, bề ngang trang tính theo px CSS lớn hơn cửa sổ). Cách này không dựa vào `devicePixelRatio`, nên không bị lẫn giữa màn retina và màn thường. Chrome, Edge, Cốc Cốc và Safari đều báo 2 số này theo cách đó. Đợt 16/12 mới thử bằng mô phỏng các mức 67/80/90/100/110% trên Chromium, chưa thử trên máy Mac và Windows thật.
 - Giới hạn: Firefox báo cả 2 số theo cùng một đơn vị nên không dò được; ở đó trang giữ cỡ như cài đặt. Khi mở DevTools dính cạnh cửa sổ, cách dò có thể lệch một chút.
@@ -688,3 +688,12 @@ Nút trong dải báo dùng đúng `.btn.btn-sm` kèm kiểu màu có thật (`b
 - **Từ ghép ở câu ngắn đi cùng nhau** (tiêu đề, nút, dòng phụ tới 120 chữ cái): "một / học viên thật", không "học / viên". Danh sách từ ở `GHEP` trong `ngat-dong.js`, thiếu thì thêm vào đó. Đoạn văn dài thì ngắt giữa từ là bình thường.
 - **Giữ cụm mà tốn thêm một dòng thì thôi giữ:** "Học Bài 4, phần 3 đến / 11: The waiting game" (2 dòng) hơn 3 dòng thừa chỗ. `ngat-dong.js` tự đo; bài kiểm báo "thêm dòng".
 - **Nhãn chen chữ (28/12/2026, anh gửi ảnh thẻ đề gãy "Đọ/c"):** hàng có chữ kèm nhãn thì chữ chỉ được xuống dòng giữa hai chữ (`min-width:min-content`, không `overflow-wrap:anywhere`), nhãn không co (`flex:none`). Hàng đầu thẻ đề chỉ có loại đề và điểm; nhãn OLMS / Demo của đội kiểm nội dung nằm ở dòng số liệu. Bài kiểm đo thêm "gãy chữ", "bóp nhãn", và bật nhãn này khi chạy (`itts-nhan`), vì mặc định trình duyệt tự động không vẽ nên trước đó không bài kiểm nào thấy lỗi.
+
+## 63. Màn hình rộng: phóng cả app cho đầy, hai lề bằng nhau (28/12/2026, anh gửi ảnh trang Thi thử: "quá trống trải", rồi ảnh trang khóa: "scale chuẩn thì nên đầy đặn thế này")
+
+- **Phóng cả giao diện theo cửa sổ**, không chỉ nới khối nội dung: chữ, thẻ, nút, menu lớn cùng tỉ lệ, màn nào cũng đầy như trên laptop. Chuẩn là 1680 × 860 px trang; cửa sổ nhỏ hơn thì giữ cỡ đặt trong admin (90%). `A.rongZoom`, `A.applyUiZoom` trong `src/js/util.js`.
+- **Hai lề bằng nhau, vừa đủ cho bé nổi** (96px trang, từ cửa sổ 1360px): bé không đè lên viền thẻ, nội dung không lệch về phía menu ("vẫn cần cân đối"). Thanh trên thẳng mép nội dung.
+- Trình duyệt thu nhỏ thì app vẫn đầy; phóng to (Ctrl/Cmd +) thì chữ to lên thật.
+- Trang mới dùng `.content`, lưới `.g-auto`; không đặt bề rộng riêng cho cả trang. Khối theo chiều cao màn thì dựa vào `html[data-cao]` (`vua`, `thap`), không dùng `@media (max-height)` vì trang đã phóng.
+- Áp cho app học viên và trang khách (khách giữ khung 1200px). Trang quản trị, Cổng Mentor giữ cỡ gọn để thấy nhiều dòng. Tắt: admin › Cỡ hiển thị › Màn hình rộng (`DISPLAY.uiFill`).
+- Kiểm: `scripts/man-rong-test.js`.

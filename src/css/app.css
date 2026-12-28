@@ -68,7 +68,7 @@ p{margin:0}
 .nav-con{display:flex;flex-direction:column;gap:2px;margin-left:23px;padding-left:13px;border-left:1px solid var(--line2)}
 .nav-con .nav-a{height:38px;padding:0 12px;font-size:14.5px}
 @media (max-width:1023px){.nav-a.nav-gon{display:flex}.nav-cay{display:none}}
-@media (min-width:1024px) and (max-height:900px){.side:has(.nav-cay) .nav-a{height:41px}.side .nav-con .nav-a{height:34px}}
+@media (min-width:1024px){[data-cao] .side:has(.nav-cay) .nav-a{height:41px}[data-cao] .side .nav-con .nav-a{height:34px}} /* data-cao: A.applyUiZoom (util.js) */
 @media (max-width:759px){
   .side{display:none}
   .topbar .brand{display:flex}.topbar h1{display:none}
@@ -4464,7 +4464,15 @@ th .r-sai,th .r-dung{color:inherit;font-weight:inherit}
 .v-mode{display:flex}.v-mode .v-seg{align-self:flex-start}
 .cp-lock{margin-top:16px}.cp-lock>summary{cursor:pointer;min-height:28px}.cp-lock>.grid{margin-top:14px}
 .co-hd>summary{cursor:pointer;font-weight:600;min-height:28px}.co-hd>.table-wrap{margin-top:12px}
-@media (min-width:1700px){.content{max-width:1400px}}
+/* Màn rộng (docs/10 mục 63): hai lề bằng nhau, vừa đủ cho bé nổi (66px, cách mép 20px) không đè lên viền thẻ; thanh trên thẳng mép nội dung. Khách và màn một việc giữ khung riêng */
+@media (min-width:1360px){
+  .content{max-width:1720px;padding-inline:96px}
+  .topbar{padding-inline:max(96px,calc((100% - 1720px) / 2 + 96px))}
+  .shell:has(.g-top) .content,.shell:has(.b-top) .content{padding-inline:32px}
+  .shell:has(.b-top) .content{max-width:1200px}
+  .topbar.b-top{padding-inline:32px}
+  .l-main>.in{max-width:1200px}.l-main{padding-inline:72px}
+}
 @media (max-width:759px){
   .tutor-fab{right:0;bottom:76px}.tutor-fab .tutor-cam{width:44px;height:44px;border-radius:22px 0 0 22px;opacity:.94}.tutor-fab .tutor-cam svg{width:36px;height:36px}
 }
@@ -4826,7 +4834,7 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 .hz .pg-csel{display:block;max-width:calc(100% - 84px)}.pg-csel select{height:44px;padding:0 34px 0 12px;width:auto;min-width:248px;font-weight:700;max-width:100%;margin:0}
 .acc-all{align-self:flex-start;font-size:14px}.lg-forgot{align-self:flex-start;border:0;background:none;padding:10px 0;font:inherit;font-size:14px;font-weight:600;color:var(--accent-ink,var(--orange));cursor:pointer}.pl-app{font-size:14px;margin:6px 0 0}
 .hz-stair b{white-space:nowrap}.hz-stair li>a b{font-size:14px;padding:2px 7px}
-@media (max-height:820px){.side-course{display:none}}
+[data-cao=thap] .side-course{display:none}
 @media (max-width:759px){.od-w{grid-template-columns:auto 1fr}.od-w .od-a{grid-column:1/-1;justify-content:stretch}.od-w .od-a .btn{flex:1 1 auto;min-height:44px}
   .tabbar a>span,.tabbar button.tab>span{white-space:nowrap;letter-spacing:-.02em}.tabbar a,.tabbar button.tab{font-size:10.5px}}
 /* Buổi học và đề luyện: chung kiểu số câu, bớt khung lồng, màn hết phần có một nút chính, một nút phụ, còn lại chữ nhẹ */

@@ -3,7 +3,7 @@
 process.env.TZ = 'Asia/Ho_Chi_Minh';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const GOC = path.resolve(__dirname, '..');
-const gia = () => { const p = new Proxy(function () { return p; }, { get: (t, k) => (k === 'hidden' ? false : k === Symbol.toPrimitive ? () => '' : k === 'length' ? 0 : k === Symbol.iterator ? function* () {} : k === 'then' ? undefined : p), set: () => true, apply: () => p, construct: () => p }); return p; };
+const gia = () => { const p = new Proxy(function () { return p; }, { get: (t, k) => (k === 'hidden' ? false : k === Symbol.toPrimitive ? () => '' : k === 'length' ? 0 : k === Symbol.iterator ? function* () {} : k === 'then' || k === 'fonts' ? undefined : p), set: () => true, apply: () => p, construct: () => p }); return p; };
 class Storage {
   constructor() { Object.defineProperty(this, 'm', { value: new Map() }); }
   getItem(k) { return this.m.has(String(k)) ? this.m.get(String(k)) : null; }

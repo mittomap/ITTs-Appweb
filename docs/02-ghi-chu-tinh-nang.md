@@ -751,7 +751,8 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - Trên màn từ 1024px trở lên, app và trang quản trị mặc định hiện ở cỡ 90%, giống như người dùng tự thu nhỏ trình duyệt xuống 90%: chữ, nút, khoảng cách đều nhỏ lại theo cùng tỉ lệ, mỗi màn chứa được nhiều nội dung hơn, trông thoáng hơn.
 - Điện thoại và máy tính bảng dọc (dưới 1024px) giữ 100% để chữ không quá nhỏ.
 - Chỉnh trong admin: Cài đặt › Cỡ hiển thị (`A.DISPLAY.uiZoom`, 70 đến 110; 100 = cỡ gốc). Lưu xong, chuyển sang trang khác là thấy cỡ mới.
-- Người học vẫn tự phóng to, thu nhỏ trình duyệt được như bình thường; mức của app nhân thêm vào mức của trình duyệt.
+- **Màn hình rộng (28/12/2026):** app học viên và trang khách phóng theo cửa sổ cho đầy, hai lề bằng nhau, bé nổi không đè viền thẻ. Tắt ở admin › Cỡ hiển thị › Màn hình rộng (`uiFill`). Trang quản trị, Cổng Mentor không đổi. docs/10 mục 63.
+- Người học phóng to trình duyệt thì chữ to lên như bình thường; thu nhỏ thì app vẫn giữ độ đầy.
 
 ## Bố cục admin mới (15/12/2026, menu thay lại 16/12/2026)
 
@@ -1259,6 +1260,7 @@ Anh: "ko có cần khuyến khích mua nhiều làm gì, vì mình tư vấn cá
 
 - Bấm bé ở góc dưới mở khung chat: trả lời về khóa, học phí, cách học, hạn gói của chính học viên, cách dùng app. Khách cũng dùng được. Có câu gợi ý theo trang, nút dẫn đúng chỗ, "Chưa đúng ý?" và Nhắn tư vấn viên (Zalo kèm câu vừa hỏi).
 - Bé nhớ kỳ thi, đầu ra đang nói; nút ghi rõ và mở đúng kỳ thi, chưa rõ thì hỏi lại. Mở xong bé báo "Mình vừa mở trang học phí TOEIC, bạn tham khảo nhé" theo giọng bé đang chọn, kèm 1 đến 2 câu nên hỏi tiếp; điện thoại thì khung chat thu lại, câu báo ở bong bóng cạnh bé.
+- Câu bé báo sau khi bấm nút theo đúng điều đã xảy ra (28/12/2026): vừa mở, đang ở sẵn, app đưa sang trang khác, phần đang khóa, cần đăng nhập, mạng yếu, chưa mở được. Sửa ở admin, thẻ Chữ & gợi ý.
 - Không dùng AI, API: câu trả lời lấy từ Thư viện kiến thức trợ lý và dữ liệu đang chạy. Không chắc thì đưa câu để chọn hoặc chuyển người.
 - Admin › Trải nghiệm học viên › Thư viện kiến thức trợ lý: thử hỏi, thêm, sửa, tắt câu, nhập Excel, xử lý câu bé chưa trả lời được. Luật, file, dữ liệu: `docs/luong/tro-ly-be.md`.
 
@@ -1283,7 +1285,7 @@ Anh: "ko có cần khuyến khích mua nhiều làm gì, vì mình tư vấn cá
 Quy trình: docs/14. Bài kiểm giữ lại: `van-hanh-test.js`, `tk-test.js`.
 
 - **Đổi máy không mất khóa, tiến độ.** Đăng nhập bằng số điện thoại ở máy nào cũng có đủ khóa, hạn, bài đã học, đơn đang chờ. Rời bài học, có đơn mới, đăng xuất là lưu; còn lại 10 phút một lần. Hai máy cùng học thì gộp: mỗi bên đổi một chuyện thì giữ cả hai. Hồ sơ đăng ký thi (CCCD), bản ghi âm, phản ánh không gửi lên.
-- **Quên mật khẩu.** Admin › Đơn chuyển khoản › Học viên quên mật khẩu: cấp mật khẩu tạm 6 số, dùng trong 24 giờ, gửi vào đúng Zalo của số đó. Máy còn mật khẩu cũ thì thôi gửi, hiện thẻ Nhập lại.
+- **Quên mật khẩu.** Admin › Đơn chuyển khoản › Học viên quên mật khẩu: cấp mật khẩu tạm 6 số, chỉ dùng một lần (bản Google Sheet còn tự hết hạn sau 24 giờ, bản Next.js thì không), gửi vào đúng Zalo của số đó. Máy còn mật khẩu cũ thì thôi gửi, hiện thẻ Nhập lại.
 - **Chặng bắt đầu.** Chưa biết trình độ thì hỏi chặng rồi tốc độ trong một màn ở Trang chủ, Khóa học, Lộ trình; đổi lúc nào cũng được. Trang chủ, Lộ trình, Khóa học đọc chung `A.myCourse`.
 - **Lộ trình.** Chỉ khuyên điều bấm vào là kịp thật (app xếp thử rồi mới gợi ý). Báo trước khi khóa hết hạn trước ngày thi. Nghỉ nhiều ngày thì nói rõ số ngày.
 - **Luyện Nói, Thi thử phần Nói** nghe lại được bài vừa nói.

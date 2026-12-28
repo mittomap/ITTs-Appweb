@@ -51,22 +51,38 @@
     return out;
   };
 
-  /* Mở trang rồi kiểm. Trả Promise { ok, here (đang ở sẵn), stay (người dùng chọn ở lại), g, name, o } */
+  /* Mở trang rồi kiểm. Trả Promise { ok, here (đang ở sẵn), moved (app đưa sang trang khác), why ('load' mạng yếu | 'khoa' trang đang khóa | 'login' cần đăng nhập), stay (người dùng chọn ở lại, hoặc tự bấm đi chỗ khác), g, name, o }
+     So với A.shownHash() (trang app ĐÃ VẼ), không so thẳng thanh địa chỉ: bài học tự nối thêm /phan-3, Luyện tập nối /kho-de-vstep, khách mở #/module được đưa sang Học thử */
+  const bare = (h) => String(h || '#/').replace(/\/+$/, '') || '#/', DEEP = /^\/(phan-\d+|tu-danh-gia|kho-de-[\w-]+)$/;
+  const isAt = (href) => { const h = bare(A.shownHash()), t = bare(A.canonOf(href)); return h === t || (h.indexOf(t + '/') === 0 && DEEP.test(h.slice(t.length))); };
+  const view = () => (A.curView && A.curView()) || {}, title = () => String(view().title || '').trim();
+  const wall = () => ($('.lg-wall') ? 'login' : $('.les-lock') ? 'khoa' : ''); /* TheChan.tsx, ChuaMo.tsx: tới đúng trang nhưng trang đang khóa */
+  let lan = 0;
   A.assistGoTo = (g, o) => {
-    const one = A.examList().length === 1 ? A.examList()[0] : ''; o = Object.assign({}, o, { ex: o.ex || one }); const H = how(g), G = A.assistGo()[g] || [], from = A.loc.hash || '#/';
+    const one = A.examList().length === 1 ? A.examList()[0] : ''; o = Object.assign({}, o, { ex: o.ex || one }); const H = how(g), G = A.assistGo()[g] || [], from = A.shownHash(), me = ++lan;
     const href = g[0] === '@' ? g.slice(1) : g[0] === '#' ? '#/so-tay/' + g.slice(1) : H ? H.href(o) : guest() && G[2] ? G[2] : G[1] || o.href;
-    const at = () => (A.legacyHash && A.legacyHash(A.loc.hash)) || A.loc.hash || '#/', same = () => at().replace(/\/$/, '') === href.replace(/\/$/, '') || A.loc.hash === href || (/^#\/(luyen-tap|thi-thu)$/.test(href) && at().indexOf(href + '/kho-de-') === 0);
-    const good = () => same() && (!H || !o.ex || H.ok(o)), name = () => { const t = String(((A.curView && A.curView()) || {}).title || '').trim(); return fill((S().pages || {})[H && H.cid ? 'chang' : g === 'gia' && !guest() ? 'giaHv' : g] || (t ? 'trang ' + t : 'trang này'), H && H.cid ? Object.assign({}, o, { cid: H.cid(o) }) : o); };
-    const was = same() && (!H || !o.ex || H.ok(o)); try { if (H && H.set && o.ex) H.set(o); } catch (x) { /* để bước kiểm báo */ }
-    if (same()) { if (H && !was) A.reroute(); } else A.loc.hash = href; /* cùng đường dẫn mà khác kỳ thi, đầu ra: dựng lại trang từ đầu, vì trang có thể giữ lựa chọn cũ */ if (was) window.scrollTo(0, 0);
-    return new Promise((done) => { let n = 0, dlg = 0; const t = setInterval(() => {
-      if ($('.dlg')) { dlg = 1; return; } /* đang hỏi "thoát bài?": chờ người học trả lời */
-      if (good()) { clearInterval(t); const fee = g === 'gia' && !guest() && $('.gl-optrow'); if (fee) { (fee.closest('.gl-sec') || fee).scrollIntoView({ block: 'start' }); window.scrollBy(0, -84); } /* trang của học viên: học phí nằm dưới các câu hỏi */ done({ ok: true, here: was, g, name: name(), o }); }
-      else if (dlg && (A.loc.hash || '#/') === from) { clearInterval(t); done({ stay: true, g, o }); }
-      else if (++n > 24) { clearInterval(t); done({ ok: false, g, name: name(), o }); } }, 100); });
+    let was = false; const v0 = view(), right = () => isAt(href) && (was || view() !== v0) /* đường dẫn đã đổi mà màn còn cũ (app đang hỏi, chưa vẽ): chưa tới */ && !view().cho && !view().none && (!H || !o.ex || H.ok(o));
+    const here = () => { const t = title(); return !t ? 'trang này' : /^(trang|bài \d|khóa|đề)/i.test(t) ? t : 'trang ' + t; };
+    const name = () => { const P = S().pages || {}; if ((!isAt(href) && !H) || view().none) return 'trang này'; /* chưa tới nơi: không lấy tên trang đang đứng */ if (g[0] === '#') return String(P.huongDan || '').replace('{ten}', title()) || here(); return fill(P[H && H.cid ? 'chang' : g === 'gia' && !guest() ? 'giaHv' : g], H && H.cid ? Object.assign({}, o, { cid: H.cid(o) }) : o) || here(); };
+    was = true; was = right(); try { if (H && H.set && o.ex) H.set(o); } catch (x) { /* để bước kiểm báo */ }
+    if (was) window.scrollTo(0, 0); else if (isAt(href)) { if (H || view().cho) A.reroute(); } else A.loc.hash = href; /* cùng đường dẫn mà khác kỳ thi, đầu ra: dựng lại trang từ đầu, vì trang có thể giữ lựa chọn cũ */
+    return new Promise((done) => {
+      let n = 0, all = 0, dlg = 0, tay = 0, den = 0; const nghe = (e) => { if (!(e.target.closest && e.target.closest('.as-box,.dlg'))) tay = 1; }; document.addEventListener('click', nghe, true); /* người dùng tự bấm đi chỗ khác trong lúc chờ: thôi, không báo gì */
+      const end = (r) => { clearInterval(t); document.removeEventListener('click', nghe, true); done(Object.assign({ g, name: name(), o }, r)); };
+      const t = setInterval(() => {
+        if (me !== lan) return end({ stay: true, old: true }); /* đã bấm nút khác */
+        const v = view(), at = isAt(href); if (at) den = 1; else if (den) return end({ stay: true }); /* tới rồi mà bấm Quay lại lúc trang còn tải */
+        if (right()) { const w = wall(); if (w) return end({ ok: false, why: w }); const fee = g === 'gia' && !guest() && $('.gl-optrow'); if (fee) { (fee.closest('.gl-sec') || fee).scrollIntoView({ block: 'start' }); window.scrollBy(0, -84); } /* trang của học viên: học phí nằm dưới các câu hỏi */ return end({ ok: true, here: was }); }
+        if ((!at || (!was && v === v0)) && $('.dlg')) { dlg = 1; return; } /* đang hỏi "thoát bài?": chờ người học trả lời */
+        if (!at && tay) return end({ stay: true });
+        if (!at && dlg && A.shownHash() === from && ++dlg > 4) return end({ stay: true });
+        if (v.cho && (at || A.shownHash() !== from)) { if (!v.dang || ++all > 600) end({ ok: false, why: 'load' }); return; } /* trang đang tải: chờ tới khi xong hoặc báo mất mạng (sessionsload.js) */
+        if (!at && A.shownHash() !== from && !v.none) return end({ ok: true, moved: true, name: here() });
+        if (++n > 24) end({ ok: false });
+      }, 100); });
   };
   /* Câu bé báo sau khi mở, theo giọng bé đang chọn, và 1 đến 2 câu nên hỏi tiếp */
-  A.assistSay = (r) => { const O = S().open || {}, t = r.ok ? (r.here ? O.here : O[A.buddy()] || O.cam) : O.fail, s = String(t || '').replace(/\{trang\}/g, r.name); return s ? s[0].toUpperCase() + s.slice(1) + (r.ok && r.g === 'gia' && !guest() && O.giaHv ? ' ' + O.giaHv : '') : ''; };
+  A.assistSay = (r) => { const O = S().open || {}, t = r.ok ? (r.here ? O.here : r.moved ? O.moved : O[A.buddy()] || O.cam) : (r.why && O[r.why]) || O.fail, s = String(t || '').replace(/\{trang\}/g, r.name); return s ? s[0].toUpperCase() + s.slice(1) + (r.ok && !r.moved && r.g === 'gia' && !guest() && O.giaHv ? ' ' + O.giaHv : '') : ''; };
   A.assistNext = (r, has, asked) => { const ex = r.o.ex, F = { VSTEP: A.VSTEP_FORMAT, APTIS: A.APTIS_FORMAT, TOEIC: A.TOEIC_FORMAT }[ex], noWS = F && !F.some((s) => s.skill === 'writing' || s.skill === 'speaking'), /* TOEIC trong app chỉ có Nghe, Đọc */ own = ex && !guest() && A.COURSES.some((c) => c && c.owned && c.exam === ex), L = String((S().next || {})[r.g] || '').split(',').map((x) => x.trim()).filter(Boolean);
     return ex || !/\{ky\}/.test(L.join()) ? L.map((x) => x.replace('{ky}', String(ex || '').toLowerCase())).filter((id) => has(id) && !(noWS && id === 'cham-viet-noi') && !asked.includes(id) && !(own && /^(gia|hoc-thu)-/.test(id))).slice(0, 2) : []; };
 })(window.App);

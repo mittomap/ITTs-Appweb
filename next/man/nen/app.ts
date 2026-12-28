@@ -607,6 +607,7 @@ export type Man = {
   guard?: () => string | null;
   full?: boolean;
   bare?: boolean;
+  none?: boolean /* trang không tìm thấy */;
   cho?: number /* đang chờ gói: ruột là chuỗi html (sessionsload.js) */;
   html?: () => string;
   mount: (o?: HTMLElement) => void;
