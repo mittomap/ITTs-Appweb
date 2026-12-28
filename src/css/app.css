@@ -4189,6 +4189,17 @@ a.ws-chip{text-decoration:none}
 [data-con=""]::after{height:44px;margin-top:-44px}
 /* Trượt ngang còn nội dung phía nào thì mép phía đó mờ dần (cuon.js, A.NGANG) */
 [data-ng]{--ngm:linear-gradient(90deg,transparent,#000 var(--ngl,0px),#000 calc(100% - var(--ngr,0px)),transparent);-webkit-mask-image:var(--ngm);mask-image:var(--ngm)}
+/* Bảng (anh 28/12/2026): mép còn cột phía sau thì đổ bóng ánh đỏ thay cho mờ dần. Bảng vừa hiện trên màn thì mũi tên nhỏ ở mép phải nhún 3 nhịp rồi trượt khuất, mỗi bảng một lần, chỉ là hiệu ứng, không bấm (data-ngn, cuon.js).
+   Bóng và mũi tên là ô lưới dính mép khung, nằm trên bảng, chuột bấm xuyên qua. --ngy: giữa phần bảng đang thấy trên màn (cuon.js) */
+:is(.table-wrap,.vt-table-wrap,.acc-table-wrap,.qtr-scroll):has(>table:only-child){display:grid;grid-template-columns:minmax(min-content,1fr)}
+:is(.table-wrap,.vt-table-wrap,.acc-table-wrap,.qtr-scroll)>table:only-child{grid-area:1/1;justify-self:start}
+:is(.table-wrap,.vt-table-wrap,.acc-table-wrap,.qtr-scroll)[data-ng]:has(>table:only-child){-webkit-mask-image:none;mask-image:none}
+:is(.table-wrap,.vt-table-wrap,.acc-table-wrap,.qtr-scroll)[data-ng]:has(>table:only-child)::before,:is(.table-wrap,.vt-table-wrap,.acc-table-wrap,.qtr-scroll)[data-ng*=r]:has(>table:only-child)::after{content:"";grid-area:1/1;position:sticky;z-index:2;pointer-events:none;width:44px;--bong:rgba(163,20,31,.24),rgba(163,20,31,.12) 28%,rgba(163,20,31,.04) 62%,transparent}
+:is(.table-wrap,.vt-table-wrap,.acc-table-wrap,.qtr-scroll)[data-ng]:has(>table:only-child)::before{left:0;justify-self:start;background:linear-gradient(90deg,var(--bong)) 0 0/calc(var(--ngl,0px)*.5) 100% no-repeat}
+:is(.table-wrap,.vt-table-wrap,.acc-table-wrap,.qtr-scroll)[data-ng*=r]:has(>table:only-child)::after{right:0;justify-self:end;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l7 7-7 7M14 7l7 7-7 7' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M7 7l7 7-7 7' stroke='%23B4141F' stroke-width='2.4' opacity='.45'/%3E%3Cpath d='M14 7l7 7-7 7' stroke='%23B4141F' stroke-width='2.4'/%3E%3C/svg%3E") right 8px top var(--ngy,8px)/0 0 no-repeat,linear-gradient(270deg,var(--bong)) 100% 0/calc(var(--ngr,0px)*.5) 100% no-repeat}
+@media (prefers-reduced-motion:no-preference){:is(.table-wrap,.vt-table-wrap,.acc-table-wrap,.qtr-scroll)[data-ngn][data-ng=r]:has(>table:only-child)::after{animation:ngchi 3.4s ease-in-out}}
+@keyframes ngchi{0%,26%,52%,78%{background-size:28px 28px,calc(var(--ngr,0px)*.5) 100%;background-position-x:right 10px,100%}13%,39%,65%{background-size:28px 28px,calc(var(--ngr,0px)*.5) 100%;background-position-x:right 2px,100%}100%{background-size:28px 28px,calc(var(--ngr,0px)*.5) 100%;background-position-x:right -30px,100%}}
+@media print{:is(.table-wrap,.vt-table-wrap,.acc-table-wrap,.qtr-scroll)::before,:is(.table-wrap,.vt-table-wrap,.acc-table-wrap,.qtr-scroll)::after{display:none}}
 [data-ng]:focus-visible{outline-offset:-3px} /* vòng tiêu điểm nằm trong khung, không thì mép mờ cắt mất */
 .passage[data-con]::after{margin-inline:-18px;bottom:-14px}
 .dlg[data-con]::after{margin:-76px -24px 0;bottom:-24px}

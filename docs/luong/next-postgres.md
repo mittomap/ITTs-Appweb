@@ -194,7 +194,7 @@ Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `sc
 - Cần biết trước sau thì dùng cột số tự tăng (`content_versions.version_number`, `content_changes.change_number`), không xếp theo `id`. Cột `last_changed_version` là số bản xuất bản, không phải khóa ngoại.
 - Xuất bản lại một bài, một đề thì `id` của bài, đề giữ nguyên; `id` của câu thì đổi.
 - Chưa có cột `id`: `lesson_parts`, `content_packs` (khóa ghép), `content_drafts`, `content_sources` (tên là khóa), `orphan_lessons` (không khóa). Chờ anh quyết.
-- **Lần triển khai đầu tiên lên phiên bản 8 tới 14:** bản app cũ không đọc được bảng mới, nên máy chủ báo lỗi từ lúc nâng cấp tới lúc bản mới lên (không ghi sai dữ liệu). `vercel-build` dựng app xong mới nâng cấp để khoảng này ngắn. Trước đó tạo một nhánh Neon làm bản lưu, chọn lúc không ai xuất bản nội dung. Lệnh sau bước nâng cấp mà hỏng thì sửa rồi triển khai lại ngay, không lùi được.
+- **Lần triển khai đầu tiên lên phiên bản 8 tới 15:** bản app cũ không đọc được bảng mới, nên máy chủ báo lỗi từ lúc nâng cấp tới lúc bản mới lên (không ghi sai dữ liệu). `vercel-build` dựng app xong mới nâng cấp để khoảng này ngắn. Trước đó tạo một nhánh Neon làm bản lưu, chọn lúc không ai xuất bản nội dung. Lệnh sau bước nâng cấp mà hỏng thì sửa rồi triển khai lại ngay, không lùi được.
 
 ## Tên bảng, tên cột (phiên bản 9, 28/12/2026)
 
@@ -221,6 +221,17 @@ Anh yêu cầu bỏ ba bảng này, phần còn dùng chuyển sang chỗ khác.
 - `lib/may-chu/kho-mentor.ts` đổi qua lại giữa tên cũ (`MENTOR_CFG`, `ROOM_p1`...) mà `mentor.ts` dùng và cột trong bảng. Thêm một cài đặt mới thì sửa cả chiều đọc và chiều ghi ở file này, không thì máy chủ báo lỗi.
 - Xóa Mentor ở admin: dòng vẫn còn với `in_team` là false để giữ thống kê, mã đăng nhập bị xóa.
 
+## Dữ liệu học (`learning_records`, phiên bản 15, 28/12/2026)
+
+Anh yêu cầu bỏ `data`, `temp_password_issued_at`, `temp_password_used_at`, `failed_logins` khỏi `accounts`.
+
+- **`data` thành `learning_records`:** mỗi bài học, đề đã làm, câu sai, khóa đã mua, đơn, mục cài đặt là một dòng. App không đổi, vẫn gửi và nhận cả gói; `lib/may-chu/hoc.ts` chẻ lúc lưu (`che`), ghép lúc trả (`ghep`).
+- **Ghép chỉ đọc `state` và `sort_order`.** Các cột `is_done`, `correct_count`, `total_count`, `score`, `last_activity_at` tính từ `state` để tra cứu, sửa tay các cột này không đổi gì trên app. `state` là `json`, không đổi sang `jsonb` (mất thứ tự, không nhận vài ký tự).
+- **Không mất dữ liệu:** trước khi ghi, máy chủ ghép thử; lệch thì giữ nguyên cả gói ở một dòng `raw`. Mục mới của app tự thành dòng `setting`, không cần sửa máy chủ. Muốn chẻ nhỏ thêm một mục thì thêm vào `CON`.
+- **Lưu:** chỉ ghi dòng đổi, xóa dòng không còn trong gói, chung giao dịch với `accounts.revision`. Câu trả lời quá 3,5 MB thì trả bản nén. Mục quá 3.000 phần tử để nguyên một dòng.
+- **Tài khoản có từ trước:** `015_don_accounts.sql` chép gói cũ thành dòng `raw`, `npm run tach-ho-so` chẻ ra ngay sau đó (Vercel tự gọi).
+- **Mật khẩu tạm:** trung tâm cấp, dùng một lần thì thành mật khẩu chính. App nhắc đổi ở lần vào đó. Các giới hạn đăng nhập còn lại chờ phương án của anh (docs/04, danh sách trước khi mở bán). Bản Google Sheet (`tk.gs`) giữ luật cũ.
+
 ## Gộp bảng Mentor (phiên bản 14, 28/12/2026)
 
 Anh yêu cầu gộp `mentor_desk` vào `mentor_rooms`, `mentor_credits` vào `mentor_sessions`.
@@ -235,7 +246,7 @@ Anh yêu cầu bỏ hai bảng này. Việc chặn vẫn giữ, chỉ đổi ch�
 
 | Chặn gì | Mức | Đếm ở đâu |
 |---|---|---|
-| Dò mật khẩu học viên | 10 lần sai một giờ từ một mạng, 60 lần từ mọi nơi | `accounts.failed_logins` |
+| Đăng nhập của học viên | chờ phương án của anh | bỏ cột đếm từ phiên bản 15 |
 | Dò mật khẩu quản trị, mã Mentor | 20 mật khẩu khác nhau trong 10 phút từ một mạng | `mentor_rooms.failed_logins` dòng `*`, giữ 500 mạng, ưu tiên mạng đang bị chặn |
 | Tạo tài khoản hàng loạt | 600 tài khoản một giờ, cả hệ thống | đếm dòng mới ở `accounts` |
 | Gửi bài nộp dồn | 60 lượt trong 6 giờ mỗi học viên; người mới bị chặn khi cả hệ thống có 400 bài một giờ | đếm ở `homework`, theo `data.luot` (giờ của từng lần nộp) |
@@ -256,7 +267,7 @@ Anh gửi mẫu `payments`, `payment_events` và yêu cầu tách `order_items` 
 
 ## Tài khoản và hồ sơ (28/12/2026)
 
-- `accounts`: số đăng nhập, mật khẩu, máy đã vào, tiến độ học (`data`). `profiles`: họ tên trên tài khoản (`registered_name`), tên hiển thị, họ tên đầy đủ, số liên hệ, email, ngày thi, trình độ mục tiêu, mỗi thứ một cột.
+- `accounts`: số đăng nhập, mật khẩu, máy đã vào. Tiến độ học ở `learning_records` (mục dưới). `profiles`: họ tên trên tài khoản (`registered_name`), tên hiển thị, họ tên đầy đủ, số liên hệ, email, ngày thi, trình độ mục tiêu, mỗi thứ một cột.
 - Khóa chính là `id` kiểu uuid (anh yêu cầu 28/12/2026), không dùng số điện thoại. `login_phone` là số đăng nhập, không trùng; đổi số thì hồ sơ, tiến độ, khóa được cấp vẫn nối đúng. Chưa có nút đổi số trong admin.
 - Quan hệ 1 - 1: hồ sơ dùng chung `id` với tài khoản, khóa ngoại hai chiều. Thiếu một bên thì database từ chối, xóa tài khoản thì hồ sơ xóa theo.
 - App không đổi, vẫn gửi và nhận cả gói như với Google Sheet. `lib/may-chu/ho-so.ts` tách ra cột lúc lưu, ghép lại lúc trả. Ô trống, ngày sai, chữ quá 200 ký tự thì ở lại trong gói.
