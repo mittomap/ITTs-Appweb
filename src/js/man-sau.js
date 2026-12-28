@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu e7de4efe51c02564 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 4e692133188cf5bb */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -2583,7 +2583,7 @@
         )
       ) : dong(
         "Xóa tiến độ học",
-        "Xóa bài đã học và kết quả làm bài, không lấy lại được. Khóa đã mua, đơn hàng và ngày Mentor vẫn giữ nguyên.",
+        "Xóa bài đã học và kết quả làm bài, không lấy lại được. Khóa đã mua, đơn hàng và buổi Mentor vẫn giữ nguyên.",
         /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
           NutHaiLan,
           {
@@ -9293,6 +9293,17 @@
       " ",
       T("bTry")
     ] }), cachMua = () => T("nrHow", { han: import_app45.A.MENTOR_VALID });
+    if (R.cho && !R.pend)
+      return /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+        import_chung47.MoDau,
+        {
+          tour: "mq-main",
+          mood: "think",
+          ten: T("hanTitle", { n: R.left }),
+          phu: import_app45.A.units().length ? T("hanText", { han: import_app45.A.MENTOR_VALID }) : T("hanText0"),
+          nut: import_app45.A.units().length ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("button", { className: "btn b-r", "data-shop": "app", children: T("hanBtn") }) : /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("a", { className: "btn b-r", href: "#/chon-lo-trinh", children: T("hanBtn0") })
+        }
+      );
     if (!R.pend && !qua)
       return thu > 0 ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
         import_chung47.MoDau,

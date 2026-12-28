@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Html } from '../nen/html';
-import { chuoi, css, O, Qt, Song } from './nen';
-import { answers, field, FPREVIEW, mapView, scalarList, table } from './o-nhap';
+import { A, chuoi, css, O, Qt, Song } from './nen';
+import { answers, bangGia, field, FPREVIEW, mapView, scalarList, table } from './o-nhap';
 
 /* Biểu mẫu cho một đối tượng hoặc một bộ giá trị. Ô đơn gom vào một thẻ; danh sách, đối tượng con mỗi thứ một thẻ */
 type Muc = [k: any, v: any, nhan: any];
@@ -16,6 +16,9 @@ const luoi = (key: string, path: any[], L: Muc[], style?: string) => (
 const Boc = ({ children }: { children: ReactNode }) => <>{children}</>;
 const con = (key: string, path: any[], x: any): Muc[] => Object.keys(x).map((kk) => [kk, x[kk], Qt.fieldLabel(key, path, kk)]);
 const donHet = (x: any) => Object.values(x).every(Qt.isScalar);
+
+/* Tên cột của bảng giá: các kỳ thi chung một học phí ghi chung một cột */
+const cungGoi = (e: string) => (A.goalPack ? A.goalPack(Qt.W.GOAL, e).join(', ') : e);
 
 export function form(key: string, path: any[], v: any) {
   const tuple = Array.isArray(v),
@@ -55,7 +58,9 @@ export function form(key: string, path: any[], v: any) {
       L.forEach((e) => dung.add(e[0]));
       /* bộ giá trị nhỏ (vd Giá 1 tháng từng kỳ thi) ghi trong nhóm thì hiện ngay đầu thẻ, không để rơi xuống cuối trang */
       const nho = ks.map((k) => khoi.find((e) => e[0] === k && e[1] && !Array.isArray(e[1]) && donHet(e[1]))).filter((e): e is Muc => !!e);
-      khoi = khoi.filter((e) => !nho.includes(e));
+      /* bảng giá từng tháng: kỳ thi thành cột, số tháng thành dòng */
+      const gia = key === 'GOAL' ? khoi.filter((e) => ['mTable', 'mCombo'].includes(String(e[0])) && ks.includes(e[0])) : [];
+      khoi = khoi.filter((e) => !nho.includes(e) && !gia.includes(e));
       if (L.length)
         nhom.push(
           <section key={t} className="qtr-card qtr-fg">
@@ -70,6 +75,18 @@ export function form(key: string, path: any[], v: any) {
               </Boc>
             ))}
             {luoi(key, path, L)}
+            {gia.map(([k, x, l]) => (
+              <Boc key={k}>
+                <p className="qtr-help" style={css('margin:18px 0 8px')}>
+                  <b>{l}</b>
+                </p>
+                {bangGia(
+                  key,
+                  Object.keys(x).map((e): [any[], string] => [[k, e], cungGoi(e)]),
+                  'tháng',
+                )}
+              </Boc>
+            ))}
           </section>,
         );
     });

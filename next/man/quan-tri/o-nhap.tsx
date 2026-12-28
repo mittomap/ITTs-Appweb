@@ -328,7 +328,7 @@ export const FPREVIEW: any = {
   MENTOR_UNITS: () => {
     const U0 = Qt.W.MENTOR_UNITS || {},
       K = [
-        ['day', 'ngày'],
+        ['day', 'buổi'],
         ['week', 'tuần'],
         ['month', 'tháng'],
       ].filter((k?: any) => U0[k[0]] && U0[k[0]].on !== false && +U0[k[0]].price > 0);
@@ -470,6 +470,37 @@ export function field(key?: any, path?: any, k?: any, v?: any, label?: any) {
             : 'App dùng mã này để lưu tiến độ của học viên nên bạn không nên đổi.'}
         </small>
       ) : null}
+    </div>
+  );
+}
+
+/* Bảng giá: mỗi dòng một số tháng (buổi), mỗi cột một kỳ thi; ô 0 nghĩa là theo ghi chú của bảng. cot: [đường dẫn tới mảng giá, tên cột] */
+export function bangGia(key: string, cot: [any[], string][], dv: string) {
+  const n = Math.max(0, ...cot.map(([p]) => (Qt.get(key, p) || []).length));
+  return (
+    <div className="qtr-scroll qtr-gia" tabIndex={0} role="region" aria-label="Bảng giá, cuộn ngang để xem thêm">
+      <table className="qtr-tbl">
+        <thead>
+          <tr>
+            <th>{chuoi`Số ${dv}`}</th>
+            {cot.map(([p, t]) => (
+              <th key={p.join('.')}>{t}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {Array.from({ length: n }, (_, i) => (
+            <tr key={i}>
+              <td>{chuoi`${i + 1} ${dv}`}</td>
+              {cot.map(([p, t]) => (
+                <td key={p.join('.')}>
+                  {i < (Qt.get(key, p) || []).length ? input(key, p.concat(i), +Qt.get(key, p)[i] || 0, 'price', '', chuoi`${t}, ${i + 1} ${dv}`) : null}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
@@ -1041,11 +1072,12 @@ export function moPrice() {
   const G = Qt.W.GOAL || {},
     P = G.mPrice || {};
   if (G.mOn === false || !Object.keys(P).length) return null;
+  const giaCu = (e: string) => A.goalMonthPrice(Qt.base('GOAL') || G, 1, e, null, 0).price;
   return (
     <section className="qtr-card">
       <div className="qtr-ch">
-        <h2>{Qt.same(P, (Qt.base('GOAL') || {}).mPrice) ? 'Giá đang bán: theo tháng' : 'Giá theo tháng'}</h2>
-        <a className="qtr-btn pri" href={Qt.enc('GOAL', ['mPrice'])}>
+        <h2>{Qt.same([P, G.mTable, G.mCombo], [(Qt.base('GOAL') || {}).mPrice, (Qt.base('GOAL') || {}).mTable, (Qt.base('GOAL') || {}).mCombo]) ? 'Giá đang bán: theo tháng' : 'Giá theo tháng'}</h2>
+        <a className="qtr-btn pri" href={Qt.enc('GOAL', [])}>
           Sửa giá theo tháng
         </a>
       </div>
@@ -1055,13 +1087,10 @@ export function moPrice() {
             <small>{chuoi`${e}, 1 tháng`}</small>
             <b>{A.money(A.goalMonthPrice(G, 1, e, null, 0).price)}</b>
             {A.goalPack(G, e)[0] !== e ? <small>{chuoi`Chung gói ${A.goalPack(G, e)[0]}`}</small> : null}
-            {+((Qt.base('GOAL') || {}).mPrice || {})[e] !== +P[e] ? (
-              <small>{chuoi`Bản nháp. Học viên đang thấy ${A.money(+((Qt.base('GOAL') || {}).mPrice || {})[e] || 0)}`}</small>
-            ) : null}
+            {giaCu(e) !== A.goalMonthPrice(G, 1, e, null, 0).price ? <small>{chuoi`Bản nháp. Học viên đang thấy ${A.money(giaCu(e))}`}</small> : null}
           </div>
         ))}
       </div>
-      <p className="qtr-help">{chuoi`Mỗi tháng mua thêm được giảm ${String(G.mStep || 0)}%, tối đa ${String(G.mMaxOff || 0)}%.`}</p>
     </section>
   );
 }
@@ -1147,10 +1176,13 @@ export function multiPage(sec?: any) {
                       {Qt.draftKeys().includes(k) ? <span className="qtr-tag amb">Bản nháp</span> : null}
                     </div>
                     <div className="qtr-grid">
-                      {Object.keys(v[u]).map((kk: any, iK: number) => (
-                        <Fragment key={iK}>{field(k, [u, kk], kk, v[u][kk], Qt.fieldLabel(k, [u], kk))}</Fragment>
-                      ))}
+                      {Object.keys(v[u])
+                        .filter((kk) => kk !== 'table' && !(['price', 'step', 'maxOff'].includes(kk) && (v[u].table || []).length >= (+v[u].max || 1)))
+                        .map((kk: any, iK: number) => (
+                          <Fragment key={iK}>{field(k, [u, kk], kk, v[u][kk], Qt.fieldLabel(k, [u], kk))}</Fragment>
+                        ))}
                     </div>
+                    {(v[u].table || []).length ? bangGia(k, [[[u, 'table'], 'Giá (đồng)']], u === 'day' ? 'buổi' : u === 'week' ? 'tuần' : 'tháng') : null}
                   </section>
                 ))}
               <section className="qtr-card qtr-fg">

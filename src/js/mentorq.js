@@ -192,8 +192,8 @@
     /* ok: được xếp hàng gặp Zoom (Mentor không giới hạn còn hạn, hoặc còn buổi kể cả buổi quà).
        text: nhắn hỏi Mentor không giới hạn (chỉ khi có gói Mentor trả phí còn hạn; buổi quà Trọn bộ chỉ dùng gặp Zoom).
        gift: chỉ còn buổi quà. Chưa có gói: nhắn hỏi theo số câu thử (freeAsks) */
-    const M = A.mentor(), unl = !!(M.unl && M.uLeft > 0);
-    return { ok: unl || M.left > 0, text: unl || M.paidLeft > 0, gift: !unl && M.paidLeft <= 0 && M.gLeft > 0, unl, left: M.left, pend: M.pend, M };
+    const M = A.mentor(), unl = !!(M.unl && M.uLeft > 0), app = !A.appActive || A.appActive(); /* buổi Mentor chỉ dùng khi gói app còn hạn (anh 28/12/2026); hết hạn app thì buổi còn đó, gia hạn là dùng tiếp (cho) */
+    return { ok: unl || (app && M.left > 0), text: unl || (app && M.paidLeft > 0), gift: !unl && M.paidLeft <= 0 && M.gLeft > 0, cho: !unl && !app && M.left > 0, unl, left: M.left, pend: M.pend, M };
   };
   /* Đồng ý gửi dữ liệu cho Mentor (luật BVDLCN, anh đồng ý 18/12/2026): tích một lần, lưu kèm thời điểm. Chưa đồng ý thì không gửi tên lên máy chủ */
   const CONSENT = 'itts-mq-consent';

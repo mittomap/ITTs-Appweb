@@ -205,12 +205,19 @@ export function SanKhau({ c, loi, mat = 'win', co = 96 }: { c: Canh; loi?: strin
 /* ---------- Học phí theo tháng: thanh trượt 1–12 có nút − / +, thông tin ngay dưới (dùng ở kết quả tư vấn và trang Học phí) ----------
    gm: số tháng gợi ý (0: chưa có lộ trình); N: A.moNeedOf; R: lộ trình đang tính, có thì kèm khối Bạn muốn thêm gì không, lựa chọn lưu chung với form tư vấn
    nên đi theo tới đăng ký, thanh toán */
-export function HocPhiThang({ ex, gm, N, nhan, dam, R }: { ex: string; gm: number; N: NhuCauThang | null; nhan?: string; dam?: boolean; R?: KetQua }) {
+export function HocPhiThang({ ex, gm, N, nhan, dam, R: R0 }: { ex: string; gm: number; N: NhuCauThang | null; nhan?: string; dam?: boolean; R?: KetQua }) {
   const ve = useDuLieu(),
     sig = String((N || {}).sig || ''),
     mx = Math.max(1, Math.round(+(G().mMax || 0) || 12)),
-    m = K().thang.nay(ex, gm, sig),
-    ST = Array.from({ length: mx }, (_, k) => k + 1),
+    /* Tự học hay kèm Mentor (bảng giá 28/12/2026): không có khối Bạn muốn thêm gì thì chọn ngay trên thanh; App kèm Mentor chỉ có các mốc bán kèm */
+    [kemTu, datKemTu] = useState(false),
+    coKem = !R0 && !!A.mentorKem(ex, 1) && A.comboMarks(A.GOAL, ex).length > 0,
+    kem = (R0 && R0.ok && R0.kemMarks) || (coKem && kemTu ? A.comboMarks(A.GOAL, ex) : null),
+    m0 = K().thang.nay(ex, gm, sig),
+    m = kem ? kem.find((x) => x >= m0) || kem[kem.length - 1] : m0,
+    MK = coKem && kemTu ? A.mentorKem(ex, m) : undefined,
+    R = R0 && R0.ok && !R0.cls ? K().tinhCaThem(K().nay(), m) : R0 /* giá Mentor đi theo số tháng đang kéo */,
+    ST = kem || Array.from({ length: mx }, (_, k) => k + 1),
     P = A.monthPlan(m, ex),
     X = G().text || {},
     them = R && R.ok ? R.totalPrice - R.planPrice : 0,
@@ -229,29 +236,39 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, R }: { ex: string; gm: numbe
   const mua = () => {
     /* chặng đầu của lộ trình khách vừa chọn (vòng chấm 2: chọn B1 lên B2 mà địa chỉ là aptis-a2) */
     const XB = K().nay(),
-      RB = XB.ex === ex && XB.goal && XB.now ? K().tinhCaThem(XB) : null,
+      RB = XB.ex === ex && XB.goal && XB.now ? K().tinhCaThem(XB, m) : null,
       cid = (RB && RB.ok && RB.courses.length && RB.courses[0].id) || A.pathOf(ex)[0];
-    if (cid) A.checkout(Object.assign({}, R && !R.cls && coMucThem(R) && RB && RB.ok ? RB.cart : {}, { items: [{ cid, plan: 'mo:' + m }] }));
+    if (cid) A.checkout(Object.assign({}, R && !R.cls && coMucThem(R) && RB && RB.ok ? RB.cart : {}, { items: [{ cid, plan: 'mo:' + m }] }, MK ? { mentor: MK.id } : {}));
   };
   const nut = (b: -1 | 1, dau: string, ten: string, tat: boolean) => (
-    <button type="button" className="gx-pm" data-gxmo={b} aria-label={ten} disabled={tat} onClick={() => dat(m + b)}>
+    <button type="button" className="gx-pm" data-gxmo={b} aria-label={ten} disabled={tat} onClick={() => dat(ST[ST.indexOf(m) + b] || m)}>
       {dau}
     </button>
   );
   return (
     <div className="gx-mo" data-ex={ex} data-gm={gm || 0} data-sig={sig}>
       <div className="gx-moh">{nhan ? <div className="gx-eb">{nhan}</div> : <b>{U('gxMoT', 'Chọn số tháng học')}</b>}</div>
+      {coKem ? (
+        <div className="sh-seg gx-kem" role="radiogroup" aria-label={U('gxKemH', 'Cách học')}>
+          {[false, true].map((k) => (
+            <button key={String(k)} type="button" role="radio" data-gxkem={k ? 1 : 0} aria-checked={kemTu === k} onClick={() => datKemTu(k)}>
+              {k ? U('gxKem1', 'Kèm Mentor') : U('gxKem0', 'Tự học')}
+            </button>
+          ))}
+        </div>
+      ) : null}
       {/* − và + đứng sát số tháng (thread audit 22/12/2026: nút nằm tận mép phải, xa con số) */}
       <ThanhKeo
+        key={kem ? 'kem' : 'app'}
         q="gxmo"
         moc={ST}
         nay={m}
         chu={(v) => v + ' ' + U('gCcMonth', 'tháng')}
         nhan={U('gMoPick', 'Kéo để chọn số tháng')}
-        vach={A.moMarks(ST, U('gCcMonth', 'tháng'))}
+        vach={kem ? ST.map((x): [number, string] => [x, x === ST[ST.length - 1] ? x + ' ' + U('gCcMonth', 'tháng') : String(x)]) : A.moMarks(ST, U('gCcMonth', 'tháng'))}
         keo={dat}
-        truoc={nut(-1, '−', U('gxMoLess', 'Bớt một tháng'), m <= 1)}
-        sau={nut(1, '+', U('gxMoMore', 'Thêm một tháng'), m >= mx)}
+        truoc={nut(-1, '−', U('gxMoLess', 'Bớt một tháng'), m <= ST[0])}
+        sau={nut(1, '+', U('gxMoMore', 'Thêm một tháng'), m >= ST[ST.length - 1])}
       />
       <div id="gx-mo-info" aria-live="polite">
         {P ? (
@@ -261,7 +278,7 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, R }: { ex: string; gm: numbe
               <p>{A.endLine(ex, m, U('gxMoEnd', 'Học tới {ngay}.', { kythi: ex, ngay: A.moEnd(m).toLocaleDateString('vi-VN') }))}</p>
               <p className="gx-fit">
                 {gm ? A.moFit(m, N || { gm }) : null}
-                {gm && m !== gm ? (
+                {gm && m !== gm && !(kem && !kem.includes(gm)) ? (
                   <>
                     {' '}
                     <button type="button" className="b-link gx-mo-back" data-gxmo-to={gm} onClick={() => dat(gm)}>
@@ -270,12 +287,16 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, R }: { ex: string; gm: numbe
                   </>
                 ) : null}
               </p>
-              <Html h={A.campLine(m, ex, (x) => A.monthPlan(x, ex)!.price, 'gxmo', '', true, (N || { gm: undefined }).gm)} />
+              {kem ? (
+                <p className="gx-fit">{MK ? MK.sub : A.uiTx('mtKemMoc', { ds: kem.join(', ') })}</p>
+              ) : (
+                <Html h={A.campLine(m, ex, (x) => A.monthPlan(x, ex)!.price, 'gxmo', '', true, (N || { gm: undefined }).gm)} />
+              )}
             </div>
             <div className="gx-mop">
               {gm ? null : <small>{U('gxMoSum', 'Tổng {thang} tháng', { thang: m })}</small>}
               <Html h={A.campWas(m, ex, P.price)} />
-              <b>{A.money(P.price)}</b>
+              <b>{A.money(P.price + (MK ? MK.price : 0))}</b>
             </div>
           </div>
         ) : null}
@@ -310,7 +331,7 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, R }: { ex: string; gm: numbe
         ) : null}
       </div>
       <button type="button" className={`btn ${dam ? 'b-r gx-solid' : 'b-o'} gx-buy`} data-gxbuy={m} onClick={mua}>
-        {U('gxBuy', 'Mua {thang} tháng', { thang: m })}
+        {MK ? U('gxBuyKem', 'Mua {thang} tháng kèm Mentor', { thang: m }) : U('gxBuy', 'Mua {thang} tháng', { thang: m })}
       </button>
       <p className="gx-sm gx-pack">{A.packNote(ex)}</p>
       {/* vòng chấm 2: trang Học phí chưa nói không hoàn tiền; câu chung với giỏ hàng (UI_TEXT.swapNote) */}

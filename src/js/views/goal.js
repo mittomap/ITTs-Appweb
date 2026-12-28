@@ -64,6 +64,7 @@
     return dd < 0 ? -1 : Math.max(1, Math.floor(dd / 7)); /* còn dưới 1 tuần vẫn là 1 tuần, chỉ ngày đã qua mới báo đã qua */
   };
   const daysOf = (S) => { if (S.whenMode !== 'date' || !S.date) return 0; const [y, m, d] = S.date.split('-').map(Number); return Math.max(0, Math.round((new Date(y, m - 1, d) - today0()) / 864e5)); }; /* số ngày tới ngày thi tự đặt: gói gợi ý phải còn hạn tới ngày đó */
+  const ansOf = (S) => ({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), examDays: daysOf(S), hpd: +S.hpd, pace: paceOf(S), focus: S.focus, qty: qtyA(S), picks: S.picks, plan: S.plan }); /* câu trả lời đang lưu ra tham số của A.goalCalc */
   const exams = () => A.goalExams(G(), A.goalData());
 
   /* Bản chuỗi cho các hộp chưa chuyển sang React (Mua thêm, thanh toán); màn React dùng ThanhKeo ở next/man/tu-van/chung.tsx, đổi một bên thì đổi cả hai.
@@ -151,7 +152,7 @@
   A.goalState = {
     get: S0, saved: load, fit, paceList, paceAsk, paceTx, paceSig, pacePick: (S, R, id) => { const ok = pacePick(S, R, id); save(S); return ok; }, paceSet: (S, id) => { paceSet(S, id); save(S); },
     set: (p, quiet) => { /* quiet: chỉ mở sẵn trang chọn lộ trình, không ghi thành mục tiêu của học viên */ const S = Object.assign(S0(), p); if (p.exam && S.gf && S.gf.trong) S.gf = Object.assign({}, S.gf, { trong: 0 }); if (p.pace) S.paceFor = paceSig(S); S.tk = Object.assign({}, S.tk, p.goal ? { goal: 1 } : {}, p.now ? { now: 1 } : {}); if ('exam' in p && !p.now && 'now' in p) delete S.tk.now; if ('exam' in p && !p.goal && 'goal' in p) delete S.tk.goal; if ('exam' in p || 'goal' in p) { S.picks = null; S.mmode = ''; S.plan = null; } save(S); if (p.goal && !quiet) toProfile(S, 'goal'); return S; },
-    run: (S) => A.goalRun({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), examDays: daysOf(S), hpd: +S.hpd, pace: paceOf(S), focus: S.focus, qty: qtyA(S), picks: S.picks, plan: S.plan }),
+    run: (S) => A.goalRun(ansOf(S)), khuyen: (S) => A.goalAdvise(ansOf(S), A.goalRun, G(), A.goalSoon()) /* lời khuyên chọn gói: A.goalAdvise ở goal-calc.js */,
     ladder: (ex) => A.goalLadder(G(), A.goalData(), ex), goals: (ex) => A.goalGoals(G(), A.goalData(), ex), on: () => G().on !== false, testOn: () => (G().test || {}).on !== false
   };
 

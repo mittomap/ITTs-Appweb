@@ -3,7 +3,8 @@ import { A } from '../nen/app';
 import { Icon } from '../nen/chung';
 import { Html } from '../nen/html';
 import { veLai } from '../nen/man';
-import { G, TheTocDo, coTheTocDo } from '../tu-van/chung';
+import { G, KhuyenChonGoi, TheTocDo, coTheTocDo } from '../tu-van/chung';
+import { MayTuVan } from '../tu-van/may';
 import { HocPhiThang, K, NutZalo, U, type TrangThai } from './chung';
 import { chonTocDo, traLoi, type DiToi } from './HoiLoTrinh';
 
@@ -51,6 +52,8 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
   const SAY = A.goalSay(R, G()),
     HE = A.goalHead(R, G(), A.goalSoon(R)),
     treHan = HE.fit === 'late',
+    MK = new MayTuVan(),
+    KN = A.goalState!.khuyen(Object.assign({}, X.S, { exam: X.ex, goal: X.goal, plan: null })) /* số tháng chọn ở thẻ Học phí, câu dưới thanh tháng nói riêng */,
     I0 = A.COURSE_INFO[R.courses[0].id] || {},
     bacNay = X.LD.findIndex((l) => l[0] === X.now),
     bacDau = X.LD.findIndex((l) => l[0] === String(I0.from || '')),
@@ -85,27 +88,37 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
         <div className="gx-resl">
           <div className="gx-card gx-route">
             <div className="gx-eb">{U('gfResT', 'Lộ trình {kythi} {dau} của bạn', { kythi: R.exam, dau: R.goal })}</div>
-            <div className="gx-big">{HE.big}</div>
-            <p className="gl-sub">{HE.sub}</p>
-            <p className="gx-st">
-              {coThe || !HE.tag ? null : <span className={'tag t-' + HE.tone}>{HE.tag}</span>}
-              {(coThe || !HE.tag ? '' : ' ') + [HE.say, HE.line].filter(Boolean).join(' ')}
-            </p>
-            {/* Chưa kịp: nút nhận số giờ ít nhất, hoặc chọn lại ngày thi */}
-            {SAY.minH ? (
-              <button type="button" className="btn btn-sm b-o gx-minb" data-gf="hpd" data-gv={SAY.minH} onClick={(e) => traLoi('hpd', String(SAY.minH), e.currentTarget)}>
-                {SAY.minBtn}
-              </button>
-            ) : treHan || (SAY.note && R.W) ? (
-              <button type="button" className="btn btn-sm b-o gx-minb" data-gxstep="when" onClick={(e) => toi('when', e.currentTarget)}>
-                {(G().text || {}).whenBtn || 'Chọn lại ngày thi'}
-              </button>
+            {KN ? (
+              <KhuyenChonGoi
+                K={KN}
+                doi={(d, nut) => {
+                  const p = d.plan ? +d.plan.slice(3) : 0;
+                  if (p) K().thang.dat(R.exam, p, gm, String(A.moNeedOf(R).sig || '')); /* số tháng ở màn khách nằm ở thẻ Học phí */
+                  MK.doiTheo(p ? Object.assign({}, d, { plan: null }) : d);
+                  if (d.weeks) MK.S.gf = Object.assign({}, MK.S.gf, { when: 1, wd: 0 });
+                  A.tuVan!.luu(MK.S);
+                  veLai(nut);
+                }}
+                hoanTac={
+                  MK.S.undo
+                    ? (nut) => {
+                        MK.hoanTac();
+                        A.tuVan!.luu(MK.S);
+                        veLai(nut);
+                      }
+                    : null
+                }
+              />
             ) : null}
-            {HE.open ? <p className="gl-hint gl-open">{HE.open}</p> : null}
-            <p className="gl-fix">
-              <Icon ve="book" s={18} />
-              <span>{SAY.hours}</span>
-            </p>
+            <p className="gl-sub">{HE.sub}</p>
+            <p className="gl-why">{HE.big}</p>
+            {HE.open && KN && KN.s !== HE.open ? <p className="gl-hint gl-open">{HE.open}</p> : null}
+            {R.cls ? (
+              <p className="gl-fix">
+                <Icon ve="book" s={18} />
+                <span>{SAY.hours}</span>
+              </p>
+            ) : null}
             {coThe ? (
               <TheTocDo
                 S={X.S}
@@ -117,10 +130,6 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
                   veLai(nut);
                 }}
               />
-            ) : SAY.note && SAY.note !== HE.line ? (
-              <div className="gx-psug">
-                <p>{SAY.note}</p>
-              </div>
             ) : null}
             {/* lớp học theo lịch cố định, đổi giờ học không đổi số tuần */}
             {R.cls && HE.fit !== 'low' ? null : (

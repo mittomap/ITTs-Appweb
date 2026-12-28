@@ -133,7 +133,7 @@ function DungThu() {
     owns = A.COURSES.some((c) => c.owned),
     b1 = owns && H.c ? A.sessionsOf(H.c.id)[0] : null,
     conCau = A.mq && A.mq.freeLeft ? A.mq.freeLeft() : 1,
-    coMentor = !!(A.mentor && A.mq && (A.mq.right().ok || A.mentor().pend));
+    coMentor = !!(A.mentor && A.mq && (A.mq.right().ok || A.mq.right().cho || A.mentor().pend));
   const L: [string, string, string, string][] = [];
   if (b1) L.push(['book', A.didSes(b1.id) ? 'fHomeE' : 'fHomeE0', 'Học lại Bài 1', A.url.lesson(b1.id)]);
   L.push(['test', owns ? 'fHomeAExp' : 'fHomeA', 'Đề luyện tập dùng thử', '#/luyen-tap']);

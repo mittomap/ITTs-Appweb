@@ -82,8 +82,8 @@
     S('promos', 'ed-add', 'Tạo mã mới', 'Bạn bấm Thêm, điền mã, mức giảm và nhớ bật Đang nhận mã. Muốn ngừng một mã, bạn chỉ cần tắt, không nên xóa để sau này còn tra được đơn cũ.', 'think'),
 
     /* Trang chọn lộ trình: bán theo tháng */
-    C('goalcfg', F('GOAL', ['mPrice', 'VSTEP']), 'Giá 1 tháng', 'Đây là giá bán đang dùng. Các kỳ thi chung một gói thì theo giá của kỳ thi đứng đầu. App tự tính giá cho các số tháng khác.', 'hi'),
-    C('goalcfg', F('GOAL', ['mStep']), 'Mức giảm cho mỗi tháng mua thêm', 'Học viên chọn càng nhiều tháng thì giá mỗi tháng càng thấp. Ô bên cạnh là mức giảm tối đa.', 'think'),
+    C('goalcfg', `tr:has([data-p='GOAL:["mTable","VSTEP",0]'])`, 'Giá gói app', 'Mỗi dòng một số tháng, mỗi cột một học phí. Bạn gõ thẳng giá mới vào ô.', 'hi'),
+    C('goalcfg', `tr:has([data-p='GOAL:["mCombo","VSTEP",0]'])`, 'Giá App kèm Mentor', 'Giá trọn gói app và Mentor cùng số tháng. Mốc nào để 0 thì app không bán mốc đó.', 'think'),
 
     /* Early bird */
     C('early', F('EARLY', ['start']), 'Giờ bắt đầu', 'Bạn bấm vào ô để chọn ngày giờ bắt đầu theo giờ Việt Nam. Đến giờ này, dải Early bird tự hiện trong app và trên website.', 'hi'),
@@ -132,8 +132,8 @@
     S('mtiss', 'mt-issues', 'Sự cố Mentor báo', 'Khi Mentor báo sự cố ở Cổng Mentor, sự cố hiện ở đây kèm số đỏ trên menu. Xử lý xong, bạn bấm Đã xử lý. Sự cố cũ vẫn xem lại và mở lại được ở cuối trang.', 'hi'),
     S('mentorq', 'mq-server', 'Mới: Nối máy chủ và Zoom', 'Ô này cho biết máy chủ đã kết nối chưa và Zoom đã sẵn sàng chưa. Bạn nhập mật khẩu máy chủ một lần trên máy này để xem các phòng, lưu tài khoản Mentor và cộng bù. Nếu một phòng chưa có Zoom, bạn bấm Nối phòng Zoom rồi dán số phòng, mật mã và link.', 'hi'),
     S('mentorq', 'mq-rooms', 'Mới: Mentor đang trực', 'Mỗi phòng có một dòng, ghi Mentor nào đang trực và đang làm gì. Nếu Mentor làm sai quy định, bạn bấm Mời ra và khóa. Mentor sẽ rời phòng ngay, học viên trở về đầu hàng chờ và tài khoản bị tạm khóa. Bạn mở lại ở thẻ Tài khoản.', 'think'),
-    S('mentorq', 'mq-turns', 'Mới: lượt đã gặp và cộng bù', 'Với Mentor theo ngày, lượt đầu tiên trong ngày trừ 1 ngày. Nếu có sai sót như video lỗi, Mentor vắng hay trừ nhầm, bạn bấm Cộng bù và ghi lý do. Học viên được cộng lại ngày và thấy lý do trong app.', 'ok'),
-    S('mentorcfg', 'mq-cfg', 'Mới: cài đặt Hỏi Mentor', 'Ở đây bạn sửa chữ trên nút Hỏi Mentor câu này (qBtn), gợi ý trong ô hỏi nhanh (qPh), lời mời mua gói (qBuy), số câu hỏi thử (freeAsks), hạn dùng ngày Mentor (validMonths), thời lượng mỗi lượt, số giây chờ và số lần gọi.', 'think'),
+    S('mentorq', 'mq-turns', 'Mới: lượt đã gặp và cộng bù', 'Với Mentor theo buổi, lượt đầu tiên trong ngày trừ 1 buổi. Nếu có sai sót như video lỗi, Mentor vắng hay trừ nhầm, bạn bấm Cộng bù và ghi lý do. Học viên được cộng lại ngày và thấy lý do trong app.', 'ok'),
+    S('mentorcfg', 'mq-cfg', 'Mới: cài đặt Hỏi Mentor', 'Ở đây bạn sửa chữ trên nút Hỏi Mentor câu này (qBtn), gợi ý trong ô hỏi nhanh (qPh), lời mời mua gói (qBuy), số câu hỏi thử (freeAsks), hạn dùng buổi Mentor (validMonths), thời lượng mỗi lượt, số giây chờ và số lần gọi.', 'think'),
     S('mentorcfg', 'mq-days', 'Ngày trực trong tuần', 'Tích những ngày có Mentor trực. Bỏ tích hết là trực mọi ngày.', 'ok'),
     S('mentorcfg', 'mq-text', 'Mới: chữ trên trang Hỏi Mentor', 'Bạn bấm để mở toàn bộ chữ của trang Hỏi Mentor. Mỗi dòng có nhãn cho biết chữ đó hiện ở đâu. Bạn giữ nguyên {n}, {time}, {room} vì app tự điền số, giờ và tên phòng.', 'hi'),
 
@@ -187,7 +187,7 @@
     G('Soạn nội dung', 'Sửa nội dung và giá một module', 'Khi thêm topic, bài chép, bài nói, câu mẫu, hoặc đổi giá, số bài dùng thử.', [
       'Mở Nội dung học › Module, bấm module cần sửa.', 'Các thẻ đầu là nội dung của module (vd. Bộ sưu tập từ vựng có Topic, Từ cho Sổ tay, Hình flashcard).', 'Thẻ Thông tin & giá: tên, mô tả, giá, số bài dùng thử, công tắc Tạm khóa.', 'Giảm khi mua từ 2 module, giá cả bộ: Bán hàng › Bảng giá › thẻ Module.', 'Lưu, xem trước, xuất bản.'], '#/module', 'modhub'),
     G('Bán hàng', 'Đổi giá gói học', 'Khi trung tâm đổi bảng giá.', [
-      'Mở Bán hàng › Trang chọn lộ trình › nhóm Bán theo tháng.', 'Sửa giá 1 tháng theo kỳ thi, mức giảm cho mỗi tháng thêm và giảm tối đa. App tự tính giá mọi số tháng.', 'Giá Mentor: Bán hàng › Bảng giá, thẻ Mentor; mức giảm khi mua nhiều module ở thẻ Module; giá từng module ở trang của module đó.', 'Lưu, mở app xem trang thanh toán, rồi xuất bản.'], '#/chon-lo-trinh', 'goalcfg'),
+      'Mở Bán hàng › Trang chọn lộ trình › nhóm Bảng giá theo tháng.', 'Gõ giá mới vào ô của số tháng cần đổi. Bảng dưới là giá App kèm Mentor.', 'Giá Mentor: Bán hàng › Bảng giá, thẻ Mentor; mức giảm khi mua nhiều module ở thẻ Module; giá từng module ở trang của module đó.', 'Lưu, mở app xem trang thanh toán, rồi xuất bản.'], '#/chon-lo-trinh', 'goalcfg'),
     G('Bán hàng', 'Tạo mã giới thiệu', 'Khi chạy ưu đãi hoặc cho học viên nội bộ.', [
       'Mở Bán hàng › Mã giới thiệu, bấm Thêm mã.', 'Điền mã, tên, Giảm % hoặc Giảm thêm (số tiền), Hạn dùng.', 'Bật Đang nhận mã. Muốn ngừng thì tắt, không cần xóa.', 'Lưu và xuất bản.'], '#/ma-gioi-thieu', 'promos'),
     G('Bán hàng', 'Tài trợ khóa học cho câu lạc bộ', 'Khi muốn trưởng câu lạc bộ tự cấp khóa học cho thành viên, trong số suất trung tâm đặt.', [
@@ -199,7 +199,7 @@
     G('Bán hàng', 'Học viên quên mật khẩu', 'Khi học viên nhắn không đăng nhập được.', [
       'Chỉ làm khi tin nhắn tới từ đúng Zalo của số điện thoại đó.', 'Mở Việc cần xử lý › Đơn chuyển khoản, kéo xuống Học viên quên mật khẩu, nhập số điện thoại.', 'Bấm Chép tin nhắn rồi gửi cho học viên. Mật khẩu tạm dùng được 24 giờ.', 'Khóa và tiến độ của học viên giữ nguyên.'], '#/don-chuyen-khoan', ''),
     G('Bán hàng', 'Cấp khóa cho học viên học 1-1', 'Khi học viên đóng tiền học 1-1 ngoài app, hoặc trung tâm đền bù, tặng học bổng.', [
-      'Mở Việc cần xử lý › Đơn chuyển khoản, kéo xuống Cấp khóa, ngày Mentor cho học viên.', 'Bấm Điền theo học 1-1 để có sẵn số tháng app và số ngày Mentor, rồi nhập số điện thoại học viên.', 'Bấm Xem tài khoản rồi cấp, đọc lại tên và gói sắp cấp, rồi bấm Cấp.', 'Học viên chưa có tài khoản thì vẫn cấp được. Dặn học viên tạo tài khoản bằng đúng số đó.', 'Lỡ gõ nhầm số: nhập lại số đó, bấm Xem tài khoản rồi cấp, bấm Thu lại. Học viên đã nhận thì không thu lại được.'], '#/don-chuyen-khoan', ''),
+      'Mở Việc cần xử lý › Đơn chuyển khoản, kéo xuống Cấp khóa, buổi Mentor cho học viên.', 'Nhập số điện thoại học viên, số tháng app hoặc số buổi Mentor đã thỏa thuận.', 'Bấm Xem tài khoản rồi cấp, đọc lại tên và gói sắp cấp, rồi bấm Cấp.', 'Học viên chưa có tài khoản thì vẫn cấp được. Dặn học viên tạo tài khoản bằng đúng số đó.', 'Lỡ gõ nhầm số: nhập lại số đó, bấm Xem tài khoản rồi cấp, bấm Thu lại. Học viên đã nhận thì không thu lại được.'], '#/don-chuyen-khoan', ''),
     G('Bán hàng', 'Cài tài khoản nhận tiền', 'Trước khi mở bán thật.', [
       'Mở Bán hàng › Thanh toán.', 'Điền ngân hàng, số tài khoản, tên chủ tài khoản: app tự tạo mã VietQR có sẵn số tiền và nội dung.', 'Đặt tiền tố nội dung chuyển khoản và số phút giữ đơn.', 'MoMo, ZaloPay, VNPay đang tắt sẵn, chỉ bật khi đã nối cổng thật.', 'Khi học viên chuyển khoản xong, đơn hiện ở Việc cần xử lý › Đơn chuyển khoản. Bạn đối chiếu sao kê rồi bấm Xác nhận đã nhận tiền, tài khoản của học viên sẽ tự kích hoạt.', 'Lưu, xuất bản, rồi thử một đơn trên app.'], '#/thanh-toan', 'payment'),
     G('Học viên & kỳ thi', 'Xử lý phản ánh của học viên', 'Mỗi ngày, khi menu Phản ánh có số đỏ.', [

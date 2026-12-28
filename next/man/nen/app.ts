@@ -1,7 +1,7 @@
 import type { Cau, DemPhan, KhongCham, LamBuoi, LamPhan, PhanHoc } from '../bai-hoc/kieu';
 import type { HopHoi, Mq } from '../hoi-mentor/kieu';
 import type { CachTra, ChienDich, Don, DonCho, DonDo, Dong, DonXong, Goi, MayDon, MucGio } from '../mua/kieu';
-import type { BaiKiemTra, CauHinh, CauKiemTra, DauKetQua, DeKiemTra, HetHan, KetQua, KhaNang, LoiKetQua, LuaChon, NhuCauThang, The } from '../tu-van/kieu';
+import type { BaiKiemTra, CauHinh, CauKiemTra, DauKetQua, DeKiemTra, HetHan, KetQua, KhaNang, LoiKetQua, LoiKhuyen, LuaChon, NhuCauThang, The } from '../tu-van/kieu';
 
 /* Phần tính toán dùng chung (dữ liệu bài, tài khoản, giá, lưu tiến độ, đọc to...) vẫn nằm ở src/js, gắn vào window.App. Màn React chỉ đọc và gọi, không chép công thức sang đây.
    Khai kiểu những gì các màn đã chuyển dùng tới; chuyển thêm màn nào thì khai thêm. */
@@ -125,12 +125,13 @@ export type TraLoiTuVan = {
   hpd?: number;
   pace?: string;
   pAsk?: string;
+  paceFor?: string;
   focus?: string;
   picks?: string[] | null;
   plan?: string | null;
   mq?: Record<string, number>;
   mmode?: string;
-  undo?: { picks: string[] | null; plan: string | null } | null;
+  undo?: Partial<TraLoiTuVan> | null;
   gOut?: string;
   gw?: string;
   gf?: Record<string, unknown>;
@@ -906,6 +907,7 @@ export interface AppCu {
     saved(): TraLoiTuVan;
     set(o: Record<string, unknown>, nguyen?: boolean): void;
     run(o: TraLoiTuVan): KetQua;
+    khuyen(o: TraLoiTuVan): LoiKhuyen | null;
     ladder(ky: string): DiemMuc[];
     goals(ky: string): DiemMuc[];
     paceList(R: KetQua): The[];
@@ -946,7 +948,7 @@ export interface AppCu {
     moDau(): { XS: string[]; ex: string; S: TraLoiTuVan; GL: DiemMuc[]; NL: DiemMuc[]; goal: string; now: string; hpd: number; hpdOn: boolean };
     luu(p: Record<string, unknown>, gf: Record<string, unknown>): void;
     tinh(X: TrangThaiKhach): KetQua;
-    tinhCaThem(X: TrangThaiKhach): KetQua;
+    tinhCaThem(X: TrangThaiKhach, thang?: number): KetQua;
     buoc(): string;
     datBuoc(k: string): void;
     daChon(X: TrangThaiKhach): [string, string][];
@@ -1056,7 +1058,13 @@ export interface AppCu {
   zaloAsk(o: { topic?: string; ask?: string; lines?: string[] }): void;
   mentorModes(): [string, string, string][];
   mentorPk(ma: string): { id: string; name: string; sub: string; price: number; n: number; tam?: unknown } | undefined;
-  mentorThanh(cach: string): { moc: number[]; chu(v: number): string; nhan: string; vach: [number, string][] } | null;
+  /** Mentor mua cùng gói app: cùng số tháng, giá App kèm Mentor. doi: số tháng gói app phải đổi sang, 0 = giữ nguyên */
+  mentorKem(ky: string, thang: number): { id: string; name: string; sub: string; price: number; was: number; n: number; doi: number; tam?: unknown } | undefined;
+  /** Số tháng Mentor mua thêm nhiều nhất theo hạn app: -1 không có gói app còn hạn, 0 còn dưới một tháng */
+  mentorCap(): number;
+  comboMarks(G: unknown, ky: string): number[];
+  comboPrice(G: unknown, ky: string, thang: number): number;
+  mentorThanh(cach: string, tran?: number): { moc: number[]; chu(v: number): string; nhan: string; vach: [number, string][] } | null;
   tamMark(m: unknown): string;
   addonTipBtn?: (ky: string) => string;
   tutorCard(ky: string, dau?: string): string;

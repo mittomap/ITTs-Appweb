@@ -20,14 +20,15 @@ let fail = 0; const ok = (c, t, x) => { if (!c) fail++; console.log((c ? 'ok   '
     const L = r.L, sat = L.filter((x) => x.thieu > 0 && x.dm >= x.nm), tim = (f) => L.filter(f).slice(0, 3);
     ok(L.length > 200, d + ': đủ tổ hợp', L.length);
     ok(!tim((x) => x.dm < x.nm && x.m < 12).length && !tim((x) => x.truoc >= x.nm).length, 'gợi ý là số tháng nhỏ nhất đủ ngày học', tim((x) => (x.dm < x.nm && x.m < 12) || x.truoc >= x.nm));
-    ok(!tim((x) => x.dm >= x.nm && (x.dm < x.hoc || x.hoc - x.hocCo > r.cut)).length, 'đếm theo đúng thứ trong tuần: đủ ngày học, bớt không quá số ngày nghỉ cho phép', tim((x) => x.dm >= x.nm && (x.dm < x.hoc || x.hoc - x.hocCo > r.cut)));
-    ok(!tim((x) => x.xa && x.nm !== x.nd).length && L.some((x) => x.xa), 'ngày thi còn xa: không rút, giữ thời gian ôn', tim((x) => x.xa && x.nm !== x.nd));
+    ok(!tim((x) => !x.late && x.dm >= x.nm && (x.dm < x.hoc || x.hoc - x.hocCo > r.cut)).length, 'đếm theo đúng thứ trong tuần: đủ ngày học, bớt không quá số ngày nghỉ cho phép', tim((x) => x.dm >= x.nm && (x.dm < x.hoc || x.hoc - x.hocCo > r.cut)));
+    ok(!tim((x) => x.xa && x.nd - x.nm > 6).length && L.some((x) => x.xa), 'ngày thi còn xa: giữ thời gian ôn, chỉ bớt vài ngày nghỉ', tim((x) => x.xa && x.nd - x.nm > 6));
+    ok(!tim((x) => x.late && x.nm > x.den).length, 'chưa kịp: không gợi ý gói dài hơn ngày thi (28/12/2026)', tim((x) => x.late && x.nm > x.den));
     ok(!tim((x) => x.den && x.den <= x.tuan * 7 && x.nm < x.den).length, 'học sát ngày thi: gói còn hạn tới ngày thi', tim((x) => x.den && x.den <= x.tuan * 7 && x.nm < x.den));
     ok(!tim((x) => x.tuan === 9 && !x.den && x.bay < 7 && x.m !== 2).length && L.some((x) => x.tuan === 9), 'lộ trình 9 tuần, chưa có lịch thi: 2 tháng', tim((x) => x.tuan === 9 && !x.den && x.bay < 7 && x.m !== 2));
     ok(!tim((x) => x.cu < x.m || x.cu - x.m > 1).length, 'không bao giờ gợi ý nhiều tháng hơn cách cũ', tim((x) => x.cu < x.m || x.cu - x.m > 1));
-    ok(sat.length && !sat.filter((x) => !x.late && !(x.hocCo >= x.hoc ? /tuần cuối bạn học xong sớm/ : new RegExp('bớt ' + (x.hoc - x.hocCo) + ' ngày nghỉ')).test(x.cau)).length, 'số tháng ngắn hơn số tuần: có đúng một câu cho hiểu', sat.filter((x) => !x.late && !/xong sớm|ngày nghỉ/.test(x.cau)).slice(0, 2));
+    ok(sat.length && !sat.filter((x) => !x.late && !x.den && !(x.hocCo >= x.hoc ? /tuần cuối bạn học xong sớm/ : new RegExp('bớt ' + (x.hoc - x.hocCo) + ' ngày nghỉ')).test(x.cau)).length, 'số tháng ngắn hơn số tuần: có đúng một câu cho hiểu', sat.filter((x) => !x.late && !x.den && !/xong sớm|ngày nghỉ/.test(x.cau)).slice(0, 2));
     ok(!tim((x) => x.thieu <= 0 && /xong sớm|ngày nghỉ/.test(x.cau)).length, 'đủ trọn tuần thì không nói thêm', tim((x) => x.thieu <= 0 && /xong sớm|ngày nghỉ/.test(x.cau)));
-    ok(!tim((x) => x.it && !/chưa đủ/.test(x.it)).length && !tim((x) => !x.late && x.nhieu && !/dài hơn/.test(x.nhieu)).length, 'kéo ít hơn thì nói chưa đủ, kéo nhiều hơn thì nói dư', tim((x) => (x.it && !/chưa đủ/.test(x.it)) || (!x.late && x.nhieu && !/dài hơn/.test(x.nhieu))));
+    ok(!tim((x) => x.it && !/chưa đủ|hết hạn trước ngày thi/.test(x.it)).length && !tim((x) => !x.late && x.nhieu && !/dài hơn/.test(x.nhieu)).length, 'kéo ít hơn thì nói chưa đủ, kéo nhiều hơn thì nói dư', tim((x) => (x.it && !/chưa đủ|hết hạn trước ngày thi/.test(x.it)) || (!x.late && x.nhieu && !/dài hơn/.test(x.nhieu))));
     if (xem) { const M = {}; L.filter((x) => x.cu !== x.m || x.thieu > 0).forEach((x) => { M[x.tuan + ' tuần: ' + x.cu + ' → ' + x.m + ' tháng (' + x.dm + ' ngày, cần ' + x.nm + ')'] = x.cau; }); console.log(M); }
     await p.context().close();
   }

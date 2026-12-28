@@ -29,8 +29,9 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html';
     return out; });
   const read = () => p.evaluate(() => { const q = (s) => document.querySelector(s), t = (s) => ((q(s) || {}).innerText || '').trim();
     const r = q('[data-gr="gxmo"]'), m = r ? r.dataset.stops.split(',').map(Number)[+r.value] : null, box = q('.gx-mo');
-    return { big: ((t('.gx-st').match(/khoảng (\d+) tuần/) || [])[1] || (/khó lên kịp|cũng chưa hết/.test(t('.gx-st')) ? String((() => { const R = App.goalState.run(App.goalState.get()); return R.ownW || R.weeks; })()) : '')), bigs: t('.gx-st'), hpdOn: t('.gx-hpd [aria-checked="true"]'), legs: [...document.querySelectorAll('.gx-legs li span')].map((x) => +(x.innerText.match(/\d+/) || [0])[0]),
-      m, gm: box ? +box.dataset.gm : 0, fit: t('.gx-fit'), buy: t('[data-gxbuy]'), mop: (q('.gx-mop') || {}).innerHTML || '', info: t('#gx-mo-info'), back: !!q('[data-gxmo-to]'), cls: !!q('.gx-cls'), nh: (q('[data-gf="pace"][aria-checked="true"] .gl-pf') || {}).textContent || '', dot: (((q('[data-gf="pace"][aria-checked="true"] .gl-pf') || q('.gx-st .tag') || {}).className || '').match(/t-(grn|amb|red)/) || [])[1] || '', st: t('.gx-st') }; });
+    const R0 = App.goalState.run(App.goalState.get()), kn = q('.gl-kn'), KN = t('.gl-kn'); /* phần đầu kết quả là khối lời khuyên (A.goalAdvise): câu nào nêu số tuần thì phải đúng số tuần của lộ trình */
+    return { big: kn || q('.gx-cls') ? String(((KN.match(/(?:cần|sau) khoảng (\d+) tuần/i) || [])[1]) || (R0.cls ? R0.weeks : R0.ownW || R0.weeks)) : '', bigs: KN, hpdOn: t('.gx-hpd [aria-checked="true"]'), legs: [...document.querySelectorAll('.gx-legs li span')].map((x) => +(x.innerText.match(/\d+/) || [0])[0]),
+      m, gm: box ? +box.dataset.gm : 0, fit: t('.gx-fit'), buy: t('[data-gxbuy]'), mop: (q('.gx-mop') || {}).innerHTML || '', info: t('#gx-mo-info'), back: !!q('[data-gxmo-to]'), cls: !!q('.gx-cls'), nh: (q('[data-gf="pace"][aria-checked="true"] .gl-pf') || {}).textContent || '', dot: ((kn || {}).className || '').match(/gl-kn (\w+)/) ? kn.className.match(/gl-kn (\w+)/)[1] : '', st: kn ? kn.dataset.kn : '' }; });
   const show = async (c, stale) => {
     await p.evaluate(([c, stale]) => { localStorage.setItem('itts-goal', JSON.stringify({ exam: c.ex, goal: c.g, nowMode: 'self', now: c.now, whenMode: c.wm, when: c.w, hpd: c.h, pace: 'mid', focus: 'app', tk: {}, gf: { goal: 1, when: 1, now: 1, hpd: 1 } }));
       sessionStorage.clear(); if (stale) sessionStorage.setItem('itts-g-mo-' + c.ex, JSON.stringify({ m: 11, gm: 0 })); const S = App.goalState.get(); App.goalState.paceSet(S, 'mid'); /* đã trả lời câu tốc độ */ location.hash = '#/hoc-thu'; }, [c, stale]);
@@ -39,25 +40,25 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html';
     const k = `${c.ex} ${c.now}→${c.g} ${c.wm === 'none' ? 'không ngày thi' : c.w + ' tuần'} ${c.h} giờ`;
     const s = await show(c, i % 2 === 0); if (!s.big || s.m == null) { check(false, k + ': chưa ra màn kết quả ' + JSON.stringify(s).slice(0, 200)); continue; }
     const W = +s.big.match(/\d+/)[0];
-    if (s.gm && s.gm < 12 && !s.cls) { const [d, can] = await p.evaluate((m) => [App.moDays(m), App.goalState.run(App.goalState.get()).needMin], s.gm); check(d >= W * 7 || (d >= can && W * 7 - d <= 13 && /xong sớm|bớt \d ngày nghỉ|sau ngày thi/.test(s.fit)) /* sát mốc tháng: sat-thang-test.js */, `${k}: gợi ý ${s.gm} tháng (${d} ngày) không đủ ${W} tuần (${W * 7} ngày)`); }
+    if (s.gm && s.gm < 12 && !s.cls) { const [d, can] = await p.evaluate((m) => [App.moDays(m), App.goalState.run(App.goalState.get()).needMin], s.gm); check(s.st === 'late' || d >= W * 7 || (d >= can && W * 7 - d <= 13 && /xong sớm|bớt \d ngày nghỉ|sau ngày thi/.test(s.fit)) /* sát mốc tháng: sat-thang-test.js */, `${k}: gợi ý ${s.gm} tháng (${d} ngày) không đủ ${W} tuần (${W * 7} ngày)`); }
     if (i % 3 === 0 && !s.cls && s.gm) { /* màn đầu của khách (thẻ Lộ trình của bạn) cùng đầu vào phải ra cùng số tuần, số tháng học phí với Tư vấn (điều phối bắt 22/12/2026) */
       await p.evaluate(() => { location.hash = '#/'; }); await p.waitForTimeout(350);
       const o = await p.evaluate(() => ({ wk: ((document.querySelector('.gx-owk b') || {}).innerText || ''), fee: ((document.querySelector('.gx-ofee') || {}).innerText || '') }));
       const om = +((o.fee.match(/(\d+) tháng/) || [])[1] || 0);
       check(+((o.wk.match(/\d+/) || [])[0] || 0) === W && om === s.gm && !/ôn lại|dự phòng/.test(o.fee), `${k}: màn đầu "${o.wk}", "${o.fee}" khác Tư vấn ${W} tuần, ${s.gm} tháng`);
       await p.evaluate(() => { location.hash = '#/tu-van'; }); await p.waitForTimeout(350); }
-    check(/khó lên kịp|cũng chưa hết/.test(s.bigs) || s.bigs.includes(s.hpdOn.replace(/\s+/g, ' ').trim()) || s.bigs.includes(s.hpdOn), `${k}: giờ trên nút (${s.hpdOn}) khác dòng dưới số tuần (${s.bigs})`);
+    check(!/^Học .* mỗi ngày thì/m.test(s.bigs) || s.bigs.includes(s.hpdOn.replace(/\s+/g, ' ').trim()) || s.bigs.includes(s.hpdOn), `${k}: giờ trên nút (${s.hpdOn}) khác dòng dưới số tuần (${s.bigs})`);
     if (s.legs.length) check(Math.abs(s.legs.reduce((a, x) => a + x, 0) - W) <= 1, `${k}: tổng tuần các chặng ${s.legs.join('+')} khác ${W} tuần`);
     if (s.gm) check(s.m === s.gm, `${k}: vừa ra kết quả, thanh ở ${s.m} tháng, số gợi ý ${s.gm}`);
     check(s.buy.includes(s.m + ' tháng'), `${k}: nút mua "${s.buy}" khác thanh ${s.m}`);
     check(!s.fit || /^Chưa biết/.test(s.fit) || s.fit.startsWith(s.m + ' tháng') || s.fit.includes('gói ' + s.m + ' tháng') || /^Hạn bạn/.test(s.fit), `${k}: câu dưới thanh "${s.fit}" khác thanh ${s.m}`);
     const fw = s.fit.match(/lộ trình (\d+) tuần/); if (fw) check(+fw[1] === W, `${k}: câu nói lộ trình ${fw[1]} tuần, màn ghi ${W} tuần`);
     /* Câu kịp / vừa kịp / chưa kịp so với ngày thi ở đúng số tuần đang hiện, không so với hạn gói gợi ý (gói gợi ý vừa khít nên lúc nào cũng "vừa kịp") */
-    if (c.wm === 'range' && !s.cls && !/^Tùy lịch mở bài/.test(s.st) && !/Tùy lịch mở bài/.test(s.nh) /* kỳ thi chưa mở đủ bài thì không nói kịp */) { const ok = W <= c.w - Math.min(2, Math.floor(c.w / 4)); check(W > c.w ? /red|amb/.test(s.dot) && /ít nhất|khó lên kịp|dời/.test(s.st) /* thẻ ghi Cần X mỗi ngày thì nhãn vàng */ : ok ? s.dot === 'grn' : s.dot === 'amb', `${k}: ${W} tuần, ngày thi sau ${c.w} tuần mà câu "${s.st}" (${s.dot})`); }
+    if (c.wm === 'range' && !s.cls && !/^Tùy lịch mở bài/.test(s.st) && !/Tùy lịch mở bài/.test(s.nh) /* kỳ thi chưa mở đủ bài thì không nói kịp */) { const du = c.w - W; check(W > c.w ? s.st === 'late' : du <= 1 ? /tight|early|ok/.test(s.st) : s.st !== 'late', `${k}: ${W} tuần, ngày thi sau ${c.w} tuần mà lời khuyên là ${s.st} (${s.dot})`); }
     check(!/dự phòng/.test(s.bigs + s.fit), `${k}: còn "dự phòng" (hai số tuần)`);
     if (s.gm > 1) { /* số gợi ý là số nhỏ nhất đủ: bớt 1 tháng thì phải "chưa đủ" (hoặc còn hạn), không được cũng "vừa" */
       await p.evaluate((m) => { const r = document.querySelector('[data-gr="gxmo"]'); r.value = r.dataset.stops.split(',').map(Number).indexOf(m); r.dispatchEvent(new Event('input', { bubbles: true })); }, s.gm - 1); await p.waitForTimeout(120);
-      const d = await read(); check(!/ vừa /.test(d.fit), `${k}: ${s.gm - 1} tháng cũng "vừa" mà app gợi ý ${s.gm}: ${d.fit}`);
+      const d = await read(), re = await p.evaluate(([ex, g, m]) => App.goalMonthPrice(App.GOAL, m - 1, ex, g).price > App.goalMonthPrice(App.GOAL, m, ex, g).price, [c.ex, c.g, s.gm]); /* 5 tháng đủ dùng nhưng 6 tháng rẻ hơn: gợi ý 6 là đúng */ check(re || !/ vừa /.test(d.fit), `${k}: ${s.gm - 1} tháng cũng "vừa" mà app gợi ý ${s.gm}: ${d.fit}`);
       await p.click('[data-gxmo-to]'); await p.waitForTimeout(250); }
     check(!/tiết kiệm/i.test(s.info) && !/<s>/.test(s.mop), `${k}: còn tiết kiệm / giá gạch`);
     if (i % 5 === 0 && s.gm && s.gm < 11) { /* kéo thanh: câu, nút mua đổi theo; có nút Về N tháng, bấm thì về số gợi ý */

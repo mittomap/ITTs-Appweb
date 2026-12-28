@@ -24,6 +24,7 @@ export type Dong = {
   full?: number;
   early?: boolean;
   camp?: ChienDich | null;
+  months?: number;
   cid?: string;
   course?: string;
   bundle?: string;

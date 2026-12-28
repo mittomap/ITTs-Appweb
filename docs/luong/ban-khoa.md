@@ -15,7 +15,11 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 > **Đợt 3 (23/12/2026): cách bán anh đã chốt.** Đầy đủ: docs/02 mục "Cách bán 23/12/2026". Kiểm: `node scripts/ban-test.js`.
 > - **Một học phí cho VSTEP và APTIS**, học mọi đầu ra, đổi mục tiêu tự do; TOEIC tạm thời mua riêng. Nhóm kỳ thi khai ở MỘT chỗ: `GOAL.mPacks` (admin › Trang chọn lộ trình › Kỳ thi chung một học phí). Hỏi gói gồm gì, còn hạn bao lâu thì gọi `A.packOf / packSame / packName / packTitle / packPath / packNote / packTerm` (`account.js`), không so tên kỳ thi.
 > - Kỳ thi học viên đang theo: `A.focusExam()`, `A.setFocus(kỳ thi)`, `A.studyExams()` (`start-stage.js`).
-> - **Mentor theo ngày, tuần, tháng** `A.MENTOR_UNITS`, **Học 1-1** `A.TUTOR`, **Chiến dịch ưu đãi** `A.CAMPS`: dữ liệu `data/ban.js`, thành phần giao diện `ban.js`, công thức `goal-calc.js` (`A.unitPrice`, `A.campLive`, `A.goalMonthPrice(...).was / .camp`).
+> - **Mentor theo buổi, tháng** `A.MENTOR_UNITS`, **Học 1-1** `A.TUTOR`, **Chiến dịch ưu đãi** `A.CAMPS`: dữ liệu `data/ban.js`, thành phần giao diện `ban.js`, công thức `goal-calc.js` (`A.unitPrice`, `A.campLive`, `A.goalMonthPrice(...).was / .camp`).
+
+> **Đợt 4 (28/12/2026): bảng giá mới, App kèm Mentor, lời khuyên chọn gói.** Đầy đủ: docs/02 mục "Bảng giá 28/12/2026 và lời khuyên chọn gói".
+> - Giá app theo bảng `GOAL.mTable`, App kèm Mentor `GOAL.mCombo` (`A.comboPrice / comboMarks / comboUp / comboMentor`). Không bán riêng Mentor: `A.mentorCap()` (-1 chưa có app còn hạn, 0 còn dưới một tháng).
+> - Lời khuyên: `A.goalAdvise(ans, run, G, soon)` ở `goal-calc.js`; app vẽ bằng `KhuyenChonGoi` (`next/man/tu-van/chung.tsx`), web `knPaint` (`site.js`). Kiểm: `node scripts/goi-y-goi-test.js`, `node scripts/ban-test.js`.
 
 ## Trang và hàm
 

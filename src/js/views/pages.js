@@ -210,13 +210,15 @@
     if (tre) return { k: 'late', top: true, on: false, t: U('hmMLateT', 'Mentor trả lời trễ'), sub: U('hmMLateS', 'Bạn bấm vào để nhắn trung tâm nhắc giúp nhé') };
     if (has) {
       const on = !!A.mq.nowSlot() && !A.mq.late(''), gift = !!R.gift;
-      if (on) return { k: 'on' + (gift ? 'g' : ''), top: true, on, t: U('hmMOnT', 'Có phòng Mentor đang mở'), sub: gift ? U('hmMOnGift', 'Vào hàng chờ để gọi video với Mentor. Hôm nào gọi thì trừ một ngày bạn đang có') : U('hmMOn', 'Vào hàng chờ để gọi video với Mentor, hoặc nhắn câu hỏi') };
+      if (on) return { k: 'on' + (gift ? 'g' : ''), top: true, on, t: U('hmMOnT', 'Có phòng Mentor đang mở'), sub: gift ? U('hmMOnGift', 'Vào hàng chờ để gọi video với Mentor. Hôm nào gọi thì trừ một buổi bạn đang có') : U('hmMOn', 'Vào hàng chờ để gọi video với Mentor, hoặc nhắn câu hỏi') };
       /* Học viên chỉ cần biết lúc này có phòng nào mở không (anh 24/12/2026): không ghi giờ trực, giờ mở lại */
       const msg = gift ? '' : ' ' + U('hmMText', 'Bạn vẫn nhắn câu hỏi được.');
       const chua = !!(A.mq.loading && A.mq.loading()); /* chưa hỏi được máy chủ: không nói Mentor chưa vào phòng */
       const sub = chua ? (gift ? A.mq.tx('loading') : U('hmMText', 'Bạn vẫn nhắn câu hỏi được.')) : A.mq.nowSlot() ? U('hmMWait', 'Phòng Mentor hiện chưa nhận thêm người. Bấm để xem hàng chờ.') : U('hmMNot', 'Chưa có phòng Mentor nào mở.') + msg;
       return { k: 'off' + (chua ? 'w' : '') + (gift ? 'g' : '') + (A.mq.nowSlot() ? 'h' : ''), top: false, on, t: U('hmMT', 'Hỏi Mentor'), sub };
     }
+    /* Còn buổi Mentor mà gói app hết hạn: buổi vẫn còn đó, gia hạn app là dùng tiếp (28/12/2026) */
+    if (R.cho) return { k: 'cho', top: false, on: false, t: A.mq.tx('hanTitle', { n: R.left }), sub: A.mq.tx(A.units().length ? 'hanBtn' : 'hanText0') };
     if (M.pend) return null;
     /* Chỉ báo "gói đã hết" cho người từng mua gói Mentor (không tính buổi quà Trọn bộ) */
     if (M.unl || (M.buys || []).some((x) => !A.mentorGift || !A.mentorGift(x))) return { k: 'exp', top: false, on: false, t: U('hmMExpT', 'Gói Mentor đã hết'), sub: U('hmMExp', 'Nếu cần hỏi tiếp, bạn xem các gói Mentor nhé') };

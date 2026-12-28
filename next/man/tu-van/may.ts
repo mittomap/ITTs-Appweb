@@ -1,6 +1,6 @@
 import { A } from '../nen/app';
 import { G, muot } from './chung';
-import type { BaiKiemTra, KetQua, S } from './kieu';
+import type { BaiKiemTra, DoiCau, KetQua, S } from './kieu';
 
 /* Trạng thái của form Tư vấn đạt mục tiêu: câu trả lời (S, lưu trên máy qua A.tuVan.luu) và việc của từng nút. Màn (BoTuVan.tsx) chỉ đọc rồi vẽ.
    Công thức: src/js/goal-calc.js; lưu, ngày thi, Hồ sơ, tin gửi tư vấn viên: src/js/views/goal.js */
@@ -140,8 +140,42 @@ export class MayTuVan {
   /* ---------- Số tháng, phần chọn thêm ---------- */
   /* Nút "Theo gợi ý tối ưu" (anh 22/12/2026): một lần bấm chọn phần thêm theo cách học (GOAL.auto, autoTo) và số tháng nên mua (needMonths); có Hoàn tác. Chỉnh tay thì nút hiện lại */
   theoGoiY() {
-    this.S.undo = { picks: this.S.picks || null, plan: this.S.plan || null };
+    const S = this.S,
+      a = this.tinh().adv;
+    S.undo = this.nho();
+    if (a && a.pace && a.kind !== 'free' && a.pace !== 'rush' && a.pace !== this.tinh().pace) TV().datTocDo(S, a.pace);
     this.boChon();
+  }
+  private nho(): Partial<S> {
+    const { picks = null, plan = null, mq, mmode, hpd, pace, paceFor, whenMode, when, whenAt, date } = this.S;
+    return { picks, plan, mq, mmode, hpd, pace, paceFor, whenMode, when, whenAt, date };
+  }
+  /* Bấm một phương án ở lời khuyên (A.goalAdvise): đổi đúng các câu trong set, có Hoàn tác. Trả false khi tốc độ mới còn phải hỏi điểm đầu vào */
+  doiTheo(d: DoiCau): boolean {
+    const S = this.S,
+      cu = this.nho();
+    if (d.pace) {
+      const giu = { picks: S.picks, mmode: S.mmode };
+      if (!TV().chonTocDo(S, this.tinh(), d.pace)) return false;
+      Object.assign(S, giu);
+    }
+    if (d.weeks) {
+      Object.assign(S, { whenMode: 'range', when: d.weeks, whenAt: A.today() });
+      this.daTraLoi('when');
+    }
+    if (d.hpd) {
+      S.hpd = d.hpd;
+      this.daTraLoi('hpd');
+      TV().vaoHoSo(S, 'hpd');
+    }
+    if ('plan' in d) S.plan = d.plan;
+    if (d.picks) {
+      S.picks = d.picks;
+      S.mq = Object.assign({}, S.mq, d.qty);
+      S.mmode = '';
+    }
+    S.undo = cu;
+    return true;
   }
   hoanTac() {
     if (this.S.undo) Object.assign(this.S, this.S.undo);

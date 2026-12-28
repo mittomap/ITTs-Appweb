@@ -55,8 +55,11 @@ export type KetQua = {
   suggestedPlan?: string;
   byMonth?: boolean;
   own?: boolean;
+  adv?: { pace: string; kind: string };
   needMonths: number;
   sugMonths: number;
+  kemMarks?: number[] | null;
+  mentorMax?: number;
   planShort?: number;
   renew?: { id: string; left: number }[] | null;
   soonOn: unknown[];
@@ -64,6 +67,7 @@ export type KetQua = {
   totalPrice: number;
   planPrice: number;
   done?: boolean;
+  doneN?: number;
 };
 export type HetHan = { st: 'khac' | 'du' | 'thieu' | 'het'; cau: string; nhanh?: string; gio?: number; thang: number; tre?: boolean; thieuNgay: number };
 /* Cách nói kết quả (A.goalHead, A.goalSay), khả năng đạt (A.goalOdds) */
@@ -80,6 +84,19 @@ export type DauKetQua = {
   per(id: string): string;
 };
 export type LoiKetQua = { rec: string; recWhy: string; recBelow: string; note: string; minH?: number; minBtn: string; hours: string };
+/* A.goalAdvise: với lựa chọn đang có thì ra sao, nên đổi gì. set = phần câu trả lời phải đổi */
+export type DoiCau = { hpd?: number; pace?: string; weeks?: number; examDays?: number; plan?: string | null; picks?: string[]; qty?: Record<string, number> };
+export type LoiKhuyen = {
+  st: string;
+  tone: 'grn' | 'amb' | 'red' | 'gray';
+  theo: boolean;
+  t: string;
+  s: string;
+  k: number;
+  optT: string;
+  opts: { set: DoiCau; t: string; s: string; gia: string; nang: boolean; d: number }[];
+  nguoi: { kind: 'buoi' | 'kem' | 'tutor' | 'note'; s: string; btn?: string; set?: DoiCau; key?: string } | null;
+};
 export type KhaNang = {
   mode: 'pct' | 'help';
   tam: boolean;

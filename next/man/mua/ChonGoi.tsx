@@ -57,7 +57,9 @@ function TheoThang({ M, bam }: { M: MayDon; bam: Bam }) {
     n = +m0.plan.slice(3),
     dong = (m: number) => A.mua.dong(k.id, 'mo:' + m),
     giaThang = (m: number) => (dong(m) || A.monthPlan(m, k.exam)!).price,
-    moc = Array.from({ length: A.goalMonthMax(A.GOAL) }, (_, i) => i + 1),
+    kem = A.mentorMode(M.S.mentor || '') === 'month' /* App kèm Mentor: chỉ có các mốc bán kèm */,
+    mocKem = kem ? A.comboMarks(A.GOAL, k.exam) : [],
+    moc = mocKem.length ? mocKem : Array.from({ length: A.goalMonthMax(A.GOAL) }, (_, i) => i + 1),
     N = A.moNeed(k.exam),
     cau = A.moFit(n, N),
     L = dong(n),
@@ -81,17 +83,18 @@ function TheoThang({ M, bam }: { M: MayDon; bam: Bam }) {
       </div>
       <div className="sh-mo">
         <ThanhKeo
+          key={moc.length}
           q="cos"
           moc={moc}
           nay={n}
           chu={(m) => m + ' tháng · ' + A.money(giaThang(m))}
           nhan="Số tháng"
-          vach={A.moMarks(moc)}
+          vach={mocKem.length ? moc.map((m): [number, string] => [m, m === moc[moc.length - 1] ? m + ' tháng' : String(m)]) : A.moMarks(moc)}
           tha={(m) => bam(() => M.goi('mo:' + m))}
         />
         <p className="sh-mo-i">{L && L.early ? <span className="tag t-red">{`${A.early().label} −${A.early().moPct}%`}</span> : null}</p>
         <p className="sh-mo-fit">{cau || <Html h={A.moTierH(k.exam)} />}</p>
-        <Html h={A.campLine(n, k.exam, giaThang, 'cos', '', false, (N || { gm: 0 }).gm)} />
+        {mocKem.length ? <p className="sh-note">{A.uiTx('mtKemMoc', { ds: moc.join(', ') })}</p> : <Html h={A.campLine(n, k.exam, giaThang, 'cos', '', false, (N || { gm: 0 }).gm)} />}
       </div>
       {A.canUp(k.exam) && cau /* chưa tư vấn thì câu dưới thanh trượt đã có lối này */ ? (
         <p className="sh-note">
@@ -209,16 +212,20 @@ function ThemMentor({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
     [mo] = useState(!S.items.length || !!S.mentor || !!S.grade) /* lúc mở trang; sau đó học viên tự mở, gập */,
     combo = D.lines.some((x) => x.mentorMonths),
     mid = A.mentorId(S.mentor, S.qty),
-    DS = A.mentorModes(),
+    app = D.lines.find((x) => x.k === 'app' && (x.months || 0) > 0),
+    tran = app ? 0 : A.mentorCap() /* mua thêm: Mentor không dài hơn hạn app đang có */,
+    DS = A.mentorModes().filter((m) => m[0] !== 'month' || app || tran > 0),
     dang = mid ? A.mentorMode(mid) : '',
     mk = DS.some((m) => m[0] === S.mmode) ? S.mmode! : dang || (DS[0] || [''])[0],
-    nay = mk ? (dang === mk ? A.mentorPk(mid) : A.mentorPk(A.mentorIdOf(mk, (S.mqn || {})[mk] || 1))) : undefined,
+    kem = app && mk === 'month' ? A.mentorKem((A.findCourse(app.cid || '') || { exam: '' }).exam, app.months || 1) : undefined,
+    nay = kem || (mk ? (dang === mk ? A.mentorPk(mid) : A.mentorPk(A.mentorIdOf(mk, (S.mqn || {})[mk] || 1))) : undefined),
     khoa = combo && mk !== 'day' /* gói Trọn bộ + Mentor đã có Mentor theo tháng */,
     chon = nay && dang === mk && !khoa ? nay.id : '',
+    ghi = kem && kem.doi ? ' ' + A.uiTx('mtKemDoi', { thang: kem.doi }) : '',
     khac = dang && dang !== mk && !combo,
     /* chỉ học TOEIC thì không mời gói chấm Viết, Nói */
     C = S.grade || S.items.length || A.comboFit() ? (A.MENTOR || []).find((m) => m.id === 'combo') : undefined,
-    T = nay && !khoa ? A.mentorThanh(mk) : null;
+    T = nay && !khoa && !kem ? A.mentorThanh(mk, tran) : null;
   return (
     <details className="co-more" open={mo || undefined}>
       <summary>
@@ -261,8 +268,13 @@ function ThemMentor({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
               id={nay.id}
               name={nay.name}
               tam={nay}
-              sub={khoa ? 'Đã có Mentor trong gói Trọn bộ + Mentor' : nay.sub}
-              gia={A.money(nay.price)}
+              sub={khoa ? 'Đã có Mentor trong gói Trọn bộ + Mentor' : nay.sub + ghi}
+              gia={
+                <>
+                  {kem && kem.was ? gach(kem.was) : null}
+                  {A.money(nay.price)}
+                </>
+              }
               tat={khoa}
               on={chon === nay.id}
               chon={(_, nut) => bam(() => M.mentor(nay.id), nut)}
@@ -283,6 +295,8 @@ function ThemMentor({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
             </div>
           ) : null}
         </div>
+        {tran > 0 && mk === 'month' ? <p className="sh-note">{A.uiTx('mtCap', { n: tran })}</p> : null}
+        {!app && tran === 0 ? <p className="sh-note">{A.uiTx('mtCap0')}</p> : null}
         {C ? (
           <div className="sh-list">
             <O vuong ten="co-grade" id="combo" name={C.name} sub={C.sub} gia={A.money(C.price)} on={!!S.grade} chon={(on, nut) => bam(() => M.cham(on), nut)} />

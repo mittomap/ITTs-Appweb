@@ -68,7 +68,7 @@ export function mqTurns(d?: any) {
                         {e.usedSession ? (
                           <>
                             <br />
-                            <span className="tag">trừ 1 ngày (lượt đầu trong ngày)</span>
+                            <span className="tag">trừ 1 buổi (lượt đầu trong ngày)</span>
                           </>
                         ) : null}
                       </td>

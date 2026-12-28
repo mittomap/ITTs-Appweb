@@ -123,7 +123,7 @@ function OMa({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
 function CachTra({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
   const P = A.mua.cachTra(),
     n = P.length;
-  if (M.askPay(D)) return null;
+  if (M.askPay(D) || !D.lines.length) return null;
   if (D.total <= 0)
     return D.promo ? null : (
       <div className="mup-ok">
@@ -393,7 +393,7 @@ const TomTat = ({ D }: { D: Don }) => (
       </div>
     ) : (
       <p className="muted" style={T14}>
-        Chưa chọn gói nào.
+        Chưa chọn gói nào. <a href="#/chon-lo-trinh">Chọn lộ trình</a>
       </p>
     )}
     <div className="co-tot">
@@ -543,7 +543,7 @@ function ThanhToan({ M }: { M: MayDon }) {
             <button
               className="btn b-r"
               data-nav="1"
-              disabled={M.busy}
+              disabled={M.busy || !D.lines.length}
               onClick={(e) => {
                 const b = e.currentTarget;
                 bam(() => M.tien(b), b);

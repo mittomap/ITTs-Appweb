@@ -88,6 +88,27 @@ function ChuaCoGoi({ m, R }: { m: MayMentor; R: Quyen }) {
       </button>
     ),
     cachMua = () => T('nrHow', { han: A.MENTOR_VALID });
+  /* Còn buổi Mentor mà gói app hết hạn: gia hạn app là dùng tiếp */
+  if (R.cho && !R.pend)
+    return (
+      <MoDau
+        tour="mq-main"
+        mood="think"
+        ten={T('hanTitle', { n: R.left })}
+        phu={A.units().length ? T('hanText', { han: A.MENTOR_VALID }) : T('hanText0')}
+        nut={
+          A.units().length ? (
+            <button className="btn b-r" data-shop="app">
+              {T('hanBtn')}
+            </button>
+          ) : (
+            <a className="btn b-r" href="#/chon-lo-trinh">
+              {T('hanBtn0')}
+            </a>
+          )
+        }
+      />
+    );
   /* Còn câu hỏi thử: đó là việc làm được ngay, đứng đầu trang; mua gói là lối phụ */
   if (!R.pend && !qua)
     return thu > 0 ? (

@@ -156,6 +156,7 @@ function HocPhi() {
                     <p className="gx-one">
                       <b>{A.money(P1.price)}</b>
                       {' ' + U('moOne', 'cho 1 tháng')}
+                      {A.comboPrice(A.GOAL, ex, 1) > 0 ? <small>{U('gxFeeKem', 'App kèm Mentor: {gia} cho 1 tháng', { gia: A.money(A.comboPrice(A.GOAL, ex, 1)) })}</small> : null}
                     </p>
                   ) : null}
                   <HocPhiGom ex={ex} />

@@ -37,7 +37,7 @@ Khung chọn demo bấm ra được mọi tổ hợp khóa, Mentor, module. Bả
 | Chỗ | Có Mentor | Chưa có Mentor |
 |---|---|---|
 | Trang chủ, thẻ Hỏi Mentor | Giờ trực, nhắn câu hỏi | Hỏi thử 1 câu miễn phí |
-| Hồ sơ, thẻ tài khoản | Thẻ Mentor theo ngày, tuần, tháng | Ẩn |
+| Hồ sơ, thẻ tài khoản | Thẻ Mentor theo buổi, tháng | Ẩn |
 | Trang Hỏi Mentor | Phòng Mentor, gói đang có, Mua thêm | Hỏi thử 1 câu, Chọn gói Mentor |
 
 | Chỗ | Chưa có module | Có một phần | Đủ 6 |

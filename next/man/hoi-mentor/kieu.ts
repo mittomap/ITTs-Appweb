@@ -59,6 +59,7 @@ export type Quyen = {
   ok?: boolean;
   text?: boolean;
   gift?: boolean;
+  cho?: boolean; /* còn buổi mà gói app hết hạn */
   pend?: number;
   left: number;
   unl?: number;

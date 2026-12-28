@@ -12,7 +12,7 @@ const mt = (buys, them) => ({ mentor: Object.assign({ v2: 1, used: 1, buys }, th
 const NGUOI = {
   'khách': null, 'demo': { demo: 1 },
   'chưa mua': { L: [] },
-  'VSTEP, Mentor theo ngày': { L: goi(VA, 20), ex: 'VSTEP', st: mt([{ name: 'Mentor 5 ngày', n: 5, at: Date.now() - 5 * DAY, price: 1 }]) },
+  'VSTEP, Mentor theo buổi': { L: goi(VA, 20), ex: 'VSTEP', st: mt([{ name: 'Mentor 5 buổi', n: 5, at: Date.now() - 5 * DAY, price: 1 }]) },
   'APTIS, Mentor theo tháng': { L: goi(VA, 20), ex: 'APTIS', st: mt([], { unl: { name: 'Mentor 1 tháng', months: 1, at: Date.now() - 9 * DAY } }) },
   'APTIS, Mentor chờ bắt đầu': { L: goi(VA, 5), ex: 'APTIS', st: mt([], { pend: 1 }) },
   'TOEIC, có module': { L: goi(TO, 5), ex: 'TOEIC', st: { modules: { vocab: Date.now() } } },

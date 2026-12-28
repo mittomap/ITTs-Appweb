@@ -13,7 +13,7 @@ const TEN_CU = [
   [/Chơi thử/, 'Học thử'],
   [/(giao diện|nền|chế độ|chọn) (tối|sáng \/ tối|sáng hay tối)(?! đa)/i, 'app, web luôn nền sáng, không còn nút đổi'],
   [/tiết kiệm \d+ ?%/i, 'không nhắc mức tiết kiệm khi mua nhiều tháng'],
-  [/Mentor theo buổi|[Cc]ombo \d+ buổi/, 'Mentor theo ngày, tuần, tháng'],
+  [/Mentor theo ngày|Mentor \d+ ngày|[Cc]ombo \d+ buổi/, 'Mentor theo buổi, tháng (28/12/2026)'],
   [/đổi trong 7 ngày|Lộ trình (?:VSTEP|APTIS) \d+ tháng|gói của một kỳ thi/, 'một học phí học được cả VSTEP và APTIS (Gói VSTEP và APTIS), đổi mục tiêu lúc nào cũng được'],
   [/[Hh]ồ sơ đăng ký thi|Đăng ký kỳ thi mới|[Cc]họn đợt thi|Thêm đợt thi|mục Lịch thi/, 'Đăng ký thi: gửi thông tin và tuần muốn thi, trung tâm tìm lịch (docs/luong/dang-ky-thi.md)']
 ];
@@ -24,7 +24,7 @@ const tenCu = (t) => TEN_CU.filter(([re]) => re.test(t)).map(([re, moi]) => `"${
 const NHOM = [
   { ten: 'Giá và cách bán', cu: TEN_CU.slice(0, 2).concat([TEN_CU[7], TEN_CU[9]]).map(([a, b]) => [a, b, /admin/]) },
   { ten: 'Tên gọi', cu: TEN_CU.slice(2, 7).map(([a, b]) => [a, b, /admin/]).concat([[/\b(?:Buổi|buổi) (?:học )?\d+\b(?! ?(?:học 1-1|với giáo viên|phút))/, 'Bài 1 (buổi chỉ dùng cho Mentor, học 1-1, lớp có giáo viên)']]) },
-  { ten: 'Mentor', cu: [TEN_CU[8], [/\d+\/\d+ buổi|còn \d+ buổi Mentor|Theo buổi/, 'Mentor theo ngày, tuần, tháng'], [/Mentor không giới hạn/, 'Mentor theo tuần, theo tháng (A.mentorGoi)'],
+  { ten: 'Mentor', cu: [TEN_CU[8], [/Đã dùng \d+\/\d+ ngày|còn \d+ ngày Mentor|Theo ngày/, 'Mentor theo buổi, tháng'], [/Mentor không giới hạn/, 'Mentor theo tuần, theo tháng (A.mentorGoi)'],
     [/[Cc]a trực|[Gg]iờ trực|[Hh]ết ca|[Gg]iờ gặp Mentor|Mentor trực|khi vào ca/, 'có phòng Mentor nào đang mở không (học viên không cần biết ca trực, anh 24/12/2026)', /admin|mentor/i]] }
 ];
 const chuCu = (N, t, ai) => (N.cu || []).filter(([re, , tru]) => !(tru && tru.test(ai)) && re.test(t)).map(([re, moi]) => { const m = t.match(re), i = m.index; return `"${m[0]}" (…${t.slice(Math.max(0, i - 40), i + 40).replace(/\s+/g, ' ')}…) → ${moi}`; });

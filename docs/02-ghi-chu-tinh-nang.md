@@ -255,7 +255,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
   | Khóa lẻ 12 tháng (pkg02) | 790.000đ | như trên, 12 tháng |
   | Trọn bộ VSTEP / APTIS (full) | 1.290.000đ, 12 tháng | cả 4 khóa của kỳ thi, một hạn chung; tặng 1 buổi Mentor định hướng + 1 module tự chọn |
   | Trọn bộ + Mentor 3 tháng (fullm) | 1.990.000đ | thay Combo Toàn diện 1.690.000đ; Mentor bắt đầu khi học viên bấm |
-  | Mentor theo ngày, tuần, tháng | `A.MENTOR_UNITS` (data/ban.js) | theo ngày: trừ ngày nào dùng ngày đó; tuần, tháng: tính từ ngày mua |
+  | Mentor theo buổi, tháng | `A.MENTOR_UNITS` (data/ban.js) | theo buổi: hôm nào vào phòng thì trừ một buổi, chỉ dùng khi gói app còn hạn; tháng: tính từ ngày mua, không dài hơn gói app |
   | Mentor buổi lẻ / 5 buổi | 120.000đ / 540.000đ | dùng trong 6 tháng (chưa kiểm hạn trong app) |
   | Chấm, chữa đề thi thử 1-1 (10 bài) | 2.000.000đ | chấm full đề Viết, Nói |
   | Module | 300.000đ/module, từ 2 module giảm 10%, cả 6 module 790.000đ | sở hữu vĩnh viễn, mở khi còn ≥1 khóa còn hạn |
@@ -1585,7 +1585,38 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
 - **Mời lên mức cao hơn** chỉ khi học được `RULES.askUpPct` (70%) chương trình; khóa hết hạn thì nút chính là Gia hạn; khóa còn hạn xếp trước.
 - **Icon Zalo** `A.icon.zalo` (util.js), cùng hình với web. **Đơn đang chọn dở** giữ cả gói Mentor, chấm bài, module (`coDraft`).
 
+## Bảng giá 28/12/2026 và lời khuyên chọn gói
+
+> Thay phần giá ở mục "Cách bán 23/12/2026" bên dưới. Phạm vi mua (một học phí VSTEP và APTIS, TOEIC riêng) giữ nguyên.
+
+- **Giá theo bảng, không theo công thức:** `GOAL.mTable[kỳ thi]` là giá trọn gói từ 1 tới 12 tháng. Bảng trống thì mới tính theo giá tháng đầu và mức giảm như cũ.
+  - VSTEP và APTIS: 149, 289, 399, 532, 665, 599, 699, 799, 799, 888, 977, 999 nghìn.
+  - TOEIC: 179, 349, 479, 639, 799, 719, 839, 959, 959, 1.069, 1.179, 1.199 nghìn.
+  - 5 tháng đắt hơn 6 tháng, 8 tháng bằng 9 tháng là CỐ Ý. Không sửa, không báo là lỗi. Khách chọn 5 tháng thì dưới thanh có câu mời đổi sang 6 tháng (`A.campBetter`, chữ `moBetter`, `moSame`).
+- **App kèm Mentor** (`GOAL.mCombo`): chỉ bán ở mốc 1, 3, 6, 9, 12 tháng, giá trọn gói. VSTEP và APTIS 590, 1.490, 2.490, 3.390, 4.290 nghìn; TOEIC 619, 1.560, 2.590, 3.530, 4.460 nghìn. Mốc để 0 thì không bán. Hàm: `A.comboPrice`, `A.comboMarks`, `A.comboUp`, `A.comboMentor`.
+- **Không bán riêng Mentor:** đang có gói app còn hạn thì mua thêm được Mentor theo buổi hoặc theo tháng. Chưa có app, hoặc app đã hết hạn, thì chỉ mua App kèm Mentor. Mentor theo tháng không dài hơn hạn gói app (`A.mentorCap`).
+  - Còn buổi mà app hết hạn: buổi vẫn giữ trong 6 tháng, gia hạn app là dùng tiếp (`A.mq.right().cho`; chữ `hanTitle`, `hanText`, `hanBtn`).
+  - Người đang có app gia hạn app và Mentor cùng số tháng thì tính giá App kèm Mentor.
+- **Mentor** (`A.MENTOR_UNITS`, bảng `table`): theo buổi 1 tới 9, theo tháng 1 tới 12. Mentor theo tuần đang tắt.
+- **Học 1-1** (`A.TUTOR.goals[]`: `first` buổi đầu tiên, `p1`, `p5`, `p10`): mỗi buổi 90 phút, vẫn bán riêng, nút là nhắn tư vấn viên. Bỏ tặng app và tặng ngày Mentor.
+- **Admin:** Bán hàng › Trang chọn lộ trình › Bảng giá theo tháng; Bán hàng › Bảng giá › Mentor; Bán hàng › Học 1-1. Bản nháp cũ mở ra thì tự nhận giá mới, giá đã sửa tay thì giữ (`content.js`).
+
+### Lời khuyên chọn gói (`A.goalAdvise`, `goal-calc.js`)
+
+Anh dặn 28/12/2026: từ giờ học, tốc độ, ngày thi khách chọn, phải nói nên chọn gì; không theo được thì với lựa chọn hiện tại khả năng cao sẽ ra sao. Khối đứng đầu kết quả tư vấn ở app, màn khách và web, dùng chung một hàm nên ba nơi nói giống nhau.
+
+- **Khối gồm:** kết quả của lựa chọn đang có (phần trăm chương trình học được, số tuần dư để ôn), nhiều nhất 3 cách đổi, mỗi cách ghi kết quả và số tiền chênh, bấm là đổi, có Hoàn tác. Cuối khối là nhiều nhất một gợi ý người kèm.
+- **Thứ tự cách đổi:** không tốn tiền trước (đổi tốc độ, học thêm giờ), rồi dời ngày thi, rồi cách khá nặng.
+- **Chưa kịp ngày thi:** gói chỉ dài tới ngày thi. Mua dài hơn không giúp kịp, trừ khi khách dời ngày thi.
+- **Gói ngắn hơn lộ trình:** nói hết gói học được bao nhiêu phần trăm, mời chọn gói đủ. **Gói dài hơn mức cần:** nói dư bao lâu, mời gói vừa đủ.
+- **Mentor không thay được giờ học.** Sát ngày thi thì gợi ý 3 buổi, lộ trình dài thì gợi ý 4 buổi, thiếu giờ học nhiều thì không mời Mentor mà gợi ý buổi 1-1 đầu tiên để chọn phần cần ôn trước.
+- **Đang chọn App kèm Mentor dài hơn mức cần:** nếu gói app đủ dùng cộng vài buổi Mentor rẻ hơn thì nói ra.
+- Chữ sửa ở admin › Trang chọn lộ trình (`GOAL.text.kn...`), ngưỡng: `advLongWeeks` (26 tuần là khá dài), `advMaxH`, `advReview`.
+- Kiểm: `node scripts/goi-y-goi-test.js` quét hơn 15.000 tổ hợp, có so app với web.
+
 ## Cách bán 23/12/2026 (anh chốt)
+
+> Giá trong mục này đã thay ngày 28/12/2026, xem mục "Bảng giá 28/12/2026 và lời khuyên chọn gói" ở trên. Phần phạm vi mua, chiến dịch vẫn đúng.
 
 - **Khóa app theo tháng:** tháng đầu 199.000đ (VSTEP, APTIS), 229.000đ (TOEIC). Mỗi tháng mua thêm giảm thêm 4% trên cả tổng, nhiều nhất 45%. 1 đến 12 tháng: 199, 382, 549, 700, 836, 955, 1.059, 1.146, 1.218, 1.274, 1.313, 1.337 nghìn. Làm tròn tới nghìn đồng; mua nhiều tháng không bao giờ thấp tiền hơn mua ít.
 - **Một học phí, hai kỳ thi:** mua gói tháng là học được mọi đầu ra của cả VSTEP và APTIS, đổi mục tiêu lúc nào cũng được trong thời hạn. TOEIC tạm thời mua riêng, hạn riêng. Khai ở `GOAL.mPacks`; giá theo kỳ thi đứng đầu nhóm. Muốn gộp TOEIC thì thêm vào ô này, không sửa code.
