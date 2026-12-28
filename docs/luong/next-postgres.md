@@ -224,7 +224,8 @@ Anh chọn phương án 2: tách bảng `tests` theo kỳ thi, vì nhìn cột `
 - Cần biết trước sau thì dùng cột số tự tăng (`content_versions.version_number`, `content_changes.change_number`), không xếp theo `id`. Cột `last_changed_version` là số bản xuất bản, không phải khóa ngoại.
 - Xuất bản lại một bài, một đề thì `id` của bài, đề giữ nguyên; `id` của câu thì đổi.
 - Chưa có cột `id`: `lesson_parts`, `content_packs` (khóa ghép), `content_drafts` (tên là khóa), `orphan_lessons` (không khóa). Chờ anh quyết.
-- **Lần triển khai đầu tiên lên phiên bản 8 tới 17:** bản app cũ không đọc được bảng mới, nên máy chủ báo lỗi từ lúc nâng cấp tới lúc bản mới lên (không ghi sai dữ liệu). `vercel-build` dựng app xong mới nâng cấp để khoảng này ngắn. Trước đó tạo một nhánh Neon làm bản lưu, chọn lúc không ai xuất bản nội dung. Lệnh sau bước nâng cấp mà hỏng thì sửa rồi triển khai lại ngay, không lùi được.
+- **Phiên bản 8 tới 17 đã chạy trên Vercel tối 28/12/2026** (anh chọn không tạo bản lưu Neon). File 001 tới 017 không sửa nữa, dấu nằm ở `DAU` trong `next/scripts/kiem-bang.mjs`. Không Rollback Vercel về bản trước lần này: mã cũ không đọc được bảng mới. Lần sau đổi tên, bỏ cột cũng vậy: máy chủ báo lỗi từ lúc nâng cấp tới lúc bản mới lên; lệnh sau bước nâng cấp hỏng thì sửa rồi triển khai lại ngay.
+- **Phiên bản 18** (`018_dong_y_dieu_khoan.sql`, giờ học viên đồng ý điều khoản) có ở `main`, chưa chạy trên Vercel: tự chạy ở lần đồng bộ tới, xong thì thêm dấu vào `DAU`.
 
 ## Tên bảng, tên cột (phiên bản 9, 28/12/2026)
 

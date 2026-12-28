@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu fad7529b6532bf7a */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu c613fa4565ec1640 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -4566,6 +4566,8 @@
   }
   function admLogin() {
     const T = A.UI_TEXT || {};
+    const mau = A.demoHint(T.admLoginHint, ["#adm-u", "#adm-p"]);
+    const nutMau = mau ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_html9.Html, { h: mau }) : null;
     return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "mp-login", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("form", { className: "mp-login-card", "data-admform": "", noValidate: true, children: [
       /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("img", { src: "assets/logo.png", alt: "The Tutors", className: "mp-logo", width: 320, height: 164 }),
       /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "eyebrow", children: "Dành cho nhân sự trung tâm" }),
@@ -4581,7 +4583,7 @@
       ] }),
       Qt.ADMERR ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "mq-err", role: "alert", children: Qt.ADMERR }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { className: "qtr-btn pri mp-go", type: "submit", children: "Đăng nhập" }),
-      T.admLoginHint && !A.auth.adminSafe() ? A.demoHint(T.admLoginHint, ["#adm-u", "#adm-p"]) || /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "qtr-mute mp-small", children: T.admLoginHint }) : null
+      T.admLoginHint && !A.auth.adminSafe() ? nutMau || /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "qtr-mute mp-small", children: T.admLoginHint }) : null
     ] }) });
   }
 
