@@ -5,6 +5,7 @@ Cột "Chỗ gắn" chỉ file trong bản demo đang giữ phần việc tươn
 
 ## Mục lục
 - [Việc phải làm trước khi mở bán](#việc-phải-làm-trước-khi-mở-bán)
+- [Khung chương trình còn thiếu, phải đắp vào](#khung-chương-trình-còn-thiếu-phải-đắp-vào)
 - [P0: Nền tảng bắt buộc](#p0-nền-tảng-bắt-buộc)
 - [P1: Vận hành thương mại](#p1-vận-hành-thương-mại)
 - [P2: Chất lượng học và thi](#p2-chất-lượng-học-và-thi)
@@ -26,6 +27,7 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 6b | Chặn dò mật khẩu, hạn của mật khẩu tạm trên bản Next.js | Chờ phương án của anh (28/12/2026). |
 | 7 | Phân người: ai xem đơn chuyển khoản, ai giữ Zalo, khung giờ nào | App chưa nhắn tin khi có đơn mới (docs/14 mục 5). Có giờ rồi thì ghi vào chữ "trong giờ làm việc" ở trang chuyển khoản (`coWait`). |
 | 8 | Quyết cách báo đơn mới tới điện thoại nhân viên | Đề xuất: bot Telegram gọi từ `order.gs`, không tốn tiền. Cần anh tạo bot và đồng ý. |
+| 2b | Đủ bài cho cả ba tốc độ ở mọi chặng | Anh chốt 28/12/2026: lúc code coi như chặng nào cũng đủ Bình thường, Nhanh, Cấp tốc, đủ hết mới bán. Tư vấn vì vậy khuyên cả tốc độ chưa có bài. Trước khi bật Đang bán thật: mọi dòng ở mục [Khung chương trình còn thiếu](#khung-chương-trình-còn-thiếu-phải-đắp-vào) phải đủ; chưa đủ thì không bán. admin › Sẵn sàng mở bán có dòng đỏ tự kiểm. |
 | 8b | Gói Chấm, chữa đề thi thử 1-1 (10 bài) chưa có chỗ dùng trong app | Mua xong app chỉ cộng `gradePacks` + 10, chưa màn nào hiện số bài còn lại, chỗ nộp hay lịch chữa (thấy 23/12/2026 khi viết popup nút chữ i). Trước khi bán: thêm chỗ nộp bài và trừ số bài, hoặc phân người nhắn Zalo hẹn lịch và ghi rõ ở biên nhận. |
 | 8c | ĐÃ LÀM 28/12/2026: thay giá tạm | Bảng giá anh tạm duyệt 28/12/2026 đã lên app, admin và web (docs/02 mục "Bảng giá 28/12/2026"), nhãn Giá tạm đã tắt. Còn chờ chốt: giá gói Chấm, chữa đề thi thử 1-1 (10 bài) đang giữ 2.000.000đ vì bảng giá mới không có gói này. |
 | 8c2 | **Số thật cho tỷ lệ đạt** ở khối Khả năng đạt (form tư vấn) | Số 75% và phần cộng thêm của gói Mentor là số tạm (anh 23/12/2026, chưa có số). Lấy từ kết quả thi của học viên cũ, nhập ở admin › Trang chọn lộ trình › Khả năng đạt rồi tắt Số tạm. Chưa có thì khi bán thật khối tự ẩn %. |
@@ -49,6 +51,48 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 14e | Gói đề (`dist/de-*.js`) nay chở 100 đề thi thử, nén còn khoảng 1,5 MB (trước 0,3 MB), tải ngầm sau khi app hiện. Mạng 3G mở thẳng Luyện tập, Thi thử phải chờ khoảng 7 giây | Khi chuyển đề sang database: tải theo kỳ thi, theo từng đề |
 | 15 | Quy định trả góp, bảo lưu, dùng chung tài khoản | Có rồi thì nhập vào admin › Thư viện kiến thức trợ lý để bé trả lời học viên. |
 | 16 | Thử ghi âm trên iPhone thật | Máy kiểm tự động chỉ giả lập được. |
+
+## Khung chương trình còn thiếu, phải đắp vào
+Anh dặn 28/12/2026: "nhớ lưu lại chỗ này để khi có đủ khung chương trình thì đắp thông tin vào cho đủ".
+
+- Có khung thật của tốc độ nào thì điền ở admin › Soạn bài học (`#/soan/khoa-hoc`), bảng **Chương trình theo tốc độ**: bấm ô, nhập danh sách bài, tổng số giờ, bật Cho học viên chọn, xuất bản. Tư vấn, giá gợi ý, web tự tính lại, không sửa code.
+- Ô còn tạm có nhãn "Số tạm" ngay trên bảng đó. Hàm liệt kê: `A.paceTable` (`goal-calc.js`).
+- Cách ra số tạm: số bài bằng 67% (Nhanh), 44% (Cấp tốc) số bài bản Bình thường (`GOAL.paceTam`, sửa ở admin › Trang chọn lộ trình); giờ mỗi bài lấy theo tốc độ gần nhất đã có. Tỷ lệ suy từ APTIS đang có (Nhanh 24 bài, Bình thường 36 bài).
+- "Số bài nhân giờ chung": chưa có tổng giờ riêng nên lấy số bài nhân `GOAL.hoursPerSession`. Cũng cần số thật.
+- Giờ ở bảng chưa gồm đề thi thử.
+
+| Kỳ thi | Chặng | Tốc độ | Bài trên app | Số bài | Số giờ |
+|---|---|---|---|---|---|
+| VSTEP | A1 lên A2 | Bình thường | Đủ 24 bài | 24 | 48 (số bài nhân giờ chung) |
+| VSTEP | A1 lên A2 | Nhanh | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
+| VSTEP | A1 lên A2 | Cấp tốc | Chưa có chương trình | 11 (tạm) | 22 (tạm) |
+| VSTEP | A2 lên B1 | Bình thường | Đủ 27 bài | 27 | 54 (số bài nhân giờ chung) |
+| VSTEP | A2 lên B1 | Nhanh | Chưa có chương trình | 18 (tạm) | 36 (tạm) |
+| VSTEP | A2 lên B1 | Cấp tốc | Chưa có chương trình | 12 (tạm) | 24 (tạm) |
+| VSTEP | B1 lên B2 | Bình thường | Đủ 36 bài | 36 | 72 (số bài nhân giờ chung) |
+| VSTEP | B1 lên B2 | Nhanh | Chưa có chương trình | 24 (tạm) | 48 (tạm) |
+| VSTEP | B1 lên B2 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
+| APTIS | A1 lên A2 | Bình thường | Có 4/36 bài | 36 | 108 |
+| APTIS | A1 lên A2 | Nhanh | Đủ 24 bài | 24 | 48 (số bài nhân giờ chung) |
+| APTIS | A1 lên A2 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
+| APTIS | A2 lên B1 | Bình thường | Có 0/36 bài | 36 | 108 |
+| APTIS | A2 lên B1 | Nhanh | Đủ 24 bài | 24 | 48 (số bài nhân giờ chung) |
+| APTIS | A2 lên B1 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
+| APTIS | B1 lên B2 | Bình thường | Có 0/36 bài | 36 | 108 |
+| APTIS | B1 lên B2 | Nhanh | Đủ 24 bài | 24 | 48 (số bài nhân giờ chung) |
+| APTIS | B1 lên B2 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
+| TOEIC | 250 lên 450 | Bình thường | Có 6/20 bài | 20 | 40 (số bài nhân giờ chung) |
+| TOEIC | 250 lên 450 | Nhanh | Chưa có chương trình | 13 (tạm) | 26 (tạm) |
+| TOEIC | 250 lên 450 | Cấp tốc | Chưa có chương trình | 9 (tạm) | 18 (tạm) |
+| TOEIC | 450 lên 550 | Bình thường | Có 1/20 bài | 20 | 40 (số bài nhân giờ chung) |
+| TOEIC | 450 lên 550 | Nhanh | Chưa có chương trình | 13 (tạm) | 26 (tạm) |
+| TOEIC | 450 lên 550 | Cấp tốc | Chưa có chương trình | 9 (tạm) | 18 (tạm) |
+| TOEIC | 550 lên 650 | Bình thường | Có 1/24 bài | 24 | 48 (số bài nhân giờ chung) |
+| TOEIC | 550 lên 650 | Nhanh | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
+| TOEIC | 550 lên 650 | Cấp tốc | Chưa có chương trình | 11 (tạm) | 22 (tạm) |
+| TOEIC | 650 lên 750 | Bình thường | Có 1/24 bài | 24 | 48 (số bài nhân giờ chung) |
+| TOEIC | 650 lên 750 | Nhanh | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
+| TOEIC | 650 lên 750 | Cấp tốc | Chưa có chương trình | 11 (tạm) | 22 (tạm) |
 
 ## P0: Nền tảng bắt buộc
 

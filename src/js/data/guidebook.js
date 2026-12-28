@@ -25,7 +25,7 @@
           I('Lộ trình ngay ở màn đầu', 'Màn đầu có thẻ Lộ trình của bạn. Bạn chọn kỳ thi, mức cần đạt và mức đang có, bên dưới hiện các chặng, thời gian học và học phí. Giờ học mỗi ngày bạn đổi được ngay tại đó. Bé đồng hành đọc lộ trình cho bạn và mời học thử Bài 1. Muốn tính theo ngày thi, bạn bấm Tính theo ngày thi của bạn.', 'css:.gx-oroute'),
           I('Mỗi màn một câu', 'Bạn trả lời vài câu về kỳ thi, mức cần đạt, thời gian cần có chứng chỉ, trình độ hiện tại và giờ học mỗi ngày. Chưa chắc trình độ thì bạn làm bài kiểm tra ngắn ngay tại đó. Câu đã trả lời hiện thành nút nhỏ phía trên, bạn bấm vào để sửa. Trên máy tính, lộ trình hiện dần ở cột bên phải.', 'css:.gx-qcol'),
           I('Chưa chắc trình độ? Làm bài 10 câu', 'Ở câu hỏi về trình độ, bạn bấm Làm bài 10 câu và làm ngay tại đó. Đề được lấy ngẫu nhiên, không trùng đề bạn đã làm. Khi bạn làm xong, app tự điền trình độ ước lượng.', '2|css:.gx-test'),
-          I('Lộ trình của bạn', 'Màn kết quả cho biết chương trình có bao nhiêu bài, khoảng bao nhiêu giờ và bạn học xong lúc nào. Chặng nào có từ 2 tốc độ thì bạn chọn ngay tại đây, thẻ có ghi tốc độ đó kịp ngày thi không. Bạn học thử được ngay Bài 1 của chặng đầu, hoặc kéo thanh trượt chọn số tháng để xem giá.', '3|css:.gx-res'),
+          I('Lộ trình của bạn', 'Màn kết quả cho biết chương trình có bao nhiêu bài, khoảng bao nhiêu giờ và bạn học xong lúc nào. App chọn sẵn tốc độ và số tháng hợp với bạn. Bạn đổi tốc độ, kéo thanh trượt để đổi số tháng, chọn thêm Mentor hoặc học 1-1 rồi bấm Mua.', '3|css:.gx-res'),
           I('Học thử', 'Mục Học thử bắt đầu bằng một câu hỏi thật trong bài học. Phía dưới có Bài 1 của từng chặng, đề luyện, đề thi thử và các module để bạn làm thử.', '4|css:.gx-thero'),
           I('Xem app của một bạn đang học', 'Ở Học thử, bạn bấm Xem thử để dùng app như một học viên mẫu đang học: Trang chủ, sổ câu sai, kết quả thi thử, Hỏi Mentor. Thanh trên cùng ghi Bạn đang dùng thử. Bấm Thoát là về lại, phần bạn làm lúc dùng thử không được giữ.', '4|css:.gx-thu'),
           I('Đăng nhập', 'Nút này ở trên cùng bên phải. Nếu đã có tài khoản, bạn đăng nhập bằng số điện thoại và mật khẩu. Sau khi đăng nhập, lộ trình bạn đã tìm hiện ở đầu Trang chủ.', 'css:.chip-login'),
@@ -285,7 +285,7 @@
           I('Cài đặt và hỗ trợ', 'Gồm danh hiệu, bé đồng hành, giao diện, bật tắt tiếng báo đúng sai và liên hệ trung tâm. Bạn bấm từng dòng để mở.', 'text:Cài đặt và hỗ trợ'),
           I('Thời hạn', 'Mỗi khóa, gói Mentor còn bao nhiêu ngày.', 'text:Tài khoản của bạn'),
           I('Gia hạn', 'Thời hạn mới được cộng tiếp vào thời hạn cũ, gia hạn sớm không mất ngày nào.', 'text:Gia hạn')
-        ], 'Thời hạn được tính từ ngày mua. Riêng khóa đang mở dần (TOEIC) thì tính từ ngày mở đủ bài. Module mua một lần, không phải mua lại, và mở được khi bạn còn ít nhất một khóa còn hạn.', '#/ho-so'),
+        ], 'Thời hạn được tính từ ngày mua. Module mua một lần, không phải mua lại, và mở được khi bạn còn ít nhất một khóa còn hạn.', '#/ho-so'),
       P(H, 'Hồ sơ và mua khóa', 'danh-hieu', 'Danh hiệu',
         'Khi học xong một bài, xong khóa hay đạt điểm thi thử, bạn nhận được danh hiệu. Bạn chọn một danh hiệu để đeo cạnh tên.', [
           I('Danh hiệu đang đeo', 'Hiện cạnh tên bạn ở Hồ sơ và Trang chủ.', 'titles-wear'),

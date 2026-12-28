@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 83762a4f8f00d8f6 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 2ff26aedbe3ae003 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -6619,10 +6619,12 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
     const bases = Object.keys(W.PATHS || {}).flatMap(
       (ex) => (W.PATHS[ex] || []).map((id) => W.COURSES.find((c) => c && c.id === id)).filter((c) => c && !c.altOf)
     );
+    const bang = A.paceTable(W.GOAL, A.goalData()), tamO = (id, s) => bang.find((x) => x.goc === id && x.sp === s && x.tam), soTam = bang.filter((x) => x.tam).length;
     return card(
       "Chương trình theo tốc độ",
       /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(import_jsx_runtime20.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { className: "st-hint wide", children: "Mỗi tốc độ có số bài và nội dung từng bài học riêng. Học viên chọn được một tốc độ khi đã nhập đủ bài học, đã có bài học trong app (lớp có giáo viên thì không cần) và đã bấm Cho học viên chọn." }),
+        soTam ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { className: "st-hint wide", children: `Còn ${soTam} ô đang dùng số tạm để tư vấn (nhãn Số tạm). Bạn tạo chương trình, nhập đủ bài và tổng số giờ thì app, web tự tính lại.` }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "st-cur wide", children: [
           /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "st-curh", children: [
             /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { children: "Chặng" }),
@@ -6631,15 +6633,21 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
           bases.map((b, iK) => /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "st-curr", children: [
             /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("b", { children: St.courseName(b) }),
             St.SPS.map((s, iK2) => {
-              const c = s === "mid" ? b : W.COURSES.find((x) => x && x.altOf === b.id && St.spOf(x) === s), st = c && St.curState(c);
+              const c = s === "mid" ? b : W.COURSES.find((x) => x && x.altOf === b.id && St.spOf(x) === s), st = c && St.curState(c), tam = tamO(b.id, s), nhan = tam ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("em", { className: "st-curt", children: `Số tạm: ${tam.bai} bài, ${tam.gio} giờ` }) : null;
               return c ? /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("a", { className: chuoi`st-curc ${st[0]}`, href: St.H.k(c.id), children: [
                 /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("small", { className: "st-curs", children: St.spName(s) }),
                 /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("i", { className: "st-curd" }),
-                /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { children: st[1] })
+                /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("span", { children: [
+                  st[1],
+                  nhan
+                ] })
               ] }, iK2) : /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("button", { type: "button", className: "st-curc new", "data-sa": "curnew", "data-cid": b.id, "data-sp1": s, children: [
                 /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("small", { className: "st-curs", children: St.spName(s) }),
                 /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Ic, { k: "plus" }),
-                /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { children: "Tạo chương trình" })
+                /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("span", { children: [
+                  "Tạo chương trình",
+                  nhan
+                ] })
               ] }, iK2);
             })
           ] }, iK))

@@ -22,6 +22,10 @@ export function curTable() {
   const bases = Object.keys(W.PATHS || {}).flatMap((ex?: any) =>
     (W.PATHS[ex] || []).map((id?: any) => W.COURSES.find((c?: any) => c && c.id === id)).filter((c?: any) => c && !c.altOf),
   );
+  /* Ô chưa có chương trình riêng thì Tư vấn đang tính bằng số tạm (GOAL.paceTam): ghi rõ số đó, để biết còn chỗ nào phải điền */
+  const bang = A.paceTable(W.GOAL, A.goalData()) as any[],
+    tamO = (id: string, s: string) => bang.find((x) => x.goc === id && x.sp === s && x.tam),
+    soTam = bang.filter((x) => x.tam).length;
   return card(
     'Chương trình theo tốc độ',
     <>
@@ -29,6 +33,11 @@ export function curTable() {
         Mỗi tốc độ có số bài và nội dung từng bài học riêng. Học viên chọn được một tốc độ khi đã nhập đủ bài học, đã có bài học trong app (lớp có giáo viên thì
         không cần) và đã bấm Cho học viên chọn.
       </p>
+      {soTam ? (
+        <p className="st-hint wide">
+          {`Còn ${soTam} ô đang dùng số tạm để tư vấn (nhãn Số tạm). Bạn tạo chương trình, nhập đủ bài và tổng số giờ thì app, web tự tính lại.`}
+        </p>
+      ) : null}
       <div className="st-cur wide">
         <div className="st-curh">
           <span>Chặng</span>
@@ -41,18 +50,26 @@ export function curTable() {
             <b>{St.courseName(b)}</b>
             {St.SPS.map((s: any, iK: number) => {
               const c = s === 'mid' ? b : W.COURSES.find((x?: any) => x && x.altOf === b.id && St.spOf(x) === s),
-                st = c && St.curState(c);
+                st = c && St.curState(c),
+                tam = tamO(b.id, s),
+                nhan = tam ? <em className="st-curt">{`Số tạm: ${tam.bai} bài, ${tam.gio} giờ`}</em> : null;
               return c ? (
                 <a key={iK} className={chuoi`st-curc ${st[0]}`} href={St.H.k(c.id)}>
                   <small className="st-curs">{St.spName(s)}</small>
                   <i className="st-curd" />
-                  <span>{st[1]}</span>
+                  <span>
+                    {st[1]}
+                    {nhan}
+                  </span>
                 </a>
               ) : (
                 <button key={iK} type="button" className="st-curc new" data-sa="curnew" data-cid={b.id} data-sp1={s}>
                   <small className="st-curs">{St.spName(s)}</small>
                   <Ic k="plus" />
-                  <span>Tạo chương trình</span>
+                  <span>
+                    Tạo chương trình
+                    {nhan}
+                  </span>
                 </button>
               );
             })}
