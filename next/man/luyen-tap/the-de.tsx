@@ -114,7 +114,7 @@ export function TabKho({ loai, ky, thieu }: { loai: 'p' | 'm'; ky: string; thieu
     ds = A.testExams(L.de()),
     ten = A.uiTx(L.ten, { kythi: ky });
   useEffect(() => {
-    if (ds.length > 1) document.title = ten + ' · The Tutors'; /* lịch sử trình duyệt phân biệt được từng tab */
+    if (ds.length > 1) A.datTieuDe(ten); /* lịch sử trình duyệt phân biệt được từng tab */
   }, [ten]);
   const hang = useRef<HTMLElement>(null);
   useEffect(() => {

@@ -3,6 +3,7 @@ import path from 'node:path';
 import type { NextConfig } from 'next';
 
 const giu = 'public, max-age=31536000, immutable';
+const camGoogle = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }];
 const config: NextConfig = {
   trailingSlash: true, skipTrailingSlashRedirect: true, /* địa chỉ chuẩn có dấu / cuối; thiếu thì app tự thêm, không tốn một lượt chuyển hướng */
   poweredByHeader: false,
@@ -23,6 +24,9 @@ const config: NextConfig = {
   async headers() {
     return [
       { source: '/:x*', headers: [{ key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }] },
+      /* Không bao giờ lên Google: trang quản trị, Cổng Mentor, máy chủ, Sổ tay bản in (trùng /so-tay/), và mọi trang mở bằng địa chỉ Vercel thay vì tên miền chính */
+      ...['/admin/:x*', '/admin.html', '/mentor/:x*', '/mentor.html', '/api/:x*', '/huong-dan/:x*'].map((source) => ({ source, headers: camGoogle })),
+      { source: '/:x*', has: [{ type: 'host' as const, value: '.*\\.vercel\\.app' }], headers: camGoogle },
       { source: '/goi/:x*', headers: [{ key: 'Cache-Control', value: giu }] },
       { source: '/:f(version.json|sw.js)', headers: [{ key: 'Cache-Control', value: 'no-cache' }] }
     ];

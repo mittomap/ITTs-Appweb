@@ -15,7 +15,25 @@
     demoNames: 'Nguyễn Minh Anh, Trần Gia Huy, Lê Thảo Vy, Phạm Quốc Bảo, Võ Ngọc Hân, Đặng Khánh Linh, Hoàng Đức Minh, Bùi Thu Trang, Ngô Tuấn Kiệt, Đỗ Bảo Ngọc, Huỳnh Anh Thư, Phan Nhật Nam',
     selling: false, /* Đang bán thật (admin › Tổng quan › Sẵn sàng mở bán, đọc bằng A.selling()): bỏ thanh toán mô phỏng, nút điền mẫu, tài khoản mẫu, mã giảm 100% */
     nguonOn: true, /* Nhãn OLMS / Demo cạnh chặng, bài, đề (src/js/nguon.js) để đội mình kiểm nội dung; admin › Sẵn sàng mở bán. Bật Đang bán thật thì nhãn tự ẩn */
-    googleOn: false, /* Cho Google hiện app (admin › Tổng quan › Sẵn sàng mở bán). Khác true thì mọi trang có noindex: chặn tới lúc mở bán vì đang giá tạm (23/12/2026). build đọc qua scripts/trang-tinh.js */
+    googleOn: false, /* Cho Google hiện app (admin › Tổng quan › Sẵn sàng mở bán). Khác true thì mọi trang có noindex: chặn tới lúc mở bán vì đang giá tạm (23/12/2026). Bản Next đọc bản vừa xuất bản (next/lib/may-chu/google.ts), không cần build lại; bản GitHub Pages luôn chặn */
+    /* Trang app được lên Google khi googleOn bật: [tiêu đề, mô tả], sửa ở admin › Sẵn sàng mở bán. CHỈ trang khách mở được, không cần đăng nhập, và KHÔNG trùng ý với web giới thiệu (anh 28/12/2026):
+       web giữ từ khóa mua khóa (luyện thi, khóa học, học phí, lộ trình, kiểm tra trình độ), nên Trang chủ khách của app (cũng mời Luyện thi, Tư vấn lộ trình) không lên Google; app giữ từ khóa làm ngay (đề luyện, thi thử, học thử, công cụ luyện). Trang không có ở đây, hoặc để trống tiêu đề, luôn noindex. docs/luong/lien-ket-web.md */
+    seo: {
+      'hoc-thu': ['Học thử miễn phí, chưa cần tài khoản | App The Tutors', 'Học thử Bài 1 của từng chặng VSTEP, APTIS, TOEIC, làm đề luyện và đề thi thử mẫu ngay trên trình duyệt. Chưa cần tài khoản.'],
+      'luyen-tap/kho-de-vstep': ['Đề luyện VSTEP 4 kỹ năng, có giải thích | App The Tutors', 'Kho đề VSTEP mức A2, B1, B2 chia theo kỹ năng. Làm xong từng câu là xem được lời giải. Có đề mẫu làm được ngay, chưa cần tài khoản.'],
+      'luyen-tap/kho-de-aptis': ['Đề luyện APTIS Core và 4 kỹ năng | App The Tutors', 'Kho đề APTIS mức A2, B1, B2: Core, Nghe, Đọc, Viết, Nói. Làm xong từng câu là xem được lời giải. Có đề mẫu làm được ngay, chưa cần tài khoản.'],
+      'luyen-tap/kho-de-toeic': ['Đề TOEIC theo dạng câu, xem đáp án ngay | App The Tutors', 'Đề TOEIC tổng hợp phần Nghe và Đọc: tả tranh, hỏi đáp, hội thoại, điền câu, đọc thông báo. Làm từng phần, xem đáp án ngay. Có đề mẫu cho khách.'],
+      'thi-thu/kho-de-vstep': ['Thi thử VSTEP online 4 kỹ năng, bấm giờ | App The Tutors', 'Đề thi thử VSTEP mức A2, B1, B2. Vào thi là đồng hồ chạy. Nộp bài là có điểm Nghe, Đọc; phần Viết, Nói có bài mẫu để tự chấm. Có một đề cho khách.'],
+      'thi-thu/kho-de-aptis': ['Thi thử APTIS online đủ 5 phần, bấm giờ | App The Tutors', 'Đề thi thử APTIS mức A2, B1, B2 đủ Core, Nghe, Đọc, Viết, Nói. Vào thi là đồng hồ chạy, nộp bài là xem được đáp án. Có một đề cho khách.'],
+      'thi-thu/kho-de-toeic': ['Thi thử TOEIC Nghe, Đọc online, bấm giờ | App The Tutors', 'Đề thi thử TOEIC đủ 200 câu Nghe và Đọc. Vào thi là đồng hồ chạy, nộp bài là xem được đáp án. Khách làm được ngay, chưa cần tài khoản.'],
+      'module/tu-vung': ['Từ vựng tiếng Anh có hình và phiên âm | App The Tutors', 'Từ vựng theo chủ đề như xin việc, trường học, tiền bạc, du lịch. Mỗi từ có hình, phiên âm và câu ví dụ.'],
+      'module/luyen-go': ['Luyện gõ câu tiếng Anh nhanh và đúng | App The Tutors', 'Nhìn câu mẫu và gõ lại. Chữ đúng màu xanh, chữ sai màu vàng, có đồng hồ tính giờ.'],
+      'module/nghe-chep': ['Nghe chép chính tả tiếng Anh online | App The Tutors', 'Bấm loa, nghe rồi gõ lại câu tiếng Anh, từ câu ngắn tới đoạn văn. App tô màu chữ đúng, chữ sai ngay khi bạn gõ.'],
+      'module/nhin-tranh': ['Nhìn tranh gõ từ vựng tiếng Anh | App The Tutors', 'Nhìn hình rồi gõ từ tiếng Anh. Quên thì bấm Gợi ý để mở từng chữ cái.'],
+      'module/shadowing': ['Shadowing tiếng Anh: nghe và nói theo | App The Tutors', 'Nghe câu mẫu, ghi âm nói theo rồi nghe lại để so sánh. Bản ghi âm chỉ nằm trên máy của bạn.'],
+      'module/cau-mau': ['Câu mẫu viết thư, viết luận tiếng Anh | App The Tutors', 'Câu mẫu mở thư, nêu yêu cầu, kết thư, mở bài luận, kèm nghĩa và cách dùng. Học xong có bài ghép câu để nhớ lâu.'],
+      'so-tay': ['Hướng dẫn dùng app The Tutors bằng ảnh', 'Cách học thử, tạo tài khoản, học bài, làm đề và gặp Mentor trên app The Tutors. Mỗi bước có ảnh chụp màn hình thật.']
+    },
     demoAll: true, /* tài khoản mẫu (demo, admin, xem thử) sở hữu đủ mọi chặng của mọi kỳ thi, còn hạn (anh 22/12/2026: "cho tài khoản demo sở hữu đủ khoá học để có thể xem demo"); tắt để xem như học viên chỉ có VSTEP B1, B2. Từ 23/12/2026 tài khoản demo tự chọn kỳ thi đang sở hữu (A.demoOwn, popup sau đăng nhập, Hồ sơ), công tắc này chỉ còn cho admin, dùng thử */
     demoAccount: true, /* dữ liệu mẫu đầy đủ, tự làm mới mỗi ngày (src/js/demo.js), CHỈ cho tài khoản demo / admin (từ 18/12/2026, auth.js); khách và tài khoản mới không bao giờ thấy. Tắt khi chạy thật */
     /* Nhà tiên tri (thẻ Việc hôm nay ở Trang chủ): trọng số từng yếu tố khi tính tỷ lệ đậu, số bài có chấm điểm tối thiểu, các mốc đổi câu thoại */

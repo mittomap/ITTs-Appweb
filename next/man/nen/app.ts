@@ -611,6 +611,7 @@ export type MucMenu = { href: string; ten: string; ngan: string; icon: string; o
 export interface AppCu {
   /* Khung app (src/js/app.js) */
   LOGO: string;
+  datTieuDe(t: string): void; /* tiêu đề thẻ trình duyệt; khách vào từ Google thì giữ tiêu đề RULES.seo */
   khung: (o: HTMLElement, v: Man, hash: string, moi: boolean) => void;
   menuCua(hash: string): { trai: MucMenu[]; duoi: MucMenu[]; them: boolean };
   tryStops(): { href: string; ten: string; loi: string; re: RegExp }[];

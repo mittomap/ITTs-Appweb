@@ -1694,3 +1694,9 @@ Anh: "học APTIS, thì a vào 1 chỗ là xong, chặng chưa tới thì nó th
 - Hai người cùng xuất bản: người sau được báo đã có bản mới hơn, không đè mất.
 - Số giấy tờ ở Đăng ký thi mã hóa trong database. Mật khẩu học viên băm bằng scrypt có muối; tài khoản nhập từ Sheet đăng nhập như cũ.
 - Chi tiết: docs/luong/next-postgres.md.
+
+## Chặn Google, SEO cho trang khách (28/12/2026)
+
+- Anh: app đã lên `app.thetutors.edu.vn` nhưng chưa chạy chính thức, chặn bot lập chỉ mục, nhắc mở lại khi chính thức; SEO chỉ cho trang không cần đăng nhập và không xung đột với web giới thiệu.
+- Đang chặn mọi trang, cấm thêm bot AI và bot dò SEO. Mở lại: một công tắc ở admin › Sẵn sàng mở bán, xuất bản là xong. Bật Đang bán thật thì admin hỏi mở luôn; chưa mở thì Tổng quan có thẻ nhắc.
+- 14 trang khách có tiêu đề, mô tả riêng, sửa ở cùng chỗ. Trang nào lên, từ khóa chia thế nào: docs/luong/lien-ket-web.md. Vận hành: docs/03.

@@ -46,15 +46,15 @@ for (const [n, f] of [['app', 'src/css/app.css'], ['admin', 'src/admin/admin.css
 for (const f of ['assets', 'huong-dan', 'sw.js']) if (existsSync(path.join(R, f))) cpSync(path.join(R, f), path.join(P, f), { recursive: true });
 writeFileSync(path.join(P, 'version.json'), JSON.stringify({ v: V }) + '\n'); writeFileSync(path.join(G, 'content-data.js'), doc('content-data.js'));
 
-/* Trang: tiêu đề, mô tả, ảnh chia sẻ */
+/* Trang: tiêu đề, mô tả, ảnh chia sẻ. Trang nào cho Google: lib/may-chu/google.ts */
 const bo = (s) => (s || '').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&amp;/g, '&'), lay = (h, re) => bo((h.match(re) || [])[1]);
-const goc = JSON.parse(doc('src/dia-chi.json')).goc.replace(/\/*$/, '/');
-const the = (h) => ({ t: lay(h, /<title>([^<]*)/), d: lay(h, /<meta name="description" content="([^"]*)/), a: lay(h, /<meta property="og:image" content="([^"]*)/), r: lay(h, /<meta name="robots" content="([^"]*)/), c: lay(h, /<link rel="canonical" href="([^"]*)/).replace(goc, '') });
+const DC = JSON.parse(doc('src/dia-chi.json')), goc = DC.goc.replace(/\/*$/, '/');
+const the = (h) => ({ t: lay(h, /<title>([^<]*)/), d: lay(h, /<meta name="description" content="([^"]*)/), a: lay(h, /<meta property="og:image" content="([^"]*)/), c: lay(h, /<link rel="canonical" href="([^"]*)/).replace(goc, '') });
 const ix = doc('index.html'), trang = { '': the(ix) };
 for (const f of JSON.parse(doc('dist/trang-tinh.json'))) { const p = f.replace(/\/?index\.html$/, ''); if (!/^(404\.html|admin|mentor)$/.test(p)) { trang[p] = the(doc(f)); if (!trang[p].t || !trang[p].a) dung('trang ' + f + ' thiếu tiêu đề hoặc ảnh chia sẻ'); } }
 /* Màn mở đầu có sẵn cho khách và đoạn chạy sớm: lấy nguyên từ index.html, đổi đường dẫn gói */
 const dau = (ix.match(/<template id="man-dau">([\s\S]*?)<\/template>/) || [])[1], som = (ix.match(/<script>(\(function\(\)\{try\{var L=location[\s\S]*?)<\/script>/) || [])[1];
 if (!dau || !som || !/,G=\{[^}]*\}/.test(som)) dung('index.html không có màn mở đầu hoặc đoạn chạy sớm: chạy ../scripts/build.sh rồi thử lại');
 const cu = (ix.match(/name="app-version" content="\?v=(\d+)/) || [])[1], doiV = (s) => s.replaceAll('?v=' + cu, '?v=' + V);
-writeFileSync(path.join(G, 'trang.json'), JSON.stringify({ V, goc, trang, manDau: doiV(dau), som: som.replace(/,G=\{[^}]*\}/, () => ',G=' + JSON.stringify(GOI)) }));
+writeFileSync(path.join(G, 'trang.json'), JSON.stringify({ V, goc: DC.chinh, seo: JSON.parse(doc('dist/seo.json')), trang, manDau: doiV(dau), som: som.replace(/,G=\{[^}]*\}/, () => ',G=' + JSON.stringify(GOI)) }));
 console.log(`chuẩn bị xong bản ${V}: ${readdirSync(path.join(P, 'goi')).length} gói, ${Object.keys(trang).length} trang`);

@@ -35,7 +35,7 @@
   if (lg(LK) === 'demo') lr(LK);
   if (sg(SK) === 'demo') { const ra = +sg(DO) || 0, mo = Date.now() - performance.now(); if ((!sg(DT) && !navigator.webdriver) || (ra && mo - ra > 3000)) { sset(SK, ''); sset(DT, ''); } }
   sset(DO, '');
-  let who = sg(SK); if (who == null) who = lg(LK); if (who == null && navigator.webdriver) who = 'admin'; who = who || '';
+  let who = sg(SK); if (who == null) who = lg(LK); if (who == null && navigator.webdriver && !/\.edu\.vn$/.test(location.hostname)) who = 'admin'; /* chỉ cho máy kiểm; trên tên miền chính thì máy của Google và mọi máy quét đều là khách */ who = who || '';
   if (who && !find(who)) who = '';
   sset(SK, who);
   if (who === 'demo') { addEventListener('pagehide', () => sset(DO, String(Date.now()))); addEventListener('pageshow', () => sset(DO, '')); }

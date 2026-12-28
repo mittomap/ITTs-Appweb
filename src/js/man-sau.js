@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu d52b75c0018a4352 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 679c2aa01eb987f3 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3179,7 +3179,7 @@
   function TabKho({ loai, ky, thieu }) {
     const L = TAB[loai], ds = import_app17.A.testExams(L.de()), ten = import_app17.A.uiTx(L.ten, { kythi: ky });
     (0, import_react14.useEffect)(() => {
-      if (ds.length > 1) document.title = ten + " · The Tutors";
+      if (ds.length > 1) import_app17.A.datTieuDe(ten);
     }, [ten]);
     const hang = (0, import_react14.useRef)(null);
     (0, import_react14.useEffect)(() => {
