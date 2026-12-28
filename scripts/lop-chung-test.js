@@ -8,5 +8,15 @@ for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) for (const s of m[1].spli
   const k = (s.trim().match(/^\.([a-z][\w-]*)$/) || [])[1];
   if (TT.includes(k) && /(^|;)\s*(display|flex|flex-direction|position|gap|width|height|padding|margin|text-align)\s*:/.test(m[2])) sai.push(`.${k}{${m[2].trim().slice(0, 70)}}`);
 }
+/* Thanh cuộn: một quy tắc chung trong app.css, khung riêng không được đặt lại (anh 28/12/2026; docs/10 "Thanh cuộn") */
+let chung = 0;
+for (const f of ['src/css/app.css', 'src/admin/admin.css', 'src/admin/studio.css']) {
+  const t = fs.readFileSync(path.join(G, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const m of t.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const k = m[1].trim(); if (/^(\*|(html)?::-webkit-scrollbar(-\w+)?(:hover)?)$/.test(k)) { chung++; continue; }
+    if (/scrollbar-width:\s*(thin|auto)|scrollbar-color/.test(m[2]) || (/::-webkit-scrollbar(-thumb)?(:hover)?(,|$)/.test(k) && !/display:\s*none/.test(m[2]))) sai.push(`${f}: thanh cuộn đặt riêng ở ${k.slice(-70)}`);
+  }
+}
+if (chung < 5) sai.push('app.css mất quy tắc thanh cuộn chung');
 if (css.length < 1e5) sai.push('không đọc được app.css');
 sai.forEach((x) => console.log('FAIL', x)); if (sai.length) process.exit(1); console.log('ok tên lớp chung');
