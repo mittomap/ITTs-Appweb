@@ -21,13 +21,16 @@ Thư mục `next/` là app học viên, trang quản trị, Cổng Mentor và m�
 |---|---|
 | `next/man/` | Màn viết bằng React (TypeScript), dùng chung cho cả bản GitHub Pages |
 | `next/pages/` | Trang app, admin, Cổng Mentor. `[[...duong]].tsx` = mọi trang học viên; `khac.tsx` = địa chỉ sâu (bài học, đơn hàng, voucher) |
-| `next/app/` | API `/api/may-chu` (mọi action `mentor_...`), `/api/suc-khoe` (kiểm sống), `/content-data.js` (nội dung đã xuất bản), trang không tìm thấy |
+| `next/app/` | API `/api/may-chu` (`next/app/api/may-chu/`, mọi action `mentor_...`), `/api/suc-khoe` (`next/app/api/suc-khoe/`, kiểm sống), `/content-data.js` (nội dung đã xuất bản), trang không tìm thấy |
 | `next/lib/db.ts` | Kết nối, giao dịch có khóa theo tên |
-| `next/lib/may-chu/` | `tai-khoan` + `ho-so` (tách, ghép thông tin cá nhân) ← `tk.gs`, `don` ← `order.gs`, `thi` ← `thi.gs`, `bai` ← `bai.gs`, `hoi` ← `hoi.gs`, `mentor` ← `mentor.gs`, `noi-dung` (xuất bản, mới), `kho` + `don-vi` (kho bài, mới), `nhap` (nhập từ Sheet), `index` (cửa vào) |
+| `next/lib/may-chu/` | `chung` (mã hóa, chữ ký, hàm dùng chung), `tai-khoan` + `ho-so` (tách, ghép thông tin cá nhân) ← `tk.gs`, `don` ← `order.gs`, `thi` ← `thi.gs`, `bai` ← `bai.gs`, `hoi` ← `hoi.gs`, `mentor` ← `mentor.gs`, `noi-dung` (xuất bản, mới), `kho` + `don-vi` (kho bài, mới), `nhap` (nhập từ Sheet), `index` (cửa vào) |
 | `next/bang/*.sql` | Bảng. Đổi bảng thì **thêm file mới** `002_...sql`, không sửa file đã chạy |
 | `next/khach/` | Đoạn chạy quanh `content.js`: đặt địa chỉ máy chủ là chính trang đang mở, lấy bài từ database; `kho.ts` (admin: tải bài, gửi nháp); `chu-xuat-ban.js` (câu hướng dẫn xuất bản khác bản tĩnh) |
 | `next/app/bai/[goi]/` | Gói bài học viên tải: `/bai/<khóa>-<bản>.js`, mỗi bản một địa chỉ, giữ được trong bộ nhớ đệm mãi mãi |
 | `next/scripts/chuan-bi.mjs` | Đóng gói `src/` vào `next/public/` (sinh ra, không vào git). Đọc bản đã build của app, nên `./scripts/build.sh` chạy trước |
+| `next/scripts/env.mjs`, `goi-ts.mjs` | Dùng chung cho các lệnh: đọc `.env.local`; đóng gói file `.ts` của `lib/` để lệnh dùng đúng công thức của máy chủ |
+| `next/scripts/tach-ho-so.mjs`, `tach-de.mjs` | Rã dữ liệu có từ trước phiên bản 15, 17 ra cột. Vercel tự gọi khi triển khai, chạy lại không sao |
+| `next/scripts/so-do-anh.mjs` | Xuất ảnh sơ đồ database có chú thích (`npm run so-do-anh`), chạy sau `npm run so-do` |
 | `next/scripts/kiem-*.mjs`, `tao-bang.mjs`, `xuat-sheet.gs`, `nhap-sheet.mjs` | Bên dưới |
 | `docs/so-do-database/` | **Sơ đồ database**: `cau-truc.sql` là cả cấu trúc kèm chú thích từng cột (sinh ra); mở `index.html` bằng trình duyệt là xem (mọi bảng, cột, kiểu, khóa, trường trong cột JSON, 3 kho đề, ô tìm). `mo-ta.mjs`: nghĩa từng cột, từng trường, viết tay. `vi-sao.mjs`: vì sao cần từng cột, vì sao chọn khóa chính đó, nhãn Nối ngầm / Trùng / Không dùng / Nên xem lại, những điểm nên bàn. `chu-thich.html`: bản xuất ảnh, mỗi nhóm bảng một tờ (`npm run so-do-anh -- <thư mục>`). `du-lieu.js`: sinh ra bởi `next/scripts/so-do.mjs`, không sửa tay |
 
@@ -107,7 +110,7 @@ Vẽ ở đây, dữ liệu và nút bấm ở `src/admin/*.js`. `admin.js` nghe
 
 | File | Việc |
 |---|---|
-| `index.ts` | Nối vào `A.qtrMan` (các hàm vẽ), `A.qtrVe` (đưa lên trang, dùng chung với trình soạn). `render()` trong `admin.js` chọn trang theo địa chỉ |
+| `quan-tri/index.ts` | Nối vào `A.qtrMan` (các hàm vẽ), `A.qtrVe` (đưa lên trang, dùng chung với trình soạn). `render()` trong `admin.js` chọn trang theo địa chỉ |
 | `nen.tsx` | `Qt.tên` đọc, ghi biến của `admin.js` (danh sách ở `A.qtr`, cuối file đó); `qua('donQt')` cho file riêng; ô nhập `O`, `OVan`, `Chon`; `Song` (mảnh đổi theo từng phím) |
 | `goc.tsx` | Gốc React, ruột trang (`Ruot`), gỡ dấu tạm trên nút |
 | `khung.tsx`, `trang.tsx`, `chung.tsx` | Menu, thanh trên, đăng nhập; các trang có bố cục riêng; mảnh dùng chung |
