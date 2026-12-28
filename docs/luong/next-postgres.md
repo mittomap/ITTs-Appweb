@@ -207,11 +207,13 @@ Danh sách và giải thích: `next/.env.example`. Bắt buộc: `URL_DATABASE`,
 
 ## Repo bản chép cho Vercel (anh chốt 26/12/2026)
 
-Project Vercel của app nối với một repo riêng tư chép từ repo này. **Repo này là bản gốc, chỉ sửa mã ở đây.** Mỗi lần đẩy `main` xong thì chạy `scripts/day-ban-chep.sh <địa chỉ>` để xem trước, thêm `--day` để đẩy.
+Project Vercel của app nối với một repo riêng tư chép từ repo này. **Repo này là bản gốc, chỉ sửa mã ở đây.** **Đẩy `main` xong thì dừng, không tự đẩy sang bản chép** (anh chốt 28/12/2026). Chỉ khi anh nói "đồng bộ" hoặc "deploy" mới chạy `scripts/day-ban-chep.sh <địa chỉ>` để xem trước, thêm `--day` để đẩy; đẩy xong Vercel tự triển khai.
 
 - Bản chép không có `.github/workflows`, để việc đưa lên GitHub Pages và lấy bài OLMS không chạy hai lần.
 - Có ai sửa thẳng trên bản chép thì lệnh dừng và kể tên file, không ghi đè. Đưa chỗ sửa đó về bản gốc rồi chạy lại.
-- Bài OLMS tự về `main` mỗi sáng chưa tự sang bản chép: lần đẩy sau mới sang.
+- Không workflow nào tự đẩy sang bản chép. Bài OLMS tự về `main` mỗi sáng cũng chờ tới lần anh nói đồng bộ.
+- Bản trên Vercel vì vậy có thể cũ hơn `main`. Báo cáo ghi rõ "chưa lên Vercel, chờ anh nói đồng bộ".
+- Đổi bảng phải chia hai đợt (thêm cột trước, bỏ cột cũ sau) thì chỉ đẩy đợt 2 lên `main` sau khi đợt 1 đã chạy trên Vercel. Một lần đồng bộ lấy hết `main`, gộp hai đợt thì mã cũ đọc cột đã mất trong lúc build.
 
 ## Đưa lên lần đầu
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Đẩy bản main hiện tại sang repo bản chép (repo mà project Vercel của app đang nối). Repo này là bản gốc, chỉ sửa ở đây.
+# CHỈ chạy --day khi anh nói "đồng bộ" hoặc "deploy" (anh chốt 28/12/2026): đẩy xong là Vercel tự triển khai.
 #   scripts/day-ban-chep.sh <địa chỉ repo bản chép>           xem trước, không đẩy
 #   scripts/day-ban-chep.sh <địa chỉ repo bản chép> --day     đẩy
 # Bản chép không có .github/workflows: các lượt tự chạy (đưa lên GitHub Pages, lấy bài OLMS...) chỉ chạy ở bản gốc.
