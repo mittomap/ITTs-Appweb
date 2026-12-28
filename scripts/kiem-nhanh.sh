@@ -15,7 +15,7 @@ kq=0; qua=
 for t in $H; do
   n=$(echo "$t" | tr / -)
   if $HAN node "scripts/$t" > "/tmp/kiem/$n.lai.log" 2>&1; then echo "đạt lần 2  $t"; qua="$qua $t"
-  else echo "FAIL $t (hỏng cả hai lần)"; grep -E 'FAIL|LỖI' "/tmp/kiem/$n.lai.log" | head -20; tail -15 "/tmp/kiem/$n.lai.log"; kq=1; fi
+  else echo "FAIL $t (hỏng cả hai lần)"; grep -E 'FAIL|LỖI|✗' "/tmp/kiem/$n.lai.log" | head -20; tail -15 "/tmp/kiem/$n.lai.log"; kq=1; fi
 done
 [ -n "$qua" ] && echo "::warning::Lần 1 hỏng, chạy lại thì đạt:$qua"
 exit $kq
