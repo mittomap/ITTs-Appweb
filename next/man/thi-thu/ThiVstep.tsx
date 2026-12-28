@@ -7,6 +7,7 @@ import type { MayVstep, XemLai } from './mayVstep';
 
 /* Thi thử VSTEP bậc 3-5: đủ 4 kỹ năng, rồi màn kết quả và xem lại từng phần */
 type P = { M: MayVstep };
+const t = A.uiTx;
 const soTu = (ix: number[]) => (ix.length ? ` (${ix[0]}–${ix[ix.length - 1]})` : '');
 const coSo = (v: number) => v.toFixed(1).replace('.', ',');
 
@@ -60,11 +61,12 @@ function DoanNghe({ M, g, ten }: P & { g: string; ten: string }) {
     da = !!M.D.played[g],
     phat = (x: string) => M.phat(x);
   if (M.daNop) {
-    const loi = M.loi(g),
+    const loi = M.thoai(g),
+      cau = loi ? '' : (M.LI.find((q) => q.g === g) || {}).ev,
       dau = M.LI.map((q, i) => (q.g === g ? { n: i, text: A.rl.evText(loi, q.ex, q.ev) } : null)).filter((x) => x && x.text);
     return (
-      <NgheLai g={g} dang={dang} ten={ten} mo phat={phat}>
-        <Html h={A.markIn(loi, dau)} />
+      <NgheLai g={g} dang={dang} ten={ten} mo phat={phat} chuMo={cau ? A.uiTx('mkEv') : undefined}>
+        {cau ? <p>{cau}</p> : <Html h={A.markIn(loi, dau)} />}
       </NgheLai>
     );
   }
@@ -218,7 +220,7 @@ function Viet({ M }: P) {
         <div className="stack">
           <div className="card pad stack">
             <div className="eyebrow">{`${W.task} · gợi ý ${W.mins} phút · chiếm ${o ? '2/3' : '1/3'} điểm Viết`}</div>
-            <p style={{ fontSize: 17, lineHeight: 1.6 }}>{W.prompt}</p>
+            <p style={{ fontSize: 17, lineHeight: 1.6, whiteSpace: 'pre-line' }}>{W.prompt}</p>
           </div>
           <label htmlFor="essay" className="vh">
             Bài viết
@@ -453,7 +455,7 @@ export function ThiVstep({ M }: P) {
       {s === -1 ? (
         <TruocThi
           T={T}
-          phu={`Chủ đề xuyên suốt: ${T.theme || ''}`}
+          phu={T.theme && !T.src ? `Chủ đề xuyên suốt: ${T.theme}` : t('mkIntro')}
           phan={S.map((x) => ({
             k: x.k,
             chu: x.k === 'speaking' ? 'khoảng 12 phút · 3 phần' : `${x.mins} phút · ${x.k === 'writing' ? '2 bài' : x.n + ' câu'}`,

@@ -30,7 +30,7 @@ const CANH = {
     buoc: [['cho', 2.2], ['cuon', '.pl-list'], ['cho', 3]] },
   /* Nộp bài thi thử, có điểm ngay */
   'thi-thu-diem': { vai: 'hoc-vien', duong: '#/thi-thu', an: '.toasts,.tutor-fab,.mk-note-row', toi: '.mk-res', toiVi: 150,
-    chuanBi: ["(()=>{const T=App.MOCKS.find(x=>x.id==='mock-1'),L=App.mockItems.L(T),R=App.mockItems.R(T),D={fl:{},sec:4,left:[320,410,600,0],pL:{},pR:{},played:{},texts:['',''],tab:0,st:0,self:{W:6,S:6.5},at:null};L.forEach((q,i)=>D.pL[i]=i%6==4?(q.a+1)%4:q.a);R.forEach((q,i)=>D.pR[i]=i%5==3?(q.a+1)%4:q.a);localStorage['itts-mock-mock-1']=JSON.stringify(D)})()", '#/thi-thu/de-1'],
+    chuanBi: ["(()=>{const T=App.MOCKS.find(x=>x.id==='mock-olms-v05'),L=App.mockItems.L(T),R=App.mockItems.R(T),D={fl:{},sec:4,left:[320,410,600,0],pL:{},pR:{},played:{},texts:['',''],tab:0,st:0,self:{W:6,S:6.5},at:null};L.forEach((q,i)=>D.pL[i]=i%6==4?(q.a+1)%4:q.a);R.forEach((q,i)=>D.pR[i]=i%5==3?(q.a+1)%4:q.a);localStorage['itts-mock-mock-1']=JSON.stringify(D)})()", '#/thi-thu/de-1'],
     buoc: [['cho', 4], ['cuon', '.mk-scores', 150], ['cho', 2.2]] },
 };
 

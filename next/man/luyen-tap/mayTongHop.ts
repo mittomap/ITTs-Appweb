@@ -52,12 +52,14 @@ export class MayTongHop extends May {
   boQua(i: number) {
     const B = this.B[i],
       d = this.st(i) || ({} as BaiLam);
-    return !B.qs && !(B.stages ? d.said : (d.text || '').trim());
+    if (B.qs) return !this.diem(i) && !Object.keys(d.picks || {}).length; /* câu tự chấm (Viết) để trống */
+    return !(B.stages ? d.said : (d.text || '').trim());
   }
   /* Đúng / tổng số ý máy chấm được của một phần (null: phần tự chấm) */
   diem(i: number) {
     const B = this.B[i];
-    return B.qs ? A.setPts(B.qs, (this.st(i) || ({} as BaiLam)).picks) : null;
+    const s = B.qs ? A.setPts(B.qs, (this.st(i) || ({} as BaiLam)).picks) : null;
+    return s && s.n ? s : null;
   }
   tong() {
     return this.B.reduce(

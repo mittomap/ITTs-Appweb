@@ -10,6 +10,7 @@ export function TheDe({
   id,
   ky,
   khoa,
+  tam,
   cls,
   tour,
   hinh,
@@ -25,6 +26,7 @@ export function TheDe({
   id: string;
   ky: string;
   khoa: boolean;
+  tam?: boolean; /* cả kỳ thi đang tạm khóa đề (A.deTam): không mời mua */
   cls?: string;
   tour?: string;
   hinh: ReactNode;
@@ -41,7 +43,7 @@ export function TheDe({
     <article
       className={['test-card', cls, khoa && 'g-locked'].filter(Boolean).join(' ')}
       data-tour-at={tour}
-      {...(khoa ? { 'data-testbuy': ky, role: 'button', tabIndex: 0 } : {})}
+      {...(khoa && !tam ? { 'data-testbuy': ky, role: 'button', tabIndex: 0 } : {})}
     >
       <div className="tc-top">
         {hinh}
@@ -61,8 +63,24 @@ export function TheDe({
           </a>
         ) : null}
       </div>
-      {khoa ? <Html h={A.guestLockLine(0, ky)} /> : <div className="tc-acts">{chan}</div>}
+      {khoa && tam ? (
+        <p className="g-lock-l">
+          <Icon ve="lock" s={15} />
+          <span>{A.uiTx('modTam')}</span>
+        </p>
+      ) : khoa ? (
+        <Html h={A.guestLockLine(0, ky)} />
+      ) : <div className="tc-acts">{chan}</div>}
     </article>
+  );
+}
+/* Dòng đầu trang khi kỳ thi đang tạm khóa đề (RULES.deTam) */
+export function TamKhoa({ ky }: { ky: string }) {
+  return (
+    <p className="muted g-try" role="status" data-tam={ky}>
+      <Icon ve="lock" s={15} />
+      <span>{A.uiTx('deTamS', { ky })}</span>
+    </p>
   );
 }
 /* Một nhóm đề theo đầu ra. Chưa có khóa còn hạn của kỳ thi: đề mở, thêm 2 đề khóa, còn lại gộp thành dòng "+N" (A.guestTrim) */
@@ -71,6 +89,7 @@ export function NhomDe<T extends { id: string }>({
   ky,
   ten,
   phu,
+  moTa,
   ds,
   hien,
   the,
@@ -80,12 +99,13 @@ export function NhomDe<T extends { id: string }>({
   ky: string;
   ten: string;
   phu: string;
+  moTa?: string; /* câu dài về nhóm: đặt dưới tên nhóm, không ép tên nhóm trên điện thoại */
   ds: T[];
   hien?: number; /* chỉ hiện chừng này đề, còn lại có nút Xem đủ */
   the: (x: T) => ReactNode;
   them?: ReactNode;
 }) {
-  const g = A.guestTrim(ds, (x) => A.guestCan(loai, x.id) || A.testDone(loai, x.id)),
+  const g = A.guestTrim(ds, (x) => A.deTam(ky) || A.guestCan(loai, x.id) || A.testDone(loai, x.id)),
     khach = g.show !== ds,
     L = khach || hien == null ? g.show : ds.slice(0, hien);
   return (
@@ -96,6 +116,11 @@ export function NhomDe<T extends { id: string }>({
           {phu && ds.length === 1 ? phu.replace(/ · $/, '') : phu + ds.length + ' đề'}
         </span>
       </div>
+      {moTa ? (
+        <p className="muted" style={{ margin: 0 }}>
+          {moTa}
+        </p>
+      ) : null}
       {L.length ? <div className="grid g-auto">{L.map(the)}</div> : null}
       {khach ? <Html h={A.guestMore(g.more, '', '', ky, !L.length)} /> : null}
       {khach ? null : them}
@@ -129,7 +154,13 @@ export function TabKho({ loai, ky, thieu }: { loai: 'p' | 'm'; ky: string; thieu
           <nav ref={hang} className="sh-seg pr-kho" data-tour-at="kho" aria-label={A.uiTx(L.nhom)}>
             {ds.map((e) => (
               <a key={e} data-ex={e} href={L.ve(e)} aria-current={ky === e ? 'page' : undefined} onClick={() => (vuaBam = ky !== e)}>
-                <span>{A.uiTx(L.ten, { kythi: e })}</span> <i>{L.de().filter((x) => A.examOf(x) === e).length}</i>
+                <span>
+                  {/* điện thoại: trang đã là Luyện tập / Thi thử nên tab chỉ còn tên kỳ thi, đọc màn hình vẫn đủ câu */}
+                  {A.uiTx(L.ten, { kythi: e })
+                    .split(e)
+                    .flatMap((x, i) => (i ? [e, x ? <span key={i} className="kho-chu">{x}</span> : ''] : [x ? <span key={i} className="kho-chu">{x}</span> : '']))}
+                </span>{' '}
+                <i>{L.de().filter((x) => A.examOf(x) === e).length}</i>
               </a>
             ))}
           </nav>

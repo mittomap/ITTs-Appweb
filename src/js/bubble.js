@@ -92,6 +92,7 @@
   const page = (h) => {
     h = h || A.loc.hash || '#/';
     const r = A.routeArea(h); /* khu vực theo sơ đồ URL ở routes.js */
+    if ((r === 'practice' || r === 'mock') && document.querySelector('[data-tam]')) return null; /* kỳ thi đang tạm khóa đề: không mời luyện */
     return { home: 'home', practice: 'practice', exam: 'practice', mock: 'mock', mockTest: 'mock', notebook: 'notebook', mistakes: 'course', modules: 'modules', progress: 'progress', course: 'course', profile: 'profile' }[r] || null;
   };
   const tod = () => { const h = new Date().getHours(); return h >= 23 || h < 5 ? 'late' : h < 11 ? 'morning' : h < 14 ? 'noon' : h < 18 ? 'afternoon' : 'evening'; };

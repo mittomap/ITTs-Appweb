@@ -26,12 +26,12 @@
         if (P.type === 'cloze') P.qs.forEach((q) => add({ kind: 'ch', opts: q[0], a: q[1], ex: q[2] }));
         if (P.type === 'match') P.qs.forEach((q) => add({ kind: 'mt', q: q[0], a: q[1], ex: q[2] }));
         if (P.type === 'fill') P.form.forEach((f) => add({ kind: 'fl', label: f[0], ans: f[1], ex: f[2], pre: f[3] || '', suf: f[4] || '' }));
-        if (P.type === 'mcq' && P.qs) P.qs.forEach((q, i) => { const m = mix(q[1], q[2], T.id + S.k + pi + i, P.fixed); add({ kind: 'ch', q: q[0], opts: m.opts, a: m.a, ex: q[3], para: q[4] }); });
-        if (P.type === 'mcq' && P.items) P.items.forEach((it, i) => { const m = mix(it.opts, it.a, T.id + S.k + pi + i, P.fixed); add({ kind: 'ch', q: it.q, opts: m.opts, a: m.a, ex: it.ex, audio: it.audio, g: S.k + pi + '-' + i }); });
-        if (P.type === 'mcq1') P.qs.forEach((q, i) => { const m = mix(q[1], q[2], T.id + S.k + pi + i, P.fixed); add({ kind: 'ch', q: q[0], opts: m.opts, a: m.a, ex: q[3] }); });
+        if (P.type === 'mcq' && P.qs) P.qs.forEach((q, i) => { const m = mix(q[1], q[2], T.id + S.k + pi + i, P.fixed || T.fixed); add({ kind: 'ch', q: q[0], opts: m.opts, a: m.a, ex: q[3], para: q[4], ev: q[5] }); });
+        if (P.type === 'mcq' && P.items) P.items.forEach((it, i) => { const m = mix(it.opts, it.a, T.id + S.k + pi + i, P.fixed || T.fixed); add({ kind: 'ch', q: it.q, opts: m.opts, a: m.a, ex: it.ex, audio: it.audio, script: it.script, g: S.k + pi + '-' + i }); });
+        if (P.type === 'mcq1') P.qs.forEach((q, i) => { const m = mix(q[1], q[2], T.id + S.k + pi + i, P.fixed || T.fixed); add({ kind: 'ch', q: q[0], opts: m.opts, a: m.a, ex: q[3] }); });
         if (P.type === 'sets') A.mockSets.build(P = Object.assign({}, P), add, mix, S.k + pi); /* đề TOEIC: views/mock-sets.js */
         if (P.type === 'qt') (P.qs || []).forEach((Q, i) => {
-          const g = Q.audio ? { audio: Q.audio, g: S.k + pi + '-' + i } : {}, w = A.qt.raw(Q, null).n;
+          const g = Q.audio ? { audio: Q.audio, script: Q.script, g: S.k + pi + '-' + i } : {}, w = A.qt.raw(Q, null).n;
           if (!w) return list.push(Object.assign({ kind: 'sf', Q, n: 'x' + pi + '-' + i, part: pi }, g));
           const q = add(Object.assign({ kind: 'qt', Q, w, ex: Q.ex }, g)); q.m = n = q.n + w - 1; list.push(q);
         });

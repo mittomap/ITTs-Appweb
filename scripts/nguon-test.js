@@ -5,12 +5,12 @@ let fail = 0; const ok = (t, c, x) => { if (!c) fail++; console.log((c ? 'OK  ' 
 (async () => {
   /* Dữ liệu: bài mang nhãn OLMS phải đúng là bản công cụ kéo về; ai sửa tay sau đó thì phải chạy lại công cụ (hoặc bỏ bài khỏi data/nguon.js) */
   global.window = { App: {} }; const D = path.join(R, 'src/js/data/'), A = window.App, { hash } = require('./olms/cap-nhat.js'), GOC = require('./olms/tep.js').goc, moc = require('./olms/moc.json'), C = ['vstep-a2', 'vstep-b1', 'vstep-b2', 'aptis-a2ft', 'aptis-b1ft', 'aptis-b2ft'];
-  C.forEach((c) => require(D + 'sessions-' + c + '.js')); require(D + 'nguon.js'); A.PRACTICE = []; require(D + 'practice-olms.js');
+  C.forEach((c) => require(D + 'sessions-' + c + '.js')); require(D + 'nguon.js'); A.MOCKS = []; ['vstep', 'aptis'].forEach((k) => require(D + 'mock-olms-' + k + '.js'));
   C.forEach((c) => GOC(c === 'vstep-b1' ? A.VSTEP_SESSIONS : A.COURSE_SESSIONS[c])); /* ảnh, file nghe đã nén trong app: so bằng địa chỉ OLMS */
   const S = { ...A.COURSE_SESSIONS, 'vstep-b1': A.VSTEP_SESSIONS }, sai = [];
   C.forEach((c) => (A.NGUON.bai[c] || []).forEach((no) => { const s = S[c].find((x) => x.no === no), ids = moc.buoi[c + '/' + no] || []; if (!s || s.src !== 'olms' || ids.length !== s.parts.length || s.parts.some((p, i) => hash(p) !== (moc.bai[ids[i]] || {}).out)) sai.push(c + '/' + no); }));
   ok('bài có nhãn OLMS không bị sửa tay sau lần so cuối', !sai.length, sai);
-  ok('đề có nhãn OLMS có thật trong Luyện tập', A.NGUON.de.every((id) => A.PRACTICE.some((t) => t.id === id)));
+  ok('đề thi thử OLMS đủ 50 mỗi kỳ thi, mã không trùng', ['VSTEP', 'APTIS'].every((e) => A.MOCKS.filter((t) => t.exam === e || (e === 'VSTEP' && !t.exam)).length >= 50) && new Set(A.MOCKS.map((t) => t.id)).size === A.MOCKS.length);
   const cho = (c, no) => { const s = S[c].find((x) => x.no === no); return s.src !== 'olms' && (A.NGUON.bai[c] || []).includes(no); };
   ok('bài tự soạn không mang nhãn OLMS', !C.some((c) => S[c].some((s) => cho(c, s.no))));
   const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 1366, height: 900 } }), p = await c.newPage(); await p.route(/script\.google\.com|youtube|ytimg/, (r) => r.abort());
@@ -25,6 +25,8 @@ let fail = 0; const ok = (t, c, x) => { if (!c) fail++; console.log((c ? 'OK  ' 
   await p.evaluate(() => { const A = App, L = JSON.parse(JSON.stringify(A.sessionsOf('vstep-b2'))); L[0].title = 'Tên sửa tay'; localStorage.setItem('itts-admin-draft', JSON.stringify(A.draftPack({ COURSE_SESSIONS: { 'vstep-b2': L } }))); });
   await dem('#/khoa-hoc/vstep-b2', 1); const t = await p.evaluate(() => { const r = [App.sessionsOf('vstep-b2')[0].title, App.laOlms('vstep-b2', 1), App.laOlms('vstep-b2', 2)]; localStorage.removeItem('itts-admin-draft'); return r; });
   ok('bài sửa tay trong admin về Demo, bài khác vẫn OLMS', t[0] === 'Tên sửa tay' && t[1] === false && t[2] === true, t);
-  L = await dem('#/thi-thu', 1); ok('đề thi thử tự soạn: nhãn Demo', L.length && L.every((x) => x === 'Demo'), L.slice(0, 5));
+  L = await dem('#/thi-thu/kho-de-vstep', 1); ok('đề thi thử VSTEP lấy từ OLMS: nhãn OLMS', L.length && L.every((x) => x === 'OLMS'), L.slice(0, 5));
+  L = await dem('#/luyen-tap/kho-de-aptis', 1); ok('đề luyện APTIS tách từ đề OLMS: nhãn OLMS', L.length && L.every((x) => x === 'OLMS'), L.slice(0, 5));
+  L = await dem('#/thi-thu/kho-de-toeic', 1); ok('đề TOEIC tự soạn: nhãn Demo', L.length && L.every((x) => x === 'Demo'), L.slice(0, 5));
   await b.close(); console.log(fail ? fail + ' lỗi' : 'all passed'); process.exit(fail ? 1 : 0);
 })();

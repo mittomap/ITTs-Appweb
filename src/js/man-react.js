@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 98c20420f3dc5708 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu c71fd4f880919d66 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -675,6 +675,13 @@
   dangKy("loginWall", (ten, ly) => ({ title: ten, than: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(TheDangNhap, { ly }) }));
   function DeKhoa({ ky, dang, ve }) {
     const t7 = (k, d) => chu(k, d).replace(/\{ky\}/g, ky), het = A.examExp(ky), thu = A.tryCount(ky);
+    if (A.deTam(ky))
+      return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "card empty les-lock", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Be, { mood: "think", s: 88 }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { children: A.uiTx("deTamT", { ky }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "muted", children: A.uiTx("deTamS", { ky }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { className: "btn b-o", href: ve, children: t7("testLockBack", "Về danh sách đề") })
+      ] });
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "card empty les-lock", children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Be, { mood: "think", s: 88 }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { children: het ? t7("testLockExpT", "Khóa {ky} của bạn đã hết hạn") : dang ? t7("testLockQ", "Dạng câu này nằm trong các đề của khóa {ky}") : t7("testLockT", "Đề này mở khi bạn có khóa {ky} còn hạn") }),

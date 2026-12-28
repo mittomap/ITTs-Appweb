@@ -297,11 +297,17 @@ export class MayVstep extends May {
     this.luu();
     this.ve();
   }
-  /* Lời thoại của một đoạn nghe: "p1-<câu>", "p2-<bài>", "p3-<bài>" */
+  /* Đoạn nghe theo mã: "p1-<câu>", "p2-<bài>", "p3-<bài>": file ghi âm hoặc lời cho máy đọc */
   loi(g: string): string {
     const [p, i] = g.split('-'),
       L = this.T.L!;
     return p === 'p1' ? L.p1[+i][0] : (p === 'p2' ? L.p2 : L.p3)[+i].audio;
+  }
+  /* Lời thoại để xem sau khi nộp. Đoạn chưa có lời thoại thì chỉ có câu chứa đáp án (ev) */
+  thoai(g: string): string {
+    const [p, i] = g.split('-'),
+      L = this.T.L!;
+    return A.qt.scriptOf(p === 'p1' ? this.LI.find((q) => q.g === g)! : (p === 'p2' ? L.p2 : L.p3)[+i]);
   }
   phat(g: string) {
     const { D } = this;

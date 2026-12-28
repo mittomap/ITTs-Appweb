@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 98c20420f3dc5708 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu c71fd4f880919d66 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3278,7 +3278,7 @@
           ] }, k.id)) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "qtr-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h2", { children: chuoi`Kho đề: ${so(D.de.reduce((t, k) => t + k.n, 0))} đề` }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h2", { children: chuoi`Đề luyện và đề thi: ${so(D.de.reduce((t, k) => t + k.n, 0))} đề` }),
           /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Bang, { cot: ["Loại", "Kỳ thi", "Số đề", "Sửa lần cuối"], children: [...D.de].sort((a, b) => thuTu(a) - thuTu(b)).map((d, i) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("a", { href: d.loai === "de" ? "#/soan/luyen-tap/" + d.skill : "#/soan/thi-thu", children: d.loai === "de" ? chuoi`Luyện ${KN[d.skill] === "Core" ? "Core" : (KN[d.skill] || "").toLowerCase()}` : "Thi thử" }) }),
             /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: d.exam }),
@@ -5242,9 +5242,9 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
   var Mo = qua("moQt");
   var TEN = {
     "hoc-thu": "Học thử",
-    "luyen-tap/kho-de-vstep": "Kho đề VSTEP",
-    "luyen-tap/kho-de-aptis": "Kho đề APTIS",
-    "luyen-tap/kho-de-toeic": "Kho đề TOEIC",
+    "luyen-tap/kho-de-vstep": "Luyện tập VSTEP",
+    "luyen-tap/kho-de-aptis": "Luyện tập APTIS",
+    "luyen-tap/kho-de-toeic": "Luyện tập TOEIC",
     "thi-thu/kho-de-vstep": "Thi thử VSTEP",
     "thi-thu/kho-de-aptis": "Thi thử APTIS",
     "thi-thu/kho-de-toeic": "Thi thử TOEIC",
@@ -7138,12 +7138,21 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
   function practiceMain() {
     const r = St.R;
     const cg = St.curGroup("p"), inG = (t) => St.courseOfT(t) === cg;
+    const trich = /vstep|aptis/i.test(String(cg)) && /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("p", { className: "st-note", "data-trich": "", children: [
+      "Đề Luyện tập VSTEP, APTIS app tự trích từ ",
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("a", { href: St.H.t(), children: "đề Thi thử" }),
+      ", nên con số ở đây chỉ đếm đề soạn thêm. Muốn sửa câu thì sửa ở đề Thi thử. Chọn đề nào làm đề mini, đề nào để dành thì vào",
+      " ",
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("a", { href: "#/quy-tac-hoc", children: "Quy tắc học" }),
+      "."
+    ] });
     if (!r.sk)
       return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
         head(
           "Luyện tập · " + St.cshort(cg),
           "Đề luyện của khóa này theo từng kỹ năng, và đề Tổng hợp trộn nhiều dạng bài. Chọn khóa khác ở cây bên trái; mỗi đề đổi được khóa ở mục Thuộc khóa."
         ),
+        trich,
         /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "st-cards", children: St.skillsOf(cg).map(([k, n], iK) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("a", { className: "st-ccard", href: St.H.l(k), "data-pc": cg, children: [
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "st-pill", children: n }),
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: chuoi`${W.PRACTICE.filter((t) => t.skill === k && inG(t)).length} đề` }),
@@ -7155,6 +7164,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
     if (!T || T.skill !== r.sk) {
       return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
         head("Luyện tập · " + St.cshort(cg) + " · " + St.SKN[r.sk], "Bấm một đề để soạn. Thêm đề mới bằng nút +, đề mới thuộc khóa đang chọn."),
+        trich,
         card(
           "Các đề " + St.SKN[r.sk],
           /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "st-sess", children: [

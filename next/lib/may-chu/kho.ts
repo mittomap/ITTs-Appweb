@@ -236,7 +236,7 @@ export const NHAP_DAU = 'Chuyển bài học, đề từ mã nguồn vào databa
    - đã sửa trong admin: updated_by khác 'nguon'; đang có nháp; đã xóa trong admin, thứ tự đã xếp lại: có dòng của người trong content_changes (noi-dung.ts không dọn các dòng này)
    - moc: dấu từng mục lúc lấy kho ra file (lệnh lay). Có thì chỉ nhận mục công cụ vừa đổi, và chỉ khi trong kho vẫn đúng bản đã lấy ra
    thu: chỉ tính, không ghi (lệnh go) */
-export async function napNguon(M: Muc, o: { moc?: Record<string, string>; blob?: string; by?: string; thu?: boolean }) {
+export async function napNguon(M: Muc, o: { moc?: Record<string, string>; blob?: string; by?: string; thu?: boolean; bo?: RegExp }) { /* bo: mã file đã bỏ hẳn, dọn khỏi database nếu chưa ai sửa, không có nháp. Kết quả học viên nằm ở learning_records, không nối tới tests nên còn nguyên */
   return giaoDich('noi-dung', async (c) => {
     const co = await docMuc(c), q = async (s: string, v?: any[]) => new Set((await c.query(s, v)).rows.map((x) => x.u)), dau = !Object.keys(co).some((u) => !u.startsWith('tt:'));
     const nhap = await q('select item_key u from content_drafts'), tay = await q("select 'khoa:' || code u from courses where updated_by <> $1 union all select 'bai:' || k.code || ':' || l.code from lessons l join courses k on k.id = l.course_id where l.updated_by <> $1 union all select test_type || ':' || code from tests where updated_by <> $1", [NGUON]);
@@ -246,13 +246,16 @@ export async function napNguon(M: Muc, o: { moc?: Record<string, string>; blob?:
     for (const u of Object.keys(M)) {
       const h = bam(M[u]), trong = !(u in co) || (u.startsWith('tt:') && !co[u].length), hc = trong ? '' : bam(co[u]);
       if (h === hc) { giong++; if (!o.moc && tay.has(u)) nhan.push(u); continue; }
+      if (!o.moc && !trong && u.startsWith('tt:') && J(co[u].filter((x: string) => M[u].includes(x))) === J(M[u])) { giong++; continue; } /* thứ tự chỉ khác vì database còn mục riêng (thêm, sửa trong admin): không sinh bản mới mỗi lần triển khai */
       if (o.moc && h === (o.moc[u] || '')) continue; /* công cụ không đụng mục này */
       if (nhap.has(u) || (o.moc ? hc !== (o.moc[u] || '') : trong ? doiTay.has(u) && !u.startsWith('tt:') : tay.has(u) || doiTay.has(u) && u.startsWith('tt:'))) giu.push(u); else doi_.push({ u, data: M[u] });
     }
     /* Khóa đã xóa trong admin: bài mới của khóa đó cũng giữ; nhóm không còn mục nào thì khỏi ghi thứ tự */
     const sap = new Set(doi_.map((x) => x.u)); for (let i = doi_.length; i--; ) { const { u } = doi_[i], [l, a] = u.split(':'); if (l === 'bai' && !('khoa:' + a in co) && !sap.has('khoa:' + a)) { giu.push(u); sap.delete(u); doi_.splice(i, 1); } }
     for (let i = doi_.length; i--; ) { const { u, data } = doi_[i]; if (u.startsWith('tt:') && !data.some((id: string) => `${u.slice(3)}:${id}` in co || sap.has(`${u.slice(3)}:${id}`))) doi_.splice(i, 1); }
-    const kq = { id: 0, dau, doi: doi_.map((x) => x.u), giu, giong, tong: Object.keys(M).length }; if (o.thu) return kq;
+    const bo: string[] = [], boGiu: string[] = [];
+    if (o.bo && !dau) Object.keys(co).forEach((u) => { if (u in M || !o.bo!.test(u)) return; if (tay.has(u) || nhap.has(u)) boGiu.push(u); else { bo.push(u); doi_.push({ u, data: null }); } });
+    const kq = { id: 0, dau, bo, boGiu, doi: doi_.map((x) => x.u), giu, giong, tong: Object.keys(M).length }; if (o.thu) return kq;
     if (dau && (await c.query('select 1 from content_versions where data::jsonb ?| $1 limit 1', [[...KHOA_KHO]])).rows.length) throw new Error('Database đang có bản xuất bản cũ chứa bài học. Tải bản sao lưu trong admin, nhập lại sau khi nạp, rồi xóa các bản đó trước khi chạy tiếp');
     /* Bản trong admin giống hệt bản trong file (vd dùng lại bản cũ): coi như bản của file, lần sau file đổi thì nhận tiếp */
     if (nhan.length) for (const [b, k] of [['courses', "'khoa:' || t.code"], ['lessons', "'bai:' || (select code from courses where id = t.course_id) || ':' || t.code"], ['tests', "t.test_type || ':' || t.code"]]) await c.query(`update ${b} t set updated_by = $2 where ${k} = any($1)`, [nhan, NGUON]);

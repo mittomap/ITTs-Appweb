@@ -183,6 +183,9 @@ window.App = window.App || {};
     });
   };
   A.esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  /* File nghe, ảnh của đề lấy từ OLMS ghi gọn là "~/tên file". Địa chỉ kho nằm ở MỘT chỗ: UI_TEXT.deGoc (admin › Chữ trên app); chuyển kho sang nơi khác thì chỉ đổi ô đó */
+  A.TEP0 = 'https://olms.ieltsthetutors.edu.vn/api/media/file/';
+  A.tep = (p) => { if (typeof p !== 'string' || !/^~\//.test(p)) return p; const u = String((A.UI_TEXT || {}).deGoc || '').trim(); return (/^https:\/\//.test(u) ? u.replace(/\/*$/, '/') : A.TEP0) + encodeURIComponent(p.slice(2)); };
   /* Giữ nguyên một khối các dải số như “4.0–5.5”, “A1–A2” để không bị ngắt dòng giữa chừng */
   A.escNw = (t) => A.esc(t).replace(/(\S+[–-]\S+)/g, '<span class="nw">$1</span>');
   /* Link gõ tay hay bị cắt (…%E1%BA) không làm app dừng */
@@ -391,7 +394,7 @@ window.App = window.App || {};
   A.tts = {
     _dur: {}, /* độ dài file đã nghe, để vẽ thanh tua cả khi đang dừng */
     /* Thanh tua khi đang dừng giữa chừng (trang vẽ lại): đặt trong ô .audio. Chưa nghe lần nào hoặc đã nghe hết thì không có */
-    seekHTML(text) { const k = String(text || '').trim(), t = this._pos[k], d = this._dur[k]; if (!t || !d) return ''; const s = auT(t) + ' / ' + auT(d), v = Math.round(t / d * 1000); return auInp(k).replace('value="0"', `value="${v}" style="--v:${v / 10}%" aria-valuetext="${s}"`).replace('></span>', `>${s}</span>`); },
+    seekHTML(text) { const k = A.tep(String(text || '').trim()), t = this._pos[k], d = this._dur[k]; if (!t || !d) return ''; const s = auT(t) + ' / ' + auT(d), v = Math.round(t / d * 1000); return auInp(k).replace('value="0"', `value="${v}" style="--v:${v / 10}%" aria-valuetext="${s}"`).replace('></span>', `>${s}</span>`); },
     _pos: {}, /* bấm dừng rồi nghe tiếp: file chạy tiếp chỗ đang dở (đi thi thì luôn từ đầu) */
     ok: 'speechSynthesis' in window,
     speaking: false,
@@ -403,6 +406,7 @@ window.App = window.App || {};
     /* Nút chọn tốc độ gọn, đặt cạnh nút nghe. Bấm để đổi vòng 0.5x → 0.75x → 1x → 1.25x. */
     speedBtn(cls) { const v = this.speed(); return `<button type="button" class="tts-spd${cls ? ' ' + cls : ''}${v !== 1 ? ' alt' : ''}" data-ttsspd aria-label="Tốc độ đọc ${this.label(v)}, bấm để đổi" title="Tốc độ đọc">${this.label(v)}</button>`; },
     play(text, onEnd, rate) {
+      text = A.tep(text);
       /* Question template có file âm thanh thật (audio_url theo đặc tả): trường audio là đường dẫn http(s) thì phát file */
       if (/^(https?:\/\/|assets\/)\S+$/i.test(String(text || '').trim())) {
         this.stop(); this.failed = false; /* true khi file không mở được: đề thi trả lại lượt nghe */

@@ -373,10 +373,18 @@ export type DeLuyen = {
   sample?: string;
   checks?: string[];
   outline?: string;
-  stages?: { q: string; part?: string; prep?: number; lim: number; mind?: string[]; options?: string[]; follow?: string[]; sample?: string }[];
+  stages?: { q: string; part?: string; prep?: number; lim: number; mind?: string[]; options?: string[]; follow?: string[]; sample?: string; img?: string }[];
   blocks?: DeLuyen[];
   mixOf?: DeLuyen;
   bi?: number;
+  src?: string;
+  free?: string;
+  /* Đề trích từ đề Thi thử (src/js/de-luyen.js): _ol mã dạng, _t đề gốc, so số thứ tự trong dạng, kn kỹ năng của đề mini, _q đường dẫn từng câu trong đề gốc */
+  _ol?: string;
+  _t?: string;
+  _q?: (string | number)[][];
+  so?: number;
+  kn?: string;
 };
 export type DongHoLam = { end: number; [k: string]: unknown };
 export type DoGio = { mk?: number; [k: string]: unknown };
@@ -397,7 +405,10 @@ export type DeThi = {
   level?: string;
   exam?: string;
   scale?: unknown;
-  secs?: { k: string; mins: number; parts: { sets?: { qs?: unknown[] }[] }[] }[];
+  src?: string; /* 'olms': lấy từ OLMS */
+  fixed?: 1; /* giữ nguyên thứ tự phương án (lời giải nhắc tới chữ A, B, C) */
+  no?: number;
+  secs?: { k: string; mins: number; thieu?: string; parts: { sets?: { qs?: unknown[] }[] }[] }[];
   L?: { p1: [string, ...unknown[]][]; p2: DoanNgheThi[]; p3: DoanNgheThi[] };
   R?: { title: string; text: string[] }[];
   W?: { task: string; min: number; mins: number; prompt: string; checks: string[]; sample: string }[];
@@ -414,6 +425,7 @@ export type CauThi = {
   part?: number;
   g?: string;
   audio?: string;
+  script?: string;
   pass?: number;
 };
 /* Đề nhiều phần sau khi đánh số câu (A.mockBuild). kind: ch trắc nghiệm, mt ghép chữ cái, fl điền, qt dạng của qt.js, sf dạng tự chấm không số câu */
@@ -439,12 +451,16 @@ export type CauPhan = {
   pic?: string;
   set?: number;
   heard?: boolean;
+  script?: string;
+  img?: string;
   Q?: CauQT;
 };
 export type BoCauHoi = { g: string; items: CauPhan[]; audio?: string; tr?: string; pic?: string; img?: string; docs?: { h?: string; text?: string[] }[] };
 export type PhanDe = {
   type: string;
   title: string;
+  head?: string;
+  script?: string;
   note: string;
   g: string;
   audio?: string;
@@ -462,7 +478,8 @@ export type PhanDe = {
   raw?: [string, string][];
   _sets?: BoCauHoi[];
 };
-export type PhanThi = { k: string; mins: number; plays?: number; parts: PhanDe[]; qs: CauPhan[] };
+export type DangLuyen = { k: string; kn: string; mini: boolean; ten: string; ta: string; phut: number; ds: DeLuyen[] };
+export type PhanThi = { k: string; mins: number; thieu?: string; plays?: number; parts: PhanDe[]; qs: CauPhan[] };
 type TimDoan = { para?: number; q?: string; ex?: string; ev?: string };
 type DanhDau = { n: number | null; text?: string; para?: number; on?: boolean } | null;
 /* Một câu trong Sổ câu sai của đề (views/wbook.js). k: khóa; st: open còn sai, fixed làm lại đúng, got đã hiểu; u: câu trả lời cũ; pr: đúng mấy ý trên mấy ý; n: số lần sai */
@@ -567,7 +584,7 @@ export interface Qt {
   ): string;
   name(kind: string): string;
   ownsS(kind: string): boolean;
-  scriptOf(q: CauQT): string;
+  scriptOf(q: { audio?: string; script?: string }): string;
   userText(q: CauQT, v: unknown): string;
   answerText(q: CauQT): string;
   noText(q: CauQT, v: unknown): string;
@@ -1163,6 +1180,14 @@ export interface AppCu {
   MOCKS: DeThi[];
   skMeta(k: string): KyNang;
   skillMeta: Record<string, KyNang>;
+  tep<T>(duong: T): T; /* "~/tên file" của đề OLMS → địa chỉ thật */
+  dangLuyen(ky: string, mini?: boolean): DangLuyen[];
+  duongDe(T: DeLuyen, cau?: number): { key: string; path: (string | number)[] };
+  daLuyen(T: DeThi): number;
+  deGiu(T: DeThi): boolean;
+  deTam(ky: string): boolean;
+  deGoc(x: { id: string }): { id: string; title: string } | null; /* đề Thi thử mà đề luyện này trích ra */
+  daGap(x: { id: string }): boolean; /* đã nộp đề Thi thử đó */
   guestCan(loai: string, id: string): boolean;
   clk: {
     cheated(f: unknown): boolean;
