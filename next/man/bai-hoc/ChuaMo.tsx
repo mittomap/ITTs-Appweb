@@ -90,14 +90,23 @@ export function baiKhoa(khoa: string, S: Bai): Mo {
 /* Mở thẳng link một buổi đang soạn: nói rõ là sắp mở, đưa về khóa học */
 function SapMo({ khoa, no, chuDe }: { khoa: string; no: string; chuDe: string }) {
   const thu = A.courseAccess(khoa) !== 'on' ? A.sessionsOf(khoa).find((x) => A.sessionOpen(khoa, x.id)) : undefined;
+  /* Tốc độ khác của cùng chặng đã mở đủ bài: lối đi tiếp trong lúc chờ */
+  const goc = A.gocChang(A.findCourse(khoa));
+  const khac = A.tocDoCua(goc, khoa).find((x) => x.c && x.c.id !== khoa && A.courseAccess(x.c.id) === 'on' && A.sessionsOf(x.c.id).length > 0 && !A.upcomingOf(x.c.id).length);
+  const tx = khac && { tocdo: khac.ten, n: A.sessionsOf(khac.c!.id).length };
   return (
-    <The ten={A.uiTx('sesSoonT', { n: no })} phu={chuDe} wrap>
+    <The ten={A.uiTx('sesSoonT', { n: no })} phu={khac ? chuDe + (/[.?!…]$/.test(chuDe) ? ' ' : '. ') + A.uiTx('sesSoonAlt', tx!) : chuDe} wrap>
       {thu ? (
         <a className="btn b-r" href={`#/khoa-hoc/${khoa}/buoi-${thu.no}`}>
           {A.uiTx('sesSoonTry', { n: thu.no })}
         </a>
       ) : null}
-      <a className={'btn ' + (thu ? 'b-o' : 'b-r')} href={'#/khoa-hoc/' + khoa}>
+      {khac ? (
+        <a className="btn b-r" href={'#/khoa-hoc/' + khac.c!.id}>
+          {A.uiTx('sesSoonAltGo', tx!)}
+        </a>
+      ) : null}
+      <a className={'btn ' + (thu || khac ? 'b-o' : 'b-r')} href={'#/khoa-hoc/' + khoa}>
         {A.uiTx('sesSoonGo')}
       </a>
     </The>

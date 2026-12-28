@@ -5,19 +5,19 @@
    - BO: trang thiếu tranh hoặc thiếu file nghe ở OLMS, chưa làm được nên chưa đưa lên; bên nhập bổ sung thì xóa dòng tương ứng
    Trang tính từ 0, theo số trang TRƯỚC khi bỏ. */
 const BO = {
-  'aptis-a2/1/listening': [0], 'aptis-a2/1/vocab2': [0], 'aptis-a2/2/vocab2': [9, 12], 'aptis-a2/3/vocab': [18], 'aptis-a2/3/practice': [0], 'aptis-a2/7/exam2': [0], 'aptis-a2/9/vocab2': [0],
+  'aptis-a2ft/1/listening': [0], 'aptis-a2ft/1/vocab2': [0], 'aptis-a2ft/2/vocab2': [9, 12], 'aptis-a2ft/3/vocab': [18], 'aptis-a2ft/3/practice': [0], 'aptis-a2ft/7/exam2': [0], 'aptis-a2ft/9/vocab2': [0],
   'vstep-b1/13/listening': [0, 1], 'vstep-b1/13/practice': [0], 'vstep-b1/13/exam2': [0, 1], 'vstep-b1/14/listening': [0]
 };
 /* bước 5: đích: nguồn, trang tính từ 0 sau bước 1–4 */
 const GAN = {
   'vstep-a2/9/exam2': { 1: 0, 2: 0 }, 'vstep-a2/15/practice2': { 1: 0 }, 'vstep-a2/16/writing': { 1: 0 }, 'vstep-a2/17/practice2': { 1: 0 }, 'vstep-a2/24/practice5': { 1: 0 },
   'vstep-b1/3/reading': { 0: 1 }, 'vstep-b1/6/exam3': { 1: 'exam2/1' }, 'vstep-b1/16/writing': { 1: 0 }, 'vstep-b1/19/writing2': { 1: 0, 2: 0, 4: 0 }, 'vstep-b1/24/writing2': { 1: 0, 4: 0 },
-  'aptis-a2/2/vocab': { 14: 13 }, 'aptis-a2/3/vocab2': { 14: 13 }, 'aptis-a2/4/vocab': { 4: 3, 5: 3, 12: 11, 13: 11 }, 'aptis-a2/4/vocab2': { 7: 6, 15: 0 }, 'aptis-a2/5/pron': { 1: 0, 3: 0, 4: 0 }, 'aptis-a2/5/vocab': { 5: 4, 7: 6 },
-  'aptis-a2/6/vocab': { 10: 9, 11: 9 }, 'aptis-a2/6/vocab2': { 6: 5 }, 'aptis-a2/6/homework': { 8: 7 }, 'aptis-a2/7/vocab2': { 1: 0, 4: 3, 7: 3 }, 'aptis-a2/8/vocab': { 1: 0, 5: 4, 9: 8 }, 'aptis-a2/8/pron': { 1: 0, 4: 0 },
-  'aptis-a2/9/vocab': { 10: 9, 11: 9 }, 'aptis-a2/10/pron': { 1: 5, 2: 5 }, 'aptis-a2/13/grammar': { 4: 3 }, 'aptis-a2/16/practice': { 1: 0 }, 'aptis-a2/19/practice': { 1: 0 }
+  'aptis-a2ft/2/vocab': { 14: 13 }, 'aptis-a2ft/3/vocab2': { 14: 13 }, 'aptis-a2ft/4/vocab': { 4: 3, 5: 3, 12: 11, 13: 11 }, 'aptis-a2ft/4/vocab2': { 7: 6, 15: 0 }, 'aptis-a2ft/5/pron': { 1: 0, 3: 0, 4: 0 }, 'aptis-a2ft/5/vocab': { 5: 4, 7: 6 },
+  'aptis-a2ft/6/vocab': { 10: 9, 11: 9 }, 'aptis-a2ft/6/vocab2': { 6: 5 }, 'aptis-a2ft/6/homework': { 8: 7 }, 'aptis-a2ft/7/vocab2': { 1: 0, 4: 3, 7: 3 }, 'aptis-a2ft/8/vocab': { 1: 0, 5: 4, 9: 8 }, 'aptis-a2ft/8/pron': { 1: 0, 4: 0 },
+  'aptis-a2ft/9/vocab': { 10: 9, 11: 9 }, 'aptis-a2ft/10/pron': { 1: 5, 2: 5 }, 'aptis-a2ft/13/grammar': { 4: 3 }, 'aptis-a2ft/16/practice': { 1: 0 }, 'aptis-a2ft/19/practice': { 1: 0 }
 };
 /* bước 6: đề nhắc tranh mà OLMS chưa có tranh */
-const TR = { 'aptis-a2/1/vocab': /^Nhìn tranh và nghe\. Điền vào bóng nói/, 'aptis-a2/4/practice': /nhìn tranh 1/, 'aptis-a2/14/vocab': /^Nhìn tranh, viết câu với there/ };
+const TR = { 'aptis-a2ft/1/vocab': /^Nhìn tranh và nghe\. Điền vào bóng nói/, 'aptis-a2ft/4/practice': /nhìn tranh 1/, 'aptis-a2ft/14/vocab': /^Nhìn tranh, viết câu với there/ };
 /* Luật theo số trang ở BO, GAN, TR chỉ đúng với bài gốc lúc viết luật: học thuật nhập lại bài với mã mới thì bỏ qua luật (sua-ma.json: khóa/buổi/phần → mã bài gốc) */
 const MA = require('./sua-ma.json'), cuBai = (p, key) => MA[key] === p._id;
 const VI = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữự]/gi;
@@ -221,7 +221,7 @@ module.exports = (R, log) => {
       if (typeof f === 'number' && src.plain && !src.qs.length && +d === f + 1) drop.add(src);
       g.p = (g.p || '').replace(/Đọc lại đoạn văn ở phần (?:trước|7)/, 'Đọc lại đoạn văn').replace(/ \(xem mô tả hình ở bài trên\)/, '');
     });
-    if (key === 'aptis-a2/8/pron') P[4].text = P[0].text.concat(P[2].text);
+    if (key === 'aptis-a2ft/8/pron') P[4].text = P[0].text.concat(P[2].text);
     p.pages = P.filter((g) => !drop.has(g));
   });
   /* câu 8–9 dùng chung danh sách câu trả lời a–i với trang trước */
@@ -351,12 +351,12 @@ const NGHE_TIEP = ['vstep-b1/4/practice2/2', 'vstep-b1/5/listening/1', 'vstep-b1
 /* Số 1 ở cuối dòng: app thay tranh OLMS chưa có bằng hình khác, bài đó mang nhãn Demo tới khi OLMS có tranh (dòng không còn khớp) */
 const SUA_CHU = [
   /* OLMS nhắc "tranh", "biển" mà không kèm hình: thêm hình ngay cạnh số để làm được câu */
-  ['aptis-a2/3', 'Tranh 2 {{1}} · Tranh 3 {{2}} · Tranh 4 {{3}} · Tranh 5 {{4}} · Tranh 6 {{5}} · Tranh 7 {{6}} · Tranh 8 {{7}} · Tranh 9 {{8}} · Tranh 10 {{9}} · Tranh 11 {{10}} · Tranh 12 {{11}}', '2. 😄 {{1}} · 3. 😠 {{2}} · 4. 🥶 {{3}} · 5. 🍴 {{4}} · 6. 😟 {{5}} · 7. 😢 {{6}} · 8. 🥵 {{7}} · 9. 😱 {{8}} · 10. 🥤 {{9}} · 11. 🥱 {{10}} · 12. 😣 {{11}}', 1],
-  ['aptis-a2/3', 'Nối từ với tranh 1–12. Ví dụ mẫu: tranh 1 → tired.', 'Chọn từ đúng với mỗi hình. Ví dụ mẫu: 1. 😴 → tired.'],
-  ['aptis-a2/3', '2. {{1}} {{2}}\n3. {{3}} {{4}}\n4. a {{5}} {{6}}\n5. the {{7}} {{8}}\n6. {{9}} {{10}}', '2. 🍜 {{1}} {{2}}\n3. 🍵 {{3}} {{4}}\n4. 👗 (áo dài) a {{5}} {{6}}\n5. 🏘️ (phố cổ Hội An) the {{7}} {{8}}\n6. ☕ {{9}} {{10}}', 1],
-  ['aptis-a2/3', 'để gọi tên mỗi tranh. Ví dụ mẫu: 1 → a red flag.', 'để gọi tên mỗi hình, mỗi từ dùng một lần. Ví dụ mẫu: 1. 🚩 → a red flag.'],
-  ['aptis-a2/3', 'Biển 2 {{1}} · Biển 3 {{2}} · Biển 4 {{3}} · Biển 5 {{4}} · Biển 6 {{5}} · Biển 7 {{6}} · Biển 8 {{7}} · Biển 9 {{8}}', '2. 🚭 {{1}}\n3. 📵 {{2}}\n4. 🚫🏊 {{3}}\n5. 🚫🅿️ {{4}}\n6. ⚠️ {{5}}\n7. 🚶🟢 {{6}}\n8. 🚫🍔 {{7}}\n9. 🚫📷 {{8}}', 1],
-  ['aptis-a2/3', 'Ví dụ mẫu: 1 → Turn right.', 'Ví dụ mẫu: 1. ➡️ → Turn right.'],
+  ['aptis-a2ft/3', 'Tranh 2 {{1}} · Tranh 3 {{2}} · Tranh 4 {{3}} · Tranh 5 {{4}} · Tranh 6 {{5}} · Tranh 7 {{6}} · Tranh 8 {{7}} · Tranh 9 {{8}} · Tranh 10 {{9}} · Tranh 11 {{10}} · Tranh 12 {{11}}', '2. 😄 {{1}} · 3. 😠 {{2}} · 4. 🥶 {{3}} · 5. 🍴 {{4}} · 6. 😟 {{5}} · 7. 😢 {{6}} · 8. 🥵 {{7}} · 9. 😱 {{8}} · 10. 🥤 {{9}} · 11. 🥱 {{10}} · 12. 😣 {{11}}', 1],
+  ['aptis-a2ft/3', 'Nối từ với tranh 1–12. Ví dụ mẫu: tranh 1 → tired.', 'Chọn từ đúng với mỗi hình. Ví dụ mẫu: 1. 😴 → tired.'],
+  ['aptis-a2ft/3', '2. {{1}} {{2}}\n3. {{3}} {{4}}\n4. a {{5}} {{6}}\n5. the {{7}} {{8}}\n6. {{9}} {{10}}', '2. 🍜 {{1}} {{2}}\n3. 🍵 {{3}} {{4}}\n4. 👗 (áo dài) a {{5}} {{6}}\n5. 🏘️ (phố cổ Hội An) the {{7}} {{8}}\n6. ☕ {{9}} {{10}}', 1],
+  ['aptis-a2ft/3', 'để gọi tên mỗi tranh. Ví dụ mẫu: 1 → a red flag.', 'để gọi tên mỗi hình, mỗi từ dùng một lần. Ví dụ mẫu: 1. 🚩 → a red flag.'],
+  ['aptis-a2ft/3', 'Biển 2 {{1}} · Biển 3 {{2}} · Biển 4 {{3}} · Biển 5 {{4}} · Biển 6 {{5}} · Biển 7 {{6}} · Biển 8 {{7}} · Biển 9 {{8}}', '2. 🚭 {{1}}\n3. 📵 {{2}}\n4. 🚫🏊 {{3}}\n5. 🚫🅿️ {{4}}\n6. ⚠️ {{5}}\n7. 🚶🟢 {{6}}\n8. 🚫🍔 {{7}}\n9. 🚫📷 {{8}}', 1],
+  ['aptis-a2ft/3', 'Ví dụ mẫu: 1 → Turn right.', 'Ví dụ mẫu: 1. ➡️ → Turn right.'],
   ['aptis-b2/4', 'Nghe lần 3 và trả lời câu hỏi', 'Nghe lại và trả lời câu hỏi'],
   ['vstep-a2/11', 'Câu hỏi cần trợ động từ (QuASI).', 'Câu hỏi cần trợ động từ: từ để hỏi + do / does + chủ ngữ + động từ.'],
   ['vstep-a2/13', 'Câu hỏi cần did (QuASI).', 'Câu hỏi cần did: từ để hỏi + did + chủ ngữ + động từ nguyên mẫu.'],
@@ -364,7 +364,7 @@ const SUA_CHU = [
   ['vstep-b1/5', 'Chọn câu đúng với bạn, rồi tính điểm:', 'Đọc quiz và nhẩm câu đúng với bạn. Cách tính điểm:'],
   ['vstep-b1/5', 'Làm bài trắc nghiệm vui trước, cộng điểm, rồi trả lời câu hỏi bên cạnh.', 'Đọc quiz trước cho biết từ, rồi trả lời 5 câu hỏi về bài.'],
   ['vstep-b1/5', 'Đừng bỏ qua bước viết từng câu. Ghép 8 câu đó lại, bạn đã có gần đủ 120 từ.', 'Ở các hoạt động sau, bạn viết từng câu của bức thư. Ghép các câu đó lại là gần đủ 120 từ.'],
-  ['aptis-a2/6', '🕘 Listening: nghe đoạn ghi âm (mỗi đoạn 2 lần), không dừng. Core: 4 phút. Làm liền, không xem lại tài liệu. Hết giờ mới xem đáp án.', 'Nghe mỗi đoạn 2 lần, không dừng giữa chừng. Làm xong hết mới xem đáp án.'],
+  ['aptis-a2ft/6', '🕘 Listening: nghe đoạn ghi âm (mỗi đoạn 2 lần), không dừng. Core: 4 phút. Làm liền, không xem lại tài liệu. Hết giờ mới xem đáp án.', 'Nghe mỗi đoạn 2 lần, không dừng giữa chừng. Làm xong hết mới xem đáp án.'],
   ['vstep-b1/13', 'VSTEP B1 Nghe Phần 2 (8 câu)', 'VSTEP B1 Nghe Phần 2 (2 trong 3 đoạn, 8 câu)'],
   ['vstep-b1/2', 'I ___ my phone at the airport.', 'I ___ my phone at the airport yesterday.'],
   ['vstep-b1/2', 'the Nho Quế River was shining green', 'the Nho Quế River was bright green'],
@@ -372,19 +372,19 @@ const SUA_CHU = [
   ['vstep-b1/5', 'In Nói Phần 2 you choose ___ options.', 'In VSTEP Speaking Part 2, you choose ___ options.'],
   ['vstep-a2/9', 'comes into the streets', 'floods the streets'],
   ['vstep-a2/9', 'Câu nào ghét nhất?', 'Câu nào cho thấy người nói ghét việc này nhất?'],
-  ['aptis-a2/13', 'on the table in the living room, in its red bag', 'in the living room'],
-  ['aptis-a2/13', 'she knew the camera was big and black with a long lens, but she didn’t see it at dinner.', 'she described a camera she didn’t see.'],
-  ['aptis-a2/13', 'Tìm 3 chi tiết không khớp (3 chi tiết chính: nơi gặp, loại phim, cách về nhà). Mỗi', 'Tìm các chi tiết không khớp giữa hai lời kể. Mỗi'],
-  ['aptis-a2/13', ' (chấp nhận như chi tiết phụ)', ''],
+  ['aptis-a2ft/13', 'on the table in the living room, in its red bag', 'in the living room'],
+  ['aptis-a2ft/13', 'she knew the camera was big and black with a long lens, but she didn’t see it at dinner.', 'she described a camera she didn’t see.'],
+  ['aptis-a2ft/13', 'Tìm 3 chi tiết không khớp (3 chi tiết chính: nơi gặp, loại phim, cách về nhà). Mỗi', 'Tìm các chi tiết không khớp giữa hai lời kể. Mỗi'],
+  ['aptis-a2ft/13', ' (chấp nhận như chi tiết phụ)', ''],
   ['vstep-b2/7', 'Làm trong 5 phút, không xem lại bài cũ. Nên chia 2 lần: Phần 1–5 ngữ pháp và từ vựng (khoảng 40 phút), Phần 6–10 VSTEP Viết Task 2 (khoảng 80 phút).', 'Làm trong 5 phút, không xem lại bài cũ.'],
   ['vstep-b2/11', 'nghe liền 4 đoạn', 'nghe liền từ đầu tới cuối'],
-  ['aptis-a2/16', 'Chọn Y (Yuna), L (Lars) hoặc F (Fatima)', 'Chọn Yuna, Lars hoặc Fatima'],
-  ['aptis-a2/20', 'nằm ở đầu (B), giữa (M) hay cuối (E) bài phỏng vấn', 'nằm ở đầu, giữa hay cuối bài phỏng vấn'],
-  ['aptis-a2/9', '): Hi! I’m making a playlist', '):\nHi!\nI’m making a playlist'],
-  ['aptis-a2/9', 'after the party! Amara', 'after the party!\nAmara'],
-  ['aptis-a2/9', '**Phúc:** Hi Amara, Thanks for your email!', '**Phúc:**\nHi Amara,\nThanks for your email!'],
-  ['aptis-a2/9', 'on Sunday the 21st! See you, Phúc', 'on Sunday the 21st!\nSee you,\nPhúc'],
-  ['aptis-a2/9', 'theo công thức A-R-E (3 câu). Q: What do you like doing at the weekend? ✗ Football.', 'theo công thức A-R-E (3 câu).\nCâu hỏi: What do you like doing at the weekend?\nTrả lời quá ngắn: Football.'],
-  ['aptis-a2/5', 'What do you do at the weekend? ✗ Football. Cinema. Viết lại', 'What do you do at the weekend?\nTrả lời quá ngắn: Football. Cinema.\nViết lại'],
-  ['aptis-a2/7', '(tranh công viên B): ✗ Park. Woman.', '(tranh công viên B):\nPark. Woman.']
+  ['aptis-a2ft/16', 'Chọn Y (Yuna), L (Lars) hoặc F (Fatima)', 'Chọn Yuna, Lars hoặc Fatima'],
+  ['aptis-a2ft/20', 'nằm ở đầu (B), giữa (M) hay cuối (E) bài phỏng vấn', 'nằm ở đầu, giữa hay cuối bài phỏng vấn'],
+  ['aptis-a2ft/9', '): Hi! I’m making a playlist', '):\nHi!\nI’m making a playlist'],
+  ['aptis-a2ft/9', 'after the party! Amara', 'after the party!\nAmara'],
+  ['aptis-a2ft/9', '**Phúc:** Hi Amara, Thanks for your email!', '**Phúc:**\nHi Amara,\nThanks for your email!'],
+  ['aptis-a2ft/9', 'on Sunday the 21st! See you, Phúc', 'on Sunday the 21st!\nSee you,\nPhúc'],
+  ['aptis-a2ft/9', 'theo công thức A-R-E (3 câu). Q: What do you like doing at the weekend? ✗ Football.', 'theo công thức A-R-E (3 câu).\nCâu hỏi: What do you like doing at the weekend?\nTrả lời quá ngắn: Football.'],
+  ['aptis-a2ft/5', 'What do you do at the weekend? ✗ Football. Cinema. Viết lại', 'What do you do at the weekend?\nTrả lời quá ngắn: Football. Cinema.\nViết lại'],
+  ['aptis-a2ft/7', '(tranh công viên B): ✗ Park. Woman.', '(tranh công viên B):\nPark. Woman.']
 ];

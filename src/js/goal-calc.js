@@ -279,7 +279,7 @@
     let fitW = 0; if (kind === 'hopeless') fitW = Math.ceil(base0.selfH / (Math.max(hpd, 1) * DAYS)) + BUF;
 
     return {
-      ok: true, WS, haveD, needW, needD: needDays, needMin, needDay: ND ? nDay : 0, wd: wdN, ownW: wkOwn, exam, goal, now, done: !B.cl && B.doneN > 0 && !(B.appH + B.mockH > 0), nowFrom: gone ? '' : (LD.find((x) => x[0] === now) || [])[2] || '', pace, focus, hpd, W, days: DAYS, buffer: BUF, hb: HB, hd: HD, perWeek: PW,
+      ok: true, WS, haveD, needW, needD: needDays, needMin, needDay: ND ? nDay : 0, wd: wdN, ownW: wkOwn, exam, goal, now, done: !B.cl && B.doneN > 0 && !(B.appH + B.mockH > 0), nowFrom: gone ? '' : (LD.find((x) => x[0] === now) || [])[2] || '', pace, focus, hpd, W, days: DAYS, buffer: BUF, hb: HB, hbs: [...new Set(B.cs.filter((c) => !clsOf(c.id)).map((c) => Math.round(sesH(c, HB) * 10) / 10))].sort((a, b) => a - b) /* số giờ mỗi bài của các chặng trong lộ trình, vd [2, 3] */, hd: HD, perWeek: PW,
       doneN: B.doneN, courses: B.cs.map((c) => ({ id: c.id, sessions: +c.sessions || 0, hb: sesH(c, HB), perDay: +c.perDay || 0, doneN: Math.min(+c.doneN || 0, +c.sessions || 0), cls: !!clsOf(c.id), content: !!c.content || !!c.owned || !!c.ready, owned: !!c.owned })),
       cls: B.cl ? { cid: B.cl.cid, selfMin: num(B.cl.selfMin, 45), fee: num(B.cl.fee, 0) } : null,
       alt: alt && (() => { const w = spdW(alt); return !W || w <= W ? { pace: alt === normal ? 'mid' : alt === SPD.fast ? 'fast' : 'rush', sessions: alt.cs.reduce((t, c) => t + (+c.sessions || 0), 0), courses: alt.cs.map((c) => c.id), cls: !!alt.cl, weeks: w, fast: alt !== normal, owned: alt.cs.every((c) => c.owned) } : null; })(),

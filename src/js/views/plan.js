@@ -26,9 +26,9 @@
   /* Một việc trong lộ trình, theo khóa: s:buổi, p:đề luyện, pr:làm lại đề, m1/m2:nửa đầu/nửa sau đề thi thử, q:luyện nhanh, d:luyện dạng, r:ôn nhẹ */
   /* Buổi học chia theo phần, nối tiếp nhau cho đầy số phút mỗi ngày: khóa việc là s:<buổi> hoặc s:<buổi>:<phần đầu>-<phần cuối> (đếm từ 0).
      Số phút mỗi phần lấy từ A.partMins (views/pages.js): cộng cả chặng đúng bằng số buổi × số giờ một buổi của tư vấn, nên lúc tư vấn nói kịp thì ở đây cũng kịp; nhịp học thật (A.pace) chỉnh thêm */
-  const SM = () => (+(A.GOAL || {}).hoursPerSession || 2) * 60, MOCKM = () => (+(A.GOAL || {}).hoursPerMock || 3) * 60, pf = () => (A.pace ? A.pace.factor() : 1);
+  const SM = (c) => A.HBM(c), MOCKM = () => (+(A.GOAL || {}).hoursPerMock || 3) * 60, pf = () => (A.pace ? A.pace.factor() : 1);
   const raw = (s) => { const M = A.partMins(s), f = pf(); return M && M.map((m) => m * f); };
-  const lenOf = (s, a, b) => { const M = raw(s); return !M ? SM() * pf() : (a == null ? M : M.slice(a, b + 1)).reduce((x, y) => x + y, 0); };
+  const lenOf = (s, a, b) => { const M = raw(s); return !M ? SM(A.courseOfSession(s.id)) * pf() : (a == null ? M : M.slice(a, b + 1)).reduce((x, y) => x + y, 0); };
   const r5 = (m) => Math.max(5, Math.round(m / 5) * 5);
   const partsDone = (s, a, b) => { const L = store.get().lessons[s.id] || {}; if (L.done) return true; for (let i = a; i <= b; i++) if (!A.partFull(s.parts[i], (L.parts || {})[i])) return false; return true; };
   function task(key) {
@@ -239,7 +239,7 @@
       hetHan: thieu > 0 ? { ngay: uE.end, n: thieu, cid: uE.cid || 'app' } : null,
       khoaHet: legs().find((id) => A.courseAccess(id) === 'exp') || '',
       nhip: pf !== 1 ? { that: A.pace.mins(A.sesMins(my)), du: A.sesMins(my) } : null, /* thời lượng bài học đã chỉnh theo nhịp học thật (pace.js) */
-      gioBuoi: A.lessonMins(my) <= SM() * 0.75 ? SM() : 0,
+      gioBuoi: A.lessonMins(my) <= SM(my) * 0.75 ? SM(my) : 0,
       muc: (A.targetField().label ? A.targetField().label + ' ' : '') + (legs().length ? A.goalLegs(A.findCourse(A.myCourse()).exam).goal : A.targetField().val),
       ph: phases(pj), nghiNay: !pl.wd.includes(td.getDay()), ngay: fut.days.map(vA), truoc: f0 ? { d: f0.d, t: task(f0.keys.find((k) => k !== 'q') || 'q') } : null
     };

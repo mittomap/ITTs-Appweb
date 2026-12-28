@@ -121,7 +121,7 @@ function DanhSachBai({ c, du, doiDu, moKhoa }: { c: KhoaHoc; du: boolean; doiDu:
     moHet = A.store.get().unlockAll || cuoiMo > (i0 < 0 ? S.length : i0) + 3,
     k = (moHet && i0 >= 0 ? i0 : cuoiMo) + 4,
     b = gon && S.length > k + 2 ? k : S.length,
-    con = b < S.length || (gon && UP.length > 2); /* bài sắp mở (TOEIC) cũng nằm sau nút Xem đủ */
+    con = b < S.length || (gon && UP.length > 2 && c.format === 'video'); /* TOEIC: bài sắp mở nằm sau nút Xem đủ. Chặng khác hiện luôn cả lộ trình, vd APTIS A1 → A2 bình thường đủ 36 bài (anh 28/12/2026) */
   const nut = (chu: string) => (
     <button type="button" className="btn b-o" data-allses="" style={{ alignSelf: 'center' }} onClick={(e) => doiDu(e.currentTarget)}>
       {chu}

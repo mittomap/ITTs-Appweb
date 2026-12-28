@@ -53,11 +53,20 @@
     'aptis-a2': {
       name: 'APTIS A1 → A2, học nền', from: 'A1', to: 'A2',
       who: 'Bạn có kết quả kiểm tra đầu vào chưa đủ điểm vào chặng B1.',
-      focus: ['Ngữ pháp, từ vựng A1–A2 theo English File', 'Mỗi bài 1 phần làm quen dạng đề Aptis bấm giờ', 'Core mini-test tích lũy mỗi bài', 'Ghi âm Nói hằng tuần, giữ danh sách lỗi'],
+      focus: ['Ngữ pháp, từ vựng A1–A2 theo English File, học từng ý một trong 36 bài', 'Đủ 5 phần thi Aptis: Core, Đọc, Nghe, Nói, Viết', 'Nói, Viết: ghi âm, viết rồi tự chấm theo bài mẫu', '6 bài Revise and Check để ôn và làm bài bấm giờ'],
       can: ['Dùng đúng ngữ pháp A1–A2 và khoảng 1.000 từ thông dụng', 'Làm chắc Đọc Part 1–2, tìm được ai nghĩ gì trong bài ngắn', 'Bắt đúng số, giờ, giá, địa điểm khi nghe', 'Nói đủ ý, đúng giờ Part 1 (30 giây) và Part 2 (45 giây)', 'Làm đúng Viết Part 1–2, viết email thân mật khoảng 50 từ'],
       booksHead: 'Bài học soạn theo', books: 'English File Elementary (Oxford) và tài liệu Aptis của The Tutors. Bài đã có sẵn trong app, bạn không cần mua sách.',
+      checks: [['Bài 18', 'Kiểm tra giữa chặng'], ['Bài 35', 'Mini Test Core, Đọc, Nghe'], ['Bài 36', 'Mini Test Nói, Viết và tổng kết chặng']],
+      next: 'Lên chặng B1 khi Core từ 30/50, Nói và Viết Part 1–2 đủ ý, đúng giờ.'
+    },
+    'aptis-a2ft': {
+      name: 'APTIS A1 → A2, tốc độ nhanh', from: 'A1', to: 'A2',
+      who: 'Bạn đã học tiếng Anh trước đây, muốn lấy lại nền A2 trong ít bài hơn.',
+      focus: ['Ngữ pháp, từ vựng A1–A2 theo English File, gộp trong 24 bài', 'Mỗi bài 1 phần làm quen dạng đề Aptis bấm giờ', 'Core mini-test tích lũy mỗi bài'],
+      can: ['Đầu ra như tốc độ bình thường của chặng A1 → A2'],
+      booksHead: 'Bài học soạn theo', books: 'English File Elementary (Oxford) và tài liệu Aptis của The Tutors. Bài đã có sẵn trong app, bạn không cần mua sách.',
       checks: [['Bài 12', 'Kiểm tra giữa khóa'], ['Bài 22–23', 'Mini Test trên máy'], ['Bài 24', 'Tổng kết, xét lên B1']],
-      next: 'Lên khóa B1 khi Core từ 30/50, Nói và Viết Part 1–2 đủ ý, đúng giờ.'
+      next: 'Lên chặng B1 khi Core từ 30/50, Nói và Viết Part 1–2 đủ ý, đúng giờ.'
     },
     'aptis-b1': {
       name: 'APTIS A2 → B1', from: 'A2', to: 'B1',
@@ -89,7 +98,7 @@
   };
   /* Buổi 3 trở đi của khóa B1 lấy theo lộ trình thật, đang cập nhật bài tự học */
   A.VSTEP_UPCOMING = A.SYLLABUS['vstep-b1'].slice(A.VSTEP_SESSIONS.length).map((x) => ({ no: x[0], title: x[1], focus: x[2] }));
-  A.PATHS = { VSTEP: ['vstep-a2', 'vstep-b1', 'vstep-b2'] /* lộ trình theo Sheet sale 17/12/2026; B1 Cấp tốc là đường nhanh thay cho B1, bán khóa lẻ, không nằm trong lộ trình (Trọn bộ có gồm khóa này không: chờ anh) */, APTIS: ['aptis-a2', 'aptis-b1', 'aptis-b1ft', 'aptis-b2'] };
+  A.PATHS = { VSTEP: ['vstep-a2', 'vstep-b1', 'vstep-b2'] /* lộ trình theo Sheet sale 17/12/2026; B1 Cấp tốc là đường nhanh thay cho B1, bán khóa lẻ, không nằm trong lộ trình (Trọn bộ có gồm khóa này không: chờ anh) */, APTIS: ['aptis-a2', 'aptis-a2ft', 'aptis-b1', 'aptis-b1ft', 'aptis-b2'] };
   /* Thứ tự kỳ thi (A.examList: trang chọn lộ trình, Hồ sơ, Luyện tập...). Anh 22/12/2026 bỏ các kiểu sơ đồ lộ trình ở trang Khóa học (A, D, E),
      chỉ còn bán theo mục tiêu (A.GOAL), nên các ô kiểu trang, đang duyệt, lời khuyên, khóa sắp có cũ đã gỡ. Sửa ở admin › Thông tin kỳ thi › Thứ tự kỳ thi */
   A.COURSE_MAP = {

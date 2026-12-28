@@ -669,7 +669,7 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
           ))}
         </div>
       </div>
-      <p className="gl-note">{dien((R.cls && X().noteCls) || X().note, { hb: so(R.hb), hd: so(R.hd) })}</p>
+      <p className="gl-note">{dien((R.cls && X().noteCls) || X().note, { hb: R.cls ? so(R.hb) : R.hbs.map(so).join(' đến '), hd: so(R.hd) })}</p>
     </>
   );
 }

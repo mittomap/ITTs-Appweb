@@ -805,6 +805,7 @@ export interface AppCu {
   sesLen(c: KhoaHoc): string;
   sesW(c: KhoaHoc): string;
   lessonMins(c: KhoaHoc): number;
+  HBM(c: KhoaHoc): number;
   pass(): number;
   upcomingOf(khoa: string): { no: number; title: string; focus: string }[];
   guestTrim<T>(L: T[], mo: (s: T) => boolean): { show: T[]; more: number };

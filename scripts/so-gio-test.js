@@ -9,7 +9,7 @@ let bad = 0; const check = (ok, t, x) => { if (!ok) { bad++; console.log('LỖI 
   await pg.goto(B + 'index.html', { waitUntil: 'load' }); await pg.waitForFunction(() => window.App && App.COURSES && App.goalLegWeeks);
   await pg.evaluate(async () => { for (const c of App.COURSES) { const h = App.sessionsWait && App.sessionsWait(c.id); if (h) await new Promise((r) => { const t = setInterval(() => { if (!App.sessionsWait(c.id)) { clearInterval(t); r(); } }, 60); setTimeout(r, 8000); }); } });
   /* 1) Cộng mọi phần của chặng = số buổi đang mở × số giờ một buổi của tư vấn */
-  const R = await pg.evaluate(() => App.COURSES.filter((c) => App.courseHasLessons(c)).map((c) => { const S = App.sessionsOf(c.id), hb = App.GOAL.hoursPerSession * 60, t = S.reduce((n, s) => n + (App.partMins(s) || [hb]).reduce((a, b) => a + b, 0), 0); return { id: c.id, n: S.length, t: Math.round(t), want: S.length * hb, ses: App.sesMins(c), hb }; }));
+  const R = await pg.evaluate(() => App.COURSES.filter((c) => App.courseHasLessons(c)).map((c) => { const S = App.sessionsOf(c.id), hb = (+c.hours ? c.hours / c.sessions : App.GOAL.hoursPerSession) * 60, t = S.reduce((n, s) => n + (App.partMins(s) || [hb]).reduce((a, b) => a + b, 0), 0); return { id: c.id, n: S.length, t: Math.round(t), want: S.length * hb, ses: App.sesMins(c), hb }; }));
   check(R.length >= 6, 'đọc được các chặng có bài', R.length);
   R.forEach((r) => check(Math.abs(r.t - r.want) <= 1 && r.ses === r.hb, `${r.id}: tổng phút các phần bằng ${r.n} buổi × ${r.hb} phút`, r));
   /* 2) Lộ trình: mỗi ngày không vượt giờ đã chọn; số ngày học gần bằng số giờ của tư vấn */

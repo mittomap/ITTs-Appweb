@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 679c2aa01eb987f3 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 563208d10cc8cf49 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -2424,7 +2424,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Html, { h: A.curBtn(c.id) })
         ] }, i)) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "gl-note", children: dien(R.cls && X().noteCls || X().note, { hb: so(R.hb), hd: so(R.hd) }) })
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "gl-note", children: dien(R.cls && X().noteCls || X().note, { hb: R.cls ? so(R.hb) : R.hbs.map(so).join(" đến "), hd: so(R.hd) }) })
     ] });
   }
   function BoTuVan({ M, nhan }) {
@@ -2941,7 +2941,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("b", { children: t5("durWkCls", { buoi: c.sessions, tuan: Math.ceil(c.sessions / lop.lop) }) }),
         /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { children: t5("curClass", lop) })
       ] });
-    const h = A.myHpd(), gm = Math.round(h * 60), de = A.goalMockWeeks ? A.goalMockWeeks(c.id, h) : 0, buoi = (+(A.GOAL.hoursPerSession || 0) || 2) * 60, bai = A.lessonMins(c), gio = gm % 60 ? (gm > 60 ? Math.floor(gm / 60) + " giờ " : "") + gm % 60 + " phút" : gm / 60 + " giờ";
+    const h = A.myHpd(), gm = Math.round(h * 60), de = A.goalMockWeeks ? A.goalMockWeeks(c.id, h) : 0, buoi = A.HBM(c), bai = A.lessonMins(c), gio = gm % 60 ? (gm > 60 ? Math.floor(gm / 60) + " giờ " : "") + gm % 60 + " phút" : gm / 60 + " giờ";
     return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("b", { children: t5("durWk", { buoi: c.sessions, tuan: A.goalLegWeeks(c.id, h) }) + (de ? ", " + t5("durMock", { tuan: de }) : "") }),
       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { children: t5("durWkSub", { gio, ngay: +(A.GOAL.daysPerWeek || 0) || 6 }) + (bai <= buoi * 0.75 ? " " + t5("durWkApp", { phut: bai, tong: buoi / 60 }) : "") })
@@ -3121,7 +3121,7 @@
   }
   function DanhSachBai({ c, du, doiDu, moKhoa }) {
     const S = A.sessionsOf(c.id), UP = A.upcomingOf(c.id), G3 = khach2(), gt = A.guestTrim(S, (s) => A.sessionOpen(c.id, s.id)), cuoiMo = S.reduce((n, s, i) => A.sessionOpen(c.id, s.id) && A.sessionUnlocked(i, S) ? i : n, 0), n0 = baiToi(c), i0 = n0 ? S.indexOf(n0) : -1, gon2 = !G3 && !du;
-    const a = gon2 && i0 > 3 ? i0 - 1 : 0, moHet = A.store.get().unlockAll || cuoiMo > (i0 < 0 ? S.length : i0) + 3, k = (moHet && i0 >= 0 ? i0 : cuoiMo) + 4, b = gon2 && S.length > k + 2 ? k : S.length, con2 = b < S.length || gon2 && UP.length > 2;
+    const a = gon2 && i0 > 3 ? i0 - 1 : 0, moHet = A.store.get().unlockAll || cuoiMo > (i0 < 0 ? S.length : i0) + 3, k = (moHet && i0 >= 0 ? i0 : cuoiMo) + 4, b = gon2 && S.length > k + 2 ? k : S.length, con2 = b < S.length || gon2 && UP.length > 2 && c.format === "video";
     const nut = (chu2) => /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("button", { type: "button", className: "btn b-o", "data-allses": "", style: { alignSelf: "center" }, onClick: (e) => doiDu(e.currentTarget), children: chu2 });
     return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "path", children: [
       a ? nut(t6("ckPrev", { n: a })) : null,

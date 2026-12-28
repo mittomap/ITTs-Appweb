@@ -1,9 +1,48 @@
 /* Lộ trình từng buổi các khóa APTIS, theo "Syllabus Aptis tổng hợp (nội bộ)":
-   GĐ1 Foundation (aptis-a2), GĐ2 B1 Target (aptis-b1), B1 Fast Track (aptis-b1ft), GĐ3 B2 (aptis-b2).
+   GĐ1 Foundation (aptis-a2ft, 24 bài, tốc độ Nhanh), GĐ2 B1 Target (aptis-b1), B1 Fast Track (aptis-b1ft), GĐ3 B2 (aptis-b2).
+   Chặng A1 → A2 tốc độ Bình thường (aptis-a2, 36 bài) theo Khung 9 chặng Aptis, chốt 28/12/2026.
    Mỗi dòng: [buổi, tên buổi, mục tiêu, loại learn | review | test]. Nội dung buổi ở data/sessions-aptis-*.js (số buổi khớp cột 1). */
 (function (A) {
   A.SYLLABUS = A.SYLLABUS || {};
   A.SYLLABUS["aptis-a2"] = [
+    [1,"Hello, everybody · A world of sport","Chào hỏi, giới thiệu tên và quê quán với be, nói ngày trong tuần, số 0–100, quốc gia và quốc tịch, trả lời Nói P1 trong 30 giây.","learn"],
+    [2,"Open your books","Đánh vần tên, email, dùng đúng my, your, his, her và điền biểu mẫu Viết P1, mỗi câu 1–5 từ.","learn"],
+    [3,"Your desk and you · Made in the USA","Gọi tên và tả đồ vật với a/an, số nhiều, in/on/under, tính từ, viết 20–30 từ trong 7 phút (Viết P2) và chọn tiêu đề cho đoạn ngắn.","learn"],
+    [4,"Don’t worry. Be happy!","Nói cảm xúc, dùng câu mệnh lệnh và Let’s, viết tin nhắn, ghi chú ngắn để chuẩn bị cho Viết P2–P3.","learn"],
+    [5,"Revise and Check 1&2","Ôn be, tính từ sở hữu, số nhiều, tính từ, câu mệnh lệnh; làm Nghe P1, Nói P1, Viết P1 bấm giờ.","review"],
+    [6,"Great Britain? · Goodbye to the office?","Nói về công việc, việc học bằng hiện tại đơn, do/does; chọn 1 trong 3 từ điền vào tin nhắn (Đọc P1), ghép từ với định nghĩa.","learn"],
+    [7,"Are you a ‘dog person’?","Đặt câu hỏi đúng trật tự từ, dùng từ để hỏi và trả lời Nói P1 có lý do.","learn"],
+    [8,"Who’s that in the photo?","Nói về gia đình với ’s và Whose…?, viết 20–30 từ về gia đình (Viết P2).","learn"],
+    [9,"Eat, sleep, repeat","Kể một ngày của mình với in/on/at, nghe đúng giờ, ngày, số, giá (Nghe P1).","learn"],
+    [10,"Blue Zones","Dùng trạng từ tần suất đúng chỗ, nói về các tháng, trả lời How often…? trong Nói P1.","learn"],
+    [11,"Revise and Check 3&4","Ôn hiện tại đơn, câu hỏi, sở hữu cách, giới từ, trạng từ tần suất; làm Đọc P1, Nghe P1, Nói P1, Viết P2 bấm giờ.","review"],
+    [12,"Sing me a song","Nói mình làm được và không làm được gì với can/can’t, làm câu Core ngữ pháp về can.","learn"],
+    [13,"What a noise!","Tả tranh trong 45 giây bằng hiện tại tiếp diễn (Nói P2), nghe đoán tình huống từ manh mối.","learn"],
+    [14,"A city for all seasons","Phân biệt hiện tại đơn và hiện tại tiếp diễn, nói về thời tiết, trả lời ngắn trên mạng xã hội (Viết P3).","learn"],
+    [15,"A traditional story","Dùng đại từ tân ngữ và dựa vào he/him, it, they để sắp xếp câu (Đọc P2).","learn"],
+    [16,"I don’t like Mondays · Making music","Nói sở thích với like/love/hate + V-ing, nói ngày tháng, làm quen Đọc P3: ai nghĩ gì.","learn"],
+    [17,"Revise and Check 5&6","Ôn can, hiện tại tiếp diễn, đại từ tân ngữ, like + V-ing; làm Đọc P2–P3, Nghe P1, Nói P1, Viết P2 bấm giờ.","review"],
+    [18,"Kiểm tra giữa chặng","Làm bài kiểm tra gồm Core, Đọc P1–P2, Nghe P1, Nói P1–P2, Viết P1–P2 trên máy để biết phần nào cần học lại.","test"],
+    [19,"This is me · Small mistake, big problem","Kể chuyện đã qua với was/were và quá khứ đơn có quy tắc, xếp câu tiểu sử theo thời gian (Đọc P2).","learn"],
+    [20,"Happy New Year","Dùng quá khứ đơn của go, have, get; nói về một ngày đã qua (Nói P1), viết kể kỳ nghỉ (Viết P2).","learn"],
+    [21,"A murder in the family","Kể và hỏi về sự việc trong quá khứ, suy luận thái độ, ý ngầm trong Đọc P3, Nghe P3.","learn"],
+    [22,"A house with a history · Do you believe in ghosts?","Tả nhà cửa với there is/are, there was/were, so sánh 2 tranh (Nói P3), viết tả nơi ở (Viết P2).","learn"],
+    [23,"Revise and Check 7&8","Ôn quá khứ đơn, there is/was; làm Đọc P2–P3, Nghe P1, Nói P1, Viết P2 bấm giờ.","review"],
+    [24,"What’s for dinner? · White gold","Nói về đồ ăn, số lượng với some/any, how much/how many, nối 4 người nói với thông tin (Nghe P2).","learn"],
+    [25,"Quizzes and quizzers","So sánh hơn, đọc số lớn, so sánh và nêu lựa chọn trong Nói P3.","learn"],
+    [26,"Top of the list","So sánh nhất, nói về địa điểm, công trình, tìm ý chính của từng đoạn (Đọc P4).","learn"],
+    [27,"In the footsteps of Marco Polo · The cards don’t lie","Nói kế hoạch, dự đoán với be going to, viết email thân mật khoảng 50 từ (Viết P4).","learn"],
+    [28,"Revise and Check 9&10","Ôn danh từ đếm được, lượng từ, so sánh, be going to; làm Đọc P4, Nghe P2, Nói P1 và P3, Viết P4 bấm giờ.","review"],
+    [29,"Culture shock","Mô tả cách làm việc bằng trạng từ, làm Đọc P3 đủ 4 người, 7 câu hỏi.","learn"],
+    [30,"It’s on my list","Nói mong muốn, dự định với want to, hope to, tránh bẫy trùng từ khóa trong Đọc P3.","learn"],
+    [31,"Download the app","Dùng the đúng chỗ, nói về điện thoại và ứng dụng, dựa vào a → the để sắp xếp câu (Đọc P2).","learn"],
+    [32,"It’s a classic!","Kể trải nghiệm bằng hiện tại hoàn thành, làm quen Nói P4.","learn"],
+    [33,"Let’s go out for dinner! · National treasures","Chọn hiện tại hoàn thành hay quá khứ đơn, nói 2 phút về một trải nghiệm (Nói P4), chọn 7 tiêu đề cho 7 đoạn (Đọc P4).","learn"],
+    [34,"Revise and Check 11&12","Ôn trạng từ, to V, mạo từ, hiện tại hoàn thành; làm Đọc P3, Nghe P2, Nói P4, Viết P2 bấm giờ.","review"],
+    [35,"Mini Test 1: Core, Đọc, Nghe","Làm Core, Đọc, Nghe theo đúng thời gian thi trên máy và tự giải thích câu sai.","test"],
+    [36,"Mini Test 2: Nói, Viết · Tổng kết chặng","Làm Nói P1–P3, Viết P1–P4 trên máy, tự chấm theo bài mẫu và xem mình đã sẵn sàng lên chặng B1 chưa.","test"]
+  ];
+  A.SYLLABUS["aptis-a2ft"] = [
     [1,"Làm quen lớp + Thông tin bản thân","Giới thiệu tên, quê, tuổi, số điện thoại bằng động từ be và trả lời 3 câu hỏi cá nhân Nói P1 trong 30 giây mỗi câu.","learn"],
     [2,"Email, đồ vật quanh ta","Hỏi và trả lời với be, dùng đúng a/an và danh từ số nhiều, điền form câu lạc bộ (Viết P1 1–5 từ, Viết P2 20–30 từ).","learn"],
     [3,"Tính từ, câu mệnh lệnh","Tả đồ vật bằng tính từ + danh từ, dùng very/quite và câu mệnh lệnh, tìm câu chủ đề và chọn tiêu đề cho đoạn ngắn (Đọc P4).","learn"],

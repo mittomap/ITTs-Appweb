@@ -266,12 +266,13 @@
      SỐ GIỜ MỘT NGUỒN (vòng 3, 23/12/2026): tư vấn tính mỗi buổi GOAL.hoursPerSession giờ (học trên app + ôn, làm bài tập). Mọi màn nói số phút của phần, buổi, chặng đọc từ
      bốn hàm dưới đây: A.HBM (phút một buổi), A.partMins (phút từng phần), A.sesOwnMins (phút của một buổi), A.sesMins (một buổi của chặng). Buổi dài buổi ngắn vẫn khác nhau,
      nhưng cộng cả chặng thì đúng bằng số buổi × số giờ một buổi như tư vấn. A.lessonMins giữ nghĩa cũ: riêng phần bài soạn trên app. Kiểm: scripts/so-gio-test.js */
-  A.HBM = () => (+(A.GOAL || {}).hoursPerSession || 2) * 60;
+  /* Khóa có tổng số giờ thiết kế riêng (hours, vd APTIS A1 → A2 bình thường 36 bài × 3 giờ) thì chia đều cho số bài, như sesH ở goal-calc.js */
+  A.HBM = (c) => { const x = c && typeof c === 'object' ? c : c && A.findCourse(c); return (x && +x.hours > 0 && +x.sessions > 0 ? +x.hours / +x.sessions : +(A.GOAL || {}).hoursPerSession || 2) * 60; };
   const pSum = (s) => { const M = (s.parts || []).map((p) => +p.mins || 0); return M.length && M.every((m) => m > 0) ? M.reduce((a, b) => a + b, 0) : 0; }, SCL = {};
-  A.partScale = (cid) => { const c = SCL[cid], now = Date.now(); if (c && now - c.at < 500) return c.k; const L = A.sessionsOf(cid).map(pSum).filter(Boolean), t = L.reduce((a, b) => a + b, 0), k = t ? L.length * A.HBM() / t : 1; SCL[cid] = { at: now, k }; return k; };
+  A.partScale = (cid) => { const c = SCL[cid], now = Date.now(); if (c && now - c.at < 500) return c.k; const L = A.sessionsOf(cid).map(pSum).filter(Boolean), t = L.reduce((a, b) => a + b, 0), k = t ? L.length * A.HBM(cid) / t : 1; SCL[cid] = { at: now, k }; return k; };
   A.partMins = (s) => { if (!pSum(s)) return null; const k = A.partScale(A.courseOfSession(s.id)); return s.parts.map((p) => p.mins * k); };
-  A.sesOwnMins = (s) => { const M = A.partMins(s); return M ? Math.max(5, Math.round(M.reduce((a, b) => a + b, 0) / 5) * 5) : A.HBM(); };
-  A.sesMins = (c) => { const x = c && typeof c === 'object' ? c : A.findCourse(c); return Math.max((x && +x.mins) || 0, A.HBM()); };
+  A.sesOwnMins = (s) => { const M = A.partMins(s); return M ? Math.max(5, Math.round(M.reduce((a, b) => a + b, 0) / 5) * 5) : A.HBM(A.courseOfSession(s.id)); };
+  A.sesMins = (c) => { const x = c && typeof c === 'object' ? c : A.findCourse(c); return Math.max((x && +x.mins) || 0, A.HBM(x)); };
   /* Số phần của mỗi buổi, lấy từ bài thật (câu giới thiệu ở trang chặng) */
   A.partsTx = (c) => { const N = A.sessionsOf(c.id).map((s) => (s.parts || []).length).filter(Boolean); if (!N.length) return ''; const a = Math.min(...N), b = Math.max(...N); return a === b ? String(a) : A.uiTx('partRange', { a, b }); };
   A.sesLen = (c, cap) => { const x = c && typeof c === 'object' ? c : A.findCourse(c), m = A.sesMins(x || c), t = m >= 60 && m % 60 === 0 ? m / 60 + ' giờ' : m + ' phút', s = t; return cap ? s[0].toUpperCase() + s.slice(1) : s; };

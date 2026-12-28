@@ -7,12 +7,14 @@ let bad = 0; const check = (ok, t, x) => { if (!ok) { bad++; console.log('LỖI 
 const quet = (p, web) => p.evaluate((W0) => {
   const G = W0 ? W0.G : App.GOAL, D = W0 ? W0.D : App.goalData(), err = {}, out = {}, dem = {}; let n = 0; const loi = (k, c) => { (err[k] = err[k] || []).push(c); };
   const C = (id) => D.COURSES.find((c) => c.id === id), DAY = G.daysPerWeek, CAP = G.mHpdCap, H = G.hpdOptions.filter((h) => h <= CAP), gio = App.goalHm;
+  /* Giờ học của một tốc độ: khóa có hours riêng thì theo hours, còn lại số bài × giờ mỗi bài */
+  const GH = (s, R, now, g, ex, ses) => { const LV = App.goalLadder(G, D, ex).map((x) => x[0]).concat(App.goalGoals(G, D, ex).map((x) => x[0])), rk = (x) => LV.indexOf(x), L = s.id === 'mid' ? D.PATHS[ex].map(C).filter((c) => c && !c.altOf && (rk(c.target) < 0 || rk(now) < 0 || (c.target !== now && rk(c.target) > rk(now))) && rk(c.target) <= rk(g)) : [C(s.cid)], du = L.reduce((t, c) => t + (+c.hours ? +c.hours - c.sessions * G.hoursPerSession : 0), 0); return ses * G.hoursPerSession + du; };
   for (const ex of App.goalExams(G, D)) for (const now of App.goalLadder(G, D, ex).map((x) => x[0])) for (const g of App.goalGoals(G, D, ex).map((x) => x[0])) for (const w of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17, 22, 26, 35, 52]) for (const h of H) for (const pace of ['mid', 'fast', 'rush']) {
     const R = App.goalCalc({ exam: ex, goal: g, now, weeks: w, hpd: h, pace }, G, D); if (!R.ok || !R.courses.length || R.goal !== g) continue; n++;
     const c = [ex, now, '→', g, w + ' tuần', h + ' giờ', pace].join(' '), S = App.goalSay(R, G), a = R.adv, moc = R.mocks * G.hoursPerMock;
     /* Tự tính tổng giờ, số tuần, giờ ít nhất của từng tốc độ */
-    const T = {}; R.speeds.forEach((s) => { const cl = (G.classes || []).find((x) => x.cid === s.cid), ses = s.id === 'mid' ? (s.id === R.pace ? R.courses.reduce((t, x) => t + x.sessions, 0) : s.sessions) : C(s.cid).sessions, lw = cl ? Math.ceil(ses / G.classPerWeek) : 0;
-      const tong = ses * G.hoursPerSession + moc + (cl ? lw * DAY * cl.selfMin / 60 : 0), cw = cl ? lw + Math.ceil(moc / (Math.max(cl.selfMin / 60, 0.5) * DAY)) : 0;
+    const T = {}; R.speeds.forEach((s) => { const cl = (G.classes || []).find((x) => x.cid === s.cid), ses = s.id === 'mid' ? (s.id === R.pace ? R.courses.reduce((t, x) => t + x.sessions, 0) : s.sessions) : C(s.cid).sessions, gH = GH(s, R, now, g, ex, ses), lw = cl ? Math.ceil(ses / G.classPerWeek) : 0;
+      const tong = gH + moc + (cl ? lw * DAY * cl.selfMin / 60 : 0), cw = cl ? lw + Math.ceil(moc / (Math.max(cl.selfMin / 60, 0.5) * DAY)) : 0;
       T[s.id] = { tong, cho: !cl || !w || cw + G.classWaitWeeks <= w, can: cl ? H.find((x) => x * DAY * lw >= ses * G.hoursPerSession + lw * DAY * cl.selfMin / 60 - 1e-6) : 0, kip: (x) => (cl ? (!w || cw <= w) && x * DAY * lw >= ses * G.hoursPerSession + lw * DAY * cl.selfMin / 60 - 1e-6 : !w || Math.ceil(tong / (x * DAY) - 1e-9) <= w) };
       if (Math.abs(s.total - tong) > 1) loi('tổng số giờ sai', c + ' ' + s.id + ' ' + s.total + ' / ' + tong); });
     const chang = (G.advMinWeeks || 0) * (T.mid && R.speeds.length > 1 ? 1 : R.courses.length), ngan = !!w && w < chang, it = (k) => (ngan ? 0 : H.find((x) => T[k].kip(x)) || 0), KS = Object.keys(T);
