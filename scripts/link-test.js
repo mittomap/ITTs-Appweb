@@ -70,7 +70,7 @@ const dup = MF.filter((f) => /\?v=\d{6}|dist\/hv-/.test(fs.readFileSync(path.joi
       await pa.goto('about:blank'); await pa.goto(G + 'mentor/lich-ca/'); await pa.waitForTimeout(700); ok(pa.url().indexOf(G + 'mentor/') === 0 && /Mentor/.test(await pa.title()), ten + ' Cổng Mentor mở thẳng: ' + await pa.title());
       /* Khung nhúng (như artifact) giữ #, vẫn đi lại được */
       await pa.goto('about:blank'); await pa.goto(G + 'version.json'); await pa.evaluate((g) => { document.body.innerHTML = `<iframe src="${g}index.html" style="width:1200px;height:700px"></iframe>`; }, G); await pa.waitForTimeout(1500);
-      const f = pa.frames()[1]; await f.evaluate(() => { location.hash = '#/thi-thu'; }); await pa.waitForTimeout(300); ok(/#\/thi-thu\/kho-de-vstep$/.test(f.url()), ten + ' khung nhúng giữ #');
+      const f = pa.frames()[1]; await f.evaluate(() => { location.hash = '#/thi-thu'; }); await f.waitForFunction(() => /kho-de-vstep$/.test(location.hash), null, { timeout: 10000 }).catch(() => 0); /* máy bận thì 300 ms chưa đủ */ ok(/#\/thi-thu\/kho-de-vstep$/.test(f.url()), ten + ' khung nhúng giữ #');
       const r4 = await p.request.get(G + 'dist/khong-co.js'); ok(r4.status() === 404, ten + ' file thiếu trả 404');
       await c.close();
     }
