@@ -414,7 +414,7 @@
       P(Q, 'Bán hàng', 'doi-gia', 'Đổi giá gói học',
         'Giá của từng số tháng nằm trong một bảng ở Bán hàng › Trang chọn lộ trình. Bạn gõ số mới vào ô là được.', [
           I('Giá gói app', 'Mỗi dòng một số tháng, mỗi cột một học phí. VSTEP và APTIS chung một cột; nhóm này sửa ở ô Kỳ thi chung một học phí.', 'css:tr:has([data-p=\'GOAL:["mTable","VSTEP",0]\'])'),
-          I('Giá App kèm Mentor', 'Giá trọn gói app và Mentor cùng số tháng. Mốc nào để 0 thì app không bán mốc đó.', 'css:tr:has([data-p=\'GOAL:["mCombo","VSTEP",0]\'])'),
+          I('Giá App kèm Mentor', 'Bảng nằm ngay dưới bảng giá gói app. Giá trọn gói app và Mentor cùng số tháng. Mốc nào để 0 thì app không bán mốc đó.', ''),
           I('Giá Mentor, module', 'Bạn sửa ở Bán hàng › Bảng giá, thẻ Mentor và thẻ Module. Giá của từng module được sửa ở trang của module đó.', '')
         ], 'Sau khi lưu, mở app xem trang thanh toán rồi xuất bản.', '#/chon-lo-trinh'),
       P(Q, 'Bán hàng', 'ma-gioi-thieu', 'Tạo mã giới thiệu',
