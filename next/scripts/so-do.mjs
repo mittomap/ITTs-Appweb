@@ -69,7 +69,7 @@ for (const r of await hoi('select q.lesson_id, t.test_type, q.block_path, q.ques
 const kho = {};
 for (const x of await hoi(`select t.exam, t.test_type loai, t.skill, count(distinct t.id)::int de, count(q.id)::int cau from tests t left join questions q on q.test_id = t.id group by 1, 2, 3 order by 1, 2, 4 desc`)) {
   const k = kho[x.exam] = kho[x.exam] || { de: 0, cau: 0, thi: 0, cauThi: 0, kn: [] }; if (x.loai === 'de') { k.de += x.de; k.cau += x.cau; k.kn.push([x.skill, x.de, x.cau]); } else { k.thi += x.de; k.cauThi += x.cau; } }
-const dem = (await hoi(`select (select count(*) from courses)::int khoa, (select count(*) from lessons)::int bai, (select count(*) from lesson_parts)::int phan, (select count(*) from questions where lesson_id is not null)::int cauBai, (select count(*) from questions where test_id is not null)::int cauDe, (select max(schema_version) from schema_migrations)::int pb`))[0];
+const dem = (await hoi(`select (select count(*) from courses)::int khoa, (select count(*) from lessons)::int bai, (select count(*) from lesson_parts)::int phan, (select count(*) from questions where lesson_id is not null)::int cauBai, (select count(*) from questions where test_id is not null)::int cauDe, (select count(*) from migrations.pgmigrations)::int pb`))[0];
 await c.end();
 
 /* ---------- Nội dung sửa ở admin: kiểu và giá trị mặc định lấy từ mã nguồn ---------- */
