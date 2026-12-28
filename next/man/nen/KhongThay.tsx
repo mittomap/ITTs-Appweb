@@ -38,6 +38,7 @@ dangKy('notFound', () => {
   const h = A.loc.hash;
   return {
     title: 'Không tìm thấy',
+    none: true, /* trợ lý bé biết trang này không có (assist-open.js) */
     than: <KhongThay rieng={/^#\/(thanh-toan\/don-hang|luyen-tap\/bai-mentor|dang-ky-thi)\//.test(h)} khu={KHU.find((x) => h.indexOf(x[0] + '/') === 0)} />,
   };
 });

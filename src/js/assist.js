@@ -105,8 +105,8 @@
   const open = (g, m, ex) => {
     const o = { ex: ex || m.ex || '', cid: ex && ex !== m.ex ? '' : m.cid || '', goal: ex && ex !== m.ex ? '' : m.goal || '', href: m.link && g === 'link' ? m.link[1] : '' }, ph = phone(), k = key; if (ex) { m.exams = null; m.ex = ex; m.said = true; m.clr = 0; L.push({ me: 1, t: ex }); } save(); if (ph) shut();
     going = 1; A.assistGoTo(g, o).then((r) => {
-      going = 0; if (r.stay || k !== KEY()) return; const t = A.assistSay(r), z = L[L.length - 1]; if (z && z.end && z.t === t) { if (ph) A.tutorSay(t); return; }
-      L.push({ t, end: 1, soft: 1, ex: r.o.ex, said: !!r.o.ex, cid: r.o.cid, goal: r.o.goal, pick: r.ok ? A.assistNext(r, byId, L.map((x) => x.id0).filter(Boolean)) : null, go: r.ok || g === 'link' ? [] : [g] }); save(); paint(); if (ph) A.tutorSay(t);
+      if (r.old) return; going = 0; if (r.stay || k !== KEY()) return; const t = A.assistSay(r), z = L[L.length - 1]; if (z && z.end && z.t === t) { if (ph) A.tutorSay(t); return; }
+      L.push({ t, end: 1, soft: 1, ex: r.o.ex, said: !!r.o.ex, cid: r.o.cid, goal: r.o.goal, pick: r.ok ? A.assistNext(r, byId, L.map((x) => x.id0).filter(Boolean)) : null, link: !r.ok && g === 'link' && (!r.why || r.why === 'load') ? m.link : undefined, go: r.why === 'login' ? ['!login'] : r.ok || r.why === 'khoa' || g === 'link' ? [] : [g] }); save(); paint(); if (ph) A.tutorSay(t);
     });
   };
   let nha = null; const shut = () => { if (nha) { nha(); nha = null; } if (!el) return; clearTimeout(busy); busy = 0; el.remove(); el = null; document.documentElement.classList.remove('as-open'); const b = back; back = null; if (b && b.isConnected) try { b.focus({ preventScroll: true }); } catch (x) { /* bỏ qua */ } };
