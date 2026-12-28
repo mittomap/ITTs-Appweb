@@ -78,6 +78,6 @@
     const r = el.getBoundingClientRect(), z = A.zf ? A.zf() : 1; if (e.clientY < r.bottom - 64 * z) return;
     el.scrollBy({ top: el.clientHeight * 0.7, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
-  if (document.fonts) document.fonts.ready.then(hen); /* chữ tải xong thì hàng rộng ra */
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(hen); /* chữ tải xong thì hàng rộng ra */
   hen();
 })();
