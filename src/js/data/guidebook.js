@@ -161,7 +161,7 @@
           I('Theo dạng, Đề mini', 'Theo dạng là luyện riêng một dạng bài. Đề mini là một kỹ năng đủ các dạng nhưng ngắn hơn đề thật.', 'css:.ltd-dau .sh-seg'),
           I('Lọc theo kỹ năng', 'Bạn chọn Nghe, Đọc, Viết hoặc Nói.', 'css:#pr-filter .filters'),
           I('Luyện nhanh 5 phút', 'App chọn 5 câu theo dạng bạn còn yếu, rất hợp để giữ chuỗi vào ngày bận. Dòng Nên luyện thêm bên dưới cho biết dạng câu yếu nhất, bạn bấm vào là luyện được ngay. Bảng điểm mạnh, yếu đầy đủ nằm ở trang Tiến độ.', 'daily'),
-          I('Thẻ dạng bài', 'Mỗi thẻ là một dạng bài, ghi số câu, thời gian mỗi đề và số đề bạn đã làm. Bấm Làm đề để vào đề kế tiếp, bấm Chọn đề để chọn đề khác.', 'css:.ltd .g-auto > :first-child'),
+          I('Thẻ dạng bài', 'Mỗi thẻ là một dạng bài, ghi số câu, thời gian mỗi bài và số bài bạn đã làm. Bấm Làm bài để vào bài kế tiếp, bấm Chọn bài để chọn bài khác.', 'css:.ltd .g-auto > :first-child'),
           I('Bấm giờ', 'Bình thường app không tính giờ, làm câu nào bạn bấm Kiểm tra là xem được lời giải câu đó. Nếu muốn làm như đi thi, bạn tích ô Bấm giờ.', 'timer'),
           I('Câu sai Luyện tập', 'Các câu sai trong đề luyện nằm ở đây, số bên cạnh là số câu còn sai.', 'text:Câu sai Luyện tập')
         ], '', '#/luyen-tap'),

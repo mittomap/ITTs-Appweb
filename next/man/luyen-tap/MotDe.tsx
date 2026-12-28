@@ -297,7 +297,7 @@ function Thanh({ M }: { M: MayDe }) {
       ve={A.url.kho(A.examOf(T))}
       nhan="Thoát bài luyện"
       chan={!done && !pm ? 'Bài làm dở được giữ trong tab này nhưng đồng hồ vẫn chạy khi bạn thoát. Khi hết giờ, bài tự nộp.' : undefined}
-      tren={`${A.skMeta(T.skill).name} · ${A.examOf(T)}`}
+      tren={[A.skMeta(T.skill).name, A.examOf(T), done && A.deGoc(T) ? A.uiTx('ltTrich', { de: A.deGoc(T)!.title }) : ''].filter(Boolean).join(' · ')}
       ten={T.title}
       baoLoi={{ where: T.title, ...A.duongDe(T), ask: !!T.qs }}
     >

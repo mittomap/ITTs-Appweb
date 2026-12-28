@@ -22,18 +22,20 @@ const xem = (d: DangLuyen): Muc[] =>
       diem: diemCao(x.id),
     };
   });
-/* Đề nên làm kế tiếp: đang làm dở, không thì đề đầu chưa làm, làm hết rồi thì đề điểm thấp nhất */
+/* Đề nên làm kế tiếp: đang làm dở, không thì đề đầu chưa làm (đề có câu vừa gặp ở Thi thử thì để sau), làm hết rồi thì đề điểm thấp nhất */
 const keTiep = (L: Muc[]) => {
   const M = L.filter((m) => m.mo);
-  return M.find((m) => m.dang) || M.find((m) => !m.xong) || [...M].sort((a, b) => a.diem - b.diem)[0];
+  return M.find((m) => m.dang) || M.find((m) => !m.xong && !A.daGap(m.x)) || M.find((m) => !m.xong) || [...M].sort((a, b) => a.diem - b.diem)[0];
 };
+/* Theo dạng là một bài nhỏ, đề mini mới gọi là đề */
+const donVi = (d: DangLuyen) => (d.mini ? 'đề' : 'bài');
 const soDe = (x: DeLuyen) => String(x.so || 0);
 
 /* Hộp chọn đề: mỗi ô một số, ô đã làm ghi điểm, ô chưa mở có ổ khóa */
 function chonDe(d: DangLuyen, L: Muc[], ky: string, gio: boolean) {
   const e = A.esc,
     o = (m: Muc) => {
-      const chu = m.dang ? t('tcGoing') : m.xong ? (m.diem >= 0 ? A.testBest(m.diem) : t('mixSelf')) : '',
+      const chu = m.dang ? t('tcGoing') : m.xong ? (m.diem >= 0 ? A.testBest(m.diem) : t('mixSelf')) : m.mo && A.daGap(m.x) ? t('ltDaGap') : '',
         nhan = `${d.ten} ${soDe(m.x)}${chu ? ', ' + chu : ''}`;
       return m.mo
         ? `<a class="ltd-o${m.dang ? ' dang' : m.xong ? ' xong' : ''}" href="${e(A.url.exam(m.x.id, !gio))}" aria-label="${e(nhan)}"><b>${soDe(m.x)}</b>${m.xong ? `<small>${m.diem >= 0 ? A.num1(m.diem) : A.icon.check(13)}</small>` : ''}</a>`
@@ -41,7 +43,7 @@ function chonDe(d: DangLuyen, L: Muc[], ky: string, gio: boolean) {
     };
   A.dialog({
     title: e(d.ten),
-    html: `<p class="muted">${e(L.some((m) => !m.mo) ? t('ltChonKhoa', { ky }) : t('ltChonS'))}</p><div class="ltd-luoi">${L.map(o).join('')}</div>`,
+    html: `<p class="muted">${e(L.some((m) => !m.mo) ? t('ltChonKhoa', { ky, don: donVi(d) }) : t('ltChonS', { don: donVi(d) }))}</p><div class="ltd-luoi">${L.map(o).join('')}</div>`,
     cls: 'ltd-hop',
   });
 }
@@ -84,15 +86,15 @@ export function TheoDang({
         tt={k && k.dang ? t('tcGoing') : ''}
         ten={d.ten}
         ta={d.ta}
-        so={[t(d.mini ? 'tcAbout' : 'tcMins', { phut: d.phut }), mo < L.length ? k && t('ltThu', { n: mo, tong: L.length }) : t('ltXong', { n, tong: L.length })]}
+        so={[t(d.mini ? 'tcAbout' : 'tcMins', { phut: d.phut }), mo < L.length ? k && t('ltThu', { n: mo, tong: L.length, don: donVi(d) }) : t('ltXong', { n, tong: L.length, don: donVi(d) })]}
         chan={
           k ? (
             <>
               <a className={'btn btn-sm ' + (k.dang ? 'b-r' : 'b-o')} data-start={k.x.id} href={A.url.exam(k.x.id, d.mini || !batGio(d.k))}>
-                {t(k.dang ? 'ltTiep' : k.xong ? 'ltLai' : 'ltLam', { n: soDe(k.x) })}
+                {t(k.dang ? 'ltTiep' : k.xong ? 'ltLai' : 'ltLam', { n: soDe(k.x), don: donVi(d) })}
               </a>
               <button type="button" className="ltd-chon" data-chon={d.k} onClick={() => chonDe(d, L, ky, !d.mini && batGio(d.k))}>
-                {t('ltChon')}
+                {t('ltChon', { don: donVi(d) })}
               </button>
             </>
           ) : null

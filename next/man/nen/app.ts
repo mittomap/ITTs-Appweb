@@ -1185,6 +1185,8 @@ export interface AppCu {
   daLuyen(T: DeThi): number;
   deGiu(T: DeThi): boolean;
   deTam(ky: string): boolean;
+  deGoc(x: { id: string }): { id: string; title: string } | null; /* đề Thi thử mà đề luyện này trích ra */
+  daGap(x: { id: string }): boolean; /* đã nộp đề Thi thử đó */
   guestCan(loai: string, id: string): boolean;
   clk: {
     cheated(f: unknown): boolean;

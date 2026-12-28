@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 0b79631ce77a86a7 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 00fed3db845bea67 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3711,17 +3711,18 @@
   });
   var keTiep = (L) => {
     const M = L.filter((m) => m.mo);
-    return M.find((m) => m.dang) || M.find((m) => !m.xong) || [...M].sort((a, b) => a.diem - b.diem)[0];
+    return M.find((m) => m.dang) || M.find((m) => !m.xong && !import_app19.A.daGap(m.x)) || M.find((m) => !m.xong) || [...M].sort((a, b) => a.diem - b.diem)[0];
   };
+  var donVi = (d) => d.mini ? "đề" : "bài";
   var soDe = (x) => String(x.so || 0);
   function chonDe(d, L, ky, gio2) {
     const e = import_app19.A.esc, o2 = (m) => {
-      const chu17 = m.dang ? t2("tcGoing") : m.xong ? m.diem >= 0 ? import_app19.A.testBest(m.diem) : t2("mixSelf") : "", nhan = `${d.ten} ${soDe(m.x)}${chu17 ? ", " + chu17 : ""}`;
+      const chu17 = m.dang ? t2("tcGoing") : m.xong ? m.diem >= 0 ? import_app19.A.testBest(m.diem) : t2("mixSelf") : m.mo && import_app19.A.daGap(m.x) ? t2("ltDaGap") : "", nhan = `${d.ten} ${soDe(m.x)}${chu17 ? ", " + chu17 : ""}`;
       return m.mo ? `<a class="ltd-o${m.dang ? " dang" : m.xong ? " xong" : ""}" href="${e(import_app19.A.url.exam(m.x.id, !gio2))}" aria-label="${e(nhan)}"><b>${soDe(m.x)}</b>${m.xong ? `<small>${m.diem >= 0 ? import_app19.A.num1(m.diem) : import_app19.A.icon.check(13)}</small>` : ""}</a>` : `<button type="button" class="ltd-o khoa" data-testbuy="${e(ky)}" aria-label="${e(nhan + ", " + t2("ltKhoa"))}"><b>${soDe(m.x)}</b>${import_app19.A.icon.lock(13)}</button>`;
     };
     import_app19.A.dialog({
       title: e(d.ten),
-      html: `<p class="muted">${e(L.some((m) => !m.mo) ? t2("ltChonKhoa", { ky }) : t2("ltChonS"))}</p><div class="ltd-luoi">${L.map(o2).join("")}</div>`,
+      html: `<p class="muted">${e(L.some((m) => !m.mo) ? t2("ltChonKhoa", { ky, don: donVi(d) }) : t2("ltChonS", { don: donVi(d) }))}</p><div class="ltd-luoi">${L.map(o2).join("")}</div>`,
       cls: "ltd-hop"
     });
   }
@@ -3747,10 +3748,10 @@
           tt: k && k.dang ? t2("tcGoing") : "",
           ten: d.ten,
           ta: d.ta,
-          so: [t2(d.mini ? "tcAbout" : "tcMins", { phut: d.phut }), mo2 < L.length ? k && t2("ltThu", { n: mo2, tong: L.length }) : t2("ltXong", { n, tong: L.length })],
+          so: [t2(d.mini ? "tcAbout" : "tcMins", { phut: d.phut }), mo2 < L.length ? k && t2("ltThu", { n: mo2, tong: L.length, don: donVi(d) }) : t2("ltXong", { n, tong: L.length, don: donVi(d) })],
           chan: k ? /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("a", { className: "btn btn-sm " + (k.dang ? "b-r" : "b-o"), "data-start": k.x.id, href: import_app19.A.url.exam(k.x.id, d.mini || !batGio(d.k)), children: t2(k.dang ? "ltTiep" : k.xong ? "ltLai" : "ltLam", { n: soDe(k.x) }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("button", { type: "button", className: "ltd-chon", "data-chon": d.k, onClick: () => chonDe(d, L, ky, !d.mini && batGio(d.k)), children: t2("ltChon") })
+            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("a", { className: "btn btn-sm " + (k.dang ? "b-r" : "b-o"), "data-start": k.x.id, href: import_app19.A.url.exam(k.x.id, d.mini || !batGio(d.k)), children: t2(k.dang ? "ltTiep" : k.xong ? "ltLai" : "ltLam", { n: soDe(k.x), don: donVi(d) }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("button", { type: "button", className: "ltd-chon", "data-chon": d.k, onClick: () => chonDe(d, L, ky, !d.mini && batGio(d.k)), children: t2("ltChon", { don: donVi(d) }) })
           ] }) : null
         },
         d.k
@@ -4908,7 +4909,7 @@
       /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "row", style: { gap: 12 }, children: [
         at < 0 ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("a", { className: "ib", href: import_app26.A.url.kho(import_app26.A.examOf(P)), "aria-label": "Thoát bài luyện", children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_chung25.Icon, { ve: "back" }) }) : /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("button", { className: "ib", "data-mix": -1, "aria-label": t4("mixBack"), title: t4("mixBack"), onClick: () => H2.toi(-1), children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_chung25.Icon, { ve: "back" }) }),
         /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "eyebrow", children: `${P.kn ? t4("ltMini") : import_app26.A.mixMeta.name} · ${import_app26.A.examOf(P)}` }),
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "eyebrow", children: [P.kn ? t4("ltMini") : import_app26.A.mixMeta.name, import_app26.A.examOf(P), import_app26.A.deGoc(P) ? t4("ltTrich", { de: import_app26.A.deGoc(P).title }) : ""].filter(Boolean).join(" · ") }),
           /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("b", { children: P.title })
         ] })
       ] }),
@@ -5258,7 +5259,7 @@
         ve: import_app28.A.url.kho(import_app28.A.examOf(T2)),
         nhan: "Thoát bài luyện",
         chan: !done && !pm ? "Bài làm dở được giữ trong tab này nhưng đồng hồ vẫn chạy khi bạn thoát. Khi hết giờ, bài tự nộp." : void 0,
-        tren: `${import_app28.A.skMeta(T2.skill).name} · ${import_app28.A.examOf(T2)}`,
+        tren: [import_app28.A.skMeta(T2.skill).name, import_app28.A.examOf(T2), done && import_app28.A.deGoc(T2) ? import_app28.A.uiTx("ltTrich", { de: import_app28.A.deGoc(T2).title }) : ""].filter(Boolean).join(" · "),
         ten: T2.title,
         baoLoi: { where: T2.title, ...import_app28.A.duongDe(T2), ask: !!T2.qs },
         children: done ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "tag t-grn", children: "Đã nộp bài" }) : pm ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "tag mode-l", children: "Không bấm giờ" }) : T2.skill === "speaking" ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "tag t-red", children: `${M.stage + 1}/${T2.stages.length}` }) : /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(GioLam, { M, con: () => M.left, thap: 60 })
@@ -6180,14 +6181,15 @@
           /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(NutSoSai, { loai: "m", ky, tour: "wrongbook" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "grp-flow" + (!olms.length && G.every((g) => g.list.length < 2) ? " g1" : ""), children: [
-          giuDe.length ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(NhomDe, { loai: "m", ky, ten: t5("mkGiu"), phu: "", moTa: t5("mkGiuS") + ".", ds: giuDe, the }) : null,
+          giuDe.length ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(NhomDe, { loai: "m", ky, ten: t5("mkGiu"), phu: "", moTa: t5("mkGiuS"), ds: giuDe, the }) : null,
           conDe.length ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
             NhomDe,
             {
               loai: "m",
               ky,
               ten: t5("mkCon"),
-              phu: t5("mkConS") + " · ",
+              phu: "",
+              moTa: t5("mkConS"),
               ds: conDe,
               hien: mo2 ? void 0 : it,
               the,
@@ -11304,8 +11306,8 @@
       /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("button", { className: "btn f-cham " + (duoc ? "b-g" : "b-x"), "data-act": "check", "data-mot": "750", disabled: !duoc, onClick: M.bamKiemTra, children: M.tenNutCham(q) })
     ] });
   }
-  var donVi = (q) => !q ? "ý" : q.kind === "passage" ? donVi((q.qs || [])[0]) : q.kind === "match" ? "cặp" : (q.blanks || []).length || ["dd", "fill", "tb", "lb"].includes(q.kind) ? "ô" : "ý";
-  var doiY = (s, q) => s.replace(/ ý(?=[ .,]|$)/g, " " + donVi(q));
+  var donVi2 = (q) => !q ? "ý" : q.kind === "passage" ? donVi2((q.qs || [])[0]) : q.kind === "match" ? "cặp" : (q.blanks || []).length || ["dd", "fill", "tb", "lb"].includes(q.kind) ? "ô" : "ý";
+  var doiY = (s, q) => s.replace(/ ý(?=[ .,]|$)/g, " " + donVi2(q));
   var dapAn = (q) => String(
     coQT(q.kind) ? import_app50.A.qt.answerText(q) : ["mc", "theory", "dialogue"].includes(q.kind) ? q.opts[q.a] : q.kind === "match" ? q.pairs.map((x) => x[0] + " – " + x[1]).join(" · ") : q.a || ""
   ).replace(/\.\s*$/, "");
@@ -11415,7 +11417,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("p", { children: [
             "Bạn đúng ",
             /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("b", { children: `${pp.right}/${pp.total}` }),
-            ` ${donVi(q)}. ${canh}${q.ex ? " " + q.ex : ""}`
+            ` ${donVi2(q)}. ${canh}${q.ex ? " " + q.ex : ""}`
           ] }),
           dongSai,
           treu

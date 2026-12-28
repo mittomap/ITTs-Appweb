@@ -35,9 +35,9 @@
       ['VDoc', 'reading', 'bai-doc', 15, 4, docV],
       ['VThu', 'writing', 'viet-thu', 20, 1, (T) => viet(T, 0)],
       ['VLuan', 'writing', 'viet-luan', 40, 1, (T) => viet(T, 1)],
-      ['VN1', 'speaking', 'giao-tiep-xa-hoi', 4, 1, (T) => noiV(T, /^Part 1/)],
+      ['VN1', 'speaking', 'giao-tiep-xa-hoi', 3, 1, (T) => noiV(T, /^Part 1/)],
       ['VN2', 'speaking', 'thao-luan-giai-phap', 4, 1, (T) => noiV(T, /^Part 2/)],
-      ['VN3', 'speaking', 'phat-trien-chu-de', 6, 1, (T) => noiV(T, /^Part 3/)]
+      ['VN3', 'speaking', 'phat-trien-chu-de', 5, 1, (T) => noiV(T, /^Part 3/)]
     ],
     APTIS: [
       ['AD1', 'reading', 'dien-tu', 3, 1, doc1],
@@ -101,6 +101,9 @@
   };
   /* Đã luyện mấy phần trăm câu của một đề Thi thử ở Luyện tập (đề đã nộp / đề trích từ nó) */
   A.daLuyen = (T) => { const L = A.PRACTICE.filter((x) => x._t === T.id), D = new Set((A.store.get().tests || []).map((x) => x.id)); return L.length ? Math.round((L.filter((x) => D.has(x.id)).length / L.length) * 100) : 0; };
+  /* Tên đề Thi thử mà đề luyện này trích ra; đã nộp đề Thi thử đó chưa */
+  A.deGoc = (x) => (x && x._t && A.MOCKS.find((T) => T.id === x._t)) || null;
+  A.daGap = (x) => !!(x && x._t && A.testDone('m', x._t));
   /* Kỳ thi đang tạm khóa đề (RULES.deTam, mặc định TOEIC): thẻ hiện Tạm khóa, không mời mua; đề đã nộp vẫn xem lại được */
   A.deTam = (ex) => !A.PV && !(A.adminMode && A.adminMode()) && String(A.rule('deTam') || '').toUpperCase().split(/[\s,;]+/).includes(ex);
 })(window.App);

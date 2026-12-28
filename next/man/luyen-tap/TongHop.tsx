@@ -32,7 +32,7 @@ function Thanh({ H }: { H: MayTongHop }) {
           </button>
         )}
         <div>
-          <div className="eyebrow">{`${P.kn ? t('ltMini') : A.mixMeta.name} · ${A.examOf(P)}`}</div>
+          <div className="eyebrow">{[P.kn ? t('ltMini') : A.mixMeta.name, A.examOf(P), A.deGoc(P) ? t('ltTrich', { de: A.deGoc(P)!.title }) : ''].filter(Boolean).join(' · ')}</div>
           <b>{P.title}</b>
         </div>
       </div>

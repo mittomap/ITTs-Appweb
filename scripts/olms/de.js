@@ -135,6 +135,9 @@ const doiDe = [], GHI = RA_FILE.map(([k, ds]) => {
   const f = path.join(RA, `mock-olms-${k}.js`), w = { App: {} }; if (fs.existsSync(f)) new Function('window', fs.readFileSync(f, 'utf8'))(w);
   const cu = Object.fromEntries((w.App.MOCKS || []).map((x) => [x.id, JSON.stringify(x)]));
   if (ds.length < Object.keys(cu).length && !process.env.BOT_DE) L(k, `chỉ thấy ${ds.length} đề, app đang có ${Object.keys(cu).length} đề`);
+  /* Lời giải trên OLMS nhiều câu chỉ có “C đúng.” kèm câu trích (đã tách sang ev): bỏ, màn chấm đã ghi đáp án rồi */
+  const bo1 = (x) => (typeof x === 'string' ? (/^[A-H]( là)? đúng\.?$/.test(x.trim()) ? '' : x) : Array.isArray(x) ? x.map(bo1) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, bo1(v)])) : x);
+  ds.forEach((x, i) => { ds[i] = bo1(x); });
   ds.forEach((x) => { if (!cu[x.id]) doiDe.push('thêm ' + x.title); else if (cu[x.id] !== JSON.stringify(x)) doiDe.push('cập nhật ' + x.title); });
   return [f, `/* FILE SINH RA từ OLMS (scripts/olms/de.js), không sửa tay: ${ds.length} đề thi thử ${k.toUpperCase()}. Sửa đề trên OLMS, máy kéo lại mỗi sáng. */\n(function (A) {\n  A.MOCKS = A.MOCKS || [];\n  A.MOCKS.push(\n${ds.map((x) => '    ' + JSON.stringify(x)).join(',\n')}\n  );\n})(window.App);\n`];
 });
