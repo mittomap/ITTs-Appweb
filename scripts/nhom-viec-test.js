@@ -22,6 +22,7 @@ const TRANG = Object.keys(JSON.parse(fs.readFileSync(__dirname + '/../src/dia-ch
   .concat('#/khoa-hoc/vstep-b1', '#/khoa-hoc/aptis-b1', '#/khoa-hoc/toeic-450', '#/khoa-hoc/vstep-b1/buoi-1', '#/ket-qua', '#/don-hang');
 let sai = 0, man = 0; const LOI = new Map();
 const soi = (ai, h, chu) => { man++; if (GHI) { fs.mkdirSync(GHI, { recursive: true }); fs.appendFileSync(`${GHI}/${ai.replace(/[ ,]+/g, '-')}.txt`, `\n##### ${h}\n${chu.replace(/\n{2,}/g, '\n')}\n`); }
+  /* mã HTML in ra thành chữ: hàm trả chuỗi HTML mà màn React quên bọc <Html> */ const ma = chu.split('\n~~ ')[0].match(/<\/?(div|span|button|p|svg|b|a|br)(\s[^>]*)?>/); if (ma) { const k = '[Mã HTML hiện thành chữ] ' + ma[0].slice(0, 60); if (!LOI.has(k)) LOI.set(k, []); LOI.get(k).push(`${ai} ${h}`); }
   for (const N of C.NHOM) for (const x of C.chuCu(N, chu, ai)) { const k = `[${N.ten}] ${x}`; if (!LOI.has(k)) LOI.set(k, []); LOI.get(k).push(`${ai} ${h}`); } };
 /* Chữ người dùng thấy, kể cả hộp gấp và chú thích khi trỏ chuột */
 const doc = (p) => p.evaluate(() => { document.querySelectorAll('details').forEach((d) => { d.open = true; }); const B = document.body.innerText, T = [...document.querySelectorAll('[title],[aria-label],[placeholder]')].map((e) => ['title', 'aria-label', 'placeholder'].map((a) => e.getAttribute(a) || '').join(' ')).join('\n'); return B + '\n~~ ' + T; });
@@ -41,7 +42,8 @@ const doc = (p) => p.evaluate(() => { document.querySelectorAll('details').forEa
   };
   const nhanSu = async (ai, tr) => { const p = await moi(); await p.goto(O + tr); await p.evaluate(() => { localStorage.setItem('itts-mp-key', 'mentor-12345'); ['itts-tour-off', 'itts-admin-tour-off'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('itts-admtour-state', JSON.stringify({ done: 1, off: 1 })); });
     await p.goto('about:blank'); await p.goto(O + tr); await p.waitForFunction(() => document.querySelectorAll('nav a[href^="#/"]').length > 3, null, { timeout: 20000 }).catch(() => {}); /* máy bận thì menu vẽ chậm */ await p.waitForTimeout(500); const M = await p.$$eval('nav a[href^="#/"]', (a) => [...new Set(a.map((x) => x.getAttribute('href')))]);
-    for (const h of M) { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(150); soi(ai, h, await doc(p)); } if (M.length < 4) { sai++; console.log(`LỖI ${ai}: chỉ thấy ${M.length} mục`); } await p.context().close(); };
+    for (const h of M) { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(150); soi(ai, h, await doc(p)); } if (M.length < 4) { sai++; console.log(`LỖI ${ai}: chỉ thấy ${M.length} mục`); }
+    /* màn đăng nhập */ await p.evaluate(() => { localStorage.removeItem('itts-mp-key'); sessionStorage.setItem('itts-login', ''); }); await p.goto('about:blank'); await p.goto(O + tr); await p.waitForSelector('.mp-login', { timeout: 20000 }).catch(() => { sai++; console.log(`LỖI ${ai}: không thấy màn đăng nhập`); }); soi(ai, 'màn đăng nhập', await doc(p)); await p.context().close(); };
   const V = Object.keys(NGUOI).map((a) => [a, () => hocVien(a)]).concat([['admin', () => nhanSu('admin', 'admin.html')], ['Cổng Mentor', () => nhanSu('Cổng Mentor', 'mentor.html')]]).filter(([a]) => !ONLY || a === ONLY);
   await Promise.all([0, 1, 2, 3].map(async () => { while (V.length) await V.shift()[1](); })); await b.close();
   for (const [k, ds] of LOI) { sai++; console.log(`LỖI ${k}\n      ${ds.length} màn: ${ds.slice(0, 5).join(' · ')}`); }

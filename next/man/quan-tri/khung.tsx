@@ -212,6 +212,9 @@ export function shell(main: ReactNode, trang = trangDang()) {
 
 export function admLogin() {
   const T = A.UI_TEXT || {};
+  /* demoHint trả mã HTML, phải qua Html; để trần thì React in nguyên mã ra màn */
+  const mau = A.demoHint(T.admLoginHint, ['#adm-u', '#adm-p']);
+  const nutMau = mau ? <Html h={mau} /> : null;
   return (
     <div className="mp-login">
       <form className="mp-login-card" data-admform="" noValidate>
@@ -236,7 +239,7 @@ export function admLogin() {
           Đăng nhập
         </button>
         {T.admLoginHint && !A.auth.adminSafe()
-          ? A.demoHint(T.admLoginHint, ['#adm-u', '#adm-p']) || <p className="qtr-mute mp-small">{T.admLoginHint}</p>
+          ? nutMau || <p className="qtr-mute mp-small">{T.admLoginHint}</p>
           : null}
       </form>
     </div>
