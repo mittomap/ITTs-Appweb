@@ -127,7 +127,7 @@
   }
   /* Kịp hay chưa, dùng chung phép tính với Tư vấn: late = bài học chưa đủ giờ, short = đủ giờ học hết bài nhưng thiếu giờ làm đề thi thử, tight = vừa kịp, chưa đủ tuần ôn, ok = kịp */
   const stateOf = (pj, exam) => { const w = Math.max(1, Math.floor((exam - parse(A.today())) / 6048e5)), dpw = P().wd.length || 1, x = pj.N ? pj.have / pj.N / 60 : 1; if (pj.over.some((k) => /^s:/.test(k))) return 'late';
-    const f = A.goalFit(A.goalWks(pj.need / 60, x, dpw, pj.N, w), w, Math.max(0, +(A.GOAL || {}).bufferWeeks || 0)); return f === 'late' ? 'short' : f; };
+    const f = A.goalFit(A.goalWks(pj.need / 60, x, dpw, pj.N, w), w, Math.max(0, +(A.GOAL || {}).bufferWeeks || 0), A.goalDu(pj.need / 60, x, dpw, Math.round((exam - parse(A.today())) / 864e5))); return f === 'late' ? 'short' : f; };
   A.planState = (mins) => stateOf(project(parse(A.today()), null, { mins }), parse(prof().examDate)); /* mins trống: mức đang chọn */
   /* Giờ học, ngày thi, mục tiêu Lộ trình đang dùng, để Tư vấn (goal.js S0) mở theo; k đổi khi một trong các số này đổi hoặc sang ngày mới */
   A.planSig = (ex) => { try { const c = examOn(), pl = P(), d = prof().examDate || ''; if (!c || !ex || c.exam !== ex || (A.auth && A.auth.guest)) return null; return { k: [A.today(), d, +pl.mins || 0, A.targetField(ex).val].join('|'), hpd: +pl.mins > 0 ? pl.mins / 60 : 0, date: d > A.today() ? d : '' }; } catch (e) { return null; } };

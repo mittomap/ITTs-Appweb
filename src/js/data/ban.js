@@ -14,7 +14,7 @@
      Thêm kỳ thi, đầu ra: thêm dòng ở goals; goal trống = mọi đầu ra của kỳ thi; kỳ thi không có dòng nào thì không hiện khối này. {phut} phút mỗi buổi */
   A.TUTOR = {
     on: true, tam: false, mins: 90,
-    title: 'Học 1-1 với giáo viên', sub: 'Một giáo viên, một học viên, mỗi buổi {phut} phút. Bạn nên học buổi đầu tiên rồi mới chọn gói.',
+    title: 'Học 1-1 với giáo viên', sub: 'Một giáo viên, một học viên, mỗi buổi {phut} phút. Bạn nên học buổi đầu tiên rồi mới chọn gói 5 hay 10 buổi.',
     first: 'Buổi đầu tiên', many: '{buoi} buổi',
     btn: 'Hỏi tư vấn viên', ask: 'mình muốn hỏi về học 1-1 {kythi} {dau}',
     goals: [

@@ -425,7 +425,6 @@ export function MucThemNua({ S: tl, R, viec }: { S: S; R: KetQua; viec: ViecThem
     cach = A.mentorModes().filter((m) => MT.some((a) => a.mode === m[0])) /* app còn dưới một tháng: không có Mentor theo tháng */,
     md = cach.some((m) => m[0] === tl.mmode) ? tl.mmode : dangOn ? dangOn.mode : (cach[0] || [''])[0],
     chon = (G().text || {}).addOn || 'đang chọn',
-    pct = (khaNang(R) || { mode: '' }).mode === 'pct',
     dang = AD.find((a) => a.mode === md);
   return (
     <>
@@ -463,7 +462,6 @@ export function MucThemNua({ S: tl, R, viec }: { S: S; R: KetQua; viec: ViecThem
                 {kem && kem.was ? <s className="co-was">{A.money(kem.was)}</s> : null}
                 {a.consult && !a.up ? 'Được tư vấn' : A.money(a.price)}
                 {a.up ? <small>{'lên ' + A.planName((A.APP_PLANS || []).find((p) => p.id === a.up), R.exam)}</small> : null}
-                {a.gain > 0 && pct ? <small className="gl-gain">{'+' + a.gain + '%'}</small> : null}
               </span>
             </label>,
             T ? (

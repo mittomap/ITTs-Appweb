@@ -546,10 +546,13 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
       {theToc ? (
         <TheTocDo S={M.S} R={R} gan="data-gq" chon={(v, nut) => lam(nut, () => M.tocDo(v))} dat={(v, nut) => lam(nut, () => M.datTocDo(v))} />
       ) : null}
-      <div className="gl-sec">
-        <h3>{R.cls ? X().classFee || 'Học phí lớp' : L && L.st !== 'khac' ? X().planTitleH : X().planTitle}</h3>
-        <SoThang M={M} R={R} lam={lam} />
-      </div>
+      {/* gói đang có đủ dùng: khối lời khuyên đã nói, không bày thêm mục chọn số tháng trống */}
+      {R.cls || R.done || R.plans.length ? (
+        <div className="gl-sec">
+          <h3>{R.cls ? X().classFee || 'Học phí lớp' : L && L.st !== 'khac' ? X().planTitleH : X().planTitle}</h3>
+          <SoThang M={M} R={R} lam={lam} />
+        </div>
+      ) : null}
       {coMucThem(R) ? (
         <div className="gl-sec">
           <h3>

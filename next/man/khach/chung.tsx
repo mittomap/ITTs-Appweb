@@ -320,11 +320,11 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, R: R0 }: { ex: string; gm: n
         </div>
       ) : null}
       <div className="gx-tot" id="gx-tot" data-add={them} aria-live="polite">
-        {P && them > 0 ? (
+        {P ? (
           <>
             <span>
               {String(X.addAll || 'Tổng cộng')}
-              <small>{String(X.addSum || '').replace('{gia}', A.money(them))}</small>
+              {them > 0 ? <small>{String(X.addSum || '').replace('{gia}', A.money(them))}</small> : null}
             </span>
             <b>{A.money(P.price + them)}</b>
           </>
