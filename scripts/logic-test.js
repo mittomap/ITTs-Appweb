@@ -7,8 +7,8 @@ const B = process.env.BASE || 'http://localhost:8765/index.html', DAY = 864e5, O
 const buy = (cid, ago, months) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months: months || 6, price: 1, paid: 1 });
 /* loại: [các khóa đã mua, đã học xong mấy buổi, bề rộng màn] */
 const WHO = {
-  khach: [null, 0, 390], 'chưa mua': [[], 0, 1366], vstep: [[buy('vstep-b1', 20)], 3, 390], aptis: [[buy('aptis-b1', 20)], 1, 1366], toeic: [[buy('toeic-450', 5)], 0, 390],
-  'hai kỳ thi': [[buy('vstep-b1', 20), buy('aptis-b1', 20)], 2, 1366], 'sắp hết hạn': [[buy('vstep-b1', 175)], 1, 390], 'hết hạn': [[buy('vstep-b1', 240)], 1, 390]
+  khach: [null, 0, 390], 'chưa mua': [[], 0, 1366], vstep: [[buy('vstep-b1', 20)], 3, 390], aptis: [[buy('aptis-b1ft', 20)], 1, 1366], toeic: [[buy('toeic-450', 5)], 0, 390],
+  'hai kỳ thi': [[buy('vstep-b1', 20), buy('aptis-b1ft', 20)], 2, 1366], 'sắp hết hạn': [[buy('vstep-b1', 175)], 1, 390], 'hết hạn': [[buy('vstep-b1', 240)], 1, 390]
 };
 let fail = 0; const say = (ok, t) => { if (!ok) fail++; if (!ok || !/^·/.test(t)) console.log((ok ? 'OK  ' : 'LỖI ') + t); return ok; };
 /* Mỗi khuôn đường dẫn chỉ đi một lần (buoi-1 và buoi-2 là một) */
@@ -83,8 +83,8 @@ const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').
   };
   /* Mua nhiều chặng, nhiều kỳ thi: số buổi còn lại ở Lộ trình = tổng trừ đã học ở trang Khóa học, cùng một đích; học xong thì không mời học tiếp buổi cuối; Tiến độ mở đúng khóa đang học */
   const deals = async () => {
-    const B1 = buy('vstep-b1', 20), B2 = buy('vstep-b2', 20), AP = buy('aptis-b1', 20), T = buy('toeic-450', 5), X = buy('vstep-b1', 240);
-    const CASES = [['B1 + B2, đích B1', [B1, B2], { 'vstep-b1': 3 }, 'B1'], ['B1 + B2, đích B1 đã xong', [B1, B2], { 'vstep-b1': 99 }, 'B1'], ['B1 + B2, đích B2', [B1, B2], { 'vstep-b1': 25 }, 'B2'], ['B1 hết hạn + B2', [X, B2], { 'vstep-b1': 5 }, 'B2'], ['TOEIC xong các buổi đang mở', [T], { 'toeic-450': 99 }], ['VSTEP B1 xong hết', [B1], { 'vstep-b1': 99 }, 'B1'], ['hai kỳ, đang học APTIS', [B1, AP], { 'vstep-b1': 2, 'aptis-b1': 4 }, 'B1', 'aptis-b1']];
+    const B1 = buy('vstep-b1', 20), B2 = buy('vstep-b2', 20), AP = buy('aptis-b1ft', 20), T = buy('toeic-450', 5), X = buy('vstep-b1', 240);
+    const CASES = [['B1 + B2, đích B1', [B1, B2], { 'vstep-b1': 3 }, 'B1'], ['B1 + B2, đích B1 đã xong', [B1, B2], { 'vstep-b1': 99 }, 'B1'], ['B1 + B2, đích B2', [B1, B2], { 'vstep-b1': 25 }, 'B2'], ['B1 hết hạn + B2', [X, B2], { 'vstep-b1': 5 }, 'B2'], ['TOEIC xong các buổi đang mở', [T], { 'toeic-450': 99 }], ['VSTEP B1 xong hết', [B1], { 'vstep-b1': 99 }, 'B1'], ['hai kỳ, đang học APTIS', [B1, AP], { 'vstep-b1': 2, 'aptis-b1ft': 4 }, 'B1', 'aptis-b1ft']];
     WHO.deal = [null, 0, 1366];
     for (const [name, items, done, goal, last] of CASES) {
       WHO.deal = [items, 0, 1366]; const p = await open('deal');

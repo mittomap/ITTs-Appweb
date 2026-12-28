@@ -69,7 +69,7 @@ function pageErr(pg, listen) {
     const b = pg.bank || [];
     if (b.length < 2) e.push('cần ít nhất 2 ô chữ');
     if (blank(pg.a)) e.push('thiếu câu đáp án');
-    else { const x = norm(b.join(' ')).split(' ').sort().join(' '), y = norm(pg.a).split(' ').sort().join(' '); if (x !== y) e.push('ô chữ không ghép được đúng thành đáp án'); }
+    else { const x = norm(b.filter((w) => !(pg.dist || []).includes(w)).join(' ')) /* dist: ô thừa làm bẫy, không nằm trong đáp án */.split(' ').sort().join(' '), y = norm(pg.a).split(' ').sort().join(' '); if (x !== y) e.push('ô chữ không ghép được đúng thành đáp án'); }
     if (norm(b.join(' ')) === norm(pg.a)) e.push('ô chữ đang xếp sẵn đúng thứ tự (cần xáo)');
     if (blank(pg.ex)) e.push('thiếu giải thích');
   }

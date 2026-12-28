@@ -61,7 +61,7 @@ const boChuThich = (s) => s.replace(/\/\*[\s\S]*?\*\//g, (x) => x.replace(/[^\n]
   canh(cuAnh, 'ảnh Sổ tay mới bằng màn hình (ONLY=<mã> node scripts/guidebook/build.js để chụp lại)');
   /* 6b. Ảnh, clip ở phần khách của app (màn mở đầu, Học thử): đêm 23/12 đổi "Buổi" thành "Bài" mà clip màn mở đầu vẫn chiếu "Buổi 1" */
   { const G = path.join(ROOT, 'assets/gioi-thieu'); let J = {}; try { J = JSON.parse(fs.readFileSync(path.join(G, 'chup.json'), 'utf8')); } catch (e) { /* chưa có */ }
-    const mau = (t) => (/thi-thu/.test(t) ? '#/thi-thu' : /so-cau-sai/.test(t) ? '#/khoa-hoc/vstep-b1/so-cau-sai' : /lo-trinh/.test(t) ? '#/lo-trinh' : /video/.test(t) ? '#/toeic-450/buoi-1/phan-1/tvideo' : /tong-hop|luyen-tap/.test(t) ? '#/luyen-tap' : '#/khoa-hoc/aptis-b1/buoi-1');
+    const mau = (t) => (/thi-thu/.test(t) ? '#/thi-thu' : /so-cau-sai/.test(t) ? '#/khoa-hoc/vstep-b1/so-cau-sai' : /lo-trinh/.test(t) ? '#/lo-trinh' : /video/.test(t) ? '#/toeic-450/buoi-1/phan-1/tvideo' : /tong-hop|luyen-tap/.test(t) ? '#/luyen-tap' : '#/khoa-hoc/aptis-b1ft/buoi-1');
     const cu6 = Object.entries(J).map(([t, l]) => [t, l, C.suaLuc(ROOT, C.fileCua(mau(t)))]).filter(([, l, m]) => m && m > l).map(([t, l, m]) => `${t}: chụp ${C.gio(l)}, màn sửa ${C.gio(m)}`);
     canh(cu6, 'ảnh, clip phần khách mới bằng màn hình (node scripts/anh-khach.js, node scripts/clip-khach.js <tên>)'); }
 
