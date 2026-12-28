@@ -19,7 +19,6 @@ export const KHOA = {
   content_changes: 'uuid. Lần sửa nào trước xem ở cột change_number.',
   content_drafts: 'Mỗi mục chỉ có một nháp chung nên lấy luôn mã mục.',
   content_packs: 'Ghép tên gói và số bản: mỗi gói giữ vài bản cùng lúc.',
-  content_sources: 'Mỗi mục chỉ nhớ lần nhập gần nhất nên lấy luôn mã mục.',
   accounts: 'uuid, không dùng số điện thoại, để sau này đổi số mà dữ liệu vẫn nối đúng. Admin chưa có nút đổi số.',
   learning_records: 'uuid. Mã bài, mã đề mà app đang dùng nằm ở cột record_code.',
   profiles: 'Dùng chung id với tài khoản, nên mỗi tài khoản chỉ có thể có một hồ sơ.',
@@ -40,21 +39,20 @@ export const KHOA = {
 
 export const VI_SAO = {
   courses: { id: 'Để bảng khác nối tới, không phụ thuộc mã nào', code: 'Có trong địa chỉ trang, khóa học viên đã mua, file bài', sort_order: 'Để đội soạn bài kéo thả thứ tự khóa', exam: 'Để đếm và nhóm khóa theo kỳ thi trong admin', title: 'Để liệt kê khóa mà không phải mở cả cột data', data: 'Mỗi khóa có trang giới thiệu, danh sách buổi khác nhau nên gom một chỗ',
-    last_changed_version: REV, updated_by: NGUOI, updated_at: 'Để biết khóa sửa lần cuối khi nào' },
+    last_changed_version: REV, updated_by: 'Để biết mục nào đã sửa tay, lần nhập từ file sau không đè', updated_at: 'Để biết khóa sửa lần cuối khi nào' },
   lessons: { course_id: 'Để biết bài của khóa nào; xóa khóa thì bài xóa theo', id: 'Để bảng khác nối tới, không phụ thuộc mã nào', code: 'Để nháp, lịch sử và tiến độ học viên trỏ đúng bài', sort_order: 'Để đổi thứ tự bài mà không phải đổi mã', lesson_number: 'Để hiện số buổi trong kết quả tìm câu hỏi', title: 'Để tìm và liệt kê bài mà không mở cả cột data', data: 'Để thêm trường mới cho bài mà không phải thêm cột',
-    last_changed_version: REV, updated_by: 'Để biết bài nào đã sửa tay, lần kéo OLMS sau không đè', updated_at: LUC_SUA },
+    last_changed_version: REV, updated_by: 'Để biết mục nào đã sửa tay, lần nhập từ file sau không đè', updated_at: LUC_SUA },
   lesson_parts: { lesson_id: 'Để biết phần của bài nào; xóa bài thì phần xóa theo', part_index: 'Để xếp thứ tự phần, cũng là thứ câu hỏi trỏ tới', name: 'Định dùng để tìm, liệt kê phần', title: 'Định dùng để tìm, liệt kê phần', data: 'Mỗi loại phần cần thông tin khác nhau' },
   questions: { id: 'Để mỗi dòng có một khóa chính', lesson_id: 'Để ghép câu vào đúng phần của bài học', part_index: 'Để ghép câu vào đúng phần của bài học', test_id: 'Để ghép câu vào đúng đề',
     block_path: 'Đề có nhiều tầng (phần, bài đọc, nhóm câu), cần nhớ câu ở tầng nào để ghép lại đúng', sort_order: 'Để giữ đúng thứ tự câu', question_type: 'Để biết câu thuộc dạng nào khi tìm trong admin', search_text: 'Để tìm câu theo chữ mà không phải đọc hết cột data', data: 'Hơn 30 dạng câu, mỗi dạng một bộ trường, tách cột thì gần như toàn ô trống' },
   tests: { test_type: 'Hai loại đề có cấu trúc khác nhau mà dùng chung một bảng', id: 'Để bảng khác nối tới, không phụ thuộc mã nào', code: 'Để kết quả làm bài, địa chỉ trang trỏ tới đúng đề', sort_order: 'Để đội soạn bài kéo thả thứ tự đề', exam: 'Để chia 3 kho đề VSTEP, TOEIC, APTIS', skill: 'Để đếm và lọc đề theo kỹ năng', course_id: 'Định dùng để biết đề đi cùng khóa nào', title: 'Để tìm và liệt kê đề mà không mở cả cột data', data: 'Đề từng kỳ thi có cấu trúc rất khác nhau',
-    last_changed_version: REV, updated_by: NGUOI, updated_at: LUC_SUA },
+    last_changed_version: REV, updated_by: 'Để biết mục nào đã sửa tay, lần nhập từ file sau không đè', updated_at: LUC_SUA },
   orphan_lessons: { course_code: 'Để biết trước đó bài thuộc khóa nào', code: 'Chép từ lessons', sort_order: 'Chép từ lessons', lesson_number: 'Chép từ lessons', title: 'Chép từ lessons', data: 'Để lấy lại được nội dung bài', last_changed_version: 'Chép từ lessons', updated_by: 'Chép từ lessons', updated_at: 'Chép từ lessons', moved_at: 'Để biết bài bị tách ra lúc nào' },
 
   content_versions: { id: 'Để bảng khác nối tới, không phụ thuộc mã nào', version_number: 'Để khóa, bài, đề ghi lại mình đổi ở bản nào, và biết bản nào mới hơn', data: 'Lưu trọn bộ nên quay lại bản cũ chỉ cần chép lại', note: 'Để nhận ra bản cần quay lại', published_by: NGUOI, published_at: 'Để chọn bản cũ theo ngày giờ' },
   content_changes: { id: 'Để mỗi dòng có một khóa chính', change_number: 'Để biết lần sửa nào trước, lần nào sau', version_id: 'Để gom các mục đổi trong cùng một lần xuất bản', item_key: 'Để xem lịch sử của riêng một bài, một đề', data_before: 'Để khôi phục về trước lần sửa đó', data_after: 'Để biết mục mới thêm hay đã xóa, và lấy tên mục' },
   content_drafts: { item_key: 'Để cả đội mở cùng một nháp của mục đó', data: 'Để soạn dở vẫn lưu được mà học viên chưa thấy', revision: 'Để báo khi hai người cùng sửa một mục', updated_by: 'Để biết ai đang sửa mục này', updated_at: 'Để xếp nháp mới sửa lên đầu' },
   content_packs: { name: 'Để app chỉ tải gói của khóa đang học', version_number: 'Để trình duyệt giữ gói lâu mà vẫn nhận bản mới', content: 'Để gửi thẳng cho app, không phải ghép lại hàng nghìn câu', created_at: 'Để biết gói dựng lúc nào khi dò lỗi' },
-  content_sources: { item_key: 'Để so từng mục giữa file nguồn và database', content_hash: 'Để biết nguồn hay database vừa đổi mà không so cả nội dung', source_file: 'Để chép bài từ database ngược về đúng file', has_newer_source: 'Để nhắc đội soạn bài xem lại mục có bản mới', imported_at: 'Để biết lần nhập gần nhất khi dò lỗi' },
 
   accounts: { id: 'Để bảng khác nối tới một mã không bao giờ đổi', is_granted: 'Để lọc nhanh ai được trung tâm cấp, không phải dò đơn', login_phone: 'Là tên đăng nhập của học viên', password_hash: 'Để kiểm mật khẩu mà không ai đọc được mật khẩu thật', temp_password_hash: 'Để cấp lại khi học viên quên, mật khẩu cũ vẫn dùng được tới khi vào bằng mật khẩu tạm',
     device_codes: 'Để biết tài khoản đã vào từ mấy máy', owned_courses_text: 'Để nhân viên xem nhanh khi cấp khóa', revision: 'Để máy cũ không ghi đè lên bài vừa học ở máy khác', created_at: 'Để biết học viên vào từ khi nào', updated_at: 'Để biết lần đồng bộ gần nhất' },
@@ -93,7 +91,7 @@ export const CO = {
   'content_versions.data': ['xem', 'Giá, chữ, tour, cài đặt nằm chung một ô: đổi một giá là chép lại cả bộ'], 'content_versions.published_by': NHAN_VIEN,
   'content_changes.version_id': ['xem', 'Chỉ giữ 50 bản xuất bản, nên lịch sử sửa bài cũ hơn cũng bị xóa theo'], 'content_changes.item_key': ['ngam', 'Mã ghép bằng chữ, database không kiểm mục đó có thật không'],
   'content_drafts.item_key': ['ngam', 'Mã ghép bằng chữ, vì nháp có thể là bài chưa có trong kho'], 'content_drafts.updated_by': NHAN_VIEN,
-  'content_packs.content': ['trung', 'Dựng từ khóa, bài, đề. Cố ý, để app tải nhanh'], 'content_packs.version_number': NGAM_REV, 'content_packs.name': ['ngam', 'Mã khóa nằm trong tên gói, database không kiểm khóa đó có thật không'], 'content_packs.created_at': ['thua', 'App chỉ ghi, không chỗ nào đọc'], 'content_sources.item_key': ['ngam', 'Mã ghép bằng chữ, không khai khóa ngoại được'], 'content_sources.imported_at': ['thua', 'App chỉ ghi, không chỗ nào đọc'],
+  'content_packs.content': ['trung', 'Dựng từ khóa, bài, đề. Cố ý, để app tải nhanh'], 'content_packs.version_number': NGAM_REV, 'content_packs.name': ['ngam', 'Mã khóa nằm trong tên gói, database không kiểm khóa đó có thật không'], 'content_packs.created_at': ['thua', 'App chỉ ghi, không chỗ nào đọc'],
 
   'accounts.id': ['xem', 'Khóa ngoại hai chiều với profiles, để tài khoản nào cũng phải có hồ sơ'], 'accounts.device_codes': ['thua', 'App chỉ ghi. Sẽ cần khi làm giới hạn số thiết bị'], 'accounts.owned_courses_text': ['trung', 'Ghi lại từ các dòng owned_course, chỉ để người đọc'],
   'learning_records.state': ['xem', 'Còn là json, vì trạng thái câu khác nhau theo từng dạng bài. Khóa đã mua, hạn học do app ghi, máy chủ chưa tự tính'], 'learning_records.is_done': ['trung', 'Tính từ state lúc lưu, để tra nhanh'], 'learning_records.correct_count': ['trung', 'Tính từ state lúc lưu, để tra nhanh'], 'learning_records.total_count': ['trung', 'Tính từ state lúc lưu, để tra nhanh'], 'learning_records.score': ['trung', 'Tính từ state lúc lưu, để tra nhanh'], 'learning_records.last_activity_at': ['trung', 'Tính từ state lúc lưu, để tra nhanh'],
@@ -118,7 +116,7 @@ export const BAN = [
   ['Mentor, bài nộp, đăng ký thi không nối với tài khoản', 'Bốn bảng dùng cột learner_key, là mã ẩn danh app tự sinh cho từng học viên.', 'Thêm account_id cho bốn bảng. Khách chưa đăng nhập thì để trống.'],
   ['Chưa có bảng nhân viên', 'Người xác nhận tiền, người cấp khóa là tên gõ tay. Lượt gặp chưa nối với bảng mentors bằng khóa ngoại.', 'Thêm bảng nhân viên, rồi nối các cột người làm vào đó. Thêm mentor_id cho mentor_sessions.'],
   ['Câu hỏi không có mã cố định', 'Mỗi lần xuất bản một bài, các câu của bài được xóa rồi ghi lại nên questions.id đổi.', 'Cho mỗi câu một mã cố định. Cần khi muốn thống kê câu nào học viên hay sai.'],
-  ['Năm bảng chưa có cột id', 'lesson_parts, content_packs dùng khóa ghép. content_drafts, content_sources lấy luôn tên làm khóa. orphan_lessons không có khóa chính.', 'Thêm id uuid cho lesson_parts. Giữ nguyên các bảng lấy tên làm khóa, vì mỗi tên chỉ có một dòng. Bỏ orphan_lessons.'],
+  ['Bốn bảng chưa có cột id', 'lesson_parts, content_packs dùng khóa ghép. content_drafts lấy luôn tên làm khóa. orphan_lessons không có khóa chính.', 'Thêm id uuid cho lesson_parts. Giữ nguyên content_drafts, vì mỗi tên chỉ có một dòng. Bỏ orphan_lessons.'],
   ['Kỳ thi chỉ là chữ', 'VSTEP, APTIS, TOEIC ghi bằng chữ ở courses, tests, exam_registrations, order_items. Gõ sai database vẫn nhận.', 'Thêm bảng kỳ thi và khai khóa ngoại.'],
   ['Nhiều cột chép lại giá trị đã có trong data', 'Ở các bảng Mentor, bài nộp, đăng ký thi, hầu hết cột là bản chép từ data để lọc và xếp. Có cột ghi mà không chỗ nào đọc.', 'Bỏ các cột có nhãn Không dùng. Bỏ bảng orphan_lessons sau khi kiểm database thật cũng trống.']
 ];

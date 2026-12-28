@@ -41,7 +41,7 @@
   A.assistVars = vars;
   A.assistFill = (s) => fill(s, vars());
   const SK = { core: 'Core', listening: 'Nghe', reading: 'Đọc', writing: 'Viết', speaking: 'Nói' };
-  const goList = (s) => (Array.isArray(s) ? s : String(s || '').split(',')).map((x) => x.trim()).filter(Boolean);
+  const goList = (s) => (Array.isArray(s) ? s : String(s || '').split(',')).map((x) => x.trim()).filter(Boolean).map((x) => (/^#\//.test(x) ? (x = x.replace(/\/+$/, '') || '#/') && A.assistGo()[x.slice(2)] ? x.slice(2) : '@' + x : x)); /* gõ cả đường dẫn (#/ho-so): hiểu là nút mở trang, không phải mã Sổ tay */
 
   const facts = (V) => {
     const L = [], X = A.examList();
