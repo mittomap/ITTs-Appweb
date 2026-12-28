@@ -86,7 +86,7 @@
   /* Mục trên menu: khung React (next/man/nen/Khung.tsx) và khung chờ bên dưới cùng đọc ở đây.
      trai: menu trái máy tính; duoi: thanh dưới điện thoại (bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm, views/hub.js); them: trang đang mở nằm trong nút Thêm */
   const TOUR = { '#/so-tay': 'guidebook', '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-  A.LOGO = 'assets/logo.png?v=1798450701';
+  A.LOGO = 'assets/logo.png?v=1798451670';
   const khoMo = () => { try { return localStorage.getItem('itts-nav-kho') !== '0'; } catch (e) { return true; } };
   document.addEventListener('click', (e) => { const n = e.target.closest && e.target.closest('[data-navkho]'); if (!n) return; try { localStorage.setItem('itts-nav-kho', khoMo() ? '0' : '1'); } catch (er) { /* máy chặn lưu: giữ nguyên */ } A.veKhung(); });
   A.menuCua = (hash) => {
@@ -113,11 +113,15 @@
 
   /* Chặn rời bài đang làm: mọi đường thoát (nút back trong app, back trình duyệt, menu) đều hỏi trước */
   /* Link cũ đổi ngay sang link mới (thay mục lịch sử, không thêm), để nút quay lại của trình duyệt không vấp vào link cũ */
-  const canon = () => { let h = A.loc.hash || '#/', n = A.legacyHash(h);
+  /* Đường dẫn h mở ra trang nào (hàm thuần; trợ lý bé dùng để biết đã tới đúng trang chưa) */
+  A.canonOf = (h) => { const n = A.legacyHash(h) || h;
+    if (!G0 && /^#\/tu-van\/?$/.test(h)) return '#/khoa-hoc';
+    if (!G0 && !(A.auth && A.auth.trial) && /^#\/hoc-thu\/?$/.test(h)) return '#/'; /* trang Học thử viết cho khách ("chưa cần tài khoản"): đã đăng nhập thì Trang chủ có khối học thử riêng */
+    return n; };
+  const canon = () => { const h = A.loc.hash || '#/', n = A.canonOf(h);
     /* Link Tư vấn lộ trình gửi cho khách mà người mở đã đăng nhập: sang tab Tư vấn đạt mục tiêu của trang Khóa học */
-    if (!G0 && /^#\/tu-van\/?$/.test(h)) { n = '#/khoa-hoc'; try { sessionStorage.setItem('itts-courses-tab', 'goal|' + (A.COURSES.some((c) => c.owned) ? 1 : 0)); } catch (e) { /* bỏ qua */ } }
-    if (!G0 && !(A.auth && A.auth.trial) && /^#\/hoc-thu\/?$/.test(h)) n = '#/'; /* trang Học thử viết cho khách ("chưa cần tài khoản"): đã đăng nhập thì Trang chủ có khối học thử riêng */
-    if (n && n !== h) { history.replaceState(null, '', n); return n; } return h; };
+    if (!G0 && /^#\/tu-van\/?$/.test(h)) { try { sessionStorage.setItem('itts-courses-tab', 'goal|' + (A.COURSES.some((c) => c.owned) ? 1 : 0)); } catch (e) { /* bỏ qua */ } }
+    if (n !== h) { history.replaceState(null, '', n); return n; } return h; };
   /* Màn hình tự đổi trạng thái bên trong (vd. chuyển phần trong buổi học) thì cập nhật URL theo, không thêm mục lịch sử */
   const syncPath = () => {
     const cu = shown, p = cur && cur.path && cur.path(); if (!p || p === A.loc.hash || A.loc.hash !== shown) return; /* đang chuyển trang thì thôi */
@@ -208,6 +212,7 @@
   /* Vẽ lại màn hình hiện tại từ đầu (sau khi nội dung vừa được sửa): không hỏi "thoát bài", giữ nguyên URL */
   A.reroute = () => { const y = scrollY; A._skipGuard = true; A._noPageIn = true; daKeo = false; shown = canon(); render(); if (!daKeo) scrollTo(0, y); };
   A.curView = () => cur;
+  A.shownHash = () => shown; /* đường dẫn của màn đã vẽ; A.loc.hash có thể đi trước (đang hỏi thoát bài, chưa kịp vẽ) */
   /* Vẽ lại màn hình hiện tại (bấm lọc, đổi tab, chọn kỳ thi...) mà không làm trang nhảy:
      neo vào chính nút vừa bấm, vẽ xong thì cuộn sao cho nút đó đứng đúng chỗ cũ trên màn hình (phần phía trên có cao thấp đi cũng không xê dịch).
      Nội dung ngắn đi (lọc còn ít thẻ) thì giữ tạm khoảng trống cuối trang để trình duyệt không tự kéo trang lên; khoảng trống tự thu lại khi cuộn lên.
