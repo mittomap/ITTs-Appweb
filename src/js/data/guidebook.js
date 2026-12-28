@@ -187,12 +187,12 @@
           I('Nộp bài', 'Nộp xong, bạn xem được điểm theo thang 10, đáp án và giải thích từng câu.', '2|text:Nộp')
         ], '', '#/luyen-tap/doc/vstep-bai-doc-01-1'),
 
-      P(H, 'Luyện tập', 'de-tong-hop', 'Làm đề Tổng hợp',
-        'Mỗi đề có nhiều dạng bài quanh một chủ đề. Hiện có ở kỳ thi TOEIC. Đề này khác thi thử ở chỗ không bấm giờ, xem được đáp án ngay và làm phần nào trước cũng được.', [
+      P(H, 'Luyện tập', 'de-tong-hop', 'Làm đề mini',
+        'Mỗi đề mini là một kỹ năng, gồm các dạng chính của đề thật nhưng ngắn hơn. Đề không bấm giờ, xong từng câu là xem được đáp án.', [
           I('Các phần của đề', 'Mỗi dòng là một dạng bài, bạn bấm vào để làm. Nhãn bên phải cho biết bạn chưa làm, đang làm hay đúng mấy câu.', 'css:.mx-list'),
           I('Bắt đầu, làm tiếp', 'Nút này mở phần kế tiếp bạn chưa làm. Khi thoát ra rồi vào lại, bài làm dở vẫn còn.', 'css:.mx-acts'),
           I('Chuyển phần', 'Trong lúc làm, bạn chuyển qua lại giữa các phần ở thanh trên cùng. Phần đã xong có dấu tích.')
-        ], 'Phần Viết và Nói thì bạn tự chấm. Bài mẫu của phần Viết hiện sau khi bạn bấm Xong phần này.', '#/luyen-tap/tong-hop/mix-toeic-450-1'),
+        ], 'Phần Viết và Nói thì bạn tự chấm. Bài mẫu của phần Viết hiện sau khi bạn bấm Xong phần này.', '#/luyen-tap/tong-hop/aptis-mini-doc-04'),
 
       P(H, 'Thi thử', 'thi-thu', 'Trang Thi thử',
         'Đề thi thử có đủ 4 kỹ năng như bài thi thật. Mỗi kỹ năng có đồng hồ riêng, bài nghe chỉ phát một lần và phần đã nộp thì không sửa lại được. Khi có khóa còn hạn, bạn làm được mọi đề thi thử của kỳ thi đó.', [
@@ -386,7 +386,7 @@
           I('Các câu của đề', 'Dưới bài đọc là các câu của đề. Bạn bấm vào số để sửa câu, kéo để đổi thứ tự, bấm ô + để thêm. Đề nghe cần có lời đọc hoặc link mp3.', '2|st-strip'),
           I('Nhập nhiều câu', 'Dán cả bộ câu hỏi từ Word hoặc Excel, app tự tách câu, phương án và đáp án.', '2|st-import'),
           I('Xem trước', 'Thử bấm giờ và chấm điểm như học viên.', '1|st-pv')
-        ], '', '#/soan/luyen-tap/reading/0'),
+        ], '', '#/soan/luyen-tap/mixed/0/0'),
       P(Q, 'Soạn nội dung', 'de-thi-thu', 'Soạn đề thi thử',
         'Khi thêm đề thi thử đủ kỹ năng.', [
           I('Các đề', 'Đề được xếp theo khóa. Bạn bấm Thêm đề rồi chọn dạng VSTEP, A2 hoặc APTIS, hoặc nhân bản một đề có sẵn.', 'st-tree'),

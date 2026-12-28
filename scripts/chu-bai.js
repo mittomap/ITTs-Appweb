@@ -15,7 +15,7 @@ const LUAT = [
   [/Phần (\d+) mọi buổi/g, 'Phần $1 mọi bài học'], [/dạng câu hỏi trong buổi này/g, 'dạng câu hỏi trong bài học này']
 ];
 const doi = (t) => LUAT.reduce((s, [a, b]) => s.replace(a, b), t);
-const LA = /(?:^|\/)(?:sessions-[\w-]+|practice[\w-]*|mock[\w-]*|vstep[\w-]*)\.js$/; /* file nội dung bài, đề */
+const LA = /(?:^|\/)(?:sessions-[\w-]+|vstep[\w-]*)\.js$/; /* file nội dung bài. Đề luyện, đề thi không nhắc buổi học nào: "cuối buổi" trong lời giải là nghĩa thường, giữ nguyên */
 module.exports = { doi, la: (f) => LA.test(f) };
 if (require.main === module) {
   const fs = require('fs'), D = require('path').join(__dirname, '../src/js/data/'); let n = 0, m = 0; const con = {};
