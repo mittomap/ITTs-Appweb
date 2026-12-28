@@ -847,6 +847,8 @@ export function node(key?: any, path?: any) {
         {Qt.KEY_HELP[key] ? <p className="qtr-help">{Qt.KEY_HELP[key]}</p> : null}
       </section>
     );
+  /* Danh sách nhiều cột mà đang trống (vd Chiến dịch ưu đãi): vẫn ra bảng với nút Thêm, không ra ô chữ trơn */
+  if (Array.isArray(v) && !v.length && !path.length && Qt.SEC[key] && Qt.SEC[key].cols) return <section className="qtr-card flush">{table(key, path, v)}</section>;
   if (Array.isArray(v) && (!v.length || v.every(Qt.isScalar))) return <section className="qtr-card">{scalarList(key, path, v, '')}</section>;
   if (Array.isArray(v) && !(path.length && typeof path[path.length - 1] === 'number' && Qt.tupleLabels(key, path)))
     return <section className="qtr-card flush">{table(key, path, v)}</section>;
