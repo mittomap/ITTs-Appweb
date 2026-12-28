@@ -46,6 +46,7 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 14b | **Chuyển file nghe, ảnh của ĐỀ sang kho riêng (Vercel)** | Anh dặn nhắc (28/12/2026). Đề Luyện tập, Thi thử đang phát thẳng từ OLMS: file nặng gấp 3 đến 4 lần bản nén, OLMS nghẽn thì học viên mất tiếng. Làm khi lên Vercel hoặc trước khi mở bán: tải, nén, đưa lên kho, rồi đổi một ô `UI_TEXT.deGoc` (admin › Chữ giao diện). Vercel Blob gói miễn phí chỉ có 1 GB lưu và 10 GB tải ra mỗi tháng, đông học viên thì phải trả phí hoặc dùng Cloudflare R2. |
 | 14c | Bài đọc APTIS Đọc Part 4, Core, đề VSTEP A2 | OLMS chưa có (docs/06 mục OLMS còn thiếu). Nhờ học thuật nhập trên OLMS. |
 | 14d | Mở lại đề TOEIC | Đang tạm khóa (`RULES.deTam`). Giáo viên soát xong thì mở. |
+| 14e | Gói đề (`dist/de-*.js`) nay chở 100 đề thi thử, nén còn khoảng 1,5 MB (trước 0,3 MB), tải ngầm sau khi app hiện. Mạng 3G mở thẳng Luyện tập, Thi thử phải chờ khoảng 7 giây | Khi chuyển đề sang database: tải theo kỳ thi, theo từng đề |
 | 15 | Quy định trả góp, bảo lưu, dùng chung tài khoản | Có rồi thì nhập vào admin › Thư viện kiến thức trợ lý để bé trả lời học viên. |
 | 16 | Thử ghi âm trên iPhone thật | Máy kiểm tự động chỉ giả lập được. |
 

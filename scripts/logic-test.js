@@ -94,7 +94,7 @@ const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').
       const left = +(plan.match(/Còn (\d+) (?:buổi học|buổi|bài học|bài)/) || [])[1] + +((plan.match(/thêm (\d+) (?:buổi học|buổi|bài học|bài) sắp mở/) || [])[1] || 0), at = Math.max(shop.indexOf('Mục tiêu ' + my.ex), shop.search(new RegExp(my.ex + '\\s*Mục tiêu '))) /* từ 2 kỳ thi: nhãn tên kỳ thi rồi mới tới Mục tiêu (docs/10 mục 54) */, m = shop.slice(at).match(/Cả lộ trình\s*(\d+)\/(\d+) (?:buổi học|buổi|bài học|bài)/) || shop.slice(at).match(/(\d+)\/(\d+) (?:buổi học|buổi|bài học|bài)/) || [], g1 = (plan.match(/mục tiêu (?:\w+ )?([ABC]\d|\d+)/i) || [])[1], g2 = (shop.slice(at).match(/^(?:Mục tiêu \w+|\w+\s*Mục tiêu) ([ABC]\d|\d+)/) || [])[1];
       say(left === m[2] - m[1] && g1 === g2, `${name}: Lộ trình còn ${left} buổi, đích ${g1}; Khóa học ${m[1]}/${m[2]} buổi, đích ${g2}`);
       say(!my.done || !/(Học tiếp|Bắt đầu) (?:Buổi|Bài học|Bài)/.test(home), `${name}: ${my.done ? 'học xong rồi thì Trang chủ không mời học tiếp buổi cuối' : 'Trang chủ mời buổi kế tiếp'}`);
-      say(prog.includes(my.n) && !(my.ex !== 'VSTEP' && /đề thi thử/.test(plan)), `${name}: Tiến độ mở ${my.n}, lộ trình không trộn đề của kỳ thi khác`); say(!p.errs.length, `${name}: không lỗi JS ${p.errs[0] || ''}`); await p.context().close();
+      say(prog.includes(my.n) && !(my.ex !== 'VSTEP' && /đề thi thử VSTEP/i.test(plan)), `${name}: Tiến độ mở ${my.n}, lộ trình không trộn đề của kỳ thi khác`); say(!p.errs.length, `${name}: không lỗi JS ${p.errs[0] || ''}`); await p.context().close();
     }
     delete WHO.deal;
   };

@@ -32,9 +32,9 @@ const dup = MF.filter((f) => /\?v=\d{6}|dist\/hv-/.test(fs.readFileSync(path.joi
       const dang = async (u, m) => { await p.waitForTimeout(250); const h = await p.evaluate(() => App.loc.hash), nf = /Không tìm thấy/.test(await p.locator('#app').innerText()); ok(url() === u && !nf && !errs.length, `${ten} ${m} → ${url()} (${h})${nf ? ' KHÔNG TÌM THẤY' : ''} ${errs.join(' | ')}`); errs.length = 0; };
       await mo(''); await p.evaluate(() => { sessionStorage.setItem('itts-login', 'demo'); localStorage.setItem('itts-login-last', 'demo'); });
       ok(await mo('luyen-tap/') === 200, ten + ' trang chính trả mã 200'); await dang('/luyen-tap/kho-de-vstep/', 'mở thẳng');
-      ok(await mo('luyen-tap/nghe/de-4/') === 200, ten + ' đề luyện trả mã 200'); await dang('/luyen-tap/nghe/de-4/', 'mở thẳng link sâu');
-      { const cn = await p.evaluate(() => [...document.querySelectorAll('link[rel="canonical"]')].map((x) => x.getAttribute('href'))); ok(cn.length === 1 && cn[0].endsWith('/luyen-tap/nghe/de-4/'), ten + ' trang con giữ địa chỉ chuẩn của mình sau khi nạp app: ' + cn); }
-      await p.reload(); await cho(); await dang('/luyen-tap/nghe/de-4/', 'tải lại');
+      ok(await mo('thi-thu/mock-olms-v01/') === 200, ten + ' đề thi thử trả mã 200'); await dang('/thi-thu/mock-olms-v01/', 'mở thẳng link sâu');
+      { const cn = await p.evaluate(() => [...document.querySelectorAll('link[rel="canonical"]')].map((x) => x.getAttribute('href'))); ok(cn.length === 1 && cn[0].endsWith('/thi-thu/mock-olms-v01/'), ten + ' trang con giữ địa chỉ chuẩn của mình sau khi nạp app: ' + cn); }
+      await p.reload(); await cho(); await dang('/thi-thu/mock-olms-v01/', 'tải lại');
       await mo('khoa-hoc/vstep-b1/buoi-1/phan-1/'); await dang('/khoa-hoc/vstep-b1/buoi-1/phan-1/', 'buổi học (qua 404.html)');
       await mo('khoa-hoc/vstep-b1/buoi-1/phan-1'); await dang('/khoa-hoc/vstep-b1/buoi-1/phan-1/', 'thiếu dấu / cuối');
       const anh = await p.evaluate(() => [...document.images].filter((x) => x.complete && !x.naturalWidth && x.src).map((x) => x.src)); ok(!anh.length, ten + ' ảnh ở địa chỉ nhiều cấp ' + anh.slice(0, 3));
