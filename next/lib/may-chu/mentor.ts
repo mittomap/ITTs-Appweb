@@ -1,13 +1,14 @@
 // @ts-nocheck
 /* Hỏi Mentor (chuyển từ scripts/apps-script/mentor.gs, 24/12/2026). Luật hàng chờ, đồng hồ lượt, nhận lượt cuối ca giữ NGUYÊN VĂN bản Apps Script đã chạy thử:
    đổi luật ở một bên thì đổi bên kia, scripts/kiem-api.mjs so hai bên. Chỉ khác chỗ lưu:
-   - lượt, câu hỏi, cộng bù, sự cố: bảng mentor_*; ca trực đang mở (S.live, S.late, S.off, S.day): settings 'mentor_state';
-   - cài đặt, danh sách Mentor, phòng Zoom: settings; khóa bí mật (MENTOR_KEY, ZOOM_*): biến môi trường;
+   - lượt, câu hỏi, cộng bù, sự cố: bảng mentor_*; ca trực đang mở (S.live, S.late, S.off, S.day), cài đặt, danh sách Mentor, phòng Zoom: kho-mentor.ts;
+   - khóa bí mật (MENTOR_KEY, ZOOM_*): biến môi trường;
    - mọi yêu cầu phải ghi chạy lần lượt trong một giao dịch có khóa 'mentor'.
    Mỗi yêu cầu dựng một bộ hàm riêng (mentorMay) nên MQ_LIVE không lẫn giữa hai yêu cầu chạy cùng lúc. */
 import { createHmac, randomUUID } from 'node:crypto';
 import { db, giaoDich, type Db } from '../db';
 import { bam, chuNhan, laQuanTri, ngayVN, SAI_KHOA, type P, type TraLoi } from './chung';
+import { chuCa, docKho, ghiDem, ghiKho } from './kho-mentor';
 
 export const MQ_ADM_ACT = /^mentor_(admin|cfg|pause|next|callto|remove|finish|answer|credit|host|live|roomset|turnnote|me|issue|team|teamset|issuedone|kick)$/;
 var MQ_MIN = 60000;
@@ -25,13 +26,12 @@ async function goi(url, o = {}) {
 
 async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
   /* Cài đặt và bản đệm đọc một lần đầu yêu cầu, ghi những dòng đã đổi ở cuối (luu) */
-  const K0 = new Map((await c.query('select key, value from settings')).rows.map((r) => [r.key, r.value])), K1 = new Set();
+  const { K: K0, D: D0 } = await docKho(c), K1 = new Set(), D1 = new Map();
   const K = { doc: (k) => String(BI_MAT.test(k) ? process.env[k] || '' : K0.get(k) ?? process.env[k] ?? ''), dat: (k, v) => { K0.set(k, String(v).replace(/\0/g, '')); K1.add(k); }, xoa: (k) => { K0.set(k, ''); K1.add(k); } };
-  const D0 = new Map((await c.query("select key, value from cache where starts_with(key, 'mq_') and expires_at > now()")).rows.map((r) => [r.key, r.value])), D1 = new Map();
   const D = { get: (k) => D0.get(k) || null, put: (k, v, s) => { D0.set(k, String(v)); D1.set(k, s); }, remove: (k) => { D0.set(k, ''); D1.set(k, 0); } }; /* 0 giây: hết hạn ngay */
   const luu = async () => {
-    for (const k of K1) await c.query('insert into settings (key, value) values ($1, $2) on conflict (key) do update set value = excluded.value, updated_at = now()', [k, K0.get(k)]);
-    for (const [k, s] of D1) await c.query('insert into cache (key, value, expires_at) values ($1, $2, now() + make_interval(secs => $3)) on conflict (key) do update set value = excluded.value, expires_at = excluded.expires_at', [k, D0.get(k), s]);
+    if (K1.size) await ghiKho(c, K1, K0);
+    if (D1.size) await ghiDem(c, D0, D1);
     K1.clear(); D1.clear();
   };
 
@@ -58,7 +58,7 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
       else if (bang === 'asks') await c.query('insert into mentor_questions (code, learner_key, status, data, created_at) values ($1,$2,$3,$4,to_timestamp($5::float8 / 1000)) on conflict (code) do update set status = excluded.status, data = excluded.data', [x.id, x.owner, x.status, s, x.at]);
       else await c.query('insert into mentor_credits (code, learner_key, mentor_session_id, data, created_at) values ($1,$2,(select id from mentor_sessions where code = $3),$4,to_timestamp($5::float8 / 1000)) on conflict (code) do update set data = excluded.data', [x.id, x.owner, x.entry || '', s, x.at]);
     }
-    const st = chuoi({ day: S.day, live: S.live, late: S.late || [], off: S.off || {} }); if (st !== K0.get('mentor_state')) K.dat('mentor_state', st);
+    const st = chuCa(S); if (st !== K0.get('mentor_state')) K.dat('mentor_state', st);
     await luu();
   }
   const lichSu = async (owner) => lay(await c.query("select data from (select data, created_at from mentor_sessions where learner_key = $1 and status in ('done', 'skip') order by created_at desc limit 100) x order by created_at", [owner]));

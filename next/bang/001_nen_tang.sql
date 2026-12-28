@@ -168,3 +168,6 @@ create table app_content_versions (
   by_name    text not null default '',
   created_at timestamptz not null default now()
 );
+
+-- Sổ nâng cấp kiểu cũ, để các phiên bản 3 và 9 chạy được trên database mới. Phiên bản 10 bỏ bảng này: sổ do node-pg-migrate tự giữ
+create table app_migrations (name text primary key, sum text not null, at timestamptz not null default now());

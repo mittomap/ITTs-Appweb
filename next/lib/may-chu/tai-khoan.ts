@@ -66,7 +66,7 @@ export async function taiKhoan(p: P): Promise<TraLoi> {
       const tam = String(randomInt(100000, 1000000)), h = await bamMatKhau(bam('tk|' + sha('itts-tk|' + phone + '|' + tam))); /* app băm giống js/dong-bo.js (mark) */
       const r = phone ? await db.query('update accounts a set temp_password_hash = $2, temp_password_issued_at = now() from profiles p where a.login_phone = $1 and p.id = a.id returning p.registered_name', [phone, h]) : null;
       if (!r?.rows[0]) return loi('none');
-      await db.query("delete from cache where starts_with(key, $1)", [khoaSai(phone)]); await baoTaiTro(phone);
+      await db.query("delete from rate_limits where starts_with(name, $1)", [khoaSai(phone)]); await baoTaiTro(phone);
       return { ok: true, name: r.rows[0].registered_name, tam };
     }
     return phone ? giaoDich('tk:' + phone, (c) => capKhoa(c, phone, p)) : loi('bad');

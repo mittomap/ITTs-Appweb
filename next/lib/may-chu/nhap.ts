@@ -3,6 +3,7 @@
    Tất cả nằm trong một giao dịch: một dòng hỏng thì báo dòng đó và không ghi gì. */
 import { giaoDich, type Db } from '../db';
 import { bamMatKhau, maHoa } from './chung';
+import { ghiKho } from './kho-mentor';
 import { tachHoSo } from './ho-so';
 import { ghiHoSo } from './tai-khoan';
 
@@ -44,7 +45,7 @@ export async function nhap(f: TepXuat): Promise<{ tab: string; sheet: number; pg
     for (const o of doc(f, 'Mentor cau hoi')) await c.query('insert into mentor_questions (code, learner_key, status, data, created_at) values ($1,$2,$3,$4,$5)', [o.id, o.owner, o.status, sach(o), luc(o.at)]);
     for (const o of doc(f, 'Mentor cong bu')) await c.query('insert into mentor_credits (code, learner_key, mentor_session_id, data, created_at) values ($1,$2,(select id from mentor_sessions where code = $3),$4,$5)', [o.id, o.owner, o.entry || '', sach(o), luc(o.at)]);
     for (const o of doc(f, 'Mentor su co')) await c.query('insert into mentor_issues (code, status, data, created_at) values ($1,$2,$3,$4)', [o.id, o.st, sach(o), luc(o.at)]);
-    for (const [k, v] of Object.entries(f.prop)) if (v) await c.query('insert into settings (key, value) values ($1, $2) on conflict (key) do update set value = excluded.value, updated_at = now()', [k, v]);
+    const cai = new Map(Object.entries(f.prop).filter(([, v]) => v)); await ghiKho(c, cai.keys(), cai);
     const ra = []; for (const [tab, b] of Object.entries(BANG)) { const n = tab === 'Bai nop anh' ? (f.tab[tab] || []).length - moCoi : doc2(f, tab); ra.push({ tab, sheet: n, pg: (await c.query(`select count(*)::int n from ${b}`)).rows[0].n }); }
     const lech = ra.filter((x) => x.sheet !== x.pg); if (lech.length) khongDuCho('Số dòng không khớp: ' + lech.map((x) => `${x.tab} ${x.sheet} ≠ ${x.pg}`).join(', '));
     return ra;
