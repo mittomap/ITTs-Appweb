@@ -66,7 +66,7 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
       const k = A.findCourse(c.id);
       return !k || !A.courseHasLessons(k);
     })
-      ? U('gfSoon', 'Lộ trình này có chặng đang soạn bài và sẽ mở dần theo lịch.')
+      ? U('gfSoon', 'Lộ trình này có chặng đang soạn bài và sẽ mở dần.')
       : '',
     !R.cls && X.S.nowMode === 'test' && X.S.tested
       ? U('gfTestHint', 'Bài này chưa kiểm tra Nghe, Nói, Viết. Bạn nên học thử Bài 1 để xem có vừa sức không.')

@@ -16,7 +16,7 @@ const W = 360, H = 640, DSF = 1.5;
 const CANH = {
   /* Chọn đáp án, app chấm và giải thích ngay, bé phản ứng */
   'be-cau': { vai: 'hoc-vien', duong: '#/khoa-hoc',
-    chuanBi: ["App.findCourse('aptis-b1').owned=true;const s=App.store.get();s.unlockAll=true;App.store.save()", "location.hash='#/khoa-hoc/aptis-b1/buoi-1/phan-4'", "0", "document.querySelector('.f-sang')&&document.querySelector('.f-sang').click()", "0"], /* mở khóa thẳng trong dữ liệu: nút mở khóa đã rời trang buổi; mỗi màn một câu (docs/10 mục 57) */
+    chuanBi: ["App.findCourse('aptis-b1ft').owned=true;const s=App.store.get();s.unlockAll=true;App.store.save()", "location.hash='#/khoa-hoc/aptis-b1ft/buoi-1/phan-4'", "0", "document.querySelector('.f-sang')&&document.querySelector('.f-sang').click()", "0"], /* mở khóa thẳng trong dữ liệu: nút mở khóa đã rời trang buổi; mỗi màn một câu (docs/10 mục 57) */
     an: '.toasts,.tutor-fab', toi: '.quiz .opt', toiVi: 230,
     buoc: [['cho', 1.4], ['cham', '.quiz .opt >> nth=1', 0.8], ['cham', '[data-act=check]', 3.2], ['cham', '.fb-bar [data-act=next]', 1.2], ['cham', '.quiz .opt >> nth=1', 0.8], ['cham', '[data-act=check]', 3]] },
   /* Video bài giảng dừng lại hỏi */

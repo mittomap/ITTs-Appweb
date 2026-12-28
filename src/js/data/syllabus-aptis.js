@@ -1,9 +1,48 @@
 /* Lộ trình từng buổi các khóa APTIS, theo "Syllabus Aptis tổng hợp (nội bộ)":
-   GĐ1 Foundation (aptis-a2), GĐ2 B1 Target (aptis-b1), B1 Fast Track (aptis-b1ft), GĐ3 B2 (aptis-b2).
+   GĐ1 Foundation (aptis-a2ft, 24 bài, tốc độ Nhanh), GĐ2 B1 Target (aptis-b1ft), B1 Fast Track (aptis-b1ct), GĐ3 B2 (aptis-b2ft).
+   Chặng A1 → A2 tốc độ Bình thường (aptis-a2, 36 bài) theo Khung 9 chặng Aptis, chốt 28/12/2026.
    Mỗi dòng: [buổi, tên buổi, mục tiêu, loại learn | review | test]. Nội dung buổi ở data/sessions-aptis-*.js (số buổi khớp cột 1). */
 (function (A) {
   A.SYLLABUS = A.SYLLABUS || {};
   A.SYLLABUS["aptis-a2"] = [
+    [1,"Hello, everybody · A world of sport","Chào hỏi, giới thiệu tên và quê quán với be, nói ngày trong tuần, số 0–100, quốc gia và quốc tịch, trả lời Nói P1 trong 30 giây.","learn"],
+    [2,"Open your books","Đánh vần tên, email, dùng đúng my, your, his, her và điền biểu mẫu Viết P1, mỗi câu 1–5 từ.","learn"],
+    [3,"Your desk and you · Made in the USA","Gọi tên và tả đồ vật với a/an, số nhiều, in/on/under, tính từ, viết 20–30 từ trong 7 phút (Viết P2) và chọn tiêu đề cho đoạn ngắn.","learn"],
+    [4,"Don’t worry. Be happy!","Nói cảm xúc, dùng câu mệnh lệnh và Let’s, viết tin nhắn, ghi chú ngắn để chuẩn bị cho Viết P2–P3.","learn"],
+    [5,"Revise and Check 1&2","Ôn be, tính từ sở hữu, số nhiều, tính từ, câu mệnh lệnh; làm Nghe P1, Nói P1, Viết P1 bấm giờ.","review"],
+    [6,"Great Britain? · Goodbye to the office?","Nói về công việc, việc học bằng hiện tại đơn, do/does; chọn 1 trong 3 từ điền vào tin nhắn (Đọc P1), ghép từ với định nghĩa.","learn"],
+    [7,"Are you a ‘dog person’?","Đặt câu hỏi đúng trật tự từ, dùng từ để hỏi và trả lời Nói P1 có lý do.","learn"],
+    [8,"Who’s that in the photo?","Nói về gia đình với ’s và Whose…?, viết 20–30 từ về gia đình (Viết P2).","learn"],
+    [9,"Eat, sleep, repeat","Kể một ngày của mình với in/on/at, nghe đúng giờ, ngày, số, giá (Nghe P1).","learn"],
+    [10,"Blue Zones","Dùng trạng từ tần suất đúng chỗ, nói về các tháng, trả lời How often…? trong Nói P1.","learn"],
+    [11,"Revise and Check 3&4","Ôn hiện tại đơn, câu hỏi, sở hữu cách, giới từ, trạng từ tần suất; làm Đọc P1, Nghe P1, Nói P1, Viết P2 bấm giờ.","review"],
+    [12,"Sing me a song","Nói mình làm được và không làm được gì với can/can’t, làm câu Core ngữ pháp về can.","learn"],
+    [13,"What a noise!","Tả tranh trong 45 giây bằng hiện tại tiếp diễn (Nói P2), nghe đoán tình huống từ manh mối.","learn"],
+    [14,"A city for all seasons","Phân biệt hiện tại đơn và hiện tại tiếp diễn, nói về thời tiết, trả lời ngắn trên mạng xã hội (Viết P3).","learn"],
+    [15,"A traditional story","Dùng đại từ tân ngữ và dựa vào he/him, it, they để sắp xếp câu (Đọc P2).","learn"],
+    [16,"I don’t like Mondays · Making music","Nói sở thích với like/love/hate + V-ing, nói ngày tháng, làm quen Đọc P3: ai nghĩ gì.","learn"],
+    [17,"Revise and Check 5&6","Ôn can, hiện tại tiếp diễn, đại từ tân ngữ, like + V-ing; làm Đọc P2–P3, Nghe P1, Nói P1, Viết P2 bấm giờ.","review"],
+    [18,"Kiểm tra giữa chặng","Làm bài kiểm tra gồm Core, Đọc P1–P2, Nghe P1, Nói P1–P2, Viết P1–P2 trên máy để biết phần nào cần học lại.","test"],
+    [19,"This is me · Small mistake, big problem","Kể chuyện đã qua với was/were và quá khứ đơn có quy tắc, xếp câu tiểu sử theo thời gian (Đọc P2).","learn"],
+    [20,"Happy New Year","Dùng quá khứ đơn của go, have, get; nói về một ngày đã qua (Nói P1), viết kể kỳ nghỉ (Viết P2).","learn"],
+    [21,"A murder in the family","Kể và hỏi về sự việc trong quá khứ, suy luận thái độ, ý ngầm trong Đọc P3, Nghe P3.","learn"],
+    [22,"A house with a history · Do you believe in ghosts?","Tả nhà cửa với there is/are, there was/were, so sánh 2 tranh (Nói P3), viết tả nơi ở (Viết P2).","learn"],
+    [23,"Revise and Check 7&8","Ôn quá khứ đơn, there is/was; làm Đọc P2–P3, Nghe P1, Nói P1, Viết P2 bấm giờ.","review"],
+    [24,"What’s for dinner? · White gold","Nói về đồ ăn, số lượng với some/any, how much/how many, nối 4 người nói với thông tin (Nghe P2).","learn"],
+    [25,"Quizzes and quizzers","So sánh hơn, đọc số lớn, so sánh và nêu lựa chọn trong Nói P3.","learn"],
+    [26,"Top of the list","So sánh nhất, nói về địa điểm, công trình, tìm ý chính của từng đoạn (Đọc P4).","learn"],
+    [27,"In the footsteps of Marco Polo · The cards don’t lie","Nói kế hoạch, dự đoán với be going to, viết email thân mật khoảng 50 từ (Viết P4).","learn"],
+    [28,"Revise and Check 9&10","Ôn danh từ đếm được, lượng từ, so sánh, be going to; làm Đọc P4, Nghe P2, Nói P1 và P3, Viết P4 bấm giờ.","review"],
+    [29,"Culture shock","Mô tả cách làm việc bằng trạng từ, làm Đọc P3 đủ 4 người, 7 câu hỏi.","learn"],
+    [30,"It’s on my list","Nói mong muốn, dự định với want to, hope to, tránh bẫy trùng từ khóa trong Đọc P3.","learn"],
+    [31,"Download the app","Dùng the đúng chỗ, nói về điện thoại và ứng dụng, dựa vào a → the để sắp xếp câu (Đọc P2).","learn"],
+    [32,"It’s a classic!","Kể trải nghiệm bằng hiện tại hoàn thành, làm quen Nói P4.","learn"],
+    [33,"Let’s go out for dinner! · National treasures","Chọn hiện tại hoàn thành hay quá khứ đơn, nói 2 phút về một trải nghiệm (Nói P4), chọn 7 tiêu đề cho 7 đoạn (Đọc P4).","learn"],
+    [34,"Revise and Check 11&12","Ôn trạng từ, to V, mạo từ, hiện tại hoàn thành; làm Đọc P3, Nghe P2, Nói P4, Viết P2 bấm giờ.","review"],
+    [35,"Mini Test 1: Core, Đọc, Nghe","Làm Core, Đọc, Nghe theo đúng thời gian thi trên máy và tự giải thích câu sai.","test"],
+    [36,"Mini Test 2: Nói, Viết · Tổng kết chặng","Làm Nói P1–P3, Viết P1–P4 trên máy, tự chấm theo bài mẫu và xem mình đã sẵn sàng lên chặng B1 chưa.","test"]
+  ];
+  A.SYLLABUS["aptis-a2ft"] = [
     [1,"Làm quen lớp + Thông tin bản thân","Giới thiệu tên, quê, tuổi, số điện thoại bằng động từ be và trả lời 3 câu hỏi cá nhân Nói P1 trong 30 giây mỗi câu.","learn"],
     [2,"Email, đồ vật quanh ta","Hỏi và trả lời với be, dùng đúng a/an và danh từ số nhiều, điền form câu lạc bộ (Viết P1 1–5 từ, Viết P2 20–30 từ).","learn"],
     [3,"Tính từ, câu mệnh lệnh","Tả đồ vật bằng tính từ + danh từ, dùng very/quite và câu mệnh lệnh, tìm câu chủ đề và chọn tiêu đề cho đoạn ngắn (Đọc P4).","learn"],
@@ -29,7 +68,46 @@
     [23,"Mini Test 2: Nói, Viết","Làm Nói P1–P3 và Viết P1–P4 dạng Aptis đúng thời gian, đủ ý, và tự chấm bài theo thang 0–5 của Hội đồng Anh.","test"],
     [24,"Tổng kết GĐ1, xét chuyển giai đoạn","Xử lý các tình huống giao tiếp hằng ngày, dùng đúng các thì đã học ở GĐ1, tự đánh giá mình theo tiêu chí chuyển giai đoạn và lập kế hoạch cho GĐ2.","review"]
   ];
+  /* 36 bài tự soạn theo Khung 9 chặng Aptis (28/12/2026), chưa có bài học nên app ghi Sắp mở */
   A.SYLLABUS["aptis-b1"] = [
+    [1,"All about you","Trật tự từ trong câu hỏi; cụm động từ thường dùng; bảng chữ cái. Tổng quan 5 phần thi, cách chấm; Nói P1: trả lời 30 giây theo A-R-E.","learn"],
+    [2,"Looking good","Hiện tại đơn; tả ngoại hình, tính cách; đuôi -s / -es. Viết P1 (tối đa 3 phút); Nói P1 tả người.","learn"],
+    [3,"Remakes","Hiện tại tiếp diễn; quần áo; giới từ chỉ nơi chốn. Nói P2: tả ảnh 45 giây + 2 câu hỏi theo sau.","learn"],
+    [4,"Lost… and found?","Quá khứ đơn có quy tắc, bất quy tắc; kỳ nghỉ; đuôi -ed. Viết P2: 20–30 từ kể một kỳ nghỉ.","learn"],
+    [5,"On top of the world · One dark October evening","Quá khứ tiếp diễn; at / in / on; từ nối, từ chỉ trình tự. Đọc P2: xếp câu nhờ từ nối; Nghe P1.","learn"],
+    [6,"Revise and Check 1&2","Ôn File 1–2: câu hỏi, hiện tại đơn và tiếp diễn, quá khứ đơn và tiếp diễn. Nói P1–P2, Viết P1–P2, Đọc P2 bấm giờ.","review"],
+    [7,"The waiting game · Can we meet?","Be going to (kế hoạch, dự đoán); hiện tại tiếp diễn chỉ tương lai; sân bay; động từ + giới từ. Nghe P1: thông báo, lịch hẹn; Viết P3: trả lời mạng xã hội.","learn"],
+    [8,"Word games","Mệnh đề quan hệ xác định; diễn đạt lại (paraphrasing). Core từ vựng: đồng nghĩa, định nghĩa.","learn"],
+    [9,"Have you finished yet?","Hiện tại hoàn thành + yet, just, already; việc nhà, make hay do. Đọc P1: chọn từ đúng nghĩa trong email.","learn"],
+    [10,"How we shop · #greatweekend","Hiện tại hoàn thành hay quá khứ đơn; something, anything, nothing; tính từ -ed / -ing; mua sắm. Nghe P2: 4 người nói; Viết P4: email thân mật ~50 từ.","learn"],
+    [11,"Revise and Check 3&4","Ôn File 3–4: tương lai, mệnh đề quan hệ, hiện tại hoàn thành. Nghe P1–P2, Đọc P1, Viết P3–P4 bấm giờ.","review"],
+    [12,"Life in the fast lane · The best city?","So sánh hơn, so sánh nhất; tính từ, trạng từ; tả thị trấn, thành phố. Nói P3: so sánh 2 tranh.","learn"],
+    [13,"Too much or not enough?","Lượng từ, too, (not) enough; sức khỏe và cơ thể. Core: lượng từ; Nói P1 về thói quen sức khỏe.","learn"],
+    [14,"Optimist or pessimist?","Will / won’t (dự đoán); động từ trái nghĩa. Đọc P3: ý kiến 4 người.","learn"],
+    [15,"Friends forever · Sweet dreams?","Will / won’t / shall (các cách dùng khác); động từ + back; ôn các thì; từ bổ nghĩa. Core Grammar 25 câu; Nói P2.","learn"],
+    [16,"Revise and Check 5&6","Ôn File 5–6: so sánh, lượng từ, will / shall. Core 25 phút, Đọc P3, Nói P3 bấm giờ.","review"],
+    [17,"Mock giữa chặng đủ 5 phần","Core, Đọc, Nghe, Viết, Nói trên app, đúng thời gian thi.","test"],
+    [18,"First day nerves · Happiness is…","To + V nguyên mẫu; V-ing; động từ + to V / V-ing. Core: to V / V-ing; Viết P4: email trang trọng 120–150 từ.","learn"],
+    [19,"Could you pass the test?","Have to, don’t have to, must, mustn’t; tính từ + giới từ. Viết P4: email hỏi về quy định; Core: tính từ + giới từ.","learn"],
+    [20,"Should I or shouldn’t I?","Should; get. Nói P4: 1 phút chuẩn bị, 2 phút nói.","learn"],
+    [21,"Murphy’s law","Câu điều kiện loại 1; động từ dễ nhầm. Nghe P4: ý kiến, thái độ.","learn"],
+    [22,"Whose umbrella?","Đại từ sở hữu; trạng từ cách thức. Nói P3: câu hỏi theo sau; Core: đại từ sở hữu.","learn"],
+    [23,"Revise and Check 7&8","Ôn File 7–8: to V / V-ing, modal verbs, câu điều kiện loại 1. Nói P4, Viết P4, Nghe P4 bấm giờ.","review"],
+    [24,"What would you do?","Câu điều kiện loại 2; động vật. Nói P4: câu hỏi giả định.","learn"],
+    [25,"Don’t panic!","Hiện tại hoàn thành + for / since; từ chỉ nỗi sợ. Core: for / since; Nói P1: How long have you…?.","learn"],
+    [26,"A life in Vietnam · Run, jump, win","Hiện tại hoàn thành hay quá khứ đơn; tiểu sử; diễn tả chuyển động; thể thao. Đọc P2: tiểu sử; Nghe P2.","learn"],
+    [27,"Larks and owls · Inventions","Trật tự từ của cụm động từ; câu bị động; quốc tịch. Đọc P4: ghép tiêu đề; Core: bị động, cụm động từ.","learn"],
+    [28,"Revise and Check 9&10","Ôn File 9–10: câu điều kiện loại 2, for / since, bị động, cụm động từ. Đọc P2, P4, Nghe P2, Core bấm giờ.","review"],
+    [29,"School days","Used to / didn’t use to; môn học. Nghe P4; Nói P4: ngày xưa và bây giờ.","learn"],
+    [30,"Too much choice?","Might / might not; tạo danh từ. Nói P4: dự đoán tương lai; Nghe P4 luyện thêm.","learn"],
+    [31,"Find your twin","So, neither + trợ động từ; giống và khác. Nói P3: giống và khác.","learn"],
+    [32,"Strange but true","Quá khứ hoàn thành; cụm từ chỉ thời gian. Viết P3: trả lời mạng xã hội; Đọc: chuyện lạ có thật.","learn"],
+    [33,"Don’t tell anybody! · The Vietnam quiz","Câu tường thuật; say hay tell; câu hỏi không trợ động từ; ôn từ để hỏi. Nghe P3: nam, nữ hay cả hai; Viết đủ 4 phần trong 50 phút.","learn"],
+    [34,"Revise and Check 11&12","Ôn File 11–12: used to, might, so / neither, quá khứ hoàn thành, câu tường thuật. Nghe P3, Nói P3–P4, Viết đủ 4 phần bấm giờ.","review"],
+    [35,"Mock cuối chặng đủ 5 phần","Đề học viên chưa gặp, đúng thời gian thi, trên app.","test"],
+    [36,"Sẵn sàng cho ngày thi","Chia giờ đủ 5 phần, chiến lược từng Part, thông tin thật về ngày thi; Nói P1, Viết P1.","learn"]
+  ];
+  A.SYLLABUS["aptis-b1ft"] = [
     [1,"Làm quen: câu hỏi Are you? Can you? Do you? Did you? (1A–1B) + tổng quan đề Aptis","Đặt câu hỏi đúng trật tự với be, can, do/does/did, trả lời 3 câu hỏi cá nhân kiểu Aptis Speaking Part 1 trong 30 giây và điền mẫu đơn Writing Part 1.","learn"],
     [2,"Tả tranh bằng hiện tại tiếp diễn + kể kỳ nghỉ bằng quá khứ đơn (1C–2A)","Tả một bức ảnh trong 45 giây bằng hiện tại tiếp diễn và giới từ nơi chốn, và viết 20–30 từ về một kỳ nghỉ đã qua bằng quá khứ đơn.","learn"],
     [3,"Kể chuyện: quá khứ tiếp diễn, at/in/on, từ chỉ trình tự và từ nối (2B–2C)","Kể một chuyện đã xảy ra bằng quá khứ đơn và quá khứ tiếp diễn, sắp xếp câu thành đoạn nhờ từ chỉ thời gian (Đọc P2) và nghe bắt giờ, ngày (Nghe P1).","learn"],
@@ -55,7 +133,7 @@
     [23,"Chữa Mock cuối khóa, báo trình độ từng kỹ năng","Đọc kết quả Mock theo thang 0–50 và CEFR từng kỹ năng, sửa các lỗi hay gặp và làm lại tốt hơn các dạng bài còn yếu.","test"],
     [24,"Chiến lược làm bài, quy trình ngày thi; xét đăng ký thi B1 hoặc lên GĐ3","Áp dụng chiến lược cho từng phần thi Aptis, nắm quy trình ngày thi và tự lập kế hoạch ôn 2 tuần trước khi thi.","review"]
   ];
-  A.SYLLABUS["aptis-b1ft"] = [
+  A.SYLLABUS["aptis-b1ct"] = [
     [1,"Tổng quan đề + đọc kết quả test đầu vào; Viết P1–P2","Nêu cấu trúc 5 phần của đề Aptis, đọc kết quả test đầu vào của mình và làm Viết P1–P2 đúng yêu cầu số từ.","learn"],
     [2,"Nghe P1 (bẫy số, tự đính chính) + Nói P1","Nghe bắt đúng số, giờ, ngày, giá kể cả khi người nói tự sửa lại thông tin, và trả lời 3 câu hỏi Nói P1 trong 30 giây mỗi câu.","learn"],
     [3,"Core ngữ pháp + từ vựng: dạng câu hỏi, bẫy thường gặp","Nhận ra 5 dạng câu từ vựng và các bẫy ngữ pháp thường gặp của phần Core, chọn đáp án dựa vào dấu hiệu trong câu.","learn"],
@@ -74,6 +152,44 @@
     [16,"Chữa Mock, báo trình độ, chiến lược ngày thi, đăng ký thi","Đọc hiểu kết quả Mock của mình theo từng kỹ năng, sửa các lỗi chính, nắm chiến lược làm bài và quy trình ngày thi, và tự lập kế hoạch ôn tập trước khi đăng ký thi.","test"]
   ];
   A.SYLLABUS["aptis-b2"] = [
+    [1,"How we eat","Hiện tại đơn và tiếp diễn, động từ chỉ hành động và trạng thái; đồ ăn, nấu nướng. Đọc kết quả Mock B1; Nói P1–P2 lên mức B2.","learn"],
+    [2,"Happy families?","Các cách nói tương lai: hiện tại tiếp diễn, be going to, will / won’t; gia đình, tính cách. Nói P4: dự đoán tương lai.","learn"],
+    [3,"Spend or save?","Hiện tại hoàn thành hay quá khứ đơn; tiền bạc. Đọc P3: ai nghĩ gì về tiền bạc.","learn"],
+    [4,"Life-changing","Hiện tại hoàn thành + for / since, hiện tại hoàn thành tiếp diễn; tính từ mạnh. Viết P4: email thân mật; Core từ vựng.","learn"],
+    [5,"Revise and Check 1&2","Ôn File 1–2: hiện tại, tương lai, hiện tại hoàn thành. Nói P1–P2, Viết P4 thân mật, Đọc P3 bấm giờ.","review"],
+    [6,"Viết P1–P3 ở mức B2","Câu ghép, từ nối, từ vựng chính xác hơn trong câu ngắn. Viết P1–P3 bấm giờ, viết lại lần 2 theo bài mẫu.","learn"],
+    [7,"Who got there first?","So sánh hơn, so sánh nhất; phương tiện đi lại. Nói P3: so sánh 2 ảnh.","learn"],
+    [8,"Challenging stereotypes","Mạo từ a / an, the, không mạo từ; động từ, tính từ + giới từ. Core: mạo từ, collocation; Đọc P2.","learn"],
+    [9,"Modern manners","Have to, must, should: bắt buộc, cấm, lời khuyên; điện thoại. Viết P4: email trang trọng.","learn"],
+    [10,"Yes, we can!","Can, could, be able to; tính từ -ed / -ing. Nghe P2–P3.","learn"],
+    [11,"Revise and Check 3&4","Ôn File 3–4: so sánh, mạo từ, modal, can / could / be able to. Nói P3, Nghe P2–P3, Đọc P2 bấm giờ.","review"],
+    [12,"Viết P4 trang trọng: phàn nàn, đề xuất","Văn phong trang trọng, câu bị động, từ nối. Viết P4: hai email cùng một tình huống.","learn"],
+    [13,"Good sports","Quá khứ đơn, tiếp diễn, hoàn thành; thể thao. Nghe P4; Đọc P2.","learn"],
+    [14,"Best Friends Forever","Thói quen và trạng thái xưa, nay (used to, usually); các mối quan hệ. Nói P4: thói quen xưa và nay.","learn"],
+    [15,"Đọc P3–P4 bấm giờ","Từ đồng nghĩa, câu chủ đề, ý được viết lại bằng cách khác. Đọc P3 và P4: tìm câu chứng minh cho từng đáp án.","learn"],
+    [16,"Nghe P3–P4 và ôn trước Mock","Từ chỉ quan điểm, thái độ, ý ngầm. Nghe P3–P4; chọn 2 phần yếu để ôn.","learn"],
+    [17,"Mock giữa chặng đủ 5 phần","Đề B2 của trung tâm, làm đúng thời gian thi trên app.","test"],
+    [18,"Chữa Mock giữa chặng","Ôn File 5 qua các câu sai. Tự chấm Nói, Viết theo thang; chọn 2 kỹ năng ưu tiên.","review"],
+    [19,"Extra information","Câu bị động ở các thì; điện ảnh. Đọc P4; Core: bị động.","learn"],
+    [20,"In the picture","Suy đoán với might, can’t, must; cơ thể. Nói P2–P3: suy đoán về ảnh.","learn"],
+    [21,"Revise and Check 5&6","Ôn File 5–6: các thì quá khứ, used to, bị động, suy đoán. Đọc P4, Nói P2–P3, Nghe P4 bấm giờ.","review"],
+    [22,"Term time","Câu điều kiện loại 1, mệnh đề thời gian tương lai (when, until…); giáo dục. Nói P4: giáo dục; Viết P3.","learn"],
+    [23,"House or home?","Câu điều kiện loại 2, chọn loại 1 hay loại 2; nhà ở. Viết P4: email trang trọng về nhà ở.","learn"],
+    [24,"The right job for you","V-ing hay to V; công việc. Nói P4: công việc; Core: V-ing hay to V.","learn"],
+    [25,"Service with a smile?","Câu tường thuật: câu kể và câu hỏi; tạo danh từ từ động từ. Nghe P3; Viết P4: phàn nàn về dịch vụ.","learn"],
+    [26,"Revise and Check 7&8","Ôn File 7–8: câu điều kiện loại 1, 2, V-ing / to V, câu tường thuật. Nói P4, Viết P3–P4, Nghe P3 bấm giờ.","review"],
+    [27,"Nói P3–P4 ở mức B2","Nêu lý do, đối chiếu, giả định; nối ý khi nói 2 phút. Nói P3–P4: lập dàn ý 1 phút, ghi âm 2 lần.","learn"],
+    [28,"I was so lucky!","Câu điều kiện loại 3; tạo tính từ và trạng từ. Nói P4: tiếc nuối; Đọc P3.","learn"],
+    [29,"Power cut","Lượng từ; thiết bị điện tử. Đọc P4; Nói P4: công nghệ.","learn"],
+    [30,"Core: từ vựng và cấu tạo từ","Collocation, từ đồng nghĩa, danh từ, tính từ, trạng từ cùng gốc. Core đủ 50 câu trong 25 phút, phân loại câu sai.","learn"],
+    [31,"Idols and icons","Mệnh đề quan hệ xác định và không xác định; danh từ ghép. Viết đủ 4 phần trong 50 phút.","learn"],
+    [32,"And the murderer is…","Câu hỏi đuôi; tội phạm. Nghe P4; Nói P1–P4 liên tục 12 phút.","learn"],
+    [33,"Revise and Check 9&10","Ôn File 9–10: câu điều kiện loại 3, lượng từ, mệnh đề quan hệ, câu hỏi đuôi. Đọc P4, Nghe P4, Viết P4 bấm giờ; ôn trước Mock.","review"],
+    [34,"Mock cuối chặng đủ 5 phần","Đề học viên chưa gặp, làm đúng thời gian thi trên app.","test"],
+    [35,"Chữa Mock cuối chặng","Các lỗi còn lặp lại trong sổ lỗi. Tự chấm Nói, Viết theo thang; so từng kỹ năng với Mock giữa chặng.","review"],
+    [36,"Sẵn sàng cho ngày thi","Chia giờ đủ 5 phần, kế hoạch ôn 2 tuần; Nói P1–P4, Viết P1.","learn"]
+  ];
+  A.SYLLABUS["aptis-b2ft"] = [
     [1,"Ăn uống: hiện tại đơn và tiếp diễn, động từ trạng thái (1A) + Nói P1–P2 mức B2","Phân biệt hiện tại đơn, hiện tại tiếp diễn và động từ trạng thái khi nói về thói quen ăn uống, đối chiếu kết quả Mock B1 với mô tả B2, và trả lời Nói P1–P2 có lý do, ví dụ và ý đối lập.","learn"],
     [2,"Gia đình hiện đại: các thì tương lai, tính cách (1B) + Nói P4 dự đoán tương lai","Dùng will, be going to và hiện tại tiếp diễn đúng chức năng, tả tính cách người thân, và nói 2 phút ở Speaking P4 về tương lai của gia đình và xã hội với nhiều mức độ chắc chắn.","learn"],
     [3,"Chi tiêu: hiện tại hoàn thành và quá khứ đơn, tiền bạc (2A) + Đọc P3 ý kiến về tiền bạc","Phân biệt hiện tại hoàn thành và quá khứ đơn khi nói về chi tiêu, dùng từ vựng tiền bạc mức B2, và nhận ra cách diễn đạt lại (paraphrase) để ghép ý kiến ở Reading P3.","learn"],

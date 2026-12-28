@@ -31,6 +31,7 @@ export function CuoiBai({ M }: { M: MayBaiHoc }) {
   const { S, L, NP, SS, CID } = M,
     st = A.sessionStats(S),
     ke = SS[SS.indexOf(S) + 1],
+    sap = ke ? undefined : A.upcomingOf(CID).find((x) => +x.no > +S.no) /* hết bài đã mở, bài kế đang soạn: màn Bài sắp mở chỉ lối học tiếp */,
     sai = A.mistakes ? A.mistakes.count(S) : 0,
     tuCham = S.parts.some((p, i) => p.pages.some(A.selfMark) || Object.keys((L.parts[i] || {}).sf || {}).length),
     mq = A.mq!;
@@ -130,6 +131,10 @@ export function CuoiBai({ M }: { M: MayBaiHoc }) {
             {ke && A.sessionOpen(CID, ke.id) ? (
               <a className="btn b-r" href={A.url.lesson(ke.id)}>
                 {'Sang Bài ' + ke.no}
+              </a>
+            ) : sap ? (
+              <a className="btn b-r" href={`#/khoa-hoc/${CID}/buoi-${sap.no}`}>
+                {A.uiTx('sesSoonT', { n: sap.no })}
               </a>
             ) : (
               <a className="btn b-r" href={'#/khoa-hoc/' + CID}>

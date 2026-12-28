@@ -45,6 +45,7 @@ export type KetQua = {
   mockH: number;
   mocks: number;
   hb: number;
+  hbs: number[]; /* số giờ mỗi bài của các chặng trong lộ trình */
   hd: number;
   pct: number;
   addons: MucThem[];

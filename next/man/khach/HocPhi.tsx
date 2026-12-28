@@ -217,7 +217,8 @@ function HocPhi() {
         <div className="gx-legc">
           {duong.map((c, i) => {
             const hopVoi = (A.COURSE_INFO[c.id] || {}).fit,
-              s = A.courseHasLessons(c) ? A.sessionsOf(c.id)[0] : null,
+              thu = A.findCourse(A.startThay(c.id)) || c /* chặng gốc chưa có bài thì thử ở tốc độ đã có bài */,
+              s = A.courseHasLessons(thu) ? A.sessionsOf(thu.id)[0] : null,
               dai = U('gCcDurMo', '{buoi} bài · khoảng {tuan} tuần', { buoi: '\u0001', tuan: A.goalLegWeeks(c.id, hpd) })
                 .replace('\u0001 bài', A.sesTx(c))
                 .replace('\u0001', String(c.sessions));

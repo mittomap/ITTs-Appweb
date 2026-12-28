@@ -818,6 +818,7 @@ export interface AppCu {
   sesLen(c: KhoaHoc): string;
   sesW(c: KhoaHoc): string;
   lessonMins(c: KhoaHoc): number;
+  HBM(c: KhoaHoc): number;
   pass(): number;
   upcomingOf(khoa: string): { no: number; title: string; focus: string }[];
   guestTrim<T>(L: T[], mo: (s: T) => boolean): { show: T[]; more: number };
@@ -880,6 +881,9 @@ export interface AppCu {
   coBai(c: KhoaHoc): boolean;
   dangSoan(): boolean;
   viaAlt(khoa: string): boolean;
+  startThay(khoa: string): string;
+  tocDoThay(c: KhoaHoc): { id: string; tocdo: string; n: number } | null;
+  hocCho(c: KhoaHoc): { id: string; tocdo: string; n: number } | null;
   courseHasLessons(c: KhoaHoc): boolean;
   courseCover(c: KhoaHoc): string;
   courseThumb(c: KhoaHoc, co: number): string;

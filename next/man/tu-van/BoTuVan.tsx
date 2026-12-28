@@ -654,7 +654,7 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
           <p className="gl-note">{`Lộ trình của bạn dài hơn gói này khoảng ${R.planShort} tháng, nên khi gần hết hạn, bạn sẽ cần gia hạn thêm.`}</p>
         ) : null}
         {sapMo && !R.cls ? (
-          <p className="gl-note">{`Phần ${sapMo} đang được mở dần theo lịch. Bạn vẫn mua trước và học được những bài đã mở.`}</p>
+          <p className="gl-note">{`Phần ${sapMo} đang soạn bài và sẽ mở dần. Bạn vẫn mua trước và học được những bài đã mở.`}</p>
         ) : null}
       </div>
       <div className="gl-sec">
@@ -669,7 +669,7 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
           ))}
         </div>
       </div>
-      <p className="gl-note">{dien((R.cls && X().noteCls) || X().note, { hb: so(R.hb), hd: so(R.hd) })}</p>
+      <p className="gl-note">{dien((R.cls && X().noteCls) || X().note, { hb: R.cls ? so(R.hb) : R.hbs.map(so).join(' đến '), hd: so(R.hd) })}</p>
     </>
   );
 }
