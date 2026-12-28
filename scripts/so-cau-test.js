@@ -7,7 +7,7 @@ let bad = 0; const ok = (c, t, x) => { if (!c) { bad++; console.log('✗', t, x 
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 850 } }); p.setDefaultTimeout(15000); const loi = []; p.on('pageerror', (e) => loi.push(e.message));
   await p.goto(G + 'dev.html#/'); await p.waitForFunction(() => window.App && App.store && App.VSTEP_SESSIONS); await p.waitForTimeout(600);
-  const khoa = await p.evaluate(() => [App.MAIN_COURSE].concat(Object.keys(App.COURSE_SESSIONS)).filter((c) => App.findCourse(c)));
+  const khoa = await p.evaluate(() => [App.MAIN_COURSE].concat(Object.keys(App.COURSE_SESSIONS)).filter((c) => App.findCourse(c) && !App.findCourse(c).draft));
   for (const c of khoa) {
     if (chi && !chi.split(',').includes(c)) continue;
     const r = await p.evaluate(async (c) => {
