@@ -3,7 +3,7 @@
    { st: 'du' | 'thieu' | 'het' | 'khac', du, conNgay, canNgay, thieuNgay, thang (số tháng cần gia hạn), gio (số giờ mỗi ngày để kịp trong hạn còn lại, 0 = không có), cau, nhanh }
    khac = kỳ thi này không nằm trong gói đang có (TOEIC mua riêng). Hạn chung của gói: A.packTerm (account.js). Chữ: GOAL.text.left*, sửa ở admin › Trang chọn lộ trình › Chữ kết quả */
 (function (A) {
-  A.goalLeftTx = (k, V) => String(((A.GOAL || {}).text || {})['left' + k[0].toUpperCase() + k.slice(1)] || '').replace(/\{(\w+)\}/g, (x, y) => (V && y in V ? V[y] : x));
+  A.goalLeftTx = (k, V) => A.dien(((A.GOAL || {}).text || {})['left' + k[0].toUpperCase() + k.slice(1)] || '', V);
 
   A.goalLeft = (R) => {
     if (!R || !R.ok || R.cls || R.done || !A.packTerm) return null;
@@ -17,7 +17,7 @@
     const gio = thieu && tuan > 0 ? stops.find((h) => Math.ceil(tong / (h * du) - 1e-9) <= tuan) || 0 : 0;
     const tre = +R.W > 0 && (R.ownW || R.weeks) > +R.W; /* xong sau ngày thi: chọn đủ giờ hoặc dời ngày thi trước, chưa vội nói đủ hạn hay mời gia hạn */
     const sat = A.moTight(con, { nw: R.ownW || R.weeks, nm: min, nc: R.needDay, wd: R.wd });
-    const st = !con ? 'het' : thieu ? 'thieu' : 'du', V = { con, can, thieu, thang, kythi: R.exam, gio: gio ? A.goalHm(gio) : '', tuan: R.ownW || R.weeks, bot: sat.bot };
+    const st = !con ? 'het' : thieu ? 'thieu' : 'du', V = { con, can, thieu, thieuT: A.lauNgay(thieu), thang, kythi: R.exam, gio: gio ? A.goalHm(gio) : '', tuan: A.lauR(R), bot: sat.bot };
     return { st, du: st === 'du', conNgay: con, canNgay: can, thieuNgay: thieu, thang, gio, tre, cau: A.goalLeftTx(st === 'thieu' && !tre && R.W && con >= (R.lesD || 0) && A.goalLeftTx('thieuThi') ? 'thieuThi' : tre && st !== 'het' ? (thieu ? 'treHan' : 'tre') : st === 'du' && con < can ? (sat.bot ? 'duBot' : 'duSat') : st, V), nhanh: gio && !tre ? A.goalLeftTx('nhanh', V) : '' };
   };
 })(window.App);

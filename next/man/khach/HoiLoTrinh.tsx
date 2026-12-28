@@ -16,7 +16,7 @@ import { TrangKhach } from './TrangKhach';
 const LOI: Record<string, string> = {
   exam: 'Mình hỏi vài câu ngắn thôi, xong là có lộ trình cho bạn.',
   goal: 'Biết mức cần đạt thì mình mới chọn đúng chặng.',
-  when: 'Có hạn thì mình chia tuần cho vừa sức bạn.',
+  when: 'Có hạn thì mình chia bài cho vừa sức bạn.',
   now: 'Làm 10 câu là biết bạn đang ở đâu. Hoặc bạn tự chọn cũng được.',
   hpd: 'Bạn chọn mức mình giữ đều được nha.',
 };
@@ -273,7 +273,7 @@ function KetQuaKiemTra({ X }: { X: TrangThai }) {
                 (can.length === 2 ? ' ' + U('gxTestNeed', 'Đúng từ {can} câu thì app xếp {tren}.', { can: can[0], tren: can[1] }) : '')}
             </p>
             <p className="gx-sm">
-              {U('gxTestWhy', 'Mức đang có khác thì số chặng khác, nên số tuần và học phí đổi theo. Bạn chọn mức nào cũng được.')}
+              {U('gxTestWhy', 'Mức đang có khác thì số chặng khác, nên thời gian và học phí đổi theo. Bạn chọn mức nào cũng được.')}
             </p>
           </>
         ) : (
@@ -361,13 +361,13 @@ function LoTrinhDan({ X }: { X: TrangThai }) {
     return (
       <div className="gx-pv gx-pv0">
         <div className="gx-eb">{U('gxPvT', 'Lộ trình của bạn sẽ hiện ở đây')}</div>
-        <p>{U('gxPvS', 'Bạn trả lời đến đâu, các chặng, số tuần và học phí hiện ra đến đó.')}</p>
+        <p>{U('gxPvS', 'Bạn trả lời đến đâu, các chặng, thời gian và học phí hiện ra đến đó.')}</p>
         <ol className="gx-legs gx-skel" aria-hidden="true">
           {[1, 2, 3].map((i) => (
             <li key={i}>
               <i>{i < 3 ? i : <Icon ve="timer" s={13} />}</i>
               <b>{i < 3 ? U('gxSkLeg', 'Chặng ? → ?') : U('gfMockLeg', 'Luyện đề trước khi thi')}</b>
-              <span>{'? ' + U('gfWeeks', 'tuần')}</span>
+              <span>{'? ' + U('gfWeeks', 'tháng')}</span>
             </li>
           ))}
         </ol>
@@ -397,8 +397,8 @@ function LoTrinhDan({ X }: { X: TrangThai }) {
     L = [...new Set(R.courses.map((c) => c.id))].map((id) => [id, tuan(id)]);
     if (tuan('mock')) L.push(['mock', tuan('mock')]);
     ghi = X.hpd
-      ? U('gxPvWk', 'Tổng cộng khoảng {tuan} tuần nếu bạn học {gio} mỗi ngày.', { tuan: tong, gio: K().tenGio(X.hpd) })
-      : U('gxPvHpd', 'Số tuần sẽ hiện khi bạn chọn giờ học mỗi ngày.');
+      ? U('gxPvWk', 'Tổng cộng khoảng {tuan} nếu bạn học {gio} mỗi ngày.', { tuan: A.lauR(R), gio: K().tenGio(X.hpd) })
+      : U('gxPvHpd', 'Thời gian sẽ hiện khi bạn chọn giờ học mỗi ngày.');
   }
   return (
     <div className="gx-pv">
@@ -408,7 +408,7 @@ function LoTrinhDan({ X }: { X: TrangThai }) {
           <li key={id} className={X.now ? undefined : 'dim'}>
             <i>{id === 'mock' ? <Icon ve="timer" s={13} /> : i + 1}</i>
             <b>{id === 'mock' ? U('gfMockLeg', 'Luyện đề trước khi thi') : U('gfLeg', 'Chặng {ten}', { ten: K().chang(id) })}</b>
-            {w ? <span>{U('gfLegW', 'khoảng {tuan} tuần', { tuan: w })}</span> : null}
+            {w ? <span>{U('gfLegW', 'khoảng {tuan}', { tuan: A.lauTx(w, 'con') })}</span> : null}
           </li>
         ))}
       </ol>

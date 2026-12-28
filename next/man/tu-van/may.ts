@@ -143,7 +143,7 @@ export class MayTuVan {
     const S = this.S,
       a = this.tinh().adv;
     S.undo = this.nho();
-    if (a && a.pace && a.kind !== 'free' && a.pace !== 'rush' && a.pace !== this.tinh().pace) TV().datTocDo(S, a.pace);
+    if (a && a.pace && a.kind !== 'free' && a.pace !== 'rush' && a.pace !== this.tinh().pace) S.paceFor = ''; /* về tốc độ app gợi ý */
     this.boChon();
   }
   private nho(): Partial<S> {
@@ -156,7 +156,8 @@ export class MayTuVan {
       cu = this.nho();
     if (d.pace) {
       const giu = { picks: S.picks, mmode: S.mmode };
-      if (!TV().chonTocDo(S, this.tinh(), d.pace)) return false;
+      if (d.pace === this.tinh().pace) TV().datTocDo(S, d.pace); /* giữ tốc độ đang chọn sẵn */
+      else if (!TV().chonTocDo(S, this.tinh(), d.pace)) return false;
       Object.assign(S, giu);
     }
     if (d.weeks) {

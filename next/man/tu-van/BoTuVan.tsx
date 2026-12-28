@@ -225,7 +225,7 @@ function NgayThi({ M, lam }: { M: MayTuVan; lam: Lam }) {
             }}
           />
           <small className="gl-hint">
-            {!S.date ? 'Chọn ngày thi bạn đã đăng ký.' : con < 0 ? 'Ngày này đã qua, bạn chọn lại ngày thi sắp tới nhé.' : `Còn khoảng ${con} tuần tới ngày thi.`}
+            {!S.date ? 'Chọn ngày thi bạn đã đăng ký.' : con < 0 ? 'Ngày này đã qua, bạn chọn lại ngày thi sắp tới nhé.' : `Còn khoảng ${A.goalWhenTx(con)} tới ngày thi.`}
           </small>
         </>
       ) : S.whenMode === 'none' ? (
@@ -282,7 +282,7 @@ function SoThang({ M, R, lam }: { M: MayTuVan; R: KetQua; lam: Lam }) {
           nay={m}
           chu={(x) => x + ' tháng · ' + A.money(giaT(x))}
           nhan="Số tháng học"
-          vach={kem ? MS.map((x): [number, string] => [x, x === MS[MS.length - 1] ? x + ' tháng' : String(x)]) : A.moMarks(MS, 'tháng')}
+          vach={A.moMarks(MS, 'tháng', !!kem)}
           goiY={R.sugMonths}
           tha={(x) => lam(null, () => M.goi('mo:' + x))}
         />
@@ -483,7 +483,7 @@ function DuongTuan({ R }: { R: KetQua }) {
           className={'gl-end' + (R.W ? ' gl-ex' : '')}
           style={R.W && R.W / span <= 0.8 ? { left: pt(R.W), transform: 'translateX(-50%)' } : { right: 0 }}
         >
-          {R.W ? 'Thi · tuần ' + R.W : 'Xong · tuần ' + RW}
+          {R.W ? 'Thi · ' + A.goalWhenTx(R.W) + ' nữa' : 'Xong · ' + A.lauR(R)}
         </span>
       </div>
     </>
@@ -546,6 +546,8 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
   );
   return (
     <>
+      {/* đã báo chuyển khoản, đang chờ trung tâm xác nhận: nhắc trước, kẻo mua thêm lần nữa */}
+      <Html h={A.ordSaid && A.ordSaid() && A.ordCard ? A.ordCard() : ''} />
       {KN ? (
         <KhuyenChonGoi
           K={KN}
@@ -671,7 +673,7 @@ export function BoTuVan({ M, nhan }: { M: MayTuVan; nhan?: () => void }) {
     xong = !B.cho,
     L = xong ? A.goalLeft(R) : null,
     /* người đã mua: dải nổi trên điện thoại nói đủ hay thiếu ngày, không chỉ ghi giá */
-    conLai = !L || L.st === 'khac' || L.tre ? '' : L.st === 'du' ? A.goalLeftTx('miniDu') : L.st === 'thieu' ? A.goalLeftTx('mini', { thieu: L.thieuNgay }) : '';
+    conLai = !L || L.st === 'khac' || L.tre ? '' : L.st === 'du' ? A.goalLeftTx('miniDu') : L.st === 'thieu' ? A.goalLeftTx('mini', { thieu: L.thieuNgay, thieuT: A.lauNgay(L.thieuNgay) }) : '';
   return (
     <>
       <div className="gl-wrap">

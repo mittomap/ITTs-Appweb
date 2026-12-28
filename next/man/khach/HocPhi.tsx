@@ -213,14 +213,14 @@ function HocPhi() {
           <h2 id="gx-legs-h" className="gx-h2">
             {U('gCcTitleMo', 'Các chặng {kythi}', { kythi: ex })}
           </h2>
-          <span className="muted">{U('gCcWkNote', 'Số tuần tính khi học {gio} giờ mỗi ngày', { gio: so(hpd) })}</span>
+          <span className="muted">{U('gCcWkNote', 'Thời gian tính khi học {gio} giờ mỗi ngày', { gio: so(hpd) })}</span>
         </div>
         <div className="gx-legc">
           {duong.map((c, i) => {
             const hopVoi = (A.COURSE_INFO[c.id] || {}).fit,
               thu = A.findCourse(A.startThay(c.id)) || c /* chặng gốc chưa có bài thì thử ở tốc độ đã có bài */,
               s = A.courseHasLessons(thu) ? A.sessionsOf(thu.id)[0] : null,
-              dai = U('gCcDurMo', '{buoi} bài · khoảng {tuan} tuần', { buoi: '\u0001', tuan: A.goalLegWeeks(c.id, hpd) })
+              dai = U('gCcDurMo', '{buoi} bài · khoảng {tuan}', { buoi: '\u0001', tuan: A.lauTx(A.goalLegWeeks(c.id, hpd), 'con') })
                 .replace('\u0001 bài', A.sesTx(c))
                 .replace('\u0001', String(c.sessions));
             return (

@@ -89,7 +89,7 @@ function TheoThang({ M, bam }: { M: MayDon; bam: Bam }) {
           nay={n}
           chu={(m) => m + ' tháng · ' + A.money(giaThang(m))}
           nhan="Số tháng"
-          vach={mocKem.length ? moc.map((m): [number, string] => [m, m === moc[moc.length - 1] ? m + ' tháng' : String(m)]) : A.moMarks(moc)}
+          vach={A.moMarks(moc, 'tháng', !!mocKem.length)}
           tha={(m) => bam(() => M.goi('mo:' + m))}
         />
         <p className="sh-mo-i">{L && L.early ? <span className="tag t-red">{`${A.early().label} −${A.early().moPct}%`}</span> : null}</p>

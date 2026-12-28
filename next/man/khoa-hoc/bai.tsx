@@ -142,13 +142,13 @@ export function HangBai({ s, i, S, moKhoa }: { s: Bai; i: number; S: Bai[]; moKh
   );
 }
 
-/* Dòng Thời lượng: số tuần cùng phép tính với tư vấn (A.goalLegWeeks), theo số giờ mỗi ngày của người đang xem; lớp có giáo viên thì theo lịch lớp */
+/* Dòng Thời lượng: cùng phép tính với tư vấn (A.goalLegWeeks), theo số giờ mỗi ngày của người đang xem; lớp có giáo viên thì theo lịch lớp */
 function ThoiLuong({ c }: { c: KhoaHoc }) {
   const lop = A.curClass(c);
   if (lop)
     return (
       <>
-        <b>{t('durWkCls', { buoi: c.sessions, tuan: Math.ceil(c.sessions / lop.lop) })}</b>
+        <b>{t('durWkCls', { buoi: c.sessions, tuan: A.lauTx(Math.ceil(c.sessions / lop.lop)) })}</b>
         <span>{t('curClass', lop)}</span>
       </>
     );
@@ -160,7 +160,7 @@ function ThoiLuong({ c }: { c: KhoaHoc }) {
     gio = gm % 60 ? (gm > 60 ? Math.floor(gm / 60) + ' giờ ' : '') + (gm % 60) + ' phút' : gm / 60 + ' giờ';
   return (
     <>
-      <b>{t('durWk', { buoi: c.sessions, tuan: A.goalLegWeeks(c.id, h) }) + (de ? ', ' + t('durMock', { tuan: de }) : '')}</b>
+      <b>{t('durWk', { buoi: c.sessions, tuan: A.lauTx(A.goalLegWeeks(c.id, h), 'con') }) + (de ? ', ' + t('durMock', { tuan: A.lauTx(de, 'con') }) : '')}</b>
       <span>
         {t('durWkSub', { gio, ngay: +(A.GOAL.daysPerWeek || 0) || 6 }) + (bai <= buoi * 0.75 ? ' ' + t('durWkApp', { phut: bai, tong: buoi / 60 }) : '')}
       </span>

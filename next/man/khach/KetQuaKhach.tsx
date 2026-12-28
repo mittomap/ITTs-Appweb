@@ -152,7 +152,7 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
                     {U('gfLeg', 'Chặng {ten}', { ten: K().chang(id) })}
                     <Html h={A.curBtn(id)} />
                   </b>
-                  {tuan(id) ? <span>{U('gfLegW', 'khoảng {tuan} tuần', { tuan: tuan(id) })}</span> : null}
+                  {tuan(id) ? <span>{U('gfLegW', 'khoảng {tuan}', { tuan: A.lauTx(tuan(id), 'con') })}</span> : null}
                 </li>
               ))}
               {tuan('mock') ? (
@@ -161,7 +161,7 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
                     <Icon ve="timer" s={13} />
                   </i>
                   <b>{U('gfMockLeg', 'Luyện đề trước khi thi')}</b>
-                  <span>{U('gfLegW', 'khoảng {tuan} tuần', { tuan: tuan('mock') })}</span>
+                  <span>{U('gfLegW', 'khoảng {tuan}', { tuan: A.lauTx(tuan('mock'), 'con') })}</span>
                 </li>
               ) : null}
             </ol>

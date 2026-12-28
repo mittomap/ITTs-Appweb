@@ -6,7 +6,7 @@
 (function (A) {
   if (window.ITTS_ADMIN) return;
   const { esc, icon, store } = A;
-  const U = (k, d, v) => String((A.UI_TEXT || {})[k] || d).replace(/\{(\w+)\}/g, (m, x) => (v && v[x] != null ? v[x] : m));
+  const U = (k, d, v) => A.dien((A.UI_TEXT || {})[k] || d, v);
   const G = () => A.GOAL || {};
   const GS = () => A.goalState;
   const stg = (id) => { const c = A.findCourse(id), I = (A.COURSE_INFO || {})[id]; return !c ? id : c.altOf && A.stageRange(c) ? A.stageRange(c) + ' ' + A.speedTx(c) /* cùng cách gọi với sau khi mua */ : I && I.from && I.to ? I.from + ' → ' + I.to : c.exam + ' ' + c.target; };
@@ -93,7 +93,7 @@
     if (X.hpd) L.push((X.now ? '+' : 'mình ') + U('zsHpd', 'mỗi ngày học được khoảng {v}', { v: hpdLbl(X.hpd) }));
     if (X.goal && X.now) { const R = runOf(X);
       if (R.cls) L.push(U('zsCls', 'mình muốn hỏi lịch lớp cấp tốc {lop}', { lop: X.ex + ' ' + (A.findCourse(R.cls.cid).target || X.goal) })); else if (X.paceOk && GS().paceTx(R, R.pace)) L.push(U('zmPace', 'mình muốn học với tốc độ {nhip}', { nhip: GS().paceTx(R, R.pace).V.ten }));
-      if (R.ok && R.courses.length && !R.cls /* lớp: tên lớp đã nói đủ */) { L.push(U('zsLegs', 'app gợi ý mình học chặng {chang}', { chang: [...new Set(R.courses.map((c) => c.id))].map((id) => stg(id)).join(', ') })); if (X.hpd) L.push('+' + U('zsWeeks', 'khoảng {tuan} tuần', { tuan: R.ownW || R.weeks })); /* cùng số tuần trên màn */ }
+      if (R.ok && R.courses.length && !R.cls /* lớp: tên lớp đã nói đủ */) { L.push(U('zsLegs', 'app gợi ý mình học chặng {chang}', { chang: [...new Set(R.courses.map((c) => c.id))].map((id) => stg(id)).join(', ') })); if (X.hpd) L.push('+' + U('zsWeeks', 'khoảng {tuan}', { tuan: A.lauR(R) })); /* cùng số tuần trên màn */ }
       const box = document.querySelector('.gx-mo'); if (box && box.dataset.ex === X.ex) { const m = moGet(X.ex, +box.dataset.gm || 0, box.dataset.sig), P = A.monthPlan && A.monthPlan(m, X.ex); if (P) L.push(U('zsMo', 'mình đang xem gói {thang} tháng, giá {gia}', { thang: m, gia: A.money(P.price) })); } }
     return { ask: U('zsExam', 'mình muốn thi {v}', { v: X.ex + (X.f.goal && X.goal ? ' ' + X.goal : '') }), lines: L };
   }

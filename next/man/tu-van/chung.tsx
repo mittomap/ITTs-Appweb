@@ -7,7 +7,7 @@ import type { CauHinh, CauKiemTra, DoiCau, KetQua, LoiKhuyen, LuaChon, S } from 
 
 /* Mảnh dùng chung của form tư vấn (BoTuVan.tsx) và các màn khách (../khach): nút chọn, thanh trượt, thẻ tốc độ, khả năng đạt */
 export const G = () => (A.GOAL || {}) as CauHinh;
-export const dien = (t: unknown, V: Record<string, unknown>) => String(t || '').replace(/\{(\w+)\}/g, (m, k: string) => (k in V ? String(V[k]) : m));
+export const dien = (t: unknown, V: Record<string, unknown>) => A.dien(t, V);
 export const so = (v: number) => String(Math.round(v * 100) / 100).replace('.', ',');
 export const muot = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') as ScrollBehavior;
 export const nutVao = (nut: Element) => nut.closest('button') || nut;
@@ -123,6 +123,7 @@ export function ThanhKeo({
     const k = moc.findIndex((x) => x >= v);
     return ((k - 1 + (v - moc[k - 1]) / (moc[k] - moc[k - 1])) / n) * 100;
   };
+  const sao = vach.filter((x) => x[1].includes('★')).map((x) => x[0]); /* mốc giảm sâu */
   const qua = goiY > moc[n]; /* mốc app gợi ý dài hơn cả thanh */
   return (
     <div className="gl-sl">
@@ -163,11 +164,18 @@ export function ThanhKeo({
           const x = cho(v);
           return (
             <span key={v} className={x <= 0 ? 'l' : x >= 100 ? 'r' : ''} style={{ left: x + '%' }}>
-              {t}
+              {t.replace(' ★', '')}
+              {t.includes('★') ? <i> ★</i> : null}
             </span>
           );
         })}
       </div>
+      {sao.length ? (
+        <p className="gl-sao">
+          <i aria-hidden="true">★</i> {A.uiTx('moStar')}
+          <span className="vh">{': ' + sao.join(', ')}</span>
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -265,7 +273,7 @@ export function KhuyenChonGoi({ K, doi, hoanTac }: { K: LoiKhuyen; doi: (d: DoiC
                   <b>{o.t}</b>
                   <small>{o.s}</small>
                 </span>
-                {o.gia ? <i>{o.gia}</i> : null}
+                {o.dk ? <i>{o.dk}</i> : null}
                 <Icon ve="next" s={16} />
               </button>
             ))}

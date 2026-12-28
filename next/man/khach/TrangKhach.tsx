@@ -157,26 +157,26 @@ function MoDauKhach() {
   ) : (
     <div className="gx-oout" aria-live="polite">
       <div className="gx-owk">
-        <b>{U('gxOpenWk', '{tuan} tuần', { tuan: RW })}</b>
+        <b>{U('gxOpenWk', '{tuan}', { tuan: A.lauR(R!) })}</b>
         <span>{U('gxOpenWkS', 'mỗi ngày học {gio}', { gio: gioTx })}</span>
       </div>
       <ol className="gx-olegs">
         {ids.map((id, i) => (
           <li key={id} style={kieu({ '--w': tuan(id) || 1 })}>
             <b>{U('gfLeg', 'Chặng {ten}', { ten: tenChang(id, i) })}</b>
-            {tuan(id) ? <span>{U('gfLegW', 'khoảng {tuan} tuần', { tuan: tuan(id) })}</span> : null}
+            {tuan(id) ? <span>{U('gfLegW', 'khoảng {tuan}', { tuan: A.lauTx(tuan(id), 'con') })}</span> : null}
           </li>
         ))}
         {tuan('mock') ? (
           <li className="mk" style={kieu({ '--w': tuan('mock') })}>
             <b>{U('gxOpenMock', 'Luyện đề')}</b>
-            <span>{U('gfLegW', 'khoảng {tuan} tuần', { tuan: tuan('mock') })}</span>
+            <span>{U('gfLegW', 'khoảng {tuan}', { tuan: A.lauTx(tuan('mock'), 'con') })}</span>
           </li>
         ) : null}
       </ol>
       {R!.W && RW > R!.W ? (
         <p className="gx-olate">
-          {U('gxOpenLate', 'Bạn thi sau {w} tuần, học {gio} mỗi ngày thì chưa kịp. Bấm Tính theo ngày thi để xem cách học cho kịp.', { w: R!.W, gio: gioTx })}
+          {U('gxOpenLate', 'Bạn thi sau {w}, học {gio} mỗi ngày thì chưa kịp. Bấm Tính theo ngày thi để xem cách học cho kịp.', { w: A.goalWhenTx(R!.W!), gio: gioTx })}
         </p>
       ) : null}
       {P ? (
@@ -187,13 +187,13 @@ function MoDauKhach() {
       ) : null}
     </div>
   );
-  const V = { co: tenNay(now), dau: goal, tuan: RW },
+  const V = { co: tenNay(now), dau: goal, tuan: R ? A.lauR(R) : '' },
     loi = !ex
       ? ''
       : du && tuHoc
         ? L1
-          ? U('gxOpenSay', 'Từ {co} lên {dau} mất khoảng {tuan} tuần. Học thử Bài 1 cùng mình nha!', V)
-          : U('gxOpenSay2', 'Từ {co} lên {dau} mất khoảng {tuan} tuần. Cho mình biết ngày thi để tính sát hơn nha!', V)
+          ? U('gxOpenSay', 'Từ {co} lên {dau} mất khoảng {tuan}. Học thử Bài 1 cùng mình nha!', V)
+          : U('gxOpenSay2', 'Từ {co} lên {dau} mất khoảng {tuan}. Cho mình biết ngày thi để tính sát hơn nha!', V)
         : !goal
           ? U('gxOpenAsk2', 'Bạn cần đạt mức nào của {kythi}?', { kythi: ex })
           : !now

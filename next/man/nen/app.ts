@@ -998,6 +998,10 @@ export interface AppCu {
   goalOdds(R: KetQua, g: CauHinh, dangBan: boolean): KhaNang | null;
   goalSplit(R: KetQua): { id: string; weeks: number }[];
   goalWhenTx(tuan: number): string;
+  lauTx(tuan: number, kieu?: 'du' | 'con'): string;
+  lauR(R: { cls?: unknown; weeks?: number; ownW?: number; W?: number; haveD?: number; needMonths?: number }): string;
+  lauNgay(ngay: number): string;
+  dien(t: unknown, V?: Record<string, unknown>): string;
   goalHpdTx(gio: number): string;
   goalHm(gio: number): string;
   goalLeftTx(k: string, V?: Record<string, string | number>): string;
@@ -1005,7 +1009,7 @@ export interface AppCu {
   moFit(thang: number, N: NhuCauThang | null): string;
   moTier(): string;
   moSug(N: NhuCauThang | null): number;
-  moMarks(moc: number[], dv?: string): [number, string][];
+  moMarks(moc: number[], dv?: string, het?: boolean): [number, string][];
   moEnd(thang: number): Date;
   endLine(ky: string, thang: number, macDinh: string): string;
   /* Giỏ hàng, thanh toán: src/js/views/checkout.js */

@@ -11,7 +11,7 @@ import { MayTuVan } from '../tu-van/may';
    U: chữ sửa trong admin › Chữ trên app (gf*, gx*, gt*), câu ở đây là dự phòng khi ô trống */
 export const K = () => A.khach!;
 export const U = (k: string, d: string, v?: Record<string, unknown>) =>
-  String((A.UI_TEXT || {})[k] || d).replace(/\{(\w+)\}/g, (m, x: string) => (v && v[x] != null ? String(v[x]) : m));
+  A.dien((A.UI_TEXT || {})[k] || d, v);
 export type TrangThai = ReturnType<typeof K>['nay'] extends () => infer T ? T : never;
 /* tên bé có màu của bé */
 export const TenBe = () => <Html h={A.buddyName ? A.buddyName() : 'Bé Cam'} />;
@@ -265,7 +265,7 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, R: R0 }: { ex: string; gm: n
         nay={m}
         chu={(v) => v + ' ' + U('gCcMonth', 'tháng')}
         nhan={U('gMoPick', 'Kéo để chọn số tháng')}
-        vach={kem ? ST.map((x): [number, string] => [x, x === ST[ST.length - 1] ? x + ' ' + U('gCcMonth', 'tháng') : String(x)]) : A.moMarks(ST, U('gCcMonth', 'tháng'))}
+        vach={A.moMarks(ST, U('gCcMonth', 'tháng'), !!kem)}
         keo={dat}
         truoc={nut(-1, '−', U('gxMoLess', 'Bớt một tháng'), m <= ST[0])}
         sau={nut(1, '+', U('gxMoMore', 'Thêm một tháng'), m >= ST[ST.length - 1])}
