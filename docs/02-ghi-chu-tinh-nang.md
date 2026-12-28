@@ -1581,7 +1581,7 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
 - **Thoát form giữa chừng:** mở lại từ cùng câu hỏi trên thanh thì lựa chọn còn nguyên (`nhap`, `nhapK` trong câu trả lời đã lưu). Câu hỏi trên thanh đã khác thì mở theo câu mới. Nhận lộ trình xong thì xóa dấu.
 - **Phần tính:** `A.goalLeft(R)` (`src/js/goal-left.js`) so hạn chung của gói (`A.packTerm`) với số ngày lộ trình cần (`R.needD`). Trả `{ st, du, conNgay, canNgay, thieuNgay, thang, gio, cau, nhanh }`.
 - **Bốn trường hợp (`st`):** `du` đủ hạn, không hiện giá, nút chính Học theo lộ trình này. `thieu` nói còn mấy ngày, cần mấy ngày, thiếu mấy ngày, gia hạn mấy tháng; vẫn có nút Học luôn, chưa gia hạn; học nhiều giờ hơn mà kịp thì có câu và nút chọn mức giờ đó. `het` hết hạn, chỉ có gia hạn. `khac` kỳ thi ngoài gói (TOEIC với gói VSTEP + APTIS và ngược lại), nói mua riêng và hiện học phí.
-- **Mục tiêu thật:** người đã có khóa bấm thử các câu thì chưa ghi gì vào Hồ sơ. Chỉ nút Nhận lộ trình, Học luôn, hoặc mua, gia hạn mới ghi (`toProfile(S, 'buy')`), rồi về trang Khóa học. Mục tiêu và tiến độ của kỳ thi cũ giữ nguyên.
+- **Mục tiêu thật:** người đã có khóa bấm thử các câu thì chưa ghi gì vào Hồ sơ. Chỉ nút Học theo lộ trình này, Học luôn, hoặc mua, gia hạn mới ghi (`toProfile(S, 'buy')`), rồi về trang Khóa học. Mục tiêu và tiến độ của kỳ thi cũ giữ nguyên.
 - **Màn khách** (`guest.js`, kết quả Tư vấn lộ trình): khối Bạn muốn thêm gì không vẽ bằng đúng khối của tab Tư vấn đạt mục tiêu (`next/man/tu-van/`), nên giá và mục sửa một chỗ. Chọn thêm thì hiện dòng Tổng cộng, và lựa chọn theo tới đăng ký, thanh toán.
 - **Chữ:** `GOAL.text.left*`, `addSum`, `addAll` (admin › Trang chọn lộ trình › Chữ kết quả).
 - **Kiểm:** `node scripts/da-mua-test.js` (`--khach` chỉ chạy phần khách).
@@ -1627,6 +1627,21 @@ Anh dặn 28/12/2026: từ giờ học, tốc độ, ngày thi khách chọn, ph
   - **Thời gian ghi theo tháng**, làm tròn nửa tháng, dưới 4 tuần mới ghi tuần: `A.lauTx`, `A.lauNgay`, cả lộ trình thì `A.lauR(R)`. Phép tính bên trong vẫn theo ngày, tuần. Chữ dùng `{tuan}` tự có đơn vị, `A.dien` bỏ chữ "tuần" thừa của bản nháp cũ.
   - **Theo từng người:** đơn đang chờ thì nút chính là Xem đơn đang chờ (`A.ordFor`); đang có Mentor thì không mời mua Mentor nữa; còn hạn thì nói gia hạn; còn Mentor mà hết gói app thì nói cần gói app. Kiểm: `scripts/tu-van-loai-test.js` (`BANG=1` in bảng app khuyên gì).
 - Trạng thái lời khuyên `better`: gói đang chọn đủ dùng nhưng gói dài hơn lại rẻ hơn (vd 5 và 6 tháng) thì nói rõ, cho bấm đổi.
+
+### Khung tư vấn gọn (tối 28/12/2026)
+
+Anh dặn: khung tư vấn giúp khách chọn số tháng và phần mua thêm rồi chốt mua. Không phán kịp hay không, mà khuyên nên học tốc độ nào, mua mấy tháng, thêm gì. Ý nào ở mục trên khác mục này thì theo mục này.
+
+- **Thứ tự trong kết quả:** lời khuyên (tốc độ và số tháng), các cách nếu thiếu giờ, bảng so ba tốc độ, thanh số tháng, phần mua thêm, tổng tiền ngay trên nút mua. Số liệu chi tiết và lộ trình từng chặng nằm trong Xem chi tiết.
+- **Không có Học thử** ở tư vấn, giỏ hàng, thanh toán của khách. Nút chính luôn là "Mua N tháng", Zalo là nút nhẹ. Người đang có gói đủ dùng thì nút chính là "Học theo lộ trình này".
+- **Coi như mọi chặng đã đủ ba tốc độ.** Tốc độ chưa có chương trình thật tính bằng số tạm: `GOAL.paceTam` (Nhanh 67%, Cấp tốc 44% số bài bản Bình thường), hàm `A.goalTam`. Khi chưa bán, tư vấn không hiện chữ báo chưa đủ bài. Danh sách phải đắp vào: docs/04 mục "Khung chương trình còn thiếu".
+- **Bảng ba tốc độ** (`A.paceTable`): mỗi tốc độ cần học mấy giờ mỗi ngày và học bao lâu thì xong, theo số giờ tối thiểu của tốc độ đó. Khách chọn tốc độ nào cũng được.
+- **App khuyên tốc độ kỹ nhất mà vừa giờ học.** Chỉ Cấp tốc mới vừa nhưng còn trên 8 tuần (`advRushWeeks`) và thêm tới 30 phút mỗi ngày là theo được bản kỹ hơn thì khuyên bản kỹ hơn (`kyHon`).
+- **Đang học dở:** trừ bài, đề đã làm. Học từ 33% trở lên (`GOAL.dkNhieu`) thì giữ tốc độ đang học, dưới mức đó thì được khuyên bản kỹ hơn nếu còn đủ thời gian.
+- **Giờ học không đủ tới ngày thi:** học đủ số giờ cần mỗi ngày (tới 4 giờ 30, `GOAL.mHpdMax`), hoặc giữ giờ học và đăng ký học 1-1 để giáo viên chọn lọc lại chương trình, hoặc dời ngày thi.
+- **Thời gian dư để ôn** tính theo ngày (`A.goalDu`), không theo tuần làm tròn.
+- **Lớp trực tuyến Cấp tốc** là một dòng trong phần mua thêm. Ẩn khi lớp xong sau ngày thi hoặc học viên đã học phần lớn.
+- **Kiểm:** `node scripts/ca-mau-test.js` (20 ca, `test/ca-mau/tu-van.json`) so ba nơi: web, khách trên app, đã đăng nhập.
 
 ## Cách bán 23/12/2026 (anh chốt)
 
