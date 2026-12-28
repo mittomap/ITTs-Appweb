@@ -3,6 +3,8 @@
    Tất cả nằm trong một giao dịch: một dòng hỏng thì báo dòng đó và không ghi gì. */
 import { giaoDich, type Db } from '../db';
 import { bamMatKhau, maHoa } from './chung';
+import { tachHoSo } from './ho-so';
+import { ghiHoSo } from './tai-khoan';
 
 type Dong = unknown[]; export type TepXuat = { luc: number; tab: Record<string, Dong[]>; prop: Record<string, string> };
 const luc = (t: unknown) => (Number(t) > 0 ? new Date(Number(t)) : null), so = (v: unknown) => Number(v) || 0;
@@ -23,8 +25,10 @@ export async function nhap(f: TepXuat): Promise<{ tab: string; sheet: number; pg
     for (const b of [...new Set(Object.values(BANG)), 'app_account_grants']) if ((await c.query(`select 1 from ${b} limit 1`)).rows[0]) khongDuCho(`Bảng ${b} đã có dữ liệu. Chỉ nhập vào database mới tạo bảng, chưa ai dùng.`);
     for (const o of doc(f, 'Tai khoan')) {
       const data = o._r.slice(6).map((x: unknown) => String(x ?? '').replace(/^~/, '')).join('') || '{}'; try { JSON.parse(data); } catch { khongDuCho(`tài khoản đuôi ${String(o.phone).slice(-3)}: dữ liệu học không đọc được`); }
-      await c.query('insert into app_accounts (phone, name, pass_hash, temp_hash, temp_at, temp_used_at, devices, owned, rev, data, created_at, updated_at) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)',
-        [o.phone, o.name || '', await bamMatKhau(o.h), o.tmp ? await bamMatKhau(o.tmp) : '', luc(o.reset), luc(o.tam), o.devs || [], String(o._r[4] || '').replace(/^'/, ''), so(o.rev), data, luc(o.at), luc(o.up) || luc(o.at)]);
+      const t = await tachHoSo(data);
+      await c.query('insert into app_accounts (phone, pass_hash, temp_hash, temp_at, temp_used_at, devices, owned, rev, data, created_at, updated_at) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)',
+        [o.phone, await bamMatKhau(o.h), o.tmp ? await bamMatKhau(o.tmp) : '', luc(o.reset), luc(o.tam), o.devs || [], String(o._r[4] || '').replace(/^'/, ''), so(o.rev), data, luc(o.at), luc(o.up) || luc(o.at)]);
+      await ghiHoSo(c, o.phone, o.name || '', t.hs);
       for (const g of o.cap || []) await cap(c, o.phone, g);
     }
     for (const r of f.tab['Cap cho tai khoan moi'] || []) { const p = String(r[0]).replace(/\D/g, ''); for (const g of JSON.parse(String(r[2] || '[]'))) await cap(c, p, g); }
