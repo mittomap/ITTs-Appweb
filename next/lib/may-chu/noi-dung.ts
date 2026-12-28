@@ -4,11 +4,12 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { coDb, db, giaoDich } from '../db';
-import { apDung, boKhoKhoiBlob, boNhap, docMuc, kho, khungHien, layNhap, veBan } from './kho';
+import { apDung, boKhoKhoiBlob, boNhap, docMuc, kho, khungHien, layNhap, tenNguoi, veBan } from './kho';
 import { chu, laQuanTri, loi, ngayGio, SAI_KHOA, type P, type TraLoi } from './chung';
 
 const TO_DA = 4_000_000; /* Vercel nhận tối đa 4,5 MB mỗi yêu cầu */
-const CAT = 'delete from content_versions where id not in (select id from content_versions order by version_number desc limit 50)';
+/* Giữ 50 bản gần nhất, và bản có lần cuối mỗi mục bị xóa, mỗi nhóm bị xếp lại thứ tự trong admin: lần nhập từ file dựa vào đó để không đưa lại mục đã xóa (napNguon ở kho.ts) */
+const CAT = "delete from content_versions where id not in (select id from content_versions order by version_number desc limit 50) and id not in (select distinct on (g.item_key) g.version_id from content_changes g join content_versions v on v.id = g.version_id where v.published_by <> 'Tự động' and (g.data_after is null or starts_with(g.item_key, 'tt:')) order by g.item_key, g.change_number desc)";
 const mucLuc = async () => (await db.query('select version_number id, note, published_by, published_at, length(data::text) n from content_versions order by version_number desc limit 50')).rows.map((r) => ({ id: Number(r.id), note: r.note, by: r.published_by, at: ngayGio(r.published_at), n: r.n }));
 
 export async function noiDung(p: P): Promise<TraLoi> {
@@ -23,7 +24,7 @@ export async function noiDung(p: P): Promise<TraLoi> {
     const moi = JSON.stringify(boKhoKhoiBlob(v));
     /* goc: bản người này đang sửa dựa trên. Có người khác vừa xuất bản phần ngoài kho thì báo, không đè; bài học, đề đã được kiểm từng mục lúc lưu nháp */
     return giaoDich('noi-dung', async (c) => {
-      const cu = (await c.query('select version_number id, data::text d from content_versions order by version_number desc limit 1')).rows[0], goc = Number(p.goc ?? (cu ? cu.id : 0)), by = chu(p.by, 60);
+      const cu = (await c.query('select version_number id, data::text d from content_versions order by version_number desc limit 1')).rows[0], goc = Number(p.goc ?? (cu ? cu.id : 0)), by = tenNguoi(p.by);
       if (cu && Number(cu.id) !== goc && p.de !== '1' && moi !== cu.d) { const g = (await c.query('select data::text d from content_versions where version_number = $1', [goc])).rows[0]; if ((g ? g.d : '') !== cu.d) return loi('new'); }
       const N = us.length ? await layNhap(c, us) : { doi: [], hong: [], cu: [], mo: [] }; if (N.cu.length) return { ...loi('cu'), muc: N.cu.map((x) => x.u), by: N.cu[0].by }; if (N.mo.length) return { ...loi('mo'), muc: N.mo }; if (N.hong.length) return { ...loi('hong'), muc: N.hong };
       const id = Number((await c.query('insert into content_versions (data, note, published_by) values ($1, $2, $3) returning version_number id', [moi, chu(p.note, 200), by])).rows[0].id);
@@ -38,7 +39,7 @@ export async function noiDung(p: P): Promise<TraLoi> {
       const T = (await veBan(db, Number(p.id) || 0)).filter((x) => !x.u.startsWith('tt:')), H = await docMuc(db, T.map((x) => x.u)); return { ok: true, giong: so, muc: T.filter((x) => JSON.stringify(x.data) !== JSON.stringify(H[x.u] ?? null)).map((x) => x.u) };
     }
     return giaoDich('noi-dung', async (c) => {
-      const cu = Number(p.id) || 0, by = chu(p.by, 60), x = (await c.query("insert into content_versions (data, note, published_by) select data, 'Dùng lại bản lúc ' || to_char(published_at at time zone 'Asia/Ho_Chi_Minh', 'HH24:MI DD/MM'), $2 from content_versions where version_number = $1 returning version_number id", [cu, by])).rows[0];
+      const cu = Number(p.id) || 0, by = tenNguoi(p.by), x = (await c.query("insert into content_versions (data, note, published_by) select data, 'Dùng lại bản lúc ' || to_char(published_at at time zone 'Asia/Ho_Chi_Minh', 'HH24:MI DD/MM'), $2 from content_versions where version_number = $1 returning version_number id", [cu, by])).rows[0];
       if (!x) return loi('id'); const id = Number(x.id); if (p.bai === '1') await apDung(c, await veBan(c, cu), id, by); await c.query(CAT); return { ok: true, id };
     });
   }

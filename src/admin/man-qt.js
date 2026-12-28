@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 25862fc9b7f3bce0 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 98c20420f3dc5708 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3286,10 +3286,6 @@
             /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: Kh.luc(d.at) })
           ] }, i)) })
         ] }),
-        D.moi.length ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "qtr-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h2", { children: chuoi`OLMS có bản mới, app đang giữ bản bạn sửa: ${D.moi.length}` }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("ul", { className: "qtr-ol", children: D.moi.slice(0, 30).map((u) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Ten, { u }) }, u)) })
-        ] }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "qtr-card", children: [
           /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h2", { children: "Các lần sửa gần đây" }),
           X.su && X.su.length ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Bang, { cot: ["Mục", "Việc", "Xuất bản lúc", ""], children: X.su.slice(0, 30).map((x) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [

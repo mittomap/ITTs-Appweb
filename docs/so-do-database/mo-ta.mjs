@@ -6,7 +6,7 @@
 /* ================= Nhóm bảng ================= */
 export const NHOM = [
   { id: 'kho', ten: 'Kho bài học và kho đề', mo: 'Khóa, bài học, đề Luyện tập, đề Thi thử, từng câu hỏi', bang: ['courses', 'lessons', 'lesson_parts', 'questions', 'tests', 'orphan_lessons'] },
-  { id: 'xb', ten: 'Soạn và xuất bản', mo: 'Nháp chung của đội soạn bài, các bản đã xuất bản, gói học viên tải', bang: ['content_versions', 'content_changes', 'content_drafts', 'content_packs', 'content_sources'] },
+  { id: 'xb', ten: 'Soạn và xuất bản', mo: 'Nháp chung của đội soạn bài, các bản đã xuất bản, gói học viên tải', bang: ['content_versions', 'content_changes', 'content_drafts', 'content_packs'] },
   { id: 'tk', ten: 'Học viên', mo: 'Tài khoản, thông tin cá nhân, dữ liệu học', bang: ['accounts', 'profiles', 'learning_records'] },
   { id: 'don', ten: 'Đơn hàng và thanh toán', mo: 'Đơn mua, khóa trung tâm cấp, từng món trong đơn, từng lần thanh toán, thông báo của cổng thanh toán', bang: ['orders', 'order_items', 'payments', 'payment_events'] },
   { id: 'nop', ten: 'Đăng ký thi và bài nộp', mo: 'Hồ sơ đăng ký thi, tài liệu thầy gửi, bài học viên nộp', bang: ['exam_registrations', 'homework'] },
@@ -18,10 +18,10 @@ export const NHOM = [
 export const BANG = {
   courses: { ten: 'Khóa học', mo: 'Mỗi dòng là một chặng, vd VSTEP A2 lên B1.', cot: {
     id: 'Khóa chính, uuid máy chủ tự sinh', code: 'Mã khóa, không trùng, vd vstep-b1, toeic-450', sort_order: 'Thứ tự hiện trên app', exam: 'Kỳ thi: VSTEP, APTIS, TOEIC', title: 'Tên khóa', data: 'Thông tin khóa, trang giới thiệu, danh sách buổi',
-    last_changed_version: 'Số bản xuất bản gần nhất đã đổi khóa này (content_versions.version_number)', updated_by: 'Người sửa gần nhất, là tên gõ tay', updated_at: 'Lúc sửa gần nhất' } },
+    last_changed_version: 'Số bản xuất bản gần nhất đã đổi khóa này (content_versions.version_number)', updated_by: 'Ai sửa gần nhất, tên gõ tay. nguon là nhập từ file, chưa ai sửa trong admin', updated_at: 'Lúc sửa gần nhất' } },
   lessons: { ten: 'Bài học', mo: 'Mỗi dòng là một buổi trong khóa.', cot: {
     id: 'Khóa chính, uuid máy chủ tự sinh. Sửa bài thì id giữ nguyên', course_id: 'Thuộc khóa nào', code: 'Mã bài, không trùng trong một khóa, vd vb2-18', sort_order: 'Thứ tự trong khóa', lesson_number: 'Số buổi hiện cho học viên', title: 'Tên bài', data: 'Phần còn lại của bài: mục tiêu, tự đánh giá, tài liệu, bài thầy giao',
-    last_changed_version: 'Số bản xuất bản gần nhất đã đổi bài này (content_versions.version_number)', updated_by: 'Người sửa gần nhất, là tên gõ tay', updated_at: 'Lúc sửa gần nhất' } },
+    last_changed_version: 'Số bản xuất bản gần nhất đã đổi bài này (content_versions.version_number)', updated_by: 'Ai sửa gần nhất, tên gõ tay. nguon là nhập từ file, chưa ai sửa trong admin', updated_at: 'Lúc sửa gần nhất' } },
   lesson_parts: { ten: 'Phần trong bài học', mo: 'Một buổi chia nhiều phần: Từ vựng, Nghe, Mini-test...', cot: {
     lesson_id: 'Thuộc bài nào', part_index: 'Phần thứ mấy trong bài, đếm từ 0', name: 'Tên ngắn, vd Mini-test', title: 'Tiêu đề phần', data: 'Loại phần, số phút, mẹo' } },
   questions: { ten: 'Câu hỏi, trang học', mo: 'Một câu thuộc một phần bài học, hoặc thuộc một đề. Không bao giờ cả hai.', cot: {
@@ -29,7 +29,7 @@ export const BANG = {
     block_path: 'Chỗ của câu trong đề, vd blocks/0/qs. Câu của bài học thì để trống', sort_order: 'Thứ tự trong phần, trong đề', question_type: 'Dạng câu: mc, dd, match... Câu của đề thường để trống, dạng suy ra từ cột block_path', search_text: 'Chữ gom từ câu hỏi, chỉ để tìm kiếm', data: 'Nội dung câu, mỗi dạng có bộ trường riêng' } },
   tests: { ten: 'Đề Luyện tập, đề Thi thử', mo: 'Cả 3 kho đề VSTEP, TOEIC, APTIS nằm ở bảng này, chia bằng cột exam.', cot: {
     test_type: 'de là đề Luyện tập, thi là đề Thi thử', id: 'Khóa chính, uuid máy chủ tự sinh. Sửa đề thì id giữ nguyên', code: 'Mã đề, không trùng trong mỗi loại, vd reading-1, mix-toeic-450-1', sort_order: 'Thứ tự hiện trên app', exam: 'Đề thuộc kho nào: VSTEP, TOEIC, APTIS. Máy chủ tự tính mỗi lần xuất bản', skill: 'reading, listening, writing, speaking, core, mixed (Tổng hợp). Đề Thi thử để trống', course_id: 'Khóa mà đề đi kèm. Xóa khóa thì đề còn, ô này trống',
-    title: 'Tên đề', data: 'Phần còn lại của đề: bài đọc, đề Viết, thời gian. Câu hỏi nằm ở questions', last_changed_version: 'Số bản xuất bản gần nhất đã đổi đề này (content_versions.version_number)', updated_by: 'Người sửa gần nhất, là tên gõ tay', updated_at: 'Lúc sửa gần nhất' } },
+    title: 'Tên đề', data: 'Phần còn lại của đề: bài đọc, đề Viết, thời gian. Câu hỏi nằm ở questions', last_changed_version: 'Số bản xuất bản gần nhất đã đổi đề này (content_versions.version_number)', updated_by: 'Ai sửa gần nhất, tên gõ tay. nguon là nhập từ file, chưa ai sửa trong admin', updated_at: 'Lúc sửa gần nhất' } },
   orphan_lessons: { ten: 'Bài học không còn khóa', mo: 'Bản cất giữ lúc nâng cấp lên phiên bản 3. Database mới dựng thì trống. App không đọc bảng này.', cot: {
     course_code: 'Mã khóa đã mất', code: 'Mã bài', sort_order: 'Thứ tự', lesson_number: 'Số buổi', title: 'Tên bài', data: 'Giống lessons.data', last_changed_version: 'Bản xuất bản', updated_by: 'Người sửa', updated_at: 'Lúc sửa', moved_at: 'Lúc chuyển sang bảng này' } },
 
@@ -41,8 +41,6 @@ export const BANG = {
     item_key: 'Mã mục đang soạn, vd khoa:<khóa>, bai:<khóa>:<bài>, de:<đề>, thi:<đề>', data: 'Nội dung nháp. Trống là sẽ xóa mục khi xuất bản', revision: 'Tăng mỗi lần lưu, để biết hai người cùng sửa', updated_by: 'Người lưu gần nhất, là tên gõ tay', updated_at: 'Lúc lưu gần nhất' } },
   content_packs: { ten: 'Gói học viên tải', mo: 'Dựng sẵn một lần khi xuất bản, để app tải nhanh. Mỗi gói giữ 4 bản mới nhất.', cot: {
     name: 'Tên gói: khung, khung:<khóa>, bai:<khóa>, khung:de, de', version_number: 'Số bản xuất bản (content_versions.version_number)', content: 'Cả gói ở dạng chữ JSON', created_at: 'Lúc dựng' } },
-  content_sources: { ten: 'Dấu lần nhập từ file', mo: 'Để lần kéo bài từ OLMS sau không đè mục đã sửa tay.', cot: {
-    item_key: 'Mã mục đã nhập', content_hash: 'Dấu nội dung lúc nhập', source_file: 'Nhập từ file nào', has_newer_source: 'Nguồn có bản mới nhưng mục đã sửa tay nên giữ', imported_at: 'Lúc nhập' } },
 
   accounts: { ten: 'Tài khoản học viên', mo: 'Mỗi học viên một dòng, chỉ giữ việc đăng nhập. Thông tin cá nhân ở profiles, dữ liệu học ở learning_records.', cot: {
     id: 'Khóa chính, uuid máy chủ tự sinh, không bao giờ đổi', login_phone: 'Số đăng nhập, không trùng. Bảng khác nối bằng id, không nối bằng số này', is_granted: 'Có khóa hay ngày Mentor do trung tâm cấp. Từng lần cấp nằm ở orders, status granted', password_hash: 'Mật khẩu đã băm (scrypt), không đọc ngược được', temp_password_hash: 'Mật khẩu tạm trung tâm cấp lại, đã băm, chưa ai dùng. Trống là không có',
@@ -88,7 +86,7 @@ export const LIEN = [
   ['orders.code', 'learning_records.record_code', 'mã đơn trong dòng purchase của học viên đã mua'],
   ['exam_registrations.learner_key', 'learning_records.state', 'băm từ mã riêng của học viên, dòng store itts-mq-uid'], ['homework.learner_key', 'learning_records.state', 'băm từ mã riêng của học viên, dòng store itts-mq-uid'], ['mentor_sessions.learner_key', 'learning_records.state', 'băm từ mã riêng của học viên, dòng store itts-mq-uid'], ['mentor_questions.learner_key', 'learning_records.state', 'băm từ mã riêng của học viên, dòng store itts-mq-uid'],
   ['mentors.room_codes', 'mentor_rooms.code', 'mã các phòng được trực'], ['mentor_sessions.room_code', 'mentor_rooms.code', 'mã phòng đã gặp'],
-  ...['drafts', 'changes', 'sources'].map((x) => [`content_${x}.item_key`, 'lessons.code', 'mã ghép: khoa:<khóa>, bai:<khóa>:<bài>, de:<đề>, thi:<đề>', 'khóa, bài học hoặc đề']), ['content_packs.name', 'courses.code', 'mã khóa nằm trong tên gói']
+  ...['drafts', 'changes'].map((x) => [`content_${x}.item_key`, 'lessons.code', 'mã ghép: khoa:<khóa>, bai:<khóa>:<bài>, de:<đề>, thi:<đề>', 'khóa, bài học hoặc đề']), ['content_packs.name', 'courses.code', 'mã khóa nằm trong tên gói']
 ];
 
 /* ================= Mảnh dùng chung ================= */
@@ -1279,14 +1277,6 @@ export const ND_THEM = {
     ['[].priceBy.TOEIC', null, 'Giá khi mua cho TOEIC, đồng']
   ],
   ASSIST: [
-    ['pages.gia', null, 'Cách bé gọi trang học phí'],
-    ['pages.giaHv', null, 'Cách bé gọi trang học phí, với người đã đăng nhập'],
-    ['pages.lo-trinh-mt', null, 'Cách bé gọi trang tư vấn lộ trình'],
-    ['pages.hoc-thu', null, 'Cách bé gọi trang học thử'],
-    ['pages.chang', null, 'Cách bé gọi trang một chặng'],
-    ['pages.luyen-tap', null, 'Cách bé gọi trang Luyện tập'],
-    ['pages.thi-thu', null, 'Cách bé gọi trang Thi thử'],
-    ['pages.home', null, 'Cách bé gọi trang Trang chủ'],
     ['next.gia', null, 'Mã câu gợi ý hỏi tiếp sau trang học phí'],
     ['next.lo-trinh-mt', null, 'Mã câu gợi ý hỏi tiếp sau trang tư vấn lộ trình'],
     ['next.hoc-thu', null, 'Mã câu gợi ý hỏi tiếp sau trang học thử'],
@@ -1294,12 +1284,6 @@ export const ND_THEM = {
     ['next.luyen-tap', null, 'Mã câu gợi ý hỏi tiếp sau trang Luyện tập'],
     ['next.thi-thu', null, 'Mã câu gợi ý hỏi tiếp sau trang Thi thử'],
     ['faq[].on', 'đúng/sai', 'Tắt thì bé không dùng câu này'],
-    ['open.cam', null, 'Lời bé Cam sau khi mở trang giúp'],
-    ['open.dao', null, 'Lời bé Đào sau khi mở trang giúp'],
-    ['open.dau', null, 'Lời bé Dâu sau khi mở trang giúp'],
-    ['open.giaHv', null, 'Lời khi mở trang học phí cho người đã đăng nhập'],
-    ['open.here', null, 'Lời khi đang ở sẵn trang đó'],
-    ['open.fail', null, 'Lời khi chưa mở được trang']
   ],
   AFI: [
     ['api', 'chữ, link', 'Máy chủ riêng cho tài trợ. Trống thì dùng địa chỉ ở MENTOR_ROOM']
