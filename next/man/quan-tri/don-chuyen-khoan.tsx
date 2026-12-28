@@ -16,9 +16,9 @@ export function setup() {
       !Don.api() && 'địa chỉ máy chủ',
     ].filter(Boolean);
   return P.qrLive === false ? (
-    <p className="qtr-help">Đang tắt "Nhận tiền thật" ở Bán hàng › Thanh toán: học viên đang thanh toán mô phỏng, chưa có đơn mới ở đây.</p>
+    <p className="qtr-help">Đang tắt "Nhận tiền thật" ở Bán hàng › Thanh toán: nút mua của học viên đang mời nhắn tư vấn viên, chưa có đơn mới ở đây.</p>
   ) : miss.length ? (
-    <p className="qtr-help">{chuoi`Còn thiếu ${miss.join(', ')} (Bán hàng › Thanh toán) nên trang thanh toán của học viên vẫn là mô phỏng. Điền đủ thì QR quét được và đơn về đây.`}</p>
+    <p className="qtr-help">{chuoi`Còn thiếu ${miss.join(', ')} (Bán hàng › Thanh toán) nên nút mua của học viên đang mời nhắn tư vấn viên. Điền đủ thì QR quét được và đơn về đây.`}</p>
   ) : null;
 }
 
@@ -144,6 +144,12 @@ export function page() {
             <span className="qtr-mute">
               {o.said ? 'Học viên báo đã chuyển ' + (o.more ? 'nốt phần thiếu ' : '') + Don.when(o.said) : 'Mới mở mã QR, chưa báo đã chuyển'}
             </span>
+          </>
+        ) : null}
+        {o.dongY ? (
+          <>
+            <br />
+            <span className="qtr-mute">{'Khách đồng ý điều khoản ' + Don.when(o.dongY)}</span>
           </>
         ) : null}
         {o.doneAt ? (

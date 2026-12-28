@@ -54,7 +54,7 @@ const check = (ok, name, info) => { if (!ok) bad++; console.log(`${ok ? 'ok  ' :
     async () => { const p = await open('p10', []); const s = await p.evaluate(() => App.goalRun({ exam: 'VSTEP', goal: 'B2', now: 'A2', hpd: 1 }).courses.filter((c) => !c.content).map((c) => c.id)); check(!s.length, 'chặng đã đủ bài không ghi sắp mở', s);
       await p.to('#/khoa-hoc/vstep-b1'); const t = await p.evaluate(() => document.getElementById('view').innerText); check(!/490\.000|Mua khóa/.test(t) && /Chọn lộ trình/.test(t), 'trang chặng: giá theo tháng, không còn giá khóa lẻ', t.slice(0, 500)); },
     async () => { const p = await open('p11', ['vstep-b1ct']); await p.to('#/thanh-toan/vstep-b1ct'); await p.waitForTimeout(500); const don = await p.evaluate(() => (document.body.innerText.match(/hạn mới (\d\d\/\d\d\/\d{4})/) || [])[1]);
-      await p.fill('#co-name', 'Lan Test'); await p.fill('#co-phone', '0900000001'); await p.fill('#co-email', 'lan@example.com'); await p.click('[data-nav="1"]'); await p.waitForTimeout(500); await p.click('[data-nav="1"]'); await p.waitForTimeout(2200);
+      await p.fill('#co-name', 'Lan Test'); await p.fill('#co-phone', '0900000001'); await p.fill('#co-email', 'lan@example.com'); await require('./tra-tien-gia')(p);
       const xong = await p.evaluate(() => (document.body.innerText.match(/dùng đến (\d\d\/\d\d\/\d{4})/) || [])[1]), tk = await p.evaluate(() => App.fmtDate(App.account().items.find((x) => x.bundle === 'VSTEP').end)); check(don && don === xong && don === tk, 'mua thêm từ khóa nhịp nhanh cũ: đơn, màn hoàn tất, tài khoản cùng một hạn', { don, xong, tk }); },
   ];
   await Promise.all(jobs.map((f) => f().catch((e) => check(false, 'kịch bản dừng', e.message))));

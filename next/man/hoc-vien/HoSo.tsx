@@ -356,6 +356,17 @@ function HoSo() {
               <Icon ve="next" s={16} />
             </button>
           ) : null}
+          {A.account().items.length ? (
+            <button type="button" className="hb-row" data-doigoi="">
+              <span className="hw-ic" aria-hidden="true">
+                <Icon ve="cart" s={18} />
+              </span>
+              <span className="hb-tx">
+                <b>{A.uiTx('dsT')}</b>
+              </span>
+              <Icon ve="next" s={16} />
+            </button>
+          ) : null}
           {A.titles && A.titles.count ? (
             <a className="hb-row" href={A.url.titles()}>
               <span className="hw-ic" aria-hidden="true">

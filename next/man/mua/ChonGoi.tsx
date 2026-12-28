@@ -3,7 +3,7 @@ import { A, chu, type GoiCo } from '../nen/app';
 import { Icon } from '../nen/chung';
 import { Html } from '../nen/html';
 import { G, ThanhKeo } from '../tu-van/chung';
-import { DongKhoa, gach, KhongHoan, T14, T18 } from './chung';
+import { DongKhoa, gach, HoanTien, T14, T18 } from './chung';
 import type { Bam } from './ThanhToan';
 import type { Don, Dong, Goi, MayDon } from './kieu';
 
@@ -102,7 +102,7 @@ function TheoThang({ M, bam }: { M: MayDon; bam: Bam }) {
           <a href={A.url.goal(k.exam)}>{A.auth && A.auth.guest ? chu('gNavFind', 'Tư vấn lộ trình') : chu('shopGoalLink', 'Tư vấn đạt mục tiêu')}</a>
         </p>
       ) : null}
-      <KhongHoan />
+      <HoanTien />
     </section>
   );
 }
@@ -153,14 +153,13 @@ function MotKhoa({ M, bam }: { M: MayDon; bam: Bam }) {
             </div>
           </details>
         )}
-        <KhongHoan />
+        <HoanTien />
       </section>
     );
   }
   if (/^mo:/.test(m0.plan)) return <TheoThang M={M} bam={bam} />;
   const le = PL.filter((p) => !p.bundle),
     tron = PL.filter((p) => p.bundle),
-    doi = (A.UI_TEXT || {}).swapNote,
     /* Đang chọn Trọn bộ (vd. bấm từ thẻ nâng cấp): nhóm Cả lộ trình lên trước để gói đã chọn nằm ngay màn đầu, tiêu đề nói đúng việc nâng cấp */
     pTron = tron.find((p) => p.id === m0.plan),
     tu = pTron ? A.bundleQuote(pTron, k.exam).from : [],
@@ -201,7 +200,7 @@ function MotKhoa({ M, bam }: { M: MayDon; bam: Bam }) {
         </p>
       </div>
       {pTron ? [g2, g1] : [g1, g2]}
-      {!it && doi !== '' ? <p className="sh-note">{doi || 'Học phí không hoàn lại.'}</p> : <KhongHoan />}
+      <HoanTien />
     </section>
   );
 }
@@ -367,7 +366,7 @@ export function ChonGoi({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
             <DongKhoa key={m.cid} m={m} o="co" ds={L} doi={(goi, nut) => bam(() => M.goiKhoa(m.cid, goi), nut)} bo={(nut) => bam(() => M.boKhoa(m.cid), nut)} />
           ))}
         </div>
-        <KhongHoan doi />
+        <HoanTien />
       </section>
     );
   /* Vào từ hộp Mua thêm với gói Mentor đã chọn: chỉ hiện gói đó, muốn đổi thì mở danh sách */

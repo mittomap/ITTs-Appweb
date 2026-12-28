@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu c8a3365938edc9d2 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 44ab02f011cba6a4 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -2649,6 +2649,11 @@
           import_app11.A.auth && import_app11.A.auth.canPass ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("button", { type: "button", className: "hb-row", "data-passdlg": "", children: [
             /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "hw-ic", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_chung11.Icon, { ve: "lock", s: 18 }) }),
             /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "hb-tx", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("b", { children: import_app11.A.uiTx("passT") }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_chung11.Icon, { ve: "next", s: 16 })
+          ] }) : null,
+          import_app11.A.account().items.length ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("button", { type: "button", className: "hb-row", "data-doigoi": "", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "hw-ic", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_chung11.Icon, { ve: "cart", s: 18 }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "hb-tx", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("b", { children: import_app11.A.uiTx("dsT") }) }),
             /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_chung11.Icon, { ve: "next", s: 16 })
           ] }) : null,
           import_app11.A.titles && import_app11.A.titles.count ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("a", { className: "hb-row", href: import_app11.A.url.titles(), children: [

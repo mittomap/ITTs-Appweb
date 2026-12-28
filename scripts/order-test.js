@@ -70,10 +70,10 @@ check(api('new', Object.assign({}, base, { id: 'ZZZ999', tok: tok() })).error ==
   p.on('pageerror', (e) => errs.push(e.message));
   await ctx.addInitScript((api) => { window.ITTS_TEST_API = api; }, API);
   await p.goto(ORIGIN + 'index.html#/'); await p.waitForTimeout(1200);
-  await p.evaluate((api) => { const A = window.App; A.MENTOR_ROOM.api = api; Object.assign(A.PAYMENT, { qrLive: true, bankCode: 'MB', accountNo: '0123456789', accountName: 'CONG TY TEST' }); }, API);
+  await p.evaluate((api) => { const A = window.App; A.auth.sample = false; /* tài khoản mẫu không được chuyển tiền */ A.MENTOR_ROOM.api = api; Object.assign(A.PAYMENT, { qrLive: true, bankCode: 'MB', accountNo: '0123456789', accountName: 'CONG TY TEST' }); }, API);
   await p.evaluate(() => window.App.checkout({ cid: 'vstep-b2', plan: 'mo:6' })); await p.waitForTimeout(600);
   const t0 = await p.evaluate(() => document.querySelector('.co-bar b') && document.querySelector('.co-bar b').textContent);
-  await p.evaluate(() => { const b = document.querySelector('[data-pay="bank"]'); if (b) b.click(); }); await p.waitForTimeout(200);
+  await p.evaluate(() => { const b = document.querySelector('[data-pay="bank"]'); if (b) b.click(); }); await p.waitForTimeout(200); await p.check('[data-co=agree]');
   await p.click('.co-bar .btn.b-r'); await p.waitForTimeout(1500);
   const st = await p.evaluate(() => ({ qr: !!document.querySelector('.co-qr img'), wait: !!document.querySelector('.co-wait'), demo: /giả lập/.test(document.body.innerText) }));
   check(st.qr && st.wait && !st.demo, 'bước chuyển khoản: QR thật, báo đang chờ trung tâm xác nhận, không còn nút giả lập', st);
@@ -99,7 +99,7 @@ check(api('new', Object.assign({}, base, { id: 'ZZZ999', tok: tok() })).error ==
   const done = await p.evaluate(() => ({ hash: App.loc.hash, own: window.App.COURSES.filter((c) => c.exam === 'VSTEP' && c.owned).length }));
   check(/don-hang/.test(done.hash) && done.own >= 2, 'quản trị bấm Đã nhận tiền: app tự mở cả lộ trình VSTEP, sang biên nhận', done);
   /* Đơn bị hủy: app nói rõ, cho đặt đơn mới. Quản trị mở lại đơn cũ rồi nhận tiền: vẫn mở được khóa */
-  await p.evaluate(() => window.App.checkout({ cid: 'aptis-b2', plan: 'mo:2' })); await p.waitForTimeout(600); await p.evaluate(() => { const b = document.querySelector('[data-pay="bank"]'); if (b) b.click(); }); await p.waitForTimeout(200); await p.click('.co-bar .btn.b-r'); await p.waitForTimeout(1500);
+  await p.evaluate(() => window.App.checkout({ cid: 'aptis-b2', plan: 'mo:2' })); await p.waitForTimeout(600); await p.evaluate(() => { const b = document.querySelector('[data-pay="bank"]'); if (b) b.click(); }); await p.waitForTimeout(200); await p.check('[data-co=agree]'); await p.click('.co-bar .btn.b-r'); await p.waitForTimeout(1500);
   const o2 = api('list', { key: KEY }).list.find((x) => x.st === 'wait'); check(!!o2, 'đơn thứ hai vào máy chủ'); if (o2) {
     api('off', { key: KEY, id: o2.id, why: 'Khách đổi gói' }); await p.waitForTimeout(9500);
     const off = await p.evaluate(() => ({ tx: document.body.innerText, bao: /đã được hủy/.test(document.body.innerText), qr: !!document.querySelector('.co-qr img'), nut: (document.querySelector('.co-bar .btn.b-r') || {}).innerText }));

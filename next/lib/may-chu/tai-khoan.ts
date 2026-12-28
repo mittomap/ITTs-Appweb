@@ -38,7 +38,8 @@ async function mo(c: Db, o: TK, p: P): Promise<{ e?: TraLoi; moi?: Partial<TK> }
   const pk = dauBam(p.pk), dev = may(p.dev), biet = !!dev && o.device_codes.includes(dev), s = bam('tk|' + pk);
   if (o.temp_password_hash && (await dungMatKhau(s, o.temp_password_hash))) return { moi: { password_hash: o.temp_password_hash, temp_password_hash: '', device_codes: dev ? [dev] : [] } }; /* dùng xong thành mật khẩu chính, mật khẩu cũ và máy cũ hết hiệu lực */
   if (!(await dungMatKhau(s, o.password_hash))) return { e: loi('pass') };
-  return dev && !biet ? { moi: { device_codes: [...o.device_codes, dev].slice(-8) } } : {};
+  if (dev && !biet && p.dv === '1' && p.vao !== '1' && o.device_codes.length >= 3) return { e: loi('dev') }; /* tối đa 3 thiết bị, như tk.gs tkOpen: chỉ lần đăng nhập tay mới đẩy thiết bị lâu không lưu bài nhất ra; app bản cũ (không gửi dv) không chen vào danh sách */
+  return dev && !biet && (p.vao === '1' || o.device_codes.length < 3) ? { moi: { device_codes: [...o.device_codes, dev].slice(-3) } } : {};
 }
 const ghi = async (c: Db, o: TK) => { await c.query('update accounts set password_hash=$2, temp_password_hash=$3, device_codes=$4, owned_courses_text=$5, revision=$6, updated_at=$7 where id=$1',
   [o.id, o.password_hash, o.temp_password_hash, o.device_codes, o.owned_courses_text, o.revision, o.updated_at]); };
@@ -94,7 +95,7 @@ async function luuLen(p: P, phone: string): Promise<TraLoi> {
     if (o) {
       const m = await mo(c, o, p); if (m.e) return m.e;
       if (Number(p.rev) !== o.revision) return { ...(await ra(c, o, -1)), ok: false, error: 'old' };
-      const t = await tachHoSo(await bung(data)); rev = o.revision + 1; Object.assign(o, m.moi, { registered_name: name || (p.name ? '' : o.registered_name), owned_courses_text: owned, revision: rev, updated_at: new Date() }); await ghi(c, o); await ghiHoc(c, o.id, t.data); await ghiHoSo(c, o.id, o.registered_name, t.hs);
+      const t = await tachHoSo(await bung(data)); rev = o.revision + 1; Object.assign(o, m.moi, { registered_name: name || (p.name ? '' : o.registered_name), owned_courses_text: owned, revision: rev, updated_at: new Date() }); const d = may(p.dev); if (o.device_codes.includes(d)) o.device_codes = [...o.device_codes.filter((x) => x !== d), d]; /* máy vừa lưu bài đứng cuối */ await ghi(c, o); await ghiHoc(c, o.id, t.data); await ghiHoSo(c, o.id, o.registered_name, t.hs);
     } else {
       /* Người lạ tạo tài khoản hàng loạt: cả hệ thống tối đa 600 tài khoản mới mỗi giờ */
       if ((await c.query("select count(*)::int n from accounts where created_at > now() - interval '1 hour'")).rows[0].n >= 600) return loi('busy');

@@ -9,11 +9,14 @@ export const T18 = { fontSize: 18 };
 export const T14 = { fontSize: 14 };
 export const gach = (n: number) => <s className="co-was">{A.money(n)}</s>;
 
-/* Câu "không hoàn tiền" ở mọi đường mua (gia hạn, nâng cấp, giỏ nhiều khóa). doi: kèm chính sách đổi khóa (đơn có khóa mua mới) */
-export function KhongHoan({ doi }: { doi?: boolean }) {
-  const T = A.UI_TEXT || {},
-    t = doi && T.swapNote ? T.swapNote : T.noRefund == null ? 'Học phí không hoàn lại.' : T.noRefund;
-  return t ? <p className="sh-note">{t}</p> : null;
+/* Câu hoàn học phí kèm link chính sách, ở mọi đường mua */
+export function HoanTien() {
+  const h = A.hoanTx();
+  return h ? (
+    <p className="sh-note">
+      <Html h={h} />
+    </p>
+  ) : null;
 }
 
 /* Một dòng khóa trong giỏ (o = 'cart') hay trong đơn nhiều khóa (o = 'co'): tên, hạn, chọn gói, bỏ */

@@ -1,7 +1,7 @@
 import { A, chu } from '../nen/app';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, veLai } from '../nen/man';
-import { DongKhoa, DongTien, KhongHoan, T14, T18, ViSao } from './chung';
+import { DongKhoa, DongTien, HoanTien, T14, T18, ViSao } from './chung';
 
 /* Giỏ hàng (#/gio-hang): đơn chọn dở thì mời làm tiếp; bán theo tháng thì giỏ luôn trống (không bỏ giỏ từng khóa) */
 function GioHang() {
@@ -93,7 +93,7 @@ function GioHang() {
               />
             ))}
           </div>
-          <KhongHoan doi />
+          <HoanTien />
           <div className="row er-nav">
             <a className="btn b-o" href={A.url.courses()}>
               Chọn thêm khóa
