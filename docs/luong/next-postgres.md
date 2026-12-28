@@ -2,7 +2,7 @@
 
 > Luồng của repo [app]. Bảng chọn luồng: `docs/00-so-do-tri-thuc.md`. Đổi file, lệnh chính thì sửa file này cùng lần đẩy.
 
-Thư mục `next/` là app học viên, trang quản trị, Cổng Mentor và máy chủ chạy trên **Next.js**, dữ liệu trong **PostgreSQL** (anh yêu cầu 24/12/2026). Thay cho GitHub Pages + Google Apps Script + Google Sheet khi anh quyết chuyển hẳn. **Đã chạy trên Vercel để thử** từ 27/12/2026 (https://itts-alpha.vercel.app, database Neon, phiên bản 3). Đội ngũ vẫn dùng bản cũ, hai bản cùng một mã giao diện.
+Thư mục `next/` là app học viên, trang quản trị, Cổng Mentor và máy chủ chạy trên **Next.js**, dữ liệu trong **PostgreSQL** (anh yêu cầu 24/12/2026). Thay cho GitHub Pages + Google Apps Script + Google Sheet khi anh quyết chuyển hẳn. **Đã chạy trên Vercel để thử** từ 27/12/2026 (https://itts-alpha.vercel.app, database Neon). Đội ngũ vẫn dùng bản cũ, hai bản cùng một mã giao diện.
 
 ## Đã đổi gì, chưa đổi gì
 
@@ -23,7 +23,7 @@ Thư mục `next/` là app học viên, trang quản trị, Cổng Mentor và m�
 | `next/pages/` | Trang app, admin, Cổng Mentor. `[[...duong]].tsx` = mọi trang học viên; `khac.tsx` = địa chỉ sâu (bài học, đơn hàng, voucher) |
 | `next/app/` | API `/api/may-chu` (mọi action `mentor_...`), `/api/suc-khoe` (kiểm sống), `/content-data.js` (nội dung đã xuất bản), trang không tìm thấy |
 | `next/lib/db.ts` | Kết nối, giao dịch có khóa theo tên |
-| `next/lib/may-chu/` | `tai-khoan` ← `tk.gs`, `don` ← `order.gs`, `thi` ← `thi.gs`, `bai` ← `bai.gs`, `hoi` ← `hoi.gs`, `mentor` ← `mentor.gs`, `noi-dung` (xuất bản, mới), `kho` + `don-vi` (kho bài, mới), `nhap` (nhập từ Sheet), `index` (cửa vào) |
+| `next/lib/may-chu/` | `tai-khoan` + `ho-so` (tách, ghép thông tin cá nhân) ← `tk.gs`, `don` ← `order.gs`, `thi` ← `thi.gs`, `bai` ← `bai.gs`, `hoi` ← `hoi.gs`, `mentor` ← `mentor.gs`, `noi-dung` (xuất bản, mới), `kho` + `don-vi` (kho bài, mới), `nhap` (nhập từ Sheet), `index` (cửa vào) |
 | `next/bang/*.sql` | Bảng. Đổi bảng thì **thêm file mới** `002_...sql`, không sửa file đã chạy |
 | `next/khach/` | Đoạn chạy quanh `content.js`: đặt địa chỉ máy chủ là chính trang đang mở, lấy bài từ database; `kho.ts` (admin: tải bài, gửi nháp); `chu-xuat-ban.js` (câu hướng dẫn xuất bản khác bản tĩnh) |
 | `next/app/bai/[goi]/` | Gói bài học viên tải: `/bai/<khóa>-<bản>.js`, mỗi bản một địa chỉ, giữ được trong bộ nhớ đệm mãi mãi |
@@ -183,6 +183,15 @@ Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `sc
 - Vercel tự nâng cấp khi triển khai bản chính. Database mới hơn mã (vừa quay về bản triển khai cũ) thì lệnh dừng và báo.
 - `/api/suc-khoe` trả `phienBan` (database đang ở) và `phienBanCan` (mã cần); thiếu thì `ok: false`.
 - Lùi phiên bản: khôi phục từ bản sao của Neon, không viết lệnh lùi.
+
+## Tài khoản và hồ sơ (28/12/2026)
+
+- `app_accounts`: số đăng nhập, mật khẩu, máy đã vào, tiến độ học (`data`). `app_profiles`: họ tên lúc đăng ký (`name`), tên hiển thị, họ tên đầy đủ, số liên hệ, email, ngày thi, trình độ mục tiêu, mỗi thứ một cột.
+- Quan hệ 1 - 1: chung khóa chính `phone`, khóa ngoại hai chiều. Thiếu một bên thì database từ chối, xóa tài khoản thì hồ sơ xóa theo.
+- App không đổi, vẫn gửi và nhận cả gói như với Google Sheet. `lib/may-chu/ho-so.ts` tách ra cột lúc lưu, ghép lại lúc trả. Ô trống, ngày sai, chữ quá 200 ký tự thì ở lại trong gói.
+- Từ phiên bản 5 không bấm Rollback trên Vercel về bản triển khai trước 28/12/2026: bản đó còn đọc cột đã bỏ. Tài khoản cũ được `npm run tach-ho-so` tách một lần, Vercel tự chạy khi triển khai.
+- Thêm ô cá nhân mới: thêm cột bằng phiên bản mới, thêm một dòng ở `TRUONG` và `COT_HO_SO` (`ho-so.ts`), câu đọc `tim` (`tai-khoan.ts`), lời mô tả (`mo-ta.mjs`).
+- Tên, số, email người mua ghi trong từng đơn (`orders`, `buyer`, `itts-ord-wait`) là thông tin của đơn, vẫn nằm trong `data`.
 
 ## Biến môi trường
 
