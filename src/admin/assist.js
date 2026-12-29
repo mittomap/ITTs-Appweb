@@ -14,7 +14,7 @@
   const save = (msg) => { if (U().saveKeys(['ASSIST']) < 0) return; U().log('Thư viện trợ lý: ' + msg); A.toast(msg + '. Bấm Xuất bản để học viên thấy.', 'ok'); redraw(); };
   const lines = (k) => String(k || '').split('|').map((x) => x.trim()).filter(Boolean);
   const vals = () => { try { return A.assistVars(); } catch (e) { return {}; } };
-  const cut = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s\S*$/, '') + '…' : s);
+  const cut = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s\S*$/, '').replace(/[\s•:,]+$/, '') + '…' : s);
 
   /* ---- Thử hỏi ---- */
   const KIND = { tl: ['er-t-grn', 'Trả lời ngay'], chon: ['er-t-amb', 'Đưa câu để chọn'], bai: ['er-t-blu', 'Chuyển Mentor'], nguoi: ['er-t-blu', 'Chuyển tư vấn viên'], khong: ['', 'Chưa biết, chuyển tư vấn viên'] };

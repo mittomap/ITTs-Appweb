@@ -19,7 +19,7 @@
   /* Học 1 kèm 1 (A.TUTOR, A.k1* ở goal-calc.js): các gói đang bán, giá từ mức thấp nhất */
   const hoc11 = (X) => { const T = A.TUTOR || {}, Y = X.filter((e) => A.k1On(T, e)); if (!Y.length) return 'App hiện chưa mở lớp 1 kèm 1. Bạn nhắn tư vấn viên để được báo khi có lớp nha.';
     const L = []; Y.forEach((e) => A.k1Goi(T, e, 'B1').forEach((g) => { if (!L.some((z) => z.id === g.id)) L.push({ id: g.id, t: `• ${g.name}: từ ${M(A.k1Chon(T, { ex: e, lv: 'B1', goi: g.id }).gia)}` }); }));
-    return `Có, bạn học riêng với Mentor hoặc Giáo viên, mỗi buổi ${T.mins} phút. Không cần có gói app.\n${L.map((z) => z.t).join('\n')}\nGiá trên tính cho mục tiêu B1. Mục tiêu B2 học với Giáo viên, giá cao hơn. Bạn xem đủ các gói ở phần Học 1 kèm 1, hoặc nhắn tư vấn viên.`; };
+    return `Có. Bạn học riêng với Mentor hoặc Giáo viên, không cần có gói app. Mỗi buổi ${T.mins} phút.\n${L.map((z) => z.t).join('\n')}\nGiá trên tính cho mục tiêu B1. Mục tiêu B2 học với Giáo viên, giá cao hơn. Bạn xem đủ các gói ở phần Học 1 kèm 1, hoặc nhắn tư vấn viên.`; };
   /* Mỗi gói một kỳ thi đại diện (GOAL.mPacks: VSTEP và APTIS chung một học phí); câu gói gồm gì */
   const goi = (X) => X.filter((e, i) => X.findIndex((y) => A.packSame(y, e)) === i);
   const goiGom = (X) => goi(X).map((e) => 'Gói ' + A.packName(e) + ' học được mọi đầu ra' + (A.packOf(e).length > 1 ? ' của cả ' + A.packOf(e).length + ' kỳ thi' : '') + '.').join(' ');
