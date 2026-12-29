@@ -14,7 +14,7 @@ const HANG = {
   'Màn hình rộng, máy tính bảng, lề, cỡ hiển thị': /^src\/css\/|^src\/js\/(util|bubble|navgrip)\.js$|^src\/admin\/(admin|studio)\.css$|^next\/man\/nen\/Khung/,
   'Trang quản trị, Cổng Mentor': /^src\/admin\/(?!man-qt)|^next\/man\/quan-tri\/|^admin\.html$|^src\/js\/data\/admin-tour\.js$|^src\/js\/(adminmode|liveedit|pv)\.js$/,
   'Đường link': /^src\/js\/(routes|duong-dan|app)\.js$|^src\/dia-chi\.json$|^next\/pages\//,
-  'Nội dung bài, đề, thêm bài học': /^src\/js\/(de-luyen|nguon|qt|qt-them|rich|rl|sessionsload|examclock|timing|ghi-am|soan-noi)\.js$|^src\/js\/data\/(sessions-|mock-|practice-|courses|roadmap|syllabus|vstep|toeic|chep|vtopics|wordpics|extra|nguon)|^src\/js\/views\/(lesson|practice|mix|mock|mock-a2|mock-sets|qbank|wbook|mistakes|tools|tvideo)\.js$|^scripts\/olms\/|^src\/admin\/(studio|toeic|qt-them|import-parse|kho)\.js$|^next\/man\/quan-tri\/(soan|kho)/,
+  'Nội dung bài, đề, thêm bài học': /^src\/js\/(de-luyen|nguon|qt|qt-them|rich|rl|sessionsload|examclock|timing|ghi-am|soan-noi)\.js$|^src\/js\/data\/(sessions-|the-hinh|mock-|practice-|courses|roadmap|syllabus|vstep|toeic|chep|vtopics|wordpics|extra|nguon)|^src\/js\/views\/(lesson|practice|mix|mock|mock-a2|mock-sets|qbank|wbook|mistakes|tools|tvideo)\.js$|^scripts\/olms\/|^src\/admin\/(studio|toeic|qt-them|import-parse|kho)\.js$|^next\/man\/quan-tri\/(soan|kho)/,
   'Tài liệu, bài thầy giao': /homework\.js$|\/bai\.gs$|^next\/lib\/may-chu\/bai\.ts$|BaiGiao|bai-nop/,
   'Đăng ký thi': /examregs?\.js$|\/thi\.gs$|^next\/lib\/may-chu\/thi\.ts$|^next\/man\/thi\/|dang-ky-thi/,
   'Trợ lý bé, thư viện kiến thức': /assist|\/hoi\.(gs|ts)$|tro-ly/,

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 6a9a23a6bd7cf7fa */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 291bd6b9b0dbb008 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -11568,7 +11568,10 @@
     ] });
   }
   function TheTu({ M, q }) {
-    const { G } = M, hinh = (w) => w[3] && !import_app51.A.picBad(w[3]) ? w[3] : "", duHinh = q.items.every((w) => hinh(w) || import_app51.A.wordArt(w[0]).own);
+    const { G } = M, hinh = (w) => {
+      const h = import_app51.A.theHinh ? import_app51.A.theHinh(w) : w[3];
+      return h && !import_app51.A.picBad(h) ? h : "";
+    }, duHinh = q.items.every((w) => hinh(w) || import_app51.A.wordArt(w[0]).own);
     return /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "q-body", children: [
       q.note ? /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "note", children: [
         /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("b", { children: (0, import_app51.chu)("lsNote", "Lưu ý") }),

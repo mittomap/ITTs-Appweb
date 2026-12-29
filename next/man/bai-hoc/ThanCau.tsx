@@ -161,7 +161,10 @@ function ViDu({ cau, tu }: { cau: string; tu: string }) {
 /* Thẻ từ: w = [từ, nghĩa, câu ví dụ, hình, phiên âm] */
 function TheTu({ M, q }: O) {
   const { G } = M,
-    hinh = (w: string[]) => (w[3] && !A.picBad(w[3]) ? w[3] : ''),
+    hinh = (w: string[]) => {
+      const h = A.theHinh ? A.theHinh(w) : w[3];
+      return h && !A.picBad(h) ? h : '';
+    },
     /* Hình chỉ hiện khi MỌI thẻ của bộ đều có hình (hình OLMS hoặc emoji của app); thiếu dù một thẻ thì cả bộ để chữ, để thẻ cao bằng nhau và không có hình đại diện chung chung */
     duHinh = q.items!.every((w) => hinh(w) || A.wordArt(w[0]).own);
   return (

@@ -108,6 +108,16 @@ File nghe, hình phát thẳng từ địa chỉ OLMS: OLMS đổi địa chỉ 
 | APTIS B2 tốc độ Bình thường, tự học | chưa có file | 0/36 | Mới có tên 36 bài, ghi Sắp mở |
 | APTIS B2 tốc độ Nhanh (GĐ3 B2) | `src/js/data/sessions-aptis-b2ft.js` | 24/24 | 11 Mock giữa khóa đủ 5 phần (rút gọn); 12 chữa Mock, chọn 2 kỹ năng ưu tiên; 23 Mock cuối khóa; 24 chữa Mock, xét đăng ký thi B2 |
 
+### Hình thẻ từ (flashcard) của bài tự soạn
+
+- **Bộ thẻ nào cũng phải có hình** (người dùng yêu cầu 29/12/2026, theo kiểu hình khóa VSTEP, APTIS B1, B2). Hình nằm ở ô thứ tư của thẻ (`w[3]`, sửa được trong trình soạn). Cả bộ đủ hình thì hình mới hiện.
+- **Tìm trước, vẽ sau:** tra từ trong các khóa đã có hình (`vstep-a2` trước, rồi `aptis-b1ft`, `aptis-b2ft`), mở xem tận mắt rồi mới dùng: cùng một từ chưa chắc cùng nghĩa (hình "bag" có sẵn là bao bột mì). Hình của `vtopics.js` là kiểu nền màu bo góc, không trộn chung một bộ với kiểu nền trắng.
+- **OLMS có hình thì dùng lại, chỉ vẽ thẻ OLMS chưa có** (người dùng nhắc 29/12/2026).
+- **Kiểu vẽ:** nét phẳng, 960×720, nền trắng, một bóng bầu dục nhạt `#EFE6E5` dưới chân. Màu: đỏ `#E0443A`, xanh lá `#5DBB7B`, xanh trời `#90D3F3`, vàng `#F4C542`, xanh đậm `#2B3A5C`. Người: đầu tròn, tóc đen, má hồng, áo một màu, quần xanh đậm. Cặp trái nghĩa chia đôi bằng vạch xám, trái phải theo đúng thứ tự chữ trên thẻ. Không dùng logo hãng thật.
+- **Hình tự vẽ:** `assets/aptis/a1-a2/the/*.webp`, mã vẽ `scripts/hinh-the/ve.py` (`python3 scripts/hinh-the/ve.py <thư mục ra>`).
+- **Khóa Nhanh A1 → A2** (OLMS, chưa có hình): không sửa tay dữ liệu; `src/js/data/the-hinh.js` tra hình theo từ lúc hiển thị, hiện phủ Bài 1–3. OLMS có hình riêng thì hình OLMS được dùng trước. Bài 4–7 còn khoảng 25 từ chưa có hình cùng kiểu, làm khi soạn các bài Bình thường dùng cùng bộ từ.
+
+
 Lộ trình từng buổi của 4 khóa APTIS (trước đây chưa có) nằm ở `src/js/data/syllabus-aptis.js`, nạp sau `roadmap.js`; tên buổi, mục tiêu theo Syllabus Aptis nội bộ.
 
 Mỗi file gán `A.COURSE_SESSIONS['<mã khóa>']` (B1 nối tiếp `A.VSTEP_SESSIONS`), nằm ngay sau `data/vstep.js` trong `dev.html`. Số buổi (`no`) khớp dòng lộ trình `SYLLABUS[<mã khóa>]`.
