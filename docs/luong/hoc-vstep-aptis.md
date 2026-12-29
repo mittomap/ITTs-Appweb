@@ -65,7 +65,8 @@ Kỳ thi, khóa của một đề: `A.examOf`, `A.courseOfT` (`data/courses.js`)
 | Bài nghe chép `A.CHEP` | `chep.js` (máy ghi từ OLMS: `scripts/olms/kho.js`) |
 | File nghe Aptis tốc độ Bình thường (trung tâm tự tạo bằng Voice1) | `assets/aptis/<chặng>/bai-NN-<phần>-<câu>.mp3`, mono 64 kbps; gắn vào `audio` (bộ thẻ, lời thoại, bài đọc) hoặc `sampleAudio` (câu nói: nút Nghe bài mẫu hiện sau khi nói xong, `PhanHoi.tsx`) |
 | Ảnh, file nghe của OLMS | `assets/olms/`, sổ `scripts/olms/tep.json` (máy tải và nén: `scripts/olms/tep.js`, docs/06) |
-| Từ vựng | `vtopics.js` (Topic, máy ghi từ OLMS), `extra.js` (`VOCAB_TOPICS`), `wordpics.js` (hình flashcard) |
+| Từ vựng | `vtopics.js` (Topic, máy ghi từ OLMS), `extra.js` (`VOCAB_TOPICS`), `wordpics.js` (emoji flashcard), `the-hinh.js` (hình thẻ tra theo từ cho khóa Nhanh A1 → A2) |
+| Hình thẻ từ tự vẽ của bài tự soạn | `assets/aptis/a1-a2/the/`, mã vẽ `scripts/hinh-the/ve.py`; kiểu hình, cách thêm: docs/06 mục "Hình thẻ từ" |
 
 `A.COURSES`, `A.SYLLABUS`, `A.PATHS`, `VSTEP_FORMAT`, `APTIS_FORMAT` dùng chung với trang bán: xem `luong/ban-khoa.md`.
 

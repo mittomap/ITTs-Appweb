@@ -699,6 +699,7 @@ export interface AppCu {
   notesHas(s: Bai): { vocab?: unknown; grammar?: unknown };
   deBai(t: string): [string, string];
   picBad(url: string): boolean;
+  theHinh?(the: string[]): string;
   sqFit(khung: Element | null, d?: number): void;
   zf?: () => number;
   buddySay(kieu: string, hat?: number, mood?: string): string;
