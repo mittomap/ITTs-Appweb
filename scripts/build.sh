@@ -26,9 +26,10 @@ sed -i -E "s/\?v=[0-9]+/?v=$V/g" src/js/app.js
 # nó trỏ tới, không bị trang trắng. Còn lại thì xóa: bản dựng thử trên máy chưa ai mở, gói hv/hoc/sau/de/bai/css mồ côi.
 # Không giữ theo giờ nữa: mỗi bản khoảng 75 MB, ảnh và file nghe OLMS (assets/olms/) khoảng 0,5 GB, GitHub Pages giới hạn 1 GB cho cả trang.
 rm -f dist/app.js dist/app.css
-cac_ban() { sed -nE 's#^(.*/)?app-([0-9]+)\.js$#\2#p' | sort -n | tail -n "$1" | tr '\n' ' '; }
+cac_ban() { sed -nE 's#^(.*/)?hv-([0-9]+)\.js$#\2#p' | sort -n | tail -n "$1" | tr '\n' ' '; }
 KEEP_LAST=$(git ls-tree --name-only origin/main dist/ 2>/dev/null | cac_ban 2 || true)
-[ -n "$KEEP_LAST" ] || KEEP_LAST=$(ls dist/app-*.js 2>/dev/null | cac_ban 2 || true)
+[ -n "$KEEP_LAST" ] || KEEP_LAST=$(ls dist/hv-*.js 2>/dev/null | cac_ban 2 || true)
+rm -f dist/app-*.js # gói trang quản trị (42 MB một bản) chỉ admin.html dùng, nạp trọn lúc mở trang: không giữ bản cũ, trang quản trị mở từ trước vẫn chạy (30/12/2026)
 for f in dist/app-*.js dist/app-*.css dist/hv-*.js dist/hoc-*.js dist/sau-*.js dist/de-*.js dist/react-*.js dist/man-*.js dist/kho*-*.js dist/admin-*.js dist/bai-*.js; do
   [ -e "$f" ] || continue
   n=$(basename "$f"); n=${n%%.*}; n=${n##*-} # số phiên bản đứng cuối tên file
