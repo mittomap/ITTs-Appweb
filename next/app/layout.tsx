@@ -1,5 +1,22 @@
+import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { V } from '../lib/trang';
 
-/* Chỉ dùng cho trang báo lỗi và các màn viết mới bằng React sau này. Các trang của app nằm ở pages/ (xem lib/trang.tsx) */
-export const metadata = { title: 'The Tutors', robots: { index: false } };
-export default function Layout({ children }: { children: ReactNode }) { return <html lang="vi"><body style={{ margin: 0 }}>{children}</body></html>; }
+/* Mặc định của mọi trang: không lên Google. Trang nào được lên: lib/trang.ts */
+export const metadata: Metadata = { title: 'The Tutors', robots: 'noindex,follow', icons: { icon: { url: '/assets/favicon.png?v=' + V, type: 'image/png' } } };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#F2F3F6', colorScheme: 'only light' };
+/* suppressHydrationWarning: app đổi cỡ chữ, lớp ở <html>, <body> trước khi React nhận trang */
+export default function Layout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="vi" suppressHydrationWarning>
+      <head>
+        <base href="/" />
+        <meta name="darkreader-lock" />
+        <meta name="app-version" content={'?v=' + V} />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+      </head>
+      <body suppressHydrationWarning>{children}</body>
+    </html>
+  );
+}

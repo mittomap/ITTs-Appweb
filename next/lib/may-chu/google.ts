@@ -1,5 +1,5 @@
 /* Trang nào của app được lên Google. Công tắc RULES.googleOn và tiêu đề, mô tả RULES.seo lấy từ bản vừa xuất bản (admin › Sẵn sàng mở bán);
-   chưa xuất bản lần nào thì theo mã nguồn (dist/seo.json). Xuất bản xong thì máy chủ dựng lại các trang này ngay (pages/api/google-lai.ts); robots.txt, sitemap.xml chậm nhất 5 phút. Không cần build lại. */
+   chưa xuất bản lần nào thì theo mã nguồn (dist/seo.json). Xuất bản xong thì máy chủ dựng lại các trang này ngay (app/api/google-lai); robots.txt, sitemap.xml chậm nhất 5 phút. Không cần build lại. */
 import du from '../../.goi/trang.json';
 import { coDb, db } from '../db';
 

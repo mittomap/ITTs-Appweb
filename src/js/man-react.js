@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu dd7a2a6ccc280fe3 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu faccb9412a7f919d */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -4502,8 +4502,8 @@
   function HoiLoTrinh() {
     useDuLieu();
     (0, import_react12.useLayoutEffect)(() => {
-      const nay = K().nay().step, lui2 = (e) => {
-        const k = e.state && e.state.gx;
+      const nay = K().nay().step, lui2 = () => {
+        const k = history.state && history.state.gx;
         if (!k) return;
         K().de.luu(null);
         K().datBuoc(k);

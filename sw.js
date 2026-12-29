@@ -6,7 +6,7 @@
 const KHO = 'tt-app-1', GOC = new URL('./', self.location).pathname;
 const boQua = (u) => u.origin !== location.origin || u.pathname.indexOf(GOC) !== 0 || /^(admin|mentor)(\/|\.html|$)/.test(u.pathname.slice(GOC.length)) || /version\.json$|content-data\.js$|\.(mp3|mp4|m4a|webm|ogg|wav)$/.test(u.pathname);
 const khoa = (u, trang) => (trang ? u.origin + u.pathname : u.href);
-const coBan = (u) => /-\d{9,}\.(js|css)$/.test(u.pathname) || /[?&]v=\d{9,}/.test(u.search); /* tên file có số phiên bản: nội dung không đổi */
+const coBan = (u) => /-\d{9,}\.(js|css)$/.test(u.pathname) || /\/_next\/static\//.test(u.pathname) || /[?&]v=\d{9,}/.test(u.search); /* tên file có số phiên bản: nội dung không đổi */
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((K) => Promise.all(K.filter((k) => k.indexOf('tt-app-') === 0 && k !== KHO).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 const cat = async (k, r) => { if (!r || !r.ok || r.status !== 200) return; const c = await caches.open(KHO); await c.put(k, r); };
@@ -26,6 +26,6 @@ self.addEventListener('message', (e) => {
     const giu = async (f) => { try { const u = new URL(f, self.location); if (boQua(u)) return; const trang = /\.html$|\/$/.test(u.pathname), k = khoa(u, trang); if (!trang && await c.match(k)) return; await cat(k, await fetch(u.href)); } catch (x) { /* lần sau */ } };
     await Promise.all([GOC + '404.html', GOC, GOC + 'index.html'].map(giu));
     const L = d.f.slice(); await Promise.all([1, 2, 3, 4, 5, 6].map(async () => { while (L.length) await giu(L.shift()); }));
-    if (d.v) for (const r of await c.keys()) { const m = /-(\d{9,})\.(js|css)$/.exec(new URL(r.url).pathname) || /[?&]v=(\d{9,})/.exec(r.url); if (m && m[1] !== String(d.v)) await c.delete(r); }
+    if (d.v) for (const r of await c.keys()) { const m = /-(\d{9,})\.(js|css)$/.exec(new URL(r.url).pathname) || /[?&]v=(\d{9,})/.exec(r.url); if (m ? m[1] !== String(d.v) : /\/_next\/static\//.test(r.url) && !d.f.includes(r.url)) await c.delete(r); }
   })());
 });

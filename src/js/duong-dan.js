@@ -7,12 +7,13 @@
    - Vẫn nghe sự kiện 'hashchange' như cũ: đổi trang bằng cách nào cũng có, kể cả Back.
    - Link cũ có # tự đổi sang địa chỉ sạch, giữ nguyên mã và tham số.
    Giữ dấu # ở nơi không đổi được địa chỉ: khung nhúng (artifact claude.ai, khung xem trước của trang quản trị), dev.html, mở từ file.
-   Mở thẳng, tải lại link sâu: <trang>/index.html và 404.html do scripts/trang-tinh.js sinh ra, nạp index.html gốc và đặt window.ITTS_GOC. */
+   Mở thẳng, tải lại link sâu: <trang>/index.html và 404.html do scripts/trang-tinh.js sinh ra, nạp index.html gốc và đặt window.ITTS_GOC. Bản Next.js không cần: gốc app lấy ở thẻ <base> có sẵn trong trang (trang chủ trong khung nhúng thì vẫn giữ dấu #). */
 (function (A) {
   const L = location, H = history, SEP = '#/';
   const framed = (() => { try { return window.top !== window; } catch (e) { return true; } })();
-  const old = !/^https?:$/.test(L.protocol) || /(claude|anthropic)[\w-]*\.(ai|com)$/i.test(L.hostname) || /\/dev\.html$/.test(L.pathname) || (framed && !window.ITTS_GOC);
-  const root = window.ITTS_GOC || L.pathname.replace(/[^/]*$/, ''), pre = window.ITTS_PORTAL === 'mentor' ? 'mentor/' : window.ITTS_ADMIN ? 'admin/' : '';
+  const b0 = document.querySelector('base'), goc0 = b0 && typeof b0.href === 'string' ? new URL(b0.href).pathname : '', goc = window.ITTS_GOC || (goc0 && !(framed && L.pathname.replace(/index\.html$/, '') === goc0) ? goc0 : '');
+  const old = !/^https?:$/.test(L.protocol) || /(claude|anthropic)[\w-]*\.(ai|com)$/i.test(L.hostname) || /\/dev\.html$/.test(L.pathname) || (framed && !goc);
+  const root = goc || L.pathname.replace(/[^/]*$/, ''), pre = window.ITTS_PORTAL === 'mentor' ? 'mentor/' : window.ITTS_ADMIN ? 'admin/' : '';
   const RQ = ['ve']; /* tham số thuộc về một trang (vé tài trợ): nằm trong khóa, sang trang khác thì bỏ */
   const JUNK = ['v', 'r']; /* số chống bộ nhớ đệm lúc tải lại, xong việc thì gỡ khỏi địa chỉ */
   const ONCE = /^(ky|dau|nen|tuan|gio|utm_\w+|fbclid|gclid|zarsrc)$/; /* tham số từ web, quảng cáo: chỉ có nghĩa ở trang đầu tiên, sang trang khác thì bỏ để địa chỉ gọn. Đọc muộn thì dùng A.loc.vao */

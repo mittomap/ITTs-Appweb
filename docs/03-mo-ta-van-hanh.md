@@ -260,7 +260,7 @@ Thay nội dung lớn bằng code (thêm bài mới): khóa chính (B1) thêm m�
 - **Chặn hay cho Google hiện app:** `RULES.googleOn` (admin › Sẵn sàng mở bán › Hiện trên Google, đang tắt từ 23/12/2026). Chỉ có tác dụng ở bản chính `app.thetutors.edu.vn` (`chinh` trong `src/dia-chi.json`), **xuất bản là đổi ngay, không build lại** (`next/lib/may-chu/google.ts`, `next/pages/api/google-lai.ts`). Bản GitHub Pages luôn `noindex`.
   - Tắt: mọi trang `noindex,follow`; `/robots.txt` cấm thêm bot AI, bot dò SEO (loại không theo noindex); không có sitemap. Google, Bing không bị cấm ở `robots.txt`: không vào đọc được thì không thấy noindex. Facebook, Zalo vẫn đọc được thẻ chia sẻ.
   - Bật: chỉ các trang trong `RULES.seo` lên Google, có `/sitemap.xml`, mọi bot được vào. Trang khác vẫn noindex. Quản trị, Cổng Mentor, `/api/`, `/huong-dan/` và địa chỉ `*.vercel.app` luôn chặn bằng `X-Robots-Tag`.
-  - Kiểm: `node scripts/link-test.js` (danh sách trang), `cd next && GOOGLE_GIAY=2 npm run build && npm run kiem-google` (bật, tắt thật với Postgres thử).
+  - Kiểm: `node scripts/link-test.js` (danh sách trang), `cd next && npm run build && npm run kiem-google` (bật, tắt thật với Postgres thử).
 - **Vẫn còn #:** artifact trên claude.ai, khung xem trước trong trang quản trị, `dev.html` (không đổi được địa chỉ ở đó).
 - **Chạy trong máy:** `python3 scripts/may-chu.py` thay cho `http.server` (biết trả `404.html` như GitHub Pages). Thêm trang mới: thêm route ở `app.js`, thêm dòng tiêu đề vào `src/dia-chi.json`.
 
