@@ -1,4 +1,4 @@
-# TOEIC Speaking và Writing 2, Buổi 2, nửa Speaking (câu 5 đến 6). Câu tiếng Anh lấy nguyên từ handout "sw2-buoi-2-hoc-vien" (bản 29/12/2026), không tự thêm.
+# TOEIC Speaking và Writing 2, Buổi 2, nửa Speaking (câu 5 đến 6). Câu tiếng Anh lấy nguyên từ handout "sw2-buoi-2-hoc-vien" (bản 29/12/2026), trừ ví dụ cho bốn cách thêm chi tiết ở n4 do người soạn viết (anh cho phép 29/12/2026).
 # Cách dạy: thầy làm mẫu trọn một câu, tách ra dạy từng ý, mỗi ý học viên làm thử một câu, cuối cùng ghép lại. Loại câu hỏi, lỗi hay mắc, nối âm nằm ở phần luyện tập.
 video: be-sw2-b2-noi
 giảng viên: cam
@@ -74,18 +74,23 @@ bảng: Giữ lại have của đề
 cam: Bạn nhìn lại động từ của đề. Đề hỏi [[have you worked,]] bạn trả lời [[I have worked.]] Việc này kéo dài đến bây giờ, nên không dùng [[I work,]] cũng không dùng [[I worked.]]
 
 == n4 | Thêm một chi tiết
-bảng: Thêm một chi tiết
-+ Lý do: {k:because} …
-+ Ví dụ: {k:such as} …
-+ Với ai, lúc nào: {k:with}, {k:on}
-+ Một lần cụ thể: {k:last week}, …
-cam: Trả lời xong hai vế thì vẫn còn dư thời gian. Bạn thêm một chi tiết cho đủ 15 giây. Có bốn cách thêm như trên bảng.
-bảng: Dễ nhất là lý do
-+ I go to a café with a coworker {k:because} we like to have a short break.
-cam: Dễ nhất là lý do. [[I go to a café with a coworker because we like to have a short break.]] Nhớ là chi tiết phải nói tiếp đúng chuyện đề đang hỏi.
+bảng: Câu trả lời còn ngắn
++ How often do you drink coffee?
++ 1. I drink coffee twice a day.
+cam: Trả lời xong điều đề hỏi, bạn vẫn còn dư thời gian. Bạn thêm chi tiết cho đủ 15 giây. Có bốn cách, mình thêm vào câu này nhé. [[I drink coffee twice a day.]]
+bảng: Cách 1 và cách 2
++ Lý do: I drink it {k:because} it helps me wake up.
+cam: Cách một, nói lý do. [[I drink it because it helps me wake up.]]
++ Ví dụ: I like simple drinks, {k:such as} black coffee.
+cam: Cách hai, cho ví dụ. [[I like simple drinks, such as black coffee.]]
+bảng: Cách 3 và cách 4
++ Với ai, lúc nào: I have it {k:with} a coworker {k:after} lunch.
+cam: Cách ba, nói với ai, lúc nào. [[I have it with a coworker after lunch.]]
++ Một lần cụ thể: {k:Last week}, I tried a new café.
+cam: Cách bốn, kể một lần cụ thể. [[Last week, I tried a new café.]] Bạn chọn cách nào cũng được, miễn là nói tiếp đúng chuyện đề đang hỏi.
 bảng: Đề này có một vế
 + How often do you use a bicycle?
-cam nghĩ: Có đề chỉ có một vế, như đề này. [[How often do you use a bicycle?]]
+cam nghĩ: Tới lượt bạn. [[How often do you use a bicycle?]] Đề này chỉ có một vế. Vậy bạn cần thêm mấy chi tiết?
 
 == n4a | Đủ ba câu với hai chi tiết | ok | Bạn chọn đúng
 bảng: Đủ ba câu
@@ -123,7 +128,8 @@ cam: Câu B chuyển sang xe của người khác. Đề đang hỏi chuyện b�
 == n4e | Câu C nói tiếp đúng chuyện | ok | Bạn chọn C
 bảng: Câu C nói tiếp đúng chuyện
 +v I ride it to work {d:because} the traffic is terrible.
-cam mừng: Đúng rồi. Câu này cho biết vì sao bạn đi xe đạp.
++v On weekends, I ride it around the lake {d:with} my friends.
+cam mừng: Đúng rồi. Câu này cho biết vì sao bạn đi xe đạp. Thêm một câu nữa là đủ ba câu. [[On weekends, I ride it around the lake with my friends.]]
 
 == n5 | Ghép lại cả câu trả lời
 bảng: Ghép lại cả câu trả lời

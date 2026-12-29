@@ -1,4 +1,5 @@
 # TOEIC Speaking và Writing 2, Buổi 2: đọc đề câu 5 đến 7. Đề "tv" chép y từ ảnh anh gửi 29/12/2026; đề "quan" và "nhac" lấy từ Phần 3 của handout.
+# Ví dụ trả lời cho đề ti vi và câu hỏi thể thao do người soạn tự viết (anh cho phép 29/12/2026).
 # Cách dạy: cho xem cả trang đề, đi từng phần, thầy phân tích một đề rồi học viên tự phân tích đề khác.
 video: be-sw2-b2-de
 giảng viên: cam
@@ -75,33 +76,81 @@ bảng: Nói cách nào? Về gì?
 + Chủ đề: about {k:places to eat}
 cam: Điện thoại là cách hai người nói chuyện, chưa phải chủ đề. Bạn nhìn cuối tình huống: [[about places to eat.]] Chủ đề là chỗ ăn uống.
 
-== d4 | Từng câu hỏi: đề cần mình nói gì
+== d4 | Từng câu hỏi: đề hỏi gì, mình trả lời gì
 đề: tv
 soi: 3
 cam: Phần ba, từng câu hỏi. Mình quay lại đề về ti vi. Với mỗi câu, bạn tự hỏi: đề cần mình nói điều gì?
 tô: How often
-cam: Câu 5 hỏi thế này. [[How often do you watch television?]] [[How often]] là bao lâu một lần. Bạn cần nói mức độ thường xuyên, như mỗi ngày, hoặc hai lần một tuần.
+cam: Câu 5 hỏi thế này. [[How often do you watch television?]] [[How often]] là bao lâu một lần. Bạn cần nói mấy lần, như mỗi ngày, hoặc hai lần một tuần.
+bảng: Câu 5, ví dụ trả lời
++ {k:How often} do you watch television?
++v I watch television {d:almost every day}.
+cam: Ví dụ, mình trả lời thế này. [[I watch television almost every day.]] [[Almost every day]] là gần như mỗi ngày, đúng điều đề hỏi.
+đề: tv
 soi: 4
 tô: What kinds of programs
-cam: Tiếp theo là câu 6. [[What kinds of programs do you usually watch?]] Đề hỏi loại chương trình. Bạn cần nói tên loại chương trình mình hay xem.
+cam: Tiếp theo là câu 6. [[What kinds of programs do you usually watch?]] Đề hỏi loại chương trình, nên bạn cần nói tên loại.
+bảng: Câu 6, ví dụ trả lời
++ {k:What kinds of programs} do you usually watch?
++v I usually watch {d:cooking shows and the news}.
+cam: Ví dụ, mình trả lời thế này. [[I usually watch cooking shows and the news.]] Mình nói tên hai loại, là chương trình nấu ăn và tin tức.
+đề: tv
 soi: 5
 tô: Describe
-cam: Cuối cùng là câu 7. [[Describe your favorite television program.]] [[Describe]] là tả. Bạn tả chương trình mình thích nhất, trong 30 giây. Câu 7 mình học kỹ ở bài sau.
+cam: Cuối cùng là câu 7. [[Describe your favorite television program.]] [[Describe]] là tả. Bạn nói đó là chương trình gì, rồi tả nó có gì hay.
+bảng: Câu 7, ví dụ mở đầu
++ {k:Describe} your favorite television program.
++v My favorite program is {d:a cooking show on Friday nights}.
+cam: Ví dụ, mình mở đầu thế này. [[My favorite program is a cooking show on Friday nights.]]
+bảng: Câu 7, tả thêm
++v {d:Four people cook the same dish}, and I learn something new every week.
+cam: Rồi mình tả thêm. [[Four people cook the same dish, and I learn something new every week.]] Câu 7 nói 30 giây nên cần dài hơn, mình học kỹ ở bài sau.
+bảng: Tới lượt bạn
++ {k:What kinds of sports} do you play?
+cam nghĩ: Giờ bạn thử với một câu mới. [[What kinds of sports do you play?]] Câu trả lời nào đúng điều đề hỏi?
+
+== d4c | Câu A nói bao lâu một lần | no | Bạn chọn A
+bảng: Đề hỏi loại thể thao
++x I play {k:twice a week}.
++v I play {d:tennis and badminton}.
+cam: [[Twice a week]] là hai lần một tuần, trả lời cho [[How often.]] Đề này hỏi [[What kinds of sports,]] nên bạn nói tên môn: [[I play tennis and badminton.]]
+
+== d4d | Câu B nói tên môn thể thao | ok | Bạn chọn B
+bảng: Đề hỏi loại thể thao
++ {k:What kinds of sports} do you play?
++v I play {d:tennis and badminton}.
+cam mừng: Đúng rồi. Đề hỏi loại thể thao, câu B nói tên hai môn.
+
+== d4e | Câu C nói chơi với ai | no | Bạn chọn C
+bảng: Đề hỏi loại thể thao
++x I play {k:with my brother}.
++v I play {d:tennis and badminton}.
+cam: [[With my brother]] cho biết bạn chơi với ai. Đề này hỏi [[What kinds of sports,]] nên bạn nói tên môn: [[I play tennis and badminton.]]
+
+== d4m | Đếm xem đề hỏi mấy điều
 đề: quan
 soi: 3
-cam nghĩ: Giờ tới câu 5 của đề về chỗ ăn uống. [[How many restaurants are near your home, and which one do you like best?]] Câu này hỏi bạn mấy điều?
+cam nghĩ: Bây giờ là câu 5 của đề về chỗ ăn uống. [[How many restaurants are near your home, and which one do you like best?]] Câu này hỏi bạn mấy điều?
 
 == d4a | Câu này hỏi hai điều | ok | Bạn chọn đúng
 bảng: Câu này hỏi hai điều
 + 1. {k:How many} restaurants
 + 2. {k:and which one} … best
 cam mừng: Đúng rồi. Một là có bao nhiêu nhà hàng. Hai là bạn thích nhà hàng nào nhất.
+bảng: Hai điều, trả lời hai câu
++v There are {d:three restaurants} near my home.
++v I like {d:the noodle shop} best.
+cam: Đề hỏi hai điều thì mình trả lời hai câu. [[There are three restaurants near my home.]] [[I like the noodle shop best.]]
 
 == d4b | Đếm lại xem đề hỏi mấy điều | no | Bạn chọn chưa đúng
 bảng: Câu này hỏi hai điều
 + 1. {k:How many} restaurants
 + 2. {k:and which one} … best
 cam: Bạn nhìn chữ [[and.]] Trước đó, đề hỏi có bao nhiêu nhà hàng. Sau đó, đề hỏi bạn thích nhà hàng nào nhất. Vậy là hai điều.
+bảng: Hai điều, trả lời hai câu
++v There are {d:three restaurants} near my home.
++v I like {d:the noodle shop} best.
+cam: Đề hỏi hai điều thì mình trả lời hai câu. [[There are three restaurants near my home.]] [[I like the noodle shop best.]]
 
 == d5 | Đếm vế trước khi trả lời
 đề: quan

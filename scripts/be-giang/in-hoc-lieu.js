@@ -28,11 +28,14 @@ function cau(q, sau) {
   if (q.sample) an.push('Bài mẫu: ' + q.sample); if (q.mau) an.push('Nghe bài mẫu: ' + path.basename(q.mau)); if (q.script) an.push('Lời file nghe: ' + q.script);
   if (q.ex) an.push('Giải thích: ' + (q.bs ? q.ex.replace(q.bs, `[viết thêm, chờ duyệt: ${q.bs}]`) : q.ex));
   an.forEach((t) => p(`**Ẩn, hiện sau khi ${sau || 'làm xong'}:** ${e(t)}`));
+  tuongTu(q.tt);
 }
+/* Câu tương tự: chỉ người làm sai mới gặp */
+function tuongTu(ds) { (ds || []).forEach((k, i) => { p(`**Ẩn, câu tương tự ${i + 1} \\[viết thêm, chờ duyệt\\], chỉ hiện khi làm sai:** ${e(k.p)}`); if (k.audio) p(`Lời file nghe: ${e(k.script)}`); if (k.s) p(o(k.s)); if (k.opts) p(k.opts.map((t, j) => `${LET[j]}. ${e(t)}`).join('  \n')); const b = (k.blanks || [])[0], them = b ? b[1] : k.acc || []; p(`Đáp án: ${e(b ? b[0] : typeof k.a === 'number' ? LET[k.a] : k.a)}${them.length ? ` (nhận thêm: ${e(them.join(b ? ', ' : '; '))})` : ''}. ${e(k.ex)}`); }); }
 function video(q) {
   const kb = {}; let k = null; KB.split(',').map((f) => fs.readFileSync(path.join(goc, f), 'utf8')).join('\n').split('\n').forEach((d) => { const m = /^== (\w+)/.exec(d); if (m) return (kb[k = m[1]] = []); if (!k || /^(cảnh|hình|tranh|soi|chỉ)/.test(d) || !d.trim()) return; kb[k].push(d.replace(/\{\w:([^}]*)\}/g, '$1').replace(/\[\[|\]\]/g, '').replace(/^\+[vx]? ?/, 'Trên bảng: ').replace(/^bảng:/, 'Bảng:').replace(/^đề:.*/, 'Hiện trang đề thi, phóng to phần đang giảng').replace(/^tô:/, 'Tô màu trên đề:')); });
   q.segs.forEach((s) => { const nh = /^[nd]\d+[a-l]$/.test(s.id); p(`#### ${nh ? 'Nhánh giảng lại' : 'Đoạn ' + s.id.slice(1)}: ${e(s.name)}`); if (nh) p('Chỉ hiện sau khi học viên trả lời, theo đúng đáp án đã chọn.');
-    (kb[s.id] || []).forEach((d) => { const m = /^(cam|đào|dâu)[^:]*:\s*(.*)$/.exec(d); p(m ? `Bé ${m[1][0].toUpperCase() + m[1].slice(1)}: ${e(m[2].replace(' = ', ' Phụ đề: '))}` : `- ${e(d)}`); }); if (s.ask) { p('**Video dừng, hỏi:**'); cau(s.ask, 'trả lời'); } });
+    (kb[s.id] || []).forEach((d) => { const m = /^(cam|đào|dâu)[^:]*:\s*(.*)$/.exec(d); p(m ? `Bé ${m[1][0].toUpperCase() + m[1].slice(1)}: ${e(m[2].replace(' = ', ' Phụ đề: '))}` : `- ${e(d)}`); }); if (s.ask) { p('**Video dừng, hỏi:**'); cau(s.ask, 'trả lời'); tuongTu(s.tt); } });
 }
 p(`Đủ nội dung nửa Speaking của bài. Chỗ không ghi “Ẩn” là hiện sẵn. Chỗ [viết thêm, chờ duyệt] không có trong handout. Đáp án “nhận thêm” gồm cả từ handout cho phép và từ thêm để không chấm oan, cũng cần duyệt.`);
 S.parts.forEach((P, i) => { p(`## Phần ${i + 1}. ${e(P.title)} (${P.mins} phút)`); (P.tips || []).forEach((t) => dong('Mẹo', t)); P.pages.forEach((q, j) => { if (q.kind === 'tvideo') { dong('Đề bài', q.instr); return video(q); } p(`### Câu ${j + 1}. ${e(q.ma || '')}`); cau(q); }); });
