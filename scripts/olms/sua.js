@@ -350,6 +350,14 @@ const SUA_DE = [
 const NGHE_TIEP = ['vstep-b1ft/4/practice2/2', 'vstep-b1ft/5/listening/1', 'vstep-b1ft/7/listening/1', 'aptis-b1ft/1/practice7/1', 'aptis-b1ft/2/practice7/1'];
 /* Số 1 ở cuối dòng: app thay tranh OLMS chưa có bằng hình khác, bài đó mang nhãn Demo tới khi OLMS có tranh (dòng không còn khớp) */
 const SUA_CHU = [
+  ['aptis-b2ft/24', '🎙 Bản ghi âm từ Buổi 1 đến Buổi 24', '🎙 Bảng số giây nói của hai lần thi thử'],
+  ['aptis-b2ft/24', 'mở bản ghi âm đầu tiên của bạn ở Buổi 1, rồi nghe bản ghi hôm nay. Nghe liền nhau. Bạn sẽ tự biết mình đã đi xa đến đâu.', 'nói lại câu đầu tiên bạn đã nói ở Buổi 1, nghe lại ngay. So với lần đầu, bạn sẽ thấy mình đã đi được bao xa.'],
+  ['aptis-b2ft/24', 'Hẹn gặp bạn ở ngày thi. Good luck!', 'Chúc bạn thi tốt. Good luck!'],
+  /* App không giữ bản ghi sau khi đóng trang: câu bảo mở bản ghi cũ đổi thành nói lại rồi nghe ngay (29/12/2026) */
+  ['aptis-b2ft/11', 'Mở bản ghi **Speaking Part 4** ở Bài 12. Nghe lại, bấm giờ và trả lời:', 'Nói lại **Speaking Part 4** của đề thi thử vừa làm rồi nghe lại ngay (app chỉ giữ bản ghi khi trang còn mở). Bấm giờ và trả lời:'],
+  ['aptis-b2ft/12', 'Mở lại bản ghi ở Buổi 11 (Bài 11, 12). Ghi số giây ra giấy.', 'Nói lại phần Speaking của đề thi thử ở Buổi 11, nghe lại ngay từng câu (app chỉ giữ bản ghi khi trang còn mở). Ghi số giây ra giấy.'],
+  ['aptis-b2ft/23', 'Mở bản ghi Speaking Part 4 ở Bài 12. Nghe lại, bấm giờ và trả lời:', 'Nói lại Speaking Part 4 của đề thi thử vừa làm rồi nghe lại ngay (app chỉ giữ bản ghi khi trang còn mở). Bấm giờ và trả lời:'],
+  ['aptis-b2ft/24', 'Mở lại bản ghi ở Buổi 23 (Bài 11, 12). Ghi số giây ra giấy.', 'Nói lại phần Speaking của đề thi thử ở Buổi 23, nghe lại ngay từng câu (app chỉ giữ bản ghi khi trang còn mở). Ghi số giây ra giấy.'],
   /* OLMS nhắc "tranh", "biển" mà không kèm hình: thêm hình ngay cạnh số để làm được câu */
   ['aptis-a2ft/3', 'Tranh 2 {{1}} · Tranh 3 {{2}} · Tranh 4 {{3}} · Tranh 5 {{4}} · Tranh 6 {{5}} · Tranh 7 {{6}} · Tranh 8 {{7}} · Tranh 9 {{8}} · Tranh 10 {{9}} · Tranh 11 {{10}} · Tranh 12 {{11}}', '2. 😄 {{1}} · 3. 😠 {{2}} · 4. 🥶 {{3}} · 5. 🍴 {{4}} · 6. 😟 {{5}} · 7. 😢 {{6}} · 8. 🥵 {{7}} · 9. 😱 {{8}} · 10. 🥤 {{9}} · 11. 🥱 {{10}} · 12. 😣 {{11}}', 1],
   ['aptis-a2ft/3', 'Nối từ với tranh 1–12. Ví dụ mẫu: tranh 1 → tired.', 'Chọn từ đúng với mỗi hình. Ví dụ mẫu: 1. 😴 → tired.'],

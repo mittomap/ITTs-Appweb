@@ -101,6 +101,9 @@ function checkCourse(label, list) {
         n++;
         const listen = /listening|nghe/i.test(pg.instr || '') || (listenPart && pg.kind === 'mc' && !pg.passage);
         pageErr(pg, listen).forEach((m) => (S.src === 'olms' && SOFT.test(m) ? warns : errs).push(`${wp} · HĐ ${gi + 1}: ${m}`));
+        /* App không giữ bản ghi sau khi đóng trang: bài không được bảo mở lại bản ghi của bài khác */
+        if (/[Mm]ở (lại )?bản ghi[^.]{0,60}(Bài|Buổi) \d|[Nn]ghe lại bản ghi (của|ở) (Bài|Buổi)/.test((JSON.stringify(pg) + (gi ? '' : JSON.stringify(P.tips || ''))).replace(/\*\*/g, ''))) errs.push(`${wp} · HĐ ${gi + 1}: bảo mở bản ghi cũ, app không giữ bản ghi (docs/06)`);
+        if (pg.kind === 'seq') { const I = (pg.items || []).map((x) => String(x).toLowerCase().replace(/[^a-z ]/g, '').trim()); I.forEach((x, i) => I.forEach((y, j) => { if (i !== j && y.split(' ').length > 4 && x.includes(y.replace(/^(so|then) /, ''))) errs.push(`${wp} · HĐ ${gi + 1}: câu ${j + 1} lặp ý câu ${i + 1}`); })); }
       });
     });
   });

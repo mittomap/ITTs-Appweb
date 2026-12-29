@@ -197,6 +197,8 @@ Dự án APTIS soạn, Team academic yêu cầu đưa lên 29/12/2026: 3 chặng
 - Phần luyện đề lấy từ các đề thi thử APTIS có sẵn trên app; file nghe, ảnh của đề còn dùng địa chỉ OLMS. File nghe riêng của bài: `assets/aptis/{a1-a2,a2-b1,b1-b2}/`.
 - Ngưỡng B1 và cách tự ra điểm Viết, Nói trong bài là số trung tâm ước tính, đã ghi rõ trong bài. Ngưỡng Core ra B1 là 35/50, khớp trang khóa.
 - Sửa nội dung thì sửa trong app, bản trên máy người soạn không tự theo.
+- **App không giữ bản ghi âm sau khi đóng trang** (`ghi-am.js`, `qt-them.js`). Bài soạn không được bảo "mở bản ghi ở Bài 2"; viết "nói lại rồi nghe lại ngay". `check-sessions.js` báo lỗi câu như vậy, và báo khi bài xếp câu có hai câu trùng ý.
+- **Chờ người nghe lại bằng tai** (máy chỉ so được độ dài với lời thoại): chặng A2→B1 Bài 2 (14 file), Bài 4, 7, 8 (mỗi bài 3 file) ở `assets/aptis/a2-b1/ct-*.mp3`; chặng A1→A2 Bài 1 Phần 7 (`ct-01-7-1.mp3`) và Bài 8 Phần 3 (tiếng nói "I slept at midnight", chữ ghi "I went to bed at midnight"). Chặng B1→B2 không có file mới, dùng lại file của bản Nhanh, Bình thường và đề thi thử.
 
 ### VSTEP, 3 tốc độ (29/12/2026)
 Người dùng chốt 29/12/2026: 24, 27, 30 bài đã nhập trên OLMS của 3 chặng là tốc độ **Nhanh**, mã `vstep-a2ft`, `vstep-b1ft`, `vstep-b2ft` (`altOf` là khóa gốc). Mã bài giữ nguyên (`va2-N`, `vN`, `vb2-N`) nên tiến độ của người đang học không mất. Lượt kéo OLMS mỗi sáng đã trỏ sang mã mới (`KHOA` ở `scripts/olms/chuyen.js`).
