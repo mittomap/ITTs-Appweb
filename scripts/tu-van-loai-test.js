@@ -16,7 +16,7 @@ const WHO = {
   'chưa mua, đã có B1, thi gấp': { L: [], w: 390, hoi: Q({ now: 'B1', whenMode: 'range', when: 13, hpd: 2 }) },
   'chưa mua, đã có B1, học 3 giờ': { L: [], w: 390, hoi: Q({ now: 'B1', hpd: 3 }) },
   'chưa mua, APTIS thi trong 1 tháng': { L: [], w: 390, hoi: Q({ exam: 'APTIS', now: 'A1', whenMode: 'range', when: 4, hpd: 3 }) },
-  'đang học dở, kịp thi (ảnh anh gửi 28/12)': { L: goi(VA, 30, 6), w: 1366, theo: 'VSTEP', hoc: { 'vstep-b1ft': 3 }, hoi: Q({ goal: 'B1', whenMode: 'range', when: 6, hpd: 2 }) },
+  'đang học dở, kịp thi (ảnh anh gửi 28/12)': { L: goi(VA, 30, 6), w: 1366, theo: 'VSTEP', hoc: { 'vstep-b1ft': 3 }, hoi: Q({ goal: 'B1', whenMode: 'range', when: 10, hpd: 2 }) },
   'chỉ có Mentor': { L: [], w: 390, st: { mentor: MT }, hoi: Q({}) },
   'chỉ có module': { L: [], w: 390, st: { modules: { vocab: Date.now() } }, hoi: Q({}) },
   'đang học, vừa mua': { L: goi(VA, 2, 6), w: 1366, theo: 'VSTEP', hoi: Q({}) },
@@ -69,7 +69,7 @@ const doc = (p, chon) => p.evaluate((chon) => { const A = App, S = A.goalState.g
       if (hoc && R.exam === (W.hocNhanh ? 'APTIS' : 'VSTEP') && R.pace === 'fast' /* mới học ít mà thi gấp thì khuyên đổi tốc độ, học từ Bài 1 */) { co(R.doneN > 0 || R.legs.length < 2 || !R.legs.includes('vstep-b1ft'), 'có trừ phần đã học'); co(R.w < X.moi.w, `thời gian còn lại ngắn hơn học từ đầu (${R.w} / ${X.moi.w} tuần)`); }
       if (W.hocNhanh) co(R.pace === 'fast', 'đang học bản nhanh thì chọn sẵn bản nhanh: ' + R.pace);
       if (con) { const chu = K.opts.join(' '); co(!/ tối thiểu| nên đăng ký/.test(chu.replace(/gia hạn tối thiểu/g, '')), 'đang còn hạn thì nói gia hạn, không nói đăng ký lại: ' + chu); if (R.byMonth) co(R.M * 30.5 + R.have <= R.w * 7 + 95 || R.W, 'số tháng gia hạn đã trừ hạn đang có'); co(L && (L.st === 'du' || L.st === 'thieu' || L.st === 'tre'), 'có câu so với hạn còn lại: ' + (L && L.cau)); }
-      if (/ảnh anh gửi/.test(who)) co(/Còn khoảng 57 giờ/.test(man.t) && !/27 bài học, tối thiểu/.test(man.t) && /Gói của bạn còn \d+ ngày, đủ để học và ôn tới (sát )?ngày thi/.test(man.t) && !/lộ trình \d+ ngày/.test(man.t), 'đang học dở: ghi phần còn lại, hạn gói rõ là của gói, giờ học đang chọn là kịp');
+      if (/ảnh anh gửi/.test(who)) co(/Còn khoảng 105 giờ/.test(man.t) && !/27 bài học, tối thiểu/.test(man.t) && /Gói của bạn còn \d+ ngày, đủ để học và ôn tới (sát )?ngày thi/.test(man.t) && !/lộ trình \d+ ngày/.test(man.t), 'đang học dở: ghi phần còn lại, hạn gói rõ là của gói, giờ học đang chọn là kịp');
       if (/hết hạn/.test(who) && !/sắp/.test(who)) co(!con && R.byMonth, 'hết hạn thì tính như chưa còn ngày nào');
       if (/chỉ có TOEIC/.test(who)) co(!con && L && L.st === 'khac', 'TOEIC không tính cho VSTEP: ' + (L && L.cau));
       if (/đơn đang chờ/.test(who)) co(/chờ|xác nhận|kiểm tra/i.test(man.t), 'có nhắc đơn đang chờ trước khi mời mua');

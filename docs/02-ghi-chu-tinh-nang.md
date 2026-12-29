@@ -1818,3 +1818,12 @@ Anh duyệt 29/12/2026. App chỉ còn bán: app theo tháng, App kèm Mentor, M
 - **Lời khuyên:** không tốc độ nào kịp ngày thi thì một cách là học 1 kèm 1, bắt đầu bằng buổi Khám trình độ.
 - **Đã bỏ:** gói Chấm, chữa đề thi thử (10 bài) 2.000.000đ, buổi đầu tiên 350.000đ, `A.showCombo`, `A.tutorRows`, `A.tutorCard`. Đơn cũ có gói chấm vẫn mở được.
 
+
+## VSTEP Nhanh đủ 4 giờ mỗi bài (30/12/2026)
+
+Team academic chốt: cả 3 chặng của tốc độ Nhanh đủ 4 giờ tự học mỗi bài. 81 bài, mỗi bài 240 phút; cả chặng 96, 108, 120 giờ (`COURSES[].hours`). Cách ghép phần luyện thêm: docs/06.
+
+- Phần thêm có nhãn Luyện thêm (`them: 1`), đứng cuối bài, không chặn bài sau. Phần chính từ OLMS giữ nguyên.
+- Tư vấn đổi theo: gần ngày thi thì gợi ý Cấp tốc (60, 60, 75 giờ), vì Nhanh không còn là bản ít giờ nhất.
+- Lịch cập nhật từ OLMS bớt phần thêm ra trước khi so rồi gắn lại (`ganThem`). Khi OLMS thêm hoặc bớt phần chính, tiến độ của phần thêm dời theo đúng chỗ (`demo.js`).
+- Bản nháp admin còn ghi 120 phút mỗi bài thì `content.js` tự đổi sang số mới.

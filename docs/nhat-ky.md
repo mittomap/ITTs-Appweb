@@ -2,6 +2,10 @@
 
 Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi tiết ở đâu, còn dở gì. Repo công khai: không ghi mật khẩu, số điện thoại, đường dẫn Quản trị web. Nội dung lấy từ OLMS có nhật ký riêng: `docs/olms-nhat-ky.md`.
 
+## 30/12/2026
+
+- [app] **VSTEP Nhanh đủ 4 giờ mỗi bài, cả 3 chặng, 81 bài** (Team academic yêu cầu): thêm phần Luyện thêm cuối bài, giờ cả chặng 96, 108, 120. Tư vấn gần ngày thi giờ gợi ý Cấp tốc. Lịch cập nhật OLMS giữ nguyên phần thêm. Trả lời lại tư vấn mà chỉ khác tốc độ thì không hỏi lại chặng. docs/02, docs/06. Trang app nặng khoảng 912 MB, qua ngưỡng 900 tự đặt (tối đa 1024): cần chuyển `assets/olms/` sang kho riêng trước khi thêm nhiều file nghe.
+
 ## 29/12/2026
 
 - [app] **Sửa hai lỗi GitHub báo ở bản Next.js sau khi thêm các chặng Cấp tốc**: thứ tự khóa `vstep-a2ct` trong COURSE_INFO phải trùng COURSES (roadmap.js), và 9 trường mới của câu hỏi, phần học (`them`, `doc`, `hints`...) thiếu lời mô tả ở `docs/so-do-database/mo-ta.mjs`. Thêm trường mới vào bài học thì chạy `cd next && npm run kiem-so-do` và `npm run kiem-don-vi` trước khi đẩy. Thêm mẹo lần đầu cho phần Luyện thêm (`part:lt`), Ôn câu sai (`part:ltonlai`), sửa được ở admin › Mẹo lần đầu.
