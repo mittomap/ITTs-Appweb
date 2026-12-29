@@ -28,16 +28,16 @@
   /* Trang Tiến độ › Thói quen học: 7 ngày gần nhất, cùng kiểu ô với lịch chuỗi */
   A.streakWeek = () => {
     const a = act(), sd = store.get().shieldDays || {}, D = [6, 5, 4, 3, 2, 1, 0].map((n) => { const d = new Date(); d.setDate(d.getDate() - n); return { d, on: !!a[isoKey(d)], sv: !a[isoKey(d)] && !!sd[isoKey(d)], nay: !n }; }), n = D.filter((x) => x.on).length;
-    return `<section class="card pad stack pg-wk"><div class="row"><h3 class="pg-h3">${esc(A.uiTx(n ? 'wkT' : 'wkT0', { n }))}</h3><button type="button" class="b-link pg-wkbtn" data-streak>${esc(A.uiTx('wkBtn'))} ›</button></div>
+    return `<section class="card pad stack pg-wk"><div class="row"><h3 class="pg-h3">${esc(A.uiTx(n ? 'wkT' : 'wkT0', { n }))}</h3><button type="button" class="b-link text-13 p-0 [border:0] [background:none] cursor-pointer text-acI font-semibold max-640:min-h-11" data-streak>${esc(A.uiTx('wkBtn'))} ›</button></div>
       <div class="stk-grid" role="img" aria-label="${esc(A.uiTx('wkT', { n }))}">${D.map((x) => `<em>${x.nay ? 'Nay' : ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][x.d.getDay()]}</em>`).join('')}${D.map((x) => `<span class="stk-d${x.on ? ' on' : ''}${x.nay ? ' today' : ''}">${x.on ? flame(20, true) : x.sv ? `<span class="stk-sv" aria-hidden="true">${icon.shield(18)}</span>` : ''}<i>${x.d.getDate()}</i></span>`).join('')}</div>
-      <p class="muted pg-note">${esc(A.uiTx(store.streak() ? (a[isoKey(new Date())] ? 'wkOn' : 'wkCho') : 'wk0', { n: store.streak() }))}</p></section>`;
+      <p class="muted text-13 m-0">${esc(A.uiTx(store.streak() ? (a[isoKey(new Date())] ? 'wkOn' : 'wkCho') : 'wk0', { n: store.streak() }))}</p></section>`;
   };
 
   A.showStreak = () => {
     const now = new Date(); let y = now.getFullYear(), m = now.getMonth();
     const sh = shields(), n = store.streak(), today = !!act()[isoKey(now)];
-    const head = `<div class="stk-head">${A.cam(today ? 'win' : 'hi', 52)}<div><h3>${today ? 'Đã giữ chuỗi hôm nay!' : n ? 'Chuỗi đang chờ bạn' : 'Bắt đầu chuỗi mới'}</h3><p>${today ? `Mai bạn quay lại để lên ${n + 1} ngày nhé.` : n ? `Bạn làm 1 hoạt động hôm nay để giữ chuỗi ${n} ngày.` : 'Bạn làm 1 hoạt động hôm nay để có ngày đầu tiên.'}</p></div></div>
-      <div class="stk-stats"><div>${flame(18, n > 0)}<b>${n}</b><small>hiện tại</small></div><div><b>${longest()}</b><small>dài nhất</small></div><div><b id="stk-mcount">0</b><small>tháng này</small></div></div>`;
+    const head = `<div class="stk-head flex items-center gap-3 [&_svg]:flex-none [&_p]:m-0 [&_p]:text-ink2 [&_p]:text-[13.5px] [&_p]:leading-[1.4]">${A.cam(today ? 'win' : 'hi', 52)}<div><h3>${today ? 'Đã giữ chuỗi hôm nay!' : n ? 'Chuỗi đang chờ bạn' : 'Bắt đầu chuỗi mới'}</h3><p>${today ? `Mai bạn quay lại để lên ${n + 1} ngày nhé.` : n ? `Bạn làm 1 hoạt động hôm nay để giữ chuỗi ${n} ngày.` : 'Bạn làm 1 hoạt động hôm nay để có ngày đầu tiên.'}</p></div></div>
+      <div class="stk-stats grid grid-cols-[repeat(3,1fr)] rounded-14 bg-[#FFF7F0] border border-[#FDE3CC] overflow-hidden"><div>${flame(18, n > 0)}<b>${n}</b><small>hiện tại</small></div><div><b>${longest()}</b><small>dài nhất</small></div><div><b id="stk-mcount">0</b><small>tháng này</small></div></div>`;
     const cal = () => {
       const first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate(), lead = (first.getDay() + 6) % 7, A_ = act();
       let cells = '', count = 0;
@@ -48,7 +48,7 @@
         cells += `<span class="stk-d${on ? ' on' : ''}${isT ? ' today' : ''}${fut ? ' fut' : ''}" title="${d}/${m + 1}${on ? ' · đã học' : sv ? ' · đã dùng lượt giữ chuỗi' : ''}">${on ? flame(14, true) : sv ? `<span class="stk-sv" aria-hidden="true">${icon.shield(14)}</span>` : ''}<i>${d}</i></span>`;
       }
       const canNext = y < now.getFullYear() || (y === now.getFullYear() && m < now.getMonth());
-      return `<div class="stk-cal"><div class="stk-nav"><b>Tháng ${m + 1}/${y}</b><span><button type="button" data-stkm="-1" aria-label="Tháng trước">‹</button><button type="button" data-stkm="1" aria-label="Tháng sau" ${canNext ? '' : 'disabled'}>›</button></span></div>
+      return `<div class="stk-cal"><div class="stk-nav flex items-center justify-between mb-1 [&_button:disabled]:opacity-35 [&_button:disabled]:cursor-default"><b>Tháng ${m + 1}/${y}</b><span><button type="button" data-stkm="-1" aria-label="Tháng trước">‹</button><button type="button" data-stkm="1" aria-label="Tháng sau" ${canNext ? '' : 'disabled'}>›</button></span></div>
         <div class="stk-grid">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((w) => `<em>${w}</em>`).join('')}${cells}</div></div><span hidden data-count="${count}"></span>`;
     };
     const paint = () => { const el = document.getElementById('stk-cal'); if (!el) return; el.innerHTML = cal(); const c = el.querySelector('[data-count]'); const mc = document.getElementById('stk-mcount'); if (c && mc) mc.textContent = c.dataset.count; };
@@ -65,8 +65,8 @@
     };
     document.addEventListener('click', onClick, true);
     const html = `${head}<div id="stk-cal"></div>
-      <div class="stk-foot"><div class="stk-shield" ><span aria-hidden="true">${icon.shield(18)}</span><div><b>${esc(A.uiTx('stkSh', { n: sh }))}</b><small>${esc(A.uiTx(sh >= SH_MAX ? 'stkShMax' : 'stkShS', { max: SH_MAX }))}</small></div></div>
-      <button type="button" class="btn b-o stk-share" data-stkshare>Chia sẻ</button></div>`;
+      <div class="flex gap-2 items-stretch"><div class="stk-shield flex-1 flex gap-2 items-center px-2.5 py-1.5 rounded-12 bg-[#EEF6FF] border border-[#D6E8FB] min-w-0 [&_span]:text-18 [&_span]:leading-none [&_b]:block [&_b]:text-13 [&_b]:text-ink [&_b]:leading-[1.3]" ><span aria-hidden="true">${icon.shield(18)}</span><div><b>${esc(A.uiTx('stkSh', { n: sh }))}</b><small>${esc(A.uiTx(sh >= SH_MAX ? 'stkShMax' : 'stkShS', { max: SH_MAX }))}</small></div></div>
+      <button type="button" class="btn b-o flex-none h-auto min-h-11 px-4 py-0" data-stkshare>Chia sẻ</button></div>`;
     const p = A.dialog({ cls: 'dlg-streak', title: 'Chuỗi ngày học', html });
     setTimeout(paint, 0);
     return p.then(() => document.removeEventListener('click', onClick, true));

@@ -47,7 +47,7 @@ export function descHtml(t?: any) {
 
 export function keyForm() {
   return (
-    <form data-odaform="key" className="qtr-ra qtr-keyf">
+    <form data-odaform="key" className="qtr-ra qtr-keyf flex-[1_1_260px] justify-start">
       <label className="vh" htmlFor="oda-key">
         Mật khẩu máy chủ
       </label>
@@ -109,7 +109,7 @@ export function pwBox(input?: any, st?: any) {
 
 export function qtrBusy(t?: any) {
   return (
-    <div className="co-busy qtr-busy" role="status">
+    <div className="co-busy flex items-center gap-2.5 qtr-busy text-mute text-14 font-semibold" role="status">
       <span className="co-spin" aria-hidden="true" />
       <span>{t}</span>
     </div>

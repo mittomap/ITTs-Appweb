@@ -24,10 +24,10 @@ export function mentorTeam() {
     );
   };
   const card = (m?: any, i?: any) => (
-    <section className={chuoi`qtr-card mt-card${m.on === false ? ' off' : ''}`}>
+    <section className={chuoi`qtr-card flex flex-col gap-3 [&.off]:opacity-70${m.on === false ? ' off' : ''}`}>
       <div className="mt-top">
         <span className="mp-av">{Qt.mpInit(m.name)}</span>
-        <O className="qtr-in mt-name" data-mt="name" data-i={i} value={m.name} placeholder="Tên hiển thị, vd. Thầy Danh" aria-label="Tên Mentor" />
+        <O className="qtr-in mt-name flex-1 min-w-45 font-semibold" data-mt="name" data-i={i} value={m.name} placeholder="Tên hiển thị, vd. Thầy Danh" aria-label="Tên Mentor" />
         <label className="qtr-sw">
           <O type="checkbox" data-mt="on" data-i={i} checked={!!(m.on !== false)} />
           <i />
@@ -37,8 +37,8 @@ export function mentorTeam() {
           <Html h={Qt.IC.trash} />
         </button>
       </div>
-      <div className="mt-row">
-        <span className="mt-lb">Mã đăng nhập</span>
+      <div className="grid grid-cols-[170px_minmax(0,1fr)] gap-2.5 [align-items:start] max-900:grid-cols-[1fr]">
+        <span className="text-13 font-semibold text-mute pt-1.5 max-900:pt-0">Mã đăng nhập</span>
         <span>
           {Qt.teamCodes[m.id] ? (
             <span className="tag er-t-amb">mã mới, bấm Lưu để dùng</span>
@@ -52,10 +52,10 @@ export function mentorTeam() {
           </button>
         </span>
       </div>
-      <div className="mt-row">
-        <span className="mt-lb">Câu gọi</span>
-        <div className="mt-voice">
-          <Chon className="qtr-in mt-sel" data-mt="xung" data-i={i} aria-label="Cách gọi Mentor">
+      <div className="grid grid-cols-[170px_minmax(0,1fr)] gap-2.5 [align-items:start] max-900:grid-cols-[1fr]">
+        <span className="text-13 font-semibold text-mute pt-1.5 max-900:pt-0">Câu gọi</span>
+        <div className="flex flex-wrap items-center gap-y-2 gap-x-2.5">
+          <Chon className="qtr-in w-auto min-w-0 flex-none" data-mt="xung" data-i={i} aria-label="Cách gọi Mentor">
             <Muc value="thầy" selected={!!(m.xung !== 'cô')}>
               Thầy
             </Muc>
@@ -63,7 +63,7 @@ export function mentorTeam() {
               Cô
             </Muc>
           </Chon>
-          <Chon className="qtr-in mt-sel" data-mt="voice" data-i={i} aria-label="Giọng đọc câu gọi">
+          <Chon className="qtr-in w-auto min-w-0 flex-none" data-mt="voice" data-i={i} aria-label="Giọng đọc câu gọi">
             <Muc value="nu" selected={!!(m.voice !== 'nam')}>
               Giọng nữ
             </Muc>
@@ -77,8 +77,8 @@ export function mentorTeam() {
           <span className="qtr-mute">{chuoi`Chuông báo có học viên chờ đọc "Mời ${m.xung === 'cô' ? 'cô' : 'thầy'} chuẩn bị"`}</span>
         </div>
       </div>
-      <div className="mt-row">
-        <span className="mt-lb">Thống kê</span>
+      <div className="grid grid-cols-[170px_minmax(0,1fr)] gap-2.5 [align-items:start] max-900:grid-cols-[1fr]">
+        <span className="text-13 font-semibold text-mute pt-1.5 max-900:pt-0">Thống kê</span>
         {stat(m.stats) || <span className="qtr-mute">Chưa có lượt nào.</span>}
       </div>
     </section>
@@ -165,7 +165,7 @@ export function teamDemoCard(L?: any) {
   return (
     <section className="qtr-card mt-demo" data-tour-at="mt-demo">
       <div className="mt-top">
-        <b className="mt-dh">Mã dùng thử</b>
+        <b className="text-15 flex-1">Mã dùng thử</b>
         <label className="qtr-sw">
           <O type="checkbox" data-mtd="on" checked={!!D.tok} />
           <i />
@@ -174,16 +174,16 @@ export function teamDemoCard(L?: any) {
       </div>
       {D.tok ? (
         <>
-          <div className="mt-voice">
-            <O className="qtr-in mono mt-tok" data-mtd="tok" value={D.tok} aria-label="Mã dùng thử" spellCheck={false} autoComplete="off" />
-            <Chon className="qtr-in mt-sel" data-mtd="id" aria-label="Vào cổng với tên">
+          <div className="flex flex-wrap items-center gap-y-2 gap-x-2.5">
+            <O className="qtr-in mono mt-tok w-auto flex-[1_1_180px] max-w-65" data-mtd="tok" value={D.tok} aria-label="Mã dùng thử" spellCheck={false} autoComplete="off" />
+            <Chon className="qtr-in w-auto min-w-0 flex-none" data-mtd="id" aria-label="Vào cổng với tên">
               <Muc value="">Vào với tên Mentor đầu tiên đang dùng</Muc>
               {act.map((m: any, iK: number) => (
                 <Muc key={iK} value={m.id} selected={!!(D.id === m.id)}>{chuoi`Vào với tên ${m.name}`}</Muc>
               ))}
             </Chon>
           </div>
-          <p className="mq-err mt-tokerr" role="alert">
+          <p className="mq-err mt-tokerr [&:empty]:hidden" role="alert">
             {Qt.mtTokErr()}
           </p>
           <div className="exp-note warn">
@@ -265,7 +265,7 @@ export function mqServer() {
     );
   const open = !key || N.err === 'key' || N.net === false;
   return (
-    <details className="qtr-card mqc-srv" data-tour-at="mq-server" open={!!open}>
+    <details className="qtr-card mqc-srv px-4 py-2.5 [&[open]_summary]:mb-2.5" data-tour-at="mq-server" open={!!open}>
       <summary>
         {st}
         {N.zoom === false ? (
@@ -279,7 +279,7 @@ export function mqServer() {
             <span className="tag er-t-grn">Zoom sẵn sàng</span>
           </>
         ) : null}
-        <span className="qtr-mute mqc-srv-m">Mật khẩu, kết nối</span>
+        <span className="qtr-mute ml-auto text-[12.5px]">Mật khẩu, kết nối</span>
       </summary>
       {A.mq.roomsOff().length && A.mq.api() ? (
         <p>

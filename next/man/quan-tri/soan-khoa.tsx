@@ -8,7 +8,7 @@ import { Ic, PA, St, W, card, grid, list, num, sel, strip, text } from './soan-o
 
 export function head(title?: any, sub?: any, pre?: any) {
   return (
-    <div className="st-head">
+    <div className="st-head flex items-start justify-between gap-3 [&_h1]:text-22 [&_h1]:inline [&_h1]:m-0 [&_h1]:align-middle">
       <div>
         {pre ? <>{pre} </> : null}
         <h1>{title}</h1>
@@ -39,32 +39,32 @@ export function curTable() {
         </p>
       ) : null}
       <div className="st-cur wide">
-        <div className="st-curh">
+        <div className="grid grid-cols-[minmax(150px,1.1fr)_repeat(3,minmax(0,1fr))] gap-2 items-stretch text-[12.5px] font-bold text-faint px-0 pt-0 pb-2 max-760:hidden">
           <span>Chặng</span>
           {St.SPS.map((s: any, iK: number) => (
             <span key={iK}>{St.spName(s)}</span>
           ))}
         </div>
         {bases.map((b: any, iK: number) => (
-          <div key={iK} className="st-curr">
+          <div key={iK} className="st-curr grid grid-cols-[minmax(150px,1.1fr)_repeat(3,minmax(0,1fr))] gap-2 items-stretch px-0 py-2 [border-top:1px_solid_var(--line)] max-760:grid-cols-[1fr] [&>b]:self-center [&>b]:text-14">
             <b>{St.courseName(b)}</b>
             {St.SPS.map((s: any, iK: number) => {
               const c = s === 'mid' ? b : W.COURSES.find((x?: any) => x && x.altOf === b.id && St.spOf(x) === s),
                 st = c && St.curState(c),
                 tam = tamO(b.id, s),
-                nhan = tam ? <em className="st-curt">{`Số tạm: ${tam.bai} bài, ${tam.gio} giờ`}</em> : null;
+                nhan = tam ? <em className="block mt-0.5 not-italic font-semibold text-[color:var(--ambI,#92400e)]">{`Số tạm: ${tam.bai} bài, ${tam.gio} giờ`}</em> : null;
               return c ? (
-                <a key={iK} className={chuoi`st-curc ${st[0]}`} href={St.H.k(c.id)}>
-                  <small className="st-curs">{St.spName(s)}</small>
-                  <i className="st-curd" />
+                <a key={iK} className={chuoi`st-curc flex items-center gap-2 min-h-11 px-3 py-2 [border:0] rounded-10 bg-soft2 text-ink2 [font-family:inherit] [font-weight:inherit] [font-style:inherit] text-13 leading-[1.35] text-left no-underline cursor-pointer hover:bg-redT [&_svg]:flex-none ${st[0]}`} href={St.H.k(c.id)}>
+                  <small className="hidden max-760:block max-760:flex-none max-760:w-19.5 max-760:text-[12.5px] max-760:font-bold">{St.spName(s)}</small>
+                  <i className="st-curd flex-none w-2 h-2 rounded-[50%] bg-faint" />
                   <span>
                     {st[1]}
                     {nhan}
                   </span>
                 </a>
               ) : (
-                <button key={iK} type="button" className="st-curc new" data-sa="curnew" data-cid={b.id} data-sp1={s}>
-                  <small className="st-curs">{St.spName(s)}</small>
+                <button key={iK} type="button" className="st-curc flex items-center gap-2 min-h-11 px-3 py-2 [border:0] rounded-10 bg-soft2 text-ink2 [font-family:inherit] [font-weight:inherit] [font-style:inherit] text-13 leading-[1.35] text-left no-underline cursor-pointer hover:bg-redT [&_svg]:flex-none new" data-sa="curnew" data-cid={b.id} data-sp1={s}>
+                  <small className="hidden max-760:block max-760:flex-none max-760:w-19.5 max-760:text-[12.5px] max-760:font-bold">{St.spName(s)}</small>
                   <Ic k="plus" />
                   <span>
                     Tạo chương trình
@@ -93,7 +93,7 @@ export function curCard(c?: any, ci?: any) {
       {sel(['COURSES', ci, 'speed'], 'Tốc độ', [['', 'Tự nhận']].concat(St.SPS.slice(1).map((s?: any) => [s, St.spName(s)])), { sm: true })}
       <div className="st-f">
         <label>Cách học</label>
-        <div className="st-cacts st-curw">
+        <div className="st-cacts justify-start">
           <button type="button" className={chuoi`st-btn sm${k < 0 ? ' pri' : ''}`} aria-pressed={k < 0} data-sa="curcls" data-cid={c.id} data-on="">
             Tự học trên app
           </button>
@@ -138,9 +138,9 @@ export function courseMain() {
     return (
       <>
         {head('Khóa học', 'Chọn một khóa ở cây bên trái. Mỗi khóa gồm các bài, mỗi bài có các phần, mỗi phần là một dải câu, mỗi câu theo một dạng câu.')}
-        <div className="st-cards">
+        <div className="st-cards grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3">
           {W.COURSES.map((c: any, iK: number) => (
-            <a key={iK} className="st-ccard" href={St.H.k(c.id)}>
+            <a key={iK} className="st-ccard flex flex-col gap-1.5 p-4 rounded-14 border border-line bg-card no-underline text-ink hover:border-red" href={St.H.k(c.id)}>
               <span className="st-pill">{c.exam}</span>
               <b>{St.courseName(c)}</b>
               <small>{chuoi`${(W.SYLLABUS[c.id] || []).length} bài trong lộ trình · ${St.sessionsOf(c.id).filter(Boolean).length} bài có nội dung`}</small>
@@ -209,7 +209,7 @@ export function courseMain() {
         {c.altOf ? curCard(c, ci) : null}
         {card(
           'Các bài trong lộ trình',
-          <div className="st-sess" data-dnd={PA(['SYLLABUS', r.cid])}>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-2" data-dnd={PA(['SYLLABUS', r.cid])}>
             {rows.map((row: any, i: any) => {
               const has = !!ss[i],
                 e = has ? St.errAt(St.H.k(r.cid, i)) : 0;
@@ -309,12 +309,12 @@ export function courseMain() {
             : 'Soạn các bài theo thứ tự: soạn xong Bài ' + ss.length + ' rồi mới tới bài này.',
         )}
         {next ? (
-          <section className="st-card st-cta">
+          <section className="st-card flex items-center justify-between gap-4 [border-style:dashed] flex-wrap [&_h3]:mx-0 [&_h3]:mt-0 [&_h3]:mb-1 [&_h3]:text-16 [&_p]:m-0 [&_p]:max-w-[620px]">
             <div>
               <h3>Thêm phần cho bài này</h3>
               <p className="st-mute">{chuoi`Mỗi bài gồm các phần, mỗi phần là một dải câu theo các dạng câu (trắc nghiệm, điền từ, nối, nghe, nói, viết…). ${St.isVid(c) ? 'Khóa này học bằng video tương tác: tạo khung gồm phần Video (dán link YouTube, đặt chỗ dừng, câu hỏi) và phần Bài luyện.' : chuoi`Bắt đầu với một phần trống, hoặc tạo sẵn khung 5 phần Vocabulary · Noticing · Grammar · Practice · ${c.exam || 'VSTEP'} như khóa B1.`} Thêm, bớt, đổi tên phần tùy ý.`}</p>
             </div>
-            <div className="st-ctas">
+            <div className="flex gap-2 flex-wrap">
               {St.isVid(c) ? (
                 <>
                   <button type="button" className="st-btn pri" data-sa="mkses" data-m="5" data-cid={r.cid} data-i={r.si}>
@@ -342,7 +342,7 @@ export function courseMain() {
           </section>
         ) : null}
         {outline}
-        <div className="st-dz">
+        <div className="flex justify-end">
           <button type="button" className="st-btn ghost sm danger" data-sa="delrow" data-cid={r.cid} data-i={r.si}>
             <Ic k="trash" />
             {' Xóa bài học khỏi lộ trình'}
@@ -436,12 +436,12 @@ export function courseMain() {
     href: St.H.k(r.cid, r.si, r.pi, i),
   }));
   const partHead = (
-    <section className="st-card st-phead">
-      <div className="st-phrow">
+    <section className="st-card flex flex-col gap-2.5">
+      <div className="st-phrow flex items-center gap-2 flex-wrap">
         <span className="st-pill">{chuoi`BÀI ${S0.no} · PHẦN ${r.pi + 1}`}</span>
-        <O className="st-in st-pname" data-sp={PA(pp.concat('name'))} value={P.name || ''} aria-label="Tên phần" placeholder="Tên phần (Vocabulary...)" />
+        <O className="st-in w-45 min-h-7.5 px-2.5 py-1 rounded-full bg-bluT border-transparent text-blu font-bold text-13" data-sp={PA(pp.concat('name'))} value={P.name || ''} aria-label="Tên phần" placeholder="Tên phần (Vocabulary...)" />
         <span className="st-mute">{chuoi`${St.soCau(P)} ·`}</span>
-        <span className="st-mins">
+        <span className="st-mins inline-flex items-center gap-1 text-faint text-13">
           <O type="number" className="st-in" data-sp={PA(pp.concat('mins'))} data-ty="n" value={P.mins || 0} aria-label="Thời lượng phần (phút)" />
           {' phút'}
         </span>
@@ -451,13 +451,13 @@ export function courseMain() {
         </button>
       </div>
       <O
-        className="st-in st-ptitle"
+        className="st-in text-20 font-bold border-transparent px-1.5 py-1 min-h-9 bg-transparent hover:border-line"
         data-sp={PA(pp.concat('title'))}
         value={P.title || ''}
         aria-label="Tiêu đề phần"
         placeholder="Tiêu đề phần, ví dụ Daily routines"
       />
-      <div id="st-pmore" className="st-more" hidden>
+      <div id="st-pmore" className="pt-1" hidden>
         {list(pp.concat('tips'), 'Mẹo của phần', { area: true, add: 'Thêm mẹo' })}
         {sel(pp.concat('doc'), 'Đọc đáp án khi học viên bấm chọn', [
           ['', 'Tự động theo loại phần'],
@@ -465,7 +465,7 @@ export function courseMain() {
           ['khong', 'Luôn tắt ở phần này'],
         ])}
         {P.pages.length ? (
-          <div className="st-danger">
+          <div className="mt-3.5 pt-3 [border-top:1px_solid_var(--line)]">
             <button type="button" className="st-btn ghost sm danger" data-sa="clrpages" data-p={PA(pp.concat('pages'))} data-go={St.H.k(r.cid, r.si, r.pi)}>
               <Ic k="trash" />
               {' Xóa toàn bộ hoạt động của phần'}
@@ -485,11 +485,11 @@ export function courseMain() {
   );
   return (
     <>
-      <nav className="st-ptabs" aria-label="Các phần của bài học">
+      <nav className="st-ptabs flex gap-1 flex-wrap [border-bottom:1px_solid_var(--line)] pb-0" aria-label="Các phần của bài học">
         {S0.parts.map((x: any, i: any) => (
           <a key={i} href={St.H.k(r.cid, r.si, i)} className={i === r.pi ? 'on' : ''} aria-current={i === r.pi ? 'page' : undefined}>
             {chuoi`${i + 1}. ${x.name || 'Phần'}`}
-            {St.errAt(St.H.k(r.cid, r.si, i)) ? <i className="st-dot" /> : null}
+            {St.errAt(St.H.k(r.cid, r.si, i)) ? <i className="inline-block w-1.75 h-1.75 rounded-[50%] bg-amb ml-1.25 [vertical-align:2px]" /> : null}
           </a>
         ))}
         <a href={St.H.k(r.cid, r.si)} className="st-ptab-s">
@@ -499,7 +499,7 @@ export function courseMain() {
       {partHead}
       {P.pages.length ? (
         <>
-          <div className="st-pageh" data-tour-at="st-form">
+          <div className="st-pageh flex items-center gap-3 flex-wrap [&_h2]:text-17 [&_h2]:m-0" data-tour-at="st-form">
             <h2>
               {St.tenMuc(P)} {gi + 1} <small className="st-mute">{chuoi`· ${St.KN[P.pages[gi] && P.pages[gi].kind] || ''}${St.thayCau(P, gi)}`}</small>
             </h2>
@@ -510,7 +510,7 @@ export function courseMain() {
                   <Ic k="warn" /> {e.join(' · ')}
                 </span>
               ) : (
-                <span className="st-oks">
+                <span className="st-oks inline-flex items-center gap-1.5 text-[color:var(--grnI,#16794a)] text-13 font-semibold">
                   <Ic k="ok" />
                   {' Đủ thông tin'}
                 </span>
@@ -520,7 +520,7 @@ export function courseMain() {
           {pageForm(pp.concat('pages', gi))}
         </>
       ) : (
-        <section className="st-card st-cta">
+        <section className="st-card flex items-center justify-between gap-4 [border-style:dashed] flex-wrap [&_h3]:mx-0 [&_h3]:mt-0 [&_h3]:mb-1 [&_h3]:text-16 [&_p]:m-0 [&_p]:max-w-[620px]">
           <div>
             <h3>Phần này chưa có câu nào</h3>
             <p className="st-mute">Bấm ô + ở dải trên để thêm từ mẫu có sẵn, hoặc nhập nhanh từ file.</p>

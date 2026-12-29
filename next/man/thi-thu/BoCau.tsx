@@ -71,10 +71,10 @@ function BaiDoc({ M, si, s }: PB) {
       );
     });
   return (
-    <div className="ts-docs">
+    <div className="flex flex-col gap-3">
       {s.docs!.map((d, i) => (
         <div key={i} className="card pad ts-doc">
-          {d.h ? <b className="ts-doc-h">{d.h}</b> : null}
+          {d.h ? <b className="text-15">{d.h}</b> : null}
           {(d.text || []).map((p, j) => (
             <p key={j}>{doan(p)}</p>
           ))}
@@ -103,22 +103,22 @@ function MotBo({ M, si, s }: PB) {
     );
   if (s.docs)
     return (
-      <section className="ts-read" data-set={s.g}>
-        <h3 className="sec-h ts-rh">{A.uiTx(s.items.length > 1 ? 'tsCau2' : 'tsCau', { cau: soBo(s) })}</h3>
-        <div className="ts-two">
+      <section className="flex flex-col gap-2.5" data-set={s.g}>
+        <h3 className="sec-h mx-0 mt-2 mb-0 text-18">{A.uiTx(s.items.length > 1 ? 'tsCau2' : 'tsCau', { cau: soBo(s) })}</h3>
+        <div className="grid grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] gap-4 [align-items:start] max-860:grid-cols-[minmax(0,1fr)]">
           <BaiDoc M={M} si={si} s={s} />
-          <div className="card eq ts-set">{ruot}</div>
+          <div className="card eq flex flex-col gap-4">{ruot}</div>
         </div>
       </section>
     );
   if (s.items.length > 4)
     return s.items.map((q) => (
-      <article key={q.n} className={'card eq a2-q' + A.rl.cur(khoaDoc(M, si), q.n)} {...theCau(q.n)}>
+      <article key={q.n} className={'card eq a2-q px-4 py-3 [&_h4]:text-15' + A.rl.cur(khoaDoc(M, si), q.n)} {...theCau(q.n)}>
         {cau(q)}
       </article>
     ));
   return (
-    <article className="card eq ts-set" data-set={s.g}>
+    <article className="card eq flex flex-col gap-4" data-set={s.g}>
       {ruot}
     </article>
   );
@@ -128,7 +128,7 @@ function ChoPhat({ M }: { M: MayNhieuPhan }) {
   useNhip(M);
   const { au } = M;
   return (
-    <div className="ts-next" id="ts-next">
+    <div className="flex items-center gap-2 flex-wrap text-15 font-semibold" id="ts-next">
       {au.t ? (
         <>
           <span role="status">{A.uiTx('tsWait', { cau: au.name!, giay: au.left! })}</span>
@@ -155,8 +155,8 @@ export function BoCau({ M, si, P }: P1 & { P: PhanDe }) {
   return (
     <>
       {!M.daNop && L.some(coNghe) ? (
-        <div className="card pad ts-auto" id="ts-auto">
-          <label className="ts-sw">
+        <div className="card pad flex items-center justify-between gap-y-2.5 gap-x-4 flex-wrap px-4.5 py-3 min-h-15.5 sticky top-[var(--ts-top,76px)] z-3 max-700:static max-700:px-3.5 max-700:py-2.5" id="ts-auto">
+          <label className="flex items-center gap-2.5 text-15 cursor-pointer [&_input]:w-5 [&_input]:h-5 [&_input]:[accent-color:var(--red)] [&_input]:flex-none">
             <input type="checkbox" data-tsauto="" checked={!M.au.off} onChange={(e) => M.tuPhat(e.target.checked)} /> <span>{A.uiTx('tsAuto')}</span>
           </label>
           <ChoPhat M={M} />

@@ -68,7 +68,8 @@ Theo handout "Buổi 1 - All about you": mỗi buổi có 5 phần **Vocabulary 
 ```
 index.html               Bản đóng gói, nạp dist/hv-<V>.js + dist/app-<V>.css, phần còn lại tải sau từ dist/hoc, sau, de, bai-<khóa> (docs/03 mục 3) (sinh bởi scripts/build.sh)
 dev.html                 Khung trang nạp từng file nguồn trong src/
-src/css/app.css          Toàn bộ giao diện (màu #E11D2A / #1E9E57, font Lexend)
+src/css/app.css          CSS viết tay của thành phần dùng chung (màu #E11D2A / #1E9E57, font Lexend)
+src/css/tailwind.css     Màu, cỡ, mốc màn hình của Tailwind; lớp ghi thẳng trong mã giao diện (docs/17-tailwind.md)
 src/js/util.js           Tiện ích, icon, linh vật, đọc to
 src/js/store.js          Lưu tiến độ trong localStorage
 src/js/art.js            Tranh minh họa SVG

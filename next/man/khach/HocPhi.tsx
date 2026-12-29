@@ -92,7 +92,7 @@ function HocPhi() {
     P1 = A.monthPlan(1, ex),
     eb = (A.UI_TEXT || {}).gxFeeEb;
   const cuaBan = daTuVan ? (
-    <div className="gx-mine">
+    <div className="gx-mine mb-3.5 [&>b]:block [&>b]:text-17 [&>b]:mb-2">
       <b>{U('gfResT', 'Lộ trình {kythi} {dau} của bạn', { kythi: ex, dau: X.goal })}</b>
       <DaChon X={X} bam={toiTuVan} />
     </div>
@@ -115,17 +115,17 @@ function HocPhi() {
       <Html h={A.earlyBanner(!A.early())} />
       <section className="gx-paper gx-bleed gx-fhero">
         <div className="gx-in">
-          <div className="gx-sech">
+          <div className="gx-sech flex items-end justify-between gap-4 flex-wrap">
             <div>
               {eb ? <div className="gx-eb">{eb}</div> : null}
-              <h1 className="gx-h1">{U('gxFeeH', 'Học phí {kythi}', { kythi: ex })}</h1>
-              <p className="gx-lead">{U('gxFeeS', 'Mua theo tháng. Trả một lần, hết hạn không tự trừ tiền.')}</p>
+              <h1 className="gx-h1 text-[length:clamp(28px,3.6vw,46px)] leading-[1.1] tracking-[-.022em] mx-0 mt-1 mb-3.5">{U('gxFeeH', 'Học phí {kythi}', { kythi: ex })}</h1>
+              <p className="text-[length:clamp(15.5px,1.3vw,17.5px)] leading-[1.55] text-ink2 max-w-[600px] m-0">{U('gxFeeS', 'Mua theo tháng. Trả một lần, hết hạn không tự trừ tiền.')}</p>
             </div>
           </div>
-          <div className="gx-feeg gx-feeg2">
+          <div className="gx-feeg grid grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] gap-4.5 [align-items:start] max-900:grid-cols-[1fr] gx-feeg2">
             <div className="gx-card">
               {XS.length > 1 ? (
-                <div className="gx-fex">
+                <div className="gx-fex flex flex-wrap items-center gap-y-2 gap-x-3.5 mb-4 pb-3.5 [border-bottom:1px_solid_var(--line)]">
                   <b>{U('gExamQ', 'Bạn thi gì?')}</b>
                   <ThanhKyThi
                     XS={XS}
@@ -141,13 +141,13 @@ function HocPhi() {
                 <>
                   {cuaBan}
                   <HocPhiThang key={ex} ex={ex} gm={gm} N={NE} dam />
-                  <div className="gx-sep" />
+                  <div className="h-0.25 bg-soft mx-0 my-4.5" />
                   <HocPhiGom ex={ex} />
                 </>
               ) : (
                 <>
                   {P1 ? (
-                    <p className="gx-one">
+                    <p className="gx-one mx-0 mt-0 mb-3.5 text-ink2 text-15 [&_small]:block [&_small]:mt-1 [&_small]:text-[14.5px]">
                       <b>{A.money(P1.price)}</b>
                       {' ' + U('moOne', 'cho 1 tháng')}
                       {A.comboPrice(A.GOAL, ex, 1) > 0 ? <small>{U('gxFeeKem', 'App kèm Mentor: {gia} cho 1 tháng', { gia: A.money(A.comboPrice(A.GOAL, ex, 1)) })}</small> : null}
@@ -155,7 +155,7 @@ function HocPhi() {
                   ) : null}
                   <HocPhiGom ex={ex} />
                   {cuaBan}
-                  <div className="gx-ask1">
+                  <div className="gx-ask1 flex flex-col gap-2.5 mt-4 pt-4 [border-top:1px_solid_var(--line)] [&>p]:m-0 [&>p]:text-[14.5px] [&>p]:text-ink2">
                     {daTuVan || !tuVan ? null : (
                       <p>
                         <b>{U('gxFeeNoT', 'Chưa biết cần mấy tháng?')}</b>
@@ -179,7 +179,7 @@ function HocPhi() {
                       </>
                     ) : null}
                     {tu ? (
-                      <div className="gx-selfo">
+                      <div className="gx-selfo px-0 pt-1 pb-1.5">
                         <HocPhiThang key={ex} ex={ex} gm={0} N={null} />
                       </div>
                     ) : null}
@@ -187,7 +187,7 @@ function HocPhi() {
                 </>
               )}
               {A.zaloNo() ? (
-                <p className="gx-fzalo">
+                <p className="gx-fzalo mx-0 mt-2.5 mb-0">
                   <button type="button" className="btn b-link" data-gzalo="" onClick={() => hoiZalo(ex)}>
                     <Icon ve="zalo" s={16} />
                     {' ' + U('gAsk', 'Hỏi tư vấn viên qua Zalo')}
@@ -195,20 +195,20 @@ function HocPhi() {
                 </p>
               ) : null}
             </div>
-            <aside className="gx-fside">
+            <aside className="gx-fside flex flex-col gap-3.5 min-w-0">
               <SanKhau c="so-cau-sai" co={80} />
             </aside>
           </div>
         </div>
       </section>
       <section className="gx-sec" aria-labelledby="gx-legs-h">
-        <div className="gx-sech">
+        <div className="gx-sech flex items-end justify-between gap-4 flex-wrap">
           <h2 id="gx-legs-h" className="gx-h2">
             {U('gCcTitleMo', 'Các chặng {kythi}', { kythi: ex })}
           </h2>
           <span className="muted">{U('gCcWkNote', 'Thời gian tính khi học {gio} giờ mỗi ngày', { gio: so(hpd) })}</span>
         </div>
-        <div className="gx-legc">
+        <div className="gx-legc grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-3.5">
           {duong.map((c, i) => {
             const hopVoi = (A.COURSE_INFO[c.id] || {}).fit,
               dai = U('gCcDurMo', '{buoi} bài · khoảng {tuan}', { buoi: '\u0001', tuan: A.lauTx(A.goalLegWeeks(c.id, hpd), 'con') })

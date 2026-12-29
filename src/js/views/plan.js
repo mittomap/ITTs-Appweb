@@ -210,7 +210,7 @@
     if (lastS >= 0) ph.push(['Học nền tảng', 0, lastS, coBai.length > 1 ? 'Các bài còn lại của ' + coBai.map(legName).join(', ') : 'Các bài còn lại của chặng']);
     const p2s = lastS + 1, p2e = firstM > 0 ? firstM - 1 : D.length - 1;
     if (p2e >= p2s) ph.push(['Luyện đề theo kỹ năng', p2s, p2e, 'Ưu tiên kỹ năng đang yếu']);
-    if (firstM >= 0) ph.push(['Thi thử, nước rút', Math.max(firstM, p2s > firstM ? p2s : firstM), D.length - 1, 'Thi thử đủ 4 kỹ năng, xem nhận xét về thời gian làm bài']);
+    if (firstM >= 0) ph.push(['Thi thử, nước rút', /* bài học xếp tới tận ngày cuối thì tính từ ngày có đề thi thử đầu tiên */ p2s < D.length ? Math.max(firstM, p2s) : firstM, D.length - 1, 'Thi thử đủ 4 kỹ năng, xem nhận xét về thời gian làm bài']);
     return ph.map((p) => ({ ten: p[0], dai: Math.max(1, p[2] - p[1] + 1), ngay: p[1] === p[2] ? short(D[p[1]].d) : short(D[p[1]].d) + ' – ' + short(D[p[2]].d), note: p[3] }));
   }
 

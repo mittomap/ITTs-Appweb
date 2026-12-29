@@ -227,7 +227,7 @@ class MayNhanh extends May {
 function HangCham({ M }: { M: MayNhanh }) {
   const { Q, qi, res, fx } = M;
   return (
-    <ol className="dr-dots" aria-label={`Tiến độ ${Math.min(qi + 1, Q.length)}/${Q.length}`}>
+    <ol className="dr-dots [list-style:none] m-0 px-1 py-0 flex items-center [&_li]:flex-1 [&_li]:flex [&_li]:items-center [&_li:first-child]:flex-none max-600:[&_span]:w-6.5 max-600:[&_span]:h-6.5 max-600:[&_span]:text-12" aria-label={`Tiến độ ${Math.min(qi + 1, Q.length)}/${Q.length}`}>
       {Q.map((x, i) => {
         const st = res[i] === true ? 'ok' : res[i] === false ? 'no' : i === qi ? 'cur' : '';
         return (
@@ -256,10 +256,10 @@ function DauCau({ M }: { M: MayNhanh }) {
     noi = pick == null ? A.line('think', qi) : ok ? (combo >= 3 ? A.line('combo', combo, combo) : A.line('ok', qi + M.res.length)) : A.line('no', qi);
   return (
     <div className={'dr-hero' + (fx ? ' fx' : '')}>
-      <div className="dr-bd">
+      <div className="dr-bd flex-none w-18 h-18 grid place-items-center rounded-[50%] bg-[color:var(--bfw)] max-600:w-14 max-600:h-14 max-600:[&_svg]:w-12 max-600:[&_svg]:h-12">
         <Html h={A.buddyArt(mood, 64)} />
       </div>
-      <div className="dr-say">
+      <div className="dr-say flex-1 min-w-0 flex flex-col gap-1">
         <small>
           {`Câu ${qi + 1}/${M.Q.length} · `}
           <b>{D.name}</b>
@@ -269,7 +269,7 @@ function DauCau({ M }: { M: MayNhanh }) {
           <Html h={noi} />
         </p>
       </div>
-      <div className="dr-pills">
+      <div className="dr-pills flex items-center gap-1.5 flex-none self-start max-600:flex-row max-600:w-full max-600:justify-start max-600:flex-wrap">
         {M.daily ? <GioNhanh M={M} /> : null}
         <span className={'dr-pill cb' + (combo >= 2 ? ' on' : '') + (fx && combo >= 2 ? ' pop' : '')} title="Số câu đúng liên tiếp">
           <Icon ve="flame" s={15} />
@@ -285,9 +285,9 @@ function BaiDoc({ M, dau }: { M: MayNhanh; dau: { text: string } | null }) {
     mo = M.mo;
   return (
     <>
-      <div className="dr-src">
-        <span className="dr-src-k">Bài đọc</span>
-        <div className="dr-src-t">
+      <div className="dr-src flex items-center gap-3 px-3 py-2.5 rounded-12 bg-soft2 border border-line max-600:flex-wrap max-600:gap-2">
+        <span className="flex-none text-12 font-bold uppercase tracking-[.05em] px-0 py-1 text-mute max-600:hidden">Bài đọc</span>
+        <div className="dr-src-t flex-1 min-w-0 flex flex-col">
           <b>{P.title}</b>
           <small>{`${P.text.length} đoạn · ${T.title}`}</small>
         </div>
@@ -356,7 +356,7 @@ function MotCau({ M }: { M: MayNhanh }) {
         {pick != null ? (
           <>
             <Html h={A.qExplain(T, q, pick)} />
-            <div className="chips dr-next">
+            <div className="chips justify-end sticky bottom-0 z-5 -mx-2 my-0 px-2 py-2.5 bg-card rounded-12 max-759:bottom-[calc(66px_+_env(safe-area-inset-bottom))]">
               <button className="btn b-r" data-act="next" onClick={M.sau}>
                 {(qi + 1 < M.Q.length ? 'Câu tiếp' : 'Xem kết quả') + ' '}
                 <Icon ve="next" s={16} />
@@ -364,7 +364,7 @@ function MotCau({ M }: { M: MayNhanh }) {
             </div>
           </>
         ) : (
-          <div className="dr-chk">
+          <div className="dr-chk flex justify-end max-759:[&:has(.b-g)]:sticky max-759:[&:has(.b-g)]:bottom-[calc(66px_+_env(safe-area-inset-bottom))] max-759:[&:has(.b-g)]:z-6 max-759:[&:has(.b-g)]:-mx-1 max-759:[&:has(.b-g)]:my-0 max-759:[&:has(.b-g)]:px-1 max-759:[&:has(.b-g)]:py-2 max-759:[&:has(.b-g)]:bg-card">
             <button className={'btn ' + (sel == null ? 'b-x' : 'b-g')} data-act="check" disabled={sel == null} onClick={M.kiemTra}>
               Kiểm tra
             </button>
@@ -375,14 +375,14 @@ function MotCau({ M }: { M: MayNhanh }) {
   );
 }
 const PhaoGiay = () => (
-  <div className="confetti" aria-hidden="true">
+  <div className="confetti absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
     {Array.from({ length: 14 }, (_, i) => (
       <i key={i} style={{ '--x': `${(i * 37) % 100}%`, '--d': `${(i % 5) * 0.12}s`, '--r': `${(i * 53) % 360}deg` } as object} />
     ))}
   </div>
 );
 const O = ({ so, chu, cls }: { so: string; chu: string; cls: string }) => (
-  <div className={'dr-tile ' + cls}>
+  <div className={'dr-tile flex flex-col items-center gap-0.5 px-1.5 py-3 rounded-12 border-[1.5px] border-line bg-soft2 [&_b]:text-22 [&_b]:[font-variant-numeric:tabular-nums] [&_small]:text-[12.5px] [&_small]:text-mute ' + cls}>
     <b>{so}</b>
     <small>{chu}</small>
   </div>
@@ -393,25 +393,25 @@ function KetQua({ M }: { M: MayNhanh }) {
     n = Q.length,
     k = r >= n - 1 ? 'win' : r >= n * 0.7 ? 'ok' : r >= n / 2 ? 'mid' : 'meh';
   return (
-    <section className="card dr-end">
+    <section className="card dr-end overflow-hidden p-0">
       <div className="dr-end-hero">
         {k === 'win' ? <PhaoGiay /> : null}
         <Html h={A.buddyArt(k === 'win' ? 'win' : k === 'ok' ? 'ok' : k === 'mid' ? 'think' : 'sad', 104)} />
         <div className="eyebrow">{daily ? 'Luyện nhanh 5 phút' : 'Luyện dạng ' + A.QTYPES[M.kind].name}</div>
         <h2>{k === 'win' ? 'Xuất sắc!' : k === 'ok' ? 'Làm tốt lắm!' : k === 'mid' ? A.uiTx('drMidT', { r, n }) : 'Cố thêm chút nữa nhé!'}</h2>
-        <p className="dr-end-say">
+        <p className="m-0 max-w-[520px] bg-[color:var(--bfw)] px-3.5 py-2 rounded-12 text-[14.5px] text-[#2A1A10]">
           <Html h={`${A.buddyName()}: ${k === 'mid' ? A.esc(A.uiTx('drMidS')) : A.line(k, r)}`} />
         </p>
       </div>
-      <div className="dr-end-body">
+      <div className="dr-end-body flex flex-col gap-3.5 px-5.5 pt-1.5 pb-5.5">
         <HangCham M={M} />
-        <div className="dr-tiles">
+        <div className="grid grid-cols-[repeat(3,1fr)] gap-2.5">
           <O so={`${r}/${n}`} chu="Câu đúng" cls="g" />
           <O so={'x' + M.best} chu="Combo" cls="c" />
           <O so={A.fmt(Math.round((M.tEnd - M.t0) / 1000))} chu="Thời gian" cls="t" />
         </div>
         {daily ? (
-          <p className="dr-streak">
+          <p className="m-0 text-center text-14 text-ink2 [&_svg]:[vertical-align:-3px] [&_svg]:text-org">
             <Icon ve="flame" s={16} />
             {' Đã giữ chuỗi ngày học hôm nay. Chuỗi hiện tại: '}
             <b>{`${A.store.streak()} ngày`}</b>.

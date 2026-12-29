@@ -26,7 +26,8 @@ sw.js                 Giữ bản app gần nhất trong máy để mất mạng
 dist/app-<V>.js|css   Bản đóng gói theo phiên bản (giữ bản mới và 3 bản đã đẩy lên gần nhất); app-<V>.js đủ nội dung, dùng cho admin
 dist/hv-<V>.js        Gói mở đầu của app học viên; hoc, sau, de, bai-<khóa>: gói tải sau; admin: mã quản trị cho Cổng Mentor (mục 3)
 assets/               Logo, favicon; assets/olms/: ảnh, file nghe của OLMS đã nén (máy ghi, docs/06)
-src/css/app.css       Toàn bộ giao diện app
+src/css/app.css       CSS viết tay: thành phần dùng chung, kiểu theo ngữ cảnh, chuyển động
+src/css/tailwind.css  Bảng màu, cỡ, mốc màn hình của Tailwind (docs/17-tailwind.md); máy sinh src/css/tien-ich.css, src/admin/tien-ich-qt.css
 src/js/               Lõi: util, routes, store, content, examclock, timing, buddy, bubble, report, account, streak, update, rl (bài Đọc / Nghe dùng chung)...
 src/js/data/          Nội dung: courses, roadmap, vstep, practice*, extra, mock1-5, vtopics, wordpics, the-hinh, examreg
 src/js/views/         Các trang: pages, lesson, practice, qbank, mock, mock-a2, mistakes, wbook, notes, plan, tools, modules*, examreg (màn viết bằng React: next/man/)
@@ -57,7 +58,7 @@ Sửa ở `src/` rồi xem bằng `dev.html`. Trước khi đăng phải build �
 
 Script làm:
 1. Lấy số phiên bản `V = date +%s`, dựng `dev.html`, `admin.html` (`scripts/khung.js`), thay `?v=` trong `src/js/app.js`.
-2. Gộp các file `src/js/*` theo đúng thứ tự trong `src/thu-tu-ma.json`, nén thành `dist/app-<V>.js` (bản đủ, cho admin); nén CSS thành `dist/app-<V>.css`.
+2. Gộp các file `src/js/*` theo đúng thứ tự trong `src/thu-tu-ma.json`, nén thành `dist/app-<V>.js` (bản đủ, cho admin); sinh lớp Tailwind đang dùng (`next/scripts/goi-css.mjs`), gộp `app.css` + `tien-ich.css`, nén thành `dist/app-<V>.css`.
    Cho app học viên và Cổng Mentor: `scripts/chia-goi.js` chia thành nhiều gói (22/12/2026, để trang mở đầu nhẹ):
 
    | Gói | Có gì | Khi nào tải |
@@ -108,6 +109,7 @@ node scripts/hoc-test.js           # khi sửa màn học, menu Thêm, Nối c�
 node scripts/kem-giang-test.js     # bài giảng nằm cạnh câu viết, câu nói, tự luận; số thứ tự nhắc trong bài (docs/10 mục 64) (~30 giây); smoke-test tự gọi
 node scripts/nghe-chung-test.js    # các câu nghe chung một đoạn: một màn, chấm một lượt, lời thoại, làm lại câu sai (~30 giây); smoke-test tự gọi
 node scripts/mot-cau-test.js       # NGUYÊN TẮC CỨNG: mỗi màn học một câu, quét mọi bài mọi khóa (docs/10 mục 57), khi sửa next/man/bai-hoc/, qt.js hoặc nội dung bài: ~5 phút; smoke-test tự gọi
+node scripts/tailwind-test.js      # lớp Tailwind: gõ sai, trùng tên lớp viết tay, hai file CSS sinh ra còn khớp mã (~1 giây, docs/17); smoke-test tự gọi
 node scripts/lop-chung-test.js     # tên lớp trạng thái (.cur, .on, .ok...) không được mang kiểu bố cục đứng một mình (dưới 1 giây); smoke-test tự gọi
 node scripts/bo-tim-test.js        # nháp cũ mở ra không còn chữ, ô nào về tim (content.js); smoke-test tự gọi
 node scripts/so-cau-test.js        # số câu ở đầu phần, dãy ô, màn xong, cột bài khớp nhau (docs/10 mục 60), quét mọi phần mọi khóa, khi sửa next/man/bai-hoc/, util.js (A.partTally, A.khongCham): ~1 phút; smoke-test tự gọi

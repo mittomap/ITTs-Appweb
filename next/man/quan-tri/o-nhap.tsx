@@ -12,11 +12,11 @@ const icon = A.icon;
 export function accPrev(c?: any) {
   const S = A.accentSet(c);
   return (
-    <div className="qtr-acc" data-accprev="">
-      <span className="qtr-acc-b" style={css(chuoi`background:${S.ac};box-shadow:0 3px 0 ${S.acD}`)}>
+    <div className="flex flex-wrap items-center gap-2 mt-2 [&_small]:[flex-basis:100%] [&_small]:text-mute [&_small]:text-12" data-accprev="">
+      <span className="text-white font-bold text-13 px-3.5 py-1.5 rounded-10" style={css(chuoi`background:${S.ac};box-shadow:0 3px 0 ${S.acD}`)}>
         Học tiếp
       </span>
-      <span className="qtr-acc-t" style={css(chuoi`background:${S.acT};color:${S.acI}`)}>
+      <span className="font-bold text-13 px-3 py-1.25 rounded-full" style={css(chuoi`background:${S.acT};color:${S.acI}`)}>
         Đang chọn
       </span>
       <small>{chuoi`Tương phản ${S.ratio}:1 (đạt AA)${S.adjusted ? chuoi`. Màu gốc quá nhạt, app dùng ${S.ac}` : ''}`}</small>
@@ -102,9 +102,9 @@ export function input(key?: any, path?: any, v?: any, k?: any, label?: any, ten?
     );
   if (k === 'img' && key === 'MENTOR_ROOM')
     return (
-      <div className="qtr-cover qtr-cv-sq" data-sq="1">
-        <div className="qtr-cv-prev">{s ? <img src={s} alt="Ảnh phòng hiện tại" /> : <span>Chưa có ảnh: hiện số phòng</span>}</div>
-        <div className="qtr-cv-ctl">
+      <div className="qtr-cover flex flex-col gap-2 w-full qtr-cv-sq" data-sq="1">
+        <div className="qtr-cv-prev h-24 max-w-90 rounded-12 overflow-hidden border border-line bg-soft2 grid place-items-center text-mute text-13 [&_img]:w-full [&_img]:h-full [&_img]:object-cover">{s ? <img src={s} alt="Ảnh phòng hiện tại" /> : <span>Chưa có ảnh: hiện số phòng</span>}</div>
+        <div className="qtr-cv-ctl flex gap-2 flex-wrap items-center">
           <O className="qtr-in" {...d} value={s.startsWith('data:') ? '' : s} placeholder="Dán link ảnh (https://…)" spellCheck={false} />
           <label className="qtr-btn ghost sm">
             Tải ảnh lên
@@ -122,11 +122,11 @@ export function input(key?: any, path?: any, v?: any, k?: any, label?: any, ten?
   if (['callSound', 'turnSound', 'lastSound'].includes(k) && key === 'MENTOR_ROOM')
     return (
       <div
-        className="qtr-cover qtr-snd"
+        className="qtr-cover flex flex-col gap-2 w-full qtr-snd"
         data-src={s}
         data-def={chuoi`assets/mentor/${({ callSound: 'goi-thay', turnSound: 'toi-luot', lastSound: 'goi-cuoi' } as any)[k]}.mp3`}
       >
-        <div className="qtr-cv-ctl">
+        <div className="qtr-cv-ctl flex gap-2 flex-wrap items-center">
           <O
             className="qtr-in"
             {...d}
@@ -152,9 +152,9 @@ export function input(key?: any, path?: any, v?: any, k?: any, label?: any, ten?
     );
   if (k === 'cover')
     return (
-      <div className="qtr-cover">
-        <div className="qtr-cv-prev">{s ? <img src={s} alt="Ảnh bìa hiện tại" /> : <span>Đang dùng bìa mặc định theo màu khóa</span>}</div>
-        <div className="qtr-cv-ctl">
+      <div className="qtr-cover flex flex-col gap-2 w-full">
+        <div className="qtr-cv-prev h-24 max-w-90 rounded-12 overflow-hidden border border-line bg-soft2 grid place-items-center text-mute text-13 [&_img]:w-full [&_img]:h-full [&_img]:object-cover">{s ? <img src={s} alt="Ảnh bìa hiện tại" /> : <span>Đang dùng bìa mặc định theo màu khóa</span>}</div>
+        <div className="qtr-cv-ctl flex gap-2 flex-wrap items-center">
           <O className="qtr-in" {...d} value={s.startsWith('data:') ? '' : s} placeholder="Dán link ảnh (https://…)" spellCheck={false} />
           <label className="qtr-btn ghost sm">
             Tải ảnh lên
@@ -187,7 +187,7 @@ export function input(key?: any, path?: any, v?: any, k?: any, label?: any, ten?
         </Chon>
       );
   }
-  if (k === 'kind' && Qt.KIND[s]) return <span className="qtr-ro">{Qt.KIND[s]}</span>;
+  if (k === 'kind' && Qt.KIND[s]) return <span className="inline-flex h-10 items-center px-3 py-0 rounded-10 bg-soft2 font-semibold text-ink2">{Qt.KIND[s]}</span>;
   if (/^\d{4}-\d{2}-\d{2}[ T]\d{1,2}:\d{2}$/.test(s) || (!s && /giờ Việt Nam|năm-tháng-ngày giờ/.test(label || '')))
     return <O type="datetime-local" className="qtr-in qtr-dt" {...d} value={s.replace(' ', 'T').replace(/T(\d):/, 'T0$1:')} />;
   if (/^\d{4}-\d{2}-\d{2}$/.test(s) || (!s && (/năm-tháng-ngày/.test(label || '') || Qt.DATEK.includes(key + '.' + path.join('.')))))
@@ -199,7 +199,7 @@ export function input(key?: any, path?: any, v?: any, k?: any, label?: any, ten?
 
 export function pvNote(t?: any) {
   return (
-    <p className="qtr-help qtr-camp-w">
+    <p className="qtr-help flex gap-2 items-start px-3 py-2.5 rounded-12 bg-[#FFF7E6] mx-0 my-2 [&_svg]:flex-none [&_svg]:mt-0.5">
       <Html h={icon.bell(16)} /> <span>{t}</span>
     </p>
   );
@@ -299,7 +299,7 @@ export function campPv(c?: any, i?: any) {
           ? 'Đã hết hạn'
           : 'Đang trong thời gian chạy';
   return (
-    <div className="qtr-camp">
+    <div className="qtr-camp [&_h4]:mx-0 [&_h4]:mt-0 [&_h4]:mb-1 [&_h4]:text-15">
       <h4>
         {c.name || 'Chiến dịch ' + (i + 1)}
         {st ? (
@@ -509,12 +509,12 @@ export function scalarList(key?: any, path?: any, arr?: any, label?: any) {
   const ap = JSON.stringify(path),
     ty = typeof (arr[0] == null ? '' : arr[0]);
   return (
-    <div className="qtr-list" data-key={key} data-path={ap}>
+    <div className="qtr-list flex flex-col gap-2 items-stretch" data-key={key} data-path={ap}>
       {arr.map((v: any, i: any) => (
-        <div key={i} className="qtr-li">
+        <div key={i} className="qtr-li flex items-start gap-2 [&[hidden]]:hidden max-640:flex-wrap [&>textarea]:flex-1">
           <span className="qtr-n">{i + 1}</span>
           {input(key, path.concat(i), v, '', label)}
-          <span className="qtr-acts">{rowActs(i, arr.length)}</span>
+          <span className="qtr-acts flex gap-0 flex-none pt-1">{rowActs(i, arr.length)}</span>
         </div>
       ))}
       <button className="qtr-btn ghost sm" data-a="add" data-t={ty}>
@@ -551,15 +551,15 @@ export function answers(key?: any, path?: any, opts?: any, aPath?: any, a?: any)
         {'Phương án '}
         <small>· chọn ô tròn ở phương án đúng</small>
       </label>
-      <div className="qtr-list qtr-opts" data-key={key} data-path={JSON.stringify(path)}>
+      <div className="qtr-list flex flex-col gap-2 items-stretch qtr-opts" data-key={key} data-path={JSON.stringify(path)}>
         {opts.map((o: any, i: any) => (
-          <div key={i} className="qtr-li">
-            <label className="qtr-rad" title="Đáp án đúng">
+          <div key={i} className="qtr-li flex items-start gap-2 [&[hidden]]:hidden max-640:flex-wrap [&>textarea]:flex-1">
+            <label className="qtr-rad flex items-center gap-1 pt-1.5 cursor-pointer flex-none [&_input]:w-4.5 [&_input]:h-4.5 [&_input]:[accent-color:var(--grn)]" title="Đáp án đúng">
               <O type="radio" name={chuoi`r${JSON.stringify(aPath)}`} data-ans={Qt.fid(key, aPath)} value={i} checked={!!(a === i)} />
               <span>{'ABCDEFGH'[i]}</span>
             </label>
             {input(key, path.concat(i), o, '', '')}
-            <span className="qtr-acts">{rowActs(i, opts.length)}</span>
+            <span className="qtr-acts flex gap-0 flex-none pt-1">{rowActs(i, opts.length)}</span>
           </div>
         ))}
         <button className="qtr-btn ghost sm" data-a="add" data-t="string">
@@ -601,7 +601,7 @@ export function table(key?: any, path?: any, arr?: any, opt: any = {}) {
       : [lab ? lab[0] : 'Nội dung'];
   const addBtn =
     discs && discs.length > 1 ? (
-      <div className="qtr-add">
+      <div className="qtr-add flex items-center gap-1.5 flex-wrap">
         <span>Thêm:</span>
         {discs.map((d: any, iK: number) => (
           <button key={iK} className="qtr-btn ghost sm" data-a="add" data-from={d == null ? '' : d}>
@@ -645,7 +645,7 @@ export function table(key?: any, path?: any, arr?: any, opt: any = {}) {
     <div className="qtr-tbl-wrap" data-key={key} data-path={ap} data-pgl={Qt.fid(key, path)}>
       <div className="qtr-tbar" data-tour-at={path.length ? undefined : 'ed-add'}>
         {searchBox}
-        <span className="qtr-cnt">{chuoi`${rows.length}${fq ? chuoi`/${arr.length}` : ''} mục`}</span>
+        <span className="text-13 text-faint mr-auto">{chuoi`${rows.length}${fq ? chuoi`/${arr.length}` : ''} mục`}</span>
         {addBtn}
       </div>
       <div className="qtr-scroll" tabIndex={0} role="region" aria-label="Bảng, cuộn ngang để xem thêm">
@@ -716,7 +716,7 @@ export function mapView(key?: any, path?: any, obj?: any) {
   const scal = vals.every(Qt.isScalar),
     strList = vals.every((v?: any) => Array.isArray(v) && v.every((x?: any) => typeof x === 'string'));
   const addK = fixed ? null : (
-    <div className="qtr-addkey">
+    <div className="qtr-addkey flex gap-2 px-4 py-3 [border-top:1px_solid_var(--line)]">
       <O className="qtr-in" placeholder="Khóa mới" data-newkey="" aria-label="Khóa mới" />
       <button className="qtr-btn ghost sm" data-a="addkey">
         <Html h={Qt.IC.plus} />
@@ -760,12 +760,12 @@ export function mapView(key?: any, path?: any, obj?: any) {
     );
   if (strList && (Qt.match('BUDDIES.*.lines', Qt.pat(key, path)) || Qt.match('BUBBLES.*', Qt.pat(key, path))))
     return (
-      <div className="qtr-groups">
+      <div className="qtr-groups flex flex-col">
         {ks.map((k: any, iK: number) => (
           <details key={iK} className="qtr-grp" open={!!(ks.length < 4)}>
             <summary>
               <b>{Qt.keyLabel(key, path, k)}</b>
-              <span className="qtr-cnt">{chuoi`${obj[k].length} câu`}</span>
+              <span className="text-13 text-faint mr-auto">{chuoi`${obj[k].length} câu`}</span>
             </summary>
             {scalarList(key, path.concat(k), obj[k], '')}
           </details>
@@ -818,7 +818,7 @@ export function mapView(key?: any, path?: any, obj?: any) {
                             Qt.keyLabel(key, path, k) + ': ' + (key === 'EXAMS' ? 'đang hiện trên app và trang bán' : Qt.F[c] || c),
                           )
                         ) : /^#[0-9a-f]{6}$/i.test(v[c]) ? (
-                          <span className="qtr-sw-c" style={css(chuoi`--c:${v[c]}`)} title={v[c]} />
+                          <span className="inline-block w-10 h-5.5 rounded-[7px] bg-[color:var(--c)] align-middle" style={css(chuoi`--c:${v[c]}`)} title={v[c]} />
                         ) : c === 'price' ? (
                           A.money(v[c])
                         ) : v[c] == null ? (
@@ -925,7 +925,7 @@ export function editPage(key?: any, path?: any) {
     <span className="qtr-tag">Nội dung gốc</span>
   );
   const sib = isItem ? (
-    <div className="qtr-sib">
+    <div className="flex items-center gap-2">
       {last > 0 ? (
         <a className="qtr-btn ghost sm" href={Qt.enc(key, path.slice(0, -1).concat(last - 1))}>
           ‹ Trước
@@ -961,7 +961,7 @@ export function editPage(key?: any, path?: any) {
   const PV = (window as any).ITTS_PREVIEW_URL || 'index.html';
   const tourPv =
     !path.length && key === 'TOUR' ? (
-      <details className="qtr-pvs">
+      <details className="qtr-pvs mt-2.5 [&>summary]:inline-flex [&>summary]:[list-style:none] [&>summary]:cursor-pointer">
         <summary className="qtr-btn ghost sm">
           <Html h={Qt.IC.ext} />
           {' Xem thử tour ở trang…'}
@@ -975,7 +975,7 @@ export function editPage(key?: any, path?: any) {
         </div>
       </details>
     ) : !path.length && key === 'MENTOR_TOUR' ? (
-      <details className="qtr-pvs">
+      <details className="qtr-pvs mt-2.5 [&>summary]:inline-flex [&>summary]:[list-style:none] [&>summary]:cursor-pointer">
         <summary className="qtr-btn ghost sm">
           <Html h={Qt.IC.ext} />
           {' Xem thử tour ở trang…'}
@@ -990,7 +990,7 @@ export function editPage(key?: any, path?: any) {
         <p className="qtr-mute">Cổng Mentor mở ở thẻ mới. Nếu máy này đã xem tour rồi, bạn bấm nút dấu hỏi trong cổng để chạy lại.</p>
       </details>
     ) : !path.length && key === 'ADMIN_TOUR' ? (
-      <details className="qtr-pvs">
+      <details className="qtr-pvs mt-2.5 [&>summary]:inline-flex [&>summary]:[list-style:none] [&>summary]:cursor-pointer">
         <summary className="qtr-btn ghost sm">
           <Html h={Qt.IC.ext} />
           {' Xem thử tour ở trang…'}
@@ -1048,7 +1048,7 @@ export function editPage(key?: any, path?: any) {
       {key === 'APP_PLANS' && !path.length ? moPrice() : null}
       <div data-tour-at="ed-form">
         {key === 'APP_PLANS' && !path.length && moPrice() ? (
-          <details className="qtr-pvs qtr-old">
+          <details className="qtr-pvs mt-2.5 [&>summary]:inline-flex [&>summary]:[list-style:none] [&>summary]:cursor-pointer qtr-old">
             <summary>Các gói theo cách bán cũ (đang tắt)</summary>
             {node(key, path)}
           </details>
@@ -1057,9 +1057,9 @@ export function editPage(key?: any, path?: any) {
         )}
       </div>
       {key === 'CAMPS' ? (
-        <section className="qtr-card qtr-fg">
+        <section className="qtr-card qtr-fg [&>h3]:mx-0 [&>h3]:mt-0 [&>h3]:mb-1">
           <h3>Xem trước giá</h3>
-          <div className="qtr-fpv" data-fpv="CAMPS">
+          <div className="qtr-fpv px-0 py-1" data-fpv="CAMPS">
             <Song ve={FPREVIEW.CAMPS} />
           </div>
         </section>
@@ -1185,9 +1185,9 @@ export function multiPage(sec?: any) {
                     {(v[u].table || []).length ? bangGia(k, [[[u, 'table'], 'Giá (đồng)']], u === 'day' ? 'buổi' : u === 'week' ? 'tuần' : 'tháng') : null}
                   </section>
                 ))}
-              <section className="qtr-card qtr-fg">
+              <section className="qtr-card qtr-fg [&>h3]:mx-0 [&>h3]:mt-0 [&>h3]:mb-1">
                 <h3>Xem trước giá</h3>
-                <div className="qtr-fpv" data-fpv="MENTOR_UNITS">
+                <div className="qtr-fpv px-0 py-1" data-fpv="MENTOR_UNITS">
                   <Song ve={FPREVIEW.MENTOR_UNITS} />
                 </div>
               </section>

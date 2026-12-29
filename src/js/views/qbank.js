@@ -46,8 +46,8 @@
       const e = esc(m.text), low = html.toLowerCase(); let i = m.at != null ? esc(raw.slice(0, m.at)).length : low.indexOf(e.toLowerCase());
       while (i >= 0 && m.at == null && html.lastIndexOf('<', i) > html.lastIndexOf('>', i)) i = low.indexOf(e.toLowerCase(), i + 1);
       if (i < 0) return;
-      if (m.ask) { html = html.slice(0, i) + `<u class="rl-ask">${html.slice(i, i + e.length)}</u>` + html.slice(i + e.length); return; }
-      html = html.slice(0, i) + `<mark class="ev${m.on ? ' on' : ''}" data-evn="${m.k != null ? m.k : m.n}">${html.slice(i, i + e.length)}</mark>${m.n != null ? `<sup class="ev-n">${typeof m.n === 'string' ? m.n : m.n + 1}</sup>` : ''}` + html.slice(i + e.length);
+      if (m.ask) { html = html.slice(0, i) + `<u class="rl-ask font-bold underline [text-decoration-thickness:2px] [text-underline-offset:3px]">${html.slice(i, i + e.length)}</u>` + html.slice(i + e.length); return; }
+      html = html.slice(0, i) + `<mark class="ev${m.on ? ' on' : ''}" data-evn="${m.k != null ? m.k : m.n}">${html.slice(i, i + e.length)}</mark>${m.n != null ? `<sup class="text-12 font-extrabold text-[#B45309] ml-0.25">${typeof m.n === 'string' ? m.n : m.n + 1}</sup>` : ''}` + html.slice(i + e.length);
     });
     return html;
   };
@@ -131,8 +131,8 @@
   A.mhwCard = () => {
     const U = A.uiTx, L = A.mhwList().filter((h) => !h.res || Date.now() - h.res.at < 3 * 864e5).slice(0, 3);
     if (!L.length) return '';
-    return `<section class="card pad mhw" data-tour-at="mhw"><div class="row"><b>${icon.user ? icon.user(16) : ''} ${esc(U('hwTitle'))}</b></div><ul class="mhw-l">${L.map((h) => { const late = !h.res && h.due && h.due < A.today();
-      return `<li class="mhw-i${h.res ? ' done' : ''}"><div class="mhw-t"><b>${esc(U('hwItem', { dang: A.QTYPES[h.t].name, n: h.n }))}</b><small class="muted">${h.by ? esc(h.by) : 'Mentor'}${h.due ? ' · ' + (late ? '<span class="t-red">' : '') + esc(U(late ? 'hwLate' : 'hwDue', { ngay: ddmm(h.due) })) + (late ? '</span>' : '') : ''}</small>${h.msg ? `<p class="mhw-msg">${icon.chat ? icon.chat(14) : ''}<span>${esc(U('hwMsg', { loi: h.msg }))}</span></p>` : ''}${h.res ? `<p class="mhw-res">${icon.check(14)} ${esc(U('hwDone', { r: h.res.r, n: h.res.n }))}</p>` : ''}</div><a class="btn btn-sm ${h.res ? 'b-o' : 'b-r'}" href="#/luyen-tap/bai-mentor/${encodeURIComponent(h.k)}">${esc(U(h.res ? 'hwRedo' : 'hwGo'))}</a></li>`; }).join('')}</ul></section>`;
+    return `<section class="card pad mhw" data-tour-at="mhw"><div class="row"><b>${icon.user ? icon.user(16) : ''} ${esc(U('hwTitle'))}</b></div><ul class="mhw-l [list-style:none] mx-0 mt-2 mb-0 p-0 flex flex-col gap-2">${L.map((h) => { const late = !h.res && h.due && h.due < A.today();
+      return `<li class="mhw-i${h.res ? ' done' : ''}"><div class="min-w-0 flex-[1_1_auto]"><b>${esc(U('hwItem', { dang: A.QTYPES[h.t].name, n: h.n }))}</b><small class="muted">${h.by ? esc(h.by) : 'Mentor'}${h.due ? ' · ' + (late ? '<span class="t-red">' : '') + esc(U(late ? 'hwLate' : 'hwDue', { ngay: ddmm(h.due) })) + (late ? '</span>' : '') : ''}</small>${h.msg ? `<p class="mhw-msg flex items-start gap-1.5 text-ink2">${icon.chat ? icon.chat(14) : ''}<span>${esc(U('hwMsg', { loi: h.msg }))}</span></p>` : ''}${h.res ? `<p class="text-[color:var(--grnI,#15803d)]">${icon.check(14)} ${esc(U('hwDone', { r: h.res.r, n: h.res.n }))}</p>` : ''}</div><a class="btn btn-sm ${h.res ? 'b-o' : 'b-r'}" href="#/luyen-tap/bai-mentor/${encodeURIComponent(h.k)}">${esc(U(h.res ? 'hwRedo' : 'hwGo'))}</a></li>`; }).join('')}</ul></section>`;
   };
 
   /* Điểm mạnh, yếu theo dạng câu (trang Tiến độ; 16/12/2026 chuyển từ Luyện tập sang để danh sách đề nằm sát thanh lọc).
@@ -141,11 +141,11 @@
   const wkPick = (W) => { const seen = W.filter((x) => x.n), weakest = W.find((x) => x.ok && x.a < 0.8); return { weakest, tryT: !weakest && seen.length ? W.find((x) => !x.ok) : null }; };
   A.weakCard = () => {
     const W = A.weakTypes(), seen = W.filter((x) => x.n), U = A.uiTx;
-    const bar = (x) => { const p = x.a == null ? 0 : Math.round(x.a * 100), M = A.QTYPES[x.t], sub = !x.n ? U('wkNone') : !x.ok ? U('wkFew', { n: x.n }) : U('wkCount', { r: A.ptTxt(x.r), n: x.n }); return `<a class="wk-row${x.ok ? '' : ' few'}" href="${A.url.drill(x.t)}"><span>${esc(M.name)}<small>${M.skill === 'reading' ? 'Đọc' : 'Nghe'} · ${esc(sub)}</small></span><span class="wk-bar"><i style="width:${x.ok ? p : x.n ? 100 : 0}%" class="${!x.ok ? 'few' : p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo'}"></i></span><b>${x.ok ? p + '%' : '–'}</b></a>`; };
+    const bar = (x) => { const p = x.a == null ? 0 : Math.round(x.a * 100), M = A.QTYPES[x.t], sub = !x.n ? U('wkNone') : !x.ok ? U('wkFew', { n: x.n }) : U('wkCount', { r: A.ptTxt(x.r), n: x.n }); return `<a class="wk-row${x.ok ? '' : ' few'}" href="${A.url.drill(x.t)}"><span>${esc(M.name)}<small>${M.skill === 'reading' ? 'Đọc' : 'Nghe'} · ${esc(sub)}</small></span><span class="wk-bar h-2 rounded-full bg-soft overflow-hidden [&_i]:block [&_i]:h-full [&_i]:rounded-full [&_i]:bg-line2"><i style="width:${x.ok ? p : x.n ? 100 : 0}%" class="${!x.ok ? 'few' : p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo'}"></i></span><b>${x.ok ? p + '%' : '–'}</b></a>`; };
     const { weakest, tryT } = wkPick(W);
-    return `<section class="card pad weak" data-tour-at="weak"><div class="row"><b>${esc(U('wkTitle'))}</b></div><p class="muted wk-note">${esc(seen.length ? U('wkHint', { n: Math.max(A.typeMin(), +(A.RULES || {}).typeRecent || 20), min: A.typeMin() }) : U('wkEmpty'))}</p>
-        <div class="wk">${wkSort(W).map(bar).join('')}</div>
-        ${weakest || tryT ? `<p class="wk-hint">${icon.bulb(14)} <a href="${A.url.drill((weakest || tryT).t)}">${esc(U(weakest ? 'wkTip' : 'wkTry', { dang: A.QTYPES[(weakest || tryT).t].name }))}</a></p>` : ''}</section>`;
+    return `<section class="card pad weak" data-tour-at="weak"><div class="row"><b>${esc(U('wkTitle'))}</b></div><p class="muted mx-0 mt-0.5 mb-2 text-[12.5px]">${esc(seen.length ? U('wkHint', { n: Math.max(A.typeMin(), +(A.RULES || {}).typeRecent || 20), min: A.typeMin() }) : U('wkEmpty'))}</p>
+        <div class="wk grid grid-cols-[repeat(2,minmax(0,1fr))] gap-y-1 gap-x-4.5 mt-2.5 max-560:grid-cols-[1fr]">${wkSort(W).map(bar).join('')}</div>
+        ${weakest || tryT ? `<p class="wk-hint mx-0 mt-2 mb-0 relative [width:fit-content] max-w-full pr-3.5 pl-10 py-2.5 rounded-12 bg-ambT text-ink text-15 leading-[1.5] [&_a]:font-semibold [&_a:not(.muted)]:text-acI">${icon.bulb(14)} <a href="${A.url.drill((weakest || tryT).t)}">${esc(U(weakest ? 'wkTip' : 'wkTry', { dang: A.QTYPES[(weakest || tryT).t].name }))}</a></p>` : ''}</section>`;
   };
 
   /* Khối đầu trang Luyện tập (gọn, 16/12/2026): Bài Mentor giao + Luyện nhanh 5 phút cùng một hàng, dưới là một dòng gợi ý dạng nên luyện

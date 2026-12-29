@@ -460,7 +460,7 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Thanh số câu dính trên cột câu hỏi, không nằm chung hàng với bài đọc.
 - Bấm "Đoạn 3" thì chỉ cột trái cuộn tới và sáng đoạn đó, cột phải đứng yên.
 - Màn hẹp (một cột): hai thẻ "Bài đọc" / "Câu hỏi" dính trên đầu, mỗi thẻ nhớ chỗ đang xem để quay lại đúng câu.
-- Dùng khung có sẵn: `.q-body.has-side` (bài học), `.exam` + `.sticky.rl-col-p` + `.rl-col-q` (Luyện tập, Thi thử). Không đặt `overflow:hidden` ở thẻ bọc ngoài vì sẽ mất dính. Kiểm: `node scripts/ux-test.js`.
+- Dùng khung có sẵn: `.q-body.has-side` (bài học), `.exam` + `.dinh-tren.rl-col-p` + `.rl-col-q` (Luyện tập, Thi thử). Không đặt `overflow:hidden` ở thẻ bọc ngoài vì sẽ mất dính. Kiểm: `node scripts/ux-test.js`.
 
 **Khối đứng yên cao hơn màn hình** (anh 22/12/2026: "lỡ nội dung vượt quá chiều cao màn hình thì sao, người dùng đọc hết được không"):
 - Khối nào đứng yên khi cuộn thì hoặc tự cuộn bên trong (cao tối đa phần màn còn thấy), hoặc trượt tới lộ đáy rồi mới dính. Không có cách thứ ba.

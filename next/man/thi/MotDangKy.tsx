@@ -100,7 +100,7 @@ function MotDangKy({ id }: { id: string }) {
           <NhanTT r={r} />
         </div>
         <TienTrinh r={r} />
-        <p className="er-now">{nay}</p>
+        <p className="m-0 text-15">{nay}</p>
         <LoiNhan r={r} />
         {['agree', 'registered', 'scored'].includes(r.status) && (r.date || r.place) ? (
           <div className="er-kv">
@@ -155,7 +155,7 @@ function MotDangKy({ id }: { id: string }) {
       {hist.length ? (
         <section className="card pad stack">
           <h2 style={{ fontSize: 18 }}>Lịch sử cập nhật</h2>
-          <div className="hist">
+          <div className="hist flex flex-col [&_a]:text-inherit [&_a]:no-underline can-hover:[&_a:hover]:text-acI">
             {hist.map((h, i) => (
               <div key={hist.length - i}>
                 <span>

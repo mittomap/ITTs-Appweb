@@ -62,11 +62,11 @@ function BaiGiao() {
     ),
     khoi = (ten: string, L: ReactNode[]) =>
       L.length ? (
-        <section className="stack hb-g" key={ten}>
+        <section className="stack hb-g gap-2" key={ten}>
           <h3 className="pg-h3">
             {ten} <small className="muted">{L.length}</small>
           </h3>
-          <div className="hb-l">{L}</div>
+          <div className="flex flex-col gap-1.5 w-full">{L}</div>
         </section>
       ) : null;
   return (
@@ -80,7 +80,7 @@ function BaiGiao() {
               .filter((r) => g.includes(r.st![0]))
               .sort((a, b) => g.indexOf(a.st![0]) - g.indexOf(b.st![0]))
               .map((r) =>
-                dong(r, 'pen', r.x && r.x.gat && r.x.sc != null ? <b className="hb-sc">{`${H.num(r.x.sc)}/${H.num(r.x.max!)}`}</b> : <Html h={H.tag(r.st!)} />),
+                dong(r, 'pen', r.x && r.x.gat && r.x.sc != null ? <b className="text-16 text-acI">{`${H.num(r.x.sc)}/${H.num(r.x.max!)}`}</b> : <Html h={H.tag(r.st!)} />),
               ),
           ),
         )}

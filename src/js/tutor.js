@@ -21,7 +21,7 @@
   };
   function draw() {
     el.innerHTML = `${bubbleHidden() && !force ? '' : `<div class="tutor-bubble"><button class="tb-txt" data-t="open">${esc((bub || {}).text || A.lineText('tutor', 0))}</button><button class="tp-x" data-t="hide" aria-label="Ẩn lời nhắn">×</button></div>`}
-      <button class="tutor-cam" data-t="open" data-tour-at="tutor" aria-label="${esc(asOn() && A.assistFill ? A.assistFill(A.ASSIST.text.title) : A.mq ? A.mq.tx('fabTitle') : 'Hỏi Mentor')}">${A.cam('hi', 64)}</button>`;
+      <button class="tutor-cam [&_svg]:w-15.5 [&_svg]:h-15.5" data-t="open" data-tour-at="tutor" aria-label="${esc(asOn() && A.assistFill ? A.assistFill(A.ASSIST.text.title) : A.mq ? A.mq.tx('fabTitle') : 'Hỏi Mentor')}">${A.cam('hi', 64)}</button>`;
   }
   el.addEventListener('click', (e) => {
     const b = e.target.closest('[data-t]'); if (!b) return;

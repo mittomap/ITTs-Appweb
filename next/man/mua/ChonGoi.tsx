@@ -90,8 +90,8 @@ function TheoThang({ M, bam }: { M: MayDon; bam: Bam }) {
           vach={A.moMarks(moc, 'tháng', !!mocKem.length)}
           tha={(m) => bam(() => M.goi('mo:' + m))}
         />
-        <p className="sh-mo-i">{L && L.early ? <span className="tag t-red">{`${A.early().label} −${A.early().moPct}%`}</span> : null}</p>
-        <p className="sh-mo-fit">{cau || <Html h={A.moTierH(k.exam)} />}</p>
+        <p className="flex gap-2 items-center flex-wrap mx-0 mt-2 mb-0 text-14 text-mute">{L && L.early ? <span className="tag t-red">{`${A.early().label} −${A.early().moPct}%`}</span> : null}</p>
+        <p className="mx-0 mt-1 mb-0 text-13 text-mute">{cau || <Html h={A.moTierH(k.exam)} />}</p>
         {mocKem.length ? <p className="sh-note">{A.uiTx('mtKemMoc', { ds: moc.join(', ') })}</p> : <Html h={A.campLine(n, k.exam, giaThang, 'cos', '', false, (N || { gm: 0 }).gm)} />}
       </div>
       {A.canUp(k.exam) && cau /* chưa tư vấn thì câu dưới thanh trượt đã có lối này */ ? (
@@ -144,7 +144,7 @@ function MotKhoa({ M, bam }: { M: MayDon; bam: Bam }) {
             Xem gói khác
           </a>
         ) : (
-          <details className="co-more">
+          <details className="co-more border-[1.5px] border-line rounded-14 px-3.5 py-3 [&_summary]:cursor-pointer [&_summary]:font-bold [&_summary]:text-15 [&_summary]:[list-style:revert]">
             <summary>Xem gói khác</summary>
             <div className="sh-list" style={{ marginTop: 10 }}>
               {PL.filter((p) => !p.afi).map(dong)}
@@ -164,13 +164,13 @@ function MotKhoa({ M, bam }: { M: MayDon; bam: Bam }) {
     nang = tu.length > 0,
     g1 = (
       <div key="le" style={{ display: 'contents' }}>
-        {tron.length ? <div className="eyebrow co-q">{bo ? '' : nang ? 'Hoặc chỉ mua ' + A.courseName(k) : 'Chỉ khóa này'}</div> : null}
+        {tron.length ? <div className="eyebrow mx-0 mt-1.5 -mb-1 [&:empty]:hidden">{bo ? '' : nang ? 'Hoặc chỉ mua ' + A.courseName(k) : 'Chỉ khóa này'}</div> : null}
         <div className="sh-list">{le.map(dong)}</div>
       </div>
     ),
     g2 = tron.length ? (
       <div key="tron" style={{ display: 'contents' }}>
-        <div className="eyebrow co-q">{`Cả lộ trình ${k.exam} · ${A.pathOf(k.exam).length} khóa`}</div>
+        <div className="eyebrow mx-0 mt-1.5 -mb-1 [&:empty]:hidden">{`Cả lộ trình ${k.exam} · ${A.pathOf(k.exam).length} khóa`}</div>
         <Html h={A.bundleInc(k.exam, tron[0])} />
         <div className="sh-list">{tron.map(dong)}</div>
       </div>
@@ -222,7 +222,7 @@ function ThemMentor({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
     khac = dang && dang !== mk && !combo,
     T = nay && !khoa && !kem ? A.mentorThanh(mk, tran) : null;
   return (
-    <details className="co-more" open={mo || undefined}>
+    <details className="co-more border-[1.5px] border-line rounded-14 px-3.5 py-3 [&_summary]:cursor-pointer [&_summary]:font-bold [&_summary]:text-15 [&_summary]:[list-style:revert]" open={mo || undefined}>
       <summary>
         {S.items.length ? 'Thêm Mentor' : 'Mentor'} <small>{S.items.length ? 'không bắt buộc' : ''}</small>
       </summary>
@@ -276,7 +276,7 @@ function ThemMentor({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
             />
           ) : null}
           {T ? (
-            <div className="sh-mo mt-sl">
+            <div className="sh-mo px-3.5 pt-0.5 pb-2.5">
               <ThanhKeo
                 key={mk}
                 q="coq"
@@ -313,7 +313,7 @@ function Module({ M, bam }: { M: MayDon; bam: Bam }) {
           const co = A.modOwned(m.id),
             t = A.uiTx('modTipBtn', { ten: m.name });
           return (
-            <div key={m.id} className="sh-optw">
+            <div key={m.id} className="sh-optw relative">
               <O
                 vuong
                 ten="co-mod"
@@ -352,7 +352,7 @@ export function ChonGoi({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
               (L.some((x) => A.termByOpen((A.findCourse(x.cid) || { exam: '' }).exam)) ? ' Khóa đang mở dần thì tính từ ngày mở đủ bài.' : '')}
           </p>
         </div>
-        <div className="co-items">
+        <div className="flex flex-col gap-2.5">
           {L.map((m) => (
             <DongKhoa key={m.cid} m={m} o="co" ds={L} doi={(goi, nut) => bam(() => M.goiKhoa(m.cid, goi), nut)} bo={(nut) => bam(() => M.boKhoa(m.cid), nut)} />
           ))}

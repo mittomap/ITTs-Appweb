@@ -15,8 +15,8 @@ type Muc = [string, string, string?];
 function TheTo({ k, ds, ten, bam }: { k: string; ds: Muc[]; ten: string; bam: (v: string, nut: Element) => void }) {
   return (
     <>
-      <p className="gx-oq">{ten}</p>
-      <div className={'gx-big' + (ds.length > 4 ? ' n5' : ds.length > 3 ? ' n4' : '')} role="radiogroup" aria-label={ten}>
+      <p className="gx-oq font-bold text-[length:clamp(18px,1.6vw,20px)] mx-0 mt-1 mb-0">{ten}</p>
+      <div className={'gx-big text-[length:clamp(40px,5vw,56px)] font-bold tracking-[-.03em] leading-none grid grid-cols-[repeat(3,minmax(0,1fr))] gap-3 max-759:gap-2 [&>button:focus-visible]:[outline:2px_solid_var(--ac)] [&>button:focus-visible]:[outline-offset:2px]' + (ds.length > 4 ? ' n5' : ds.length > 3 ? ' n4' : '')} role="radiogroup" aria-label={ten}>
         {ds.map((x) => (
           <button key={x[0]} type="button" role="radio" aria-checked="false" {...{ ['data-' + k]: x[0] }} onClick={(e) => bam(x[0], e.currentTarget)}>
             <b>{x[1]}</b>
@@ -30,9 +30,9 @@ function TheTo({ k, ds, ten, bam }: { k: string; ds: Muc[]; ten: string; bam: (v
 /* Câu đã trả lời: vẫn hiện đủ lựa chọn trên một hàng gọn, lựa chọn đang chọn nổi hẳn (nền đậm, dấu chọn), bấm cái khác là đổi ngay và tính lại (docs/10 mục 51) */
 function HangDaChon({ k, ds, ten, nay, bam }: { k: string; ds: Muc[]; ten: string; nay: string; bam: (v: string, nut: Element) => void }) {
   return (
-    <div className="gx-orow2">
-      <span className="gx-oq2">{ten}</span>
-      <div className="gx-pills" role="radiogroup" aria-label={ten}>
+    <div className="gx-orow2 flex items-center gap-3 flex-wrap max-600:gap-y-1.5 max-600:gap-x-2 max-600:flex-nowrap">
+      <span className="min-w-16 text-14 font-semibold text-mute max-600:min-w-14.5 max-600:text-13">{ten}</span>
+      <div className="gx-pills flex flex-wrap gap-2 max-600:[&_button]:px-3.25 max-600:[&_button]:py-1.75 max-600:[&_button]:text-14" role="radiogroup" aria-label={ten}>
         {ds.map((x) => (
           <button key={x[0]} type="button" role="radio" aria-checked={x[0] === nay} {...{ ['data-' + k]: x[0] }} onClick={(e) => bam(x[0], e.currentTarget)}>
             {x[0] === nay ? <Icon ve="check" s={14} /> : null}
@@ -134,9 +134,9 @@ function MoDauKhach() {
   ) : !now ? (
     <TheTo k="gxon" ds={NL.map((x): Muc => [x[0], x[2] || x[0], gon(x[1])])} ten={U('gxOpenNowQ', 'Bây giờ bạn đang ở mức nào?')} bam={lam(chonDangO)} />
   ) : ok && !R!.cls ? (
-    <div className="gx-orow">
+    <div className="gx-orow flex flex-col gap-1.5">
       <span>{U('gxOpenHpd', 'Mỗi ngày bạn học được')}</span>
-      <div className={'sh-seg gx-oseg' + (hpdOn ? '' : ' gx-osug')} role="radiogroup" aria-label={U('gxOpenHpd', 'Mỗi ngày bạn học được')}>
+      <div className={'sh-seg gx-oseg mb-4' + (hpdOn ? '' : ' gx-osug')} role="radiogroup" aria-label={U('gxOpenHpd', 'Mỗi ngày bạn học được')}>
         {K()
           .gio()
           .map((h) => (
@@ -152,21 +152,21 @@ function MoDauKhach() {
             </button>
           ))}
       </div>
-      {hpdOn ? null : <p className="gx-ohint">{U('gxOpenHpdS', 'Đang tính theo mức nhiều bạn chọn, bấm để đổi')}</p>}
+      {hpdOn ? null : <p className="gx-ohint mx-0 -mt-0.5 mb-0 text-[13.5px] text-ink2">{U('gxOpenHpdS', 'Đang tính theo mức nhiều bạn chọn, bấm để đổi')}</p>}
     </div>
   ) : null;
   const gioTx = K().tenGio(hpd);
   const lo: ReactNode = !du ? null : !ids.length ? (
-    <p className="gx-onote">{U('gxOpenNoRoute', 'Mức này cần tư vấn riêng. Bạn trả lời thêm vài câu để app tính kỹ hơn nhé.')}</p>
+    <p className="m-0 text-15 text-ink2">{U('gxOpenNoRoute', 'Mức này cần tư vấn riêng. Bạn trả lời thêm vài câu để app tính kỹ hơn nhé.')}</p>
   ) : R!.cls ? (
-    <p className="gx-onote">{U('gxOpenCls', 'Cấp tốc là lớp có giáo viên. Tư vấn viên sẽ báo lịch học.')}</p>
+    <p className="m-0 text-15 text-ink2">{U('gxOpenCls', 'Cấp tốc là lớp có giáo viên. Tư vấn viên sẽ báo lịch học.')}</p>
   ) : (
-    <div className="gx-oout" aria-live="polite">
-      <div className="gx-owk">
+    <div className="gx-oout bg-[color-mix(in_srgb,var(--bac,#C2410C)_7%,var(--card))] rounded-16 px-4 py-3.5 flex flex-col gap-2.5" aria-live="polite">
+      <div className="gx-owk flex flex-wrap flex-col items-start gap-0.5">
         <b>{U('gxOpenWk', '{tuan}', { tuan: A.lauR(R!) })}</b>
         <span>{U('gxOpenWkS', 'mỗi ngày học {gio}', { gio: gioTx })}</span>
       </div>
-      <ol className="gx-olegs">
+      <ol className="gx-olegs [list-style:none] m-0 p-0 flex flex-row gap-1.5 max-759:flex-col min-760:[&:has(>li:nth-child(4))]:grid min-760:[&:has(>li:nth-child(4))]:grid-cols-[repeat(2,minmax(0,1fr))]">
         {ids.map((id, i) => (
           <li key={id} style={kieu({ '--w': tuan(id) || 1 })}>
             <b>{U('gfLeg', 'Chặng {ten}', { ten: tenChang(id, i) })}</b>
@@ -181,12 +181,12 @@ function MoDauKhach() {
         ) : null}
       </ol>
       {R!.W && RW > R!.W ? (
-        <p className="gx-olate">
+        <p className="m-0 text-[13.5px] text-ink2">
           {U('gxOpenLate', 'Bạn thi sau {w}. Gói gợi ý có cách học hợp với ngày thi này.', { w: A.goalWhenTx(R!.W!) })}
         </p>
       ) : null}
       {P ? (
-        <div className="gx-ofee">
+        <div className="gx-ofee flex justify-between items-baseline gap-3 [border-top:1px_solid_var(--line)] pt-3 text-15">
           <span>{U('gxOpenFee', 'Học phí {thang} tháng', { thang: gm })}</span>
           <b>{A.money(P.price || 0)}</b>
         </div>
@@ -209,25 +209,25 @@ function MoDauKhach() {
   if (now && NL.length > 1) hang.push(<HangDaChon key="n" k="gxon" ds={NL.map((x): Muc => [x[0], x[2] || x[0]])} ten={U('gxRowNow', 'Đang ở')} nay={now} bam={lam(chonDangO)} />);
   return (
     <section className={'gx-open gx-bleed' + (du ? ' is-done' : '')} aria-labelledby="gx-open-h">
-      <div className="gx-in gx-og">
-        <div className="gx-ohost">
+      <div className="gx-in grid gap-[clamp(24px,4vw,64px)] w-full grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] [align-items:start] max-900:grid-cols-[minmax(0,1fr)]">
+        <div className="gx-ohost flex flex-col min-w-0 gap-3.5">
           <div className="gx-eb">{U('gxOpenTop', 'Luyện thi {ds}', { ds: XS.join(' · ') })}</div>
-          <h1 id="gx-open-h" className="gx-h1">
+          <h1 id="gx-open-h" className="gx-h1 text-[length:clamp(28px,3.6vw,46px)] leading-[1.1] tracking-[-.022em] mx-0 mt-1 mb-3.5">
             {U('gxOpenH', 'Học từng bài, có bé kèm từng câu')}
           </h1>
-          <p className="gx-olead">
-            <span className="gx-ol-l">
+          <p className="gx-olead text-[length:clamp(16px,1.35vw,18px)] leading-[1.55] text-ink2 mx-0 mt-0 mb-1.5 max-w-[32em]">
+            <span className="max-600:hidden">
               {U('gxOpenLead', 'Bài học, đề thi thử, sổ câu sai trong một app. Chọn kỳ thi, mức cần đạt, mức đang có là biết bạn cần học bao lâu, hết bao nhiêu.')}
             </span>
-            <span className="gx-ol-s">{U('gxOpenLeadM', 'Bài học, thi thử, sổ câu sai trong một app.')}</span>
+            <span className="hidden max-600:inline">{U('gxOpenLeadM', 'Bài học, thi thử, sổ câu sai trong một app.')}</span>
           </p>
-          <div className="gx-oroute">
-            <div className="gx-opts3">
-              {hang.length ? <div className="gx-anss">{hang}</div> : null}
+          <div className="gx-oroute flex flex-col gap-3.5">
+            <div className="gx-opts3 flex flex-col gap-3">
+              {hang.length ? <div className="flex flex-col gap-2.5 mb-1.5">{hang}</div> : null}
               {hoi}
             </div>
             {du ? (
-              <div className="gx-ores2 gx-rise">
+              <div className="gx-ores2 bg-card rounded-22 p-[clamp(18px,2vw,24px)] [box-shadow:0_24px_44px_-26px_rgba(60,30,12,.45),0_2px_6px_rgba(60,30,12,.06)] flex flex-col gap-3.5 gx-rise">
                 {lo}
                 <div className="gx-oacts">
                   {/* đang tư vấn thì nút chính dẫn tới gói gợi ý, không có Học thử (anh 28/12/2026) */}
@@ -254,24 +254,24 @@ function MoDauKhach() {
                 </div>
               </div>
             ) : (
-              <p className="gx-owait">{U('gxOpenWait', 'Chưa cần tài khoản, khoảng 30 giây.')}</p>
+              <p className="gx-owait px-4 py-3.5 rounded-16 bg-[color:var(--bg2,#F6F4F1)] m-0 text-14 text-mute">{U('gxOpenWait', 'Chưa cần tài khoản, khoảng 30 giây.')}</p>
             )}
           </div>
           {/* khách quay lại: Tư vấn đang dở hoặc đã xong. Chỉ khi khách đã trả lời ở Tư vấn câu mà thẻ không hỏi (ngày thi) */}
           {!du && X.ex && (X.done || f.when) ? (
-            <div className="gx-ofoot">
+            <div className="gx-ofoot flex flex-wrap items-center gap-y-1 gap-x-3.5 mt-[clamp(18px,3vw,36px)] text-[14.5px] text-ink2 max-759:flex-col max-759:items-start max-759:gap-y-0.5 max-759:gap-x-3">
               <button type="button" className="btn b-link gx-ocont" data-gxstep={X.done ? 'res' : X.left[0]} onClick={() => toiTuVan(X.done ? 'res' : X.left[0])}>
                 {X.done ? U('gxOpenRes', 'Xem lại lộ trình đầy đủ của bạn') : U('gxOpenCont', 'Xem tiếp lộ trình của bạn')}
               </button>
             </div>
           ) : null}
         </div>
-        <div className="gx-ostage">
+        <div className="gx-ostage flex flex-col min-w-0 max-900:static gap-2.5">
           <SanKhau c={raLoTrinh ? 'lo-trinh' : canhKy(ex)} loi={loi} mat={du && ok ? 'win' : 'ok'} />
-          <p className="gx-ocap">
+          <p className="gx-ocap mx-0 -mt-1 mb-0 text-13 text-mute">
             {raLoTrinh ? U('gxCapLt', 'Lộ trình thật trong app của một bạn đang học') : U('gxCap', 'Quay từ app thật, không phải hình minh họa')}
           </p>
-          <div className="gx-opick">
+          <div className="gx-opick flex flex-col gap-2 max-w-[440px]">
             <Html h={A.buddyChips()} />
           </div>
         </div>
@@ -283,7 +283,7 @@ function MoDauKhach() {
 /* Mở app ra là thấy gì: 3 ô clip (bấm là sang Học thử) + dải tối "Xem app của một bạn đang học" */
 export function XemAppMau({ id, muiTen }: { id?: string; muiTen?: boolean }) {
   return (
-    <div className={'gx-demo' + (id ? ' gx-thu' : '')}>
+    <div className={'gx-demo flex items-center gap-4.5 bg-[color-mix(in_srgb,var(--ac)_9%,var(--card))] text-ink rounded-22 px-6 py-4.5 mt-4.5 max-759:flex-col max-759:items-start max-759:p-4.5 [&_span]:text-ink2 [&_span]:text-[14.5px] [&_svg]:flex-none' + (id ? ' gx-thu' : '')}>
       <Hinh mood="ok" s={64} />
       <div>
         <b id={id}>{id ? U('tryCardT', 'Xem app của một bạn đang học') : U('tryOpenLink', 'Xem app của một bạn đang học')}</b>
@@ -316,11 +316,11 @@ function TrongApp({ coToeic }: { coToeic: boolean }) {
         <h2 id="gx-show-h" className="gx-h2">
           {U('gxShowH', 'Mở app ra là thấy gì')}
         </h2>
-        <div className="gx-shows">
+        <div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-4.5 mt-4 max-900:grid-cols-[1fr]">
           {DS.map((x) => (
             /* ô Video tương tác: sang Học thử đúng kỳ thi TOEIC */
-            <a key={x.k} className="gx-showt" href={x.href} data-gtex0={x.ky} onClick={x.ky ? () => A.setGuestExam(x.ky!) : undefined}>
-              <div className="gx-thb">
+            <a key={x.k} className="gx-showt flex flex-col bg-card rounded-20 overflow-hidden no-underline text-ink [box-shadow:0_12px_30px_-20px_rgba(60,30,12,.4)] [transition:transform_.15s] can-hover:hover:[transform:translateY(-3px)] [&>div:last-child]:px-4 [&>div:last-child]:pt-3.5 [&>div:last-child]:pb-4" href={x.href} data-gtex0={x.ky} onClick={x.ky ? () => A.setGuestExam(x.ky!) : undefined}>
+              <div className="gx-thb [--thB:#EFEAE5] grid [grid-template-rows:minmax(0,1fr)] overflow-hidden bg-[color:var(--thB)] aspect-[8/7] rounded-16 px-[8%] pt-4 pb-0">
                 <DienThoai c={x.c} nho />
               </div>
               <div>
@@ -349,10 +349,10 @@ function AiSoanBai() {
         <h2 id="gx-team-h" className="gx-h2">
           {U('gxTeamH', 'Ai soạn bài trong app')}
         </h2>
-        <p className="gx-tsub">{U('gxTeamS', 'Bài học, đề luyện do đội ngũ IELTS The Tutors biên soạn.')}</p>
-        <div className="gx-tms">
+        <p className="mx-0 mt-1 mb-4.5 text-mute text-15">{U('gxTeamS', 'Bài học, đề luyện do đội ngũ IELTS The Tutors biên soạn.')}</p>
+        <div className="grid grid-cols-[repeat(4,minmax(0,1fr))] gap-4 max-1100:grid-cols-[repeat(2,minmax(0,1fr))] max-600:grid-cols-[1fr] max-600:gap-2.5">
           {GV.map(([anh, ten, vai, diem], i) => (
-            <figure key={anh} className="gx-tm">
+            <figure key={anh} className="gx-tm m-0 flex gap-3.5 items-center bg-card rounded-20 p-3.5 [box-shadow:0_12px_30px_-20px_rgba(60,30,12,.4)] [&_figcaption]:flex [&_figcaption]:flex-col [&_figcaption]:gap-0.75 [&_figcaption]:min-w-0 [&_b]:text-15 [&_b]:leading-[1.3] max-600:[&_img]:w-15 max-600:[&_img]:h-15">
               <img src={`assets/gioi-thieu/gv/gv-${anh}.webp`} alt="" loading="lazy" width="96" height="96" />
               <figcaption>
                 <b>{U(`gxGv${i + 1}N`, ten)}</b>

@@ -46,7 +46,8 @@ const TT = JSON.parse(doc('src/thu-tu-ma.json')), dev = TT.app.filter((f) => !LA
 if (dev.length < 50 || qt[0] !== 'src/admin/flag.js' || qt[1] !== 'src/admin/guard.js') dung('danh sách trong src/thu-tu-ma.json khác mong đợi');
 ghi(`app-${V}.js`, nen(chen(dev.map((f) => `\n;/* ${f} */\n` + doc(f)).join('\n') + '\n;/* hết */', '\n;' + chuXb)));
 ghi(`co-qt-${V}.js`, nen(doc('src/admin/flag.js') + '\n;' + doc('src/admin/guard.js') + '\n;' + goiTs('khach/kho.ts'))); ghi(`co-mentor-${V}.js`, nen(doc('src/admin/flag-mentor.js') + '\n;' + doc('src/admin/guard.js')));
-for (const [n, f] of [['app', 'src/css/app.css'], ['admin', 'src/admin/admin.css'], ['studio', 'src/admin/studio.css']]) ghi(`${n}-${V}.css`, nen(doc(f), 'css'));
+/* Lớp Tailwind (goi-css.mjs) đứng sau CSS viết tay */
+for (const [n, ...f] of [['app', 'src/css/app.css', 'src/css/tien-ich.css'], ['admin', 'src/admin/admin.css'], ['studio', 'src/admin/studio.css', 'src/admin/tien-ich-qt.css']]) ghi(`${n}-${V}.css`, nen(f.map(doc).join('\n'), 'css'));
 
 /* File tĩnh */
 for (const f of ['assets', 'huong-dan', 'sw.js']) if (existsSync(path.join(R, f))) cpSync(path.join(R, f), path.join(P, f), { recursive: true });

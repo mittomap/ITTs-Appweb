@@ -63,7 +63,7 @@ export function form(key: string, path: any[], v: any) {
       khoi = khoi.filter((e) => !nho.includes(e) && !gia.includes(e));
       if (L.length)
         nhom.push(
-          <section key={t} className="qtr-card qtr-fg">
+          <section key={t} className="qtr-card qtr-fg [&>h3]:mx-0 [&>h3]:mt-0 [&>h3]:mb-1">
             <h3>{t}</h3>
             {note ? <p className="qtr-help">{note}</p> : null}
             {nho.map(([k, x, l]) => (
@@ -93,9 +93,9 @@ export function form(key: string, path: any[], v: any) {
     don = don.filter((e) => !dung.has(e[0]));
     if (FPREVIEW[key])
       nhom.push(
-        <section key="xem" className="qtr-card qtr-fg">
+        <section key="xem" className="qtr-card qtr-fg [&>h3]:mx-0 [&>h3]:mt-0 [&>h3]:mb-1">
           <h3>Xem trước</h3>
-          <div className="qtr-fpv" data-fpv={key}>
+          <div className="qtr-fpv px-0 py-1" data-fpv={key}>
             <Song ve={FPREVIEW[key]} />
           </div>
         </section>,
@@ -112,7 +112,7 @@ export function form(key: string, path: any[], v: any) {
     don = don.filter((e) => !TK.includes(e[0]));
     if (tl.length)
       tech = (
-        <details className="qtr-card qtr-mqtext">
+        <details className="qtr-card [&>summary]:cursor-pointer [&>summary]:[list-style:none] [&[open]>summary]:mb-3">
           <summary>
             <h3 style={css('display:inline')}>Kỹ thuật: máy chủ và Zoom</h3> <span className="qtr-mute">(người cài đặt mới cần sửa)</span>
           </summary>
@@ -147,9 +147,9 @@ function theCon(key: string, path: any[], [k, x, l]: Muc) {
     return (
       <section className="qtr-card" data-tour-at="mq-days">
         <h3>Ngày trực trong tuần</h3>
-        <div className="qtr-days" role="group" aria-label="Ngày trực trong tuần">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Ngày trực trong tuần">
           {[1, 2, 3, 4, 5, 6, 0].map((n) => (
-            <label key={n} className="qtr-day">
+            <label key={n} className="inline-flex items-center gap-1.5 px-3 py-1.75 border border-line rounded-full cursor-pointer font-semibold [&_input]:[accent-color:var(--ac,#c8102e)]">
               <O type="checkbox" data-mqday={n} checked={on.includes(n)} />
               <span>{n ? 'Thứ ' + (n + 1) : 'Chủ nhật'}</span>
             </label>
@@ -161,7 +161,7 @@ function theCon(key: string, path: any[], [k, x, l]: Muc) {
   }
   if ((key === 'MENTOR_ROOM' || key === 'AFI') && goc && k === 'text' && x && typeof x === 'object')
     return (
-      <details className="qtr-card qtr-mqtext" data-tour-at="mq-text">
+      <details className="qtr-card [&>summary]:cursor-pointer [&>summary]:[list-style:none] [&[open]>summary]:mb-3" data-tour-at="mq-text">
         <summary>
           <h3 style={css('display:inline')}>{key === 'AFI' ? 'Chữ trên trang' : l}</h3>{' '}
           <span className="qtr-mute">

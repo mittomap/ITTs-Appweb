@@ -49,7 +49,7 @@ function DanhSach() {
         thu={`${A.MODULES.phrase.trial} nhóm đầu`}
         moi={`miễn phí. Mở khóa cả ${A.PHRASES.length} nhóm với giá ${A.money(A.MODULES.phrase.price)}.`}
       />
-      <div className="grid g-other">
+      <div className="luoi g-other">
         {A.PHRASES.map((x, i) => {
           const khoa = A.modLocked('phrase', i),
             b = diem()[x.id];

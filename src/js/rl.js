@@ -95,7 +95,7 @@
 
   /* Bài đọc: o = { key, title, paras, num (mặc định có số đoạn), html(text, i) để tô câu trích } */
   /* Số câu khoanh tròn ①…⑳ trong bài: vẽ cùng một cỡ (nhiều phông chỉ có tới ⑨, từ ⑩ nhỏ hẳn) */
-  rl.so = (h) => String(h).replace(/[\u2460-\u2473]/g, (x) => `<span class="rl-so">${x.charCodeAt(0) - 0x245F}</span>`);
+  rl.so = (h) => String(h).replace(/[\u2460-\u2473]/g, (x) => `<span class="rl-so inline-grid place-items-center min-w-[1.55em] h-[1.55em] px-[.2em] py-0 border border-current [border-radius:99px] [font-size:.72em] leading-none font-semibold [vertical-align:.12em]">${x.charCodeAt(0) - 0x245F}</span>`);
   rl.passage = (o) => {
     const s = st(o.key), N = nhan(o.paras), T = N ? N.map((m) => m[1]) : rl.ten(o.paras), chu = (h, i) => (T && T[i] ? h.replace(N ? NHAN : CHU, '') : h);
     return `<div class="passage rl-pass${o.cls ? ' ' + o.cls : ''}" tabindex="0" data-rlpass aria-label="Bài đọc">${o.title ? `<h4>${esc(o.title)}</h4>` : ''}${o.paras.map((t, i) => `<p data-para="${i}"${s.p.includes(i) ? ' class="rl-hi"' : ''}>${T ? (T[i] ? `<b>${T[i]}</b> ` : '') : o.num === false ? '' : `<b>${i + 1}</b> `}${rl.so(chu(o.html ? o.html(t, i) : esc(t), i))}</p>`).join('')}</div>`;
@@ -123,7 +123,7 @@
     const say = (c) => `Câu ${c.n}: ${c.res === 'good' ? 'đúng' : c.res === 'bad' ? 'sai' : c.res === 'some' ? 'đúng một phần' : c.res === 'skip' ? 'chưa làm' : c.ans ? 'đã làm' : 'chưa làm'}${c.fl ? ', đã đánh dấu' : ''}`;
     const leg = [['good', 'Đúng', cnt((c) => c.res === 'good', (c) => (c.res ? c.got : 0))], ['some', 'Đúng một phần', part ? (cells.some((c) => c.w > 1) ? ' ' : cnt((c) => c.res === 'some')) : 0], ['bad', 'Sai', cnt((c) => c.res === 'bad', (c) => (c.res ? c.did - c.got : 0))], ['skip', 'Chưa làm', cnt((c) => c.res === 'skip', (c) => (c.res ? c.w - c.did : 0))], ['ok', 'Đã làm', cnt((c) => c.ans && !c.res, (c) => (c.res ? 0 : c.did))], ['', 'Chưa làm', cnt((c) => !c.ans && !c.res, (c) => (c.res ? 0 : c.w - c.did))], ['fl', 'Đánh dấu', cnt((c) => c.fl)]]
       .filter((x) => x[2]).map((x) => `<span><i class="mk-q ${x[0]}"></i>${x[1]} ${x[2]}</span>`).join('');
-    return `<div class="rl-navw${o.sticky ? ' rl-sticky' : ''}"><div class="mk-nav" role="group" aria-label="Bảng câu hỏi">${cells.map((c) => `<button type="button" class="mk-q${c.ans ? ' ok' : ''}${c.fl ? ' fl' : ''}${c.res ? ' ' + c.res : ''}${c.cur ? ' cur' : ''}" ${c.attr} aria-label="${say(c)}" title="${say(c)}">${c.n}</button>`).join('')}</div><div class="rl-leg">${leg}${o.hint ? `<em>${esc(o.hint)}</em>` : ''}</div>${o.extra || ''}</div>`;
+    return `<div class="rl-navw${o.sticky ? ' rl-sticky' : ''}"><div class="mk-nav flex flex-wrap gap-1.25" role="group" aria-label="Bảng câu hỏi">${cells.map((c) => `<button type="button" class="mk-q${c.ans ? ' ok' : ''}${c.fl ? ' fl' : ''}${c.res ? ' ' + c.res : ''}${c.cur ? ' cur' : ''}" ${c.attr} aria-label="${say(c)}" title="${say(c)}">${c.n}</button>`).join('')}</div><div class="rl-leg flex gap-3 flex-wrap items-center text-[12.5px] text-mute [&_span]:inline-flex [&_span]:items-center [&_span]:gap-1.25 [&_em]:not-italic [&_em]:text-faint">${leg}${o.hint ? `<em>${esc(o.hint)}</em>` : ''}</div>${o.extra || ''}</div>`;
   };
   rl.flagBtn = (on, attr) => `<button type="button" class="rp-btn rl-flag" ${attr} aria-pressed="${!!on}" title="Đánh dấu để xem lại trước khi nộp">${icon.mark(14)}<span>${on ? 'Đã đánh dấu' : 'Đánh dấu'}</span></button>`;
 
@@ -134,7 +134,7 @@
     const head = p >= 0.9 ? `Xuất sắc! Đúng ${o.right}/${o.total} ${u}.` : p >= 0.7 ? `Làm tốt lắm, đúng ${o.right}/${o.total} ${u}.` : p >= 0.5 ? `Đúng ${o.right}/${o.total} ${u}, gần tới rồi.` : `Mới đúng ${o.right}/${o.total} ${u}, mình cùng xem lại nha.`;
     const tail = !wrong ? `Không sai ${u} nào, giữ phong độ này nhé!`
       : (o.skip ? `Có ${o.skip} ${u} chưa làm, lần sau bạn làm hết nhé. ` : '') + (o.weak ? `Câu sai nhiều nhất ở dạng ${o.weak}. ` : o.where ? `Sai nhiều nhất ở ${o.where}. ` : '') + 'Bạn bấm số câu màu đỏ trên thanh để xem giải thích và đoạn chứa đáp án.';
-    return `<div class="bd-say rl-say">${A.cam(mood, 56)}<p>${A.buddyName()}: <b>${esc(head)}</b> ${esc(tail)}</p></div>`;
+    return `<div class="bd-say rl-say mx-0 my-0.5">${A.cam(mood, 56)}<p>${A.buddyName()}: <b>${esc(head)}</b> ${esc(tail)}</p></div>`;
   };
   /* Giải thích từng câu (thi thử): cùng kiểu với lời giải ở Luyện tập */
   rl.explain = (ok, letter, ex, blank, extra) => `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="fbs-res">${ok ? `${icon.check(18)} Chính xác: <b>${esc(letter)}</b>` : `${icon.x(18)} ${blank ? 'Chưa làm. ' : ''}Đáp án đúng: <b>${esc(letter)}</b>`}</div>${ex ? `<div class="qx-say">${A.cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${esc(ex)}</p></div>` : ''}${extra || ''}</div>`;

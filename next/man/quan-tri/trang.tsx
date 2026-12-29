@@ -14,7 +14,7 @@ export function tabHead(cx?: any) {
     <>
       {crumbHtml(items)}
       {cx.tabs ? (
-        <nav className="st-tabs qtr-tabs" data-tour-at="tabs" aria-label={chuoi`Các phần của ${cx.chain[cx.chain.length - 1][0]}`}>
+        <nav className="st-tabs qtr-tabs [&_a]:[transition:transform_.1s_ease-out,background-color_.12s,box-shadow_.1s,filter_.12s] [&_a:active]:[transform:scale(.95)]" data-tour-at="tabs" aria-label={chuoi`Các phần của ${cx.chain[cx.chain.length - 1][0]}`}>
           {cx.tabs.map(([l, h]: any, i: any) => (
             <a key={i} href={h} className={i === cx.act ? 'on' : ''} aria-current={i === cx.act ? 'page' : undefined}>
               {l}
@@ -48,7 +48,7 @@ export function modHub() {
           const m = M[id] || {},
             t = Qt.MOD_TABS[id] || [];
           return (
-            <a key={iK} className="qtr-card qtr-link qtr-mod" href={Qt.modTabs(id)[0][1]}>
+            <a key={iK} className="qtr-card qtr-link qtr-mod h-full" href={Qt.modTabs(id)[0][1]}>
               <div>
                 <h3>
                   {m.name || id} {m.tam ? <span className="tag t-gray">Tạm khóa</span> : null}
@@ -57,7 +57,7 @@ export function modHub() {
                   {String(m.desc || '').slice(0, 110)}
                   {String(m.desc || '').length > 110 ? '…' : ''}
                 </p>
-                <p className="qtr-mod-meta">
+                <p className="flex flex-wrap gap-y-1 gap-x-3 mx-0 mt-2 mb-0 text-13 text-mute [&_span:empty]:hidden">
                   <span>{m.price != null ? (A.money ? A.money(m.price) : m.price) : ''}</span>
                   <span>{chuoi`Dùng thử ${m.trial != null ? m.trial : 0} ${m.unit || 'bài'}`}</span>
                   {t.map(([l, s]: any, iK: number) => (cnt(s) ? <span key={iK}>{chuoi`${l}: ${cnt(s)}`}</span> : null))}
@@ -103,11 +103,11 @@ export function coursesHub() {
               .map((c: any, iK: number) => {
                 const s = st(c.id);
                 return (
-                  <div key={iK} className="qtr-card qtr-mod qtr-mod-c">
+                  <div key={iK} className="qtr-card qtr-mod h-full qtr-mod-c flex flex-col gap-3 hover:border-red">
                     <a className="qtr-link" href={chuoi`#/khoa-hoc/${encodeURIComponent(c.id)}`}>
                       <div>
                         <h3>{Qt.courseName(c)}</h3>
-                        <p className="qtr-mod-meta">
+                        <p className="flex flex-wrap gap-y-1 gap-x-3 mx-0 mt-2 mb-0 text-13 text-mute [&_span:empty]:hidden">
                           {s ? (
                             <>
                               <span>{chuoi`${s.done}/${s.total || c.sessions || 0} bài có nội dung`}</span>
@@ -121,7 +121,7 @@ export function coursesHub() {
                       </div>
                       <Html h={Qt.IC.chev} />
                     </a>
-                    <div className="qtr-mod-acts">
+                    <div className="flex gap-2 flex-wrap">
                       <a className="qtr-btn ghost sm" href={s ? s.href : chuoi`#/soan/khoa-hoc/${encodeURIComponent(c.id)}`}>
                         <Html h={Qt.IC.edit} />
                         {' Soạn bài học'}
@@ -163,7 +163,7 @@ export function coursePage(cid?: any, sub?: any) {
             <p className="qtr-mute">{chuoi`Đề luyện tập và thi thử gắn với ${Qt.courseName(c)}. Bạn bấm tên đề để mở trình soạn. Muốn xem đề “Dùng chung” và đề của khóa khác, bạn vào Luyện tập hoặc Thi thử trên menu.`}</p>
           </div>
         </div>
-        <div className="qtr-cols">
+        <div className="grid grid-cols-[1fr_1fr] gap-4 max-1000:grid-cols-[1fr]">
           <section className="qtr-card">
             <div className="qtr-ch">
               <h2>Đề luyện tập</h2>
@@ -458,7 +458,7 @@ export function todoCard() {
         <p className="qtr-help">Chưa đọc được phản ánh trên máy chủ. Phản ánh gửi qua Zalo thì bạn xem ở Zalo của trung tâm.</p>
       ) : null}
       {O.need ? (
-        <div className="exp-note warn qtr-need">
+        <div className="exp-note warn qtr-need mt-3.5 flex-wrap max-700:[&_p]:flex-[1_1_calc(100%_-_40px)] [&>p]:flex-[1_1_320px]">
           <span className="exp-ic" aria-hidden="true">
             {A.icon && A.icon.info ? <Html h={A.icon.info(18)} /> : null}
           </span>
@@ -546,7 +546,7 @@ export function dash() {
           <p className="qtr-help">Khách tìm trên Google chưa thấy app. Bật xong, bạn nhớ xuất bản.</p>
         </section>
       ) : null}
-      <div className="qtr-cols">
+      <div className="grid grid-cols-[1fr_1fr] gap-4 max-1000:grid-cols-[1fr]">
         <section className="qtr-card" data-tour-at="dash-draft">
           <div className="qtr-ch">
             <h2>Thay đổi chưa xuất bản</h2>
@@ -606,7 +606,7 @@ export function dash() {
       </div>
       <section className="qtr-card" data-tour-at="dash-quick">
         <h2>Đi nhanh tới</h2>
-        <div className="qtr-quick">
+        <div className="qtr-quick grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4.5 mt-3 [&_h3]:text-[13.5px] [&_h3]:text-mute">
           <div>
             <h3>
               <Html h={Qt.IC.edit} />
@@ -649,7 +649,7 @@ export function guides() {
       <summary>
         <b>{t.title}</b>
         {t.tour && seen(t.tour) ? <span className="qtr-tag grn">Đã xem hướng dẫn</span> : null}
-        <span className="qtr-cnt">{chuoi`${(t.steps || []).length} bước`}</span>
+        <span className="text-13 text-faint mr-auto">{chuoi`${(t.steps || []).length} bước`}</span>
       </summary>
       <div className="qtr-gbody">
         {t.when ? <p className="qtr-mute">{t.when}</p> : null}
@@ -695,7 +695,7 @@ export function guides() {
           </button>
         </div>
       </div>
-      <section className="qtr-card er-alert" data-tour-at="gd-limits">
+      <section className="qtr-card border-[#F2C46D] bg-[#FFF8EA] text-14" data-tour-at="gd-limits">
         <h2>Giới hạn hiện tại của bản này</h2>
         <ul className="qtr-ol">
           {(window as any).ITTS_KHO ? (
@@ -1031,7 +1031,7 @@ export function rpNote() {
   const S = A.ordAdmin ? A.ordAdmin.state() : {};
   if (S.need)
     return (
-      <div className="exp-note warn qtr-need">
+      <div className="exp-note warn qtr-need mt-3.5 flex-wrap max-700:[&_p]:flex-[1_1_calc(100%_-_40px)] [&>p]:flex-[1_1_320px]">
         <span className="exp-ic" aria-hidden="true">
           <Html h={A.icon.info(18)} />
         </span>
@@ -1106,7 +1106,7 @@ export function reports() {
       ) : null}
       <section className="qtr-card flush" data-pgl="reports">
         <div className="qtr-scroll" tabIndex={0} role="region" aria-label="Bảng, cuộn ngang để xem thêm">
-          <table className="qtr-tbl xep qtr-rp" data-tour-at="rp-table">
+          <table className="qtr-tbl xep qtr-rp [&_td]:align-top" data-tour-at="rp-table">
             <thead>
               <tr>
                 <th>Thời gian</th>
@@ -1386,7 +1386,7 @@ export function paceReport() {
     ['Dạng câu học viên làm lâu', kinds.filter((k?: any) => k.slow).length],
   ];
   const banner = sample ? (
-    <section className="qtr-card er-alert">
+    <section className="qtr-card border-[#F2C46D] bg-[#FFF8EA] text-14">
       <span className="qtr-tag amb">Số liệu mẫu</span>
       {chuoi` Vì chưa đủ lượt làm thật, bảng dưới đang dùng số liệu mẫu để bạn làm quen. Nút Sửa nội dung vẫn mở đúng câu thật. ${realS.need < 15 ? chuoi`Trên máy này đã có ${15 - realS.need}/15 lượt làm thật.` : ''} Khi app có máy chủ, số liệu của mọi học viên sẽ thay vào đây.`}
     </section>

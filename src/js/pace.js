@@ -223,7 +223,7 @@
       slow.forEach((k) => tips.push(`Dạng <b>${esc(k.name)}</b> đang cần nhiều thời gian hơn các dạng khác. ${pace.advice(k)}`));
       rushy.forEach((k) => tips.push(`Dạng <b>${esc(k.name)}</b>: ${pace.advice(k)}`));
       if (!slow.length && !rushy.length && S.kinds.some((k) => k.enough)) tips.push('Bạn làm đều tay ở mọi dạng câu. Tốt lắm!');
-      return `${head}<ul class="tm-tips">${tips.map((t) => `<li>${icon.bulb(15)}<span>${t}</span></li>`).join('')}</ul>${foot}`;
+      return `${head}<ul class="tm-tips [list-style:none] m-0 p-0 flex flex-col gap-2 [&_svg]:flex-none [&_svg]:mt-0.75 [&_svg]:text-amb [&_li]:text-15">${tips.map((t) => `<li>${icon.bulb(15)}<span>${t}</span></li>`).join('')}</ul>${foot}`;
     }
   };
   A.pace = pace;

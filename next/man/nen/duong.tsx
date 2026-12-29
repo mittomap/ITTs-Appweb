@@ -117,7 +117,7 @@ export function DuongTo({
     W = [8, 9, 10, 11].sort((a, b) => ((a - (n % a)) % a) - ((b - (n % b)) % b))[0]; /* số ô một hàng: chọn sao cho hàng cuối ít trống nhất */
   const s0 = S.find((s) => s.id === tro) || cur || S[S.length - 1],
     dong = s0 ? (
-      <div className="rd-i">
+      <div className="rd-i col-span-full ml-4 mr-4 mb-4 flex items-center gap-3 justify-between px-3.5 py-2.5 rounded-14 bg-card [&_small]:text-13 [&_small]:text-[color:var(--ink2,var(--mute))] [&_b]:text-15 [&_b]:leading-[1.35]">
         <span>
           <small>{A.uiTx('hzLesson', { n: s0.no }) + ' · ' + A.rdStt(s0, !!cur && s0.id === cur.id)}</small>
           <b>{s0.title}</b>
@@ -175,14 +175,14 @@ export function DuongTo({
   );
   return (
     <>
-      <div className={'rd-box' + (mo ? ' mo' : '')} data-rdk={ma} ref={goc as never}>
-        <div className="rd-sl rd-it" inert={mo}>
+      <div className={'rd-box col-span-full min-w-0' + (mo ? ' mo' : '')} data-rdk={ma} ref={goc as never}>
+        <div className="grid [grid-template-rows:0fr] invisible opacity-0 [transition:grid-template-rows_.38s_cubic-bezier(.3,.8,.3,1),opacity_.25s,visibility_0s_.38s] motion-reduce:[transition:none] [&>div]:min-h-0 [&>div]:min-w-0 [&>div]:overflow-hidden rd-it" inert={mo}>
           <div>{day(it, it.length)}</div>
         </div>
-        <div className="rd-sl rd-du" inert={!mo}>
+        <div className="grid [grid-template-rows:0fr] invisible opacity-0 [transition:grid-template-rows_.38s_cubic-bezier(.3,.8,.3,1),opacity_.25s,visibility_0s_.38s] motion-reduce:[transition:none] [&>div]:min-h-0 [&>div]:min-w-0 [&>div]:overflow-hidden rd-du" inert={!mo}>
           <div>
             {day(all, W)}
-            <button type="button" className="rd-gon" data-rdgon="" aria-expanded={true} onClick={doi(false)}>
+            <button type="button" className="flex items-center gap-1.5 mr-4 ml-auto -mt-1 mb-1.5 min-h-9 px-3 py-1 [border:0] rounded-full [background:none] text-acI text-14 font-bold cursor-pointer can-hover:hover:bg-[color-mix(in_srgb,var(--card)_60%,transparent)] [&_svg]:[transform:rotate(-90deg)]" data-rdgon="" aria-expanded={true} onClick={doi(false)}>
               {A.uiTx('rdFold') + ' '}
               <Icon ve="next" s={14} />
             </button>
@@ -221,7 +221,7 @@ export function DuongNho({ c, cur, chu, anChu, khoa }: { c: KhoaHoc; cur?: Bai |
   });
   if (N > 40)
     return (
-      <div className="hz-st" role="img" aria-label={chu}>
+      <div className="hz-st [container-type:inline-size] w-full max-w-[700px] flex flex-col gap-2" role="img" aria-label={chu}>
         <div className="bar">
           <i style={{ width: Math.round((d / N) * 100) + '%' }} />
         </div>
@@ -229,7 +229,7 @@ export function DuongNho({ c, cur, chu, anChu, khoa }: { c: KhoaHoc; cur?: Bai |
       </div>
     );
   return (
-    <div className="hz-st">
+    <div className="hz-st [container-type:inline-size] w-full max-w-[700px] flex flex-col gap-2">
       <ol className="rs" style={kieu({ '--w': luoi(W), '--w2': luoi(W2) })} aria-label={chu} ref={ol}>
         {[...Array(n)].map((_, i) => {
           const s = S[i],
@@ -287,7 +287,7 @@ export function bacCua(G: KhoaHoc[]): Bac[] | null {
 }
 export function BacThang({ L, dang, mood = 'happy', bam }: { L: Bac[]; dang: number; mood?: string; bam?: (c: KhoaHoc, e: MouseEvent) => void }) {
   return (
-    <ol className={'hz-stair' + (L.length < 3 ? ' mot' : '')} style={kieu({ '--n': L.length })}>
+    <ol className={'hz-stair [list-style:none] m-0 p-0 grid grid-cols-[repeat(var(--n),minmax(0,104px))] [align-items:end] gap-2.5 min-w-[calc(var(--n)*96px)] max-759:w-full max-759:min-w-0 max-759:grid-cols-[repeat(var(--n),minmax(0,1fr))] max-759:gap-1.5 [&_li]:flex [&_li]:flex-col [&_li]:items-center max-759:[&_li]:items-stretch' + (L.length < 3 ? ' mot' : '')} style={kieu({ '--n': L.length })}>
       {L.map((x, i) => {
         const cuoi = i === L.length - 1,
           ten = x.k || x.t,

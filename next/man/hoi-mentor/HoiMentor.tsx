@@ -52,7 +52,7 @@ function DauTrangMentor({ mo }: { mo: boolean }) {
   const M = A.mentor ? A.mentor() : null;
   return (
     <section className="card pad stack mq-head" data-tour-at="mq-status">
-      <div className="v-head">
+      <div className="v-head flex items-center gap-4.5">
         <Be mood="hi" s={72} />
         <div>
           <div className="eyebrow">{T('eyebrow')}</div>
@@ -62,10 +62,10 @@ function DauTrangMentor({ mo }: { mo: boolean }) {
         </div>
       </div>
       {A.mentorLimits && M && (M.total || M.unl || M.pend) ? (
-        <div className="mq-pk" data-tour-at="mq-pk">
-          <span className="mq-pk-l">{T('pkTitle')}</span>
+        <div className="mq-pk [border-top:1px_solid_var(--line)] pt-2.5 flex flex-wrap items-center gap-y-1.5 gap-x-2.5 text-13" data-tour-at="mq-pk">
+          <span className="text-faint font-semibold">{T('pkTitle')}</span>
           <Html h={A.mentorLimits()} />
-          <button className="mq-pk-buy" data-shop="mentor">
+          <button className="ml-auto [background:none] [border:0] px-0 py-0.5 text-[color:var(--red,#d81f26)] font-semibold cursor-pointer hover:underline [transition:transform_.1s_ease-out,background-color_.12s,box-shadow_.1s,filter_.12s] active:[transform:scale(.95)]" data-shop="mentor">
             {T('pkBuy')}
           </button>
         </div>
@@ -87,7 +87,7 @@ function CachDung() {
         <li>{T('how5')}</li>
       </ol>
       {Q.consent() ? (
-        <p className="muted mq-cwhen">
+        <p className="muted mx-0 mt-3 mb-0 text-13 flex gap-2.5 items-center flex-wrap">
           {T('cWhen', { d: A.fmtDate(Q.consentGet().at) })}{' '}
           <button
             type="button"
@@ -109,7 +109,7 @@ function CachDung() {
 function BanMau({ m }: { m: MayMentor }) {
   if (!Q.isDemo() || Q.api()) return null;
   return (
-    <section className="card pad mq-demo">
+    <section className="card pad mq-demo border-[1.5px] border-dashed border-line2 bg-soft2 flex flex-col gap-2.5">
       <div className="eyebrow">{T('demoTitle')}</div>
       <div className="row" style={{ gap: 10, justifyContent: 'flex-start', flexWrap: 'wrap' }}>
         <div className="seg" role="group" aria-label="Giờ trực">
@@ -205,9 +205,9 @@ function HoiMentor() {
     ),
     khoiPhong = (
       <section className="card pad stack mq-live" key="phong">
-        <div className="mq-live-h">
+        <div className="mq-live-h flex items-center justify-between gap-y-2 gap-x-4 flex-wrap [&_h2]:m-0">
           <h2>{T('liveTitle')}</h2>
-          <div className="mq-now">
+          <div className="mq-now flex flex-wrap items-center gap-y-2 gap-x-3 text-14">
             <DongTrangThai />
           </div>
         </div>
@@ -217,7 +217,7 @@ function HoiMentor() {
           </div>
         ) : null}
         {phongSau && !mo ? (
-          <details className="mq-off">
+          <details className="mq-off [&[open]>summary]:mb-2.5">
             <summary>{T('roomsShow')}</summary>
             {phong}
           </details>
@@ -247,8 +247,8 @@ function HoiMentor() {
       ) : (
         <>
           {bao.current ? (
-            <div className="card mq-nb" role="status">
-              <span className="mq-nb-i" aria-hidden="true">
+            <div className="card mq-nb flex items-center gap-2.5 px-3.5 py-2.5 [&_b]:flex-1 [&_b]:min-w-0 [&_b]:text-15" role="status">
+              <span className="grid place-items-center w-8 h-8 rounded-[50%] bg-acT text-ac flex-none" aria-hidden="true">
                 <Icon ve="chat" s={18} />
               </span>
               <b>{T('note' + bao.current)}</b>

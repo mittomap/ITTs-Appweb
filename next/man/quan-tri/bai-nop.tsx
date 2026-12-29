@@ -67,7 +67,7 @@ export function table() {
   return (
     <section className="qtr-card flush" data-pgl="hwa">
       <div className="qtr-scroll" tabIndex={0} role="region" aria-label="Bảng bài nộp, cuộn ngang để xem thêm">
-        <table className="qtr-tbl afa-tb">
+        <table className="qtr-tbl afa-tb max-700:block max-700:w-full max-700:min-w-0 max-700:[&_thead]:hidden max-700:[&_tbody]:block max-700:[&_tbody]:w-full max-700:[&_tbody]:min-w-0 max-700:[&_tr]:block max-700:[&_tr]:w-full max-700:[&_tr]:min-w-0">
           <thead>
             <tr>
               <th>Học viên</th>
@@ -183,12 +183,12 @@ export function panel(x?: any) {
           </p>
         </div>
       </div>
-      <div className="hwa-two">
+      <div className="grid grid-cols-[minmax(0,1.5fr)_minmax(280px,1fr)] gap-4 [align-items:start] max-860:grid-cols-[minmax(0,1fr)] [&_form]:flex [&_form]:flex-col [&_form]:gap-3">
         <section className="qtr-card">
           {x.de || (t && t.text) ? (
             <>
               <h2>Đề bài</h2>
-              <p className="hw-text hwa-de">{x.de || t.text}</p>
+              <p className="hw-text bg-[color:var(--qtr-soft,#F6F7F9)] rounded-12 px-3.5 py-3 mx-0 mt-0 mb-3.5">{x.de || t.text}</p>
             </>
           ) : null}
           {t && t.url && Bai.H.safe(t.url) ? (
@@ -199,7 +199,7 @@ export function panel(x?: any) {
             </p>
           ) : null}
           <h2>Bài làm</h2>
-          {x.text ? <p className="hw-text hwa-w">{x.text}</p> : null}
+          {x.text ? <p className="hw-text max-w-[70ch] leading-[1.65]">{x.text}</p> : null}
           {x.link ? (
             <p>
               <a href={Bai.H.safe(x.link)} target="_blank" rel="noopener noreferrer">
@@ -207,7 +207,7 @@ export function panel(x?: any) {
               </a>
             </p>
           ) : null}
-          {x.img ? <div className="hw-imgs" id="hwa-imgs" /> : null}
+          {x.img ? <div className="hw-imgs flex flex-wrap gap-2.5 mt-2" id="hwa-imgs" /> : null}
           {(x.old || []).length ? (
             <details>
               <summary>Các lần chấm trước</summary>
@@ -236,7 +236,7 @@ ${[o.text, o.link].filter(Boolean).join('\n')}`
             </details>
           ) : null}
           {Bai.PORTAL ? null : (
-            <details className="hwa-del">
+            <details className="mt-4 [&_summary]:cursor-pointer [&_summary]:text-14 [&_summary]:text-mute">
               <summary>Xóa theo yêu cầu của học viên</summary>
               <p className="qtr-mute">{chuoi`Xóa hẳn khỏi máy chủ, kể cả ảnh, không lấy lại được. Học viên từng nộp ở máy khác thì tìm theo tên để xóa thêm, vì mỗi máy là một mã riêng (mã này: ${x.who || ''}).`}</p>
               <div className="qtr-ra" style={css('justify-content:flex-start')}>

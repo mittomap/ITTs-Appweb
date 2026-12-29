@@ -61,14 +61,14 @@
 
     /* Khung nhận xét: các ô số liệu + danh sách câu đáng chú ý + lời khuyên */
     box(title, tiles, extra, tips) {
-      return `<section class="card pad tm-box" aria-label="${esc(title)}"><div class="tm-h">${icon.clock(18)}<b>${esc(title)}</b></div>
-        <div class="tm-tiles">${tiles.map((x) => `<div class="tm-tile${x[2] ? ' ' + x[2] : ''}"><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div>
+      return `<section class="card pad tm-box" aria-label="${esc(title)}"><div class="tm-h flex items-center gap-2 text-ink">${icon.clock(18)}<b>${esc(title)}</b></div>
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-2.5">${tiles.map((x) => `<div class="tm-tile${x[2] ? ' ' + x[2] : ''}"><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div>
         ${extra || ''}
-        <ul class="tm-tips">${tips.map((t) => `<li>${icon.bulb(15)}<span>${t}</span></li>`).join('')}</ul></section>`;
+        <ul class="tm-tips [list-style:none] m-0 p-0 flex flex-col gap-2 [&_svg]:flex-none [&_svg]:mt-0.75 [&_svg]:text-amb [&_li]:text-15">${tips.map((t) => `<li>${icon.bulb(15)}<span>${t}</span></li>`).join('')}</ul></section>`;
     },
     slowList(S) {
       const L = S.slow.slice(0, 5); if (!L.length) return '';
-      return `<div class="tm-slow"><small>Câu tốn nhiều thời gian nhất</small><div>${L.map((r) => `<span class="${r.ok ? 'ok' : 'no'}">Câu ${r.no} · ${mmss(r.t)} ${r.ok ? icon.check(14) : icon.x(14)}</span>`).join('')}</div></div>`;
+      return `<div class="tm-slow [&_small]:text-[12.5px] [&_small]:font-semibold [&_small]:text-mute [&_div]:flex [&_div]:flex-wrap [&_div]:gap-1.5 [&_div]:mt-1.5 [&_span]:gap-1.5"><small>Câu tốn nhiều thời gian nhất</small><div>${L.map((r) => `<span class="${r.ok ? 'ok' : 'no'}">Câu ${r.no} · ${mmss(r.t)} ${r.ok ? icon.check(14) : icon.x(14)}</span>`).join('')}</div></div>`;
     },
 
     /* Nhận xét cho cả bài Thi thử: bảng thời gian từng phần + lời khuyên chung (tối đa 4 ý) */
@@ -87,10 +87,10 @@
       if (!tips.length) tips.push('Bạn chia thời gian giữa các phần hợp lý. Lần sau, bạn thử để dư 3–5 phút mỗi phần để soát lại bài nhé.');
       const pass = R.pass.map((p, i) => `Bài ${i + 1}: ${p.t ? mmss(p.t) + ', ' : ''}đúng ${p.r}/${p.n}`).join('<br>');
       const wsub = W.tasks.map((x, i) => `Task ${i + 1}: ${x.t ? mmss(x.t) + ' · ' : ''}${x.w}/${x.min} từ`).join('<br>');
-      return `<section class="card pad tm-box" aria-label="Nhận xét thời gian làm bài"><div class="tm-h">${icon.clock(18)}<b>Nhận xét thời gian làm bài</b></div>
-        <div class="table-wrap"><table class="tm-tab"><tbody>${row('Nghe', Ls.used, Ls.limit, `${Ls.n - Ls.blank.length}/${Ls.n} câu đã làm${Ls.flips.length ? ` · ${Ls.flips.length} câu đổi đúng thành sai` : ''}`)}${row('Đọc', R.S.used, R.S.limit, pass)}${row('Viết', W.used, W.limit, wsub)}</tbody></table></div>
+      return `<section class="card pad tm-box" aria-label="Nhận xét thời gian làm bài"><div class="tm-h flex items-center gap-2 text-ink">${icon.clock(18)}<b>Nhận xét thời gian làm bài</b></div>
+        <div class="table-wrap"><table class="tm-tab w-full [border-collapse:collapse] text-14 [&_th]:w-17.5 [&_td:nth-child(2)]:whitespace-nowrap [&_td:last-child]:text-mute"><tbody>${row('Nghe', Ls.used, Ls.limit, `${Ls.n - Ls.blank.length}/${Ls.n} câu đã làm${Ls.flips.length ? ` · ${Ls.flips.length} câu đổi đúng thành sai` : ''}`)}${row('Đọc', R.S.used, R.S.limit, pass)}${row('Viết', W.used, W.limit, wsub)}</tbody></table></div>
         ${A.tm.slowList(R.S).replace('Câu tốn nhiều thời gian nhất', 'Câu Đọc tốn nhiều thời gian nhất')}
-        <ul class="tm-tips">${tips.slice(0, 4).map((t) => `<li>${icon.bulb(15)}<span>${t}</span></li>`).join('')}</ul></section>`;
+        <ul class="tm-tips [list-style:none] m-0 p-0 flex flex-col gap-2 [&_svg]:flex-none [&_svg]:mt-0.75 [&_svg]:text-amb [&_li]:text-15">${tips.slice(0, 4).map((t) => `<li>${icon.bulb(15)}<span>${t}</span></li>`).join('')}</ul></section>`;
     },
 
     /* Nhận xét cho một bài Luyện tập có bộ đếm */

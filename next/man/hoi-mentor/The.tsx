@@ -33,7 +33,7 @@ function LuotVuaXong({ m, d }: P) {
     );
   if (L.status === 'done')
     return (
-      <div className="mup-ok mq-note-ok">
+      <div className="mup-ok mq-note-ok flex gap-2 items-start text-14">
         <Icon ve="check" s={16} />{' '}
         <span>
           {noi(
@@ -178,7 +178,7 @@ function DangXepHang({ m, d, e }: P & { e: Luot }) {
         </div>
       ) : null}
       {kemPhong ? (
-        <p className="mq-wantnow">
+        <p className="flex items-center gap-2 text-mute text-14 [&_b]:text-ink">
           <Icon ve="video" s={16} />{' '}
           <span>
             <CauDam khoa="wRoom" o="room">
@@ -188,7 +188,7 @@ function DangXepHang({ m, d, e }: P & { e: Luot }) {
           </span>
         </p>
       ) : null}
-      <div className="mq-q">
+      <div className="mq-q flex flex-col items-start gap-2 px-3.5 py-3 rounded-12 bg-soft2 border border-line [&_p]:whitespace-pre-line [&_p]:text-15">
         <NoiDungHoi e={e} />
       </div>
       <DongMic />
@@ -244,8 +244,8 @@ const DemGoi = ({ e }: { e: Luot }) => {
 function DenLuot({ m, e }: { m: MayMentor; e: Luot }) {
   const lan = C().maxCalls || 2;
   return (
-    <section className="card pad stack mq-call" data-tour-at="mq-main">
-      <div className="v-head">
+    <section className="card pad stack mq-call bg-[color-mix(in_srgb,var(--redT)_60%,var(--card,#fff))]" data-tour-at="mq-main">
+      <div className="v-head flex items-center gap-4.5">
         <Be mood="combo" s={72} />
         <div>
           <div className="eyebrow">{T('cEyebrow', { n: e.calls, m: lan })}</div>
@@ -270,8 +270,8 @@ function VaoLai({ m, e }: { m: MayMentor; e: Luot }) {
   const trong = Q.noQ(e.text) && !(e.files || []).length && !(e.ctx && (e.ctx.where || e.ctx.q)) && (!e.skill || e.skill === T('skillAny'));
   return (
     <>
-      <section className="card pad stack mq-call" data-tour-at="mq-main">
-        <div className="v-head">
+      <section className="card pad stack mq-call bg-[color-mix(in_srgb,var(--redT)_60%,var(--card,#fff))]" data-tour-at="mq-main">
+        <div className="v-head flex items-center gap-4.5">
           <Be mood="combo" s={72} />
           <div>
             <div className="eyebrow">{T('zLinkEyebrow', { room: Q.roomLabel(phongCua(e.room)) })}</div>
@@ -289,7 +289,7 @@ function VaoLai({ m, e }: { m: MayMentor; e: Luot }) {
         </div>
       </section>
       {trong ? null : (
-        <section className="card pad mq-q">
+        <section className="card pad mq-q flex flex-col items-start gap-2 px-3.5 py-3 rounded-12 bg-soft2 border border-line [&_p]:whitespace-pre-line [&_p]:text-15">
           <div className="eyebrow">{T('qSent')}</div>
           <NoiDungHoi e={e} trong="qNoneH" />
         </section>

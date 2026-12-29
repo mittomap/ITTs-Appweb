@@ -20,7 +20,8 @@ if (require.main !== module) return; /* bản Next (next/scripts/chuan-bi.mjs) c
 const dau = manDau(V);
 /* Tên các gói nằm ngay đầu gói mở đầu (build.sh ghi vào) */
 const GOI = JSON.parse((R(`dist/hv-${V}.js`).match(/window\.ITTS_GOI\s*=\s*(\{[^}]*\})/) || [])[1].replace(/([{,])\s*("?)([\w-]+)\2\s*:/g, '$1"$3":'));
-const css = (h) => h.replace(/src\/css\/app\.css\?v=\d+/g, `dist/app-${V}.css?v=${V}`);
+/* dist/app-<V>.css đã gộp sẵn tien-ich.css (lớp Tailwind) */
+const css = (h) => h.replace(/<link rel="stylesheet" href="src\/css\/tien-ich\.css[^>]*>\n/, '').replace(/src\/css\/app\.css\?v=\d+/g, `dist/app-${V}.css?v=${V}`);
 let idx = css(cat(R('dev.html'), /<script src="src\/js\//, [tag('hv').replace('<script', '<script fetchpriority="high"')]));
 idx = idx.replace(/<script src="content-data\.js/, () => (dau ? `<template id="man-dau">${dau}</template>\n` : '') + som(GOI) + '\n<script src="content-data.js');
 fs.writeFileSync(path.join(GOC, 'index.html'), idx);

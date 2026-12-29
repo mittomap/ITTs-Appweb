@@ -10,7 +10,7 @@ const nho = { fontSize: 14 },
 
 function Muc({ id, ve, ten, mo, children }: { id: string; ve: string; ten: string; mo?: boolean; children: ReactNode }) {
   return (
-    <details className="pf-sec" id={id} open={mo}>
+    <details className="pf-sec [&>summary]:[list-style:none]" id={id} open={mo}>
       <summary className="hb-row">
         <span className="hw-ic" aria-hidden="true">
           <Icon ve={A.icon[ve] ? ve : 'gear'} s={18} />
@@ -20,7 +20,7 @@ function Muc({ id, ve, ten, mo, children }: { id: string; ve: string; ten: strin
         </span>
         <Icon ve="next" s={16} />
       </summary>
-      <div className="stack pf-body">{children}</div>
+      <div className="stack px-1 pt-3.5 pb-2.5">{children}</div>
     </details>
   );
 }
@@ -73,8 +73,8 @@ function DauHoSo({ sua, doi }: { sua: boolean; doi: () => void }) {
     u = A.auth ? A.auth.user() : null,
     t = A.targetField();
   return (
-    <section className="card pad pf-head">
-      <span className="avatar">{(p.name || 'B').trim().charAt(0).toUpperCase()}</span>
+    <section className="card pad pf-head flex items-center gap-4.5 flex-wrap max-759:gap-3.5 [&>div:nth-child(2)]:flex-1 [&>div:nth-child(2)]:min-w-0">
+      <span className="avatar w-18 h-18 rounded-[50%] bg-acT text-acI grid place-items-center text-28 font-bold flex-none">{(p.name || 'B').trim().charAt(0).toUpperCase()}</span>
       <div>
         <h2 style={{ fontSize: 22 }}>{p.name || 'Học viên The Tutors'}</h2>
         <p className="muted pf-goal">{t.set ? `Mục tiêu ${t.exam} ${t.val}` : A.uiTx('noGoal')}</p>
@@ -85,7 +85,7 @@ function DauHoSo({ sua, doi }: { sua: boolean; doi: () => void }) {
         ) : null}
         <Html h={A.titles ? A.titles.chip() : ''} />
       </div>
-      <div className="pf-acts">
+      <div className="pf-acts flex items-center gap-2 max-759:flex-[1_0_100%]">
         <button className="btn b-o btn-sm" data-act="pfedit" aria-expanded={sua} onClick={doi}>
           <Icon ve={sua ? 'check' : 'pen'} s={16} />
           {' ' + (sua ? A.uiTx('profEditDone', {}) || 'Xong' : A.uiTx('profEditBtn', {}) || 'Cập nhật thông tin')}
@@ -157,7 +157,7 @@ function FormThongTin() {
           type="date"
           phu={
             A.hien('lotrinh') ? (
-              <a className="pf-plan" href="#/lo-trinh">
+              <a className="text-13 font-semibold no-underline mt-0.5" href="#/lo-trinh">
                 Xem lộ trình đến ngày thi ›
               </a>
             ) : null
@@ -226,10 +226,10 @@ function LienHe() {
           {`Cần hỗ trợ về khóa học, thanh toán hay đăng ký thi, bạn gọi hoặc nhắn cho ${C.brand || 'trung tâm'}.`}
         </p>
       </div>
-      <div className="co-kv">
+      <div className="co-kv flex-1 min-w-60 flex flex-col max-600:min-w-full">
         {dong.map(([k, v]) =>
           v ? (
-            <div key={k} className="co-kv-r">
+            <div key={k} className="co-kv-r grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2.5 px-0 py-2 [border-bottom:1px_solid_var(--line)] text-14">
               <span>{k}</span>
               <b>{v}</b>
             </div>
@@ -344,7 +344,7 @@ function HoSo() {
             </p>
           ) : null}
         </div>
-        <div className="hb-l">
+        <div className="flex flex-col gap-1.5 w-full">
           {A.auth && A.auth.canPass ? (
             <button type="button" className="hb-row" data-passdlg="">
               <span className="hw-ic" aria-hidden="true">
@@ -401,7 +401,7 @@ function HoSo() {
         </div>
       </section>
       {A.SHOW_ADMIN_LINK ? (
-        <a className="pf-adm" href="admin.html">
+        <a className="flex items-center justify-center gap-2 p-3 border border-dashed border-line2 rounded-12 text-mute no-underline text-14 font-semibold min-760:hidden" href="admin.html">
           <Icon ve="gear" s={18} />
           {' Trang quản trị'}
         </a>

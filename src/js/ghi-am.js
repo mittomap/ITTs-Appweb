@@ -18,8 +18,8 @@
     },
     stop(cb) { const r = now; now = null; if (!r) return; r.live = false; r.cb = cb; if (r.m && r.m.state !== 'inactive') r.m.stop(); },
     has: (key) => !!Q[key],
-    html: (key) => (Q[key] ? `<div class="ghi"><span>${U('ghiPlay')}</span><audio controls src="${Q[key]}"></audio></div>` : off ? `<p class="muted ghi-off">${U(off)}</p>` : ''),
+    html: (key) => (Q[key] ? `<div class="ghi"><span>${U('ghiPlay')}</span><audio controls src="${Q[key]}"></audio></div>` : off ? `<p class="muted text-14 mt-2">${U(off)}</p>` : ''),
     /* Xem lại cả phần: L = [{ t: câu hỏi, k: khóa, s: bài mẫu }] */
-    list: (L) => `<p class="muted">${U(L.some((x) => Q[x.k]) ? 'ghiKeep' : 'ghiEmpty')}</p><div class="spk-rv">${L.map((x, i) => `<div class="card pad stack"><b>${i + 1}. ${A.esc(x.t)}</b>${Q[x.k] ? A.ghi.html(x.k) : ''}${x.s ? `<details class="mk-tr"><summary>${U('ghiSample')}</summary><div class="transcript">${A.esc(x.s)}</div></details>` : ''}</div>`).join('')}</div>`
+    list: (L) => `<p class="muted">${U(L.some((x) => Q[x.k]) ? 'ghiKeep' : 'ghiEmpty')}</p><div class="grid gap-2 w-full text-left">${L.map((x, i) => `<div class="card pad stack"><b>${i + 1}. ${A.esc(x.t)}</b>${Q[x.k] ? A.ghi.html(x.k) : ''}${x.s ? `<details class="mk-tr"><summary>${U('ghiSample')}</summary><div class="transcript">${A.esc(x.s)}</div></details>` : ''}</div>`).join('')}</div>`
   };
 })(window.App);

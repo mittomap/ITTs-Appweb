@@ -45,7 +45,8 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 | `src/js/data/courses.js`, `roadmap.js` | Trang bán (cấu trúc trường) | Thêm khóa, lộ trình của kỳ thi mình; thêm trường mới thì báo luồng trang bán |
 | `src/js/data/settings.js`, `src/js/content.js` (`KEYS`, `SHAPE`) | Nền chung, quản trị | Thêm khóa mới có mặc định; không đổi khóa cũ |
 | `src/admin/admin.js` | Quản trị (phần `mq*` của Hỏi Mentor); phần vẽ ở `next/man/quan-tri/` | Thêm dòng `SECTIONS`; trang dài để ở file riêng |
-| `src/css/app.css` | Nền chung | Thêm một khối có chú thích tên luồng, tiền tố class riêng |
+| `src/css/app.css` | Nền chung | Chỉ cho thành phần dùng chung, kiểu theo ngữ cảnh, chuyển động: thêm một khối có chú thích tên luồng, tiền tố class riêng. Còn lại ghi lớp Tailwind tại chỗ (`docs/17-tailwind.md`) |
+| `src/css/tailwind.css` | Nền chung | Bảng màu, cỡ chữ, bo góc, mốc màn hình của Tailwind; thêm trị mới thì thêm một dòng |
 | `src/js/app.js`, `routes.js`, `src/thu-tu-ma.json` | Nền chung | Thêm route, `A.url.*`, thứ tự nạp mã |
 | `src/js/views/plan.js` (chỉ phần tính, màn ở `next/man/lo-trinh/`), `practice.js`, `mix.js`, `mock.js`, `mock-a2.js` (chỉ phần tính, màn ở `next/man/luyen-tap/`, `next/man/thi-thu/`) | Học VSTEP, APTIS | TOEIC chỉ sửa chỗ viết cứng kỳ thi, thang mục tiêu; đề TOEIC nằm riêng ở `mock-sets.js`, `mock-toeic.js` |
 | `next/man/bai-hoc/` (màn học), `qt.js`, `qt-them.js` | Học VSTEP, APTIS | TOEIC gọi `A.qt`; cần sửa `qt.js` thì thử lại cả bài VSTEP, APTIS |
@@ -97,6 +98,8 @@ Docs riêng của luồng ghi ở cuối file luồng.
 | Trạng thái bàn giao, nơi đang chạy | docs/01 |
 
 ## 7. Tiền tố class
+
+Giao diện viết bằng lớp Tailwind, luật và chỗ còn CSS viết tay: `docs/17-tailwind.md`. Tiền tố dưới đây cho lớp viết tay và tên làm móc.
 
 `qt-` dạng câu hỏi, `qtr-` trang quản trị và Cổng Mentor, `st-` trình soạn, `tour-` `tp-` tour, `gb-` sổ tay ảnh. Tên trạng thái (`cur`, `on`, `ok`, `sel`...) không đặt kiểu bố cục đứng một mình, hộp mới dùng tên có đuôi riêng (`.cur-box`), kiểm bằng `scripts/lop-chung-test.js`. Không dùng `ad-`, `ads`, `banner`. Chi tiết: `docs/luong/quan-tri.md`.
 

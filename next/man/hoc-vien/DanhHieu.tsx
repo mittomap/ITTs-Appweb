@@ -13,11 +13,11 @@ function The({ t, ngay, deo }: { t: DanhHieuST; ngay?: string; deo: boolean }) {
     ruot = (
       <>
         <Huy t={t} s={64} mo={!ngay} />
-        <span className="tt-tx">
+        <span className="flex flex-col gap-1 flex-1 [&_b]:text-16 [&_b]:leading-[1.3] [&_small]:text-13 [&_small]:text-mute [&_small]:leading-[1.45]">
           <b>{t.title}</b>
           <small>{ngay ? t.desc || '' : T.how(t)}</small>
           {ngay ? (
-            <span className="tt-meta">
+            <span className="tt-meta flex flex-wrap gap-2 items-center text-12 mt-0.5">
               {deo ? (
                 <span className="tag t-grn">
                   <Icon ve="check" s={13} /> Đang đeo
@@ -26,7 +26,7 @@ function The({ t, ngay, deo }: { t: DanhHieuST; ngay?: string; deo: boolean }) {
               <span className="muted">{`Nhận ngày ${A.fmtDate(new Date(ngay))}`}</span>
             </span>
           ) : (
-            <span className="tt-prog">
+            <span className="tt-prog flex flex-col gap-1 text-12 mt-0.5">
               <span className="bar">
                 <i style={{ width: `${Math.round(p!.p * 100)}%` }} />
               </span>
@@ -61,10 +61,10 @@ function DanhHieu() {
     nhom = (ten: string, L: DanhHieuST[], tour: boolean) =>
       L.length ? (
         <section className="stack" style={{ gap: 10 }} data-tour-at={tour ? 'titles-grid' : undefined}>
-          <h3 className="tt-h">
+          <h3 className="text-16 flex gap-2 items-baseline">
             {ten} <span className="muted">{L.length}</span>
           </h3>
-          <div className="tt-grid">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-3 max-640:grid-cols-[1fr]">
             {L.map((t) => (
               <The key={t.id} t={t} ngay={got[t.id]} deo={wear === t.id} />
             ))}
@@ -73,7 +73,7 @@ function DanhHieu() {
       ) : null;
   return (
     <>
-      <section className="hero tt-hero" data-tour-at="titles-wear">
+      <section className="hero tt-hero [&_p]:mt-0 [&_p]:max-w-[100ch] max-640:[&_p]:text-14" data-tour-at="titles-wear">
         <div className="tt-hero-m">{dang ? <Huy t={dang} s={96} /> : gan ? <Huy t={gan} s={96} mo /> : null}</div>
         <div className="stack" style={{ gap: 6 }}>
           <div className="eyebrow">{dang ? 'Danh hiệu đang đeo' : 'Bộ sưu tập danh hiệu'}</div>
@@ -91,7 +91,7 @@ function DanhHieu() {
               'Khi học xong một bài, xong chặng hay đạt điểm thi thử, bạn sẽ nhận được danh hiệu.'
             )}
           </p>
-          <div className="tt-count">
+          <div className="tt-count flex items-center gap-2.5 text-14 text-mute mt-1.5 max-w-[420px] [&_b]:text-ink">
             <span className="bar">
               <i style={{ width: `${ds.length ? Math.round((co.length / ds.length) * 100) : 0}%` }} />
             </span>

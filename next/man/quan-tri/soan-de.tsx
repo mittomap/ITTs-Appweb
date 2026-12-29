@@ -50,7 +50,7 @@ export function testBody(T?: any, tp?: any, r?: any, go?: any) {
     const Q = T.qs[qi],
       qk = Q && Q.kind ? Q.kind : 'mc';
     const qsel = (
-      <div className="st-kind">
+      <div className="st-kind [&_label]:font-semibold [&_label]:text-[12.5px] [&_label]:text-mute [&_select]:font-semibold">
         <label>Dạng câu</label>
         <Chon className="st-in" data-subkind={PA(qp)}>
           {St.SUBK.map((x: any, iK: number) => (
@@ -65,7 +65,7 @@ export function testBody(T?: any, tp?: any, r?: any, go?: any) {
     if (T.qs.length)
       body.push(
         <Fragment key={body.length}>
-          <div className="st-pageh">
+          <div className="st-pageh flex items-center gap-3 flex-wrap [&_h2]:text-17 [&_h2]:m-0">
             <h2>{chuoi`Câu ${qi + 1}`}</h2>
           </div>
           {card(
@@ -170,7 +170,7 @@ export function mixBody(T?: any, tp?: any, r?: any) {
       </section>
       {B ? (
         <>
-          <div className="st-pageh">
+          <div className="st-pageh flex items-center gap-3 flex-wrap [&_h2]:text-17 [&_h2]:m-0">
             <h2>
               {chuoi`Phần ${bi + 1} `}
               <small className="st-mute">{chuoi`· ${St.SKN[B.skill] || ''}`}</small>
@@ -196,7 +196,7 @@ export function practiceMain() {
     inG = (t?: any) => St.courseOfT(t) === cg;
   /* VSTEP, APTIS: đề Luyện tập do app trích từ đề Thi thử (de-luyen.js), không nằm trong W.PRACTICE nên phải nói rõ vì sao thấy 0 đề */
   const trich = /vstep|aptis/i.test(String(cg)) && (
-    <p className="st-note" data-trich="">
+    <p className="mx-0 mt-0 mb-3.5 px-3.5 py-3 rounded-12 bg-soft2 text-14 leading-[1.5] max-w-[80ch]" data-trich="">
       Đề Luyện tập VSTEP, APTIS app tự trích từ <a href={St.H.t()}>đề Thi thử</a>, nên con số ở đây chỉ đếm đề soạn thêm. Muốn sửa câu thì sửa ở đề Thi thử. Chọn đề nào làm đề mini, đề nào để dành thì vào{' '}
       <a href="#/quy-tac-hoc">Quy tắc học</a>.
     </p>
@@ -209,9 +209,9 @@ export function practiceMain() {
           'Đề luyện của khóa này theo từng kỹ năng, và đề Tổng hợp trộn nhiều dạng bài. Chọn khóa khác ở cây bên trái; mỗi đề đổi được khóa ở mục Thuộc khóa.',
         )}
         {trich}
-        <div className="st-cards">
+        <div className="st-cards grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3">
           {St.skillsOf(cg).map(([k, n]: any, iK: number) => (
-            <a key={iK} className="st-ccard" href={St.H.l(k)} data-pc={cg}>
+            <a key={iK} className="st-ccard flex flex-col gap-1.5 p-4 rounded-14 border border-line bg-card no-underline text-ink hover:border-red" href={St.H.l(k)} data-pc={cg}>
               <span className="st-pill">{n}</span>
               <b>{chuoi`${W.PRACTICE.filter((t?: any) => t.skill === k && inG(t)).length} đề`}</b>
               <small>{chuoi`${W.PRACTICE.filter((t?: any) => t.skill === k).length} đề ở mọi khóa`}</small>
@@ -229,7 +229,7 @@ export function practiceMain() {
         {trich}
         {card(
           'Các đề ' + St.SKN[r.sk],
-          <div className="st-sess">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-2">
             {list0.map(([t, i]: any, iK: number) => {
               const e = St.errAt(St.H.l(r.sk, i));
               return (
@@ -338,7 +338,7 @@ export function mockMain() {
         )}
         {card(
           'Các đề thi thử',
-          <div className="st-sess">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-2">
             {W.MOCKS.map((T?: any, i?: any) => [T, i])
               .filter(([T]: any) => St.courseOfT(T) === cg)
               .map(([T, i]: any, iK: number) => {
@@ -362,12 +362,12 @@ export function mockMain() {
                   </a>
                 );
               })}
-            <div className="st-add st-add-ses">
+            <div className="st-add relative st-add-ses">
               <button type="button" className="st-ses st-new" data-menu="" aria-haspopup="true">
                 <Ic k="plus" />
                 <span>Thêm đề</span>
               </button>
-              <div className="st-menu" role="menu">
+              <div className="st-menu hidden absolute z-20 top-[calc(100%_+_6px)] left-0 w-82.5 max-h-[420px] overflow-auto bg-card border border-line rounded-12 [box-shadow:0_14px_40px_rgba(0,0,0,.16)] p-1.5 [&_button:hover]:bg-soft2 [&_b]:wrap-anywhere [&_small]:wrap-anywhere" role="menu">
                 <button type="button" role="menuitem" data-sa="addmock" data-k="vstep" data-cid={cg}>
                   <b>Đề VSTEP 4 kỹ năng</b>
                   <small>Nghe, Đọc, Viết, Nói; bắt đầu với 1 câu mỗi phần</small>
@@ -427,7 +427,7 @@ export function mockMain() {
                 : T.S.length + ' câu',
         ])
     ).map(([i, n, sub]: any, iK: number) => (
-      <a key={iK} className={chuoi`st-sk${r.sec === i ? ' on' : ''}`} href={St.H.t(r.mi, i)}>
+      <a key={iK} className={chuoi`st-sk relative flex-[1_1_150px] flex flex-col gap-0.5 px-3.5 py-3 rounded-12 border-[1.5px] border-line bg-card no-underline text-ink [font:inherit] cursor-pointer text-left [&.on]:border-red [&.on]:bg-[color-mix(in_srgb,var(--red)_5%,var(--card))] [&_b]:text-15 [&_small]:text-faint${r.sec === i ? ' on' : ''}`} href={St.H.t(r.mi, i)}>
         <b>{n}</b>
         <small>{sub}</small>
         {St.errAt(St.H.t(r.mi, i)) ? <i className="st-e">{St.errAt(St.H.t(r.mi, i))}</i> : null}
@@ -446,10 +446,10 @@ export function mockMain() {
           : 'Đề VSTEP · Nghe, Đọc, Viết, Nói',
         <span className="st-pill">{chuoi`ĐỀ ${T.no || r.mi + 1}`}</span>,
       )}
-      <div className="st-sks" data-tour-at="st-skills">
+      <div className="flex gap-2 flex-wrap" data-tour-at="st-skills">
         {skillTabs}
         {T.secs && T.secs.length < (String(T.exam || '').toUpperCase() === 'APTIS' ? 5 : 3) ? (
-          <button type="button" className="st-sk st-new" data-sa="adda2sec" data-i={r.mi}>
+          <button type="button" className="st-sk relative flex-[1_1_150px] flex flex-col gap-0.5 px-3.5 py-3 rounded-12 border-[1.5px] border-line bg-card no-underline text-ink [font:inherit] cursor-pointer text-left [&.on]:border-red [&.on]:bg-[color-mix(in_srgb,var(--red)_5%,var(--card))] [&_b]:text-15 [&_small]:text-faint st-new" data-sa="adda2sec" data-i={r.mi}>
             <Ic k="plus" />
             <small>Thêm kỹ năng</small>
           </button>
@@ -478,11 +478,11 @@ export function vstepSec(T?: any, mp?: any, r?: any) {
   if (sec === 0) {
     const part = Math.min(r.part || 0, 2);
     const tabs = (
-      <nav className="st-ptabs">
+      <nav className="st-ptabs flex gap-1 flex-wrap [border-bottom:1px_solid_var(--line)] pb-0">
         {['Phần 1 · Thông báo ngắn', 'Phần 2 · Hội thoại', 'Phần 3 · Bài nói'].map((t: any, i: any) => (
           <a key={i} href={go(i)} className={i === part ? 'on' : ''}>
             {t}
-            {St.errAt(go(i)) ? <i className="st-dot" /> : null}
+            {St.errAt(go(i)) ? <i className="inline-block w-1.75 h-1.75 rounded-[50%] bg-amb ml-1.25 [vertical-align:2px]" /> : null}
           </a>
         ))}
       </nav>
@@ -594,7 +594,7 @@ export function vstepSec(T?: any, mp?: any, r?: any) {
       const qi = Math.min(r.grp || 0, Math.max(0, P.qs.length - 1)),
         qp = pp.concat('qs', qi);
       h.push(
-        <div key={h.length} className="st-split">
+        <div key={h.length} className="st-split [&>div]:flex [&>div]:flex-col [&>div]:gap-3.5">
           {card(
             'Bài đọc ' + (pi + 1),
             <>
@@ -757,7 +757,7 @@ export function a2Sec(T?: any, mp?: any, r?: any) {
       {text(pp.concat('title'), 'Tên phần')}
       <div className="st-f">
         <label>Dạng</label>
-        <div className="st-ro">{ptName(P)}</div>
+        <div className="min-h-9.5 flex items-center px-2.5 py-0 rounded-9 bg-soft2 font-semibold">{ptName(P)}</div>
       </div>
       {text(pp.concat('note'), 'Hướng dẫn', { wide: true, area: true, rows: 2 })}
     </Fragment>,

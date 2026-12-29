@@ -67,15 +67,15 @@ function GioHang() {
   return (
     <>
       {don}
-      <div className="co-grid">
-        <section className="card pad stack co-main">
+      <div className="co-grid grid grid-cols-[minmax(0,1fr)_340px] gap-5 [align-items:start] max-1023:grid-cols-[1fr]">
+        <section className="card pad stack co-main gap-5">
           <div>
             <h2 style={T18}>{`${L.length} khóa trong giỏ`}</h2>
             <p className="muted" style={T14}>
               Bạn chọn gói cho từng khóa. Mã giới thiệu nhập ở bước thanh toán và dùng cho cả đơn.
             </p>
           </div>
-          <div className="co-items">
+          <div className="flex flex-col gap-2.5">
             {L.map((m) => (
               <DongKhoa
                 key={m.cid}
@@ -94,7 +94,7 @@ function GioHang() {
             ))}
           </div>
           <HoanTien />
-          <div className="row er-nav">
+          <div className="row er-nav [border-top:1px_solid_var(--line)] pt-4">
             <a className="btn b-o" href={A.url.courses()}>
               Chọn thêm khóa
             </a>
@@ -103,14 +103,14 @@ function GioHang() {
             </button>
           </div>
         </section>
-        <aside className="card pad stack co-sum">
+        <aside className="card pad stack co-sum sticky top-[var(--dinh,84px)] gap-3.5 max-1023:static">
           <h2 style={T18}>Tạm tính</h2>
-          <div className="co-lines">
+          <div className="flex flex-col gap-2.5">
             {O.lines.map((x, i) => (
               <DongTien key={i} ten={x.course} phu={x.name === x.course ? x.sub : x.name} x={x} />
             ))}
           </div>
-          <div className="co-tot">
+          <div className="co-tot flex flex-col gap-1.5 [border-top:1px_solid_var(--line)] pt-3 text-14">
             <div className="co-sumrow">
               <span>Tổng</span>
               <b>{A.money(O.total)}</b>

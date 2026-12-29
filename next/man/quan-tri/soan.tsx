@@ -54,7 +54,7 @@ function duongDan() {
 
 function ketQuaTim() {
   const q = St.fold1(St.findQ).trim();
-  if (q.length < 2) return <p className="st-mute st-findn">Gõ ít nhất 2 chữ.</p>;
+  if (q.length < 2) return <p className="st-mute text-12 px-4 pt-1 pb-1.5 m-0">Gõ ít nhất 2 chữ.</p>;
   const hits: any = [];
   St.findIndex().some((it?: any) => {
     const f = St.fold1(it.t),
@@ -66,10 +66,10 @@ function ketQuaTim() {
     }
     return hits.length >= 60;
   });
-  if (!hits.length) return <p className="st-mute st-findn">{chuoi`Không thấy “${St.findQ}”.`}</p>;
+  if (!hits.length) return <p className="st-mute text-12 px-4 pt-1 pb-1.5 m-0">{chuoi`Không thấy “${St.findQ}”.`}</p>;
   return (
     <>
-      <p className="st-mute st-findn">{chuoi`${hits.length >= 60 ? 'Hơn 60' : hits.length} kết quả · bấm để mở đúng chỗ`}</p>
+      <p className="st-mute text-12 px-4 pt-1 pb-1.5 m-0">{chuoi`${hits.length >= 60 ? 'Hơn 60' : hits.length} kết quả · bấm để mở đúng chỗ`}</p>
       {hits.map((h: any, iK: number) => (
         <a key={iK} className="st-hit" href={h.hash} data-find={St.findQ}>
           <b>{h.label}</b>
@@ -152,7 +152,7 @@ function cay() {
           });
       });
       h.push(
-        <button key={h.length} type="button" className="st-tn st-tadd" style={css('--lv:1')} data-sa="addses" data-cid={c.id}>
+        <button key={h.length} type="button" className="st-tn st-tadd text-red font-semibold" style={css('--lv:1')} data-sa="addses" data-cid={c.id}>
           <i className="st-tw">
             <Ic k="plus" />
           </i>
@@ -189,7 +189,7 @@ function cay() {
             );
           });
           h.push(
-            <button key={h.length} type="button" className="st-tn st-tadd" style={css('--lv:2')} data-sa="addtest" data-sk={k} data-cid={g}>
+            <button key={h.length} type="button" className="st-tn st-tadd text-red font-semibold" style={css('--lv:2')} data-sa="addtest" data-sk={k} data-cid={g}>
               <i className="st-tw">
                 <Ic k="plus" />
               </i>
@@ -264,7 +264,7 @@ function cay() {
         <button
           key={h.length}
           type="button"
-          className="st-tn st-tadd"
+          className="st-tn st-tadd text-red font-semibold"
           style={css('--lv:1')}
           data-sa="addmock"
           data-k={g === 'vstep-a2' ? 'a2' : 'vstep'}
@@ -310,12 +310,12 @@ function nutLoi() {
       {n ? (
         <>
           <Ic k="warn" /> {n}
-          <span className="st-bl">{' lỗi'}</span>
+          <span className="max-700:hidden">{' lỗi'}</span>
         </>
       ) : (
         <>
           <Ic k="ok" />
-          <span className="st-bl">{' Không có lỗi'}</span>
+          <span className="max-700:hidden">{' Không có lỗi'}</span>
         </>
       )}
     </button>
@@ -331,7 +331,7 @@ function thanhTren() {
   return (
     <>
       <a
-        className="st-brand"
+        className="st-brand flex items-center gap-2 no-underline text-ink font-bold whitespace-nowrap pr-2.5 [border-right:1px_solid_var(--line)] max-700:pr-1.5 [&_img]:h-8.5 [&:hover_svg]:text-red max-900:[&_span]:hidden max-700:[&_img]:hidden"
         href={
           St.R.area === 'khoa-hoc' && St.R.cid ? chuoi`#/khoa-hoc/${encodeURIComponent(St.R.cid)}` : St.R.area === 'khoa-hoc' ? '#/khoa-hoc' : '#/tong-quan'
         }
@@ -348,7 +348,7 @@ function thanhTren() {
           </a>
         ))}
       </nav>
-      <nav className="st-crumb" aria-label="Đường dẫn">
+      <nav className="st-crumb flex-1 min-w-0 flex items-center gap-0.5 text-13 text-faint overflow-hidden whitespace-nowrap max-1100:hidden [&_a:hover]:text-red" aria-label="Đường dẫn">
         {duongDan()}
       </nav>
       <TrangThai tour />
@@ -373,9 +373,9 @@ function XemTruoc() {
   const [dau] = useState(() => chuoi`${St.PV_URL}?pv=1${St.goNow().hash}`);
   return (
     <>
-      <div className="st-pvh">
+      <div className="st-pvh flex items-center gap-1.5 mb-2">
         <b>Xem trước như học viên</b>
-        <span className="st-seg2">
+        <span className="st-seg2 inline-flex border border-line rounded-9 overflow-hidden bg-card">
           <button type="button" data-sa="pv" data-v="phone" className={St.ui.pv === 'phone' ? 'on' : ''} title="Điện thoại" aria-label="Xem trên điện thoại">
             <Ic k="phone" />
           </button>
@@ -393,7 +393,7 @@ function XemTruoc() {
       <div className={chuoi`st-pvbox ${St.ui.pv}`} id="st-pvbox">
         <iframe id="st-pvf" title="Xem trước như học viên" src={dau} />
       </div>
-      <p className="st-pvnote">
+      <p className="text-[11.5px] text-faint text-center mx-0 mt-1.5 mb-0">
         Bấm vào ô bên trái thì khung này tô sáng chỗ đó; bấm chữ trong khung thì mở đúng ô để sửa. Làm thử thoải mái, không ảnh hưởng tiến độ thật.
       </p>
     </>
@@ -436,13 +436,13 @@ function moTa(it?: any) {
     );
   const opts =
     (it.t === 'mc' || it.t === 'ms' || it.t === 'tf') && it.opts ? (
-      <span className="st-iopts">
+      <span className="st-iopts flex flex-wrap gap-y-1 gap-x-2.5 mt-1 [&_i]:not-italic [&_i]:text-mute [&_i]:text-[12.5px]">
         {it.opts.map((o: any, i: any) => (
           <i key={i} className={i === it.a || (Array.isArray(it.a) && it.a.includes(i)) ? 'ok' : ''}>{chuoi`${'ABCDEFGH'[i]}. ${o}`}</i>
         ))}
       </span>
     ) : (it.acc || []).length ? (
-      <span className="st-iopts">
+      <span className="st-iopts flex flex-wrap gap-y-1 gap-x-2.5 mt-1 [&_i]:not-italic [&_i]:text-mute [&_i]:text-[12.5px]">
         <i className="ok">{it.acc.join(' / ')}</i>
       </span>
     ) : null;
@@ -473,15 +473,15 @@ export function soan() {
       style={css(chuoi`${ui.tw ? '--tw:' + ui.tw + 'px;' : ''}${ui.pw ? '--pw:' + ui.pw + 'px' : ''}`)}
     >
       {E ? null : (
-        <header className="st-top" id="st-top">
+        <header className="st-top max-700:[&>button]:flex-none max-700:[&>a:not(.st-brand)]:flex-none" id="st-top">
           {thanhTren()}
         </header>
       )}
-      <div className="st-body">
+      <div className="flex-1 min-h-0 flex">
         {E ? null : (
           <>
             <aside className="st-tree" data-tour-at="st-tree" id="st-tree-w" aria-label="Cây nội dung">
-              <div className="st-treeh">
+              <div className="flex items-center justify-between pr-2.5 pl-4 pt-2.5 pb-1.5 text-12 uppercase tracking-[.5px] text-faint">
                 <b>Nội dung</b>
                 <button type="button" className="st-ib" data-sa="tree" title="Thu gọn cây" aria-label="Thu gọn cây">
                   <Ic k="side" />
@@ -502,7 +502,7 @@ export function soan() {
                 <Mieng ten="cay" ve={() => (St.findQ ? ketQuaTim() : cay())} />
               </nav>
             </aside>
-            <button type="button" className="st-treeopen" data-sa="tree" title="Mở cây nội dung" aria-label="Mở cây nội dung">
+            <button type="button" className="st-treeopen hidden absolute left-2 top-16 z-3 w-8.5 h-8.5 rounded-10 border border-line bg-card text-mute cursor-pointer place-items-center max-700:top-auto! max-700:bottom-4 max-700:left-3! max-700:[box-shadow:0_4px_14px_rgba(0,0,0,.18)]" data-sa="tree" title="Mở cây nội dung" aria-label="Mở cây nội dung">
               <Ic k="side" />
             </button>
             <Keo w="tree" label="Kéo để đổi độ rộng cây nội dung" />
@@ -511,8 +511,8 @@ export function soan() {
         <main className="st-main" id="st-main">
           <Fragment key={A.loc.hash}>
             {E ? (
-              <div className="st-embedh">
-                <nav className="st-crumb">{duongDan()}</nav>
+              <div className="st-embedh flex items-center gap-2 sticky -top-3 z-4 bg-bg px-0 py-2 -mt-2">
+                <nav className="st-crumb flex-1 min-w-0 flex items-center gap-0.5 text-13 text-faint overflow-hidden whitespace-nowrap max-1100:hidden [&_a:hover]:text-red">{duongDan()}</nav>
                 <TrangThai />
                 <Mieng
                   ten="loi"
@@ -544,14 +544,14 @@ export function soan() {
 /* ---------- Hộp thoại ---------- */
 /* Khung hộp thoại; studio.js đặt vào cuối trang, nghe nút data-m */
 export const soanHop = (title: string, than: ReactNode, ok?: string | null) => (
-  <section className="st-modal" role="dialog" aria-modal="true" aria-label={title}>
+  <section className="st-modal w-[min(1040px,100%)] max-h-[calc(calc(100vh_*_var(--vf,1))_-_40px)] flex flex-col bg-card text-ink rounded-16 [box-shadow:0_30px_80px_rgba(0,0,0,.3)] [&_header]:[border-bottom:1px_solid_var(--line)] [&_footer]:[border-top:1px_solid_var(--line)] [&_footer]:justify-end" role="dialog" aria-modal="true" aria-label={title}>
     <header>
       <h2>{title}</h2>
       <button type="button" className="st-ib" data-m="0" aria-label="Đóng">
         <Ic k="x" />
       </button>
     </header>
-    <div className="st-mbody">{than}</div>
+    <div className="px-4.5 py-4 overflow-auto min-h-0">{than}</div>
     <footer>
       <button type="button" className="st-btn ghost" data-m="0">
         Hủy
@@ -578,12 +578,12 @@ Giải thích: since + mốc thời gian → hiện tại hoàn thành.
 export const soanNhap = (page: boolean, ds: () => any[], loi: (it: any) => string) => (
   <div className="st-imp">
     <div>
-      <div className="st-imph">
+      <div className="flex gap-2 items-center mb-2 flex-wrap">
         <b>Dán nội dung hoặc chọn file</b>
         <span className="st-mute">Word, Excel, CSV, TXT{page ? ', JSON theo đặc tả' : ''}</span>
       </div>
       <div className="st-addons">
-        <label className="st-btn ghost sm st-file">
+        <label className="st-btn ghost sm cursor-pointer">
           <Ic k="file" /> Chọn file…
           <input type="file" id="st-impf" accept={'.docx,.xlsx,.csv,.tsv,.txt' + (page ? ',.json' : '')} hidden />
         </label>
@@ -603,20 +603,20 @@ export const soanNhap = (page: boolean, ds: () => any[], loi: (it: any) => strin
       </p>
     </div>
     <div>
-      <div className="st-imph">
+      <div className="flex gap-2 items-center mb-2 flex-wrap">
         <b id="st-impn">
           <Mieng ten="nhap" ve={() => (ds().length ? 'Tách được ' + ds().length + ' câu · soát lại rồi bấm Thêm vào' : 'Chưa có câu nào')} />
         </b>
       </div>
-      <div id="st-impl" className="st-impl">
+      <div id="st-impl" className="flex flex-col gap-1.5 max-h-[calc(52vh_*_var(--vf,1))] overflow-auto">
         <Mieng
           ten="nhap"
           ve={() =>
             ds().map((it, i) => {
               const w = loi(it);
               return (
-                <div key={i} className={'st-iit' + (w ? ' w' : '')}>
-                  <span className="st-n">{i + 1}</span>
+                <div key={i} className={'st-iit flex gap-2 px-2.5 py-2.25 border border-line rounded-10 text-[13.5px]' + (w ? ' w' : '')}>
+                  <span className="w-5 flex-none text-center text-faint text-12 font-semibold">{i + 1}</span>
                   <div>
                     {moTa(it)}
                     {w ? (
@@ -653,9 +653,9 @@ export const soanDan = (cot: boolean) => (
 /* Chọn phần đích khi chuyển một câu */
 export const soanChuyen = (ten: string[]) => (
   <>
-    <div className="st-mvl">
+    <div className="flex flex-col gap-1 max-h-[calc(50vh_*_var(--vf,1))] overflow-auto">
       {ten.map((t, k) => (
-        <label key={k} className="st-mvo">
+        <label key={k} className="flex gap-2.5 items-center px-2.5 py-2 rounded-9 border border-line cursor-pointer [&:has(input:checked)]:border-red [&:has(input:checked)]:bg-redT">
           <input type="radio" name="st-mv" value={k} defaultChecked={k === 0} />
           <span>{t}</span>
         </label>
@@ -669,7 +669,7 @@ export const soanLoi = (L: { href: string; where: string; m: string }[]) =>
   L.length ? (
     <>
       <p className="st-hint">Nháp vẫn được lưu bình thường. Hết lỗi mới xuất bản được cho học viên.</p>
-      <ul className="st-errl">
+      <ul className="st-errl [list-style:none] p-0 mx-0 mt-2 mb-0 flex flex-col gap-1 [&_a:hover]:[outline:1.5px_solid_var(--amb)]">
         {L.slice(0, 200).map((e, i) => (
           <li key={i}>
             <a href={e.href} data-m="0">
@@ -692,7 +692,7 @@ const LOAI: Record<string, string> = { learn: 'học mới', review: 'ôn', test
 export const soanBang = (L: any[], canSua: string[], cu: boolean, mat: number) => (
   <>
     {canSua.length ? (
-      <div className="st-curw2">
+      <div className="px-3.5 py-2.5 rounded-10 bg-redT mb-2 [&_ul]:mx-0 [&_ul]:mt-1 [&_ul]:mb-0 [&_ul]:pl-5">
         <b>Bạn sửa {canSua.length} chỗ này rồi dán lại nhé</b>
         <ul>
           {canSua.slice(0, 6).map((x, i) => (

@@ -14,7 +14,7 @@ export function portalShell(main?: any, boot?: any) {
     st = lv ? 'Đang trực ' + A.mq.roomLabel(lv) : boot ? '' : 'Chưa vào trực';
   return (
     <>
-      <aside className="qtr-side mp-side" id="qtr-side" data-tour-at="nav">
+      <aside className="qtr-side flex flex-col [&_nav]:flex-1" id="qtr-side" data-tour-at="nav">
         <a className="qtr-brand" href={Qt.secHref('mhome')}>
           <img src="assets/logo.png" alt="The Tutors" width={320} height={164} />
           <span>Cổng Mentor</span>
@@ -35,13 +35,13 @@ export function portalShell(main?: any, boot?: any) {
       </aside>
       <div className="qtr-scrim" data-a="menu" />
       <div className="qtr-main">
-        <header className="qtr-top mp-top">
+        <header className="qtr-top gap-3">
           <button className="qtr-ib qtr-menu" data-a="menu" aria-label="Mở menu">
             <Html h={Qt.IC.menu} />
           </button>
-          <span className="mp-crumb">{Qt.mqMsg() ? 'Tin nhắn hỏi' : (Qt.SEC[Qt.route] || {}).name || ''}</span>
+          <span className="font-bold text-16 flex-1">{Qt.mqMsg() ? 'Tin nhắn hỏi' : (Qt.SEC[Qt.route] || {}).name || ''}</span>
           {st ? (
-            <span className={chuoi`mp-state ${lv ? 'on' : ''}`}>
+            <span className={chuoi`mp-state inline-flex items-center gap-1.75 text-13 font-semibold px-3 py-1.5 rounded-full bg-soft text-mute [&.on]:bg-grnT [&.on]:text-grnI max-640:hidden ${lv ? 'on' : ''}`}>
               {lv ? <i /> : null}
               {st}
             </span>
@@ -65,14 +65,14 @@ export function mpLogin() {
       Qt.mpSlowT = 0;
       if (document.querySelector('.mp-login, .mp-boot')) Qt.render();
     }, 1000);
-  if (loading && localStorage.getItem(A.mq.AKEY)) return portalShell(<div className="mp-boot">{qtrBusy(A.mq.tx('mpLoading'))}</div>, true);
+  if (loading && localStorage.getItem(A.mq.AKEY)) return portalShell(<div className="mp-boot min-h-[calc(50vh_*_var(--vf,1))] grid place-items-center">{qtrBusy(A.mq.tx('mpLoading'))}</div>, true);
   if (Qt.mqBye)
     return (
       <div className="mp-login">
         <section className="mp-login-card mp-bye" role="status">
           <img src="assets/logo.png" alt="The Tutors" className="mp-logo" width={320} height={164} />
           <h1>{A.mq.tx('mByeT', { time: A.mq.hm(Qt.mqBye.at) })}</h1>
-          <ul className="mp-bye-l">
+          <ul className="[list-style:none] mx-0 my-4 p-0 grid gap-2.5 text-left [&_li]:flex [&_li]:gap-2.5 [&_li]:items-start [&_svg]:text-grn [&_svg]:flex-none [&_svg]:mt-0.5">
             {Qt.mqBye.L.map((t: any, iK: number) => (
               <li key={iK}>
                 <Html h={A.icon.check(18)} />
@@ -97,7 +97,7 @@ export function mpLogin() {
         <p className="qtr-mute">Gọi video, trả lời câu hỏi và chấm bài cho học viên.</p>
         {loading ? null : mqShiftNote()}
         {loading ? (
-          <div className="mp-wait" aria-busy="true">
+          <div className="mp-wait flex flex-col gap-2" aria-busy="true">
             {qtrBusy(A.mq.tx('mpLoading'))}
             <span className="mp-sk ln" />
             <span className="mp-sk" />
@@ -128,7 +128,7 @@ export function mpLogin() {
             <button className="qtr-btn pri mp-go" type="submit">
               {A.mq.tx('mpTokBtn')}
             </button>
-            <p className="qtr-mute mp-small">{A.mq.tx('mpTokNote')}</p>
+            <p className="qtr-mute text-12">{A.mq.tx('mpTokNote')}</p>
             <div className="mp-hint">{hint}</div>
           </>
         )}
@@ -143,7 +143,7 @@ export function mpHintHTML() {
   if (!t) return null;
   const [a, b2] = t.split('\u0000');
   return (
-    <p className="qtr-mute mp-small">
+    <p className="qtr-mute text-12">
       {a}
       {b2 != null ? (
         <>
@@ -173,7 +173,7 @@ export function mqShiftNote() {
   if (me && v.by && v.by !== me) return null;
   const who = me || !v.by ? A.mq.tx('mAutoYou') : v.by;
   return (
-    <div className="exp-note warn mqc-autoend" role="status">
+    <div className="exp-note warn mqc-autoend [border:0]! mx-0 mt-0 mb-3 text-left" role="status">
       <span className="exp-ic" aria-hidden="true">
         {A.icon && A.icon.clock ? <Html h={A.icon.clock(18)} /> : null}
       </span>
@@ -187,7 +187,7 @@ export function mqOffNote() {
   const t = A.mq.tx('mOffHrs', { next: A.mq.nextTxt() });
   if (!t) return null;
   return (
-    <div className="exp-note mqc-autoend" role="note">
+    <div className="exp-note mqc-autoend [border:0]! mx-0 mt-0 mb-3 text-left" role="note">
       <span className="exp-ic" aria-hidden="true">
         {A.icon && A.icon.clock ? <Html h={A.icon.clock(18)} /> : null}
       </span>
@@ -198,7 +198,7 @@ export function mqOffNote() {
 
 export function mpDemoNote() {
   return Qt.ME && Qt.ME.demo ? (
-    <details className="qtr-card mp-demo">
+    <details className="qtr-card [border-style:dashed]">
       <summary>
         <b>Bản demo:</b>
         {' tài khoản và hàng chờ mẫu'}
@@ -228,7 +228,7 @@ export function mpHome() {
       const L = A.mq.liveBy(r.id);
       return (
         <li key={iK}>
-          <span className={chuoi`mp-dot${L ? ' on' : ''}`} />
+          <span className={chuoi`w-2.25 h-2.25 rounded-[50%] bg-line2 flex-none [&.on]:bg-grn${L ? ' on' : ''}`} />
           <b>{A.mq.roomLabel(r)}</b> <span className="qtr-mute">{L ? chuoi`${L.by + (L.mine ? ' (bạn)' : '')} đang trực` : 'chưa có Mentor trực'}</span>
         </li>
       );
@@ -237,7 +237,7 @@ export function mpHome() {
   const free = A.mq.rooms().filter((r?: any) => !A.mq.liveBy(r.id)).length;
   const hero = lv ? (
     <>
-      <div className="mp-hero-tx">
+      <div className="mp-hero-tx [&_h2]:mx-0 [&_h2]:mt-2 [&_h2]:mb-1 [&_h2]:text-22 max-640:[&_h2]:text-19 [&_h2:first-child]:mt-0">
         <span className="tag er-t-grn">Đang trực</span>
         <h2>{chuoi`Bạn đang trực ${A.mq.roomLabel(lv)}`}</h2>
         <p className="qtr-mute">{chuoi`${wait.length} học viên đang chờ.`}</p>
@@ -248,7 +248,7 @@ export function mpHome() {
     </>
   ) : (
     <>
-      <div className="mp-hero-tx">
+      <div className="mp-hero-tx [&_h2]:mx-0 [&_h2]:mt-2 [&_h2]:mb-1 [&_h2]:text-22 max-640:[&_h2]:text-19 [&_h2:first-child]:mt-0">
         <h2>{free ? 'Sẵn sàng vào trực?' : A.mq.rooms().length ? 'Các phòng đều đã có Mentor trực' : 'Chưa có phòng nào nối Zoom'}</h2>
         <p className="qtr-mute">
           {free
@@ -297,7 +297,7 @@ export function mpHome() {
           {mqOffNote()}
         </>
       )}
-      <div className="mp-grid">
+      <div className="mp-grid grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-4 max-900:grid-cols-[1fr] items-stretch">
         <section className="qtr-card mp-hero" data-tour-at="mp-now">
           {hero}
         </section>
@@ -306,14 +306,14 @@ export function mpHome() {
           {todo ? <ul className="mp-todo">{todo}</ul> : <p className="qtr-mute">Không có việc tồn. Tốt lắm!</p>}
         </section>
       </div>
-      <div className="mp-grid">
+      <div className="mp-grid grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-4 max-900:grid-cols-[1fr] items-stretch">
         <section className="qtr-card" data-tour-at="mp-recent">
-          <div className="mp-h">
+          <div className="flex items-center justify-between gap-2 flex-wrap [&_h3]:m-0">
             <h3>Học viên gặp gần đây</h3>
             <a href={Qt.secHref('mstud')}>Xem tất cả</a>
           </div>
           {recent.length ? (
-            <ul className="mp-list">
+            <ul className="mp-list [list-style:none] mx-0 mt-2.5 mb-0 p-0 flex flex-col">
               {recent.map((e: any, iK: number) => (
                 <li key={iK}>
                   <span className="mp-av sm">{Qt.mpInit(e.name)}</span>
@@ -333,10 +333,10 @@ export function mpHome() {
             <p className="qtr-mute">Chưa có lượt nào. Học viên bạn gặp trong phòng Mentor sẽ hiện ở đây kèm ghi chú và đánh giá.</p>
           )}
         </section>
-        <div className="mp-col">
+        <div className="mp-col flex flex-col gap-4">
           <section className="qtr-card">
             <h3>Phòng lúc này</h3>
-            <ul className="mp-live">{live || <li className="qtr-mute">Chưa có phòng nào.</li>}</ul>
+            <ul className="mp-live [list-style:none] mx-0 mt-2.5 mb-0 p-0 flex flex-col">{live || <li className="qtr-mute">Chưa có phòng nào.</li>}</ul>
           </section>
         </div>
       </div>
@@ -356,7 +356,7 @@ export function mpHome() {
         <div className="qtr-stat">
           <small>Tổng lượt · phút</small>
           <b>
-            {st.n} <span className="mp-unit">{chuoi`· ${st.mins} phút`}</span>
+            {st.n} <span className="text-14 font-semibold text-faint">{chuoi`· ${st.mins} phút`}</span>
           </b>
         </div>
         <div className="qtr-stat">
@@ -365,13 +365,13 @@ export function mpHome() {
             {st.avg ? (
               <>
                 {st.avg}
-                <span className="mp-unit">/5</span>
+                <span className="text-14 font-semibold text-faint">/5</span>
               </>
             ) : (
               <>–</>
             )}
           </b>
-          <span className="qtr-mute mp-small">{st.rn ? chuoi`theo ${st.rn} lượt bạn đã chấm` : 'chấm nhanh sau mỗi lượt để có số này'}</span>
+          <span className="qtr-mute text-12">{st.rn ? chuoi`theo ${st.rn} lượt bạn đã chấm` : 'chấm nhanh sau mỗi lượt để có số này'}</span>
         </div>
       </div>
     </>
@@ -403,14 +403,14 @@ export function mpStud() {
       avg = rated.length ? Math.round(rated.reduce((t?: any, e?: any) => t + e.rate, 0) / rated.length) : 0,
       tags: any = [...new Set(L.flatMap((e?: any) => e.tags || []))];
     return (
-      <details className="qtr-card mp-st" open={!!(Qt.mpEdit && L.some((e?: any) => e.id === Qt.mpEdit))}>
+      <details className="qtr-card mp-st p-0 max-640:[&>summary]:flex-wrap" open={!!(Qt.mpEdit && L.some((e?: any) => e.id === Qt.mpEdit))}>
         <summary>
           <span className="mp-av">{Qt.mpInit(e0.name)}</span>
-          <div className="mp-st-h">
+          <div className="flex flex-col min-w-0 flex-1">
             <b>{e0.name}</b>
             <span className="qtr-mute">{chuoi`${L.length} lượt · gần nhất ${Qt.mqTime(e0.endAt || e0.at)}`}</span>
           </div>
-          <div className="mp-st-r">
+          <div className="flex items-center gap-1.5 flex-wrap justify-end max-640:justify-start max-640:w-full">
             {mpStars(avg)}
             {tags.slice(0, 3).map((g: any, iK: number) => (
               <span key={iK} className="tag">
@@ -420,10 +420,10 @@ export function mpStud() {
             {L.some((e?: any) => e.status === 'done' && !e.noteAt) ? <span className="tag er-t-amb">có lượt chưa ghi chú</span> : null}
           </div>
         </summary>
-        <ol className="mp-turns">
+        <ol className="mp-turns m-0 px-4 pt-0 pb-3.5 [list-style:none] flex flex-col gap-2.5 [&>li]:[border-top:1px_solid_var(--line)] [&>li]:pt-2.5">
           {L.map((e: any, iK: number) => (
             <li key={iK}>
-              <div className="mp-h">
+              <div className="flex items-center justify-between gap-2 flex-wrap [&_h3]:m-0">
                 <span>
                   <b>{Qt.mqTime(e.endAt || e.at)}</b> {e.status === 'done' ? null : <span className="tag">{A.mq.skipTx(e)}</span>} {mpStars(e.rate)}{' '}
                   {(e.tags || []).map((g: any, iK: number) => (
@@ -469,7 +469,7 @@ export function mpStud() {
                   )}
                 </p>
               ) : null}
-              {Qt.mpEdit === e.id ? <div className="mp-edit">{mqStudent(e, 'Ghi chú lượt')}</div> : null}
+              {Qt.mpEdit === e.id ? <div className="mt-2.5 p-3 border border-line rounded-12 bg-soft2">{mqStudent(e, 'Ghi chú lượt')}</div> : null}
             </li>
           ))}
         </ol>
@@ -492,9 +492,9 @@ export function mpStud() {
           <Html h={Qt.IC.search} />
           <O data-mpq="" placeholder="Tìm tên, câu hỏi, nhãn, ghi chú…" value={Qt.mpQ} aria-label="Tìm học viên" />
         </label>
-        <span className="qtr-cnt">{chuoi`${list.length} học viên · ${T.length} lượt`}</span>
+        <span className="text-13 text-faint mr-auto">{chuoi`${list.length} học viên · ${T.length} lượt`}</span>
       </div>
-      <div className="mp-studs" data-tour-at="mp-stud" data-pgl="mp-stud">
+      <div className="flex flex-col gap-2.5" data-tour-at="mp-stud" data-pgl="mp-stud">
         {rong(P.rows.map((x: any, iK: number) => <Fragment key={iK}>{card(x)}</Fragment>)) || (
           <section className="qtr-card">
             <p className="qtr-mute">
@@ -525,7 +525,7 @@ export function mpIssue() {
         </div>
       </div>
       {mpDemoNote()}
-      <section className="qtr-card mp-form" data-tour-at="mp-issue">
+      <section className="qtr-card flex flex-col gap-3" data-tour-at="mp-issue">
         <h3>Báo sự cố mới</h3>
         <div className="qtr-chips" role="group" aria-label="Loại sự cố">
           {K.map((k: any, iK: number) => (
@@ -562,7 +562,7 @@ export function mpIssue() {
           </button>
         </div>
       </section>
-      <h2 className="qtr-h2">Sự cố bạn đã báo</h2>
+      <h2 className="qtr-h2 text-18 mx-0 mt-5.5 mb-2.5">Sự cố bạn đã báo</h2>
       <section className="qtr-card flush" data-pgl="mp-iss">
         <div className="qtr-scroll" tabIndex={0} role="region" aria-label="Bảng, cuộn ngang để xem thêm">
           <table className="qtr-tbl xep">
@@ -621,7 +621,7 @@ export function mpConn() {
   const N = A.mq.net();
   if (N.net !== false) return null;
   return (
-    <section className="qtr-card mp-conn" data-tour-at="mq-server">
+    <section className="qtr-card [&_p]:m-0" data-tour-at="mq-server">
       <p>
         {N.net === false ? (
           <span className="tag er-t-red">Mất kết nối máy chủ, đang thử lại</span>
@@ -649,7 +649,7 @@ export function mpConn() {
 
 export function mpStars(n?: any) {
   return n ? (
-    <span className="mqs-star" aria-label={chuoi`${n}/5`}>
+    <span className="text-amb tracking-[1px]" aria-label={chuoi`${n}/5`}>
       {'★'.repeat(n)}
       {'☆'.repeat(5 - n)}
     </span>

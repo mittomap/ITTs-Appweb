@@ -54,16 +54,16 @@ function DangKyThi() {
       <Nhom ten="Đăng ký của bạn" L={dang} />
       <Nhom ten="Đã xong hoặc đã hủy" L={xong} />
       {L.length ? null : (
-        <ol className="hz-next er-3">
+        <ol className="hz-next er-3 [list-style:none] m-0 p-0 grid-cols-[repeat(3,minmax(0,1fr))] max-640:grid-cols-[minmax(0,1fr)]">
           {['erS1', 'erS2', 'erS3'].map((k, i) => (
-            <li key={k} className="card hz-n">
-              <span className="er-no">{i + 1}</span>
+            <li key={k} className="card hz-n flex flex-col gap-1 p-4.5 text-inherit no-underline can-hover:hover:bg-acT max-640:px-4 max-640:py-3.5 [&_small]:font-bold [&_small]:text-acI [&_b]:text-[16.5px] [&_b]:leading-[1.3]">
+              <span className="flex-none w-10 h-10 rounded-[50%] grid place-items-center bg-acT text-acI font-extrabold text-18">{i + 1}</span>
               <b>{X(k)}</b>
             </li>
           ))}
         </ol>
       )}
-      <p className="er-priv">
+      <p className="text-13 text-mute flex gap-1.5 items-start m-0">
         <Icon ve="lock" s={13} />
         {' ' + X(T.thu() ? 'erPrivTry' : T.mau() ? 'erPrivDemo' : 'erPriv')}
       </p>

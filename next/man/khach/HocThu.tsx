@@ -12,8 +12,8 @@ const HET = 'itts-gx-mall';
 /* Ảnh chụp app thật (assets/gioi-thieu/). Đổi ảnh: admin › Chữ trên app, khóa gxImg_<tên> = đường dẫn ảnh */
 function O({ anh, ten, phu, href }: { anh: string; ten: string; phu: string; href: string }) {
   return (
-    <a className="gx-ti" href={href}>
-      <div className="gx-thb">
+    <a className="gx-ti flex flex-col gap-1 text-ink no-underline max-759:grid max-759:grid-cols-[1fr] max-759:px-4 max-759:py-3.5 max-759:rounded-16 max-759:bg-soft2 [&_small]:text-mute [&_small]:text-14" href={href}>
+      <div className="gx-thb [--thB:#EFEAE5] grid [grid-template-rows:minmax(0,1fr)] overflow-hidden bg-[color:var(--thB)] aspect-[8/7] rounded-16 px-[8%] pt-4 pb-0">
         <div className="gx-dev ph">
           <img src={U('gxImg_' + anh.replace(/-/g, '_'), `assets/gioi-thieu/${anh}.webp`)} alt="" loading="lazy" decoding="async" />
         </div>
@@ -55,13 +55,13 @@ function HocThu() {
   return (
     <>
       <section className="gx-paper gx-bleed gx-thero">
-        <div className="gx-in gx-thg">
-          <div className="gx-thl">
+        <div className="gx-in grid grid-cols-[minmax(0,.95fr)_minmax(0,1.05fr)] gap-[clamp(24px,4vw,56px)] max-900:grid-cols-[1fr] [align-items:start]">
+          <div className="flex flex-col gap-2.5">
             <div className="gx-eb">{U('gxTryEb', 'Học thử miễn phí, chưa cần tài khoản')}</div>
-            <h1 className="gx-h1">{U('gxTryH', 'Thử app như một học viên thật')}</h1>
-            <p className="gx-lead">{U('gxTryS', 'Học thử Bài 1 từng chặng, làm đề luyện, thi thử. Chưa cần tài khoản.')}</p>
+            <h1 className="gx-h1 text-[length:clamp(28px,3.6vw,46px)] leading-[1.1] tracking-[-.022em] mx-0 mt-1 mb-3.5">{U('gxTryH', 'Thử app như một học viên thật')}</h1>
+            <p className="text-[length:clamp(15.5px,1.3vw,17.5px)] leading-[1.55] text-ink2 max-w-[600px] m-0">{U('gxTryS', 'Học thử Bài 1 từng chặng, làm đề luyện, thi thử. Chưa cần tài khoản.')}</p>
             {XS.length > 1 ? (
-              <div className="gx-fex gx-fex0">
+              <div className="gx-fex flex flex-wrap items-center gap-y-2 gap-x-3.5 mb-4 pb-3.5 [border-bottom:1px_solid_var(--line)] gx-fex0">
                 <b>{U('gExamQ', 'Bạn thi gì?')}</b>
                 <ThanhKyThi
                   XS={XS}
@@ -73,7 +73,7 @@ function HocThu() {
                 />
               </div>
             ) : null}
-            <div className="gx-oacts gx-tacts">
+            <div className="gx-oacts gx-tacts items-start mt-2">
               {L1 ? (
                 <a className="btn b-r gx-solid" href={A.url.lesson(L1.s.id)}>
                   {U('gxTrial', 'Học thử Bài 1 chặng {ten}', { ten: K().chang(L1.c.id) }) + ' '}
@@ -87,7 +87,7 @@ function HocThu() {
               ) : null}
             </div>
           </div>
-          <div className="gx-ostage">
+          <div className="gx-ostage flex flex-col min-w-0 max-900:static gap-2.5">
             <SanKhau c={ex === 'VSTEP' ? 'thi-thu-diem' : canhKy(ex)} co={80} />
           </div>
         </div>
@@ -99,7 +99,7 @@ function HocThu() {
       ) : null}
       {duong.length ? (
         <section className="gx-sec" aria-labelledby="gt-ses-h">
-          <div className="gx-sech">
+          <div className="gx-sech flex items-end justify-between gap-4 flex-wrap">
             <h2 id="gt-ses-h" className="gx-h2">
               {U('gtSesT', 'Bài 1 của từng chặng')}
             </h2>
@@ -110,7 +110,7 @@ function HocThu() {
               <a href="#/tu-van">{U('gtWhichA', 'Trả lời vài câu để biết')}</a>
             </p>
           )}
-          <div className="gx-legc">
+          <div className="gx-legc grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-3.5">
             {duong.map((c, i) => {
               const s = A.sessionsOf(c.id)[0],
                 xong = A.sessionStats(s).done;
@@ -166,7 +166,7 @@ function HocThu() {
           <O anh="so-cau-sai" ten={U('gxS4', 'Sổ câu sai')} phu={U('gxS4v', 'App lưu lại câu sai để bạn ôn')} href={A.url.kho(ex)} />
         </div>
       </section>
-      <div className="gx-mods">
+      <div className="gx-mods flex flex-col gap-3 items-start [&>section]:self-stretch">
         <Html h={module} />
         {!het && MD.length > 3 ? (
           <button
@@ -189,11 +189,11 @@ function HocThu() {
         ) : null}
       </div>
       {tuVan ? (
-        <section className="gx-night gx-bleed">
-          <div className="gx-in gx-endg">
+        <section className="bg-[color:var(--gxP)] text-ink [&_figcaption]:text-ink2 gx-bleed">
+          <div className="gx-in flex items-center justify-between gap-5 flex-wrap">
             <div>
               <h2 className="gx-h2">{U('gtHubFindT', 'Muốn biết mình cần học gì?')}</h2>
-              <p className="gx-lead">{U('gtHubFindS', 'Bạn trả lời vài câu, app gợi ý lộ trình và học phí.')}</p>
+              <p className="text-[length:clamp(15.5px,1.3vw,17.5px)] leading-[1.55] text-ink2 max-w-[600px] m-0">{U('gtHubFindS', 'Bạn trả lời vài câu, app gợi ý lộ trình và học phí.')}</p>
             </div>
             <a className="btn b-r gx-solid" href="#/tu-van">
               {U('gtHubFind', 'Tư vấn lộ trình') + ' '}

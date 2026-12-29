@@ -73,15 +73,15 @@ export function MoDau({
 }) {
   return (
     <section className={'hz' + (cls ? ' ' + cls : '')} data-tour-at={tour}>
-      <div className="hz-tx">
-        {tren ? <div className="hz-k">{typeof tren === 'string' ? <span>{tren}</span> : tren}</div> : null}
-        <h2 className="hz-t">{ten}</h2>
-        {phu ? <p className="hz-s">{phu}</p> : null}
+      <div className="hz-tx pr-0 pl-9 py-8 flex flex-col justify-center items-start gap-3 min-w-0 max-640:px-4.5 max-640:py-5 max-640:gap-2.5">
+        {tren ? <div className="hz-k flex flex-wrap items-center gap-y-2 gap-x-2.5 font-bold text-15 text-acI max-640:pr-22 max-640:text-14">{typeof tren === 'string' ? <span>{tren}</span> : tren}</div> : null}
+        <h2 className="hz-t [&_small]:[font-size:.62em] [&_small]:font-bold [&_small]:text-ink2">{ten}</h2>
+        {phu ? <p className="hz-s m-0 text-16 text-ink2 max-w-[100ch]">{phu}</p> : null}
         {giua}
-        {nut ? <div className="hz-a">{nut}</div> : null}
+        {nut ? <div className="hz-a flex flex-wrap items-center gap-3 mt-1.5 max-640:w-full max-640:gap-2">{nut}</div> : null}
       </div>
       <div className="hz-be" data-tour-at={tourBe}>
-        {noi ? <p className="hz-say">{noi}</p> : null}
+        {noi ? <p className="hz-say relative self-center max-w-52.5 -mr-2.5 ml-0 mt-0 mb-15 px-4 py-3 rounded-18 [border-bottom-right-radius:4px] bg-card text-15 leading-[1.45] max-1100:hidden">{noi}</p> : null}
         {hinh || <Be mood={mood} s={180} />}
       </div>
       {rong}
@@ -117,7 +117,7 @@ export function KetQuaCau({ dung, hat, children }: { dung: boolean; hat: number;
       <div className="fbs-res">
         <Icon ve={dung ? 'check' : 'x'} s={18} /> {children}
       </div>
-      <div className="fbs-say">
+      <div className="fbs-say flex gap-2.5 items-center [&_p]:m-0 [&_p]:leading-[1.45] [&_p]:font-medium">
         <Be mood={dung ? 'ok' : 'sad'} s={32} />
         <p>
           <LoiBe kieu={dung ? 'ok' : 'tease'} hat={hat} />
@@ -139,7 +139,7 @@ export function LocDoKho<T>({ ds, muc, dang, doi }: { ds: T[]; muc: (x: T) => st
   });
   const L = ([['all', 'Tất cả']] as [string, string][]).concat(A.DIFFS.filter((d) => dem[d[0]]));
   return L.length > 2 ? (
-    <div className="filters dif-f" role="group" aria-label="Độ khó">
+    <div className="filters m-0" role="group" aria-label="Độ khó">
       {L.map(([k, t]) => (
         <button key={k} data-diff={k} aria-pressed={dang === k} onClick={(e) => doi(k, e.currentTarget)}>
           {t + ' '}
@@ -178,7 +178,7 @@ export const NhanKho = ({ k, x }: { k: 'VTOPICS' | 'CHEP'; x: Parameters<NonNull
 /* ---------- Module mua thêm ---------- */
 /* Bấm phần tử có data-buymod: views/modules.js mở hộp mua */
 export const NhanKhoa = () => (
-  <span className="tag t-gray mod-lock">
+  <span className="tag t-gray mod-lock inline-flex items-center gap-1">
     <Icon ve="lock" s={12} />
     {' Mua để mở'}
   </span>
@@ -190,14 +190,14 @@ export function KhungModule({ id, thu, moi }: { id: MaModule; thu: string; moi: 
   if (!A.modOwned(id)) {
     const mua = A.modCanBuy();
     return (
-      <div className="mod-trial">
+      <div className="mod-trial flex items-center gap-2.5 flex-wrap px-3.5 py-3 rounded-14 bg-ambT border border-[color-mix(in_srgb,var(--amb)_30%,transparent)] text-14 text-ink">
         <Icon ve="lock" s={16} />
         <span>
           {'Bạn đang dùng thử '}
           <b>{thu}</b>
           {` ${moi}` + (mua ? '' : ' ' + chu('modTrialWith', 'Module chỉ dùng được khi bạn có khóa học còn hạn.'))}
         </span>
-        <button className="btn btn-sm b-o combo-btn" data-buymod={id}>
+        <button className="btn btn-sm b-o text-redI border-[color-mix(in_srgb,var(--red)_30%,transparent)]" data-buymod={id}>
           <Icon ve="cart" s={16} />
           {' ' + (mua ? 'Mua module' : chu('modBuyWith', 'Mua kèm khóa'))}
         </button>
@@ -207,7 +207,7 @@ export function KhungModule({ id, thu, moi }: { id: MaModule; thu: string; moi: 
   if (A.appActive()) return null;
   if (!A.account().items.length)
     return (
-      <div className="mod-trial exp">
+      <div className="mod-trial flex items-center gap-2.5 flex-wrap px-3.5 py-3 rounded-14 bg-ambT border border-[color-mix(in_srgb,var(--amb)_30%,transparent)] text-14 text-ink exp">
         <Icon ve="lock" s={16} />
         <span>{chu('modNoCourse', 'Module này là của bạn. Bạn cần có một khóa còn hạn để mở hết bài, hiện bạn làm được các bài dùng thử.')}</span>
         <a className="btn btn-sm b-r" href={linkKhoa()}>
@@ -216,7 +216,7 @@ export function KhungModule({ id, thu, moi }: { id: MaModule; thu: string; moi: 
       </div>
     );
   return (
-    <div className="mod-trial exp">
+    <div className="mod-trial flex items-center gap-2.5 flex-wrap px-3.5 py-3 rounded-14 bg-ambT border border-[color-mix(in_srgb,var(--amb)_30%,transparent)] text-14 text-ink exp">
       <Icon ve="lock" s={16} />
       <span>
         Module này vẫn là của bạn, nhưng tất cả khóa học đã hết hạn (khóa cuối hết hạn ngày <b>{A.fmtDate(A.account().end)}</b>), nên hiện bạn chỉ mở được bài
@@ -231,10 +231,10 @@ export function KhungModule({ id, thu, moi }: { id: MaModule; thu: string; moi: 
 /* Thẻ kết quả cuối một bài */
 export function CuoiBai({ dung, moc, ten, giua, children }: { dung: number; moc: [string, string]; ten: string; giua?: ReactNode; children: ReactNode }) {
   return (
-    <section className="card pad pic-end">
+    <section className="card pad flex flex-col items-center gap-3 text-center">
       <Be mood={moc[0]} s={96} />
       <h2>{ten}</h2>
-      <p className="bd-tease">
+      <p className="bd-tease italic text-14 opacity-85 mt-1">
         <LoiBe kieu={moc[1]} hat={dung} />
       </p>
       {giua}

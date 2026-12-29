@@ -5,7 +5,7 @@ import { dangKy } from './man';
 /* Trang cần tài khoản mà khách mở (link Tiến độ, Hồ sơ, Đăng ký thi, Lộ trình...): một thẻ nói vì sao, nút Tạo tài khoản và Đăng nhập */
 export function TheDangNhap({ ly }: { ly: string }) {
   return (
-    <section className="card pad empty lg-wall">
+    <section className="card pad empty lg-wall flex flex-col items-center text-center gap-2.5 max-w-[560px] mx-auto my-6 [&_h2]:m-0">
       <Be mood="hi" s={96} />
       <h2>
         <Icon ve="lock" s={20} />

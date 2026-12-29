@@ -14,10 +14,10 @@ function ChonPhong({ m }: { m: MayMentor }) {
   if (Q.rooms().filter(Q.roomOpen).length < 2) return null;
   return (
     <div className="field">
-      <span className="mq-lb" id="mq-rm-l">
+      <span className="text-14 font-semibold text-ink2" id="mq-rm-l">
         {T('wLabel')} <small className="muted">{T('wHint')}</small>
       </span>
-      <div className="filters mq-sk" role="group" aria-labelledby="mq-rm-l" data-tour-at="mq-room">
+      <div className="filters mq-sk flex-wrap overflow-visible" role="group" aria-labelledby="mq-rm-l" data-tour-at="mq-room">
         {m.phongChon(Q.read(false)).map((o) => (
           <button
             type="button"
@@ -51,7 +51,7 @@ function DongY({ m }: { m: MayMentor }) {
   if (co && !vuaTich) return null;
   return (
     <>
-      <label className={'er-chk mq-consent' + (thieu ? ' er-bad' : '')}>
+      <label className={'er-chk mq-consent text-13 text-ink2 mt-0.5 [&_input]:w-4.5 [&_input]:h-4.5 [&_input]:mt-0.25 [&_a]:text-inherit [&_a]:underline' + (thieu ? ' er-bad' : '')}>
         <input
           type="checkbox"
           data-mqconsent=""
@@ -104,13 +104,13 @@ function ODangGo({ m, truc }: { m: MayMentor; truc: boolean }) {
           ve();
         }}
       />
-      <div className="mq-att">
+      <div className="flex flex-wrap gap-2 items-center">
         {F.files.map((f, i) => (
           <span className="mq-file" key={i + f.name}>
             <Icon ve="clip" s={13} /> {f.name} <small className="muted">{kb(f.size)}</small>
             <button
               type="button"
-              className="ib mq-fx"
+              className="ib mq-fx w-7 h-7 rounded-8"
               data-mqrm={i}
               aria-label={'Bỏ tệp ' + f.name}
               onClick={(ev) => {
@@ -125,7 +125,7 @@ function ODangGo({ m, truc }: { m: MayMentor; truc: boolean }) {
           </span>
         ))}
         {F.files.length < 3 ? (
-          <label className="btn btn-sm b-o mq-pick" title={T('fFilesHint')}>
+          <label className="btn btn-sm b-o cursor-pointer relative" title={T('fFilesHint')}>
             <Icon ve="clip" s={16} /> {T('fPick')}
             <input
               type="file"
@@ -169,10 +169,10 @@ export function OCauHoi({ m, truc }: { m: MayMentor; truc: boolean }) {
     <div className="stack mq-form">
       {C().askSkill && kn.length ? (
         <div className="field">
-          <span className="mq-lb" id="mq-sk-l">
+          <span className="text-14 font-semibold text-ink2" id="mq-sk-l">
             {T('fSkill')}
           </span>
-          <div className="filters mq-sk" role="group" aria-labelledby="mq-sk-l">
+          <div className="filters mq-sk flex-wrap overflow-visible" role="group" aria-labelledby="mq-sk-l">
             {kn.map((s) => (
               <button
                 type="button"
@@ -195,14 +195,14 @@ export function OCauHoi({ m, truc }: { m: MayMentor; truc: boolean }) {
       {mo ? (
         <ODangGo m={m} truc={truc} />
       ) : truc ? (
-        <div className="mq-qx-l">
+        <div className="mq-qx-l flex">
           <button type="button" className="btn btn-sm b-o" data-mqa="qOpen" onClick={() => m.moO()}>
             <Icon ve="plus" s={15} /> {T('qxLive')}
           </button>
         </div>
       ) : (
-        <div className="mq-qx" data-tour-at="mq-qx">
-          <span className="mq-qx-i" aria-hidden="true">
+        <div className="mq-qx flex items-center gap-3.5 px-4 py-3.5 border border-line rounded-14 bg-soft2 max-560:flex-wrap [&_b]:text-[15.5px]" data-tour-at="mq-qx">
+          <span className="w-10 h-10 flex-none rounded-[50%] grid place-items-center bg-redT text-redI" aria-hidden="true">
             <Icon ve="chat" s={20} />
           </span>
           <div>
@@ -222,13 +222,13 @@ export function OCauHoi({ m, truc }: { m: MayMentor; truc: boolean }) {
       ) : null}
       {!truc && !mo ? (
         tru ? (
-          <p className="muted mq-use">{tru}</p>
+          <p className="muted text-14 flex-1 min-w-50">{tru}</p>
         ) : null
       ) : (
         <>
           {m.sua ? null : <DongY m={m} />}
-          <div className="row mq-go">
-            {tru ? <span className="muted mq-use">{tru}</span> : <span />}
+          <div className="row mq-go gap-3 flex-wrap">
+            {tru ? <span className="muted text-14 flex-1 min-w-50">{tru}</span> : <span />}
             {m.sua ? (
               <span className="row" style={{ gap: 8 }}>
                 <button className="btn b-o" data-mqa="cancelEdit" onClick={lam(() => m.boSua())}>

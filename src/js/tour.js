@@ -104,7 +104,7 @@
   const hintGet = (id) => (Array.isArray(A.HINTS) ? A.HINTS : []).find((h) => h && h.id === id && h.on !== false && h.text);
   A.examHow = (T) => { const hs = A.examHowIds(T).map(hintGet).filter(Boolean); if (!hs.length) return '';
     const e = A.esc, be = (x) => String(x).replace(/\{be\}/g, A.bName ? A.bName() : 'Bé Cam');
-    return `<div class="mk-how"><div class="eyebrow">Cách làm từng dạng câu</div><ul class="mk-ul">${hs.map((h) => `<li><b>${e(h.name)}:</b> ${e(be(h.text))}</li>`).join('')}</ul></div>`; };
+    return `<div class="mk-how flex flex-col gap-2 w-full [&>summary]:cursor-pointer [&>summary]:font-semibold [&>summary]:min-h-7"><div class="eyebrow">Cách làm từng dạng câu</div><ul class="mk-ul">${hs.map((h) => `<li><b>${e(h.name)}:</b> ${e(be(h.text))}</li>`).join('')}</ul></div>`; };
   A.TOUR_MOODS = { hi: 'Chào', ok: 'Vui', think: 'Suy nghĩ', combo: 'Hào hứng', win: 'Chiến thắng', sad: 'Lo lắng' };
   if (window.ITTS_PV) return;
   /* Cùng bộ máy cho trang quản trị (admin.html): chỗ chỉ, trang, nội dung và trạng thái riêng, khai báo ở src/js/data/admin-tour.js.
@@ -121,8 +121,8 @@
   const HELP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17.3h.01"/></svg>';
   /* Nút dấu hỏi trên thanh trên cùng của trang quản trị: st = thanh của trình soạn */
   const unseen = () => { try { const pg = pageNow(), P = pg && stGet().pages[pg]; return !!pg && steps(pg).length > 0 && !(P && P.done); } catch (e) { return false; } };
-  A.admTourBtn = (st) => `<button type="button" class="${st ? 'st-btn ghost' : 'qtr-btn ghost'}" data-tour-open data-tour-at="help" title="Xem lại hướng dẫn của trang này" aria-label="Xem lại hướng dẫn" aria-haspopup="dialog">${HELP}${st ? '<span class="st-bl"> Hướng dẫn</span>' : ' Hướng dẫn'}${unseen() ? '<i class="qtr-dot" title="Trang này có hướng dẫn bạn chưa xem"></i>' : ''}</button>`;
-  A.tourBtn = () => `<button type="button" class="chip-stat chip-btn chip-help" data-hub="help" data-tour-at="help" title="${A.esc(A.uiTx('hbHelpT'))}" aria-label="${A.esc(A.uiTx('hbHelpT'))}" aria-haspopup="dialog">${A.icon && A.icon.help ? A.icon.help(18) : HELP}</button>`;
+  A.admTourBtn = (st) => `<button type="button" class="${st ? 'st-btn ghost' : 'qtr-btn ghost'}" data-tour-open data-tour-at="help" title="Xem lại hướng dẫn của trang này" aria-label="Xem lại hướng dẫn" aria-haspopup="dialog">${HELP}${st ? '<span class="max-700:hidden"> Hướng dẫn</span>' : ' Hướng dẫn'}${unseen() ? '<i class="qtr-dot" title="Trang này có hướng dẫn bạn chưa xem"></i>' : ''}</button>`;
+  A.tourBtn = () => `<button type="button" class="chip-stat chip-btn chip-help text-ink px-2.5 py-0" data-hub="help" data-tour-at="help" title="${A.esc(A.uiTx('hbHelpT'))}" aria-label="${A.esc(A.uiTx('hbHelpT'))}" aria-haspopup="dialog">${A.icon && A.icon.help ? A.icon.help(18) : HELP}</button>`;
 
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const narrow = () => innerWidth < 640;
@@ -191,7 +191,7 @@
   function build() {
     root = document.createElement('div');
     root.className = 'tour tour-noanim';
-    root.innerHTML = `<div class="tour-catch"></div><div class="tour-hole" aria-hidden="true"></div>
+    root.innerHTML = `<div class="tour-catch absolute inset-0"></div><div class="tour-hole" aria-hidden="true"></div>
       <section class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-t" aria-describedby="tour-p"></section>`;
     hole = root.querySelector('.tour-hole'); card = root.querySelector('.tour-card');
     document.body.appendChild(root); document.body.classList.add('tour-on'); nha = A.backLayer ? A.backLayer(() => finish('closed')) : null; /* nút Quay lại: đóng tour, không rời trang */
@@ -206,20 +206,20 @@
 
   /* Màn chọn bé: 3 bé tự giới thiệu (câu pitch trong A.BUDDIES, sửa ở admin › Trải nghiệm học viên › Bạn đồng hành).
      Bấm bé nào là áp ngay tên, màu nhấn toàn trang, câu thoại của bé đó để học viên xem thử. */
-  const pickHtml = () => `<div class="tour-pick" role="radiogroup" aria-label="Chọn bạn đồng hành">${Object.keys(A.BUDDIES || {}).map((id) => {
+  const pickHtml = () => `<div class="tour-pick flex flex-col gap-2 max-h-[min(calc(52vh_*_var(--vf,1)),420px)] overflow-auto overscroll-contain -mx-1 my-0 px-1 py-0.5" role="radiogroup" aria-label="Chọn bạn đồng hành">${Object.keys(A.BUDDIES || {}).map((id) => {
     const B = A.BUDDIES[id], on = A.buddy && A.buddy() === id;
-    return `<button type="button" class="tp-bd${on ? ' on' : ''}" role="radio" aria-checked="${on}" data-tour-pick="${id}" style="--bc:${B.color}">${A.buddyArt ? A.buddyArt(on ? 'ok' : 'hi', 52, id) : ''}<span class="tp-n"><b>${A.esc(A.bName ? A.bName(id) : B.name)}</b><small>${A.esc(B.style || '')}</small></span><span class="tp-say">${A.esc(B.pitch || B.desc || '')}</span></button>`;
+    return `<button type="button" class="tp-bd${on ? ' on' : ''}" role="radio" aria-checked="${on}" data-tour-pick="${id}" style="--bc:${B.color}">${A.buddyArt ? A.buddyArt(on ? 'ok' : 'hi', 52, id) : ''}<span class="flex items-baseline gap-2 [&_b]:text-[color:var(--bc)] [&_b]:text-16 [&_small]:text-mute [&_small]:text-13"><b>${A.esc(A.bName ? A.bName(id) : B.name)}</b><small>${A.esc(B.style || '')}</small></span><span class="text-14 leading-[1.45] text-ink2 max-420:text-[13.5px]">${A.esc(B.pitch || B.desc || '')}</span></button>`;
   }).join('')}</div>`;
   function content(s, i) {
     const n = list.length, last = i === n - 1;
     const dots = list.map((_, k) => `<i class="${k === i ? 'on' : k < i ? 'done' : ''}"></i>`).join('');
-    const conf = last && curPage === HOME && !onlyNew ? `<div class="confetti" aria-hidden="true">${Array.from({ length: 14 }, (_, k) => `<i style="--x:${(k * 37) % 100}%;--d:${(k % 5) * 0.12}s;--r:${(k * 53) % 360}deg"></i>`).join('')}</div>` : '';
+    const conf = last && curPage === HOME && !onlyNew ? `<div class="confetti absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">${Array.from({ length: 14 }, (_, k) => `<i style="--x:${(k * 37) % 100}%;--d:${(k % 5) * 0.12}s;--r:${(k * 53) % 360}deg"></i>`).join('')}</div>` : '';
     return `${conf}<button type="button" class="dlg-x" data-tour="close" aria-label="Đóng hướng dẫn">×</button>
-      <div class="tour-h">${A.cam ? A.cam(s.mood || 'hi', 48) : ''}<div><small>${A.buddyName ? A.buddyName() : ''} · ${onlyNew ? 'Mới cập nhật · ' : ''}Bước ${i + 1}/${n}</small><h2 id="tour-t">${A.esc(onlyNew ? fill(s.title) : fill(s.title).replace(/^Mới:\s*/, ''))}</h2></div></div>
+      <div class="tour-h flex items-center gap-3 pr-7">${A.cam ? A.cam(s.mood || 'hi', 48) : ''}<div><small>${A.buddyName ? A.buddyName() : ''} · ${onlyNew ? 'Mới cập nhật · ' : ''}Bước ${i + 1}/${n}</small><h2 id="tour-t">${A.esc(onlyNew ? fill(s.title) : fill(s.title).replace(/^Mới:\s*/, ''))}</h2></div></div>
       <p id="tour-p">${A.esc(fill(s.text))}</p>
       ${s.at === 'pick' ? pickHtml() : ''}
-      <div class="tour-f"><div class="tour-dots" aria-hidden="true">${dots}</div>
-        <div class="tour-acts">${s.at === 'pick' ? '<button type="button" class="btn btn-sm b-o" data-tour="close">Để sau</button>' : i ? '<button type="button" class="btn btn-sm b-o" data-tour="prev">Trước</button>' : '<button type="button" class="btn btn-sm b-o" data-tour="close">Bỏ qua</button>'}
+      <div class="flex items-center justify-between gap-2.5 mt-1 flex-wrap"><div class="tour-dots flex gap-1 flex-wrap max-w-45 max-359:hidden" aria-hidden="true">${dots}</div>
+        <div class="tour-acts flex gap-2 ml-auto">${s.at === 'pick' ? '<button type="button" class="btn btn-sm b-o" data-tour="close">Để sau</button>' : i ? '<button type="button" class="btn btn-sm b-o" data-tour="prev">Trước</button>' : '<button type="button" class="btn btn-sm b-o" data-tour="close">Bỏ qua</button>'}
         <button type="button" class="btn btn-sm b-r" data-tour="next">${s.at === 'pick' ? 'Chọn ' + A.esc(A.bName ? A.bName() : '') : last ? 'Xong' : i ? 'Tiếp' : 'Bắt đầu'}</button></div></div>`;
   }
 
@@ -488,7 +488,7 @@
     const dup = mine.find(([s]) => sid(s) === sid({ page: pg, at: where.at || 'custom', sel: where.sel }));
     el.classList.add('tpk-picked');
     const back = document.createElement('div'); back.className = 'dlg-back';
-    back.innerHTML = `<section class="dlg tpk-form" role="dialog" aria-modal="true" aria-labelledby="tpk-t">
+    back.innerHTML = `<section class="dlg tpk-form text-left items-stretch" role="dialog" aria-modal="true" aria-labelledby="tpk-t">
       <button class="dlg-x" data-f="x" aria-label="Đóng">×</button><h2 id="tpk-t">Thêm bước tour</h2>
       <p class="muted tpk-where">Chỉ vào: <b>${A.esc(name)}</b>${dup ? ' · chỗ này đã có trong tour' : ''} <button type="button" class="btn b-link" data-f="up">Chọn khung lớn hơn</button></p>
       <label>Tiêu đề<input class="tpk-in" id="tpk-title" maxlength="60" placeholder="Ví dụ: Sổ câu sai"></label>

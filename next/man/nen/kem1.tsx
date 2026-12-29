@@ -15,7 +15,7 @@ export function KhoiKem1({ ex, dau, daKiemTra }: { ex: string; dau?: string; daK
     <>
       <section
         ref={goc}
-        className="k1 k1-the"
+        className="k1 k1-the mt-4.5 p-5.5 rounded-18 bg-card border border-line max-900:p-4"
         data-tour-at="hoc-1-1"
         onClick={(e) => {
           const b = (e.target as Element).closest<HTMLElement>('[data-k1],[data-k1hoi]');
