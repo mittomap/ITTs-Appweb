@@ -19,6 +19,8 @@ const dapAn = (ca, KH, HOC) => { /* HOC: nhịp đang học dở; bài đã họ
   const ky = ca.ngay > 62 && nen === 'rush' && ds.filter((n) => n !== 'rush').find((n) => nhip[n].moiNgay <= ca.gio + 0.5); if (ky) return { nhip, duoc: [ky], thieu: true };
   /* Vừa mà không còn tuần ôn thì nhịp gọn hơn cũng là lời khuyên tốt */
   const duoc = [nen]; if (ca.ngay && vua.length > 1 && (nhip[nen].xong > ca.ngay - 14 || nhip[nen].moiNgay > ca.gio * 0.85)) duoc.push(vua[1]);
+  /* Đang học dở mà nhịp gọn hơn chỉ vừa khít (phải bỏ bài đã học, không còn ngày ôn): học tiếp nhịp cũ, thêm tới 30 phút mỗi ngày cũng là lời khuyên tốt (ca 22) */
+  if (ca.daHoc && nen !== HOC && nhip[HOC] && nhip[HOC].moiNgay <= ca.gio + 0.5 && nhip[nen].moiNgay > ca.gio * 0.85) duoc.push(HOC);
   return { nhip, duoc, thieu: !!ca.ngay && !vua.length };
 };
 /* Ngày ra tháng gói; dư trong một tuần không tính thêm tháng (anh đồng ý 24/12/2026: bớt vài ngày nghỉ) */
@@ -40,7 +42,7 @@ const thang = (ngay) => Math.max(0, Math.ceil((ngay - 7) / 30.44));
     await q.evaluate(([ca, DAY]) => { localStorage.clear(); sessionStorage.setItem('itts-login', 'c1'); localStorage.setItem('itts-tour-off', '1'); localStorage.setItem('itts-accounts', JSON.stringify([{ id: 'c1', name: 'Lan', phone: '0900000001', pw: 'x' }]));
       const ids = !ca.goiCon && !ca.daHoc ? [] : ca.exam === 'TOEIC' ? ['toeic-450', 'toeic-550', 'toeic-650', 'toeic-750'] : ['vstep-a2', 'vstep-b1', 'vstep-b2', 'aptis-a2', 'aptis-b1', 'aptis-b2'];
       const hom = new Date(); hom.setHours(12, 0, 0, 0); const at = +hom + ((ca.goiCon || -5) - 366) * DAY; /* gói 12 tháng = 366 ngày (A.moAdd) */
-      const dau = { VSTEP: { A1: 'vstep-a2', A2: 'vstep-b1', B1: 'vstep-b2' }, TOEIC: { 550: 'toeic-650' } }[ca.exam] || {}, L = ids.map((cid) => ({ name: cid, cid, kind: 'Khóa học', at, months: 12, bundle: ca.exam, price: 1, paid: 1 })), cd = dau[ca.now] || ids[0];
+      const dau = { VSTEP: { A1: 'vstep-a2', A2: 'vstep-b1', B1: 'vstep-b2' }, TOEIC: { 550: 'toeic-650' } }[ca.exam] || {}, L = ids.map((cid) => ({ name: cid, cid, kind: 'Khóa học', at, months: 12, bundle: ca.exam, price: 1, paid: 1 })), cd = (dau[ca.now] || ids[0]) + (ca.hoc || '') /* hoc: 'ft' là người đang học tốc độ Nhanh */;
       localStorage.setItem('itts-app-v1~uc1', JSON.stringify({ ownedCourses: ids, course: cd, profile: { name: 'Lan', fullName: 'Nguyễn Lan', phone: '0900000001', target: ca.goal, targets: { [ca.exam]: ca.goal }, starts: ids.length ? { [ca.exam]: cd } : {}, focus: ids.length ? { ex: ca.exam, at: Date.now() - 6e4 } : undefined }, purchases: L, orders: L, account: { v2: 1, v3: 1, items: L } })); }, [ca, DAY]);
     await q.goto('about:blank'); await q.goto(B + 'index.html'); await q.waitForFunction(() => window.App && App.goalState && App.goalAdvise && App.curView && App.curView()); await q.waitForTimeout(400);
     const r = await q.evaluate((ca) => {

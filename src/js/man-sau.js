@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 75587b48d603e9c4 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 596ce066e20235a2 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -11669,10 +11669,13 @@
   );
   function ONghe2({ M, q, doc: doc3, ten, children }) {
     const { G } = M, o2 = (0, import_react28.useRef)(null), file = !children && import_app51.A.qt.isUrl(doc3), loi2 = file ? q.script || "" : doc3, khoa = !children && !G.checked && q.kind !== "speak" && import_app51.A.tts.ok && !G.showScript, hien = children ? !G.hideDlg : G.showScript;
+    const sau = !G.checked && ["fill", "open", "order"].includes(q.kind) && /nghe (để )?kiểm tra/i.test([q.p, q.s, q.instr].join(" "));
     (0, import_react28.useLayoutEffect)(() => {
       const n = o2.current;
-      if (file && !n.querySelector(".au-seek")) n.insertAdjacentHTML("beforeend", import_app51.A.tts.seekHTML(doc3));
-    }, [file, doc3]);
+      if (file && !sau && !n.querySelector(".au-seek")) n.insertAdjacentHTML("beforeend", import_app51.A.tts.seekHTML(doc3));
+    }, [file, doc3, sau]);
+    if (sau)
+      return /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("p", { className: "muted", children: (0, import_app51.chu)("lsNgheSau", "Bạn viết xong, bấm Kiểm tra thì nút nghe hiện ở đây.") });
     return /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "audio", ref: o2, children: [
         /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("button", { className: "play" + (G.playing ? " on" : ""), "data-act": "play", "aria-label": G.playing ? "Dừng" : "Nghe", onClick: () => M.phat(doc3), children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_chung54.Icon, { ve: G.playing ? "stop" : "play" }) }),

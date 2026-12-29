@@ -40,7 +40,7 @@ const canh = async (b) => {
   let r = await bam('#/khoa-hoc/vstep-b1ft/buoi-3'); check(r.ok && !r.here && /Bài 3/.test(r.say), 'từ Bài 4 mở Bài 3', r);
   r = await bam('#/learn/v4'); check(r.ok && /Bài 4/.test(r.say), 'link bài học kiểu cũ', r);
   r = await bam('#/khoa-hoc/vstep-b1ft/buoi-1'); check(r.ok && /Bài 1 /.test(r.say), 'Bài 1 không lẫn với Bài 10', r); await ve('#/khoa-hoc/vstep-b1ft/buoi-10'); r = await bam('#/khoa-hoc/vstep-b1ft/buoi-1'); check(r.ok && !r.here, 'đang ở Bài 10 thì Bài 1 không phải đang ở sẵn', r);
-  r = await bam('#/khoa-hoc/vstep-b2/buoi-2'); check(!r.ok && r.why === 'khoa' && !/vừa mở/.test(r.say), 'bài sắp mở: nói phần này chưa mở', r);
+  r = await bam('#/khoa-hoc/toeic-750/buoi-2'); check(!r.ok && r.why === 'khoa' && !/vừa mở/.test(r.say), 'bài sắp mở: nói phần này chưa mở', r);
   r = await bam('#/khoa-hoc/vstep-b1ft/buoi-99'); check(!r.ok && /chưa mở được trang này/.test(r.say), 'trang không có: không nói là đã mở', r);
   await ve('#/'); r = await bam('#/module/shadowing'); check(r.ok && r.moved && /Module/.test(r.say), 'module tạm khóa: nói đưa sang trang nào', r);
   r = await bam('#/tu-van'); check(r.ok && !r.moved && /Khóa học/.test(r.say), 'link Tư vấn của khách, đã đăng nhập: báo đã mở trang Khóa học', r); r = await bam('#/tu-van'); check(r.here, 'bấm lại link Tư vấn: đang ở sẵn', r);
