@@ -195,26 +195,26 @@
   },
   "s2b2-14-14a.mp3": {
    "cau": [
-    "Imagine that a health website is doing research in your country.",
-    "You have agreed to participate in a telephone interview about exercise.",
+    "Imagine that a home appliance company is doing research in your country.",
+    "You have agreed to participate in a telephone interview about housework.",
     "Question 5.",
-    "How much time do you spend exercising each week, and what kind of exercise do you do?"
+    "How much time do you spend doing housework each week, and which job do you like least?"
    ],
    "sid": 6,
    "lap": 1
   },
   "s2b2-15-5.mp3": {
    "cau": [
-    "I spend about three hours exercising each week.",
-    "I usually go swimming, but on Sundays I play badminton with my brother.",
-    "It helps me relax after a busy week at work."
+    "I spend about three hours doing housework each week.",
+    "The job I like least is washing the windows.",
+    "It takes a long time, and they get dirty again after one rainy day."
    ],
    "sid": 4,
    "nghi": 0.4
   },
   "s2b2-14b.mp3": {
    "cau": [
-    "What do you think about the parks and sports centers in your area?",
+    "What do you think about robot vacuum cleaners?",
     "Why?"
    ],
    "sid": 6,
@@ -222,9 +222,9 @@
   },
   "s2b2-15-6.mp3": {
    "cau": [
-    "I think they are good, but there are not enough of them.",
-    "The park near my home is clean and has a nice running path.",
-    "However, the only sports center is far away, and it is always crowded."
+    "I think robot vacuum cleaners are very useful for busy people.",
+    "My brother has one, and his floors are always clean when he gets home.",
+    "However, they are quite expensive, so I still use a normal one."
    ],
    "sid": 4,
    "nghi": 0.4
@@ -242,8 +242,7 @@
     "I prefer to buy electronics in a store.",
     "First, I can try the product before I pay for it.",
     "For example, when I bought my headphones last year, I tried three pairs and compared the sound.",
-    "Second, if there is a problem, I can go back and talk to someone in person.",
-    "It may cost a little more, but I feel sure about the quality."
+    "Second, if there is a problem, I can go back and talk to someone in person."
    ],
    "sid": 4,
    "nghi": 0.4

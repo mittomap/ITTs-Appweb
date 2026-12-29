@@ -146,6 +146,8 @@ Chuyển handout "sw2-buoi-2-hoc-vien" thành bài học theo khung biên tập 
 | Bản chữ cho Academic | `node scripts/be-giang/in-hoc-lieu.js` (cách gọi ở đầu file), rồi `pandoc` ra docx |
 | Đóng bản xem thử tách khỏi app | `bash scripts/be-giang/ban-thu.sh`, ra `/tmp/ban-thu` |
 
+Bài giảng viết lại ngày 29/12/2026 theo góp ý của anh (bản cũ dài dòng): mạch chính 2 phút 7 giây, dừng hỏi 4 lần. Cách dạy: làm mẫu trọn một câu trả lời, tách từng ý, mỗi ý học viên thử một câu, cuối cùng ghép lại; mỗi video chỉ dạy một việc. Bảng tra (loại câu hỏi, cách thêm chi tiết, lỗi hay mắc, nối âm) nằm ở phần luyện tập, ngay trước câu hỏi dùng tới. Bảng trong bài đọc viết `| a | b |` ở `text`, không có dòng `---`. Các bài sau làm theo mẫu này.
+
 Trường mới của câu hỏi, dùng được cho mọi khóa: `goiY: []` gợi ý mở từng tầng, `mau` file nghe bài mẫu chỉ hiện sau khi làm, `thi: 1` không có chỗ soạn trước khi nói, `ck1: 1` tự chấm chọn một mức, `alt: []` mô tả ảnh, `nho: 1` ảnh nhỏ, `who` nhãn trên câu nói. `dung.js --anh` gom mọi bảng quá chữ vào một lượt.
 
 Trước khi đưa lên app: thêm khóa vào `courses.js`, `dev.html`, admin sửa được các trường mới, chạy đủ bộ kiểm.

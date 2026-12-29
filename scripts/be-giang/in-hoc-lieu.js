@@ -9,7 +9,7 @@ function cau(q, sau) {
   const an = [];
   dong('Đề bài', q.p || q.instr); if (q.p && q.instr) p(e(q.instr));
   if (q.sit) p(e(q.sit));
-  const doan = q.passage || (q.kind === 'passage' ? q : null); if (doan) { p(`*${e(doan.title)}*`); doan.text.forEach((t) => p(e(t))); }
+  const doan = q.passage || (q.kind === 'passage' ? q : null); if (doan) { p(`*${e(doan.title)}*`); doan.text.forEach((t) => { const L = String(t).split('\n'), B = L.filter((l) => /^\|.*\|$/.test(l)), C = L.filter((l) => !/^\|.*\|$/.test(l)); if (C.length) p(e(C.join('\n'))); if (B.length) p([B[0], '|' + ' --- |'.repeat(B[0].split('|').length - 2), ...B.slice(1)].join('\n')); }); }
   (q.alt || []).forEach((t) => dong('Mô tả ảnh', t));
   if (q.audio) p(`**File nghe:** ${e(path.basename(q.audio))}, nghe lại được, có chỉnh tốc độ`);
   if (q.kind === 'cards') q.items.forEach((x) => p(`- **${e(x[0])}** ${e(x[4])}. ${e(x[2])}  \n  Ẩn, bấm thẻ mới hiện: ${e(x[1])}`));
@@ -17,7 +17,7 @@ function cau(q, sau) {
   if (q.prep || q.lim) p(`**Giờ:** ${q.prep ? `chuẩn bị ${q.prep} giây, ` : ''}nói ${q.lim} giây${q.thi ? '. Không có chỗ soạn trước' : ''}`);
   if (q.kind === 'theory') { p(e(q.title)); q.rows.forEach((r) => p(`- ${e(r.join(': '))}`)); dong('Ví dụ', q.note); }
   if (q.opts) q.opts.forEach((t, i) => p(`- ${LET[i]}. ${e(t)}`));
-  if (q.pairs) { p(q.pairs.map((x) => e(x[0])).join(' · ')); p('Nghĩa, xếp lẫn: ' + q.ro.map((i) => e(q.pairs[i][1])).join(' · ')); an.push('Đáp án: ' + q.pairs.map((x) => x.join(' = ')).join('; ')); }
+  if (q.pairs) { p(q.pairs.map((x) => e(x[0])).join(' · ')); p('Vế ghép, xếp lẫn: ' + q.ro.map((i) => e(q.pairs[i][1])).join(' · ')); an.push('Đáp án: ' + q.pairs.map((x) => x.join(' = ')).join('; ')); }
   if (q.groups) { p('Nhóm: ' + q.groups.map((g) => e(g[0])).join(' · ')); p('Thẻ: ' + q.groups.flatMap((g) => g[1]).sort().map(e).join(' · ')); an.push('Đáp án: ' + q.groups.map((g) => g[0] + ': ' + g[1].join(' / ')).join('. ')); }
   if (q.blanks) { const ds = q.blanks.flatMap((b) => [b[0], ...(b[2] || [])]); if (q.blanks.some((b) => (b[2] || []).length)) p('Ô chữ: ' + ds.sort().map(e).join(' · ')); an.push('Đáp án: ' + q.blanks.map((b, i) => (q.blanks.length > 1 ? i + 1 + '. ' : '') + b[0] + ((b[1] || []).length ? ` (nhận thêm: ${b[1].join(', ')})` : '')).join('; ')); }
   if (typeof q.a === 'number') an.push(`Đáp án: ${LET[q.a]}`); if (typeof q.a === 'string') an.push(`Đáp án: ${q.a}${(q.acc || []).length ? ` (nhận thêm: ${q.acc.join('; ')})` : ''}`);
