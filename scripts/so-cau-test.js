@@ -11,6 +11,7 @@ let bad = 0; const ok = (c, t, x) => { if (!c) { bad++; console.log('✗', t, x 
   for (const c of khoa) {
     if (chi && !chi.split(',').includes(c)) continue;
     const r = await p.evaluate(async (c) => {
+      App.courseAccess = () => 'on'; /* lớp Cấp tốc (vstep-b1ct, b2ct) không nằm trong gói demo: mở để đếm đủ mọi bài */
       const A = App, out = { phan: 0, lech: 0, loi: [] }, d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;top:0;width:1280px'; document.body.appendChild(d);
       const so = (s, re) => { const m = String(s || '').match(re); return m ? m.slice(1).map(Number) : null; };
       for (const s of A.sessionsOf(c)) {
