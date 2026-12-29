@@ -113,6 +113,8 @@ File nghe, hình phát thẳng từ địa chỉ OLMS: OLMS đổi địa chỉ 
 | APTIS B2 tốc độ Bình thường, tự học | `src/js/data/sessions-aptis-b2.js` | 36/36 | Mã bài `ab2-tc-N`. Dự án APTIS soạn (29/12/2026): lấy bài từ bộ 24 bài Nhanh, thêm trạm Revise and Check 9–10 (Bài 33), Sẵn sàng cho ngày thi (Bài 36) và phần luyện mới. Bài 17 thi thử giữa chặng, Bài 34 thi thử cuối chặng. File nghe mới và file đề TT49, TT50: `assets/aptis/b1-b2/`, phần còn lại dùng file nghe OLMS có sẵn. Sửa nội dung thì sửa trong app, bản trên máy người soạn không tự theo |
 | APTIS B2 tốc độ Nhanh (GĐ3 B2) | `src/js/data/sessions-aptis-b2ft.js` | 24/24 | 11 Mock giữa khóa đủ 5 phần (rút gọn); 12 chữa Mock, chọn 2 kỹ năng ưu tiên; 23 Mock cuối khóa; 24 chữa Mock, xét đăng ký thi B2 |
 
+**Phần luyện thêm (29/12/2026):** Team academic muốn mỗi bài Cấp tốc A2 → B1, B1 → B2 đủ khoảng 5 giờ mà người bận vẫn học kịp. Phần có `them: 1` nằm ở cuối bài, mục lục có nhãn "Luyện thêm", không tính vào mốc mở bài sau (`A.soChinh` ở util.js). Hết phần chính cuối cùng, học viên chọn học tiếp hoặc sang cuối bài. Đã làm mẫu Bài 1, 2 của `vstep-b1ct`, chờ duyệt mới làm các bài khác. Kiểm: `scripts/luyen-them-test.js`.
+
 ### Hình thẻ từ (flashcard) của bài tự soạn
 
 - **Bộ thẻ nào cũng phải có hình** (người dùng yêu cầu 29/12/2026, theo kiểu hình khóa VSTEP, APTIS B1, B2). Hình nằm ở ô thứ tư của thẻ (`w[3]`, sửa được trong trình soạn). Cả bộ đủ hình thì hình mới hiện.

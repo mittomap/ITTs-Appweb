@@ -122,6 +122,7 @@ function TongKet({ M }: { M: MayBaiHoc }) {
     dat = A.ptSum(ps.res, ps.pt) / p.pages.length >= M.PASS - EPS,
     datCu = M.diem(L.part) >= M.PASS - EPS /* kết quả đang ghi nhận đã đạt mốc */,
     cuoi = L.part === M.NP - 1,
+    hetChinh = !cuoi && L.part === A.soChinh(S) - 1 /* xong phần chính, còn phần luyện thêm: học tiếp hay để sau đều được */,
     kc = A.khongCham(p, ps, true),
     t = A.partTally(p, ps, true),
     ti = t.n ? (t.ok + t.pt) / t.n : 1,
@@ -173,7 +174,7 @@ function TongKet({ M }: { M: MayBaiHoc }) {
   const so = (a: number, b: number) => A.uiTx(kc.n && !con ? 'kcSo' : 'lsSo', { dung: a, tong: b });
   const nutKe = (cls: string) => (
     <button className={'btn ' + cls} data-act="nextpart" onClick={M.phanKe}>
-      {cuoi ? 'Sang ' + sangCuoi(M) : 'Sang phần ' + (L.part + 2)}
+      {cuoi ? 'Sang ' + sangCuoi(M) : hetChinh ? A.uiTx('lsThemGo') : 'Sang phần ' + (L.part + 2)}
     </button>
   );
   const nutLai = (cls: string) =>
@@ -243,7 +244,17 @@ function TongKet({ M }: { M: MayBaiHoc }) {
           nutLai('b-r')
         )}
         {chinh === 'next' ? nutLai('b-o') : nutKe('b-o')}
+        {hetChinh ? (
+          <button className="btn b-o" data-act="boqua" onClick={() => M.chonPhan(M.NP)}>
+            {A.uiTx('lsThemBo')}
+          </button>
+        ) : null}
       </div>
+      {hetChinh ? (
+        <p className="muted" data-them="">
+          {A.uiTx('lsThemX', { n: M.NP - L.part - 1, phut: S.parts.slice(L.part + 1).reduce((x, y) => x + (y.mins || 0), 0) })}
+        </p>
+      ) : null}
       <div className="done-nhe">
         {duoi ? (
           <a className="link-btn" href={'#/khoa-hoc/' + duoi.id}>

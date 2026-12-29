@@ -160,7 +160,7 @@ export type TrangThaiKhach = {
   step: string;
 };
 export type BaiKhach = { ex: string; set: number; i: number; ans: Record<number, number>; perm: number[][] };
-export type Phan = { title?: string; name: string; mins?: number };
+export type Phan = { title?: string; name: string; mins?: number; them?: 1 /* phần luyện thêm */ };
 export type Bai = { id: string; no: number; title: string; sub?: string; src?: string; focus?: [string, string][]; parts: Phan[] };
 export type BaiThi = {
   id: string;
@@ -839,6 +839,7 @@ export interface AppCu {
   askSkip(o: { s: string; prev: string }): Promise<string | false>;
   skipText(k: string, v: Record<string, string>): string;
   sesAt(s: Bai): number;
+  soChinh(s: Bai): number;
   didSes(bai: string): boolean;
   sesOwnMins(s: Bai): number;
   sesLen(c: KhoaHoc): string;

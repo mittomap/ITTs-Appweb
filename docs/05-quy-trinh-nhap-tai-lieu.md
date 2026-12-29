@@ -173,6 +173,8 @@ node scripts/import-content.js cau-hoi.json                      # JSON backend 
 node scripts/import-content.js mau.csv --spec                    # dữ liệu app → JSON backend theo đặc tả (question_type + payload, parent_id)
 ```
 
+Phần luyện thêm, không bắt buộc: đặt `them: 1` ở phần đó (`parts[phần].them`), luôn đứng sau mọi phần chính.
+
 | `--as` | Đưa vào | Hình dạng mỗi mục |
 |---|---|---|
 | `page` | `VSTEP_SESSIONS[bài học].parts[phần].pages` | `{kind, instr, p, …, ex}` theo bảng Question template ở trên (20 template + Flashcard) |

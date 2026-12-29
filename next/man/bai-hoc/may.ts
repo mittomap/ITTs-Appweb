@@ -298,12 +298,16 @@ export class MayBaiHoc extends May {
   diem(pi: number) {
     return A.resPts(this.PS(pi)) / this.S.parts[pi].pages.length;
   }
+  /* Phần cần đạt mốc trước khi tới phần pi. Phần luyện thêm và màn cuối bài chỉ chờ phần chính cuối cùng, không chờ nhau */
+  truocPhan(s: BuoiHoc, pi: number) {
+    return Math.min(pi, A.soChinh(s)) - 1;
+  }
   /* Phần đã làm rồi thì không bao giờ hiện khóa, dù phần trước chưa đạt mốc */
   moKhoa(pi: number) {
     return (
       A.sesFree(this.S.id) ||
       pi === 0 ||
-      this.diem(pi - 1) >= this.PASS - EPS ||
+      this.diem(this.truocPhan(this.S, pi)) >= this.PASS - EPS ||
       (pi < this.NP && A.phanCoBai(this.L.parts[pi])) ||
       (pi === this.NP && !!this.L.done)
     );
@@ -319,7 +323,7 @@ export class MayBaiHoc extends May {
     return s.id === this.S.id
       ? this.moKhoa(pi)
       : Object.keys(A.bestRes((this.baiCua(s).parts || {})[pi])).length > 0 ||
-          (A.sessionUnlocked(si, this.SS) && (A.sesFree(s.id) || pi === 0 || this.diemCua(s, pi - 1) >= this.PASS - EPS));
+          (A.sessionUnlocked(si, this.SS) && (A.sesFree(s.id) || pi === 0 || this.diemCua(s, this.truocPhan(s, pi)) >= this.PASS - EPS));
   }
 
   /* ---------- Bài làm: nháp, kết quả đã chấm ---------- */

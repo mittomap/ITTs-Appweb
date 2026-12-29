@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu a64d9f201c6eb808 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 6f2d83776321bba1 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -10477,9 +10477,13 @@
     diem(pi) {
       return import_app49.A.resPts(this.PS(pi)) / this.S.parts[pi].pages.length;
     }
+    /* Phần cần đạt mốc trước khi tới phần pi. Phần luyện thêm và màn cuối bài chỉ chờ phần chính cuối cùng, không chờ nhau */
+    truocPhan(s, pi) {
+      return Math.min(pi, import_app49.A.soChinh(s)) - 1;
+    }
     /* Phần đã làm rồi thì không bao giờ hiện khóa, dù phần trước chưa đạt mốc */
     moKhoa(pi) {
-      return import_app49.A.sesFree(this.S.id) || pi === 0 || this.diem(pi - 1) >= this.PASS - EPS || pi < this.NP && import_app49.A.phanCoBai(this.L.parts[pi]) || pi === this.NP && !!this.L.done;
+      return import_app49.A.sesFree(this.S.id) || pi === 0 || this.diem(this.truocPhan(this.S, pi)) >= this.PASS - EPS || pi < this.NP && import_app49.A.phanCoBai(this.L.parts[pi]) || pi === this.NP && !!this.L.done;
     }
     baiCua(s) {
       return s.id === this.S.id ? this.L : (store.get().lessons || {})[s.id] || {};
@@ -10489,7 +10493,7 @@
     }
     /* Đang ở trong buổi này rồi thì phần 1 luôn mở */
     phanMo(s, si, pi) {
-      return s.id === this.S.id ? this.moKhoa(pi) : Object.keys(import_app49.A.bestRes((this.baiCua(s).parts || {})[pi])).length > 0 || import_app49.A.sessionUnlocked(si, this.SS) && (import_app49.A.sesFree(s.id) || pi === 0 || this.diemCua(s, pi - 1) >= this.PASS - EPS);
+      return s.id === this.S.id ? this.moKhoa(pi) : Object.keys(import_app49.A.bestRes((this.baiCua(s).parts || {})[pi])).length > 0 || import_app49.A.sessionUnlocked(si, this.SS) && (import_app49.A.sesFree(s.id) || pi === 0 || this.diemCua(s, this.truocPhan(s, pi)) >= this.PASS - EPS);
     }
     /* ---------- Bài làm: nháp, kết quả đã chấm ---------- */
     /* Bài làm lưu trước 23/12/2026 giữ cả hoạt động trong một ô "phần:hoạt động": tách ra từng câu "phần:hoạt động.câu" */
@@ -12430,7 +12434,7 @@
     ] });
   }
   function TongKet2({ M }) {
-    const { L, S, CID } = M, p2 = M.phan, ps = M.PS(), con = M.conMan(), dat = import_app55.A.ptSum(ps.res, ps.pt) / p2.pages.length >= M.PASS - EPS, datCu = M.diem(L.part) >= M.PASS - EPS, cuoi = L.part === M.NP - 1, kc = import_app55.A.khongCham(p2, ps, true), t8 = import_app55.A.partTally(p2, ps, true), ti = t8.n ? (t8.ok + t8.pt) / t8.n : 1, chuaDung = t8.n - t8.ok, chuaLam = t8.skip || 0, sai = Math.max(0, chuaDung - chuaLam), st = import_app55.A.store.get();
+    const { L, S, CID } = M, p2 = M.phan, ps = M.PS(), con = M.conMan(), dat = import_app55.A.ptSum(ps.res, ps.pt) / p2.pages.length >= M.PASS - EPS, datCu = M.diem(L.part) >= M.PASS - EPS, cuoi = L.part === M.NP - 1, hetChinh = !cuoi && L.part === import_app55.A.soChinh(S) - 1, kc = import_app55.A.khongCham(p2, ps, true), t8 = import_app55.A.partTally(p2, ps, true), ti = t8.n ? (t8.ok + t8.pt) / t8.n : 1, chuaDung = t8.n - t8.ok, chuaLam = t8.skip || 0, sai = Math.max(0, chuaDung - chuaLam), st = import_app55.A.store.get();
     const hang = import_app55.A.lessonRank(ti).title, ma2 = S.id + ":" + L.part, daCo2 = (st.lsRank || {})[hang], moi2 = dat && !con && t8.n > 0 && (!daCo2 || daCo2 === ma2);
     const dau2 = import_app55.A.lessonIsEntry(p2);
     let lanDau = dau2 ? ps.first : void 0;
@@ -12447,7 +12451,7 @@
     const yeu = !!lanDau && lanDau[0] / lanDau[1] < 0.5, duoi = yeu ? import_app55.A.lowerCourse(CID) : null, nua2 = !con && t8.n > 0 && chuaLam * 2 >= t8.n;
     const loi2 = con || nua2 ? (0, import_app55.chu)("lsTodoX", "Bạn làm nốt để biết mình nắm phần này tới đâu nhé.") : dau2 ? yeu ? duoi ? (0, import_app55.chu)("lsDauYeu", "Đây là mức bạn đang có. Bạn xem qua khóa {khoa} trước thì học khóa này đỡ hụt hơn.").replace("{khoa}", import_app55.A.courseName(duoi)) : (0, import_app55.chu)("lsDauYeu0", "Đây là mức bạn đang có. Bạn học chậm các bài đầu và xem kỹ lời giải nhé.") : (0, import_app55.chu)("lsDau", "Đây là mức bạn đang có. Học hết khóa, bạn so lại để thấy mình tiến tới đâu.") : !t8.n ? (0, import_app55.chu)("lsSelfDone", "Phần này bạn tự chấm nên app không tính câu đúng, sai.") : !chuaDung ? "" : !sai ? (0, import_app55.chu)("lsBoDung", "Các câu đã làm đều đúng. Còn {n} câu chưa làm.").replace("{n}", String(chuaLam)) : dat || datCu ? (0, import_app55.chu)("lsSome", "Bạn đạt mốc rồi. Vẫn còn {n} câu sai, làm lại cho chắc nhé.").replace("{n}", String(sai)) : (0, import_app55.chu)("lsNeed", "Bạn nên làm đúng từ {pct}% rồi hãy sang phần sau. Muốn học tiếp ngay cũng được.").replace("{be}", import_app55.A.bName()).replace("{pct}", String(import_app55.A.passPct()));
     const so2 = (a, b) => import_app55.A.uiTx(kc.n && !con ? "kcSo" : "lsSo", { dung: a, tong: b });
-    const nutKe = (cls) => /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("button", { className: "btn " + cls, "data-act": "nextpart", onClick: M.phanKe, children: cuoi ? "Sang " + sangCuoi(M) : "Sang phần " + (L.part + 2) });
+    const nutKe = (cls) => /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("button", { className: "btn " + cls, "data-act": "nextpart", onClick: M.phanKe, children: cuoi ? "Sang " + sangCuoi(M) : hetChinh ? import_app55.A.uiTx("lsThemGo") : "Sang phần " + (L.part + 2) });
     const nutLai = (cls) => chuaDung ? /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("button", { className: "btn " + cls, "data-act": "redo", onClick: M.lamLaiSai, children: [
       !sai && chuaLam ? null : /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(import_chung58.Icon, { ve: "redo", s: 16 }),
       " " + (!chuaLam ? (0, import_app55.chu)("lsRedoN", "Làm lại {n} câu sai").replace("{n}", String(sai)) : !sai ? (0, import_app55.chu)("lsRedoBo", "Làm nốt {n} câu").replace("{n}", String(chuaLam)) : (0, import_app55.chu)("lsRedoCa", "Làm {n} câu sai và chưa làm").replace("{n}", String(chuaDung)))
@@ -12473,8 +12477,10 @@
       t8.some ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("p", { className: "muted", children: (0, import_app55.chu)("ptEnd", "Có {n} câu bạn đúng một phần.").replace("{n}", String(t8.some)).replace("{pct}", String(import_app55.A.tallyPct(t8))) }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "chips done-acts", children: [
         chinh === "todo" ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("button", { className: "btn b-r", "data-act": "rsgo", onClick: M.lamNot, children: (0, import_app55.chu)("lsLamNot", "Làm nốt {n} câu").replace("{n}", String(con)) }) : chinh === "next" ? nutKe("b-r") : nutLai("b-r"),
-        chinh === "next" ? nutLai("b-o") : nutKe("b-o")
+        chinh === "next" ? nutLai("b-o") : nutKe("b-o"),
+        hetChinh ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("button", { className: "btn b-o", "data-act": "boqua", onClick: () => M.chonPhan(M.NP), children: import_app55.A.uiTx("lsThemBo") }) : null
       ] }),
+      hetChinh ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("p", { className: "muted", "data-them": "", children: import_app55.A.uiTx("lsThemX", { n: M.NP - L.part - 1, phut: S.parts.slice(L.part + 1).reduce((x, y) => x + (y.mins || 0), 0) }) }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "done-nhe", children: [
         duoi ? /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("a", { className: "link-btn", href: "#/khoa-hoc/" + duoi.id, children: (0, import_app55.chu)("lsDauXem", "Xem khóa {khoa}").replace("{khoa}", import_app55.A.courseName(duoi)) }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("button", { type: "button", className: "link-btn", "data-act": "restart", onClick: M.lamLaiPhan, children: "Làm lại cả phần" }),
@@ -12504,11 +12510,12 @@
           /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { className: "l-tx", children: [
             /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { className: "part-k", children: [
               `Phần ${pi + 1} `,
-              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(LoaiPhan, { p: p2 })
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(LoaiPhan, { p: p2 }),
+              p2.them ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("em", { className: "ptype pt-them", children: import_app56.A.uiTx("lsThem") }) : null
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "t", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("b", { children: p2.title }) }),
             /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "segs", "aria-hidden": "true", children: p2.pages.map((_, gi) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("i", { className: !mo2 ? "" : res[gi] === true ? "ok" : import_app56.A.ptOf(res[gi], pt[gi]) > 0 ? "some" : res[gi] === false ? "no" : "" }, gi)) }),
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "m", children: mo2 ? dong : /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(ChuaToi, { truoc: "phần " + pi }) })
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "m", children: mo2 ? dong : /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(ChuaToi, { truoc: "phần " + (M.truocPhan(s, pi) + 1) }) })
           ] })
         ]
       }
@@ -12534,7 +12541,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { className: "l-tx", children: [
             /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "part-k", children: (0, import_app56.chu)("lsEndK", "Cuối bài học") }),
             /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "t", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("b", { children: tenCuoi(M) }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "m", children: !mo2 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(ChuaToi, { truoc: "phần " + NP }) : H2 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "m", children: !mo2 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(ChuaToi, { truoc: "phần " + (M.truocPhan(S, NP) + 1) }) : H2 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
               /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "tag er-t-" + H2.c, children: H2.t }),
               !con && !L.done && (S.self || []).length ? (0, import_app56.chu)("lsEndSelf", "Còn phần tự đánh giá") : null
             ] }) : L.done ? (0, import_app56.chu)("lsEndDone", "Đã hoàn thành") : (0, import_app56.chu)("lsEndNew", "Sẵn sàng") })

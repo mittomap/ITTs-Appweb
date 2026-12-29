@@ -6,15 +6,14 @@
   /* ---------- Thống kê theo buổi ---------- */
   A.sessionStats = (s) => {
     const L = store.get().lessons[s.id] || {}, parts = L.parts || {};
-    let total = 0, right = 0, doneN = 0, nHD = 0, pXong = 0; const T = { ok: 0, n: 0, pt: 0 };
+    const NC = A.soChinh(s); let total = 0, right = 0, doneN = 0, nHD = 0, pXong = 0; const T = { ok: 0, n: 0, pt: 0 };
     s.parts.forEach((p, i) => {
-      nHD += p.pages.length; total += p.pages.reduce((n, q) => n + A.soMan(q), 0); /* mỗi câu một màn */
+      if (i < NC) { nHD += p.pages.length; right += A.resPts(parts[i]); /* có thể lẻ: hoạt động đúng một phần (A.ptOf) */ } total += p.pages.reduce((n, q) => n + A.soMan(q), 0); /* mỗi câu một màn */
       if (p.pages.length && A.partFull(p, parts[i])) pXong++;
-      right += A.resPts(parts[i]); /* có thể lẻ: hoạt động đúng một phần (A.ptOf) */
       doneN += A.manXong(p, parts[i]);
       const t = A.partTally(p, parts[i]); T.ok += t.ok; T.n += t.n; T.pt += t.pt;
     });
-    /* pct: điểm để mở buổi sau (câu tự chấm làm xong là đủ). Số HIỆN cho học viên: prog = % câu, hoạt động đã làm (vòng tròn, thanh tiến độ ở mọi màn), pXong / pTong = số phần đã xong (con số học viên thấy: đếm theo phần cho khỏi ngợp), qOk / qN = câu đúng, acc = % đúng (null: chưa có câu nào chấm được) */
+    /* pct: điểm để mở buổi sau (câu tự chấm làm xong là đủ), không tính phần luyện thêm. Số HIỆN cho học viên: prog = % câu, hoạt động đã làm (vòng tròn, thanh tiến độ ở mọi màn), pXong / pTong = số phần đã xong (con số học viên thấy: đếm theo phần cho khỏi ngợp), qOk / qN = câu đúng, acc = % đúng (null: chưa có câu nào chấm được) */
     return { total, right, doneN, pXong, pTong: s.parts.length, pct: nHD ? right / nHD : 0, prog: total ? Math.floor(doneN / total * 100) : 0, qOk: T.ok, qN: T.n, acc: A.tallyPct(T), done: !!L.done, started: doneN > 0 };
   };
   /* Buổi sau mở khi buổi trước đạt mốc mở khóa (admin › Cài đặt › Quy tắc học, mặc định 90%).

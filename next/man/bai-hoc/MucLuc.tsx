@@ -52,6 +52,7 @@ function DongPhan({ M, s, si, pi }: { M: MayBaiHoc; s: BuoiHoc; si: number; pi: 
         <span className="part-k">
           {`Phần ${pi + 1} `}
           <LoaiPhan p={p} />
+          {p.them ? <em className="ptype pt-them">{A.uiTx('lsThem')}</em> : null}
         </span>
         <span className="t">
           <b>{p.title}</b>
@@ -61,7 +62,7 @@ function DongPhan({ M, s, si, pi }: { M: MayBaiHoc; s: BuoiHoc; si: number; pi: 
             <i key={gi} className={!mo ? '' : res[gi] === true ? 'ok' : A.ptOf(res[gi], pt[gi]) > 0 ? 'some' : res[gi] === false ? 'no' : ''} />
           ))}
         </span>
-        <span className="m">{mo ? dong : <ChuaToi truoc={'phần ' + pi} />}</span>
+        <span className="m">{mo ? dong : <ChuaToi truoc={'phần ' + (M.truocPhan(s, pi) + 1)} />}</span>
       </span>
     </button>
   );
@@ -96,7 +97,7 @@ function MucCuoi({ M }: { M: MayBaiHoc }) {
         </span>
         <span className="m">
           {!mo ? (
-            <ChuaToi truoc={'phần ' + NP} />
+            <ChuaToi truoc={'phần ' + (M.truocPhan(S, NP) + 1)} />
           ) : H ? (
             <>
               <span className={'tag er-t-' + H.c}>{H.t}</span>
