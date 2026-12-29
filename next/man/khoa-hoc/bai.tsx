@@ -271,7 +271,7 @@ export function ChiTietChang({ c, du, doiDu }: { c: KhoaHoc; du: boolean; doiDu:
           <span>{I.books}</span>
         </div>
       </section>
-      <div className="grid g-2">
+      <div className="luoi g-2">
         <section className="card pad">
           <h3 className="cd-h">Chặng này dành cho ai</h3>
           <p>{I.who}</p>

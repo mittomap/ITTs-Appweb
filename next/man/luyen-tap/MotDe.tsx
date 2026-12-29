@@ -129,7 +129,7 @@ function DeCauHoi({ M, phan }: { M: MayDe; phan?: KhungPhan }) {
   return (
     <div className="exam rl-exam" {...khungDoc(M.K)}>
       <Html h={A.rl.tabs(M.K, M.soLam(), Q.length)} />
-      <div className="sticky rl-col-p">
+      <div className="dinh-tren rl-col-p">
         <Html
           h={A.rl.passage({
             key: M.K,
@@ -189,7 +189,7 @@ function DeViet({ M, phan }: { M: MayDe; phan?: KhungPhan }) {
           </div>
           {done && phan ? phan.chan : null}
         </div>
-        <div className="stack sticky">
+        <div className="stack dinh-tren">
           <div className="card pad stack">
             <b>Tiêu chí tự chấm</b>
             <div className="checks">

@@ -60,7 +60,7 @@ function SoTayTu() {
     <>
       <DauTrang
         dau={
-          <div className="ring" style={kieu({ '--p': pct })}>
+          <div className="vong-pt" style={kieu({ '--p': pct })}>
             <span>{pct + '%'}</span>
           </div>
         }

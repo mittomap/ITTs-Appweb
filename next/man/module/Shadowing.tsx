@@ -31,7 +31,7 @@ function DanhSach() {
         moi={`miễn phí. Mở khóa cả ${A.SHADOW.length} bài với giá ${A.money(A.MODULES.shadow.price)}.`}
       />
       <LocDoKho ds={A.SHADOW} muc={(x) => x.lv} dang={loc} doi={setLoc} />
-      <div className="grid g-other">
+      <div className="luoi g-other">
         {A.SHADOW.map((x, i) => {
           if (!A.diffOk(loc, x.lv)) return null;
           const khoa = A.modLocked('shadow', i),
@@ -218,7 +218,7 @@ function LamBai({ so }: { so: number }) {
         <div className="bar" style={{ height: 8 }}>
           <i style={{ width: cau * 20 + '%' }} />
         </div>
-        <div className={'shd-line' + (an ? ' blur' : '')} aria-live="polite">
+        <div className={'shd-line' + (an ? ' an-chu' : '')} aria-live="polite">
           {an ? <span className="vh">Câu đang ẩn</span> : null}
           <p aria-hidden={an || undefined}>{bai.s[cau]}</p>
         </div>

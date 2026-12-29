@@ -25,7 +25,7 @@ function DanhSach() {
         thu={`${A.MODULES.pic.trial} bài đầu`}
         moi={`miễn phí. Mở khóa cả ${A.PIC_SETS.length} bài với giá ${A.money(A.MODULES.pic.price)}.`}
       />
-      <div className="grid g-other">
+      <div className="luoi g-other">
         {A.PIC_SETS.map((s, i) => {
           const khoa = A.modLocked('pic', i),
             b = diem()[s.id];

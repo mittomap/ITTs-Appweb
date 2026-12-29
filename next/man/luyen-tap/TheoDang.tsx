@@ -138,7 +138,7 @@ export function TheoDang({
         </div>
       </div>
       {ds.length ? (
-        <div className="grid g-auto">{ds.map(the)}</div>
+        <div className="luoi g-auto">{ds.map(the)}</div>
       ) : (
         <div className="card empty">
           <Be mood="think" s={72} />

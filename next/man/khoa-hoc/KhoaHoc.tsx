@@ -236,7 +236,7 @@ function KhoaHoc({ noi }: { noi: { tab: string } }) {
       {don}
       <Html h={A.startAskAll()} />
       <section className="stack">
-        <div className="grid g-own">
+        <div className="luoi g-own">
           {MO ? (
             <>
               {A.xepKy(

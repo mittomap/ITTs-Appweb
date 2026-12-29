@@ -261,7 +261,7 @@ function TrangChu() {
               Xem tất cả
             </a>
           </div>
-          <div className="grid g-2">
+          <div className="luoi g-2">
             {changDangHoc().map((c) => (
               <TheKhoa key={c.id} c={c} />
             ))}

@@ -29,6 +29,7 @@ const dev = (V) => `<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="src/css/app.css?v=${V}">
+<link rel="stylesheet" href="src/css/tien-ich.css?v=${V}">
 </head>
 <body>
 <div id="app"><div class="boot brand-logo" aria-busy="true"><img class="lg-light" src="assets/logo.png" alt="The Tutors" width="160" height="82"></div><noscript>Cần bật JavaScript để dùng ứng dụng.</noscript></div>
@@ -54,6 +55,7 @@ const admin = (V) => { const [co, giu, ...L] = THU_TU.quanTri; return `<!DOCTYPE
 <link rel="stylesheet" href="dist/app-${V}.css?v=${V}">
 <link rel="stylesheet" href="src/admin/admin.css?v=${V}">
 <link rel="stylesheet" href="src/admin/studio.css?v=${V}">
+<link rel="stylesheet" href="src/admin/tien-ich-qt.css?v=${V}">
 </head>
 <body class="qtr">
 <div id="admin"><noscript>Cần bật JavaScript để dùng trang quản trị.</noscript></div>

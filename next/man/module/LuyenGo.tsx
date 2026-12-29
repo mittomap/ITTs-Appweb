@@ -82,7 +82,7 @@ function DanhSach() {
         thu={`${A.MODULES[id].trial} bài đầu`}
         moi={`mỗi mức miễn phí. Mở khóa toàn bộ với giá ${A.money(A.MODULES[id].price)}.`}
       />
-      <div className="grid g-other">
+      <div className="luoi g-other">
         {mo.map((x) => (
           <TheBai key={x.id} x={x} />
         ))}
@@ -92,7 +92,7 @@ function DanhSach() {
           <summary>
             <b>{A.uiTx('cpLocked', { n: khoa.length })}</b>
           </summary>
-          <div className="grid g-other">
+          <div className="luoi g-other">
             {khoa.slice(0, 30).map((x) => (
               <button key={x.id} className="card cp-item locked" data-buymod={id}>
                 <span className="row">

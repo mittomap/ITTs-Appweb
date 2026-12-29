@@ -121,7 +121,7 @@ export function NhomDe<T extends { id: string }>({
           {moTa}
         </p>
       ) : null}
-      {L.length ? <div className="grid g-auto">{L.map(the)}</div> : null}
+      {L.length ? <div className="luoi g-auto">{L.map(the)}</div> : null}
       {khach ? <Html h={A.guestMore(g.more, '', '', ky, !L.length)} /> : null}
       {khach ? null : them}
     </section>

@@ -174,7 +174,7 @@ function Doc({ M }: P) {
       />
       <div className="exam" {...khungDoc(K)}>
         <Html h={A.rl.tabs(K, RI.filter((q, i) => q.pass === p && D.pR[i] != null).length, RI.filter((q) => q.pass === p).length)} />
-        <div className="sticky rl-col-p">
+        <div className="dinh-tren rl-col-p">
           <Html h={A.rl.passage({ key: K, title: Pg.title, paras: Pg.text })} />
         </div>
         <div className="stack rl-col-q">
@@ -252,7 +252,7 @@ function Viet({ M }: P) {
             )}
           </div>
         </div>
-        <div className="stack sticky">
+        <div className="stack dinh-tren">
           <div className="card pad stack">
             <b>Tiêu chí chấm</b>
             <ul className="mk-ul">

@@ -112,7 +112,7 @@ export function ThanhTren({ M }: { M: MayBaiHoc }) {
       <div className="row" style={{ gap: 12 }}>
         {A.tourBtn ? <Html h={A.tourBtn()} /> : null}
         <NutSo M={M} />
-        <div className="ring" style={kieu({ '--p': st.prog })}>
+        <div className="vong-pt" style={kieu({ '--p': st.prog })}>
           <span>{st.prog + '%'}</span>
         </div>
         <span style={{ fontSize: 15, fontWeight: 500, color: 'var(--mute)' }}>

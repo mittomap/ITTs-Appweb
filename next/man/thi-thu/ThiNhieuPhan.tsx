@@ -90,7 +90,7 @@ function HaiCot({ M, si, P, children }: PP & { children: React.ReactNode }) {
   return (
     <div className="exam a2-two" {...khungDoc(K)}>
       <Html h={A.rl.tabs(K, M.soLam(si, P.items), P.items.reduce((t, q) => t + soY(q), 0))} />
-      <div className="sticky rl-col-p">
+      <div className="dinh-tren rl-col-p">
         <Html h={A.rl.passage({ key: K, title: P.head, paras: P.text as string[] })} />
       </div>
       <div className="stack rl-col-q">{children}</div>
@@ -346,7 +346,7 @@ function VietBai({ M, si, P }: PP) {
           {`${n} / ${P.min} từ`}
         </span>
       </div>
-      <div className="stack sticky">
+      <div className="stack dinh-tren">
         <div className="card pad stack">
           <b>Tiêu chí</b>
           <ul className="mk-ul">
