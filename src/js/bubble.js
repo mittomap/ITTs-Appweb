@@ -125,7 +125,7 @@
     /* Trang danh sách Khóa học đã có thẻ nâng cấp và giá ngay đó: không bật lời nhắc hết hạn để khỏi che giá */
     const onList = /^#\/khoa-hoc\/?$/.test(h || A.loc.hash || '');
     if (!ctx && A.account && !(A.auth && A.auth.trial) && ['home', 'profile', 'course', 'modules'].includes(pg) && !onList && !seen.expiry) {
-      const a = A.account(), my = A.myCourse ? A.myCourse() : '', S = a.soon || [], s = S.find((x) => x.cid === my) || (my && a.active.some((x) => x.cid === my) ? null : S.slice().sort((x, y) => x.left - y.left)[0]); /* chỉ nhắc chặng đang học; gói khác sắp hết hạn đã có ở thẻ Tài khoản của tôi */
+      const a = A.account(), my = A.myCourse ? A.myCourse() : '', S = a.soon || [], s = A.goiCua(my, S) || (my && A.goiCua(my, a.active) ? null : S.slice().sort((x, y) => x.left - y.left)[0]); /* chỉ nhắc chặng đang học; gói khác sắp hết hạn đã có ở thẻ Tài khoản của tôi */
       if (s) { ctx = 'expiry'; vars.c = s.short; vars.d = s.left; seen.expiry = 1; }
     }
     /* Hết hạn hẳn: bé không rủ học vui vẻ như bình thường */

@@ -79,7 +79,7 @@ export function TheKhoa({ c }: { c: KhoaHoc }) {
 /* Khóa đã mua lẻ (không bán theo tháng): bìa thấp, tên, bài học tiếp, tiến độ */
 export function TheKhoaGon({ c }: { c: KhoaHoc }) {
   const co = A.courseHasLessons(c),
-    it = A.account().items.find((x) => x.cid === c.id),
+    it = A.goiCua(c.id),
     het = !!(it && it.left <= 0),
     S = co ? A.sessionsOf(c.id) : [],
     nx = S.find((s) => !A.sessionStats(s).done),
@@ -312,7 +312,7 @@ export function TheMucTieu({ ex }: { ex: string }) {
     }),
     RL = GL.L.map((c) => rk(A.gocChang(c)));
   const phuChang = (x: (typeof SS)[0]) => {
-    const it = IT.find((y) => y.cid === x.c.id),
+    const it = A.goiCua(x.c.id, IT),
       v = rk(A.gocChang(x.c)),
       truoc = RL.length > 0 && v < Math.min(...RL),
       sau = RL.length > 0 && v < 99 && v > Math.max(...RL);

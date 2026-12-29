@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 4892997242e322af */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu c904800922f7cc4c */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -1391,7 +1391,7 @@
     ] });
   }
   function TheKhoaGon({ c }) {
-    const co = A.courseHasLessons(c), it = A.account().items.find((x) => x.cid === c.id), het = !!(it && it.left <= 0), S = co ? A.sessionsOf(c.id) : [], nx = S.find((s) => !A.sessionStats(s).done), da = S.some((s) => A.sessionStats(s).started);
+    const co = A.courseHasLessons(c), it = A.goiCua(c.id), het = !!(it && it.left <= 0), S = co ? A.sessionsOf(c.id) : [], nx = S.find((s) => !A.sessionStats(s).done), da = S.some((s) => A.sessionStats(s).started);
     return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("a", { className: "course-card mini owned", href: "#/khoa-hoc/" + c.id, "data-tour-at": "owned", children: [
       /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Html, { h: A.courseCover(c) }),
       /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "c-head", children: [
@@ -1538,7 +1538,7 @@
       return N.find((x) => GL.L.some((c) => c.id === x.c.id)) || N.find((x) => x.done) || N.find((x) => x.c === g) || N[0];
     }), RL = GL.L.map((c) => rk(A.gocChang(c)));
     const phuChang = (x) => {
-      const it = IT.find((y) => y.cid === x.c.id), v = rk(A.gocChang(x.c)), truoc = RL.length > 0 && v < Math.min(...RL), sau = RL.length > 0 && v < 99 && v > Math.max(...RL);
+      const it = A.goiCua(x.c.id, IT), v = rk(A.gocChang(x.c)), truoc = RL.length > 0 && v < Math.min(...RL), sau = RL.length > 0 && v < 99 && v > Math.max(...RL);
       return [
         truoc || sau && !x.done ? "" : x.c.altOf || SS.some((y) => y.c.altOf === x.c.id) ? A.tenTocDo(A.speedOf(x.c)) : "",
         thay(chu("ownedDone", "Đã học {n}/{tong} bài"), { n: x.done, tong: x.c.sessions }),

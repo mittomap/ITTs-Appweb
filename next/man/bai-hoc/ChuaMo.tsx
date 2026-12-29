@@ -47,7 +47,7 @@ function ChoXacNhan({ khoa, don }: { khoa: string; don: string }) {
 }
 function ChuaMua({ khoa, c, ten }: { khoa: string; c?: KhoaHoc; ten: string }) {
   const het = A.courseAccess(khoa) === 'exp',
-    goi = het ? A.account().items.find((x) => x.cid === khoa) : undefined,
+    goi = het ? A.goiCua(khoa) : undefined,
     khac =
       !het &&
       A.account().items.some(
@@ -62,7 +62,7 @@ function ChuaMua({ khoa, c, ten }: { khoa: string; c?: KhoaHoc; ten: string }) {
   return (
     <The ten={luat(het ? 'lockExpTitle' : khac ? 'lockPartTitle' : 'lockNoneTitle')} phu={luat(het ? 'lockExpText' : khac ? 'lockPartText' : 'lockNoneText')}>
       {het ? (
-        <button className="btn b-r" data-checkout={khoa}>
+        <button className="btn b-r" data-checkout={(goi && goi.cid) || khoa}>
           <Icon ve="cart" s={18} />
           {' ' + luat('lockExpBtn')}
         </button>
