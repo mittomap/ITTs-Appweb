@@ -96,3 +96,6 @@ Trạng thái: **Khớp** (cũ đã đúng Sheet), **Đã sửa 17/12** (cũ →
 - B1 Cấp tốc ô Học liệu: tiêu đề "Tài liệu trung tâm + OLMS" (trường mới `booksHead`), bỏ ghi chú nội bộ "đã chốt 17/12/2026", ghi rõ "ngoài giờ học" cho 45 phút tự học/ngày.
 - Trang chủ app (`heroNote`) dùng `{thoiluong}` ("2 giờ"); Nhịp học, Lộ trình ghi rõ "mỗi bài học trên app" (số phút ước của bài trên app, khác 2 giờ của buổi lớp).
 - Web: thẻ khóa VSTEP "2 giờ/bài học" (chữ `sections.khoa-hoc.hourUnit`), câu "khoảng {mins} phút" thành "2 giờ" khi mọi khóa của trang ghi cố định thời lượng; FAQ chấm Viết, Nói ghi rõ luyện trên app tự chấm, khóa VSTEP có buổi thi thử giáo viên chữa 1-1; thẻ B1 Cấp tốc ghi "Bài học trên app đang được soạn"; dữ liệu có cấu trúc (JSON-LD) không còn lộ `{sessions}`.
+
+
+(29/12/2026) Các dòng trên nói 24, 27, 36 bài VSTEP là bản cũ. Nay tốc độ Nhanh là 24, 27, 30 bài, Bình thường là khung 36 bài mỗi chặng: docs/06 mục "VSTEP, 3 tốc độ".

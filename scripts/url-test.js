@@ -3,19 +3,19 @@
    Chạy: python3 scripts/may-chu.py (ở thư mục gốc), rồi node scripts/url-test.js  (cần Playwright) */
 const { chromium } = require('./chu-thuong.js');
 const BASE = process.env.BASE || 'http://localhost:8765/';
-const NEW = ['#/', '#/lo-trinh', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b2', '#/khoa-hoc/vstep-b1/buoi-1', '#/khoa-hoc/vstep-b1/buoi-1/phan-1',
+const NEW = ['#/', '#/lo-trinh', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b2', '#/khoa-hoc/vstep-b1ft/buoi-1', '#/khoa-hoc/vstep-b1ft/buoi-1/phan-1',
   '#/luyen-tap/kho-de-aptis', '#/luyen-tap/kho-de-toeic', '#/luyen-tap/kho-de-vstep' /* để cuối: #/luyen-tap mở lại kho xem gần nhất */, '#/luyen-tap/doc/de-1', '#/luyen-tap/nghe/de-4/khong-bam-gio', '#/luyen-tap/viet/de-1', '#/luyen-tap/noi/de-1', '#/luyen-tap/luyen-nhanh', '#/luyen-tap/dang-cau/suy-luan',
   '#/thi-thu/kho-de-aptis', '#/thi-thu/kho-de-toeic', '#/thi-thu/kho-de-vstep', '#/thi-thu/de-1', '#/thi-thu/de-5', '#/module', '#/module/tu-vung', '#/module/tu-vung/so-tay', '#/module/tu-vung/my-family-8459', '#/module/nghe-chep', '#/module/nghe-chep/a-cake-for-grandma-f623', '#/tien-do', '#/ho-so', '#/ho-so/ban-dong-hanh', '#/dang-ky-thi', '#/dang-ky-thi/moi'];
-const OLD = { '#/plan': '#/lo-trinh', '#/courses': '#/khoa-hoc', '#/course/vstep-b1': '#/khoa-hoc/vstep-b1', '#/learn/v2': '#/khoa-hoc/vstep-b1/buoi-2/phan-1',
+const OLD = { '#/plan': '#/lo-trinh', '#/courses': '#/khoa-hoc', '#/course/vstep-b1': '#/khoa-hoc/vstep-b1', '#/learn/v2': '#/khoa-hoc/vstep-b1ft/buoi-2/phan-1',
   '#/practice': '#/luyen-tap/kho-de-vstep', '#/exam/reading-4': '#/luyen-tap/doc/de-4', '#/exam/listening-1/luyen': '#/luyen-tap/nghe/de-1/khong-bam-gio', '#/drill/daily': '#/luyen-tap/luyen-nhanh',
   '#/drill/conv': '#/luyen-tap/dang-cau/hoi-thoai', '#/mock': '#/thi-thu/kho-de-vstep', '#/mock/mock-2': '#/thi-thu/de-2', '#/more': '#/module', '#/vocab': '#/module/tu-vung', '#/vocab/mine': '#/module/tu-vung/so-tay',
   '#/vocab/t/my-family-8459': '#/module/tu-vung/my-family-8459', /* bốn module tạm khóa (28/12/2026): link cũ về trang Module */ '#/write': '#/module', '#/module/luyen-go': '#/module', '#/write/dict': '#/module/nghe-chep', '#/pic': '#/module', '#/shadow': '#/module', '#/phrases': '#/module',
   '#/progress': '#/tien-do', '#/profile': '#/ho-so', '#/profile/buddy': '#/ho-so/ban-dong-hanh', '#/exam-reg': '#/dang-ky-thi', '#/exam-reg/new': '#/dang-ky-thi/moi', '#/ho-so/dang-ky-thi': '#/dang-ky-thi', '#/ho-so/dang-ky-thi/moi': '#/dang-ky-thi/moi' };
 const ADMIN = { '#/tong-quan': 'Tổng quan', '#/khoa-hoc': 'Khóa học', '#/module': 'Module', '#/su-co-mentor': 'Sự cố Mentor báo', '#/tour-mentor': '', '#/thong-tin-ky-thi': 'Thông tin kỳ thi',
   '#/thong-tin-ky-thi/vstep-format': '', '#/ho-so-thi': 'Đăng ký thi', '#/lich-thi': 'Đơn vị tổ chức thi', '#/don-dang-ky-thi': 'Đơn đăng ký thi', '#/xuat-ban': 'Xuất bản', '#/lich-su': 'Lịch sử' };
-const ADMIN_OLD = { '#/s/dash': '#/tong-quan', '#/e/VSTEP_SESSIONS/0': '#/soan/khoa-hoc/vstep-b1/0',
+const ADMIN_OLD = { '#/s/dash': '#/tong-quan', '#/e/VSTEP_SESSIONS/0': '#/soan/khoa-hoc/vstep-b1ft/0',
   /* Mục đã gộp vào trình soạn trực quan: link cũ mở đúng chỗ trong trình soạn */
-  '#/noi-dung-buoi': '#/soan/khoa-hoc/vstep-b1', '#/noi-dung-buoi/0/~parts/2/~pages/1': '#/soan/khoa-hoc/vstep-b1/0/2/1', '#/lo-trinh-buoi': '#/soan/khoa-hoc',
+  '#/noi-dung-buoi': '#/soan/khoa-hoc/vstep-b1ft', '#/noi-dung-buoi/0/~parts/2/~pages/1': '#/soan/khoa-hoc/vstep-b1ft/0/2/1', '#/lo-trinh-buoi': '#/soan/khoa-hoc',
   '#/de-luyen-tap': '#/soan/luyen-tap', '#/de-luyen-tap/0/~blocks/0/~qs/1': '#/soan/luyen-tap/mixed/0/0/1', '#/de-thi-thu/2': '#/soan/thi-thu/2', '#/e/EXAMS': '#/thong-tin-ky-thi/exams', '#/s/examregs': '#/ho-so-thi', '#/s/publish': '#/xuat-ban',
   /* Link của menu trước khi sắp lại theo việc (16/12/2026) */
   '#/khoa-hoc/0/~targetName': '#/thong-tin-khoa/0/~targetName', '#/module/~vocab': '#/thong-tin-module/~vocab', '#/dieu-hanh-mentor': '#/hang-cho-mentor', '#/module/vocab': '#/bo-tu-vung' };
@@ -52,15 +52,15 @@ const ADMIN_OLD = { '#/s/dash': '#/tong-quan', '#/e/VSTEP_SESSIONS/0': '#/soan/k
   await p.click('.side [data-nhanh=modules] .nav-cha'); await p.click('.side .nav-con a[href="#/module"]'); await p.waitForTimeout(250);
   check(await p.evaluate(() => App.loc.hash) === '#/module' && await p.locator('.side .nav-con a[aria-current="page"]').getAttribute('href') === '#/module', 'menu Module khác');
   /* Buổi học: URL theo phần */
-  await open(BASE + 'index.html#/khoa-hoc/vstep-b1/buoi-1');
+  await open(BASE + 'index.html#/khoa-hoc/vstep-b1ft/buoi-1');
   check(/\/buoi-1\/phan-\d$/.test(await p.evaluate(() => App.loc.hash)), 'buổi học: URL ghi phần đang học ' + await p.evaluate(() => App.loc.hash));
   const parts = await p.locator('[data-part]').count();
   if (parts > 1) {
     await p.evaluate(() => { App.store.get().unlockAll = true; App.store.save(); });
-    await open(BASE + 'index.html#/khoa-hoc/vstep-b1/buoi-1/phan-3');
-    check(await p.evaluate(() => App.loc.hash) === '#/khoa-hoc/vstep-b1/buoi-1/phan-3', 'mở thẳng Phần 3 từ URL');
+    await open(BASE + 'index.html#/khoa-hoc/vstep-b1ft/buoi-1/phan-3');
+    check(await p.evaluate(() => App.loc.hash) === '#/khoa-hoc/vstep-b1ft/buoi-1/phan-3', 'mở thẳng Phần 3 từ URL');
     await p.locator('[data-part="1"]').first().click(); await p.waitForTimeout(250);
-    check(await p.evaluate(() => App.loc.hash) === '#/khoa-hoc/vstep-b1/buoi-1/phan-2', 'chọn Phần 2 → URL đổi theo');
+    check(await p.evaluate(() => App.loc.hash) === '#/khoa-hoc/vstep-b1ft/buoi-1/phan-2', 'chọn Phần 2 → URL đổi theo');
     await p.evaluate(() => { App.store.get().unlockAll = false; App.store.save(); });
   }
   check(!errs.length, 'không lỗi JS ' + errs.join(' | ')); errs.length = 0;

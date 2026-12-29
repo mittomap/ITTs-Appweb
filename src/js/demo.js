@@ -216,7 +216,7 @@
     const O = own();
     /* Chưa sở hữu khóa nào (demo chọn "tài khoản mới"): chỉ có họ tên và Mentor nếu có chọn (A.mentor), không tiến độ, đơn, hồ sơ thi */
     if (!O.length) { S0.profile.target = t0; /* như tài khoản vừa tạo */ moc(); store.save(); return; }
-    if (O.includes('VSTEP') && (A.rule('demoAll') !== false || A.auth.who === 'demo')) S0.profile.starts = Object.assign({}, S0.profile.starts, { VSTEP: 'vstep-b1' }); /* có đủ chặng: học viên mẫu bắt đầu từ chặng A2-B1, chặng A1-A2 vẫn mở được nhưng không xếp vào lộ trình */
+    if (O.includes('VSTEP') && (A.rule('demoAll') !== false || A.auth.who === 'demo')) S0.profile.starts = Object.assign({}, S0.profile.starts, { VSTEP: 'vstep-b1ft' }); /* có đủ chặng: học viên mẫu bắt đầu từ chặng A2-B1, chặng A1-A2 vẫn mở được nhưng không xếp vào lộ trình */
     S0.pace = { s: [], nudge: {} };
     /* Ngày có học: 12 ngày liền tới hôm nay (chuỗi đang giữ), trước đó học rải rác 3 tuần */
     const streakDays = Array.from({ length: 12 }, (x, i) => -11 + i), older = [-14, -15, -17, -19, -20, -22, -24, -27, -29, -32];

@@ -10,8 +10,8 @@ Anh chốt: nội dung khóa học trên app lấy từ OLMS, nơi học thuật
 
 | Khóa | Từ OLMS | Còn giữ bài app |
 |---|---|---|
-| Pre-VSTEP (`vstep-a2`) | 24/24 buổi | |
-| VSTEP B1 | 27/27 buổi (buổi 26 Full Mock 2, buổi 27 Full Mock 3) | |
+| Pre-VSTEP, tốc độ Nhanh (`vstep-a2ft`) | 24/24 buổi | Từ 29/12/2026 đổi mã từ `vstep-a2` |
+| VSTEP B1, tốc độ Nhanh (`vstep-b1ft`) | 27/27 buổi (buổi 26 Full Mock 2, buổi 27 Full Mock 3) | |
 | APTIS A2, tốc độ Nhanh (`aptis-a2ft`, Pre Aptis trên OLMS) | 24/24 buổi | Từ 28/12/2026 đổi mã từ `aptis-a2` |
 | APTIS A2, tốc độ Bình thường (`aptis-a2`) | không lấy từ OLMS | Tự soạn 36 bài, xem mục APTIS A2 tốc độ Bình thường |
 | VSTEP B2 | buổi 1–30 (buổi 18 là Mock 1, buổi 30 là Mock 2) | buổi 31–36 (OLMS chưa nhập tới; nhập tới đâu công cụ tự đưa lên tới đó) |
@@ -96,9 +96,10 @@ File nghe, hình phát thẳng từ địa chỉ OLMS: OLMS đổi địa chỉ 
 
 | Khóa | File | Số buổi | Ghi chú |
 |---|---|---|---|
-| Pre-VSTEP (`vstep-a2`) | `src/js/data/sessions-vstep-a2.js` | 24/24 | Buổi 11, 21 ôn tập; 12 kiểm tra giữa khóa; 22–23 Mini Test; 24 tổng kết |
-| VSTEP B1 | `src/js/data/sessions-vstep-b1.js` | 27/27 | 15 Mini Mock, 16 điều kiện loại 2 + chữa Mini Mock; 25 Full Mock 1; 26 chữa Mock (Sheet gọi "Full Mock 2"); 27 clinic kỹ năng yếu (Sheet gọi "Full Mock 3"). Buổi 28 Full Mock 2, 29 chữa Mock 2, 30 tổng kết đã bỏ theo Sheet sale 17/12/2026 (anh xác nhận B1 27 buổi). |
-| VSTEP B2 | `src/js/data/sessions-vstep-b2.js` | 36/36 | 12 Mini Test; 18, 30, 35 Mock; 19, 31, 36 chữa Mock; 25, 32, 33 clinic. Ngữ pháp theo unit Destination B2 ghi trong course map; unit từ vựng thì chọn điểm ngữ pháp B2 phù hợp (ghi ở mục G của buổi) |
+| VSTEP A2 tốc độ Nhanh (`vstep-a2ft`) | `src/js/data/sessions-vstep-a2ft.js` | 24/24 | Buổi 11, 21 ôn tập; 12 kiểm tra giữa khóa; 22–23 Mini Test; 24 tổng kết |
+| VSTEP B1 tốc độ Nhanh (`vstep-b1ft`) | `src/js/data/sessions-vstep-b1ft.js` | 27/27 | 15 Mini Mock, 16 điều kiện loại 2 + chữa Mini Mock; 25 Full Mock 1; 26 chữa Mock (Sheet gọi "Full Mock 2"); 27 clinic kỹ năng yếu (Sheet gọi "Full Mock 3"). Buổi 28 Full Mock 2, 29 chữa Mock 2, 30 tổng kết đã bỏ theo Sheet sale 17/12/2026 (anh xác nhận B1 27 buổi). |
+| VSTEP B2 tốc độ Nhanh (`vstep-b2ft`) | `src/js/data/sessions-vstep-b2ft.js` | 30/30 | 12 Mini Test; 18, 30 Mock; 19 chữa Mock; 25 clinic. Bài 31 đến 36 tự soạn đã bỏ 29/12/2026 (còn ở commit b49ae0a1). Ngữ pháp theo unit Destination B2 ghi trong course map; unit từ vựng thì chọn điểm ngữ pháp B2 phù hợp (ghi ở mục G của buổi) |
+| VSTEP A2, B1, B2 tốc độ Bình thường (`vstep-a2`, `b1`, `b2`) | tên bài ở `src/js/data/syllabus-vstep.js` | 0/36 mỗi chặng | Khung 9 chặng, chưa soạn bài |
 | VSTEP A2 tốc độ Cấp tốc, tự học (`vstep-a2ct`) | `src/js/data/sessions-vstep-a2ct.js` | 12/12 | Mã bài `va2ct-N`, 5 giờ mỗi bài (Team academic yêu cầu, 29/12/2026). Bài 1 thi đầu vào Đề 01, Bài 9 thi thử Đề 05, Bài 12 Mini Test. File nghe mới ở `assets/vstep/a1-a2-cap-toc/`, phần còn lại dùng file nghe có sẵn. Khóa mới, không có lớp giáo viên |
 | VSTEP B1 Cấp tốc (`vstep-b1ct`) | `src/js/data/sessions-vstep-b1ct.js` | 12/12 | Mã bài `vb1ct-N`, đổi từ tài liệu 12 buổi của trung tâm (29/12/2026). Bài 9 và 12 mở đề thi thử trên app. Bài 5, 10 đọc bằng giọng máy, chưa có file thu |
 | VSTEP B2 Cấp tốc (`vstep-b2ct`) | `src/js/data/sessions-vstep-b2ct.js` | 15/15 | Mã bài `vb2ct-N`, đổi từ tài liệu 15 buổi (29/12/2026). Bài 1, 10, 14, 15 mở Mock Test 49, 46, 48, 47. Bài 6, 12 đọc bằng giọng máy, chưa có file thu |
@@ -113,7 +114,7 @@ File nghe, hình phát thẳng từ địa chỉ OLMS: OLMS đổi địa chỉ 
 ### Hình thẻ từ (flashcard) của bài tự soạn
 
 - **Bộ thẻ nào cũng phải có hình** (người dùng yêu cầu 29/12/2026, theo kiểu hình khóa VSTEP, APTIS B1, B2). Hình nằm ở ô thứ tư của thẻ (`w[3]`, sửa được trong trình soạn). Cả bộ đủ hình thì hình mới hiện.
-- **Tìm trước, vẽ sau:** tra từ trong các khóa đã có hình (`vstep-a2` trước, rồi `aptis-b1ft`, `aptis-b2ft`), mở xem tận mắt rồi mới dùng: cùng một từ chưa chắc cùng nghĩa (hình "bag" có sẵn là bao bột mì). Hình của `vtopics.js` là kiểu nền màu bo góc, không trộn chung một bộ với kiểu nền trắng.
+- **Tìm trước, vẽ sau:** tra từ trong các khóa đã có hình (`vstep-a2ft` trước, rồi `aptis-b1ft`, `aptis-b2ft`), mở xem tận mắt rồi mới dùng: cùng một từ chưa chắc cùng nghĩa (hình "bag" có sẵn là bao bột mì). Hình của `vtopics.js` là kiểu nền màu bo góc, không trộn chung một bộ với kiểu nền trắng.
 - **OLMS có hình thì dùng lại, chỉ vẽ thẻ OLMS chưa có** (người dùng nhắc 29/12/2026).
 - **Kiểu vẽ:** nét phẳng, 960×720, nền trắng, một bóng bầu dục nhạt `#EFE6E5` dưới chân. Màu: đỏ `#E0443A`, xanh lá `#5DBB7B`, xanh trời `#90D3F3`, vàng `#F4C542`, xanh đậm `#2B3A5C`. Người: đầu tròn, tóc đen, má hồng, áo một màu, quần xanh đậm. Cặp trái nghĩa chia đôi bằng vạch xám, trái phải theo đúng thứ tự chữ trên thẻ. Không dùng logo hãng thật.
 - **Hình tự vẽ:** `assets/aptis/a1-a2/the/*.webp`, mã vẽ `scripts/hinh-the/ve.py` (`python3 scripts/hinh-the/ve.py <thư mục ra>`).
@@ -187,6 +188,13 @@ Chung cho mọi khóa:
 - Buổi 10, bài mẫu Task 1: vé xe buýt Hà Nội "dưới 10.000 đồng", Hà Nội "đã có metro"; câu gõ nối nhận Although / Though / Even though / While / Whilst.
 - Buổi 12, Task 1: gọi quản lý bằng tên ("Dear Mr Long") theo thói quen công sở Việt Nam, đáp án kết thư "Yours sincerely".
 - Bài mẫu Task 2 buổi 2, 4 dài 256 từ, vừa trên mức 250.
+
+### VSTEP, 3 tốc độ (29/12/2026)
+Người dùng chốt 29/12/2026: 24, 27, 30 bài đã nhập trên OLMS của 3 chặng là tốc độ **Nhanh**, mã `vstep-a2ft`, `vstep-b1ft`, `vstep-b2ft` (`altOf` là khóa gốc). Mã bài giữ nguyên (`va2-N`, `vN`, `vb2-N`) nên tiến độ của người đang học không mất. Lượt kéo OLMS mỗi sáng đã trỏ sang mã mới (`KHOA` ở `scripts/olms/chuyen.js`).
+- Mã gốc `vstep-a2`, `vstep-b1`, `vstep-b2` là chặng, kiêm tốc độ Bình thường: 36 bài mỗi chặng, 108 giờ. Tên bài ở `syllabus-vstep.js`, theo khung 9 chặng của ACA; chưa có nội dung bài nào. Soạn xong bài nào thì thêm vào `A.COURSE_SESSIONS` là bài đó tự mở.
+- Khóa chính (`A.MAIN_COURSE`, nội dung ở `A.VSTEP_SESSIONS`) nay là `vstep-b1ft`. Đề thi thử, đề luyện, gói mua, chặng bắt đầu vẫn ghi mã gốc.
+- **Đã bỏ Bài 31 đến 36 của chặng B1 lên B2** (bản mẫu tự soạn, OLMS không có). Nội dung còn trong lịch sử git: commit `b49ae0a1`, file `src/js/data/sessions-vstep-b2.js`. Lượt kéo OLMS bỏ qua mọi buổi sau 30 của khóa này (`TOI` ở `chuyen.js`); muốn mở lại thì sửa số đó.
+- Nháp cũ trong admin và bản xuất bản cũ còn ghi mã gốc thì app tự đổi khi mở (`doiMaVstep` ở `content.js`).
 
 ### APTIS, tốc độ Bình thường (28/12/2026)
 Người dùng chốt 28/12/2026: ô Bình thường của cả 3 chặng hiện đủ 36 bài; 24 bài đã nhập trên OLMS của cả 3 chặng nằm ở ô Nhanh (`aptis-a2ft`, `aptis-b1ft`, `aptis-b2ft`, `altOf` là khóa gốc). Mã bài OLMS giữ nguyên (`aa2-N`, `ab1-N`, `ab2-N`), bài mới là `aa2-tc-N`, `ab1-tc-N`, `ab2-tc-N`.

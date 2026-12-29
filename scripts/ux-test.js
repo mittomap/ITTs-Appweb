@@ -30,14 +30,14 @@ let fail = 0; const check = (ok, t) => { console.log((ok ? 'OK  ' : 'LỖI ') + 
     }
     const p = await open('demo', w);
     /* 3b) Mục là link trong hộp (Thêm, Trợ giúp): từ trang nào cũng đi tới nơi, không chỉ từ Trang chủ (vòng chấm 2: hộp chặn cú bấm nên trình duyệt tự mở địa chỉ khác rồi bị lùi lại) */
-    { const sai = []; for (const f of w < 700 ? ['#/luyen-tap', '#/thi-thu', '#/module', '#/khoa-hoc/vstep-b1', '#/lo-trinh'] : ['#/luyen-tap', '#/khoa-hoc/vstep-b1']) { const hub = w < 700 ? '.tabbar [data-hub=more]' : '[data-hub=help]'; await p.to(f); await p.click(hub); const L = await p.$$eval('.dlg-hub a[href^="#/"]', (a) => a.map((x) => x.getAttribute('href'))); await p.keyboard.press('Escape');
+    { const sai = []; for (const f of w < 700 ? ['#/luyen-tap', '#/thi-thu', '#/module', '#/khoa-hoc/vstep-b1ft', '#/lo-trinh'] : ['#/luyen-tap', '#/khoa-hoc/vstep-b1ft']) { const hub = w < 700 ? '.tabbar [data-hub=more]' : '[data-hub=help]'; await p.to(f); await p.click(hub); const L = await p.$$eval('.dlg-hub a[href^="#/"]', (a) => a.map((x) => x.getAttribute('href'))); await p.keyboard.press('Escape');
       for (const h of L) { await p.to(f); await p.click(hub); await p.click(`.dlg-hub a[href="${h}"]`); await p.waitForTimeout(260); const t = await p.evaluate(() => App.loc.hash.replace(/\/$/, '')); if (t !== h) sai.push(f + ' → ' + h + ' ra ' + t); } }
       check(!sai.length, `${w}px mục trong hộp Thêm, Trợ giúp: bấm là tới trang, từ mọi trang ${sai.slice(0, 3)}`); }
     /* 4) Ba Sổ câu sai đi qua lại được */
     await p.to('#/luyen-tap/so-cau-sai'); check(await p.locator('.ws-books a').count() === 3, `${w}px Sổ câu sai: có đủ ba sổ`);
     await p.click('.ws-books a:first-child'); await p.waitForTimeout(300); check(/khoa-hoc\/.*so-cau-sai/.test(await p.evaluate(() => App.loc.hash)) && await p.locator('.ws-books [aria-current=page]').count() === 1, `${w}px Sổ câu sai: sang sổ Buổi học`);
     /* 7) Trang khóa: có nút tới buổi kế tiếp ngay đầu trang; danh sách dài thì gập */
-    await p.to('#/khoa-hoc/vstep-b1'); check(await p.locator('[data-tour-at=course-go]').evaluate((e) => e.getBoundingClientRect().bottom < innerHeight).catch(() => false) && await p.locator('.sess-now, .sess.doing').count() >= 1, `${w}px trang khóa: nút và nhãn buổi tiếp theo`);
+    await p.to('#/khoa-hoc/vstep-b1ft'); check(await p.locator('[data-tour-at=course-go]').evaluate((e) => e.getBoundingClientRect().bottom < innerHeight).catch(() => false) && await p.locator('.sess-now, .sess.doing').count() >= 1, `${w}px trang khóa: nút và nhãn buổi tiếp theo`);
     const n0 = await p.locator('.sess-row').count(); await p.click('[data-allses]'); await p.waitForTimeout(150); check(await p.locator('.sess-row').count() > n0, `${w}px trang khóa: Xem đủ mở hết danh sách`);
     /* 5) Thoát giữa bài nhiều câu, quay lại không mất câu đã chọn */
     const u = await p.evaluate(() => { const A = App; for (const c of A.COURSES.filter((x) => x.owned)) for (const S of A.sessionsOf(c.id)) for (let i = 0; i < S.parts.length; i++) for (let g = 0; g < S.parts[i].pages.length; g++) { const q = S.parts[i].pages[g]; if (q.kind !== 'passage' || (q.qs || []).length < 3 || !(q.qs[0].opts || []).length) continue; const L = A.store.lesson(S.id); L.parts = {}; L.parts[i] = { qi: g, res: {}, streak: 0, best: 0, done: false }; L.part = i; A.openSession(S.id, true); A.store.save(); return A.url.lesson(S.id, i); } return ''; });
@@ -50,7 +50,7 @@ let fail = 0; const check = (ok, t) => { console.log((ok ? 'OK  ' : 'LỖI ') + 
     await p.waitForTimeout(300); const d = await p.$('.dlg [data-dlg="1"]'); if (d) await d.click(); await p.waitForTimeout(200);
     await p.to('#/tien-do'); const h = await p.locator('.hist a').first().getAttribute('href').catch(() => ''); await p.to(h || '#/'); check(/ket-qua$/.test(h || '') && /Kết quả/i.test(await p.innerText('#app')), `${w}px Tiến độ: bấm lịch sử mở lại bài đã nộp (${h}, ${id})`);
     /* 9) Màn hai cột (docs/10 mục 42): máy tính cột bài đọc dính khi cuộn; điện thoại xem Bài đọc rồi về đúng chỗ cũ */
-    for (const u2 of ['#/khoa-hoc/vstep-b1/buoi-1/phan-12', await p.evaluate(() => App.url.exam(App.PRACTICE.find((x) => x.skill === 'reading' && x.passage).id, true))]) {
+    for (const u2 of ['#/khoa-hoc/vstep-b1ft/buoi-1/phan-12', await p.evaluate(() => App.url.exam(App.PRACTICE.find((x) => x.skill === 'reading' && x.passage).id, true))]) {
       await p.to(u2); const re = p.locator('button:has-text("Làm lại cả phần")'); if (await re.count()) { await re.first().click(); await p.click('.dlg [data-dlg="1"]'); await p.waitForTimeout(250); }
       if (w <= 1100) { await p.locator('[data-rltab=q]').click(); await p.waitForTimeout(150); } await p.evaluate(() => scrollTo(0, 900)); await p.waitForTimeout(200); const y0 = await p.evaluate(() => scrollY); /* mỗi màn một câu: trang ngắn hơn 900px */
       if (w > 1100) check(await p.evaluate((y) => { const r = document.querySelector('.rl-col-p').getBoundingClientRect(); return r.top > 40 && (r.top < 130 || y < 900) && r.bottom <= innerHeight; }, y0), `${w}px ${u2}: cột bài đọc dính theo khi cuộn`);

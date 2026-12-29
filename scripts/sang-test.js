@@ -3,7 +3,7 @@
 const { chromium } = require('./chu-thuong.js'), fs = require('fs'), path = require('path');
 const BASE = process.env.BASE || 'http://localhost:8765/', SHOT = process.env.SHOT || '';
 let fail = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };
-const APP = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/buoi-1/phan-1', '#/luyen-tap', '#/thi-thu', '#/module', '#/tien-do', '#/ho-so', '#/lo-trinh', '#/dang-ky-thi', '#/hoi-mentor', '#/so-tay', '#/thanh-toan', '#/thanh-vien-dac-biet'];
+const APP = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/khoa-hoc/vstep-b1ft/buoi-1/phan-1', '#/luyen-tap', '#/thi-thu', '#/module', '#/tien-do', '#/ho-so', '#/lo-trinh', '#/dang-ky-thi', '#/hoi-mentor', '#/so-tay', '#/thanh-toan', '#/thanh-vien-dac-biet'];
 const GUEST = ['#/', '#/hoc-thu', '#/khoa-hoc']; /* trang mã tài trợ nay ở web, app chỉ chuyển sang */
 /* Độ sáng nền trang và mọi khối lớn (từ nửa bề ngang, cao từ 120px) trên màn; bỏ video, khung gọi */
 const probe = () => {

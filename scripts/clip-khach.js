@@ -23,7 +23,7 @@ const CANH = {
   'video-hoi': { vai: 'hoc-vien', duong: '#/khoa-hoc', chuanBi: ["const s=App.store.get();for(const k of Object.keys(s.lessons||{}))if(/^t45/.test(k))delete s.lessons[k];App.store.save()", "location.hash='#/khoa-hoc/toeic-450/buoi-1/phan-1'"], /* tài khoản demo có sẵn tiến độ TOEIC: xóa để thấy màn bắt đầu */ an: '.toasts,.tutor-fab,.tv-tt,.tv-top,.l-top', toi: '.tv-stage', toiVi: 14,
     buoc: [['cho', 0.8], ['cham', '.tv-cover .tv-go', 1.6], ['doi', '.tv-ask:not([hidden]) .opt', 45], ['cho', 1.6], ['cham', '.tv-ask .opt >> nth=1', 0.8], ['cham', '[data-tv-a=send]', 2.6]] },
   /* Câu sai nằm trong sổ, bấm làm lại */
-  'so-cau-sai': { vai: 'hoc-vien', duong: '#/khoa-hoc/vstep-b1/so-cau-sai', an: '.toasts,.tutor-fab,.wb-chip,.ws-f', toi: '.card:has(.ws-card)', toiVi: 70,
+  'so-cau-sai': { vai: 'hoc-vien', duong: '#/khoa-hoc/vstep-b1ft/so-cau-sai', an: '.toasts,.tutor-fab,.wb-chip,.ws-f', toi: '.card:has(.ws-card)', toiVi: 70,
     buoc: [['cho', 2.4], ['cham', '[data-mk^=redo]', 1.4], ['cuon', 'main .card.quiz'], ['cho', 0.8], ['cham', '.card.quiz .opt >> nth=2', 1], ['cham', '[data-act=check]', 3.6]] },
   /* Lộ trình đến ngày thi: hôm nay làm gì */
   'lo-trinh': { vai: 'hoc-vien', duong: '#/lo-trinh', vuaSuc: true, an: '.toasts,.tutor-fab,.pl-hero .pl-miss', toi: '.pl-hero',

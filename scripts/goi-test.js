@@ -26,14 +26,14 @@ const GOI = /\/(dist|goi)\/(sau|de|bai)-/;
   const ve = async (p, u, xong) => { await p.goto('about:blank'); await p.goto(O + u); await p.waitForFunction(() => window.App && App.curView && App.curView() && document.querySelector('#view, #full')); await p.waitForFunction(() => !document.querySelector('.ss-wait'), null, { timeout: 20000 }); await p.waitForTimeout(120);
     return p.evaluate(() => { const v = document.querySelector('#view, #full').cloneNode(true); v.querySelectorAll('style, script').forEach((x) => x.remove()); return v.innerHTML.replace(/&nbsp;|\u00a0/g, ' ').replace(/\?v=\d+/g, '').replace(/\b(rl|id|u)-?[a-z]*\d{6,}\b/g, '').replace(/\d+:\d\d(:\d\d)?/g, '').replace(/ (class|style|data-k|data-gx\w+|aria-valuenow)="[^"]*"/g, ''); }); };
   const lech = (a, c) => { let i = 0; while (i < a.length && a[i] === c[i]) i++; return `…${a.slice(Math.max(0, i - 60), i + 90)}… ≠ …${c.slice(Math.max(0, i - 60), i + 90)}…`.replace(/\n/g, ' '); };
-  const NHE = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/aptis-b1', '#/khoa-hoc/toeic-450', '#/chon-lo-trinh', '#/gio-hang', '#/thanh-toan'];
+  const NHE = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/khoa-hoc/aptis-b1', '#/khoa-hoc/toeic-450', '#/chon-lo-trinh', '#/gio-hang', '#/thanh-toan'];
   const AI = (process.env.AI || '').split(',').filter(Boolean);
   for (const who of Object.keys(WHO).filter((w) => !AI.length || AI.includes(w))) {
     const D = await mo(who, 390), K = await mo(who, 390), J = await mo(who, 390); await K.ctx.route(GOI, (r) => r.abort());
     const L1 = NHE.concat(who === 'khách' ? ['#/tu-van', '#/hoc-thu', '#/module', '#/tien-do'] : []); let ok = 0;
     for (const h of L1) { const x = await ve(D, 'dev.html' + h, true), y = await ve(K, 'index.html' + h); if (x === y) ok++; else check(false, `${who} ${h}: chưa có gói sau mà vẽ khác bản đủ: ${lech(x, y)}`); }
     check(ok === L1.length, `${who}: ${ok}/${L1.length} trang mở đầu vẽ đúng khi chưa có gói nào khác`);
-    const L2 = who === 'khách' ? ['#/khoa-hoc/vstep-b1/buoi-1', '#/luyen-tap', '#/thi-thu'] : ['#/khoa-hoc/vstep-b1/buoi-1', '#/luyen-tap', '#/thi-thu', '#/module', '#/module/tu-vung', '#/module/nghe-chep', '#/tien-do', '#/ho-so', '#/ho-so/danh-hieu', '#/lo-trinh', '#/bai-giao', '#/hoi-mentor', '#/so-tay', '#/dang-ky-thi', '#/khoa-hoc/vstep-b1/so-cau-sai', '#/luyen-tap/so-cau-sai']; ok = 0;
+    const L2 = who === 'khách' ? ['#/khoa-hoc/vstep-b1ft/buoi-1', '#/luyen-tap', '#/thi-thu'] : ['#/khoa-hoc/vstep-b1ft/buoi-1', '#/luyen-tap', '#/thi-thu', '#/module', '#/module/tu-vung', '#/module/nghe-chep', '#/tien-do', '#/ho-so', '#/ho-so/danh-hieu', '#/lo-trinh', '#/bai-giao', '#/hoi-mentor', '#/so-tay', '#/dang-ky-thi', '#/khoa-hoc/vstep-b1ft/so-cau-sai', '#/luyen-tap/so-cau-sai']; ok = 0;
     for (const h of L2) { const x = await ve(D, 'dev.html' + h, true), y = await ve(J, 'index.html' + h, true); if (x === y) ok++; else check(false, `${who} ${h}: tải theo gói mà vẽ khác bản đủ: ${lech(x, y)}`); }
     check(ok === L2.length, `${who}: ${ok}/${L2.length} trang tải theo gói vẽ đúng như bản đủ`);
     const E = [...new Set([...K.errs, ...J.errs])]; check(!E.length, `${who}: không lỗi JS ${E.slice(0, 3).join(' | ')}`);
@@ -41,7 +41,7 @@ const GOI = /\/(dist|goi)\/(sau|de|bai)-/;
   }
   if (!AI.length || AI.includes('mang')) { /* mất mạng giữa chừng */
     const p = await mo('vstep', 390); let chan = true; await p.ctx.route(GOI, (r) => (chan ? r.abort() : r.continue()));
-    for (const [ten, h, dau] of [['buổi học', '#/khoa-hoc/vstep-b1/buoi-1', '.les-stage, .lesson, [data-part], .eq'], ['đề luyện', '#/luyen-tap/doc/1', '#view, #full'], ['đề thi thử', '#/thi-thu/1', '#view, #full']]) {
+    for (const [ten, h, dau] of [['buổi học', '#/khoa-hoc/vstep-b1ft/buoi-1', '.les-stage, .lesson, [data-part], .eq'], ['đề luyện', '#/luyen-tap/doc/1', '#view, #full'], ['đề thi thử', '#/thi-thu/1', '#view, #full']]) {
       chan = true; await p.goto('about:blank'); await p.goto(O + 'index.html' + h); const co = await p.waitForSelector('.ss-wait .btn', { timeout: 8000 }).catch(() => null);
       check(co, `mất mạng, ${ten}: có nút Thử lại`); if (!co) continue; await p.click('.ss-wait .btn'); await p.waitForTimeout(400); check(await p.$('.ss-wait .btn'), `mất mạng, ${ten}: bấm Thử lại khi vẫn mất mạng thì nút còn đó`);
       chan = false; await p.click('.ss-wait .btn'); check(await p.waitForFunction(() => !document.querySelector('.ss-wait'), null, { timeout: 10000 }).catch(() => null), `có mạng lại, ${ten}: bấm Thử lại là vào được`); check(await p.$(dau), `${ten}: có nội dung`);
@@ -53,7 +53,7 @@ const GOI = /\/(dist|goi)\/(sau|de|bai)-/;
     const p = await mo('vstep', 390); let hoi = 0, tai = 0, chan = false; await p.ctx.route('**/version.json*', (r) => { hoi++; r.fulfill({ json: { v: '9999999999' } }); }); await p.ctx.route(GOI, (r) => (chan ? r.abort() : r.continue())); p.on('load', () => tai++);
     await p.goto(O + 'index.html#/khoa-hoc'); await p.waitForFunction(() => window.App && App.curView && App.goiCo(['sau', 'main'])); await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await p.waitForTimeout(500);
     check(!hoi && !(await p.$('.upd-bar')) && !(await p.getByText('Đã có bản mới').count()), `có bản mới: không nhắc, không hỏi phiên bản (${hoi} lượt hỏi)`);
-    chan = true; await p.goto('about:blank'); tai = 0; await p.goto(O + 'index.html?r=1#/khoa-hoc/vstep-b1/buoi-1'); const nut = await p.waitForSelector('.ss-wait .btn', { timeout: 10000 }).catch(() => null); await p.waitForTimeout(800);
+    chan = true; await p.goto('about:blank'); tai = 0; await p.goto(O + 'index.html?r=1#/khoa-hoc/vstep-b1ft/buoi-1'); const nut = await p.waitForSelector('.ss-wait .btn', { timeout: 10000 }).catch(() => null); await p.waitForTimeout(800);
     check(nut && tai === 2, `gói bài đã bị xóa, địa chỉ còn ?r=: tự lấy bản mới đúng một lần rồi mới báo (mở trang ${tai} lần)`); await p.ctx.close();
   }
   if (!AI.length || AI.includes('mang')) { /* bản nháp admin đè nội dung tải sau */

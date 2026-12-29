@@ -683,7 +683,7 @@
   /* Tên mục nháp: buổi học thì nêu đúng khóa đã sửa, không gọi chung "các khóa khác" */
   function drName(k) {
     const nm = (id) => { const c = courseList().find((x) => x.id === id); return c ? courseName(c) : id; };
-    if (k === 'VSTEP_SESSIONS') return 'Bài học ' + nm(A.MAIN_COURSE || 'vstep-b1');
+    if (k === 'VSTEP_SESSIONS') return 'Bài học ' + nm(A.MAIN_COURSE || 'vstep-b1ft');
     if (k === 'COURSE_SESSIONS' || k === 'SYLLABUS' || k === 'COURSE_INFO') { const a = saved(k) || {}, b = (k in PUB ? PUB[k] : DEF[k]) || {}, L = [...new Set(Object.keys(a).concat(Object.keys(b)))].filter((id) => !same(a[id], b[id])).map(nm);
       if (L.length) return (k === 'COURSE_SESSIONS' ? 'Bài học ' : k === 'SYLLABUS' ? 'Lộ trình ' : 'Trang giới thiệu ') + L.slice(0, 3).join(', ') + (L.length > 3 ? ` và ${L.length - 3} khóa nữa` : ''); }
     return KEY_NAME[k] || k;
@@ -748,7 +748,7 @@
     return h;
   }
   /* Phản ánh thuộc khóa nào: đọc từ vị trí nội dung */
-  const rpCourse = (r) => { const p = r.path || [], cid = r.key === 'VSTEP_SESSIONS' ? A.MAIN_COURSE || 'vstep-b1' : r.key === 'COURSE_SESSIONS' ? p[0] : r.key === 'PRACTICE' ? (W.PRACTICE[p[0]] || {}).course : r.key === 'MOCKS' ? (W.MOCKS[p[0]] || {}).course : '', c = cid && courseList().find((x) => x.id === cid); return c ? courseName(c) : ''; };
+  const rpCourse = (r) => { const p = r.path || [], cid = r.key === 'VSTEP_SESSIONS' ? A.MAIN_COURSE || 'vstep-b1ft' : r.key === 'COURSE_SESSIONS' ? p[0] : r.key === 'PRACTICE' ? (W.PRACTICE[p[0]] || {}).course : r.key === 'MOCKS' ? (W.MOCKS[p[0]] || {}).course : '', c = cid && courseList().find((x) => x.id === cid); return c ? courseName(c) : ''; };
 
   /* ---------------- Nội dung cần xem lại (trước đây "Tốc độ học"; số liệu đo ở app, xem src/js/pace.js) ----------------
      Dành cho người soạn nội dung: hoạt động nào học viên làm lâu bất thường hoặc hay sai, để sửa đề, thêm gợi ý.
@@ -1078,7 +1078,7 @@
   /* Nội dung soạn ở trình soạn trực quan: link cũ (#/noi-dung-buoi/0/parts/2/pages/3, #/de-luyen-tap/4/qs/1...) mở đúng chỗ trong trình soạn */
   const STUDIO_KEYS = ['SYLLABUS', 'VSTEP_SESSIONS', 'COURSE_SESSIONS', 'PRACTICE', 'MOCKS'];
   function studioHash(key, path) {
-    const n = (i) => (typeof path[i] === 'number' ? path[i] : null), MAIN = A.MAIN_COURSE || 'vstep-b1';
+    const n = (i) => (typeof path[i] === 'number' ? path[i] : null), MAIN = A.MAIN_COURSE || 'vstep-b1ft';
     const tail = (...xs) => xs.filter((x) => x != null).map((x) => '/' + x).join('');
     if (key === 'VSTEP_SESSIONS') return '#/soan/khoa-hoc/' + MAIN + (n(0) != null ? tail(n(0), path[1] === 'parts' ? n(2) : null, path[1] === 'parts' && path[3] === 'pages' && n(2) != null ? n(4) : null) : '');
     if (key === 'COURSE_SESSIONS') { const cid = path[0], S = cid != null && n(1) != null && (W.COURSE_SESSIONS[cid] || [])[n(1)], si = S ? (W.SYLLABUS[cid] || []).findIndex((r) => String(r[0]) === String(S.no)) : -1;

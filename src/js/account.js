@@ -403,7 +403,7 @@
   /* Lưới ô thời hạn: số cột theo số ô và bề ngang khung (5 ô: 5 cột khi rộng, 3 + 2 khi vừa) để không còn một ô nằm lẻ ở hàng cuối */
   /* Trang chủ chỉ hiện gói của chặng đang học, gói sắp hết hạn và gói Mentor; đủ mọi gói ở Hồ sơ */
   const het = (x) => (x.tab === 'app' && x.d <= 0 ? 1 : 0);
-  const homeL = (all) => { const my = A.myCourse(); return all.filter((x) => x.tab !== 'app' || x.warn || (x.cids || []).includes(my)).sort((a, b) => (het(a) - het(b)) || (b.warn ? 1 : 0) - (a.warn ? 1 : 0)).slice(0, 4); };
+  const homeL = (all) => { const my = A.myCourse(), g = A.goiCua(my), k = g ? g.cid : my; return all.filter((x) => x.tab !== 'app' || x.warn || (x.cids || []).includes(k)).sort((a, b) => (het(a) - het(b)) || (b.warn ? 1 : 0) - (a.warn ? 1 : 0)).slice(0, 4); };
   const limsGrid = (own, H) => { const L = H || limits().filter((x) => !x.muted).sort((a, b) => (het(a) - het(b)) || (a.d == null ? 1e6 : a.d) - (b.d == null ? 1e6 : b.d)) /* gói nào hết hạn trước đứng trước, gói đã hết hạn đứng sau cùng */, /* chỉ hiện thứ đang có, không bày ô "Chưa mua" */ n = L.length, w = n <= 5 ? n : n % 4 === 0 || n % 4 === 3 ? 4 : 3, m = n <= 3 ? n : n === 4 ? 2 : n <= 6 ? 3 : 4; return !n ? '' : `<div class="lims-w"><div class="lims" style="--cols:${w};--cols-m:${m}">${L.map(limitRow).join('')}</div></div>`; };
   /* Thẻ trên Trang chủ */
   /* Trang chủ. Chưa mua gì thì không có thời hạn nào để xem, nút "Mua thêm" mở ra hộp trống: chỉ giữ dòng mời kèm nút Chọn lộ trình */

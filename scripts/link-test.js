@@ -35,8 +35,8 @@ const dup = MF.filter((f) => /\?v=\d{6}|dist\/hv-/.test(fs.readFileSync(path.joi
       ok(await mo('thi-thu/mock-olms-v01/') === 200, ten + ' đề thi thử trả mã 200'); await dang('/thi-thu/mock-olms-v01/', 'mở thẳng link sâu');
       { const cn = await p.evaluate(() => [...document.querySelectorAll('link[rel="canonical"]')].map((x) => x.getAttribute('href'))); ok(cn.length === 1 && cn[0].endsWith('/thi-thu/mock-olms-v01/'), ten + ' trang con giữ địa chỉ chuẩn của mình sau khi nạp app: ' + cn); }
       await p.reload(); await cho(); await dang('/thi-thu/mock-olms-v01/', 'tải lại');
-      await mo('khoa-hoc/vstep-b1/buoi-1/phan-1/'); await dang('/khoa-hoc/vstep-b1/buoi-1/phan-1/', 'buổi học (qua 404.html)');
-      await mo('khoa-hoc/vstep-b1/buoi-1/phan-1'); await dang('/khoa-hoc/vstep-b1/buoi-1/phan-1/', 'thiếu dấu / cuối');
+      await mo('khoa-hoc/vstep-b1ft/buoi-1/phan-1/'); await dang('/khoa-hoc/vstep-b1ft/buoi-1/phan-1/', 'buổi học (qua 404.html)');
+      await mo('khoa-hoc/vstep-b1ft/buoi-1/phan-1'); await dang('/khoa-hoc/vstep-b1ft/buoi-1/phan-1/', 'thiếu dấu / cuối');
       const anh = await p.evaluate(() => [...document.images].filter((x) => x.complete && !x.naturalWidth && x.src).map((x) => x.src)); ok(!anh.length, ten + ' ảnh ở địa chỉ nhiều cấp ' + anh.slice(0, 3));
       /* Link cũ */
       await mo('#/thi-thu'); await dang('/thi-thu/kho-de-vstep/', 'link cũ #/thi-thu');
@@ -65,7 +65,7 @@ const dup = MF.filter((f) => /\?v=\d{6}|dist\/hv-/.test(fs.readFileSync(path.joi
       const ad = async (u, w) => { await pa.goto('about:blank'); await pa.goto(G + u); await pa.waitForFunction(() => window.App && App.loc && document.getElementById('admin').children.length); await pa.waitForTimeout(400); ok(pa.url() === G + w && !errs.length && !(await pa.locator('.qtr-crash').count()), `${ten} ${u} → ${pa.url().slice(G.length - 1)} ${errs.join(' | ')}`); errs.length = 0; };
       await pa.goto(G); await pa.evaluate(() => { sessionStorage.setItem('itts-login', 'admin'); });
       await ad('admin.html#/khoa-hoc', 'admin/khoa-hoc/'); await ad('admin/xuat-ban/', 'admin/xuat-ban/'); await ad('admin/', 'admin/'); await pa.reload(); await pa.waitForTimeout(800); ok(pa.url() === G + 'admin/', ten + ' admin tải lại');
-      await ad('admin/soan/khoa-hoc/vstep-b1/0/', 'admin/soan/khoa-hoc/vstep-b1/0/'); const fr = pa.frames().find((f) => /pv=1/.test(f.url())); ok(fr && /#\//.test(fr.url()), ten + ' khung xem trước chạy: ' + (fr && fr.url().slice(G.length - 1)));
+      await ad('admin/soan/khoa-hoc/vstep-b1ft/0/', 'admin/soan/khoa-hoc/vstep-b1ft/0/'); const fr = pa.frames().find((f) => /pv=1/.test(f.url())); ok(fr && /#\//.test(fr.url()), ten + ' khung xem trước chạy: ' + (fr && fr.url().slice(G.length - 1)));
       await pa.goto('about:blank'); await pa.goto(G + 'mentor.html'); await pa.waitForTimeout(700); ok(pa.url().indexOf(G + 'mentor/') === 0, ten + ' Cổng Mentor: ' + pa.url().slice(G.length - 1));
       await pa.goto('about:blank'); await pa.goto(G + 'mentor/lich-ca/'); await pa.waitForTimeout(700); ok(pa.url().indexOf(G + 'mentor/') === 0 && /Mentor/.test(await pa.title()), ten + ' Cổng Mentor mở thẳng: ' + await pa.title());
       /* Khung nhúng (như artifact) giữ #, vẫn đi lại được */

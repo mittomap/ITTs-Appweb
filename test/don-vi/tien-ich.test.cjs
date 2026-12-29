@@ -16,8 +16,8 @@ test('url và routeIds đi hai chiều cho mọi đề luyện, mọi đề thi'
   A.MOCKS.forEach((T) => { const m = A.url.mock(T.id).match(/^#\/thi-thu\/([^/]+)$/); assert.ok(m, T.id); assert.equal(A.routeIds.mock(m[1]), T.id); });
   A.VSTEP_SESSIONS.forEach((s) => { const m = A.url.lesson(s.id, 0).match(/^#\/khoa-hoc\/([\w-]+)\/buoi-(\d+)\/phan-1$/); assert.ok(m); assert.equal(A.routeIds.session(m[2], m[1]), s.id); });
 });
-test('routeArea: khu vực của link', () => { for (const [h, k] of [['#/', 'home'], ['#/khoa-hoc/vstep-b1/buoi-2/phan-1', 'lesson'], ['#/thi-thu/de-1', 'mockTest'], ['#/hoi-mentor', 'mentor'], ['#/la-lung', null]]) assert.equal(A.routeArea(h), k, h); });
-test('sessionsload.goiCan: mỗi trang cần đúng gói', () => { assert.ok([...A.goiCan('#/luyen-tap')].includes('de')); assert.ok([...A.goiCan('#/khoa-hoc/vstep-b1/buoi-1')].includes('hoc')); assert.ok(![...A.goiCan('#/ho-so')].includes('de')); });
+test('routeArea: khu vực của link', () => { for (const [h, k] of [['#/', 'home'], ['#/khoa-hoc/vstep-b1ft/buoi-2/phan-1', 'lesson'], ['#/thi-thu/de-1', 'mockTest'], ['#/hoi-mentor', 'mentor'], ['#/la-lung', null]]) assert.equal(A.routeArea(h), k, h); });
+test('sessionsload.goiCan: mỗi trang cần đúng gói', () => { assert.ok([...A.goiCan('#/luyen-tap')].includes('de')); assert.ok([...A.goiCan('#/khoa-hoc/vstep-b1ft/buoi-1')].includes('hoc')); assert.ok(![...A.goiCan('#/ho-so')].includes('de')); });
 test('ngắt dòng: dính số với đơn vị, không đổi chữ', () => { const s = 'Học 30 phút mỗi ngày để đạt B1 sau 3 tháng', t = A.ngat.doi(s); assert.equal(A.ngat.bo(t), s); assert.ok(t.includes('30\u00a0phút')); assert.ok(t.includes('3\u00a0tháng')); assert.equal(A.ngat.doi('chào'), 'chào'); });
 test('bài đọc: đoán đoạn chứa đáp án', () => {
   const P = ['First, Tom left home early.', 'The train was late because of heavy snow.', 'He arrived at noon.']; assert.deepEqual(thuong(A.rl.guess(P, 'According to paragraph 2, why was it late?', '', '')), [1]); assert.deepEqual(thuong(A.rl.guess(P, 'What is said in the last paragraph?', '', '')), [2]);

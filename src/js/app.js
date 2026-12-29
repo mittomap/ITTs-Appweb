@@ -33,13 +33,13 @@
     [/^#\/hoc-thu$/, () => (A.views.tryHub ? A.views.tryHub() : null)],
     [/^#\/chon-lo-trinh(?:\/([\w-]+))?$/, (m) => A.views.goal(m[1])],
     [/^#\/kiem-tra-dau-vao(?:\/([\w-]+))?$/, (m) => A.views.placement(m[1])],
-    [/^#\/khoa-hoc\/([\w-]+)\/so-cau-sai$/, (m) => (A.sessionsOf(m[1]).length ? A.views.mistakes(m[1]) : null)],
+    [/^#\/khoa-hoc\/([\w-]+)\/so-cau-sai$/, (m) => { const c = A.sessionsOf(m[1]).length ? m[1] : A.startThay(m[1]); return c ? A.views.mistakes(c) : null; }] /* link cũ ghi mã chặng mà bài đã chuyển sang tốc độ Nhanh (APTIS 28/12, VSTEP 29/12/2026) */,
     [/^#\/khoa-hoc\/([\w-]+)$/, (m) => A.views.course(m[1])],
     [/^#\/khoa-hoc\/([\w-]+)\/buoi-(\d+)(?:\/(?:phan-(\d+)|(tu-danh-gia)))?$/, (m) => {
       const sid = ID.session(m[2], m[1]); if (!sid) return (A.findCourse(m[1]) && A.upcomingOf(m[1]).some((u) => String(u.no) === m[2]) ? A.views.lessonSoon(m[1], m[2]) : null);
       return A.views.lesson(sid, m[4] ? A.findSession(sid).parts.length : m[3] ? +m[3] - 1 : null);
     }],
-    [/^#\/cau-mau$/, () => { const D = A.demoQ(); return D ? waitV(A.courseOfSession(D.sid) || 'vstep-b2') || A.views.demoQ() : null; }],
+    [/^#\/cau-mau$/, () => { const D = A.demoQ(); return D ? waitV(A.courseOfSession(D.sid) || 'vstep-b2ft') || A.views.demoQ() : null; }],
     [/^#\/luyen-tap(?:\/kho-de-([\w-]+))?$/, (m) => A.views.practice(m[1])], /* một mẫu cho mọi kho đề: đổi kho không chạy hiệu ứng chuyển trang */
     [/^#\/luyen-tap\/so-cau-sai$/, () => A.views.wbook('p')],
     [/^#\/thi-thu\/so-cau-sai$/, () => A.views.wbook('m')],
@@ -86,7 +86,7 @@
   /* Mục trên menu: khung React (next/man/nen/Khung.tsx) và khung chờ bên dưới cùng đọc ở đây.
      trai: menu trái máy tính; duoi: thanh dưới điện thoại (bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm, views/hub.js); them: trang đang mở nằm trong nút Thêm */
   const TOUR = { '#/so-tay': 'guidebook', '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-  A.LOGO = 'assets/logo.png?v=1798545709';
+  A.LOGO = 'assets/logo.png?v=1798545778';
   /* Nhánh menu trái mở hay gập: nhớ lần bấm gần nhất. Chưa bấm lần nào thì Luyện tập mở sẵn, Module khác mở khi đang ở trang module (mở cả hai thì menu dài quá màn hình laptop) */
   const NHANH = { practice: 'itts-nav-kho', modules: 'itts-nav-mod' };
   const nhanhMo = (k, hash) => { let v = null; try { v = localStorage.getItem(NHANH[k]); } catch (e) { /* máy chặn lưu: theo mặc định */ } return v == null ? k === 'practice' || /^#\/module/.test(hash) : v !== '0'; };

@@ -38,7 +38,7 @@ let bad = 0; const check = (ok, m) => { if (!ok) { bad++; console.log('  ✗ ' +
 
   /* Đi từ thanh ghim trên trang Khóa học (form mở ngay trong trang), không vào thẳng địa chỉ form */
   for (const vp of [PC, DT]) { console.log('Từ thanh Khóa học, VSTEP B1 đổi qua APTIS B1, ' + vp.width + 'px'); p = await open(vp, ['VSTEP'], 120);
-    await p.evaluate(() => { const A = App, s = A.store.get(), pf = s.profile; s.goalX = null; pf.goals = { VSTEP: { v: 'B1', by: 'self' } }; pf.starts = { VSTEP: 'vstep-b1' }; delete pf.examDate; s.lessons = {}; A.sessionsOf('vstep-b1').slice(0, 5).forEach((x) => { A.store.lesson(x.id).done = true; }); s.lastLesson = A.sessionsOf('vstep-b1')[4].id; A.setFocus('VSTEP'); A.loc.hash = '#/khoa-hoc'; });
+    await p.evaluate(() => { const A = App, s = A.store.get(), pf = s.profile; s.goalX = null; pf.goals = { VSTEP: { v: 'B1', by: 'self' } }; pf.starts = { VSTEP: 'vstep-b1' }; delete pf.examDate; s.lessons = {}; A.sessionsOf('vstep-b1ft').slice(0, 5).forEach((x) => { A.store.lesson(x.id).done = true; }); s.lastLesson = A.sessionsOf('vstep-b1ft')[4].id; A.setFocus('VSTEP'); A.loc.hash = '#/khoa-hoc'; });
     await p.waitForSelector('.gn-note [data-gaex]'); await p.waitForTimeout(500); await p.click('.gn-note [data-gaex]'); await p.waitForSelector('[data-gq="exam"][data-gv="APTIS"]'); await p.waitForTimeout(400);
     check(await p.evaluate(() => App.goalState.get().whenMode) === 'none', 'chưa chọn ngày thi thì không tự đoán');
     for (const [q, v] of [['exam', 'APTIS'], ['goal', 'B1'], ['now', 'A2']]) { await p.click(`[data-gq="${q}"][data-gv="${v}"]`); await p.waitForTimeout(400); }

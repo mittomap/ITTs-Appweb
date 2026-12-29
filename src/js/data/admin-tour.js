@@ -325,7 +325,7 @@
   A.ADMIN_TOUR_PAGES = {
     main: { name: 'Tổng quan (tour chính)', re: /^#\/?(tong-quan)?$/, go: () => '#/tong-quan' },
     guide: { name: 'Hướng dẫn sử dụng (sổ tay công việc)', re: R('huong-dan'), go: () => '#/huong-dan' },
-    soan: { name: 'Trình soạn: Khóa học & bài học', re: /^#\/soan(\/khoa-hoc.*)?$/, go: () => '#/soan/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/0/0' },
+    soan: { name: 'Trình soạn: Khóa học & bài học', re: /^#\/soan(\/khoa-hoc.*)?$/, go: () => '#/soan/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1ft') + '/0/0' },
     'soan-lt': { name: 'Trình soạn: Luyện tập', re: /^#\/soan\/luyen-tap/, go: () => { const i = Math.max(0, (A.PRACTICE || []).filter((x) => !x._ol).findIndex((x) => x.blocks)); return '#/soan/luyen-tap/mixed/' + i + '/0'; } },
     'soan-tt': { name: 'Trình soạn: Thi thử', re: /^#\/soan\/thi-thu/, go: () => '#/soan/thi-thu/0' },
     demo: { name: 'Tài khoản mẫu', re: R('tai-khoan-mau'), go: () => '#/tai-khoan-mau' },
@@ -338,7 +338,7 @@
     upsell: { name: 'Gợi ý học tiếp (khi bán lẻ khóa)', re: R('uu-dai-khoa-them'), go: () => '#/uu-dai-khoa-them' },
     buddy: { name: 'Một bé đồng hành', re: /^#\/ban-dong-hanh\/~[^/]+$/, go: () => '#/ban-dong-hanh/~cam' },
     courses: { name: 'Khóa học (danh sách khóa)', re: R('khoa-hoc'), go: () => '#/khoa-hoc' },
-    course: { name: 'Một khóa học', re: /^#\/khoa-hoc\/[^/]+(\/de)?$/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') },
+    course: { name: 'Một khóa học', re: /^#\/khoa-hoc\/[^/]+(\/de)?$/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1ft') },
     modhub: { name: 'Module (danh sách module)', re: R('module'), go: () => '#/module' },
     mtiss: { name: 'Sự cố Mentor báo', re: R('su-co-mentor'), go: () => '#/su-co-mentor' },
     tourcfg: { name: 'Sửa tour, mẹo, hướng dẫn', re: /^#\/(tour-huong-dan|meo-lan-dau|huong-dan-quan-tri|so-tay-cong-viec|noi-dung-so-tay)$/, go: () => '#/huong-dan-quan-tri' },

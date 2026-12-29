@@ -109,7 +109,7 @@
     if (area === 'luyen-tap') return { area, sk: SKN[seg[1]] ? seg[1] : null, ti: n(seg[2]), bi: seg[1] === 'mixed' ? n(seg[3]) : null, qi: n(seg[seg[1] === 'mixed' ? 4 : 3]) };
     return { area, mi: n(seg[1]), sec: n(seg[2]), part: n(seg[3]), grp: n(seg[4]), q: n(seg[5]) };
   }
-  const MAIN = () => W.MAIN_COURSE || 'vstep-b1';
+  const MAIN = () => W.MAIN_COURSE || 'vstep-b1ft';
   /* Nội dung buổi: khóa chính ở VSTEP_SESSIONS (theo thứ tự buổi); khóa khác ở COURSE_SESSIONS[khóa], gắn với dòng lộ trình qua số buổi */
   const CSO = () => { const v = W.COURSE_SESSIONS; if (!v || typeof v !== 'object' || Array.isArray(v)) W.COURSE_SESSIONS = {}; return W.COURSE_SESSIONS; };
   function sesAt(cid, si) {

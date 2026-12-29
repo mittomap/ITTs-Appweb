@@ -13,7 +13,7 @@ const VAI = {
   'quản trị': { trang: 'admin.html', nv: 1 }, Mentor: { trang: 'mentor.html', nv: 1 },
 };
 const TRANG = Object.keys(JSON.parse(fs.readFileSync(path.join(__dirname, '../../src/dia-chi.json'), 'utf8')).trang).map((t) => '#/' + t)
-  .concat('#/khoa-hoc/vstep-b1', '#/khoa-hoc/toeic-450', '#/khoa-hoc/vstep-b1/buoi-1', '#/khoa-hoc/vstep-b1/buoi-1/phan-1', '#/khoa-hoc/vstep-b1/buoi-1/phan-2', '#/khoa-hoc/toeic-450/buoi-1/phan-1', '#/thi-thu/de-1', '#/ket-qua', '#/don-hang');
+  .concat('#/khoa-hoc/vstep-b1', '#/khoa-hoc/toeic-450', '#/khoa-hoc/vstep-b1ft/buoi-1', '#/khoa-hoc/vstep-b1ft/buoi-1/phan-1', '#/khoa-hoc/vstep-b1ft/buoi-1/phan-2', '#/khoa-hoc/toeic-450/buoi-1/phan-1', '#/thi-thu/de-1', '#/ket-qua', '#/don-hang');
 /* Chạy trong trang: bấm từng kiểu nút chưa bấm lần nào ở vai này. Trang tải lại giữa chừng thì phía Node gọi lại, phần đã bấm không lặp (window.__daBam ghi trước khi bấm) */
 const bamTrang = async (h) => {
   const ngu = (ms) => new Promise((r) => setTimeout(r, ms)), da = window.__bam, DEM = [];

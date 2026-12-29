@@ -11,7 +11,7 @@ const VA = ['vstep-a2', 'vstep-b1', 'vstep-b2', 'aptis-a2', 'aptis-b1', 'aptis-b
 const khach = (exam, goal, now, W, hpd) => ({ khach: { exam, goal, now, nowMode: 'self', when: W, hpd, whenMode: 'range', gf: { goal: 1, now: 1, hpd: 1, when: 1 } } });
 const NGUOI = { 'khách': null, 'khách VSTEP A1 → B2': khach('VSTEP', 'B2', 'A1', 26, 1), 'khách APTIS A1 → B2, gấp': khach('APTIS', 'B2', 'A1', 4, 2), 'khách TOEIC 250 → 750': khach('TOEIC', '750', '0', 26, 1.5), demo: { demo: 1 }, 'chưa mua': { L: [] }, VSTEP: { L: goi(VA, 20), ex: 'VSTEP' }, TOEIC: { L: goi(TO, 5), ex: 'TOEIC' }, 'hết hạn': { L: goi(VA, 240), ex: 'APTIS' } };
 const TRANG = Object.keys(JSON.parse(fs.readFileSync(__dirname + '/../src/dia-chi.json', 'utf8')).trang).filter((t) => t !== 'thanh-vien-dac-biet').map((t) => '#/' + t)
-  .concat('#/khoa-hoc/vstep-b1', '#/khoa-hoc/aptis-b1', '#/khoa-hoc/toeic-450', '#/khoa-hoc/vstep-b1/buoi-1', '#/khoa-hoc/vstep-b1/buoi-1/phan-1', '#/ket-qua', '#/don-hang');
+  .concat('#/khoa-hoc/vstep-b1ft', '#/khoa-hoc/aptis-b1', '#/khoa-hoc/toeic-450', '#/khoa-hoc/vstep-b1ft/buoi-1', '#/khoa-hoc/vstep-b1ft/buoi-1/phan-1', '#/ket-qua', '#/don-hang');
 /* Chỗ đã xem tận mắt và để nguyên: ghi lý do */
 const BO_QUA = [];
 /* Khung trượt ngang còn nội dung bị khuất mà mép không mờ dần (cuon.js, A.NGANG; anh 28/12/2026) */

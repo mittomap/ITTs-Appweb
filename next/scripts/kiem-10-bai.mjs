@@ -4,7 +4,7 @@
      npm run kiem-10-bai                     (U=http://localhost:3100, ANH=<thư mục> để chụp ảnh, GIU=1 để giữ lại 10 bài) */
 import { createRequire } from 'node:module'; import { readdirSync, readFileSync } from 'node:fs';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const U = process.env.U || 'http://localhost:3100', KEY = process.env.MENTOR_KEY || '', ANH = process.env.ANH || '', CID = 'vstep-a2', TEN = 'Người thử 10 bài';
+const U = process.env.U || 'http://localhost:3100', KEY = process.env.MENTOR_KEY || '', ANH = process.env.ANH || '', CID = 'vstep-a2ft', TEN = 'Người thử 10 bài';
 if (!/^https?:\/\/(localhost|127\.)/.test(U)) { console.log('Chỉ chạy với máy chủ ở máy này (database thử).'); process.exit(1); }
 if (!/_test$|_thu$|itts_bai$/.test((process.env.URL_DATABASE || '').split('?')[0])) { console.log('URL_DATABASE phải là database thử mà máy chủ đang dùng (tên kết thúc bằng _test hoặc _thu).'); process.exit(1); }
 if (!KEY) { console.log('Thiếu MENTOR_KEY (khóa quản trị của máy chủ thử).'); process.exit(1); }

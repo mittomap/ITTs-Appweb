@@ -50,6 +50,6 @@ await qt.click('[data-a=xblai]'); await Promise.all([qt.waitForNavigation(), qt.
 
 /* 7. Cổng Mentor, đường dẫn sâu, nút Quay lại */
 const mt = await mo(1366, 860, true); await mt.goto(O + 'mentor/'); await mt.waitForFunction(() => /Cổng Mentor/.test(document.body.innerText)); la('Cổng Mentor mở được', true); await anh(mt, 'cong-mentor');
-await di(may2, '#/luyen-tap'); await di(may2, '#/khoa-hoc'); await may2.goBack(); await may2.waitForTimeout(500); la('nút Quay lại', /\/luyen-tap\//.test(may2.url()), may2.url()); await may2.goto(O + 'khoa-hoc/vstep-a2/buoi-1/'); await may2.waitForFunction(() => /Bài 1/.test(document.title)).catch(() => {}); la('mở thẳng link bài học', /Bài 1/.test(await may2.title()), await may2.title());
+await di(may2, '#/luyen-tap'); await di(may2, '#/khoa-hoc'); await may2.goBack(); await may2.waitForTimeout(500); la('nút Quay lại', /\/luyen-tap\//.test(may2.url()), may2.url()); await may2.goto(O + 'khoa-hoc/vstep-a2ft/buoi-1/'); await may2.waitForFunction(() => /Bài 1/.test(document.title)).catch(() => {}); la('mở thẳng link bài học', /Bài 1/.test(await may2.title()), await may2.title());
 la('không trang nào gọi máy chủ Google cũ', !ngoai.size, [...ngoai]); la('không lỗi JavaScript', !loi.length, loi.slice(0, 3));
 await b.close(); console.log(hong ? `${hong} chỗ hỏng` : 'Đi thử với database thật: đạt'); process.exit(hong ? 1 : 0);

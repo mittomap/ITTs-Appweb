@@ -1282,7 +1282,7 @@ export function paceReport() {
       return ses
         ? {
             w: `Bài ${ses.no} · Phần ${+p[2] + 1} · ${A.sttMan && ses.parts[p[2]] ? 'Câu ' + A.sttMan(ses.parts[p[2]], parseInt(p[3], 10), +p[3].split('.')[1] || 0) : ''}`,
-            ed: `#/soan/khoa-hoc/${A.MAIN_COURSE || 'vstep-b1'}/${si}/${p[2]}/${parseInt(p[3], 10)}`,
+            ed: `#/soan/khoa-hoc/${A.MAIN_COURSE || 'vstep-b1ft'}/${si}/${p[2]}/${parseInt(p[3], 10)}`,
             app: A.url.lesson(p[1], +p[2]),
           }
         : null;
