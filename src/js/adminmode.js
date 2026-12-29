@@ -19,7 +19,7 @@
   /* Dải "Đang xem bản nháp" (23/12/2026): máy của người soạn đang xem app bằng bản nháp, học viên thấy bản khác; không dính, bấm là về bản học viên đang thấy */
   function draftBar() {
     if (!A.draftShown || A.adminMode() || window.top !== window || document.getElementById('adm-draft')) return;
-    const b = document.createElement('div'); b.id = 'adm-draft'; b.setAttribute('role', 'status');
+    const b = document.createElement('aside'); /* không dùng div: chen vào đầu trang, bản Next nhận nhầm là phần của nó */ b.id = 'adm-draft'; b.setAttribute('role', 'status');
     b.innerHTML = '<span><b>Đang xem bản nháp.</b> Học viên chưa thấy các chỗ bạn vừa sửa.</span><button type="button" data-draftoff>Xem bản học viên đang thấy</button>';
     document.body.prepend(b);
     b.querySelector('[data-draftoff]').addEventListener('click', () => { localStorage.setItem('itts-admin-preview', '0'); location.reload(); });
