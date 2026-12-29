@@ -14,7 +14,7 @@ const Dong = ({ ten, children }: { ten: string; children: ReactNode }) => (
   </div>
 );
 
-/* Gói mua kèm quà: buổi Mentor, module tự chọn, Mentor theo tháng chưa bắt đầu */
+/* Gói mua kèm quà: ngày Mentor, module tự chọn, Mentor theo tháng chưa bắt đầu */
 function QuaTang({ o }: { o: DonXong }) {
   const qua = o.lines.find((x) => x.giftMentor),
     mod = A.giftMods(),
@@ -25,7 +25,7 @@ function QuaTang({ o }: { o: DonXong }) {
       <span>
         <Icon ve="sparkle" s={16} />{' '}
         {[
-          qua ? `Quà tặng: ${qua.giftMentor} buổi Mentor định hướng (đã cộng vào số buổi Mentor)` : '',
+          qua ? `Quà tặng: ${qua.giftMentor} ngày Mentor định hướng (đã cộng vào số ngày Mentor)` : '',
           mod ? mod + ' module tự chọn, chọn lúc nào cũng được' : '',
           cho ? `Mentor ${cho} tháng chưa bắt đầu, bấm Bắt đầu Mentor khi bạn cần` : '',
         ]

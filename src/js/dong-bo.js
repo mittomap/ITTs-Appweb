@@ -51,7 +51,7 @@
     }
     delete r.xp; if (r.profile) delete r.profile.dailyGoal; /* bản lưu trước 24/12/2026 còn điểm kinh nghiệm */
     if (a.account || b.account) r.account = Object.assign({}, r.account, { items: items((a.account || {}).items, (b.account || {}).items, ((g || {}).account || {}).items) });
-    /* Buổi Mentor trung tâm cấp: có ở một máy là giữ, vì mã đã đánh dấu nhận rồi thì không cấp lại */
+    /* Ngày Mentor trung tâm cấp: có ở một máy là giữ, vì mã đã đánh dấu nhận rồi thì không cấp lại */
     if (r.mentor && r.caps) { const B = r.mentor.buys || [], co = new Set(B.map((x) => x.cap).filter(Boolean)); r.mentor = Object.assign({}, r.mentor, { buys: B.concat([].concat((a.mentor || {}).buys || [], (b.mentor || {}).buys || []).filter((x) => x && x.cap && !co.has(x.cap) && co.add(x.cap))) }); }
     ['ownedCourses', 'orders'].forEach((k) => { if (Array.isArray(a[k]) || Array.isArray(b[k])) r[k] = uni(a[k], b[k], (x) => (x && typeof x === 'object' ? x.oid || x.id || JSON.stringify(x) : x)); });
     return r;
@@ -115,11 +115,11 @@
   /* Máy chủ không nhận mật khẩu của máy này: thôi gửi (gửi mãi thì khóa cả số), hiện thẻ xin nhập lại (A.tkNote) */
   const VAO = 'itts-tk-vao', vua = () => raw.getItem.call(L, VAO) === au.who;
   const bad = (r) => { if (r.error === 'dev') { /* tài khoản đã đăng nhập ở 3 thiết bị khác: đăng xuất máy này, bài chưa gửi vẫn nằm trên máy, đăng nhập lại là gộp. Đang làm bài thì đợi xong */ if (inWork()) return; thoat.call(au); try { sessionStorage.setItem('itts-bye', 'dev'); } catch (e) { /* bỏ qua */ } return; } const m = meta(), l0 = m.loi || ''; m.loi = r.error === 'pass' || r.error === 'lock' || r.error === 'big' ? r.error : ''; if (r.error === 'pass') m.sai = (au.user() || {}).sk; if (m.loi !== l0) { setMeta(m); if (!inWork() && A.rerenderView && !document.querySelector('.dlg-back')) A.rerenderView(); } };
-  /* Trung tâm cấp khóa, buổi Mentor từ trang quản trị (tk.gs act cap): mỗi mã nhận một lần, ghi nhớ ở store.caps nên máy thứ hai không cộng lần nữa. Giờ cấp lấy của máy chủ để hai máy ra cùng một hạn */
+  /* Trung tâm cấp khóa, ngày Mentor từ trang quản trị (tk.gs act cap): mỗi mã nhận một lần, ghi nhớ ở store.caps nên máy thứ hai không cộng lần nữa. Giờ cấp lấy của máy chủ để hai máy ra cùng một hạn */
   const nhanCap = (L) => {
     const st = A.store.get(), co = st.caps || {}, moi = (Array.isArray(L) ? L : []).filter((c) => c && c.id && !co[c.id] && (!(+c.thang > 0) || A.packPath(c.kt).length) && (+c.thang > 0 || +c.ngay > 0)); if (!moi.length || !A.afi || !A.afi.moCap) return false;
     moi.forEach((c) => { st.caps = Object.assign({}, st.caps, { [c.id]: +c.at || 1 }); A.afi.moCap(c); }); A.store.save();
-    const c = moi[moi.length - 1], G = [+c.thang > 0 ? T('capApp', '{thang} tháng học {goi}').replace('{thang}', c.thang).replace('{goi}', A.packName(c.kt)) : '', +c.ngay > 0 ? T('capMt', '{ngay} buổi Mentor').replace('{ngay}', c.ngay) : ''].filter(Boolean).join(', ');
+    const c = moi[moi.length - 1], G = [+c.thang > 0 ? T('capApp', '{thang} tháng học {goi}').replace('{thang}', c.thang).replace('{goi}', A.packName(c.kt)) : '', +c.ngay > 0 ? T('capMt', '{ngay} ngày Mentor').replace('{ngay}', c.ngay) : ''].filter(Boolean).join(', ');
     A.toast(T('capGot', 'The Tutors vừa mở cho bạn {gi}.').replace('{gi}', G), { type: 'ok', sticky: true, key: 'cap' }); if (!inWork() && A.rerenderView && !document.querySelector('.dlg-back')) A.rerenderView(); return true;
   };
   const run = async (keep) => {

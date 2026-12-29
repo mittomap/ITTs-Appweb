@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 3d022885d8051c39 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 62fedcc488ffc467 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -5234,7 +5234,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(O, { className: "qtr-in", "data-odacap": k, value: Don.CAP[k], ...a })
     ] });
     return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("section", { className: "qtr-card", style: css("max-width:560px"), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("h2", { children: "Cấp khóa, buổi Mentor cho học viên" }),
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("h2", { children: "Cấp khóa, ngày Mentor cho học viên" }),
       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-mute", children: "Dùng khi học viên đóng tiền ngoài app (học 1-1), được đền bù hoặc học bổng. App của học viên tự mở khi vào lại. Chưa có tài khoản thì cấp trước, học viên tạo tài khoản bằng đúng số này là nhận." }),
       /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("form", { "data-odaform": "cap", className: "oda-cap", children: [
         f("phone", "Số điện thoại tài khoản", { type: "tel", inputMode: "numeric", placeholder: "09..." }),
@@ -5244,9 +5244,10 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "oda-2", children: [
           f("thang", "Số tháng học (0 đến 36)", { type: "number", min: "0", max: "36", inputMode: "numeric", placeholder: "0" }),
-          f("ngay", "Số buổi Mentor (0 đến 60)", { type: "number", min: "0", max: "60", inputMode: "numeric", placeholder: "0" })
+          f("ngay", "Số ngày Mentor (0 đến 60)", { type: "number", min: "0", max: "60", inputMode: "numeric", placeholder: "0" })
         ] }),
-        f("ly", "Lý do (học viên đọc được)", { maxLength: 80, placeholder: "Ví dụ: Học 1-1 VSTEP B1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-hint", children: "Học 1 kèm 1 không cấp ở đây. Số buổi đã học ghi ở bảng theo dõi của trung tâm." }),
+        f("ly", "Lý do (học viên đọc được)", { maxLength: 80, placeholder: "Ví dụ: Đền bù lỗi video ngày 12/1" }),
         /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("button", { className: "qtr-btn pri", children: "Xem tài khoản rồi cấp" }) })
       ] })
     ] });

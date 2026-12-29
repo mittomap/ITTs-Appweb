@@ -78,7 +78,7 @@ const NutMua = ({ chinh }: { chinh?: boolean }) => (
     {T('bShop')}
   </button>
 );
-/* Chưa có gói (hoặc chỉ còn buổi quà mà đang ngoài giờ): nói rõ vì sao, cách có gói, còn bao nhiêu câu thử và gửi thử ngay trên trang */
+/* Chưa có gói (hoặc chỉ còn ngày quà mà đang ngoài giờ): nói rõ vì sao, cách có gói, còn bao nhiêu câu thử và gửi thử ngay trên trang */
 function ChuaCoGoi({ m, R }: { m: MayMentor; R: Quyen }) {
   const thu = Q.freeLeft(),
     qua = R.gift && R.ok,
@@ -88,7 +88,7 @@ function ChuaCoGoi({ m, R }: { m: MayMentor; R: Quyen }) {
       </button>
     ),
     cachMua = () => T('nrHow', { han: A.MENTOR_VALID });
-  /* Còn buổi Mentor mà gói app hết hạn: gia hạn app là dùng tiếp */
+  /* Còn ngày Mentor mà gói app hết hạn: gia hạn app là dùng tiếp */
   if (R.cho && !R.pend)
     return (
       <MoDau
@@ -313,7 +313,7 @@ export function TheChinh({ m, d }: P) {
   if (e && e.status === 'in') return <VaoLai m={m} e={e} />;
   if (e && e.status === 'call') return <DenLuot m={m} e={e} />;
   if (e) return <DangXepHang m={m} d={d} e={e} />;
-  /* Không còn quyền gặp Zoom, hoặc chỉ còn buổi quà mà đang ngoài giờ (buổi quà không mở nhắn hỏi không giới hạn) */
+  /* Không còn quyền gặp Zoom, hoặc chỉ còn ngày quà mà đang ngoài giờ (ngày quà không mở nhắn hỏi không giới hạn) */
   if (!R.ok || (!S && !R.text))
     return (
       <>

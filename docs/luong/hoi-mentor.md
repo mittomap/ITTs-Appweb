@@ -19,7 +19,7 @@ Hàng chờ và phòng gặp Mentor qua Zoom, hai phía: học viên (`#/hoi-men
 | `A.MENTOR_ROOM` (`data/settings.js`) | Khung giờ, phòng, chữ, link máy chủ `/exec` ở `A.MENTOR_ROOM.api` |
 | `assets/mentor/` | Chuông, câu gọi, ảnh Mentor mẫu |
 
-Giá và gói Mentor (`A.MENTOR_UNITS` theo buổi, tháng; buổi chỉ dùng khi gói app còn hạn, `A.mq.right().cho` = còn buổi mà app hết hạn; `A.MENTOR` gói chấm bài) thuộc `luong/ban-khoa.md`.
+Giá và gói Mentor (`A.MENTOR_UNITS` theo ngày, tháng; ngày Mentor chỉ dùng khi gói app còn hạn, `A.mq.right().cho` = còn ngày mà app hết hạn; `A.MENTOR` hiện trống, gói chấm 10 bài bỏ 29/12/2026) thuộc `luong/ban-khoa.md`.
 
 > `mentorRoute` rẽ các action `mentor_afi_*` sang `afi.gs` (luồng [afi], nay chỉ chuyển tiếp sang máy chủ web): `docs/luong/afi.md`.
 

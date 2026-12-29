@@ -11,13 +11,15 @@
   });
   const monthly = (ex) => Array.from({ length: A.goalMonthMax(A.GOAL) }, (_, i) => Object.assign({ n: i + 1 }, A.goalMonthPrice(A.GOAL, i + 1, ex)));
   const slots = () => A.mentorHours() || 'đang tạm nghỉ';
-  /* Mentor: mua thêm theo buổi, theo tháng (A.MENTOR_UNITS); App kèm Mentor (GOAL.mCombo). Số lấy từ bảng giá, không viết tay */
+  /* Mentor: mua thêm theo ngày, theo tháng (A.MENTOR_UNITS); App kèm Mentor (GOAL.mCombo). Số lấy từ bảng giá, không viết tay */
   const mentorTx = () => { const X = goi(A.examList()), n1 = (k, n) => { const p = A.mentorPk(A.mentorIdOf(k, n)); return p ? M(p.price) : ''; }, L = A.mentorModes().map((m) => { const mx = A.unitMax(A.MENTOR_UNITS[m[0]]); return `• Mua thêm theo ${m[2]}: ${[1, 3, mx].filter((n, i, a) => n <= mx && a.indexOf(n) === i).map((n) => `${n} ${m[2]} ${n1(m[0], n)}`).join(', ')}`; });
     X.forEach((e) => { const mk = A.comboMarks(A.GOAL, e); if (mk.length) L.push(`• App ${A.packName(e)} kèm Mentor: ${mk.map((m) => `${m} tháng ${M(A.comboPrice(A.GOAL, e, m))}`).join(', ')}`); });
-    return L.concat((A.MENTOR || []).map((p) => `• ${p.name}: ${M(p.price)}`)).join('\n'); };
+    return L.join('\n'); };
   const mtGia = (k) => { const p = A.mentorPk(A.mentorIdOf(k, 1)); return M(p ? p.price : 0); };
-  /* Học 1-1 (A.TUTOR): giá từng đầu ra */
-  const hoc11 = (X) => { const T = A.TUTOR || {}, R = A.tutorRows().filter((g) => X.includes(g.exam)); return R.length ? `Có. ${A.tutorTx(T.sub)}\n${R.map((g) => `• ${(g.exam + ' ' + (g.goal || '')).trim()}: ${A.tutorMuc(g).map((x) => A.lowF(x[0]) + ' ' + M(x[1])).join(', ')}`).join('\n')}` : 'App hiện chưa mở lớp 1-1. Bạn nhắn tư vấn viên để được báo khi có lớp nha.'; };
+  /* Học 1 kèm 1 (A.TUTOR, A.k1* ở goal-calc.js): các gói đang bán, giá từ mức thấp nhất */
+  const hoc11 = (X) => { const T = A.TUTOR || {}, Y = X.filter((e) => A.k1On(T, e)); if (!Y.length) return 'App hiện chưa mở lớp 1 kèm 1. Bạn nhắn tư vấn viên để được báo khi có lớp nha.';
+    const L = []; Y.forEach((e) => A.k1Goi(T, e, 'B1').forEach((g) => { if (!L.some((z) => z.id === g.id)) L.push({ id: g.id, t: `• ${g.name}: từ ${M(A.k1Chon(T, { ex: e, lv: 'B1', goi: g.id }).gia)}` }); }));
+    return `Có. Bạn học riêng với Mentor hoặc Giáo viên, không cần có gói app. Mỗi buổi ${T.mins} phút.\n${L.map((z) => z.t).join('\n')}\nGiá trên tính cho mục tiêu B1. Mục tiêu B2 học với Giáo viên, giá cao hơn. Bạn xem đủ các gói ở phần Học 1 kèm 1, hoặc nhắn tư vấn viên.`; };
   /* Mỗi gói một kỳ thi đại diện (GOAL.mPacks: VSTEP và APTIS chung một học phí); câu gói gồm gì */
   const goi = (X) => X.filter((e, i) => X.findIndex((y) => A.packSame(y, e)) === i);
   const goiGom = (X) => goi(X).map((e) => 'Gói ' + A.packName(e) + ' học được mọi đầu ra' + (A.packOf(e).length > 1 ? ' của cả ' + A.packOf(e).length + ' kỳ thi' : '') + '.').join(' ');
@@ -87,7 +89,7 @@
   A.assistMine = (kind) => {
     if (A.auth && A.auth.guest) return { text: 'Bạn chưa đăng nhập nên mình chưa xem được phần của bạn. Đăng nhập rồi hỏi lại mình nha.', go: ['!login'] };
     if (kind === 'han') { const U = A.units(); return U.length ? { text: 'Các gói bạn đang có:\n' + U.map((u) => `• ${u.title} ${u.wait ? 'hạn ' + A.endTx(u) : u.left > 0 ? 'còn ' + u.left + ' ngày (đến ' + A.fmtDate(u.end) + ')' : 'đã hết hạn'}`).join('\n') } : { text: 'Bạn chưa có gói nào. Bạn chọn mục tiêu, app gợi ý lộ trình và số tháng vừa đủ.', go: ['lo-trinh-mt'] }; }
-    if (kind === 'mentor') { const m = A.mentor(), p = []; if (m.unl && m.uLeft > 0) p.push(A.mentorGoi(m.unl) + ' còn ' + m.uLeft + ' ngày'); if (m.left > 0) p.push('còn ' + m.left + ' buổi Mentor'); if (m.pend) p.push(m.pend + ' tháng Mentor chưa bắt đầu'); return p.length ? { text: 'Bạn đang có: ' + p.join(', ') + '.' } : { text: 'Bạn chưa có gói Mentor còn hạn.', go: ['mua-mentor'] }; }
+    if (kind === 'mentor') { const m = A.mentor(), p = []; if (m.unl && m.uLeft > 0) p.push(A.mentorGoi(m.unl) + ' còn ' + m.uLeft + ' ngày'); if (m.left > 0) p.push('còn ' + m.left + ' ngày Mentor'); if (m.pend) p.push(m.pend + ' tháng Mentor chưa bắt đầu'); return p.length ? { text: 'Bạn đang có: ' + p.join(', ') + '.' } : { text: 'Bạn chưa có gói Mentor còn hạn.', go: ['mua-mentor'] }; }
     const H = A.heroCta ? A.heroCta() : null; return H ? { text: (H.note ? String(H.note).replace(/<[^>]+>/g, '').replace(/[.\s]*$/, '. ') : '') + 'Bấm nút dưới đây là vào đúng chỗ.', link: [H.btn, H.href], go: ['lo-trinh'] } : { text: 'Bạn mở Trang chủ là thấy bài học nên học tiếp.', go: ['home'] };
   };
 })(window.App);

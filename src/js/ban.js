@@ -1,24 +1,24 @@
-/* Thành phần bán hàng dùng chung (23/12/2026): chọn Mentor theo buổi, tháng; dòng chiến dịch ưu đãi dưới thanh số tháng; thẻ Học 1-1.
+/* Thành phần bán hàng dùng chung (23/12/2026): chọn Mentor theo ngày, tháng; dòng chiến dịch ưu đãi dưới thanh số tháng; Học 1 kèm 1.
    Dữ liệu: data/ban.js. Dùng ở Mua thêm (account.js), Thanh toán (checkout.js), Tư vấn đạt mục tiêu (goal.js), Học phí khách (guest.js) */
 (function (A) {
   const esc = (x) => A.esc(x), U = (k, d, v) => String((A.UI_TEXT || {})[k] == null ? d : A.UI_TEXT[k]).replace(/\{(\w+)\}/g, (m, r) => (v && v[r] != null ? v[r] : m));
   const dmy = (s) => String(s).trim().split('-').reverse().join('/');
 
-  /* ---------- Mentor theo buổi, tháng ---------- */
+  /* ---------- Mentor theo ngày, tháng ---------- */
   const PRE = { md: 'day', mw: 'week', mm: 'month' }, KEY = { day: 'md', week: 'mw', month: 'mm' };
   const unit = (k) => (A.MENTOR_UNITS || {})[k];
   /* [mã, nhãn trên thanh chọn, đơn vị] của các cách mua đang bật */
-  A.mentorModes = () => [['day', U('mtDay', 'Theo buổi'), U('mtDayU', 'buổi')], ['week', U('mtWeek', 'Theo tuần'), U('mtWeekU', 'tuần')], ['month', U('mtMonth', 'Theo tháng'), U('mtMonthU', 'tháng')]].filter((m) => { const x = unit(m[0]); return x && x.on !== false && +x.price > 0; });
+  A.mentorModes = () => [['day', U('mtDay', 'Theo ngày'), U('mtDayU', 'ngày')], ['week', U('mtWeek', 'Theo tuần'), U('mtWeekU', 'tuần')], ['month', U('mtMonth', 'Theo tháng'), U('mtMonthU', 'tháng')]].filter((m) => { const x = unit(m[0]); return x && x.on !== false && +x.price > 0; });
   A.mentorMode = (id) => PRE[String(id || '').split(':')[0]] || '';
   A.mentorIdOf = (k, n) => KEY[k] + ':' + n;
   /* Mã gói cũ (trước 23/12/2026) trong đơn nháp, liên kết đã gửi: đổi sang mã mới */
   A.mentorId = (id, qty) => ({ mt1: 'md:' + Math.max(1, +qty || 1), mt5: 'md:5', mw1: 'mw:1', mw2: 'mw:2', mu1: 'mm:1', mu3: 'mm:3' }[id] || id || '');
-  /* Không bán riêng Mentor (anh 28/12/2026). A.mentorCap(): số tháng Mentor mua thêm nhiều nhất để không dài hơn gói app đang có (đã có Mentor còn hạn thì nối tiếp sau hạn đó). -1: không có gói app còn hạn; 0: app còn dưới một tháng, chỉ mua được theo buổi */
+  /* Không bán riêng Mentor (anh 28/12/2026). A.mentorCap(): số tháng Mentor mua thêm nhiều nhất để không dài hơn gói app đang có (đã có Mentor còn hạn thì nối tiếp sau hạn đó). -1: không có gói app còn hạn; 0: app còn dưới một tháng, chỉ mua được theo ngày */
   A.mentorCap = () => { if (!A.appActive()) return -1; const a = A.account(), mx = A.unitMax(unit('month') || {}), end = Math.max(0, ...a.active.map((x) => +x.end || 0)); if (a.active.some((x) => x.wait)) return mx; const M = A.mentor(), from = new Date(Math.max(new Date().setHours(0, 0, 0, 0), M.unl && M.uLeft > 0 ? +M.uEnd : 0)); let m = 0; while (m < mx && +A.mentorEnd(+from, m + 1) <= end) m++; return m; };
   /* Mentor theo tháng mua cùng gói app n tháng: đi đúng số tháng của gói app, giá App kèm Mentor. n không có giá kèm (vd 5) thì lên mốc gần nhất: doi = số tháng gói app phải đổi sang */
   A.mentorKem = (exam, n) => { const G = A.GOAL || {}, m = (A.monthsOn() && A.comboUp(G, exam, n)) || n, P = A.mentorPk('mm:' + m); if (!P) return undefined; const gia = A.comboMentor(G, unit('month'), exam, m);
     return Object.assign({}, P, { price: gia, was: P.price > gia ? P.price : 0, doi: m !== n ? m : 0, sub: U('mtKemSub', 'Cùng thời hạn với gói app. Ngày nào cũng gọi video hỏi bài được.') }); };
-  /* Một gói Mentor theo mã "md:3" (3 buổi), "mw:2" (2 tuần), "mm:1" (1 tháng) */
+  /* Một gói Mentor theo mã "md:3" (3 ngày), "mw:2" (2 tuần), "mm:1" (1 tháng) */
   A.mentorPk = (id) => { const [p, q] = A.mentorId(id).split(':'), k = PRE[p], X = k && unit(k); if (!X || X.on === false || !(+X.price > 0)) return undefined;
     const n = Math.min(A.unitMax(X), Math.max(1, Math.round(+q) || 1)), f = (t) => String(t || '').replace(/\{n\}/g, n).replace(/\{hanMentor\}/g, A.MENTOR_VALID);
     return { id: p + ':' + n, unit: k, n, name: f(X.name), sub: f(X.sub), price: A.unitPrice(X, n), tam: !!X.tam, days: k === 'week' ? n * 7 : 0, months: k === 'month' ? n : 0 }; };
@@ -27,7 +27,7 @@
   A.tamMark = (m) => (m && m.tam ? ` <i class="tag t-amb sh-tam">${esc(U('giaTam', 'Giá tạm'))}</i>` : '');
   /* Thanh chọn cách mua + thanh trượt số lượng. o: { k: cách mua đang xem, n, sl: mã thanh trượt (data-gr), attr: thuộc tính nút (data-...), on: cách mua đang chọn ở thẻ khác } */
   A.mentorSeg = (k, attr, cls, on, onTx, ds) => { const M = ds || A.mentorModes(); return M.length > 1 ? `<div class="sh-seg${cls ? ' ' + cls : ''}" role="radiogroup" aria-label="${esc(U('mtHow', 'Cách mua Mentor'))}">${M.map((m) => `<button type="button" role="radio" ${attr}="${m[0]}" aria-checked="${m[0] === k}">${on && on === m[0] && m[0] !== k ? `<i role="img" title="${esc(onTx || 'đang chọn')}" aria-label="${esc(onTx || 'đang chọn')}">${A.icon.check(14)}</i>` : ''}${esc(m[1])}</button>`).join('')}</div>` : ''; };
-  /* Thanh trượt số buổi, tháng Mentor (tran: số tháng nhiều nhất, theo hạn app): { moc, chu(v), nhan, vach } cho màn React (MucThemNua); A.mentorSlider: bản chuỗi */
+  /* Thanh trượt số ngày, tháng Mentor (tran: số tháng nhiều nhất, theo hạn app): { moc, chu(v), nhan, vach } cho màn React (MucThemNua); A.mentorSlider: bản chuỗi */
   A.mentorThanh = (k, tran) => { const X = unit(k), m = A.mentorModes().find((x) => x[0] === k); if (!X || !m) return null; const mx = tran > 0 ? Math.min(tran, A.unitMax(X)) : A.unitMax(X), ST = Array.from({ length: mx }, (_, i) => i + 1), mid = mx > 6 ? [Math.round(mx / 2)] : ST.slice(1, -1), sao = A.starList(X);
     return { moc: ST, chu: (v) => v + ' ' + m[2] + ' · ' + A.money(A.unitPrice(X, v)), nhan: U('mtQty', 'Số {dv} hỏi Mentor', { dv: m[2] }), vach: A.vachMoc(ST, m[2], sao, sao.length ? [] : mid) }; };
   A.mentorSlider = (k, n, sl, tran) => { const T = A.mentorThanh(k, tran); if (!T) return ''; A.glFmt[sl] = T.chu;
@@ -61,14 +61,14 @@
     const gia = P.length === 1 ? A.money(+P[0]) : P.map((p) => A.money(+p) + ' (' + G[p].join(', ') + ')').join(', ');
     return `<div class="exp-note bad eb-note" data-tour-at="early"><span class="exp-ic" aria-hidden="true">${A.icon.sparkle(20)}</span><p><b class="eb-l">${esc(c.name)}</b> <b>${esc(String(c.text || 'Mua {moc} tháng, mỗi tháng {gia}.').replace(/\{moc\}/g, ds).replace(/\{gia\}/g, gia))}</b><br><span class="muted">${esc(U('campUntil', 'Áp dụng {het}.', { het: A.campTo(c) }))}</span></p>${noBtn ? '' : `<a class="btn btn-sm b-r" href="${A.auth && A.auth.guest ? '#/khoa-hoc' : A.url.goal ? A.url.goal() : '#/khoa-hoc'}">${esc(U('campBtn', 'Xem học phí'))}</a>`}${A.adminMode && A.adminMode() ? `<span class="c-offer-ed" role="button" tabindex="0" data-admat="#/chien-dich" title="Sửa chiến dịch trong trình soạn">${A.icon.pen(13)} Sửa</span>` : ''}</div>`; };
 
-  /* ---------- Học 1-1 ---------- */
-  A.tutorRows = (exam) => { const T = A.TUTOR || {}; return T.on === false ? [] : (T.goals || []).filter((g) => g && g.on !== false && [g.first, g.p1, g.p5, g.p10].some((v) => +v > 0) && (!exam || String(g.exam).toUpperCase() === String(exam).toUpperCase())); };
-  A.tutorTx = (t, g) => { const T = A.TUTOR || {}, V = Object.assign({ phut: T.mins }, g ? { kythi: g.exam, dau: g.goal } : {}); return String(t || '').replace(/\{(\w+)\}/g, (x, k) => (V[k] != null ? V[k] : x)).trim(); };
-  /* Các mức của một đầu ra: [tên mức, giá] */
-  A.tutorMuc = (g) => { const T = A.TUTOR || {}, t = (n) => String(T.many || '{buoi} buổi').replace('{buoi}', n); return [[T.first || 'Buổi đầu tiên', g.first], [t(1), g.p1], [t(5), g.p5], [t(10), g.p10]].filter((x) => +x[1] > 0).map((x) => [x[0], +x[1]]); };
-  /* goal: đầu ra đang chọn ở Tư vấn thì chỉ hiện dòng đó; trống thì hiện mọi đầu ra của kỳ thi, mỗi dòng một nút hỏi */
-  A.tutorCard = (exam, goal, tag) => { const T = A.TUTOR || {}, all = A.tutorRows(exam), one = goal ? all.filter((g) => !g.goal || g.goal === goal) : [], L = one.length ? one : goal ? [] : all; if (!L.length) return ''; const h = tag || 'h2';
-    return `<section class="tu11" data-tour-at="hoc-1-1"><div class="tu11-h"><${h}>${esc(T.title || 'Học 1-1 với giáo viên')}${A.tamMark(T)}</${h}><p class="muted">${esc(A.tutorTx(T.sub))}</p></div>
-      <div class="tu11-r">${L.map((g) => { const ten = (g.exam + ' ' + (g.goal || '')).trim(); return `<div class="tu11-i"><b class="tu11-n">${esc(ten)}</b><dl class="tu11-m">${A.tutorMuc(g).map((x) => `<div><dt>${esc(x[0])}</dt><dd>${A.money(x[1])}</dd></div>`).join('')}</dl><button type="button" class="btn btn-sm b-o" data-tutor="${esc(g.exam + '|' + (g.goal || ''))}" aria-label="${esc((T.btn || 'Hỏi tư vấn viên') + ' về học 1-1 ' + ten)}">${A.icon.zalo(16)} ${esc(T.btn || 'Hỏi tư vấn viên')}</button></div>`; }).join('')}</div></section>`; };
-  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-tutor]'); if (!b || !A.zaloGo) return; e.preventDefault(); e.stopPropagation(); const [ex, g] = b.dataset.tutor.split('|'), r = A.tutorRows(ex).find((x) => (x.goal || '') === g); A.zaloGo('học 1-1 ' + ex + ' ' + g, [], '', { ask: A.tutorTx((A.TUTOR || {}).ask, r) }); }, true);
+  /* ---------- Học 1 kèm 1 (A.TUTOR; cách chọn gói, tính giá, khung hiện: A.k1* ở goal-calc.js) ---------- */
+  A.k1Nho = {}; /* lựa chọn đang xem, giữ khi chuyển giữa Tư vấn, Học phí, cửa sổ Mua thêm */
+  A.k1Coi = (ex, goal, lv) => { const N = A.k1Nho; return Object.assign({ goi: '', ai: '', n: 0 }, N, { ex, lv: lv || A.k1Muc(A.TUTOR || {}, ex, goal) }); };
+  A.k1O = (o) => Object.assign({ icon: A.icon.zalo(18) + ' ', dau: A.tamMark(A.TUTOR) }, o);
+  A.k1Hoi = (S) => { const T = A.TUTOR || {}, C = S.thu ? S : A.k1Chon(T, S); if (!C || !A.zaloGo) return; const [ask, dong] = A.k1Tin(T, C); A.zaloGo('học 1 kèm 1', [dong], '', { ask }); };
+  /* Dòng gói thử ở một chỗ: sau bài kiểm tra trình độ, sau bài Nói, Sổ câu sai. Không hợp mục tiêu, kỳ thi thì trống */
+  A.k1ThuO = (at, ex, goal) => { const T = A.TUTOR || {}, lv = A.k1Muc(T, ex, goal); return A.k1ThuHtml(T, A.k1Thu(T, at, ex, lv), ex, lv, { icon: A.icon.zalo(16) + ' ' }); };
+  /* Điện thoại: chọn nhu cầu xong thì đưa thẻ gói vào tầm mắt */
+  A.k1Cuon = (goc, v) => { if (!/^goi:/.test(v) || !matchMedia('(max-width:900px)').matches) return; const k = goc && goc.querySelector('.k1-k'); if (k) k.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-k1thu]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const [id, ex, lv] = b.dataset.k1thu.split('|'), T = A.TUTOR || {}, x0 = (T.thu || []).find((x) => x && x.id === id), x = x0 && A.k1Thu(T, x0.at, ex, lv); if (x) A.k1Hoi({ ex, lv, thu: x }); }, true);
 })(window.App);

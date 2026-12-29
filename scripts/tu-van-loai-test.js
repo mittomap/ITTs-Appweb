@@ -61,7 +61,7 @@ const doc = (p, chon) => p.evaluate((chon) => { const A = App, S = A.goalState.g
       co(/tháng|tuần/.test(man.t) && man.t.includes(K.t.replace(/\u00a0|\u2060/g, ' ').slice(0, 30)), 'màn hiện đúng lời khuyên đã tính: ' + K.t);
       if (man.g && !W.chon && !(X.R.adv.pace === 'rush')) co(man.on === man.g, `tốc độ chọn sẵn là thẻ App gợi ý (${man.on} / ${man.g})`);
       if (W.chon) co(man.on === W.chon && R.pace === W.chon, 'học viên đã tự chọn tốc độ thì giữ');
-      co(!/\d+ tuần/.test(man.t.replace(/[123] tuần|\d (ngày|buổi) (mỗi|một) tuần/g, '')), 'không còn ghi thời gian học theo tuần: ' + (man.t.match(/.{0,30}\d+ tuần.{0,20}/) || [''])[0]);
+      co(!/\d+ tuần/.test(man.t.replace(/[123] tuần|\d (ngày|buổi) (mỗi|một) tuần|2 đến 4 tuần là thi/g, '')), 'không còn ghi thời gian học theo tuần: ' + (man.t.match(/.{0,30}\d+ tuần.{0,20}/) || [''])[0]);
       co(!/\{[a-zA-Z]+\}|undefined|NaN/.test(man.t), 'không lộ ô chưa điền: ' + (man.t.match(/.{0,30}(\{[a-zA-Z]+\}|undefined|NaN)/) || [''])[0]);
       if (/có Mentor/.test(who)) co(!/^(buoi|kem)$/.test(X.kind || ''), 'đang có Mentor thì không mời mua Mentor');
       co(!man.sao.length && man.muc.every((x) => x[1] > 0 && x[1] === x[2]), 'mọi thanh trượt mua có đủ dấu ★ của sale: ' + JSON.stringify([man.sao, man.muc]));
@@ -75,7 +75,7 @@ const doc = (p, chon) => p.evaluate((chon) => { const A = App, S = A.goalState.g
       if (/đơn đang chờ/.test(who)) co(/chờ|xác nhận|kiểm tra/i.test(man.t), 'có nhắc đơn đang chờ trước khi mời mua');
       if (/đơn đang chờ/.test(who)) co(man.cho && !man.mua, 'đơn đang chờ thì nút chính mở đơn, không mời mua lần nữa');
       if (L && L.st === 'du' && R.have && /tháng/.test(R.lau) && !R.W) co(+R.lau.replace(',', '.').split(' ')[0] * 30.4 <= R.have + 3, `ghi đủ hạn thì lộ trình không dài hơn hạn: ${R.lau} / ${R.have} ngày`);
-      if (/APTIS thi trong 1/.test(who)) co(R.pace === 'rush' && /4 giờ 30/.test(man.t) && /đăng ký học 1.?-.?1/.test(man.t), 'không tốc độ nào học hết trước ngày thi: chọn sẵn tốc độ ít giờ nhất, nói số giờ thật và cách học 1-1: ' + R.pace);
+      if (/APTIS thi trong 1/.test(who)) co(R.pace === 'rush' && /4 giờ 30/.test(man.t) && /học 1 kèm 1/.test(man.t), 'không tốc độ nào học hết trước ngày thi: chọn sẵn tốc độ ít giờ nhất, nói số giờ thật và cách học 1 kèm 1: ' + R.pace);
       co(!errs.length, 'không lỗi JS ' + errs.join(' | ').slice(0, 200)); KQ.push([who, X, man]);
     } catch (e) { co(false, 'dừng giữa chừng: ' + e.message.slice(0, 300)); }
     await c.close(); out.forEach(([ok, t]) => say(ok, t));

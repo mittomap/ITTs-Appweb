@@ -620,12 +620,15 @@ function KetQua({ M }: { M: MayNhieuPhan }) {
         ))}
       </div>
       {tuCham ? (
-        <div className="mk-note-row">
+        <>
+          <div className="mk-note-row">
           <p className="muted mk-note">
-            {`Phần ${tuCham} hãy tự đối chiếu với bài mẫu, hoặc chọn gói Chấm, chữa đề thi thử 1-1 để Mentor chấm và chữa chi tiết.`}
+            {`Phần ${tuCham} hãy tự đối chiếu với bài mẫu, hoặc học 1 kèm 1 để có người chấm và chữa.`}
           </p>
-          <Html h={A.comboBtn()} />
+          <Html h={A.k1ThuO('bai-noi', A.examOf(T), A.targetField(A.examOf(T)).val) ? '' : A.k1Nut('cham-chua', A.uiTx('k1ChamBtn'))} />
         </div>
+        <Html h={A.k1ThuO('bai-noi', A.examOf(T), A.targetField(A.examOf(T)).val)} />
+        </>
       ) : null}
       <VaoSoSai id={T.id} chu="Ôn lại các câu làm sai của đề này, làm lại ngay trong sổ." />
       <HangTab kieu="rev" nay={rv} mo={(i) => M.xemLai(i)} ds={SX.map((x, i) => ({ ma: i, ten: 'Xem lại ' + TEN[x.k] }))} />

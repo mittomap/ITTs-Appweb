@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { A } from '../nen/app';
 import { Icon } from '../nen/chung';
 import { Html } from '../nen/html';
+import { KhoiKem1 } from '../nen/kem1';
 import { useDuLieu, veLai } from '../nen/man';
 import { CauSaiKiemTra, Chon, G, KhaNangDat, KhuyenChonGoi, MucThemNua, TheTocDo, ThanhKeo, coMucThem, coTheTocDo, dien, muot, so } from './chung';
 import type { KetQua, LoiKetQua, DauKetQua, LuaChon } from './kieu';
@@ -463,7 +464,7 @@ function DuongTuan({ R }: { R: KetQua }) {
 function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nhan: () => void }) {
   const KN = A.goalState!.khuyen(M.S),
     muaTx = R.cls ? 'Đăng ký lớp' : (R.plan || {}).months ? A.uiTx('gxBuy', { thang: R.plan!.months! }) : 'Mua gói này',
-    muaDuoc = !!(R.cls || R.cart.items.length || R.cart.mentor || R.cart.grade);
+    muaDuoc = !!(R.cls || R.cart.items.length || R.cart.mentor);
   if (R.done)
     return (
       <>
@@ -732,7 +733,7 @@ export function BoTuVan({ M, nhan }: { M: MayTuVan; nhan?: () => void }) {
           )}
         </section>
       </div>
-      {xong && !R.cls && !R.done ? <Html h={A.tutorCard(R.exam, R.goal)} /> : null}
+      {xong && !R.cls && !R.done ? <KhoiKem1 ex={R.exam} dau={R.goal} daKiemTra={M.S.nowMode === 'test' && !!M.S.tested} /> : null}
     </>
   );
 }

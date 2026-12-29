@@ -20,6 +20,7 @@ function SoCauSai({ cid }: { cid: string }) {
     open = M.sum(list.filter((x) => x.st === 'open')),
     mot = f.ses !== 'all' ? A.findSession(f.ses) : undefined,
     dau = SS.find((S) => M.count(S)),
+    ky = (A.findCourse(cid) || { exam: '' }).exam,
     h = M.listHTML(list, f, 'all');
   useNghe('click', (e) => {
     const b = (e.target as Element).closest<HTMLElement>('[data-mkf]');
@@ -68,6 +69,7 @@ function SoCauSai({ cid }: { cid: string }) {
       <div className="card pad">
         <Html h={h} />
       </div>
+      {open >= 3 ? <Html h={A.k1ThuO('cau-sai', ky, A.targetField(ky).val)} /> : null}
     </div>
   );
 }

@@ -396,11 +396,12 @@ function KetQua({ M }: P) {
         <p className="muted mk-note">
           {chu(
             'mkScoreNote',
-            'Điểm Nghe và Đọc được quy đổi từ số câu đúng sang thang 10, nên có thể lệch một chút so với bảng quy đổi chính thức. Với phần Viết và Nói, bạn tự chấm theo tiêu chí và bài mẫu bên dưới, hoặc chọn gói Chấm, chữa đề thi thử 1-1 để Mentor chấm.',
+            'Điểm Nghe và Đọc được quy đổi từ số câu đúng sang thang 10, nên có thể lệch một chút so với bảng quy đổi chính thức. Với phần Viết và Nói, bạn tự chấm theo tiêu chí và bài mẫu bên dưới, hoặc học 1 kèm 1 để có người chấm và chữa.',
           )}
         </p>
-        <Html h={A.comboBtn()} />
+        <Html h={A.k1ThuO('bai-noi', 'VSTEP', A.targetField('VSTEP').val) ? '' : A.k1Nut('cham-chua', A.uiTx('k1ChamBtn'))} />
       </div>
+      <Html h={A.k1ThuO('bai-noi', 'VSTEP', A.targetField('VSTEP').val)} />
       <Html h={nhanXetGio(M)} />
       <VaoSoSai id={T.id} chu="Bạn xem lại và làm lại những câu Nghe, Đọc đã sai của đề này ngay trong sổ." />
       <HangTab

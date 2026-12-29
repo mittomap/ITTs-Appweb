@@ -25,7 +25,7 @@
        ZOOM_API_ACCOUNT, ZOOM_API_ID, ZOOM_API_SECRET
      thì máy chủ đọc tên cuộc họp (topic) của từng phòng, lưu đệm 6 giờ; tên mentor hiện trong app chính là tên phòng Zoom
      (đặt tên cuộc họp kiểu "Cô Lan - Viết, Nói"). Không đặt thì app hiện tên phòng trong admin ("Phòng 1, Phòng 2").
-   - Mentor theo buổi tính theo NGÀY: lượt vào phòng đầu tiên trong ngày trừ 1 buổi (app tự trừ và gửi session=1), các lượt sau cùng ngày
+   - Mentor theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 ngày (app tự trừ và gửi session=1), các lượt sau cùng ngày
      không trừ. Mỗi lượt tối đa turnMins phút, hỏi tiếp thì xếp hàng lại. App báo "enter" khi Zoom trong app báo đã vào phòng (máy tính)
      hoặc khi học viên mở app Zoom (điện thoại), báo "end" khi Zoom báo đã rời phòng. Có sai sót thì admin cộng bù (tab "Mentor cong bu": số buổi, lý do, người cộng, giờ).
    - Học viên chọn "Phòng nào trống trước" hoặc đích danh một phòng (want), đang chờ đổi phòng được một lần (move), xếp lại cuối hàng.

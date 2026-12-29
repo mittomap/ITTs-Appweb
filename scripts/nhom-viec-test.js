@@ -12,7 +12,7 @@ const mt = (buys, them) => ({ mentor: Object.assign({ v2: 1, used: 1, buys }, th
 const NGUOI = {
   'khách': null, 'demo': { demo: 1 },
   'chưa mua': { L: [] },
-  'VSTEP, Mentor theo buổi': { L: goi(VA, 20), ex: 'VSTEP', st: mt([{ name: 'Mentor 5 buổi', n: 5, at: Date.now() - 5 * DAY, price: 1 }]) },
+  'VSTEP, Mentor theo ngày': { L: goi(VA, 20), ex: 'VSTEP', st: mt([{ name: 'Mentor 5 ngày', n: 5, at: Date.now() - 5 * DAY, price: 1 }]) },
   'APTIS, Mentor theo tháng': { L: goi(VA, 20), ex: 'APTIS', st: mt([], { unl: { name: 'Mentor 1 tháng', months: 1, at: Date.now() - 9 * DAY } }) },
   'APTIS, Mentor chờ bắt đầu': { L: goi(VA, 5), ex: 'APTIS', st: mt([], { pend: 1 }) },
   'TOEIC, có module': { L: goi(TO, 5), ex: 'TOEIC', st: { modules: { vocab: Date.now() } } },
@@ -37,7 +37,7 @@ const doc = (p) => p.evaluate(() => { document.querySelectorAll('details').forEa
       localStorage.setItem('itts-app-v1~uu1', JSON.stringify(Object.assign({ ownedCourses: W.L.map((i) => i.cid), course: (W.L[1] || {}).cid || 'vstep-b1', profile: { name: 'Lan', focus: W.ex ? { ex: W.ex, at: Date.now() } : undefined }, account: { v2: 1, v3: 1, items: W.L } }, W.st || {}))); }, [W]);
     await p.goto('about:blank'); await p.goto(O + 'index.html'); await p.waitForTimeout(500);
     for (const h of TRANG) { await p.evaluate((x) => { App._skipGuard = true; location.hash = x; }, h); await p.waitForTimeout(160); if (!/index\.html|localhost:\d+\/|127\.0/.test(p.url())) { await p.goto(O + 'index.html'); continue; } soi(ai, h, await doc(p)); for (let i = 0; i < 3 && await p.$('.dlg-back'); i++) { await p.keyboard.press('Escape'); await p.waitForTimeout(60); } }
-    if (W) for (const t of ['app', 'mentor', 'module']) { await p.evaluate((t) => { location.hash = '#/khoa-hoc'; App.showShop({ tab: t }); }, t).catch(() => {}); await p.waitForTimeout(200); soi(ai, 'Mua thêm, tab ' + t, await doc(p)); await p.keyboard.press('Escape'); await p.waitForTimeout(80); }
+    if (W) for (const t of ['app', 'mentor', 'kem1', 'module']) { await p.evaluate((t) => { location.hash = '#/khoa-hoc'; App.showShop({ tab: t }); }, t).catch(() => {}); await p.waitForTimeout(200); soi(ai, 'Mua thêm, tab ' + t, await doc(p)); await p.keyboard.press('Escape'); await p.waitForTimeout(80); }
     await p.context().close();
   };
   const nhanSu = async (ai, tr) => { const p = await moi(); await p.goto(O + tr); await p.evaluate(() => { localStorage.setItem('itts-mp-key', 'mentor-12345'); ['itts-tour-off', 'itts-admin-tour-off'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('itts-admtour-state', JSON.stringify({ done: 1, off: 1 })); });

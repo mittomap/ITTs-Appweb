@@ -3,19 +3,19 @@
    Cài đặt (khung giờ, phòng, mentor, thời lượng mỗi lượt, số lần gọi) ở A.MENTOR_ROOM (src/js/data/settings.js), sửa trong admin.
 
    Luật:
-   - Trong khung giờ trực, học viên có gói Mentor (không giới hạn còn hạn, hoặc còn buổi) ghi câu hỏi rồi xếp hàng. Ai xếp trước vào trước.
+   - Trong khung giờ trực, học viên có gói Mentor (không giới hạn còn hạn, hoặc còn ngày) ghi câu hỏi rồi xếp hàng. Ai xếp trước vào trước.
    - Phòng trống thì mentor bấm Mời người kế tiếp (hoặc bật autoNext để tự mời). Người được mời có callSecs giây để bấm Vào phòng;
      không vào thì gọi lại, quá maxCalls lần thì bỏ qua người đó và mời người kế tiếp.
    - Mỗi lượt tối đa turnMins phút, có đồng hồ đếm. Hết giờ thì lượt tự kết thúc, phòng trống.
-   - Mentor theo buổi tính theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 buổi, các lượt sau cùng ngày không trừ. Mỗi lượt tối đa turnMins phút,
-     hỏi tiếp thì xếp hàng lại; hết ngày là hết buổi. Mentor không giới hạn thì không trừ.
+   - Mentor theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 ngày, các lượt sau cùng ngày không trừ. Mỗi lượt tối đa turnMins phút,
+     hỏi tiếp thì xếp hàng lại; hết ngày là hết lượt. Mentor không giới hạn thì không trừ.
    - Hết khung giờ mà còn người chờ: câu hỏi của họ chuyển thành tin nhắn hỏi Mentor, mentor trả lời trong ca kế tiếp.
    - Ngoài giờ trực: nhắn câu hỏi cho Mentor.
 
    - Học viên thấy số người chờ và giờ chờ dự kiến của từng phòng. Mặc định "Phòng nào trống trước" (want = ''), hoặc chọn đích danh
      một phòng (want = mã phòng). Đang chờ thì đổi phòng được một lần (moved), đổi xong xếp lại cuối hàng.
    - Tên phòng và tên mentor lấy theo phòng Zoom (máy chủ đọc tên cuộc họp và tên chủ phòng); chưa nối Zoom thì chỉ hiện "Phòng 1, Phòng 2".
-   - Cộng bù: trung tâm ghi nhận sai sót và cộng lại buổi cho học viên ở admin (d.cred: số buổi, lý do, người cộng, giờ); học viên thấy ở trang Hỏi Mentor.
+   - Cộng bù: trung tâm ghi nhận sai sót và cộng lại ngày cho học viên ở admin (d.cred: số ngày, lý do, người cộng, giờ); học viên thấy ở trang Hỏi Mentor.
 
    CHẠY THỬ CÓ MÁY CHỦ (Google Apps Script, scripts/apps-script/mentor.gs): admin điền địa chỉ /exec vào MENTOR_ROOM.api.
    Khi đó hàng chờ, câu hỏi, cộng bù nằm ở máy chủ (Sheet); app hỏi máy chủ 4 giây/lần khi ở trang Hỏi Mentor hoặc đang trong hàng,
@@ -186,13 +186,13 @@
   const nextTxt = () => { const N = nextSlot(); return N ? tx('nextAt', { time: hm(N.start), day: dayTxt(N.start) }) : tx('nextNone'); };
   const todaySlots = () => slots().map((s) => s.from + '–' + s.to).concat(rooms().filter((r) => own(r).length).map((r) => (r.name || 'Phòng') + ' ' + own(r).map((x) => x.from + '–' + x.to).join(', ')));
 
-  /* ---------- Quyền dùng: Mentor không giới hạn còn hạn, hoặc còn buổi Mentor ---------- */
+  /* ---------- Quyền dùng: Mentor không giới hạn còn hạn, hoặc còn ngày Mentor ---------- */
   const right = () => {
     if (!A.mentor) return { ok: false };
-    /* ok: được xếp hàng gặp Zoom (Mentor không giới hạn còn hạn, hoặc còn buổi kể cả buổi quà).
-       text: nhắn hỏi Mentor không giới hạn (chỉ khi có gói Mentor trả phí còn hạn; buổi quà Trọn bộ chỉ dùng gặp Zoom).
-       gift: chỉ còn buổi quà. Chưa có gói: nhắn hỏi theo số câu thử (freeAsks) */
-    const M = A.mentor(), unl = !!(M.unl && M.uLeft > 0), app = !A.appActive || A.appActive(); /* buổi Mentor chỉ dùng khi gói app còn hạn (anh 28/12/2026); hết hạn app thì buổi còn đó, gia hạn là dùng tiếp (cho) */
+    /* ok: được xếp hàng gặp Zoom (Mentor không giới hạn còn hạn, hoặc còn ngày kể cả ngày quà).
+       text: nhắn hỏi Mentor không giới hạn (chỉ khi có gói Mentor trả phí còn hạn; ngày quà Trọn bộ chỉ dùng gặp Zoom).
+       gift: chỉ còn ngày quà. Chưa có gói: nhắn hỏi theo số câu thử (freeAsks) */
+    const M = A.mentor(), unl = !!(M.unl && M.uLeft > 0), app = !A.appActive || A.appActive(); /* ngày Mentor chỉ dùng khi gói app còn hạn (anh 28/12/2026); hết hạn app thì ngày còn đó, gia hạn là dùng tiếp (cho) */
     return { ok: unl || (app && M.left > 0), text: unl || (app && M.paidLeft > 0), gift: !unl && M.paidLeft <= 0 && M.gLeft > 0, cho: !unl && !app && M.left > 0, unl, left: M.left, pend: M.pend, M };
   };
   /* Đồng ý gửi dữ liệu cho Mentor (luật BVDLCN, anh đồng ý 18/12/2026): tích một lần, lưu kèm thời điểm. Chưa đồng ý thì không gửi tên lên máy chủ */
@@ -427,7 +427,7 @@
     dangBu = true;
     L.reduce((p, a) => p.then(() => { A.mq.ask({ skill: a.skill, text: a.text, files: a.files, ctx: a.ctx, trial: a.trial, from: a.from, rid: ('bu' + a.id + (+a.at || 0).toString(36)).toLowerCase().replace(/[^a-z0-9]/g, '') /* mã cố định: đóng trang giữa lúc gửi rồi mở lại thì máy chủ nhận ra, không tạo câu thứ hai */ }); return A.mq.sent().then((ok) => { if (!ok) return; const d = load(), x = d.asks.find((y) => y.id === a.id); if (x) { x.bu = Date.now(); save(d); } }); }), Promise.resolve()).then(() => { dangBu = false; });
   };
-  /* Học viên đã vào phòng nhưng máy chủ chưa ghi nhận (yêu cầu enter bị rớt): gửi lại tới khi được. Lượt vẫn bị bỏ thì trả lại buổi vừa trừ */
+  /* Học viên đã vào phòng nhưng máy chủ chưa ghi nhận (yêu cầu enter bị rớt): gửi lại tới khi được. Lượt vẫn bị bỏ thì trả lại ngày vừa trừ */
   let ENT = null, entAt = 0;
   const entCheck = () => {
     if (ADM || !ENT || ENT.ok) return; const e = (RS.state && RS.state.list || []).find((x) => x.id === ENT.id);
@@ -479,9 +479,9 @@
     ctxHTML: (c, cls) => (c && (c.where || c.q) ? `<span class="mq-ctx${cls ? ' ' + cls : ''}"><b>${A.esc(String(c.where || '').replace(/(^|· )Buổi (?=\d)/g, '$1Bài ')) /* câu gửi trước 23/12/2026 còn lưu chữ Buổi */}</b>${c.q ? `<span>“${A.esc(String(c.q).trim().replace(/^["“”'‘’]+|["“”'‘’]+$/g, ''))}”</span>` : ''}${c.mine ? `<span>${cls === 'qtr' ? 'Học viên chọn' : A.esc(tx('ctxMine'))}: <b>${A.esc(c.mine)}</b>${c.right ? ` · ${A.esc(tx('ctxRight'))}: <b>${A.esc(c.right)}</b>` : ''}</span>` : ''}${cls === 'qtr' ? A.mq.ctxMore(c) : ''}</span>` : ''),
     edit: (id, q) => both((d) => { const e = d.list.find((x) => x.id === id); if (e) Object.assign(e, { skill: q.skill, text: q.text, files: q.files || e.files }); return e; }, 'edit', { id, skill: q.skill, text: q.text, files: q.files || [] }),
     leave: (id) => both((d) => { const e = d.list.find((x) => x.id === id); if (e && ['wait', 'call'].includes(e.status)) { e.status = 'left'; e.endAt = Date.now(); e.endWhy = 'self'; } return e; }, 'leave', { id }),
-    /* Mentor theo buổi tính theo NGÀY: lượt vào phòng đầu tiên trong ngày (Zoom báo đã vào phòng, hoặc học viên mở app Zoom trên điện thoại)
-       trừ 1 buổi; các lượt sau cùng ngày không trừ nữa. Mỗi lượt tối đa turnMins phút, hỏi tiếp thì xếp hàng lại. Hết ngày là hết buổi.
-       Trung tâm cộng bù ở admin khi có sai sót (credit). st.mentor.day: ngày đã trừ buổi gần nhất. */
+    /* Mentor theo NGÀY: lượt vào phòng đầu tiên trong ngày (Zoom báo đã vào phòng, hoặc học viên mở app Zoom trên điện thoại)
+       trừ 1 ngày; các lượt sau cùng ngày không trừ nữa. Mỗi lượt tối đa turnMins phút, hỏi tiếp thì xếp hàng lại. Hết ngày là hết lượt.
+       Trung tâm cộng bù ở admin khi có sai sót (credit). st.mentor.day: ngày đã trừ ngày gần nhất. */
     /* Học viên đang ở phòng chờ Zoom: giữ lượt mời (máy chủ không tính là lỡ lượt) */
     /* Lý do bỏ lượt, cùng một chữ ở Hôm nay, lịch sử học viên, Học viên đã gặp (anh 17/12/2026: "bỏ lượt sau 2 lần gọi") */
     skipTx: (e) => (e && e.endWhy === 'nocall' ? tx('skipNoCall', { n: e.calls || +cfg().maxCalls || 2 }) : tx('skipMentor')),
@@ -504,7 +504,7 @@
     roomSet: (room, f) => (api() ? send('roomset', Object.assign({ room }, f)) : Promise.resolve(null)),
     ready: () => (Array.isArray(RS.ready) ? RS.ready.slice() : null),
     ticket: (id) => (api() ? send('ticket', { id }).then((r) => (r && r.zoom) || null) : Promise.resolve(null)),
-    /* Trung tâm cộng bù buổi cho học viên khi có sai sót (lỗi Zoom, mentor vắng, trừ nhầm): ghi lý do, người cộng, giờ. entry: mã lượt liên quan */
+    /* Trung tâm cộng bù ngày cho học viên khi có sai sót (lỗi Zoom, mentor vắng, trừ nhầm): ghi lý do, người cộng, giờ. entry: mã lượt liên quan */
     credit: (entry, n, why, by) => both((d) => {
       const e = d.list.concat(d.hist).find((x) => x.id === entry) || {};
       const c = { id: nid(d, 'c'), entry, me: !!e.me, name: e.name || '', n: Math.max(1, Math.min(10, +n || 1)), why: String(why || '').slice(0, 300), by: String(by || '').slice(0, 80), at: Date.now() };

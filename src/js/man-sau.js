@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 3d022885d8051c39 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 62fedcc488ffc467 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -2074,7 +2074,7 @@
   var doc2 = () => ({ ses: "all", sk: "all", st: "open", ...JSON.parse(sessionStorage.getItem("itts-mk") || "{}") });
   function SoCauSai({ cid }) {
     (0, import_man9.useDuLieu)();
-    const M = import_app9.A.mistakes, giu = (0, import_man9.useGiuCho)(), [luu, datLuu] = (0, import_react8.useState)(doc2), SS = import_app9.A.sessionsOf(cid).filter((S) => M.items(S).length), f = luu.ses !== "all" && !SS.some((S) => S.id === luu.ses) ? { ...luu, ses: "all" } : luu, list = (f.ses === "all" ? SS : SS.filter((S) => S.id === f.ses)).flatMap((S) => M.items(S)), open = M.sum(list.filter((x) => x.st === "open")), mot = f.ses !== "all" ? import_app9.A.findSession(f.ses) : void 0, dau2 = SS.find((S) => M.count(S)), h = M.listHTML(list, f, "all");
+    const M = import_app9.A.mistakes, giu = (0, import_man9.useGiuCho)(), [luu, datLuu] = (0, import_react8.useState)(doc2), SS = import_app9.A.sessionsOf(cid).filter((S) => M.items(S).length), f = luu.ses !== "all" && !SS.some((S) => S.id === luu.ses) ? { ...luu, ses: "all" } : luu, list = (f.ses === "all" ? SS : SS.filter((S) => S.id === f.ses)).flatMap((S) => M.items(S)), open = M.sum(list.filter((x) => x.st === "open")), mot = f.ses !== "all" ? import_app9.A.findSession(f.ses) : void 0, dau2 = SS.find((S) => M.count(S)), ky = (import_app9.A.findCourse(cid) || { exam: "" }).exam, h = M.listHTML(list, f, "all");
     (0, import_man9.useNghe)("click", (e) => {
       const b = e.target.closest("[data-mkf]");
       if (!b) return;
@@ -2107,7 +2107,8 @@
       ),
       /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_html6.Html, { h: import_app9.A.wrongTabs("l", cid) }),
       SS.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "ws-f", children: [["all", "Mọi bài học"], ...SS.map((S) => [S.id, "Bài " + S.no])].map(([k, t8]) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { className: "ws-chip", "data-mkf": `ses:${k}`, "aria-pressed": f.ses === k, children: t8 }, k)) }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "card pad", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_html6.Html, { h }) })
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "card pad", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_html6.Html, { h }) }),
+      open >= 3 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_html6.Html, { h: import_app9.A.k1ThuO("cau-sai", ky, import_app9.A.targetField(ky).val) }) : null
     ] });
   }
   (0, import_man9.dangKy)("mistakes", (cid0) => {
@@ -2583,7 +2584,7 @@
         )
       ) : dong(
         "Xóa tiến độ học",
-        "Xóa bài đã học và kết quả làm bài, không lấy lại được. Khóa đã mua, đơn hàng và buổi Mentor vẫn giữ nguyên.",
+        "Xóa bài đã học và kết quả làm bài, không lấy lại được. Khóa đã mua, đơn hàng và ngày Mentor vẫn giữ nguyên.",
         /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
           NutHaiLan,
           {
@@ -7601,9 +7602,12 @@
       ] }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_html25.Html, { h: import_app36.A.clk.note(import_app36.A.clk.sum(D.clk)) }),
       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "mk-scores", children: SX.map((x, si) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ODiem, { k: x.k, so: x.qs.length ? `${M.diem(si)}/${M.tong(si)}` : x.parts.length + " phần", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { children: x.qs.length ? "câu đúng" : x.k === "speaking" ? "xem câu mẫu bên dưới" : "xem bài mẫu bên dưới" }) }, si)) }),
-      tuCham2 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "mk-note-row", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "muted mk-note", children: `Phần ${tuCham2} hãy tự đối chiếu với bài mẫu, hoặc chọn gói Chấm, chữa đề thi thử 1-1 để Mentor chấm và chữa chi tiết.` }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_html25.Html, { h: import_app36.A.comboBtn() })
+      tuCham2 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "mk-note-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "muted mk-note", children: `Phần ${tuCham2} hãy tự đối chiếu với bài mẫu, hoặc học 1 kèm 1 để có người chấm và chữa.` }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_html25.Html, { h: import_app36.A.k1ThuO("bai-noi", import_app36.A.examOf(T2), import_app36.A.targetField(import_app36.A.examOf(T2)).val) ? "" : import_app36.A.k1Nut("cham-chua", import_app36.A.uiTx("k1ChamBtn")) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_html25.Html, { h: import_app36.A.k1ThuO("bai-noi", import_app36.A.examOf(T2), import_app36.A.targetField(import_app36.A.examOf(T2)).val) })
       ] }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(VaoSoSai, { id: T2.id, chu: "Ôn lại các câu làm sai của đề này, làm lại ngay trong sổ." }),
       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(HangTab, { kieu: "rev", nay: rv, mo: (i) => M.xemLai(i), ds: SX.map((x, i) => ({ ma: i, ten: "Xem lại " + TEN[x.k] })) }),
@@ -7919,10 +7923,11 @@
       /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "mk-note-row", children: [
         /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "muted mk-note", children: (0, import_app37.chu)(
           "mkScoreNote",
-          "Điểm Nghe và Đọc được quy đổi từ số câu đúng sang thang 10, nên có thể lệch một chút so với bảng quy đổi chính thức. Với phần Viết và Nói, bạn tự chấm theo tiêu chí và bài mẫu bên dưới, hoặc chọn gói Chấm, chữa đề thi thử 1-1 để Mentor chấm."
+          "Điểm Nghe và Đọc được quy đổi từ số câu đúng sang thang 10, nên có thể lệch một chút so với bảng quy đổi chính thức. Với phần Viết và Nói, bạn tự chấm theo tiêu chí và bài mẫu bên dưới, hoặc học 1 kèm 1 để có người chấm và chữa."
         ) }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(import_html26.Html, { h: import_app37.A.comboBtn() })
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(import_html26.Html, { h: import_app37.A.k1ThuO("bai-noi", "VSTEP", import_app37.A.targetField("VSTEP").val) ? "" : import_app37.A.k1Nut("cham-chua", import_app37.A.uiTx("k1ChamBtn")) })
       ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(import_html26.Html, { h: import_app37.A.k1ThuO("bai-noi", "VSTEP", import_app37.A.targetField("VSTEP").val) }),
       /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(import_html26.Html, { h: nhanXetGio(M) }),
       /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(VaoSoSai, { id: T2.id, chu: "Bạn xem lại và làm lại những câu Nghe, Đọc đã sai của đề này ngay trong sổ." }),
       /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
