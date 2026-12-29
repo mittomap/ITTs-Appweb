@@ -108,6 +108,12 @@ function checkCourse(label, list) {
         n++;
         const listen = /listening|nghe/i.test(pg.instr || '') || (listenPart && pg.kind === 'mc' && !pg.passage);
         pageErr(pg, listen).forEach((m) => (S.src === 'olms' && SOFT.test(m) ? warns : errs).push(`${wp} · HĐ ${gi + 1}: ${m}`));
+        /* Lỗi gặp ở đợt audit 30/12/2026: lời giải chỉ chép đáp án, chữ sót khi cắt, "Buổi sáng" bị đổi nhầm thành "Bài sáng", tên bài là dấu hỏi */
+        if (!/^toeic/.test(label)) {
+          (pg.qs && pg.qs.length ? pg.qs : [pg]).forEach((q, qi) => { const x = typeof q.ex === 'string' ? q.ex.trim() : ''; if (/^Đáp án( đúng)?:/.test(x) || /^[.,;·](?! which)/.test(x)) errs.push(`${wp} · HĐ ${gi + 1}: câu ${qi + 1}: lời giải chỉ chép đáp án hoặc bị cắt đầu (“${x.slice(0, 40)}”)`); });
+          if (/(^|[^\p{L}])Bài (sáng|chiều|tối)(?! ưu)(?![\p{L}])/u.test(JSON.stringify(pg))) errs.push(`${wp} · HĐ ${gi + 1}: ghi "Bài sáng / chiều / tối", phải là "Buổi"`);
+          if (/^\?+$/.test(String(pg.title || '').trim())) errs.push(`${wp} · HĐ ${gi + 1}: tên bài đọc chỉ là dấu hỏi`);
+        }
         /* App không giữ bản ghi sau khi đóng trang: bài không được bảo mở lại bản ghi của bài khác */
         if (/[Mm]ở (lại )?bản ghi[^.]{0,60}(Bài|Buổi) \d|[Nn]ghe lại bản ghi (của|ở) (Bài|Buổi)/.test((JSON.stringify(pg) + (gi ? '' : JSON.stringify(P.tips || ''))).replace(/\*\*/g, ''))) errs.push(`${wp} · HĐ ${gi + 1}: bảo mở bản ghi cũ, app không giữ bản ghi (docs/06)`);
         if (pg.kind === 'seq') { const I = (pg.items || []).map((x) => String(x).toLowerCase().replace(/[^a-z ]/g, '').trim()); I.forEach((x, i) => I.forEach((y, j) => { if (i !== j && y.split(' ').length > 4 && x.includes(y.replace(/^(so|then) /, ''))) errs.push(`${wp} · HĐ ${gi + 1}: câu ${j + 1} lặp ý câu ${i + 1}`); })); }
