@@ -340,6 +340,7 @@ qs | object[] | Các câu hỏi, mỗi câu một màn
 qs[].kind | chữ | Dạng của câu nhỏ: mc, fill, open, dd, tf
 qs[].p | chữ | Câu hỏi
 qs[].opts | chữ[] | Các phương án
+qs[].doc | số | 1 là câu hỏi về cách làm bài Nghe, không cần file tiếng
 qs[].a | số hoặc chữ hoặc đúng/sai | Đáp án
 qs[].acc | chữ[] | Cách viết khác cũng tính đúng
 qs[].s | chữ | Câu có chỗ trống
@@ -1293,8 +1294,7 @@ export const ND_THEM = {
     ['addons[].buy.grade', 'đúng/sai', 'Là gói chấm, chữa đề thi thử'],
     ['addons[].price', 'số', 'Giá, đồng, khi gói không có phần buy. 0 là Được tư vấn'],
     ['addons[].soon', 'đúng/sai', 'Chưa có trên app, không mua được'],
-    ['addons[].bundlePlan', 'chữ', 'Đang chọn Trọn bộ thì nâng lên gói này'],
-    ['classes[].fee', null, 'Học phí lớp, đồng. 0 là Được tư vấn']
+    ['addons[].bundlePlan', 'chữ', 'Đang chọn Trọn bộ thì nâng lên gói này']
   ],
   UI_EDITS: [
     ['text', 'object[]', 'Danh sách chữ đã sửa trực tiếp trên app'],
