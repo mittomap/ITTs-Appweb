@@ -100,7 +100,7 @@ File nghe, hình phát thẳng từ địa chỉ OLMS: OLMS đổi địa chỉ 
 | VSTEP B1 | `src/js/data/sessions-vstep-b1.js` | 27/27 | 15 Mini Mock, 16 điều kiện loại 2 + chữa Mini Mock; 25 Full Mock 1; 26 chữa Mock (Sheet gọi "Full Mock 2"); 27 clinic kỹ năng yếu (Sheet gọi "Full Mock 3"). Buổi 28 Full Mock 2, 29 chữa Mock 2, 30 tổng kết đã bỏ theo Sheet sale 17/12/2026 (anh xác nhận B1 27 buổi). |
 | VSTEP B2 | `src/js/data/sessions-vstep-b2.js` | 36/36 | 12 Mini Test; 18, 30, 35 Mock; 19, 31, 36 chữa Mock; 25, 32, 33 clinic. Ngữ pháp theo unit Destination B2 ghi trong course map; unit từ vựng thì chọn điểm ngữ pháp B2 phù hợp (ghi ở mục G của buổi) |
 | VSTEP B1 Cấp tốc (`vstep-b1ct`) | chưa có file bài | 0/12 | Đã có lộ trình 12 buổi (roadmap.js) và trang giới thiệu theo Sheet sale 17/12/2026; bài chưa soạn. Khóa Luyện đề cũ (`sessions-vstep-ld.js`) đã bỏ |
-| APTIS A2 tốc độ Bình thường, tự học | `src/js/data/sessions-aptis-a2.js` | 4/36 | Mã bài `aa2-tc-N`. Mỗi bài 3 giờ gồm luyện đề, Nói và Viết tự chấm theo bài mẫu. Bài 5 đến 36 hiện tên, ghi Sắp mở |
+| APTIS A2 tốc độ Bình thường, tự học | `src/js/data/sessions-aptis-a2.js` | 12/36 | Mã bài `aa2-tc-N`. Mỗi bài 2 đến 2,5 giờ gồm luyện đề, Nói và Viết tự chấm theo bài mẫu; bài nghe có lời thoại (`script`). Bài 4–12 lấy từ bộ dự án APTIS soạn (người dùng chọn 29/12/2026, thay Bài 4 cũ). Bài 13 đến 36 hiện tên, ghi Sắp mở |
 | APTIS A2 tốc độ Nhanh (GĐ1 Foundation) | `src/js/data/sessions-aptis-a2ft.js` | 24/24 | 11, 21 ôn tập; 12 kiểm tra giữa giai đoạn; 22 Mini Test 1 (Core, Đọc, Nghe); 23 Mini Test 2 (Nói, Viết); 24 tổng kết, xét chuyển GĐ2 |
 | APTIS B1 tốc độ Bình thường, tự học | chưa có file | 0/36 | Mới có tên 36 bài (`syllabus-aptis.js`), ghi Sắp mở |
 | APTIS B1 tốc độ Nhanh (GĐ2 B1 Target) | `src/js/data/sessions-aptis-b1ft.js` | 24/24 | buổi 1 theo Handout B1 Booster Buổi 1; Mock giữa khóa và cuối khóa theo lộ trình; buổi 24 xét thi B1 |
@@ -115,7 +115,7 @@ File nghe, hình phát thẳng từ địa chỉ OLMS: OLMS đổi địa chỉ 
 - **OLMS có hình thì dùng lại, chỉ vẽ thẻ OLMS chưa có** (người dùng nhắc 29/12/2026).
 - **Kiểu vẽ:** nét phẳng, 960×720, nền trắng, một bóng bầu dục nhạt `#EFE6E5` dưới chân. Màu: đỏ `#E0443A`, xanh lá `#5DBB7B`, xanh trời `#90D3F3`, vàng `#F4C542`, xanh đậm `#2B3A5C`. Người: đầu tròn, tóc đen, má hồng, áo một màu, quần xanh đậm. Cặp trái nghĩa chia đôi bằng vạch xám, trái phải theo đúng thứ tự chữ trên thẻ. Không dùng logo hãng thật.
 - **Hình tự vẽ:** `assets/aptis/a1-a2/the/*.webp`, mã vẽ `scripts/hinh-the/ve.py` (`python3 scripts/hinh-the/ve.py <thư mục ra>`).
-- **Khóa Nhanh A1 → A2** (OLMS, chưa có hình): không sửa tay dữ liệu; `src/js/data/the-hinh.js` tra hình theo từ lúc hiển thị, hiện phủ Bài 1–3. OLMS có hình riêng thì hình OLMS được dùng trước. Bài 4–7 còn khoảng 25 từ chưa có hình cùng kiểu, làm khi soạn các bài Bình thường dùng cùng bộ từ.
+- **Khóa Nhanh A1 → A2** (OLMS, chưa có hình): không sửa tay dữ liệu; `src/js/data/the-hinh.js` tra hình theo từ lúc hiển thị, phủ mọi bộ thẻ Bài 1–7. OLMS có hình riêng thì hình OLMS được dùng trước.
 
 
 Lộ trình từng buổi của 4 khóa APTIS (trước đây chưa có) nằm ở `src/js/data/syllabus-aptis.js`, nạp sau `roadmap.js`; tên buổi, mục tiêu theo Syllabus Aptis nội bộ.
