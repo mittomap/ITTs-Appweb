@@ -13,7 +13,7 @@ let fail = 0; const ok = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') + m 
     await di('#/');
     if (w === 390) {
       const r = await p.evaluate(() => {
-        const A = App, all = Object.assign({ 'vstep-b1': A.VSTEP_SESSIONS }, A.COURSE_SESSIONS), o = { n: 0, show: 0, leak: [], skill: [], mini: [], kept: 0 };
+        const A = App, all = Object.assign({ 'vstep-b1ft': A.VSTEP_SESSIONS }, A.COURSE_SESSIONS), o = { n: 0, show: 0, leak: [], skill: [], mini: [], kept: 0 };
         const norm = (t) => String(t || '').toLowerCase().trim();
         Object.keys(all).forEach((cid) => (all[cid] || []).forEach((s) => s.parts.forEach((P, pi) => P.pages.forEach((q, gi) => {
           const at = [cid, s.no, pi + 1, gi + 1].join('.'), T = A.lessonTips(P, q, false); o.n++; if (T.length) o.show++;
@@ -37,20 +37,20 @@ let fail = 0; const ok = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') + m 
     } };
     const cuoi = () => p.innerText('.quiz .end'), so = (pi) => p.evaluate((pi) => { const y = App.store.lesson('v1').parts[pi]; return App.mistakes.items(App.findSession('v1')).filter((x) => x.pi === pi && x.st === 'open').reduce((n, x) => n + App.mistakes.qn(x), 0); }, pi);
     /* Mini-test Buổi 1: sai hết, chỉ đúng 4 câu cuối */
-    await di('#/khoa-hoc/vstep-b1/buoi-1/phan-1'); const N = await p.evaluate(() => App.VSTEP_SESSIONS[0].parts[0].pages[0].qs.length), B = N - 4;
+    await di('#/khoa-hoc/vstep-b1ft/buoi-1/phan-1'); const N = await p.evaluate(() => App.VSTEP_SESSIONS[0].parts[0].pages[0].qs.length), B = N - 4;
     await lam(N, B); ok(await so(0) === B && !await p.locator('.q-tim').count(), w + ' Mini-test: câu sai vào sổ đủ', await so(0)); let t = await cuoi();
     ok(t.includes(`Bạn đúng 4/${N} câu`) && t.includes(`Làm lại ${B} câu sai`) && !/Danh hiệu mới|Combo|0 lần/.test(t), w + ' cuối phần: đếm theo câu, chưa đạt thì không có danh hiệu', t);
     ok(await p.locator('.done-acts .b-r').count() === 1, w + ' cuối phần: một nút chính'); ok((await p.locator('.l-wrong').innerText()).includes(String(B)), w + ' số câu sai ở thanh trên khớp');
     await p.click('[data-act=redo]'); await p.waitForTimeout(500); ok((await p.innerText('.q-redo')).includes('1/' + B), w + ' làm lại: chỉ đi qua các câu sai', await p.innerText('.card.quiz'));
     await lam(B, 1); t = await cuoi(); ok(t.includes(`Bạn đúng ${N - 1}/${N} câu`), w + ' làm lại xong: gộp với câu đã đúng', t); ok(await so(0) === 1, w + ' đạt mốc mà còn 1 câu sai: câu đó vẫn nằm trong sổ', await so(0));
     /* Sai câu nào vào sổ câu đó; làm lại từ sổ chỉ mở câu còn sai, sửa đúng thì sổ giảm ngay */
-    await p.evaluate(() => { App.store.get().unlockAll = true; App.store.lesson('v1').parts[1] = { qi: 0, res: {}, streak: 0, best: 0, done: false }; App.store.save(); }); await di('#/khoa-hoc/vstep-b1/buoi-1/phan-2');
+    await p.evaluate(() => { App.store.get().unlockAll = true; App.store.lesson('v1').parts[1] = { qi: 0, res: {}, streak: 0, best: 0, done: false }; App.store.save(); }); await di('#/khoa-hoc/vstep-b1ft/buoi-1/phan-2');
     await lam(1, 0); ok(await so(1) === 0, w + ' câu đúng: sổ không thêm', await so(1)); await lam(3, 3); ok(await so(1) === 3 && await p.locator('.eq').count() === 1, w + ' sai 3 câu: sổ ghi đúng 3 câu, vẫn làm tiếp được', await so(1));
     await p.click('.qtop [data-act=next]').catch(() => {}); await p.evaluate(() => App.mistakes.redo('v1', ['1:0'])); await p.waitForTimeout(600); ok((await p.innerText('.q-redo')).includes('1/3'), w + ' làm lại từ sổ: chỉ mở câu còn sai'); await lam(3, 1); ok(await so(1) === 1, w + ' sửa đúng 2 câu: sổ còn 1 câu ngay', await so(1));
     /* Còn câu chưa làm: màn cuối phần mời làm nốt, bấm là tới đúng câu chưa làm */
-    await p.evaluate(() => { const L = App.store.lesson('v1'); L.redoN = 0; L.redoQ = null; L.part = 1; Object.assign(L.parts[1], { rq: null, qi: App.VSTEP_SESSIONS[0].parts[1].pages.length }); App.store.save(); }); await di('#/khoa-hoc/vstep-b1/buoi-1/phan-2'); const go = p.locator('.end [data-act=rsgo]'); if (await go.count()) { ok(/còn \d+ câu chưa làm/i.test(await cuoi()), w + ' cuối phần: nói rõ còn mấy câu chưa làm', await cuoi()); await go.click(); await p.waitForTimeout(500); }
+    await p.evaluate(() => { const L = App.store.lesson('v1'); L.redoN = 0; L.redoQ = null; L.part = 1; Object.assign(L.parts[1], { rq: null, qi: App.VSTEP_SESSIONS[0].parts[1].pages.length }); App.store.save(); }); await di('#/khoa-hoc/vstep-b1ft/buoi-1/phan-2'); const go = p.locator('.end [data-act=rsgo]'); if (await go.count()) { ok(/còn \d+ câu chưa làm/i.test(await cuoi()), w + ' cuối phần: nói rõ còn mấy câu chưa làm', await cuoi()); await go.click(); await p.waitForTimeout(500); }
     ok(await p.evaluate(() => { const y = App.store.lesson('v1').parts[1]; return y.qb[0].includes(y.si) && y.si === 4; }), w + ' Làm nốt: tới câu chưa làm đầu tiên');
-    await p.evaluate(() => { const L = App.store.lesson('v1'), y = L.parts[1]; L.redoN = 0; L.redoQ = null; L.part = 1; y.qb = {}; y.res[0] = true; Object.assign(y, { rq: null, redo: null, done: true, qi: App.VSTEP_SESSIONS[0].parts[1].pages.length }); App.VSTEP_SESSIONS[0].parts[1].pages.forEach((_, i) => { if (y.res[i] == null) y.res[i] = true; }); L.parts[0].done = true; delete App.store.get().unlockAll; App.store.save(); }); await di('#/khoa-hoc/vstep-b1/buoi-1'); ok(await p.evaluate(() => App.store.lesson('v1').part) === 2, w + ' Học tiếp: phần trước còn câu sai thì vẫn vào phần chưa học', await p.evaluate(() => App.store.lesson('v1').part));
+    await p.evaluate(() => { const L = App.store.lesson('v1'), y = L.parts[1]; L.redoN = 0; L.redoQ = null; L.part = 1; y.qb = {}; y.res[0] = true; Object.assign(y, { rq: null, redo: null, done: true, qi: App.VSTEP_SESSIONS[0].parts[1].pages.length }); App.VSTEP_SESSIONS[0].parts[1].pages.forEach((_, i) => { if (y.res[i] == null) y.res[i] = true; }); L.parts[0].done = true; delete App.store.get().unlockAll; App.store.save(); }); await di('#/khoa-hoc/vstep-b1ft/buoi-1'); ok(await p.evaluate(() => App.store.lesson('v1').part) === 2, w + ' Học tiếp: phần trước còn câu sai thì vẫn vào phần chưa học', await p.evaluate(() => App.store.lesson('v1').part));
     /* Đang học dở phần 3, mở Sổ câu sai làm lại một câu ở phần 1: làm xong thì về đúng phần 3, không nhảy tới Tự đánh giá; Trang chủ cũng chỉ phần 3 */
     { const R = await p.evaluate(() => { const S = App.findSession('v1'), L = App.store.lesson('v1'), G0 = S.parts[0].pages; App.store.get().unlockAll = true; L.redoN = 0; L.redoQ = null; delete L.back;
         [0, 1].forEach((i) => { L.parts[i] = { qi: S.parts[i].pages.length, res: Object.fromEntries(S.parts[i].pages.map((_, g) => [g, true])), streak: 0, best: 0, done: true }; });
@@ -60,7 +60,7 @@ let fail = 0; const ok = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') + m 
       const z = await p.evaluate(() => [App.store.lesson('v1').part, App.loc.hash]); ok(z[0] === 2, w + ' làm lại câu sai xong về phần đang học dở', z);
       const nua = await p.evaluate(() => { const S = App.findSession('v1'), n = S.parts[0].pages[0].qs.length, y = App.store.lesson('v1').parts[0]; y.qb = { 0: [...Array(n - 2).keys()] }; y.qn = { 0: [2, n] }; delete y.res[0]; delete y.top; const r = App.partFull(S.parts[0], y); y.qb = {}; return r; }); ok(!nua, w + ' phần bỏ trống hơn nửa số câu thì chưa tính là xong'); await p.evaluate(() => { App.store.get().unlockAll = false; App.store.save(); }); }
     /* Sang hoạt động mới: đầu thẻ câu hỏi ở gần đầu màn */
-    await p.evaluate(() => { App.store.get().unlockAll = true; App.store.save(); }); await di('#/khoa-hoc/vstep-b1/buoi-1/phan-3'); await p.evaluate(() => scrollTo(0, 9999)); await p.click('.foot [data-act=next]'); await p.waitForTimeout(400);
+    await p.evaluate(() => { App.store.get().unlockAll = true; App.store.save(); }); await di('#/khoa-hoc/vstep-b1ft/buoi-1/phan-3'); await p.evaluate(() => scrollTo(0, 9999)); await p.click('.foot [data-act=next]'); await p.waitForTimeout(400);
     const top = await p.evaluate(() => [document.querySelector('.card.quiz').getBoundingClientRect().top, innerHeight, document.querySelector('.l-top').getBoundingClientRect().bottom]); ok(top[0] >= top[2] - 1 && top[0] < top[1] * 0.45, w + ' sang hoạt động mới: thấy đầu thẻ câu hỏi', top);
     /* Quay lại khi đang mở hộp thoại: chỉ đóng hộp thoại */
     const h = await p.evaluate(() => App.loc.hash); await p.evaluate(() => { App.dialog({ title: 'Thử', ok: 'Được' }); }); await p.waitForTimeout(100); await p.goBack().catch(() => {}); await p.waitForTimeout(250);

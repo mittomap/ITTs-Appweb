@@ -1118,119 +1118,119 @@
   "aptis-a2ft|từ 16 square 1|town": "Square ở đây là quảng trường nên thuộc nhóm Town. Từ này còn nghĩa là hình vuông.",
   "aptis-a2ft|từ 17 windy 1|weather": "Windy = nhiều gió, là tính từ tả thời tiết, lấy từ danh từ wind.",
   "aptis-a2ft|từ 18 yoghurt 1|food": "Yoghurt = sữa chua nên thuộc nhóm Food. Mỹ viết là yogurt.",
-  "vstep-b2|bài thi nói kéo dài khoảng 12 phút|true": "Bài Nói VSTEP bậc 3–5 có 3 phần, tổng khoảng 12 phút tính cả thời gian chuẩn bị. Đây là kỹ năng thi ngắn nhất.",
-  "vstep-b2|ở nói phần 2 bạn chọn 1 trong 3 giải pháp|true": "Phần 2 là thảo luận giải pháp: đề đưa một tình huống và 3 lựa chọn, bạn chọn một rồi giải thích, có nói vì sao không chọn hai cái kia.",
-  "vstep-b2|bài đọc có độ khó từ bậc 3 đến bậc 5|true": "VSTEP 3–5 dùng một đề chung để xếp bậc 3, 4, 5, nên các bài đọc có câu từ dễ tới khó. Đừng hoảng khi gặp đoạn khó.",
-  "vstep-b2|i couldn t agree more 1|a đồng ý": "Couldn’t agree more = không thể đồng ý hơn được nữa, tức là hoàn toàn đồng ý. Đừng để couldn’t làm bạn nghĩ là phản đối.",
-  "vstep-b2|i see what you mean but 1|b đồng ý một phần phản đối nhẹ": "I see what you mean là ghi nhận ý người kia, còn but báo sắp có ý khác. Đây là cách phản đối nhẹ nhàng.",
-  "vstep-b2|i m really into it these days 1|c thái độ tích cực": "Be into something = rất thích thứ gì. Really và these days cho thấy dạo này người nói đang mê nó.",
-  "vstep-b2|it s not really my cup of tea 1|d thái độ tiêu cực": "Not my cup of tea = không phải gu của tôi. Đây là cách nói không thích một cách lịch sự, không liên quan tới trà.",
-  "vstep-b2|that s exactly what i was thinking 1|a đồng ý": "Exactly what I was thinking = đúng điều tôi đang nghĩ, tức là đồng ý hoàn toàn với người kia.",
-  "vstep-b2|i m not so sure about that 1|b đồng ý một phần phản đối nhẹ": "Not so sure about that = tôi không chắc lắm. Trong hội thoại, đây là cách phản đối lịch sự, không phải thiếu thông tin.",
-  "vstep-b2|i was a bit let down by it 1|d thái độ tiêu cực": "Be let down = bị thất vọng. A bit chỉ làm câu nhẹ đi, thái độ vẫn là tiêu cực.",
-  "vstep-b2|i think i ll sign up after all 1|e ý định": "I think I’ll + động từ nói điều định làm, sign up = đăng ký. After all = rốt cuộc thì, tức là đã đổi ý.",
-  "vstep-b2|ô nhiễm không khí câu nào phù hợp nhất cho bài nói b2|air pollution may well be one of the main reasons why many city residents have breathing problems": "May well be và many city residents giúp ý thận trọng mà vẫn rõ. Các câu kia nói tuyệt đối: everyone, all, definitely the only.",
-  "vstep-b2|giới trẻ ở trong nhà câu nào phù hợp nhất cho bài nói b2|to some extent young people tend to spend too much time indoors although many still play sport": "To some extent, tend to và vế although giúp câu cân bằng. Never và All là nói quá, còn “Young people is” sai ngữ pháp.",
-  "vstep-b2|nhựa dùng một lần câu nào phù hợp nhất cho bài nói b2|it seems that single use plastic poses a serious threat to marine life": "It seems that rào đón vừa đủ, single-use plastic và marine life là từ đúng chủ đề. Câu có always nói quá, câu có maybe is sai ngữ pháp.",
-  "vstep-b2|xe điện câu nào phù hợp nhất cho bài nói b2|i d say electric cars are likely to reduce air pollution in cities but they won t solve traffic jams": "I’d say và are likely to nói thận trọng, vế but nêu được giới hạn. Probably will maybe là rào đón chồng nhau, nghe lúng túng.",
-  "vstep-b2|tập thể dục câu nào phù hợp nhất cho bài nói b2|in many cases regular exercise can improve people s mental well being": "In many cases và can improve cho biết không phải ai cũng vậy. Always, Nobody là nói quá, còn “Exercise good” thiếu động từ is.",
-  "vstep-b2|trách nhiệm chính phủ câu nào phù hợp nhất cho bài nói b2|it could be argued that governments should do more for example by investing in public transport": "It could be argued that nêu ý khách quan, kèm ví dụ bằng for example. Never và 100% là nói quá, còn “is must do” sai ngữ pháp.",
-  "vstep-b2|bệnh viện quá tải câu nào phù hợp nhất cho bài nói b2|as far as i know most hospitals in my city are overcrowded in winter": "As far as I know và most … in my city giới hạn ý trong điều mình biết. All, Every là nói quá, “Hospitals is” sai ngữ pháp.",
-  "vstep-b2|khí thải ô tô câu nào phù hợp nhất cho bài nói b2|cars are likely to be one of the major sources of emissions in cities": "Are likely to be và one of the major sources vừa thận trọng vừa rõ. Only by cars và all climate change quy hết lỗi cho ô tô.",
-  "vstep-b2|vary visitors are amazed by the of dishes on offer from noodle soups to grilled meat and fresh fruit visitors are amazed by the 1 of dishes on offer from noodle soups to grilled meat and fresh fruit|variety": "Sau the và trước of cần danh từ. Vary (động từ) đổi y thành i rồi thêm -ety: variety = sự đa dạng.",
-  "vstep-b2|nutrition many of these dishes are surprisingly as they are made with fresh vegetables and herbs tính từ sau to be many of these dishes are surprisingly 1 as they are made with fresh vegetables and herbs|nutritious": "Sau are surprisingly cần tính từ: nutrition đổi thành nutritious = bổ dưỡng. Vế sau nói rau tươi cũng gợi nghĩa này.",
-  "vstep-b2|afford street food is also a filling meal can cost less than a cup of coffee in a shopping mall tính từ sau to be street food is also 1 a filling meal can cost less than a cup of coffee in a shopping mall|affordable": "Sau is also cần tính từ: afford (đủ tiền mua) + -able = affordable, giá vừa túi tiền. Vế sau nói rẻ hơn một cốc cà phê.",
-  "vstep-b2|popular as the of street food grows among tourists several cities have introduced new rules as the 1 of street food grows among tourists several cities have introduced new rules|popularity": "Giữa the và of cần danh từ. Tính từ popular thêm -ity thành popularity = sự phổ biến.",
-  "vstep-b2|prepare several cities have introduced rules on food and storage danh từ sau food song song với storage several cities have introduced rules on food 1 and storage|preparation": "Storage là danh từ nên từ song song với nó cũng phải là danh từ. Prepare bỏ e, thêm -ation: preparation.",
-  "vstep-b2|reason vendors say the rules are as long as they do not change their recipes tính từ sau to be vendors say the rules are 1 as long as they do not change their recipes|reasonable": "Sau are cần tính từ: reason + -able = reasonable, nghĩa là hợp lý. Người bán chấp nhận quy định, chỉ cần giữ công thức.",
-  "vstep-b2|flexible their greatest advantage is students can study whenever and wherever they like their greatest advantage is 1 students can study whenever and wherever they like|flexibility": "Greatest advantage is + danh từ nêu tên lợi thế. Flexible bỏ -le, thêm -ility: flexibility = sự linh hoạt.",
-  "vstep-b2|motivate many learners struggle with a lack of when there is no teacher to check their progress danh từ sau a lack of many learners struggle with a lack of 1 when there is no teacher to check their progress|motivation": "Sau a lack of (thiếu) cần danh từ. Motivate bỏ e, thêm -ion: motivation = động lực.",
-  "vstep-b2|interact they work best when they include regular with teachers and other students they work best when they include regular 1 with teachers and other students|interaction": "Sau tính từ regular cần danh từ. Interact thêm -ion: interaction, thường đi với with = sự tương tác với ai.",
-  "vstep-b2|know what matters is whether the applicant has the and confidence to use it what matters is whether the applicant has the 1 and confidence to use it|knowledge": "Confidence là danh từ nên từ song song với nó cũng là danh từ. Know đổi thành knowledge = kiến thức, viết có chữ d.",
-  "vstep-b2|when does the course start could you tell me 1|when the course starts": "Câu hỏi gián tiếp trở về trật tự câu kể: the course đứng trước động từ. Bỏ does nên start thêm -s: starts.",
-  "vstep-b2|is there parking near the hotel yes no if whether there is đứng sau i would like to know 1|whether there is parking near the hotel": "Câu hỏi Yes / No chuyển sang gián tiếp thì thêm whether (hoặc if). Is there đảo lại thành there is.",
-  "vstep-b2|how many students are there in each class there are đứng sau cụm how many students could you let me know 1|how many students there are in each class": "Giữ how many students ở đầu, phần sau về trật tự câu kể: there are, không đảo are there nữa.",
-  "vstep-b2|did you receive my application bỏ did động từ về quá khứ i wonder 1|whether you received my application": "Câu hỏi Yes / No nên thêm whether (hoặc if). Bỏ did thì động từ phải tự mang quá khứ: received.",
-  "vstep-b2|i m sorry i forgot your birthday nam said to lan apologised nam 1 her birthday|apologised to lan for forgetting": "Mẫu câu là apologise to + người + for + V-ing, đừng quên to trước Lan. For là giới từ nên forget thành forgetting.",
-  "vstep-b2|why don t you take a short course the teacher said to hoa suggested suggest that sb should do không dùng suggest sb to do the teacher 1 a short course|suggested that hoa should take": "Why don’t you…? là gợi ý, tường thuật bằng suggest that + ai + (should) + nguyên mẫu. Không nói suggested Hoa to take.",
-  "vstep-b2|i didn t copy the answers minh said denied deny v ing minh 1 the answers|denied copying": "Deny + V-ing = chối đã làm gì: denied copying. Denied đã mang nghĩa phủ định nên không thêm not.",
-  "vstep-b2|what time does the shop close the man asked wanted wanted to know từ để hỏi không đảo trợ động từ the man 1 the shop closed|wanted to know what time": "Ask chuyển thành wanted to know + từ để hỏi. Sau what time là trật tự câu kể, bỏ does và lùi thì thành closed.",
-  "vstep-b2|value one of the most 1 skills|valuable": "Giữa the most và danh từ skills cần tính từ. Value bỏ e, thêm -able: valuable = có giá trị.",
-  "vstep-b2|finance tính từ trước danh từ advisers many 1 advisers recommend a simple habit|financial": "Trước danh từ advisers cần tính từ. Finance bỏ e, thêm -ial: financial, nên financial adviser = cố vấn tài chính.",
-  "vstep-b2|real tính từ sau be nghĩa thực tế it is important to be 1 quick profits are rare|realistic": "Sau be cần tính từ: realistic = thực tế, biết nhìn đúng khả năng. Real chỉ là có thật, không hợp nghĩa ở đây.",
-  "vstep-b2|economy tính từ nghĩa tiết kiệm không phải economic choosing an 1 motorbike can save a surprising amount|economical": "Economical = tiết kiệm, tốn ít xăng, hợp với motorbike. Economic là thuộc về kinh tế, như economic growth.",
-  "vstep-b2|wealth tính từ sau become nobody becomes 1 overnight|wealthy": "Sau becomes cần tính từ. Danh từ wealth (của cải) thêm -y thành wealthy = giàu có.",
-  "vstep-b1|large|dʒ": "Large đọc là /lɑːdʒ/. Chữ g đứng trước e ở cuối từ thường đọc là /dʒ/.",
-  "vstep-b1|village|dʒ": "Village đọc là /ˈvɪlɪdʒ/. Đuôi -age thường đọc là /ɪdʒ/, giống baggage.",
-  "vstep-b1|engineer|dʒ": "Engineer đọc là /ˌendʒɪˈnɪə/. Chữ g đứng trước i nên đọc là /dʒ/, trọng âm ở cuối.",
-  "vstep-b1|agent|dʒ": "Agent đọc là /ˈeɪdʒənt/. Chữ g đứng trước e nên ở đây đọc là /dʒ/.",
-  "vstep-b1|region|dʒ": "Region đọc là /ˈriːdʒən/. Chữ g đứng trước i nên đọc là /dʒ/, giống religion.",
-  "vstep-b1|general|dʒ": "General đọc là /ˈdʒenrəl/, chữ g đứng trước e nên đọc là /dʒ/. Get và gift là ngoại lệ, đọc /g/.",
-  "vstep-b1|the film was so long i was|bored": "Nói cảm giác của người (I) thì dùng -ed: bored = thấy chán. Boring tả bộ phim gây chán.",
-  "vstep-b1|i ve worked all day i m so|tired": "Người cảm thấy mệt thì dùng tired. Tiring tả việc làm mình mệt: a tiring day.",
-  "vstep-b1|i was to see him there|surprised": "Người thấy ngạc nhiên thì dùng surprised. Surprising tả tin tức, sự việc gây ngạc nhiên.",
-  "vstep-b1|we need more chairs for the party|there aren t enough chairs for the party": "Cần thêm ghế nghĩa là chưa đủ ghế: not enough + danh từ. Too many là quá nhiều, và không nói chairs enough.",
-  "vstep-b1|i can t buy it i need more money|i haven t got enough money": "Cần thêm tiền nghĩa là chưa đủ tiền: haven’t got enough money. Enough đứng trước danh từ, không đứng sau.",
-  "vstep-b1|this soup needs more salt|there isn t enough salt in this soup": "Cần thêm muối nghĩa là chưa đủ muối: isn’t enough salt. Too much là quá nhiều, còn enough phải đứng trước salt.",
-  "vstep-b1|1990|since": "1990 là mốc bắt đầu nên dùng since. For dùng cho khoảng thời gian, như for 30 years.",
-  "vstep-b1|about 20 years|for": "About 20 years là khoảng thời gian, đếm được bao lâu, nên dùng for.",
-  "vstep-b1|i was a child|since": "I was a child là mốc bắt đầu trong quá khứ, viết thành mệnh đề, nên dùng since = từ khi.",
-  "vstep-b1|the 4th of may|since": "The 4th of May là một ngày cụ thể, là mốc bắt đầu, nên dùng since.",
-  "vstep-b1|then|since": "Then = lúc đó, là một mốc thời gian. Since then = từ đó tới nay.",
-  "vstep-b1|8 15|since": "8.15 là giờ cụ thể, mốc bắt đầu, nên dùng since. Kéo dài mấy giờ thì mới là for.",
-  "vstep-b1|a long time|for": "A long time là khoảng thời gian dài, không phải mốc, nên dùng for: for a long time.",
-  "vstep-b1|ages|for": "Ages ở đây là rất lâu, một khoảng thời gian, nên dùng for: I haven’t seen you for ages.",
-  "vstep-b1|six months|for": "Six months là khoảng thời gian (sáu tháng) nên dùng for. Nếu là tên tháng như since June thì mới dùng since.",
-  "vstep-b1|a few weeks|for": "A few weeks = vài tuần, là khoảng thời gian, nên dùng for.",
-  "vstep-b1|work|ɜː": "Work đọc là /wɜːk/, vì chữ or sau w thường đọc là /ɜː/. Walk mới có âm /ɔː/.",
-  "vstep-b1|world|ɜː": "World đọc là /wɜːld/. Chữ or đứng sau w nên đọc /ɜː/, giống work và word.",
-  "vstep-b1|worse|ɜː": "Worse đọc là /wɜːs/. Chữ or đứng sau w nên đọc /ɜː/, khác với more /mɔː/.",
-  "vstep-b1|football|play": "Môn chơi với bóng, có đội thì dùng play: play football.",
-  "vstep-b1|yoga|do": "Yoga là hoạt động tập luyện, không có bóng và không có đuôi -ing, nên dùng do.",
-  "vstep-b1|swimming|go": "Môn có đuôi -ing thường đi với go: go swimming = đi bơi.",
-  "vstep-b1|karate|do": "Võ thuật đi với do: do karate, do judo. Không dùng play.",
-  "vstep-b1|badminton|play": "Badminton (cầu lông) là môn có đối thủ và tính điểm, dùng vợt, nên đi với play.",
-  "vstep-b1|cycling|go": "Cycling có đuôi -ing và là hoạt động đi ra ngoài, nên dùng go cycling.",
-  "vstep-b1|athletics|do": "Athletics = điền kinh. Môn này không có bóng, không có đuôi -ing, nên dùng do dù có -s ở cuối.",
-  "vstep-b1|table tennis|play": "Table tennis = bóng bàn, là môn có bóng, nên dùng play.",
-  "vstep-b1|running|go": "Running có đuôi -ing nên đi với go: go running = đi chạy bộ.",
-  "vstep-b1|gymnastics|do": "Gymnastics = thể dục dụng cụ. Môn tập luyện không có bóng thì dùng do, dù từ có -s ở cuối.",
-  "vstep-b1|your music is too loud please|turn it down": "Turn down = vặn nhỏ. Tân ngữ là đại từ it thì phải đứng giữa: turn it down, còn danh từ thì đặt giữa hay sau đều được.",
-  "vstep-b1|these shoes are nice|can i try them on": "Try on = mặc thử, đi thử. Đại từ them phải đứng giữa try và on, không đứng sau on.",
-  "vstep-b1|that s rubbish|throw it away": "Throw away = vứt đi. Đại từ it phải đứng giữa: throw it away, không nói throw away it.",
-  "vstep-b1|italy italy 1 the 2|italian italians": "Italy bỏ y, thêm -ian: Italian, vừa là tính từ vừa là một người Ý. Nói cả dân tộc thì thêm -s: the Italians.",
-  "vstep-b1|brazil brazil 1 the 2|brazilian brazilians": "Brazil thêm -ian: Brazilian. Chỉ cả dân tộc thì dùng the + số nhiều: the Brazilians.",
-  "vstep-b1|the united states the united states 1 the 2|american americans": "Người Mỹ là American, lấy từ America chứ không từ United States. Cả dân tộc là the Americans.",
-  "vstep-b1|discover penicillin 1 by alexander fleming in 1928|was discovered": "Bị động quá khứ: was / were + V3. Penicillin là số ít nên dùng was, discover có quy tắc nên V3 là discovered.",
-  "vstep-b1|paint the mona lisa 1 by leonardo da vinci|was painted": "Bức tranh được vẽ nên dùng bị động, by chỉ người vẽ. The Mona Lisa là số ít: was + painted.",
-  "vstep-b1|build the temple of literature in hà nội 1 by king lý thánh tông in 1070|was built": "Chủ ngữ là The Temple, số ít, nên dùng was, đừng nhìn Literature hay Hà Nội. V3 của build là built.",
-  "vstep-b1|you can t try clothes on before you buy them|disadvantage": "Try clothes on = mặc thử. Không thử được trước khi mua là điều bất tiện của mua hàng qua mạng.",
-  "vstep-b1|goods are sometimes damaged during delivery|disadvantage": "Damaged during delivery = bị hỏng khi giao hàng. Đây là rủi ro cho người mua nên là nhược điểm.",
-  "vstep-b1|prices are often lower than in shops|advantage": "Lower than in shops = rẻ hơn ngoài cửa hàng. Người mua được lợi về giá nên là ưu điểm.",
-  "vstep-b1|it saves time and travel|advantage": "Save time = tiết kiệm thời gian, không phải đi lại. Đây là điều có lợi nên là ưu điểm.",
-  "vstep-b1|it is very easy to spend too much money|disadvantage": "Easy ở đây không phải điều tốt: dễ tiêu quá nhiều tiền (spend too much). Too much là dấu hiệu tiêu cực.",
-  "vstep-b1|your personal information can be stolen|disadvantage": "Can be stolen = có thể bị đánh cắp. Mất thông tin cá nhân là rủi ro nên là nhược điểm.",
-  "vstep-b1|you can compare prices in a few minutes|advantage": "Compare prices = so sánh giá. Làm được trong vài phút là tiện cho người mua nên là ưu điểm.",
-  "vstep-b1|old and sick people can buy things without going out|advantage": "Người già, người ốm mua được đồ mà không phải ra ngoài. Without going out ở đây là điều tiện lợi.",
-  "vstep-b1|maybe she won t come to the party she 1 to the party|might not come": "Maybe … won’t đổi thành might not + nguyên mẫu, nên bỏ won’t và giữ come. Might không thêm -s với she.",
-  "vstep-b1|perhaps they won t have time they 1 time|might not have": "Perhaps … won’t đổi thành might not. Sau might not là nguyên mẫu have, không thêm to.",
-  "vstep-b1|maybe i won t pass the test i 1 the test|might not pass": "Maybe I won’t = I might not, nghĩa là có thể không. Sau đó là động từ nguyên mẫu pass.",
-  "vstep-b1|they|ð như mother": "They đọc là /ðeɪ/, dây thanh rung. Các từ chức năng như they, the, this, that đều có /ð/ ở đầu.",
-  "vstep-b1|both|θ như thumb": "Both đọc là /bəʊθ/. Chữ th ở cuối từ này là âm gió /θ/, dây thanh không rung.",
-  "vstep-b1|brother|ð như mother": "Brother đọc là /ˈbrʌðə/. Chữ th giữa hai nguyên âm, trước -er, thường là /ð/, như mother, father.",
-  "vstep-b1|thirty|θ như thumb": "Thirty đọc là /ˈθɜːti/. Các số three, thirteen, thirty đều bắt đầu bằng /θ/, chỉ thổi hơi, không rung.",
-  "vstep-b1|neither|ð như mother": "Neither đọc là /ˈnaɪðə/ hoặc /ˈniːðə/. Chữ th trước -er là âm rung /ð/, giống mother.",
-  "vstep-b1|think|θ như thumb": "Think đọc là /θɪŋk/, đặt lưỡi giữa răng và thổi hơi. Đọc thành /s/ là nghe ra sink.",
-  "vstep-b1|together|ð như mother": "Together đọc là /təˈɡeðə/. Chữ th giữa hai nguyên âm, trước -er, là âm rung /ð/.",
-  "vstep-b1|three|θ như thumb": "Three đọc là /θriː/, âm th không rung. Đọc thành /t/ là nghe ra tree (cái cây).",
-  "vstep-b1|those|ð như mother": "Those đọc là /ðəʊz/. This, that, these, those đều bắt đầu bằng âm rung /ð/.",
-  "vstep-b1|birthday|θ như thumb": "Birthday đọc là /ˈbɜːθdeɪ/. Từ gốc birth có /θ/ ở cuối, ghép thêm day vẫn giữ âm này.",
-  "vstep-a2|viết dạng ing dance 1|dancing": "Dance kết thúc bằng e câm nên bỏ e rồi thêm -ing: dancing. Không viết danceing.",
-  "vstep-a2|viết dạng ing write 1|writing": "Write bỏ e câm rồi thêm -ing: writing, chỉ một chữ t. Written mới có hai chữ t.",
-  "vstep-a2|viết dạng ing have 1|having": "Have bỏ e rồi thêm -ing: having, chữ v không gấp đôi. Hay gặp trong having lunch, having a shower.",
-  "vstep-a2|viết tên nghề dance 1|dancer": "Dance đã có e ở cuối nên chỉ thêm -r: dancer = vũ công. Không viết danceer.",
-  "vstep-a2|viết tên nghề drive 1|driver": "Drive đã có e ở cuối nên chỉ thêm -r: driver = tài xế.",
-  "vstep-a2|viết tên nghề write 1|writer": "Write đã có e ở cuối nên chỉ thêm -r: writer = nhà văn, một chữ t. Chữ w câm.",
+  "vstep-b2ft|bài thi nói kéo dài khoảng 12 phút|true": "Bài Nói VSTEP bậc 3–5 có 3 phần, tổng khoảng 12 phút tính cả thời gian chuẩn bị. Đây là kỹ năng thi ngắn nhất.",
+  "vstep-b2ft|ở nói phần 2 bạn chọn 1 trong 3 giải pháp|true": "Phần 2 là thảo luận giải pháp: đề đưa một tình huống và 3 lựa chọn, bạn chọn một rồi giải thích, có nói vì sao không chọn hai cái kia.",
+  "vstep-b2ft|bài đọc có độ khó từ bậc 3 đến bậc 5|true": "VSTEP 3–5 dùng một đề chung để xếp bậc 3, 4, 5, nên các bài đọc có câu từ dễ tới khó. Đừng hoảng khi gặp đoạn khó.",
+  "vstep-b2ft|i couldn t agree more 1|a đồng ý": "Couldn’t agree more = không thể đồng ý hơn được nữa, tức là hoàn toàn đồng ý. Đừng để couldn’t làm bạn nghĩ là phản đối.",
+  "vstep-b2ft|i see what you mean but 1|b đồng ý một phần phản đối nhẹ": "I see what you mean là ghi nhận ý người kia, còn but báo sắp có ý khác. Đây là cách phản đối nhẹ nhàng.",
+  "vstep-b2ft|i m really into it these days 1|c thái độ tích cực": "Be into something = rất thích thứ gì. Really và these days cho thấy dạo này người nói đang mê nó.",
+  "vstep-b2ft|it s not really my cup of tea 1|d thái độ tiêu cực": "Not my cup of tea = không phải gu của tôi. Đây là cách nói không thích một cách lịch sự, không liên quan tới trà.",
+  "vstep-b2ft|that s exactly what i was thinking 1|a đồng ý": "Exactly what I was thinking = đúng điều tôi đang nghĩ, tức là đồng ý hoàn toàn với người kia.",
+  "vstep-b2ft|i m not so sure about that 1|b đồng ý một phần phản đối nhẹ": "Not so sure about that = tôi không chắc lắm. Trong hội thoại, đây là cách phản đối lịch sự, không phải thiếu thông tin.",
+  "vstep-b2ft|i was a bit let down by it 1|d thái độ tiêu cực": "Be let down = bị thất vọng. A bit chỉ làm câu nhẹ đi, thái độ vẫn là tiêu cực.",
+  "vstep-b2ft|i think i ll sign up after all 1|e ý định": "I think I’ll + động từ nói điều định làm, sign up = đăng ký. After all = rốt cuộc thì, tức là đã đổi ý.",
+  "vstep-b2ft|ô nhiễm không khí câu nào phù hợp nhất cho bài nói b2|air pollution may well be one of the main reasons why many city residents have breathing problems": "May well be và many city residents giúp ý thận trọng mà vẫn rõ. Các câu kia nói tuyệt đối: everyone, all, definitely the only.",
+  "vstep-b2ft|giới trẻ ở trong nhà câu nào phù hợp nhất cho bài nói b2|to some extent young people tend to spend too much time indoors although many still play sport": "To some extent, tend to và vế although giúp câu cân bằng. Never và All là nói quá, còn “Young people is” sai ngữ pháp.",
+  "vstep-b2ft|nhựa dùng một lần câu nào phù hợp nhất cho bài nói b2|it seems that single use plastic poses a serious threat to marine life": "It seems that rào đón vừa đủ, single-use plastic và marine life là từ đúng chủ đề. Câu có always nói quá, câu có maybe is sai ngữ pháp.",
+  "vstep-b2ft|xe điện câu nào phù hợp nhất cho bài nói b2|i d say electric cars are likely to reduce air pollution in cities but they won t solve traffic jams": "I’d say và are likely to nói thận trọng, vế but nêu được giới hạn. Probably will maybe là rào đón chồng nhau, nghe lúng túng.",
+  "vstep-b2ft|tập thể dục câu nào phù hợp nhất cho bài nói b2|in many cases regular exercise can improve people s mental well being": "In many cases và can improve cho biết không phải ai cũng vậy. Always, Nobody là nói quá, còn “Exercise good” thiếu động từ is.",
+  "vstep-b2ft|trách nhiệm chính phủ câu nào phù hợp nhất cho bài nói b2|it could be argued that governments should do more for example by investing in public transport": "It could be argued that nêu ý khách quan, kèm ví dụ bằng for example. Never và 100% là nói quá, còn “is must do” sai ngữ pháp.",
+  "vstep-b2ft|bệnh viện quá tải câu nào phù hợp nhất cho bài nói b2|as far as i know most hospitals in my city are overcrowded in winter": "As far as I know và most … in my city giới hạn ý trong điều mình biết. All, Every là nói quá, “Hospitals is” sai ngữ pháp.",
+  "vstep-b2ft|khí thải ô tô câu nào phù hợp nhất cho bài nói b2|cars are likely to be one of the major sources of emissions in cities": "Are likely to be và one of the major sources vừa thận trọng vừa rõ. Only by cars và all climate change quy hết lỗi cho ô tô.",
+  "vstep-b2ft|vary visitors are amazed by the of dishes on offer from noodle soups to grilled meat and fresh fruit visitors are amazed by the 1 of dishes on offer from noodle soups to grilled meat and fresh fruit|variety": "Sau the và trước of cần danh từ. Vary (động từ) đổi y thành i rồi thêm -ety: variety = sự đa dạng.",
+  "vstep-b2ft|nutrition many of these dishes are surprisingly as they are made with fresh vegetables and herbs tính từ sau to be many of these dishes are surprisingly 1 as they are made with fresh vegetables and herbs|nutritious": "Sau are surprisingly cần tính từ: nutrition đổi thành nutritious = bổ dưỡng. Vế sau nói rau tươi cũng gợi nghĩa này.",
+  "vstep-b2ft|afford street food is also a filling meal can cost less than a cup of coffee in a shopping mall tính từ sau to be street food is also 1 a filling meal can cost less than a cup of coffee in a shopping mall|affordable": "Sau is also cần tính từ: afford (đủ tiền mua) + -able = affordable, giá vừa túi tiền. Vế sau nói rẻ hơn một cốc cà phê.",
+  "vstep-b2ft|popular as the of street food grows among tourists several cities have introduced new rules as the 1 of street food grows among tourists several cities have introduced new rules|popularity": "Giữa the và of cần danh từ. Tính từ popular thêm -ity thành popularity = sự phổ biến.",
+  "vstep-b2ft|prepare several cities have introduced rules on food and storage danh từ sau food song song với storage several cities have introduced rules on food 1 and storage|preparation": "Storage là danh từ nên từ song song với nó cũng phải là danh từ. Prepare bỏ e, thêm -ation: preparation.",
+  "vstep-b2ft|reason vendors say the rules are as long as they do not change their recipes tính từ sau to be vendors say the rules are 1 as long as they do not change their recipes|reasonable": "Sau are cần tính từ: reason + -able = reasonable, nghĩa là hợp lý. Người bán chấp nhận quy định, chỉ cần giữ công thức.",
+  "vstep-b2ft|flexible their greatest advantage is students can study whenever and wherever they like their greatest advantage is 1 students can study whenever and wherever they like|flexibility": "Greatest advantage is + danh từ nêu tên lợi thế. Flexible bỏ -le, thêm -ility: flexibility = sự linh hoạt.",
+  "vstep-b2ft|motivate many learners struggle with a lack of when there is no teacher to check their progress danh từ sau a lack of many learners struggle with a lack of 1 when there is no teacher to check their progress|motivation": "Sau a lack of (thiếu) cần danh từ. Motivate bỏ e, thêm -ion: motivation = động lực.",
+  "vstep-b2ft|interact they work best when they include regular with teachers and other students they work best when they include regular 1 with teachers and other students|interaction": "Sau tính từ regular cần danh từ. Interact thêm -ion: interaction, thường đi với with = sự tương tác với ai.",
+  "vstep-b2ft|know what matters is whether the applicant has the and confidence to use it what matters is whether the applicant has the 1 and confidence to use it|knowledge": "Confidence là danh từ nên từ song song với nó cũng là danh từ. Know đổi thành knowledge = kiến thức, viết có chữ d.",
+  "vstep-b2ft|when does the course start could you tell me 1|when the course starts": "Câu hỏi gián tiếp trở về trật tự câu kể: the course đứng trước động từ. Bỏ does nên start thêm -s: starts.",
+  "vstep-b2ft|is there parking near the hotel yes no if whether there is đứng sau i would like to know 1|whether there is parking near the hotel": "Câu hỏi Yes / No chuyển sang gián tiếp thì thêm whether (hoặc if). Is there đảo lại thành there is.",
+  "vstep-b2ft|how many students are there in each class there are đứng sau cụm how many students could you let me know 1|how many students there are in each class": "Giữ how many students ở đầu, phần sau về trật tự câu kể: there are, không đảo are there nữa.",
+  "vstep-b2ft|did you receive my application bỏ did động từ về quá khứ i wonder 1|whether you received my application": "Câu hỏi Yes / No nên thêm whether (hoặc if). Bỏ did thì động từ phải tự mang quá khứ: received.",
+  "vstep-b2ft|i m sorry i forgot your birthday nam said to lan apologised nam 1 her birthday|apologised to lan for forgetting": "Mẫu câu là apologise to + người + for + V-ing, đừng quên to trước Lan. For là giới từ nên forget thành forgetting.",
+  "vstep-b2ft|why don t you take a short course the teacher said to hoa suggested suggest that sb should do không dùng suggest sb to do the teacher 1 a short course|suggested that hoa should take": "Why don’t you…? là gợi ý, tường thuật bằng suggest that + ai + (should) + nguyên mẫu. Không nói suggested Hoa to take.",
+  "vstep-b2ft|i didn t copy the answers minh said denied deny v ing minh 1 the answers|denied copying": "Deny + V-ing = chối đã làm gì: denied copying. Denied đã mang nghĩa phủ định nên không thêm not.",
+  "vstep-b2ft|what time does the shop close the man asked wanted wanted to know từ để hỏi không đảo trợ động từ the man 1 the shop closed|wanted to know what time": "Ask chuyển thành wanted to know + từ để hỏi. Sau what time là trật tự câu kể, bỏ does và lùi thì thành closed.",
+  "vstep-b2ft|value one of the most 1 skills|valuable": "Giữa the most và danh từ skills cần tính từ. Value bỏ e, thêm -able: valuable = có giá trị.",
+  "vstep-b2ft|finance tính từ trước danh từ advisers many 1 advisers recommend a simple habit|financial": "Trước danh từ advisers cần tính từ. Finance bỏ e, thêm -ial: financial, nên financial adviser = cố vấn tài chính.",
+  "vstep-b2ft|real tính từ sau be nghĩa thực tế it is important to be 1 quick profits are rare|realistic": "Sau be cần tính từ: realistic = thực tế, biết nhìn đúng khả năng. Real chỉ là có thật, không hợp nghĩa ở đây.",
+  "vstep-b2ft|economy tính từ nghĩa tiết kiệm không phải economic choosing an 1 motorbike can save a surprising amount|economical": "Economical = tiết kiệm, tốn ít xăng, hợp với motorbike. Economic là thuộc về kinh tế, như economic growth.",
+  "vstep-b2ft|wealth tính từ sau become nobody becomes 1 overnight|wealthy": "Sau becomes cần tính từ. Danh từ wealth (của cải) thêm -y thành wealthy = giàu có.",
+  "vstep-b1ft|large|dʒ": "Large đọc là /lɑːdʒ/. Chữ g đứng trước e ở cuối từ thường đọc là /dʒ/.",
+  "vstep-b1ft|village|dʒ": "Village đọc là /ˈvɪlɪdʒ/. Đuôi -age thường đọc là /ɪdʒ/, giống baggage.",
+  "vstep-b1ft|engineer|dʒ": "Engineer đọc là /ˌendʒɪˈnɪə/. Chữ g đứng trước i nên đọc là /dʒ/, trọng âm ở cuối.",
+  "vstep-b1ft|agent|dʒ": "Agent đọc là /ˈeɪdʒənt/. Chữ g đứng trước e nên ở đây đọc là /dʒ/.",
+  "vstep-b1ft|region|dʒ": "Region đọc là /ˈriːdʒən/. Chữ g đứng trước i nên đọc là /dʒ/, giống religion.",
+  "vstep-b1ft|general|dʒ": "General đọc là /ˈdʒenrəl/, chữ g đứng trước e nên đọc là /dʒ/. Get và gift là ngoại lệ, đọc /g/.",
+  "vstep-b1ft|the film was so long i was|bored": "Nói cảm giác của người (I) thì dùng -ed: bored = thấy chán. Boring tả bộ phim gây chán.",
+  "vstep-b1ft|i ve worked all day i m so|tired": "Người cảm thấy mệt thì dùng tired. Tiring tả việc làm mình mệt: a tiring day.",
+  "vstep-b1ft|i was to see him there|surprised": "Người thấy ngạc nhiên thì dùng surprised. Surprising tả tin tức, sự việc gây ngạc nhiên.",
+  "vstep-b1ft|we need more chairs for the party|there aren t enough chairs for the party": "Cần thêm ghế nghĩa là chưa đủ ghế: not enough + danh từ. Too many là quá nhiều, và không nói chairs enough.",
+  "vstep-b1ft|i can t buy it i need more money|i haven t got enough money": "Cần thêm tiền nghĩa là chưa đủ tiền: haven’t got enough money. Enough đứng trước danh từ, không đứng sau.",
+  "vstep-b1ft|this soup needs more salt|there isn t enough salt in this soup": "Cần thêm muối nghĩa là chưa đủ muối: isn’t enough salt. Too much là quá nhiều, còn enough phải đứng trước salt.",
+  "vstep-b1ft|1990|since": "1990 là mốc bắt đầu nên dùng since. For dùng cho khoảng thời gian, như for 30 years.",
+  "vstep-b1ft|about 20 years|for": "About 20 years là khoảng thời gian, đếm được bao lâu, nên dùng for.",
+  "vstep-b1ft|i was a child|since": "I was a child là mốc bắt đầu trong quá khứ, viết thành mệnh đề, nên dùng since = từ khi.",
+  "vstep-b1ft|the 4th of may|since": "The 4th of May là một ngày cụ thể, là mốc bắt đầu, nên dùng since.",
+  "vstep-b1ft|then|since": "Then = lúc đó, là một mốc thời gian. Since then = từ đó tới nay.",
+  "vstep-b1ft|8 15|since": "8.15 là giờ cụ thể, mốc bắt đầu, nên dùng since. Kéo dài mấy giờ thì mới là for.",
+  "vstep-b1ft|a long time|for": "A long time là khoảng thời gian dài, không phải mốc, nên dùng for: for a long time.",
+  "vstep-b1ft|ages|for": "Ages ở đây là rất lâu, một khoảng thời gian, nên dùng for: I haven’t seen you for ages.",
+  "vstep-b1ft|six months|for": "Six months là khoảng thời gian (sáu tháng) nên dùng for. Nếu là tên tháng như since June thì mới dùng since.",
+  "vstep-b1ft|a few weeks|for": "A few weeks = vài tuần, là khoảng thời gian, nên dùng for.",
+  "vstep-b1ft|work|ɜː": "Work đọc là /wɜːk/, vì chữ or sau w thường đọc là /ɜː/. Walk mới có âm /ɔː/.",
+  "vstep-b1ft|world|ɜː": "World đọc là /wɜːld/. Chữ or đứng sau w nên đọc /ɜː/, giống work và word.",
+  "vstep-b1ft|worse|ɜː": "Worse đọc là /wɜːs/. Chữ or đứng sau w nên đọc /ɜː/, khác với more /mɔː/.",
+  "vstep-b1ft|football|play": "Môn chơi với bóng, có đội thì dùng play: play football.",
+  "vstep-b1ft|yoga|do": "Yoga là hoạt động tập luyện, không có bóng và không có đuôi -ing, nên dùng do.",
+  "vstep-b1ft|swimming|go": "Môn có đuôi -ing thường đi với go: go swimming = đi bơi.",
+  "vstep-b1ft|karate|do": "Võ thuật đi với do: do karate, do judo. Không dùng play.",
+  "vstep-b1ft|badminton|play": "Badminton (cầu lông) là môn có đối thủ và tính điểm, dùng vợt, nên đi với play.",
+  "vstep-b1ft|cycling|go": "Cycling có đuôi -ing và là hoạt động đi ra ngoài, nên dùng go cycling.",
+  "vstep-b1ft|athletics|do": "Athletics = điền kinh. Môn này không có bóng, không có đuôi -ing, nên dùng do dù có -s ở cuối.",
+  "vstep-b1ft|table tennis|play": "Table tennis = bóng bàn, là môn có bóng, nên dùng play.",
+  "vstep-b1ft|running|go": "Running có đuôi -ing nên đi với go: go running = đi chạy bộ.",
+  "vstep-b1ft|gymnastics|do": "Gymnastics = thể dục dụng cụ. Môn tập luyện không có bóng thì dùng do, dù từ có -s ở cuối.",
+  "vstep-b1ft|your music is too loud please|turn it down": "Turn down = vặn nhỏ. Tân ngữ là đại từ it thì phải đứng giữa: turn it down, còn danh từ thì đặt giữa hay sau đều được.",
+  "vstep-b1ft|these shoes are nice|can i try them on": "Try on = mặc thử, đi thử. Đại từ them phải đứng giữa try và on, không đứng sau on.",
+  "vstep-b1ft|that s rubbish|throw it away": "Throw away = vứt đi. Đại từ it phải đứng giữa: throw it away, không nói throw away it.",
+  "vstep-b1ft|italy italy 1 the 2|italian italians": "Italy bỏ y, thêm -ian: Italian, vừa là tính từ vừa là một người Ý. Nói cả dân tộc thì thêm -s: the Italians.",
+  "vstep-b1ft|brazil brazil 1 the 2|brazilian brazilians": "Brazil thêm -ian: Brazilian. Chỉ cả dân tộc thì dùng the + số nhiều: the Brazilians.",
+  "vstep-b1ft|the united states the united states 1 the 2|american americans": "Người Mỹ là American, lấy từ America chứ không từ United States. Cả dân tộc là the Americans.",
+  "vstep-b1ft|discover penicillin 1 by alexander fleming in 1928|was discovered": "Bị động quá khứ: was / were + V3. Penicillin là số ít nên dùng was, discover có quy tắc nên V3 là discovered.",
+  "vstep-b1ft|paint the mona lisa 1 by leonardo da vinci|was painted": "Bức tranh được vẽ nên dùng bị động, by chỉ người vẽ. The Mona Lisa là số ít: was + painted.",
+  "vstep-b1ft|build the temple of literature in hà nội 1 by king lý thánh tông in 1070|was built": "Chủ ngữ là The Temple, số ít, nên dùng was, đừng nhìn Literature hay Hà Nội. V3 của build là built.",
+  "vstep-b1ft|you can t try clothes on before you buy them|disadvantage": "Try clothes on = mặc thử. Không thử được trước khi mua là điều bất tiện của mua hàng qua mạng.",
+  "vstep-b1ft|goods are sometimes damaged during delivery|disadvantage": "Damaged during delivery = bị hỏng khi giao hàng. Đây là rủi ro cho người mua nên là nhược điểm.",
+  "vstep-b1ft|prices are often lower than in shops|advantage": "Lower than in shops = rẻ hơn ngoài cửa hàng. Người mua được lợi về giá nên là ưu điểm.",
+  "vstep-b1ft|it saves time and travel|advantage": "Save time = tiết kiệm thời gian, không phải đi lại. Đây là điều có lợi nên là ưu điểm.",
+  "vstep-b1ft|it is very easy to spend too much money|disadvantage": "Easy ở đây không phải điều tốt: dễ tiêu quá nhiều tiền (spend too much). Too much là dấu hiệu tiêu cực.",
+  "vstep-b1ft|your personal information can be stolen|disadvantage": "Can be stolen = có thể bị đánh cắp. Mất thông tin cá nhân là rủi ro nên là nhược điểm.",
+  "vstep-b1ft|you can compare prices in a few minutes|advantage": "Compare prices = so sánh giá. Làm được trong vài phút là tiện cho người mua nên là ưu điểm.",
+  "vstep-b1ft|old and sick people can buy things without going out|advantage": "Người già, người ốm mua được đồ mà không phải ra ngoài. Without going out ở đây là điều tiện lợi.",
+  "vstep-b1ft|maybe she won t come to the party she 1 to the party|might not come": "Maybe … won’t đổi thành might not + nguyên mẫu, nên bỏ won’t và giữ come. Might không thêm -s với she.",
+  "vstep-b1ft|perhaps they won t have time they 1 time|might not have": "Perhaps … won’t đổi thành might not. Sau might not là nguyên mẫu have, không thêm to.",
+  "vstep-b1ft|maybe i won t pass the test i 1 the test|might not pass": "Maybe I won’t = I might not, nghĩa là có thể không. Sau đó là động từ nguyên mẫu pass.",
+  "vstep-b1ft|they|ð như mother": "They đọc là /ðeɪ/, dây thanh rung. Các từ chức năng như they, the, this, that đều có /ð/ ở đầu.",
+  "vstep-b1ft|both|θ như thumb": "Both đọc là /bəʊθ/. Chữ th ở cuối từ này là âm gió /θ/, dây thanh không rung.",
+  "vstep-b1ft|brother|ð như mother": "Brother đọc là /ˈbrʌðə/. Chữ th giữa hai nguyên âm, trước -er, thường là /ð/, như mother, father.",
+  "vstep-b1ft|thirty|θ như thumb": "Thirty đọc là /ˈθɜːti/. Các số three, thirteen, thirty đều bắt đầu bằng /θ/, chỉ thổi hơi, không rung.",
+  "vstep-b1ft|neither|ð như mother": "Neither đọc là /ˈnaɪðə/ hoặc /ˈniːðə/. Chữ th trước -er là âm rung /ð/, giống mother.",
+  "vstep-b1ft|think|θ như thumb": "Think đọc là /θɪŋk/, đặt lưỡi giữa răng và thổi hơi. Đọc thành /s/ là nghe ra sink.",
+  "vstep-b1ft|together|ð như mother": "Together đọc là /təˈɡeðə/. Chữ th giữa hai nguyên âm, trước -er, là âm rung /ð/.",
+  "vstep-b1ft|three|θ như thumb": "Three đọc là /θriː/, âm th không rung. Đọc thành /t/ là nghe ra tree (cái cây).",
+  "vstep-b1ft|those|ð như mother": "Those đọc là /ðəʊz/. This, that, these, those đều bắt đầu bằng âm rung /ð/.",
+  "vstep-b1ft|birthday|θ như thumb": "Birthday đọc là /ˈbɜːθdeɪ/. Từ gốc birth có /θ/ ở cuối, ghép thêm day vẫn giữ âm này.",
+  "vstep-a2ft|viết dạng ing dance 1|dancing": "Dance kết thúc bằng e câm nên bỏ e rồi thêm -ing: dancing. Không viết danceing.",
+  "vstep-a2ft|viết dạng ing write 1|writing": "Write bỏ e câm rồi thêm -ing: writing, chỉ một chữ t. Written mới có hai chữ t.",
+  "vstep-a2ft|viết dạng ing have 1|having": "Have bỏ e rồi thêm -ing: having, chữ v không gấp đôi. Hay gặp trong having lunch, having a shower.",
+  "vstep-a2ft|viết tên nghề dance 1|dancer": "Dance đã có e ở cuối nên chỉ thêm -r: dancer = vũ công. Không viết danceer.",
+  "vstep-a2ft|viết tên nghề drive 1|driver": "Drive đã có e ở cuối nên chỉ thêm -r: driver = tài xế.",
+  "vstep-a2ft|viết tên nghề write 1|writer": "Write đã có e ở cuối nên chỉ thêm -r: writer = nhà văn, một chữ t. Chữ w câm.",
   "aptis-a2ft|i 1 very tired after the exam so i went to bed early|was": "Đi ngủ sớm vì mệt nên dùng was, không dùng wasn’t. Chủ ngữ I, he, she, it đi với was; we, you, they đi với were.",
   "aptis-a2ft|4 make 1|d a mistake": "Make a mistake là mắc lỗi, cụm cố định, không nói do a mistake.",
   "aptis-a2ft|big 1|c large": "Big và large đều là to, lớn. Large hay dùng cho cỡ quần áo, căn phòng.",
@@ -1283,102 +1283,102 @@
   "aptis-a2ft|23 have 1|f a shower": "Have a shower là tắm vòi sen. Cũng nói take a shower.",
   "aptis-a2ft|24 make 1|h a noise": "Make a noise là gây tiếng ồn. Cụm này dùng make, không dùng do.",
   "aptis-a2ft|25 tell 1|k a story": "Tell a story là kể chuyện. Không nói say a story.",
-  "vstep-b2|cấu tạo từ comfort the seats on the night bus were very hard and 1|uncomfortable": "Sau were cần tính từ. Very hard and… là ý chê, nên thêm un-: uncomfortable (không thoải mái).",
-  "vstep-b2|cấu tạo từ attract attract sau tourist cần danh từ hội an s old town is a popular tourist 1|attraction": "Sau tourist cần danh từ. Tourist attraction là điểm tham quan. A cho biết danh từ số ít.",
-  "vstep-b2|cấu tạo từ open open sau the cần danh từ the 1 of the new metro line has reduced traffic|opening": "Sau The và trước of cần danh từ. The opening of… là việc khánh thành.",
-  "vstep-b2|cấu tạo từ valid valid sau the cần danh từ check the 1 of your passport before you book|validity": "Valid (còn hiệu lực) thêm -ity thành danh từ validity: thời hạn hiệu lực của hộ chiếu.",
-  "vstep-b2|cấu tạo từ rely rely often late phủ định buses here are cheap but 1 they are often late|unreliable": "But báo ý ngược với cheap, và xe hay trễ. Reliable là đáng tin, thêm un-: unreliable.",
-  "vstep-b2|cấu tạo từ breath breath sau was cần tính từ the view from the top of the pass was 1|breathtaking": "Sau was cần tính từ tả cảnh. Breathtaking nghĩa là đẹp tới mức nín thở.",
-  "vstep-b2|cấu tạo từ vary vary sau adding cần danh từ adding 1 to your routine makes life feel fuller|variety": "Sau adding cần danh từ. Vary đổi thành variety: sự đa dạng.",
-  "vstep-b2|cấu tạo từ surprise surprise đầu câu có dấu phẩy 1 the train arrived exactly on time|surprisingly": "Đứng đầu câu và có dấu phẩy là trạng từ bổ nghĩa cho cả câu: Surprisingly (thật bất ngờ).",
-  "vstep-b2|viết lại câu had when did you buy your car hỏi khoảng thời gian đến bây giờ htht của have how long 1 your car|have you had": "How long hỏi khoảng thời gian tới bây giờ nên dùng hiện tại hoàn thành: have you had.",
-  "vstep-b2|viết lại câu use there weren t so many cars in my town in the past phủ định của used to there 1 so many cars in my town|didn t use to be": "Phủ định của used to là didn’t use to, không còn chữ d. There đi với be: didn’t use to be.",
-  "vstep-b2|viết lại câu held the storm delayed our flight bị động của phrasal verb our flight 1 by the storm|was held up": "Hold up là làm chậm trễ. Có by the storm nên dùng bị động quá khứ: was held up.",
-  "vstep-b2|viết lại câu unsuitable the tour is not suitable for young children dùng đúng từ unsuitable 2 5 từ the tour 1 young children|is unsuitable for": "Not suitable for đổi thành unsuitable for. Giữ is và giới từ for.",
-  "vstep-b2|live i 1 in đà nẵng before i moved here|used to live": "Before I moved cho biết đây là việc trước kia, nay không còn: used to + động từ nguyên mẫu.",
-  "vstep-b2|drive đã quen v ing i ve lived in hà nội for years so i 1 in heavy traffic|am used to driving": "Be used to + V-ing là đã quen với việc gì. Khác với used to + nguyên mẫu (trước kia thường).",
-  "vstep-b2|work dần quen ở quá khứ v ing the night shifts were hard at first but i soon 1 at night|got used to working": "Get used to + V-ing là dần quen. But I soon cho biết sự thay đổi trong quá khứ: got used to working.",
-  "vstep-b2|not have phủ định của used to we 1 a car when i was little|didn t use to have": "Phủ định của used to là didn’t use to + nguyên mẫu. Use không có d vì đã có didn’t.",
-  "vstep-b2|cứu lá thư máy xay 1 tell you about i am writing to 1 a problem with the blender i purchased from your website|inform you of": "Inform somebody of something là cách nói trang trọng của tell somebody about something.",
-  "vstep-b2|cứu lá thư máy xay 2 bought thay bought a problem with the blender i 1 from your website|purchased": "Purchase là từ trang trọng của buy. Việc đã xong nên dùng quá khứ: purchased.",
-  "vstep-b2|cứu lá thư máy xay 3 got thay got when i 1 it the lid was cracked|received": "Receive là từ trang trọng của get. When I… kể việc đã qua nên dùng received.",
-  "vstep-b2|cứu lá thư máy xay 4 asked for help thay asked for help 2 từ i have 1 three times but nobody has responded|requested assistance": "Request assistance là cách nói trang trọng của ask for help. Sau have dùng V3: requested.",
-  "vstep-b2|cứu lá thư máy xay 6 want thay want 2 từ i 1 you to provide a replacement or issue a full refund|would like": "Would like + tân ngữ + to V lịch sự hơn want: I would like you to…",
-  "vstep-b2|cứu lá thư máy xay 7 send me a new one thay send me a new one i would like you to 1 or issue a full refund|provide a replacement": "Provide a replacement (gửi hàng thay thế) trang trọng hơn send me a new one.",
-  "vstep-b2|cứu lá thư máy xay 8 give me my money back thay give me my money back i would like you to provide a replacement or 1|issue a full refund": "Issue a full refund là hoàn lại toàn bộ tiền, trang trọng hơn give me my money back.",
-  "vstep-b2|đổi sang phrasal verb postponed the match 1 because of the storm|was put off": "Put off là hoãn. Trận đấu bị hoãn nên dùng bị động: was put off.",
-  "vstep-b2|đổi sang phrasal verb finally started cuối cùng cũng làm quá khứ i finally 1 the guitar lessons i d been planning for months|got round to": "Get round to + V-ing hoặc danh từ là cuối cùng cũng có thời gian làm. Quá khứ: got round to.",
-  "vstep-b2|đổi sang phrasal verb withdrew from rút lui khỏi quá khứ 3 từ she 1 the race after hurting her knee|pulled out of": "Pull out of là rút khỏi cuộc thi, thoả thuận. Quá khứ: pulled out of.",
-  "vstep-b2|đổi sang phrasal verb stopped liking không còn thích quá khứ i loved chess as a teenager but then i 1 it|went off": "Go off something là không còn thích nữa. Quá khứ của go là went: went off.",
-  "vstep-b2|đổi sang phrasal verb took part in tham gia cùng quá khứ everyone in the class 1 the game|joined in": "Join in là cùng tham gia một hoạt động đang diễn ra. Quá khứ: joined in.",
-  "vstep-b2|đổi sang phrasal verb defeated and eliminated bị loại bị động quá khứ our team 1 in the quarter finals|was knocked out": "Knock out là loại khỏi giải. Đội bị loại nên dùng bị động: was knocked out.",
-  "vstep-b2|4 compete sau her first cần danh từ chỉ sự kiện she entered her first 1 at seventeen|competition": "Compete là động từ. Sau her first cần danh từ: competition (cuộc thi). Competitor là người thi.",
-  "vstep-b2|5 astonish to everyone s danh từ and to everyone s 1 won second prize|astonishment": "To everyone’s + danh từ: trước sự ngạc nhiên của mọi người. Astonish thêm -ment: astonishment.",
-  "vstep-b2|6 confident sau her cần danh từ her 1 grew and she began selling prints at weekend markets|confidence": "Sau Her cần danh từ. Tính từ confident đổi đuôi -ent thành -ence: confidence (sự tự tin).",
-  "vstep-b2|8 begin danh từ chỉ người số nhiều workshops for 1|beginners": "For cần danh từ. Begin thêm -er, gấp đôi n, thành beginner; số nhiều là beginners.",
-  "vstep-b2|9 enjoy sau your cần danh từ never let other people s opinions spoil your 1 of a hobby|enjoyment": "Sau your cần danh từ. Enjoy thêm -ment: enjoyment (niềm vui thích).",
-  "vstep-b2|10 satisfy sau the cần danh từ the 1 of improving is the real prize|satisfaction": "Sau The và trước of cần danh từ. Satisfy đổi thành satisfaction: sự hài lòng.",
-  "vstep-b2|1 science many 1 agree that the smartphone was one of the most|scientists": "Many đi với danh từ số nhiều, và agree cần chủ ngữ chỉ người: scientists (các nhà khoa học).",
-  "vstep-b2|2 revolution tính từ sau the most one of the most 1 inventions of the early 21st century|revolutionary": "The most + tính từ dài. Revolution thêm -ary: revolutionary (mang tính cách mạng).",
-  "vstep-b2|3 invent danh từ số nhiều sau one of the most adj one of the most revolutionary 1 of the early 21st century|inventions": "One of the most + tính từ + danh từ số nhiều. Invent đổi thành invention, thêm s.",
-  "vstep-b2|4 introduce sau its cần danh từ before its 1 few people could have imagined carrying a powerful computer in their pocket|introduction": "Sau its cần danh từ. Introduce bỏ e, đổi thành introduction: lúc được ra mắt.",
-  "vstep-b2|5 research danh từ chỉ người số nhiều are studying today 1 are studying its psychological effects|researchers": "Are studying cần chủ ngữ số nhiều chỉ người: researchers (các nhà nghiên cứu).",
-  "vstep-b2|6 psychology tính từ trước danh từ effects researchers are studying its 1 effects|psychological": "Trước danh từ effects cần tính từ. Psychology đổi thành psychological: về tâm lý.",
-  "vstep-b2|7 observe danh từ số nhiều suggest and their 1 suggest that heavy use can affect sleep|observations": "Suggest không có s nên chủ ngữ số nhiều. Observe đổi thành observations: các quan sát.",
-  "vstep-b2|8 possible almost to live without gần như không thể it is almost 1 to live without one|impossible": "Sau is almost cần tính từ, nghĩa là gần như không thể: possible thêm im- thành impossible.",
-  "vstep-b2|9 important the of danh từ but experts stress the 1 of taking regular breaks|importance": "The … of cần danh từ. Tính từ important đổi thành importance: tầm quan trọng.",
-  "vstep-b2|10 explain sau their cần danh từ their 1 is simple the brain needs time to rest|explanation": "Sau Their cần danh từ. Explain bỏ i, đổi thành explanation. Is cho biết danh từ số ít.",
-  "vstep-b2|1 invent and one of the most important 1 in history|inventions": "One of the most + tính từ + danh từ số nhiều: inventions, không phải invention.",
-  "vstep-b2|2 appear sau its cần danh từ its 1 in the early 19th century was not the result of a single discovery|appearance": "Sau Its cần danh từ. Appear thêm -ance: appearance, ở đây là sự xuất hiện.",
-  "vstep-b2|3 discover sau a single cần danh từ số ít was not the result of a single 1 but of many small improvements|discovery": "Sau a single cần danh từ số ít. Discover thêm y: discovery (phát hiện).",
-  "vstep-b2|4 build danh từ chỉ người số nhiều many small improvements made by different 1|builders": "By + người làm, và different đi với số nhiều: builders (những người chế tạo).",
-  "vstep-b2|5 technology tính từ đầu cụm danh từ viết hoa đầu câu 1 advances such as the chain and air filled tyres|technological": "Trước danh từ advances cần tính từ: technological. Đứng đầu câu nên viết hoa.",
-  "vstep-b2|6 possible make tân ngữ tính từ nghĩa tích cực made long journeys 1 for ordinary people|possible": "Make + tân ngữ + tính từ. Xích và lốp hơi giúp đi xa được, nên giữ nghĩa tích cực: possible.",
-  "vstep-b2|7 important an role tính từ many historians believe the bicycle played an 1 role in women s freedom|important": "Play an important role là đóng vai trò quan trọng. Trước danh từ role cần tính từ nên giữ nguyên important.",
-  "vstep-b2|8 explain sau one cần danh từ one 1 is that it allowed women to travel|explanation": "Sau One và trước is cần danh từ số ít. Explain bỏ i: explanation (lời giải thích).",
-  "vstep-b2|9 depend trạng từ có tiền tố phủ định đi lại một mình không cần người khác it allowed women to travel 1 for the first time|independently": "Travel cần trạng từ. Depend → independent (độc lập) → independently: đi một mình, không cần ai.",
-  "vstep-b2|10 science tính từ đầu cụm danh từ studies today 1 studies show that regular cycling also benefits both physical and mental health|scientific": "Trước danh từ studies cần tính từ: scientific (thuộc về khoa học).",
-  "vstep-b1|mục đích thư 6 từ i am 1 membership at fitlife gym|i am writing to ask about": "I am writing to ask about… là câu mở thư trang trọng để hỏi thông tin. Không viết tắt I’m.",
-  "vstep-b1|hỏi thêm về lớp học i would 1 which classes you have|i would also like to know": "I would also like to know… lịch sự hơn I want to know. Also nối thêm một câu hỏi nữa.",
-  "vstep-b1|mục đích i am to complain 1 some headphones that i bought from your online shop soundmax|i am writing to complain about": "I am writing to complain about… là câu mở thư phàn nàn. Sau about là món hàng có vấn đề.",
-  "vstep-b1|vấn đề however when it arrive quá khứ 1 eight days later the box was broken and the left side of the headphones did not work|however when it arrived": "However báo ý trái với mong đợi. When it arrived dùng quá khứ đơn vì hàng đã tới.",
-  "vstep-b1|mong tha thứ i hope and i ve got your present here of course 1|i hope you ll forgive me": "I hope you’ll forgive me là mong bạn tha thứ, hay đứng ở cuối thư xin lỗi.",
-  "vstep-b1|i not swim here if i be you there are jellyfish i 1 here if i 2 you|wouldn t swim were": "Câu điều kiện loại 2: if + quá khứ đơn (were cho mọi ngôi), vế kia dùng would + nguyên mẫu.",
-  "vstep-b1|you go on holiday with your boss if she invite you 1 on holiday with your boss if she 2 you|would you go invited": "Câu điều kiện loại 2: vế if dùng quá khứ invited, câu hỏi đảo would lên trước you.",
-  "vstep-b1|nêu kết quả as 1 we can organise a meeting or a party very easily|as a result": "As a result là kết quả là. Câu sau nêu điều có được nhờ ý trước.",
-  "vstep-b1|thêm lý do another 4 từ 1 phones help in emergencies if you have an accident you can call for help immediately|another reason is that": "Another reason is that + câu: thêm một lý do nữa. Câu sau nói điện thoại giúp lúc khẩn cấp.",
-  "vstep-b1|kết luận 1 i think phones have made communication faster and easier but we shouldn t forget to meet face to face|in conclusion": "In conclusion báo rằng bạn sắp tóm lại ý kiến. Dùng ở phần kết bài.",
-  "vstep-b1|mở kết bài in 1 working from home has both good and bad sides|in conclusion": "In conclusion mở đoạn kết. Câu này tóm cả mặt tốt và mặt chưa tốt.",
-  "vstep-b1|chuyển sang mặt kia on the 4 từ 1 workers can feel lonely and find it hard to stop working|on the other hand": "On the other hand chuyển sang mặt trái ngược. Câu sau nói điều bất lợi của làm ở nhà.",
-  "vstep-b1|which phrasal verb means chăm sóc|look after": "Look after là chăm sóc. Look for là tìm, look up là tra cứu.",
-  "vstep-b1|cố gắng tìm thứ gì đó cụm động từ 1|look for": "Look for là tìm kiếm. Tìm thấy rồi thì dùng find.",
-  "vstep-b1|tập thể dục ở phòng gym w o cụm động từ 1|work out": "Work out là tập thể dục. Cụm này còn có nghĩa là tìm ra đáp án.",
-  "vstep-b1|bỏ một thứ không dùng vào thùng rác t a cụm động từ 1|throw away": "Throw away là vứt đi. Có thể tách: throw it away.",
-  "vstep-b1|vặn nhạc nhỏ lại t d cụm động từ 1|turn down": "Turn down là vặn nhỏ. Turn up là vặn to.",
-  "vstep-b1|ký hiệu nào là khác|": "Dấu ≠ là khác. Dấu = là bằng, dấu ~ là khoảng.",
-  "vstep-b1|từ đồng nghĩa với disadvantages|drawbacks": "Drawbacks là điểm bất lợi, giống disadvantages. Benefits và merits là lợi ích.",
-  "vstep-b1|từ nào nghĩa là tiện lợi|convenient": "Convenient là tiện lợi. Addictive là gây nghiện, harmful là có hại.",
-  "vstep-b1|trượt bài thi là|fail an exam": "Trượt bài thi là fail an exam. Đỗ là pass an exam.",
-  "vstep-b1|từ nào mở phần kết|in conclusion": "In conclusion mở phần kết. Thirdly thêm ý thứ ba, for example đưa ví dụ.",
-  "vstep-a2|is she from hue no|she isn t": "Is she…? nên trả lời với she và be: No, she isn’t. Aren’t đi với you, we, they.",
-  "vstep-a2|from i m from da nang|where are you": "Trong câu hỏi, are đứng trước you: Where are you from? From đứng cuối câu.",
-  "vstep-a2|viết tên người chơi nhạc he plays the keyboard he s a 1|keyboard player": "Người chơi nhạc cụ này là keyboard player: tên nhạc cụ + player. Drum thì thêm -er: drummer.",
-  "vstep-a2|viết tên người chơi nhạc he plays the trumpet he s a 1|trumpet player": "Người chơi kèn trumpet là trumpet player: tên nhạc cụ + player.",
-  "vstep-a2|chia động từ not like i 1 the food|didn t like": "Phủ định ở quá khứ đơn: didn’t + nguyên mẫu. Không viết didn’t liked.",
-  "vstep-a2|chia động từ not arrive they 1 on time|didn t arrive": "Phủ định ở quá khứ đơn: didn’t + nguyên mẫu. Không viết didn’t arrived.",
-  "vstep-a2|chia động từ not work i 1 yesterday|didn t work": "Yesterday là dấu hiệu quá khứ đơn. Phủ định: didn’t + nguyên mẫu work.",
-  "vstep-a2|we watched a film|last night": "Watched là quá khứ nên đi với last night (tối qua).",
-  "vstep-a2|chia động từ not see có didn t nguyên mẫu i 1 him at the party|didn t see": "Didn’t đã mang thì quá khứ nên động từ sau nó giữ nguyên mẫu see, không dùng saw.",
-  "vstep-a2|the cat is the bed dưới|under": "Under là ở dưới. On là ở trên và chạm vào bề mặt.",
-  "vstep-a2|the car is the house phía trước|in front of": "In front of là phía trước. Trái nghĩa là behind (phía sau).",
-  "vstep-a2|the lamp is my bed cạnh|next to": "Next to là bên cạnh. Next đi với to, không nói next my bed.",
-  "vstep-a2|viết số bằng chữ 1 500 1|one thousand five hundred": "1.500 đọc là one thousand, five hundred. Sau số đếm, thousand và hundred không thêm s.",
-  "vstep-a2|viết số bằng chữ 25 000 1|twenty five thousand": "25.000: đọc số trước dấu chấm rồi thêm thousand. Twenty-five có gạch nối.",
-  "vstep-a2|viết số bằng chữ 2 600 000 1|two million six hundred thousand": "2.600.000: hai triệu là two million, sáu trăm nghìn là six hundred thousand. Không thêm s.",
-  "vstep-a2|nice nicer 1|the nicest": "Nice tận cùng bằng e nên chỉ thêm -r, -st: nicer, the nicest. So sánh nhất cần the.",
-  "vstep-a2|tối nay nói bằng tiếng anh là gì|tonight": "Tonight là tối nay, viết liền một từ. Không nói this night.",
-  "vstep-a2|hè này nói bằng tiếng anh là gì|this summer": "This + mùa là mùa này: this summer. Không cần thêm in.",
-  "vstep-a2|q the queen of|spades": "Bốn chất bài: spades (bích), hearts (cơ), diamonds (rô), clubs (chuồn). Q ♠ là queen of spades.",
+  "vstep-b2ft|cấu tạo từ comfort the seats on the night bus were very hard and 1|uncomfortable": "Sau were cần tính từ. Very hard and… là ý chê, nên thêm un-: uncomfortable (không thoải mái).",
+  "vstep-b2ft|cấu tạo từ attract attract sau tourist cần danh từ hội an s old town is a popular tourist 1|attraction": "Sau tourist cần danh từ. Tourist attraction là điểm tham quan. A cho biết danh từ số ít.",
+  "vstep-b2ft|cấu tạo từ open open sau the cần danh từ the 1 of the new metro line has reduced traffic|opening": "Sau The và trước of cần danh từ. The opening of… là việc khánh thành.",
+  "vstep-b2ft|cấu tạo từ valid valid sau the cần danh từ check the 1 of your passport before you book|validity": "Valid (còn hiệu lực) thêm -ity thành danh từ validity: thời hạn hiệu lực của hộ chiếu.",
+  "vstep-b2ft|cấu tạo từ rely rely often late phủ định buses here are cheap but 1 they are often late|unreliable": "But báo ý ngược với cheap, và xe hay trễ. Reliable là đáng tin, thêm un-: unreliable.",
+  "vstep-b2ft|cấu tạo từ breath breath sau was cần tính từ the view from the top of the pass was 1|breathtaking": "Sau was cần tính từ tả cảnh. Breathtaking nghĩa là đẹp tới mức nín thở.",
+  "vstep-b2ft|cấu tạo từ vary vary sau adding cần danh từ adding 1 to your routine makes life feel fuller|variety": "Sau adding cần danh từ. Vary đổi thành variety: sự đa dạng.",
+  "vstep-b2ft|cấu tạo từ surprise surprise đầu câu có dấu phẩy 1 the train arrived exactly on time|surprisingly": "Đứng đầu câu và có dấu phẩy là trạng từ bổ nghĩa cho cả câu: Surprisingly (thật bất ngờ).",
+  "vstep-b2ft|viết lại câu had when did you buy your car hỏi khoảng thời gian đến bây giờ htht của have how long 1 your car|have you had": "How long hỏi khoảng thời gian tới bây giờ nên dùng hiện tại hoàn thành: have you had.",
+  "vstep-b2ft|viết lại câu use there weren t so many cars in my town in the past phủ định của used to there 1 so many cars in my town|didn t use to be": "Phủ định của used to là didn’t use to, không còn chữ d. There đi với be: didn’t use to be.",
+  "vstep-b2ft|viết lại câu held the storm delayed our flight bị động của phrasal verb our flight 1 by the storm|was held up": "Hold up là làm chậm trễ. Có by the storm nên dùng bị động quá khứ: was held up.",
+  "vstep-b2ft|viết lại câu unsuitable the tour is not suitable for young children dùng đúng từ unsuitable 2 5 từ the tour 1 young children|is unsuitable for": "Not suitable for đổi thành unsuitable for. Giữ is và giới từ for.",
+  "vstep-b2ft|live i 1 in đà nẵng before i moved here|used to live": "Before I moved cho biết đây là việc trước kia, nay không còn: used to + động từ nguyên mẫu.",
+  "vstep-b2ft|drive đã quen v ing i ve lived in hà nội for years so i 1 in heavy traffic|am used to driving": "Be used to + V-ing là đã quen với việc gì. Khác với used to + nguyên mẫu (trước kia thường).",
+  "vstep-b2ft|work dần quen ở quá khứ v ing the night shifts were hard at first but i soon 1 at night|got used to working": "Get used to + V-ing là dần quen. But I soon cho biết sự thay đổi trong quá khứ: got used to working.",
+  "vstep-b2ft|not have phủ định của used to we 1 a car when i was little|didn t use to have": "Phủ định của used to là didn’t use to + nguyên mẫu. Use không có d vì đã có didn’t.",
+  "vstep-b2ft|cứu lá thư máy xay 1 tell you about i am writing to 1 a problem with the blender i purchased from your website|inform you of": "Inform somebody of something là cách nói trang trọng của tell somebody about something.",
+  "vstep-b2ft|cứu lá thư máy xay 2 bought thay bought a problem with the blender i 1 from your website|purchased": "Purchase là từ trang trọng của buy. Việc đã xong nên dùng quá khứ: purchased.",
+  "vstep-b2ft|cứu lá thư máy xay 3 got thay got when i 1 it the lid was cracked|received": "Receive là từ trang trọng của get. When I… kể việc đã qua nên dùng received.",
+  "vstep-b2ft|cứu lá thư máy xay 4 asked for help thay asked for help 2 từ i have 1 three times but nobody has responded|requested assistance": "Request assistance là cách nói trang trọng của ask for help. Sau have dùng V3: requested.",
+  "vstep-b2ft|cứu lá thư máy xay 6 want thay want 2 từ i 1 you to provide a replacement or issue a full refund|would like": "Would like + tân ngữ + to V lịch sự hơn want: I would like you to…",
+  "vstep-b2ft|cứu lá thư máy xay 7 send me a new one thay send me a new one i would like you to 1 or issue a full refund|provide a replacement": "Provide a replacement (gửi hàng thay thế) trang trọng hơn send me a new one.",
+  "vstep-b2ft|cứu lá thư máy xay 8 give me my money back thay give me my money back i would like you to provide a replacement or 1|issue a full refund": "Issue a full refund là hoàn lại toàn bộ tiền, trang trọng hơn give me my money back.",
+  "vstep-b2ft|đổi sang phrasal verb postponed the match 1 because of the storm|was put off": "Put off là hoãn. Trận đấu bị hoãn nên dùng bị động: was put off.",
+  "vstep-b2ft|đổi sang phrasal verb finally started cuối cùng cũng làm quá khứ i finally 1 the guitar lessons i d been planning for months|got round to": "Get round to + V-ing hoặc danh từ là cuối cùng cũng có thời gian làm. Quá khứ: got round to.",
+  "vstep-b2ft|đổi sang phrasal verb withdrew from rút lui khỏi quá khứ 3 từ she 1 the race after hurting her knee|pulled out of": "Pull out of là rút khỏi cuộc thi, thoả thuận. Quá khứ: pulled out of.",
+  "vstep-b2ft|đổi sang phrasal verb stopped liking không còn thích quá khứ i loved chess as a teenager but then i 1 it|went off": "Go off something là không còn thích nữa. Quá khứ của go là went: went off.",
+  "vstep-b2ft|đổi sang phrasal verb took part in tham gia cùng quá khứ everyone in the class 1 the game|joined in": "Join in là cùng tham gia một hoạt động đang diễn ra. Quá khứ: joined in.",
+  "vstep-b2ft|đổi sang phrasal verb defeated and eliminated bị loại bị động quá khứ our team 1 in the quarter finals|was knocked out": "Knock out là loại khỏi giải. Đội bị loại nên dùng bị động: was knocked out.",
+  "vstep-b2ft|4 compete sau her first cần danh từ chỉ sự kiện she entered her first 1 at seventeen|competition": "Compete là động từ. Sau her first cần danh từ: competition (cuộc thi). Competitor là người thi.",
+  "vstep-b2ft|5 astonish to everyone s danh từ and to everyone s 1 won second prize|astonishment": "To everyone’s + danh từ: trước sự ngạc nhiên của mọi người. Astonish thêm -ment: astonishment.",
+  "vstep-b2ft|6 confident sau her cần danh từ her 1 grew and she began selling prints at weekend markets|confidence": "Sau Her cần danh từ. Tính từ confident đổi đuôi -ent thành -ence: confidence (sự tự tin).",
+  "vstep-b2ft|8 begin danh từ chỉ người số nhiều workshops for 1|beginners": "For cần danh từ. Begin thêm -er, gấp đôi n, thành beginner; số nhiều là beginners.",
+  "vstep-b2ft|9 enjoy sau your cần danh từ never let other people s opinions spoil your 1 of a hobby|enjoyment": "Sau your cần danh từ. Enjoy thêm -ment: enjoyment (niềm vui thích).",
+  "vstep-b2ft|10 satisfy sau the cần danh từ the 1 of improving is the real prize|satisfaction": "Sau The và trước of cần danh từ. Satisfy đổi thành satisfaction: sự hài lòng.",
+  "vstep-b2ft|1 science many 1 agree that the smartphone was one of the most|scientists": "Many đi với danh từ số nhiều, và agree cần chủ ngữ chỉ người: scientists (các nhà khoa học).",
+  "vstep-b2ft|2 revolution tính từ sau the most one of the most 1 inventions of the early 21st century|revolutionary": "The most + tính từ dài. Revolution thêm -ary: revolutionary (mang tính cách mạng).",
+  "vstep-b2ft|3 invent danh từ số nhiều sau one of the most adj one of the most revolutionary 1 of the early 21st century|inventions": "One of the most + tính từ + danh từ số nhiều. Invent đổi thành invention, thêm s.",
+  "vstep-b2ft|4 introduce sau its cần danh từ before its 1 few people could have imagined carrying a powerful computer in their pocket|introduction": "Sau its cần danh từ. Introduce bỏ e, đổi thành introduction: lúc được ra mắt.",
+  "vstep-b2ft|5 research danh từ chỉ người số nhiều are studying today 1 are studying its psychological effects|researchers": "Are studying cần chủ ngữ số nhiều chỉ người: researchers (các nhà nghiên cứu).",
+  "vstep-b2ft|6 psychology tính từ trước danh từ effects researchers are studying its 1 effects|psychological": "Trước danh từ effects cần tính từ. Psychology đổi thành psychological: về tâm lý.",
+  "vstep-b2ft|7 observe danh từ số nhiều suggest and their 1 suggest that heavy use can affect sleep|observations": "Suggest không có s nên chủ ngữ số nhiều. Observe đổi thành observations: các quan sát.",
+  "vstep-b2ft|8 possible almost to live without gần như không thể it is almost 1 to live without one|impossible": "Sau is almost cần tính từ, nghĩa là gần như không thể: possible thêm im- thành impossible.",
+  "vstep-b2ft|9 important the of danh từ but experts stress the 1 of taking regular breaks|importance": "The … of cần danh từ. Tính từ important đổi thành importance: tầm quan trọng.",
+  "vstep-b2ft|10 explain sau their cần danh từ their 1 is simple the brain needs time to rest|explanation": "Sau Their cần danh từ. Explain bỏ i, đổi thành explanation. Is cho biết danh từ số ít.",
+  "vstep-b2ft|1 invent and one of the most important 1 in history|inventions": "One of the most + tính từ + danh từ số nhiều: inventions, không phải invention.",
+  "vstep-b2ft|2 appear sau its cần danh từ its 1 in the early 19th century was not the result of a single discovery|appearance": "Sau Its cần danh từ. Appear thêm -ance: appearance, ở đây là sự xuất hiện.",
+  "vstep-b2ft|3 discover sau a single cần danh từ số ít was not the result of a single 1 but of many small improvements|discovery": "Sau a single cần danh từ số ít. Discover thêm y: discovery (phát hiện).",
+  "vstep-b2ft|4 build danh từ chỉ người số nhiều many small improvements made by different 1|builders": "By + người làm, và different đi với số nhiều: builders (những người chế tạo).",
+  "vstep-b2ft|5 technology tính từ đầu cụm danh từ viết hoa đầu câu 1 advances such as the chain and air filled tyres|technological": "Trước danh từ advances cần tính từ: technological. Đứng đầu câu nên viết hoa.",
+  "vstep-b2ft|6 possible make tân ngữ tính từ nghĩa tích cực made long journeys 1 for ordinary people|possible": "Make + tân ngữ + tính từ. Xích và lốp hơi giúp đi xa được, nên giữ nghĩa tích cực: possible.",
+  "vstep-b2ft|7 important an role tính từ many historians believe the bicycle played an 1 role in women s freedom|important": "Play an important role là đóng vai trò quan trọng. Trước danh từ role cần tính từ nên giữ nguyên important.",
+  "vstep-b2ft|8 explain sau one cần danh từ one 1 is that it allowed women to travel|explanation": "Sau One và trước is cần danh từ số ít. Explain bỏ i: explanation (lời giải thích).",
+  "vstep-b2ft|9 depend trạng từ có tiền tố phủ định đi lại một mình không cần người khác it allowed women to travel 1 for the first time|independently": "Travel cần trạng từ. Depend → independent (độc lập) → independently: đi một mình, không cần ai.",
+  "vstep-b2ft|10 science tính từ đầu cụm danh từ studies today 1 studies show that regular cycling also benefits both physical and mental health|scientific": "Trước danh từ studies cần tính từ: scientific (thuộc về khoa học).",
+  "vstep-b1ft|mục đích thư 6 từ i am 1 membership at fitlife gym|i am writing to ask about": "I am writing to ask about… là câu mở thư trang trọng để hỏi thông tin. Không viết tắt I’m.",
+  "vstep-b1ft|hỏi thêm về lớp học i would 1 which classes you have|i would also like to know": "I would also like to know… lịch sự hơn I want to know. Also nối thêm một câu hỏi nữa.",
+  "vstep-b1ft|mục đích i am to complain 1 some headphones that i bought from your online shop soundmax|i am writing to complain about": "I am writing to complain about… là câu mở thư phàn nàn. Sau about là món hàng có vấn đề.",
+  "vstep-b1ft|vấn đề however when it arrive quá khứ 1 eight days later the box was broken and the left side of the headphones did not work|however when it arrived": "However báo ý trái với mong đợi. When it arrived dùng quá khứ đơn vì hàng đã tới.",
+  "vstep-b1ft|mong tha thứ i hope and i ve got your present here of course 1|i hope you ll forgive me": "I hope you’ll forgive me là mong bạn tha thứ, hay đứng ở cuối thư xin lỗi.",
+  "vstep-b1ft|i not swim here if i be you there are jellyfish i 1 here if i 2 you|wouldn t swim were": "Câu điều kiện loại 2: if + quá khứ đơn (were cho mọi ngôi), vế kia dùng would + nguyên mẫu.",
+  "vstep-b1ft|you go on holiday with your boss if she invite you 1 on holiday with your boss if she 2 you|would you go invited": "Câu điều kiện loại 2: vế if dùng quá khứ invited, câu hỏi đảo would lên trước you.",
+  "vstep-b1ft|nêu kết quả as 1 we can organise a meeting or a party very easily|as a result": "As a result là kết quả là. Câu sau nêu điều có được nhờ ý trước.",
+  "vstep-b1ft|thêm lý do another 4 từ 1 phones help in emergencies if you have an accident you can call for help immediately|another reason is that": "Another reason is that + câu: thêm một lý do nữa. Câu sau nói điện thoại giúp lúc khẩn cấp.",
+  "vstep-b1ft|kết luận 1 i think phones have made communication faster and easier but we shouldn t forget to meet face to face|in conclusion": "In conclusion báo rằng bạn sắp tóm lại ý kiến. Dùng ở phần kết bài.",
+  "vstep-b1ft|mở kết bài in 1 working from home has both good and bad sides|in conclusion": "In conclusion mở đoạn kết. Câu này tóm cả mặt tốt và mặt chưa tốt.",
+  "vstep-b1ft|chuyển sang mặt kia on the 4 từ 1 workers can feel lonely and find it hard to stop working|on the other hand": "On the other hand chuyển sang mặt trái ngược. Câu sau nói điều bất lợi của làm ở nhà.",
+  "vstep-b1ft|which phrasal verb means chăm sóc|look after": "Look after là chăm sóc. Look for là tìm, look up là tra cứu.",
+  "vstep-b1ft|cố gắng tìm thứ gì đó cụm động từ 1|look for": "Look for là tìm kiếm. Tìm thấy rồi thì dùng find.",
+  "vstep-b1ft|tập thể dục ở phòng gym w o cụm động từ 1|work out": "Work out là tập thể dục. Cụm này còn có nghĩa là tìm ra đáp án.",
+  "vstep-b1ft|bỏ một thứ không dùng vào thùng rác t a cụm động từ 1|throw away": "Throw away là vứt đi. Có thể tách: throw it away.",
+  "vstep-b1ft|vặn nhạc nhỏ lại t d cụm động từ 1|turn down": "Turn down là vặn nhỏ. Turn up là vặn to.",
+  "vstep-b1ft|ký hiệu nào là khác|": "Dấu ≠ là khác. Dấu = là bằng, dấu ~ là khoảng.",
+  "vstep-b1ft|từ đồng nghĩa với disadvantages|drawbacks": "Drawbacks là điểm bất lợi, giống disadvantages. Benefits và merits là lợi ích.",
+  "vstep-b1ft|từ nào nghĩa là tiện lợi|convenient": "Convenient là tiện lợi. Addictive là gây nghiện, harmful là có hại.",
+  "vstep-b1ft|trượt bài thi là|fail an exam": "Trượt bài thi là fail an exam. Đỗ là pass an exam.",
+  "vstep-b1ft|từ nào mở phần kết|in conclusion": "In conclusion mở phần kết. Thirdly thêm ý thứ ba, for example đưa ví dụ.",
+  "vstep-a2ft|is she from hue no|she isn t": "Is she…? nên trả lời với she và be: No, she isn’t. Aren’t đi với you, we, they.",
+  "vstep-a2ft|from i m from da nang|where are you": "Trong câu hỏi, are đứng trước you: Where are you from? From đứng cuối câu.",
+  "vstep-a2ft|viết tên người chơi nhạc he plays the keyboard he s a 1|keyboard player": "Người chơi nhạc cụ này là keyboard player: tên nhạc cụ + player. Drum thì thêm -er: drummer.",
+  "vstep-a2ft|viết tên người chơi nhạc he plays the trumpet he s a 1|trumpet player": "Người chơi kèn trumpet là trumpet player: tên nhạc cụ + player.",
+  "vstep-a2ft|chia động từ not like i 1 the food|didn t like": "Phủ định ở quá khứ đơn: didn’t + nguyên mẫu. Không viết didn’t liked.",
+  "vstep-a2ft|chia động từ not arrive they 1 on time|didn t arrive": "Phủ định ở quá khứ đơn: didn’t + nguyên mẫu. Không viết didn’t arrived.",
+  "vstep-a2ft|chia động từ not work i 1 yesterday|didn t work": "Yesterday là dấu hiệu quá khứ đơn. Phủ định: didn’t + nguyên mẫu work.",
+  "vstep-a2ft|we watched a film|last night": "Watched là quá khứ nên đi với last night (tối qua).",
+  "vstep-a2ft|chia động từ not see có didn t nguyên mẫu i 1 him at the party|didn t see": "Didn’t đã mang thì quá khứ nên động từ sau nó giữ nguyên mẫu see, không dùng saw.",
+  "vstep-a2ft|the cat is the bed dưới|under": "Under là ở dưới. On là ở trên và chạm vào bề mặt.",
+  "vstep-a2ft|the car is the house phía trước|in front of": "In front of là phía trước. Trái nghĩa là behind (phía sau).",
+  "vstep-a2ft|the lamp is my bed cạnh|next to": "Next to là bên cạnh. Next đi với to, không nói next my bed.",
+  "vstep-a2ft|viết số bằng chữ 1 500 1|one thousand five hundred": "1.500 đọc là one thousand, five hundred. Sau số đếm, thousand và hundred không thêm s.",
+  "vstep-a2ft|viết số bằng chữ 25 000 1|twenty five thousand": "25.000: đọc số trước dấu chấm rồi thêm thousand. Twenty-five có gạch nối.",
+  "vstep-a2ft|viết số bằng chữ 2 600 000 1|two million six hundred thousand": "2.600.000: hai triệu là two million, sáu trăm nghìn là six hundred thousand. Không thêm s.",
+  "vstep-a2ft|nice nicer 1|the nicest": "Nice tận cùng bằng e nên chỉ thêm -r, -st: nicer, the nicest. So sánh nhất cần the.",
+  "vstep-a2ft|tối nay nói bằng tiếng anh là gì|tonight": "Tonight là tối nay, viết liền một từ. Không nói this night.",
+  "vstep-a2ft|hè này nói bằng tiếng anh là gì|this summer": "This + mùa là mùa này: this summer. Không cần thêm in.",
+  "vstep-a2ft|q the queen of|spades": "Bốn chất bài: spades (bích), hearts (cơ), diamonds (rô), clubs (chuồn). Q ♠ là queen of spades.",
   "aptis-a2ft|câu 1|where does she live": "Câu hỏi hiện tại đơn: từ để hỏi + does + chủ ngữ + động từ nguyên mẫu. Đã có does thì live không thêm -s.",
   "aptis-a2ft|câu 3|what do you do": "Hỏi nghề nghiệp: What + do + you + do. Are không đi với động từ nguyên mẫu do, và câu hỏi không được thiếu trợ động từ.",
   "aptis-a2ft|thì này dùng để nói việc gì|việc đang xảy ra lúc nói": "Khoa kể tiếng ồn đang có trong lúc gọi điện: He is singing, a baby is crying. Thói quen hằng ngày thì dùng hiện tại đơn.",
@@ -1794,277 +1794,277 @@
   "aptis-b1ft/3/practice6": {
    "Nghe was và were như hai tiếng rất ngắn, lướt qua. Tập nhại theo cả câu, đừng dừng ở từng từ.": "Nhại theo cả câu, đừng dừng ở từng từ. So was, were ở giữa câu với was, were ở cuối câu."
   },
-  "vstep-b2/18/practice": {
+  "vstep-b2ft/18/practice": {
    "Mock 1 làm liền khoảng 3 giờ: Nghe 40 phút → Đọc 60 phút → nghỉ 10 phút → Viết 60 phút → Nói 12 phút.": "Dành trọn khoảng 3 giờ, có 10 phút nghỉ giữa giờ. Chuẩn bị tai nghe, giấy nháp và chỗ ngồi yên tĩnh."
   },
-  "vstep-b2/30/practice": {
+  "vstep-b2ft/30/practice": {
    "Mock 2 làm liền khoảng 3 giờ: Nghe 40 phút → Đọc 60 phút → nghỉ 10 phút → Viết 60 phút → Nói 12 phút.": "Dành trọn khoảng 3 giờ, có 10 phút nghỉ giữa giờ. Chuẩn bị tai nghe, giấy nháp và chỗ ngồi yên tĩnh."
   },
-  "vstep-b2/28/practice2": {
+  "vstep-b2ft/28/practice2": {
    "Nghỉ một lúc rồi mới tự chấm. Tìm bằng chứng trong bài trước, cho điểm sau, xong mới đọc bài mẫu.": "Tìm bằng chứng trong bài trước, cho điểm sau, xong mới đọc bài mẫu."
   },
-  "vstep-b1/2/vocab": {
+  "vstep-b1ft/2/vocab": {
    "Học theo cụm (at night, in the photo, on the bus) chứ đừng học giới từ riêng lẻ.": "Học theo cụm (at Tết, in the afternoon, on the wall) chứ đừng học giới từ riêng lẻ."
   },
-  "vstep-b1/4/exam": {
+  "vstep-b1ft/4/exam": {
    "Công thức: chọn 1 + 2 lý do + bác bỏ 2 phương án còn lại + nhắc lại lựa chọn.": "Nói theo từng bước, đừng nhảy cóc. Mỗi lý do nên gắn với hoàn cảnh trong đề."
   },
-  "vstep-b1/6/reading": {
+  "vstep-b1ft/6/reading": {
    "Đừng chọn nghĩa quen thuộc nhất. Hãy thay từng lựa chọn vào câu.": "Đừng chọn nghĩa quen thuộc nhất. Đọc cả câu và câu bên cạnh để tìm manh mối."
   },
-  "vstep-b1/8/exam": {
+  "vstep-b1ft/8/exam": {
    "Làm câu ý chính của cả bài sau cùng, khi bạn đã hiểu bài.": "Khi đọc, để ý điều được nhắc lại ở nhiều đoạn. Đó thường là manh mối cho ý chính."
   },
-  "vstep-b1/17/exam": {
+  "vstep-b1ft/17/exam": {
    "Mỗi ý = nói ý + giải thích + ví dụ. Ba lần như vậy là đủ 3 phút.": "Đừng nêu ý rồi bỏ đó. Mỗi ý cần nói thêm vài câu thì mới đủ 3 phút."
   },
-  "vstep-b1/18/reading": {
+  "vstep-b1ft/18/reading": {
    "Hòa đã mất, Thu Hà còn sống. Thì của động từ sẽ mách bạn ai là ai.": "Nhìn thì của động từ: chuyện đã khép lại hay còn tiếp tục? Từ đó đoán câu nói về ai."
   },
-  "vstep-b1/18/writing": {
+  "vstep-b1ft/18/writing": {
    "Bài luận từ 250 từ, 40 phút, chiếm 2/3 điểm Viết. Đọc đúng dạng đề là bước đầu tiên.": "Đọc đúng dạng đề là bước đầu tiên. Gạch chân câu hỏi ở cuối đề."
   },
-  "vstep-b1/18/writing4": {
+  "vstep-b1ft/18/writing4": {
    "Kết bài không có gì mới, chỉ nói lại cho gọn và đẹp.": "Kết bài nên ngắn. Đọc lại mở bài trước khi viết để hai phần khớp nhau."
   },
-  "vstep-b1/19/writing": {
+  "vstep-b1ft/19/writing": {
    "Mới tập viết thì chọn Cách 1: dễ giữ bố cục, ít tự mâu thuẫn.": "So bố cục hai cách trong bảng trước khi trả lời: cách nào đơn giản hơn?"
   },
-  "vstep-b1/20/exam": {
+  "vstep-b1ft/20/exam": {
    "Bài dài, chỉ nghe một lần: ghi chú ngắn và bám từ tín hiệu.": "Bài dài thì ghi chú ngắn và bám từ tín hiệu."
   },
-  "vstep-b1/21/pron": {
+  "vstep-b1ft/21/pron": {
    "Đặt tay lên cổ họng: chỉ /dʒ/ mới rung.": "Đặt tay lên cổ họng khi đọc từng âm. Âm nào làm tay bạn thấy rung?"
   },
-  "vstep-b1/22/pron": {
+  "vstep-b1ft/22/pron": {
    "used to đọc liền: /ˈjuːstə/, không có âm /d/.": "Nghe used to như một từ, đừng tách ra. Nghe xem chữ d có được đọc rõ không."
   },
-  "vstep-b1/23/pron": {
+  "vstep-b1ft/23/pron": {
    "Kéo âm trượt đến cuối: phone là /fəʊn/, không phải “phôn”.": "Nguyên âm đôi có hai phần. Kéo âm trượt đến cuối, đừng dừng ở phần đầu."
   },
-  "vstep-b1/24/pron": {
+  "vstep-b1ft/24/pron": {
    "Soi gương: phải thấy đầu lưỡi giữa hai hàm răng.": "Soi gương khi đọc và nhìn xem đầu lưỡi đang ở đâu."
   },
-  "vstep-a2/1/grammar": {
+  "vstep-a2ft/1/grammar": {
    "Câu tiếng Anh luôn cần chủ ngữ và be: I’m a student, It’s a club.": "Câu tiếng Anh luôn cần chủ ngữ. Nói ai là gì, thế nào thì phải có be: I’m a teacher, It’s a book."
   },
-  "vstep-a2/1/vocab": {
+  "vstep-a2ft/1/vocab": {
    "Tên ngày luôn viết hoa. Wednesday không đọc chữ d đầu: /ˈwenzdeɪ/.": "Tên ngày luôn viết hoa. Có một ngày có chữ d không đọc, nghe kỹ nhé."
   },
-  "vstep-a2/2/pron": {
+  "vstep-a2ft/2/pron": {
    "Đánh vần chậm theo cụm 2–3 chữ: N-G-U · Y-E-N. Tên có dấu thì đánh vần không dấu: Phạm → P-H-A-M.": "Đánh vần chậm theo cụm 2–3 chữ: T-R-A · N-G. Tên có dấu thì đánh vần không dấu: Phạm → P-H-A-M."
   },
-  "vstep-a2/2/vocab2": {
+  "vstep-a2ft/2/vocab2": {
    "Chọn a hay an theo âm đầu, không theo chữ cái: an umbrella nhưng a university.": "Chọn a hay an theo âm đầu, không theo chữ cái: an hour nhưng a uniform."
   },
-  "vstep-a2/2/vocab3": {
+  "vstep-a2ft/2/vocab3": {
    "Sau giới từ, danh từ số ít cần the / my / a: on the table, không nói on table.": "Sau giới từ, danh từ đếm được số ít cần the / my / a: in the box, không nói in box."
   },
-  "vstep-a2/3/exam": {
+  "vstep-a2ft/3/exam": {
    "Đọc biển báo: tìm cùng ý, không tìm cùng từ. Viết tin nhắn: đủ 3 yêu cầu rồi mới lo câu hay.": "Đọc hết các biển một lượt rồi mới nối, vì có biển thừa. Viết tin nhắn: đủ 3 yêu cầu rồi mới lo câu hay."
   },
-  "vstep-a2/4/reading": {
+  "vstep-a2ft/4/reading": {
    "Tìm từ chỉ thái độ: love, fantastic (khen), terrible, strange (chê). Thấy but thì có thể là cả hai.": "Gạch chân từ khen và từ chê trong từng ý kiến. Có ý kiến vừa khen vừa chê."
   },
-  "vstep-a2/4/speaking": {
+  "vstep-a2ft/4/speaking": {
    "Trả lời thẳng trước, rồi thêm because + chủ ngữ + động từ. Không nói because of it rains.": "Trả lời thẳng trước, rồi thêm lý do. Phần lý do phải có đủ chủ ngữ + động từ."
   },
-  "vstep-a2/4/exam": {
+  "vstep-a2ft/4/exam": {
    "Không nghe rõ? Nói: Sorry, can you repeat the question, please? Đừng im lặng.": "Giám khảo hỏi chuyện quen thuộc của chính bạn. Câu trả lời thật và ngắn vẫn hơn câu học thuộc."
   },
-  "vstep-a2/5/grammar": {
+  "vstep-a2ft/5/grammar": {
    "Tiếng Việt để từ hỏi ở cuối, tiếng Anh đưa lên đầu: Bạn sống ở đâu? → Where do you live?": "Tiếng Việt để từ hỏi ở cuối, tiếng Anh đưa lên đầu: Bạn học khi nào? → When do you study?"
   },
-  "vstep-a2/5/grammar2": {
+  "vstep-a2ft/5/grammar2": {
    "“Túi của Lan” là Lan’s bag, không nói the bag of Lan. Whose = của ai, Who’s = Who is.": "“Mũ của Hoa” là Hoa’s hat, không nói the hat of Hoa. Whose = của ai, Who’s = Who is."
   },
-  "vstep-a2/5/pron": {
+  "vstep-a2ft/5/pron": {
    "Nhiều từ gia đình đọc /ʌ/ (gần giống “ă” ngắn): mother, brother, son, uncle, cousin, husband.": "Chữ o có nhiều cách đọc. Đọc to từng từ rồi mới xếp nhóm."
   },
-  "vstep-a2/5/exam": {
+  "vstep-a2ft/5/exam": {
    "1 phút chuẩn bị: vẽ 3 nhánh, mỗi nhánh 2–3 từ khoá. Không viết cả câu.": "Một phút chuẩn bị trôi rất nhanh. Ghi sao cho lúc nói chỉ cần liếc qua giấy là nhớ ý."
   },
-  "vstep-a2/5/practice": {
+  "vstep-a2ft/5/practice": {
    "Nghe và để ý từ báo hiệu: I want to talk about (mở), I love her because (kết).": "Nghe xem người đó là ai, làm gì, trông thế nào. Để ý câu đầu và câu cuối."
   },
-  "vstep-a2/5/writing": {
+  "vstep-a2ft/5/writing": {
    "Câu mở đoạn không quá chung (I have a family.) và không chỉ nói 1 chi tiết nhỏ.": "Câu mở đoạn phải báo trước cả đoạn nói về gì. Đọc các câu sau rồi quay lại chọn."
   },
-  "vstep-a2/6/vocab": {
+  "vstep-a2ft/6/vocab": {
    "go home, get home không có to. have còn nghĩa là ăn, uống, tắm: have breakfast, have a shower.": "go home, get home không có to. Học cả cụm động từ + danh từ, đừng dịch từng chữ từ tiếng Việt."
   },
-  "vstep-a2/6/vocab2": {
+  "vstep-a2ft/6/vocab2": {
    "Sau 30 phút dùng to và giờ cộng thêm 1: 9.45 là quarter to ten, không phải quarter to nine.": "Quá 30 phút thì dùng to và tính theo giờ kế tiếp: 2.45 là quarter to three, không phải quarter to two."
   },
-  "vstep-a2/6/pron": {
+  "vstep-a2ft/6/pron": {
    "Để ý âm chứ không phải chữ: home kết thúc bằng âm /m/ nên home‿at vẫn nối.": "Để ý âm cuối chứ không phải chữ cuối. Đọc to cả cụm rồi nghe xem hai từ có dính vào nhau không."
   },
-  "vstep-a2/6/grammar2": {
+  "vstep-a2ft/6/grammar2": {
    "Đứng trước động từ thường, đứng sau be. never, hardly ever đã là phủ định, không thêm don’t.": "Tìm động từ trước: là be hay động từ thường? never, hardly ever đã là phủ định, không thêm don’t."
   },
-  "vstep-a2/6/reading2": {
+  "vstep-a2ft/6/reading2": {
    "Chỉ dựa vào chứng cứ trong bài, không dùng hiểu biết riêng. Từ mới: beans = đậu, full = no, hill = đồi, in a hurry = vội.": "Với mỗi câu, thử chỉ ra dòng làm bạn chọn như vậy. Từ mới: beans = đậu, full = no, hill = đồi, in a hurry = vội."
   },
-  "vstep-a2/7/pron": {
+  "vstep-a2ft/7/pron": {
    "Nghe 2 trọng âm liền nhau là can’t: I CAN’T SWIM. can thì lướt rất nhanh: I can SWIM.": "Nghe nhịp cả câu, đừng chỉ chờ âm /t/. Vỗ tay theo từ được nhấn."
   },
-  "vstep-a2/7/speaking": {
+  "vstep-a2ft/7/speaking": {
    "very well / quite well đứng cuối câu: I can cook quite well.": "Câu có hai phần: làm được việc gì và giỏi đến mức nào. Đọc to từng lựa chọn rồi so với câu mẫu trong bảng."
   },
-  "vstep-a2/7/exam": {
+  "vstep-a2ft/7/exam": {
    "Nghe lần 1 chọn tạm, nghe lần 2 kiểm tra bẫy: cả 3 lựa chọn thường đều được nhắc tới.": "Cả 3 lựa chọn thường đều được nhắc tới. Đừng chọn chỉ vì nghe thấy từ đó."
   },
-  "vstep-a2/8/reading": {
+  "vstep-a2ft/8/reading": {
    "Câu hỏi dùng từ khác bài đọc: very old buildings ↔ 200 years old. Từ mới: narrow = hẹp, souvenir = quà lưu niệm, candle = nến, full moon = trăng tròn.": "Câu hỏi thường dùng từ khác bài đọc. Từ mới: narrow = hẹp, souvenir = quà lưu niệm, candle = nến, full moon = trăng tròn."
   },
-  "vstep-a2/8/writing": {
+  "vstep-a2ft/8/writing": {
    "Việc đang xảy ra dùng tiếp diễn (I’m sitting on the beach), sự thật dùng hiện tại đơn (It rains a lot here).": "Việc đang xảy ra dùng tiếp diễn (I’m drinking coffee by the lake), sự thật dùng hiện tại đơn (It rains a lot here)."
   },
-  "vstep-a2/8/vocab2": {
+  "vstep-a2ft/8/vocab2": {
    "Khi học từ mới, ghi luôn loại từ: greedy (adj), carry (v), island (n).": "Khi học từ mới, ghi luôn loại từ: happy (adj), eat (v), river (n)."
   },
-  "vstep-a2/8/exam": {
+  "vstep-a2ft/8/exam": {
    "Tìm danh từ ở câu phía trước rồi thay thử vào: câu có nghĩa thì đúng.": "Hỏi trước: từ này chỉ người hay vật, một hay nhiều?"
   },
-  "vstep-a2/8/pron": {
+  "vstep-a2ft/8/pron": {
    "Chỉ museum, cathedral, pagoda, hotel không nhấn âm đầu. Các từ còn lại nhấn âm đầu.": "Đọc to từng từ, thử nhấn từng âm tiết. Đa số nhấn âm đầu, có vài từ khác."
   },
-  "vstep-a2/9/vocab": {
+  "vstep-a2ft/9/vocab": {
    "Đa số thêm -th. Nhớ riêng: first, second, third, fifth, eighth, ninth, twelfth, twentieth.": "Đa số thêm -th. Có vài số đổi cả chính tả, viết ra giấy rồi hãy trả lời."
   },
-  "vstep-a2/9/grammar": {
+  "vstep-a2ft/9/grammar": {
    "like, love, hate, don’t mind đi với V-ing hoặc danh từ: I like dancing. I like music.": "Nhìn các ví dụ trước. Động từ đứng sau like, love, hate có điểm gì chung?"
   },
-  "vstep-a2/9/pron": {
+  "vstep-a2ft/9/pron": {
    "music, student, new, beautiful đều có âm /j/ ẩn trước /uː/: /ˈmjuːzɪk/, không phải “mu-zích”.": "Có từ không viết chữ y mà vẫn có âm /j/. Nghe kỹ ngay trước nguyên âm /uː/."
   },
-  "vstep-a2/10/grammar": {
+  "vstep-a2ft/10/grammar": {
    "Năm sinh luôn dùng was / were born: I was born in 2005.": "Nhìn chủ ngữ để chọn was hay were. Nói năm sinh cũng dùng quá khứ."
   },
-  "vstep-a2/10/pron": {
+  "vstep-a2ft/10/pron": {
    "Chỉ đọc /ɪd/ khi gốc từ kết thúc bằng âm /t/ hoặc /d/: wanted, needed.": "Chỉ đọc /ɪd/ khi gốc từ kết thúc bằng âm /t/ hoặc /d/. Nhìn gốc từ trước, đuôi sau."
   },
-  "vstep-a2/10/vocab2": {
+  "vstep-a2ft/10/vocab2": {
    "last week không có the. Khoảng thời gian + ago: two days ago.": "last month không có the. Khoảng thời gian + ago: three days ago."
   },
-  "vstep-a2/10/writing": {
+  "vstep-a2ft/10/writing": {
    "Chỉ dùng was / were và động từ có quy tắc: lived, moved, worked, studied, married, opened, retired.": "Chỉ dùng was / were và động từ có quy tắc. Viết xong, kiểm tra đuôi -ed ở từng câu."
   },
-  "vstep-a2/10/exam": {
+  "vstep-a2ft/10/exam": {
    "Ghi nhanh 4–5 việc theo thứ tự trước khi viết. Sau First, After that, Finally có dấu phẩy.": "Ghi nhanh 4–5 việc theo thứ tự trước khi viết. Sau từ nối ở đầu câu có dấu phẩy."
   },
-  "vstep-a2/13/grammar": {
+  "vstep-a2ft/13/grammar": {
    "Mỗi ngày học 5 động từ, đọc to cả 2 dạng: go – went.": "Mỗi ngày học 5 động từ, đọc to cả 2 dạng: begin – began."
   },
-  "vstep-a2/13/vocab": {
+  "vstep-a2ft/13/vocab": {
    "Đừng dịch từng chữ: đi tắm = have a shower, về đến nhà = get home.": "Đừng dịch từng chữ. Học cả cụm động từ + danh từ và đọc to cả cụm."
   },
-  "vstep-a2/13/pron": {
+  "vstep-a2ft/13/pron": {
    "said đọc /sed/, read (quá khứ) đọc /red/. did you đọc nhanh thành /dɪdʒə/.": "Đừng đoán cách đọc theo chữ viết. Nghe rồi nhại lại. did you đọc nhanh thành /dɪdʒə/."
   },
-  "vstep-a2/13/practice2": {
+  "vstep-a2ft/13/practice2": {
    "Đừng viết thẳng happy, sad, nervous. Hãy đưa bằng chứng để người đọc tự đoán.": "Đừng viết thẳng tên cảm xúc. Hãy đưa bằng chứng để người đọc tự đoán."
   },
-  "vstep-a2/13/grammar2": {
+  "vstep-a2ft/13/grammar2": {
    "Who là chủ ngữ thì không dùng did: Who came to dinner?": "Who là chủ ngữ thì không dùng did: Who called you?"
   },
-  "vstep-a2/14/grammar": {
+  "vstep-a2ft/14/grammar": {
    "“Có cái gì ở đâu” → there is / there are, không dùng have: There’s a park near my house.": "“Có cái gì ở đâu” → there is / there are, không dùng have: There’s a cat on the roof."
   },
-  "vstep-a2/14/pron": {
+  "vstep-a2ft/14/pron": {
    "there = their = they’re, here = hear, where = wear: khác nghĩa nhưng đọc giống nhau.": "Có những từ viết khác, nghĩa khác mà đọc giống nhau. Đọc to rồi so."
   },
-  "vstep-a2/14/vocab2": {
+  "vstep-a2ft/14/vocab2": {
    "into = đi vào trong, in = ở trong. Qua cửa → through, qua đường → across.": "Hình dung hướng đi: vào trong, băng qua hay xuyên qua? Vẽ mũi tên cho dễ nhớ."
   },
-  "vstep-a2/14/pron2": {
+  "vstep-a2ft/14/pron2": {
    "Khi chép từ mới, gạch chéo chữ câm: listen gạch t, island gạch s, talk gạch l.": "Khi chép từ mới, gạch chéo chữ câm để nhớ."
   },
-  "vstep-a2/14/exam": {
+  "vstep-a2ft/14/exam": {
    "1 phút chuẩn bị: chỉ ghi 6–8 từ khoá theo 3 câu hỏi, không viết câu.": "Một phút chuẩn bị rất ngắn. Ghi sao cho lúc nói chỉ cần liếc qua là nhớ ý."
   },
-  "vstep-a2/14/practice3": {
+  "vstep-a2ft/14/practice3": {
    "Tiêu đề gồm 2 tính từ tốt + vị trí: Light, quiet flat near the river.": "Tiêu đề nên ngắn, đọc xong là biết phòng có gì hay và ở đâu."
   },
-  "vstep-a2/15/pron": {
+  "vstep-a2ft/15/pron": {
    "ea hay đọc /iː/, nhưng bread, breakfast, healthy đọc /e/. Gặp từ mới thì tra từ điển.": "ea hay đọc /iː/, nhưng có vài từ khác. Gặp từ mới thì tra từ điển."
   },
-  "vstep-a2/15/pron2": {
+  "vstep-a2ft/15/pron2": {
    "/ʃ/ chu môi như khi nói “suỵt”. sugar, sure, special, delicious đều đọc /ʃ/.": "/ʃ/ chu môi như khi nói “suỵt”. Có từ viết s mà vẫn đọc /ʃ/."
   },
-  "vstep-a2/15/practice3": {
+  "vstep-a2ft/15/practice3": {
    "Bữa ăn đáng nhớ luôn có một chi tiết đặc biệt: trời mưa, một người bạn, một lời nói.": "Bữa ăn đáng nhớ thường có một chi tiết đặc biệt. Tìm chi tiết đó trong bài mẫu."
   },
-  "vstep-a2/16/vocab": {
+  "vstep-a2ft/16/vocab": {
    "Có số đứng trước thì không thêm -s: two hundred, six million. Tiếng Anh viết 2,500 (dấu phẩy).": "Có số đứng trước thì không thêm -s: two hundred, six million. Tiếng Anh viết 7,000 (dấu phẩy)."
   },
-  "vstep-a2/16/pron": {
+  "vstep-a2ft/16/pron": {
    "Đọc nhẹ -er và than, nhấn vào tính từ và hai thứ được so sánh.": "Nghe nhịp của cả câu: từ nào rõ, từ nào lướt?"
   },
-  "vstep-a2/16/grammar2": {
+  "vstep-a2ft/16/grammar2": {
    "So sánh nhất luôn có the, và dùng in với nơi chốn: the biggest city in Vietnam.": "So sánh nhất thường có the, và dùng in với nơi chốn: the oldest school in my town."
   },
-  "vstep-a2/16/pron2": {
+  "vstep-a2ft/16/pron2": {
    "Đọc chậm và nghe rõ /st/ ở cuối: biggest, không đọc thành bigger.": "Nghe kỹ cuối từ: có /st/ hay không là hai nghĩa khác nhau."
   },
-  "vstep-a2/16/vocab2": {
+  "vstep-a2ft/16/vocab2": {
    "Ghép từ với một nơi có thật bạn biết: Long Biên Bridge, Bến Thành Market.": "Ghép mỗi từ với một nơi có thật ở quê bạn cho dễ nhớ."
   },
-  "vstep-a2/16/exam": {
+  "vstep-a2ft/16/exam": {
    "Nói lựa chọn ngay câu đầu. 1 phút chuẩn bị: kẻ 3 cột, ghi + và − cho mỗi phương án.": "1 phút chuẩn bị: kẻ 3 cột, ghi + và − cho mỗi phương án."
   },
-  "vstep-a2/16/writing": {
+  "vstep-a2ft/16/writing": {
    "Mọi câu trong đoạn phải nói về câu chủ đề. Câu lạc đề thì bỏ.": "Đọc lại từng câu và hỏi: câu này có giúp gì cho câu chủ đề không?"
   },
-  "vstep-a2/17/grammar2": {
+  "vstep-a2ft/17/grammar2": {
    "next week, không có the. in two weeks = hai tuần nữa. Cụm thời gian đặt cuối câu.": "next year, không có the. in three days = ba ngày nữa. Cụm thời gian thường đặt cuối câu."
   },
-  "vstep-a2/17/vocab": {
+  "vstep-a2ft/17/vocab": {
    "Học cả cụm: book a flight, rent a motorbike, stay in a homestay.": "Nhìn danh từ đứng sau rồi mới chọn động từ. Học cả cụm."
   },
-  "vstep-a2/17/vocab2": {
+  "vstep-a2ft/17/vocab2": {
    "Tên chất bài luôn có -s: the king of hearts.": "Tên chất bài luôn có -s."
   },
-  "vstep-a2/17/pron": {
+  "vstep-a2ft/17/pron": {
    "heart đọc /hɑːt/ như trong “car”. early, learn, earth đọc /ɜː/.": "ear có nhiều cách đọc. Đọc to từng từ rồi mới xếp nhóm."
   },
-  "vstep-a2/17/practice2": {
+  "vstep-a2ft/17/practice2": {
    "Không viết tắt (I am, do not). Dear Sir or Madam → Yours faithfully.": "Thư trang trọng không viết tắt. Lời kết phụ thuộc vào lời chào: bạn có biết tên người nhận không?"
   },
-  "vstep-a2/18/grammar": {
+  "vstep-a2ft/18/grammar": {
    "Tính từ đi với danh từ: a careful driver. Trạng từ đi với động từ: He drives carefully.": "Tính từ đi với danh từ: a beautiful song. Trạng từ đi với động từ: She sings beautifully."
   },
-  "vstep-a2/18/pron2": {
+  "vstep-a2ft/18/pron2": {
    "to đọc nhẹ, nhanh: /tə/, không phải /tuː/.": "Nghe nhịp cả câu. Từ nhỏ thường lướt, từ mang nghĩa mới rõ."
   },
-  "vstep-a2/18/reading": {
+  "vstep-a2ft/18/reading": {
    "Nghe trước, đọc sau. Mỗi người nói 2 điều; tìm cách nói khác: late = at 10 p.m., eat out = in restaurants.": "Nghe trước, đọc sau. Mỗi người nói 2 điều. Câu hỏi thường dùng cách nói khác bài."
   },
-  "vstep-a2/19/grammar2": {
+  "vstep-a2ft/19/grammar2": {
    "been to = đã từng đến. Có thời gian cụ thể (last week) thì dùng quá khứ đơn.": "Hỏi trước: câu có nói rõ khi nào không? Nói rõ thì dùng quá khứ đơn, chỉ kể “đã từng” thì dùng hiện tại hoàn thành."
   },
-  "vstep-a2/19/vocab2": {
+  "vstep-a2ft/19/vocab2": {
    "Học bộ ba, đọc to cả 3 dạng: see – saw – seen.": "Học bộ ba, đọc to cả 3 dạng: begin – began – begun."
   },
-  "vstep-a2/20/pron": {
+  "vstep-a2ft/20/pron": {
    "done và won có âm /ʌ/ như up. read ở dạng 2 và 3 đọc /red/.": "Đừng đoán theo chữ viết. Đọc to rồi so với từ khoá."
   },
-  "vstep-a2/20/exam": {
+  "vstep-a2ft/20/exam": {
    "Tìm từ đồng nghĩa: price → costs, begins → starts.": "Bài đọc thường dùng từ đồng nghĩa với phiếu. Ví dụ: begins → starts."
   },
-  "vstep-a2/23/practice": {
+  "vstep-a2ft/23/practice": {
    "Viết trước, nghỉ 5 phút, rồi Nói. Làm một mạch, xong mới xem bài mẫu.": "Làm một mạch, xong mới xem bài mẫu."
   },
-  "vstep-a2/23/writing2": {
+  "vstep-a2ft/23/writing2": {
    "Làm trong 10 phút. Đủ 3 ý, có lời chào và tên.": "Làm trong 10 phút. Viết đủ các ý đề hỏi, có lời chào và tên."
   },
-  "vstep-a2/23/speaking2": {
+  "vstep-a2ft/23/speaking2": {
    "1 phút vẽ sơ đồ 3 nhánh, rồi nói 2 phút. Cách làm: Buổi 18 Phần 12.": "1 phút vẽ sơ đồ theo thẻ, rồi nói 2 phút. Cách làm: Buổi 18 Phần 12."
   },
-  "vstep-a2/23/practice2": {
+  "vstep-a2ft/23/practice2": {
    "Chọn 1 ý tốt nhất, nói vì sao, và vì sao không chọn 2 ý còn lại.": "Nêu lựa chọn rõ ngay từ đầu. Nói đến phương án nào cũng kèm một lý do."
   },
-  "vstep-a2/24/minitest": {
+  "vstep-a2ft/24/minitest": {
    "Lấy điểm ở Buổi 22 và 23. Mỗi kỹ năng chỉ chọn 1 lỗi để sửa trước.": "Lấy điểm ở Buổi 22 và 23 ra trước khi bắt đầu. Xem lại ghi chú lỗi của hai buổi đó."
   }
  }

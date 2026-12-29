@@ -8,7 +8,7 @@
 (function (A) {
   const G = window.ITTS_GOI || {}, st = {}, T = (k, d) => (A.UI_TEXT || {})[k] || d;
   let waits = [], failed = false;
-  const MAIN = () => A.MAIN_COURSE || 'vstep-b1', ten = (cid) => (cid === MAIN() ? 'main' : cid); /* mã khóa → tên gói */
+  const MAIN = () => A.MAIN_COURSE || 'vstep-b1ft', ten = (cid) => (cid === MAIN() ? 'main' : cid); /* mã khóa → tên gói */
   const khung = (k) => { const L = k === 'main' ? A.VSTEP_SESSIONS : (A.COURSE_SESSIONS || {})[k]; return !!(L && L.__stub); };
   /* Gói đã có (hoặc không cần tải: admin đã xuất bản nội dung riêng cho khóa đó) */
   const co = (k) => (k === 'sau' || k === 'hoc' || k === 'khotu' || k === 'khochep' || k === 'de' || k === 'react' || k === 'man' ? !G[k] || st[k] === 'ok' : !khung(k));

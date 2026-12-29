@@ -28,7 +28,7 @@ DE=""; for i in 1 2; do LAI= scripts/olms/tai-de.sh "$TMP/olms" && DE=1 && break
 lay_de() { : > "$TMP/de.log"; : > "$TMP/bao-de.md"; [ -n "$DE" ] || return 0; node scripts/olms/de.js "$TMP/olms" --bao "$TMP/bao-de.md" "$@" > "$TMP/de.log" 2>&1 || true; grep -v '^SO_DOI' "$TMP/de.log" | tail -20; }
 node scripts/olms/chuyen.js "$TMP/olms" --xuat "$TMP/gen.json" > "$TMP/chuyen.log" || { tail -5 "$TMP/chuyen.log"; hong "Chuyển nội dung OLMS sang dạng của app bị lỗi."; }
 # Mã nguồn không còn giữ bài thì bài nằm trong PostgreSQL: lấy ra file, gộp, kiểm, rồi ghi lại vào database. Mục đã sửa trong admin thì giữ nguyên
-KHO=""; git fetch -q origin main; git cat-file -e origin/main:src/js/data/sessions-vstep-b1.js 2>/dev/null || KHO=1
+KHO=""; git fetch -q origin main; git cat-file -e origin/main:src/js/data/sessions-vstep-b1ft.js 2>/dev/null || KHO=1
 lay_bai() { [ -z "$KHO" ] || LAI_BAI=1 scripts/lay-bai.sh || hong "Không lấy được bài từ database (kiểm ô bí mật URL_DATABASE)."; }
 if [ -n "${XEM:-}" ]; then lay_bai; node scripts/olms/cap-nhat.js "$TMP/gen.json" --bao "$TMP/bao.md"; node scripts/olms/kho.js "$TMP/olms" --bao "$TMP/bao-kho.md"; lay_de --xem; cat "$TMP/bao.md" "$TMP/bao-kho.md" "$TMP/bao-de.md" >> "$SUM"; bao "Lượt xem thử, chưa ghi gì."; exit 0; fi
 

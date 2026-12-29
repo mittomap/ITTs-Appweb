@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu e50621a048f8aa69 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu fd7746fd5c3fae06 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -926,7 +926,7 @@
         className: "qtr-btn ghost sm",
         target: "_blank",
         rel: "noopener",
-        href: chuoi`${PV + "?hints=lai&tour=0#/khoa-hoc/" + (A.MAIN_COURSE || "vstep-b1")}/buoi-1/phan-1`,
+        href: chuoi`${PV + "?hints=lai&tour=0#/khoa-hoc/" + (A.MAIN_COURSE || "vstep-b1ft")}/buoi-1/phan-1`,
         children: [
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_html3.Html, { h: Qt.IC.ext }),
           " Xem thử mẹo"
@@ -4115,7 +4115,7 @@
         const si = Qt.W.VSTEP_SESSIONS.findIndex((x2) => x2.id === p[1]), ses = Qt.W.VSTEP_SESSIONS[si];
         return ses ? {
           w: `Bài ${ses.no} · Phần ${+p[2] + 1} · ${A.sttMan && ses.parts[p[2]] ? "Câu " + A.sttMan(ses.parts[p[2]], parseInt(p[3], 10), +p[3].split(".")[1] || 0) : ""}`,
-          ed: `#/soan/khoa-hoc/${A.MAIN_COURSE || "vstep-b1"}/${si}/${p[2]}/${parseInt(p[3], 10)}`,
+          ed: `#/soan/khoa-hoc/${A.MAIN_COURSE || "vstep-b1ft"}/${si}/${p[2]}/${parseInt(p[3], 10)}`,
           app: A.url.lesson(p[1], +p[2])
         } : null;
       }

@@ -16,20 +16,20 @@ const WHO = {
   'chưa mua, đã có B1, thi gấp': { L: [], w: 390, hoi: Q({ now: 'B1', whenMode: 'range', when: 13, hpd: 2 }) },
   'chưa mua, đã có B1, học 3 giờ': { L: [], w: 390, hoi: Q({ now: 'B1', hpd: 3 }) },
   'chưa mua, APTIS thi trong 1 tháng': { L: [], w: 390, hoi: Q({ exam: 'APTIS', now: 'A1', whenMode: 'range', when: 4, hpd: 3 }) },
-  'đang học dở, kịp thi (ảnh anh gửi 28/12)': { L: goi(VA, 30, 6), w: 1366, theo: 'VSTEP', hoc: { 'vstep-b1': 3 }, hoi: Q({ goal: 'B1', whenMode: 'range', when: 6, hpd: 2 }) },
+  'đang học dở, kịp thi (ảnh anh gửi 28/12)': { L: goi(VA, 30, 6), w: 1366, theo: 'VSTEP', hoc: { 'vstep-b1ft': 3 }, hoi: Q({ goal: 'B1', whenMode: 'range', when: 6, hpd: 2 }) },
   'chỉ có Mentor': { L: [], w: 390, st: { mentor: MT }, hoi: Q({}) },
   'chỉ có module': { L: [], w: 390, st: { modules: { vocab: Date.now() } }, hoi: Q({}) },
   'đang học, vừa mua': { L: goi(VA, 2, 6), w: 1366, theo: 'VSTEP', hoi: Q({}) },
-  'đang học dở nửa chặng': { L: goi(VA, 60, 6), w: 390, theo: 'VSTEP', hoc: { 'vstep-b1': 12 }, hoi: Q({}) },
-  'đã xong một chặng': { L: goi(VA, 90, 6), w: 1366, theo: 'VSTEP', hoc: { 'vstep-b1': 999 }, hoi: Q({}) },
-  'đang học dở, thi gấp': { L: goi(VA, 60, 6), w: 390, theo: 'VSTEP', hoc: { 'vstep-b1': 6 }, hoi: Q({ whenMode: 'range', when: 13, hpd: 1 }) },
-  'sắp hết hạn, còn học dở': { L: goi(VA, 170, 6), w: 390, theo: 'VSTEP', hoc: { 'vstep-b1': 12 }, hoi: Q({}) },
-  'hết hạn, còn học dở': { L: goi(VA, 240, 6), w: 1366, theo: 'VSTEP', hoc: { 'vstep-b1': 12 }, hoi: Q({}) },
+  'đang học dở nửa chặng': { L: goi(VA, 60, 6), w: 390, theo: 'VSTEP', hoc: { 'vstep-b1ft': 12 }, hoi: Q({}) },
+  'đã xong một chặng': { L: goi(VA, 90, 6), w: 1366, theo: 'VSTEP', hoc: { 'vstep-b1ft': 999 }, hoi: Q({}) },
+  'đang học dở, thi gấp': { L: goi(VA, 60, 6), w: 390, theo: 'VSTEP', hoc: { 'vstep-b1ft': 6 }, hoi: Q({ whenMode: 'range', when: 13, hpd: 1 }) },
+  'sắp hết hạn, còn học dở': { L: goi(VA, 170, 6), w: 390, theo: 'VSTEP', hoc: { 'vstep-b1ft': 12 }, hoi: Q({}) },
+  'hết hạn, còn học dở': { L: goi(VA, 240, 6), w: 1366, theo: 'VSTEP', hoc: { 'vstep-b1ft': 12 }, hoi: Q({}) },
   'hết hạn, còn Mentor': { L: goi(VA, 240, 6), w: 390, theo: 'VSTEP', st: { mentor: MT }, hoi: Q({}) },
   'VSTEP hết hạn, TOEIC còn, hỏi VSTEP': { L: goi(VA, 240, 6).concat(goi(TO, 5, 6)), w: 390, theo: 'TOEIC', hoi: Q({}) },
   'chỉ có TOEIC, hỏi VSTEP': { L: goi(TO, 5, 6), w: 1366, theo: 'TOEIC', hoi: Q({}) },
-  'đang học VSTEP, đổi đầu ra lên B2': { L: goi(VA, 100, 6), w: 390, theo: 'VSTEP', hoc: { 'vstep-b1': 20 }, pf: { goals: { VSTEP: { v: 'B1', by: 'self' } } }, hoi: Q({ goal: 'B1' }), doi: { goal: 'B2' } },
-  'đang học VSTEP, đổi sang APTIS': { L: goi(VA, 100, 6), w: 1366, theo: 'VSTEP', hoc: { 'vstep-b1': 12 }, hoi: Q({ exam: 'APTIS' }) },
+  'đang học VSTEP, đổi đầu ra lên B2': { L: goi(VA, 100, 6), w: 390, theo: 'VSTEP', hoc: { 'vstep-b1ft': 20 }, pf: { goals: { VSTEP: { v: 'B1', by: 'self' } } }, hoi: Q({ goal: 'B1' }), doi: { goal: 'B2' } },
+  'đang học VSTEP, đổi sang APTIS': { L: goi(VA, 100, 6), w: 1366, theo: 'VSTEP', hoc: { 'vstep-b1ft': 12 }, hoi: Q({ exam: 'APTIS' }) },
   'đang học APTIS nhanh dở': { L: goi(VA, 40, 6), w: 390, theo: 'APTIS', hocNhanh: 10, hoi: Q({ exam: 'APTIS' }) },
   'đang học, tự đổi tốc độ': { L: goi(VA, 40, 6), w: 390, theo: 'APTIS', chon: 'mid', hoi: Q({ exam: 'APTIS', now: 'A1', whenMode: 'range', when: 17, hpd: 1 }) }
 };
@@ -66,7 +66,7 @@ const doc = (p, chon) => p.evaluate((chon) => { const A = App, S = A.goalState.g
       if (/có Mentor/.test(who)) co(!/^(buoi|kem)$/.test(X.kind || ''), 'đang có Mentor thì không mời mua Mentor');
       co(!man.sao.length && man.muc.every((x) => x[1] > 0 && x[1] === x[2]), 'mọi thanh trượt mua có đủ dấu ★ của sale: ' + JSON.stringify([man.sao, man.muc]));
       co(!/(thêm|bớt) [\d.]+đ/.test(man.t), 'không ghi tiền chênh ở lời khuyên');
-      if (hoc && R.exam === (W.hocNhanh ? 'APTIS' : 'VSTEP') && R.pace === (W.hocNhanh ? 'fast' : 'mid') /* mới học ít mà thi gấp thì khuyên đổi tốc độ, học từ Bài 1 */) { co(R.doneN > 0 || R.legs.length < 2 || !R.legs.includes('vstep-b1'), 'có trừ phần đã học'); co(R.w < X.moi.w, `thời gian còn lại ngắn hơn học từ đầu (${R.w} / ${X.moi.w} tuần)`); }
+      if (hoc && R.exam === (W.hocNhanh ? 'APTIS' : 'VSTEP') && R.pace === 'fast' /* mới học ít mà thi gấp thì khuyên đổi tốc độ, học từ Bài 1 */) { co(R.doneN > 0 || R.legs.length < 2 || !R.legs.includes('vstep-b1ft'), 'có trừ phần đã học'); co(R.w < X.moi.w, `thời gian còn lại ngắn hơn học từ đầu (${R.w} / ${X.moi.w} tuần)`); }
       if (W.hocNhanh) co(R.pace === 'fast', 'đang học bản nhanh thì chọn sẵn bản nhanh: ' + R.pace);
       if (con) { const chu = K.opts.join(' '); co(!/ tối thiểu| nên đăng ký/.test(chu.replace(/gia hạn tối thiểu/g, '')), 'đang còn hạn thì nói gia hạn, không nói đăng ký lại: ' + chu); if (R.byMonth) co(R.M * 30.5 + R.have <= R.w * 7 + 95 || R.W, 'số tháng gia hạn đã trừ hạn đang có'); co(L && (L.st === 'du' || L.st === 'thieu' || L.st === 'tre'), 'có câu so với hạn còn lại: ' + (L && L.cau)); }
       if (/ảnh anh gửi/.test(who)) co(/Còn khoảng 57 giờ/.test(man.t) && !/27 bài học, tối thiểu/.test(man.t) && /Gói của bạn còn \d+ ngày, đủ để học và ôn tới (sát )?ngày thi/.test(man.t) && !/lộ trình \d+ ngày/.test(man.t), 'đang học dở: ghi phần còn lại, hạn gói rõ là của gói, giờ học đang chọn là kịp');

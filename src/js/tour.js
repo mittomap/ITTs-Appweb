@@ -75,9 +75,9 @@
   A.TOUR_PAGES = {
     home: { name: 'Trang chủ (tour chính)', re: /^#\/?$/, go: () => '#/' },
     courses: { name: 'Danh sách khóa học', re: /^#\/khoa-hoc$/, go: () => '#/khoa-hoc' },
-    course: { name: 'Trang một khóa học', re: /^#\/khoa-hoc\/[\w-]+$/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') },
-    mistakes: { name: 'Sổ câu sai của khóa', re: /^#\/khoa-hoc\/[\w-]+\/so-cau-sai/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/so-cau-sai' },
-    lesson: { name: 'Trong bài học', re: /^#\/khoa-hoc\/[\w-]+\/buoi-\d+/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/buoi-1' },
+    course: { name: 'Trang một khóa học', re: /^#\/khoa-hoc\/[\w-]+$/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1ft') },
+    mistakes: { name: 'Sổ câu sai của khóa', re: /^#\/khoa-hoc\/[\w-]+\/so-cau-sai/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1ft') + '/so-cau-sai' },
+    lesson: { name: 'Trong bài học', re: /^#\/khoa-hoc\/[\w-]+\/buoi-\d+/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1ft') + '/buoi-1' },
     practice: { name: 'Luyện tập', re: /^#\/luyen-tap(\/kho-de-[\w-]+)?$/, go: () => '#/luyen-tap' },
     mock: { name: 'Thi thử', re: /^#\/thi-thu(\/kho-de-[\w-]+)?$/, go: () => '#/thi-thu' },
     titles: { name: 'Danh hiệu (Hồ sơ)', re: /^#\/ho-so\/danh-hieu$/, go: () => '#/ho-so/danh-hieu' },

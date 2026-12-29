@@ -25,7 +25,7 @@ const ANH = {
   'luyen-tap-vstep': { duong: de('vstep-bai-doc-01-1'), vao: bam(/^\s*Câu\shỏi/), cham: true }, 'luyen-tap-aptis': { duong: de('aptis-bon-nguoi-01'), vao: bam(/^\s*Câu\shỏi/), cham: true },
   'luyen-tap-toeic': { duong: tong('TOEIC'), vao: bam(/Điền\scâu/), cham: true },
   'thi-thu-vstep': { duong: thi('mock-olms-v05'), vao: bam(/Bắt\sđầu\sthi|Làm\slại|Thi\slại/) }, 'thi-thu-aptis': { duong: thi('mock-olms-a05'), vao: bam(/Bắt\sđầu\sthi|Làm\slại|Thi\slại/) }, 'thi-thu-toeic': { duong: thi('mock-toeic-1'), vao: bam(/Bắt\sđầu\sthi|Làm\slại|Thi\slại/) },
-  'so-cau-sai': { duong: "'#/khoa-hoc/vstep-b1/so-cau-sai'", toi: '.card:has(.ws-card)', cach: 12 },
+  'so-cau-sai': { duong: "'#/khoa-hoc/vstep-b1ft/so-cau-sai'", toi: '.card:has(.ws-card)', cach: 12 },
 };
 const san = (p) => p.waitForFunction(() => window.App && App.curView && (!App.goiCo || ['hoc', 'sau', 'de'].every((k) => App.goiCo(k))), null, { timeout: 45000 });
 

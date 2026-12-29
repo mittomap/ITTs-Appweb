@@ -6,12 +6,12 @@
    Trang tính từ 0, theo số trang TRƯỚC khi bỏ. */
 const BO = {
   'aptis-a2ft/1/listening': [0], 'aptis-a2ft/1/vocab2': [0], 'aptis-a2ft/2/vocab2': [9, 12], 'aptis-a2ft/3/vocab': [18], 'aptis-a2ft/3/practice': [0], 'aptis-a2ft/7/exam2': [0], 'aptis-a2ft/9/vocab2': [0],
-  'vstep-b1/13/listening': [0, 1], 'vstep-b1/13/practice': [0], 'vstep-b1/13/exam2': [0, 1], 'vstep-b1/14/listening': [0]
+  'vstep-b1ft/13/listening': [0, 1], 'vstep-b1ft/13/practice': [0], 'vstep-b1ft/13/exam2': [0, 1], 'vstep-b1ft/14/listening': [0]
 };
 /* bước 5: đích: nguồn, trang tính từ 0 sau bước 1–4 */
 const GAN = {
-  'vstep-a2/9/exam2': { 1: 0, 2: 0 }, 'vstep-a2/15/practice2': { 1: 0 }, 'vstep-a2/16/writing': { 1: 0 }, 'vstep-a2/17/practice2': { 1: 0 }, 'vstep-a2/24/practice5': { 1: 0 },
-  'vstep-b1/3/reading': { 0: 1 }, 'vstep-b1/6/exam3': { 1: 'exam2/1' }, 'vstep-b1/16/writing': { 1: 0 }, 'vstep-b1/19/writing2': { 1: 0, 2: 0, 4: 0 }, 'vstep-b1/24/writing2': { 1: 0, 4: 0 },
+  'vstep-a2ft/9/exam2': { 1: 0, 2: 0 }, 'vstep-a2ft/15/practice2': { 1: 0 }, 'vstep-a2ft/16/writing': { 1: 0 }, 'vstep-a2ft/17/practice2': { 1: 0 }, 'vstep-a2ft/24/practice5': { 1: 0 },
+  'vstep-b1ft/3/reading': { 0: 1 }, 'vstep-b1ft/6/exam3': { 1: 'exam2/1' }, 'vstep-b1ft/16/writing': { 1: 0 }, 'vstep-b1ft/19/writing2': { 1: 0, 2: 0, 4: 0 }, 'vstep-b1ft/24/writing2': { 1: 0, 4: 0 },
   'aptis-a2ft/2/vocab': { 14: 13 }, 'aptis-a2ft/3/vocab2': { 14: 13 }, 'aptis-a2ft/4/vocab': { 4: 3, 5: 3, 12: 11, 13: 11 }, 'aptis-a2ft/4/vocab2': { 7: 6, 15: 0 }, 'aptis-a2ft/5/pron': { 1: 0, 3: 0, 4: 0 }, 'aptis-a2ft/5/vocab': { 5: 4, 7: 6 },
   'aptis-a2ft/6/vocab': { 10: 9, 11: 9 }, 'aptis-a2ft/6/vocab2': { 6: 5 }, 'aptis-a2ft/6/homework': { 8: 7 }, 'aptis-a2ft/7/vocab2': { 1: 0, 4: 3, 7: 3 }, 'aptis-a2ft/8/vocab': { 1: 0, 5: 4, 9: 8 }, 'aptis-a2ft/8/pron': { 1: 0, 4: 0 },
   'aptis-a2ft/9/vocab': { 10: 9, 11: 9 }, 'aptis-a2ft/10/pron': { 1: 5, 2: 5 }, 'aptis-a2ft/13/grammar': { 4: 3 }, 'aptis-a2ft/16/practice': { 1: 0 }, 'aptis-a2ft/19/practice': { 1: 0 }
@@ -76,7 +76,7 @@ module.exports = (R, log) => {
   /* 0. VSTEP B1, B2: buổi đánh số bài 1, 2, 3... liền nhau thì bài N trên OLMS = Phần N trong app, nên đổi "bài 8" thành "Phần 8" (dấu \u2060 giữ số khỏi luật "phần trước" ở CUT, bỏ ở cuối).
      Số 1–4 chỉ đổi khi rõ là phần của buổi ("cụm từ ở bài 4", "học ở bài 3"). Không đụng "Phần 1–4" của đề thi, "bài đọc 3–4", "thân bài 2" */
   const walk = (o, f) => { if (Array.isArray(o)) o.forEach((x, i) => { if (typeof x === 'string') o[i] = f(x); else walk(x, f); }); else if (o && typeof o === 'object') Object.keys(o).forEach((k) => { if (k[0] === '_' || k === 'audio' || k === 'img' || k === 'key') return; if (typeof o[k] === 'string') o[k] = f(o[k]); else walk(o[k], f); }); };
-  Object.keys(R).filter((c) => /^(?:vstep-(?:a2|b[12])|aptis-b1ft)$/.test(c)).forEach((c) => R[c].forEach((s) => {
+  Object.keys(R).filter((c) => /^(?:vstep-(?:a2|b[12])ft|aptis-b1ft)$/.test(c)).forEach((c) => R[c].forEach((s) => {
     if (!s.parts.every((p, i) => p.key === 'homework' || p._n === i + 1)) return;
     const n = s.parts.length, SO = /(?<![\p{L}\d]|mở )(?:[Bb]ài|[Pp]hần) (\d{1,2})(?:[a-h](?![\p{L}\d]))?(?:(–| và (?:bài |phần )?)(\d{1,2}))?(?!\d|[.:]\d|[%/]| từ(?! vựng)| phút| câu| ô(?!n))/gu;
     const f = (x) => (/^Mốc bài/.test(x) ? x.replace(/(Mốc|làm lại) bài (\d+)(?:(–| và )(\d+))?/g, (m, a, b, c2, d) => `${a} Phần \u2060${b}${d ? (c2 === '–' ? '–\u2060' : ' và Phần \u2060') + d : ''}`) : x).replace(SO, (m, a, b, d, i, t) => ((Math.max(+a, +d || 0) < 5 && !(/^b/.test(m) && /(?:cụm[^.\n]{0,20} (?:ở|của)|từ (?:ở|của)|học ở|chia 2 lần:|collocation ở|^Mốc|^Tóm tắt) $/.test(t.slice(Math.max(0, i - 40), i)))) || Math.max(+a, +d || 0) > n ? m : 'Phần \u2060' + a + (d ? (b[0] === '–' ? '–\u2060' : ' và Phần \u2060') + d : '')));
@@ -285,7 +285,7 @@ module.exports = (R, log) => {
   Object.keys(R).forEach((c) => walk(R[c], (x) => x.replace(/(mở|đọc|từ|với|xem) transcript/gi, '$1 lời thoại').replace(/🎧 Transcript/g, '🎧 Lời thoại').replace(/(Đặt đồng hồ|Bấm giờ) (?=\d+ phút)/g, 'Làm trong ').replace(/(đặt đồng hồ|bấm giờ) (?=\d+ phút)/g, 'làm trong ').replace(/🕘 Bấm giờ: Reading = /g, '🕘 Thời gian: Reading = ')));
   /* Câu còn mơ hồ, đáp án lộ, tiếng Anh chưa tự nhiên (người chấm nội dung 23/12): [khóa/buổi, chữ cũ, chữ mới], đổi đúng chuỗi trong buổi đó */
   SUA_CHU.forEach(([k, a, b, thay]) => { const [c, n] = k.split('/'), s = (R[c] || []).find((x) => String(x.no) === n); let co = 0; if (s) walk(s.parts, (x) => { if (!x.includes(a)) return x; co++; return x.split(a).join(b); }); if (co && thay) s._thay = 1; if (!co) log('sửa chữ không còn khớp', k + ': ' + a.slice(0, 50)); });
-  Object.keys(R).forEach((c) => R[c].forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => (g.qs || [g]).forEach((q) => { const d = SUA_DE.find(([k, x]) => k === c + '/' + s.no && [q.p, ...(q.opts || [])].includes(x)); if (d) Object.assign(q, d[2]); const w = NHAN_THEM.find(([k, x]) => k === c + '/' + s.no && (q.s || '').includes(x)); if (w && q.blanks) q.blanks[0][1] = [...new Set([...q.blanks[0][1], ...w[2]])]; if (c === 'vstep-b1' && String(s.no) === '5' && q.opts) { if (q.opts[0] === 'fly' && q.opts[1] === 'are flying') q.opts[0] = 'flown'; if (q.p === 'Chọn câu đúng.' && /hiện tại tiếp diễn|lịch tối nay/.test(q.ex || '') && !/be going to/.test(q.ex)) q.p = 'Chọn câu hợp với việc đã hẹn trước.'; } })))));
+  Object.keys(R).forEach((c) => R[c].forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => (g.qs || [g]).forEach((q) => { const d = SUA_DE.find(([k, x]) => k === c + '/' + s.no && [q.p, ...(q.opts || [])].includes(x)); if (d) Object.assign(q, d[2]); const w = NHAN_THEM.find(([k, x]) => k === c + '/' + s.no && (q.s || '').includes(x)); if (w && q.blanks) q.blanks[0][1] = [...new Set([...q.blanks[0][1], ...w[2]])]; if (c === 'vstep-b1ft' && String(s.no) === '5' && q.opts) { if (q.opts[0] === 'fly' && q.opts[1] === 'are flying') q.opts[0] = 'flown'; if (q.p === 'Chọn câu đúng.' && /hiện tại tiếp diễn|lịch tối nay/.test(q.ex || '') && !/be going to/.test(q.ex)) q.p = 'Chọn câu hợp với việc đã hẹn trước.'; } })))));
   /* "Câu 1: …", "Câu 2: …" trùng đúng số thứ tự app tự đánh thì bỏ, không để hiện "1. Câu 1: …" */
   Object.keys(R).forEach((c) => R[c].forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => {
     const Q = g.qs || [], SO = /^Câu (\d+)\s*:\s*/; if (Q.length < 2 || !Q.every((q, i) => (SO.exec(q.p || '') || [])[1] === String(i + 1))) return;
@@ -314,7 +314,7 @@ module.exports = (R, log) => {
   Object.keys(R).forEach((c) => R[c].forEach((s) => s.parts.forEach((p) => { let n = null; p.pages.forEach((g) => {
     if (g.audio) { if (laFile(g.audio)) { n = g; if (!g.script) { const m = p.pages.find((x) => x.audio === g.audio && x.script); if (m && ((g.qs || []).length || g.kind === 'order' || g.kind === 'match')) g.script = m.script; } } else n = null; return; }
     const hoi = g.kind === 'order' || g.kind === 'match' || (g.kind === 'passage' && (g.qs || []).length && !g.qs.some((q) => q.audio)); if (!n || !hoi || KHONG_NGHE.test(g.title || '')) return;
-    if ((!/^listening/.test(p.key) || c === 'vstep-a2' || /Kỹ năng/.test(g.title || '')) && !DAN_NGHE.test(g.p || '')) return;
+    if ((!/^listening/.test(p.key) || c === 'vstep-a2ft' || /Kỹ năng/.test(g.title || '')) && !DAN_NGHE.test(g.p || '')) return;
     g.audio = n.audio; const m = p.pages.find((x) => x.audio === n.audio && x.script); if (m) g.script = m.script;
     if (g.kind === 'passage' && !g.p && !g.title && g.qs.every((q) => q.kind === 'mc')) g.p = 'Nghe lại rồi chọn đáp án đúng.';
   }); })));
@@ -340,14 +340,14 @@ const moiCau = (R, f) => Object.keys(R).forEach((c) => R[c].forEach((s) => s.par
 module.exports.clean = clean;
 /* Các phần có luật theo số trang: bài gốc đổi thì luật có thể lệch, cap-nhat.js giữ bản trong app và báo */
 module.exports.fixed = new Set([BO, GAN, TR].flatMap(Object.keys).concat(Object.entries(GAN).flatMap(([k, m]) => Object.values(m).filter((v) => typeof v === 'string').map((v) => k.replace(/[^/]+$/, v.split('/')[0])))));
-const NHAN_THEM = [['vstep-b1/9', 'Did you meet {{1}} interesting', ['somebody', 'someone']], ['vstep-b1/14', '{{1}} call you because my phone battery', ['I wasn\'t able to', 'I was not able to', 'I was unable to']]];
+const NHAN_THEM = [['vstep-b1ft/9', 'Did you meet {{1}} interesting', ['somebody', 'someone']], ['vstep-b1ft/14', '{{1}} call you because my phone battery', ['I wasn\'t able to', 'I was not able to', 'I was unable to']]];
 /* đổi đề bài của đúng một câu: [khóa/buổi, đề hoặc một lựa chọn của câu đó, phần đổi] */
 const SUA_DE = [
-  ['vstep-b1/13', 'I think you shouldn’t go.', { p: 'Câu nào nghe tự nhiên hơn?' }],
-  ['vstep-b1/10', 'What will they buy for their mother?', { instr: 'Nghe hội thoại, chọn đáp án đúng.' }]
+  ['vstep-b1ft/13', 'I think you shouldn’t go.', { p: 'Câu nào nghe tự nhiên hơn?' }],
+  ['vstep-b1ft/10', 'What will they buy for their mother?', { instr: 'Nghe hội thoại, chọn đáp án đúng.' }]
 ];
 /* trang không ghi lời dặn nhưng câu hỏi nằm trong đoạn nghe liền trước: khóa/buổi/phần/trang (đếm từ 0) */
-const NGHE_TIEP = ['vstep-b1/4/practice2/2', 'vstep-b1/5/listening/1', 'vstep-b1/7/listening/1', 'aptis-b1ft/1/practice7/1', 'aptis-b1ft/2/practice7/1'];
+const NGHE_TIEP = ['vstep-b1ft/4/practice2/2', 'vstep-b1ft/5/listening/1', 'vstep-b1ft/7/listening/1', 'aptis-b1ft/1/practice7/1', 'aptis-b1ft/2/practice7/1'];
 /* Số 1 ở cuối dòng: app thay tranh OLMS chưa có bằng hình khác, bài đó mang nhãn Demo tới khi OLMS có tranh (dòng không còn khớp) */
 const SUA_CHU = [
   /* OLMS nhắc "tranh", "biển" mà không kèm hình: thêm hình ngay cạnh số để làm được câu */
@@ -358,26 +358,26 @@ const SUA_CHU = [
   ['aptis-a2ft/3', 'Biển 2 {{1}} · Biển 3 {{2}} · Biển 4 {{3}} · Biển 5 {{4}} · Biển 6 {{5}} · Biển 7 {{6}} · Biển 8 {{7}} · Biển 9 {{8}}', '2. 🚭 {{1}}\n3. 📵 {{2}}\n4. 🚫🏊 {{3}}\n5. 🚫🅿️ {{4}}\n6. ⚠️ {{5}}\n7. 🚶🟢 {{6}}\n8. 🚫🍔 {{7}}\n9. 🚫📷 {{8}}', 1],
   ['aptis-a2ft/3', 'Ví dụ mẫu: 1 → Turn right.', 'Ví dụ mẫu: 1. ➡️ → Turn right.'],
   ['aptis-b2ft/4', 'Nghe lần 3 và trả lời câu hỏi', 'Nghe lại và trả lời câu hỏi'],
-  ['vstep-a2/11', 'Câu hỏi cần trợ động từ (QuASI).', 'Câu hỏi cần trợ động từ: từ để hỏi + do / does + chủ ngữ + động từ.'],
-  ['vstep-a2/13', 'Câu hỏi cần did (QuASI).', 'Câu hỏi cần did: từ để hỏi + did + chủ ngữ + động từ nguyên mẫu.'],
-  ['vstep-b2/7', 'Đọc đoạn thân bài cho đề ở Phần 8.', 'Đọc đoạn thân bài cho đề ở Phần 8: Working from home will soon replace working in an office completely. To what extent do you agree or disagree?'],
-  ['vstep-b1/5', 'Chọn câu đúng với bạn, rồi tính điểm:', 'Đọc quiz và nhẩm câu đúng với bạn. Cách tính điểm:'],
-  ['vstep-b1/5', 'Làm bài trắc nghiệm vui trước, cộng điểm, rồi trả lời câu hỏi bên cạnh.', 'Đọc quiz trước cho biết từ, rồi trả lời 5 câu hỏi về bài.'],
-  ['vstep-b1/5', 'Đừng bỏ qua bước viết từng câu. Ghép 8 câu đó lại, bạn đã có gần đủ 120 từ.', 'Ở các hoạt động sau, bạn viết từng câu của bức thư. Ghép các câu đó lại là gần đủ 120 từ.'],
+  ['vstep-a2ft/11', 'Câu hỏi cần trợ động từ (QuASI).', 'Câu hỏi cần trợ động từ: từ để hỏi + do / does + chủ ngữ + động từ.'],
+  ['vstep-a2ft/13', 'Câu hỏi cần did (QuASI).', 'Câu hỏi cần did: từ để hỏi + did + chủ ngữ + động từ nguyên mẫu.'],
+  ['vstep-b2ft/7', 'Đọc đoạn thân bài cho đề ở Phần 8.', 'Đọc đoạn thân bài cho đề ở Phần 8: Working from home will soon replace working in an office completely. To what extent do you agree or disagree?'],
+  ['vstep-b1ft/5', 'Chọn câu đúng với bạn, rồi tính điểm:', 'Đọc quiz và nhẩm câu đúng với bạn. Cách tính điểm:'],
+  ['vstep-b1ft/5', 'Làm bài trắc nghiệm vui trước, cộng điểm, rồi trả lời câu hỏi bên cạnh.', 'Đọc quiz trước cho biết từ, rồi trả lời 5 câu hỏi về bài.'],
+  ['vstep-b1ft/5', 'Đừng bỏ qua bước viết từng câu. Ghép 8 câu đó lại, bạn đã có gần đủ 120 từ.', 'Ở các hoạt động sau, bạn viết từng câu của bức thư. Ghép các câu đó lại là gần đủ 120 từ.'],
   ['aptis-a2ft/6', '🕘 Listening: nghe đoạn ghi âm (mỗi đoạn 2 lần), không dừng. Core: 4 phút. Làm liền, không xem lại tài liệu. Hết giờ mới xem đáp án.', 'Nghe mỗi đoạn 2 lần, không dừng giữa chừng. Làm xong hết mới xem đáp án.'],
-  ['vstep-b1/13', 'VSTEP B1 Nghe Phần 2 (8 câu)', 'VSTEP B1 Nghe Phần 2 (2 trong 3 đoạn, 8 câu)'],
-  ['vstep-b1/2', 'I ___ my phone at the airport.', 'I ___ my phone at the airport yesterday.'],
-  ['vstep-b1/2', 'the Nho Quế River was shining green', 'the Nho Quế River was bright green'],
-  ['vstep-b1/2', 'asked us to use it', 'asked to use it'],
-  ['vstep-b1/5', 'In Nói Phần 2 you choose ___ options.', 'In VSTEP Speaking Part 2, you choose ___ options.'],
-  ['vstep-a2/9', 'comes into the streets', 'floods the streets'],
-  ['vstep-a2/9', 'Câu nào ghét nhất?', 'Câu nào cho thấy người nói ghét việc này nhất?'],
+  ['vstep-b1ft/13', 'VSTEP B1 Nghe Phần 2 (8 câu)', 'VSTEP B1 Nghe Phần 2 (2 trong 3 đoạn, 8 câu)'],
+  ['vstep-b1ft/2', 'I ___ my phone at the airport.', 'I ___ my phone at the airport yesterday.'],
+  ['vstep-b1ft/2', 'the Nho Quế River was shining green', 'the Nho Quế River was bright green'],
+  ['vstep-b1ft/2', 'asked us to use it', 'asked to use it'],
+  ['vstep-b1ft/5', 'In Nói Phần 2 you choose ___ options.', 'In VSTEP Speaking Part 2, you choose ___ options.'],
+  ['vstep-a2ft/9', 'comes into the streets', 'floods the streets'],
+  ['vstep-a2ft/9', 'Câu nào ghét nhất?', 'Câu nào cho thấy người nói ghét việc này nhất?'],
   ['aptis-a2ft/13', 'on the table in the living room, in its red bag', 'in the living room'],
   ['aptis-a2ft/13', 'she knew the camera was big and black with a long lens, but she didn’t see it at dinner.', 'she described a camera she didn’t see.'],
   ['aptis-a2ft/13', 'Tìm 3 chi tiết không khớp (3 chi tiết chính: nơi gặp, loại phim, cách về nhà). Mỗi', 'Tìm các chi tiết không khớp giữa hai lời kể. Mỗi'],
   ['aptis-a2ft/13', ' (chấp nhận như chi tiết phụ)', ''],
-  ['vstep-b2/7', 'Làm trong 5 phút, không xem lại bài cũ. Nên chia 2 lần: Phần 1–5 ngữ pháp và từ vựng (khoảng 40 phút), Phần 6–10 VSTEP Viết Task 2 (khoảng 80 phút).', 'Làm trong 5 phút, không xem lại bài cũ.'],
-  ['vstep-b2/11', 'nghe liền 4 đoạn', 'nghe liền từ đầu tới cuối'],
+  ['vstep-b2ft/7', 'Làm trong 5 phút, không xem lại bài cũ. Nên chia 2 lần: Phần 1–5 ngữ pháp và từ vựng (khoảng 40 phút), Phần 6–10 VSTEP Viết Task 2 (khoảng 80 phút).', 'Làm trong 5 phút, không xem lại bài cũ.'],
+  ['vstep-b2ft/11', 'nghe liền 4 đoạn', 'nghe liền từ đầu tới cuối'],
   ['aptis-a2ft/16', 'Chọn Y (Yuna), L (Lars) hoặc F (Fatima)', 'Chọn Yuna, Lars hoặc Fatima'],
   ['aptis-a2ft/20', 'nằm ở đầu (B), giữa (M) hay cuối (E) bài phỏng vấn', 'nằm ở đầu, giữa hay cuối bài phỏng vấn'],
   ['aptis-a2ft/9', '): Hi! I’m making a playlist', '):\nHi!\nI’m making a playlist'],

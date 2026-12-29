@@ -256,9 +256,11 @@ function part(d, used, w) {
 }
 const sha = (x) => crypto.createHash('sha1').update(JSON.stringify(x)).digest('hex').slice(0, 12), rawOf = (d) => sha([d.title, d.duration, d.tip, d.content]);
 /* Danh mục OLMS (online_lectures): khóa › mục "Buổi N: …" › danh sách bài. Tên khóa trên OLMS → mã khóa của app */
-const KHOA = { 'pre vstep': 'vstep-a2', 'b1 vstep': 'vstep-b1', 'b2 vstep': 'vstep-b2', 'b1 vstep cấp tốc': 'vstep-b1ct', 'b2 vstep cấp tốc': 'vstep-b2ct', 'pre aptis': 'aptis-a2ft', 'b1 aptis': 'aptis-b1ft', 'b1 aptis cấp tốc': 'aptis-b1ct', 'b2 aptis': 'aptis-b2ft' };
+const KHOA = { 'pre vstep': 'vstep-a2ft', 'b1 vstep': 'vstep-b1ft', 'b2 vstep': 'vstep-b2ft', 'b1 vstep cấp tốc': 'vstep-b1ct', 'b2 vstep cấp tốc': 'vstep-b2ct', 'pre aptis': 'aptis-a2ft', 'b1 aptis': 'aptis-b1ft', 'b1 aptis cấp tốc': 'aptis-b1ct', 'b2 aptis': 'aptis-b2ft' };
 const byId = {}; read('ol').forEach((d) => { byId[d.id] = d; });
 const chua = [], idOf = (x) => (x && typeof x === 'object' ? x.id || (x.value && (x.value.id || x.value)) || (x.lesson && (x.lesson.id || x.lesson)) : x);
+/* Bài không lấy về nữa: chặng B1 → B2 tốc độ Nhanh dừng ở Bài 30 (người dùng yêu cầu 29/12/2026, theo Khung 9 chặng VSTEP), OLMS có nhập Buổi 31–36 cũng bỏ qua */
+const TOI = { 'vstep-b2ft': 30 };
 /* G[khóa] = [{ no, ds: [bài], on: [bài ôn tập theo sau buổi] }] */
 const G = {};
 JSON.parse(fs.readFileSync(path.join(DIR, 'lectures.json'), 'utf8')).docs.forEach((k) => {
@@ -267,6 +269,7 @@ JSON.parse(fs.readFileSync(path.join(DIR, 'lectures.json'), 'utf8')).docs.forEac
   if (!c) { chua.push(`Khóa “${T(k.title)}” trên OLMS chưa có khóa tương ứng trong app (${S.length} buổi)`); return; }
   G[c] = [];
   S.forEach((s) => {
+    if (TOI[c] && +(T(s.title).match(/^Buổi\s*(\d+)/i) || [])[1] > TOI[c]) return;
     const m = T(s.title).match(/^Buổi\s*(\d+)/i), ds = s.lessons.map(idOf).map((id) => byId[id]).filter(Boolean), last = G[c][G[c].length - 1];
     if (m) { if (G[c].some((x) => x.no === +m[1])) chua.push(`${c} · ${T(s.title)}: trùng số buổi, chỉ lấy mục đầu`); else G[c].push({ no: +m[1], ds, on: null, an: s.lessons.length - ds.length, ten: T(s.title).replace(/^Buổi\s*\d+\s*[:.]?\s*/i, '') }); } else if (last && /^(?:Revise|Ôn)/i.test(T(s.title)) && !last.on) { last.on = ds; last.onTen = T(s.title); } else chua.push(`${c} · mục “${T(s.title)}” không ghi số buổi, chưa biết xếp vào đâu`);
   });

@@ -3,7 +3,7 @@
    bấm số thì cuộn tới câu, làm lại chỉ hiện câu sai, làm đúng thì hết trong Sổ câu sai, bài dở theo cách cũ (từng câu) được điền sẵn.
    Chạy: python3 scripts/may-chu.py & node scripts/nghe-chung-test.js (~30 giây) */
 const { chromium } = require('./chu-thuong.js');
-const B = (process.env.BASE || 'http://localhost:8765/') + 'dev.html#/', BAI = 'khoa-hoc/vstep-b1/buoi-5/phan-4';
+const B = (process.env.BASE || 'http://localhost:8765/') + 'dev.html#/', BAI = 'khoa-hoc/vstep-b1ft/buoi-5/phan-4';
 let bad = 0; const ok = (c, t, x) => { if (!c) bad++; console.log(c ? '✓' : '✗', t, c || x == null ? '' : JSON.stringify(x).slice(0, 400)); };
 (async () => {
   const b = await chromium.launch();

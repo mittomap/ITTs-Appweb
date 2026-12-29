@@ -88,14 +88,14 @@
           I('Bài đang học', 'Vòng phần trăm cho biết bạn đã làm được bao nhiêu. Bạn bấm Học tiếp để vào bài.', 'css:.sess-row:has(.sess.doing)'),
           I('Bài học chưa tới lượt', 'Hình ổ khóa nghĩa là bạn nên học xong bài trước đã. Nếu muốn, bạn vẫn mở được bằng nút Mở Bài.', 'text:Mở Bài 5'),
           I('Sổ từ vựng, Sổ ngữ pháp', 'Bạn mở nhanh từ mới và ngữ pháp của từng bài học để ôn mà không cần vào bài.', 'text:Sổ từ vựng')
-        ], 'Mỗi bài khoảng 45 phút. Bạn chia làm hai lần cũng được vì app nhớ chỗ đang làm.', '#/khoa-hoc/vstep-b1'),
+        ], 'Mỗi bài khoảng 45 phút. Bạn chia làm hai lần cũng được vì app nhớ chỗ đang làm.', '#/khoa-hoc/vstep-b1ft'),
       P(H, 'Khóa học và bài học', 'mo-truoc', 'Học trước bài học chưa tới lượt',
         'Bạn nên học lần lượt và làm đúng từ {pct}% rồi hãy sang bài sau. Với khóa đã mua, bạn mở được bài nào cũng được, bé chỉ hỏi lại một câu cho chắc.', [
           I('Lời khuyên của bé', 'Bé nhắc bạn bài nào nên học trước và cần làm đúng bao nhiêu.', 'text:khuyên học xong'),
           I('Mở bài này', 'Chỉ mở bài học bạn chọn, các bài khác giữ nguyên.', 'css:.dlg-skip .btn.b-r, .dlg-skip button:last-child'),
           I('Học bài trước', 'Quay về bài học bé gợi ý.', 'text:Học Bài 4 trước'),
           I('Mở toàn bộ khóa', 'Mở hết các bài và phần, app không hỏi lại nữa. Bạn tắt lại bằng công tắc Mở khóa toàn bộ trong bài học.', 'text:Mở toàn bộ bài học')
-        ], 'Khi bạn học trước, tiến độ vẫn được tính như bình thường. Tuy vậy, học lần lượt sẽ giúp bạn không bị hổng kiến thức.', '#/khoa-hoc/vstep-b1'),
+        ], 'Khi bạn học trước, tiến độ vẫn được tính như bình thường. Tuy vậy, học lần lượt sẽ giúp bạn không bị hổng kiến thức.', '#/khoa-hoc/vstep-b1ft'),
       P(H, 'Khóa học và bài học', 'video-toeic', 'Khóa TOEIC: học bằng video tương tác',
         'Khi sắp tới câu hỏi, dưới video có dòng báo trước. Bài giảng dừng lại để bạn trả lời. Bạn chọn đáp án nào thì bài giảng giải thích đúng đáp án đó rồi mới đi tiếp.', [
           I('Bắt đầu xem', 'Bạn bấm vào video để phát. Nút tạm dừng, lùi 10 giây và tốc độ nằm dưới thanh hành trình.', 'css:.tv-vid'),
@@ -112,7 +112,7 @@
           I('Hỏi Mentor câu này, Phản ánh', 'Nếu đọc giải thích mà vẫn chưa hiểu, bạn bấm Hỏi Mentor. App gửi kèm câu đang làm và đáp án bạn chọn. Nếu thấy đề hoặc đáp án bị sai, bạn bấm Phản ánh.', 'ask-mentor'),
           I('Sổ tay, Câu sai', 'Từ mới, ngữ pháp và câu sai của bài học nằm ở đây để bạn ôn lại.', 'lesson-notes'),
           I('Tiến độ bài học', 'Số phần đã xong trên tổng số phần của bài học. Vòng tròn là phần trăm câu đã làm.', 'css:.l-top .ring')
-        ], 'Khi bạn gặp một dạng câu lần đầu, bé sẽ chỉ cách làm ngay trên câu đó. Bấm Đã hiểu để ẩn.', '#/khoa-hoc/vstep-b1/buoi-4'),
+        ], 'Khi bạn gặp một dạng câu lần đầu, bé sẽ chỉ cách làm ngay trên câu đó. Bấm Đã hiểu để ẩn.', '#/khoa-hoc/vstep-b1ft/buoi-4'),
       P(H, 'Khóa học và bài học', 'dang-hoat-dong', 'Các dạng câu trong bài học',
         'Mỗi màn là một câu, hoặc các câu nghe chung một đoạn, và luôn ghi rõ bạn cần làm gì. Lần đầu gặp dạng mới, bạn sẽ thấy lời hướng dẫn của bé ngay trên câu.', [
           I('Nhãn dạng câu', 'Cho biết dạng câu. Bấm dấu hỏi cạnh nhãn để xem lại cách làm.', 'css:.qb .tag.up'),
@@ -120,7 +120,7 @@
           I('Dãy số câu', 'Bấm một số để sang câu đó. Bài đọc có nhiều câu thì bài luôn nằm cạnh từng câu. Câu nằm sẵn trên màn thì app cuộn tới câu đó. Bạn thoát giữa chừng, các câu đã làm vẫn còn.', 'css:.sq'),
           I('Thẻ từ, lý thuyết, gõ, nối, sắp xếp', 'Với thẻ từ, bạn bấm để lật xem nghĩa. Sau phần lý thuyết có câu kiểm tra. Các bài gõ đáp án, nối cặp, sắp xếp câu đều được chấm ngay.', ''),
           I('Speaking, Writing', 'Speaking có chỗ soạn bài trước khi nói (không bắt buộc, không tính giờ), có đồng hồ, ghi âm nếu trình duyệt cho phép, tự chấm theo tiêu chí. Writing đếm số từ, có bài mẫu và tiêu chí tự chấm.', '')
-        ], 'Nếu đọc giải thích mà vẫn chưa hiểu, bạn bấm Hỏi Mentor câu này ở góc câu hỏi.', '#/khoa-hoc/vstep-b1/buoi-4'),
+        ], 'Nếu đọc giải thích mà vẫn chưa hiểu, bạn bấm Hỏi Mentor câu này ở góc câu hỏi.', '#/khoa-hoc/vstep-b1ft/buoi-4'),
       P(H, 'Khóa học và bài học', 'bai-thay-giao', 'Tài liệu thầy gửi, bài thầy giao',
         'Bài học có bài thầy giao hoặc tài liệu thì mục cuối cùng của bài học tên là Bài tập và tài liệu. Nhãn ở mục đó báo bạn còn mấy bài chưa nộp.', [
           I('Tài liệu thầy gửi', 'Bạn bấm Mở tài liệu để xem. Sau khi mở, nhãn đổi thành Đã nhận.', 'css:#hw-box .hw-g'),
@@ -137,14 +137,14 @@
           I('Làm lại cả phần', 'Bạn làm lại từ câu 1. Kết quả cũ vẫn được giữ trong lúc làm lại. Làm xong, bạn xem điểm của hai lần rồi chọn dùng kết quả nào. Nếu muốn dừng giữa chừng, bạn chọn Bỏ lượt làm lại. Sổ câu sai vẫn được giữ.', 'text:Làm lại cả phần'),
           I('Sang phần sau', 'Nếu chưa đủ mốc, bạn vẫn đi tiếp được sau khi bé hỏi lại một lần.', 'css:.done-acts [data-act=nextpart]'),
           I('Lời gợi ý của bé', 'Bé cho biết phần này cần đúng bao nhiêu và bạn nên làm gì tiếp.', 'css:.hint-tip, .res-note, [class*=note]')
-        ], '', '#/khoa-hoc/vstep-b1/buoi-4'),
+        ], '', '#/khoa-hoc/vstep-b1ft/buoi-4'),
       P(H, 'Khóa học và bài học', 'so-tay-buoi', 'Sổ tay của bài học',
         'Khi bạn bấm Sổ tay ở thanh trên của bài học, từ mới, ngữ pháp và câu sai của bài đó hiện ngay bên phải. Bạn không phải rời bài đang làm.', [
           I('Ba ngăn', 'Sổ từ vựng, Sổ ngữ pháp, Sổ câu sai của bài học.', 'text:Sổ ngữ pháp'),
           I('Từ mới kèm ví dụ', 'Mỗi từ có nghĩa và câu ví dụ nếu trong bài có. Bạn bấm loa để nghe đọc.', 'box:go abroad'),
           I('Đã thuộc?', 'Bạn đánh dấu từ đã thuộc để lần sau chỉ ôn những từ còn lại.', 'text:Đã thuộc?'),
           I('Sổ tay của tôi', 'Mở sổ tay đầy đủ, có từ của mọi bài học và các chủ đề.', '')
-        ], '', '#/khoa-hoc/vstep-b1/buoi-1'),
+        ], '', '#/khoa-hoc/vstep-b1ft/buoi-1'),
       P(H, 'Khóa học và bài học', 'so-cau-sai', 'Sổ câu sai',
         'Mọi câu bạn làm sai trong các bài học đều nằm ở đây, kèm đáp án đúng và giải thích. Bạn làm lại tới khi đúng để nhớ lâu hơn nhé.', [
           I('Ba sổ câu sai', 'Bạn bấm để xem câu sai trong bài học, khi luyện tập hoặc khi thi thử.', 'css:.ws-books'),
@@ -153,7 +153,7 @@
           I('Lọc theo phần', 'Chỉ xem câu sai của một phần như Vocabulary hay Grammar. Hàng này hiện khi bạn có câu sai ở nhiều phần.', ''),
           I('Bạn chọn và đáp án', 'Câu trả lời của bạn (gạch đỏ) và đáp án đúng kèm giải thích.', 'text:Đáp án'),
           I('Làm lại, Đã hiểu, Hỏi Mentor câu này', 'Bạn bấm Làm lại để thử lại, bấm Đã hiểu nếu đọc giải thích là đủ, hoặc bấm Hỏi Mentor câu này khi còn thắc mắc.', 'css:[data-tour-at="ws-redo"]')
-        ], 'Bạn cũng mở được sổ này bằng nút Sổ câu sai ở trang khóa học, Luyện tập và Thi thử.', '#/khoa-hoc/vstep-b1/so-cau-sai'),
+        ], 'Bạn cũng mở được sổ này bằng nút Sổ câu sai ở trang khóa học, Luyện tập và Thi thử.', '#/khoa-hoc/vstep-b1ft/so-cau-sai'),
 
       P(H, 'Luyện tập', 'luyen-tap', 'Trang Luyện tập',
         'Bạn luyện riêng từng dạng bài, hoặc làm đề mini đủ các dạng của một kỹ năng. Phần Đọc và Nghe được chấm ngay theo thang 10, phần Viết và Nói có bài mẫu để bạn tự chấm. Khi có khóa còn hạn, bạn làm được mọi đề của kỳ thi đó. Khi chưa có khóa, bạn làm thử được vài đề.', [

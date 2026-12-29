@@ -118,7 +118,7 @@ if (FILE) {
   if (errs.length) { console.log(`\nKIỂM TRA: ${errs.length} lỗi`); errs.forEach((x) => console.log('  ✗ ' + x)); process.exit(2); }
   console.log('\nKIỂM TRA: đạt'); process.exit(0);
 }
-if (!only.length || only.includes(A.MAIN_COURSE || 'vstep-b1')) total += checkCourse(A.MAIN_COURSE || 'vstep-b1', A.VSTEP_SESSIONS);
+if (!only.length || only.includes(A.MAIN_COURSE || 'vstep-b1ft')) total += checkCourse(A.MAIN_COURSE || 'vstep-b1ft', A.VSTEP_SESSIONS);
 const CS = A.COURSE_SESSIONS || {};
 Object.keys(CS).forEach((cid) => {
   if (only.length && !only.includes(cid)) return;

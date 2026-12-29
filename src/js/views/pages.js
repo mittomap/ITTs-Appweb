@@ -76,7 +76,7 @@
     const lx = (A.findCourse(A.lastWork()) || {}).exam, main = (A.findCourse(A.MAIN_COURSE) || {}).exam, EX = [...new Set([A.focusExam && A.focusExam(), lx, main].concat(pool.map((c) => c.exam)).filter(Boolean))].filter((e) => pool.some((c) => c.exam === e));
     const order = (e) => { const L = A.goalLegs(e).L.filter((c) => pool.includes(c)); return L.concat(pool.filter((c) => c.exam === e && !L.includes(c) && A.pathOf(e).indexOf(c.id) > A.pathOf(e).indexOf((L[0] || {}).altOf || (L[0] || {}).id))); };
     const m = EX.map((e) => order(e).find(left)).find(Boolean) || EX.map((e) => order(e).filter((c) => A.courseHasLessons(c)).pop()).find(Boolean) || pool.find((c) => A.courseHasLessons(c)) || pool[0];
-    if (m.altOf && !A.courseHasLessons(m) && A.courseAccess(m.altOf) === 'on') return m.altOf; /* khóa nhịp nhanh cũ chưa có bài: học chặng gốc */
+    if (m.altOf && !A.courseHasLessons(m) && A.courseAccess(m.altOf) === 'on') return (A.startThay && A.startThay(m.altOf)) || m.altOf; /* khóa nhịp nhanh cũ chưa có bài: học chặng gốc */
     return m.id;
   };
   /* Khóa của buổi vừa làm bài gần nhất; chưa làm câu nào thì khóa của buổi vừa mở */
@@ -94,7 +94,7 @@
   };
   A.courseAccess = (cid) => { const I = A.account ? A.account().items : [], it = I.find((x) => x.cid === cid) || (A.startThay && I.find((x) => A.startThay(x.cid) === cid)) /* mua lẻ chặng gốc mà chặng đó chưa có bài: học ở tốc độ đã có bài */; if (it && it.left > 0) return 'on'; if (viaAlt(cid)) return 'on'; if (it) return 'exp'; const c = A.findCourse(cid); return c && c.owned ? 'on' : 'none'; };
   /* Có khóa nhịp nhanh cũ còn hạn (altOf) mà khóa đó chưa có bài trên app: mở chặng gốc để có bài học ngay, không để hạn trôi */
-  const viaAlt = A.viaAlt = (cid) => !!A.account && A.account().items.some((x) => x.left > 0 && (A.findCourse(x.cid) || {}).altOf === cid && !A.sessionsOf(x.cid).length);
+  const viaAlt = A.viaAlt = (cid) => !!A.account && A.account().items.some((x) => { const g = x.left > 0 && (A.findCourse(x.cid) || {}).altOf; return g && (g === cid || (A.startThay && A.startThay(g) === cid)) /* chặng gốc chưa có bài thì mở tốc độ Nhanh của chặng đó */ && !A.sessionsOf(x.cid).length; });
   /* Buổi có free = '1' (trình soạn › Thông tin buổi › Ai được học): mở cho mọi người, không cần mua khóa hay học theo thứ tự. Đang dùng cho 3 buổi mẫu TOEIC 450 */
   A.sesForAll = (sid) => { const c = A.courseOfSession ? A.courseOfSession(sid) : '', x = c && A.sessionsOf(c).find((y) => y.id === sid); return !!(x && +x.free); };
   A.sessionOpen = (cid, sid) => {

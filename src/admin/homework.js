@@ -15,7 +15,7 @@
   const cname = (cid) => { const c = A.findCourse && A.findCourse(cid); return c ? A.courseName(c) : cid || ''; };
   const task = (x) => { try { const S = A.findSession(x.sid); return H.tasks(S).find((t) => t.id === x.tid); } catch (e) { return null; } };
   /* Mở thẳng thẻ Bài thầy giao của buổi 1 khóa chính trong trình soạn (studio.js cuộn tới thẻ) */
-  const goTask = () => '#/soan/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/0';
+  const goTask = () => '#/soan/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1ft') + '/0';
 
   document.addEventListener('submit', (e) => { const m = e.target.dataset && e.target.dataset.hwaform; if (!m) return; e.preventDefault(); const b = e.target.querySelector('button.pri');
     if (m === 'key') { localStorage.setItem(KEY(), e.target.querySelector('input').value.trim()); X.err = ''; X.list = null; X.busy = false; A.busyBtn(load(true), b); return; }

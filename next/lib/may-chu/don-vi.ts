@@ -4,7 +4,7 @@
 export type Kho = { COURSES: any[]; COURSE_INFO: Record<string, any>; SYLLABUS: Record<string, any[]>; VSTEP_SESSIONS: any[]; COURSE_SESSIONS: Record<string, any[]>; PRACTICE: any[]; MOCKS: any[] };
 export type Muc = Record<string, any>;
 export const KHOA_KHO = ['COURSES', 'COURSE_INFO', 'SYLLABUS', 'VSTEP_SESSIONS', 'COURSE_SESSIONS', 'PRACTICE', 'MOCKS'] as const;
-export const CHINH = 'vstep-b1'; /* khóa có nội dung nằm ở VSTEP_SESSIONS, các khóa khác ở COURSE_SESSIONS */
+export const CHINH = 'vstep-b1ft'; /* khóa có nội dung nằm ở VSTEP_SESSIONS, các khóa khác ở COURSE_SESSIONS */
 const isO = (v: any) => !!v && typeof v === 'object' && !Array.isArray(v), isA = Array.isArray;
 
 /* Dấu nội dung: ngắn, giống nhau ở trình duyệt và máy chủ; chỉ để biết có đổi không */

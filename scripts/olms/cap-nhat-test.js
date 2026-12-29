@@ -124,4 +124,10 @@ r = run([G0[0], part('b', 6, 'r2', { _hong: 'dạng bài mới “kéo thả”'
     return JSON.stringify(p4 && p4.text); });
   ok(`${M.length} đề APTIS đủ Core 50 câu và Đọc Part 4, không đề nào trùng bài đọc`, M.length === 50 && !hong.length && new Set(het).size === 50, hong.slice(0, 5));
 }
+{ /* Chặng VSTEP B1 → B2 dừng ở Bài 30 (anh yêu cầu 29/12/2026): OLMS có nhập Buổi 31 trở đi, lượt kéo mỗi sáng cũng không dựng lại; nội dung OLMS vào đúng tốc độ Nhanh */
+  const fs = require('fs'), path = require('path'), vm = require('vm'), goc = path.join(__dirname, '../..'), w = { App: { COURSE_SESSIONS: {} } }; w.window = w; vm.createContext(w);
+  ['a2ft', 'b1ft', 'b2ft'].forEach((k) => vm.runInContext(fs.readFileSync(path.join(goc, `src/js/data/sessions-vstep-${k}.js`), 'utf8'), w));
+  const c = fs.readFileSync(path.join(__dirname, 'chuyen.js'), 'utf8'), C = w.App.COURSE_SESSIONS, L = [C['vstep-a2ft'], w.App.VSTEP_SESSIONS, C['vstep-b2ft']].map((x) => x.length);
+  ok('VSTEP Nhanh đủ 24, 27, 30 bài, Bài 31 trở đi của chặng B2 không quay lại', L.join() === '24,27,30' && C['vstep-b2ft'].every((x) => x.no <= 30) && /TOI = \{ 'vstep-b2ft': 30 \}/.test(c) && /if \(TOI\[c\] &&/.test(c) && ['a2', 'b1', 'b2'].every((k) => c.includes(`${k === 'a2' ? 'pre vstep' : k + ' vstep'}': 'vstep-${k}ft'`)), L);
+}
 console.log(bad ? bad + ' lỗi' : 'all passed'); process.exit(bad ? 1 : 0);

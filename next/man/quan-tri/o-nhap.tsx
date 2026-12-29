@@ -1009,7 +1009,7 @@ export function editPage(key?: any, path?: any) {
           className="qtr-btn ghost sm"
           target="_blank"
           rel="noopener"
-          href={chuoi`${PV + '?hints=lai&tour=0#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1')}/buoi-1/phan-1`}
+          href={chuoi`${PV + '?hints=lai&tour=0#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1ft')}/buoi-1/phan-1`}
         >
           <Html h={Qt.IC.ext} />
           {' Xem thử mẹo'}

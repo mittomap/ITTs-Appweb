@@ -2,7 +2,7 @@
    Chạy: python3 scripts/may-chu.py (ở thư mục gốc), rồi node scripts/smoke-test.js  (cần Playwright) */
 const { chromium } = require('./chu-thuong.js');
 const BASE = process.env.BASE || 'http://localhost:8765/index.html';
-const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/buoi-1', '#/luyen-tap', '#/thi-thu', '#/module', '#/tien-do', '#/ho-so', '#/ho-so/danh-hieu', '#/luyen-tap/luyen-nhanh', '#/luyen-tap/dang-cau/y-chinh', '#/luyen-tap/dang-cau/hoi-thoai', '#/dang-ky-thi', '#/dang-ky-thi/moi', '#/thanh-toan/vstep-a2', '#/thanh-toan', '#/gio-hang', '#/ho-so/dang-ky-thi', '#/exam-reg/new', '#/so-tay', '#/so-tay/trang-chu', '#/so-tay/mot-khoa'];
+const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/khoa-hoc/vstep-b1ft/buoi-1', '#/luyen-tap', '#/thi-thu', '#/module', '#/tien-do', '#/ho-so', '#/ho-so/danh-hieu', '#/luyen-tap/luyen-nhanh', '#/luyen-tap/dang-cau/y-chinh', '#/luyen-tap/dang-cau/hoi-thoai', '#/dang-ky-thi', '#/dang-ky-thi/moi', '#/thanh-toan/vstep-a2', '#/thanh-toan', '#/gio-hang', '#/ho-so/dang-ky-thi', '#/exam-reg/new', '#/so-tay', '#/so-tay/trang-chu', '#/so-tay/mot-khoa'];
 (async () => {
   const b = await chromium.launch(); let fail = 0;
   const check = (c, msg) => { console.log((c ? 'ok   ' : 'FAIL ') + msg); if (!c) fail++; };
@@ -77,7 +77,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       check(!eb2.length, `Early bird: đọc ô giá (trống, dấu cách, 1.990.000đ) và bỏ vế câu của giá để trống${eb2.length ? ': ' + eb2.join(' | ') : ''}`);
       /* Bé Cam trên màn làm bài ở nhiều cỡ màn (buổi học, đề Thi thử đang làm): không đè nút lúc mở và lúc cuộn hết (lỗi 16/12: đè nút Nộp bài, Đã hoàn thành buổi học) */
       for (const w of [320, 768, 1023, 1280]) { const q = await b.newPage({ viewport: { width: w, height: 800 } }); await q.route(/script\.google\.com/, (x) => x.abort());
-        for (const [rt, start] of [['#/khoa-hoc/vstep-b1/buoi-1'], ['#/thi-thu/de-1', 'Bắt đầu']]) { await q.goto(BASE + rt); await q.waitForTimeout(700);
+        for (const [rt, start] of [['#/khoa-hoc/vstep-b1ft/buoi-1'], ['#/thi-thu/de-1', 'Bắt đầu']]) { await q.goto(BASE + rt); await q.waitForTimeout(700);
           if (start) { const l = q.locator(`#app button:has-text("${start}")`).first(); if (await l.count()) { await l.click().catch(() => {}); await q.waitForTimeout(500); } }
           const hit = await q.evaluate(async () => { const out = []; const chk = () => { const cam = document.querySelector('.tutor-cam'); if (!cam || !cam.getClientRects().length || getComputedStyle(cam.closest('.tutor-fab')).display === 'none') return; const c = cam.getBoundingClientRect();
               for (const e of document.querySelectorAll('#app button, #app a, #app label, #app input')) { if (e.closest('.tutor-fab, .tabbar, details:not([open]) > :not(summary)')) continue; const r = e.getBoundingClientRect(); if (r.width && Math.min(c.right, r.right) - Math.max(c.left, r.left) > 4 && Math.min(c.bottom, r.bottom) - Math.max(c.top, r.top) > 4) out.push((e.textContent || e.tagName).trim().slice(0, 24)); } };
@@ -98,7 +98,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     /* Tour hướng dẫn: mọi bước đang dùng phải tìm thấy chỗ để chỉ (thuộc tính data-tour-at) trên trang của nó.
        Bước 'early' (dải Early bird) chỉ có khi đang có ưu đãi nên không kiểm ở đây.
        Lỗi ở đây nghĩa là giao diện vừa đổi làm mất chỗ tour chỉ vào: gắn lại data-tour-at hoặc sửa bước trong A.TOUR (docs/03 mục 11). */
-    const TOUR_AT_PAGE = { home: '#/', courses: '#/khoa-hoc', course: '#/khoa-hoc/vstep-b1', lesson: '#/khoa-hoc/vstep-b1/buoi-4', practice: '#/luyen-tap', mock: '#/thi-thu', titles: '#/ho-so/danh-hieu', mentor: '#/hoi-mentor', mistakes: '#/khoa-hoc/vstep-b1/so-cau-sai', progress: '#/tien-do' };
+    const TOUR_AT_PAGE = { home: '#/', courses: '#/khoa-hoc', course: '#/khoa-hoc/vstep-b1ft', lesson: '#/khoa-hoc/vstep-b1ft/buoi-4', practice: '#/luyen-tap', mock: '#/thi-thu', titles: '#/ho-so/danh-hieu', mentor: '#/hoi-mentor', mistakes: '#/khoa-hoc/vstep-b1ft/so-cau-sai', progress: '#/tien-do' };
     const ONLY_WIDE = ['progress', 'lesson-nav', 'lesson-prog']; /* lesson-prog trên điện thoại là nút số hoạt động, chỉ có khi đang làm câu hỏi (buổi 4 mẫu ở màn hết phần); chỗ chỉ có trên màn hình rộng */
     /* mq-dev: dòng mic/camera chỉ có trong giờ trực (form xếp hàng), ngoài giờ là form gửi chữ. ask-mentor: nút Hỏi Mentor câu này chỉ có khi đang làm câu hỏi (buổi 4 mẫu mở ở màn tổng kết phần); ask-mentor-self chỉ có ở màn Tự đánh giá cuối buổi; homework chỉ có ở màn đó khi buổi có tài liệu, bài giao; tour chạy bước này khi nút hiện */
     for (const [pg, route] of Object.entries(TOUR_AT_PAGE)) {
@@ -300,7 +300,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
         return [...kinds].map((k) => 'kind:' + k).concat(Object.keys(parts).filter((k) => parts[k] >= 20).map((k) => 'part:' + k), [...de]).filter((id) => !H.has(id));
       });
       check(!lack.length, `mẹo lần đầu: đủ cho mọi dạng câu và loại phần${lack.length ? ', thiếu: ' + lack.join(', ') : ''}`);
-      await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc/vstep-b1/buoi-1/phan-1'); await p.evaluate(() => { localStorage.removeItem('itts-hints-seen'); localStorage.setItem('itts-demo-off', '1'); localStorage.removeItem('itts-app-v1'); }); await p.reload(); await p.waitForTimeout(500);
+      await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc/vstep-b1ft/buoi-1/phan-1'); await p.evaluate(() => { localStorage.removeItem('itts-hints-seen'); localStorage.setItem('itts-demo-off', '1'); localStorage.removeItem('itts-app-v1'); }); await p.reload(); await p.waitForTimeout(500);
       check(await p.locator('.hint-say').count() === 1, 'mẹo lần đầu: hiện trên câu đầu của dạng chưa gặp');
       await p.click('[data-hint-ok]'); await p.waitForTimeout(150);
       check(await p.locator('.hint-say').count() === 0 && await p.locator('.qb .hint-q').count() === 1, 'mẹo lần đầu: Đã hiểu ẩn mẹo, còn nút dấu hỏi xem lại');
@@ -326,7 +326,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     check(await p.locator('.dr-dots li.cur').count() === 1 && /x0/.test(await p.locator('.dr-pill.cb').innerText()), 'drill: replay resets');
     check(!errs.length, 'drill: no JS errors ' + errs.join(' | '));
     /* Mở trước buổi chưa tới lượt: nút Mở trên thẻ buổi → hộp hỏi nhẹ → mở đúng buổi đó và vào học (mốc % chỉ là gợi ý) */
-    await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc/vstep-b1'); await p.waitForTimeout(400);
+    await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc/vstep-b1ft'); await p.waitForTimeout(400);
     const lk = p.locator('.sess-side [data-locked]').first();
     if (await lk.count()) {
       const mo0 = await p.evaluate(() => Object.keys((JSON.parse(localStorage.getItem('itts-app-v1') || '{}')).openSes || {}).length); /* buổi đã mở từ các bước trên */
@@ -369,7 +369,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       const ctx = await b.newContext({ viewport: vp }); const p = await ctx.newPage(); const errs = [];
       p.on('pageerror', (e) => errs.push(e.message));
       await p.addInitScript((d) => { if (location.protocol !== 'about:' && !localStorage.getItem('itts-smoke-old')) { localStorage.setItem('itts-admin-draft', d); localStorage.setItem('itts-smoke-old', '1'); sessionStorage.setItem('itts-adm-nav', 'Hướng dẫn & trợ giúp'); } }, OLD);
-      for (const r of ['', '#/module', '#/khoa-hoc/vstep-b1', '#/goi-app', '#/huong-dan-quan-tri', '#/hang-cho-mentor', '#/khung-gio-mentor', '#/xuat-ban']) {
+      for (const r of ['', '#/module', '#/khoa-hoc/vstep-b1ft', '#/goi-app', '#/huong-dan-quan-tri', '#/hang-cho-mentor', '#/khung-gio-mentor', '#/xuat-ban']) {
         await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html' + r); await p.waitForTimeout(500);
         const len = (await p.locator('#admin').innerText()).length, crash = await p.locator('.qtr-crash').count();
         check(!errs.length && !crash && len > 200, `admin với bản nháp cũ 15/12 ${vp.width}px ${r || '/'}: ${len} ký tự${crash ? ', hiện bảng lỗi' : ''}${errs.length ? ': ' + errs.join(' | ') : ''}`); errs.length = 0;
@@ -545,7 +545,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     ['src', 'admin.html', 'dev.html', 'mentor.html'].forEach((x) => walk(path.join(ROOT, x)));
     check(!bad.length, `mã nguồn không đặt class/id dễ bị tiện ích chặn quảng cáo ẩn${bad.length ? ': ' + [...new Set(bad)].slice(0, 12).join(' | ') : ''}`);
     const SELS = fs.readFileSync(path.join(__dirname, 'fixtures', 'adblock-generic.txt'), 'utf8').split('\n').filter(Boolean);
-    const PAGES = ['index.html#/', 'index.html#/khoa-hoc', 'index.html#/khoa-hoc/vstep-b1/buoi-1', 'index.html#/luyen-tap', 'index.html#/thi-thu', 'index.html#/ho-so', 'index.html#/thanh-toan', 'index.html?tour=main#/',
+    const PAGES = ['index.html#/', 'index.html#/khoa-hoc', 'index.html#/khoa-hoc/vstep-b1ft/buoi-1', 'index.html#/luyen-tap', 'index.html#/thi-thu', 'index.html#/ho-so', 'index.html#/thanh-toan', 'index.html?tour=main#/',
       'admin.html', 'admin.html#/khoa-hoc', 'admin.html#/e/COURSES', 'admin.html#/toc-do-hoc', 'admin.html#/hang-cho-mentor', 'admin.html#/khung-gio-mentor', 'admin.html#/goi-app', 'admin.html#/xuat-ban', 'admin.html?tour=main#/tong-quan', 'admin.html#/soan', 'mentor.html', 'mentor.html?tour=main'];
     for (const vp of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
       const p = await b.newPage({ viewport: vp }); await p.route(/script\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true}' }));
@@ -589,7 +589,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       await q.click('.gx-thu [data-trystart]'); await q.waitForTimeout(2000);
       check(!!(await q.$('.try-bar')) && !!(await q.$('.try-pill [data-tryend]')) && await q.evaluate(() => App.auth.trial && App.store.get().lessons && Object.keys(App.store.get().lessons).length > 0), `${vp.width}px dùng thử: vào thẳng Trang chủ học viên mẫu, có thanh dùng thử và nút Thoát`);
       check(await q.evaluate(() => { const k = Object.keys(localStorage); return k.some((x) => /^itts-app-v1~thu$/.test(x)) && !k.some((x) => x === 'itts-login-last'); }), `${vp.width}px dùng thử: dữ liệu ghi riêng ~thu, không nhớ đăng nhập sang tab mới`);
-      const lk = await q.evaluate(() => { const L = App.sessionsOf('vstep-b1'), s = L.find((x) => !App.sessionOpen('vstep-b1', x.id)); return s ? App.url.lesson(s.id) : ''; });
+      const lk = await q.evaluate(() => { const L = App.sessionsOf('vstep-b1ft'), s = L.find((x) => !App.sessionOpen('vstep-b1ft', x.id)); return s ? App.url.lesson(s.id) : ''; });
       if (lk) { await q.goto(BASE + lk); await q.waitForTimeout(800); } check(!!lk && !!(await q.$('[data-tryend="#/tu-van"]')), `${vp.width}px dùng thử: buổi sau buổi đang học hiện ổ khóa Bản dùng thử mở tới đây`);
       check(await q.evaluate(() => !App.mq || !App.mq.api || App.mq.api() === ''), `${vp.width}px dùng thử: Hỏi Mentor không nối máy chủ thật`);
       await q.goto(BASE + '#/gio-hang'); await q.waitForTimeout(800); await q.click('.dlg [data-dlg="1"]').catch(() => {}); await q.waitForTimeout(1500); check(await q.evaluate(() => App.auth.guest && /#\/khoa-hoc$/.test(App.loc.hash)), `${vp.width}px dùng thử: mở giỏ hàng thì thoát sang học phí thật (không thanh toán giả)`);
@@ -597,7 +597,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       if (!(await q.$('.try-pill'))) { await q.goto(BASE + '#/hoc-thu'); await q.waitForTimeout(1000); await q.click('.gx-thu [data-trystart]'); await q.waitForTimeout(1800); }
       await q.waitForSelector('.try-pill [data-tryend]', { timeout: 8000 }).catch(() => {}); await q.click('.try-pill [data-tryend]'); await q.waitForFunction(() => window.App && App.auth && App.auth.guest && /#\/hoc-thu$/.test(App.loc.hash), null, { timeout: 8000 }).catch(() => {}); await q.waitForTimeout(500); check(await q.evaluate(() => App.auth.guest && /#\/hoc-thu$/.test(App.loc.hash) && !Object.keys(localStorage).some((x) => /~thu$/.test(x))), `${vp.width}px dùng thử: Thoát về Trải nghiệm, xóa sạch dữ liệu dùng thử`);
       await c2.close(); }
-    check(await (async () => { const bad = []; for (const h of ['#/hoc-thu', '#/khoa-hoc', '#/luyen-tap', '#/thi-thu', '#/gio-hang', '#/thanh-toan', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/buoi-1/phan-1', '#/luyen-tap/tong-hop/vstep-mini-nghe-04-1', '#/tu-van']) { await p.goto(BASE + h); await p.waitForTimeout(500); if (!(await p.$('.topbar .brand[href="#/"]:visible, .gx-exit:visible, .q-exit:visible, a.ib[href^="#/"]:visible'))) bad.push(h); /* bài học, đề luyện: nút thoát về trang khóa / Luyện tập, ở đó có logo về trang chủ */ } await p.goto(BASE + '#/'); await p.waitForTimeout(500); if (bad.length) console.log('không có lối về trang chủ:', bad); return !bad.length; })(), `${vp.width}px khách: mọi màn khách có lối về trang chủ (logo hoặc nút)`);
+    check(await (async () => { const bad = []; for (const h of ['#/hoc-thu', '#/khoa-hoc', '#/luyen-tap', '#/thi-thu', '#/gio-hang', '#/thanh-toan', '#/khoa-hoc/vstep-b1ft', '#/khoa-hoc/vstep-b1ft/buoi-1/phan-1', '#/luyen-tap/tong-hop/vstep-mini-nghe-04-1', '#/tu-van']) { await p.goto(BASE + h); await p.waitForTimeout(500); if (!(await p.$('.topbar .brand[href="#/"]:visible, .gx-exit:visible, .q-exit:visible, a.ib[href^="#/"]:visible'))) bad.push(h); /* bài học, đề luyện: nút thoát về trang khóa / Luyện tập, ở đó có logo về trang chủ */ } await p.goto(BASE + '#/'); await p.waitForTimeout(500); if (bad.length) console.log('không có lối về trang chủ:', bad); return !bad.length; })(), `${vp.width}px khách: mọi màn khách có lối về trang chủ (logo hoặc nút)`);
     await p.evaluate(() => { location.hash = '#/tu-van'; }); await p.waitForSelector('[data-gf]', { timeout: 8000 }).catch(() => {});
     check(!!(await p.$('[data-gf]')) && !(await p.$('[data-gf="exam"]')) /* đã chọn kỳ thi ở màn đầu, có bấm Quay lại rồi vào lại cũng không hỏi lại từ câu 1 */ && !(await p.$('.chip-adm')) && !(await p.$('.chip-streak')) && !!(await p.$('.chip-login')), `${vp.width}px khách: vào lại Tư vấn thì hỏi tiếp câu còn thiếu, có nút Đăng nhập, không bánh răng, không chuỗi ngày`);
     check(await p.evaluate(() => !App.COURSES.some((c) => c.owned)), `${vp.width}px khách: không có khóa của tài khoản mẫu`);
@@ -606,7 +606,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     check(await p.evaluate(() => { const s = document.querySelector('.side'); return (!s || getComputedStyle(s).display === 'none') && document.querySelectorAll(innerWidth > 759 ? '.g-tnav a' : '.tabbar a').length === 3; }), `${vp.width}px khách: khung riêng, không menu trái, 3 mục điều hướng`);
     /* Thanh trên của khách đứng yên một chỗ ở mọi trang, không nút quay lại hay đường dẫn chen vào khi đã có menu trên thanh (anh 28/12/2026: Giỏ hàng) */
     if (vp.width > 759) { const q = await p.context().newPage(), LOI = []; for (const w of [760, 800, 1023, vp.width]) { await q.setViewportSize({ width: w, height: vp.height }); let goc = null;
-        for (const h of w === vp.width ? ['#/khoa-hoc', '#/gio-hang', '#/thanh-toan', '#/chon-lo-trinh', '#/khoa-hoc/vstep-b1', '#/so-tay/bat-dau'] : ['#/khoa-hoc', '#/gio-hang']) { await q.goto(BASE + h); await q.waitForSelector('.topbar.g-top .stats'); await q.waitForTimeout(500);
+        for (const h of w === vp.width ? ['#/khoa-hoc', '#/gio-hang', '#/thanh-toan', '#/chon-lo-trinh', '#/khoa-hoc/vstep-b1ft', '#/so-tay/bat-dau'] : ['#/khoa-hoc', '#/gio-hang']) { await q.goto(BASE + h); await q.waitForSelector('.topbar.g-top .stats'); await q.waitForTimeout(500);
           const m = await q.evaluate(() => { const x = (s) => { const r = document.querySelector('.topbar ' + s).getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right)]; }, c = document.querySelector('.topbar .crumb .ib'); return { v: [x('.brand'), x('.g-tnav'), x('.g-tnav a:last-child'), x('.stats')], c: !!(c && c.getClientRects().length) }; }), [lg, mn, cuoi, nut] = m.v;
           goc = goc || JSON.stringify(m.v); if (m.c || JSON.stringify(m.v) !== goc || mn[0] < lg[1] || nut[0] < cuoi[1]) LOI.push(`${w}px ${h} ${JSON.stringify(m)}`); } }
       await q.close(); check(!LOI.length, `${vp.width}px khách: logo, menu, nút Đăng nhập đứng yên ở mọi trang, không đè nhau, không có đường dẫn trên thanh` + (LOI.length ? ': ' + LOI.join(' ; ') : '')); }

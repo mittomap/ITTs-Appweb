@@ -1506,9 +1506,10 @@ Tên theo biên bản họp 21/12/2026, anh duyệt áp dụng 23/12. Thay bộ 
 | Tốc độ | Mã `pace` | Lấy từ đâu | Đang có |
 |---|---|---|---|
 | Bình thường | `mid` | các chặng trong `A.PATHS` | mọi chặng |
-| Nhanh | `fast` | khóa có `altOf` (`speed: 'fast'`, hoặc để trống và không nằm trong `GOAL.classes`) | APTIS cả 3 chặng, mỗi chặng 24 bài (lấy từ OLMS) |
+| Nhanh | `fast` | khóa có `altOf` (`speed: 'fast'`, hoặc để trống và không nằm trong `GOAL.classes`) | APTIS cả 3 chặng, mỗi chặng 24 bài; VSTEP 3 chặng 24, 27, 30 bài (đều lấy từ OLMS) |
 | Cấp tốc | `rush` | khóa có `altOf` (`speed: 'rush'`, hoặc nằm trong `GOAL.classes`). Đang có đều là lớp trực tuyến có giáo viên, học phí riêng | VSTEP A2 → B1 12 bài, B1 → B2 15 bài |
 
+- (29/12/2026) **VSTEP theo đúng cách của APTIS ở dòng dưới:** bài OLMS nằm ở tốc độ Nhanh, Bình thường là khung 36 bài mỗi chặng, chưa có nội dung (docs/06 mục VSTEP, 3 tốc độ).
 - (28/12/2026) **APTIS Bình thường là chương trình 36 bài mỗi chặng, tự soạn**, mở dần; 24 bài OLMS của cả 3 chặng là tốc độ Nhanh (docs/06). Chặng mà Bình thường chưa mở bài nào thì tư vấn chưa cho chọn Bình thường (nhãn `fitSoon`, cờ `rong` ở `A.goalData`), chọn chặng đó để học thì app lấy tốc độ Nhanh (`A.startThay`). Bình thường còn bài sắp mở mà Nhanh đủ bài thì tư vấn gợi ý Nhanh trước (câu `advOpen`). Học hết bài đã mở thì vẫn đứng ở chặng đó chờ bài mới (`A.choMoBai`), không tự lên chặng sau. Mở bài chưa có thì màn Bài sắp mở mời sang tốc độ khác đã đủ bài (chữ `sesSoonAlt`, `sesSoonAltGo` ở admin). Trang khóa hiện luôn mọi bài sắp mở, riêng TOEIC giấu sau nút Xem đủ. Thẻ khóa: chặng trước mức bắt đầu không ghi tốc độ.
 - **Chỉ hiện tốc độ đã có chương trình:** `goalCalc` trả `R.speeds`. Chỉ một tốc độ thì không hỏi. Thêm khóa mới có `altOf`, đủ chương trình là tốc độ đó tự hiện, không sửa mã. Lộ trình đi từ 2 chặng trở lên có Nhanh khi mọi chặng còn phải học đều có bản Nhanh (APTIS); Cấp tốc chỉ khi lộ trình có một chặng.
 - **Chọn ở đâu:** 3 thẻ ở kết quả của Tư vấn lộ trình (khách), Tư vấn đạt mục tiêu (học viên), form trên web. Xem mục Form nút mốc bên dưới.

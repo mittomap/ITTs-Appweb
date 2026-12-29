@@ -1,4 +1,4 @@
-/* Nội dung buổi học khóa vstep-b1 (27 buổi).
+/* Nội dung buổi học khóa vstep-b1ft (27 buổi).
    File do scripts/olms/ ghi từ nội dung bộ phận học thuật nhập trên OLMS (docs/06, mục "Nội dung lấy từ OLMS"). Phần nào sửa trong admin hay sửa tay thì lần cập nhật sau giữ nguyên phần đó. */
 (function (A) {
   A.VSTEP_SESSIONS = [

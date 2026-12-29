@@ -35,7 +35,7 @@ module.exports = ({ A, G, part, T, W, root }) => {
 
   /* ---------- Buổi học ---------- */
   const NAMES = require('./ten-buoi.json');
-  const old = (c) => (c === 'vstep-b1' ? Object.keys(NAMES[c]).map((no) => ({ no: +no })) : A.COURSE_SESSIONS[c] || []); /* tên, mục tiêu, bảng Tự đánh giá của khóa chính: ten-buoi.json */
+  const old = (c) => (c === 'vstep-b1ft' ? Object.keys(NAMES[c]).map((no) => ({ no: +no })) : A.COURSE_SESSIONS[c] || []); /* tên, mục tiêu, bảng Tự đánh giá của khóa chính: ten-buoi.json */
   /* Bài đọc của phần Đọc đứng riêng ở OLMS (cả bài hiện trên một trang): gắn vào từng khối câu hỏi theo sau để học viên vừa đọc vừa làm */
   const EN = /[a-z]{3,}/gi, vi = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệịỉọỏốồổỗộớờởỡợụủứừửữự]/gi;
   function glue(p) {
@@ -57,7 +57,7 @@ module.exports = ({ A, G, part, T, W, root }) => {
     return s;
   }
   /* Bài về nhà dạng đề VSTEP: buổi kiểm tra không có */
-  const HW = { 'vstep-b1': ['B1', [15, 25, 26, 27]], 'vstep-b2': ['B2', [12, 18, 30, 35]] };
+  const HW = { 'vstep-b1ft': ['B1', [15, 25, 26, 27]], 'vstep-b2ft': ['B2', [12, 18, 30]] };
   const build = () => {
     const R = {};
     Object.keys(G).forEach((c) => {
@@ -83,7 +83,7 @@ module.exports.save = (x, root) => {
   const D = path.join(root, 'src/js/data');
   Object.keys(x.R).forEach((c) => {
     if (J(x.R[c]) === J(x.cu.R[c])) return;
-    const main = c === 'vstep-b1', body = x.R[c].map((s) => '    ' + J(s)).join(',\n');
+    const main = c === 'vstep-b1ft', body = x.R[c].map((s) => '    ' + J(s)).join(',\n');
     viet(path.join(D, `sessions-${c}.js`), HEAD(`Nội dung buổi học khóa ${c} (${x.R[c].length} buổi).`) + (main ? `(function (A) {\n  A.VSTEP_SESSIONS = [\n${body}\n  ];\n})(window.App);\n` : `(function (A) {\n  A.COURSE_SESSIONS = A.COURSE_SESSIONS || {};\n  A.COURSE_SESSIONS['${c}'] = [\n${body}\n  ];\n})(window.App);\n`));
   });
 };

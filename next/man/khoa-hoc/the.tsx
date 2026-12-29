@@ -34,11 +34,19 @@ function NhanKhoa({ c, het }: { c: KhoaHoc; het: boolean }) {
 /* Chặng đang học ở Trang chủ: bìa, tên, mức điểm, tiến độ */
 export function TheKhoa({ c }: { c: KhoaHoc }) {
   const het = A.courseAccess(c.id) === 'exp';
+  /* điện thoại hẹp: cụm "tốc độ nhanh" đi liền một dòng */
+  const day = A.courseName(c),
+    cat = day.lastIndexOf(', ') + 1,
+    ten = cat ? day.slice(0, cat) + ' ' : day,
+    nhip = cat ? day.slice(cat + 1) : '';
   return (
     <a className="course-card owned" href={'#/khoa-hoc/' + c.id}>
       <Html h={A.courseCover(c)} />
       <div className="c-head">
-        <h3>{A.courseName(c)}</h3>
+        <h3>
+          {ten}
+          {nhip ? <span style={{ whiteSpace: 'nowrap' }}>{nhip}</span> : null}
+        </h3>
         <NhanKhoa c={c} het={het} />
       </div>
       <p>{c.short}</p>
