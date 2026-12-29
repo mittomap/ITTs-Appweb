@@ -9,7 +9,7 @@
    3) Hai chiều: trang quản trị có nút "Xem trên app" cạnh ô đang sửa, mở app ở đúng trang với ?hl=<chữ> → app tô sáng chỗ đó. */
 (function (A) {
   /* ---------- Trang app nên mở để thấy một mục nội dung (dùng cho nút "Xem trên app" của admin) ---------- */
-  const MAIN = () => A.MAIN_COURSE || 'vstep-b1';
+  const MAIN = () => A.MAIN_COURSE || 'vstep-b1ft';
   /* Buổi học: ô nằm trong một phần thì mở thẳng phần đó */
   const phan = (p, i) => (p[i] === 'parts' && typeof p[i + 1] === 'number' ? '/phan-' + (p[i + 1] + 1) : '');
   const byId = (list, p, url) => { const x = p[0] != null && (A[list] || [])[p[0]]; return x && x.id ? url(x.id) : url(); };

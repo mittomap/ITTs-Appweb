@@ -13,7 +13,7 @@ let bad = 0; const check = (ok, t, x) => { if (!ok) { bad++; console.log('LỖI 
   check(R.length >= 6, 'đọc được các chặng có bài', R.length);
   R.forEach((r) => check(Math.abs(r.t - r.want) <= 1 && r.ses === r.hb, `${r.id}: tổng phút các phần bằng ${r.n} buổi × ${r.hb} phút`, r));
   /* 2) Lộ trình: mỗi ngày không vượt giờ đã chọn; số ngày học gần bằng số giờ của tư vấn */
-  for (const [cid, mins] of [['vstep-b1', 60], ['vstep-b1', 90], ['vstep-b2', 120], ['aptis-b2ft', 90]]) {
+  for (const [cid, mins] of [['vstep-b1ft', 60], ['vstep-b1ft', 90], ['vstep-b2ft', 120], ['aptis-b2ft', 90]]) {
     const x = await pg.evaluate(async ([cid, mins]) => {
       const A = App, st = A.store.get(), c = A.findCourse(cid), d = new Date(); d.setDate(d.getDate() + 330);
       st.ownedCourses = [cid]; A.account(); st.account.items = [{ name: 'Khóa', cid, kind: 'Khóa học', at: Date.now(), months: 12, price: 1, paid: 1 }]; st.course = cid; A.COURSES.forEach((k) => { k.owned = k.id === cid; });
@@ -31,7 +31,7 @@ let bad = 0; const check = (ok, t, x) => { if (!ok) { bad++; console.log('LỖI 
     check(x.wk > 0 && Math.abs(x.wk - x.tv) <= Math.max(1.5, x.tv * 0.2), `${cid} ${mins} phút: tuần học buổi khớp tư vấn (${x.tv} tuần)`, x);
   }
   /* 3) Chữ trên trang chặng: số tuần là số của tư vấn, số phần là số thật */
-  for (const cid of ['vstep-b1', 'aptis-b1ft']) {
+  for (const cid of ['vstep-b1ft', 'aptis-b1ft']) {
     const x = await pg.evaluate(async (cid) => { const A = App, c = A.findCourse(cid); c.owned = false; A.loc.hash = '#/khoa-hoc/' + cid; const b = () => document.querySelector(`#view [data-ckid="${(A.gocChang(c) || c).id}"] .cd-facts b`); for (let k = 0; k < 100 && !b(); k++) { const i = document.querySelector(`#view [data-ckinfo="${cid}"][aria-expanded=false]`); if (i) i.click(); await new Promise((r) => setTimeout(r, 50)); } return { t: b().textContent, w: A.lauTx(A.goalLegWeeks(cid, A.myHpd())), p: A.partsTx(c), n: A.sessionsOf(cid).map((s) => s.parts.length) }; }, cid);
     check(x.t.includes(x.w), cid + ': trang chặng ghi đúng số tuần của tư vấn', x.t); check(x.p.includes(String(Math.min(...x.n))) && x.p.includes(String(Math.max(...x.n))), cid + ': số phần mỗi buổi là số thật', x.p);
   }

@@ -38,7 +38,7 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html', ORIGIN = BA
   s = await p.evaluate(() => App.pace.answer('t:4', true));
   check(s && Math.abs(s.t - 30) < 1 && s.rl === 1, `tải lại trang cộng tiếp: ${s && s.t} giây`);
   /* 5. làm bài thật trong buổi học: có mẫu l:... với dạng và thời gian dự kiến */
-  await p.goto(BASE + '#/khoa-hoc/vstep-b1/buoi-1/phan-1'); await p.clock.runFor(500);
+  await p.goto(BASE + '#/khoa-hoc/vstep-b1ft/buoi-1/phan-1'); await p.clock.runFor(500);
   for (let i = 0; i < 6; i++) {
     await p.clock.runFor(4000); await tap();
     const flip = p.locator('[data-flip]'); if (await flip.count()) { for (let j = 0; j < await flip.count(); j++) await flip.nth(j).click(); }

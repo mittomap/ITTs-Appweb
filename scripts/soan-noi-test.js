@@ -38,7 +38,7 @@ const TXT = 'I think technology has made our daily lives better because we can t
     ok(await p.evaluate(() => !Object.keys(App.store.get().activity).length), N + 'câu mẫu không tính ngày học');
     await p.evaluate(() => { document.querySelector('.l-item[data-part="1"]').click(); }); await p.waitForTimeout(400);
     ok(!(await p.$('.quiz')) && /phan-2\/$/.test(p.url()), N + 'link câu mẫu: phần khác của buổi vẫn khóa', p.url());
-    await p.evaluate(() => { location.hash = '#/khoa-hoc/vstep-b2/buoi-8/phan-11'; }); await p.waitForTimeout(300);
+    await p.evaluate(() => { location.hash = '#/khoa-hoc/vstep-b2ft/buoi-8/phan-11'; }); await p.waitForTimeout(300);
     ok(!(await p.$('.sn, .quiz')), N + 'link câu mẫu không mở khóa buổi thật'); ok(!errs.length, N + 'không lỗi JS', errs); await c.close();
 
     /* Học viên mẫu: Tả tranh, Luyện tập, đề Tổng hợp, máy không có micro */

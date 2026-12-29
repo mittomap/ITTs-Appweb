@@ -19,7 +19,7 @@ for (let i = 0; i < P.length; i += 20) await Promise.all(P.slice(i, i + 20).map(
 }));
 la(`${P.length} trang: thẻ đầu trang đúng, chặn Google, không ITTS_GOC, document.write`, !lech.length, lech[0]);
 const ma = async (u) => (await fetch(O + u, { redirect: 'manual' })).status;
-la('đề vừa thêm, địa chỉ sâu mở được; file không có thì 404', (await ma('/thi-thu/de-chua-co/')) === 200 && (await ma('/khoa-hoc/vstep-b1/buoi-3/phan-1/')) === 200 && (await ma('/thi-thu/x.js')) === 404 && (await ma('/a/b/c.png')) === 404 && (await ma('/api/khong-co')) === 404);
+la('đề vừa thêm, địa chỉ sâu mở được; file không có thì 404', (await ma('/thi-thu/de-chua-co/')) === 200 && (await ma('/khoa-hoc/vstep-b1ft/buoi-3/phan-1/')) === 200 && (await ma('/thi-thu/x.js')) === 404 && (await ma('/a/b/c.png')) === 404 && (await ma('/api/khong-co')) === 404);
 
 const motFile = [...(await (await fetch(O + '/thi-thu/')).text()).matchAll(/<script src="\/_next\/static\/chunks\/([^"]+)" async/g)].map((m) => m[1]).pop();
 const b = await chromium.launch(), loi = [];
@@ -31,7 +31,7 @@ const san = (p) => p.waitForFunction(() => window.App && App.goiCo && App.goiCo(
 const nghi = (p, n = 500) => p.waitForTimeout(n);
 await Promise.all([[390, 844], [1280, 860]].map(async ([w, h]) => {
   const p = await mo(w, h), ten = w < 600 ? 'điện thoại' : 'máy tính', T = {};
-  for (const u of ['', 'thi-thu', 'thi-thu/kho-de-vstep', 'khoa-hoc/vstep-b1', 'khoa-hoc/vstep-b1/so-cau-sai', 'luyen-tap/kho-de-aptis', 'module/tu-vung', 'chon-lo-trinh/aptis', 'ho-so', 'dang-ky-thi/moi', 'thanh-toan', 'tien-do', 'khoa-hoc/vstep-b1/buoi-1']) {
+  for (const u of ['', 'thi-thu', 'thi-thu/kho-de-vstep', 'khoa-hoc/vstep-b1', 'khoa-hoc/vstep-b1ft/so-cau-sai', 'luyen-tap/kho-de-aptis', 'module/tu-vung', 'chon-lo-trinh/aptis', 'ho-so', 'dang-ky-thi/moi', 'thanh-toan', 'tien-do', 'khoa-hoc/vstep-b1ft/buoi-1']) {
     await p.goto(O + d(u)); await san(p).catch(async (e) => { console.log('  kẹt ở', d(u), await p.evaluate(() => JSON.stringify([!!window.App, !!window.ITTS_REACT, !!window.next, document.readyState, document.title, (document.getElementById('app') || {}).outerHTML?.slice(0, 300)]))); throw e; }); await nghi(p, 700);
     T[u] = await p.evaluate(() => ({ t: document.title, u: location.pathname, chu: document.getElementById('app').innerText.length, lap: document.querySelectorAll('#app').length }));
   }

@@ -5,7 +5,7 @@ const { chromium } = require('./chu-thuong.js');
 const B = process.env.BASE || 'http://localhost:8765/index.html', DAY = 864e5;
 let fail = 0; const say = (ok, t) => { if (!ok) fail++; if (!ok || !/^·/.test(t)) console.log((ok ? 'OK  ' : 'LỖI ') + t); };
 const buy = (cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - 5 * DAY, months: 12, price: 1, paid: 1 });
-const WHO = { 'VSTEP B1': ['VSTEP', 'B1', 'A2', ['vstep-b1']], 'VSTEP B2 hai chặng': ['VSTEP', 'B2', 'A2', ['vstep-b1', 'vstep-b2']], 'APTIS B1': ['APTIS', 'B1', 'A2', ['aptis-b1ft'], 'fast'] /* Bình thường chưa mở bài: kiểm tốc độ Nhanh */ };
+const WHO = { 'VSTEP B1': ['VSTEP', 'B1', 'A2', ['vstep-b1ft'], 'fast'], 'VSTEP B2 hai chặng': ['VSTEP', 'B2', 'A2', ['vstep-b1ft', 'vstep-b2ft'], 'fast'], 'APTIS B1': ['APTIS', 'B1', 'A2', ['aptis-b1ft'], 'fast'] /* Bình thường chưa mở bài: kiểm tốc độ Nhanh */ };
 
 (async () => {
   const b = await chromium.launch();
@@ -43,7 +43,7 @@ const WHO = { 'VSTEP B1': ['VSTEP', 'B1', 'A2', ['vstep-b1']], 'VSTEP B2 hai ch�
       const xem = async (h) => { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(350); return p.evaluate(() => document.querySelector('#view').innerText.replace(/\s+/g, ' ')); };
       const dat = (n, h, wd) => p.evaluate(([n, h, wd]) => { const A = App, S = A.store.get(), d = new Date(A.today() + 'T00:00:00'); d.setDate(d.getDate() + n); S.profile.examDate = A.dayKey(d); S.plan.mins = h * 60; S.plan.wd = wd; A.store.save(); location.hash = '#/'; }, [n, h, wd]);
       await dat(45, 0.5, [1, 2, 3, 4, 5, 6]); await xem('#/lo-trinh'); const nut = p.locator('[data-pmins]').first(), m = +await nut.getAttribute('data-pmins'); await nut.click(); await p.waitForTimeout(300);
-      let R = await p.evaluate(() => { const r = App.goalState.run(App.goalState.get()); return { h: r.hpd, W: r.W, fit: r.speeds[0].fit }; }), st = await p.evaluate(() => App.planState());
+      let R = await p.evaluate(() => { const r = App.goalState.run(App.goalState.get()); return { h: r.hpd, W: r.W, fit: r.speeds.find((x) => x.id === r.pace).fit }; }), st = await p.evaluate(() => App.planState());
       say(R.h * 60 === m && ['tight', 'ok'].includes(st) && R.fit === st, `${who}: bấm Học ${m} phút ở Lộ trình thì kịp thật (${st}), Tư vấn mở ra đúng ${R.h * 60} phút (${R.fit})`);
       await p.evaluate(() => { const d = new Date(App.today() + 'T00:00:00'); d.setDate(d.getDate() + 120); App.setProfile('examDate', App.dayKey(d)); }); R = await p.evaluate(() => App.goalState.run(App.goalState.get()));
       say(R.W === 17, `${who}: dời ngày thi ở Lộ trình thì Tư vấn tính theo ngày mới (còn ${R.W} tuần)`);

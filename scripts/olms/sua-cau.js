@@ -2,7 +2,7 @@
    THAY: [khóa/buổi, chữ cũ, chữ mới]: thay mọi chỗ có đúng chữ cũ trong buổi. OLMS đã sửa chữ đó thì luật tự hết tác dụng (nhật ký báo để dọn).
    DE:   [khóa/buổi, phần, chữ có trong trang, lời dẫn của trang]
    THEM: [khóa/buổi, chữ trong câu hỏi, các đáp án cũng nhận] */
-const b1 = 'vstep-b1/', b2 = 'vstep-b2/', N = (a) => (Array.isArray(a) ? a : [a]);
+const b1 = 'vstep-b1ft/', b2 = 'vstep-b2ft/', N = (a) => (Array.isArray(a) ? a : [a]);
 const THAY = [
   [b2 + 15, 'Đoạn B Phần 6, 16 từ', 'Đoạn B Phần 6, 17 từ'],
   /* từ được hỏi có hai chỗ trong đoạn → nói rõ chỗ nào */
@@ -103,7 +103,7 @@ module.exports = (R, walk, log) => {
   Object.values(B).forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => { const Q = g.qs || []; if (g.text || Q.length < 3 || !Q.every((q) => q.kind === 'dd' && q.blanks.length === 1)) return; const L = Q.map((q) => [q.blanks[0][0], ...q.blanks[0][1]].sort()); if (!L[0].every((x) => /^[A-L]\. /.test(x)) || L[0].join('').length / L[0].length < 35 || L.some((x) => x.join() !== L[0].join())) return;
     const ngan = (x) => x.replace(/^([A-L]\. .{3,}?)(?:[:!.]| – ).*$/s, '$1').trim(); if (new Set(L[0].map(ngan)).size !== L[0].length) return; g.text = L[0].map((x) => (g.audio ? x : x.replace(/^([A-L])\. /, '**$1.** '))); g.title = g.title || (g.audio ? 'Các ý để chọn' : 'Các biển báo'); Q.forEach((q) => { q.blanks = [[ngan(q.blanks[0][0]), q.blanks[0][1].map(ngan)]]; }); })));
   /* OLMS (tối 22/12) chuyển từ gợi ý của câu điền, câu xếp từ sang dòng đầu lời giải: thiếu nó thì không làm được (hoặc ra hai đáp án), đưa lại lên đề */
-  Object.keys(B).filter((k) => k.startsWith('vstep-a2/')).forEach((k) => B[k].parts.forEach((p) => p.pages.forEach((g) => (g.qs || [g]).forEach((q) => { if (q.kind !== 'fill' && q.kind !== 'order') return;
+  Object.keys(B).filter((k) => k.startsWith('vstep-a2ft/')).forEach((k) => B[k].parts.forEach((p) => p.pages.forEach((g) => (g.qs || [g]).forEach((q) => { if (q.kind !== 'fill' && q.kind !== 'order') return;
     const [d, ...r] = String(q.ex || '').split('\n'); if (!r.length || !r[0].trim() || d.length > 90 || !(/ \/ |^[✓✗○♥]/.test(d) || /đồ đựng/.test(q.p || ''))) return;
     q.ex = r.join('\n'); if (!/theo YES\/NO|[✓✗]$/.test(d)) q.p = (q.p ? q.p.replace(/\s*$/, '\n') : '') + 'Gợi ý: ' + d.trim().replace(/\.$/, ''); }))));
   /* từ gợi ý nằm ở dòng đầu lời giải đã đưa lên đề (CAU, DE) thì bỏ khỏi lời giải */

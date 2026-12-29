@@ -51,7 +51,7 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 | Dữ liệu | File |
 |---|---|
 | `A.GOAL`: câu hỏi, thang trình độ, đầu ra, cách tính giờ, 3 tốc độ học (`paceOptions`, `paceNeed`; docs/02 mục 23/12/2026), lớp + học phí Cấp tốc, khả năng đạt, addon, bài kiểm tra đầu vào (admin › Bán hàng › Trang chọn lộ trình) | `data/goal.js` |
-| `A.COURSES`, `A.MAIN_COURSE` (= `vstep-b1`), `VSTEP_FORMAT`, `APTIS_FORMAT` | `courses.js` |
+| `A.COURSES`, `A.MAIN_COURSE` (= `vstep-b1ft`, chặng A2 lên B1 tốc độ Nhanh), `VSTEP_FORMAT`, `APTIS_FORMAT` | `courses.js` |
 | Lộ trình bài học `A.SYLLABUS`, lộ trình khóa `A.PATHS`, thứ tự kỳ thi `A.COURSE_MAP.examOrder` (`A.examList()`); khóa đi nhanh = trường `altOf`, cách học `way`, ảnh nhỏ `thumb` / `A.courseThumb` ở courses.js | `roadmap.js`, `syllabus-aptis.js` |
 | Gói, giá, Early bird, mã giới thiệu, Mentor | KHÔNG ở `data/`: `src/js/account.js`; module: `src/js/views/modules.js` |
 | **Chính sách khóa học** (tên khóa, bài học, thời lượng, học liệu, đầu vào, đầu ra, kiểm tra, điều kiện lên khóa, giá, thời hạn, Mentor): nguồn chuẩn, mọi nơi hiện, bản cũ / bản mới, bảng đối chiếu với Sheet sale | `docs/chinh-sach-khoa-hoc.md` |

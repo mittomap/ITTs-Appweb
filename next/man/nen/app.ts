@@ -907,6 +907,7 @@ export interface AppCu {
   coBai(c: KhoaHoc): boolean;
   dangSoan(): boolean;
   viaAlt(khoa: string): boolean;
+  goiCua(khoa: string, L?: GoiCo[]): GoiCo | undefined;
   startThay(khoa: string): string;
   tocDoThay(c: KhoaHoc): { id: string; tocdo: string; n: number } | null;
   hocCho(c: KhoaHoc): { id: string; tocdo: string; n: number } | null;

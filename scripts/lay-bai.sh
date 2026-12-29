@@ -4,7 +4,7 @@
 #   scripts/lay-bai.sh            lấy file         scripts/lay-bai.sh --dung    lấy file rồi build
 set -euo pipefail
 cd "$(dirname "$0")/.."
-[ -f src/js/data/sessions-vstep-b1.js ] && [ -z "${LAI_BAI:-}" ] && git ls-files --error-unmatch src/js/data/sessions-vstep-b1.js >/dev/null 2>&1 && exit 0
+[ -f src/js/data/sessions-vstep-b1ft.js ] && [ -z "${LAI_BAI:-}" ] && git ls-files --error-unmatch src/js/data/sessions-vstep-b1ft.js >/dev/null 2>&1 && exit 0
 [ -n "${URL_DATABASE:-}" ] || { echo "Mã nguồn không còn giữ bài. Cần URL_DATABASE để lấy bài từ database."; exit 1; }
 [ -d next/node_modules ] || (cd next && npm ci --silent --no-audit --no-fund)
 (cd next && npm run -s bai -- lay)

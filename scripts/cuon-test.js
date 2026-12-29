@@ -42,14 +42,14 @@ const soat = async () => {
   };
   /* Bài dài nhất học viên demo mở được, mỗi kiểu trang (có bài đọc / nghe / viết...) một bài */
   const p0 = await mo(1366, 768), dai = await p0.evaluate(() => {
-    const o = {}, S = App.sessionsOf('vstep-b1') || [];
-    S.forEach((s, si) => (s.parts || []).forEach((q, i) => { const g = (q.pages || [])[0]; if (!g) return; const j = JSON.stringify(g), k = g.kind + (/"passage"/.test(j) ? ' đọc' : '') + (/"(audio|lines|script)"/.test(j) ? ' nghe' : ''); if (!o[k] || j.length > o[k][0]) o[k] = [j.length, `#/khoa-hoc/vstep-b1/buoi-${si + 1}/phan-${i + 1}`]; }));
+    const o = {}, S = App.sessionsOf('vstep-b1ft') || [];
+    S.forEach((s, si) => (s.parts || []).forEach((q, i) => { const g = (q.pages || [])[0]; if (!g) return; const j = JSON.stringify(g), k = g.kind + (/"passage"/.test(j) ? ' đọc' : '') + (/"(audio|lines|script)"/.test(j) ? ' nghe' : ''); if (!o[k] || j.length > o[k][0]) o[k] = [j.length, `#/khoa-hoc/vstep-b1ft/buoi-${si + 1}/phan-${i + 1}`]; }));
     return Object.entries(o).map(([k, v]) => [k, v[1]]);
   });
   await p0.context().close();
   const bam = async (p, s) => { try { await p.click(s, { timeout: 700 }); await p.waitForTimeout(300); return true; } catch (e) { return false; } };
   const MAN = [
-    ['bài về nhà đọc', async (p) => { await p.to('#/khoa-hoc/vstep-b1/buoi-1/phan-12'); if (await bam(p, 'button:has-text("Làm lại cả phần")')) await bam(p, '.dlg [data-dlg="1"]'); }],
+    ['bài về nhà đọc', async (p) => { await p.to('#/khoa-hoc/vstep-b1ft/buoi-1/phan-12'); if (await bam(p, 'button:has-text("Làm lại cả phần")')) await bam(p, '.dlg [data-dlg="1"]'); }],
     ...dai.map(([k, h]) => ['buổi học ' + k, async (p) => { await p.to(h); if (await bam(p, 'button:has-text("Làm lại cả phần")')) await bam(p, '.dlg [data-dlg="1"]'); }]),
     ['luyện đọc', async (p) => { await p.to('#/luyen-tap/doc/de-1/khong-bam-gio'); await bam(p, '[data-act=start]'); }],
     ['luyện nghe', async (p) => { await p.to('#/luyen-tap/nghe/de-1/khong-bam-gio'); await bam(p, '[data-act=start]'); }],
@@ -59,7 +59,7 @@ const soat = async () => {
       if (s) { await p.to('#/'); await p.evaluate((x) => { const k = Object.keys(localStorage).find((i) => /^itts-mock-/.test(i)), D = JSON.parse(localStorage[k]); D.sec = x; D.tab = 0; localStorage[k] = JSON.stringify(D); }, s); await p.to('#/thi-thu/de-1'); await bam(p, '.dlg .b-r'); await bam(p, '[data-act=start]'); }
       check(await p.locator('.mk-step.on').innerText().then((t) => t.includes(['Nghe', 'Đọc', 'Viết'][s])).catch(() => false), 'mở được thi thử phần ' + ['nghe', 'đọc', 'viết'][s]);
     }]),
-    ['trang khóa', (p) => p.to('#/khoa-hoc/vstep-b1')], ['sổ tay', (p) => p.to('#/so-tay')], ['mục tiêu', (p) => p.to('#/chon-lo-trinh')], ['giỏ hàng', async (p) => { await p.to('#/'); await p.evaluate(() => { App.COURSES.filter((c) => !c.owned).forEach((c) => App.cart.add(c.id)); }); await p.to('#/gio-hang'); }], ['thanh toán', async (p) => { await p.to('#/chon-lo-trinh/aptis'); await bam(p, '#view [data-gbuy]'); }], ['trang chủ', (p) => p.to('#/')],
+    ['trang khóa', (p) => p.to('#/khoa-hoc/vstep-b1ft')], ['sổ tay', (p) => p.to('#/so-tay')], ['mục tiêu', (p) => p.to('#/chon-lo-trinh')], ['giỏ hàng', async (p) => { await p.to('#/'); await p.evaluate(() => { App.COURSES.filter((c) => !c.owned).forEach((c) => App.cart.add(c.id)); }); await p.to('#/gio-hang'); }], ['thanh toán', async (p) => { await p.to('#/chon-lo-trinh/aptis'); await bam(p, '#view [data-gbuy]'); }], ['trang chủ', (p) => p.to('#/')],
     ['trang chủ, hộp trợ giúp', async (p) => { await p.to('#/'); await bam(p, '[data-hub=help]'); }]
   ];
   const KHACH = [['khách: tìm lộ trình', '#/'], ['khách: học phí', '#/khoa-hoc'], ['khách: chọn lộ trình', '#/chon-lo-trinh'], ['khách: học thử', '#/hoc-thu']];
@@ -91,7 +91,7 @@ const soat = async () => {
   await Promise.all([['admin.html', 1366, 600]].map(async ([t, w, h]) => {
     const c = await b.newContext({ viewport: { width: w, height: h } }), p = await c.newPage(), U = B.replace(/[^/]*$/, t); p.on('pageerror', (e) => check(false, t + ': lỗi JS ' + e.message));
     await p.route(/script\.google\.com|youtube|ytimg/, (r) => r.abort()); await p.goto(U); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('itts-admin-tour-off', '1'); localStorage.setItem('itts-admtour-state', JSON.stringify({ done: 1, off: 1 })); }); await p.reload(); await p.waitForFunction(() => window.App && document.querySelector(".qtr-side a"), null, { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(400);
-    const L = [...new Set(await p.$$eval('.qtr-side a[href^="#/"]', (a) => a.map((x) => x.getAttribute('href'))))]; if (t === 'admin.html') { check(L.length > 10, 'admin: đọc được menu'); L.push('#/soan/luyen-tap/mixed/0/0', '#/khoa-hoc/vstep-b1'); }
+    const L = [...new Set(await p.$$eval('.qtr-side a[href^="#/"]', (a) => a.map((x) => x.getAttribute('href'))))]; if (t === 'admin.html') { check(L.length > 10, 'admin: đọc được menu'); L.push('#/soan/luyen-tap/mixed/0/0', '#/khoa-hoc/vstep-b1ft'); }
     for (const x of L.length ? L : ['#/']) { await p.evaluate((k) => { location.hash = k; }, x); await p.waitForTimeout(350); const E = await p.evaluate(soat); check(!E.length, `${t} ${w}x${h} ${x}: ${E.join(' | ')}`); }
     await c.close();
   }));

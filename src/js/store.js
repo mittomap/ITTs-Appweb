@@ -3,7 +3,7 @@
   const KEY = 'itts-app-v1';
   const blank = () => ({
     profile: { name: '', target: 'B2', examDate: '' },
-    course: 'vstep-b1',
+    course: 'vstep-b1ft',
     activity: {},
     lessons: {},
     tests: [],

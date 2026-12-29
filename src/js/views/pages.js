@@ -76,7 +76,7 @@
     const lx = (A.findCourse(A.lastWork()) || {}).exam, main = (A.findCourse(A.MAIN_COURSE) || {}).exam, EX = [...new Set([A.focusExam && A.focusExam(), lx, main].concat(pool.map((c) => c.exam)).filter(Boolean))].filter((e) => pool.some((c) => c.exam === e));
     const order = (e) => { const L = A.goalLegs(e).L.filter((c) => pool.includes(c)); return L.concat(pool.filter((c) => c.exam === e && !L.includes(c) && A.pathOf(e).indexOf(c.id) > A.pathOf(e).indexOf((L[0] || {}).altOf || (L[0] || {}).id))); };
     const m = EX.map((e) => order(e).find(left)).find(Boolean) || EX.map((e) => order(e).filter((c) => A.courseHasLessons(c)).pop()).find(Boolean) || pool.find((c) => A.courseHasLessons(c)) || pool[0];
-    if (m.altOf && !A.courseHasLessons(m) && A.courseAccess(m.altOf) === 'on') return m.altOf; /* khóa nhịp nhanh cũ chưa có bài: học chặng gốc */
+    if (m.altOf && !A.courseHasLessons(m) && A.courseAccess(m.altOf) === 'on') return (A.startThay && A.startThay(m.altOf)) || m.altOf; /* khóa nhịp nhanh cũ chưa có bài: học chặng gốc */
     return m.id;
   };
   /* Khóa của buổi vừa làm bài gần nhất; chưa làm câu nào thì khóa của buổi vừa mở */
@@ -92,9 +92,13 @@
     if (on(ls)) return of(ls);
     const k = Object.keys(st.lessons).filter((id) => (st.lessons[id] || {}).last && on(id)).sort((a, b) => st.lessons[b].last - st.lessons[a].last)[0]; return of(k || ls);
   };
-  A.courseAccess = (cid) => { const I = A.account ? A.account().items : [], it = I.find((x) => x.cid === cid) || (A.startThay && I.find((x) => A.startThay(x.cid) === cid)) /* mua lẻ chặng gốc mà chặng đó chưa có bài: học ở tốc độ đã có bài */; if (it && it.left > 0) return 'on'; if (viaAlt(cid)) return 'on'; if (it) return 'exp'; const c = A.findCourse(cid); return c && c.owned ? 'on' : 'none'; };
+  /* Gói đã mua ứng với một khóa: đúng mã, không thì gói của chặng gốc chưa có bài mà app đang cho học ở khóa này (mua ghi mã gốc, học ở tốc độ Nhanh). Cần hạn, tình trạng gói của một khóa thì hỏi hàm này, không tự so cid */
+  /* Mua lẻ một chặng là mở luôn tốc độ tự học khác của chặng đó, kể cả khi chặng gốc đã có bài: người đang học tốc độ Nhanh không bị khóa lại (lớp có giáo viên thì học phí riêng) */
+  const moTheoGoc = A.moTheoGoc = (x, cid) => { const c = A.findCourse(cid); return !!(c && x && !x.bundle && c.altOf === x.cid && !(A.curClass && A.curClass(c)) && A.courseHasLessons(c)); };
+  A.goiCua = (cid, L) => { const I = L || (A.account ? A.account().items : []); return I.find((x) => x.cid === cid) || (A.startThay && I.find((x) => A.startThay(x.cid) === cid || moTheoGoc(x, cid))) || undefined; };
+  A.courseAccess = (cid) => { const it = A.goiCua(cid); if (it && it.left > 0) return 'on'; if (viaAlt(cid)) return 'on'; if (it) return 'exp'; const c = A.findCourse(cid); return c && c.owned ? 'on' : 'none'; };
   /* Có khóa nhịp nhanh cũ còn hạn (altOf) mà khóa đó chưa có bài trên app: mở chặng gốc để có bài học ngay, không để hạn trôi */
-  const viaAlt = A.viaAlt = (cid) => !!A.account && A.account().items.some((x) => x.left > 0 && (A.findCourse(x.cid) || {}).altOf === cid && !A.sessionsOf(x.cid).length);
+  const viaAlt = A.viaAlt = (cid) => !!A.account && A.account().items.some((x) => { const g = x.left > 0 && (A.findCourse(x.cid) || {}).altOf; return g && (g === cid || (A.startThay && A.startThay(g) === cid)) /* chặng gốc chưa có bài thì mở tốc độ Nhanh của chặng đó */ && !A.sessionsOf(x.cid).length; });
   /* Buổi có free = '1' (trình soạn › Thông tin buổi › Ai được học): mở cho mọi người, không cần mua khóa hay học theo thứ tự. Đang dùng cho 3 buổi mẫu TOEIC 450 */
   A.sesForAll = (sid) => { const c = A.courseOfSession ? A.courseOfSession(sid) : '', x = c && A.sessionsOf(c).find((y) => y.id === sid); return !!(x && +x.free); };
   A.sessionOpen = (cid, sid) => {
@@ -262,7 +266,7 @@
     /* Dòng nhắc Trọn bộ: khóa này còn có trong Trọn bộ cả lộ trình kỳ thi (giá đã trừ phần học viên đã trả nếu là nâng cấp) */
     const B = c && A.bundlePlans().find((p) => !p.mentorMonths), Q = B && A.pathOf(c.exam).length > 1 && A.pathOf(c.exam).includes(c.id) && A.bundleQuote(B, c.exam); /* khóa ngoài lộ trình (vd B1 Cấp tốc) không thuộc Trọn bộ: không nhắc Trọn bộ (người duyệt 18/12/2026) */
     const tb = Q && !Q.has ? `<div class="pr-old pr-tb">${Q.from.length ? 'Nâng lên' : 'hoặc'} Trọn bộ ${Q.path.length} khóa ${esc(c.exam)}: ${A.money(Q.price)}</div>` : '';
-    const it0 = c && A.account && A.account().items.find((x) => x.cid === c.id), EP = A.earlyPrice(P[0], !!(it0 && (it0.left > 0 || it0.bundle))); /* cùng quy tắc với A.orderCalc: khóa lẻ hết hạn được giá Early bird, gia hạn khóa còn hạn / Trọn bộ giữ giá thường */ if (EP != null) { const E = A.early(); return `<b><s>${A.money(P[0].price)}</s>${A.money(EP)}<span class="pr-per"> ${esc(A.perLe(P[0].months))}</span></b><div class="pr-old pr-offer">${icon.sparkle(13)} ${esc(E.label)}: Khóa lẻ ${A.money(EP)}</div>${leOr(P.slice(1))}${tb}${A.upCountdown(E.end)}`; }
+    const it0 = c && A.account && A.goiCua(c.id), EP = A.earlyPrice(P[0], !!(it0 && (it0.left > 0 || it0.bundle))); /* cùng quy tắc với A.orderCalc: khóa lẻ hết hạn được giá Early bird, gia hạn khóa còn hạn / Trọn bộ giữ giá thường */ if (EP != null) { const E = A.early(); return `<b><s>${A.money(P[0].price)}</s>${A.money(EP)}<span class="pr-per"> ${esc(A.perLe(P[0].months))}</span></b><div class="pr-old pr-offer">${icon.sparkle(13)} ${esc(E.label)}: Khóa lẻ ${A.money(EP)}</div>${leOr(P.slice(1))}${tb}${A.upCountdown(E.end)}`; }
     const [a, ...r] = P; return `<b>${A.money(a.price)}<span class="pr-per"> ${esc(A.perLe(a.months))}</span></b>${leOr(r)}${tb}`; };
   /* Thời lượng một buổi tự học: trung bình thời lượng các buổi đã soạn của khóa, chưa có thì 45 phút (mức chuẩn của một buổi handout) */
   A.lessonMins = (c) => { const id = c && typeof c === 'object' ? c.id : c; /* nhận cả mã khóa (website đồng bộ gọi bằng mã) */ const L = (A.sessionsOf ? A.sessionsOf(id) : []).filter((s) => s.mins); return L.length ? Math.round(L.reduce((t, s) => t + s.mins, 0) / L.length / 5) * 5 : 45; };
@@ -325,7 +329,7 @@
   /* Dòng lịch sử mở lại được bài: đề luyện có bài đã nộp (chỉ lần gần nhất của đề), đề thi thử, đề Tổng hợp mở màn kết quả của đề */
   const histUrl = (t) => { const L = store.get().tests; if (L.find((x) => x.id === t.id) !== t) return ''; if (t.skill === 'mock') return A.MOCKS.some((x) => x.id === t.id) && A.testDone('m', t.id) ? A.url.mock(t.id) : ''; if (t.skill === 'mixed') return A.PRACTICE.some((x) => x.id === t.id) ? A.url.exam(t.id, true) : ''; return A.lastResult && A.lastResult(t.id) ? A.url.result(t.id) : ''; };
   /* Tiến độ: mỗi chặng một mục, là tốc độ đang theo; tốc độ khác chỉ thêm khi đã học bài ở đó (gói chung mở sẵn mọi tốc độ) */
-  const motTocDo = (c) => { const v = A.startOf ? A.startOf(c.exam) : '', g = A.gocChang(c), theo = A.gocChang(A.findCourse(v)) === g ? v : A.COURSES.some((x) => x.id === g.id && x.owned) ? g.id : c.id; return c.id === theo || A.sessionsOf(c.id).some((s) => A.didSes(s.id)); };
+  const motTocDo = (c) => { const v0 = A.startOf ? A.startOf(c.exam) : '', v = (A.startThay && A.startThay(v0)) || v0, g = A.gocChang(c), theo = A.gocChang(A.findCourse(v)) === g ? v : (A.startThay && A.startThay(g.id)) /* chặng gốc chưa có bài: mục của tốc độ đang học được */ || (A.COURSES.some((x) => x.id === g.id && x.owned) ? g.id : c.id); return c.id === theo || A.sessionsOf(c.id).some((s) => A.didSes(s.id)); };
   const kyTD = () => { const K = A.xepKy(A.examList()); return A.COURSES.filter((c) => c.owned && motTocDo(c)).sort((a, b) => K.indexOf(a.exam) - K.indexOf(b.exam)); }; /* kỳ thi còn hạn trước */
   /* Màn Tiến độ, Hồ sơ viết bằng React: next/man/hoc-vien/ */
   A.tienDo = { ky: kyTD, kyNang: lessonSkill, link: histUrl };

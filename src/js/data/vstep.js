@@ -15,7 +15,7 @@
    write    – viết bài, đếm từ, tự chấm theo tiêu chí
    ========================================================= */
 (function (A) {
-  A.VSTEP_SESSIONS = []; /* nội dung cả 27 buổi ở sessions-vstep-b1.js (nạp ngay sau) */
+  A.VSTEP_SESSIONS = []; /* nội dung cả 27 buổi ở sessions-vstep-b1ft.js (nạp ngay sau) */
 
   /* Các buổi tiếp theo trong lộ trình (đang cập nhật) */
   A.VSTEP_UPCOMING = [
@@ -29,7 +29,7 @@
 
   /* Nội dung buổi của các khóa khác khóa chính: { mã khóa: [buổi, ...] }, buổi gắn với dòng lộ trình qua số buổi (no) */
   A.COURSE_SESSIONS = A.COURSE_SESSIONS || {};
-  const MAINC = () => A.MAIN_COURSE || 'vstep-b1';
+  const MAINC = () => A.MAIN_COURSE || 'vstep-b1ft';
   const okS = (s) => s && typeof s === 'object' && Array.isArray(s.parts);
   A.sessionsOf = (cid) => (cid === MAINC() ? A.VSTEP_SESSIONS : (((A.COURSE_SESSIONS || {})[cid]) || []).filter(okS));
   A.courseOfSession = (id) => { if (A.VSTEP_SESSIONS.some((s) => s.id === id)) return MAINC(); const C = A.COURSE_SESSIONS || {}; return Object.keys(C).find((k) => k !== MAINC() && (C[k] || []).some((s) => okS(s) && s.id === id)) || null; };

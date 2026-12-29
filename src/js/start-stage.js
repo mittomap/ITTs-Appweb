@@ -24,6 +24,7 @@
   const thayRong = A.startThay = (id) => { const c = A.findCourse(id); if (!c || c.altOf || A.courseHasLessons(c)) return ''; const f = A.COURSES.find((x) => x && x.altOf === id && !(A.curClass && A.curClass(x)) && A.curReady(x)); return f ? f.id : ''; };
   const valid = (ex, id) => (path(ex).includes(id) && !thayRong(id)) || (fastOk(ex, id) && (!!(A.findCourse(id) || {}).owned || whole(ex) || A.courseAccess(id) === 'on'));
   /* 28/12/2026: ba chặng APTIS có chương trình mới ở tốc độ Bình thường (mã bài có -tc-); 24 bài OLMS của từng chặng (aa2-N, ab1-N, ab2-N) thành tốc độ Nhanh.
+     29/12/2026: ba chặng VSTEP cũng vậy (24, 27, 30 bài OLMS thành tốc độ Nhanh, mã ...ft), Bình thường chưa có bài nên thayRong tự đưa sang Nhanh.
      Ai đã có khóa từ trước ngày đổi và đang học dở 24 bài đó thì theo tiếp chương trình đó, không bị đưa về Bài 1. Học viên tự chọn tốc độ rồi (cờ doiTocDo) thì thôi xét. */
   const NGAY_DOI = Date.UTC(2026, 11, 28, 17), BAI_CU = { 'aptis-a2': 'aa2', 'aptis-b1': 'ab1', 'aptis-b2': 'ab2' };
   const doiCu = () => {
@@ -33,7 +34,7 @@
     if (!m || !da(new RegExp('^' + m + '-\\d')) || da(new RegExp('^' + m + '-tc-'))) return;
     p.doiTocDo = 1; p.starts = Object.assign({}, s, { APTIS: id + 'ft' }); A.store.save();
   };
-  A.startOf = (ex) => { if (ex === 'APTIS') doiCu(); const v = (pf().starts || {})[ex]; if (!v) return ''; if (valid(ex, v)) return v; const n = thayRong(v); if (n && valid(ex, n)) return n; const b = (A.findCourse(v) || {}).altOf; return b && path(ex).includes(b) ? b : ''; };
+  A.startOf = (ex) => { if (ex === 'APTIS') doiCu(); const v = (pf().starts || {})[ex]; if (!v) return ''; if (valid(ex, v)) return v; const n = thayRong(v); if (n && valid(ex, n)) { pf().starts[ex] = n; A.store.save(); return n; } /* ghi hẳn tốc độ đang học: sau này chặng gốc có bài thì học viên vẫn theo tiếp chương trình này */ const b = (A.findCourse(v) || {}).altOf; return b && path(ex).includes(b) ? b : ''; };
   A.setStart = (ex, cid0) => { const cid = thayRong(cid0) || cid0; if (!valid(ex, cid)) return; const p = pf(); if (ex === 'APTIS') p.doiTocDo = 1; p.starts = Object.assign({}, p.starts, { [ex]: cid }); /* đổi chặng: thôi theo buổi gần nhất của chặng khác */ const st = A.store.get(), lc = st.lastLesson && A.courseOfSession ? A.courseOfSession(st.lastLesson) : ''; if (lc && lc !== cid && (A.findCourse(lc) || {}).exam === ex) st.lastLesson = null; A.store.save(); if (fastOk(ex, cid) && !(A.findCourse(cid) || {}).owned && A.applyOwned) A.applyOwned(); /* chặng nhịp nhanh của gói chung mở theo chặng vừa chọn */ };
   /* Chặng đầu theo câu trả lời đã lưu ở tư vấn lộ trình; '' nếu chưa trả lời trình độ hoặc đang tư vấn kỳ thi khác */
   A.startFrom = (ex, any) => { try { /* any: kể cả chặng nhịp nhanh chưa có trong tài khoản (lúc đang mua) */ const G = A.goalState, S = G && G.saved(); if (!S || S.exam !== ex || !(S.now || S.tested) || !S.goal) return ''; const R = G.run(G.get()), P = path(ex), c = R && R.ok ? (R.courses || []).map((x) => (fastOk(ex, x.id) && (any || valid(ex, x.id)) ? x.id : (A.findCourse(x.id) || {}).altOf || x.id)).find((id) => P.includes(id) || fastOk(ex, id)) : ''; return thayRong(c) || c || ''; } catch (e) { return ''; } };

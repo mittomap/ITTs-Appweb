@@ -19,7 +19,7 @@ const NGUOI = {
   'hết hạn': { L: goi(VA, 240), ex: 'VSTEP' }
 };
 const TRANG = Object.keys(JSON.parse(fs.readFileSync(__dirname + '/../src/dia-chi.json', 'utf8')).trang).filter((t) => t !== 'thanh-vien-dac-biet').map((t) => '#/' + t)
-  .concat('#/khoa-hoc/vstep-b1', '#/khoa-hoc/aptis-b1', '#/khoa-hoc/toeic-450', '#/khoa-hoc/vstep-b1/buoi-1', '#/ket-qua', '#/don-hang');
+  .concat('#/khoa-hoc/vstep-b1ft', '#/khoa-hoc/aptis-b1', '#/khoa-hoc/toeic-450', '#/khoa-hoc/vstep-b1ft/buoi-1', '#/ket-qua', '#/don-hang');
 let sai = 0, man = 0; const LOI = new Map();
 const soi = (ai, h, chu) => { man++; if (GHI) { fs.mkdirSync(GHI, { recursive: true }); fs.appendFileSync(`${GHI}/${ai.replace(/[ ,]+/g, '-')}.txt`, `\n##### ${h}\n${chu.replace(/\n{2,}/g, '\n')}\n`); }
   /* mã HTML in ra thành chữ: hàm trả chuỗi HTML mà màn React quên bọc <Html> */ const ma = chu.split('\n~~ ')[0].match(/<\/?(div|span|button|p|svg|b|a|br)(\s[^>]*)?>/); if (ma) { const k = '[Mã HTML hiện thành chữ] ' + ma[0].slice(0, 60); if (!LOI.has(k)) LOI.set(k, []); LOI.get(k).push(`${ai} ${h}`); }

@@ -9,12 +9,12 @@ const lech = (a, b) => { let i = 0; while (a[i] && a[i] === b[i]) i++; return a.
 const TEN = { mid: 'Bình thường', fast: 'Nhanh', rush: 'Cấp tốc' };
 
 /* Đáp án: chỉ dùng số bài, giờ mỗi bài, số đề */
-const dapAn = (ca, KH) => {
+const dapAn = (ca, KH, HOC) => { /* HOC: nhịp đang học dở; bài đã học chỉ tính cho nhịp đó, vì mỗi nhịp là một chương trình riêng */
   const bac = KH.bac, i = (x) => bac.indexOf(String(x)), ch = KH.chang.filter((c) => i(c.dich) > i(ca.now) && i(c.dich) <= i(ca.goal));
   const ngayHoc = ca.ngay ? Math.floor(ca.ngay * 6 / 7) : 0, nhip = {};
-  for (const n of ['mid', 'fast', 'rush']) { if (!ch.length || !ch.every((c) => c[n])) continue; let con = 0, ca0 = 0; ch.forEach((c, k) => { const [bai, gio] = c[n], xong = k || n !== 'mid' ? 0 : ca.daHoc; con += (bai - xong) * gio; ca0 += bai * gio; });
+  for (const n of ['mid', 'fast', 'rush']) { if (!ch.length || !ch.every((c) => c[n])) continue; let con = 0, ca0 = 0; ch.forEach((c, k) => { const [bai, gio] = c[n], xong = k || n !== HOC ? 0 : ca.daHoc; con += (bai - xong) * gio; ca0 += bai * gio; });
     const con2 = con + Math.max(0, KH.de - ca.deDaLam) * KH.gioDe; nhip[n] = { con: con2, tong: ca0 + KH.de * KH.gioDe, moiNgay: ngayHoc ? con2 / ngayHoc : 0, xong: Math.ceil(con2 / ca.gio / 6 * 7) }; }
-  const ds = Object.keys(nhip), vua = ds.filter((n) => nhip[n].moiNgay <= ca.gio), nen = vua[0] || ds.slice().sort((a, b) => nhip[a].con - nhip[b].con)[0];
+  const ds = Object.keys(nhip), vua = ds.filter((n) => nhip[n].moiNgay <= ca.gio), nen = (ca.daHoc && vua.includes(HOC) ? HOC : vua[0]) /* đang học dở nhịp nào mà còn vừa sức thì học tiếp nhịp đó, không bắt đầu lại từ Bài 1 */ || ds.slice().sort((a, b) => nhip[a].con - nhip[b].con)[0];
   /* Còn trên 8 tuần mà chỉ Cấp tốc mới vừa: thêm tới 30 phút mỗi ngày để học nhịp kỹ hơn (hội đồng 28/12/2026, ca 8) */
   const ky = ca.ngay > 62 && nen === 'rush' && ds.filter((n) => n !== 'rush').find((n) => nhip[n].moiNgay <= ca.gio + 0.5); if (ky) return { nhip, duoc: [ky], thieu: true };
   /* Vừa mà không còn tuần ôn thì nhịp gọn hơn cũng là lời khuyên tốt */
@@ -59,7 +59,7 @@ const thang = (ngay) => Math.max(0, Math.ceil((ngay - 7) / 30.44));
       ['fast', 'rush'].forEach((n) => { const x = A.goalRun({ exam: ca.exam, now: bac[0], goal: bac[bac.length - 1], weeks: 0, hpd: 1, pace: n, mine: null }); x.courses.forEach((c) => { const g0 = (A.findCourse(c.id) || {}).altOf || c.id, o = chang.find((y) => y.dich === String((A.findCourse(g0) || {}).target)); if (o && !o[n]) o[n] = [c.sessions, c.hb]; }); });
       const that = ca.daHoc ? A.sessionsOf(A.myCourse()).slice(ca.daHoc).reduce((t, s) => t + A.sesOwnMins(s), 0) / 60 : 0; /* bài dài bài ngắn: tổng số phút ghi ở từng bài còn lại trên trang khóa */
       const chu = K ? [K.t, K.s, K.optT].concat(K.opts.flatMap((o) => [o.t, o.s, o.gia]), K.nguoi ? [K.nguoi.t, K.nguoi.s, K.nguoi.btn] : []).filter(Boolean).join(' | ') : '';
-      return { that, KH: { bac, chang, de: (G.noMock || []).includes(ca.exam) ? 0 : ca.goal === 'B2' ? G.mocksB2 : G.mocksB1, gioDe: G.hoursPerMock }, pace: R.pace, lop: !!R.cls, con: R.appH + R.mockH, sp: R.speeds.map((s) => ({ id: s.id, cls: s.cls, needH: s.needH })), mua: R.own ? 0 : R.plan ? R.sugMonths || 0 : 0, chu: chu.replace(/\u2060/g, '').replace(/\u00a0/g, ' ') };
+      return { hoc: (A.findCourse(A.myCourse()) || {}).altOf ? 'fast' : 'mid', that, KH: { bac, chang, de: (G.noMock || []).includes(ca.exam) ? 0 : ca.goal === 'B2' ? G.mocksB2 : G.mocksB1, gioDe: G.hoursPerMock }, pace: R.pace, lop: !!R.cls, con: R.appH + R.mockH, sp: R.speeds.map((s) => ({ id: s.id, cls: s.cls, needH: s.needH })), mua: R.own ? 0 : R.plan ? R.sugMonths || 0 : 0, chu: chu.replace(/\u2060/g, '').replace(/\u00a0/g, ' ') };
     }, ca);
     if (r.bo) { await c.close(); return { ca, bo: r.bo }; }
     await q.waitForTimeout(500); if (process.env.ANH) { fs.mkdirSync(process.env.ANH, { recursive: true }); await q.addStyleTag({ content: '.dlg-back,.dlg-back+*[class*=conf],[class*=badge-pop],[class*=confetti]{display:none!important}' }); /* khung danh hiệu hiện vì ca mẫu tự đánh dấu xong bài */
@@ -68,12 +68,12 @@ const thang = (ngay) => Math.max(0, Math.ceil((ngay - 7) / 30.44));
 
     /* 0. Cùng một người chưa có khóa: khách, web phải khuyên y như lúc đã đăng nhập */
     if (!ca.goiCon && !ca.daHoc) for (const [ten, g] of [['khách chưa đăng nhập', await khach(ca)], ['web', await web(ca)]]) if (g && (g.pace !== r.pace || g.mua !== r.mua || g.chu !== r.chu)) loi.push(`${ten} khuyên khác lúc đã đăng nhập: ${TEN[g.pace]}, ${g.mua} tháng, "${lech(g.chu, r.chu)}" / ${TEN[r.pace]}, ${r.mua} tháng, "${lech(r.chu, g.chu)}"`);
-    const M = dapAn(ca, r.KH), N = M.nhip[r.pace], hm = (x) => x.toFixed(1) + ' giờ mỗi ngày';
+    const M = dapAn(ca, r.KH, r.hoc), N = M.nhip[r.pace], hm = (x) => x.toFixed(1) + ' giờ mỗi ngày';
     if (!N && !r.lop) { return { ca, loi: ca.daHoc && !r.con ? [] : ['không tính được nhịp ' + r.pace], chu: r.chu, man }; }
     /* 1. Nhịp nên học. Chưa có ngày thi thì chưa có luật nào được chốt, để người đọc */
     if (ca.ngay && (r.lop ? !M.thieu : !M.duoc.includes(r.pace))) loi.push(`nhịp: app chọn ${TEN[r.pace]}${N && ca.ngay ? ' (cần ' + hm(N.moiNgay) + ')' : ''}, nên là ${M.duoc.map((x) => TEN[x]).join(' hoặc ')}${ca.ngay ? ' (cần ' + hm(M.nhip[M.duoc[0]].moiNgay) + ')' : ''}`);
     /* 2. Giờ còn phải học, giờ cần mỗi ngày */
-    if (N && !r.lop && r.pace === 'mid' && ca.daHoc) { const x = r.that + Math.max(0, r.KH.de - ca.deDaLam) * r.KH.gioDe; if (Math.abs(x - r.con) < 1 && r.con < N.con) { N.con = x; N.moiNgay = x / Math.max(1, Math.floor(ca.ngay * 6 / 7)); } } /* cộng số phút của đúng các bài còn lại, chính xác hơn số bài nhân giờ trung bình */
+    if (N && !r.lop && r.pace === r.hoc && ca.daHoc) { const x = r.that + Math.max(0, r.KH.de - ca.deDaLam) * r.KH.gioDe; if (Math.abs(x - r.con) < 1 && r.con < N.con) { N.con = x; N.moiNgay = x / Math.max(1, Math.floor(ca.ngay * 6 / 7)); } } /* cộng số phút của đúng các bài còn lại, chính xác hơn số bài nhân giờ trung bình */
     if (N && !r.lop && Math.abs(r.con - N.con) > Math.max(1, N.con * 0.15)) loi.push(`giờ còn lại: app ${Math.round(r.con * 10) / 10}, tính tay ${N.con}`);
     if (ca.ngay) r.sp.filter((s) => !s.cls && s.needH && M.nhip[s.id]).forEach((s) => { const x = M.nhip[s.id].moiNgay; if (s.needH < x - 0.1 || s.needH > x + 0.5) loi.push(`giờ cần mỗi ngày, nhịp ${TEN[s.id]}: app ${s.needH}, tính tay ${x.toFixed(1)}`); });
     /* 3. Số tháng: ít nhất đủ học xong hoặc tới ngày thi, nhiều nhất phủ tới ngày thi (dời thi thì phủ ngày mới); 5 lên 6 vì 6 tháng rẻ hơn */

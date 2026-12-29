@@ -34,14 +34,14 @@ const moiNut = async (b, who, phan, tong) => {
 const canh = async (b) => {
   const { c, p } = await mo(b, 'học viên'), bam = (h) => p.evaluate((h) => bam(h), h), ve = (h) => p.evaluate((h) => ve(h), h);
   /* Đúng chỗ anh gặp: đang ở Bài 4, hỏi học tiếp rồi bấm nút trong khung chat */
-  await ve('#/khoa-hoc/vstep-b1/buoi-4'); const h0 = await p.evaluate(() => App.loc.hash); check(/phan-\d/.test(h0), 'bài học tự nối số phần vào đường dẫn', h0);
+  await ve('#/khoa-hoc/vstep-b1ft/buoi-4'); const h0 = await p.evaluate(() => App.loc.hash); check(/phan-\d/.test(h0), 'bài học tự nối số phần vào đường dẫn', h0);
   await p.evaluate(() => App.assistOpen('Hôm nay học gì?')); const nut = p.locator('.as-go button[data-g=link]').last(); await nut.waitFor(); await nut.click(); await p.waitForFunction(() => /Bài 4/.test([...document.querySelectorAll('.as-log > .as-m p')].pop().textContent)); let s = await p.locator('.as-log > .as-m p').last().textContent();
   check(/^Bạn đang ở Bài 4/.test(s) && await p.evaluate(() => App.loc.hash) === h0, 'đang ở Bài 4 bấm Học tiếp Bài 4: báo đang ở sẵn, giữ nguyên phần đang học', s); if (process.env.SHOT) { await p.waitForTimeout(400); await p.screenshot({ path: process.env.SHOT + '-mt.png' }); }
-  let r = await bam('#/khoa-hoc/vstep-b1/buoi-3'); check(r.ok && !r.here && /Bài 3/.test(r.say), 'từ Bài 4 mở Bài 3', r);
+  let r = await bam('#/khoa-hoc/vstep-b1ft/buoi-3'); check(r.ok && !r.here && /Bài 3/.test(r.say), 'từ Bài 4 mở Bài 3', r);
   r = await bam('#/learn/v4'); check(r.ok && /Bài 4/.test(r.say), 'link bài học kiểu cũ', r);
-  r = await bam('#/khoa-hoc/vstep-b1/buoi-1'); check(r.ok && /Bài 1 /.test(r.say), 'Bài 1 không lẫn với Bài 10', r); await ve('#/khoa-hoc/vstep-b1/buoi-10'); r = await bam('#/khoa-hoc/vstep-b1/buoi-1'); check(r.ok && !r.here, 'đang ở Bài 10 thì Bài 1 không phải đang ở sẵn', r);
+  r = await bam('#/khoa-hoc/vstep-b1ft/buoi-1'); check(r.ok && /Bài 1 /.test(r.say), 'Bài 1 không lẫn với Bài 10', r); await ve('#/khoa-hoc/vstep-b1ft/buoi-10'); r = await bam('#/khoa-hoc/vstep-b1ft/buoi-1'); check(r.ok && !r.here, 'đang ở Bài 10 thì Bài 1 không phải đang ở sẵn', r);
   r = await bam('#/khoa-hoc/aptis-b2/buoi-2'); check(!r.ok && r.why === 'khoa' && !/vừa mở/.test(r.say), 'bài sắp mở: nói phần này chưa mở', r);
-  r = await bam('#/khoa-hoc/vstep-b1/buoi-99'); check(!r.ok && /chưa mở được trang này/.test(r.say), 'trang không có: không nói là đã mở', r);
+  r = await bam('#/khoa-hoc/vstep-b1ft/buoi-99'); check(!r.ok && /chưa mở được trang này/.test(r.say), 'trang không có: không nói là đã mở', r);
   await ve('#/'); r = await bam('#/module/shadowing'); check(r.ok && r.moved && /Module/.test(r.say), 'module tạm khóa: nói đưa sang trang nào', r);
   r = await bam('#/tu-van'); check(r.ok && !r.moved && /Khóa học/.test(r.say), 'link Tư vấn của khách, đã đăng nhập: báo đã mở trang Khóa học', r); r = await bam('#/tu-van'); check(r.here, 'bấm lại link Tư vấn: đang ở sẵn', r);
   /* Bấm Quay lại lúc trang còn tải: người dùng tự bỏ đi, bé im */
@@ -52,7 +52,7 @@ const canh = async (b) => {
   /* Bấm hai nút liền nhau: chỉ nút sau được báo */
   await ve('#/'); r = await p.evaluate(() => Promise.all([bam('#/tien-do'), bam('#/ho-so')])); check(r[0].stay && r[1].ok && /Hồ sơ/.test(r[1].say), 'bấm hai nút liền: chỉ báo nút sau', r);
   await c.close();
-  const K = await mo(b, 'khách'); r = await K.p.evaluate(() => bam('#/khoa-hoc/vstep-b1/buoi-4')); check(r.why === 'khoa', 'khách mở bài ngoài phần học thử: nói chưa mở', r); r = await K.p.evaluate(() => bam('#/lo-trinh')); check(r.why === 'login' && /đăng nhập/.test(r.say), 'khách mở trang cần tài khoản: nhắc đăng nhập', r); await K.c.close();
+  const K = await mo(b, 'khách'); r = await K.p.evaluate(() => bam('#/khoa-hoc/vstep-b1ft/buoi-4')); check(r.why === 'khoa', 'khách mở bài ngoài phần học thử: nói chưa mở', r); r = await K.p.evaluate(() => bam('#/lo-trinh')); check(r.why === 'login' && /đăng nhập/.test(r.say), 'khách mở trang cần tài khoản: nhắc đăng nhập', r); await K.c.close();
 };
 /* Bản đóng gói: gói của trang tới sau 4 giây (lâu hơn 2,4 giây chờ cũ), rồi mất mạng hẳn */
 const mang = async (b, cach) => {

@@ -34,11 +34,19 @@ function NhanKhoa({ c, het }: { c: KhoaHoc; het: boolean }) {
 /* Chặng đang học ở Trang chủ: bìa, tên, mức điểm, tiến độ */
 export function TheKhoa({ c }: { c: KhoaHoc }) {
   const het = A.courseAccess(c.id) === 'exp';
+  /* điện thoại hẹp: cụm "tốc độ nhanh" đi liền một dòng */
+  const day = A.courseName(c),
+    cat = day.lastIndexOf(', ') + 1,
+    ten = cat ? day.slice(0, cat) + ' ' : day,
+    nhip = cat ? day.slice(cat + 1) : '';
   return (
     <a className="course-card owned" href={'#/khoa-hoc/' + c.id}>
       <Html h={A.courseCover(c)} />
       <div className="c-head">
-        <h3>{A.courseName(c)}</h3>
+        <h3>
+          {ten}
+          {nhip ? <span style={{ whiteSpace: 'nowrap' }}>{nhip}</span> : null}
+        </h3>
         <NhanKhoa c={c} het={het} />
       </div>
       <p>{c.short}</p>
@@ -71,7 +79,7 @@ export function TheKhoa({ c }: { c: KhoaHoc }) {
 /* Khóa đã mua lẻ (không bán theo tháng): bìa thấp, tên, bài học tiếp, tiến độ */
 export function TheKhoaGon({ c }: { c: KhoaHoc }) {
   const co = A.courseHasLessons(c),
-    it = A.account().items.find((x) => x.cid === c.id),
+    it = A.goiCua(c.id),
     het = !!(it && it.left <= 0),
     S = co ? A.sessionsOf(c.id) : [],
     nx = S.find((s) => !A.sessionStats(s).done),
@@ -304,7 +312,7 @@ export function TheMucTieu({ ex }: { ex: string }) {
     }),
     RL = GL.L.map((c) => rk(A.gocChang(c)));
   const phuChang = (x: (typeof SS)[0]) => {
-    const it = IT.find((y) => y.cid === x.c.id),
+    const it = A.goiCua(x.c.id, IT),
       v = rk(A.gocChang(x.c)),
       truoc = RL.length > 0 && v < Math.min(...RL),
       sau = RL.length > 0 && v < 99 && v > Math.max(...RL);

@@ -23,7 +23,7 @@ const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').
       if (L) { localStorage.setItem('itts-accounts', JSON.stringify([{ id, name: 'Lan', phone: '0900000001', pw: 'x' }])); localStorage.setItem('itts-app-v1~u' + id, JSON.stringify({ ownedCourses: L.map((i) => i.cid), course: (L[0] || {}).cid || 'vstep-b1', profile: { name: 'Lan', fullName: 'Nguyễn Lan', phone: '0900000001' }, account: { v2: 1, v3: 1, items: L } })); } }, ['u' + Object.keys(WHO).indexOf(who), items]);
     await p.goto('about:blank'); await p.goto(B); await p.waitForTimeout(400);
     /* Học xong n buổi đầu nhưng điểm thấp: trường hợp dễ lộ lỗi nhất */
-    if (done) { await p.evaluate((n) => { const A = App, S = A.store.get(); A.sessionsOf(S.course).slice(0, n).forEach((s) => { A.store.lesson(s.id).done = true; }); A.store.save(); }, done); await p.reload(); await p.waitForTimeout(400); }
+    if (done) { await p.evaluate((n) => { const A = App, S = A.store.get(); A.sessionsOf(A.startThay(S.course) || S.course).slice(0, n).forEach((s) => { A.store.lesson(s.id).done = true; }); A.store.save(); }, done); await p.reload(); await p.waitForTimeout(400); }
     p.shut = async () => { for (let i = 0; i < 3 && await p.$('.dlg-back'); i++) { await p.keyboard.press('Escape'); await p.waitForTimeout(90); } };
     p.at = async () => { await p.waitForFunction(() => window.App && App.loc && App.curView && App.curView()); return p.evaluate(() => App.loc.hash || '#/'); };
     p.hop = async (h) => { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(130); await p.waitForFunction(() => !document.querySelector('.ss-wait'), null, { timeout: 15000 }).catch(() => {}) /* máy đang bận thì gói bài tải chậm: chờ tải xong mới đọc chữ */; await p.shut(); };
@@ -53,7 +53,7 @@ const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').
     /* Các con số: % và "Đã học n/tổng buổi" của một khóa, ngày hết hạn, buổi học tiếp phải như nhau ở mọi màn */
     if (who === 'chưa mua') { await p.hop('#/'); check(await p.locator('#view a[href*="/chon-lo-trinh"]:visible').count() > 0 && !await p.locator('#view [data-renew]:visible').count(), 'chưa mua: Trang chủ có nút Chọn lộ trình, không có nút "Mua thêm"'); }
     const own = WHO[who][0]; if (own && own.length) {
-      const cid = own[0].cid, txt = async (h) => { await p.hop(h); return p.evaluate(() => document.querySelector('#view').innerText.replace(/\u00a0/g, ' ')); };
+      const cid = await p.evaluate((c) => App.startThay(c) || c, own[0].cid) /* chặng gốc chưa có bài: học ở tốc độ Nhanh */, txt = async (h) => { await p.hop(h); return p.evaluate(() => document.querySelector('#view').innerText.replace(/\u00a0/g, ' ')); };
       const D = WHO[who][1], T = await p.evaluate((c) => App.courseTotalN(App.findCourse(c)), cid), pc = Math.round(D / T * 100) + '%';
       await p.evaluate(() => ['itts-ex', 'itts-prog-c'].forEach((k) => sessionStorage.removeItem(k)) || (App.store.get().lastLesson = '')); /* lúc đi link đã vào học APTIS nên khóa đang học đổi theo: đặt lại để xem khóa đầu */
       const home = await txt('#/'), prof = await txt('#/ho-so'), shop = await txt('#/khoa-hoc'), page = await txt('#/khoa-hoc/' + cid), prog = await txt('#/tien-do');
@@ -86,7 +86,7 @@ const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').
   /* Mua nhiều chặng, nhiều kỳ thi: số buổi còn lại ở Lộ trình = tổng trừ đã học ở trang Khóa học, cùng một đích; học xong thì không mời học tiếp buổi cuối; Tiến độ mở đúng khóa đang học */
   const deals = async () => {
     const B1 = buy('vstep-b1', 20), B2 = buy('vstep-b2', 20), AP = buy('aptis-b1ft', 20), T = buy('toeic-450', 5), X = buy('vstep-b1', 240);
-    const CASES = [['B1 + B2, đích B1', [B1, B2], { 'vstep-b1': 3 }, 'B1'], ['B1 + B2, đích B1 đã xong', [B1, B2], { 'vstep-b1': 99 }, 'B1'], ['B1 + B2, đích B2', [B1, B2], { 'vstep-b1': 25 }, 'B2'], ['B1 hết hạn + B2', [X, B2], { 'vstep-b1': 5 }, 'B2'], ['TOEIC xong các buổi đang mở', [T], { 'toeic-450': 99 }], ['VSTEP B1 xong hết', [B1], { 'vstep-b1': 99 }, 'B1'], ['hai kỳ, đang học APTIS', [B1, AP], { 'vstep-b1': 2, 'aptis-b1ft': 4 }, 'B1', 'aptis-b1ft']];
+    const CASES = [['B1 + B2, đích B1', [B1, B2], { 'vstep-b1ft': 3 }, 'B1'], ['B1 + B2, đích B1 đã xong', [B1, B2], { 'vstep-b1ft': 99 }, 'B1'], ['B1 + B2, đích B2', [B1, B2], { 'vstep-b1ft': 25 }, 'B2'], ['B1 hết hạn + B2', [X, B2], { 'vstep-b1ft': 5 }, 'B2'], ['TOEIC xong các buổi đang mở', [T], { 'toeic-450': 99 }], ['VSTEP B1 xong hết', [B1], { 'vstep-b1ft': 99 }, 'B1'], ['hai kỳ, đang học APTIS', [B1, AP], { 'vstep-b1ft': 2, 'aptis-b1ft': 4 }, 'B1', 'aptis-b1ft']];
     WHO.deal = [null, 0, 1366];
     for (const [name, items, done, goal, last] of CASES) {
       WHO.deal = [items, 0, 1366]; const p = await open('deal');

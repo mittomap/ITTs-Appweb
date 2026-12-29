@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 720f3c0d02765d58 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu a64d9f201c6eb808 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -9889,11 +9889,11 @@
     ] });
   }
   function ChuaMua({ khoa, c, ten }) {
-    const het = import_app48.A.courseAccess(khoa) === "exp", goi = het ? import_app48.A.account().items.find((x) => x.cid === khoa) : void 0, khac = !het && import_app48.A.account().items.some(
+    const het = import_app48.A.courseAccess(khoa) === "exp", goi = het ? import_app48.A.goiCua(khoa) : void 0, khac = !het && import_app48.A.account().items.some(
       (x) => x.left > 0 && (import_app48.A.findCourse(x.cid || "") || { exam: "" }).exam === (c ? c.exam : "")
     ), luat = (k) => String(import_app48.A.rule(k) || "").replace(/\{khoa\}/g, ten).replace(/\{kythi\}/g, c ? c.exam : "").replace(/\{ngay\}/g, goi && goi.end ? import_app48.A.fmtDate(goi.end) : "").replace(/\{n\}/g, String(Math.max(0, import_app48.A.rule("trialSes"))));
     return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(The4, { ten: luat(het ? "lockExpTitle" : khac ? "lockPartTitle" : "lockNoneTitle"), phu: luat(het ? "lockExpText" : khac ? "lockPartText" : "lockNoneText"), children: [
-      het ? /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("button", { className: "btn b-r", "data-checkout": khoa, children: [
+      het ? /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("button", { className: "btn b-r", "data-checkout": goi && goi.cid || khoa, children: [
         /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_chung52.Icon, { ve: "cart", s: 18 }),
         " " + luat("lockExpBtn")
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("a", { className: "btn b-r", href: import_app48.A.url.goal(c && c.exam), children: luat("lockNoneBtn") }),
