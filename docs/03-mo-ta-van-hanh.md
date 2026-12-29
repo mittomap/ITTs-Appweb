@@ -208,7 +208,7 @@ Tester khác bộ kiểm: bộ kiểm dùng máy chủ giả luôn trả lời n
 
 Ghi chú:
 - CI **không build lại** app: nó kiểm đúng các file đã commit. Vẫn chạy `./scripts/build.sh` trên máy trước khi đẩy (mục 5).
-- Nhánh `hwxu91` = các commit của main + một commit gộp mang trang html mỗi lần đưa. Nếu ai đẩy thẳng commit vào `hwxu91` mà `main` không có, việc *Cập nhật GitHub Pages* hỏng (✗ *Kiểm tra app*), kèm danh sách commit lạ: gộp chúng vào `main` rồi đẩy lại. Không đẩy tay `main:hwxu91` nữa (git từ chối, vì main không có html); dùng `scripts/dua-len-pages.sh`.
+- Nhánh `hwxu91` = các commit của main + một commit gộp mang trang html mỗi lần đưa. Nếu ai đẩy thẳng commit vào `hwxu91` mà `main` không có, việc *Cập nhật GitHub Pages* hỏng (✗ *Kiểm tra app*), kèm danh sách commit lạ: gộp chúng vào `main` rồi đẩy lại. Không đẩy tay `main:hwxu91` nữa (git từ chối, vì main không có html); dùng `scripts/dua-len-pages.sh`. Cũng không pull, gộp nhánh này về main: 192 trang html sẽ quay lại (`so-do-test.js` báo FAIL, `build.sh` tự gỡ).
 - **Không gửi mail nào (anh dặn 23/12/2026):** GitHub gửi mail cho mỗi lượt đỏ, mỗi lượt bị hủy, mỗi issue và bình luận mới. Nay mọi workflow của hai repo đều xong xanh, lỗi ghi vào commit:
   - **Đọc lỗi: `node scripts/bao-loi.js xem`** (hai repo, việc nào đang ✗, hỏng từ lúc nào, link lượt chạy). **Lượt chạy xanh không có nghĩa là đạt.** Thread đẩy code xong phải tự chạy lệnh này, vì không còn ai nhận mail.
   - Bản hỏng vẫn không được đưa lên app, web: việc đăng chỉ chạy khi các việc kiểm ghi `outputs.dat`.

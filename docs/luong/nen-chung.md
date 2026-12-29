@@ -11,7 +11,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `src/thu-tu-ma.json` | Thứ tự nạp mã của app (`app`) và trang quản trị (`quanTri`); thêm file JS thì thêm dòng ở đây |
 | `version.json`, `dist/` | SINH RA bởi `build.sh`, không sửa tay |
 | `scripts/khung.js` | Dựng trang html của bản tĩnh, KHÔNG vào git từ 29/12/2026: `dev.html`, `admin.html` (khung ở chính file này), `index.html`, `mentor.html` (`trang-goi.js`), trang con và `404.html` (`trang-tinh.js`), `huong-dan/index.html` (`scripts/guidebook/in.js`) |
-| `scripts/dua-len-pages.sh` | Đưa commit trên main kèm trang html sang nhánh GitHub Pages; CI và công cụ OLMS cũng gọi |
+| `scripts/dua-len-pages.sh` | Đưa commit trên main kèm trang html sang nhánh GitHub Pages; CI và công cụ OLMS cũng gọi. Không đẩy thẳng main sang nhánh đó, không gộp nhánh đó về main |
 | `content-data.js` | Nội dung đã xuất bản từ admin (`{}` = dùng nội dung gốc trong code) |
 | `src/css/app.css` | Toàn bộ giao diện app học viên |
 | `src/js/*.js` | Lõi và tính năng dùng chung (bảng Lõi bên dưới + file từng luồng) |

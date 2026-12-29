@@ -67,12 +67,16 @@ module.exports = { THU_TU, dev, admin };
 if (require.main === module) {
   const neuCu = process.argv[2] === '--neu-cu'; if (neuCu) process.argv.splice(2, 1);
   const V = process.argv[2] || JSON.parse(fs.readFileSync(path.join(R, 'version.json'), 'utf8')).v, ghi = (f, s) => fs.writeFileSync(path.join(R, f), s);
+  ghi('dev.html', dev(V)); ghi('admin.html', admin(V)); // luôn ghi: vừa thêm dòng vào src/thu-tu-ma.json là thấy ngay
   if (neuCu && ['index.html', 'mentor.html', '404.html', 'thi-thu/index.html'].every((f) => fs.existsSync(path.join(R, f))) && fs.readFileSync(path.join(R, 'index.html'), 'utf8').includes(`dist/hv-${V}.js`)) process.exit(0);
-  ghi('dev.html', dev(V)); ghi('admin.html', admin(V));
   if (!process.argv[2]) {
     /* Bài đã chuyển hẳn vào database thì dist/ không còn trong git: phải build */
     if (!fs.existsSync(path.join(R, `dist/hv-${V}.js`))) { console.error(`Chưa có gói dist/hv-${V}.js, chạy ./scripts/build.sh`); process.exit(1); }
     const chay = (f, ...a) => require('child_process').execFileSync(process.execPath, [path.join(__dirname, f), ...a], { cwd: R, stdio: 'inherit' });
     chay('trang-goi.js', V); chay('trang-tinh.js'); chay('guidebook/in.js');
+    /* Trang đã bỏ khỏi app còn nằm lại trong máy: gỡ (chỉ file do trang-tinh.js sinh, không nằm trong git) */
+    let ls = ''; try { ls = require('child_process').execFileSync('git', ['ls-files', '-oi', '--exclude-standard', '--', '*/index.html', ':!next', ':!node_modules', ':!huong-dan'], { cwd: R, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { /* không có git */ }
+    const con = new Set(JSON.parse(fs.readFileSync(path.join(R, 'dist/trang-tinh.json'), 'utf8')));
+    ls.split('\n').filter((f) => f && !con.has(f) && fs.readFileSync(path.join(R, f), 'utf8').includes('ITTS_GOC')).forEach((f) => fs.unlinkSync(path.join(R, f)));
   }
 }
