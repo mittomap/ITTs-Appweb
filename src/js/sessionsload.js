@@ -45,7 +45,7 @@
     if (co(k) || st[k] === 'loading' || !G[k]) return;
     st[k] = 'loading';
     const s = document.createElement('script'); s.src = G[k]; s.async = true;
-    s.onload = () => { if (st[k] === 'loading' && !(k === 'man' && !co('react')) && !(k === 'react' && window.ITTS_CHO)) hong(k); /* man chờ react; bản Next: react chờ React của Next (next/thanh-phan/NoiReact.tsx) */ }; /* tải xong mà không chạy tới cuối (file bị cắt giữa chừng) */
+    s.onload = () => { if (st[k] === 'loading' && !(k === 'man' && !co('react')) && !(k === 'react' && window.ITTS_CHO_REACT)) hong(k); /* man chờ react; bản Next: react chờ React của Next (next/thanh-phan/NoiReact.tsx) */ }; /* tải xong mà không chạy tới cuối (file bị cắt giữa chừng) */
     s.onerror = () => { s.remove(); hong(k); };
     document.head.appendChild(s);
   });
