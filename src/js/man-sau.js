@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 6a9a23a6bd7cf7fa */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 926902389da631ac */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3738,7 +3738,7 @@
   }) {
     const giu = (0, import_man17.useGiuCho)(), khach2 = !!(import_app19.A.auth && import_app19.A.auth.guest), [N, datN] = (0, import_react16.useState)(nho3[ky] || { mini: false, loc: "all" });
     const dat = (x) => datN(nho3[ky] = { ...N, ...x });
-    const D = import_app19.A.dangLuyen(ky, N.mini), KN = Object.keys(import_app19.A.skillMeta).filter((k) => D.some((d) => d.kn === k)), loc2 = N.loc !== "all" && KN.includes(N.loc) ? N.loc : "all", ds = D.filter((d) => loc2 === "all" || d.kn === loc2);
+    const D = import_app19.A.dangLuyen(ky, N.mini), KN = (ky === "APTIS" ? ["core"] : []).concat(Object.keys(import_app19.A.skillMeta)).filter((k) => D.some((d) => d.kn === k)), loc2 = N.loc !== "all" && KN.includes(N.loc) ? N.loc : "all", ds = D.filter((d) => loc2 === "all" || d.kn === loc2);
     const the = (d) => {
       const L = xem(d), k = keTiep(L), m = import_app19.A.skMeta(d.kn), n = L.filter((x) => x.xong).length, mo2 = L.filter((x) => x.mo).length;
       return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
@@ -4988,7 +4988,7 @@
             /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "ico", style: { background: m.tint, color: m.color }, children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_chung25.Icon, { ve: m.icon, s: 18 }) }),
             /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("span", { className: "mx-t", children: [
               /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("b", { children: b.title || m.name }),
-              /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("small", { children: `${m.name} · ${b.qs ? b.qs.length + " câu" : b.stages ? b.stages.length + " câu nói" : "Từ " + b.min + " từ"}` })
+              /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("small", { children: `${m.name} · ${b.qs ? import_app26.A.soYDe(b.qs) + " câu" : b.stages ? b.stages.length + " câu nói" : "Từ " + b.min + " từ"}` })
             ] }),
             nhan ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "tag " + nhan[0], children: nhan[1] }) : null
           ] }, i);
@@ -5277,7 +5277,7 @@
       /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(import_chung27.Be, { mood: "happy", s: 88 }),
       /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "tag " + m.tag, children: m.name }),
       /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("h2", { children: T2.title }),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("p", { className: "muted", children: `${T2.qs ? T2.qs.length + " câu" : "Viết tối thiểu " + T2.min + " từ"} · ${T2.mins} phút` }),
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("p", { className: "muted", children: `${T2.qs ? import_app28.A.soYDe(T2.qs) + " câu" : "Viết tối thiểu " + T2.min + " từ"} · ${T2.mins} phút` }),
       /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("ul", { className: "mk-ul", children: [
         /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("li", { children: "Đồng hồ chỉ chạy khi bạn bấm Bắt đầu. Khi hết giờ, bài sẽ tự nộp." }),
         /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("li", { children: "Nếu bạn thoát ra hoặc tải lại trang, bài làm vẫn được giữ trong tab này nhưng đồng hồ vẫn chạy." }),
@@ -6109,7 +6109,7 @@
   var soCau2 = (T2) => T2.secs.reduce((n, S) => n + S.parts.reduce((m, P) => m + (P.sets || []).reduce((k, s) => k + (s.qs || []).length, 0), 0), 0);
   function CauTrucDe({ ky }) {
     return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("details", { className: "card mk-fmt", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("summary", { children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("b", { children: ky === "APTIS" ? t5("mkFmtRut") : (0, import_app31.chu)("guestFmt", "Cấu trúc đề") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("summary", { children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("b", { children: (0, import_app31.chu)("guestFmt", "Cấu trúc đề") }) }),
       /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "card", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("table", { className: "format", children: [
         /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("tr", { children: ["Kỹ năng", "Thời gian", "Số phần / câu", "Nội dung"].map((x) => /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("th", { children: x }, x)) }) }),
         /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("tbody", { children: (import_app31.A.examFormat(ky) || []).map((f) => {
@@ -6129,13 +6129,13 @@
   }
   function ThiThu({ ky, thieu }) {
     (0, import_man25.useDuLieu)();
-    const giu = (0, import_man25.useGiuCho)(), [mo2, datMo] = (0, import_react22.useState)(false), tam = import_app31.A.deTam(ky);
+    const giu = (0, import_man25.useGiuCho)(), [mo2, datMo] = (0, import_react22.useState)([]), tam = import_app31.A.deTam(ky);
     const ds = import_app31.A.MOCKS.filter((T2) => import_app31.A.examOf(T2) === ky), olms = ds.filter((T2) => T2.src === "olms"), giuDe = olms.filter(import_app31.A.deGiu), conDe = olms.filter((T2) => !import_app31.A.deGiu(T2)), G = import_app31.A.testGroups(
       ds.filter((T2) => T2.src !== "olms"),
       ky
     );
     const lam = [...giuDe, ...conDe, ...G.flatMap((g) => g.list)].filter((T2) => import_app31.A.guestCan("m", T2.id)), moi2 = lam.find((T2) => dangO(T2) >= 0) || lam.find((T2) => diemCao(T2.id, true) < 0) || lam[0], dang = !!moi2 && dangO(moi2) >= 0;
-    const it = matchMedia("(max-width: 700px)").matches ? 3 : 6;
+    const hep = matchMedia("(max-width: 700px)").matches;
     const the = (T2) => {
       const o2 = dangO(T2), b = diemCao(T2.id, true), khoa = !import_app31.A.guestCan("m", T2.id) && !import_app31.A.testDone("m", T2.id);
       return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
@@ -6163,6 +6163,23 @@
         T2.id
       );
     };
+    const nhomOlms = (ma2, ten, moTa, L, it) => {
+      const het = mo2.includes(ma2);
+      return L.length ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
+        NhomDe,
+        {
+          loai: "m",
+          ky,
+          ten,
+          phu: "",
+          moTa,
+          ds: L,
+          hien: het ? void 0 : it,
+          the,
+          them: L.length > it ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("button", { className: "btn b-o btn-sm", "data-allg": ma2, style: { alignSelf: "center" }, onClick: (e) => giu(e.currentTarget, () => datMo(het ? mo2.filter((x) => x !== ma2) : [...mo2, ma2])), children: het ? t5("practiceLess") : t5("practiceMore", { n: L.length }) }) : null
+        }
+      ) : null;
+    };
     return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(TabKho, { loai: "m", ky, thieu }),
       moi2 ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
@@ -6186,21 +6203,8 @@
           /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(NutSoSai, { loai: "m", ky, tour: "wrongbook" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "grp-flow" + (!olms.length && G.every((g) => g.list.length < 2) ? " g1" : ""), children: [
-          giuDe.length ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(NhomDe, { loai: "m", ky, ten: t5("mkGiu"), phu: "", moTa: t5("mkGiuS"), ds: giuDe, the }) : null,
-          conDe.length ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-            NhomDe,
-            {
-              loai: "m",
-              ky,
-              ten: t5("mkCon"),
-              phu: "",
-              moTa: t5("mkConS"),
-              ds: conDe,
-              hien: mo2 ? void 0 : it,
-              the,
-              them: conDe.length > it ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("button", { className: "btn b-o btn-sm", "data-allg": "con", style: { alignSelf: "center" }, onClick: (e) => giu(e.currentTarget, () => datMo(!mo2)), children: mo2 ? t5("practiceLess") : t5("practiceMore", { n: conDe.length }) }) : null
-            }
-          ) : null,
+          nhomOlms("giu", t5("mkGiu"), t5("mkGiuS"), giuDe, hep ? 4 : 9),
+          nhomOlms("con", t5("mkCon"), t5("mkConS"), conDe, 3),
           G.map((g) => /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(NhomDe, { loai: "m", ky, ten: g.title, phu: g.sub, ds: g.list, the }, g.id))
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "muted mk-note", children: t5(ky === "TOEIC" ? "mkNoteToeic" : ky === "APTIS" ? "mkNoteAptis" : "mkNoteVstep") })

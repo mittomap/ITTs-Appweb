@@ -248,13 +248,14 @@ Từ 28/12/2026 toàn bộ đề VSTEP, APTIS lấy từ OLMS, đề demo cũ đ
 | Thi thử VSTEP, APTIS | `vstep_periodic_tests`, `aptis_periodic_tests` (50 đề mỗi kỳ thi, đủ 4 kỹ năng) | `src/js/data/mock-olms-vstep.js`, `mock-olms-aptis.js` |
 | Luyện tập | cùng bộ câu với `vstep_tests`, `aptis_tests` (mỗi đề một kỹ năng) | tách từ đề thi thử lúc app chạy: `src/js/de-luyen.js`, docs/02 mục 3 |
 
-**Vì sao tách từ Thi thử:** 200 đề một kỹ năng trên OLMS chính là bốn phần của 50 đề thi thử, lấy cả hai là trùng hết câu. Chuyên gia ra đề đề xuất để dành 10 đề không đụng tới ở Luyện tập, để điểm thi thử còn đúng sức.
+**Vì sao tách từ Thi thử:** 200 đề một kỹ năng trên OLMS chính là bốn phần của 50 đề thi thử, lấy cả hai là trùng hết câu. Chuyên gia ra đề đề xuất để dành một số đề không đụng tới ở Luyện tập, để điểm thi thử còn đúng sức.
+
+**Vì sao 20 đề trọn vẹn (29/12/2026):** chuyên gia khảo thí ước tính học viên làm 3 đến 4 đề trọn vẹn khi học 1 tháng, 6 đến 10 đề khi học 3 tháng, 10 đến 16 đề khi học 6 tháng, hiếm ai quá 20. Luyện theo dạng cần khoảng 15 đề nguồn trở lên. Chia 20 trọn vẹn, 10 mini, 20 theo dạng. Đây là số ước lượng: sau 3 tháng có dữ liệu thật mà hiếm ai làm quá 8 đề thì lùi về 15, 10, 25; học viên hết bài theo dạng sớm thì lấy bớt từ mini.
 
 **Tự lấy mỗi sáng:** `scripts/olms/chay.sh` gọi `tai-de.sh` (tải, chỉ đọc) rồi `de.js` (kiểm và ghi hai file trên). Đề sai cấu trúc (thiếu đáp án, thiếu file nghe, sai số câu, lời giải nói khác đáp án) thì giữ nguyên bản cũ và ghi vào nhật ký, bài học vẫn cập nhật như thường. Thấy ít đề hơn lần trước cũng dừng; OLMS bỏ đề thật thì chạy với `BOT_DE=1`.
 
 **File nghe, ảnh của đề đang phát thẳng từ OLMS**, không nằm trong repo (anh chọn 28/12/2026, tạm thời). Địa chỉ gốc nằm một chỗ: `UI_TEXT.deGoc`, sửa được trong admin. OLMS nghẽn hay đổi tên file thì đề mất tiếng.
 
 ### OLMS còn thiếu
-- APTIS Đọc Part 4 (ghép tiêu đề): cả 50 đề (`APTIS - READING - 01` đến `50`) có danh sách tiêu đề nhưng không có bài đọc. App tạm ẩn phần này, bài Đọc còn 22 trên 29 câu, 25 phút. OLMS nhập bài đọc thì sáng hôm sau tự hiện lại.
-- APTIS chưa có Core (ngữ pháp, từ vựng).
+- APTIS Đọc Part 4 (ghép tiêu đề) và Core: OLMS chưa có, **app đã đủ từ 29/12/2026** nhờ 50 đề Word trên Drive của phòng học thuật (mỗi đề một bản học viên, một bản giáo viên). `scripts/olms/doc-drive-aptis.py <thư mục .docx>` đọc và đối chiếu đáp án hai bản, ghi `scripts/olms/aptis-bo-sung.json`; `scripts/olms/bo-sung.js` ghép vào đề mỗi lần kéo OLMS, OLMS có đủ phần nào thì lấy bản OLMS. Đề số n trên Drive là đề số n trên OLMS (Part 1, 2, 3 trùng chữ cả 50 đề). Sửa câu của hai phần này: sửa file Word rồi chạy lại, hoặc sửa thẳng trong JSON.
 - VSTEP chưa có đề riêng cho bậc A2.

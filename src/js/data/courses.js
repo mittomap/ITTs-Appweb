@@ -103,7 +103,7 @@
     { skill: 'speaking', time: '12 phút', parts: '3 phần', what: 'Tương tác xã hội, thảo luận giải pháp, phát triển chủ đề' }
   ];
   A.APTIS_FORMAT = [
-    { skill: 'core', time: '25 phút', parts: '50 câu, mỗi câu 3 phương án', what: '25 câu ngữ pháp và 25 câu từ vựng (đồng nghĩa, định nghĩa, điền câu, kết hợp từ)' },
+    { skill: 'core', time: '25 phút', parts: '50 câu', what: '25 câu ngữ pháp chọn 1 trong 3 phương án, 25 câu từ vựng chọn từ trong danh sách (đồng nghĩa, định nghĩa, điền câu, kết hợp từ)' },
     { skill: 'reading', time: '35 phút', parts: '4 phần', what: 'Điền từ vào email, sắp xếp câu, ghép ý kiến, chọn tiêu đề cho đoạn của bài dài' },
     { skill: 'listening', time: '~40 phút', parts: '4 phần, nghe tối đa 2 lần', what: 'Nhận diện thông tin, ghép người nói, ý kiến của Man / Woman / Both, bài nói dài' },
     { skill: 'writing', time: '50 phút', parts: '4 phần', what: 'Điền mẫu đơn, 20–30 từ, trả lời 3 câu trong nhóm chat, email thân mật ~50 từ và trang trọng 120–150 từ' },

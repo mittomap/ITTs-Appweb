@@ -454,7 +454,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     check(ok && !bad.length, `${vp.width}px Luyện tập, Tiến độ: Điểm mạnh, yếu ở Tiến độ (${rows} dạng) không đè, không tràn, chưa đủ câu không hiện %; Luyện tập thanh lọc sát danh sách (${lt.next}), bấm Nghe thì lọc đúng (${after.nghe}) và trang đứng yên (${after.still}) ${bad.slice(0, 4).join(' | ')}`);
     await p.close();
   }
-  /* Đề mini (28/12/2026): nút Đề mini thấy được trên mọi cỡ màn, làm hết một đề, bài dở còn sau khi tải lại, câu sai vào sổ, không đề luyện nào trùng câu với 10 đề để dành cho Thi thử */
+  /* Đề mini (28/12/2026): nút Đề mini thấy được trên mọi cỡ màn, làm hết một đề, bài dở còn sau khi tải lại, câu sai vào sổ, không đề luyện nào trùng câu với các đề để dành cho Thi thử */
   for (const vp of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
     const p = await b.newPage({ viewport: vp }), er = []; p.on('pageerror', (e) => er.push(e.message)); await p.route(/script\.google\.com/, () => {});
     await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(700);

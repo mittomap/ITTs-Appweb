@@ -115,4 +115,13 @@ r = run([G0[0], part('b', 6, 'r2', { _hong: 'dạng bài mới “kéo thả”'
   const that = ['VTOPICS', 'CHEP'].map((k) => K.doc(k, require('path').join(__dirname, '../..'))), trung = that.flatMap(K.trungMa), demo = that.flat().filter((x) => x.src !== 'olms').map((x) => x.id), thieu = that[1].filter((x) => x.s.some((c) => !c[1])).map((x) => x.title);
   ok(`kho trong app: ${that[0].length} topic, ${that[1].length} bài chép, mã không trùng, không còn bài demo, câu nào cũng có file nghe`, that[0].length > 400 && that[1].length > 200 && !trung.length && !demo.length && !thieu.length, [trung, demo, thieu]);
 }
+{ /* 50 đề APTIS đủ Core và Đọc Part 4 (bo-sung.js ghép từ aptis-bo-sung.json), lần kéo OLMS không được làm rơi; 29/12/2026 */
+  const fs = require('fs'), path = require('path'), vm = require('vm'), w = { App: {} }; w.window = w; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../src/js/data/mock-olms-aptis.js'), 'utf8'), w);
+  const M = w.App.MOCKS, hong = [], het = M.map((t) => { const [c, r] = t.secs, loi = (x) => hong.push(t.no + ': ' + x), V = c.parts.slice(1).flatMap((p) => p.qs || [p.q]);
+    if (c.k !== 'core' || c.mins !== 25 || c.parts.length !== 6 || c.parts[0].qs.length !== 25) loi('Core');
+    if (V.length !== 5 || V.some((q) => q.items.length !== 5 || q.items.some((x) => x[1] == null))) loi('từ vựng');
+    const p4 = r.parts[3]; if (r.k !== 'reading' || r.mins !== 35 || r.thieu || !p4 || p4.text.length !== 8 || !p4.text.every((x, i) => x.startsWith(`Paragraph ${i}: `))) loi('Đọc Part 4');
+    return JSON.stringify(p4 && p4.text); });
+  ok(`${M.length} đề APTIS đủ Core 50 câu và Đọc Part 4, không đề nào trùng bài đọc`, M.length === 50 && !hong.length && new Set(het).size === 50, hong.slice(0, 5));
+}
 console.log(bad ? bad + ' lỗi' : 'all passed'); process.exit(bad ? 1 : 0);

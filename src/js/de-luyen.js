@@ -24,6 +24,9 @@
   const noiA = (T, i) => { const [p] = P(T, 'speaking', i), L = p.items || p.qs || []; return { stages: L.map((s) => ({ part: p.title, q: s.q, prep: s.prep || 0, lim: s.lim, sample: s.sample, img: s.img || (s.pics || [])[0] })) }; };
   const doc1 = (T) => { const [p, g] = P(T, 'reading', 0); return Object.assign(bo((p.qs || []).map((q, i) => [{ p: A.uiTx('dlTrong', { n: i + 1 }), opts: q[0], a: q[1], ex: q[2] }, g.concat('qs', i)])), { passage: { title: '', text: String(p.text || '').split(/\n\s*\n/) } }); };
   const doc3 = (T) => { const [p, g] = P(T, 'reading', 2); return Object.assign(bo(docBo(p.qs, g)), { passage: { title: p.head || '', text: p.text || [] } }); };
+  const doc4 = (T) => { const [p] = P(T, 'reading', 3); return Object.assign(bo(qtBo(P(T, 'reading', 3))), { passage: { title: p.head || '', text: p.text || [] } }); };
+  /* Core: phần 0 là 25 câu ngữ pháp, phần 1 đến 5 là 5 nhóm từ vựng */
+  const nguPhap = (T) => { const [p, g] = P(T, 'core', 0); return docBo(p.qs, g); }, tuVung = (T, L) => L.flatMap((i) => qtBo(P(T, 'core', i)));
   const docV = (T, i) => { const p = (T.R || [])[i] || {}; return Object.assign(bo(docBo(p.qs, ['R', i])), { passage: { title: p.title, text: p.text || [] } }); };
   const p1V = (T, a, b) => ((T.L || {}).p1 || []).map((q, i) => nghe1(q, ['L', 'p1', i], 'ann')).slice(a, b), p23 = (T, k, i) => ngheBo(((T.L || {})[k] || [])[i] || {}, ['L', k, i], k === 'p2' ? 'conv' : 'talk');
   /* Dạng bài: [mã, kỹ năng, chữ trên địa chỉ, phút, số bộ mỗi đề, dựng(đề, bộ thứ mấy)] */
@@ -40,9 +43,12 @@
       ['VN3', 'speaking', 'phat-trien-chu-de', 5, 1, (T) => noiV(T, /^Part 3/)]
     ],
     APTIS: [
+      ['AC1', 'core', 'ngu-phap', 12, 1, (T) => bo(nguPhap(T))],
+      ['AC2', 'core', 'tu-vung', 13, 1, (T) => bo(tuVung(T, [1, 2, 3, 4, 5]))],
       ['AD1', 'reading', 'dien-tu', 3, 1, doc1],
       ['AD2', 'reading', 'sap-xep-cau', 4, 1, (T) => bo(qtBo(P(T, 'reading', 1)))],
       ['AD3', 'reading', 'bon-nguoi', 10, 1, doc3],
+      ['AD4', 'reading', 'ghep-tieu-de', 12, 1, doc4],
       ['AN1', 'listening', 'thong-tin-ngan', 6, 2, (T, i) => bo(nghe13(T, i))],
       ['AN2', 'listening', 'ghep-nguoi-noi', 4, 1, (T) => bo(qtBo(P(T, 'listening', 1)))],
       ['AN3', 'listening', 'nam-nu-hay-ca-hai', 4, 1, (T) => bo(nghe34(T, 2))],
@@ -66,6 +72,7 @@
       ['MVS', 'speaking', 'mini-noi', 12, 1, (T) => [b('VN1', 'speaking', noiV(T, /^Part 1/)), b('VN2', 'speaking', noiV(T, /^Part 2/)), b('VN3', 'speaking', noiV(T, /^Part 3/))]]
     ],
     APTIS: [
+      ['MAC', 'core', 'mini-core', 13, 2, (T, i) => [b('AC1', 'core', bo(nguPhap(T).filter((x, j) => j % 2 === i))), b('AC2', 'core', bo(tuVung(T, i ? [2, 4] : [1, 3, 5])))]],
       ['MAD', 'reading', 'mini-doc', 17, 1, (T) => [b('AD1', 'reading', doc1(T)), b('AD2', 'reading', bo(qtBo(P(T, 'reading', 1)))), b('AD3', 'reading', doc3(T))]],
       ['MAN', 'listening', 'mini-nghe', 14, 2, (T, i) => [b('AN1', 'listening', bo(nghe13(T, i))), i ? b('AN3', 'listening', bo(nghe34(T, 2))) : b('AN2', 'listening', bo(qtBo(P(T, 'listening', 1)))), b('AN4', 'listening', bo(nghe34(T, 3 + i)))]],
       ['MAV', 'writing', 'mini-viet', 20, 1, (T) => [b('AV1', 'writing', bo(qtBo(P(T, 'writing', 0)))), b('AV2', 'writing', bo(qtBo(P(T, 'writing', 1)))), b('AV3', 'writing', bo(qtBo(P(T, 'writing', 2))))]],
@@ -86,7 +93,9 @@
         for (let i = 0; i < n; i++) {
           const stt = (dem[k] = (dem[k] || 0) + 1), sk = M ? 'mixed' : kn, ma = `${ex.toLowerCase()}-${chu}-${z(no)}${n > 1 ? '-' + (i + 1) : ''}`;
           const o = { id: ma, skill: sk, exam: ex, course: T.course, level: 'B1–B2', src: 'olms', _ol: k, _t: T.id, so: stt, title: `${ten(k)} ${z(stt)}`, desc: ta(k), mins: phut };
-          if (M) { o.kn = kn; o.blocks = f(T, i); if (!dau[ex]) { dau[ex] = 1; o.free = '1'; } } else Object.assign(o, f(T, i));
+          /* Đề chưa có phần này (vd chưa có Core): không ra đề trống */
+          const d = f(T, i); if (M ? d.some((B) => !(B.qs || B.stages || []).length) : d.qs && !d.qs.length) { dem[k]--; continue; }
+          if (M) { o.kn = kn; o.blocks = d; if (!dau[ex] && kn !== 'core') { /* đề mini đầu cho khách làm thử: một kỹ năng của bài thi, không phải Core */ dau[ex] = 1; o.free = '1'; } } else Object.assign(o, d);
           ra.push(o);
         }
       });

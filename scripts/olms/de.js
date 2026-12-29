@@ -4,7 +4,7 @@
    Mỗi đề thi thử OLMS (vstep_periodic_tests, aptis_periodic_tests) là 4 đề kỹ năng (vstep_tests, aptis_tests).
    File nghe, ảnh chỉ ghi tên ngắn "~/<tên file>"; địa chỉ gốc là chữ deGoc trong settings.js (A.tep ở util.js), chuyển kho file chỉ đổi một chỗ đó.
    Giữ nguyên thứ tự đáp án A, B, C, D của OLMS (T.fixed) vì lời giải nhắc tới chữ cái.
-   APTIS Đọc Part 4 (ghép tiêu đề): OLMS chưa có đoạn văn thì bỏ phần này, giờ làm giảm theo; OLMS bổ sung (part có passageContent, passage hoặc content có vstepReading kèm) thì tự hiện lại. */
+   APTIS Đọc Part 4 (ghép tiêu đề): OLMS chưa có đoạn văn, cũng chưa có Core: cả hai lấy từ đề Word của trung tâm (bo-sung.js, aptis-bo-sung.json). OLMS bổ sung (part có passageContent, passage hoặc content có vstepReading kèm) thì dùng bản OLMS. Đề nào hai nơi đều không có thì bỏ phần đó, giờ làm giảm theo. */
 const fs = require('fs'), path = require('path');
 const goc = process.argv[2], XEM = process.argv.includes('--xem'), RA = path.join(__dirname, '../../src/js/data');
 if (!goc || !fs.existsSync(path.join(goc, 'de'))) { console.error('Dùng: node scripts/olms/de.js <thư mục chứa de/> [--xem]'); process.exit(2); }
@@ -73,7 +73,7 @@ function vstep(no, B) {
 }
 
 /* ---------- APTIS ---------- */
-const thieuP4 = [];
+const thieuP4 = [], { ghep, KHO: BO_SUNG } = require('./bo-sung.js');
 function aptis(no, B) {
   const so = String(no).padStart(2, '0'), o = 'APTIS ' + so, D = 'Reading|Listening|Writing|Speaking'.split('|');
   const p = (k, i) => phan(B[k], k, i, `${o} ${k}`), note = (x) => T(x.description).replace(/ The first one \(0\).*$/, ''), ds = (Q) => Q.map((q, i) => `${i + 1}. ${q}`).join('\n');
@@ -88,7 +88,7 @@ function aptis(no, B) {
   const R = [{ type: 'cloze', title: 'Part 1', note: note(r1), text: t1, qs: q1 }, { type: 'qt', title: 'Part 2', note: note(r2), qs: q2 }, { type: 'mcq', title: 'Part 3', note: note(r3), head: T(b3.passageTitle), text: text3, qs: q3 }];
   const bai4 = doan(r4.passageContent || (r4.passage && r4.passage.passageContent) || b4.passageContent || (r4.content.find((x) => x.passageContent) || {}).passageContent || '');
   const H = (b4.options || []).map((x) => T(x.label)), I = (b4.questions || []).map((q, i) => { const a = (b4.options || []).findIndex((x) => x.value === q.correctAnswer); if (a < 0) L(`${o} Đọc P4 câu ${i + 1}`, 'đáp án không có trong danh sách tiêu đề'); return [T(q.question), a]; }); nCau(o + ' Đọc P4', I.length, 7); if (H.length !== 8 || new Set(I.map((x) => x[1])).size !== I.length) L(o + ' Đọc P4', 'danh sách tiêu đề khác 8 hoặc hai đoạn trùng đáp án');
-  if (bai4.length >= 7) R.push({ type: 'qt', title: 'Part 4', note: note(r4), text: bai4, qs: [{ kind: 'lm', p: 'Choose a heading for each paragraph.', list: H, items: I, ex: ds((b4.questions || []).map((q) => T(q.explanation))) }] }); else thieuP4.push(`APTIS - READING - ${so}`);
+  if (bai4.length >= 7) R.push({ type: 'qt', title: 'Part 4', note: note(r4), text: bai4, qs: [{ kind: 'lm', p: 'Choose a heading for each paragraph.', list: H, items: I, ex: ds((b4.questions || []).map((q) => T(q.explanation))) }] }); else if (!BO_SUNG[so]) thieuP4.push(`APTIS - READING - ${so}`);
   /* Nghe */
   const l1 = p('listening', 0), l2 = p('listening', 1), l3 = p('listening', 2), l4 = p('listening', 3);
   const i1 = l1.content.flatMap((b) => b.questions || []).map((q, i) => { const od = `${o} Nghe P1 câu ${i + 1}`, x = chon(q, od, 3), [ex, s] = x.ex.split(/\n+Lời nghe:\s*\n?/); if (!s) N('đoạn nghe chưa có lời thoại', od); return { audio: tep(q.audio, od), script: s || '', q: bo(q.question).replace(/_{3,}/g, '____'), opts: x.opts, a: x.a, ex }; }); nCau(o + ' Nghe P1', i1.length, 13);
@@ -108,7 +108,7 @@ function aptis(no, B) {
   const anh = (i) => tep((s[i].find((q) => q.image) || {}).image, `${o} Nói ${i + 1}`), sn = (i) => note(p('speaking', i));
   const pic = (i) => ({ type: 'qt', title: 'Part ' + (i + 1), note: sn(i), qs: s[i].map((q, j) => ({ kind: 'pic', p: 'Question ' + (j + 1), q: T(q.instruction || q.question), pics: [anh(i)], prep: 0, lim: q.speakSeconds || 45, sample: T(q.sampleAnswer), checks: crit(q) })) });
   const q4 = s[3][0] || {}, S = [{ type: 'speak', title: 'Part 1', note: sn(0), items: s[0].map((q) => ({ q: T(q.question), prep: 0, lim: q.speakSeconds || 30, sample: T(q.sampleAnswer) })) }, pic(1), pic(2), { type: 'speak', title: 'Part 4', note: sn(3), items: [{ q: T(q4.instruction || q4.question).replace(/\s+(?=[23]\. )/g, '\n'), img: anh(3), prep: q4.prepSeconds || 60, lim: q4.speakSeconds || 120, sample: T(q4.sampleAnswer) }] }];
-  return { id: 'mock-olms-a' + so, exam: 'APTIS', course: 'aptis-b1', src: 'olms', fixed: 1, no, title: 'Đề thi thử APTIS ' + so, theme: '', secs: [{ k: 'reading', mins: R.length > 3 ? 35 : 25, parts: R, ...(R.length > 3 ? {} : { thieu: 'Part 4' }) }, { k: 'listening', mins: 40, plays: 2, parts: LS }, { k: 'writing', mins: 50, parts: W }, { k: 'speaking', mins: 12, parts: S }] };
+  return ghep({ id: 'mock-olms-a' + so, exam: 'APTIS', course: 'aptis-b1', src: 'olms', fixed: 1, no, title: 'Đề thi thử APTIS ' + so, theme: '', secs: [{ k: 'reading', mins: R.length > 3 ? 35 : 25, parts: R, ...(R.length > 3 ? {} : { thieu: 'Part 4' }) }, { k: 'listening', mins: 40, plays: 2, parts: LS }, { k: 'writing', mins: 50, parts: W }, { k: 'speaking', mins: 12, parts: S }] });
 }
 
 /* ---------- Ghép đề, kiểm, ghi ---------- */
@@ -128,7 +128,8 @@ const RA_FILE = [];
   di(ds); Object.entries(dem).forEach(([n, g]) => { const t = g.reduce((a, b) => a + b, 0); console.log(`${k}: ${t} câu ${n} phương án, đáp án A/B/C/D: ${g.join(' / ')}`); if (Math.max(...g) / t > (n > 3 ? 0.4 : 0.5)) N('chữ cái đáp án rải lệch', `${k} ${n} phương án`); });
   RA_FILE.push([k, ds]);
 });
-thieuP4.forEach((x) => N('APTIS Đọc Part 4 chưa có đoạn văn trên OLMS (phần này tạm ẩn)', x));
+RA_FILE.filter(([k]) => /APTIS/i.test(k)).forEach(([, ds]) => ds.forEach((d) => { if (!d.secs.some((x) => x.k === 'core')) N('APTIS chưa có Core (thêm vào aptis-bo-sung.json)', d.id); }));
+thieuP4.forEach((x) => N('APTIS Đọc Part 4 chưa có đoạn văn (phần này tạm ẩn)', x));
 Object.entries(nhac).forEach(([k, v]) => console.log(`Nhắc: ${k}: ${v.length}${v.length > 3 ? ' chỗ, vd ' + v.slice(0, 3).join('; ') : ' · ' + v.join('; ').slice(0, 300)}`));
 /* So với file đang dùng: đề nào mới, đề nào đổi. Thấy ít đề hơn lần trước thì coi như tài khoản đọc thiếu, không ghi (OLMS bỏ đề thật thì chạy với BOT_DE=1) */
 const doiDe = [], GHI = RA_FILE.map(([k, ds]) => {
