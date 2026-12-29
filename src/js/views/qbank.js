@@ -54,6 +54,8 @@
   A.passageHTML = (T, marks) => `<h4>${esc(T.passage.title)}</h4>${T.passage.text.map((p, i) => `<p><b>${i + 1}</b> ${A.markIn(p, marks.filter((m) => m.para === i))}</p>`).join('')}`;
 
   /* Câu Luyện tập dùng Question template khác Trắc nghiệm (Đúng/Sai, Chọn nhiều, Điền từ…): pick là trạng thái làm bài của qt.js */
+  /* Số câu của một đề như tờ đề thật: ghép 7 tiêu đề, điền 5 từ... là 7, 5 câu, dù trên màn chỉ là một khung */
+  A.soYDe = (Q) => Q.reduce((t, q) => t + ((A.qIsT(q) && A.qt.raw(q, null).n) || 1), 0);
   A.qIsT = (q) => !!(q && q.kind && q.kind !== 'mc' && A.qt && A.qt.owns(q.kind));
   A.qRight = (q, pick) => (A.qIsT(q) ? !!pick && A.qt.grade(q, pick) : pick === q.a);
   /* Điểm một câu / một bộ câu theo số ý đúng (A.qt.points, công tắc RULES.partial). Câu trắc nghiệm: 1 ý */

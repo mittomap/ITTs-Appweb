@@ -323,7 +323,7 @@ function ChoBatDau({ M }: { M: MayDe }) {
         <Be mood="happy" s={88} />
         <span className={'tag ' + m.tag}>{m.name}</span>
         <h2>{T.title}</h2>
-        <p className="muted">{`${T.qs ? T.qs.length + ' câu' : 'Viết tối thiểu ' + T.min + ' từ'} · ${T.mins} phút`}</p>
+        <p className="muted">{`${T.qs ? A.soYDe(T.qs) + ' câu' : 'Viết tối thiểu ' + T.min + ' từ'} · ${T.mins} phút`}</p>
         <ul className="mk-ul">
           <li>Đồng hồ chỉ chạy khi bạn bấm Bắt đầu. Khi hết giờ, bài sẽ tự nộp.</li>
           <li>Nếu bạn thoát ra hoặc tải lại trang, bài làm vẫn được giữ trong tab này nhưng đồng hồ vẫn chạy.</li>

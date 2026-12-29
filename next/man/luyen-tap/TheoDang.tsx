@@ -61,7 +61,7 @@ export function TheoDang({
     [N, datN] = useState(nho[ky] || { mini: false, loc: 'all' });
   const dat = (x: Partial<typeof N>) => datN((nho[ky] = { ...N, ...x }));
   const D = A.dangLuyen(ky, N.mini),
-    KN = Object.keys(A.skillMeta).filter((k) => D.some((d) => d.kn === k)),
+    KN = (ky === 'APTIS' ? ['core'] : []).concat(Object.keys(A.skillMeta)).filter((k) => D.some((d) => d.kn === k)),
     loc = N.loc !== 'all' && KN.includes(N.loc) ? N.loc : 'all',
     ds = D.filter((d) => loc === 'all' || d.kn === loc);
   const the = (d: DangLuyen): ReactNode => {
