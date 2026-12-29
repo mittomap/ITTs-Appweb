@@ -133,23 +133,48 @@
     [23,"Chữa Mock cuối khóa, báo trình độ từng kỹ năng","Đọc kết quả Mock theo thang 0–50 và CEFR từng kỹ năng, sửa các lỗi hay gặp và làm lại tốt hơn các dạng bài còn yếu.","test"],
     [24,"Chiến lược làm bài, quy trình ngày thi; xét đăng ký thi B1 hoặc lên GĐ3","Áp dụng chiến lược cho từng phần thi Aptis, nắm quy trình ngày thi và tự lập kế hoạch ôn 2 tuần trước khi thi.","review"]
   ];
+  /* Cấp tốc: 12 bài mỗi chặng (29/12/2026) */
+  A.SYLLABUS["aptis-a2ct"] = [
+    [1,"Hello, everybody · A world of sport · Open your books","Tự giới thiệu, đánh vần tên, nghe đúng các số dễ nhầm và trả lời Nói Part 1, Viết Part 1.","learn"],
+    [2,"Your desk and you · Made in the USA · Don’t worry. Be happy! · Great Britain?","Gọi tên và tả đồ vật, kể việc thường làm bằng hiện tại đơn, viết 20–30 từ cho Viết Part 2.","learn"],
+    [3,"Goodbye to the office? · Are you a ‘dog person’? · Who’s that in the photo?","Hỏi về công việc, thói quen, nói về gia đình và làm Đọc Part 1 theo 3 bước.","learn"],
+    [4,"Eat, sleep, repeat · Blue Zones · Sing me a song","Nói giờ, ngày, thói quen, việc làm được và làm Nghe Part 1 theo 3 bước.","learn"],
+    [5,"What a noise! · A city for all seasons · A traditional story","Nói việc đang xảy ra, tả tranh 45 giây và xếp câu ở Đọc Part 2.","learn"],
+    [6,"I don’t like Mondays · Making music · This is me · Small mistake, big problem","Kể việc đã qua với was, were, đuôi -ed, làm Đọc Part 3 và viết câu trả lời Viết Part 3.","learn"],
+    [7,"Kiểm tra giữa chặng và chữa bài","Làm Core 50 câu, Đọc, Nghe, Nói, Viết Part 1–2 bấm giờ, tự chấm rồi ôn đúng phần yếu.","test"],
+    [8,"Happy New Year · A murder in the family · A house with a history · Do you believe in ghosts?","Kể chuyện với động từ bất quy tắc, tả nhà và phòng, nghe ra ý ngầm và so sánh hai bức tranh.","learn"],
+    [9,"What’s for dinner? · White gold · Quizzes and quizzers · Top of the list","Dùng how much, how many, so sánh hơn và nhất, làm Nghe Part 2, Đọc Part 4, Viết Part 3.","learn"],
+    [10,"In the footsteps of Marco Polo · The cards don’t lie · Culture shock · It’s on my list","Nói kế hoạch với be going to, làm Đọc Part 3 đủ 7 câu và viết email thân mật khoảng 50 từ.","learn"],
+    [11,"Download the app · It’s a classic! · Let’s go out for dinner! · National treasures","Dùng đúng mạo từ, kể trải nghiệm với Have you ever, xếp Đọc Part 2 và nói Part 4.","learn"],
+    [12,"Mini Test đủ 5 phần · Chữa bài và tổng kết","Làm Mini Test đủ 5 phần đúng giờ, tự chấm và biết mình đủ điều kiện lên chặng B1 chưa.","test"]
+  ];
   A.SYLLABUS["aptis-b1ct"] = [
-    [1,"Tổng quan đề + đọc kết quả test đầu vào; Viết P1–P2","Nêu cấu trúc 5 phần của đề Aptis, đọc kết quả test đầu vào của mình và làm Viết P1–P2 đúng yêu cầu số từ.","learn"],
-    [2,"Nghe P1 (bẫy số, tự đính chính) + Nói P1","Nghe bắt đúng số, giờ, ngày, giá kể cả khi người nói tự sửa lại thông tin, và trả lời 3 câu hỏi Nói P1 trong 30 giây mỗi câu.","learn"],
-    [3,"Core ngữ pháp + từ vựng: dạng câu hỏi, bẫy thường gặp","Nhận ra 5 dạng câu từ vựng và các bẫy ngữ pháp thường gặp của phần Core, chọn đáp án dựa vào dấu hiệu trong câu.","learn"],
-    [4,"Đọc P1–P2 (điền từ, sắp xếp câu) + Viết P3","Chọn từ đúng nghĩa và đúng ngữ pháp trong email ngắn, sắp xếp câu thành đoạn văn nhờ từ nối và đại từ, và trả lời 3 câu hỏi Viết P3 mỗi câu 30–40 từ.","learn"],
-    [5,"Nghe P2 + Nói P2 (tả tranh, câu hỏi theo sau)","Ghép đúng 4 người nói với ý họ nêu dù có từ gây nhiễu, và tả một bức tranh trong 45 giây rồi trả lời 2 câu hỏi theo sau.","learn"],
-    [6,"Đọc P3 + Viết P4 email thân mật","Ghép ý kiến của 4 người với 7 câu hỏi Who…? nhờ nhận ra cách diễn đạt khác, và viết email thân mật khoảng 50 từ nêu cảm xúc, ý kiến về một thay đổi.","learn"],
-    [7,"Nghe P3 + Nói P3 (so sánh hai tranh)","Xác định ý kiến của người nam, người nữ hay cả hai trong một cuộc thảo luận, và so sánh hai bức tranh trong 45 giây bằng so sánh hơn, so sánh nhất và từ nối đối lập.","learn"],
-    [8,"Mock giữa khóa đủ 5 phần trên máy","Làm bài thi thử rút gọn đủ 5 phần Core, Đọc, Nghe, Viết, Nói đúng dạng và thứ tự đề Aptis, bấm giờ, và tự xác định phần cần luyện thêm.","test"],
-    [9,"Chữa Mock theo thang 0–5; Core collocation","Tự chấm bài Nói và Viết của mình theo thang 0–5, nhận ra và sửa các lỗi hay gặp trong Mock giữa khóa, và làm đúng câu Core về collocation.","test"],
-    [10,"Đọc P4 + Viết P4 email trang trọng","Chọn đúng tiêu đề cho từng đoạn của một bài đọc dài và viết một email trang trọng 120–150 từ cùng một email thân mật khoảng 50 từ về cùng một tình huống.","learn"],
-    [11,"Nghe P4 + Nói P3 suy đoán (might, could, must)","Nhận ra thái độ, quan điểm và mục đích của người nói trong một đoạn độc thoại, và so sánh hai bức tranh có dùng must, might, could, can’t để suy đoán.","learn"],
-    [12,"Nói P4: ghi chú 1 phút, nói 2 phút","Ghi 3 từ khóa trong 1 phút chuẩn bị và nói liền mạch 2 phút trả lời 3 câu hỏi Nói P4, có dùng từ nối và câu điều kiện loại 2.","learn"],
-    [13,"Clinic Nói: chủ đề hay gặp, dàn ý 3 từ khóa","Lập nhanh dàn ý 3 từ khóa cho các chủ đề Nói hay gặp và trả lời đủ 4 phần Nói Aptis đúng thời gian, tránh các lỗi ngữ pháp hay mắc khi nói.","review"],
-    [14,"Clinic Viết: đủ 4 phần trong 50 phút","Phân bổ 50 phút hợp lý để hoàn thành đủ 4 phần Viết Aptis, đúng số từ, đúng giọng văn thân mật hoặc trang trọng và tránh các lỗi hay gặp.","review"],
-    [15,"Mock cuối khóa đủ 5 phần trên máy","Làm bài thi thử Aptis rút gọn đủ 5 phần (Core, Đọc, Nghe, Viết, Nói) đúng dạng đề và đúng giờ, để biết trình độ từng kỹ năng trước khi đăng ký thi.","test"],
-    [16,"Chữa Mock, báo trình độ, chiến lược ngày thi, đăng ký thi","Đọc hiểu kết quả Mock của mình theo từng kỹ năng, sửa các lỗi chính, nắm chiến lược làm bài và quy trình ngày thi, và tự lập kế hoạch ôn tập trước khi đăng ký thi.","test"]
+    [1,"Tổng quan đề · Core · Viết Part 1–2","Biết cách chấm và thời gian 5 phần thi, chọn 2 kỹ năng ưu tiên, viết Part 1–2 đủ ý, đủ từ.","learn"],
+    [2,"Nghe Part 1 · Nói Part 1","Nghe đúng số, giờ, giá khi người nói đổi ý và trả lời Nói Part 1 có lý do, ví dụ.","learn"],
+    [3,"Đọc Part 1–2 · Viết Part 3","Chọn từ theo ngữ cảnh, xếp câu nhờ từ chỉ lại và viết 3 câu trả lời nhóm chat 30–40 từ.","learn"],
+    [4,"Nghe Part 2 · Nói Part 2","Ghép 4 người nói với ý được diễn đạt lại và tả ảnh 45 giây theo 4 bước.","learn"],
+    [5,"Đọc Part 3 · Nói Part 3","Tìm ai nói gì qua câu bằng chứng và so sánh hai ảnh bằng both, whereas, must, might.","learn"],
+    [6,"Chuyên đề Viết Part 4","Viết email thân mật 40–50 từ và email trang trọng 120–150 từ có đề xuất cụ thể.","learn"],
+    [7,"Đọc Part 4 · Nghe Part 3","Chọn tiêu đề theo ý chính của đoạn và nhận ra ai đồng ý, ai phản đối khi nghe.","learn"],
+    [8,"Nghe Part 4 · Nói Part 4 · Thi thử giữa chặng","Nghe ra thái độ, nói liền 2 phút cho 3 câu hỏi, rồi thi thử đủ 5 phần.","test"],
+    [9,"Chữa đề giữa chặng: Đọc, Nghe, Core","Phân loại câu sai theo 5 loại lỗi và làm lại Đọc, Nghe Part 3–4, Core Grammar với đề mới.","review"],
+    [10,"Chữa đề giữa chặng: Nói, Viết","Sửa Nói Part 1–4 theo bảng kiểm, sửa 6 lỗi hay gặp khi viết email và viết lại Part 4.","review"],
+    [11,"Bản đồ B1 · Thi thử cuối chặng","Nắm phần phải chắc để đạt B1 rồi thi thử cuối chặng đủ 5 phần.","test"],
+    [12,"Chữa đề cuối chặng · Chắc B1 từng kỹ năng","So kết quả với bản đồ B1, sửa phần còn hụt và thi thử lần cuối trước ngày thi.","review"]
+  ];
+  A.SYLLABUS["aptis-b2ct"] = [
+    [1,"Đọc kết quả đầu vào, Viết Part 1–2","Đọc kết quả đầu vào, chọn 2 kỹ năng ưu tiên và viết Part 1–2 ở mức B2.","learn"],
+    [2,"Nghe Part 1–2, Nói Part 1","Nghe Part 1–2 bấm giờ và trả lời Nói Part 1 có lý do, ví dụ.","learn"],
+    [3,"Đọc Part 1–2, Viết Part 3","Điền từ, xếp câu ở Đọc Part 1–2 và viết Part 3 với hai đề.","learn"],
+    [4,"Nói Part 2–3","Tả, so sánh và suy đoán về ảnh với must, might, can’t ở Nói Part 2–3.","learn"],
+    [5,"Đọc Part 3, Nghe Part 3","Tìm ai nghĩ gì ở Đọc Part 3 và phân biệt ý của nam, nữ, cả hai ở Nghe Part 3.","learn"],
+    [6,"Chuyên đề Viết Part 4","Viết email thân mật và trang trọng cho hai đề, dùng câu bị động và từ nối trang trọng.","learn"],
+    [7,"Chuyên đề Nói Part 4","Lập dàn ý trong 1 phút và nói liền 2 phút với ba đề Nói Part 4.","learn"],
+    [8,"Đọc Part 4, Nghe Part 4, Mock giữa chặng","Chọn tiêu đề ở Đọc Part 4, nghe ra ý người nói ở Nghe Part 4, rồi làm Mock đủ 5 phần.","test"],
+    [9,"Chữa Mock giữa chặng: Core, Đọc, Nghe","Giải thích từng câu sai và làm lại Core, Đọc Part 3–4, Nghe Part 3–4 bấm giờ.","review"],
+    [10,"Chữa Mock giữa chặng: Nói, Viết","Tự chấm Nói, Viết theo thang điểm rồi làm lại lần 2.","review"],
+    [11,"Mock cuối chặng đủ 5 phần","Làm đề mới đủ 5 phần đúng thời gian thi, đoán điểm rồi xem điểm.","test"],
+    [12,"Chữa Mock cuối chặng, sẵn sàng đi thi","Tự chấm Nói, Viết, dọn các lỗi còn lặp lại và lập kế hoạch ôn 14 ngày trước khi thi.","review"]
   ];
   A.SYLLABUS["aptis-b2"] = [
     [1,"How we eat","Hiện tại đơn và tiếp diễn, động từ chỉ hành động và trạng thái; đồ ăn, nấu nướng. Đọc kết quả Mock B1; Nói P1–P2 lên mức B2.","learn"],

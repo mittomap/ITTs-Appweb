@@ -104,6 +104,15 @@
       checks: [['Bài 12', 'Kiểm tra giữa khóa'], ['Bài 22–23', 'Mini Test trên máy'], ['Bài 24', 'Tổng kết, xét lên B1']],
       next: 'Lên chặng B1 khi Core từ 30/50, Nói và Viết Part 1–2 đủ ý, đúng giờ.'
     },
+    'aptis-a2ct': {
+      name: 'APTIS A1 → A2, tốc độ cấp tốc', from: 'A1', to: 'A2',
+      who: 'Đã học tiếng Anh, Core từ 20/50, cần ôn nền A2 thật nhanh để lên chặng B1.',
+      focus: ['Ngữ pháp, từ vựng A1–A2 gộp trong 12 bài', 'Đủ 5 phần thi Aptis: Core, Đọc, Nghe, Nói, Viết', 'Lỗi hay mắc sau mỗi nhóm bài', 'Nói, Viết: ghi âm, viết rồi tự chấm theo bài mẫu'],
+      can: ['Dùng đúng ngữ pháp A1–A2 và từ thông dụng', 'Làm Core 50 câu trong 25 phút', 'Làm quen Đọc Part 1–4, Nghe Part 1–4', 'Nói Part 1–3 đủ ý, đúng giờ', 'Viết Part 1–3 và email thân mật khoảng 50 từ'],
+      booksHead: 'Bài học soạn theo', books: 'English File Elementary (Oxford) và tài liệu Aptis của The Tutors. Bài đã có sẵn trong app, bạn không cần mua sách.',
+      checks: [['Bài 7', 'Kiểm tra giữa chặng'], ['Bài 12', 'Mini Test đủ 5 phần']],
+      next: 'Lên chặng B1 khi Core từ 30/50. Muốn học B1 cấp tốc thì cần Core từ 35/50.'
+    },
     'aptis-b1': {
       name: 'APTIS A2 → B1', from: 'A2', to: 'B1',
       who: 'Đã học xong chặng A1 → A2, hoặc kiểm tra đầu vào A2 (Core từ 30/50).',
@@ -123,13 +132,13 @@
       next: 'Đăng ký thi B1 khi Mock cuối khóa đạt B1 cả 4 kỹ năng và Core từ 35/50.'
     },
     'aptis-b1ct': {
-      name: 'APTIS A2+ → B1, tốc độ nhanh', from: 'A2+', to: 'B1',
+      name: 'APTIS A2 → B1, tốc độ cấp tốc', from: 'A2', to: 'B1',
       who: 'Đã có nền khá: Core từ 35/50, ít nhất 2 kỹ năng đạt B1, không kỹ năng nào dưới A2.',
-      focus: ['Lộ trình rút gọn 16 bài, đi thẳng vào dạng đề', 'Tập trung kỹ năng còn dưới B1', 'Mini Test và Mock bằng đề mẫu Hội đồng Anh'],
-      can: ['Đầu ra như chặng A2 → B1: B1 cả 4 kỹ năng, Core từ 35/50'],
-      books: 'Aptis Candidate Guide + Aptis General Practice Tests (Hội đồng Anh)',
-      checks: [['Bài 8', 'Mock giữa khóa'], ['Bài 15', 'Mock cuối khóa']],
-      next: 'Đăng ký thi B1 khi Mock cuối khóa đạt B1 cả 4 kỹ năng.'
+      focus: ['Vào thẳng từng Part của 5 phần thi trong 12 bài', 'Mỗi dạng: cách làm, bài mẫu, rồi đề mới bấm giờ', 'Hai lần thi thử đủ 5 phần, có bài chữa riêng', 'Phần phải chắc để đạt B1 ở từng kỹ năng'],
+      can: ['Đạt B1 ở cả 4 kỹ năng, Core từ 35/50', 'Đọc Part 1–2 và Nghe câu 1–13 làm chắc, đúng giờ', 'Nói đủ giờ cả 4 phần, có lý do, ví dụ', 'Viết đủ 4 phần trong 50 phút, phân biệt email thân mật và trang trọng'],
+      booksHead: 'Bài học soạn theo', books: 'Tài liệu Aptis B1 Fast Track và bộ đề thi thử của The Tutors. Bài đã có sẵn trong app, bạn không cần mua sách.',
+      checks: [['Bài 8', 'Mock giữa chặng đủ 5 phần'], ['Bài 11', 'Mock cuối chặng đủ 5 phần'], ['Bài 12', 'Thi thử lần cuối phần chắc B1']],
+      next: 'Đăng ký thi B1 khi Mock cuối chặng đạt B1 cả 4 kỹ năng.'
     },
     'aptis-b2': {
       name: 'APTIS B2', from: 'B1', to: 'B2',
@@ -148,6 +157,15 @@
       booksHead: 'Bài học soạn theo', books: 'English File Intermediate (Oxford), đề mẫu Aptis. Bài đã có sẵn trong app, bạn không cần mua sách.',
       checks: [['Bài 11', 'Mock giữa khóa'], ['Bài 23', 'Mock cuối khóa']],
       next: 'Đăng ký thi B2 khi Mock cuối khóa đạt B2 cả 4 kỹ năng, Core từ 40/50.'
+    },
+    'aptis-b2ct': {
+      name: 'APTIS B1 → B2, tốc độ cấp tốc', from: 'B1', to: 'B2',
+      who: 'Đã đạt B1, Core từ 40/50, ít nhất 2 kỹ năng đạt B2, cần B2 sớm.',
+      focus: ['Từng Part của 5 phần thi ở mức B2 trong 12 bài', 'Chuyên đề riêng cho Viết Part 4 và Nói Part 4', 'Hai lần Mock đủ 5 phần, chữa từng câu sai', 'Kế hoạch ôn 14 ngày trước khi thi'],
+      can: ['Đạt B2 ở cả 4 kỹ năng, Core từ 40/50', 'Nhận ra ý được diễn đạt lại và ý chính của bài đọc dài', 'Nghe ra thái độ, ý ngầm của người nói', 'Viết email trang trọng 120–150 từ, nói liền 2 phút có dàn ý'],
+      booksHead: 'Bài học soạn theo', books: 'English File Intermediate (Oxford) và bộ đề thi thử của The Tutors. Bài đã có sẵn trong app, bạn không cần mua sách.',
+      checks: [['Bài 8', 'Mock giữa chặng đủ 5 phần'], ['Bài 11', 'Mock cuối chặng đủ 5 phần']],
+      next: 'Đăng ký thi B2 khi Mock cuối chặng đạt B2 cả 4 kỹ năng, Core từ 40/50.'
     }
   };
   /* Buổi 3 trở đi của khóa B1 lấy theo lộ trình thật, đang cập nhật bài tự học */

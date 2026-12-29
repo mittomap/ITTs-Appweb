@@ -51,6 +51,7 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 14c | Đề VSTEP A2 | OLMS chưa có (docs/06 mục OLMS còn thiếu). APTIS Core và Đọc Part 4 app đã có từ Drive 29/12/2026, nên nhập lên OLMS để hai bên giống nhau. Nhờ học thuật nhập trên OLMS. |
 | 14d | Mở lại đề TOEIC | Đang tạm khóa (`RULES.deTam`). Giáo viên soát xong thì mở. |
 | 14e | Gói đề (`dist/de-*.js`) nay chở 100 đề thi thử, nén còn khoảng 1,5 MB (trước 0,3 MB), tải ngầm sau khi app hiện. Mạng 3G mở thẳng Luyện tập, Thi thử phải chờ khoảng 7 giây | Khi chuyển đề sang database: tải theo kỳ thi, theo từng đề |
+| 14g | **Lần đồng bộ Vercel tới: 3 khóa APTIS Cấp tốc** (29/12/2026) | Nhập `aptis-a2ct`, `aptis-b1ct`, `aptis-b2ct` (12 bài mỗi khóa, mã `aa2-ct-1..12`, `ab1-ct-1..12`, `ab2-ct-1..12`). Bỏ 16 bài nháp cũ của `aptis-b1ct` khỏi database: lần nhập chỉ thêm và cập nhật, không tự xóa. |
 | 15 | Quy định trả góp | Có rồi thì nhập vào admin › Thư viện kiến thức trợ lý để bé trả lời học viên. |
 | 16 | Thử ghi âm trên iPhone thật | Máy kiểm tự động chỉ giả lập được. |
 
@@ -76,14 +77,14 @@ Anh dặn 28/12/2026: "nhớ lưu lại chỗ này để khi có đủ khung ch�
 | VSTEP | B1 lên B2 | Nhanh | Đủ 30 bài | 30 | 60 (số bài nhân giờ chung) |
 | VSTEP | B1 lên B2 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
 | APTIS | A1 lên A2 | Bình thường | Đủ 36 bài | 36 | 108 |
-| APTIS | A1 lên A2 | Nhanh | Đủ 24 bài | 24 | 48 (số bài nhân giờ chung) |
-| APTIS | A1 lên A2 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
+| APTIS | A1 lên A2 | Nhanh | Đủ 24 bài | 24 | 96 |
+| APTIS | A1 lên A2 | Cấp tốc | Đủ 12 bài | 12 | 60 |
 | APTIS | A2 lên B1 | Bình thường | Đủ 36 bài | 36 | 108 |
-| APTIS | A2 lên B1 | Nhanh | Đủ 24 bài | 24 | 48 (số bài nhân giờ chung) |
-| APTIS | A2 lên B1 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
+| APTIS | A2 lên B1 | Nhanh | Đủ 24 bài | 24 | 96 |
+| APTIS | A2 lên B1 | Cấp tốc | Đủ 12 bài | 12 | 60 |
 | APTIS | B1 lên B2 | Bình thường | Đủ 36 bài | 36 | 108 |
-| APTIS | B1 lên B2 | Nhanh | Đủ 24 bài | 24 | 48 (số bài nhân giờ chung) |
-| APTIS | B1 lên B2 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
+| APTIS | B1 lên B2 | Nhanh | Đủ 24 bài | 24 | 96 |
+| APTIS | B1 lên B2 | Cấp tốc | Đủ 12 bài | 12 | 60 |
 | TOEIC | 250 lên 450 | Bình thường | Có 6/20 bài | 20 | 40 (số bài nhân giờ chung) |
 | TOEIC | 250 lên 450 | Nhanh | Chưa có chương trình | 13 (tạm) | 26 (tạm) |
 | TOEIC | 250 lên 450 | Cấp tốc | Chưa có chương trình | 9 (tạm) | 18 (tạm) |
