@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 29/12/2026
 
+- [app] **Sửa hai lỗi GitHub báo ở bản Next.js sau khi thêm các chặng Cấp tốc**: thứ tự khóa `vstep-a2ct` trong COURSE_INFO phải trùng COURSES (roadmap.js), và 9 trường mới của câu hỏi, phần học (`them`, `doc`, `hints`...) thiếu lời mô tả ở `docs/so-do-database/mo-ta.mjs`. Thêm trường mới vào bài học thì chạy `cd next && npm run kiem-so-do` và `npm run kiem-don-vi` trước khi đẩy.
 - **VSTEP Cấp tốc đủ bài cả ba chặng** (Team academic yêu cầu): A1→A2 12 bài (khóa mới `vstep-a2ct`), A2→B1 12 bài, B1→B2 15 bài; 174 file nghe mới ở `assets/vstep/a1-a2-cap-toc/`. check-sessions nhận thêm ô `doc: 1` cho câu hỏi về cách làm bài Nghe không có tiếng. docs/06. Trang chạm ngưỡng 900 MB nên `build.sh` giữ 3 bản dựng cũ thay vì 5, file nghe mới nén 48 kbps như file OLMS.
 - **APTIS B1→B2 Bình thường đủ 36/36 bài** (Team academic yêu cầu): `sessions-aptis-b2.js`, file nghe, hình mới ở `assets/aptis/b1-b2/`, thêm lời thoại cho các file nghe trước đây chưa có, câu nghe chung một đoạn nằm chung một màn, thẻ từ đủ hình. Ba audio bài mẫu Nói (Bài 27, 33) gắn sau. docs/06.
 - [app][web] **VSTEP: 24, 27, 30 bài OLMS của 3 chặng chuyển từ tốc độ Bình thường sang Nhanh** (`vstep-a2ft`, `b1ft`, `b2ft`), bỏ Bài 31 đến 36 của chặng B1 lên B2. Bình thường thành khung 36 bài mỗi chặng, chưa có nội dung. docs/06 mục VSTEP, 3 tốc độ.

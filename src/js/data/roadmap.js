@@ -58,15 +58,6 @@
       checks: [['Bài 12', 'Mini Test Nghe + Đọc'], ['Bài 18', 'Mock 1, xem lại đề'], ['Bài 30', 'Mock 2 cuối chặng, xem lại đề']],
       next: 'Đăng ký thi B2 khi Mock cuối khóa từ 6.5/10, không kỹ năng nào dưới 5.5. Nếu chưa đạt, bạn luyện thêm kỹ năng còn yếu rồi thi Mock lại sau 2 tuần.'
     },
-    'vstep-a2ct': {
-      name: 'VSTEP chặng A1-A2 cấp tốc – 12 bài', from: 'A1', to: 'A2',
-      who: 'Bạn đã học tiếng Anh nhưng nền A1–A2 còn hổng và cần lên chặng B1 sớm. Nếu mới bắt đầu, bạn nên học Pre-VSTEP tốc độ bình thường.',
-      focus: ['Tuần 1: thi đầu vào Đề 01, thì hiện tại, số, giờ, khả năng', 'Tuần 2: đại từ, sở thích, quá khứ đơn, nhà cửa, đồ ăn; Đề 02 và Đề 03', 'Tuần 3: so sánh, kế hoạch, trải nghiệm; Đề 04, thi thử Đề 05 và chữa trọn đề', 'Tuần 4: Nghe, Đọc, Viết, Nói chuyên sâu với Đề 06 và Đề 07; Mini Test cuối chặng'],
-      can: ['Dùng đúng ngữ pháp A1–A2 trong câu nói, câu viết', 'Nghe và điền đúng số, giờ, giá, địa điểm', 'Đọc hiểu biển báo, thông báo, đoạn văn ngắn', 'Viết câu từ cụm từ cho sẵn, tin nhắn, thư ngắn', 'Nói đủ 4 phần của đề VSTEP.2'],
-      booksHead: 'Bài học soạn theo', books: 'Tài liệu VSTEP của The Tutors, đề luyện do trung tâm tự soạn. Bài đã có sẵn trong app, bạn không cần mua sách.',
-      checks: [['Bài 1', 'Thi đầu vào Đề 01'], ['Bài 9', 'Thi thử Đề 05 đủ 4 kỹ năng'], ['Bài 12', 'Mini Test cuối chặng']],
-      next: 'Lên chặng B1 khi Mini Test đạt từ 6.5/10 và có đủ 4 kỹ năng. Nếu chưa đạt, bạn ôn lại phần còn yếu rồi làm lại.'
-    },
     'vstep-b1ct': {
       name: 'VSTEP chặng A2-B1 cấp tốc – 12 buổi', from: 'A1+/A2', to: 'B1',
       who: 'Trình độ A1+ đến A2 (Mock Test 50 đầu vào trên OLMS, làm trước Buổi 1); cần chứng chỉ B1 để tốt nghiệp, xét tuyển hoặc công việc.',
@@ -85,6 +76,15 @@
       booksHead: 'Tài liệu trung tâm + OLMS', books: 'Bài luyện và handout viết mới theo từng dạng câu, không lấy từ bộ 50 đề; ngoài giờ học, tự học khoảng 60 phút/ngày trên app OLMS',
       checks: [['Trước buổi 1', 'Bài kiểm tra đầu vào Mock Test 49 trên OLMS'], ['Buổi 10', 'Thi thử đủ 4 kỹ năng lần 1 trên OLMS'], ['Buổi 14', 'Thi Nói thử 1-1, chữa Viết cá nhân'], ['Buổi 15', 'Thi thử lần 2 trên OLMS, báo điểm, tư vấn ngày thi']],
       next: 'Sẵn sàng thi: thi thử lần 2 (buổi 15) đạt trung bình 4 kỹ năng từ 6.0 (tổng từ 24 điểm, không dựa vào làm tròn) và không kỹ năng nào dưới 5.0. Nếu chưa đạt, bạn học tiếp khóa VSTEP B2 hoặc luyện thêm kỹ năng còn yếu.'
+    },
+    'vstep-a2ct': {
+      name: 'VSTEP chặng A1-A2 cấp tốc – 12 bài', from: 'A1', to: 'A2',
+      who: 'Bạn đã học tiếng Anh nhưng nền A1–A2 còn hổng và cần lên chặng B1 sớm. Nếu mới bắt đầu, bạn nên học Pre-VSTEP tốc độ bình thường.',
+      focus: ['Tuần 1: thi đầu vào Đề 01, thì hiện tại, số, giờ, khả năng', 'Tuần 2: đại từ, sở thích, quá khứ đơn, nhà cửa, đồ ăn; Đề 02 và Đề 03', 'Tuần 3: so sánh, kế hoạch, trải nghiệm; Đề 04, thi thử Đề 05 và chữa trọn đề', 'Tuần 4: Nghe, Đọc, Viết, Nói chuyên sâu với Đề 06 và Đề 07; Mini Test cuối chặng'],
+      can: ['Dùng đúng ngữ pháp A1–A2 trong câu nói, câu viết', 'Nghe và điền đúng số, giờ, giá, địa điểm', 'Đọc hiểu biển báo, thông báo, đoạn văn ngắn', 'Viết câu từ cụm từ cho sẵn, tin nhắn, thư ngắn', 'Nói đủ 4 phần của đề VSTEP.2'],
+      booksHead: 'Bài học soạn theo', books: 'Tài liệu VSTEP của The Tutors, đề luyện do trung tâm tự soạn. Bài đã có sẵn trong app, bạn không cần mua sách.',
+      checks: [['Bài 1', 'Thi đầu vào Đề 01'], ['Bài 9', 'Thi thử Đề 05 đủ 4 kỹ năng'], ['Bài 12', 'Mini Test cuối chặng']],
+      next: 'Lên chặng B1 khi Mini Test đạt từ 6.5/10 và có đủ 4 kỹ năng. Nếu chưa đạt, bạn ôn lại phần còn yếu rồi làm lại.'
     },
     'aptis-a2': {
       name: 'APTIS A1 → A2, học nền', from: 'A1', to: 'A2',
