@@ -35,14 +35,14 @@ bảng: Thời gian (giây)
 + Câu 5: chuẩn bị 3, nói {k:15}
 + Câu 6: chuẩn bị 3, nói {k:15}
 + Câu 7: chuẩn bị 3, nói {k:30}
-cam mừng: Đúng rồi. Câu nào cũng có 3 giây chuẩn bị. Riêng câu 7 được nói 30 giây.
+cam mừng: [[Exactly right!]] Bạn nhớ đúng thời gian của câu 7. Câu nào cũng có 3 giây chuẩn bị. Riêng câu 7 được nói 30 giây.
 
 == d2b | Xem lại thời gian của câu 7 | no | Bạn chọn chưa đúng
 bảng: Thời gian (giây)
 + Câu 5: chuẩn bị 3, nói {k:15}
 + Câu 6: chuẩn bị 3, nói {k:15}
 + Câu 7: chuẩn bị 3, nói {k:30}
-cam: Sau mỗi câu hỏi, bạn đều có 3 giây chuẩn bị. Câu 5 và câu 6 nói 15 giây. Câu 7 nói 30 giây.
+cam: [[Good try! Let's look at it again.]] Sau mỗi câu hỏi, bạn đều có 3 giây chuẩn bị. Câu 5 và câu 6 nói 15 giây. Câu 7 nói 30 giây.
 
 == d3 | Tình huống: tìm chủ đề lớn
 đề: tv
@@ -63,18 +63,18 @@ cam nghĩ: Giờ tới lượt bạn. Đây là tình huống của một đề 
 bảng: Ai hỏi? Hỏi về gì?
 + Người hỏi: a coworker
 + Chủ đề: about {k:places to eat}
-cam: Đồng nghiệp là người hỏi bạn, chưa phải chủ đề. Bạn nhìn cuối tình huống: [[about places to eat.]] Chủ đề là chỗ ăn uống.
+cam: [[Not quite,]] nhưng bạn đã nhìn đúng phần tình huống rồi. Đồng nghiệp là người hỏi bạn, chưa phải chủ đề. Bạn nhìn cuối tình huống: [[about places to eat.]] Chủ đề là chỗ ăn uống.
 
 == d3b | Chủ đề là chỗ ăn uống | ok | Bạn chọn đúng
 bảng: Chủ đề ở cuối tình huống
 +v about {k:places to eat}
-cam mừng: Đúng rồi. Đề ghi [[about places to eat,]] nên chủ đề là chỗ ăn uống. Người hỏi là một đồng nghiệp sắp tới chơi.
+cam mừng: [[You've got it!]] Bạn tìm đúng chủ đề ở cuối tình huống. Đề ghi [[about places to eat,]] nên chủ đề là chỗ ăn uống. Người hỏi là một đồng nghiệp sắp tới chơi.
 
 == d3c | Gọi điện là cách nói chuyện | no | Bạn chọn điện thoại
 bảng: Nói cách nào? Về gì?
 + Cách nói chuyện: telephone
 + Chủ đề: about {k:places to eat}
-cam: Điện thoại là cách hai người nói chuyện, chưa phải chủ đề. Bạn nhìn cuối tình huống: [[about places to eat.]] Chủ đề là chỗ ăn uống.
+cam: [[Good try!]] Đề có nói tới điện thoại, nhưng đó là cách hai người nói chuyện, chưa phải chủ đề. Bạn nhìn cuối tình huống: [[about places to eat.]] Chủ đề là chỗ ăn uống.
 
 == d4 | Từng câu hỏi: đề hỏi gì, mình trả lời gì
 đề: tv
@@ -113,19 +113,19 @@ cam nghĩ: Giờ bạn thử với một câu mới. [[What kinds of sports do y
 bảng: Đề hỏi loại thể thao
 +x I play {k:twice a week}.
 +v I play {d:tennis and badminton}.
-cam: [[Twice a week]] là hai lần một tuần, trả lời cho [[How often.]] Đề này hỏi [[What kinds of sports,]] nên bạn nói tên môn: [[I play tennis and badminton.]]
+cam: [[That's a common mistake.]] Lỗi này nhiều bạn gặp lắm. [[Twice a week]] là hai lần một tuần, trả lời cho [[How often.]] Đề này hỏi [[What kinds of sports,]] nên bạn nói tên môn: [[I play tennis and badminton.]]
 
 == d4d | Câu B nói tên môn thể thao | ok | Bạn chọn B
 bảng: Đề hỏi loại thể thao
 + {k:What kinds of sports} do you play?
 +v I play {d:tennis and badminton}.
-cam mừng: Đúng rồi. Đề hỏi loại thể thao, câu B nói tên hai môn.
+cam mừng: [[That's absolutely correct.]] Bạn nghe đúng chữ [[What kinds of.]] Đề hỏi loại thể thao, và câu B nói tên hai môn.
 
 == d4e | Câu C nói chơi với ai | no | Bạn chọn C
 bảng: Đề hỏi loại thể thao
 +x I play {k:with my brother}.
 +v I play {d:tennis and badminton}.
-cam: [[With my brother]] cho biết bạn chơi với ai. Đề này hỏi [[What kinds of sports,]] nên bạn nói tên môn: [[I play tennis and badminton.]]
+cam: [[Good try!]] Câu C cũng nói chuyện chơi thể thao, nhưng [[with my brother]] chỉ cho biết bạn chơi với ai. Đề này hỏi [[What kinds of sports,]] nên bạn nói tên môn: [[I play tennis and badminton.]]
 
 == d4m | Đếm xem đề hỏi mấy điều
 đề: quan
@@ -136,7 +136,7 @@ cam nghĩ: Bây giờ là câu 5 của đề về chỗ ăn uống. [[How many r
 bảng: Câu này hỏi hai điều
 + 1. {k:How many} restaurants
 + 2. {k:and which one} … best
-cam mừng: Đúng rồi. Điều thứ nhất là có bao nhiêu nhà hàng. Điều thứ hai là bạn thích nhà hàng nào nhất.
+cam mừng: [[Exactly right!]] Bạn đếm đủ hai điều rồi. Điều thứ nhất là có bao nhiêu nhà hàng. Điều thứ hai là bạn thích nhà hàng nào nhất.
 bảng: Hai điều, trả lời hai câu
 +v There are {d:three restaurants} near my home.
 +v I like {d:the noodle shop} best.
@@ -146,7 +146,7 @@ cam: Đề hỏi hai điều thì mình trả lời hai câu. [[There are three 
 bảng: Câu này hỏi hai điều
 + 1. {k:How many} restaurants
 + 2. {k:and which one} … best
-cam: Bạn nhìn chữ [[and.]] Trước đó, đề hỏi có bao nhiêu nhà hàng. Sau đó, đề hỏi bạn thích nhà hàng nào nhất. Vậy là hai điều.
+cam: [[Good try! Let's look at it again.]] Bạn nhìn chữ [[and.]] Trước đó, đề hỏi có bao nhiêu nhà hàng. Sau đó, đề hỏi bạn thích nhà hàng nào nhất. Vậy là hai điều.
 bảng: Hai điều, trả lời hai câu
 +v There are {d:three restaurants} near my home.
 +v I like {d:the noodle shop} best.
@@ -169,19 +169,19 @@ cam nghĩ: Giờ bạn đếm thử ở một đề mới, về âm nhạc. Tron
 bảng: Câu 5 chỉ có một vế
 + {k:How often} do you listen to music?
 + {k:Where} …, {k:and what device} …?
-cam: Câu 5 chỉ hỏi bao lâu một lần. Câu 6 mới có chữ [[and,]] vì đề hỏi bạn nghe ở đâu và dùng thiết bị gì.
+cam: [[Good try! Let's look at it again.]] Câu 5 chỉ hỏi bao lâu một lần. Câu 6 mới có chữ [[and,]] vì đề hỏi bạn nghe ở đâu và dùng thiết bị gì.
 
 == n2b | Câu 6 có hai vế | ok | Bạn chọn câu 6
 bảng: Câu 6 có hai vế
 + {k:Where} do you usually listen to music,
 + {k:and what device} do you use?
-cam mừng: Đúng rồi. Câu 6 hỏi hai điều. Bạn nghe nhạc ở đâu, và bạn dùng thiết bị gì.
+cam mừng: [[That's a good observation.]] Bạn nhìn ra chữ [[and]] nối hai câu hỏi. Câu 6 hỏi hai điều. Bạn nghe nhạc ở đâu, và bạn dùng thiết bị gì.
 
 == n2c | Câu 7 chỉ có một việc | no | Bạn chọn câu 7
 bảng: Câu 7 chỉ có một việc
 + Describe a singer {k:or} a band …
 + {k:Where} …, {k:and what device} …?
-cam: Câu 7 có chữ [[or,]] bạn chỉ cần tả một trong hai. Câu 6 mới có chữ [[and,]] vì đề hỏi bạn nghe ở đâu và dùng thiết bị gì.
+cam: [[Good try!]] Câu 7 nhắc tới hai thứ nên dễ nhầm. Nhưng đề dùng chữ [[or,]] nên bạn chỉ cần tả một trong hai. Câu 6 mới có chữ [[and,]] vì đề hỏi bạn nghe ở đâu và dùng thiết bị gì.
 
 == d6 | Hai việc khi nghe đề
 bảng: Hai việc khi nghe đề
