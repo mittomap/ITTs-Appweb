@@ -60,13 +60,14 @@ p{margin:0}
   .side .brand{padding:4px 0 18px}.side .brand span,.nav-a span,.side-course{display:none}
   .nav-a{width:52px;justify-content:center;padding:0}
 }
-/* Nhánh Kho đề ở menu trái (app.js tachKho): hàng cha có mũi tên, hàng con thụt vào, nối bằng một đường mảnh như cây thư mục. Menu chỉ có biểu tượng giữ một mục Luyện tập */
+/* Nhánh Luyện tập, Module khác ở menu trái (app.js tach): hàng cha có mũi tên, hàng con thụt vào, nối bằng một đường mảnh như cây thư mục. Menu chỉ có biểu tượng giữ một mục Luyện tập */
 .nav-a.nav-gon{display:none}
 .nav-cay{display:flex;flex-direction:column;gap:2px}
 .nav-cha{width:100%;border:0;background:none;font-family:inherit;text-align:left;cursor:pointer}.nav-cha.trong{color:var(--ink);font-weight:600}.nav-cha[aria-current=true]{background:var(--acT);color:var(--acI)}
 .nav-cha .chev{display:flex;flex:none;margin-left:auto;color:var(--mute);transition:transform .2s}.nav-cha .nav-n+.chev{margin-left:0}.nav-cha[aria-expanded=true] .chev{transform:rotate(180deg)}
 .nav-con{display:flex;flex-direction:column;gap:2px;margin-left:23px;padding-left:13px;border-left:1px solid var(--line2)}
-.nav-con .nav-a{height:38px;padding:0 12px;font-size:14.5px}
+.nav-con .nav-a{height:38px;padding:0 12px;font-size:14.5px;gap:8px}.nav-con .nav-a svg{margin-left:auto;color:var(--mute)}
+[data-nhanh=modules] .nav-con .nav-a{padding:0 6px 0 12px}[data-cao] .side:has([data-nhanh=modules] .nav-con) .side-course{display:none}@media (max-height:1080px){.side:has([data-nhanh=modules] .nav-con) .side-course{display:none}} /* màn không đủ cao cho cả nhánh dài lẫn thẻ Tiếp tục học: gập nhánh là thẻ hiện lại */
 @media (max-width:1023px){.nav-a.nav-gon{display:flex}.nav-cay{display:none}}
 @media (min-width:1024px){[data-cao] .side:has(.nav-cay) .nav-a{height:41px}[data-cao] .side .nav-con .nav-a{height:34px}} /* data-cao: A.applyUiZoom (util.js) */
 @media (max-width:759px){
@@ -4868,7 +4869,8 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 .hz-stair b{white-space:nowrap}.hz-stair li>a b{font-size:14px;padding:2px 7px}
 /* Màn thấp: menu và thẻ Tiếp tục học gọn lại từng nấc, vẫn đủ tên khóa, bài và nút học tiếp; chỉ màn quá thấp (het) mới ẩn thẻ */
 [data-cao~=thap] .side-course{padding:10px 14px;gap:3px;flex:none}[data-cao~=thap] .side-course .sc-t,[data-cao~=thap] .side-course .bar,[data-cao~=lun] .side-course small,[data-cao~=het] .side-course{display:none}
-@media (min-width:1024px){[data-cao~=thap] .side:has(.nav-cay) .nav-a{height:38px}[data-cao~=thap] .side .nav-con .nav-a{height:32px}[data-cao~=lun] .side:has(.nav-cay) .nav-a{height:35px}[data-cao~=lun] .side .nav-con .nav-a{height:30px}[data-cao~=lun] .side{padding-block:12px}}
+@media (min-width:1024px){[data-cao~=thap] .side:has(.nav-cay) .nav-a{height:38px}[data-cao~=thap] .side .nav-con .nav-a{height:32px}[data-cao~=lun] .side:has(.nav-cay) .nav-a{height:35px}[data-cao~=lun] .side .nav-con .nav-a{height:30px}[data-cao~=lun] .side{padding-block:12px}
+[data-cao~=thap] .side:has([data-nhanh=modules] .nav-con){padding-bottom:0}[data-cao~=thap] [data-nhanh=modules] .nav-con{gap:1px}[data-cao~=thap] .side [data-nhanh=modules] .nav-con .nav-a{height:27px}[data-cao~=thap] .side:has(.nav-cay) [data-nhanh=modules]:has(.nav-con)~.nav-a{height:34px}[data-cao~=lun] .side [data-nhanh=modules] .nav-con .nav-a{height:26px}[data-cao~=lun] .side:has(.nav-cay) [data-nhanh=modules]:has(.nav-con)~.nav-a{height:30px}} /* mở nhánh Module khác: chỉ mục con và các mục bên dưới sát lại, mục phía trên đứng yên */
 @media (max-width:759px){.od-w{grid-template-columns:auto 1fr}.od-w .od-a{grid-column:1/-1;justify-content:stretch}.od-w .od-a .btn{flex:1 1 auto;min-height:44px}
   .tabbar a>span,.tabbar button.tab>span{white-space:nowrap;letter-spacing:-.02em}.tabbar a,.tabbar button.tab{font-size:10.5px}}
 /* Buổi học và đề luyện: chung kiểu số câu, bớt khung lồng, màn hết phần có một nút chính, một nút phụ, còn lại chữ nhẹ */

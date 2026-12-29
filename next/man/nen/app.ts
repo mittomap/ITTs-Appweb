@@ -28,6 +28,7 @@ export type Module = {
   color: string;
   tint: string;
   tam?: boolean; /* tạm khóa cả module (admin) */
+  menu?: boolean; /* có mục riêng dưới Module khác ở menu trái (admin) */
 };
 export type LuotChep = { acc: number; secs: number; hints: number; at: number };
 export type KhoaHoc = {
@@ -633,7 +634,7 @@ export type Man = {
   unmount: () => void;
   re: () => void;
 };
-export type MucMenu = { href: string; ten: string; ngan: string; icon: string; on: boolean; tour?: string; so: number; lop?: string; con?: MucMenu[] /* nhánh mở, gập được */; mo?: boolean; trong?: boolean /* trang đang mở nằm trong nhánh */ };
+export type MucMenu = { href: string; ten: string; ngan: string; icon: string; on: boolean; tour?: string; so: number; lop?: string; ma?: string /* mã nhánh: practice, modules */; con?: MucMenu[] /* nhánh mở, gập được */; tam?: string /* mã module đang tạm khóa: có ổ khóa */; mo?: boolean; trong?: boolean /* trang đang mở nằm trong nhánh */ };
 export interface AppCu {
   /* Khung app (src/js/app.js) */
   LOGO: string;

@@ -23,17 +23,17 @@ const SoBai = ({ n }: { n: number }) =>
       {n}
     </i>
   ) : null;
-/* Nhánh Luyện tập ở menu trái: bấm hàng cha để mở, gập (data-navkho: app.js), hàng con mở từng kho */
+/* Nhánh Luyện tập, Module khác ở menu trái: bấm hàng cha để mở, gập (data-navkho: app.js), hàng con mở từng kho, từng module */
 function Nhanh({ x }: { x: MucMenu }) {
   return (
-    <div className="nav-cay">
+    <div className="nav-cay" data-nhanh={x.ma}>
       <button
         type="button"
         className={'nav-a nav-cha' + (x.trong ? ' trong' : '')}
-        data-navkho=""
+        data-navkho={x.ma}
         data-tour-at={x.tour}
         aria-expanded={x.mo}
-        aria-controls={x.mo ? 'nav-kho' : undefined}
+        aria-controls={x.mo ? 'nav-con-' + x.ma : undefined}
         aria-current={x.on ? 'true' : 'false'}
       >
         <Icon ve={x.icon} s={20} />
@@ -44,10 +44,11 @@ function Nhanh({ x }: { x: MucMenu }) {
         </i>
       </button>
       {x.mo ? (
-        <div className="nav-con" id="nav-kho" role="group" aria-label={x.ten}>
+        <div className="nav-con" id={'nav-con-' + x.ma} role="group" aria-label={x.ten}>
           {x.con!.map((c) => (
-            <a key={c.href} className="nav-a nav-kho" href={c.href} aria-label={c.ngan} aria-current={c.on ? 'page' : 'false'}>
+            <a key={c.href} className="nav-a nav-kho" href={c.href} aria-label={c.ngan} aria-current={c.on ? 'page' : 'false'} data-navtam={c.tam || undefined}>
               <span>{c.ten}</span>
+              {c.tam ? <Icon ve="lock" s={14} /> : null}
             </a>
           ))}
         </div>

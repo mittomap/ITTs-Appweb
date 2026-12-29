@@ -49,8 +49,8 @@ const ADMIN_OLD = { '#/s/dash': '#/tong-quan', '#/e/VSTEP_SESSIONS/0': '#/soan/k
   await p.goForward(); await p.waitForTimeout(250);
   check(await p.evaluate(() => App.loc.hash) === '#/thi-thu/kho-de-vstep', 'tiến tới Thi thử');
   /* Bấm menu: aria-current đúng mục */
-  await p.click('.side a[href="#/module"]'); await p.waitForTimeout(250);
-  check(await p.evaluate(() => App.loc.hash) === '#/module' && await p.locator('.side a[aria-current="page"]').getAttribute('href') === '#/module', 'menu Module khác');
+  await p.click('.side [data-nhanh=modules] .nav-cha'); await p.click('.side .nav-con a[href="#/module"]'); await p.waitForTimeout(250);
+  check(await p.evaluate(() => App.loc.hash) === '#/module' && await p.locator('.side .nav-con a[aria-current="page"]').getAttribute('href') === '#/module', 'menu Module khác');
   /* Buổi học: URL theo phần */
   await open(BASE + 'index.html#/khoa-hoc/vstep-b1ft/buoi-1');
   check(/\/buoi-1\/phan-\d$/.test(await p.evaluate(() => App.loc.hash)), 'buổi học: URL ghi phần đang học ' + await p.evaluate(() => App.loc.hash));
