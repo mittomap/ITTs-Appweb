@@ -14,7 +14,7 @@ function DongPhan({ M, s, si, pi }: { M: MayBaiHoc; s: BuoiHoc; si: number; pi: 
     day = s.id === M.S.id,
     lam = (M.baiCua(s).parts || {})[pi],
     mo = M.phanMo(s, si, pi),
-    n = p.pages.reduce((x, q) => x + A.soMan(q), 0),
+    n = p.pages.reduce((x, q) => x + A.soMan(q, p), 0),
     d = A.manXong(p, lam),
     tl = A.partTally(p, lam),
     kc = A.khongCham(p, lam),
@@ -58,7 +58,7 @@ function DongPhan({ M, s, si, pi }: { M: MayBaiHoc; s: BuoiHoc; si: number; pi: 
           <b>{p.title}</b>
         </span>
         <span className="segs" aria-hidden="true">
-          {p.pages.map((_, gi) => (
+          {p.pages.map((_, gi) => A.gopGiang(p, gi) ? null : (
             <i key={gi} className={!mo ? '' : res[gi] === true ? 'ok' : A.ptOf(res[gi], pt[gi]) > 0 ? 'some' : res[gi] === false ? 'no' : ''} />
           ))}
         </span>

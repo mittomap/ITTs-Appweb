@@ -154,6 +154,7 @@ export function CauHoi({ M }: { M: MayBaiHoc }) {
     ps = M.PS(),
     q = M.cau(),
     F = M.hd(),
+    kem = M.kem(),
     C = M.cacMan(),
     T = C.length,
     { dau: nM, chu: soCau } = M.soMan(),
@@ -292,7 +293,7 @@ export function CauHoi({ M }: { M: MayBaiHoc }) {
             <h3 tabIndex={-1} style={{ outline: 'none' }} className={q.kind === 'tvideo' ? 'vh' /* tên bài đã nằm trên góc video */ : de.length > 90 ? 'long' : undefined}>{de}</h3>
             <BamGio
               M={M}
-              loi={[loi, q.p, q.instr, q.plain && (q.qs || []).length ? (q.text || [])[0] : '', ps.qi === 0 ? (p.tips || []).join(' ') : ''].join(' ')}
+              loi={[loi, q.p, q.instr, q.plain && (q.qs || []).length ? (q.text || [])[0] : '', kem?.moi ? (kem.q.text || [])[0] : '', ps.qi === 0 ? (p.tips || []).join(' ') : ''].join(' ')}
             />
           </div>
           <Html h={ghi} />
@@ -314,13 +315,14 @@ export function CauHoi({ M }: { M: MayBaiHoc }) {
             </div>
           ) : null}
         </div>
-        <ThanCau M={M} q={q} />
-        {q.kind === 'write' && G.checked && (q.sample || q.note) ? (
-          <div className="note ls-mau">
-            <b>{chu('lsSampleT', 'Bài mẫu')}</b>
-            <p className="pl">{kemLuuY(q)}</p>
-          </div>
-        ) : null}
+        <ThanCau M={M} q={q}>
+          {q.kind === 'write' && G.checked && (q.sample || q.note) ? (
+            <div className="note ls-mau">
+              <b>{chu('lsSampleT', 'Bài mẫu')}</b>
+              <p className="pl">{kemLuuY(q)}</p>
+            </div>
+          ) : null}
+        </ThanCau>
         {!meoTruoc.length && meo.length ? <Meo ds={meo} /> : null}
         {dt ? (
           <div className="q-more">

@@ -36,7 +36,7 @@ export const LoaiPhan = ({ p }: { p: PhanHoc }) => {
   return t ? <em className={'ptype pt-' + loaiPhan(p)}>{t}</em> : null;
 };
 /* Phần gồm mấy màn: cùng số với dãy ô và số n ở đầu thẻ câu hỏi */
-export const soCauPhan = (p: PhanHoc) => p.pages.reduce((t, q) => t + A.soMan(q), 0) + (p.pages.every((q) => q.kind === 'tvideo') ? ' video' : ' câu');
+export const soCauPhan = (p: PhanHoc) => p.pages.reduce((t, q) => t + A.soMan(q, p), 0) + (p.pages.every((q) => q.kind === 'tvideo') ? ' video' : ' câu');
 /* Phần có câu không chấm điểm (thẻ từ, nói, viết, bài giảng): "đúng a/b câu chấm điểm", kèm dòng nói mấy câu còn lại là gì (docs/10 mục 60) */
 export const cauCham = (kc: { n: number }) => ' câu' + (kc.n ? ' ' + A.uiTx('kcDuoi') : '');
 export const DongKhongCham = ({ kc }: { kc: KhongCham }) =>

@@ -699,3 +699,12 @@ Nút trong dải báo dùng đúng `.btn.btn-sm` kèm kiểu màu có thật (`b
 - Trang mới dùng `.content`, lưới `.g-auto`; không đặt bề rộng riêng cho cả trang. Khối theo chiều cao màn thì dựa vào `html[data-cao]` (cộng dồn `vua thap lun het`, viết `[data-cao~=thap]`; menu và thẻ Tiếp tục học gọn dần, trang dưới 785px mới ẩn thẻ), không dùng `@media (max-height)` vì trang đã phóng.
 - Áp cho app học viên, trang khách (khách giữ khung 1200px), trang quản trị, trình soạn và Cổng Mentor (`.qtr-content` rộng tới 1720px). Tắt: admin › Cỡ hiển thị › Màn hình rộng (`DISPLAY.uiFill`).
 - Kiểm: `scripts/man-rong-test.js`.
+
+## 64. Câu viết, câu nói: bài giảng nằm ngay cạnh ô làm bài (29/12/2026, Team academic gửi ảnh một bài viết: "nên kết hợp cùng lý thuyết ở bên trái và phần viết ở bên phải để học viên dễ viết")
+
+- **Áp cho mọi khóa:** câu viết, câu nói, câu tự luận có bài giảng đứng trước trong cùng phần thì bài giảng hiện ở cột trái, ô làm bài, tiêu chí tự chấm và bài mẫu ở cột phải. Cột phải đứng yên khi cuộn bài giảng dài. Dưới 1100px là hai thẻ Bài giảng / Bài làm, có nút Sang bài làm; câu sau của cùng bài giảng hay bài đang làm dở thì mở thẳng thẻ Bài làm.
+- **Bài giảng đứng ngay trước câu đó thì không còn là một màn riêng:** nằm luôn trong màn của câu đầu, làm xong câu thì tính cả hai. Vẫn mỗi màn một câu (mục 57). Số câu ở mọi nơi (mục lục, đầu phần, tiến độ) bỏ bài giảng này ra khỏi phép đếm.
+- **Không kèm** ở câu trắc nghiệm, điền, nối cặp và câu tự luận có đoạn nghe (nhìn bài giảng là ra đáp án), ở Mini-test, và khi giữa bài giảng với câu đó có một bài đọc, bài nghe khác.
+- Bài giảng có file nghe thì vẫn là màn riêng, và cột trái có nút nghe lại (trừ khi câu nói đã có nút nghe câu hỏi của nó).
+- **Chữ trong bài không gọi "hoạt động 2"** ở phần có bài giảng nằm chung màn: số đã đổi. Gọi bằng việc: "bài nói 3 phút", "câu cuối của phần này".
+- Tắt: admin › Quy tắc học, ô Bài giảng nằm cạnh câu viết, câu nói (`RULES.kemGiang`). Kiểm: `scripts/kem-giang-test.js`.

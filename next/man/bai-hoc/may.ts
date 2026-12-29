@@ -162,7 +162,32 @@ export class MayBaiHoc extends May {
   /* ---------- Đang ở đâu ---------- */
   PS(pi = this.L.part): LamPhan {
     const ps = this.L.parts[pi] || { qi: 0, res: {}, streak: 0, best: 0, done: false };
+    if (pi < this.NP) this.gopGiang(ps, this.S.parts[pi]);
     return pi < this.NP ? (this.L.parts[pi] = ps) : ps; /* mục cuối bài không phải một phần: không ghi vào bài làm */
+  }
+  /* Bài giảng gộp vào màn của câu viết, câu nói ngay sau nó (A.gopGiang): không đứng ở đó, và xong câu ấy là xong bài giảng */
+  private gopGiang(ps: LamPhan, p: BuoiHoc['parts'][number]) {
+    if (A.gopGiang(p, ps.qi)) {
+      ps.qi++;
+      ps.si = undefined;
+    }
+    Object.keys(ps.res).forEach((k) => {
+      const gi = +k - 1;
+      if (ps.res[gi] == null && ps.res[+k] != null && A.gopGiang(p, gi)) {
+        ps.res[gi] = true;
+        (ps.sf = ps.sf || {})[gi] = 1;
+      }
+    });
+  }
+  /* Bài giảng hiện bên cạnh câu viết, câu nói đang mở; không có thì null */
+  kem(): { gi: number; q: Cau; moi: boolean } | null {
+    const qi = this.PS().qi,
+      gi = this.L.part < this.NP ? A.kemGiang(this.phan, qi) : -1;
+    return gi < 0 ? null : { gi, q: this.phan.pages[gi], moi: gi === qi - 1 && A.gopGiang(this.phan, gi) };
+  }
+  /* Câu đang mở đã có bài làm dở: điện thoại mở thẳng thẻ Bài làm, học viên khỏi tưởng mất bài */
+  coNhap() {
+    return !!this.G.text.trim() || !!(this.L.dr || {})[this.khoaCau()];
   }
   get phan() {
     return this.S.parts[this.L.part];
@@ -251,7 +276,8 @@ export class MayBaiHoc extends May {
   }
   /* Bài đọc: thẻ đang mở trên điện thoại giữ qua các câu cùng bài */
   khoaDoc() {
-    return 'ls:' + this.S.id + ':' + this.L.part + ':' + this.PS().qi;
+    const k = this.kem(); /* các câu viết, nói dùng chung một bài giảng: chung thẻ đang mở */
+    return 'ls:' + this.S.id + ':' + this.L.part + ':' + (k ? k.gi : this.PS().qi);
   }
   /* Kết quả từng câu ('' = chưa làm). Hoạt động làm dở thì ps.res còn trống */
   ttCau(pi: number, gi: number, si: number): TrangThaiCau {
@@ -267,7 +293,7 @@ export class MayBaiHoc extends May {
   }
   /* Mọi màn của phần đang học, theo thứ tự: [[hoạt động, câu], ...] */
   cacMan(): [number, number][] {
-    return this.phan.pages.flatMap((q, gi) => (A.nhieuCau(q) ? q.qs!.map((_, i): [number, number] => [gi, i]) : [[gi, 0] as [number, number]]));
+    return this.phan.pages.flatMap((q, gi) => (A.gopGiang(this.phan, gi) ? [] : A.nhieuCau(q) ? q.qs!.map((_, i): [number, number] => [gi, i]) : [[gi, 0] as [number, number]]));
   }
   conMan() {
     return this.cacMan().filter(([gi, i]) => !this.ttCau(this.L.part, gi, i) && (A.nhieuCau(this.hd(gi)) || this.PS().res[gi] == null)).length;
@@ -741,9 +767,9 @@ export class MayBaiHoc extends May {
     A.pace.start(this.khoaNhip(), {
       kd: 'l.' + q.kind,
       sk: this.phan.key,
-      e: A.pace.est.lesson(
+      e: (A.pace.est.lesson(
         q._o && this.si() !== this.dsCau(ps.qi)[0] ? { ...q, text: [], audio: '' } : q,
-      ) /* từ câu thứ hai của một bài: không tính lại giờ đọc, nghe cả bài */,
+      ) as number) + (this.kem()?.moi ? (A.pace.est.lesson(this.kem()!.q) as number) : 0) /* từ câu thứ hai của một bài: không tính lại giờ đọc, nghe cả bài */,
       rd: !!this.ttCau(this.L.part, ps.qi, this.si()) || !!(ps.redo && ps.redo.length) || !!this.L.redoN || !!ps.again,
       busy: () => this.G.running || (!!A.tv && A.tv.busy()),
     });
@@ -775,16 +801,18 @@ export class MayBaiHoc extends May {
     if (A.pace) A.pace.leave();
     const ps = this.PS(),
       T = this.phan.pages.length,
-      cu = ps.qi;
+      cu = ps.qi,
+      docCu = cu < T ? this.khoaDoc() : '';
     ps.qi = Math.max(0, Math.min(T, gi));
     ps.si = si;
+    this.PS(); /* rơi vào bài giảng đã gộp thì sang câu của nó */
     if (ps.qi < T) ps.si = this.si();
     this.lenDau = true;
     /* điện thoại: sang bài khác thì đọc bài trước, câu khác của cùng bài thì ở luôn thẻ câu hỏi */
-    if (ps.qi === cu) {
+    if (ps.qi === cu || (ps.qi < T && this.khoaDoc() === docCu)) {
       A.rl.set(this.khoaDoc(), null);
       A.rl.tab(this.khoaDoc(), 'q');
-    } else A.rl.reset(this.khoaDoc());
+    } else if (ps.qi < T) A.rl.reset(this.khoaDoc());
     this.moSo = false;
     if (ps.qi >= T) ps.rq = null;
     this.datCau(this.napNhap());
@@ -1014,7 +1042,8 @@ export class MayBaiHoc extends May {
     const c = this.keCau(-1);
     if (c != null) this.toi(this.PS().qi, c);
     else {
-      const gi = Math.max(0, this.PS().qi - 1);
+      let gi = Math.max(0, this.PS().qi - 1);
+      if (gi && A.gopGiang(this.phan, gi)) gi--;
       this.toi(gi, A.gomNghe(this.hd(gi)) ? undefined : this.dsCau(gi).slice(-1)[0]);
     }
     this.xong();

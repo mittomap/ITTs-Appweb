@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 29/12/2026
 
+- [app] **Câu viết, câu nói, câu tự luận có bài giảng nằm ngay bên trái ô làm bài, mọi khóa** (Team academic yêu cầu): điện thoại là hai thẻ Bài giảng / Bài làm. Bài giảng đứng ngay trước câu thì vào chung màn với câu đó, không còn số riêng. Sửa chữ gọi số hoạt động ở VSTEP B1→B2 Nhanh Bài 20, 21, 25, 29, 30. docs/10 mục 64, docs/02 mục Màn học.
 - **VSTEP Cấp tốc đủ bài cả ba chặng** (Team academic yêu cầu): A1→A2 12 bài (khóa mới `vstep-a2ct`), A2→B1 12 bài, B1→B2 15 bài; 174 file nghe mới ở `assets/vstep/a1-a2-cap-toc/`. check-sessions nhận thêm ô `doc: 1` cho câu hỏi về cách làm bài Nghe không có tiếng. docs/06. Trang chạm ngưỡng 900 MB nên `build.sh` giữ 3 bản dựng cũ thay vì 5, file nghe mới nén 48 kbps như file OLMS.
 - **APTIS B1→B2 Bình thường đủ 36/36 bài** (Team academic yêu cầu): `sessions-aptis-b2.js`, file nghe, hình mới ở `assets/aptis/b1-b2/`, thêm lời thoại cho các file nghe trước đây chưa có, câu nghe chung một đoạn nằm chung một màn, thẻ từ đủ hình. Ba audio bài mẫu Nói (Bài 27, 33) gắn sau. docs/06.
 - [app][web] **VSTEP: 24, 27, 30 bài OLMS của 3 chặng chuyển từ tốc độ Bình thường sang Nhanh** (`vstep-a2ft`, `b1ft`, `b2ft`), bỏ Bài 31 đến 36 của chặng B1 lên B2. Bình thường thành khung 36 bài mỗi chặng, chưa có nội dung. docs/06 mục VSTEP, 3 tốc độ.

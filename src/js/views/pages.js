@@ -8,7 +8,7 @@
     const L = store.get().lessons[s.id] || {}, parts = L.parts || {};
     const NC = A.soChinh(s); let total = 0, right = 0, doneN = 0, nHD = 0, pXong = 0; const T = { ok: 0, n: 0, pt: 0 };
     s.parts.forEach((p, i) => {
-      if (i < NC) { nHD += p.pages.length; right += A.resPts(parts[i]); /* có thể lẻ: hoạt động đúng một phần (A.ptOf) */ } total += p.pages.reduce((n, q) => n + A.soMan(q), 0); /* mỗi câu một màn */
+      if (i < NC) { nHD += p.pages.length; right += A.resPts(parts[i]); /* có thể lẻ: hoạt động đúng một phần (A.ptOf) */ } total += p.pages.reduce((n, q) => n + A.soMan(q, p), 0); /* mỗi câu một màn */
       if (p.pages.length && A.partFull(p, parts[i])) pXong++;
       doneN += A.manXong(p, parts[i]);
       const t = A.partTally(p, parts[i]); T.ok += t.ok; T.n += t.n; T.pt += t.pt;

@@ -64,9 +64,9 @@
     write: () => ({ kind: 'write', instr: 'Viết bài theo đề dưới đây.', prompt: '', min: 120, lim: 1200, checks: ['Đủ các ý đề yêu cầu', 'Đúng bố cục email'], sample: '' })
   };
   /* Bài đọc, bài nghe là một mục ở đây nhưng học viên làm từng câu: ghi thêm số câu học viên thấy, cùng cách đếm với màn học */
-  const cauHV = (P) => P.pages.reduce((t, q) => t + A.soMan(q), 0), soCau = (P) => (cauHV(P) === P.pages.length ? P.pages.length + ' câu' : `${P.pages.length} mục, học viên thấy ${cauHV(P)} câu`);
+  const cauHV = (P) => P.pages.reduce((t, q) => t + A.soMan(q, P), 0), soCau = (P) => (cauHV(P) === P.pages.length ? P.pages.length + ' câu' : `${P.pages.length} mục, học viên thấy ${cauHV(P)} câu`);
   const tenMuc = (P) => (cauHV(P) === P.pages.length ? 'Câu' : 'Mục'); /* có bài đọc, bài nghe nhiều câu thì gọi là mục, khỏi lẫn với số câu học viên thấy */
-  const thayCau = (P, gi) => { const q = P.pages[gi]; if (!q || cauHV(P) === P.pages.length) return ''; const a = A.sttMan(P, gi, 0), n = A.soMan(q); return ` · học viên thấy câu ${a}${n > 1 ? '–' + (a + n - 1) : ''}`; };
+  const thayCau = (P, gi) => { const q = P.pages[gi]; if (!q || cauHV(P) === P.pages.length) return ''; const a = A.sttMan(P, gi, 0), n = A.soMan(q, P); return ` · học viên thấy câu ${a}${n > 1 ? '–' + (a + n - 1) : ''}`; };
   const SUBTPL = (k) => { const o = TPL[k](); delete o.instr; if (o.p === 'Hoàn thành câu' || o.p === 'Đúng hay sai?') o.p = ''; return o; };
   /* Video tương tác (TOEIC): form riêng ở src/admin/toeic.js */
   const TV = A.tvStudio ? A.tvStudio({ gv, sv, J, modal: (...a) => modal(...a), SUBTPL, snap: () => snap(), changed: (f) => changed(f), paint: () => paintAll(), fixPage: (g) => fixPage(g), toast: (t) => A.toast(t) }) : null;
