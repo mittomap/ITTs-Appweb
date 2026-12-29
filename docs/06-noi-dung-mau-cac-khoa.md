@@ -99,7 +99,7 @@ File nghe, hình phát thẳng từ địa chỉ OLMS: OLMS đổi địa chỉ 
 | VSTEP A2 tốc độ Nhanh (`vstep-a2ft`) | `src/js/data/sessions-vstep-a2ft.js` | 24/24 | Buổi 11, 21 ôn tập; 12 kiểm tra giữa khóa; 22–23 Mini Test; 24 tổng kết |
 | VSTEP B1 tốc độ Nhanh (`vstep-b1ft`) | `src/js/data/sessions-vstep-b1ft.js` | 27/27 | 15 Mini Mock, 16 điều kiện loại 2 + chữa Mini Mock; 25 Full Mock 1; 26 chữa Mock (Sheet gọi "Full Mock 2"); 27 clinic kỹ năng yếu (Sheet gọi "Full Mock 3"). Buổi 28 Full Mock 2, 29 chữa Mock 2, 30 tổng kết đã bỏ theo Sheet sale 17/12/2026 (anh xác nhận B1 27 buổi). |
 | VSTEP B2 tốc độ Nhanh (`vstep-b2ft`) | `src/js/data/sessions-vstep-b2ft.js` | 30/30 | 12 Mini Test; 18, 30 Mock; 19 chữa Mock; 25 clinic. Bài 31 đến 36 tự soạn đã bỏ 29/12/2026 (còn ở commit b49ae0a1). Ngữ pháp theo unit Destination B2 ghi trong course map; unit từ vựng thì chọn điểm ngữ pháp B2 phù hợp (ghi ở mục G của buổi) |
-| VSTEP A2, B1, B2 tốc độ Bình thường (`vstep-a2`, `b1`, `b2`) | tên bài ở `src/js/data/syllabus-vstep.js` | 0/36 mỗi chặng | Khung 9 chặng, chưa soạn bài |
+| VSTEP A2, B1, B2 tốc độ Bình thường, tự học (`vstep-a2`, `b1`, `b2`) | `src/js/data/sessions-vstep-{a2,b1,b2}.js` | 36/36 mỗi chặng | Mã bài `va2-tc-N`, `vb1-tc-N`, `vb2-tc-N`, 3 giờ mỗi bài. Nhập 30/12/2026 từ giáo án của trung tâm, xem mục "VSTEP, tốc độ Bình thường" |
 | VSTEP A2 tốc độ Cấp tốc, tự học (`vstep-a2ct`) | `src/js/data/sessions-vstep-a2ct.js` | 12/12 | Mã bài `va2ct-N`, 5 giờ mỗi bài (Team academic yêu cầu, 29/12/2026). Bài 1 thi đầu vào Đề 01, Bài 9 thi thử Đề 05, Bài 12 Mini Test. File nghe mới ở `assets/vstep/a1-a2-cap-toc/`, phần còn lại dùng file nghe có sẵn. Khóa mới, không có lớp giáo viên |
 | VSTEP B1 Cấp tốc (`vstep-b1ct`) | `src/js/data/sessions-vstep-b1ct.js` | 12/12 | Mã bài `vb1ct-N`, đổi từ tài liệu 12 buổi của trung tâm (29/12/2026). Bài 1, 9, 12 mở Đề thi thử VSTEP 50, 01, 02. Bài 5, 10 đọc bằng giọng máy, chưa có file thu |
 | VSTEP B2 Cấp tốc (`vstep-b2ct`) | `src/js/data/sessions-vstep-b2ct.js` | 15/15 | Mã bài `vb2ct-N`, đổi từ tài liệu 15 buổi (29/12/2026). Bài 1, 10, 14, 15 mở Đề thi thử VSTEP 49, 46, 48, 47. Bài 6, 12 đọc bằng giọng máy, chưa có file thu |
@@ -113,7 +113,7 @@ File nghe, hình phát thẳng từ địa chỉ OLMS: OLMS đổi địa chỉ 
 | APTIS B2 tốc độ Bình thường, tự học | `src/js/data/sessions-aptis-b2.js` | 36/36 | Mã bài `ab2-tc-N`. Dự án APTIS soạn (29/12/2026): lấy bài từ bộ 24 bài Nhanh, thêm trạm Revise and Check 9–10 (Bài 33), Sẵn sàng cho ngày thi (Bài 36) và phần luyện mới. Bài 17 thi thử giữa chặng, Bài 34 thi thử cuối chặng. File nghe mới và file đề TT49, TT50: `assets/aptis/b1-b2/`, phần còn lại dùng file nghe OLMS có sẵn. Sửa nội dung thì sửa trong app, bản trên máy người soạn không tự theo |
 | APTIS B2 tốc độ Nhanh (GĐ3 B2) | `src/js/data/sessions-aptis-b2ft.js` | 24/24 | 11 Mock giữa khóa đủ 5 phần (rút gọn); 12 chữa Mock, chọn 2 kỹ năng ưu tiên; 23 Mock cuối khóa; 24 chữa Mock, xét đăng ký thi B2 |
 
-**Phần luyện thêm (29/12/2026):** Team academic muốn mỗi bài Cấp tốc A2 → B1, B1 → B2 đủ khoảng 5 giờ mà người bận vẫn học kịp. Phần có `them: 1` nằm ở cuối bài, mục lục có nhãn "Luyện thêm", không tính vào mốc mở bài sau (`A.soChinh` ở util.js). Hết phần chính cuối cùng, học viên chọn học tiếp hoặc sang cuối bài. Đã làm đủ 12 bài `vstep-b1ct` và 15 bài `vstep-b2ct` (duyệt 29/12/2026), mỗi bài khoảng 300 phút; Bài 1 của mỗi chặng tính cả đề đầu vào (Đề 50, Đề 49). 25 bài sau ghép từ bài tiêu chuẩn cùng chặng, cộng phần "Ôn câu sai" viết mới. 18 câu nghe, nói ở `vstep-b1ct` Bài 5 và 8 còn dùng giọng máy, chờ bản thu của bài tiêu chuẩn. Kiểm: `scripts/luyen-them-test.js`.
+**Phần luyện thêm (29/12/2026):** Team academic muốn mỗi bài Cấp tốc A2 → B1, B1 → B2 đủ khoảng 5 giờ mà người bận vẫn học kịp. Phần có `them: 1` nằm ở cuối bài, mục lục có nhãn "Luyện thêm", không tính vào mốc mở bài sau (`A.soChinh` ở util.js). Hết phần chính cuối cùng, học viên chọn học tiếp hoặc sang cuối bài. Đã làm đủ 12 bài `vstep-b1ct` và 15 bài `vstep-b2ct` (duyệt 29/12/2026), mỗi bài khoảng 300 phút; Bài 1 của mỗi chặng tính cả đề đầu vào (Đề 50, Đề 49). 25 bài sau ghép từ bài tiêu chuẩn cùng chặng, cộng phần "Ôn câu sai" viết mới. 18 câu nghe, nói ở `vstep-b1ct` Bài 5 và 8 dùng chung file thu với bài tiêu chuẩn (30/12/2026). Kiểm: `scripts/luyen-them-test.js`.
 
 ### Hình thẻ từ (flashcard) của bài tự soạn
 
@@ -204,10 +204,19 @@ Dự án APTIS soạn, Team academic yêu cầu đưa lên 29/12/2026: 3 chặng
 
 ### VSTEP, 3 tốc độ (29/12/2026)
 Người dùng chốt 29/12/2026: 24, 27, 30 bài đã nhập trên OLMS của 3 chặng là tốc độ **Nhanh**, mã `vstep-a2ft`, `vstep-b1ft`, `vstep-b2ft` (`altOf` là khóa gốc). Mã bài giữ nguyên (`va2-N`, `vN`, `vb2-N`) nên tiến độ của người đang học không mất. Lượt kéo OLMS mỗi sáng đã trỏ sang mã mới (`KHOA` ở `scripts/olms/chuyen.js`).
-- Mã gốc `vstep-a2`, `vstep-b1`, `vstep-b2` là chặng, kiêm tốc độ Bình thường: 36 bài mỗi chặng, 108 giờ. Tên bài ở `syllabus-vstep.js`, theo khung 9 chặng của ACA; chưa có nội dung bài nào. Soạn xong bài nào thì thêm vào `A.COURSE_SESSIONS` là bài đó tự mở.
+- Mã gốc `vstep-a2`, `vstep-b1`, `vstep-b2` là chặng, kiêm tốc độ Bình thường: 36 bài mỗi chặng, 108 giờ. Đủ bài từ 30/12/2026 (mục ngay dưới). Tên bài ở `syllabus-vstep.js`, theo đúng tên trong giáo án.
 - Khóa chính (`A.MAIN_COURSE`, nội dung ở `A.VSTEP_SESSIONS`) nay là `vstep-b1ft`. Đề thi thử, đề luyện, gói mua, chặng bắt đầu vẫn ghi mã gốc.
 - **Đã bỏ Bài 31 đến 36 của chặng B1 lên B2** (bản mẫu tự soạn, OLMS không có). Nội dung còn trong lịch sử git: commit `b49ae0a1`, file `src/js/data/sessions-vstep-b2.js`. Lượt kéo OLMS bỏ qua mọi buổi sau 30 của khóa này (`TOI` ở `chuyen.js`); muốn mở lại thì sửa số đó.
 - Nháp cũ trong admin và bản xuất bản cũ còn ghi mã gốc thì app tự đổi khi mở (`doiMaVstep` ở `content.js`).
+
+### VSTEP, tốc độ Bình thường (30/12/2026)
+Người dùng giao đưa cả 3 chặng, 108 bài, từ bộ giáo án Word của trung tâm (mỗi bài một handout, một bảng audio).
+- **Nghe:** 1.525 file. File nào giống hệt file đã có trong `assets/olms/`, `assets/vstep/` thì dùng lại, còn lại ở `assets/vstep/{a1-a2,a2-b1,b1-b2}/bai-NN-n.mp3`. 87 file của chặng A2→B1 chưa có bản thu nên tạo bằng Voice1 (nam Mike Mills, nữ Jessica, tốc độ 0,9), 5 file trong đó dùng luôn cho Bài 5, 8 của `vstep-b1ct`.
+- **Lời thoại:** 364 file giáo án không kèm lời thoại, máy chép lại (faster-whisper) rồi đối chiếu với đáp án. Tên người, tên riêng Việt trong các đoạn này có thể sai chính tả, cần người nghe lại khi rảnh.
+- **Thẻ từ:** 1.732 thẻ đều có hình; hình vẽ thêm ở `assets/vstep/the/`, mã vẽ `scripts/hinh-the/ve_vstep.py`.
+- Câu lệnh chỉ hợp bản giấy đã đổi (xem trang bên trái, mở lại bản ghi âm cũ, nộp cho giáo viên chấm). Bài 36 chặng A1→A2: thay "nghe lại bản ghi Bài 1, Bài 17" bằng nói lại rồi nghe ngay.
+- Sửa nội dung thì sửa trong app, bản Word trên máy trung tâm không tự theo.
+- Người đang học dở 24, 27, 30 bài tốc độ Nhanh từ trước 30/12/2026 thì vẫn theo tốc độ Nhanh (`DOI` ở `start-stage.js`); người mới vào thẳng Bình thường.
 
 ### APTIS, tốc độ Bình thường (28/12/2026)
 Người dùng chốt 28/12/2026: ô Bình thường của cả 3 chặng hiện đủ 36 bài; 24 bài đã nhập trên OLMS của cả 3 chặng nằm ở ô Nhanh (`aptis-a2ft`, `aptis-b1ft`, `aptis-b2ft`, `altOf` là khóa gốc). Mã bài OLMS giữ nguyên (`aa2-N`, `ab1-N`, `ab2-N`), bài mới là `aa2-tc-N`, `ab1-tc-N`, `ab2-tc-N`.

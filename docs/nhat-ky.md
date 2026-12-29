@@ -2,6 +2,10 @@
 
 Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi tiết ở đâu, còn dở gì. Repo công khai: không ghi mật khẩu, số điện thoại, đường dẫn Quản trị web. Nội dung lấy từ OLMS có nhật ký riêng: `docs/olms-nhat-ky.md`.
 
+## 30/12/2026
+
+- [app] **VSTEP Bình thường đủ bài cả ba chặng, 108 bài** (Team academic yêu cầu): `sessions-vstep-{a2,b1,b2}.js`, 508 file nghe mới ở `assets/vstep/`, 87 file tạo bằng Voice1 cho A2→B1, mọi thẻ từ có hình, mọi câu nghe có lời thoại. Người đang học dở tốc độ Nhanh giữ nguyên chương trình. docs/06 mục VSTEP, tốc độ Bình thường.
+
 ## 29/12/2026
 
 - [app] **Sửa hai lỗi GitHub báo ở bản Next.js sau khi thêm các chặng Cấp tốc**: thứ tự khóa `vstep-a2ct` trong COURSE_INFO phải trùng COURSES (roadmap.js), và 9 trường mới của câu hỏi, phần học (`them`, `doc`, `hints`...) thiếu lời mô tả ở `docs/so-do-database/mo-ta.mjs`. Thêm trường mới vào bài học thì chạy `cd next && npm run kiem-so-do` và `npm run kiem-don-vi` trước khi đẩy. Thêm mẹo lần đầu cho phần Luyện thêm (`part:lt`), Ôn câu sai (`part:ltonlai`), sửa được ở admin › Mẹo lần đầu.

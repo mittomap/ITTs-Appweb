@@ -46,7 +46,7 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 12 | Xóa hai trường demo Văn Hiến, Văn Lang, đổi mã ITTs và tắt nút điền mã nhanh (anh giao 22, 23/12/2026) | Quản trị web › Tài trợ thành viên › Cài đặt, xóa từng trường demo; Chữ và đường dẫn › tắt nút điền mã, Xuất bản. Mã trưởng nhóm in công khai trên trang nên ai cũng lấy được mã học 6 tháng. **ITTs (Trưởng Phòng Tư vấn, 100 suất) dùng thật: giữ lại**, vào Trưởng nhóm › Trưởng Phòng Tư vấn › Gửi mã đăng nhập › Tạo mã mới (mã cũ hết dùng, nút ITTs tự mất), rồi vào Mã đã phát tìm "Xem thử" thu hồi mã học lúc xem thử, và xóa mã cố định `ITTS.tok` trong `server/tai-tro.js` (repo web công khai). |
 | 13 | Kiểm lại địa chỉ và mật khẩu các trang quản trị (22/12/2026) | Trang quản trị app, Cổng Mentor, Quản trị web. Không ghi địa chỉ, mật khẩu hay tình trạng vào repo (công khai). Repo web: `docs/bao-mat.md` mục Vận hành. |
 | 14 | Chuyển ảnh, file nghe OLMS sang kho riêng | Đã xong phần chép (28/12/2026): ảnh, file nghe của OLMS đã nén, nằm trong `assets/olms/` của repo app (khoảng 0,5 GB). Trang GitHub Pages giới hạn 1 GB và khoảng 100 GB lượt tải mỗi tháng, nên trước khi bán thật cần chuyển sang kho như Vercel Blob hoặc Cloudflare R2, rồi đổi đầu địa chỉ `assets/olms/`. Trước lần đồng bộ sang Vercel: kiểm dung lượng gói Vercel đang dùng chứa được số file này. |
-| 14a | **VSTEP đổi mã khóa trong database (Vercel)** | Phải làm ở lần đồng bộ Vercel tới (29/12/2026). Nội dung 3 chặng VSTEP đã chuyển từ `vstep-a2`, `vstep-b1`, `vstep-b2` sang `vstep-a2ft`, `vstep-b1ft`, `vstep-b2ft`; bài đã nằm trong database không tự đổi theo. Việc: nhập lại bài từ mã nguồn (docs/luong/next-postgres.md), kiểm 24, 27, 30 bài đứng dưới mã mới, xóa Bài 31 đến 36 cũ (`vb2-31` đến `vb2-36`), rồi mở trang khóa VSTEP xem lại. |
+| 14a | **VSTEP đổi mã khóa trong database (Vercel)** | Phải làm ở lần đồng bộ Vercel tới (29/12/2026). Nội dung 3 chặng VSTEP đã chuyển từ `vstep-a2`, `vstep-b1`, `vstep-b2` sang `vstep-a2ft`, `vstep-b1ft`, `vstep-b2ft`; bài đã nằm trong database không tự đổi theo. Việc: nhập lại bài từ mã nguồn (docs/luong/next-postgres.md), kiểm 24, 27, 30 bài đứng dưới mã mới, 36 bài mới (mã `-tc-`) đứng dưới `vstep-a2`, `vstep-b1`, `vstep-b2`, xóa Bài 31 đến 36 cũ (`vb2-31` đến `vb2-36`), rồi mở trang khóa VSTEP xem lại. |
 | 14b | **Chuyển file nghe, ảnh của ĐỀ sang kho riêng (Vercel)** | Anh dặn nhắc (28/12/2026). Đề Luyện tập, Thi thử đang phát thẳng từ OLMS: file nặng gấp 3 đến 4 lần bản nén, OLMS nghẽn thì học viên mất tiếng. Làm khi lên Vercel hoặc trước khi mở bán: tải, nén, đưa lên kho, rồi đổi một ô `UI_TEXT.deGoc` (admin › Chữ giao diện). Vercel Blob gói miễn phí chỉ có 1 GB lưu và 10 GB tải ra mỗi tháng, đông học viên thì phải trả phí hoặc dùng Cloudflare R2. |
 | 14c | Đề VSTEP A2 | OLMS chưa có (docs/06 mục OLMS còn thiếu). APTIS Core và Đọc Part 4 app đã có từ Drive 29/12/2026, nên nhập lên OLMS để hai bên giống nhau. Nhờ học thuật nhập trên OLMS. |
 | 14d | Mở lại đề TOEIC | Đang tạm khóa (`RULES.deTam`). Giáo viên soát xong thì mở. |
@@ -67,13 +67,13 @@ Anh dặn 28/12/2026: "nhớ lưu lại chỗ này để khi có đủ khung ch�
 
 | Kỳ thi | Chặng | Tốc độ | Bài trên app | Số bài | Số giờ |
 |---|---|---|---|---|---|
-| VSTEP | A1 lên A2 | Bình thường | Có 0/36 bài, mới có tên bài | 36 | 108 |
+| VSTEP | A1 lên A2 | Bình thường | Đủ 36 bài | 36 | 108 |
 | VSTEP | A1 lên A2 | Nhanh | Đủ 24 bài | 24 | 48 (số bài nhân giờ chung) |
 | VSTEP | A1 lên A2 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
-| VSTEP | A2 lên B1 | Bình thường | Có 0/36 bài, mới có tên bài | 36 | 108 |
+| VSTEP | A2 lên B1 | Bình thường | Đủ 36 bài | 36 | 108 |
 | VSTEP | A2 lên B1 | Nhanh | Đủ 27 bài | 27 | 54 (số bài nhân giờ chung) |
 | VSTEP | A2 lên B1 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
-| VSTEP | B1 lên B2 | Bình thường | Có 0/36 bài, mới có tên bài | 36 | 108 |
+| VSTEP | B1 lên B2 | Bình thường | Đủ 36 bài | 36 | 108 |
 | VSTEP | B1 lên B2 | Nhanh | Đủ 30 bài | 30 | 60 (số bài nhân giờ chung) |
 | VSTEP | B1 lên B2 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
 | APTIS | A1 lên A2 | Bình thường | Đủ 36 bài | 36 | 108 |
