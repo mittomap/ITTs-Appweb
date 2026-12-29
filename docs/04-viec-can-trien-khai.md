@@ -63,18 +63,18 @@ Anh dặn 28/12/2026: "nhớ lưu lại chỗ này để khi có đủ khung ch�
 - Cách ra số tạm: số bài bằng 67% (Nhanh), 44% (Cấp tốc) số bài bản Bình thường (`GOAL.paceTam`, sửa ở admin › Trang chọn lộ trình); giờ mỗi bài lấy theo tốc độ gần nhất đã có. Tỷ lệ suy từ APTIS đang có (Nhanh 24 bài, Bình thường 36 bài).
 - "Số bài nhân giờ chung": chưa có tổng giờ riêng nên lấy số bài nhân `GOAL.hoursPerSession`. Cũng cần số thật.
 - Giờ ở bảng chưa gồm đề thi thử.
-- (29/12/2026) **VSTEP: giờ của tốc độ Nhanh còn chờ ACA chốt.** Khung 9 chặng của ACA tính Bình thường 36 bài, 3 giờ mỗi bài (108 giờ), Nhanh 24, 27, 30 bài, 4 giờ mỗi bài (96, 108, 120 giờ), Cấp tốc 12, 12, 15 bài, 5 giờ mỗi bài. Theo số đó Nhanh dài bằng hoặc hơn Bình thường (chặng B1 lên B2: 120 so với 108 giờ), nên app chưa dùng, vẫn tính 2 giờ mỗi bài như trước. ACA chốt thì điền ô tổng số giờ ở bảng Chương trình theo tốc độ.
+- (30/12/2026) **VSTEP Nhanh: đã chốt 4 giờ mỗi bài** (Team academic, 30/12/2026): 24, 27, 30 bài là 96, 108, 120 giờ, khai ở `COURSES[].hours`; bài học đã thêm phần Luyện thêm cho đủ giờ. Bình thường 36 bài, 108 giờ; Cấp tốc 12, 12, 15 bài, 5 giờ mỗi bài. Lưu ý: Nhanh ít bài hơn chứ không ít giờ hơn Bình thường (chặng A2 lên B1 bằng nhau, chặng B1 lên B2 dài hơn 12 giờ).
 
 | Kỳ thi | Chặng | Tốc độ | Bài trên app | Số bài | Số giờ |
 |---|---|---|---|---|---|
 | VSTEP | A1 lên A2 | Bình thường | Đủ 36 bài | 36 | 108 |
-| VSTEP | A1 lên A2 | Nhanh | Đủ 24 bài | 24 | 48 (số bài nhân giờ chung) |
+| VSTEP | A1 lên A2 | Nhanh | Đủ 24 bài | 24 | 96 |
 | VSTEP | A1 lên A2 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
 | VSTEP | A2 lên B1 | Bình thường | Đủ 36 bài | 36 | 108 |
-| VSTEP | A2 lên B1 | Nhanh | Đủ 27 bài | 27 | 54 (số bài nhân giờ chung) |
+| VSTEP | A2 lên B1 | Nhanh | Đủ 27 bài | 27 | 108 |
 | VSTEP | A2 lên B1 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
 | VSTEP | B1 lên B2 | Bình thường | Đủ 36 bài | 36 | 108 |
-| VSTEP | B1 lên B2 | Nhanh | Đủ 30 bài | 30 | 60 (số bài nhân giờ chung) |
+| VSTEP | B1 lên B2 | Nhanh | Đủ 30 bài | 30 | 120 |
 | VSTEP | B1 lên B2 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
 | APTIS | A1 lên A2 | Bình thường | Đủ 36 bài | 36 | 108 |
 | APTIS | A1 lên A2 | Nhanh | Đủ 24 bài | 24 | 96 |
