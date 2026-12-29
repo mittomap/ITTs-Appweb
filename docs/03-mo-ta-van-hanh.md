@@ -23,7 +23,7 @@ index.html, admin.html, mentor.html, dev.html, 404.html, <trang>/index.html: b�
 content-data.js       Nội dung đã xuất bản từ admin (window.ITTS_CONTENT). {} = dùng nội dung gốc trong code
 version.json          Số phiên bản hiện tại; app chỉ đọc khi một gói tải lỗi (sessionsload.js), tester-that.js đọc để biết đúng bản
 sw.js                 Giữ bản app gần nhất trong máy để mất mạng vẫn mở được (viết tay, không sinh ra). Trang luôn hỏi mạng trước; file có số phiên bản mới lấy từ máy. Không đụng admin, mentor, version.json, âm thanh, video. Tắt: admin, ô "Mở được khi mất mạng" (`RULES.offline`), máy đã cài tự gỡ. Đăng ký ở `src/js/mat-mang.js`, chỉ chạy trên https
-dist/app-<V>.js|css   Bản đóng gói theo phiên bản (giữ bản mới và 3 bản đã đẩy lên gần nhất); app-<V>.js đủ nội dung, dùng cho admin
+dist/app-<V>.js|css   Bản đóng gói theo phiên bản (giữ bản mới và 2 bản đã đẩy lên gần nhất); app-<V>.js đủ nội dung, dùng cho admin, chỉ giữ bản mới (42 MB một bản)
 dist/hv-<V>.js        Gói mở đầu của app học viên; hoc, sau, de, bai-<khóa>: gói tải sau; admin: mã quản trị cho Cổng Mentor (mục 3)
 assets/               Logo, favicon; assets/olms/: ảnh, file nghe của OLMS đã nén (máy ghi, docs/06)
 src/css/app.css       CSS viết tay: thành phần dùng chung, kiểu theo ngữ cảnh, chuyển động
