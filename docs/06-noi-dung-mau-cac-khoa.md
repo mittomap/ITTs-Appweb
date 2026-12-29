@@ -108,7 +108,7 @@ File nghe, hình phát thẳng từ địa chỉ OLMS: OLMS đổi địa chỉ 
 | APTIS B1 tốc độ Bình thường, tự học | `src/js/data/sessions-aptis-b1.js` | 36/36 | Mã bài `ab1-tc-N`. Dự án APTIS soạn (29/12/2026): lấy bài từ bộ 24 bài Nhanh, thêm các bài Revise and Check và phần luyện mới. Bài 17 thi thử giữa chặng, Bài 35 thi thử cuối chặng. File nghe mới: `assets/aptis/a2-b1/`, phần còn lại dùng file nghe OLMS có sẵn. Sửa nội dung thì sửa trong app, bản trên máy người soạn không tự theo |
 | APTIS B1 tốc độ Nhanh (GĐ2 B1 Target) | `src/js/data/sessions-aptis-b1ft.js` | 24/24 | buổi 1 theo Handout B1 Booster Buổi 1; Mock giữa khóa và cuối khóa theo lộ trình; buổi 24 xét thi B1 |
 | APTIS B1, bản nháp 16 bài | `src/js/data/sessions-aptis-b1ct.js` | 16/16 | `draft`, học viên không thấy; rút gọn, mỗi buổi gộp 2 kỹ năng; 8 và 16 là bài kiểm tra/đánh giá sẵn sàng |
-| APTIS B2 tốc độ Bình thường, tự học | chưa có file | 0/36 | Mới có tên 36 bài, ghi Sắp mở |
+| APTIS B2 tốc độ Bình thường, tự học | `src/js/data/sessions-aptis-b2.js` | 36/36 | Mã bài `ab2-tc-N`. Dự án APTIS soạn (29/12/2026): lấy bài từ bộ 24 bài Nhanh, thêm trạm Revise and Check 9–10 (Bài 33), Sẵn sàng cho ngày thi (Bài 36) và phần luyện mới. Bài 17 thi thử giữa chặng, Bài 34 thi thử cuối chặng. File nghe mới và file đề TT49, TT50: `assets/aptis/b1-b2/`, phần còn lại dùng file nghe OLMS có sẵn. Sửa nội dung thì sửa trong app, bản trên máy người soạn không tự theo |
 | APTIS B2 tốc độ Nhanh (GĐ3 B2) | `src/js/data/sessions-aptis-b2ft.js` | 24/24 | 11 Mock giữa khóa đủ 5 phần (rút gọn); 12 chữa Mock, chọn 2 kỹ năng ưu tiên; 23 Mock cuối khóa; 24 chữa Mock, xét đăng ký thi B2 |
 
 ### Hình thẻ từ (flashcard) của bài tự soạn
