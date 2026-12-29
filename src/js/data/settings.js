@@ -1101,6 +1101,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     { id: 'part:writing', name: 'Phần Viết', text: 'Viết theo đề. Khi đủ số từ, bạn nộp bài rồi so với bài mẫu và tự chấm theo tiêu chí.', on: true },
     { id: 'part:speaking', name: 'Phần Nói', text: 'Đọc đề, chuẩn bị ý rồi nói to câu trả lời. Sau đó bạn so với bài mẫu.', on: true },
     { id: 'part:errors', name: 'Phần chữa lỗi', text: 'Đây là những lỗi hay gặp ở dạng này. Đọc kỹ câu sai và cách sửa trước khi làm bài.', on: true },
+    { id: 'part:correction', name: 'Phần Chữa bài', text: 'Bạn xem lại đề vừa làm: vì sao đáp án kia sai, câu nào trong bài cho ra đáp án. Ghi lại lỗi hay gặp để lần sau tránh.', on: true },
     { id: 'de:chon', name: 'Chọn đáp án', text: 'Chọn đáp án cho từng câu. Câu nào chưa chắc thì bấm Đánh dấu để lát quay lại.', on: true },
     { id: 'de:nghe', name: 'Nghe rồi chọn đáp án', text: 'Đọc câu hỏi trước, rồi bấm nút phát để nghe và chọn đáp án. Số lần được nghe ghi ngay cạnh nút phát.', on: true },
     { id: 'de:nghe1', name: 'Nghe một lần rồi chọn', text: 'Mỗi đoạn chỉ phát một lần. Nghe xong, đoạn kế tự phát sau vài giây, nên bạn tranh thủ đọc trước câu hỏi. Muốn làm chậm hơn thì tắt Tự phát câu kế.', on: true },
