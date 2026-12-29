@@ -21,6 +21,7 @@ la(`${P.length} trang: thẻ đầu trang đúng, chặn Google, không ITTS_GOC
 const ma = async (u) => (await fetch(O + u, { redirect: 'manual' })).status;
 la('đề vừa thêm, địa chỉ sâu mở được; file không có thì 404', (await ma('/thi-thu/de-chua-co/')) === 200 && (await ma('/khoa-hoc/vstep-b1/buoi-3/phan-1/')) === 200 && (await ma('/thi-thu/x.js')) === 404 && (await ma('/a/b/c.png')) === 404 && (await ma('/api/khong-co')) === 404);
 
+const motFile = [...(await (await fetch(O + '/thi-thu/')).text()).matchAll(/<script src="\/_next\/static\/chunks\/([^"]+)" async/g)].map((m) => m[1]).pop();
 const b = await chromium.launch(), loi = [];
 const mo = async (w, h, khach) => {
   const c = await b.newContext({ viewport: { width: w, height: h } }); await c.addInitScript((k) => { try { ['itts-tour-off', 'itts-sw-off'].forEach((x) => localStorage.setItem(x, '1')); if (k) sessionStorage.setItem('itts-login', ''); } catch { /* bỏ qua */ } }, khach);
@@ -47,6 +48,13 @@ await Promise.all([[390, 844], [1280, 860]].map(async ([w, h]) => {
   la(`${ten}: màn và Next dùng chung một bản React`, await p.evaluate(() => !!window.ITTS_REACT && !performance.getEntriesByType('resource').some((x) => /\/goi\/react-\d/.test(x.name)) && performance.getEntriesByType('resource').some((x) => /\/goi\/react-n-/.test(x.name))));
 }));
 const k = await mo(390, 844, true); await k.goto(O + '/'); await san(k); await nghi(k, 800); la('khách: trang chủ có nút chọn kỳ thi', (await k.locator('[data-gxoex]').count()) > 1); await k.evaluate(() => { App.loc.hash = '#/thi-thu'; }); await nghi(k, 900); const k1 = await k.evaluate(() => location.pathname); await k.goBack(); await nghi(k, 700); la('khách: sang Thi thử rồi Quay lại Trang chủ', /^\/thi-thu/.test(k1) && (await k.locator('[data-gxoex]').count()) > 1, k1);
+/* Mã của Next hỏng (vừa đăng bản mới, mạng chập chờn): app vẫn chạy, không tải lại liên tục */
+await Promise.all([['hỏng hết', () => true], ['hỏng một file', (u) => u.includes(motFile)]].map(async ([ten, chan]) => {
+  const x = await mo(390, 844); let tai = 0; await x.route('**/_next/static/chunks/**', (r) => (chan(r.request().url()) ? r.abort() : r.continue())); x.on('request', (r) => { if (r.isNavigationRequest()) tai++; });
+  await x.goto(O + '/thi-thu/'); const duoc = await x.waitForFunction(() => window.App && document.getElementById('view') && document.getElementById('view').children.length && !document.querySelector('.ss-wait'), null, { timeout: 14000 }).then(() => 1, () => 0); await nghi(x, 2500); la(`mã của Next ${ten}: app vẫn mở, tải trang đúng một lần`, duoc && tai === 1, [duoc, tai]);
+}));
+const kx = await mo(1280, 860); await kx.goto(O + '/version.json'); await kx.setContent(`<iframe src="${O}/index.html?pv=1" style="width:400px;height:800px"></iframe>`); await nghi(kx, 3500); const fx = kx.frames()[1]; await fx.evaluate(() => { window.__mot = 1; const a = document.createElement('a'); a.href = '#/thi-thu'; document.body.appendChild(a); a.click(); }); await nghi(kx, 900);
+la('khung xem trước trong trang quản trị: bấm link vẫn giữ chế độ xem trước', (await fx.evaluate(() => window.__mot === 1 && location.search)) === '?pv=1', fx.url());
 const q = await mo(1280, 860); await q.goto(O + '/admin/khoa-hoc/'); await q.waitForFunction(() => document.querySelector('#admin').children.length > 1 || document.querySelector('#adm-u, .qtr-side, nav')); await nghi(q, 900); la('trang quản trị mở', (await q.evaluate(() => document.querySelector('#admin').innerText.length)) > 40 && /Quản trị|quản trị/.test(await q.title()), await q.title());
 await q.goto(O + '/mentor/'); await q.waitForFunction(() => document.querySelector('#admin').innerText.length > 40); await nghi(q, 700); la('Cổng Mentor mở', /Mentor/.test(await q.title()), await q.title());
 la('không lỗi JavaScript, không lỗi nhận trang của React', !loi.length, loi.slice(0, 5));

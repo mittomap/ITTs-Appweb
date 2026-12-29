@@ -40,6 +40,7 @@
     if (!w.length || !window.fetch || (!w.some((x) => x.ve) && A.guardMsg && A.guardMsg())) return bao();
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => { const k = 'itts-goi-' + (j && j.v); if (j && j.v && String(j.v) !== run && !sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); location.replace(location.pathname + '?r=' + Date.now() + A.loc.hash); } else bao(); }).catch(bao);
   };
+  A.goiHong = hong; /* bản Next: React dự phòng cũng không tải được (next/thanh-phan/goi.tsx) */
   A.goiTai = (ks) => [].concat(ks).forEach((k) => {
     if (co(k) || st[k] === 'loading' || !G[k]) return;
     st[k] = 'loading';

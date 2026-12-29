@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { V } from '../lib/trang';
+import { Lai } from '../thanh-phan/goi';
 
 /* Mặc định của mọi trang: không lên Google. Trang nào được lên: lib/trang.ts */
 export const metadata: Metadata = { title: 'The Tutors', robots: 'noindex,follow', icons: { icon: { url: '/assets/favicon.png?v=' + V, type: 'image/png' } } };
@@ -10,6 +11,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="vi" suppressHydrationWarning>
       <head>
+        <Lai />
         <base href="/" />
         <meta name="darkreader-lock" />
         <meta name="app-version" content={'?v=' + V} />

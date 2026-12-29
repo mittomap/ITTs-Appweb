@@ -26,7 +26,7 @@ export const xemSeo = cache(async (p: string): Promise<Seo> => {
 });
 
 export async function theDau(p: string): Promise<Metadata> {
-  if (p.includes('.')) notFound(); /* gọi file không có, không phải một trang */
+  if (!/^[\w/-]{0,80}$/.test(p)) notFound(); /* gọi file không có, địa chỉ rác: không phải một trang */
   const x = D.trang[p], { seo, mo } = await xemSeo(p), robots = mo ? 'index,follow,max-image-preview:large' : 'noindex,follow';
   if (!x) return { title: 'The Tutors', robots }; /* đề, khóa vừa thêm trong trang quản trị, địa chỉ sâu: app tự đặt tiêu đề */
   const title = seo?.[0] || x.t, description = seo?.[1] || x.d, url = D.goc.replace(/\/*$/, '/') + x.c;

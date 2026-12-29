@@ -39,6 +39,7 @@
   const clean = (h) => { const m = /^((index|admin|mentor)\.html)?(\?[^#]*)?(#\/.*)?$/.exec(h || ''); if (!m || !(m[1] || m[4])) return ''; return toUrl(m[4] || SEP, m[3], !m[1] ? pre : m[2] === 'index' ? '' : m[2] + '/'); };
 
   if (old) {
+    if (b0 && goc0) b0.href = L.pathname + L.search; /* bản Next trong khung xem trước: link '#/x' giữ nguyên ?pv=1, không mở thành trang khác */
     A.loc = { clean: false, root: '', vao: L.search, get hash() { return L.hash; }, set hash(k) { if (H.state && H.state.ov) L.replace(k); else L.hash = k; }, replace: (k) => L.replace(k), link: (k) => L.href.split('#')[0] + k, href: () => '' };
     return;
   }
