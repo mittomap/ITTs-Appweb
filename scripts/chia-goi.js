@@ -1,4 +1,4 @@
-/* Chia mã và nội dung app học viên thành nhiều gói để trang mở đầu nhẹ (gọi từ scripts/build.sh, đọc danh sách <script> trong dev.html).
+/* Chia mã và nội dung app học viên thành nhiều gói để trang mở đầu nhẹ (gọi từ scripts/build.sh, đọc thứ tự nạp ở src/thu-tu-ma.json).
    node scripts/chia-goi.js <thư mục ra>   → ghi các file .src.js, build.sh nén thành dist/<tên>-<V>.js:
    - hv      gói mở đầu: khung app, Trang chủ, trang khách, Khóa học, giỏ hàng; khung buổi học và khung đề (không có nội dung)
    - hoc     mã học một buổi (bài học, video tương tác)
@@ -23,9 +23,9 @@ const MAN = ['src/js/man-sau.js'];
 const KHO = { VTOPICS: 'src/js/data/vtopics.js', CHEP: 'src/js/data/chep.js' };
 const SAU_KEYS = ['ADMIN_TOUR', 'MENTOR_TOUR', 'ADMIN_GUIDES', 'GUIDEBOOK', 'GUIDEBOOK_BOOKS', 'ASSIST'];
 const isDe = (f) => /\/data\/(practice[\w-]*|mock[\w-]*)\.js$/.test(f), isBai = (f) => /\/data\/sessions-[\w-]+\.js$/.test(f);
-const list = (html, re) => [...R(html).matchAll(re)].map((m) => m[1]);
-const F = list('dev.html', /src="(src\/js\/[^"?]*)/g).filter((f) => !KHONG_BAI || !(isBai(f) || isDe(f)));
-SAU.concat(HOC, REACT, MAN, Object.values(KHO)).forEach((f) => { if (!F.includes(f)) { console.error('chia-goi.js: dev.html không có ' + f); process.exit(1); } });
+const THU_TU = JSON.parse(R('src/thu-tu-ma.json'));
+const F = THU_TU.app.filter((f) => !KHONG_BAI || !(isBai(f) || isDe(f)));
+SAU.concat(HOC, REACT, MAN, Object.values(KHO)).forEach((f) => { if (!F.includes(f)) { console.error('chia-goi.js: src/thu-tu-ma.json không có ' + f); process.exit(1); } });
 const body = (fs2) => fs2.map((f) => `\n;/* ${f} */\n` + R(f)).join('\n');
 const hidden = (v) => `JSON.parse(${JSON.stringify(JSON.stringify(v))})`; /* chuỗi JSON: trình duyệt đọc nhanh hơn mã */
 
@@ -87,5 +87,5 @@ W('sau', `${body(dat)}\n;(function (A) { const D = {}; A.GOI_SAU_KEYS.forEach((k
 W('hoc', `${body(F.filter((f) => HOC.includes(f)))}\n;window.App.goiXong('hoc');\n`);
 W('react', `${body(REACT)}\n;window.App.goiXong('react');\n`);
 W('man', `window.App.goiKhi('react', function () {${body(MAN)}\n;window.App.goiXong('man'); });\n`); /* gói react tới sau thì chờ */
-W('admin', body(list('admin.html', /src="(src\/admin\/[^"?]*)/g).filter((f) => !/\/(flag|guard)\.js$/.test(f))));
+W('admin', body(THU_TU.quanTri.filter((f) => !/\/(flag|guard)\.js$/.test(f))));
 console.log(Object.entries(NAMES).map((x) => x.join('=')).join(' '));

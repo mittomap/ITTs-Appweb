@@ -19,11 +19,11 @@ const RULES = [
   [/^src\/admin\/admin\.css$/, 'admin.css: repo web chép file này, kiểm Quản trị web (kiem-tra.js kiểu dáng qt-)'],
   [/(^|\/)afi\.(js|gs)$|^src\/js\/views\/checkout\.js$|^scripts\/apps-script\/mentor\.gs$/, 'Tài trợ thành viên: node scripts/afi-test.js; docs/luong/afi.md; máy chủ mã tài trợ nằm ở repo web: docs/luong/tai-tro.md'],
   [/^scripts\/apps-script\//, 'mentor.gs: workflow apps-script.yml tự đẩy; docs/07, 08'],
-  [/^(dev\.html|scripts\/build\.sh)$|^src\/.*\.js$/, 'Thêm / bỏ file: thứ tự <script> trong dev.html, file luồng trong docs/luong/ (docs/00, CLAUDE.md nếu đổi luồng, file chung), danh sách file artifact (docs/03 mục 5)'],
+  [/^(src\/thu-tu-ma\.json|scripts\/build\.sh)$|^src\/.*\.js$/, 'Thêm / bỏ file: thứ tự nạp trong src/thu-tu-ma.json, file luồng trong docs/luong/ (docs/00, CLAUDE.md nếu đổi luồng, file chung), danh sách file artifact (docs/03 mục 5)'],
 ];
 const hit = new Map();
 for (const f of files) for (const [re, msg] of RULES) if (re.test(f)) { if (!hit.has(msg)) hit.set(msg, []); hit.get(msg).push(f); }
-console.log(`${files.length} file đổi so với ${base.slice(0, 8)}.\nLuôn làm: kéo main, build.sh, smoke-test.js, đẩy main + hwxu91, artifact, docs/ (liệt kê file docs đã sửa), mục "Web giới thiệu" trong báo cáo.`);
+console.log(`${files.length} file đổi so với ${base.slice(0, 8)}.\nLuôn làm: kéo main, build.sh, smoke-test.js, đẩy main, scripts/dua-len-pages.sh, artifact, docs/ (liệt kê file docs đã sửa), mục "Web giới thiệu" trong báo cáo.`);
 if (!files.some((f) => /^docs\//.test(f))) console.log('! Chưa sửa file docs/ nào: thêm tính năng thì cập nhật docs/02, 03, 04.');
 for (const [msg, fs] of hit) console.log('- ' + msg + '\n    (' + fs.slice(0, 4).join(', ') + (fs.length > 4 ? ', …' : '') + ')');
 require('./so-do-test.js').doi(process.argv[2]);

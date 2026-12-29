@@ -102,9 +102,7 @@ function findAt(spec) {
   const used = new Set(Object.values(out).flat().map((f) => path.basename(f.img)));
   fs.readdirSync(IMG).forEach((f) => { if (/\.jpg$/.test(f) && !used.has(f)) fs.unlinkSync(path.join(IMG, f)); });
   /* Bản in: cả hai cuốn trong một trang, dữ liệu nhúng sẵn */
-  const tpl = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
-  const json = JSON.stringify({ books: D.books, pages: D.pages.filter((x) => x.on !== false), shots: out, pct: D.pct }).replace(/</g, '\\u003c');
-  fs.writeFileSync(path.join(OUT, 'index.html'), tpl.replace('/*__DATA__*/null', json));
+    fs.writeFileSync(path.join(OUT, 'index.html'), require('./in.js')());
   fs.copyFileSync(path.join(ROOT, 'assets/logo.png'), path.join(IMG, 'logo.png'));
   console.log(`Xong: ${Object.keys(out).length} trang, ${used.size} ảnh${miss ? `, ${miss} chỗ chỉ không thấy (sửa ô chỗ chỉ hoặc shots.js)` : ''}. Đóng gói lại...`);
   execSync('./scripts/build.sh', { cwd: ROOT, stdio: 'inherit' });

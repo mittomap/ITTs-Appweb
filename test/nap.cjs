@@ -24,7 +24,7 @@ function napApp(them = []) {
   ['Event', 'CustomEvent', 'MutationObserver', 'ResizeObserver', 'IntersectionObserver', 'Element', 'HTMLElement', 'Node', 'Image', 'Audio', 'NodeFilter', 'DOMParser', 'FileReader', 'Blob', 'speechSynthesis'].forEach((k) => { w[k] = gia(); });
   w.window = w.self = w.globalThis = w; w.datGio = (s) => { gio = +new Date(s); }; w.troi = (ms) => { gio += ms; dongHo += ms; }; w.loi = [];
   vm.createContext(w);
-  const L = [...fs.readFileSync(path.join(GOC, 'dev.html'), 'utf8').matchAll(/src="(src[^"?]*)/g)].map((m) => m[1]).filter((f) => !/man-(react|sau)|react-nen/.test(f));
+  const L = JSON.parse(fs.readFileSync(path.join(GOC, 'src/thu-tu-ma.json'), 'utf8')).app.filter((f) => !/man-(react|sau)|react-nen/.test(f));
   [...L, ...them].forEach((f) => { try { vm.runInContext(fs.readFileSync(path.join(GOC, f), 'utf8'), w, { filename: path.join(GOC, f) }); } catch (e) { w.loi.push(f + ': ' + e.message); } });
   /* Chỗ dừng đã biết: cuối app.js vẽ trang đầu bằng màn React, ở đây không nạp React. Lỗi khác là mã hỏng, dừng luôn */
   const la = w.loi.filter((x) => !/app\.js: A\.views\.\w+ is not a function/.test(x)); if (la.length) throw new Error('Nạp app lỗi: ' + la.join(' | '));

@@ -1,6 +1,6 @@
 #!/bin/sh
-# Đóng gói để tải nhanh: gộp toàn bộ JS theo thứ tự trong dev.html thành 1 file nén, nén CSS,
-# rồi sinh index.html dùng bản đóng gói. Sửa code ở src/ và dev.html, sau đó chạy:
+# Đóng gói để tải nhanh: gộp toàn bộ JS theo thứ tự trong src/thu-tu-ma.json thành 1 file nén, nén CSS,
+# rồi dựng các trang html của bản tĩnh (không vào git, xem scripts/khung.js). Sửa code ở src/, sau đó chạy:
 #   ./scripts/build.sh            (cần Node; esbuild được tải tự động qua npx)
 # Mỗi lần build đổi số phiên bản: tên file đóng gói mang số phiên bản (dist/app-<V>.js, dist/app-<V>.css) nên trình duyệt
 # và máy chủ không thể dùng lại bản cũ trong bộ nhớ đệm (thêm ?v= là chưa đủ: có nơi lưu đệm bỏ qua phần ?v=).
@@ -8,7 +8,7 @@
 set -e
 cd "$(dirname "$0")/.."
 # Gộp main còn sót dấu xung đột thì dừng, không đóng gói (23/12/2026: từng đẩy nhầm bản như vậy, app trắng trang vài phút)
-if X=$(grep -rlE '^(<<<<<<<|>>>>>>>) ' src docs scripts huong-dan dev.html admin.html); then echo "Còn dấu xung đột chưa gỡ:"; echo "$X"; exit 1; fi
+if X=$(grep -rlE '^(<<<<<<<|>>>>>>>) ' src docs scripts huong-dan); then echo "Còn dấu xung đột chưa gỡ:"; echo "$X"; exit 1; fi
 # Bản dựng cũ trong dist/ bị dính dấu xung đột (trang cũ còn đệm sẽ trắng): lấy lại bản lành từ lịch sử git, không có thì xóa
 for f in $(grep -rlE '^(<<<<<<<|>>>>>>>)' dist 2>/dev/null); do
   ok=''; for c in $(git log --all -m --format=%h -- "$f" | head -20); do git show "$c:$f" > /tmp/ban-lanh 2>/dev/null || continue; [ -s /tmp/ban-lanh ] || continue; grep -qE '^(<<<<<<<|>>>>>>>)' /tmp/ban-lanh && continue; cp /tmp/ban-lanh "$f"; ok=1; break; done
@@ -17,10 +17,9 @@ done
 V=$(date +%s)
 ESB=${ESBUILD:-"npx --yes esbuild@0.28.2"}
 node next/scripts/goi-man.mjs # màn viết bằng React (next/man) gói thành src/js/man-react.js, man-sau.js
-node scripts/kiem-the-script.js # gộp main làm rơi thẻ <script> thì thêm lại (admin.html) hoặc dừng (dev.html)
-sed -i -E "s/\?v=[0-9]+/?v=$V/g" dev.html admin.html src/js/app.js
-sed -i -E "s#dist/app(-[0-9]+)?\.(js|css)#dist/app-$V.\2#g" admin.html
-grep -q 'dist/app-[0-9]*\.js[^"]*" onerror' admin.html || sed -i -E 's#(<script src="dist/app-[0-9]+\.js\?v=[0-9]+")>#\1 onerror="if(!/[?\&]r=/.test(location.search))location.replace(location.pathname+\x27?r=\x27+Date.now()+location.hash)">#' admin.html
+node scripts/kiem-the-script.js # gộp main làm rơi thẻ <script> thì thêm lại (quản trị) hoặc dừng (app)
+node scripts/khung.js $V # dev.html, admin.html
+sed -i -E "s/\?v=[0-9]+/?v=$V/g" src/js/app.js
 # Giữ lại 5 bản đóng gói gần nhất ĐÃ ĐẨY LÊN (origin/main) cạnh bản vừa dựng: trang HTML cũ còn trong bộ nhớ đệm của trình duyệt
 # (GitHub Pages cho đệm 10 phút; gói nào lỗi vì đã xóa thì trang tự tải lại) vẫn tìm thấy đúng file
 # nó trỏ tới, không bị trang trắng. Còn lại thì xóa: bản dựng thử trên máy chưa ai mở, gói hv/hoc/sau/de/bai/css mồ côi.
@@ -48,7 +47,6 @@ $ESB dist/app.src.js --minify --target=es2019 --legal-comments=none --log-overri
 GOI_TMP=$(mktemp -d)
 NAMES=$(node scripts/chia-goi.js "$GOI_TMP")
 GOI=$(node -e 'const [v,...n]=process.argv.slice(1),o={};n.forEach((x)=>{const [k,f]=x.split("=");o[k]="dist/"+f+"-"+v+".js?v="+v});console.log(JSON.stringify(o))' $V hoc=hoc sau=sau khotu=khotu khochep=khochep de=de react=react man=man $NAMES)
-printf '%s' "$GOI" > dist/goi.json
 { printf 'window.ITTS_GOI = %s;\n' "$GOI"; cat "$GOI_TMP/hv.src.js"; } > "$GOI_TMP/hv2" && mv "$GOI_TMP/hv2" "$GOI_TMP/hv.src.js"
 for f in "$GOI_TMP"/*.src.js; do
   n=$(basename "$f" .src.js); DUP=error; [ "$n" = admin ] && DUP=silent # admin.js có vài nhãn ghi hai lần, vô hại
@@ -61,13 +59,15 @@ printf '{"v":"%s"}\n' "$V" > version.json
 node scripts/trang-goi.js $V
 # Trang tĩnh cho đường dẫn không dấu # (luyen-tap/index.html, admin/, 404.html...) và thẻ chia sẻ của index.html
 node scripts/trang-tinh.js
+node scripts/guidebook/in.js
 # Màn mở đầu có sẵn trong index.html: chụp lại từ app vừa dựng, khác bản cũ thì ghi lại trang (không có Playwright thì giữ bản đã lưu)
 [ "$(node scripts/man-dau.js)" = "đổi" ] && node scripts/trang-goi.js $V && node scripts/trang-tinh.js || true
-rm dist/goi.json
 echo "build $V: $(wc -c < dist/hv-$V.js) B js học viên (+ $(cat dist/hoc-$V.js dist/sau-$V.js dist/de-$V.js dist/react-$V.js dist/man-$V.js dist/bai-*-$V.js | wc -c) B tải sau), $(wc -c < dist/app-$V.js) B js admin, $(wc -c < dist/app-$V.css) B css"
 # Đưa ngay file đóng gói mới vào git (16/12/2026: một lần đẩy chỉ commit các trang HTML mà quên dist/,
 # trang thật trỏ tới file không có trên GitHub, admin hiện "Trang quản trị chưa mở được").
 # smoke-test.js kiểm lại: mọi file trang HTML trỏ tới phải nằm trong git.
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  git add -A dist/ 2>/dev/null; git add dist/app-$V.js dist/app-$V.css index.html admin.html mentor.html dev.html version.json 404.html huong-dan/index.html $(node -p "require('./dist/trang-tinh.json').join(' ')") src/man-dau.html src/js/app.js src/js/react-nen.js src/js/man-react.js src/js/man-sau.js src/admin/man-qt.js 2>/dev/null || true
+  # Trang html không vào main (scripts/khung.js); gộp nhánh cũ mà html quay lại git thì gỡ ra, file trên máy còn nguyên
+  git ls-files -ci --exclude-standard -- '*.html' | xargs -r git rm -q --cached --
+  git add -A dist/ 2>/dev/null; git add dist/app-$V.js dist/app-$V.css version.json src/man-dau.json src/thu-tu-ma.json src/js/app.js src/js/react-nen.js src/js/man-react.js src/js/man-sau.js src/admin/man-qt.js 2>/dev/null || true
 fi

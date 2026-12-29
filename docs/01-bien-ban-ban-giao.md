@@ -27,7 +27,7 @@ Lưu ý: hai artifact là hai nguồn khác nhau, nên **bản nháp và dữ li
 ## 2. Nhánh và phiên bản
 
 - `main`: bản chuẩn. Mọi thay đổi gộp vào đây trước.
-- `claude/project-thread-hwxu91`: nhánh GitHub Pages đang chạy, luôn **cùng commit** với `main`. Từ 16/12/2026 workflow `ci.yml` tự đưa `main` sang sau khi smoke test qua; không đẩy thẳng commit riêng vào nhánh này.
+- `claude/project-thread-hwxu91`: nhánh GitHub Pages đang chạy, là `main` cộng trang html dựng bằng `scripts/khung.js` (từ 29/12/2026). Từ 16/12/2026 workflow `ci.yml` tự đưa `main` sang sau khi smoke test qua; không đẩy thẳng commit riêng vào nhánh này.
 - Các nhánh `claude/project-thread-*` khác: nhánh làm việc tạm của từng đợt sửa, đã gộp vào `main`, không cần giữ.
 - Số phiên bản = thời điểm build (giây Unix), ghi ở `version.json` và trong tên file `dist/app-<V>.js|css`. Xem số hiện tại trong `version.json`.
 

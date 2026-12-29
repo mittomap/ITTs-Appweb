@@ -25,12 +25,14 @@ const pairs = (o, n, out) => {
   if (Array.isArray(o) && Array.isArray(n)) { if (o.length && uniq(o) && uniq(n)) o.forEach((x) => { const y = n.find((z) => id(z) === id(x)); if (y) pairs(x, y, out); }); else if (o.length === n.length) o.forEach((x, i) => pairs(x, n[i], out)); return; }
   if (o && n && typeof o === 'object' && typeof n === 'object' && !Array.isArray(o) && !Array.isArray(n)) Object.keys(o).forEach((k) => pairs(o[k], n[k], out));
 };
+/* Bản cũ trước 29/12/2026 còn dev.html trong git; từ đó dựng từ danh sách nạp mã của chính bản đó */
+const dungDev = (dir) => { const f = path.join(dir, 'src/thu-tu-ma.json'); if (!fs.existsSync(f)) throw new Error('bản cũ hơn 29/12/2026: dùng scripts/chu-cu.js của bản đó'); return `<!DOCTYPE html><div id="app"></div>${JSON.parse(fs.readFileSync(f, 'utf8')).app.map((x) => `<script src="${x}"></script>`).join('')}`; };
 (async () => {
   let old = {}; if (fs.existsSync(OUT)) { const w = { App: {} }; new Function('window', fs.readFileSync(OUT, 'utf8'))(w); old = w.App.CHU_CU || {}; }
   const br = await chromium.launch(), now = await dump(br, ROOT), map = {};
   Object.keys(old).forEach((k) => { map[k] = Object.assign({}, old[k]); });
   const olds = [];
-  for (const ref of refs) { const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'chucu-')); execSync(`git archive ${ref} dev.html src | tar -x -C ${dir}`, { cwd: ROOT }); olds.push(await dump(br, dir)); fs.rmSync(dir, { recursive: true, force: true }); }
+  for (const ref of refs) { const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'chucu-')); execSync(`git archive ${ref} src | tar -x -C ${dir}`, { cwd: ROOT }); fs.writeFileSync(path.join(dir, 'dev.html'), dungDev(dir)); olds.push(await dump(br, dir)); fs.rmSync(dir, { recursive: true, force: true }); }
   await br.close();
   let n = 0;
   olds.forEach((o) => Object.keys(o).forEach((k) => { const out = []; pairs(o[k], now[k], out); if (!out.length) return; const m = map[k] = map[k] || {}, h = {}; out.forEach(([a, b]) => { const x = hash(a); if (h[x] !== undefined && h[x] !== b) h[x] = null; else if (h[x] !== null) h[x] = b; }); /* một câu cũ thành hai câu mới khác nhau thì bỏ, không đoán */ Object.keys(h).forEach((x) => { if (h[x] === null) delete m[x]; else { m[x] = hash(h[x]); n++; } }); }));

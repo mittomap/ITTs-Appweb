@@ -1287,7 +1287,7 @@ Anh: "ko có cần khuyến khích mua nhiều làm gì, vì mình tư vấn cá
 - **Học hai kỳ thi**: Tiến độ mở khóa đang học; lộ trình của APTIS không trộn đề VSTEP.
 - **Người chỉ học TOEIC**: Sổ câu sai mở đúng khóa TOEIC, không thấy mục Đăng ký thi VSTEP, APTIS (`A.examRegFor`; đã có hồ sơ thì vẫn thấy).
 - **Admin**: Tổng quan đếm bài học, câu của mọi khóa (trước chỉ VSTEP B1); trang từng khóa không còn ghi "0 bài đã có nội dung" khi mở thẳng bằng link.
-- **Gộp main không còn làm rơi file**: `scripts/kiem-the-script.js` (build.sh gọi) thêm lại thẻ `<script>` bị rơi trong `admin.html`, dừng build khi `dev.html` thiếu.
+- **Gộp main không còn làm rơi file**: `scripts/kiem-the-script.js` (build.sh gọi) thêm lại file quản trị bị rơi trong `src/thu-tu-ma.json`, dừng build khi thiếu file của app.
 
 ## Video hướng dẫn trong app (22/12/2026)
 

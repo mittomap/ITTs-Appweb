@@ -39,7 +39,7 @@ if (require.main === module) {
   di(path.join(ROOT, 'src'));
   let loi = 0;
   /* dev.html hay bị xung đột khi gộp main: thiếu tệp này thì bản nháp cũ vẫn hiện câu cũ */
-  if (!/data\/chu-cu\.js/.test(fs.readFileSync(path.join(ROOT, 'dev.html'), 'utf8'))) { loi++; console.log('FAIL dev.html thiếu <script src="src/js/data/chu-cu.js"> (đặt sau settings.js)'); }
+  if (!/data\/chu-cu\.js/.test(fs.readFileSync(path.join(ROOT, 'src/thu-tu-ma.json'), 'utf8'))) { loi++; console.log('FAIL src/thu-tu-ma.json thiếu src/js/data/chu-cu.js (đặt sau settings.js)'); }
   const ST = fs.readFileSync(path.join(ROOT, 'src/js/data/settings.js'), 'utf8');
   for (const m of ST.matchAll(/\b([A-Za-z_]\w*): '((?:[^'\\]|\\.)*)'/g)) { const n = dem(m[2]), td = /(Title|H1|H2|H|T)$/.test(m[1]) || m[1] === 'title', max = td ? MUC_TIEU_DE : MUC_CHUNG;
     if (n > max && !CHO_DAI.test(m[1])) { loi++; console.log(`FAIL dài quá ${m[1]} (${n} từ, ${td ? 'tiêu đề' : 'câu'} nhiều nhất ${max}): "${m[2].slice(0, 160)}"`); } }
