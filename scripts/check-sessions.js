@@ -75,7 +75,7 @@ function pageErr(pg, listen) {
   if (K === 'speak') { if (blank(pg.q)) e.push('chưa có câu hỏi'); if (!(pg.lim > 0)) e.push('thiếu thời gian nói lim'); if (blank(pg.sample)) e.push('thiếu bài mẫu'); if (!(pg.checks || []).length) e.push('thiếu tiêu chí tự chấm'); }
   if (K === 'write') { if (blank(pg.prompt)) e.push('chưa có đề bài'); if (!(pg.min > 0)) e.push('thiếu số từ tối thiểu min'); if (blank(pg.sample)) e.push('thiếu bài mẫu'); if (!(pg.checks || []).length) e.push('thiếu tiêu chí tự chấm'); }
   if (pg.pic && !PICS.includes(pg.pic)) e.push('tranh "' + pg.pic + '" không có trong bộ tranh (' + PICS.join(', ') + ')');
-  if (listen && (K === 'mc') && blank(pg.audio) && blank(pg.passage && pg.passage.text)) e.push('câu nghe thiếu lời đọc (audio)');
+  if (listen && !pg.doc /* doc: 1 = câu hỏi về cách làm bài Nghe, chỉ đọc chữ, không có tiếng */ && (K === 'mc') && blank(pg.audio) && blank(pg.passage && pg.passage.text)) e.push('câu nghe thiếu lời đọc (audio)');
   if (pg.passage && (!Array.isArray(pg.passage.text) || !pg.passage.text.length)) e.push('đoạn đọc passage.text phải là mảng đoạn');
   return e;
 }
