@@ -28,7 +28,7 @@ dist/hv-<V>.js        Gói mở đầu của app học viên; hoc, sau, de, bai-
 assets/               Logo, favicon; assets/olms/: ảnh, file nghe của OLMS đã nén (máy ghi, docs/06)
 src/css/app.css       Toàn bộ giao diện app
 src/js/               Lõi: util, routes, store, content, examclock, timing, buddy, bubble, report, account, streak, update, rl (bài Đọc / Nghe dùng chung)...
-src/js/data/          Nội dung: courses, roadmap, vstep, practice*, extra, mock1-5, vtopics, wordpics, examreg
+src/js/data/          Nội dung: courses, roadmap, vstep, practice*, extra, mock1-5, vtopics, wordpics, the-hinh, examreg
 src/js/views/         Các trang: pages, lesson, practice, qbank, mock, mock-a2, mistakes, wbook, notes, plan, tools, modules*, examreg (màn viết bằng React: next/man/)
 src/admin/            admin.js, studio.js (trình soạn), toeic.js (soạn video tương tác), qt-them.js (soạn 8 dạng câu thêm theo OLMS), kho.js (Kho bài tập, chỉ bản Next.js), guard.js, flag.js, flag-standalone.js, css
 scripts/              build.sh, các script kiểm thử Playwright, guidebook/ (dựng Sổ tay hướng dẫn bằng ảnh)
