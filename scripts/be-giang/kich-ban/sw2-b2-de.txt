@@ -14,20 +14,20 @@ cam: Trên cùng là lời hướng dẫn.
 chỉ: 2
 cam: Ở giữa là tình huống.
 chỉ: 3,4,5
-cam: Bên dưới là ba câu hỏi. Đề mẫu in gộp như vậy. Lúc thi, bạn nghe tình huống trước, rồi nghe từng câu một. Mình đi từng phần nhé.
+cam: Bên dưới là ba câu hỏi. Đề mẫu in tất cả trên cùng một trang. Lúc thi, bạn nghe tình huống trước, rồi nghe từng câu một. Mình đi từng phần nhé.
 
 == d2 | Lời hướng dẫn: ba câu, bao nhiêu giây
 đề: tv
 soi: 1
-cam: Phần một, lời hướng dẫn. Đề nào cũng ghi giống nhau, nên bạn chỉ cần hiểu một lần.
+cam: Phần đầu tiên là lời hướng dẫn. Đề nào cũng ghi giống nhau, nên bạn chỉ cần hiểu một lần.
 tô: three questions
 cam: [[Three questions.]] Bạn phải trả lời ba câu hỏi.
 tô: three seconds to prepare
-cam: [[Three seconds to prepare.]] Nghe xong mỗi câu, bạn có 3 giây để chuẩn bị.
+cam: [[Three seconds to prepare.]] Sau khi nghe xong mỗi câu, bạn có 3 giây để chuẩn bị.
 tô: 15 seconds; Questions 5 and 6
-cam: [[15 seconds.]] Câu 5 và câu 6, mỗi câu bạn nói trong 15 giây.
+cam: [[15 seconds.]] Với câu 5 và câu 6, bạn có 15 giây để nói mỗi câu.
 tô: 30 seconds; Question 7
-cam: [[30 seconds.]] Riêng câu 7, bạn nói trong 30 giây.
+cam: [[30 seconds.]] Riêng câu 7 thì bạn có 30 giây để nói.
 cam nghĩ: Bạn xem lại lời hướng dẫn, rồi trả lời mình nhé.
 
 == d2a | Nhớ thời gian của ba câu | ok | Bạn chọn đúng
@@ -47,14 +47,14 @@ cam: Sau mỗi câu hỏi, bạn đều có 3 giây chuẩn bị. Câu 5 và câ
 == d3 | Tình huống: tìm chủ đề lớn
 đề: tv
 soi: 2
-cam: Phần hai là tình huống, có người đọc cho bạn nghe. [[Imagine that a Canadian marketing firm is doing research in your country.]] Người hỏi bạn là một công ty Canada, đang làm khảo sát ở nước mình.
+cam: Phần thứ hai là tình huống, có người đọc cho bạn nghe. [[Imagine that a Canadian marketing firm is doing research in your country.]] Người hỏi bạn là một công ty Canada, đang làm khảo sát ở nước mình.
 cam: [[You have agreed to participate in a telephone interview about television viewing.]] Bạn đã đồng ý trả lời phỏng vấn qua điện thoại.
 tô: about television viewing
 cam vui: Đề này có chủ đề lớn là xem ti vi. Vì sao mình biết? Vì đề ghi [[about television viewing.]] Chủ đề thường nằm ở cuối tình huống, sau chữ [[about.]]
 soi: 3,4,5
 tô: watch television; programs; television program
 cam: Giờ mình kiểm tra lại với ba câu hỏi. [[Watch television.]] [[Programs.]] [[Television program.]] Câu nào cũng nói về ti vi, đúng như mình đoán.
-cam: Biết chủ đề từ sớm, bạn kịp nhớ lại vài từ về ti vi trước khi nghe câu hỏi.
+cam: Khi biết chủ đề từ sớm, bạn sẽ kịp nhớ lại vài từ về ti vi trước khi nghe câu hỏi.
 đề: quan
 soi: 2
 cam nghĩ: Giờ tới lượt bạn. Đây là tình huống của một đề khác. [[Imagine that a coworker from another city will be visiting your town. You are having a telephone conversation about places to eat.]] Chủ đề lớn của đề này là gì?
@@ -79,9 +79,9 @@ cam: Điện thoại là cách hai người nói chuyện, chưa phải chủ đ
 == d4 | Từng câu hỏi: đề hỏi gì, mình trả lời gì
 đề: tv
 soi: 3
-cam: Phần ba, từng câu hỏi. Mình quay lại đề về ti vi. Với mỗi câu, bạn tự hỏi: đề cần mình nói điều gì?
+cam: Phần thứ ba là các câu hỏi. Mình quay lại đề về ti vi. Với mỗi câu, bạn tự hỏi: đề cần mình nói điều gì?
 tô: How often
-cam: Câu 5 hỏi thế này. [[How often do you watch television?]] [[How often]] là bao lâu một lần. Bạn cần nói mấy lần, như mỗi ngày, hoặc hai lần một tuần.
+cam: Câu 5 hỏi thế này. [[How often do you watch television?]] [[How often]] là bao lâu một lần. Bạn cần nói mình xem thường xuyên tới mức nào, ví dụ mỗi ngày, hoặc hai lần một tuần.
 bảng: Câu 5, ví dụ trả lời
 + {k:How often} do you watch television?
 +v I watch television {d:almost every day}.
@@ -136,7 +136,7 @@ cam nghĩ: Bây giờ là câu 5 của đề về chỗ ăn uống. [[How many r
 bảng: Câu này hỏi hai điều
 + 1. {k:How many} restaurants
 + 2. {k:and which one} … best
-cam mừng: Đúng rồi. Một là có bao nhiêu nhà hàng. Hai là bạn thích nhà hàng nào nhất.
+cam mừng: Đúng rồi. Điều thứ nhất là có bao nhiêu nhà hàng. Điều thứ hai là bạn thích nhà hàng nào nhất.
 bảng: Hai điều, trả lời hai câu
 +v There are {d:three restaurants} near my home.
 +v I like {d:the noodle shop} best.
@@ -156,11 +156,11 @@ cam: Đề hỏi hai điều thì mình trả lời hai câu. [[There are three 
 đề: quan
 soi: 3
 tô: and which one
-cam: Mỗi điều đề hỏi, mình gọi là một vế. Câu này có hai vế, vì sau chữ [[and]] có thêm một câu hỏi nữa: [[which one.]]
+cam: Mỗi điều mà đề hỏi, chúng ta gọi là một vế. Câu này có hai vế, vì sau chữ [[and]] có thêm một câu hỏi nữa: [[which one.]]
 soi: 5
 tô: Why?
-cam: Gặp chữ [[Why]] ở cuối cũng vậy, bạn phải nói thêm lý do.
-cam: Thiếu một vế thì khó được điểm cao nhất.
+cam: Nếu cuối câu có chữ [[Why]] thì cũng là thêm một vế, và bạn phải nói thêm lý do.
+cam: Nếu bạn trả lời thiếu một vế thì khó được điểm cao nhất.
 đề: nhac
 soi: 3,4,5
 cam nghĩ: Giờ bạn đếm thử ở một đề mới, về âm nhạc. Trong ba câu này, câu nào có hai vế?
@@ -169,23 +169,23 @@ cam nghĩ: Giờ bạn đếm thử ở một đề mới, về âm nhạc. Tron
 bảng: Câu 5 chỉ có một vế
 + {k:How often} do you listen to music?
 + {k:Where} …, {k:and what device} …?
-cam: Câu 5 chỉ hỏi bao lâu một lần. Câu 6 mới có chữ [[and.]] Nghe ở đâu, và dùng thiết bị gì.
+cam: Câu 5 chỉ hỏi bao lâu một lần. Câu 6 mới có chữ [[and,]] vì đề hỏi bạn nghe ở đâu và dùng thiết bị gì.
 
 == n2b | Câu 6 có hai vế | ok | Bạn chọn câu 6
 bảng: Câu 6 có hai vế
 + {k:Where} do you usually listen to music,
 + {k:and what device} do you use?
-cam mừng: Đúng rồi. Nghe ở đâu, và dùng thiết bị gì.
+cam mừng: Đúng rồi. Câu 6 hỏi hai điều. Bạn nghe nhạc ở đâu, và bạn dùng thiết bị gì.
 
 == n2c | Câu 7 chỉ có một việc | no | Bạn chọn câu 7
 bảng: Câu 7 chỉ có một việc
 + Describe a singer {k:or} a band …
 + {k:Where} …, {k:and what device} …?
-cam: Câu 7 có chữ [[or,]] bạn chỉ cần tả một trong hai. Câu 6 mới có chữ [[and.]] Nghe ở đâu, và dùng thiết bị gì.
+cam: Câu 7 có chữ [[or,]] bạn chỉ cần tả một trong hai. Câu 6 mới có chữ [[and,]] vì đề hỏi bạn nghe ở đâu và dùng thiết bị gì.
 
 == d6 | Hai việc khi nghe đề
 bảng: Hai việc khi nghe đề
 + 1. Nghe tình huống: tìm {k:chủ đề}
 + 2. Nghe câu hỏi: hỏi gì, {k:mấy vế}
-cam tự tin: Vậy là bạn biết đọc đề rồi. Nghe tình huống, bạn tìm chủ đề. Nghe câu hỏi, bạn xem đề hỏi gì và có mấy vế.
+cam tự tin: Vậy là bạn biết đọc đề rồi. Khi nghe tình huống, bạn tìm chủ đề. Khi nghe câu hỏi, bạn xem đề hỏi gì và có mấy vế.
 cam chào: Phần sau, mình học cách trả lời câu 5 và câu 6 cho đủ 15 giây nhé.
