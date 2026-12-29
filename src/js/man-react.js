@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu fd7746fd5c3fae06 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 4892997242e322af */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -1362,10 +1362,14 @@
   }
   function TheKhoa({ c }) {
     const het = A.courseAccess(c.id) === "exp";
+    const day = A.courseName(c), cat = day.lastIndexOf(", ") + 1, ten = cat ? day.slice(0, cat) + " " : day, nhip = cat ? day.slice(cat + 1) : "";
     return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("a", { className: "course-card owned", href: "#/khoa-hoc/" + c.id, children: [
       /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Html, { h: A.courseCover(c) }),
       /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "c-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: A.courseName(c) }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("h3", { children: [
+          ten,
+          nhip ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { style: { whiteSpace: "nowrap" }, children: nhip }) : null
+        ] }),
         /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(NhanKhoa2, { c, het })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: c.short }),
@@ -4555,8 +4559,8 @@
   function HoiLoTrinh() {
     useDuLieu();
     (0, import_react14.useLayoutEffect)(() => {
-      const nay = K().nay().step, lui2 = (e) => {
-        const k = e.state && e.state.gx;
+      const nay = K().nay().step, lui2 = () => {
+        const k = history.state && history.state.gx;
         if (!k) return;
         K().de.luu(null);
         K().datBuoc(k);

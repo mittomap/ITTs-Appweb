@@ -27,11 +27,12 @@
     "kiem-tich-hop": "node --test ../test/tich-hop/may-chu.test.mjs",
     "kiem-bang": "node scripts/kiem-bang.mjs",
     "kiem-10-bai": "node scripts/kiem-10-bai.mjs",
+    "kiem-trang": "node scripts/kiem-trang.mjs",
     "kiem-google": "node scripts/kiem-google.mjs",
     "kiem-bai": "node scripts/kiem-bai.mjs"
   },
   "dependencies": {
-    "next": "^16.5.3",
+    "next": "16.5.3",
     "node-pg-migrate": "^9.0.1",
     "pg": "^8.23.1",
     "react": "^19.3.1",

@@ -40,11 +40,12 @@
     if (!w.length || !window.fetch || (!w.some((x) => x.ve) && A.guardMsg && A.guardMsg())) return bao();
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => { const k = 'itts-goi-' + (j && j.v); if (j && j.v && String(j.v) !== run && !sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); location.replace(location.pathname + '?r=' + Date.now() + A.loc.hash); } else bao(); }).catch(bao);
   };
+  A.goiHong = hong; /* bản Next: React dự phòng cũng không tải được (next/thanh-phan/goi.tsx) */
   A.goiTai = (ks) => [].concat(ks).forEach((k) => {
     if (co(k) || st[k] === 'loading' || !G[k]) return;
     st[k] = 'loading';
     const s = document.createElement('script'); s.src = G[k]; s.async = true;
-    s.onload = () => { if (st[k] === 'loading' && !(k === 'man' && !co('react'))) hong(k); /* man chờ react */ }; /* tải xong mà không chạy tới cuối (file bị cắt giữa chừng) */
+    s.onload = () => { if (st[k] === 'loading' && !(k === 'man' && !co('react')) && !(k === 'react' && window.ITTS_CHO_REACT)) hong(k); /* man chờ react; bản Next: react chờ React của Next (next/thanh-phan/NoiReact.tsx) */ }; /* tải xong mà không chạy tới cuối (file bị cắt giữa chừng) */
     s.onerror = () => { s.remove(); hong(k); };
     document.head.appendChild(s);
   });

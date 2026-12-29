@@ -431,8 +431,8 @@ function HoiLoTrinh() {
   useDuLieu();
   useLayoutEffect(() => {
     const nay = K().nay().step,
-      lui = (e: PopStateEvent) => {
-        const k = e.state && e.state.gx;
+      lui = () => {
+        const k = history.state && history.state.gx;
         if (!k) return;
         K().de.luu(null);
         K().datBuoc(k);

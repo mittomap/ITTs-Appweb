@@ -31,8 +31,13 @@ for (const m of chuXb.matchAll(/^ {4}\['([^']+)', '/gm)) if (!hdan.includes(m[1]
 
 /* Gói mã */
 const tmp = mkdtempSync(path.join(tmpdir(), 'goi-')), ten = execFileSync(process.execPath, ['scripts/chia-goi.js', tmp, '--khong-bai'], { cwd: R, encoding: 'utf8' }).trim().split(/\s+/).filter(Boolean);
-const GOI = Object.fromEntries([['hoc', 'hoc'], ['sau', 'sau'], ['react', 'react'], ['man', 'man'], ...ten.map((x) => x.split('='))].map(([k, f]) => [k, `/goi/${f}-${V}.js`]));
+const GOI = Object.fromEntries([['hoc', 'hoc'], ['sau', 'sau'], ['react', 'react-n'], ['man', 'man'], ...ten.map((x) => x.split('='))].map(([k, f]) => [k, `/goi/${f}-${V}.js`]));
 for (const f of readdirSync(tmp)) { const n = f.replace(/\.src\.js$/, ''), s = readFileSync(path.join(tmp, f), 'utf8'); ghi(`${n}-${V}.js`, nen(n === 'hv' ? `window.ITTS_GOI = ${JSON.stringify(GOI)};\n` + chen(s) : s, 'js', { logOverride: { 'duplicate-object-key': n === 'admin' ? 'silent' : 'error' } })); }
+/* Trang học viên: gói màn không kèm React, lấy React của Next (thanh-phan/NoiReact.tsx). Gói react có sẵn React chỉ còn Cổng Mentor dùng */
+{ const s = readFileSync(path.join(tmp, 'react.src.js'), 'utf8'), i = s.indexOf('\n;/* src/js/man-react.js */\n'); if (i < 0 || !s.startsWith('\n;/* src/js/react-nen.js */')) dung('gói react khác mong đợi');
+  /* Dự phòng: mã của Next không tải được (goi.tsx) thì nạp React riêng để app vẫn chạy */
+  ghi(`react-g-${V}.js`, nen(`if (!window.ITTS_REACT) {${s.slice(0, i)}\n; (function () { var c = window.ITTS_CHO_REACT || []; window.ITTS_CHO_REACT = null; c.forEach(function (f) { f(); }); })(); }`));
+  ghi(`react-n-${V}.js`, nen(`(function (f) { if (window.ITTS_REACT) f(); else (window.ITTS_CHO_REACT = window.ITTS_CHO_REACT || []).push(f); })(function () {${s.slice(i)}\n});`)); }
 rmSync(tmp, { recursive: true, force: true });
 /* Bài học, đề nằm trong PostgreSQL: không gói từ mã nguồn, trang quản trị tải thẳng từ /bai/ (khach/kho.ts) */
 const LA_BAI = /\/data\/(sessions-|practice|mock)[\w-]*\.js$/;
