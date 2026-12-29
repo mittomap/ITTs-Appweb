@@ -43,7 +43,10 @@
   }
   /* Hàng thẻ vừa hiện mà thẻ đang mở nằm khuất hay nằm trong dải mờ: đưa vào giữa khung */
   const giua = (el) => { const on = el.matches('.st-tabs,.mk-tabs,.filters') && el.querySelector(':scope>.on,:scope>[aria-selected=true],:scope>[aria-current],:scope>[aria-pressed=true]'); if (!on || el.scrollWidth - el.clientWidth < 9 || el.scrollLeft) return;
-    const k = el.getBoundingClientRect(), r = on.getBoundingClientRect(), z = k.width / el.offsetWidth || 1; if (r.right > k.right - 44 * z) el.scrollLeft = (r.left - k.left) / z - (el.clientWidth - r.width / z) / 2; };
+    const k = el.getBoundingClientRect(), r = on.getBoundingClientRect(), z = k.width / el.offsetWidth || 1; if (r.right > k.right - 44 * z) el.scrollLeft = on === el.lastElementChild ? el.scrollWidth : (r.left - k.left) / z - (el.clientWidth - r.width / z) / 2; }; /* thẻ cuối: tới hẳn cuối hàng, không còn dải mờ đè chữ */
+  /* Thi thử trên điện thoại: hàng số câu một dòng, đổi phần thì trượt tới các câu của phần đang mở (trước đây đang làm câu 46 mà hàng số vẫn ở câu 1) */
+  const toiSo = (el) => { const on = el.matches('.mk-nav') && el.querySelector(':scope>.cur[id^=nq]'); if (!on || el._so === on.id || el.scrollWidth - el.clientWidth < 9) return;
+    el._so = on.id; const k = el.getBoundingClientRect(), z = k.width / el.offsetWidth || 1; el.scrollLeft += (on.getBoundingClientRect().left - k.left) / z - 40; };
   function vua(el) {
     const z = A.zf ? A.zf() : 1, r = el.getBoundingClientRect(); let v = '';
     if (r.height && getComputedStyle(el).position === 'sticky' && (el.matches('.passage') || el.querySelector('.passage') || tuCuon(el))) v = Math.max(220, Math.round((innerHeight - Math.max(0, r.top)) / z) - 12) + 'px';
@@ -64,7 +67,7 @@
   A.xemCuon = () => {
     document.querySelectorAll(COT).forEach(vua);
     document.querySelectorAll(A.CUON).forEach((el) => { if (RO && !thay.has(el)) { thay.add(el); RO.observe(el); traCho(el); } xem(el); });
-    document.querySelectorAll(A.NGANG).forEach((el) => { if (RO && !thay.has(el)) { thay.add(el); RO.observe(el); giua(el); } ngang(el); });
+    document.querySelectorAll(A.NGANG).forEach((el) => { if (RO && !thay.has(el)) { thay.add(el); RO.observe(el); giua(el); } toiSo(el); ngang(el); });
     document.querySelectorAll(A.TREO).forEach((el) => { if (RO && !thay.has(el)) { thay.add(el); RO.observe(el); } treo(el); });
   };
   let raf = 0; const hen = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; A.xemCuon(); }); };

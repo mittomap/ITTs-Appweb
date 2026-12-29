@@ -20,7 +20,7 @@ function CauTrucDe({ ky }: { ky: string }) {
   return (
     <details className="card mk-fmt">
       <summary>
-        <b>{ky === 'APTIS' ? t('mkFmtRut') : chu('guestFmt', 'Cấu trúc đề')}</b>
+        <b>{chu('guestFmt', 'Cấu trúc đề')}</b>
       </summary>
       <div className="card">
         <div className="table-wrap">
@@ -61,7 +61,7 @@ function CauTrucDe({ ky }: { ky: string }) {
 function ThiThu({ ky, thieu }: { ky: string; thieu?: string }) {
   useDuLieu();
   const giu = useGiuCho(),
-    [mo, datMo] = useState(false),
+    [mo, datMo] = useState<string[]>([]),
     tam = A.deTam(ky);
   const ds = A.MOCKS.filter((T) => A.examOf(T) === ky) /* kỳ thi chưa có đề: vẫn hiện cấu trúc đề, phần danh sách nói rõ vì sao trống */,
     olms = ds.filter((T) => T.src === 'olms'),
@@ -76,7 +76,8 @@ function ThiThu({ ky, thieu }: { ky: string; thieu?: string }) {
   const lam = [...giuDe, ...conDe, ...G.flatMap((g) => g.list)].filter((T) => A.guestCan('m', T.id)),
     moi = lam.find((T) => dangO(T) >= 0) || lam.find((T) => diemCao(T.id, true) < 0) || lam[0],
     dang = !!moi && dangO(moi) >= 0;
-  const it = matchMedia('(max-width: 700px)').matches ? 3 : 6;
+  /* Mỗi nhóm hiện vài đề đầu, bấm Xem đủ để mở hết: nhóm trọn vẹn là nhóm chính nên hiện nhiều hơn */
+  const hep = matchMedia('(max-width: 700px)').matches;
   const the = (T: DeThi) => {
     const o = dangO(T),
       b = diemCao(T.id, true),
@@ -113,6 +114,28 @@ function ThiThu({ ky, thieu }: { ky: string; thieu?: string }) {
       />
     );
   };
+  const nhomOlms = (ma: string, ten: string, moTa: string, L: DeThi[], it: number) => {
+    const het = mo.includes(ma);
+    return L.length ? (
+      <NhomDe
+        loai="m"
+        ky={ky}
+        ten={ten}
+        phu=""
+        moTa={moTa}
+        ds={L}
+        hien={het ? undefined : it}
+        the={the}
+        them={
+          L.length > it ? (
+            <button className="btn b-o btn-sm" data-allg={ma} style={{ alignSelf: 'center' }} onClick={(e) => giu(e.currentTarget, () => datMo(het ? mo.filter((x) => x !== ma) : [...mo, ma]))}>
+              {het ? t('practiceLess') : t('practiceMore', { n: L.length })}
+            </button>
+          ) : null
+        }
+      />
+    ) : null;
+  };
   return (
     <>
       <TabKho loai="m" ky={ky} thieu={thieu} />
@@ -141,26 +164,8 @@ function ThiThu({ ky, thieu }: { ky: string; thieu?: string }) {
             <NutSoSai loai="m" ky={ky} tour="wrongbook" />
           </div>
           <div className={'grp-flow' + (!olms.length && G.every((g) => g.list.length < 2) ? ' g1' : '')}>
-            {giuDe.length ? <NhomDe loai="m" ky={ky} ten={t('mkGiu')} phu="" moTa={t('mkGiuS')} ds={giuDe} the={the} /> : null}
-            {conDe.length ? (
-              <NhomDe
-                loai="m"
-                ky={ky}
-                ten={t('mkCon')}
-                phu=""
-                moTa={t('mkConS')}
-                ds={conDe}
-                hien={mo ? undefined : it}
-                the={the}
-                them={
-                  conDe.length > it ? (
-                    <button className="btn b-o btn-sm" data-allg="con" style={{ alignSelf: 'center' }} onClick={(e) => giu(e.currentTarget, () => datMo(!mo))}>
-                      {mo ? t('practiceLess') : t('practiceMore', { n: conDe.length })}
-                    </button>
-                  ) : null
-                }
-              />
-            ) : null}
+            {nhomOlms('giu', t('mkGiu'), t('mkGiuS'), giuDe, hep ? 4 : 9)}
+            {nhomOlms('con', t('mkCon'), t('mkConS'), conDe, 3)}
             {G.map((g) => (
               <NhomDe key={g.id} loai="m" ky={ky} ten={g.title} phu={g.sub} ds={g.list} the={the} />
             ))}

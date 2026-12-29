@@ -27,19 +27,19 @@
   /* Tự nhận: 1) câu hỏi nhắc "paragraph 2", "the last paragraph", "đoạn 2"; 2) câu hỏi về cả bài; 3) câu trích trong giải thích (hoặc từ được hỏi) nằm ở đoạn nào */
   rl.guess = (paras, qt, ex, ev) => {
     const n = (paras || []).length; if (!n) return null;
-    const q = norm(qt), out = [], add = (k) => { if (k >= 1 && k <= n && !out.includes(k - 1)) out.push(k - 1); };
-    let m; const w = (x) => (/^\d+$/.test(x) ? +x : NUM[x]);
+    const q = norm(qt), out = [], N0 = nhan(paras), so = (x) => (N0 && N0[0][2] === 'Paragraph' ? N0.findIndex((m) => +m[3] === +x) + 1 : +x), add = (k) => { if (k >= 1 && k <= n && !out.includes(k - 1)) out.push(k - 1); };
+    let m; const w = (x) => so(/^\d+$/.test(x) ? x : NUM[x]);
     const r1 = /paragraphs?\s+(\d+|one|two|three|four|five|six|seven)(?:\s*(?:and|&|,|or|-|–)\s*(\d+|one|two|three|four|five|six|seven))?/g;
     while ((m = r1.exec(q))) { add(w(m[1])); if (m[2]) add(w(m[2])); }
     const r2 = /\b(first|second|third|fourth|fifth|sixth|seventh|last|final|opening|closing|concluding)\s+paragraph/g;
     while ((m = r2.exec(q))) add(/last|final|closing|concluding/.test(m[1]) ? n : m[1] === 'opening' ? 1 : NUM[m[1]]);
-    const r3 = /đoạn\s+(\d+)/g; while ((m = r3.exec(q))) add(+m[1]);
+    const r3 = /đoạn\s+(\d+)/g; while ((m = r3.exec(q))) add(so(m[1]));
     const T = rl.ten(paras); if (T) { const r5 = /(?:đoạn|paragraph)\s+([a-h])(?![\p{L}])/gu; while ((m = r5.exec(q))) add(T.indexOf(m[1].toUpperCase()) + 1); }
     if (out.length) return out.sort((x, y) => x - y);
     if (/mainly (about|discuss)|main (idea|point|topic|purpose|aim)|best title|title for the passage|passage as a whole|whole passage|the passage (is|was) (mostly|mainly)|primary purpose|purpose of the passage|writer'?s? (main )?purpose|author'?s? (main )?purpose|summar|overall (attitude|tone|opinion|view|position)|main conclusion|(writer|author)'?s? (overall |general )?(attitude|view|position|opinion|conclusion)/.test(q)) return [];
     /* Giải thích ghi rõ "đoạn 2", "đoạn cuối", "đoạn đầu" */
     const e = norm(ex); const r4 = /đoạn\s+(\d+|đầu|cuối)/g;
-    while ((m = r4.exec(e))) add(m[1] === 'đầu' ? 1 : m[1] === 'cuối' ? n : +m[1]);
+    while ((m = r4.exec(e))) add(m[1] === 'đầu' ? 1 : m[1] === 'cuối' ? n : so(m[1]));
     if (out.length) return out.sort((x, y) => x - y);
     const P = paras.map(norm);
     const find = (s) => { s = norm(s).replace(/^[\s.,;:"']+|[\s.,;:"'!?]+$/g, ''); if (s.length < 3) return -1; return P.findIndex((p) => p.includes(s)); };
@@ -55,8 +55,10 @@
   rl.evText = (text, ex, ev) => { const t = norm(text), c = [].concat(ev ? [ev] : [], (norm(ex).match(/"([^"]{4,})"/g) || []).map((x) => x.slice(1, -1).split(/\s*(?:…|\.\.\.)\s*/)[0])); for (const x of c) { const y = norm(x).replace(/[\s.,;:!?]+$/, ''); const i = t.indexOf(y); if (y.length >= 4 && i >= 0) { const r = String(text).replace(/\s+/g, ' ').trim(); return r.length === t.length ? r.slice(i, i + y.length) : y; } } return null; };
   /* Bài đã ghi sẵn chữ đầu đoạn "[A] …", "B …": gọi đoạn theo chữ đó, không đánh thêm số để khỏi thành hai tên (câu hỏi ghi "đoạn B") */
   const CHU = /^\s*\[?([A-H])[\]).]?\s+/;
-  rl.ten = (paras) => { const L = (paras || []).map((t) => (CHU.exec(String(t || '')) || [])[1]); return L.length > 1 && L[0] === 'A' && L[1] === 'B' ? L.map((x, i) => (x === String.fromCharCode(65 + i) ? x : '')) : null; };
-  rl.label = (list, paras) => { const T = rl.ten(paras); return list == null ? '' : list.length ? 'Đoạn ' + list.map((x) => (T && T[x]) || x + 1).join(', ') : 'Cả bài'; };
+  /* Đoạn tự ghi tên "Paragraph 0: …", "Person A: …" (APTIS): gọi đúng tên đó, không đánh thêm số bên cạnh (đoạn ví dụ là số 0 nên đánh thêm sẽ lệch một) */
+  const NHAN = /^\s*((Paragraph|Person)\s+(\d+|[A-H]))\s*[:.]\s*/, nhan = (paras) => { const L = (paras || []).map((t) => NHAN.exec(String(t || ''))); return L.length > 1 && L.every(Boolean) ? L : null; };
+  rl.ten = (paras) => { const N = nhan(paras); if (N) return N.map((m) => m[3]); const L = (paras || []).map((t) => (CHU.exec(String(t || '')) || [])[1]); return L.length > 1 && L[0] === 'A' && L[1] === 'B' ? L.map((x, i) => (x === String.fromCharCode(65 + i) ? x : '')) : null; };
+  rl.label = (list, paras) => { const T = rl.ten(paras), N = nhan(paras); return list == null ? '' : list.length ? (N && N[0][2] === 'Person' ? 'Person ' : 'Đoạn ') + list.map((x) => (T && T[x]) || x + 1).join(', ') : 'Cả bài'; };
 
   /* Từ, cụm từ được hỏi (“The word “dense” in paragraph 4…”): chỗ của nó trong bài, để gạch chân sẵn cho dễ tìm.
      Câu hỏi có kèm ngữ cảnh trong ngoặc thì tìm theo ngữ cảnh; từ lặp lại nhiều lần mà không có ngữ cảnh thì không đoán. */
@@ -95,7 +97,7 @@
   /* Số câu khoanh tròn ①…⑳ trong bài: vẽ cùng một cỡ (nhiều phông chỉ có tới ⑨, từ ⑩ nhỏ hẳn) */
   rl.so = (h) => String(h).replace(/[\u2460-\u2473]/g, (x) => `<span class="rl-so">${x.charCodeAt(0) - 0x245F}</span>`);
   rl.passage = (o) => {
-    const s = st(o.key), T = rl.ten(o.paras), chu = (h, i) => (T && T[i] ? h.replace(CHU, '') : h);
+    const s = st(o.key), N = nhan(o.paras), T = N ? N.map((m) => m[1]) : rl.ten(o.paras), chu = (h, i) => (T && T[i] ? h.replace(N ? NHAN : CHU, '') : h);
     return `<div class="passage rl-pass${o.cls ? ' ' + o.cls : ''}" tabindex="0" data-rlpass aria-label="Bài đọc">${o.title ? `<h4>${esc(o.title)}</h4>` : ''}${o.paras.map((t, i) => `<p data-para="${i}"${s.p.includes(i) ? ' class="rl-hi"' : ''}>${T ? (T[i] ? `<b>${T[i]}</b> ` : '') : o.num === false ? '' : `<b>${i + 1}</b> `}${rl.so(chu(o.html ? o.html(t, i) : esc(t), i))}</p>`).join('')}</div>`;
   };
   /* Thẻ câu hỏi: thêm vào thẻ article. list = đoạn liên quan (null: không gợi ý) */

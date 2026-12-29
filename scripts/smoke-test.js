@@ -306,7 +306,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       check(await p.locator('.hint-say').count() === 0 && await p.locator('.qb .hint-q').count() === 1, 'mẹo lần đầu: Đã hiểu ẩn mẹo, còn nút dấu hỏi xem lại');
       await p.evaluate(() => { localStorage.removeItem('itts-demo-off'); localStorage.removeItem('itts-app-v1'); });
       /* Màn trước giờ thi: có khối Cách làm từng dạng câu (VSTEP và A2/APTIS) */
-      for (const [mid, n] of [['mock-olms-v01', 4], ['mock-olms-v05', 4], ['mock-olms-a01', 8]]) {
+      for (const [mid, n] of [['mock-olms-v01', 4], ['mock-olms-v05', 4], ['mock-olms-a01', 9]]) {
         await p.goto('about:blank'); await p.goto(BASE + '#/thi-thu/' + mid); await p.evaluate((k) => localStorage.removeItem('itts-mock-' + k), mid); await p.reload(); await p.waitForFunction(() => window.App && App.store && document.querySelector('.mock,.mk-intro,main')); await p.waitForTimeout(400); await p.waitForSelector('.mk-intro .mk-how li', { timeout: 6000 }).catch(() => {}); /* máy bận thì vẽ chậm hơn 400ms */
         if (/-a\d/.test(mid)) { /* đề APTIS chỉ mở khi có khóa APTIS còn hạn (18/12/2026): thêm khóa APTIS cho tài khoản demo trong phiên này rồi vẽ lại */ await p.evaluate(() => { const A = window.App, st = A.store.get(); st.account.items.push({ name: 'Khóa APTIS B1', cid: 'aptis-b1', kind: 'Khóa học', at: Date.now(), months: 6, price: 490000 }); A.store.save(); const h = App.loc.hash; location.hash = '#/thi-thu'; setTimeout(() => { location.hash = h; }, 150); }); await p.waitForTimeout(900); }
         check(await p.locator('.mk-intro .mk-how li').count() === n, `thi thử ${mid}: màn trước giờ thi có Cách làm từng dạng câu (${n} dạng)`);
@@ -454,7 +454,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     check(ok && !bad.length, `${vp.width}px Luyện tập, Tiến độ: Điểm mạnh, yếu ở Tiến độ (${rows} dạng) không đè, không tràn, chưa đủ câu không hiện %; Luyện tập thanh lọc sát danh sách (${lt.next}), bấm Nghe thì lọc đúng (${after.nghe}) và trang đứng yên (${after.still}) ${bad.slice(0, 4).join(' | ')}`);
     await p.close();
   }
-  /* Đề mini (28/12/2026): nút Đề mini thấy được trên mọi cỡ màn, làm hết một đề, bài dở còn sau khi tải lại, câu sai vào sổ, không đề luyện nào trùng câu với 10 đề để dành cho Thi thử */
+  /* Đề mini (28/12/2026): nút Đề mini thấy được trên mọi cỡ màn, làm hết một đề, bài dở còn sau khi tải lại, câu sai vào sổ, không đề luyện nào trùng câu với các đề để dành cho Thi thử */
   for (const vp of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
     const p = await b.newPage({ viewport: vp }), er = []; p.on('pageerror', (e) => er.push(e.message)); await p.route(/script\.google\.com/, () => {});
     await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(700);
@@ -671,7 +671,9 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(500); check((await p.$$('[data-testbuy]')).length > 0 && (await p.$$('[data-start]')).length > 0, `${vp.width}px khách: Luyện tập có đề làm thử và đề đang khóa (bấm sang Khóa học)`);
     await p.goto(BASE + '#/thanh-toan/vstep-b1'); await p.waitForTimeout(800); if (await p.$('[data-co=agree]')) await p.check('[data-co=agree]'); await p.click('.co-bar [data-nav="1"]'); await p.waitForTimeout(300);
     check(!!(await p.$('.lg-dlg')), `${vp.width}px khách bấm thanh toán: hộp đăng nhập`);
-    await p.click('[data-lg="login"]'); await p.fill('#lg-u', 'demo'); await p.fill('#lg-p', '12345'); await Promise.all([p.waitForNavigation(), p.click('.lg-go')]); await p.waitForTimeout(800);
+    /* Anh 29/12/2026: màn đăng nhập (app, quản trị) không có nút bấm vào thử, không ghi tài khoản hay mật khẩu thử */
+    const LOTK = /12345(?!\d)|vào thử|Bấm để điền|Bản demo/; for (const t of ['signup', 'login']) { await p.click(`[data-lg="${t}"]`); const x = await p.evaluate(() => ({ t: document.querySelector('.lg-dlg').innerText, b: document.querySelectorAll('.lg-dlg .demo-b').length })); check(!x.b && !LOTK.test(x.t), `${vp.width}px hộp ${t}: không nút vào thử, không lộ tài khoản thử`, x.t.slice(-80)); }
+    await p.fill('#lg-u', 'demo'); await p.fill('#lg-p', '12345'); await Promise.all([p.waitForNavigation(), p.click('.lg-go')]); await p.waitForTimeout(800);
     check(await p.evaluate(() => App.auth.who === 'demo' && !document.querySelector('.chip-adm') && /thanh-toan/.test(App.loc.hash)), `${vp.width}px đăng nhập demo: về đúng trang thanh toán, không bánh răng`);
     /* Tài khoản demo chọn khóa đang sở hữu (demo.js A.demoOwnAsk): popup ngay sau mỗi lần đăng nhập, mỗi gói một thẻ (VSTEP và APTIS chung), chọn gói nào thì chỉ kỳ thi của gói đó mở, chọn rồi tải lại không hỏi lại, Hồ sơ có dòng Đổi */
     await p.waitForTimeout(600); check(!!(await p.$('.dlg-do')) && (await p.$$('.dlg-do [data-doex]')).length >= 2, `${vp.width}px đăng nhập demo: popup chọn khóa đang sở hữu`);
@@ -702,6 +704,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.goto(BASE + '#/thanh-toan/vstep-b1'); await p.waitForTimeout(500);
     const a = await ctx.newPage(); await a.goto(BASE.replace('index.html', '') + 'admin.html'); await a.waitForTimeout(1000);
     check(!!(await a.$('[data-admform]')) && !(await a.$('.qtr-side')), `${vp.width}px admin.html khi tab chưa đăng nhập admin: chỉ khung đăng nhập`);
+    { const t = await a.evaluate(() => (document.querySelector('.mp-login-card') || {}).innerText || ''); check(t && !LOTK.test(t) && !(await a.$('.mp-login-card .demo-b')), `${vp.width}px đăng nhập quản trị: không nút vào thử, không lộ tài khoản thử`, t.slice(-80)); }
     await a.fill('#adm-u', 'admin'); await a.fill('#adm-p', '12345'); await Promise.all([a.waitForNavigation(), a.click('.mp-go')]); await a.waitForTimeout(1500);
     check(!!(await a.$('.qtr-side')), `${vp.width}px đăng nhập admin: vào trang quản trị`);
     await p.reload(); await p.waitForTimeout(800); check(await p.evaluate(() => App.auth.who === 'demo'), `${vp.width}px tab demo vẫn là demo sau khi tab kia đăng nhập admin`);

@@ -1247,6 +1247,7 @@ export interface AppCu {
   qIsT(q: CauDe): boolean;
   qRight(q: CauDe, v: unknown): boolean;
   qPts(q: CauDe, v: unknown): { r: number; n: number };
+  soYDe(Q: CauDe[]): number;
   setPts(Q: CauDe[], picks: Record<number, unknown>): { r: number; n: number; u: string };
   qtype(T: DeLuyen, q: CauDe): string;
   QTYPES: Record<string, { name: string; tip: string; skill: string }>;

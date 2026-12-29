@@ -148,7 +148,7 @@ function DanhSachPhan({ H }: { H: MayTongHop }) {
                   </span>
                   <span className="mx-t">
                     <b>{b.title || m.name}</b>
-                    <small>{`${m.name} · ${b.qs ? b.qs.length + ' câu' : b.stages ? b.stages.length + ' câu nói' : 'Từ ' + b.min + ' từ'}`}</small>
+                    <small>{`${m.name} · ${b.qs ? A.soYDe(b.qs) + ' câu' : b.stages ? b.stages.length + ' câu nói' : 'Từ ' + b.min + ' từ'}`}</small>
                   </span>
                   {nhan ? <span className={'tag ' + nhan[0]}>{nhan[1]}</span> : null}
                 </button>

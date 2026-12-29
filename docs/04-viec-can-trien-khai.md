@@ -46,7 +46,7 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 13 | Kiểm lại địa chỉ và mật khẩu các trang quản trị (22/12/2026) | Trang quản trị app, Cổng Mentor, Quản trị web. Không ghi địa chỉ, mật khẩu hay tình trạng vào repo (công khai). Repo web: `docs/bao-mat.md` mục Vận hành. |
 | 14 | Chuyển ảnh, file nghe OLMS sang kho riêng | Đã xong phần chép (28/12/2026): ảnh, file nghe của OLMS đã nén, nằm trong `assets/olms/` của repo app (khoảng 0,5 GB). Trang GitHub Pages giới hạn 1 GB và khoảng 100 GB lượt tải mỗi tháng, nên trước khi bán thật cần chuyển sang kho như Vercel Blob hoặc Cloudflare R2, rồi đổi đầu địa chỉ `assets/olms/`. Trước lần đồng bộ sang Vercel: kiểm dung lượng gói Vercel đang dùng chứa được số file này. |
 | 14b | **Chuyển file nghe, ảnh của ĐỀ sang kho riêng (Vercel)** | Anh dặn nhắc (28/12/2026). Đề Luyện tập, Thi thử đang phát thẳng từ OLMS: file nặng gấp 3 đến 4 lần bản nén, OLMS nghẽn thì học viên mất tiếng. Làm khi lên Vercel hoặc trước khi mở bán: tải, nén, đưa lên kho, rồi đổi một ô `UI_TEXT.deGoc` (admin › Chữ giao diện). Vercel Blob gói miễn phí chỉ có 1 GB lưu và 10 GB tải ra mỗi tháng, đông học viên thì phải trả phí hoặc dùng Cloudflare R2. |
-| 14c | Bài đọc APTIS Đọc Part 4, Core, đề VSTEP A2 | OLMS chưa có (docs/06 mục OLMS còn thiếu). Nhờ học thuật nhập trên OLMS. |
+| 14c | Đề VSTEP A2 | OLMS chưa có (docs/06 mục OLMS còn thiếu). APTIS Core và Đọc Part 4 app đã có từ Drive 29/12/2026, nên nhập lên OLMS để hai bên giống nhau. Nhờ học thuật nhập trên OLMS. |
 | 14d | Mở lại đề TOEIC | Đang tạm khóa (`RULES.deTam`). Giáo viên soát xong thì mở. |
 | 14e | Gói đề (`dist/de-*.js`) nay chở 100 đề thi thử, nén còn khoảng 1,5 MB (trước 0,3 MB), tải ngầm sau khi app hiện. Mạng 3G mở thẳng Luyện tập, Thi thử phải chờ khoảng 7 giây | Khi chuyển đề sang database: tải theo kỳ thi, theo từng đề |
 | 15 | Quy định trả góp | Có rồi thì nhập vào admin › Thư viện kiến thức trợ lý để bé trả lời học viên. |
@@ -72,7 +72,7 @@ Anh dặn 28/12/2026: "nhớ lưu lại chỗ này để khi có đủ khung ch�
 | VSTEP | B1 lên B2 | Bình thường | Đủ 36 bài | 36 | 72 (số bài nhân giờ chung) |
 | VSTEP | B1 lên B2 | Nhanh | Chưa có chương trình | 24 (tạm) | 48 (tạm) |
 | VSTEP | B1 lên B2 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
-| APTIS | A1 lên A2 | Bình thường | Có 4/36 bài | 36 | 108 |
+| APTIS | A1 lên A2 | Bình thường | Có 12/36 bài | 36 | 108 |
 | APTIS | A1 lên A2 | Nhanh | Đủ 24 bài | 24 | 48 (số bài nhân giờ chung) |
 | APTIS | A1 lên A2 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
 | APTIS | A2 lên B1 | Bình thường | Có 0/36 bài | 36 | 108 |

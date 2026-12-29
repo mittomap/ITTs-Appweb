@@ -916,6 +916,7 @@ html::-webkit-scrollbar{width:8px}html::-webkit-scrollbar-thumb{border:2px solid
 .mk-intro{align-items:flex-start}
 .mk-intro h2{font-size:24px}
 .mk-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;width:100%}
+.mk-rows:has(>:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)} /* APTIS 5 phần: một hàng, không rớt lẻ một ô */
 .mk-rows>div{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--line);border-radius:12px}
 .mk-rows .ico,.mk-sc .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
 .mk-rows span:last-child{font-size:13px;color:var(--mute)}
@@ -3199,7 +3200,6 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .lg-wall{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;max-width:560px;margin:24px auto}
 .lg-wall h2{margin:0}
 .lg-wall .acts{justify-content:center}
-.lg-wall .lg-hint{align-self:stretch}
 .pf-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .pf-head>div:nth-child(2){flex:1;min-width:0}
 .pf-head .pf-acct{font-size:13px;margin:0 0 4px;overflow-wrap:anywhere}
@@ -3492,7 +3492,7 @@ body:has(.g-top) .afi-vt::before,body:has(.g-top) .afi-vt::after{background:var(
 
 .afi-btns{justify-content:center;gap:10px;flex-wrap:wrap}
 .afi-ct{text-align:center}
-/* Dòng "bản demo, bấm là điền" dùng chung mọi form (A.demoFill) */
+/* Dòng "Bấm để điền" ở form nhập mã tài trợ (A.demoFill) */
 .demo-fill{flex-wrap:wrap;align-items:center}
 .demo-b{min-height:34px;min-height:36px;padding:6px 14px;border:1px solid var(--line2);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;white-space:nowrap}
 @media (hover:hover){.demo-b:hover{background:var(--soft)}}
@@ -4176,6 +4176,8 @@ a.ws-chip{text-decoration:none}
 /* Chỉ có thanh nghe, không có bài đọc: một cột, thanh nghe dính trên đầu (hai cột thì nửa màn trống) */
 @media (min-width:1100px){.q-body.has-side:has(>.au-top:first-child){grid-template-columns:minmax(0,1fr)}.q-body.has-side>.au-top:first-child{z-index:5}.q-body.has-side>.au-top:first-child~.rl-col-q .rl-navw{position:static;margin-top:0}}
 @media (max-width:640px){.rl-acts .rp-btn.sm{min-width:36px;height:36px;justify-content:center}.eq-h .rl-acts{gap:0;flex-wrap:nowrap}.eq-h .rl-acts>*{padding-inline:7px;font-size:12.5px;white-space:nowrap}.eq-h .rl-acts .rp-btn{margin-left:auto}}
+/* Điện thoại: đề APTIS có 5 phần (Core, Đọc, Nghe, Viết, Nói) vẫn nằm một hàng */
+@media (max-width:480px){.mk-steps:has(>.mk-step:nth-of-type(5)){gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}.mk-steps:has(>.mk-step:nth-of-type(5)) .mk-step{flex:none;padding:4px 6px;gap:3px;font-size:11.5px;white-space:nowrap}}
 @media (max-width:860px){.exam-bar .mk-steps{width:auto;flex:1 1 calc(100% - 64px)}.exam-bar .rp-btn.bar{order:4}}
 
 /* Khung cao hơn màn hình (cuon.js, docs/10 mục 42): còn chữ bên dưới thì mờ dần ở đáy, tới cuối thì mất. Dải mờ cao bằng 0 trong bố cục (lề âm) nên bật tắt không nhảy */
@@ -4553,6 +4555,7 @@ th .r-sai,th .r-dung{color:inherit;font-weight:inherit}
   .sess-row .sess{padding-bottom:100px}.sess-side{flex-wrap:wrap}.sess-side>.btn{flex:1 1 100%}.sess-nb{justify-content:space-between}
   .mk-intro .mk-rows{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mk-intro .mk-rows>div{flex-wrap:wrap}
 }
+@media (max-width:860px){.mk-rows:has(>:nth-child(5):last-child){grid-template-columns:1fr 1fr}.mk-rows>:nth-child(5):last-child{grid-column:1/-1}}
 .mk-intro .clk-acts .btn.b-r,.one-act .btn.b-r,.er-nav .btn.b-r{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--acD)}
 .mk-how>summary,.ws-key>summary{cursor:pointer;font-weight:600;min-height:28px}
 .cp-ear{display:flex;align-items:center;gap:8px;color:var(--acI);font-weight:600}
