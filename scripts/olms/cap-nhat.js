@@ -194,6 +194,9 @@ const gen = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), MF = path.join
 Object.values(gen.R).forEach((L) => L.forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => { if (g.kind === 'order') QT.migrate(g); }))));
 const repo = { R: { ...A.COURSE_SESSIONS, 'vstep-b1ft': A.VSTEP_SESSIONS }, P: A.PRACTICE.filter((t) => /-olms-/.test(t.id)) };
 require('./tep.js').goc(repo); /* ảnh, file nghe đã nén trong app: so bài bằng địa chỉ OLMS */
+/* Phần "Luyện thêm" (them: 1) là bài tự soạn thêm vào cuối buổi, không có trên OLMS: gỡ ra trước khi so, so xong gắn lại */
+const THEM = {}; Object.keys(repo.R).forEach((c) => repo.R[c].forEach((s) => { const t = s.parts.filter((p) => p.them); if (!t.length) return; THEM[c + '/' + s.no] = t; s.parts = s.parts.filter((p) => !p.them); s.mins = s.parts.reduce((n, p) => n + p.mins, 0); }));
+const ganThem = (Q) => Object.keys(Q).forEach((c) => (Q[c] || []).forEach((s) => { const t = THEM[c + '/' + s.no]; if (!t || s.parts.some((p) => p.them)) return; s.parts = s.parts.concat(t); s.mins = s.parts.reduce((n, p) => n + p.mins, 0); }));
 const cu = JSON.parse(JSON.stringify(repo));
 Object.values(repo.R).forEach((L) => L.forEach((s) => { if (s.src === 'olms' && !s.r) { s.r = dau(s.parts); thieuDau = 1; } }));
 const R = merge({ gen, repo: JSON.parse(JSON.stringify(repo)), moc, fixed, nguon: A.NGUON, err: (g) => { try { return QT.owns(g.kind) || ['mc', 'match', 'order'].includes(g.kind) ? QT.err(g, {}) : []; } catch (e) { return ['sai cấu trúc']; } } });
@@ -205,6 +208,7 @@ R.giu = [...(gen.chua || []), ...new Set(R.giu)];
   if (!process.env.LUAT_MOI) Object.keys(cu).forEach((id) => { if (!con[id] && ten[id] === cu[id].raw) { con[id] = cu[id]; cu[id].ly.forEach((x) => { if (!R.giu.includes(x)) R.giu.push(x); }); } });
   R.moc.giu = con;
 }
+ganThem(R.repo); ganThem(cu.R);
 if (JSON.stringify(R.nguon) !== JSON.stringify(A.NGUON)) R.doi.push('Nhãn OLMS / Demo: xếp lại theo lần so này'); /* nhãn đổi cũng phải build */
 R.moc.giuBam = H(R.giu);
 if (process.env.OLMS_IDX) R.moc.idx = process.env.OLMS_IDX;

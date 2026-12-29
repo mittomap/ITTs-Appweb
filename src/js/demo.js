@@ -267,6 +267,7 @@
       const L = (S0.lessons || {})[s.id], old = seen[s.id]; seen[s.id] = s.r; n++; if (!L) return;
       if (!old) { if (!dau || /^(vb2-([1-9]|10)|va2-(3|10|11|12))$/.test(s.id)) delete S0.lessons[s.id]; return; } /* lần đầu có dấu (22/12/2026): chỉ các buổi vừa đổi phải xóa */
       const now = s.r.split('.'), to = {}; old.split('.').forEach((x, i) => { const j = now.indexOf(x); if (j >= 0) { to[i] = j; now[j] = ''; } });
+      { const a = old.split('.').length, b = now.length; for (let i = 0; i < 30; i++) to[a + i] = b + i; } /* phần Luyện thêm tự soạn đứng sau, không có dấu trong r: tiến độ đi theo */
       Object.keys(L).forEach((k) => {
         const v = L[k]; if (k === 'self' || !v || typeof v !== 'object' || Array.isArray(v)) return;
         L[k] = Object.keys(v).reduce((o, x) => { const m = x.match(/^(\d+)(.*)$/); if (!m) o[x] = v[x]; else if (to[m[1]] != null) o[to[m[1]] + m[2]] = v[x]; return o; }, {});

@@ -115,6 +115,8 @@ File nghe, hình phát thẳng từ địa chỉ OLMS: OLMS đổi địa chỉ 
 
 **Phần luyện thêm (29/12/2026):** Team academic muốn mỗi bài Cấp tốc A2 → B1, B1 → B2 đủ khoảng 5 giờ mà người bận vẫn học kịp. Phần có `them: 1` nằm ở cuối bài, mục lục có nhãn "Luyện thêm", không tính vào mốc mở bài sau (`A.soChinh` ở util.js). Hết phần chính cuối cùng, học viên chọn học tiếp hoặc sang cuối bài. Đã làm đủ 12 bài `vstep-b1ct` và 15 bài `vstep-b2ct` (duyệt 29/12/2026), mỗi bài khoảng 300 phút; Bài 1 của mỗi chặng tính cả đề đầu vào (Đề 50, Đề 49). 25 bài sau ghép từ bài tiêu chuẩn cùng chặng, cộng phần "Ôn câu sai" viết mới. 18 câu nghe, nói ở `vstep-b1ct` Bài 5 và 8 còn dùng giọng máy, chờ bản thu của bài tiêu chuẩn. Kiểm: `scripts/luyen-them-test.js`.
 
+**Phần luyện thêm của VSTEP Nhanh (30/12/2026):** Team academic chốt 4 giờ tự học mỗi bài cho cả 3 chặng (`vstep-a2ft`, `vstep-b1ft`, `vstep-b2ft`, 81 bài). Phần chính vẫn là bài trên OLMS; phần `them: 1` lấy từ bài chặng Bình thường cùng trình độ, Đề 40 đến 45 (B1), Đề 30 đến 39 (B2) và phần Ôn câu sai từ các bài trước. Mỗi bài 240 phút. Audio thêm nằm ở `assets/vstep/nhanh-luyen-them/`. Lịch cập nhật từ OLMS (`scripts/olms/cap-nhat.js`) chỉ so và thay phần chính, giữ nguyên phần luyện thêm; `nguon-test.js` cũng bỏ qua phần này khi so nhãn nguồn.
+
 ### Hình thẻ từ (flashcard) của bài tự soạn
 
 - **Bộ thẻ nào cũng phải có hình** (người dùng yêu cầu 29/12/2026, theo kiểu hình khóa VSTEP, APTIS B1, B2). Hình nằm ở ô thứ tư của thẻ (`w[3]`, sửa được trong trình soạn). Cả bộ đủ hình thì hình mới hiện.
@@ -212,7 +214,7 @@ Người dùng chốt 29/12/2026: 24, 27, 30 bài đã nhập trên OLMS của 3
 ### APTIS, tốc độ Bình thường (28/12/2026)
 Người dùng chốt 28/12/2026: ô Bình thường của cả 3 chặng hiện đủ 36 bài; 24 bài đã nhập trên OLMS của cả 3 chặng nằm ở ô Nhanh (`aptis-a2ft`, `aptis-b1ft`, `aptis-b2ft`, `altOf` là khóa gốc). Mã bài OLMS giữ nguyên (`aa2-N`, `ab1-N`, `ab2-N`), bài mới là `aa2-tc-N`, `ab1-tc-N`, `ab2-tc-N`.
 - Danh sách 36 bài ở `A.SYLLABUS['aptis-a2']`, `['aptis-b1']`, `['aptis-b2']` (`syllabus-aptis.js`). Bài nào chưa có trong `A.COURSE_SESSIONS` thì app tự ghi Sắp mở; soạn xong thêm bài là tự mở, không sửa gì khác.
-- Số giờ một bài đọc ở `COURSES[].hours` (108 giờ cho 36 bài). Khóa không khai `hours` vẫn tính 2 giờ một bài. Hàm chung: `A.HBM(c)`; web đọc qua ô `gio` của `sync-from-app.js`.
+- Số giờ một bài đọc ở `COURSES[].hours` (108 giờ cho 36 bài; VSTEP Nhanh 96, 108, 120 giờ). Khóa không khai `hours` vẫn tính 2 giờ một bài. Hàm chung: `A.HBM(c)`; web đọc qua ô `gio` của `sync-from-app.js`.
 - Còn bài chưa mở thì tư vấn ghi "Tùy lịch mở bài" thay cho kịp hay chưa kịp.
 - Ai học dở 24 bài cũ của chặng nào thì theo tiếp tốc độ Nhanh của chặng đó, xét một lần (`doiCu` ở `start-stage.js`).
 - Chuẩn soạn: lý thuyết, từ vựng trước bài tập; mỗi phần 8 đến 12 phút; lời giải nói vì sao đúng và bẫy ở đâu; gợi ý không lộ đáp án; không có lệnh dành cho lớp học; câu cần chấm chữ hoa thì làm dạng chọn, vì máy chấm chữ gõ không phân biệt hoa thường.
