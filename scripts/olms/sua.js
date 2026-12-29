@@ -334,6 +334,7 @@ module.exports = (R, log) => {
   });
   /* App ghi ô đáp án bằng chữ hoa: lệnh "(a, b hoặc c)" viết hoa theo */
   Object.keys(R).forEach((c) => walk(R[c], (x) => x.replace(/\(a, b (hoặc|hay) c\)/g, '(A, B $1 C)').replace(/\(a hoặc b\)/g, '(A hoặc B)').replace(/Chọn a hoặc b\./g, 'Chọn A hoặc B.')));
+  require('./sua-audit.js')(R); /* sửa trong đợt audit 30/12/2026: phải nằm cuối cùng */
   return R;
 };
 const moiCau = (R, f) => Object.keys(R).forEach((c) => R[c].forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => (g.qs || [g]).forEach((q) => f(q, g))))));
