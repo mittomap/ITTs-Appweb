@@ -149,7 +149,7 @@
       Object.keys(parts).forEach((key) => {
         const [sid, pi] = key.split(':'), ses = A.findSession && A.findSession(sid), part = ses && ses.parts[+pi];
         if (!part || !part.mins) return;
-        const pages = part.pages, got = parts[key], idx = Object.keys(got).map(Number).filter((i) => i < pages.length && (!Object.keys(got[i].c).length || Object.keys(got[i].c).length >= A.soMan(pages[i])));
+        const pages = part.pages, got = parts[key], idx = Object.keys(got).map(Number).filter((i) => i < pages.length && (!Object.keys(got[i].c).length || Object.keys(got[i].c).length >= A.soMan(pages[i], part)));
         if (idx.length < Math.ceil(pages.length * 0.8)) return;
         const eAll = pages.reduce((t, q) => t + est.lesson(q), 0), eGot = idx.reduce((t, i) => t + est.lesson(pages[i]), 0);
         const d = idx.reduce((t, i) => t + got[i].d, 0) * (eAll / eGot); /* bù phần trang chưa đo theo tỉ lệ thời gian dự kiến */

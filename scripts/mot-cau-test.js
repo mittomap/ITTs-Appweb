@@ -20,11 +20,12 @@ let bad = 0; const ok = (c, t, x) => { if (!c) { bad++; console.log('✗', t, x 
       for (const s of S) {
         for (let pi = 0; pi < s.parts.length; pi++) {
           const v = App.views.lesson(s.id, pi); if (!v.mount) continue; v.mount(d);
-          const J = [...d.querySelectorAll('[data-jump]')].map((x) => x.dataset.jump), nq = s.parts[pi].pages.reduce((t, q) => t + (q.kind === 'passage' ? Math.max(1, (q.qs || []).length) : 1), 0);
+          const J = [...d.querySelectorAll('[data-jump]')].map((x) => x.dataset.jump), nq = s.parts[pi].pages.reduce((t, q, gi) => t + (App.gopGiang(s.parts[pi], gi) ? 0 : q.kind === 'passage' ? Math.max(1, (q.qs || []).length) : 1), 0);
           if (J.length > 0 && J.length !== nq) out.loi.push(`${s.id} phần ${pi + 1}: ${J.length} ô, ${nq} câu`); out.cau += nq;
           for (const j of J.length ? J : [`${pi}:0:0`]) {
             if (J.length) bam(j); out.man++; const z = d.querySelector('.card.quiz'), n = z ? z.querySelectorAll('.eq').length : -1, o = z ? z.querySelectorAll('.opts').length : 0, nut = z ? z.querySelectorAll('[data-act=check]').length : 0, so = z ? z.querySelectorAll('.rl-navw').length : 0;
             const [, gi] = j.split(':'), F = s.parts[pi].pages[+gi], nhom = App.gomNghe(F) ? F.qs.length : 0; if (nhom ? n !== nhom || nut !== 1 || so : n < 0 || n > 1 || o > 1 || nut > 1 || so) out.loi.push(`${s.id} phần ${pi + 1} ${j}: ${n} câu, ${o} bộ lựa chọn, ${nut} nút`);
+            /* câu viết, nói phải có bài giảng của nó bên cạnh (docs/10 mục 64) */ const g = App.kemGiang(s.parts[pi], +gi), cot = z && z.querySelector('.ls-kem>.ls-gi'); if (J.length && (g >= 0) !== !!cot || cot && (cot.textContent.trim().length < 15 || !z.querySelector('.ls-kem>.rl-col-q textarea,.ls-kem>.rl-col-q input,.ls-kem>.rl-col-q [data-act=rec],.ls-kem>.rl-col-q button'))) out.loi.push(`${s.id} phần ${pi + 1} ${j}: bài giảng cạnh bài làm chưa đúng`);
           }
           v.unmount(); App.store.get().lessons = {};
         }

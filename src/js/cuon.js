@@ -9,7 +9,7 @@
 (function () {
   const A = (window.App = window.App || {});
   A.CUON = '.passage,.l-panel,.side,.gb-toc,.dlg-back .dlg,.q-body.has-side>*,.exam .sticky,.ws-ctx-b,.sn-read,.qtr-side,.nt-body,.mqs-today,.transcript';
-  A.TREO = '.q-body.has-side>.ls-gi,.co-sum,.gl-res,.gx-pcol,.gx-buyc';
+  A.TREO = '.q-body.has-side>.ls-gi,.ls-kem>.rl-col-q,.co-sum,.gl-res,.gx-pcol,.gx-buyc';
   A.NGANG = '.filters,.table-wrap,.vt-table-wrap,.acc-table-wrap,.er-steps,.er-wsteps,.g-ccs,.gm-grid,.mk-steps,.mk-nav,.mk-tabs,.gx-picks,.gx-g4,.try-r2,.qtr-scroll,.qtr-tabs,.st-tbl,.st-top,.st-tabs';
   const CHU = '.passage,.dlg-back .dlg,.q-body.has-side>*,.exam .sticky,.ws-ctx-b,.sn-read,.transcript';
   const COT = '.q-body.has-side>*,.exam .sticky', DOC = '.passage,' + COT + ',.ws-ctx-b,.sn-read,.transcript';
@@ -59,7 +59,8 @@
   function treo(el) {
     const top = document.querySelector('.topbar,.l-top'), h = el.getBoundingClientRect().height, z = A.zf ? A.zf() : 1;
     const duoi = top ? top.getBoundingClientRect().height + 14 * z : 84 * z;
-    const v = h && h + duoi > innerHeight - 12 ? Math.round((innerHeight - h - 12) / z) + 'px' : '';
+    const chan = el.closest('.ls-kem') && document.querySelector('.quiz .foot'), day = 12 + (chan ? chan.getBoundingClientRect().height : 0); /* ô viết cạnh bài giảng: chừa thanh nút ở đáy */
+    const v = h && h + duoi > innerHeight - day ? Math.round((innerHeight - h - day) / z) + 'px' : '';
     if (el.style.getPropertyValue('--dinh') !== v) { if (v) el.style.setProperty('--dinh', v); else el.style.removeProperty('--dinh'); }
   }
   const RO = window.ResizeObserver ? new ResizeObserver((es) => es.forEach((e) => { if (e.target.isConnected) { const t = e.target; if (t.matches(A.NGANG)) ngang(t); if (t.matches(A.TREO)) treo(t); else if (t.matches(A.CUON)) xem(t); } })) : null;

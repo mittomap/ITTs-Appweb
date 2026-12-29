@@ -73,6 +73,7 @@ window.App = window.App || {};
     const sf = (ps && (!now && ps.top ? ps.topSf : ps.sf)) || {}, T = {}, o = { n: 0, k: 0, ds: [] }; if (p.pages.some((q) => q.kind === 'tvideo')) return o;
     p.pages.forEach((q, gi) => {
       if (!A.selfMark(q) && !sf[gi]) { o.k += A.soMan(q); return; }
+      if (A.gopGiang(p, gi)) return; /* bài giảng nằm chung màn với câu sau nó */
       const k = q.kind === 'cards' ? 'kcThe' : q.kind === 'write' || q.kind === 'mw' ? 'kcViet' : q.kind === 'passage' ? 'kcGiang' : 'kcNoi'; o.n++; T[k] = (T[k] || 0) + 1;
     });
     if (o.k) ['kcThe', 'kcNoi', 'kcViet', 'kcGiang'].forEach((k) => { if (T[k]) o.ds.push([A.uiTx(k), T[k]]); }); else o.n = 0; /* cả phần không có câu chấm điểm: không ghi "đúng a/b" nên không cần giải thích */
@@ -82,10 +83,17 @@ window.App = window.App || {};
   A.nhieuCau = (q) => !!q && q.kind === 'passage' && A.qCount(q) > 1;
   /* Các câu nghe chung một đoạn (audio đặt ở bài mẹ): màn học để chung một màn, một nút Kiểm tra (docs/10 mục 57) */
   A.gomNghe = (q) => A.nhieuCau(q) && !!q.audio;
-  A.soMan = (q) => (A.nhieuCau(q) ? A.qCount(q) : 1);
-  A.manXong = (p, ps) => p.pages.reduce((t, q, gi) => { const top = ps && ps.top, r = A.bestRes(ps)[gi], n = A.soMan(q), z = ps && (top ? ps.topQn : ps.qn), b = ps && (top ? ps.topQb : ps.qb); return t + (r == null && !(n > 1 && z && z[gi]) ? 0 : n > 1 ? n - ((b || {})[gi] || []).length : 1); }, 0);
+  /* Lý thuyết nằm cạnh ô viết, ô nói (docs/10 mục 64): câu viết, nói, tự luận hiện kèm bài giảng gần nhất đứng trước nó trong phần (kemGiang: thứ tự hoạt động của bài giảng, -1 là không có).
+     Bài giảng đứng ngay trước câu đó thì gộp hẳn vào màn của câu (gopGiang), không chiếm một số riêng; có file nghe thì vẫn giữ màn riêng để nghe */
+  const KEM = ['write', 'mw', 'open', 'speak'], giang = (q) => q.kind === 'passage' && !A.qCount(q), coKem = (p) => A.rule('kemGiang') !== false && !(A.lessonIsTest && A.lessonIsTest(p));
+  /* Câu tự luận có đoạn nghe thì không kèm (nhìn bài giảng là ra đáp án). Giữa bài giảng và câu này có một bài đọc, bài nghe khác thì bài giảng đó không còn đúng chuyện: không kèm */
+  const canKem = (q) => !!q && KEM.includes(q.kind) && !(q.kind === 'open' && q.audio), baiKhac = (q) => q.kind === 'passage' && A.qCount(q) > 0 && (!!q.audio || (q.text || []).some((t) => String(t || '').trim()));
+  A.kemGiang = (p, gi) => { const P = p.pages; if (!canKem(P[gi]) || !coKem(p)) return -1; let i = gi - 1; while (i >= 0 && !giang(P[i])) { if (baiKhac(P[i])) return -1; i--; } return i; };
+  A.gopGiang = (p, gi) => { const q = p.pages[gi], k = p.pages[gi + 1]; return !!q && canKem(k) && giang(q) && !q.audio && coKem(p); };
+  A.soMan = (q, p) => (A.nhieuCau(q) ? A.qCount(q) : p && A.gopGiang(p, p.pages.indexOf(q)) ? 0 : 1);
+  A.manXong = (p, ps) => p.pages.reduce((t, q, gi) => { const top = ps && ps.top, r = A.bestRes(ps)[gi], n = A.soMan(q, p), z = ps && (top ? ps.topQn : ps.qn), b = ps && (top ? ps.topQb : ps.qb); return t + (!n || (r == null && !(n > 1 && z && z[gi])) ? 0 : n > 1 ? n - ((b || {})[gi] || []).length : 1); }, 0);
   /* Số thứ tự màn (câu) trong phần, đếm từ 1: số học viên thấy trên dãy ô */
-  A.sttMan = (p, gi, i) => p.pages.slice(0, gi).reduce((t, q) => t + A.soMan(q), 0) + (i || 0) + 1;
+  A.sttMan = (p, gi, i) => p.pages.slice(0, gi).reduce((t, q) => t + A.soMan(q, p), 0) + (i || 0) + 1;
   /* Số câu trong một hoạt động; nq: nội dung chưa tải về (scripts/chia-goi.js) */
   A.qCount = (q) => (q.kind === 'tvideo' ? A.tvCount(q) : q.kind !== 'passage' ? 1 : (q.qs && q.qs.length) || q.nq || 0); /* chưa tải: qs rỗng, nq vẫn có */
   /* Bài giảng video: số lần dừng hỏi trên mạch chính (trả lời đúng hết). Cùng đường đi với main() của views/tvideo.js, để ở đây vì Trang chủ, Lộ trình đếm câu khi chưa tải trình phát */

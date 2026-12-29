@@ -111,7 +111,7 @@
   rl.doan = (list, paras) => (list && list.length === 1 && paras && paras.length > 1 && paras[list[0]] ? `<details class="eq-doan"><summary>${icon.read(15)} ${esc(A.uiTx('rlDoan', { doan: rl.label(list, paras).replace(/^Đoạn/, 'đoạn') }))}</summary><p>${esc(String(paras[list[0]]).replace(/\*\*/g, ''))}</p></details>` : '');
   /* Khung chứa bài + câu hỏi; trên điện thoại hiện một trong hai theo tab */
   rl.wrap = (key) => `data-rlwrap="${esc(key)}" data-rlt="${st(key).tab}"`;
-  rl.tabs = (key, done, total, pLabel) => { const t = st(key).tab; return `<div class="mk-tabs rl-tabs" role="group" aria-label="Chọn phần đang xem"><button type="button" data-rltab="p" aria-pressed="${t === 'p'}">${icon.read(15)} ${esc(pLabel || 'Bài đọc')}</button><button type="button" data-rltab="q" aria-pressed="${t === 'q'}">${icon.test(15)} Câu hỏi${total ? ` <small>${done}/${total}</small>` : ''}</button></div>`; };
+  rl.tabs = (key, done, total, pLabel, qLabel) => { const t = st(key).tab; return `<div class="mk-tabs rl-tabs" role="group" aria-label="Chọn phần đang xem"><button type="button" data-rltab="p" aria-pressed="${t === 'p'}">${icon.read(15)} ${esc(pLabel || 'Bài đọc')}</button><button type="button" data-rltab="q" aria-pressed="${t === 'q'}">${icon.test(15)} ${esc(qLabel || 'Câu hỏi')}${total ? ` <small>${done}/${total}</small>` : ''}</button></div>`; };
   rl.tab = (key, tab) => { st(key).tab = tab; };
   rl.reset = (key) => { delete ST[key]; };
   rl.set = (key, q, list) => { const s = st(key); s.q = String(q); s.p = list || []; };

@@ -4157,6 +4157,10 @@ a.ws-chip{text-decoration:none}
 /* Màn hai cột (docs/10 mục 42, anh 22/12/2026: "bên trái lệch bên phải"): cột đề bài dính theo khi cuộn, cao tối đa một màn, bài dài thì cuộn riêng bên trong; thanh số câu dính trên cột câu hỏi.
    .card.quiz để overflow:clip vì overflow:hidden làm mất sticky. --rl-top = chiều cao thanh đầu bài (rl.js topVar) */
 .card.quiz:has(.has-side,.rl-tabs){overflow:clip}
+/* Bài giảng nằm cạnh ô viết, ô nói (docs/10 mục 64): khung ngoài đã có lề nên thân câu bên trong không thêm lề; bảng nhiều cột thì cột trái rộng hơn */
+.ls-kem .rl-col-q>.q-body{padding:0}.ls-kem .rl-col-q>.note.ls-mau{margin:0}
+@media (min-width:1100px){.ls-kem>.rl-col-q{position:sticky;top:var(--dinh,calc(var(--rl-top,65px) + 12px));align-self:start}/* đọc xuống cuối bài giảng dài, ô viết vẫn đứng cạnh */
+.q-body.has-side.ls-kem.rong{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
 @media (min-width:1100px){
   .q-body.has-side>:nth-child(1 of :not(.rl-tabs)){position:sticky;top:calc(var(--rl-top,65px) + 12px);align-self:start;min-width:0;max-height:min(calc(100vh * var(--vf, 1) - var(--rl-top,65px) - 28px),var(--cao,9999px));display:flex;flex-direction:column;gap:10px;overflow-y:auto}
   .q-body.has-side>:nth-child(1 of :not(.rl-tabs))>*{flex:none}

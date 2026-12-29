@@ -470,7 +470,48 @@ function KhungVideo({ M }: { M: MayBaiHoc }) {
 }
 /* Câu do qt.js vẽ: bọc trong thẻ không chiếm chỗ (display: contents) nên bố cục như cũ */
 const vo = { style: { display: 'contents' } };
-export function ThanCau({ M, q }: O) {
+/* Câu viết, câu nói kèm bài giảng: máy tính bài giảng ở cột trái, bài làm ở cột phải; dưới 1100px là hai thẻ (docs/10 mục 64) */
+function CotGiang({ M, q, g, dau, children }: O & { g: Cau; dau: boolean; children: ReactNode }) {
+  const K = M.khoaDoc();
+  A.rl.start(K, dau ? 'p' : 'q');
+  return (
+    <div className={'q-body qt-pass has-side ls-kem' + (A.richWide(g.text) ? ' rong' : '')} data-rlwrap={K} data-rlt={A.rl.dang(K)}>
+      <Html h={A.rl.tabs(K, 0, 0, A.qt.tenGiang(g), chu('lsKemQ', 'Bài làm'))} />
+      <div className="stack ls-gi rl-col-p">
+        <div className="theory-box rich">
+          {g.title ? <h4>{A.qt.boHinhT(g.title)}</h4> : null}
+          {/* Câu nói đã có nút nghe câu hỏi của nó thì không thêm nút nghe thứ hai */}
+          {g.audio && !q.audio ? <ONghe M={M} q={{ ...g, kind: 'speak' }} doc={g.audio} ten={chu('lsNgheT', 'Bài nghe')} /> : null}
+          {g.p ? <p className="pl">{g.p}</p> : null}
+          {g.img ? (
+            <div className="pic pic-img">
+              <img src={g.img} alt="" loading="lazy" />
+            </div>
+          ) : null}
+          <Html h={A.rich(g.text)} />
+        </div>
+      </div>
+      <div className="stack rl-col-q">{children}</div>
+    </div>
+  );
+}
+/* children: bài mẫu của câu viết, đứng ngay dưới bài của học viên để so */
+export function ThanCau({ M, q, children }: O & { children?: ReactNode }) {
+  const k = M.kem(),
+    than = (
+      <>
+        <ThanTran M={M} q={q} />
+        {children}
+      </>
+    );
+  if (!k) return than;
+  return (
+    <CotGiang M={M} q={q} g={k.q} dau={k.moi && !M.G.checked && !M.coNhap()}>
+      {than}
+    </CotGiang>
+  );
+}
+function ThanTran({ M, q }: O) {
   const { G } = M,
     c = G.checked;
   if (q.kind === 'tvideo' && A.tv && !c) return <KhungVideo M={M} />;
