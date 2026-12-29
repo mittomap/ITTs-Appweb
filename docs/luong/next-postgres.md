@@ -20,7 +20,10 @@ Thư mục `next/` là app học viên, trang quản trị, Cổng Mentor và m�
 | Đường dẫn | Việc |
 |---|---|
 | `next/man/` | Màn viết bằng React (TypeScript), dùng chung cho cả bản GitHub Pages |
-| `next/pages/` | Trang app, admin, Cổng Mentor. `[[...duong]].tsx` = mọi trang học viên; `khac.tsx` = địa chỉ sâu (bài học, đơn hàng, voucher) |
+| `next/app/(hoc-vien)/` | Mỗi trang học viên một `page.tsx`: tên trang nằm ở thư mục (`thi-thu/page.tsx`), trang có mã dùng nhánh động (`thi-thu/[slug]`, `khoa-hoc/[khoa]`, `luyen-tap/[muc]/[de]`...). `khac/` = địa chỉ sâu (buổi học, đơn hàng, voucher), `next.config.ts` đưa về đây. Mỗi file chỉ có `theDau(p)` và `<AppHocVien p>` |
+| `next/app/(quan-tri)/` | `admin/page.tsx`, `mentor/page.tsx` |
+| `next/lib/trang.ts` | `theDau(p)`: metadata từng trang (tiêu đề, mô tả, canonical, og, robots); `conCua()`: các mã dựng sẵn |
+| `next/thanh-phan/` | Khung chung: `AppHocVien`, `AppQuanTri`, `goi.tsx` (nạp gói mã, chặn Next ghi đè lịch sử, giữ tiêu đề, dự phòng khi mã của Next hỏng), `NoiReact` (màn dùng chung React với Next) |
 | `next/app/` | API `/api/may-chu` (`next/app/api/may-chu/`, mọi action `mentor_...`), `/api/suc-khoe` (`next/app/api/suc-khoe/`, kiểm sống), `/content-data.js` (nội dung đã xuất bản), trang không tìm thấy |
 | `next/lib/db.ts` | Kết nối, giao dịch có khóa theo tên |
 | `next/lib/may-chu/` | `chung` (mã hóa, chữ ký, hàm dùng chung), `tai-khoan` + `ho-so` (tách, ghép thông tin cá nhân) ← `tk.gs`, `don` ← `order.gs`, `thi` ← `thi.gs`, `bai` ← `bai.gs`, `hoi` ← `hoi.gs`, `mentor` ← `mentor.gs`, `noi-dung` (xuất bản, mới), `kho` + `don-vi` (kho bài, mới), `nhap` (nhập từ Sheet), `index` (cửa vào) |
@@ -63,9 +66,19 @@ CI: việc *Bản Next.js* trong `ci.yml` (kiểm kiểu, đối chiếu máy ch
 - Thêm, đổi bảng, cột, trường trong cột JSON, dạng câu hay mục nội dung thì viết nghĩa vào `docs/so-do-database/mo-ta.mjs` (bảng, cột thì thêm lý do ở `vi-sao.mjs`), chạy `npm run so-do`, đẩy cùng lần. CI kiểm bằng `kiem-so-do`.
 - Sửa `scripts/apps-script/*.gs` thì sửa file tương ứng trong `next/lib/may-chu/` cùng lần đẩy. `npm run kiem` bắt được chỗ lệch.
 - Sửa `src/` hay `next/man/` thì cả hai bản cùng có. Khác nhau giữa hai bản hỏi `window.ITTS_MAY_CHU`.
-- Google: `lib/may-chu/google.ts` quyết định trang nào lên Google; `pages/[[...duong]].tsx` dựng lại tối đa 5 phút một lần và ngay sau khi xuất bản; `app/robots.txt`, `app/sitemap.xml`. Kiểm: `npm run kiem-google`. Chi tiết: docs/03, mục Chặn hay cho Google hiện app.
+- Google: `lib/may-chu/google.ts` quyết định trang nào lên Google; các `page.tsx` trong `app/(hoc-vien)/` dựng lại tối đa 5 phút một lần và ngay sau khi xuất bản; `app/robots.txt`, `app/sitemap.xml`. Kiểm: `npm run kiem-google`. Chi tiết: docs/03, mục Chặn hay cho Google hiện app.
 - Thêm file JS vào `dev.html`, `admin.html`: `chuan-bi.mjs` tự đọc danh sách, không phải khai thêm.
 - **Không chạy Sheet và Postgres song song cho học viên thật**: hai bên không đồng bộ với nhau.
+
+## Trang (App Router, từ 29/12/2026)
+
+Trước đó mọi trang học viên chung một `pages/[[...duong]].tsx`. Nay mỗi địa chỉ một `page.tsx`, không dùng `ITTS_GOC`, `document.write()`; hai thứ đó chỉ còn ở bản GitHub Pages (`scripts/trang-tinh.js`).
+
+- **Thêm trang:** khai ở `scripts/trang-tinh.js` như cũ (bản tĩnh và tiêu đề đọc từ đó), rồi thêm `next/app/(hoc-vien)/<trang>/page.tsx`. Quên thì `npm run kiem-trang` báo lệch thẻ đầu trang. Đề, khóa mới của nhóm có sẵn thì không phải thêm gì.
+- **Next lo trang mở đầu, app lo chuyển trang bên trong** (`src/js/duong-dan.js`), vì phần này dùng chung với bản GitHub Pages và chạy được khi mất mạng. `goi.tsx` không cho Next ghi `history` và để trống `event.state` khi Quay lại: mã của app đọc `history.state`, **không đọc `e.state`**. Đoạn này dựa vào cách chạy bên trong của Next nên `next` ghim đúng phiên bản; nâng cấp thì chạy `npm run kiem-trang` trước.
+- **Mã của Next hỏng thì app vẫn mở:** quá 8 giây chưa có React của Next, hoặc file `/_next` lỗi, thì nạp `react-g` (React dự phòng).
+- **Còn lại nếu muốn đi hết theo Next:** đổi link trong app sang `<Link>`, mỗi màn trong `next/man/` thành component đặt thẳng trong `page.tsx` thay cho bảng `ROUTES` của `app.js`. Chỉ làm sau khi bỏ bản GitHub Pages, vì hai bản đang chung mã.
+- **Xóa vỏ tĩnh cũ** (chờ anh xác nhận, sau khi đội ngũ thôi dùng GitHub Pages): các thư mục trang tĩnh, `404.html`, `index.html`, `admin.html`, `mentor.html`, `scripts/trang-tinh.js`. Trước khi xóa phải chuyển chỗ `next/scripts/chuan-bi.mjs` đang đọc: tiêu đề từ trang tĩnh, danh sách gói và màn mở đầu từ `index.html`, `admin.html`; và web giới thiệu đang đọc `index.html` đã build của app (docs/luong/lien-ket-web.md).
 
 ## Màn React (`next/man/`)
 
