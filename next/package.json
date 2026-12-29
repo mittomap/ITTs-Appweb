@@ -7,8 +7,9 @@
     "node": "22.x"
   },
   "scripts": {
-    "goi-man": "node scripts/goi-man.mjs",
-    "chuan-bi": "node scripts/goi-man.mjs && node scripts/chuan-bi.mjs",
+    "goi-man": "node scripts/goi-man.mjs && node scripts/goi-css.mjs",
+    "goi-css": "node scripts/goi-css.mjs",
+    "chuan-bi": "node scripts/goi-man.mjs && node scripts/goi-css.mjs && node scripts/chuan-bi.mjs",
     "dev": "npm run chuan-bi && next dev -p 3100",
     "build": "npm run chuan-bi && next build",
     "vercel-build": "npm run build && npm run tao-bang && node scripts/tach-ho-so.mjs && node scripts/bai.mjs nap --neu-co && node scripts/tach-de.mjs",
@@ -44,6 +45,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2"
   }
 }

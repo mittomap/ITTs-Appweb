@@ -69,11 +69,11 @@
   A.examRegReminder = () => {
     pull(6e5);
     const L = all(), w = L.find((r) => (r.status === 'agree' && !r.ok) || r.status === 'fix');
-    if (w && /^#\/?$/.test(A.loc.hash || '#/')) return `<a class="card pad er-remind" href="${A.url.examReg(esc(w.id))}"><span class="er-rd">${A.icon.reg(26)}</span><div><div class="eyebrow">Đăng ký thi ${esc(w.exam)}</div><b>${esc(ST[w.status].name)}</b><p class="muted">${esc(w.msg || X(ST[w.status].desc))}</p></div><span class="er-go">${A.icon.next(18)}</span></a>`;
+    if (w && /^#\/?$/.test(A.loc.hash || '#/')) return `<a class="card pad er-remind" href="${A.url.examReg(esc(w.id))}"><span class="flex-none w-17 h-17 rounded-16 bg-redT text-redI grid place-items-center font-bold text-center text-15 leading-[1.1]">${A.icon.reg(26)}</span><div><div class="eyebrow">Đăng ký thi ${esc(w.exam)}</div><b>${esc(ST[w.status].name)}</b><p class="muted">${esc(w.msg || X(ST[w.status].desc))}</p></div><span class="er-go">${A.icon.next(18)}</span></a>`;
     const near = L.filter((r) => r.status === 'registered' && r.date && days(r.date) >= 0 && days(r.date) <= 14).sort((a, b) => a.date.localeCompare(b.date))[0];
     if (!near) return '';
     const n = days(near.date);
-    return `<a class="card pad er-remind" href="${A.url.examReg(esc(near.id))}"><span class="er-rd">${n === 0 ? 'Hôm nay' : n + ' ngày'}</span><div><div class="eyebrow">Ngày thi ${esc(near.exam)}</div><b>${n === 0 ? 'Hôm nay bạn thi' : 'Còn ' + n + ' ngày đến ngày thi'}, ${esc(dmy(near.date))}</b><p class="muted">${esc([near.place, near.time, near.sbd && 'SBD ' + near.sbd].filter(Boolean).join(' · '))}${near.place || near.time || near.sbd ? '. ' : ''}${esc(X('erNearS'))}</p></div><span class="er-go">${A.icon.next(18)}</span></a>`;
+    return `<a class="card pad er-remind" href="${A.url.examReg(esc(near.id))}"><span class="flex-none w-17 h-17 rounded-16 bg-redT text-redI grid place-items-center font-bold text-center text-15 leading-[1.1]">${n === 0 ? 'Hôm nay' : n + ' ngày'}</span><div><div class="eyebrow">Ngày thi ${esc(near.exam)}</div><b>${n === 0 ? 'Hôm nay bạn thi' : 'Còn ' + n + ' ngày đến ngày thi'}, ${esc(dmy(near.date))}</b><p class="muted">${esc([near.place, near.time, near.sbd && 'SBD ' + near.sbd].filter(Boolean).join(' · '))}${near.place || near.time || near.sbd ? '. ' : ''}${esc(X('erNearS'))}</p></div><span class="er-go">${A.icon.next(18)}</span></a>`;
   };
 
   const DK0 = 'itts-exam-reg-draft', draftOf = (k) => { try { const d = JSON.parse(localStorage.getItem(k) || 'null'); return d && d.v === 2 && d.F ? d : null; } catch (e) { return null; } };

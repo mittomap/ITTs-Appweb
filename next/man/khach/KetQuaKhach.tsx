@@ -23,9 +23,9 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
     hoi = zalo ? <NutZalo chu={U('gfWhyZalo', 'Hỏi tư vấn viên qua Zalo')} /> : null;
   if (!R.ok)
     return (
-      <div className="gx-res">
+      <div className="gx-res flex flex-col gap-4.5">
         <div className="gx-card">
-          <h2 className="gx-h">{U('gfErrT', 'Chưa tính được lộ trình')}</h2>
+          <h2 className="text-22 mx-0 mt-0 mb-2">{U('gfErrT', 'Chưa tính được lộ trình')}</h2>
           <p className="muted">{U('gfErr', 'App chưa có chặng học cho mức này. Bạn chọn lại hoặc hỏi tư vấn viên nhé.')}</p>
           {hoi}
         </div>
@@ -33,9 +33,9 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
     );
   if (!R.courses.length)
     return (
-      <div className="gx-res">
+      <div className="gx-res flex flex-col gap-4.5">
         <div className="gx-card">
-          <h2 className="gx-h">{U('gfHaveT', 'Bạn đã đạt mức này')}</h2>
+          <h2 className="text-22 mx-0 mt-0 mb-2">{U('gfHaveT', 'Bạn đã đạt mức này')}</h2>
           <p className="muted">{U('gfHave', 'Trình độ của bạn đã bằng mức này. Bạn chọn mục tiêu cao hơn nhé.')}</p>
           <button type="button" className="btn b-o" data-gxstep="goal" onClick={(e) => toi('goal', e.currentTarget)}>
             {U('gxPickGoal', 'Chọn mục tiêu khác')}
@@ -76,10 +76,10 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
   if (!GIO.includes(+R.hpd)) GIO.push(+R.hpd);
   GIO.sort((a, b) => a - b);
   return (
-    <div className="gx-res">
-      <div className="gx-resg">
-        <div className="gx-resl">
-          <div className="gx-card gx-route">
+    <div className="gx-res flex flex-col gap-4.5">
+      <div className="gx-resg grid grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] gap-4.5 [align-items:start] max-900:grid-cols-[1fr]">
+        <div className="gx-resl flex flex-col gap-3 min-w-0 max-900:contents">
+          <div className="gx-card gx-route bg-[color:var(--gxP)] [box-shadow:none]">
             <div className="gx-eb">{U('gfResT', 'Lộ trình {kythi} {dau} của bạn', { kythi: R.exam, dau: R.goal })}</div>
             {KN ? (
               <KhuyenChonGoi
@@ -117,7 +117,7 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
             ) : null}
             {/* lớp học theo lịch cố định, đổi giờ học không đổi số tuần */}
             {R.cls && HE.fit !== 'low' ? null : (
-              <div className="gx-hpd">
+              <div className="gx-hpd flex flex-col gap-2 mx-0 mt-1.5 mb-3.5 text-14 text-mute">
                 <span>{U('gfHpdQ', 'Mỗi ngày bạn học được bao lâu?')}</span>
                 <div className="sh-seg" role="radiogroup">
                   {GIO.map((h) => (
@@ -128,14 +128,14 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
                 </div>
               </div>
             )}
-            <details className="gl-more">
+            <details className="gl-more mt-5 [border-top:1px_solid_var(--line)]">
               <summary>
                 {(G().text || {}).moreT}
                 <Icon ve="down" s={18} />
               </summary>
-              <p className="gl-sub">{HE.sub}</p>
+              <p className="gl-sub mx-0 mt-1 mb-0 text-17 font-semibold leading-[1.35]">{HE.sub}</p>
               <p className="gl-why">{R.cls ? SAY.hours : HE.big}</p>
-              <ol className="gx-legs">
+              <ol className="gx-legs [list-style:none] mx-0 mt-0 mb-3 p-0 [&_li:first-child]:[border-top:0]">
               {ids.map((id, i) => (
                 <li key={id}>
                   <i>{i + 1}</i>
@@ -160,14 +160,14 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
               <KhaNangDat R={R} />
             </details>
             {ghi.map((n) => (
-              <p key={n} className="gx-note">
+              <p key={n} className="text-14 text-mute mx-0 mt-2 mb-0">
                 {n}
               </p>
             ))}
           </div>
-          <div className="gx-after">
+          <div className="gx-after grid grid-cols-[1fr_1fr] gap-3 max-900:grid-cols-[1fr]">
             <NutTaoTaiKhoan cls="gx-tile">
-              <span className="gx-tile-ic">
+              <span className="w-10 h-10 rounded-12 bg-card grid place-items-center text-redI flex-none">
                 <Icon ve="user" s={20} />
               </span>
               <span>
@@ -178,14 +178,14 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
             </NutTaoTaiKhoan>
           </div>
         </div>
-        <div className="gx-card gx-buyc">
+        <div className="gx-card gx-buyc sticky top-[var(--dinh,84px)] max-900:static">
           {R.cls ? (
             zalo ? (
               <NutZalo cls="btn b-r gx-cta gx-solid" chu={U('gfClsBtn', 'Hỏi lịch lớp qua Zalo')} />
             ) : null
           ) : null}
           {R.cls ? (
-            <div className="gx-cls">
+            <div className="gx-cls mt-3.5">
               <b>{[U('gfClsT', 'Lớp cấp tốc'), X.ex, R.goal].join(' ')}</b>
               <p className="muted">
                 {R.cls.fee
@@ -208,7 +208,7 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
         </div>
       </div>
       {R.cls ? null : <KhoiKem1 ex={R.exam} dau={R.goal} daKiemTra={X.S.nowMode === 'test' && !!X.S.tested} />}
-      <p className="gx-links">
+      <p className="flex gap-4.5 flex-wrap justify-center text-14 m-0">
         <button
           type="button"
           className="btn b-link"

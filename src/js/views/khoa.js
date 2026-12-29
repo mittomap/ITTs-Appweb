@@ -6,7 +6,7 @@
   /* Chặng có danh sách bài để xem (đã có trong tài khoản, chặng cho xem trước, người soạn); còn lại hiện thông tin chặng và lộ trình bài */
   const coBai = A.coBai = (c) => A.courseHasLessons(c) && !!(c.owned || A.viaAlt(c.id) || c.content || A.dangSoan());
   /* Ô trình độ của chặng: ô vuông bo góc, viền chạy theo phần trăm đã học, học xong thì thành dấu tích (vòng tròn là của bài). Dùng ở trang khóa và cột bài màn học */
-  A.oChang = (c, nay) => { const p = A.courseAccess(c.id) !== 'none' ? A.courseProgress(c) : 0, xong = p >= 100; return `<span class="o-ch${nay ? ' nay' : ''}${xong ? ' xong' : ''}" style="--p:${p}" aria-hidden="true"><span><small>${esc(c.exam)}</small><b>${xong ? icon.check(12) : ''}${esc(String(c.target || '').replace(/\+$/, ''))}</b></span></span>`; }; /* ghi đủ "VSTEP B1" (anh 24/12/2026) */
+  A.oChang = (c, nay) => { const p = A.courseAccess(c.id) !== 'none' ? A.courseProgress(c) : 0, xong = p >= 100; return `<span class="o-ch [&.xong>span]:bg-grn [&.xong>span]:text-white${nay ? ' nay' : ''}${xong ? ' xong' : ''}" style="--p:${p}" aria-hidden="true"><span><small>${esc(c.exam)}</small><b>${xong ? icon.check(12) : ''}${esc(String(c.target || '').replace(/\+$/, ''))}</b></span></span>`; }; /* ghi đủ "VSTEP B1" (anh 24/12/2026) */
   /* Các chặng của khóa, từ thấp tới cao. Bản học nhanh (altOf) đứng sau chặng gốc, chỉ hiện khi đã có hoặc đã đủ chương trình. mo: mã chặng vào từ link, luôn có mặt */
   A.examStages = (ex, mo) => {
     const P = A.pathOf(ex), rk = (c) => { const i = P.indexOf(c.altOf || c.id); return (i < 0 ? 99 : i) + (c.altOf ? 0.5 : 0); };
@@ -23,9 +23,9 @@
   /* Dòng nhỏ trong ô tốc độ: số bài, hoặc đã học tới đâu. ngan: ô hẹp (điện thoại, cột bài) */
   const soBai = (c, ngan) => { const n = A.courseTotalN(c), d = A.courseDoneN(c); return d ? (ngan ? `${d}/${n} ${A.sesW(c)}` : A.courseDoneTx(c)) : n + ' ' + A.sesW(c); };
   A.oTocDo = (x, o) => { const { sp, ten, c } = x, why = o.why ? `<small class="w">${esc((c ? A.paceWhy(c) : ((A.GOAL || {}).paceWhy || {})[sp]) || '')}</small>` : '', b = `<b>${o.hep ? esc(ten) : `<span class="d">${esc(A.tenTocDo(sp))}</span><span class="n" aria-hidden="true">${esc(ten)}</span>`}</b>`;
-    if (o.trong) return `<div class="sp-o cho"><span class="sp-t">${b}${why}</span></div>`;
-    if (!c || o.tat) return `<div class="sp-o cho"><span class="sp-t">${b}<small class="so">${esc(U(c && A.curClass(c) ? 'spClass' : 'spSoon'))}</small>${why}</span></div>`;
-    return `<button type="button" class="sp-o${o.nay ? ' nay' : ''}${o.mo ? ' mo' : ''}" ${o.at} ${o.chon ? 'aria-pressed' : 'aria-expanded'}="${!!o.mo}"${o.mo && o.id ? ` aria-controls="${o.id}"` : ''}><span class="sp-t">${b}<small class="so">${o.hep ? esc(soBai(c, 1)) : `<span class="d">${esc(soBai(c))}${A.curClass(c) ? ' · ' + esc(U('spClass')) : ''}</span><span class="n" aria-hidden="true">${esc(soBai(c, 1))}</span>`}</small>${why}</span>${o.nhan ? `<span class="tag ${o.nhan[0]}">${esc(o.nhan[1])}</span>` : ''}${o.hep || o.chon ? '' : `<span class="kc-c">${icon.next(18)}</span>`}</button>`; };
+    if (o.trong) return `<div class="sp-o cho"><span class="flex-1 min-w-0 flex flex-col gap-0.5">${b}${why}</span></div>`;
+    if (!c || o.tat) return `<div class="sp-o cho"><span class="flex-1 min-w-0 flex flex-col gap-0.5">${b}<small class="so">${esc(U(c && A.curClass(c) ? 'spClass' : 'spSoon'))}</small>${why}</span></div>`;
+    return `<button type="button" class="sp-o${o.nay ? ' nay' : ''}${o.mo ? ' mo' : ''}" ${o.at} ${o.chon ? 'aria-pressed' : 'aria-expanded'}="${!!o.mo}"${o.mo && o.id ? ` aria-controls="${o.id}"` : ''}><span class="flex-1 min-w-0 flex flex-col gap-0.5">${b}<small class="so">${o.hep ? esc(soBai(c, 1)) : `<span class="d">${esc(soBai(c))}${A.curClass(c) ? ' · ' + esc(U('spClass')) : ''}</span><span class="n" aria-hidden="true">${esc(soBai(c, 1))}</span>`}</small>${why}</span>${o.nhan ? `<span class="tag ${o.nhan[0]}">${esc(o.nhan[1])}</span>` : ''}${o.hep || o.chon ? '' : `<span class="kc-c flex-none flex text-mute [transform:rotate(90deg)] [transition:transform_.2s]">${icon.next(18)}</span>`}</button>`; };
   /* Chặng đang học trong một kỳ thi: cùng thứ tự với thẻ mục tiêu (TheMucTieu, next/man/khoa-hoc/the.tsx) */
   A.examCur = (ex) => {
     const my = A.findCourse(A.myCourse()); if (my && my.exam === ex) return my;

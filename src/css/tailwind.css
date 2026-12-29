@@ -1,0 +1,144 @@
+/* Tailwind CSS 4 của app: bảng màu, cỡ chữ, bo góc, khoảng cách và các mốc màn hình dùng chung (29/12/2026).
+   Mã giao diện (file .tsx trong next/man, chuỗi HTML trong src/js, src/admin) ghi thẳng lớp Tailwind; next/scripts/goi-css.mjs quét các file đó, sinh:
+     src/css/tien-ich.css       cho app học viên, nạp ngay sau app.css
+     src/admin/tien-ich-qt.css  cho trang quản trị, Cổng Mentor, nạp sau admin.css, studio.css
+   Cách dùng, chỗ nào còn để CSS viết tay (app.css): docs/17-tailwind.md.
+   - Không có phần đặt lại kiểu gốc (preflight): app.css đã lo.
+   - Màu lấy từ biến ở đầu app.css (--ink, --ac...), nên bộ màu theo khóa vẫn đổi được. Thêm màu: thêm biến ở app.css rồi thêm dòng ở đây.
+   - Khoảng cách: 1 đơn vị = 4px (p-3 = 12px, gap-2.5 = 10px, w-0.25 = 1px). Cỡ chữ, bo góc ghi thẳng số px: text-14, rounded-12.
+   - Mốc màn hình: max-640: (từ 640px trở xuống), min-760: (từ 760px trở lên), viết đúng số như @media trong app.css. Mốc mới thì thêm dòng, giữ thứ tự: min tăng dần, max giảm dần.
+   - Không khai @import, @source ở đây: goi-css.mjs lo. */
+@theme inline {
+  --*: initial;
+  --spacing: 4px;
+  --color-white: #fff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-mute: var(--mute);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line2: var(--line2);
+  --color-soft: var(--soft);
+  --color-soft2: var(--soft2);
+  --color-red: var(--red);
+  --color-redD: var(--redD);
+  --color-redT: var(--redT);
+  --color-redI: var(--redI);
+  --color-bad: var(--bad);
+  --color-badT: var(--badT);
+  --color-grn: var(--grn);
+  --color-grnD: var(--grnD);
+  --color-grnT: var(--grnT);
+  --color-grnI: var(--grnI);
+  --color-blu: var(--blu);
+  --color-bluT: var(--bluT);
+  --color-pur: var(--pur);
+  --color-purT: var(--purT);
+  --color-amb: var(--amb);
+  --color-ambT: var(--ambT);
+  --color-orgI: var(--orgI);
+  --color-org: var(--org);
+  --color-ac: var(--ac);
+  --color-acD: var(--acD);
+  --color-acT: var(--acT);
+  --color-acI: var(--acI);
+  --text-11: 11px;
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-14: 14px;
+  --text-15: 15px;
+  --text-16: 16px;
+  --text-17: 17px;
+  --text-18: 18px;
+  --text-19: 19px;
+  --text-20: 20px;
+  --text-21: 21px;
+  --text-22: 22px;
+  --text-24: 24px;
+  --text-26: 26px;
+  --text-28: 28px;
+  --text-30: 30px;
+  --text-32: 32px;
+  --text-34: 34px;
+  --text-36: 36px;
+  --text-44: 44px;
+  --text-56: 56px;
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-9: 9px;
+  --radius-10: 10px;
+  --radius-11: 11px;
+  --radius-12: 12px;
+  --radius-13: 13px;
+  --radius-14: 14px;
+  --radius-16: 16px;
+  --radius-18: 18px;
+  --radius-20: 20px;
+  --radius-22: 22px;
+  --radius-24: 24px;
+  --radius-28: 28px;
+  --radius-card: var(--radius);
+  --radius-full: 999px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+}
+@custom-variant hover (&:hover);
+@custom-variant can-hover (@media (hover:hover));
+@custom-variant min-640 (@media (min-width:640px));
+@custom-variant min-641 (@media (min-width:641px));
+@custom-variant min-700 (@media (min-width:700px));
+@custom-variant min-701 (@media (min-width:701px));
+@custom-variant min-760 (@media (min-width:760px));
+@custom-variant min-761 (@media (min-width:761px));
+@custom-variant min-861 (@media (min-width:861px));
+@custom-variant min-900 (@media (min-width:900px));
+@custom-variant min-901 (@media (min-width:901px));
+@custom-variant min-1001 (@media (min-width:1001px));
+@custom-variant min-1024 (@media (min-width:1024px));
+@custom-variant min-1100 (@media (min-width:1100px));
+@custom-variant min-1200 (@media (min-width:1200px));
+@custom-variant min-1360 (@media (min-width:1360px));
+@custom-variant max-1499 (@media (max-width:1499px));
+@custom-variant max-1359 (@media (max-width:1359px));
+@custom-variant max-1300 (@media (max-width:1300px));
+@custom-variant max-1280 (@media (max-width:1280px));
+@custom-variant max-1240 (@media (max-width:1240px));
+@custom-variant max-1180 (@media (max-width:1180px));
+@custom-variant max-1100 (@media (max-width:1100px));
+@custom-variant max-1099 (@media (max-width:1099px));
+@custom-variant max-1080 (@media (max-width:1080px));
+@custom-variant max-1023 (@media (max-width:1023px));
+@custom-variant max-1000 (@media (max-width:1000px));
+@custom-variant max-900 (@media (max-width:900px));
+@custom-variant max-899 (@media (max-width:899px));
+@custom-variant max-860 (@media (max-width:860px));
+@custom-variant max-820 (@media (max-width:820px));
+@custom-variant max-760 (@media (max-width:760px));
+@custom-variant max-759 (@media (max-width:759px));
+@custom-variant max-700 (@media (max-width:700px));
+@custom-variant max-640 (@media (max-width:640px));
+@custom-variant max-600 (@media (max-width:600px));
+@custom-variant max-560 (@media (max-width:560px));
+@custom-variant max-559 (@media (max-width:559px));
+@custom-variant max-520 (@media (max-width:520px));
+@custom-variant max-480 (@media (max-width:480px));
+@custom-variant max-440 (@media (max-width:440px));
+@custom-variant max-430 (@media (max-width:430px));
+@custom-variant max-420 (@media (max-width:420px));
+@custom-variant max-400 (@media (max-width:400px));
+@custom-variant max-389 (@media (max-width:389px));
+@custom-variant max-380 (@media (max-width:380px));
+@custom-variant max-379 (@media (max-width:379px));
+@custom-variant max-370 (@media (max-width:370px));
+@custom-variant max-359 (@media (max-width:359px));
+@custom-variant max-339 (@media (max-width:339px));
+
+@tailwind utilities;

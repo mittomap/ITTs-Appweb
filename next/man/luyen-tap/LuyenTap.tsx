@@ -110,7 +110,7 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
               {t(on ? 'mixGo' : xong ? 'tcSee' : b >= 0 ? 'tcAgain' : 'tcStart')}
             </button>
             {mx || khach ? null : (
-              <label className="tc-timer" data-tour-at="timer" title={`Tích để tính giờ ${x.mins} phút, nộp bài mới xem đáp án`}>
+              <label className="inline-flex items-center gap-1.5 text-13 font-semibold text-ink2 cursor-pointer select-none whitespace-nowrap flex-none [&_input]:w-4 [&_input]:h-4 [&_input]:[accent-color:var(--ac)] [&_input]:m-0" data-tour-at="timer" title={`Tích để tính giờ ${x.mins} phút, nộp bài mới xem đáp án`}>
                 <input
                   type="checkbox"
                   data-timer={x.id}
@@ -199,14 +199,14 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
       {trich ? <TheoDang key={ky} ky={ky} batGio={(ma) => gio[ma] === 1} datGio={datMotGio} /> : null}
       {trich && trong.length ? <h2 className="sec-h">{t('ltKhac')}</h2> : null}
       {trich || tam ? null : (
-      <div className="pr-filters">
-        <div className="row c-tabs" id="pr-filter" data-nosnap="">
-          <div className="filters pr-sk" role="group" aria-label="Lọc theo kỹ năng">
+      <div className="pr-filters flex flex-col gap-2.5">
+        <div className="row c-tabs gap-2.5 flex-wrap" id="pr-filter" data-nosnap="">
+          <div className="filters max-900:contents max-900:[&_button]:h-9.5 max-900:[&_button]:px-3 max-900:[&_button]:py-0 max-900:[&_button]:gap-1.5" role="group" aria-label="Lọc theo kỹ năng">
             {chiTongHop ? null : [nut('all', 'Tất cả'), ...KN.map((k) => nut(k, A.skMeta(k).name))]}
           </div>
           <NutSoSai loai="p" ky={ky} />
         </div>
-        <p className="muted pr-how">
+        <p className="muted pr-how mx-0 -mt-1 mb-0 text-[14.5px]">
           {chiTongHop
             ? t('mixLead' + (A.MOCKS.some((x) => A.examOf(x) === ky) ? '' : 'NoMock'))
             : loc === 'mixed'
@@ -215,7 +215,7 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
         </p>
       </div>
       )}
-      <div className={'grp-flow' + (G.every((g) => g.list.length < 2) ? ' g1' : '')}>{G.map(nhom)}</div>
+      <div className={'grp-flow flex flex-wrap gap-y-6 gap-x-4 items-stretch' + (G.every((g) => g.list.length < 2) ? ' g1' : '')}>{G.map(nhom)}</div>
       {ds.length || trich ? null : (
         <div className="card empty">
           <Be mood="think" s={72} />

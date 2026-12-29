@@ -129,7 +129,7 @@ const LyThuyet = ({ M, q }: O) => (
       {q.note ? <div className="note">{q.note}</div> : null}
     </div>
     <div className="stack">
-      <div className="check-h">{'Kiểm tra nhanh: ' + (q.p || '')}</div>
+      <div className="text-17 font-semibold">{'Kiểm tra nhanh: ' + (q.p || '')}</div>
       <Chon M={M} q={q} />
     </div>
   </div>
@@ -149,7 +149,7 @@ const HoiThoai = ({ M, q }: O) => (
       </ONghe>
     </div>
     <div className="stack">
-      <div className="check-h">{q.p}</div>
+      <div className="text-17 font-semibold">{q.p}</div>
       <Chon M={M} q={q} />
     </div>
   </div>
@@ -193,14 +193,14 @@ function TheTu({ M, q }: O) {
           return (
             <button
               key={i}
-              className={'fc fc-art' + (pic ? ' fc-img' : duHinh ? '' : ' fc-topic fc-chu') + (mo ? ' on' : '')}
+              className={'fc flex flex-col items-start text-left rounded-14 border-2 border-line [box-shadow:0_3px_0_var(--line)] bg-card min-h-26 px-3.5 py-3 gap-1 max-600:min-h-0 max-600:p-2.5 fc-art' + (pic ? ' fc-img' : duHinh ? '' : ' fc-topic fc-chu') + (mo ? ' on' : '')}
               style={kieu({ '--fc1': art.c1, '--fc2': art.c2 })}
               data-pic={art.pic}
               data-flip={i}
               aria-pressed={mo}
               onClick={() => M.lat(i)}
             >
-              <em className="fc-pic" aria-hidden="true">
+              <em className="fc-pic not-italic text-30 leading-none max-600:text-24" aria-hidden="true">
                 {pic ? <img src={pic} alt="" loading="lazy" /> : art.pic}
               </em>
               <b>{w[0]}</b>
@@ -208,7 +208,7 @@ function TheTu({ M, q }: O) {
                 <small className="fc-ipa">
                   {w[4].split(' ').map((x, k) => [
                     k ? ' ' : null,
-                    <bdi key={k} className="r-ipa">
+                    <bdi key={k} className="r-ipa whitespace-nowrap">
                       {x}
                     </bdi>,
                   ])}
@@ -270,7 +270,7 @@ function NoiCap({ M, q }: O) {
       <>
         {nghe}
         <div className="q-body">
-          <ul className="mt-kq">
+          <ul className="mt-kq [list-style:none] m-0 p-0 grid gap-2 [&_svg]:flex-none [&_svg]:mt-0.75">
             {P.map((p, i) => {
               const y = P[G.mp[i]],
                 ok = M.noiDung(q, i);
@@ -308,7 +308,7 @@ function NoiCap({ M, q }: O) {
         aria-label={n ? `${x}, cặp số ${n}, bấm để gỡ` : undefined}
         onClick={() => M.noi(ben, i)}
       >
-        {n ? <i className="mt-so">{n}</i> : null}
+        {n ? <i className="mt-so flex-none inline-flex items-center justify-center w-6 h-6 mr-2.5 rounded-[50%] bg-grn text-white text-13">{n}</i> : null}
         <span>{x}</span>
       </button>
     );
@@ -319,11 +319,11 @@ function NoiCap({ M, q }: O) {
       {nghe}
       <div className={'q-body match' + (dai ? ' dai' : '')}>
         <div>
-          {dai ? <small className="mt-n">{chu('lsMatchA', '1. Chọn một câu ở nhóm này')}</small> : null}
+          {dai ? <small className="mt-n text-[13.5px] font-semibold text-mute min-641:hidden">{chu('lsMatchA', '1. Chọn một câu ở nhóm này')}</small> : null}
           {P.map((p, i) => O1('L', i, p[0]))}
         </div>
         <div>
-          {dai ? <small className="mt-n">{chu('lsMatchB', '2. Chọn câu đi cùng ở nhóm này')}</small> : null}
+          {dai ? <small className="mt-n text-[13.5px] font-semibold text-mute min-641:hidden">{chu('lsMatchB', '2. Chọn câu đi cùng ở nhóm này')}</small> : null}
           {q.ro!.map((i) => O1('R', i, P[i][1]))}
         </div>
       </div>
@@ -376,14 +376,14 @@ function LuyenNoi({ M, q }: O) {
   return (
     <div className="q-body">
       {VN.test(hoi) ? (
-        <div className="prompt-box">{hoi}</div>
+        <div className="[border-left:0] px-4.5 py-4 rounded-12 bg-ambT text-ink text-16 leading-[1.6] whitespace-pre-line">{hoi}</div>
       ) : (
         <div className="ask">
           <span className="bub">
             <Icon ve="chat" />
           </span>
           <span className="who">Giám khảo hỏi</span>
-          <div className={'say' + (nhieu ? ' say-ds' : '')}>{nhieu ? hoi.split(/ (?=[2-6]\. \S)/).map((x, i) => <p key={i}>{x}</p>) : `“${hoi}”`}</div>
+          <div className={'say' + (nhieu ? ' say-ds text-left text-18 leading-[1.5]' : '')}>{nhieu ? hoi.split(/ (?=[2-6]\. \S)/).map((x, i) => <p key={i}>{x}</p>) : `“${hoi}”`}</div>
         </div>
       )}
       {q.audio ? <ONghe M={M} q={q} doc={q.audio} ten="Nghe câu hỏi" /> : null}
@@ -450,7 +450,7 @@ function OViet({ M, q }: O) {
 }
 const LuyenViet = ({ M, q }: O) => (
   <div className="q-body">
-    <div className="prompt-box">{q.prompt}</div>
+    <div className="[border-left:0] px-4.5 py-4 rounded-12 bg-ambT text-ink text-16 leading-[1.6] whitespace-pre-line">{q.prompt}</div>
     <label htmlFor="essay" className="vh">
       Bài viết của bạn
     </label>
@@ -471,7 +471,7 @@ function KhungVideo({ M }: { M: MayBaiHoc }) {
     };
   }, [M, be]);
   return (
-    <div className="q-body tv-wrap">
+    <div className="q-body gap-3">
       <div className="tv" data-tv="1" ref={o} />
     </div>
   );

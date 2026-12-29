@@ -25,7 +25,7 @@
 
   /* Buổi có gì thì hiện sổ đó: có thẻ từ vựng → Sổ từ vựng, có lý thuyết ngữ pháp → Sổ ngữ pháp */
   A.notesHas = (S) => ({ vocab: S.parts.some((p) => p.pages.some((q) => q.kind === 'cards' && (!q.items /* khung buổi chưa tải nội dung */ || q.items.length))), grammar: grammar(S).some((g) => g.th || g.pages.some(isTh)) });
-  A.notesBtns = (S, cls) => { const h = A.notesHas(S), w = A.mistakes ? A.mistakes.count(S) : 0; return (h.vocab ? `<button class="${cls}" data-notes="${S.id}:vocab">${icon.cards(15)} Sổ từ vựng</button>` : '') + (h.grammar ? `<button class="${cls}" data-notes="${S.id}:grammar">${icon.book(15)} Sổ ngữ pháp</button>` : '') + (w ? `<button class="${cls} sn-wrong" data-notes="${S.id}:wrong">${icon.redo(15)} Sổ câu sai <i>${w}</i></button>` : ''); };
+  A.notesBtns = (S, cls) => { const h = A.notesHas(S), w = A.mistakes ? A.mistakes.count(S) : 0; return (h.vocab ? `<button class="${cls}" data-notes="${S.id}:vocab">${icon.cards(15)} Sổ từ vựng</button>` : '') + (h.grammar ? `<button class="${cls}" data-notes="${S.id}:grammar">${icon.book(15)} Sổ ngữ pháp</button>` : '') + (w ? `<button class="${cls} sn-wrong text-redI" data-notes="${S.id}:wrong">${icon.redo(15)} Sổ câu sai <i>${w}</i></button>` : ''); };
   let open = null;
   A.showNotes = (sid, tab) => {
     const S = A.findSession(sid); if (!S) return;
@@ -38,7 +38,7 @@
     const TABS = [['vocab', 'Sổ từ vựng'], ['grammar', 'Sổ ngữ pháp'], ['wrong', 'Sổ câu sai']].filter((t) => H[t[0]]);
     const mf = { sk: 'all', st: 'open' };
     const wrongHTML = () => { const list = A.mistakes.items(S), n = A.mistakes.sum(list.filter((x) => x.st === 'open'));
-      return `${n ? `<div class="ws-top"><p class="nt-sum">Còn <b>${n}</b> câu sai trong bài này</p><button class="btn btn-sm b-r" data-mk="all:${S.id}">${icon.redo(15)} Làm lại câu sai <i class="ws-badge">${n}</i></button></div>` : ''}${A.mistakes.listHTML(list, mf, 'ses')}
+      return `${n ? `<div class="flex items-center justify-between gap-2.5 flex-wrap"><p class="nt-sum">Còn <b>${n}</b> câu sai trong bài này</p><button class="btn btn-sm b-r" data-mk="all:${S.id}">${icon.redo(15)} Làm lại câu sai <i class="ws-badge">${n}</i></button></div>` : ''}${A.mistakes.listHTML(list, mf, 'ses')}
         <a class="btn b-o btn-sm" href="${A.url.mistakes(A.courseOfSession(S.id))}">${icon.redo(16)} Mở Sổ câu sai của cả khóa</a>`; };
     if (open) open.close();
     const prev = document.activeElement;

@@ -17,6 +17,7 @@ Bộ tài liệu cho đội phát triển tiếp nhận bản demo app luyện t
 | 8 | [Hướng dẫn nối Zoom chạy thử](08-huong-dan-noi-zoom-chay-thu.md) | Từng bước cho trung tâm: app Meeting SDK trên Zoom, Script Properties, file mentor.gs, triển khai, bật trong admin |
 | 9 | [Quy trình audit giao diện](09-quy-trinh-audit-giao-dien.md) | Chụp lúc 0,3s/1s/3s ở 5 cỡ màn, vai khách và admin; kiểm phần nổi chồng nhau, che nội dung; công cụ scripts/float-audit.js |
 | 10 | [Nguyên tắc hiển thị](10-nguyen-tac-hien-thi.md) | Cỡ chữ thật tối thiểu, tự điều chỉnh theo zoom trình duyệt, khoảng cách, bề rộng nội dung, số cột theo cỡ màn, khối đầu trang gọn (A.pageHead), mỗi vùng một điểm nhấn, thẻ trong lưới cân đối, nút nổi không đè việc cần làm; áp cho app, admin, cổng Mentor, web |
+| 17 | [Tailwind CSS](17-tailwind.md) | Cách viết kiểu dáng: khi nào dùng lớp Tailwind, khi nào CSS viết tay, máy dựng thế nào |
 | 6 | [Nội dung mẫu các khóa](06-noi-dung-mau-cac-khoa.md) | Nguồn, khuôn, file dữ liệu của nội dung buổi học từng khóa VSTEP / APTIS, cách kiểm tra, danh sách chỗ giáo viên cần soát |
 
 Tóm tắt một dòng: **app chạy hoàn toàn trên trình duyệt** (HTML + JS thuần, dữ liệu trong `localStorage`), **chưa có máy chủ riêng**; tài khoản, đơn chuyển khoản, Hỏi Mentor, bài nộp chạy tạm qua Google Apps Script. Toàn bộ giao diện học viên và trang quản trị đã có; phần còn thiếu chủ yếu là backend.

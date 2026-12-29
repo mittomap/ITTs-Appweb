@@ -43,15 +43,15 @@ function DanhSachChang() {
     );
   };
   return (
-    <details className="card gl-all" data-tour-at="cindex">
+    <details className="card gl-all mt-4.5 p-0 [&[open]_summary]:[border-bottom:1px_solid_var(--line)]" data-tour-at="cindex">
       <summary>
         {chu('cIndexT', 'Xem thông tin từng chặng')}
         <small>{chu('cIndexS', 'Xem nội dung, số bài và mức đạt được của mỗi chặng')}</small>
       </summary>
       {X.map((e) => (
-        <div key={e} className="gl-cg">
+        <div key={e} className="gl-cg px-5 pt-3 pb-4">
           <h3>{e}</h3>
-          <div className="gl-cis">{A.COURSES.filter((c) => c.exam === e && !c.draft).map(dong)}</div>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-2">{A.COURSES.filter((c) => c.exam === e && !c.draft).map(dong)}</div>
         </div>
       ))}
     </details>
@@ -62,7 +62,7 @@ function DanhSachChang() {
 function MoiTuVan({ mo }: { mo: (nut: Element, hoi: ReturnType<typeof A.goalAsk>) => void }) {
   const ask = A.goalAsk();
   return (
-    <div className="exp-note gn-note" data-tour-at="ctabs">
+    <div className="exp-note gn-note min-760:[&_p]:flex-[0_1_auto] min-760:[&_p]:mr-2 max-759:[&_b]:text-[13.5px] max-339:[&_b]:text-13" data-tour-at="ctabs">
       <span className="exp-ic" aria-hidden="true">
         <Icon ve="sparkle" s={20} />
       </span>
@@ -182,7 +182,7 @@ function KhoaHoc({ noi }: { noi: { tab: string } }) {
       <>
         {nhan}
         {hai ? (
-          <button type="button" className="btn b-link co-back" data-ctab="own" onClick={(e) => chuyen('own', e.currentTarget)}>
+          <button type="button" className="btn b-link co-back self-start inline-flex items-center gap-1.5 p-0" data-ctab="own" onClick={(e) => chuyen('own', e.currentTarget)}>
             <Icon ve="back" s={16} />
             {' ' +
               (new Set(mine.map((x) => x.exam)).size > 1
@@ -236,7 +236,7 @@ function KhoaHoc({ noi }: { noi: { tab: string } }) {
       {don}
       <Html h={A.startAskAll()} />
       <section className="stack">
-        <div className="grid g-own">
+        <div className="luoi g-own [&:has(.hz)]:grid-cols-[minmax(0,1fr)]">
           {MO ? (
             <>
               {A.xepKy(

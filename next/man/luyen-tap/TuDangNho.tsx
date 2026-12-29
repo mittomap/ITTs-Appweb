@@ -21,7 +21,7 @@ export function TuDangNho({ T }: { T: DeLuyen }) {
   return (
     <section className="card pad stack">
       <b>Từ vựng đáng nhớ trong bài</b>
-      <div className="pv-list">
+      <div className="flex flex-wrap gap-2">
         {V.map(([w, nghia]) => (
           <span key={w} className={'pv' + (so[w] ? ' on' : '')}>
             <button className="pv-say" data-pvsay={w} aria-label={'Nghe ' + w} onClick={() => A.tts.play(w)}>

@@ -89,17 +89,17 @@
   const worn = () => { const T = init(); return T && T.wear && T.got[T.wear] ? find(T.wear) : null; };
 
   /* Huy hiệu tròn: emoji trên nền màu của danh hiệu */
-  const medal = (t, sz, locked) => `<span class="tt-medal${locked ? ' off' : ''}" style="--tc:${esc(/^#[0-9a-f]{3,8}$/i.test(t.color || '') ? t.color : '#FFE08A')};--ts:${sz}px" aria-hidden="true"><span>${esc(t.pic || '🏅')}</span>${locked ? `<i>${icon.lock(sz > 60 ? 16 : 12)}</i>` : ''}</span>`;
-  const conf = () => `<div class="confetti" aria-hidden="true">${Array.from({ length: 18 }, (_, k) => `<i style="--x:${(k * 37) % 100}%;--d:${(k % 6) * 0.1}s;--r:${(k * 53) % 360}deg"></i>`).join('')}</div>`;
+  const medal = (t, sz, locked) => `<span class="tt-medal [&>span]:[font-size:calc(var(--ts)_*_.52)] [&>span]:leading-none [&.off>span]:[filter:grayscale(1)] [&.off>span]:opacity-40${locked ? ' off' : ''}" style="--tc:${esc(/^#[0-9a-f]{3,8}$/i.test(t.color || '') ? t.color : '#FFE08A')};--ts:${sz}px" aria-hidden="true"><span>${esc(t.pic || '🏅')}</span>${locked ? `<i>${icon.lock(sz > 60 ? 16 : 12)}</i>` : ''}</span>`;
+  const conf = () => `<div class="confetti absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">${Array.from({ length: 18 }, (_, k) => `<i style="--x:${(k * 37) % 100}%;--d:${(k % 6) * 0.1}s;--r:${(k * 53) % 360}deg"></i>`).join('')}</div>`;
 
   /* Màn nhận danh hiệu (cũng dùng để xem lại từ trang Danh hiệu) */
   function show(t, more) {
     const T = st() || { got: {} }, got = T.got[t.id], wearing = T.wear === t.id;
-    const html = `<p class="tt-desc">${esc(t.desc || '')}</p>
+    const html = `<p class="text-16 text-ink2">${esc(t.desc || '')}</p>
       <div class="bd-say end-say">${A.cam ? A.cam('win', 44) : ''}<p>${A.buddyName ? A.buddyName() : ''}: ${A.line ? A.line('win', t.id.length) : 'Giỏi quá!'}</p></div>
       <small class="muted">${icon.check(13)} ${esc(how(t))}${got ? ' · ' + A.fmtDate(got) : ''}</small>
       ${more ? `<small class="muted">Bạn còn nhận thêm ${more} danh hiệu khác, xem ở trang Danh hiệu.</small>` : ''}
-      <div class="tt-dlg-links"><button type="button" class="btn btn-sm b-o" data-ttshare="${esc(t.id)}">${icon.share(16)} Chia sẻ ảnh</button><a class="btn btn-sm b-link" href="${A.url.titles()}">Xem bộ sưu tập ›</a></div>`;
+      <div class="flex gap-2 justify-center flex-wrap"><button type="button" class="btn btn-sm b-o" data-ttshare="${esc(t.id)}">${icon.share(16)} Chia sẻ ảnh</button><a class="btn btn-sm b-link" href="${A.url.titles()}">Xem bộ sưu tập ›</a></div>`;
     return A.dialog({ cls: 'dlg-title', art: `${conf()}<div class="cb-badge">${icon.award(14)} ${got ? 'Danh hiệu mới' : 'Xem trước danh hiệu'}</div>${medal(t, 108)}`, title: esc(t.title), html,
       ok: !got ? '' : wearing ? 'Tuyệt vời!' : 'Đeo danh hiệu này', cancel: got && !wearing ? 'Để sau' : '' })
       .then((ok) => { if (ok && got && !wearing) { T.wear = t.id; store.save(); A.toast('Đã đeo danh hiệu ' + t.title); if (A.reroute) A.reroute(); } });
@@ -145,7 +145,7 @@
     const L = shown(); if (!L.length) return '';
     const T = init(), got = L.filter((t) => T.got[t.id]);
     return `<section class="card pad stack tt-pcard"><div class="row" style="gap:12px"><div><h2 style="font-size:18px">Danh hiệu</h2><p class="muted" style="font-size:14px">${got.length ? `Đã sưu tầm ${got.length}/${L.length} danh hiệu. Bạn chọn một danh hiệu trong bộ sưu tập để đeo cạnh tên nhé.` : 'Bạn chưa có danh hiệu nào. Khi học xong một bài, xong chặng hay đạt điểm thi thử, bạn sẽ nhận được danh hiệu.'}</p></div><a class="btn b-o btn-sm" href="${A.url.titles()}">${icon.award(16)} Xem bộ sưu tập</a></div>
-      <div class="tt-row">${L.slice().sort((a, b) => (T.got[b.id] ? 1 : 0) - (T.got[a.id] ? 1 : 0)).slice(0, 6).map((t) => medal(t, 48, !T.got[t.id])).join('')}</div></section>`;
+      <div class="flex flex-wrap gap-3.5 p-1">${L.slice().sort((a, b) => (T.got[b.id] ? 1 : 0) - (T.got[a.id] ? 1 : 0)).slice(0, 6).map((t) => medal(t, 48, !T.got[t.id])).join('')}</div></section>`;
   };
   const count = () => { const L = shown(), T = init(); return { n: L.filter((t) => T.got[t.id]).length, tong: L.length }; };
   /* Gợi ý trên thẻ khóa: khóa đã đi được từ mốc (Quy tắc học › titleHint, mặc định 80%) thì nhắc danh hiệu sắp nhận */
@@ -155,7 +155,7 @@
     const T = init();
     const t = list().filter((y) => !T.got[y.id] && ['done', 'pct', 'ace'].includes(y.rule) && (!y.course || y.course === cid) && (!y.exam || y.exam === c.exam))
       .map((y) => ({ y, l: (y.rule === 'pct' ? Math.ceil(x.tot * num(y.n, 0) / 100) : x.tot) - x.done })).filter((z) => z.l > 0).sort((a, b) => a.l - b.l)[0];
-    return t ? `<p class="tt-hint">${medal(t.y, 28)}<span>Còn <b>${t.l} bài</b> nữa là nhận danh hiệu <b>${esc(t.y.title)}</b></span></p>` : '';
+    return t ? `<p class="tt-hint flex items-center gap-2.5 mx-0 mt-2.5 mb-0 px-3 py-2 rounded-12 bg-ambT leading-[1.4] text-15 text-ink2">${medal(t.y, 28)}<span>Còn <b>${t.l} bài</b> nữa là nhận danh hiệu <b>${esc(t.y.title)}</b></span></p>` : '';
   };
 
   /* Có danh hiệu đủ điều kiện mà chưa nhận (chưa ghi nhận gì) */

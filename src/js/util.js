@@ -6,16 +6,16 @@ window.App = window.App || {};
   A.SHOW_ADMIN_LINK = !window.ITTS_HIDE_ADMIN && !!(A.auth && A.auth.isAdmin);
   /* Đoạn chữ đổi theo lựa chọn (vd. giới thiệu VSTEP / APTIS): luôn giữ chiều cao của bản dài nhất để hàng nút bên dưới không xê dịch khi đổi.
      texts là chữ có sẵn trong code (đã an toàn), i là bản đang hiện; các bản kia ẩn, chỉ để giữ chỗ */
-  A.keepH = (i, texts) => `<p class="keep-h">${texts.map((t, k) => (k === i ? `<span>${t}</span>` : `<span aria-hidden="true">${t}</span>`)).join('')}</p>`;
+  A.keepH = (i, texts) => `<p class="keep-h grid [&>span]:[grid-area:1/1]">${texts.map((t, k) => (k === i ? `<span>${t}</span>` : `<span aria-hidden="true">${t}</span>`)).join('')}</p>`;
   /* Khối đầu trang dùng chung cho mọi trang học viên (docs/10 mục 7): 1 tiêu đề, tối đa 1 dòng mô tả (nội dung thật sự cần thì thêm 1 dòng ghi chú .ph-note), bé nhỏ bên trái, nút phụ (nếu có) bên phải.
      Không nhắc lại tên trang ở nhãn nhỏ phía trên; hướng dẫn phụ đặt ở chỗ dùng (nhãn nút, mẹo lần đầu, tour), không dồn vào đây.
      o: { title, sub (html đã an toàn), eyebrow, mood, lead (html thay cho bé, vd. vòng %), aside (html nút), tour, cls } */
-  A.pageHead = (o) => `<section class="card ph${o.cls ? ' ' + o.cls : ''}"${o.tour ? ` data-tour-at="${o.tour}"` : ''}>${o.lead != null ? o.lead : A.cam(o.mood || 'happy', 52)}<div class="ph-tx">${o.eyebrow ? `<div class="eyebrow">${o.eyebrow}</div>` : ''}<h2 class="ph-t">${o.title}</h2>${o.sub ? (o.sub.startsWith('<p class="keep-h">') ? o.sub.replace('<p class="keep-h">', '<p class="ph-sub keep-h">') : `<p class="ph-sub">${o.sub}</p>`) : ''}</div>${o.aside ? `<div class="ph-aside">${o.aside}</div>` : ''}</section>`;
+  A.pageHead = (o) => `<section class="card ph${o.cls ? ' ' + o.cls : ''}"${o.tour ? ` data-tour-at="${o.tour}"` : ''}>${o.lead != null ? o.lead : A.cam(o.mood || 'happy', 52)}<div class="ph-tx">${o.eyebrow ? `<div class="eyebrow">${o.eyebrow}</div>` : ''}<h2 class="ph-t">${o.title}</h2>${o.sub ? (o.sub.startsWith('<p class="keep-h grid [&>span]:[grid-area:1/1]">') ? o.sub.replace('<p class="keep-h grid [&>span]:[grid-area:1/1]">', '<p class="ph-sub keep-h grid [&>span]:[grid-area:1/1]">') : `<p class="ph-sub">${o.sub}</p>`) : ''}</div>${o.aside ? `<div class="ph-aside">${o.aside}</div>` : ''}</section>`;
   /* Khối mở đầu lớn cho các trang chính của học viên (22/12/2026, docs/10 mục "Ấn tượng"): một câu hoặc một con số thật to, MỘT nút đặc màu, bé to đứng ở mép khối.
      Mỗi trang chỉ một khối. o: { k (dòng nhỏ), t (câu to), s (một dòng phụ), mid (chặng đường, vòng %), cta (html nút chính), more (html lối phụ), mood, say (lời bé), tour, art (html thay bé), cls } . Chữ là html đã an toàn */
   /* Điểm một chữ số lẻ, dấu phẩy: 7, 3,5 */
   A.num1 = (n) => String(Math.round((+n || 0) * 10) / 10).replace('.', ',');
-  A.hz = (o) => `<section class="hz${o.cls ? ' ' + o.cls : ''}"${o.tour ? ` data-tour-at="${o.tour}"` : ''}><div class="hz-tx">${o.k ? `<div class="hz-k">${o.k}</div>` : ''}<h2 class="hz-t">${o.t}</h2>${o.s ? `<p class="hz-s">${o.s}</p>` : ''}${o.mid || ''}${o.cta || o.more ? `<div class="hz-a">${o.cta || ''}${o.more || ''}</div>` : ''}</div><div class="hz-be"${o.beTour ? ` data-tour-at="${o.beTour}"` : ''}>${o.say ? `<p class="hz-say">${o.say}</p>` : ''}${o.art || A.cam(o.mood || 'happy', 180)}</div>${o.wide || ''}</section>`;
+  A.hz = (o) => `<section class="hz${o.cls ? ' ' + o.cls : ''}"${o.tour ? ` data-tour-at="${o.tour}"` : ''}><div class="hz-tx pr-0 pl-9 py-8 flex flex-col justify-center items-start gap-3 min-w-0 max-640:px-4.5 max-640:py-5 max-640:gap-2.5">${o.k ? `<div class="hz-k flex flex-wrap items-center gap-y-2 gap-x-2.5 font-bold text-15 text-acI max-640:pr-22 max-640:text-14">${o.k}</div>` : ''}<h2 class="hz-t [&_small]:[font-size:.62em] [&_small]:font-bold [&_small]:text-ink2">${o.t}</h2>${o.s ? `<p class="hz-s m-0 text-16 text-ink2 max-w-[100ch]">${o.s}</p>` : ''}${o.mid || ''}${o.cta || o.more ? `<div class="hz-a flex flex-wrap items-center gap-3 mt-1.5 max-640:w-full max-640:gap-2">${o.cta || ''}${o.more || ''}</div>` : ''}</div><div class="hz-be"${o.beTour ? ` data-tour-at="${o.beTour}"` : ''}>${o.say ? `<p class="hz-say relative self-center max-w-52.5 -mr-2.5 ml-0 mt-0 mb-15 px-4 py-3 rounded-18 [border-bottom-right-radius:4px] bg-card text-15 leading-[1.45] max-1100:hidden">${o.say}</p>` : ''}${o.art || A.cam(o.mood || 'happy', 180)}</div>${o.wide || ''}</section>`;
   /* Chia trang dùng chung (docs/10 mục 20) cho mọi danh sách, bảng có thể dài: app học viên, trang quản trị, Cổng Mentor.
      A.pager(id, list, { per, key, admin }) → { rows, html, page, pages }. id: tên danh sách, duy nhất trên trang; key: bộ lọc / ô tìm đang dùng,
      đổi bộ lọc thì về trang 1; admin: nút kiểu trang quản trị; per: số mục mỗi trang (mặc định DISPLAY.perPage / perPageAdmin, sửa ở admin › Cỡ hiển thị).
@@ -33,7 +33,7 @@ window.App = window.App || {};
     const bc = o.admin ? 'qtr-btn ghost sm' : 'btn b-o btn-sm';
     const btn = (to, dis, inner, lab) => /* lab: nhãn đọc cho trình đọc màn hình */ `<button type="button" class="${bc} pgr-btn" data-pgr="${A.esc(id)}|${to}" data-pgd="${to > s.p ? 1 : -1}" aria-label="${A.esc(lab)}"${dis ? ' disabled' : ''}>${inner}</button>`;
     const prev = o.prev || T.pgPrev || 'Trước', next = o.next || T.pgNext || 'Sau';
-    const html = `<nav class="pgr${o.admin ? ' pgr-qtr' : ''}${o.out ? ' pgr-out' : ''}" aria-label="${A.esc(T.pgAria || 'Chia trang')}"><span class="pgr-r">${f(o.rangeT || T.pgRange || '{a}–{b} trong {n}', { a: a + 1, b: a + rows.length, n })}</span><span class="pgr-b">${btn(s.p - 1, !s.p, I.prev(15) + `<span>${A.esc(prev)}</span>`, T.pgPrevAria || 'Trang trước')}<span class="pgr-p">${f(o.pageT || T.pgPage || 'Trang {p}/{n}', { p: s.p + 1, n: pages })}</span>${btn(s.p + 1, s.p >= pages - 1, `<span>${A.esc(next)}</span>` + I.next(15), T.pgNextAria || 'Trang sau')}</span></nav>`;
+    const html = `<nav class="pgr${o.admin ? ' pgr-qtr px-4 py-2.5 [border-top:1px_solid_var(--line)]' : ''}${o.out ? ' pgr-out' : ''}" aria-label="${A.esc(T.pgAria || 'Chia trang')}"><span class="pgr-r">${f(o.rangeT || T.pgRange || '{a}–{b} trong {n}', { a: a + 1, b: a + rows.length, n })}</span><span class="pgr-b">${btn(s.p - 1, !s.p, I.prev(15) + `<span>${A.esc(prev)}</span>`, T.pgPrevAria || 'Trang trước')}<span class="pgr-p">${f(o.pageT || T.pgPage || 'Trang {p}/{n}', { p: s.p + 1, n: pages })}</span>${btn(s.p + 1, s.p >= pages - 1, `<span>${A.esc(next)}</span>` + I.next(15), T.pgNextAria || 'Trang sau')}</span></nav>`;
     return { rows, html, page: s.p, pages, used: !!s.t }; /* used: người dùng đã bấm chuyển trang (vd. giữ khối <details> đang mở) */
   };
   A.pagerGo = (b) => { const v = String((b && b.dataset.pgr) || ''), i = v.lastIndexOf('|'), id = v.slice(0, i); if (PG[id]) { PG[id].p = +v.slice(i + 1) || 0; PG[id].t = 1; } return id; };
@@ -558,7 +558,7 @@ window.App = window.App || {};
     if (tstPop) { tstPop._close(true); tstPop = null; } /* bấm liên tiếp: bỏ ngay cái cũ, không để 2 bong bóng chồng nhau */
     const p = document.createElement('div');
     p.className = 'tpop t-' + type; p.setAttribute('aria-hidden', 'true');
-    p.innerHTML = '<span class="tpop-ic">' + A.icon[TST_IC[type]](14) + '</span><span class="tpop-tx"></span>';
+    p.innerHTML = '<span class="tpop-ic flex-none w-5.5 h-5.5 rounded-[50%] grid place-items-center bg-[rgba(255,255,255,.12)]">' + A.icon[TST_IC[type]](14) + '</span><span class="tpop-tx"></span>';
     p.querySelector('.tpop-tx').textContent = msg;
     document.body.appendChild(p);
     const Z = tstZ(), bb = p.getBoundingClientRect(), w = bb.width, h = bb.height, M = 8; /* đo theo px màn hình, cùng hệ với clientX, innerWidth */
@@ -625,7 +625,7 @@ window.App = window.App || {};
     const t = document.createElement('div');
     t.className = 'toast t-' + type;
     const xl = UT.toastClose || 'Đóng thông báo';
-    t.innerHTML = '<span class="toast-ic" aria-hidden="true">' + A.icon[TST_IC[type]](16) + '</span><div class="toast-tx"></div>' + (o.action ? '<button type="button" class="toast-act"></button>' : '') + '<button type="button" class="toast-x" aria-label="' + A.esc(xl) + '" title="' + A.esc(xl) + '">' + A.icon.x(16) + '</button>';
+    t.innerHTML = '<span class="toast-ic flex-none w-7 h-7 rounded-[50%] grid place-items-center bg-card" aria-hidden="true">' + A.icon[TST_IC[type]](16) + '</span><div class="toast-tx flex-1 min-w-0 pt-0.75 wrap-anywhere"></div>' + (o.action ? '<button type="button" class="toast-act flex-none self-center [border:0] bg-card text-ink text-13 font-bold px-3 py-1.5 rounded-full cursor-pointer"></button>' : '') + '<button type="button" class="toast-x" aria-label="' + A.esc(xl) + '" title="' + A.esc(xl) + '">' + A.icon.x(16) + '</button>';
     t.querySelector('.toast-tx').textContent = msg;
     if (o.action) { const b = t.querySelector('.toast-act'); b.textContent = o.action.label; b.onclick = () => { close(); try { o.action.fn(); } catch (e) { /* bỏ qua */ } }; }
     let tm = 0, left = ms, at = 0, done = false;

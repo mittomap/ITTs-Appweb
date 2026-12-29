@@ -12,9 +12,9 @@ export function picF(p?: any, label?: any) {
     <>
       <div className="st-f wide">
         <label>{label}</label>
-        <div className="st-pics">
+        <div className="flex flex-wrap gap-1.5">
           {Object.keys(A.art || {}).map((k: any, iK: number) => (
-            <button key={iK} type="button" className={chuoi`st-pic${v === k ? ' on' : ''}`} data-sa="setv" data-sp={PA(p)} data-val={J(k)} title={k}>
+            <button key={iK} type="button" className={chuoi`st-pic w-16 h-12 border-[1.5px] border-line rounded-10 bg-soft p-0.5 cursor-pointer overflow-hidden [&.on]:border-red [&.on]:[box-shadow:0_0_0_2px_color-mix(in_srgb,var(--red)_25%,transparent)]${v === k ? ' on' : ''}`} data-sa="setv" data-sp={PA(p)} data-val={J(k)} title={k}>
               <Html h={A.art[k]()} />
             </button>
           ))}
@@ -48,11 +48,11 @@ export function table(p?: any, pg?: any) {
         {'Bảng '}
         <small>{'· chỗ trống ghi {{1}}, {{2}}… thêm chỗ trống thì ghi số mới, app tự đánh số lại. Hàng tên cột để trống thì không hiện'}</small>
       </label>
-      <div className="st-tbl" style={css(chuoi`--cols:${cols.map(() => '1fr').join(' ')}`)}>
-        <div className="st-tr st-th">
+      <div className="st-tbl flex flex-col gap-1.5 overflow-x-auto" style={css(chuoi`--cols:${cols.map(() => '1fr').join(' ')}`)}>
+        <div className="grid grid-cols-[18px_var(--cols)_32px] gap-1.5 items-center [min-width:max-content] font-semibold">
           <span />
           {cols.map((j: any, iK: number) => (
-            <span key={iK} className="st-thc">
+            <span key={iK} className="flex gap-0.5">
               <O
                 className="st-in"
                 data-sp={PA(p.concat('head', j))}
@@ -71,7 +71,7 @@ export function table(p?: any, pg?: any) {
         </div>
         <div data-dnd={PA(p.concat('rows'))}>
           {(pg.rows || []).map((r: any, i: any) => (
-            <div key={i} className="st-tr" data-di={i}>
+            <div key={i} className="grid grid-cols-[18px_var(--cols)_32px] gap-1.5 items-center [min-width:max-content]" data-di={i}>
               <span className="st-grip" draggable="true">
                 <Ic k="grip" />
               </span>
@@ -164,15 +164,15 @@ export function formThem(p?: any, pg?: any, k?: any, sub?: any) {
             {'Các câu cần ghép '}
             <small>· chọn mục đúng cho từng câu</small>
           </label>
-          <div className="st-grid" style={css('--cols:1.6fr 1fr')} data-dnd={PA(p.concat('items'))}>
-            <div className="st-gh">
+          <div className="flex flex-col gap-1.5" style={css('--cols:1.6fr 1fr')} data-dnd={PA(p.concat('items'))}>
+            <div className="st-gh grid grid-cols-[18px_var(--cols)_32px] gap-1.5 [align-items:start]">
               <span />
               <span>Câu</span>
               <span>Mục đúng</span>
               <span />
             </div>
             {(pg.items || []).map((x: any, i: any) => (
-              <div key={i} className="st-gr" data-di={i}>
+              <div key={i} className="st-gr grid grid-cols-[18px_var(--cols)_32px] gap-1.5 [align-items:start]" data-di={i}>
                 <span className="st-grip" draggable="true" title="Kéo để đổi thứ tự">
                   <Ic k="grip" />
                 </span>
@@ -252,7 +252,7 @@ export function formThem(p?: any, pg?: any, k?: any, sub?: any) {
               {'Đánh số trên hình '}
               <small>· bấm vào hình để thêm số, kéo số để dời chỗ</small>
             </label>
-            <div className="qx-map st-qxmap" data-qxmap={PA(p)}>
+            <div className="qx-map max-w-[520px] [cursor:crosshair]" data-qxmap={PA(p)}>
               <Html h={A.qt.picHTML(pg.pic)} />
               {(pg.pins || []).map((x: any, i: any) => (
                 <span key={i} className="qx-pin" style={css(chuoi`left:${+x[0] || 0}%;top:${+x[1] || 0}%`)}>

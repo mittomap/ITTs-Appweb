@@ -915,7 +915,7 @@
     },
     blockPublish(btn) {
       const L = errors();
-      A.dialog({ title: 'Còn ' + L.length + ' lỗi trong nội dung', html: `<p class="muted">Sửa hết lỗi trước khi xuất bản để học viên không gặp câu thiếu đáp án hay phần trống.</p><ul class="st-errl">${L.slice(0, 8).map((x) => `<li><a href="${x.href}"><b>${esc(x.where)}</b><span>${esc(x.m)}</span></a></li>`).join('')}</ul>${L.length > 8 ? `<p class="muted">… và ${L.length - 8} lỗi khác.</p>` : ''}`, ok: 'Đi sửa lỗi', cancel: 'Đóng', cls: 'dlg-md' }).then((ok) => { if (ok) A.loc.hash = L[0].href; });
+      A.dialog({ title: 'Còn ' + L.length + ' lỗi trong nội dung', html: `<p class="muted">Sửa hết lỗi trước khi xuất bản để học viên không gặp câu thiếu đáp án hay phần trống.</p><ul class="st-errl [list-style:none] p-0 mx-0 mt-2 mb-0 flex flex-col gap-1 [&_a:hover]:[outline:1.5px_solid_var(--amb)]">${L.slice(0, 8).map((x) => `<li><a href="${x.href}"><b>${esc(x.where)}</b><span>${esc(x.m)}</span></a></li>`).join('')}</ul>${L.length > 8 ? `<p class="muted">… và ${L.length - 8} lỗi khác.</p>` : ''}`, ok: 'Đi sửa lỗi', cancel: 'Đóng', cls: 'dlg-md' }).then((ok) => { if (ok) A.loc.hash = L[0].href; });
     }
   };
   if (/^#\/soan(\/|$)/.test(A.loc.hash) || (EMBED && !/^#\/./.test(A.loc.hash))) { if (EMBED && !/^#\/./.test(A.loc.hash)) A.loc.hash = '#/soan/khoa-hoc'; M.rerender(); }

@@ -158,7 +158,7 @@
   if (A.auth && A.auth.trial) window.addEventListener('DOMContentLoaded', () => { if ((A.RULES || {}).demoAccount === false) return A.auth.tryEnd(); /* admin tắt Tài khoản mẫu */
     ['showShop', 'checkout'].forEach((k) => { if (typeof A[k] === 'function') A[k] = leaveBuy; });
     /* Nút nổi luôn thấy (thanh trên cuộn theo trang): Đang dùng thử · Thoát */
-    const pill = document.createElement('div'); pill.className = 'try-pill'; pill.innerHTML = `<span class="try-dot" aria-hidden="true"></span><span>${esc(U('tryPill', 'Đang dùng thử'))}</span><button type="button" class="btn btn-sm b-link" data-tryend>${esc(U('tryPillX', 'Thoát'))}</button>`; document.body.appendChild(pill); });
+    const pill = document.createElement('div'); pill.className = 'try-pill'; pill.innerHTML = `<span class="w-2 h-2 rounded-[50%] bg-[color:var(--bac,#C2410C)] flex-none" aria-hidden="true"></span><span>${esc(U('tryPill', 'Đang dùng thử'))}</span><button type="button" class="btn btn-sm b-link" data-tryend>${esc(U('tryPillX', 'Thoát'))}</button>`; document.body.appendChild(pill); });
   if (A.auth && A.auth.guest) window.addEventListener('load', () => { let w = ''; try { w = sessionStorage.getItem('itts-thu-left') || ''; sessionStorage.removeItem('itts-thu-left'); } catch (e) { /* bỏ qua */ }
     if (w && A.toast) A.toast(U('tryLeftBuy', 'Bạn đã thoát bản dùng thử. Đây là học phí thật.')); });
 })(window.App);

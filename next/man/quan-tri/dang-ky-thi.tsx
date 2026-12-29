@@ -313,8 +313,8 @@ export function one(id?: any) {
           </button>
         </div>
       </div>
-      <div className="er-qtr-grid">
-        <div className="er-qtr-col">
+      <div className="er-qtr-grid grid grid-cols-[minmax(300px,1fr)_minmax(320px,1.3fr)] gap-4 [align-items:start] max-900:grid-cols-[1fr]">
+        <div className="flex flex-col gap-4">
           <section className="qtr-card">
             <h2>Học viên muốn</h2>
             <div className="er-kv">
@@ -334,11 +334,11 @@ export function one(id?: any) {
               </Chon>
             </label>
             {inp('place', 'Nơi thi', 'Ví dụ: Trường ĐH Sư phạm TP.HCM, 280 An Dương Vương')}
-            <div className="er-qtr-2">
+            <div className="grid grid-cols-[1fr_1fr] gap-2.5">
               {inp('date', 'Ngày thi', '', 'date')}
               {inp('time', 'Giờ, phòng thi', 'Ví dụ: 7:30, phòng 302')}
             </div>
-            <div className="er-qtr-2">
+            <div className="grid grid-cols-[1fr_1fr] gap-2.5">
               {inp('fee', 'Lệ phí thi', 'Ví dụ: 1.800.000đ')}
               {inp('sbd', 'Số báo danh')}
             </div>

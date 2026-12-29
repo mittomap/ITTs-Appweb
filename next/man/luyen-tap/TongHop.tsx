@@ -20,7 +20,7 @@ function Thanh({ H }: { H: MayTongHop }) {
     if (on) n.scrollLeft = on.offsetLeft - n.offsetLeft - 40;
   }, [at]);
   return (
-    <header className="exam-bar mx-bar">
+    <header className="exam-bar mx-bar max-900:flex-wrap">
       <div className="row" style={{ gap: 12 }}>
         {at < 0 ? (
           <a className="ib" href={A.url.kho(A.examOf(P))} aria-label="Thoát bài luyện">
@@ -37,7 +37,7 @@ function Thanh({ H }: { H: MayTongHop }) {
         </div>
       </div>
       {at < 0 && !Object.keys(H.bai().p).length ? null : (
-        <nav className="mk-steps" aria-label="Các phần của đề" ref={day}>
+        <nav className="mk-steps flex items-center gap-1.5 flex-wrap ml-auto mr-3 max-860:order-3 max-860:w-full max-860:m-0 max-480:[&:has(>.mk-step:nth-of-type(5))]:gap-1 max-480:[&:has(>.mk-step:nth-of-type(5))]:flex-nowrap max-480:[&:has(>.mk-step:nth-of-type(5))]:overflow-x-auto max-480:[&:has(>.mk-step:nth-of-type(5))]:[scrollbar-width:none] max-480:[&:has(>.mk-step:nth-of-type(5))]:min-w-0" aria-label="Các phần của đề" ref={day}>
           {B.map((b, i) => {
             const xong = H.xong(i) && !H.boQua(i);
             return (
@@ -86,7 +86,7 @@ function DanhSachPhan({ H }: { H: MayTongHop }) {
     <div className="exam" style={cot(760)}>
       <div className="stack">
         {het ? (
-          <section className="card pad score rl-score mx-res">
+          <section className="card pad score rl-score mx-res [&>div:first-child]:flex-none">
             <div>
               <Be mood={!n || r / n >= 0.7 ? 'happy' : r / n >= 0.5 ? 'think' : 'sad'} s={72} />
             </div>
@@ -99,9 +99,9 @@ function DanhSachPhan({ H }: { H: MayTongHop }) {
                     <small style={{ fontSize: 20, color: 'var(--mute)' }}>{'/' + n}</small>
                   </div>
                   {tuCham ? <p className="muted">{t('mixResult', { dung: r, tong: n })}</p> : null}
-                  {bo ? <p className="mx-weak">{t('mixSkipped', { n: bo })}</p> : null}
+                  {bo ? <p className="mx-0 mt-2 mb-0">{t('mixSkipped', { n: bo })}</p> : null}
                   {yeu >= 0 ? (
-                    <p className="mx-weak">
+                    <p className="mx-0 mt-2 mb-0">
                       <b>{t('mixWeak', { phan: H.nhan(yeu) })}</b>
                     </p>
                   ) : null}
@@ -123,13 +123,13 @@ function DanhSachPhan({ H }: { H: MayTongHop }) {
               <h2>{P.title}</h2>
               <p className="muted">{P.desc}</p>
               {cu ? (
-                <p className="mx-weak">
+                <p className="mx-0 mt-2 mb-0">
                   <b>{t('mixLast', { diem: cu.score10!.toFixed(1) })}</b>
                 </p>
               ) : null}
             </>
           )}
-          <div className="mx-list">
+          <div className="mx-list flex flex-col gap-2">
             {B.map((b, i) => {
               const m = A.skMeta(b.skill),
                 s = H.diem(i);
@@ -146,7 +146,7 @@ function DanhSachPhan({ H }: { H: MayTongHop }) {
                   <span className="ico" style={{ background: m.tint, color: m.color }}>
                     <Icon ve={m.icon} s={18} />
                   </span>
-                  <span className="mx-t">
+                  <span className="flex-1 min-w-0 flex flex-col gap-0.5 max-480:flex-[1_1_calc(100%_-_48px)] [&_small]:text-13 [&_small]:text-mute">
                     <b>{b.title || m.name}</b>
                     <small>{`${m.name} · ${b.qs ? A.soYDe(b.qs) + ' câu' : b.stages ? b.stages.length + ' câu nói' : 'Từ ' + b.min + ' từ'}`}</small>
                   </span>
@@ -156,12 +156,12 @@ function DanhSachPhan({ H }: { H: MayTongHop }) {
             })}
           </div>
           {het ? null : (
-            <p className="muted mx-note">
+            <p className="muted flex gap-2 text-14 m-0 [&_svg]:flex-none [&_svg]:mt-0.5">
               <Icon ve="info" s={15} />
               <span>{t('mixNote') + (tuCham ? ' ' + t(B.every((b) => b.skill === 'writing') ? 'mixNoteViet' : B.every((b) => b.skill === 'speaking') ? 'mixNoteNoi' : 'mixNoteOwn') : '')}</span>
             </p>
           )}
-          <div className="row mx-acts">
+          <div className="row mx-acts gap-2.5 flex-wrap justify-end">
             {het ? (
               <>
                 {A.wbook && !(A.auth && A.auth.guest) ? <Html h={A.wbook.link('p', P.id)} /> : null}
@@ -191,7 +191,7 @@ function DanhSachPhan({ H }: { H: MayTongHop }) {
 function ChanPhan({ H }: { H: MayTongHop }) {
   const k = H.ke();
   return (
-    <div className="mk-foot mx-foot">
+    <div className="mk-foot flex gap-2.5 items-center justify-end flex-wrap px-0 py-1.5 mx-foot">
       <button className="btn b-o" data-act="again" onClick={H.phan!.lamLai}>
         {t('mixRedoPart')}
       </button>
@@ -215,7 +215,7 @@ export function TongHop({ H }: { H: MayTongHop }) {
             tren: (
               <>
                 <Thanh H={H} />
-                <div className={'mx-h' + (b.passage || b.skill === 'writing' ? '' : ' mx-one')}>
+                <div className={'mx-h' + (b.passage || b.skill === 'writing' ? '' : ' max-w-[calc(820px_+_2*clamp(16px,calc(3vw_*_var(--vf,1)),32px))]')}>
                   <h2>{`${t('mixPartNo', { n: at + 1, tong: B.length })} · ${b.title || H.tenKyNang(at)}`}</h2>
                   {b.note ? <p className="muted">{b.note}</p> : null}
                 </div>

@@ -48,11 +48,11 @@ function DongPhan({ M, s, si, pi }: { M: MayBaiHoc; s: BuoiHoc; si: number; pi: 
       onClick={() => (day ? M.chonPhan(pi) : M.sangBai(s, pi))}
     >
       <span className="dot">{dat ? <Icon ve="check" s={16} /> : pi + 1}</span>
-      <span className="l-tx">
-        <span className="part-k">
+      <span className="l-tx flex flex-col gap-1 flex-1">
+        <span className="text-12 font-bold tracking-[.4px] uppercase text-mute">
           {`Phần ${pi + 1} `}
           <LoaiPhan p={p} />
-          {p.them ? <em className="ptype pt-them">{A.uiTx('lsThem')}</em> : null}
+          {p.them ? <em className="ptype not-italic inline-flex items-center px-2 py-0.25 rounded-full text-12 font-bold tracking-[.02em] normal-case [vertical-align:1px] ml-1 text-[color:var(--pc)] bg-[color:var(--pb)] pt-them">{A.uiTx('lsThem')}</em> : null}
         </span>
         <span className="t">
           <b>{p.title}</b>
@@ -90,8 +90,8 @@ function MucCuoi({ M }: { M: MayBaiHoc }) {
       onClick={() => M.chonPhan(NP)}
     >
       <span className="dot">{st === 'passed' ? <Icon ve="check" s={16} /> : <Icon ve={H ? 'clip' : 'pen'} s={H ? 15 : 14} />}</span>
-      <span className="l-tx">
-        <span className="part-k">{chu('lsEndK', 'Cuối bài học')}</span>
+      <span className="l-tx flex flex-col gap-1 flex-1">
+        <span className="text-12 font-bold tracking-[.4px] uppercase text-mute">{chu('lsEndK', 'Cuối bài học')}</span>
         <span className="t">
           <b>{tenCuoi(M)}</b>
         </span>
@@ -122,11 +122,11 @@ function DongBai({ M, s, si }: { M: MayBaiHoc; s: BuoiHoc; si: number }) {
     H = A.hw && mo && (st.done || st.doneN >= st.total) && !day ? A.hw.nav(s) : null; /* buổi khác đã học xong mà còn bài chưa nộp */
   return (
     <div className={'ses' + (xo ? ' open' : '') + (day ? ' here' : '')}>
-      <button className={'ses-h st-' + tt} data-ses={s.id} aria-expanded={xo} aria-disabled={mo ? undefined : true} onClick={() => M.chonBai(s)}>
+      <button className={'ses-h flex items-center gap-3 w-full px-4 py-3.5 [border:0] bg-card text-left text-ink st-' + tt} data-ses={s.id} aria-expanded={xo} aria-disabled={mo ? undefined : true} onClick={() => M.chonBai(s)}>
         <span className={'pring ' + tt} style={kieu({ '--p': mo ? st.prog : 0 })}>
           <span>{tt === 'passed' ? <Icon ve="check" s={16} /> : st.prog + '%'}</span>
         </span>
-        <span className="l-tx">
+        <span className="l-tx flex flex-col gap-1 flex-1">
           <span className="k">
             {'Bài ' + s.no}
             {day ? (
@@ -190,7 +190,7 @@ function DongChang({ M, c, trong }: { M: MayBaiHoc; c: KhoaHoc; trong: ReactNode
         onClick={() => M.batChang(c.id, nay)}
       >
         <Html h={A.oChang(theo, nay)} />
-        <span className="stg-t">
+        <span className="flex-1 min-w-0">
           <b>
             {tenChang(c)}
             {A.nguonChang ? <Html h={' ' + A.nguonChang(theo)} /> : null}
@@ -220,18 +220,18 @@ function DongChang({ M, c, trong }: { M: MayBaiHoc; c: KhoaHoc; trong: ReactNode
       ) : null}
       {/* Xem bài của tốc độ, chặng khác chỗ đang theo: có nút đổi hẳn sang đó, để Trang chủ, Lộ trình theo cùng. Làm thử một bài thì chỗ đang theo không đổi */}
       {mo && dangHoc && xem.id !== theoId && A.startValid(xem.exam, xem.id) && A.courseAccess(xem.id) === 'on' && A.courseDoneN(xem) < A.courseTotalN(xem) ? (
-        <div className="stg-ch">
+        <div className="stg-ch px-2.5 pt-1.5 pb-1">
           <button type="button" className="btn btn-sm b-o" data-stghoc={xem.id} onClick={() => M.hocChang(xem)}>
             {t(A.gocChang(dangHoc) === c ? 'spPick' : 'stPick')}
           </button>
         </div>
       ) : null}
       {!mo ? null : day ? (
-        <div className="stg-b" id={'stg-' + c.id}>
+        <div className="stg-b pr-2.5 pl-7.5 pt-2 pb-2.5" id={'stg-' + c.id}>
           {trong}
         </div>
       ) : (
-        <div className="stg-l" id={'stg-' + c.id}>
+        <div className="stg-l flex flex-col pr-0 pl-7.5 pt-1 pb-2" id={'stg-' + c.id}>
           {bai.map((s, i) => {
             const xong = A.sessionStats(s).done;
             return A.sessionUnlocked(i, bai) ? (
@@ -279,13 +279,13 @@ export function MucLuc({ M }: { M: MayBaiHoc }) {
       ))}
       {UP.slice(0, 3).map((u) => (
         <div className="ses" key={'up' + u.no}>
-          <div className="ses-h st-locked" aria-disabled="true">
+          <div className="ses-h flex items-center gap-3 w-full px-4 py-3.5 [border:0] bg-card text-left text-ink st-locked" aria-disabled="true">
             <span className="pring locked">
               <span>
                 <Icon ve="lock" s={14} />
               </span>
             </span>
-            <span className="l-tx">
+            <span className="l-tx flex flex-col gap-1 flex-1">
               <span className="k">{`Bài ${u.no} · Sắp mở`}</span>
               <span className="t">{u.title}</span>
               <span className="m">{u.focus}</span>
@@ -303,7 +303,7 @@ export function MucLuc({ M }: { M: MayBaiHoc }) {
           '<div class="l-grip" role="separator" aria-orientation="vertical" aria-valuenow="320" aria-valuemin="0" aria-valuemax="560" tabindex="0" aria-label="Bấm để thu gọn hoặc mở mục lục, kéo để đổi độ rộng" title="Bấm để thu gọn/mở · kéo để đổi độ rộng"><i></i></div>'
         }
       />
-      <button className="l-toggle" data-act="navtoggle" aria-expanded={M.moMucLuc} onClick={M.batMucLuc}>
+      <button className="l-toggle hidden max-860:flex max-860:items-center max-860:justify-between max-860:gap-3 max-860:w-full max-860:px-4 max-860:py-3 max-860:[border:0] max-860:bg-card max-860:text-left max-860:text-ink max-640:px-3.5 max-640:py-2" data-act="navtoggle" aria-expanded={M.moMucLuc} onClick={M.batMucLuc}>
         <span>
           <span className="k">{`Bài ${S.no} › ${M.cuoiBai ? tenCuoi(M) : `Phần ${M.L.part + 1}: ${M.phan.name}`}`}</span>
           <b>Nội dung khóa học</b>
@@ -312,9 +312,9 @@ export function MucLuc({ M }: { M: MayBaiHoc }) {
           <MuiXuong />
         </span>
       </button>
-      <div className="l-panel">
+      <div className="l-panel sticky top-[var(--rl-top,69px)] max-h-[calc(100vh_*_var(--vf,1)_-_var(--rl-top,69px))] overflow-y-auto max-860:hidden max-860:static max-860:max-h-none max-860:[border-top:1px_solid_var(--line)]">
         <div className="h">
-          <div className="l-hd">
+          <div className="l-hd flex items-center justify-between gap-y-2 gap-x-3 flex-wrap">
             <b>{ky ? t('ckTitle', { kythi: ky.exam }) : 'Khóa ' + (A.courseName(khoa) || 'khóa học')}</b>
           </div>
           <small>
@@ -326,7 +326,7 @@ export function MucLuc({ M }: { M: MayBaiHoc }) {
           </small>
         </div>
         {ky ? CH.map((c) => <DongChang key={c.id} M={M} c={c} trong={trong} />) : trong}
-        <div className="l-foot">
+        <div className="flex flex-col gap-3 px-4 py-3.5 [border-top:1px_solid_var(--line)]">
           <Html h={A.tiengSw()} />
           <CongTacDoc xong={M.veBai} />
           {khach ? null : (
@@ -362,7 +362,7 @@ export function MucLuc({ M }: { M: MayBaiHoc }) {
             </span>
           </div>
         </div>
-        <p className="l-rule">
+        <p className="mx-4.5 mt-3.5 mb-4.5 text-12 text-mute flex gap-1.5 items-center">
           <Icon ve="bulb" s={13} />
           {' ' +
             (moHet

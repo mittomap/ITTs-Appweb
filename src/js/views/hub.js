@@ -35,7 +35,7 @@
     if (F) L.push(['#/bai-giao', 'check', T(F.again ? 'hbHwBack' : 'hbHwNew', { ai: F.by || 'The Tutors' }), esc(F.tt || '') + (F.sc != null ? ' · ' + esc(A.hw.num(F.sc)) + '/' + esc(A.hw.num(F.max)) : ''), F.sid, F.tid]);
     if (H.todo || H.sent) L.push(['#/bai-giao', 'pen', T('hbHwT'), hwText(H)]);
     if (W.n) L.push([W.url, 'redo', T('hbWrongT'), T('hbWrongN', { n: W.n })]);
-    return L.length || mentor ? `<div class="f-open-g hb-todo">${L.map((x) => `<a class="card gt-s hm-m" href="${x[0]}"${x[4] ? ` data-hwgo="${esc(x[4])}" data-hwt="${esc(x[5] || '')}"` : ''}><span class="gt-s-ic">${icon[x[1]](20)}</span><span><b>${x[2]}</b><small>${x[3]}</small></span>${icon.next(16)}</a>`).join('')}${mentor || ''}</div>` : ''; };
+    return L.length || mentor ? `<div class="f-open-g grid [grid-auto-flow:column] [grid-auto-columns:1fr] gap-2.5 max-860:[grid-auto-flow:row] max-860:grid-cols-[1fr_1fr] hb-todo">${L.map((x) => `<a class="card gt-s hm-m [&_b]:inline-flex [&_b]:items-center [&_b]:gap-2" href="${x[0]}"${x[4] ? ` data-hwgo="${esc(x[4])}" data-hwt="${esc(x[5] || '')}"` : ''}><span class="gt-s-ic">${icon[x[1]](20)}</span><span><b>${x[2]}</b><small>${x[3]}</small></span>${icon.next(16)}</a>`).join('')}${mentor || ''}</div>` : ''; };
 
   /* ---------- Đơn đã báo chuyển khoản, chờ trung tâm xác nhận (Trang chủ, Khóa học, Hồ sơ) ----------
      Quá một ngày thì nói thẳng là lâu hơn thường lệ và đưa đủ hai lối hỏi: Zalo kèm mã đơn, gọi hotline. Giờ xác nhận đơn: admin › Thông tin trung tâm (CONTACT.hours), trống thì không ghi giờ */
@@ -44,7 +44,7 @@
   A.ordFor = (exam) => (guest() || !exam || !A.ordWaits ? null : A.ordWaits().filter((w) => !w.off && w.said && ((w.snap || {}).items || []).some((x) => x.cid && (A.findCourse(x.cid) || {}).exam === exam)).pop() || null);
   A.ordCard = () => { if (guest()) return ''; const w = A.ordSaid(), off = (A.ordOffs ? A.ordOffs() : []).pop(), C = A.contact(), tel = String(C.hotline || '').replace(/[^\d+]/g, ''), p = (n) => String(n).padStart(2, '0');
     const zalo = (o, r) => (A.zaloNo && A.zaloNo() ? `<button type="button" class="btn btn-sm ${r ? 'b-r' : 'b-o'}" data-ordzalo="${esc(o.oid)}">${icon.zalo(16)} ${T('ordWaitZalo')}</button>` : ''), call = tel ? `<a class="btn btn-sm b-o" href="tel:${esc(tel)}">${T('hbCall')} ${esc(C.hotline)}</a>` : '', no = (o) => `<small class="muted">${T('ordNo', { ma: o.oid })}${o.tot ? ' · ' + A.money(o.tot) : ''}</small>`;
-    const box = (o, t, s, btn) => `<section class="card pad od-w" role="status"><span class="gt-s-ic" aria-hidden="true">${icon.clock(20)}</span><div class="od-tx"><h2>${t}</h2><p>${s}</p>${no(o)}</div><div class="od-a">${btn}</div></section>`;
+    const box = (o, t, s, btn) => `<section class="card pad od-w grid grid-cols-[auto_1fr_auto] gap-y-1.5 gap-x-3.5 items-center bg-acT max-759:grid-cols-[auto_1fr] [&_p]:mx-0 [&_p]:mt-1 [&_p]:mb-0.5" role="status"><span class="gt-s-ic" aria-hidden="true">${icon.clock(20)}</span><div class="od-tx"><h2>${t}</h2><p>${s}</p>${no(o)}</div><div class="od-a">${btn}</div></section>`;
     const x = off && !w ? box(off, T('ordOffT'), +off.back > 0 || +off.got > 0 ? esc(A.ordOffMore(off).trim()) : T('ordOffS') + esc(A.ordOffMore(off)), `${zalo(off, 1)}${call}<button type="button" class="btn btn-sm b-link" data-ordhid="${esc(off.oid)}">${T('ordOffX')}</button>`) : '';
     if (!w) return x;
     const d = new Date(w.said), late = Date.now() - w.said > 864e5, see = `<button type="button" class="btn btn-sm b-link" data-ordwait="${esc(w.oid)}">${T('ordSee')}</button>`, thieu = +w.got > 0 && w.tot > w.got ? w.tot - w.got : 0;
@@ -53,7 +53,7 @@
 
   /* ---------- Hộp Trợ giúp, hộp Thêm ---------- */
   const item = (href, ic, t, s, x) => `<${href ? 'a' : 'button type="button"'} class="hb-row" ${href ? `href="${esc(href)}"${/^https/.test(href) ? ' target="_blank" rel="noopener"' : ''}` : ''} data-dlg="${x || 0}"><span class="hw-ic" aria-hidden="true">${ic}</span><span class="hb-tx"><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span>${icon.next(16)}</${href ? 'a' : 'button'}>`;
-  const sheet = (title, L) => A.dialog({ title, cls: 'dlg-hub', html: `<div class="hb-l">${L.filter(Boolean).join('')}</div>` });
+  const sheet = (title, L) => A.dialog({ title, cls: 'dlg-hub', html: `<div class="flex flex-col gap-1.5 w-full">${L.filter(Boolean).join('')}</div>` });
   const contactRows = () => { const C = A.contact(), tel = String(C.hotline || '').replace(/[^\d+]/g, ''), z = String(C.zalo || '').replace(/\D/g, '');
     return [z ? item('', icon.zalo(18), T('hbZalo'), esc(C.zalo), 'zalo') : '', tel ? item('tel:' + tel, icon.phone ? icon.phone(18) : icon.user(18), T('hbCall'), esc(C.hotline)) : '']; };
   A.helpSheet = () => { const ttl = document.title.split(' – ')[0].split(' · ')[0];

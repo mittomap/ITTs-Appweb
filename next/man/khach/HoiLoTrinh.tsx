@@ -104,7 +104,7 @@ export function traLoi(k: string, v: string, nut: Element | null) {
 /* ---------- Các lựa chọn của một câu ---------- */
 function LuaChonTo({ k, ds, nay }: { k: string; ds: LuaChon[]; nay: string | number }) {
   return (
-    <div key={k} className="gx-opts" role="radiogroup">
+    <div key={k} className="gx-opts grid gap-2.5 can-hover:[&>button:hover]:bg-soft2 [&>button:active]:[transform:translateY(1px)]" role="radiogroup">
       {ds.map(([v, ten, phu]) => (
         <button key={v} type="button" role="radio" data-gf={k} data-gv={v} aria-checked={String(nay) === String(v)} onClick={(e) => traLoi(k, String(v), e.currentTarget)}>
           <span>
@@ -128,11 +128,11 @@ function CauKyThi({ X }: { X: TrangThai }) {
             .map(([ten, ex, dau]): LuaChon => [ex + ' ' + dau, ten, U('gxSug', 'Gợi ý: {v}', { v: ex + (dau ? ' ' + dau : '') })])}
           nay=""
         />
-        <p className="gx-hint">
+        <p className="text-[14.5px] text-mute mx-0 mt-3.5 mb-0">
           {U('gfWhyHint', 'Mỗi nơi có yêu cầu riêng, bạn nên hỏi lại nơi nhận chứng chỉ.') + (A.zaloNo() ? ' ' : '')}
           {A.zaloNo() ? <NutZalo cls="btn b-link" chu={U('gfWhyZalo', 'Hỏi tư vấn viên qua Zalo')} /> : null}
         </p>
-        <div className="gx-nav">
+        <div className="flex justify-between gap-2.5 mt-4.5">
           <button type="button" className="btn btn-sm b-o" data-gf="exam" data-gv="" onClick={(e) => traLoi('exam', '', e.currentTarget)}>
             <Icon ve="prev" s={14} />
             {' ' + U('gfPrev', 'Câu trước')}
@@ -170,13 +170,13 @@ function CauNgayThi({ X }: { X: TrangThai }) {
       <LuaChonTo k="when" ds={K().mocNgay(X.when)} nay={X.when || (theoNgay && X.f.wd ? 'date' : '')} />
       {theoNgay && (X.f.wd || X.when === 'date') ? (
         <div className="gx-date">
-          <input type="date" className="gl-date" id="gx-date" defaultValue={X.S.date || ''} min={A.today()} aria-label={U('gxDateL', 'Ngày thi')} />
+          <input type="date" className="text-16 min-h-11 px-3 py-0 rounded-12 border-[1.5px] border-line bg-card text-ink max-w-65" id="gx-date" defaultValue={X.S.date || ''} min={A.today()} aria-label={U('gxDateL', 'Ngày thi')} />
           <button type="button" className="btn b-r" data-gxdate="" onClick={(e) => dung(e.currentTarget)}>
             {U('gxDateB', 'Dùng ngày này')}
           </button>
         </div>
       ) : null}
-      <p className="gx-hint">{(G().hint || {}).when || ''}</p>
+      <p className="text-[14.5px] text-mute mx-0 mt-3.5 mb-0">{(G().hint || {}).when || ''}</p>
     </>
   );
 }
@@ -194,16 +194,16 @@ function BaiKiemTra() {
     veLai(nut);
   };
   return (
-    <div className="gf-test" aria-live="polite">
-      <div className="gf-th">
+    <div className="gf-test grid gap-3" aria-live="polite">
+      <div className="flex justify-between gap-2.5 items-baseline">
         <b>{U('gfTestT', 'Kiểm tra trình độ')}</b>
         <span className="muted">{U('gfTestN', 'Câu {i}/{n}', { i: t.i + 1, n: QS.length })}</span>
       </div>
-      <i className="gf-bar">
+      <i className="gf-bar block h-1.5 [border-radius:99px] bg-soft overflow-hidden motion-reduce:[&_b]:[transition:none]">
         <b style={{ width: Math.round((t.i / QS.length) * 100) + '%' }} />
       </i>
-      <p className="gf-q">{q.q}</p>
-      <div key={t.i} className="gl-opts gf-opts" role="radiogroup">
+      <p className="m-0 text-[16.5px] leading-[1.5] font-medium">{q.q}</p>
+      <div key={t.i} className="gl-opts gf-opts grid grid-cols-[minmax(0,1fr)]" role="radiogroup">
         {(t.perm[t.i] || q.o.map((_, j) => j)).map((j) => (
           <button key={j} type="button" role="radio" data-gfa={j} aria-checked={t.ans[t.i] === j} onClick={(e) => chon(j, false, e.currentTarget)}>
             {q.o[j]}
@@ -215,7 +215,7 @@ function BaiKiemTra() {
           {U('gfEnd', 'Xem kết quả')}
         </button>
       ) : null}
-      <div className="gf-tf">
+      <div className="gf-tf flex justify-between items-center gap-2.5 flex-wrap">
         {t.i ? (
           <button
             type="button"
@@ -235,7 +235,7 @@ function BaiKiemTra() {
         )}
         <button
           type="button"
-          className="btn b-link gf-sub"
+          className="btn b-link gf-sub text-mute font-medium underline [text-underline-offset:3px]"
           data-gfquit=""
           onClick={(e) => {
             D.luu(null);
@@ -260,8 +260,8 @@ function KetQuaKiemTra({ X }: { X: TrangThai }) {
     vua = K().de.vua(),
     cauVua: CauKiemTra[] = vua && vua.ex === X.ex ? K().de.cau(vua.ex, vua.set) : [];
   return (
-    <div className="gx-tres" role="status">
-      <span className="gx-tres-ic">
+    <div className="gx-tres flex gap-3 items-start bg-grnT rounded-14 px-4 py-3.5 mx-0 mt-0 mb-3.5 [&_b]:text-16 [&_p]:mx-0 [&_p]:mt-1 [&_p]:mb-2.5" role="status">
+      <span className="flex-none w-8.5 h-8.5 rounded-[50%] bg-white grid place-items-center text-grnI">
         <Icon ve="check" s={20} />
       </span>
       <div>
@@ -284,7 +284,7 @@ function KetQuaKiemTra({ X }: { X: TrangThai }) {
           </p>
         )}
         {vua ? <CauSaiKiemTra ds={cauVua} ans={vua.ans} /> : null}
-        <div className="gx-tres-b">
+        <div className="flex flex-wrap gap-2">
           <button type="button" className="btn b-r gx-solid" data-gxstep={X.left[0] || 'res'} onClick={(e) => diToi(X.left[0] || 'res', e.currentTarget)}>
             {(khac ? U('gxTestUse', 'Theo bài kiểm tra: {muc}', { muc: X.S.tested }) : U('gxTestGo', 'Dùng mức này, đi tiếp')) + ' '}
             <Icon ve="next" s={16} />
@@ -319,7 +319,7 @@ function CauTrinhDo({ X }: { X: TrangThai }) {
               veLai(e.currentTarget);
             }}
           >
-            <span className="gx-test-ic">
+            <span className="gx-test-ic flex-none w-11 h-11 rounded-12 bg-card grid place-items-center text-redI">
               <Icon ve="test" s={22} />
             </span>
             <span>
@@ -332,11 +332,11 @@ function CauTrinhDo({ X }: { X: TrangThai }) {
             </span>
             <Icon ve="next" s={18} />
           </button>
-          <p className="gx-or">{U('gxOr', 'Hoặc bạn tự chọn')}</p>
+          <p className="text-14 text-mute mx-0 mt-4.5 mb-2.5 font-semibold">{U('gxOr', 'Hoặc bạn tự chọn')}</p>
         </>
       ) : null}
       <LuaChonTo k="now" ds={X.LD.map((l): LuaChon => [l[0], l[1]])} nay={X.now} />
-      {daLam ? <p className="gx-hint">{U('gfTestHint', 'Bài này chưa kiểm tra Nghe, Nói, Viết.')}</p> : null}
+      {daLam ? <p className="text-[14.5px] text-mute mx-0 mt-3.5 mb-0">{U('gfTestHint', 'Bài này chưa kiểm tra Nghe, Nói, Viết.')}</p> : null}
     </>
   );
 }
@@ -359,10 +359,10 @@ function MotCau({ X }: { X: TrangThai }): [string, ReactNode] {
 function LoTrinhDan({ X }: { X: TrangThai }) {
   if (!X.ex)
     return (
-      <div className="gx-pv gx-pv0">
+      <div className="gx-pv bg-[color:var(--gxP)] rounded-22 p-[clamp(20px,2.4vw,30px)] gx-pv0">
         <div className="gx-eb">{U('gxPvT', 'Lộ trình của bạn sẽ hiện ở đây')}</div>
         <p>{U('gxPvS', 'Bạn trả lời đến đâu, các chặng, thời gian và học phí hiện ra đến đó.')}</p>
-        <ol className="gx-legs gx-skel" aria-hidden="true">
+        <ol className="gx-legs [list-style:none] mx-0 mt-0 mb-3 p-0 [&_li:first-child]:[border-top:0] [&_li]:opacity-55" aria-hidden="true">
           {[1, 2, 3].map((i) => (
             <li key={i}>
               <i>{i < 3 ? i : <Icon ve="timer" s={13} />}</i>
@@ -371,7 +371,7 @@ function LoTrinhDan({ X }: { X: TrangThai }) {
             </li>
           ))}
         </ol>
-        <div className="gx-bub">
+        <div className="gx-bub flex gap-2.5 items-center bg-card rounded-16 pr-3.5 pl-2 py-2 [box-shadow:0_10px_24px_-10px_rgba(60,30,12,.35)] text-14 max-w-80 mr-0 ml-4 -mt-6.5 mb-0 relative">
           <Hinh mood="hi" s={40} />
           <span>
             <TenBe />
@@ -401,9 +401,9 @@ function LoTrinhDan({ X }: { X: TrangThai }) {
       : U('gxPvHpd', 'Thời gian sẽ hiện khi bạn chọn giờ học mỗi ngày.');
   }
   return (
-    <div className="gx-pv">
+    <div className="gx-pv bg-[color:var(--gxP)] rounded-22 p-[clamp(20px,2.4vw,30px)]">
       <div className="gx-eb">{U('gfResT', 'Lộ trình {kythi} {dau} của bạn', { kythi: X.ex, dau: X.goal || '' })}</div>
-      <ol className="gx-legs">
+      <ol className="gx-legs [list-style:none] mx-0 mt-0 mb-3 p-0 [&_li:first-child]:[border-top:0]">
         {L.map(([id, w], i) => (
           <li key={id} className={X.now ? undefined : 'dim'}>
             <i>{id === 'mock' ? <Icon ve="timer" s={13} /> : i + 1}</i>
@@ -419,7 +419,7 @@ function LoTrinhDan({ X }: { X: TrangThai }) {
 
 /* thoát tư vấn: câu trả lời vẫn giữ, trang chủ có nút Xem tiếp */
 const Thoat = () => (
-  <a className="btn btn-sm b-link gx-exit" href="#/">
+  <a className="btn btn-sm b-link gx-exit inline-flex items-center gap-1.5 mr-0 -ml-2 mt-0 mb-2 text-ink2 font-semibold" href="#/">
     <Icon ve="x" s={14} />
     {' ' + U('gxExit', 'Về trang chủ')}
   </a>
@@ -454,7 +454,7 @@ function HoiLoTrinh() {
         <Html h={A.earlyBanner()} />
         <div className="gx-top">
           <Thoat />
-          <div className="gx-steps">
+          <div className="gx-steps flex gap-1.5 mx-0 mt-0 mb-3.5 [&_button:focus-visible]:[outline:2px_solid_var(--red)] [&_button:focus-visible]:[outline-offset:3px]">
             {BUOC.map((b, i) => (
               <NutBuoc key={b} b={b} i={i} />
             ))}
@@ -472,11 +472,11 @@ function HoiLoTrinh() {
   return (
     <>
       <Html h={A.earlyBanner()} />
-      <div className="gx-ask">
-        <section className="gx-qcol" aria-live="polite">
+      <div className="gx-ask grid grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)] gap-[clamp(24px,4vw,56px)] [align-items:start] pt-[clamp(8px,2vw,24px)] max-900:grid-cols-[1fr]">
+        <section className="gx-qcol min-w-0 max-w-[620px]" aria-live="polite">
           <Thoat />
           <div
-            className="gx-steps"
+            className="gx-steps flex gap-1.5 mx-0 mt-0 mb-3.5 [&_button:focus-visible]:[outline:2px_solid_var(--red)] [&_button:focus-visible]:[outline-offset:3px]"
             role="progressbar"
             aria-valuemin={1}
             aria-valuemax={BUOC.length}
@@ -488,7 +488,7 @@ function HoiLoTrinh() {
           <DaChon X={X} nay={X.step} bam={diToi} />
           {X.testing ? null : (
             <>
-              <div className="gx-askbe">
+              <div className="gx-askbe flex items-center gap-2.5 mx-0 mt-0 mb-2.5">
                 <Hinh mood={i === BUOC.length - 1 ? 'yay' : 'think'} s={40} />
                 <p>
                   <TenBe />
@@ -496,12 +496,12 @@ function HoiLoTrinh() {
                 </p>
               </div>
               <div className="gx-eb">{dau ? U('gxQ1Eb', 'Khoảng 1 phút, không cần tài khoản') : U('gxQEb', 'Câu {i}/{n}', { i: i + 1, n: BUOC.length })}</div>
-              <h1 className="gx-q">{hoi}</h1>
+              <h1 className="text-[length:clamp(24px,2.6vw,34px)] leading-[1.2] tracking-[-.02em] mx-0 mt-0.5 mb-5">{hoi}</h1>
             </>
           )}
           {than}
           {lui || tien ? (
-            <div className="gx-nav">
+            <div className="flex justify-between gap-2.5 mt-4.5">
               {lui ? (
                 <button type="button" className="btn btn-sm b-o" data-gxstep={BUOC[i - 1]} onClick={(e) => diToi(BUOC[i - 1], e.currentTarget)}>
                   <Icon ve="prev" s={14} />
@@ -517,16 +517,16 @@ function HoiLoTrinh() {
             </div>
           ) : null}
           {dau ? (
-            <p className="gx-hint">
+            <p className="text-[14.5px] text-mute mx-0 mt-3.5 mb-0">
               {U('gxSkip', 'Muốn xem trước?') + ' '}
               <a href="#/khoa-hoc">{U('gxSkipFee', 'Xem học phí')}</a>
             </p>
           ) : null}
         </section>
-        <aside className="gx-pcol">
+        <aside className="gx-pcol sticky top-[var(--dinh,84px)] max-900:hidden">
           <LoTrinhDan X={X} />
           {X.testing ? null : (
-            <figure className="gx-pclip">
+            <figure className="gx-pclip mx-0 mt-4 mb-0 max-900:hidden [&_figcaption]:text-13 [&_figcaption]:text-mute [&_figcaption]:mt-2">
               <SanKhau c="lo-trinh" co={64} />
               <figcaption>{U('gxTvCap', 'Trả lời xong, lộ trình của bạn nằm trong app như thế này.')}</figcaption>
             </figure>

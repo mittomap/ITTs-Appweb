@@ -8,11 +8,11 @@
       (data-ng: r, l, lr; app.css), trượt tới cuối thì mất. Thêm khung trượt ngang mới thì ghi vào A.NGANG; ngat-dong-test.js báo chỗ sót. */
 (function () {
   const A = (window.App = window.App || {});
-  A.CUON = '.passage,.l-panel,.side,.gb-toc,.dlg-back .dlg,.q-body.has-side>*,.exam .sticky,.ws-ctx-b,.sn-read,.qtr-side,.nt-body,.mqs-today,.transcript';
+  A.CUON = '.passage,.l-panel,.side,.gb-toc,.dlg-back .dlg,.q-body.has-side>*,.exam .dinh-tren,.ws-ctx-b,.sn-read,.qtr-side,.nt-body,.mqs-today,.transcript';
   A.TREO = '.q-body.has-side>.ls-gi,.ls-kem>.rl-col-q,.co-sum,.gl-res,.gx-pcol,.gx-buyc';
   A.NGANG = '.filters,.table-wrap,.vt-table-wrap,.acc-table-wrap,.er-steps,.er-wsteps,.g-ccs,.gm-grid,.mk-steps,.mk-nav,.mk-tabs,.gx-picks,.gx-g4,.try-r2,.qtr-scroll,.qtr-tabs,.st-tbl,.st-top,.st-tabs';
-  const CHU = '.passage,.dlg-back .dlg,.q-body.has-side>*,.exam .sticky,.ws-ctx-b,.sn-read,.transcript';
-  const COT = '.q-body.has-side>*,.exam .sticky', DOC = '.passage,' + COT + ',.ws-ctx-b,.sn-read,.transcript';
+  const CHU = '.passage,.dlg-back .dlg,.q-body.has-side>*,.exam .dinh-tren,.ws-ctx-b,.sn-read,.transcript';
+  const COT = '.q-body.has-side>*,.exam .dinh-tren', DOC = '.passage,' + COT + ',.ws-ctx-b,.sn-read,.transcript';
   const chu = () => (A.UI_TEXT || {}).cuonTiep || 'Xem tiếp bên dưới';
   const gan = (el, k, v) => { if (v == null) { if (el.hasAttribute(k)) el.removeAttribute(k); } else if (el.getAttribute(k) !== v) el.setAttribute(k, v); };
   const tuCuon = (el) => /auto|scroll/.test(getComputedStyle(el).overflowY);

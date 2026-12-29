@@ -4,7 +4,7 @@
 (function (A) {
   /* Đoạn không nói về đúng / sai mà tô đỏ là để nhấn: hiện chữ đậm nền vàng nhạt, để dành màu đỏ cho chỗ sai */
   let nhan = false; const DUNGSAI = /\{\+|\bsai\b|lỗi|không (?:nói|viết|dùng)|[✗✕❌✖]/i;
-  const inl = (t) => A.esc(t).replace(/\/[^\s/<>]{2,24}\//g, (m) => (/[ˈˌəɪʊɔæʌɒɜɑθðʃʒŋː]/.test(m) ? `<span class="r-ipa">${m}</span>` : m)) /* phiên âm không ngắt dòng giữa chừng */.replace(/\{([-+])([\s\S]+?)\1\}/g, (m, k, x) => `<span class="${k === '+' ? 'r-dung' : nhan ? 'r-nhan' : 'r-sai'}">${x}</span>`).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  const inl = (t) => A.esc(t).replace(/\/[^\s/<>]{2,24}\//g, (m) => (/[ˈˌəɪʊɔæʌɒɜɑθðʃʒŋː]/.test(m) ? `<span class="r-ipa whitespace-nowrap">${m}</span>` : m)) /* phiên âm không ngắt dòng giữa chừng */.replace(/\{([-+])([\s\S]+?)\1\}/g, (m, k, x) => `<span class="${k === '+' ? 'r-dung text-grnI font-semibold' : nhan ? 'r-nhan' : 'r-sai'}">${x}</span>`).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
   const isRow = (l) => /^\|.*\|$/.test(l.trim());
   const cells = (l) => l.trim().slice(1, -1).split(/\s\|(?=\s)|^\|\s?|\s?\|$/).map((x) => x.trim());
   /* Dòng đầu lặp lại cùng một nhóm cột (Số | Chữ | Số | Chữ): trả về số cột của một nhóm */
@@ -17,7 +17,7 @@
     if (lap) {
       const D = R.slice(1).flatMap((r) => Array.from({ length: n / lap }, (_, k) => r.slice(k * lap, k * lap + lap))).filter((r) => r.some(Boolean)), nua = D.length > 5 ? Math.ceil(D.length / 2) : D.length;
       const bang = (X, c) => `<table class="rich-t${c}"><thead><tr>${R[0].slice(0, lap).map((x) => `<th>${inl(x)}</th>`).join('')}</tr></thead><tbody>${X.map(hang).join('')}</tbody></table>`;
-      return bang(D, ' rich-gop') + `<div class="rich-lap">${bang(D.slice(0, nua), '')}${nua < D.length ? bang(D.slice(nua), '') : ''}</div>`;
+      return bang(D, ' rich-gop') + `<div class="rich-lap grid grid-cols-[repeat(2,minmax(0,1fr))] gap-3 [align-items:start]">${bang(D.slice(0, nua), '')}${nua < D.length ? bang(D.slice(nua), '') : ''}</div>`;
     }
     /* Bảng rộng: điện thoại xếp mỗi hàng thành một khối, ô nào mang tên cột đó (data-c), không phải kéo ngang */
     const rong = n > 3 || (n === 3 && R.slice(1).some((r) => r.filter((x) => x.length > 24).length > 1));
@@ -49,8 +49,8 @@
   A.deBai = (t) => {
     const dv = /^(Ví dụ(?: mẫu)?: .+?(?:→|->|=) [^·]+?) · (.{8,})$/s.exec(String(t || '')); if (dv) t = dv[2].trim() + ' ' + dv[1].trim(); /* ví dụ đứng trước câu lệnh */
     const L = String(t || '').split(DE); const don = L.length < 2 || L[0].length < 8, [de, them] = tachLenh((don ? String(t || '') : L[0]).trim()), dan = them ? `<p>${A.esc(them)}</p>` : '';
-    if (don) return [de, dan && `<div class="q-ghi">${dan}</div>`];
-    return [de, `<div class="q-ghi">${dan}${L.slice(1).map((x) => { const i = x.indexOf(':'), n = x.slice(0, i), v = x.slice(i + 1).trim(), tu = /khung|sẵn|Hộp/.test(n) ? v.replace(/\.$/, '').split(' · ') : [];
+    if (don) return [de, dan && `<div class="q-ghi grid gap-1.5 text-15 leading-[1.55] text-ink2 [&_p]:m-0 [&_p]:whitespace-pre-line">${dan}</div>`];
+    return [de, `<div class="q-ghi grid gap-1.5 text-15 leading-[1.55] text-ink2 [&_p]:m-0 [&_p]:whitespace-pre-line">${dan}${L.slice(1).map((x) => { const i = x.indexOf(':'), n = x.slice(0, i), v = x.slice(i + 1).trim(), tu = /khung|sẵn|Hộp/.test(n) ? v.replace(/\.$/, '').split(' · ') : [];
       return tu.length > 2 && tu.every((y) => y.length < 28) ? `<p><b>${A.esc(n)}:</b> ${tu.map((y) => `<span class="tag t-gray">${A.esc(y)}</span>`).join(' ')}</p>` : `<p><b>${A.esc(n)}:</b> ${A.esc(v)}</p>`; }).join('')}</div>`];
   };
   A.richWide = (paras) => (paras || []).some((p) => String(p || '').split('\n').some((l, i, L) => isRow(l) && cells(l).length > 3 && !lapCot([cells(L.find(isRow))])));

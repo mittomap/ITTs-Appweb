@@ -31,7 +31,7 @@ export function HetPhan({ M }: { M: MayBaiHoc }) {
       <Khung mood="think">
         <h3>{chu('tvLeftT', 'Bạn chưa xem hết bài giảng')}</h3>
         <p className="muted">{chu('tvLeftX', 'App đã nhớ chỗ bạn đang xem. Xem hết rồi phần này mới được tính.')}</p>
-        <div className="chips done-acts">
+        <div className="chips done-acts max-640:flex-col max-640:items-stretch max-640:max-w-90 max-640:ml-auto max-640:mr-auto max-640:grid max-640:w-full max-640:gap-2">
           <button className="btn b-r" data-act="tvback" data-i={v} onClick={() => M.xemTiepVideo(v)}>
             {chu('tvLeftGo', 'Xem tiếp bài giảng')}
           </button>
@@ -65,9 +65,9 @@ function HetLuotLai({ M }: { M: MayBaiHoc }) {
     <Khung mood="think">
       <h3>{con ? chu('rsLeftHead', 'Bạn đang làm lại phần này') : chu('rsDoneTitle', 'Bạn đã làm lại xong')}</h3>
       <Combo n={ps.best} />
-      <div className="rs-pick">
+      <div className="rs-pick grid gap-2.5 [justify-items:center] w-[min(100%,560px)] mt-1.5 p-4 rounded-14 bg-soft text-center [&_p]:m-0 [&_p]:text-13">
         <b>{con ? chu('rsLeftTitle', 'Lượt làm lại chưa xong') : chu('rsPick', 'Bạn muốn dùng kết quả của lần nào?')}</b>
-        <div className="rs-cmp">
+        <div className="rs-cmp flex gap-2.5 justify-center [&_small]:text-12 [&_small]:text-mute [&_b]:text-20 [&_b]:[font-variant-numeric:tabular-nums]">
           <span>
             <small>{chu('rsPrev', 'Lần trước')}</small>
             <b>{`${cu}/${tong}`}</b>
@@ -87,7 +87,7 @@ function HetLuotLai({ M }: { M: MayBaiHoc }) {
                 : '')}
         </p>
         {con ? (
-          <div className="rs-btns">
+          <div className="rs-btns grid grid-cols-[1fr_1fr] gap-2.5 w-full max-420:grid-cols-[1fr]">
             <button className="btn b-o" data-act="rsold" onClick={() => M.chonKetQua(false)}>
               {chu('rsQuit', 'Bỏ lượt làm lại, giữ kết quả cũ')}
             </button>
@@ -96,7 +96,7 @@ function HetLuotLai({ M }: { M: MayBaiHoc }) {
             </button>
           </div>
         ) : (
-          <div className="rs-btns">
+          <div className="rs-btns grid grid-cols-[1fr_1fr] gap-2.5 w-full max-420:grid-cols-[1fr]">
             <button className={'btn ' + (hon ? 'b-o' : 'b-r')} data-act="rsold" onClick={() => M.chonKetQua(false)}>
               {f('rsKeepOld', 'Giữ kết quả cũ ({old}/{n})')}
             </button>
@@ -106,7 +106,7 @@ function HetLuotLai({ M }: { M: MayBaiHoc }) {
           </div>
         )}
       </div>
-      <div className="chips done-acts">
+      <div className="chips done-acts max-640:flex-col max-640:items-stretch max-640:max-w-90 max-640:ml-auto max-640:mr-auto max-640:grid max-640:w-full max-640:gap-2">
         <button className="btn b-o" data-act="prev" onClick={M.truoc}>
           ‹ Xem lại câu cuối
         </button>
@@ -207,7 +207,7 @@ function TongKet({ M }: { M: MayBaiHoc }) {
         <p className="muted">{chu('lsDau1', 'Lần đầu bạn đúng {a}/{b} câu.').replace('{a}', String(lanDau[0])).replace('{b}', String(lanDau[1]))}</p>
       ) : null}
       {moi && !dau ? (
-        <p className="end-rank">
+        <p className="inline-flex items-center gap-1.5 flex-wrap justify-center text-orgI">
           {A.icon.award ? <Icon ve="award" s={16} /> : null}
           {` ${chu('lsRank', 'Xếp loại phần này')}: `}
           <b>{hang}</b>
@@ -233,7 +233,7 @@ function TongKet({ M }: { M: MayBaiHoc }) {
             .replace('{pct}', String(A.tallyPct(t)))}
         </p>
       ) : null}
-      <div className="chips done-acts">
+      <div className="chips done-acts max-640:flex-col max-640:items-stretch max-640:max-w-90 max-640:ml-auto max-640:mr-auto max-640:grid max-640:w-full max-640:gap-2">
         {chinh === 'todo' ? (
           <button className="btn b-r" data-act="rsgo" onClick={M.lamNot}>
             {chu('lsLamNot', 'Làm nốt {n} câu').replace('{n}', String(con))}
@@ -255,7 +255,7 @@ function TongKet({ M }: { M: MayBaiHoc }) {
           {A.uiTx('lsThemX', { n: M.NP - L.part - 1, phut: S.parts.slice(L.part + 1).reduce((x, y) => x + (y.mins || 0), 0) })}
         </p>
       ) : null}
-      <div className="done-nhe">
+      <div className="done-nhe flex flex-wrap justify-center gap-y-0 gap-x-5">
         {duoi ? (
           <a className="link-btn" href={'#/khoa-hoc/' + duoi.id}>
             {chu('lsDauXem', 'Xem khóa {khoa}').replace('{khoa}', A.courseName(duoi))}

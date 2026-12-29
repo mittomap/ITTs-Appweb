@@ -210,6 +210,7 @@ jobs:
         run: |
           npm ci
           node scripts/goi-man.mjs --kiem
+          node scripts/goi-css.mjs --kiem
           npm run chuan-bi
           npm run typecheck
       - name: Máy chủ mới trả lời giống máy chủ cũ, nhập từ Sheet

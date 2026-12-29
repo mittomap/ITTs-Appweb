@@ -33,7 +33,7 @@ export const DauX = () => (
 );
 export const LoaiPhan = ({ p }: { p: PhanHoc }) => {
   const t = A.partType(p);
-  return t ? <em className={'ptype pt-' + loaiPhan(p)}>{t}</em> : null;
+  return t ? <em className={'ptype not-italic inline-flex items-center px-2 py-0.25 rounded-full text-12 font-bold tracking-[.02em] normal-case [vertical-align:1px] ml-1 text-[color:var(--pc)] bg-[color:var(--pb)] pt-' + loaiPhan(p)}>{t}</em> : null;
 };
 /* Phần gồm mấy màn: cùng số với dãy ô và số n ở đầu thẻ câu hỏi */
 export const soCauPhan = (p: PhanHoc) => p.pages.reduce((t, q) => t + A.soMan(q, p), 0) + (p.pages.every((q) => q.kind === 'tvideo') ? ' video' : ' câu');
@@ -60,7 +60,7 @@ function NutSo({ M }: { M: MayBaiHoc }) {
       {/* điện thoại: có câu sai thì gộp vào một nút, sổ mở ra có đủ các thẻ */}
       {(h.vocab || h.grammar) && !(dt && sai) ? (
         <button
-          className="btn btn-sm b-o l-notes"
+          className="btn btn-sm b-o l-notes gap-1.5 max-640:px-2.5 max-640:py-0"
           data-notes={`${S.id}:${h.vocab ? 'vocab' : 'grammar'}`}
           aria-haspopup="dialog"
           aria-label={'Mở ' + ten.charAt(0).toLowerCase() + ten.slice(1)}
@@ -71,13 +71,13 @@ function NutSo({ M }: { M: MayBaiHoc }) {
       ) : null}
       {sai ? (
         <button
-          className="btn btn-sm b-o l-notes l-wrong"
+          className="btn btn-sm b-o l-notes gap-1.5 max-640:px-2.5 max-640:py-0 l-wrong max-640:[&_i]:inline-grid"
           data-notes={S.id + ':wrong'}
           aria-haspopup="dialog"
           aria-label={`Mở sổ tay của bài học, còn ${sai} câu sai`}
         >
           {dt ? (
-            <b className="l-sai">{sai + ' sai'}</b>
+            <b className="text-14 text-red whitespace-nowrap">{sai + ' sai'}</b>
           ) : (
             <>
               <Icon ve="redo" s={16} />
@@ -101,7 +101,7 @@ export function ThanhTren({ M }: { M: MayBaiHoc }) {
           <Icon ve="back" />
         </a>
         <h1>{`Bài ${S.no} - ${S.title}`}</h1>
-        <button type="button" className="l-ttl" data-act="navtoggle" data-tour-at="lesson-nav" aria-expanded={M.moMucLuc} onClick={M.batMucLuc}>
+        <button type="button" className="l-ttl hidden max-640:flex max-640:items-center max-640:justify-between max-640:gap-1.5 max-640:flex-1 max-640:min-w-0 max-640:min-h-11 max-640:px-1 max-640:py-0 max-640:[border:0] max-640:[background:none] max-640:text-ink max-640:text-left max-640:[font:inherit] max-640:cursor-pointer max-640:[&_span]:min-w-0 max-640:[&_span]:grid max-640:[&_span]:leading-[1.25] max-640:[&_small]:text-12 max-640:[&_small]:text-mute max-640:[&_svg]:flex-none max-640:[&_svg]:[transition:transform_.2s] max-640:[&[aria-expanded=true]_svg]:[transform:rotate(180deg)]" data-act="navtoggle" data-tour-at="lesson-nav" aria-expanded={M.moMucLuc} onClick={M.batMucLuc}>
           <span>
             <small>{M.cuoiBai ? 'Bài ' + S.no : `Phần ${L.part + 1}${loai ? ' · ' + loai : ''}`}</small>
             <b>{M.cuoiBai ? tenCuoi(M) : M.phan.title || M.phan.name}</b>
@@ -112,7 +112,7 @@ export function ThanhTren({ M }: { M: MayBaiHoc }) {
       <div className="row" style={{ gap: 12 }}>
         {A.tourBtn ? <Html h={A.tourBtn()} /> : null}
         <NutSo M={M} />
-        <div className="ring" style={kieu({ '--p': st.prog })}>
+        <div className="vong-pt" style={kieu({ '--p': st.prog })}>
           <span>{st.prog + '%'}</span>
         </div>
         <span style={{ fontSize: 15, fontWeight: 500, color: 'var(--mute)' }}>
@@ -146,8 +146,8 @@ export function DaySo({ M }: { M: MayBaiHoc }) {
       data-tour-at={laDienThoai() && nhieu && !M.moSo ? undefined : 'lesson-prog'}
       aria-label="Tiến trình phần đang học"
     >
-      <div className="prog-h">
-        <span className="prog-k">
+      <div className="prog-h flex flex-col leading-[1.3] text-13 gap-0.75 flex-[0_1_auto] max-w-[420px]">
+        <span className="prog-k flex items-center gap-2.5 flex-wrap">
           <span className="tag up">{`Bài ${S.no} · Phần ${L.part + 1}`}</span>
           <LoaiPhan p={p} />
           <span className="muted">{soCauPhan(p) + (kc.n ? ' · ' + A.uiTx('kcDau', { n: kc.k! }) : '')}</span>
@@ -155,8 +155,8 @@ export function DaySo({ M }: { M: MayBaiHoc }) {
         <b>{p.title}</b>
       </div>
       <div className="sq-wrap" key={L.part}>
-        {nhieu ? <span className="sq-ten">{chu('lsSqT', 'Câu')}</span> : null}
-        <div className="squares" data-sqfit={`${S.id}:${L.part}`}>
+        {nhieu ? <span className="hidden min-1024:block min-1024:text-[13.5px] min-1024:leading-[1.3] min-1024:text-mute">{chu('lsSqT', 'Câu')}</span> : null}
+        <div className="squares grid grid-cols-[repeat(auto-fill,minmax(44px,1fr))] gap-2" data-sqfit={`${S.id}:${L.part}`}>
           {lat(-1, chu('sqPrevAria', 'Hiện các câu trước'))}
           {C.map(([gi, i], k) => {
             const la = gi === ps.qi && i === nay,
@@ -180,7 +180,7 @@ export function DaySo({ M }: { M: MayBaiHoc }) {
         </div>
         {C.length > 6 ? (
           <>
-            <div className="sq-strip" aria-hidden="true" hidden>
+            <div className="sq-strip flex gap-0.5 w-full max-w-90 [&[hidden]]:hidden" aria-hidden="true" hidden>
               {K.map((k, i) => (
                 <i key={i} className={k} />
               ))}

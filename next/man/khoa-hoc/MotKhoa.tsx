@@ -43,7 +43,7 @@ function DauDangHoc({ ex, c, bam }: { ex: string; c: KhoaHoc; bam: (c: KhoaHoc, 
       ten={A.courseName(A.gocChang(c))}
       phu={
         <>
-          <span className="kc-sp">{tenTocDo(c)}</span>
+          <span className="block font-semibold text-ink mb-0.5">{tenTocDo(c)}</span>
           {`${c.targetName} · ${c.band}`}
         </>
       }
@@ -74,7 +74,7 @@ function DauCaKhoa({ ex, S, c0 }: { ex: string; S: KhoaHoc[]; c0: KhoaHoc }) {
     tu = (A.COURSE_INFO[(P[0] || c0).id] || {}).from,
     den = (A.COURSE_INFO[(P[P.length - 1] || c0).id] || {}).to;
   return (
-    <section className="course-hero cd-hero">
+    <section className="course-hero cd-hero grid-cols-[minmax(0,1fr)_auto] max-900:grid-cols-[1fr]">
       <div>
         <div className="row" style={{ justifyContent: 'flex-start', gap: 8 }}>
           {het.length ? (
@@ -89,7 +89,7 @@ function DauCaKhoa({ ex, S, c0 }: { ex: string; S: KhoaHoc[]; c0: KhoaHoc }) {
         </div>
         <h2>
           {t('ckTitle', { kythi: ex })}
-          <small className="h-sub">{tu && den ? t('ckRange', { tu, den }) : (A.EXAMS[ex] || {}).full || ''}</small>
+          <small className="block text-14 font-semibold text-mute mt-1">{tu && den ? t('ckRange', { tu, den }) : (A.EXAMS[ex] || {}).full || ''}</small>
         </h2>
         <p>{t(het.length ? 'hzExpiredS' : 'ckLook')}</p>
       </div>
@@ -100,10 +100,10 @@ function DauCaKhoa({ ex, S, c0 }: { ex: string; S: KhoaHoc[]; c0: KhoaHoc }) {
       ) : A.monthsOn() && A.url.goal ? (
         <div className="price big">
           <div className="pr-l">
-            <span className="pr-k">{t('cdMonthK').replace('{goi}', A.packName(ex)).replace('{kythi}', ex)}</span>
+            <span className="text-13 font-semibold text-ink2">{t('cdMonthK').replace('{goi}', A.packName(ex)).replace('{kythi}', ex)}</span>
             <Html h={A.planPrice(c0)} />
           </div>
-          <div className="pr-acts">
+          <div className="pr-acts flex items-center gap-2 ml-auto">
             <a className="btn b-r" href={A.url.goal(ex)}>
               {t(khach() ? 'gNavFind' : 'cdMonthBtn')}
             </a>
@@ -342,7 +342,7 @@ function MotKhoa({ id, theoKy, c0, noi }: { id: string; theoKy: boolean; c0: Kho
     const cung = !hoi && A.gocChang(C).id === A.gocChang(c).id,
       nang = A.startLift(ex, c.id);
     return (
-      <div className="kc-ch">
+      <div className="kc-ch flex items-center justify-between gap-y-2.5 gap-x-4 max-760:flex-col max-760:items-stretch [&_p]:m-0 [&_p]:text-ink2">
         <p>
           {(hoi
             ? c.short || ''
@@ -413,8 +413,8 @@ function MotKhoa({ id, theoKy, c0, noi }: { id: string; theoKy: boolean; c0: Kho
         ) : null,
       mua = nutMua(c);
     return (
-      <div className="kc-b" id={'kc-b-' + c.id}>
-        <p className="kc-w">
+      <div className="kc-b flex flex-col gap-3.5 px-5 pt-3.5 pb-5 [border-top:1px_solid_var(--line)] max-640:px-2.5 max-640:pt-3 max-640:pb-3.5" id={'kc-b-' + c.id}>
+        <p className="m-0 text-ink2 hidden max-1100:block">
           {dang && !hoi ? (
             <>
               <span className="tag t-red">{t('ownOn')}</span>{' '}
@@ -423,7 +423,7 @@ function MotKhoa({ id, theoKy, c0, noi }: { id: string; theoKy: boolean; c0: Kho
           {A.paceWhy(c)}
         </p>
         {pick}
-        {dang || pick ? null : <p className="kc-p">{[c.short, phi].filter(Boolean).join(' ')}</p>}
+        {dang || pick ? null : <p className="m-0 text-ink2">{[c.short, phi].filter(Boolean).join(' ')}</p>}
         {!dang && co && con(c) && A.courseDoneN(c) ? (
           <>
             <DuongNho c={c} cur={nx} chu="" anChu />
@@ -431,10 +431,10 @@ function MotKhoa({ id, theoKy, c0, noi }: { id: string; theoKy: boolean; c0: Kho
           </>
         ) : null}
         {vao || mua || co || sai >= 0 ? (
-          <div className="kc-r">
+          <div className="flex items-center gap-2.5 flex-wrap">
             {vao}
             {mua}
-            <span className="kc-l">
+            <span className="kc-l flex items-center gap-y-1.5 gap-x-3.5 flex-wrap ml-auto first:ml-0 max-640:ml-0">
               {co ? (
                 <button
                   type="button"
@@ -508,10 +508,10 @@ function MotKhoa({ id, theoKy, c0, noi }: { id: string; theoKy: boolean; c0: Kho
     /* ô trình độ chạy theo tốc độ đang học, không thì tốc độ học được nhiều nhất */
     const vong = dang ? C! : co.slice().sort((a, b) => A.courseProgress(b) - A.courseProgress(a))[0];
     return (
-      <section key={g.id} className={`kc-s${m ? ' mo' : ''}${dang ? ' on' : ''}`} data-ckid={g.id}>
+      <section key={g.id} className={`kc-s rounded-18 scroll-mt-18 bg-card [box-shadow:0_1px_0_var(--line2),0_0_0_1px_var(--line)]${m ? ' mo' : ''}${dang ? ' on' : ''}`} data-ckid={g.id}>
         <div className="kc-h">
           <Html h={A.oChang(vong, dang)} />
-          <h3 className="kc-t">
+          <h3 className="kc-t flex-1 min-w-0 flex flex-col gap-0.25 m-0 [font:inherit] max-640:[&_small]:text-13 max-640:[&_b]:text-[16.5px]">
             <b>
               {(muc ? t('ownStage', { chang: muc }) + (A.speedTx(g) ? ' ' + A.speedTx(g) : '') : A.courseName(g)) + (nguon ? ' ' : '')}
               <Html h={nguon} />
@@ -560,7 +560,7 @@ function MotKhoa({ id, theoKy, c0, noi }: { id: string; theoKy: boolean; c0: Kho
       {!S.some((c) => c.owned) && A.afiNote ? <Html h={A.afiNote(ex)} /> : null}
       {hoi ? <Html h={A.startAsk(ex, 1)} /> : C ? <DauDangHoc ex={ex} c={C} bam={bamBac} /> : <DauCaKhoa ex={ex} S={S} c0={c0} />}
       {tabs.length > 1 ? (
-        <div className="row c-tabs">
+        <div className="row c-tabs gap-2.5 flex-wrap">
           <div className="filters" role="group" aria-label="Mục" data-tour-at="course-tabs">
             {tabs.map(([k, ten]) => (
               <button key={k} data-filter={k} aria-pressed={tab === k} onClick={(e) => giu(e.currentTarget, () => datTab(k))}>
@@ -575,7 +575,7 @@ function MotKhoa({ id, theoKy, c0, noi }: { id: string; theoKy: boolean; c0: Kho
       ) : tab === 'levels' ? (
         <ThangDiem />
       ) : (
-        <div className="kc" data-tour-at="stages">
+        <div className="kc flex flex-col gap-3" data-tour-at="stages">
           {[...new Set(S.map((c) => A.gocChang(c)))].map(chang)}
         </div>
       )}

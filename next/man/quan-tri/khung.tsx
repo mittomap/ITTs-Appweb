@@ -55,7 +55,7 @@ export function nav() {
               <span>{s.name}</span>
               {ch ? <i className="qtr-dot" title="Có thay đổi chưa xuất bản" /> : null}
               {nr ? (
-                <b className="qtr-badge" title={mn ? mn.t : Qt.TODO_N[s.id] || ''}>
+                <b className="min-w-5 h-5 px-1.5 py-0 rounded-full bg-red text-white text-[11.5px] font-bold inline-grid place-items-center flex-none" title={mn ? mn.t : Qt.TODO_N[s.id] || ''}>
                   {nr}
                 </b>
               ) : null}
@@ -70,7 +70,7 @@ export function nav() {
                 {A.icon && A.icon.chat ? <Html h={A.icon.chat(18)} /> : null}
                 <span>Tin nhắn hỏi</span>
                 {mn.a ? (
-                  <b className="qtr-badge" title={mn.t}>
+                  <b className="min-w-5 h-5 px-1.5 py-0 rounded-full bg-red text-white text-[11.5px] font-bold inline-grid place-items-center flex-none" title={mn.t}>
                     {mn.a}
                   </b>
                 ) : null}
@@ -92,7 +92,7 @@ export function nav() {
         <button type="button" className="qtr-gh" data-a="navg" data-g={g.g} aria-expanded={open} data-tour-at={chuoi`g-${gi}`}>
           <Html h={Qt.IC[g.ic]} />
           <span>{g.g}</span>
-          {!open && nrSum ? <b className="qtr-badge">{nrSum}</b> : null}
+          {!open && nrSum ? <b className="min-w-5 h-5 px-1.5 py-0 rounded-full bg-red text-white text-[11.5px] font-bold inline-grid place-items-center flex-none">{nrSum}</b> : null}
           {!open && chSum ? <i className="qtr-dot" title="Có thay đổi chưa xuất bản" /> : null}
           <Html h={Qt.IC.chev} />
         </button>
@@ -110,7 +110,7 @@ export function shell(main: ReactNode, trang = trangDang()) {
         <Ruot
           trang={trang}
           dau={
-            <div className="qtr-embh">
+            <div className="flex justify-end sticky top-0 z-4 bg-bg px-0 py-1.5 -mb-2">
               <span id="qtr-emb-st" role="status" className={Qt.embCls()}>
                 {Qt.embTx()}
               </span>
@@ -138,7 +138,7 @@ export function shell(main: ReactNode, trang = trangDang()) {
         </a>
         <nav aria-label="Mục quản trị">{nav()}</nav>
         {A.auth && A.auth.isAdmin ? (
-          <button className="qtr-ni qtr-out-m" data-a="admlogout">
+          <button className="qtr-ni hidden max-640:flex" data-a="admlogout">
             <Html h={Qt.IC.logout} />
             <span>Đăng xuất</span>
           </button>
@@ -162,10 +162,10 @@ export function shell(main: ReactNode, trang = trangDang()) {
             />
           </label>
           {Qt.APP_URL ? null : (
-            <label className="qtr-prev" data-tour-at="preview" title="Bật để app trên máy này dùng bản nháp">
+            <label className="flex items-center gap-2 text-[13.5px] font-semibold text-ink2 ml-auto cursor-pointer whitespace-nowrap [&_input]:w-4 [&_input]:h-4 [&_input]:[accent-color:var(--red)]" data-tour-at="preview" title="Bật để app trên máy này dùng bản nháp">
               <O type="checkbox" data-a="preview" checked={!!(localStorage.getItem(Qt.PK) !== '0')} />
-              <span>Xem trước bản nháp</span>
-              <span className="qtr-s-m">Bản nháp</span>
+              <span className="max-640:hidden">Xem trước bản nháp</span>
+              <span className="hidden max-640:inline">Bản nháp</span>
             </label>
           )}
           {Qt.draftKeys().length ? (

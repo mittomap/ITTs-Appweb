@@ -12,7 +12,7 @@ import { Html } from './html';
 const TEN_LOGO = 'The Tutors – You deserve better';
 const Logo = () => (
   <a className="brand" href="#/" aria-label={TEN_LOGO + ', về trang chủ'}>
-    <span className="brand-logo">
+    <span className="brand-logo flex items-center justify-center w-full rounded-14 bg-transparent [box-shadow:none] px-1.5 py-1 [&_img]:block [&_img]:w-full [&_img]:max-w-45 [&_img]:h-auto">
       <img className="lg-light" src={A.LOGO} alt={TEN_LOGO} width="160" height="82" />
     </span>
   </a>
@@ -91,7 +91,7 @@ function TheHoc() {
   /* Chưa mua và đã học thử xong: thẻ mời chọn khóa thay vì biến mất (rà 18/12/2026) */
   if (!H.c)
     return H.none && !(khach && dau) ? (
-      <a className="side-course" href={H.href}>
+      <a className="side-course mt-auto border border-line rounded-14 p-3.5 flex flex-col gap-2 no-underline text-ink bg-card hover:border-line2 max-1023:hidden [&_small]:text-12 [&_small]:text-mute [&_b]:text-15" href={H.href}>
         <small>{U('sideDoneS', 'Đã học thử xong')}</small>
         <b>{U('sideDoneB', 'Chọn khóa để học tiếp')}</b>
         {di(H.btn || '')}
@@ -100,7 +100,7 @@ function TheHoc() {
   if (khach && (!A.examList().includes(A.guestExam()) || dau)) return null; /* khách chưa chọn kỳ thi thì chưa gợi ý; ở Trang chủ đã có nút học thử */
   const s = H.s;
   return (
-    <a className="side-course" href={H.href}>
+    <a className="side-course mt-auto border border-line rounded-14 p-3.5 flex flex-col gap-2 no-underline text-ink bg-card hover:border-line2 max-1023:hidden [&_small]:text-12 [&_small]:text-mute [&_b]:text-15" href={H.href}>
       <small>{H.small}</small>
       <b>{A.courseName(H.c) + (s ? ` · Bài ${s.no}` : '')}</b>
       <span className="sc-t">{s ? `${U('sideTopic', 'Chủ đề')}: ${s.title}` : H.side || ''}</span>
@@ -118,30 +118,30 @@ function ThanhDungThu({ hash }: { hash: string }) {
   const L = A.tryStops(),
     nay = L.find((x) => x.re.test(hash));
   return (
-    <div className="try-bar" role="region" aria-label={U('tryBarT', 'Bạn đang dùng thử')}>
-      <div className="try-r1">
-        <span className="try-dot" aria-hidden="true" />
+    <div className="try-bar bg-[color-mix(in_srgb,var(--bac,#C2410C)_10%,var(--card))] px-[clamp(12px,2vw,24px)] py-2 flex flex-col gap-1.5 text-14 max-759:px-3 max-759:py-2 max-759:gap-1.5" role="region" aria-label={U('tryBarT', 'Bạn đang dùng thử')}>
+      <div className="flex items-center gap-2.5 flex-wrap [&_p]:m-0 [&_p]:flex-[1_1_260px] [&_p]:leading-[1.4] max-759:[&_p]:flex-[1_1_auto]">
+        <span className="w-2 h-2 rounded-[50%] bg-[color:var(--bac,#C2410C)] flex-none" aria-hidden="true" />
         <p>
           <b>{U('tryBarT', 'Bạn đang dùng thử')}</b>{' '}
           <span className="try-s">{U('tryBarS', 'với dữ liệu của một học viên mẫu. Phần bạn làm ở đây không được lưu.')}</span>
         </p>
-        <button type="button" className="btn btn-sm b-o try-su" data-login="save" data-login-tab="signup">
+        <button type="button" className="btn btn-sm b-o max-759:hidden" data-login="save" data-login-tab="signup">
           {U('trySignup', 'Tạo tài khoản')}
         </button>
-        <button type="button" className="btn btn-sm b-link try-x" data-tryend="">
+        <button type="button" className="btn btn-sm b-link max-759:hidden" data-tryend="">
           <Icon ve="x" s={14} />
           {' ' + U('tryExit', 'Thoát dùng thử')}
         </button>
       </div>
-      <div className="try-r2">
-        <span className="try-l">{U('tryStops', 'Nên xem:')}</span>
+      <div className="try-r2 flex items-center gap-1.5 flex-wrap max-759:flex-nowrap max-759:overflow-x-auto max-759:[scrollbar-width:none]">
+        <span className="text-ink2 text-13 max-759:hidden">{U('tryStops', 'Nên xem:')}</span>
         {L.map((x, i) => (
           <a key={x.href} className={'try-c' + (x === nay ? ' on' : '')} href={x.href} aria-current={x === nay ? 'page' : undefined}>
             <i>{i + 1}</i>
             {x.ten}
           </a>
         ))}
-        {nay ? <span className="try-h">{nay.loi}</span> : null}
+        {nay ? <span className="text-ink2 text-13 max-759:hidden">{nay.loi}</span> : null}
       </div>
     </div>
   );
@@ -149,9 +149,9 @@ function ThanhDungThu({ hash }: { hash: string }) {
 function NutGio() {
   const n = A.cart.count();
   return (
-    <a className="chip-stat chip-cart" data-tour-at="cart" href={A.url.cart()} title="Giỏ hàng" aria-label={'Giỏ hàng' + (n ? `, ${n} khóa` : '')}>
+    <a className="chip-stat chip-cart relative no-underline text-ink max-820:px-2.5 max-820:py-0" data-tour-at="cart" href={A.url.cart()} title="Giỏ hàng" aria-label={'Giỏ hàng' + (n ? `, ${n} khóa` : '')}>
       <Icon ve="cart" s={18} />
-      {n ? <i className="cart-n">{n}</i> : null}
+      {n ? <i className="not-italic absolute -top-1 -right-1 min-w-5 h-5 px-1.25 py-0 rounded-full bg-red text-white text-12 font-bold grid place-items-center border-2 border-card">{n}</i> : null}
     </a>
   );
 }
@@ -169,7 +169,7 @@ function CumNut() {
   return A.auth?.guest ? (
     <>
       {chung}
-      <button type="button" className="chip-stat chip-btn chip-login" data-login="">
+      <button type="button" className="chip-stat chip-btn chip-login cursor-pointer text-ink [&_span]:whitespace-nowrap" data-login="">
         <Icon ve="user" s={18} />
         <span>{U('loginTitle', 'Đăng nhập')}</span>
       </button>
@@ -178,7 +178,7 @@ function CumNut() {
     <>
       <button
         type="button"
-        className="chip-stat chip-btn chip-streak"
+        className="chip-stat chip-btn chip-streak text-[#C2410C]"
         data-streak=""
         data-tour-at="stats"
         title="Xem lịch chuỗi ngày học"
@@ -198,15 +198,15 @@ function CumNut() {
 }
 function ThanhTren({ v, L, gon }: { v: Man; L: MucMenu[] | null; gon: boolean }) {
   return (
-    <header className={'topbar' + (v.crumb ? ' has-crumb' : '') + (L ? ' g-top' : '') + (gon ? ' b-top' : '')}>
+    <header className={'topbar [&_h1]:text-20 max-759:[&_h1]:hidden' + (v.crumb ? ' has-crumb' : '') + (L ? ' g-top' : '') + (gon ? ' b-top' : '')}>
       <Logo />
       {L ? (
-        <nav className="g-tnav" aria-label="Điều hướng khách">
+        <nav className="g-tnav flex gap-1 mr-auto ml-[clamp(8px,2vw,28px)] max-759:hidden" aria-label="Điều hướng khách">
           <Menu L={L} lop="g-tn" />
         </nav>
       ) : null}
       {v.crumb ? (
-        <div className="crumb">
+        <div className="crumb flex items-center gap-3 min-w-0 [&_h1]:whitespace-nowrap [&_h1]:overflow-hidden [&_h1]:text-ellipsis">
           <a className="ib" href={v.crumb[0]} aria-label={'Quay lại ' + v.crumb[1]}>
             <Icon ve="back" />
           </a>
@@ -245,7 +245,7 @@ function Khung({ v, hash, lan }: { v: Man; hash: string; lan: number }) {
           <main key={lan} className="content" id="view" data-re="" />
         )}
       </div>
-      <nav className="tabbar" data-tour-at="nav" aria-label="Điều hướng chính">
+      <nav className="tabbar hidden max-759:flex max-759:fixed max-759:left-0 max-759:right-0 max-759:bottom-0 max-759:z-10 max-759:bg-card max-759:[border-top:1px_solid_var(--line)] max-759:px-1.5 max-759:pt-1.5 max-759:pb-[calc(6px_+_env(safe-area-inset-bottom))] [&_a]:relative max-759:[&_a]:min-w-0 max-759:[&_a]:leading-[1.2] max-759:[&_a]:text-center max-759:[&_a]:text-[10.5px]" data-tour-at="nav" aria-label="Điều hướng chính">
         <Menu L={M.duoi} lop="tab" />
         {khach ? null : (
           <button type="button" className="tab" data-hub="more" data-tour-at="more" aria-haspopup="dialog" aria-current={M.them ? 'page' : 'false'}>

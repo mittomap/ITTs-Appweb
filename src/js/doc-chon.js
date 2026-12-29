@@ -137,6 +137,6 @@
     dung() { clearTimeout(hen); A.tts.stop(); },
     huy() { clearTimeout(hen); },
     /* Hình loa ở cuối ô, kèm từ mẫu khi ô là ký hiệu âm */
-    loa(d, x) { const r = d && d.kieu === 'chon' && d.dap(x); return r ? `<span class="opt-loa" aria-hidden="true">${r.nho ? `<small>${A.esc(r.nho)}</small>` : ''}${A.icon.volume(16)}</span>` : ''; }
+    loa(d, x) { const r = d && d.kieu === 'chon' && d.dap(x); return r ? `<span class="opt-loa ml-auto pl-1.5 inline-flex items-center gap-1.25 flex-none text-mute [&_small]:text-13 [&_small]:font-medium" aria-hidden="true">${r.nho ? `<small>${A.esc(r.nho)}</small>` : ''}${A.icon.volume(16)}</span>` : ''; }
   };
 })(window.App = window.App || {});

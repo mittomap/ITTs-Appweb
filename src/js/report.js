@@ -32,14 +32,14 @@
     curKey = o.where + '|' + (o.link || A.loc.hash);
     const dr = drafts()[curKey] || {};
     last = { reason: dr.reason || 0, q: dr.q || '', text: dr.text || '' };
-    const reasons = A.REPORT_REASONS.map((r, i) => `<label class="rp-r"><input type="radio" name="rp-r" value="${i}" ${i === (last.reason || 0) ? 'checked' : ''}><span>${A.esc(r)}</span></label>`).join('');
+    const reasons = A.REPORT_REASONS.map((r, i) => `<label class="rp-r inline-flex cursor-pointer [&_input]:absolute [&_input]:opacity-0 [&_input]:w-0.25 [&_input]:h-0.25"><input type="radio" name="rp-r" value="${i}" ${i === (last.reason || 0) ? 'checked' : ''}><span>${A.esc(r)}</span></label>`).join('');
     A.dialog({
       cls: 'dlg-sm dlg-rp', title: 'Phản ánh lỗi nội dung',
       html: `<p class="muted rp-where">${FLAG(14)} ${A.esc(o.where)}</p>
-        <fieldset class="rp-rs"><legend>Bạn muốn phản hồi nội dung gì?</legend>${reasons}</fieldset>
-        ${o.ask ? `<label class="rp-f"><span>Câu số (nếu có)</span><input id="rp-q" inputmode="numeric" maxlength="6" autocomplete="off" value="${A.esc(last.q || '')}"></label>` : ''}
-        <label class="rp-f"><span>Mô tả thêm (không bắt buộc)</span><textarea id="rp-t" rows="3" maxlength="600" placeholder="Ví dụ: đáp án đúng phải là C vì…">${A.esc(last.text || '')}</textarea></label>
-        <p class="rp-note">${A.esc(A.uiTx(A.zaloNum() ? 'rpNote' : 'rpNoteLocal'))}</p>`,
+        <fieldset class="rp-rs [border:0] mx-0 mt-0 mb-3 p-0 flex flex-wrap gap-2 [&_legend]:font-semibold [&_legend]:text-14 [&_legend]:mb-2 [&_legend]:p-0"><legend>Bạn muốn phản hồi nội dung gì?</legend>${reasons}</fieldset>
+        ${o.ask ? `<label class="rp-f flex flex-col items-stretch self-stretch w-full gap-1.5 mb-2.5 text-14 font-semibold text-left [&_input]:max-w-35"><span>Câu số (nếu có)</span><input id="rp-q" inputmode="numeric" maxlength="6" autocomplete="off" value="${A.esc(last.q || '')}"></label>` : ''}
+        <label class="rp-f flex flex-col items-stretch self-stretch w-full gap-1.5 mb-2.5 text-14 font-semibold text-left [&_input]:max-w-35"><span>Mô tả thêm (không bắt buộc)</span><textarea id="rp-t" rows="3" maxlength="600" placeholder="Ví dụ: đáp án đúng phải là C vì…">${A.esc(last.text || '')}</textarea></label>
+        <p class="rp-note text-[12.5px] text-faint text-left">${A.esc(A.uiTx(A.zaloNum() ? 'rpNote' : 'rpNoteLocal'))}</p>`,
       ok: A.zaloNum() ? A.esc(A.uiTx('rpSend')) : 'Lưu phản ánh', cancel: 'Hủy'
     }).then((ok) => {
       if (!ok) return;

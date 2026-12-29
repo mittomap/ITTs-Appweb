@@ -31,8 +31,8 @@
     });
   }
 
-  const table = (t) => `<div class="table-wrap ts-table"><table class="format">${t.title ? `<caption>${esc(t.title)}</caption>` : ''}<thead><tr>${(t.rows[0] || []).map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.slice(1).map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  const art = (s) => (s.img ? `<div class="pic pic-img"><img src="${esc(s.img)}" alt="" loading="lazy"></div>` : s.pic && A.art[s.pic] ? `<div class="pic ts-pic">${A.art[s.pic]()}</div>` : '');
+  const table = (t) => `<div class="table-wrap ts-table max-w-[520px]"><table class="format">${t.title ? `<caption>${esc(t.title)}</caption>` : ''}<thead><tr>${(t.rows[0] || []).map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.slice(1).map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const art = (s) => (s.img ? `<div class="pic pic-img"><img src="${esc(s.img)}" alt="" loading="lazy"></div>` : s.pic && A.art[s.pic] ? `<div class="pic ts-pic max-w-full [&>div]:max-w-full">${A.art[s.pic]()}</div>` : '');
 
   /* Tự phát câu kế tiếp như phòng thi: hết một đoạn thì chờ (5 giây mỗi câu Part 1, 2; 8 giây mỗi câu Part 3, 4), rồi phát đoạn sau, qua phần sau luôn */
   /* au: { off: tắt tự phát, t, left, name, go: đang chờ đoạn nào, paint(): vẽ lại dòng đếm giây } */
@@ -62,6 +62,6 @@
   }
   /* Sổ câu sai: tranh, bảng, bài đọc của bộ chứa câu đó */
   const hinh = (s) => art(s) + (s.table ? table(s.table) : '');
-  const context = (s) => hinh(s) + (s.docs ? `<details class="ws-ctx"><summary>${icon.book ? icon.book(14) : ''} Xem đoạn văn</summary><div class="ws-ctx-b">${s.docs.map((d) => `<b>${esc(d.h)}</b>${(d.text || []).map((p) => `<p>${esc(p).replace(/\(\((\d+)\)\)/g, '(…)')}</p>`).join('')}`).join('')}</div></details>` : '');
+  const context = (s) => hinh(s) + (s.docs ? `<details class="ws-ctx flex-[1_1_100%] border border-line rounded-10 bg-soft"><summary>${icon.book ? icon.book(14) : ''} Xem đoạn văn</summary><div class="ws-ctx-b px-3 pt-0 pb-2.5 text-14 leading-[1.6] whitespace-pre-line max-h-[44vh] overflow-auto [&_p]:mx-0 [&_p]:my-1.5">${s.docs.map((d) => `<b>${esc(d.h)}</b>${(d.text || []).map((p) => `<p>${esc(p).replace(/\(\((\d+)\)\)/g, '(…)')}</p>`).join('')}`).join('')}</div></details>` : '');
   A.mockSets = { context, build, lines, hinh, ended, clear, score };
 })(window.App);

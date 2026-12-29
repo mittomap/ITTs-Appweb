@@ -61,6 +61,7 @@ node scripts/bam-test.js                                 # khi đụng màn họ
 node scripts/nghe-chung-test.js                           # khi đụng màn học: các câu nghe chung một đoạn để chung một màn, chấm một lượt, lời thoại (docs/10 mục 57) (~30 giây); smoke-test tự gọi
 node scripts/kem-giang-test.js                            # khi đụng màn học, câu viết, nói, tự luận: bài giảng nằm cạnh ô làm bài, máy tính + điện thoại (docs/10 mục 64) (~30 giây); smoke-test tự gọi
 node scripts/mot-cau-test.js                              # NGUYÊN TẮC CỨNG: màn học luôn một câu mỗi màn (docs/10 mục 57), quét mọi bài mọi khóa (~5 phút; chỉ một khóa: thêm mã khóa); smoke-test tự gọi
+node scripts/tailwind-test.js                            # khi đụng className, class="...", CSS: lớp Tailwind gõ sai, trùng tên lớp viết tay, CSS sinh ra còn mới (docs/17; ~1 giây); smoke-test tự gọi
 node scripts/lop-chung-test.js                           # khi thêm lớp CSS: tên trạng thái (.cur, .on, .ok) không mang kiểu bố cục đứng một mình (dưới 1 giây); smoke-test tự gọi
 node scripts/bo-tim-test.js                               # khi đụng content.js (mở nháp cũ), lời bé, tour, Sổ tay: không còn chữ, ô nào về tim, XP (~5 giây); smoke-test tự gọi
 node scripts/so-cau-test.js                              # khi đụng cách đếm câu, đầu phần, màn xong phần, cột bài (docs/10 mục 60): số câu cộng lại phải khớp, mọi khóa (~1 phút); smoke-test tự gọi
@@ -101,14 +102,14 @@ node scripts/olms/hien-thi-test.js                       # khi đụng bài đ�
 
 Bản Next.js (`next/`): sửa `scripts/apps-script/*.gs` thì sửa cả `next/lib/may-chu/`, kiểm bằng `cd next && npm run kiem` (cần Postgres trống; gồm `kiem-bang`, `kiem-api`, `kiem-bai`); đụng trình soạn, kho bài, dạng câu thì thêm `npm run kiem-10-bai`; thêm bảng, cột, trường JSON thì `npm run so-do` (sơ đồ `docs/so-do-database/`). Đụng công thức, chấm bài, giá, hạn, mã hóa thì `npm run kiem-don-vi` (~20 giây, `test/don-vi/`), đụng máy chủ thì `npm run kiem-tich-hop` (`test/tich-hop/`). Lệnh: docs/luong/next-postgres.md.
 
-Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.html`, `mentor.html`, `404.html`, các thư mục trang tĩnh (`luyen-tap/`, `admin/`...) do máy dựng, không vào git; `version.json`, `dist/`, `huong-dan/`, `src/js/data/guidebook-shots.js`, `src/man-dau.json`, `src/js/man-react.js`, `src/js/man-sau.js`, `src/js/react-nen.js`, `src/admin/man-qt.js` (gói từ `next/man/`, các màn viết bằng React: docs/luong/next-postgres.md) là file SINH RA, không sửa tay.
+Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.html`, `mentor.html`, `404.html`, các thư mục trang tĩnh (`luyen-tap/`, `admin/`...) do máy dựng, không vào git; `version.json`, `dist/`, `huong-dan/`, `src/js/data/guidebook-shots.js`, `src/man-dau.json`, `src/js/man-react.js`, `src/js/man-sau.js`, `src/js/react-nen.js`, `src/admin/man-qt.js`, `src/css/tien-ich.css`, `src/admin/tien-ich-qt.css` (lớp Tailwind) (gói từ `next/man/`, các màn viết bằng React: docs/luong/next-postgres.md) là file SINH RA, không sửa tay.
 
 ## Đẩy code (bắt buộc, theo quy trình của anh)
 
 **Trước khi báo xong: chạy hết [docs/checklist-dong-bo.md](docs/checklist-dong-bo.md)** (Danh sách việc kèm theo: đổi X thì làm kèm Y, kiểm bằng Z; có mẫu báo cáo). Gợi ý nhanh: `node scripts/viec-kem-theo.js`. Web, landing, SEO, đo lường, fanpage: `docs/checklist-dong-bo.md` của repo web.
 
 
-1. `git fetch origin main && git merge origin/main` ngay trước khi đẩy (nhiều thread song song). Xung đột ở `version.json`, `dist/`: lấy bản nào cũng được; **`src/thu-tu-ma.json` (thứ tự nạp mã, thêm file .js thì thêm dòng ở đây): giữ đủ dòng của cả hai bên**; file html báo "deleted in main": chọn xóa (`git rm`). Rồi chạy lại `build.sh` (tự dừng nếu rơi file, tự gỡ html lỡ quay lại git).
+1. `git fetch origin main && git merge origin/main` ngay trước khi đẩy (nhiều thread song song). Xung đột ở `version.json`, `dist/`, `tien-ich.css`, `tien-ich-qt.css`: lấy bản nào cũng được; **`src/thu-tu-ma.json` (thứ tự nạp mã, thêm file .js thì thêm dòng ở đây): giữ đủ dòng của cả hai bên**; file html báo "deleted in main": chọn xóa (`git rm`). Rồi chạy lại `build.sh` (tự dừng nếu rơi file, tự gỡ html lỡ quay lại git).
 2. `build.sh` → `smoke-test.js` → commit → `git push origin HEAD:main` rồi `scripts/dua-len-pages.sh` (dựng html, ghi vào nhánh `claude/project-thread-hwxu91` mà GitHub Pages chạy; **không đẩy thẳng main sang nhánh này, không pull hay gộp nhánh này về main**; CI `ci.yml` cũng tự đưa sau khi smoke qua). **Dừng ở đây: không tự lên Vercel** (anh chốt 28/12/2026). Chỉ khi anh nói "đồng bộ" hoặc "deploy" mới chạy `scripts/day-ban-chep.sh <địa chỉ repo bản chép> --day`; repo này là bản gốc, bản chép là repo mà project Vercel của app đang nối, địa chỉ nằm ở bộ nhớ dự án, không ghi vào repo công khai. Không mở PR.
 3. Đăng artifact app `LSCkJMtjztdv6jK8soFxGh` (và artifact admin `3hkMLTCkHBXALd3whKPkYc` nếu đổi admin) từ bản đã gộp main. Danh sách file: docs/03 mục 5.
 4. Cùng lần đẩy: cập nhật docs/ (02 tính năng, 03 vận hành, 04 việc dev còn làm), tour (`src/js/tour.js`, `TOUR` trong settings), Sổ tay nếu đổi giao diện; **bản đồ tri thức theo `so-do-test.js --doi` (và docs/00, file này nếu đổi luồng, file chung)**.
@@ -135,6 +136,7 @@ Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.htm
 
 - **Số một: logic đúng trước, đẹp sau.** Mỗi màn hỏi: vào từ đâu, ra bằng cách nào, nút có tới đúng chỗ nút nói, các con số có khớp nhau và khớp màn trước.
 - **Màn học một câu mỗi màn** (anh chốt 23/12/2026), mọi khóa, mọi bài kéo về: docs/10 mục 57. Ngoại lệ duy nhất: các câu nghe chung một đoạn thì chung một màn (chốt 29/12/2026). Ngoài ra không gom câu.
+- **Kiểu dáng mới viết bằng lớp Tailwind** ngay trong mã giao diện; CSS viết tay chỉ cho thành phần dùng chung, kiểu theo ngữ cảnh, chuyển động: docs/17-tailwind.md. Không ghép tên lớp từ biến.
 - Dùng lại thành phần sẵn có (nút, popup, thẻ, `A.pageHead`, `.sh-seg`, line icon `A.icon`); không tạo kiểu mới khi đã có mẫu.
 - Không viền màu / vạch màu để nhấn; dùng nền nhạt, chấm màu, nhãn chữ. Mỗi vùng một điểm nhấn.
 - Chữ viết đọc to phải nghe như người nói (docs/12, `node scripts/cau-chu-test.js`), theo giọng văn The Tutors (docs/10 mục 19): tên thương hiệu là **The Tutors** (câu nguồn gốc "đội ngũ IELTS The Tutors" là cố ý, giữ); xưng "bạn"; không hứa chắc, không thúc ép; phòng Mentor gọi "Mentor", không "Thầy".

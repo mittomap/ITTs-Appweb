@@ -11,7 +11,7 @@ import { TuMentor } from './TrongPhong';
 /* Lịch sử: câu hỏi qua tin nhắn, các lượt đã gặp Mentor (ngày, Mentor, số phút, bài giao, ghi chú), ngày được cộng bù. Nhóm theo ngày, chia trang */
 export type Loc = 'all' | 'turn' | 'ask';
 const Dong = ({ cls, dau, nho, children }: { cls?: string; dau: ReactNode; nho: string; children?: ReactNode }) => (
-  <li className={'mq-h' + (cls || '')}>
+  <li className={'mq-h flex flex-col items-start gap-1 px-0 py-2.5 [border-bottom:1px_solid_var(--line)] last:[border-bottom:0] [&_p]:whitespace-pre-line [&_p]:text-15' + (cls || '')}>
     <div className="row">
       {dau}
       <small className="muted mq-hm">{nho}</small>
@@ -52,7 +52,7 @@ function DongHoi({ m, a }: { m: MayMentor; a: CauHoi }) {
       <DsTep ds={a.files} />
       <Html h={Q.threadHTML(a)} />
       {tre ? (
-        <div className="mq-tre">
+        <div className="flex items-center gap-2.5 flex-wrap bg-acT rounded-12 px-3 py-2.5 mt-2 [&_p]:m-0 [&_p]:flex-[1_1_200px]">
           <p>{A.uiTx('mqLate')}</p>
           {A.zaloNo() ? (
             <button
@@ -110,14 +110,14 @@ function DongLuot({ e }: { e: Luot }) {
     >
       {Q.noQ(e.text) ? null : <ChuHoi e={e} />}
       {e.tip || (e.docs || []).length || (e.hw && e.hw.t) ? (
-        <div className="mq-ans">
+        <div className="mq-ans self-stretch px-3.5 py-2.5 bg-grnT rounded-10 flex flex-col gap-1">
           <b>{T('hTip', { who: e.noteBy || 'Mentor' })}</b>
           {e.tip ? <p>{e.tip}</p> : null}
           <TuMentor e={e} />
         </div>
       ) : null}
       {cuaMinh ? (
-        <div className="mq-ans mq-mynote">
+        <div className="mq-ans self-stretch px-3.5 py-2.5 bg-grnT rounded-10 flex flex-col gap-1 mq-mynote">
           <b>{T('tlNoteH')}</b>
           <p>{cuaMinh}</p>
         </div>

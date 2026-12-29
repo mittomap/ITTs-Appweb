@@ -17,7 +17,7 @@ export function goSel(S?: any, i?: any, path?: any, label?: any, blank?: any) {
   ]);
   if (v && !L.some((x?: any) => x[0] === v)) L.push([v, 'Đoạn đã bị xóa, chọn lại']);
   return (
-    <div className="st-tvgo">
+    <div className="st-tvgo [flex-basis:100%] grid grid-cols-[minmax(110px,200px)_minmax(0,1fr)] gap-2.5 items-center max-560:grid-cols-[1fr] max-560:gap-1 [&_label]:text-13 [&_label]:font-semibold [&_label]:wrap-anywhere">
       <label htmlFor={id}>{label}</label>
       <Chon id={id} className="st-in" data-tvgo={PA(path)}>
         {L.map(([k, t]: any, iK: number) => (
@@ -65,17 +65,17 @@ export function linkTx(u?: any, own?: any) {
     );
   const y = tv.ytId(s);
   return y ? (
-    <span className="st-tvok">
+    <span className="st-tvok inline-flex items-center gap-1 font-semibold text-grn">
       <Ic k="ok" />
       {chuoi` Đã nhận video YouTube, mã ${y}`}
     </span>
   ) : tv.isFile(s) ? (
-    <span className="st-tvok">
+    <span className="st-tvok inline-flex items-center gap-1 font-semibold text-grn">
       <Ic k="ok" />
       {' File video trong app'}
     </span>
   ) : (
-    <span className="st-tvbad">
+    <span className="st-tvbad inline-flex items-center gap-1 font-semibold text-[color:var(--bad,#c33)]">
       <Ic k="warn" />
       {' Chưa nhận ra link YouTube. Mở video, bấm Chia sẻ, sao chép link rồi dán lại.'}
     </span>
@@ -100,7 +100,7 @@ export function linkF(path?: any, label?: any, o?: any) {
         <Mieng ten="link" ve={() => linkTx(gv(path), o && o.own)} />
       </small>
       {o && o.own ? (
-        <button type="button" className="st-drop" data-sa="unset" data-sp={PA(path)} title="Dùng lại video chung">
+        <button type="button" className="st-drop absolute -top-1 right-0 w-6 h-6 grid place-items-center [border:0] [background:none] text-faint cursor-pointer rounded-6 hover:text-[color:var(--bad,#d43)] hover:bg-soft2" data-sa="unset" data-sp={PA(path)} title="Dùng lại video chung">
           <Ic k="x" />
         </button>
       ) : null}
@@ -119,20 +119,20 @@ export function segHTML(p?: any, q?: any, S?: any, i?: any) {
     .err(q)
     .filter((m?: any) => m.startsWith(g.name ? '“' + g.name + '”' : 'đoạn ' + (i + 1) + ':') || m.startsWith('đoạn ' + (i + 1) + ',')).length;
   const headH = (
-    <div className="st-tvh">
+    <div className="flex items-center gap-1.5 px-2 py-1">
       <span className="st-grip" draggable="true" title="Kéo để đổi thứ tự">
         <Ic k="grip" />
       </span>
-      <button type="button" className="st-tvtog" data-tva="open" data-id={g.id} aria-expanded={on}>
-        <b className="st-n">{i + 1}</b>
-        <span className="st-tvn">
+      <button type="button" className="st-tvtog flex-1 min-w-0 flex items-center gap-2 min-h-11 [border:0] [background:none] text-ink [font:inherit] text-left cursor-pointer rounded-8" data-tva="open" data-id={g.id} aria-expanded={on}>
+        <b className="w-5 flex-none text-center text-faint text-12 font-semibold">{i + 1}</b>
+        <span className="st-tvn flex-1 min-w-0 flex flex-col gap-0.25 [&_small]:text-12 [&_small]:text-mute [&_small]:leading-[1.4]">
           <b>{g.name || 'Chưa đặt tên'}</b>
           <small>
             <Mieng ten="doan" ve={() => chuoi`${Tv.rangeOf(g)} · ${Tv.flow(q, S, i)}`} />
           </small>
         </span>
         {bad ? (
-          <span className="st-tvbad" title="Đoạn này còn lỗi">
+          <span className="st-tvbad inline-flex items-center gap-1 font-semibold text-[color:var(--bad,#c33)]" title="Đoạn này còn lỗi">
             <Ic k="warn" />
           </span>
         ) : null}
@@ -145,7 +145,7 @@ export function segHTML(p?: any, q?: any, S?: any, i?: any) {
   );
   if (!on)
     return (
-      <div className="st-tvs" data-di={i} data-tvid={g.id}>
+      <div className="st-tvs border-[1.5px] border-line rounded-12 bg-card scroll-mt-3 [&.on]:bg-soft" data-di={i} data-tvid={g.id}>
         {headH}
       </div>
     );
@@ -238,13 +238,13 @@ export function segHTML(p?: any, q?: any, S?: any, i?: any) {
     </>
   );
   return (
-    <div className="st-tvs on" data-di={i} data-tvid={g.id}>
+    <div className="st-tvs border-[1.5px] border-line rounded-12 bg-card scroll-mt-3 [&.on]:bg-soft on" data-di={i} data-tvid={g.id}>
       {headH}
-      <div className="st-fields st-tvb">
+      <div className="st-fields flex flex-wrap gap-y-3 gap-x-3.5 px-3 pt-1 pb-3.5">
         {text(gp.concat('name'), 'Tên đoạn (học viên thấy dưới video)', { wide: true, ph: 'Ví dụ: Tính từ đứng trước danh từ' })}
         {timeF(gp.concat('from'), 'Bắt đầu', i, 'from')}
         {timeF(gp.concat('to'), 'Dừng ở', i, 'to')}
-        <div className="st-f sm st-tvplay">
+        <div className="st-f sm justify-start pt-5.5">
           <button type="button" className="st-btn ghost sm" data-tva="play" data-sp={PA(gp)}>
             <Ic k="eye" />
             {' Xem đoạn này'}
@@ -269,7 +269,7 @@ export function segHTML(p?: any, q?: any, S?: any, i?: any) {
         )}
         {k ? (
           <div className="st-sub wide">
-            <div className="st-subh">
+            <div className="[flex-basis:100%] flex justify-between items-center">
               <b>Câu hỏi khi video dừng</b>
               <span className="st-row-add">
                 <Chon className="st-in st-sm" data-subkind={PA(gp.concat('ask'))} aria-label="Dạng câu hỏi">
@@ -296,7 +296,7 @@ export function segHTML(p?: any, q?: any, S?: any, i?: any) {
           </div>
         )}
         <div className="st-sub wide st-tvways">
-          <div className="st-subh">
+          <div className="[flex-basis:100%] flex justify-between items-center">
             <b>Video chạy tiếp tới đâu</b>
           </div>
           {ways}
@@ -360,8 +360,8 @@ export function soanVideo(p: any, q: any) {
             <b>Thêm điểm chạm ở đây</b>: video sẽ dừng đúng chỗ đó, hỏi, rồi chạy tiếp. Mỗi điểm chạm là một dòng dưới đây; trả lời sai thì mặc định vẫn chạy
             tiếp, muốn xem lại hay sang chỗ khác thì đổi ở từng dòng.
           </p>
-          <div className="st-tvl" data-dnd={PA(p.concat('segs'))}>
-            {rong(S.map((g: any, i: any) => <Fragment key={i}>{segHTML(p, q, S, i)}</Fragment>)) || <p className="st-empty">Chưa có đoạn nào.</p>}
+          <div className="st-tvl [flex-basis:100%] flex flex-col gap-2" data-dnd={PA(p.concat('segs'))}>
+            {rong(S.map((g: any, i: any) => <Fragment key={i}>{segHTML(p, q, S, i)}</Fragment>)) || <p className="text-faint text-13 mx-0 my-1">Chưa có đoạn nào.</p>}
           </div>
           <div className="st-addons wide">
             <button type="button" className="st-chip" data-tva="add" data-sp={PA(p)}>
@@ -385,7 +385,7 @@ export const soanLayMoc = () => (
   <>
     <header>
       <b>Lấy mốc</b>
-      <span className="st-tvc mono" aria-live="off" />
+      <span className="st-tvc flex-1 text-15 font-bold mono" aria-live="off" />
       <button type="button" className="st-ib" data-tvp="min" aria-label="Thu gọn hoặc mở rộng khung video" title="Thu gọn, mở rộng">
         <Ic k="chevd" />
       </button>
@@ -393,8 +393,8 @@ export const soanLayMoc = () => (
         <Ic k="x" />
       </button>
     </header>
-    <div className="st-tvv" />
-    <p className="st-tvm" hidden />
+    <div className="st-tvv aspect-[16/9] rounded-10 overflow-hidden bg-[#111]" />
+    <p className="st-tvm text-13 text-[color:var(--bad,#c33)] mx-0 mt-2 mb-0" hidden />
     <footer>
       <button type="button" className="st-btn ghost sm" data-tvp="-5">
         −5 giây

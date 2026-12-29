@@ -17,7 +17,7 @@ export function tryOut() {
     const [c, t] = Tro.KIND[k] || Tro.KIND.khong,
       F = r.id && Tro.W().faq.find((f?: any) => f.id === r.id);
     return (
-      <div className="as-try">
+      <div className="bg-soft2 rounded-12 px-4 py-3.5 mt-3 flex flex-col gap-2 items-start [&_p]:whitespace-pre-line [&_ul]:m-0 [&_ul]:pl-5">
         <span className={chuoi`tag ${c}`}>{t}</span>
         <p>{r.id && T[r.id] && T[r.id].my ? 'Bé tự lấy số của học viên đang hỏi (hạn gói, bài đang học, lượt Mentor).' : r.text || ''}</p>
         {r.pick ? (
@@ -89,7 +89,7 @@ export function list() {
   return (
     <>
       <section className="qtr-card flush">
-        <div className="qtr-ch as-lh">
+        <div className="qtr-ch as-lh flex flex-wrap gap-y-2.5 gap-x-4 items-center justify-between pb-3!">
           <div className="qtr-chips" role="group" aria-label="Lọc theo chủ đề">
             {chip('all', 'Tất cả', Tro.W().faq.length + AU.length)}
             {Tro.groups().map((g: any, iK: number) => (
@@ -140,10 +140,10 @@ export function form() {
     auto = E.auto,
     V = Tro.vals();
   return (
-    <form className="qtr-card as-form2" data-asform="1">
+    <form className="qtr-card as-form2 flex flex-col gap-3.5 max-w-[820px]" data-asform="1">
       <h2>{E.id && !E.isNew ? (auto ? 'Thêm cách hỏi' : 'Sửa câu trả lời') : 'Thêm câu trả lời'}</h2>
       {Tro.X.err ? (
-        <p className="as-err" role="alert">
+        <p className="bg-badT text-redI rounded-10 px-3.5 py-2.5 font-semibold" role="alert">
           {Tro.X.err}
         </p>
       ) : null}
@@ -164,7 +164,7 @@ export function form() {
             {'Câu trả lời '}
             <small>· tự động, sửa ở mục dữ liệu gốc</small>
           </label>
-          <p className="as-pre">{E.a}</p>
+          <p className="whitespace-pre-line bg-soft2 rounded-10 px-3.5 py-2.5 text-14">{E.a}</p>
         </div>
       ) : E.my ? (
         <p className="qtr-help">Câu này bé tự lấy số của từng học viên (hạn gói, bài đang học, lượt Mentor), nên không có ô trả lời.</p>
@@ -191,7 +191,7 @@ export function form() {
                 </button>
               ))}
             </div>
-            <p className="as-pre" id="as-pv">
+            <p className="whitespace-pre-line bg-soft2 rounded-10 px-3.5 py-2.5 text-14" id="as-pv">
               {Tro.preview(E.a)}
             </p>
           </div>
@@ -222,7 +222,7 @@ export function form() {
           </div>
         </>
       )}
-      <fieldset className="qtr-f wide as-chk">
+      <fieldset className="qtr-f wide as-chk [border:0] m-0 p-0 [&_legend]:p-0 [&_legend]:mb-1.5 [&_legend]:font-semibold">
         <legend>
           {'Hiện làm câu gợi ý khi mở khung chat '}
           <small>· mỗi nhóm hiện tối đa 4 câu, câu mới chọn xếp đầu</small>
@@ -264,7 +264,7 @@ export function impBox() {
               .join('; ')})`
           : ''
       }.`}</p>
-      <ul className="as-il">
+      <ul className="[list-style:none] mx-0 mt-3 mb-0 p-0 flex flex-col gap-2.5">
         {ok.slice(0, 8).map((x: any, iK: number) => (
           <li key={iK}>
             <b>{x.q}</b> {x.old ? <span className="tag">Thay câu cũ</span> : null}
@@ -404,7 +404,7 @@ export function page() {
             <button type="button" className="qtr-btn pri" data-asa="new">
               Thêm câu trả lời
             </button>
-            <label className="qtr-btn ghost as-file">
+            <label className="qtr-btn ghost relative cursor-pointer [&_input]:absolute [&_input]:inset-0 [&_input]:opacity-0 [&_input]:cursor-pointer">
               Nhập từ Excel
               <O type="file" accept=".xlsx,.csv" data-asfile="" />
             </label>

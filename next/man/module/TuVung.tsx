@@ -53,7 +53,7 @@ function DanhSach() {
         thu={`${A.MODULES.vocab.trial} topic đầu`}
         moi={`miễn phí. Mở khóa cả ${A.VTOPICS.length} topic với giá ${A.money(A.MODULES.vocab.price)}. Sổ tay của tôi luôn dùng miễn phí.`}
       />
-      <div className="row v-tools">
+      <div className="row v-tools gap-3 items-center">
         <div className="filters" role="group" aria-label="Trình độ">
           {['all', ...CAP].map((k) => {
             const n = k === 'all' ? A.VTOPICS.length : A.VTOPICS.filter((t) => t.level === k).length;
@@ -74,28 +74,28 @@ function DanhSach() {
           onChange={(e) => setTim((timNho = e.target.value))}
         />
       </div>
-      <div className="vt-grid" data-pgl="vtopics">
+      <div className="vt-grid grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5 max-759:grid-cols-[repeat(auto-fill,minmax(160px,1fr))] max-759:gap-3" data-pgl="vtopics">
         {P.rows.map(({ t, i }) => {
           const n = t.words.filter((w) => so()[w[0]!]).length,
             N = t.words.length,
             khoa = A.modLocked('vocab', i);
           return (
-            <a key={t.id} className={'vt-card' + (khoa ? ' locked' : '')} href={'#/module/tu-vung/' + t.id} data-buymod={khoa ? 'vocab' : undefined}>
-              <div className="vt-img">
+            <a key={t.id} className={'vt-card flex flex-col rounded-18 bg-card border border-line overflow-hidden no-underline text-ink [box-shadow:0_6px_18px_rgba(15,23,42,.06)] [transition:transform_.15s,box-shadow_.15s] hover:[transform:translateY(-3px)] hover:[box-shadow:0_12px_26px_rgba(15,23,42,.1)]' + (khoa ? ' locked' : '')} href={'#/module/tu-vung/' + t.id} data-buymod={khoa ? 'vocab' : undefined}>
+              <div className="relative aspect-[400/190] overflow-hidden bg-soft">
                 <AnhKho u={t.img} w={640} cls="vt-cover" />
-                {t.level ? <span className="vt-lvl">{t.level}</span> : null}
+                {t.level ? <span className="vt-lvl absolute top-2.5 right-2.5 w-11 h-11 rounded-[50%] grid place-items-center font-extrabold text-15 text-redI max-759:w-9 max-759:h-9 max-759:text-13 max-759:top-2 max-759:right-2 bg-[color-mix(in_srgb,var(--card)_94%,transparent)] [border:0] [box-shadow:0_1px_4px_rgba(15,23,42,.18)]">{t.level}</span> : null}
                 {khoa ? (
-                  <span className="vt-lock">
+                  <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.25 px-2.5 py-1 rounded-full bg-[rgba(255,255,255,.92)] text-ink text-12 font-bold">
                     <Icon ve="lock" s={14} />
                     {' Mua để mở'}
                   </span>
                 ) : null}
               </div>
-              <div className="vt-body">
+              <div className="vt-body flex flex-col gap-1 px-4.5 pt-4 pb-4.5 flex-1 max-759:p-3 [&_h3]:text-19 [&_h3]:leading-[1.3] max-759:[&_h3]:text-16">
                 <h3>{t.name}</h3>
                 <NhanKho k="VTOPICS" x={t} />
-                <div className="vt-prog">
-                  <span className="vt-bar">
+                <div className="flex items-center gap-3 mt-auto pt-3.5 text-14 text-mute font-semibold">
+                  <span className="flex-1 h-1.5 rounded-full bg-redT overflow-hidden [&_i]:block [&_i]:h-full [&_i]:bg-red [&_i]:rounded-full">
                     <i style={{ width: Math.round((n / N) * 100) + '%' }} />
                   </span>
                   <span>{`${n}/${N}`}</span>
@@ -165,7 +165,7 @@ function MotTopic({ t }: { t: Topic }) {
         }
       />
       <div className="vt-table-wrap" tabIndex={0} aria-label="Bảng từ vựng">
-        <table className="vt-table">
+        <table className="vt-table w-full [border-collapse:collapse] leading-[1.5] max-759:block min-w-[1180px] text-14 max-759:min-w-0 [&_td:last-child]:[border-right:0] max-759:[&_thead]:block max-759:[&_tbody]:flex max-759:[&_tbody]:flex-col max-759:[&_tbody]:gap-3 max-759:[&_td]:[border:0] max-759:[&_td]:p-0 max-759:[&_td]:text-left">
           <thead>
             <tr>
               <th className="c-add">
@@ -201,7 +201,7 @@ function MotTopic({ t }: { t: Topic }) {
                     </button>
                   </td>
                   <td className="c-word">
-                    <div className="vt-w">
+                    <div className="vt-w flex items-center justify-between gap-2.5 [&_b]:block [&_b]:text-18 [&_b]:text-ink [&_em]:not-italic [&_em]:font-semibold [&_em]:text-mute [&_em]:text-15 max-759:[&_b]:text-17">
                       <div>
                         <b>
                           {w + ' '}

@@ -88,9 +88,9 @@ const TheNghe = ({ M, P }: { M: MayNhieuPhan; P: PhanDe }) => (
 function HaiCot({ M, si, P, children }: PP & { children: React.ReactNode }) {
   const K = khoaDoc(M, si);
   return (
-    <div className="exam a2-two" {...khungDoc(K)}>
+    <div className="exam p-0" {...khungDoc(K)}>
       <Html h={A.rl.tabs(K, M.soLam(si, P.items), P.items.reduce((t, q) => t + soY(q), 0))} />
-      <div className="sticky rl-col-p">
+      <div className="dinh-tren rl-col-p">
         <Html h={A.rl.passage({ key: K, title: P.head, paras: P.text as string[] })} />
       </div>
       <div className="stack rl-col-q">{children}</div>
@@ -208,7 +208,7 @@ function DienDoan({ M, si, P }: PP) {
         </p>
       </div>
       {P.items.map((q) => (
-        <article key={q.n} className={'card eq a2-q' + A.rl.cur(khoaDoc(M, si), q.n)} {...theCau(q.n)}>
+        <article key={q.n} className={'card eq a2-q px-4 py-3 [&_h4]:text-15' + A.rl.cur(khoaDoc(M, si), q.n)} {...theCau(q.n)}>
           <DauCau M={M} si={si} q={q} />
           <ChonABCD M={M} si={si} q={q} />
         </article>
@@ -221,9 +221,9 @@ function GhepThongBao({ M, si, P }: PP) {
   const N = P.notices!;
   return (
     <>
-      <div className="a2-notices">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-2.5">
         {N.map((x) => (
-          <div key={x[0]} className="a2-notice">
+          <div key={x[0]} className="a2-notice flex gap-2.5 items-start px-3.5 py-3 border-[1.5px] border-line2 rounded-12 bg-card">
             <b>{x[0]}</b>
             <span>{x[1]}</span>
           </div>
@@ -232,9 +232,9 @@ function GhepThongBao({ M, si, P }: PP) {
       {P.items.map((q) => {
         const v = M.tra(si, q);
         return (
-          <article key={q.n} className={'card eq a2-q' + A.rl.cur(khoaDoc(M, si), q.n)} {...theCau(q.n)}>
+          <article key={q.n} className={'card eq a2-q px-4 py-3 [&_h4]:text-15' + A.rl.cur(khoaDoc(M, si), q.n)} {...theCau(q.n)}>
             <DauCau M={M} si={si} q={q} chu={q.q} />
-            <div className="a2-letters">
+            <div className="a2-letters flex gap-1.5 flex-wrap">
               {N.map(([l]) => (
                 <button
                   key={l}
@@ -257,12 +257,12 @@ function GhepThongBao({ M, si, P }: PP) {
 /* Điền vào ghi chú, mẫu đơn */
 function DienMau({ M, si, P }: PP) {
   return (
-    <div className="card pad a2-form">
+    <div className="card pad flex flex-col gap-2.5">
       <div className="eyebrow">{P.formTitle || 'Notes'}</div>
       {(P.given || []).map((g, i) => (
         <div key={'g' + i} className="a2-fill given">
           <label>{g[0]}</label>
-          <span className="a2-in">
+          <span className="a2-in flex items-center gap-2 text-15">
             <i>{g[1]}</i>
           </span>
         </div>
@@ -276,7 +276,7 @@ function DienMau({ M, si, P }: PP) {
               <b>{q.n + '.'}</b>
               {' ' + q.label}
             </label>
-            <span className="a2-in">
+            <span className="a2-in flex items-center gap-2 text-15">
               {q.pre ? <span>{q.pre}</span> : null}
               <input
                 id={'f' + q.n}
@@ -307,7 +307,7 @@ function VietCau({ M, P }: PP) {
   return (
     <div className="card pad stack">
       {P.raw!.map((it, i) => (
-        <div key={i} className="a2-build">
+        <div key={i} className="a2-build flex flex-col gap-1.5">
           <div className="cue">{`${i + 1}. ${it[0]}`}</div>
           <input
             data-wb={i}
@@ -328,7 +328,7 @@ function VietBai({ M, si, P }: PP) {
     t = M.D.wt[wi] || '',
     n = A.words(t);
   return (
-    <div className="exam a2-two ex-write">
+    <div className="exam p-0 ex-write">
       <div className="stack">
         <div className="card pad">
           <p style={{ fontSize: 17, lineHeight: 1.6, whiteSpace: 'pre-line' }}>{P.prompt}</p>
@@ -346,7 +346,7 @@ function VietBai({ M, si, P }: PP) {
           {`${n} / ${P.min} từ`}
         </span>
       </div>
-      <div className="stack sticky">
+      <div className="stack dinh-tren">
         <div className="card pad stack">
           <b>Tiêu chí</b>
           <ul className="mk-ul">
@@ -368,14 +368,14 @@ function PhanNoi({ M, si, P }: PP) {
       on = M.spk && M.spk.id === id ? M.spk : null,
       cb = on && on.phase === 'prep';
     return (
-      <article key={i} className="card q-card">
-        <div className="q-head">
+      <article key={i} className="card px-7 py-6 flex flex-col gap-4 max-600:p-4.5">
+        <div className="q-head flex justify-between items-center gap-3 flex-wrap">
           <span className="tag t-red">{`${P.title} · ${i + 1}`}</span>
           <span className="muted" style={{ fontSize: 14 }}>
             {`${it.prep ? 'Chuẩn bị ' + A.fmt(it.prep) : 'Nói ngay, không có giờ chuẩn bị'} · Nói ${A.fmt(it.lim)}`}
           </span>
         </div>
-        <div className="q-stage">
+        <div className="border border-line rounded-14 bg-soft2 p-7 flex flex-col gap-5 max-600:p-4">
           <div className="ask">
             <span className="bub">
               <Icon ve="chat" />
@@ -423,7 +423,7 @@ function RuotPhan(x: PP) {
     return (
       <>
         {P.docs ? (
-          <div className="a2-docs">
+          <div className="a2-docs grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-3">
             {P.docs.map((d, i) => (
               <div key={i} className="card pad">
                 <b>{d.h}</b>
@@ -523,7 +523,7 @@ function MotPhan({ M, si }: P1) {
     P = S.parts[t],
     sau = S.parts[t + 1];
   return (
-    <div className="stack a2-sec" {...khungDoc(khoaDoc(M, si))}>
+    <div className="stack a2-sec max-w-[1100px] mx-auto my-0 w-full px-[clamp(16px,calc(3vw_*_var(--vf,1)),32px)] pt-5 pb-24" {...khungDoc(khoaDoc(M, si))}>
       <HangTab
         kieu="tab"
         nay={t}
@@ -534,13 +534,13 @@ function MotPhan({ M, si }: P1) {
         })}
       />
       <ThanhSo M={M} si={si} />
-      <div className="card pad a2-note">
+      <div className="card pad text-15 leading-[1.5]">
         <b>{P.title}</b>
         {' · ' + (P.note || '')}
       </div>
       <RuotPhan M={M} si={si} P={P} />
       {M.daNop ? null : (
-        <div className="mk-foot">
+        <div className="mk-foot flex gap-2.5 items-center justify-end flex-wrap px-0 py-1.5">
           <DaLam M={M} si={si} />
           <button className={'btn ' + (sau ? 'b-q' : 'b-r')} data-act="submitsec" onClick={M.nopPhan}>
             {'Nộp bài ' + TEN[S.k]}
@@ -604,7 +604,7 @@ function KetQua({ M }: { M: MayNhieuPhan }) {
         </div>
       </section>
       {est ? (
-        <div className="ts-score">
+        <div className="ts-score flex flex-col gap-0.5 px-4.5 py-4 rounded-16 bg-soft [&_small]:text-14 [&_small]:text-mute [&_b]:text-34 [&_b]:leading-[1.2] [&_p]:text-14 [&_p]:mx-0 [&_p]:mt-1 [&_p]:mb-0">
           <small>{A.uiTx('tsEst')}</small>
           <b>{`${est.lo} – ${est.hi}`}</b>
           <span>{A.uiTx('tsEstLR', { nghe: est.l, doc: est.r })}</span>
@@ -612,7 +612,7 @@ function KetQua({ M }: { M: MayNhieuPhan }) {
         </div>
       ) : null}
       <Html h={A.clk.note(A.clk.sum(D.clk))} />
-      <div className="mk-scores">
+      <div className="mk-scores grid grid-cols-[repeat(auto-fill,minmax(170px,1fr))] gap-3">
         {SX.map((x, si) => (
           <ODiem key={si} k={x.k} so={x.qs.length ? `${M.diem(si)}/${M.tong(si)}` : x.parts.length + ' phần'}>
             <small>{x.qs.length ? 'câu đúng' : x.k === 'speaking' ? 'xem câu mẫu bên dưới' : 'xem bài mẫu bên dưới'}</small>
@@ -621,8 +621,8 @@ function KetQua({ M }: { M: MayNhieuPhan }) {
       </div>
       {tuCham ? (
         <>
-          <div className="mk-note-row">
-          <p className="muted mk-note">
+          <div className="mk-note-row flex items-center gap-3 flex-wrap px-3.5 py-3 rounded-14 bg-card border border-line">
+          <p className="muted mk-note text-13">
             {`Phần ${tuCham} hãy tự đối chiếu với bài mẫu, hoặc học 1 kèm 1 để có người chấm và chữa.`}
           </p>
           <Html h={A.k1ThuO('bai-noi', A.examOf(T), A.targetField(A.examOf(T)).val) ? '' : A.k1Nut('cham-chua', A.uiTx('k1ChamBtn'))} />

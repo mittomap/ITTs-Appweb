@@ -140,9 +140,9 @@ export function GioLam({ M, con, thap }: { M: May; con: () => number; thap: numb
 /* Các phần của đề trên thanh đầu bài: số thứ tự, xong thì dấu tích */
 export function BuocThi({ ten, nay }: { ten: string[]; nay: number }) {
   return (
-    <div className="mk-steps">
+    <div className="mk-steps flex items-center gap-1.5 flex-wrap ml-auto mr-3 max-860:order-3 max-860:w-full max-860:m-0 max-480:[&:has(>.mk-step:nth-of-type(5))]:gap-1 max-480:[&:has(>.mk-step:nth-of-type(5))]:flex-nowrap max-480:[&:has(>.mk-step:nth-of-type(5))]:overflow-x-auto max-480:[&:has(>.mk-step:nth-of-type(5))]:[scrollbar-width:none] max-480:[&:has(>.mk-step:nth-of-type(5))]:min-w-0">
       {ten.map((t, i) => [
-        i ? <i key={'s' + i} className="mk-sep" /> : null,
+        i ? <i key={'s' + i} className="w-2.5 h-0.25 bg-line2 max-860:hidden" /> : null,
         <span key={i} className={'mk-step' + (i === nay ? ' on' : i < nay ? ' done' : '')}>
           {i < nay ? <Icon ve="check" s={13} /> : null}
           {(i < nay ? '' : i + 1) + ' ' + t}
@@ -183,7 +183,7 @@ export const AnhDe = ({ src }: { src?: string }) =>
   ) : null;
 export function DeNoi({ s, moRong }: { s: CauNoi; moRong?: boolean }) {
   return (
-    <div className="q-stage">
+    <div className="border border-line rounded-14 bg-soft2 p-7 flex flex-col gap-5 max-600:p-4">
       <div className="ask">
         <span className="bub">
           <Icon ve="chat" />
@@ -193,7 +193,7 @@ export function DeNoi({ s, moRong }: { s: CauNoi; moRong?: boolean }) {
         <AnhDe src={s.img} />
         {s.options ? (
           <>
-            <div className="options3">
+            <div className="options3 grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-2.5 w-full max-w-[720px]">
               {s.options.map((o, i) => (
                 <div key={i}>
                   <b>{i + 1 + '.'}</b>
@@ -218,7 +218,7 @@ export function DeNoi({ s, moRong }: { s: CauNoi; moRong?: boolean }) {
           </div>
         ) : null}
         {s.mind && s.follow && moRong ? (
-          <div className="mk-follow">
+          <div className="mk-follow w-full max-w-[720px] text-left text-14 px-3.5 py-2.5 rounded-12 bg-card border border-dashed border-line2">
             <b>Câu hỏi mở rộng (giám khảo có thể hỏi thêm)</b>
             <ul>
               {s.follow.map((f, i) => (

@@ -49,7 +49,7 @@ export function useMoiGiay() {
 }
 export const DsTep = ({ ds }: { ds?: Tep[] }) =>
   ds && ds.length ? (
-    <span className="mq-files">
+    <span className="mq-files flex flex-wrap gap-1.5">
       {ds.map((f, i) => (
         <span className="mq-file" key={i}>
           <Icon ve="clip" s={13} /> {f.name}

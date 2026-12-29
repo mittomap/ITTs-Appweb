@@ -51,7 +51,7 @@ function BamGio({ M, loi }: { M: MayBaiHoc; loi: string }) {
   if (!chay && A.nhieuCau(M.hd()) && M.si() !== M.dsCau(M.PS().qi)[0]) return null; /* giờ của cả bài: chỉ mời bấm ở câu đầu, kẻo tưởng là giờ của một câu */
   const con = chay ? M.gioCon() : 0;
   return (
-    <div className="ls-gio" style={M.G.checked ? { visibility: 'hidden' } : undefined}>
+    <div className="ls-gio flex items-center gap-2 mt-2.5 max-640:mt-1.5" style={M.G.checked ? { visibility: 'hidden' } : undefined}>
       {chay ? (
         <>
           <span className="tag t-gray" role="timer" data-gio="">
@@ -85,7 +85,7 @@ function Meo({ ds }: { ds: string[] }) {
     /* bỏ qua */
   }
   return (
-    <details className="ls-tip" open={k === '1' && innerWidth > 759}>
+    <details className="ls-tip mx-6 mt-2.5 mb-0 rounded-12 bg-ambT [&:has(+.fb-bar)]:mb-3 max-759:mx-3.5 max-640:[&>summary]:min-h-11 max-640:[&>summary]:px-3 max-640:[&>summary]:py-1 max-640:[&>summary]:gap-2" open={k === '1' && innerWidth > 759}>
       <summary
         onClick={(e) => {
           try {
@@ -95,12 +95,12 @@ function Meo({ ds }: { ds: string[] }) {
           }
         }}
       >
-        <span className="ls-tip-h">
+        <span className="inline-flex items-center gap-1.5 flex-none font-bold text-15 text-amb max-640:text-14">
           <Icon ve="bulb" s={18} />
           {' ' + chu('lsTip', 'Mẹo làm bài')}
         </span>
-        <span className="ls-tip-1">{ds[0]}</span>
-        <span className="ls-tip-c">
+        <span className="ls-tip-1 flex-1 min-w-0 whitespace-nowrap overflow-hidden text-ellipsis text-15 max-640:text-14">{ds[0]}</span>
+        <span className="ls-tip-c flex-none text-amb grid">
           <Icon ve={A.icon.down ? 'down' : 'next'} s={16} />
         </span>
       </summary>
@@ -210,14 +210,14 @@ export function CauHoi({ M }: { M: MayBaiHoc }) {
     );
   let lai: ReactNode = null;
   const dai = (a: number) => (q._gom && q.qs!.length > 1 ? `${a}–${a + q.qs!.length - 1}` : String(a));
-  if (L.redoN) lai = <span className="tag t-amb q-redo">{'Làm lại câu sai' + (L.redoT! > 1 ? ` ${dai(L.redoI || 1)}/${L.redoT}` : '')}</span>;
+  if (L.redoN) lai = <span className="tag t-amb q-redo max-640:self-start">{'Làm lại câu sai' + (L.redoT! > 1 ? ` ${dai(L.redoI || 1)}/${L.redoT}` : '')}</span>;
   else if (ps.redo && ps.redo.includes(ps.qi)) {
     const D = ps.redo.flatMap((gi) => M.dsCau(gi).map((i) => gi + '.' + i));
-    lai = <span className="tag t-amb q-redo">{'Làm lại câu sai' + (D.length > 1 ? ` ${dai(D.indexOf(ps.qi + '.' + M.dsCau(ps.qi)[q._gom ? 0 : M.dsCau(ps.qi).indexOf(M.si())]) + 1)}/${D.length}` : '')}</span>;
+    lai = <span className="tag t-amb q-redo max-640:self-start">{'Làm lại câu sai' + (D.length > 1 ? ` ${dai(D.indexOf(ps.qi + '.' + M.dsCau(ps.qi)[q._gom ? 0 : M.dsCau(ps.qi).indexOf(M.si())]) + 1)}/${D.length}` : '')}</span>;
   }
   const chinh = CID === A.MAIN_COURSE,
     nutPhu = (
-      <div className="qb-acts">
+      <div className="qb-acts flex items-center gap-0.5 ml-auto flex-none">
         <Html
           h={
             A.askBtn('data-act="askmentor"') +
@@ -260,10 +260,10 @@ export function CauHoi({ M }: { M: MayBaiHoc }) {
             <MuiXuong />
           </button>
         ) : T > 1 ? (
-          <span className="stat">{viTri}</span>
+          <span className="stat flex items-center gap-0.75 font-bold text-15 flex-none">{viTri}</span>
         ) : null}
         {ps.streak > 1 ? (
-          <span key={ps.streak} className={'stat q-fire' + (G.pop ? ' pop' : '')} style={{ color: 'var(--org)' }}>
+          <span key={ps.streak} className={'stat flex items-center gap-0.75 font-bold text-15 flex-none q-fire' + (G.pop ? ' pop' : '')} style={{ color: 'var(--org)' }}>
             <Icon ve="flame" />
             <span className="vh">Chuỗi đúng</span>
             {ps.streak}
@@ -289,7 +289,7 @@ export function CauHoi({ M }: { M: MayBaiHoc }) {
               {nutPhu}
             </div>
           )}
-          <div className="q-de">
+          <div className="q-de flex items-start justify-between gap-3 [&>h3]:flex-1 [&>h3]:min-w-0">
             <h3 tabIndex={-1} style={{ outline: 'none' }} className={q.kind === 'tvideo' ? 'vh' /* tên bài đã nằm trên góc video */ : de.length > 90 ? 'long' : undefined}>{de}</h3>
             <BamGio
               M={M}
@@ -317,7 +317,7 @@ export function CauHoi({ M }: { M: MayBaiHoc }) {
         </div>
         <ThanCau M={M} q={q}>
           {q.kind === 'write' && G.checked && (q.sample || q.note) ? (
-            <div className="note ls-mau">
+            <div className="note ls-mau [&_p]:mx-0 [&_p]:mt-1 [&_p]:mb-0">
               <b>{chu('lsSampleT', 'Bài mẫu')}</b>
               <p className="pl">{kemLuuY(q)}</p>
             </div>
@@ -325,7 +325,7 @@ export function CauHoi({ M }: { M: MayBaiHoc }) {
         </ThanCau>
         {!meoTruoc.length && meo.length ? <Meo ds={meo} /> : null}
         {dt ? (
-          <div className="q-more">
+          <div className="q-more max-640:flex max-640:items-center max-640:gap-1.5 max-640:flex-wrap max-640:px-3.5 max-640:pt-1 max-640:pb-2.5">
             {q.kind === 'tvideo' ? null /* tên bài đã nói là video */ : nhanDang}
             {nutPhu}
           </div>
@@ -341,7 +341,7 @@ export function DapAn({ M }: { M: MayBaiHoc }) {
     q = M.phan.pages[qi],
     mo = M.dapAn === M.L.part + ':' + qi;
   return (
-    <section className="helpers" aria-label="Đáp án">
+    <section className="helpers grid gap-4 grid-cols-[minmax(0,1fr)]" aria-label="Đáp án">
       {q && q.kind === 'tvideo' ? (
         <div className="card">
           <div className="row">

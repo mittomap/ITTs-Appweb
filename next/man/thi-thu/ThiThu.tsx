@@ -18,7 +18,7 @@ const soCau = (T: DeThi) => T.secs!.reduce((n, S) => n + S.parts.reduce((m, P) =
 
 function CauTrucDe({ ky }: { ky: string }) {
   return (
-    <details className="card mk-fmt">
+    <details className="card mk-fmt [&>summary]:px-4.5 [&>summary]:py-3.5 [&>summary]:cursor-pointer">
       <summary>
         <b>{chu('guestFmt', 'Cấu trúc đề')}</b>
       </summary>
@@ -159,18 +159,18 @@ function ThiThu({ ky, thieu }: { ky: string; thieu?: string }) {
       <CauTrucDe key={ky} ky={ky} />
       {ds.length ? (
         <>
-          <div className="row c-tabs">
+          <div className="row c-tabs gap-2.5 flex-wrap">
             <h3 className="sec-h">Chọn đề</h3>
             <NutSoSai loai="m" ky={ky} tour="wrongbook" />
           </div>
-          <div className={'grp-flow' + (!olms.length && G.every((g) => g.list.length < 2) ? ' g1' : '')}>
+          <div className={'grp-flow flex flex-wrap gap-y-6 gap-x-4 items-stretch' + (!olms.length && G.every((g) => g.list.length < 2) ? ' g1' : '')}>
             {nhomOlms('giu', t('mkGiu'), t('mkGiuS'), giuDe, hep ? 4 : 9)}
             {nhomOlms('con', t('mkCon'), t('mkConS'), conDe, 3)}
             {G.map((g) => (
               <NhomDe key={g.id} loai="m" ky={ky} ten={g.title} phu={g.sub} ds={g.list} the={the} />
             ))}
           </div>
-          <p className="muted mk-note">
+          <p className="muted mk-note text-13">
             {t(ky === 'TOEIC' ? 'mkNoteToeic' : ky === 'APTIS' ? 'mkNoteAptis' : 'mkNoteVstep')}
           </p>
         </>

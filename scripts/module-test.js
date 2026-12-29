@@ -53,7 +53,7 @@ const ok = (c, t, x) => { if (!c) fail++; console.log((c ? 'OK  ' : 'FAIL ') + t
     await bam('[data-act=rec]'); await p.waitForTimeout(400); await go('#/module'); await p.waitForTimeout(100); ok(await p.evaluate(() => window.MIC.length === 2 && window.MIC.every((s) => s.getTracks().every((t) => t.readyState === 'ended'))), T('Shadowing: rời màn thì tắt micro'));
 
     /* Shadowing */
-    await go('#/module/shadowing/me'); await bam('[data-act=hide]'); ok(await co('.shd-line.blur') === 1, T('Shadowing: ẩn câu')); for (let i = 0; i < 5; i++) await bam('[data-act=next]'); ok(/0\/5/.test(await chu('h2')), T('Shadowing: đi hết 5 câu')); await bam('[data-act=again]'); ok(/1\/5/.test(await chu('.row .muted')), T('Shadowing: luyện lại từ câu 1'));
+    await go('#/module/shadowing/me'); await bam('[data-act=hide]'); ok(await co('.shd-line.an-chu') === 1, T('Shadowing: ẩn câu')); for (let i = 0; i < 5; i++) await bam('[data-act=next]'); ok(/0\/5/.test(await chu('h2')), T('Shadowing: đi hết 5 câu')); await bam('[data-act=again]'); ok(/1\/5/.test(await chu('.row .muted')), T('Shadowing: luyện lại từ câu 1'));
 
     /* Luyện gõ */
     await go('#/module/luyen-go'); await bam('[data-lv=para]'); const n1 = await co('.cp-item'); await bam('[data-lv=short]'); await bam('[data-lv=para]'); ok(n1 > 10 && await co('.cp-item') === n1, T('Luyện gõ: đổi mức qua lại, số bài không đổi'), [n1, await co('.cp-item')]);

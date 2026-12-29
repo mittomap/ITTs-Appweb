@@ -16,7 +16,7 @@ function ChuaCham({ M, q }: { M: MayBaiHoc; q: Cau }) {
         <button className="btn b-o" data-act="next" onClick={() => M.tiep()}>
           {chu('tvBoQua', 'Bỏ qua phần này')}
         </button>
-        <span className="muted tv-foot">{chu('tvFoot', 'Xem hết video để ghi nhận kết quả')}</span>
+        <span className="muted tv-foot text-14 text-right">{chu('tvFoot', 'Xem hết video để ghi nhận kết quả')}</span>
       </div>
     );
   const duoc = M.chamDuoc(q),
@@ -27,11 +27,11 @@ function ChuaCham({ M, q }: { M: MayBaiHoc; q: Cau }) {
       <button className="btn b-o" data-act="next" data-mot="" onClick={() => M.tiep()}>
         Bỏ qua
       </button>
-      <span className="f-thieu" role="status">
+      <span className="f-thieu ml-auto text-14 font-semibold text-mute text-right [&:empty]:hidden" role="status">
         {M.conThieu(q)}
       </span>
       {haiThe ? (
-        <button className="btn b-g f-sang" data-act="sangcau" onClick={M.sangCau}>
+        <button className="btn b-g f-sang hidden" data-act="sangcau" onClick={M.sangCau}>
           {kem ? chu('lsSangLam', 'Sang bài làm') : chu('lsSangCau', 'Sang câu hỏi')}
         </button>
       ) : null}
@@ -101,7 +101,7 @@ export function PhanHoi({ M, q: q0 }: { M: MayBaiHoc; q: Cau }) {
             : chu('lsFbNo', 'Chưa đúng');
   const thanh = (mau: string, mood: string, ten: ReactNode, than: ReactNode) => (
     <div className={'fb-bar ' + mau}>
-      <button type="button" className="fb-1" data-act="fbopen" aria-label={`${gon}. ${chu('lsFbMore', 'Mở lại nhận xét')}`} onClick={M.moNhanXet}>
+      <button type="button" className="fb-1 hidden" data-act="fbopen" aria-label={`${gon}. ${chu('lsFbMore', 'Mở lại nhận xét')}`} onClick={M.moNhanXet}>
         {gon}
       </button>
       <div className="m" role="status">
@@ -141,7 +141,7 @@ export function PhanHoi({ M, q: q0 }: { M: MayBaiHoc; q: Cau }) {
   const conSai = !mem && (L.redoN || (ps.redo && ps.redo.length)) && A.mistakes ? A.mistakes.count(M.S) : null,
     dongSai = conSai == null ? null : <p>{conSai ? A.uiTx('rdoLeft', { n: conSai }) : A.uiTx('rdoAll')}</p>,
     treu = (
-      <p className="bd-tease">
+      <p className="bd-tease italic text-14 opacity-85 mt-1">
         <CauBe kieu="tease" hat={ps.qi + 1} />
       </p>
     ),

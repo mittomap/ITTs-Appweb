@@ -40,8 +40,8 @@ export function DongKhoa({
     /* Khóa cùng kỳ thi với một Trọn bộ trong cùng đơn: đã nằm trong Trọn bộ, không tính tiền riêng */
     trongBo = !A.isBundle(goi(m.plan)) && ds.some((x) => x !== m && A.isBundle(goi(x.plan)) && (A.findCourse(x.cid) || { exam: '' }).exam === k.exam);
   return (
-    <div className="co-item">
-      <a className="co-it-n" href={A.url.course(k.id)}>
+    <div className="grid gap-3 items-center px-3.5 py-3 border-[1.5px] border-line rounded-14 grid-cols-[minmax(170px,1fr)_230px_auto_44px] max-640:grid-cols-[minmax(0,1fr)_auto]">
+      <a className="co-it-n flex items-center gap-3 no-underline text-ink min-w-0 max-640:[grid-column:1] max-640:[grid-row:1] [&_span]:flex [&_span]:flex-col [&_span]:min-w-0 [&_small]:text-13 [&_small]:text-mute [&>svg]:flex-none" href={A.url.course(k.id)}>
         <Html h={A.levelBadge(k)} />
         <span>
           <b>{A.courseName(k)}</b>
@@ -54,7 +54,7 @@ export function DongKhoa({
           </small>
         </span>
       </a>
-      <div className="field co-it-p">
+      <div className="field max-640:[grid-column:1] max-640:[grid-row:2] [&_select]:h-10.5 [&_select]:text-14 [&_select]:px-2.5 [&_select]:py-0 max-640:[&_select]:w-full">
         <label htmlFor={`${o}-p-${k.id}`} className="vh">{`Gói cho ${A.courseName(k)}`}</label>
         <select id={`${o}-p-${k.id}`} {...{ [`data-${o}plan`]: k.id }} value={m.plan} onChange={(e) => doi(e.currentTarget.value, e.currentTarget)}>
           {A.mua.goi(k).map((p) => (
@@ -64,7 +64,7 @@ export function DongKhoa({
           ))}
         </select>
       </div>
-      <b className="co-it-pr">
+      <b className="co-it-pr whitespace-nowrap max-640:[grid-column:2] max-640:[grid-row:2] max-640:[justify-self:end]">
         {trongBo ? (
           <small className="co-intb">{chu('inBundle', 'Đã gồm trong Trọn bộ')}</small>
         ) : (
@@ -75,7 +75,7 @@ export function DongKhoa({
         )}
       </b>
       <button
-        className="ib co-it-x"
+        className="ib max-640:[grid-column:2] max-640:[grid-row:1] max-640:[justify-self:end]"
         {...{ [`data-${o}rm`]: k.id }}
         aria-label={`Bỏ ${A.courseName(k)}`}
         title={`Bỏ khỏi ${o === 'co' ? 'đơn' : 'giỏ'}`}
@@ -120,7 +120,7 @@ export function ViSao({ O, cls }: { O: Don; cls?: string }) {
     );
   if (!ra.length) return null;
   return (
-    <small className={'co-why' + (cls ? ' ' + cls : '')} role="note">
+    <small className={'co-why [&_b]:[font-variant-numeric:tabular-nums] [&_b]:[font-size:inherit]! [&_b]:font-extrabold [&_b]:whitespace-normal' + (cls ? ' ' + cls : '')} role="note">
       {ra.map((x, i) => (
         <span key={i} style={{ display: 'contents' }}>
           {i ? <br /> : null}
@@ -133,7 +133,7 @@ export function ViSao({ O, cls }: { O: Don; cls?: string }) {
 
 export function DongTien({ ten, phu, x }: { ten?: string; phu?: string; x: Dong }) {
   return (
-    <div className="co-line">
+    <div className="co-line flex justify-between gap-3 text-14 [&>div]:flex [&>div]:flex-col [&>div]:min-w-0">
       <div>
         <b>{ten}</b>
         <small>{phu}</small>
@@ -156,7 +156,7 @@ export function DongGiam({ O, ma }: { O: Don | DonXong; ma: string }) {
         </div>
       ) : null}
       {ma ? (
-        <div className="co-promo-ok">
+        <div className="text-grnI font-semibold">
           <span>{'Mã ' + ma}</span>
           <span>{'−' + A.money(O.promoOff)}</span>
         </div>

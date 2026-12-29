@@ -19,9 +19,9 @@ function BaiHoc({ M }: { M: MayBaiHoc }) {
   return (
     <div className="lesson" {...khung}>
       <ThanhTren M={M} />
-      <div className="l-body">
+      <div className="flex flex-wrap flex-1 max-860:[align-content:flex-start] max-640:[align-content:flex-start]">
         <MucLuc M={M} />
-        <main className="l-main" id="main">
+        <main className="l-main flex-[999_1_560px] flex flex-col px-[clamp(14px,calc(2.5vw_*_var(--vf,1)),32px)] pt-4 pb-10 gap-3.5 min-1024:pr-18 min-1360:px-18 max-640:px-2.5 max-640:pt-2 max-640:pb-6 max-640:gap-2" id="main">
           <div className="in">
             {M.cuoiBai ? (
               <CuoiBai M={M} />

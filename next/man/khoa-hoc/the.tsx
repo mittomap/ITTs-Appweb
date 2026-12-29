@@ -154,13 +154,13 @@ export function TheNangCap() {
   return (
     <a className="course-card mini offer" href={'#/khoa-hoc/' + c.id} data-checkout={c.id} data-plan={U.plan.id} data-tour-at="upsell">
       <Html h={A.courseCover(c)} />
-      <div className="c-offer-l">
+      <div className="c-offer-l flex items-center justify-between gap-2 flex-wrap text-12 font-bold text-redI uppercase tracking-[.3px]">
         <span>
           <Icon ve="sparkle" s={14} />
           {' ' + U.label}
         </span>
         {A.adminMode && A.adminMode() ? (
-          <span className="c-offer-ed" role="button" tabIndex={0} data-admat="#/uu-dai-khoa-them" title="Sửa thẻ nâng cấp trong trình soạn">
+          <span className="inline-flex items-center gap-1 px-2 py-0.75 rounded-8 bg-card border border-line text-ink2 normal-case tracking-[0] cursor-pointer" role="button" tabIndex={0} data-admat="#/uu-dai-khoa-them" title="Sửa thẻ nâng cấp trong trình soạn">
             <Icon ve="pen" s={13} />
             {' Sửa thẻ'}
           </span>
@@ -206,7 +206,7 @@ export function HangKhoa({ X }: { X: string[] }) {
   return (
     <section className="kh" data-tour-at="kh-list" aria-labelledby="khH">
       <h2 id="khH">{t(L.some((x) => x.S.some((c) => c.owned)) ? 'khTitle' : 'khTitle0')}</h2>
-      <div className={'kh-l n' + Math.min(3, L.length)}>
+      <div className={'kh-l grid gap-3 grid-cols-[repeat(3,minmax(0,1fr))] max-640:gap-2 max-640:grid-cols-[minmax(0,1fr)] n' + Math.min(3, L.length)}>
         {L.map(({ ex, S, cs }) => {
           const own = S.filter((c) => c.owned),
             het = own.length > 0 && !own.some((c) => A.courseAccess(c.id) === 'on'),
@@ -237,15 +237,15 @@ export function HangKhoa({ X }: { X: string[] }) {
               href={A.url.course(ex.toLowerCase())}
               style={kieu({ '--ex': (A.EXAMS[ex] || {}).color || 'var(--ac)' })}
             >
-              <span className="kh-i" aria-hidden="true">
+              <span className="kh-i flex-none w-11.5 h-11.5 rounded-13 grid place-items-center text-[color:var(--ex)] bg-[color-mix(in_srgb,var(--ex)_14%,var(--card))]" aria-hidden="true">
                 <Icon ve="book" s={22} />
               </span>
-              <span className="kh-t">
+              <span className="kh-t flex-1 min-w-0 flex flex-col [&_small]:text-13 [&_small]:text-ink2 [&_b]:whitespace-nowrap [&_b]:overflow-hidden [&_b]:text-ellipsis">
                 <b>{t('ckTitle', { kythi: ex })}</b>
                 <small>{t('ckSum', { n: cs.length, bai: cs.reduce((n, c) => n + A.courseTotalN(c), 0) })}</small>
               </span>
               {nhan ? <span className={'tag ' + mau}>{nhan}</span> : null}
-              <span className="kh-v">
+              <span className="kh-v flex-none flex items-center justify-center gap-1 min-h-9.5 pr-2.5 pl-3.5 py-0 rounded-12 text-[14.5px] font-bold text-[color:var(--ex)] bg-[color-mix(in_srgb,var(--ex)_10%,var(--card))]">
                 <span>{t('khGo')}</span>
                 <Icon ve="next" s={18} />
               </span>
@@ -262,7 +262,7 @@ export const xongChang = (c: KhoaHoc) => A.courseTotalN(c) > 0 && A.courseDoneN(
 export function MoiKyThi({ X }: { X: string[] }) {
   const S = A.studyExams();
   return X.filter((e) => !S.includes(e) && A.packTerm(e).has).map((e) => (
-    <div key={e} className="card pad row pk-more">
+    <div key={e} className="card pad row justify-between gap-y-2.5 gap-x-4 px-4.5 py-3.5 flex-wrap">
       <span>{t('packMore', { kythi: e })}</span>
       <a className="btn btn-sm b-o" href={A.url.goal ? A.url.goal(e) : '#/khoa-hoc'}>
         {t('packMoreBtn', { kythi: e })}
@@ -366,7 +366,7 @@ export function TheMucTieu({ ex }: { ex: string }) {
         tren={
           nhieu ? (
             <>
-              <span className="ex-chip">{ex}</span>
+              <span className="ex-chip inline-flex items-center px-3 py-0.75 rounded-full bg-[color-mix(in_srgb,var(--ex)_16%,#fff)] text-[color-mix(in_srgb,var(--ex)_70%,#000)] text-17 font-extrabold tracking-[.03em] leading-[1.5]">{ex}</span>
               {hoi ? null : <span>{thay(chu('ownGoalX', 'Mục tiêu {daura}'), { daura: dich })}</span>}
             </>
           ) : hoi ? null : (
@@ -442,9 +442,9 @@ export function TheMucTieu({ ex }: { ex: string }) {
           </>
         }
       />
-      <div className="card pad g-own-info">
+      <div className="card pad g-own-info flex flex-col gap-3.5">
         {SG.length > 1 ? (
-          <div className="g-own-st">
+          <div className="g-own-st flex-col grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-2.5 max-759:grid-cols-[repeat(2,minmax(0,1fr))] max-759:gap-2">
             {SG.map((x) => (
               <a key={x.c.id} className="gl-ci" href={'#/khoa-hoc/' + x.c.id}>
                 <span className="gl-cit">
@@ -456,7 +456,7 @@ export function TheMucTieu({ ex }: { ex: string }) {
             ))}
           </div>
         ) : null}
-        <div className="g-own-l2">
+        <div className="g-own-l2 flex flex-wrap items-center gap-y-3 gap-x-8 [&>span:not(.g-own-l)]:flex [&>span:not(.g-own-l)]:flex-col">
           <span>
             <small>{chu('ownTerm', 'Học tới ngày')}</small>
             <b className={het || sap ? 'c-exp' : undefined}>{sap ? `${toi} · ${t('ownLeft', { n: best.left })}` : toi}</b>
@@ -467,24 +467,24 @@ export function TheMucTieu({ ex }: { ex: string }) {
               <b>{`${da}/${tong} bài`}</b>
             </span>
           ) : null}
-          <span className="g-own-l">
+          <span className="g-own-l flex flex-wrap gap-y-0.5 gap-x-3.5 mt-1">
             {het ? null : (
-              <button type="button" className={sap ? 'btn btn-sm b-o' : 'b-link g-own-chg'} data-renew={top.id} data-tour-at="goal-more">
+              <button type="button" className={sap ? 'btn btn-sm b-o' : 'b-link g-own-chg text-13 font-semibold ml-1.5 align-middle [background:none] [border:0] p-0 text-redI underline cursor-pointer'} data-renew={top.id} data-tour-at="goal-more">
                 {chu('ownMore', 'Gia hạn')}
               </button>
             )}
-            <a className="b-link g-own-chg" href={A.url.goal ? A.url.goal(ex) : '#/khoa-hoc'}>
+            <a className="b-link g-own-chg text-13 font-semibold ml-1.5 align-middle [background:none] [border:0] p-0 text-redI underline cursor-pointer" href={A.url.goal ? A.url.goal(ex) : '#/khoa-hoc'}>
               {chu('ownGoalChg', 'Đổi mục tiêu')}
             </a>
             {A.startWhole(ex) && !hoi ? (
-              <button type="button" className="b-link g-own-chg" data-stpick={ex}>
+              <button type="button" className="b-link g-own-chg text-13 font-semibold ml-1.5 align-middle [background:none] [border:0] p-0 text-redI underline cursor-pointer" data-stpick={ex}>
                 {t('stChange')}
               </button>
             ) : null}
           </span>
         </div>
         {FR && FR.st === 'thieu' ? (
-          <p className="g-own-sh">
+          <p className="g-own-sh flex gap-2 items-center mx-0 mt-3 mb-0 px-3 py-2.25 rounded-12 bg-card text-14 text-ink2 [&_svg]:flex-none">
             <Icon ve="clock" s={16} />
             <span>{t('ownShort', { con: FR.conNgay, can: FR.canNgay })}</span>
           </p>

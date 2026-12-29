@@ -17,6 +17,7 @@ done
 V=$(date +%s)
 ESB=${ESBUILD:-"npx --yes esbuild@0.28.2"}
 node next/scripts/goi-man.mjs # màn viết bằng React (next/man) gói thành src/js/man-react.js, man-sau.js
+node next/scripts/goi-css.mjs # lớp Tailwind có dùng trong mã giao diện: src/css/tien-ich.css, src/admin/tien-ich-qt.css (docs/17-tailwind.md)
 node scripts/kiem-the-script.js # gộp main làm rơi thẻ <script> thì thêm lại (quản trị) hoặc dừng (app)
 node scripts/khung.js $V # dev.html, admin.html
 sed -i -E "s/\?v=[0-9]+/?v=$V/g" src/js/app.js
@@ -53,8 +54,9 @@ for f in "$GOI_TMP"/*.src.js; do
   $ESB "$f" --minify --target=es2019 --legal-comments=none --log-override:duplicate-object-key=$DUP --log-level=warning --outfile=dist/$n-$V.js
 done
 rm -rf "$GOI_TMP"
-$ESB src/css/app.css --minify --log-level=warning --outfile=dist/app-$V.css
-rm dist/app.src.js
+cat src/css/app.css src/css/tien-ich.css > dist/app.src.css
+$ESB dist/app.src.css --minify --log-level=warning --outfile=dist/app-$V.css
+rm dist/app.src.js dist/app.src.css
 printf '{"v":"%s"}\n' "$V" > version.json
 node scripts/trang-goi.js $V
 # Trang tĩnh cho đường dẫn không dấu # (luyen-tap/index.html, admin/, 404.html...) và thẻ chia sẻ của index.html
@@ -69,5 +71,5 @@ echo "build $V: $(wc -c < dist/hv-$V.js) B js học viên (+ $(cat dist/hoc-$V.j
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   # Trang html không vào main (scripts/khung.js); gộp nhánh cũ mà html quay lại git thì gỡ ra, file trên máy còn nguyên
   git ls-files -ci --exclude-standard -- '*.html' | xargs -r git rm -q --cached --
-  git add -A dist/ 2>/dev/null; git add dist/app-$V.js dist/app-$V.css version.json src/man-dau.json src/thu-tu-ma.json src/js/app.js src/js/react-nen.js src/js/man-react.js src/js/man-sau.js src/admin/man-qt.js 2>/dev/null || true
+  git add -A dist/ 2>/dev/null; git add dist/app-$V.js dist/app-$V.css version.json src/man-dau.json src/thu-tu-ma.json src/js/app.js src/js/react-nen.js src/js/man-react.js src/js/man-sau.js src/admin/man-qt.js src/css/tien-ich.css src/admin/tien-ich-qt.css 2>/dev/null || true
 fi

@@ -14,7 +14,7 @@ export function taiLieu(sp: any) {
       <>
         <p className="st-hint wide">{note}</p>
         {(Array.isArray(L) ? L : []).map((r: any, i: any) => (
-          <div key={i} className="st-hw wide">
+          <div key={i} className="st-hw flex-[0_0_100%] [box-sizing:border-box] grid grid-cols-[1fr_1fr] gap-3 p-3.5 rounded-12 bg-soft2 max-640:grid-cols-[1fr] wide">
             {String((r || {}).name || '').trim() ? null : (
               <p className="st-hint wide">
                 <b>Chưa có tên, học viên chưa thấy mục này.</b>

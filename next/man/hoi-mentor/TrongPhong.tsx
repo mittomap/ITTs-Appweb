@@ -15,7 +15,7 @@ export function DongHoLuot({ e, nhat }: { e: Luot; nhat?: boolean }) {
     chu = Z.choDuyet && e.status !== 'in' ? 'tHeld' : e.status !== 'in' ? 'tEntering' : dung ? (e.pz === 'm' ? 'tPauseM' : 'tPauseS') : 'tLeft';
   return (
     <span
-      className={'mq-z-t' + (nhat ? ' lite' : '') + (e.status !== 'in' ? '' : dung ? ' pause' : sapHet(e) ? ' warn' : '')}
+      className={'mq-z-t inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2A2E37] text-white font-bold [font-variant-numeric:tabular-nums]' + (nhat ? ' lite' : '') + (e.status !== 'in' ? '' : dung ? ' pause' : sapHet(e) ? ' warn' : '')}
       data-mq-turn={e.status === 'in' ? '' : undefined}
     >
       <Icon ve="timer" s={15} /> <span>{T(chu, { s: mmss(Q.turnLeft(e)) })}</span>
@@ -49,7 +49,7 @@ export function TuMentor({ e }: { e: Luot }) {
         </p>
       ) : null}
       {(e.docs || []).length ? (
-        <ul className="mq-docs">
+        <ul className="mq-docs m-0 p-0 [list-style:none] flex flex-col gap-1">
           {e.docs!.map((z, i) => (
             <li key={i}>
               <a href={z.u} target="_blank" rel="noopener">
@@ -93,7 +93,7 @@ function OGhiChu({ e }: { e: Luot }) {
           ghi(e.id, ev.target.value);
         }}
       />
-      <small className="muted mq-tl-saved">{st ? T(st) : ''}</small>
+      <small className="muted min-h-[1em]">{st ? T(st) : ''}</small>
     </>
   );
 }
@@ -128,20 +128,20 @@ function CongCu({ e }: { e: Luot }) {
       {T(chu)}
       {k === 'm' && n > G.xem ? (
         <>
-          <span className="mq-tl-dot" aria-hidden="true" />
+          <span className="w-2 h-2 rounded-[50%] bg-red flex-none" aria-hidden="true" />
           <span className="vh">{T('tlNew')}</span>
         </>
       ) : null}
     </button>
   );
   return (
-    <aside className="mq-tools" aria-label={T('tlAria')}>
-      <div className="sh-seg mq-tl-seg" role="tablist">
+    <aside className="mq-tools bg-[color:var(--card,#fff)] text-ink rounded-14 p-3 flex flex-col gap-3 min-w-0 max-h-[640px] overflow-auto max-1080:max-h-none" aria-label={T('tlAria')}>
+      <div className="sh-seg mq-tl-seg self-stretch" role="tablist">
         {nut('q', 'tlQ')}
         {nut('m', 'tlM')}
         {nut('n', 'tlNote')}
       </div>
-      <div className="mq-tl-body" role="tabpanel">
+      <div className="mq-tl-body flex flex-col gap-2.5 text-15 min-w-0 wrap-anywhere" role="tabpanel">
         {G.the === 'q' ? <NoiDungHoi e={e} /> : G.the === 'n' ? <OGhiChu e={e} /> : n ? <TuMentor e={e} /> : <p className="muted">{T('tlMEmpty')}</p>}
       </div>
     </aside>
@@ -150,11 +150,11 @@ function CongCu({ e }: { e: Luot }) {
 
 const DangNoi = ({ phong, chu }: { phong: string; chu: string }) => (
   <div className="mq-zheld" role="status">
-    <span className="mq-zring" aria-hidden="true">
+    <span className="mq-zring relative grid place-items-center" aria-hidden="true">
       <i />
       <i />
       <i />
-      <span className="mq-z-av">{phong}</span>
+      <span className="mq-z-av w-24 h-24 rounded-[50%] grid place-items-center text-36 font-extrabold bg-ac text-white">{phong}</span>
     </span>
     <p>{T(chu)}</p>
   </div>
@@ -188,32 +188,32 @@ export function TrongPhong({ m, e }: { m: MayMentor; e: Luot }) {
     };
   return (
     <section className={'mq-zoom' + (that ? ' mq-zreal' : '')} data-tour-at="mq-main" aria-label={'Phòng Zoom ' + ten}>
-      <div className="mq-z-top">
+      <div className="flex justify-between items-center gap-2.5 text-14 px-1 py-0.5">
         <span>
           <b>{ten}</b>
         </span>
         <DongHoLuot e={e} />
       </div>
-      <div className="mq-zgrid">
-        <div className="mq-zmain">
+      <div className="grid grid-cols-[minmax(0,1fr)_340px] gap-3 items-stretch max-1080:grid-cols-[1fr]">
+        <div className="min-w-0 flex flex-col gap-2.5">
           {that ? (
             <KhungZoom phong={soPhong(r)} />
           ) : (
             <div className="mq-z-stage">
-              <div className="mq-z-tile big">
-                <span className="mq-z-av">{soPhong(r)}</span>
+              <div className="mq-z-tile flex flex-col items-center gap-2.5 big">
+                <span className="mq-z-av w-24 h-24 rounded-[50%] grid place-items-center text-36 font-extrabold bg-ac text-white">{soPhong(r)}</span>
                 <small>{Q.mentorOf(r).name || 'Mentor'}</small>
               </div>
-              <div className="mq-z-tile me">
+              <div className="mq-z-tile flex flex-col items-center gap-2.5 me">
                 {m.cam ? (
-                  <span className="mq-z-av me">
+                  <span className="mq-z-av w-24 h-24 rounded-[50%] grid place-items-center text-36 font-extrabold bg-ac text-white me">
                     {String(e.name || 'B')
                       .split(' ')
                       .pop()!
                       .charAt(0)}
                   </span>
                 ) : (
-                  <span className="mq-z-off">
+                  <span className="text-[#A3A9B6]">
                     <Icon ve="videoOff" s={22} />
                   </span>
                 )}
@@ -221,7 +221,7 @@ export function TrongPhong({ m, e }: { m: MayMentor; e: Luot }) {
               </div>
             </div>
           )}
-          <div className="mq-z-bar">
+          <div className="flex justify-center gap-2.5 flex-wrap">
             {that ? null : (
               <>
                 <NutPhong viec="mic" tat={!m.mic} ve={m.mic ? 'mic' : 'micOff'} chu={m.mic ? 'zMic' : 'zMicOn'} bam={doi('mic')} />
@@ -230,7 +230,7 @@ export function TrongPhong({ m, e }: { m: MayMentor; e: Luot }) {
             )}
             <NutPhong viec="end" ve="phoneOff" chu={that ? 'zEnd' : 'zLeave'} bam={() => m.ketThuc(e)} />
           </div>
-          {that ? null : <p className="mq-z-note">{T('zDemo')}</p>}
+          {that ? null : <p className="text-[12.5px] text-[#A3A9B6] text-center">{T('zDemo')}</p>}
         </div>
         <CongCu e={e} />
       </div>

@@ -118,7 +118,7 @@ function HocTiep({ days }: { days: number | null }) {
       noi={
         <>
           {H.renew ? t('hzExpSay') : <CauBe kieu="hi" hat={new Date().getDate()} />}{' '}
-          <a className="hz-chg" href="#/ho-so/ban-dong-hanh">
+          <a className="inline-block ml-1 font-bold text-acI" href="#/ho-so/ban-dong-hanh">
             {t('hzBuddy')}
           </a>
         </>
@@ -142,7 +142,7 @@ function DungThu() {
   return (
     <section className="card pad f-open">
       <h2>{owns ? t('fHomeTExp') : chu('fHomeT', 'Dùng thử miễn phí')}</h2>
-      <div className="f-open-g">
+      <div className="f-open-g grid [grid-auto-flow:column] [grid-auto-columns:1fr] gap-2.5 max-860:[grid-auto-flow:row] max-860:grid-cols-[1fr_1fr]">
         {L.map((x) => (
           <a key={x[3]} className="gt-s" href={x[3]}>
             <span className="gt-s-ic">
@@ -261,7 +261,7 @@ function TrangChu() {
               Xem tất cả
             </a>
           </div>
-          <div className="grid g-2">
+          <div className="luoi grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))]">
             {changDangHoc().map((c) => (
               <TheKhoa key={c.id} c={c} />
             ))}
