@@ -578,6 +578,7 @@ export interface Qt {
       sn?: string;
       again?: boolean;
       khoaSc?: boolean;
+      loa?: (dapAn: string) => string;
       gon?: boolean;
       noTitle?: boolean;
       key?: string;
@@ -1366,6 +1367,19 @@ export interface AppCu {
   buddyName(): string;
   applyBuddyTheme(): void;
   tiengSw(): string;
+  docChon: {
+    chung(): boolean;
+    bat(): boolean;
+    cau(p: unknown, q: unknown): DocCau | null;
+    coThe(p: unknown, q: unknown): boolean;
+    doi(): void;
+    chon(d: DocCau | null, dapAn: unknown, dangNghe?: boolean): boolean;
+    cham(d: DocCau | null, dung: boolean): boolean;
+    nghe(d: DocCau | null): boolean;
+    huy(): void;
+    dung(): void;
+    loa(d: DocCau | null, dapAn: unknown): string;
+  };
   contact(): {
     brand?: string;
     hotline?: string;
@@ -1405,3 +1419,5 @@ export const A = window.App;
 /* Chữ sửa được trong admin › Chữ trên app; d: câu dự phòng */
 export const chu = (k: string, d: string) => String((A.UI_TEXT || {})[k] || d);
 export const mmss = (s: number) => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+/* Câu đang mở đọc gì (src/js/doc-chon.js) */
+export type DocCau = { kieu: 'chon' | 'sau'; go?: boolean; sau: string; dap(x: unknown): { say: string; nho?: string } | null };

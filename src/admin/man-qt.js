@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu faccb9412a7f919d */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu b57323817d5efebc */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -6964,6 +6964,11 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
       ),
       /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { id: "st-pmore", className: "st-more", hidden: true, children: [
         list(pp.concat("tips"), "Mẹo của phần", { area: true, add: "Thêm mẹo" }),
+        sel(pp.concat("doc"), "Đọc đáp án khi học viên bấm chọn", [
+          ["", "Tự động theo loại phần"],
+          ["co", "Luôn bật ở phần này"],
+          ["khong", "Luôn tắt ở phần này"]
+        ]),
         P.pages.length ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { className: "st-danger", children: /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("button", { type: "button", className: "st-btn ghost sm danger", "data-sa": "clrpages", "data-p": PA(pp.concat("pages")), "data-go": St.H.k(r.cid, r.si, r.pi), children: [
           /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Ic, { k: "trash" }),
           " Xóa toàn bộ hoạt động của phần"

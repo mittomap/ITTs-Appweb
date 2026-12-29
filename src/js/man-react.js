@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu faccb9412a7f919d */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu b57323817d5efebc */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -85,6 +85,7 @@
     AnhKho: () => AnhKho,
     Be: () => Be,
     CauBe: () => CauBe,
+    CongTacDoc: () => CongTacDoc,
     CuoiBai: () => CuoiBai,
     DauTrang: () => DauTrang,
     Icon: () => Icon,
@@ -100,6 +101,7 @@
     kieu: () => kieu2,
     linkKhoa: () => linkKhoa
   });
+  var import_react3 = __toESM(require_react());
 
   // man/nen/html.tsx
   var html_exports = {};
@@ -467,6 +469,29 @@
       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "chips", children })
     ] });
   }
+  function CongTacDoc({ xong }) {
+    const [, ve] = (0, import_react3.useReducer)((n) => n + 1, 0);
+    if (!A.docChon.chung()) return null;
+    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+      "button",
+      {
+        type: "button",
+        className: "switch sw-doc",
+        role: "switch",
+        "data-docchon": "",
+        "aria-checked": A.docChon.bat(),
+        onClick: () => {
+          A.docChon.doi();
+          ve();
+          if (xong) xong();
+        },
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "sw-l", children: chu("docChonL", "Đọc khi chọn") }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "sw", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("i", {}) })
+        ]
+      }
+    );
+  }
 
   // man/nen/Khung.tsx
   var import_jsx_runtime4 = __toESM(require_jsx_runtime());
@@ -702,7 +727,7 @@
   });
 
   // man/lo-trinh/LoTrinh.tsx
-  var import_react3 = __toESM(require_react());
+  var import_react4 = __toESM(require_react());
 
   // man/lo-trinh/manh.tsx
   var manh_exports = {};
@@ -950,7 +975,7 @@
   ] });
   var Tuan = ({ ds }) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("ul", { className: "pl-week", children: ds.map((o) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(TheNgay, { o }, +o.d)) });
   function CaiDat({ dau }) {
-    const ve = useDuLieu(), giu = useGiuCho(), [D, datD] = (0, import_react3.useState)(() => {
+    const ve = useDuLieu(), giu = useGiuCho(), [D, datD] = (0, import_react4.useState)(() => {
       const han = dau ? L2.hanTuVan() : "";
       return han ? { examDate: han, goi: 1 } : {};
     }), p = A.store.get().profile, phut = D.mins || L2.phut(), wd = D.wd || L2.P().wd, T = A.targetField();
@@ -1114,7 +1139,7 @@
   });
 
   // man/trang-chu/TrangChu.tsx
-  var import_react5 = __toESM(require_react());
+  var import_react6 = __toESM(require_react());
 
   // man/nen/duong.tsx
   var duong_exports = {};
@@ -1124,7 +1149,7 @@
     DuongTo: () => DuongTo,
     bacCua: () => bacCua
   });
-  var import_react4 = __toESM(require_react());
+  var import_react5 = __toESM(require_react());
   var import_react_dom3 = __toESM(require_react_dom());
   var import_jsx_runtime8 = __toESM(require_jsx_runtime());
   var cho = (i, w, n) => {
@@ -1147,8 +1172,8 @@
     nhan
   }) {
     useDuLieu();
-    const goc2 = (0, import_react4.useRef)(null), [mo, datMo] = (0, import_react4.useState)(MO.has(ma)), [tro, datTro] = (0, import_react4.useState)("");
-    (0, import_react4.useEffect)(() => {
+    const goc2 = (0, import_react5.useRef)(null), [mo, datMo] = (0, import_react5.useState)(MO.has(ma)), [tro, datTro] = (0, import_react5.useState)("");
+    (0, import_react5.useEffect)(() => {
       const e = goc2.current;
       if (!e) return;
       const vao = (x) => datTro(x.target.dataset.rds || ""), ra = () => datTro("");
@@ -1248,8 +1273,8 @@
       return k ? m(k - 1) + "42px " + m(w - k) : m(w);
     };
     const duoi = anChu ? null : /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("small", { children: chu2 });
-    const ol = (0, import_react4.useRef)(null);
-    (0, import_react4.useLayoutEffect)(() => {
+    const ol = (0, import_react5.useRef)(null);
+    (0, import_react5.useLayoutEffect)(() => {
       if (ol.current && !ol.current.contains(document.activeElement))
         ol.current.querySelectorAll("a").forEach((a) => a.tabIndex = a.dataset.rds === (S[Math.max(0, ci)] || {}).id ? 0 : -1);
     });
@@ -1702,7 +1727,7 @@
     return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(KhungThu, { h: () => A.gModsSection(D, ten, phu) }, D.map((M) => M.id).join() + phu);
   }
   function KhungThu({ h }) {
-    const r = (0, import_react5.useRef)(null);
+    const r = (0, import_react6.useRef)(null);
     if (!r.current) {
       const T = document.createElement("template");
       T.innerHTML = h();
@@ -1715,7 +1740,7 @@
   var veLaiMentor = null;
   var daNghe = false;
   function useTrucMentor(ve) {
-    (0, import_react5.useEffect)(() => {
+    (0, import_react6.useEffect)(() => {
       const mq = A.mq;
       if (!mq) return;
       let cu = JSON.stringify(A.homeMentorState(A.COURSES.some((c) => c.owned)));
@@ -1778,10 +1803,10 @@
   dangKy("home", () => ({ title: "Trang chủ", edit: () => "#/chu-giao-dien", than: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(TrangChu, {}) }));
 
   // man/khoa-hoc/KhoaHoc.tsx
-  var import_react7 = __toESM(require_react());
+  var import_react8 = __toESM(require_react());
 
   // man/tu-van/chung.tsx
-  var import_react6 = __toESM(require_react());
+  var import_react7 = __toESM(require_react());
   var import_react_dom4 = __toESM(require_react_dom());
   var import_jsx_runtime11 = __toESM(require_jsx_runtime());
   var G = () => A.GOAL || {};
@@ -1834,17 +1859,17 @@
     truoc,
     sau
   }) {
-    const o = (0, import_react6.useRef)(null), [dangKeo, datKeo] = (0, import_react6.useState)(null), n = moc.length - 1, gan = moc.reduce((b, x, i2) => Math.abs(x - nay) < Math.abs(moc[b] - nay) ? i2 : b, 0), i = dangKeo === null ? gan : Math.min(n, dangKeo), viec = (0, import_react6.useRef)({ moc, tha, keo });
-    (0, import_react6.useLayoutEffect)(() => {
+    const o = (0, import_react7.useRef)(null), [dangKeo, datKeo] = (0, import_react7.useState)(null), n = moc.length - 1, gan = moc.reduce((b, x, i2) => Math.abs(x - nay) < Math.abs(moc[b] - nay) ? i2 : b, 0), i = dangKeo === null ? gan : Math.min(n, dangKeo), viec = (0, import_react7.useRef)({ moc, tha, keo });
+    (0, import_react7.useLayoutEffect)(() => {
       viec.current = { moc, tha, keo };
     });
-    const daCo = (0, import_react6.useRef)(gan);
-    (0, import_react6.useLayoutEffect)(() => {
+    const daCo = (0, import_react7.useRef)(gan);
+    (0, import_react7.useLayoutEffect)(() => {
       if (daCo.current === gan) return;
       daCo.current = gan;
       datKeo(null);
     }, [gan]);
-    (0, import_react6.useLayoutEffect)(() => {
+    (0, import_react7.useLayoutEffect)(() => {
       const r = o.current, vao = () => (0, import_react_dom4.flushSync)(() => {
         datKeo(+r.value);
         if (viec.current.keo) viec.current.keo(viec.current.moc[+r.value]);
@@ -1983,7 +2008,7 @@
   }
   var coTheTocDo = (R) => A.goalState.paceList(R).length > 0;
   function TheTocDo({ S: tl, R, gan, chon, dat }) {
-    const [mo, datMo] = (0, import_react6.useState)(false), GS = A.goalState, L3 = GS.paceList(R);
+    const [mo, datMo] = (0, import_react7.useState)(false), GS = A.goalState, L3 = GS.paceList(R);
     if (!L3.length) return null;
     const g = G(), X2 = g.text || {}, HE = A.goalHead(R, g, A.goalSoon(R)), SAY = A.goalSay(R, g), hoi = GS.paceAsk(tl, R), on = hoi ? hoi.id : R.pace;
     const toi3 = R.speeds.find((s) => s.id === R.dangSp), gon2 = !mo && !hoi && !!toi3 && R.pace === R.dangSp && R.speeds.every((s) => s.cls || s.id === toi3.id || s.gio > toi3.gio * 1.5);
@@ -2877,7 +2902,7 @@
   }
   function KhoaHoc({ noi }) {
     useDuLieu();
-    const giu = useGiuCho(), [tabDat, datTab] = (0, import_react7.useState)(noi.tab), [doi2, datDoi] = (0, import_react7.useState)(false), [gui, datGui] = (0, import_react7.useState)(() => new MayTuVan());
+    const giu = useGiuCho(), [tabDat, datTab] = (0, import_react8.useState)(noi.tab), [doi2, datDoi] = (0, import_react8.useState)(false), [gui, datGui] = (0, import_react8.useState)(() => new MayTuVan());
     const mine = A.COURSES.filter((c) => c.owned), co = mine.length > 0, MO2 = A.monthsOn(), hai = co, tab = hai ? tabDat === "goal" ? "goal" : "own" : "goal";
     noi.tab = tab;
     const chuyen = (to, nut) => {
@@ -2988,10 +3013,10 @@
   });
 
   // man/khoa-hoc/MotKhoa.tsx
-  var import_react9 = __toESM(require_react());
+  var import_react10 = __toESM(require_react());
 
   // man/khoa-hoc/bai.tsx
-  var import_react8 = __toESM(require_react());
+  var import_react9 = __toESM(require_react());
   var import_jsx_runtime14 = __toESM(require_jsx_runtime());
   var t5 = A.uiTx;
   var khach = () => !!(A.auth && A.auth.guest);
@@ -3038,7 +3063,7 @@
         ] }),
         keTiep2 ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "tag t-red sess-now", children: t5("sesNext") }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("b", { children: s.title }),
-        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("small", { children: (s.focus || []).map((f, k) => /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_react8.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("small", { children: (s.focus || []).map((f, k) => /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_react9.Fragment, { children: [
           k ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("br", {}) : null,
           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "fx", children: f[0] }),
           " " + f[1]
@@ -3329,20 +3354,20 @@
   function MotKhoa({ id, theoKy, c0, noi }) {
     useDuLieu();
     const giu = useGiuCho(), ex = c0.exam;
-    const [mo, datMo] = (0, import_react9.useState)(c0.id), [tab, datTab] = (0, import_react9.useState)("all"), [du, datDu] = (0, import_react9.useState)(false), [info, datInfo] = (0, import_react9.useState)({}), [hoiCu, datHoi] = (0, import_react9.useState)(() => A.startNeed(ex));
+    const [mo, datMo] = (0, import_react10.useState)(c0.id), [tab, datTab] = (0, import_react10.useState)("all"), [du, datDu] = (0, import_react10.useState)(false), [info, datInfo] = (0, import_react10.useState)({}), [hoiCu, datHoi] = (0, import_react10.useState)(() => A.startNeed(ex));
     const hoi = A.startNeed(ex);
     if (hoi !== hoiCu) {
       datHoi(hoi);
       if (hoiCu) datMo((A.examCur(ex) || c0).id);
     }
     const S = A.examStages(ex, id), hoc = S.some(con), C = hoc ? A.examCur(ex) : null;
-    const nay = (0, import_react9.useRef)(mo);
-    (0, import_react9.useLayoutEffect)(() => {
+    const nay = (0, import_react10.useRef)(mo);
+    (0, import_react10.useLayoutEffect)(() => {
       nay.current = mo;
       if (mo) noi.mo = mo;
       A.syncPath();
     }, [mo]);
-    (0, import_react9.useEffect)(() => {
+    (0, import_react10.useEffect)(() => {
       const dau = C ? C.id : (S[0] || { id: "" }).id;
       if (mo === dau || C && A.gocChang(C) === A.gocChang(A.findCourse(mo)) && S[0] === A.gocChang(C) || hoi && theoKy) return;
       const h = setTimeout(() => {
@@ -3592,10 +3617,10 @@
   });
 
   // man/khach/HoiLoTrinh.tsx
-  var import_react12 = __toESM(require_react());
+  var import_react13 = __toESM(require_react());
 
   // man/khach/chung.tsx
-  var import_react10 = __toESM(require_react());
+  var import_react11 = __toESM(require_react());
   var import_jsx_runtime17 = __toESM(require_jsx_runtime());
   var K = () => A.khach;
   var U = (k, d, v) => A.dien((A.UI_TEXT || {})[k] || d, v);
@@ -3654,11 +3679,11 @@
     ]
   };
   function DienThoai({ c, nho, luc }) {
-    const v = (0, import_react10.useRef)(null), po = `assets/gioi-thieu/vd/${c}.webp`, [yen] = (0, import_react10.useState)(() => {
+    const v = (0, import_react11.useRef)(null), po = `assets/gioi-thieu/vd/${c}.webp`, [yen] = (0, import_react11.useState)(() => {
       const m = navigator.connection;
       return matchMedia("(prefers-reduced-motion: reduce)").matches || !!(m && (m.saveData || /2g/.test(m.effectiveType || "")));
     });
-    (0, import_react10.useLayoutEffect)(() => {
+    (0, import_react11.useLayoutEffect)(() => {
       const o = v.current;
       if (!o || !("IntersectionObserver" in window)) return;
       o.muted = true;
@@ -3686,8 +3711,8 @@
     ) });
   }
   function SanKhau({ c, loi, mat = "win", co = 96 }) {
-    const L3 = LOI[c], goc2 = (0, import_react10.useRef)(null), bong = (0, import_react10.useRef)(null), [luc, datLuc] = (0, import_react10.useState)({ c, k: 0 }), k = luc.c === c ? luc.k : 0, ma = loi ? mat : L3[k][1], MAT = loi ? [mat] : [...new Set(L3.map((x) => x[1]))];
-    (0, import_react10.useLayoutEffect)(() => {
+    const L3 = LOI[c], goc2 = (0, import_react11.useRef)(null), bong = (0, import_react11.useRef)(null), [luc, datLuc] = (0, import_react11.useState)({ c, k: 0 }), k = luc.c === c ? luc.k : 0, ma = loi ? mat : L3[k][1], MAT = loi ? [mat] : [...new Set(L3.map((x) => x[1]))];
+    (0, import_react11.useLayoutEffect)(() => {
       if (!("IntersectionObserver" in window)) return;
       const co2 = document.documentElement.classList, g = goc2.current, dem = () => co2.toggle("gx-stg-in", !!document.querySelector('.gx-stg[data-in="1"]')), io = new IntersectionObserver(
         (es) => {
@@ -3727,7 +3752,7 @@
     ] });
   }
   function HocPhiThang({ ex, gm, N, nhan, dam, gon: gon2, R: R0 }) {
-    const ve = useDuLieu(), sig = String((N || {}).sig || ""), mx = Math.max(1, Math.round(+(G().mMax || 0) || 12)), [kemTu, datKemTu] = (0, import_react10.useState)(false), coKem = !R0 && !!A.mentorKem(ex, 1) && A.comboMarks(A.GOAL, ex).length > 0, kem = R0 && R0.ok && R0.kemMarks || (coKem && kemTu ? A.comboMarks(A.GOAL, ex) : null), m0 = K().thang.nay(ex, gm, sig), m = kem ? kem.find((x) => x >= m0) || kem[kem.length - 1] : m0, MK = coKem && kemTu ? A.mentorKem(ex, m) : void 0, R = R0 && R0.ok && !R0.cls ? K().tinhCaThem(K().nay(), m) : R0, ST = kem || Array.from({ length: mx }, (_, k) => k + 1), P = A.monthPlan(m, ex), X2 = G().text || {}, them2 = R && R.ok ? R.totalPrice - R.planPrice : 0, hoan = A.hoanTx();
+    const ve = useDuLieu(), sig = String((N || {}).sig || ""), mx = Math.max(1, Math.round(+(G().mMax || 0) || 12)), [kemTu, datKemTu] = (0, import_react11.useState)(false), coKem = !R0 && !!A.mentorKem(ex, 1) && A.comboMarks(A.GOAL, ex).length > 0, kem = R0 && R0.ok && R0.kemMarks || (coKem && kemTu ? A.comboMarks(A.GOAL, ex) : null), m0 = K().thang.nay(ex, gm, sig), m = kem ? kem.find((x) => x >= m0) || kem[kem.length - 1] : m0, MK = coKem && kemTu ? A.mentorKem(ex, m) : void 0, R = R0 && R0.ok && !R0.cls ? K().tinhCaThem(K().nay(), m) : R0, ST = kem || Array.from({ length: mx }, (_, k) => k + 1), P = A.monthPlan(m, ex), X2 = G().text || {}, them2 = R && R.ok ? R.totalPrice - R.planPrice : 0, hoan = A.hoanTx();
     const dat = (v) => {
       K().thang.dat(ex, Math.min(mx, Math.max(1, v)), gm, sig);
       ve();
@@ -3965,7 +3990,7 @@
   }
 
   // man/khach/TrangKhach.tsx
-  var import_react11 = __toESM(require_react());
+  var import_react12 = __toESM(require_react());
   var import_jsx_runtime19 = __toESM(require_jsx_runtime());
   function TheTo({ k, ds, ten, bam }) {
     return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, { children: [
@@ -4186,7 +4211,7 @@
   }
   function TrangKhach() {
     useDuLieu();
-    (0, import_react11.useMemo)(() => K().traCu(), []);
+    (0, import_react12.useMemo)(() => K().traCu(), []);
     return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(MoDauKhach, {}),
       /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(TrongApp, { coToeic: K().moDau().XS.includes("TOEIC") }),
@@ -4501,7 +4526,7 @@
   var NutBuoc = ({ b, i }) => /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("button", { type: "button", className: "on", "data-gxstep": b, "aria-label": U("gxProgGo", "Về câu {i}", { i: i + 1 }), onClick: (e) => diToi(b, e.currentTarget) });
   function HoiLoTrinh() {
     useDuLieu();
-    (0, import_react12.useLayoutEffect)(() => {
+    (0, import_react13.useLayoutEffect)(() => {
       const nay = K().nay().step, lui2 = () => {
         const k = history.state && history.state.gx;
         if (!k) return;
@@ -4598,7 +4623,7 @@
   }));
 
   // man/khach/HocThu.tsx
-  var import_react13 = __toESM(require_react());
+  var import_react14 = __toESM(require_react());
   var import_jsx_runtime21 = __toESM(require_jsx_runtime());
   var HET = "itts-gx-mall";
   function O({ anh, ten, phu, href }) {
@@ -4610,8 +4635,8 @@
   }
   function HocThu() {
     useDuLieu();
-    (0, import_react13.useMemo)(() => K().traCu(), []);
-    const [het, datHet] = (0, import_react13.useState)(() => {
+    (0, import_react14.useMemo)(() => K().traCu(), []);
+    const [het, datHet] = (0, import_react14.useState)(() => {
       try {
         return sessionStorage.getItem(HET) === "1";
       } catch (e) {
@@ -4750,7 +4775,7 @@
   dangKy("tryHub", () => ({ title: U("gxTryTitle", "Học thử"), edit: () => "#/chu-giao-dien", than: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(HocThu, {}) }));
 
   // man/khach/HocPhi.tsx
-  var import_react14 = __toESM(require_react());
+  var import_react15 = __toESM(require_react());
   var import_jsx_runtime22 = __toESM(require_jsx_runtime());
   var TU = "itts-gx-self";
   var GOM = [
@@ -4791,8 +4816,8 @@
   }
   function HocPhi() {
     useDuLieu();
-    (0, import_react14.useMemo)(() => K().traCu(), []);
-    const giu = useGiuCho(), tuVan = A.goalState.on(), [mo, datTu] = (0, import_react14.useState)(() => {
+    (0, import_react15.useMemo)(() => K().traCu(), []);
+    const giu = useGiuCho(), tuVan = A.goalState.on(), [mo, datTu] = (0, import_react15.useState)(() => {
       try {
         return sessionStorage.getItem(TU) === "1";
       } catch (e) {
@@ -5114,10 +5139,10 @@
   }));
 
   // man/mua/ThanhToan.tsx
-  var import_react16 = __toESM(require_react());
+  var import_react17 = __toESM(require_react());
 
   // man/mua/ChonGoi.tsx
-  var import_react15 = __toESM(require_react());
+  var import_react16 = __toESM(require_react());
   var import_jsx_runtime25 = __toESM(require_jsx_runtime());
   function O2(p) {
     return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("label", { className: "sh-opt" + (p.on ? " on" : "") + (p.tat ? " owned" : ""), children: [
@@ -5233,7 +5258,7 @@
     ] });
   }
   function ThemMentor({ M, D, bam }) {
-    const S = M.S, [mo] = (0, import_react15.useState)(!S.items.length || !!S.mentor || !!S.grade), combo = D.lines.some((x) => x.mentorMonths), mid = A.mentorId(S.mentor, S.qty), app = D.lines.find((x) => x.k === "app" && (x.months || 0) > 0), tran = app ? 0 : A.mentorCap(), DS = A.mentorModes().filter((m) => m[0] !== "month" || app || tran > 0), dang = mid ? A.mentorMode(mid) : "", mk = DS.some((m) => m[0] === S.mmode) ? S.mmode : dang || (DS[0] || [""])[0], kem = app && mk === "month" ? A.mentorKem((A.findCourse(app.cid || "") || { exam: "" }).exam, app.months || 1) : void 0, nay = kem || (mk ? dang === mk ? A.mentorPk(mid) : A.mentorPk(A.mentorIdOf(mk, (S.mqn || {})[mk] || 1)) : void 0), khoa = combo && mk !== "day", chon = nay && dang === mk && !khoa ? nay.id : "", ghi = kem && kem.doi ? " " + A.uiTx("mtKemDoi", { thang: kem.doi }) : "", khac = dang && dang !== mk && !combo, C = S.grade || S.items.length || A.comboFit() ? (A.MENTOR || []).find((m) => m.id === "combo") : void 0, T = nay && !khoa && !kem ? A.mentorThanh(mk, tran) : null;
+    const S = M.S, [mo] = (0, import_react16.useState)(!S.items.length || !!S.mentor || !!S.grade), combo = D.lines.some((x) => x.mentorMonths), mid = A.mentorId(S.mentor, S.qty), app = D.lines.find((x) => x.k === "app" && (x.months || 0) > 0), tran = app ? 0 : A.mentorCap(), DS = A.mentorModes().filter((m) => m[0] !== "month" || app || tran > 0), dang = mid ? A.mentorMode(mid) : "", mk = DS.some((m) => m[0] === S.mmode) ? S.mmode : dang || (DS[0] || [""])[0], kem = app && mk === "month" ? A.mentorKem((A.findCourse(app.cid || "") || { exam: "" }).exam, app.months || 1) : void 0, nay = kem || (mk ? dang === mk ? A.mentorPk(mid) : A.mentorPk(A.mentorIdOf(mk, (S.mqn || {})[mk] || 1)) : void 0), khoa = combo && mk !== "day", chon = nay && dang === mk && !khoa ? nay.id : "", ghi = kem && kem.doi ? " " + A.uiTx("mtKemDoi", { thang: kem.doi }) : "", khac = dang && dang !== mk && !combo, C = S.grade || S.items.length || A.comboFit() ? (A.MENTOR || []).find((m) => m.id === "combo") : void 0, T = nay && !khoa && !kem ? A.mentorThanh(mk, tran) : null;
     return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("details", { className: "co-more", open: mo || void 0, children: [
       /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("summary", { children: [
         S.items.length ? "Thêm Mentor hoặc chấm bài" : "Mentor và chấm bài",
@@ -5618,7 +5643,7 @@
     const D = A.orderCalc(S), due = A.money(M.due(D)), trong = M.trong(D), nut = chuNut(M, D), KT = [...new Set(D.lines.map((l) => (A.findCourse(l.cid) || { exam: "" }).exam).filter(Boolean))], bam = (viec, b) => {
       if (viec() === true) veLai(b || null);
     };
-    (0, import_react16.useEffect)(() => {
+    (0, import_react17.useEffect)(() => {
       document.body.classList.add("co-page");
       let go = 0, t7 = 0;
       const khach3 = !!(A.auth && A.auth.guest);
@@ -5637,7 +5662,7 @@
         document.body.classList.remove("co-page");
       };
     }, [M]);
-    (0, import_react16.useLayoutEffect)(() => {
+    (0, import_react17.useLayoutEffect)(() => {
       M.hien = due;
       if (!trong && M.tuXong()) ve();
     });

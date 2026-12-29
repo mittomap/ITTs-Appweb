@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 29/12/2026
 
+- **Bấm chọn đáp án thì app đọc đáp án đó** (anh yêu cầu, nhất là phần phát âm). Bài nghe, bài đọc, luyện đề, mini-test, Thi thử im. Có công tắc cho học viên, admin bật tắt từng loại phần. Chưa nghe thử trên điện thoại thật. docs/02 mục Đọc đáp án khi bấm chọn, bài kiểm `doc-chon-test.js`.
 - **Bỏ nút bấm vào thử ở màn đăng nhập** app và trang quản trị, kèm nút điền thử ở thẻ Tạo tài khoản. Tài khoản `demo`, `admin` vẫn dùng được khi gõ tay. Cổng Mentor còn dòng mã dùng thử.
 
 ## 28/12/2026

@@ -29,7 +29,7 @@ const BO = /sessions-|data\/(practice|vtopics|chep|mocks|mock-olms|vocab|phrases
 const chuoi = (s) => s.replace(/\/\*[\s\S]*?\*\//g, (x) => x.replace(/[^\n]/g, ' ')).split('\n').flatMap((l, i) => (l.match(/'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`|>[^<>`]+</g) || []).map((x) => [i + 1, x.slice(1, -1)]));
 /* Số từ nhiều nhất ở chữ học viên thấy trong settings.js (docs/12 mục "Ngắn"). Dài hơn thì cắt, đừng nới số.
    CHO_DAI: danh sách dữ liệu, câu pháp lý, không phải câu đọc trên màn */
-const MUC_CHUNG = 34, MUC_TIEU_DE = 13, CHO_DAI = /^(demoNames|gfPurposes)$/;
+const MUC_CHUNG = 34, MUC_TIEU_DE = 13, CHO_DAI = /^(demoNames|gfPurposes|docAm|docAmDuoi)$/;
 const dem = (t) => t.replace(/[·|.,:;?!()“”]/g, ' ').split(/\s+/).filter(Boolean).length;
 const soat = (t) => CAM.filter(([re]) => re.test(t.trim())).map(([, sua]) => sua);
 module.exports = { CAM, soat };

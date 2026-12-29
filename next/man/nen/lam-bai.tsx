@@ -27,6 +27,7 @@ export function PhuongAn({
   cls,
   khoa,
   bam,
+  loa,
 }: {
   opts: string[];
   chon?: number | null;
@@ -34,6 +35,7 @@ export function PhuongAn({
   cls?: string;
   khoa: (k: number) => Record<string, string>;
   bam: (k: number) => void;
+  loa?: (o: string) => string; /* hình loa cuối ô (doc-chon.js), chỉ ở màn học */
 }) {
   const cham = dung != null;
   return (
@@ -43,11 +45,12 @@ export function PhuongAn({
           key={k}
           className={'opt ' + (cham ? (k === dung ? 'good' : chon === k ? 'bad' : '') : chon === k ? 'sel' : '')}
           {...khoa(k)}
-          disabled={cham}
+          disabled={cham && !(loa && loa(o)) /* chấm xong vẫn bấm nghe lại được ô có hình loa */}
           onClick={() => bam(k)}
         >
           <span className="key">{'ABCD'[k]}</span>
           <span>{o}</span>
+          {loa ? <Html h={loa(o)} /> : null}
         </button>
       ))}
     </div>

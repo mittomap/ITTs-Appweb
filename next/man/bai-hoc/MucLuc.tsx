@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { A, chu, type KhoaHoc } from '../nen/app';
-import { Icon, kieu } from '../nen/chung';
+import { CongTacDoc, Icon, kieu } from '../nen/chung';
 import { Html } from '../nen/html';
 import { useNhip } from '../nen/may';
 import { EPS, type MayBaiHoc } from './may';
@@ -327,6 +327,7 @@ export function MucLuc({ M }: { M: MayBaiHoc }) {
         {ky ? CH.map((c) => <DongChang key={c.id} M={M} c={c} trong={trong} />) : trong}
         <div className="l-foot">
           <Html h={A.tiengSw()} />
+          <CongTacDoc xong={M.veBai} />
           {khach ? null : (
             <button className="switch" role="switch" data-act="unlockall" aria-checked={moHet} title="Mở khóa toàn bộ các bài và phần" onClick={M.batMoHet}>
               <span className="sw-l">Mở khóa toàn bộ</span>

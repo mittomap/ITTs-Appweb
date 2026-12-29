@@ -648,6 +648,17 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - Học viên tắt ở cuối mục lục bài học hoặc Hồ sơ › Giao diện. Admin › Quy tắc học: tắt cả app, chỉnh to nhỏ.
 - **File:** `src/js/tieng.js`, kiểm bằng `scripts/tieng-test.js`.
 
+## Đọc đáp án khi bấm chọn (29/12/2026)
+- Anh yêu cầu: bấm chọn đáp án thì app đọc đáp án đó lên, nhất là phần phát âm, nhưng không đụng tới bài nghe, bài đọc, luyện đề. Chỉ có trong màn học.
+- **Đọc khi bấm:** phần Phát âm, Từ vựng, Ngữ pháp, Luyện tập, đáp án là tiếng Anh và ngắn (mặc định 5 từ). Ô nào đọc được thì có hình loa ở cuối ô. Bấm lại ô đang chọn thì đọc lại, chấm xong vẫn bấm từng ô để nghe so. Chọn sai thì sau khi chấm app đọc đáp án đúng.
+- **Ký hiệu âm** (/əʊ/): đọc một từ mẫu có âm đó, từ mẫu in cạnh hình loa (phone). Từ mẫu trùng từ trong câu hỏi thì lấy từ thứ hai. Hỏi đuôi -ed, -s thì đọc từ có đuôi đó (worked, played, wanted). Máy không có giọng Anh-Anh thì câu ký hiệu âm im, vì giọng Mỹ đọc khác âm.
+- **Chỉ đọc đáp án đúng, sau khi bấm Kiểm tra:** tự gõ (đọc cả câu đã điền nếu ngắn), trọng âm (hai đáp án đọc lên giống nhau), đáp án là câu trọn vẹn, các ô chỉ khác cách viết (walked, walkked), đề hỏi dạng của từ (số nhiều, quá khứ, so sánh, cách viết, thin → ?), có ô là từ sai hay gặp (goed, childs), chọn câu đúng, câu sai, chính tả. Đọc lúc bấm là đọc mẫu câu sai, từ không có thật.
+- **Im hẳn:** Exam practice, chiến lược làm bài, mini-test, phần Nghe, Nói, Đọc, Viết, câu có đoạn nghe (trừ câu ký hiệu âm, và chỉ khi đoạn nghe không đang phát), câu có bài đọc, đáp án tiếng Việt hay dài, từ một mặt chữ hai cách đọc (read, live, record) ở phần Phát âm. Luyện tập, Luyện nhanh, Thi thử, Sổ câu sai, video TOEIC không gọi tới.
+- **Công tắc Đọc khi chọn** nằm trên câu hỏi, cuối mục lục bài học, Hồ sơ › Giao diện. Nhớ theo tài khoản. Câu nào bấm không có tiếng thì không hiện công tắc trên câu.
+- **Sửa được:** admin › Quy tắc học: tắt cả app, bật tắt từng loại phần, số từ tối đa, từ mẫu cho từng ký hiệu âm và cho đuôi -ed, -s. Trình soạn khóa: mỗi phần có ô "Đọc đáp án khi học viên bấm chọn" (theo loại phần, luôn đọc, không đọc); mini-test thì luôn im.
+- Giọng đọc là giọng của trình duyệt, không tốn credit, không thêm file.
+- **File:** `src/js/doc-chon.js` (quy tắc), `next/man/bai-hoc/may.ts` (lúc nào đọc). Kiểm: `test/don-vi/doc-chon.test.cjs` (từng loại câu), `scripts/doc-chon-test.js` (màn thật).
+
 ## Tự đánh giá cuối bài học: nút chọn có chữ (14/12/2026)
 - **23/12/2026:** bài học có bài thầy giao hay tài liệu thì mục này mang tên *Bài tập và tài liệu*, bài giao đứng trên, tự đánh giá đứng dưới. Xem `docs/luong/bai-nop.md`.
 - **Lỗi cũ:** trang Tự đánh giá dùng bảng 4 cột (Tôi có thể… / Chắc chắn / Chưa chắc / Nếu chưa chắc). Trên điện thoại bảng bị chuyển thành khối và ẩn dòng tiêu đề, nên mỗi tiêu chí còn 2 nút tròn xếp dọc không có chữ, lệch và rớt hàng.

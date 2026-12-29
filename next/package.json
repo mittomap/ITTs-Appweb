@@ -23,7 +23,7 @@
     "so-do": "node scripts/so-do.mjs",
     "so-do-anh": "node scripts/so-do-anh.mjs",
     "kiem-so-do": "node scripts/tao-bang.mjs && node scripts/bai.mjs nap && node scripts/so-do.mjs --kiem",
-    "kiem-don-vi": "node --test ../test/don-vi/cham-bai.test.cjs ../test/don-vi/gia-lo-trinh.test.cjs ../test/don-vi/hoc-tap.test.cjs ../test/don-vi/nhap-tai-lieu.test.cjs ../test/don-vi/tien-ich.test.cjs ../test/don-vi/may-chu.test.mjs",
+    "kiem-don-vi": "node --test ../test/don-vi/cham-bai.test.cjs ../test/don-vi/doc-chon.test.cjs ../test/don-vi/gia-lo-trinh.test.cjs ../test/don-vi/hoc-tap.test.cjs ../test/don-vi/nhap-tai-lieu.test.cjs ../test/don-vi/tien-ich.test.cjs ../test/don-vi/may-chu.test.mjs",
     "kiem-tich-hop": "node --test ../test/tich-hop/may-chu.test.mjs",
     "kiem-bang": "node scripts/kiem-bang.mjs",
     "kiem-10-bai": "node scripts/kiem-10-bai.mjs",
