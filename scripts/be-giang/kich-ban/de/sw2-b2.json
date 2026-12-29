@@ -1,0 +1,78 @@
+{
+ "tv": {
+  "title": "Questions 5–7: Respond to questions",
+  "khoi": [
+   {
+    "b": "Directions:",
+    "x": "In this part of the test, you will answer three questions. You will have three seconds to prepare after you hear each question. You will have 15 seconds to respond to Questions 5 and 6, and 30 seconds to respond to Question 7."
+   },
+   {
+    "tren": "Example 1:",
+    "nghieng": 1,
+    "x": "(Narrator): Imagine that a Canadian marketing firm is doing research in your country. You have agreed to participate in a telephone interview about television viewing."
+   },
+   {
+    "b": "Question 5:",
+    "x": "How often do you watch television?"
+   },
+   {
+    "b": "Question 6:",
+    "x": "What kinds of programs do you usually watch?"
+   },
+   {
+    "b": "Question 7:",
+    "x": "Describe your favorite television program."
+   }
+  ]
+ },
+ "quan": {
+  "title": "Questions 5–7: Respond to questions",
+  "khoi": [
+   {
+    "b": "Directions:",
+    "x": "In this part of the test, you will answer three questions. You will have three seconds to prepare after you hear each question. You will have 15 seconds to respond to Questions 5 and 6, and 30 seconds to respond to Question 7."
+   },
+   {
+    "nghieng": 1,
+    "x": "Imagine that a coworker from another city will be visiting your town. You are having a telephone conversation about places to eat."
+   },
+   {
+    "b": "Question 5:",
+    "x": "How many restaurants are near your home, and which one do you like best?"
+   },
+   {
+    "b": "Question 6:",
+    "x": "What kind of food is popular in your town, and would you recommend it to a visitor?"
+   },
+   {
+    "b": "Question 7:",
+    "x": "Would you prefer to take a visitor to a quiet café or a busy market? Why?"
+   }
+  ]
+ },
+ "nhac": {
+  "title": "Questions 5–7: Respond to questions",
+  "khoi": [
+   {
+    "b": "Directions:",
+    "x": "In this part of the test, you will answer three questions. You will have three seconds to prepare after you hear each question. You will have 15 seconds to respond to Questions 5 and 6, and 30 seconds to respond to Question 7."
+   },
+   {
+    "nghieng": 1,
+    "x": "Imagine that a British radio station is doing research in your country. You have agreed to participate in a telephone interview about music."
+   },
+   {
+    "b": "Question 5:",
+    "x": "How often do you listen to music?"
+   },
+   {
+    "b": "Question 6:",
+    "x": "Where do you usually listen to music, and what device do you use?"
+   },
+   {
+    "b": "Question 7:",
+    "x": "Describe a singer or a band that you like."
+   }
+  ]
+ }
+}

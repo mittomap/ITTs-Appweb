@@ -13,6 +13,9 @@
      cam vui: lời nói       tiếng Anh để trong [[...]]. Nét mặt: chào, vui, nghĩ, mừng, buồn, ngạc nhiên, tự tin; bỏ trống là bình thường
      cảnh: văn phòng        chuyển sang tình huống (văn phòng, quầy, nhà ga); lời thoại viết "dâu: [[English]] = nghĩa tiếng Việt". "cảnh: lớp" quay lại lớp.
                             Bài nghe: viết "dâu: [[English]] = ?" thì không in lời, chỉ hiện sóng âm (hoặc A, B, C sáng dần)
+     đề: tv                 thay bảng bằng trang đề thi, chữ y như bản in (kich-ban/de/<phần đầu tên kịch bản>.json, mã tv); cho tới "bảng:" kế tiếp
+     chỉ: 1 / soi: 3,4      tô nền khối thứ mấy trên trang / phóng to khối đó cho dễ đọc (soi: 0 = về cả trang)
+     tô: three questions; 15 seconds   tô màu cụm chữ trên trang đề, giữ tới lần soi kế tiếp
      nghỉ: 1                nghỉ 1 giây */
 const fs = require('fs'), path = require('path'), { execFileSync, spawn } = require('child_process');
 const root = path.join(__dirname, '../..'), ten = process.argv[2], iA = process.argv.indexOf('--anh'), FPS = 25;
@@ -22,6 +25,7 @@ const tmp = path.join('/tmp/be-giang', ten || ''); fs.mkdirSync(tmp, { recursive
 
 const ART = (() => { const w = { App: {} }; ['art.js', 'art-toeic.js'].forEach((f) => new Function('window', fs.readFileSync(path.join(root, 'src/js', f), 'utf8'))(w)); return w.App.art; })();
 
+const DETHI = (() => { const f = path.join(__dirname, 'kich-ban/de', String(ten).split('-').slice(0, 2).join('-') + '.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {}; })();
 /* ---------- Đọc kịch bản ---------- */
 const K = { video: '', gv: 'cam', seg: [], lai: [] }; let S = null;
 fs.readFileSync(path.join(__dirname, 'kich-ban', ten + '.txt'), 'utf8').split('\n').forEach((l, i) => {
@@ -29,6 +33,7 @@ fs.readFileSync(path.join(__dirname, 'kich-ban', ten + '.txt'), 'utf8').split('\
   if ((m = l.match(/^==\s*(.+)$/))) { const x = m[1].split('|').map((y) => y.trim()); S = { id: x[0], name: x[1] || '', kind: x[2] || '', tag: x[3] || '', viec: [] }; K.seg.push(S); return; }
   if ((m = l.match(/^video:\s*(\S+)/))) { K.video = m[1]; return; } if ((m = l.match(/^dùng lại:\s*(.+)$/))) { K.lai = m[1].split(',').map((x) => x.trim().split('=')); return; } if ((m = l.match(/^giảng viên:\s*(.+)$/))) { K.gv = BE[m[1].trim()] || loi('không có bé này'); return; }
   if (!S) loi('chưa có đoạn nào (== mã | tên)');
+  if ((m = l.match(/^đề:\s*(\S+)$/))) { if (!DETHI[m[1]]) loi('không có đề ' + m[1]); return S.viec.push({ k: 'de', x: m[1] }); } if ((m = l.match(/^(soi|chỉ|tô):\s*(.+)$/))) return S.viec.push({ k: 'buoc', c: { soi: 'soi', 'chỉ': 'chi', 'tô': 'to' }[m[1]], x: m[1] === 'tô' ? m[2].split(';').map((x) => x.trim()) : m[2].split(',').map(Number).filter(Boolean) });
   if ((m = l.match(/^bảng:\s*(.+)$/))) return S.viec.push({ k: 'bang', x: m[1] }); if ((m = l.match(/^hình:\s*(.+)$/))) return S.viec.push({ k: 'hinh', x: m[1].trim() }); if ((m = l.match(/^tranh:\s*(\w+)$/))) { if (!ART[m[1]]) loi('không có tranh ' + m[1]); return S.viec.push({ k: 'tranh', x: m[1] }); } if ((m = l.match(/^cảnh:\s*(.+)$/))) return S.viec.push({ k: 'canh', x: m[1] }); if ((m = l.match(/^nghỉ:\s*([\d.]+)/))) return S.viec.push({ k: 'nghi', s: +m[1] });
   if ((m = l.match(/^\+([vx]?)\s+(.+)$/))) return S.viec.push({ k: 'dong', dau: m[1], x: m[2] });
   if ((m = l.match(/^(cam|đào|dâu)(?:\s+([^:]+))?:\s*(.+)$/))) { const [a, b] = m[3].split(/\s=\s/); if (m[2] && !XUC[m[2].trim()]) loi('không có nét mặt "' + m[2] + '"'); return S.viec.push({ k: 'noi', who: BE[m[1]], xuc: XUC[(m[2] || '').trim()] || '', x: a.trim(), dich: (b || '').trim() }); }
@@ -52,6 +57,8 @@ K.seg.forEach((s) => {
     if (v.k === 'nghi') { t += v.s; return; }
     if (v.k === 'canh') { if (canh !== 'lớp' || t - s.from > 0.5) { t += 0.12; keu.push([t - 0.28, 'vut']); } else t = s.from; canh = v.x; const i = s.viec.indexOf(v), ai = []; for (const y of s.viec.slice(i + 1)) { if (y.k === 'canh') break; if (y.k === 'noi' && !ai.includes(y.who)) ai.push(y.who); } if (t === s.from) D.canh.pop(); D.canh.push({ t, x: canh, ai }); t += canh === 'lớp' ? 0.25 : 0.55; return; }
     if (v.k === 'bang') { D.board.push({ t, title: v.x, lines: [], hinh: [] }); t += 0.12; return; }
+    if (v.k === 'de') { D.board.push({ t, title: '', lines: [], hinh: [], de: DETHI[v.x], buoc: [{ t, soi: [], chi: [], to: [] }] }); t += 0.12; return; }
+    if (v.k === 'buoc') { const B = D.board[D.board.length - 1]; if (!B || !B.de) throw new Error(s.id + ': "soi, chỉ, tô" chỉ dùng sau "đề:"'); const c = B.buoc[B.buoc.length - 1], n = c.t === t ? c : { t, soi: c.soi, chi: c.chi, to: c.to }; if (v.c === 'to') { v.x.forEach((x) => { if (!B.de.khoi.some((k) => k.x.includes(x))) throw new Error(s.id + ': đề không có chữ "' + x + '"'); }); n.to = n.to.concat(v.x); } else { n[v.c] = v.x; if (v.c === 'soi') { n.to = []; n.chi = []; } } if (n !== c) B.buoc.push(n); return; }
     if (v.k === 'tranh') { const B = D.board[D.board.length - 1]; B.tranh = v.x; B.tt = B.t + 0.25; D.tranh[v.x] = ART[v.x]().replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" '); return; }
     if (v.k === 'hinh') { D.board[D.board.length - 1].hinh.push({ t: t + 0.05, x: v.x }); keu.push([t + 0.05, 'viet']); return; }
     if (v.k === 'dong') { cho.push(v); return; }

@@ -1,0 +1,142 @@
+# TOEIC Speaking và Writing 2, Buổi 2: đọc đề câu 5 đến 7. Đề "tv" chép y từ ảnh anh gửi 29/12/2026; đề "quan" và "nhac" lấy từ Phần 3 của handout.
+# Cách dạy: cho xem cả trang đề, đi từng phần, thầy phân tích một đề rồi học viên tự phân tích đề khác.
+video: be-sw2-b2-de
+giảng viên: cam
+
+== d1 | Đề thi trông như thế này
+đề: tv
+cam chào: Chào bạn. Đây là đề thi Nói [[TOEIC,]] từ câu 5 đến câu 7.
+cam: Tên phần này là [[Respond to questions,]] nghĩa là trả lời câu hỏi. Bạn nghe câu hỏi, rồi nói câu trả lời.
+cam: Nhìn từ trên xuống, đề có ba phần.
+chỉ: 1
+cam: Trên cùng là lời hướng dẫn.
+chỉ: 2
+cam: Ở giữa là tình huống.
+chỉ: 3,4,5
+cam: Bên dưới là ba câu hỏi. Đề mẫu in gộp như vậy. Lúc thi, bạn nghe tình huống trước, rồi nghe từng câu một. Mình đi từng phần nhé.
+
+== d2 | Lời hướng dẫn: ba câu, bao nhiêu giây
+đề: tv
+soi: 1
+cam: Phần một, lời hướng dẫn. Đề nào cũng ghi giống nhau, nên bạn chỉ cần hiểu một lần.
+tô: three questions
+cam: [[Three questions.]] Bạn phải trả lời ba câu hỏi.
+tô: three seconds to prepare
+cam: [[Three seconds to prepare.]] Nghe xong mỗi câu, bạn có 3 giây để chuẩn bị.
+tô: 15 seconds; Questions 5 and 6
+cam: [[15 seconds.]] Câu 5 và câu 6, mỗi câu bạn nói trong 15 giây.
+tô: 30 seconds; Question 7
+cam: [[30 seconds.]] Riêng câu 7, bạn nói trong 30 giây.
+cam nghĩ: Bạn xem lại lời hướng dẫn, rồi trả lời mình nhé.
+
+== d2a | Nhớ thời gian của ba câu | ok | Bạn chọn đúng
+bảng: Thời gian (giây)
++ Câu 5: chuẩn bị 3, nói {k:15}
++ Câu 6: chuẩn bị 3, nói {k:15}
++ Câu 7: chuẩn bị 3, nói {k:30}
+cam mừng: Đúng rồi. Câu nào cũng có 3 giây chuẩn bị. Riêng câu 7 được nói 30 giây.
+
+== d2b | Xem lại thời gian của câu 7 | no | Bạn chọn chưa đúng
+bảng: Thời gian (giây)
++ Câu 5: chuẩn bị 3, nói {k:15}
++ Câu 6: chuẩn bị 3, nói {k:15}
++ Câu 7: chuẩn bị 3, nói {k:30}
+cam: Sau mỗi câu hỏi, bạn đều có 3 giây chuẩn bị. Câu 5 và câu 6 nói 15 giây. Câu 7 nói 30 giây.
+
+== d3 | Tình huống: tìm chủ đề lớn
+đề: tv
+soi: 2
+cam: Phần hai là tình huống, có người đọc cho bạn nghe. [[Imagine that a Canadian marketing firm is doing research in your country.]] Người hỏi bạn là một công ty Canada, đang làm khảo sát ở nước mình.
+cam: [[You have agreed to participate in a telephone interview about television viewing.]] Bạn đã đồng ý trả lời phỏng vấn qua điện thoại.
+tô: about television viewing
+cam vui: Đề này có chủ đề lớn là xem ti vi. Vì sao mình biết? Vì đề ghi [[about television viewing.]] Chủ đề thường nằm ở cuối tình huống, sau chữ [[about.]]
+soi: 3,4,5
+tô: watch television; programs; television program
+cam: Giờ mình kiểm tra lại với ba câu hỏi. [[Watch television.]] [[Programs.]] [[Television program.]] Câu nào cũng nói về ti vi, đúng như mình đoán.
+cam: Biết chủ đề từ sớm, bạn kịp nhớ lại vài từ về ti vi trước khi nghe câu hỏi.
+đề: quan
+soi: 2
+cam nghĩ: Giờ tới lượt bạn. Đây là tình huống của một đề khác. [[Imagine that a coworker from another city will be visiting your town. You are having a telephone conversation about places to eat.]] Chủ đề lớn của đề này là gì?
+
+== d3a | Đồng nghiệp là người hỏi | no | Bạn chọn đồng nghiệp
+bảng: Ai hỏi? Hỏi về gì?
++ Người hỏi: a coworker
++ Chủ đề: about {k:places to eat}
+cam: Đồng nghiệp là người hỏi bạn, chưa phải chủ đề. Bạn nhìn cuối tình huống: [[about places to eat.]] Chủ đề là chỗ ăn uống.
+
+== d3b | Chủ đề là chỗ ăn uống | ok | Bạn chọn đúng
+bảng: Chủ đề ở cuối tình huống
++v about {k:places to eat}
+cam mừng: Đúng rồi. Đề ghi [[about places to eat,]] nên chủ đề là chỗ ăn uống. Người hỏi là một đồng nghiệp sắp tới chơi.
+
+== d3c | Gọi điện là cách nói chuyện | no | Bạn chọn điện thoại
+bảng: Nói cách nào? Về gì?
++ Cách nói chuyện: telephone
++ Chủ đề: about {k:places to eat}
+cam: Điện thoại là cách hai người nói chuyện, chưa phải chủ đề. Bạn nhìn cuối tình huống: [[about places to eat.]] Chủ đề là chỗ ăn uống.
+
+== d4 | Từng câu hỏi: đề cần mình nói gì
+đề: tv
+soi: 3
+cam: Phần ba, từng câu hỏi. Mình quay lại đề về ti vi. Với mỗi câu, bạn tự hỏi: đề cần mình nói điều gì?
+tô: How often
+cam: Câu 5 hỏi thế này. [[How often do you watch television?]] [[How often]] là bao lâu một lần. Bạn cần nói mức độ thường xuyên, như mỗi ngày, hoặc hai lần một tuần.
+soi: 4
+tô: What kinds of programs
+cam: Tiếp theo là câu 6. [[What kinds of programs do you usually watch?]] Đề hỏi loại chương trình. Bạn cần nói tên loại chương trình mình hay xem.
+soi: 5
+tô: Describe
+cam: Cuối cùng là câu 7. [[Describe your favorite television program.]] [[Describe]] là tả. Bạn tả chương trình mình thích nhất, trong 30 giây. Câu 7 mình học kỹ ở bài sau.
+đề: quan
+soi: 3
+cam nghĩ: Giờ tới câu 5 của đề về chỗ ăn uống. [[How many restaurants are near your home, and which one do you like best?]] Câu này hỏi bạn mấy điều?
+
+== d4a | Câu này hỏi hai điều | ok | Bạn chọn đúng
+bảng: Câu này hỏi hai điều
++ 1. {k:How many} restaurants
++ 2. {k:and which one} … best
+cam mừng: Đúng rồi. Một là có bao nhiêu nhà hàng. Hai là bạn thích nhà hàng nào nhất.
+
+== d4b | Đếm lại xem đề hỏi mấy điều | no | Bạn chọn chưa đúng
+bảng: Câu này hỏi hai điều
++ 1. {k:How many} restaurants
++ 2. {k:and which one} … best
+cam: Bạn nhìn chữ [[and.]] Trước đó, đề hỏi có bao nhiêu nhà hàng. Sau đó, đề hỏi bạn thích nhà hàng nào nhất. Vậy là hai điều.
+
+== d5 | Đếm vế trước khi trả lời
+đề: quan
+soi: 3
+tô: and which one
+cam: Mỗi điều đề hỏi, mình gọi là một vế. Câu này có hai vế, vì sau chữ [[and]] có thêm một câu hỏi nữa: [[which one.]]
+soi: 5
+tô: Why?
+cam: Gặp chữ [[Why]] ở cuối cũng vậy, bạn phải nói thêm lý do.
+cam: Thiếu một vế thì khó được điểm cao nhất.
+đề: nhac
+soi: 3,4,5
+cam nghĩ: Giờ bạn đếm thử ở một đề mới, về âm nhạc. Trong ba câu này, câu nào có hai vế?
+
+== n2a | Câu 5 chỉ có một vế | no | Bạn chọn câu 5
+bảng: Câu 5 chỉ có một vế
++ {k:How often} do you listen to music?
++ {k:Where} …, {k:and what device} …?
+cam: Câu 5 chỉ hỏi bao lâu một lần. Câu 6 mới có chữ [[and.]] Nghe ở đâu, và dùng thiết bị gì.
+
+== n2b | Câu 6 có hai vế | ok | Bạn chọn câu 6
+bảng: Câu 6 có hai vế
++ {k:Where} do you usually listen to music,
++ {k:and what device} do you use?
+cam mừng: Đúng rồi. Nghe ở đâu, và dùng thiết bị gì.
+
+== n2c | Câu 7 chỉ có một việc | no | Bạn chọn câu 7
+bảng: Câu 7 chỉ có một việc
++ Describe a singer {k:or} a band …
++ {k:Where} …, {k:and what device} …?
+cam: Câu 7 có chữ [[or,]] bạn chỉ cần tả một trong hai. Câu 6 mới có chữ [[and.]] Nghe ở đâu, và dùng thiết bị gì.
+
+== d6 | Hai việc khi nghe đề
+bảng: Hai việc khi nghe đề
++ 1. Nghe tình huống: tìm {k:chủ đề}
++ 2. Nghe câu hỏi: hỏi gì, {k:mấy vế}
+cam tự tin: Vậy là bạn biết đọc đề rồi. Nghe tình huống, bạn tìm chủ đề. Nghe câu hỏi, bạn xem đề hỏi gì và có mấy vế.
+cam chào: Phần sau, mình học cách trả lời câu 5 và câu 6 cho đủ 15 giây nhé.

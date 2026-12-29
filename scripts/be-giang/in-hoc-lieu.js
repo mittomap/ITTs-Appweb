@@ -1,5 +1,5 @@
 /* In một bài TOEIC thành bản chữ cho Academic duyệt: đủ mọi câu, ghi rõ chỗ nào hiện sẵn, chỗ nào ẩn. Đọc thẳng từ dữ liệu bài và kịch bản video nên luôn khớp app.
-   Chạy: node scripts/be-giang/in-hoc-lieu.js <file dữ liệu> <mã khóa> <mã bài> <kịch bản> <file .md ra>   rồi: pandoc ra.md -o ra.docx */
+   Chạy: node scripts/be-giang/in-hoc-lieu.js <file dữ liệu> <mã khóa> <mã bài> <kịch bản, nhiều video thì cách nhau dấu phẩy> <file .md ra>   rồi: pandoc ra.md -o ra.docx */
 const fs = require('fs'), path = require('path'), goc = path.join(__dirname, '../..');
 const [, , DL, KHOA, BAI, KB, RA] = process.argv, A = {}; new Function('window', fs.readFileSync(path.join(goc, DL), 'utf8'))({ App: A });
 const S = A.COURSE_SESSIONS[KHOA].find((x) => x.id === BAI), L = [], p = (x) => L.push(x, ''), LET = 'ABCDEFGH';
@@ -30,8 +30,8 @@ function cau(q, sau) {
   an.forEach((t) => p(`**Ẩn, hiện sau khi ${sau || 'làm xong'}:** ${e(t)}`));
 }
 function video(q) {
-  const kb = {}; let k = null; fs.readFileSync(path.join(goc, KB), 'utf8').split('\n').forEach((d) => { const m = /^== (\w+)/.exec(d); if (m) return (kb[k = m[1]] = []); if (!k || /^(cảnh|hình|tranh)/.test(d) || !d.trim()) return; kb[k].push(d.replace(/\{\w:([^}]*)\}/g, '$1').replace(/\[\[|\]\]/g, '').replace(/^\+[vx]? ?/, 'Trên bảng: ').replace(/^bảng:/, 'Bảng:')); });
-  q.segs.forEach((s) => { const nh = /^n\d+[a-l]$/.test(s.id); p(`#### ${nh ? 'Nhánh giảng lại' : 'Đoạn ' + s.id.slice(1)}: ${e(s.name)}`); if (nh) p('Chỉ hiện sau khi học viên trả lời, theo đúng đáp án đã chọn.');
+  const kb = {}; let k = null; KB.split(',').map((f) => fs.readFileSync(path.join(goc, f), 'utf8')).join('\n').split('\n').forEach((d) => { const m = /^== (\w+)/.exec(d); if (m) return (kb[k = m[1]] = []); if (!k || /^(cảnh|hình|tranh|soi|chỉ)/.test(d) || !d.trim()) return; kb[k].push(d.replace(/\{\w:([^}]*)\}/g, '$1').replace(/\[\[|\]\]/g, '').replace(/^\+[vx]? ?/, 'Trên bảng: ').replace(/^bảng:/, 'Bảng:').replace(/^đề:.*/, 'Hiện trang đề thi, phóng to phần đang giảng').replace(/^tô:/, 'Tô màu trên đề:')); });
+  q.segs.forEach((s) => { const nh = /^[nd]\d+[a-l]$/.test(s.id); p(`#### ${nh ? 'Nhánh giảng lại' : 'Đoạn ' + s.id.slice(1)}: ${e(s.name)}`); if (nh) p('Chỉ hiện sau khi học viên trả lời, theo đúng đáp án đã chọn.');
     (kb[s.id] || []).forEach((d) => { const m = /^(cam|đào|dâu)[^:]*:\s*(.*)$/.exec(d); p(m ? `Bé ${m[1][0].toUpperCase() + m[1].slice(1)}: ${e(m[2].replace(' = ', ' Phụ đề: '))}` : `- ${e(d)}`); }); if (s.ask) { p('**Video dừng, hỏi:**'); cau(s.ask, 'trả lời'); } });
 }
 p(`Đủ nội dung nửa Speaking của bài. Chỗ không ghi “Ẩn” là hiện sẵn. Chỗ [viết thêm, chờ duyệt] không có trong handout. Đáp án “nhận thêm” gồm cả từ handout cho phép và từ thêm để không chấm oan, cũng cần duyệt.`);

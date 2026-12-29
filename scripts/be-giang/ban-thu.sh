@@ -6,4 +6,4 @@ for f in $(grep -o 'src="src/js/[^"?]*' dev.html | sed 's/src="//'); do printf '
 npx --yes esbuild@0.28.2 "$R/app.src.js" --minify --target=es2019 --legal-comments=none --log-level=error --outfile="$R/app.js"; rm "$R/app.src.js"
 npx --yes esbuild@0.28.2 src/css/app.css --minify --log-level=error --outfile="$R/app.css"
 node -e 'const fs=require("fs");let h=fs.readFileSync("dev.html","utf8"),n=0;h=h.replace(/<script src="src\/js\/[^>]*><\/script>\n?/g,()=>n++?"":"<script src=\"app.js\"></script>\n").replace(/src\/css\/app\.css\?v=\d+/g,"app.css").replace(/<title>[^<]*/,"<title>Bản thử TOEIC S+W 2, Bài 2").replace(/<script src="content-data\.js[^>]*><\/script>/,"");fs.writeFileSync(process.argv[1]+"/index.html",h)' "$R"
-for d in assets/*; do [ "$d" = assets/toeic ] || cp -r "$d" "$R/assets/"; done; cp -r assets/toeic/sw2-b2 "$R/assets/toeic/"; [ -f assets/toeic/be-sw2-b2-noi.mp4 ] && cp assets/toeic/be-sw2-b2-noi.mp4 "$R/assets/toeic/"; true
+for d in assets/*; do [ "$d" = assets/toeic ] || cp -r "$d" "$R/assets/"; done; cp -r assets/toeic/sw2-b2 "$R/assets/toeic/"; cp assets/toeic/be-sw2-b2-*.mp4 "$R/assets/toeic/"

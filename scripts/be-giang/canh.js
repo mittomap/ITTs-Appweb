@@ -168,10 +168,43 @@
     const X = (B.tranh && (thu(false, false, 64, 52, 0, 490) || thu(false, false, 64, 52, 0, 450) || thu(false, false, 64, 52) || thu(false, true, 52, 48) || thu(false, false, 50, 46))) || (!B.tranh && ((hv && thu(false, false, 68, 48)) || thu(!!hv, false, 68, 48) || thu(false, false, 60, 46, 1))); if (!X) throw new Error('Bảng "' + B.title + '" nhiều chữ quá, tách bớt sang bảng khác'); return X;
   }
 
+  /* ---------- Trang đề thi ---------- */
+  /* Chữ y như bản in: xếp chữ theo từ, mỗi từ nhớ vị trí trong khối để tô màu và gạch theo lời đọc */
+  const DX = 36, DY = 22, DW = 1208, DH = 540;
+  function xepKhoi(k, z, R) {
+    const o = [], f = (w) => { g.font = `${k.nghieng ? 'italic ' : ''}${w} ${z}px ${F}`; }; let x = 0, h = 0;
+    const dat = (s, off, w) => { let i = 0; s.split(/(?<= )/).forEach((q) => { f(w); const a = g.measureText(q.trimEnd()).width, b = g.measureText(q).width; if (x + a > R && x) { x = 0; h++; } o.push({ s: q, off: off < 0 ? -1 : off + i, x, h, w, a, b }); x += b; i += q.length; }); };
+    if (k.b) dat(k.b + ' ', -1, 700); dat(k.x, 0, 500); return { o, n: h + 1 };
+  }
+  function veKhoi(k, K, x, y, z, to, doc) {
+    const V = to.map((c) => [k.x.indexOf(c), c.length]).filter((v) => v[0] >= 0), mau = k.nghieng ? '#6B4E7A' : INK, hg = z * 1.42;
+    /* nền các cụm được tô: nối liền theo từng hàng */
+    V.forEach(([a, n]) => { for (let h = 0; h < K.n; h++) { let l = 1e9, r = -1; K.o.forEach((q) => { if (q.h !== h || q.off < 0) return; const i = Math.max(a, q.off), j = Math.min(a + n, q.off + q.s.trimEnd().length); if (j <= i) return; g.font = `${k.nghieng ? 'italic ' : ''}${q.w} ${z}px ${F}`; l = Math.min(l, q.x + g.measureText(q.s.slice(0, i - q.off)).width); r = Math.max(r, q.x + g.measureText(q.s.slice(0, j - q.off)).width); }); if (r > 0) { g.fillStyle = '#E3D6FF'; rr(x + l - z * 0.12, y + h * hg - z * 0.92, r - l + z * 0.24, z * 1.24, z * 0.22); g.fill(); } } });
+    if (doc) K.o.forEach((q) => { if (q.off < 0) return; const p = doc[0] + doc[1] * doc[2], i = Math.max(doc[0], q.off), j = Math.min(p, q.off + q.s.length); if (j <= i) return; g.fillStyle = 'rgba(255,184,0,.95)'; const l = q.b * (i - q.off) / q.s.length, r = Math.min(q.x + q.b * (j - q.off) / q.s.length, q.x + q.b); rr(x + q.x + l, y + q.h * hg + z * 0.18, r - q.x - l, z * 0.12, z * 0.05); g.fill(); });
+    g.fillStyle = mau; g.textBaseline = 'alphabetic'; K.o.forEach((q) => { g.font = `${k.nghieng ? 'italic ' : ''}${q.w} ${z}px ${F}`; g.fillText(q.s, x + q.x, y + q.h * hg); });
+  }
+  function trangDe(t, B, N) {
+    const E = B.de, s = cuoi(B.buoc, t) || B.buoc[0], tr = B.buoc[B.buoc.indexOf(s) - 1], en = N && N.chunks.find((x) => x.lang === 'en' && t >= x.t && t < x.t1);
+    const doc = (k) => { if (!en) return null; const ch = (a) => { let n = '', V = []; for (let i = 0; i < a.length; i++) if (chuan(a[i])) { n += chuan(a[i]); V.push(i); } return [n, V]; }, [n, V] = ch(k.x), [c] = ch(en.text), i = c ? n.indexOf(c) : -1; return i < 0 ? null : [V[i], V[i + c.length - 1] + 1 - V[i], kep((t - en.t) / Math.max(0.25, en.t1 - en.t - 0.1))]; };
+    const giay = (m) => { g.save(); g.shadowColor = 'rgba(90,60,30,.22)'; g.shadowBlur = 24; g.shadowOffsetY = 8; rr(DX, DY, DW, DH, 18); g.fillStyle = m; g.fill(); g.restore(); };
+    giay('#FFFFFF'); g.save(); rr(DX, DY, DW, DH, 18); g.clip(); g.globalAlpha = em((t - B.t) / 0.3);
+    /* cả trang */
+    if (!B.P) { let z = 32; for (; z > 20; z--) { const R = DW - 96, K = E.khoi.map((k) => xepKhoi(k, z, R)); let y = DY + 74; const Y = K.map((k, i) => { y += z * (E.khoi[i].tren ? 2.6 : i ? 1.1 : 1.5); const c = y; y += (k.n - 1) * z * 1.42 + z * 0.75; return c; }); B.P = { z, K, Y }; if (y < DY + DH - 4) break; } }
+    const P = B.P, soi = s.soi.length, u = em((t - s.t) / 0.45), cu = tr ? tr.soi.length : 0;
+    g.fillStyle = '#24523A'; g.font = `700 46px ${F}`; g.textBaseline = 'alphabetic'; g.fillText(E.title, DX + 48, DY + 68);
+    E.khoi.forEach((k, i) => { const y = P.Y[i]; if (s.chi.includes(i + 1)) { g.save(); g.globalAlpha *= tr && tr.chi.includes(i + 1) ? 1 : u; g.fillStyle = '#FFF0C9'; const a = y - P.z * (k.tren ? 2.5 : 1.12); rr(DX + 32, a, DW - 64, y + (P.K[i].n - 1) * P.z * 1.42 + P.z * 0.45 - a, 12); g.fill(); g.restore(); } if (k.tren) { g.fillStyle = INK; g.font = `700 ${P.z}px ${F}`; g.fillText(k.tren, DX + 48, y - P.z * 1.45); } veKhoi(k, P.K[i], DX + 48, y, P.z, soi ? [] : s.to, soi ? null : doc(k)); });
+    g.restore();
+    /* phóng to một, hai khối: tờ giấy lớn trượt lên từ đúng chỗ khối đó */
+    if (soi || cu) {
+      const Q = soi ? s : tr, key = Q.soi.join(), L = Q.soi.map((n) => E.khoi[n - 1]), G = (B.G = B.G || {}); if (!G[key]) for (let z = 58; z >= 34; z -= 2) { const K = L.map((k) => xepKhoi(k, z, DW - 110)), cao = K.reduce((n, k) => n + k.n * z * 1.42, 0) + (L.length - 1) * z * 0.5; G[key] = { z, K, cao }; if (cao < DH - 60) break; }
+      const X = G[key], doiKhoi = soi && (!cu || tr.soi.join() !== key), v = soi ? (doiKhoi ? u : 1) : 1 - u; g.save(); g.globalAlpha = v; const y0 = P.Y[Q.soi[0] - 1], k = 0.6 + 0.4 * v; g.translate(DX + DW / 2, y0 + (DY + DH / 2 - y0) * v); g.scale(k, k); g.translate(-DX - DW / 2, -DY - DH / 2); giay('#FFFEFB'); let y = DY + (DH - X.cao) / 2 + X.z * 1.0; L.forEach((b, i) => { veKhoi(b, X.K[i], DX + 55, y, X.z, Q.to, doc(b)); y += X.K[i].n * X.z * 1.42 + X.z * 0.5; }); g.restore();
+    }
+  }
+
   /* Cảnh lớp: bảng và giảng viên */
   function day(t, S, C, N, Nc) {
-    lop(); let B = cuoi(D.board, t); if (B && B.t < S.t - 0.001) { const cha = S.kind ? D.seg[D.seg.map((x) => !x.kind && x.t < S.t).lastIndexOf(true)] : null, sau = cha && D.seg[D.seg.indexOf(cha) + 1]; B = cha ? cuoi(D.board, sau.t - 0.04) : null; } const t0 = S.t, u = t - t0, chi = { x: 0, y: 0, m: 0 };
-    if (B) {
+    let B = cuoi(D.board, t); const deN = B && B.de && B.t >= S.t - 0.001; if (deN) { g.fillStyle = { cam: '#FFE9D3', dao: '#FFE3E8', dau: '#FFE0DB' }[D.gv]; g.fillRect(0, 0, W, H); trangDe(t, B, N); } else lop(); if (B && B.t < S.t - 0.001) { const cha = S.kind ? D.seg[D.seg.map((x) => !x.kind && x.t < S.t).lastIndexOf(true)] : null, sau = cha && D.seg[D.seg.indexOf(cha) + 1]; B = cha ? cuoi(D.board, sau.t - 0.04) : null; } const t0 = S.t, u = t - t0, chi = { x: 0, y: 0, m: 0 };
+    if (B && !B.de) {
       const vao = kep((t - B.t) / 0.3), X = B.X || (B.X = xep(B)), en = N && N.chunks.find((x) => x.lang === 'en' && t >= x.t && t < x.t1), kh = en && khop(B, en.text); g.save(); rr(BX, BY, BW, BH, 16); g.clip();
       g.globalAlpha = em(vao); g.fillStyle = INK; X.tieu.forEach((l, i) => { font(X.z0, 700); g.fillText(l, BX + 42 - (1 - em(vao)) * 26, BY + 68 + i * 54); }); g.globalAlpha = 1;
       g.strokeStyle = { cam: '#FF8A3D', dao: '#F08A9B', dau: '#E5384A' }[D.gv]; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(BX + 44, X.y0); g.lineTo(BX + 44 + 120 * em((t - B.t - 0.1) / 0.4), X.y0); if (t > B.t + 0.1) g.stroke();
@@ -187,15 +220,15 @@
       g.restore();
     }
     const noi = !!N, xuc = Nc ? Nc.xuc : 'chao', mo = noi ? ENV(N.who, t) : 0, nhay = S.kind === 'ok' && u < 1.1 ? Math.abs(Math.sin(u / 1.1 * TAU)) : 0;
-    be({ be: D.gv, x: 1068, y: 628, s: 292, t, noi, mo, tron: TRON(t), xuc: noi || t - Nc.t1 < 1.2 ? xuc : xuc === 'buon' ? '' : xuc, mat: chi.m > 0.3 ? [-1, kep((chi.y - 380) / 260, -1, 1)] : [Math.sin(t * 0.7) * 0.25, 0], tay: chi.m > 0 ? [chi.x + 6, chi.y, chi.m] : null, vay: noi && xuc === 'chao' && t - Nc.t < 2.2, hoan: S.kind === 'ok' && u < 1.6, nghiCam: xuc === 'nghi' && chi.m <= 0, nghieng: S.kind === 'no' && u < 1.3 ? Math.sin(u / 1.3 * Math.PI) * 0.1 : xuc === 'nghi' ? 0.05 : 0, nhay });
+    be({ be: D.gv, x: deN ? 1150 : 1068, y: deN ? 706 : 628, s: deN ? 158 : 292, t, noi, mo, tron: TRON(t), xuc: noi || t - Nc.t1 < 1.2 ? xuc : xuc === 'buon' ? '' : xuc, mat: chi.m > 0.3 ? [-1, kep((chi.y - 380) / 260, -1, 1)] : [Math.sin(t * 0.7) * 0.25, 0], tay: chi.m > 0 ? [chi.x + 6, chi.y, chi.m] : null, vay: noi && xuc === 'chao' && t - Nc.t < 2.2, hoan: S.kind === 'ok' && u < 1.6, nghiCam: xuc === 'nghi' && chi.m <= 0, nghieng: S.kind === 'no' && u < 1.3 ? Math.sin(u / 1.3 * Math.PI) * 0.1 : xuc === 'nghi' ? 0.05 : 0, nhay });
     if (S.kind === 'ok') phaohoa(t, t0, ['#FF8A3D', '#FFD43B', '#22A447', '#4DABF7', '#E64980']);
     /* nhãn câu trả lời của học viên */
     if (S.tag) { const q = nay(u / 0.5), z = 43, L = can(S.tag, z, 290, 700); font(z, 700); const w = Math.max(...L.map((l) => g.measureText(l).width)) + 92, h = L.length * 52 + 22, x = Math.min(1074, W - 16 - w / 2), y = 300 - h; g.save(); g.translate(x, y + h / 2); g.scale(q, q); g.translate(-w / 2, -h / 2); g.shadowColor = 'rgba(80,50,20,.18)'; g.shadowBlur = 14; g.shadowOffsetY = 4; rr(0, 0, w, h, 32); g.fillStyle = '#fff'; g.fill(); g.shadowColor = 'transparent'; g.translate(40, h / 2); g.fillStyle = S.kind === 'ok' ? '#22A447' : '#E03131'; g.beginPath(); g.arc(0, 0, 20, 0, TAU); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); if (S.kind === 'ok') { g.moveTo(-8, 1); g.lineTo(-2, 7); g.lineTo(9, -7); } else { g.moveTo(-7, -7); g.lineTo(7, 7); g.moveTo(7, -7); g.lineTo(-7, 7); } g.stroke(); g.fillStyle = INK; font(z, 700); L.forEach((l, i) => g.fillText(l, 34, (i - (L.length - 1) / 2) * 52 + 15)); g.restore(); }
-    phude(t, N);
+    phude(t, N, deN);
   }
   /* Lời đang nói, tiếng Anh in đậm */
-  function phude(t, N) {
-    if (!N) return; const P = N.pd.find((x) => t >= x.t && t < x.t1) || N.pd[N.pd.length - 1];
+  function phude(t, N, deN) {
+    if (!N) return; const P = N.pd.find((x) => t >= x.t && t < x.t1) || N.pd[N.pd.length - 1]; if (deN && /^\[\[[^\]]*\]\]$/.test(P.x)) return; /* đang đọc nguyên văn trên trang đề: đã có vạch vàng chạy theo chữ, không in lại */
     if (!P.h) { let en = 0; const tu = []; P.x.split(/(\[\[|\]\])/).forEach((x) => { if (x === '[[') en = 1; else if (x === ']]') en = 0; else x.split(/(?<= )/).forEach((w) => w && tu.push({ en, x: w })); });
       const xep2 = (z, R) => { const H = [[]]; let w = 0; tu.forEach((q) => { font(z, q.en ? 700 : 500); const a = g.measureText(q.x).width, b = g.measureText(q.x.trimEnd()).width; if (w + b > R && w) { H.push([]); w = 0; } H[H.length - 1].push({ en: q.en, x: q.x, w: a, l: w }); w += a; }); return H; }; let z = 50; while (z > 38 && xep2(z, 850).length > 2) z--; P.z = z; P.h = xep2(z, 850); if (P.h.length === 2) for (let R = 840; R > 300; R -= 20) { const H = xep2(z, R); if (H.length > 2) break; P.h = H; } } /* hai hàng dài gần bằng nhau, không để một chữ rơi xuống */
     const z = P.z, W1 = Math.max(...P.h.map((r) => r[r.length - 1].l + r[r.length - 1].w)), hg = z * 1.2, h = P.h.length * hg + 16, x0 = BX + BW / 2, y0 = Math.min(646 - h / 2, 712 - h); g.save(); rr(x0 - W1 / 2 - 24, y0, W1 + 48, h, 26); g.fillStyle = 'rgba(31,36,48,.88)'; g.fill(); g.textBaseline = 'alphabetic';

@@ -4,19 +4,18 @@ video: be-sw2-b2-noi
 giảng viên: cam
 
 == n1 | Xem một câu trả lời đủ ý
-bảng: Câu 5, 6: nói 15 giây
-+ How often do you drink coffee,
-+ {k:and} where do you usually drink it?
-cam chào: Chào bạn. Câu 5 và câu 6, mỗi câu bạn có 15 giây để nói. Đây là một đề. [[How often do you drink coffee, and where do you usually drink it?]]
-cam: Nhiều bạn nói đúng một câu rồi im, còn dư hơn mười giây. Bạn nghe mình trả lời nhé.
+đề: quan
+soi: 3
+cam chào: Mình gặp lại đề về chỗ ăn uống. [[How many restaurants are near your home, and which one do you like best?]]
+cam: Câu 5 này có hai vế, và bạn có 15 giây để nói. Nhiều bạn nói đúng một câu rồi im, còn dư hơn mười giây. Bạn nghe mình trả lời nhé.
 bảng: Câu trả lời mẫu
-+ I drink coffee twice a day.
-cam: [[I drink coffee twice a day.]]
-+ I usually drink it at my desk in the morning.
-cam: [[I usually drink it at my desk in the morning.]]
++ There are about ten restaurants near my home.
+cam: [[There are about ten restaurants near my home.]]
++ I like the small Italian place on the corner best.
+cam: [[I like the small Italian place on the corner best.]]
 bảng: Câu thứ ba
-+ After lunch, I go to a café with a coworker because we like to have a short break.
-cam: [[After lunch, I go to a café with a coworker because we like to have a short break.]]
++ The pizza is delicious, and the prices are reasonable.
+cam: [[The pizza is delicious, and the prices are reasonable.]]
 cam nghĩ: Đề hỏi hai điều. Trong ba câu đó, câu nào là chi tiết thêm?
 
 == n1a | Ba câu, ba việc | ok | Bạn chọn đúng
@@ -24,51 +23,24 @@ bảng: Ba câu, ba việc
 + 1. {k:Trả lời thẳng}
 + 2. {k:Vế còn lại}
 + 3. {k:Thêm một chi tiết}
-cam mừng: Đúng rồi. Câu một trả lời thẳng. Câu hai trả lời vế còn lại. Câu ba thêm một chi tiết: đi với ai và vì sao.
+cam mừng: Đúng rồi. Câu một trả lời thẳng. Câu hai trả lời vế còn lại. Câu ba thêm một chi tiết: bánh ngon, giá hợp lý.
 
 == n1b | Hai câu đầu trả lời đề, câu ba mới là chi tiết | no | Bạn chọn chưa đúng
 bảng: Đề hỏi hai điều
-+ {k:How often}: twice a day
-+ {k:Where}: at my desk
-cam: Đề hỏi bao lâu một lần và uống ở đâu. Hai câu đầu trả lời đúng hai điều đó.
++ {k:How many}: about ten
++ {k:Which one}: the Italian place
+cam: Đề hỏi có bao nhiêu nhà hàng, và bạn thích nhà hàng nào nhất. Hai câu đầu trả lời đúng hai điều đó.
 bảng: Ba câu, ba việc
 + 1. {k:Trả lời thẳng}
 + 2. {k:Vế còn lại}
 + 3. {k:Thêm một chi tiết}
-cam: Câu nói về quán cà phê mới là chi tiết thêm. Đề không hỏi đi với ai và vì sao, nhưng nói thêm thì câu trả lời đủ dài.
-
-== n2 | Đếm xem đề có mấy vế
-bảng: Đề có mấy vế?
-+ {k:How often} do you drink coffee,
-+ {k:and where} do you usually drink it?
-cam: Việc đầu tiên là đếm vế. Đề này hỏi bao lâu một lần, và uống ở đâu. Vậy là hai vế.
-+ Có {k:and}, hoặc có thêm {k:Why?} là hai vế
-cam: Dấu hiệu là chữ [[and]] nối thêm một câu hỏi nữa, hoặc chữ [[Why]] ở cuối đề. Thiếu một vế thì khó được điểm cao nhất.
-cam nghĩ: Bạn đếm thử một đề khác nhé.
-
-== n2a | Câu 5 chỉ có một vế | no | Bạn chọn câu 5
-bảng: Câu 5 chỉ có một vế
-+ {k:How often} do you listen to music?
-+ {k:Where} …, {k:and what device} …?
-cam: Câu 5 chỉ hỏi bao lâu một lần. Câu 6 mới có chữ [[and.]] Nghe ở đâu, và dùng thiết bị gì.
-
-== n2b | Câu 6 có hai vế | ok | Bạn chọn câu 6
-bảng: Câu 6 có hai vế
-+ {k:Where} do you usually listen to music,
-+ {k:and what device} do you use?
-cam mừng: Đúng rồi. Nghe ở đâu, và dùng thiết bị gì.
-
-== n2c | Câu 7 chỉ có một việc | no | Bạn chọn câu 7
-bảng: Câu 7 chỉ có một việc
-+ Describe a singer {k:or} a band …
-+ {k:Where} …, {k:and what device} …?
-cam: Câu 7 có chữ [[or,]] bạn chỉ cần tả một trong hai. Câu 6 mới có chữ [[and.]] Nghe ở đâu, và dùng thiết bị gì.
+cam: Câu nói về bánh pizza và giá mới là chi tiết thêm. Đề không hỏi, nhưng nói thêm thì câu trả lời đủ dài.
 
 == n3 | Mở đầu bằng chữ của đề
 bảng: Mở đầu bằng chữ của đề
 + How often {k:do you drink coffee}?
 + {k:I drink coffee} twice a day.
-cam: Giờ tới câu trả lời thẳng. Lấy lại chữ của đề, bỏ chữ [[do.]] Đề hỏi [[you,]] bạn trả lời bằng [[I,]] rồi thêm thông tin. [[I drink coffee twice a day.]]
+cam: Giờ mình tập câu trả lời thẳng. [[How often do you drink coffee?]] Lấy lại chữ của đề, bỏ chữ [[do.]] Đề hỏi [[you,]] bạn trả lời bằng [[I,]] rồi thêm thông tin. [[I drink coffee twice a day.]]
 bảng: Giữ đúng thì của đề
 + How long {k:have you lived} in your town?
 + {k:I've lived} in my town for ten years.
@@ -110,7 +82,7 @@ bảng: Thêm một chi tiết
 cam: Trả lời xong hai vế thì vẫn còn dư thời gian. Bạn thêm một chi tiết cho đủ 15 giây. Có bốn cách thêm như trên bảng.
 bảng: Dễ nhất là lý do
 + I go to a café with a coworker {k:because} we like to have a short break.
-cam: Dễ nhất là lý do. Câu ba lúc nãy cũng vậy. [[Because we like to have a short break.]] Nhớ là chi tiết phải nói tiếp đúng chuyện đề đang hỏi.
+cam: Dễ nhất là lý do. [[I go to a café with a coworker because we like to have a short break.]] Nhớ là chi tiết phải nói tiếp đúng chuyện đề đang hỏi.
 bảng: Đề này có một vế
 + How often do you use a bicycle?
 cam nghĩ: Có đề chỉ có một vế, như đề này. [[How often do you use a bicycle?]]
