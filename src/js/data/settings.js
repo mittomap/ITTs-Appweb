@@ -1113,6 +1113,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     { id: 'de:noi', name: 'Nói', text: 'Bấm nút micro để bắt đầu. Có giờ chuẩn bị thì app đếm giờ đó trước. Câu trả lời mẫu hiện sau khi nộp.', on: true },
     { id: 'part:strategy', name: 'Phần chiến lược', text: 'Đây là mẹo làm bài và cách chia thời gian cho dạng đề này. Đọc xong, bạn áp dụng ngay vào các câu luyện nhé.', on: true },
     { id: 'part:review', name: 'Phần Ôn tập', text: 'Phần này ôn lại những gì đã học ở các bài trước. Câu nào còn quên, bạn mở lại bài đó xem thêm.', on: true },
+    { id: 'part:task', name: 'Phần Task', text: 'Bạn dùng điều vừa học để làm một việc cụ thể: hỏi, giải thích hoặc thuyết phục người khác.', on: true },
     { id: 'part:production', name: 'Phần Production', text: 'Bạn tự nói hoặc tự viết bằng những gì vừa học, rồi so với bài mẫu và tự chấm.', on: true }
   ];
 

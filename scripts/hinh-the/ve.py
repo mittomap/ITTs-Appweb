@@ -277,6 +277,16 @@ H['land']=V(canh(430,290,1.25,R)+r(150,560,660,46,'#7E8793',6)+p('M190 583H260M3
 H['safely']=V(p('M330 150L330 330Q340 450 480 520Q620 450 630 330V150Q560 160 480 110Q400 160 330 150Z',G)+nha(480,290,.95)+c(630,480,56,W)+c(630,480,48,XB)+tich(630,484,1,W))
 H['organise']=V(ng(290,300,1.05,PU,'to','nu',tay='phai')+g(620,360,1,r(-150,-200,300,400,W,16,f'stroke="{N}" stroke-width="9"')+r(-60,-226,120,46,N,12)+''.join(r(-112,y-22,44,44,LB,8,f'stroke="{G}" stroke-width="6"')+tich(-90,y,.65)+p(f'M-40 {y}H110',s=GR,w=12) for y in(-110,-30,50))+r(-112,108,44,44,LB,8,f'stroke="{GR}" stroke-width="6"')+p('M-40 130H70',s=GR,w=12)))
 H['downstairs']=V(p('M300 200L480 90L660 200Z',R)+r(320,200,320,420,'#F7EFE0',0,f'stroke="{N}" stroke-width="9"')+p('M320 400H640',s=N,w=11)+p('M350 610V566H396V522H442V478H488V434H530V402',s=DB,w=14)+ng(578,480,.4,S,'to')+p('M730 290V470M694 434L730 470L766 434',s=R,w=17))
+# ===== Bài 12 (Aptis B1 → B2 Cấp tốc): sự cố trong phòng thi =====
+mhinh=lambda x,y,k,trong,f=LB:g(x,y,k,r(-230,-170,460,300,N,24)+r(-206,-146,412,252,f,10)+r(-24,130,48,62,'#8A93A0')+r(-110,186,220,24,'#8A93A0',10)+trong)
+cam=lambda x,y,q=54:c(x,y,q,'none',f'stroke="{R}" stroke-width="16"')+p(f'M{x-q*.7} {y-q*.7}L{x+q*.7} {y+q*.7}',s=R,w=16)
+tnghe=lambda k=1:g(0,0,k,p('M-66 4C-72 -104 72 -104 66 4',s=N,w=17)+r(-86,-16,34,66,R,14)+r(52,-16,34,66,R,14))
+H['no-sound']=V(ng(350,300,1.2,G,'buon',them=tnghe())+g(660,290,1,p('M-70 -34H-26L32 -84V84L-26 34H-70Z',N,N,10)+p('M70 -44L148 44M148 -44L70 44',s=R,w=20)))
+H['screen-frozen']=V(mhinh(480,310,1.35,bong_t(0,-20,74)+bong_t(-150,-94,28)+bong_t(150,-94,28)+bong_t(-150,56,28)+bong_t(150,56,28),'#3F86C4'))
+H['mic-not-recording']=V(g(400,330,1,r(-70,-200,140,250,'#6B7280',70)+p('M-52 -120H52M-52 -70H52M-52 -20H52',s=GR,w=9)+p('M-120 -40C-120 150 120 150 120 -40',s=N,w=18)+p('M0 104V200M-84 206H84',s=N,w=20))+cam(660,330,92))
+H['help-me-please']=V(mhinh(300,360,.8,t(0,30,150,'!',R))+ng(640,290,1.05,Y,'buon','nu',tay='len')+bt(700,110,150,120,'?',88,R,N,'700 250'))
+H['raise-my-hand']=V(ng(480,270,1.2,XB,'cuoi',tay='chi')+r(240,520,480,24,BR,8)+r(270,544,28,90,DB)+r(662,544,28,90,DB)+sao(690,190,30))
+H['lose-time']=V(c(400,350,190,W,f'stroke="{N}" stroke-width="18"')+p('M400 350L400 160A190 190 0 0 1 590 350Z','#F9C9C4')+p('M400 350V220M400 350H500',s=N,w=16)+c(400,350,16,N)+''.join(p(f'M400 {180}V{200}',s=N,w=9,e=f'transform="rotate({a} 400 350)"') for a in range(0,360,30))+p('M690 210Q800 290 720 410',s=R,w=18)+p('M756 372L716 418L700 358',s=R,w=18)+t(740,540,84,'?',R))
 if __name__ == '__main__':
     if len(sys.argv) < 2: sys.exit(__doc__)
     O = os.path.abspath(sys.argv[1]); os.makedirs(O, exist_ok=True)
