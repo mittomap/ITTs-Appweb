@@ -14,6 +14,7 @@ let bad = 0; const ok = (c, t, x) => { if (!c) { bad++; console.log('✗', t, x 
   for (const c of khoa) {
     if (chi && !chi.split(',').includes(c)) continue; if (!await p.evaluate((c) => !!App.findCourse(c), c)) continue;
     const r = await p.evaluate(async (c) => {
+      App.courseAccess = () => 'on'; /* lớp Cấp tốc không nằm trong gói demo: mở để quét đủ mọi bài */
       const out = { man: 0, cau: 0, loi: [] }, S = App.sessionsOf(c), d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;top:0;width:1280px'; document.body.appendChild(d);
       const bam = (j) => d.querySelector(`[data-jump="${j}"]`).click();
       for (const s of S) {
