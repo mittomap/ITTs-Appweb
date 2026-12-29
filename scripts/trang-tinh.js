@@ -11,8 +11,7 @@ Object.entries(D.trang).forEach(([k, v]) => { P[k] = { t: v[0], d: v[1], a: v[2]
 /* Khóa, đề: lấy từ dữ liệu gốc */
 const w = { App: {} }; w.window = w; vm.createContext(w);
 const src = (f) => { try { vm.runInContext(fs.readFileSync(path.join(R, 'src/js/data', f), 'utf8'), w); } catch (e) { console.error('trang-tinh: không đọc được ' + f + ': ' + e.message); process.exit(1); } };
-const dev = fs.readFileSync(path.join(R, 'dev.html'), 'utf8');
-[...dev.matchAll(/src="src\/js\/data\/((?!settings|guidebook|admin-tour|chu-cu|assist)[\w-]+\.js)/g)].forEach((m) => src(m[1]));
+require('./khung.js').THU_TU.app.map((f) => f.match(/^src\/js\/data\/((?!settings|guidebook|admin-tour|chu-cu|assist)[\w-]+\.js)$/)).filter(Boolean).forEach((m) => src(m[1]));
 const A = w.App, SK = { core: 'core', reading: 'doc', listening: 'nghe', writing: 'viet', speaking: 'noi', mixed: 'tong-hop' };
 const de = (id, pr) => (new RegExp('^' + pr + '-\\d+$').test(id) ? 'de-' + id.slice(pr.length + 1) : id), og = (ex) => ({ VSTEP: 'og-vstep.jpg', APTIS: 'og-aptis.jpg', TOEIC: 'og-toeic.jpg' }[ex || 'VSTEP']); /* đề không ghi kỳ thi là VSTEP */
 const EX = [...new Set((A.COURSES || []).map((c) => c.exam).filter(Boolean))];
@@ -32,7 +31,7 @@ const M1 = (s0.ITTS_CONTENT || {}).MODULES || {}, TAM = new Set();
 ['modules.js', 'modules2.js'].forEach((f) => { for (const m of fs.readFileSync(path.join(R, 'src/js/views', f), 'utf8').matchAll(/\b(\w+): \{ id: '\1'[^\n]*?href: '#\/(module\/[\w-]+)'([^\n]*)/g)) { const x = M1[m[1]]; if (x && 'tam' in x ? x.tam : /\btam: true/.test(m[3])) TAM.add(m[2]); } });
 Object.entries(Object.assign({}, R0.seo, R1.seo)).forEach(([k, v]) => { const p = k; if (!P[p]) { console.error('trang-tinh: RULES.seo có trang không tồn tại: ' + k); process.exit(1); }
   if (!TAM.has(p)) SEO[p] = v; if (v && v[0]) { P[p].t = v[0]; P[p].d = v[1] || P[p].d; P[p].du = 1; } });
-fs.writeFileSync(path.join(R, 'dist/seo.json'), JSON.stringify({ googleOn: (R1.googleOn == null ? R0.googleOn : R1.googleOn) === true, seo: SEO }) + '\n');
+const seo = { googleOn: (R1.googleOn == null ? R0.googleOn : R1.googleOn) === true, seo: SEO };
 
 /* Đoạn nạp app: lấy trang gốc mới nhất rồi vẽ vào chính địa chỉ này */
 const boot = (goc, trang) => `<script>
@@ -50,7 +49,12 @@ const boot = (goc, trang) => `<script>
 })();
 </script>`;
 const CSS = '<style>:root{color-scheme:only light}body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.6 Lexend,system-ui,sans-serif;color:#1f2430;background:#faf8f6;text-align:center}main{padding:24px}h1{font-size:22px;margin:0 0 6px}p{margin:0 0 18px;color:#5d6472}a{display:inline-block;padding:11px 20px;border-radius:999px;background:#b3202c;color:#fff;text-decoration:none;font-weight:600}</style>';
-const the = (p, x) => { const t = p && !x.du ? x.t + ' · The Tutors' : x.t, d = x.d || D.moTa, u = GOC + (p ? p + '/' : ''), a = D.anh + (x.a || 'og-trang-chu.jpg');
+const dau = (p, x) => ({ t: p && !x.du ? x.t + ' · The Tutors' : x.t, d: x.d || D.moTa, a: D.anh + (x.a || 'og-trang-chu.jpg'), c: p ? p + '/' : '' });
+/* Tiêu đề, mô tả, ảnh chia sẻ, địa chỉ chuẩn từng trang: bản Next lấy thẳng từ đây (next/scripts/chuan-bi.mjs), không đọc file html nào */
+module.exports = { seo, trang: Object.fromEntries(Object.entries(P).map(([p, x]) => [p, dau(p, x)])) };
+if (require.main !== module) return;
+fs.writeFileSync(path.join(R, 'dist/seo.json'), JSON.stringify(seo) + '\n');
+const the = (p, x) => { const { t, d, a, c } = dau(p, x), u = GOC + c;
   return `${ROBOTS}<title>${esc(t)}</title>
 <meta name="description" content="${esc(d)}">
 <link rel="canonical" href="${esc(u)}">

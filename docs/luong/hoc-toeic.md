@@ -19,10 +19,10 @@
 | Thứ | Ở đâu |
 |---|---|
 | Kỳ thi, 4 khóa, giới thiệu, lộ trình, cấu trúc đề | `src/js/data/toeic.js` (`toeic-450` ... `toeic-750`, `COURSES[].format = 'video'`) |
-| Nội dung bài học | `src/js/data/sessions-toeic-<mức>.js` (450: Bài 1 đến 6; 550, 650, 750: Bài 1); thêm file thì thêm vào `dev.html` |
+| Nội dung bài học | `src/js/data/sessions-toeic-<mức>.js` (450: Bài 1 đến 6; 550, 650, 750: Bài 1); thêm file thì thêm vào `src/thu-tu-ma.json` |
 | Trình phát, đường đi, chấm điểm, màn học | `src/js/views/tvideo.js` (`A.tv`); mô tả cấu trúc dữ liệu ở đầu file |
 | Nối vào hệ câu hỏi, bài học | `qt.js` (dạng `tvideo`, mã `VIDEO_BRANCH`), `next/man/bai-hoc/` (`KhungVideo` ở `ThanCau.tsx`; `khoaCau`, `X`, `gan1Video`, `xemLaiVideo` ở `may.ts`) |
-| Trang soạn | `src/admin/toeic.js` (`A.tvStudio`), nối vào `studio.js` qua biến `TV`; nạp trước `studio.js` trong `admin.html` |
+| Trang soạn | `src/admin/toeic.js` (`A.tvStudio`), nối vào `studio.js` qua biến `TV`; nạp trước `studio.js` (`src/thu-tu-ma.json`) |
 | Kiểu dáng | khối `tv-` cuối `app.css`; `st-tv*` cuối `studio.css` |
 | Chữ, luật | `settings.js`: `UI_TEXT.tv*`, `RULES.tvPass / tvOkSecs / tvNoSecs / tvBrSecs / tvLoop / tvCueSecs / tvBeat / tvBackSecs`, mẹo `kind:tvideo`; nhãn ô sửa ở `admin.js` |
 | Video bé giảng | `assets/toeic/be-*.mp4`, dựng từ kịch bản chữ `scripts/be-giang/kich-ban/*.txt`, xem mục "Bé giảng bài" |
@@ -102,7 +102,7 @@ Ba bé Cam, Đào, Dâu giảng thay cho video kênh khác. Miệng khớp tiế
 - Part 1, 2 chỉ in A, B, C, D; nộp bài rồi mới hiện chữ (lấy từ `tr`).
 - **Điểm ước lượng** (`scale: 1`): bảng `tsScaleL`, `tsScaleR` ở Chữ trên app, nội suy, hiện một khoảng (cộng trừ 25 điểm) và ghi rõ là ước lượng.
 - Đề không gắn khóa (`course: ''`): nằm nhóm Dùng chung trong trang soạn, nhóm "Cho mọi mục tiêu" ở trang Thi thử. Khách làm được theo `guestMocks`.
-- Thêm đề: chép `mock-toeic.js` thành file mới, đổi `id`, đường dẫn file nghe, thêm vào `dev.html`, chạy `de-nghe.py`.
+- Thêm đề: chép `mock-toeic.js` thành file mới, đổi `id`, đường dẫn file nghe, thêm vào `src/thu-tu-ma.json`, chạy `de-nghe.py`.
 - Kiểm: `node scripts/thi-toeic-test.js` (~20 giây; smoke-test tự gọi).
 
 Thêm điểm chạm nhanh ở trang soạn: mở video, xem tới chỗ cần hỏi, bấm **Thêm điểm chạm ở đây** (`cut()` tách đoạn tại đó).

@@ -12,7 +12,7 @@ const HANG = {
   'Tên gọi, cách bán': /^src\/js\/data\/(settings|goal|guidebook|admin-tour|assist|courses|chu-cu)\.js$|^scripts\/dong-bo-chung\.js$/,
   'Màn hình, nút, bố cục': /^next\/man\/(?!quan-tri\/)|^src\/css\/|^src\/js\/(app|util|tour|bubble|buddy|dialog|art|art-toeic|cuon|duong-buoi|navgrip|ngat-dong|titles|streak|tieng|doc-chon|guidebook|xem-video|report)\.js$|^src\/js\/views\/(hub|pages|notes)\.js$/,
   'Màn hình rộng, máy tính bảng, lề, cỡ hiển thị': /^src\/css\/|^src\/js\/(util|bubble|navgrip)\.js$|^src\/admin\/(admin|studio)\.css$|^next\/man\/nen\/Khung/,
-  'Trang quản trị, Cổng Mentor': /^src\/admin\/(?!man-qt)|^next\/man\/quan-tri\/|^admin\.html$|^src\/js\/data\/admin-tour\.js$|^src\/js\/(adminmode|liveedit|pv)\.js$/,
+  'Trang quản trị, Cổng Mentor': /^src\/admin\/(?!man-qt)|^next\/man\/quan-tri\/|^src\/js\/data\/admin-tour\.js$|^src\/js\/(adminmode|liveedit|pv)\.js$/,
   'Đường link': /^src\/js\/(routes|duong-dan|app)\.js$|^src\/dia-chi\.json$|^next\/app\/\((hoc-vien|quan-tri)\)\/|^next\/thanh-phan\/|^next\/lib\/trang\.ts$|^next\/app\/(layout|not-found)\.tsx$/,
   'Nội dung bài, đề, thêm bài học': /^src\/js\/(de-luyen|nguon|qt|qt-them|rich|rl|sessionsload|examclock|timing|ghi-am|soan-noi)\.js$|^src\/js\/data\/(sessions-|the-hinh|mock-|practice-|courses|roadmap|syllabus|vstep|toeic|chep|vtopics|wordpics|extra|nguon)|^src\/js\/views\/(lesson|practice|mix|mock|mock-a2|mock-sets|qbank|wbook|mistakes|tools|tvideo)\.js$|^scripts\/olms\/|^src\/admin\/(studio|toeic|qt-them|import-parse|kho)\.js$|^next\/man\/quan-tri\/(soan|kho)/,
   'Tài liệu, bài thầy giao': /homework\.js$|\/bai\.gs$|^next\/lib\/may-chu\/bai\.ts$|BaiGiao|bai-nop/,
@@ -24,7 +24,7 @@ const HANG = {
   'Nút liên hệ, form, landing, sự kiện đo lường, SEO': /^src\/dia-chi\.json$|^src\/admin\/mo-ban\.js$|^next\/lib\/may-chu\/google\.ts$|^next\/app\/(robots|sitemap)/,
   'Chính sách, điều khoản, thanh toán': /^src\/js\/hop-dong\.js$|^src\/js\/views\/checkout\.js$|^next\/man\/mua\/|\/(tk|order)\.gs$|^next\/lib\/may-chu\/(tai-khoan|don)\.ts$/,
   'Liên hệ': /^src\/js\/data\/settings\.js$/,
-  'Tính năng thêm, bỏ': /^src\/js\/data\/settings\.js$|^src\/admin\/(admin|mo-ban)\.js$|^dev\.html$|^admin\.html$/
+  'Tính năng thêm, bỏ': /^src\/js\/data\/settings\.js$|^src\/admin\/(admin|mo-ban)\.js$|^src\/thu-tu-ma\.json$/
 };
 /* Phần nền: không kéo theo màn nào cụ thể */
 const NEN = /^src\/js\/(content|mat-mang)\.js$|^src\/js\/data\/guidebook-shots\.js$|^src\/admin\/man-qt\.js$|^next\/man\/(index|sau)\.ts$|^next\/khach\//;

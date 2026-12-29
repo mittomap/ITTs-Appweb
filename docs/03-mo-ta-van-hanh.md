@@ -17,9 +17,9 @@
 ## 1. Cấu trúc thư mục
 
 ```
-index.html            App học viên, bản đóng gói (SINH RA bởi build, không sửa tay)
-dev.html              App học viên nạp từng file nguồn; thứ tự <script> ở đây là thứ tự đóng gói
-admin.html            Trang quản trị (nạp bản đóng gói app + src/admin/*)
+next/app/             Trang của app: mỗi địa chỉ một page.tsx (docs/luong/next-postgres.md)
+src/thu-tu-ma.json    Thứ tự nạp mã, cũng là thứ tự đóng gói
+index.html, admin.html, mentor.html, dev.html, 404.html, <trang>/index.html: bản tĩnh, dựng bằng node scripts/khung.js, KHÔNG nằm trong git
 content-data.js       Nội dung đã xuất bản từ admin (window.ITTS_CONTENT). {} = dùng nội dung gốc trong code
 version.json          Số phiên bản hiện tại; app chỉ đọc khi một gói tải lỗi (sessionsload.js), tester-that.js đọc để biết đúng bản
 sw.js                 Giữ bản app gần nhất trong máy để mất mạng vẫn mở được (viết tay, không sinh ra). Trang luôn hỏi mạng trước; file có số phiên bản mới lấy từ máy. Không đụng admin, mentor, version.json, âm thanh, video. Tắt: admin, ô "Mở được khi mất mạng" (`RULES.offline`), máy đã cài tự gỡ. Đăng ký ở `src/js/mat-mang.js`, chỉ chạy trên https
@@ -36,12 +36,12 @@ huong-dan/            Sổ tay hướng dẫn bằng ảnh (SINH RA bởi script
 docs/                 Tài liệu bàn giao này
 ```
 
-Toàn bộ code dùng chung một đối tượng `window.App` (viết tắt `A`). Mỗi file là một IIFE gắn thêm hàm / dữ liệu vào `A`. Không có bundler module: **thứ tự nạp trong `dev.html` quan trọng** (dữ liệu trước `content.js`, `content.js` trước `app.js`).
+Toàn bộ code dùng chung một đối tượng `window.App` (viết tắt `A`). Mỗi file là một IIFE gắn thêm hàm / dữ liệu vào `A`. Không có bundler module: **thứ tự nạp trong `src/thu-tu-ma.json` quan trọng** (dữ liệu trước `content.js`, `content.js` trước `app.js`).
 
 ## 2. Chạy trên máy
 
 ```bash
-python3 -m http.server 8000
+python3 scripts/may-chu.py 8000     # tự dựng trang html nếu chưa có
 # App:      http://localhost:8000/            (bản đóng gói)
 # Sửa lỗi:  http://localhost:8000/dev.html    (nạp từng file nguồn, không cần build)
 # Admin:    http://localhost:8000/admin.html
@@ -56,8 +56,8 @@ Sửa ở `src/` rồi xem bằng `dev.html`. Trước khi đăng phải build �
 ```
 
 Script làm:
-1. Lấy số phiên bản `V = date +%s`, thay mọi `?v=` trong `dev.html`, `admin.html`, `src/js/app.js`.
-2. Gộp các file `src/js/*` theo đúng thứ tự trong `dev.html`, nén thành `dist/app-<V>.js` (bản đủ, cho admin); nén CSS thành `dist/app-<V>.css`.
+1. Lấy số phiên bản `V = date +%s`, dựng `dev.html`, `admin.html` (`scripts/khung.js`), thay `?v=` trong `src/js/app.js`.
+2. Gộp các file `src/js/*` theo đúng thứ tự trong `src/thu-tu-ma.json`, nén thành `dist/app-<V>.js` (bản đủ, cho admin); nén CSS thành `dist/app-<V>.css`.
    Cho app học viên và Cổng Mentor: `scripts/chia-goi.js` chia thành nhiều gói (22/12/2026, để trang mở đầu nhẹ):
 
    | Gói | Có gì | Khi nào tải |
@@ -74,7 +74,7 @@ Script làm:
 
    Trang nào cần gói nào: `A.goiCan` trong `src/js/sessionsload.js`. Thiếu gói thì hiện màn chờ "Đang mở bài học…" rồi tự vẽ, mất mạng thì có nút Thử lại (chữ ở `UI_TEXT.lessonLoading`, `lessonLoadFail`, `lessonLoadRetry`; trang chỉ chờ mã màn hình, như Trang chủ, thì dùng `pageLoading`, `pageLoadFail`). Bản admin đã xuất bản và bản nháp vẫn đè lên nội dung tải sau (`A.contentLate`, `A.draftJoin` trong `content.js`). `dev.html`, `admin.html` nạp đủ ngay, không chia gói.
    **Thêm file JS:** mặc định vào gói đầu. Trang ít mở, file nặng thì kể tên trong `SAU` hoặc `HOC` của `chia-goi.js`, rồi chạy `node scripts/goi-test.js` (so từng trang với `dev.html`, thử mất mạng, bản nháp). Đo tốc độ: `node scripts/toc-do.js`.
-3. `scripts/trang-goi.js` sinh `index.html` từ `dev.html`, `mentor.html` từ `admin.html` (mỗi thẻ script có `onerror` tự tải lại một lần nếu file đóng gói không tồn tại). `index.html` kèm sẵn HTML màn mở đầu của khách (`src/man-dau.html`, `scripts/man-dau.js` chụp từ app vừa dựng; máy không có Playwright thì giữ bản đã lưu): khách thấy chữ và nút ngay, bấm sớm thì app tới sẽ bấm giúp. Khách, link `#/` mới dùng màn này.
+3. `scripts/trang-goi.js` sinh `index.html` từ `dev.html`, `mentor.html` từ `admin.html` (mỗi thẻ script có `onerror` tự tải lại một lần nếu file đóng gói không tồn tại). `index.html` kèm sẵn HTML màn mở đầu của khách (`src/man-dau.json`, `scripts/man-dau.js` chụp từ app vừa dựng; máy không có Playwright thì giữ bản đã lưu): khách thấy chữ và nút ngay, bấm sớm thì app tới sẽ bấm giúp. Khách, link `#/` mới dùng màn này.
 4. Ghi `version.json`.
 5. Xóa bản đóng gói (app, hv, hoc, sau, de, bai, admin, css, kể cả file mồ côi) cũ, chỉ giữ 5 bản gần nhất đã có trên `origin/main` cạnh bản vừa dựng (từ 28/12/2026, vì ảnh, file nghe OLMS đã chiếm khoảng 0,5 GB) để trang HTML cũ còn trong bộ nhớ đệm (Pages đệm 10 phút) vẫn tìm thấy file; `git add -A dist/` đưa cả việc xóa vào git. Trước 17/12/2026 giữ 2 ngày làm `dist/` lên 1841 file, 5,3 GB (giới hạn GitHub Pages 1 GB).
 
@@ -177,15 +177,15 @@ git checkout main && git pull origin main      # luôn kéo main ngay trước k
 python3 scripts/may-chu.py & node scripts/smoke-test.js
 git add -A && git commit -m "..."
 git push origin main
-git push origin main:claude/project-thread-hwxu91   # không bắt buộc nữa: CI tự đưa sau khi smoke test qua (mục 5a)
+scripts/dua-len-pages.sh            # đưa lên GitHub Pages kèm trang html; không chạy thì CI tự đưa sau khi smoke test qua (mục 5a)
 ```
 
 - **`.nojekyll` ở gốc repo** (22/12/2026): GitHub Pages đăng nguyên file, không chạy Jekyll. Trước đó một lượt đăng hỏng vì Jekyll gọi API GitHub đúng lúc máy chủ của họ lỗi. Đừng xóa file này.
-- **File đóng gói phải đi cùng trang HTML** (16/12/2026: một lần đẩy chỉ commit `admin.html`, `index.html`, `mentor.html` mà quên `dist/`, trang thật trỏ tới file không có, admin hiện "Trang quản trị chưa mở được" cho mọi người). Nay `build.sh` tự `git add` file đóng gói mới cùng các trang HTML; `smoke-test.js` báo FAIL nếu trang trỏ tới file `dist/` chưa có trong git. Nếu gộp main bị xung đột ở `admin.html`, `index.html`, `mentor.html`, `dev.html`, `version.json`: lấy bản nào cũng được rồi chạy lại `build.sh` (riêng `dev.html`, `admin.html`, `mentor.html` giữ danh sách `<script src="src/...">`: lấy bản có ĐỦ file mới của cả hai bên, thường là bản `main`, rồi thêm file của mình; lấy nhầm bản thiếu thì trang mới trắng).
-- **Gộp nhánh và `dist/`:** `.gitattributes` cấm git trộn nội dung `dist/`, `index.html`, `mentor.html`, `404.html`, `version.json` (git từng đoán bản dựng này là bản dựng kia đổi tên rồi chèn dấu xung đột vào trong, 23/12/2026). `build.sh` thấy bản dựng cũ nào còn dấu thì tự lấy lại bản lành.
+- **File đóng gói phải đi cùng trang HTML** (16/12/2026: một lần đẩy chỉ commit `admin.html`, `index.html`, `mentor.html` mà quên `dist/`, trang thật trỏ tới file không có, admin hiện "Trang quản trị chưa mở được" cho mọi người). Nay `build.sh` tự `git add` file đóng gói mới, trang html dựng theo đúng `version.json`; `smoke-test.js` báo FAIL nếu trang trỏ tới file `dist/` chưa có trong git. Gộp main bị xung đột ở `version.json`: lấy bản nào cũng được rồi chạy lại `build.sh`; ở `src/thu-tu-ma.json`: giữ đủ dòng của cả hai bên (thiếu thì build dừng); file html "deleted in main": chọn xóa.
+- **Gộp nhánh và `dist/`:** `.gitattributes` cấm git trộn nội dung `dist/`, `version.json` (git từng đoán bản dựng này là bản dựng kia đổi tên rồi chèn dấu xung đột vào trong, 23/12/2026). `build.sh` thấy bản dựng cũ nào còn dấu thì tự lấy lại bản lành.
 - **Bản nháp cũ phải mở được:** `smoke-test.js` mở admin với bản nháp lưu từ bản 15/12 (`scripts/fixtures/admin-draft-15-12.json`) và nhóm menu tên cũ. Không bao giờ hướng dẫn người dùng xóa nháp để sửa lỗi; thêm cài đặt mới thì code phải tự điền giá trị mặc định khi nháp cũ thiếu.
 - **GitHub Pages**: Settings › Pages › Deploy from branch `claude/project-thread-hwxu91`, thư mục gốc. Pages cho đệm khoảng 10 phút.
-- **Artifact app** (`LSCkJMtjztdv6jK8soFxGh`): đăng các file của bản đã gộp `main`: `index.html`, `admin.html`, `dev.html`, `404.html`, `content-data.js`, `version.json`, `assets/*`, `dist/app-<V>.*`, mọi `dist/*-<V>.js` mới (hv, hoc, sau, de, bai-*, admin), `src/**` (cần cho `dev.html` và admin).
+- **Artifact app** (`LSCkJMtjztdv6jK8soFxGh`): chạy `node scripts/khung.js`, đăng các file của bản đã gộp `main`: `index.html`, `admin.html`, `dev.html`, `404.html`, `content-data.js`, `version.json`, `assets/*`, `dist/app-<V>.*`, mọi `dist/*-<V>.js` mới (hv, hoc, sau, de, bai-*, admin), `src/**` (cần cho `dev.html` và admin).
 - **Ảnh, file nghe `assets/olms/` không đăng lên artifact** (hơn 14.000 file): trong bản đăng, đổi `"assets/olms/` thành `"https://mittomap.github.io/ITTs-Appweb/assets/olms/` ở các file `dist/*-<V>.js`, `src/js/data/*.js` (làm trên bản sao, không sửa repo).
 - **Artifact đầy** (tối đa 256 MB một bản, mỗi bản dựng khoảng 30 MB): mỗi lần đăng thì đưa các file `dist/*-<V cũ>` vào `remove`, chỉ giữ 2 đến 3 bản dựng mới nhất. Artifact báo file đã đổi từ lần đọc trước thì `read_file` các file đó, đối chiếu sha256 với `git show <mốc main>:<file>`; khớp một mốc đã gộp thì đăng tiếp được. Đăng báo quá 256 MiB thì gỡ (`remove`) bộ `dist/*-<V>` cũ nhất. File đăng phải nằm trong /home/user, không để ở /tmp.
 - **Artifact admin** (`3hkMLTCkHBXALd3whKPkYc`, khi có đổi admin): `index.html` = `admin.html` nhưng thay `src/admin/flag.js` bằng `src/admin/flag-standalone.js`; `app.html` = bản sao `index.html` của app (khung xem trước của trình soạn); kèm `dist/app-<V>.*`, `dist/hv|hoc|sau|de|bai-*-<V>.js` (khung xem trước `app.html` dùng), `content-data.js`, `assets/*`, `src/admin/*`.
@@ -199,7 +199,7 @@ Có 3 nơi chạy, mỗi nơi tự cập nhật khi đẩy `main` của repo tư
 | Nơi chạy | Repo, workflow | Mỗi lần đẩy `main` | Cần cài một lần |
 |---|---|---|---|
 | **Web giới thiệu** https://thetutors.edu.vn/ (Vercel) + bản dự phòng GitHub Pages | `itts-app-web-info`, `.github/workflows/dong-bo-app.yml` | Dựng trang → `kiem-tra.js` (mọi trang, khung xem trước Quản trị web) → đăng Vercel → mở thử tên miền thật (phải trả 200) → đăng Pages | 3 secret `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` trong repo web (README web, mục Triển khai tự động). Chưa có thì chỉ Pages cập nhật |
-| **App học viên + admin cũ** https://mittomap.github.io/ITTs-Appweb/ | `ITTs-Appweb`, `.github/workflows/ci.yml`, việc *Smoke test app* và *Cập nhật GitHub Pages* | `smoke-test.js` trên đúng bản đóng gói đã đẩy (máy tính + điện thoại, file `dist/` có trong git) → qua thì đưa commit sang `claude/project-thread-hwxu91` | Không cần gì |
+| **App học viên + admin cũ** https://mittomap.github.io/ITTs-Appweb/ | `ITTs-Appweb`, `.github/workflows/ci.yml`, việc *Smoke test app* và *Cập nhật GitHub Pages* | `smoke-test.js` trên đúng bản đóng gói đã đẩy (máy tính + điện thoại, file `dist/` có trong git) → qua thì `scripts/dua-len-pages.sh` dựng html, đưa sang `claude/project-thread-hwxu91` | Không cần gì |
 | **Nội dung khóa học từ OLMS** (vào app) | `ITTs-Appweb`, `.github/workflows/olms.yml` | Không theo lần đẩy: chạy 4:17 sáng mỗi ngày và nút Run workflow; kiểm đạt mới đẩy `main` + nhánh Pages (docs/06, mục "Nội dung lấy từ OLMS") | Hai ô bí mật `OLMS_USER`, `OLMS_PASS` |
 | **Bản Next.js + PostgreSQL** (`next/`) | `itts-appweb`, `ci.yml`, việc *Bản Next.js (PostgreSQL)* | Kiểm kiểu, đối chiếu máy chủ mới với `.gs`, thử nhập từ Sheet, build. Không chặn GitHub Pages. **Không tự lên Vercel:** chỉ đồng bộ sang khi anh nói "đồng bộ" hoặc "deploy" (docs/luong/next-postgres.md mục Repo bản chép) | Project Vercel, database, biến môi trường: docs/luong/next-postgres.md mục Đưa lên lần đầu |
 | **Tester thường trực** (23/12/2026) | `ci.yml`, việc *Tester trên bản thật* (sau khi Pages cập nhật) và `tester.yml` (7:00 mỗi sáng, chạy tay được) | `scripts/tester-that.js` mở app, web, máy chủ **đang chạy thật**: đúng bản, máy chủ trả lời kịp, Hỏi Mentor không rơi vào mô phỏng, voucher trường demo, giá và link web sang app. Chỉ đọc, không để lại dữ liệu | Không |
@@ -208,7 +208,7 @@ Tester khác bộ kiểm: bộ kiểm dùng máy chủ giả luôn trả lời n
 
 Ghi chú:
 - CI **không build lại** app: nó kiểm đúng các file đã commit. Vẫn chạy `./scripts/build.sh` trên máy trước khi đẩy (mục 5).
-- Đưa sang `hwxu91` chỉ đi tiến (fast-forward). Nếu ai đẩy thẳng commit vào `hwxu91` mà `main` không có, việc *Cập nhật GitHub Pages* hỏng (✗ *Kiểm tra app*), kèm danh sách commit lạ: gộp chúng vào `main` rồi đẩy lại. Đẩy tay `main:hwxu91` như trước vẫn được, CI thấy nhánh đã có commit thì bỏ qua.
+- Nhánh `hwxu91` = các commit của main + một commit gộp mang trang html mỗi lần đưa. Nếu ai đẩy thẳng commit vào `hwxu91` mà `main` không có, việc *Cập nhật GitHub Pages* hỏng (✗ *Kiểm tra app*), kèm danh sách commit lạ: gộp chúng vào `main` rồi đẩy lại. Không đẩy tay `main:hwxu91` nữa (git từ chối, vì main không có html); dùng `scripts/dua-len-pages.sh`.
 - **Không gửi mail nào (anh dặn 23/12/2026):** GitHub gửi mail cho mỗi lượt đỏ, mỗi lượt bị hủy, mỗi issue và bình luận mới. Nay mọi workflow của hai repo đều xong xanh, lỗi ghi vào commit:
   - **Đọc lỗi: `node scripts/bao-loi.js xem`** (hai repo, việc nào đang ✗, hỏng từ lúc nào, link lượt chạy). **Lượt chạy xanh không có nghĩa là đạt.** Thread đẩy code xong phải tự chạy lệnh này, vì không còn ai nhận mail.
   - Bản hỏng vẫn không được đưa lên app, web: việc đăng chỉ chạy khi các việc kiểm ghi `outputs.dat`.

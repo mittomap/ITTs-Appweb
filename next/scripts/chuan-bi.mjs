@@ -1,9 +1,10 @@
 /* Gom mã giao diện từ ../src cho bản Next.js. Chạy trước next dev, next build. Mã giao diện chỉ có một bản ở ../src, dùng chung với bản tĩnh; ở đây không sửa gì trong đó.
    Ra: public/goi/<gói>-<V>.js|css (cách chia gói: ../scripts/chia-goi.js), public/assets, public/huong-dan, public/sw.js, public/version.json,
        .goi/trang.json (tiêu đề, mô tả từng trang, màn mở đầu có sẵn), .goi/content-data.js (nội dung khi chưa xuất bản lần nào).
-   Thẻ chia sẻ, màn mở đầu lấy từ trang đã dựng của bản tĩnh (index.html, <trang>/index.html): sửa src/ thì chạy ../scripts/build.sh trước như thường lệ. */
+   Không đọc trang html nào: thứ tự nạp mã ở ../src/thu-tu-ma.json, thẻ chia sẻ ở ../scripts/trang-tinh.js, màn mở đầu và đoạn chạy sớm ở ../scripts/trang-goi.js. */
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { buildSync, transformSync } from 'esbuild';
@@ -41,25 +42,21 @@ for (const f of readdirSync(tmp)) { const n = f.replace(/\.src\.js$/, ''), s = r
 rmSync(tmp, { recursive: true, force: true });
 /* Bài học, đề nằm trong PostgreSQL: không gói từ mã nguồn, trang quản trị tải thẳng từ /bai/ (khach/kho.ts) */
 const LA_BAI = /\/data\/(sessions-|practice|mock)[\w-]*\.js$/;
-const ds = (html, re) => [...html.matchAll(re)].map((m) => m[1]), dev = ds(doc('dev.html'), /src="(src\/js\/[^"?]*)/g).filter((f) => !LA_BAI.test(f)), qt = ds(doc('admin.html'), /src="(src\/admin\/[^"?]*)/g);
-if (dev.length < 50 || qt[0] !== 'src/admin/flag.js' || qt[1] !== 'src/admin/guard.js') dung('danh sách <script> trong dev.html, admin.html khác mong đợi');
+const TT = JSON.parse(doc('src/thu-tu-ma.json')), dev = TT.app.filter((f) => !LA_BAI.test(f)), qt = TT.quanTri;
+if (dev.length < 50 || qt[0] !== 'src/admin/flag.js' || qt[1] !== 'src/admin/guard.js') dung('danh sách trong src/thu-tu-ma.json khác mong đợi');
 ghi(`app-${V}.js`, nen(chen(dev.map((f) => `\n;/* ${f} */\n` + doc(f)).join('\n') + '\n;/* hết */', '\n;' + chuXb)));
 ghi(`co-qt-${V}.js`, nen(doc('src/admin/flag.js') + '\n;' + doc('src/admin/guard.js') + '\n;' + goiTs('khach/kho.ts'))); ghi(`co-mentor-${V}.js`, nen(doc('src/admin/flag-mentor.js') + '\n;' + doc('src/admin/guard.js')));
 for (const [n, f] of [['app', 'src/css/app.css'], ['admin', 'src/admin/admin.css'], ['studio', 'src/admin/studio.css']]) ghi(`${n}-${V}.css`, nen(doc(f), 'css'));
 
 /* File tĩnh */
 for (const f of ['assets', 'huong-dan', 'sw.js']) if (existsSync(path.join(R, f))) cpSync(path.join(R, f), path.join(P, f), { recursive: true });
+writeFileSync(path.join(P, 'huong-dan/index.html'), createRequire(import.meta.url)('../../scripts/guidebook/in.js')());
 writeFileSync(path.join(P, 'version.json'), JSON.stringify({ v: V }) + '\n'); writeFileSync(path.join(G, 'content-data.js'), doc('content-data.js'));
 
 /* Trang: tiêu đề, mô tả, ảnh chia sẻ. Trang nào cho Google: lib/may-chu/google.ts */
-const bo = (s) => (s || '').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&amp;/g, '&'), lay = (h, re) => bo((h.match(re) || [])[1]);
-const DC = JSON.parse(doc('src/dia-chi.json')), goc = DC.goc.replace(/\/*$/, '/');
-const the = (h) => ({ t: lay(h, /<title>([^<]*)/), d: lay(h, /<meta name="description" content="([^"]*)/), a: lay(h, /<meta property="og:image" content="([^"]*)/), c: lay(h, /<link rel="canonical" href="([^"]*)/).replace(goc, '') });
-const ix = doc('index.html'), trang = { '': the(ix) };
-for (const f of JSON.parse(doc('dist/trang-tinh.json'))) { const p = f.replace(/\/?index\.html$/, ''); if (!/^(404\.html|admin|mentor)$/.test(p)) { trang[p] = the(doc(f)); if (!trang[p].t || !trang[p].a) dung('trang ' + f + ' thiếu tiêu đề hoặc ảnh chia sẻ'); } }
-/* Màn mở đầu có sẵn cho khách và đoạn chạy sớm: lấy nguyên từ index.html, đổi đường dẫn gói */
-const dau = (ix.match(/<template id="man-dau">([\s\S]*?)<\/template>/) || [])[1], som = (ix.match(/<script>(\(function\(\)\{try\{var L=location[\s\S]*?)<\/script>/) || [])[1];
-if (!dau || !som || !/,G=\{[^}]*\}/.test(som)) dung('index.html không có màn mở đầu hoặc đoạn chạy sớm: chạy ../scripts/build.sh rồi thử lại');
-const cu = (ix.match(/name="app-version" content="\?v=(\d+)/) || [])[1], doiV = (s) => s.replaceAll('?v=' + cu, '?v=' + V);
-writeFileSync(path.join(G, 'trang.json'), JSON.stringify({ V, goc: DC.chinh, seo: JSON.parse(doc('dist/seo.json')), trang, manDau: doiV(dau), som: som.replace(/,G=\{[^}]*\}/, () => ',G=' + JSON.stringify(GOI)) }));
+const yc = createRequire(import.meta.url), { trang, seo } = yc('../../scripts/trang-tinh.js'), { manDau, som } = yc('../../scripts/trang-goi.js'), DC = JSON.parse(doc('src/dia-chi.json'));
+for (const [p, x] of Object.entries(trang)) if (!x.t || !x.a) dung(`trang /${p} thiếu tiêu đề hoặc ảnh chia sẻ`);
+/* Màn mở đầu có sẵn cho khách và đoạn chạy sớm */
+const dau = manDau(V), doanSom = som(GOI).replace(/^<script>|<\/script>$/g, ''); if (!dau) dung('src/man-dau.json trống: chạy ../scripts/build.sh rồi thử lại');
+writeFileSync(path.join(G, 'trang.json'), JSON.stringify({ V, goc: DC.chinh, seo, trang, manDau: dau, som: doanSom }));
 console.log(`chuẩn bị xong bản ${V}: ${readdirSync(path.join(P, 'goi')).length} gói, ${Object.keys(trang).length} trang`);

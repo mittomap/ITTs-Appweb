@@ -67,7 +67,7 @@ CI: việc *Bản Next.js* trong `ci.yml` (kiểm kiểu, đối chiếu máy ch
 - Sửa `scripts/apps-script/*.gs` thì sửa file tương ứng trong `next/lib/may-chu/` cùng lần đẩy. `npm run kiem` bắt được chỗ lệch.
 - Sửa `src/` hay `next/man/` thì cả hai bản cùng có. Khác nhau giữa hai bản hỏi `window.ITTS_MAY_CHU`.
 - Google: `lib/may-chu/google.ts` quyết định trang nào lên Google; các `page.tsx` trong `app/(hoc-vien)/` dựng lại tối đa 5 phút một lần và ngay sau khi xuất bản; `app/robots.txt`, `app/sitemap.xml`. Kiểm: `npm run kiem-google`. Chi tiết: docs/03, mục Chặn hay cho Google hiện app.
-- Thêm file JS vào `dev.html`, `admin.html`: `chuan-bi.mjs` tự đọc danh sách, không phải khai thêm.
+- Thêm file JS: ghi vào `src/thu-tu-ma.json`, `chuan-bi.mjs` tự đọc.
 - **Không chạy Sheet và Postgres song song cho học viên thật**: hai bên không đồng bộ với nhau.
 
 ## Trang (App Router, từ 29/12/2026)
@@ -79,7 +79,7 @@ Trước đó mọi trang học viên chung một `pages/[[...duong]].tsx`. Nay 
 - **Mã của Next hỏng thì app vẫn mở:** quá 8 giây chưa có React của Next, hoặc file `/_next` lỗi, thì nạp `react-g` (React dự phòng).
 - **Không chen `<div>` vào đầu `<body>`** lúc app khởi động: Next nhận nhầm là phần của nó rồi dựng lại cả trang. Cần chen thì dùng thẻ khác (`aside`, như dải "Đang xem bản nháp") hoặc thêm vào cuối. Tiện ích trình duyệt chen vào thì `GIU_APP` trong `goi.tsx` đặt lại đúng khung app đang chạy.
 - **Còn lại nếu muốn đi hết theo Next:** đổi link trong app sang `<Link>`, mỗi màn trong `next/man/` thành component đặt thẳng trong `page.tsx` thay cho bảng `ROUTES` của `app.js`. Chỉ làm sau khi bỏ bản GitHub Pages, vì hai bản đang chung mã.
-- **Xóa vỏ tĩnh cũ** (chờ anh xác nhận, sau khi đội ngũ thôi dùng GitHub Pages): các thư mục trang tĩnh, `404.html`, `index.html`, `admin.html`, `mentor.html`, `scripts/trang-tinh.js`. Trước khi xóa phải chuyển chỗ `next/scripts/chuan-bi.mjs` đang đọc: tiêu đề từ trang tĩnh, danh sách gói và màn mở đầu từ `index.html`, `admin.html`; và web giới thiệu đang đọc `index.html` đã build của app (docs/luong/lien-ket-web.md).
+- **Vỏ tĩnh cũ đã xóa khỏi main (anh yêu cầu 29/12/2026):** 192 file html. `chuan-bi.mjs` không đọc file html nào: tiêu đề từng trang lấy từ `scripts/trang-tinh.js`, màn mở đầu và đoạn chạy sớm từ `scripts/trang-goi.js` + `src/man-dau.json`, thứ tự nạp mã từ `src/thu-tu-ma.json`. Bản GitHub Pages của đội ngũ, bộ kiểm, bản xem thử, repo web cần html thì `node scripts/khung.js` dựng ra. Đội ngũ thôi dùng GitHub Pages thì bỏ nốt `khung.js`, `dua-len-pages.sh`, phần viết file trong `trang-goi.js`, `trang-tinh.js` và `dist/`.
 
 ## Màn React (`next/man/`)
 
@@ -116,7 +116,7 @@ Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src
 
 **Đã chuyển (24/12/2026):** Module khác, Bộ sưu tập từ vựng, Sổ tay từ vựng, Luyện gõ nhanh và Nghe chép, Nhìn tranh, Shadowing, Câu mẫu Writing, Đăng ký thi (3 màn), Tiến độ, Sổ câu sai, Hồ sơ, Lộ trình, Trang chủ, Khóa học, trang khóa, Luyện tập (danh sách, làm đề, đề Tổng hợp, Luyện nhanh, Sổ câu sai), Thi thử (danh sách, VSTEP, A2, APTIS, TOEIC), Tư vấn, kiểm tra đầu vào, màn khách (Trang chủ, Tư vấn, Học thử, Học phí), giỏ hàng, thanh toán, biên nhận, Bộ sưu tập danh hiệu, Tài liệu và bài thầy giao, Hỏi Mentor, màn học (mọi khóa, cả TOEIC và link câu mẫu), trang nhận voucher tài trợ, thẻ mời đăng nhập, đề đang khóa, bài đang khóa, bài đang soạn, không tìm thấy, khung app: **mọi màn học viên**. Sổ tay hướng dẫn đã nằm trong màn React nhưng ruột còn là chuỗi `A.gbHtml` vì admin dùng chung, viết lại cùng lúc với admin. Trang chủ khách đời cũ (`guestHome`) đã bỏ.
 
-Màn khách cần gói `react`: lúc gói đang tải thì giữ màn có sẵn trong `index.html` (`src/man-dau.html`), khách bấm sớm thì app bấm giúp khi vẽ xong; tải lỗi mới hiện nút Thử lại (`app.js` `render`, `sessionsload.js` `A.goiCan`).
+Màn khách cần gói `react`: lúc gói đang tải thì giữ màn có sẵn trong `index.html` (`src/man-dau.json`), khách bấm sớm thì app bấm giúp khi vẽ xong; tải lỗi mới hiện nút Thử lại (`app.js` `render`, `sessionsload.js` `A.goiCan`).
 
 ### Màn quản trị (`next/man/quan-tri/`)
 

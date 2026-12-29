@@ -6,6 +6,7 @@
 
 > **Repo này = [app]**: app học viên (`index.html`), trang quản trị app (`admin.html`), Cổng Mentor (`mentor.html`).
 > **KHÔNG phải** web giới thiệu thetutors.edu.vn: web nằm ở repo **mittomap/itts-app-web-info** ([web], có `CLAUDE.md` riêng).
+> **Trang của app là các `page.tsx` trong `next/app/`** (anh, 29/12/2026). main KHÔNG giữ trang html: `index.html`, `admin.html`... của bản tĩnh (đội ngũ dùng, bộ kiểm chạy) do `node scripts/khung.js` dựng ra, nằm trong `.gitignore`. Vừa kéo main về thì chạy lệnh đó (`build.sh`, `may-chu.py`, `smoke-test.js` tự chạy).
 > "Web" anh nói mặc định là web giới thiệu. "Quản trị web" là admin của web giới thiệu, không phải `admin.html` ở đây.
 
 Đọc tiếp: **[docs/00-so-do-tri-thuc.md](docs/00-so-do-tri-thuc.md)** để **chọn luồng**, rồi mở **đúng một file** trong `docs/luong/` (việc gì sửa file nào, đọc docs nào):
@@ -29,12 +30,12 @@
 
 **Nhiều thread cùng lúc:** mỗi thread giữ một luồng, tính năng mới để ở file riêng của luồng; sửa file chung (`pages.js`, `account.js`, `settings.js`, `admin.js`, `app.css`...) thì theo luật ở docs/00 mục 3.
 
-**Tiết kiệm token (anh dặn, bắt buộc):** đi từ sơ đồ tới đúng luồng, đúng file, không đọc hết các luồng, không dò cả repo. Không đọc trọn file dài (docs/02 hơn 1.000 dòng, `admin.js`, `app.css`...): `grep -n` tên trong sơ đồ rồi đọc đoạn quanh đó. Lệnh in nhiều thì cắt bằng `| head`, `| tail`, `| cut -c1-200`; không in `git diff` của `dist/`, `dev.html`, `index.html`. Test lỗi thì chạy lại phần lỗi. Sơ đồ sai hay thiếu chỗ mình vừa phải tự dò thì sửa sơ đồ luôn trong lần đẩy đó.
+**Tiết kiệm token (anh dặn, bắt buộc):** đi từ sơ đồ tới đúng luồng, đúng file, không đọc hết các luồng, không dò cả repo. Không đọc trọn file dài (docs/02 hơn 1.000 dòng, `admin.js`, `app.css`...): `grep -n` tên trong sơ đồ rồi đọc đoạn quanh đó. Lệnh in nhiều thì cắt bằng `| head`, `| tail`, `| cut -c1-200`; không in `git diff` của `dist/`. Test lỗi thì chạy lại phần lỗi. Sơ đồ sai hay thiếu chỗ mình vừa phải tự dò thì sửa sơ đồ luôn trong lần đẩy đó.
 
 ## Lệnh
 
 ```bash
-./scripts/build.sh                                       # sau mọi sửa trong src/, dev.html, admin.html (cần Node; tự git add dist/ + trang HTML)
+./scripts/build.sh                                       # sau mọi sửa trong src/ (cần Node; tự git add dist/, dựng lại trang html của bản tĩnh)
 python3 scripts/may-chu.py & node scripts/smoke-test.js # BẮT BUỘC trước khi đẩy (Playwright, cổng 8765)
 node scripts/so-do-test.js --doi                           # MỌI LẦN ĐẨY: bản đồ tri thức, bảng "đổi cái này" có theo kịp code không, file vừa đổi phải đọc lại dòng nào (dưới 2 giây)
 node scripts/dong-bo-test.js --chat                      # TRƯỚC KHI BÁO XONG: tour, link chết, tên gọi cũ, sơ đồ, ảnh Sổ tay cũ; kèm phía web khi repo web đặt cạnh (~30 giây); smoke-test tự gọi (không --chat)
@@ -98,15 +99,15 @@ node scripts/olms/hien-thi-test.js                       # khi đụng bài đ�
 
 Bản Next.js (`next/`): sửa `scripts/apps-script/*.gs` thì sửa cả `next/lib/may-chu/`, kiểm bằng `cd next && npm run kiem` (cần Postgres trống; gồm `kiem-bang`, `kiem-api`, `kiem-bai`); đụng trình soạn, kho bài, dạng câu thì thêm `npm run kiem-10-bai`; thêm bảng, cột, trường JSON thì `npm run so-do` (sơ đồ `docs/so-do-database/`). Đụng công thức, chấm bài, giá, hạn, mã hóa thì `npm run kiem-don-vi` (~20 giây, `test/don-vi/`), đụng máy chủ thì `npm run kiem-tich-hop` (`test/tich-hop/`). Lệnh: docs/luong/next-postgres.md.
 
-Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.html`, `mentor.html`, `404.html`, các thư mục trang tĩnh (`luyen-tap/`, `admin/`...), `version.json`, `dist/`, `huong-dan/`, `src/js/data/guidebook-shots.js`, `src/man-dau.html`, `src/js/man-react.js`, `src/js/man-sau.js`, `src/js/react-nen.js`, `src/admin/man-qt.js` (gói từ `next/man/`, các màn viết bằng React: docs/luong/next-postgres.md) là file SINH RA, không sửa tay.
+Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.html`, `mentor.html`, `404.html`, các thư mục trang tĩnh (`luyen-tap/`, `admin/`...) do máy dựng, không vào git; `version.json`, `dist/`, `huong-dan/`, `src/js/data/guidebook-shots.js`, `src/man-dau.json`, `src/js/man-react.js`, `src/js/man-sau.js`, `src/js/react-nen.js`, `src/admin/man-qt.js` (gói từ `next/man/`, các màn viết bằng React: docs/luong/next-postgres.md) là file SINH RA, không sửa tay.
 
 ## Đẩy code (bắt buộc, theo quy trình của anh)
 
 **Trước khi báo xong: chạy hết [docs/checklist-dong-bo.md](docs/checklist-dong-bo.md)** (Danh sách việc kèm theo: đổi X thì làm kèm Y, kiểm bằng Z; có mẫu báo cáo). Gợi ý nhanh: `node scripts/viec-kem-theo.js`. Web, landing, SEO, đo lường, fanpage: `docs/checklist-dong-bo.md` của repo web.
 
 
-1. `git fetch origin main && git merge origin/main` ngay trước khi đẩy (nhiều thread song song). Xung đột ở `index.html`, `admin.html`, `mentor.html`, `dev.html`, `version.json`, `dist/`: `index.html`, `mentor.html`, `404.html`, thư mục trang tĩnh, `version.json`, `dist/` lấy bản nào cũng được; **`dev.html`, `admin.html` có danh sách `<script>` viết tay: giữ đủ dòng của cả hai bên** (chỉ số `?v=` là tự đổi). Rồi chạy lại `build.sh` (tự dừng nếu rơi file).
-2. `build.sh` → `smoke-test.js` → commit → `git push origin HEAD:main` và `git push origin HEAD:claude/project-thread-hwxu91` (GitHub Pages chạy từ nhánh này; CI `ci.yml` cũng tự đưa sau khi smoke qua). **Dừng ở đây: không tự lên Vercel** (anh chốt 28/12/2026). Chỉ khi anh nói "đồng bộ" hoặc "deploy" mới chạy `scripts/day-ban-chep.sh <địa chỉ repo bản chép> --day`; repo này là bản gốc, bản chép là repo mà project Vercel của app đang nối, địa chỉ nằm ở bộ nhớ dự án, không ghi vào repo công khai. Không mở PR.
+1. `git fetch origin main && git merge origin/main` ngay trước khi đẩy (nhiều thread song song). Xung đột ở `version.json`, `dist/`: lấy bản nào cũng được; **`src/thu-tu-ma.json` (thứ tự nạp mã, thêm file .js thì thêm dòng ở đây): giữ đủ dòng của cả hai bên**; file html báo "deleted in main": chọn xóa (`git rm`). Rồi chạy lại `build.sh` (tự dừng nếu rơi file, tự gỡ html lỡ quay lại git).
+2. `build.sh` → `smoke-test.js` → commit → `git push origin HEAD:main` rồi `scripts/dua-len-pages.sh` (dựng html, ghi vào nhánh `claude/project-thread-hwxu91` mà GitHub Pages chạy; **không đẩy thẳng main sang nhánh này**; CI `ci.yml` cũng tự đưa sau khi smoke qua). **Dừng ở đây: không tự lên Vercel** (anh chốt 28/12/2026). Chỉ khi anh nói "đồng bộ" hoặc "deploy" mới chạy `scripts/day-ban-chep.sh <địa chỉ repo bản chép> --day`; repo này là bản gốc, bản chép là repo mà project Vercel của app đang nối, địa chỉ nằm ở bộ nhớ dự án, không ghi vào repo công khai. Không mở PR.
 3. Đăng artifact app `LSCkJMtjztdv6jK8soFxGh` (và artifact admin `3hkMLTCkHBXALd3whKPkYc` nếu đổi admin) từ bản đã gộp main. Danh sách file: docs/03 mục 5.
 4. Cùng lần đẩy: cập nhật docs/ (02 tính năng, 03 vận hành, 04 việc dev còn làm), tour (`src/js/tour.js`, `TOUR` trong settings), Sổ tay nếu đổi giao diện; **bản đồ tri thức theo `so-do-test.js --doi` (và docs/00, file này nếu đổi luồng, file chung)**.
 5. Đổi tính năng / giao diện học viên → kiểm web giới thiệu có phải sửa theo không (repo web đọc `index.html` đã build của app, ảnh chụp; docs/luong/lien-ket-web.md). Báo cáo có mục "Web giới thiệu" và danh sách file docs/ đã sửa.

@@ -13,8 +13,7 @@ global.window = { App: {}, addEventListener() {}, location: { hash: '', search: 
 global.localStorage = { getItem: () => null, setItem() {} };
 global.document = { addEventListener() {}, querySelector: () => null, documentElement: { dataset: {} } };
 const A = window.App; A.esc = (s) => String(s); A.views = {}; A.icon = new Proxy({}, { get: () => () => '' });
-const dev = fs.readFileSync(path.join(root, 'dev.html'), 'utf8');
-const files = [...dev.matchAll(/src="(src\/js\/data\/[^"?]+)/g)].map((m) => m[1]);
+const files = JSON.parse(fs.readFileSync(path.join(root, 'src/thu-tu-ma.json'), 'utf8')).app.filter((f) => f.startsWith('src/js/data/'));
 files.forEach((f) => require(path.join(root, f)));
 try { require(path.join(root, 'src/js/art.js')); } catch (e) { /* art.js có thể cần DOM; bỏ qua */ }
 try { require(path.join(root, 'src/js/art-toeic.js')); } catch (e) { /* như trên */ }

@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 29/12/2026
 
+- **Xóa hết trang html khỏi main** (anh yêu cầu): trang của app chỉ còn các `page.tsx` trong `next/app/`. Bản GitHub Pages của đội ngũ vẫn chạy, html do máy dựng lúc đưa lên (`scripts/khung.js`, `scripts/dua-len-pages.sh`). docs/luong/next-postgres.md.
 - **APTIS A2→B1 Bình thường đủ 36/36 bài** (Team academic yêu cầu): `sessions-aptis-b1.js`, 10 file nghe mới ở `assets/aptis/a2-b1/`, mọi thẻ từ có hình, câu nghe chung một đoạn nằm chung một màn, chấm xong mở lời thoại. docs/06.
 - [app][web] Học 1 kèm 1 buổi 60 phút (8 gói, 4 gói thử), Mentor đổi thành theo ngày, bỏ gói chấm 10 bài và buổi đầu tiên; chính sách sửa theo, hiệu lực 29/12/2026.
 - **APTIS A1→A2 Bình thường đủ 36/36 bài:** Bài 4 tới 36 lấy từ bộ soạn trên máy của Team academic, đủ file nghe, hình flashcard. Ba người duyệt đọc từng câu Bài 13–36, đã sửa các câu có hai đáp án đúng, màn thiếu bảng, tranh. docs/06.

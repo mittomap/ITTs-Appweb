@@ -2,7 +2,7 @@
 
 > Luồng của repo [app]. Bảng chọn luồng, file dùng chung, quy ước giữa các luồng: `docs/00-so-do-tri-thuc.md`. Đổi file, hàm chính của luồng thì sửa file này cùng lần đẩy.
 
-Hàng chờ và phòng gặp Mentor qua Zoom, hai phía: học viên (`#/hoi-mentor`) và Mentor (`mentor.html`).
+Hàng chờ và phòng gặp Mentor qua Zoom, hai phía: học viên (`#/hoi-mentor`) và Mentor (`/mentor`).
 
 | File | Việc |
 |---|---|
