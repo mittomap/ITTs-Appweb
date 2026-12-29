@@ -81,8 +81,8 @@ function DangCho({ m, d, e }: { m: MayMentor; d: DuLieu; e: Luot }) {
     truoc = Math.max(0, (E.pos || 1) - 1),
     suCo = Q.fixing(e);
   return (
-    <article className="mq-rc on mq-mywait">
-      <div className="mq-mw-h">
+    <article className="mq-rc on mq-mywait col-span-full">
+      <div className="mq-mw-h flex items-center gap-3">
         <Be mood="hi" s={56} />
         <b>{T('wlTitle')}</b>
       </div>
@@ -92,7 +92,7 @@ function DangCho({ m, d, e }: { m: MayMentor; d: DuLieu; e: Luot }) {
           <Icon ve="clock" s={16} /> <span>{T('wlFix')}</span>
         </div>
       ) : null}
-      <dl className="mq-rc-m">
+      <dl className="mq-rc-m grid grid-cols-[1fr_1fr] gap-2 m-0 [&_dt]:text-12 [&_dt]:text-mute [&_dt]:font-semibold">
         <div>
           <dt>{T('wlAhead')}</dt>
           <dd data-mq-ahead="">{truoc ? T('wlAheadV', { n: truoc }) : T('wlAhead0')}</dd>
@@ -102,7 +102,7 @@ function DangCho({ m, d, e }: { m: MayMentor; d: DuLieu; e: Luot }) {
           <dd data-mq-eta="">{suCo ? T('wlEtaFix') : E.mins ? T('wlEtaV', { n: E.mins }) : T(dangNghi(e.want) ? 'rEtaPause' : 'wlEta0')}</dd>
         </div>
       </dl>
-      <p className="mq-mw-tip">
+      <p className="mq-mw-tip [&_svg]:flex-none [&_svg]:mt-0.5">
         <Icon ve="volume" s={18} />
         <span>{T(dienThoai() ? 'wlTipM' : 'wlTip')}</span>
       </p>
@@ -115,15 +115,15 @@ function DangGap({ e }: { e: Luot }) {
     trong = e.status === 'in';
   return (
     <article className="mq-rc on mq-myin">
-      <span className="mq-rc-av live" aria-hidden="true">
+      <span className="mq-rc-av relative w-12 h-12 flex-none rounded-[50%] grid place-items-center font-bold text-16 bg-soft text-ink2 live" aria-hidden="true">
         {chuCai(ai)}
       </span>
-      <div className="mq-mi-t">
+      <div className="mq-mi-t flex-1 min-w-0 flex flex-col">
         <b>{T(trong ? 'wiTitle' : 'wcTitle')}</b>
         <small>{T('wiWith', { who: ai, room: Q.roomLabel(phongCua(e.room)) })}</small>
       </div>
       {trong ? (
-        <div className="mq-mi-left">
+        <div className="mq-mi-left text-right [&_small]:block [&_small]:text-12 [&_small]:text-mute [&_small]:font-semibold">
           <small>{T('wiLeft')}</small>
           <b data-mq-myleft="">{mmss(Q.turnLeft(e))}</b>
         </div>
@@ -168,19 +168,19 @@ function ThePhong({
   return (
     <article className={'mq-rc' + (open ? ' on' : '') + (r.img ? ' has-pic' : '')}>
       {r.img ? <img className={'mq-rc-pic' + (open ? '' : ' off')} src={r.img} alt="" loading="lazy" aria-hidden="true" /> : null}
-      <div className="mq-rc-top">
-        <span className={'mq-rc-av' + (L ? ' live' : '')} aria-hidden="true">
+      <div className="mq-rc-top flex items-center gap-3 min-w-0">
+        <span className={'mq-rc-av relative w-12 h-12 flex-none rounded-[50%] grid place-items-center font-bold text-16 bg-soft text-ink2' + (L ? ' live' : '')} aria-hidden="true">
           {L ? chuCai(L.by) : soPhong(r)}
         </span>
-        <div className="mq-rc-id">
+        <div className="mq-rc-id flex flex-col min-w-0">
           <b>{L ? L.by : Q.roomLabel(r)}</b>
           {L ? <small>{Q.roomLabel(r)}</small> : open ? <small>{T('rOnline')}</small> : null}
         </div>
       </div>
-      <span className={`tag ${mau} mq-rc-st`}>{chu}</span>
+      <span className={`tag ${mau} mq-rc-st self-start text-12 px-2.5 py-0.75 -mt-1`}>{chu}</span>
       {open ? (
         <>
-          <dl className="mq-rc-m">
+          <dl className="mq-rc-m grid grid-cols-[1fr_1fr] gap-2 m-0 [&_dt]:text-12 [&_dt]:text-mute [&_dt]:font-semibold">
             <div>
               <dt>{T('rEta')}</dt>
               <dd>{nghi ? T('rEtaPause') : mins ? T('rEtaMin', { n: mins }) : T('rEtaNow')}</dd>
@@ -193,7 +193,7 @@ function ThePhong({
           {xepDuoc ? (
             <button
               type="button"
-              className={`btn btn-sm ${nhieu ? 'b-o' : 'b-r'} mq-rc-go`}
+              className={`btn btn-sm ${nhieu ? 'b-o' : 'b-r'} mq-rc-go self-stretch justify-center`}
               data-mqwant={nhieu ? r.id : ''}
               data-mqgo="1"
               onClick={() => {
@@ -207,7 +207,7 @@ function ThePhong({
           ) : null}
         </>
       ) : (
-        <p className="muted mq-rc-off">{T('rClosed')}</p>
+        <p className="muted mq-rc-off text-13 m-0">{T('rClosed')}</p>
       )}
     </article>
   );
@@ -229,19 +229,19 @@ export function CacPhong({ m }: { m: MayMentor }) {
       {ds.map((x) => (
         <ThePhong key={x.r.id} m={m} d={d} {...x} nhieu={nhieu} xepDuoc={xepDuoc} />
       ))}
-      <article className="mq-rc mq-qc">
-        <div className={'mq-qc-n' + (mo ? '' : ' off')}>
+      <article className="mq-rc mq-qc justify-center bg-card [border-style:solid]">
+        <div className={'flex items-baseline gap-2 [&.off]:items-center [&.off]:gap-2.5 [&_b]:text-36 [&_b]:leading-none [&_span]:text-15 [&_span]:font-semibold [&_span]:text-ink2 max-640:[&_b]:text-30' + (mo ? '' : ' off')}>
           {mo ? (
             <b>{cho.length}</b>
           ) : (
-            <i className="mq-qc-ic" aria-hidden="true">
+            <i className="grid place-items-center w-10 h-10 rounded-12 bg-soft2 text-mute not-italic flex-none" aria-hidden="true">
               <Icon ve="users" s={22} />
             </i>
           )}
           <span>{T(mo ? 'qLabel' : 'qClosed')}</span>
         </div>
-        <p className="mq-qc-h muted">{T('qHint')}</p>
-        <ul className="mq-qc-l">
+        <p className="text-13 leading-[1.4] m-0 muted">{T('qHint')}</p>
+        <ul className="[list-style:none] m-0 p-0 flex flex-col gap-1 text-13 text-mute [&_svg]:[vertical-align:-2px] [&_svg]:mr-1">
           {mo && nhieu ? (
             <li>
               <Icon ve="users" s={15} />{' '}

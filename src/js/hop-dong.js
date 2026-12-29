@@ -35,7 +35,7 @@
   /* Đổi, bảo lưu, dừng gói: chọn một việc, app soạn sẵn tin gửi Zalo. Nhân viên làm ở admin › Đơn chuyển khoản › Cấp khóa (docs/03) */
   const moDoi = async () => {
     const V = [['doi', 'dsDoi'], ['luu', 'dsLuu'], ['dung', 'dsDung']], ic = A.icon.next(16);
-    const v = await A.dialog({ title: esc(T('dsT')), cls: 'dlg-sm', html: `<div class="hb-l">${V.map(([k, t]) => `<button type="button" class="hb-row" data-dlg="${k}"><span class="hb-tx"><b>${esc(T(t))}</b><small>${esc(T(t + 'S'))}</small></span>${ic}</button>`).join('')}</div><p class="muted lg-small">${A.csTx(T('dsLink'))}</p>` });
+    const v = await A.dialog({ title: esc(T('dsT')), cls: 'dlg-sm', html: `<div class="flex flex-col gap-1.5 w-full">${V.map(([k, t]) => `<button type="button" class="hb-row" data-dlg="${k}"><span class="hb-tx"><b>${esc(T(t))}</b><small>${esc(T(t + 'S'))}</small></span>${ic}</button>`).join('')}</div><p class="muted lg-small">${A.csTx(T('dsLink'))}</p>` });
     const c = V.find((x) => x[0] === v); if (!c) return;
     const a = A.account(), co = [...new Set(a.items.filter((x) => x.left > 0 || x.wait).map((x) => (x.bundle ? A.packTitle(x.bundle) : x.name)))].join(', '), p = A.store.get().profile || {}, don = (A.store.get().orders || [])[0];
     A.zaloGo(T(c[1]), [co ? T('dsCo', { goi: co }) : '', don ? T('dsDon', { ma: don.id }) : '', p.fullName && p.phone ? T('zoAcc', { ten: p.fullName, sdt: p.phone }) : ''], 'app', { ask: T(c[1] + 'Z'), end: T('dsEnd') });

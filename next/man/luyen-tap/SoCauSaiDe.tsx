@@ -113,12 +113,12 @@ function KemCau({ r, lamLai }: { r: CauSo; lamLai: boolean }) {
     <>
       {van ? (
         /* đang làm lại câu Đọc thì đoạn văn mở sẵn như Luyện tập (RULES.passageOpen) */
-        <details className="ws-ctx" open={lamLai && !r.au && A.rule('passageOpen') !== false}>
+        <details className="ws-ctx flex-[1_1_100%] border border-line rounded-10 bg-soft" open={lamLai && !r.au && A.rule('passageOpen') !== false}>
           <summary>
             <Icon ve="book" s={14} />
             {' Xem đoạn văn'}
           </summary>
-          <div className="ws-ctx-b">{van}</div>
+          <div className="ws-ctx-b px-3 pt-0 pb-2.5 text-14 leading-[1.6] whitespace-pre-line max-h-[44vh] overflow-auto [&_p]:mx-0 [&_p]:my-1.5">{van}</div>
         </details>
       ) : null}
       {nghe}
@@ -146,7 +146,7 @@ function LamDang({ r, V }: { r: CauSo; V: Viec }) {
   useEffect(() => () => A.qt.stop(), []); /* rời sổ, đổi bộ lọc giữa lúc ghi âm, đang đọc: dừng micro, dừng tiếng */
   return (
     <div
-      className="ws-qx"
+      className="ws-qx grid gap-3 [justify-items:stretch]"
       data-wbq={ma(V, r)}
       ref={khung}
       onClick={(e) => {
@@ -188,7 +188,7 @@ function LamChu({ r, V }: { r: CauSo; V: Viec }) {
       V.cham(r, { v: null, kq: dung }, dung, nut);
     };
   return (
-    <div className="ws-fill">
+    <div className="ws-fill flex gap-2 mx-3 mt-2.5 mb-0">
       <input
         className="inp"
         ref={o}
@@ -210,7 +210,7 @@ function LamLai({ r, V }: { r: CauSo; V: Viec }) {
   if (A.wbook!.cauGoc(r)) return <LamDang r={r} V={V} />;
   if (!r.opts) return <LamChu r={r} V={V} />;
   return (
-    <div className="ws-opts">
+    <div className="ws-opts flex flex-col gap-1.5 mx-3 mt-2.5 mb-0">
       {r.opts.map((o, i) => (
         <button
           key={i}
@@ -231,7 +231,7 @@ function LamLai({ r, V }: { r: CauSo; V: Viec }) {
 
 /* ---------- Thẻ một câu ---------- */
 const BanChon = ({ chu }: { chu: string }) => (
-  <span className="ws-u">
+  <span className="ws-u inline-flex items-center gap-1.25 text-[color:var(--bad,#E03131)] [&_s]:whitespace-pre-line">
     <Icon ve="x" s={14} />
     {' Bạn chọn: '}
     <s>{chu}</s>
@@ -251,13 +251,13 @@ function KetQuaLam({ L }: { L: Lam }) {
 }
 function DapAn({ r, L }: { r: CauSo; L?: Lam }) {
   const qx = A.wbook!.cauGoc(r),
-    ex = r.ex ? <p className="ws-ex">{r.ex}</p> : null,
+    ex = r.ex ? <p className="mx-3 mt-1.5 mb-0 text-[13.5px] text-ink2">{r.ex}</p> : null,
     dung = r.opts ? (r.opts.length > 4 || r.letters ? r.opts[r.a!] : `${CHU[r.a!]}. ${r.opts[r.a!]}`) : (r.ans || [])[0];
   if (qx && L && L.s)
     return (
       <>
         <KetQuaLam L={L} />
-        <KhungCau className="ws-qx" lan={0} h={A.qt.body(qx, L.s, { checked: true, qi: '' })} />
+        <KhungCau className="ws-qx grid gap-3 [justify-items:stretch]" lan={0} h={A.qt.body(qx, L.s, { checked: true, qi: '' })} />
         {ex}
       </>
     );
@@ -265,7 +265,7 @@ function DapAn({ r, L }: { r: CauSo; L?: Lam }) {
     L && L.kq ? null : L && L.v != null && r.opts ? (
       <BanChon chu={r.opts[L.v]} />
     ) : r.u === '' ? (
-      <span className="ws-u">
+      <span className="ws-u inline-flex items-center gap-1.25 text-[color:var(--bad,#E03131)] [&_s]:whitespace-pre-line">
         <Icon ve="x" s={14} />
         {' Bạn chưa làm'}
       </span>
@@ -278,7 +278,7 @@ function DapAn({ r, L }: { r: CauSo; L?: Lam }) {
         <KetQuaLam L={L} />
         <div className="ws-ans">
           {chon}
-          <span className="ws-a">
+          <span className="ws-a inline-flex items-center gap-1.25 text-grnI [&_b]:whitespace-pre-line">
             <Icon ve="check" s={14} />
             {' Đáp án: '}
             <b>{dung}</b>
@@ -290,9 +290,9 @@ function DapAn({ r, L }: { r: CauSo; L?: Lam }) {
   return (
     <>
       <div className="ws-ans">{chon}</div>
-      <details className="ws-key">
+      <details className="[&>summary]:cursor-pointer [&>summary]:font-semibold [&>summary]:min-h-7">
         <summary>{A.uiTx('wsKey')}</summary>
-        <span className="ws-a">
+        <span className="ws-a inline-flex items-center gap-1.25 text-grnI [&_b]:whitespace-pre-line">
           <Icon ve="check" s={14} /> <b>{dung}</b>
         </span>
         {ex}
@@ -309,22 +309,22 @@ function TheCau({ r, V, mo }: { r: CauSo; V: Viec; mo: boolean }) {
   return (
     <details className={'ws-card' + (con ? '' : ' done')} open={mo || lai}>
       <summary>
-        <span className="ws-meta">{[r.src_t || '', r.pt, r.sk, r.qn ? 'Câu ' + r.qn : '', r.ty && (r.src_t || '').startsWith(r.ty) ? '' : r.ty].filter((x, i) => !i || x).join(' · ')}</span>
+        <span className="ws-meta text-[12.5px] text-mute font-semibold">{[r.src_t || '', r.pt, r.sk, r.qn ? 'Câu ' + r.qn : '', r.ty && (r.src_t || '').startsWith(r.ty) ? '' : r.ty].filter((x, i) => !i || x).join(' · ')}</span>
         {con ? (
           <>
-            {r.pr ? <span className="ws-pt">{A.uiTx('ptBook', { dung: r.pr[0], tong: r.pr[1] })}</span> : null}
-            {r.n! > 1 ? <span className="ws-n">{`Sai ${r.n} lần`}</span> : null}
+            {r.pr ? <span className="text-12 font-bold text-amb bg-ambT px-2 py-0.5 rounded-full">{A.uiTx('ptBook', { dung: r.pr[0], tong: r.pr[1] })}</span> : null}
+            {r.n! > 1 ? <span className="text-12 font-bold text-redI bg-redT px-2 py-0.5 rounded-full">{`Sai ${r.n} lần`}</span> : null}
           </>
         ) : (
-          <span className="ws-done">
+          <span className="inline-flex items-center gap-1 text-12 font-bold text-grnI bg-grnT px-2 py-0.5 rounded-full">
             <Icon ve="check" s={13} />
             {r.st === 'got' ? ' Đã hiểu' : ' Đã làm lại đúng'}
           </span>
         )}
-        <span className="ws-sq">{r.q}</span>
+        <span className="ws-sq [flex-basis:100%] font-semibold text-[14.5px] overflow-hidden text-ellipsis whitespace-nowrap">{r.q}</span>
       </summary>
-      <div className="ws-q">{r.q}</div>
-      <div className="ws-ctxrow">
+      <div className="font-bold text-[15.5px] -mt-0.5">{r.q}</div>
+      <div className="flex flex-wrap gap-2 items-start mx-3 mt-1.5 mb-0 [&:empty]:hidden">
         <KemCau r={r} lamLai={lai} />
       </div>
       {dangLam ? (
@@ -339,7 +339,7 @@ function TheCau({ r, V, mo }: { r: CauSo; V: Viec; mo: boolean }) {
         <DapAn r={r} L={L} />
       )}
       {kin ? (
-        <div className="ws-acts">
+        <div className="flex flex-wrap gap-1.5 mx-3 mt-2.5 mb-3">
           <button className="btn btn-sm b-o" data-wb={ma(V, r, 'redo')} onClick={(e) => V.lamLai(r, e.currentTarget)}>
             <Icon ve="redo" s={15} />
             {' Làm lại'}
@@ -350,7 +350,7 @@ function TheCau({ r, V, mo }: { r: CauSo; V: Viec; mo: boolean }) {
         </div>
       ) : (
         <div
-          className="ws-acts"
+          className="flex flex-wrap gap-1.5 mx-3 mt-2.5 mb-3"
           onClick={(e) => {
             if ((e.target as Element).closest('[data-wb^="ask"]')) V.hoi(r); /* nút Hỏi Mentor còn là chuỗi HTML */
           }}
@@ -503,7 +503,7 @@ function SoCauSaiDe({ b }: { b: So }) {
       <Html h={A.wrongTabs(b)} />
       {!goc.length ? (
         <div className="card pad">
-          <div className="ws-empty">
+          <div className="ws-empty flex flex-col items-center text-center gap-1.5 px-0 py-3 text-mute text-14">
             <Be mood="happy" s={64} />
             <p>{`Chưa có câu sai nào. ${B.cach}, câu sai sẽ tự được lưu vào đây.`}</p>
             <a className="btn b-o" href={B.ve}>
@@ -538,7 +538,7 @@ function SoCauSaiDe({ b }: { b: So }) {
             ) : null}
             {hien.length ? (
               <>
-                <div key={loc + nho.tatCa} className="ws-list" data-pgl={'wb-' + b}>
+                <div key={loc + nho.tatCa} className="ws-list flex flex-col gap-2" data-pgl={'wb-' + b}>
                   {PW.rows.map((r, i) => (
                     <TheCau key={r.k} r={r} V={V} mo={i === 0} />
                   ))}
@@ -546,9 +546,9 @@ function SoCauSaiDe({ b }: { b: So }) {
                 <Html h={PW.html} />
               </>
             ) : (
-              <p className="ws-none">{f.st === 'open' ? 'Không còn câu sai nào ở mục này. Giỏi lắm!' : 'Chưa có câu nào ở mục này.'}</p>
+              <p className="ws-none text-[12.5px] text-mute m-0">{f.st === 'open' ? 'Không còn câu sai nào ở mục này. Giỏi lắm!' : 'Chưa có câu nào ở mục này.'}</p>
             )}
-            {f.st === 'open' && hien.length ? <p className="ws-foot">Khi bạn bấm “Đã hiểu” hoặc làm lại đúng, câu đó sẽ chuyển sang mục Đã xong.</p> : null}
+            {f.st === 'open' && hien.length ? <p className="text-[12.5px] text-mute m-0">Khi bạn bấm “Đã hiểu” hoặc làm lại đúng, câu đó sẽ chuyển sang mục Đã xong.</p> : null}
           </div>
         </>
       )}

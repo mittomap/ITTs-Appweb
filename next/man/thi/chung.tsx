@@ -45,7 +45,7 @@ export function TenDangKy({ r }: { r: DangKy }) {
 }
 export const LoiNhan = ({ r }: { r: DangKy }) =>
   r.msg ? (
-    <p className="er-msg">
+    <p className="er-msg m-0 px-3.5 py-2.5 rounded-10 bg-ambT text-14">
       <b>Trung tâm nhắn:</b>
       {' ' + r.msg}
     </p>

@@ -68,7 +68,7 @@ function SoTayTu() {
         ten={`${k}/${het.length} từ đã thuộc`}
         phu="Đây là từ trong các bài học và từ bạn thêm từ Bộ sưu tập từ vựng. Bạn bấm loa để nghe và đánh dấu từ đã thuộc để ôn phần còn lại."
       />
-      <div className="v-mode">
+      <div className="v-mode flex">
         <div className="sh-seg v-seg" role="tablist" aria-label="Cách xem">
           {[
             ['list', 'Danh sách'],
@@ -91,7 +91,7 @@ function SoTayTu() {
           ))}
         </div>
       </div>
-      <div className="row v-tools">
+      <div className="row v-tools gap-3 items-center">
         <div className="filters" role="group" aria-label="Lọc">
           {(
             [
@@ -118,7 +118,7 @@ function SoTayTu() {
         </div>
         <div className="row" style={{ gap: 10 }}>
           <select
-            className="v-search v-src-sel"
+            className="v-search min-w-0 pr-2.5"
             data-src=""
             aria-label="Nguồn từ"
             value={tu}
@@ -185,19 +185,19 @@ function DanhSach({ L, khoa, danhDau }: { L: ChuTu[]; khoa: string; danhDau: Dan
     T = thuoc(); /* dòng từ thấp nên mỗi trang gấp đôi số mục */
   return (
     <>
-      <div className="card v-list" data-pgl="vocab">
+      <div className="card p-0 overflow-hidden" data-pgl="vocab">
         {P.rows.map((v) => (
-          <div key={v.w} className={'v-row' + (T[v.w] ? ' known' : '')}>
+          <div key={v.w} className={'v-row flex items-center gap-3.5 px-4.5 py-3 [border-bottom:1px_solid_var(--line)] last:[border-bottom:0] max-640:px-3.5 max-640:py-3 max-640:gap-2.5' + (T[v.w] ? ' known' : '')}>
             <button className="v-say" data-say={v.w} aria-label={'Nghe ' + v.w} onClick={() => A.tts.play(v.w)}>
               <Icon ve="ear" s={18} />
             </button>
-            <div className="v-tx">
+            <div className="v-tx flex-1 flex flex-col min-w-0 [&_span]:text-14 [&_span]:text-ink2">
               <b>{v.w}</b>
               <span>{v.m}</span>
               {v.ex ? <small>{v.ex}</small> : null}
             </div>
-            <span className="v-src">{nguon(v)}</span>
-            <button className="v-k" data-known={v.w} aria-pressed={!!T[v.w]} onClick={(e) => danhDau(v.w, e.currentTarget)}>
+            <span className="text-12 font-semibold text-mute bg-soft2 rounded-full px-2.5 py-0.75 flex-none max-640:hidden">{nguon(v)}</span>
+            <button className="v-k flex-none text-13 font-semibold border-[1.5px] border-line2 bg-card text-ink2 rounded-10 px-3 py-1.75 cursor-pointer inline-flex gap-1 items-center" data-known={v.w} aria-pressed={!!T[v.w]} onClick={(e) => danhDau(v.w, e.currentTarget)}>
               {T[v.w] ? (
                 <>
                   <Icon ve="check" s={15} />
@@ -234,9 +234,9 @@ function TheLat({
     hinh = A.wordArt(v.w, v.topic || 'Bài ' + v.sno),
     da = !!thuoc()[v.w];
   return (
-    <div className="vflash-wrap">
+    <div className="flex flex-col items-center gap-4">
       <button
-        className={'vflash' + (lat ? ' on' : '') + (hinh.own ? '' : ' fc-topic')}
+        className={'vflash relative w-[min(520px,100%)] h-65 [border:0] p-0 [background:none] [perspective:1000px] cursor-pointer [font:inherit] [&_b]:text-30 [&_b]:text-ink [&_small]:text-14 [&_small]:text-mute [&_em]:text-13 [&_em]:text-mute' + (lat ? ' on' : '') + (hinh.own ? '' : ' fc-topic')}
         style={kieu({ '--fc1': hinh.c1, '--fc2': hinh.c2 })}
         data-pic={hinh.pic}
         data-flip=""
@@ -252,7 +252,7 @@ function TheLat({
           {v.img ? (
             <AnhKho u={v.img} w={256} cls="vf-img" />
           ) : (
-            <i className="vf-pic" aria-hidden="true">
+            <i className="vf-pic max-600:text-44" aria-hidden="true">
               {hinh.pic}
             </i>
           )}
@@ -265,7 +265,7 @@ function TheLat({
           {v.ex ? <small>{v.ex}</small> : null}
         </span>
       </button>
-      <div className="vflash-ctl">
+      <div className="vflash-ctl flex gap-2.5 items-center flex-wrap justify-center">
         <button className="btn b-o" data-nav="-1" disabled={!so} onClick={(e) => sang(so - 1, e.currentTarget)}>
           <Icon ve="back" />
           {' Trước'}

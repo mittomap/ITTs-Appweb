@@ -17,7 +17,7 @@ function ConBaiNop({ M }: { M: MayBaiHoc }) {
   return (
     <div data-hwleft="">
       {H && H.left ? (
-        <p className="l-left">
+        <p className="l-left mx-0 mt-0.5 mb-0 text-15 text-ink2">
           {A.hw!.tx('left', { x: H.t }) + ' '}
           <button type="button" className="link-btn" data-act="hwgo" onClick={M.toiBaiNop}>
             {A.hw!.tx('leftGo')}
@@ -37,7 +37,7 @@ export function CuoiBai({ M }: { M: MayBaiHoc }) {
     mq = A.mq!;
   return (
     <>
-      <div className="exh">
+      <div className="exh flex items-center flex-wrap gap-2.5">
         <span className="tag up" style={{ background: 'var(--pur)', color: '#fff' }}>
           {chu('lsEndK', 'Cuối bài học')}
         </span>
@@ -45,7 +45,7 @@ export function CuoiBai({ M }: { M: MayBaiHoc }) {
       </div>
       <BaiThayGiao M={M} />
       {sai ? (
-        <div className="card ws-nudge">
+        <div className="card ws-nudge flex items-center gap-3.5 px-4 py-3.5 text-inherit no-underline max-640:flex-wrap [&>div]:flex-1 [&>div]:min-w-0">
           <span className="ico">
             <Icon ve="redo" s={20} />
           </span>
@@ -72,11 +72,11 @@ export function CuoiBai({ M }: { M: MayBaiHoc }) {
           })}
         </div>
         {A.hw && A.hw.name(S) && S.self.length ? <h3 className="pg-h3">{chu('lsSelf', 'Tự đánh giá')}</h3> : null}
-        <div className="self-list" role="list">
+        <div className="flex flex-col" role="list">
           {S.self.map((r, i) => (
-            <div key={i} className={'self-row' + (L.self[i] === 0 ? ' unsure' : '')} role="listitem">
-              <p className="self-q">{r[0]}</p>
-              <div className="sh-seg self-seg" role="radiogroup" aria-label={'Tự đánh giá: ' + r[0]}>
+            <div key={i} className={'self-row grid grid-cols-[1fr_auto] items-center gap-y-1.5 gap-x-4 px-0 py-3.5 [border-top:1px_solid_var(--line)] first:[border-top:0] first:pt-1 max-640:grid-cols-[1fr]' + (L.self[i] === 0 ? ' unsure' : '')} role="listitem">
+              <p className="m-0 text-[15.5px] leading-[1.45] text-ink">{r[0]}</p>
+              <div className="sh-seg self-seg self-center max-640:[justify-self:start] [&_button]:inline-flex [&_button]:items-center [&_button]:gap-1.25 [&_button]:whitespace-nowrap" role="radiogroup" aria-label={'Tự đánh giá: ' + r[0]}>
                 {([1, 0] as const).map((v) => (
                   <button key={v} type="button" role="radio" data-self={`${i}:${v}`} aria-checked={L.self[i] === v} onClick={() => M.tuDanhGia(i, v)}>
                     {L.self[i] === v ? <Icon ve="check" s={14} /> : null}
@@ -85,7 +85,7 @@ export function CuoiBai({ M }: { M: MayBaiHoc }) {
                 ))}
               </div>
               {r[1] ? (
-                <p className="self-tip">
+                <p className="self-tip col-span-full flex gap-1.5 items-start m-0 leading-[1.45] text-15 text-ink2 [&>svg]:flex-none [&>svg]:mt-0.5 [&_b]:font-semibold">
                   <Icon ve="bulb" s={14} />
                   <span>
                     <b>{String(A.rule('selfTip'))}</b>
@@ -116,7 +116,7 @@ export function CuoiBai({ M }: { M: MayBaiHoc }) {
         </div>
       </div>
       {L.done ? (
-        <div className="card pad ses-next">
+        <div className="card pad ses-next flex items-center justify-between gap-y-3 gap-x-5 flex-wrap [&_b]:inline-flex [&_b]:items-center [&_b]:gap-2 [&_b]:text-17">
           <div>
             <b>
               <Icon ve="check" s={18} />

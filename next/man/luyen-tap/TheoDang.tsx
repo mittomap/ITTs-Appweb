@@ -93,7 +93,7 @@ export function TheoDang({
               <a className={'btn btn-sm ' + (k.dang ? 'b-r' : 'b-o')} data-start={k.x.id} href={A.url.exam(k.x.id, d.mini || !batGio(d.k))}>
                 {t(k.dang ? 'ltTiep' : k.xong ? 'ltLai' : 'ltLam', { n: soDe(k.x), don: donVi(d) })}
               </a>
-              <button type="button" className="ltd-chon" data-chon={d.k} onClick={() => chonDe(d, L, ky, !d.mini && batGio(d.k))}>
+              <button type="button" className="flex-none px-1 py-2 [border:0] [background:none] text-14 font-semibold text-ink underline [text-underline-offset:3px] cursor-pointer" data-chon={d.k} onClick={() => chonDe(d, L, ky, !d.mini && batGio(d.k))}>
                 {t('ltChon', { don: donVi(d) })}
               </button>
             </>
@@ -115,30 +115,30 @@ export function TheoDang({
   );
   return (
     <section className="stack ltd">
-      <div className="pr-filters">
-        <div className="row ltd-dau">
+      <div className="pr-filters flex flex-col gap-2.5">
+        <div className="row ltd-dau gap-y-2.5 gap-x-4.5 justify-start flex-wrap">
           <div className="sh-seg" role="tablist" aria-label={t('ltTab')} data-tour-at="mix">
             {nutTab(false)}
             {nutTab(true)}
           </div>
           {/* Bấm giờ: một ô cho cả trang, chỉ đề theo dạng mới có giờ */}
           {khach || N.mini ? null : (
-            <label className="tc-timer" data-tour-at="timer" title={t('ltGioS')}>
+            <label className="inline-flex items-center gap-1.5 text-13 font-semibold text-ink2 cursor-pointer select-none whitespace-nowrap flex-none [&_input]:w-4 [&_input]:h-4 [&_input]:[accent-color:var(--ac)] [&_input]:m-0" data-tour-at="timer" title={t('ltGioS')}>
               <input type="checkbox" data-timer="dang" checked={D.every((d) => batGio(d.k))} onChange={(e) => D.forEach((d) => datGio(d.k, e.target.checked))} />
               <span>{t('ltGio')}</span>
             </label>
           )}
         </div>
-        <p className="muted pr-how">{t(N.mini ? 'ltMiniS' : 'ltDangS')}</p>
-        <div className="row c-tabs" id="pr-filter" data-nosnap="">
-          <div className="filters pr-sk" role="group" aria-label="Lọc theo kỹ năng">
+        <p className="muted pr-how mx-0 -mt-1 mb-0 text-[14.5px]">{t(N.mini ? 'ltMiniS' : 'ltDangS')}</p>
+        <div className="row c-tabs gap-2.5 flex-wrap" id="pr-filter" data-nosnap="">
+          <div className="filters max-900:contents max-900:[&_button]:h-9.5 max-900:[&_button]:px-3 max-900:[&_button]:py-0 max-900:[&_button]:gap-1.5" role="group" aria-label="Lọc theo kỹ năng">
             {[nut('all', 'Tất cả'), ...KN.map((k) => nut(k, A.skMeta(k).name))]}
           </div>
           <NutSoSai loai="p" ky={ky} />
         </div>
       </div>
       {ds.length ? (
-        <div className="luoi g-auto">{ds.map(the)}</div>
+        <div className="luoi g-auto grid-cols-[repeat(auto-fill,minmax(260px,1fr))]">{ds.map(the)}</div>
       ) : (
         <div className="card empty">
           <Be mood="think" s={72} />

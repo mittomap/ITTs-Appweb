@@ -166,7 +166,7 @@ export function page() {
         ) : null}
       </td>
       <td className="act">
-        <div className="oda-acts">
+        <div className="flex flex-wrap gap-1.5 justify-end w-67.5 max-w-full ml-auto max-700:w-auto max-700:justify-start">
           {o.st === 'wait' ? (
             <>
               <button type="button" className="qtr-btn pri sm" data-oda="paid" data-id={o.id}>
@@ -290,7 +290,7 @@ export function capCard() {
         Dùng khi học viên đóng tiền ngoài app (học 1-1), được đền bù hoặc học bổng. App của học viên tự mở khi vào lại. Chưa có tài khoản thì cấp trước, học
         viên tạo tài khoản bằng đúng số này là nhận.
       </p>
-      <form data-odaform="cap" className="oda-cap">
+      <form data-odaform="cap" className="oda-cap grid gap-3 mt-3">
         {f('phone', 'Số điện thoại tài khoản', { type: 'tel', inputMode: 'numeric', placeholder: '09...' })}
         <label className="qtr-f">
           <span>Khóa học</span>
@@ -302,7 +302,7 @@ export function capCard() {
             ))}
           </Chon>
         </label>
-        <div className="oda-2">
+        <div className="grid grid-cols-[1fr_1fr] gap-3 [align-items:end]">
           {f('thang', 'Số tháng học (0 đến 36)', { type: 'number', min: '0', max: '36', inputMode: 'numeric', placeholder: '0' })}
           {f('ngay', 'Số ngày Mentor (0 đến 60)', { type: 'number', min: '0', max: '60', inputMode: 'numeric', placeholder: '0' })}
         </div>

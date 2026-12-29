@@ -35,7 +35,7 @@ function DanhSach() {
               className={'card pic-set' + (khoa ? ' locked' : '')}
               {...(khoa ? { 'data-buymod': 'pic' } : { 'data-set': s.id, onClick: () => di(`${GOC}/${s.id}`) })}
             >
-              <span className="pic-row">
+              <span className="pic-row flex gap-2">
                 {s.words.slice(0, 4).map((w) => (
                   <span key={w[1]}>{w[0]}</span>
                 ))}
@@ -123,7 +123,7 @@ function LamBai({ so }: { so: number }) {
           ten={`Đúng ${n}/8 từ`}
           moc={n >= 7 ? ['win', 'win'] : n >= 5 ? ['ok', 'ok'] : ['sad', 'meh']}
           giua={
-            <div className="pic-sum">
+            <div className="pic-sum flex flex-wrap gap-2 justify-center">
               {bai.words.map((w, i) => (
                 <span key={w[1]} className={kq[i] ? 'ok' : 'no'}>
                   {w[0] + ' '}
@@ -152,7 +152,7 @@ function LamBai({ so }: { so: number }) {
   const [hinh, , nghia] = bai.words[cau];
   return (
     <div className="stack">
-      <section className="card pad pic-q">
+      <section className="card pad pic-q flex flex-col gap-3.5 items-center text-center max-w-[620px] w-full mx-auto my-0">
         <div className="row">
           <button className="btn btn-sm b-o" data-act="back" onClick={() => di(GOC)}>
             <Icon ve="back" />
@@ -166,12 +166,12 @@ function LamBai({ so }: { so: number }) {
         <div className="pic-art" role="img" aria-label={'Hình minh họa: ' + nghia}>
           {hinh}
         </div>
-        <p className="muted pic-vi">
+        <p className="muted m-0">
           {'Nghĩa: '}
           <b>{nghia}</b>
           {` · ${dap.replace(/ /g, '').length} chữ cái`}
         </p>
-        <div className="pic-boxes" aria-hidden="true">
+        <div className="pic-boxes flex gap-1.5 flex-wrap justify-center max-520:[&_i]:w-6 max-520:[&_i]:h-8 max-520:[&_i]:text-17" aria-hidden="true">
           {dap.split('').map((c, i) => (c === ' ' ? <i key={i} className="sp" /> : <i key={i}>{i < mo || ra ? c : ''}</i>))}
         </div>
         <input

@@ -475,7 +475,7 @@
     qHTML: (t, n) => { const v = String(t || '').trim(); if (A.mq.noQ(v)) return `<span class="qtr-mute mq-noq">${A.esc(tx('noQ'))}</span>`; return A.esc(n ? v.slice(0, n) : v); },
     /* Phía Mentor ('qtr'): thêm các phương án, đáp án đúng và nút mở đúng câu trong app */
     ctxMore: (c) => { const L = Array.isArray(c.opts) ? c.opts.filter((o) => String(o || '').trim()) : [], k = String(c.right || c.key || ''), h = /^#\/[^"'<>\s]*$/.test(c.link || '') ? c.link : '', ab = (o, i) => (/^[A-F]\.\s/.test(o) ? o : 'ABCDEF'[i] + '. ' + o);
-      return (L.length ? `<span class="mq-ctx-o">${L.map((o, i) => { const t = ab(String(o), i); return `<span>${t === k ? '<b>' + A.esc(t) + '</b>' : A.esc(t)}</span>`; }).join('')}</span>` : '') + (k && !c.right ? `<span>${A.esc(tx('ctxRight'))}: <b>${A.esc(k)}</b></span>` : '') + (h ? `<a class="mq-ctx-go" href="${A.esc((window.ITTS_APP_URL || 'index.html') + (window.ITTS_APP_URL ? '' : h))}" target="_blank" rel="noopener">${A.esc(tx('ctxOpen'))}</a>` : ''); },
+      return (L.length ? `<span class="flex flex-col gap-0.5 mx-0 my-0.5">${L.map((o, i) => { const t = ab(String(o), i); return `<span>${t === k ? '<b>' + A.esc(t) + '</b>' : A.esc(t)}</span>`; }).join('')}</span>` : '') + (k && !c.right ? `<span>${A.esc(tx('ctxRight'))}: <b>${A.esc(k)}</b></span>` : '') + (h ? `<a class="self-start underline [text-underline-offset:3px] font-semibold text-redI px-0 py-1" href="${A.esc((window.ITTS_APP_URL || 'index.html') + (window.ITTS_APP_URL ? '' : h))}" target="_blank" rel="noopener">${A.esc(tx('ctxOpen'))}</a>` : ''); },
     ctxHTML: (c, cls) => (c && (c.where || c.q) ? `<span class="mq-ctx${cls ? ' ' + cls : ''}"><b>${A.esc(String(c.where || '').replace(/(^|· )Buổi (?=\d)/g, '$1Bài ')) /* câu gửi trước 23/12/2026 còn lưu chữ Buổi */}</b>${c.q ? `<span>“${A.esc(String(c.q).trim().replace(/^["“”'‘’]+|["“”'‘’]+$/g, ''))}”</span>` : ''}${c.mine ? `<span>${cls === 'qtr' ? 'Học viên chọn' : A.esc(tx('ctxMine'))}: <b>${A.esc(c.mine)}</b>${c.right ? ` · ${A.esc(tx('ctxRight'))}: <b>${A.esc(c.right)}</b>` : ''}</span>` : ''}${cls === 'qtr' ? A.mq.ctxMore(c) : ''}</span>` : ''),
     edit: (id, q) => both((d) => { const e = d.list.find((x) => x.id === id); if (e) Object.assign(e, { skill: q.skill, text: q.text, files: q.files || e.files }); return e; }, 'edit', { id, skill: q.skill, text: q.text, files: q.files || [] }),
     leave: (id) => both((d) => { const e = d.list.find((x) => x.id === id); if (e && ['wait', 'call'].includes(e.status)) { e.status = 'left'; e.endAt = Date.now(); e.endWhy = 'self'; } return e; }, 'leave', { id }),
@@ -540,9 +540,9 @@
        ad: trang quản trị (phần đang chờ trả lời không in câu trả lời, vì ô trả lời nằm ở cột bên) */
     threadHTML: (a, ad) => {
       const E = A.esc, t = when;
-      const fl = (L) => (L && L.length ? `<span class="mq-files">${L.map((f) => `<span class="mq-file">${A.icon.clip(13)} ${E(f.name)}</span>`).join('')}</span>` : '');
+      const fl = (L) => (L && L.length ? `<span class="mq-files flex flex-wrap gap-1.5">${L.map((f) => `<span class="mq-file">${A.icon.clip(13)} ${E(f.name)}</span>`).join('')}</span>` : '');
       const meta = (c) => (c.editedAt ? `<small class="mq-ed">${E(tx('thEdited', { time: t(c.editedAt) }))}</small>` : '') + (c.adds || []).map((x) => `<div class="mq-add"><small>${E(tx('thAdd', { time: t(x.at) }))}</small>${x.text ? `<p>${E(x.text)}</p>` : ''}${fl(x.files)}</div>`).join('');
-      const ans = (c, last) => (c.answer && !(ad && last) ? `<div class="mq-ans"><b>${E(tx('thAns', { who: c.ansBy || 'Mentor' }))}</b><p>${E(c.answer)}</p><small class="muted">${t(c.ansAt)}</small></div>` : '');
+      const ans = (c, last) => (c.answer && !(ad && last) ? `<div class="mq-ans self-stretch px-3.5 py-2.5 bg-grnT rounded-10 flex flex-col gap-1"><b>${E(tx('thAns', { who: c.ansBy || 'Mentor' }))}</b><p>${E(c.answer)}</p><small class="muted">${t(c.ansAt)}</small></div>` : '');
       const M = a.more || [];
       return meta(a) + ans(a, !M.length) + M.map((m, i) => `<div class="mq-more"><small>${ad ? 'Học viên hỏi thêm lúc ' + t(m.at) : E(tx('thMore', { time: t(m.at) }))}${m.trial && !ad ? ' · ' + E(tx('hTrial')) : ''}</small><p>${E(m.text)}</p>${fl(m.files)}${meta(m)}</div>${ans(m, i === M.length - 1)}`).join('');
     },
@@ -582,7 +582,7 @@
           if (zc !== c0 || !el.isConnected) { if (bar) bar.remove(); clearInterval(T); return; }
           if (need()) {
             if (!bar) { bar = document.createElement('div'); bar.className = 'mq-snd'; bar.setAttribute('role', 'alert'); bar.setAttribute('data-keep', '');
-              bar.innerHTML = `<span class="mq-snd-ic">${A.icon.volume ? A.icon.volume(20) : ''}</span><span class="mq-snd-tx">${A.esc(tx('zSound'))}</span><button type="button" class="${ADM ? 'qtr-btn pri' : 'btn b-r'}">${A.esc(tx('zSoundBtn'))}</button>`;
+              bar.innerHTML = `<span class="inline-flex flex-none">${A.icon.volume ? A.icon.volume(20) : ''}</span><span class="flex-1 min-w-45">${A.esc(tx('zSound'))}</span><button type="button" class="${ADM ? 'qtr-btn pri' : 'btn b-r'}">${A.esc(tx('zSoundBtn'))}</button>`;
               bar.querySelector('button').addEventListener('click', () => { unlock(el); setTimeout(tick, 600); if (!ADM && cfg().autoAV !== false) setTimeout(() => { if (zc === c0) setAV(c0, el, true); }, 1500); }); }
             if (bar.nextSibling !== el && el.parentNode) el.parentNode.insertBefore(bar, el);
           } else if (bar) { bar.remove(); bar = null; }
@@ -813,7 +813,7 @@
   const devBox = (o) => {
     o = o || {}; const D = DEV, I = A.icon || {}, H = (k) => A.esc(tx(k)), act = o.act || (() => ''), tour = o.tour ? ` data-tour-at="${o.tour}"` : '';
     const ic = (n) => (I[n] ? I[n](16) : '');
-    const again = `<button type="button" class="mq-dev-a mq-dev-again" ${act('check')}>${H('dAgain')}</button>`;
+    const again = `<button type="button" class="mq-dev-a [background:none] [border:0] p-0 text-blu underline cursor-pointer [font:inherit] mq-dev-again" ${act('check')}>${H('dAgain')}</button>`;
     const bad = (icn, title, text) => `<div class="mq-dev bad"${tour} role="status">${ic(icn)}<span><b>${H(title)}</b><br>${H(text)}<br>${again}</span></div>`;
     if (ASK) return `<div class="mq-dev asking"${tour} role="status"><i class="co-spin" aria-hidden="true"></i><span>${H(ASK === 'noti' ? 'dAskNoti' : 'dAsking')}</span></div>`;
     if (D.mic === 'block' || D.cam === 'block') return bad('lock', D.mic === 'block' && D.cam === 'block' ? 'dBlkBoth' : D.mic === 'block' ? 'dBlkMic' : 'dBlkCam', devHelp());
@@ -822,7 +822,7 @@
     if (D.mic === 'ok' && (D.cam === 'ok' || D.cam === 'none' || D.cam === 'na')) {
       const noCam = D.cam !== 'ok', notiOk = D.noti === 'ok';
       const key = noCam ? 'dReadyNoCam' : notiOk ? 'dReady' : 'dReadyMc';
-      const tail = notiOk || D.noti === 'na' ? '' : D.noti === 'block' ? `<span class="mq-dev-sub">${H('dNotiBlk')}</span>` : `<button type="button" class="mq-dev-a" ${act('noti')}>${H('dNotiBtn')}</button>`;
+      const tail = notiOk || D.noti === 'na' ? '' : D.noti === 'block' ? `<span class="mq-dev-sub text-13 text-mute">${H('dNotiBlk')}</span>` : `<button type="button" class="mq-dev-a [background:none] [border:0] p-0 text-blu underline cursor-pointer [font:inherit]" ${act('noti')}>${H('dNotiBtn')}</button>`;
       return `<div class="mq-dev ok"${tour} role="status">${ic('check')}<span>${H(key)}</span>${tail}</div>`;
     }
     return `<div class="mq-dev"${tour}>${ic('mic')}<span>${H(o.need || 'dNeed')}</span><button type="button" class="btn btn-sm b-o" ${act('allow')}>${H('dAllow')}</button></div>`;
@@ -908,12 +908,12 @@
   document.addEventListener('keydown', (ev) => { if (pop && ev.key === 'Escape') { an(); loop(); } });
   const popHTML = (e, r, left) => `<section class="dlg dlg-mqcall" role="alertdialog" aria-modal="true" aria-labelledby="mqal-t" aria-describedby="mqal-d">
       <button class="dlg-x" data-mqal="hide" aria-label="${A.esc(tx('alHide'))}">×</button>
-      <div class="mup-head">${A.cam ? A.cam('combo', 72) : ''}<div class="cb-badge mqal-badge">${A.icon.bell(14)} ${A.esc(tx('cbTitle'))}</div></div>
+      <div class="mup-head flex items-center gap-3">${A.cam ? A.cam('combo', 72) : ''}<div class="cb-badge self-center text-13">${A.icon.bell(14)} ${A.esc(tx('cbTitle'))}</div></div>
       <h2 id="mqal-t">${A.esc(tx('cTitle', { room: roomLabel(r) }))}</h2>
-      <div class="mqal-cd" aria-hidden="true"><b data-mqal-cd>${left}</b><small>${A.esc(tx('alSecs'))}</small></div>
+      <div class="mqal-cd flex flex-col items-center justify-center w-30 h-30 rounded-[50%] bg-redT text-redI" aria-hidden="true"><b data-mqal-cd>${left}</b><small>${A.esc(tx('alSecs'))}</small></div>
       <p class="muted" id="mqal-d">${A.esc(tx('alText', { s: left, n: e.calls, m: +cfg().maxCalls || 2 }))}</p>
-      <div class="dlg-acts"><button class="btn b-r mqal-go" data-mqal="go">${A.icon.video(20)} ${A.esc(tx('cEnter'))}</button></div>
-      <small class="muted mqal-note">${A.esc(tx(DEV.mic === 'ok' ? 'alReady' : 'alNoMic'))}</small></section>`;
+      <div class="dlg-acts"><button class="btn b-r mqal-go text-18 px-6.5 py-3.5 min-h-13.5" data-mqal="go">${A.icon.video(20)} ${A.esc(tx('cEnter'))}</button></div>
+      <small class="muted text-13">${A.esc(tx(DEV.mic === 'ok' ? 'alReady' : 'alNoMic'))}</small></section>`;
   const loop = () => {
     poll();
     let d; try { d = read(); } catch (e) { return; }
@@ -940,7 +940,7 @@
       } else closePop();
       if (!onPage && !pop) {
         if (!bar) { bar = document.createElement('div'); bar.className = 'mq-callbar'; bar.setAttribute('role', 'alert'); document.body.appendChild(bar); }
-        bar.innerHTML = `<span class="mq-cb-ic">${A.icon.bell(20)}</span><span class="mq-cb-tx"><b>${A.esc(tx('cbTitle'))}</b><small>${A.esc(tx('cbSub', { room: roomLabel(r), s: left, n: e.calls, m: +cfg().maxCalls || 2 }))}</small></span><button class="btn btn-sm b-r" data-mqal="go">${A.esc(tx('cbBtn'))}</button>`;
+        bar.innerHTML = `<span class="w-10 h-10 rounded-[50%] grid place-items-center bg-acT text-acI flex-none">${A.icon.bell(20)}</span><span class="mq-cb-tx flex flex-col flex-1 min-w-0"><b>${A.esc(tx('cbTitle'))}</b><small>${A.esc(tx('cbSub', { room: roomLabel(r), s: left, n: e.calls, m: +cfg().maxCalls || 2 }))}</small></span><button class="btn btn-sm b-r" data-mqal="go">${A.esc(tx('cbBtn'))}</button>`;
       } else if (bar) { bar.remove(); bar = null; }
       }
     } else {

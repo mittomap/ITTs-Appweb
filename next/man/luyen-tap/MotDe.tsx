@@ -155,7 +155,7 @@ function DeViet({ M, phan }: { M: MayDe; phan?: KhungPhan }) {
   return (
     <>
       {done && !pm ? (
-        <div className="tm-wrap">
+        <div className="max-w-[1100px] mx-auto mt-0 mb-4.5 px-1 py-0">
           <Html h={A.tm.practice(T, M.tmr, M.picks, M.left, M.text)} />
         </div>
       ) : null}
@@ -230,7 +230,7 @@ function DeNoiXong({ M, phan }: { M: MayDe; phan?: KhungPhan }) {
         <h3>{bo ? A.uiTx('spkSkip') : 'Hoàn thành phần Nói!'}</h3>
         {S.some((s) => s.sample) ? <p className="muted">{A.uiTx('spkDone')}</p> : null}
         {co.some(Boolean) ? (
-          <div className="spk-rv">
+          <div className="grid gap-2 w-full text-left">
             {S.map((s, i) =>
               co[i] ? (
                 <XemThem key={i} ten={`${i + 1}. ${s.q}`}>
@@ -265,8 +265,8 @@ function DeNoiLam({ M, phan }: { M: MayDe; phan?: KhungPhan }) {
   if (!s) return <DeNoiXong M={M} phan={phan} />;
   return (
     <div className="exam" style={cot(820)}>
-      <div className="card q-card" key={M.stage}>
-        <div className="q-head">
+      <div className="card px-7 py-6 flex flex-col gap-4 max-600:p-4.5" key={M.stage}>
+        <div className="q-head flex justify-between items-center gap-3 flex-wrap">
           <span className="tag t-red">{s.part}</span>
           <span className="muted" style={{ fontSize: 14 }}>
             {`${s.prep ? 'Chuẩn bị ' + A.fmt(s.prep) : 'Trả lời ngay'} · Nói ${A.fmt(s.lim)}`}
@@ -277,7 +277,7 @@ function DeNoiLam({ M, phan }: { M: MayDe; phan?: KhungPhan }) {
         <ThanhNoi M={M} sp={() => M.sp} chuanBi={() => (M.T.stages![M.stage] ? M.chuanBi() : 0)} lim={s.lim} />
         {M.sp && M.sp.phase === 'end' ? <Html h={A.ghi.html(M.gk(M.stage))} /> : null}
         <CauMau chu={s.sample} />
-        <div className="q-foot">
+        <div className="q-foot flex justify-between items-center gap-3 flex-wrap">
           <button className="btn b-o" data-act="sprev" disabled={M.stage === 0} onClick={() => M.sangCau(-1)}>
             ‹ Câu trước
           </button>
@@ -319,7 +319,7 @@ function ChoBatDau({ M }: { M: MayDe }) {
     m = A.skMeta(T.skill);
   return (
     <div className="exam" style={cot(760)}>
-      <div className="card pad stack mk-intro clk-intro">
+      <div className="card pad stack mk-intro items-start clk-intro">
         <Be mood="happy" s={88} />
         <span className={'tag ' + m.tag}>{m.name}</span>
         <h2>{T.title}</h2>
@@ -330,7 +330,7 @@ function ChoBatDau({ M }: { M: MayDe }) {
           <li>Nếu chưa muốn làm, bạn bấm Hủy để quay lại. Bài này sẽ không được tính.</li>
           <Html h={A.clk.RULE} />
         </ul>
-        <div className="row clk-acts">
+        <div className="row clk-acts justify-start gap-2.5 flex-wrap max-760:sticky max-760:bottom-0 max-760:z-2 max-760:w-full max-760:bg-card max-760:-mx-1 max-760:my-0 max-760:px-1 max-760:pt-2.5 max-760:pb-[calc(10px_+_env(safe-area-inset-bottom))]">
           <a className="btn b-o" href={A.url.kho(A.examOf(T))} data-noguard="">
             Hủy
           </a>

@@ -45,39 +45,39 @@ export function TheDe({
       data-tour-at={tour}
       {...(khoa && !tam ? { 'data-testbuy': ky, role: 'button', tabIndex: 0 } : {})}
     >
-      <div className="tc-top">
+      <div className="tc-top flex items-center gap-2 min-h-8">
         {hinh}
-        <span className="tc-kind">{loai}</span>
+        <span className="text-13 font-semibold text-ink2 [min-width:min-content]">{loai}</span>
         {tt ? <span className={'tc-st ' + (dang ? 'on' : 'ok')}>{tt}</span> : null}
       </div>
       <h3 title={ten}>{ten}</h3>
       {ta ? <p title={ta}>{ta}</p> : null}
-      <div className="tc-facts">
+      <div className="tc-facts flex flex-wrap mt-auto pt-2.5 text-13 font-semibold text-ink2 [&_span:has(+.tag)]:mr-2">
         {so.filter(Boolean).map((x, i) => (
           <span key={i}>{x}</span>
         ))}
         <Html h={A.nguonDe ? A.nguonDe(id) : ''} /> {/* nhãn cho đội kiểm nội dung: không chen vào hàng đầu, chỗ đó để loại đề và điểm */}
         {xem ? (
-          <a className="tc-see" href={xem}>
+          <a className="ml-auto text-ink underline [text-underline-offset:3px]" href={xem}>
             {A.uiTx('tcView')}
           </a>
         ) : null}
       </div>
       {khoa && tam ? (
-        <p className="g-lock-l">
+        <p className="g-lock-l flex items-center gap-1.5 mx-0 mt-auto mb-0 pt-2 text-[13.5px] font-semibold text-mute [&_svg]:flex-none">
           <Icon ve="lock" s={15} />
           <span>{A.uiTx('modTam')}</span>
         </p>
       ) : khoa ? (
         <Html h={A.guestLockLine(0, ky)} />
-      ) : <div className="tc-acts">{chan}</div>}
+      ) : <div className="tc-acts flex items-center gap-3">{chan}</div>}
     </article>
   );
 }
 /* Dòng đầu trang khi kỳ thi đang tạm khóa đề (RULES.deTam) */
 export function TamKhoa({ ky }: { ky: string }) {
   return (
-    <p className="muted g-try" role="status" data-tam={ky}>
+    <p className="muted g-try flex gap-2 items-center m-0 text-14" role="status" data-tam={ky}>
       <Icon ve="lock" s={15} />
       <span>{A.uiTx('deTamS', { ky })}</span>
     </p>
@@ -121,7 +121,7 @@ export function NhomDe<T extends { id: string }>({
           {moTa}
         </p>
       ) : null}
-      {L.length ? <div className="luoi g-auto">{L.map(the)}</div> : null}
+      {L.length ? <div className="luoi g-auto grid-cols-[repeat(auto-fill,minmax(260px,1fr))]">{L.map(the)}</div> : null}
       {khach ? <Html h={A.guestMore(g.more, '', '', ky, !L.length)} /> : null}
       {khach ? null : them}
     </section>
@@ -151,7 +151,7 @@ export function TabKho({ loai, ky, thieu }: { loai: 'p' | 'm'; ky: string; thieu
     <>
       {ds.length > 1 ? (
         <div className="pr-khod">
-          <nav ref={hang} className="sh-seg pr-kho" data-tour-at="kho" aria-label={A.uiTx(L.nhom)}>
+          <nav ref={hang} className="sh-seg pr-kho max-w-full max-560:flex max-560:flex-1 max-560:min-w-0 max-560:rounded-18" data-tour-at="kho" aria-label={A.uiTx(L.nhom)}>
             {ds.map((e) => (
               <a key={e} data-ex={e} href={L.ve(e)} aria-current={ky === e ? 'page' : undefined} onClick={() => (vuaBam = ky !== e)}>
                 <span>
@@ -167,7 +167,7 @@ export function TabKho({ loai, ky, thieu }: { loai: 'p' | 'm'; ky: string; thieu
         </div>
       ) : null}
       {thieu ? (
-        <p className="muted g-try pr-khono" role="status">
+        <p className="muted g-try flex gap-2 items-center m-0 text-14 pr-khono" role="status">
           <Icon ve="info" s={15} />
           <span>
             {A.uiTx(L.khong, { can: thieu, kythi: ky }) + ' '}

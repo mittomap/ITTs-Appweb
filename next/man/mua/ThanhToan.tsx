@@ -21,7 +21,7 @@ function NguoiMua({ M, bam }: { M: MayDon; bam: Bam }) {
       </div>
     );
   return (
-    <section className="stack co-sec">
+    <section className="stack gap-2.5">
       <div>
         <h2 style={T18}>Người mua</h2>
         {M.S.editBuyer ? (
@@ -47,14 +47,14 @@ function NguoiMua({ M, bam }: { M: MayDon; bam: Bam }) {
             })}
           </div>
           {A.auth && A.auth.guest ? null : (
-            <p className="er-priv">
+            <p className="text-13 text-mute flex gap-1.5 items-start m-0">
               <Icon ve="user" s={13} /> Khi bạn sửa ở đây, thông tin trong Hồ sơ cũng đổi theo.
             </p>
           )}
         </>
       ) : (
-        <div className="co-acct">
-          <span className="avatar" aria-hidden="true">
+        <div className="co-acct flex items-center gap-3.5 px-4 py-3.5 border-[1.5px] border-line rounded-14 bg-soft2 max-600:p-3 max-600:gap-2.5 [&_span]:text-mute [&_span]:[word-break:break-word]">
+          <span className="avatar w-18 h-18 rounded-[50%] bg-acT text-acI grid place-items-center text-28 font-bold flex-none" aria-hidden="true">
             {B.name.trim().split(/\s+/).pop()!.charAt(0).toUpperCase()}
           </span>
           <div>
@@ -74,7 +74,7 @@ function NguoiMua({ M, bam }: { M: MayDon; bam: Bam }) {
 function OMa({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
   const ve = useDuLieu();
   return (
-    <section className="co-code">
+    <section className="co-code flex flex-col gap-1.5 [&_label]:text-14 [&_label]:font-semibold [&_label]:text-ink2">
       <label htmlFor="co-promo">{chu('coCode', 'Mã giới thiệu hoặc mã kích hoạt')}</label>
       <div className="row" style={{ gap: 8, flexWrap: 'nowrap' }}>
         <input
@@ -107,7 +107,7 @@ function OMa({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
         </button>
       </div>
       {M.promoMsg ? (
-        <small className={D.promo && !M.promoBad ? 'co-ok' : 'er-err'} role={M.promoBad ? 'alert' : undefined}>
+        <small className={D.promo && !M.promoBad ? 'text-grnI text-13' : 'er-err'} role={M.promoBad ? 'alert' : undefined}>
           {M.promoMsg}
         </small>
       ) : null}
@@ -134,15 +134,15 @@ function CachTra({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
       </div>
     );
   return (
-    <section className="stack co-sec">
+    <section className="stack gap-2.5">
       <div>
         <h2 style={T18}>Thanh toán bằng</h2>
       </div>
-      <div className="co-paygrid" style={kieu({ '--n': n <= 3 ? n : n === 4 ? 2 : 3 })} role="radiogroup" aria-label="Phương thức thanh toán">
+      <div className="co-paygrid grid gap-2 grid-cols-[repeat(var(--n,2),minmax(0,1fr))] max-900:grid-cols-[repeat(2,minmax(0,1fr))]" style={kieu({ '--n': n <= 3 ? n : n === 4 ? 2 : 3 })} role="radiogroup" aria-label="Phương thức thanh toán">
         {P.map((p) => (
-          <label key={p.id} className={'sh-opt co-pm' + (M.S.pay === p.id ? ' on' : '')}>
+          <label key={p.id} className={'sh-opt co-pm p-2.5 gap-2 min-h-13 relative [&:focus-within]:[outline:2px_solid_var(--red)] [&:focus-within]:[outline-offset:2px] [&_input]:absolute [&_input]:opacity-0 [&_input]:pointer-events-none' + (M.S.pay === p.id ? ' on' : '')}>
             <input type="radio" name="co-pay" value={p.id} checked={M.S.pay === p.id} onChange={(e) => bam(() => M.cachTra(p.id), e.currentTarget)} />
-            <span className="co-pic" aria-hidden="true">
+            <span className="co-pic w-9 h-9 flex-none rounded-10 grid place-items-center bg-soft text-ink2" aria-hidden="true">
               <Icon ve={p.ic} s={18} />
             </span>
             <span className="sh-tx">
@@ -166,7 +166,7 @@ const Luu = ({ ic, children, ...p }: { ic: string; children: ReactNode } & HTMLA
 );
 function DongChep({ ten, chep, children }: { ten: string; chep?: string; children: ReactNode }) {
   return (
-    <div className="co-kv-r">
+    <div className="co-kv-r grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2.5 px-0 py-2 [border-bottom:1px_solid_var(--line)] text-14">
       <span>{ten}</span>
       <b>{children}</b>
       {chep ? (
@@ -194,7 +194,7 @@ function DaBao({ M }: { M: MayDon }) {
     p = (n: number) => String(n).padStart(2, '0');
   return (
     <>
-      <div className="mup-ok co-wait co-said" role="status">
+      <div className="mup-ok co-wait items-start font-medium [&>svg]:flex-none [&>svg]:mt-0.25" role="status">
         <Icon ve="check" s={20} />
         <span>
           <b>
@@ -240,10 +240,10 @@ function ChuyenTien({ M, D }: { M: MayDon; D: Don }) {
         <p className="muted" style={T14}>
           {S.pay === 'bank' ? (
             <>
-              <span className="co-how-d">
+              <span className="max-759:hidden">
                 Bạn mở app ngân hàng và chọn Quét QR. Số tiền và nội dung chuyển khoản đã được điền sẵn. Bạn giữ nguyên nội dung để trung tâm nhận ra đơn nhé.
               </span>
-              <span className="co-how-m">{A.uiTx('coHowM')}</span>
+              <span className="hidden max-759:inline">{A.uiTx('coHowM')}</span>
             </>
           ) : S.pay === 'vnpay' ? (
             'Khi có cổng thật, bạn được chuyển sang trang VNPay để quét QR hoặc nhập thẻ. App không bao giờ hỏi số thẻ.'
@@ -258,15 +258,15 @@ function ChuyenTien({ M, D }: { M: MayDon; D: Don }) {
         </Luu>
       ) : null}
       {S.said && !thieu ? <DaBao M={M} /> : null}
-      <div className="co-pay">
-        <figure className="co-qr">
+      <div className="co-pay flex gap-5 items-start flex-wrap max-600:justify-center max-759:flex-col">
+        <figure className="co-qr m-0 flex flex-col items-center gap-1.5 p-3 border border-line rounded-14 bg-white [&_figcaption]:text-12 [&_figcaption]:text-[#646B79] [&>img]:max-w-55">
           <img src={A.mua.qr(due, ma)} width={220} height={220} alt={`Mã QR chuyển khoản ${A.money(due)}, nội dung ${ma}`} />
           <figcaption>Quét bằng app ngân hàng bất kỳ</figcaption>
-          <button type="button" className="btn btn-sm b-o co-qrsave" data-qrsave={A.mua.qr(due, ma)} data-qrname={`QR-${S.oid}.png`}>
+          <button type="button" className="btn btn-sm b-o mt-0.5" data-qrsave={A.mua.qr(due, ma)} data-qrname={`QR-${S.oid}.png`}>
             <Icon ve="image" s={14} /> {chu('coQrSave', 'Lưu ảnh QR')}
           </button>
         </figure>
-        <div className="co-kv">
+        <div className="co-kv flex-1 min-w-60 flex flex-col max-600:min-w-full">
           <DongChep ten={due < D.total ? A.uiTx('ordLackK') : 'Số tiền'} chep={String(due)}>
             {A.money(due)}
           </DongChep>
@@ -321,10 +321,10 @@ const DongY = ({ M, bam }: { M: MayDon; bam: Bam }) => (
 );
 
 const TomTat = ({ D }: { D: Don }) => (
-  <aside className="card pad stack co-sum co-sum-co" aria-label="Tóm tắt đơn hàng">
+  <aside className="card pad stack co-sum sticky top-[var(--dinh,84px)] gap-3.5 max-1023:static max-900:hidden" aria-label="Tóm tắt đơn hàng">
     <h2 style={T18}>Đơn hàng</h2>
     {D.lines.length ? (
-      <div className="co-lines">
+      <div className="flex flex-col gap-2.5">
         {D.lines.map((x, i) => (
           <DongTien
             key={i}
@@ -339,7 +339,7 @@ const TomTat = ({ D }: { D: Don }) => (
         Chưa chọn gói nào. <a href="#/chon-lo-trinh">Chọn lộ trình</a>
       </p>
     )}
-    <div className="co-tot">
+    <div className="co-tot flex flex-col gap-1.5 [border-top:1px_solid_var(--line)] pt-3 text-14">
       <DongGiam O={D} ma={D.promo && D.promoOff ? D.promo.code + (D.promo.name ? ' · ' + D.promo.name : '') : ''} />
       <div className="co-sumrow">
         <span>Tổng thanh toán</span>
@@ -432,8 +432,8 @@ function ThanhToan({ M }: { M: MayDon }) {
     <>
       <Html h={A.afiNote ? A.afiPickNote!(KT) + A.afiNote(KT) : ''} />
       <Html h={A.earlyBanner(true)} />
-      <div className="co-grid">
-        <section className="card pad stack co-main">
+      <div className="co-grid grid grid-cols-[minmax(0,1fr)_340px] gap-5 [align-items:start] max-1023:grid-cols-[1fr]">
+        <section className="card pad stack co-main gap-5">
           {S.step === 0 ? (
             <>
               {/* đã có đơn đang chờ: nói trước khi trả thêm lần nữa */}
@@ -445,7 +445,7 @@ function ThanhToan({ M }: { M: MayDon }) {
             </>
           ) : (
             <>
-              <button className="btn b-link co-back" data-nav="-1" disabled={M.busy} onClick={(e) => bam(() => M.lui(), e.currentTarget)}>
+              <button className="btn b-link co-back self-start inline-flex items-center gap-1.5 p-0" data-nav="-1" disabled={M.busy} onClick={(e) => bam(() => M.lui(), e.currentTarget)}>
                 <Icon ve="back" s={16} /> Đổi phương thức hoặc sửa đơn
               </button>
               <ChuyenTien M={M} D={D} />
@@ -453,7 +453,7 @@ function ThanhToan({ M }: { M: MayDon }) {
           )}
           {S.step === 0 && D.lines.length && !M.askPay(D) ? <DongY M={M} bam={bam} /> : null}
           <div className="co-bar">
-            <div className="co-bar-t">
+            <div className="co-bar-t flex flex-col min-w-0 flex-[1_1_auto] max-600:flex-none [&_small]:text-12 [&_small]:text-mute [&_b]:text-20 [&_b]:font-extrabold [&_b]:whitespace-nowrap">
               <small>{S.step === 0 ? 'Tổng' : M.due(D) < D.total ? A.uiTx('ordLackK') : 'Số tiền'}</small>
               <b>{due}</b>
               <ViSao O={D} cls="co-why-bar" />
@@ -468,7 +468,7 @@ function ThanhToan({ M }: { M: MayDon }) {
               }}
             >
               {nut[0]}
-              {nut[1] ? <span className="co-bar-amt">{nut[1]}</span> : null}
+              {nut[1] ? <span className="max-600:hidden">{nut[1]}</span> : null}
             </button>
           </div>
         </section>

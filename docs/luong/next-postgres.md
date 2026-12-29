@@ -83,6 +83,8 @@ Trước đó mọi trang học viên chung một `pages/[[...duong]].tsx`. Nay 
 
 ## Màn React (`next/man/`)
 
+Kiểu dáng: lớp Tailwind ghi trong `className`, `next/scripts/goi-css.mjs` sinh CSS cho cả hai bản (`docs/17-tailwind.md`).
+
 Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src/js/views/`. `next/scripts/goi-man.mjs` gói thành `src/js/react-nen.js` (React, 69 KB nén) , `src/js/man-react.js` (màn mở ngay sau khi đăng nhập và mảnh dùng chung, gói `react`) và `src/js/man-sau.js` (màn khác, gói `man`, chạy sau gói `react`); cả ba là file SINH RA, có vào git, tải ngầm sau trang đầu hoặc ngay khi mở màn cần tới, nên trang của khách không nặng thêm. Người đã đăng nhập mở Trang chủ, Khóa học thì `index.html` gọi gói này ngay từ đầu (`scripts/trang-goi.js`). `build.sh`, `npm run chuan-bi` tự gọi. Máy chưa cài npm trong `next/` vẫn dựng được app, chỉ khi sửa `next/man/` mới cần `cd next && npm ci`. Xung đột khi gộp main ở ba file này: lấy bản nào cũng được rồi chạy lại `build.sh`.
 
 | File | Việc |

@@ -31,7 +31,7 @@ function KyNang({ sk }: { sk: Record<string, [number, number]> }) {
           du = tong >= 5 /* mới làm vài câu thì chưa đủ để nói bao nhiêu % */,
           v = du ? Math.round((dung / tong) * 100) : 0;
         return (
-          <div key={k} className="skill-row">
+          <div key={k} className="skill-row grid grid-cols-[150px_minmax(0,1fr)_56px] gap-3.5 items-center text-14 max-480:grid-cols-[110px_minmax(0,1fr)_44px]">
             <span className="nm">
               <span className="ico" style={{ width: 30, height: 30, borderRadius: 8, background: m.tint, color: m.color }}>
                 <Icon ve={m.icon} s={15} />
@@ -58,7 +58,7 @@ function KyNangTrong({ ky }: { ky: string }) {
   return (
     <section className="stack">
       <h2>{A.uiTx('hzSkill')}</h2>
-      <div className="hz-next hz-sk">
+      <div className="hz-next hz-sk max-640:grid-cols-[repeat(2,minmax(0,1fr))]!">
         {L.map(({ k, m, T }) => {
           const ruot = (
             <>
@@ -77,11 +77,11 @@ function KyNangTrong({ ky }: { ky: string }) {
             </>
           );
           return T ? (
-            <a key={k} href={A.url.exam(T.id)} className="card hz-n">
+            <a key={k} href={A.url.exam(T.id)} className="card hz-n flex flex-col gap-1 p-4.5 text-inherit no-underline can-hover:hover:bg-acT max-640:px-4 max-640:py-3.5 [&_small]:font-bold [&_small]:text-acI [&_b]:text-[16.5px] [&_b]:leading-[1.3]">
               {ruot}
             </a>
           ) : (
-            <div key={k} className="card hz-n">
+            <div key={k} className="card hz-n flex flex-col gap-1 p-4.5 text-inherit no-underline can-hover:hover:bg-acT max-640:px-4 max-640:py-3.5 [&_small]:font-bold [&_small]:text-acI [&_b]:text-[16.5px] [&_b]:leading-[1.3]">
               {ruot}
             </div>
           );
@@ -115,13 +115,13 @@ function diem(t: BaiThi): ReactNode {
 function LichSu({ ds }: { ds: BaiThi[] }) {
   const PT = A.pager('tests', ds);
   return (
-    <section className="card pad stack pg-sec">
+    <section className="card pad stack pg-sec gap-3">
       <div className="row">
         <h3 className="pg-h3">{'Lịch sử luyện tập & thi thử'}</h3>
       </div>
       {ds.length ? (
         <>
-          <div className="hist" data-pgl="tests">
+          <div className="hist flex flex-col [&_a]:text-inherit [&_a]:no-underline can-hover:[&_a:hover]:text-acI" data-pgl="tests">
             {PT.rows.map((t) => {
               const u = A.tienDo.link(t),
                 canThiep = !!t.flags && A.clk.cheated(t.flags);
@@ -132,7 +132,7 @@ function LichSu({ ds }: { ds: BaiThi[] }) {
                     {t.flags ? (
                       <>
                         {' '}
-                        <i className={`tag ${canThiep ? 't-red' : 't-gray'} clk-tag`} title={A.clk.text(t.flags)}>
+                        <i className={`tag ${canThiep ? 't-red' : 't-gray'} not-italic text-11 px-1.75 py-0.5 ml-1 [vertical-align:1px]`} title={A.clk.text(t.flags)}>
                           {canThiep ? 'Có can thiệp' : 'Rời trang'}
                         </i>
                       </>
@@ -229,7 +229,7 @@ function TienDo() {
       owned.length > 3 ? (
         <label className="pg-csel">
           <span className="vh">Chọn chặng</span>
-          <select className="mk-sel" data-pcs="" value={cid} onChange={(e) => doi(e.target.value, e.target)}>
+          <select className="mt-1 px-2 py-1.5 rounded-8 border border-line2 text-14 bg-card text-ink" data-pcs="" value={cid} onChange={(e) => doi(e.target.value, e.target)}>
             {owned.map((x) => (
               <option key={x.id} value={x.id}>
                 {A.courseName(x)}
@@ -238,7 +238,7 @@ function TienDo() {
           </select>
         </label>
       ) : owned.length > 1 ? (
-        <div className="pg-ctabs" role="tablist" aria-label="Chọn chặng">
+        <div className="pg-ctabs flex gap-2 flex-wrap max-640:[&_button]:min-h-11" role="tablist" aria-label="Chọn chặng">
           {owned.map((x) => (
             <button key={x.id} role="tab" data-pc={x.id} aria-selected={x.id === cid} onClick={(e) => doi(x.id, e.currentTarget)}>
               {A.courseName(x)}
@@ -293,7 +293,7 @@ function TienDo() {
           {coKyNang(ky) ? (
             <KyNangTrong ky={ky} />
           ) : (
-            <section className="card pad hz-wait">
+            <section className="card pad hz-wait flex items-center gap-4 text-ink max-640:flex-wrap [&>div]:flex-1 [&>div]:min-w-0 [&>svg]:text-acI [&>svg]:flex-none [&_p]:mx-0 [&_p]:mt-0.5 [&_p]:mb-0">
               <Icon ve="chart" s={28} />
               <div>
                 <b>{A.uiTx('hzNoData')}</b>
@@ -329,7 +329,7 @@ function TienDo() {
     kyNang = (
       <section className="card pad stack pg-sk">
         <h3 className="pg-h3">{'Kỹ năng trong bài học ' + ten}</h3>
-        <p className="muted pg-note">Tỷ lệ đúng trong những câu bạn đã làm.</p>
+        <p className="muted text-13 m-0">Tỷ lệ đúng trong những câu bạn đã làm.</p>
         {cs.length ? <KyNang sk={A.tienDo.kyNang(cs)} /> : <p className="muted">Chặng này chưa mở bài nào. Số liệu sẽ hiện khi bạn bắt đầu học.</p>}
       </section>
     );
@@ -340,17 +340,17 @@ function TienDo() {
   return (
     <>
       {hero}
-      <section className="stack pg-sec">
+      <section className="stack pg-sec gap-3">
         <div className="sec-h">
           <h2>Tổng quan</h2>
         </div>
-        <div className={'pg-top' + (dau ? '' : ' no-odds')}>
+        <div className={'pg-top grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3.5 items-stretch max-1100:grid-cols-[1fr] [&:has(.po-wait)]:grid-cols-[1fr]' + (dau ? '' : ' no-odds')}>
           {dau ? (
-            <div className="card pad pg-odds">
+            <div className="card pad pg-odds flex items-center max-640:p-3.5">
               <NhaTienTri />
             </div>
           ) : null}
-          <div className="kpis pg-kpis">
+          <div className="kpis pg-kpis grid-cols-[repeat(2,minmax(0,1fr))] gap-3 max-640:gap-2.5 [&:not(:has(*))]:hidden">
             {oThi}
             {!coDe || (c && tb == null) ? null : (
               <div className="card kpi">
@@ -363,7 +363,7 @@ function TienDo() {
               <button className="card kpi kpi-btn" data-streak="">
                 <small>
                   {'Chuỗi ngày học '}
-                  <span className="kpi-ic" style={{ color: 'var(--org)' }}>
+                  <span className="inline-flex [vertical-align:-2px]" style={{ color: 'var(--org)' }}>
                     <Icon ve="flame" s={14} />
                   </span>
                 </small>
@@ -374,7 +374,7 @@ function TienDo() {
           </div>
         </div>
       </section>
-      <section className="stack pg-sec">
+      <section className="stack pg-sec gap-3">
         <div className="sec-h">
           <h2>{A.uiTx('hzSkill')}</h2>
           {coDe ? (
@@ -401,20 +401,20 @@ function TienDo() {
             </div>
           </div>
         ) : (
-          <div className="pg-two">
+          <div className="pg-two grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-3.5 max-900:grid-cols-[1fr] items-stretch [&:not(:has(>:nth-child(2)))]:grid-cols-[1fr]">
             {A.weakCard && A.myExams(A.examList()).includes('VSTEP') && A.weakTypes().some((x) => x.n) ? <Html h={A.weakCard()} /> : null}
             {kyNang}
           </div>
         )}
       </section>
-      <section className="stack pg-sec">
+      <section className="stack pg-sec gap-3">
         <div className="sec-h">
           <h2>Thói quen học</h2>
           <span className="muted" style={{ fontSize: 13 }}>
             Chung cho mọi chặng
           </span>
         </div>
-        <div className="pg-two">
+        <div className="pg-two grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-3.5 max-900:grid-cols-[1fr] items-stretch [&:not(:has(>:nth-child(2)))]:grid-cols-[1fr]">
           <Html h={A.streakWeek ? A.streakWeek() : ''} />
           <Html h={A.pace ? A.pace.card() : ''} />
         </div>

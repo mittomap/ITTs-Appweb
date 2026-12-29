@@ -47,7 +47,7 @@ export function text(p?: any, label?: any, o: any = {}) {
       {inp}
       {o.hint ? <small className="st-hint">{o.hint}</small> : null}
       {o.drop ? (
-        <button type="button" className="st-drop" data-sa="unset" data-sp={PA(p)} title="Bỏ mục này">
+        <button type="button" className="st-drop absolute -top-1 right-0 w-6 h-6 grid place-items-center [border:0] [background:none] text-faint cursor-pointer rounded-6 hover:text-[color:var(--bad,#d43)] hover:bg-soft2" data-sa="unset" data-sp={PA(p)} title="Bỏ mục này">
           <Ic k="x" />
         </button>
       ) : null}
@@ -60,7 +60,7 @@ export function num(p?: any, label?: any, o: any = {}) {
   return (
     <div className="st-f sm">
       <label htmlFor={id}>{label}</label>
-      <span className="st-num">
+      <span className="st-num flex items-center gap-1.5 [&_i]:not-italic [&_i]:text-faint [&_i]:text-13">
         <O id={id} type="number" className="st-in" data-sp={PA(p)} data-ty="n" value={St.S(p, 0)} min="0" step={o.step || 1} />
         {o.suf ? <i>{o.suf}</i> : null}
       </span>
@@ -121,13 +121,13 @@ export function list(p?: any, label?: any, o: any = {}) {
           </>
         ) : null}
       </label>
-      <div className="st-list" data-dnd={PA(p)}>
+      <div className="flex flex-col gap-1.5" data-dnd={PA(p)}>
         {arr.map((v: any, i: any) => (
-          <div key={i} className="st-li" data-di={i}>
+          <div key={i} className="st-li flex items-center gap-1.5" data-di={i}>
             <span className="st-grip" draggable="true" title="Kéo để đổi thứ tự">
               <Ic k="grip" />
             </span>
-            <span className="st-n">{o.letters ? String.fromCharCode(65 + i) : i + 1}</span>
+            <span className="w-5 flex-none text-center text-faint text-12 font-semibold">{o.letters ? String.fromCharCode(65 + i) : i + 1}</span>
             {o.area ? (
               <OVan
                 className="st-in st-ta"
@@ -182,8 +182,8 @@ export function grid(p?: any, label?: any, cols?: any, o: any = {}) {
       <label>
         {label} <small>{chuoi`· ${arr.length} dòng`}</small>
       </label>
-      <div className="st-grid" style={css(chuoi`--cols:${cols.map((c?: any) => c.w || '1fr').join(' ')}`)} data-dnd={PA(p)}>
-        <div className="st-gh">
+      <div className="flex flex-col gap-1.5" style={css(chuoi`--cols:${cols.map((c?: any) => c.w || '1fr').join(' ')}`)} data-dnd={PA(p)}>
+        <div className="st-gh grid grid-cols-[18px_var(--cols)_32px] gap-1.5 [align-items:start]">
           <span />
           {cols.map((c: any, iK: number) => (
             <span key={iK}>{c.label}</span>
@@ -192,7 +192,7 @@ export function grid(p?: any, label?: any, cols?: any, o: any = {}) {
         </div>
         {rong(
           arr.map((r: any, i: any) => (
-            <div key={i} className="st-gr" data-di={i}>
+            <div key={i} className="st-gr grid grid-cols-[18px_var(--cols)_32px] gap-1.5 [align-items:start]" data-di={i}>
               <span className="st-grip" draggable="true" title="Kéo để đổi thứ tự">
                 <Ic k="grip" />
               </span>
@@ -204,7 +204,7 @@ export function grid(p?: any, label?: any, cols?: any, o: any = {}) {
               </button>
             </div>
           )),
-        ) || <p className="st-empty">Chưa có dòng nào.</p>}
+        ) || <p className="text-faint text-13 mx-0 my-1">Chưa có dòng nào.</p>}
         <div className="st-row-add">
           <button type="button" className="st-btn ghost sm" data-sa="addrow" data-sp={PA(p)} data-blank={tpl}>
             <Ic k="plus" /> {o.add || 'Thêm dòng'}
@@ -228,13 +228,13 @@ export function choice(op?: any, ap?: any, label: any = 'Phương án') {
       <label>
         {label} <small>· bấm chữ cái để chọn đáp án đúng</small>
       </label>
-      <div className="st-opts" data-dnd={PA(op)} data-sans={PA(ap)}>
+      <div className="flex flex-col gap-1.5" data-dnd={PA(op)} data-sans={PA(ap)}>
         {opts.map((o: any, i: any) => (
-          <div key={i} className={chuoi`st-opt${a === i ? ' ok' : ''}`} data-di={i}>
+          <div key={i} className={chuoi`st-opt flex items-center gap-1.5 p-0.5 rounded-10${a === i ? ' ok' : ''}`} data-di={i}>
             <span className="st-grip" draggable="true" title="Kéo để đổi thứ tự">
               <Ic k="grip" />
             </span>
-            <label className="st-rad" title="Đáp án đúng">
+            <label className="st-rad flex-none cursor-pointer [&_input]:absolute [&_input]:opacity-0 [&_input]:pointer-events-none" title="Đáp án đúng">
               <O type="radio" name={nm} data-sans={PA(ap)} value={i} checked={!!(a === i)} />
               <span>{String.fromCharCode(65 + i)}</span>
             </label>
@@ -272,13 +272,13 @@ export function choiceMulti(op?: any, ap?: any) {
         {'Phương án '}
         <small>· tích mọi đáp án đúng (ít nhất 2)</small>
       </label>
-      <div className="st-opts" data-dnd={PA(op)}>
+      <div className="flex flex-col gap-1.5" data-dnd={PA(op)}>
         {opts.map((o: any, i: any) => (
-          <div key={i} className={chuoi`st-opt${a.includes(i) ? ' ok' : ''}`} data-di={i}>
+          <div key={i} className={chuoi`st-opt flex items-center gap-1.5 p-0.5 rounded-10${a.includes(i) ? ' ok' : ''}`} data-di={i}>
             <span className="st-grip" draggable="true" title="Kéo để đổi thứ tự">
               <Ic k="grip" />
             </span>
-            <label className="st-rad" title="Đáp án đúng">
+            <label className="st-rad flex-none cursor-pointer [&_input]:absolute [&_input]:opacity-0 [&_input]:pointer-events-none" title="Đáp án đúng">
               <O type="checkbox" data-smulti={PA(ap)} value={i} checked={!!a.includes(i)} />
               <span>{String.fromCharCode(65 + i)}</span>
             </label>
@@ -316,7 +316,7 @@ export function card(title?: any, body?: any, o: any = {}) {
           {o.acts || ''}
         </div>
       ) : null}
-      <div className="st-fields">{body}</div>
+      <div className="st-fields flex flex-wrap gap-y-3 gap-x-3.5">{body}</div>
     </section>
   );
 }
@@ -332,16 +332,16 @@ export function addon(p?: any, field?: any, label?: any, val?: any) {
 export function strip(p?: any, items?: any, cur?: any, o: any = {}) {
   const many = o.adds && o.adds.length > 1;
   const add = o.noAdd ? null : many ? (
-    <div className="st-add">
-      <button type="button" className="st-tile st-new" data-menu="" aria-haspopup="true" title="Thêm">
+    <div className="st-add relative">
+      <button type="button" className="st-tile [&.on_small]:text-[rgba(255,255,255,.85)] st-new" data-menu="" aria-haspopup="true" title="Thêm">
         <Ic k="plus" />
         <small>Thêm</small>
       </button>
-      <div className="st-menu" role="menu">
+      <div className="st-menu hidden absolute z-20 top-[calc(100%_+_6px)] left-0 w-82.5 max-h-[420px] overflow-auto bg-card border border-line rounded-12 [box-shadow:0_14px_40px_rgba(0,0,0,.16)] p-1.5 [&_button:hover]:bg-soft2 [&_b]:wrap-anywhere [&_small]:wrap-anywhere" role="menu">
         {' '}
         {o.adds.map((x: any, iK: number) =>
           x[0] === '' ? (
-            <div key={iK} className="st-mh" role="presentation">
+            <div key={iK} className="px-2.5 pt-2.5 pb-1 text-[11.5px] font-bold tracking-[.04em] uppercase text-faint [&:not(:first-child)]:[border-top:1px_solid_var(--line)] [&:not(:first-child)]:mt-1.5" role="presentation">
               {x[1]}
             </div>
           ) : (
@@ -356,7 +356,7 @@ export function strip(p?: any, items?: any, cur?: any, o: any = {}) {
   ) : (
     <button
       type="button"
-      className="st-tile st-new"
+      className="st-tile [&.on_small]:text-[rgba(255,255,255,.85)] st-new"
       data-sa="add"
       data-sp={PA(p)}
       data-tpl={o.adds ? o.adds[0][0] : ''}
@@ -370,7 +370,7 @@ export function strip(p?: any, items?: any, cur?: any, o: any = {}) {
   const n = items.length,
     acts =
       cur != null && cur < n ? (
-        <div className="st-sacts" data-sp={PA(p)} data-i={cur} data-go={o.go}>
+        <div className="st-sacts flex items-center gap-1.5 flex-wrap pt-0.5" data-sp={PA(p)} data-i={cur} data-go={o.go}>
           <button type="button" className="st-ib" data-sa="mv" data-d="-1" disabled={!cur} title="Dời sang trái" aria-label="Dời sang trái">
             <Ic k="left" />
           </button>
@@ -399,7 +399,7 @@ export function strip(p?: any, items?: any, cur?: any, o: any = {}) {
           </button>
         </div>
       ) : o.imp ? (
-        <div className="st-sacts" data-sp={PA(p)} data-go={o.go}>
+        <div className="st-sacts flex items-center gap-1.5 flex-wrap pt-0.5" data-sp={PA(p)} data-go={o.go}>
           <button type="button" className="st-btn ghost sm" data-sa="import" data-tour-at="st-import" data-imp={o.imp}>
             <Ic k="file" />
             {' Nhập nhiều câu'}
@@ -407,13 +407,13 @@ export function strip(p?: any, items?: any, cur?: any, o: any = {}) {
         </div>
       ) : null;
   return (
-    <div className="st-stripw" data-tour-at="st-strip">
+    <div className="flex flex-col gap-2.5" data-tour-at="st-strip">
       <div className="st-strip" data-dnd={PA(p)} data-go={o.go} role="list" aria-label={o.label || 'Danh sách'}>
         {items.map((it: any, i: any) => (
           <a
             key={i}
             role="listitem"
-            className={chuoi`st-tile${i === cur ? ' on' : ''}${it.err ? ' err' : ''}`}
+            className={chuoi`st-tile [&.on_small]:text-[rgba(255,255,255,.85)]${i === cur ? ' on' : ''}${it.err ? ' err' : ''}`}
             data-di={i}
             draggable="true"
             href={it.href}
@@ -433,7 +433,7 @@ export function strip(p?: any, items?: any, cur?: any, o: any = {}) {
 
 export function ttsBar(ap?: any, from?: any) {
   return (
-    <div className="st-addons wide st-tts">
+    <div className="st-addons wide st-tts items-center">
       <button type="button" className="st-chip" data-sa="ttsplay" data-sp={PA(ap)}>
         <Ic k="eye" />
         {' Nghe thử giọng máy'}

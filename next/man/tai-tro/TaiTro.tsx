@@ -218,7 +218,7 @@ function ChonKhoa({ M, g }: { M: Voucher; g: Suat }) {
 const DoiTaiKhoan = ({ children }: { children: ReactNode }) => (
   <p className="muted afi-help afi-me">
     {children}{' '}
-    <button type="button" className="afi-ln" data-logout="">
+    <button type="button" className="[border:0] [background:none] px-0 py-1.5 text-redI font-semibold underline [text-underline-offset:3px] cursor-pointer" data-logout="">
       {tx('swapAcc')}
     </button>
   </p>
@@ -353,7 +353,7 @@ function NhapMa({ M }: { M?: Voucher }) {
   return (
     <form className="card one-card stack" data-afiform="code" onSubmit={gui}>
       <a className="one-logo" href="#/" aria-label="The Tutors, về trang chủ">
-        <span className="brand-logo">
+        <span className="brand-logo flex items-center justify-center w-full rounded-14 bg-transparent [box-shadow:none] px-1.5 py-1 [&_img]:block [&_img]:w-full [&_img]:max-w-45 [&_img]:h-auto">
           <img className="lg-light" src="assets/logo.png" alt="The Tutors" width="160" height="82" />
         </span>
       </a>

@@ -107,7 +107,7 @@ function moForm(cu: DangKy | null): Mau {
 
 function Nhom({ ten, children }: { ten: string; children: ReactNode }) {
   return (
-    <div className="er-q">
+    <div className="er-q flex flex-col gap-2.5 [&_h3]:text-16 [&_h3]:m-0">
       <h3>{ten}</h3>
       <div className="form">{children}</div>
     </div>
@@ -115,7 +115,7 @@ function Nhom({ ten, children }: { ten: string; children: ReactNode }) {
 }
 function Hoi({ ten, loi, children }: { ten: string; loi?: string; children: ReactNode }) {
   return (
-    <div className={'er-q' + (loi ? ' er-bad' : '')} role="group" aria-label={ten}>
+    <div className={'er-q flex flex-col gap-2.5 [&_h3]:text-16 [&_h3]:m-0' + (loi ? ' er-bad' : '')} role="group" aria-label={ten}>
       <h3>{ten}</h3>
       {children}
       {loi ? <p className="er-err">{loi}</p> : null}
@@ -296,7 +296,7 @@ function FormThi({ cu }: { cu: DangKy | null }) {
         {F.exam ? (
           <>
             <Hoi ten={X('erQMonth')} loi={loi.month}>
-              <div className="er-sess">
+              <div className="flex flex-wrap gap-2">
                 {T.months().map((x) => (
                   <Chon key={x} data-mo={x} on={F.month === x} t={T.mText(x)} onClick={() => doiThang(x)} />
                 ))}
@@ -305,14 +305,14 @@ function FormThi({ cu }: { cu: DangKy | null }) {
             </Hoi>
             {thang ? (
               <Hoi ten={X('erQWeek', { thang: A.lowF(T.mText(thang)) })} loi={loi.weeks}>
-                <div className="er-sess">
+                <div className="flex flex-wrap gap-2">
                   {T.wOpen(thang).map((w) => (
                     <Chon key={w} data-we={w} on={!F.any && F.weeks.includes(w)} t={'Tuần ' + w} s={T.wText(thang, w)} onClick={() => doiTuan(w)} />
                   ))}
                   <Chon data-we="any" on={F.any} t={X('erWeekAny')} onClick={() => doiTuan('any')} />
                 </div>
                 {(F.any || F.weeks.length) && T.soon({ exam: F.exam, month: thang, weeks: F.any ? [] : F.weeks }) ? (
-                  <p className="er-soon">{X('erSoon', { ky: F.exam })}</p>
+                  <p className="er-soon m-0 px-3.5 py-2.5 rounded-10 bg-ambT text-[#8A4B00] text-14">{X('erSoon', { ky: F.exam })}</p>
                 ) : null}
               </Hoi>
             ) : null}
@@ -431,8 +431,8 @@ function FormThi({ cu }: { cu: DangKy | null }) {
           </span>
         </label>
         {loi.agree ? <p className="er-err">{loi.agree}</p> : null}
-        {I.dob && tuoi(I.dob) < 16 ? <p className="er-soon">{X('erTeen')}</p> : null}
-        <p className="er-priv">
+        {I.dob && tuoi(I.dob) < 16 ? <p className="er-soon m-0 px-3.5 py-2.5 rounded-10 bg-ambT text-[#8A4B00] text-14">{X('erTeen')}</p> : null}
+        <p className="text-13 text-mute flex gap-1.5 items-start m-0">
           <Icon ve="info" s={14} />
           {' ' + X(T.thu() ? 'erPrivTry' : T.mau() ? 'erPrivDemo' : 'erFree')}
         </p>
@@ -589,7 +589,7 @@ function FormThi({ cu }: { cu: DangKy | null }) {
     <section className="card pad stack er-wiz">
       <DayBuoc cls="er-wsteps" L={BUOC} cur={step} tabIndex={-1} aria-label={`Bước ${step + 1}/3: ${BUOC[step]}`} />
       {M.khoiPhuc ? (
-        <div className="er-restore">
+        <div className="er-restore flex items-center justify-between gap-2.5 flex-wrap px-3.5 py-2 rounded-10 bg-grnT text-grnI text-13 font-semibold [&_span]:flex [&_span]:gap-1.5 [&_span]:items-center">
           <span>
             <Icon ve="check" s={14} />
             {' ' + X('erDraft')}
@@ -599,10 +599,10 @@ function FormThi({ cu }: { cu: DangKy | null }) {
           </button>
         </div>
       ) : null}
-      {step ? <p className="muted er-tip">{X(step === 1 ? 'erTip2' : 'erTip3')}</p> : null}
+      {step ? <p className="muted m-0 text-15">{X(step === 1 ? 'erTip2' : 'erTip3')}</p> : null}
       {[buocThoiGian, buocCaNhan, buocXem][step]()}
       {step === 0 && !F.exam ? null : (
-        <div className="row er-nav">
+        <div className="row er-nav [border-top:1px_solid_var(--line)] pt-4">
           {step ? (
             <button type="button" className="btn b-o" data-nav="-1" onClick={lui}>
               Quay lại

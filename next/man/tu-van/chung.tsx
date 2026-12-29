@@ -41,7 +41,7 @@ export function Chon({ q, ds, nay, tat, n, bam }: { q: string; ds: LuaChon[]; na
           {nhan ? (
             <>
               {' '}
-              <i className="sh-best">{nhan}</i>
+              <i className="sh-best not-italic text-12 font-bold px-2 py-0.5 ml-1.5 rounded-full bg-grnT text-grnI [vertical-align:2px] whitespace-nowrap inline-flex items-center gap-1">{nhan}</i>
             </>
           ) : null}
           {dong ? <small>{dong}</small> : null}
@@ -126,21 +126,21 @@ export function ThanhKeo({
   const sao = vach.filter((x) => x[1].includes('★')).map((x) => x[0]); /* mốc giảm sâu */
   const qua = goiY > moc[n]; /* mốc app gợi ý dài hơn cả thanh */
   return (
-    <div className="gl-sl">
-      <div className="gl-slh">
+    <div className="gl-sl flex flex-col gap-1.5 max-w-[520px]">
+      <div className="gl-slh flex flex-wrap items-baseline gap-y-1 gap-x-3">
         {truoc}
-        <output className="gl-slv" htmlFor={'gl-r-' + q} id={'gl-o-' + q}>
+        <output className="gl-slv text-17 font-semibold text-ink" htmlFor={'gl-r-' + q} id={'gl-o-' + q}>
           {chu(moc[i])}
         </output>
         {goiY ? (
-          <small className="gl-recl">
+          <small className="inline-flex items-center gap-1.5 text-13 text-grnI [&_i]:w-2.5 [&_i]:h-2.5 [&_i]:rounded-[50%] [&_i]:bg-grn">
             {qua ? null : <i />}
             {qua ? `Cần hơn ${chu(moc[n])}` : `App gợi ý ${chu(Math.round(goiY * 4) / 4).split(' · ')[0]}`}
           </small>
         ) : null}
         {sau}
       </div>
-      <div className="gl-track">
+      <div className="relative">
         <input
           ref={o}
           type="range"
@@ -157,9 +157,9 @@ export function ThanhKeo({
           aria-valuetext={chu(moc[i])}
           style={kieu({ '--p': (n ? (i / n) * 100 : 0) + '%' })}
         />
-        {goiY && !qua ? <i className="gl-recm" style={{ left: `calc(13px + (100% - 26px) * ${cho(goiY) / 100})` }} /> : null}
+        {goiY && !qua ? <i className="absolute top-[50%] w-3 h-3 mr-0 -ml-1.5 -mt-1.5 mb-0 rounded-[50%] bg-grn [box-shadow:0_0_0_2px_var(--card)] pointer-events-none" style={{ left: `calc(13px + (100% - 26px) * ${cho(goiY) / 100})` }} /> : null}
       </div>
-      <div className="gl-ticks" aria-hidden="true">
+      <div className="gl-ticks relative h-4.5 mx-3.25 my-0 text-12 text-faint [&_span]:absolute [&_span]:[transform:translateX(-50%)] [&_span]:whitespace-nowrap" aria-hidden="true">
         {vach.map(([v, t]) => {
           const x = cho(v);
           return (
@@ -171,7 +171,7 @@ export function ThanhKeo({
         })}
       </div>
       {sao.length ? (
-        <p className="gl-sao">
+        <p className="gl-sao m-0 text-12 text-[color:var(--muted)]">
           <i aria-hidden="true">★</i> {A.uiTx('moStar')}
           <span className="vh">{': ' + sao.join(', ')}</span>
         </p>
@@ -184,10 +184,10 @@ export function ThanhKeo({
 export const khaNang = (R: KetQua) => A.goalOdds(R, G(), !!(A.selling && A.selling()));
 function DongKhaNang({ ten, n, on }: { ten: string; n: number; on?: boolean }) {
   return (
-    <div className={'gl-or' + (on ? ' on' : '')}>
+    <div className={'gl-or grid grid-cols-[1fr_auto] gap-y-1 gap-x-3 items-baseline mt-2.5 text-14 [&>b]:text-17 [&.on>b]:text-22 [&.on>b]:text-grnI' + (on ? ' on' : '')}>
       <span>{ten}</span>
       <b>{n + '%'}</b>
-      <i className="gl-meter">
+      <i className="gl-meter block h-2.5 [border-radius:99px] bg-soft overflow-hidden mx-0 mt-1 mb-2">
         <b style={{ width: n + '%' }} />
       </i>
     </div>
@@ -198,7 +198,7 @@ export function KhaNangDat({ R }: { R: KetQua }) {
   if (!O) return null;
   const T = O.tx;
   return (
-    <div className="gl-odds" aria-live="polite">
+    <div className="gl-odds grid-cols-[auto_minmax(0,1fr)] gap-4 items-center max-559:grid-cols-[minmax(0,1fr)] block mx-0 mt-4 mb-0 px-4 py-3.5 rounded-14 bg-soft2 [&_li]:flex [&_li]:gap-2" aria-live="polite">
       <h3>
         {T.t}
         {O.mode === 'pct' && O.tam ? (
@@ -259,13 +259,13 @@ export function KhuyenChonGoi({ K, doi, hoanTac }: { K: LoiKhuyen; doi: (d: DoiC
     </>
   );
   return (
-    <div className={'gl-kn ' + K.tone} data-kn={K.st}>
-      <div className="gl-verdict">
+    <div className={'gl-kn p-4 rounded-16 bg-soft2 max-480:p-3.5 ' + K.tone} data-kn={K.st}>
+      <div className="gl-verdict flex gap-2.5 items-start justify-between flex-wrap">
         <h2>{K.t}</h2>
       </div>
-      {K.s ? <p className="gl-kn-s">{K.s}</p> : null}
+      {K.s ? <p className="mx-0 mt-2 mb-0 text-15 leading-[1.5]">{K.s}</p> : null}
       {hoanTac ? (
-        <p className="gl-kn-u">
+        <p className="gl-kn-u flex items-center gap-1.5 mx-0 mt-2.5 mb-0 text-14">
           <Icon ve="check" s={14} />
           {' ' + X.knDone + ' '}
           <button type="button" className="b-link" data-gundo="" onClick={(e) => hoanTac(e.currentTarget)}>
@@ -276,7 +276,7 @@ export function KhuyenChonGoi({ K, doi, hoanTac }: { K: LoiKhuyen; doi: (d: DoiC
       {K.opts.length || mot ? (
         <>
           <h3>{K.optT || X.knOptT}</h3>
-          <div className="gl-kn-o">
+          <div className="gl-kn-o flex flex-col gap-2 [&_button:active]:[transform:scale(.99)] [&_svg]:flex-none [&_svg]:text-mute">
             {K.opts.map((o) => (
               <button key={o.t} type="button" data-kno="" onClick={(e) => doi(o.set, e.currentTarget)}>
                 {than(o)}
@@ -291,7 +291,7 @@ export function KhuyenChonGoi({ K, doi, hoanTac }: { K: LoiKhuyen; doi: (d: DoiC
         </>
       ) : null}
       {N && !mot ? (
-        <div className="gl-kn-n">
+        <div className="gl-kn-n mt-3.5 pt-3 [border-top:1px_solid_var(--line)] text-[14.5px] leading-[1.5] [&_p]:m-0">
           <p>{N.s}</p>
           {N.btn ? (
             <button type="button" className="btn btn-sm b-o" data-knn={N.kind} onClick={(e) => doi(N.set!, e.currentTarget)}>
@@ -322,10 +322,10 @@ export function TheTocDo({ S: tl, R, gan, chon, dat }: { S: S; R: KetQua; gan: '
   const toi = R.speeds.find((s) => s.id === R.dangSp),
     gon = !mo && !hoi && !!toi && R.pace === R.dangSp && R.speeds.every((s) => s.cls || s.id === toi.id || s.gio > toi.gio * 1.5);
   return (
-    <div className="gl-paces">
+    <div className="gl-paces mt-5">
       <h3 id="gl-pt">{gon ? X.paceT1 : X.paceT}</h3>
       <div role="radiogroup" aria-labelledby="gl-pt" className={HE.cot.can ? '' : 'mot'}>
-        <p className="gl-pcot" aria-hidden="true">
+        <p className="gl-pcot grid grid-cols-[20px_minmax(0,1fr)_84px_92px] gap-x-3 items-center m-0 px-4 py-0 text-13 leading-[1.35] text-mute max-480:grid-cols-[20px_minmax(0,1fr)_70px_76px] max-480:gap-x-2 max-480:pl-3 max-480:pr-3 max-389:grid-cols-[18px_minmax(0,1fr)_64px_70px] max-389:gap-x-1.5 [&_span]:text-right [&_span:first-child]:[grid-column:1/3]" aria-hidden="true">
           <span />
           {HE.cot.can ? <span>{HE.cot.can}</span> : null}
           <span>{HE.cot.lau}</span>
@@ -344,18 +344,18 @@ export function TheTocDo({ S: tl, R, gan, chon, dat }: { S: S; R: KetQua; gan: '
               disabled={!p}
               onClick={(e) => chon(o[0], e.currentTarget)}
             >
-              <span className="gl-ph">
+              <span className="gl-ph flex flex-wrap items-center gap-y-1.5 gap-x-2 [&_b]:whitespace-nowrap">
                 <b>{o[1]}</b>
-                {SAY.rec === o[0] ? <em className="gl-prec">{X.advTag || 'App gợi ý'}</em> : null}
+                {SAY.rec === o[0] ? <em className="text-13 font-semibold not-italic text-grnI whitespace-nowrap">{X.advTag || 'App gợi ý'}</em> : null}
               </span>
               {n && HE.cot.can ? (
-                <span className={'gl-pso' + (n.nang ? ' nang' : '')}>
+                <span className={'gl-pso text-[15.5px] font-semibold text-right [font-variant-numeric:tabular-nums] max-480:text-[14.5px] max-389:text-[13.5px] max-389:tracking-[-.01em]' + (n.nang ? ' nang' : '')}>
                   <span className="vh">{HE.cot.can + ' '}</span>
                   {n.can}
                 </span>
               ) : null}
               {n ? (
-                <span className="gl-pso">
+                <span className="gl-pso text-[15.5px] font-semibold text-right [font-variant-numeric:tabular-nums] max-480:text-[14.5px] max-389:text-[13.5px] max-389:tracking-[-.01em]">
                   <span className="vh">{HE.cot.lau + ' '}</span>
                   {n.lau}
                 </span>
@@ -367,19 +367,19 @@ export function TheTocDo({ S: tl, R, gan, chon, dat }: { S: S; R: KetQua; gan: '
         })}
       </div>
       {gon ? (
-        <button type="button" className="b-link gl-pmore" data-gpmore="" onClick={() => datMo(true)}>
+        <button type="button" className="b-link [border:0] px-0 py-2.5 min-h-11 [font-family:inherit] cursor-pointer underline [text-underline-offset:3px]" data-gpmore="" onClick={() => datMo(true)}>
           {X.paceMore}
         </button>
       ) : R.dangSp ? (
         <p className="gl-hint">{X.doiNhip}</p>
       ) : null}
       {hoi ? (
-        <div className="gl-alt gl-pask" role="group" aria-label={X.paceAskT || ''}>
+        <div className="gl-alt flex flex-wrap gap-3 items-center mt-4.5 px-3.5 py-3 rounded-14 bg-soft2 text-14 gl-pask" role="group" aria-label={X.paceAskT || ''}>
           <p>
             <b>{X.paceAskT || 'Bạn đã có điểm đủ mức này chưa?'}</b>
             {' ' + dien(X.paceAsk, hoi.V)}
           </p>
-          <div className="gl-paskb">
+          <div className="flex flex-wrap gap-2">
             <button type="button" className="btn btn-sm b-r" data-gpok={hoi.id} onClick={(e) => dat(hoi.id, e.currentTarget)}>
               {X.paceYes || 'Mình đủ điểm'}
             </button>
@@ -398,7 +398,7 @@ export function CauSaiKiemTra({ ds, ans }: { ds: CauKiemTra[]; ans: Record<numbe
   const W = ds.map((q, i) => ({ q, i, a: ans[i] })).filter((x) => x.a != null && +x.a !== +x.q.a);
   if (!W.length) return null;
   return (
-    <details className="gt-wrong">
+    <details className="gt-wrong mx-0 my-2.5 text-left [&_summary]:cursor-pointer [&_summary]:font-semibold [&_summary]:px-0 [&_summary]:py-2">
       <summary>{A.uiTx('gtWrong', { n: W.length })}</summary>
       <ol>
         {W.map((x) => (
@@ -439,7 +439,7 @@ export function MucThemNua({ S: tl, R, viec }: { S: S; R: KetQua; viec: ViecThem
   return (
     <>
       {cach.length > 1 ? (
-        <div className="sh-seg gl-add-seg" role="radiogroup" aria-label={A.uiTx('mtHow')}>
+        <div className="sh-seg gl-add-seg mx-0 mt-0 mb-2.5" role="radiogroup" aria-label={A.uiTx('mtHow')}>
           {cach.map((m) => (
             <button key={m[0]} type="button" role="radio" data-gmode={m[0]} aria-checked={m[0] === md} onClick={(e) => viec.che(m[0], e.currentTarget)}>
               {dangOn && dangOn.mode === m[0] && m[0] !== md ? (
@@ -459,7 +459,7 @@ export function MucThemNua({ S: tl, R, viec }: { S: S; R: KetQua; viec: ViecThem
             m = kem || (a.mid ? A.mentorPk(a.mid) : null),
             T = m && !kem ? A.mentorThanh(a.mode, a.mode === 'month' ? R.mentorMax : 0) : null;
           return [
-            <label key={a.id} className={'sh-opt gl-add' + (a.on ? ' on' : '')}>
+            <label key={a.id} className={'sh-opt gl-add max-560:flex-wrap' + (a.on ? ' on' : '')}>
               <input type="checkbox" data-gadd={a.id} checked={a.on} onChange={(e) => viec.tich(a.id, e.currentTarget.checked, e.currentTarget)} />
               <span className="sh-tx">
                 <b>
@@ -475,14 +475,14 @@ export function MucThemNua({ S: tl, R, viec }: { S: S; R: KetQua; viec: ViecThem
               </span>
             </label>,
             T ? (
-              <div key={a.id + ':n'} className="sh-mo mt-sl">
+              <div key={a.id + ':n'} className="sh-mo px-3.5 pt-0.5 pb-2.5">
                 <ThanhKeo q="gmq" moc={T.moc} nay={Math.min(a.qty, T.moc.length)} chu={T.chu} nhan={T.nhan} vach={T.vach} tha={(v) => viec.keo(a, v)} />
               </div>
             ) : null,
           ];
         })}
         {LP ? (
-          <label className={'sh-opt gl-add' + (R.pace === 'lop' ? ' on' : '')}>
+          <label className={'sh-opt gl-add max-560:flex-wrap' + (R.pace === 'lop' ? ' on' : '')}>
             <input type="checkbox" data-glop="" checked={R.pace === 'lop'} onChange={(e) => viec.lop!(e.currentTarget.checked, e.currentTarget)} />
             <span className="sh-tx">
               <b>{TX.lopT}</b>

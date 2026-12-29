@@ -54,7 +54,7 @@ function DanhSach() {
             {'Chữ bạn gõ đúng có màu '}
             <b style={{ color: 'var(--grnI)' }}>xanh</b>
             {', chữ sai có màu '}
-            <b className="tx-amb">vàng</b>. Đồng hồ chạy khi bạn bắt đầu gõ.
+            <b className="text-[#8A4B00]">vàng</b>. Đồng hồ chạy khi bạn bắt đầu gõ.
           </>
         }
       />
@@ -88,7 +88,7 @@ function DanhSach() {
         ))}
       </div>
       {khoa.length ? (
-        <details className="card pad cp-lock">
+        <details className="card pad cp-lock mt-4 [&>summary]:cursor-pointer [&>summary]:min-h-7">
           <summary>
             <b>{A.uiTx('cpLocked', { n: khoa.length })}</b>
           </summary>
@@ -159,7 +159,7 @@ function TongKet({ bai }: { bai: BaiChep[] }) {
       });
   });
   return (
-    <section className="cp-stats">
+    <section className="cp-stats grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-2.5">
       <O ten="Tốc độ cao nhất" so={`${cao} từ/phút`} duoi={ten} />
       <O ten="Bài đã chép" so={L.length} duoi={`${luot} lượt`} />
       <O ten="Chính xác trung bình" so={`${Math.round(tong / Math.max(luot, 1))}%`} duoi="Chép theo mẫu" />
@@ -171,7 +171,7 @@ function TongKet({ bai }: { bai: BaiChep[] }) {
 /* Đoạn mẫu tô màu từng chữ */
 const DoanMau = memo(function DoanMau({ T, U }: { T: string; U: string }) {
   return (
-    <div className="cp-model" id="cp-model" aria-label="Đoạn mẫu">
+    <div className="cp-model text-19 leading-[1.8] whitespace-pre-wrap px-4.5 py-4 rounded-14 bg-soft2 border border-line text-mute tracking-[.01em]" id="cp-model" aria-label="Đoạn mẫu">
       {T.split('').map((c, i) => {
         const ch = c === '\n' ? '↵\n' : c;
         if (i < U.length)
@@ -288,7 +288,7 @@ function ChepBai({ x }: { x: BaiChep }) {
   };
 
   return (
-    <section className="card pad cp">
+    <section className="card pad cp flex flex-col gap-3.5">
       <div className="row">
         <div>
           <button className="btn btn-sm b-o" data-backlist="" onClick={ve}>
@@ -296,7 +296,7 @@ function ChepBai({ x }: { x: BaiChep }) {
             {' Danh sách'}
           </button>
         </div>
-        <div className="cp-time" aria-live="off">
+        <div className="inline-flex items-center gap-1.5 font-bold [font-variant-numeric:tabular-nums] text-18 px-3.5 py-1.5 rounded-full bg-soft2" aria-live="off">
           <Icon ve="clock" s={18} /> <span id="cp-time">{mmss(giay)}</span>
         </div>
       </div>
@@ -317,11 +317,11 @@ function ChepBai({ x }: { x: BaiChep }) {
           </button>
         </div>
       </div>
-      <div id="cp-hint" className="cp-hint" hidden={!goiY}>
+      <div id="cp-hint" className="cp-hint flex gap-2 items-start flex-wrap px-3.5 py-2.5 rounded-12 bg-[#FFF4D6] text-[#6B4A00] [&[hidden]]:hidden text-15" hidden={!goiY}>
         {goiY === 'dapan' ? (
           <>
             <b>Đáp án:</b>
-            <div className="cp-ans">{x.text}</div>
+            <div className="[flex-basis:100%] whitespace-pre-wrap text-16 leading-[1.6] text-ink">{x.text}</div>
           </>
         ) : goiY ? (
           <>
@@ -332,7 +332,7 @@ function ChepBai({ x }: { x: BaiChep }) {
         ) : null}
       </div>
       <DoanMau T={T} U={U} />
-      <div className="cp-bar">
+      <div className="cp-bar flex items-center gap-3">
         <div className="bar">
           <i id="cp-prog" style={{ width: Math.round((n / T.length) * 100) + '%' }} />
         </div>
@@ -398,7 +398,7 @@ function KetQua({
       <Be mood={dinh ? 'win' : kha ? 'ok' : 'sad'} s={72} />
       <div>
         <strong>{loi}</strong>
-        <p className="bd-tease">
+        <p className="bd-tease italic text-14 opacity-85 mt-1">
           <LoiBe kieu={dinh ? 'write' : kha ? 'ok' : 'tease'} hat={giay} />
         </p>
         <div className="chips" style={{ justifyContent: 'flex-start', marginTop: 8 }}>
@@ -409,11 +409,11 @@ function KetQua({
         </div>
       </div>
       {L.length ? (
-        <div className="cp-cheer">
+        <div className="cp-cheer [flex-basis:100%] flex flex-col gap-2.5 pt-3 [border-top:1px_solid_color-mix(in_srgb,var(--ink)_10%,transparent)] [&_svg]:text-org [&_svg]:flex-none">
           <p>
             <SoVoiTruoc L={L} />
           </p>
-          <div className="cp-recs">
+          <div className="cp-recs grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-2.5">
             <O ten="Nhanh nhất" so={mmss(nhanh)} duoi={`${tocDo(x.text, nhanh)} từ/phút`} />
             <O ten="Chậm nhất" so={mmss(cham)} duoi={`${tocDo(x.text, cham)} từ/phút`} />
             <O ten="Chính xác nhất" so={Math.max(...L.map((h) => h.acc)) + '%'} duoi={'\u00a0'} />
@@ -421,7 +421,7 @@ function KetQua({
           </div>
         </div>
       ) : null}
-      <div className="cp-acts">
+      <div className="cp-acts flex gap-2.5">
         <button className="btn b-o" data-again="" onClick={lamLai}>
           Làm lại
         </button>

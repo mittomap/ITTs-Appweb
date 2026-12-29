@@ -19,7 +19,7 @@ const Bang = ({ cot, children }: { cot: any[]; children: any }) => (
       <thead>
         <tr>
           {cot.map((x, i) => (
-            <th key={i} className={x === 'Phần' ? 'kho-an' : undefined}>
+            <th key={i} className={x === 'Phần' ? 'max-640:hidden' : undefined}>
               {x || <span className="vh">Thao tác</span>}
             </th>
           ))}
@@ -74,7 +74,7 @@ export function khoXuat() {
             {L.map((x: any) => (
               <tr key={x.u}>
                 <td>
-                  <label className="qtr-chk">
+                  <label className="flex-row items-center gap-2 [&_input]:w-4.5 [&_input]:h-4.5">
                     <O type="checkbox" data-khu={x.u} checked={Kh.tich(x)} aria-label={'Xuất bản ' + Kh.K.ten(x.u)} />
                   </label>
                 </td>
@@ -213,7 +213,7 @@ export function kho() {
                     <a href={'#/soan/khoa-hoc/' + k.id}>{K.ten('khoa:' + k.id).replace(/^Khóa |: thông tin, lộ trình$/g, '')}</a>
                   </td>
                   <td>{k.bai || 'Chưa có'}</td>
-                  <td className="kho-an">{so(k.phan)}</td>
+                  <td className="max-640:hidden">{so(k.phan)}</td>
                   <td>{so(k.cau)}</td>
                   <td>{k.at ? Kh.luc(k.at) : ''}</td>
                 </tr>

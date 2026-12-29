@@ -2,7 +2,7 @@
      ../src/css/tien-ich.css       lớp có trong app học viên (src/js, next/man trừ quan-tri)
      ../src/admin/tien-ich-qt.css  lớp có ở mọi nơi, cho trang quản trị, Cổng Mentor (quản trị mở được cả màn học viên để xem trước)
    Chạy: node scripts/goi-css.mjs (cần npm ci); ../scripts/build.sh, npm run chuan-bi tự gọi. Có --kiem: chỉ báo hai file còn khớp mã nguồn hay không.
-   Dòng đầu mỗi file ghi dấu của mã nguồn: máy không cài npm trong next/ vẫn dựng được app, miễn dấu còn khớp. */
+   Dòng đầu mỗi file ghi dấu của các tên lớp đang dùng: máy không cài npm trong next/ vẫn dựng được app, miễn dấu còn khớp. */
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -16,27 +16,28 @@ const F = [...cay(path.join(N, 'man')), ...cay(path.join(R, 'src/js')), ...cay(p
   .filter((f) => /\.(tsx?|js)$/.test(f) && !/\/(man-react|man-sau|man-qt|react-nen)\.js$|\/src\/js\/data\//.test(f));
 const RA = [[path.join(R, 'src/css/tien-ich.css'), F.filter((f) => !QT.test(f)), 'app học viên'], [path.join(R, 'src/admin/tien-ich-qt.css'), F, 'trang quản trị, Cổng Mentor']];
 const khoa = JSON.parse(DOC(path.join(N, 'package-lock.json'))).packages, ban = (x) => khoa['node_modules/' + x].version;
-const goc = [DOC(fileURLToPath(import.meta.url)), DOC(VAO), ban('tailwindcss'), ban('esbuild')];
-const dauCua = (L) => { const h = createHash('sha256'); [...goc, ...L.flatMap((f) => [path.relative(R, f), DOC(f)])].forEach((x) => h.update(x + '\0')); return h.digest('hex').slice(0, 16); };
-const viec = RA.map(([ra, L, ten]) => ({ ra, L, ten, dau: dauCua(L) })).filter((v) => !existsSync(v.ra) || (DOC(v.ra).slice(0, 400).match(/dấu ([0-9a-f]{16})/) || [])[1] !== v.dau);
-if (!viec.length) process.exit(0);
-if (process.argv.includes('--kiem') || !existsSync(path.join(N, 'node_modules/tailwindcss')) || !existsSync(path.join(N, 'node_modules/esbuild'))) {
-  console.error(viec.map((v) => path.relative(R, v.ra)).join(', ') + ' cũ hơn mã giao diện. Chạy: cd next && npm ci && node scripts/goi-css.mjs'); process.exit(1);
-}
-const { compile } = await import('tailwindcss'), { transformSync } = await import('esbuild');
 /* Tên lớp viết tay trùng tên lớp Tailwind (.ring, .sticky...): không sinh, kẻo đổi giao diện chỗ đang dùng tên đó */
 const CU = new Set([...['src/css/app.css', 'src/admin/admin.css', 'src/admin/studio.css'].map((f) => DOC(path.join(R, f))).join('\n').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/\.([a-z][\w-]*)/g)].map((m) => m[1]));
 /* Tên lớp trong một file. Chữ đơn như flex, block, table cũng là chữ thường trong câu hay trong mã, nên chỉ nhận khi đứng ở chỗ ghi lớp:
    className=..., class="...", hoặc chuỗi toàn tên lớp có ít nhất một tên kiểu gap-2, max-640:flex (hằng số để sẵn rồi mới ghép vào className) */
-const tach = (s) => s.split(/\$(?=\{)|[\s"'`{}]+/), TEN = /^[\w\-:[\]().,%#&>+~*!/]+$/, RO = /-\d|[\w\]]:[\w[]|-\[/;
+const tach = (s) => s.split(/\$(?=\{)|[\s"'`{}]+/), TEN = /^[\w\-:[\]().,%#&>+~*!/]+$/, RO = /-\d|[\w\]]:[\w[]|-\[|^(text|bg|border|items|justify|self|font|flex|grid|whitespace|overflow|cursor)-[a-z]/;
 function lop(s, ung) {
   for (const m of s.matchAll(/class="([^"\n]*)"/g)) tach(m[1]).forEach((x) => ung.add(x));
   for (const m of s.matchAll(/className=(\{|"[^"]*")/g)) { let j = m.index + m[0].length; if (m[1] === '{') for (let d = 1; d && j < s.length; j++) d += s[j] === '{' ? 1 : s[j] === '}' ? -1 : 0; tach(s.slice(m.index + 10, j)).forEach((x) => ung.add(x)); }
   for (const m of s.matchAll(/'([^'\n]*)'|"([^"\n]*)"|`([^`$\n]*)`/g)) { const L = (m[1] ?? m[2] ?? m[3]).trim().split(/\s+/); if (L.every((x) => TEN.test(x)) && L.some((x) => RO.test(x))) L.forEach((x) => ung.add(x)); }
 }
+const quet = (L) => { const ung = new Set(); L.forEach((f) => lop(DOC(f), ung)); return [...ung].filter((x) => x && !CU.has(x)).sort(); };
+/* Dấu lấy từ tập tên lớp, không lấy cả chữ trong file: sửa mã không đụng tới lớp thì CSS vẫn mới, máy chưa cài npm vẫn dựng được */
+const goc = [DOC(fileURLToPath(import.meta.url)), DOC(VAO), ban('tailwindcss'), ban('esbuild')];
+const dauCua = (ung) => createHash('sha256').update([...goc, ...ung].join('\0')).digest('hex').slice(0, 16);
+const viec = RA.map(([ra, L, ten]) => { const ung = quet(L); return { ra, ung, ten, dau: dauCua(ung) }; }).filter((v) => !existsSync(v.ra) || (DOC(v.ra).slice(0, 400).match(/dấu ([0-9a-f]{16})/) || [])[1] !== v.dau);
+if (!viec.length) process.exit(0);
+if (process.argv.includes('--kiem') || !existsSync(path.join(N, 'node_modules/tailwindcss')) || !existsSync(path.join(N, 'node_modules/esbuild'))) {
+  console.error(viec.map((v) => path.relative(R, v.ra)).join(', ') + ' cũ hơn mã giao diện. Chạy: cd next && npm ci && node scripts/goi-css.mjs'); process.exit(1);
+}
+const { compile } = await import('tailwindcss'), { transformSync } = await import('esbuild');
 for (const v of viec) {
-  const ung = new Set(); v.L.forEach((f) => lop(DOC(f), ung));
-  let s = (await compile(DOC(VAO), { base: R })).build([...ung].filter((x) => !CU.has(x)).sort());
+  let s = (await compile(DOC(VAO), { base: R })).build(v.ung);
   /* Trình duyệt cũ không hiểu @layer, @property thì mất viền: đổi phần đặt sẵn biến --tw- thành luật thường */
   s = s.replace(/@layer properties;\n?/, '').replace(/@property [^{]+\{[^}]*\}\n?/g, '').replace(/@layer properties \{\s*@supports [^{]+\{(\s*\*[^{]*\{[^}]*\})\s*\}\s*\}/, '');
   const bien = { '--tw-border-style': 'solid', '--tw-content': '""', '--tw-outline-style': 'solid' }, dat = Object.entries(bien).filter(([k]) => s.includes(k)).map(([k, x]) => `${k}: ${x};`).join(' ');

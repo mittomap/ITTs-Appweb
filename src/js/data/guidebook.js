@@ -111,7 +111,7 @@
           I('Combo', 'Bạn đúng liền 3 câu thì được combo. Câu có nhiều ý thì được điểm từng ý.', 'css:.qtop'),
           I('Hỏi Mentor câu này, Phản ánh', 'Nếu đọc giải thích mà vẫn chưa hiểu, bạn bấm Hỏi Mentor. App gửi kèm câu đang làm và đáp án bạn chọn. Nếu thấy đề hoặc đáp án bị sai, bạn bấm Phản ánh.', 'ask-mentor'),
           I('Sổ tay, Câu sai', 'Từ mới, ngữ pháp và câu sai của bài học nằm ở đây để bạn ôn lại.', 'lesson-notes'),
-          I('Tiến độ bài học', 'Số phần đã xong trên tổng số phần của bài học. Vòng tròn là phần trăm câu đã làm.', 'css:.l-top .ring')
+          I('Tiến độ bài học', 'Số phần đã xong trên tổng số phần của bài học. Vòng tròn là phần trăm câu đã làm.', 'css:.l-top .vong-pt')
         ], 'Khi bạn gặp một dạng câu lần đầu, bé sẽ chỉ cách làm ngay trên câu đó. Bấm Đã hiểu để ẩn.', '#/khoa-hoc/vstep-b1ft/buoi-4'),
       P(H, 'Khóa học và bài học', 'dang-hoat-dong', 'Các dạng câu trong bài học',
         'Mỗi màn là một câu, hoặc các câu nghe chung một đoạn, và luôn ghi rõ bạn cần làm gì. Lần đầu gặp dạng mới, bạn sẽ thấy lời hướng dẫn của bé ngay trên câu.', [

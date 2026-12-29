@@ -183,13 +183,13 @@ export function SanKhau({ c, loi, mat = 'win', co = 96 }: { c: Canh; loi?: strin
     b.classList.add('gx-pop');
   };
   return (
-    <div className="gx-stg" data-stg={c} data-fix={loi ? '1' : undefined} ref={goc}>
-      <div className="gx-stbe" onClick={() => A.assistOpen && A.assistOpen()}>
-        <div className="gx-obub gx-pop" aria-live="polite" ref={bong}>
+    <div className="gx-stg grid grid-cols-[minmax(0,1fr)_auto] [align-items:end] gap-3.5 max-759:grid-cols-[minmax(0,1fr)_188px] max-759:gap-2" data-stg={c} data-fix={loi ? '1' : undefined} ref={goc}>
+      <div className="gx-stbe flex flex-col items-end gap-1.5 pb-7 min-w-0 max-759:pb-3 cursor-pointer" onClick={() => A.assistOpen && A.assistOpen()}>
+        <div className="gx-obub [&_p]:mx-0 [&_p]:mt-0.5 [&_p]:mb-0 gx-pop" aria-live="polite" ref={bong}>
           <TenBe />
           <p>{loi || U(L[k][2], L[k][3])}</p>
         </div>
-        <div className="gx-oart">
+        <div className="gx-oart flex-none leading-[0] max-759:[&_svg]:w-21 max-759:[&_svg]:h-21">
           {MAT.map((m) => (
             <span key={m} data-mood={m} hidden={m !== ma}>
               <Hinh mood={m} s={co} />
@@ -241,15 +241,15 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0 }: { ex: string; 
     if (cid) A.checkout(Object.assign({}, R && !R.cls && coMucThem(R) && RB && RB.ok ? RB.cart : {}, { items: [{ cid, plan: 'mo:' + m }] }, MK ? { mentor: MK.id } : {}));
   };
   const nut = (b: -1 | 1, dau: string, ten: string, tat: boolean) => (
-    <button type="button" className="gx-pm" data-gxmo={b} aria-label={ten} disabled={tat} onClick={() => dat(ST[ST.indexOf(m) + b] || m)}>
+    <button type="button" className="gx-pm w-10 h-10 rounded-12 border-[1.5px] border-line bg-card text-ink [font:600_20px/1_inherit] cursor-pointer disabled:opacity-40 disabled:cursor-default" data-gxmo={b} aria-label={ten} disabled={tat} onClick={() => dat(ST[ST.indexOf(m) + b] || m)}>
       {dau}
     </button>
   );
   return (
-    <div className="gx-mo" data-ex={ex} data-gm={gm || 0} data-sig={sig}>
-      <div className="gx-moh">{nhan ? <div className="gx-eb">{nhan}</div> : <b>{U('gxMoT', 'Chọn số tháng học')}</b>}</div>
+    <div className="gx-mo flex flex-col gap-1.5" data-ex={ex} data-gm={gm || 0} data-sig={sig}>
+      <div className="gx-moh flex items-center justify-between gap-2.5">{nhan ? <div className="gx-eb">{nhan}</div> : <b>{U('gxMoT', 'Chọn số tháng học')}</b>}</div>
       {coKem ? (
-        <div className="sh-seg gx-kem" role="radiogroup" aria-label={U('gxKemH', 'Cách học')}>
+        <div className="sh-seg flex mx-0 mt-2 mb-3.5 [&_button]:flex-1" role="radiogroup" aria-label={U('gxKemH', 'Cách học')}>
           {[false, true].map((k) => (
             <button key={String(k)} type="button" role="radio" data-gxkem={k ? 1 : 0} aria-checked={kemTu === k} onClick={() => datKemTu(k)}>
               {k ? U('gxKem1', 'Kèm Mentor') : U('gxKem0', 'Tự học')}
@@ -272,7 +272,7 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0 }: { ex: string; 
       />
       <div id="gx-mo-info" aria-live="polite">
         {P ? (
-          <div className="gx-moi">
+          <div className="gx-moi flex justify-between gap-3 items-start mt-1">
             <div>
               {/* tháng lịch, như hạn thật khi mua (checkout.js) */}
               <p>{A.endLine(ex, m, gon && R0 ? A.moHet(R0, m, A.UI_TEXT!.gxMoEnd, A.UI_TEXT!.gxMoEndT) : U('gxMoEnd', 'Học tới {ngay}.', { kythi: ex, ngay: A.moEnd(m).toLocaleDateString('vi-VN') }))}</p>
@@ -281,7 +281,7 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0 }: { ex: string; 
                 {gm && m !== gm && !(kem && !kem.includes(gm)) ? (
                   <>
                     {' '}
-                    <button type="button" className="b-link gx-mo-back" data-gxmo-to={gm} onClick={() => dat(gm)}>
+                    <button type="button" className="b-link ml-1 [font-size:inherit] p-0" data-gxmo-to={gm} onClick={() => dat(gm)}>
                       {U('gxMoBack', 'Về {thang} tháng', { thang: gm })}
                     </button>
                   </>
@@ -293,7 +293,7 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0 }: { ex: string; 
                 ((h) => (!gon || A.campLive(ex).length || (m === gm && !/camp-l trong/.test(h)) ? <Html h={h} /> : null))(A.campLine(m, ex, (x) => A.monthPlan(x, ex)!.price, 'gxmo', '', true, (N || { gm: undefined }).gm))
               )}
             </div>
-            <div className="gx-mop">
+            <div className="gx-mop text-right flex-none">
               {gm ? null : <small>{U('gxMoSum', 'Tổng {thang} tháng', { thang: m })}</small>}
               <Html h={A.campWas(m, ex, P.price)} />
               <b>{A.money(P.price + (MK ? MK.price : 0))}</b>
@@ -302,7 +302,7 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0 }: { ex: string; 
         ) : null}
       </div>
       {R && R.ok && !R.cls && coMucThem(R) ? (
-        <div className="gx-add">
+        <div className="gx-add mx-0 mt-3.5 mb-1">
           <h4>
             {X.addTitle || 'Bạn muốn thêm gì không?'}
             <Html h={A.addonTipBtn ? A.addonTipBtn(R.exam) : ''} />
@@ -319,7 +319,7 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0 }: { ex: string; 
           />
         </div>
       ) : null}
-      <div className="gx-tot" id="gx-tot" data-add={them} aria-live="polite">
+      <div className="gx-tot [&:empty]:hidden flex justify-between items-center gap-3 mx-0 mt-2 mb-1 text-15 [&_small]:block [&_small]:text-13 [&_small]:text-faint [&_b]:text-20" id="gx-tot" data-add={them} aria-live="polite">
         {P ? (
           <>
             <span>
@@ -330,10 +330,10 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0 }: { ex: string; 
           </>
         ) : null}
       </div>
-      <button type="button" className={`btn ${dam ? 'b-r gx-solid' : 'b-o'} gx-buy`} data-gxbuy={m} onClick={mua}>
+      <button type="button" className={`btn ${dam ? 'b-r gx-solid' : 'b-o'} gx-buy mt-2`} data-gxbuy={m} onClick={mua}>
         {MK ? U('gxBuyKem', 'Mua {thang} tháng kèm Mentor', { thang: m }) : U('gxBuy', 'Mua {thang} tháng', { thang: m })}
       </button>
-      <p className="gx-sm gx-pack">{A.packNote(ex)}</p>
+      <p className="gx-sm mt-2">{A.packNote(ex)}</p>
       {/* câu chung với trang thanh toán (UI_TEXT.noRefund) */}
       {hoan ? (
         <p className="gx-sm gx-norf">
@@ -347,11 +347,11 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0 }: { ex: string; 
 export function OChang({ c, i, hop, nho, chan, href }: { c: KhoaHoc; i: number; hop: boolean; nho: ReactNode; chan: ReactNode; href?: string }) {
   const ruot = (
     <>
-      <span className="gx-lc-n">{i + 1}</span>
+      <span className="w-7.5 h-7.5 rounded-[50%] bg-card text-redI grid place-items-center font-bold text-14">{i + 1}</span>
       <b>{U('gfLeg', 'Chặng {ten}', { ten: K().chang(c.id) })}</b>
       {hop ? <span className="tag t-grn">{U('gtFit', 'Trong lộ trình của bạn')}</span> : null}
       {nho}
-      <span className="gx-lc-s">{chan}</span>
+      <span className="mt-auto pt-1.5 text-14 font-semibold flex items-center gap-1.5 flex-wrap text-redI [&_a]:inline-flex [&_a]:items-center [&_a]:gap-1">{chan}</span>
     </>
   );
   const cls = 'gx-lc' + (hop ? ' fit' : '');

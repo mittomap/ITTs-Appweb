@@ -99,7 +99,7 @@ function ThanhSo({ M, k, trong, chi }: P & { k: 'L' | 'R'; trong: (q: CauThi) =>
 function Chan({ M, ten, k, con }: P & { ten: string; k: 'L' | 'R'; con: boolean }) {
   if (M.daNop) return null;
   return (
-    <div className="mk-foot">
+    <div className="mk-foot flex gap-2.5 items-center justify-end flex-wrap px-0 py-1.5">
       <span className="muted">{`Đã làm ${Object.keys(k === 'L' ? M.D.pL : M.D.pR).length}/${(k === 'L' ? M.LI : M.RI).length} câu`}</span>
       <button className={'btn ' + (con ? 'b-q' : 'b-r')} data-act="submitsec" onClick={M.nopPhan}>
         {'Nộp bài ' + ten}
@@ -165,7 +165,7 @@ function Doc({ M }: P) {
     /* Đang thi: không gợi ý đoạn (giống phòng thi). Xem lại sau khi nộp: bấm câu hỏi thì đoạn chứa đáp án sáng lên */
     K = `m:${T.id}:r${p}`;
   return (
-    <div className="stack mk-read">
+    <div className="stack mk-read max-w-[1280px] mx-auto my-0 w-full px-[clamp(16px,calc(3vw_*_var(--vf,1)),32px)] pt-5 pb-24">
       <HangTab
         kieu="tab"
         nay={p}
@@ -278,8 +278,8 @@ function Noi({ M }: P) {
     s = T.S![D.st];
   return (
     <div className="exam" style={cot(820)}>
-      <div className="card q-card" key={D.st}>
-        <div className="q-head">
+      <div className="card px-7 py-6 flex flex-col gap-4 max-600:p-4.5" key={D.st}>
+        <div className="q-head flex justify-between items-center gap-3 flex-wrap">
           <span className="tag t-red">{s.part}</span>
           <span className="muted" style={{ fontSize: 14 }}>
             {`${s.prep ? 'Chuẩn bị ' + A.fmt(s.prep) : 'Nói ngay, không có giờ chuẩn bị'} · Nói ${A.fmt(s.lim)}`}
@@ -288,7 +288,7 @@ function Noi({ M }: P) {
         <DeNoi s={s} moRong />
         <ThanhNoi M={M} sp={() => M.sp} chuanBi={() => s.prep || 0} lim={s.lim} />
         {M.sp && M.sp.phase === 'end' ? <Html h={A.ghi.html(M.gk(D.st))} /> : null}
-        <div className="q-foot">
+        <div className="q-foot flex justify-between items-center gap-3 flex-wrap">
           <span />
           <span className="mid">{`${D.st + 1}/${T.S!.length}`}</span>
           <button className="btn b-r" data-act="snext" onClick={M.cauNoiSau}>
@@ -329,7 +329,7 @@ function TuCham({ M, k }: P & { k: 'W' | 'S' }) {
   const v = M.D.self[k];
   return (
     <select
-      className="mk-sel"
+      className="mt-1 px-2 py-1.5 rounded-8 border border-line2 text-14 bg-card text-ink"
       data-self={k}
       aria-label={'Tự chấm ' + (k === 'W' ? 'Viết' : 'Nói')}
       value={v == null ? '' : v}
@@ -378,7 +378,7 @@ function KetQua({ M }: P) {
         </div>
       </section>
       <Html h={A.clk.note(A.clk.sum(D.clk))} />
-      <div className="mk-scores">
+      <div className="mk-scores grid grid-cols-[repeat(auto-fill,minmax(170px,1fr))] gap-3">
         <ODiem k="listening" so={diem(M.diemL())}>
           <small>{`${dL}/${LI.length} câu đúng`}</small>
         </ODiem>
@@ -392,8 +392,8 @@ function KetQua({ M }: P) {
           <TuCham M={M} k="S" />
         </ODiem>
       </div>
-      <div className="mk-note-row">
-        <p className="muted mk-note">
+      <div className="mk-note-row flex items-center gap-3 flex-wrap px-3.5 py-3 rounded-14 bg-card border border-line">
+        <p className="muted mk-note text-13">
           {chu(
             'mkScoreNote',
             'Điểm Nghe và Đọc được quy đổi từ số câu đúng sang thang 10, nên có thể lệch một chút so với bảng quy đổi chính thức. Với phần Viết và Nói, bạn tự chấm theo tiêu chí và bài mẫu bên dưới, hoặc học 1 kèm 1 để có người chấm và chữa.',

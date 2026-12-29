@@ -21,7 +21,7 @@ function QuaTang({ o }: { o: DonXong }) {
     cho = A.mentor!().pend;
   if (!qua && !o.lines.some((x) => x.giftModule || x.mentorMonths)) return null;
   return (
-    <div className="mup-ok co-gifts">
+    <div className="mup-ok flex-wrap gap-2.5 justify-between">
       <span>
         <Icon ve="sparkle" s={16} />{' '}
         {[
@@ -64,8 +64,8 @@ function BienNhan({ o }: { o: DonXong }) {
       }),
     ten = (x: (typeof han)[number]) => (x.k === 'app' ? (x.bundle ? x.course : 'Khóa ' + x.course) : x.name);
   return (
-    <div className="co-grid">
-      <section className="card pad stack co-main">
+    <div className="co-grid grid grid-cols-[minmax(0,1fr)_340px] gap-5 [align-items:start] max-1023:grid-cols-[1fr]">
+      <section className="card pad stack co-main gap-5">
         <ol className="er-wsteps co-steps">
           {BUOC.map((t) => (
             <li key={t} className="done">
@@ -102,7 +102,7 @@ function BienNhan({ o }: { o: DonXong }) {
           <Dong ten="Phương thức">{A.mua.tenCachTra(o.pay)}</Dong>
           {o.promo ? <Dong ten="Mã giới thiệu">{o.promo}</Dong> : null}
         </div>
-        <div className="row er-nav" style={{ justifyContent: 'flex-start', gap: 10 }}>
+        <div className="row er-nav [border-top:1px_solid_var(--line)] pt-4" style={{ justifyContent: 'flex-start', gap: 10 }}>
           {app ? (
             <a className="btn b-r" href={A.url.course(vao)}>
               {'Vào ' + (app.bundle ? A.courseName(A.findCourse(vao)) : app.course)}
@@ -122,14 +122,14 @@ function BienNhan({ o }: { o: DonXong }) {
           )}
         </div>
       </section>
-      <aside className="card pad stack co-sum">
+      <aside className="card pad stack co-sum sticky top-[var(--dinh,84px)] gap-3.5 max-1023:static">
         <h2 style={T18}>Chi tiết</h2>
-        <div className="co-lines">
+        <div className="flex flex-col gap-2.5">
           {o.lines.map((x, i) => (
             <DongTien key={i} ten={x.name} phu={x.sub} x={{ ...x, full: 0 }} />
           ))}
         </div>
-        <div className="co-tot">
+        <div className="co-tot flex flex-col gap-1.5 [border-top:1px_solid_var(--line)] pt-3 text-14">
           <DongGiam O={o} ma={o.promo} />
           <div className="co-sumrow">
             <span>Đã thanh toán</span>

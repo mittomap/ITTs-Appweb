@@ -111,7 +111,7 @@ function DanhSach() {
       />
       <KhungModule id="dict" thu={`${M.trial} bài đầu`} moi={`miễn phí. Mở khóa cả ${A.CHEP.length} bài với giá ${A.money(M.price)}.`} />
       {luot.length ? (
-        <section className="cp-stats">
+        <section className="cp-stats grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-2.5">
           <div>
             <small>Bài đã chép</small>
             <b>{`${H.length}/${A.CHEP.length}`}</b>
@@ -122,7 +122,7 @@ function DanhSach() {
           </div>
         </section>
       ) : null}
-      <div className="row v-tools">
+      <div className="row v-tools gap-3 items-center">
         <div className="filters" role="group" aria-label="Loại bài">
           {LOAI().map(([k, ten]) => (
             <button
@@ -154,7 +154,7 @@ function DanhSach() {
         />
       </div>
       {L.length ? (
-        <div className="vt-grid nc-grid" data-pgl="chep">
+        <div className="vt-grid grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5 max-759:grid-cols-[repeat(auto-fill,minmax(160px,1fr))] max-759:gap-3 nc-grid" data-pgl="chep">
           {P.rows.map((x) => (
             <TheBai key={x.id} x={x} />
           ))}
@@ -176,17 +176,17 @@ function TheBai({ x }: { x: BaiNghe }) {
     dang = !!D && D.a.some((a) => a && a[0]),
     n = x.s.length;
   return (
-    <a className={'vt-card' + (khoa ? ' locked' : '')} href={A.url.write('dict', x.id)} data-buymod={khoa ? 'dict' : undefined} data-chep={x.id}>
-      <div className="vt-img">
+    <a className={'vt-card flex flex-col rounded-18 bg-card border border-line overflow-hidden no-underline text-ink [box-shadow:0_6px_18px_rgba(15,23,42,.06)] [transition:transform_.15s,box-shadow_.15s] hover:[transform:translateY(-3px)] hover:[box-shadow:0_12px_26px_rgba(15,23,42,.1)]' + (khoa ? ' locked' : '')} href={A.url.write('dict', x.id)} data-buymod={khoa ? 'dict' : undefined} data-chep={x.id}>
+      <div className="relative aspect-[400/190] overflow-hidden bg-soft">
         <AnhKho u={x.img} w={640} cls="vt-cover" />
         {khoa ? (
-          <span className="vt-lock">
+          <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.25 px-2.5 py-1 rounded-full bg-[rgba(255,255,255,.92)] text-ink text-12 font-bold">
             <Icon ve="lock" s={14} />
             {' Mua để mở'}
           </span>
         ) : null}
       </div>
-      <div className="vt-body">
+      <div className="vt-body flex flex-col gap-1 px-4.5 pt-4 pb-4.5 flex-1 max-759:p-3 [&_h3]:text-19 [&_h3]:leading-[1.3] max-759:[&_h3]:text-16">
         <h3>{x.title}</h3>
         <small>{tenLoai(x)}</small>
         <div className="nc-foot">
@@ -473,7 +473,7 @@ function LamBai({ x }: { x: BaiNghe }) {
             ) : null}
           </>
         )}
-        <div className="cp-acts nc-acts">
+        <div className="cp-acts flex gap-2.5 nc-acts">
           {xong ? (
             <button className="btn b-o" data-again="" onClick={lamLaiCau}>
               {chu('ncRedo', 'Làm lại câu này')}
@@ -555,7 +555,7 @@ function KetQua({ x, D, kq, lamLai }: { x: BaiNghe; D: ChepDo; kq: { acc: number
             {mo ? <span>{`Đã mở ${mo} từ gợi ý`}</span> : null}
           </div>
         </div>
-        <div className="cp-acts">
+        <div className="cp-acts flex gap-2.5">
           <button className="btn b-o" data-again="" onClick={lamLai}>
             Làm lại
           </button>

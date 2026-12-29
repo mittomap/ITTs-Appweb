@@ -46,7 +46,7 @@ export function KiemTra({ ex, trang, lam, dung }: { ex: string; trang?: boolean;
             'App ước tính từ bài ngắn về ngữ pháp, từ vựng và đọc, chưa có phần nghe, nói, viết. Nếu muốn chắc hơn, bạn làm một đề Thi thử đủ 4 kỹ năng nhé.'}
         </p>
         <CauSaiKiemTra ds={QS} ans={v.ans} />
-        <div className="gl-acts">
+        <div className="gl-acts flex flex-wrap gap-2.5 mt-3">
           <button type="button" className="btn b-r" data-gtuse={L[0]} onClick={() => dung(L[0])}>
             {T.useBtn || 'Dùng kết quả này'}
           </button>
@@ -71,7 +71,7 @@ export function KiemTra({ ex, trang, lam, dung }: { ex: string; trang?: boolean;
     da = `Đã làm ${n}/${QS.length} câu`;
   return (
     <>
-      <p className={trang ? 'gl-intro' : 'muted gl-tintro'}>
+      <p className={trang ? 'gl-intro' : 'muted gl-tintro mx-0 mt-1 mb-1.5 text-14'}>
         {dien(T.intro, { n: QS.length, phut: T.minutes || 5 })}
         {BO.length > 1 && rieng ? (
           <>
@@ -80,9 +80,9 @@ export function KiemTra({ ex, trang, lam, dung }: { ex: string; trang?: boolean;
           </>
         ) : null}
       </p>
-      <ol key={v.set} className={'gl-tq' + (trang ? '' : ' in')}>
+      <ol key={v.set} className={'gl-tq [list-style:none] m-0 p-0 grid gap-3' + (trang ? '' : ' in')}>
         {QS.map((q, i) => (
-          <li key={i} className={trang ? 'card pad' : 'gl-tqi'}>
+          <li key={i} className={trang ? 'card pad' : 'px-0 py-3 [border-top:1px_solid_var(--line)] first:[border-top:0]'}>
             <p>
               <b>{i + 1 + '.'}</b>
               {' ' + q.q}
@@ -110,7 +110,7 @@ export function KiemTra({ ex, trang, lam, dung }: { ex: string; trang?: boolean;
           </li>
         ))}
       </ol>
-      <div className={'gl-tbar' + (trang ? ' card pad' : '')}>
+      <div className={'gl-tbar sticky bottom-3 flex justify-between items-center gap-3 mt-3.5 max-1023:bottom-[calc(8px_+_var(--tabh,0px))] max-1023:z-5' + (trang ? ' card pad' : '')}>
         <span>{da}</span>
         {trang ? null : (
           <span className="vh" aria-live="polite">
@@ -148,18 +148,18 @@ function TrinhDo({ M, R, B, lam }: { M: MayTuVan; R: KetQua; B: Buoc; lam: Lam }
   if (S.nowMode === 'test')
     return B.cho === 'kiem-tra' ? (
       <>
-        <span className="muted gl-tside">{T.sideNote || 'Bạn làm bài ở khung bên phải, làm xong là có gợi ý ngay.'}</span>
+        <span className="muted max-1023:hidden">{T.sideNote || 'Bạn làm bài ở khung bên phải, làm xong là có gợi ý ngay.'}</span>
         {S.tested ? (
-          <button type="button" className="btn btn-sm b-o gl-tkeep" data-gtkeep="" onClick={(e) => lam(e.currentTarget, () => M.giuKetQuaCu())}>
+          <button type="button" className="btn btn-sm b-o mx-0 mt-1.5 mb-0" data-gtkeep="" onClick={(e) => lam(e.currentTarget, () => M.giuKetQuaCu())}>
             {T.keepBtn || 'Giữ kết quả cũ'}
           </button>
         ) : null}
-        <div className="gl-tin">
+        <div className="gl-tin hidden max-1023:block max-1023:w-full max-1023:mt-2">
           <KiemTra ex={ex} lam={lam} dung={(m) => lam(null, () => M.dungKetQua(m))} />
         </div>
       </>
     ) : (
-      <div className="gl-test">
+      <div className="flex flex-wrap gap-2.5 items-center p-3 rounded-12 bg-soft2 text-14">
         <span className="tag t-grn">
           <Icon ve="check" s={13} />
           {' Kết quả: ' + (LD.find((l) => l[0] === S.tested) || [, S.tested])[1]}
@@ -180,8 +180,8 @@ function TrinhDo({ M, R, B, lam }: { M: MayTuVan; R: KetQua; B: Buoc; lam: Lam }
       />
       {/* Thẻ thấy rõ ngay dưới các mức, như màn khách (anh nhắc 23/12/2026: form mới không được mất bài kiểm tra nhanh). Bấm là làm tại chỗ, xong tự điền trình độ */}
       {coDe ? (
-        <button type="button" className="gx-test gl-testc" data-gq="nowMode" data-gv="test" onClick={(e) => lam(e.currentTarget, () => M.traLoi('nowMode', 'test'))}>
-          <span className="gx-test-ic">
+        <button type="button" className="gx-test gl-testc mt-2.5 pr-3.5 pl-2.5 py-2.5 gap-3 min-h-14 [&_b]:text-15 [&_b]:leading-[1.35] [&_small]:mt-0.25 [&_small]:text-mute" data-gq="nowMode" data-gv="test" onClick={(e) => lam(e.currentTarget, () => M.traLoi('nowMode', 'test'))}>
+          <span className="gx-test-ic flex-none w-11 h-11 rounded-12 bg-card grid place-items-center text-redI">
             <Icon ve="test" s={20} />
           </span>
           <span>
@@ -215,7 +215,7 @@ function NgayThi({ M, lam }: { M: MayTuVan; lam: Lam }) {
         <>
           <input
             type="date"
-            className="gl-date"
+            className="text-16 min-h-11 px-3 py-0 rounded-12 border-[1.5px] border-line bg-card text-ink max-w-65"
             id="gl-date"
             value={S.date || ''}
             min={A.today()}
@@ -246,7 +246,7 @@ function SoThang({ M, R, lam, coLoiKhuyen }: { M: MayTuVan; R: KetQua; lam: Lam;
     co = R.courses.filter((c) => c.owned).map((c) => chang(R, c)),
     dangCo = co.join(', ');
   const nutToiUu = R.own ? (
-    <div className="gl-optrow">
+    <div className="gl-optrow flex items-center gap-2 flex-wrap">
       <button type="button" className="btn btn-sm b-o" data-gbest="" onClick={(e) => lam(e.currentTarget, () => M.theoGoiY())}>
         <Icon ve="sparkle" s={14} />
         {' ' + (X().optBtn || 'Theo gợi ý tối ưu')}
@@ -324,7 +324,7 @@ function SoThang({ M, R, lam, coLoiKhuyen }: { M: MayTuVan; R: KetQua; lam: Lam;
                     {p.id === R.suggestedPlan ? (
                       <>
                         {' '}
-                        <i className="sh-best">App gợi ý</i>
+                        <i className="sh-best not-italic text-12 font-bold px-2 py-0.5 ml-1.5 rounded-full bg-grnT text-grnI [vertical-align:2px] whitespace-nowrap inline-flex items-center gap-1">App gợi ý</i>
                       </>
                     ) : null}
                   </b>
@@ -375,7 +375,7 @@ function CacCau({ M, R, B, lam }: { M: MayTuVan; R: KetQua; B: Buoc; lam: Lam })
     ],
     [
       Q.now,
-      <div className="gl-pick">
+      <div className="gl-pick flex flex-col gap-2.5">
         {TV().de.co(R.exam) && S.nowMode === 'test' ? (
           <div className="sh-seg" role="radiogroup">
             {[
@@ -393,7 +393,7 @@ function CacCau({ M, R, B, lam }: { M: MayTuVan; R: KetQua; B: Buoc; lam: Lam })
     ],
     [
       Q.when,
-      <div className="gl-pick">
+      <div className="gl-pick flex flex-col gap-2.5">
         <NgayThi M={M} lam={lam} />
       </div>,
     ],
@@ -436,7 +436,7 @@ function DuongTuan({ R }: { R: KetQua }) {
   if (R.W > RW) D.push({ w: R.W - RW, cls: 'free', t: 'Ôn', d: 'dự phòng' });
   return (
     <>
-      <div className="gl-road">
+      <div className="gl-road relative flex gap-0.75 h-11.5 rounded-10 overflow-hidden">
         {D.map((x, i) => (
           <div key={i} className={'gl-s-' + x.cls} style={{ flex: `0 0 calc(${pt(x.w)} - 3px)` }} title={x.t + ': ' + x.d}>
             {x.w / span > 0.18 ? (
@@ -447,9 +447,9 @@ function DuongTuan({ R }: { R: KetQua }) {
             ) : null}
           </div>
         ))}
-        {R.W ? <i className="gl-pin" style={{ left: `calc(${pt(R.W)} - 1px)` }} /> : null}
+        {R.W ? <i className="absolute top-0 bottom-0 w-0.5 bg-ink" style={{ left: `calc(${pt(R.W)} - 1px)` }} /> : null}
       </div>
-      <div className="gl-axis">
+      <div className="gl-axis relative h-5 mt-1 text-12 text-faint [&_span]:absolute [&_span]:left-0 [&_span]:whitespace-nowrap">
         <span>Hôm nay</span>
         <span
           className={'gl-end' + (R.W ? ' gl-ex' : '')}
@@ -468,20 +468,20 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
   if (R.done)
     return (
       <>
-        <div className="gl-verdict">
+        <div className="gl-verdict flex gap-2.5 items-start justify-between flex-wrap">
           <h2>{X().doneT || 'Bạn đã học hết các bài của chặng này'}</h2>
         </div>
         <p className="gl-why">{X().doneS || 'Bạn có thể làm lại các câu sai, hoặc chọn mức cao hơn ở câu 2.'}</p>
-        <div className="gl-sec gl-buy">
+        <div className="gl-sec mt-5 gl-buy">
           {R.totalPrice ? (
-            <div className="gl-total">
+            <div className="gl-total grid grid-cols-[repeat(2,minmax(0,1fr))] gap-2.5 mt-3 max-559:gap-1.5 max-559:[&_div]:p-2">
               <div>
                 <b>{A.money(R.totalPrice)}</b>
                 <span>tổng tiền</span>
               </div>
             </div>
           ) : null}
-          <div className="gl-acts">
+          <div className="gl-acts flex flex-wrap gap-2.5 mt-3">
             {muaDuoc ? (
               <button type="button" className="btn b-r" data-gbuy="" onClick={() => M.mua()}>
                 {muaTx}
@@ -533,12 +533,12 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
         />
       ) : null}
       {L ? (
-        <div className={'gl-left ' + (L.tre && L.st !== 'het' ? '' : { du: 'ok', thieu: 'low', het: 'low', khac: '' }[L.st])} role="status">
+        <div className={'gl-left flex gap-2.5 items-start mx-0 mt-3.5 mb-0 px-3.5 py-3 rounded-14 bg-soft2 text-15 leading-[1.5] [&.ok]:bg-grnT [&_p]:m-0 [&>svg]:flex-none [&>svg]:mt-0.5 [&>svg]:text-acI ' + (L.tre && L.st !== 'het' ? '' : { du: 'ok', thieu: 'low', het: 'low', khac: '' }[L.st])} role="status">
           <Icon ve="clock" s={18} />
           <div>
             <p>{L.cau}</p>
             {L.nhanh ? (
-              <p className="gl-lf">
+              <p className="gl-lf mt-1.5! text-14">
                 {L.nhanh + ' '}
                 <button type="button" className="btn b-link" data-gq="hpd" data-gv={L.gio} onClick={(e) => lam(e.currentTarget, () => M.traLoi('hpd', String(L.gio)))}>
                   {LT('nhanhBtn', { gio: A.goalHm(L.gio!) })}
@@ -553,13 +553,13 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
       ) : null}
       {/* gói đang có đủ dùng: khối lời khuyên đã nói, không bày thêm mục chọn số tháng trống */}
       {R.cls || R.done || R.plans.length ? (
-        <div className="gl-sec">
+        <div className="gl-sec mt-5">
           <h3>{R.cls ? X().classFee || 'Học phí lớp' : L && L.st !== 'khac' ? X().planTitleH : X().planTitle}</h3>
           <SoThang M={M} R={R} lam={lam} coLoiKhuyen={!!KN} />
         </div>
       ) : null}
       {coMucThem(R) ? (
-        <div className="gl-sec">
+        <div className="gl-sec mt-5">
           <h3>
             {X().addTitle}
             <Html h={A.addonTipBtn ? A.addonTipBtn(R.exam) : ''} />
@@ -576,9 +576,9 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
           />
         </div>
       ) : null}
-      <div className="gl-sec gl-buy">
+      <div className="gl-sec mt-5 gl-buy">
         {cuaMinh && !muaDuoc ? null : (
-          <div className="gl-total">
+          <div className="gl-total grid grid-cols-[repeat(2,minmax(0,1fr))] gap-2.5 mt-3 max-559:gap-1.5 max-559:[&_div]:p-2">
             <div>
               <b>{R.totalPrice ? A.money(R.totalPrice) : R.cls ? 'Được tư vấn' : '0đ'}</b>
               <span>{R.soonOn.length ? 'chưa gồm phần sắp có' : !R.totalPrice && co ? 'đã có khóa' : 'tổng tiền'}</span>
@@ -591,7 +591,7 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
             ) : null}
           </div>
         )}
-        <div className="gl-acts">
+        <div className="gl-acts flex flex-wrap gap-2.5 mt-3">
           {cuaMinh ? (
             <>
               {L!.st === 'du' ? nutNhan('b-r', 'accept') : null}
@@ -632,15 +632,15 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
         ) : null}
       </div>
       {/* phần chỉ để đọc thêm: chương trình, khả năng đạt, từng chặng, cách tính (anh 28/12/2026: "nhiều chữ và nhiều thông tin quá") */}
-      <details className="gl-more">
+      <details className="gl-more mt-5 [border-top:1px_solid_var(--line)]">
         <summary>
           {X().moreT}
           <Icon ve="down" s={18} />
         </summary>
-        <p className="gl-sub">{HE.sub}</p>
+        <p className="gl-sub mx-0 mt-1 mb-0 text-17 font-semibold leading-[1.35]">{HE.sub}</p>
         <p className="gl-why">{R.cls || R.doneN ? SAY.hours : HE.big}</p>
         <DuongTuan R={R} />
-        <div className="cur-bs">
+        <div className="flex flex-wrap gap-y-1 gap-x-4.5 mt-2 text-14 text-mute">
           {C.map((c, i) => (
             <span key={i}>
               {C.length > 1 && A.curBtn(c.id) ? chang(R, c) + ' ' : null}
@@ -674,11 +674,11 @@ export function BoTuVan({ M, nhan }: { M: MayTuVan; nhan?: () => void }) {
     conLai = choDon ? A.uiTx('ordWaitTitle').toLowerCase() : !L || L.st === 'khac' ? '' : L.tre ? (L.conNgay ? A.goalLeftTx('miniTre', { con: L.conNgay }) : '') : L.st === 'du' ? A.goalLeftTx('miniTre', { con: L.conNgay }) : L.st === 'thieu' ? A.goalLeftTx('mini', { thieu: L.thieuNgay, thieuT: A.lauNgay(L.thieuNgay) }) : '';
   return (
     <>
-      <div className="gl-wrap">
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-4.5 [align-items:start] max-1023:grid-cols-[minmax(0,1fr)]">
         <section className="card gl-qs" aria-label="Câu hỏi">
           <CacCau M={M} R={R} B={B} lam={lam} />
           {xong ? (
-            <button type="button" className="gl-mini" data-gmini="" onClick={() => M.toiKetQua()}>
+            <button type="button" className="gl-mini hidden max-1023:w-full max-1023:[border:0] max-1023:[font-family:inherit] max-1023:text-left max-1023:cursor-pointer max-1023:sticky max-1023:bottom-[calc(8px_+_var(--tabh,0px))] max-1023:z-4 max-1023:[box-shadow:var(--shadow)] max-1023:flex max-1023:justify-between max-1023:gap-2.5 max-1023:mx-0 max-1023:mt-1 max-1023:mb-3 max-1023:px-3 max-1023:py-2.5 max-1023:rounded-12 max-1023:bg-redT max-1023:text-redI max-1023:text-[13.5px] max-1023:no-underline max-1023:[&_span:first-child]:min-w-0 max-480:[&_svg]:hidden [&_b]:block" data-gmini="" onClick={() => M.toiKetQua()}>
               <span>
                 <b>{R.done ? X().doneT : (A.goalState!.khuyen(M.S) || { t: A.goalHead(R, G()).big }).t}</b>
                 {conLai || (R.totalPrice ? A.money(R.totalPrice) : R.done ? '' : 'tư vấn')}
@@ -697,27 +697,27 @@ export function BoTuVan({ M, nhan }: { M: MayTuVan; nhan?: () => void }) {
         >
           {B.cho === 'kiem-tra' ? (
             <>
-              <div className="gl-tright">
-                <div className="gl-verdict">
+              <div className="gl-tright max-1023:hidden">
+                <div className="gl-verdict flex gap-2.5 items-start justify-between flex-wrap">
                   <h2>{T.title || 'Kiểm tra trình độ'}</h2>
                 </div>
                 <KiemTra ex={R.exam} lam={lam} dung={(m) => lam(null, () => M.dungKetQua(m))} />
               </div>
-              <p className="gl-why gl-tnote">
+              <p className="gl-why hidden max-1023:block">
                 {T.phoneNote ||
                   'Bạn làm bài kiểm tra ở câu 3 phía trên, làm xong thì gợi ý lộ trình sẽ hiện ở đây. Nếu đã biết trình độ của mình, bạn bấm "Tự chọn" nhé.'}
               </p>
             </>
           ) : B.cho === 'qua-ngay' ? (
             <>
-              <div className="gl-verdict">
+              <div className="gl-verdict flex gap-2.5 items-start justify-between flex-wrap">
                 <h2>Ngày thi đã qua</h2>
                 <span className="tag t-amb">Chọn lại</span>
               </div>
               <p className="gl-why">Bạn chọn ngày thi sắp tới, hoặc chọn số tháng nếu chưa biết ngày.</p>
             </>
           ) : B.cho === 'chua-du' ? (
-            <div className="gl-wait">
+            <div className="gl-wait min-h-85 flex flex-col items-center justify-center gap-2.5 text-center max-1023:min-h-55">
               <Html h={A.cam('happy', 150)} />
               <h2>{X().waitT || 'Lộ trình của bạn hiện ở đây'}</h2>
               <p>

@@ -50,13 +50,13 @@
      Đổi chặng thì ba ô tốc độ đổi theo chặng đó; tốc độ chưa có chương trình ghi Đang soạn. Chọn chặng xong là có sẵn tốc độ (đang theo, hoặc Bình thường) nên bấm nút là học được ngay */
   const dangChon = {}; /* { VSTEP: mã khóa đang chọn trên màn, chưa ghi } */
   const chonHtml = (ex) => { const id = dangChon[ex] || '', c = A.findCourse(id), g = c && A.gocChang(c), O = A.tocDoCua(g || { id: '' }, id), hoc = A.startNeed(ex) ? '' : A.startOf(ex);
-    const buoc = (n, t) => `<p class="ch-b"><i aria-hidden="true">${n}</i>${esc(t)}</p>`;
+    const buoc = (n, t) => `<p class="ch-b m-0 flex items-center gap-2 font-bold"><i aria-hidden="true">${n}</i>${esc(t)}</p>`;
     return `<div class="ch-h" data-chbox="${esc(ex)}">${buoc(1, U('chStage'))}
       <div class="ch-g" role="radiogroup" aria-label="${esc(U('chStage'))}">${path(ex).map((x) => { const y = A.findCourse(x); return `<button type="button" role="radio" class="ch-c" data-ststage="${esc(ex)}|${esc(x)}" aria-checked="${!!g && g.id === x}"><b>${esc(stage(x))}</b><small>${esc(y.fit || '')}</small></button>`; }).join('')}</div>
       ${buoc(2, U('chSpeed'))}
       <div class="sp-g${g ? '' : ' chua'}" role="group" aria-label="${esc(U('chSpeed'))}">${O.map((o) => (g ? A.oTocDo(o, { why: 1, chon: 1, mo: !!o.c && o.c.id === id, tat: !!o.c && !valid(ex, o.c.id), at: o.c ? `data-stspeed="${esc(ex)}|${esc(o.c.id)}"` : '', nhan: o.c && o.c.id === hoc ? ['t-red', U('ownOn')] : null }) : A.oTocDo({ sp: o.sp, ten: o.ten, c: null }, { why: 1, trong: 1 }))).join('')}</div>
-      ${g && A.startLift(ex, id) ? `<p class="ch-n">${esc(U('stLift', { daura: A.startLift(ex, id) }))}</p>` : ''}
-      <div class="ch-ok"><button type="button" class="btn b-r" data-stgo="${esc(ex)}"${g ? '' : ' disabled'}>${esc(g ? U('chGo', { chang: stage(g.id), tocdo: A.tenTocDo(A.speedOf(c)).toLowerCase() }) : U('chGo0'))}</button></div></div>`; };
+      ${g && A.startLift(ex, id) ? `<p class="m-0 text-ink2">${esc(U('stLift', { daura: A.startLift(ex, id) }))}</p>` : ''}
+      <div class="ch-ok flex mt-1.5"><button type="button" class="btn b-r" data-stgo="${esc(ex)}"${g ? '' : ' disabled'}>${esc(g ? U('chGo', { chang: stage(g.id), tocdo: A.tenTocDo(A.speedOf(c)).toLowerCase() }) : U('chGo0'))}</button></div></div>`; };
   A.startAsk = (ex, mot) => (A.startNeed(ex) ? `<section class="card pad stack st-ask" aria-label="${esc(hoiKy(ex, mot) ? U('stAskEx') : U('stAskT', { kythi: ex }))}"><h2 class="afi-t">${esc(hoiKy(ex, mot) ? U('stAskEx') : U('stAskT', { kythi: ex }))}</h2>${mot ? '' : chonKy(ex)}${hoiKy(ex, mot) ? `<p class="b">${esc(U('stAskT', { kythi: ex }))}</p>` : ''}
     ${chonHtml(ex)}
     ${A.url.placement && A.goalState && A.goalState.testOn() ? `<a class="b-link" href="${A.url.placement(ex)}">${esc(U('stAskTest'))}</a>` : ''}</section>` : '');

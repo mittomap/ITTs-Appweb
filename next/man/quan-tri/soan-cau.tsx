@@ -100,7 +100,7 @@ export function qtFields(p?: any, pg?: any, k?: any, sub?: any) {
     const prev = A.qt ? (
       <div className="st-f wide">
         <label>Học viên sẽ thấy</label>
-        <div className="st-bank st-qtprev">
+        <div className="st-bank block px-3 py-2 border-[1.5px] border-dashed border-line rounded-9 text-14 leading-[1.6]">
           {String(pg.s || '').replace(/\{\{[^}]*\}\}/g, k === 'fill' ? ' ____ ' : ' [▾] ')}
           {k === 'fill' && A.qt.fillChips(pg).length && B.some((b?: any) => (b[2] || []).length) ? chuoi` · Ô chữ: ${A.qt.fillChips(pg).join(', ')}` : ''}
         </div>
@@ -200,7 +200,7 @@ export function pageForm(p?: any) {
     </Muc>
   );
   const kindSel = (
-    <div className="st-kind">
+    <div className="st-kind [&_label]:font-semibold [&_label]:text-[12.5px] [&_label]:text-mute [&_select]:font-semibold">
       <label htmlFor="st-kind">Dạng câu</label>
       <Chon id="st-kind" className="st-in" data-kind={PA(p)}>
         {St.KGROUPS.map(([ph, h]: any, iK: number) => (
@@ -231,7 +231,7 @@ export function pageForm(p?: any) {
       St.gv(p.concat('passage')) !== undefined ? (
         <>
           <div className="st-sub wide">
-            <div className="st-subh">
+            <div className="[flex-basis:100%] flex justify-between items-center">
               <b>Bài đọc</b>
               <button type="button" className="st-btn ghost sm" data-sa="unset" data-sp={PA(p.concat('passage'))}>
                 <Ic k="x" />
@@ -248,12 +248,12 @@ export function pageForm(p?: any) {
       St.gv(p.concat('pic')) !== undefined ? (
         <div className="st-f">
           <label>Hình minh họa</label>
-          <div className="st-pics">
+          <div className="flex flex-wrap gap-1.5">
             {Object.keys(A.art || {}).map((key: any, iK: number) => (
               <button
                 key={iK}
                 type="button"
-                className={chuoi`st-pic${St.gv(p.concat('pic')) === key ? ' on' : ''}`}
+                className={chuoi`st-pic w-16 h-12 border-[1.5px] border-line rounded-10 bg-soft p-0.5 cursor-pointer overflow-hidden [&.on]:border-red [&.on]:[box-shadow:0_0_0_2px_color-mix(in_srgb,var(--red)_25%,transparent)]${St.gv(p.concat('pic')) === key ? ' on' : ''}`}
                 data-sa="setv"
                 data-sp={PA(p.concat('pic'))}
                 data-val={J(key)}
@@ -263,7 +263,7 @@ export function pageForm(p?: any) {
               </button>
             ))}
           </div>
-          <button type="button" className="st-drop" data-sa="unset" data-sp={PA(p.concat('pic'))} title="Bỏ hình">
+          <button type="button" className="st-drop absolute -top-1 right-0 w-6 h-6 grid place-items-center [border:0] [background:none] text-faint cursor-pointer rounded-6 hover:text-[color:var(--bad,#d43)] hover:bg-soft2" data-sa="unset" data-sp={PA(p.concat('pic'))} title="Bỏ hình">
             <Ic k="x" />
           </button>
         </div>
@@ -429,13 +429,13 @@ export function pageForm(p?: any) {
             <small className="st-mute">{chuoi`· ${Q.length} câu${(pg.text || []).length || pg.audio ? ', cùng dùng đoạn gốc ở trên' : ''}${/_SESSIONS$/.test(p[0]) ? '. Học viên làm từng câu, mỗi màn một câu' : ''}`}</small>
           </h3>
         </div>
-        <div className="st-fields">
+        <div className="st-fields flex flex-wrap gap-y-3 gap-x-3.5">
           {Q.map((c: any, ci: any) => {
             const cp = p.concat('qs', ci),
               e = St.pageErr(c);
             return (
-              <div key={ci} className="st-sub wide st-child">
-                <div className="st-subh">
+              <div key={ci} className="st-sub wide st-child bg-soft2">
+                <div className="[flex-basis:100%] flex justify-between items-center">
                   <b>{chuoi`Câu nhỏ ${ci + 1}`}</b>
                   <span className="st-row-add">
                     <Chon className="st-in st-sm" data-subkind={PA(cp)} aria-label={chuoi`Dạng câu của câu ${ci + 1}`}>
@@ -583,11 +583,11 @@ export function pageForm(p?: any) {
                 {'Bảng '}
                 <small>{chuoi`· ${head.length} cột, ${(pg.rows || []).length} dòng`}</small>
               </label>
-              <div className="st-tbl" style={css(chuoi`--cols:${head.map(() => '1fr').join(' ')}`)}>
-                <div className="st-tr st-th">
+              <div className="st-tbl flex flex-col gap-1.5 overflow-x-auto" style={css(chuoi`--cols:${head.map(() => '1fr').join(' ')}`)}>
+                <div className="grid grid-cols-[18px_var(--cols)_32px] gap-1.5 items-center [min-width:max-content] font-semibold">
                   <span />
                   {head.map((h: any, j: any) => (
-                    <span key={j} className="st-thc">
+                    <span key={j} className="flex gap-0.5">
                       <O className="st-in" data-sp={PA(p.concat('head', j))} value={h} placeholder="Tên cột" />
                       <button
                         type="button"
@@ -608,7 +608,7 @@ export function pageForm(p?: any) {
                 </div>
                 <div data-dnd={PA(p.concat('rows'))}>
                   {(pg.rows || []).map((r: any, i: any) => (
-                    <div key={i} className="st-tr" data-di={i}>
+                    <div key={i} className="grid grid-cols-[18px_var(--cols)_32px] gap-1.5 items-center [min-width:max-content]" data-di={i}>
                       <span className="st-grip" draggable="true">
                         <Ic k="grip" />
                       </span>

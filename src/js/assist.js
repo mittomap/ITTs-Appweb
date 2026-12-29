@@ -87,14 +87,14 @@
   const chip = (id) => { const e = byId(id); return e ? `<button class="as-chip" data-as="chip" data-id="${esc(id)}">${esc(e.t)}</button>` : ''; };
   const msg = (m, i) => {
     if (m.mark) return '';
-    if (m.me) return `<div class="as-m as-me"><p>${esc(m.t)}</p></div>`;
+    if (m.me) return `<div class="as-m as-me self-end [&_p]:bg-acT [&_p]:text-acI [&_p]:[border-radius:16px_16px_4px_16px] [&_p]:font-medium"><p>${esc(m.t)}</p></div>`;
     const B = [m.link ? `<button class="btn b-r btn-sm" data-as="go" data-g="link" data-i="${i}">${esc(m.link[0])}</button>` : ''].concat(A.assistBtns(m.go, m).map((b) => goBtn(b, i))).filter(Boolean).slice(0, 2).join('');
-    return `<div class="as-m"><p>${esc(m.t)}</p>${m.pick ? `<div class="as-chips">${m.pick.map(chip).join('')}${m.soft ? '' : `<button class="as-chip as-no" data-as="none" data-i="${i}">${esc(T('maybeNo'))}</button>`}</div>` : ''}${m.exams ? `<div class="as-chips">${m.exams.map((e) => `<button class="as-chip" data-as="go" data-g="${esc(m.for)}" data-ex="${esc(e)}" data-i="${i}">${esc(e)}</button>`).join('')}</div>` : ''}${B ? `<div class="as-go">${B}</div>` : ''}${m.id && i === L.length - 1 ? `<button class="as-bad" data-as="bad" data-i="${i}">${esc(T('bad'))}</button>` : ''}</div>`;
+    return `<div class="as-m"><p>${esc(m.t)}</p>${m.pick ? `<div class="as-chips flex flex-wrap gap-2">${m.pick.map(chip).join('')}${m.soft ? '' : `<button class="as-chip [border-style:dashed] font-medium text-ink2" data-as="none" data-i="${i}">${esc(T('maybeNo'))}</button>`}</div>` : ''}${m.exams ? `<div class="as-chips flex flex-wrap gap-2">${m.exams.map((e) => `<button class="as-chip" data-as="go" data-g="${esc(m.for)}" data-ex="${esc(e)}" data-i="${i}">${esc(e)}</button>`).join('')}</div>` : ''}${B ? `<div class="as-go flex flex-wrap gap-2">${B}</div>` : ''}${m.id && i === L.length - 1 ? `<button class="as-bad" data-as="bad" data-i="${i}">${esc(T('bad'))}</button>` : ''}</div>`;
   };
   const chips = () => { const h = A.loc.hash, seg = /\/buoi-/.test(h) ? 'buoi' : (h.match(/^#\/([\w-]+)/) || [])[1], at = (S().chipsAt || {})[seg]; if (examNow()) return list(S().chipsExam); if (at) return list(at).filter((id) => !guest() || !(byId(id) || {}).my); return list(guest() ? S().chipsGuest : A.units().length ? S().chipsOwn : S().chipsNew); };
   const paint = () => {
     if (!el) return; const ex = examNow(), box = el.querySelector('.as-log');
-    box.innerHTML = `<div class="as-m"><p>${esc(T(ex ? 'exam' : guest() ? 'hiGuest' : 'hi'))}</p></div>${L.length && !ex ? '' : `<div class="as-chips">${chips().slice(0, 4).map(chip).join('')}</div>`}` + L.map(msg).join('') + (busy ? '<div class="as-m as-wait" aria-hidden="true"><p><i></i><i></i><i></i></p></div>' : '');
+    box.innerHTML = `<div class="as-m"><p>${esc(T(ex ? 'exam' : guest() ? 'hiGuest' : 'hi'))}</p></div>${L.length && !ex ? '' : `<div class="as-chips flex flex-wrap gap-2">${chips().slice(0, 4).map(chip).join('')}</div>`}` + L.map(msg).join('') + (busy ? '<div class="as-m as-wait [&_p]:flex [&_p]:gap-1.25 [&_p]:px-4 [&_p]:py-3.75" aria-hidden="true"><p><i></i><i></i><i></i></p></div>' : '');
     el.classList.toggle('as-ex', ex); el.querySelector('.as-new').hidden = !L.length;
     /* Cuộn sao cho câu vừa hỏi nằm trên cùng, đọc câu trả lời từ đầu */
     const x = L[L.length - 1], me = box.querySelectorAll('.as-me'), m = me[me.length - 1]; box.scrollTop = x && x.end ? box.scrollHeight : m ? Math.max(0, m.offsetTop - 12) : 0;
@@ -122,11 +122,11 @@
     back = document.activeElement; A.assistReset(); key = KEY(); try { L = JSON.parse(sessionStorage.getItem(key)) || []; } catch (x) { L = []; }
     el = document.createElement('div'); el.className = 'as-back';
     el.innerHTML = `<section class="as-box" role="dialog" aria-label="${esc(T('title'))}">
-      <header class="as-head"><span class="as-av">${A.cam('hi', 40)}</span><div><b>${esc(T('title'))}</b><small>${esc(T('sub'))}</small></div>
+      <header class="as-head flex items-center gap-2.5 pr-2.5 pl-3.5 py-3 bg-acT flex-none [&>div]:flex-1 [&>div]:leading-[1.3] [&_b]:block [&_b]:text-16"><span class="w-11.5 h-11.5 rounded-[50%] bg-card grid place-items-center flex-none">${A.cam('hi', 40)}</span><div><b>${esc(T('title'))}</b><small>${esc(T('sub'))}</small></div>
         <button class="as-ic as-new" data-as="new" aria-label="${esc(T('again'))}" title="${esc(T('again'))}">${A.icon.redo(18)}</button><button class="as-ic" data-as="x" aria-label="Đóng">${A.icon.x(20)}</button></header>
-      <div class="as-log" role="log" aria-live="polite" tabindex="0"></div>
-      <form class="as-form"><textarea rows="1" maxlength="300" enterkeyhint="send" placeholder="${esc(T('ph'))}" aria-label="${esc(T('ph'))}"></textarea><button class="as-send" type="submit" aria-label="${esc(T('send'))}">${A.icon.next(20)}</button></form>
-      <footer class="as-foot"><small>${esc(T('note'))}</small><button data-as="zalo">${A.icon.zalo(16)}${esc(T('human'))}</button></footer></section>`;
+      <div class="as-log relative flex-1 overflow-y-auto overscroll-contain px-3.5 py-4 flex flex-col gap-3 [outline-offset:-3px]" role="log" aria-live="polite" tabindex="0"></div>
+      <form class="as-form flex items-end gap-2 px-3.5 pt-2.5 pb-1.5 [border-top:1px_solid_var(--line)] flex-none [&_textarea:focus]:[outline:2px_solid_var(--ac)] [&_textarea:focus]:[outline-offset:-1px] [&_textarea:focus]:border-transparent"><textarea rows="1" maxlength="300" enterkeyhint="send" placeholder="${esc(T('ph'))}" aria-label="${esc(T('ph'))}"></textarea><button class="as-send" type="submit" aria-label="${esc(T('send'))}">${A.icon.next(20)}</button></form>
+      <footer class="as-foot flex items-center justify-between gap-3 px-3.5 pt-0.5 pb-[calc(8px_+_env(safe-area-inset-bottom))] flex-none [&_small]:text-12 [&_small]:leading-[1.35] [&_small]:text-mute"><small>${esc(T('note'))}</small><button data-as="zalo">${A.icon.zalo(16)}${esc(T('human'))}</button></footer></section>`;
     document.body.appendChild(el); document.documentElement.classList.add('as-open'); kbd(); paint(); if (phone() && A.backLayer) nha = A.backLayer(shut); /* điện thoại: khung chat che cả màn, nút Quay lại đóng khung */
     const t = el.querySelector('textarea');
     el.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); const v = t.value; if (busy || !v.trim()) return; t.value = ''; fit(t); ask(v); });

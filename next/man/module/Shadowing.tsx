@@ -207,7 +207,7 @@ function LamBai({ so }: { so: number }) {
   }
   return (
     <div className="stack">
-      <section className="card pad shd">
+      <section className="card pad flex flex-col gap-3.5">
         <div className="row">
           <button className="btn btn-sm b-o" data-act="back" onClick={ve}>
             <Icon ve="back" />
@@ -218,40 +218,40 @@ function LamBai({ so }: { so: number }) {
         <div className="bar" style={{ height: 8 }}>
           <i style={{ width: cau * 20 + '%' }} />
         </div>
-        <div className={'shd-line' + (an ? ' an-chu' : '')} aria-live="polite">
+        <div className={'shd-line rounded-16 bg-[#FDF2F8] border border-[#FBCFE8] px-5 py-4.5 [&_p]:m-0 [&_p]:text-20 [&_p]:leading-[1.5] [&_p]:font-semibold' + (an ? ' an-chu' : '')} aria-live="polite">
           {an ? <span className="vh">Câu đang ẩn</span> : null}
           <p aria-hidden={an || undefined}>{bai.s[cau]}</p>
         </div>
-        <div className="shd-opts">
+        <div className="flex gap-2 flex-wrap">
           <button className="sh-tog" data-act="hide" aria-pressed={an} onClick={() => setAn(!an)}>
             {an ? 'Hiện câu' : 'Ẩn câu (nghe không nhìn)'}
           </button>
           {A.tts.ok ? (
-            <span className="tts-spd-l">
+            <span className="inline-flex items-center gap-2 text-[13.5px] text-mute font-semibold">
               {'Tốc độ đọc '}
               <TocDoDoc />
             </span>
           ) : null}
         </div>
-        <div className="shd-steps">
-          <button className="shd-step" data-act="listen" onClick={nghe}>
+        <div className="grid grid-cols-[repeat(3,1fr)] gap-2.5 max-640:grid-cols-[1fr]">
+          <button className="shd-step grid grid-cols-[32px_1fr] [grid-template-rows:auto_auto] gap-x-2.5 items-center text-left p-3 rounded-14 border border-line bg-card [font:inherit] cursor-pointer text-ink disabled:opacity-45 disabled:cursor-default [&_small]:text-[12.5px] [&_small]:text-ink2" data-act="listen" onClick={nghe}>
             <span>1</span>
             <b>{tt === 'mau' ? 'Đang phát…' : 'Nghe mẫu'}</b>
             <small>Nghe kỹ nhịp và trọng âm</small>
           </button>
-          <button className={'shd-step' + (tt === 'ghi' ? ' rec' : '')} data-act="rec" onClick={ghi}>
+          <button className={'shd-step grid grid-cols-[32px_1fr] [grid-template-rows:auto_auto] gap-x-2.5 items-center text-left p-3 rounded-14 border border-line bg-card [font:inherit] cursor-pointer text-ink disabled:opacity-45 disabled:cursor-default [&_small]:text-[12.5px] [&_small]:text-ink2' + (tt === 'ghi' ? ' rec' : '')} data-act="rec" onClick={ghi}>
             <span>2</span>
             <b>{tt === 'ghi' ? '■ Dừng ghi âm' : ban ? 'Ghi âm lại' : 'Ghi âm nói theo'}</b>
             <small>{tt === 'ghi' ? 'Đang ghi, nói xong bấm dừng' : 'Bấm và nói theo câu mẫu'}</small>
           </button>
-          <button className="shd-step" data-act="compare" disabled={!ban} onClick={soSanh}>
+          <button className="shd-step grid grid-cols-[32px_1fr] [grid-template-rows:auto_auto] gap-x-2.5 items-center text-left p-3 rounded-14 border border-line bg-card [font:inherit] cursor-pointer text-ink disabled:opacity-45 disabled:cursor-default [&_small]:text-[12.5px] [&_small]:text-ink2" data-act="compare" disabled={!ban} onClick={soSanh}>
             <span>3</span>
             <b>So sánh</b>
             <small>Phát mẫu rồi phát giọng bạn</small>
           </button>
         </div>
         {ban ? (
-          <div className="shd-rate">
+          <div className="shd-rate [&_b]:text-14">
             <b>Bạn thấy giống mẫu chưa?</b>
             <div className="chips">
               {['Chưa giống', 'Gần giống', 'Giống rồi'].map((x, k) => (

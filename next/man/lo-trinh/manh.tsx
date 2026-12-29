@@ -8,15 +8,15 @@ const oLoTrinh = () => /lo-trinh/.test(A.loc.hash);
 
 export function HangViec({ T }: { T: Viec[] }) {
   return (
-    <ul className="pl-list">
+    <ul className="pl-list [list-style:none] mx-0 mt-3 mb-0 p-0 flex flex-col gap-2">
       {T.map((t) => {
         const ok = L.xong(t);
         return (
           <li key={t.key} className={'pl-t' + (ok ? ' ok' : '')}>
-            <span className="pl-ic">
+            <span className="pl-ic w-8 h-8 rounded-10 grid place-items-center bg-card text-mute flex-none border border-line">
               <Icon ve={ok ? 'check' : A.icon[t.ic] ? t.ic : 'book'} s={16} />
             </span>
-            <span className="pl-tt">
+            <span className="pl-tt flex-1 flex flex-col gap-0.5 max-640:flex-[1_1_160px] [&_b]:text-15 [&_b]:font-semibold [&_small]:text-[12.5px] [&_small]:text-mute">
               <b>{t.title}</b>
               <small>{L.gio(t.mins) + (t.note ? ' · ' + t.note : '')}</small>
             </span>
@@ -48,7 +48,7 @@ export function HangViec({ T }: { T: Viec[] }) {
 export function LoViec() {
   const x = L.lo();
   return x ? (
-    <p className="pl-miss">
+    <p className="pl-miss flex gap-2 items-start mt-2.5 text-15 leading-[1.5] text-ink2 [&>svg]:w-4.25 [&>svg]:h-4.25 [&>svg]:text-amb">
       <Icon ve="bulb" s={14} />
       {' ' + (x.nghi >= 3 ? A.uiTx('plGap', { n: x.nghi }) : `Hôm trước còn ${x.viec} việc chưa xong, app đã dời sang các ngày tới.`)}
     </p>
@@ -63,7 +63,7 @@ export function NhaTienTri() {
   /* Chưa đủ dữ liệu: một dòng nói còn thiếu gì, không bày vòng "?" trống. Lộ trình chưa kịp ngày thi: nói đúng việc cần làm, không đưa số % */
   if (o.wait || o.tre)
     return (
-      <div className="po-wait" data-tour-at="odds">
+      <div className="po-wait col-span-full flex items-center gap-3 [border-top:1px_solid_var(--line)] pt-3.5 max-640:flex-wrap [&_p]:flex-1 [&_p]:m-0 [&_p]:text-15" data-tour-at="odds">
         <Be mood="think" s={44} />
         <p>{o.wait ? A.uiTx('oddsNeed', { n: o.wait, dich: o.tg }) : A.uiTx('oddsLate', { n: o.tre })}</p>
         {o.wait ? (
@@ -78,8 +78,8 @@ export function NhaTienTri() {
       </div>
     );
   return (
-    <div className="pl-odds" data-tour-at="odds">
-      <div className={`pl-count pl-pct lv${o.lv}`} role="img" aria-label={`Khả năng đạt ${o.tg} khoảng ${o.pct}%`}>
+    <div className="pl-odds col-span-full grid grid-cols-[104px_minmax(0,1fr)] gap-5.5 [align-items:start] [border-top:1px_solid_var(--line)] pt-4.5 max-640:grid-cols-[1fr] max-640:gap-3" data-tour-at="odds">
+      <div className={`pl-count flex flex-col items-center justify-center w-26 h-26 rounded-[50%] bg-acT text-acI no-underline text-center flex-none pl-pct lv${o.lv}`} role="img" aria-label={`Khả năng đạt ${o.tg} khoảng ${o.pct}%`}>
         <b>{o.pct + '%'}</b>
         <small>
           {'khả năng '}
@@ -87,7 +87,7 @@ export function NhaTienTri() {
           {'đạt ' + o.tg}
         </small>
       </div>
-      <div className="po-body">
+      <div className="po-body flex flex-col gap-1.5 items-start min-w-0">
         <div className="eyebrow">
           {'Nhà tiên tri '}
           <TenBe />
@@ -98,13 +98,13 @@ export function NhaTienTri() {
             <CauBe kieu={'odds' + o.lv} hat={Math.floor(Date.now() / 864e5)} n={o.pct} />
           </p>
         </div>
-        <p className="muted po-sb">{(o.soBo ? A.uiTx('oddsSoBo') + ' ' : '') + A.uiTx('oddsEst')}</p>
-        <details className="po-why">
+        <p className="muted text-13">{(o.soBo ? A.uiTx('oddsSoBo') + ' ' : '') + A.uiTx('oddsEst')}</p>
+        <details className="text-14 w-full [&_summary]:cursor-pointer [&_summary]:text-mute [&_summary]:font-semibold">
           <summary>Dựa vào gì?</summary>
-          <ul className="po-f">
+          <ul className="po-f [list-style:none] mx-0 mt-2.5 mb-0 p-0 flex flex-col gap-2.5 max-w-[560px]">
             {o.F.map((f) => (
               <li key={f.k}>
-                <div className="po-fh">
+                <div className="flex justify-between gap-2.5 flex-wrap mb-1 [&_span]:text-mute [&_span]:text-13">
                   <b>{f.name}</b>
                   <span>{`Đạt ${Math.round(f.v * 100)}% · tính ${f.share}% tổng`}</span>
                 </div>
@@ -115,7 +115,7 @@ export function NhaTienTri() {
               </li>
             ))}
           </ul>
-          <p className="muted po-note">{A.uiTx('oddsRe')}</p>
+          <p className="muted text-13 mx-0 mt-2.5 mb-0">{A.uiTx('oddsRe')}</p>
         </details>
       </div>
     </div>
@@ -133,13 +133,13 @@ export function HoiKetQuaThi() {
     veLai(nut);
   };
   return (
-    <section className="card pad pl-cta pl-ask" data-tour-at="today">
+    <section className="card pad pl-cta flex items-center gap-4.5 flex-wrap [&>div]:flex-[1_1_280px] pl-ask" data-tour-at="today">
       <Be mood={r === 'ok' ? 'win' : r ? 'hi' : 'think'} s={64} />
       <div>
         <h3>{A.uiTx(r === 'ok' ? 'exOkT' : r ? 'exNoT' : 'exAskT')}</h3>
         <p className="muted">{A.uiTx(r === 'ok' ? 'exOkS' : r ? 'exNoS' : 'exAskS')}</p>
       </div>
-      <div className="pl-askb">
+      <div className="flex flex-wrap gap-2">
         {r === 'ok' ? (
           <a className="btn b-r" href={A.url.goal ? A.url.goal(A.targetField().exam) : '#/khoa-hoc'}>
             {A.uiTx('heroPickBtn')}
@@ -173,7 +173,7 @@ export function TheLoTrinh() {
   if (days != null && days < 0) return <HoiKetQuaThi />;
   if (days === 0)
     return (
-      <section className="card pad pl-cta" data-tour-at="today">
+      <section className="card pad pl-cta flex items-center gap-4.5 flex-wrap [&>div]:flex-[1_1_280px]" data-tour-at="today">
         <Be mood="happy" s={64} />
         <div>
           <div className="eyebrow">Hôm nay thi</div>
@@ -187,7 +187,7 @@ export function TheLoTrinh() {
   if (days == null) {
     const han = L.hanTuVan();
     return (
-      <section className="card pad pl-cta" data-tour-at="today">
+      <section className="card pad pl-cta flex items-center gap-4.5 flex-wrap [&>div]:flex-[1_1_280px]" data-tour-at="today">
         <Be mood="hi" s={64} />
         <div>
           {han ? null : <div className="eyebrow">Lộ trình đến ngày thi</div>}
@@ -210,8 +210,8 @@ export function TheLoTrinh() {
     ky = L.tenThi(),
     tre = L.chuaKip();
   return (
-    <section className="card pad pl-home" data-tour-at="today">
-      <a className="pl-count" href="#/lo-trinh" aria-label={`${days} ngày đến ngày thi${ky}, xem lộ trình`}>
+    <section className="card pad pl-home grid grid-cols-[auto_minmax(0,1fr)] gap-5.5 [align-items:start] max-640:grid-cols-[1fr]" data-tour-at="today">
+      <a className="pl-count flex flex-col items-center justify-center w-26 h-26 rounded-[50%] bg-acT text-acI no-underline text-center flex-none" href="#/lo-trinh" aria-label={`${days} ngày đến ngày thi${ky}, xem lộ trình`}>
         <b>{days}</b>
         <small>
           {'ngày đến '}
@@ -219,7 +219,7 @@ export function TheLoTrinh() {
           {ky ? 'thi' + ky : 'ngày thi'}
         </small>
       </a>
-      <div className="pl-today">
+      <div className="pl-today [&_h3]:text-18 [&_h3]:mt-0.5">
         <div className="row">
           <div>
             <div className="eyebrow">{'Hôm nay · ' + L.ngan(L.parse(A.today()))}</div>
@@ -230,7 +230,7 @@ export function TheLoTrinh() {
           </a>
         </div>
         {tre ? (
-          <p className="pl-miss">
+          <p className="pl-miss flex gap-2 items-start mt-2.5 text-15 leading-[1.5] text-ink2 [&>svg]:w-4.25 [&>svg]:h-4.25 [&>svg]:text-amb">
             <Icon ve="bulb" s={14} />
             <span>
               {A.uiTx('plOver', { n: tre }) + ' '}
