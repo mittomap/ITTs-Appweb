@@ -20,7 +20,7 @@ let MAU; /* mọi dòng, bỏ tên cột: đổi tên không được đổi gi�
 let dung = 0, sai = 0; const la = (t, ok, x = '') => { if (ok) dung++; else { sai++; console.log('✗', t, String(x).slice(0, 400)); } };
 
 /* File đã chạy trên database thật thì không sửa nữa. Triển khai xong phiên bản mới thì thêm dấu của file đó vào đây */
-const DAU = {'001': 'db0578ec4926', '002': 'bb41a7973660', '003': '994c1aaa6e49', '004': '2c9696ae3914', '005': 'ea33114faaa7', '006': 'd5c07956b763', '007': '690b93dd4fc0', '008': '0b4324f04cb3', '009': '9b419b6c7dae', '010': 'd1e467c7f087', '011': '6e49e8d30e44', '012': '38a73fe8b638', '013': '51c9118becb9', '014': '5ea3ed9d95a3', '015': 'ca1454f52792', '016': '6994d4eace96', '017': 'd289af93a8a5'};
+const DAU = {'001': 'db0578ec4926', '002': 'bb41a7973660', '003': '994c1aaa6e49', '004': '2c9696ae3914', '005': 'ea33114faaa7', '006': 'd5c07956b763', '007': '690b93dd4fc0', '008': '0b4324f04cb3', '009': '9b419b6c7dae', '010': 'd1e467c7f087', '011': '6e49e8d30e44', '012': '38a73fe8b638', '013': '51c9118becb9', '014': '5ea3ed9d95a3', '015': 'ca1454f52792', '016': '6994d4eace96', '017': 'd289af93a8a5', '018': 'd8d1fce4b4f8'};
 for (const f of readdirSync(path.join(GOC, 'bang')).sort()) { const d = DAU[f.slice(0, 3)]; if (d) la('không sửa file đã chạy: ' + f, createHash('sha256').update(readFileSync(path.join(GOC, 'bang', f))).digest('hex').startsWith(d)); }
 const hoc = await moTs("export * from './may-chu/hoc';", 'kiem-bang-hoc');
 const kho = await moTs("export * from './may-chu/kho-mentor';", 'kiem-bang-kho');

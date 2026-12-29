@@ -212,6 +212,7 @@ Còn phải làm:
 3. **Đưa lên máy chủ:** yêu cầu tư vấn (`itts-consults`), giá đơn hàng tính ở máy chủ (nay máy chủ giữ con số app gửi lên, nhân viên đối chiếu tiền về).
 4. **Viết lại màn hình bằng React:** xong hết 25/12/2026 (học viên, khung app, Cổng Mentor, trang quản trị, trình soạn bài). Danh sách: docs/luong/next-postgres.md mục "Màn React".
 5. **Bỏ bài học, đề khỏi mã nguồn:** chỉ làm khi database thật đã đủ bài và app đã chuyển hẳn sang Next.js (các bước: docs/luong/next-postgres.md).
+6. **Xóa vỏ tĩnh cũ** (`index.html`, `admin.html`, `mentor.html`, `404.html`, các thư mục trang tĩnh, `scripts/trang-tinh.js`): chỉ làm khi đội ngũ đã thôi dùng GitHub Pages và anh xác nhận. Phải dời trước những chỗ còn đọc các file này: docs/luong/next-postgres.md, mục Trang.
 6. **Đề xuất OOP:** nằm trong file Excel báo cáo kỹ thuật 25/12/2026, chờ anh duyệt từng dòng, chưa sửa mã.
 
 ## Yêu cầu tư vấn từ hộp Mua thêm (15/12/2026)
