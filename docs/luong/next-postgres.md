@@ -93,7 +93,7 @@ Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src
 | `man/nen/man.tsx` | `dangKy(tên, ...)` nối vào `A.views`; `useDuLieu` (vẽ lại khi dữ liệu chung đổi), `useChan` (hỏi trước khi rời bài dở), `useNghe` (nghe bấm, rời ô nhập trên cả màn, cho mảnh còn là chuỗi HTML), `useGiuCho` (bấm lọc mà trang không nhảy), `ChanLoi` (màn vẽ hỏng thì hiện `UI_TEXT.manLoi` và nút Thử lại) |
 | `man/nen/html.tsx` | `<Html h={...}>`: mảnh chung còn trả chuỗi HTML (icon, bé, chia trang) thành phần tử React |
 | `man/nen/chung.tsx` | Mảnh dùng chung: đầu trang, lời bé, khung dùng thử module... |
-| `man/nen/Khung.tsx` | Khung app: menu trái, thanh trên, thanh dùng thử, thanh tab, chỗ đặt màn (`#view`, `#full`). `app.js` gọi `A.khung(ô, màn, địa chỉ, sang màn mới?)`; mục nào hiện trên menu tính ở `A.menuCua` (`app.js`). Gói React chưa tới thì `app.js` vẽ `khungCho`: menu bấm được, chưa có cụm nút bên phải |
+| `man/nen/Khung.tsx` | Khung app: menu trái, thanh trên, thanh dùng thử, thanh tab, chỗ đặt màn (`#view`, `#full`). `app.js` gọi `A.khung(ô, màn, địa chỉ, sang màn mới?)`; mục nào hiện trên menu, nhánh có mục con (Luyện tập, Module khác) tính ở `A.menuCua` (`app.js`). Gói React chưa tới thì `app.js` vẽ `khungCho`: menu bấm được, chưa có cụm nút bên phải |
 | `man/nen/TheChan.tsx`, `KhongThay.tsx`, `man/bai-hoc/ChuaMo.tsx` | Thẻ mời đăng nhập, đề đang khóa; không tìm thấy; bài đang khóa, bài đang soạn |
 | `man/tai-tro/*` | [afi] Trang nhập mã, nhận voucher |
 | `man/so-tay/SoTay.tsx` | Sổ tay hướng dẫn |
