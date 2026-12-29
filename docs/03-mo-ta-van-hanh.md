@@ -23,7 +23,7 @@ index.html, admin.html, mentor.html, dev.html, 404.html, <trang>/index.html: b�
 content-data.js       Nội dung đã xuất bản từ admin (window.ITTS_CONTENT). {} = dùng nội dung gốc trong code
 version.json          Số phiên bản hiện tại; app chỉ đọc khi một gói tải lỗi (sessionsload.js), tester-that.js đọc để biết đúng bản
 sw.js                 Giữ bản app gần nhất trong máy để mất mạng vẫn mở được (viết tay, không sinh ra). Trang luôn hỏi mạng trước; file có số phiên bản mới lấy từ máy. Không đụng admin, mentor, version.json, âm thanh, video. Tắt: admin, ô "Mở được khi mất mạng" (`RULES.offline`), máy đã cài tự gỡ. Đăng ký ở `src/js/mat-mang.js`, chỉ chạy trên https
-dist/app-<V>.js|css   Bản đóng gói theo phiên bản (giữ bản mới và 5 bản đã đẩy lên gần nhất); app-<V>.js đủ nội dung, dùng cho admin
+dist/app-<V>.js|css   Bản đóng gói theo phiên bản (giữ bản mới và 4 bản đã đẩy lên gần nhất); app-<V>.js đủ nội dung, dùng cho admin
 dist/hv-<V>.js        Gói mở đầu của app học viên; hoc, sau, de, bai-<khóa>: gói tải sau; admin: mã quản trị cho Cổng Mentor (mục 3)
 assets/               Logo, favicon; assets/olms/: ảnh, file nghe của OLMS đã nén (máy ghi, docs/06)
 src/css/app.css       Toàn bộ giao diện app
@@ -76,7 +76,7 @@ Script làm:
    **Thêm file JS:** mặc định vào gói đầu. Trang ít mở, file nặng thì kể tên trong `SAU` hoặc `HOC` của `chia-goi.js`, rồi chạy `node scripts/goi-test.js` (so từng trang với `dev.html`, thử mất mạng, bản nháp). Đo tốc độ: `node scripts/toc-do.js`.
 3. `scripts/trang-goi.js` sinh `index.html` từ `dev.html`, `mentor.html` từ `admin.html` (mỗi thẻ script có `onerror` tự tải lại một lần nếu file đóng gói không tồn tại). `index.html` kèm sẵn HTML màn mở đầu của khách (`src/man-dau.json`, `scripts/man-dau.js` chụp từ app vừa dựng; máy không có Playwright thì giữ bản đã lưu): khách thấy chữ và nút ngay, bấm sớm thì app tới sẽ bấm giúp. Khách, link `#/` mới dùng màn này.
 4. Ghi `version.json`.
-5. Xóa bản đóng gói (app, hv, hoc, sau, de, bai, admin, css, kể cả file mồ côi) cũ, chỉ giữ 5 bản gần nhất đã có trên `origin/main` cạnh bản vừa dựng (từ 28/12/2026, vì ảnh, file nghe OLMS đã chiếm khoảng 0,5 GB) để trang HTML cũ còn trong bộ nhớ đệm (Pages đệm 10 phút) vẫn tìm thấy file; `git add -A dist/` đưa cả việc xóa vào git. Trước 17/12/2026 giữ 2 ngày làm `dist/` lên 1841 file, 5,3 GB (giới hạn GitHub Pages 1 GB).
+5. Xóa bản đóng gói (app, hv, hoc, sau, de, bai, admin, css, kể cả file mồ côi) cũ, chỉ giữ 4 bản gần nhất đã có trên `origin/main` cạnh bản vừa dựng (từ 28/12/2026, vì ảnh, file nghe OLMS đã chiếm khoảng 0,5 GB) để trang HTML cũ còn trong bộ nhớ đệm (Pages đệm 10 phút) vẫn tìm thấy file; `git add -A dist/` đưa cả việc xóa vào git. Trước 17/12/2026 giữ 2 ngày làm `dist/` lên 1841 file, 5,3 GB (giới hạn GitHub Pages 1 GB).
 
 Tên file mang số phiên bản để không trình duyệt / CDN nào dùng lại bản cũ (chỉ thêm `?v=` là chưa đủ). Commit cả thư mục `dist/` sau khi build.
 

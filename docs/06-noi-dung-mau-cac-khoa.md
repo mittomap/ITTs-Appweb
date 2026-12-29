@@ -105,7 +105,9 @@ File nghe, hình phát thẳng từ địa chỉ OLMS: OLMS đổi địa chỉ 
 | APTIS A2 tốc độ Nhanh (GĐ1 Foundation) | `src/js/data/sessions-aptis-a2ft.js` | 24/24 | 11, 21 ôn tập; 12 kiểm tra giữa giai đoạn; 22 Mini Test 1 (Core, Đọc, Nghe); 23 Mini Test 2 (Nói, Viết); 24 tổng kết, xét chuyển GĐ2 |
 | APTIS B1 tốc độ Bình thường, tự học | `src/js/data/sessions-aptis-b1.js` | 36/36 | Mã bài `ab1-tc-N`. Dự án APTIS soạn (29/12/2026): lấy bài từ bộ 24 bài Nhanh, thêm các bài Revise and Check và phần luyện mới. Bài 17 thi thử giữa chặng, Bài 35 thi thử cuối chặng. File nghe mới: `assets/aptis/a2-b1/`, phần còn lại dùng file nghe OLMS có sẵn. Sửa nội dung thì sửa trong app, bản trên máy người soạn không tự theo |
 | APTIS B1 tốc độ Nhanh (GĐ2 B1 Target) | `src/js/data/sessions-aptis-b1ft.js` | 24/24 | buổi 1 theo Handout B1 Booster Buổi 1; Mock giữa khóa và cuối khóa theo lộ trình; buổi 24 xét thi B1 |
-| APTIS B1, bản nháp 16 bài | `src/js/data/sessions-aptis-b1ct.js` | 16/16 | `draft`, học viên không thấy; rút gọn, mỗi buổi gộp 2 kỹ năng; 8 và 16 là bài kiểm tra/đánh giá sẵn sàng |
+| APTIS A2 Cấp tốc, tự học | `src/js/data/sessions-aptis-a2ct.js` | 12/12 | Mã bài `aa2-ct-N`. Bài thi thử giữa chặng, cuối chặng nằm trong bài |
+| APTIS B1 Cấp tốc, tự học | `src/js/data/sessions-aptis-b1ct.js` | 12/12 | Mã bài `ab1-ct-N`, thay bản nháp 16 bài cũ. Gốc là giáo án học với giáo viên, đã viết lại cho tự học: Nói, Viết tự chấm theo ô kiểm và bài mẫu, cách tự ra điểm ở Bài 1 Phần 3. Bài 8 thi thử đề 05, Bài 11 đề 09 |
+| APTIS B2 Cấp tốc, tự học | `src/js/data/sessions-aptis-b2ct.js` | 12/12 | Mã bài `ab2-ct-N` |
 | APTIS B2 tốc độ Bình thường, tự học | `src/js/data/sessions-aptis-b2.js` | 36/36 | Mã bài `ab2-tc-N`. Dự án APTIS soạn (29/12/2026): lấy bài từ bộ 24 bài Nhanh, thêm trạm Revise and Check 9–10 (Bài 33), Sẵn sàng cho ngày thi (Bài 36) và phần luyện mới. Bài 17 thi thử giữa chặng, Bài 34 thi thử cuối chặng. File nghe mới và file đề TT49, TT50: `assets/aptis/b1-b2/`, phần còn lại dùng file nghe OLMS có sẵn. Sửa nội dung thì sửa trong app, bản trên máy người soạn không tự theo |
 | APTIS B2 tốc độ Nhanh (GĐ3 B2) | `src/js/data/sessions-aptis-b2ft.js` | 24/24 | 11 Mock giữa khóa đủ 5 phần (rút gọn); 12 chữa Mock, chọn 2 kỹ năng ưu tiên; 23 Mock cuối khóa; 24 chữa Mock, xét đăng ký thi B2 |
 
@@ -115,7 +117,7 @@ File nghe, hình phát thẳng từ địa chỉ OLMS: OLMS đổi địa chỉ 
 - **Tìm trước, vẽ sau:** tra từ trong các khóa đã có hình (`vstep-a2ft` trước, rồi `aptis-b1ft`, `aptis-b2ft`), mở xem tận mắt rồi mới dùng: cùng một từ chưa chắc cùng nghĩa (hình "bag" có sẵn là bao bột mì). Hình của `vtopics.js` là kiểu nền màu bo góc, không trộn chung một bộ với kiểu nền trắng.
 - **OLMS có hình thì dùng lại, chỉ vẽ thẻ OLMS chưa có** (người dùng nhắc 29/12/2026).
 - **Kiểu vẽ:** nét phẳng, 960×720, nền trắng, một bóng bầu dục nhạt `#EFE6E5` dưới chân. Màu: đỏ `#E0443A`, xanh lá `#5DBB7B`, xanh trời `#90D3F3`, vàng `#F4C542`, xanh đậm `#2B3A5C`. Người: đầu tròn, tóc đen, má hồng, áo một màu, quần xanh đậm. Cặp trái nghĩa chia đôi bằng vạch xám, trái phải theo đúng thứ tự chữ trên thẻ. Không dùng logo hãng thật.
-- **Hình tự vẽ:** `assets/aptis/a1-a2/the/*.webp`, mã vẽ `scripts/hinh-the/ve.py` (`python3 scripts/hinh-the/ve.py <thư mục ra>`).
+- **Hình tự vẽ:** `assets/aptis/a1-a2/the/*.webp`, `assets/aptis/b1-b2/the/*.webp`, mã vẽ `scripts/hinh-the/ve.py` (`python3 scripts/hinh-the/ve.py <thư mục ra>`).
 - **Hình OLMS vẽ hai từ một thẻ** (bedroom · bathroom) mà thẻ của mình chỉ có một từ: tách nửa bằng `scripts/hinh-the/cat.py`, không vẽ lại.
 - **Khóa Nhanh A1 → A2** (OLMS, chưa có hình): không sửa tay dữ liệu; `src/js/data/the-hinh.js` tra hình theo từ lúc hiển thị, phủ mọi bộ thẻ Bài 1–7. OLMS có hình riêng thì hình OLMS được dùng trước.
 
@@ -186,6 +188,13 @@ Chung cho mọi khóa:
 - Buổi 10, bài mẫu Task 1: vé xe buýt Hà Nội "dưới 10.000 đồng", Hà Nội "đã có metro"; câu gõ nối nhận Although / Though / Even though / While / Whilst.
 - Buổi 12, Task 1: gọi quản lý bằng tên ("Dear Mr Long") theo thói quen công sở Việt Nam, đáp án kết thư "Yours sincerely".
 - Bài mẫu Task 2 buổi 2, 4 dài 256 từ, vừa trên mức 250.
+
+### APTIS, tốc độ Cấp tốc (29/12/2026)
+Dự án APTIS soạn, Team academic yêu cầu đưa lên 29/12/2026: 3 chặng, mỗi chặng 12 bài (`aptis-a2ct`, `aptis-b1ct`, `aptis-b2ct`, `altOf` là khóa gốc).
+- Khung 9 chặng chốt 28/12/2026: Bình thường 36 bài × 3 giờ, Nhanh 24 × 4 giờ, Cấp tốc 12 × 5 giờ, nên `COURSES[].hours` là 108, 96, 60. Số phút trên app của bài Cấp tốc ít hơn 5 giờ, phần còn lại là ôn và làm lại câu sai.
+- Phần luyện đề lấy từ các đề thi thử APTIS có sẵn trên app; file nghe, ảnh của đề còn dùng địa chỉ OLMS. File nghe riêng của bài: `assets/aptis/{a1-a2,a2-b1,b1-b2}/`.
+- Ngưỡng B1 và cách tự ra điểm Viết, Nói trong bài là số trung tâm ước tính, đã ghi rõ trong bài. Ngưỡng Core ra B1 là 35/50, khớp trang khóa.
+- Sửa nội dung thì sửa trong app, bản trên máy người soạn không tự theo.
 
 ### VSTEP, 3 tốc độ (29/12/2026)
 Người dùng chốt 29/12/2026: 24, 27, 30 bài đã nhập trên OLMS của 3 chặng là tốc độ **Nhanh**, mã `vstep-a2ft`, `vstep-b1ft`, `vstep-b2ft` (`altOf` là khóa gốc). Mã bài giữ nguyên (`va2-N`, `vN`, `vb2-N`) nên tiến độ của người đang học không mất. Lượt kéo OLMS mỗi sáng đã trỏ sang mã mới (`KHOA` ở `scripts/olms/chuyen.js`).

@@ -20,14 +20,14 @@ node next/scripts/goi-man.mjs # màn viết bằng React (next/man) gói thành 
 node scripts/kiem-the-script.js # gộp main làm rơi thẻ <script> thì thêm lại (quản trị) hoặc dừng (app)
 node scripts/khung.js $V # dev.html, admin.html
 sed -i -E "s/\?v=[0-9]+/?v=$V/g" src/js/app.js
-# Giữ lại 5 bản đóng gói gần nhất ĐÃ ĐẨY LÊN (origin/main) cạnh bản vừa dựng: trang HTML cũ còn trong bộ nhớ đệm của trình duyệt
+# Giữ lại 4 bản đóng gói gần nhất ĐÃ ĐẨY LÊN (origin/main) cạnh bản vừa dựng: trang HTML cũ còn trong bộ nhớ đệm của trình duyệt
 # (GitHub Pages cho đệm 10 phút; gói nào lỗi vì đã xóa thì trang tự tải lại) vẫn tìm thấy đúng file
 # nó trỏ tới, không bị trang trắng. Còn lại thì xóa: bản dựng thử trên máy chưa ai mở, gói hv/hoc/sau/de/bai/css mồ côi.
 # Không giữ theo giờ nữa: mỗi bản khoảng 37 MB, ảnh và file nghe OLMS (assets/olms/) khoảng 0,5 GB, GitHub Pages giới hạn 1 GB cho cả trang.
 rm -f dist/app.js dist/app.css
 cac_ban() { sed -nE 's#^(.*/)?app-([0-9]+)\.js$#\2#p' | sort -n | tail -n "$1" | tr '\n' ' '; }
-KEEP_LAST=$(git ls-tree --name-only origin/main dist/ 2>/dev/null | cac_ban 5 || true)
-[ -n "$KEEP_LAST" ] || KEEP_LAST=$(ls dist/app-*.js 2>/dev/null | cac_ban 5 || true)
+KEEP_LAST=$(git ls-tree --name-only origin/main dist/ 2>/dev/null | cac_ban 4 || true)
+[ -n "$KEEP_LAST" ] || KEEP_LAST=$(ls dist/app-*.js 2>/dev/null | cac_ban 4 || true)
 for f in dist/app-*.js dist/app-*.css dist/hv-*.js dist/hoc-*.js dist/sau-*.js dist/de-*.js dist/react-*.js dist/man-*.js dist/kho*-*.js dist/admin-*.js dist/bai-*.js; do
   [ -e "$f" ] || continue
   n=$(basename "$f"); n=${n%%.*}; n=${n##*-} # số phiên bản đứng cuối tên file
