@@ -203,10 +203,10 @@ function MotKhoa({ M, bam }: { M: MayDon; bam: Bam }) {
   );
 }
 
-/* Thêm Mentor hoặc chấm bài: cùng thanh chọn, thanh trượt với hộp Mua thêm (ban.js) */
+/* Thêm Mentor: cùng thanh chọn, thanh trượt với hộp Mua thêm (ban.js) */
 function ThemMentor({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
   const S = M.S,
-    [mo] = useState(!S.items.length || !!S.mentor || !!S.grade) /* lúc mở trang; sau đó học viên tự mở, gập */,
+    [mo] = useState(!S.items.length || !!S.mentor) /* lúc mở trang; sau đó học viên tự mở, gập */,
     combo = D.lines.some((x) => x.mentorMonths),
     mid = A.mentorId(S.mentor, S.qty),
     app = D.lines.find((x) => x.k === 'app' && (x.months || 0) > 0),
@@ -220,13 +220,11 @@ function ThemMentor({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
     chon = nay && dang === mk && !khoa ? nay.id : '',
     ghi = kem && kem.doi ? ' ' + A.uiTx('mtKemDoi', { thang: kem.doi }) : '',
     khac = dang && dang !== mk && !combo,
-    /* chỉ học TOEIC thì không mời gói chấm Viết, Nói */
-    C = S.grade || S.items.length || A.comboFit() ? (A.MENTOR || []).find((m) => m.id === 'combo') : undefined,
     T = nay && !khoa && !kem ? A.mentorThanh(mk, tran) : null;
   return (
     <details className="co-more" open={mo || undefined}>
       <summary>
-        {S.items.length ? 'Thêm Mentor hoặc chấm bài' : 'Mentor và chấm bài'} <small>{S.items.length ? 'không bắt buộc' : ''}</small>
+        {S.items.length ? 'Thêm Mentor' : 'Mentor'} <small>{S.items.length ? 'không bắt buộc' : ''}</small>
       </summary>
       <div className="stack" style={{ marginTop: 10 }}>
         <p className="muted" style={T14}>
@@ -294,11 +292,6 @@ function ThemMentor({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
         </div>
         {tran > 0 && mk === 'month' ? <p className="sh-note">{A.uiTx('mtCap', { n: tran })}</p> : null}
         {!app && tran === 0 ? <p className="sh-note">{A.uiTx('mtCap0')}</p> : null}
-        {C ? (
-          <div className="sh-list">
-            <O vuong ten="co-grade" id="combo" name={C.name} sub={C.sub} gia={A.money(C.price)} on={!!S.grade} chon={(on, nut) => bam(() => M.cham(on), nut)} />
-          </div>
-        ) : null}
       </div>
     </details>
   );
@@ -368,7 +361,7 @@ export function ChonGoi({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
       </section>
     );
   /* Vào từ hộp Mua thêm với gói Mentor đã chọn: chỉ hiện gói đó, muốn đổi thì mở danh sách */
-  if (S.gon && D.lines.length && !L.length && !S.mods.length && (S.mentor || S.grade))
+  if (S.gon && D.lines.length && !L.length && !S.mods.length && S.mentor)
     return (
       <section className="stack co-gon">
         <div className="row">

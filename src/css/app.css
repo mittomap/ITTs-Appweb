@@ -1215,7 +1215,7 @@ html::-webkit-scrollbar{width:8px}html::-webkit-scrollbar-thumb{border:2px solid
 .acc-opt em{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .acc-opt em b{color:var(--redI);font-size:15px}
 .acc-opt em small{color:var(--grnI);font-weight:700;font-size:13px}
-.shop-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.shop-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
 .shop-tabs button{padding:9px 8px;border:0;border-radius:9px;background:transparent;font:inherit;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer}
 .shop-tabs button[aria-selected=true]{background:var(--card);color:var(--redI);box-shadow:0 1px 3px rgba(15,23,42,.12)}
 #shop-body{display:flex;flex-direction:column;gap:10px}
@@ -5157,16 +5157,10 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .pic-img .pic-loi{padding:14px;font-size:14px}
 .pic-loi .b-link{border:0;background:none;padding:12px 6px;font:inherit;font-weight:600;color:var(--ac);text-decoration:underline;cursor:pointer}
 
-/* Cách bán 23/12/2026 (ban.js): dòng chiến dịch ưu đãi dưới thanh số tháng, thanh số lượng Mentor, khối Học 1-1 */
+/* Cách bán 23/12/2026 (ban.js): dòng chiến dịch ưu đãi dưới thanh số tháng, thanh số lượng Mentor, khối Học 1 kèm 1 */
 .camp-l{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--ink);min-height:44px}
 .camp-l .tag{vertical-align:1px}.camp-l s{color:var(--mute)}.camp-l .b-link{border:0;background:none;padding:6px 2px;font:inherit;font-weight:600;color:var(--ac);text-decoration:underline;cursor:pointer}
 .mt-sl{padding:2px 14px 10px}
-.tu11{display:flex;flex-direction:column;gap:14px;margin-top:18px;padding:20px;border-radius:18px;background:var(--card,#fff);border:1px solid var(--line)}
-.tu11-h h2,.tu11-h h3{margin:0;font-size:20px}.tu11-h p{margin:4px 0 0;font-size:14px}
-.tu11-r{display:flex;flex-direction:column;gap:8px}.tu11-i{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--bg)}
-.tu11-n{flex:0 0 96px;font-size:16px}.tu11-m{flex:1;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tu11-m dt{font-size:13px;color:var(--mute)}.tu11-m dd{margin:2px 0 0;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}.tu11-i .btn{flex:none}
-@media (max-width:900px){.tu11{padding:16px}.tu11-i{flex-wrap:wrap}.tu11-n{flex:1 0 100%}.tu11-m{flex:1 0 100%}.tu11-i .btn{width:100%}}
-@media (max-width:560px){.tu11-m{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .camp-l.trong{min-height:24px}@media (max-width:760px){.camp-l.trong{min-height:44px}}
 /* Chưa có gói app: tab Mentor ở Mua thêm (không bán riêng Mentor, 28/12/2026) */
 .sh-mt0{padding:16px;border-radius:14px;background:var(--soft2)}.sh-mt0 p{margin:0 0 8px;line-height:1.5}.sh-mt0 .btn{margin-top:4px}
@@ -5383,3 +5377,18 @@ span.vt-cover,span.vt-hd{display:grid;place-items:center;font-size:56px;backgrou
 @media (max-width:900px){.nc{grid-template-columns:minmax(0,1fr)}.nc-anh{display:none}}
 @media (max-width:759px){.vt-table .vt-pic{width:64px;height:64px}.vt-hd{width:52px;height:52px}.nc-acts .btn{flex:1}.nc-cau{font-size:18px}}
 .nc .audio .meta{flex:1 1 120px}.nc-foot .ng-tag{align-self:center}.nc-top{align-items:flex-start;flex-wrap:nowrap}
+/* Học 1 kèm 1 (A.k1Html ở goal-calc.js): .k1-the thẻ trên trang, .k1-hop trong cửa sổ Mua thêm; .k1-thu dòng gói thử. Web giới thiệu có bản kiểu riêng cùng tên lớp */
+.k1{display:flex;flex-direction:column;gap:18px;min-width:0}.k1-the{margin-top:18px;padding:22px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.k1-h h2,.k1-h h3{margin:0;font-size:22px}.k1-h p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.k1-t{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:stretch}.k1-l{display:flex;flex-direction:column;gap:14px;min-width:0}.k1-l>b{font-size:15px}
+.k1-r{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;flex-wrap:wrap}.k1-r>b{font-size:15px}
+.k1-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.k1-g button{text-align:left;padding:12px 14px;border-radius:14px;border:0;background:var(--bg);font:inherit;color:inherit;display:flex;flex-direction:column;gap:2px;cursor:pointer;min-width:0}.k1-g b{font-size:15px}.k1-g small{font-size:13px;color:var(--mute)}
+.k1-g button[aria-checked=true]{background:var(--redT)}.k1-g button[aria-checked=true] b{color:var(--redI)}
+@media (hover:hover){.k1-g button:hover{background:var(--soft)}.k1-g button[aria-checked=true]:hover{background:var(--redT)}}
+.k1-k{border-radius:16px;background:var(--bg);padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0;scroll-margin-top:84px}.k1-k h3{margin:0;font-size:19px}.k1-k ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.55}
+.k1-p{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;margin-top:auto}.k1-p b{font-size:22px;white-space:nowrap}.k1-p span{color:var(--mute);font-size:14px}.k1-k>.btn{width:100%;justify-content:center}
+.k1-n{margin:0;font-size:13.5px;line-height:1.5;color:var(--mute)}.k1-m{display:flex;flex-direction:column;gap:8px}.k1-m>b{font-size:15px}
+.k1-thu{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.k1 .k1-thu{background:var(--bg);border:0}.k1-thu p{margin:3px 0 0;font-size:14.5px;color:var(--mute)}.k1-thu-r{display:flex;align-items:center;gap:14px;flex:none}.k1-thu-r>b{white-space:nowrap}
+.k1-hop .k1-t{grid-template-columns:1fr;gap:16px}.k1-hop .k1-k{background:var(--soft2)}
+@media (max-width:900px){.k1-the{padding:16px}.k1-t{grid-template-columns:1fr}.k1-k{padding:16px}}
+@media (max-width:560px){.k1-g button{padding:10px 12px}.k1-thu{flex-direction:column;align-items:stretch}.k1-thu-r{justify-content:space-between}.shop-tabs button{padding:9px 4px}}

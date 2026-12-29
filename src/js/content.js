@@ -119,6 +119,7 @@
       return out;
     }
     if (k === 'UI_EDITS' && isO(v)) { v = clone(v); ['text', 'img'].forEach((r) => { if (!isA(v[r])) v[r] = []; }); return v; }
+    if (k === 'MENTOR' && isA(v)) v = v.filter((x) => !(isO(x) && (x.id === 'mt1' || x.id === 'mt5' || x.id === 'combo'))); /* combo: gói chấm 10 bài, bỏ 29/12/2026 */
     if (!def || !isO(v)) return v; v = clone(v);
     if (k === 'BUDDIES') Object.keys(def).forEach((id) => { const L = v[id] && v[id].lines, D = def[id] && def[id].lines; if (isO(L) && isO(D)) Object.keys(D).forEach((t) => { if (!isA(L[t])) L[t] = clone(D[t]); }); });
     /* 22/12/2026: bán theo đầu ra, bỏ lời mời "chọn khóa theo kỳ thi": nháp còn đúng câu gốc cũ thì lấy câu mới */
@@ -133,7 +134,7 @@
     /* 16/12/2026: lời chào ghi cứng 45 phút, nay theo số phút của khóa đang học ({phut}) */
     if (k === 'UI_TEXT' && isO(v) && (v.heroNote === 'Mỗi buổi chừng 45 phút, từng phần ngắn đi lần lượt.' || v.heroNote === 'Mỗi buổi chừng {phut} phút, từng phần ngắn đi lần lượt.')) { v = clone(v); v.heroNote = 'Mỗi bài {thoiluong}.'; }
     const daiCu = k === 'GOAL' && isO(v) && !isO(v.mTable), muCu = k === 'MENTOR_UNITS' && isO(v) && isO(v.day) && !isA(v.day.table) && 'price' in v.day;
-    if (k === 'UPSELL' || k === 'EARLY' || k === 'AFI' || k === 'HOMEWORK' || k === 'CONSULT' || k === 'GOAL' || k === 'MENTOR_ROOM' || k === 'DISPLAY' || k === 'UI_TEXT' || k === 'COURSE_MAP' || (k === 'TUTOR' && !(isA(v.goals) && v.goals.some((g) => isO(g) && 'sessions' in g)))) Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = def[r]; });
+    if (k === 'UPSELL' || k === 'EARLY' || k === 'AFI' || k === 'HOMEWORK' || k === 'CONSULT' || k === 'GOAL' || k === 'MENTOR_ROOM' || k === 'DISPLAY' || k === 'UI_TEXT' || k === 'COURSE_MAP') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = def[r]; });
     /* 24/12/2026: dòng giải thích trong popup nút chữ i của từng module; bản đã lưu trước đó chưa có thì lấy mặc định */
     if (k === 'MODULES' && isO(v) && isO(def)) Object.keys(def).forEach((r) => { if (!isO(v[r])) return; if (v[r].tips == null && isA(def[r].tips)) v[r].tips = clone(def[r].tips);
       /* 28/12/2026: thêm công tắc Tạm khóa; Nghe chép, Bộ sưu tập từ vựng đổi sang nội dung OLMS nên câu giới thiệu cũ (bản lưu chưa có công tắc) lấy bản mới */
@@ -146,15 +147,18 @@
     /* Trang chọn lộ trình: điền cả ô thiếu trong các nhóm con (câu hỏi, chữ, khả năng đạt, bài kiểm tra) khi nháp cũ thiếu ô mới */
     /* Câu giờ học đổi chữ 22/12/2026 (anh): nháp còn chữ cũ thì lấy chữ mới */
     /* Cách bán mới (anh 23/12/2026): Mentor theo ngày, tuần, tháng ở MENTOR_UNITS. Bản nháp cũ: bỏ gói buổi lẻ, combo 5 buổi khỏi MENTOR; giá tháng còn đúng bộ mặc định cũ thì lên bộ mới, giá đã tự sửa thì giữ */
-    if (k === 'MENTOR' && isA(v)) v = v.filter((x) => !(isO(x) && (x.id === 'mt1' || x.id === 'mt5')));
     if (k === 'MENTOR_UNITS' && isO(v)) Object.keys(def).forEach((u) => { v[u] = Object.assign(clone(def[u]), isO(v[u]) ? v[u] : {}); });
     if (k === 'GOAL' && isO(v) && isO(v.mPrice) && isO(def) && +v.mStep === 2 && +v.mMaxOff === 30 && Object.keys(v.mPrice).every((e) => +v.mPrice[e] === (e === 'TOEIC' ? 229000 : 149000))) { v = clone(v); v.mPrice = clone(def.mPrice); v.mStep = def.mStep; v.mMaxOff = def.mMaxOff; }
     /* Bảng giá mới (anh duyệt 28/12/2026). Bản lưu trước đó chưa có bảng giá từng tháng (mTable): giá còn đúng bộ mặc định cũ (199.000đ, 229.000đ, giảm 4%) thì lấy bộ mới; giá đã tự sửa thì bỏ bảng, giữ cách tính cũ.
-       Mentor: không bán theo tuần; bỏ nhãn giá tạm. 1-1: khuôn cũ (sessions, price) đổi sang buổi đầu, 1, 5, 10 buổi */
+       Mentor: không bán theo tuần; bỏ nhãn giá tạm */
     if (k === 'GOAL' && isO(v) && isO(def) && isO(v.mPrice) && daiCu) { const cu = +v.mStep === 4 && Object.keys(v.mPrice).every((e) => +v.mPrice[e] === (e === 'TOEIC' ? 229000 : 199000)) || Object.keys(def.mPrice).every((e) => +v.mPrice[e] === +def.mPrice[e]); v = clone(v); ['mTable', 'mCombo'].forEach((x) => { v[x] = cu ? clone(def[x]) : {}; }); if (cu) { v.mPrice = clone(def.mPrice); v.mStep = def.mStep; v.mMaxOff = def.mMaxOff; } if (v.mMarks === '1, 3, 6, 12') v.mMarks = def.mMarks;
       if (isA(v.addons)) v.addons.forEach((x) => { if (isO(x) && [0.03, 0.04, 0.08].includes(+x.cut)) x.cut = 0; }); /* Mentor không thay giờ học: phần trừ giờ cũ là số tạm */ }
     if (k === 'MENTOR_UNITS' && isO(v) && muCu) { v = clone(v); const M0 = { day: 120000, week: 240000, month: 590000 }; Object.keys(def).forEach((u) => { if (!isO(v[u])) return; if (+v[u].price === M0[u]) v[u] = Object.assign(clone(def[u]), { name: v[u].name, sub: v[u].sub }); else delete v[u].table; }); }
-    if (k === 'TUTOR' && isO(v) && isA(v.goals) && v.goals.some((g) => isO(g) && 'sessions' in g)) { v = Object.assign(clone(def), { on: v.on !== false, mins: v.mins || def.mins, title: v.title || def.title, btn: v.btn || def.btn, ask: v.ask || def.ask }); }
+    /* Học 1 kèm 1 (29/12/2026): bản lưu kiểu cũ (goals, buổi 90 phút, buổi đầu tiên) lấy trọn bộ gói mới, chỉ giữ công tắc; bản kiểu mới thiếu ô nào thì điền mặc định ô đó */
+    if (k === 'TUTOR' && isO(v) && isO(def)) { if (!isA(v.goi)) v = Object.assign(clone(def), { on: v.on !== false }); else { Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = clone(def[r]); }); v.text = Object.assign(clone(def.text), isO(v.text) ? v.text : {}); } }
+    /* Mentor theo buổi nay gọi là theo ngày (29/12/2026): tên gói còn đúng chữ mặc định cũ thì đổi */
+    if (k === 'MENTOR_UNITS' && isO(v) && isO(v.day)) { if (v.day.name === 'Mentor {n} buổi') v.day.name = def.day.name; if (/^Mỗi buổi là một ngày vào phòng/.test(v.day.sub || '')) v.day.sub = def.day.sub; }
+    if (k === 'GOAL' && isO(v) && isA(v.addons)) { v.addons = v.addons.filter((x) => !(isO(x) && (x.buy || {}).grade)); if (isO(v.order)) Object.keys(v.order).forEach((f) => { if (isA(v.order[f])) v.order[f] = v.order[f].filter((id) => id !== 'mock'); }); } /* gói chấm 10 bài đã bỏ */
     if (k === 'GOAL' && isO(v) && 'mBest' in v) { v = clone(v); delete v.mBest; } /* 23/12/2026: ô cũ (đặt sẵn 3 tháng khi chưa tư vấn, khách không hiểu số đó ở đâu ra) thay bằng mStart, mặc định 1 */
     if (k === 'GOAL' && isO(v)) { if (isA(v.paceOptions)) v.paceOptions.forEach((o) => { if (isA(o) && (o[2] === '{buoi} buổi, học đủ cả phần nền' || o[2] === '{buoi} buổi, học ít phần nền hơn')) o[2] = '{buoi} bài học, tối thiểu {tong} giờ'; }); if (isO(v.text)) Object.keys(v.text).forEach((x) => { if (typeof v.text[x] === 'string') v.text[x] = v.text[x].replace(/\{(can|co)\} giờ/g, '{$1}'); }); /* 22/12/2026: {can} {co} đã gồm đơn vị (2 giờ 15 phút) */
       if (isO(v.q) && v.q.hpd === 'Mỗi ngày bạn có tối đa bao lâu?') v.q.hpd = def.q.hpd;
@@ -171,8 +175,7 @@
         const CU = { m1: 'mday', m5: 'mday', m10: 'mday', mw1: 'mweek', mw2: 'mweek', mu1: 'mmonth', mu3: 'mmonth', tutor: '' };
         if (v.addons.some((x) => isO(x) && x.id in CU)) { const i0 = v.addons.findIndex((x) => isO(x) && x.id in CU); v.addons = v.addons.filter((x) => !(isO(x) && x.id in CU)); v.addons.splice(i0, 0, ...['mday', 'mweek', 'mmonth'].filter((id) => !v.addons.some((x) => isO(x) && x.id === id)).map((id) => clone(D(id)))); }
         if (isO(v.order)) Object.keys(v.order).forEach((f) => { if (isA(v.order[f])) v.order[f] = [...new Set(v.order[f].map((id) => (id in CU ? CU[id] : id)).filter(Boolean))]; });
-        const OLD = { mock: 6 };
-        v.addons.forEach((x) => { if (isO(x) && x.id === 'mock' && x.name === 'Chấm Mock test 1-1 (10 bài)') { x.name = D('mock').name; if (x.desc === 'Mentor chấm, chữa full đề Viết, Nói 1-1 với bạn') x.desc = D('mock').desc; } });
+        const OLD = {};
         if (isA(v.focusOptions)) v.focusOptions.forEach((o) => { const N = { 'Tự học trên app là chính': ['Tự học trên app', 'Theo lộ trình, chi phí gọn'], 'App + có người kèm': ['Học trên app, có Mentor kèm', 'Được hỏi bài và chữa bài 1-1'] }[isA(o) && o[1]]; if (N) { o[1] = N[0]; o[2] = N[1]; } });
         if (isO(v.hint)) { const H0 = { now: 'Chưa chắc trình độ? Làm bài kiểm tra đầu vào khoảng 10 phút, app tự xếp cho bạn.', when: 'Kéo tới khoảng thời gian còn lại trước ngày thi; chưa chắc thì chọn mốc sớm để không trễ.', hpd: 'Kéo tới mức bạn giữ được đều đặn, tính {ngay} ngày mỗi tuần. App sẽ khuyến nghị con số vừa đủ.' }; Object.keys(H0).forEach((h) => { if (v.hint[h] === H0[h]) v.hint[h] = def.hint[h]; }); }
         v.addons.forEach((x) => { if (!isO(x)) return; const d = D(x.id); ['tips', 'tipT'].forEach((f) => { if (x[f] == null && d[f] != null) x[f] = clone(d[f]); }); if (!mv && OLD[x.id] != null && x.gain === OLD[x.id]) x.gain = d.gain; });

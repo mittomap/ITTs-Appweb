@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { A } from '../nen/app';
 import { Icon } from '../nen/chung';
 import { Html } from '../nen/html';
+import { KhoiKem1 } from '../nen/kem1';
 import { veLai } from '../nen/man';
 import { G, KhaNangDat, KhuyenChonGoi, TheTocDo, coTheTocDo } from '../tu-van/chung';
 import { MayTuVan } from '../tu-van/may';
@@ -206,7 +207,7 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
           )}
         </div>
       </div>
-      {R.cls ? null : <Html h={A.tutorCard(R.exam, R.goal)} />}
+      {R.cls ? null : <KhoiKem1 ex={R.exam} dau={R.goal} daKiemTra={X.S.nowMode === 'test' && !!X.S.tested} />}
       <p className="gx-links">
         <button
           type="button"

@@ -1615,7 +1615,7 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
   - Còn buổi mà app hết hạn: buổi vẫn giữ trong 6 tháng, gia hạn app là dùng tiếp (`A.mq.right().cho`; chữ `hanTitle`, `hanText`, `hanBtn`).
   - Người đang có app gia hạn app và Mentor cùng số tháng thì tính giá App kèm Mentor.
 - **Mentor** (`A.MENTOR_UNITS`, bảng `table`): theo buổi 1 tới 9, theo tháng 1 tới 12. Mentor theo tuần đang tắt.
-- **Học 1-1** (`A.TUTOR.goals[]`: `first` buổi đầu tiên, `p1`, `p5`, `p10`): mỗi buổi 90 phút, vẫn bán riêng, nút là nhắn tư vấn viên. Bỏ tặng app và tặng ngày Mentor.
+- **Học 1-1**: đã thay bằng Học 1 kèm 1, buổi 60 phút (mục cuối file này, 29/12/2026).
 - **Admin:** Bán hàng › Trang chọn lộ trình › Bảng giá theo tháng; Bán hàng › Bảng giá › Mentor; Bán hàng › Học 1-1. Bản nháp cũ mở ra thì tự nhận giá mới, giá đã sửa tay thì giữ (`content.js`).
 
 ### Lời khuyên chọn gói (`A.goalAdvise`, `goal-calc.js`)
@@ -1674,7 +1674,7 @@ Anh dặn: khung tư vấn giúp khách chọn số tháng và phần mua thêm 
   - Giá gạch là giá thường thật của đúng số tháng đó (549.000đ, 955.000đ, 1.337.000đ), kèm ngày kết thúc. Không gạch "12 × 199.000đ" vì không ai trả giá đó.
   - Mã giảm giá không cộng dồn (trừ mã dùng thử giảm 100%). Người đang học gia hạn cũng được giá này. Đơn tạo trước giờ hết ưu đãi giữ giá trong thời gian giữ đơn. Hai điều đầu đổi được từng chiến dịch.
 - **Mentor theo ngày, tuần, tháng** (`A.MENTOR_UNITS`, GIÁ TẠM): giá đơn vị đầu và mức giảm cho mỗi đơn vị mua thêm. "Theo bài học" đổi thành "theo ngày" ở mọi chỗ vì app trừ theo ngày.
-- **Học 1-1** (`A.TUTOR`, SỐ TẠM): giá theo từng đầu ra, có cam kết đầu ra, kèm ngày hỏi Mentor ngoài giờ, tặng app. Nút là nhắn tư vấn viên.
+- **Học 1-1**: đã thay bằng Học 1 kèm 1 (mục cuối file này, 29/12/2026).
 - Có chiến dịch mà mốc ưu đãi dài hơn lại rẻ hơn số tháng lộ trình cần (vd cần 2 tháng 382.000đ, mốc 3 tháng 298.500đ) thì app và web gợi ý thẳng mốc đó, kèm câu "Lộ trình cần 2 tháng, giá 382.000đ. Gói 3 tháng đang ưu đãi còn 298.500đ." (`R.sugMonths`, chữ `campNeed`). Hết chiến dịch tự về đúng số tháng cần.
 - Kiểm: `scripts/ban-test.js` (giá, ngày đầu, ngày cuối, ngày sau chiến dịch, khóa giá đơn, gói chung, tài khoản cũ, gia hạn).
 
@@ -1801,3 +1801,17 @@ Anh duyệt đăng 7 trang chính sách, app bổ sung những điều chính s�
 - **Tối đa 3 thiết bị:** đăng nhập máy thứ tư thì máy lâu không lưu bài nhất đăng xuất ở lần đồng bộ kế tiếp, bài đã học vẫn nằm trên máy và tự gộp khi đăng nhập lại. Đang làm bài thì đợi xong. Máy chủ: `tkOpen` (`tk.gs`), `mo` (`tai-khoan.ts`).
 - Chữ sửa ở admin › Cài đặt › Chữ giao diện (`noRefund`, `swapNote`, `coAgree*`, `hd*`, `ds*`, `tkDev`, `termsUrl`, `refundUrl`).
 - **Dòng cuối trang khách** (`csChan`): tên công ty và link Thông tin doanh nghiệp, Điều khoản, Bảo mật, Hoàn tiền trên web.
+
+## Học 1 kèm 1 và Mentor theo ngày (29/12/2026)
+
+Anh duyệt 29/12/2026. App chỉ còn bán: app theo tháng, App kèm Mentor, Mentor theo ngày và theo tháng, Học 1 kèm 1 theo buổi 60 phút. Kiểm: `node scripts/kem1-test.js` (đáp án giá viết tay trong bài kiểm).
+
+- **Mentor theo ngày:** đổi tên từ "theo buổi", giá giữ nguyên. Hôm nào vào phòng Mentor thì trừ một ngày. "Buổi" chỉ dùng cho học 1 kèm 1 và lớp có giáo viên. Bản nháp admin, tên gói đã mua mang chữ cũ thì tự đổi.
+- **Dữ liệu** `A.TUTOR` (`data/ban.js`), sửa ở admin › Bán hàng › Học 1 kèm 1: `gia` giá theo số buổi (Mentor, Giáo viên B1, Giáo viên B2); `goi` 8 gói (Lên một bậc, Chữa kỹ năng yếu, Chấm chữa bài, Thi thử Nói, Phát âm rõ, Nói tự tin, Ôn nước rút, Lấy lại gốc); `thu` 4 gói thử (Khám trình độ, Thi Nói như thật, Vá 3 lỗi, Kèm tới ngày thi).
+- **Ai dạy gói nào:** ô Mentor, Giáo viên của từng gói ghi mục tiêu được dạy (`B1`, `B1, B2`, trống là không dạy). Mục tiêu B2 do Giáo viên dạy, riêng Phát âm rõ và Nói tự tin thì Mentor dạy được cả hai và lấy một giá (`giaB1`). TOEIC không hỏi mục tiêu B1, B2, không có gói Chấm chữa bài và Thi thử Nói.
+- **Câu riêng cho một kỳ thi:** gạch đầu dòng, dòng nhu cầu ghi `[APTIS] ...` thì chỉ hiện ở kỳ thi đó.
+- **Hiện ở đâu:** Tư vấn, kết quả tư vấn và Học phí của khách (`KhoiKem1`); tab 1 kèm 1 trong cửa sổ Mua thêm, Gia hạn. Gói thử: Khám trình độ sau bài kiểm tra trình độ, Thi Nói như thật ở kết quả thi thử có phần Nói, Vá 3 lỗi ở Sổ câu sai khi có từ 3 câu, Kèm tới ngày thi dưới gói Lên một bậc.
+- **Mua:** nút Hỏi tư vấn viên soạn sẵn tin Zalo có gói, số buổi, người dạy, giá. Chưa thanh toán trong app, app không đếm buổi. Mua được khi chưa có gói app.
+- **Lời khuyên:** không tốc độ nào kịp ngày thi thì một cách là học 1 kèm 1, bắt đầu bằng buổi Khám trình độ.
+- **Đã bỏ:** gói Chấm, chữa đề thi thử (10 bài) 2.000.000đ, buổi đầu tiên 350.000đ, `A.showCombo`, `A.tutorRows`, `A.tutorCard`. Đơn cũ có gói chấm vẫn mở được.
+

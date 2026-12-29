@@ -273,7 +273,7 @@ function DuLieuCuaBan({ xong }: { xong: () => void }) {
           )
         : dong(
             'Xóa tiến độ học',
-            'Xóa bài đã học và kết quả làm bài, không lấy lại được. Khóa đã mua, đơn hàng và buổi Mentor vẫn giữ nguyên.',
+            'Xóa bài đã học và kết quả làm bài, không lấy lại được. Khóa đã mua, đơn hàng và ngày Mentor vẫn giữ nguyên.',
             <NutHaiLan
               act="reset"
               ten="Xóa tiến độ"

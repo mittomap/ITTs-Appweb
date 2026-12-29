@@ -135,7 +135,6 @@ export type MayDon = {
   cachMentor(k: string): Lam;
   soMentor(k: string, n: number): Lam;
   mentor(id: string): Lam;
-  cham(on: boolean): Lam;
   module(id: string, on: boolean): Lam;
   cachTra(id: string): Lam;
 };

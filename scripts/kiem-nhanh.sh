@@ -7,7 +7,7 @@ export SMOKE_CHINH=1
 command -v timeout >/dev/null && export HAN='timeout -k 10 20m' || export HAN=
 # Danh sách bài con lấy thẳng từ smoke-test.js, thêm bài ở đó là ở đây tự có
 L="smoke-test.js $(grep -o "'[a-z/-]*-test\.js'" scripts/smoke-test.js | tr -d "'" | sort -u | grep -v '^smoke-test') ../test/tich-hop/bam-het.cjs ../test/tich-hop/sua-truc-tiep.cjs ../test/tich-hop/don-hang.cjs"
-printf '%s\n' $L | xargs -P 3 -I{} sh -c 'n=$(echo {} | tr / -); $HAN node scripts/{} > /tmp/kiem/$n.log 2>&1 && echo "đạt  {}" || echo "LỖI  {}  (/tmp/kiem/$n.log)"' | tee /tmp/kiem/tong.txt
+printf '%s\n' $L | xargs -P ${SONG:-3} -I{} sh -c 'n=$(echo {} | tr / -); $HAN node scripts/{} > /tmp/kiem/$n.log 2>&1 && echo "đạt  {}" || echo "LỖI  {}  (/tmp/kiem/$n.log)"' | tee /tmp/kiem/tong.txt
 H=$(sed -n 's/^LỖI  \([^ ]*\) .*/\1/p' /tmp/kiem/tong.txt); [ -z "$H" ] && exit 0
 [ "${LAI:-}" = 1 ] || exit 1
 # LAI=1 (CI dùng): bài hỏng chạy lại một mình, một lần; vẫn hỏng mới tính là lỗi và in nhật ký

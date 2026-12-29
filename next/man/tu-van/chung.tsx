@@ -243,7 +243,7 @@ export function KhaNangDat({ R }: { R: KetQua }) {
   );
 }
 
-/* Lời khuyên (anh 28/12/2026): nên học tốc độ nào, đăng ký mấy tháng, thêm gì; giờ học không đủ thì nêu các cách để chọn, học 1-1 là một cách. Số, chữ: A.goalAdvise (goal-calc.js), GOAL.text.kn*. Web dùng cùng hàm, cùng lớp gl-kn */
+/* Lời khuyên (anh 28/12/2026): nên học tốc độ nào, đăng ký mấy tháng, thêm gì; giờ học không đủ thì nêu các cách để chọn, buổi Khám trình độ là một cách. Số, chữ: A.goalAdvise (goal-calc.js), GOAL.text.kn*. Web dùng cùng hàm, cùng lớp gl-kn */
 export function KhuyenChonGoi({ K, doi, hoanTac }: { K: LoiKhuyen; doi: (d: DoiCau, nut: Element) => void; hoanTac?: ((nut: Element) => void) | null }) {
   const X = G().text || {},
     N = K.nguoi,
@@ -283,7 +283,7 @@ export function KhuyenChonGoi({ K, doi, hoanTac }: { K: LoiKhuyen; doi: (d: DoiC
               </button>
             ))}
             {mot ? (
-              <button type="button" data-knn="tutor" data-tutor={mot.key}>
+              <button type="button" data-knn="tutor" data-k1thu={mot.key}>
                 {than(mot)}
               </button>
             ) : null}

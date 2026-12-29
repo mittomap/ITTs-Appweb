@@ -1,4 +1,4 @@
-/* Trang thanh toán: mọi nút mua (thẻ khóa, trang khóa, bảng Mua thêm, Module, gợi ý Mentor, gói chấm bài) đều dẫn về đây.
+/* Trang thanh toán: mọi nút mua (thẻ khóa, trang khóa, bảng Mua thêm, Module, gợi ý Mentor) đều dẫn về đây.
    Link: #/thanh-toan/<mã khóa> (mua hoặc gia hạn khóa), #/thanh-toan (Mentor, Module, chấm bài), #/thanh-toan/don-hang/<mã đơn> (biên nhận).
    Một màn hình (gói từng khóa, thêm Mentor thu gọn, người mua = tài khoản Hồ sơ, mã giới thiệu, phương thức, 1 nút) › màn QR › biên nhận. Mã giới thiệu (A.PROMOS, sửa trong admin: Bán hàng › Mã giới thiệu) giảm tiền;
    tổng 0đ thì bỏ bước thanh toán. Trả tiền bằng chuyển khoản QR vào tài khoản trung tâm (A.PAYMENT), không còn thanh toán mô phỏng (anh 28/12/2026).
@@ -28,8 +28,8 @@
   const P0 = (cid) => (A.monthsOn && A.monthsOn() ? 'mo:' + Math.max(1, Math.round((A.moNeed && cid ? A.moSug(A.moNeed((A.findCourse(cid) || {}).exam)) : 0) || +(A.GOAL || {}).mStart || 1)) : ((A.APP_PLANS || []).find((p) => p.id === 'pkg01') || (A.APP_PLANS || [])[0] || {}).id); /* bán theo tháng: chọn sẵn số tháng gợi ý theo lộ trình đã tư vấn (A.moNeed), chưa tư vấn thì GOAL.mStart (1 tháng) */
   /* Mở trang thanh toán với đơn chọn sẵn: { cid, plan } (1 khóa) hoặc { items: [{cid, plan}], fromCart }, kèm { mentor, qty, grade, mods } */
   /* Đơn đang chọn dở (vòng chấm 1: bỏ ngang Thanh toán rồi mở lại thì giỏ trống): giữ trong dữ liệu tài khoản 30 ngày, giỏ hàng trống thì mời làm tiếp */
-  const putDraft = (c) => { const st = store.get(); if (c && (c.items || []).length) st.coDraft = { items: c.items.map((x) => ({ cid: x.cid, plan: x.plan })), route: c.route, mentor: c.mentor || '', qty: c.qty || 1, grade: !!c.grade, mods: c.mods || [], at: Date.now() }; else delete st.coDraft; store.save(); };
-  const draftAdd = (D) => ({ mentor: D.mentor || '', qty: D.qty || 1, grade: !!D.grade, mods: D.mods || [] }); /* phần mua thêm của đơn dở: gói Mentor, chấm bài, module */
+  const putDraft = (c) => { const st = store.get(); if (c && (c.items || []).length) st.coDraft = { items: c.items.map((x) => ({ cid: x.cid, plan: x.plan })), route: c.route, mentor: c.mentor || '', qty: c.qty || 1, mods: c.mods || [], at: Date.now() }; else delete st.coDraft; store.save(); };
+  const draftAdd = (D) => ({ mentor: D.mentor || '', qty: D.qty || 1, mods: D.mods || [] }); /* phần mua thêm của đơn dở: gói Mentor, module */
   const getDraft = () => { const d = store.get().coDraft; return d && d.route && (d.items || []).length && Date.now() - (+d.at || 0) < 30 * 864e5 && d.items.every((x) => A.findCourse(x.cid)) ? d : null; };
   A.checkout = (cart) => {
     const c = Object.assign({}, cart || {});
@@ -226,8 +226,6 @@
     const MP = !MP0 || MP0.unit !== 'month' ? MP0 : goiApp ? (kem && !kem.doi ? kem : A.mentorPk('mm:' + goiApp.months)) : tran > 0 ? A.mentorPk('mm:' + Math.min(tran, MP0.n)) : undefined, MM = MP && MP.unit !== 'day' ? MP : null, MS = MP && MP.unit === 'day' ? MP : null;
     if (MM && !combo) L.push({ k: 'mentorM', id: MM.id, name: MM.name, sub: MM.sub, price: MM.price, full: MM.was || 0, tam: MM.tam, months: MM.months, days: MM.days });
     if (MS) L.push({ k: 'mentorS', id: MS.id, name: MS.name, sub: MS.sub, price: MS.price, tam: MS.tam, n: MS.n });
-    const G = coApp && S.grade && (A.MENTOR || []).find((m) => m.id === 'combo');
-    if (G) L.push({ k: 'grade', id: 'combo', name: G.name, sub: G.sub, price: G.price });
     /* Module: module quà tặng của Trọn bộ (A.giftMods) giá 0đ trước; phần còn lại giảm theo số lượng, hoặc giá cả bộ module (A.MODULE_ALL) nếu mua đủ */
     const mods = (S.mods || []).filter((id) => A.MODULES[id] && !A.modTam(id) && !A.modOwned(id)), gifts = Math.min(mods.length, A.giftMods ? A.giftMods() : 0);
     mods.forEach((id, i) => L.push({ k: 'mod', id, name: 'Module ' + A.MODULES[id].name, sub: i < gifts ? 'Quà tặng của Trọn bộ' : A.uiTx('modKeep'), price: i < gifts ? 0 : A.MODULES[id].price, full: i < gifts ? A.MODULES[id].price : 0, gift: i < gifts }));
@@ -261,13 +259,13 @@
     if (saved && (saved.route !== A.url.checkout(cid) || (saved.who && saved.who !== ((A.auth && A.auth.who) || '')))) saved = null; /* đơn dở của người đăng nhập trước trên cùng tab thì bỏ; đơn của khách thì giữ để thanh toán sau khi đăng nhập */
     const st = store.get(), buyer0 = st.buyer || {}, pf = st.profile;
     const D0 = !saved && getDraft(); if (D0 && D0.route === A.url.checkout(cid)) saved = Object.assign({ items: D0.items, route: D0.route }, draftAdd(D0));
-    const S = Object.assign({ items: c ? [{ cid: trongGoi(c), plan: ((A.afiPlans && A.afiPlans(c)[0]) || {}).id || P0(c.id) }] : [], mentor: '', qty: 1, grade: false, mods: [], promo: '', pay: 'bank', step: 0 }, saved || {});
+    const S = Object.assign({ items: c ? [{ cid: trongGoi(c), plan: ((A.afiPlans && A.afiPlans(c)[0]) || {}).id || P0(c.id) }] : [], mentor: '', qty: 1, mods: [], promo: '', pay: 'bank', step: 0 }, saved || {});
     if (!PAY().some((p) => p.id === S.pay)) S.pay = PAY()[0].id; /* cách thanh toán vừa bị tắt trong admin */
     S.items = (S.items || []).filter((x) => A.findCourse(x.cid)).map((x) => ({ cid: x.cid, plan: (A.APP_PLANS || []).some((p) => p.id === x.plan) || A.planOf(x.plan, A.findCourse(x.cid).exam) ? x.plan : P0(x.cid) }));
     if (S.step > 2) S.step = 0;
     if (!S.route) S.route = A.url.checkout(cid);
     /* Mentor không bán riêng: chưa có gói app còn hạn thì đơn Mentor (đơn dở, link cũ) thành đơn App kèm Mentor. Gói app và Mentor theo tháng luôn cùng số tháng, chỉ ở các mốc có bán kèm; gói cũ không còn bán (theo tuần) thì bỏ */
-    if ((S.mentor || S.grade) && !S.items.length && !A.appActive() && A.modHostCourse()) { const cid = A.modHostCourse(), m = A.mentorPk(A.mentorId(S.mentor, S.qty)); S.items = [{ cid, plan: m && m.unit === 'month' ? 'mo:' + m.n : P0(cid) }]; S.gon = 0; }
+    if (S.mentor && !S.items.length && !A.appActive() && A.modHostCourse()) { const cid = A.modHostCourse(), m = A.mentorPk(A.mentorId(S.mentor, S.qty)); S.items = [{ cid, plan: m && m.unit === 'month' ? 'mo:' + m.n : P0(cid) }]; S.gon = 0; }
     const khop = (theo) => { S.mentor = A.mentorId(S.mentor, S.qty); S.qty = 1; const m = A.mentorPk(S.mentor); if (S.mentor && !m) S.mentor = ''; if (!m || m.unit !== 'month') return;
       const it = S.items.find((x) => /^mo:/.test(x.plan)); if (it) { const k = A.mentorKem((A.findCourse(it.cid) || {}).exam, theo || +it.plan.slice(3)); if (k) { it.plan = 'mo:' + k.n; S.mentor = k.id; } return; }
       if (!S.items.length) { const c = A.mentorCap(); S.mentor = c > 0 ? 'mm:' + Math.min(c, m.n) : ''; } };
@@ -336,7 +334,7 @@
             /* Trọn bộ mới hoặc nâng cấp: mọi khóa của lộ trình cùng một hạn, tính từ hôm nay */
             const share = Math.round(x.price / Math.max(1, x.cids.length));
             x.cids.forEach((cid) => { const k = A.findCourse(cid), rec = { at: now0, months: x.months, ext: x.ext || 0, extD: x.extD || 0, bundle: A.packSame(k.exam, x.bundle) ? k.exam : x.bundle /* gói chung: mỗi chặng ghi đúng kỳ thi của nó */, price: share, paid: share }, it = its.find((i) => i.cid === cid); if (it) Object.assign(it, rec); else its.push(Object.assign({ name: 'Khóa ' + A.courseName(k), cid, kind: 'Khóa học' }, rec)); });
-            if (x.giftMentor) st.mentor.buys.push({ name: 'Buổi Mentor định hướng (quà ' + x.course + ')', n: x.giftMentor, at: now0, price: 0, gift: 1 });
+            if (x.giftMentor) st.mentor.buys.push({ name: 'Ngày Mentor định hướng (quà ' + x.course + ')', n: x.giftMentor, at: now0, price: 0, gift: 1 });
             if (x.giftModule) st.giftMods = (+st.giftMods || 0) + x.giftModule;
             if (x.mentorMonths) { st.mentor.pend = (+st.mentor.pend || 0) + x.mentorMonths; ends.push('Mentor ' + x.mentorMonths + ' tháng bắt đầu khi bạn bấm'); }
           } else if (x.bundle) {
@@ -445,7 +443,6 @@
       cachMentor(k) { S.mmode = k; keep(); return true; }, /* S.mmode: cách đang xem, S.mqn: số lượng đã kéo ở từng cách */
       soMentor(k, n) { S.mqn = Object.assign({}, S.mqn, { [k]: n }); S.mentor = A.mentorIdOf(k, n); return lam(); },
       mentor(id) { S.mentor = id; return lam(); },
-      cham(on) { S.grade = on; return lam(); },
       module(id, on) { S.mods = on ? [...new Set(S.mods.concat(id))] : S.mods.filter((x) => x !== id); return lam(); },
       cachTra(id) { S.pay = id; return lam(); }
     };

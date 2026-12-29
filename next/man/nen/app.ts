@@ -252,7 +252,7 @@ export interface Thi {
 export type DuLieu = {
   lastLesson?: string; /* bài mở gần nhất */
   lsRank?: Record<string, string>; /* danh hiệu cuối phần đã nhận → phần đã nhận */
-  mentor?: { day?: string }; /* ngày đã dùng buổi Mentor gần nhất */
+  mentor?: { day?: string }; /* ngày đã trừ lượt Mentor gần nhất */
   orders?: DonXong[];
   gExam?: string; /* kỳ thi khách chọn */
   profile: HoSo;
@@ -1061,7 +1061,6 @@ export interface AppCu {
   mentorId(ma: string, sl?: number): string;
   mentorMode(ma: string): string;
   mentorIdOf(cach: string, n: number): string;
-  comboFit(): boolean;
   MENTOR?: { id: string; name: string; sub: string; price: number }[];
   giftMods(): number;
   modSub(m: unknown): string;
@@ -1096,7 +1095,18 @@ export interface AppCu {
   mentorThanh(cach: string, tran?: number): { moc: number[]; chu(v: number): string; nhan: string; vach: [number, string][] } | null;
   tamMark(m: unknown): string;
   addonTipBtn?: (ky: string) => string;
-  tutorCard(ky: string, dau?: string): string;
+  /** Học 1 kèm 1 (goal-calc.js, ban.js): S { ex, lv, goi, ai, n } */
+  k1On(T: unknown, ky: string): boolean;
+  k1Coi(ky: string, dau?: string): Record<string, unknown>;
+  k1Bam(S: Record<string, unknown>, v: string): Record<string, unknown>;
+  k1Html(T: unknown, S: Record<string, unknown>, o: unknown): string;
+  k1O(o: Record<string, unknown>): unknown;
+  k1Hoi(S: Record<string, unknown>): void;
+  k1Cuon(goc: Element | null, v: string): void;
+  k1ThuO(cho: string, ky: string, dau?: string): string;
+  k1Nut(goi: string, chu: string): string;
+  k1Nho: Record<string, unknown>;
+  TUTOR?: unknown;
   curBtn(khoa: string): string;
   setFocus(ky: string): void;
   startAdopt(ky: string): void;
@@ -1265,7 +1275,6 @@ export interface AppCu {
   markIn(loi: string, dau: DanhDau[]): string;
   hoiTrong(trong: number[], nut: string): Promise<boolean>;
   hoiNop(ten: string, thieu: string[]): Promise<boolean>;
-  comboBtn(): string;
   /* tour.js: trang quản trị (xem trước phần đang soạn) không có */
   hintBtn?: (ma: string) => string;
   examHow?: (T: DeThi) => string;

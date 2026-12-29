@@ -78,8 +78,4 @@
     const thu = M && !A.modTam(id) && !A.modOwned(id) && M.trial > 0 ? [M.href, A.uiTx('modTipTry', { n: A.modTryN(M), dv: M.unit || 'bài' })] : M ? null : ['#/module', A.uiTx('modTipTryAll')];
     return A.dialog({ stack: true, cls: 'dlg-tip', title: e(M ? M.name : A.uiTx('modTipAll', { n: ML.length })), html: `<div class="tip-l">${html}</div>${thu ? `<p><a href="${e(thu[0])}">${e(thu[1])}</a></p>` : ''}`, ok: e(A.uiTx('modTipOk')) }); };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-modtip]'); if (b) { e.preventDefault(); e.stopPropagation(); A.showModTip(b.dataset.modtip); } }, true);
-
-  /* Nút mua gói chấm bài: mở cửa hàng, tab Mentor, chọn sẵn gói Chấm 10 bài 1-1 / Mock test */
-  A.comboBtn = () => `<button class="btn btn-sm b-o combo-btn" data-combo>${A.icon.cart(18)} Mua gói chấm bài</button>`;
-  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-combo]'); if (b) { e.preventDefault(); e.stopPropagation(); A.showCombo(); } }, true);
 })(window.App);

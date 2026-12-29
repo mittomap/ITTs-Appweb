@@ -39,7 +39,7 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 | File chung | Luồng giữ chính | Luồng khác được làm |
 |---|---|---|
 | `src/js/views/pages.js` | Trang bán (Khóa học, trang khách); phần tính của Trang chủ, Khóa học, Tiến độ (giao diện là React ở `next/man/`) | Thêm lời gọi sang file của mình |
-| `src/js/ban.js`, `src/js/data/ban.js` | Trang bán | Mentor theo buổi, tháng, Học 1-1, Chiến dịch ưu đãi; kỳ thi nào chung gói hỏi `A.packSame`, `A.packOf` (`account.js`) |
+| `src/js/ban.js`, `src/js/data/ban.js` | Trang bán | Mentor theo ngày, tháng, Học 1 kèm 1 (`A.TUTOR`, khung và giá `A.k1*` ở `goal-calc.js`, app và web dùng chung), Chiến dịch ưu đãi; kỳ thi nào chung gói hỏi `A.packSame`, `A.packOf` (`account.js`) |
 | `src/js/goal-calc.js` (nhịp học, số tháng, giá tháng, lời khuyên chọn gói) | Trang bán | Màn nào cần số thì gọi hàm ở đây. Web chép nguyên file: đổi xong phải đồng bộ web |
 | `src/js/account.js` | Trang bán | Đọc qua hàm `A.*`; không chép lại cách tính giá |
 | `src/js/data/courses.js`, `roadmap.js` | Trang bán (cấu trúc trường) | Thêm khóa, lộ trình của kỳ thi mình; thêm trường mới thì báo luồng trang bán |

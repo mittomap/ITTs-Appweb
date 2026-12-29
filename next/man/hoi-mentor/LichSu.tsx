@@ -8,7 +8,7 @@ import type { CauHoi, DuLieu, Luot } from './kieu';
 import type { MayMentor } from './may';
 import { TuMentor } from './TrongPhong';
 
-/* Lịch sử: câu hỏi qua tin nhắn, các lượt đã gặp Mentor (ngày, Mentor, số phút, bài giao, ghi chú), buổi được cộng bù. Nhóm theo ngày, chia trang */
+/* Lịch sử: câu hỏi qua tin nhắn, các lượt đã gặp Mentor (ngày, Mentor, số phút, bài giao, ghi chú), ngày được cộng bù. Nhóm theo ngày, chia trang */
 export type Loc = 'all' | 'turn' | 'ask';
 const Dong = ({ cls, dau, nho, children }: { cls?: string; dau: ReactNode; nho: string; children?: ReactNode }) => (
   <li className={'mq-h' + (cls || '')}>
@@ -140,7 +140,7 @@ export function LichSu({ m, d, loc, doiLoc }: { m: MayMentor; d: DuLieu; loc: Lo
       return true;
     }),
     gap = luot.filter((e) => e.status === 'done'),
-    /* Trung tâm cộng bù buổi: số buổi, lý do, người cộng, giờ */
+    /* Trung tâm cộng bù ngày: số ngày, lý do, người cộng, giờ */
     bu: Muc[] = (d.cred || [])
       .filter((c) => c.me)
       .map((c) => ({

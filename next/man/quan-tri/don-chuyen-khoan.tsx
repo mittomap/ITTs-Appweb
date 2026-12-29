@@ -285,7 +285,7 @@ export function capCard() {
     );
   return (
     <section className="qtr-card" style={css('max-width:560px')}>
-      <h2>Cấp khóa, buổi Mentor cho học viên</h2>
+      <h2>Cấp khóa, ngày Mentor cho học viên</h2>
       <p className="qtr-mute">
         Dùng khi học viên đóng tiền ngoài app (học 1-1), được đền bù hoặc học bổng. App của học viên tự mở khi vào lại. Chưa có tài khoản thì cấp trước, học
         viên tạo tài khoản bằng đúng số này là nhận.
@@ -304,9 +304,10 @@ export function capCard() {
         </label>
         <div className="oda-2">
           {f('thang', 'Số tháng học (0 đến 36)', { type: 'number', min: '0', max: '36', inputMode: 'numeric', placeholder: '0' })}
-          {f('ngay', 'Số buổi Mentor (0 đến 60)', { type: 'number', min: '0', max: '60', inputMode: 'numeric', placeholder: '0' })}
+          {f('ngay', 'Số ngày Mentor (0 đến 60)', { type: 'number', min: '0', max: '60', inputMode: 'numeric', placeholder: '0' })}
         </div>
-        {f('ly', 'Lý do (học viên đọc được)', { maxLength: 80, placeholder: 'Ví dụ: Học 1-1 VSTEP B1' })}
+        <p className="qtr-hint">Học 1 kèm 1 không cấp ở đây. Số buổi đã học ghi ở bảng theo dõi của trung tâm.</p>
+        {f('ly', 'Lý do (học viên đọc được)', { maxLength: 80, placeholder: 'Ví dụ: Đền bù lỗi video ngày 12/1' })}
         <div>
           <button className="qtr-btn pri">Xem tài khoản rồi cấp</button>
         </div>
