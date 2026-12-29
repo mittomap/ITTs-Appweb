@@ -56,6 +56,7 @@ node scripts/toc-do.js                                   # đo tốc độ như 
 node scripts/goi-test.js                                  # khi đụng gói tải trước, tải sau (chia-goi.js, sessionsload.js) hoặc thêm file JS (~2 phút); đo máy yếu, 3G: toc-do.js; smoke-test tự gọi
 node scripts/van-hanh-test.js                            # chuyện chạy đúng mà ngoài đời không ổn (docs/14): chặng bắt đầu, lời khuyên lộ trình, bán thật, ghi âm, lưu nháp; smoke-test tự gọi
 node scripts/hoc-test.js                                 # khi đụng màn học, menu Thêm, Nối cặp, Luyện nhanh, sw.js (mất mạng): đi như học viên, điện thoại + máy tính; smoke-test tự gọi
+node scripts/luyen-them-test.js                         # khi đụng phần luyện thêm (them: 1 ở parts): nằm cuối bài, có nhãn, không chặn bài sau (~1 phút)
 node scripts/bam-test.js                                 # khi đụng màn học, nút, hộp thoại: bấm nhanh hai lần, nút đứng yên (mọi dạng câu, 7 khóa, ~2 phút); smoke-test tự gọi
 node scripts/nghe-chung-test.js                           # khi đụng màn học: các câu nghe chung một đoạn để chung một màn, chấm một lượt, lời thoại (docs/10 mục 57) (~30 giây); smoke-test tự gọi
 node scripts/kem-giang-test.js                            # khi đụng màn học, câu viết, nói, tự luận: bài giảng nằm cạnh ô làm bài, máy tính + điện thoại (docs/10 mục 64) (~30 giây); smoke-test tự gọi
