@@ -19,6 +19,7 @@ const Chon = ({ M, q }: O) => (
     cls={A.qt.ngan(q.opts).trim()}
     khoa={(i) => ({ 'data-pick': String(i) })}
     bam={(i) => M.chon(i)}
+    loa={M.loa}
   />
 );
 /* Thanh nghe. children: lời thoại nhiều lượt trình bày theo người nói, nên nút chỉ ẩn, hiện khối đó, không in thêm khối chữ trơn trùng nội dung */
@@ -475,13 +476,13 @@ export function ThanCau({ M, q }: O) {
   if (q.kind === 'tvideo' && A.tv && !c) return <KhungVideo M={M} />;
   if (q.kind === 'tvideo') return <KhungCau {...vo} lan={0} h={A.qt.body(q, M.X(), { checked: c })} />;
   if (q.kind === 'passage')
-    return <KhungCau {...vo} lan={0} h={A.qt.body(q, M.X(), { checked: c, khoaSc: !M.xongHD(), gon: !q._gom, noTitle: true, key: M.khoaDoc() })} />;
+    return <KhungCau {...vo} lan={0} h={A.qt.body(q, M.X(), { checked: c, khoaSc: !M.xongHD(), gon: !q._gom, noTitle: true, key: M.khoaDoc(), loa: M.loa })} />;
   if (coQT(q.kind)) {
     const o = M.soan(q);
     return (
       <div className="q-body">
         {q.audio && q.kind !== 'ar' && !dangThem(q).ownsAudio ? <ONghe M={M} q={q} doc={q.audio} ten="Đoạn ghi âm" /> : null}
-        <KhungCau {...vo} lan={0} h={A.qt.body(q, M.X(), { checked: c, main: true, sn: o ? A.sn.html(o) : '', again: G.wrote })} />
+        <KhungCau {...vo} lan={0} h={A.qt.body(q, M.X(), { checked: c, main: true, sn: o ? A.sn.html(o) : '', again: G.wrote, loa: M.loa })} />
       </div>
     );
   }

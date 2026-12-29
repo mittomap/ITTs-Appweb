@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
 import { A, chu } from '../nen/app';
-import { Icon } from '../nen/chung';
+import { CongTacDoc, Icon } from '../nen/chung';
 import { Html } from '../nen/html';
 import { KhungCau, useNhip } from '../nen/may';
 import { chiDoc, coQT, laDienThoai, loaiPhan, type MayBaiHoc } from './may';
@@ -204,6 +204,7 @@ export function CauHoi({ M }: { M: MayBaiHoc }) {
       <>
         <span className={'tag up ' + (lan ? 't-blu' : (DANG[hk] || ['', 't-gray'])[1])}>{nhan}</span>
         {A.hintBtn && hk && !lan ? <Html h={A.hintBtn('kind:' + hk)} /> : null}
+        {(q._gom ? q.qs!.some((x) => A.docChon.coThe(p, { ...q, qs: [x] })) : A.docChon.coThe(p, q)) ? <CongTacDoc xong={M.veBai} /> : null}
       </>
     );
   let lai: ReactNode = null;

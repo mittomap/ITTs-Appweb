@@ -1,6 +1,6 @@
 import { useEffect, useState, type InputHTMLAttributes, type ReactNode } from 'react';
 import { A, chu, type HoSo as TT } from '../nen/app';
-import { Icon } from '../nen/chung';
+import { CongTacDoc, Icon } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useNghe } from '../nen/man';
 
@@ -389,6 +389,7 @@ function HoSo() {
           <Muc id="giao-dien" ve="gear" ten="pfLook">
             <MauNhan />
             <Html h={A.tiengSw()} />
+            <CongTacDoc />
           </Muc>
           <LienHe />
           <DuLieuCuaBan

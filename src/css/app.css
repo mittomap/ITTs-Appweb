@@ -305,6 +305,9 @@ button.ses-h:hover{background:var(--soft2)}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .opt{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 16px;border-radius:12px;font-size:16px;font-weight:500;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
 .opt .key{width:28px;height:28px;flex:none;border-radius:8px;border:2px solid currentColor;opacity:.7;display:grid;place-items:center;font-size:13px;font-weight:700}
+/* Đọc đáp án khi bấm chọn (doc-chon.js): hình loa cuối ô, công tắc cạnh nhãn dạng câu */
+.opt-loa{margin-left:auto;padding-left:6px;display:inline-flex;align-items:center;gap:5px;flex:none;color:var(--mute)}.opt-loa small{font-size:13px;font-weight:500}.opt.sel .opt-loa{color:inherit}.opt.good .opt-loa,.opt.bad .opt-loa{color:inherit}.qb .row>.hint-q:has(+.sw-doc){margin-right:0}.qb>.row>.sw-doc{margin:-6px auto -6px 6px}
+.fb-loa{color:inherit;border-color:transparent}
 .opt.good{border-color:var(--grn);box-shadow:0 3px 0 var(--grn);background:var(--grnT);color:var(--grnI)}
 .opt.bad{border-color:var(--bad);box-shadow:0 3px 0 var(--bad);background:var(--badT);color:var(--redI);animation:shake .3s}
 .opt:not(:disabled):hover{border-color:var(--line2)}

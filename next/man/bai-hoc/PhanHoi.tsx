@@ -86,7 +86,8 @@ export function PhanHoi({ M, q: q0 }: { M: MayBaiHoc; q: Cau }) {
     mem = ['cards', 'speak', 'write'].includes(q.kind) || (qtc && A.qt.soft(q, x)) || chiDoc(q),
     pp = qtc ? A.qt.partial(q, x) : null,
     ppGoc = qt ? A.qt.partial(q0, M.X()) : null,
-    ptr = G.pt || null;
+    ptr = G.pt || null,
+    doc = M.doc();
   const gon =
     ptr && (!ppGoc || ppGoc.total < 2) /* một dòng, khi điện thoại đang cuộn xem lại câu */
       ? thay(doiY(chu('ptTitle', 'Đúng {dung}/{tong} ý'), q0), { dung: ptr[0], tong: ptr[1] })
@@ -105,7 +106,14 @@ export function PhanHoi({ M, q: q0 }: { M: MayBaiHoc; q: Cau }) {
       <div className="m" role="status">
         <Be mood={mood} />
         <div>
-          <strong>{ten}</strong>
+          <strong>
+            {ten}
+            {doc && doc.sau && !mem ? (
+              <button type="button" className="nt-ib fb-loa" data-act="nghedap" aria-label={chu('docChonLai', 'Nghe đáp án')} title={chu('docChonLai', 'Nghe đáp án')} onClick={() => A.docChon.nghe(doc)}>
+                <Icon ve="volume" s={16} />
+              </button>
+            ) : null}
+          </strong>
           {than}
         </div>
       </div>
