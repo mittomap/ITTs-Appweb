@@ -1,5 +1,6 @@
 /* Kiểm tra nhanh bản đóng gói: mở các trang chính, không được có lỗi JS; chơi hết một lượt Luyện nhanh 5 phút.
    Chạy: python3 scripts/may-chu.py (ở thư mục gốc), rồi node scripts/smoke-test.js  (cần Playwright) */
+require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, 'khung.js'), '--neu-cu'], { stdio: 'inherit' }); /* trang html không nằm trong git */
 const { chromium } = require('./chu-thuong.js');
 const BASE = process.env.BASE || 'http://localhost:8765/index.html';
 const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/khoa-hoc/vstep-b1ft/buoi-1', '#/luyen-tap', '#/thi-thu', '#/module', '#/tien-do', '#/ho-so', '#/ho-so/danh-hieu', '#/luyen-tap/luyen-nhanh', '#/luyen-tap/dang-cau/y-chinh', '#/luyen-tap/dang-cau/hoi-thoai', '#/dang-ky-thi', '#/dang-ky-thi/moi', '#/thanh-toan/vstep-a2', '#/thanh-toan', '#/gio-hang', '#/ho-so/dang-ky-thi', '#/exam-reg/new', '#/so-tay', '#/so-tay/trang-chu', '#/so-tay/mot-khoa'];

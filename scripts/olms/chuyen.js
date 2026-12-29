@@ -282,7 +282,7 @@ if (require.main !== module) return;
 global.window = { App: {}, addEventListener() {}, location: { hash: '', search: '' } }; global.localStorage = { getItem: () => null, setItem() {} };
 global.document = { addEventListener() {}, querySelector: () => null, documentElement: { dataset: {} } };
 const A = window.App; A.esc = String; A.views = {}; A.icon = new Proxy({}, { get: () => () => '' });
-[...fs.readFileSync(path.join(root, 'dev.html'), 'utf8').matchAll(/src="(src\/js\/data\/[^"?]+)/g)].forEach((m) => require(path.join(root, m[1])));
+JSON.parse(fs.readFileSync(path.join(root, 'src/thu-tu-ma.json'), 'utf8')).app.filter((f) => f.startsWith('src/js/data/')).forEach((f) => require(path.join(root, f)));
 const { build, practice } = require('./ghi.js')({ A, G, part, T, W, root });
 const R = build();
 Object.keys(R).forEach((c) => console.log(c, R[c].length + ' buổi,', R[c].reduce((n, s) => n + s.parts.length, 0) + ' phần,', R[c].reduce((n, s) => n + s.parts.reduce((k, p) => k + p.pages.length, 0), 0) + ' hoạt động,', R[c].reduce((n, s) => n + s.parts.reduce((k, p) => k + p.pages.reduce((j, g) => j + (g.qs ? g.qs.length : 1), 0), 0), 0) + ' câu'));

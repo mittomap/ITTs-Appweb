@@ -122,7 +122,7 @@ File nghe, hình phát thẳng từ địa chỉ OLMS: OLMS đổi địa chỉ 
 
 Lộ trình từng buổi của 4 khóa APTIS (trước đây chưa có) nằm ở `src/js/data/syllabus-aptis.js`, nạp sau `roadmap.js`; tên buổi, mục tiêu theo Syllabus Aptis nội bộ.
 
-Mỗi file gán `A.COURSE_SESSIONS['<mã khóa>']` (B1 nối tiếp `A.VSTEP_SESSIONS`), nằm ngay sau `data/vstep.js` trong `dev.html`. Số buổi (`no`) khớp dòng lộ trình `SYLLABUS[<mã khóa>]`.
+Mỗi file gán `A.COURSE_SESSIONS['<mã khóa>']` (B1 nối tiếp `A.VSTEP_SESSIONS`), nằm ngay sau `data/vstep.js` trong `src/thu-tu-ma.json`. Số buổi (`no`) khớp dòng lộ trình `SYLLABUS[<mã khóa>]`.
 
 **Kiểm tra:** `node scripts/check-sessions.js [mã khóa]` soát mọi buổi chặt hơn luật chặn xuất bản của trình soạn: đáp án trong phạm vi, phương án không trùng, tối đa 4 phương án, câu gõ có đáp án nằm trong danh sách chấp nhận, ô chữ ghép đúng thành câu đáp án, cặp nối đủ, câu nghe có lời đọc, có giải thích, tranh có trong bộ tranh. Mã thoát 0 đạt, 2 còn lỗi. Mọi câu đã được soát đáp án lần hai (làm lại từng câu không nhìn đáp án).
 

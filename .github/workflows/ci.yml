@@ -1,6 +1,6 @@
 # CI/CD của app: mỗi lần đẩy main thì
 #   1) kiểm tra bản đóng gói đã đẩy lên (scripts/smoke-test.js: mọi trang, máy tính + điện thoại, file dist/ có trong git),
-#   2) qua kiểm tra thì tự đưa đúng commit đó sang nhánh claude/project-thread-hwxu91 (GitHub Pages chạy từ nhánh này),
+#   2) qua kiểm tra thì tự đưa commit đó kèm trang html dựng ra sang nhánh claude/project-thread-hwxu91 (GitHub Pages chạy từ nhánh này; main không giữ html),
 #   3) bản Next.js + PostgreSQL (thư mục next/): kiểm kiểu, đối chiếu máy chủ, build. Chưa đưa lên mạng, không chặn Pages
 # Kiểm tra lỗi thì dừng: trang đang chạy giữ bản trước. Commit mang dấu ✗, lượt chạy vẫn xanh để GitHub không gửi mail (scripts/bao-loi.js).
 # Đẩy liền nhau: lượt đang chạy chạy nốt, lượt chờ mà đã có bản mới hơn thì tự bỏ qua.
@@ -99,6 +99,7 @@ jobs:
         timeout-minutes: 120
         run: |
           set -o pipefail   # thiếu dòng này thì "| tee" nuốt mất lỗi
+          node scripts/khung.js   # trang html không nằm trong git
           python3 scripts/may-chu.py >/dev/null 2>&1 &
           sleep 1
           # Máy GitHub chậm, có bài kiểm lỡ nhịp: hỏng thì chạy lại một lần. Qua ở lần hai thì ghi cảnh báo kèm tên bài
@@ -142,6 +143,7 @@ jobs:
       - name: Chạy scripts/mentor-e2e.js
         timeout-minutes: 35
         run: |
+          node scripts/khung.js   # trang html không nằm trong git
           python3 scripts/may-chu.py >/dev/null 2>&1 &
           sleep 1
           timeout 15m node scripts/mentor-e2e.js || { echo "Hỏng lần 1, chạy lại"; timeout 15m node scripts/mentor-e2e.js; echo "::warning::Buổi Mentor: lần 1 hỏng, chạy lại thì đạt"; }
@@ -167,18 +169,8 @@ jobs:
         run: |
           # Bài đã chuyển hẳn vào database: trang GitHub không dựng được nữa, giữ bản cuối cùng
           if [ -z "$(git ls-files 'dist/app-*.js')" ]; then echo "Mã nguồn không còn giữ bài, trang GitHub giữ bản cuối."; echo "bo=1" >> "$GITHUB_OUTPUT"; exit 0; fi
-          B=claude/project-thread-hwxu91
-          git fetch origin "$B"
-          if git merge-base --is-ancestor HEAD "origin/$B"; then
-            echo "Nhánh $B đã có commit này hoặc mới hơn, không cần đưa."
-          elif git merge-base --is-ancestor "origin/$B" HEAD; then
-            git push origin "HEAD:refs/heads/$B"
-            echo "Đã đưa $(git rev-parse --short HEAD) sang $B"
-          else
-            echo "::error::Nhánh $B có commit không nằm trong main (có người đẩy thẳng vào $B). Gộp các commit đó vào main rồi đẩy lại; workflow không ghi đè."
-            git log --oneline HEAD.."origin/$B" | head -20
-            exit 1
-          fi
+          git config user.name itts-ci; git config user.email itts-ci@users.noreply.github.com
+          scripts/dua-len-pages.sh HEAD   # dựng html của bản tĩnh rồi ghi vào nhánh Pages
 
       - id: dat
         run: echo "dat=${{ steps.dua.outputs.bo && 'het' || '1' }}" >> "$GITHUB_OUTPUT"

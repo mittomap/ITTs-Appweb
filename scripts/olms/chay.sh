@@ -9,7 +9,7 @@ cd "$(dirname "$0")/../.."
 # Chạy tay trên máy: đang sửa dở thì dừng, kẻo việc dở đi theo lên app
 [ -n "${GITHUB_ACTIONS:-}${XEM:-}" ] || [ -z "$(git status --porcelain)" ] || { echo "Repo đang có sửa dở, cất hoặc commit trước rồi chạy lại."; exit 1; }
 TMP=$(mktemp -d); SRV=""; trap 'rm -rf "$TMP"; [ -n "$SRV" ] && kill "$SRV" 2>/dev/null || true' EXIT
-SUM=${GITHUB_STEP_SUMMARY:-/dev/null}; LOG=docs/olms-nhat-ky.md; NGAY=$(TZ=Asia/Ho_Chi_Minh date '+%d/%m/%Y %H:%M'); PAGES=claude/project-thread-hwxu91
+SUM=${GITHUB_STEP_SUMMARY:-/dev/null}; LOG=docs/olms-nhat-ky.md; NGAY=$(TZ=Asia/Ho_Chi_Minh date '+%d/%m/%Y %H:%M')
 bao() { echo "$*"; echo "$*" >> "$SUM"; }
 echo "## Cập nhật nội dung từ OLMS · $NGAY (giờ VN)" >> "$SUM"
 hong() { bao "**Không đẩy gì lên app.** $1"; exit 1; }
@@ -57,7 +57,7 @@ for lan in 1 2 3; do
   if [ "$DOI" != 0 ]; then
     node scripts/check-sessions.js > "$TMP/kt.log" || { grep -v "^  !" "$TMP/kt.log" | tail -30 | tee -a "$SUM"; hong "Nội dung mới không qua bài kiểm buổi học (danh sách ở trên)."; }
     ./scripts/build.sh > "$TMP/build.log" 2>&1 || { tail -15 "$TMP/build.log"; hong "Build lỗi."; }
-    git add src assets/olms dist *.html version.json huong-dan
+    git add src assets/olms dist version.json huong-dan
     if [ -z "$SRV" ]; then python3 scripts/may-chu.py >/dev/null 2>&1 & SRV=$!; sleep 1; fi
     # chạy song song (~30 phút): kiểm tuần tự mất 45 phút, main có bản mới giữa chừng phải làm lại là quá giờ
     LAI=1 ./scripts/kiem-nhanh.sh > "$TMP/smoke.log" 2>&1 || { grep -E "FAIL|LỖI" "$TMP/smoke.log" | head -20 | tee -a "$SUM"; hong "Kiểm tự động không đạt (danh sách ở trên)."; }
@@ -68,7 +68,7 @@ for lan in 1 2 3; do
   git diff --cached --quiet && { bao "Không có gì mới."; exit 0; }
   git commit -q -m "[app] Tự cập nhật nội dung từ OLMS: $DOI chỗ"
   if git push -q origin HEAD:main; then
-    [ "$DOI" = 0 ] || [ -n "$KHO" ] || git push -q origin "HEAD:$PAGES" || bao "Đã lên main nhưng chưa đưa được sang nhánh GitHub Pages; lần đẩy main kế tiếp (người hoặc công cụ) sẽ đưa."
+    [ "$DOI" = 0 ] || [ -n "$KHO" ] || scripts/dua-len-pages.sh HEAD || bao "Đã lên main nhưng chưa đưa được sang nhánh GitHub Pages; lần đẩy main kế tiếp (người hoặc công cụ) sẽ đưa."
     cat "$TMP/bao.md" >> "$SUM"; [ "$DOI" = 0 ] || bao "Đã qua kiểm tự động và đưa lên app."
     exit 0
   fi

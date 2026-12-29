@@ -187,7 +187,7 @@ const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.a
 global.window = { App: {}, addEventListener() {}, location: { hash: '', search: '' } }; global.localStorage = { getItem: () => null, setItem() {} };
 global.document = { addEventListener() {}, querySelector: () => null, documentElement: { dataset: {} } };
 const A = window.App; A.esc = String; A.views = {}; A.icon = new Proxy({}, { get: () => () => '' });
-[...fs.readFileSync(path.join(root, 'dev.html'), 'utf8').matchAll(/src="(src\/js\/data\/[^"?]+)/g)].forEach((m) => require(path.join(root, m[1])));
+JSON.parse(fs.readFileSync(path.join(root, 'src/thu-tu-ma.json'), 'utf8')).app.filter((f) => f.startsWith('src/js/data/')).forEach((f) => require(path.join(root, f)));
 const QT = require(path.join(root, 'src/js/qt.js')), MA = require('./sua-ma.json'), LUAT = require('./sua.js').fixed, fixed = { has: (k, id) => LUAT.has(k) && MA[k] === id };
 let thieuDau = 0; /* mọi buổi OLMS đều mang dấu, để lần đổi đầu tiên cũng giữ được tiến độ của phần không đổi */
 const gen = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), MF = path.join(__dirname, 'moc.json'), moc = JSON.parse(fs.readFileSync(MF, 'utf8'));

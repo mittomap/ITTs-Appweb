@@ -19,9 +19,9 @@ if (!urlDb()) dung('Chưa đặt URL_DATABASE');
 process.env.URL_DATABASE = urlDb();
 const T = await moTs("export * from './may-chu/don-vi'; export { tachCot } from './may-chu/de-thi'; export { docMuc, napNguon, boKhoKhoiBlob } from './may-chu/kho'; export { db, pool } from './db';", 'bai-kho');
 
-/* Đọc bài như app đọc: chạy các file dữ liệu theo thứ tự trong dev.html */
+/* Đọc bài như app đọc: chạy các file dữ liệu theo thứ tự trong src/thu-tu-ma.json */
 function docFile() {
-  const F = [...readFileSync(path.join(R, 'dev.html'), 'utf8').matchAll(/src="(src\/js\/data\/[^"?]+)/g)].map((m) => m[1]), w = { App: { COURSE_SESSIONS: {} }, addEventListener() {} }; w.window = w; vm.createContext(w);
+  const F = JSON.parse(readFileSync(path.join(R, 'src/thu-tu-ma.json'), 'utf8')).app.filter((f) => f.startsWith('src/js/data/')), w = { App: { COURSE_SESSIONS: {} }, addEventListener() {} }; w.window = w; vm.createContext(w);
   const A = w.App, thieu = F.filter((f) => LA.test(f) && !existsSync(path.join(R, f))); if (thieu.length) dung(`Mã nguồn không còn ${thieu.length} file bài (vd ${thieu[0]}). Cần file thì chạy: npm run bai -- lay`);
   for (const f of F) vm.runInContext(readFileSync(path.join(R, f), 'utf8'), w, { filename: f });
   const K = JSON.parse(JSON.stringify(Object.fromEntries(T.KHOA_KHO.map((k) => [k, A[k]]))));
@@ -52,7 +52,7 @@ try {
     const f = doi_.find((x) => !x.startsWith('-')), v = JSON.parse(readFileSync(f, 'utf8')); if (v.app !== 'the-tutors-bai') dung('Không phải file sao lưu bài'); if (Object.keys(await docDb()).some((u) => !u.startsWith('tt:'))) dung('Database đang có bài. Lệnh này chỉ dùng cho database trống.');
     const r = await T.napNguon(v.muc, { blob: blob(), by: 'Khôi phục', khoiPhuc: true }); console.log(`Đã khôi phục ${r.doi.length} mục: ${dem(v.muc)}.`);
   } else if (viec === 'lay') {
-    const M = await docDb(), K = T.ghep(M), F = [...readFileSync(path.join(R, 'dev.html'), 'utf8').matchAll(/src="(src\/js\/data\/[^"?]+)/g)].map((m) => m[1]).filter((f) => LA.test(f)), G = Object.fromEntries(F.map((f) => [f, []]));
+    const M = await docDb(), K = T.ghep(M), F = JSON.parse(readFileSync(path.join(R, 'src/thu-tu-ma.json'), 'utf8')).app.filter((f) => f.startsWith('src/js/data/')).filter((f) => LA.test(f)), G = Object.fromEntries(F.map((f) => [f, []]));
     const dau = (x) => `/* ${x} Lấy từ database bằng lệnh npm run bai -- lay, không sửa tay. */\n(function (A) {\n`, cuoi = '})(window.App);\n', cid = (f) => (f.match(/sessions-([\w-]+)\.js/) || [])[1];
     /* Đề thi thử OLMS mỗi kỳ thi một file, vì công cụ OLMS (scripts/olms/de.js) viết lại nguyên file đó; đề còn lại ở file sau cùng */
     const tep = (r) => F.filter((f) => r.test(f)), FM = tep(/mock/), FP = tep(/practice/); K.PRACTICE.forEach((t) => G[FP[0]].push(t));

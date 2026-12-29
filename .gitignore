@@ -1,3 +1,10 @@
 admin-standalone.test.html
+# Trang html của bản tĩnh do máy dựng (scripts/khung.js), không vào main. Trang thật: next/app. Nhánh GitHub Pages có đủ html do scripts/dua-len-pages.sh ghi
+index.html
+!docs/**/index.html
+/admin.html
+/mentor.html
+/dev.html
+/404.html
 /demo-video/
 /node_modules/

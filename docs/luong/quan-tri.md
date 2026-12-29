@@ -2,7 +2,7 @@
 
 > Luồng của repo [app]. Bảng chọn luồng, file dùng chung, quy ước giữa các luồng: `docs/00-so-do-tri-thuc.md`. Đổi file, hàm chính của luồng thì sửa file này cùng lần đẩy.
 
-`admin.html`, trình soạn nội dung, nháp và xuất bản. **Không phải** Quản trị web (repo web).
+Trang `/admin`, trình soạn nội dung, nháp và xuất bản. **Không phải** Quản trị web (repo web).
 
 > Bán hàng › Chiến dịch ưu đãi (`CAMPS`, route `chien-dich`, có bảng xem trước giá), Học 1 kèm 1 (`TUTOR`, route `hoc-1-1`: bảng giá, 8 gói, 4 gói thử, chữ trên khối), Giá Mentor (`MENTOR_UNITS`), Kỳ thi chung một học phí (`GOAL.mPacks`): `docs/luong/ban-khoa.md` đợt 3.
 > Bán hàng › Tài trợ thành viên chỉ còn chữ và công tắc phần app; quản lý nằm ở Quản trị web: `docs/luong/afi.md`.
@@ -11,7 +11,7 @@
 
 | File | Việc |
 |---|---|
-| `admin.html` | Khung trang (sửa tay được); build tự đổi số phiên bản |
+| `scripts/khung.js` | Khung `admin.html` của bản tĩnh; bản thật: `next/app/(quan-tri)/admin/page.tsx` |
 | `src/admin/admin.js` | Menu `SECTIONS`, dữ liệu, nút bấm, chọn trang (`render`) của mọi trang quản trị, cả Cổng Mentor |
 | `next/man/quan-tri/*.tsx` | **Phần vẽ** của các trang đó, viết bằng React: file nào, luật gì ở `next-postgres.md` mục Màn quản trị. Gói thành `src/admin/man-qt.js` (sinh ra) |
 | `src/admin/kho.js` | Chỉ ở bản Next.js: Kho bài tập, chọn mục để xuất bản, hộp hỏi khi hai người sửa trùng. Bài nằm trong PostgreSQL: `next-postgres.md` mục Kho bài |
@@ -40,7 +40,7 @@
 
 ## Thêm việc cho luồng khác
 
-Mỗi luồng tự thêm mục admin của mình: một dòng trong `SECTIONS`, phần còn lại ở file riêng trong `src/admin/` nếu dài hơn vài ô (nạp trong `admin.html`, thêm vào danh sách đăng artifact docs/03 mục 5). `mentor.html` sinh từ `admin.html` nên tự có theo.
+Mỗi luồng tự thêm mục admin của mình: một dòng trong `SECTIONS`, phần còn lại ở file riêng trong `src/admin/` nếu dài hơn vài ô (ghi vào `src/thu-tu-ma.json`, thêm vào danh sách đăng artifact docs/03 mục 5). Cổng Mentor tự có theo.
 
 ## Docs và test
 

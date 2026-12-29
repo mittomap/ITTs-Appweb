@@ -1,6 +1,6 @@
 # 00. Sơ đồ tri thức: repo APP (itts-appweb)
 
-> Phạm vi: **[app]** = app học viên + trang quản trị app (`admin.html`) + Cổng Mentor (`mentor.html`). Repo `mittomap/itts-appweb`.
+> Phạm vi: **[app]** = app học viên + trang quản trị app (`/admin`) + Cổng Mentor (`/mentor`). Repo `mittomap/itts-appweb`.
 > Web giới thiệu thetutors.edu.vn và **Quản trị web** ở repo khác: `mittomap/itts-app-web-info` (có `docs/00-so-do-tri-thuc.md` riêng).
 > Từ 22/12/2026 sơ đồ chia theo luồng: file này chỉ để **chọn luồng**, chi tiết nằm ở `docs/luong/`. Lần đẩy nào cũng chạy `node scripts/so-do-test.js --doi` rồi đọc lại dòng nó chỉ ra; dòng nào còn tả kiểu cũ thì sửa cùng lần đẩy.
 
@@ -46,7 +46,7 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 | `src/js/data/settings.js`, `src/js/content.js` (`KEYS`, `SHAPE`) | Nền chung, quản trị | Thêm khóa mới có mặc định; không đổi khóa cũ |
 | `src/admin/admin.js` | Quản trị (phần `mq*` của Hỏi Mentor); phần vẽ ở `next/man/quan-tri/` | Thêm dòng `SECTIONS`; trang dài để ở file riêng |
 | `src/css/app.css` | Nền chung | Thêm một khối có chú thích tên luồng, tiền tố class riêng |
-| `src/js/app.js`, `routes.js`, `dev.html`, `admin.html` | Nền chung | Thêm route, `A.url.*`, thẻ `<script>` |
+| `src/js/app.js`, `routes.js`, `src/thu-tu-ma.json` | Nền chung | Thêm route, `A.url.*`, thứ tự nạp mã |
 | `src/js/views/plan.js` (chỉ phần tính, màn ở `next/man/lo-trinh/`), `practice.js`, `mix.js`, `mock.js`, `mock-a2.js` (chỉ phần tính, màn ở `next/man/luyen-tap/`, `next/man/thi-thu/`) | Học VSTEP, APTIS | TOEIC chỉ sửa chỗ viết cứng kỳ thi, thang mục tiêu; đề TOEIC nằm riêng ở `mock-sets.js`, `mock-toeic.js` |
 | `next/man/bai-hoc/` (màn học), `qt.js`, `qt-them.js` | Học VSTEP, APTIS | TOEIC gọi `A.qt`; cần sửa `qt.js` thì thử lại cả bài VSTEP, APTIS |
 | `src/js/views/checkout.js` | Trang bán | Luồng [afi] giữ các dòng có `afi` (gói tài trợ) |
@@ -66,8 +66,8 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 
 - `next/` là bản Next.js + PostgreSQL dùng chung `src/`, đã chạy trên Vercel để thử từ 27/12/2026, đội ngũ vẫn dùng bản GitHub Pages; phần dưới tả bản đang chạy.
 - HTML + JS thuần, không bundler module. App học chưa có máy chủ riêng: dữ liệu học viên ở `localStorage`, tài khoản tự tạo thì đồng bộ thêm lên Google Sheet (`dong-bo.js`, `tk.gs`). Ngoại lệ khác: Hỏi Mentor gọi máy chủ chạy thử trên Google Apps Script (`scripts/apps-script/mentor.gs`, link `/exec` ở `A.MENTOR_ROOM.api`); Cổng Mentor đăng nhập bằng token do quản trị tạo (hoặc token dùng thử, admin › Mentor › Tài khoản).
-- Mọi file JS là IIFE gắn vào `window.App` (viết tắt `A`). **Thứ tự `<script>` trong `dev.html` là thứ tự nạp và thứ tự đóng gói** (dữ liệu trước `content.js`, `content.js` trước `app.js`).
-- `scripts/build.sh` gộp `src/` → `dist/app-<V>.js` (đủ, cho admin), `dist/hv-<V>.js` (gói đầu của app học viên) + các gói tải sau `hoc`, `sau`, `de`, `bai-<khóa>` (docs/03 mục 3), `dist/app-<V>.css`; sinh `index.html`, `mentor.html`, `version.json`.
+- Mọi file JS là IIFE gắn vào `window.App` (viết tắt `A`). **`src/thu-tu-ma.json` là thứ tự nạp và thứ tự đóng gói** (dữ liệu trước `content.js`, `content.js` trước `app.js`).
+- `scripts/build.sh` gộp `src/` → `dist/app-<V>.js` (đủ, cho admin), `dist/hv-<V>.js` (gói đầu của app học viên) + các gói tải sau `hoc`, `sau`, `de`, `bai-<khóa>` (docs/03 mục 3), `dist/app-<V>.css`; ghi `version.json`; dựng trang html của bản tĩnh (`scripts/khung.js`, không vào git). Trang thật: `next/app/**/page.tsx`.
 - `admin.html` nạp bản đóng gói app (dữ liệu) + `src/admin/*`; `window.ITTS_ADMIN = true` (`src/admin/flag.js`) làm app học viên không tự chạy.
 - `mentor.html` (file SINH RA bởi build) = `admin.html` thay `flag.js` bằng `src/admin/flag-mentor.js` (file nguồn, sửa tay). Artifact admin dùng `flag-standalone.js`.
 - Nội dung admin xuất bản nằm ở `content-data.js` (`window.ITTS_CONTENT`), nháp ở `localStorage 'itts-admin-draft'`; `src/js/content.js` áp đè lên dữ liệu gốc trong code.
@@ -106,6 +106,6 @@ Dữ liệu chảy **app → web**: web đọc `index.html` **đã build** của
 
 ## 9. Ngoài repo
 
-- Nơi chạy: GitHub Pages `https://mittomap.github.io/ITTs-Appweb/` (nhánh `claude/project-thread-hwxu91`), artifact app `LSCkJMtjztdv6jK8soFxGh`, artifact admin `3hkMLTCkHBXALd3whKPkYc`.
+- Nơi chạy: GitHub Pages `https://mittomap.github.io/ITTs-Appweb/` (nhánh `claude/project-thread-hwxu91`, đưa lên bằng `scripts/dua-len-pages.sh`), artifact app `LSCkJMtjztdv6jK8soFxGh`, artifact admin `3hkMLTCkHBXALd3whKPkYc`.
 - Thư mục dự án dùng chung `/mnt/project-files/`: ảnh chụp, báo cáo audit, đề xuất (mỗi việc một thư mục con). Bảng theo dõi App, Web, Fanpage: `/mnt/project-files/bang-theo-doi/` (cách cập nhật: `CACH-CAP-NHAT.md`).
 - Fanpage ([page]) không có repo: làm qua Graph API (page `1480702765125621`, `2099160833665158`), tư liệu ở `/mnt/project-files/fanpage-tuan-thu/`; việc kèm theo của fanpage: `docs/checklist-dong-bo.md` mục C của repo web.

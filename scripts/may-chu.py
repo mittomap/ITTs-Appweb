@@ -1,6 +1,9 @@
 """Máy chủ chạy thử, cư xử như GitHub Pages: đường dẫn không có file thì trả 404.html (trang này nạp app ở đúng địa chỉ đang gõ).
 Chạy ở thư mục gốc repo: python3 scripts/may-chu.py [cổng, mặc định 8765] [thư mục con giả, vd /ITTs-Appweb/]"""
-import http.server, os, re, sys
+import http.server, os, re, subprocess, sys
+# Trang html không nằm trong git: dựng nếu chưa có hoặc cũ (scripts/khung.js)
+if os.path.isfile('scripts/khung.js'):
+    subprocess.run(['node', 'scripts/khung.js', '--neu-cu'], stdout=subprocess.DEVNULL)
 SUB = sys.argv[2] if len(sys.argv) > 2 else '/'
 class H(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, p):
