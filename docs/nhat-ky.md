@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 29/12/2026
 
+- **APTIS B1→B2 Bình thường đủ 36/36 bài** (Team academic yêu cầu): `sessions-aptis-b2.js`, file nghe, hình mới ở `assets/aptis/b1-b2/`, thêm lời thoại cho các file nghe trước đây chưa có, câu nghe chung một đoạn nằm chung một màn, thẻ từ đủ hình. Ba audio bài mẫu Nói (Bài 27, 33) gắn sau. docs/06.
 - [app][web] **VSTEP: 24, 27, 30 bài OLMS của 3 chặng chuyển từ tốc độ Bình thường sang Nhanh** (`vstep-a2ft`, `b1ft`, `b2ft`), bỏ Bài 31 đến 36 của chặng B1 lên B2. Bình thường thành khung 36 bài mỗi chặng, chưa có nội dung. docs/06 mục VSTEP, 3 tốc độ.
 - **Xóa hết trang html khỏi main** (anh yêu cầu): trang của app chỉ còn các `page.tsx` trong `next/app/`. Bản GitHub Pages của đội ngũ vẫn chạy, html do máy dựng lúc đưa lên (`scripts/khung.js`, `scripts/dua-len-pages.sh`). docs/luong/next-postgres.md.
 - [app] Menu trái: Module khác mở ra từng module như Luyện tập, bật tắt từng mục trong admin. docs/02 mục Mục con ở menu trái.
