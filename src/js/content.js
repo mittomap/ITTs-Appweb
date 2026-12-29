@@ -192,6 +192,8 @@
     if (k === 'GOAL' && isO(v) && isO(v.test) && typeof v.test.intro === 'string') v.test.intro = v.test.intro.replace('Xong bài, app xếp trình độ và mang kết quả về trang chọn lộ trình.', 'Xong bài, app xếp trình độ và gợi ý lộ trình ngay.');
     if (k === 'GOAL' && isO(v) && isO(def)) ['q', 'hint', 'odds', 'text', 'auto', 'order', 'test', 'ladders', 'goals'].forEach((r) => { if (isO(v[r]) && isO(def[r])) Object.keys(def[r]).forEach((x) => { if (v[r][x] == null) v[r][x] = clone(def[r][x]); }); });
     /* Chữ trên trang Hỏi Mentor: bản đã lưu thiếu dòng mới thì lấy chữ mặc định */
+    /* 29/12/2026 (anh: bỏ bấm vào thử ở màn đăng nhập): bản đã lưu còn chữ của dòng này thì bỏ */
+    if (k === 'UI_TEXT' && isO(v) && ['loginHint', 'admLoginHint', 'signupDemo', 'signupDemoInfo'].some((r) => r in v)) { v = clone(v); ['loginHint', 'admLoginHint', 'signupDemo', 'signupDemoInfo'].forEach((r) => { delete v[r]; }); }
     if (k === 'MENTOR_ROOM' && !String(v.api || '').trim() && def.api) v.api = def.api;
     if (k === 'MENTOR_ROOM' && isO(v) && (v.offText === 'Ngoài giờ trực, bạn gửi câu hỏi bằng chữ. Mentor trả lời trong ca trực kế tiếp, câu trả lời hiện ngay ở trang này.' || v.offText === 'Chưa có Mentor trực, bạn gửi câu hỏi bằng chữ. Mentor trả lời khi vào ca, câu trả lời hiện ngay ở trang này.')) v.offText = def.offText;
     /* 15/12/2026 anh hạ mỗi lượt từ 15 xuống 5 phút: bản đã lưu còn số cũ (15 phút, báo trước 2 phút) thì đổi theo */

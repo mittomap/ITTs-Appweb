@@ -1,25 +1,16 @@
 /* Hộp Đăng nhập / Tạo tài khoản của app học viên (bản demo, src/js/auth.js). Mở bằng A.loginDlg(lý do) hoặc nút có data-login="<lý do>".
    Lý do (buy, mentor, more, page, '') đổi dòng giải thích đầu hộp. Chữ sửa ở admin › Chữ trên app (khóa login*, signup*). */
 (function (A) {
-  /* Dòng "bản demo, bấm là điền" dùng chung cho mọi form (đăng nhập app, quản trị, Cổng Mentor, mã tài trợ): L = [{ t: chữ trên nút, f: { '#ô': giá trị } }].
-     Bấm là điền vào các ô rồi đưa con trỏ tới nút chính của form (anh 22/12/2026) */
-  A.demoFill = (label, L, go) => (A.selling && A.selling() ? '' : `<div class="lg-hint demo-fill"><span>${A.esc(label)}</span>${L.map((x) => `<button type="button" class="demo-b" ${go ? ' data-demogo' : ''} ${x.get ? `data-demoget="${x.get}" data-demoin="${x.in}"` : `data-demofill="${A.esc(JSON.stringify(x.f))}"`}>${A.esc(x.t)}</button>`).join('')}</div>`);
-  /* Câu gợi ý viết trong admin dạng "Bản demo: tài khoản demo / 12345": phần cuối là giá trị cần điền, chữ trước là nhãn. Không đúng dạng thì hiện chữ thường */
-  A.demoHint = (h, ids) => { const m = String(h || '').trim().match(ids.length > 1 ? /^(.*?)\s*(\S+)\s*\/\s*(\S+)$/ : /^(.*?)\s*(\S+)$/); if (!m || !m[1]) return ''; const f = {}; ids.forEach((id, i) => { f[id] = m[2 + i]; }); return A.demoFill(m[1], [{ t: m.slice(2).join(' / '), f }], ids.length > 1); }; /* có đủ tài khoản + mật khẩu: bấm là đăng nhập luôn. Tắt khi bán thật: xóa trống câu gợi ý trong admin */
+  /* Dòng dữ liệu thử ở form nhập mã tài trợ: L = [{ t: chữ trên nút, get, in }]. Hộp Đăng nhập, Tạo tài khoản và trang quản trị
+     không còn dòng này (anh 29/12/2026): không ghi tài khoản, mật khẩu thử lên màn, ai cần thì gõ tay */
+  A.demoFill = (label, L) => (A.selling && A.selling() ? '' : `<div class="lg-hint demo-fill"><span>${A.esc(label)}</span>${L.map((x) => `<button type="button" class="demo-b" data-demoget="${x.get}" data-demoin="${x.in}">${A.esc(x.t)}</button>`).join('')}</div>`);
   /* Nút điền phải hỏi máy chủ trước (mã tài trợ): get = tên hàm trong A.demoGet trả Promise<chuỗi>, in = ô cần điền */
   A.demoGet = A.demoGet || {};
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-demoget]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const box = b.closest('.dlg, .card, form') || document;
     A.busyBtn(A.demoGet[b.dataset.demoget]().then((v) => { const i = box.querySelector(b.dataset.demoin); if (!i || !v) return; i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); const go = i.form && i.form.querySelector('button[type=submit], button:not([type])'); if (go) go.focus({ preventScroll: true }); }), b); }, true);
-  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-demofill]'); if (!b) return; e.preventDefault(); e.stopPropagation(); let f = {}, last = null; try { f = JSON.parse(b.dataset.demofill); } catch (er) { return; }
-    const box = b.closest('.dlg, .card, form') || document; Object.keys(f).forEach((k) => { const i = box.querySelector(k) || document.querySelector(k); if (!i) return; i.value = f[k]; i.dispatchEvent(new Event('input', { bubbles: true })); last = i; });
-    const go = last && last.form && last.form.querySelector('button[type=submit], button:not([type])'); if (go && b.dataset.demogo != null) go.click(); else if (go) go.focus({ preventScroll: true }); }, true);
   if (window.ITTS_ADMIN) return;
   const T = (k, d) => { const v = (A.UI_TEXT || {})[k]; return v != null && v !== '' ? String(v) : d || ''; };
   const esc = (s) => A.esc(s);
-  /* Dòng gợi ý tài khoản demo (anh 18/12/2026: đang demo nên ghi thẳng tài khoản và mật khẩu) */
-  A.loginHint = (mode) => { const h = T('loginHint'); if (h && mode === 'signup') { const f = { '#lg-n': 'Nguyễn Minh Anh', '#lg-ph': '09' + String(Math.random()).slice(2, 10).padEnd(8, '7'), '#lg-pw': '12345', '#lg-pw2': '12345' };
-    return A.demoFill(T('signupDemo', 'Bấm để điền:'), [{ t: T('signupDemoInfo', 'Thông tin'), f }]); }
-    const d = A.demoHint(h, ['#lg-u', '#lg-p']); if (d) return d; return h ? `<p class="lg-hint">${A.icon.info ? A.icon.info(16) : ''}<span>${esc(h)}</span></p>` : ''; };
   /* '' là đã vào (trang tự tải lại); khác '' là câu báo lỗi */
   const tkGo = async (mode, phone, pw, N, truoc) => {
     const sk = await A.tk.mark(phone, pw);
@@ -48,7 +39,7 @@
           ${mode === 'login' && code && F.codeOf(code).length === 8 ? `<p class="muted lg-small">${esc(F.tx('signNote', { ma: F.show(code) }))}</p>` : ''}
           ${mode === 'signup' ? `<p class="muted lg-small lg-priv">${((t) => A.csTx(t.includes('{baomat}') ? t : t + ' {baomat}'))(A.uiTx('signupPrivacy'))}</p>` : ''}${err && !err.f ? `<p class="er-err" role="alert">${esc(err.m)}</p>` : ''}<button class="btn b-r lg-go" type="submit">${esc(mode === 'login' ? T('loginBtn', 'Đăng nhập') : T('signupBtn', 'Tạo tài khoản'))}</button></form>
         ${mode === 'login' && A.zaloNum && A.zaloNum() ? `<button type="button" class="b-link lg-forgot" data-lg="forgot">${esc(T('forgotBtn', 'Quên mật khẩu?'))}</button>` : ''}
-        ${mode === 'signup' ? `<p class="muted lg-small">${esc(T('signupNote', 'Phần bạn đã học thử trên máy này sẽ được chuyển sang tài khoản mới.'))}</p>` : ''}${A.loginHint(mode)}</section>`;
+        ${mode === 'signup' ? `<p class="muted lg-small">${esc(T('signupNote', 'Phần bạn đã học thử trên máy này sẽ được chuyển sang tài khoản mới.'))}</p>` : ''}</section>`;
       if (!keep && mode === 'signup') { /* đang ở trang thanh toán: lấy sẵn họ tên, số điện thoại vừa nhập để khỏi gõ lại */
         const B = Object.assign({}, (A.store && A.store.get().buyer) || {}), q = (k) => document.querySelector('#co-' + k);
         ['name', 'phone'].forEach((k) => { if (q(k) && q(k).value.trim()) B[k] = q(k).value.trim(); });

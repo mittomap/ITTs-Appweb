@@ -671,7 +671,9 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(500); check((await p.$$('[data-testbuy]')).length > 0 && (await p.$$('[data-start]')).length > 0, `${vp.width}px khách: Luyện tập có đề làm thử và đề đang khóa (bấm sang Khóa học)`);
     await p.goto(BASE + '#/thanh-toan/vstep-b1'); await p.waitForTimeout(800); if (await p.$('[data-co=agree]')) await p.check('[data-co=agree]'); await p.click('.co-bar [data-nav="1"]'); await p.waitForTimeout(300);
     check(!!(await p.$('.lg-dlg')), `${vp.width}px khách bấm thanh toán: hộp đăng nhập`);
-    await p.click('[data-lg="login"]'); await p.fill('#lg-u', 'demo'); await p.fill('#lg-p', '12345'); await Promise.all([p.waitForNavigation(), p.click('.lg-go')]); await p.waitForTimeout(800);
+    /* Anh 29/12/2026: màn đăng nhập (app, quản trị) không có nút bấm vào thử, không ghi tài khoản hay mật khẩu thử */
+    const LOTK = /12345(?!\d)|vào thử|Bấm để điền|Bản demo/; for (const t of ['signup', 'login']) { await p.click(`[data-lg="${t}"]`); const x = await p.evaluate(() => ({ t: document.querySelector('.lg-dlg').innerText, b: document.querySelectorAll('.lg-dlg .demo-b').length })); check(!x.b && !LOTK.test(x.t), `${vp.width}px hộp ${t}: không nút vào thử, không lộ tài khoản thử`, x.t.slice(-80)); }
+    await p.fill('#lg-u', 'demo'); await p.fill('#lg-p', '12345'); await Promise.all([p.waitForNavigation(), p.click('.lg-go')]); await p.waitForTimeout(800);
     check(await p.evaluate(() => App.auth.who === 'demo' && !document.querySelector('.chip-adm') && /thanh-toan/.test(App.loc.hash)), `${vp.width}px đăng nhập demo: về đúng trang thanh toán, không bánh răng`);
     /* Tài khoản demo chọn khóa đang sở hữu (demo.js A.demoOwnAsk): popup ngay sau mỗi lần đăng nhập, mỗi gói một thẻ (VSTEP và APTIS chung), chọn gói nào thì chỉ kỳ thi của gói đó mở, chọn rồi tải lại không hỏi lại, Hồ sơ có dòng Đổi */
     await p.waitForTimeout(600); check(!!(await p.$('.dlg-do')) && (await p.$$('.dlg-do [data-doex]')).length >= 2, `${vp.width}px đăng nhập demo: popup chọn khóa đang sở hữu`);
@@ -702,6 +704,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.goto(BASE + '#/thanh-toan/vstep-b1'); await p.waitForTimeout(500);
     const a = await ctx.newPage(); await a.goto(BASE.replace('index.html', '') + 'admin.html'); await a.waitForTimeout(1000);
     check(!!(await a.$('[data-admform]')) && !(await a.$('.qtr-side')), `${vp.width}px admin.html khi tab chưa đăng nhập admin: chỉ khung đăng nhập`);
+    { const t = await a.evaluate(() => (document.querySelector('.mp-login-card') || {}).innerText || ''); check(t && !LOTK.test(t) && !(await a.$('.mp-login-card .demo-b')), `${vp.width}px đăng nhập quản trị: không nút vào thử, không lộ tài khoản thử`, t.slice(-80)); }
     await a.fill('#adm-u', 'admin'); await a.fill('#adm-p', '12345'); await Promise.all([a.waitForNavigation(), a.click('.mp-go')]); await a.waitForTimeout(1500);
     check(!!(await a.$('.qtr-side')), `${vp.width}px đăng nhập admin: vào trang quản trị`);
     await p.reload(); await p.waitForTimeout(800); check(await p.evaluate(() => App.auth.who === 'demo'), `${vp.width}px tab demo vẫn là demo sau khi tab kia đăng nhập admin`);
