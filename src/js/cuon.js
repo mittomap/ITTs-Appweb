@@ -43,7 +43,7 @@
   }
   /* Hàng thẻ vừa hiện mà thẻ đang mở nằm khuất hay nằm trong dải mờ: đưa vào giữa khung */
   const giua = (el) => { const on = el.matches('.st-tabs,.mk-tabs,.filters') && el.querySelector(':scope>.on,:scope>[aria-selected=true],:scope>[aria-current],:scope>[aria-pressed=true]'); if (!on || el.scrollWidth - el.clientWidth < 9 || el.scrollLeft) return;
-    const k = el.getBoundingClientRect(), r = on.getBoundingClientRect(), z = k.width / el.offsetWidth || 1; if (r.right > k.right - 44 * z) el.scrollLeft = (r.left - k.left) / z - (el.clientWidth - r.width / z) / 2; };
+    const k = el.getBoundingClientRect(), r = on.getBoundingClientRect(), z = k.width / el.offsetWidth || 1; if (r.right > k.right - 44 * z) el.scrollLeft = on === el.lastElementChild ? el.scrollWidth : (r.left - k.left) / z - (el.clientWidth - r.width / z) / 2; }; /* thẻ cuối: tới hẳn cuối hàng, không còn dải mờ đè chữ */
   /* Thi thử trên điện thoại: hàng số câu một dòng, đổi phần thì trượt tới các câu của phần đang mở (trước đây đang làm câu 46 mà hàng số vẫn ở câu 1) */
   const toiSo = (el) => { const on = el.matches('.mk-nav') && el.querySelector(':scope>.cur[id^=nq]'); if (!on || el._so === on.id || el.scrollWidth - el.clientWidth < 9) return;
     el._so = on.id; const k = el.getBoundingClientRect(), z = k.width / el.offsetWidth || 1; el.scrollLeft += (on.getBoundingClientRect().left - k.left) / z - 40; };

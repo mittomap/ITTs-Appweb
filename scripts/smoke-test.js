@@ -306,7 +306,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       check(await p.locator('.hint-say').count() === 0 && await p.locator('.qb .hint-q').count() === 1, 'mẹo lần đầu: Đã hiểu ẩn mẹo, còn nút dấu hỏi xem lại');
       await p.evaluate(() => { localStorage.removeItem('itts-demo-off'); localStorage.removeItem('itts-app-v1'); });
       /* Màn trước giờ thi: có khối Cách làm từng dạng câu (VSTEP và A2/APTIS) */
-      for (const [mid, n] of [['mock-olms-v01', 4], ['mock-olms-v05', 4], ['mock-olms-a01', 8]]) {
+      for (const [mid, n] of [['mock-olms-v01', 4], ['mock-olms-v05', 4], ['mock-olms-a01', 9]]) {
         await p.goto('about:blank'); await p.goto(BASE + '#/thi-thu/' + mid); await p.evaluate((k) => localStorage.removeItem('itts-mock-' + k), mid); await p.reload(); await p.waitForFunction(() => window.App && App.store && document.querySelector('.mock,.mk-intro,main')); await p.waitForTimeout(400); await p.waitForSelector('.mk-intro .mk-how li', { timeout: 6000 }).catch(() => {}); /* máy bận thì vẽ chậm hơn 400ms */
         if (/-a\d/.test(mid)) { /* đề APTIS chỉ mở khi có khóa APTIS còn hạn (18/12/2026): thêm khóa APTIS cho tài khoản demo trong phiên này rồi vẽ lại */ await p.evaluate(() => { const A = window.App, st = A.store.get(); st.account.items.push({ name: 'Khóa APTIS B1', cid: 'aptis-b1', kind: 'Khóa học', at: Date.now(), months: 6, price: 490000 }); A.store.save(); const h = App.loc.hash; location.hash = '#/thi-thu'; setTimeout(() => { location.hash = h; }, 150); }); await p.waitForTimeout(900); }
         check(await p.locator('.mk-intro .mk-how li').count() === n, `thi thử ${mid}: màn trước giờ thi có Cách làm từng dạng câu (${n} dạng)`);

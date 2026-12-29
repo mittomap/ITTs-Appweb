@@ -93,8 +93,8 @@
         for (let i = 0; i < n; i++) {
           const stt = (dem[k] = (dem[k] || 0) + 1), sk = M ? 'mixed' : kn, ma = `${ex.toLowerCase()}-${chu}-${z(no)}${n > 1 ? '-' + (i + 1) : ''}`;
           const o = { id: ma, skill: sk, exam: ex, course: T.course, level: 'B1–B2', src: 'olms', _ol: k, _t: T.id, so: stt, title: `${ten(k)} ${z(stt)}`, desc: ta(k), mins: phut };
-          /* Đề chưa có phần này (vd chưa có Core): không ra đề trống */
-          const d = f(T, i); if (M ? d.some((B) => !(B.qs || B.stages || []).length) : d.qs && !d.qs.length) { dem[k]--; continue; }
+          /* Đề chưa có phần này (vd chưa có Core): không ra đề trống. Lúc mới có thẻ đề, nội dung chưa tải (scripts/chia-goi.js) thì vẫn đếm đủ */
+          const d = f(T, i), S0 = (T.secs || []).filter((x) => (x.parts || []).length); if (S0.length && (M ? d.some((B) => !(B.qs || B.stages || []).length) : d.qs && !d.qs.length)) { dem[k]--; continue; }
           if (M) { o.kn = kn; o.blocks = d; if (!dau[ex] && kn !== 'core') { /* đề mini đầu cho khách làm thử: một kỹ năng của bài thi, không phải Core */ dau[ex] = 1; o.free = '1'; } } else Object.assign(o, d);
           ra.push(o);
         }
