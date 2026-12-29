@@ -31,7 +31,7 @@ function cau(q, sau) {
 }
 function video(q) {
   const kb = {}; let k = null; fs.readFileSync(path.join(goc, KB), 'utf8').split('\n').forEach((d) => { const m = /^== (\w+)/.exec(d); if (m) return (kb[k = m[1]] = []); if (!k || /^(cảnh|hình|tranh)/.test(d) || !d.trim()) return; kb[k].push(d.replace(/\{\w:([^}]*)\}/g, '$1').replace(/\[\[|\]\]/g, '').replace(/^\+[vx]? ?/, 'Trên bảng: ').replace(/^bảng:/, 'Bảng:')); });
-  q.segs.forEach((s) => { const nh = /^n\d+[a-z]$/.test(s.id); p(`#### ${nh ? 'Nhánh giảng lại' : 'Đoạn ' + s.id.slice(1)}: ${e(s.name)}`); if (nh) p('Chỉ hiện sau khi học viên trả lời, theo đúng đáp án đã chọn.');
+  q.segs.forEach((s) => { const nh = /^n\d+[a-l]$/.test(s.id); p(`#### ${nh ? 'Nhánh giảng lại' : 'Đoạn ' + s.id.slice(1)}: ${e(s.name)}`); if (nh) p('Chỉ hiện sau khi học viên trả lời, theo đúng đáp án đã chọn.');
     (kb[s.id] || []).forEach((d) => { const m = /^(cam|đào|dâu)[^:]*:\s*(.*)$/.exec(d); p(m ? `Bé ${m[1][0].toUpperCase() + m[1].slice(1)}: ${e(m[2].replace(' = ', ' Phụ đề: '))}` : `- ${e(d)}`); }); if (s.ask) { p('**Video dừng, hỏi:**'); cau(s.ask, 'trả lời'); } });
 }
 p(`Đủ nội dung nửa Speaking của bài. Chỗ không ghi “Ẩn” là hiện sẵn. Chỗ [viết thêm, chờ duyệt] không có trong handout. Đáp án “nhận thêm” gồm cả từ handout cho phép và từ thêm để không chấm oan, cũng cần duyệt.`);

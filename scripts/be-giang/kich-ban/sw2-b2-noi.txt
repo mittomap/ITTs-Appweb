@@ -17,11 +17,25 @@ cam: [[I usually drink it at my desk in the morning.]]
 bảng: Câu thứ ba
 + After lunch, I go to a café with a coworker because we like to have a short break.
 cam: [[After lunch, I go to a café with a coworker because we like to have a short break.]]
+cam nghĩ: Đề hỏi hai điều. Trong ba câu đó, câu nào là chi tiết thêm?
+
+== n1a | Ba câu, ba việc | ok | Bạn chọn đúng
 bảng: Ba câu, ba việc
 + 1. {k:Trả lời thẳng}
 + 2. {k:Vế còn lại}
 + 3. {k:Thêm một chi tiết}
-cam vui: Ba câu, mỗi câu làm một việc. Câu một trả lời thẳng. Câu hai trả lời vế còn lại. Câu ba thêm một chi tiết.
+cam mừng: Đúng rồi. Câu một trả lời thẳng. Câu hai trả lời vế còn lại. Câu ba thêm một chi tiết: đi với ai và vì sao.
+
+== n1b | Hai câu đầu trả lời đề, câu ba mới là chi tiết | no | Bạn chọn chưa đúng
+bảng: Đề hỏi hai điều
++ {k:How often}: twice a day
++ {k:Where}: at my desk
+cam: Đề hỏi bao lâu một lần và uống ở đâu. Hai câu đầu trả lời đúng hai điều đó.
+bảng: Ba câu, ba việc
++ 1. {k:Trả lời thẳng}
++ 2. {k:Vế còn lại}
++ 3. {k:Thêm một chi tiết}
+cam: Câu nói về quán cà phê mới là chi tiết thêm. Đề không hỏi đi với ai và vì sao, nhưng nói thêm thì câu trả lời đủ dài.
 
 == n2 | Đếm xem đề có mấy vế
 bảng: Đề có mấy vế?
@@ -59,14 +73,29 @@ bảng: Giữ đúng thì của đề
 + How long {k:have you lived} in your town?
 + {k:I've lived} in my town for ten years.
 cam: Động từ của đề ở thì nào, bạn giữ thì đó. [[How long have you lived in your town?]] Đề hỏi [[have you lived,]] bạn nói [[I have lived,]] nói nhanh là [[I've lived.]] [[I've lived in my town for ten years.]]
-cam nghĩ: Bạn mở đầu câu sau nhé.
+cam nghĩ: Bạn nghĩ về nghĩa của câu này nhé.
 
-== n3a | Have you worked, have worked | ok | Bạn điền đúng
+== n3a | Bây giờ vẫn sống ở đó | ok | Bạn chọn đúng
+bảng: Bây giờ vẫn sống ở đó
++v {d:I've lived} in my town for ten years.
+cam mừng: Đúng rồi. Việc này bắt đầu mười năm trước và bây giờ vẫn còn, nên đề hỏi [[have you lived,]] và bạn giữ nguyên: [[I've lived.]]
+
+== n3b | Việc kéo dài đến bây giờ | no | Bạn chọn chưa đúng
+bảng: Kéo dài đến bây giờ
++v {d:I've lived} in my town for ten years.
+cam: Người này bắt đầu sống ở đó mười năm trước, và bây giờ vẫn ở đó. Vì vậy đề hỏi [[have you lived,]] và bạn giữ nguyên: [[I've lived.]]
+
+== n3m | Tới lượt bạn mở đầu
+bảng: Tới lượt bạn mở đầu
++ How long {k:have you worked} at your company?
+cam nghĩ: Tới lượt bạn mở đầu. [[How long have you worked at your company?]]
+
+== n3c | Have you worked, have worked | ok | Bạn điền đúng
 bảng: Giữ lại have worked
 +v I {d:have worked} at my company for six years.
 cam mừng: Đúng rồi. [[I have worked at my company for six years.]]
 
-== n3b | Giữ lại have của đề | no | Bạn điền chưa đúng
+== n3d | Giữ lại have của đề | no | Bạn điền chưa đúng
 bảng: Giữ lại have của đề
 + How long {k:have you worked} at your company?
 +v I {d:have worked} at my company for six years.
@@ -82,26 +111,44 @@ cam: Trả lời xong hai vế thì vẫn còn dư thời gian. Bạn thêm mộ
 bảng: Dễ nhất là lý do
 + I go to a café with a coworker {k:because} we like to have a short break.
 cam: Dễ nhất là lý do. Câu ba lúc nãy cũng vậy. [[Because we like to have a short break.]] Nhớ là chi tiết phải nói tiếp đúng chuyện đề đang hỏi.
-bảng: Đề chỉ có một vế
-+ 1. Trả lời thẳng
-+ 2. Chi tiết
-+ 3. Thêm chi tiết nữa
-cam: Đề chỉ có một vế thì bạn trả lời thẳng, rồi thêm hai chi tiết.
-cam nghĩ: Bạn chọn chi tiết cho câu sau nhé.
+bảng: Đề này có một vế
++ How often do you use a bicycle?
+cam nghĩ: Có đề chỉ có một vế, như đề này. [[How often do you use a bicycle?]]
 
-== n4a | Câu A nói sang ô tô | no | Bạn chọn A
+== n4a | Đủ ba câu với hai chi tiết | ok | Bạn chọn đúng
+bảng: Đủ ba câu
++ 1. Trả lời thẳng
++ 2. {k:Chi tiết}
++ 3. {k:Chi tiết}
+cam mừng: Đúng rồi. Đề không có vế hai, nên bạn thêm hai chi tiết cho đủ ba câu.
+
+== n4b | Đếm lại cho đủ ba câu | no | Bạn chọn chưa đúng
+bảng: Đếm cho đủ ba câu
++ 1. Trả lời thẳng
++ 2. {k:Chi tiết}
++ 3. {k:Chi tiết}
+cam: Bạn cần ba câu cho đủ 15 giây. Đề không có vế hai, nên bạn thêm hai chi tiết.
+
+== n4m | Chọn chi tiết cho đề này
+bảng: Chọn chi tiết
++ How often do you use a bicycle?
++ 1. I use my bicycle almost every day.
+cam: Đây là câu trả lời thẳng. [[I use my bicycle almost every day.]]
+cam nghĩ: Bạn chọn chi tiết nói tiếp câu này nhé.
+
+== n4c | Câu A nói sang ô tô | no | Bạn chọn A
 bảng: Nói tiếp về xe đạp của bạn
 +x Cars are …
 +v I ride it to work {d:because} the traffic is terrible.
 cam: Câu A chuyển sang nói về ô tô. Đề đang hỏi chuyện bạn đi xe đạp. Câu C mới nói tiếp chuyện đó.
 
-== n4b | Câu B nói về xe người khác | no | Bạn chọn B
+== n4d | Câu B nói về xe người khác | no | Bạn chọn B
 bảng: Nói tiếp về xe đạp của bạn
 +x My sister has …
 +v I ride it to work {d:because} the traffic is terrible.
 cam: Câu B chuyển sang xe của người khác. Đề đang hỏi chuyện bạn đi xe đạp. Câu C mới nói tiếp chuyện đó.
 
-== n4c | Câu C nói tiếp đúng chuyện | ok | Bạn chọn C
+== n4e | Câu C nói tiếp đúng chuyện | ok | Bạn chọn C
 bảng: Câu C nói tiếp đúng chuyện
 +v I ride it to work {d:because} the traffic is terrible.
 cam mừng: Đúng rồi. Câu này cho biết vì sao bạn đi xe đạp.
@@ -123,7 +170,7 @@ cam: Câu A có lý do, có cả ví dụ. Nhưng đề hỏi hai điều, câu 
 bảng: Câu B đủ hai vế
 +v What kind of movies: comedies
 +v Who … with: my brother
-cam mừng: Đúng rồi. Câu B đủ hai vế, có thêm lý do và thời gian.
+cam mừng: Đúng rồi. Câu B đủ hai vế. Chi tiết nằm ngay trong hai câu, là lý do và thời gian.
 
 == n5c | Câu C thiếu loại phim | no | Bạn chọn C
 bảng: Câu C thiếu một vế
