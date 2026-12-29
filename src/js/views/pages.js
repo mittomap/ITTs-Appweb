@@ -93,7 +93,9 @@
     const k = Object.keys(st.lessons).filter((id) => (st.lessons[id] || {}).last && on(id)).sort((a, b) => st.lessons[b].last - st.lessons[a].last)[0]; return of(k || ls);
   };
   /* Gói đã mua ứng với một khóa: đúng mã, không thì gói của chặng gốc chưa có bài mà app đang cho học ở khóa này (mua ghi mã gốc, học ở tốc độ Nhanh). Cần hạn, tình trạng gói của một khóa thì hỏi hàm này, không tự so cid */
-  A.goiCua = (cid, L) => { const I = L || (A.account ? A.account().items : []); return I.find((x) => x.cid === cid) || (A.startThay && I.find((x) => A.startThay(x.cid) === cid)) || undefined; };
+  /* Mua lẻ một chặng là mở luôn tốc độ tự học khác của chặng đó, kể cả khi chặng gốc đã có bài: người đang học tốc độ Nhanh không bị khóa lại (lớp có giáo viên thì học phí riêng) */
+  const moTheoGoc = A.moTheoGoc = (x, cid) => { const c = A.findCourse(cid); return !!(c && x && !x.bundle && c.altOf === x.cid && !(A.curClass && A.curClass(c)) && A.courseHasLessons(c)); };
+  A.goiCua = (cid, L) => { const I = L || (A.account ? A.account().items : []); return I.find((x) => x.cid === cid) || (A.startThay && I.find((x) => A.startThay(x.cid) === cid || moTheoGoc(x, cid))) || undefined; };
   A.courseAccess = (cid) => { const it = A.goiCua(cid); if (it && it.left > 0) return 'on'; if (viaAlt(cid)) return 'on'; if (it) return 'exp'; const c = A.findCourse(cid); return c && c.owned ? 'on' : 'none'; };
   /* Có khóa nhịp nhanh cũ còn hạn (altOf) mà khóa đó chưa có bài trên app: mở chặng gốc để có bài học ngay, không để hạn trôi */
   const viaAlt = A.viaAlt = (cid) => !!A.account && A.account().items.some((x) => { const g = x.left > 0 && (A.findCourse(x.cid) || {}).altOf; return g && (g === cid || (A.startThay && A.startThay(g) === cid)) /* chặng gốc chưa có bài thì mở tốc độ Nhanh của chặng đó */ && !A.sessionsOf(x.cid).length; });

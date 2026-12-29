@@ -80,5 +80,12 @@ let fail = 0; const say = (ok, t) => { if (!ok) fail++; console.log((ok ? 'OK  '
   };
   const CU = Date.UTC(2026, 10, 1), MOI = Date.UTC(2026, 11, 30);
   try { await doi('học dở bài cũ', 'aptis-a2ft', ['aa2-1'], CU); await doi('chưa học bài nào', 'aptis-a2', [], CU); await doi('học dở A2→B1', 'aptis-b1ft', ['ab1-1'], CU, '', 'aptis-b1'); await doi('học dở B1→B2', 'aptis-b2ft', ['ab2-1'], CU, '', 'aptis-b2'); await doi('chọn A2→B1, chưa học', 'aptis-b1', [], CU, '', 'aptis-b1'); await doi('tự chọn Bình thường', 'aptis-a2', ['aa2-1'], CU, 'aptis-a2'); await doi('học thử bài cũ, mua sau ngày đổi', 'aptis-a2', ['aa2-1'], MOI); } catch (e) { say(false, 'đổi chương trình APTIS: ' + e.message.split('\n')[0]); }
+  /* 29/12/2026: mua lẻ một chặng VSTEP, bài nằm ở tốc độ Nhanh; sau này Bình thường có bài thì người đang học Nhanh vẫn còn quyền, vẫn theo Nhanh (người duyệt bắt) */
+  try { const c = await b.newContext(), p = await c.newPage(); await p.goto(B);
+    await p.evaluate(() => { localStorage.clear(); localStorage.setItem('itts-tour-off', '1'); sessionStorage.setItem('itts-login', 'u1'); localStorage.setItem('itts-accounts', JSON.stringify([{ id: 'u1', name: 'Lan', phone: '0900000001', pw: 'x' }]));
+      localStorage.setItem('itts-app-v1~uu1', JSON.stringify({ contentRev: 999, ownedCourses: ['vstep-b1'], course: 'vstep-b1', profile: { name: 'Lan', starts: { VSTEP: 'vstep-b1' } }, account: { v2: 1, v3: 1, items: [{ name: 'B1', cid: 'vstep-b1', kind: 'Khóa học', at: Date.now() - 5 * 864e5, months: 6, price: 1, paid: 1 }] } })); });
+    await p.goto('about:blank'); await p.goto(B); await p.waitForFunction(() => window.App && App.curView && App.startOf);
+    const v = await p.evaluate(() => { const A = App, xem = () => [A.courseAccess('vstep-b1ft'), A.startOf('VSTEP'), A.courseAccess('vstep-b1ct'), A.courseAccess('vstep-b2ft')].join(' '), truoc = xem(), cu = A.courseHasLessons; A.courseHasLessons = (c) => (c && c.id === 'vstep-b1') || cu(c); A.applyOwned(); const sau = xem(); A.courseHasLessons = cu; return [truoc, sau]; });
+    say(v[0] === 'on vstep-b1ft none none' && v[1] === v[0], `mua lẻ B1: học Nhanh, Bình thường có bài rồi vẫn giữ (${v.join(' | ')})`); await c.close(); } catch (e) { say(false, 'mua lẻ B1: ' + e.message.split('\n')[0]); }
   await b.close(); console.log(fail ? `\n${fail} lỗi` : '\nTrang khóa: đạt'); process.exit(fail ? 1 : 0);
 })();
