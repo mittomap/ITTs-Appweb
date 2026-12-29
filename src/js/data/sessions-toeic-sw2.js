@@ -6,7 +6,7 @@
   const F = 'assets/toeic/sw2-b2/';
   const BA = { title: 'Ba người đang luyện câu 5, 6', text: ['Diego Ramos, thợ điện: “How often do you go shopping?” I say, “Twice a month.” Then I stop, and there are twelve seconds left. (Tôi nói “Twice a month” rồi dừng, còn dư mười hai giây.)', 'Hana Kobayashi, lập trình viên: When a question has two parts, I answer the first part well. Then I forget the second part. (Khi câu hỏi có hai vế, tôi trả lời tốt vế đầu rồi quên vế sau.)', 'Karim Nasser, đầu bếp: I like telling stories. The question was about my favorite shop, but I talked about my cousin’s new car. (Tôi thích kể chuyện. Đề hỏi về cửa hàng yêu thích, tôi lại nói về xe mới của anh họ.)'] }; /* ba nhân vật ở Phần 1 của handout */
   A.COURSE_SESSIONS['toeic-sw2'] = [
-    { id: 'sw2s2', no: 2, free: '1', title: 'Speaking câu 5, 6: trả lời thẳng và thêm chi tiết', sub: 'Đếm đủ vế, mở đầu bằng chữ của câu hỏi, nói đủ 15 giây', mins: 65,
+    { id: 'sw2s2', no: 2, free: '1', title: 'Speaking câu 5, 6: trả lời thẳng và thêm chi tiết', sub: 'Đếm đủ vế, mở đầu bằng chữ của câu hỏi, nói đủ 15 giây', mins: 70,
       focus: [['Nghe đề', 'Biết câu hỏi loại gì, có mấy vế'], ['Mở đầu', 'Nhắc lại chữ của câu hỏi'], ['15 giây', 'Ba câu: trả lời thẳng, vế còn lại, chi tiết']],
       parts: [
         { key: 'vocab', name: 'Từ vựng', title: 'Tám từ về mua sắm', mins: 7, tips: ['Nhìn ảnh, đọc hai câu tiếng Anh. Câu sau giải thích câu trước.'],
