@@ -1111,7 +1111,9 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     { id: 'de:build', name: 'Viết câu từ gợi ý', text: 'Dùng các từ gợi ý, giữ đúng thứ tự, thêm từ và chia động từ để thành câu hoàn chỉnh.', on: true },
     { id: 'de:viet', name: 'Viết bài', text: 'Đọc đề rồi gõ bài vào ô, app đếm số từ giúp bạn. Có nhiều bài thì chuyển bằng các thẻ phía trên.', on: true },
     { id: 'de:noi', name: 'Nói', text: 'Bấm nút micro để bắt đầu. Có giờ chuẩn bị thì app đếm giờ đó trước. Câu trả lời mẫu hiện sau khi nộp.', on: true },
-    { id: 'part:strategy', name: 'Phần chiến lược', text: 'Đây là mẹo làm bài và cách chia thời gian cho dạng đề này. Đọc xong, bạn áp dụng ngay vào các câu luyện nhé.', on: true }
+    { id: 'part:strategy', name: 'Phần chiến lược', text: 'Đây là mẹo làm bài và cách chia thời gian cho dạng đề này. Đọc xong, bạn áp dụng ngay vào các câu luyện nhé.', on: true },
+    { id: 'part:review', name: 'Phần Ôn tập', text: 'Phần này ôn lại những gì đã học ở các bài trước. Câu nào còn quên, bạn mở lại bài đó xem thêm.', on: true },
+    { id: 'part:production', name: 'Phần Production', text: 'Bạn tự nói hoặc tự viết bằng những gì vừa học, rồi so với bài mẫu và tự chấm.', on: true }
   ];
 
   /* ---------- Đọc cài đặt (có giá trị dự phòng nếu bản nháp thiếu hoặc sai) ---------- */
