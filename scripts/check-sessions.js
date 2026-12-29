@@ -75,7 +75,7 @@ function pageErr(pg, listen) {
   if (K === 'speak') { if (blank(pg.q)) e.push('chưa có câu hỏi'); if (!(pg.lim > 0)) e.push('thiếu thời gian nói lim'); if (blank(pg.sample)) e.push('thiếu bài mẫu'); if (!(pg.checks || []).length) e.push('thiếu tiêu chí tự chấm'); }
   if (K === 'write') { if (blank(pg.prompt)) e.push('chưa có đề bài'); if (!(pg.min > 0)) e.push('thiếu số từ tối thiểu min'); if (blank(pg.sample)) e.push('thiếu bài mẫu'); if (!(pg.checks || []).length) e.push('thiếu tiêu chí tự chấm'); }
   if (pg.pic && !PICS.includes(pg.pic)) e.push('tranh "' + pg.pic + '" không có trong bộ tranh (' + PICS.join(', ') + ')');
-  if (listen && (K === 'mc') && blank(pg.audio) && blank(pg.passage && pg.passage.text)) e.push('câu nghe thiếu lời đọc (audio)');
+  if (listen && !pg.doc /* doc: 1 = câu hỏi về cách làm bài Nghe, chỉ đọc chữ, không có tiếng */ && (K === 'mc') && blank(pg.audio) && blank(pg.passage && pg.passage.text)) e.push('câu nghe thiếu lời đọc (audio)');
   if (pg.passage && (!Array.isArray(pg.passage.text) || !pg.passage.text.length)) e.push('đoạn đọc passage.text phải là mảng đoạn');
   return e;
 }
@@ -101,6 +101,9 @@ function checkCourse(label, list) {
         n++;
         const listen = /listening|nghe/i.test(pg.instr || '') || (listenPart && pg.kind === 'mc' && !pg.passage);
         pageErr(pg, listen).forEach((m) => (S.src === 'olms' && SOFT.test(m) ? warns : errs).push(`${wp} · HĐ ${gi + 1}: ${m}`));
+        /* App không giữ bản ghi sau khi đóng trang: bài không được bảo mở lại bản ghi của bài khác */
+        if (/[Mm]ở (lại )?bản ghi[^.]{0,60}(Bài|Buổi) \d|[Nn]ghe lại bản ghi (của|ở) (Bài|Buổi)/.test((JSON.stringify(pg) + (gi ? '' : JSON.stringify(P.tips || ''))).replace(/\*\*/g, ''))) errs.push(`${wp} · HĐ ${gi + 1}: bảo mở bản ghi cũ, app không giữ bản ghi (docs/06)`);
+        if (pg.kind === 'seq') { const I = (pg.items || []).map((x) => String(x).toLowerCase().replace(/[^a-z ]/g, '').trim()); I.forEach((x, i) => I.forEach((y, j) => { if (i !== j && y.split(' ').length > 4 && x.includes(y.replace(/^(so|then) /, ''))) errs.push(`${wp} · HĐ ${gi + 1}: câu ${j + 1} lặp ý câu ${i + 1}`); })); }
       });
     });
   });

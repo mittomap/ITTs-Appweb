@@ -98,7 +98,7 @@
   A.goiCua = (cid, L) => { const I = L || (A.account ? A.account().items : []); return I.find((x) => x.cid === cid) || (A.startThay && I.find((x) => A.startThay(x.cid) === cid || moTheoGoc(x, cid))) || undefined; };
   A.courseAccess = (cid) => { const it = A.goiCua(cid); if (it && it.left > 0) return 'on'; if (viaAlt(cid)) return 'on'; if (it) return 'exp'; const c = A.findCourse(cid); return c && c.owned ? 'on' : 'none'; };
   /* Có khóa nhịp nhanh cũ còn hạn (altOf) mà khóa đó chưa có bài trên app: mở chặng gốc để có bài học ngay, không để hạn trôi */
-  const viaAlt = A.viaAlt = (cid) => !!A.account && A.account().items.some((x) => { const g = x.left > 0 && (A.findCourse(x.cid) || {}).altOf; return g && (g === cid || (A.startThay && A.startThay(g) === cid)) /* chặng gốc chưa có bài thì mở tốc độ Nhanh của chặng đó */ && !A.sessionsOf(x.cid).length; });
+  const viaAlt = A.viaAlt = (cid) => !!A.account && A.account().items.some((x) => { const g = x.left > 0 && (A.findCourse(x.cid) || {}).altOf; return g && (g === cid || (A.startThay && A.startThay(g) === cid)) /* chặng gốc chưa có bài thì mở tốc độ Nhanh của chặng đó */ && (!A.sessionsOf(x.cid).length || (A.curClass && A.curClass(A.findCourse(x.cid)))) /* lớp Cấp tốc có bài từ 29/12/2026: người đã mua lớp vẫn giữ quyền học chặng gốc như trước */; });
   /* Buổi có free = '1' (trình soạn › Thông tin buổi › Ai được học): mở cho mọi người, không cần mua khóa hay học theo thứ tự. Đang dùng cho 3 buổi mẫu TOEIC 450 */
   A.sesForAll = (sid) => { const c = A.courseOfSession ? A.courseOfSession(sid) : '', x = c && A.sessionsOf(c).find((y) => y.id === sid); return !!(x && +x.free); };
   A.sessionOpen = (cid, sid) => {
