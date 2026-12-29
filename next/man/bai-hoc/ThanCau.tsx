@@ -30,11 +30,19 @@ function ONghe({ M, q, doc, ten, children }: O & { doc: string; ten: string; chi
     loi = file ? q.script || '' : doc,
     khoa = !children && !G.checked && q.kind !== 'speak' && A.tts.ok && !G.showScript /* bài nghe có câu hỏi: kiểm tra xong mới xem được lời thoại */,
     hien = children ? !G.hideDlg : G.showScript;
+  /* Đề bảo tự viết rồi mới nghe để kiểm tra (đoạn nghe đọc luôn đáp án): chấm xong mới hiện nút nghe */
+  const sau = !G.checked && ['fill', 'open', 'order'].includes(q.kind) && /nghe (để )?kiểm tra/i.test([q.p, q.s, q.instr].join(' '));
   /* Nghe dở rồi quay lại: thanh tua hiện lại đúng chỗ. Đang phát thì util.js tự gắn thanh tua vào khung này */
   useLayoutEffect(() => {
     const n = o.current!;
-    if (file && !n.querySelector('.au-seek')) n.insertAdjacentHTML('beforeend', A.tts.seekHTML(doc));
-  }, [file, doc]);
+    if (file && !sau && !n.querySelector('.au-seek')) n.insertAdjacentHTML('beforeend', A.tts.seekHTML(doc));
+  }, [file, doc, sau]);
+  if (sau)
+    return (
+      <p className="muted">
+        {chu('lsNgheSau', 'Bạn viết xong, bấm Kiểm tra thì nút nghe hiện ở đây.')}
+      </p>
+    );
   return (
     <>
       <div className="audio" ref={o}>

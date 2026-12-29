@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu ae5b4c2f15b12806 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu a763498b8d6dbb05 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -4527,9 +4527,9 @@
               }
             )
           ] }),
-          Qt.APP_URL ? null : /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "flex items-center gap-2 text-[13.5px] font-semibold text-ink2 ml-auto cursor-pointer whitespace-nowrap [&_input]:w-4 [&_input]:h-4 [&_input]:[accent-color:var(--red)] max-640:[&_span:not(.qtr-s-m)]:hidden", "data-tour-at": "preview", title: "Bật để app trên máy này dùng bản nháp", children: [
+          Qt.APP_URL ? null : /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "flex items-center gap-2 text-[13.5px] font-semibold text-ink2 ml-auto cursor-pointer whitespace-nowrap [&_input]:w-4 [&_input]:h-4 [&_input]:[accent-color:var(--red)]", "data-tour-at": "preview", title: "Bật để app trên máy này dùng bản nháp", children: [
             /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(O, { type: "checkbox", "data-a": "preview", checked: !!(localStorage.getItem(Qt.PK) !== "0") }),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: "Xem trước bản nháp" }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "max-640:hidden", children: "Xem trước bản nháp" }),
             /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "hidden max-640:inline", children: "Bản nháp" })
           ] }),
           Qt.draftKeys().length ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("a", { className: "qtr-btn pri", href: Qt.secHref("publish"), title: "Nội dung đã lưu nháp, học viên chưa thấy. Bấm để xem các bước đưa lên app", children: [

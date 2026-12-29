@@ -51,7 +51,7 @@
     if ('VSTEP_SESSIONS' in o) o.VSTEP_SESSIONS = f(o.VSTEP_SESSIONS, G.VSTEP_SESSIONS);
     GON.forEach((k) => { if (k in o) o[k] = f(o[k], G[k]); }); /* topic, bài chép, đề thi thử: cũng chỉ cất mục đã sửa */
     if (isA(o.PRACTICE) && o.PRACTICE.some((t) => t && t._ol)) o.PRACTICE = o.PRACTICE.filter((t) => !(t && t._ol)); /* đề trích từ Thi thử: app tự dựng (de-luyen.js), không cất */
-    if (isO(o.COURSE_SESSIONS)) { const C = o.COURSE_SESSIONS, g = G.COURSE_SESSIONS || {}, r = {}; Object.keys(C).forEach((k) => { const v = f(C[k], g[k]); if (v !== undefined) r[k] = v; }); o.COURSE_SESSIONS = r; }
+    if (isO(o.COURSE_SESSIONS)) { const C = o.COURSE_SESSIONS, g = G.COURSE_SESSIONS || {}, r = {}; Object.keys(C).forEach((k) => { const v = f(C[k], g[k]); if (v !== undefined) r[k] = v; }); if (f === moL) Object.keys(g).forEach((k) => { if (!(k in r)) r[k] = g[k]; }); /* khóa thêm sau khi cất nháp (vd ba chặng VSTEP Bình thường 30/12/2026): lấy bản gốc, không để trống */ o.COURSE_SESSIONS = r; }
     return o; };
   /* 29/12/2026: 24, 27, 30 bài OLMS của ba chặng VSTEP chuyển sang tốc độ Nhanh, mã khóa thêm đuôi ft. Nháp, bản xuất bản lưu trước ngày đó còn mã cũ thì đổi theo;
      mã gốc (tốc độ Bình thường, 36 bài) tự điền từ bản gốc ở contentFill. Khóa mới có trong bản lưu rồi thì thôi */

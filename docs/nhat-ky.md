@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 30/12/2026
 
+- [app] **VSTEP Bình thường đủ bài cả ba chặng, 108 bài** (Team academic yêu cầu): `sessions-vstep-{a2,b1,b2}.js`, 508 file nghe mới ở `assets/vstep/`, 87 file tạo bằng Voice1 cho A2→B1, mọi thẻ từ có hình, mọi câu nghe có lời thoại. Người đang học dở tốc độ Nhanh giữ nguyên chương trình. Tiến độ hiện chặng chưa học theo đúng tốc độ của lộ trình (`motTocDo` ở pages.js); bản nháp admin cất trước ngày này vẫn thấy bài mới (`content.js`). docs/06 mục VSTEP, tốc độ Bình thường.
 - [app] **VSTEP Nhanh đủ 4 giờ mỗi bài, cả 3 chặng, 81 bài** (Team academic yêu cầu): thêm phần Luyện thêm cuối bài, giờ cả chặng 96, 108, 120. Tư vấn gần ngày thi giờ gợi ý Cấp tốc. Lịch cập nhật OLMS giữ nguyên phần thêm. Trả lời lại tư vấn mà chỉ khác tốc độ thì không hỏi lại chặng. docs/02, docs/06. Trang app nặng khoảng 912 MB, qua ngưỡng 900 tự đặt (tối đa 1024): cần chuyển `assets/olms/` sang kho riêng trước khi thêm nhiều file nghe.
 
 ## 29/12/2026
