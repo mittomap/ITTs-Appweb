@@ -6,6 +6,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 - **APTIS A1→A2 Bình thường có 12/36 bài:** Bài 4 tới 12 lấy từ bộ soạn trên máy của Team academic, đủ file nghe, hình flashcard. docs/06.
 - **Các câu nghe chung một đoạn nằm chung một màn, mọi khóa:** thanh nghe đứng yên, một nút Kiểm tra, chấm xong mở lời thoại. Ngoại lệ duy nhất của nguyên tắc một câu mỗi màn: docs/10 mục 57.
+- **Bỏ nút bấm vào thử ở màn đăng nhập** app và trang quản trị, kèm nút điền thử ở thẻ Tạo tài khoản. Tài khoản `demo`, `admin` vẫn dùng được khi gõ tay. Cổng Mentor còn dòng mã dùng thử.
 
 ## 28/12/2026
 
