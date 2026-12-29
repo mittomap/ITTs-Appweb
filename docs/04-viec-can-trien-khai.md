@@ -76,7 +76,7 @@ Anh dặn 28/12/2026: "nhớ lưu lại chỗ này để khi có đủ khung ch�
 | APTIS | A1 lên A2 | Bình thường | Đủ 36 bài | 36 | 108 |
 | APTIS | A1 lên A2 | Nhanh | Đủ 24 bài | 24 | 48 (số bài nhân giờ chung) |
 | APTIS | A1 lên A2 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
-| APTIS | A2 lên B1 | Bình thường | Có 0/36 bài | 36 | 108 |
+| APTIS | A2 lên B1 | Bình thường | Đủ 36 bài | 36 | 108 |
 | APTIS | A2 lên B1 | Nhanh | Đủ 24 bài | 24 | 48 (số bài nhân giờ chung) |
 | APTIS | A2 lên B1 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
 | APTIS | B1 lên B2 | Bình thường | Có 0/36 bài | 36 | 108 |
