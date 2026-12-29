@@ -476,7 +476,7 @@ export function ThanCau({ M, q }: O) {
   if (q.kind === 'tvideo' && A.tv && !c) return <KhungVideo M={M} />;
   if (q.kind === 'tvideo') return <KhungCau {...vo} lan={0} h={A.qt.body(q, M.X(), { checked: c })} />;
   if (q.kind === 'passage')
-    return <KhungCau {...vo} lan={0} h={A.qt.body(q, M.X(), { checked: c, khoaSc: !M.xongHD(), gon: true, noTitle: true, key: M.khoaDoc(), loa: M.loa })} />;
+    return <KhungCau {...vo} lan={0} h={A.qt.body(q, M.X(), { checked: c, khoaSc: !M.xongHD(), gon: !q._gom, noTitle: true, key: M.khoaDoc(), loa: M.loa })} />;
   if (coQT(q.kind)) {
     const o = M.soan(q);
     return (

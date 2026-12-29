@@ -39,8 +39,9 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | Mở tiếp chỗ đang dở (`toiChoDangDo`), Nối cặp (`G.mp`) ở `next/man/bai-hoc/may.ts`, đơn vị đếm (`donVi`) ở `PhanHoi.tsx` | Bài kiểm `scripts/hoc-test.js` |
 | `dialog.js` (`A.backLayer`) | Nút Quay lại chỉ đóng hộp thoại, tour, ngăn sổ tay đang mở |
 | `rich.js` | Bài giảng dạng chữ (`A.rich`: tiêu đề, gạch đầu dòng, bảng) cho trang `passage` có `plain` |
-| `qt.js` › `passage()` | Vẽ bài đọc, bài nghe và câu hỏi của nó. Màn học đưa vào từng câu một (`mot()` ở `next/man/bai-hoc/may.ts`), Thi thử và Luyện tập đưa cả bộ |
+| `qt.js` › `passage()` | Vẽ bài đọc, bài nghe và câu hỏi của nó. Màn học đưa vào từng câu một (`mot()` ở `next/man/bai-hoc/may.ts`), các câu nghe chung một đoạn thì đưa cả nhóm (`nhom()`), Thi thử và Luyện tập đưa cả bộ |
 | Một câu mỗi màn (NGUYÊN TẮC CỨNG, docs/10 mục 57) | `next/man/bai-hoc/may.ts`: `si`, `keCau`, `ttCau`; `util.js`: `A.nhieuCau`, `A.soMan`, `A.manXong`, `A.sttMan`; kiểm `scripts/mot-cau-test.js` |
+| Các câu nghe chung một đoạn: chung một màn, chấm một lượt, lời thoại (docs/10 mục 57) | `util.js`: `A.gomNghe`; `may.ts`: `gom`, `nhom`, `xongNhom`, `napNhom`; `qt.js` › `passage()` (`_gom`, `thoai`); kiểm `scripts/nghe-chung-test.js` |
 | `qt-them.js` | 8 dạng thêm theo OLMS (`tn, lm, tb, lb, seq, mw, pic, rd`), cắm vào `qt.js` qua `A.qt.ext`, class `qx-`; soạn ở `src/admin/qt-them.js`; kiểm `scripts/qt-them-test.js`. Thêm dạng mới thì thêm vào file này |
 | `soan-noi.js` | Chỗ soạn bài trước khi nói (`A.sn`, class `sn-`) cho Luyện nói, Tả tranh, Luyện tập nói không Bộ đếm; link câu mẫu `#/cau-mau` (`A.views.demoQ`). Đặc tả: docs/13; kiểm `scripts/soan-noi-test.js` |
 | Loại phần `qt` (đánh số ở `views/mock-a2.js`, vẽ ở `TheQT` trong `next/man/thi-thu/ThiNhieuPhan.tsx`) | Dạng câu khác trong Thi thử APTIS. Chấm từng phần: docs/02 mục 5d, hàm `A.qt.points`, `A.resPts`, `A.setPts`; kiểm `scripts/cham-diem-test.js` |

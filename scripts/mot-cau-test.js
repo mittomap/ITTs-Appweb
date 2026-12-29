@@ -1,5 +1,5 @@
-/* Màn học LUÔN một câu mỗi màn (nguyên tắc cứng của anh, 23/12/2026; docs/10 mục 57).
-   Mở từng câu của mọi bài học, mọi khóa ngay trong trình duyệt: màn nào có từ 2 câu là trượt. Sau đó bấm thử như học viên ở bài đọc, bài nghe nhiều câu:
+/* Màn học một câu mỗi màn (nguyên tắc cứng của anh, 23/12/2026; docs/10 mục 57); riêng các câu nghe chung một đoạn thì đủ cả nhóm trên một màn (anh chốt 29/12/2026, đi kỹ hơn: nghe-chung-test.js).
+   Mở từng câu của mọi bài học, mọi khóa ngay trong trình duyệt: màn nào có từ 2 câu mà không phải nhóm nghe chung là trượt. Sau đó bấm thử như học viên ở bài đọc, bài nghe nhiều câu:
    chấm từng câu, thoát ra vào lại, làm lại câu sai, tiến độ cũ (trước 23/12) còn nguyên.
    Chạy: python3 scripts/may-chu.py & node scripts/mot-cau-test.js [mã khóa] (~2 phút) */
 const { chromium } = require('./chu-thuong.js');
@@ -23,7 +23,7 @@ let bad = 0; const ok = (c, t, x) => { if (!c) { bad++; console.log('✗', t, x 
           if (J.length > 0 && J.length !== nq) out.loi.push(`${s.id} phần ${pi + 1}: ${J.length} ô, ${nq} câu`); out.cau += nq;
           for (const j of J.length ? J : [`${pi}:0:0`]) {
             if (J.length) bam(j); out.man++; const z = d.querySelector('.card.quiz'), n = z ? z.querySelectorAll('.eq').length : -1, o = z ? z.querySelectorAll('.opts').length : 0, nut = z ? z.querySelectorAll('[data-act=check]').length : 0, so = z ? z.querySelectorAll('.rl-navw').length : 0;
-            if (n < 0 || n > 1 || o > 1 || nut > 1 || so) out.loi.push(`${s.id} phần ${pi + 1} ${j}: ${n} câu, ${o} bộ lựa chọn, ${nut} nút`);
+            const [, gi] = j.split(':'), F = s.parts[pi].pages[+gi], nhom = App.gomNghe(F) ? F.qs.length : 0; if (nhom ? n !== nhom || nut !== 1 || so : n < 0 || n > 1 || o > 1 || nut > 1 || so) out.loi.push(`${s.id} phần ${pi + 1} ${j}: ${n} câu, ${o} bộ lựa chọn, ${nut} nút`);
           }
           v.unmount(); App.store.get().lessons = {};
         }

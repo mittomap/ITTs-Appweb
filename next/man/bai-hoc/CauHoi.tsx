@@ -118,7 +118,7 @@ function loiBe(M: MayBaiHoc, q: Cau, nM: number, coMeo: boolean): string {
     p = M.phan,
     ps = M.PS(),
     dt = laDienThoai(),
-    khoa = L.part + ':' + ps.qi + '.' + M.si();
+    khoa = L.part + ':' + ps.qi + '.' + (q._gom ? 'g' : M.si());
   if (M.G.checked) return (M.loiBe.k === khoa && M.loiBe.h) || ''; /* chấm xong giữ nguyên lời bé */
   let h = '';
   if (!(coMeo || ps.again || ps.redo || L.redoN)) {
@@ -156,14 +156,18 @@ export function CauHoi({ M }: { M: MayBaiHoc }) {
     F = M.hd(),
     C = M.cacMan(),
     T = C.length,
-    nM = C.findIndex(([gi, i]) => gi === ps.qi && i === M.si()) + 1,
+    { dau: nM, chu: soCau } = M.soMan(),
+    viTri = `${soCau}/${T}` /* nhóm câu nghe chung: 1–7/10 */,
     pct = Math.round(((T - M.conMan()) / T) * 100),
     dt = laDienThoai(),
-    con = q.kind === 'passage' ? (q.qs || [])[0] : null; /* câu đang làm: nhãn, mẹo ghi dạng của chính câu đó */
+    con = q.kind === 'passage' ? (q.qs || [])[0] : null, /* câu đang làm: nhãn, mẹo ghi dạng của chính câu đó */
+    lan = !!q._gom && q.qs!.some((x) => x.kind !== con!.kind); /* nhóm nghe chung có nhiều dạng: tên dạng ghi ở từng câu */
   const nhan =
     q.kind === 'mw'
       ? chu('lsWriteTag', 'Bài viết')
-      : con
+      : lan
+        ? chu('lsNgheT', 'Bài nghe')
+        : con
         ? A.qt.name(con.kind)
         : q.type || (q.kind === 'passage' ? (q.plain ? A.qt.tenGiang(q) : chu('lsRich', 'Bài đọc')) : (DANG[q.kind] || [q.kind])[0]);
   const loi =
@@ -175,7 +179,7 @@ export function CauHoi({ M }: { M: MayBaiHoc }) {
         (q._len && q.kind === 'passage' ? q.qs![0].p : '') ||
         (q.kind === 'passage' && (q.text || []).length ? chu('lsReadAsk', 'Bạn đọc bài rồi trả lời các câu hỏi.') : '') ||
         q.title ||
-        (q.kind === 'passage' ? chu('lsSetAsk', 'Làm câu sau.') : '')) || '';
+        (q._gom ? chu('lsNgheAsk', 'Nghe rồi trả lời các câu bên dưới.') : q.kind === 'passage' ? chu('lsSetAsk', 'Làm câu sau.') : '')) || '';
   const [de, ghi] = A.deBai(A.qt.boHinhT(loi)) /* câu lệnh / khung từ, ví dụ, gợi ý */,
     phu = (t: string): ReactNode => {
       const [x, y] = A.deBai(t);
@@ -198,16 +202,17 @@ export function CauHoi({ M }: { M: MayBaiHoc }) {
   const hk = con ? con.kind : q.kind,
     nhanDang = (
       <>
-        <span className={'tag up ' + (DANG[hk] || ['', 't-gray'])[1]}>{nhan}</span>
-        {A.hintBtn && hk ? <Html h={A.hintBtn('kind:' + hk)} /> : null}
-        {A.docChon.coThe(p, q) ? <CongTacDoc xong={M.veBai} /> : null}
+        <span className={'tag up ' + (lan ? 't-blu' : (DANG[hk] || ['', 't-gray'])[1])}>{nhan}</span>
+        {A.hintBtn && hk && !lan ? <Html h={A.hintBtn('kind:' + hk)} /> : null}
+        {(q._gom ? q.qs!.some((x) => A.docChon.coThe(p, { ...q, qs: [x] })) : A.docChon.coThe(p, q)) ? <CongTacDoc xong={M.veBai} /> : null}
       </>
     );
   let lai: ReactNode = null;
-  if (L.redoN) lai = <span className="tag t-amb q-redo">{'Làm lại câu sai' + (L.redoT! > 1 ? ` ${L.redoI}/${L.redoT}` : '')}</span>;
+  const dai = (a: number) => (q._gom && q.qs!.length > 1 ? `${a}–${a + q.qs!.length - 1}` : String(a));
+  if (L.redoN) lai = <span className="tag t-amb q-redo">{'Làm lại câu sai' + (L.redoT! > 1 ? ` ${dai(L.redoI || 1)}/${L.redoT}` : '')}</span>;
   else if (ps.redo && ps.redo.includes(ps.qi)) {
     const D = ps.redo.flatMap((gi) => M.dsCau(gi).map((i) => gi + '.' + i));
-    lai = <span className="tag t-amb q-redo">{'Làm lại câu sai' + (D.length > 1 ? ` ${D.indexOf(ps.qi + '.' + M.si()) + 1}/${D.length}` : '')}</span>;
+    lai = <span className="tag t-amb q-redo">{'Làm lại câu sai' + (D.length > 1 ? ` ${dai(D.indexOf(ps.qi + '.' + M.dsCau(ps.qi)[q._gom ? 0 : M.dsCau(ps.qi).indexOf(M.si())]) + 1)}/${D.length}` : '')}</span>;
   }
   const chinh = CID === A.MAIN_COURSE,
     nutPhu = (
@@ -247,14 +252,14 @@ export function CauHoi({ M }: { M: MayBaiHoc }) {
             data-tour-at={M.moSo ? undefined : 'lesson-prog'}
             data-act="sqs"
             aria-expanded={M.moSo}
-            aria-label={chu('lsProgAria', 'Câu {i} trên {n}, bấm để chọn câu khác').replace('{i}', String(nM)).replace('{n}', String(T))}
+            aria-label={chu('lsProgAria', 'Câu {i} trên {n}, bấm để chọn câu khác').replace('{i}', soCau.replace('–', ' đến ')).replace('{n}', String(T))}
             onClick={M.batDaySo}
           >
-            {`${nM}/${T}`}
+            {viTri}
             <MuiXuong />
           </button>
         ) : T > 1 ? (
-          <span className="stat">{`${nM}/${T}`}</span>
+          <span className="stat">{viTri}</span>
         ) : null}
         {ps.streak > 1 ? (
           <span key={ps.streak} className={'stat q-fire' + (G.pop ? ' pop' : '')} style={{ color: 'var(--org)' }}>

@@ -642,14 +642,16 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Chấm xong thì câu hỏi và lựa chọn ở nguyên chỗ, kết quả hiện thêm bên dưới. Thứ không còn dùng (Bấm giờ) thì ẩn mà giữ chỗ. Nút hiện thêm ở thanh đầu trang không được làm thanh đó cao lên.
 - Máy kiểm: `scripts/bam-test.js`.
 
-## 57. NGUYÊN TẮC CỨNG: màn học luôn một câu mỗi màn (23/12/2026, anh: "cách học của app này, luôn là 1 câu mỗi màn")
+## 57. NGUYÊN TẮC CỨNG: màn học một câu mỗi màn, trừ các câu nghe chung một đoạn (23/12/2026, anh: "cách học của app này, luôn là 1 câu mỗi màn"; phần nghe chung chốt 29/12/2026)
 
-- **Mọi khóa, mọi dạng câu, mọi bài kéo về sau này:** mỗi màn đúng một câu, chấm và giải thích ngay câu đó rồi mới sang câu kế, đi từng bước nhỏ như OLMS. Không gom câu để giảm số lượng. Đổi điều này phải hỏi anh. (Thay cho cách gộp câu nghe lẻ chiều 23/12.)
-- **Bài đọc, bài giảng, bài nghe có nhiều câu:** bài vẫn ở cạnh từng câu (máy tính: cột trái; điện thoại: thẻ Bài đọc / Câu hỏi; nghe: nút phát đứng trên câu). Bài mới thì điện thoại mở thẻ bài đọc trước, câu sau của cùng bài thì ở luôn thẻ câu hỏi. Lời thoại mở khi mọi câu của đoạn nghe đã chấm.
+- **Ngoại lệ duy nhất, áp cho mọi khóa** (Team academic chọn trên thẻ 29/12/2026: "câu nào sử dụng chung audio thì hiển thị chung 1 card để dễ làm", "chèn lời thoại script vào"): các câu của một bài mẹ có `audio` (`A.gomNghe`) nằm chung một màn, vì đoạn nghe chạy liền, học viên phải thấy đủ câu trong lúc nghe. Thanh nghe đứng yên ở trên, các câu xếp bên dưới, một nút Kiểm tra cho cả nhóm, làm đủ mới bấm được. Chấm xong: kết quả và lời giải nằm dưới từng câu, lời thoại mở sẵn có tên người nói và đánh dấu chỗ chứa đáp án, bấm ẩn được (máy tính: cột trái; điện thoại: khung ngắn dưới thanh nghe, cuộn trong khung). Màn đã có bài đọc thì lời thoại để học viên tự mở. Bài vừa đọc vừa nghe trên điện thoại: nút nghe có ở cả thẻ Câu hỏi. Làm lại câu sai thì chỉ hiện các câu sai, còn một câu thì vẽ như câu lẻ; bỏ ngang lượt làm lại thì kết quả cũ còn nguyên. Đếm câu, tiến độ, Sổ câu sai vẫn tính từng câu. Kiểm: `scripts/nghe-chung-test.js`.
+
+- **Mọi khóa, mọi dạng câu khác, mọi bài kéo về sau này:** mỗi màn đúng một câu, chấm và giải thích ngay câu đó rồi mới sang câu kế, đi từng bước nhỏ như OLMS. Không gom câu để giảm số lượng. Đổi điều này phải hỏi anh. (Thay cho cách gộp câu nghe lẻ chiều 23/12.)
+- **Bài đọc, bài giảng có nhiều câu:** bài vẫn ở cạnh từng câu (máy tính: cột trái; điện thoại: thẻ Bài đọc / Câu hỏi). Bài mới thì điện thoại mở thẻ bài đọc trước, câu sau của cùng bài thì ở luôn thẻ câu hỏi.
 - **Một câu có nhiều ô trống, nhiều cặp nối** vẫn là một câu, theo đúng cách OLMS tách.
 - **Con số cho học viên:** trong một phần thì đếm câu ("4/21"); cả bài học thì đếm phần ("Xong 2/12 phần"), không hiện tổng mấy trăm câu của bài. Số trên ô, ở Sổ câu sai và ở admin là cùng một số (`A.sttMan`).
 - **Không áp dụng:** Thi thử và đề Luyện tập giữ đúng dạng đề thi thật.
-- Làm ở `next/man/bai-hoc/may.ts` (`mot`, `si`, `keCau`, `ttCau`); dữ liệu vẫn giữ bài và các câu của nó chung một chỗ (`passage` có `qs`). Kiểm: `node scripts/mot-cau-test.js` mở từng câu của mọi bài, mọi khóa, có màn hai câu là trượt; smoke-test tự gọi nên không đẩy lên được.
+- Làm ở `next/man/bai-hoc/may.ts` (`mot`, `si`, `keCau`, `ttCau`); dữ liệu vẫn giữ bài và các câu của nó chung một chỗ (`passage` có `qs`). Kiểm: `node scripts/mot-cau-test.js` mở từng câu của mọi bài, mọi khóa, có màn hai câu mà không phải nhóm nghe chung là trượt; smoke-test tự gọi nên không đẩy lên được.
 
 ## 58. Khối nào cũng phải hỏi: loại học viên này có dùng tới không (23/12/2026, anh: "hiển thị rất nhiều thứ", "thấy gì, ko thấy gì... phải cân nhắc kỹ cho logic")
 

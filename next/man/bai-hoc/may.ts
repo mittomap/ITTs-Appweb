@@ -4,9 +4,10 @@ import { May } from '../nen/may';
 import type { BuoiHoc, Cau, Lam, LamBuoi, LamPhan, LamXem, TrangThaiCau } from './kieu';
 
 /* Máy trạng thái của màn học một buổi: đang ở phần nào, câu nào, chấm, lưu, ôn câu sai, làm lại phần, ghi âm, bấm giờ.
-   MỖI MÀN ĐÚNG MỘT CÂU (nguyên tắc cứng, docs/10 mục 57). Dữ liệu giữ bài đọc, bài nghe chung một chỗ với các câu của nó (một hoạt động, ps.qi);
+   MỖI MÀN ĐÚNG MỘT CÂU (nguyên tắc cứng, docs/10 mục 57), trừ các câu nghe chung một đoạn: để chung một màn, chấm một lượt (A.gomNghe, gom()). Dữ liệu giữ bài đọc, bài nghe chung một chỗ với các câu của nó (một hoạt động, ps.qi);
    màn học đi từng câu trong đó (ps.si = số thứ tự câu trong hoạt động), bài đọc và nút nghe vẫn ở cạnh từng câu. Kiểm: scripts/mot-cau-test.js */
 const { norm, store } = A;
+type CauNhom = { i: number; ok: boolean; y: { r: number; n: number }; s: NonNullable<LamXem['sub']>[number] };
 export const EPS = 1e-9; /* cộng phân số của câu đúng một phần có thể lệch vài phần tỷ */
 /* Điện thoại gộp còn hai hàng trên câu hỏi, cùng mốc với CSS */
 export const laDienThoai = () => innerWidth <= 640;
@@ -127,6 +128,7 @@ export class MayBaiHoc extends May {
   loiBe: { k?: string; h?: string } = {}; /* lời bé của câu đang mở, giữ lại sau khi chấm: bỏ đi thì cả câu hỏi nhảy lên */
   private lenDau = false;
   private y = 0;
+  private nhay: number | null = null; /* bấm số một câu của nhóm nghe chung: cuộn tới câu đó; vừa chấm cả nhóm (-1): cuộn về thanh nghe, lời thoại và câu đầu */
   private giuY = false; /* vẽ lại vì một nút trong trang: trang đứng yên chỗ đang cuộn */
   private yCu = 0;
   private thuGon = false;
@@ -209,20 +211,42 @@ export class MayBaiHoc extends May {
       _len: khongDe && !!goc.p && !/^\s*\(/.test(goc.p),
     };
   }
+  /* Hoạt động đang mở là các câu nghe chung một đoạn: cả nhóm một màn. Làm lại mà chỉ còn một câu sai thì vẽ như câu lẻ */
+  gom() {
+    return this.L.part < this.NP && A.gomNghe(this.hd()) && this.dsCau(this.PS().qi).length > 1;
+  }
+  /* Cả nhóm câu nghe chung, vẽ thành một màn. _st: số thứ tự từng câu trong phần */
+  private nhom(q: Cau, D: number[]): Cau {
+    const gi = this.phan.pages.indexOf(q);
+    return { ...q, qs: D.map((i) => q.qs![i]), _gom: true, _n: q.qs!.length, _st: D.map((i) => A.sttMan(this.phan, gi, i)) };
+  }
+  /* Số các câu của màn đang mở trong phần: "4", "1–7"; làm lại câu sai thì có thể "2, 5" */
+  soMan(): { dau: number; chu: string } {
+    const gi = this.PS().qi,
+      D = (this.gom() ? this.dsCau(gi) : [this.si()]).map((i) => A.sttMan(this.phan, gi, i)),
+      a = D[0],
+      b = D[D.length - 1];
+    return { dau: a, chu: D.length < 2 ? String(a) : b - a === D.length - 1 ? `${a}–${b}` : D.join(', ') };
+  }
   /* Câu đang mở; ở màn hết phần, cuối bài thì không có */
   cau(): Cau {
     const q = this.hd();
     if (!A.nhieuCau(q)) return q;
-    const k = this.L.part + ':' + this.PS().qi + ':' + this.si();
-    if (!this.motCu || this.motCu.k !== k || this.motCu.q !== q) this.motCu = { k, q, v: this.mot(q, this.si()) };
+    const D = this.gom() ? this.dsCau(this.PS().qi) : null,
+      k = this.L.part + ':' + this.PS().qi + ':' + (D ? D.join() : this.si());
+    if (!this.motCu || this.motCu.k !== k || this.motCu.q !== q) this.motCu = { k, q, v: D ? this.nhom(q, D) : this.mot(q, this.si()) };
     return this.motCu.v;
   }
   coCau() {
     return this.L.part < this.NP && !!this.cau();
   }
-  /* Chỗ giữ bài làm của câu đang mở: "phần:hoạt động" hoặc "phần:hoạt động.câu" */
+  /* Chỗ giữ bài làm của câu đang mở: "phần:hoạt động" hoặc "phần:hoạt động.câu"; nhóm câu nghe chung: ".g" (làm dở; chấm rồi thì vẫn ghi từng câu) */
   khoaCau() {
     const gi = this.PS().qi;
+    if (this.gom()) {
+      const D = this.dsCau(gi);
+      return this.L.part + ':' + gi + '.g' + (D.length < this.hd(gi).qs!.length ? D.join('-') : '');
+    }
     return this.L.part + ':' + gi + (this.L.part < this.NP && A.nhieuCau(this.hd(gi)) ? '.' + this.si() : '');
   }
   /* Bài đọc: thẻ đang mở trên điện thoại giữ qua các câu cùng bài */
@@ -255,10 +279,11 @@ export class MayBaiHoc extends May {
   }
   /* Chỗ của câu đang mở, để người soạn và Mentor tìm thấy: cùng số với dãy ô học viên thấy */
   choCau() {
-    return `Câu ${A.sttMan(this.phan, this.PS().qi, this.si())}`;
+    return 'Câu ' + this.soMan().chu;
   }
   /* Câu liền sau (1), liền trước (-1) trong hoạt động đang mở; hết thì null */
   private keCau(d: 1 | -1) {
+    if (this.gom()) return null; /* cả nhóm nằm trên một màn */
     const ps = this.PS(),
       D = ps.qi < this.phan.pages.length ? this.dsCau(ps.qi) : [],
       k = D[D.indexOf(this.si()) + d];
@@ -357,6 +382,7 @@ export class MayBaiHoc extends May {
       if (JSON.stringify(G[x]) !== JSON.stringify(z[x])) d[x] = G[x];
     });
     if (G.x) d.x = { ...G.x, rec: false, err: '' };
+    if (G.lai && d.x) d.lai = true;
     if (Object.keys(d).length) (L.dr = L.dr || {})[k] = chep(d);
     else xoa(L.dr, k);
     clearTimeout(henNhap);
@@ -370,6 +396,7 @@ export class MayBaiHoc extends May {
       q = this.L.part < this.NP ? this.cau() : null,
       d = q && (this.L.dr || {})[this.khoaCau()],
       w = q && q.kind === 'write' && (this.L.writing || {})[this.L.part + ':' + this.PS().qi];
+    if (q && q._gom) return this.napNhom(g, q);
     if (typeof w === 'string') g.text = w; /* mở thẳng vào câu viết đang dở: bài cũ phải còn, không thì gõ một chữ là đè mất */
     if (!d) return this.napKetQua(g, q);
     try {
@@ -382,6 +409,42 @@ export class MayBaiHoc extends May {
     } catch {
       return g;
     }
+  }
+  /* Nhóm câu nghe chung: đã chấm đủ thì mở lại bài đã chấm; mới có vài câu (học dở theo cách một câu một màn trước 29/12/2026) thì điền sẵn các câu đó, làm nốt rồi chấm cả nhóm */
+  private napNhom(g: Lam, q: Cau): Lam {
+    const { L } = this,
+      ps = this.PS(),
+      gi = ps.qi,
+      goc = L.part + ':' + gi,
+      F = this.hd(),
+      D = this.dsCau(gi),
+      d = (L.dr || {})[this.khoaCau()];
+    const lamLai = !!L.redoN || !!(ps.redo && ps.redo.includes(gi)),
+      nhap = () => (d && d.x && d.x.sub && d.x.sub.length === q.qs!.length ? Object.assign(g, chep(d)) : null);
+    if (lamLai || (d && d.lai)) return nhap() || g;
+    const x = A.qt.fresh(q) as LamXem,
+      tt = D.map((i) => this.ttCau(L.part, gi, i));
+    let du = true,
+      co = false;
+    D.forEach((i, k) => {
+      const cham = tt[k] ? (L.kq || {})[goc + '.' + i] : undefined,
+        dung = cham && cham.n === maCau(this.mot(F, i)),
+        cu = (dung ? cham : (L.dr || {})[goc + '.' + i]) as Partial<Lam> | undefined,
+        s = cu && cu.x && cu.x.sub && cu.x.sub[0];
+      if (!dung) du = false;
+      if (!s) return;
+      co = true;
+      x.sub![k] = chep(s);
+    });
+    if (!du && nhap()) return g; /* đã chấm đủ thì kết quả thắng nháp cũ còn sót (máy khác gửi về) */
+    if (!co) return g;
+    g.x = x;
+    if (du) {
+      const n = tt.filter((t) => t === 'ok').length;
+      x.script = !(q.text || []).length;
+      Object.assign(g, { checked: true, cu: true, res: n === D.length, pt: n && n < D.length ? [n, D.length] : null });
+    }
+    return g;
   }
   /* Hoạt động đã chấm: giữ câu trả lời và lời giải, mở lại là xem lại được; muốn làm thêm thì bấm Làm lại */
   private luuKetQua(q: Cau) {
@@ -465,6 +528,7 @@ export class MayBaiHoc extends May {
       return n ? con('lsCanXep', 'Còn {n} mảnh chưa xếp', n) : '';
     }
     if (this.chamDuoc(q)) return '';
+    if (q._gom) return con('lsCanCau', 'Còn {n} câu chưa làm', q.qs!.filter((c, i) => !A.qt.done(c, this.X().sub![i])).length);
     const c = q.kind === 'passage' ? q.qs![0] : q,
       x: LamXem = coQT(c.kind) ? (q.kind === 'passage' ? (this.X().sub![0] as LamXem) : this.X()) : {};
     if (['fill', 'dd'].includes(c.kind)) {
@@ -504,7 +568,8 @@ export class MayBaiHoc extends May {
     this.dung();
     G.running = false;
     G.playing = false;
-    if (coQT(q.kind)) {
+    if (q._gom) this.xongNhom(q);
+    else if (coQT(q.kind)) {
       const x = this.X();
       if (A.qt.soft(q, x)) this.xongCau(true);
       else {
@@ -526,7 +591,16 @@ export class MayBaiHoc extends May {
     } else this.xongCau(true); /* cards, speak */
   }
   /* dungHet: đúng hết; coDung: có phần đúng; y: số ý đúng (A.qt.points), chưa đúng hết mà có ý đúng thì tính điểm theo phần */
-  private xongCau(dungHet: boolean, coDung?: boolean, y?: { r: number; n: number }) {
+  private xongNhom(q: Cau) {
+    const x = this.X(),
+      D = this.dsCau(this.PS().qi),
+      R = D.map((i, k): CauNhom => ({ i, ok: A.qt.grade(q.qs![k], x.sub![k]), y: A.qt.raw(q.qs![k], x.sub![k]), s: x.sub![k] })),
+      n = R.filter((r) => r.ok).length;
+    this.xongCau(n === D.length, n > 0, { r: n, n: D.length }, R);
+    x.script = !(q.text || []).length; /* chấm xong thì lời thoại mở sẵn, học viên ẩn được; đã có bài đọc trên màn thì để học viên tự mở */
+  }
+  /* nhom: các câu nghe chung một đoạn, chấm cùng lúc */
+  private xongCau(dungHet: boolean, coDung?: boolean, y?: { r: number; n: number }, nhom?: CauNhom[]) {
     const { L, G, S } = this,
       ps = this.PS(),
       q = this.cau(),
@@ -535,8 +609,9 @@ export class MayBaiHoc extends May {
       si = this.si(),
       nhieu = A.nhieuCau(F),
       k = L.part + ':' + gi,
-      cu = this.ttCau(L.part, gi, si),
-      lanDau = !cu && !ps.again,
+      R: { i: number; ok: boolean }[] = nhom || [{ i: si, ok: dungHet }],
+      cuR = R.map((r) => this.ttCau(L.part, gi, r.i)),
+      lanDau = cuR.some((c) => !c) && !ps.again,
       mem = tuCham(q) || (coQT(q.kind) && A.qt.soft(q, this.X())) || chiDoc(q),
       phan = (r: boolean, p?: { r: number; n: number }): [number, number] | null =>
         !r && !mem && p && p.n > 1 && p.r > 0 && A.rule('partial') !== false ? [p.r, p.n] : null,
@@ -554,12 +629,17 @@ export class MayBaiHoc extends May {
       /* Một câu trong hoạt động nhiều câu: ghi ngay câu này; làm đủ các câu thì cả hoạt động mới có kết quả (đạt mốc setPass là qua) */
       const N = F.qs!.length,
         het = F.qs!.map((_, i) => i),
-        tt = het.map((i) => (i === si ? (dungHet ? 'ok' : 'no') : this.ttCau(L.part, gi, i))),
+        nay = (i: number) => R.find((r) => r.i === i),
+        tt = het.map((i) => {
+          const r = nay(i);
+          return r ? (r.ok ? 'ok' : 'no') : this.ttCau(L.part, gi, i);
+        }),
         W = het.filter((i) => tt[i] === 'no' || tt[i] === 'some'),
         B = het.filter((i) => !tt[i]),
         so = (L.wrong = L.wrong || {}),
         W0 = so[k];
-      this.luuKetQua(q);
+      if (nhom) this.luuNhom(F, nhom, phan);
+      else this.luuKetQua(q);
       const sub = het.map((i) => {
         const x = (L.kq || {})[k + '.' + i],
           a = x && x.x && x.x.sub,
@@ -590,7 +670,7 @@ export class MayBaiHoc extends May {
       if (A.mistakes && !mem && (!dungHet || (W0 && W0.st === 'open'))) {
         const n0 = (W0 && W0.n) || 0;
         A.mistakes.record(S.id, L.part, gi, F, !W.length, { ...G, x: { sub } }, W.length > 0, Pt[gi]);
-        if (W.length) so[k].n = Math.max(1, !dungHet && (cu === 'no' || cu === 'some') ? n0 + 1 : n0);
+        if (W.length) so[k].n = Math.max(1, R.some((r, j) => !r.ok && (cuR[j] === 'no' || cuR[j] === 'some')) ? n0 + 1 : n0);
       }
     } else {
       const pq = !mem && coQT(q.kind) && q.kind !== 'passage' ? A.qt.partial(q, this.X()) : null;
@@ -602,10 +682,11 @@ export class MayBaiHoc extends May {
       if (A.mistakes && !mem) A.mistakes.record(S.id, L.part, gi, F, dungHet, G, coDung, pt);
       this.luuKetQua(q);
     }
-    if (!mem) {
-      ps.streak = dungHet ? ps.streak + 1 : 0;
-      ps.best = Math.max(ps.best, ps.streak);
-    }
+    if (!mem)
+      R.forEach((r) => {
+        ps.streak = r.ok ? ps.streak + 1 : 0;
+        ps.best = Math.max(ps.best, ps.streak);
+      });
     /* sai hẳn, hoặc đúng dưới mốc (partialKeep) */
     const kem = !dungHet && !A.lessonIsTest(this.phan) && !(pt && (pt[0] / pt[1]) * 100 >= (A.rule('partialKeep') as number) - 1e-6);
     store.markDay();
@@ -614,8 +695,9 @@ export class MayBaiHoc extends May {
     if (!mem && lanDau && A.lessonIsEntry(this.phan)) {
       const f1 = (ps.f1 = ps.f1 || {});
       if (nhieu) {
-        const z = f1[gi] || [0, 0];
-        f1[gi] = [z[0] + (dungHet ? 1 : 0), z[1] + 1];
+        const z = f1[gi] || [0, 0],
+          M = R.filter((_, j) => !cuR[j]);
+        f1[gi] = [z[0] + M.filter((r) => r.ok).length, z[1] + M.length];
       } else if (!f1[gi]) f1[gi] = [...Qn[gi]];
     }
     G.pop = dungHet && !mem;
@@ -629,7 +711,18 @@ export class MayBaiHoc extends May {
       else if (dungHet && ps.streak >= 5 && ps.streak % 5 === 0) A.buddyEvent('combo', { n: ps.streak });
     }
     /* Nhịp học: ghi thời gian thao tác tới lúc trả lời (trang không chấm như Flashcard, Speaking, Writing: null) */
-    if (A.pace) A.pace.after(A.pace.answer(this.khoaNhip(), mem ? null : dungHet));
+    if (A.pace) A.pace.after(A.pace.answer(this.khoaNhip(), mem ? null : nhom ? nhom.filter((r) => r.ok).length * 2 >= nhom.length : dungHet));
+  }
+  /* Chấm cả nhóm nhưng kết quả ghi từng câu, cùng chỗ với câu lẻ: Sổ câu sai, tiến độ, dãy số câu đọc như cũ */
+  private luuNhom(F: Cau, nhom: CauNhom[], phan: (r: boolean, p?: { r: number; n: number }) => [number, number] | null) {
+    const { L } = this,
+      goc = L.part + ':' + this.PS().qi,
+      K = (L.kq = L.kq || {});
+    xoa(L.dr, goc);
+    nhom.forEach((r) => {
+      const v = this.mot(F, r.i);
+      K[goc + '.' + r.i] = chep({ n: maCau(v), res: r.ok, pt: phan(r.ok, r.y), x: { ...A.qt.fresh(v), sub: [r.s] } });
+    });
   }
   private khoaNhip() {
     return 'l:' + this.S.id + ':' + this.khoaCau();
@@ -788,6 +881,9 @@ export class MayBaiHoc extends May {
     Object.values(L.parts || {}).forEach((x) => {
       if (x && !(x.redo && x.redo.length)) x.rq = null;
     });
+    Object.keys(L.dr || {}).forEach((k) => {
+      if (/\.g\d/.test(k)) delete L.dr![k]; /* bài làm dở của lượt làm lại một số câu trong nhóm */
+    });
     L.redoQ = null;
     L.redoN = L.redoAt = L.redoT = L.redoI = 0;
     store.save();
@@ -802,6 +898,13 @@ export class MayBaiHoc extends May {
   }
   chonCau(gi: number, si: number) {
     const pi = this.L.part;
+    this.nhay = si;
+    if (gi === this.PS().qi && this.gom() && !this.L.redoN && !(this.PS().redo || []).length) {
+      /* câu nằm ngay trên màn đang mở: chỉ cuộn tới, đoạn nghe vẫn chạy */
+      this.PS().si = si;
+      this.moSo = false;
+      return this.veBai();
+    }
     if (this.L.redoN) this.thoiOnSai();
     const ps = this.PS();
     ps.redo = ps.rq = null;
@@ -884,6 +987,7 @@ export class MayBaiHoc extends May {
     const q = this.cau();
     this.kiemTra();
     this.dapAn = this.L.part + ':' + this.PS().qi;
+    if (this.G.checked && q._gom) this.nhay = -1;
     if (this.G.checked && (q.kind === 'cards' || chiDoc(q))) {
       this.dapAn = null; /* thẻ từ, bài giảng: không có gì để chấm nên một nút là sang câu kế */
       return this.tiep();
@@ -892,10 +996,12 @@ export class MayBaiHoc extends May {
   };
   lamLaiCau = () => {
     A.docChon.dung();
-    xoa(this.L.kq, this.khoaCau());
+    const nhom = this.gom(); /* cả nhóm: kết quả cũ giữ tới lúc chấm lại, bỏ ngang thì không mất câu đã làm */
+    if (!nhom) xoa(this.L.kq, this.khoaCau());
     xoa(this.L.dr, this.khoaCau());
     this.dapAn = null;
-    this.datCau(moi());
+    this.datCau(nhom ? { ...moi(), lai: true } : moi());
+    if (nhom) this.nhay = -1;
     store.save();
     this.xong();
   };
@@ -905,7 +1011,7 @@ export class MayBaiHoc extends May {
     if (c != null) this.toi(this.PS().qi, c);
     else {
       const gi = Math.max(0, this.PS().qi - 1);
-      this.toi(gi, this.dsCau(gi).slice(-1)[0]);
+      this.toi(gi, A.gomNghe(this.hd(gi)) ? undefined : this.dsCau(gi).slice(-1)[0]);
     }
     this.xong();
   };
@@ -935,7 +1041,7 @@ export class MayBaiHoc extends May {
     if (q && G.checked && !G.cu && !(ps.redo && ps.redo.length)) {
       /* Vừa làm bù một câu mà câu kế đã làm rồi: sang thẳng câu chưa làm tiếp theo, hết thì về màn cuối phần */
       const M = this.cacMan(),
-        i = M.findIndex(([g, s]) => g === ps.qi && s === this.si()),
+        i = this.gom() ? M.map(([g]) => g).lastIndexOf(ps.qi) : M.findIndex(([g, s]) => g === ps.qi && s === this.si()),
         ke = M[i + 1];
       if (ke && this.ttCau(L.part, ke[0], ke[1])) {
         const k = M.slice(i + 1).find(([g, s]) => !this.ttCau(L.part, g, s));
@@ -960,7 +1066,7 @@ export class MayBaiHoc extends May {
     const { L, S, NP } = this,
       c = this.keCau(1),
       nx = c == null && L.redoQ && L.redoQ.shift();
-    L.redoI = (L.redoI || 1) + 1;
+    L.redoI = (L.redoI || 1) + (this.gom() ? this.dsCau(this.PS().qi).length : 1);
     if (c != null) return this.toi(this.PS().qi, c);
     if (nx) {
       L.redoAt!++;
@@ -1242,16 +1348,19 @@ export class MayBaiHoc extends May {
   };
 
   /* ---------- Đọc đáp án khi bấm chọn (src/js/doc-chon.js) ---------- */
-  doc() {
-    return this.coCau() ? A.docChon.cau(this.phan, this.cau()) : null;
+  /* i: câu thứ mấy trong nhóm nghe chung; từng câu của nhóm đọc như câu lẻ */
+  doc(i?: number) {
+    if (!this.coCau()) return null;
+    const q = this.cau();
+    return A.docChon.cau(this.phan, q._gom && i != null ? { ...q, qs: [q.qs![i]] } : q);
   }
-  loa = (dapAn: string) => A.docChon.loa(this.doc(), dapAn);
+  loa = (dapAn: string, i?: number) => A.docChon.loa(this.doc(i), dapAn);
   private dangNghe() {
     const x = this.G.x as (LamXem & { nghe?: number | null }) | undefined;
     return this.G.playing || !!(x && (x.playing || x.nghe != null));
   }
-  private docDapAn(dapAn: unknown) {
-    A.docChon.chon(this.doc(), dapAn, this.dangNghe());
+  private docDapAn(dapAn: unknown, i?: number) {
+    A.docChon.chon(this.doc(i), dapAn, this.dangNghe());
   }
 
   /* ---------- Làm bài ---------- */
@@ -1472,14 +1581,14 @@ export class MayBaiHoc extends May {
       return this.veBai();
     }
     if (!d.qa || !coQT(q.kind)) return;
-    if (G.checked && ['pick', 'tog'].includes(d.qa)) return this.docDapAn(((q.kind === 'passage' ? q.qs![+d.qi!] : q).opts || [])[+d.qv!]); /* chấm rồi: chỉ nghe lại */
+    if (G.checked && ['pick', 'tog'].includes(d.qa)) return this.docDapAn(((q.kind === 'passage' ? q.qs![+d.qi!] : q).opts || [])[+d.qv!], +d.qi!); /* chấm rồi: chỉ nghe lại */
     if (G.checked && !['pplay', 'pscript', 'arplay', 'ck'].includes(d.qa) && !(G.wrote && d.qa === 'rrec')) return;
     if (!A.qt.click(q, this.X(), b.dataset, this.veBai)) return;
     if (['pick', 'tog', 'chip'].includes(d.qa)) {
       const con = q.kind === 'passage' ? q.qs![+d.qi!] : q,
         x = (q.kind === 'passage' ? this.X().sub![+d.qi!] : this.X()) as LamXem & { picks?: number[] };
-      if (d.qa === 'chip') this.docDapAn(d.qv);
-      else if (d.qa === 'pick' || (x.picks || []).includes(+d.qv!)) this.docDapAn((con.opts || [])[+d.qv!]);
+      if (d.qa === 'chip') this.docDapAn(d.qv, +d.qi!);
+      else if (d.qa === 'pick' || (x.picks || []).includes(+d.qv!)) this.docDapAn((con.opts || [])[+d.qv!], +d.qi!);
     }
     if (d.qa === 'pplay' || d.qa === 'arplay') G.playing = false;
     this.xong();
@@ -1490,6 +1599,15 @@ export class MayBaiHoc extends May {
     if (e.key !== 'Enter' || e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229 /* Safari: Enter để chốt chữ tiếng Việt */) return;
     const o = e.target as HTMLElement;
     if (e.repeat && o.closest('button')) return e.preventDefault(); /* giữ phím Enter: không chấm rồi sang luôn câu sau */
+    if (o.dataset.qin && o.tagName === 'INPUT' && this.coCau() && this.gom() && !this.G.checked) {
+      /* nhóm câu nghe chung có nhiều ô gõ: Enter sang ô kế, ô cuối thì chấm nếu đã đủ */
+      e.preventDefault();
+      const ds = [...this.goc!.querySelectorAll<HTMLInputElement>('.qt-pass input[data-qin]')],
+        ke = ds[ds.indexOf(o as HTMLInputElement) + 1];
+      if (ke) ke.focus();
+      else if (this.chamDuoc(this.cau())) this.bamKiemTra();
+      return;
+    }
     if (o.id !== 'ans' || !this.coCau() || this.G.checked) return;
     e.preventDefault();
     if (e.repeat) return;
@@ -1508,7 +1626,7 @@ export class MayBaiHoc extends May {
     if (this.G.checked || !coQT(q.kind)) return;
     const x = this.X();
     A.qt.input(q, x, o);
-    if (o.dataset.qin === 'dd' && o.value) this.docDapAn(o.value);
+    if (o.dataset.qin === 'dd' && o.value) this.docDapAn(o.value, +o.dataset.qi!);
     if (q.kind === 'mw') {
       (this.L.writing = this.L.writing || {})[this.khoaCau()] = x.vals!.slice();
       luuSau();
@@ -1528,6 +1646,19 @@ export class MayBaiHoc extends May {
       this.cuonToiCau(goc);
       this.yCu = scrollY;
     } else if (this.giuY) scrollTo(0, this.y);
+    if (this.nhay != null) {
+      const k = this.gom() ? this.dsCau(this.PS().qi).indexOf(this.nhay) : -1,
+        dau = this.nhay < 0,
+        o = dau ? goc.querySelector<HTMLElement>('.qt-pass') : k >= 0 ? goc.querySelectorAll<HTMLElement>('.qt-pass .eq')[k] : null;
+      this.nhay = null;
+      if (o && (k > 0 || o.getBoundingClientRect().top < 0)) {
+        const nut = dau ? null : goc.querySelector('.qt-pass :is(.au-top,.gom-au>.audio)'),
+          h = goc.querySelector('.l-top'),
+          cao = (h ? h.getBoundingClientRect().height : 0) + (nut && getComputedStyle(nut).position === 'sticky' ? nut.getBoundingClientRect().height : 0);
+        scrollTo(0, Math.max(0, Math.round(scrollY + o.getBoundingClientRect().top - cao - 20)));
+        this.yCu = scrollY;
+      }
+    }
     this.gonNhanXet(true);
     A.sn.after(goc);
     this.doNhip();

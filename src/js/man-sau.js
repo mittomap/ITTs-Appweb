@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu b57323817d5efebc */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 3d022885d8051c39 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -10039,6 +10039,8 @@
       /* lời bé của câu đang mở, giữ lại sau khi chấm: bỏ đi thì cả câu hỏi nhảy lên */
       __publicField(this, "lenDau", false);
       __publicField(this, "y", 0);
+      __publicField(this, "nhay", null);
+      /* bấm số một câu của nhóm nghe chung: cuộn tới câu đó; vừa chấm cả nhóm (-1): cuộn về thanh nghe, lời thoại và câu đầu */
       __publicField(this, "giuY", false);
       /* vẽ lại vì một nút trong trang: trang đứng yên chỗ đang cuộn */
       __publicField(this, "yCu", 0);
@@ -10091,6 +10093,7 @@
         const q = this.cau();
         this.kiemTra();
         this.dapAn = this.L.part + ":" + this.PS().qi;
+        if (this.G.checked && q._gom) this.nhay = -1;
         if (this.G.checked && (q.kind === "cards" || chiDoc(q))) {
           this.dapAn = null;
           return this.tiep();
@@ -10099,10 +10102,12 @@
       });
       __publicField(this, "lamLaiCau", () => {
         import_app49.A.docChon.dung();
-        xoa(this.L.kq, this.khoaCau());
+        const nhom2 = this.gom();
+        if (!nhom2) xoa(this.L.kq, this.khoaCau());
         xoa(this.L.dr, this.khoaCau());
         this.dapAn = null;
-        this.datCau(moi());
+        this.datCau(nhom2 ? { ...moi(), lai: true } : moi());
+        if (nhom2) this.nhay = -1;
         store.save();
         this.xong();
       });
@@ -10112,7 +10117,7 @@
         if (c != null) this.toi(this.PS().qi, c);
         else {
           const gi = Math.max(0, this.PS().qi - 1);
-          this.toi(gi, this.dsCau(gi).slice(-1)[0]);
+          this.toi(gi, import_app49.A.gomNghe(this.hd(gi)) ? void 0 : this.dsCau(gi).slice(-1)[0]);
         }
         this.xong();
       });
@@ -10127,7 +10132,7 @@
         if (q && !G.checked && bo !== true && !this.ttCau(L.part, ps.qi, this.si()) && coQT(q.kind) && !chiDoc(q) && !import_app49.A.qt.soft(q, this.X()) && q.kind !== "tvideo" && this.chamDuoc(q))
           return this.hoiBoCau();
         if (q && G.checked && !G.cu && !(ps.redo && ps.redo.length)) {
-          const M = this.cacMan(), i = M.findIndex(([g, s]) => g === ps.qi && s === this.si()), ke = M[i + 1];
+          const M = this.cacMan(), i = this.gom() ? M.map(([g]) => g).lastIndexOf(ps.qi) : M.findIndex(([g, s]) => g === ps.qi && s === this.si()), ke = M[i + 1];
           if (ke && this.ttCau(L.part, ke[0], ke[1])) {
             const k = M.slice(i + 1).find(([g, s]) => !this.ttCau(L.part, g, s));
             if (k) this.toi(k[0], k[1]);
@@ -10271,7 +10276,7 @@
           key: q.opts && typeof q.a === "number" ? pa(q.a) : qt ? import_app49.A.qt.answerText(q) : ""
         });
       });
-      __publicField(this, "loa", (dapAn2) => import_app49.A.docChon.loa(this.doc(), dapAn2));
+      __publicField(this, "loa", (dapAn2, i) => import_app49.A.docChon.loa(this.doc(i), dapAn2));
       __publicField(this, "batDapAn", () => {
         const k = this.L.part + ":" + this.PS().qi;
         this.dapAn = this.dapAn === k ? null : k;
@@ -10390,20 +10395,38 @@
         _len: khongDe && !!goc.p && !/^\s*\(/.test(goc.p)
       };
     }
+    /* Hoạt động đang mở là các câu nghe chung một đoạn: cả nhóm một màn. Làm lại mà chỉ còn một câu sai thì vẽ như câu lẻ */
+    gom() {
+      return this.L.part < this.NP && import_app49.A.gomNghe(this.hd()) && this.dsCau(this.PS().qi).length > 1;
+    }
+    /* Cả nhóm câu nghe chung, vẽ thành một màn. _st: số thứ tự từng câu trong phần */
+    nhom(q, D) {
+      const gi = this.phan.pages.indexOf(q);
+      return { ...q, qs: D.map((i) => q.qs[i]), _gom: true, _n: q.qs.length, _st: D.map((i) => import_app49.A.sttMan(this.phan, gi, i)) };
+    }
+    /* Số các câu của màn đang mở trong phần: "4", "1–7"; làm lại câu sai thì có thể "2, 5" */
+    soMan() {
+      const gi = this.PS().qi, D = (this.gom() ? this.dsCau(gi) : [this.si()]).map((i) => import_app49.A.sttMan(this.phan, gi, i)), a = D[0], b = D[D.length - 1];
+      return { dau: a, chu: D.length < 2 ? String(a) : b - a === D.length - 1 ? `${a}–${b}` : D.join(", ") };
+    }
     /* Câu đang mở; ở màn hết phần, cuối bài thì không có */
     cau() {
       const q = this.hd();
       if (!import_app49.A.nhieuCau(q)) return q;
-      const k = this.L.part + ":" + this.PS().qi + ":" + this.si();
-      if (!this.motCu || this.motCu.k !== k || this.motCu.q !== q) this.motCu = { k, q, v: this.mot(q, this.si()) };
+      const D = this.gom() ? this.dsCau(this.PS().qi) : null, k = this.L.part + ":" + this.PS().qi + ":" + (D ? D.join() : this.si());
+      if (!this.motCu || this.motCu.k !== k || this.motCu.q !== q) this.motCu = { k, q, v: D ? this.nhom(q, D) : this.mot(q, this.si()) };
       return this.motCu.v;
     }
     coCau() {
       return this.L.part < this.NP && !!this.cau();
     }
-    /* Chỗ giữ bài làm của câu đang mở: "phần:hoạt động" hoặc "phần:hoạt động.câu" */
+    /* Chỗ giữ bài làm của câu đang mở: "phần:hoạt động" hoặc "phần:hoạt động.câu"; nhóm câu nghe chung: ".g" (làm dở; chấm rồi thì vẫn ghi từng câu) */
     khoaCau() {
       const gi = this.PS().qi;
+      if (this.gom()) {
+        const D = this.dsCau(gi);
+        return this.L.part + ":" + gi + ".g" + (D.length < this.hd(gi).qs.length ? D.join("-") : "");
+      }
       return this.L.part + ":" + gi + (this.L.part < this.NP && import_app49.A.nhieuCau(this.hd(gi)) ? "." + this.si() : "");
     }
     /* Bài đọc: thẻ đang mở trên điện thoại giữ qua các câu cùng bài */
@@ -10433,10 +10456,11 @@
     }
     /* Chỗ của câu đang mở, để người soạn và Mentor tìm thấy: cùng số với dãy ô học viên thấy */
     choCau() {
-      return `Câu ${import_app49.A.sttMan(this.phan, this.PS().qi, this.si())}`;
+      return "Câu " + this.soMan().chu;
     }
     /* Câu liền sau (1), liền trước (-1) trong hoạt động đang mở; hết thì null */
     keCau(d) {
+      if (this.gom()) return null;
       const ps = this.PS(), D = ps.qi < this.phan.pages.length ? this.dsCau(ps.qi) : [], k = D[D.indexOf(this.si()) + d];
       return k == null ? null : k;
     }
@@ -10513,6 +10537,7 @@
         if (JSON.stringify(G[x]) !== JSON.stringify(z[x])) d[x] = G[x];
       });
       if (G.x) d.x = { ...G.x, rec: false, err: "" };
+      if (G.lai && d.x) d.lai = true;
       if (Object.keys(d).length) (L.dr = L.dr || {})[k] = chep(d);
       else xoa(L.dr, k);
       clearTimeout(henNhap);
@@ -10523,6 +10548,7 @@
     }
     napNhap() {
       const g = moi(), q = this.L.part < this.NP ? this.cau() : null, d = q && (this.L.dr || {})[this.khoaCau()], w = q && q.kind === "write" && (this.L.writing || {})[this.L.part + ":" + this.PS().qi];
+      if (q && q._gom) return this.napNhom(g, q);
       if (typeof w === "string") g.text = w;
       if (!d) return this.napKetQua(g, q);
       try {
@@ -10535,6 +10561,30 @@
       } catch {
         return g;
       }
+    }
+    /* Nhóm câu nghe chung: đã chấm đủ thì mở lại bài đã chấm; mới có vài câu (học dở theo cách một câu một màn trước 29/12/2026) thì điền sẵn các câu đó, làm nốt rồi chấm cả nhóm */
+    napNhom(g, q) {
+      const { L } = this, ps = this.PS(), gi = ps.qi, goc = L.part + ":" + gi, F2 = this.hd(), D = this.dsCau(gi), d = (L.dr || {})[this.khoaCau()];
+      const lamLai = !!L.redoN || !!(ps.redo && ps.redo.includes(gi)), nhap = () => d && d.x && d.x.sub && d.x.sub.length === q.qs.length ? Object.assign(g, chep(d)) : null;
+      if (lamLai || d && d.lai) return nhap() || g;
+      const x = import_app49.A.qt.fresh(q), tt = D.map((i) => this.ttCau(L.part, gi, i));
+      let du = true, co = false;
+      D.forEach((i, k) => {
+        const cham = tt[k] ? (L.kq || {})[goc + "." + i] : void 0, dung = cham && cham.n === maCau(this.mot(F2, i)), cu = dung ? cham : (L.dr || {})[goc + "." + i], s = cu && cu.x && cu.x.sub && cu.x.sub[0];
+        if (!dung) du = false;
+        if (!s) return;
+        co = true;
+        x.sub[k] = chep(s);
+      });
+      if (!du && nhap()) return g;
+      if (!co) return g;
+      g.x = x;
+      if (du) {
+        const n = tt.filter((t8) => t8 === "ok").length;
+        x.script = !(q.text || []).length;
+        Object.assign(g, { checked: true, cu: true, res: n === D.length, pt: n && n < D.length ? [n, D.length] : null });
+      }
+      return g;
     }
     /* Hoạt động đã chấm: giữ câu trả lời và lời giải, mở lại là xem lại được; muốn làm thêm thì bấm Làm lại */
     luuKetQua(q) {
@@ -10609,6 +10659,7 @@
         return n ? con("lsCanXep", "Còn {n} mảnh chưa xếp", n) : "";
       }
       if (this.chamDuoc(q)) return "";
+      if (q._gom) return con("lsCanCau", "Còn {n} câu chưa làm", q.qs.filter((c2, i) => !import_app49.A.qt.done(c2, this.X().sub[i])).length);
       const c = q.kind === "passage" ? q.qs[0] : q, x = coQT(c.kind) ? q.kind === "passage" ? this.X().sub[0] : this.X() : {};
       if (["fill", "dd"].includes(c.kind)) {
         const n = (c.blanks || []).filter((_, i) => String((x.vals || [])[i] == null ? "" : x.vals[i]).trim() === "").length;
@@ -10641,7 +10692,8 @@
       this.dung();
       G.running = false;
       G.playing = false;
-      if (coQT(q.kind)) {
+      if (q._gom) this.xongNhom(q);
+      else if (coQT(q.kind)) {
         const x = this.X();
         if (import_app49.A.qt.soft(q, x)) this.xongCau(true);
         else {
@@ -10661,16 +10713,26 @@
       } else this.xongCau(true);
     }
     /* dungHet: đúng hết; coDung: có phần đúng; y: số ý đúng (A.qt.points), chưa đúng hết mà có ý đúng thì tính điểm theo phần */
-    xongCau(dungHet, coDung, y) {
-      const { L, G, S } = this, ps = this.PS(), q = this.cau(), F2 = this.hd(), gi = ps.qi, si = this.si(), nhieu = import_app49.A.nhieuCau(F2), k = L.part + ":" + gi, cu = this.ttCau(L.part, gi, si), lanDau = !cu && !ps.again, mem = tuCham(q) || coQT(q.kind) && import_app49.A.qt.soft(q, this.X()) || chiDoc(q), phan2 = (r, p2) => !r && !mem && p2 && p2.n > 1 && p2.r > 0 && import_app49.A.rule("partial") !== false ? [p2.r, p2.n] : null, pt = phan2(dungHet, y);
+    xongNhom(q) {
+      const x = this.X(), D = this.dsCau(this.PS().qi), R = D.map((i, k) => ({ i, ok: import_app49.A.qt.grade(q.qs[k], x.sub[k]), y: import_app49.A.qt.raw(q.qs[k], x.sub[k]), s: x.sub[k] })), n = R.filter((r) => r.ok).length;
+      this.xongCau(n === D.length, n > 0, { r: n, n: D.length }, R);
+      x.script = !(q.text || []).length;
+    }
+    /* nhom: các câu nghe chung một đoạn, chấm cùng lúc */
+    xongCau(dungHet, coDung, y, nhom2) {
+      const { L, G, S } = this, ps = this.PS(), q = this.cau(), F2 = this.hd(), gi = ps.qi, si = this.si(), nhieu = import_app49.A.nhieuCau(F2), k = L.part + ":" + gi, R = nhom2 || [{ i: si, ok: dungHet }], cuR = R.map((r) => this.ttCau(L.part, gi, r.i)), lanDau = cuR.some((c) => !c) && !ps.again, mem = tuCham(q) || coQT(q.kind) && import_app49.A.qt.soft(q, this.X()) || chiDoc(q), phan2 = (r, p2) => !r && !mem && p2 && p2.n > 1 && p2.r > 0 && import_app49.A.rule("partial") !== false ? [p2.r, p2.n] : null, pt = phan2(dungHet, y);
       const Pt = ps.pt = ps.pt || {}, Qn = ps.qn = ps.qn || {}, Qw = ps.qw = ps.qw || {}, Qb = ps.qb = ps.qb || {}, Sf = ps.sf = ps.sf || {};
       G.checked = true;
       G.res = dungHet;
       G.pt = pt;
       xoa(L.dr, this.khoaCau());
       if (nhieu) {
-        const N = F2.qs.length, het = F2.qs.map((_, i) => i), tt = het.map((i) => i === si ? dungHet ? "ok" : "no" : this.ttCau(L.part, gi, i)), W = het.filter((i) => tt[i] === "no" || tt[i] === "some"), B = het.filter((i) => !tt[i]), so2 = L.wrong = L.wrong || {}, W0 = so2[k];
-        this.luuKetQua(q);
+        const N = F2.qs.length, het = F2.qs.map((_, i) => i), nay = (i) => R.find((r) => r.i === i), tt = het.map((i) => {
+          const r = nay(i);
+          return r ? r.ok ? "ok" : "no" : this.ttCau(L.part, gi, i);
+        }), W = het.filter((i) => tt[i] === "no" || tt[i] === "some"), B = het.filter((i) => !tt[i]), so2 = L.wrong = L.wrong || {}, W0 = so2[k];
+        if (nhom2) this.luuNhom(F2, nhom2, phan2);
+        else this.luuKetQua(q);
         const sub = het.map((i) => {
           const x = (L.kq || {})[k + "." + i], a = x && x.x && x.x.sub, z = W0 && Array.isArray(W0.x) && W0.x.length === N && W0.x[i];
           return a ? a[0] : z || import_app49.A.qt.fresh(F2.qs[i]);
@@ -10696,7 +10758,7 @@
         if (import_app49.A.mistakes && !mem && (!dungHet || W0 && W0.st === "open")) {
           const n0 = W0 && W0.n || 0;
           import_app49.A.mistakes.record(S.id, L.part, gi, F2, !W.length, { ...G, x: { sub } }, W.length > 0, Pt[gi]);
-          if (W.length) so2[k].n = Math.max(1, !dungHet && (cu === "no" || cu === "some") ? n0 + 1 : n0);
+          if (W.length) so2[k].n = Math.max(1, R.some((r, j) => !r.ok && (cuR[j] === "no" || cuR[j] === "some")) ? n0 + 1 : n0);
         }
       } else {
         const pq = !mem && coQT(q.kind) && q.kind !== "passage" ? import_app49.A.qt.partial(q, this.X()) : null;
@@ -10708,18 +10770,19 @@
         if (import_app49.A.mistakes && !mem) import_app49.A.mistakes.record(S.id, L.part, gi, F2, dungHet, G, coDung, pt);
         this.luuKetQua(q);
       }
-      if (!mem) {
-        ps.streak = dungHet ? ps.streak + 1 : 0;
-        ps.best = Math.max(ps.best, ps.streak);
-      }
+      if (!mem)
+        R.forEach((r) => {
+          ps.streak = r.ok ? ps.streak + 1 : 0;
+          ps.best = Math.max(ps.best, ps.streak);
+        });
       const kem = !dungHet && !import_app49.A.lessonIsTest(this.phan) && !(pt && pt[0] / pt[1] * 100 >= import_app49.A.rule("partialKeep") - 1e-6);
       store.markDay();
       L.did = Date.now();
       if (!mem && lanDau && import_app49.A.lessonIsEntry(this.phan)) {
         const f1 = ps.f1 = ps.f1 || {};
         if (nhieu) {
-          const z = f1[gi] || [0, 0];
-          f1[gi] = [z[0] + (dungHet ? 1 : 0), z[1] + 1];
+          const z = f1[gi] || [0, 0], M = R.filter((_, j) => !cuR[j]);
+          f1[gi] = [z[0] + M.filter((r) => r.ok).length, z[1] + M.length];
         } else if (!f1[gi]) f1[gi] = [...Qn[gi]];
       }
       G.pop = dungHet && !mem;
@@ -10731,7 +10794,16 @@
         if (kem && ps.wrongRun >= 2) import_app49.A.buddyEvent("wrongStreak");
         else if (dungHet && ps.streak >= 5 && ps.streak % 5 === 0) import_app49.A.buddyEvent("combo", { n: ps.streak });
       }
-      if (import_app49.A.pace) import_app49.A.pace.after(import_app49.A.pace.answer(this.khoaNhip(), mem ? null : dungHet));
+      if (import_app49.A.pace) import_app49.A.pace.after(import_app49.A.pace.answer(this.khoaNhip(), mem ? null : nhom2 ? nhom2.filter((r) => r.ok).length * 2 >= nhom2.length : dungHet));
+    }
+    /* Chấm cả nhóm nhưng kết quả ghi từng câu, cùng chỗ với câu lẻ: Sổ câu sai, tiến độ, dãy số câu đọc như cũ */
+    luuNhom(F2, nhom2, phan2) {
+      const { L } = this, goc = L.part + ":" + this.PS().qi, K = L.kq = L.kq || {};
+      xoa(L.dr, goc);
+      nhom2.forEach((r) => {
+        const v = this.mot(F2, r.i);
+        K[goc + "." + r.i] = chep({ n: maCau(v), res: r.ok, pt: phan2(r.ok, r.y), x: { ...import_app49.A.qt.fresh(v), sub: [r.s] } });
+      });
     }
     khoaNhip() {
       return "l:" + this.S.id + ":" + this.khoaCau();
@@ -10872,6 +10944,9 @@
       Object.values(L.parts || {}).forEach((x) => {
         if (x && !(x.redo && x.redo.length)) x.rq = null;
       });
+      Object.keys(L.dr || {}).forEach((k) => {
+        if (/\.g\d/.test(k)) delete L.dr[k];
+      });
       L.redoQ = null;
       L.redoN = L.redoAt = L.redoT = L.redoI = 0;
       store.save();
@@ -10886,6 +10961,12 @@
     }
     chonCau(gi, si) {
       const pi = this.L.part;
+      this.nhay = si;
+      if (gi === this.PS().qi && this.gom() && !this.L.redoN && !(this.PS().redo || []).length) {
+        this.PS().si = si;
+        this.moSo = false;
+        return this.veBai();
+      }
       if (this.L.redoN) this.thoiOnSai();
       const ps = this.PS();
       ps.redo = ps.rq = null;
@@ -10942,7 +11023,7 @@
     /* Đang ôn câu sai từ Sổ câu sai: chạy lần lượt các câu, có thể qua nhiều phần */
     tiepOnSai() {
       const { L, S, NP } = this, c = this.keCau(1), nx = c == null && L.redoQ && L.redoQ.shift();
-      L.redoI = (L.redoI || 1) + 1;
+      L.redoI = (L.redoI || 1) + (this.gom() ? this.dsCau(this.PS().qi).length : 1);
       if (c != null) return this.toi(this.PS().qi, c);
       if (nx) {
         L.redoAt++;
@@ -11054,15 +11135,18 @@
       this.veBai();
     }
     /* ---------- Đọc đáp án khi bấm chọn (src/js/doc-chon.js) ---------- */
-    doc() {
-      return this.coCau() ? import_app49.A.docChon.cau(this.phan, this.cau()) : null;
+    /* i: câu thứ mấy trong nhóm nghe chung; từng câu của nhóm đọc như câu lẻ */
+    doc(i) {
+      if (!this.coCau()) return null;
+      const q = this.cau();
+      return import_app49.A.docChon.cau(this.phan, q._gom && i != null ? { ...q, qs: [q.qs[i]] } : q);
     }
     dangNghe() {
       const x = this.G.x;
       return this.G.playing || !!(x && (x.playing || x.nghe != null));
     }
-    docDapAn(dapAn2) {
-      import_app49.A.docChon.chon(this.doc(), dapAn2, this.dangNghe());
+    docDapAn(dapAn2, i) {
+      import_app49.A.docChon.chon(this.doc(i), dapAn2, this.dangNghe());
     }
     /* ---------- Làm bài ---------- */
     chon(i) {
@@ -11217,13 +11301,13 @@
         return this.veBai();
       }
       if (!d.qa || !coQT(q.kind)) return;
-      if (G.checked && ["pick", "tog"].includes(d.qa)) return this.docDapAn(((q.kind === "passage" ? q.qs[+d.qi] : q).opts || [])[+d.qv]);
+      if (G.checked && ["pick", "tog"].includes(d.qa)) return this.docDapAn(((q.kind === "passage" ? q.qs[+d.qi] : q).opts || [])[+d.qv], +d.qi);
       if (G.checked && !["pplay", "pscript", "arplay", "ck"].includes(d.qa) && !(G.wrote && d.qa === "rrec")) return;
       if (!import_app49.A.qt.click(q, this.X(), b.dataset, this.veBai)) return;
       if (["pick", "tog", "chip"].includes(d.qa)) {
         const con = q.kind === "passage" ? q.qs[+d.qi] : q, x = q.kind === "passage" ? this.X().sub[+d.qi] : this.X();
-        if (d.qa === "chip") this.docDapAn(d.qv);
-        else if (d.qa === "pick" || (x.picks || []).includes(+d.qv)) this.docDapAn((con.opts || [])[+d.qv]);
+        if (d.qa === "chip") this.docDapAn(d.qv, +d.qi);
+        else if (d.qa === "pick" || (x.picks || []).includes(+d.qv)) this.docDapAn((con.opts || [])[+d.qv], +d.qi);
       }
       if (d.qa === "pplay" || d.qa === "arplay") G.playing = false;
       this.xong();
@@ -11234,6 +11318,13 @@
       if (e.key !== "Enter" || e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;
       const o2 = e.target;
       if (e.repeat && o2.closest("button")) return e.preventDefault();
+      if (o2.dataset.qin && o2.tagName === "INPUT" && this.coCau() && this.gom() && !this.G.checked) {
+        e.preventDefault();
+        const ds = [...this.goc.querySelectorAll(".qt-pass input[data-qin]")], ke = ds[ds.indexOf(o2) + 1];
+        if (ke) ke.focus();
+        else if (this.chamDuoc(this.cau())) this.bamKiemTra();
+        return;
+      }
       if (o2.id !== "ans" || !this.coCau() || this.G.checked) return;
       e.preventDefault();
       if (e.repeat) return;
@@ -11251,7 +11342,7 @@
       if (this.G.checked || !coQT(q.kind)) return;
       const x = this.X();
       import_app49.A.qt.input(q, x, o2);
-      if (o2.dataset.qin === "dd" && o2.value) this.docDapAn(o2.value);
+      if (o2.dataset.qin === "dd" && o2.value) this.docDapAn(o2.value, +o2.dataset.qi);
       if (q.kind === "mw") {
         (this.L.writing = this.L.writing || {})[this.khoaCau()] = x.vals.slice();
         luuSau();
@@ -11270,6 +11361,15 @@
         this.cuonToiCau(goc);
         this.yCu = scrollY;
       } else if (this.giuY) scrollTo(0, this.y);
+      if (this.nhay != null) {
+        const k = this.gom() ? this.dsCau(this.PS().qi).indexOf(this.nhay) : -1, dau2 = this.nhay < 0, o2 = dau2 ? goc.querySelector(".qt-pass") : k >= 0 ? goc.querySelectorAll(".qt-pass .eq")[k] : null;
+        this.nhay = null;
+        if (o2 && (k > 0 || o2.getBoundingClientRect().top < 0)) {
+          const nut = dau2 ? null : goc.querySelector(".qt-pass :is(.au-top,.gom-au>.audio)"), h = goc.querySelector(".l-top"), cao = (h ? h.getBoundingClientRect().height : 0) + (nut && getComputedStyle(nut).position === "sticky" ? nut.getBoundingClientRect().height : 0);
+          scrollTo(0, Math.max(0, Math.round(scrollY + o2.getBoundingClientRect().top - cao - 20)));
+          this.yCu = scrollY;
+        }
+      }
       this.gonNhanXet(true);
       import_app49.A.sn.after(goc);
       this.doNhip();
@@ -11354,7 +11454,7 @@
       /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("button", { className: "btn f-cham " + (duoc ? "b-g" : "b-x"), "data-act": "check", "data-mot": "750", disabled: !duoc, onClick: M.bamKiemTra, children: M.tenNutCham(q) })
     ] });
   }
-  var donVi2 = (q) => !q ? "ý" : q.kind === "passage" ? donVi2((q.qs || [])[0]) : q.kind === "match" ? "cặp" : (q.blanks || []).length || ["dd", "fill", "tb", "lb"].includes(q.kind) ? "ô" : "ý";
+  var donVi2 = (q) => !q ? "ý" : q._gom ? "câu" : q.kind === "passage" ? donVi2((q.qs || [])[0]) : q.kind === "match" ? "cặp" : (q.blanks || []).length || ["dd", "fill", "tb", "lb"].includes(q.kind) ? "ô" : "ý";
   var doiY = (s, q) => s.replace(/ ý(?=[ .,]|$)/g, " " + donVi2(q));
   var dapAn = (q) => String(
     coQT(q.kind) ? import_app50.A.qt.answerText(q) : ["mc", "theory", "dialogue"].includes(q.kind) ? q.opts[q.a] : q.kind === "match" ? q.pairs.map((x) => x[0] + " – " + x[1]).join(" · ") : q.a || ""
@@ -11367,7 +11467,7 @@
   function PhanHoi({ M, q: q0 }) {
     const { G, L } = M, ps = M.PS();
     if (!G.checked) return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(ChuaCham, { M, q: q0 });
-    const qt = coQT(q0.kind), con = q0.kind === "passage" && !chiDoc(q0), giai = con ? import_app50.A.qt.exCau(q0) : import_app50.A.qt.exText(q0), q = con ? { ...q0.qs[0], ex: giai } : q0, x = qt ? con ? M.X().sub[0] : M.X() : null, qtc = coQT(q.kind), mem = ["cards", "speak", "write"].includes(q.kind) || qtc && import_app50.A.qt.soft(q, x) || chiDoc(q), pp = qtc ? import_app50.A.qt.partial(q, x) : null, ppGoc = qt ? import_app50.A.qt.partial(q0, M.X()) : null, ptr = G.pt || null, doc3 = M.doc();
+    const qt = coQT(q0.kind), con = q0.kind === "passage" && !chiDoc(q0) && !q0._gom, giai = con ? import_app50.A.qt.exCau(q0) : q0._gom ? "" : import_app50.A.qt.exText(q0), q = con ? { ...q0.qs[0], ex: giai } : q0, x = qt ? con ? M.X().sub[0] : M.X() : null, qtc = coQT(q.kind), mem = ["cards", "speak", "write"].includes(q.kind) || qtc && import_app50.A.qt.soft(q, x) || chiDoc(q), pp = qtc ? import_app50.A.qt.partial(q, x) : null, ppGoc = qt ? import_app50.A.qt.partial(q0, M.X()) : null, ptr = G.pt || null, doc3 = M.doc();
     const gon2 = ptr && (!ppGoc || ppGoc.total < 2) ? thay(doiY((0, import_app50.chu)("ptTitle", "Đúng {dung}/{tong} ý"), q0), { dung: ptr[0], tong: ptr[1] }) : ppGoc && ppGoc.total > 1 ? thay((0, import_app50.chu)("lsFbQ", "Đúng {dung}/{tong}"), { dung: ppGoc.right, tong: ppGoc.total }) : import_app50.A.selfMark(q0) ? (0, import_app50.chu)("lsFbDone", "Đã làm xong") : G.res === true ? (0, import_app50.chu)("lsFbOk", "Đúng rồi") : (0, import_app50.chu)("lsFbNo", "Chưa đúng");
     const thanh = (mau2, mood, ten, than) => /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("div", { className: "fb-bar " + mau2, children: [
       /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("button", { type: "button", className: "fb-1", "data-act": "fbopen", "aria-label": `${gon2}. ${(0, import_app50.chu)("lsFbMore", "Mở lại nhận xét")}`, onClick: M.moNhanXet, children: gon2 }),
@@ -11447,7 +11547,7 @@
       if (q.kind === "cards") return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("p", { children: "Giờ làm bài tập để nhớ lâu hơn nhé." });
       return giai ? /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("p", { children: giai }) : null;
     }
-    const canh = dangThem(q).k ? (0, import_app50.chu)("qxFix", "Đáp án đúng nằm ngay cạnh chỗ sai.") : (0, import_app50.chu)("ptEach", "Lời giải nằm ở trên.");
+    const canh = q0._gom ? (0, import_app50.chu)("lsGomX", "Lời giải nằm ngay dưới từng câu.") : dangThem(q).k ? (0, import_app50.chu)("qxFix", "Đáp án đúng nằm ngay cạnh chỗ sai.") : (0, import_app50.chu)("ptEach", "Lời giải nằm ở trên.");
     if (ptr) {
       const v = { dung: ptr[0], tong: ptr[1], con: Math.max(0, ptr[1] - ptr[0]) }, W = (k, d) => thay(doiY((0, import_app50.chu)(k, d), q), v);
       return thanh(
@@ -11808,7 +11908,7 @@
     if (q.kind === "tvideo" && import_app51.A.tv && !c) return /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(KhungVideo, { M });
     if (q.kind === "tvideo") return /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(KhungCau, { ...vo, lan: 0, h: import_app51.A.qt.body(q, M.X(), { checked: c }) });
     if (q.kind === "passage")
-      return /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(KhungCau, { ...vo, lan: 0, h: import_app51.A.qt.body(q, M.X(), { checked: c, khoaSc: !M.xongHD(), gon: true, noTitle: true, key: M.khoaDoc(), loa: M.loa }) });
+      return /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(KhungCau, { ...vo, lan: 0, h: import_app51.A.qt.body(q, M.X(), { checked: c, khoaSc: !M.xongHD(), gon: !q._gom, noTitle: true, key: M.khoaDoc(), loa: M.loa }) });
     if (coQT(q.kind)) {
       const o2 = M.soan(q);
       return /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "q-body", children: [
@@ -11938,11 +12038,11 @@
             /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "squares", "data-sqfit": `${S.id}:${L.part}`, children: [
               lat(-1, (0, import_app52.chu)("sqPrevAria", "Hiện các câu trước")),
               C2.map(([gi, i], k) => {
-                const la = gi === ps.qi && i === nay, tu = import_app52.A.selfMark(p2.pages[gi]) || !!(ps.sf || {})[gi];
+                const la = gi === ps.qi && i === nay, cung = gi === ps.qi && M.gom() && M.dsCau(gi).includes(i), tu = import_app52.A.selfMark(p2.pages[gi]) || !!(ps.sf || {})[gi];
                 return /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(
                   "button",
                   {
-                    className: "sq " + (la ? "cur" : K[k]),
+                    className: "sq " + (la && !(cung && M.G.checked) ? "cur" : K[k] + (cung ? " cung" : "")),
                     "data-sqi": k,
                     "data-jump": `${L.part}:${gi}:${i}`,
                     "aria-label": `Câu ${k + 1}, ${K[k] === "ok" && tu ? "đã làm" : TEN2[K[k]]}`,
@@ -12044,7 +12144,7 @@
     ] });
   }
   function loiBe(M, q, nM, coMeo) {
-    const { L, S } = M, p2 = M.phan, ps = M.PS(), dt = laDienThoai(), khoa = L.part + ":" + ps.qi + "." + M.si();
+    const { L, S } = M, p2 = M.phan, ps = M.PS(), dt = laDienThoai(), khoa = L.part + ":" + ps.qi + "." + (q._gom ? "g" : M.si());
     if (M.G.checked) return M.loiBe.k === khoa && M.loiBe.h || "";
     let h = "";
     if (!(coMeo || ps.again || ps.redo || L.redoN)) {
@@ -12062,9 +12162,9 @@
   }
   var kemLuuY = (q) => [q.sample, q.note && (0, import_app53.chu)("lsNote", "Lưu ý") + ": " + q.note].filter(Boolean).join("\n\n");
   function CauHoi({ M }) {
-    const { S, L, G, CID } = M, p2 = M.phan, ps = M.PS(), q = M.cau(), F2 = M.hd(), C2 = M.cacMan(), T2 = C2.length, nM = C2.findIndex(([gi, i]) => gi === ps.qi && i === M.si()) + 1, pct = Math.round((T2 - M.conMan()) / T2 * 100), dt = laDienThoai(), con = q.kind === "passage" ? (q.qs || [])[0] : null;
-    const nhan = q.kind === "mw" ? (0, import_app53.chu)("lsWriteTag", "Bài viết") : con ? import_app53.A.qt.name(con.kind) : q.type || (q.kind === "passage" ? q.plain ? import_app53.A.qt.tenGiang(q) : (0, import_app53.chu)("lsRich", "Bài đọc") : (DANG[q.kind] || [q.kind])[0]);
-    const loi2 = (["cards", "theory", "dialogue", "speak", "write"].includes(q.kind) ? q.instr : (q.plain ? q.title : "") || boGio(q.p) || q.instr || (q._len && q.kind === "passage" ? q.qs[0].p : "") || (q.kind === "passage" && (q.text || []).length ? (0, import_app53.chu)("lsReadAsk", "Bạn đọc bài rồi trả lời các câu hỏi.") : "") || q.title || (q.kind === "passage" ? (0, import_app53.chu)("lsSetAsk", "Làm câu sau.") : "")) || "";
+    const { S, L, G, CID } = M, p2 = M.phan, ps = M.PS(), q = M.cau(), F2 = M.hd(), C2 = M.cacMan(), T2 = C2.length, { dau: nM, chu: soCau4 } = M.soMan(), viTri = `${soCau4}/${T2}`, pct = Math.round((T2 - M.conMan()) / T2 * 100), dt = laDienThoai(), con = q.kind === "passage" ? (q.qs || [])[0] : null, lan = !!q._gom && q.qs.some((x) => x.kind !== con.kind);
+    const nhan = q.kind === "mw" ? (0, import_app53.chu)("lsWriteTag", "Bài viết") : lan ? (0, import_app53.chu)("lsNgheT", "Bài nghe") : con ? import_app53.A.qt.name(con.kind) : q.type || (q.kind === "passage" ? q.plain ? import_app53.A.qt.tenGiang(q) : (0, import_app53.chu)("lsRich", "Bài đọc") : (DANG[q.kind] || [q.kind])[0]);
+    const loi2 = (["cards", "theory", "dialogue", "speak", "write"].includes(q.kind) ? q.instr : (q.plain ? q.title : "") || boGio(q.p) || q.instr || (q._len && q.kind === "passage" ? q.qs[0].p : "") || (q.kind === "passage" && (q.text || []).length ? (0, import_app53.chu)("lsReadAsk", "Bạn đọc bài rồi trả lời các câu hỏi.") : "") || q.title || (q._gom ? (0, import_app53.chu)("lsNgheAsk", "Nghe rồi trả lời các câu bên dưới.") : q.kind === "passage" ? (0, import_app53.chu)("lsSetAsk", "Làm câu sau.") : "")) || "";
     const [de, ghi2] = import_app53.A.deBai(import_app53.A.qt.boHinhT(loi2)), phu = (t8) => {
       const [x, y] = import_app53.A.deBai(t8);
       return /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
@@ -12073,15 +12173,16 @@
       ] });
     }, phuDe = q.kind === "passage" && q.plain && boGio(q.p) && boGio(q.p) !== loi2 ? phu(boGio(q.p)) : q.kind === "tvideo" && import_app53.A.tv ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("p", { className: "q-sub", children: import_app53.A.tv.desc(q) }) : (["mc", "type", "order", "match"].includes(q.kind) || coQT(q.kind)) && q.instr && q.instr !== loi2 ? phu(q.instr) : null, hienS = q.s && !import_app53.A.qt.ownsS(q.kind);
     const hk = con ? con.kind : q.kind, nhanDang = /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("span", { className: "tag up " + (DANG[hk] || ["", "t-gray"])[1], children: nhan }),
-      import_app53.A.hintBtn && hk ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_html33.Html, { h: import_app53.A.hintBtn("kind:" + hk) }) : null,
-      import_app53.A.docChon.coThe(p2, q) ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_chung56.CongTacDoc, { xong: M.veBai }) : null
+      /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("span", { className: "tag up " + (lan ? "t-blu" : (DANG[hk] || ["", "t-gray"])[1]), children: nhan }),
+      import_app53.A.hintBtn && hk && !lan ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_html33.Html, { h: import_app53.A.hintBtn("kind:" + hk) }) : null,
+      (q._gom ? q.qs.some((x) => import_app53.A.docChon.coThe(p2, { ...q, qs: [x] })) : import_app53.A.docChon.coThe(p2, q)) ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_chung56.CongTacDoc, { xong: M.veBai }) : null
     ] });
     let lai = null;
-    if (L.redoN) lai = /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("span", { className: "tag t-amb q-redo", children: "Làm lại câu sai" + (L.redoT > 1 ? ` ${L.redoI}/${L.redoT}` : "") });
+    const dai = (a) => q._gom && q.qs.length > 1 ? `${a}–${a + q.qs.length - 1}` : String(a);
+    if (L.redoN) lai = /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("span", { className: "tag t-amb q-redo", children: "Làm lại câu sai" + (L.redoT > 1 ? ` ${dai(L.redoI || 1)}/${L.redoT}` : "") });
     else if (ps.redo && ps.redo.includes(ps.qi)) {
       const D = ps.redo.flatMap((gi) => M.dsCau(gi).map((i) => gi + "." + i));
-      lai = /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("span", { className: "tag t-amb q-redo", children: "Làm lại câu sai" + (D.length > 1 ? ` ${D.indexOf(ps.qi + "." + M.si()) + 1}/${D.length}` : "") });
+      lai = /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("span", { className: "tag t-amb q-redo", children: "Làm lại câu sai" + (D.length > 1 ? ` ${dai(D.indexOf(ps.qi + "." + M.dsCau(ps.qi)[q._gom ? 0 : M.dsCau(ps.qi).indexOf(M.si())]) + 1)}/${D.length}` : "") });
     }
     const chinh = CID === import_app53.A.MAIN_COURSE, nutPhu = /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { className: "qb-acts", children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(
       import_html33.Html,
@@ -12110,14 +12211,14 @@
             "data-tour-at": M.moSo ? void 0 : "lesson-prog",
             "data-act": "sqs",
             "aria-expanded": M.moSo,
-            "aria-label": (0, import_app53.chu)("lsProgAria", "Câu {i} trên {n}, bấm để chọn câu khác").replace("{i}", String(nM)).replace("{n}", String(T2)),
+            "aria-label": (0, import_app53.chu)("lsProgAria", "Câu {i} trên {n}, bấm để chọn câu khác").replace("{i}", soCau4.replace("–", " đến ")).replace("{n}", String(T2)),
             onClick: M.batDaySo,
             children: [
-              `${nM}/${T2}`,
+              viTri,
               /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(MuiXuong, {})
             ]
           }
-        ) : T2 > 1 ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("span", { className: "stat", children: `${nM}/${T2}` }) : null,
+        ) : T2 > 1 ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("span", { className: "stat", children: viTri }) : null,
         ps.streak > 1 ? /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("span", { className: "stat q-fire" + (G.pop ? " pop" : ""), style: { color: "var(--org)" }, children: [
           /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(import_chung56.Icon, { ve: "flame" }),
           /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("span", { className: "vh", children: "Chuỗi đúng" }),
