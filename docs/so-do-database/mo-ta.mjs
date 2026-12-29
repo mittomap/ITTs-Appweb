@@ -248,12 +248,12 @@ tasks[].name | chữ | Tên bài
 tasks[].text | chữ | Đề bài
 tasks[].url | chữ, link | File đề` },
   'lesson_parts.data': { ten: 'Một phần trong bài học', cay: `
-them | số | 1 là phần luyện thêm: nằm cuối bài, không chặn bài sau
 key | chữ | Loại phần: minitest, vocab, listening...
 name | chữ | Tên ngắn
 title | chữ | Tiêu đề
 mins | số | Số phút
 tips | chữ[] | Mẹo của phần
+them | số | 1 là phần luyện thêm, không bắt buộc, không tính vào mốc mở bài sau
 doc | chữ | Đọc đáp án khi bấm chọn: co luôn bật, khong luôn tắt, không có là tự động theo tên phần
 pages | số | Luôn là 0. Chỗ của các câu, nội dung nằm ở questions` },
 };
@@ -346,15 +346,15 @@ qs[].s | chữ | Câu có chỗ trống
 qs[].blanks | [đáp án, cách viết khác[], phương án nhiễu[]][] | Đáp án từng chỗ trống
 qs[].ex | chữ | Giải thích
 qs[].ev | chữ | Câu trong bài làm chứng
+qs[].para | số | Đoạn trong bài có đáp án, đếm từ 0
+qs[].audio | chữ | File nghe riêng của câu
+qs[].script | chữ | Lời thoại của file nghe riêng, hiện sau khi làm
+qs[].list | chữ[] | Danh sách tiêu đề để ghép (dạng lm)
+qs[].items | [chữ, số][] | Từng mục cần ghép và số thứ tự đúng trong danh sách, đếm từ 0
 qs[].near | số | 1 là câu nghe âm gần giống nhau
 qs[].loose | số | 1 là viết đủ ý thì đúng
-qs[].chu | chữ | Chữ cái phương án, khi đề gốc không đánh A, B, C
-qs[].audio | chữ | File nghe riêng của câu
-qs[].para | số | Câu hỏi về đoạn mấy
-qs[].script | chữ | Lời thoại của file nghe riêng, hiện sau khi làm
-qs[].list | chữ[] | Câu nối đoạn: danh sách tiêu đề để chọn
-qs[].items | [tên đoạn, tiêu đề đúng][] | Câu nối đoạn: từng đoạn và số thứ tự tiêu đề đúng, đếm từ 0` }),
-  D('mc', 'Trắc nghiệm', 'Chọn một đáp án.', 'kind p opts a ex audio instr script near s type pic doc', { type: ['chữ', 'Nhãn loại câu, vd Đúng hay sai'], doc: ['số', '1 là câu hỏi về cách làm bài Nghe, không cần file nghe'], '+': 'passage | object | Bài đọc riêng của câu\n&baidoc passage.' }),
+qs[].chu | chữ | Chữ cái phương án, khi đề gốc không đánh A, B, C` }),
+  D('mc', 'Trắc nghiệm', 'Chọn một đáp án.', 'kind p opts a ex audio instr script near s type pic doc', { doc: ['số', '1 là câu hỏi về cách làm bài Nghe, không cần file tiếng'], type: ['chữ', 'Nhãn loại câu, vd Đúng hay sai'], '+': 'passage | object | Bài đọc riêng của câu\n&baidoc passage.' }),
   D('ms', 'Chọn nhiều đáp án', 'Chọn đủ mọi đáp án đúng.', 'kind instr p opts a ex', { a: ['số[]', 'Các đáp án đúng, đếm từ 0'] }),
   D('tf', 'Đúng / Sai', '', 'kind s a ex audio script p instr', { s: 'Câu cần xét', a: ['đúng/sai', 'Đáp án'] }),
   D('tn', 'Đúng / Sai / Không có thông tin', '', 'kind instr p ctx s set a ex', { s: 'Câu cần xét', a: 'Đáp án: 0 đúng, 1 sai, 2 không có thông tin' }),
@@ -374,7 +374,7 @@ qs[].items | [tên đoạn, tiêu đề đúng][] | Câu nối đoạn: từng �
   D('rd', 'Đọc đoạn văn', 'Đọc thầm rồi đọc to.', 'kind instr p s prep lim checks ex', { s: 'Đoạn cần đọc' }),
   D('pic', 'Tả tranh', '', 'kind pics instr p q prep lim checks sample', { pics: ['chữ[]', 'Mã các hình'] }),
   D('speak', 'Nói câu trả lời', 'Soạn ý, thu âm, so với bài mẫu.', 'kind instr q lim hints checks sample sampleAudio note audio img', { hints: ['chữ[]', 'Gợi ý mở đầu'] }),
-  D('write', 'Viết câu trả lời', '', 'kind instr prompt min max checks sample note lim hints', { hints: ['chữ[]', 'Gợi ý, cụm từ nên dùng'], prompt: ['chữ', 'Đề bài'], min: ['số', 'Số từ ít nhất'], max: ['số', 'Số từ nhiều nhất'], lim: 'Số ký tự nhiều nhất' }),
+  D('write', 'Viết câu trả lời', '', 'kind instr prompt min max hints checks sample note lim', { hints: ['chữ[]', 'Gợi ý ý chính, câu mở đầu'], prompt: ['chữ', 'Đề bài'], min: ['số', 'Số từ ít nhất'], max: ['số', 'Số từ nhiều nhất'], lim: 'Số ký tự nhiều nhất' }),
   D('mw', 'Viết nhiều ô', 'Như Writing Part 2, 3 của APTIS.', 'kind instr p sit boxes checks ex', { sit: ['chữ', 'Tình huống'], boxes: ['[tên, câu hỏi, từ ít nhất, từ nhiều nhất, bài mẫu][]', 'Các ô cần viết'] }),
   D('cards', 'Thẻ từ vựng', 'Không chấm.', 'kind instr items p note audio', { items: ['[từ, nghĩa, ví dụ, dịch ví dụ, file nghe][]', 'Các thẻ, mỗi thẻ 3 hoặc 5 phần'] }),
   D('theory', 'Lý thuyết', 'Có thể kèm một câu hỏi nhỏ.', 'kind instr title head rows note p opts a ex s'),
