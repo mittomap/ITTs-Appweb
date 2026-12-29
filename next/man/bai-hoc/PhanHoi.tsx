@@ -20,7 +20,8 @@ function ChuaCham({ M, q }: { M: MayBaiHoc; q: Cau }) {
       </div>
     );
   const duoc = M.chamDuoc(q),
-    haiThe = q.kind === 'passage' && A.qt.haiThe(q); /* điện thoại đang ở thẻ bài đọc, bài giảng: nút chính dẫn sang câu hỏi */
+    kem = M.kem(),
+    haiThe = !!kem || (q.kind === 'passage' && A.qt.haiThe(q)); /* điện thoại đang ở thẻ bài đọc, bài giảng: nút chính dẫn sang câu hỏi */
   return (
     <div className={'foot row' + (haiThe ? ' f-the' : '')}>
       <button className="btn b-o" data-act="next" data-mot="" onClick={() => M.tiep()}>
@@ -31,7 +32,7 @@ function ChuaCham({ M, q }: { M: MayBaiHoc; q: Cau }) {
       </span>
       {haiThe ? (
         <button className="btn b-g f-sang" data-act="sangcau" onClick={M.sangCau}>
-          {chu('lsSangCau', 'Sang câu hỏi')}
+          {kem ? chu('lsSangLam', 'Sang bài làm') : chu('lsSangCau', 'Sang câu hỏi')}
         </button>
       ) : null}
       <button className={'btn f-cham ' + (duoc ? 'b-g' : 'b-x')} data-act="check" data-mot="750" disabled={!duoc} onClick={M.bamKiemTra}>

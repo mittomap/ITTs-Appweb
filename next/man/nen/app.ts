@@ -523,7 +523,7 @@ export interface Rl {
   cur(K: string, i: number | string): string;
   chip(list: number[] | null, doan?: string[]): string;
   doan(list: number[] | null, doan?: string[]): string;
-  tabs(K: string, lam: number, tong: number): string;
+  tabs(K: string, lam: number, tong: number, tenBai?: string, tenCau?: string): string;
   passage(o: { key: string; title?: string; paras: string[]; html?: unknown }): string;
   html(doan: string[], dau: DanhDau[]): unknown;
   asked(doan: string[], hoi: string[]): string[];
@@ -672,7 +672,11 @@ export interface AppCu {
   norm(s?: string | null): string;
   nhieuCau(q: Cau): boolean;
   gomNghe(q: Cau): boolean;
-  soMan(q: Cau): number;
+  rich(doan?: string[]): string;
+  richWide(doan?: string[]): boolean;
+  soMan(q: Cau, p?: PhanHoc): number;
+  kemGiang(p: PhanHoc, gi: number): number;
+  gopGiang(p: PhanHoc, gi: number): boolean;
   sttMan(p: PhanHoc, gi: number, si: number): number;
   qnOf(q: Cau, qn: [number, number]): [number, number];
   ptOf(dung?: boolean, pt?: [number, number]): number;

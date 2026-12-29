@@ -350,6 +350,19 @@ const SUA_DE = [
 const NGHE_TIEP = ['vstep-b1ft/4/practice2/2', 'vstep-b1ft/5/listening/1', 'vstep-b1ft/7/listening/1', 'aptis-b1ft/1/practice7/1', 'aptis-b1ft/2/practice7/1'];
 /* Số 1 ở cuối dòng: app thay tranh OLMS chưa có bằng hình khác, bài đó mang nhãn Demo tới khi OLMS có tranh (dòng không còn khớp) */
 const SUA_CHU = [
+  /* Bài giảng nằm chung màn với câu viết, câu nói sau nó (docs/10 mục 64): số "hoạt động N" của OLMS không còn khớp số câu học viên thấy, nên gọi bằng việc */
+  ['vstep-b2ft/20', '- Hoạt động 2–6 là câu trích từ một bài Mock 1 (đề: cấm quảng cáo đồ ăn nhanh nhắm vào trẻ em). Hoạt động 7: áp dụng', '- 5 câu đầu trích từ một bài Mock 1 (đề: cấm quảng cáo đồ ăn nhanh nhắm vào trẻ em). Câu cuối: áp dụng'],
+  ['vstep-b2ft/21', 'nói liền 3 phút (hoạt động 2), rồi trả lời 3 câu hỏi thêm, mỗi câu khoảng 40 giây (hoạt động 3–5).', 'nói liền 3 phút, rồi trả lời 3 câu hỏi thêm, mỗi câu khoảng 40 giây.'],
+  ['vstep-b2ft/21', 'Nói xong hoạt động 2 thì nghe lại ngay, đếm cụm rào đón rồi ghi vào hoạt động 6. Dưới 3 cụm: đọc bài mẫu hoạt động 2, chọn 5 cụm', 'Nói xong bài 3 phút thì nghe lại ngay, đếm cụm rào đón rồi ghi vào câu cuối của phần này. Dưới 3 cụm: đọc bài mẫu của bài nói đó, chọn 5 cụm'],
+  ['vstep-b2ft/21', 'Nhớ lại bài nói ở hoạt động 2, ghi', 'Nhớ lại bài nói 3 phút, ghi'],
+  ['vstep-b2ft/25', 'dựa vào bằng chứng ở hoạt động 2', 'dựa vào bằng chứng bạn đã ghi'],
+  ['vstep-b2ft/25', 'có bằng chứng ở hoạt động 2', 'có bằng chứng bạn đã ghi'],
+  ['vstep-b2ft/29', 'ghi bằng chứng ở hoạt động 2. b.', 'ghi bằng chứng vào câu đầu của phần này. b.'],
+  ['vstep-b2ft/29', 'dựa vào bằng chứng ở hoạt động 2', 'dựa vào bằng chứng bạn đã ghi'],
+  ['vstep-b2ft/29', 'có bằng chứng ở hoạt động 2', 'có bằng chứng bạn đã ghi'],
+  ['vstep-b2ft/30', 'Topic 1: Music (hoạt động 2–4). Topic 2: Getting around (hoạt động 5–7).', 'Topic 1: Music (3 câu đầu). Topic 2: Getting around (3 câu tiếp theo).'],
+  ['vstep-b2ft/30', '2 phút nói (hoạt động 8).', '2 phút nói.'],
+  ['vstep-b2ft/30', '3 phút nói (hoạt động 9), rồi trả lời 3 câu hỏi thêm (hoạt động 10–12).', '3 phút nói, rồi trả lời 3 câu hỏi thêm.'],
   ['aptis-b2ft/24', '🎙 Bản ghi âm từ Buổi 1 đến Buổi 24', '🎙 Bảng số giây nói của hai lần thi thử'],
   ['aptis-b2ft/24', 'mở bản ghi âm đầu tiên của bạn ở Buổi 1, rồi nghe bản ghi hôm nay. Nghe liền nhau. Bạn sẽ tự biết mình đã đi xa đến đâu.', 'nói lại câu đầu tiên bạn đã nói ở Buổi 1, nghe lại ngay. So với lần đầu, bạn sẽ thấy mình đã đi được bao xa.'],
   ['aptis-b2ft/24', 'Hẹn gặp bạn ở ngày thi. Good luck!', 'Chúc bạn thi tốt. Good luck!'],
