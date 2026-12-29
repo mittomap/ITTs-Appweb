@@ -40,7 +40,7 @@
     [33,"Let’s go out for dinner! · National treasures","Chọn hiện tại hoàn thành hay quá khứ đơn, nói 2 phút về một trải nghiệm (Nói P4), chọn 7 tiêu đề cho 7 đoạn (Đọc P4).","learn"],
     [34,"Revise and Check 11&12","Ôn trạng từ, to V, mạo từ, hiện tại hoàn thành; làm Đọc P3, Nghe P2, Nói P4, Viết P2 bấm giờ.","review"],
     [35,"Mini Test 1: Core, Đọc, Nghe","Làm Core, Đọc, Nghe theo đúng thời gian thi trên máy và tự giải thích câu sai.","test"],
-    [36,"Mini Test 2: Nói, Viết · Tổng kết chặng","Làm Nói P1–P3, Viết P1–P4 trên máy, tự chấm theo bài mẫu và xem mình đã sẵn sàng lên chặng B1 chưa.","test"]
+    [36,"Mini Test 2: Nói, Viết · Tổng kết chặng","Làm Nói P1–P4, Viết P1–P4 trên máy, tự chấm theo bài mẫu và xem mình đã sẵn sàng lên chặng B1 chưa.","test"]
   ];
   A.SYLLABUS["aptis-a2ft"] = [
     [1,"Làm quen lớp + Thông tin bản thân","Giới thiệu tên, quê, tuổi, số điện thoại bằng động từ be và trả lời 3 câu hỏi cá nhân Nói P1 trong 30 giây mỗi câu.","learn"],

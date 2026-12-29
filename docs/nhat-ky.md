@@ -4,7 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 29/12/2026
 
-- **APTIS A1→A2 Bình thường có 12/36 bài:** Bài 4 tới 12 lấy từ bộ soạn trên máy của Team academic, đủ file nghe, hình flashcard. docs/06.
+- **APTIS A1→A2 Bình thường đủ 36/36 bài:** Bài 4 tới 36 lấy từ bộ soạn trên máy của Team academic, đủ file nghe, hình flashcard. Ba người duyệt đọc từng câu Bài 13–36, đã sửa các câu có hai đáp án đúng, màn thiếu bảng, tranh. docs/06.
 - **Các câu nghe chung một đoạn nằm chung một màn, mọi khóa:** thanh nghe đứng yên, một nút Kiểm tra, chấm xong mở lời thoại. Ngoại lệ duy nhất của nguyên tắc một câu mỗi màn: docs/10 mục 57.
 - **Bấm chọn đáp án thì app đọc đáp án đó** (anh yêu cầu, nhất là phần phát âm). Bài nghe, bài đọc, luyện đề, mini-test, Thi thử im. Có công tắc cho học viên, admin bật tắt từng loại phần. Chưa nghe thử trên điện thoại thật. docs/02 mục Đọc đáp án khi bấm chọn, bài kiểm `doc-chon-test.js`.
 - **Bỏ nút bấm vào thử ở màn đăng nhập** app và trang quản trị, kèm nút điền thử ở thẻ Tạo tài khoản. Tài khoản `demo`, `admin` vẫn dùng được khi gõ tay. Cổng Mentor còn dòng mã dùng thử.
