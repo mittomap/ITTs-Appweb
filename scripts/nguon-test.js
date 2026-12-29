@@ -8,7 +8,7 @@ let fail = 0; const ok = (t, c, x) => { if (!c) fail++; console.log((c ? 'OK  ' 
   C.forEach((c) => require(D + 'sessions-' + c + '.js')); require(D + 'nguon.js'); A.MOCKS = []; ['vstep', 'aptis'].forEach((k) => require(D + 'mock-olms-' + k + '.js'));
   C.forEach((c) => GOC(c === 'vstep-b1ft' ? A.VSTEP_SESSIONS : A.COURSE_SESSIONS[c])); /* ảnh, file nghe đã nén trong app: so bằng địa chỉ OLMS */
   const S = { ...A.COURSE_SESSIONS, 'vstep-b1ft': A.VSTEP_SESSIONS }, sai = [];
-  C.forEach((c) => (A.NGUON.bai[c] || []).forEach((no) => { const s = S[c].find((x) => x.no === no), ids = moc.buoi[c + '/' + no] || []; if (!s || s.src !== 'olms' || ids.length !== s.parts.length || s.parts.some((p, i) => hash(p) !== (moc.bai[ids[i]] || {}).out)) sai.push(c + '/' + no); }));
+  C.forEach((c) => (A.NGUON.bai[c] || []).forEach((no) => { const s = S[c].find((x) => x.no === no), ids = moc.buoi[c + '/' + no] || [], G = s ? s.parts.filter((p) => !p.them) : [] /* phần Luyện thêm tự soạn, không so với OLMS */; if (!s || s.src !== 'olms' || ids.length !== G.length || G.some((p, i) => hash(p) !== (moc.bai[ids[i]] || {}).out)) sai.push(c + '/' + no); }));
   ok('bài có nhãn OLMS không bị sửa tay sau lần so cuối', !sai.length, sai);
   ok('đề thi thử OLMS đủ 50 mỗi kỳ thi, mã không trùng', ['VSTEP', 'APTIS'].every((e) => A.MOCKS.filter((t) => t.exam === e || (e === 'VSTEP' && !t.exam)).length >= 50) && new Set(A.MOCKS.map((t) => t.id)).size === A.MOCKS.length);
   const cho = (c, no) => { const s = S[c].find((x) => x.no === no); return s.src !== 'olms' && (A.NGUON.bai[c] || []).includes(no); };
