@@ -275,6 +275,7 @@ button.ses-h:hover{background:var(--soft2)}
 .sq.some{background:var(--ambT);color:var(--amb);border-color:transparent}
 .sq.no{background:var(--badT);color:var(--redI);border-color:var(--bad)}
 .sq.cur{background:var(--ac);color:#fff;border-color:var(--ac);box-shadow:0 3px 0 var(--acD)}
+.sq.cung:not(.ok,.no,.some){background:var(--acT);color:var(--acI);border-color:transparent}
 .sections{display:flex;gap:8px;flex-wrap:wrap}
 .sections button{height:36px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;background:var(--bg);color:var(--mute);border:1.5px solid var(--line)}
 .sections button[aria-pressed=true]{background:var(--acT);color:var(--acI);border-color:transparent}
@@ -4388,6 +4389,10 @@ th .r-sai,th .r-dung{color:inherit;font-weight:inherit}
 @media (max-width:900px){.au-top .transcript{max-height:calc(34vh * var(--vf, 1))}}
 .transcript[data-con]::after{margin-inline:-14px;bottom:-12px}
 /* Nền đặc cho khối nghe đứng yên: câu hỏi cuộn qua không ló ra ở khe */
+.card.quiz:has(.gom-au){overflow:clip}/* các câu nghe chung một đoạn: thanh nghe đứng yên trong lúc làm và lúc xem lời giải; điện thoại: kể cả khi đang ở thẻ Câu hỏi */
+@media (min-width:1100px){.qt-pass .ls-gi.gom-au>.audio{position:sticky;top:calc(var(--rl-top,65px) + 12px);z-index:5;background:var(--card)}}
+@media (max-width:1099px){.qt-pass .gom-au.gom-au.gom-au.gom-au{display:contents}.qt-pass .gom-au>.audio{position:sticky;top:calc(var(--rl-top,129px) + 8px);z-index:5;background:var(--card);box-shadow:0 -9px 0 var(--card),0 8px 8px -8px rgba(0,0,0,.12)}.qt-pass:has(>.rl-tabs) .gom-au>.audio{top:calc(var(--rl-top,129px) + 74px)}.qt-pass .gom-au>.audio .meta{display:none}.qt-pass[data-rlt=q]>.gom-au.rl-col-p>:not(.audio,.transcript){display:none}}
+@media (min-width:1100px){.card.quiz .q-body.has-side>.gom-au.au-doc.sticky{max-height:min(calc(100vh * var(--vf, 1) - var(--rl-top,65px) - 138px),calc(var(--cao,9999px) - 104px))}}/* chừa chỗ thanh kết quả ở đáy màn */
 .qt-pass .au-top{background:var(--card);box-shadow:0 -9px 0 var(--card),0 8px 8px -8px rgba(0,0,0,.12)}
 /* Lời thoại dài trên máy tính: cột trái đứng yên như bài đọc, câu hỏi bên phải */
 @media (min-width:1100px){.q-body.has-side:has(>.au-doc:first-child){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.qt-pass .au-doc{box-shadow:none}.qt-pass .au-doc .transcript{flex:0 1 auto;min-height:0;max-height:none}.qt-pass .au-doc .audio{flex-wrap:wrap}.q-body.has-side>.au-doc:first-child~.rl-col-q .rl-navw{position:sticky;margin-top:-12px}}

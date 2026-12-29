@@ -669,6 +669,7 @@ export interface AppCu {
   /* Màn học một bài (next/man/bai-hoc/). Cách đếm câu, kết quả từng phần: src/js/util.js, store.js */
   norm(s?: string | null): string;
   nhieuCau(q: Cau): boolean;
+  gomNghe(q: Cau): boolean;
   soMan(q: Cau): number;
   sttMan(p: PhanHoc, gi: number, si: number): number;
   qnOf(q: Cau, qn: [number, number]): [number, number];

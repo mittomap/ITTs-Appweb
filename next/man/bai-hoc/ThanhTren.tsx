@@ -160,11 +160,12 @@ export function DaySo({ M }: { M: MayBaiHoc }) {
           {lat(-1, chu('sqPrevAria', 'Hiện các câu trước'))}
           {C.map(([gi, i], k) => {
             const la = gi === ps.qi && i === nay,
+              cung = gi === ps.qi && M.gom() && M.dsCau(gi).includes(i) /* cùng màn với câu đang mở */,
               tu = A.selfMark(p.pages[gi]) || !!(ps.sf || {})[gi];
             return (
               <button
                 key={k}
-                className={'sq ' + (la ? 'cur' : K[k])}
+                className={'sq ' + (la && !(cung && M.G.checked) ? 'cur' : K[k] + (cung ? ' cung' : ''))}
                 data-sqi={k}
                 data-jump={`${L.part}:${gi}:${i}`}
                 aria-label={`Câu ${k + 1}, ${K[k] === 'ok' && tu ? 'đã làm' : TEN[K[k]]}`}

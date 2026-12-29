@@ -44,7 +44,9 @@ function ChuaCham({ M, q }: { M: MayBaiHoc; q: Cau }) {
 const donVi = (q?: Cau): string =>
   !q
     ? 'ý'
-    : q.kind === 'passage'
+    : q._gom
+      ? 'câu'
+      : q.kind === 'passage'
       ? donVi((q.qs || [])[0])
       : q.kind === 'match'
         ? 'cặp'
@@ -76,8 +78,8 @@ export function PhanHoi({ M, q: q0 }: { M: MayBaiHoc; q: Cau }) {
   if (!G.checked) return <ChuaCham M={M} q={q0} />;
   /* Câu trong bài đọc, bài nghe: thanh kết quả nói về chính câu đó, cùng kiểu với câu lẻ */
   const qt = coQT(q0.kind),
-    con = q0.kind === 'passage' && !chiDoc(q0),
-    giai = con ? A.qt.exCau(q0) : A.qt.exText(q0) /* lời giải không nhắc lại đáp án đã ghi */,
+    con = q0.kind === 'passage' && !chiDoc(q0) && !q0._gom,
+    giai = con ? A.qt.exCau(q0) : q0._gom ? '' : A.qt.exText(q0) /* lời giải không nhắc lại đáp án đã ghi */,
     q: Cau = con ? { ...q0.qs![0], ex: giai } : q0,
     x = qt ? (con ? M.X().sub![0] : M.X()) : null,
     qtc = coQT(q.kind),
@@ -212,7 +214,7 @@ export function PhanHoi({ M, q: q0 }: { M: MayBaiHoc; q: Cau }) {
     if (q.kind === 'cards') return <p>Giờ làm bài tập để nhớ lâu hơn nhé.</p>;
     return giai ? <p>{giai}</p> : null;
   }
-  const canh = dangThem(q).k ? chu('qxFix', 'Đáp án đúng nằm ngay cạnh chỗ sai.') : chu('ptEach', 'Lời giải nằm ở trên.');
+  const canh = q0._gom ? chu('lsGomX', 'Lời giải nằm ngay dưới từng câu.') : dangThem(q).k ? chu('qxFix', 'Đáp án đúng nằm ngay cạnh chỗ sai.') : chu('ptEach', 'Lời giải nằm ở trên.');
   if (ptr) {
     /* Đúng một phần: nền vàng nhạt, không gọi là sai */
     const v = { dung: ptr[0], tong: ptr[1], con: Math.max(0, ptr[1] - ptr[0]) },

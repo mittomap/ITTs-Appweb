@@ -2,6 +2,11 @@
 
 Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi tiết ở đâu, còn dở gì. Repo công khai: không ghi mật khẩu, số điện thoại, đường dẫn Quản trị web. Nội dung lấy từ OLMS có nhật ký riêng: `docs/olms-nhat-ky.md`.
 
+## 29/12/2026
+
+- **APTIS A1→A2 Bình thường có 12/36 bài:** Bài 4 tới 12 lấy từ bộ soạn trên máy của Team academic, đủ file nghe, hình flashcard. docs/06.
+- **Các câu nghe chung một đoạn nằm chung một màn, mọi khóa:** thanh nghe đứng yên, một nút Kiểm tra, chấm xong mở lời thoại. Ngoại lệ duy nhất của nguyên tắc một câu mỗi màn: docs/10 mục 57.
+
 ## 28/12/2026
 
 - **App trên Vercel lên bản a81d4efc, database lên phiên bản 17** (anh bảo đồng bộ, chọn không sao lưu). Dọn 117 đề demo cũ. Kiểm trên bản thật thấy màn đăng nhập admin in nguyên mã HTML ở dòng tài khoản mẫu: đã sửa trên `main`, chờ lần đồng bộ sau; `nhom-viec-test.js` thêm phần soi mã HTML hiện thành chữ và màn đăng nhập admin, Cổng Mentor.

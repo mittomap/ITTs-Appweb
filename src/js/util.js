@@ -80,6 +80,8 @@ window.App = window.App || {};
   };
   /* Màn học luôn 1 câu mỗi màn (docs/10 mục 57): hoạt động nhiều câu (bài đọc, bài nghe và các câu của nó) đi thành từng màn. soMan = số màn, manXong = số màn đã làm của một phần */
   A.nhieuCau = (q) => !!q && q.kind === 'passage' && A.qCount(q) > 1;
+  /* Các câu nghe chung một đoạn (audio đặt ở bài mẹ): màn học để chung một màn, một nút Kiểm tra (docs/10 mục 57) */
+  A.gomNghe = (q) => A.nhieuCau(q) && !!q.audio;
   A.soMan = (q) => (A.nhieuCau(q) ? A.qCount(q) : 1);
   A.manXong = (p, ps) => p.pages.reduce((t, q, gi) => { const top = ps && ps.top, r = A.bestRes(ps)[gi], n = A.soMan(q), z = ps && (top ? ps.topQn : ps.qn), b = ps && (top ? ps.topQb : ps.qb); return t + (r == null && !(n > 1 && z && z[gi]) ? 0 : n > 1 ? n - ((b || {})[gi] || []).length : 1); }, 0);
   /* Số thứ tự màn (câu) trong phần, đếm từ 1: số học viên thấy trên dãy ô */

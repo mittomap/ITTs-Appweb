@@ -35,6 +35,8 @@ export type Cau = CauDe & {
   _n?: number;
   _stt?: number;
   _len?: boolean;
+  _gom?: boolean; /* các câu nghe chung một đoạn, cả nhóm một màn (MayBaiHoc.nhom); _st: số thứ tự từng câu */
+  _st?: number[];
 };
 export type PhanHoc = Phan & { key?: string; tips?: string[]; pages: Cau[] };
 export type BuoiHoc = Omit<Bai, 'parts'> & { parts: PhanHoc[]; self: [string, string?][]; mins?: number };
@@ -96,6 +98,7 @@ export type Lam = {
   text: string;
   x?: LamXem; /* câu do qt.js vẽ */
   wrote?: boolean; /* câu nói mà chỉ viết */
+  lai?: boolean; /* nhóm câu nghe chung: đang làm lại, kết quả cũ vẫn còn */
   cu?: boolean; /* mở lại câu đã chấm */
   rv?: boolean; /* xem lại video để ôn */
 };

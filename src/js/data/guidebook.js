@@ -105,7 +105,7 @@
           I('Bỏ qua', 'Bạn làm câu khác trước cũng được. Khi quay lại, app nhớ chỗ bạn đang xem dở.', 'css:.foot .btn')
         ], 'Kết quả được tính theo lần trả lời đầu. Câu hỏi trong đoạn giảng lại chỉ để luyện thêm. Khi bạn xem lại video để ôn, kết quả cũ vẫn được giữ.', '#/khoa-hoc/toeic-450/buoi-1/phan-2'),
       P(H, 'Khóa học và bài học', 'hoc-mot-buoi', 'Học một bài: từng phần, từng câu',
-        'Bài học VSTEP, APTIS được chia thành nhiều phần ngắn như ôn bài trước, từ vựng, ngữ pháp, 4 kỹ năng, luyện dạng đề và bài về nhà. Bài học TOEIC gồm video tương tác và bài luyện. Mỗi màn chỉ có một câu, làm xong bạn bấm Tiếp tục. Bài đọc, bài nghe có nhiều câu thì bài vẫn ở cạnh từng câu.', [
+        'Bài học VSTEP, APTIS được chia thành nhiều phần ngắn như ôn bài trước, từ vựng, ngữ pháp, 4 kỹ năng, luyện dạng đề và bài về nhà. Bài học TOEIC gồm video tương tác và bài luyện. Mỗi màn có một câu, làm xong bạn bấm Tiếp tục. Bài đọc có nhiều câu thì bài vẫn ở cạnh từng câu. Các câu nghe chung một đoạn nằm chung một màn, bạn làm hết rồi bấm Kiểm tra một lần.', [
           I('Danh sách bài học và phần', 'Đây là các bài và phần của chặng đang học. Bạn bấm vào chặng hoặc tốc độ khác để xem bài. Chấm màu cho biết phần nào đang làm, đúng, đúng một phần, sai hay chưa làm.', 'lesson-nav'),
           I('Tiến trình phần', 'Mỗi ô là một câu (trên điện thoại, bấm số như 2/6 để mở các ô). Màu xanh là đúng, vàng là đúng một phần, hồng là sai. Với phần dài, bạn bấm … để xem các số khác.', 'lesson-prog'),
           I('Combo', 'Bạn đúng liền 3 câu thì được combo. Câu có nhiều ý thì được điểm từng ý.', 'css:.qtop'),
@@ -114,10 +114,10 @@
           I('Tiến độ bài học', 'Số phần đã xong trên tổng số phần của bài học. Vòng tròn là phần trăm câu đã làm.', 'css:.l-top .ring')
         ], 'Khi bạn gặp một dạng câu lần đầu, bé sẽ chỉ cách làm ngay trên câu đó. Bấm Đã hiểu để ẩn.', '#/khoa-hoc/vstep-b1/buoi-4'),
       P(H, 'Khóa học và bài học', 'dang-hoat-dong', 'Các dạng câu trong bài học',
-        'Mỗi màn là một câu và luôn ghi rõ bạn cần làm gì. Lần đầu gặp dạng mới, bạn sẽ thấy lời hướng dẫn của bé ngay trên câu.', [
+        'Mỗi màn là một câu, hoặc các câu nghe chung một đoạn, và luôn ghi rõ bạn cần làm gì. Lần đầu gặp dạng mới, bạn sẽ thấy lời hướng dẫn của bé ngay trên câu.', [
           I('Nhãn dạng câu', 'Cho biết dạng câu. Bấm dấu hỏi cạnh nhãn để xem lại cách làm.', 'css:.qb .tag.up'),
-          I('Lời thoại, bài nghe', 'Bạn bấm nút phát để nghe và đổi tốc độ 1x, 0.75x nếu cần. Khi luyện, bạn nghe lại bao nhiêu lần cũng được.', ''),
-          I('Dãy số câu', 'Bấm một số để sang câu đó. Bài đọc, bài nghe có nhiều câu thì bài luôn nằm cạnh từng câu. Bạn thoát giữa chừng, các câu đã làm vẫn còn.', 'css:.sq'),
+          I('Lời thoại, bài nghe', 'Bạn bấm nút phát để nghe và đổi tốc độ 1x, 0.75x nếu cần. Khi luyện, bạn nghe lại bao nhiêu lần cũng được. Kiểm tra xong, lời thoại mở ra và đánh dấu chỗ chứa đáp án.', ''),
+          I('Dãy số câu', 'Bấm một số để sang câu đó. Bài đọc có nhiều câu thì bài luôn nằm cạnh từng câu. Câu nằm sẵn trên màn thì app cuộn tới câu đó. Bạn thoát giữa chừng, các câu đã làm vẫn còn.', 'css:.sq'),
           I('Thẻ từ, lý thuyết, gõ, nối, sắp xếp', 'Với thẻ từ, bạn bấm để lật xem nghĩa. Sau phần lý thuyết có câu kiểm tra. Các bài gõ đáp án, nối cặp, sắp xếp câu đều được chấm ngay.', ''),
           I('Speaking, Writing', 'Speaking có chỗ soạn bài trước khi nói (không bắt buộc, không tính giờ), có đồng hồ, ghi âm nếu trình duyệt cho phép, tự chấm theo tiêu chí. Writing đếm số từ, có bài mẫu và tiêu chí tự chấm.', '')
         ], 'Nếu đọc giải thích mà vẫn chưa hiểu, bạn bấm Hỏi Mentor câu này ở góc câu hỏi.', '#/khoa-hoc/vstep-b1/buoi-4'),
