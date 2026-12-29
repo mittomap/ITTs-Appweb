@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useReducer, type CSSProperties, type ReactNode } from 'react';
 import { A, chu, type MaModule } from './app';
 import { Html } from './html';
 import { useDuLieu } from './man';
@@ -243,3 +243,27 @@ export function CuoiBai({ dung, moc, ten, giua, children }: { dung: number; moc:
   );
 }
 export { linkKhoa };
+/* Công tắc Đọc khi chọn (src/js/doc-chon.js): trên câu hỏi, cuối mục lục bài học, Hồ sơ */
+export function CongTacDoc({ xong }: { xong?: () => void }) {
+  const [, ve] = useReducer((n: number) => n + 1, 0);
+  if (!A.docChon.chung()) return null;
+  return (
+    <button
+      type="button"
+      className="switch sw-doc"
+      role="switch"
+      data-docchon=""
+      aria-checked={A.docChon.bat()}
+      onClick={() => {
+        A.docChon.doi();
+        ve();
+        if (xong) xong();
+      }}
+    >
+      <span className="sw-l">{chu('docChonL', 'Đọc khi chọn')}</span>
+      <span className="sw" aria-hidden="true">
+        <i />
+      </span>
+    </button>
+  );
+}

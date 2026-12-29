@@ -459,6 +459,11 @@ export function courseMain() {
       />
       <div id="st-pmore" className="st-more" hidden>
         {list(pp.concat('tips'), 'Mẹo của phần', { area: true, add: 'Thêm mẹo' })}
+        {sel(pp.concat('doc'), 'Đọc đáp án khi học viên bấm chọn', [
+          ['', 'Tự động theo loại phần'],
+          ['co', 'Luôn bật ở phần này'],
+          ['khong', 'Luôn tắt ở phần này'],
+        ])}
         {P.pages.length ? (
           <div className="st-danger">
             <button type="button" className="st-btn ghost sm danger" data-sa="clrpages" data-p={PA(pp.concat('pages'))} data-go={St.H.k(r.cid, r.si, r.pi)}>

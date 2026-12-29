@@ -621,6 +621,7 @@ export class MayBaiHoc extends May {
     G.pop = dungHet && !mem;
     store.save();
     if (!mem && q.kind !== 'tvideo') A.tieng(dungHet ? 'ok' : pt || coDung ? 'some' : 'no'); /* video đã kêu ở từng câu (tvideo.js) */
+    if (!mem) A.docChon.cham(this.doc(), dungHet);
     /* Bé ở góc phải phản ứng với tình huống đặc biệt */
     if (!mem && A.buddyEvent) {
       ps.wrongRun = dungHet ? 0 : (ps.wrongRun || 0) + (kem ? 1 : 0);
@@ -655,6 +656,7 @@ export class MayBaiHoc extends May {
   private dung() {
     if (this.timer) clearInterval(this.timer);
     this.timer = null;
+    A.docChon.huy();
     A.tts.stop();
     A.sn.flush();
     A.qt.stop();
@@ -889,6 +891,7 @@ export class MayBaiHoc extends May {
     this.xong();
   };
   lamLaiCau = () => {
+    A.docChon.dung();
     xoa(this.L.kq, this.khoaCau());
     xoa(this.L.dr, this.khoaCau());
     this.dapAn = null;
@@ -1238,10 +1241,24 @@ export class MayBaiHoc extends May {
     });
   };
 
+  /* ---------- Đọc đáp án khi bấm chọn (src/js/doc-chon.js) ---------- */
+  doc() {
+    return this.coCau() ? A.docChon.cau(this.phan, this.cau()) : null;
+  }
+  loa = (dapAn: string) => A.docChon.loa(this.doc(), dapAn);
+  private dangNghe() {
+    const x = this.G.x as (LamXem & { nghe?: number | null }) | undefined;
+    return this.G.playing || !!(x && (x.playing || x.nghe != null));
+  }
+  private docDapAn(dapAn: unknown) {
+    A.docChon.chon(this.doc(), dapAn, this.dangNghe());
+  }
+
   /* ---------- Làm bài ---------- */
   chon(i: number) {
-    if (this.G.checked) return;
+    if (this.G.checked) return this.docDapAn(this.cau().opts![i]); /* chấm rồi: chỉ nghe lại */
     this.G.picked = i;
+    this.docDapAn(this.cau().opts![i]);
     this.xong();
   }
   ghep(i: number) {
@@ -1455,8 +1472,15 @@ export class MayBaiHoc extends May {
       return this.veBai();
     }
     if (!d.qa || !coQT(q.kind)) return;
+    if (G.checked && ['pick', 'tog'].includes(d.qa)) return this.docDapAn(((q.kind === 'passage' ? q.qs![+d.qi!] : q).opts || [])[+d.qv!]); /* chấm rồi: chỉ nghe lại */
     if (G.checked && !['pplay', 'pscript', 'arplay', 'ck'].includes(d.qa) && !(G.wrote && d.qa === 'rrec')) return;
     if (!A.qt.click(q, this.X(), b.dataset, this.veBai)) return;
+    if (['pick', 'tog', 'chip'].includes(d.qa)) {
+      const con = q.kind === 'passage' ? q.qs![+d.qi!] : q,
+        x = (q.kind === 'passage' ? this.X().sub![+d.qi!] : this.X()) as LamXem & { picks?: number[] };
+      if (d.qa === 'chip') this.docDapAn(d.qv);
+      else if (d.qa === 'pick' || (x.picks || []).includes(+d.qv!)) this.docDapAn((con.opts || [])[+d.qv!]);
+    }
     if (d.qa === 'pplay' || d.qa === 'arplay') G.playing = false;
     this.xong();
     if (this.coCau() && this.cau() === q) A.qt.refocus(this.goc, d);
@@ -1484,6 +1508,7 @@ export class MayBaiHoc extends May {
     if (this.G.checked || !coQT(q.kind)) return;
     const x = this.X();
     A.qt.input(q, x, o);
+    if (o.dataset.qin === 'dd' && o.value) this.docDapAn(o.value);
     if (q.kind === 'mw') {
       (this.L.writing = this.L.writing || {})[this.khoaCau()] = x.vals!.slice();
       luuSau();
@@ -1561,6 +1586,7 @@ export class MayBaiHoc extends May {
     addEventListener('scroll', this.khiCuon, { passive: true });
     addEventListener('resize', this.khiDoiCo);
     addEventListener('pointerdown', this.khiCham, true);
+    if (window.speechSynthesis && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', this.veBai); /* Chrome tải giọng xong sau lần vẽ đầu: hiện hình loa */
     store.get().lastLesson = this.S.id;
     store.save();
   }
@@ -1569,6 +1595,7 @@ export class MayBaiHoc extends May {
     removeEventListener('scroll', this.khiCuon);
     removeEventListener('resize', this.khiDoiCo);
     removeEventListener('pointerdown', this.khiCham, true);
+    if (window.speechSynthesis && speechSynthesis.removeEventListener) speechSynthesis.removeEventListener('voiceschanged', this.veBai);
     if (dangMo === this) dangMo = null;
     this.luuNhap();
     ghiNhap();

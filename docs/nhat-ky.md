@@ -2,6 +2,10 @@
 
 Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi tiết ở đâu, còn dở gì. Repo công khai: không ghi mật khẩu, số điện thoại, đường dẫn Quản trị web. Nội dung lấy từ OLMS có nhật ký riêng: `docs/olms-nhat-ky.md`.
 
+## 29/12/2026
+
+- **Bấm chọn đáp án thì app đọc đáp án đó** (anh yêu cầu, nhất là phần phát âm). Bài nghe, bài đọc, luyện đề, mini-test, Thi thử im. Có công tắc cho học viên, admin bật tắt từng loại phần. Chưa nghe thử trên điện thoại thật. docs/02 mục Đọc đáp án khi bấm chọn, bài kiểm `doc-chon-test.js`.
+
 ## 28/12/2026
 
 - **App trên Vercel lên bản a81d4efc, database lên phiên bản 17** (anh bảo đồng bộ, chọn không sao lưu). Dọn 117 đề demo cũ. Kiểm trên bản thật thấy màn đăng nhập admin in nguyên mã HTML ở dòng tài khoản mẫu: đã sửa trên `main`, chờ lần đồng bộ sau; `nhom-viec-test.js` thêm phần soi mã HTML hiện thành chữ và màn đăng nhập admin, Cổng Mentor.

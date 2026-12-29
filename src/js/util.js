@@ -426,7 +426,7 @@ window.App = window.App || {};
       speechSynthesis.cancel(); this.failed = false;
       const exam = rate === this.EXAM, u = new SpeechSynthesisUtterance(text);
       u.lang = 'en-GB'; u.rate = exam ? BASE : Math.min(10, (rate || BASE) * this.speed());
-      const v = speechSynthesis.getVoices().find((x) => /^en(-|_)(GB|US)/i.test(x.lang));
+      const vs = speechSynthesis.getVoices(), v = vs.find((x) => /^en[-_]GB/i.test(x.lang)) || vs.find((x) => /^en[-_]US/i.test(x.lang)); /* giọng Anh-Anh trước: phiên âm trong bài là kiểu Anh */
       if (v) u.voice = v;
       u.onend = u.onerror = () => { if (u._dead) return; this.speaking = false; this._u = null; onEnd && onEnd(); };
       this._u = u; this._cur = { text, onEnd, rate, exam };
