@@ -60,7 +60,7 @@
     },
     'vstep-a2ct': {
       name: 'VSTEP chặng A1-A2 cấp tốc – 12 bài', from: 'A1', to: 'A2',
-      who: 'Bạn đã học tiếng Anh nhưng nền A1–A2 còn hổng và cần lên chặng B1 sớm. Nếu mới bắt đầu, bạn nên học Pre-VSTEP bản Tiêu chuẩn.',
+      who: 'Bạn đã học tiếng Anh nhưng nền A1–A2 còn hổng và cần lên chặng B1 sớm. Nếu mới bắt đầu, bạn nên học Pre-VSTEP tốc độ bình thường.',
       focus: ['Tuần 1: thi đầu vào Đề 01, thì hiện tại, số, giờ, khả năng', 'Tuần 2: đại từ, sở thích, quá khứ đơn, nhà cửa, đồ ăn; Đề 02 và Đề 03', 'Tuần 3: so sánh, kế hoạch, trải nghiệm; Đề 04, thi thử Đề 05 và chữa trọn đề', 'Tuần 4: Nghe, Đọc, Viết, Nói chuyên sâu với Đề 06 và Đề 07; Mini Test cuối chặng'],
       can: ['Dùng đúng ngữ pháp A1–A2 trong câu nói, câu viết', 'Nghe và điền đúng số, giờ, giá, địa điểm', 'Đọc hiểu biển báo, thông báo, đoạn văn ngắn', 'Viết câu từ cụm từ cho sẵn, tin nhắn, thư ngắn', 'Nói đủ 4 phần của đề VSTEP.2'],
       booksHead: 'Bài học soạn theo', books: 'Tài liệu VSTEP của The Tutors, đề luyện do trung tâm tự soạn. Bài đã có sẵn trong app, bạn không cần mua sách.',
