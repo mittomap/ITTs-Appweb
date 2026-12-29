@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 62fedcc488ffc467 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 720f3c0d02765d58 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -499,16 +499,16 @@
   var Logo = () => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { className: "brand", href: "#/", "aria-label": TEN_LOGO + ", về trang chủ", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "brand-logo", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("img", { className: "lg-light", src: A.LOGO, alt: TEN_LOGO, width: "160", height: "82" }) }) });
   var SoBai = ({ n }) => n ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("i", { className: "nav-n", title: A.uiTx("hwBadge", { n }), children: n }) : null;
   function Nhanh({ x }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "nav-cay", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "nav-cay", "data-nhanh": x.ma, children: [
       /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
         "button",
         {
           type: "button",
           className: "nav-a nav-cha" + (x.trong ? " trong" : ""),
-          "data-navkho": "",
+          "data-navkho": x.ma,
           "data-tour-at": x.tour,
           "aria-expanded": x.mo,
-          "aria-controls": x.mo ? "nav-kho" : void 0,
+          "aria-controls": x.mo ? "nav-con-" + x.ma : void 0,
           "aria-current": x.on ? "true" : "false",
           children: [
             /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { ve: x.icon, s: 20 }),
@@ -518,7 +518,10 @@
           ]
         }
       ),
-      x.mo ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "nav-con", id: "nav-kho", role: "group", "aria-label": x.ten, children: x.con.map((c) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { className: "nav-a nav-kho", href: c.href, "aria-label": c.ngan, "aria-current": c.on ? "page" : "false", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: c.ten }) }, c.href)) }) : null
+      x.mo ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "nav-con", id: "nav-con-" + x.ma, role: "group", "aria-label": x.ten, children: x.con.map((c) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("a", { className: "nav-a nav-kho", href: c.href, "aria-label": c.ngan, "aria-current": c.on ? "page" : "false", "data-navtam": c.tam || void 0, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: c.ten }),
+        c.tam ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { ve: "lock", s: 14 }) : null
+      ] }, c.href)) }) : null
     ] });
   }
   function Menu({ L: L3, lop }) {

@@ -46,7 +46,7 @@
           I('Việc hôm nay', 'App chia sẵn việc cần làm mỗi ngày cho tới ngày thi. Bạn bấm Làm ở từng việc, làm xong thì việc đó được đánh dấu. Muốn xem các ngày tới, bạn bấm Xem cả lộ trình.', 'today'),
           I('Nhà tiên tri', 'Bé đoán khả năng bạn đạt mục tiêu dựa vào điểm làm đề, tiến độ khóa và việc bạn học có đều không. Bấm Dựa vào gì? để xem từng phần.', 'odds'),
           I('Chọn bé đồng hành', 'Bạn đổi bé học cùng ngay tại đây. Màu của app sẽ đổi theo màu của bé.', 'buddy'),
-          I('Menu các khu', 'Menu có Khóa học, Lộ trình, Luyện tập, Thi thử, Module khác, Đăng ký thi, Tiến độ, Hồ sơ và Sổ tay hướng dẫn này.', 'nav'),
+          I('Menu các khu', 'Menu có Khóa học, Lộ trình, Luyện tập, Thi thử, Module khác, Đăng ký thi, Tiến độ, Hồ sơ và Sổ tay hướng dẫn này. Trên máy tính, mục nào có mũi tên thì bạn bấm vào để mở các mục bên trong.', 'nav'),
           I('Chuỗi ngày học', 'Ngọn lửa là số ngày bạn học liền nhau. Bạn bấm vào để xem lịch học.', 'stats'),
           I('Nút dấu hỏi', 'Trang nào cũng có nút này. Bạn bấm vào để xem lại hướng dẫn của trang, mở Sổ tay này, hoặc nhắn, gọi cho trung tâm.', 'help'),
           I('Hỏi bé', 'Muốn hỏi về khóa học, học phí hay cách dùng app, bạn bấm bé ở góc dưới.', 'tutor')
