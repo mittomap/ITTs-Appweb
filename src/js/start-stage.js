@@ -28,9 +28,9 @@
      Ai đã có khóa từ trước ngày đổi và đang học dở 24 bài đó thì theo tiếp chương trình đó, không bị đưa về Bài 1. Học viên tự chọn tốc độ rồi (cờ doiTocDo) thì thôi xét. */
   const DOI = { APTIS: { ngay: Date.UTC(2026, 11, 28, 17), co: 'doiTocDo', ma: ['aptis-b2', 'aptis-b1', 'aptis-a2'] }, VSTEP: { ngay: Date.UTC(2026, 11, 29, 19), co: 'doiTocDoV', ma: ['vstep-b2', 'vstep-b1', 'vstep-a2'] } };
   const doiCu = (ex) => {
-    const D = DOI[ex], p = pf(); if (!D || p[D.co] || !items().some((i) => i.left > 0 && +i.at < D.ngay && (i.bundle === ex || D.ma.includes(i.cid)))) return;
-    const s = p.starts || {}, L = Object.keys(A.store.get().lessons || {}).filter((id) => A.didSes(id)), da = (cid) => A.sessionsOf(cid).some((x) => L.includes(x.id));
-    const id = s[ex] || D.ma.find((k) => da(k + 'ft')); if (!D.ma.includes(id) || !da(id + 'ft') || da(id)) return;
+    const D = DOI[ex], p = pf(); const s = p.starts || {}; if (!D || p[D.co] || (s[ex] && !D.ma.includes(s[ex]))) return;
+    const L = Object.keys(A.store.get().lessons || {}).filter((id) => A.didSes(id)), da = (cid) => A.sessionsOf(cid).some((x) => L.includes(x.id));
+    const so = (k) => A.sessionsOf(k + 'ft').filter((x) => L.includes(x.id)).length, id = s[ex] || D.ma.filter((k) => so(k)).sort((a, b) => so(b) - so(a))[0]; /* chưa ghi chặng: chặng học nhiều bài nhất */ if (!id || !da(id + 'ft') || da(id) || !items().some((i) => +i.at < D.ngay /* kể cả gói cũ đã hết hạn rồi mua lại */ && (i.bundle === ex || D.ma.includes(i.cid)))) return; /* A.account() nặng, startOf được gọi rất nhiều lần: để điều kiện này sau cùng */
     p[D.co] = 1; p.starts = Object.assign({}, s, { [ex]: id + 'ft' }); A.store.save();
   };
   A.startOf = (ex) => { doiCu(ex); const v = (pf().starts || {})[ex]; if (!v) return ''; if (valid(ex, v)) return v; const n = thayRong(v); if (n && valid(ex, n)) { pf().starts[ex] = n; A.store.save(); return n; } /* ghi hẳn tốc độ đang học: sau này chặng gốc có bài thì học viên vẫn theo tiếp chương trình này */ const b = (A.findCourse(v) || {}).altOf; return b && path(ex).includes(b) ? b : ''; };

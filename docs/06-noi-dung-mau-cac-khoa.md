@@ -215,6 +215,8 @@ Người dùng giao đưa cả 3 chặng, 108 bài, từ bộ giáo án Word c�
 - **Lời thoại:** 364 file giáo án không kèm lời thoại, máy chép lại (faster-whisper) rồi đối chiếu với đáp án. Tên người, tên riêng Việt trong các đoạn này có thể sai chính tả, cần người nghe lại khi rảnh.
 - **Thẻ từ:** 1.732 thẻ đều có hình; hình vẽ thêm ở `assets/vstep/the/`, mã vẽ `scripts/hinh-the/ve_vstep.py`.
 - Câu lệnh chỉ hợp bản giấy đã đổi (xem trang bên trái, mở lại bản ghi âm cũ, nộp cho giáo viên chấm). Bài 36 chặng A1→A2: thay "nghe lại bản ghi Bài 1, Bài 17" bằng nói lại rồi nghe ngay.
+- **Người duyệt đọc 6 bài mẫu, bắt được:** câu trả lời khác bị cắt ở dấu phẩy (nay `check-sessions.js` tự chặn, mọi khóa), nút nghe lộ đáp án ở câu "viết rồi nghe để kiểm tra", nhãn phần sai, câu sai và câu đúng không phân biệt vì mất gạch ngang của Word. Đã sửa trên cả 108 bài.
+- **Mentor soát thêm khi có thời gian:** dạng "gõ lại cả câu" có thể còn cách viết đúng khác chưa được nhận; học viên bấm báo lỗi câu thì thêm vào danh sách chấp nhận.
 - Sửa nội dung thì sửa trong app, bản Word trên máy trung tâm không tự theo.
 - Người đang học dở 24, 27, 30 bài tốc độ Nhanh từ trước 30/12/2026 thì vẫn theo tốc độ Nhanh (`DOI` ở `start-stage.js`); người mới vào thẳng Bình thường.
 

@@ -28,9 +28,16 @@ const only = argv.filter((a, i) => !a.startsWith('--') && argv[i - 1] !== '--fil
 const errs = [], warns = [];
 const ids = new Set();
 
+/* Câu trả lời khác bị cắt đôi ở dấu phẩy lúc nhập từ giáo án ("Although it’s tiring" | "I like my job."): câu đúng bị chấm sai, nửa câu được chấm đúng (người duyệt bắt được 30/12/2026) */
+const catPhay = (o, e) => {
+  if (!o || typeof o !== 'object') return e;
+  if (o.kind === 'fill') (o.blanks || []).forEach((b) => { const a = String(b[0]), L = Array.isArray(b[1]) ? b[1] : [], i = L.findIndex((x) => /^[A-Z]/.test(x) && !/[.?!…]$/.test(x) && x.split(' ').length > 1); if (/[.?!]$/.test(a) && a.split(' ').length > 3 && i >= 0 && /^([a-z]|I\b).*[.?!]$/.test(L[i + 1] || '')) e.push('câu trả lời khác bị cắt ở dấu phẩy: ' + L[i] + ' | ' + L[i + 1]); });
+  Object.values(o).forEach((x) => catPhay(x, e)); return e;
+};
 function pageErr(pg, listen) {
   const e = [];
   if (!pg || !pg.kind) return ['hoạt động không có dạng'];
+  const cp = catPhay(pg, []); if (cp.length) return cp;
   const K = pg.kind;
   if (QT.BY_CODE[K] || (QT.BY_K[K] && QT.owns(K))) return QT.err(QT.migrate(JSON.parse(JSON.stringify(pg))), { strict: true });
   if (K === 'type' || (K === 'mc' && pg.type === 'Đúng hay sai')) { const m = QT.migrate(JSON.parse(JSON.stringify(pg))); QT.err(m, { strict: true }).forEach((x) => e.push('sau khi tự chuyển sang ' + QT.code(m.kind) + ': ' + x)); }

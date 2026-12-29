@@ -19,6 +19,8 @@ const dapAn = (ca, KH, HOC) => { /* HOC: nhịp đang học dở; bài đã họ
   const ky = ca.ngay > 62 && nen === 'rush' && ds.filter((n) => n !== 'rush').find((n) => nhip[n].moiNgay <= ca.gio + 0.5); if (ky) return { nhip, duoc: [ky], thieu: true };
   /* Vừa mà không còn tuần ôn thì nhịp gọn hơn cũng là lời khuyên tốt */
   const duoc = [nen]; if (ca.ngay && vua.length > 1 && (nhip[nen].xong > ca.ngay - 14 || nhip[nen].moiNgay > ca.gio * 0.85)) duoc.push(vua[1]);
+  /* Đang học dở mà nhịp gọn hơn chỉ vừa khít (phải bỏ bài đã học, không còn ngày ôn): học tiếp nhịp cũ, thêm tới 30 phút mỗi ngày cũng là lời khuyên tốt (ca 22) */
+  if (ca.daHoc && nen !== HOC && nhip[HOC] && nhip[HOC].moiNgay <= ca.gio + 0.5 && nhip[nen].moiNgay > ca.gio * 0.85) duoc.push(HOC);
   return { nhip, duoc, thieu: !!ca.ngay && !vua.length };
 };
 /* Ngày ra tháng gói; dư trong một tuần không tính thêm tháng (anh đồng ý 24/12/2026: bớt vài ngày nghỉ) */
