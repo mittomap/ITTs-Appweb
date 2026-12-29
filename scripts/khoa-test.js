@@ -86,6 +86,6 @@ let fail = 0; const say = (ok, t) => { if (!ok) fail++; console.log((ok ? 'OK  '
       localStorage.setItem('itts-app-v1~uu1', JSON.stringify({ contentRev: 999, ownedCourses: ['vstep-b1'], course: 'vstep-b1', profile: { name: 'Lan', starts: { VSTEP: 'vstep-b1' } }, account: { v2: 1, v3: 1, items: [{ name: 'B1', cid: 'vstep-b1', kind: 'Khóa học', at: Date.now() - 5 * 864e5, months: 6, price: 1, paid: 1 }] } })); });
     await p.goto('about:blank'); await p.goto(B); await p.waitForFunction(() => window.App && App.curView && App.startOf);
     const v = await p.evaluate(() => { const A = App, xem = () => [A.courseAccess('vstep-b1ft'), A.startOf('VSTEP'), A.courseAccess('vstep-b1ct'), A.courseAccess('vstep-b2ft')].join(' '), truoc = xem(), cu = A.courseHasLessons; A.courseHasLessons = (c) => (c && c.id === 'vstep-b1') || cu(c); A.applyOwned(); const sau = xem(); A.courseHasLessons = cu; return [truoc, sau]; });
-    say(v[0] === 'on vstep-b1ft none none' && v[1] === v[0], `mua lẻ B1: học Nhanh, Bình thường có bài rồi vẫn giữ (${v.join(' | ')})`); await c.close(); } catch (e) { say(false, 'mua lẻ B1: ' + e.message.split('\n')[0]); }
+    say(v[0] === 'on vstep-b1ft on none' /* Cấp tốc là tự học từ 29/12/2026 nên đi theo chặng đã mua */ && v[1] === v[0], `mua lẻ B1: học Nhanh, Bình thường có bài rồi vẫn giữ (${v.join(' | ')})`); await c.close(); } catch (e) { say(false, 'mua lẻ B1: ' + e.message.split('\n')[0]); }
   await b.close(); console.log(fail ? `\n${fail} lỗi` : '\nTrang khóa: đạt'); process.exit(fail ? 1 : 0);
 })();

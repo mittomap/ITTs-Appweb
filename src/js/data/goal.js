@@ -56,11 +56,9 @@
     hoursPerMock: 3, /* làm một đề thi thử đủ các phần của kỳ thi + xem lại lỗi */
     mocksB1: 3, mocksB2: 4, mocksOther: 3, /* đề thi thử ngoài khóa theo đầu ra */
     daysPerWeek: 6, bufferWeeks: 2, /* học 6 ngày, chừa 2 tuần ôn trước ngày thi */
-    /* Lớp có giáo viên (khóa Cấp tốc): mã khóa, tự học thêm mỗi ngày (phút), học phí lớp (đồng, 0 = "Được tư vấn") */
-    classes: [
-      { cid: 'vstep-b1ct', selfMin: 45, fee: 2990000 },
-      { cid: 'vstep-b2ct', selfMin: 60, fee: 3490000 }
-    ],
+    /* Lớp có giáo viên, học phí riêng: { cid: mã khóa, selfMin: tự học thêm mỗi ngày (phút), fee: học phí lớp (đồng, 0 = "Được tư vấn") }.
+       Đang trống: VSTEP B1, B2 Cấp tốc chuyển sang tự học theo gói tháng từ 29/12/2026. Mở lớp mới thì bật ở admin › Soạn bài › Chương trình theo tốc độ */
+    classes: [],
     classPerWeek: 3, classWaitWeeks: 1, /* tuần chờ khai giảng: còn ít hơn thời gian lớp + số này thì không gợi ý lớp */
     /* Khả năng đạt (%), ước tính, không phải cam kết. Lý do chọn mặc định: docs/02.
        base: người tự học trên app, học đủ giờ app khuyến nghị, nhảy 1 bậc. Giờ có ít hơn giờ cần thì trừ dần (shortK), dư giờ thì cộng ít (extraK, tối đa extraMax). */
