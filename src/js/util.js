@@ -116,6 +116,8 @@ window.App = window.App || {};
   /* Hoạt động còn phải làm: chưa làm, hoặc đã chấm mà hơn nửa số câu để trống. Trang chủ, việc hôm nay, Lộ trình và nút Học tiếp cùng dùng cách tính này */
   A.pgLeft = (ps, gi) => { if (A.bestRes(ps)[gi] == null) return true; const top = ps.top, z = ((top ? ps.topQn : ps.qn) || {})[gi], b = ((top ? ps.topQb : ps.qb) || {})[gi]; return !!(z && b && b.length * 2 > z[1]); };
   A.partFull = (p, ps) => p.pages.every((q, gi) => !A.pgLeft(ps, gi));
+  /* Phần luyện thêm (them: 1 trong dữ liệu phần, luôn nằm cuối bài): học thêm khi có thời gian, không tính vào mốc mở bài sau. Trả về số phần chính */
+  A.soChinh = (s) => { const i = s.parts.findIndex((p) => p.them); return i > 0 ? i : s.parts.length; };
   /* Phần học tiếp của một buổi: phần đang mở nếu còn việc, không thì phần kế còn việc, rồi mới quay lại phần trước đó. -1 = đã làm hết các phần */
   A.sesAt = (s) => { const L = A.store.get().lessons[s.id] || {}, P = L.parts || {}, N = s.parts.length, at = L.redoN && L.back ? L.back[0] : +L.part || 0, st = at >= N ? 0 : at; for (let k = 0; k < N; k++) { const i = (st + k) % N; if (s.parts[i].pages.length && !A.partFull(s.parts[i], P[i])) return i; } return -1; };
   /* Tên loại phần hiện cạnh số phần. Phần đặt tên chung "Luyện tập" thì gọi theo việc chiếm nhiều nhất trong phần; không rõ thì bỏ trống */
