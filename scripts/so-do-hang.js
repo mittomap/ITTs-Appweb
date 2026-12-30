@@ -12,6 +12,7 @@ const HANG = {
   'Tài khoản, đăng nhập': /^src\/js\/(auth|login|dong-bo|demo|store)\.js$|\/tk\.gs$|^next\/lib\/may-chu\/(tai-khoan|ho-so|hoc|google)\.ts$|^next\/man\/hoc-vien\/HoSo/,
   'Tên gọi, cách bán': /^src\/js\/data\/(settings|goal|guidebook|admin-tour|assist|courses|chu-cu)\.js$|^scripts\/dong-bo-chung\.js$/,
   'Màn hình, nút, bố cục': /^next\/man\/(?!quan-tri\/)|^src\/css\/|^src\/js\/(app|util|tour|bubble|buddy|dialog|art|art-toeic|cuon|duong-buoi|navgrip|ngat-dong|titles|streak|tieng|doc-chon|guidebook|xem-video|report)\.js$|^src\/js\/views\/(hub|pages|notes)\.js$/,
+  'Thêm khối, thẻ, cột, form; đổi cách bày một phần': /^next\/man\/|^src\/css\/|^src\/admin\/(admin|studio)\.css$/,
   'Màn hình rộng, máy tính bảng, lề, cỡ hiển thị': /^src\/css\/|^src\/js\/(util|bubble|navgrip)\.js$|^src\/admin\/(admin|studio)\.css$|^next\/man\/nen\/Khung/,
   'Trang quản trị, Cổng Mentor': /^src\/admin\/(?!man-qt)|^next\/man\/quan-tri\/|^src\/js\/data\/admin-tour\.js$|^src\/js\/(adminmode|liveedit|pv)\.js$/,
   'Đường link': /^src\/js\/(routes|duong-dan|app)\.js$|^src\/dia-chi\.json$|^next\/app\/\((hoc-vien|quan-tri)\)\/|^next\/thanh-phan\/|^next\/lib\/trang\.ts$|^next\/app\/(layout|not-found)\.tsx$/,

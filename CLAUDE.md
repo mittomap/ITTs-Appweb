@@ -52,6 +52,7 @@ node scripts/homework-test.js                            # khi đụng tài li�
 node scripts/assist-test.js && node scripts/assist-ui-test.js && node scripts/assist-nut-test.js && node scripts/assist-mo-test.js   # khi đụng trợ lý bé (assist*.js, hoi.gs) hoặc giá, chặng, Sổ tay mà bé đọc (~2 phút); smoke-test tự gọi
 ./scripts/kiem-nhanh.sh                                  # chạy trọn bộ kiểm song song (~12 phút thay vì ~30), thay cho smoke-test.js; nhật ký /tmp/kiem/
 node scripts/bo-cuc-test.js                               # khi đụng bố cục, chỗ chọn, khối đầu trang (docs/14 mục 4); soi đủ mọi loại người dùng: bo-cuc.js; smoke-test tự gọi
+node scripts/can-doi-test.js                              # khi thêm khối, thẻ, cột, form: khối lệch trục, nhãn xa nút, thẻ rỗng ruột, trộn canh lề (docs/10 mục 66; ~1 phút); smoke-test tự gọi
 node scripts/toc-do.js                                   # đo tốc độ như máy yếu, mạng 3G nhanh (~3 phút); chấm điểm 10 hạng mục theo docs/15-thang-cham.md
 node scripts/goi-test.js                                  # khi đụng gói tải trước, tải sau (chia-goi.js, sessionsload.js) hoặc thêm file JS (~2 phút); đo máy yếu, 3G: toc-do.js; smoke-test tự gọi
 node scripts/van-hanh-test.js                            # chuyện chạy đúng mà ngoài đời không ổn (docs/14): chặng bắt đầu, lời khuyên lộ trình, bán thật, ghi âm, lưu nháp; smoke-test tự gọi
@@ -142,6 +143,7 @@ Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.htm
 - **Màn học một câu mỗi màn** (anh chốt 23/12/2026), mọi khóa, mọi bài kéo về: docs/10 mục 57. Ngoại lệ duy nhất: các câu nghe chung một đoạn thì chung một màn (chốt 29/12/2026). Ngoài ra không gom câu.
 - **Kiểu dáng mới viết bằng lớp Tailwind** ngay trong mã giao diện; CSS viết tay chỉ cho thành phần dùng chung, kiểu theo ngữ cảnh, chuyển động: docs/17-tailwind.md. Không ghép tên lớp từ biến.
 - Dùng lại thành phần sẵn có (nút, popup, thẻ, `A.pageHead`, `.sh-seg`, line icon `A.icon`); không tạo kiểu mới khi đã có mẫu.
+- **Vẽ khung trước, đặt khối sau** (docs/10 mục 66, anh 30/12/2026): khối cùng cấp chung mép trái, bề rộng, khuôn; nhãn sát nút; thẻ cao theo nội dung; một thẻ một kiểu canh lề.
 - Không viền màu / vạch màu để nhấn; dùng nền nhạt, chấm màu, nhãn chữ. Mỗi vùng một điểm nhấn.
 - Chữ viết đọc to phải nghe như người nói (docs/12, `node scripts/cau-chu-test.js`), theo giọng văn The Tutors (docs/10 mục 19): tên thương hiệu là **The Tutors** (câu nguồn gốc "đội ngũ IELTS The Tutors" là cố ý, giữ); xưng "bạn"; không hứa chắc, không thúc ép; phòng Mentor gọi "Mentor", không "Thầy".
 - Không class/id bắt đầu bằng `ad-`, `ads`, `banner`... (tiện ích chặn quảng cáo ẩn mất). Trang quản trị, Cổng Mentor dùng `qtr-`, trình soạn `st-`; `qt-` là của dạng câu hỏi (docs/00 mục 7).
