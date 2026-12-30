@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 5c0500a62e4e0f04 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 8da353f92e60b712 */
 *,
 ::before,
 ::after {
@@ -2869,6 +2869,12 @@
 .\[transition\:transform_\.15s\] {
   transition: transform .15s;
 }
+:is(:where(.group)[data-gon] .group-data-gon\:hidden) {
+  display: none;
+}
+:is(:where(.group)[data-gon] .group-data-gon\:inline) {
+  display: inline;
+}
 .first-letter\:uppercase::first-letter {
   text-transform: uppercase;
 }
@@ -4268,9 +4274,6 @@
   }
   .max-480\:hidden {
     display: none;
-  }
-  .max-480\:inline {
-    display: inline;
   }
   .max-480\:h-\[var\(--cn\)\] {
     height: var(--cn);
