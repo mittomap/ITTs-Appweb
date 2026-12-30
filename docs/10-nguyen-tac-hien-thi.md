@@ -814,6 +814,7 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Không ép bằng cách thu nhỏ chữ: chữ đọc từ 13px, nhãn phụ từ 12px. Thiếu chỗ thì chia thẻ (máy tính) hoặc chia bước (điện thoại), bỏ câu giải thích phụ trước.
 - Một màn một việc: Tư vấn trả lời "học thế nào, bao nhiêu tháng, app bao nhiêu tiền"; Mentor, Giáo viên 1-1 chọn ở trang riêng (Học cùng Mentor, Giáo viên 1-1).
 - Phần đọc thêm (thẻ Chi tiết) được cuộn, nút chính vẫn đứng yên trên điện thoại.
+- Thẻ lời khuyên: nền xám nhạt, mỗi cách một dòng gồm biểu tượng, tên cách, nhãn viên xanh nhạt, mũi tên (mẫu anh gửi 31/12/2026). Không dùng nền vàng cho lời khuyên.
 - Màn hỏi từng câu không đặt clip app: khách đang trả lời, clip chỉ làm nặng máy (anh, 30/12/2026). Clip dành cho trang giới thiệu. Bài kiểm chặn việc tải clip ở màn này.
 - Kiểm: `node scripts/mot-khung-test.js`.
 

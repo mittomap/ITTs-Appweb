@@ -884,6 +884,8 @@ export interface AppCu {
   curClass(c: KhoaHoc): { lop: number; phut: number } | null;
   curStages(S: DongLoTrinh[]): { items: DongLoTrinh[]; test?: string }[];
   curCmp(khoa: string): string;
+  /** Biểu tượng của một cách ở lời khuyên: lich, gio, nhip, goi, gv (goal-calc.js) */
+  knIcon(k: string): string;
   curReady(c: KhoaHoc): boolean;
   stageRange(c: KhoaHoc): string;
   changTen(c: KhoaHoc): string;

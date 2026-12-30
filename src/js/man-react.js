@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 6c9038c5fac8504e */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu c67429e830207d7b */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -2279,6 +2279,7 @@
   function KhuyenChonGoi({ K: K2, doi: doi2, hoanTac, dan }) {
     const X2 = G().text || {}, N = K2.nguoi, mot = N && N.kind === "tutor" ? N : null;
     const than = (o) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(import_jsx_runtime13.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Html, { h: A.knIcon(o.ic || "") }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("b", { children: o.t }),
         /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("small", { children: o.s })
@@ -2286,7 +2287,7 @@
       o.dk ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("i", { children: o.dk }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Icon, { ve: "next", s: 16 })
     ] });
-    return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "gl-kn p-4 rounded-16 bg-soft2 max-480:p-3.5 " + K2.tone, "data-kn": K2.st, children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "gl-kn p-4 rounded-16 bg-soft2 max-480:p-3.5", "data-kn": K2.st, children: [
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "gl-verdict flex gap-2.5 items-start justify-between flex-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("h2", { children: K2.t }) }),
       K2.s ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "mx-0 mt-2 mb-0 text-15 leading-[1.5]", children: K2.s }) : null,
       hoanTac ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("p", { className: "gl-kn-u flex items-center gap-1.5 mx-0 mt-2.5 mb-0 text-14", children: [
@@ -2298,7 +2299,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("h3", { children: K2.optT || X2.knOptT }),
         /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "gl-kn-o flex flex-col gap-2 [&_button:active]:[transform:scale(.99)] [&_svg]:flex-none [&_svg]:text-mute", children: [
           K2.opts.map((o) => /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { type: "button", "data-kno": "", onClick: (e) => doi2(o.set, e.currentTarget), children: than(o) }, o.t)),
-          mot ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { type: "button", "data-knn": "tutor", "data-tvgv": "", onClick: () => moNguoiDay(true), children: than({ t: mot.t, s: mot.s }) }) : null
+          mot ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { type: "button", "data-knn": "tutor", "data-tvgv": "", onClick: () => moNguoiDay(true), children: than({ t: mot.t, s: mot.s, dk: mot.tag, ic: mot.ic }) }) : null
         ] })
       ] }) : null,
       N && N.kind === "note" ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "tv-dan", children: N.s }) : mot ? null : dan
@@ -2416,7 +2417,7 @@
     if (R.cls || !A.k1On(A.TUTOR, R.exam)) return null;
     const X2 = G().text || {};
     return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("p", { className: "tv-dan", children: [
-      (viSao || X2.danTx) + " ",
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "tv-dl", children: (viSao || X2.danTx) + " " }),
       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("button", { type: "button", className: "b-link", "data-tvday": "", onClick: () => moNguoiDay(), children: X2.danBtn })
     ] });
   }
@@ -4912,7 +4913,6 @@
         /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(Html, { h: A.earlyBanner() }),
         /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "gx-top", children: [
           /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(Thoat, {}),
-          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "gx-steps flex gap-1.5 mx-0 mt-0 mb-3.5 [&_button:focus-visible]:[outline:2px_solid_var(--red)] [&_button:focus-visible]:[outline-offset:3px]", children: BUOC2.map((b, i2) => /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(NutBuoc, { b, i: i2 }, b)) }),
           /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(DaChon, { X: X2, bam: diToi })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(KetQuaKhach, { X: X2, toi: diToi })

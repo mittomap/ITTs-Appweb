@@ -461,11 +461,6 @@ function HoiLoTrinh() {
         <Html h={A.earlyBanner()} />
         <div className="gx-top">
           <Thoat />
-          <div className="gx-steps flex gap-1.5 mx-0 mt-0 mb-3.5 [&_button:focus-visible]:[outline:2px_solid_var(--red)] [&_button:focus-visible]:[outline-offset:3px]">
-            {BUOC.map((b, i) => (
-              <NutBuoc key={b} b={b} i={i} />
-            ))}
-          </div>
           <DaChon X={X} bam={diToi} />
         </div>
         <KetQuaKhach X={X} toi={diToi} />
