@@ -1,4 +1,4 @@
-/* Bé nổi khi đã đăng nhập (tutor.js, docs/10 mục 72): bé ẩn ở mọi trang, chỉ hiện khi có lời cần nhắn rồi ẩn lại; hỏi bé từ Trợ giúp. Khách giữ như cũ.
+/* Bé nổi khi đã đăng nhập (tutor.js, docs/10 mục 73): bé ẩn ở mọi trang, chỉ hiện khi có lời cần nhắn rồi ẩn lại; hỏi bé từ Trợ giúp. Khách giữ như cũ.
    Chạy: python3 scripts/may-chu.py & node scripts/be-an-test.js  (~30 giây; smoke-test.js tự gọi). ANH=/tmp/thu-muc: chụp từng ca */
 const { chromium } = require('./chu-thuong.js'), fs = require('fs');
 const B = (process.env.BASE || 'http://localhost:8765/index.html').replace(/[^/]*$/, ''), ANH = process.env.ANH; let fail = 0;

@@ -973,6 +973,10 @@ export function editPage(key?: any, path?: any) {
           ))}
         </div>
       </details>
+    ) : !path.length && key === 'MENTOR_TOUR' && !(Qt.W.DISPLAY || {}).mentorTour ? (
+      <p className="qtr-mute">
+        Hướng dẫn trong Cổng Mentor đang tạm tắt, Mentor không thấy các bước này. Muốn mở lại, bạn vào <a href="#/co-hien-thi">Cỡ hiển thị</a> và bật mục hướng dẫn của Cổng Mentor.
+      </p>
     ) : !path.length && key === 'MENTOR_TOUR' ? (
       <details className="qtr-pvs mt-2.5 [&>summary]:inline-flex [&>summary]:[list-style:none] [&>summary]:cursor-pointer">
         <summary className="qtr-btn ghost sm">

@@ -114,13 +114,14 @@
   const AT = () => (MP ? A.MENTOR_TOUR_AT : ADM ? A.ADMIN_TOUR_AT : A.TOUR_AT) || {};
   const PAGES = () => (MP ? A.MENTOR_TOUR_PAGES : ADM ? A.ADMIN_TOUR_PAGES : A.TOUR_PAGES) || {};
   const DATA = () => (MP ? A.MENTOR_TOUR : ADM ? A.ADMIN_TOUR : A.TOUR);
+  const TAT = () => MP && !(A.DISPLAY || {}).mentorTour; /* Cổng Mentor: hướng dẫn tạm tắt (A.DISPLAY.mentorTour), nội dung vẫn giữ */
   const HOME = ADM ? 'main' : 'home', BAR = ADM ? '.qtr-top,.st-top' : '.topbar,.l-top,.exam-bar'; /* thanh dính trên cùng (buổi học, phòng thi có thanh riêng) */
 
   const SEEN = 'itts-tour-seen';
   const HELP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17.3h.01"/></svg>';
   /* Nút dấu hỏi trên thanh trên cùng của trang quản trị: st = thanh của trình soạn */
   const unseen = () => { try { const pg = pageNow(), P = pg && stGet().pages[pg]; return !!pg && steps(pg).length > 0 && !(P && P.done); } catch (e) { return false; } };
-  A.admTourBtn = (st) => `<button type="button" class="${st ? 'st-btn ghost' : 'qtr-btn ghost'}" data-tour-open data-tour-at="help" title="Xem lại hướng dẫn của trang này" aria-label="Xem lại hướng dẫn" aria-haspopup="dialog">${HELP}${st ? '<span class="max-700:hidden"> Hướng dẫn</span>' : ' Hướng dẫn'}${unseen() ? '<i class="qtr-dot" title="Trang này có hướng dẫn bạn chưa xem"></i>' : ''}</button>`;
+  A.admTourBtn = (st) => TAT() ? '' : `<button type="button" class="${st ? 'st-btn ghost' : 'qtr-btn ghost'}" data-tour-open data-tour-at="help" title="Xem lại hướng dẫn của trang này" aria-label="Xem lại hướng dẫn" aria-haspopup="dialog">${HELP}${st ? '<span class="max-700:hidden"> Hướng dẫn</span>' : ' Hướng dẫn'}${unseen() ? '<i class="qtr-dot" title="Trang này có hướng dẫn bạn chưa xem"></i>' : ''}</button>`;
   A.tourBtn = () => `<button type="button" class="chip-stat chip-btn chip-help text-ink px-2.5 py-0" data-hub="help" data-tour-at="help" title="${A.esc(A.uiTx('hbHelpT'))}" aria-label="${A.esc(A.uiTx('hbHelpT'))}" aria-haspopup="dialog">${A.icon && A.icon.help ? A.icon.help(18) : HELP}</button>`;
 
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -358,7 +359,7 @@
   /* Mở tour của trang pg (mặc định: trang đang xem nếu có tour riêng, không thì tour chính).
      Tour chính mở từ trang khác thì về Trang chủ trước (trang đang làm bài sẽ hỏi trước khi thoát như mọi lối ra khác). */
   A.tour = async (pg, only) => {
-    if (root || picking) return;
+    if (root || picking || TAT()) return;
     /* Chỉ ghi "Mới cập nhật" khi có bước admin thêm sau lần xem trước (P.all). Bước đã có sẵn mà lần trước chưa hiện chỗ chỉ
        (vd. nút trên câu hỏi khi đang ở màn tổng kết phần) chạy tiếp như bình thường, không gọi là mới */
     { const P0 = (stGet().pages[pg || pageNow()] || {}); onlyNew = !!only && (!P0.all || only.some((x) => !P0.all.includes(x))); }
@@ -391,6 +392,7 @@
      - Trang đã xem mà admin vừa thêm bước ở chỗ mới: chỉ chạy các bước mới (ghi "Mới cập nhật").
      - Bị cắt ngang 2 lần thì thôi tự chạy. Mẹo lần đầu nằm ngay trong câu hỏi, không che màn hình, nên đi cùng tour được. */
   const plan = (pg) => {
+    if (TAT()) return null;
     const o = stGet(), P = o.pages[pg] || {};
     /* App học viên (22/12/2026: "quá nhiều tour"): chỉ tour Trang chủ tự chạy, một lần cho mỗi tài khoản (itts-tour-state đồng bộ, dong-bo.js); đóng hay xem xong thì thôi. Trang khác mở bằng nút dấu hỏi */
     /* Trang quản trị, Cổng Mentor (23/12/2026: một buổi làm việc bật 9 tour, chặn đúng nút đang bấm): cũng chỉ Tổng quan tự chạy; trang khác có chấm ở nút Hướng dẫn (admTourBtn) */

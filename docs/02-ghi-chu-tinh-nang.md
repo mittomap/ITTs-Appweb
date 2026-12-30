@@ -802,6 +802,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Cài đặt mới trong `MENTOR_ROOM`** (sửa ở Mentor › Khung giờ & phòng): `noteTpl` (mẫu lời dặn chèn nhanh), `docLib` (thư viện tài liệu gửi học viên), `issueKinds` (loại sự cố), `portalUrl` (link cổng), `team` (danh sách Mentor gợi ý), `rooms[].img` (ảnh Mentor khi tắt camera trong phòng gọi video, có nút Tải ảnh lên, thu về 320×320).
 - **Bỏ hình nhân vật Mentor (anh, 30/12/2026):** thẻ phòng ở trang Hỏi Mentor chỉ còn vòng chữ viết tắt hoặc số phòng bên trái; màn chờ phòng gọi ở Cổng Mentor chỉ còn chữ canh giữa, lúc đang mở phòng thì vòng chữ viết tắt tên Mentor; ô video khi Mentor tắt camera hiện vòng chữ viết tắt. Hai file mẫu `mentor-1.png`, `mentor-2.png` đã xóa, bản nội dung cũ còn trỏ tới thì `content.js` để trống. `rooms[].img` vẫn còn để tải ảnh thật của Mentor (Mentor › Khung giờ & phòng › Phòng), chỉ dùng cho ô video lúc tắt camera.
 - **Ô câu hỏi thu gọn:** chưa có Mentor trực thì khối "Nhắn câu hỏi cho Mentor" chỉ hỏi "Bạn có câu hỏi muốn nhắn Mentor không?" với nút **Nhắn câu hỏi**; bấm mới mở ô viết, đính kèm và nút Gửi. Khi xếp hàng gặp Zoom, ô câu hỏi thu thành nút **Ghi trước câu hỏi cho Mentor (không bắt buộc)**. Đang gõ dở, có tệp, đang sửa hay có lỗi thì giữ mở; gửi xong thu lại. Chữ: `qxAsk`, `qxHint`, `qxBtn`, `qxLive` ở mục Chữ trên trang Hỏi Mentor. Thẻ phòng chưa mở không còn lặp chữ "Chưa có Mentor" hai lần.
+- **Hướng dẫn trong Cổng Mentor đang tạm tắt (anh, 30/12/2026: bị lỗi, anh sửa sau):** không tự bật, không có nút Hướng dẫn, link `?tour=` cũng không chạy. Nội dung `A.MENTOR_TOUR` vẫn giữ. Mở lại: admin › Cỡ hiển thị, bật `DISPLAY.mentorTour`. Tour học viên và tour trang quản trị không đổi.
 - **Tour:** admin có trang tour `mteam` (link cổng, danh sách, mã, sự cố) và bước menu mới; Cổng Mentor có tour riêng `A.MENTOR_TOUR` (tour chính ở Tổng quan, mỗi trang một tour ngắn, chạy sau khi đăng nhập, trạng thái `itts-mptour-state`), sửa ở admin › Hướng dẫn nhân sự › Tour quản trị & Mentor › thẻ **Cổng Mentor**. Sổ tay quản trị có trang "Mentor & phân ca".
 
 ## Điều hành buổi mới, bỏ phân ca, đồng hồ lượt theo có mặt (16/12/2026)
@@ -1583,6 +1584,7 @@ Tên theo biên bản họp 21/12/2026, anh duyệt áp dụng 23/12. Thay bộ 
 
 - **Đơn đang chờ xác nhận:** nút mua ở trang chặng đổi thành "Xem đơn đang chờ" (`A.buyMoBtn`, chữ `ordSee`), không mời trả tiền lần nữa. Chỉ tính đơn cùng kỳ thi (`A.ordFor`, hub.js); đơn Mentor, đơn kỳ thi khác thì giữ nút mua. Mở buổi còn khóa cũng nói đơn đang chờ. Vào màn thanh toán mới khi có đơn đang chờ thì thẻ đơn nằm trên cùng.
 - **Vào bằng mật khẩu tạm:** hộp đặt mật khẩu mới tự mở một lần cho mỗi tài khoản ngay sau khi đăng nhập (`A.tkNote`, dong-bo.js). Đóng hộp thì thẻ nhắc vẫn còn.
+- **Thanh "Lưu tiến độ lên tài khoản…"** (tài khoản tạo từ trước ngày có máy chủ): anh bỏ khỏi Trang chủ 30/12/2026, nay chỉ còn ở Hồ sơ, ngay dưới khối đầu trang (`A.tkNote(true)` là bản Trang chủ). Thẻ báo lưu lỗi, mật khẩu đã đổi, mật khẩu tạm vẫn hiện ở Trang chủ.
 - **Lịch học hôm nay** mở đúng phần đang học dở, cùng chỗ với nút Học tiếp (plan.js).
 - **Tranh của câu hỏi không tải được:** báo và có nút Tải lại (`.pic-loi`, util.js; chữ `picLoi`, `picTai`). Câu nhiều ô kiểu "Tranh 2, Tranh 3" xếp mỗi tranh một ô (`.qt-luoi`, qt.js).
 - **Cổng Mentor:** bấm Kết thúc ca luôn hỏi lại, kể cả khi không ai chờ, vì kết thúc ca là đăng xuất (`mEndAsk0`).
@@ -1932,7 +1934,7 @@ Anh: "hãy fit cho nó padding và kích cỡ nó khớp tỉ lệ 100% của m�
 
 ## Bé ẩn khi đã đăng nhập (30/12/2026)
 
-Anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi nào cần nhắn thì mới hiện lên". Nguyên tắc: docs/10 mục 72.
+Anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi nào cần nhắn thì mới hiện lên". Nguyên tắc: docs/10 mục 73.
 
 - Đã đăng nhập (học viên, dùng thử, quản trị): không còn nút tròn ở góc dưới, trên điện thoại thanh dưới không chừa chỗ cho bé nữa. Khách giữ như cũ.
 - Bé tự hiện kèm lời nhắn khoảng 8 giây rồi ẩn: sai liền mấy câu, đúng liền, xong bài, làm vội, dạng câu đang yếu, khóa sắp hết hạn hoặc đã hết hạn, lâu chưa học, và câu báo sau khi trợ lý mở giúp một trang (điện thoại). Lời chào, lời tán gẫu theo trang, theo giờ thì không hiện nữa.

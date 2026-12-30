@@ -4,7 +4,7 @@
 
 Anh giao 22/12/2026: bấm bé là có trợ lý trả lời khách và học viên về app, cách bán. Anh chốt cùng ngày: **không dùng API, AI**; bé trả lời từ dữ liệu có sẵn, câu nào không chắc thì chuyển tư vấn viên.
 
-**Lối vào (anh 30/12/2026: "ẩn đi nút hỏi bé ở trang khi đăng nhập học viên, khi nào cần nhắn thì mới hiện lên"):** khách thấy bé đứng sẵn ở góc dưới. Đã đăng nhập (kể cả dùng thử, quản trị) thì bé ẩn; học viên hỏi bé từ nút Trợ giúp trên thanh trên, mục Hỏi bé đứng đầu (`A.helpSheet` ở `hub.js`, mở bằng `A.hoiBe` ở `tutor.js`). Bé chỉ hiện khi có lời cần nhắn, rồi tự ẩn: docs/10 mục 72. Tắt ở admin › Cỡ hiển thị (`DISPLAY.beAn`).
+**Lối vào (anh 30/12/2026: "ẩn đi nút hỏi bé ở trang khi đăng nhập học viên, khi nào cần nhắn thì mới hiện lên"):** khách thấy bé đứng sẵn ở góc dưới. Đã đăng nhập (kể cả dùng thử, quản trị) thì bé ẩn; học viên hỏi bé từ nút Trợ giúp trên thanh trên, mục Hỏi bé đứng đầu (`A.helpSheet` ở `hub.js`, mở bằng `A.hoiBe` ở `tutor.js`). Bé chỉ hiện khi có lời cần nhắn, rồi tự ẩn: docs/10 mục 73. Tắt ở admin › Cỡ hiển thị (`DISPLAY.beAn`).
 
 ## File
 
