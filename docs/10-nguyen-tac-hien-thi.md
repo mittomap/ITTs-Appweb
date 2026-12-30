@@ -809,7 +809,7 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Đo ở trình duyệt 100%, sau khi trừ thanh trình duyệt: 1920x950, 1440x780, 1366x650, 390x664, 360x560. Khối phải nằm trọn trong màn, không cuộn.
 - Giá và nút chính luôn thấy, không bị bé nổi hay thanh dưới che. Giá ghi một lần.
 - Không ép bằng cách thu nhỏ chữ: chữ đọc từ 13px, nhãn phụ từ 12px. Thiếu chỗ thì chia thẻ (máy tính) hoặc chia bước (điện thoại), bỏ câu giải thích phụ trước.
-- Một màn một việc: Tư vấn trả lời "học thế nào, bao nhiêu tháng, app bao nhiêu tiền"; Mentor, Giáo viên 1-1 chọn ở Học phí.
+- Một màn một việc: Tư vấn trả lời "học thế nào, bao nhiêu tháng, app bao nhiêu tiền"; Mentor, Giáo viên 1-1 chọn ở trang riêng (Học cùng Mentor, Giáo viên 1-1).
 - Phần đọc thêm (thẻ Chi tiết) được cuộn, nút chính vẫn đứng yên trên điện thoại.
 - Màn hỏi từng câu không đặt clip app: khách đang trả lời, clip chỉ làm nặng máy (anh, 30/12/2026). Clip dành cho trang giới thiệu. Bài kiểm chặn việc tải clip ở màn này.
 - Kiểm: `node scripts/mot-khung-test.js`.

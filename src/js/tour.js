@@ -38,7 +38,7 @@
     'kh-list': { name: 'Khóa học: hàng Khóa học của bạn (bấm vào trang khóa)' },
     ctabs: { name: 'Khóa học: khối Tư vấn đạt mục tiêu mới (trên cùng, khi đã có khóa)' },
     goalplan: { name: 'Khóa học: nút Bắt đầu tư vấn / bộ Tư vấn đạt mục tiêu (chọn lộ trình từ đầu ra, ngày thi)' },
-    cindex: { name: 'Khóa học: danh sách Xem thông tin từng khóa' },
+    cindex: { name: 'Khóa học: biểu đồ Xem thông tin từng chặng' },
     owned: { name: 'Khóa học: các khóa đã sở hữu' },
     early: { name: 'Trang chủ, Khóa học: dải Early bird (chỉ khi đang có ưu đãi)' },
     upsell: { name: 'Khóa học: thẻ nâng lên Trọn bộ' },

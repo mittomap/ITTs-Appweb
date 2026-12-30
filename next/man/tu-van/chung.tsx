@@ -243,8 +243,10 @@ export function KhaNangDat({ R }: { R: KetQua }) {
 
 /* Lời khuyên (anh 28/12/2026): nên học tốc độ nào, đăng ký mấy tháng, thêm gì; giờ học không đủ thì nêu các cách để chọn, buổi Khám trình độ là một cách. Số, chữ: A.goalAdvise (goal-calc.js), GOAL.text.kn*. Web dùng cùng hàm, cùng lớp gl-kn */
 /* Mentor, Giáo viên 1-1 xem giá và chọn ở trang Học phí (khách) hay bảng mua (đã đăng nhập), không chọn trong Tư vấn */
-export const moNguoiDay = () => {
-  if (!A.auth || !A.auth.guest) return A.showShop('mentor');
+/* gv: lời khuyên chỉ nói tới Giáo viên 1-1 thì mở thẳng trang (hay tab) đó */
+export const moNguoiDay = (gv?: boolean) => {
+  if (!A.auth || !A.auth.guest) return A.showShop(gv ? 'gv' : 'mentor');
+  if (gv && A.nguoiKy('gv').length) return void (A.loc.hash = '#/giao-vien-1-1');
   A.loc.hash = '#/khoa-hoc';
   setTimeout(() => {
     const o = document.querySelector('[data-tour-at="mentor-giao-vien"]');
@@ -290,7 +292,7 @@ export function KhuyenChonGoi({ K, doi, hoanTac, dan }: { K: LoiKhuyen; doi: (d:
               </button>
             ))}
             {mot ? (
-              <button type="button" data-knn="tutor" data-tvday="" onClick={moNguoiDay}>
+              <button type="button" data-knn="tutor" data-tvgv="" onClick={() => moNguoiDay(true)}>
                 {/* không ghi giá: Tư vấn chỉ có giá app */}
                 {than({ t: mot.t, s: mot.s })}
               </button>

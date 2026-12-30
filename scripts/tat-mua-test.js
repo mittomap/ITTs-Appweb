@@ -12,7 +12,7 @@ const WHO = {
   'sắp hết hạn': { L: goi(VA, 170), w: 390, theo: 'VSTEP' }, 'hết hạn': { L: goi(VA, 240), w: 1366, theo: 'VSTEP' },
   'chỉ có Mentor': { L: [], w: 390, st: { mentor: { used: 0, buys: [{ name: '5 ngày', n: 5, at: Date.now(), price: 1 }] } } }, 'chỉ có module': { L: [], w: 1366, st: { modules: { vocab: Date.now() } } }
 };
-const TRANG = ['#/', '#/tu-van', '#/hoc-thu', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/toeic-450', '#/chon-lo-trinh', '#/lo-trinh', '#/luyen-tap', '#/thi-thu', '#/module', '#/module/tu-vung', '#/module/shadowing', '#/hoi-mentor', '#/ho-so', '#/tien-do', '#/gio-hang', '#/thanh-toan', '#/thanh-toan/vstep-b1'];
+const TRANG = ['#/', '#/tu-van', '#/hoc-thu', '#/hoc-cung-mentor', '#/giao-vien-1-1', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/toeic-450', '#/chon-lo-trinh', '#/lo-trinh', '#/luyen-tap', '#/thi-thu', '#/module', '#/module/tu-vung', '#/module/shadowing', '#/hoi-mentor', '#/ho-so', '#/tien-do', '#/gio-hang', '#/thanh-toan', '#/thanh-toan/vstep-b1'];
 /* Chữ trên nút, link: hành động mua. "Mua" trong câu kể (đã mua, khóa đã mua) không tính */
 const CAM = /^(mua|đặt hàng|thanh toán|thêm vào giỏ|giỏ hàng|vào giỏ|đặt mua|kích hoạt|tới thanh toán|tạo đơn)(\s|$)/i;
 let fail = 0; const say = (ok, t) => { if (!ok) fail++; console.log((ok ? 'OK  ' : 'LỖI ') + t); };
