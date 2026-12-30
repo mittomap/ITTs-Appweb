@@ -42,7 +42,7 @@ node scripts/dong-bo-test.js --chat                      # TRƯỚC KHI BÁO XON
 node scripts/logic-test.js                               # khi đụng điều hướng, nút, con số (tiến độ, hạn, giá): 8 loại học viên + admin + Mentor (~1 phút); smoke-test tự gọi
 node scripts/man-rong-test.js                            # khi đụng cỡ hiển thị, lề trang, thanh trên, bé nổi (util.js applyUiZoom, .content, .topbar; docs/10 mục 63) (~30 giây); smoke-test tự gọi
 node scripts/cuon-test.js                                # khi đụng khối đứng yên (sticky), khung cuộn, hộp thoại dài: 28 màn, 7 cỡ màn hình (~1 phút); smoke-test tự gọi
-node scripts/khung-de-test.js                            # khi đụng khung màn làm đề Thi thử, Luyện tập (khung-de.tsx, kd- ở app.css: cột trái, bảng nghe, bảng nói, chân thẻ; docs/10 mục 68) (~40 giây); smoke-test tự gọi
+node scripts/khung-de-test.js                            # khi đụng khung màn làm đề Thi thử, Luyện tập (khung-de.tsx, kd- ở app.css: cột trái, bảng nghe, bảng nói, chân thẻ; docs/10 mục 69) (~40 giây); smoke-test tự gọi
 node scripts/ghim-test.js                                # khi đụng thanh phần thi, số câu ở Thi thử, Luyện tập (thanh-ghim.tsx, --ghim, thanh đầu bài) (~1 phút); smoke-test tự gọi
 node scripts/ngat-dong-test.js                             # khi thêm khối, đổi cột, cỡ chữ, bề rộng: chữ rớt lẻ, gãy cụm, xuống dòng khi còn chỗ, tràn (docs/10 mục 62; ~2 phút; thêm loại người dùng, cỡ mt,bang,dt,nho để chạy một phần); smoke-test tự gọi
 node scripts/url-test.js && node scripts/link-test.js     # khi đụng URL / điều hướng (địa chỉ không dấu #: đọc A.loc.hash, không đọc location.hash) (các test khác: docs/03 mục 4)
@@ -86,6 +86,7 @@ node scripts/tester-that.js                              # đi trên app, web, m
 node scripts/tin-nhan-test.js                            # khi đụng tin viết sẵn gửi Zalo (A.zaloMsg, A.zaloGo) (~20 giây); smoke-test tự gọi
 node scripts/module-test.js                              # khi đụng 7 màn Module khác viết bằng React (next/man/module/, từ vựng, luyện gõ...) (~30 giây); smoke-test tự gọi
 node scripts/man-react-test.js                           # khi đụng Đăng ký thi, Tiến độ, Sổ câu sai, Hồ sơ, Lộ trình, Trang chủ, Khóa học, trang khóa, Luyện tập, Thi thử viết bằng React (next/man/) (~40 giây); smoke-test tự gọi
+node scripts/o-chon-test.js                              # khi đụng ô chọn <select>, danh sách xổ xuống (o-chon.js, phần o-chon ở app.css; docs/10 mục 68) (~20 giây); smoke-test tự gọi
 node scripts/khoa-test.js                                # khi đụng trang khóa (next/man/khoa-hoc/MotKhoa.tsx, views/khoa.js), cột danh sách bài trong màn học, link tới một chặng (~30 giây); smoke-test tự gọi
 node scripts/doi-chang-test.js                          # khi đụng quyền học, tài khoản demo, quản trị, ô tốc độ, hộp Đổi chặng, thêm chương trình tốc độ: 5 loại tài khoản, 18 chương trình VSTEP, APTIS đều phải hiện bài (~1 phút); smoke-test tự gọi
 node scripts/nguon-test.js                               # khi sửa tay bài lấy từ OLMS, tên bài theo OLMS (data/nguon.js); soi app không còn nhãn OLMS, Demo (~15 giây); smoke-test tự gọi

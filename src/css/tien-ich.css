@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 9b87d34ead2f9c2b */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu f7fa17ef61ee919d */
 *,
 ::before,
 ::after {
@@ -633,6 +633,9 @@
 }
 .min-w-16 {
   min-width: calc(4px * 16);
+}
+.min-w-36 {
+  min-width: calc(4px * 36);
 }
 .min-w-45 {
   min-width: calc(4px * 45);

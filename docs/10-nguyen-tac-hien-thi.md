@@ -422,7 +422,7 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Thời lượng chỉ để ước lượng thì ghi "khoảng 35 phút"; "35 phút" trơn là giới hạn giờ.
 - Màn nhiều bước bên trong một trang: nút Quay lại của trình duyệt về bước trước, tải lại trang ở nguyên bước đang làm (`history.state`, `next/man/luyen-tap/mayTongHop.ts`).
 - Phần Viết, Nói để trống không được gắn nhãn như đã làm; bài mẫu xem lại được sau khi xong mà không phải làm lại.
-- Màn viết trên điện thoại một cột , chuyển qua lại giữa Đề bài và Bài viết (mục 68), không ép hai cột.
+- Màn viết trên điện thoại một cột , chuyển qua lại giữa Đề bài và Bài viết (mục 69), không ép hai cột.
 
 ## 38. Tên khóa con và mục tiêu (anh chốt 22/12/2026)
 
@@ -762,7 +762,15 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 - Màu phải đủ rõ trên nền trắng và nền mục đang mở (tương phản từ 3:1 trên nền trắng).
 - Thêm mục menu mới thì thêm một màu vào `DISPLAY.navMau` (khóa là tên icon) và một ô ở `KF['DISPLAY.navMau']` trong `admin.js`. Sửa màu: admin › Cỡ hiển thị. Kiểm: `scripts/mau-menu-test.js`.
 
-## 68. Màn làm đề (Thi thử, Luyện tập) chung một khung với màn bài học (30/12/2026, anh chê màn cũ: "hơi đơn điệu và bố cục cũng chưa đúng với ngôn ngữ thiết kế của app", "tương tự cho luyện tập"; duyệt bản mẫu cùng ngày)
+## 68. Ô chọn xổ xuống: một kiểu cho mọi nơi, chữ không bị cắt (30/12/2026, Team academic gửi ảnh ô chọn chặng ở Tiến độ: "bị che mất chữ và các dropdown bị xấu")
+
+- Cứ viết thẻ `<select>` bình thường. `src/js/o-chon.js` tự vẽ danh sách xổ xuống theo kiểu app (chuột, bàn phím) ở app, admin, Cổng Mentor, web, Quản trị web. Chạm tay thì để máy mở bảng chọn của máy. Không dựng kiểu danh sách riêng cho từng màn.
+- Mũi tên, chỗ chừa cho mũi tên nằm ở phần `o-chon` cuối `app.css`; lớp riêng của ô không đặt lại nền ảnh, đệm phải.
+- Ô phải rộng đủ mục dài nhất, tính cả tên chặng kèm tốc độ. Không trừ bề rộng theo % ở khung co theo ô (`max-width:calc(100% - 84px)` làm ô luôn hẹp hơn chữ).
+- Trên điện thoại, ô chọn dài thì chiếm trọn hàng, hình bé lớn nhường chỗ.
+- Kiểm: `node scripts/o-chon-test.js`.
+
+## 69. Màn làm đề (Thi thử, Luyện tập) chung một khung với màn bài học (30/12/2026, anh chê màn cũ: "hơi đơn điệu và bố cục cũng chưa đúng với ngôn ngữ thiết kế của app", "tương tự cho luyện tập"; duyệt bản mẫu cùng ngày)
 
 - **Khung** (`KhungDe`, `next/man/nen/khung-de.tsx`): cột trái, thanh số câu (mục 26, 42), một thẻ gồm hai cột và chân thẻ. Thanh số câu và thẻ chung hai mép.
 - **Cột trái** chỉ có từ 1100px. Thi thử: các kỹ năng (đã nộp có dấu tích, chưa tới có ổ khóa), kỹ năng đang thi mở ra các phần kèm tiến độ. Luyện tập: kỹ năng của kỳ thi, danh sách bài cùng kỹ năng, điểm cao nhất. Có cột trái thì ẩn dãy kỹ năng và hàng phần ở trên, không nói hai lần.
