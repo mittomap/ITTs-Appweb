@@ -27,7 +27,7 @@ const nhap = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('itts-admin
     if (await p.locator('.le-src').count()) { await p.click('.le-src >> nth=0'); await p.waitForSelector('#adm-drawer iframe', { timeout: 6000 }); T('mở ngăn soạn đúng mục', /du-lieu|soan/.test(await p.getAttribute('#adm-drawer iframe', 'src')), await p.getAttribute('#adm-drawer iframe', 'src')); }
     await p.close();
   }), buoc('Xem trên app: tô sáng chỗ có chữ', async () => {
-    const p = await mo(); await p.goto(O + 'index.html'); await p.evaluate(() => { sessionStorage.setItem('itts-login', 'demo'); sessionStorage.setItem('itts-demo-tab', 'xong'); localStorage.setItem('itts-tour-off', '1'); }); await p.goto(O + 'index.html?hl=' + encodeURIComponent('Luyện tập')); T('tô sáng', !!(await p.waitForSelector('.itts-pv-hl', { timeout: 6000, state: 'attached' }).catch(() => 0)));
+    const p = await mo(); await p.goto(O + 'index.html'); await p.evaluate(() => { sessionStorage.setItem('itts-login', 'demo'); sessionStorage.setItem('itts-demo-tab', 'xong'); localStorage.setItem('itts-tour-off', '1'); }); await p.goto(O + 'index.html?hl=' + encodeURIComponent('Luyện tập')); T('tô sáng', !!(await p.waitForSelector('.itts-pv-hl', { timeout: 20000, state: 'attached' }).catch(() => 0)));
     T('chữ không có trên trang: báo cho biết', (await p.evaluate(() => App.leShow('chữ này không hề có'))) === false); await p.close();
   }), buoc('thêm bước tour', async () => {
     const p = await hoc(); await p.click('#adm-fab [data-tourpick]'); await p.waitForSelector('.tpk-bar'); const o = await p.locator('#app h1:visible, #app h2:visible').first().boundingBox(); await p.mouse.move(o.x + 5, o.y + 5); await p.mouse.click(o.x + 5, o.y + 5); await p.waitForSelector('#tpk-title');

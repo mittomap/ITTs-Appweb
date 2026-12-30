@@ -111,7 +111,7 @@
     if (hl) {
       sp.delete('hl'); history.replaceState(null, '', location.pathname + (sp.toString() ? '?' + sp : '') + A.loc.hash);
       if (!document.getElementById('itts-link-css')) { const css = document.createElement('style'); css.id = 'itts-link-css'; css.textContent = '.itts-pv-hl{outline:3px solid #2563EB!important;outline-offset:3px;border-radius:6px;background-color:rgba(37,99,235,.08)!important}'; document.head.appendChild(css); }
-      let k = 0; const tick = () => { if (A.leFind(hl) || ++k > 12) return A.leShow(hl); setTimeout(tick, 250); };
+      let k = 0; const tick = () => { if (A.leFind(hl) || ++k > 40) return A.leShow(hl); setTimeout(tick, 250); };
       /* Đợi trang tải xong mới tô: máy chậm mà tô sớm thì hết 6 giây trước khi người xem thấy trang (30/12/2026). Tải quá 15 giây thì tô luôn */
       let da = 0; const chay = () => { if (!da++) setTimeout(tick, 400); }; if (document.readyState === 'complete') chay(); else { addEventListener('load', chay, { once: true }); setTimeout(chay, 15000); }
     }
