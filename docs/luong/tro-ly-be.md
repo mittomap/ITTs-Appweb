@@ -11,6 +11,7 @@ Anh giao 22/12/2026: bấm bé là có trợ lý trả lời khách và học vi
 | Câu trả lời soạn sẵn, chữ khung chat, câu gợi ý, cụm từ luôn chuyển người | `src/js/data/assist.js` (`A.ASSIST`); sửa ở admin › Trải nghiệm học viên › Thư viện kiến thức trợ lý |
 | Câu trả lời tự dựng từ dữ liệu đang chạy: giá, chặng, cấu trúc đề, kho đề, Sổ tay; ô tự điền (giá, liên hệ, cơ sở, giờ làm việc `{gioLam}`); câu riêng của học viên (hạn gói, buổi nên học, lượt Mentor); mã nút | `src/js/assist-kb.js` |
 | Hiểu câu hỏi (hàm thuần): viết tắt, đồng nghĩa, gõ sai, chấm điểm, luật chuyển người | `src/js/assist-core.js` |
+| Kỳ thi đang ẩn: bỏ mọi câu, nút của kỳ thi đó; hỏi thẳng thì trả lời theo `noExam` (`data/assist.js`) | `assist-kb.js`, `assist.js` |
 | Khung chat (`A.assistOpen`), `A.assistReply(câu)`, ghi câu chưa trả lời được | `src/js/assist.js`; bé nổi mở nó ở `tutor.js`; CSS `.as-*` cuối `app.css` |
 | Mở trang giúp: nút nào mở trang nào, đặt đúng kỳ thi, kiểm trang đã mở đúng, câu bé báo, gợi ý hỏi tiếp | `src/js/assist-open.js` (`PAGE`, `A.assistGoTo`); chữ ở `A.ASSIST.btn`, `open`, `pages`, `next`; bong bóng điện thoại `A.tutorSay` (`tutor.js`) |
 | Trang admin: thử hỏi, danh sách, soạn, nhập Excel, câu chưa trả lời được | `src/admin/assist.js` |
