@@ -7,7 +7,7 @@
     'lo-trinh-mt': ['Chọn lộ trình', '#/chon-lo-trinh', A.auth && A.auth.guest ? '#/' : ''], gia: ['Xem học phí', A.auth && A.auth.guest ? '#/khoa-hoc' : '#/chon-lo-trinh'], 'hoc-thu': ['Vào học thử', A.auth && A.auth.guest ? '#/hoc-thu' : '#/khoa-hoc'],
     'khoa-hoc': ['Mở Khóa học', '#/khoa-hoc'], home: ['Về Trang chủ', '#/'], 'lo-trinh': ['Xem lộ trình đến ngày thi', '#/lo-trinh', 'login'], 'luyen-tap': ['Mở Luyện tập', '#/luyen-tap'], 'thi-thu': ['Mở Thi thử', '#/thi-thu'],
     module: ['Mở Module', '#/module'], 'tien-do': ['Xem tiến độ', '#/tien-do', 'login'], 'ho-so': ['Mở Hồ sơ', '#/ho-so', 'login'], 'dang-ky-thi': ['Mở Đăng ký thi', '#/dang-ky-thi', 'login'],
-    mentor: ['Hỏi Mentor', '!mentor', 'login'], 'mua-mentor': ['Xem gói Mentor', '!shop-mentor', 'login'], zalo: ['Nhắn Zalo tư vấn', '!zalo']
+    mentor: ['Hỏi Mentor', '!mentor', 'login'], 'mua-mentor': A.auth && A.auth.guest ? ['Xem Học cùng Mentor', '#/hoc-cung-mentor'] : ['Xem gói Mentor', '!shop-mentor', 'login'], 'hoc-gv': A.auth && A.auth.guest ? ['Xem Giáo viên 1-1', '#/giao-vien-1-1'] : ['Xem Giáo viên 1-1', '!shop-gv', 'login'], zalo: ['Nhắn Zalo tư vấn', '!zalo']
   });
   const monthly = (ex) => Array.from({ length: A.goalMonthMax(A.GOAL) }, (_, i) => Object.assign({ n: i + 1 }, A.goalMonthPrice(A.GOAL, i + 1, ex)));
   const slots = () => A.mentorHours() || 'đang tạm nghỉ';

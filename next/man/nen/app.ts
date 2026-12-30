@@ -1086,6 +1086,11 @@ export interface AppCu {
   addonTipBtn?: (ky: string) => string;
   /** Mentor và Giáo viên (goal-calc.js, ban.js): S { ex, lv, ai, cach, goi, n, q } */
   k1On(T: unknown, ky: string): boolean;
+  /** Các kỳ thi đang hiện mà Mentor (mentor), Giáo viên (gv) nhận dạy; trống thì ẩn mục trên thanh của khách */
+  nguoiKy(ai: string): string[];
+  k1Cach(T: unknown, S: Record<string, unknown>): string[];
+  k1Unit(S: Record<string, unknown>): { gia: number } | null;
+  k1Gia(T: unknown, ai: string, n: number): number;
   k1Coi(ky: string): Record<string, unknown>;
   k1Giu(S: Record<string, unknown>): Record<string, unknown>;
   k1Nghe(goc: Element, lay: () => { S: Record<string, unknown>; o: unknown }, dat: (S: Record<string, unknown>) => void): () => void;
@@ -1288,7 +1293,6 @@ export interface AppCu {
   testGroups<T extends { id: string }>(L: T[], ky: string): { id: string; title: string; sub: string; list: T[] }[];
   testNote(ky: string): string;
   testEmpty(ky: string, viec: string): string;
-  practiceTop(ky: string): string;
   mhwCard(): string;
   wbook?: {
     note(so: 'p' | 'm', ma: string, dung: boolean, cau: () => object): void;

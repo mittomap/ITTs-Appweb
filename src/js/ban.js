@@ -69,6 +69,9 @@
   A.k1Nho = {}; /* lựa chọn đang xem, giữ khi chuyển giữa Tư vấn, Học phí, cửa sổ Mua thêm */
   A.k1Coi = (ex) => { const N = A.k1Nho; return Object.assign({ ai: '', cach: '', goi: '', n: 0, q: 0 }, N, { ex }); };
   A.k1Giu = (S) => { A.k1Nho = { ai: S.ai, cach: S.cach, goi: S.goi, n: S.n, q: S.q }; return S; };
+  /* Trang riêng của khách: Học cùng Mentor, Giáo viên 1-1 (anh 30/12/2026). A.nguoiKy(ai): các kỳ thi đang hiện mà người đó nhận dạy; trống = tắt mục trên thanh */
+  A.NGUOI = { '#/hoc-cung-mentor': 'mentor', '#/giao-vien-1-1': 'gv' };
+  A.nguoiKy = (ai) => A.examList().filter((e) => A.k1On(A.TUTOR, e) && (ai === 'gv' ? A.k1Goi(A.TUTOR, e, 'gv').length : A.k1Cach(A.TUTOR, { ex: e, ai: 'mentor' }).length));
   /* Thanh trượt chung của app; kéo thì cả dòng chữ lẫn tổng tiền đổi theo (A.k1Keo) */
   A.k1O = (o) => { const O = Object.assign({ icon: A.icon.chat(18) + ' ', dau: A.tamMark(A.TUTOR), han: A.MENTOR_VALID, phong: A.MENTOR_ROOM, csH: A.uiTx('refundUrl') }, o); O.thanh = (moc, n, chu, nhan, vach) => { A.glFmt.k1n = chu; return `<div class="sh-mo k1-sl">${A.glSlider('k1n', moc, n, chu, nhan, vach, null)}</div>`; }; return O; };
   A.k1Hoi = (S, o) => { const T = A.TUTOR || {}, C = S.thu || S.g || S.ten ? S : A.k1Xong(T, S, o); if (!C || !A.zaloGo) return; const [ask, dong] = A.k1Tin(T, C); A.zaloGo(C.ten || (T.text || {})[C.ai] || T.title, [dong], '', { ask }); };
