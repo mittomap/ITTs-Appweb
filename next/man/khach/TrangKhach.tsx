@@ -280,7 +280,7 @@ function MoDauKhach() {
                 </div>
               </div>
             ) : (
-              <p className="gx-owait [text-wrap:balance] m-0 text-14 text-mute">{U('gxOpenWait', 'Chọn xong là thấy số tháng và học phí. Chưa cần tài khoản.')}</p>
+              <p className="gx-owait m-0 text-14 text-mute">{U('gxOpenWait', 'Chọn xong là thấy số tháng và học phí. Chưa cần tài khoản.')}</p>
             )}
           </div>
           {/* khách quay lại: Tư vấn đang dở hoặc đã xong. Chỉ khi khách đã trả lời ở Tư vấn câu mà thẻ không hỏi (ngày thi) */}
