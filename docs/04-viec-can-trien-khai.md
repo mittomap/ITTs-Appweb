@@ -309,7 +309,7 @@ Còn phải làm:
 - **Hoa hồng trưởng nhóm:** đang tắt, chờ anh chốt %. Nối bước xác nhận chuyển khoản QR của đơn mua (admin app) với xác nhận đã nhận tiền ở Quản trị web (`recv`) để khỏi xác nhận hai lần.
 - **Chuyển khỏi Google Sheet** khi nhiều nhóm dùng cùng lúc: mỗi yêu cầu đọc cả ba tab, hợp với vài nghìn suất.
 - **Chính sách chờ anh chốt:** suất đã học rồi thu hồi có trả lại trần không; giới hạn một người dùng nhiều mã (hiện cộng dồn tháng); gia hạn theo học kỳ; thời gian giữ số điện thoại thành viên.
-- **Giờ xác nhận đơn chuyển khoản, chờ anh cho giờ:** ô `CONTACT.hours` (admin › Liên hệ) đang trống nên thẻ đơn đang chờ không nói giờ làm việc.
+- **Giờ làm việc của trung tâm (anh chốt 30/12/2026):** 9:00 đến 21:00, thứ Hai đến thứ Bảy, ô `CONTACT.hours` (admin › Liên hệ). Hiện ở chân trang app và web, câu giờ xác nhận đơn (`A.ordWhen`). Khác giờ trực Mentor (`MENTOR_ROOM.slots`).
 
 ## Mentor tự giao bài, không qua xuất bản (đề xuất 23/12/2026, chưa làm)
 Hiện bài thầy giao nằm trong nội dung bài học (`S.tasks`), phải xuất bản mới tới học viên, nên giáo viên không giao được bài trong ngày. Cách làm:

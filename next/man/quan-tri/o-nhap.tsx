@@ -1109,30 +1109,6 @@ export function multiPage(sec?: any) {
           {field('RULES', ['demoNames'], 'demoNames', (Qt.W.RULES || {}).demoNames, Qt.fieldLabel('RULES', [], 'demoNames'))}
         </div>
       </section>
-    ) : sec.id === 'pricing' ? (
-      <section className="qtr-card flush">
-        <div className="qtr-ch">
-          <h2>Giá bán từng module</h2>
-        </div>
-        <p className="qtr-help">
-          Đây là giá đang bán của từng module. Module nào để trống thì dùng giá mặc định bên dưới. Bạn bấm Sửa để đổi giá và số bài dùng thử.
-        </p>
-        <ul className="qtr-ul in">
-          {Qt.modIds().map((mid: any, iK: number) => {
-            const m = (Qt.W.MODULES || {})[mid] || {};
-            return (
-              <li key={iK}>
-                <span>{Qt.modName(mid)}</span>
-                <span className="qtr-mute">{m.price ? A.money(m.price) : 'Giá mặc định'}</span>
-                <a className="qtr-btn ghost sm" href={Qt.enc('MODULES', [mid])}>
-                  <Html h={Qt.IC.edit} />
-                  {' Sửa'}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
     ) : null;
   return (
     <>

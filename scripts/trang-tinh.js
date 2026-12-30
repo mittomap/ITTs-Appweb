@@ -26,16 +26,13 @@ const s0 = { App: {} }; s0.window = s0; vm.createContext(s0);
 ['src/js/data/settings.js', 'content-data.js'].forEach((f) => { try { vm.runInContext(fs.readFileSync(path.join(R, f), 'utf8'), s0); } catch (e) { console.error('trang-tinh: không đọc được ' + f + ': ' + e.message); process.exit(1); } });
 /* Bản GitHub Pages là bản để đội ngũ thử: LUÔN chặn, kể cả khi công tắc bật, để Google không thấy hai app giống nhau. Bản chính (Next, tên miền D.chinh) đọc dist/seo.json và công tắc đã xuất bản */
 const R0 = s0.App.RULES || {}, R1 = (s0.ITTS_CONTENT || {}).RULES || {}, SEO = {}, ROBOTS = '<meta name="robots" content="noindex,follow">\n';
-/* Module đang tạm khóa (MODULES.<mã>.tam) thì không đưa lên Google, sitemap: khách mở link chỉ thấy trang Module */
-const M1 = (s0.ITTS_CONTENT || {}).MODULES || {}, TAM = new Set();
-['modules.js', 'modules2.js'].forEach((f) => { for (const m of fs.readFileSync(path.join(R, 'src/js/views', f), 'utf8').matchAll(/\b(\w+): \{ id: '\1'[^\n]*?href: '#\/(module\/[\w-]+)'([^\n]*)/g)) { const x = M1[m[1]]; if (x && 'tam' in x ? x.tam : /\btam: true/.test(m[3])) TAM.add(m[2]); } });
 /* Kỳ thi đang ẩn (EXAMS[kỳ thi].on; bản đã xuất bản đè lên khi còn đúng đợt công tắc, như content.js): không lên Google, tiêu đề và ảnh chia sẻ dùng loại chung. Trang vẫn dựng để tài khoản quản trị mở thẳng được */
 const X1 = (s0.ITTS_CONTENT || {}).EXAMS || {}, ANKY = EX.filter((e) => { const g = (A.EXAMS || {})[e] || {}, x = X1[e]; return (x && x.on != null && x.dot === g.dot ? x.on : g.on) === false; });
 const laAn = (p) => ANKY.some((e) => new RegExp('(^|[/-])' + e.toLowerCase() + '($|[/-])').test(p));
 Object.keys(P).filter(laAn).forEach((p) => { P[p] = { t: 'App luyện thi' }; });
 const KY = EX.filter((e) => !ANKY.includes(e)).join(', ');
 Object.entries(Object.assign({}, R0.seo, R1.seo)).forEach(([k, v]) => { const p = k; if (laAn(p)) return; if (!P[p]) { console.error('trang-tinh: RULES.seo có trang không tồn tại: ' + k); process.exit(1); }
-  if (!TAM.has(p)) SEO[p] = v; if (v && v[0]) { P[p].t = v[0]; P[p].d = v[1] || P[p].d; P[p].du = 1; } });
+  SEO[p] = v; if (v && v[0]) { P[p].t = v[0]; P[p].d = v[1] || P[p].d; P[p].du = 1; } });
 const seo = { googleOn: (R1.googleOn == null ? R0.googleOn : R1.googleOn) === true, seo: SEO };
 
 /* Đoạn nạp app: lấy trang gốc mới nhất rồi vẽ vào chính địa chỉ này */

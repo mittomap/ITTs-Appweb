@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu cb69f28796607048 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 4ef706a7df3d0b3e */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -177,15 +177,14 @@
     IcMua: () => IcMua,
     Icon: () => Icon,
     KetQuaCau: () => KetQuaCau,
-    KhungModule: () => KhungModule,
     LocDoKho: () => LocDoKho,
     LoiBe: () => LoiBe,
     MoDau: () => MoDau,
-    NhanKhoa: () => NhanKhoa,
     TenBe: () => TenBe,
     TocDoDoc: () => TocDoDoc,
     kieu: () => kieu2,
-    linkKhoa: () => linkKhoa
+    linkKhoa: () => linkKhoa,
+    mauMuc: () => mauMuc
   });
   var import_react4 = __toESM(require_react());
 
@@ -397,6 +396,10 @@
     return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Html, { h: A.cam(mood, s) });
   }
   var kieu2 = (o) => o;
+  var mauMuc = (icon) => {
+    const m = A.mauMuc(icon);
+    return m ? kieu2({ "--mi": m }) : void 0;
+  };
   function DauTrang({
     mood = "happy",
     dau,
@@ -506,46 +509,8 @@
       u
     );
   }
-  var IcMua = ({ s, hoi = true }) => A.muaOn() ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { ve: "cart", s }) : hoi ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { ve: "chat", s }) : null;
-  var NhanKhoa = () => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "tag t-gray mod-lock inline-flex items-center gap-1", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { ve: "lock", s: 12 }),
-    A.muaOn() ? " Mua để mở" : " Chưa mở"
-  ] });
   var linkKhoa = () => A.url.goal ? A.url.goal(A.startExam()) : "#/khoa-hoc";
-  function KhungModule({ id, thu, moi }) {
-    useDuLieu();
-    if (!A.modOwned(id)) {
-      const mua = A.modCanBuy();
-      return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "mod-trial flex items-center gap-2.5 flex-wrap px-3.5 py-3 rounded-14 bg-ambT border border-[color-mix(in_srgb,var(--amb)_30%,transparent)] text-14 text-ink", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { ve: "lock", s: 16 }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { children: [
-          "Bạn đang dùng thử ",
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: thu }),
-          ` ${moi}` + (mua ? "" : " " + chu("modTrialWith", "Module chỉ dùng được khi bạn có khóa học còn hạn."))
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { className: "btn btn-sm b-o text-redI border-[color-mix(in_srgb,var(--red)_30%,transparent)]", "data-buymod": id, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(IcMua, { s: 16 }),
-          " " + (mua ? chuMua("Mua module") : chu("modBuyWith", "Mua kèm khóa"))
-        ] })
-      ] });
-    }
-    if (A.appActive()) return null;
-    if (!A.account().items.length)
-      return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "mod-trial flex items-center gap-2.5 flex-wrap px-3.5 py-3 rounded-14 bg-ambT border border-[color-mix(in_srgb,var(--amb)_30%,transparent)] text-14 text-ink exp", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { ve: "lock", s: 16 }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: chu("modNoCourse", "Module này là của bạn. Bạn cần có một khóa còn hạn để mở hết bài, hiện bạn làm được các bài dùng thử.") }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { className: "btn btn-sm b-r", href: linkKhoa(), children: chu("heroPickBtn", "Chọn lộ trình") })
-      ] });
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "mod-trial flex items-center gap-2.5 flex-wrap px-3.5 py-3 rounded-14 bg-ambT border border-[color-mix(in_srgb,var(--amb)_30%,transparent)] text-14 text-ink exp", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { ve: "lock", s: 16 }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { children: [
-        "Module này vẫn là của bạn, nhưng tất cả khóa học đã hết hạn (khóa cuối hết hạn ngày ",
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: A.fmtDate(A.account().end) }),
-        "), nên hiện bạn chỉ mở được bài dùng thử. Bạn gia hạn một khóa bất kỳ là dùng lại được, không cần mua lại module."
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { className: "btn btn-sm b-r", "data-renew": "", children: "Gia hạn khóa học" })
-    ] });
-  }
+  var IcMua = ({ s, hoi = true }) => A.muaOn() ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { ve: "cart", s }) : hoi ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { ve: "chat", s }) : null;
   function CuoiBai({ dung, moc, ten, giua, children }) {
     return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "card pad flex flex-col items-center gap-3 text-center", children: [
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Be, { mood: moc[0], s: 96 }),
@@ -584,10 +549,6 @@
   var TEN_LOGO = "The Tutors – You deserve better";
   var Logo = () => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { className: "brand", href: "#/", "aria-label": TEN_LOGO + ", về trang chủ", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "brand-logo flex items-center justify-center w-full rounded-14 bg-transparent [box-shadow:none] px-1.5 py-1 [&_img]:block [&_img]:w-full [&_img]:max-w-45 [&_img]:h-auto", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("img", { className: "lg-light", src: A.LOGO, alt: TEN_LOGO, width: "160", height: "82" }) }) });
   var SoBai = ({ n }) => n ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("i", { className: "nav-n", title: A.uiTx("hwBadge", { n }), children: n }) : null;
-  var mau = (icon) => {
-    const m = A.mauMuc(icon);
-    return m ? { "--mi": m } : void 0;
-  };
   function Nhanh({ x }) {
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "nav-cay", "data-nhanh": x.ma, children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
@@ -600,7 +561,7 @@
           "aria-expanded": x.mo,
           "aria-controls": x.mo ? "nav-con-" + x.ma : void 0,
           "aria-current": x.on ? "true" : "false",
-          style: mau(x.icon),
+          style: mauMuc(x.icon),
           children: [
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { ve: x.icon, s: 20 }),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: x.ten }),
@@ -609,15 +570,12 @@
           ]
         }
       ),
-      x.mo ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "nav-con", id: "nav-con-" + x.ma, role: "group", "aria-label": x.ten, children: x.con.map((c) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("a", { className: "nav-a nav-kho", href: c.href, "aria-label": c.ngan, "aria-current": c.on ? "page" : "false", "data-navtam": c.tam || void 0, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: c.ten }),
-        c.tam ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { ve: "lock", s: 14 }) : null
-      ] }, c.href)) }) : null
+      x.mo ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "nav-con", id: "nav-con-" + x.ma, role: "group", "aria-label": x.ten, children: x.con.map((c) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { className: "nav-a nav-kho", href: c.href, "aria-label": c.ngan, "aria-current": c.on ? "page" : "false", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: c.ten }) }, c.href)) }) : null
     ] });
   }
   function Menu({ L: L3, lop }) {
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_jsx_runtime5.Fragment, { children: L3.map(
-      (x) => x.con ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Nhanh, { x }, x.ten) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("a", { className: lop + (x.lop ? " " + x.lop : ""), href: x.href, "data-tour-at": x.tour, "aria-label": x.ten, "aria-current": x.on ? "page" : "false", style: mau(x.icon), children: [
+      (x) => x.con ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Nhanh, { x }, x.ten) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("a", { className: lop + (x.lop ? " " + x.lop : ""), href: x.href, "data-tour-at": x.tour, "aria-label": x.ten, "aria-current": x.on ? "page" : "false", style: mauMuc(x.icon), children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { ve: x.icon, s: lop === "nav-a" ? 20 : 22 }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: lop === "nav-a" ? x.ten : x.ngan }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(SoBai, { n: x.so })
@@ -1448,7 +1406,7 @@
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "bar", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("i", { style: { width: pc + "%" } }) })
   ] });
-  function NhanKhoa2({ c, het }) {
+  function NhanKhoa({ c, het }) {
     if (het) return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "tag t-red", children: chu("mapExp", "Đã hết hạn") });
     const co = A.courseHasLessons(c);
     return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "tag " + (co ? "t-grn" : "t-gray"), children: [
@@ -1466,7 +1424,7 @@
           ten,
           nhip ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { style: { whiteSpace: "nowrap" }, children: nhip }) : null
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(NhanKhoa2, { c, het })
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(NhanKhoa, { c, het })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: c.short }),
       /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "c-band", children: (c.targetName.includes(c.target || "") ? "" : c.targetName + " · ") + c.band }),
@@ -1492,7 +1450,7 @@
       /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Html, { h: A.courseCover(c) }),
       /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "c-head", children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h3", { children: A.courseName(c) }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(NhanKhoa2, { c, het })
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(NhanKhoa, { c, het })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "c-info", children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
@@ -1581,7 +1539,7 @@
             return x.started || x.done;
           })
         ), G3 = own.length ? A.goalLegs(ex).L : [], xong = G3.length > 0 && G3.every(xongChang);
-        const [mau2, nhan] = !own.length ? hoc ? ["t-gray", t2("khTry")] : [] : het ? ["t-red", t2("mapExp")] : xong ? ["t-grn", t2("ckDone")] : hoc ? ["kh-on", t2("ownOn")] : ["t-gray", t2("khNew")];
+        const [mau, nhan] = !own.length ? hoc ? ["t-gray", t2("khTry")] : [] : het ? ["t-red", t2("mapExp")] : xong ? ["t-grn", t2("ckDone")] : hoc ? ["kh-on", t2("ownOn")] : ["t-gray", t2("khNew")];
         return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
           "a",
           {
@@ -1595,7 +1553,7 @@
                 /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: t2("ckTitle", { kythi: ex }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("small", { children: t2("ckSum", { n: cs.length, bai: cs.reduce((n, c) => n + A.courseTotalN(c), 0) }) })
               ] }),
-              nhan ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "tag " + mau2, children: nhan }) : null,
+              nhan ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "tag " + mau, children: nhan }) : null,
               /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "kh-v flex-none flex items-center justify-center gap-1 min-h-9.5 pr-2.5 pl-3.5 py-0 rounded-12 text-[14.5px] font-bold text-[color:var(--ex)] bg-[color-mix(in_srgb,var(--ex)_10%,var(--card))]", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: t2("khGo") }),
                 /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Icon, { ve: "next", s: 18 })
@@ -1649,7 +1607,7 @@
     ), xong = !het && !nx && cur.S.length > 0 && LG.every(xongChang), cho2 = het || hoi || nx ? null : A.hocCho(cur.c), keTiep2 = LG[iC + 1], bac = hoi ? null : bacCua(LG);
     const sap = !het && !!best && !best.wait && best.left <= 14;
     const tenDich = thay(chu("ownGoal", "Mục tiêu {kythi} {daura}"), { kythi: ex, daura: dich }), thi = A.store.get().profile.examDate;
-    const mau2 = (A.EXAMS[ex] || {}).color || "", nhieu = !!mau2 && new Set(A.COURSES.filter((c) => c && c.owned).map((c) => c.exam)).size > 1;
+    const mau = (A.EXAMS[ex] || {}).color || "", nhieu = !!mau && new Set(A.COURSES.filter((c) => c && c.owned).map((c) => c.exam)).size > 1;
     const FS = !het && !hoi && A.goalState && A.focusExam() === ex ? A.goalState.saved() : null, FR = FS && FS.exam === ex && String(FS.goal) === String(dich) && (FS.now || FS.tested) ? A.goalLeft(A.goalState.run(Object.assign(A.goalState.get(), { whenMode: "none" }))) : null;
     return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
       "section",
@@ -1657,7 +1615,7 @@
         className: "g-own1 stack" + (nhieu ? " ex-on" : ""),
         "data-tour-at": "owned",
         "data-ex": ex,
-        style: nhieu ? kieu2({ "--ex": mau2 }) : void 0,
+        style: nhieu ? kieu2({ "--ex": mau }) : void 0,
         children: [
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
             MoDau,
@@ -1812,15 +1770,14 @@
     return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "card pad f-open", children: [
       /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h2", { children: owns ? t3("fHomeTExp") : chu("fHomeT", "Dùng thử miễn phí") }),
       /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "f-open-g grid [grid-auto-flow:column] [grid-auto-columns:1fr] gap-2.5 max-860:[grid-auto-flow:row] max-860:grid-cols-[1fr_1fr]", children: L3.map((x) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("a", { className: "gt-s", href: x[3], children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "gt-s-ic", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Icon, { ve: x[0], s: 20 }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "gt-s-ic", style: mauMuc(x[0]), children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Icon, { ve: x[0], s: 20 }) }),
         /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("b", { children: chu(x[1], x[2]).replace("{n}", String(conCau)) }) }),
         /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Icon, { ve: "next", s: 16 })
       ] }, x[3])) })
     ] });
   }
   function ModuleThem() {
-    const L3 = A.modBan().filter((M) => !A.modOwned(M.id)), ac = A.account(), ten = chu("mineMods", "Module luyện thêm"), gia2 = A.money(A.MODULE_PRICE || 0);
-    const phu = !ac.endWait && ac.left > 0 && ac.left <= 30 ? t3("mineModsHan", { gia: gia2, ngay: A.fmtDate(ac.end) }) : chu("mineModsSub", "Bạn thử được ngay tại đây. Mỗi module giá {gia}, dùng được khi bạn có khóa học còn hạn.").replace("{gia}", gia2);
+    const L3 = A.modDs(), ten = chu("mineMods", "Module luyện thêm"), phu = chu("mineModsSub", "Bạn làm thử ngay tại đây, hoặc mở module để học đủ bài.");
     if (!L3.length) return null;
     if (!A.hien("moduleThu")) return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Html, { h: A.gModsRow(L3, ten) });
     const D = L3.slice(0, 3);
@@ -4769,10 +4726,10 @@
       }
     });
     const tuVan = A.goalState.on();
-    const XS = A.tuVan.kyThi(), ex = chonKy(XS), duong = A.pathOf(ex).map((id) => A.findCourse(A.startThay(id) || id)).filter((c) => !!c && A.courseHasLessons(c)).map((c) => c), hop = K().changHop(ex), L1 = K().baiDau(hop.length ? hop : duong.map((c) => c.id)), TC = A.tryCount(ex), lo = ex.toLowerCase(), mix = A.PRACTICE.find((t7) => t7 && t7.skill === "mixed" && A.guestCan("p", t7.id) && A.testExam("p", t7.id) === ex), MD = A.modBan();
+    const XS = A.tuVan.kyThi(), ex = chonKy(XS), duong = A.pathOf(ex).map((id) => A.findCourse(A.startThay(id) || id)).filter((c) => !!c && A.courseHasLessons(c)).map((c) => c), hop = K().changHop(ex), L1 = K().baiDau(hop.length ? hop : duong.map((c) => c.id)), TC = A.tryCount(ex), lo = ex.toLowerCase(), mix = A.PRACTICE.find((t7) => t7 && t7.skill === "mixed" && A.guestCan("p", t7.id) && A.testExam("p", t7.id) === ex), MD = A.modDs();
     const module = A.gModsSection(
       het ? MD : MD.slice(0, 3),
-      U("gModsTry", "Thử ngay module luyện thêm"),
+      U("gModsTry", "Module luyện thêm"),
       U("gxModsS", "Bạn làm thử ngay trong thẻ, chưa cần tài khoản.")
     );
     return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(import_jsx_runtime23.Fragment, { children: [
@@ -5484,35 +5441,6 @@
       ] })
     ] });
   }
-  function Module({ M, bam }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("section", { className: "stack", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("h2", { style: T18, children: "Module" }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "muted", style: T14, children: (A.giftMods() ? `Bạn có ${A.giftMods()} module quà tặng: module đầu tiên giá 0đ. ` : "") + `Khi mua từ 2 module, bạn được giảm ${Math.round((A.MODULE_OFF || 0) * 100)}% tổng.` + (A.appActive() ? "" : " " + chu("coModWith", "Bạn cần có khóa học còn hạn để dùng module, nên module được mua cùng khóa ở trên.")) })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sh-list", children: A.modBan().map((m) => {
-        const co = A.modOwned(m.id), t7 = A.uiTx("modTipBtn", { ten: m.name });
-        return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "sh-optw relative", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
-            O2,
-            {
-              vuong: true,
-              ten: "co-mod",
-              id: m.id,
-              name: m.name,
-              sub: co ? "Bạn đã sở hữu" : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Html, { h: A.modSub(m) }),
-              gia: co ? "Đã có" : A.money(m.price),
-              tat: co,
-              on: M.S.mods.includes(m.id),
-              chon: (on, nut) => bam(() => M.module(m.id, on), nut)
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "tip-i", "data-modtip": m.id, "aria-haspopup": "dialog", "aria-label": t7, title: t7, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Icon, { ve: "info", s: 20 }) })
-        ] }, m.id);
-      }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Html, { h: A.modRuleBox() })
-    ] });
-  }
   function ChonGoi({ M, D, bam }) {
     const S = M.S, L3 = S.items;
     let khoa = null;
@@ -5526,7 +5454,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "flex flex-col gap-2.5", children: L3.map((m) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(DongKhoa, { m, o: "co", ds: L3, doi: (goi, nut) => bam(() => M.goiKhoa(m.cid, goi), nut), bo: (nut) => bam(() => M.boKhoa(m.cid), nut) }, m.cid)) }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(HoanTien, {})
       ] });
-    if (S.gon && D.lines.length && !L3.length && !S.mods.length && S.mentor)
+    if (S.gon && D.lines.length && !L3.length && S.mentor)
       return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("section", { className: "stack co-gon", children: [
         /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "flex items-start justify-between gap-4", children: [
           /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "min-w-0", children: [
@@ -5540,7 +5468,6 @@
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
       khoa,
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ThemMentor, { M, D, bam }),
-      M.showMods ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Module, { M, bam }) : null,
       M.errs.cart ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "er-err", children: M.errs.cart }) : null
     ] });
   }
@@ -5902,22 +5829,18 @@
     /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("b", { children })
   ] });
   function QuaTang({ o }) {
-    const qua = o.lines.find((x) => x.giftMentor), mod = A.giftMods(), cho2 = A.mentor().pend;
-    if (!qua && !o.lines.some((x) => x.giftModule || x.mentorMonths)) return null;
+    const qua = o.lines.find((x) => x.giftMentor), cho2 = A.mentor().pend;
+    if (!qua && !o.lines.some((x) => x.mentorMonths)) return null;
     return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "mup-ok flex-wrap gap-2.5 justify-between", children: [
       /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Icon, { ve: "sparkle", s: 16 }),
         " ",
         [
           qua ? `Quà tặng: ${qua.giftMentor} ngày Mentor định hướng (đã cộng vào số ngày Mentor)` : "",
-          mod ? mod + " module tự chọn, chọn lúc nào cũng được" : "",
           cho2 ? `Mentor ${cho2} tháng chưa bắt đầu, bấm Bắt đầu Mentor khi bạn cần` : ""
         ].filter(Boolean).join(". ") + "."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "row", style: { gap: 8 }, children: [
-        mod ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { className: "btn btn-sm b-o", "data-shop": "module", children: "Chọn module" }) : null,
-        cho2 ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { className: "btn btn-sm b-r", "data-mentorstart": "", children: "Bắt đầu Mentor" }) : null
-      ] })
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { className: "row", style: { gap: 8 }, children: cho2 ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { className: "btn btn-sm b-r", "data-mentorstart": "", children: "Bắt đầu Mentor" }) : null })
     ] });
   }
   function BienNhan({ o }) {
