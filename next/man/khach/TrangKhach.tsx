@@ -374,7 +374,6 @@ export function TrangKhach() {
       <MoDauKhach />
       <TrongApp coToeic={K().moDau().XS.includes('TOEIC')} />
       <AiSoanBai />
-      <p className="muted lg-small cs-chan" dangerouslySetInnerHTML={{ __html: A.csTx(A.uiTx('csChan')) }} />
     </>
   );
 }
