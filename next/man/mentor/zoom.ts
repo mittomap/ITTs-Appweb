@@ -178,7 +178,7 @@ export const zoom = (() => {
   };
   const HEAD_RX = /thông tin cuộc họp|meeting info|bảo mật|security|chế độ xem|^view$|bố cục|layout|gallery|speaker view|người nói|xem dạng lưới/i;
   /* Khung hình trong Zoom khi tắt camera (anh 17/12/2026: "ko dùng avatar zoom", rồi "dùng avatar khác đẹp hơn"):
-     - Mentor: ảnh minh họa của phòng (admin › Hỏi Mentor › Phòng, cùng ảnh ở thẻ phòng học viên thấy), không có thì vòng chữ viết tắt.
+     - Mentor: ảnh thật của Mentor nếu có tải lên (admin › Hỏi Mentor › Phòng), không có thì vòng chữ viết tắt.
      - Học viên, người khác: vòng chữ viết tắt cùng kiểu avatar trong app (.mp-av: nền đỏ nhạt, chữ đỏ), cỡ vừa phải (22% ô, 44–104px), không to như ảnh Zoom.
      - Ô chưa có ảnh (Zoom chỉ hiện tên giữa ô, bị cắt): thêm vòng chữ phía trên, tên nhỏ bên dưới.
      - Chế độ người nói: Zoom hiện người được ghim 2 lần (khung chính + dải ô nhỏ), mỗi ô có nhãn "Xóa ghim": ẩn ô trùng nhỏ hơn và nhãn bỏ ghim (app tự ghim người kia).
@@ -419,7 +419,7 @@ export const zoom = (() => {
       }
     },
     /* el: khung chứa; t: vé; onEnd: Zoom báo đã rời phòng hoặc phòng đóng */
-    /* opt: { img: ảnh minh họa phòng, mentor: tên Mentor } để vẽ ô Mentor bằng ảnh phòng khi tắt camera */
+    /* opt: { img: ảnh thật của Mentor (có thể trống), mentor: tên Mentor } để vẽ ô Mentor khi tắt camera */
     join: (el: HTMLElement, t: VeZoom, name: string, onEnd: () => void, opt?: { img?: string; mentor?: string }) =>
       load().then(async () => {
         AV = { img: (opt && opt.img) || '', mentor: (opt && opt.mentor) || '' };
