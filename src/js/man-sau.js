@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 1a988014059c9fbf */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu c4d8dc52c79328d8 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -472,7 +472,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
             "select",
             {
-              className: "v-search min-w-0 pr-2.5",
+              className: "v-search min-w-36 pr-2.5",
               "data-src": "",
               "aria-label": "Nguồn từ",
               value: tu,

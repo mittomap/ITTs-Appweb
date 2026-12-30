@@ -3580,7 +3580,9 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 
 /* Trang chủ, Tiến độ vòng chấm 2 (23/12/2026) */
 .od-w h2{font-size:18px;margin:0}.od-w .od-a{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
-.hz .pg-csel{display:block;max-width:calc(100% - 84px)}.pg-csel select{height:44px;padding:0 34px 0 12px;width:auto;min-width:248px;font-weight:700;max-width:100%;margin:0}
+/* Ô chọn chặng ở Tiến độ: rộng đủ tên dài nhất kèm tốc độ. Không đặt max-width theo % ở nhãn: khung ngoài co theo ô, trừ % làm ô hẹp hơn chữ (30/12/2026) */
+.hz .pg-csel{display:block;min-width:0;max-width:100%}.pg-csel select{height:44px;padding:0 12px;width:auto;min-width:248px;font-weight:700;max-width:100%;margin:0}
+@media (max-width:640px){.hz:has(.pg-csel) .hz-be>.mascot{display:none}.hz:has(.pg-csel) .hz-k{padding-right:0;width:100%}.hz:has(.pg-csel) .pg-csel,.pg-csel select{width:100%}}@media (max-width:380px){.pg-csel select{font-size:13px;padding-left:10px}} /* điện thoại: ô chọn chiếm trọn hàng, bé lớn nhường chỗ (bé vẫn đứng trên đường bài) */
 .hz-stair b{white-space:nowrap}.hz-stair li>a b{font-size:14px;padding:2px 7px}
 /* Màn thấp: menu và thẻ Tiếp tục học gọn lại từng nấc, vẫn đủ tên khóa, bài và nút học tiếp; chỉ màn quá thấp (het) mới ẩn thẻ */
 [data-cao~=thap] .side-course{padding:10px 14px;gap:3px;flex:none}[data-cao~=thap] .side-course .sc-t,[data-cao~=thap] .side-course .bar,[data-cao~=lun] .side-course small,[data-cao~=het] .side-course{display:none}
@@ -4030,3 +4032,19 @@ span.vt-cover,span.vt-hd{display:grid;place-items:center;font-size:56px;backgrou
 .k1-hop .k1-t{grid-template-columns:1fr;gap:16px}.k1-hop .k1-k{background:var(--soft2)}
 @media (max-width:900px){.k1-t{grid-template-columns:1fr}.k1-k{padding:16px}}
 @media (max-width:560px){.k1-g button{padding:10px}.k1-g b{font-size:14.5px}.k1-thu{flex-direction:column;align-items:stretch}.k1-thu-r{justify-content:space-between}}
+
+/* o-chon:dau */
+/* ===== Ô chọn (<select>): mũi tên chung, danh sách xổ xuống do o-chon.js vẽ (docs/10 mục 66). web chép phần giữa hai dòng o-chon này vào site.css khi đồng bộ ===== */
+select:not([multiple],[data-goc]){-webkit-appearance:none;appearance:none;cursor:pointer;text-overflow:ellipsis;padding-right:36px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235B6472' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 11px center!important;background-size:18px!important}
+select:disabled{cursor:default}
+.oc-doc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.oc-ds{position:fixed;z-index:1200;overflow:auto;overscroll-behavior:contain;width:max-content;padding:6px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 14px 40px rgba(18,21,28,.16);font-size:15px;line-height:1.4;text-align:left}
+.oc-o{position:relative;padding:9px 38px 9px 12px;border-radius:9px;font-weight:500;cursor:pointer;overflow-wrap:anywhere}
+.oc-o.tro{background:var(--soft)}
+.oc-o.cho{color:var(--mute)}
+.oc-o[aria-selected=true]:not(.cho){background:var(--acT,var(--redT));color:var(--acI,var(--redI));font-weight:600}
+.oc-o[aria-selected=true]:not(.cho).tro{background:color-mix(in srgb,var(--ac,var(--red)) 16%,var(--card))}
+.oc-o[aria-selected=true]:not(.cho)::after{content:"";position:absolute;right:14px;top:50%;width:6px;height:11px;margin-top:-8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.oc-o[aria-disabled=true]{color:var(--mute);opacity:.6;cursor:default}
+.oc-nhom{padding:8px 12px 4px;font-size:13px;font-weight:600;color:var(--mute)}
+/* o-chon:cuoi */

@@ -716,3 +716,11 @@ Nút trong dải báo dùng đúng `.btn.btn-sm` kèm kiểu màu có thật (`b
 - Đáp án đúng không được nổi lên vì dài. Soạn câu mới thì ít nhất một lựa chọn sai dài bằng hoặc hơn đáp án đúng, thêm chi tiết cụ thể, không thêm chữ rỗng.
 - Lựa chọn sai viết dài ra vẫn phải sai rõ theo bài đọc, bài nghe, và không trùng ý với đáp án.
 - "Dài hơn hẳn" tính là dài hơn lựa chọn dài thứ nhì từ 20% và từ 5 ký tự. Câu trả lời một, hai từ ở trình độ A1 thì không ép.
+
+## 66. Ô chọn xổ xuống: một kiểu cho mọi nơi, chữ không bị cắt (30/12/2026, Team academic gửi ảnh ô chọn chặng ở Tiến độ: "bị che mất chữ và các dropdown bị xấu")
+
+- Cứ viết thẻ `<select>` bình thường. `src/js/o-chon.js` tự vẽ danh sách xổ xuống theo kiểu app (chuột, bàn phím) ở app, admin, Cổng Mentor, web, Quản trị web. Chạm tay thì để máy mở bảng chọn của máy. Không dựng kiểu danh sách riêng cho từng màn.
+- Mũi tên, chỗ chừa cho mũi tên nằm ở phần `o-chon` cuối `app.css`; lớp riêng của ô không đặt lại nền ảnh, đệm phải.
+- Ô phải rộng đủ mục dài nhất, tính cả tên chặng kèm tốc độ. Không trừ bề rộng theo % ở khung co theo ô (`max-width:calc(100% - 84px)` làm ô luôn hẹp hơn chữ).
+- Trên điện thoại, ô chọn dài thì chiếm trọn hàng, hình bé lớn nhường chỗ.
+- Kiểm: `node scripts/o-chon-test.js`.
