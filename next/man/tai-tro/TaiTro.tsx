@@ -84,6 +84,7 @@ function Tam({ g, mood = 'happy', xong, children }: { g: Suat; mood?: string; xo
           <p className="afi-vf">{tx('giftBy', v)}</p>
           <h2>{v.khoa}</h2>
           <p className="afi-vp">{tx(g.pct >= 100 ? 'vcFree' : 'vcOff', v)}</p>
+          {v.them ? <p className="mt-2.5 text-[15px] font-medium [overflow-wrap:anywhere]">{tx('vcAdd', v)}</p> : null}
         </div>
         <Be mood={mood} s={84} />
       </div>
@@ -154,6 +155,7 @@ function DaMo({ M, g }: { M: Voucher; g: Suat }) {
               {(L.length > 1 ? u.name + ' · ' : '') + han(u)}
             </p>
           ))}
+          {F.coBuoi(g.add) ? <p className="muted">{tx('addBuoi')}</p> : null}
         </Xong>
         {hoi ? null : nut}
       </Tam>
@@ -223,7 +225,7 @@ const DoiTaiKhoan = ({ children }: { children: ReactNode }) => (
     </button>
   </p>
 );
-const LuuY = ({ g }: { g: Suat }) => <p className="muted afi-help">{tx('inclNote') + ' ' + tx('seeNote', chuTrongMau(g))}</p>;
+const LuuY = ({ g }: { g: Suat }) => <p className="muted afi-help">{[tx(g.add?.length ? 'inclAdd' : 'inclNote', chuTrongMau(g)), g.add?.length && g.pct < 100 ? tx('addPay') : '', F.coBuoi(g.add) ? tx('addBuoi') : '', tx('seeNote', chuTrongMau(g))].filter(Boolean).join(' ')}</p>;
 function NhanVoucher({ M, g }: { M: Voucher; g: Suat }) {
   const v = chuTrongMau(g),
     chon = phaiChon(g),

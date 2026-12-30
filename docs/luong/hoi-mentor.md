@@ -17,7 +17,7 @@ Hàng chờ và phòng gặp Mentor qua Zoom, hai phía: học viên (`#/hoi-men
 | `scripts/apps-script/mentor.gs` | Máy chủ chạy thử trên Google Apps Script; workflow `apps-script.yml` tự đẩy lên |
 | `A.xemVideo('hoi-mentor', 'vdMentor')` ở đầu trang | Nút Xem cách hỏi Mentor. Đổi nút, đổi bước xếp hàng, nhắn hỏi thì sửa `video/canh/mentor-hang.json`, `mentor-nhan.json` ở repo web |
 | `A.MENTOR_ROOM` (`data/settings.js`) | Khung giờ, phòng, chữ, link máy chủ `/exec` ở `A.MENTOR_ROOM.api` |
-| `assets/mentor/` | Chuông, câu gọi, ảnh Mentor mẫu |
+| `assets/mentor/` | Chuông, câu gọi (hình nhân vật Mentor mẫu đã bỏ 30/12/2026) |
 
 Giá và gói Mentor (`A.MENTOR_UNITS` theo ngày, tháng; Mentor theo ngày và theo tháng đều chỉ dùng khi đang có app, anh chốt 30/12/2026; `A.mq.right().cho` = còn gói Mentor mà app hết hạn; Mentor 1-1, Giáo viên 1-1 không cần app và không đi qua hàng chờ; `A.MENTOR` hiện trống, gói chấm 10 bài bỏ 29/12/2026) thuộc `luong/ban-khoa.md`.
 

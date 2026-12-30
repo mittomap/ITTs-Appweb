@@ -51,6 +51,7 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | Loại phần `qt` (đánh số ở `views/mock-a2.js`, vẽ ở `TheQT` trong `next/man/thi-thu/ThiNhieuPhan.tsx`) | Dạng câu khác trong Thi thử APTIS. Chấm từng phần: docs/02 mục 5d, hàm `A.qt.points`, `A.resPts`, `A.setPts`; kiểm `scripts/cham-diem-test.js` |
 | `rl.js` | Bài Đọc / Nghe dùng chung (đoạn liên quan, đánh dấu, `soi` biết câu đang đọc, đo `--rl-top`, `--ghim`) |
 | `ThanhGhim` (`next/man/nen/thanh-ghim.tsx`) | Thanh phần thi, số câu đứng yên ở Thi thử, Luyện tập; docs/10 mục 26, 42; kiểm `scripts/ghim-test.js` |
+| `KhungDe` (`next/man/nen/khung-de.tsx`), class `kd-` ở `app.css` | Khung màn làm đề Thi thử, Luyện tập: cột trái `CotThi`, `CotLuyen`, chân thẻ `ChanDe`, bảng nghe `BangNghe`, bảng nói `BangNoi`, ô viết `OViet`; docs/10 mục 70; kiểm `scripts/khung-de-test.js` |
 | `cuon.js` | Khung cuộn, cột đứng yên cao hơn màn hình: dấu báo còn chữ, giữ chỗ đang đọc (dùng chung app, admin) |
 | `pace.js`, `timing.js`, `examclock.js` | Đo nhịp học, nhận xét thời gian, đồng hồ thi chống gian lận |
 | `sessionsload.js` | Tải sau các gói `dist/hoc`, `sau`, `de`, `bai-<khóa>` (docs/03 mục 3) |

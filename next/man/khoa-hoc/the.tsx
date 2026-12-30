@@ -391,7 +391,7 @@ export function TheMucTieu({ ex }: { ex: string }) {
               ? null
               : `${thay(chu('ownStage', 'Chặng {chang}'), { chang: A.changTen(cur.c) })} · ${A.courseDoneTx(cur.c)}`
         }
-        hinh={bac ? <BacThang L={bac} dang={xong ? LG.length : iC} mood={het ? 'think' : xong ? 'cheer' : 'happy'} /> : null}
+        hinh={bac ? <BacThang L={bac} dang={xong ? LG.length : iC} /> : null}
         rong={
           hoi ? null : (
             <DuongTo

@@ -65,7 +65,7 @@
     fit(t) { if (!t) return; t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 4, Math.round(innerHeight * 0.5)) + 'px'; },
     after(root) {
       const t = root.querySelector('#sn-t'); sn.fit(t);
-      if (sn._run) { sn._run = 0; const e = root.querySelector('.sn-run'), r = root.querySelector('.rec'); if (e && r && (e.getBoundingClientRect().top < parseFloat(getComputedStyle(e).scrollMarginTop) || r.getBoundingClientRect().bottom > innerHeight - 8)) e.scrollIntoView({ block: 'start' }); }
+      if (sn._run) { sn._run = 0; const e = root.querySelector('.sn-run'), r = root.querySelector('.rec,.kd-noi'); if (e && r && (e.getBoundingClientRect().top < parseFloat(getComputedStyle(e).scrollMarginTop) || r.getBoundingClientRect().bottom > innerHeight - 8)) e.scrollIntoView({ block: 'start' }); }
       const f = sn._focus; sn._focus = 0; if (!f) return;
       const e = f === 1 ? t : root.querySelector(f === 2 ? '[data-sn=open]' : '[data-sn=hide]'); if (!e) return;
       e.focus({ preventScroll: true }); if (f === 1) { const end = (t.value.split('\n')[0] || '').length; t.setSelectionRange(end, end); t.scrollIntoView({ block: 'nearest' }); }
