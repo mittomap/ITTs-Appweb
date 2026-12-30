@@ -4186,7 +4186,7 @@ body:has(.mock .kd) .tutor-fab{display:none} /* đang thi: phòng thi không có
   .kd-bai .passage{max-height:calc(100vh * var(--vf, 1) - var(--rl-top,60px) - var(--ghim,0px) - 110px)!important}
 }
 @media (min-width:1100px){
-  .kd-ben{display:block;flex:none;width:300px;position:sticky;top:var(--rl-top,60px);height:calc(100vh * var(--vf, 1) - var(--rl-top,60px));overflow-y:auto;overscroll-behavior:contain;background:var(--soft2);border-right:1px solid var(--line);scrollbar-width:thin}
+  .kd-ben{display:block;flex:none;width:300px;position:sticky;top:var(--rl-top,65px);height:calc(100vh * var(--vf, 1) - var(--rl-top,65px));overflow-y:auto;overscroll-behavior:contain;background:var(--soft2);border-right:1px solid var(--line)}
   .lesson:has(.kd) .exam-bar{justify-content:flex-end}.lesson:has(.kd) .exam-bar>.row:first-child{margin-right:auto}
   .co-ben .mk-ghim .mk-tabs{display:none}.lesson:has(.kd.co-ben) .exam-bar .mk-steps{display:none}
   .co-ben .mk-dau{display:block;min-width:0}.mk-dau span{display:flex;align-items:center;gap:8px;min-width:0}.mk-dau i{flex:none;font-style:normal;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px}.mk-dau small{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mk-dau b{display:block;font-size:17px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
