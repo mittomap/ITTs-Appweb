@@ -24,7 +24,7 @@ const tenCu = (t) => TEN_CU.filter(([re]) => re.test(t)).map(([re, moi]) => `"${
    cu: [chữ cũ hoặc chữ nhóm này không được có, chữ đang dùng, loại người được phép thấy]. nhom-viec-test.js mở từng màn, đọc chữ thật và soi */
 const NHOM = [
   { ten: 'Giá và cách bán', cu: TEN_CU.slice(0, 2).concat([TEN_CU[7], TEN_CU[9], TEN_CU[10]]).map(([a, b]) => [a, b, /admin/]) },
-  { ten: 'Tên gọi', cu: TEN_CU.slice(2, 7).map(([a, b]) => [a, b, /admin/]).concat([[/\b(?:Buổi|buổi) (?:học )?\d+\b(?! ?(?:kèm|học 1|với|phút|mỗi|:|và buổi))(?!,? ?(?:mỗi|giá))/, 'Bài 1 (buổi chỉ dùng cho Mentor, học 1-1, lớp có giáo viên)']]) },
+  { ten: 'Tên gọi', cu: TEN_CU.slice(2, 7).map(([a, b]) => [a, b, /admin/]).concat([[/\b(?:Buổi|buổi) (?:học )?\d+\b(?! ?(?:kèm|học 1|với|phút|mỗi|:|và buổi))(?!,? ?(?:mỗi|giá))/, 'Bài 1 (buổi chỉ dùng cho Mentor, học 1-1, lớp có giáo viên)', /giao-vien-1-1/]]) },
   { ten: 'Mentor', cu: [TEN_CU[8], [/Đã dùng \d+\/\d+ buổi|còn \d+ buổi Mentor/, 'Mentor theo ngày, tháng'], [/Mentor không giới hạn/, 'Mentor theo tuần, theo tháng (A.mentorGoi)'],
     [/[Cc]a trực|[Gg]iờ trực(?! \d)|[Hh]ết ca|[Gg]iờ gặp Mentor|Mentor trực|khi vào ca/, 'có phòng Mentor nào đang mở không (học viên không cần biết ca trực, anh 24/12/2026; khối Cách gặp Mentor ghi giờ trực, anh 30/12/2026)', /admin|mentor/i]] }
 ];
