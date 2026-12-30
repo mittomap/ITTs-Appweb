@@ -107,14 +107,35 @@ Ba bé Cam, Đào, Dâu giảng thay cho video kênh khác. Miệng khớp tiế
 
 Thêm điểm chạm nhanh ở trang soạn: mở video, xem tới chỗ cần hỏi, bấm **Thêm điểm chạm ở đây** (`cut()` tách đoạn tại đó).
 
-## Ẩn cả kỳ thi TOEIC
+## Ẩn, mở lại cả kỳ thi TOEIC
 
-Admin › Kỳ thi › Thông tin kỳ thi › cột **Hiện trên app, trang bán** (`EXAMS[kỳ thi].on`), rồi Lưu và Xuất bản. Dùng được cho mọi kỳ thi.
+**30/12/2026 anh cho ẩn TOEIC** khỏi mọi màn của khách, học viên, tài khoản demo, và khỏi web giới thiệu, vì bài còn đang làm. Chỉ ẩn, không xóa bài, đề, giá, mã. Anh nói "public lại" thì làm trọn mục **Mở lại** dưới đây trong một lần, không hỏi từng chỗ.
 
-- Tắt: khóa, giá, gợi ý, tab, danh hiệu, trang Sổ tay TOEIC, bài mẫu đều ẩn; link thẳng ra trang không tìm thấy. Người đã có khóa của kỳ thi vẫn học.
-- Code: `A.examOff(ex)`, `A.shownCourses()`; `A.examList()` và `A.findCourse()` đã tự lọc. Không lọc thẳng `A.COURSES` (sửa trực tiếp ghi theo số thứ tự). Trong admin và khung xem trước luôn thấy đủ.
+**Công tắc duy nhất:** admin › Kỳ thi › Thông tin kỳ thi › cột **Hiện trên app, trang bán** (`EXAMS.TOEIC.on`), rồi Lưu và Xuất bản. Mặc định trong mã: dòng `EXAMS.TOEIC` ở `src/js/data/toeic.js` (`on: false`). `dot` là đợt đổi mặc định: bản nháp, bản xuất bản cũ chưa có đợt này thì lấy mặc định mới một lần (`content.js`), sau đó anh chọn gì trong admin thì theo đó. Dùng được cho mọi kỳ thi.
+
+| Ai | Thấy gì khi đang ẩn |
+|---|---|
+| Khách, dùng thử, học viên, tài khoản demo | Không thấy TOEIC ở đâu. Người đã có khóa TOEIC: khóa tạm không hiện, bài đã học còn nguyên, Hồ sơ ghi khóa đang tạm đóng (`expAn`). Hạn học vẫn chạy theo ngày: lúc mở lại, ai có gói thật thì bù bằng Cấp khóa |
+| Đăng nhập app bằng tài khoản quản trị | Thấy đủ như cũ, mọi màn (`A.xemDu()`) |
+| Trang quản trị, trình soạn, khung xem trước | Đủ như cũ |
+
+- **Hàm:** `A.examOff(ex)` (đã tính người đang xem), `A.shownCourses()`; `A.examList()`, `A.findCourse()` đã tự lọc. Không lọc thẳng `A.COURSES`. Màn mới có liệt kê kỳ thi thì đi qua các hàm này.
+- **Những chỗ đang theo công tắc, app:** Trang chủ khách, Tư vấn, Học phí, Học thử, Kiểm tra trình độ, Khóa học, trang khóa, màn học, Lộ trình, Tiến độ, Sổ câu sai, Luyện tập, Thi thử, giỏ hàng, thanh toán, Mua thêm, Hồ sơ, danh hiệu, Hỏi Mentor, Đăng ký thi, hộp chọn khóa của tài khoản demo, tour, Sổ tay (trang `video-toeic`, cả bản in `huong-dan/`), trợ lý bé (hỏi TOEIC thì trả lời app chưa có, `noExam`), link vào thẳng, tiêu đề và mô tả trang (`src/dia-chi.json`, `scripts/trang-tinh.js`).
+- **Web:** `examsOff` trong `src/app-data.json`; danh sách chỗ ở repo web `docs/luong/trang-ban-hang.md` › Ẩn, mở lại một kỳ thi.
+- **Máy chụp ảnh** mở app bằng phiên quản trị nên phải đặt `sessionStorage['itts-nhu-hv'] = '1'` để thấy như học viên (`scripts/guidebook/build.js`, các script của web).
+- **Bài kiểm có vai học viên TOEIC** dùng `.hienThu()` của `scripts/chu-thuong.js` (đặt `window.ITTS_HIEN_THU`) để vẫn kiểm được phần TOEIC trong lúc ẩn. Mở lại thì để nguyên, không phải gỡ.
+- Câu trả lời tư vấn đã lưu trên máy mà chọn TOEIC thì chuyển về VSTEP, mở lại không tự khôi phục (khách chọn lại vài câu).
 - Suất tài trợ câu lạc bộ của khóa đang ẩn không mở được: thu hồi hoặc bật lại kỳ thi.
-- Kiểm: `node scripts/exam-off-test.js`. Web giới thiệu có theo công tắc này không: `luong/lien-ket-web.md`.
+- Kiểm cả hai trạng thái: `node scripts/exam-off-test.js` (~1 phút, smoke-test tự gọi); web: `node scripts/kiem-tra-an.js`.
+
+### Mở lại (anh nói "public lại")
+
+1. Rà trước, báo anh chỗ còn thiếu: số bài TOEIC đã có ở từng chặng, bài còn chữ "Demo", giá TOEIC so với bảng giá hiện hành, các màn đã đổi thiết kế trong lúc ẩn (mở app bằng tài khoản quản trị là thấy đủ).
+2. App: `EXAMS.TOEIC.on: true` ở `toeic.js` **và tăng `dot` lên 2**, để bản đã xuất bản không giữ trạng thái ẩn. Đề TOEIC còn khóa riêng ở `RULES.deTam` (admin › Quy tắc học): đủ đề thì bỏ chữ TOEIC ở đó. Đổi mặc định trong mã thì sửa luôn phần trông chờ trạng thái mặc định ở đầu `exam-off-test.js`.
+3. `build.sh`, `kiem-nhanh.sh`, chụp lại ảnh Sổ tay (`node scripts/guidebook/build.js`), đẩy app.
+4. Web: `node scripts/sync-from-app.js ../itts-appweb` (chụp cả ảnh TOEIC đã bỏ qua lúc ẩn), `node scripts/record-clips.js ../itts-appweb video-toeic-dien-thoai`, `npm run build` (tự dựng lại trang TOEIC, sitemap, gỡ chuyển hướng tạm), `kiem-tra.js`, đẩy. Video trang chủ và video TOEIC: `video.yml` tự quay lại trong đêm, muốn ngay thì bấm chạy.
+5. Trang gom link, trang hướng dẫn test, fanpage: thêm lại TOEIC. Sửa lại bộ nhớ dự án (file ẩn hiện TOEIC), dòng này và dòng 2 của docs/04.
+6. Bản Vercel của app chỉ đổi khi anh nói "đồng bộ".
 
 ## Danh sách kỳ thi, giá theo kỳ thi (dùng chung cho cả app)
 

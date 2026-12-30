@@ -45,6 +45,7 @@ node scripts/cuon-test.js                                # khi đụng khối đ
 node scripts/ngat-dong-test.js                             # khi thêm khối, đổi cột, cỡ chữ, bề rộng: chữ rớt lẻ, gãy cụm, xuống dòng khi còn chỗ, tràn (docs/10 mục 62; ~2 phút; thêm loại người dùng, cỡ mt,bang,dt,nho để chạy một phần); smoke-test tự gọi
 node scripts/url-test.js && node scripts/link-test.js     # khi đụng URL / điều hướng (địa chỉ không dấu #: đọc A.loc.hash, không đọc location.hash) (các test khác: docs/03 mục 4)
 node scripts/afi-test.js                                 # khi đụng tài trợ thành viên (afi.*), checkout.js, login.js, mentor.gs (~1 phút, máy chủ web giả)
+node scripts/exam-off-test.js                            # khi thêm màn có liệt kê kỳ thi, khóa; ẩn, mở lại TOEIC (EXAMS.on, A.examOff): kiểm cả hai trạng thái (~1 phút); smoke-test tự gọi
 node scripts/dang-ky-thi-test.js                         # khi đụng Đăng ký thi (views/examreg.js, admin/examregs.js, thi.gs) (~40 giây, máy chủ giả); smoke-test tự gọi
 node scripts/tieng-test.js                               # khi đụng chỗ chấm từng câu, tiếng báo đúng sai (tieng.js) (~30 giây)
 node scripts/doc-chon-test.js                            # khi đụng đọc đáp án khi bấm chọn (doc-chon.js), ô đáp án, dạng câu mới (~30 giây); smoke-test tự gọi

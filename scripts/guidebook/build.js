@@ -59,9 +59,13 @@ function findAt(spec) {
       p.on('pageerror', (e) => console.log(`  [${pg.id}] lỗi trang:`, e.message));
       await p.addInitScript(require('../ngay-chup.js'));
       if (pg.mua === 1) await p.addInitScript(() => { window.ITTS_MUA_THU = 1; }); /* trang tả cách mua trên app: chụp như lúc cho mua (A.muaOn), dù đang tạm tắt */
+      if (pg.id !== 'video-toeic') await p.addInitScript(() => sessionStorage.setItem('itts-nhu-hv', '1')); /* thấy như học viên: không lộ kỳ thi đang ẩn (A.xemDu); trang đó chụp ở bài TOEIC nên cần thấy đủ */
       if (sh.ss) await p.addInitScript((o) => Object.entries(o).forEach(([a, b]) => sessionStorage.setItem(a, b)), sh.ss); /* vd { 'itts-login': '' } = chụp vai khách */
       if (sh.ls) { await p.goto(BASE + sh.app); await p.evaluate((o) => Object.entries(o).forEach(([a, b]) => localStorage.setItem(a, b)), sh.ls); }
       await p.goto(BASE + sh.app + (sh.query || '') + (sh.route || '')); await p.waitForTimeout(1300);
+      if (sh.giao) { await p.evaluate((r) => { const [, , cid, b] = r.split('/'), S = App.sessionsOf(cid).find((x) => x.no === +b.slice(5)) || App.sessionsOf(cid)[+b.slice(5) - 1];
+        Object.assign(S, { docs: [{ id: 'd1', name: 'Bảng tóm tắt: trạng từ trong câu', url: 'assets/toeic/tai-lieu-mau.pdf', note: 'Bạn đọc trước khi làm bài.' }], tasks: [{ id: 't1', name: 'Viết 5 câu có trạng từ', text: 'Bạn viết 5 câu tiếng Anh, mỗi câu có một trạng từ, gạch chân trạng từ đó. Bạn gõ thẳng vào ô, dán link hoặc chụp ảnh bài viết tay.', url: '' }] }); location.hash = '#/khoa-hoc'; }, sh.route);
+        await p.waitForTimeout(700); await p.evaluate((r) => { location.hash = r; }, sh.route); await p.waitForTimeout(1300); }
       if (sh.thi) { await p.evaluate((n) => { const d = new Date(Date.now() + n * 864e5); App.store.get().profile.examDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; App.store.save(); }, sh.thi); await p.reload(); await p.waitForTimeout(1300); }
       await p.evaluate(() => document.querySelectorAll('[data-t="hide"]').forEach((x) => x.offsetParent && x.click())); await p.waitForTimeout(250);
       await p.addStyleTag({ content: ".cm-pick{display:none!important}" }); /* thanh "Xem thử kiểu" trang Khóa học là công cụ duyệt tạm của anh, học viên không thấy theo ý đồ: không đưa vào Sổ tay */

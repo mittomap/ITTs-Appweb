@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu ea4957f4645383d0 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 42b435023a8064f2 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -2103,6 +2103,7 @@
   }
   (0, import_man9.dangKy)("mistakes", (cid0) => {
     const cid = cid0 || import_app9.A.MAIN_COURSE;
+    if (!import_app9.A.findCourse(cid)) return null;
     return {
       title: "Sổ câu sai",
       crumb: ["#/khoa-hoc/" + cid, import_app9.A.courseName(import_app9.A.findCourse(cid))],
@@ -7982,10 +7983,11 @@
   // man/thi-thu/Thi.tsx
   var import_jsx_runtime34 = __toESM(require_jsx_runtime());
   (0, import_man26.dangKy)("mock", (ma2) => {
-    const id = ma2 || "";
+    const id = ma2 || "", de = import_app38.A.MOCKS.find((x) => x.id === id);
+    if (de && import_app38.A.examOff(import_app38.A.examOf(de))) return null;
     if (!import_app38.A.guestCan("m", id) && !import_app38.A.testDone("m", id))
       return () => import_app38.A.views.testWall("Thi thử", "m", id);
-    const T2 = import_app38.A.MOCKS.find((x) => x.id === id);
+    const T2 = de;
     if (!T2) return null;
     const soan = (phan2) => "#/soan/thi-thu/" + import_app38.A.MOCKS.indexOf(T2) + (phan2 === "" ? "" : "/" + phan2);
     if (T2.secs) {
@@ -13412,7 +13414,10 @@
       page: trang2,
       q: import_app60.A.gbQ || "",
       href: import_app60.A.gbHref,
-      open: (p2) => p2.open || "",
+      open: (p2) => {
+        const o2 = p2.open || "", k = /^#\/khoa-hoc\/([\w-]+)/.exec(o2);
+        return k && !import_app60.A.findCourse(k[1]) && import_app60.A.examList().every((e) => e.toLowerCase() !== k[1]) ? "#/khoa-hoc" : o2;
+      },
       print: (b) => "huong-dan/index.html#" + b
     });
     return /* @__PURE__ */ (0, import_jsx_runtime52.jsx)("div", { style: { display: "contents" }, dangerouslySetInnerHTML: { __html: h } });

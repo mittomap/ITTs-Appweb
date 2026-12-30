@@ -19,7 +19,7 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 |---|---|---|
 | 0 | Bật lại mua trên app: admin › Bán hàng › Thanh toán › Cho học viên tự mua trên app, rồi chạy đồng bộ web | Tạm tắt từ 30/12/2026 (docs/02 mục "Tạm tắt mua trên app"). Trong lúc tắt, 7 trang chính sách và tờ khai Bộ Công Thương vẫn tả cách mua bằng QR trên app. |
 | 1 | Tắt mã ITTs giảm 100% | Anh đồng ý giữ để dùng thử (22/12/2026). Mã nằm trong mã nguồn app, ai cũng xem được. Khi có máy chủ, mã giảm giá kiểm ở máy chủ (P1 mục 15a). |
-| 2 | Quyết định ẩn hay hiện TOEIC theo số bài đã có | TOEIC có 6/20 bài ở chặng 250-450, mỗi chặng sau 1 bài; anh để hiện bình thường vì chưa mở bán. Công tắc ẩn: admin, mục kỳ thi (`exam-off`). |
+| 2 | Mở lại TOEIC khi đủ bài | TOEIC **đang ẩn** với khách, học viên trên app và web từ 30/12/2026 (anh chốt), tài khoản quản trị vẫn thấy đủ để làm tiếp. Mở lại theo đúng các bước ở docs/luong/hoc-toeic.md › Mở lại. |
 | 3 | Điền số tài khoản ngân hàng thật | admin › Bán hàng › Thanh toán (`A.PAYMENT`); mã QR chuyển khoản đọc từ đây. |
 | 4 | Chốt giá | admin › Bán hàng › Bảng giá (giá 1 tháng mỗi kỳ thi, mức giảm mỗi tháng thêm, mức giảm tối đa, Early bird). |
 | 5 | Giáo viên soát đề do AI soạn | 4 đề Tổng hợp TOEIC, đề thi thử TOEIC số 1, 9 bài TOEIC bé giảng (cả giọng đọc trong video). |

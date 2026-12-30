@@ -1,7 +1,7 @@
 /* LỜI KHUYÊN CHỌN GÓI (anh 28/12/2026: "kiểm logic chỗ tư vấn chọn gói chọn tháng, thông minh và đủ toàn bộ trường hợp"): quét mọi tổ hợp kỳ thi × trình độ × đầu ra × ngày thi × giờ mỗi ngày × tốc độ × thứ mua thêm × số tháng, với người chưa mua và người đang có gói.
    Hỏi từng lời khuyên: câu có trọn không, cách đổi có giải quyết được thật không, số tháng tối thiểu ghi trên nút có đúng số tháng sẽ đăng ký không, có mời mua thứ không giúp được không.
    Có repo web đặt cạnh thì chạy cùng tổ hợp bằng dữ liệu của web, hai bên phải nói y hệt. Chạy: python3 scripts/may-chu.py & node scripts/goi-y-goi-test.js (~30 giây) */
-const { chromium } = require('./chu-thuong.js'), fs = require('fs'), path = require('path');
+const { chromium } = require('./chu-thuong.js').hienThu(), fs = require('fs'), path = require('path');
 const B = (process.env.BASE || 'http://localhost:8765/').replace(/index\.html$/, ''), WEB = path.join(__dirname, '../../itts-app-web-info/index.html');
 const quet = (p, W0, moi) => p.evaluate(([W0, moi]) => {
   const G = W0 ? W0.G : App.GOAL, D0 = W0 ? W0.D : App.goalData(), err = {}, dem = {}, noi = {}, lech = {}; let n = 0;
@@ -45,7 +45,7 @@ const quet = (p, W0, moi) => p.evaluate(([W0, moi]) => {
     const app = []; for (const [t, m] of nhom) { const r = await quet(p, null, m); app.push(r); const k = Object.keys(r.err); check(r.n > 100 && !k.length, `${t}: ${r.n} tổ hợp, ${JSON.stringify(r.dem)}, chặng lệch tổng ${JSON.stringify(r.lech)}`, k.map((x) => [x, r.err[x].length, r.err[x].slice(0, 2)])); }
     if (fs.existsSync(WEB)) { const h = fs.readFileSync(WEB, 'utf8'), P = JSON.parse(h.match(/data-plan-data[^>]*>([\s\S]*?)<\/script>/)[1]), q = await br.newPage(); await q.goto('about:blank'); await q.addScriptTag({ content: 'window.App = window.App || {}; App.MENTOR_UNITS = null;' }); await q.addScriptTag({ path: path.join(__dirname, '../../itts-app-web-info/assets/js/goal-calc.js') });
       await q.evaluate((P) => { App.GOAL = P.G; App.MENTOR_UNITS = P.D.MENTOR_UNITS; App.TUTOR = P.tutor || { on: false }; }, P);
-      for (const i of [0, 1]) { const r = await quet(q, { G: P.G, D: P.D }, nhom[i][1]), K = Object.keys(app[i].noi), lech = K.filter((k) => r.noi[k] !== app[i].noi[k]); check(Object.keys(r.noi).length === K.length && !lech.length, `web nói giống app (${nhom[i][0]}): ${K.length} tổ hợp`, lech.slice(0, 2).map((k) => { const a = app[i].noi[k], b = r.noi[k] || ''; let j = 0; while (a[j] && a[j] === b[j]) j++; return [k, a.slice(Math.max(0, j - 40), j + 60), b.slice(Math.max(0, j - 40), j + 60)]; })); } }
+      for (const i of [0, 1]) { const r = await quet(q, { G: P.G, D: P.D }, nhom[i][1]), OFF = JSON.parse(fs.readFileSync(path.join(WEB, '../src/app-data.json'), 'utf8')).examsOff || [], K = Object.keys(app[i].noi).filter((k) => !OFF.some((e) => k.includes(' ' + e + ' '))) /* kỳ thi web đang ẩn thì không so */, lech = K.filter((k) => r.noi[k] !== app[i].noi[k]); check(Object.keys(r.noi).filter((k) => !OFF.some((e) => k.includes(' ' + e + ' '))).length === K.length && !lech.length, `web nói giống app (${nhom[i][0]}): ${K.length} tổ hợp`, lech.slice(0, 2).map((k) => { const a = app[i].noi[k], b = r.noi[k] || ''; let j = 0; while (a[j] && a[j] === b[j]) j++; return [k, a.slice(Math.max(0, j - 40), j + 60), b.slice(Math.max(0, j - 40), j + 60)]; })); } }
   } catch (e) { bad++; console.log('LỖI  ' + e.message.slice(0, 500)); }
   await br.close(); console.log(bad ? bad + ' lỗi' : 'Lời khuyên chọn gói: đạt'); process.exit(bad ? 1 : 0);
 })();

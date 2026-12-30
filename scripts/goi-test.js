@@ -3,7 +3,7 @@
    2) Trang phải chờ: đủ gói thì ra đúng như dev.html; mất mạng thì có nút Thử lại, có mạng lại bấm là vào được, tiến độ còn nguyên.
    3) Bản nháp, bản xuất bản của admin đè được lên nội dung tải sau. 4) Khách bấm nút trên màn mở đầu có sẵn lúc app chưa tới thì app bấm giúp.
    Chạy: python3 scripts/may-chu.py 8765 & node scripts/goi-test.js   (~2 phút; ORIGIN=... đổi địa chỉ; AI=khách,vstep chỉ chạy vài loại người dùng, AI=mang chỉ chạy phần mất mạng, để chạy song song) */
-const { chromium } = require('./chu-thuong.js');
+const { chromium } = require('./chu-thuong.js').hienThu();
 const O = process.env.ORIGIN || 'http://localhost:8765/', DAY = 864e5;
 let fail = 0; const check = (ok, t) => { if (!ok) fail++; console.log((ok ? 'OK  ' : 'LỖI ') + t); return ok; };
 const buy = (cid, ago) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months: 6, price: 1, paid: 1 });

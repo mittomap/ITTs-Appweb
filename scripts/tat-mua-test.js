@@ -1,7 +1,7 @@
 /* Tạm tắt mua trên app (A.PAYMENT.buyOn = false, docs/02 mục "Tạm tắt mua trên app"): không màn nào còn nút mua, giỏ hàng, mã QR; mọi đường mua về Liên hệ tư vấn viên.
    Chạy: python3 scripts/may-chu.py & node scripts/tat-mua-test.js   (~40 giây; smoke-test.js tự gọi). Không gọi máy chủ thật.
    ANH=/tmp/thu-muc: chụp từng màn. Bài kiểm luồng mua khi bật: các bài dùng muaThu() ở chu-thuong.js. */
-const { chromium } = require('./chu-thuong.js'), fs = require('fs');
+const { chromium } = require('./chu-thuong.js').hienThu(), fs = require('fs');
 const B = process.env.BASE || 'http://localhost:8765/', DAY = 864e5, ANH = process.env.ANH, ONLY = process.argv[2];
 const VA = ['vstep-a2', 'vstep-b1', 'vstep-b2', 'aptis-a2', 'aptis-b1', 'aptis-b2'], TO = ['toeic-450', 'toeic-550', 'toeic-650', 'toeic-750'];
 const goi = (ids, ago) => ids.map((cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months: 6, bundle: cid.split('-')[0].toUpperCase(), price: 1, paid: 1 }));

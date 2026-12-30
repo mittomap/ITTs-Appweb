@@ -7,6 +7,8 @@ Anh, 23/12/2026: "thấy gì, ko thấy gì, thêm gì, bỏ gì cũng phải c�
 
 ## Bốn loại (`A.loaiHV()`)
 
+> **TOEIC đang ẩn từ 30/12/2026:** các dòng nhắc TOEIC dưới đây chỉ đúng khi mở lại, hoặc khi đăng nhập bằng tài khoản quản trị (`A.examOff`, docs/luong/hoc-toeic.md).
+
 | Loại | Là ai | Tới app để làm gì |
 |---|---|---|
 | `khach` | Chưa đăng nhập | Xem app có gì, tư vấn, học thử |

@@ -2,7 +2,7 @@
    Bài này tự cộng lại bằng phép tính riêng, KHÔNG gọi hàm tính nào của app để lấy đáp án (chỉ lấy số bài, giờ mỗi bài). Các bài quét khác hỏi "app có khớp với chính nó không"; bài này hỏi "app nói có đúng với người này không".
    Soi hai lớp: lời khuyên (goalCalc, goalAdvise) và từng con số trên màn Tư vấn khi người đó đăng nhập.
    Chạy: python3 scripts/may-chu.py & node scripts/ca-mau-test.js [số ca]   (~25 giây). Anh bắt được lỗi mới thì thêm ca, không xóa ca cũ. */
-const { chromium } = require('./chu-thuong.js'), CA = require('../test/ca-mau/tu-van.json');
+const { chromium } = require('./chu-thuong.js').hienThu(), CA = require('../test/ca-mau/tu-van.json');
 const fs = require('fs'), path = require('path'), WEB = path.join(__dirname, '../../itts-app-web-info/index.html');
 const B = (process.env.BASE || 'http://localhost:8765/').replace(/index\.html$/, ''), ONLY = +process.argv[2] || 0, DAY = 864e5;
 const lech = (a, b) => { let i = 0; while (a[i] && a[i] === b[i]) i++; return a.slice(Math.max(0, i - 25), i + 50); };

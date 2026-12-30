@@ -7,6 +7,7 @@ const HANG = {
   'Giá, cách bán, số tháng, gói, số bài': /^src\/js\/(account|ban|goal-calc|goal-left|start-stage)\.js$|^src\/js\/data\/(ban|goal|courses)\.js$|^src\/js\/views\/(checkout|goal|guest|gtry|modules2?|khoa)\.js$|^next\/man\/(mua|tu-van|khach|khoa-hoc|module)\/|^src\/admin\/orders\.js$/,
   'Nhịp học, số bài, tổng giờ, lời khuyên chọn gói': /^src\/js\/(goal-calc|goal-left|toc-do|start-stage|pace)\.js$|^src\/js\/data\/(goal|courses|roadmap|syllabus-aptis)\.js$|^src\/js\/views\/(goal|guest|plan|khoa)\.js$|^next\/man\/(tu-van|lo-trinh|trang-chu)\/|^next\/man\/khach\/(HoiLoTrinh|KetQuaKhach)/,
   'Bật, tắt mua trên app': /^src\/js\/views\/checkout\.js$|^next\/man\/mua\/|^src\/admin\/mo-ban\.js$|^next\/man\/nen\/(chung|app|TheChan)\.tsx?$|^src\/js\/data\/settings\.js$/,
+  'Ẩn, mở lại một kỳ thi': /^src\/js\/data\/toeic\.js$|^src\/js\/(auth|content|demo|assist-kb)\.js$|^src\/dia-chi\.json$/,
   'Quyền học, hạn học': /^src\/js\/(account|loai-hv|afi|start-stage|goal-left|demo)\.js$|^src\/js\/views\/(khoa|modules2?)\.js$/,
   'Mentor': /mentor|^src\/js\/(tutor|ban)\.js$|^src\/js\/data\/ban\.js$/i,
   'Tài khoản, đăng nhập': /^src\/js\/(auth|login|dong-bo|demo|store)\.js$|\/tk\.gs$|^next\/lib\/may-chu\/(tai-khoan|ho-so|hoc|google)\.ts$|^next\/man\/hoc-vien\/HoSo/,
