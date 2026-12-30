@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu cc35ea27e208d9c1 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu f60be3cac86df2b6 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -628,7 +628,7 @@
           codePick(key, path, v),
           L.hint ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { className: "qtr-hint", children: L.hint }) : null,
           varChips(L.vars),
-          k === "id" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { className: "qtr-hint", children: /^GUIDEBOOK/.test(key) ? "App dùng mã này cho link và tên ảnh chụp nên bạn không nên đổi." : "App dùng mã này để lưu tiến độ của học viên nên bạn không nên đổi." }) : null
+          k === "id" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { className: "qtr-hint", children: "App dùng mã này để lưu tiến độ của học viên nên bạn không nên đổi." }) : null
         ]
       }
     );
@@ -3151,7 +3151,6 @@
     reports: () => reports,
     rpNote: () => rpNote,
     search: () => search,
-    sotay: () => sotay,
     tabHead: () => tabHead,
     todoCard: () => todoCard,
     todoRows: () => todoRows,
@@ -3764,37 +3763,6 @@
           L.filter((t) => (t.group || "Khác") === g).map((x, iK2) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_react6.Fragment, { children: task(x) }, iK2))
         ] }, iK))
       ) || /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("section", { className: "qtr-card", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "qtr-mute", children: "Chưa có việc nào. Thêm ở thẻ Sửa sổ tay công việc." }) }) })
-    ] });
-  }
-  function sotay(book, page6) {
-    const PV = window.ITTS_PREVIEW_URL || "index.html";
-    A.gbHref = (b, p) => "#/so-tay/" + b + (p ? "/" + encodeURIComponent(p) : "");
-    const L = Array.isArray(Qt.W.GUIDEBOOK) ? Qt.W.GUIDEBOOK : [], i = L.findIndex((x) => x && x.id === page6);
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "qtr-ph", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h1", { children: "Sổ tay bằng ảnh" }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "qtr-mute", children: "Có hai cuốn sổ tay với ảnh chụp từng màn hình. Cuốn học viên hiện ở menu Sổ tay hướng dẫn của app, cuốn quản trị dành cho nhân sự. Bạn sửa chữ ở thẻ Sửa nội dung." })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "qtr-ra", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("a", { className: "qtr-btn ghost", href: i >= 0 ? Qt.enc("GUIDEBOOK", [i]) : Qt.enc("GUIDEBOOK", []), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_html8.Html, { h: Qt.IC.edit }),
-          chuoi` Sửa ${i >= 0 ? "trang này" : "nội dung"}`
-        ] }) })
-      ] }),
-      A.gbHtml ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
-        import_html8.Html,
-        {
-          h: A.gbHtml({
-            books: ["quan-tri", "hoc-vien"],
-            book: book || "quan-tri",
-            page: page6,
-            q: A.gbQ || "",
-            href: A.gbHref,
-            open: (p) => p.book === "quan-tri" ? p.open : p.open ? PV + p.open : "",
-            print: (b) => "huong-dan/index.html#" + b
-          })
-        }
-      ) : null
     ] });
   }
   function xbKhoi(n, co) {
@@ -5249,8 +5217,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
     "module/nghe-chep": "Nghe chép",
     "module/nhin-tranh": "Nhìn tranh",
     "module/shadowing": "Shadowing",
-    "module/cau-mau": "Câu mẫu",
-    "so-tay": "Sổ tay hướng dẫn"
+    "module/cau-mau": "Câu mẫu"
   };
   function page4() {
     const on = Mo.sell(), L = Mo.checks(), pay = L.slice(0, 2).filter((x) => !x.ok), T1 = L.filter((x) => x.must), T2 = L.filter((x) => !x.must), done = (l) => `${l.filter((x) => x.ok).length}/${l.length} việc xong`;
@@ -8764,7 +8731,7 @@ Giải thích: since + mốc thời gian → hiện tại hoàn thành.
           ] })
         ] }) : /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "qtr-mute", style: css("padding:18px 20px"), children: "Không có câu nào khớp. Đổi chủ đề hoặc xóa chữ đang tìm." })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "qtr-help", children: "Câu “Tự động” lấy thẳng từ Bảng giá, Thông tin khóa, Thông tin kỳ thi, Sổ tay hướng dẫn. Sửa ở các mục đó là câu trả lời đổi theo; ở đây chỉ thêm cách hỏi." })
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "qtr-help", children: "Câu “Tự động” lấy thẳng từ Bảng giá, Thông tin khóa, Thông tin kỳ thi. Sửa ở các mục đó là câu trả lời đổi theo; ở đây chỉ thêm cách hỏi." })
     ] });
   }
   function form2() {

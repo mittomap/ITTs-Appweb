@@ -465,9 +465,7 @@ export function field(key?: any, path?: any, k?: any, v?: any, label?: any) {
       {varChips(L.vars)}
       {k === 'id' ? (
         <small className="qtr-hint">
-          {/^GUIDEBOOK/.test(key)
-            ? 'App dùng mã này cho link và tên ảnh chụp nên bạn không nên đổi.'
-            : 'App dùng mã này để lưu tiến độ của học viên nên bạn không nên đổi.'}
+          App dùng mã này để lưu tiến độ của học viên nên bạn không nên đổi.
         </small>
       ) : null}
     </div>

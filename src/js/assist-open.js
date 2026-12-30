@@ -40,7 +40,6 @@
     (go || []).forEach((g0) => {
       let g = g0[0] === '@' ? Object.keys(PAGE).find((k) => G[k] && G[k][1] === g0.slice(1)) || g0 : g0;
       if (g[0] === '!') return out.push({ g, t: (S().btn || {}).login || 'Đăng nhập' });
-      if (g[0] === '#') return out.push({ g, t: (S().btn || {}).huongDan || 'Xem hướng dẫn có hình' });
       if (g[0] === '@') return guest() || out.push({ g, t: (S().btn || {}).trang || 'Mở trang này' });
       if (g === 'khoa-hoc' && (o.cid || (o.said && ex) || guest())) g = o.cid ? 'chang' : 'hoc-thu'; /* đang nói về một kỳ thi: vào thẳng chặng của kỳ thi đó; khách không có trang Khóa học riêng */
       const P = PAGE[g]; if (P && P.has && ex && !P.has(ex)) { if (o.said && !out.some((b) => b.g === 'hoc-thu') && !go.includes('hoc-thu')) out.push({ g: 'hoc-thu', t: fill((S().btn || {})['hoc-thu'], { ex }) }); return; } /* kỳ thi chưa có đề, hoặc học viên không mở được đề kỳ thi đó: đưa buổi học thử */
@@ -60,10 +59,10 @@
   let lan = 0;
   A.assistGoTo = (g, o) => {
     const one = A.examList().length === 1 ? A.examList()[0] : ''; o = Object.assign({}, o, { ex: o.ex || one }); const H = how(g), G = A.assistGo()[g] || [], from = A.shownHash(), me = ++lan;
-    const href = g[0] === '@' ? g.slice(1) : g[0] === '#' ? '#/so-tay/' + g.slice(1) : H ? H.href(o) : guest() && G[2] ? G[2] : G[1] || o.href;
+    const href = g[0] === '@' ? g.slice(1) : H ? H.href(o) : guest() && G[2] ? G[2] : G[1] || o.href;
     let was = false; const v0 = view(), right = () => isAt(href) && (was || view() !== v0) /* đường dẫn đã đổi mà màn còn cũ (app đang hỏi, chưa vẽ): chưa tới */ && !view().cho && !view().none && (!H || !o.ex || H.ok(o));
     const here = () => { const t = title(); return !t ? 'trang này' : /^(trang|bài \d|khóa|đề)/i.test(t) ? t : 'trang ' + t; };
-    const name = () => { const P = S().pages || {}; if ((!isAt(href) && !H) || view().none) return 'trang này'; /* chưa tới nơi: không lấy tên trang đang đứng */ if (g[0] === '#') return String(P.huongDan || '').replace('{ten}', title()) || here(); return fill(P[H && H.cid ? 'chang' : g === 'gia' && !guest() ? 'giaHv' : g], H && H.cid ? Object.assign({}, o, { cid: H.cid(o) }) : o) || here(); };
+    const name = () => { const P = S().pages || {}; if ((!isAt(href) && !H) || view().none) return 'trang này'; /* chưa tới nơi: không lấy tên trang đang đứng */ return fill(P[H && H.cid ? 'chang' : g === 'gia' && !guest() ? 'giaHv' : g], H && H.cid ? Object.assign({}, o, { cid: H.cid(o) }) : o) || here(); };
     was = true; was = right(); try { if (H && H.set && o.ex) H.set(o); } catch (x) { /* để bước kiểm báo */ }
     if (was) window.scrollTo(0, 0); else if (isAt(href)) { if (H || view().cho) A.reroute(); } else A.loc.hash = href; /* cùng đường dẫn mà khác kỳ thi, đầu ra: dựng lại trang từ đầu, vì trang có thể giữ lựa chọn cũ */
     return new Promise((done) => {

@@ -292,7 +292,7 @@
      Anh 22/12/2026: bỏ hết các kiểu sơ đồ (A bảng lộ trình, D chọn theo mục tiêu ở tab kỳ thi, E bản đồ tuyến) và thanh "Xem thử kiểu trang".
      Trang Khóa học chỉ còn: Đã sở hữu (khi có khóa) + Theo mục tiêu (next/man/tu-van), dưới cùng là danh sách gọn từng khóa để xem thông tin. */
   const T_ = (k, d) => A.uiRaw(k) || d;
-  /* Tour, Sổ tay: chỗ chỉ nằm ở tab khác của trang Khóa học (khóa đã có ở tab Đã sở hữu, bộ câu hỏi ở tab Theo mục tiêu) thì bấm lần lượt các tab tới khi thấy */
+  /* Tour: chỗ chỉ nằm ở tab khác của trang Khóa học (khóa đã có ở tab Đã sở hữu, bộ câu hỏi ở tab Theo mục tiêu) thì bấm lần lượt các tab tới khi thấy */
   A.tourReveal = (at) => {
     const vis = () => [...document.querySelectorAll(`[data-tour-at="${at}"]`)].some((e) => e.getClientRects().length);
     if (vis()) return; /* mỗi lần bấm là vẽ lại trang: tìm lại nút theo mã tab, nút cũ đã bị thay */

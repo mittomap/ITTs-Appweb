@@ -5,7 +5,7 @@ const B = process.env.BASE || 'http://localhost:8765/index.html', G = B.replace(
 let hong = 0; const ok = (x, t) => { console.log((x ? 'OK   ' : 'FAIL ') + t); if (!x) hong++; };
 /* [cửa sổ trang rộng, cao, cả trình duyệt rộng, cao, nội dung chiếm ít nhất bao nhiêu % vùng bên phải menu] */
 const CO = { 'máy tính bảng 820': [820, 1100, 820, 1180, 75], 'cửa sổ 1024': [1024, 700, 1024, 790, 80], 'cửa sổ 1280': [1280, 720, 1280, 800, 80], 'cửa sổ 1359': [1359, 760, 1359, 850, 80], 'laptop 1366': [1366, 680, 1366, 768, 80], 'laptop 1512': [1512, 860, 1512, 945, 82], 'laptop 1512 thu trình duyệt 80%': [1890, 1085, 1512, 945, 82], 'màn 1920': [1920, 950, 1920, 1040, 82], 'màn 2560': [2560, 1300, 2560, 1400, 82], 'màn siêu rộng 3440': [3440, 1300, 3440, 1400, 70] };
-const TRANG = ['', 'khoa-hoc', 'thi-thu', 'luyen-tap', 'module', 'ho-so', 'so-tay'];
+const TRANG = ['', 'khoa-hoc', 'thi-thu', 'luyen-tap', 'module', 'ho-so'];
 (async () => {
   const b = await chromium.launch();
   const mo = async ([w, h, ow, oh], ai) => {

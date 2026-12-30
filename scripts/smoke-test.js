@@ -3,7 +3,7 @@
 require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, 'khung.js'), '--neu-cu'], { stdio: 'inherit' }); /* trang html không nằm trong git */
 const { chromium } = require('./chu-thuong.js').muaThu();
 const BASE = process.env.BASE || 'http://localhost:8765/index.html';
-const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/khoa-hoc/vstep-b1ft/buoi-1', '#/luyen-tap', '#/thi-thu', '#/module', '#/tien-do', '#/ho-so', '#/ho-so/danh-hieu', '#/luyen-tap/luyen-nhanh', '#/luyen-tap/dang-cau/y-chinh', '#/luyen-tap/dang-cau/hoi-thoai', '#/dang-ky-thi', '#/dang-ky-thi/moi', '#/thanh-toan/vstep-a2', '#/thanh-toan', '#/gio-hang', '#/ho-so/dang-ky-thi', '#/exam-reg/new', '#/so-tay', '#/so-tay/trang-chu', '#/so-tay/mot-khoa'];
+const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/khoa-hoc/vstep-b1ft/buoi-1', '#/luyen-tap', '#/thi-thu', '#/module', '#/tien-do', '#/ho-so', '#/ho-so/danh-hieu', '#/luyen-tap/luyen-nhanh', '#/luyen-tap/dang-cau/y-chinh', '#/luyen-tap/dang-cau/hoi-thoai', '#/dang-ky-thi', '#/dang-ky-thi/moi', '#/thanh-toan/vstep-a2', '#/thanh-toan', '#/gio-hang', '#/ho-so/dang-ky-thi', '#/exam-reg/new'];
 (async () => {
   const b = await chromium.launch(); let fail = 0;
   const check = (c, msg) => { console.log((c ? 'ok   ' : 'FAIL ') + msg); if (!c) fail++; };
@@ -85,16 +85,6 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
             chk(); scrollTo(0, document.documentElement.scrollHeight); await new Promise((z) => setTimeout(z, 150)); chk(); return [...new Set(out)]; });
           check(!hit.length, `${w}px ${rt}${start ? ' (đang làm)' : ''}: Bé Cam không đè nút${hit.length ? ': ' + hit.join(' | ') : ''}`); }
         await q.close(); }
-    }
-    /* Sổ tay bằng ảnh: trang nào cũng có ảnh, file ảnh có thật, chỗ chỉ của mỗi dòng giải thích có trên ít nhất một ảnh (thiếu: chạy lại scripts/guidebook/build.js) */
-    if (vp.width > 1000) {
-      const gb = await p.evaluate(() => { const S = window.App.GUIDEBOOK_SHOTS || {}; const out = []; const imgs = new Set();
-        (window.App.GUIDEBOOK || []).filter((g) => g.on !== false).forEach((g) => { const f = S[g.id] || []; if (!f.length) out.push(g.id + ': chưa có ảnh'); f.forEach((x) => imgs.add(x.img));
-          (g.items || []).forEach((it) => { if (it[2] && it[2] !== 'cart' /* đang tạm tắt mua: ảnh không có giỏ hàng */ && !f.some((x) => x.marks[it[2]])) out.push(g.id + ': không thấy ' + it[2]); }); });
-        return { out, imgs: [...imgs] }; });
-      const bad = [];
-      for (const src of gb.imgs) { const r = await p.request.get(BASE.replace(/index\.html$/, '') + src); if (!r.ok()) bad.push(src); }
-      check(!gb.out.length && !bad.length, `sổ tay bằng ảnh: ${gb.imgs.length} ảnh, đủ ảnh và số chú thích${gb.out.length || bad.length ? ': ' + gb.out.concat(bad).join(' | ') : ''}`);
     }
     /* Tour hướng dẫn: mọi bước đang dùng phải tìm thấy chỗ để chỉ (thuộc tính data-tour-at) trên trang của nó.
        Bước 'early' (dải Early bird) chỉ có khi đang có ưu đãi nên không kiểm ở đây.
@@ -600,7 +590,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
     check(await p.evaluate(() => { const s = document.querySelector('.side'); return (!s || getComputedStyle(s).display === 'none') && document.querySelectorAll(innerWidth > 759 ? '.g-tnav a' : '.tabbar a').length === 3; }), `${vp.width}px khách: khung riêng, không menu trái, 3 mục điều hướng`);
     /* Thanh trên của khách đứng yên một chỗ ở mọi trang, không nút quay lại hay đường dẫn chen vào khi đã có menu trên thanh (anh 28/12/2026: Giỏ hàng) */
     if (vp.width > 759) { const q = await p.context().newPage(), LOI = []; for (const w of [760, 800, 1023, vp.width]) { await q.setViewportSize({ width: w, height: vp.height }); let goc = null;
-        for (const h of w === vp.width ? ['#/khoa-hoc', '#/gio-hang', '#/thanh-toan', '#/chon-lo-trinh', '#/khoa-hoc/vstep-b1ft', '#/so-tay/bat-dau'] : ['#/khoa-hoc', '#/gio-hang']) { await q.goto(BASE + h); await q.waitForSelector('.topbar.g-top .stats'); await q.waitForTimeout(500);
+        for (const h of w === vp.width ? ['#/khoa-hoc', '#/gio-hang', '#/thanh-toan', '#/chon-lo-trinh', '#/khoa-hoc/vstep-b1ft'] : ['#/khoa-hoc', '#/gio-hang']) { await q.goto(BASE + h); await q.waitForSelector('.topbar.g-top .stats'); await q.waitForTimeout(500);
           const m = await q.evaluate(() => { const x = (s) => { const r = document.querySelector('.topbar ' + s).getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right)]; }, c = document.querySelector('.topbar .crumb .ib'); return { v: [x('.brand'), x('.g-tnav'), x('.g-tnav a:last-child'), x('.stats')], c: !!(c && c.getClientRects().length) }; }), [lg, mn, cuoi, nut] = m.v;
           goc = goc || JSON.stringify(m.v); if (m.c || JSON.stringify(m.v) !== goc || mn[0] < lg[1] || nut[0] < cuoi[1]) LOI.push(`${w}px ${h} ${JSON.stringify(m)}`); } }
       await q.close(); check(!LOI.length, `${vp.width}px khách: logo, menu, nút Đăng nhập đứng yên ở mọi trang, không đè nhau, không có đường dẫn trên thanh` + (LOI.length ? ': ' + LOI.join(' ; ') : '')); }

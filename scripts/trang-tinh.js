@@ -11,7 +11,7 @@ Object.entries(D.trang).forEach(([k, v]) => { P[k] = { t: v[0], d: v[1], a: v[2]
 /* Khóa, đề: lấy từ dữ liệu gốc */
 const w = { App: {} }; w.window = w; vm.createContext(w);
 const src = (f) => { try { vm.runInContext(fs.readFileSync(path.join(R, 'src/js/data', f), 'utf8'), w); } catch (e) { console.error('trang-tinh: không đọc được ' + f + ': ' + e.message); process.exit(1); } };
-require('./khung.js').THU_TU.app.map((f) => f.match(/^src\/js\/data\/((?!settings|guidebook|admin-tour|chu-cu|assist)[\w-]+\.js)$/)).filter(Boolean).forEach((m) => src(m[1]));
+require('./khung.js').THU_TU.app.map((f) => f.match(/^src\/js\/data\/((?!settings|admin-tour|chu-cu|assist)[\w-]+\.js)$/)).filter(Boolean).forEach((m) => src(m[1]));
 const A = w.App, SK = { core: 'core', reading: 'doc', listening: 'nghe', writing: 'viet', speaking: 'noi', mixed: 'tong-hop' };
 const de = (id, pr) => (new RegExp('^' + pr + '-\\d+$').test(id) ? 'de-' + id.slice(pr.length + 1) : id), og = (ex) => ({ VSTEP: 'og-vstep.jpg', APTIS: 'og-aptis.jpg', TOEIC: 'og-toeic.jpg' }[ex || 'VSTEP']); /* đề không ghi kỳ thi là VSTEP */
 const EX = [...new Set((A.COURSES || []).map((c) => c.exam).filter(Boolean))];
@@ -89,7 +89,4 @@ fs.writeFileSync(MF, JSON.stringify(Object.keys(out).sort(), null, 0) + '\n');
 const IX = path.join(R, 'index.html'); let h = fs.readFileSync(IX, 'utf8');
 h = h.replace(/<meta name="description"[^>]*>\n/, '').replace(/<meta name="robots"[^>]*>\n/g, '') /* dòng noindex của dev.html */.replace(/<link rel="canonical"[^>]*>\n/g, '').replace(/<meta (?:property="og:|name="twitter:)[^\n]*\n/g, '') /* chạy lại nhiều lần không nhân đôi thẻ */.replace(/<title>[^<]*<\/title>/, () => the('', P['']));
 fs.writeFileSync(IX, h);
-/* Sổ tay bản web (huong-dan/, sinh riêng bằng scripts/guidebook) theo cùng công tắc */
-const HD = path.join(R, 'huong-dan/index.html');
-if (fs.existsSync(HD)) { const a = fs.readFileSync(HD, 'utf8'), n = a.replace(/<meta name="robots"[^>]*>\n/g, '').replace(/<title>/, () => ROBOTS + '<title>'); if (n !== a) fs.writeFileSync(HD, n); }
 console.log(`trang tĩnh: ${Object.keys(out).length} file (đường dẫn không dấu #, scripts/trang-tinh.js)`);

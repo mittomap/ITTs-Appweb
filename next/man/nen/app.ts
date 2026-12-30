@@ -645,20 +645,6 @@ export interface AppCu {
   menuCua(hash: string): { trai: MucMenu[]; duoi: MucMenu[]; them: boolean };
   tryStops(): { href: string; ten: string; loi: string; re: RegExp }[];
   adminToggle?: () => string;
-  /* Sổ tay (src/js/guidebook.js) */
-  gbQ?: string;
-  gbHref: (cuon: string, trang?: string) => string;
-  gbHtml(o: {
-    books: string[];
-    book: string;
-    page?: string;
-    q: string;
-    href: AppCu['gbHref'];
-    open(p: { open?: string }): string;
-    print(cuon: string): string;
-  }): string;
-  gbTitle(cuon: string, trang: string): string;
-  gbEdit(trang: string): string;
   store: {
     lesson(bai: string): LamBuoi;
     get(): DuLieu;

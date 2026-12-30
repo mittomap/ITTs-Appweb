@@ -12,7 +12,7 @@ const [ONLY, COO] = process.argv.slice(2);
 const CO = { rong: [1920, 950], laptop: [1366, 700], dt: [390, 844] };
 const buy = (cid, ago, months) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months: months || 6, price: 1, paid: 1 });
 const AI = { khach: { L: null }, vstep: { L: [buy('vstep-b1', 20)], xong: 3 }, haikythi: { L: [buy('vstep-b1', 20), buy('aptis-b1', 20)], xong: 2 }, toeic: { L: [buy('toeic-450', 5)] }, hethan: { L: [buy('vstep-b1', 400)], xong: 3 }, chuamua: { L: [] }, admin: { tr: 'admin.html' }, mentor: { tr: 'mentor.html' }, ...(WEB ? { web: { web: 1 } } : {}) };
-const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').replace(/(don-hang|so-tay|huong-dan|dang-cau|tong-hop|danh-hieu)\/.*/, '$1/x').replace(/tu-vung\/(?!so-tay).+/, 'tu-vung/x');
+const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').replace(/(don-hang|dang-cau|tong-hop|danh-hieu)\/.*/, '$1/x').replace(/tu-vung\/(?!so-tay).+/, 'tu-vung/x');
 /* Chỗ đã cân nhắc và để nguyên: ghi lý do */
 const BO_QUA = [
   { ten: '.sh-seg.bd-seg' } /* chọn bé: đổi màu cả app, cố ý để nhỏ, không phải việc chính của màn */,

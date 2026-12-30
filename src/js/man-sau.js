@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu cc35ea27e208d9c1 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu f60be3cac86df2b6 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -13959,30 +13959,4 @@
     M.hoi();
     return trang(/* @__PURE__ */ (0, import_jsx_runtime52.jsx)(TrangTaiTro, { M }, ma2));
   });
-
-  // man/so-tay/SoTay.tsx
-  var import_app61 = __toESM(require_app());
-  var import_man32 = __toESM(require_man());
-  var import_jsx_runtime53 = __toESM(require_jsx_runtime());
-  var CUON = "hoc-vien";
-  function SoTay({ trang: trang2 }) {
-    (0, import_man32.useDuLieu)();
-    import_app61.A.gbHref = (_, p2) => "#/so-tay" + (p2 ? "/" + encodeURIComponent(p2) : "");
-    const h = import_app61.A.gbHtml({
-      books: [CUON],
-      book: CUON,
-      page: trang2,
-      q: import_app61.A.gbQ || "",
-      href: import_app61.A.gbHref,
-      open: (p2) => p2.open || "",
-      print: (b) => "huong-dan/index.html#" + b
-    });
-    return /* @__PURE__ */ (0, import_jsx_runtime53.jsx)("div", { style: { display: "contents" }, dangerouslySetInnerHTML: { __html: h } });
-  }
-  (0, import_man32.dangKy)("guidebook", (trang2) => ({
-    title: trang2 && import_app61.A.gbTitle(CUON, trang2) || "Sổ tay hướng dẫn",
-    crumb: trang2 ? ["#/so-tay", "Sổ tay hướng dẫn"] : void 0,
-    edit: () => "#/noi-dung-so-tay" + (trang2 ? import_app61.A.gbEdit(trang2) : ""),
-    than: /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(SoTay, { trang: trang2 })
-  }));
 })();

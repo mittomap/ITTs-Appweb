@@ -13,7 +13,7 @@ const config: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
-        { source: '/index.html', destination: '/' }, { source: '/404.html', destination: '/khac' }, { source: '/huong-dan', destination: '/huong-dan/index.html' }, { source: '/huong-dan/', destination: '/huong-dan/index.html' },
+        { source: '/index.html', destination: '/' }, { source: '/404.html', destination: '/khac' },
         { source: '/admin.html', destination: '/admin' }, { source: '/mentor.html', destination: '/mentor' }
       ],
       afterFiles: [{ source: '/admin/:x*', destination: '/admin' }, { source: '/mentor/:x*', destination: '/mentor' }],
@@ -24,8 +24,8 @@ const config: NextConfig = {
   async headers() {
     return [
       { source: '/:x*', headers: [{ key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }] },
-      /* Không bao giờ lên Google: trang quản trị, Cổng Mentor, máy chủ, Sổ tay bản in (trùng /so-tay/), và mọi trang mở bằng địa chỉ Vercel thay vì tên miền chính */
-      ...['/admin/:x*', '/admin.html', '/mentor/:x*', '/mentor.html', '/api/:x*', '/huong-dan/:x*'].map((source) => ({ source, headers: camGoogle })),
+      /* Không bao giờ lên Google: trang quản trị, Cổng Mentor, máy chủ, và mọi trang mở bằng địa chỉ Vercel thay vì tên miền chính */
+      ...['/admin/:x*', '/admin.html', '/mentor/:x*', '/mentor.html', '/api/:x*'].map((source) => ({ source, headers: camGoogle })),
       { source: '/:x*', has: [{ type: 'host' as const, value: '.*\\.vercel\\.app' }], headers: camGoogle },
       { source: '/goi/:x*', headers: [{ key: 'Cache-Control', value: giu }] },
       { source: '/:f(version.json|sw.js)', headers: [{ key: 'Cache-Control', value: 'no-cache' }] }
