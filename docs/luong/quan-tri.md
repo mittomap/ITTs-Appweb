@@ -4,7 +4,7 @@
 
 Trang `/admin`, trình soạn nội dung, nháp và xuất bản. **Không phải** Quản trị web (repo web).
 
-> Bán hàng › Chiến dịch ưu đãi (`CAMPS`, route `chien-dich`, có bảng xem trước giá), Học 1 kèm 1 (`TUTOR`, route `hoc-1-1`: bảng giá, 8 gói, 4 gói thử, chữ trên khối), Giá Mentor (`MENTOR_UNITS`), Kỳ thi chung một học phí (`GOAL.mPacks`): `docs/luong/ban-khoa.md` đợt 3.
+> Bán hàng › Chiến dịch ưu đãi (`CAMPS`, route `chien-dich`, có bảng xem trước giá), Mentor 1-1, Giáo viên 1-1 (`TUTOR`, route `hoc-1-1`: bảng giá theo mốc buổi, 8 mục, Bao gồm, Không bao gồm, Cách gặp Mentor, chữ trên khối), Giá Mentor (`MENTOR_UNITS`), Kỳ thi chung một học phí (`GOAL.mPacks`): `docs/luong/ban-khoa.md` đợt 3.
 > Bán hàng › Tài trợ thành viên chỉ còn chữ và công tắc phần app; quản lý nằm ở Quản trị web: `docs/luong/afi.md`.
 
 ## File

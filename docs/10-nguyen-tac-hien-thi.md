@@ -334,7 +334,9 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 - **Cách hiện:** đo bề ngang thật (máy tính, điện thoại, sidebar thu/mở, kéo rộng) rồi chỉ hiện số số vừa MỘT dòng. Số đang làm luôn thấy; còn cách mép 2 số (dãy hẹp: 1 số) thì trượt từng số: hiện số kế, ẩn số đã qua. Ở đầu hoặc cuối dãy chỉ còn một nút "…"; "…" không bao giờ chỉ che đúng một số (hiện thẳng số đó).
 - **Nút "…":** lật sang nhóm số trước / sau để xem, có `title` ghi số mục bị che. Vẽ lại trang mà số đang làm không đổi thì giữ chỗ đang xem; số đang làm đổi (hoặc nằm ngoài chỗ đang xem) thì kéo về quanh số đó. Bấm bằng bàn phím không mất ô chọn.
 - **Vẫn thấy cả phần:** khi có số bị ẩn, dải màu mảnh `.sq-strip` bên dưới hiện đủ mọi hoạt động (xanh đúng, hồng sai, đỏ đang làm); trình đọc màn hình nghe "Đang hiện hoạt động a–b trong n. Đúng x, sai y, chưa làm z" (chữ `sqShown`, `sqTally` trong Chữ trên app).
-- **Không áp dụng:** bảng số câu trong đề thi thử / luyện tập (`A.rl.nav`): đó là bảng soát bài trước khi nộp, học viên cần thấy cùng lúc mọi câu chưa làm / đã đánh dấu, nên giữ hiện đủ (số nhỏ 30px, đề dài nhất xuống 2 dòng). Danh sách hoạt động trong trình soạn là danh sách dọc, không phải dãy số.
+- **Thi thử, Luyện tập cũng dùng kiểu này** (anh 30/12/2026: "làm gọn lại danh sách trang, anh nhớ đã có thiết kế dạng này ở bài học"; trước đó hiện đủ mọi số, hai dòng). Thành phần chung `ThanhGhim` (`next/man/nen/thanh-ghim.tsx`): một thẻ gồm hàng phần thi (tên, số câu đã làm) và một dòng số câu của phần đang mở, số viền đậm là câu đang đọc, tự đổi khi cuộn (`A.rl.soi`). Việc soát bài trước khi nộp vẫn còn: nút "Đã làm 11/50" mở bảng đủ mọi phần, mọi câu, bấm số là tới câu đó; phần có câu đánh dấu mang chấm vàng.
+- Điện thoại, màn thấp: hàng phần thi gộp vào nút tên phần, thanh chỉ còn một hàng: tên phần (số câu đã làm nằm trong bảng mở ra), rồi các số quanh câu đang đọc. Câu đánh dấu mang chấm vàng, không đổi viền, để viền đậm chỉ có một nghĩa là câu đang đọc.
+- **Không áp dụng:** danh sách hoạt động trong trình soạn là danh sách dọc, không phải dãy số.
 
 ## 27. Làm lại là luyện thêm; học viên chọn giữ hay thay kết quả (17/12/2026, anh: "làm lại cho vui thôi, làm xong hỏi học viên có muốn thay kết quả lần trước không")
 
@@ -457,7 +459,7 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 
 ## 42. Màn hai cột: hai bên luôn đi cùng nhau (22/12/2026, anh: "bên trái lệch bên phải", "tick dính bên trái khi kéo")
 - Cột đề bài (bài đọc, bài nghe, hình, lý thuyết) dính theo khi cuộn, cao tối đa gần một màn; bài dài thì cuộn riêng bên trong. Cột ngắn cũng dính, cao vừa nội dung.
-- Thanh số câu dính trên cột câu hỏi, không nằm chung hàng với bài đọc.
+- Thanh số câu luôn đứng yên khi cuộn, kể cả trên điện thoại (anh 30/12/2026: "kéo xuống không bị mất"). Thi thử: nằm trên cả hai cột, hai cột bắt đầu cùng một mép dưới thanh. Luyện tập bài Đọc: nằm trên cột câu hỏi. Khối đứng yên khác trong màn (bài đọc, thẻ Bài đọc / Câu hỏi, ô tự phát) đặt theo `--rl-top` + `--ghim`, không viết cứng số px. Tất cả phần đứng yên cộng lại không quá 1/3 màn (máy rộng 320: 36%). Kiểm: `scripts/ghim-test.js`.
 - Bấm "Đoạn 3" thì chỉ cột trái cuộn tới và sáng đoạn đó, cột phải đứng yên.
 - Màn hẹp (một cột): hai thẻ "Bài đọc" / "Câu hỏi" dính trên đầu, mỗi thẻ nhớ chỗ đang xem để quay lại đúng câu.
 - Dùng khung có sẵn: `.q-body.has-side` (bài học), `.exam` + `.dinh-tren.rl-col-p` + `.rl-col-q` (Luyện tập, Thi thử). Không đặt `overflow:hidden` ở thẻ bọc ngoài vì sẽ mất dính. Kiểm: `node scripts/ux-test.js`.
@@ -752,7 +754,15 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 
 **Máy không thấy, người duyệt phải nhìn** (docs/14 mục 4): luật 2, 6, 7, 8; khối không có nền lệch trục; khối hẹp nằm trong một tấm nền lớn; hộp thoại; điện thoại; các lựa chọn khác lựa chọn mặc định. Nheo mắt nhìn ảnh cả phần: trong một cột, các khối cùng cấp chỉ có một mép trái; che hết chữ đi vẫn thấy khối nào là chính; đọc từng ý chung dưới từng giá xem có đúng không.
 
-## 67. Phông chữ: Plus Jakarta Sans (30/12/2026, Team academic: "dùng phông chữ Plus Jakarta Sans cho toàn bộ app")
+## 67. Biểu tượng menu: mỗi mục một màu (30/12/2026, Team academic: "Thêm màu cho các icon, mỗi icon dùng màu khác nhau")
+
+- **Ngoại lệ của luật icon một màu theo chữ:** chỉ menu chính của app học viên, tức menu trái, thanh dưới điện thoại (cả khách) và bảng Thêm. Cùng một mục thì cùng màu ở cả ba chỗ. Icon ở nơi khác vẫn theo màu chữ.
+- Trong một menu không có hai mục trùng màu. Chữ của mục giữ màu chung; vẫn là line icon nét 2, không thêm ô nền màu.
+- **Mục đang mở giữ màu riêng của biểu tượng**, nhận ra nhờ nền nhạt và chữ đậm màu bé (điện thoại: chữ đậm màu bé).
+- Màu phải đủ rõ trên nền trắng và nền mục đang mở (tương phản từ 3:1 trên nền trắng).
+- Thêm mục menu mới thì thêm một màu vào `DISPLAY.navMau` (khóa là tên icon) và một ô ở `KF['DISPLAY.navMau']` trong `admin.js`. Sửa màu: admin › Cỡ hiển thị. Kiểm: `scripts/mau-menu-test.js`.
+
+## 68. Phông chữ: Plus Jakarta Sans (30/12/2026, Team academic: "dùng phông chữ Plus Jakarta Sans cho toàn bộ app")
 
 - App, admin, Cổng Mentor, Sổ tay in, hợp đồng in, tài liệu PDF của bài TOEIC dùng một phông. Không ghi tên phông ở từng khối: mọi thứ kế thừa từ `body` trong `src/css/app.css`. Phông tải ở ba chỗ, đổi thì đổi cả ba: `scripts/khung.js` (bản tĩnh), `next/thanh-phan/goi.tsx` (bản Next), `scripts/guidebook/template.html` (Sổ tay in).
 - Phông này có dấu cách rất hẹp (.17em, phông cũ .28em) nên `*` trong `app.css` nới `word-spacing:.07em`. Không gỡ, chữ tiếng Việt sẽ dính nhau.

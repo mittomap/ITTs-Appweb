@@ -11,7 +11,7 @@ const VA = ['vstep-a2', 'vstep-b1', 'vstep-b2', 'aptis-a2', 'aptis-b1', 'aptis-b
 const NGUOI = { 'khách': null, 'khách VSTEP đã chọn': khach('VSTEP', 'B2', 'A1', 26, 1), 'khách TOEIC đã chọn': khach('TOEIC', '750', '0', 26, 1.5), 'chưa mua': { L: [] }, VSTEP: { L: goi(VA, 20), ex: 'VSTEP' }, TOEIC: { L: goi(['toeic-450', 'toeic-550'], 5), ex: 'TOEIC' }, 'hết hạn': { L: goi(['vstep-b1'], 400) } };
 const TRANG = Object.keys(JSON.parse(fs.readFileSync(__dirname + '/../src/dia-chi.json', 'utf8')).trang).filter((t) => t !== 'thanh-vien-dac-biet').map((t) => '#/' + t).concat('#/khoa-hoc/vstep-b1ft', '#/khoa-hoc/toeic-450', '#/khoa-hoc/vstep-b1ft/buoi-1');
 /* Chỗ đã xem tận mắt và để nguyên: { ten, loai, vi }. cho: 1 là chỗ BIẾT LÀ SAI, đang chờ màn mới thay; thay xong thì xóa dòng (bài này in nhắc) */
-const BO_QUA = [{ ten: 'k1-r', cho: 1, vi: 'Mục tiêu ở khối Học 1 kèm 1 (Tư vấn, Khóa học, Học phí của khách), cùng lỗi với màn web anh chê, thread gói Mentor đang thay' }], GAP = new Set();
+const BO_QUA = [], GAP = new Set();
 const TH = new Map(); let man = 0, hong = 0;
 (async () => {
   const b = await chromium.launch();
