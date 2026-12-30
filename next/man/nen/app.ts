@@ -69,6 +69,8 @@ export type TaiTroCu = {
   isTok(ma: string): boolean;
   link(ma?: string): string;
   leadLink(): string;
+  addTx(L: unknown): string;
+  coBuoi(L: unknown): boolean;
   units(g: { cids: string[]; pct: number }): DonViKhoa[];
   orNames(g: unknown): string;
   dmy(t?: number): string;
