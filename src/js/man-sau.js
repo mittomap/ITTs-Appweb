@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu abbae25a534859f1 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 792deae4feed31c8 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -449,7 +449,7 @@
     const P = import_app3.A.pager("vocab", L, { per: import_app3.A.pagerPer() * 2, key: khoa, don: "pgkTu" }), T2 = thuoc();
     return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "card p-0 overflow-hidden", "data-pgl": "vocab", children: P.rows.map((v) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "v-row flex items-center gap-3.5 px-4.5 py-3 [border-bottom:1px_solid_var(--line)] last:[border-bottom:0] max-640:px-3.5 max-640:py-3 max-640:gap-2.5" + (T2[v.w] ? " known" : ""), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "v-say", "data-say": v.w, "aria-label": "Nghe " + v.w, onClick: () => import_app3.A.tts.play(v.w), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.Icon, { ve: "ear", s: 18 }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "v-say", "data-say": v.w, "aria-label": "Nghe " + v.w, onClick: () => import_app3.A.tts.play(v.w), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.Icon, { ve: "headphones", s: 18 }) }),
         /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "v-tx flex-1 flex flex-col min-w-0 [&_span]:text-14 [&_span]:text-ink2", children: [
           /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: v.w }),
           /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: v.m }),
@@ -505,7 +505,7 @@
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "muted", children: `${so2 + 1}/${L.length}` }),
         /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { className: "btn b-o", "data-say": v.w, onClick: () => import_app3.A.tts.play(v.w), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.Icon, { ve: "ear", s: 16 }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.Icon, { ve: "headphones", s: 16 }),
           " Nghe"
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.TocDoDoc, {}),
@@ -1445,7 +1445,7 @@
           " Gợi ý"
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { className: "btn b-o", "data-act": "say", onClick: () => import_app6.A.tts.play(dap, null), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_chung6.Icon, { ve: "ear", s: 16 }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_chung6.Icon, { ve: "headphones", s: 16 }),
           " Nghe"
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_chung6.TocDoDoc, {}),
@@ -1780,7 +1780,7 @@
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "ph-act", children: [
           /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "tag t-gray", children: dung }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "nt-ib", "data-say": mau2, "aria-label": "Nghe câu", onClick: () => import_app8.A.tts.play(mau2), children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_chung8.Icon, { ve: "ear", s: 16 }) })
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "nt-ib", "data-say": mau2, "aria-label": "Nghe câu", onClick: () => import_app8.A.tts.play(mau2), children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_chung8.Icon, { ve: "headphones", s: 16 }) })
         ] })
       ] }, mau2)) }),
       /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "chips", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { className: "btn b-r", "data-act": "ex", onClick: lam, children: [
@@ -5526,7 +5526,7 @@
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("section", { className: "card pad stack", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: "Từ vựng đáng nhớ trong bài" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "flex flex-wrap gap-2", children: V.map(([w, nghia]) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "pv" + (so2[w] ? " on" : ""), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "pv-say", "data-pvsay": w, "aria-label": "Nghe " + w, onClick: () => import_app29.A.tts.play(w), children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_chung28.Icon, { ve: "ear", s: 14 }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "pv-say", "data-pvsay": w, "aria-label": "Nghe " + w, onClick: () => import_app29.A.tts.play(w), children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_chung28.Icon, { ve: "headphones", s: 14 }) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: w }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("small", { children: nghia }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
