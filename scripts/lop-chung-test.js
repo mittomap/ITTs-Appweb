@@ -18,13 +18,13 @@ for (const f of ['src/css/app.css', 'src/admin/admin.css', 'src/admin/studio.css
   }
 }
 if (chung < 5) sai.push('app.css mất quy tắc thanh cuộn chung');
-/* Phông chữ (docs/10 mục 66): Plus Jakarta Sans ở cả ba chỗ tải, không quay lại phông cũ, không tải nét 600, giữ phần nới dấu cách */
+/* Phông chữ (docs/10 mục 66): Plus Jakarta Sans ở cả ba chỗ tải, không quay lại phông cũ, không tải nét 400, 600, giữ phần nới dấu cách */
 const doc = (f) => fs.readFileSync(path.join(G, f), 'utf8');
 for (const f of ['scripts/khung.js', 'next/thanh-phan/goi.tsx', 'scripts/guidebook/template.html']) {
   const L = doc(f).match(/fonts\.googleapis\.com\/css2\?[^"'&]*/g) || [];
-  if (!L.length || L.some((x) => !x.endsWith('family=Plus+Jakarta+Sans:wght@400;500;700;800'))) sai.push(`${f}: link tải phông phải là Plus Jakarta Sans nét 400;500;700;800`);
+  if (!L.length || L.some((x) => !x.endsWith('family=Plus+Jakarta+Sans:wght@500;700;800'))) sai.push(`${f}: link tải phông phải là Plus Jakarta Sans nét 500;700;800`);
 }
-if (!/\*\{[^}]*word-spacing:\.07em/.test(doc('src/css/app.css'))) sai.push('app.css mất phần nới dấu cách của Plus Jakarta Sans');
+for (const f of ['src/css/app.css', 'scripts/trang-tinh.js', 'scripts/guidebook/template.html', 'src/js/hop-dong.js', 'scripts/be-giang/tai-lieu.js']) if (!/\*\{[^}]*word-spacing:\.07em/.test(doc(f))) sai.push(`${f}: mất phần nới dấu cách của Plus Jakarta Sans`);
 for (const d of ['src/js', 'src/js/views', 'src/css', 'src/admin', 'next/thanh-phan', 'next/man/mentor']) for (const f of fs.readdirSync(path.join(G, d))) if (/\.(js|css|tsx?)$/.test(f) && /lexend/i.test(doc(d + '/' + f))) sai.push(`${d}/${f}: còn phông cũ Lexend`);
 if (css.length < 1e5) sai.push('không đọc được app.css');
 sai.forEach((x) => console.log('FAIL', x)); if (sai.length) process.exit(1); console.log('ok tên lớp chung');

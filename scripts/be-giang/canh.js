@@ -2,7 +2,7 @@
    Hình bé lấy thẳng từ app (window.BE = { body, part, face } do dung.js đọc ở src/js/buddy.js); ở đây chỉ thêm tay, chân, miệng cử động, chớp mắt. */
 /* eslint-env browser */
 (function () {
-  const W = 1280, H = 720, c = document.createElement('canvas'), g = c.getContext('2d'), INK = '#1F2430';
+  const W = 1280, H = 720, c = document.createElement('canvas'), g = Object.assign(c.getContext('2d'), { wordSpacing: '.07em' }), INK = '#1F2430';
   c.width = W; c.height = H; document.body.appendChild(c);
   const D = window.DU, F = "Plus Jakarta Sans, 'Noto Color Emoji', sans-serif", TAU = Math.PI * 2;
   const kep = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), em = (x) => { x = kep(x); return x * x * (3 - 2 * x); };
@@ -100,7 +100,7 @@
   /* ---------- Phông nền ---------- */
   const BX = 44, BY = 40, BW = 836, BH = 500; /* bảng */
   const NEN = {};
-  const giu = (ten, f) => { if (!NEN[ten]) { const o = document.createElement('canvas'); o.width = W; o.height = H; const cu = g; o.g = o.getContext('2d'); window.__g = o.g; f(o.g); NEN[ten] = o; void cu; } g.drawImage(NEN[ten], 0, 0); };
+  const giu = (ten, f) => { if (!NEN[ten]) { const o = document.createElement('canvas'); o.width = W; o.height = H; const cu = g; o.g = o.getContext('2d'); o.g.wordSpacing = '.07em'; window.__g = o.g; f(o.g); NEN[ten] = o; void cu; } g.drawImage(NEN[ten], 0, 0); };
   const hcn = (q, x, y, w, h, r, m) => { q.fillStyle = m; q.beginPath(); q.roundRect(x, y, w, h, r); q.fill(); };
   function lop() {
     const M = { cam: ['#FFF3E6', '#FFE2C7', '#F7C99B'], dao: ['#FFF1F3', '#FFDDE4', '#F5B9C6'], dau: ['#FFF1EF', '#FFDAD5', '#F2B3AC'] }[D.gv];

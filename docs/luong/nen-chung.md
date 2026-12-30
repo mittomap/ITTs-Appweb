@@ -15,7 +15,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `scripts/tach-artifact.sh` | Tách gói admin quá 32 MiB thành hai nửa cho bản sao đăng artifact (docs/03 mục 5) |
 | `content-data.js` | Nội dung đã xuất bản từ admin (`{}` = dùng nội dung gốc trong code) |
 | `src/css/app.css` | CSS viết tay của app học viên: thành phần dùng chung, kiểu theo ngữ cảnh, chuyển động (`docs/17-tailwind.md`) |
-| Phông chữ (Plus Jakarta Sans) | Đặt ở `src/css/app.css` (`body`, và `*` nới dấu cách); tải ở `scripts/khung.js`, `next/thanh-phan/goi.tsx`, `scripts/guidebook/template.html`. Vì sao không tải nét 600: docs/10 mục 66 |
+| Phông chữ (Plus Jakarta Sans) | Đặt ở `src/css/app.css` (`body`, và `*` nới dấu cách); tải ở `scripts/khung.js`, `next/thanh-phan/goi.tsx`, `scripts/guidebook/template.html`. Vì sao không tải nét 400, 600: docs/10 mục 66 |
 | `src/css/tailwind.css` | Bảng màu, cỡ, mốc màn hình của Tailwind; `next/scripts/goi-css.mjs` đọc, sinh `src/css/tien-ich.css`, `src/admin/tien-ich-qt.css` (SINH RA). Kiểm: `scripts/tailwind-test.js` |
 | `src/js/*.js` | Lõi và tính năng dùng chung (bảng Lõi bên dưới + file từng luồng) |
 | `src/js/views/*.js` | Từng trang học viên (bảng Trang bên dưới + file từng luồng) |
