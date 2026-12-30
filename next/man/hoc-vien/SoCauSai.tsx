@@ -48,13 +48,16 @@ function SoCauSai({ cid }: { cid: string }) {
   ) : null;
   return (
     <div className="stack ws-page">
-      <DauTrang
-        tour="ws-head"
-        tren={A.courseName(A.findCourse(cid))}
-        ten="Sổ câu sai"
-        phu="Đây là những câu bạn đã làm sai trong các bài học, kèm đáp án và giải thích. Khi bạn làm lại đúng, câu đó sẽ chuyển sang Đã xong."
-        ben={nut}
-      />
+      {/* Thẻ đầu trang có vì nút Sửa câu sai; hết câu cần sửa thì bỏ thẻ (docs/10 mục 7) */}
+      {nut ? (
+        <DauTrang
+          tour="ws-head"
+          tren={A.courseName(A.findCourse(cid))}
+          ten="Sổ câu sai"
+          phu="Đây là những câu bạn đã làm sai trong các bài học, kèm đáp án và giải thích. Khi bạn làm lại đúng, câu đó sẽ chuyển sang Đã xong."
+          ben={nut}
+        />
+      ) : null}
       <Html h={A.wrongTabs('l', cid)} />
       {SS.length > 1 ? (
         <div className="ws-f">

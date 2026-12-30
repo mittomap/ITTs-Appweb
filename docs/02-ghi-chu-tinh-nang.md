@@ -212,6 +212,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 ### 10. Lộ trình đến ngày thi
 - **Mô tả:** Từ ngày thi, mục tiêu, số phút mỗi ngày và các ngày học trong tuần, chia việc còn lại (bài học, đề luyện theo kỹ năng yếu, thi thử, Luyện nhanh) ra từng ngày. Việc hôm nay chốt lúc mở app trong ngày; việc chưa xong dồn sang ngày sau.
 - **File chính:** `src/js/views/plan.js` (URL `#/lo-trinh`).
+- **Không có thẻ tiêu đề đầu trang (30/12/2026, anh: "Bỏ tab đầu lộ trình đến ngày"):** chưa đặt ngày thi thì vào là thấy form Lập lộ trình của bạn. Đúng ngày thi, lời chúc nằm trong form này. Cùng đợt bỏ thẻ chỉ lặp tên trang ở Bài thầy giao, Luyện tập, Thi thử (khi không có đề mời làm), Sổ câu sai khi không còn câu cần sửa. Nguyên tắc: docs/10 mục 7.
 - **Dữ liệu:** `S.plan` (`mins`, `wd`, `tasks`, `tick`…), `S.profile.examDate`, mục tiêu theo kỳ thi `S.profile.goals` (đọc qua `A.targetField(kỳ thi)`).
 - **Nhà tiên tri (13/12/2026):** hàng dưới thẻ Việc hôm nay ở Trang chủ, ô tỷ lệ cùng kiểu và thẳng cột với ô đếm ngày thi. Bé đang chọn (theo tên học viên đặt) đoán **tỷ lệ đậu bậc mục tiêu** kèm câu thoại theo mức, mục "Dựa vào gì?" mở ra từng yếu tố (thanh, % đạt, phần trăm tính vào tổng, câu giải thích). `A.passOdds()` trong `plan.js`:
   - **Điểm làm đề** (mặc định 55%): trung bình các bài VSTEP có chấm điểm gần nhất (`RULES.odds.recent`, mặc định 6; thi thử tính gấp đôi; bỏ APTIS và đề A2) so với mốc của bậc mục tiêu trong bảng **Quy đổi điểm VSTEP** (admin). Đúng mốc = 50%, hơn 1 điểm ≈ 80%, kém 1 điểm ≈ 20% (logistic, độ dốc 0,72).
