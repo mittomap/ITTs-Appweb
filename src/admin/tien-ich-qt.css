@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 43efe2cae1077713 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 85f8b0d0dde045e5 */
 *,
 ::before,
 ::after {
@@ -2018,6 +2018,9 @@
 .text-\[15\.5px\] {
   font-size: 15.5px;
 }
+.text-\[15px\] {
+  font-size: 15px;
+}
 .text-\[16\.5px\] {
   font-size: 16.5px;
 }
@@ -2175,6 +2178,9 @@
 .tracking-\[1px\] {
   --tw-tracking: 1px;
   letter-spacing: 1px;
+}
+.\[overflow-wrap\:anywhere\] {
+  overflow-wrap: anywhere;
 }
 .wrap-anywhere {
   overflow-wrap: anywhere;

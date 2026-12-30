@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu d07d67af9aca1fa4 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu d6d9041bff920ec0 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -12861,6 +12861,7 @@
   var soKhac = (g) => !g.ve && !!g.tail && !g.mine && !!soCuaToi() && soCuaToi().slice(-3) !== g.tail;
   var chuTrongMau = (g) => ({
     clb: g.club || "người gửi mã",
+    them: F.addTx(g.add),
     ct: g.prog,
     khoa: phaiChon(g) ? F.orNames(g) : cacKhoa(g).map((u) => u.name).join(", "),
     thang: g.months,
@@ -13080,7 +13081,8 @@
         /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)("div", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime51.jsx)("p", { className: "afi-vf", children: tx("giftBy", v) }),
           /* @__PURE__ */ (0, import_jsx_runtime51.jsx)("h2", { children: v.khoa }),
-          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)("p", { className: "afi-vp", children: tx(g.pct >= 100 ? "vcFree" : "vcOff", v) })
+          /* @__PURE__ */ (0, import_jsx_runtime51.jsx)("p", { className: "afi-vp", children: tx(g.pct >= 100 ? "vcFree" : "vcOff", v) }),
+          v.them ? /* @__PURE__ */ (0, import_jsx_runtime51.jsx)("p", { className: "mt-2.5 text-[15px] font-medium [overflow-wrap:anywhere]", children: tx("vcAdd", v) }) : null
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(import_chung60.Be, { mood, s: 84 })
       ] }),
@@ -13123,7 +13125,10 @@
     const nut = L.map((u, i) => /* @__PURE__ */ (0, import_jsx_runtime51.jsx)("a", { className: "btn " + (i ? "b-o" : "b-r"), "data-gomine": "", href: u.ex ? import_app59.A.url.courses() : import_app59.A.url.course(u.cid), children: L.length > 1 ? "Vào " + giuaDau(u.name) : "Vào học" }, u.id));
     return /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Tam, { g, mood: "win", xong: true, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Xong, { ten: them ? tx("doneExt", v) : tx("doneTitle", { ...v, khoa: giuaDau(v.khoa) }), children: L.map((u) => /* @__PURE__ */ (0, import_jsx_runtime51.jsx)("p", { className: "muted", children: (L.length > 1 ? u.name + " · " : "") + han(u) }, u.id)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(Xong, { ten: them ? tx("doneExt", v) : tx("doneTitle", { ...v, khoa: giuaDau(v.khoa) }), children: [
+          L.map((u) => /* @__PURE__ */ (0, import_jsx_runtime51.jsx)("p", { className: "muted", children: (L.length > 1 ? u.name + " · " : "") + han(u) }, u.id)),
+          F.coBuoi(g.add) ? /* @__PURE__ */ (0, import_jsx_runtime51.jsx)("p", { className: "muted", children: tx("addBuoi") }) : null
+        ] }),
         hoi2 ? null : nut
       ] }),
       hoi2 ? /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
@@ -13165,7 +13170,10 @@
     " ",
     /* @__PURE__ */ (0, import_jsx_runtime51.jsx)("button", { type: "button", className: "[border:0] [background:none] px-0 py-1.5 text-redI font-semibold underline [text-underline-offset:3px] cursor-pointer", "data-logout": "", children: tx("swapAcc") })
   ] });
-  var LuuY2 = ({ g }) => /* @__PURE__ */ (0, import_jsx_runtime51.jsx)("p", { className: "muted afi-help", children: tx("inclNote") + " " + tx("seeNote", chuTrongMau(g)) });
+  var LuuY2 = ({ g }) => {
+    var _a;
+    return /* @__PURE__ */ (0, import_jsx_runtime51.jsx)("p", { className: "muted afi-help", children: [tx(((_a = g.add) == null ? void 0 : _a.length) ? "inclAdd" : "inclNote", chuTrongMau(g)), F.coBuoi(g.add) ? tx("addBuoi") : "", tx("seeNote", chuTrongMau(g))].filter(Boolean).join(" ") });
+  };
   function NhanVoucher({ M, g }) {
     const v = chuTrongMau(g), chon = phaiChon(g), gia = g.pct < 100 && !chon ? /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(ConTra, { L: conTra(cacKhoa(g), g) }) : null;
     if (khach())

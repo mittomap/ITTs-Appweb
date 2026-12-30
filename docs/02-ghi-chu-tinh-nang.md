@@ -1168,6 +1168,8 @@ Anh: "vẫn phải hiện đủ khoá, mà đổi trạng thái thành đã sở
 
 ## Tài trợ thành viên đặc biệt, luồng [afi] (22/12/2026)
 
+**30/12/2026:** voucher mang theo cả phần kèm (ngày, tháng Mentor, buổi 1-1) và tự cộng vào tài khoản; trung tâm thêm vào gói của mã đã nhận thì app cộng phần chênh trong lần mở sau. Bỏ hoa hồng. Chi tiết: `docs/luong/afi.md`.
+
 **Tối 22/12/2026 chuyển toàn bộ quản lý sang web** (anh: "các thao tác quản lý này nọ toàn bộ ở web, khi học viên kích hoạt xong thì nhảy qua tạo tài khoản trên app"). Web giữ danh sách mã duy nhất trong Postgres; mã, link, QR đã phát vẫn dùng được, link cũ trên app dẫn sang web. Phần app: `docs/luong/afi.md`. Mô hình trường, câu lạc bộ, trưởng nhóm, trần, bàn giao: repo web `docs/luong/tai-tro.md`.
 
 - **Từ web sang app:** hộp Tạo tài khoản tự mở, điền sẵn số, không hỏi lại mã, khối các bước nối tiếp từ web (bước 3 trên 4). Số đã có tài khoản thì sang thẻ Đăng nhập.
