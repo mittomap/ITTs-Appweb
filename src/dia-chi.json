@@ -3,7 +3,7 @@
   "goc": "https://mittomap.github.io/ITTs-Appweb/",
   "chinh": "https://app.thetutors.edu.vn/",
   "anh": "https://thetutors.edu.vn/assets/img/",
-  "moTa": "Luyện thi VSTEP, APTIS, TOEIC theo mục tiêu đầu ra: bài học tương tác, đề luyện, thi thử và Mentor hỗ trợ.",
+  "moTa": "Luyện thi {kythi} theo mục tiêu đầu ra: bài học tương tác, đề luyện, thi thử và Mentor hỗ trợ.",
   "trang": {
     "": ["App The Tutors", ""],
     "tu-van": ["Tư vấn lộ trình", "Trả lời vài câu để biết bạn cần học gì và trong bao lâu."],

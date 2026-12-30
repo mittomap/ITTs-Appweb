@@ -1,7 +1,7 @@
 /* Trợ lý bé mở trang rồi báo có đúng sự thật không (anh 28/12/2026: đang đứng ở Bài 4 mà bé nói "chưa mở được trang Bài 4").
    MỌI nút của MỌI câu trả lời × học viên, chưa mua, khách: bấm lần một phải báo mở được, bấm lần hai phải báo đang ở sẵn. Thêm: đứng giữa bài, link cũ, bài sắp mở, trang bị khóa, trang không có, ở lại khi được hỏi thoát bài, mạng chậm, mất mạng.
    python3 scripts/may-chu.py & node scripts/assist-mo-test.js   (~1 phút; --loi: chỉ in lỗi). Mạng chậm, mất mạng chạy trên index.html (bản đóng gói), nên build trước. */
-const { chromium, devices } = require('./chu-thuong.js');
+const { chromium, devices } = require('./chu-thuong.js').hienThu();
 const BASE = (process.env.BASE || 'http://localhost:8765/').replace(/[^/]*$/, '');
 let bad = 0, n = 0; const check = (ok, t, x) => { n++; if (!ok) bad++; if (!ok || !process.argv.includes('--loi')) console.log((ok ? '  ok   ' : '  LỖI  ') + t + (ok || x === undefined ? '' : ' ' + JSON.stringify(x))); };
 const mo = async (b, who, file, opt) => {

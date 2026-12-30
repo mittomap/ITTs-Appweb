@@ -1,7 +1,7 @@
 /* Ba nhóm bán (anh duyệt 30/12/2026): App theo tháng; Mentor theo ngày, tháng (cần có gói app) và Mentor 1-1 theo buổi; Giáo viên 1-1 theo buổi, một giá. Soi giá, người dạy, tin Zalo, khối ở Học phí, cửa sổ Mua thêm, bản nháp admin kiểu cũ.
      python3 scripts/may-chu.py &  node scripts/kem1-test.js      (~30 giây; smoke-test tự gọi). ANH=/tmp/kem1: chụp từng ca cho người duyệt.
    Đáp án viết tay ở đây, không lấy từ data/ban.js: đổi giá, đổi mục thì sửa cả hai. */
-const { chromium } = require('./chu-thuong.js'), fs = require('fs');
+const { chromium } = require('./chu-thuong.js').hienThu(), fs = require('fs');
 const O = (process.env.BASE || 'http://localhost:8765/index.html').replace(/index\.html.*$/, ''), ANH = process.env.ANH, DAY = 864e5;
 if (ANH) fs.mkdirSync(ANH, { recursive: true });
 let sai = 0, dung = 0; const ok = (v, t, x) => { if (v) dung++; else { sai++; console.log('LỖI  ' + t + (x !== undefined ? '  ' + JSON.stringify(x).slice(0, 400) : '')); } };

@@ -636,7 +636,7 @@ export type Man = {
   unmount: () => void;
   re: () => void;
 };
-export type MucMenu = { href: string; ten: string; ngan: string; icon: string; on: boolean; tour?: string; so: number; lop?: string; ma?: string /* mã nhánh: practice, modules */; con?: MucMenu[] /* nhánh mở, gập được */; mo?: boolean; trong?: boolean /* trang đang mở nằm trong nhánh */ };
+export type MucMenu = { href: string; ten: string; ngan: string; icon: string; mau?: string /* mục con: màu biểu tượng */; on: boolean; tour?: string; so: number; lop?: string; ma?: string /* mã nhánh: practice, modules */; con?: MucMenu[] /* nhánh mở, gập được */; mo?: boolean; trong?: boolean /* trang đang mở nằm trong nhánh */ };
 export interface AppCu {
   /* Khung app (src/js/app.js) */
   LOGO: string;
@@ -799,6 +799,7 @@ export interface AppCu {
   startExam(): string;
   MODULES: Record<MaModule, Module>;
   modDs(): Module[]; /* mọi module, đúng thứ tự */
+  modHinh(id: string): string; /* biểu tượng của module, một chỗ cho menu, thẻ, Trang chủ */
   modSo(m: Module): string; /* dòng số bài trên thẻ */
   expiryNote(): string;
   PIC_SETS: { id: string; name: string; words: [string, string, string][] }[];
