@@ -151,7 +151,7 @@ function theCon(key: string, path: any[], [k, x, l]: Muc) {
         <h3>Ngày trực trong tuần</h3>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Ngày trực trong tuần">
           {[1, 2, 3, 4, 5, 6, 0].map((n) => (
-            <label key={n} className="inline-flex items-center gap-1.5 px-3 py-1.75 border border-line rounded-full cursor-pointer font-semibold [&_input]:[accent-color:var(--ac,#c8102e)]">
+            <label key={n} className="inline-flex items-center gap-1.5 px-3 py-1.75 border border-line rounded-full cursor-pointer font-semibold [&_input]:[accent-color:#16181D]" style={on.includes(n) ? A.mauNgay(n) : undefined}>
               <O type="checkbox" data-mqday={n} checked={on.includes(n)} />
               <span>{n ? 'Thứ ' + (n + 1) : 'Chủ nhật'}</span>
             </label>

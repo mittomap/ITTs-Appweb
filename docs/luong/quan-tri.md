@@ -28,7 +28,7 @@ Trang `/admin`, trình soạn nội dung, nháp và xuất bản. **Không phả
 - Học viên (mục riêng ở menu; danh sách, lộ trình, tiến độ, cấp, thu hồi, mật khẩu tạm, tạm khóa): `src/admin/hoc-vien.js` (gọi máy chủ, hộp thoại, tính gói `tinh`, lộ trình `loTrinh`), giao diện chỉ ở `next/man/quan-tri/hoc-vien.tsx`; máy chủ `tk.gs` (`tkDoc`, `tkXem`, act `cap`, `khoa`, `reset`) và `next/lib/may-chu/hoc-vien.ts`. Link vào có số: `#sdt=` đọc ở `src/js/duong-dan.js`. Kiểm: `hoc-vien-test.js`.
 - Đơn hủy cần hoàn: `due`, `offDlg` trong `orders.js`; đếm ở Tổng quan qua `A.ordAdmin.refunds()` (`TODO.refund` trong `admin.js`).
 - Tên khóa hiện cho nhân sự: `courseName` (`admin.js`, `studio.js`) gọi `A.courseName`; tên mục nháp: `drName`.
-- Nhập mật khẩu máy chủ tại chỗ: `keyForm` (`next/man/quan-tri/chung.tsx`), lưu ở `orders.js` (`data-odaform="key"`).
+- Không trang nào hỏi mật khẩu máy chủ. Hỏi đúng một lần ở màn đăng nhập (`data-admform` trong `admin.js`): mật khẩu từ 8 ký tự thì máy chủ xác nhận, máy nhớ ở `itts-mq-key`. Vào bằng mật khẩu dùng chung thì mọi chỗ cần dữ liệu học viên hiện nút Đăng nhập lại (`theLai`, `nutLai` ở `next/man/quan-tri/chung.tsx`, `data-a="admlai"`). Trang mới cần dữ liệu học viên thì dùng lại `theLai`, đừng thêm ô mật khẩu.
 
 ## Cách làm
 
@@ -48,7 +48,7 @@ Mỗi luồng tự thêm mục admin của mình: một dòng trong `SECTIONS`, 
 - docs/02 mục "22. Trang quản trị" đến 25, "Menu quản trị theo việc", "Bố cục admin mới"; docs/03 mục 6, 12; docs/05.
 - Tour quản trị `A.ADMIN_TOUR`, Hướng dẫn sử dụng `A.ADMIN_GUIDES` (`data/admin-tour.js`). Đổi admin thì đăng artifact admin.
 
-**Việc hay gặp** (`VIEC` trong `admin.js`): nhóm đầu của khối Đi nhanh tới ở Tổng quan, cũng là từ khóa của ô tìm. Thêm việc mới thì thêm một dòng ở đó. **Hỏi lại khi giá lệch hơn 30%:** `giaLech`, chạy trong `save()`.
+**Việc hay gặp** (`VIEC` trong `admin.js`): từ khóa của ô tìm trên thanh trên (gõ "quên mật khẩu", "sửa giá"... là ra đúng trang). Khối Đi nhanh tới ở Tổng quan đã bỏ (anh, 30/12/2026): lối đi là menu trái, trên điện thoại là nút menu; không thêm lại. Thêm việc mới thì thêm một dòng ở đó. **Hỏi lại khi giá lệch hơn 30%:** `giaLech`, chạy trong `save()`.
 
 **Lịch sử thay đổi:** bản trước mỗi lần lưu nằm ở `itts-admin-snap` (localStorage, chỉ trên máy đó, tối đa 12 bản); nút Quay về bản trước là `backTo` trong `admin.js`.
 

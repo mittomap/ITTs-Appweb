@@ -45,41 +45,43 @@ export function descHtml(t?: any) {
   );
 }
 
-export function keyForm() {
+/* Máy chủ chưa xác nhận lần đăng nhập này (vào bằng mật khẩu dùng chung, hoặc mật khẩu máy chủ đã đổi). Không trang nào hỏi mật khẩu:
+   mọi chỗ cần dữ liệu học viên chỉ có nút về màn đăng nhập, đăng nhập đúng một lần thì mọi mục mở thẳng (admin.js: data-admform, data-a="admlai") */
+export const lyDoLai = (sai?: any) =>
+  sai
+    ? 'Máy chủ không nhận mật khẩu đang lưu trên máy này.'
+    : 'Bạn đang vào bằng mật khẩu dùng chung nên máy chủ chưa mở phần có tên, số điện thoại, tiền của học viên.';
+export function nutLai() {
   return (
-    <form data-odaform="key" className="qtr-ra qtr-keyf flex-[1_1_260px] justify-start">
-      <label className="vh" htmlFor="oda-key">
-        Mật khẩu máy chủ
-      </label>
-      {pwBox(<O id="oda-key" className="qtr-in" type="password" autoComplete="off" placeholder="Mật khẩu máy chủ" />)}
-      <button className="qtr-btn pri">Lưu mật khẩu</button>
-    </form>
+    <button type="button" className="qtr-btn pri" data-a="admlai">
+      Đăng nhập lại
+    </button>
   );
 }
-
-export function keyAsk() {
-  const w = Qt.techWho(),
-    z = A.zaloNum ? A.zaloNum() : '';
-  return w ? (
+/* Người giữ mật khẩu máy chủ: tên ở ô techWho, chưa điền thì người quản lý trung tâm */
+export function hoiAi() {
+  const w = Qt.techWho();
+  return (
     <>
-      {'Chưa có mật khẩu thì hỏi '}
-      <b>{w}</b>.
+      {'Chưa có mật khẩu máy chủ thì hỏi '}
+      {w ? <b>{w}</b> : 'người quản lý trung tâm'}.
     </>
-  ) : (
-    <>
-      Chưa có mật khẩu thì hỏi người quản lý trung tâm
-      {z ? (
-        <>
-          {' hoặc '}
-          <a href={chuoi`https://zalo.me/${z}`} target="_blank" rel="noopener">
-            nhắn Zalo trung tâm
-          </a>
-        </>
-      ) : null}
-      {'. Quản lý ghi tên người giữ mật khẩu ở '}
-      <a href={Qt.secHref('CONTACT')}>Thông tin trung tâm</a>
-      {' để lần sau ai cũng biết.'}
-    </>
+  );
+}
+export function theLai(viec: string, sai?: any, at?: string) {
+  if (!(A.afi && A.afi.api && A.afi.api()))
+    return (
+      <section className="qtr-card max-w-[560px]" data-tour-at={at}>
+        <h2>Chưa nối máy chủ</h2>
+        <p className="qtr-mute mt-1.5">Bạn điền địa chỉ máy chủ ở mục Hỏi Mentor › Phòng hỏi Mentor rồi mở lại trang này.</p>
+      </section>
+    );
+  return (
+    <section className="qtr-card max-w-[560px]" data-tour-at={at} data-can-lai="">
+      <h2>Đăng nhập lại để xem {viec}</h2>
+      <p className="qtr-mute mt-1.5 mb-3">{lyDoLai(sai)} Đăng nhập lại một lần bằng mật khẩu máy chủ, sau đó mọi mục mở thẳng. {hoiAi()}</p>
+      {nutLai()}
+    </section>
   );
 }
 
