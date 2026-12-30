@@ -611,6 +611,21 @@ button.ses-h:hover{background:var(--soft2)}
    Điện thoại luôn chừa ít nhất chỗ thanh tab dưới cùng. */
 .content,#full{padding-bottom:max(40px,calc(var(--fab-h,0px) + 12px))}
 @media (max-width:759px){.content{padding-bottom:max(calc(84px + env(safe-area-inset-bottom)),calc(var(--fab-h,0px) + 12px))}} /* #full (buổi học, Thi thử) không có thanh tab: chỉ chừa chỗ bé */
+/* Chân trang của trung tâm ở trang khách (next/man/nen/ChanTrang.tsx), màu như chân trang web giới thiệu. Có chân trang thì phần chừa chỗ thanh tab, bé nổi chuyển xuống đáy chân trang */
+.shell:has(.ct-foot) .content{padding-bottom:clamp(36px,5vw,64px)}
+.shell:has(.ct-foot) .content:has(>.gx-bleed:last-child){padding-bottom:0} /* dải nền tràn viền ở cuối trang nối liền chân trang */
+.ct-foot{background:#211B18;color:#D8CFC8;font-size:15px;line-height:1.5;padding-block:clamp(44px,5vw,72px) max(32px,calc(var(--fab-h,0px) + 12px))}
+.ct-in{max-width:1200px;margin:0 auto;padding-inline:clamp(16px,calc(3vw * var(--vf, 1)),32px)}
+.ct-foot a{color:#F1EAE4;text-decoration:none;overflow-wrap:anywhere}
+.ct-foot a:hover{color:#fff;text-decoration:underline}
+@media (max-width:759px){
+  .ct-foot{padding-top:32px;padding-bottom:max(calc(84px + env(safe-area-inset-bottom)),calc(var(--fab-h,0px) + 12px))}
+  .ct-foot li a{display:inline-block;padding-block:11.5px}
+  .ct-cs .ct-ds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+}
+@media (min-width:760px) and (max-width:1359px){.ct-in{padding-inline:52px}}
+@media (min-width:760px) and (max-width:1023px){.ct-in{padding-inline:40px}}
+@media (min-width:1360px){.ct-foot{padding-bottom:40px}} /* bé nằm ngoài cột chữ nên khỏi chừa chỗ */
 /* giá ưu đãi */
 .course-card .price{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line);margin-top:auto}
 .price .pr-l{display:flex;flex-direction:column;gap:4px}
@@ -1411,7 +1426,6 @@ a.er-opt{text-decoration:none}
 .er-chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer}
 .er-chk input{width:20px;height:20px;flex:none;margin-top:2px}
 .er-chk.er-bad span{color:var(--redI)}
-.cs-chan{text-align:center;text-wrap:balance;margin:20px 0 0;line-height:1.8}.cs-chan a{color:inherit;white-space:nowrap}
 .co-agree .er-err{margin:4px 0 0 34px}
 .er-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px 20px}
 .er-kv div{display:flex;flex-direction:column;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
