@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 29f20d9213410b68 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 5a2ec1eeb4454a00 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -12640,7 +12640,7 @@
     return r ? t7("ownStage", { chang: r }) + (x ? " " + x : "") : import_app56.A.courseName(c);
   };
   function DongChang({ M, c, trong }) {
-    const { CID } = M, nay = c.id === import_app56.A.gocChang(M.khoa).id, mo2 = nay ? M.moNay : M.moChang.has(c.id), khach2 = !!(import_app56.A.auth && import_app56.A.auth.guest), O4 = import_app56.A.tocDoCua(c, CID), hocDuoc = (x) => !!x && (x.id === CID || import_app56.A.courseHasLessons(x) && import_app56.A.courseAccess(x.id) === "on"), dangHoc = !khach2 && import_app56.A.examCur ? import_app56.A.examCur(c.exam) : null, theoId = dangHoc ? dangHoc.id : void 0, co = O4.map((o2) => o2.c).filter(hocDuoc), theo = (nay ? M.khoa : co.slice().sort((a, b) => import_app56.A.courseDoneN(b) - import_app56.A.courseDoneN(a))[0]) || c, xem2 = co.find((x) => x.id === M.xemTocDo[c.id]) || theo, day = xem2.id === CID, phu = [mo2 || !theo.altOf ? "" : import_app56.A.tenTocDo(import_app56.A.speedOf(theo)), nay && !mo2 ? t7("ckAt", { n: M.S.no }) : import_app56.A.courseDoneTx(theo)].filter(Boolean).join(" · "), bai = mo2 && !day ? import_app56.A.sessionsOf(xem2.id) : [];
+    const { CID } = M, nay = c.id === import_app56.A.gocChang(M.khoa).id, mo2 = nay ? M.moNay : M.moChang.has(c.id), khach2 = !!(import_app56.A.auth && import_app56.A.auth.guest), O4 = import_app56.A.tocDoCua(c, CID), hocDuoc = (x) => !!x && (x.id === CID || import_app56.A.courseHasLessons(x) && import_app56.A.courseAccess(x.id) === "on"), dangHoc = !khach2 && import_app56.A.examCur ? import_app56.A.examCur(c.exam) : null, theoId = dangHoc ? dangHoc.id : void 0, co = O4.map((o2) => o2.c).filter(hocDuoc), theo = (nay ? M.khoa : co.slice().sort((a, b) => import_app56.A.courseDoneN(b) - import_app56.A.courseDoneN(a))[0]) || c, xem2 = co.find((x) => x.id === M.xemTocDo[c.id]) || theo, day = xem2.id === CID, phu = [mo2 || !theo.altOf ? "" : import_app56.A.tenTocDo(import_app56.A.speedOf(theo)), nay && !mo2 ? t7("ckAt", { n: M.S.no }) : import_app56.A.courseDoneTx(mo2 ? xem2 : theo)].filter(Boolean).join(" · "), bai = mo2 && !day ? import_app56.A.sessionsOf(xem2.id) : [];
     return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("section", { className: "stg" + (mo2 ? " mo" : "") + (nay ? " on" : ""), children: [
       /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(
         "button",
