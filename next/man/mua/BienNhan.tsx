@@ -14,30 +14,23 @@ const Dong = ({ ten, children }: { ten: string; children: ReactNode }) => (
   </div>
 );
 
-/* Gói mua kèm quà: ngày Mentor, module tự chọn, Mentor theo tháng chưa bắt đầu */
+/* Gói mua kèm quà: ngày Mentor, Mentor theo tháng chưa bắt đầu */
 function QuaTang({ o }: { o: DonXong }) {
   const qua = o.lines.find((x) => x.giftMentor),
-    mod = A.giftMods(),
     cho = A.mentor!().pend;
-  if (!qua && !o.lines.some((x) => x.giftModule || x.mentorMonths)) return null;
+  if (!qua && !o.lines.some((x) => x.mentorMonths)) return null;
   return (
     <div className="mup-ok flex-wrap gap-2.5 justify-between">
       <span>
         <Icon ve="sparkle" s={16} />{' '}
         {[
           qua ? `Quà tặng: ${qua.giftMentor} ngày Mentor định hướng (đã cộng vào số ngày Mentor)` : '',
-          mod ? mod + ' module tự chọn, chọn lúc nào cũng được' : '',
           cho ? `Mentor ${cho} tháng chưa bắt đầu, bấm Bắt đầu Mentor khi bạn cần` : '',
         ]
           .filter(Boolean)
           .join('. ') + '.'}
       </span>
       <span className="row" style={{ gap: 8 }}>
-        {mod ? (
-          <button className="btn btn-sm b-o" data-shop="module">
-            Chọn module
-          </button>
-        ) : null}
         {cho ? (
           <button className="btn btn-sm b-r" data-mentorstart="">
             Bắt đầu Mentor

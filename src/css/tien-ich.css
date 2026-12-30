@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 9ca6e4130b90b594 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 60aa8dd202de7b8c */
 *,
 ::before,
 ::after {
@@ -84,9 +84,6 @@
 }
 .left-0 {
   left: 0px;
-}
-.left-2\.5 {
-  left: calc(4px * 2.5);
 }
 .left-3\.5 {
   left: calc(4px * 3.5);
@@ -204,6 +201,9 @@
 }
 .mt-5 {
   margin-top: calc(4px * 5);
+}
+.mt-7 {
+  margin-top: calc(4px * 7);
 }
 .mt-\[clamp\(18px\,3vw\,36px\)\] {
   margin-top: clamp(18px, 3vw, 36px);
@@ -388,6 +388,9 @@
 .h-12 {
   height: calc(4px * 12);
 }
+.h-14 {
+  height: calc(4px * 14);
+}
 .h-17 {
   height: calc(4px * 17);
 }
@@ -565,6 +568,9 @@
 .w-\[min\(520px\,100\%\)\] {
   width: min(520px, 100%);
 }
+.w-auto {
+  width: auto;
+}
 .w-full {
   width: 100%;
 }
@@ -646,6 +652,9 @@
 .min-w-16 {
   min-width: calc(4px * 16);
 }
+.min-w-36 {
+  min-width: calc(4px * 36);
+}
 .min-w-45 {
   min-width: calc(4px * 45);
 }
@@ -721,6 +730,9 @@
 .scroll-mt-19 {
   scroll-margin-top: calc(4px * 19);
 }
+.list-none {
+  list-style-type: none;
+}
 .\[grid-auto-columns\:1fr\] {
   grid-auto-columns: 1fr;
 }
@@ -765,6 +777,9 @@
 }
 .grid-cols-\[minmax\(0\,1\.1fr\)_minmax\(0\,\.9fr\)\] {
   grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+}
+.grid-cols-\[minmax\(0\,1\.1fr\)_minmax\(0\,\.95fr\)_minmax\(0\,1\.2fr\)_minmax\(0\,\.9fr\)\] {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .95fr) minmax(0, 1.2fr) minmax(0, .9fr);
 }
 .grid-cols-\[minmax\(0\,1\.2fr\)_minmax\(0\,\.8fr\)\] {
   grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
@@ -991,6 +1006,9 @@
 .gap-6 {
   gap: calc(4px * 6);
 }
+.gap-8 {
+  gap: calc(4px * 8);
+}
 .gap-\[clamp\(24px\,4vw\,56px\)\] {
   gap: clamp(24px, 4vw, 56px);
 }
@@ -1154,14 +1172,8 @@
 .border-\[\#FDE3CC\] {
   border-color: #FDE3CC;
 }
-.border-\[color-mix\(in_srgb\,var\(--amb\)_30\%\,transparent\)\] {
-    border-color: color-mix(in srgb, var(--amb) 30%, transparent);
-}
 .border-\[color-mix\(in_srgb\,var\(--bc\)_30\%\,transparent\)\] {
     border-color: color-mix(in srgb, var(--bc) 30%, transparent);
-}
-.border-\[color-mix\(in_srgb\,var\(--red\)_30\%\,transparent\)\] {
-    border-color: color-mix(in srgb, var(--red) 30%, transparent);
 }
 .border-card {
   border-color: var(--card);
@@ -1183,9 +1195,6 @@
 }
 .bg-\[\#EEF6FF\] {
   background-color: #EEF6FF;
-}
-.bg-\[\#F3F8FF\] {
-  background-color: #F3F8FF;
 }
 .bg-\[\#FDF2F8\] {
   background-color: #FDF2F8;
@@ -1264,9 +1273,6 @@
 }
 .bg-\[rgba\(255\,255\,255\,\.12\)\] {
   background-color: rgba(255, 255, 255, .12);
-}
-.bg-\[rgba\(255\,255\,255\,\.92\)\] {
-  background-color: rgba(255, 255, 255, .92);
 }
 .bg-ac {
   background-color: var(--ac);
@@ -2062,6 +2068,9 @@
 .\[border-top\:1px_solid_color-mix\(in_srgb\,var\(--ink\)_10\%\,transparent\)\] {
     border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
 }
+.\[border-top\:1px_solid_rgba\(255\,255\,255\,\.14\)\] {
+  border-top: 1px solid rgba(255, 255, 255, .14);
+}
 .\[border-top\:1px_solid_var\(--line\)\] {
   border-top: 1px solid var(--line);
 }
@@ -2257,6 +2266,9 @@
   .max-1023\:z-5 {
     z-index: 5;
   }
+  .max-1023\:col-span-full {
+    grid-column: 1 / -1;
+  }
   .max-1023\:mx-0 {
     margin-inline: 0px;
   }
@@ -2292,6 +2304,9 @@
   }
   .max-1023\:grid-cols-\[minmax\(0\,1fr\)\] {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .max-1023\:grid-cols-\[minmax\(0\,1fr\)_minmax\(0\,1\.15fr\)_minmax\(0\,1fr\)\] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
   }
   .max-1023\:justify-between {
     justify-content: space-between;
@@ -2498,8 +2513,17 @@
   .max-759\:z-10 {
     z-index: 10;
   }
+  .max-759\:col-span-full {
+    grid-column: 1 / -1;
+  }
   .max-759\:mx-3\.5 {
     margin-inline: calc(4px * 3.5);
+  }
+  .max-759\:mt-4 {
+    margin-top: calc(4px * 4);
+  }
+  .max-759\:mb-1 {
+    margin-bottom: 4px;
   }
   .max-759\:block {
     display: block;
@@ -2561,6 +2585,9 @@
   .max-759\:items-start {
     align-items: flex-start;
   }
+  .max-759\:gap-0 {
+    gap: 0px;
+  }
   .max-759\:gap-1\.5 {
     gap: calc(4px * 1.5);
   }
@@ -2579,8 +2606,14 @@
   .max-759\:gap-x-3 {
     column-gap: calc(4px * 3);
   }
+  .max-759\:gap-x-3\.5 {
+    column-gap: calc(4px * 3.5);
+  }
   .max-759\:gap-y-0\.5 {
     row-gap: calc(4px * 0.5);
+  }
+  .max-759\:gap-y-4 {
+    row-gap: calc(4px * 4);
   }
   .max-759\:overflow-x-auto {
     overflow-x: auto;
@@ -2626,6 +2659,9 @@
   }
   .max-759\:text-13 {
     font-size: 13px;
+  }
+  .max-759\:text-14 {
+    font-size: 14px;
   }
   .max-759\:\[border-top\:1px_solid_var\(--line\)\] {
     border-top: 1px solid var(--line);
@@ -3315,9 +3351,6 @@
 .\[\&_b\]\:text-ink b {
   color: var(--ink);
 }
-.\[\&_b\]\:text-redI b {
-  color: var(--redI);
-}
 .\[\&_b\]\:\[font-variant-numeric\:tabular-nums\] b {
   font-variant-numeric: tabular-nums;
 }
@@ -3570,9 +3603,6 @@
 }
 .\[\&_h3\]\:text-\[color\:var\(--bc\)\] h3 {
   color: var(--bc);
-}
-.\[\&_h3\]\:text-mute h3 {
-  color: var(--mute);
 }
 @media (max-width: 759px) {
   .max-759\:\[\&_h3\]\:text-16 h3 {
@@ -3928,9 +3958,6 @@
 }
 .\[\&_small\]\:mr-1 small {
   margin-right: 4px;
-}
-.\[\&_small\]\:ml-1 small {
-  margin-left: 4px;
 }
 .\[\&_small\]\:block small {
   display: block;
@@ -4325,18 +4352,6 @@
   .max-759\:\[\&_thead\]\:block thead {
     display: block;
   }
-}
-.\[\&_ul\]\:mx-0 ul {
-  margin-inline: 0px;
-}
-.\[\&_ul\]\:mt-1 ul {
-  margin-top: 4px;
-}
-.\[\&_ul\]\:mb-0 ul {
-  margin-bottom: 0px;
-}
-.\[\&_ul\]\:pl-4\.5 ul {
-  padding-left: calc(4px * 4.5);
 }
 .\[\&\.off\]\:items-center.off {
   align-items: center;

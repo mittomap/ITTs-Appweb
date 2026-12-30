@@ -118,7 +118,7 @@ function SoTayTu() {
         </div>
         <div className="row" style={{ gap: 10 }}>
           <select
-            className="v-search min-w-0 pr-2.5"
+            className="v-search min-w-36 pr-2.5"
             data-src=""
             aria-label="Nguồn từ"
             value={tu}
