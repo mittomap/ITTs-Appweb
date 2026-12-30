@@ -106,7 +106,7 @@
   /* Thông tin trung tâm (lấy từ ieltsthetutors.edu.vn, trang Giới thiệu, 12/12/2026; Zalo và hotline anh cập nhật 15/12/2026) */
   A.CONTACT = {
     techWho: '', /* người phụ trách kỹ thuật: giữ mật khẩu máy chủ, nhận file xuất bản. Trống: trang quản trị ghi "người quản lý trung tâm" */
-    company: 'Công ty TNHH Dịch vụ Giáo dục The Tutors', brand: 'The Tutors', hotline: '0907 345 178', zalo: '0359 253 864', hours: '' /* giờ nhân viên xác nhận đơn, vd 8:00 đến 21:00 mỗi ngày; trống thì app không ghi giờ */, email: 'meandyourstutor@gmail.com',
+    company: 'Công ty TNHH Dịch vụ Giáo dục The Tutors', brand: 'The Tutors', hotline: '0907 345 178', zalo: '0359 253 864', hours: '9:00 đến 21:00, thứ Hai đến thứ Bảy' /* giờ làm việc của trung tâm (anh chốt 30/12/2026): chân trang app, web, câu giờ xác nhận đơn; khác giờ trực Mentor (MENTOR_ROOM.slots); trống thì app không ghi giờ */, email: 'meandyourstutor@gmail.com',
     website: 'https://ieltsthetutors.edu.vn', facebook: 'https://www.facebook.com/ieltsthetutors', facebook2: 'https://www.facebook.com/thetutorseducation',
     branches: [
       '04 Trần Văn Giáp, phường Phú Thạnh, TP. HCM (cũ: Q. Tân Phú)',
