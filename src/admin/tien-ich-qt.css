@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 9ab45e734d9726fe */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu fc3371dd1fc7d93a */
 *,
 ::before,
 ::after {
@@ -4319,17 +4319,11 @@
 .\[\&_img\]\:h-8\.5 img {
   height: calc(4px * 8.5);
 }
-.\[\&_img\]\:h-\[92\%\] img {
-  height: 92%;
-}
 .\[\&_img\]\:h-auto img {
   height: auto;
 }
 .\[\&_img\]\:h-full img {
   height: 100%;
-}
-.\[\&_img\]\:w-\[92\%\] img {
-  width: 92%;
 }
 .\[\&_img\]\:w-full img {
   width: 100%;
@@ -4337,14 +4331,8 @@
 .\[\&_img\]\:max-w-45 img {
   max-width: calc(4px * 45);
 }
-.\[\&_img\]\:object-contain img {
-  object-fit: contain;
-}
 .\[\&_img\]\:object-cover img {
   object-fit: cover;
-}
-.\[\&_img\]\:\[object-position\:bottom\] img {
-  object-position: bottom;
 }
 @media (max-width: 700px) {
   .max-700\:\[\&_img\]\:hidden img {

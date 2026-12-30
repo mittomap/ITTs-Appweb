@@ -503,6 +503,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
     for (let i = 0; i < 3 && await p.locator('.tour, .tour-pop, .dlg-back').count(); i++) { await p.keyboard.press('Escape'); await p.waitForTimeout(200); }
     const go = p.locator('[data-a="mqgo"]'); if (await go.count()) { await go.first().click(); await p.waitForTimeout(1500); }
     check(await go.count() > 0 || await p.locator('#mq-zslot, .mqh-zslot').count() > 0, `${vp.width}px Cổng Mentor › Điều hành buổi: có nút Vào trực hoặc khung video`);
+    check(!(await p.locator('img[src*="assets/mentor/"]').count()) && !(await p.evaluate(() => window.App.MENTOR_ROOM.rooms.some((r) => /assets\/mentor/.test(r.img || '')))), `${vp.width}px Cổng Mentor: không còn hình nhân vật Mentor (anh bỏ 30/12/2026)`);
     const hosted = await p.evaluate(() => window.App.mqDemoHost && window.App.mqDemoHost()); await p.waitForTimeout(600);
     await p.addStyleTag({ content: '.mqs-main::after{content:"";display:block;height:1800px}' });
     const top0 = await p.evaluate(() => !!document.querySelector('.mq-dock'));

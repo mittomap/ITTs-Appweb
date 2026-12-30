@@ -144,7 +144,7 @@ Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không 
 - **Chưa có video:**
   - Ảnh tròn lớn ở giữa, dưới là tên và một dòng trạng thái.
   - Đáy khung có thanh nhỏ ghi tên phòng.
-  - Ảnh tròn là chữ cái tên học viên, có huy hiệu bé nhỏ ở góc. Phòng trống thì bé làm ảnh tròn. Chưa vào phòng thì dùng ảnh Mentor.
+  - Ảnh tròn là chữ cái tên học viên, có huy hiệu bé nhỏ ở góc. Phòng trống thì bé làm ảnh tròn. Chưa vào phòng thì chỉ có tên và dòng trạng thái canh giữa khung, không có hình; lúc đang mở phòng thì vòng chữ viết tắt tên Mentor. Không dùng hình nhân vật Mentor trang trí ở bất cứ đâu (anh bỏ 30/12/2026).
 - **Đang kết nối hoặc đang gọi:**
   - Có vòng sóng lan quanh ảnh (`mqZr`) và ba chấm.
   - Lúc trống hoặc đã vào phòng thì đứng yên, không có hiệu ứng chờ, để khỏi trông như bị treo.
