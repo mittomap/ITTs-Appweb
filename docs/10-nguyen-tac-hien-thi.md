@@ -864,3 +864,12 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Không vẽ ổ khóa ở ngày sau: các ngày đó không bị khóa, chỉ là chưa tới.
 - Đường luôn liền: hàng sau đi ngược lại, nối bằng khúc cong. Nhãn đứng gần nhau thì nhãn ít quan trọng nhường (ngày thi, hôm nay, cờ chặng, rồi mới tới ngày tháng).
 - Kiểm: `scripts/duong-ngay-test.js`.
+
+## 77. Thẻ mời làm thử: biểu tượng, tên, một câu, chân thẻ có mũi tên (30/12/2026, Team academic gửi mẫu thẻ trên OLMS: "Thiết kế lại các thẻ học thử miễn phí này như olms")
+
+- Áp cho khối Học thử miễn phí ở Trang chủ (chưa mua), khối Bạn vẫn làm được (hết hạn). Tên khối nằm ngoài, mỗi lối một thẻ trắng riêng, không lồng ô xám trong một thẻ lớn.
+- Thẻ từ trên xuống: ô biểu tượng màu của mục (mục 67), tên, một câu mô tả, đường kẻ mảnh, chân thẻ có chữ hành động màu bé và mũi tên trong vòng tròn nhạt. Cả thẻ là một link. Rê chuột thì vòng tròn đậm lên, không đổi màu viền.
+- Câu mô tả nói điều app có thật. Số đề đếm từ đề đang mở của đúng kỳ thi mà trang đó mở ra, không gõ số tay.
+- Từ 860px trở xuống: mỗi thẻ một hàng, biểu tượng đứng cạnh tên cho gọn.
+- Hàng Module bên dưới giữ kiểu ô nhỏ: sáu mục, chỉ để tìm nhanh. Ô Hỏi Mentor của người hết hạn cũng giữ kiểu ô việc cần làm, vì chữ của nó đổi theo tình trạng (Mentor đã trả lời, phòng đang mở).
+- Kiểm: `scripts/loai-hv-test.js`.

@@ -152,31 +152,60 @@ const dangDung = (c: KhoaHoc, s: Bai | null | undefined, k: string): Nay | null 
   return { i: S.findIndex((x) => x.id === b.id), nhan: t(k), ten: (p && (p.title || p.name)) || b.title };
 };
 
-/* Chưa có khóa còn hạn: bốn lối dùng thử. Hết câu hỏi thử hay đã có gói Mentor thì ẩn ô Mentor */
+/* Kỳ thi mà #/luyen-tap, #/thi-thu mở ra khi vào từ đây (cùng cách chọn với moKho ở luyen-tap/the-de.tsx) */
+const kyMo = (D: { id: string }[]) => {
+  const K = A.testExams(D),
+    m = A.pickExam();
+  return K.includes(m) ? m : K[0] || 'VSTEP';
+};
+/* Chưa có khóa còn hạn: các lối dùng thử, mỗi lối một thẻ (docs/10 mục 77). Hết câu hỏi thử hay đã có gói Mentor thì ẩn ô Mentor.
+   Số đề đếm từ đề đang mở của kỳ thi mà trang Luyện tập, Thi thử sẽ mở ra; kỳ thi đó không mở đề nào thì ẩn thẻ */
 function DungThu() {
   const H = A.heroCta(),
     owns = A.COURSES.some((c) => c.owned),
     b1 = owns && H.c ? A.sessionsOf(H.c.id)[0] : null,
+    kyP = kyMo(A.PRACTICE),
+    kyM = kyMo(A.MOCKS),
+    soP = A.tryCount(kyP).p,
+    soM = A.tryCount(kyM).m,
     conCau = A.mq && A.mq.freeLeft ? A.mq.freeLeft() : 1,
     coMentor = !!(A.mentor && A.mq && (A.mq.right().ok || A.mq.right().cho || A.mentor().pend));
-  const L: [string, string, string, string][] = [];
-  if (b1) L.push(['book', A.didSes(b1.id) ? 'fHomeE' : 'fHomeE0', 'Học lại Bài 1', A.url.lesson(b1.id)]);
-  L.push(['test', owns ? 'fHomeAExp' : 'fHomeA', 'Đề luyện tập dùng thử', '#/luyen-tap']);
-  L.push(['timer', owns ? 'fHomeBExp' : 'fHomeB', 'Đề thi thử dùng thử', '#/thi-thu']);
-  if (!owns && !coMentor && conCau) L.push(['mentor', 'fHomeD', 'Hỏi Mentor {n} câu miễn phí', '#/hoi-mentor']);
+  /* biểu tượng, khóa chữ (thêm S: mô tả, G: chữ ở chân thẻ), link, số {n} */
+  const L: { ve: string; k: string; s: string; g: string; href: string; n: number; ky?: string }[] = [];
+  if (b1) {
+    const k = A.didSes(b1.id) ? 'fHomeE' : 'fHomeE0';
+    L.push({ ve: 'book', k, s: k + 'S', g: k + 'G', href: A.url.lesson(b1.id), n: 1 });
+  }
+  if (soP) L.push({ ve: 'test', k: owns ? 'fHomeAExp' : 'fHomeA', s: 'fHomeAS', g: 'fHomeAG', href: '#/luyen-tap', n: soP, ky: kyP });
+  if (soM) L.push({ ve: 'timer', k: owns ? 'fHomeBExp' : 'fHomeB', s: 'fHomeBS', g: 'fHomeBG', href: '#/thi-thu', n: soM, ky: kyM });
+  if (!owns && !coMentor && conCau) L.push({ ve: 'mentor', k: 'fHomeD', s: 'fHomeDS', g: 'fHomeDG', href: '#/hoi-mentor', n: conCau });
+  if (!L.length) return null;
+  const viet = (k: string, x: (typeof L)[0]) => t(k, { n: x.n, ky: x.ky || '', chang: H.c ? A.courseName(H.c) : '' });
   return (
-    <section className="card pad f-open">
-      <h2>{owns ? t('fHomeTExp') : chu('fHomeT', 'Dùng thử miễn phí')}</h2>
-      <div className="f-open-g grid [grid-auto-flow:column] [grid-auto-columns:1fr] gap-2.5 max-860:[grid-auto-flow:row] max-860:grid-cols-[1fr_1fr]">
+    <section className="stack f-open">
+      <div className="sec-h">
+        <h2>{t(owns ? 'fHomeTExp' : 'fHomeT')}</h2>
+      </div>
+      <div className="f-open-g grid [grid-auto-flow:column] [grid-auto-columns:minmax(0,1fr)] gap-4 max-860:[grid-auto-flow:row] max-860:gap-3">
         {L.map((x) => (
-          <a key={x[3]} className="gt-s" href={x[3]}>
-            <span className="gt-s-ic" style={mauMuc(x[0])}>
-              <Icon ve={x[0]} s={20} />
+          <a
+            key={x.href}
+            className="card f-open-the flex flex-col p-5 rounded-20 text-ink no-underline [transition:box-shadow_.18s] can-hover:hover:[box-shadow:0_14px_30px_-18px_rgba(18,21,28,.35)] can-hover:[&:hover_.f-open-mt]:bg-ac can-hover:[&:hover_.f-open-mt]:text-white max-860:px-4 max-860:pt-3.5 max-860:pb-2.5"
+            href={x.href}
+          >
+            <span className="flex flex-col gap-3.5 max-860:flex-row max-860:items-center max-860:gap-3">
+              <span className="gt-s-ic size-13 rounded-14 max-860:size-11 max-860:rounded-12" style={mauMuc(x.ve)}>
+                <Icon ve={x.ve} s={26} />
+              </span>
+              <b className="text-18 leading-[1.35] max-860:text-17">{viet(x.k, x)}</b>
             </span>
-            <span>
-              <b>{chu(x[1], x[2]).replace('{n}', String(conCau))}</b>
+            <span className="mt-2 mb-4 text-15 leading-[1.55] text-mute max-860:mb-2.5">{viet(x.s, x)}</span>
+            <span className="flex items-center justify-between gap-3 mt-auto pt-3.5 [border-top:1px_solid_var(--line)] text-15 font-bold text-acI max-860:pt-2">
+              {viet(x.g, x)}
+              <span className="f-open-mt grid place-items-center flex-none size-9 max-860:size-8 rounded-full bg-acT [transition:background_.18s,color_.18s]">
+                <Icon ve="toi" s={17} />
+              </span>
             </span>
-            <Icon ve="next" s={16} />
           </a>
         ))}
       </div>
