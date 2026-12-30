@@ -202,7 +202,7 @@ export function OCauHoi({ m, truc }: { m: MayMentor; truc: boolean }) {
         </div>
       ) : (
         <div className="mq-qx flex items-center gap-3.5 px-4 py-3.5 border border-line rounded-14 bg-soft2 max-560:flex-wrap [&_b]:text-[15.5px]" data-tour-at="mq-qx">
-          <span className="w-10 h-10 flex-none rounded-[50%] grid place-items-center bg-redT text-redI" aria-hidden="true">
+          <span className="w-10 h-10 flex-none rounded-[50%] grid place-items-center bg-acT text-acI" aria-hidden="true">
             <Icon ve="chat" s={20} />
           </span>
           <div>
@@ -210,7 +210,7 @@ export function OCauHoi({ m, truc }: { m: MayMentor; truc: boolean }) {
             <small className="muted">{T('qxHint')}</small>
           </div>
           <button type="button" className="btn b-r" data-mqa="qOpen" onClick={() => m.moO()}>
-            {T('qxBtn')}
+            <Icon ve="chat" s={18} /> {T('qxBtn')}
           </button>
         </div>
       )}

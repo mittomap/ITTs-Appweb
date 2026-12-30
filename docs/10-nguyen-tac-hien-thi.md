@@ -895,3 +895,11 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - **Ngoại lệ thứ hai của luật icon một màu** (ngoại lệ đầu: mục 67): hình minh họa từng bước lấy nhóm Flat Color Icons (`Fc...`) của react-icons, giấy phép MIT. Chỉ import đúng hình cần dùng, không import cả nhóm. Nút, menu, nhãn vẫn dùng `A.icon`.
 - Khối hẹp hơn 900px thì các thẻ xếp dọc, hình bên trái, chữ bên phải, bỏ mũi tên. Đo theo bề rộng khối, không theo màn hình, vì menu trái mở hay đóng làm khối đổi rộng.
 - Tên bước, chữ, dòng phụ sửa ở admin (`howSub`, `how1T` đến `how5T`, `how1` đến `how5`); số phút, số giây lấy từ cài đặt phòng Mentor, không gõ tay.
+
+## 80. Trang Hỏi Mentor tông xanh dương (31/12/2026, anh gửi hình mẫu: "Thiết kế giao diện mentor theo hình này")
+
+- **Ngoại lệ của nút đỏ, màu theo bé (mục 72), chỉ trong trang Hỏi Mentor của học viên.** Lớp `.mq-xanh` bọc cả trang, đổi biến `--ac`, `--acD`, `--acT`, `--acI`, nên nút chính, tab, ô đang chọn, chấm số cùng xanh. Không dùng lớp này ở trang khác; hộp thoại, menu trái, Cổng Mentor giữ màu chung.
+- Thêm khối vào trang này thì dùng `text-ac`, `bg-acT`, `text-acI`; không viết `--red`, `redT` cho phần nhấn. Đỏ chỉ còn cho lỗi và nút Rời phòng. Xanh lá là phòng đang mở, vàng là phòng đang gặp học viên khác.
+- Hình minh họa ở khối đầu trang và khối mời mua là hình anh gửi (`assets/mentor/hoi-mentor.webp`, đổi ở admin, chữ `heroImg`). Thẻ từng phòng vẫn không có hình nhân vật: số phòng 01, 02, có Mentor trực thì chữ viết tắt tên.
+- Đến lượt thì khối có nút Vào phòng Mentor đứng trên cùng trang, vì chỉ có 30 giây.
+- Đang có phòng mở thì điện thoại bỏ hình để phòng Mentor lên cao. Ngoài giờ: máy tính bày sẵn các phòng, điện thoại thu lại một dòng bấm mở.

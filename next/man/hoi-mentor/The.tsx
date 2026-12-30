@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { A } from '../nen/app';
 import { Be, Icon, MoDau } from '../nen/chung';
-import { C, CauDam, noi, phongCua, Q, T, tenPhongChon, useMoiGiay } from './chung';
+import { C, CauDam, HinhMentor, noi, phongCua, Q, T, tenPhongChon, useMoiGiay } from './chung';
 import type { DuLieu, Luot, Quyen } from './kieu';
 import type { MayMentor } from './may';
 import { DongMic, OCauHoi } from './OCauHoi';
@@ -78,6 +78,7 @@ const NutMua = ({ chinh }: { chinh?: boolean }) => (
     {T('bShop')}
   </button>
 );
+const HINH = <HinhMentor className="w-65 max-w-full max-640:w-24 max-640:mt-3 max-640:mr-3" />;
 /* Chưa có gói (hoặc chỉ còn ngày quà mà đang ngoài giờ): nói rõ vì sao, cách có gói, còn bao nhiêu câu thử và gửi thử ngay trên trang */
 function ChuaCoGoi({ m, R }: { m: MayMentor; R: Quyen }) {
   const thu = Q.freeLeft(),
@@ -87,11 +88,13 @@ function ChuaCoGoi({ m, R }: { m: MayMentor; R: Quyen }) {
         <Icon ve="chat" s={chinh ? 18 : 16} /> {T('bTry')}
       </button>
     ),
+    M = A.mentor ? A.mentor() : null,
+    daHet = !!M && !R.cho && ((M.total || 0) > 0 || !!M.unl) /* từng có gói, nay đã dùng hết hoặc hết hạn */,
     cachMua = () => T('nrHow', { han: A.MENTOR_VALID });
   /* Còn ngày Mentor mà gói app hết hạn: gia hạn app là dùng tiếp */
   if (R.cho && !R.pend)
     return (
-      <MoDau
+      <MoDau hinh={HINH}
         tour="mq-main"
         mood="think"
         ten={T('hanTitle', { n: R.left })}
@@ -112,7 +115,7 @@ function ChuaCoGoi({ m, R }: { m: MayMentor; R: Quyen }) {
   /* Còn câu hỏi thử: đó là việc làm được ngay, đứng đầu trang; mua gói là lối phụ */
   if (!R.pend && !qua)
     return thu > 0 ? (
-      <MoDau
+      <MoDau hinh={HINH}
         tour="mq-main"
         ten={T('hzTry', { n: thu })}
         phu={T(Q.nowSlot() ? 'hzTryS' : 'hzTryOff', { next: Q.askTxt() })}
@@ -124,7 +127,7 @@ function ChuaCoGoi({ m, R }: { m: MayMentor; R: Quyen }) {
         }
       />
     ) : (
-      <MoDau tour="mq-main" mood="think" tren={T('eyebrow')} ten={T('nrTitle')} phu={cachMua()} nut={<NutMua chinh />} />
+      <MoDau hinh={HINH} tour="mq-main" mood="think" tren={T('eyebrow')} ten={T(daHet ? 'nrOver' : 'nrTitle')} phu={cachMua()} nut={<NutMua chinh />} />
     );
   return (
     <section className="card empty mq-buy" data-tour-at="mq-main">
@@ -233,7 +236,7 @@ const LoiZoom = () =>
     </div>
   ) : null;
 const NutVao = ({ m, e, chu }: { m: MayMentor; e: Luot; chu: string }) => (
-  <button className="btn b-r" data-mqa="enter" disabled={Z.dangMo} onClick={() => m.vaoPhong(e)}>
+  <button className="btn b-r max-640:w-full" data-mqa="enter" disabled={Z.dangMo} onClick={() => m.vaoPhong(e)}>
     <Icon ve="video" s={18} /> {T(Z.dangMo ? 'cOpening' : Z.loi ? 'zRetry' : chu)}
   </button>
 );
@@ -241,10 +244,11 @@ const DemGoi = ({ e }: { e: Luot }) => {
   useMoiGiay();
   return <b data-mq-cd="">{Math.max(0, Math.ceil(((C().callSecs || 30) * 1000 - (Date.now() - e.callAt!)) / 1000))}</b>;
 };
+/* Chỉ có 30 giây để bấm: khối này đứng trên cùng trang bằng order, không đổi thứ tự thẻ (đổi thì khung Zoom bị nạp lại) */
 function DenLuot({ m, e }: { m: MayMentor; e: Luot }) {
   const lan = C().maxCalls || 2;
   return (
-    <section className="card pad stack mq-call bg-[color-mix(in_srgb,var(--redT)_60%,var(--card,#fff))]" data-tour-at="mq-main">
+    <section className="[order:-1] card pad stack mq-call bg-[color-mix(in_srgb,var(--acT)_60%,var(--card,#fff))]" data-tour-at="mq-main">
       <div className="v-head flex items-center gap-4.5">
         <Be mood="combo" s={72} />
         <div>
@@ -270,7 +274,7 @@ function VaoLai({ m, e }: { m: MayMentor; e: Luot }) {
   const trong = Q.noQ(e.text) && !(e.files || []).length && !(e.ctx && (e.ctx.where || e.ctx.q)) && (!e.skill || e.skill === T('skillAny'));
   return (
     <>
-      <section className="card pad stack mq-call bg-[color-mix(in_srgb,var(--redT)_60%,var(--card,#fff))]" data-tour-at="mq-main">
+      <section className="card pad stack mq-call bg-[color-mix(in_srgb,var(--acT)_60%,var(--card,#fff))]" data-tour-at="mq-main">
         <div className="v-head flex items-center gap-4.5">
           <Be mood="combo" s={72} />
           <div>
@@ -305,7 +309,7 @@ export function TheChinh({ m, d }: P) {
   if (C().on === false)
     return (
       <section className="card empty" data-tour-at="mq-main">
-        <Be mood="sad" s={72} />
+        <Be mood="think" s={72} />
         <p className="muted">{T('pausedMain', { btn: C().qBtn || '' })}</p>
       </section>
     );

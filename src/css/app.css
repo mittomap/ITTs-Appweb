@@ -2098,7 +2098,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-rc.on:hover{border-color:var(--line2);box-shadow:0 4px 14px rgba(18,21,28,.07)}
 .mq-rc:not(.on){background:var(--soft2)}
 .mq-rc-top .tag{margin-left:auto;flex:none;font-size:12px;padding:3px 10px}
-.mq-rc-av.live{background:var(--redT);color:var(--redI)}
+.mq-rc-av.live{background:var(--acT);color:var(--acI)}
 .mq-rc-av.live::after{content:"";position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:var(--grn);border:2px solid var(--card)}
 .mq-rc-id b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mq-rc-id small{font-size:13px;color:var(--mute)}
@@ -2108,7 +2108,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-mw-tip{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 12px;border-radius:10px;background:var(--soft2);font-weight:500}
 /* Lời dặn chờ lượt: nháy viền đỏ 4 lần (chậm, khoảng 6 giây) rồi thôi; ngoại lệ anh chọn cho lời nhắc cần làm theo, không dùng để phân biệt trạng thái (docs/10 mục 28) */
 @media (prefers-reduced-motion:no-preference){.mq-mw-tip{animation:mqTipBlink 1.5s ease-in-out 4}}
-@keyframes mqTipBlink{0%,100%{box-shadow:inset 0 0 0 2px transparent}50%{box-shadow:inset 0 0 0 2px var(--red)}}
+@keyframes mqTipBlink{0%,100%{box-shadow:inset 0 0 0 2px transparent}50%{box-shadow:inset 0 0 0 2px var(--ac)}}
 .mq-rc-m div{background:var(--soft2);border-radius:10px;padding:8px 10px;min-width:0}
 .mq-rc-m dd{margin:2px 0 0;font-size:15px;font-weight:700}
 .mq-live-f{font-size:13px;margin:0;display:flex;align-items:center;gap:6px}
@@ -4267,3 +4267,13 @@ body:has(.mock .kd) .tutor-fab{display:none} /* đang thi: phòng thi không có
 .lt-the{--lt:var(--tvL)}.lt-ic{color:var(--tvL)}.lt-nhan{background:color-mix(in srgb,var(--tvL) 11%,var(--card));color:color-mix(in srgb,var(--tvL) 86%,#000)}.lt-ghi{color:color-mix(in srgb,var(--tvL) 48%,#000)}
 .lt-c:nth-child(1){--lt:color-mix(in srgb,var(--tvL) 88%,#fff)}.lt-c:nth-child(3){--lt:color-mix(in srgb,var(--tvL) 84%,#000)}.lt-c:nth-child(n+4){--lt:color-mix(in srgb,var(--tvL) 68%,#000)}
 .lt-so{background:var(--lt)}.lt-c:not(:last-child)::before{content:"";position:absolute;left:18px;top:calc(50% + 22px);height:calc(100% + 12px - 44px);border-left:2px dashed color-mix(in srgb,var(--tvL) 60%,var(--card))}
+/* Trang Hỏi Mentor tông xanh dương (31/12/2026, anh gửi mẫu; docs/10 mục 80): chỉ trong trang này, đổi biến màu nhấn nên nút, nhãn, tab, ô đang chọn cùng đổi */
+.mq-xanh{--ac:#1D4ED8;--acD:#1E40AF;--acT:#DEE9FF;--acI:#1E3A8A}
+.mq-xanh .btn.b-r{background:var(--ac);color:#fff;border-color:transparent;box-shadow:none}
+.mq-xanh .btn.b-r:hover:not(:disabled){background:var(--acD)}
+.mq-xanh .mq-head,.mq-xanh .hz{background:linear-gradient(100deg,#E3EEFF,#F1F7FF);border:1px solid #D6E4FB}
+.mq-xanh .mq-pk{border-top-color:#CFDFF8!important}
+.mq-xanh .mq-chip{background:var(--acT);color:var(--acI)}
+.mq-xanh .mq-off>summary{color:var(--acI)}
+.mq-xanh .mq-z-stage,.mq-xanh .mq-zheld{--bac:var(--ac)}
+.mq-xanh .mq-rc-id b{color:var(--ink)}
