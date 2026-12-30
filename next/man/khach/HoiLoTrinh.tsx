@@ -362,30 +362,64 @@ function MotCau({ X }: { X: TrangThai }): [string, ReactNode] {
   }
 }
 
+/* Thẻ lộ trình ở cột phải (anh gửi mẫu 31/12/2026, docs/10 mục 78): thẻ trắng, số chặng trong vòng tròn hồng đậm dần nối nét đứt, mỗi chặng một ô viền mảnh, ghi chú thành một ô ở cuối.
+   Màu: --lt đặt theo thứ tự chặng (.lt-the ở app.css), gốc là DISPLAY.tvMau.loTrinh */
+type ChangHien = { k: string; ten: string; phu?: string; lau?: string; mock?: boolean };
+function TheLoTrinh({ ten, nhan, L, ghi, mo }: { ten: string; nhan?: string; L: ChangHien[]; ghi: string; mo?: boolean }) {
+  return (
+    <div className="gx-pv lt-the bg-card rounded-22 border border-line [box-shadow:var(--shadow)] p-[clamp(18px,2vw,26px)] flex flex-col gap-4">
+      <div className="flex items-center gap-2.5 flex-wrap">
+        <span className="lt-ic flex-none inline-flex">
+          <Icon ve="map" s={26} />
+        </span>
+        <h2 className="m-0 flex-1 min-w-0 text-20 font-bold leading-[1.3] text-ink">{ten}</h2>
+        {nhan ? <span className="lt-nhan flex-none rounded-full px-3 py-1 text-14 font-semibold whitespace-nowrap">{nhan}</span> : null}
+      </div>
+      <ol className="lt-ds [list-style:none] m-0 p-0 flex flex-col gap-3" aria-hidden={mo || undefined}>
+        {L.map((c, i) => (
+          <li key={c.k} className={'lt-c relative grid grid-cols-[38px_minmax(0,1fr)] gap-x-4 items-center' + (mo ? ' opacity-55' : '')}>
+            <i className="lt-so relative z-1 w-9.5 h-9.5 rounded-full grid place-items-center text-white not-italic text-19 font-bold leading-none">{c.mock ? <Icon ve="timer" s={18} /> : i + 1}</i>
+            <div className="lt-o rounded-14 border border-line bg-card px-4.5 py-3 min-w-0 flex items-center justify-between gap-3">
+              <span className="min-w-0 flex flex-col gap-0.5">
+                <b className="text-17 font-bold leading-[1.35] text-ink">{c.ten}</b>
+                {c.phu ? <small className="text-14 leading-[1.4] text-mute">{c.phu}</small> : null}
+              </span>
+              {c.lau ? <span className="flex-none text-14 font-semibold text-ink2 whitespace-nowrap">{c.lau}</span> : null}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p className="lt-ghi m-0 flex items-start gap-2.5 rounded-12 border border-line bg-soft2 px-4 py-3 text-15 leading-[1.5]">
+        <span className="flex-none inline-flex mt-0.5">
+          <Icon ve="info" s={18} />
+        </span>
+        <span>{ghi}</span>
+      </p>
+    </div>
+  );
+}
+/* Dòng phụ của một chặng theo mức chặng đó tới */
+const phuChang = (id: string) => {
+  const den = String((A.findCourse(id) || { target: '' }).target || '');
+  if (den === 'A2') return U('gxLegA2', 'Chặng nền tảng cơ bản');
+  if (den === 'B1') return U('gxLegB1', 'Mục tiêu đạt chuẩn B1');
+  if (den === 'B2') return U('gxLegB2', 'Nâng cao lên B2');
+  return den ? U('gxLegKhac', 'Mục tiêu đạt {dau}', { dau: den }) : '';
+};
 /* Cột phải (máy tính): lộ trình hình thành dần theo câu trả lời */
 function LoTrinhDan({ X }: { X: TrangThai }) {
   if (!X.ex)
     return (
-      <div className="gx-pv bg-[color:var(--gxP)] rounded-22 p-[clamp(20px,2.4vw,30px)] gx-pv0">
-        <div className="gx-eb">{U('gxPvT', 'Lộ trình của bạn sẽ hiện ở đây')}</div>
-        <p>{U('gxPvS', 'Bạn trả lời đến đâu, các chặng, thời gian và học phí hiện ra đến đó.')}</p>
-        <ol className="gx-legs [list-style:none] mx-0 mt-0 mb-3 p-0 [&_li:first-child]:[border-top:0] [&_li]:opacity-55" aria-hidden="true">
-          {[1, 2, 3].map((i) => (
-            <li key={i}>
-              <i>{i < 3 ? i : <Icon ve="timer" s={13} />}</i>
-              <b>{i < 3 ? U('gxSkLeg', 'Chặng ? → ?') : U('gfMockLeg', 'Luyện đề trước khi thi')}</b>
-              <span>{'? ' + U('gfWeeks', 'tháng')}</span>
-            </li>
-          ))}
-        </ol>
-        <div className="gx-bub flex gap-2.5 items-center bg-card rounded-16 pr-3.5 pl-2 py-2 [box-shadow:0_10px_24px_-10px_rgba(60,30,12,.35)] text-14 max-w-80 mr-0 ml-4 -mt-6.5 mb-0 relative">
-          <Hinh mood="hi" s={40} />
-          <span>
-            <TenBe />
-            {': ' + U('gxPvBub', 'Mình đi cùng bạn trong mỗi bài học nha!')}
-          </span>
-        </div>
-      </div>
+      <TheLoTrinh
+        mo
+        ten={U('gxPvT', 'Lộ trình của bạn sẽ hiện ở đây')}
+        L={[
+          { k: '1', ten: U('gxSkLeg', 'Chặng ? → ?'), lau: '? ' + U('gfWeeks', 'tháng') },
+          { k: '2', ten: U('gxSkLeg', 'Chặng ? → ?'), lau: '? ' + U('gfWeeks', 'tháng') },
+          { k: 'mock', mock: true, ten: U('gfMockLeg', 'Luyện đề trước khi thi'), lau: '? ' + U('gfWeeks', 'tháng') },
+        ]}
+        ghi={U('gxPvS', 'Bạn trả lời đến đâu, các chặng, thời gian và học phí hiện ra đến đó.')}
+      />
     );
   let duong = A.pathOf(X.ex).filter((id) => {
     const c = A.findCourse(id);
@@ -407,20 +441,20 @@ function LoTrinhDan({ X }: { X: TrangThai }) {
       ? U('gxPvWk', 'Tổng cộng khoảng {tuan} nếu bạn học {gio} mỗi ngày.', { tuan: A.lauR(R), gio: K().tenGio(X.hpd) })
       : U('gxPvHpd', 'Thời gian sẽ hiện khi bạn chọn giờ học mỗi ngày.');
   }
+  const so = L.filter(([id]) => id !== 'mock').length;
   return (
-    <div className="gx-pv bg-[color:var(--gxP)] rounded-22 p-[clamp(20px,2.4vw,30px)]">
-      <div className="gx-eb">{U('gfResT', 'Lộ trình {kythi} {dau} của bạn', { kythi: X.ex, dau: X.goal || '' })}</div>
-      <ol className="gx-legs [list-style:none] mx-0 mt-0 mb-3 p-0 [&_li:first-child]:[border-top:0]">
-        {L.map(([id, w], i) => (
-          <li key={id} className={X.now ? undefined : 'dim'}>
-            <i>{id === 'mock' ? <Icon ve="timer" s={13} /> : i + 1}</i>
-            <b>{id === 'mock' ? U('gfMockLeg', 'Luyện đề trước khi thi') : U('gfLeg', 'Chặng {ten}', { ten: K().chang(id) })}</b>
-            {w ? <span>{U('gfLegW', 'khoảng {tuan}', { tuan: A.lauTx(w, 'con') })}</span> : null}
-          </li>
-        ))}
-      </ol>
-      <p className="muted">{ghi}</p>
-    </div>
+    <TheLoTrinh
+      ten={U('gfResT', 'Lộ trình {kythi} {dau} của bạn', { kythi: X.ex, dau: X.goal || '' }).replace(/ {2,}/g, ' ')}
+      nhan={U('gxLegN', '{so} chặng học', { so })}
+      L={L.map(([id, w]): ChangHien => ({
+        k: id,
+        mock: id === 'mock',
+        ten: id === 'mock' ? U('gfMockLeg', 'Luyện đề trước khi thi') : U('gfLeg', 'Chặng {ten}', { ten: K().chang(id) }),
+        phu: id === 'mock' ? U('gxLegMock', 'Làm quen đề và canh giờ') : phuChang(id),
+        lau: w ? U('gfLegW', 'khoảng {tuan}', { tuan: A.lauTx(w, 'con') }) : '',
+      }))}
+      ghi={ghi}
+    />
   );
 }
 
