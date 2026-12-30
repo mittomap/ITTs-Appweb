@@ -593,7 +593,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
     check(await p.evaluate(() => !App.COURSES.some((c) => c.owned)), `${vp.width}px khách: không có khóa của tài khoản mẫu`);
     /* Tư vấn lộ trình (views/guest.js, thiết kế lại 22/12/2026): khung riêng không menu trái, mỗi màn một câu, bài kiểm tra chạy ngay tại chỗ,
        quay lại thì tiếp đúng câu, kết quả có một nút chính Mua N tháng, tóm tắt Zalo chỉ ghi điều khách đã chọn */
-    check(await p.evaluate(() => { const s = document.querySelector('.side'); return (!s || getComputedStyle(s).display === 'none') && document.querySelectorAll(innerWidth > 759 ? '.g-tnav a' : '.tabbar a').length === 3; }), `${vp.width}px khách: khung riêng, không menu trái, 3 mục điều hướng`);
+    check(await p.evaluate(() => { const s = document.querySelector('.side'); return (!s || getComputedStyle(s).display === 'none') && document.querySelectorAll(innerWidth > 759 ? '.g-tnav a' : '.tabbar a').length === 5; }), `${vp.width}px khách: khung riêng, không menu trái, 5 mục điều hướng`);
     /* Thanh trên của khách đứng yên một chỗ ở mọi trang, không nút quay lại hay đường dẫn chen vào khi đã có menu trên thanh (anh 28/12/2026: Giỏ hàng) */
     if (vp.width > 759) { const q = await p.context().newPage(), LOI = []; for (const w of [760, 800, 1023, vp.width]) { await q.setViewportSize({ width: w, height: vp.height }); let goc = null;
         for (const h of w === vp.width ? ['#/khoa-hoc', '#/gio-hang', '#/thanh-toan', '#/chon-lo-trinh', '#/khoa-hoc/vstep-b1ft'] : ['#/khoa-hoc', '#/gio-hang']) { await q.goto(BASE + h); await q.waitForSelector('.topbar.g-top .stats'); await q.waitForTimeout(500);
