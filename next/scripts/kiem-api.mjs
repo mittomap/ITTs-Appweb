@@ -235,6 +235,33 @@ await buoc('mentor quản trị mời ra khi không ai trực', m('kick', { key:
 await buoc('mentor quản trị xem', m('admin', { key: KEY }));
 await buoc('mentor việc lạ', hv('abcxyz'));
 
+/* ---------- Cấu hình Zoom trong admin: Zoom giả, khóa bịa; máy cũ và máy mới phải trả lời như nhau ---------- */
+{
+  const TK = [{ sdk: ['sdk-cu-client', 'sdk-cu-secret'], api: ['taikhoan-cu', 'api-cu-client', 'api-cu-secret'], hop: { 81234567890: 'matma1', 81234567899: 'matma2' }, mail: 'cu@vidu.vn' }, { sdk: ['sdk-moi-client', 'sdk-moi-secret'], api: ['taikhoan-moi', 'api-moi-client', 'api-moi-secret'], hop: { 99900011122: 'matma9', 99900011133: 'matma8' }, mail: 'moi@vidu.vn' }];
+  const zoom = (u, h = {}) => {
+    const a = Buffer.from(String(h.Authorization || '').replace(/^Basic /, ''), 'base64').toString();
+    if (/grant_type=account_credentials/.test(u)) { const t = TK.find((x) => a === x.api[1] + ':' + x.api[2] && u.endsWith('account_id=' + x.api[0])); return t ? [200, { access_token: 'tok-' + t.api[0], expires_in: 3600, scope: 'meeting:read:meeting:admin' }] : [400, { error: 'invalid_client' }]; }
+    if (/grant_type=authorization_code/.test(u)) return [400, { error: TK.some((x) => a === x.sdk.join(':')) ? 'invalid_grant' : 'invalid_client' }];
+    const M = u.match(/\/meetings\/(\d+)/), t = TK.find((x) => h.Authorization === 'Bearer tok-' + x.api[0]); if (M && t) return t.hop[M[1]] ? [200, { topic: 'Phòng Mentor', host_email: t.mail, password: t.hop[M[1]], join_url: 'https://zoom.us/j/' + M[1] }] : [404, { code: 3001 }];
+    return [200, {}];
+  };
+  const mang = globalThis.fetch; globalThis.fetch = async (u, o = {}) => { const [c0, j] = zoom(String(u), o.headers); return new Response(JSON.stringify(j), { status: c0 }); };
+  cu.goiMang = (u, o) => { const [c0, j] = zoom(u, o.headers); return { getResponseCode: () => c0, getContentText: () => JSON.stringify(j) }; };
+  const dat = { ZOOM_SDK_KEY: TK[0].sdk[0], ZOOM_SDK_SECRET: TK[0].sdk[1], ZOOM_API_ACCOUNT: TK[0].api[0], ZOOM_API_ID: TK[0].api[1], ZOOM_API_SECRET: TK[0].api[2] }, truoc = Object.fromEntries(Object.keys(dat).map((k) => [k, process.env[k]])), truocCu = Object.fromEntries(Object.keys(dat).map((k) => [k, cu.props[k]]));
+  Object.assign(process.env, dat); Object.assign(cu.props, dat);
+  const khoa = { sdkId: TK[1].sdk[0], sdkSec: TK[1].sdk[1], apiAcc: TK[1].api[0], apiId: TK[1].api[1], apiSec: TK[1].api[2] }, z = (o) => m('zoomset', { key: KEY, ...o }), ph = (a, b2) => ({ rooms: JSON.stringify([{ id: 'p1', num: a }, { id: 'p2', num: b2 }]) }), kin = async () => (await q("select zoom_keys k from mentor_rooms where code = '*'"))[0].k;
+  const k0 = await kin();
+  await buoc('zoom xem', m('zoomget', { key: KEY })); await buoc('zoom xem bằng mã Mentor', m('zoomget', may)); await buoc('zoom đổi bằng mã Mentor', m('zoomset', { ...may, ...khoa })); await buoc('zoom sai mật khẩu', m('zoomget', { key: 'sai-khoa-12345' }));
+  await buoc('zoom để trống', z({})); await buoc('zoom thiếu ô', z({ sdkId: 'abcdefghij' })); await buoc('zoom khóa sai', z({ ...khoa, apiSec: 'sai-sai-sai' })); await buoc('zoom SDK sai', z({ ...khoa, sdkSec: 'sai-sai-sai', ...ph('99900011122', '99900011133') }));
+  await buoc('zoom thiếu phòng mới', z(khoa)); await buoc('zoom hai phòng trùng số', z({ ...khoa, ...ph('99900011122', '99900011122') })); await buoc('zoom phòng không thuộc tài khoản', m('roomset', { key: KEY, room: 'p1', num: '99900011122' }));
+  dungLa('zoom: các lần sai không ghi gì', (await kin()) === k0);
+  await buoc('zoom đổi phòng', m('roomset', { key: KEY, room: 'p1', num: '81234567890' })); await buoc('zoom đổi tài khoản', z({ ...khoa, ...ph('99900011122', '99900011133') })); await buoc('zoom xem sau khi đổi', m('zoomget', { key: KEY }));
+  { const k = await kin(); dungLa('zoom: khóa nằm trong bảng ở dạng mã hóa', !!k && !/secret|client|taikhoan|matma/.test(k), String(k).slice(0, 60)); }
+  await buoc('zoom quay lại', z({ undo: '1' })); await buoc('zoom xem sau khi quay lại', m('zoomget', { key: KEY }));
+  { await c.query("update mentor_rooms set zoom_keys = 'hong' where code = '*'"); const im = console.error; console.error = () => {}; const r = await moi(m('zoomget', { key: KEY })); console.error = im; dungLa('zoom: không giải mã được thì dùng biến môi trường, không sập', r.ok && r.zcf.sdk.st === 'ok', JSON.stringify(r)); }
+  await c.query("update mentor_rooms set zoom_keys = null where code = '*'"); Object.assign(process.env, truoc); Object.assign(cu.props, truocCu); delete cu.props.ZOOM_OLD; delete cu.goiMang; globalThis.fetch = mang;
+}
+
 /* ---------- Riêng máy chủ mới: chạy cùng lúc, dữ liệu nhạy cảm, nội dung xuất bản ---------- */
 const nhieu = (n, f) => Promise.all(Array.from({ length: n }, (_, i) => f(i)));
 await moi(m('live', { key: KEY, by: 'QT', cid: 'mayqt1', room: 'p1', on: '1' }));

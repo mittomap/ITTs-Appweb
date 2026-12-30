@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu d79343ff462cafcf */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu d1d2a06040f78b96 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -1298,14 +1298,6 @@
         ] }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "qtr-mute ml-auto text-[12.5px]", children: "Mật khẩu, kết nối" })
       ] }),
-      A.mq.roomsOff().length && A.mq.api() ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { children: [
-        noi(
-          A.mq.roomsOff().map((r, iK) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: r.name || r.id }, iK)),
-          ", "
-        ),
-        " chưa nối phòng Zoom nên học viên chưa thấy. ",
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "qtr-ra", style: css("display:inline-flex;justify-content:flex-start"), children: A.mq.roomsOff().map((r, iK) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: "qtr-btn sm", "data-a": "mqroomset", "data-room": r.id, children: chuoi`Nối phòng Zoom cho ${r.name || r.id}` }, iK)) })
-      ] }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "qtr-ra", style: css("justify-content:flex-start;flex-wrap:wrap"), children: [
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("label", { className: "vh", htmlFor: "mq-key", children: "Mật khẩu máy chủ" }),
         pwBox(/* @__PURE__ */ (0, import_jsx_runtime6.jsx)(O, { id: "mq-key", className: "qtr-in", type: "password", autoComplete: "off", placeholder: "Mật khẩu máy chủ", value: key }), "max-width:260px"),
@@ -1313,6 +1305,73 @@
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: "qtr-btn ghost", "data-a": "mqping", children: "Kiểm tra máy chủ" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "qtr-mute", children: "Mật khẩu này do người phụ trách kỹ thuật đặt ở máy chủ, chỉ lưu trên máy này để xem các phòng, mời Mentor ra và khóa, lưu tài khoản Mentor, cộng bù. Cài đặt khung giờ, phòng, thời lượng lượt tự gửi lên máy chủ khi mở trang này." })
+    ] });
+  }
+  function mqZoomCard() {
+    if (!A.mq.api() || !localStorage.getItem(A.mq.AKEY) || A.mq.net().err === "key")
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { className: "qtr-card", "data-tour-at": "mq-zoom", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { className: "m-0", children: "Phòng và tài khoản Zoom" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "qtr-mute mt-1.5", children: "Nhập mật khẩu máy chủ ở ô phía trên để xem và đổi phòng, đổi tài khoản Zoom." })
+      ] });
+    Qt.zoomTai();
+    const Z = Qt.ZCF, ban = Qt.zcfBusy;
+    const the = (mau, t) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "tag" + (mau ? " er-t-" + mau : ""), children: t });
+    const nut = (a, t, r, cls = "ghost") => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: chuoi`qtr-btn sm ${cls}`, "data-a": a, "data-room": r ? r.id : void 0, disabled: !!ban, "aria-label": r ? t + " " + r.name : void 0, children: t });
+    const hang = (ten, chi, tt, nuts) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
+      "li",
+      {
+        className: "grid grid-cols-[240px_minmax(0,1fr)_200px_160px] items-center gap-x-4 gap-y-1.5 border-0 border-t border-solid border-line py-3 max-1100:grid-cols-[minmax(0,1fr)_auto]",
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: ten }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "max-1100:order-3 max-1100:col-span-2", children: chi }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "max-1100:order-2", children: tt }),
+          nuts ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "qtr-ra justify-end max-1100:order-4 max-1100:col-span-2 max-1100:justify-start", children: nuts }) : null
+        ]
+      },
+      ten
+    );
+    const phong = (r) => hang(
+      r.name,
+      r.set ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+        "Số phòng ",
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "whitespace-nowrap", children: String(r.num).replace(/^(\d{3})(\d{3,4})(\d+)$/, "$1 $2 $3") }),
+        r.host ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "qtr-mute", children: "Chủ phòng: " + r.host }) : null,
+        r.on ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "qtr-mute", children: "Phòng này đang tắt" })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "qtr-mute", children: "Học viên chưa thấy phòng này" }),
+      !r.set ? the("", "Chưa nối") : r.acct === "other" ? the("red", "Không thuộc tài khoản này") : r.pwOk === false || !r.pw ? the("amb", r.pw ? "Mật mã khác trên Zoom" : "Chưa có mật mã") : r.acct === "ok" ? the("grn", "Đã nối") : the("", "Đã nhập, chưa kiểm được"),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+        nut("mqzroom", r.set ? "Đổi phòng" : "Nối phòng", r),
+        r.set ? nut("mqzgo", "Gỡ", r, "ghost danger") : null
+      ] })
+    );
+    const khoa = (ten, k, viec) => hang(
+      ten,
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+        k.set ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+          "Client ID ",
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "mono", children: k.id })
+        ] }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "qtr-mute", children: viec }),
+        k.miss && k.miss.length ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "qtr-mute [overflow-wrap:anywhere]", children: "Thiếu quyền: " + k.miss.join(", ") }) : null
+      ] }),
+      !k.set ? the("amb", "Chưa có khóa") : k.st === "bad" ? the("amb", "Zoom chưa nhận khóa") : k.miss && k.miss.length ? the("amb", "Thiếu quyền") : k.st === "ok" ? the("grn", "Zoom đã nhận") : the("", "Đã nhập, chưa kiểm được")
+    );
+    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { className: "qtr-card", "data-tour-at": "mq-zoom", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "flex flex-wrap items-center justify-between gap-2.5", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { className: "m-0", children: "Phòng và tài khoản Zoom" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "qtr-ra max-640:justify-start", children: [
+          Z && Z.old ? nut("mqzlui", "Quay lại cấu hình trước") : null,
+          nut("mqzxem", "Kiểm tra lại"),
+          Z ? nut("mqztk", Z.sdk.set || Z.api.set ? "Đổi tài khoản Zoom" : "Nhập khóa Zoom") : null
+        ] })
+      ] }),
+      ban ? qtrBusy(ban) : null,
+      Qt.zcfErr && !ban ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "mq-err", role: "alert", children: Qt.zcfErr }) : null,
+      Z ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("ul", { className: "m-0 mt-3 list-none p-0", children: [
+        Z.rooms.map(phong),
+        khoa("App Meeting SDK", Z.sdk, "Mở phòng Zoom ngay trong app"),
+        khoa("App Server-to-Server OAuth", Z.api, "Cho Mentor làm chủ phòng, tắt phòng chờ")
+      ] }) : null
     ] });
   }
   function mqWatch() {
@@ -1356,6 +1415,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "qtr-mute", children: "Mentor gặp học viên ở Cổng Mentor, còn trang này để bạn theo dõi. Nếu Mentor làm sai quy định, bạn bấm Mời ra và khóa." })
       ] }) }),
       mqServer(),
+      mqZoomCard(),
       iss ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("section", { className: "qtr-card mqh-held", role: "status", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: chuoi`${iss} sự cố Mentor báo chưa xử lý.` }),
         " ",
@@ -1584,13 +1644,12 @@
         demo ? " · bản demo" : ""
       ] })
     ] });
-    const zoom = demo && Qt.mqZ.st !== "on" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "mqh-zslot mqh-zdemo", children: cur ? cur.status === "in" ? zBe(cur, cur.name, "Đang trong phòng") : zBe(cur, cur.name, "Đang gọi vào phòng", 1) : zBe(null, "Chưa có học viên trong phòng", pz >= 0 ? A.mq.tx("hBreak", { s: bS }) : "Có học viên vào hàng, app đổ chuông và mở video ở đây") }) : Qt.mqZ.st === "on" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { id: "mq-zslot", className: chuoi`mqh-zslot${Qt.mqZ.ok ? " ok" : ""}`, children: Qt.mqZ.ok ? null : zBe(cur || null, cur ? cur.name : "Phòng Mentor", "Đang mở video", 1) }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center justify-between gap-2 flex-wrap mt-2", children: [
+    const zoomPhu = demo && Qt.mqZ.st !== "on" ? null : Qt.mqZ.st === "on" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center justify-between gap-2 flex-wrap", children: [
         Qt.mqZ.host ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "tag er-t-grn", children: "Bạn là chủ trì" }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "tag er-t-amb", children: "Bạn đang vào như người tham gia" }),
           " ",
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "qtr-mute", children: Qt.PORTAL ? "Báo quản trị kiểm tra kết nối phòng Mentor." : Qt.mqZ.why === "noapi" ? "Máy chủ chưa vào được vai chủ trì, kiểm tra khóa Zoom API." : Qt.mqZ.why || "" })
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "qtr-mute text-14 mr-auto", children: Qt.PORTAL ? "Báo quản trị kiểm tra kết nối phòng Mentor." : Qt.mqZ.why === "noapi" ? "Máy chủ chưa vào được vai chủ trì, kiểm tra khóa Zoom API." : Qt.mqZ.why || "" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "qtr-btn ghost sm", "data-a": "mqzleave", children: "Rời phòng Mentor" })
       ] }),
@@ -1609,35 +1668,32 @@
           /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { children: "Máy chủ chưa có khóa Zoom API nên chưa tự tắt được." })
         ] }) : null
       ] }) : null
-    ] }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("section", { className: chuoi`mqh-zslot mqh-zoff relative aspect-[16/9] min-h-90 p-0 max-640:aspect-[auto] max-640:min-h-0${pz >= 0 ? " pz" : ""}${Qt.mqZ.err ? " err" : ""}`, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: chuoi`mqh-zcall${Qt.mqZ.st === "joining" ? " wait" : ""}`, role: Qt.mqZ.st === "joining" ? "status" : void 0, children: [
-        Qt.mqZ.st === "joining" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "relative w-28 h-28 mb-3 grid place-items-center max-640:w-20 max-640:h-20", "aria-hidden": "true", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("i", { className: "mqh-zc-ring" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("i", { className: "mqh-zc-ring" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("i", { className: "mqh-zc-ring" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "mqh-zc-pic relative z-1 w-28 h-28 rounded-[50%] grid place-items-center text-[38px] font-bold tracking-[.5px] overflow-hidden bg-[#3A3E4A] text-[#F3F4F6] [box-shadow:0_0_0_4px_rgba(255,255,255,.06),0_10px_30px_rgba(0,0,0,.4)] max-640:w-20 max-640:h-20 max-640:text-28", children: zIni(A.mq.myName()) })
-        ] }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("b", { children: Qt.mqZ.err ? "Chưa mở được phòng Mentor" : Qt.mqZ.st === "joining" ? "Đang mở phòng Mentor" : "Phòng Mentor" }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { children: Qt.mqZ.err ? Qt.mqZ.err : Qt.mqZ.st === "joining" ? "Chờ một chút nhé" : pz >= 0 ? A.mq.tx("hBreak", { s: bS }) : next.length ? "Có học viên đang chờ, app đang mở phòng cho bạn." : "Có học viên vào hàng, app đổ chuông và tự mở phòng." }),
-        Qt.mqZ.st !== "joining" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "mqh-zrow flex items-center gap-y-2.5 gap-x-4 flex-wrap mt-3.5", children: Qt.mqZ.err ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { className: "qtr-btn pri", "data-a": "mqzopen", children: [
-            A.icon && A.icon.video ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_html5.Html, { h: A.icon.video(18) }) : null,
-            " Thử lại"
-          ] }),
-          Qt.PORTAL ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("a", { className: "qtr-btn ghost", href: Qt.secHref("missue"), children: "Báo sự cố" }) : null
-        ] }) : null }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "mqh-zc-bar", children: [
-          A.icon && A.icon.video ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_html5.Html, { h: A.icon.video(15) }) : null,
-          " ",
-          A.mq.roomLabel ? A.mq.roomLabel(r) : r.name || "Phòng Mentor"
-        ] })
-      ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "mqh-zdev", children: devLine })
-    ] });
+    ] }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "mqh-zdev", children: devLine });
+    const zoom = demo && Qt.mqZ.st !== "on" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "mqh-zslot mqh-zdemo", children: cur ? cur.status === "in" ? zBe(cur, cur.name, "Đang trong phòng") : zBe(cur, cur.name, "Đang gọi vào phòng", 1) : zBe(null, "Chưa có học viên trong phòng", pz >= 0 ? A.mq.tx("hBreak", { s: bS }) : "Có học viên vào hàng, app đổ chuông và mở video ở đây") }) : Qt.mqZ.st === "on" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { id: "mq-zslot", className: chuoi`mqh-zslot${Qt.mqZ.ok ? " ok" : ""}`, children: Qt.mqZ.ok ? null : zBe(cur || null, cur ? cur.name : "Phòng Mentor", "Đang mở video", 1) }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("section", { className: chuoi`mqh-zslot mqh-zoff relative aspect-[16/9] min-h-90 p-0 max-640:aspect-[auto] max-640:min-h-0${pz >= 0 ? " pz" : ""}${Qt.mqZ.err ? " err" : ""}`, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: chuoi`mqh-zcall${Qt.mqZ.st === "joining" ? " wait" : ""}`, role: Qt.mqZ.err ? "alert" : Qt.mqZ.st === "joining" ? "status" : void 0, children: [
+      Qt.mqZ.st === "joining" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "relative w-28 h-28 mb-3 grid place-items-center max-640:w-20 max-640:h-20", "aria-hidden": "true", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("i", { className: "mqh-zc-ring" }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("i", { className: "mqh-zc-ring" }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("i", { className: "mqh-zc-ring" }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "mqh-zc-pic relative z-1 w-28 h-28 rounded-[50%] grid place-items-center text-[38px] font-bold tracking-[.5px] overflow-hidden bg-[#3A3E4A] text-[#F3F4F6] [box-shadow:0_0_0_4px_rgba(255,255,255,.06),0_10px_30px_rgba(0,0,0,.4)] max-640:w-20 max-640:h-20 max-640:text-28", children: zIni(A.mq.myName()) })
+      ] }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("b", { children: Qt.mqZ.err ? "Chưa mở được phòng Mentor" : Qt.mqZ.st === "joining" ? "Đang mở phòng Mentor" : "Phòng Mentor" }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { children: Qt.mqZ.err ? (next.length ? chuoi`${next.length} học viên đang chờ, app chưa mời ai. ` : "") + Qt.mqZ.err : Qt.mqZ.st === "joining" ? next.length ? chuoi`${next.length} học viên đang chờ` : "Chờ một chút nhé" : pz >= 0 ? A.mq.tx("hBreak", { s: bS }) : next.length ? "Có học viên đang chờ, app đang mở phòng cho bạn." : "Có học viên vào hàng, app đổ chuông và tự mở phòng." }),
+      Qt.mqZ.st !== "joining" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "mqh-zrow flex items-center gap-y-2.5 gap-x-4 flex-wrap mt-3.5", children: Qt.mqZ.err ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { className: "qtr-btn pri", "data-a": "mqzopen", children: [
+          A.icon && A.icon.video ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_html5.Html, { h: A.icon.video(18) }) : null,
+          " Thử lại"
+        ] }),
+        Qt.PORTAL ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("a", { className: "qtr-btn ghost", href: Qt.secHref("missue"), children: "Báo sự cố" }) : null
+      ] }) : null }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "mqh-zc-bar", children: [
+        A.icon && A.icon.video ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_html5.Html, { h: A.icon.video(15) }) : null,
+        " ",
+        A.mq.roomLabel ? A.mq.roomLabel(r) : r.name || "Phòng Mentor"
+      ] })
+    ] }) });
     if (Qt.mqZ.st === "on") Qt.mqZAttach();
     setTimeout(() => {
-      const bb = document.querySelector(".mqc-bar");
-      if (bb) document.documentElement.style.setProperty("--mqbh", bb.offsetHeight + "px");
+      Qt.mqDoThanh();
       Qt.mqDock();
     }, 0);
     const { ppl, cm } = Qt.mqZkSync(r.id, cur);
@@ -1781,7 +1837,7 @@
     } else Qt.mqFrz = null;
     const goneLong = !!(cur && Qt.mqCurSt === "left" && Qt.mqGoneAt && now - Qt.mqGoneAt >= Qt.mqGoneWarn), gW = goneLong && Qt.mqGoneWait === cur.id;
     const goneBox = goneLong ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: chuoi`mqs-gone order-10 flex-[1_1_100%] flex items-center gap-3 flex-wrap px-3 py-2.5 rounded-12 bg-ambT text-ink${gW ? " wait" : ""}`, role: gW ? "status" : "alert", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "mqs-gone-ic flex-none w-8 h-8 rounded-[50%] grid place-items-center bg-card text-amb", "aria-hidden": "true", children: A.icon && A.icon[gW ? "timer" : "alert"] ? A.icon[gW ? "timer" : "alert"](18) : "!" }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "mqs-gone-ic flex-none w-8 h-8 rounded-[50%] grid place-items-center bg-card text-amb", "aria-hidden": "true", children: A.icon && A.icon[gW ? "timer" : "alert"] ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_html5.Html, { h: A.icon[gW ? "timer" : "alert"](18) }) : "!" }),
       /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "flex-[1_1_220px] min-w-0 flex flex-col gap-0.25 [&_b]:text-15 [&_small]:text-13 [&_small]:text-mute", children: [
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("b", { children: A.mq.tx(gW ? "goneWaitT" : "goneT", { name: Qt.mqNm(cur.name) }) }),
         /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("small", { children: [
@@ -1873,14 +1929,13 @@
         }, 0);
       }
     } else Qt.mqIdleAt = 0;
-    const ring = need ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "mqc-ring", role: "alert", children: [
+    const ring = need && !Qt.mqZ.st && !Qt.mqZ.err ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "mqc-ring", role: "alert", children: [
       A.icon && A.icon.bell ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_html5.Html, { h: A.icon.bell(20) }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("b", { children: chuoi`${next.length} học viên đang chờ.` }),
-        " ",
-        Qt.mqZ.err ? "Phòng Mentor chưa mở được nên app chưa mời ai." : "App đang mở phòng Mentor cho bạn."
+        " App đang mở phòng Mentor cho bạn."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "qtr-btn pri", "data-a": "mqzopen", disabled: !!Qt.mqZ.st, children: Qt.mqZ.st ? "Đang mở…" : Qt.mqZ.err ? "Thử lại" : "Vào phòng Mentor" })
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "qtr-btn pri", "data-a": "mqzopen", children: "Vào phòng Mentor" })
     ] }) : null;
     const snd = !demo && Qt.mqSnd === "block" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "mqc-ring snd", role: "alert", children: [
       A.icon && A.icon.bell ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_html5.Html, { h: A.icon.bell(20) }) : null,
@@ -1920,7 +1975,7 @@
         A.mq.tx("bDoneBreak", { s: bS })
       ] })
     ] });
-    const bar = /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "mqc-bar sticky top-0 z-20 flex items-center gap-4 flex-wrap mx-0 mt-2 mb-0 px-4 py-3 border border-line rounded-16 bg-card [box-shadow:0_6px_24px_rgba(18,21,28,.06)] max-900:static", "data-tour-at": "mqh-room", children: [
+    const bar = /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: chuoi`mqc-bar sticky top-0 z-20 flex items-center gap-4 flex-wrap m-0 px-4 py-3 border border-line rounded-16 bg-card [box-shadow:0_6px_24px_rgba(18,21,28,.06)] max-900:static${cur && ok ? " co-luot" : ""}`, "data-tour-at": "mqh-room", children: [
       /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "mqc-id flex items-center gap-2.5 min-w-0 flex-[1_1_220px]", children: [
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "mp-av", "aria-hidden": "true", children: Qt.mpInit(L.by) }),
         /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "mqc-rn flex flex-col min-w-0", children: [
@@ -2041,7 +2096,7 @@
       const Ly = A.mq.liveBy(y.id), n = wait.filter((e) => e.want === y.id).length;
       return `${A.mq.roomLabel(y)}: ${Ly ? Ly.by : "chưa có Mentor"}${n ? " · " + n + " chờ" : ""}`;
     }).join(" · ");
-    const qstrip = /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: chuoi`mqs-qs sticky top-[calc(var(--mqbh,88px)_+_8px)] z-15 border border-line rounded-14 bg-card px-3 py-2 [box-shadow:0_6px_18px_rgba(18,21,28,.06)] max-900:top-2${Qt.mqQOpen ? " open" : ""}${next.length ? " has" : ""}`, "data-tour-at": "mqh-next", children: [
+    const qstrip = /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: chuoi`mqs-qs border border-line rounded-16 bg-card px-4 py-2 [box-shadow:0_6px_18px_rgba(18,21,28,.06)]${Qt.mqQOpen ? " open" : ""}${next.length ? " has" : ""}`, "data-tour-at": "mqh-next", children: [
       /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-center gap-3 flex-wrap min-h-9 max-640:gap-2", children: [
         next.length || cur ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "inline-flex items-center gap-1.5 whitespace-nowrap", children: [
           /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("b", { children: "Hàng chờ" }),
@@ -2115,10 +2170,7 @@
         children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("i", {})
       }
     );
-    const idle = !demo && !cur && !next.length && !zIn ? pz >= 0 ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "mqc-ring idle pz", role: "status", children: [
-      A.icon && A.icon.timer ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_html5.Html, { h: A.icon.timer(20) }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: A.mq.tx("hBreak", { s: bS }) })
-    ] }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "mqc-ring idle", role: "status", children: [
+    const idle = !demo && !cur && !next.length && !zIn && pz < 0 ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "mqc-ring idle", role: "status", children: [
       A.icon && A.icon.check ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_html5.Html, { h: A.icon.check(20) }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("b", { children: "Bạn đang trực." }),
@@ -2126,36 +2178,33 @@
         A.mq.tx("mOnDuty")
       ] })
     ] }) : null;
-    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-      bar,
-      snd,
-      ring,
-      idle,
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex gap-5.5 items-start mt-4 max-900:flex-col", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "mqs-main flex-[1_1_auto] min-w-0 max-900:static max-900:w-full", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "mqh-z flex flex-col gap-3 min-w-0", "data-tour-at": "mqh-zoom", children: [
-            qstrip,
-            zoom,
-            ctl
-          ] }),
-          sx ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: chuoi`qtr-card mqs-notec mt-3.5 mqs-v mqs-v-${vk}`, "data-tour-at": "mqh-note", children: [
-            idh(sx, 1),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_react4.Fragment, { children: mqStudent(sx, "", "form") }, sx.id)
-          ] }) : null
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("aside", { className: "mqs-side relative flex-[0_0_var(--mqsw,400px)] w-[var(--mqsw,400px)] min-w-0 flex flex-col gap-4 max-900:[flex-basis:auto] max-900:w-full", children: [
-          grip,
-          wcol ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-            wcol,
-            sx ? scol : null,
-            qcol
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-            qcol,
-            sx ? scol : null
-          ] })
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_jsx_runtime7.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex gap-5.5 items-start max-900:flex-col", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "mqs-main flex-[1_1_auto] min-w-0 flex flex-col gap-3 max-900:w-full", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "mqh-z min-w-0", "data-tour-at": "mqh-zoom", children: zoom }),
+        snd,
+        ring,
+        bar,
+        idle,
+        qstrip,
+        zoomPhu ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("section", { className: "border border-line rounded-16 bg-card px-4 py-2.5", children: zoomPhu }) : null,
+        ctl,
+        sx ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: chuoi`qtr-card mqs-notec m-0 mqs-v mqs-v-${vk}`, "data-tour-at": "mqh-note", children: [
+          idh(sx, 1),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_react4.Fragment, { children: mqStudent(sx, "", "form") }, sx.id)
+        ] }) : null
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("aside", { className: "mqs-side relative flex-[0_0_var(--mqsw,400px)] w-[var(--mqsw,400px)] min-w-0 flex flex-col gap-4 max-900:[flex-basis:auto] max-900:w-full", children: [
+        grip,
+        wcol ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+          wcol,
+          sx ? scol : null,
+          qcol
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+          qcol,
+          sx ? scol : null
         ] })
       ] })
-    ] });
+    ] }) });
   }
   function mqSaveBtn(e, D) {
     return !Qt.mqLive(e) ? D.dirty || !e.noteAt ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
@@ -2556,17 +2605,18 @@
     if (Qt.PORTAL) Qt.mpLoad();
     const iss = !Qt.PORTAL ? Qt.TEAMISS.filter((x) => x.st !== "done").length : 0;
     return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: chuoi`mq-all${Qt.mqMsg() ? chuoi` msg${A.mq.hb() ? " duty" : ""}` : ""}`, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "qtr-ph mb-1", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: chuoi`qtr-ph mb-1${A.mq.hb() && !Qt.mqMsg() ? " vh" : ""}`, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h1", { children: Qt.mqMsg() ? "Tin nhắn hỏi" : "Điều hành buổi" }),
         Qt.mqMsg() ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "qtr-mute", children: "Câu hỏi học viên nhắn. Bạn trả lời xong, học viên thấy ngay trong app." }) : null
       ] }) }),
-      Qt.PORTAL ? mpConn() : mqServer(),
+      !Qt.PORTAL ? mqServer() : A.mq.hb() ? null : mpConn(),
       iss ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("section", { className: "qtr-card mqh-held", role: "status", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("b", { children: chuoi`${iss} sự cố Mentor báo chưa xử lý.` }),
         " ",
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("a", { href: Qt.secHref("mtiss"), children: "Xem ở Sự cố Mentor báo" })
       ] }) }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "mqh-wrap", children: host }),
+      Qt.PORTAL && A.mq.hb() ? mpConn() : null,
       /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "mq-askg", children: [
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h2", { className: "qtr-h2 text-18 mx-0 mt-5.5 mb-2.5 mq-asks-h scroll-mt-6", children: "Tin nhắn hỏi Mentor" }),
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "qtr-chips", role: "group", "aria-label": "Lọc câu hỏi", children: [
@@ -3171,7 +3221,7 @@
     const h = Kh.K.link(u), t = Kh.K.ten(u);
     return h ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("a", { href: h, children: t }) : /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_jsx_runtime9.Fragment, { children: t });
   };
-  function noi2() {
+  function noi3() {
     const K = Kh.K;
     if (K.st === "khoa")
       return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
@@ -3189,7 +3239,7 @@
   function khoXuat() {
     const L = Kh.K.nhap().map((x) => ({ x, t: Kh.K.ten(x.u) })).sort((a, b) => a.t.localeCompare(b.t, "vi", { numeric: true })).map((y) => y.x);
     return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
-      noi2(),
+      noi3(),
       L.length ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { style: css("margin-top:14px"), children: "Bài học, đề đang có nháp" }),
         /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Bang, { cot: ["Xuất bản", "Mục", "Người sửa", ""], children: L.map((x) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
@@ -3249,7 +3299,7 @@
           n ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("a", { className: "qtr-btn pri", href: Qt.secHref("publish"), children: chuoi`Xuất bản ${n} nháp` }) : null
         ] })
       ] }),
-      noi2(),
+      noi3(),
       X.err ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(Note, { nhac: true, children: [
         Kh.loi(X.err),
         " ",

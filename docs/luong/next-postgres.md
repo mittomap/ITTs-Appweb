@@ -113,6 +113,7 @@ Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src
 | `man/hoi-mentor/*` | Hỏi Mentor: `HoiMentor.tsx` ráp trang, `Phong.tsx` khối phòng, `The.tsx` thẻ theo trạng thái, `OCauHoi.tsx` ô ghi câu hỏi, `TrongPhong.tsx` trong phòng và cột công cụ, `LichSu.tsx`. Việc của nút và theo dõi lượt mỗi giây: `may.ts`; vào, giữ, rời Zoom: `phong-zoom.ts`; ghi chú riêng của học viên: `ghi-chu.ts`. Luật hàng chờ ở `src/js/mentorq.js`, hộp Hỏi Mentor câu này ở `src/js/views/mentor.js` |
 | `man/nen/thanh-ghim.tsx` | Thanh phần thi, số câu đứng yên, dùng chung Thi thử và Luyện tập |
 | `man/nen/khung-de.tsx` | Khung màn làm đề, dùng chung Thi thử và Luyện tập (docs/10 mục 70) |
+| `man/thi-thu/nghe-do.ts` | Nhớ đoạn nghe dở đang tới giây nào để nghe tiếp sau khi tải lại trang, mất mạng (đề VSTEP và đề nhiều phần dùng chung; kiểm `nghe-do-test.js`) |
 | `man/nen/may.tsx`, `lam-bai.tsx` | Màn có đồng hồ, ghi âm, nghe: việc chạy ngoài React nằm trong một "máy" (lớp `May`), màn chỉ đọc máy mà vẽ. `ve()` vẽ lại cả bài, `nhip()` chỉ vẽ lại đồng hồ hay số câu đã làm. Mảnh chung của phòng thi: thanh đầu bài, phương án, ô nghe, bài mẫu, câu nói |
 | `man/bai-hoc/*` | Màn học một bài: `BaiHoc.tsx` ráp trang, `ThanhTren.tsx` thanh trên và dãy số câu, `MucLuc.tsx` cột bài, `CauHoi.tsx` thẻ câu hỏi, `ThanCau.tsx` thân câu theo từng dạng, `PhanHoi.tsx` hàng nút và nhận xét, `HetPhan.tsx`, `CuoiBai.tsx`. Đang ở câu nào, chấm, lưu, làm lại, bấm giờ, ghi âm: `may.ts` (`MayBaiHoc`), kiểu dữ liệu `kieu.ts`. Các dạng câu của `qt.js` và trình phát video tương tác `src/js/views/tvideo.js` vẫn tự vẽ trong khung React chừa sẵn. Chọn mẹo: `src/js/views/lesson.js` |
 | `man/luyen-tap/*` | Danh sách đề (`LuyenTap.tsx`, thẻ đề `the-de.tsx`), làm một đề (`MotDe.tsx`, `CauDe.tsx`, máy `may.ts`), đề Tổng hợp (`TongHop.tsx`, `mayTongHop.ts`), Luyện nhanh và luyện theo dạng (`LuyenNhanh.tsx`, chọn câu ở `qbank.js`), Sổ câu sai của đề (`SoCauSaiDe.tsx`, ghi câu ở `wbook.js`). Bài làm dở, bài đã nộp: `src/js/views/practice.js`, `mix.js` |
@@ -217,6 +218,8 @@ Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `sc
 **Database phiên bản 20 (30/12/2026):** `020_quan_ly_hoc_vien.sql` thêm trạng thái `revoked` cho `orders.status` (mỗi lần thu hồi gói là một đơn 0 đồng) và ba cột `accounts.locked_at`, `lock_reason`, `locked_by` (tạm khóa). Mã: `hoc-vien.ts`, `tai-khoan.ts`. Chưa chạy trên Vercel, tự chạy ở lần đồng bộ tới, xong thì thêm dấu vào `DAU`.
 
 **Database phiên bản 19 (30/12/2026):** `019_quyen_mentor.sql` thêm `mentor_sessions.account_id`, `mentor_questions.account_id`, `orders.opened_at`, và ghi `orders.account_id` cho cả đơn mua, để máy chủ tự kiểm gói Mentor (`quyen-mentor.ts`, luật ở `hoi-mentor.md`). Chưa chạy trên Vercel, tự chạy ở lần đồng bộ tới, xong thì thêm dấu vào `DAU`.
+
+**Database phiên bản 21 (30/12/2026):** `021_khoa_zoom.sql` thêm `mentor_rooms.zoom_keys` (dòng code `*`), 5 khóa Zoom và bộ cấu hình trước đó, mã hóa bằng DATA_KEY, để đổi được trong admin. Chưa chạy trên Vercel, tự chạy ở lần đồng bộ tới. Sơ đồ database tô nền vàng các cột Vercel chưa có: đồng bộ xong thì sửa `TREN_VERCEL` ở `docs/so-do-database/mo-ta.mjs` thành số bản vừa chạy rồi `npm run so-do`.
 
 ## Đề từng kỳ thi (phiên bản 17, 28/12/2026)
 

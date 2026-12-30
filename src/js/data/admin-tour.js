@@ -14,7 +14,7 @@
   /* 16/12/2026 gộp admin Mentor: các bước này đã bỏ (admin không vào trực nữa), bản tour đã lưu trong admin cũng bỏ theo; bước RESET lấy lại chữ mới */
   A.ADMIN_TOUR_GONE = ['main:m-mteam', 'main:m-guide', 'main:m-sotay', 'main:dash-stats', 'main:m-courses', 'main:m-consults', 'main:m-mentorq', 'main:m-RULES', 'main:preview', 'main:dash-draft', 'mentorq:mqh-zoom', 'mentorq:mqh-shift', 'mentorq:mqh-rooms', 'mentorq:mqh-room', 'mentorq:mqh-next', 'mentorq:mqh-today', 'mentorq:mqh-student', 'mentorq:mqh-note', 'mentorq:mqh-ctl', 'mentorq:mqh-dev', 'mentorq:mq-wait', 'mentorq:mq-asks'];
   A.ADMIN_TOUR_RESET = ['mentorq:mq-server'];
-  A.ADMIN_TOUR_NEW = ['baitap', 'courses', 'course', 'modhub', 'mtiss', 'demo', 'edit:tabs', 'tourcfg:tabs', 'mteam', 'mentorq', 'mentorq:mq-server', 'mentorq:mq-turns', 'mentorq:mq-rooms', 'mentorcfg'];
+  A.ADMIN_TOUR_NEW = ['baitap', 'courses', 'course', 'modhub', 'mtiss', 'demo', 'edit:tabs', 'tourcfg:tabs', 'mteam', 'mentorq', 'mentorq:mq-server', 'mentorq:mq-zoom', 'mentorq:mq-turns', 'mentorq:mq-rooms', 'mentorcfg'];
   A.ADMIN_TOUR = [
     /* Tour chính: Tổng quan */
     S('main', 'center', 'Chào bạn, đây là trang quản trị', 'Mình chỉ nhanh 5 chỗ bạn dùng nhiều nhất nhé. Các trang khác có hướng dẫn riêng khi bạn mở lần đầu.', 'hi'),
@@ -129,7 +129,8 @@
     S('mteam', 'mt-list', 'Danh sách Mentor', 'Mỗi Mentor có một thẻ, gồm tên học viên nhìn thấy và mã đăng nhập. Khi Mentor nghỉ, bạn chọn Tạm khóa rồi bấm Lưu thay đổi.'),
     S('mteam', 'mt-code', 'Mã đăng nhập', 'Khi bạn bấm Tạo mã đăng nhập, app hiện mã và link để gửi cho Mentor. Bạn không xem lại mã được về sau. Nếu Mentor quên, bạn tạo mã mới và mã cũ sẽ ngừng dùng được ngay.', 'think'),
     S('mtiss', 'mt-issues', 'Sự cố Mentor báo', 'Khi Mentor báo sự cố ở Cổng Mentor, sự cố hiện ở đây kèm số đỏ trên menu. Xử lý xong, bạn bấm Đã xử lý. Sự cố cũ vẫn xem lại và mở lại được ở cuối trang.', 'hi'),
-    S('mentorq', 'mq-server', 'Mới: Nối máy chủ và Zoom', 'Ô này cho biết máy chủ đã kết nối chưa và Zoom đã sẵn sàng chưa. Bạn nhập mật khẩu máy chủ một lần trên máy này để xem các phòng, lưu tài khoản Mentor và cộng bù. Nếu một phòng chưa có Zoom, bạn bấm Nối phòng Zoom rồi dán số phòng, mật mã và link.', 'hi'),
+    S('mentorq', 'mq-server', 'Mới: Nối máy chủ và Zoom', 'Ô này cho biết máy chủ đã kết nối chưa và Zoom đã sẵn sàng chưa. Bạn nhập mật khẩu máy chủ một lần trên máy này để xem các phòng, lưu tài khoản Mentor và cộng bù.', 'hi'),
+    S('mentorq', 'mq-zoom', 'Mới: phòng và tài khoản Zoom', 'Bạn đổi phòng Zoom hoặc đổi cả tài khoản Zoom ngay tại đây. Dán lời mời Zoom vào ô đầu, app tự tách số phòng, mật mã và link. Máy chủ hỏi Zoom trước rồi mới lưu, đổi nhầm thì bấm Quay lại cấu hình trước.', 'think'),
     S('mentorq', 'mq-rooms', 'Mới: Mentor đang trực', 'Mỗi phòng có một dòng, ghi Mentor nào đang trực và đang làm gì. Nếu Mentor làm sai quy định, bạn bấm Mời ra và khóa. Mentor sẽ rời phòng ngay, học viên trở về đầu hàng chờ và tài khoản bị tạm khóa. Bạn mở lại ở thẻ Tài khoản.', 'think'),
     S('mentorq', 'mq-turns', 'Mới: lượt đã gặp và cộng bù', 'Với Mentor theo ngày, lượt đầu tiên trong ngày trừ 1 ngày. Nếu có sai sót như video lỗi, Mentor vắng hay trừ nhầm, bạn bấm Cộng bù và ghi lý do. Học viên được cộng lại ngày và thấy lý do trong app.', 'ok'),
     S('mentorcfg', 'mq-cfg', 'Mới: cài đặt Hỏi Mentor', 'Ở đây bạn sửa chữ trên nút Hỏi Mentor câu này (qBtn), gợi ý trong ô hỏi nhanh (qPh), lời mời mua gói (qBuy), số câu hỏi thử (freeAsks), hạn dùng ngày Mentor (validMonths), thời lượng mỗi lượt, số giây chờ và số lần gọi.', 'think'),
@@ -305,12 +306,12 @@
     'mqh-ctl': { name: 'Điều hành buổi: người trong phòng Mentor', duty: 1 },
     'mqh-room': { name: 'Điều hành buổi: thanh điều khiển', duty: 1 },
     'mqh-student': { name: 'Điều hành buổi: hồ sơ và ghi chú học viên', duty: 1 },
-    'mqh-next': { name: 'Điều hành buổi: dải Hàng chờ trên video', duty: 1 },
+    'mqh-next': { name: 'Điều hành buổi: dải Hàng chờ dưới video', duty: 1 },
     'mqh-today': { name: 'Điều hành buổi: thẻ Hôm nay', duty: 1 },
     'mqh-queue': { name: 'Điều hành buổi: thẻ Hàng chờ ở cột phải (khi có người chờ)', duty: 1 },
     'mqh-note': { name: 'Điều hành buổi: ghi chú lượt dưới khung video', duty: 1 },
     'mq-wait': { name: 'Điều hành buổi: bảng người đang chờ' },
-    'mq-server': { name: 'Điều hành buổi: máy chủ, Zoom, mật khẩu máy chủ' },
+    'mq-server': { name: 'Điều hành buổi: máy chủ, Zoom, mật khẩu máy chủ' }, 'mq-zoom': { name: 'Mentor đang trực: phòng và tài khoản Zoom' },
     'mq-turns': { name: 'Điều hành buổi: lượt đã gặp và cộng bù' },
     'mq-rooms': { name: 'Mentor › Đang trực: các phòng, mời ra và khóa' },
     'mq-sum': { name: 'Mentor › Đang trực: số người chờ, câu hỏi chờ' },
@@ -373,9 +374,9 @@
     S('main', 'mp-user', 'Tài khoản', 'Tên bạn trực, cũng là tên học viên thấy. Dùng máy chung thì bấm Đăng xuất khi xong ca.', 'win'),
     S('mpq', 'mq-server', 'Kết nối', 'Cho biết cổng đã nối máy chủ và Zoom sẵn sàng chưa. Zoom chưa sẵn sàng thì báo quản trị ở mục Báo sự cố.'),
     S('mpq', 'mqh-shift', 'Vào trực', 'Bấm Vào trực: app tự chọn phòng còn trống (Phòng 1 trước). Các phòng đều có Mentor thì chờ phòng trống. Học viên thấy bạn theo tên tài khoản. Gần hết giờ trực app báo trước; hết giờ mà phòng rảnh, hoặc đóng trang quá 3 phút, thì ca tự kết thúc.'),
-    S('mpq', 'mqh-zoom', 'Phòng Mentor ngay trong trang', 'Vào trực rồi cứ để trang mở, hàng trống thì chưa cần vào phòng. Có học viên vào hàng, app đổ chuông, phát câu gọi thầy và tự mở phòng Mentor ngay ở đây (bạn là chủ trì); học viên chỉ được gọi khi phòng đã mở xong. Người lạ bị mời ra sau 20 giây. Chưa có video thì khung là màn gọi: ảnh tròn, tên, dòng trạng thái; mở phòng lỗi thì báo ngay trong khung kèm nút Thử lại. Cuộn xuống thì video thu nhỏ nổi ở góc: kéo thanh trên để dời, kéo góc hoặc cạnh để phóng to thu nhỏ, bấm Về khung để quay lại.'),
+    S('mpq', 'mqh-zoom', 'Phòng Mentor ở đầu trang', 'Các nút Mời người kế tiếp, Tạm nghỉ, Kết thúc ca nằm ngay dưới khung này. Vào trực rồi cứ để trang mở, hàng trống thì chưa cần vào phòng. Có học viên vào hàng, app đổ chuông, phát câu gọi thầy và tự mở phòng Mentor ngay ở đây (bạn là chủ trì); học viên chỉ được gọi khi phòng đã mở xong. Người lạ bị mời ra sau 20 giây. Chưa có video thì khung là màn gọi: ảnh tròn, tên, dòng trạng thái; mở phòng lỗi thì báo ngay trong khung kèm nút Thử lại. Cuộn xuống thì video thu nhỏ nổi ở góc: kéo thanh trên để dời, kéo góc hoặc cạnh để phóng to thu nhỏ, bấm Về khung để quay lại.'),
     S('mpq', 'mqh-student', 'Học viên đang xem', 'Chỉ để đọc, liếc là thấy: câu hỏi và bài đính kèm, khóa đang học, tỷ lệ đậu, điểm các bài gần đây, dạng câu yếu trước và các lượt đã gặp trước. Tên và trạng thái của người đang xem nằm ở đầu thẻ Ghi chú dưới video.', 'think'),
-    S('mpq', 'mqh-next', 'Dải Hàng chờ', 'Dải gọn ngay trên khung video: số người chờ, người kế tiếp, số phút chờ. Nhãn vàng "tin nhắn hỏi chờ trả lời" đưa bạn tới bảng trả lời, menu Tin nhắn hỏi cũng mở bảng này. Số đỏ trên menu Điều hành buổi là người đang chờ phòng bạn. Có người chờ thì danh sách đủ nằm ở thẻ Hàng chờ đầu cột phải.', 'think'),
+    S('mpq', 'mqh-next', 'Dải Hàng chờ', 'Dải gọn dưới thanh điều khiển: số người chờ, người kế tiếp, số phút chờ. Nhãn vàng "tin nhắn hỏi chờ trả lời" đưa bạn tới bảng trả lời, menu Tin nhắn hỏi cũng mở bảng này. Số đỏ trên menu Điều hành buổi là người đang chờ phòng bạn. Có người chờ thì danh sách đủ nằm ở thẻ Hàng chờ đầu cột phải.', 'think'),
     S('mpq', 'mqh-queue', 'Thẻ Hàng chờ', 'Đang gặp học viên hoặc có người chờ thì thẻ này đứng đầu cột phải: dòng đầu là học viên đang trong phòng (bấm để về hồ sơ người đó), dưới là người chờ với số phút chờ, đã gặp mấy lần, câu hỏi gửi trước. Không còn học viên nào thì thẻ tự ẩn và Hôm nay trở lại đầu cột.'),
     S('mpq', 'mqh-today', 'Hôm nay', 'Các lượt bạn đã gặp xong trong ngày (khi đang gặp hoặc có người chờ, thẻ này xuống cuối cột). Bấm một tên để mở lại hồ sơ, sửa ghi chú hay giao bài, rồi bấm Về để quay lại người đang gặp.', 'think'),
     S('mpq', 'mqh-note', 'Ghi chú lượt', 'Chấm mức hiểu bài, gắn nhãn, viết Ghi chú riêng (chỉ bạn thấy) hoặc Lời dặn học viên (hiện trong app), giao bài luyện và gửi tài liệu. Đầu thẻ xanh dương kèm nút Về nghĩa là bạn đang ghi cho lượt cũ, không phải người trong video. Lượt đang diễn ra tự lưu; bài luyện chỉ đi khi bấm Giao bài.', 'think'),

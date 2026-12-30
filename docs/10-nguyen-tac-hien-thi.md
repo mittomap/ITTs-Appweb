@@ -799,7 +799,8 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 - **Chân thẻ đứng yên ở đáy màn:** Quay lại bên trái, việc chính bên phải. Còn phần sau thì việc chính là Phần tiếp, Nộp bài nhẹ hơn.
 - **Thi thử giống phòng thi:** đoạn nghe VSTEP phát một lần, không dừng giữa chừng; không có bé nổi; không gợi ý.
 - **Điện thoại, máy tính bảng:** một cột. Bảng nghe thành một hàng gọn đứng yên; bài đọc, đề viết và phần làm là hai thẻ chuyển qua lại.
-- Kiểm: `scripts/khung-de-test.js`, `ghim-test.js`, `cuon-test.js`.
+- Đoạn nghe thi thử bị ngắt (tải lại trang, rời trang, mất mạng): nút nghe mở lại, ghi rõ bị ngắt, bấm là nghe tiếp từ giây đang dở. Không mất lượt, không cho nghe lại từ đầu, kỳ thi nào cũng vậy (`next/man/thi-thu/nghe-do.ts`).
+- Kiểm: `scripts/khung-de-test.js`, `nghe-do-test.js`, `ghim-test.js`, `cuon-test.js`.
 
 ## 71. Màn tư vấn, màn giá phải vừa một khung hình (30/12/2026, anh: "các form tư vấn lộ trình quá bựa không có UX-UI trong 1 khung hình, hãy fit cho nó padding và kích cỡ nó khớp tỉ lệ 100% của màn hình bao gồm cả mobile")
 

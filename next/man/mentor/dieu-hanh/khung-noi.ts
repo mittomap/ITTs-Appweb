@@ -158,6 +158,16 @@ export const mqDkUnpad = () => {
   de.classList.remove('mq-docked');
   de.style.removeProperty('--mqdkpad');
 };
+/* Chiều cao thanh điều khiển cho khung phòng tính theo (--mqbh). Trừ khối báo trong thanh (học viên vắng, sắp hết ca) để khung không giật giữa cuộc gọi */
+export const mqDoThanh = () => {
+  const b = document.querySelector<HTMLElement>('.mqc-bar');
+  if (!b) return;
+  let h = b.offsetHeight;
+  b.querySelectorAll<HTMLElement>('.mqs-gone').forEach((x) => {
+    h -= x.offsetHeight + 12;
+  });
+  document.documentElement.style.setProperty('--mqbh', h + 'px');
+};
 export function mqDock(force?: boolean) {
   const el = S.mqZ.el,
     s = document.getElementById('mq-zslot');
@@ -173,7 +183,8 @@ export function mqDock(force?: boolean) {
   let on = false;
   if (S.mqZ.st === 'on' && s && el.parentNode === s && K.route === 'mentorq') {
     const r = s.getBoundingClientRect(),
-      bb = document.querySelector<any>('.mqc-bar'),
+      /* thanh điều khiển nằm dưới khung nên chỉ tính phần thanh trên cùng của trang che mất */
+      bb = document.querySelector<any>('.qtr-top'),
       top = bb ? Math.max(0, bb.getBoundingClientRect().bottom) : 0;
     on = r.bottom < top + (was ? 140 : 100);
   }
@@ -254,7 +265,10 @@ export function batDau() {
     },
     { passive: true },
   );
-  addEventListener('resize', () => mqDock(true));
+  addEventListener('resize', () => {
+    mqDoThanh();
+    mqDock(true);
+  });
   setInterval(() => {
     if (S.mqZ.el || S.mqDockH || S.mqDockBar || document.documentElement.classList.contains('mq-docked')) mqDock();
   }, 1000);

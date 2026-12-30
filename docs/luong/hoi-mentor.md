@@ -51,9 +51,16 @@ Giá và gói Mentor (`A.MENTOR_UNITS` theo ngày, tháng; Mentor theo ngày và
 | `dieu-hanh/ca-truc.ts`, `nhip.ts`, `tieng.ts` | Vào trực, kết thúc ca (`mqGoLive`, `mqEndShift`); hỏi máy chủ mỗi giây; chuông gọi Mentor |
 | `dieu-hanh/ghi-chu.ts` | Ghi chú lượt, nháp gõ dở, giao bài (`mqNoteSave`, `mqNdKeep`) |
 | `dieu-hanh/cong.ts`, `doi-ngu.ts`, `cai-dat.ts` | Đăng nhập Cổng Mentor; Tài khoản Mentor; gửi cài đặt lên máy chủ (`mqCfgSync`) |
+| `dieu-hanh/zoom-cau-hinh.ts` | Đổi phòng, đổi tài khoản Zoom trong admin: hộp nhập, tách lời mời Zoom, gửi `roomset`, `zoomset`. Thẻ vẽ ở `next/man/quan-tri/mentor-admin.tsx` `mqZoomCard`. Luật và chỗ giữ khóa: mục Cấu hình Zoom |
 | `dieu-hanh/bam.ts`, `go.ts` | Việc của nút (`data-a` bắt đầu bằng mq, mp, mt) và ô gõ |
 
 Thêm nút mới cho Mentor: đặt `data-a` bắt đầu bằng `mq`, `mp` hoặc `mt`, viết việc ở `bam.ts`. Thêm biến: khai ở `S`, màn React đọc được ngay qua `A.qtr`. Đặt tên biến trong hàm khác `S`, `K`, `A`.
+
+## Cấu hình Zoom (admin › Mentor › Đang trực, 30/12/2026)
+
+- Khóa nằm ở máy chủ: bản Google Sheet là Script Properties `ZOOM_*`, `ROOM_<phòng>`; bản Next là `mentor_rooms.zoom_keys` (mã hóa bằng DATA_KEY, chưa đổi trong admin lần nào thì dùng biến môi trường). Hai bên không chung khóa: chuyển sang bản Next thì nhập lại khóa một lần hoặc đặt biến môi trường.
+- Luật ở `mqZoomSet`, `mqZoomGo`, `mqZoomLui`, `mqZoomXem` của `mentor.gs` và `mentor.ts`, sửa một bên thì sửa bên kia; so hai bên ở `next/scripts/kiem-api.mjs`, bấm thử ở `scripts/zoom-cau-hinh-test.js`.
+- Không bao giờ trả Secret, mật mã phòng về trình duyệt. Thêm việc mới đụng khóa thì thêm vào danh sách cấm của Mentor (`MQ_ADM_ACT` và dòng ngay dưới) và `VIEC` ở `test/tich-hop/may-chu.test.mjs`.
 
 ## Docs và test
 
@@ -61,6 +68,7 @@ Thêm nút mới cho Mentor: đặt `data-a` bắt đầu bằng `mq`, `mp` ho�
 - Chuông, câu gọi: `chuong.ts`, `bao-luot.ts` (`tabRing`, `dangVao`, `stopRing`), Cổng Mentor `dieu-hanh/tieng.ts` (`mqHush`). Chỉ một tab kêu, bấm Vào phòng là im ở mọi tab, mọi máy.
 - Trong app, phía học viên chỉ nói có phòng đang mở hay không, không nói ca trực (anh 24/12/2026). Riêng khối giới thiệu Cách gặp Mentor ở Học phí, Mua thêm và web thì ghi giờ trực, số phút mỗi lượt (anh 30/12/2026).
 - `node scripts/mentor-noi-test.js` (máy chủ chậm, mất mạng, thứ tự khối trên trang, chuông ở nhiều tab và hai máy, mã đăng nhập không mất khi màn vẽ lại, mất mạng không gọi dồn dập, ~2 phút).
+- `node scripts/dieu-hanh-test.js` (Điều hành buổi: Phòng Mentor đứng đầu, thanh điều khiển và Hàng chờ ngay dưới, cùng bề rộng, nút thấy ngay ở 7 cỡ màn, ~1 phút).
 - `node scripts/mentor-e2e.js` (hai phía cùng lúc, khoảng 8 phút; smoke-test tự gọi khi có đổi phần Mentor).
 - `node scripts/quyen-mentor-test.js` (ai được gặp Mentor, trừ ngày thế nào, ~10 giây); bản Next.js chạy cùng ca trong `npm run kiem`.
 - Gọi học viên là "bạn", gọi "Mentor", không "Thầy".

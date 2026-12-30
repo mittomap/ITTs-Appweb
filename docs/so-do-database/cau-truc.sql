@@ -1,5 +1,5 @@
 -- SINH RA bởi next/scripts/so-do.mjs (cd next && npm run so-do), không sửa tay, không chạy file này. Muốn đổi bảng thì thêm file trong next/bang.
--- Database app The Tutors, phiên bản 19: 31 bảng, 380 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
+-- Database app The Tutors, phiên bản 21: 31 bảng, 381 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
 
 -- ==================== Kho bài học ====================
 -- Khóa, bài học, từng câu hỏi trong bài
@@ -563,6 +563,7 @@ create table mentor_rooms (
   closed_devices      json,                                    -- Dòng chung: máy vừa kết thúc ca, không cho tự mở lại
   zoom_cache          jsonb,                                   -- Dòng chung: bản đệm hỏi Zoom gồm tên phòng, vé gọi Zoom, có hạn
   failed_logins       jsonb,                                   -- Dòng chung: mạng nào đang thử sai mật khẩu quản trị, mã Mentor trong 10 phút
+  zoom_keys           text,                                    -- Dòng chung: 5 khóa Zoom và bộ cấu hình ngay trước đó, đã mã hóa bằng DATA_KEY. Trống là dùng biến môi trường
   CHECK (
 CASE
     WHEN (code = '*'::text) THEN (num_nonnulls(zoom_meeting_number, zoom_passcode, zoom_url, zoom_name, current_shift) = 0)
