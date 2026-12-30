@@ -124,7 +124,7 @@ h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:22px 0 8px;font-weig
 const RAW = /*__DATA__*/null;
 /* Dữ liệu từ build.js: chữ sổ tay (giống trong app) + ảnh. Đổi sang dạng cuốn › chương › trang để dựng bản in. */
 const LIVE = 'https://mittomap.github.io/ITTs-Appweb/';
-const fill = (s) => String(s == null ? '' : s).replace(/\{pct\}/g, RAW.pct || 90).replace(/\{be\}/g, 'Bé Cam');
+const fill = (s) => String(s == null ? '' : s).replace(/\{pct\}/g, RAW.pct || 90).replace(/\{be\}/g, 'Bé Dâu');
 const DATA = { books: RAW.books.map((b) => { const chapters = [];
   RAW.pages.filter((p) => p.book === b.id).forEach((p) => { let c = chapters.find((x) => x.title === (p.chapter || 'Khác')); if (!c) chapters.push(c = { title: p.chapter || 'Khác', pages: [] });
     const its = (p.items || []).map((it, i) => ({ n: i + 1, title: fill(it[0]), text: fill(it[1]), at: it[2] || '' }));

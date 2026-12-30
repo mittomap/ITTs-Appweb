@@ -40,7 +40,7 @@ async function quay(b, ten, C) {
   const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: DSF, isMobile: true, hasTouch: true });
   await p.addInitScript(require('./ngay-chup.js'));
   await p.addInitScript((v) => { if (!sessionStorage.getItem('ck-init')) { localStorage.clear(); sessionStorage.clear(); sessionStorage.setItem('ck-init', '1'); if (v === 'khach') sessionStorage.setItem('itts-login', ''); } localStorage.setItem('itts-tour-off', '1'); }, C.vai);
-  await p.goto(BASE + C.duong); await p.waitForTimeout(2200); await p.evaluate(() => { const A = window.App; A.toast = () => null; A.setBuddy((A.DISPLAY || {}).guestBuddy || 'dau'); }); /* bé trong clip cùng bé mặc định của khách */
+  await p.goto(BASE + C.duong); await p.waitForTimeout(2200); await p.evaluate(() => { window.App.toast = () => null; }); /* bé trong clip là bé mặc định của app (DISPLAY.defBuddy) */
   for (const c of [].concat(C.chuanBi || [])) { if (/^#\//.test(c)) await p.evaluate((h) => { location.hash = h; }, c); else await p.evaluate((x) => { (0, eval)(x); }, c); await p.waitForTimeout(700); }
   if (C.vuaSuc) for (const m of [90, 120, 150, 180]) { let ok = false; for (const d of [60, 90, 120, 150]) { await p.evaluate(([d, m]) => { const A = window.App, s = A.store.get(), t = new Date(Date.now() + d * 864e5); s.profile.examDate = t.toISOString().slice(0, 10); s.plan = Object.assign({}, s.plan, { mins: m, day: '', sig: '', tasks: [] }); A.store.save(); A.rerenderView(); }, [d, m]); await p.waitForTimeout(300); if (await p.locator('.pl-ok').count()) { ok = true; break; } } if (ok) break; }
   await p.addStyleTag({ content: (C.an ? C.an + '{display:none!important}' : '') + '*{scrollbar-width:none}::-webkit-scrollbar{display:none}' });
