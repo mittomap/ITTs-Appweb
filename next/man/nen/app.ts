@@ -886,6 +886,7 @@ export interface AppCu {
   stageRange(c: KhoaHoc): string;
   changTen(c: KhoaHoc): string;
   speedOf(c: KhoaHoc): string;
+  phutItNhat(c: KhoaHoc): number;
   speedTx(c: KhoaHoc): string;
   tenTocDo(toc: string): string;
   paceWhy(c: KhoaHoc): string;

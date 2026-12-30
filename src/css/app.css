@@ -2639,7 +2639,6 @@ body:has(.g-top) .afi-vt::before,body:has(.g-top) .afi-vt::after{background:var(
 .gl-all summary{display:flex;flex-direction:column;gap:2px;padding:16px 20px;cursor:pointer;font-weight:600;list-style:none}
 .gl-all summary::-webkit-details-marker{display:none}
 .gl-all summary small{font-weight:400;font-size:13px;color:var(--mute)}
-.gl-cg h3{margin:0 0 8px;font-size:14px;color:var(--mute);font-weight:600}
 .gl-ci{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--soft2);color:var(--ink);text-decoration:none;min-height:52px}
 .gl-ci .gl-cit{display:flex;flex-direction:column;flex:1;min-width:0}
 .gl-ci b{font-size:14.5px}.gl-ci small{font-size:12.5px;color:var(--mute)}
