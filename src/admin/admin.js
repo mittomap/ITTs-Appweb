@@ -130,9 +130,11 @@
       { id: 'dash', name: 'Tổng quan', ic: 'dash' },
       { id: 'moban', name: 'Sẵn sàng mở bán', ic: 'flag' }
     ] },
+    { g: 'Học viên', ic: 'nguoi', items: [
+      { id: 'hocvien', name: 'Học viên', ic: 'nguoi' } /* nhóm một mục nên đứng thẳng ở menu chính; trang: src/admin/hoc-vien.js, next/man/quan-tri/hoc-vien.tsx */
+    ] },
     { g: 'Việc cần xử lý', ic: 'inbox', items: [
       { id: 'orders', name: 'Đơn chuyển khoản', ic: 'price', desc: 'Các đơn học viên chuyển khoản qua QR. Bạn đối chiếu sao kê rồi bấm Xác nhận đã nhận tiền, tài khoản của học viên sẽ tự mở khóa.' },
-      { id: 'hocvien', name: 'Học viên', ic: 'nguoi' }, /* src/admin/hoc-vien.js */
       { id: 'consults', name: 'Yêu cầu tư vấn', ic: 'chat' },
       { id: 'baitap', name: 'Bài học viên nộp', ic: 'test', tabs: [['Bài nộp', 'baitap'], ['Chữ & thang điểm', 'HOMEWORK']] }, /* vẽ ở src/admin/homework.js */
       { id: 'HOMEWORK', hidden: true, name: 'Bài nộp: chữ & thang điểm', desc: 'Sửa chữ ở mục Bài tập và tài liệu cuối bài học, và thang điểm khi chấm. Muốn thêm tài liệu hay bài giao cho một bài học, bạn vào Khóa học rồi mở trang của bài đó.' },

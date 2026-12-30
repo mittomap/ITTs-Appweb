@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu dbc579cf62fdc839 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 66928c8a7e189073 */
 *,
 ::before,
 ::after {
@@ -132,6 +132,9 @@
 }
 .col-span-full {
   grid-column: 1 / -1;
+}
+.\!m-0 {
+  margin: 0px !important;
 }
 .m-0 {
   margin: 0px;
@@ -895,6 +898,9 @@
 .\[grid-template-columns\:repeat\(auto-fill\,minmax\(190px\,1fr\)\)\] {
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
 }
+.grid-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
 .grid-cols-\[1\.4fr_\.6fr_1fr\] {
   grid-template-columns: 1.4fr .6fr 1fr;
 }
@@ -978,6 +984,9 @@
 }
 .grid-cols-\[minmax\(0\,1fr\)_minmax\(0\,1fr\)\] {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.grid-cols-\[minmax\(0\,180px\)_minmax\(0\,1fr\)_auto\] {
+  grid-template-columns: minmax(0, 180px) minmax(0, 1fr) auto;
 }
 .grid-cols-\[minmax\(110px\,200px\)_minmax\(0\,1fr\)\] {
   grid-template-columns: minmax(110px, 200px) minmax(0, 1fr);
@@ -1569,6 +1578,9 @@
 .bg-white {
   background-color: #fff;
 }
+.\!p-4 {
+  padding: calc(4px * 4) !important;
+}
 .p-0 {
   padding: 0px;
 }
@@ -1970,6 +1982,9 @@
 }
 .text-\[16px\] {
   font-size: 16px;
+}
+.text-\[20px\] {
+  font-size: 20px;
 }
 .text-\[38px\] {
   font-size: 38px;
@@ -2468,6 +2483,9 @@
 .\[transition\:transform_\.15s\] {
   transition: transform .15s;
 }
+.first-letter\:uppercase::first-letter {
+  text-transform: uppercase;
+}
 .first\:ml-0:first-child {
   margin-left: 0px;
 }
@@ -2494,6 +2512,9 @@
 }
 .hover\:border-red:hover {
   border-color: var(--red);
+}
+.hover\:bg-bg:hover {
+  background-color: var(--bg);
 }
 .hover\:bg-redT:hover {
   background-color: var(--redT);
@@ -2728,6 +2749,9 @@
   }
   .max-900\:scroll-mt-35 {
     scroll-margin-top: calc(4px * 35);
+  }
+  .max-900\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .max-900\:grid-cols-\[1fr\] {
     grid-template-columns: 1fr;
@@ -3109,6 +3133,12 @@
   .max-700\:left-3\! {
     left: calc(4px * 3) !important;
   }
+  .max-700\:order-3 {
+    order: 3;
+  }
+  .max-700\:col-span-2 {
+    grid-column: span 2 / span 2;
+  }
   .max-700\:-mx-4 {
     margin-inline: calc(4px * -4);
   }
@@ -3120,6 +3150,9 @@
   }
   .max-700\:hidden {
     display: none;
+  }
+  .max-700\:inline {
+    display: inline;
   }
   .max-700\:h-53\.25 {
     height: calc(4px * 53.25);
@@ -3147,6 +3180,9 @@
   }
   .max-700\:\[scroll-snap-type\:x_mandatory\] {
     scroll-snap-type: x mandatory;
+  }
+  .max-700\:grid-cols-\[minmax\(0\,1fr\)_auto\] {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
   .max-700\:flex-wrap {
     flex-wrap: wrap;

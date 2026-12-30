@@ -94,6 +94,8 @@
   /* Gói đã mua ứng với một khóa: đúng mã, không thì gói của chặng gốc chưa có bài mà app đang cho học ở khóa này (mua ghi mã gốc, học ở tốc độ Nhanh). Cần hạn, tình trạng gói của một khóa thì hỏi hàm này, không tự so cid */
   /* Mua lẻ một chặng là mở luôn tốc độ tự học khác của chặng đó, kể cả khi chặng gốc đã có bài: người đang học tốc độ Nhanh không bị khóa lại (lớp có giáo viên thì học phí riêng) */
   const moTheoGoc = A.moTheoGoc = (x, cid) => { const c = A.findCourse(cid); return !!(c && x && !x.bundle && c.altOf === x.cid && !(A.curClass && A.curClass(c)) && A.courseHasLessons(c)); };
+  /* Khóa c có trong các gói L không (bỏ gói mẫu): checkout.js gắn c.owned, admin › Học viên dùng chung */
+  A.coKhoa = (c, L) => L.some((x) => (x.cid === c.id || (c.altOf === x.cid && A.startThay && (A.startThay(x.cid) === c.id || moTheoGoc(x, c.id)))) && !x.demo);
   A.goiCua = (cid, L) => { const I = L || (A.account ? A.account().items : []); return I.find((x) => x.cid === cid) || (A.startThay && I.find((x) => A.startThay(x.cid) === cid || moTheoGoc(x, cid))) || undefined; };
   /* A.nhoQuyen(f): f(nho) có thể cất thêm kết quả của lượt đó vào nho. Trong lúc f chạy (một lượt tính liền, không đổi gói) thì quyền của mỗi khóa chỉ tính một lần, xong là quên ngay. Lộ trình, Tư vấn hỏi quyền hàng chục nghìn lần, không nhớ thì trang đứng hơn 2 giây (30/12/2026) */
   let nhoQ = null; A.nhoQuyen = (f) => { if (nhoQ) return f(nhoQ); nhoQ = new Map(); try { return f(nhoQ); } finally { nhoQ = null; } };

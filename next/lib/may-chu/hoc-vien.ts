@@ -4,6 +4,7 @@ import { db } from '../db';
 import { chu, loi, ngayGio, ngayVN, type P, type TraLoi } from './chung';
 import { choAdmin, MUA, so } from './don';
 import { bung, docHoc } from './hoc';
+import { ghepHoSo } from './ho-so';
 import { cap } from './tai-khoan';
 
 /* Đang có gói (co), đã hết hạn (het), chưa có gói (chua): đọc từ câu app gửi ở lần lưu gần nhất (accounts.owned_courses_text), vd "Gói VSTEP và APTIS đến 30/06/2027; Mentor 3 ngày" */
@@ -25,20 +26,27 @@ export async function danhSach(p: P): Promise<TraLoi> {
   return { ok: true, dem, tong: loc.length, ds: loc.slice(tu, tu + 50) };
 }
 
+/* Phần lộ trình, tiến độ: đúng những khóa mà hàm của app cần để tự tính (src/admin/hoc-vien.js loTrinh). Không gửi thông tin cá nhân, không gửi bài viết, câu trả lời. Cùng danh sách với TK_LO ở tk.gs */
+const LO = { profile: ['goals', 'target', 'targetScore', 'starts', 'focus', 'examDate', 'doiTocDo', 'doiTocDoV'], plan: ['mins', 'wd'] }, LO_BAI = ['done', 'did', 'last', 'parts'], LO_GOAL = ['exam', 'goal', 'hpd', 'now', 'tested', 'tk', 'gf'];
+const lay = (o: any, F: string[]) => Object.fromEntries(F.filter((f) => o?.[f] != null).map((f) => [f, o[f]]));
+function phanLo(a: any, goal?: string) {
+  let g = null; try { g = JSON.parse(goal || 'null'); } catch { /* bỏ qua */ }
+  return { lessons: Object.fromEntries(Object.entries(a.lessons || {}).map(([k, v]) => [k, lay(v, LO_BAI)])), lastLesson: a.lastLesson || null, openSes: a.openSes || null, goal: g ? lay(g, LO_GOAL) : null, pace: { s: (a.pace?.s || []).filter((s: any) => /^l:/.test(s.k) && !s.rd && s.d != null && !s.dx).map((s: any) => ({ k: s.k, d: s.d, at: s.at })) } /* nhịp học thật, chỉ phần A.pace.factor cần */, tests: (a.tests || []).map((t: any) => ({ id: t.id, title: t.title, skill: t.skill, score10: t.score10, date: t.date })), profile: lay(a.profile, LO.profile), plan: lay(a.plan, LO.plan) };
+}
 /* Phần học cần cho trang Học viên, cắt từ dữ liệu app lưu lên */
 function phanHoc(data: string) {
   try {
-    const a = JSON.parse((JSON.parse(data || '{}').k || {})['itts-app-v1'] || '{}') || {}, B = a.lessons || {}, N = Object.keys(a.activity || {}).filter((d) => +a.activity[d] > 0).sort();
-    return { account: a.account || null, mentor: a.mentor || null, afi: a.afi || null, orders: a.orders || [], xong: Object.keys(B).filter((k) => B[k]?.done).length, hoc: N.at(-1) || '' };
+    const K = JSON.parse(data || '{}').k || {}, a = JSON.parse(K['itts-app-v1'] || '{}') || {}, B = a.lessons || {}, N = Object.keys(a.activity || {}).filter((d) => +a.activity[d] > 0).sort();
+    return { account: a.account || null, mentor: a.mentor || null, afi: a.afi || null, orders: a.orders || [], xong: Object.keys(B).filter((k) => B[k]?.done).length, hoc: N.at(-1) || '', lo: phanLo(a, K['itts-goal']) };
   } catch { return null; }
 }
 
 export async function xemHocVien(phone: string): Promise<TraLoi> {
-  const o = (await db.query('select a.*, p.registered_name from accounts a join profiles p on p.id = a.id where a.login_phone = $1', [phone])).rows[0], id: string | null = o ? o.id : null;
+  const o = (await db.query('select a.*, p.registered_name, p.display_name, p.full_name, p.contact_phone, p.email, p.exam_date::text as exam_date, p.goals::text as goals from accounts a join profiles p on p.id = a.id where a.login_phone = $1', [phone])).rows[0], id: string | null = o ? o.id : null;
   const don = (await db.query(`select o.*, ${MUA} from orders o where status not in ('granted', 'revoked') and (o.account_id = $1 or (o.account_id is null and o.buyer_phone = $2)) order by o.created_at desc limit 50`, [id, phone])).rows.map(so).map(choAdmin), L = await cap(db, id, phone, true);
   if (!o) return { ok: true, co: 0, sdt: phone, cap: L, don };
   const bu = (await db.query("select (data->>'n')::numeric::int n, created_at from mentor_sessions where status = 'credit' and account_id = $1", [id])).rows.map((x) => ({ n: x.n, at: ngayGio(x.created_at) }));
-  return { ok: true, co: 1, sdt: phone, ten: o.registered_name, tao: ngayGio(o.created_at), luu: ngayGio(o.updated_at), what: o.owned_courses_text, khoa: o.locked_at ? { at: ngayGio(o.locked_at), ly: o.lock_reason, by: o.locked_by } : null, may: o.device_codes.length, cap: L, don, bu, hoc: phanHoc(await bung(await docHoc(db, o.id))) };
+  return { ok: true, co: 1, sdt: phone, ten: o.registered_name, tao: ngayGio(o.created_at), luu: ngayGio(o.updated_at), what: o.owned_courses_text, khoa: o.locked_at ? { at: ngayGio(o.locked_at), ly: o.lock_reason, by: o.locked_by } : null, may: o.device_codes.length, cap: L, don, bu, hoc: phanHoc(await bung(await ghepHoSo(await docHoc(db, o.id), o))) /* mục tiêu, ngày thi nằm ở bảng profiles */ };
 }
 
 /* Tạm khóa, mở khóa đăng nhập. Dữ liệu học, gói đã mua giữ nguyên */
