@@ -20,15 +20,15 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 > **Đợt 3 (23/12/2026): cách bán anh đã chốt.** Đầy đủ: docs/02 mục "Cách bán 23/12/2026". Kiểm: `node scripts/ban-test.js`.
 > - **Một học phí cho VSTEP và APTIS**, học mọi đầu ra, đổi mục tiêu tự do; TOEIC tạm thời mua riêng. Nhóm kỳ thi khai ở MỘT chỗ: `GOAL.mPacks` (admin › Trang chọn lộ trình › Kỳ thi chung một học phí). Hỏi gói gồm gì, còn hạn bao lâu thì gọi `A.packOf / packSame / packName / packTitle / packPath / packNote / packTerm` (`account.js`), không so tên kỳ thi.
 > - Kỳ thi học viên đang theo: `A.focusExam()`, `A.setFocus(kỳ thi)`, `A.studyExams()` (`start-stage.js`).
-> - **Mentor theo ngày, tháng** `A.MENTOR_UNITS`, **Học 1 kèm 1** `A.TUTOR` (đợt 5 bên dưới), **Chiến dịch ưu đãi** `A.CAMPS`: dữ liệu `data/ban.js`, thành phần giao diện `ban.js`, công thức `goal-calc.js` (`A.unitPrice`, `A.campLive`, `A.goalMonthPrice(...).was / .camp`).
+> - **Mentor theo ngày, tháng** `A.MENTOR_UNITS`, **Mentor 1-1, Giáo viên 1-1** `A.TUTOR` (đợt 5 bên dưới), **Chiến dịch ưu đãi** `A.CAMPS`: dữ liệu `data/ban.js`, thành phần giao diện `ban.js`, công thức `goal-calc.js` (`A.unitPrice`, `A.campLive`, `A.goalMonthPrice(...).was / .camp`).
 
-> **Đợt 4 (28/12/2026): bảng giá mới, App kèm Mentor, lời khuyên chọn gói.** Đầy đủ: docs/02 mục "Bảng giá 28/12/2026 và lời khuyên chọn gói".
-> - Giá app theo bảng `GOAL.mTable`, App kèm Mentor `GOAL.mCombo` (`A.comboPrice / comboMarks / comboUp / comboMentor`). Không bán riêng Mentor theo ngày, tháng (gói 1 kèm 1 với Mentor thì bán riêng được): `A.mentorCap()` (-1 chưa có app còn hạn, 0 còn dưới một tháng).
+> **Đợt 4 (28/12/2026): bảng giá mới, lời khuyên chọn gói.** Đầy đủ: docs/02 mục "Bảng giá 28/12/2026 và lời khuyên chọn gói".
+> - Giá app theo bảng `GOAL.mTable`, Mentor theo ngày, tháng cộng giá thật, cần có gói app còn hạn (Mentor 1-1, Giáo viên 1-1 thì không): `A.mentorCap(kỳ thi)` tính theo từng cấp (-1 chưa có app còn hạn, 0 còn dưới một tháng).
 > - Lời khuyên: `A.goalAdvise(ans, run, G, soon)` ở `goal-calc.js`; app vẽ bằng `KhuyenChonGoi` (`next/man/tu-van/chung.tsx`), web `knPaint` (`site.js`). Kiểm: `node scripts/ca-mau-test.js` (18 người thật có đáp án viết sẵn, docs/14 mục 9; đổi lời khuyên hay luật chọn nhịp thì sửa ca trước), `node scripts/goi-y-goi-test.js`, `node scripts/ban-test.js`, `node scripts/tu-van-loai-test.js` (theo loại người dùng).
 > - Dấu ★: `GOAL.mStars`, `MENTOR_UNITS.*.stars`. Thời gian học ghi theo tháng: `A.lauTx / lauR / lauNgay`. Tốc độ chọn sẵn: `pace: 'auto'`.
 >
-> **Đợt 5 (29/12/2026): Học 1 kèm 1, Mentor theo ngày.** Đầy đủ: docs/02 mục "Học 1 kèm 1 và Mentor theo ngày". Kiểm: `node scripts/kem1-test.js`.
-> - Chỉ còn bán: app theo tháng, App kèm Mentor, Mentor theo ngày và tháng, Học 1 kèm 1 theo buổi 60 phút. Đã bỏ: gói Chấm, chữa đề thi thử (10 bài), buổi đầu tiên 350.000đ, buổi 90 phút, giá 1-1 theo đầu ra.
+> **Đợt 5 (30/12/2026): ba nhóm bán.** Đầy đủ: docs/02 mục "Ba nhóm bán: App, Mentor, Giáo viên 1-1". Kiểm: `node scripts/kem1-test.js`.
+> - App theo tháng; Mentor theo ngày, theo tháng, theo buổi (Mentor 1-1); Giáo viên 1-1 theo buổi, một giá. Đã bỏ: App kèm Mentor, tab Học 1 kèm 1, giá Giáo viên theo B1, B2, gói chấm 10 bài, buổi 90 phút.
 > - Chọn gói, giá, câu Zalo, khung hiện: hàm `A.k1*` cuối `goal-calc.js` (web chép nguyên file). Đừng viết lại cách tính ở chỗ khác.
 
 ## Trang và hàm
@@ -45,7 +45,7 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 | Trang chủ khách | `A.guestExam`, `A.trialCourse`; câu trả lời chung với trang chọn lộ trình: `A.goalState` (`views/goal.js`) | React `next/man/khach/TrangKhach.tsx`; phần tính `views/guest.js` |
 | Khung thử module ngay trên Trang chủ (khách, tài khoản chưa mua) | `A.gTryMini`, `A.gModCard`, `A.gModsSection` | `views/gtry.js` |
 | `#/gio-hang`, `#/thanh-toan[/<mã>]`, `#/thanh-toan/don-hang/<mã>` | `cart`, `checkout`, `order` | React `next/man/mua/`; tính tiền, đơn hàng `views/checkout.js` |
-| Hộp Mua thêm, gia hạn, module | `A.showShop`, `A.showRenew`, `A.showModule` | `account.js`: bốn tab Gói app, Mentor, 1 kèm 1, Module; mở thẳng một gói 1 kèm 1 bằng `A.showShop('kem1', mã gói)` hoặc nút `data-k1mo` |
+| Hộp Mua thêm, gia hạn, module | `A.showShop`, `A.showRenew`, `A.showModule` | `account.js`: bốn tab Gói app, Mentor, Giáo viên 1-1, Module; mở thẳng phần theo buổi bằng `A.showShop('kem1', mã mục)` hoặc nút `data-k1mo` |
 | Tính tiền đơn hàng, mã giới thiệu | `A.orderCalc`, `A.findPromo` | `views/checkout.js` |
 
 ## Dữ liệu
@@ -61,7 +61,7 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 | File | Việc |
 |---|---|
 | `account.js` | Khóa đã mua, thời hạn, `A.APP_PLANS` (gói Khóa lẻ / Trọn bộ, giá), `A.EARLY` (Early bird; bán theo tháng: `moPct` % giảm gói tháng), `A.PROMOS` (mã giới thiệu), `A.UPSELL`, `A.MENTOR` (chỉ còn gói chấm bài) |
-| `data/ban.js`, `ban.js` | `A.MENTOR_UNITS` (giá theo ngày `day`, theo tháng `month`: `table` ghi giá từng số lượng, ô trống mới tính theo `price`, `step`, `maxOff`; `week` đã tắt, gói cũ vẫn dùng tới hết hạn; `tam` = giá tạm), `A.TUTOR` (học 1 kèm 1: `gia` bảng giá theo số buổi, `goi` 8 gói, `thu` 4 gói thử), `A.CAMPS` (chiến dịch); tìm gói Mentor theo mã `md:3` (3 ngày), `mm:1` (1 tháng), `mw:2` (tuần, gói cũ): `A.mentorPk`, mã cũ `mt5`, `mu3`... tự đổi (`A.mentorId`) |
+| `data/ban.js`, `ban.js` | `A.MENTOR_UNITS` (giá theo ngày `day`, theo tháng `month`: `table` ghi giá từng số lượng, ô trống mới tính theo `price`, `step`, `maxOff`; `week` đã tắt, gói cũ vẫn dùng tới hết hạn; `tam` = giá tạm), `A.TUTOR` (theo buổi: `gia` bảng giá theo mốc, `goi` 8 mục buổi học dùng được cho, `co`, `khong`, `gap` khối Cách gặp Mentor, `thu` 4 gói thử đang tắt), `A.CAMPS` (chiến dịch); tìm gói Mentor theo mã `md:3` (3 ngày), `mm:1` (1 tháng), `mw:2` (tuần, gói cũ): `A.mentorPk`, mã cũ `mt5`, `mu3`... tự đổi (`A.mentorId`) |
 
 Module: `A.MODULES`, `A.MODULE_PRICE` ở `views/modules.js`. Được tư vấn trước `A.CONSULT`, thanh toán `A.PAYMENT`: `data/settings.js`.
 
@@ -98,8 +98,8 @@ Lập 22/12/2026 sau lần sót popup Mua thêm còn nút 1/3/6/12 tháng. Đổ
 | 4c | Dòng chiến dịch dưới mọi thanh số tháng, dải báo, giá gạch | `ban.js` `A.campLine`, `A.campBanner`, `A.campWas` | giá gạch là giá thường thật của đúng số tháng, có ngày kết thúc; đang chọn số tháng mà mốc dài hơn thấp tiền hơn thì có nút Chọn mốc |
 | 4d | Số tháng app gợi ý khi có chiến dịch | `goal-calc.js` `R.sugMonths` (gợi ý mua), `R.needMonths` (lộ trình cần), `ban.js` `A.moSug` | mốc dài hơn mà rẻ hơn thì đặt sẵn mốc đó và nói lý do (`campNeed`) ở form, màn khách, Mua thêm, Thanh toán, web; học viên vẫn kéo được số tháng khác; ngày thường hai số bằng nhau |
 | 4e | Lộ trình sát mốc tháng (9 tuần → 2 tháng) | `goal-calc.js` `A.moNeedDays`, `A.moTight`, `R.needMin`; `account.js` `A.moFit`; `goal-left.js` | số ngày thật, bớt nhiều nhất `GOAL.moRestCut` ngày nghỉ, một câu vì sao đủ; kiểm `sat-thang-test.js` |
-| 4e | Khối Học 1 kèm 1: Tư vấn đạt mục tiêu, kết quả tư vấn và Học phí của khách, tab 1 kèm 1 ở Mua thêm | `next/man/nen/kem1.tsx` `KhoiKem1`, `account.js` (tab), khung `A.k1Html` ở `goal-calc.js` | nút là nhắn tư vấn viên, không thanh toán trong app; `kem1-test.js` |
-| 4g | Gói thử 1 kèm 1: sau bài kiểm tra trình độ, kết quả thi thử có Nói, Sổ câu sai | `A.k1ThuO(chỗ, kỳ thi, mục tiêu)` ở `ban.js`; `thi-thu/`, `SoCauSai.tsx` | mục tiêu B2 không mời gói do Mentor dạy |
+| 4e | Khối Mentor và Giáo viên 1-1: Học phí của khách, tab Mentor và tab Giáo viên 1-1 ở Mua thêm | `next/man/nen/kem1.tsx` `KhoiKem1`, `account.js` (tab), khung `A.k1Html` ở `goal-calc.js` | nút là nhắn tư vấn viên, không thanh toán trong app; `kem1-test.js` |
+| 4g | Gói thử theo buổi, đang tắt hết từ 30/12/2026: sau bài kiểm tra trình độ, kết quả thi thử có Nói, Sổ câu sai | `A.k1ThuO(chỗ, kỳ thi, mục tiêu)` ở `ban.js`; `thi-thu/`, `SoCauSai.tsx` | mục tiêu B2 không mời gói do Mentor dạy |
 | 4e | Câu gói gồm gì ("Học được mọi đầu ra VSTEP và APTIS... TOEIC mua riêng.") | `A.packNote`: Học phí khách, khung số tháng của khách, thanh toán | mọi nơi bán gói tháng đều có |
 | 5 | Popup Mua thêm, lựa chọn Được tư vấn trước | `account.js` `cOpt`, `cForm`, `A.zaloGo` | khung tin viết sẵn (`A.zaloMsg`, docs/02 mục Tin nhắn gửi tư vấn viên) rồi mở Zalo |
 | 6 | Trang thanh toán, bước chọn gói | `next/man/mua/ChonGoi.tsx`, `views/checkout.js` `A.checkout` (nhánh `/^mo:/`) | thanh trượt `ThanhKeo` (`cos`) + câu `A.moFit`; giá gạch chỉ khi Early bird |

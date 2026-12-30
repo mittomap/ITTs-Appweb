@@ -40,7 +40,7 @@ const boChuThich = (s) => s.replace(/\/\*[\s\S]*?\*\//g, (x) => x.replace(/[^\n]
     /* 3. Tên gọi cũ ở tour, Sổ tay, trợ lý bé, chữ trên app (chữ của cách bán cũ, ghi rõ "cách bán cũ" / "tắt Bán theo tháng", được giữ) */
     const chu = await p.evaluate(() => { const o = []; const di = (x, k, d) => { if (d > 9) return; if (typeof x === 'string') o.push([k, x]); else if (x && typeof x === 'object') { const nguyen = JSON.stringify(x).slice(0, 6000); if (/cách bán cũ|tắt Bán theo tháng/i.test(nguyen) && !Array.isArray(x)) return; Object.entries(x).forEach(([i, y]) => di(y, k + '.' + i, d + 1)); } };
       ['TOUR', 'GUIDEBOOK', 'ASSIST'].forEach((k) => di(App[k], k, 0)); return o; });
-    const cu = chu.filter(([k]) => !/\.(q|hoi|kw|say|ask)\b/.test(k)).flatMap(([k, t]) => C.tenCu(t).map((x) => `${k}: ${x}`));
+    const cu = chu.filter(([k]) => !/\.(q|hoi|kw|say|ask)\b|^ASSIST\.faq\.\d+\.k$/.test(k)) /* k: các cách khách gõ câu hỏi, giữ cả tên cũ */.flatMap(([k, t]) => C.tenCu(t).map((x) => `${k}: ${x}`));
     check(!cu.length, `tên gọi cũ: ${chu.length} chuỗi ở tour, Sổ tay, trợ lý bé đều dùng tên mới`, cu);
 
     /* 4. Link sang web */

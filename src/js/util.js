@@ -175,7 +175,7 @@ window.App = window.App || {};
       let a = 0, z = T;
       const st = SQW[key] || (SQW[key] = { s: 0, cur: -1 });
       if (T > K) {
-        const n = Math.max(1, K - 2), m = n >= 7 ? 2 : 1;
+        const n = Math.max(1, K - 2), m = n >= 7 ? 2 : n >= 3 ? 1 : 0; /* dãy chỉ đủ chỗ 1, 2 số: không chừa mép, kẻo ẩn luôn số đang làm */
         let s = st.s;
         if (mv) s += mv * Math.max(1, n - 1);
         else if (cur !== st.cur || cur < s || cur >= s + n) { if (cur > s + n - 1 - m) s = cur - (n - 1 - m); if (cur < s + m) s = cur - m; } /* chỉ kéo về số đang làm khi số đó đổi: tự lật bằng … thì giữ nguyên */
@@ -209,6 +209,9 @@ window.App = window.App || {};
   A.dayKey = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   A.today = () => A.dayKey(new Date());
 
+  /* Màu biểu tượng một mục menu theo tên icon (DISPLAY.navMau, sửa ở admin › Cỡ hiển thị). Mục chỉ có ở menu khách, bảng Thêm thì mượn màu của mục không đứng cùng chỗ. Không có màu: trả '' và icon theo màu chữ */
+  const MUON = { pen: 'home', redo: 'book', help: 'guide', sparkle: 'home', play: 'timer', wallet: 'chart' };
+  A.mauMuc = (ic) => { const m = ((A.DISPLAY || {}).navMau || {})[MUON[ic] || ic]; return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(m || '') ? m : ''; };
   /* Cỡ hiển thị trên máy tính (admin: Cài đặt › Cỡ hiển thị, A.DISPLAY.uiZoom, mặc định 90%): thu cả giao diện như khi thu nhỏ trình duyệt,
      bằng CSS zoom trên thẻ html. Chỉ áp khi màn rộng từ 1024px; điện thoại, máy tính bảng dọc giữ 100%.
      Dưới zoom, trình duyệt đo theo 2 hệ: getBoundingClientRect, scrollY, innerWidth/innerHeight, clientX là điểm ảnh màn hình;

@@ -75,7 +75,7 @@ const doc = (p, chon) => p.evaluate((chon) => { const A = App, S = A.goalState.g
       if (/đơn đang chờ/.test(who)) co(/chờ|xác nhận|kiểm tra/i.test(man.t), 'có nhắc đơn đang chờ trước khi mời mua');
       if (/đơn đang chờ/.test(who)) co(man.cho && !man.mua, 'đơn đang chờ thì nút chính mở đơn, không mời mua lần nữa');
       if (L && L.st === 'du' && R.have && /tháng/.test(R.lau) && !R.W) co(+R.lau.replace(',', '.').split(' ')[0] * 30.4 <= R.have + 3, `ghi đủ hạn thì lộ trình không dài hơn hạn: ${R.lau} / ${R.have} ngày`);
-      if (/APTIS thi trong 1/.test(who)) co(R.pace === 'rush' && /tối thiểu \d+ giờ, nhiều hơn số giờ bạn có/.test(man.t) && /học 1 kèm 1/.test(man.t), 'không tốc độ nào học hết trước ngày thi: chọn sẵn tốc độ ít giờ nhất, nói số giờ thật và cách học 1 kèm 1: ' + R.pace);
+      if (/APTIS thi trong 1/.test(who)) co(R.pace === 'rush' && /tối thiểu \d+ giờ, nhiều hơn số giờ bạn có/.test(man.t) && /Giáo viên 1-1/.test(man.t), 'không tốc độ nào học hết trước ngày thi: chọn sẵn tốc độ ít giờ nhất, nói số giờ thật và cách học với Giáo viên 1-1: ' + R.pace);
       co(!errs.length, 'không lỗi JS ' + errs.join(' | ').slice(0, 200)); KQ.push([who, X, man]);
     } catch (e) { co(false, 'dừng giữa chừng: ' + e.message.slice(0, 300)); }
     await c.close(); out.forEach(([ok, t]) => say(ok, t));

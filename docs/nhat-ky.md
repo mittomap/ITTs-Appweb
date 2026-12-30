@@ -5,7 +5,10 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 ## 30/12/2026
 
 - [app][web] **Ẩn TOEIC khỏi mọi màn của khách, học viên, tài khoản demo và khỏi web** (anh yêu cầu, bài đang làm tiếp): chỉ ẩn, không xóa; đăng nhập bằng tài khoản quản trị vẫn thấy đủ. Danh sách chỗ ẩn, cách mở lại: docs/luong/hoc-toeic.md › Ẩn, mở lại cả kỳ thi TOEIC.
+- [app][web] **Ba nhóm bán: App, Mentor, Giáo viên 1-1** (anh duyệt): bỏ App kèm Mentor và mục Học 1 kèm 1; Mentor có theo ngày, tháng, buổi (Mentor 1-1); Giáo viên 1-1 một giá; bán theo cấp, không bắt chọn B1, B2 hay VSTEP, APTIS; giờ trực Mentor 18:00 đến 20:00, mỗi lượt tối đa 10 phút; chính sách hiệu lực 30/12/2026. docs/02 mục Ba nhóm bán.
+- [app] **Màn chờ trang quản trị, Cổng Mentor nằm chính giữa** (Team academic yêu cầu), và trang quản trị mở nhanh hơn: máy chủ chạy cùng vùng với database (trước đó cách nhau nửa vòng trái đất), chưa đăng nhập thì hiện ô đăng nhập trước, không chờ tải hết bài. docs/luong/next-postgres.md, docs/04 dòng 14h.
 - [app][web] **Luật bố cục có trục, có khuôn** (Team academic chê phần Học phí của web): docs/10 mục 66, bài đo `can-doi-test.js`, web `kiem-tra-can-doi.js`. Web: khối video thẳng mép với tiêu đề, nút Đăng ký học trên landing hết trống chữ ở máy tính bảng. Phần Học phí, Học 1 kèm 1 chờ thread gói Mentor thay, ghi ở `BO_QUA`.
+- [app] **Biểu tượng menu mỗi mục một màu** (Team academic yêu cầu): menu trái, thanh dưới điện thoại, bảng Thêm; sửa màu ở admin › Cỡ hiển thị. docs/10 mục 67, bài kiểm `scripts/mau-menu-test.js`.
 - [app] **Mentor theo tháng cũng phải đang có app** (Team academic chốt): trước đây gói tháng vẫn vào phòng được khi app hết hạn. docs/luong/hoi-mentor.md.
 - [app] **Hàng chờ Hỏi Mentor chuyển sang TypeScript** (Team academic yêu cầu): `mentorq.js`, `views/mentor.js` và phần Mentor của `admin.js` thành 24 file nhỏ ở `next/man/mentor/`, máy tự gói ra file nạp như cũ; cách dùng không đổi. docs/luong/hoi-mentor.md mục Mã hàng chờ.
 - [app] **Máy chủ tự kiểm gói Mentor** khi đã bật Đang bán thật, cả bản Google Sheet và bản Next.js; database lên phiên bản 19. docs/luong/hoi-mentor.md.
