@@ -290,12 +290,12 @@ export function XemAppMau({ id, muiTen }: { id?: string; muiTen?: boolean }) {
         <span>{U('tryOpenS', 'Tiến độ, bài hôm nay, Hỏi Mentor. Không cần tài khoản.')}</span>
       </div>
       {A.tryCan() ? (
-        <button type="button" className="btn b-r gx-solid" data-trystart="">
+        <button type="button" className="btn b-r gx-solid gx-do" data-trystart="">
           {U('tryCardBtn', 'Xem thử') + (muiTen ? ' ' : '')}
           {muiTen ? <Icon ve="next" s={16} /> : null}
         </button>
       ) : (
-        <a className="btn b-r gx-solid" href="#/hoc-thu">
+        <a className="btn b-r gx-solid gx-do" href="#/hoc-thu">
           {U('gxSkipTry', 'Học thử ngay')}
         </a>
       )}

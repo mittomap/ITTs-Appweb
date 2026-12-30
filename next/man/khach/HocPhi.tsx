@@ -5,7 +5,7 @@ import { Html } from '../nen/html';
 import { KhoiKem1 } from '../nen/kem1';
 import { dangKy, useDuLieu, useGiuCho, veLai } from '../nen/man';
 import { so } from '../tu-van/chung';
-import { DaChon, HocPhiThang, K, OChang, SanKhau, ThanhKyThi, U, chonKy, toiTuVan } from './chung';
+import { DaChon, HocPhiThang, K, LuoiChang, OChang, SanKhau, ThanhKyThi, U, chonKy, toiTuVan } from './chung';
 
 /* Học phí của khách (#/khoa-hoc). Anh 23/12/2026: "chưa qua tư vấn lộ trình mà vào luôn chỗ học phí, nhìn như kiểu ko biết giá này là sao, tại sao mua luôn".
    Thẻ có 2 trạng thái theo kỳ thi đang xem:
@@ -208,7 +208,7 @@ function HocPhi() {
           </h2>
           <span className="muted">{U('gCcWkNote', 'Thời gian tính khi học {gio} giờ mỗi ngày', { gio: so(hpd) })}</span>
         </div>
-        <div className="gx-legc grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-3.5">
+        <LuoiChang duong={duong}>
           {duong.map((c, i) => {
             const hopVoi = (A.COURSE_INFO[c.id] || {}).fit,
               dai = U('gCcDurMo', '{buoi} bài · khoảng {tuan}', { buoi: '\u0001', tuan: A.lauTx(A.goalLegWeeks(c.id, hpd), 'con') })
@@ -228,13 +228,13 @@ function HocPhi() {
                 }
                 chan={
                   <>
-                    <a href={A.url.course(c.id)}>{U('gCcMoreMo', 'Xem chi tiết chặng')}</a>
+                    <a className="btn gx-lnut nhe" href={A.url.course(c.id)}>{U('gCcMoreMo', 'Xem chi tiết chặng')}</a>
                   </>
                 }
               />
             );
           })}
-        </div>
+        </LuoiChang>
       </section>
       <KhoiKem1 ex={ex} />
       <section className="gx-sec">

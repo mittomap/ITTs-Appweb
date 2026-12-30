@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 67d10aeeef6d91bb */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu daa8945deb63dae2 */
 *,
 ::before,
 ::after {
@@ -436,9 +436,6 @@
 .h-7 {
   height: calc(4px * 7);
 }
-.h-7\.5 {
-  height: calc(4px * 7.5);
-}
 .h-8 {
   height: calc(4px * 8);
 }
@@ -636,9 +633,6 @@
 }
 .w-7 {
   width: calc(4px * 7);
-}
-.w-7\.5 {
-  width: calc(4px * 7.5);
 }
 .w-8 {
   width: calc(4px * 8);
@@ -2074,6 +2068,10 @@
   --tw-leading: 1.8;
   line-height: 1.8;
 }
+.leading-\[1\.25\] {
+  --tw-leading: 1.25;
+  line-height: 1.25;
+}
 .leading-\[1\.35\] {
   --tw-leading: 1.35;
   line-height: 1.35;
@@ -2250,6 +2248,9 @@
 }
 .text-\[color\:var\(--ink2\,\#5b5f6b\)\] {
   color: var(--ink2,#5b5f6b);
+}
+.text-\[color\:var\(--ld\)\] {
+  color: var(--ld);
 }
 .text-\[color\:var\(--mc\)\] {
   color: var(--mc);
@@ -3717,15 +3718,6 @@
 }
 .\[\&_a\]\:relative a {
   position: relative;
-}
-.\[\&_a\]\:inline-flex a {
-  display: inline-flex;
-}
-.\[\&_a\]\:items-center a {
-  align-items: center;
-}
-.\[\&_a\]\:gap-1 a {
-  gap: 4px;
 }
 .\[\&_a\]\:font-semibold a {
   --tw-font-weight: 600;

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { A, type KhoaHoc } from '../nen/app';
 import { Icon } from '../nen/chung';
 import { Html } from '../nen/html';
@@ -355,23 +355,61 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0 }: { ex: string; 
     </div>
   );
 }
-/* Một chặng trong lưới các chặng (Học thử, Học phí) */
-export function OChang({ c, i, hop, nho, chan, href }: { c: KhoaHoc; i: number; hop: boolean; nho: ReactNode; chan: ReactNode; href?: string }) {
-  const ruot = (
-    <>
-      <span className="w-7.5 h-7.5 rounded-[50%] bg-card text-redI grid place-items-center font-bold text-14">{i + 1}</span>
-      <b>{U('gfLeg', 'Chặng {ten}', { ten: K().chang(c.id) })}</b>
-      {hop ? <span className="tag t-grn">{U('gtFit', 'Trong lộ trình của bạn')}</span> : null}
-      {nho}
-      <span className="mt-auto pt-1.5 text-14 font-semibold flex items-center gap-1.5 flex-wrap text-redI [&_a]:inline-flex [&_a]:items-center [&_a]:gap-1">{chan}</span>
-    </>
+const gocCua = (c: KhoaHoc) => c.altOf || c.id;
+/* Mỗi thẻ chặng một màu sáng riêng (anh 30/12/2026): [nền thẻ, màu nút và nhãn]. Hai tốc độ của cùng một chặng đứng cạnh nhau nên lấy hai màu gần nhau.
+   Màu nút trên chữ trắng, chữ màu trên nền trắng đều từ 4.5:1 trở lên */
+const MAU_CHANG = [
+  ['#FFE6D1', '#B8480A'],
+  ['#FFF0B3', '#955600'],
+  ['#D8F5DE', '#15703A'],
+  ['#D6EDFF', '#0B5CAD'],
+  ['#E8E0FF', '#5B2DB3'],
+  ['#FFDFEB', '#B0245F'],
+];
+/* Lưới thẻ chặng: máy tính mỗi cột một chặng, mỗi hàng một tốc độ; máy tính bảng mỗi hàng một chặng; điện thoại một cột.
+   Các chặng không đủ số tốc độ như nhau thì xếp lần lượt */
+export function LuoiChang({ duong, children }: { duong: KhoaHoc[]; children: ReactNode }) {
+  const dem: Record<string, number> = {};
+  duong.forEach((c) => {
+    dem[gocCua(c)] = (dem[gocCua(c)] || 0) + 1;
+  });
+  const so = Object.values(dem),
+    deu = so.length > 1 && so.length < 5 && so.every((n) => n === so[0]);
+  return (
+    <div className={'gx-legc' + (deu ? ' cot' : '')} style={{ '--cot': so.length, '--hang': so[0] } as CSSProperties}>
+      {children}
+    </div>
   );
-  const cls = 'gx-lc' + (hop ? ' fit' : '');
+}
+/* Một chặng: tên chặng, tốc độ, nội dung, một nút. href: cả thẻ là một liên kết (nút chỉ là hình) */
+export function OChang({ c, i, hop, nho, chan, href }: { c: KhoaHoc; i: number; hop: boolean; nho: ReactNode; chan: ReactNode; href?: string }) {
+  const [nen, dam] = MAU_CHANG[i % MAU_CHANG.length]!,
+    co2 = A.COURSES.some((x) => x.altOf === gocCua(c)) /* chặng chỉ có một chương trình thì không ghi tốc độ */,
+    tocDo = co2 ? ((G().paceOptions || []).find((x) => x[0] === A.speedOf(c)) || [])[1] : '',
+    ruot = (
+      <>
+        <span className="flex flex-wrap items-center gap-1.5">
+          {tocDo ? <span className="gx-lnh">{U('gfLegSp', 'Tốc độ {ten}', { ten: tocDo })}</span> : null}
+          {hop ? (
+            <span className="gx-lnh dam">
+              <Icon ve="check" s={13} />
+              {U('gtFit', 'Trong lộ trình')}
+            </span>
+          ) : null}
+        </span>
+        <b className="text-22 leading-[1.25] font-bold">{U('gfLeg', 'Chặng {ten}', { ten: A.stageRange(c) || K().chang(c.id) })}</b>
+        {nho}
+        <span className="mt-auto pt-2.5 flex items-center gap-x-3 gap-y-2 flex-wrap">{chan}</span>
+      </>
+    ),
+    mau = { '--lt': nen, '--ld': dam } as CSSProperties;
   return href ? (
-    <a className={cls} href={href}>
+    <a className="gx-lc" style={mau} href={href}>
       {ruot}
     </a>
   ) : (
-    <div className={cls}>{ruot}</div>
+    <div className="gx-lc" style={mau}>
+      {ruot}
+    </div>
   );
 }

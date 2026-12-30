@@ -135,7 +135,8 @@
   /* Tên riêng do học viên đặt (bản demo lưu trên máy này, khi có tài khoản sẽ lưu theo tài khoản) */
   A.bName = (id) => { id = id || A.buddy(); const n = ((store.get().buddyNames || {})[id] || '').trim(); return n || A.BUDDIES[id].name; };
   const short = (n) => n.replace(/^Bé\s+/i, '');
-  A.buddy = () => { const b = store.get().buddy; return A.BUDDIES[b] ? b : 'cam'; };
+  /* Chưa chọn bé: khách (chưa đăng nhập) theo DISPLAY.guestBuddy, mặc định Bé Dâu cho cùng màu đỏ với web giới thiệu (anh 30/12/2026); học viên là Bé Cam */
+  A.buddy = () => { const b = store.get().buddy, g = A.auth && A.auth.guest ? (A.DISPLAY || {}).guestBuddy || 'dau' : ''; return A.BUDDIES[b] ? b : A.BUDDIES[g] ? g : 'cam'; };
   /* Màu thẻ (Flashcard…) theo bé đang chọn: CSS đọc html[data-buddy] */
   /* Phong cách bé áp cho toàn trang: html[data-bd] đổi màu nhấn (nút chính, mục đang chọn, liên kết, khung chào).
      Học viên tắt được ở Hồ sơ > Giao diện (profile.bdTheme = 'brand' giữ màu chuẩn The Tutors). */

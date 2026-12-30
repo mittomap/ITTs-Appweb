@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu a66369b81cc1b233 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 73705efdeefcc31c */
 *,
 ::before,
 ::after {
@@ -361,9 +361,6 @@
 .h-7 {
   height: calc(4px * 7);
 }
-.h-7\.5 {
-  height: calc(4px * 7.5);
-}
 .h-8 {
   height: calc(4px * 8);
 }
@@ -513,9 +510,6 @@
 }
 .w-7 {
   width: calc(4px * 7);
-}
-.w-7\.5 {
-  width: calc(4px * 7.5);
 }
 .w-8 {
   width: calc(4px * 8);
@@ -831,9 +825,6 @@
 }
 .grid-cols-\[repeat\(auto-fill\,minmax\(240px\,1fr\)\)\] {
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-}
-.grid-cols-\[repeat\(auto-fill\,minmax\(250px\,1fr\)\)\] {
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
 }
 .grid-cols-\[repeat\(auto-fill\,minmax\(260px\,1fr\)\)\] {
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -1738,6 +1729,10 @@
   --tw-leading: 1.8;
   line-height: 1.8;
 }
+.leading-\[1\.25\] {
+  --tw-leading: 1.25;
+  line-height: 1.25;
+}
 .leading-\[1\.35\] {
   --tw-leading: 1.35;
   line-height: 1.35;
@@ -1883,6 +1878,9 @@
 }
 .text-\[color\:var\(--grnI\,\#15803d\)\] {
   color: var(--grnI,#15803d);
+}
+.text-\[color\:var\(--ld\)\] {
+  color: var(--ld);
 }
 .text-\[color\:var\(--mc\)\] {
   color: var(--mc);
@@ -3149,15 +3147,6 @@
 }
 .\[\&_a\]\:relative a {
   position: relative;
-}
-.\[\&_a\]\:inline-flex a {
-  display: inline-flex;
-}
-.\[\&_a\]\:items-center a {
-  align-items: center;
-}
-.\[\&_a\]\:gap-1 a {
-  gap: 4px;
 }
 .\[\&_a\]\:font-semibold a {
   --tw-font-weight: 600;

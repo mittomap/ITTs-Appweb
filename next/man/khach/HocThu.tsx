@@ -3,7 +3,7 @@ import { A } from '../nen/app';
 import { Icon } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, veLai } from '../nen/man';
-import { K, OChang, SanKhau, ThanhKyThi, U, canhKy, chonKy } from './chung';
+import { K, LuoiChang, OChang, SanKhau, ThanhKyThi, U, canhKy, chonKy } from './chung';
 import { XemAppMau } from './TrangKhach';
 
 /* Học thử (#/hoc-thu): đầu trang là clip app thật của kỳ thi đang xem và lối vào Bài 1 (anh 22/12/2026 chê thẻ làm thử một câu là "nhảm nhí"; docs/10 mục 49),
@@ -75,7 +75,7 @@ function HocThu() {
             ) : null}
             <div className="gx-oacts gx-tacts items-start mt-2">
               {L1 ? (
-                <a className="btn b-r gx-solid" href={A.url.lesson(L1.s.id)}>
+                <a className="btn b-r gx-solid gx-do" href={A.url.lesson(L1.s.id)}>
                   {U('gxTrial', 'Học thử Bài 1 chặng {ten}', { ten: K().chang(L1.c.id) }) + ' '}
                   <Icon ve="next" s={16} />
                 </a>
@@ -107,10 +107,10 @@ function HocThu() {
           {hop.length || !tuVan ? null : (
             <p className="muted">
               {U('gtWhich', 'Chưa biết nên bắt đầu từ chặng nào?') + ' '}
-              <a href="#/tu-van">{U('gtWhichA', 'Trả lời vài câu để biết')}</a>
+              <a className="inline-block" href="#/tu-van">{U('gtWhichA', 'Trả lời vài câu để biết')}</a>
             </p>
           )}
-          <div className="gx-legc grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-3.5">
+          <LuoiChang duong={duong}>
             {duong.map((c, i) => {
               const s = A.sessionsOf(c.id)[0],
                 xong = A.sessionStats(s).done;
@@ -121,17 +121,30 @@ function HocThu() {
                   i={i}
                   hop={hop.includes(c.id)}
                   href={A.url.lesson(s.id)}
-                  nho={<small>{(A.COURSE_INFO[c.id] || {}).fit || ''}</small>}
+                  nho={
+                    <>
+                      <span className="text-15 leading-[1.45] text-ink2">{U('gtSes1', 'Bài 1: {ten}', { ten: s.title || '' })}</span>
+                      <small>{U('gtSesN', 'Cả chặng {n} bài', { n: c.sessions })}</small>
+                    </>
+                  }
                   chan={
                     <>
-                      <Icon ve={xong ? 'check' : 'play'} s={14} />
-                      {' ' + (xong ? U('gtSesDone', 'Đã học thử Bài 1') : U('gtSes1', 'Bài 1: {ten}', { ten: s.title || '' }))}
+                      <span className="btn gx-lnut">
+                        <Icon ve="play" s={14} />
+                        {' ' + (xong ? U('gtSesAgain', 'Học lại') : U('gtSesGo', 'Học ngay'))}
+                      </span>
+                      {xong ? (
+                        <span className="flex items-center gap-1 text-14 font-semibold text-[color:var(--ld)]">
+                          <Icon ve="check" s={14} />
+                          {U('gtSesDone', 'Đã học thử Bài 1')}
+                        </span>
+                      ) : null}
                     </>
                   }
                 />
               );
             })}
-          </div>
+          </LuoiChang>
         </section>
       ) : null}
       <section className="gx-sec" aria-labelledby="gt-ts-h">
