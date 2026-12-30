@@ -39,6 +39,7 @@ export type KhoaHoc = {
   targetName: string;
   band: string;
   sessions: number;
+  hours?: number; /* tổng giờ cả chặng */
   mins?: number;
   altOf?: string; /* bản học nhanh của chặng nào */
   draft?: boolean;
