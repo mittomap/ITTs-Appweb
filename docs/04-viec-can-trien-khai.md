@@ -51,6 +51,7 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 14d | Mở lại đề TOEIC | Đang tạm khóa (`RULES.deTam`). Giáo viên soát xong thì mở. |
 | 14e | Gói đề (`dist/de-*.js`) nay chở 100 đề thi thử, nén còn khoảng 1,5 MB (trước 0,3 MB), tải ngầm sau khi app hiện. Mạng 3G mở thẳng Luyện tập, Thi thử phải chờ khoảng 7 giây | Khi chuyển đề sang database: tải theo kỳ thi, theo từng đề |
 | 14g | 3 khóa APTIS Cấp tốc vào database | **Xong ở lần đồng bộ 30/12/2026**, 16 bài nháp cũ của `aptis-b1ct` tự dọn cùng lúc (`DE_BO`). |
+| 14h | Dời database về Singapore | Database Neon đang ở Mỹ. Máy chủ app đã chuyển sang chạy cạnh database (30/12/2026) nên mỗi lần gọi chỉ còn một chuyến Việt Nam sang Mỹ, khoảng 0,25 giây. Dời hẳn về Singapore thì bớt nốt phần đó: tạo database mới vùng `sin1`, chép dữ liệu, đổi biến môi trường, đổi `regions` ở `next/vercel.json`. Nên làm trước khi mở bán, lúc dữ liệu còn ít. Chờ anh chốt. |
 | 15 | Quy định trả góp | Có rồi thì nhập vào admin › Thư viện kiến thức trợ lý để bé trả lời học viên. |
 | 16 | Thử ghi âm trên iPhone thật | Máy kiểm tự động chỉ giả lập được. |
 
