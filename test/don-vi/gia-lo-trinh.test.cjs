@@ -44,7 +44,7 @@ test('goalRun: mọi tổ hợp kỳ thi, trình độ, mục tiêu, giờ, tu�
     const S = A.goalSplit(R); if (S.length) assert.equal(S.reduce((t, x) => t + x.weeks, 0), R.weeks, ten + ' chia tuần');
     assert.ok(!/undefined|NaN|\[object|\{\w+\}/.test(JSON.stringify(A.goalSay(R, G))), ten); assert.ok(!/undefined|NaN/.test(JSON.stringify(A.goalHead(R, G))), ten);
   }
-  assert.ok(n > 500, String(n));
+  assert.ok(n > 200 * A.goalExams(G, D0).length, String(n)); /* đang ẩn một kỳ thi thì số tổ hợp ít đi */
 });
 test('goalRun: học nhiều giờ hơn thì không lâu hơn; nhiều tuần hơn thì không từ kịp thành chưa kịp', () => {
   let t = Infinity; for (const hpd of [0.5, 1, 1.5, 2, 3, 4]) { const R = A.goalRun({ exam: 'VSTEP', now: 'A2', goal: 'B1', weeks: 0, hpd }); assert.ok(R.weeks <= t); t = R.weeks; }

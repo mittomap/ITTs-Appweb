@@ -30,7 +30,7 @@ const HANG = {
   'Tính năng thêm, bỏ': /^src\/js\/data\/settings\.js$|^src\/admin\/(admin|mo-ban)\.js$|^src\/thu-tu-ma\.json$/
 };
 /* Phần nền: không kéo theo màn nào cụ thể */
-const NEN = /^src\/js\/(content|mat-mang)\.js$|^src\/js\/data\/guidebook-shots\.js$|^src\/admin\/man-qt\.js$|^next\/man\/(index|sau)\.ts$|^next\/khach\//;
+const NEN = /^src\/js\/(content|mat-mang)\.js$|^src\/admin\/man-qt\.js$|^next\/man\/(index|sau)\.ts$|^next\/khach\//;
 /* File phải thuộc một hàng */
 const XET = /^src\/(js|admin|css)\/|^scripts\/apps-script\/|^next\/(man|lib|bang|app|khach|pages)\//;
 module.exports = { HANG, NEN, XET };

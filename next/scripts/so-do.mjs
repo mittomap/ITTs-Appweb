@@ -80,7 +80,7 @@ function trai(x, y, p, ra) { /* x: giá trị; y: nghĩa theo tên trường */
   if (Array.isArray(x)) { const o = x.filter(laO); if (o.length) trai(Object.assign({}, ...o.slice().reverse()), y, p + '[]', ra); return; }
   if (!laO(x)) return;
   const K = Object.keys(x), v = K.map((k) => x[k]), chu = v.every((z) => typeof z === 'string');
-  if (chu && K.length > 8 && !K.every((k) => y[k])) { const dai = v.join('').length / K.length > 11; ra.push({ p: (p ? p + '.' : '') + '{tên}', k: 'chữ', y: `${K.length} mục`, ...(dai ? { ds: K.map((k) => [k, che(k, x[k])]) } : { md: K.slice(0, 4).map((k) => k + ': ' + che(k, x[k])).join(', ') + '...' }) }); return; }
+  if (chu && K.length > 7 && !K.every((k) => y[k])) { const dai = v.join('').length / K.length > 11; ra.push({ p: (p ? p + '.' : '') + '{tên}', k: 'chữ', y: `${K.length} mục`, ...(dai ? { ds: K.map((k) => [k, che(k, x[k])]) } : { md: K.slice(0, 4).map((k) => k + ': ' + che(k, x[k])).join(', ') + '...' }) }); return; }
   if (K.length > 1 && !K.some((k) => y[k]) && (v.every(laO) || v.every(Array.isArray))) { const q = (p ? p + '.' : '') + '{tên}'; ra.push({ p: q, k: kj(v[0]), y: K.slice(0, 6).join(', ') + (K.length > 6 ? '...' : '') }); trai(v.every(laO) ? Object.assign({}, ...v.slice().reverse()) : [].concat(...v), y, q, ra); return; }
   for (const k of K) { const z = x[k], q = p ? p + '.' + k : k, l = loai(z), don = l !== '[' && l !== '{'; ra.push({ p: q, k: kj(z), y: y[k] || '', ...(don && z !== '' && z !== null ? { md: che(k, String(z)) } : l === '[' && z.length && z.every((u) => !laO(u) && !Array.isArray(u)) ? { md: che(k, z.join(', ')) } : {}) }); trai(z, y, q, ra); }
 }

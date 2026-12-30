@@ -1154,7 +1154,7 @@ tt:khoa, tt:bai:{khóa}, tt:de, tt:thi | chữ[] | Thứ tự các mục` }
 /* ================= Nội dung admin: content_versions.data ================= */
 /* Khóa → [nhóm, nghĩa, {trường: nghĩa}]. Kiểu và giá trị mặc định lấy thẳng từ mã nguồn */
 export const ND = {
-  EXAMS: ['Khóa, kỳ thi', 'Ba kỳ thi', { color: 'Màu', full: 'Tên đầy đủ', on: 'Đang hiện trên app', scored: 'Điểm là số, không phải bậc' }],
+  EXAMS: ['Khóa, kỳ thi', 'Ba kỳ thi', { color: 'Màu', full: 'Tên đầy đủ', on: 'Đang hiện trên app', dot: 'Đợt đổi công tắc hiện, ẩn gần nhất: bản lưu ở đợt cũ hơn thì lấy theo app', scored: 'Điểm là số, không phải bậc' }],
   PATHS: ['Khóa, kỳ thi', 'Thứ tự các khóa trong lộ trình của từng kỳ thi'], COURSE_MAP: ['Khóa, kỳ thi', 'Thứ tự các kỳ thi', { examOrder: 'Thứ tự, cách nhau dấu phẩy' }], MAIN_COURSE: ['Khóa, kỳ thi', 'Mã khóa mặc định khi học viên chưa có khóa nào'], LEVEL_COLORS: ['Khóa, kỳ thi', 'Màu huy hiệu của từng bậc, mức điểm'],
   VSTEP_FORMAT: ['Khóa, kỳ thi', 'Cấu trúc bài thi VSTEP', { skill: 'Kỹ năng', time: 'Thời gian. Số phút đầu tiên cũng là giờ làm bài của đề thi thử', parts: 'Số phần, số câu', what: 'Gồm những gì' }], APTIS_FORMAT: ['Khóa, kỳ thi', 'Cấu trúc bài thi APTIS', { skill: 'Kỹ năng', time: 'Thời gian', parts: 'Số phần, số câu', what: 'Gồm những gì' }], TOEIC_FORMAT: ['Khóa, kỳ thi', 'Cấu trúc bài thi TOEIC', { skill: 'Kỹ năng', time: 'Thời gian', parts: 'Số phần, số câu', what: 'Gồm những gì' }],
   VSTEP_LEVELS: ['Khóa, kỳ thi', 'Quy điểm VSTEP ra bậc', { band: 'Khoảng điểm. Số nhỏ nhất là mốc xếp bậc cho thi thử, luyện tập', level: 'Bậc', note: 'Ghi chú' }],
