@@ -767,7 +767,7 @@ export interface AppCu {
   buddyInfo(): { color: string };
   bName(): string;
   lineText(kieu: string, hat?: number, n?: number): string;
-  buddyChips(): string;
+  buddyChips(mode?: 'stage' | 'tran'): string;
   toast(t: string, o?: string | { type?: string; day?: 1; long?: boolean; key?: string }): void;
   toastClose(key: string): void;
   tieng(k: 'ok' | 'no' | 'some'): boolean;

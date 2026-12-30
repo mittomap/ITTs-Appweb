@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 91e6695788c81f42 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 3d7086cda9fc9cb5 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -3735,25 +3735,42 @@
       io.observe(o);
       return () => io.disconnect();
     }, [c]);
-    return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "gx-dev ph" + (nho ? " sm" : ""), children: yen ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("img", { src: po, alt: "", loading: "lazy" }) : /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
-      "video",
-      {
-        ref: v,
-        "data-gxv": c,
-        src: `assets/gioi-thieu/vd/${c}.mp4`,
-        poster: po,
-        muted: true,
-        loop: true,
-        playsInline: true,
-        preload: "none",
-        "aria-hidden": "true",
-        tabIndex: -1,
-        onTimeUpdate: luc ? (e) => luc(e.currentTarget.currentTime) : void 0
-      },
-      c
-    ) });
+    return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "gx-dev ph" + (nho ? " sm" : ""), "data-cv": c, children: [
+      nho ? null : /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "gx-dtt", "aria-hidden": "true", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { children: "9:41" }),
+        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("i", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("svg", { width: "44", height: "12", viewBox: "0 0 44 12", fill: "currentColor", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("rect", { x: "0", y: "7", width: "2.6", height: "4", rx: "1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("rect", { x: "4", y: "5", width: "2.6", height: "6", rx: "1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("rect", { x: "8", y: "2.5", width: "2.6", height: "8.5", rx: "1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("rect", { x: "12", y: "0", width: "2.6", height: "11", rx: "1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("rect", { x: "21.5", y: "0.5", width: "19", height: "10.5", rx: "3", fill: "none", stroke: "currentColor", opacity: ".45" }),
+          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("rect", { x: "23.2", y: "2.2", width: "15.6", height: "7.1", rx: "1.8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("rect", { x: "41.5", y: "4", width: "1.6", height: "3.6", rx: ".8", opacity: ".5" })
+        ] })
+      ] }),
+      yen ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("img", { src: po, alt: "", loading: "lazy" }) : /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
+        "video",
+        {
+          ref: v,
+          "data-gxv": c,
+          src: `assets/gioi-thieu/vd/${c}.mp4`,
+          poster: po,
+          muted: true,
+          loop: true,
+          playsInline: true,
+          preload: "none",
+          "aria-hidden": "true",
+          tabIndex: -1,
+          onTimeUpdate: luc ? (e) => luc(e.currentTarget.currentTime) : void 0
+        },
+        c
+      ),
+      nho ? null : /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "gx-dhm", "aria-hidden": "true" })
+    ] });
   }
-  function SanKhau({ c, loi, mat = "win", co = 96 }) {
+  var QUANH = ["book", "timer", "redo", "chart"];
+  function SanKhau({ c, loi, mat = "win", co = 96, tren, chan: chan2 }) {
     const L3 = LOI[c], goc3 = (0, import_react14.useRef)(null), bong = (0, import_react14.useRef)(null), [luc, datLuc] = (0, import_react14.useState)({ c, k: 0 }), k = luc.c === c ? luc.k : 0, ma = loi ? mat : L3[k][1], MAT = loi ? [mat] : [...new Set(L3.map((x) => x[1]))];
     (0, import_react14.useLayoutEffect)(() => {
       if (!("IntersectionObserver" in window)) return;
@@ -3783,15 +3800,22 @@
       void b.offsetWidth;
       b.classList.add("gx-pop");
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "gx-stg grid grid-cols-[minmax(0,1fr)_auto] [align-items:end] gap-3.5 max-759:grid-cols-[minmax(0,1fr)_188px] max-759:gap-2", "data-stg": c, "data-fix": loi ? "1" : void 0, ref: goc3, children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: (tren ? "gx-stto " : "") + "gx-stg grid grid-cols-[minmax(0,1fr)_auto] [align-items:end] gap-3.5 max-759:grid-cols-[minmax(0,1fr)_188px] max-759:gap-2", "data-stg": c, "data-fix": loi ? "1" : void 0, ref: goc3, children: [
+      tren ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "gx-stchon", children: tren }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "gx-stbe flex flex-col items-end gap-1.5 pb-7 min-w-0 max-759:pb-3 cursor-pointer", onClick: () => A.assistOpen && A.assistOpen(), children: [
         /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "gx-obub [&_p]:mx-0 [&_p]:mt-0.5 [&_p]:mb-0 gx-pop", "aria-live": "polite", ref: bong, children: [
           /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(TenBe2, {}),
           /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { children: loi || U(L3[k][2], L3[k][3]) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "gx-oart flex-none leading-[0] max-759:[&_svg]:w-21 max-759:[&_svg]:h-21", children: MAT.map((m) => /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { "data-mood": m, hidden: m !== ma, children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Hinh, { mood: m, s: co }) }, m)) })
+        /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "gx-oart flex-none leading-[0] max-759:[&_svg]:w-21 max-759:[&_svg]:h-21", children: [
+          MAT.map((m) => /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { "data-mood": m, hidden: m !== ma, children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Hinh, { mood: m, s: co }) }, m)),
+          tren ? QUANH.map((ve) => /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("i", { className: "gx-oq4", "aria-hidden": "true", style: { color: A.mauMuc(ve) || void 0 }, children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Icon, { ve, s: 20 }) }, ve)) : null
+        ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(DienThoai, { c, luc: loi ? void 0 : doi2 })
+      /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "gx-stdt", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(DienThoai, { c, luc: loi ? void 0 : doi2 }),
+        chan2
+      ] })
     ] });
   }
   function HocPhiThang({ ex, gm, N, nhan, dam, gon: gon3, phu, R: R0, tre }) {
@@ -4121,8 +4145,11 @@
     };
     const tenNay = (v) => (NL.find((x) => x[0] === v) || [])[2] || v;
     const hoi = !ex ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(TheTo, { k: "gxoex", ds: XS.map((e) => [e, e, khoangMuc(e)]), ten: U("gExamQ", "Bạn thi gì?"), bam: lam(chonKyThi) }) : !goal ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(TheTo, { k: "gxog", ds: GL.map((g) => [g[0], g[0], g[1] || ""]), ten: U("gxOpenGoalQ", "Bạn cần đạt mức nào?"), bam: lam(chonDauRa) }) : !now ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(TheTo, { k: "gxon", ds: NL.map((x) => [x[0], x[2] || x[0], gon2(x[1])]), ten: U("gxOpenNowQ", "Bây giờ bạn đang ở mức nào?"), bam: lam(chonDangO) }) : ok && !R.cls ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-orow flex flex-col gap-1.5", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: U("gxOpenHpd", "Mỗi ngày bạn học được") }),
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "sh-seg gx-oseg mb-4" + (hpdOn ? "" : " gx-osug"), role: "radiogroup", "aria-label": U("gxOpenHpd", "Mỗi ngày bạn học được"), children: K().gio().map((h) => /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 text-14", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "font-semibold text-mute", children: U("gxOpenHpd", "Mỗi ngày bạn học được") }),
+        hpdOn ? null : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "gx-ohint text-13 text-ink2", children: U("gxOpenHpdS", "Đang tính theo mức nhiều bạn chọn, bấm để đổi") })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "sh-seg gx-oseg" + (hpdOn ? "" : " gx-osug"), role: "radiogroup", "aria-label": U("gxOpenHpd", "Mỗi ngày bạn học được"), children: K().gio().map((h) => /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
         "button",
         {
           type: "button",
@@ -4133,14 +4160,16 @@
           children: h[1]
         },
         h[0]
-      )) }),
-      hpdOn ? null : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "gx-ohint mx-0 -mt-0.5 mb-0 text-[13.5px] text-ink2", children: U("gxOpenHpdS", "Đang tính theo mức nhiều bạn chọn, bấm để đổi") })
+      )) })
     ] }) : null;
     const gioTx = K().tenGio(hpd);
-    const lo = !du ? null : !ids.length ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "m-0 text-15 text-ink2", children: U("gxOpenNoRoute", "Mức này cần tư vấn riêng. Bạn trả lời thêm vài câu để app tính kỹ hơn nhé.") }) : R.cls ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "m-0 text-15 text-ink2", children: U("gxOpenCls", "Cấp tốc là lớp có giáo viên. Tư vấn viên sẽ báo lịch học.") }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-oout bg-[color-mix(in_srgb,var(--bac,#D0182F)_7%,var(--card))] rounded-16 px-4 py-3.5 flex flex-col gap-2.5", "aria-live": "polite", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-owk flex flex-wrap flex-col items-start gap-0.5", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: U("gxOpenWk", "{tuan}", { tuan: A.lauR(R) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: U("gxOpenWkS", "mỗi ngày học {gio}", { gio: gioTx }) })
+    const lo = !du ? null : !ids.length ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "m-0 text-15 text-ink2", children: U("gxOpenNoRoute", "Mức này cần tư vấn riêng. Bạn trả lời thêm vài câu để app tính kỹ hơn nhé.") }) : R.cls ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "m-0 text-15 text-ink2", children: U("gxOpenCls", "Cấp tốc là lớp có giáo viên. Tư vấn viên sẽ báo lịch học.") }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-oout flex flex-col gap-2.5", "aria-live": "polite", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "flex items-center justify-between gap-3", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "text-14 text-ink2", children: U("gxOpenPlanT", "Lộ trình dự kiến") }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-owk flex flex-col items-end gap-0.5 text-right", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: U("gxOpenWk", "{tuan}", { tuan: A.lauR(R) }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: U("gxOpenWkS", "mỗi ngày học {gio}", { gio: gioTx }) })
+        ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("ol", { className: "gx-olegs [list-style:none] m-0 p-0 flex flex-row gap-1.5 max-759:flex-col min-760:[&:has(>li:nth-child(4))]:grid min-760:[&:has(>li:nth-child(4))]:grid-cols-[repeat(2,minmax(0,1fr))]", children: [
         ids.map((id, i) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("li", { style: kieu2({ "--w": tuan(id) || 1 }), children: [
@@ -4152,60 +4181,63 @@
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: U("gfLegW", "khoảng {tuan}", { tuan: A.lauTx(tuan("mock"), "con") }) })
         ] }) : null
       ] }),
-      R.W && RW > R.W ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "m-0 text-[13.5px] text-ink2", children: U("gxOpenLate", "Bạn thi sau {w}. Gói gợi ý có cách học hợp với ngày thi này.", { w: A.goalWhenTx(R.W) }) }) : null,
-      P ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-ofee flex justify-between items-baseline gap-3 [border-top:1px_solid_var(--line)] pt-3 text-15", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: U("gxOpenFee", "Học phí {thang} tháng", { thang: gm }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: A.money(P.price || 0) })
-      ] }) : null
+      R.W && RW > R.W ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "m-0 text-[13.5px] text-ink2", children: U("gxOpenLate", "Bạn thi sau {w}. Gói gợi ý có cách học hợp với ngày thi này.", { w: A.goalWhenTx(R.W) }) }) : null
     ] });
-    const V = { co: tenNay(now), dau: goal, tuan: R ? A.lauR(R) : "" }, loi = !ex ? "" : du && tuHoc ? U("gxOpenSay2", "Từ {co} lên {dau} mất khoảng {tuan}. Bạn xem gói gợi ý bên dưới nha!", V) : !goal ? U("gxOpenAsk2", "Bạn cần đạt mức nào của {kythi}?", { kythi: ex }) : !now ? U("gxOpenAsk3", "Còn bây giờ bạn đang ở mức nào?") : U("gxOpenAsk4", "Mức này cần tư vấn kỹ hơn một chút nha."), hang = [];
+    const sangTuVan2 = () => {
+      const X1 = K().nay();
+      K().datBuoc(X1.done ? "res" : X1.left[0]);
+      A.loc.hash = "#/tu-van";
+    };
+    const V = { co: tenNay(now), dau: goal, tuan: R ? A.lauR(R) : "" }, loi = !ex ? "" : du && tuHoc ? U("gxOpenSay2", "Từ {co} lên {dau} mất khoảng {tuan}. Bấm Xem gói gợi ý để coi kỹ hơn nha!", V) : !goal ? U("gxOpenAsk2", "Bạn cần đạt mức nào của {kythi}?", { kythi: ex }) : !now ? U("gxOpenAsk3", "Còn bây giờ bạn đang ở mức nào?") : U("gxOpenAsk4", "Mức này cần tư vấn kỹ hơn một chút nha."), hang = [];
     if (XS.length > 1 && ex) hang.push(/* @__PURE__ */ (0, import_jsx_runtime21.jsx)(HangDaChon, { k: "gxoex", ds: XS.map((e) => [e, e]), ten: U("gxRowEx", "Kỳ thi"), nay: ex, bam: lam(chonKyThi) }, "ex"));
-    if (goal && GL.length > 1) hang.push(/* @__PURE__ */ (0, import_jsx_runtime21.jsx)(HangDaChon, { k: "gxog", ds: GL.map((g) => [g[0], g[0]]), ten: U("gxRowGoal", "Cần đạt"), nay: goal, bam: lam(chonDauRa) }, "g"));
+    if (goal && GL.length > 1) hang.push(/* @__PURE__ */ (0, import_jsx_runtime21.jsx)(HangDaChon, { k: "gxog", ds: GL.map((g) => [g[0], g[0]]), ten: U("gxRowGoal", "Mức cần đạt"), nay: goal, bam: lam(chonDauRa) }, "g"));
     if (now && NL.length > 1) hang.push(/* @__PURE__ */ (0, import_jsx_runtime21.jsx)(HangDaChon, { k: "gxon", ds: NL.map((x) => [x[0], x[2] || x[0]]), ten: U("gxRowNow", "Đang ở"), nay: now, bam: lam(chonDangO) }, "n"));
-    return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("section", { className: "gx-open gx-bleed" + (du ? " is-done" : ""), "aria-labelledby": "gx-open-h", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-in grid gap-[clamp(24px,4vw,64px)] w-full grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] [align-items:start] max-900:grid-cols-[minmax(0,1fr)]", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-ohost flex flex-col min-w-0 gap-3.5", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "gx-eb", children: U("gxOpenTop", "Luyện thi {ds}", { ds: XS.join(" · ") }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h1", { id: "gx-open-h", className: "gx-h1 text-[length:clamp(28px,3.6vw,46px)] leading-[1.1] tracking-[-.022em] mx-0 mt-1 mb-3.5", children: U("gxOpenH", "Học từng bài, có bé kèm từng câu") }),
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("p", { className: "gx-olead text-[length:clamp(16px,1.35vw,18px)] leading-[1.55] text-ink2 mx-0 mt-0 mb-1.5 max-w-[32em]", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("section", { className: "gx-open gx-bleed" + (du ? " is-done" : ""), "aria-labelledby": "gx-open-h", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-in gx-onen grid w-full", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-ohost flex flex-col min-w-0", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h1", { id: "gx-open-h", className: "gx-h1", children: U("gxOpenH", "Học từng bài, có bé kèm từng câu") }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("p", { className: "gx-olead text-ink2 leading-[1.5]", children: [
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "max-600:hidden", children: U("gxOpenLead", "Bài học, đề thi thử, sổ câu sai trong một app. Chọn kỳ thi, mức cần đạt, mức đang có là biết bạn cần học bao lâu, hết bao nhiêu.") }),
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "hidden max-600:inline", children: U("gxOpenLeadM", "Bài học, thi thử, sổ câu sai trong một app.") })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-oroute flex flex-col gap-3.5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-opts3 flex flex-col gap-3", children: [
-            hang.length ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "flex flex-col gap-2.5 mb-1.5", children: hang }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-oroute flex flex-col", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "flex flex-wrap items-baseline justify-between gap-x-3", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h2", { className: "m-0 text-17 font-bold leading-[1.3]", children: U("gxOpenCardT", "Tính toán lộ trình") }),
+            raLoTrinh && !X2.done ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { type: "button", className: "btn b-link gx-ongay", "data-gxroute": "", onClick: sangTuVan2, children: U("gxOpenMore", "Tính theo ngày thi của bạn") }) : null
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-opts3 flex flex-col", children: [
+            hang.length ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "gx-ohang flex flex-col", children: hang }) : null,
             hoi
           ] }),
-          du ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-ores2 bg-card rounded-22 p-[clamp(18px,2vw,24px)] [box-shadow:0_24px_44px_-26px_rgba(60,30,12,.45),0_2px_6px_rgba(60,30,12,.06)] flex flex-col gap-3.5 gx-rise", children: [
+          du ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-ores2 bg-card flex flex-col gx-rise", children: [
             lo,
-            /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-oacts", children: [
-              raLoTrinh ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("button", { type: "button", className: "btn b-r gx-solid", "data-gxgoi": "", onClick: () => xemGoi(hpd), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-otra" + (P ? " co-gia" : ""), children: [
+              P ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-ofee flex justify-between items-baseline gap-x-3", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: U("gxOpenFee", "Học phí {thang} tháng", { thang: gm }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: A.money(P.price || 0) })
+              ] }) : null,
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "gx-oacts", children: raLoTrinh ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("button", { type: "button", className: "btn b-r gx-solid", "data-gxgoi": "", onClick: () => xemGoi(hpd), children: [
                 U("gxOpenPack", "Xem gói gợi ý cho bạn") + " ",
                 /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { ve: "next", s: 16 })
-              ] }) : null,
-              X2.done && raLoTrinh ? null : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
-                "button",
-                {
-                  type: "button",
-                  className: "btn " + (raLoTrinh ? "b-link" : "b-r gx-solid"),
-                  "data-gxroute": "",
-                  onClick: () => {
-                    const X1 = K().nay();
-                    K().datBuoc(X1.done ? "res" : X1.left[0]);
-                    A.loc.hash = "#/tu-van";
-                  },
-                  children: U("gxOpenMore", "Tính theo ngày thi của bạn")
-                }
-              )
+              ] }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { type: "button", className: "btn b-r gx-solid", "data-gxroute": "", onClick: sangTuVan2, children: U("gxOpenMore", "Tính theo ngày thi của bạn") }) })
             ] })
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "gx-owait px-4 py-3.5 rounded-16 bg-[color:var(--bg2,#F6F4F1)] m-0 text-14 text-mute", children: U("gxOpenWait", "Chưa cần tài khoản, khoảng 30 giây.") })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "gx-owait m-0 text-14 text-mute", children: U("gxOpenWait", "Chưa cần tài khoản, khoảng 30 giây.") })
         ] }),
-        !du && X2.ex && (X2.done || f.when) ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "gx-ofoot flex flex-wrap items-center gap-y-1 gap-x-3.5 mt-[clamp(18px,3vw,36px)] text-[14.5px] text-ink2 max-759:flex-col max-759:items-start max-759:gap-y-0.5 max-759:gap-x-3", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { type: "button", className: "btn b-link gx-ocont", "data-gxstep": X2.done ? "res" : X2.left[0], onClick: () => toiTuVan(X2.done ? "res" : X2.left[0]), children: X2.done ? U("gxOpenRes", "Xem lại lộ trình đầy đủ của bạn") : U("gxOpenCont", "Xem tiếp lộ trình của bạn") }) }) : null
+        !du && X2.ex && (X2.done || f.when) ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "gx-ofoot mt-3 text-[14.5px]", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { type: "button", className: "btn b-link gx-ocont", "data-gxstep": X2.done ? "res" : X2.left[0], onClick: () => toiTuVan(X2.done ? "res" : X2.left[0]), children: X2.done ? U("gxOpenRes", "Xem lại lộ trình đầy đủ của bạn") : U("gxOpenCont", "Xem tiếp lộ trình của bạn") }) }) : null
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-ostage flex flex-col min-w-0 max-900:static gap-2.5", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(SanKhau, { c: raLoTrinh ? "lo-trinh" : canhKy(ex), loi, mat: du && ok ? "win" : "ok" }),
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "gx-ocap mx-0 -mt-1 mb-0 text-13 text-mute", children: raLoTrinh ? U("gxCapLt", "Lộ trình thật trong app của một bạn đang học") : U("gxCap", "Quay từ app thật, không phải hình minh họa") }),
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "gx-opick flex flex-col gap-2 max-w-[440px]", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Html, { h: A.buddyChips() }) })
-      ] })
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "gx-ostage min-w-0", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
+        SanKhau,
+        {
+          c: raLoTrinh ? "lo-trinh" : canhKy(ex),
+          loi,
+          mat: du && ok ? "win" : "ok",
+          co: 128,
+          tren: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-opick", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: U("gxOpenPick", "Bạn đồng hành học tập") }),
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Html, { h: A.buddyChips("tran") })
+          ] }),
+          chan: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "gx-ocap text-13 text-mute", children: raLoTrinh ? U("gxCapLt", "Lộ trình thật trong app của một bạn đang học") : U("gxCap", "Quay từ app thật, không phải hình minh họa") })
+        }
+      ) })
     ] }) });
   }
   function XemAppMau({ id, muiTen }) {
