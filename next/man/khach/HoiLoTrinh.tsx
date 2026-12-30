@@ -78,7 +78,13 @@ export function traLoi(k: string, v: string, nut: Element | null) {
     else luu({ exam: ex, goal: goal || '', now: '', tested: '', nowMode: 'self' }, { unsure: 0, goal: goal ? 1 : 0, now: 0 });
     A.setGuestExam(ex);
   }
-  if (k === 'goal') luu({ goal: v }, { goal: 1 });
+  if (k === 'goal') {
+    /* mức đang có bằng hay cao hơn mục tiêu mới: hỏi lại trình độ, không lặng lẽ tư vấn mức khác */
+    const LD = GS.ladder(X.ex),
+      bac = (m: string) => LD.findIndex((l) => l[0] === m);
+    if (X.now && bac(v) >= 0 && bac(X.now) >= bac(v)) luu({ goal: v, now: '', tested: '', nowMode: 'self' }, { goal: 1, now: 0, score: '' });
+    else luu({ goal: v }, { goal: 1 });
+  }
   if (k === 'when' && v === 'date') {
     luu({ whenMode: 'date' }, { wd: 1, when: 0 });
     K().datBuoc('when');
@@ -304,6 +310,7 @@ function CauTrinhDo({ X }: { X: TrangThai }) {
   const n = K().de.soCau(X.ex),
     coDe = A.goalState!.testOn() && n > 0,
     daLam = X.S.nowMode === 'test' && !!X.S.tested,
+    bac = (m: string) => X.LD.findIndex((l) => l[0] === m) /* mức bằng hay cao hơn mục tiêu thì không chào, như form trong tài khoản */,
     phut = (G().test || {}).minutes || 5;
   return (
     <>
@@ -335,7 +342,7 @@ function CauTrinhDo({ X }: { X: TrangThai }) {
           <p className="text-14 text-mute mx-0 mt-4.5 mb-2.5 font-semibold">{U('gxOr', 'Hoặc bạn tự chọn')}</p>
         </>
       ) : null}
-      <LuaChonTo k="now" ds={X.LD.map((l): LuaChon => [l[0], l[1]])} nay={X.now} />
+      <LuaChonTo k="now" ds={X.LD.filter((l) => !X.goal || bac(X.goal) < 0 || bac(l[0]) < bac(X.goal)).map((l): LuaChon => [l[0], l[1]])} nay={X.now} />
       {daLam ? <p className="text-[14.5px] text-mute mx-0 mt-3.5 mb-0">{U('gfTestHint', 'Bài này chưa kiểm tra Nghe, Nói, Viết.')}</p> : null}
     </>
   );

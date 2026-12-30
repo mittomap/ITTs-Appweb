@@ -4113,7 +4113,7 @@ select:disabled{cursor:default}
   .mock .exam-bar:has(.mk-steps):has(.timer)>.row b{display:block;font-size:14px;line-height:1.25}.mock .exam-bar:has(.mk-steps):has(.timer) .eyebrow{font-size:11px}
   .mock .exam-bar:has(.mk-steps) .timer{flex:none;font-size:17px;gap:5px}.mock .exam-bar:has(.mk-steps):has(.timer) .rp-btn.bar{height:36px;min-height:36px}
 }
-/* ---------- Tư vấn lộ trình vừa một khung hình (anh 30/12/2026; docs/10 mục 68; đo: scripts/mot-khung-test.js). Khung: next/man/tu-van/khung.tsx ---------- */
+/* ---------- Tư vấn lộ trình vừa một khung hình (anh 30/12/2026; docs/10 mục 71; đo: scripts/mot-khung-test.js). Khung: next/man/tu-van/khung.tsx ---------- */
 .tv-the{align-self:stretch;width:100%}.tv-the button{flex:1 1 auto;min-width:0;padding-left:6px;padding-right:6px;white-space:nowrap}
 .tv-p{display:none;min-width:0}.tv-p.on{display:block}
 .tv-doc{display:flex;flex-direction:column;gap:12px;min-width:0}.tv-doc .gl-paces{margin-top:0}
@@ -4169,3 +4169,12 @@ select:disabled{cursor:default}
 @media (max-width:560px){.tv-khung .gl-paces button[role=radio][aria-checked=false] small:not(.gl-need){display:none}}
 @media (max-width:900px) and (max-height:600px){.tv-khung .gl-paces button[role=radio] small:not(.gl-need){display:none!important}.tv-khung .gl-paces button[role=radio]{padding-top:7px;padding-bottom:7px}.tv-khung .gl-kn-o:has(>:nth-child(4)) button{min-height:38px;padding-top:2px;padding-bottom:2px}.tv-khung .gl-kn:has(.gl-kn-o>:nth-child(4))>p,.tv-khung .gl-sao,.tv-khung .gl-kn .tv-dan{display:none}}
 @media (max-width:1023px){.tv-bo .gl-con{display:none}}
+@media (max-width:560px){.tv-khung .gl-kn-o:has(>:nth-child(3)) b{line-height:1.25}.tv-khung .gl-kn:has(.gl-kn-o>:nth-child(3)) h3{margin:6px 0 4px}.tv-khung .gl-kn-o:has(>:nth-child(3))~.tv-dan{margin-top:6px;line-height:1.35}.tv-khung .gl-kn .gl-verdict h2{font-size:19px}}
+@media (max-width:900px) and (max-height:600px){.tv-khung .gl-kn:has(.gl-kn-o>:nth-child(3)) h3{display:none}}
+@media (max-width:1023px){.tv-khung .camp-l.trong{display:none}}
+@media (max-width:1023px){.tv-bo[data-chua~=when] [data-gq=whenPick][aria-checked=true],.tv-bo[data-chua~=hpd] [data-gq=hpd][aria-checked=true]{background:var(--card);border-color:var(--line);color:inherit;font-weight:inherit}
+  .tv-khung .tv-mua .gl-acts{flex-wrap:nowrap;gap:8px}.tv-khung .tv-mua .gl-acts .btn{flex:1 1 0;min-width:0}.tv-khung .tv-mua .gl-acts .btn:nth-child(2),.tv-khung .tv-mua .gl-acts .btn:has(+.btn){font-size:14px;padding-left:6px;padding-right:6px;letter-spacing:-.01em}.tv-khung .tv-mua .gl-acts .btn:has(+.btn) svg,.tv-khung .tv-mua .gl-acts .btn+.btn svg{display:none}}
+@media (min-width:1024px) and (max-height:700px){.tv-bo #gl-date{min-height:36px;margin-top:6px}}
+.tv-khung .gl-kn-o button>svg{margin-left:4px}@media (max-width:380px){.tv-khung .tv-mua .gl-acts .btn:has(+.btn),.tv-khung .tv-mua .gl-acts .btn+.btn{font-size:13px}}
+@media (min-width:1024px) and (max-height:700px){.tv-bo:has(#gl-date) .gl-qs>.gl-q{padding-top:5px;padding-bottom:5px}}
+@media (min-width:1024px){.tv-bo .tv-p[data-p=ct].on{padding-bottom:22px;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}}

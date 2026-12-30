@@ -94,6 +94,7 @@ node scripts/cao-the-test.js                             # khi đụng thẻ kh�
 node scripts/da-mua-test.js                              # khi đụng form tư vấn của người đã mua, hạn gói, khối mua thêm ở màn khách (goal-left.js, goal.js, guest.js) (~1 phút); smoke-test tự gọi
 node scripts/kip-test.js                                 # khi đụng kịp / chưa kịp, khả năng đạt (goal-calc.js, plan.js): Tư vấn, Lộ trình, Trang chủ phải nói giống nhau (~20 giây); smoke-test tự gọi
 node scripts/sat-thang-test.js                           # khi đụng số tháng gợi ý, câu dưới thanh số tháng (goal-calc.js, A.moFit, goal-left.js) (~20 giây); smoke-test tự gọi
+node scripts/mot-khung-test.js                          # khi đụng Tư vấn lộ trình, khối giá ở kết quả tư vấn (next/man/tu-van/, khach/KetQuaKhach.tsx, goal-calc.js): vừa một khung hình ở 5 cỡ, giá và nút chính luôn thấy (docs/10 mục 71) (~1 phút; ANH=/tmp/khung chụp); smoke-test tự gọi
 node scripts/so-gio-test.js                              # khi đụng số phút, số buổi, số tuần (A.partMins, plan.js, goal-calc.js): tư vấn, trang chặng, Lộ trình phải khớp (~20 giây); smoke-test tự gọi
 node scripts/tk-test.js                                  # khi đụng tài khoản, đăng nhập, đồng bộ (auth.js, login.js, dong-bo.js, tk.gs); smoke-test tự gọi
 node scripts/dong-vai.js                                 # đóng vai người thật từng bước, nhiều người chung một máy chủ giả (cách dùng: đầu file, docs/14 mục 3)

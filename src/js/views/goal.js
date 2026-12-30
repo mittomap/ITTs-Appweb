@@ -122,7 +122,7 @@
         T.when ? (T.now || T.hpd ? '+' : 'mình ') + (S.whenMode === 'date' && S.date ? X('zmDay', { ngay: S.date.split('-').reverse().join('/') }) : S.whenMode === 'none' ? X('zsWhenNo') : X('zmWeeks', { tuan: A.goalWhenTx(R.W || S.when) })) : '',
         T.focus && FOC[R.focus] ? X('zmFocus', { cach: FOC[R.focus] }) : '',
         T.pace && S.paceFor === paceSig(S) && !R.cls && PACE[R.pace] ? X('zmPace', { nhip: PACE[R.pace] }) : '',
-        X('zsLegs', { chang: stgs(R.courses, R.nowFrom) }), '+' + X('zsWeeks', { tuan: A.lauR(R) }),
+        X('zsLegs', { chang: stgs(R.courses, R.nowFrom) }), '+' + X('zsWeeks', { tuan: A.lauR(R) }), !R.cls && A.goalHead(R, G(), A.goalSoon(R)).fit === 'late' ? X('zsLate') : '',
         R.cls ? (o ? (R.cls.fee ? X('zmFee', { gia: A.money(R.cls.fee) }) : '') : X('zmCls', { lop: lvl(R.cls.cid) }) + (R.cls.fee ? ', ' + price(R.cls.fee) : '')) : P.months && (S.plan || (R.focus !== 'class' && !A.COURSES.some((c) => c && c.owned && c.exam === R.exam))) ? (S.plan ? X('zsMo', { thang: P.months, gia: A.money(P.price) }) : '+' + X('zmPlan', { thang: P.months }) + ', ' + price(P.price)) : '',
         on ? '+' + X('zmAdd', { them: on }) : '', on && R.totalPrice ? '+' + X('zmTotal', { gia: A.money(R.totalPrice) }) : ''];
       A.zaloGo(topic, L, 'lo-trinh', o);

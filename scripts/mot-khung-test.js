@@ -1,4 +1,4 @@
-/* TƯ VẤN LỘ TRÌNH VỪA MỘT KHUNG HÌNH (anh 30/12/2026: "không có UX-UI trong 1 khung hình, hãy fit cho nó padding và kích cỡ nó khớp tỉ lệ 100% của màn hình bao gồm cả mobile"; docs/10 mục 68).
+/* TƯ VẤN LỘ TRÌNH VỪA MỘT KHUNG HÌNH (anh 30/12/2026: "không có UX-UI trong 1 khung hình, hãy fit cho nó padding và kích cỡ nó khớp tỉ lệ 100% của màn hình bao gồm cả mobile"; docs/10 mục 71).
    Cỡ đo = phần trang còn thấy sau khi trừ thanh trình duyệt, trình duyệt để 100%. Mỗi màn (từng câu hỏi, từng thẻ của kết quả, form trong tài khoản) phải nằm trọn từ đầu trang tới hết khối, không phải cuộn; giá và nút chính luôn thấy; chữ không dưới 13px (nhãn phụ 12px).
    Thẻ Chi tiết là phần đọc thêm: được cuộn, nhưng nút chính vẫn thấy trên điện thoại.
    Chạy: python3 scripts/may-chu.py & node scripts/mot-khung-test.js [cỡ, vd 390x664]   (~1 phút). ANH=/tmp/khung chụp từng màn, BANG=1 in mọi số đo */
@@ -36,6 +36,11 @@ const do1 = (p, sel) => p.evaluate((sel) => { scrollTo(0, 0); const hien = (e) =
     const the = async (ten, sel) => { const L = await p.evaluate(() => [...document.querySelectorAll('.tv-the button')].filter((e) => e.offsetParent).map((e) => e.dataset.tv)); for (const t of L) { await p.click(`.tv-the [data-tv="${t}"]`); await p.waitForTimeout(60); await soat(`${ten}, thẻ ${t}`, sel, { gia: 1, doc: t === 'ct' }); } };
     for (const k of ['exam', 'goal', 'when', 'now', 'hpd']) { await nap(p, CA['chưa kịp'], 0, k); await soat('khách, câu ' + k, '.gx-qcol'); }
     for (const [ten, S] of Object.entries(CA)) { await nap(p, S, 0); await the('khách, ' + ten, '.tv-khung'); await nap(p, S, 1); await the('tài khoản, ' + ten, '.tv-khung,.gl-qs'); }
+    /* người đã mua: tài khoản mẫu còn gói, có ngày thi đã đặt (người duyệt 30/12/2026) */
+    await p.goto(B); await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); localStorage.setItem('itts-tour-off', '1'); }); await p.goto('about:blank'); await p.goto(B); await p.waitForFunction(() => window.App && document.querySelector('#view') && document.querySelector('#view').children.length);
+    await p.evaluate(() => { App.loc.hash = '#/chon-lo-trinh/vstep'; }); await p.waitForSelector('.tv-bo'); await p.waitForTimeout(350);
+    { const L = await p.evaluate(() => [...document.querySelectorAll('.tv-the button')].filter((e) => e.offsetParent).map((e) => e.dataset.tv)); if (!L.length) { loi++; console.log('LỖI: tài khoản đã mua không có thẻ kết quả'); } for (const t of L) { await p.click(`.tv-the [data-tv="${t}"]`); await p.waitForTimeout(60); await soat(`đã mua, thẻ ${t}`, '.tv-khung,.gl-qs', { doc: t === 'ct' }); if (!(await p.evaluate(() => { const n = [...document.querySelectorAll('.tv-mua .btn')].filter((e) => e.offsetParent); return n.length && n.every((e) => e.getBoundingClientRect().bottom <= innerHeight + 1 && e.scrollWidth <= e.clientWidth + 1); }))) { loi++; console.log(`LỖI ${w}x${h}, đã mua, thẻ ${t}: nút bị cắt hoặc nằm ngoài màn`); } } }
+    await nap(p, CA['chưa kịp'], 1);
     if (dt) for (let i = 0; i < 5; i++) { await p.click(`.tv-dau [data-tvcau="${i}"]:is(.gx-pick)`); await p.waitForTimeout(60); await soat('tài khoản, câu ' + (i + 1), '.gl-qs'); }
     await c.close();
   }));

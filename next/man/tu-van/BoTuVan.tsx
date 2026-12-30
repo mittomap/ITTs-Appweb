@@ -234,12 +234,12 @@ function NgayThi({ M, lam, xong }: { M: MayTuVan; lam: Lam; xong: (cau: string) 
               lam(o, () => M.ngayThi(o.value));
             }}
           />
-          <small className="gl-hint">
+          <small className={'gl-hint' + (S.date && con >= 0 ? ' tinh' : '')}>
             {!S.date ? 'Chọn ngày thi bạn đã đăng ký.' : con < 0 ? 'Ngày này đã qua, bạn chọn lại ngày thi sắp tới nhé.' : `Còn khoảng ${A.goalWhenTx(con)} tới ngày thi.`}
           </small>
         </>
       ) : S.whenMode === 'none' ? (
-        <small className="gl-hint">
+        <small className="gl-hint tinh">
           App tính theo số giờ bạn chọn và để dành sẵn thời gian ôn. Khi có ngày thi, bạn quay lại chọn để app tính sát hơn.
         </small>
       ) : (g.hint || {}).when ? (
@@ -250,7 +250,7 @@ function NgayThi({ M, lam, xong }: { M: MayTuVan; lam: Lam; xong: (cau: string) 
 }
 /* Số tháng (bán theo tháng), học phí lớp, hoặc các gói khóa lẻ */
 const chang = (R: KetQua, c: { id: string }) => TV().chang(c.id, c.id === (R.courses[0] || {}).id ? R.nowFrom : '');
-function SoThang({ M, R, lam, coLoiKhuyen }: { M: MayTuVan; R: KetQua; lam: Lam; coLoiKhuyen: boolean }) {
+function SoThang({ tre, M, R, lam, coLoiKhuyen }: { M: MayTuVan; R: KetQua; lam: Lam; coLoiKhuyen: boolean; tre?: boolean }) {
   const P = R.plan || {},
     co = R.courses.filter((c) => c.owned).map((c) => chang(R, c)),
     dangCo = co.join(', ');
@@ -280,7 +280,7 @@ function SoThang({ M, R, lam, coLoiKhuyen }: { M: MayTuVan; R: KetQua; lam: Lam;
           chu={(x) => x + ' tháng'} /* giá ghi một lần, cạnh nút chính */
           nhan="Số tháng học"
           vach={A.moMarks(MS, 'tháng')}
-          goiY={R.sugMonths}
+          goiY={tre ? undefined : R.sugMonths} /* chưa kịp ngày thi: số tháng này chỉ tới ngày thi, không gọi là app gợi ý */
           tha={(x) => lam(null, () => M.goi('mo:' + x))}
         />
         <p className="gl-note">
@@ -459,10 +459,10 @@ function DuongTuan({ R }: { R: KetQua }) {
         {R.W ? <i className="absolute top-0 bottom-0 w-0.5 bg-ink" style={{ left: `calc(${pt(R.W)} - 1px)` }} /> : null}
       </div>
       <div className="gl-axis relative h-5 mt-1 text-12 text-faint [&_span]:absolute [&_span]:left-0 [&_span]:whitespace-nowrap">
-        <span>Hôm nay</span>
+        {R.W && R.W / span < 0.45 ? null : <span>Hôm nay</span>}
         <span
           className={'gl-end' + (R.W ? ' gl-ex' : '')}
-          style={R.W && R.W / span <= 0.8 ? { left: pt(R.W), transform: 'translateX(-50%)' } : { right: 0 }}
+          style={R.W && R.W / span <= 0.8 ? R.W / span < 0.2 ? { left: 0 } : { left: pt(R.W), transform: 'translateX(-50%)' } : { right: 0 }}
         >
           {R.W ? 'Thi · ' + A.goalWhenTx(R.W) + ' nữa' : 'Xong · ' + A.lauR(R)}
         </span>
@@ -517,6 +517,7 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
     theToc = coTheTocDo(R),
     C = R.courses,
     co = C.some((c) => c.owned),
+    tre = !!KN && KN.st === 'late',
     L = A.goalLeft(R) /* người đã mua: thời gian còn lại so với lộ trình này. Đủ hạn thì nút chính là nhận lộ trình, thiếu thì gia hạn, vẫn cho học luôn */,
     LT = A.goalLeftTx,
     cuaMinh = !!L && L.st !== 'khac',
@@ -556,22 +557,6 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
           dan={<DanNguoiDay R={R} viSao={KN.nguoi && KN.nguoi.kind === 'buoi' ? KN.nguoi.s : ''} />}
           hoanTac={M.S.undo ? (nut) => lam(nut, () => M.hoanTac()) : null}
         />
-      ) : null}
-      {L ? (
-        <div className={'gl-left flex gap-2.5 items-start mx-0 mt-3.5 mb-0 px-3.5 py-3 rounded-14 bg-soft2 text-15 leading-[1.5] [&.ok]:bg-grnT [&_p]:m-0 [&>svg]:flex-none [&>svg]:mt-0.5 [&>svg]:text-acI ' + (L.tre && L.st !== 'het' ? '' : { du: 'ok', thieu: 'low', het: 'low', khac: '' }[L.st])} role="status">
-          <Icon ve="clock" s={18} />
-          <div>
-            <p>{L.cau}</p>
-            {L.nhanh ? (
-              <p className="gl-lf mt-1.5! text-14">
-                {L.nhanh + ' '}
-                <button type="button" className="btn b-link" data-gq="hpd" data-gv={L.gio} onClick={(e) => lam(e.currentTarget, () => M.traLoi('hpd', String(L.gio)))}>
-                  {LT('nhanhBtn', { gio: A.goalHm(L.gio!) })}
-                </button>
-              </p>
-            ) : null}
-          </div>
-        </div>
       ) : null}
               </>
             ),
@@ -615,11 +600,27 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
         ]}
         gia={
           <>
+      {L ? (
+        <div className={'gl-left flex gap-2.5 items-start mx-0 mt-3.5 mb-0 px-3.5 py-3 rounded-14 bg-soft2 text-15 leading-[1.5] [&.ok]:bg-grnT [&_p]:m-0 [&>svg]:flex-none [&>svg]:mt-0.5 [&>svg]:text-acI ' + (L.tre && L.st !== 'het' ? '' : { du: 'ok', thieu: 'low', het: 'low', khac: '' }[L.st])} role="status">
+          <Icon ve="clock" s={18} />
+          <div>
+            <p>{L.cau}</p>
+            {L.nhanh ? (
+              <p className="gl-lf mt-1.5! text-14">
+                {L.nhanh + ' '}
+                <button type="button" className="btn b-link" data-gq="hpd" data-gv={L.gio} onClick={(e) => lam(e.currentTarget, () => M.traLoi('hpd', String(L.gio)))}>
+                  {LT('nhanhBtn', { gio: A.goalHm(L.gio!) })}
+                </button>
+              </p>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
       {/* gói đang có đủ dùng: khối lời khuyên đã nói, không bày thêm mục chọn số tháng trống */}
       {R.cls || R.done || R.plans.length ? (
         <div className="gl-sec mt-5">
-          <h3>{R.cls ? X().classFee || 'Học phí lớp' : L && L.st !== 'khac' ? X().planTitleH : X().planTitle}</h3>
-          <SoThang M={M} R={R} lam={lam} coLoiKhuyen={!!KN} />
+          <h3>{R.cls ? X().classFee || 'Học phí lớp' : L && L.st !== 'khac' ? X().planTitleH : tre ? X().pickLate : X().planTitle}</h3>
+          <SoThang tre={tre} M={M} R={R} lam={lam} coLoiKhuyen={!!KN} />
         </div>
       ) : null}
         {R.renew && !R.byMonth ? (
@@ -638,7 +639,7 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
               {cuaMinh && !muaDuoc ? null : (
                 <p className="tv-tien">
                   <b>{R.totalPrice ? A.money(R.totalPrice) : R.cls ? 'Được tư vấn' : '0đ'}</b>
-                  <small>{R.soonOn.length ? 'chưa gồm phần sắp có' : !R.cls && P.months ? P.months + ' tháng' : !R.totalPrice && co ? 'đã có khóa' : 'tổng tiền'}</small>
+                  <small>{R.soonOn.length ? 'chưa gồm phần sắp có' : !R.cls && P.months ? dien(tre && P.months <= R.sugMonths ? X().moLate : '{thang} tháng', { thang: P.months }) : !R.totalPrice && co ? 'đã có khóa' : 'tổng tiền'}</small>
                 </p>
               )}
         <div className="gl-acts flex flex-wrap gap-2.5">
@@ -681,7 +682,8 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
 const CAU = ['exam', 'goal', 'now', 'when', 'hpd'];
 export function BoTuVan({ M, nhan }: { M: MayTuVan; nhan?: () => void }) {
   useDuLieu();
-  const [dangO, datO] = useState<number | null>(null);
+  const [dangO, datO] = useState<number | null>(null),
+    [moi] = useState(() => !!M.buoc(M.xem()).cho); /* mở form lúc chưa trả lời: ngày thi, giờ học đang để sẵn thì chưa tính là đã trả lời */
   const R = M.xem();
   if (!R.ok) return <div className="card pad">Chưa có khóa nào để gợi ý.</div>;
   const B = M.buoc(R),
@@ -691,9 +693,10 @@ export function BoTuVan({ M, nhan }: { M: MayTuVan; nhan?: () => void }) {
       M.S.nhap = 1;
       veLai(nut);
     },
-    xong = !B.cho,
+    du = !B.cho /* đủ để tính kết quả (máy tính hiện ngay) */,
     /* Điện thoại: mỗi lần một câu, đủ câu trả lời thì tới kết quả (cau = 5); máy tính hiện câu hỏi và kết quả cạnh nhau, không đọc cau */
     tk = M.S.tk || {},
+    xong = du && (!moi || !!(tk.when && tk.hpd)),
     thieu = CAU.findIndex((k) => (k === 'exam' ? TV().kyThi().length > 1 && !tk.exam && !B.biet.dich : k === 'goal' ? !B.biet.dich : k === 'now' ? !B.biet.nay : !xong && !tk[k])),
     cau = B.cho === 'kiem-tra' ? 2 : B.cho === 'qua-ngay' ? 3 : dangO === null ? (xong || thieu < 0 ? 5 : thieu) : dangO;
   const toi = (n: number) => {
@@ -724,7 +727,7 @@ export function BoTuVan({ M, nhan }: { M: MayTuVan; nhan?: () => void }) {
     ).filter((x) => x[1]);
   return (
     <>
-      <div className={'tv-bo' + (B.cho === 'chua-du' ? ' tv-hoi' : '')} data-cau={cau}>
+      <div className={'tv-bo' + (B.cho === 'chua-du' ? ' tv-hoi' : '')} data-cau={cau} data-chua={xong ? undefined : ['when', 'hpd'].filter((k) => !tk[k]).join(' ') || undefined}>
         <div className="tv-dau">
           <div className="gx-steps flex gap-1.5">
             {CAU.map((k, i) => (i < cau || xong ? <button key={k} type="button" className={i <= cau ? 'on' : ''} data-tvcau={i} aria-label={A.uiTx('gxProgGo', { i: i + 1 })} onClick={() => toi(i)} /> : <i key={k} className={i <= cau ? 'on' : ''} />))}

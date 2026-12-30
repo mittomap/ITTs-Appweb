@@ -20,7 +20,7 @@ const NutTaoTaiKhoan = ({ cls, children }: { cls: string; children: ReactNode })
 export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
   const R = K().tinh(X),
     zalo = A.zaloNo(),
-    hoi = zalo ? <NutZalo chu={U('gfWhyZalo', 'Hỏi tư vấn viên qua Zalo')} /> : null;
+    hoi = zalo ? <NutZalo cls="btn b-zalo" chu={U('gfWhyZalo', 'Hỏi tư vấn viên qua Zalo')} /> : null;
   if (!R.ok)
     return (
       <div className="gx-res flex flex-col gap-4.5">
@@ -212,7 +212,7 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
             </div>
           ) : (
             <>
-              <HocPhiThang ex={R.exam} gm={gm} N={gm ? A.moNeedOf(R) : null} nhan={KN && KN.st === 'late' ? (G().text || {}).pickLate : U('gxFeeT', 'Học phí')} dam gon={!!gm} R={K().tinhCaThem(X)} />
+              <HocPhiThang ex={R.exam} gm={gm} N={gm ? A.moNeedOf(R) : null} nhan={KN && KN.st === 'late' ? (G().text || {}).pickLate : U('gxFeeT', 'Học phí')} dam gon={!!gm} tre={!!KN && KN.st === 'late'} R={K().tinhCaThem(X)} />
               <p className="gx-sm">{U('gxFeeNote', 'Chưa gồm lệ phí thi.')}</p>
               {/* tạm tắt mua: nút chính đã là Liên hệ tư vấn viên, không bày hai lối cùng một việc */}
               {zalo && A.muaOn() ? <NutZalo cls="btn b-zalo" chu={treHan ? U('gfLateZalo', 'Nhờ tư vấn viên tìm cách kịp ngày thi') : U('gxZalo', 'Hỏi thêm tư vấn viên qua Zalo')} /> : null}

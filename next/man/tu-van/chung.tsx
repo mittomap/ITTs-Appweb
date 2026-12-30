@@ -242,6 +242,15 @@ export function KhaNangDat({ R }: { R: KetQua }) {
 }
 
 /* Lời khuyên (anh 28/12/2026): nên học tốc độ nào, đăng ký mấy tháng, thêm gì; giờ học không đủ thì nêu các cách để chọn, buổi Khám trình độ là một cách. Số, chữ: A.goalAdvise (goal-calc.js), GOAL.text.kn*. Web dùng cùng hàm, cùng lớp gl-kn */
+/* Mentor, Giáo viên 1-1 xem giá và chọn ở trang Học phí (khách) hay bảng mua (đã đăng nhập), không chọn trong Tư vấn */
+export const moNguoiDay = () => {
+  if (!A.auth || !A.auth.guest) return A.showShop('mentor');
+  A.loc.hash = '#/khoa-hoc';
+  setTimeout(() => {
+    const o = document.querySelector('[data-tour-at="mentor-giao-vien"]');
+    if (o) scrollTo(0, o.getBoundingClientRect().top + scrollY - 76);
+  }, 250);
+};
 export function KhuyenChonGoi({ K, doi, hoanTac, dan }: { K: LoiKhuyen; doi: (d: DoiCau, nut: Element) => void; hoanTac?: ((nut: Element) => void) | null; dan?: ReactNode }) {
   const X = G().text || {},
     N = K.nguoi,
@@ -281,14 +290,15 @@ export function KhuyenChonGoi({ K, doi, hoanTac, dan }: { K: LoiKhuyen; doi: (d:
               </button>
             ))}
             {mot ? (
-              <button type="button" data-knn="tutor" data-k1thu={mot.key}>
-                {than(mot)}
+              <button type="button" data-knn="tutor" data-tvday="" onClick={moNguoiDay}>
+                {/* không ghi giá: Tư vấn chỉ có giá app */}
+                {than({ t: mot.t, s: mot.s })}
               </button>
             ) : null}
           </div>
         </>
       ) : null}
-      {N && N.kind === 'note' ? <p className="tv-dan">{N.s}</p> : dan}
+      {N && N.kind === 'note' ? <p className="tv-dan">{N.s}</p> : mot ? null /* cách cuối đã dẫn sang bảng giá Giáo viên 1-1 */ : dan}
     </div>
   );
 }

@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from 'react';
 import { A } from '../nen/app';
-import { G } from './chung';
+import { G, moNguoiDay } from './chung';
 import type { KetQua } from './kieu';
 
-/* Khung kết quả tư vấn, vừa một khung hình (docs/10 mục 68; đo: scripts/mot-khung-test.js). Dùng chung cho form Tư vấn (BoTuVan.tsx) và màn khách (KetQuaKhach.tsx).
+/* Khung kết quả tư vấn, vừa một khung hình (docs/10 mục 71; đo: scripts/mot-khung-test.js). Dùng chung cho form Tư vấn (BoTuVan.tsx) và màn khách (KetQuaKhach.tsx).
    Phần để đọc chia thẻ chuyển, mỗi lúc hiện một phần. gia: số tháng, giá, nút chính (.tv-mua). Máy tính: gia luôn hiện, cột phải (hai) hay chân thẻ.
    Điện thoại: gia thành một thẻ chuyển nữa, riêng .tv-mua (giá và nút chính) dính đáy ở mọi thẻ. Bố cục: .tv-* trong app.css */
 export type PhanKhung = { id: string; ten: string; than: ReactNode } | null;
@@ -39,18 +39,10 @@ export function KhungKetQua({ phan, gia, hai, tenGia }: { phan: PhanKhung[]; gia
 export function DanNguoiDay({ R, viSao }: { R: KetQua; viSao?: string }) {
   if (R.cls || !A.k1On(A.TUTOR, R.exam)) return null;
   const X = G().text || {};
-  const mo = () => {
-    if (!A.auth || !A.auth.guest) return A.showShop('mentor');
-    A.loc.hash = '#/khoa-hoc';
-    setTimeout(() => {
-      const o = document.querySelector('[data-tour-at="mentor-giao-vien"]');
-      if (o) scrollTo(0, o.getBoundingClientRect().top + scrollY - 76);
-    }, 250);
-  };
   return (
     <p className="tv-dan">
       {(viSao || X.danTx) + ' '}
-      <button type="button" className="b-link" data-tvday="" onClick={mo}>
+      <button type="button" className="b-link" data-tvday="" onClick={moNguoiDay}>
         {X.danBtn}
       </button>
     </p>

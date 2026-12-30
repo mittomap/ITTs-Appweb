@@ -25,7 +25,7 @@
      v: kiểu dữ liệu; bản nháp admin kiểu cũ (chưa có v: 2) lấy mục, chữ mới, giữ giá đã sửa (content.js) */
   A.TUTOR = {
     v: 2, on: true, tam: false, mins: 60, max: 20, exams: 'VSTEP, APTIS, TOEIC',
-    title: 'Mentor và Giáo viên 1-1', sub: 'Thêm người hỏi bài, chữa bài hoặc dạy riêng cho bạn.', titleB: 'Học 1-1 theo buổi', subB: 'Mỗi buổi {phut} phút, một người dạy một học viên.', btn: 'Hỏi tư vấn viên',
+    title: 'Mentor và Giáo viên 1-1', sub: 'Thêm người hỏi bài, chữa bài hoặc dạy riêng cho bạn.', titleB: 'Học 1-1 theo buổi', subB: 'Mỗi buổi {phut} phút, một người dạy một học viên.', btn: 'Liên hệ tư vấn viên',
     ask: 'mình muốn học theo buổi với {ai}, {kythi}', askS: 'Mình cần {goi}, chọn {n} buổi, giá {gia}', askS0: 'Mình chọn {n} buổi, giá {gia}', askU: 'mình muốn mua {goi}, {kythi}', askUS: 'Mình thấy giá {gia}', askThu: 'mình muốn hỏi gói {goi}, {kythi}',
     gia: [
       { buoi: 1, mentor: 199000, gv: 300000 },

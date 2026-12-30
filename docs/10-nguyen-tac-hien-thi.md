@@ -781,3 +781,14 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 - Phông không có ký hiệu phiên âm (ɪ, ʃ, ˈ...), máy tự lấy phông của máy cho phần này, như phông cũ.
 - `scripts/lop-chung-test.js` báo lỗi nếu tên phông cũ quay lại, link tải phông có nét 400, 600, hoặc mất phần nới dấu cách.
 - Video bé giảng bài TOEIC trong `assets/toeic/be-*.mp4` quay trước ngày này nên chữ trên bảng còn phông cũ; dựng lại bằng `scripts/be-giang/dung.js` thì ra phông mới.
+
+## 71. Màn tư vấn, màn giá phải vừa một khung hình (30/12/2026, anh: "các form tư vấn lộ trình quá bựa không có UX-UI trong 1 khung hình, hãy fit cho nó padding và kích cỡ nó khớp tỉ lệ 100% của màn hình bao gồm cả mobile")
+
+Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá xếp chồng một cột; kết quả của khách trên điện thoại dài hơn 2.000px, nút chính nằm tận cuối, khách không thấy giá cùng lúc với lời khuyên.
+
+- Đo ở trình duyệt 100%, sau khi trừ thanh trình duyệt: 1920x950, 1440x780, 1366x650, 390x664, 360x560. Khối phải nằm trọn trong màn, không cuộn.
+- Giá và nút chính luôn thấy, không bị bé nổi hay thanh dưới che. Giá ghi một lần.
+- Không ép bằng cách thu nhỏ chữ: chữ đọc từ 13px, nhãn phụ từ 12px. Thiếu chỗ thì chia thẻ (máy tính) hoặc chia bước (điện thoại), bỏ câu giải thích phụ trước.
+- Một màn một việc: Tư vấn trả lời "học thế nào, bao nhiêu tháng, app bao nhiêu tiền"; Mentor, Giáo viên 1-1 chọn ở Học phí.
+- Phần đọc thêm (thẻ Chi tiết) được cuộn, nút chính vẫn đứng yên trên điện thoại.
+- Kiểm: `node scripts/mot-khung-test.js`.

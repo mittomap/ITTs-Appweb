@@ -204,7 +204,7 @@ export function SanKhau({ c, loi, mat = 'win', co = 96 }: { c: Canh; loi?: strin
 /* ---------- Học phí theo tháng: thanh trượt 1–12 có nút − / +, thông tin ngay dưới (dùng ở kết quả tư vấn và trang Học phí) ----------
    gm: số tháng gợi ý (0: chưa có lộ trình); N: A.moNeedOf; R: lộ trình đang tính, có thì kèm khối Bạn muốn thêm gì không, lựa chọn lưu chung với form tư vấn
    nên đi theo tới đăng ký, thanh toán. gon: đứng dưới khối lời khuyên (đã nói số tháng vừa, thiếu hay dư, mốc nào rẻ hơn), chỉ ghi học tới ngày nào */
-export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0 }: { ex: string; gm: number; N: NhuCauThang | null; nhan?: string; dam?: boolean; gon?: boolean; R?: KetQua }) {
+export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0, tre }: { ex: string; gm: number; N: NhuCauThang | null; nhan?: string; dam?: boolean; gon?: boolean; R?: KetQua; tre?: boolean /* chưa kịp ngày thi: số tháng này chỉ tới ngày thi */ }) {
   const ve = useDuLieu(),
     sig = String((N || {}).sig || ''),
     mx = Math.max(1, Math.round(+(G().mMax || 0) || 12)),
@@ -282,7 +282,7 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0 }: { ex: string; 
         {P ? (
           <p className="tv-tien">
             <b>{A.money(P.price)}</b>
-            <small>{m + ' ' + U('gCcMonth', 'tháng')}</small>
+            <small>{tre && gm && m <= gm ? ((G().text || {}).moLate || '{thang}').replace('{thang}', String(m)) : m + ' ' + U('gCcMonth', 'tháng')}</small>
           </p>
         ) : null}
       <button type="button" className={`btn ${dam ? 'b-r gx-solid' : 'b-o'} gx-buy`} data-gxbuy={m} onClick={mua}>
