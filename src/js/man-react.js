@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu a3b77ec1b99f22ee */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu fcf7ae2bf7b64ef1 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -2632,46 +2632,49 @@
       veLai(nut);
     }, xong = !B.cho, L3 = xong ? A.goalLeft(R) : null, choDon = xong && A.ordFor ? A.ordFor(R.exam) : null, conLai = choDon ? A.uiTx("ordWaitTitle").toLowerCase() : !L3 || L3.st === "khac" ? "" : L3.tre ? L3.conNgay ? A.goalLeftTx("miniTre", { con: L3.conNgay }) : "" : L3.st === "du" ? A.goalLeftTx("miniTre", { con: L3.conNgay }) : L3.st === "thieu" ? A.goalLeftTx("mini", { thieu: L3.thieuNgay, thieuT: A.lauNgay(L3.thieuNgay) }) : "";
     return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-4.5 [align-items:start] max-1023:grid-cols-[minmax(0,1fr)]", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("section", { className: "card gl-qs", "aria-label": "Câu hỏi", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(CacCau, { M, R, B, lam }),
-          xong ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("button", { type: "button", className: "gl-mini hidden max-1023:w-full max-1023:[border:0] max-1023:[font-family:inherit] max-1023:text-left max-1023:cursor-pointer max-1023:sticky max-1023:bottom-[calc(8px_+_var(--tabh,0px))] max-1023:z-4 max-1023:[box-shadow:var(--shadow)] max-1023:flex max-1023:justify-between max-1023:gap-2.5 max-1023:mx-0 max-1023:mt-1 max-1023:mb-3 max-1023:px-3 max-1023:py-2.5 max-1023:rounded-12 max-1023:bg-redT max-1023:text-redI max-1023:text-[13.5px] max-1023:no-underline max-1023:[&_span:first-child]:min-w-0 max-480:[&_svg]:hidden [&_b]:block", "data-gmini": "", onClick: () => M.toiKetQua(), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("span", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("b", { children: R.done ? X().doneT : (A.goalState.khuyen(M.S) || { t: A.goalHead(R, G()).big }).t }),
-              conLai || (R.totalPrice ? A.money(R.totalPrice) : R.done ? "" : "tư vấn")
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
+        "div",
+        {
+          className: B.cho === "chua-du" ? "grid grid-cols-[minmax(0,1fr)]" : "grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-4.5 [align-items:start] max-1023:grid-cols-[minmax(0,1fr)]",
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("section", { className: "card gl-qs" + (B.cho === "chua-du" ? " gl-cho" : ""), "aria-label": "Câu hỏi", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(CacCau, { M, R, B, lam }),
+              B.cho === "chua-du" ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "gl-hint gl-con", role: "status", children: B.biet.dich ? X().waitNow || "Bạn chọn trình độ hiện tại ở câu 3 nhé." : B.biet.nay ? X().waitGoal || "Bạn chọn mức cần đạt ở câu 2 nhé." : X().waitBoth || "Bạn chọn mức cần đạt và trình độ hiện tại nhé." }) : null,
+              xong ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("button", { type: "button", className: "gl-mini hidden max-1023:w-full max-1023:[border:0] max-1023:[font-family:inherit] max-1023:text-left max-1023:cursor-pointer max-1023:sticky max-1023:bottom-[calc(8px_+_var(--tabh,0px))] max-1023:z-4 max-1023:[box-shadow:var(--shadow)] max-1023:flex max-1023:justify-between max-1023:gap-2.5 max-1023:mx-0 max-1023:mt-1 max-1023:mb-3 max-1023:px-3 max-1023:py-2.5 max-1023:rounded-12 max-1023:bg-redT max-1023:text-redI max-1023:text-[13.5px] max-1023:no-underline max-1023:[&_span:first-child]:min-w-0 max-480:[&_svg]:hidden [&_b]:block", "data-gmini": "", onClick: () => M.toiKetQua(), children: [
+                /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("span", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("b", { children: R.done ? X().doneT : (A.goalState.khuyen(M.S) || { t: A.goalHead(R, G()).big }).t }),
+                  conLai || (R.totalPrice ? A.money(R.totalPrice) : R.done ? "" : "tư vấn")
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("span", { children: [
+                  "Xem gợi ý ",
+                  /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Icon, { ve: "next", s: 14 })
+                ] })
+              ] }) : null
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("span", { children: [
-              "Xem gợi ý ",
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Icon, { ve: "next", s: 14 })
-            ] })
-          ] }) : null
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-          "section",
-          {
-            className: "card gl-res" + (B.cho === "kiem-tra" ? " testing" : B.cho === "chua-du" ? " wait" : ""),
-            id: "gl-res",
-            "aria-live": B.cho === "kiem-tra" ? void 0 : "polite",
-            children: B.cho === "kiem-tra" ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "gl-tright max-1023:hidden", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "gl-verdict flex gap-2.5 items-start justify-between flex-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("h2", { children: T.title || "Kiểm tra trình độ" }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(KiemTra, { ex: R.exam, lam, dung: (m) => lam(null, () => M.dungKetQua(m)) })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "gl-why hidden max-1023:block", children: T.phoneNote || 'Bạn làm bài kiểm tra ở câu 3 phía trên, làm xong thì gợi ý lộ trình sẽ hiện ở đây. Nếu đã biết trình độ của mình, bạn bấm "Tự chọn" nhé.' })
-            ] }) : B.cho === "qua-ngay" ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "gl-verdict flex gap-2.5 items-start justify-between flex-wrap", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("h2", { children: "Ngày thi đã qua" }),
-                /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "tag t-amb", children: "Chọn lại" })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "gl-why", children: "Bạn chọn ngày thi sắp tới, hoặc chọn số tháng nếu chưa biết ngày." })
-            ] }) : B.cho === "chua-du" ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "gl-wait min-h-85 flex flex-col items-center justify-center gap-2.5 text-center max-1023:min-h-55", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Html, { h: A.cam("happy", 150) }),
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("h2", { children: X().waitT || "Lộ trình của bạn hiện ở đây" }),
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { children: B.biet.dich ? X().waitNow || "Bạn chọn trình độ hiện tại ở câu 3 nhé." : B.biet.nay ? X().waitGoal || "Bạn chọn mức cần đạt ở câu 2 nhé." : X().waitBoth || "Bạn chọn mức cần đạt và trình độ hiện tại nhé." })
-            ] }) : /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(KetQuaTuVan, { M, R, lam, nhan: nhan || (() => M.nhan()) })
-          }
-        )
-      ] }),
+            B.cho === "chua-du" ? null : /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+              "section",
+              {
+                className: "card gl-res" + (B.cho === "kiem-tra" ? " testing" : ""),
+                id: "gl-res",
+                "aria-live": B.cho === "kiem-tra" ? void 0 : "polite",
+                children: B.cho === "kiem-tra" ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "gl-tright max-1023:hidden", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "gl-verdict flex gap-2.5 items-start justify-between flex-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("h2", { children: T.title || "Kiểm tra trình độ" }) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(KiemTra, { ex: R.exam, lam, dung: (m) => lam(null, () => M.dungKetQua(m)) })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "gl-why hidden max-1023:block", children: T.phoneNote || 'Bạn làm bài kiểm tra ở câu 3 phía trên, làm xong thì gợi ý lộ trình sẽ hiện ở đây. Nếu đã biết trình độ của mình, bạn bấm "Tự chọn" nhé.' })
+                ] }) : B.cho === "qua-ngay" ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "gl-verdict flex gap-2.5 items-start justify-between flex-wrap", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("h2", { children: "Ngày thi đã qua" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "tag t-amb", children: "Chọn lại" })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "gl-why", children: "Bạn chọn ngày thi sắp tới, hoặc chọn số tháng nếu chưa biết ngày." })
+                ] }) : /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(KetQuaTuVan, { M, R, lam, nhan: nhan || (() => M.nhan()) })
+              }
+            )
+          ]
+        }
+      ),
       xong && !R.cls && !R.done ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(KhoiNguoiDay, { theoBuoi: true, ex: R.exam, daKiemTra: M.S.nowMode === "test" && !!M.S.tested }) : null
     ] });
   }

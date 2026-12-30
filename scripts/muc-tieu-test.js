@@ -9,7 +9,7 @@ const check = (ok, name, info) => { if (!ok) bad++; console.log(`${ok ? 'ok  ' :
 (async () => {
   const b = await chromium.launch();
   const open = async (who, cids, extra) => {
-    const c = await b.newContext({ viewport: { width: 1280, height: 850 } }), p = await c.newPage();
+    const c = await b.newContext({ viewport: { width: 1280, height: 850 } }), p = await c.newPage(); await p.route(/script\.google/, (r) => r.abort()); /* máy chủ Google chậm thì trang không báo nạp xong */
     p.on('pageerror', (e) => check(false, 'lỗi trang', e.message));
     await p.goto(URL0); /* trang nạp lần đầu để có localStorage, rồi đặt học viên giả */
     await p.evaluate(([who, items, extra]) => {
