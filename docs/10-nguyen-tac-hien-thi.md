@@ -756,7 +756,8 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 
 ## 67. Biểu tượng menu: mỗi mục một màu (30/12/2026, Team academic: "Thêm màu cho các icon, mỗi icon dùng màu khác nhau")
 
-- **Ngoại lệ của luật icon một màu theo chữ:** chỉ menu chính của app học viên, tức menu trái, thanh dưới điện thoại (cả khách) và bảng Thêm. Cùng một mục thì cùng màu ở cả ba chỗ. Icon ở nơi khác vẫn theo màu chữ.
+- **Ngoại lệ của luật icon một màu theo chữ:** chỉ menu chính của app học viên, tức menu trái, thanh dưới điện thoại (cả khách), bảng Thêm, và các ô ở Trang chủ. Cùng một mục thì cùng màu ở mọi chỗ. Icon ở nơi khác vẫn theo màu chữ.
+- **Các ô ở Trang chủ theo cùng bộ màu** (30/12/2026, Team academic: "màu của các icon Học thử miễn phí và module không trùng nhau"): Đề luyện tập, Đề thi thử, Hỏi Mentor, Học lại Bài 1, Sổ câu sai, bài thầy giao lấy đúng màu mục đó ở menu (`mauMuc` ở `next/man/nen/chung.tsx`, biến `--mi`). Sáu module mỗi cái một màu (`MODULES.*.color`, `tint`), khác nhau và khác bốn màu Luyện tập, Thi thử, Hỏi Mentor, Khóa học. Đổi một màu thì chạy bài kiểm: hai màu gần giống nhau cũng bị báo.
 - Trong một menu không có hai mục trùng màu. Chữ của mục giữ màu chung; vẫn là line icon nét 2, không thêm ô nền màu.
 - **Mục đang mở giữ màu riêng của biểu tượng**, nhận ra nhờ nền nhạt và chữ đậm màu bé (điện thoại: chữ đậm màu bé).
 - Màu phải đủ rõ trên nền trắng và nền mục đang mở (tương phản từ 3:1 trên nền trắng).
