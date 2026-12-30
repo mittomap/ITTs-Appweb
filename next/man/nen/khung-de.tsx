@@ -4,7 +4,7 @@ import { Be, Icon } from "./chung";
 import { DongHo, useNhip, type May } from "./may";
 import type { PhanGhim, SoCau } from "./thanh-ghim";
 
-/* Khung màn làm đề, dùng chung Thi thử và Luyện tập (anh duyệt 30/12/2026; docs/10 mục 67): cùng khung với màn bài học.
+/* Khung màn làm đề, dùng chung Thi thử và Luyện tập (anh duyệt 30/12/2026; docs/10 mục 68): cùng khung với màn bài học.
    Máy tính: cột trái là kỹ năng, phần (hoặc danh sách bài); giữa là thanh số câu, thẻ nội dung hai cột, chân thẻ.
    Máy tính bảng, điện thoại: không có cột trái, phần thi nằm ở thanh số câu. Kiểu theo ngữ cảnh (đứng yên, chiều cao) ở app.css, tiền tố kd- */
 export function KhungDe({

@@ -232,7 +232,7 @@ function DeViet({ M, phan }: { M: MayDe; phan?: KhungPhan }) {
   const { T, pm, done } = M,
     n = A.words(M.text),
     K = M.K;
-  if (!done) A.rl.start(K, 'p');
+  if (!done) A.rl.start(K, M.text ? 'q' : 'p'); /* đang viết dở: mở thẳng thẻ Bài viết */
   return (
     <KhungDe
       ben={phan ? undefined : <Ben M={M} />}

@@ -4097,7 +4097,7 @@ span.vt-cover,span.vt-hd{display:grid;place-items:center;font-size:56px;backgrou
 }
 
 
-/* ===== Khung màn làm đề (next/man/nen/khung-de.tsx), tiền tố kd-. Thi thử và Luyện tập chung một khung với màn bài học: docs/10 mục 67 ===== */
+/* ===== Khung màn làm đề (next/man/nen/khung-de.tsx), tiền tố kd-. Thi thử và Luyện tập chung một khung với màn bài học: docs/10 mục 68 ===== */
 .kd{display:flex;align-items:flex-start;width:100%;flex:1}
 .kd-chinh{flex:1;min-width:0;max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:12px;padding:16px clamp(16px,calc(2.4vw * var(--vf, 1)),28px) 28px}
 .mx-h+.kd>.kd-chinh{padding-top:12px}
@@ -4196,3 +4196,5 @@ body:has(.mock .kd) .tutor-fab{display:none} /* đang thi: phòng thi không có
   .kd-noi{padding:14px;gap:8px}.kd-noi>.kd-song{display:none}.kd-vong{width:104px;height:104px}.lesson .kd-vong .clock{font-size:23px}
 }
 @media (min-width:641px) and (max-width:1099px){.mock .exam-bar:has(.mk-steps):not(:has(.timer)) .mk-steps{flex:0 1 auto}.mock .exam-bar:has(.mk-steps):not(:has(.timer)) .rp-btn.bar{margin-left:auto}}
+@media (max-width:360px){.mk-steps.mk-steps{flex-wrap:nowrap;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}.mk-steps .mk-step{padding-inline:6px}.mk-step>svg{display:none}.kd-the .rl-tabs{padding:2px 10px 4px}.kd-nghe.audio{padding:6px 10px}.kd-chan{padding-block:6px 8px}}
+@media (max-height:520px){.kd-chan{position:static}.audio.kd-nghe{padding:4px 12px}.kd-nghe .kd-be{display:none}.lesson .kd-nghe.kd-nghe .play{width:44px;height:44px;min-height:44px}} /* điện thoại xoay ngang: nhường chỗ cho câu hỏi */

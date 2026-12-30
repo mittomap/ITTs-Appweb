@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu cab8e1d4ccaeaddc */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu ec9cd2f525df74dd */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -5897,7 +5897,7 @@
   }
   function DeViet({ M, phan: phan2 }) {
     const { T: T2, pm, done } = M, n = import_app30.A.words(M.text), K = M.K;
-    if (!done) import_app30.A.rl.start(K, "p");
+    if (!done) import_app30.A.rl.start(K, M.text ? "q" : "p");
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
       KhungDe,
       {
@@ -7313,7 +7313,7 @@
         this.D.tab = +d.go;
         this.luu();
         this.ve();
-        return import_app34.A.rl.jump(this.goc.querySelector(".a2-sec"), d.gon);
+        return import_app34.A.rl.jump(this.goc.querySelector("[data-rlwrap]"), d.gon);
       }
       if (d.qa == null || d.qi == null) return;
       const x = this.cauQT(b);
@@ -8362,7 +8362,7 @@
   var phutCau = (M, x, i) => `${x.mins} phút · ${x.qs.length ? M.tong(i) + " câu" : x.parts.length + " phần"}`;
   function MotPhan({ M, si }) {
     const S = M.SX[si], t8 = dongTab(M, si), P = S.parts[t8], sau = S.parts[t8 + 1], K = khoaDoc(M, si), doc3 = (P.type === "qt" || P.type === "mcq") && Array.isArray(P.text) && P.text.length ? P.text : null, trong = P.type === "cloze", viet = P.type === "write", nghe2 = M.daNop || doc3 ? [] : doanCua(P), haiMat = !!doc3 || trong || viet, n = P.items.reduce((x, q) => x + soY(q), 0);
-    if (viet && !M.daNop) import_app38.A.rl.start(K, "p");
+    if (viet && !M.daNop) import_app38.A.rl.start(K, M.D.wt[t8] ? "q" : "p");
     return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
       KhungDe,
       {
@@ -8895,7 +8895,7 @@
   }
   function Viet({ M }) {
     const { D, T: T2, daNop } = M, o2 = D.tab || 0, W = T2.W[o2], n = import_app39.A.words(D.texts[o2]), K = `m:${T2.id}:w${o2}`;
-    if (!daNop) import_app39.A.rl.start(K, "p");
+    if (!daNop) import_app39.A.rl.start(K, D.texts[o2] ? "q" : "p");
     return /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
       KhungDe,
       {

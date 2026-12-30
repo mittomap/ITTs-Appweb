@@ -682,7 +682,7 @@ function MotPhan({ M, si }: P1) {
     nghe = M.daNop || doc ? [] : doanCua(P),
     haiMat = !!doc || trong || viet,
     n = P.items.reduce((x, q) => x + soY(q), 0);
-  if (viet && !M.daNop) A.rl.start(K, "p");
+  if (viet && !M.daNop) A.rl.start(K, M.D.wt[t] ? "q" : "p");
   return (
     <KhungDe
       goc={khungDoc(K)}

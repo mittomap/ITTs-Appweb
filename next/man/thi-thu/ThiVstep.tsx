@@ -397,7 +397,7 @@ function Viet({ M }: P) {
     W = T.W![o],
     n = A.words(D.texts[o]),
     K = `m:${T.id}:w${o}`;
-  if (!daNop) A.rl.start(K, "p");
+  if (!daNop) A.rl.start(K, D.texts[o] ? "q" : "p"); /* đang viết dở: mở thẳng thẻ Bài viết */
   return (
     <KhungDe
       ben={M.daNop ? undefined : <Ben M={M} k="W" />}
