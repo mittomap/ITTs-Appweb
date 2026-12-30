@@ -5,7 +5,7 @@ import { Html } from '../nen/html';
 import { dangKy, useDuLieu, veLai } from '../nen/man';
 import { CauSaiKiemTra, G, muot } from '../tu-van/chung';
 import type { CauKiemTra, LuaChon } from '../tu-van/kieu';
-import { DaChon, Hinh, K, NutZalo, SanKhau, TenBe, U, type TrangThai } from './chung';
+import { DaChon, Hinh, K, NutZalo, TenBe, U, type TrangThai } from './chung';
 import { KetQuaKhach } from './KetQuaKhach';
 import { TrangKhach } from './TrangKhach';
 
@@ -532,12 +532,6 @@ function HoiLoTrinh() {
         </section>
         <aside className="gx-pcol sticky top-[var(--dinh,84px)] max-900:hidden">
           <LoTrinhDan X={X} />
-          {X.testing ? null : (
-            <figure className="gx-pclip mx-0 mt-4 mb-0 max-900:hidden [&_figcaption]:text-13 [&_figcaption]:text-mute [&_figcaption]:mt-2">
-              <SanKhau c="lo-trinh" co={64} />
-              <figcaption>{U('gxTvCap', 'Trả lời xong, lộ trình của bạn nằm trong app như thế này.')}</figcaption>
-            </figure>
-          )}
         </aside>
       </div>
     </>

@@ -811,6 +811,7 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Không ép bằng cách thu nhỏ chữ: chữ đọc từ 13px, nhãn phụ từ 12px. Thiếu chỗ thì chia thẻ (máy tính) hoặc chia bước (điện thoại), bỏ câu giải thích phụ trước.
 - Một màn một việc: Tư vấn trả lời "học thế nào, bao nhiêu tháng, app bao nhiêu tiền"; Mentor, Giáo viên 1-1 chọn ở trang riêng (Học cùng Mentor, Giáo viên 1-1).
 - Phần đọc thêm (thẻ Chi tiết) được cuộn, nút chính vẫn đứng yên trên điện thoại.
+- Màn hỏi từng câu không đặt clip app: khách đang trả lời, clip chỉ làm nặng máy (anh, 30/12/2026). Clip dành cho trang giới thiệu. Bài kiểm chặn việc tải clip ở màn này.
 - Kiểm: `node scripts/mot-khung-test.js`.
 
 ## 72. Ô đang chọn: nền đỏ, chữ trắng, không nền đen (30/12/2026, anh: "các nút active là màu đỏ chữ trắng")
@@ -827,7 +828,15 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Khách chưa đăng nhập vẫn thấy bé, vì bé là trợ lý tư vấn (mục 34).
 - Kiểm: `node scripts/be-an-test.js`.
 
-## 74. Màn mở đầu của khách: một thẻ tính, một bé to, một khung máy (30/12/2026, anh gửi ảnh mẫu: "Thiết kế lại trang giới thiệu này")
+## 74. Thẻ chặng ở Trang chủ: một con đường, không nhồi đủ số bài (30/12/2026, Team academic gửi hình mẫu thay hàng 36 chấm)
+
+- Hàng 36 chấm giống nhau không nói được gì khi xem lướt. Vẽ quanh chỗ đang đứng và cho thấy đích; con số đủ nằm ở thanh tiến độ.
+- Lá cờ chỉ đặt ở điểm có thật trong khóa (bài kiểm tra, đề thi thử), kèm số bài. Đoạn nhảy qua vài bài phải có dấu ba chấm, bài đứng trước đích phải là bài cuối chặng, để đường không trông ngắn hơn thật. "Chặng" chỉ dùng cho A1 → A2, mốc bên trong gọi là "Mốc".
+- Ô bài, nhãn, nút không đè nhau ở mọi tình trạng: mốc ngay sau bài đang học, còn một bài, bài cuối. Thêm tình trạng mới thì thêm ca vào bài kiểm.
+- Điện thoại: chữ và nút trước, con đường bên dưới, bớt chỗ, bỏ thẻ tên phần vì dòng phía trên đã ghi.
+- Kiểm: `scripts/the-chang-test.js`.
+
+## 75. Màn mở đầu của khách: một thẻ tính, một bé to, một khung máy (30/12/2026, anh gửi ảnh mẫu: "Thiết kế lại trang giới thiệu này")
 
 - Trái: tiêu đề hai dòng cân nhau, một câu dẫn, rồi MỘT thẻ "Tính toán lộ trình" chứa cả chỗ chọn (trên) và thẻ trắng kết quả (dưới: số tháng, các chặng, học phí, nút chính). Không để hàng chọn nằm trần trên nền. Link phụ "Tính theo ngày thi" ở đầu thẻ, không chen dưới nút chính.
 - Phải: hàng chọn bé đứng trên cùng, lời bé, bé to ở giữa có bốn biểu tượng việc trong app, khung máy ở mép phải. Bốn biểu tượng dùng biểu tượng và màu của menu (mục 67), chỉ để minh họa, không bấm.
