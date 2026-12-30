@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu d7530dfa02ead18a */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 8e7f9a4789d475b3 */
 "use strict";
 (() => {
   var __create = Object.create;
