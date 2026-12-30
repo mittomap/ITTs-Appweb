@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 2ae18e783bd136d5 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu ba409a7ec64611db */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -972,8 +972,8 @@
     const b = o("copyBest")["dict:" + x.id], D = o("chepDo")[x.id], xong = D ? D.a.filter((a) => a && a[2]).length : 0, dang = !!D && D.a.some((a) => a && a[0]), n = x.s.length;
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("a", { className: "vt-card flex flex-col rounded-18 bg-card border border-line overflow-hidden no-underline text-ink [box-shadow:0_6px_18px_rgba(15,23,42,.06)] [transition:transform_.15s,box-shadow_.15s] hover:[transform:translateY(-3px)] hover:[box-shadow:0_12px_26px_rgba(15,23,42,.1)]", href: import_app5.A.url.write("dict", x.id), "data-chep": x.id, children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "relative aspect-[400/190] overflow-hidden bg-soft", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_chung5.AnhKho, { u: x.img, w: 640, cls: "vt-cover" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "vt-body flex flex-col gap-1 px-4.5 pt-4 pb-4.5 flex-1 max-759:p-3 [&_h3]:text-19 [&_h3]:leading-[1.3] max-759:[&_h3]:text-16", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { children: x.title }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "vt-body flex flex-col gap-1 px-4.5 pt-4 pb-4.5 flex-1 max-759:p-3 [&_h3]:text-19 [&_h3]:leading-[1.3] max-759:[&_h3]:text-16 max-400:[&_h3]:text-15", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { children: x.title.replace(/ (\S{1,5})$/, " $1") }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { children: tenLoai(x) }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "nc-foot", children: xong ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "tag t-amb", children: t("ncDo", { a: xong, b: n }) }) : dang ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "tag t-amb", children: (0, import_app5.chu)("ncDang", "Đang làm") }) : b ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "tag t-grn", children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_chung5.Icon, { ve: "check", s: 12 }),
