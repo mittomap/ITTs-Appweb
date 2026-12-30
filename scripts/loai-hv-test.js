@@ -77,6 +77,8 @@ let fail = 0; const say = (ok, t) => { if (!ok) fail++; console.log((ok ? 'OK  '
     for (const h of await p.evaluate(() => [['shadowing', App.SHADOW], ['cau-mau', App.PHRASES], ['nhin-tranh', App.PIC_SETS], ['tu-vung', App.VTOPICS], ['nghe-chep', App.CHEP]].map(([g, L]) => '#/module/' + g + '/' + L.at(-1).id))) { const v = await xem(h); co(v.at === h && !CAM.test(v.t.replace(/đánh giá/gi, '')), 'vào được bài cuối ' + h.split('/')[2]); }
     const kh = await xem('#/khoa-hoc'); if (/TOEIC còn/.test(who)) co(/Mục tiêu TOEIC/.test(kh.t) && kh.t.indexOf('Mục tiêu TOEIC') < kh.t.indexOf('Đã hết hạn học'), 'trang Khóa học: khóa còn hạn đứng trước khóa đã hết');
     await xem('#/hoi-mentor');
+    /* Không thẻ đầu trang chỉ lặp tên trang (anh 30/12/2026: "Bỏ tab đầu lộ trình đến ngày"; docs/10 mục 7): thẻ .ph phải có nút hay lựa chọn */
+    for (const h of ['#/lo-trinh', '#/bai-giao', '#/thi-thu', '#/luyen-tap', '#/luyen-tap/so-cau-sai', '#/thi-thu/so-cau-sai', '#/khoa-hoc/vstep-b1/so-cau-sai', '#/dang-ky-thi', '#/tien-do', '#/ho-so']) { const v = await xem(h), du = await p.evaluate(() => [...document.querySelectorAll('#view .ph')].filter((e) => !e.querySelector('.btn, button, a, select, input')).map((e) => e.innerText.slice(0, 60))); co(v.t.trim().length > 20 && !du.length, `${h}: không thẻ chỉ lặp tên trang ${du}`); }
     co(!errs.length, 'không lỗi JS ' + (errs[0] || '')); await c.close(); return out;
   };
   const DS = Object.keys(WHO).filter((k) => !ONLY || k.includes(ONLY)); /* chạy 4 loại một lúc */
