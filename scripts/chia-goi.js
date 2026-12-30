@@ -2,7 +2,7 @@
    node scripts/chia-goi.js <thư mục ra>   → ghi các file .src.js, build.sh nén thành dist/<tên>-<V>.js:
    - hv      gói mở đầu: khung app, Trang chủ, trang khách, Khóa học, giỏ hàng; khung buổi học và khung đề (không có nội dung)
    - hoc     mã học một buổi (bài học, video tương tác)
-   - sau     mã các trang mở sau (luyện tập, thi thử, Hỏi Mentor, Sổ tay, trợ lý bé...), tải ngay khi trang đầu đã hiện
+   - sau     mã các trang mở sau (luyện tập, thi thử, Hỏi Mentor, trợ lý bé...), tải ngay khi trang đầu đã hiện
    - react   React và các màn viết bằng React khách và người vừa đăng nhập gặp ngay (next/man/index.ts: màn khách, Tư vấn, Trang chủ, Khóa học, trang khóa, Lộ trình, giỏ hàng, thanh toán)
    - man     các màn viết bằng React khác (next/man/sau.ts: Module khác, Tiến độ, Sổ câu sai, Hồ sơ, Đăng ký thi, Luyện tập, Thi thử), chạy sau gói react
    - khotu, khochep   topic từ vựng; bài nghe chép (data/vtopics.js, data/chep.js, lấy từ OLMS); gói mở đầu chỉ có topic đầu, bài đầu và số lượng
@@ -15,13 +15,13 @@ const KHONG_BAI = process.argv[3] === '--khong-bai'; /* bản Next.js: bài họ
 const out = process.argv[2], W = (n, s) => fs.writeFileSync(path.join(out, n + '.src.js'), s), CB = require('./chu-bai.js') /* nội dung bài: Buổi 5 (chữ OLMS) thành Bài học 5 */, R = (f) => (CB.la(f) ? CB.doi(fs.readFileSync(f, 'utf8')) : fs.readFileSync(f, 'utf8'));
 /* File mã, dữ liệu để sang gói sau. Điều kiện: không file nào ở gói mở đầu cần tới lúc khởi động hay lúc vẽ các trang không phải chờ (A.goiCan trong sessionsload.js).
    Thêm file vào đây thì chạy node scripts/goi-test.js. Dữ liệu có trong CONTENT_KEYS (content.js) phải kể thêm ở A.GOI_SAU_KEYS bên dưới */
-const SAU = ['data/admin-tour', 'data/guidebook', 'data/guidebook-shots', 'data/assist', 'views/practice', 'views/mix', 'views/mock', 'views/mock-a2', 'views/mentor',
-  'guidebook', 'assist-core', 'assist-kb', 'assist-open', 'assist', 'hop-dong'].map((x) => `src/js/${x}.js`);
+const SAU = ['data/admin-tour', 'data/assist', 'views/practice', 'views/mix', 'views/mock', 'views/mock-a2', 'views/mentor',
+  'assist-core', 'assist-kb', 'assist-open', 'assist', 'hop-dong'].map((x) => `src/js/${x}.js`);
 const HOC = ['data/the-hinh', 'views/tvideo', 'views/lesson', 'soan-noi', 'ghi-am', 'xem-video'].map((x) => `src/js/${x}.js`); /* mã học một buổi: gói riêng để mở thẳng link bài học nhanh hơn */
 const REACT = ['react-nen', 'man-react'].map((x) => `src/js/${x}.js`); /* React và các màn viết bằng React (next/man): gói riêng, chỉ trang cần mới phải chờ */
 const MAN = ['src/js/man-sau.js'];
 const KHO = { VTOPICS: 'src/js/data/vtopics.js', CHEP: 'src/js/data/chep.js' };
-const SAU_KEYS = ['ADMIN_TOUR', 'MENTOR_TOUR', 'ADMIN_GUIDES', 'GUIDEBOOK', 'GUIDEBOOK_BOOKS', 'ASSIST'];
+const SAU_KEYS = ['ADMIN_TOUR', 'MENTOR_TOUR', 'ADMIN_GUIDES', 'ASSIST'];
 const isDe = (f) => /\/data\/(practice[\w-]*|mock[\w-]*)\.js$/.test(f), isBai = (f) => /\/data\/sessions-[\w-]+\.js$/.test(f);
 const THU_TU = JSON.parse(R('src/thu-tu-ma.json'));
 const F = THU_TU.app.filter((f) => !KHONG_BAI || !(isBai(f) || isDe(f)));

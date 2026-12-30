@@ -47,7 +47,6 @@ Mọi màn hình có địa chỉ riêng, **không có dấu #** từ 22/12/2026
 | `#/dang-ky-thi` | Đăng ký thi: danh sách đã gửi | `#/exam-reg`, `#/ho-so/dang-ky-thi` |
 | `#/dang-ky-thi/moi` | Đăng ký kỳ thi mới | `#/exam-reg/new` |
 | `#/dang-ky-thi/:mã`, `/:mã/sua` | Xem, sửa một đăng ký | `#/exam-reg/r/:id`, `#/exam-reg/edit/:id` |
-| `#/so-tay[/:trang]` | Sổ tay hướng dẫn bằng ảnh | |
 | `#/gio-hang`, `#/thanh-toan[/:mã khóa]`, `#/thanh-toan/don-hang/:mã` | Giỏ hàng, thanh toán, đơn hàng | |
 
 Trang quản trị (địa chỉ `…/admin/<mục>/`, khóa trong code `#/<mục>`) (`#/tong-quan`, `#/phan-anh`, `#/khoa-hoc`, `#/noi-dung-buoi`, `#/de-luyen-tap`, `#/de-thi-thu`, `#/bo-tu-vung`, `#/ho-so-thi`, `#/lich-thi`, `#/xuat-ban`, `#/lich-su`...), `#/<mục>/<vị trí>/~<khóa>...` để sửa sâu (vd. `#/noi-dung-buoi/0`), `#/<nhóm>/<khóa>` cho mục nhiều khóa (vd. `#/thong-tin-ky-thi/vstep-format`), `#/ho-so-thi/:mã` cho một hồ sơ thi. Link cũ `#/s/...`, `#/e/...` tự chuyển.

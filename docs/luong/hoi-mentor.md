@@ -30,6 +30,7 @@ Giá và gói Mentor (`A.MENTOR_UNITS` theo ngày, tháng; Mentor theo ngày và
 | `src/js/account.js` `A.mentor` | Con số học viên nhìn thấy, phải bằng máy chủ |
 | `src/js/dong-bo.js` `A.tk.kem`, `hang-cho.ts` `LOI_GOI` | Gửi kèm tài khoản; chữ báo lỗi `srvGoi`, `srvThu`, `srvTk` sửa ở admin |
 | `scripts/quyen-mentor-ca.js` | Ca mẫu dùng chung cho cả hai máy chủ. **Đổi cách bán Mentor (loại gói mới, mã món mới) thì sửa đủ năm dòng này rồi thêm ca** |
+| Thu hồi gói Mentor (30/12/2026) | Admin › Học viên. Máy chủ chỉ tính gói và lượt gặp **sau** lần thu hồi gần nhất (`mqQuyen`, `quyen-mentor.ts`); thu hồi hay tạm khóa thì mất chỗ xếp hàng, không vào lại phòng được. Chi tiết: docs/02 mục Trang Học viên |
 
 > `mentorRoute` rẽ các action `mentor_afi_*` sang `afi.gs` (luồng [afi], nay chỉ chuyển tiếp sang máy chủ web): `docs/luong/afi.md`.
 
@@ -50,9 +51,16 @@ Giá và gói Mentor (`A.MENTOR_UNITS` theo ngày, tháng; Mentor theo ngày và
 | `dieu-hanh/ca-truc.ts`, `nhip.ts`, `tieng.ts` | Vào trực, kết thúc ca (`mqGoLive`, `mqEndShift`); hỏi máy chủ mỗi giây; chuông gọi Mentor |
 | `dieu-hanh/ghi-chu.ts` | Ghi chú lượt, nháp gõ dở, giao bài (`mqNoteSave`, `mqNdKeep`) |
 | `dieu-hanh/cong.ts`, `doi-ngu.ts`, `cai-dat.ts` | Đăng nhập Cổng Mentor; Tài khoản Mentor; gửi cài đặt lên máy chủ (`mqCfgSync`) |
+| `dieu-hanh/zoom-cau-hinh.ts` | Đổi phòng, đổi tài khoản Zoom trong admin: hộp nhập, tách lời mời Zoom, gửi `roomset`, `zoomset`. Thẻ vẽ ở `next/man/quan-tri/mentor-admin.tsx` `mqZoomCard`. Luật và chỗ giữ khóa: mục Cấu hình Zoom |
 | `dieu-hanh/bam.ts`, `go.ts` | Việc của nút (`data-a` bắt đầu bằng mq, mp, mt) và ô gõ |
 
 Thêm nút mới cho Mentor: đặt `data-a` bắt đầu bằng `mq`, `mp` hoặc `mt`, viết việc ở `bam.ts`. Thêm biến: khai ở `S`, màn React đọc được ngay qua `A.qtr`. Đặt tên biến trong hàm khác `S`, `K`, `A`.
+
+## Cấu hình Zoom (admin › Mentor › Đang trực, 30/12/2026)
+
+- Khóa nằm ở máy chủ: bản Google Sheet là Script Properties `ZOOM_*`, `ROOM_<phòng>`; bản Next là `mentor_rooms.zoom_keys` (mã hóa bằng DATA_KEY, chưa đổi trong admin lần nào thì dùng biến môi trường). Hai bên không chung khóa: chuyển sang bản Next thì nhập lại khóa một lần hoặc đặt biến môi trường.
+- Luật ở `mqZoomSet`, `mqZoomGo`, `mqZoomLui`, `mqZoomXem` của `mentor.gs` và `mentor.ts`, sửa một bên thì sửa bên kia; so hai bên ở `next/scripts/kiem-api.mjs`, bấm thử ở `scripts/zoom-cau-hinh-test.js`.
+- Không bao giờ trả Secret, mật mã phòng về trình duyệt. Thêm việc mới đụng khóa thì thêm vào danh sách cấm của Mentor (`MQ_ADM_ACT` và dòng ngay dưới) và `VIEC` ở `test/tich-hop/may-chu.test.mjs`.
 
 ## Docs và test
 

@@ -56,12 +56,12 @@ Ghi ngày 16/12/2026 theo yêu cầu của anh (khối đầu trang Luyện tậ
 - **Một thành phần dùng chung:** `A.pageHead({ title, sub, eyebrow, mood, lead, aside, tour })` trong `src/js/util.js`, CSS `.ph` trong `src/css/app.css`. Trang mới cần khối đầu trang thì dùng nó, không tự làm kiểu riêng.
 - **1 tiêu đề, tối đa 1 dòng mô tả** (trên máy tính). Điện thoại được xuống 2–3 dòng. **Không ép gọn máy móc:** thông tin học viên cần biết trước khi bấm (luật thi như bài nghe chỉ phát 1 lần, cách bật bấm giờ) được giữ, thêm 1 dòng ghi chú `.ph-note` nếu cần. Trang trống thì nói rõ vì sao và làm gì tiếp (ví dụ Đăng ký thi chưa có hồ sơ giải thích các bước).
 - **Không có nhãn nhỏ lặp tên trang** (tên trang đã ở thanh trên cùng và menu). Nhãn nhỏ chỉ dùng khi thêm thông tin mới, ví dụ "Khóa VSTEP B1" ở Sổ câu sai, "Module · Shadowing" ở trang module con.
-- **Hướng dẫn phụ không dồn vào đầu trang:** đặt ở đúng chỗ dùng (nhãn và chú thích của nút, mẹo lần đầu, tour, Sổ tay hướng dẫn). Ví dụ cách bật bấm giờ ở Luyện tập nằm ở ô Bộ đếm trên từng thẻ đề, mẹo lần đầu và bước tour "Có bấm giờ hay không".
+- **Hướng dẫn phụ không dồn vào đầu trang:** đặt ở đúng chỗ dùng (nhãn và chú thích của nút, mẹo lần đầu, tour, trợ lý bé). Ví dụ cách bật bấm giờ ở Luyện tập nằm ở ô Bộ đếm trên từng thẻ đề, mẹo lần đầu và bước tour "Có bấm giờ hay không".
 - **Bé nhỏ bên trái** (52px máy tính, ẩn trên điện thoại), không đặt bé to ở góc phải làm trống nửa thẻ. Nút chính của trang (nếu có) nằm bên phải, điện thoại thì xuống hàng riêng.
 - **Chiều cao tối đa:** 110px trên máy tính (1280), 160px trên điện thoại (390, khi có nút chính thì nút xuống hàng riêng). `scripts/smoke-test.js` kiểm mọi trang có `.ph`, và bắt buộc Luyện tập, Thi thử, Module khác, Đăng ký thi dùng `.ph`.
 - **Đang dùng `.ph`:** Luyện tập, Thi thử, Lộ trình (khi chưa đặt ngày thi), Module khác và các trang module con (Nhìn tranh, Shadowing, Câu mẫu, Luyện gõ, Nghe chép, Sổ tay từ vựng), Đăng ký thi, Sổ câu sai (khóa, Luyện tập, Thi thử).
-- **Khối đầu trang riêng vì có chức năng** (giữ kiểu riêng nhưng đã bớt đệm, bớt chữ): Trang chủ (lời chào, nút học tiếp, chọn bạn đồng hành; điện thoại 2 nút nằm một hàng, ô chọn bé gọn một dòng), trang một khóa (bỏ câu "Mỗi bài gồm 5 phần..." và hàng 4 nhãn kỹ năng vì đã có ở từng bài học), Danh hiệu (điện thoại không còn xếp giữa), Sổ tay hướng dẫn, Hỏi Mentor (đầu trang có ô gói Mentor).
-- **Sửa chữ:** chữ trong khối đầu trang vẫn sửa được bằng Sửa trực tiếp trên app (admin › Chữ & ảnh sửa trên app) như mọi chữ giao diện; chữ lấy từ nội dung admin (lời giới thiệu Hỏi Mentor, Sổ tay hướng dẫn, lời chào trang chủ) sửa ở đúng mục đó.
+- **Khối đầu trang riêng vì có chức năng** (giữ kiểu riêng nhưng đã bớt đệm, bớt chữ): Trang chủ (lời chào, nút học tiếp, chọn bạn đồng hành; điện thoại 2 nút nằm một hàng, ô chọn bé gọn một dòng), trang một khóa (bỏ câu "Mỗi bài gồm 5 phần..." và hàng 4 nhãn kỹ năng vì đã có ở từng bài học), Danh hiệu (điện thoại không còn xếp giữa), Hỏi Mentor (đầu trang có ô gói Mentor).
+- **Sửa chữ:** chữ trong khối đầu trang vẫn sửa được bằng Sửa trực tiếp trên app (admin › Chữ & ảnh sửa trên app) như mọi chữ giao diện; chữ lấy từ nội dung admin (lời giới thiệu Hỏi Mentor, lời chào trang chủ) sửa ở đúng mục đó.
 
 | Trang | Trước (máy tính / điện thoại) | Sau |
 |---|---|---|
@@ -125,7 +125,7 @@ Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không 
     - `.pg-ctabs`
     - `.mq-call`, `.mq-callbar`, `.dlg-mqcall`
   - Đã bỏ (22/12/2026): câu đang làm `.eq.rl-cur` và đoạn đang dò `.rl-hi` (Luyện tập, Thi thử, Tổng hợp), thẻ chọn bé `.bd-card.on`, `.tp-bd.on`, từ đã lưu `.vt-table tr.on` trên điện thoại: chỉ còn nền nhạt. `smoke-test.js` chặn viền màu ở câu đang làm.
-  - Đã bỏ (17/12/2026, thread Ngôi sao gợi ý): mọi trạng thái "đang chọn" của nút, dòng, chip chỉ còn nền nhạt và màu chữ: `.course-card.on`, `.course-card.reco` (đã có khối chữ `.c-reco`), `.course-card.bundle` (đã có nhãn Tiết kiệm), `.course-card.offer` (viền đứt đỏ; đã có nhãn Ưu đãi riêng và nền nhạt), `.fc.on` (giữ chữ nghĩa nền xanh), `.tt-card.on` (nền xanh nhạt + nhãn Đang đeo), `.cd-step.on`, `.er-opt[aria-pressed]`, `.sh-opt.on`, `.sh-opt.hero`, `.acc-opt:has(:checked)`, `.filters button[aria-pressed=true]`, `.filters a.gb-tab`, `.sections button[aria-pressed]`, `.er-s[aria-pressed]`, `.vt-plus.on`, `.ws-chip[aria-pressed]`; admin.css `.qtr-chip[aria-pressed]`, đáp án đúng đang chọn trong trình soạn `.qtr-opts … :checked>.qtr-in`; web: `.sh-seg` đang chọn, `.sh-opt.on`, `.lp-tiles .tile[aria-checked]`, `.demo-tabs` đang chọn.
+  - Đã bỏ (17/12/2026, thread Ngôi sao gợi ý): mọi trạng thái "đang chọn" của nút, dòng, chip chỉ còn nền nhạt và màu chữ: `.course-card.on`, `.course-card.reco` (đã có khối chữ `.c-reco`), `.course-card.bundle` (đã có nhãn Tiết kiệm), `.course-card.offer` (viền đứt đỏ; đã có nhãn Ưu đãi riêng và nền nhạt), `.fc.on` (giữ chữ nghĩa nền xanh), `.tt-card.on` (nền xanh nhạt + nhãn Đang đeo), `.cd-step.on`, `.er-opt[aria-pressed]`, `.sh-opt.on`, `.sh-opt.hero`, `.acc-opt:has(:checked)`, `.filters button[aria-pressed=true]`, `.sections button[aria-pressed]`, `.er-s[aria-pressed]`, `.vt-plus.on`, `.ws-chip[aria-pressed]`; admin.css `.qtr-chip[aria-pressed]`, đáp án đúng đang chọn trong trình soạn `.qtr-opts … :checked>.qtr-in`; web: `.sh-seg` đang chọn, `.sh-opt.on`, `.lp-tiles .tile[aria-checked]`, `.demo-tabs` đang chọn.
   - Đã bỏ (16/12/2026):
     - thẻ hồ sơ và thẻ ghi chú ở Điều hành buổi;
     - dòng Hôm nay đang chọn;
@@ -177,8 +177,8 @@ Anh mở Quản trị web ở tab thường không thấy nút Đăng nhập, tr
 - Giao diện mới **không đặt class/id** bắt đầu bằng các chữ trên. Admin dùng chung bộ khung tiền tố `ad-` thì **bản đăng phải đổi tiền tố** lúc build (web giới thiệu: `scripts/build.js` đổi `ad-` thành `qt-`, gộp thành `trang.css`, `trang.js`; mã nguồn giữ `ad-` để đồng bộ với app).
 - Trang quản trị có "canh gác" (`assets/admin/canh-gac.js` ở web): trang trắng 3 giây hoặc đứng ở màn chờ 10 giây thì hiện khung nói lỗi gì, nút xóa dữ liệu cũ trên máy và tải lại; lỗi mã trong 4 giây đầu thì tự xóa dữ liệu cũ, tải lại một lần.
 - Kiểm tự động có một lượt giả lập tiện ích chặn quảng cáo ở máy tính 1150px và điện thoại 390px (web: `scripts/kiem-tra-web-that.js`, chạy sau mỗi lần đăng).
-- **App (16/12/2026, đã làm):** trang quản trị, Cổng Mentor, tour và sổ tay bằng ảnh đổi hẳn tiền tố trong mã nguồn từ `ad-` sang `qtr-` (body `class="qtr"`). Không dùng `qt-` vì app đã dùng `qt-` cho dạng câu hỏi (`src/js/qt.js`). Trước khi đổi, bật bộ lọc thì trang quản trị và Cổng Mentor trắng trơn; app học viên không dính.
-- Dữ liệu đã lưu trước ngày đổi (bước tour chỉ vào chỗ cụ thể `sel: '.ad-f:has(...)'`, chỗ đánh số `css:.ad-...` trong sổ tay ảnh, trạng thái đã xem tour) tự đổi sang `qtr-` khi dùng (`A.fixSel` trong `src/js/tour.js`, `mk()` trong `src/js/guidebook.js`, `scripts/guidebook/build.js`). Không cần sửa hay xóa nháp.
+- **App (16/12/2026, đã làm):** trang quản trị, Cổng Mentor, tour đổi hẳn tiền tố trong mã nguồn từ `ad-` sang `qtr-` (body `class="qtr"`). Không dùng `qt-` vì app đã dùng `qt-` cho dạng câu hỏi (`src/js/qt.js`). Trước khi đổi, bật bộ lọc thì trang quản trị và Cổng Mentor trắng trơn; app học viên không dính.
+- Dữ liệu đã lưu trước ngày đổi (bước tour chỉ vào chỗ cụ thể `sel: '.ad-f:has(...)'`, trạng thái đã xem tour) tự đổi sang `qtr-` khi dùng (`A.fixSel` trong `src/js/tour.js`). Không cần sửa hay xóa nháp.
 - Kiểm tự động của app (`scripts/smoke-test.js`, mục cuối): (1) quét mã nguồn, báo mọi class/id hay chuỗi bắt đầu bằng `ad-`, `ad_`, `ads`, `advert`, `banner`, `sponsor`...; (2) nạp 14.644 quy tắc ẩn chung của EasyList, ABPVN, AdGuard Base, Fanboy Annoyance, uBlock (`scripts/fixtures/adblock-generic.txt`) vào 20 trang app học, quản trị, Cổng Mentor (cả màn đăng nhập) ở 1280px và 390px: không phần tử đang hiện nào được trúng quy tắc. Làm mới danh sách: `node scripts/adblock-lists.js` (vài tháng một lần).
 - Web giới thiệu vẫn giữ `ad-` trong mã nguồn và đổi sang `qt-` lúc build; chép CSS/JS admin giữa hai repo thì đổi tiền tố tương ứng (`ad-`/`qt-` bên web, `qtr-` bên app). `sync-from-app.js` của web chép nguyên `src/admin/admin.css` (tiền tố `qtr-`) sang web, nên `scripts/build.js` của web đổi cả `.ad-` lẫn `.qtr-` về `.qt-` (sửa 17/12/2026; trước đó lần đồng bộ kế tiếp sẽ làm Quản trị web mất hết kiểu).
 
@@ -214,7 +214,7 @@ Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Ment
 
 **Viết câu nghe tự nhiên (22/12/2026, anh: "đọc nhiều chỗ ghê thật sự"): đọc `docs/12-cach-viet-cau-chu.md`** (10 quy tắc, bảng câu cũ / câu mới, `scripts/cau-chu-test.js` chặn câu cũ).
 
-Áp cho mọi chữ người đọc thấy: app học, admin app, Cổng Mentor, tour, Sổ tay, web giới thiệu. Bản đầy đủ có bảng ví dụ trước/sau: `docs/giong-van.md` của **repo web** (hai bản giữ cùng ý). Skill gốc viết cho blog IELTS: `/mnt/project-files/skills/ielts-the-tutors-voice/SKILL.md`; app, web chỉ lấy tinh thần, không đưa nội dung IELTS vào.
+Áp cho mọi chữ người đọc thấy: app học, admin app, Cổng Mentor, tour, web giới thiệu. Bản đầy đủ có bảng ví dụ trước/sau: `docs/giong-van.md` của **repo web** (hai bản giữ cùng ý). Skill gốc viết cho blog IELTS: `/mnt/project-files/skills/ielts-the-tutors-voice/SKILL.md`; app, web chỉ lấy tinh thần, không đưa nội dung IELTS vào.
 
 - **Tên thương hiệu của app, web là "The Tutors"**, không dùng "IELTS The Tutors" làm tên thương hiệu. Ngoại lệ cố ý, giữ nguyên: câu nói về nguồn gốc nội dung, trung tâm đứng sau app ("đội ngũ IELTS The Tutors biên soạn", khối Uy tín trung tâm), tên fanpage, đường link có chữ `ielts`. Không chắc thì để nguyên và hỏi anh.
 - **Trả lời trước, điều kiện đặt ngay cạnh.** Câu đầu của thông báo, trang trống, hỏi đáp nói thẳng chuyện gì đang xảy ra và người đọc làm gì tiếp.
@@ -223,10 +223,10 @@ Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Ment
 - **Không thúc ép khi bán:** bỏ "nhanh tay kẻo lỡ", "đừng bỏ lỡ", "thần tốc", "bứt phá", "hoàn toàn miễn phí". Ưu đãi nói rõ giá, hạn, điều kiện là đủ.
 - **Giá gói tháng (22/12/2026):** ghi "N tháng · tổng tiền", giá đặt ở admin › Trang chọn lộ trình. Dòng dưới đây chỉ áp dụng cho cách bán cũ (Khóa lẻ, Trọn bộ), giữ để đọc đơn cũ hoặc khi tắt Bán theo tháng.
 - **Ghi giá trả một lần cho rõ (17/12/2026, anh duyệt; cách bán cũ):** sau giá to ghi đơn vị và thời hạn học, không ghi "/ N tháng" trơn (dễ hiểu là trả theo kỳ). Khóa lẻ "490.000đ / khóa · học trong 6 tháng", gói dài "hoặc 790.000đ nếu học trong 12 tháng", Trọn bộ "/ cả lộ trình · học trong 12 tháng", thẻ nâng cấp "trả thêm". Giá quy ra tháng ghi "tương đương … mỗi tháng học" (kèm "trả một lần" ở chỗ thanh toán), không "/tháng". Chữ sửa ở admin app › Chữ giao diện (`priceLe`, `priceLeOr`, `priceGoi`, `priceUp`) và Quản trị web › Học phí (`leUnit`, `fullUnit`).
-- **Không viết tay số giá, số tháng, quà tặng trong chữ (17/12/2026, anh duyệt):** giá đổi theo chính sách sale, chỉ sửa ở admin app (gói tháng: Trang chọn lộ trình; Mentor: Bảng giá). Chữ nào nhắc giá, giá quy ra tháng, tiết kiệm, số tháng, số bài/module tặng thì dùng biến tự tính (app: `A.priceSub`, `UI_TEXT.price*`; web: `{leFrom}` `{thangLe}` `{quaMentor}`...). Khi audit: tìm số dạng `490.000đ`, `6 tháng`, `Tặng 1` trong chữ app, admin, web, tour, Sổ tay.
+- **Không viết tay số giá, số tháng, quà tặng trong chữ (17/12/2026, anh duyệt):** giá đổi theo chính sách sale, chỉ sửa ở admin app (gói tháng: Trang chọn lộ trình; Mentor: Bảng giá). Chữ nào nhắc giá, giá quy ra tháng, tiết kiệm, số tháng, số bài/module tặng thì dùng biến tự tính (app: `A.priceSub`, `UI_TEXT.price*`; web: `{leFrom}` `{thangLe}` `{quaMentor}`...). Khi audit: tìm số dạng `490.000đ`, `6 tháng`, `Tặng 1` trong chữ app, admin, web, tour.
 - **Xưng hô:** nói với học viên luôn là "bạn". Các bé xưng "mình" hoặc tên bé, giọng vui (nha, nè) vì là lời nhân vật, nhưng vẫn không hứa chắc. Chữ học viên thấy ở Hỏi Mentor gọi người trực là **"Mentor"** (có thể là thầy hoặc cô); "Thầy/Cô" chỉ ở chỗ có cài đặt cách gọi từng Mentor (câu gọi ghi âm, tên hiển thị). Câu mẫu học viên tự viết gửi Mentor giữ giọng học viên ("em").
-- **Đợt 17/12 đã đổi (app):** Early bird `EARLY.title` "Chỉ {gio} giờ thôi, nhanh tay kẻo lỡ" → "Giá ưu đãi trong {gio} giờ" (cả `content-data.js`); 7 dòng chữ phòng Mentor trong `MENTOR_ROOM` (`rPause`, `rEtaPause`, `tPauseM`, `backText` và mô tả ô) từ "Thầy" sang "Mentor"; câu bé Đào "Lần sau chắc chắn đúng" → "Làm lại lần nữa là nhớ". Phần lớn chữ app (tour, Sổ tay, trang học, thanh toán) đã đúng giọng, giữ nguyên.
-- **Khi audit:** tìm các cụm trên và "IELTS The Tutors" trong app, admin, Cổng Mentor, tour, Sổ tay, web; đọc riêng tiêu đề và câu đầu từng trang.
+- **Đợt 17/12 đã đổi (app):** Early bird `EARLY.title` "Chỉ {gio} giờ thôi, nhanh tay kẻo lỡ" → "Giá ưu đãi trong {gio} giờ" (cả `content-data.js`); 7 dòng chữ phòng Mentor trong `MENTOR_ROOM` (`rPause`, `rEtaPause`, `tPauseM`, `backText` và mô tả ô) từ "Thầy" sang "Mentor"; câu bé Đào "Lần sau chắc chắn đúng" → "Làm lại lần nữa là nhớ". Phần lớn chữ app (tour, trang học, thanh toán) đã đúng giọng, giữ nguyên.
+- **Khi audit:** tìm các cụm trên và "IELTS The Tutors" trong app, admin, Cổng Mentor, tour, web; đọc riêng tiêu đề và câu đầu từng trang.
 
 ## 20. Danh sách, bảng dài: chia trang bằng một thành phần chung (17/12/2026, anh góp ý bảng "Lượt đã gặp gần đây" ở Cổng Mentor)
 
@@ -422,7 +422,7 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Thời lượng chỉ để ước lượng thì ghi "khoảng 35 phút"; "35 phút" trơn là giới hạn giờ.
 - Màn nhiều bước bên trong một trang: nút Quay lại của trình duyệt về bước trước, tải lại trang ở nguyên bước đang làm (`history.state`, `next/man/luyen-tap/mayTongHop.ts`).
 - Phần Viết, Nói để trống không được gắn nhãn như đã làm; bài mẫu xem lại được sau khi xong mà không phải làm lại.
-- Màn viết trên điện thoại một cột (`.ex-write`), không ép hai cột.
+- Màn viết trên điện thoại một cột , chuyển qua lại giữa Đề bài và Bài viết (mục 70), không ép hai cột.
 
 ## 38. Tên khóa con và mục tiêu (anh chốt 22/12/2026)
 
@@ -446,7 +446,7 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - **Một thứ một chỗ vào, các chỗ liên quan nối nhau:** ba sổ câu sai chung một hàng thẻ (`A.wrongTabs`); mọi bài thầy giao gom ở `#/bai-giao`.
 - **Lựa chọn đi theo người học:** chọn VSTEP hay APTIS ở một trang thì trang khác giữ (`A.pickExam`).
 - **Không có trang cụt:** link sai, link của tài khoản khác, chưa đăng nhập đều nói vì sao và có nút đi tiếp (`A.views.notFound`, `GUEST_WALL`).
-- **Thanh dưới điện thoại tối đa 6 mục**, mục cuối là "Thêm" chứa đủ các khu còn lại; dấu hỏi trên thanh trên cùng gom hướng dẫn, Sổ tay, liên hệ.
+- **Thanh dưới điện thoại tối đa 6 mục**, mục cuối là "Thêm" chứa đủ các khu còn lại; dấu hỏi trên thanh trên cùng gom hướng dẫn, liên hệ.
 - Kiểm tự động: `scripts/ux-test.js`.
 
 ## 41. Trang vào bằng link, bằng mã: tính đủ người mở trước khi vẽ (22/12/2026, anh: "lỡ họ chưa đăng nhập thì sao????")
@@ -540,7 +540,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Không đặt chỗ chọn ở góc phải** của tiêu đề, của thẻ. Màn rộng, người ta đọc từ trái, không nhìn tới.
 - **Bấm là thấy đổi trong màn.** Phần đổi nằm quá dưới thì kéo nó lên gần chỗ chọn, đừng tự cuộn trang.
 - **Mở đầu trang học viên** dùng `A.hz({...})` (`util.js`, CSS `.hz`): một câu nói việc tiếp theo của chính người đó, một nút chính, bé đứng bên phải. Trang mà nội dung là danh sách để bấm ngay thì không cần, dùng `A.pageHead`. Mỗi trang chỉ một trong hai.
-- **Con đường đã đi, còn đi** dùng `DuongTo`; các bước trong một bài dùng `DuongNho` (`next/man/nen/duong.tsx`). Bấm vào chặng là mở đúng bài đó.
+- **Con đường đã đi, còn đi** dùng `DuongTo`; các bước trong một bài dùng `DuongNho` (`next/man/nen/duong.tsx`). Bấm vào chặng là mở đúng bài đó. Xanh lá là đã học xong, chấm to có số hoặc nền cam nhạt là đang học; không đặt hình bé lên hàng số bài hay bậc chặng vì bé che chữ (Team academic góp ý 30/12/2026).
 - Cùng hệ hình ảnh với khách (mục 49): nút chính đặc màu có bóng dưới, nền giấy ấm, quầng màu của bé, chữ to ít bậc.
 - **Trong admin:** việc cần làm và danh sách đứng đầu, phần kỹ thuật (máy chủ, mã, link) gập ở cuối. Cột đầu của bảng là tên người đọc hiểu, mã để cột cuối.
 - Kiểm bằng `node scripts/bo-cuc.js` và người chấm chỉ nhìn ảnh (docs/14 mục 4).
@@ -632,7 +632,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 
 ## 55. Ảnh thu nhỏ của màn app phải có khung và tiêu điểm (23/12/2026, anh: "thiếu khung nên nhìn hơi luộm thuộm, hoặc tiêu điểm của ảnh chưa chuẩn")
 
-- **Ảnh hay clip màn app nằm trong khung máy, trên nền riêng:** app dùng `.gx-thb > .gx-dev.ph` (điện thoại), `.gb-thb` (ảnh máy tính ở Sổ tay); web dùng `.gd-cut > .phone`. Nền `#EFEAE5`, để màn trắng của app không dính vào thẻ trắng.
+- **Ảnh hay clip màn app nằm trong khung máy, trên nền riêng:** app dùng `.gx-thb > .gx-dev.ph` (điện thoại); web dùng `.gd-cut > .phone`. Nền `#EFEAE5`, để màn trắng của app không dính vào thẻ trắng.
 - **Một ảnh một ý, nằm ở hai phần ba trên:** cuộn tới đúng chỗ cần khoe rồi mới chụp, ẩn nút nổi, thanh dưới, dòng phụ không giúp hiểu ảnh.
 - **Đuôi ảnh mờ dần từ khoảng 72%**, không cụt ngang chữ hay nút. Dùng `mask-image`, không dùng dải màu đè lên (hở vạch đen ở đáy).
 - **Cùng một hàng thì cùng tỉ lệ, cùng khung, cùng lề.** Ảnh phải đúng kỳ thi đang chọn.
@@ -749,8 +749,15 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 6. **Ý dùng chung cho nhiều lựa chọn phải đúng với từng lựa chọn.** Không đúng thì tách về từng cột.
 7. **Khoảng cách nói lên quan hệ:** trong một nhóm hẹp hơn giữa hai nhóm, tiêu đề gần khối của nó hơn khối phía trước. Thẻ kết quả khác nền với ô lựa chọn.
 8. **Nút nằm cùng cột với thứ nó mua, nó mở.** Món chính phải nặng hơn món phụ.
+9. **Thẻ giá nằm trọn một màn** (anh, 30/12/2026, ảnh thẻ học phí ở trang Học phí: "tỉ lệ thẻ này quá bựa không chung 1 khung hình"). Máy tính: từ tiêu đề thẻ tới nút và dòng ghi chú thấy cùng lúc, tính theo phần trang còn lại sau thanh trình duyệt và thanh trên (máy 1366x768 chỉ còn khoảng 588px). Điện thoại: vừa mở trang đã thấy nút chính; thanh chọn, giá và nút nằm chung một màn. Thẻ cao quá thì cắt theo thứ tự này, không thu chữ nhỏ hơn 13px:
+   - giá ghi một lần, ở dòng Tổng cộng ngay trên nút; chỉ khi có mua thêm món khác mới ghi riêng giá từng món;
+   - điều đã có chỗ chọn ngay trên (kỳ thi) thì không ghi lại thành nhãn;
+   - tên trang cỡ 24 tới 30px, câu phụ đứng cùng hàng;
+   - danh sách "gồm gì" xuống hàng riêng dưới thẻ khi thẻ đang có thanh chọn;
+   - thanh chọn của món chưa tích thì chưa hiện; chú thích dấu ★ đứng cùng hàng với con số.
+   Một thẻ một nút chính. Nút mời nhắn Zalo đứng dưới dùng lớp `btn b-zalo` (nền xanh nhạt, logo Zalo, chữ xanh, rộng hết khung), không viết thành dòng chữ đỏ. Nút chính đã là Liên hệ tư vấn viên thì không thêm nút Zalo.
 
-**Máy đo:** `scripts/can-doi-test.js` (app, admin, Cổng Mentor), `scripts/kiem-tra-can-doi.js` (web), cùng thước `can-doi-do.js`, máy tính và máy tính bảng. Bắt được: khối lệch khỏi tiêu đề hay khối kề, bộ nút chọn xa nhãn hay không thẳng nhau, mảng trống lớn trong thẻ, dòng canh giữa nằm cùng thẻ với danh sách canh trái, nút không có chữ và hình. Bài của app mỗi lần chạy phải bắt đủ bốn lỗi đầu ở trang mẫu kém và không báo gì ở trang mẫu gọn. Chỗ cố ý để thì ghi `BO_QUA` kèm lý do.
+**Máy đo:** `scripts/can-doi-test.js` (app, admin, Cổng Mentor), `scripts/kiem-tra-can-doi.js` (web), cùng thước `can-doi-do.js`, máy tính và máy tính bảng. Bắt được: khối lệch khỏi tiêu đề hay khối kề, bộ nút chọn xa nhãn hay không thẳng nhau, mảng trống lớn trong thẻ, dòng canh giữa nằm cùng thẻ với danh sách canh trái, nút không có chữ và hình. Luật 9 có bài đo riêng `node scripts/can-doi-test.js the-gia` (khách chưa tư vấn, đã tư vấn, gấp; năm cách mua; bốn cỡ màn), web đo trong `kiem-tra-can-doi.js`. Bài của app mỗi lần chạy phải bắt đủ bốn lỗi đầu ở trang mẫu kém và không báo gì ở trang mẫu gọn. Chỗ cố ý để thì ghi `BO_QUA` kèm lý do.
 
 **Máy không thấy, người duyệt phải nhìn** (docs/14 mục 4): luật 2, 6, 7, 8; khối không có nền lệch trục; khối hẹp nằm trong một tấm nền lớn; hộp thoại; điện thoại; các lựa chọn khác lựa chọn mặc định. Nheo mắt nhìn ảnh cả phần: trong một cột, các khối cùng cấp chỉ có một mép trái; che hết chữ đi vẫn thấy khối nào là chính; đọc từng ý chung dưới từng giá xem có đúng không.
 
@@ -773,7 +780,7 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 
 ## 69. Phông chữ: Plus Jakarta Sans (30/12/2026, Team academic: "dùng phông chữ Plus Jakarta Sans cho toàn bộ app")
 
-- App, admin, Cổng Mentor, Sổ tay in, hợp đồng in, tài liệu PDF của bài TOEIC dùng một phông. Không ghi tên phông ở từng khối: mọi thứ kế thừa từ `body` trong `src/css/app.css`. Phông tải ở ba chỗ, đổi thì đổi cả ba: `scripts/khung.js` (bản tĩnh), `next/thanh-phan/goi.tsx` (bản Next), `scripts/guidebook/template.html` (Sổ tay in).
+- App, admin, Cổng Mentor, hợp đồng in, tài liệu PDF của bài TOEIC dùng một phông. Không ghi tên phông ở từng khối: mọi thứ kế thừa từ `body` trong `src/css/app.css`. Phông tải ở hai chỗ, đổi thì đổi cả hai: `scripts/khung.js` (bản tĩnh), `next/thanh-phan/goi.tsx` (bản Next).
 - Phông này có dấu cách rất hẹp (.17em, phông cũ .28em) nên `*` trong `app.css` nới `word-spacing:.07em`. Không gỡ, chữ tiếng Việt sẽ dính nhau.
 - Chỉ tải nét 500, 700, 800. Chỗ ghi 400 trình duyệt tự lấy nét 500, chỗ ghi 600 lấy nét 700, cố ý: cùng con số, nét của phông này mảnh hơn phông cũ 20 đến 27%, chữ nhỏ thì mờ, tiêu đề và nút thì chìm. Trong mã vẫn ghi 400, 500, 600, 700 như thường; không thêm 400, 600 vào link tải phông.
 - Vẽ chữ bằng canvas (ảnh danh hiệu, video bé giảng) không theo CSS: chờ `document.fonts.load` rồi đặt `wordSpacing = '.07em'`.
@@ -781,3 +788,16 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 - Phông không có ký hiệu phiên âm (ɪ, ʃ, ˈ...), máy tự lấy phông của máy cho phần này, như phông cũ.
 - `scripts/lop-chung-test.js` báo lỗi nếu tên phông cũ quay lại, link tải phông có nét 400, 600, hoặc mất phần nới dấu cách.
 - Video bé giảng bài TOEIC trong `assets/toeic/be-*.mp4` quay trước ngày này nên chữ trên bảng còn phông cũ; dựng lại bằng `scripts/be-giang/dung.js` thì ra phông mới.
+
+## 70. Màn làm đề (Thi thử, Luyện tập) chung một khung với màn bài học (30/12/2026, anh chê màn cũ: "hơi đơn điệu và bố cục cũng chưa đúng với ngôn ngữ thiết kế của app", "tương tự cho luyện tập"; duyệt bản mẫu cùng ngày)
+
+- **Khung** (`KhungDe`, `next/man/nen/khung-de.tsx`): cột trái, thanh số câu (mục 26, 42), một thẻ gồm hai cột và chân thẻ. Thanh số câu và thẻ chung hai mép.
+- **Cột trái** chỉ có từ 1100px. Thi thử: các kỹ năng (đã nộp có dấu tích, chưa tới có ổ khóa), kỹ năng đang thi mở ra các phần kèm tiến độ. Luyện tập: kỹ năng của kỳ thi, danh sách bài cùng kỹ năng, điểm cao nhất. Có cột trái thì ẩn dãy kỹ năng và hàng phần ở trên, không nói hai lần.
+- **Bên trái là thứ để nhìn, bên phải là thứ để làm:** bài đọc, bảng nghe, đề viết, câu hỏi nói đứng yên bên trái; câu hỏi, ô viết, đồng hồ và nút thu bên phải. Phần chỉ có câu hỏi (Core) thì một cột.
+- **Một bảng nghe cho cả phần**, tự đổi sang đoạn của câu đang đọc; đang phát thì giữ đoạn đang phát. Không đặt máy phát trong từng câu khi đang làm. Xem lại sau khi nộp thì nghe lại, lời thoại nằm ngay trên câu.
+- **Các câu của một phần nằm chung một khung**, cách nhau bằng một nét, không mỗi câu một thẻ nổi.
+- **Chân thẻ đứng yên ở đáy màn:** Quay lại bên trái, việc chính bên phải. Còn phần sau thì việc chính là Phần tiếp, Nộp bài nhẹ hơn.
+- **Thi thử giống phòng thi:** đoạn nghe VSTEP phát một lần, không dừng giữa chừng; không có bé nổi; không gợi ý.
+- **Điện thoại, máy tính bảng:** một cột. Bảng nghe thành một hàng gọn đứng yên; bài đọc, đề viết và phần làm là hai thẻ chuyển qua lại.
+- Đoạn nghe thi thử bị ngắt (tải lại trang, rời trang, mất mạng): nút nghe mở lại, ghi rõ bị ngắt, bấm là nghe tiếp từ giây đang dở. Không mất lượt, không cho nghe lại từ đầu, kỳ thi nào cũng vậy (`next/man/thi-thu/nghe-do.ts`).
+- Kiểm: `scripts/khung-de-test.js`, `nghe-do-test.js`, `ghim-test.js`, `cuon-test.js`.

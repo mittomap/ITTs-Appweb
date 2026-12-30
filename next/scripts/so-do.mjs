@@ -38,6 +38,10 @@ const bang = Object.fromEntries(bangDb.map((t) => {
   return [t, { ten: B.ten, mo: B.mo, vk: V.KHOA[t], cot: L.map((x) => { const f = fk.find((y) => y.cot.includes(x.c)); return { c: x.c, k: GON[x.k] || x.k, nul: x.nul, md: x.tu ? 'tự tăng' : x.sinh ? 'tính từ name' : x.md.replace(/::[\w ]+(\[\])?/g, ''), pk: pk.includes(x.c), ...(f ? { fk: f.toi + '.' + f.cottoi[f.cot.indexOf(x.c)] } : {}), mo: B.cot[x.c], vs: V.VI_SAO[t]?.[x.c], ...(V.CO[t + '.' + x.c] ? { co: V.CO[t + '.' + x.c] } : {}) }; }),
     rang: ra.filter((x) => x.l === 'c' || x.l === 'u').map((x) => x.d), chimuc: CHIMUC.filter((x) => x.t === t).map((x) => x.d.replace(/^CREATE /, '').replace(/ON public\.\w+ USING btree /, '').replace('INDEX ', '')) }];
 }));
+/* Cột, bảng thêm ở file nâng cấp mới hơn bản trên Vercel: đánh dấu chua */
+for (const f of readdirSync(path.join(GOC, 'bang')).filter((x) => +x.slice(0, 3) > M.TREN_VERCEL)) { const s = readFileSync(path.join(GOC, 'bang', f), 'utf8');
+  for (const m of s.matchAll(/alter table (\w+) ([^;]+)/gi)) for (const c of m[2].matchAll(/add column (?:if not exists )?(\w+)/gi)) { const x = bang[m[1]]?.cot.find((y) => y.c === c[1]); if (x) x.chua = 1; }
+  for (const m of s.matchAll(/create table (?:if not exists )?(\w+)/gi)) if (bang[m[1]]) bang[m[1]].cot.forEach((x) => { x.chua = 1; }); }
 const lien = [...RANG.filter((x) => x.l === 'f').map((x) => ({ tu: x.t, cot: x.cot.join(', '), toi: x.toi, cotToi: x.cottoi.join(', '), that: 1, xoa: /ON DELETE CASCADE/.test(x.d) ? 1 : 0, ...(/ON DELETE SET NULL/.test(x.d) ? { trong: 1 } : {}) })), ...M.LIEN.map(([a, b, y, nh]) => { const [t, k] = a.split('.'), [t2, k2] = b.split('.'); for (const [p, q] of [[t, k], [t2, k2]]) if (!COT.some((x) => x.t === p && x.c === q)) loi(`liên hệ trỏ tới cột không có: ${p}.${q}`); return { tu: t, cot: k, toi: t2, cotToi: k2, y, ...(nh ? { nh } : {}) }; })];
 
 /* ---------- Trường trong cột JSON: đối chiếu lời mô tả với dữ liệu thật ---------- */
@@ -80,7 +84,7 @@ function trai(x, y, p, ra) { /* x: giá trị; y: nghĩa theo tên trường */
   if (Array.isArray(x)) { const o = x.filter(laO); if (o.length) trai(Object.assign({}, ...o.slice().reverse()), y, p + '[]', ra); return; }
   if (!laO(x)) return;
   const K = Object.keys(x), v = K.map((k) => x[k]), chu = v.every((z) => typeof z === 'string');
-  if (chu && K.length > 8 && !K.every((k) => y[k])) { const dai = v.join('').length / K.length > 11; ra.push({ p: (p ? p + '.' : '') + '{tên}', k: 'chữ', y: `${K.length} mục`, ...(dai ? { ds: K.map((k) => [k, che(k, x[k])]) } : { md: K.slice(0, 4).map((k) => k + ': ' + che(k, x[k])).join(', ') + '...' }) }); return; }
+  if (chu && K.length > 7 && !K.every((k) => y[k])) { const dai = v.join('').length / K.length > 11; ra.push({ p: (p ? p + '.' : '') + '{tên}', k: 'chữ', y: `${K.length} mục`, ...(dai ? { ds: K.map((k) => [k, che(k, x[k])]) } : { md: K.slice(0, 4).map((k) => k + ': ' + che(k, x[k])).join(', ') + '...' }) }); return; }
   if (K.length > 1 && !K.some((k) => y[k]) && (v.every(laO) || v.every(Array.isArray))) { const q = (p ? p + '.' : '') + '{tên}'; ra.push({ p: q, k: kj(v[0]), y: K.slice(0, 6).join(', ') + (K.length > 6 ? '...' : '') }); trai(v.every(laO) ? Object.assign({}, ...v.slice().reverse()) : [].concat(...v), y, q, ra); return; }
   for (const k of K) { const z = x[k], q = p ? p + '.' + k : k, l = loai(z), don = l !== '[' && l !== '{'; ra.push({ p: q, k: kj(z), y: y[k] || '', ...(don && z !== '' && z !== null ? { md: che(k, String(z)) } : l === '[' && z.length && z.every((u) => !laO(u) && !Array.isArray(u)) ? { md: che(k, z.join(', ')) } : {}) }); trai(z, y, q, ra); }
 }
@@ -96,7 +100,7 @@ const kieu = (k) => String(k || '').split(/(\[\]|[[\]{}|():,]| hoặc )/).map((s
 const dong = (L) => L.map((d) => { if (d[0] === '#') return { g: d.slice(2) }; const [p, k, y] = d.split(' | '); return { p, k: kieu(k), y }; });
 const json = Object.entries(J).map(([id, j]) => ({ id, ten: j.ten, o: j.o || '', mo: j.mo || '', n: j.n, bang: j.bang || [id, j.o || ''].map((x) => x.split('.')[0]).find((x) => bangDb.includes(x)) || 'learning_records', cay: dong(j.cay) }));
 const cau = Object.values(C).map(({ id, ten, mo, o, kieu: k, cay: L, n }) => ({ id, ten, mo: mo || '', o: o || '', k: k ? kieu(k) : '', n, cay: dong(L) }));
-const D = { pb: dem.pb, dem, nhom: M.NHOM, bang, lien, kho, json, cau, nd: nd.map((x) => ({ ...x, k: kieu(x.k), cay: x.cay.map((y) => ({ ...y, k: kieu(y.k) })) })), may: M.TREN_MAY, ban: V.BAN };
+const D = { pb: dem.pb, vc: M.TREN_VERCEL, dem, nhom: M.NHOM, bang, lien, kho, json, cau, nd: nd.map((x) => ({ ...x, k: kieu(x.k), cay: x.cay.map((y) => ({ ...y, k: kieu(y.k) })) })), may: M.TREN_MAY, ban: V.BAN };
 const chu = '/* SINH RA bởi next/scripts/so-do.mjs (cd next && npm run so-do). Sửa lời mô tả ở mo-ta.mjs, không sửa file này */\nwindow.SO_DO = {\n' + Object.entries(D).map(([k, v]) => `${JSON.stringify(k)}: ${Array.isArray(v) && v.length ? '[\n' + v.map((x) => JSON.stringify(x)).join(',\n') + '\n]' : JSON.stringify(v)}`).join(',\n') + '\n};\n';
 const file = path.join(RA, 'du-lieu.js'), cu = existsSync(file) ? readFileSync(file, 'utf8') : '';
 if (KIEM) { if (readdirSync(path.join(GOC, 'bang')).filter((x) => x.endsWith('.sql')).length !== dem.pb) loi('database thử chưa ở phiên bản mới nhất'); const goc = (x) => JSON.stringify([x.pb, x.nhom, x.bang, x.lien, x.json.map(({ n, ...y }) => y), x.cau.map(({ n, ...y }) => y), x.may, x.ban]); /* số đề, số câu đổi theo OLMS mỗi sáng nên không tính là cũ */

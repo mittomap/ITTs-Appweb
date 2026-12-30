@@ -373,6 +373,11 @@ export function TheTocDo({ S: tl, R, gan, chon, dat }: { S: S; R: KetQua; gan: '
       ) : R.dangSp ? (
         <p className="gl-hint">{X.doiNhip}</p>
       ) : null}
+      {!hoi && tl.hpdUp && tl.hpdUp === +R.hpd && tl.pace === R.pace ? (
+        <p className="gl-hint" role="status">
+          {dien(X.paceUp, { toithieu: A.goalHm(tl.hpdUp) })}
+        </p>
+      ) : null}
       {hoi ? (
         <div className="gl-alt flex flex-wrap gap-3 items-center mt-4.5 px-3.5 py-3 rounded-14 bg-soft2 text-14 gl-pask" role="group" aria-label={X.paceAskT || ''}>
           <p>
@@ -473,7 +478,7 @@ export function MucThemNua({ S: tl, R, viec }: { S: S; R: KetQua; viec: ViecThem
                 {a.up ? <small>{'lên ' + A.planName((A.APP_PLANS || []).find((p) => p.id === a.up), R.exam)}</small> : null}
               </span>
             </label>,
-            T ? (
+            T && a.on ? (
               <div key={a.id + ':n'} className="sh-mo px-3.5 pt-0.5 pb-2.5">
                 <ThanhKeo q="gmq" moc={T.moc} nay={Math.min(a.qty, T.moc.length)} chu={T.chu} nhan={T.nhan} vach={T.vach} tha={(v) => viec.keo(a, v)} />
               </div>

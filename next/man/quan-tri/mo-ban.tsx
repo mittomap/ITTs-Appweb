@@ -16,8 +16,7 @@ const TEN: Record<string, string> = {
   'module/nghe-chep': 'Nghe chép',
   'module/nhin-tranh': 'Nhìn tranh',
   'module/shadowing': 'Shadowing',
-  'module/cau-mau': 'Câu mẫu',
-  'so-tay': 'Sổ tay hướng dẫn'
+  'module/cau-mau': 'Câu mẫu'
 };
 
 export function page() {

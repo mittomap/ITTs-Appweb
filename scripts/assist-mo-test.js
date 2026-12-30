@@ -25,7 +25,7 @@ const moiNut = async (b, who, phan, tong) => {
     for (const j of J.filter((x, i) => i % tong === phan)) { await ve(j.g === 'home' || j.g === '@#/' ? '#/khoa-hoc' : '#/'); const go = async () => { const r = await A.assistGoTo(j.g, Object.assign({}, j.o)); return [!!r.ok, !!r.here, A.assistSay(r)]; }, a = await go(), t = A.curView().title; out.push({ j: `${j.id} "${j.t}" ${j.g} ${j.o.href}`, a, b: await go(), t, hash: A.loc.hash }); }
     return { out, tong: J.length };
   }, [phan, tong]);
-  if (!phan) check(Z.tong > 50, `${who}: đủ nút để thử (${Z.tong})`);
+  if (!phan) check(Z.tong > 40, `${who}: đủ nút để thử (${Z.tong})`);
   /* Lộ trình của người chưa mua chỉ có thẻ mời chọn lộ trình: bé nói phần này chưa mở */
   const khoa = (z) => who === 'chưa mua' && z.hash === '#/lo-trinh' && /chưa mở/.test(z.a[2]);
   Z.out.forEach((z) => check(khoa(z) || z.a[0] && !z.a[1] && z.b[0] && z.b[1] && !/chưa mở được|không tìm thấy|đang mở|undefined|[{}]/i.test(z.a[2] + z.b[2] + z.t), `${who}: ${z.j}`, z));

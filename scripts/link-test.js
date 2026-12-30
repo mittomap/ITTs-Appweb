@@ -9,7 +9,7 @@ const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e
 
 /* 1. Rà code */
 const bad = [], ngoai = [];
-walk(path.join(R, 'src')).filter((f) => /\.(js|json)$/.test(f) && !/duong-dan\.js|guidebook-shots|chu-cu\.js/.test(f)).forEach((f) => fs.readFileSync(f, 'utf8').split('\n').forEach((l, i) => {
+walk(path.join(R, 'src')).filter((f) => /\.(js|json)$/.test(f) && !/duong-dan\.js|chu-cu\.js/.test(f)).forEach((f) => fs.readFileSync(f, 'utf8').split('\n').forEach((l, i) => {
   const at = path.relative(R, f) + ':' + (i + 1);
   if (/(?<!\.)\b(?:window\.)?location\.hash\b/.test(l) && !/location\.pathname \+ '\?' \+ q\.toString\(\)|location\.reload\(\)/.test(l)) bad.push(at);
   if (/https?:\/\/[^\s'"`]*#\//.test(l) || (/location\.href\.(split|replace)\([^)]*#/.test(l) && !/A\.loc\.clean/.test(l))) ngoai.push(at);
@@ -79,7 +79,7 @@ const dup = MF.filter((f) => /\?v=\d{6}|dist\/hv-/.test(fs.readFileSync(path.joi
     { const t = fs.readFileSync(path.join(R, 'index.html'), 'utf8').split('</head>')[0]; ok(['rel="canonical"', 'og:title', 'og:image"', 'twitter:card'].every((x) => t.split(x).length === 2), 'trang gốc: mỗi thẻ chia sẻ đúng một dòng'); }
     /* Google (docs/luong/lien-ket-web.md): bản GitHub Pages luôn noindex. Trang được lên Google ở bản chính là RULES.seo: chỉ trang khách mở được, không mang từ khóa của web giới thiệu.
        Bản chính bật, tắt đúng chưa: next/scripts/kiem-google.mjs */
-    { const all = JSON.parse(fs.readFileSync(path.join(R, 'dist/trang-tinh.json'), 'utf8')).filter((x) => !/^(admin|mentor)\/|^404/.test(x)).concat('index.html', 'huong-dan/index.html');
+    { const all = JSON.parse(fs.readFileSync(path.join(R, 'dist/trang-tinh.json'), 'utf8')).filter((x) => !/^(admin|mentor)\/|^404/.test(x)).concat('index.html');
       const sai = all.filter((x) => !/<meta name="robots" content="noindex/.test(fs.readFileSync(path.join(R, x), 'utf8').split('</head>')[0]));
       ok(all.length > 20 && !sai.length, `Google: ${all.length} trang bản Pages đang chặn` + (sai.length ? ', sai (chạy lại ./scripts/build.sh): ' + sai.slice(0, 5).join(', ') : ''));
       ok(!fs.existsSync(path.join(R, 'robots.txt')) || !/^Disallow: \/\s*$/m.test(fs.readFileSync(path.join(R, 'robots.txt'), 'utf8')), 'robots.txt không cấm cả app');

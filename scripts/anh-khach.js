@@ -38,7 +38,7 @@ async function chup(b, ten, C, i = 0) {
   await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(1500); if (C.vao) await C.vao(p);
   let toi = C.toi, cach = C.cach || 0;
   if (C.cham) { toi = await CHAM(p, i); cach = 10; if (!toi) { await p.context().close(); if (i > 3) throw new Error('không dò được đáp án đúng'); return chup(b, ten, C, i + 1); } }
-  await p.addStyleTag({ content: '.tabbar,.tutor-fab,.toasts,.tpop,.rl-acts,.rl-tabs,.ws-meta,.mk-nav>.mk-q:nth-child(n+6){display:none!important}' + (toi ? '.topbar,.exam-bar,.l-top{display:none!important}main,#view{padding-bottom:900px!important}' : '') + '*{animation:none!important;transition:none!important}' });
+  await p.addStyleTag({ content: '.tabbar,.tutor-fab,.toasts,.tpop,.rl-acts,.rl-tabs,.ws-meta,.mk-nav>.mk-q:nth-child(n+6){display:none!important}' + (toi ? '.topbar,.exam-bar,.l-top,.mk-ghim{display:none!important}main,#view{padding-bottom:900px!important}' : '') + '*{animation:none!important;transition:none!important}' });
   await p.waitForTimeout(300);
   const y = toi ? await p.locator(toi).first().evaluate((e, c) => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, scrollY + e.getBoundingClientRect().top - c); return e.getBoundingClientRect().top - c; }, cach) : 0;
   await p.waitForTimeout(300);

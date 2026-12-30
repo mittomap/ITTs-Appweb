@@ -265,7 +265,7 @@ window.App = window.App || {};
      Dùng Web Animations (không dùng class) để A.morph vẽ lại giữa chừng không cắt hiệu ứng. Dùng chung cho app (app.js), trang quản trị và Cổng Mentor (admin.js) */
   A.pageIn = (el, flat) => {
     if (!el || !el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (flat || el.id === 'full' || el.querySelector('.mq-callbar, .gb-grip, .gb-fig.zoom')) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+    if (flat || el.id === 'full' || el.querySelector('.mq-callbar')) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
     else el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.7,.2,1)' });
   };
   A.morph = (el, html) => {
@@ -434,6 +434,8 @@ window.App = window.App || {};
         el.onerror = bad;
         el.onended = () => { if (el._dead) return; delete this._pos[key]; this.speaking = false; this._a = null; onEnd && onEnd(); };
         this._a = el; this._cur = { text, onEnd, rate, exam }; this.speaking = true;
+        /* Mạng treo: file không báo lỗi mà cũng không chạy tiếp. Đứng yên 12 giây thì coi như hỏng, để màn thi trả lại lượt nghe, không kẹt ở đoạn đó */
+        if (el instanceof HTMLMediaElement) { let t0 = Date.now(), at = -1; const id = setInterval(() => { if (el._dead || el.ended) return clearInterval(id); if (el.currentTime !== at) { at = el.currentTime; t0 = Date.now(); } else if (Date.now() - t0 > 12000) { clearInterval(id); try { el.pause(); } catch (e) { /* bỏ qua */ } bad(); } }, 1000); }
         el.play().catch((e) => { if (e && e.name === 'AbortError') return; bad(); });
         return true;
       }

@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { A, type Bai, type KhoaHoc } from './app';
-import { Be, Icon, kieu } from './chung';
+import { Icon, kieu } from './chung';
 import { useDuLieu } from './man';
 
 /* Đường bài học dùng chung: DuongTo (thẻ mục tiêu ở Khóa học), DuongNho (Trang chủ, trang khóa, Tiến độ), BacThang (bậc thang tới đầu ra).
@@ -71,11 +71,9 @@ export function DuongTo({
       nay = !!(s && cur && s.id === cur.id),
       xong = laXong(s),
       tt = A.rdTen(s, i, nay);
+    /* bài đang học: chấm to có số; bài xong: xanh lá. Không đặt hình bé ở đây, che chữ (anh 30/12/2026) */
     const ruot = nay ? (
-      <>
-        <Be mood="hi" s={60} />
-        <b>{s.no}</b>
-      </>
+      s.no
     ) : xong ? (
       <Icon ve="check" s={20} />
     ) : s ? (
@@ -206,7 +204,7 @@ export function DuongNho({ c, cur, chu, anChu, khoa }: { c: KhoaHoc; cur?: Bai |
     W = cot(28),
     W2 = cot(14),
     ci = cur ? S.findIndex((x) => x.id === cur.id) : -1;
-  /* cột của bài đang học rộng hơn để bé không che bài bên cạnh */
+  /* cột của bài đang học rộng hơn vì chấm to hơn */
   const luoi = (w: number) => {
     const k = ci < 0 ? 0 : cho(ci, w, n).c,
       m = (x: number) => (x > 0 ? `repeat(${x},minmax(0,1fr)) ` : '');
@@ -223,7 +221,7 @@ export function DuongNho({ c, cur, chu, anChu, khoa }: { c: KhoaHoc; cur?: Bai |
     return (
       <div className="hz-st [container-type:inline-size] w-full max-w-[700px] flex flex-col gap-2" role="img" aria-label={chu}>
         <div className="bar">
-          <i style={{ width: Math.round((d / N) * 100) + '%' }} />
+          <i className="bg-grn" style={{ width: Math.round((d / N) * 100) + '%' }} />
         </div>
         {duoi}
       </div>
@@ -235,12 +233,7 @@ export function DuongNho({ c, cur, chu, anChu, khoa }: { c: KhoaHoc; cur?: Bai |
           const s = S[i],
             nay = i === ci,
             tt = i === N ? '' : A.rdTen(s, i, nay);
-          const ruot = nay ? (
-            <>
-              <Be mood="hi" s={28} />
-              <b>{s.no}</b>
-            </>
-          ) : null;
+          const ruot = nay ? <b>{s.no}</b> : null;
           return (
             <ODuong key={i} cls={`rs-n${laXong(s) ? ' on' : ''}${nay ? ' cur' : ''}${i === N ? ' dich' : ''}`} a={cho(i, W, n)} b={cho(i, W2, n)}>
               {i === N ? (
@@ -265,7 +258,7 @@ export function DuongNho({ c, cur, chu, anChu, khoa }: { c: KhoaHoc; cur?: Bai |
   );
 }
 
-/* Bậc thang tới đầu ra: mỗi mức một bậc, đầy dần theo số bài đã học (p), bé đứng ở bậc dang, cờ ở đích. Bậc đầu là mức lúc bắt đầu */
+/* Bậc thang tới đầu ra: mỗi mức một bậc, đầy dần theo số bài đã học (p), dang: thứ tự chặng đang học, bậc của chặng đó nền cam nhạt, bậc xong xanh lá, cờ ở đích. Bậc đầu là mức lúc bắt đầu */
 export type Bac = { t: string; k?: string; p: number; c?: KhoaHoc };
 /* Các chặng có nối liền nhau để vẽ bậc thang không: thiếu mức vào, mức ra thì thôi */
 export function bacCua(G: KhoaHoc[]): Bac[] | null {
@@ -285,7 +278,7 @@ export function bacCua(G: KhoaHoc[]): Bac[] | null {
     })),
   );
 }
-export function BacThang({ L, dang, mood = 'happy', bam }: { L: Bac[]; dang: number; mood?: string; bam?: (c: KhoaHoc, e: MouseEvent) => void }) {
+export function BacThang({ L, dang, bam }: { L: Bac[]; dang: number; bam?: (c: KhoaHoc, e: MouseEvent) => void }) {
   return (
     <ol className={'hz-stair [list-style:none] m-0 p-0 grid grid-cols-[repeat(var(--n),minmax(0,104px))] [align-items:end] gap-2.5 min-w-[calc(var(--n)*96px)] max-759:w-full max-759:min-w-0 max-759:grid-cols-[repeat(var(--n),minmax(0,1fr))] max-759:gap-1.5 [&_li]:flex [&_li]:flex-col [&_li]:items-center max-759:[&_li]:items-stretch' + (L.length < 3 ? ' mot' : '')} style={kieu({ '--n': L.length })}>
       {L.map((x, i) => {
@@ -303,10 +296,9 @@ export function BacThang({ L, dang, mood = 'happy', bam }: { L: Bac[]; dang: num
           </>
         );
         return (
-          <li key={i} style={{ '--i': i } as CSSProperties} className={(i === dang ? 'cur' : '') + (cuoi ? ' dich' : '') + (x.p >= 100 ? ' on' : '')}>
+          <li key={i} style={{ '--i': i } as CSSProperties} className={(i === dang + 1 && !!x.c ? 'cur' : '') + (cuoi ? ' dich' : '') + (x.p >= 100 ? ' on' : '')}>
             <span className="hz-sb">
               {cuoi ? <Icon ve="flag" s={26} /> : null}
-              {i === dang ? <Be mood={mood} s={120} /> : null}
             </span>
             {x.c ? (
               <a

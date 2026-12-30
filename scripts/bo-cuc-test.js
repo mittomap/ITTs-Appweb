@@ -18,7 +18,7 @@ let loi = 0; const kiem = (ok, t) => { console.log((ok ? 'ok    ' : 'FAIL  ') + 
       localStorage.setItem('itts-accounts', JSON.stringify([{ id: 'bc1', name: 'Lan', phone: '0900000001', pw: 'x' }]));
       localStorage.setItem('itts-app-v1~ubc1', JSON.stringify({ ownedCourses: ['vstep-b1'], course: 'vstep-b1', invoices: [{ name: 'vstep-b1', cid: 'vstep-b1', kind: 'Khóa học', at: Date.now() - 864e6, months: 6, price: 1, paid: 1 }] })); });
     await p.reload(); await p.waitForTimeout(600); const trang = [];
-    for (const h of ['#/', '#/khoa-hoc', '#/lo-trinh', '#/tien-do', '#/luyen-tap', '#/luyen-tap/nhanh', '#/thi-thu', '#/module', '#/module/shadowing', '#/module/cau-mau', '#/module/tranh', '#/module/tu-vung', '#/so-tay', '#/ho-so', '#/hoi-mentor']) {
+    for (const h of ['#/', '#/khoa-hoc', '#/lo-trinh', '#/tien-do', '#/luyen-tap', '#/luyen-tap/nhanh', '#/thi-thu', '#/module', '#/module/shadowing', '#/module/cau-mau', '#/module/tranh', '#/module/tu-vung', '#/ho-so', '#/hoi-mentor']) {
       await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(350);
       const n = await p.evaluate(() => { const v = () => (document.getElementById('view') || document.body).innerText.trim().length, a = v(); App.rerenderView(); return [a, v()]; });
       if (n[0] > 40 && n[1] < n[0] * 0.5) trang.push(`${h} ${n[0]} còn ${n[1]} chữ`);
@@ -37,10 +37,10 @@ let loi = 0; const kiem = (ok, t) => { console.log((ok ? 'ok    ' : 'FAIL  ') + 
         hong.push(...await p.evaluate((e) => [...document.querySelectorAll('.gx-ti img')].filter((i) => i.offsetParent).flatMap((i) => { const s = i.getAttribute('src') || '', k = /(vstep|aptis|toeic)/.exec(s);
           return [!i.closest('.gx-thb .gx-dev.ph') && 'thiếu khung ' + s, k && k[1] !== e.toLowerCase() && e + ' hiện ảnh ' + s].filter(Boolean); }), e)); }
       kiem(!hong.length, `Học thử ${w}px: ảnh có khung, đúng kỳ thi` + (hong.length ? ': ' + hong.slice(0, 4).join('; ') : ''));
-      if (w < 400) { await p.goto('about:blank'); await p.goto(B + 'index.html#/luyen-tap/doc/de-4/khong-bam-gio'); await p.waitForSelector('.rl-exam');
+      if (w < 400) { await p.goto('about:blank'); await p.goto(B + 'index.html#/luyen-tap/doc/de-4/khong-bam-gio'); await p.waitForSelector('.kd');
         const r = await p.evaluate(() => { const t = [...document.querySelectorAll('.exam-bar *')].find((e) => !e.children.length && /Bài đọc \d+/.test(e.textContent)); if (!t) return null; const g = document.createRange(); g.selectNodeContents(t); return new Set([...g.getClientRects()].map((x) => Math.round(x.top))).size; });
         kiem(r === 1, `thanh đầu bài ${w}px: tên bài nằm một hàng (${r === null ? 'không thấy tên bài' : r + ' hàng'})`);
-        const v = await p.evaluate(() => [...document.querySelectorAll('.rl-exam, .rl-exam *')].flatMap((e) => ['::before', '::after'].filter((x) => { const c = getComputedStyle(e, x); if (c.content === 'none' || c.display === 'none' || c.position !== 'absolute') return false;
+        const v = await p.evaluate(() => [...document.querySelectorAll('.kd, .kd *')].flatMap((e) => ['::before', '::after'].filter((x) => { const c = getComputedStyle(e, x); if (c.content === 'none' || c.display === 'none' || c.position !== 'absolute') return false;
           for (let q = e; q && q !== document.body; q = q.parentElement) { const z = getComputedStyle(q); if (z.position !== 'static' || z.transform !== 'none') return false; } return true; }).map((x) => e.className + x)));
         kiem(!v.length, `bài đọc ${w}px: không có dải mờ rơi giữa màn` + (v.length ? ': ' + v.join(', ') : '')); }
       await p.context().close(); } }

@@ -25,6 +25,7 @@ Trang `/admin`, trình soạn nội dung, nháp và xuất bản. **Không phả
 | `adminmode.js`, `liveedit.js`, `pv.js` | Nút Quản trị trên app, dải "Đang xem bản nháp", Sửa trực tiếp chữ/ảnh (`A.UI_EDITS`), liên kết hai chiều app ↔ trình soạn |
 
 - Phản ánh của học viên: `rpAll`, `rpLoad`, `rpSet`, `rpPin` trong `src/admin/admin.js`; máy chủ `scripts/apps-script/hoi.gs` (`rpRoute`); học viên gửi ở `src/js/report.js`. Học viên chọn câu nhỏ (`nq`), trình soạn tô đúng câu (`A.rpMark`), trạng thái `pub` là chờ xuất bản.
+- Học viên (tìm, cấp, thu hồi, mật khẩu tạm, tạm khóa): `src/admin/hoc-vien.js` (gọi máy chủ, hộp thoại, tính gói `tinh`), vẽ ở `next/man/quan-tri/hoc-vien.tsx`; máy chủ `tk.gs` (`tkDoc`, `tkXem`, act `cap`, `khoa`, `reset`) và `next/lib/may-chu/hoc-vien.ts`. Link vào có số: `#sdt=` đọc ở `src/js/duong-dan.js`. Kiểm: `hoc-vien-test.js`.
 - Đơn hủy cần hoàn: `due`, `offDlg` trong `orders.js`; đếm ở Tổng quan qua `A.ordAdmin.refunds()` (`TODO.refund` trong `admin.js`).
 - Tên khóa hiện cho nhân sự: `courseName` (`admin.js`, `studio.js`) gọi `A.courseName`; tên mục nháp: `drName`.
 - Nhập mật khẩu máy chủ tại chỗ: `keyForm` (`next/man/quan-tri/chung.tsx`), lưu ở `orders.js` (`data-odaform="key"`).
@@ -36,7 +37,7 @@ Trang `/admin`, trình soạn nội dung, nháp và xuất bản. **Không phả
 - **Biến dữ liệu mới, đủ các bước** (nháp cũ KHÔNG tự điền nếu thiếu bước 3): 1) giá trị mặc định ở `data/`; 2) `KEYS` trong `content.js`; 3) `FILL0` và nhánh điền ô thiếu trong `A.contentFill` (chỉ `COURSES`, `COURSE_INFO`, `SYLLABUS` ở `FILLP` tự thêm khóa mới); 4) `SHAPE` nếu dữ liệu sai hình dạng làm trắng trang; 5) `SECTIONS` (`keys`) và `KEY_NAME` trong `admin.js`; 6) `A.KEY_LABEL` trong `liveedit.js`. Thêm ô vào object có sẵn thì vẫn kiểm bước 3 (object đó có trong dòng điền ô thiếu chưa).
 - Trình soạn buổi / đề / câu: `studio.js` (`#/soan/khoa-hoc/<mã>`...). Dán nhanh từ Word/Excel: `import-parse.js`; nhập file lớn: `scripts/import-content.js` + docs/05 (skill `itts-import-noi-dung`).
 - Cổng Mentor: cùng `admin.js`, dữ liệu và nút bấm ở `next/man/mentor/dieu-hanh/` (`hoi-mentor.md`), chế độ Mentor bật bằng `flag-mentor.js`. Máy chủ chạy thử: `scripts/apps-script/mentor.gs`.
-- Tiền tố class: trang quản trị + Cổng Mentor (`admin.css`) `qtr-`; trình soạn (`studio.css`) `st-`; tour `tour-`, `tp-`; sổ tay ảnh `gb-`; `qt-` là của dạng câu hỏi (`qt.js`). Bước tour / chú thích sổ tay chỉ vào phần tử admin thì dùng selector `qtr-` (`A.fixSel` đổi selector cũ `ad-`). Không dùng `ad-`.
+- Tiền tố class: trang quản trị + Cổng Mentor (`admin.css`) `qtr-`; trình soạn (`studio.css`) `st-`; tour `tour-`, `tp-`; `qt-` là của dạng câu hỏi (`qt.js`). Bước tour chỉ vào phần tử admin thì dùng selector `qtr-` (`A.fixSel` đổi selector cũ `ad-`). Không dùng `ad-`.
 
 ## Thêm việc cho luồng khác
 

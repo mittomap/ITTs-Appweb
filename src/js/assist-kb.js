@@ -1,4 +1,4 @@
-/* Thư viện kiến thức của Trợ lý bé, dựng ngay trên máy từ dữ liệu ĐANG CHẠY của app (giá, chặng, cấu trúc đề, giờ Mentor, liên hệ, Sổ tay) + câu soạn ở A.ASSIST.faq.
+/* Thư viện kiến thức của Trợ lý bé, dựng ngay trên máy từ dữ liệu ĐANG CHẠY của app (giá, chặng, cấu trúc đề, giờ Mentor, liên hệ) + câu soạn ở A.ASSIST.faq.
    Đổi giá, chặng, giờ... trong admin là câu trả lời tự đổi theo. Thêm loại kiến thức mới: thêm một mục trong facts(). Câu riêng của từng học viên: A.assistMine. */
 (function (A) {
   const M = (n) => A.money(Math.round(n)), S = () => A.ASSIST || {};
@@ -7,7 +7,7 @@
     'lo-trinh-mt': ['Chọn lộ trình', '#/chon-lo-trinh', A.auth && A.auth.guest ? '#/' : ''], gia: ['Xem học phí', A.auth && A.auth.guest ? '#/khoa-hoc' : '#/chon-lo-trinh'], 'hoc-thu': ['Vào học thử', A.auth && A.auth.guest ? '#/hoc-thu' : '#/khoa-hoc'],
     'khoa-hoc': ['Mở Khóa học', '#/khoa-hoc'], home: ['Về Trang chủ', '#/'], 'lo-trinh': ['Xem lộ trình đến ngày thi', '#/lo-trinh', 'login'], 'luyen-tap': ['Mở Luyện tập', '#/luyen-tap'], 'thi-thu': ['Mở Thi thử', '#/thi-thu'],
     module: ['Mở Module', '#/module'], 'tien-do': ['Xem tiến độ', '#/tien-do', 'login'], 'ho-so': ['Mở Hồ sơ', '#/ho-so', 'login'], 'dang-ky-thi': ['Mở Đăng ký thi', '#/dang-ky-thi', 'login'],
-    'so-tay': ['Mở Sổ tay hướng dẫn', '#/so-tay'], mentor: ['Hỏi Mentor', '!mentor', 'login'], 'mua-mentor': ['Xem gói Mentor', '!shop-mentor', 'login'], zalo: ['Nhắn Zalo tư vấn', '!zalo']
+    mentor: ['Hỏi Mentor', '!mentor', 'login'], 'mua-mentor': ['Xem gói Mentor', '!shop-mentor', 'login'], zalo: ['Nhắn Zalo tư vấn', '!zalo']
   });
   const monthly = (ex) => Array.from({ length: A.goalMonthMax(A.GOAL) }, (_, i) => Object.assign({ n: i + 1 }, A.goalMonthPrice(A.GOAL, i + 1, ex)));
   const slots = () => A.mentorHours() || 'đang tạm nghỉ';
@@ -32,7 +32,8 @@
     const tP = X.includes('TOEIC') ? (A.pathOf('TOEIC') || []).map(A.findCourse).filter(Boolean) : [], tN = tP.map((c) => A.sessionsOf(c.id).length), tFull = tP.length && !(A.selling && A.selling()) /* chưa mở bán: coi như đủ bài, đủ hết mới bán (anh 28/12/2026) */ || tP.length && tP.every((c, i) => tN[i] >= c.sessions), tM = (A.MOCKS || []).filter((m) => m.exam === 'TOEIC').length;
     const moToeic = !tP.length ? (A.examOff('TOEIC') ? '' : 'App hiện chưa mở TOEIC.') : tFull ? `App có TOEIC ${tP.length} chặng, từ ${rng(tP[0]).split(" lên ")[0]} tới ${rng(tP[tP.length - 1]).split(" lên ")[1]}.` : 'Bài TOEIC đang mở dần. ' + (tP.filter((c, i) => tN[i]).map((c) => `Chặng ${rng(c)} ${A.sesTx(c)}.`).join(' ') || 'Các chặng đang soạn bài.') + (tN.some(Boolean) && tN.some((n) => !n) ? ' Các chặng còn lại đang soạn bài.' : '') + (/TOEIC/.test(A.rule('termOpenEx') || '') ? ' Thời hạn gói TOEIC chỉ tính từ ngày mở đủ bài.' : '');
     const nh = (k) => { const t = String(((A.GOAL || {}).paceWhy || {})[k] || ''); return t.charAt(0).toLowerCase() + t.slice(1); };
-    return { nhipThuong: nh('mid'), nhipNhanh: nh('fast'), nhipGap: nh('rush'), moToeic, deToeic: tM ? `App có ${tM} đề thi thử TOEIC.` : 'Đề thi thử TOEIC cũng chưa có.', doiTra: sw, khongHoan: nr, mocDiem: (A.VSTEP_LEVELS || []).filter((r) => /^[ABC]\d/.test(r.level)).map((r) => `${r.band} là ${r.level}`).join('; '), be: A.bName ? A.bName() : 'Bé Cam', giaThang: p1(X[0]), giaThangToeic: X.includes('TOEIC') ? p1('TOEIC') : '', goiGom: goiGom(X), bangGia1: goi(X).map((e) => A.packName(e) + ' ' + p1(e)).join(', '), bangGiaMoc: goi(X).map((e) => '• ' + A.packName(e) + ': ' + (mo ? A.moMarks(Array.from({ length: A.goalMonthMax(A.GOAL) }, (_, i) => i + 1)).map((m) => m[0] + ' tháng ' + M(A.goalMonthPrice(A.GOAL, m[0], e).price)).join(', ') : p1(e))).join('\n'), thangMax: mo ? A.goalMonthMax(A.GOAL) : 12,
+    const it = (A.GOAL || {}).paceMinH || {}, po = (A.GOAL || {}).paceOptions || [];
+    return { itNhat: po.filter((o) => +it[o[0]] > 0).map((o) => `${o[1]} ${A.goalHm(+it[o[0]])}`).join(', '), nhipThuong: nh('mid'), nhipNhanh: nh('fast'), nhipGap: nh('rush'), moToeic, deToeic: tM ? `App có ${tM} đề thi thử TOEIC.` : 'Đề thi thử TOEIC cũng chưa có.', doiTra: sw, khongHoan: nr, mocDiem: (A.VSTEP_LEVELS || []).filter((r) => /^[ABC]\d/.test(r.level)).map((r) => `${r.band} là ${r.level}`).join('; '), be: A.bName ? A.bName() : 'Bé Cam', giaThang: p1(X[0]), giaThangToeic: X.includes('TOEIC') ? p1('TOEIC') : '', goiGom: goiGom(X), bangGia1: goi(X).map((e) => A.packName(e) + ' ' + p1(e)).join(', '), bangGiaMoc: goi(X).map((e) => '• ' + A.packName(e) + ': ' + (mo ? A.moMarks(Array.from({ length: A.goalMonthMax(A.GOAL) }, (_, i) => i + 1)).map((m) => m[0] + ' tháng ' + M(A.goalMonthPrice(A.GOAL, m[0], e).price)).join(', ') : p1(e))).join('\n'), thangMax: mo ? A.goalMonthMax(A.GOAL) : 12,
       thuBuoi: A.rule('trialSes'), thuDe: A.rule('guestPractice'), thuThi: A.rule('guestMocks'), hoiThu: (A.MENTOR_ROOM || {}).freeAsks == null ? 1 : A.MENTOR_ROOM.freeAsks, gioMentor: slots(), giaBuoi: mtGia('day'), giaMentorThang: mtGia('month'), bangMentor: mentorTx(), dangUuDai: campTx(X) ? '\n' + campTx(X) : '', hoc11: hoc11(X),
       dsModule: A.modDs().map((m) => m.name).join(', '), hanMentor: A.MENTOR_VALID, mo: A.passPct ? A.passPct() : 90, pct: A.passPct ? A.passPct() : 90, zalo: A.CONTACT.zalo, hotline: A.CONTACT.hotline, coSo: (A.CONTACT.branches || []).join('; '), gioLam: A.CONTACT.hours ? ' Giờ làm việc: ' + A.CONTACT.hours + '.' : '', dsKyThi: X.join(', '),
       cachTra: pay ? 'Bạn chọn kỳ thi, kéo chọn số tháng rồi bấm mua. App hiện mã QR chuyển khoản có sẵn số tiền và nội dung. Trung tâm nhận được tiền thì tài khoản của bạn được mở.' : 'Bạn chọn kỳ thi và số tháng ở trang học phí rồi nhắn tư vấn viên qua Zalo để đăng ký. Trung tâm nhận được tiền thì tài khoản của bạn được mở.',
@@ -42,7 +43,7 @@
   A.assistVars = vars;
   A.assistFill = (s) => fill(s, vars());
   const SK = { core: 'Core', listening: 'Nghe', reading: 'Đọc', writing: 'Viết', speaking: 'Nói' };
-  const goList = (s) => (Array.isArray(s) ? s : String(s || '').split(',')).map((x) => x.trim()).filter(Boolean).map((x) => (/^#\//.test(x) ? (x = x.replace(/\/+$/, '') || '#/') && A.assistGo()[x.slice(2)] ? x.slice(2) : '@' + x : x)); /* gõ cả đường dẫn (#/ho-so): hiểu là nút mở trang, không phải mã Sổ tay */
+  const goList = (s) => (Array.isArray(s) ? s : String(s || '').split(',')).map((x) => x.trim()).filter(Boolean).map((x) => (/^#\//.test(x) ? (x = x.replace(/\/+$/, '') || '#/') && A.assistGo()[x.slice(2)] ? x.slice(2) : '@' + x : x)); /* gõ cả đường dẫn (#/ho-so): hiểu là nút mở trang */
 
   const facts = (V) => {
     const L = [], X = A.examList();
@@ -68,9 +69,6 @@
       add('kho-de-' + low, `App có bao nhiêu đề ${e}`, `đề luyện ${e}|đề thi thử ${e}|số lượng đề ${e}|kho đề ${e}|${e} có nhiều đề không|có đề ${e} không|làm đề ${e} ở đâu|thi thử ${e}|đề ${e} trong app có mấy bộ|đề full ${e} trong app|hiện có bao nhiêu đề ${e}`, (A.deTam && A.deTam(e)) ? `Đề luyện, đề thi thử ${e} đang tạm khóa để cập nhật, khi mở lại app sẽ hiện ở Luyện tập và Thi thử.` : pr || mk ? `App có ${pr} đề luyện${mk ? ` và ${mk} đề thi thử` : ''} ${e}${mk ? '' : ' (chưa có đề thi thử)'}, đội ngũ IELTS The Tutors biên soạn theo dạng đề thi.` : `Hiện app chưa có đề luyện, đề thi thử ${e} riêng; câu hỏi nằm trong bài học.`, pr || mk ? 'luyen-tap, thi-thu' : 'hoc-thu', e);
     });
     add('hien-co', 'App có những gì', 'tính năng của app|app này là gì|giới thiệu app|the tutors là gì|app học những gì|app dạy gì|app có khóa nào|có những khóa nào|trung tâm dạy gì', `App luyện thi ${X.join(', ')} của ${A.CONTACT.brand}: học theo bài học, luyện tập theo kỹ năng và dạng câu, thi thử có bấm giờ, sổ câu sai, lộ trình đến ngày thi, module từ vựng và chính tả, Mentor là người thật giải đáp bài. Chạy trên trình duyệt, không cần cài.`, 'hoc-thu, lo-trinh-mt');
-    /* Cách dùng từng trang: lấy từ Sổ tay học viên */
-    (A.GUIDEBOOK || []).filter((p) => p && p.on !== false && p.book === 'hoc-vien').forEach((p) => { const k = (S().guide || {})[p.id]; if (p.id === 'hoi-tutor' || p.id === 'thanh-toan' || p.id === 'lien-he-tu-van' || (p.id === 'video-toeic' && A.examOff('TOEIC'))) return; /* đã có câu soạn riêng */
-      add('hd-' + p.id, p.title.replace(/^([^:]+):.*$/, '$1'), k || '', fill(p.lead, V), [/^#\//.test(p.open || '') ? '@' + p.open : '', '#' + p.id].join(',')); });
     return L;
   };
   /* Câu soạn sẵn chỉ nói về một kỳ thi ("TOEIC đã học được chưa?"): nhận kỳ thi từ câu hỏi, để nút bên dưới mở đúng kỳ thi */

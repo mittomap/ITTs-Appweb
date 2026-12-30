@@ -14,7 +14,7 @@
   /* 16/12/2026 gộp admin Mentor: các bước này đã bỏ (admin không vào trực nữa), bản tour đã lưu trong admin cũng bỏ theo; bước RESET lấy lại chữ mới */
   A.ADMIN_TOUR_GONE = ['main:m-mteam', 'main:m-guide', 'main:m-sotay', 'main:dash-stats', 'main:m-courses', 'main:m-consults', 'main:m-mentorq', 'main:m-RULES', 'main:preview', 'main:dash-draft', 'mentorq:mqh-zoom', 'mentorq:mqh-shift', 'mentorq:mqh-rooms', 'mentorq:mqh-room', 'mentorq:mqh-next', 'mentorq:mqh-today', 'mentorq:mqh-student', 'mentorq:mqh-note', 'mentorq:mqh-ctl', 'mentorq:mqh-dev', 'mentorq:mq-wait', 'mentorq:mq-asks'];
   A.ADMIN_TOUR_RESET = ['mentorq:mq-server'];
-  A.ADMIN_TOUR_NEW = ['baitap', 'courses', 'course', 'modhub', 'mtiss', 'demo', 'edit:tabs', 'tourcfg:tabs', 'mteam', 'mentorq', 'mentorq:mq-server', 'mentorq:mq-turns', 'mentorq:mq-rooms', 'mentorcfg'];
+  A.ADMIN_TOUR_NEW = ['baitap', 'courses', 'course', 'modhub', 'mtiss', 'demo', 'edit:tabs', 'tourcfg:tabs', 'mteam', 'mentorq', 'mentorq:mq-server', 'mentorq:mq-zoom', 'mentorq:mq-turns', 'mentorq:mq-rooms', 'mentorcfg'];
   A.ADMIN_TOUR = [
     /* Tour chính: Tổng quan */
     S('main', 'center', 'Chào bạn, đây là trang quản trị', 'Mình chỉ nhanh 5 chỗ bạn dùng nhiều nhất nhé. Các trang khác có hướng dẫn riêng khi bạn mở lần đầu.', 'hi'),
@@ -111,7 +111,7 @@
 
     /* Tour, mẹo, hướng dẫn quản trị */
     S('tourcfg', 'ed-row', 'Các bước hướng dẫn', 'Mỗi dòng là một bước, gồm trang, chỗ chỉ vào, tiêu đề và lời. Bạn tắt Đang dùng để ẩn bước, bấm mũi tên để đổi thứ tự. Lời nên dài 1–2 câu.', 'hi'),
-    S('tourcfg', 'tabs', 'Các thẻ', 'Mục này có hai thẻ là Trang quản trị và Cổng Mentor. Tour học viên nằm ở nhóm Hướng dẫn học viên. Bạn cũng sửa được chữ của Sổ tay bằng ảnh và Hướng dẫn sử dụng ở thẻ sửa của từng trang.', 'think'),
+    S('tourcfg', 'tabs', 'Các thẻ', 'Mục này có hai thẻ là Trang quản trị và Cổng Mentor. Tour học viên nằm ở nhóm Hướng dẫn học viên. Các việc ở trang Hướng dẫn sử dụng thì sửa ở thẻ Sửa sổ tay công việc của trang đó.', 'think'),
     S('tourcfg', 'ed-status', 'Xem thử ngay', 'Các nút Xem thử chạy hướng dẫn của trang đó như với người mới. Khi bạn sửa lời, người đã xem không phải xem lại. Khi bạn thêm bước ở chỗ mới, họ chỉ thấy bước mới.', 'think'),
 
     /* Bài học viên nộp */
@@ -129,12 +129,16 @@
     S('mteam', 'mt-list', 'Danh sách Mentor', 'Mỗi Mentor có một thẻ, gồm tên học viên nhìn thấy và mã đăng nhập. Khi Mentor nghỉ, bạn chọn Tạm khóa rồi bấm Lưu thay đổi.'),
     S('mteam', 'mt-code', 'Mã đăng nhập', 'Khi bạn bấm Tạo mã đăng nhập, app hiện mã và link để gửi cho Mentor. Bạn không xem lại mã được về sau. Nếu Mentor quên, bạn tạo mã mới và mã cũ sẽ ngừng dùng được ngay.', 'think'),
     S('mtiss', 'mt-issues', 'Sự cố Mentor báo', 'Khi Mentor báo sự cố ở Cổng Mentor, sự cố hiện ở đây kèm số đỏ trên menu. Xử lý xong, bạn bấm Đã xử lý. Sự cố cũ vẫn xem lại và mở lại được ở cuối trang.', 'hi'),
-    S('mentorq', 'mq-server', 'Mới: Nối máy chủ và Zoom', 'Ô này cho biết máy chủ đã kết nối chưa và Zoom đã sẵn sàng chưa. Bạn nhập mật khẩu máy chủ một lần trên máy này để xem các phòng, lưu tài khoản Mentor và cộng bù. Nếu một phòng chưa có Zoom, bạn bấm Nối phòng Zoom rồi dán số phòng, mật mã và link.', 'hi'),
+    S('mentorq', 'mq-server', 'Mới: Nối máy chủ và Zoom', 'Ô này cho biết máy chủ đã kết nối chưa và Zoom đã sẵn sàng chưa. Bạn nhập mật khẩu máy chủ một lần trên máy này để xem các phòng, lưu tài khoản Mentor và cộng bù.', 'hi'),
+    S('mentorq', 'mq-zoom', 'Mới: phòng và tài khoản Zoom', 'Bạn đổi phòng Zoom hoặc đổi cả tài khoản Zoom ngay tại đây. Dán lời mời Zoom vào ô đầu, app tự tách số phòng, mật mã và link. Máy chủ hỏi Zoom trước rồi mới lưu, đổi nhầm thì bấm Quay lại cấu hình trước.', 'think'),
     S('mentorq', 'mq-rooms', 'Mới: Mentor đang trực', 'Mỗi phòng có một dòng, ghi Mentor nào đang trực và đang làm gì. Nếu Mentor làm sai quy định, bạn bấm Mời ra và khóa. Mentor sẽ rời phòng ngay, học viên trở về đầu hàng chờ và tài khoản bị tạm khóa. Bạn mở lại ở thẻ Tài khoản.', 'think'),
     S('mentorq', 'mq-turns', 'Mới: lượt đã gặp và cộng bù', 'Với Mentor theo ngày, lượt đầu tiên trong ngày trừ 1 ngày. Nếu có sai sót như video lỗi, Mentor vắng hay trừ nhầm, bạn bấm Cộng bù và ghi lý do. Học viên được cộng lại ngày và thấy lý do trong app.', 'ok'),
     S('mentorcfg', 'mq-cfg', 'Mới: cài đặt Hỏi Mentor', 'Ở đây bạn sửa chữ trên nút Hỏi Mentor câu này (qBtn), gợi ý trong ô hỏi nhanh (qPh), lời mời mua gói (qBuy), số câu hỏi thử (freeAsks), hạn dùng ngày Mentor (validMonths), thời lượng mỗi lượt, số giây chờ và số lần gọi.', 'think'),
     S('mentorcfg', 'mq-days', 'Ngày trực trong tuần', 'Tích những ngày có Mentor trực. Bỏ tích hết là trực mọi ngày.', 'ok'),
     S('mentorcfg', 'mq-text', 'Mới: chữ trên trang Hỏi Mentor', 'Bạn bấm để mở toàn bộ chữ của trang Hỏi Mentor. Mỗi dòng có nhãn cho biết chữ đó hiện ở đâu. Bạn giữ nguyên {n}, {time}, {room} vì app tự điền số, giờ và tên phòng.', 'hi'),
+
+    /* Học viên */
+    S('hocvien', 'hv-loc', 'Tìm học viên', 'Gõ số điện thoại hoặc tên, hoặc chọn một nhóm. Bấm Mở để xem gói và hạn, cấp gói, thu hồi, cấp mật khẩu tạm.', 'think'),
 
     /* Đăng ký thi */
     S('examregs', 'er-filter', 'Đăng ký theo trạng thái', 'Nhập mật khẩu máy chủ xong là thấy danh sách. Mục Đang xử lý có mọi đăng ký chưa xong, đăng ký gấp nằm trên cùng. Bạn bấm Mở để xem thông tin và tuần học viên muốn thi.', 'hi'),
@@ -196,9 +200,11 @@
     G('Bán hàng', 'Bật bán thật', 'Khi đã có số tài khoản, người trực đơn và giá đã chốt.', [
       'Mở Tổng quan › Sẵn sàng mở bán, làm hết các dòng ghi Còn thiếu.', 'Nhập mật khẩu máy chủ ngay ở Tổng quan nếu máy này chưa có. Từ lúc bật, trang quản trị đăng nhập bằng mật khẩu đó.', 'Gạt Đang bán thật và Hiện trên Google, rồi xuất bản.', 'Tự mua thử một đơn nhỏ từ điện thoại, xác nhận đơn, xem khóa có mở không.'], '#/mo-ban', ''),
     G('Bán hàng', 'Học viên quên mật khẩu', 'Khi học viên nhắn không đăng nhập được.', [
-      'Chỉ làm khi tin nhắn tới từ đúng Zalo của số điện thoại đó.', 'Mở Việc cần xử lý › Đơn chuyển khoản, kéo xuống Học viên quên mật khẩu, nhập số điện thoại.', 'Bấm Chép tin nhắn rồi gửi cho học viên. Mật khẩu tạm chỉ dùng một lần, nhắc học viên vào ngay rồi đổi.', 'Khóa và tiến độ của học viên giữ nguyên.'], '#/don-chuyen-khoan', ''),
-    G('Bán hàng', 'Cấp khóa cho học viên trả tiền ngoài app', 'Khi học viên đóng tiền gói app hoặc Mentor ngoài app, trung tâm đền bù, tặng học bổng.', [
-      'Mở Việc cần xử lý › Đơn chuyển khoản, kéo xuống Cấp khóa, ngày Mentor cho học viên.', 'Nhập số điện thoại học viên, số tháng app hoặc số ngày Mentor đã thỏa thuận. Buổi Mentor 1-1, Giáo viên 1-1 không cấp ở đây, bạn ghi ở bảng theo dõi của trung tâm.', 'Bấm Xem tài khoản rồi cấp, đọc lại tên và gói sắp cấp, rồi bấm Cấp.', 'Học viên chưa có tài khoản thì vẫn cấp được. Dặn học viên tạo tài khoản bằng đúng số đó.', 'Lỡ gõ nhầm số: nhập lại số đó, bấm Xem tài khoản rồi cấp, bấm Thu lại. Học viên đã nhận thì không thu lại được.'], '#/don-chuyen-khoan', ''),
+      'Chỉ làm khi tin nhắn tới từ đúng Zalo của số điện thoại đó.', 'Mở Việc cần xử lý › Học viên, tìm số điện thoại, bấm Mở.', 'Bấm Cấp mật khẩu tạm ở mục Tài khoản, rồi bấm Chép tin nhắn rồi gửi cho học viên. Mật khẩu tạm chỉ dùng một lần, nhắc học viên vào ngay rồi đổi.', 'Khóa và tiến độ của học viên giữ nguyên.'], '#/hoc-vien', ''),
+    G('Bán hàng', 'Cấp gói cho học viên trả tiền ngoài app', 'Khi học viên đóng tiền gói app hoặc Mentor ngoài app, trung tâm đền bù, tặng học bổng.', [
+      'Mở Việc cần xử lý › Học viên, tìm số điện thoại, bấm Mở.', 'Bấm Cấp gói, nhập số tháng app hoặc số ngày Mentor đã thỏa thuận. Buổi Mentor 1-1, Giáo viên 1-1 không cấp ở đây, bạn ghi ở bảng theo dõi của trung tâm.', 'Đọc lại tên học viên trong hộp, ghi lý do, rồi bấm Cấp gói.', 'Học viên chưa có tài khoản thì vẫn cấp được. Dặn học viên tạo tài khoản bằng đúng số đó.', 'Cấp nhầm mà học viên chưa nhận: bấm Rút lại ở Lịch sử. Đã nhận thì bấm Thu hồi, rồi cấp lại số đúng.'], '#/hoc-vien', ''),
+    G('Bán hàng', 'Thu hồi gói, tạm khóa tài khoản', 'Khi đã hoàn tiền, cấp nhầm, hoặc tài khoản vi phạm điều khoản.', [
+      'Mở Việc cần xử lý › Học viên, tìm học viên, bấm Mở.', 'Thu hồi: bấm Thu hồi ở dòng gói cần đóng, ghi lý do. Học viên đọc được lý do này.', 'Gói đóng khi app của học viên mở và có mạng. Tiến độ học vẫn còn.', 'Gói từ mã tài trợ: muốn trả lại suất thì thu hồi ở Quản trị web, mục Tài trợ thành viên.', 'Tạm khóa: bấm Tạm khóa ở mục Tài khoản, ghi lý do. Muốn cho học lại thì bấm Mở khóa.'], '#/hoc-vien', ''),
     G('Bán hàng', 'Cài tài khoản nhận tiền', 'Trước khi mở bán thật.', [
       'Mở Bán hàng › Thanh toán. Bật Cho học viên tự mua trên app nếu đang tắt.', 'Điền ngân hàng, số tài khoản, tên chủ tài khoản: app tự tạo mã VietQR có sẵn số tiền và nội dung.', 'Đặt tiền tố nội dung chuyển khoản và số phút giữ đơn.', 'MoMo, ZaloPay, VNPay đang tắt sẵn, chỉ bật khi đã nối cổng thật.', 'Khi học viên chuyển khoản xong, đơn hiện ở Việc cần xử lý › Đơn chuyển khoản. Bạn đối chiếu sao kê rồi bấm Xác nhận đã nhận tiền, tài khoản của học viên sẽ tự kích hoạt.', 'Lưu, xuất bản, rồi thử một đơn trên app.'], '#/thanh-toan', 'payment'),
     G('Học viên & kỳ thi', 'Xử lý phản ánh của học viên', 'Mỗi ngày, khi menu Phản ánh có số đỏ.', [
@@ -235,7 +241,6 @@
     center: { name: 'Giữa màn hình (không chỉ vào đâu)' },
     custom: { name: 'Chỗ cụ thể trên trang (theo ô Bộ chọn, giữ nguyên)' },
     'm-guide': { name: 'Menu: Hướng dẫn sử dụng', side: 'right' },
-    'm-sotay': { name: 'Menu: Sổ tay bằng ảnh', side: 'right' },
     'gd-start': { name: 'Hướng dẫn sử dụng: nút xem lại tour' },
     'gd-limits': { name: 'Hướng dẫn sử dụng: Giới hạn hiện tại' },
     'gd-tasks': { name: 'Hướng dẫn sử dụng: danh sách việc' },
@@ -254,7 +259,9 @@
     'm-soan-lt': { name: 'Menu: Luyện tập', side: 'right' },
     'm-soan-tt': { name: 'Menu: Thi thử', side: 'right' },
     'm-reports': { name: 'Menu: Phản ánh của học viên', side: 'right' },
+    'm-hocvien': { name: 'Menu: Học viên', side: 'right' },
     'm-examregs': { name: 'Menu: Đăng ký thi', side: 'right' },
+    'hv-loc': { name: 'Học viên: Ô tìm và hàng nút lọc', srv: 1 }, /* chỉ có khi máy chủ trả danh sách: hoc-vien-test.js kiểm */
     'm-consults': { name: 'Menu: Yêu cầu tư vấn', side: 'right' },
     'm-RULES': { name: 'Menu: Quy tắc học', side: 'right' },
     'm-PAYMENT': { name: 'Menu: Thanh toán', side: 'right' },
@@ -304,7 +311,7 @@
     'mqh-queue': { name: 'Điều hành buổi: thẻ Hàng chờ ở cột phải (khi có người chờ)', duty: 1 },
     'mqh-note': { name: 'Điều hành buổi: ghi chú lượt dưới khung video', duty: 1 },
     'mq-wait': { name: 'Điều hành buổi: bảng người đang chờ' },
-    'mq-server': { name: 'Điều hành buổi: máy chủ, Zoom, mật khẩu máy chủ' },
+    'mq-server': { name: 'Điều hành buổi: máy chủ, Zoom, mật khẩu máy chủ' }, 'mq-zoom': { name: 'Mentor đang trực: phòng và tài khoản Zoom' },
     'mq-turns': { name: 'Điều hành buổi: lượt đã gặp và cộng bù' },
     'mq-rooms': { name: 'Mentor › Đang trực: các phòng, mời ra và khóa' },
     'mq-sum': { name: 'Mentor › Đang trực: số người chờ, câu hỏi chờ' },
@@ -341,13 +348,14 @@
     course: { name: 'Một khóa học', re: /^#\/khoa-hoc\/[^/]+(\/de)?$/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1ft') },
     modhub: { name: 'Module (danh sách module)', re: R('module'), go: () => '#/module' },
     mtiss: { name: 'Sự cố Mentor báo', re: R('su-co-mentor'), go: () => '#/su-co-mentor' },
-    tourcfg: { name: 'Sửa tour, mẹo, hướng dẫn', re: /^#\/(tour-huong-dan|meo-lan-dau|huong-dan-quan-tri|so-tay-cong-viec|noi-dung-so-tay)$/, go: () => '#/huong-dan-quan-tri' },
+    tourcfg: { name: 'Sửa tour, mẹo, hướng dẫn', re: /^#\/(tour-huong-dan|meo-lan-dau|huong-dan-quan-tri|so-tay-cong-viec)$/, go: () => '#/huong-dan-quan-tri' },
     reports: { name: 'Phản ánh của học viên', re: R('phan-anh'), go: () => '#/phan-anh' },
     baitap: { name: 'Bài học viên nộp', re: R('bai-nop'), go: () => '#/bai-nop' },
     consults: { name: 'Yêu cầu tư vấn', re: R('yeu-cau-tu-van'), go: () => '#/yeu-cau-tu-van' },
     mentorq: { name: 'Mentor › Đang trực', re: R('(hang-cho-mentor|dieu-hanh-mentor)'), go: () => '#/hang-cho-mentor' },
     mteam: { name: 'Mentor › Tài khoản', re: R('mentor-phan-ca'), go: () => '#/mentor-phan-ca' },
     mentorcfg: { name: 'Mentor › Khung giờ & phòng', re: R('khung-gio-mentor'), go: () => '#/khung-gio-mentor' },
+    hocvien: { name: 'Học viên', re: R('hoc-vien'), go: () => '#/hoc-vien' },
     examregs: { name: 'Đăng ký thi', re: R('ho-so-thi'), go: () => '#/ho-so-thi' },
     examreg: { name: 'Một đăng ký thi', re: /^#\/ho-so-thi\/[^/]+$/, go: () => '#/ho-so-thi' },
     publish: { name: 'Xuất bản & sao lưu', re: R('xuat-ban'), go: () => '#/xuat-ban' },

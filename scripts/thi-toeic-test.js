@@ -16,7 +16,7 @@ const ok = (c, m, x) => { if (!c) { bad++; console.log('LỖI: ' + m + (x !== un
       ok(D.n.join() === '6,25,39,30,30,16,54', 'đủ 7 phần, 200 câu', D.n); ok(!D.bad.length, 'dữ liệu từng câu', D.bad.slice(0, 5)); const lost = D.f.filter((f) => /^assets\//.test(f) && !fs.existsSync(path.join(__dirname, '..', f))); ok(!lost.length, 'đủ file nghe', lost);
     }
     await p.evaluate((id) => { App.loc.hash = App.url.mock(id); }, ID); await p.waitForSelector('[data-act=start]'); await p.click('[data-act=start]'); await p.waitForSelector('[data-play]');
-    ok(!/He is carrying a box/.test(await p.textContent('.a2-sec')), N + 'Part 1: đang thi không hiện chữ của phương án');
+    ok(!/He is carrying a box/.test(await p.textContent('.kd')), N + 'Part 1: đang thi không hiện chữ của phương án');
     await p.click('[data-play]'); await p.waitForSelector('[data-tsact=now]'); ok(await p.locator('[data-play]').first().isDisabled(), N + 'mỗi đoạn chỉ nghe một lần');
     for (let i = 0; i < 6; i++) { await p.click('[data-tsact=now]'); await p.waitForTimeout(100); await p.waitForSelector('[data-tsact=now]'); }
     const L = await p.evaluate(() => [window.__p.join(), document.querySelector('.mk-tabs [aria-pressed=true]').textContent]); ok(/p1-06.mp3,p2-01.mp3$/.test(L[0]) && /Part 2/.test(L[1]), N + 'tự phát câu kế, hết Part 1 thì sang Part 2', L);

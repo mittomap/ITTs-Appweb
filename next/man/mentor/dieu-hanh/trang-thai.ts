@@ -102,6 +102,11 @@ export const S = {
   mqGoneAt: 0,
   mqFrz: null as any,
   mqAutoT: 0,
+  /* Cấu hình Zoom ở Đang trực (zoom-cau-hinh.ts): máy chủ trả tình trạng, không bao giờ có khóa */
+  ZCF: null as any,
+  zcfBusy: '',
+  zcfErr: '',
+  zcfAt: 0,
   ME: null as TaiKhoan | null,
   MESTAT: null as any,
   MEISS: [] as any[],

@@ -31,7 +31,7 @@
     MAIN_COURSE: '#/', BUDDIES: '#/ho-so/ban-dong-hanh', BUBBLES: '#/',
     EXAM_REG: '#/dang-ky-thi/moi', REG_PURPOSES: '#/dang-ky-thi/moi', RULES: '#/tien-do', DISPLAY: '#/ho-so', PAYMENT: '#/thanh-toan',
     LESSON_RANKS: () => '#/khoa-hoc/' + MAIN(), COURSE_TITLES: '#/ho-so/danh-hieu', UI_TEXT: (p) => { const r = UI_AT.find((x) => x[0].test(p[0] || '')); return !r ? '#/' : typeof r[1] === 'function' ? r[1](p[0] || '') : r[1]; },
-    TOUR: (p) => { const s = p[0] != null && (A.TOUR || [])[p[0]], g = s && (A.TOUR_PAGES || {})[s.page]; return g ? g.go() : '#/'; }, GUIDEBOOK: '#/so-tay', GUIDEBOOK_BOOKS: '#/so-tay', REPORT_REASONS: '#/luyen-tap', CONTACT: '#/ho-so',
+    TOUR: (p) => { const s = p[0] != null && (A.TOUR || [])[p[0]], g = s && (A.TOUR_PAGES || {})[s.page]; return g ? g.go() : '#/'; }, REPORT_REASONS: '#/luyen-tap', CONTACT: '#/ho-so',
     UI_EDITS: (p, v) => (v && v.at) || '#/'
   };
   A.editRoute = (key, path, item) => { const r = A.EDIT_ROUTES[key]; try { return typeof r === 'function' ? r(path || [], item) : r || '#/'; } catch (e) { return '#/'; } };
@@ -43,7 +43,7 @@
     MODULES: 'Thông tin module', PIC_SETS: 'Nhìn tranh gõ từ', SHADOW: 'Shadowing', PHRASES: 'Câu mẫu Writing', COPY_EXTRA: 'Bài chép mẫu', CHEP: 'Bài nghe chép', APP_PLANS: 'Bảng giá: gói khóa học', PROMOS: 'Mã giới thiệu', UPSELL: 'Gợi ý & nâng lên Trọn bộ (cách bán cũ)',
     EARLY: 'Early bird', AFI: 'Tài trợ thành viên: đường dẫn & chữ', HOMEWORK: 'Bài học viên nộp: chữ & thang điểm', CONSULT: 'Hỏi tư vấn trước', MENTOR_ROOM: 'Khung giờ & phòng Mentor', MENTOR: 'Gói lẻ của Mentor', MENTOR_UNITS: 'Mentor theo ngày, tuần, tháng', TUTOR: 'Mentor 1-1, Giáo viên 1-1', CAMPS: 'Chiến dịch ưu đãi', BUDDIES: 'Bạn đồng hành', BUBBLES: 'Lời nhắn theo ngữ cảnh',
     EXAM_CENTERS: 'Đơn vị tổ chức thi', EXAM_REG: 'Đơn đăng ký thi', RULES: 'Quy tắc học', DISPLAY: 'Cỡ hiển thị', PAYMENT: 'Thanh toán', LESSON_RANKS: 'Danh hiệu cuối phần', COURSE_TITLES: 'Danh hiệu sưu tầm', UI_TEXT: 'Trang chủ',
-    TOUR: 'Tour học viên', HINTS: 'Mẹo lần đầu', GUIDEBOOK: 'Sổ tay bằng ảnh', GUIDEBOOK_BOOKS: 'Sổ tay bằng ảnh', DIFFS: 'Nhãn độ khó', REPORT_REASONS: 'Lý do phản ánh', REG_PURPOSES: 'Mục đích thi', CONTACT: 'Thông tin trung tâm', UI_EDITS: 'Chữ & ảnh sửa trên app',
+    TOUR: 'Tour học viên', HINTS: 'Mẹo lần đầu', DIFFS: 'Nhãn độ khó', REPORT_REASONS: 'Lý do phản ánh', REG_PURPOSES: 'Mục đích thi', CONTACT: 'Thông tin trung tâm', UI_EDITS: 'Chữ & ảnh sửa trên app',
     COURSE_MAP: 'Sơ đồ lộ trình', LEVEL_COLORS: 'Màu trình độ', WORD_PIC: 'Hình từ vựng', TOPIC_ART: 'Hình chủ đề', POS: 'Loại từ', MAIN_COURSE: 'Khóa chính',
     ADMIN_TOUR: 'Tour quản trị', MENTOR_TOUR: 'Tour Cổng Mentor', ADMIN_GUIDES: 'Sổ tay công việc' };
 
@@ -132,8 +132,8 @@
   }
   const tplRe = (v) => { const parts = norm(v).split(/\{[\w.]+\}/); if (parts.length < 2) return null; const lit = parts.join('').replace(/\s/g, ''); if (lit.length < 6) return null; try { return new RegExp('^' + parts.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.{0,60}?') + '$'); } catch (e) { return null; } };
   /* Tìm nguồn của chữ vừa chọn: khớp đúng cả chữ, khớp mẫu có {biến}, rồi tới chữ dài nằm trong khối */
-  /* Chữ ngắn trùng với nội dung của trang khác (vd. "Luyện tập" vừa là tên menu vừa là tên chương Sổ tay) thì không tính là nguồn */
-  const here = (l) => { const r = A.editRoute(l.key, l.path), h = (A.loc.hash || '#/').split('?')[0]; return r === '#/' || l.key === 'UI_TEXT' || l.key === 'GOAL' || h === r || h.startsWith(r + '/') || r.startsWith(h + '/') || !['GUIDEBOOK', 'GUIDEBOOK_BOOKS', 'TOUR', 'VSTEP_SESSIONS', 'COURSE_SESSIONS', 'PRACTICE', 'MOCKS', 'VOCAB_TOPICS', 'VTOPICS', 'SYLLABUS', 'COPY_EXTRA', 'SHADOW', 'PHRASES', 'PIC_SETS', 'EXAM_CENTERS', 'EXAM_SESSIONS'].includes(l.key); };
+  /* Chữ ngắn trùng với nội dung của trang khác (vd. "Luyện tập" vừa là tên menu vừa là tên nhóm trong tour) thì không tính là nguồn */
+  const here = (l) => { const r = A.editRoute(l.key, l.path), h = (A.loc.hash || '#/').split('?')[0]; return r === '#/' || l.key === 'UI_TEXT' || l.key === 'GOAL' || h === r || h.startsWith(r + '/') || r.startsWith(h + '/') || !['TOUR', 'VSTEP_SESSIONS', 'COURSE_SESSIONS', 'PRACTICE', 'MOCKS', 'VOCAB_TOPICS', 'VTOPICS', 'SYLLABUS', 'COPY_EXTRA', 'SHADOW', 'PHRASES', 'PIC_SETS', 'EXAM_CENTERS', 'EXAM_SESSIONS'].includes(l.key); };
   function sources(texts, img) {
     const L = leaves(), found = [], seen = new Set();
     const add = (l, how) => { const id = l.key + JSON.stringify(l.path); if (seen.has(id) || (norm(l.v).length < 30 && !here(l))) return; seen.add(id); found.push(Object.assign({ how }, l)); };
