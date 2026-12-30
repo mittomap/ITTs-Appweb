@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 4edc45399c38621e */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 92b2b1a65597bc58 */
 *,
 ::before,
 ::after {
@@ -570,9 +570,6 @@
 }
 .min-h-26 {
   min-height: calc(4px * 26);
-}
-.min-h-85 {
-  min-height: calc(4px * 85);
 }
 .min-h-90 {
   min-height: calc(4px * 90);
@@ -2673,9 +2670,6 @@
   }
   .max-1023\:hidden {
     display: none;
-  }
-  .max-1023\:min-h-55 {
-    min-height: calc(4px * 55);
   }
   .max-1023\:w-full {
     width: 100%;

@@ -16,7 +16,8 @@ const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').
 /* Chỗ đã cân nhắc và để nguyên: ghi lý do */
 const BO_QUA = [
   { ten: '.sh-seg.bd-seg' } /* chọn bé: đổi màu cả app, cố ý để nhỏ, không phải việc chính của màn */,
-  { ten: 'thanh kéo gl-r-k1n' } /* thanh Số buổi nằm trong thẻ giá bên phải của khối Mentor và Giáo viên 1-1: giá đổi ngay dưới thanh, cùng thẻ (anh duyệt 30/12/2026); cột trái là mối quan tâm, không đổi theo */
+  { ten: 'thanh kéo gl-r-k1n' } /* thanh Số buổi nằm trong thẻ giá bên phải của khối Mentor và Giáo viên 1-1: giá đổi ngay dưới thanh, cùng thẻ (anh duyệt 30/12/2026); cột trái là mối quan tâm, không đổi theo */,
+  { ten: '.gl-opts.gl-cards', chu: /^1 tháng/, l: /^ở góc/ } /* câu 4 của form Tư vấn: lúc chưa chọn đủ thì năm câu hỏi trải hai cột (30/12/2026), câu này đứng đầu cột phải, có số thứ tự; chỉ bỏ qua lỗi "ở góc", lỗi khác vẫn báo */
 ];
 
 /* Chạy trong trang: đánh số các bộ lựa chọn đang thấy */
@@ -96,7 +97,7 @@ const soSanh = (a, b) => { /* chữ mới có ở bản sau (chỗ + chữ) mà 
   const V = []; for (const ai of viec) for (const co of Object.keys(CO)) if (!COO || COO.split(',').includes(co)) { const T = TRANG.get(ai), k = 14; for (let i = 0; i < T.length; i += k) V.push([ai, co, T.slice(i, i + k)]); }
   await cho(V, 5, ([a, c, t]) => soi(a, c, t));
   await b.close();
-  const gop = new Map(); KQ.forEach((k) => { if (BO_QUA.some((q) => q.ten === k.ten && (!q.h || q.h.test(k.h)) && (!q.chu || q.chu.test(k.chu)))) return; const id = k.ten + '|' + (/^nút lệch/.test(k.l) ? k.chu.replace(/\d+/g, '') : k.l.split(':')[0]); const g = gop.get(id) || gop.set(id, { k, o: new Set() }).get(id); g.o.add(`${k.ai}/${k.co} ${k.h || '/'}`); });
+  const gop = new Map(); KQ.forEach((k) => { if (BO_QUA.some((q) => q.ten === k.ten && (!q.h || q.h.test(k.h)) && (!q.chu || q.chu.test(k.chu)) && (!q.l || q.l.test(k.l)))) return; const id = k.ten + '|' + (/^nút lệch/.test(k.l) ? k.chu.replace(/\d+/g, '') : k.l.split(':')[0]); const g = gop.get(id) || gop.set(id, { k, o: new Set() }).get(id); g.o.add(`${k.ai}/${k.co} ${k.h || '/'}`); });
   for (const { k, o } of gop.values()) console.log(`LỖI ${k.l}\n    bộ ${k.ten} [${k.chu}]\n    ở ${[...o].slice(0, 5).join(' · ')}${o.size > 5 ? ` và ${o.size - 5} chỗ nữa` : ''}`);
   console.log([...TRANG].map(([a, t]) => `${a} ${t.length} trang`).join(', ') + ` · bấm thử ${soBo} bộ lựa chọn · ${gop.size} loại lỗi`); process.exit(gop.size ? 1 : 0);
 })();
