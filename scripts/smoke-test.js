@@ -1,7 +1,7 @@
 /* Kiểm tra nhanh bản đóng gói: mở các trang chính, không được có lỗi JS; chơi hết một lượt Luyện nhanh 5 phút.
    Chạy: python3 scripts/may-chu.py (ở thư mục gốc), rồi node scripts/smoke-test.js  (cần Playwright) */
 require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, 'khung.js'), '--neu-cu'], { stdio: 'inherit' }); /* trang html không nằm trong git */
-const { chromium } = require('./chu-thuong.js');
+const { chromium } = require('./chu-thuong.js').muaThu();
 const BASE = process.env.BASE || 'http://localhost:8765/index.html';
 const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/khoa-hoc/vstep-b1ft/buoi-1', '#/luyen-tap', '#/thi-thu', '#/module', '#/tien-do', '#/ho-so', '#/ho-so/danh-hieu', '#/luyen-tap/luyen-nhanh', '#/luyen-tap/dang-cau/y-chinh', '#/luyen-tap/dang-cau/hoi-thoai', '#/dang-ky-thi', '#/dang-ky-thi/moi', '#/thanh-toan/vstep-a2', '#/thanh-toan', '#/gio-hang', '#/ho-so/dang-ky-thi', '#/exam-reg/new', '#/so-tay', '#/so-tay/trang-chu', '#/so-tay/mot-khoa'];
 (async () => {
@@ -90,7 +90,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
     if (vp.width > 1000) {
       const gb = await p.evaluate(() => { const S = window.App.GUIDEBOOK_SHOTS || {}; const out = []; const imgs = new Set();
         (window.App.GUIDEBOOK || []).filter((g) => g.on !== false).forEach((g) => { const f = S[g.id] || []; if (!f.length) out.push(g.id + ': chưa có ảnh'); f.forEach((x) => imgs.add(x.img));
-          (g.items || []).forEach((it) => { if (it[2] && !f.some((x) => x.marks[it[2]])) out.push(g.id + ': không thấy ' + it[2]); }); });
+          (g.items || []).forEach((it) => { if (it[2] && it[2] !== 'cart' /* đang tạm tắt mua: ảnh không có giỏ hàng */ && !f.some((x) => x.marks[it[2]])) out.push(g.id + ': không thấy ' + it[2]); }); });
         return { out, imgs: [...imgs] }; });
       const bad = [];
       for (const src of gb.imgs) { const r = await p.request.get(BASE.replace(/index\.html$/, '') + src); if (!r.ok()) bad.push(src); }
@@ -727,6 +727,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
   { console.log('\nChia gói tải sau…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'goi-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { ORIGIN: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'chia gói: trang mở đầu đủ, mất mạng có Thử lại, bản nháp đè được'); }
   { console.log('\nChấm từng phần…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'cham-diem-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'chấm từng phần (cham-diem-test.js) qua hết'); }
   { console.log('\nAi thấy khối nào…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'loai-hv-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'mỗi loại học viên thấy đúng khối của mình'); }
+  { console.log('\nTạm tắt mua trên app…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'tat-mua-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'Tạm tắt mua: không màn nào còn nút mua, giỏ hàng, mã QR (tat-mua-test.js)'); }
   { console.log('\nBa kho đề Luyện tập…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'kho-de-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'Luyện tập: ba kho đề, tab, địa chỉ, bộ lọc riêng (kho-de-test.js)'); }
   { console.log('\nChữ cũ còn sót ở mọi màn, mọi vai…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'nhom-viec-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'không màn nào còn chữ kiểu cũ (nhóm việc nối nhau)'); }
   { console.log('\nLink không dấu #…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'link-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'link không dấu #: mở thẳng, tải lại, link cũ, Back, admin, Mentor (link-test.js) qua hết'); }

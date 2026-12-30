@@ -15,7 +15,9 @@ export function setup() {
       !String(P.accountNo || '').trim() && 'Số tài khoản',
       !Don.api() && 'địa chỉ máy chủ',
     ].filter(Boolean);
-  return P.qrLive === false ? (
+  return P.buyOn !== true ? (
+    <p className="qtr-help">Đang tắt mua trên app (Bán hàng › Thanh toán): học viên bấm nút Liên hệ tư vấn viên nên không có đơn mới ở đây. Học viên đóng tiền xong thì bạn mở khóa ở Cấp khóa bên dưới.</p>
+  ) : P.qrLive === false ? (
     <p className="qtr-help">Đang tắt "Nhận tiền thật" ở Bán hàng › Thanh toán: nút mua của học viên đang mời nhắn tư vấn viên, chưa có đơn mới ở đây.</p>
   ) : miss.length ? (
     <p className="qtr-help">{chuoi`Còn thiếu ${miss.join(', ')} (Bán hàng › Thanh toán) nên nút mua của học viên đang mời nhắn tư vấn viên. Điền đủ thì QR quét được và đơn về đây.`}</p>

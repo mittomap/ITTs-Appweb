@@ -634,7 +634,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 
 ## Sổ tay hướng dẫn bằng ảnh (14/12/2026)
 
-- **Mô tả:** thay video giới thiệu. Hai cuốn: **Sổ tay học viên** (8 chương, 30 trang: Bắt đầu, Khóa học và bài học, Luyện tập, Thi thử, Module khác, Lộ trình và tiến độ, Hồ sơ và mua khóa, Đăng ký thi và hỗ trợ) và **Sổ tay quản trị** (7 chương, 24 trang: Làm quen, Soạn nội dung, Bán hàng và thanh toán, Học viên và kỳ thi, Cài đặt app, Bạn đồng hành và hướng dẫn, Lưu và xuất bản). 97 ảnh chụp thật.
+- **Mô tả:** thay video giới thiệu. Hai cuốn: **Sổ tay học viên** (8 chương, 30 trang: Bắt đầu, Khóa học và bài học, Luyện tập, Thi thử, Module khác, Lộ trình và tiến độ, Hồ sơ và khóa học, Đăng ký thi và hỗ trợ) và **Sổ tay quản trị** (7 chương, 24 trang: Làm quen, Soạn nội dung, Bán hàng và thanh toán, Học viên và kỳ thi, Cài đặt app, Bạn đồng hành và hướng dẫn, Lưu và xuất bản). 97 ảnh chụp thật.
 - **Mỗi trang:** câu mở đầu, nút Mở màn hình này, ảnh máy tính (và điện thoại với cuốn học viên) có số tròn đỏ, lời giải thích đánh số, mẹo cuối trang (lời bé), nút trang trước/sau và Mục lục. Rê chuột hoặc chạm vào số thì sáng cả ô trên ảnh lẫn dòng giải thích; bấm ảnh để phóng to (Esc đóng).
 - **Tra cứu:** trang mục lục chia chương, đánh số 1.1, 1.2…; ô tìm kiếm (không cần dấu) tìm trong tên trang, lời mở đầu và từng dòng giải thích; trên màn hình rộng có mục lục bên trái.
 - **Ở đâu:** app: menu **Sổ tay hướng dẫn** (`#/so-tay`, `#/so-tay/<trang>`), điện thoại: thẻ Sổ tay hướng dẫn trong Hồ sơ; admin: **Hướng dẫn nhân sự › Sổ tay bằng ảnh** (`#/so-tay`, xem cả hai cuốn); bản in/PDF: `huong-dan/index.html`.
@@ -1841,3 +1841,16 @@ Team academic chọn sau đợt audit 18 chặng.
 - **Đề thi thử ở VSTEP A2→B1 Cấp tốc:** đề có bài luận chỉ đứng sau bài dạy luận; Bài 9 và Bài 12 đổi đề cho nhau. Bài 11 thêm phần Đề hai quan điểm.
 - **Độ dài lựa chọn:** viết dài lựa chọn sai ở 2.039 câu của chặng B1, B2. Cách đo và giới hạn: docs/10 mục 65.
 
+## Tạm tắt mua trên app, nút Zalo màu xanh (30/12/2026)
+
+Team academic: "Tạm thời ẩn code và giao diện và các nút mua ngay, đặt hàng, giỏ hàng (không xóa code), thay các luồng thanh toán bằng nút liên hệ tư vấn viên".
+
+- **Một công tắc:** `A.PAYMENT.buyOn` (admin › Bán hàng › Thanh toán › Cho học viên tự mua trên app), mặc định tắt. Mã giỏ hàng, thanh toán, QR giữ nguyên; bật công tắc là các màn đó hiện lại. Mã hỏi qua `A.muaOn()`.
+- **Khi tắt:** nút mua ở mọi chỗ (Tư vấn, Học phí, trang khóa, module, Mentor, Mua thêm, gia hạn, trang khách) thành Liên hệ tư vấn viên. Bấm vào thì `A.muaHoi(gói, dòng thêm)` mở khung tin Zalo có sẵn gói, tổng tiền, tài khoản. `#/gio-hang`, `#/thanh-toan` và link cũ tới một khóa mở màn Liên hệ tư vấn viên (`next/man/mua/LienHe.tsx`), giữ gói đã chọn trước đó.
+- **Vẫn chạy:** đơn đã báo chuyển khoản, biên nhận, mã kích hoạt, voucher tài trợ còn 0đ. Voucher còn phải trả thêm thì nhắn tư vấn viên.
+- **Mở khóa cho người đã đóng tiền:** admin › Đơn chuyển khoản › Cấp khóa.
+- **Chữ:** `UI_TEXT.tv*` là chữ của màn liên hệ; `UI_TEXT.tv_<khóa>` thay cho `<khóa>` khi đang tắt (`A.uiRaw`). Sửa ở admin › Chữ giao diện, tìm "Tắt mua".
+- **Sổ tay:** trang có `mua: 0` chỉ hiện khi tắt, `mua: 1` chỉ hiện khi bật (`src/js/guidebook.js`).
+- **Web:** `sync-from-app.js` ghi `buyOn` vào `app-data.json`; nút Mua N tháng, Đăng ký N tháng đổi theo.
+- **Kiểm:** `node scripts/tat-mua-test.js` (11 loại người dùng, đúng như người thật đang thấy). Bài kiểm luồng mua gọi `require('./chu-thuong.js').muaThu()` để bật riêng trong trình duyệt kiểm.
+- **Nút Zalo:** logo Zalo thật (`A.icon.zalo`), nút mở Zalo có logo thì tự thành màu xanh; nút Liên hệ, Hỏi tư vấn viên giữ màu nút chính, biểu tượng `chat` (docs/10 mục 52b).

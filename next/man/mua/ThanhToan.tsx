@@ -6,6 +6,7 @@ import { dangKy, useDuLieu, veLai } from '../nen/man';
 import { ChonGoi } from './ChonGoi';
 import { DongGiam, DongTien, T14, T18, ViSao } from './chung';
 import type { Don, Lam, MayDon, OMua } from './kieu';
+import { LienHe } from './LienHe';
 
 /* Trang thanh toán (#/thanh-toan[/<mã khóa>]): một màn chọn gói, người mua, mã giới thiệu, cách thanh toán, một nút; rồi màn chuyển khoản; xong thì sang biên nhận.
    Đơn đang chọn, tính tiền, gửi đơn, ghi đơn: src/js/views/checkout.js (A.mua.don) */
@@ -445,9 +446,9 @@ function ThanhToan({ M }: { M: MayDon }) {
             </>
           ) : (
             <>
-              <button className="btn b-link co-back self-start inline-flex items-center gap-1.5 p-0" data-nav="-1" disabled={M.busy} onClick={(e) => bam(() => M.lui(), e.currentTarget)}>
+              {A.muaOn() ? <button className="btn b-link co-back self-start inline-flex items-center gap-1.5 p-0" data-nav="-1" disabled={M.busy} onClick={(e) => bam(() => M.lui(), e.currentTarget)}>
                 <Icon ve="back" s={16} /> Đổi phương thức hoặc sửa đơn
-              </button>
+              </button> : null}
               <ChuyenTien M={M} D={D} />
             </>
           )}
@@ -482,6 +483,7 @@ dangKy('checkout', (cid) => {
   const M = A.mua.don(cid);
   if (!M) return null;
   const c = M.c;
+  if (M.lienHe()) return { title: A.uiTx('tvBtn'), edit: () => '#/thanh-toan', crumb: [A.url.courses(), A.shopName()], path: () => A.url.checkout(cid), than: <LienHe gio={M.S} D={M.daChon ? A.orderCalc(M.S) : null} /> };
   return {
     title: M.mode === 'renew' ? 'Gia hạn khóa học' : 'Thanh toán',
     edit: () => (M.S.step >= 2 ? '#/thanh-toan' : '#/goi-app'),

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { A, type KhoaHoc } from '../nen/app';
-import { Icon, MoDau } from '../nen/chung';
+import { IcMua, Icon, MoDau } from '../nen/chung';
 import { bacCua, BacThang, DuongNho } from '../nen/duong';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
@@ -370,8 +370,8 @@ function MotKhoa({ id, theoKy, c0, noi }: { id: string; theoKy: boolean; c0: Kho
         <>
           <Html h={A.cartBtn ? A.cartBtn(c) : ''} />
           <button className="btn btn-sm b-r" data-checkout={c.id}>
-            <Icon ve="cart" s={16} />
-            {' Mua khóa · ' + A.money((A.coursePlans()[0] || {}).price || 0)}
+            <IcMua s={16} />
+            {A.muaOn() ? ' Mua khóa · ' + A.money((A.coursePlans()[0] || {}).price || 0) : ' ' + A.uiTx('tvBtn')}
           </button>
         </>
       );

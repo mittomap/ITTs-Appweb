@@ -177,7 +177,7 @@ function ConThanhToan({ M, g }: { M: Voucher; g: Suat }) {
         <>
           <ConTra L={L} />
           <button className="btn b-r" data-afi="pay" onClick={M.thanhToan}>
-            {tx('payBtn')}
+            {A.muaOn() ? tx('payBtn') : A.uiTx('tvBtn')}
           </button>
         </>
       ) : null}

@@ -87,7 +87,7 @@ function DanhSach() {
                 {khoa ? (
                   <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.25 px-2.5 py-1 rounded-full bg-[rgba(255,255,255,.92)] text-ink text-12 font-bold">
                     <Icon ve="lock" s={14} />
-                    {' Mua để mở'}
+                    {A.muaOn() ? ' Mua để mở' : ' Chưa mở'}
                   </span>
                 ) : null}
               </div>

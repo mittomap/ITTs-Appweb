@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 3182b92f0faa6a03 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 9f7bce42abca84ce */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -146,9 +146,9 @@
           ] }) }),
           tam ? null : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "row", style: { gap: 8 }, children: [
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "btn b-r", href: M.href, children: co ? "Vào học" : "Dùng thử" }),
-            !co ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { className: "btn b-o", "data-buymod": id, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_chung.Icon, { ve: "cart", s: 16 }),
-              " Mua"
+            !co ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { className: import_app.A.muaOn() ? "btn b-o" : "btn b-o flex-1 px-3", "data-buymod": id, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_chung.IcMua, { s: 16 }),
+              " " + (0, import_app.chuMua)("Mua")
             ] }) : con ? null : tung ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { className: "btn b-r", "data-renew": "", children: "Gia hạn khóa học" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "btn b-o", href: (0, import_chung.linkKhoa)(), children: import_app.A.uiTx("heroPickBtn") })
           ] })
         ] })
@@ -257,7 +257,7 @@
             t8.level ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "vt-lvl absolute top-2.5 right-2.5 w-11 h-11 rounded-[50%] grid place-items-center font-extrabold text-15 text-redI max-759:w-9 max-759:h-9 max-759:text-13 max-759:top-2 max-759:right-2 bg-[color-mix(in_srgb,var(--card)_94%,transparent)] [border:0] [box-shadow:0_1px_4px_rgba(15,23,42,.18)]", children: t8.level }) : null,
             khoa ? /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "absolute left-2.5 top-2.5 inline-flex items-center gap-1.25 px-2.5 py-1 rounded-full bg-[rgba(255,255,255,.92)] text-ink text-12 font-bold", children: [
               /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_chung2.Icon, { ve: "lock", s: 14 }),
-              " Mua để mở"
+              import_app2.A.muaOn() ? " Mua để mở" : " Chưa mở"
             ] }) : null
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "vt-body flex flex-col gap-1 px-4.5 pt-4 pb-4.5 flex-1 max-759:p-3 [&_h3]:text-19 [&_h3]:leading-[1.3] max-759:[&_h3]:text-16", children: [
@@ -2653,7 +2653,7 @@
             /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_chung11.Icon, { ve: "next", s: 16 })
           ] }) : null,
           import_app11.A.account().items.length ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("button", { type: "button", className: "hb-row", "data-doigoi": "", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "hw-ic", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_chung11.Icon, { ve: "cart", s: 18 }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "hw-ic", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_chung11.Icon, { ve: "redo", s: 18 }) }),
             /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "hb-tx", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("b", { children: import_app11.A.uiTx("dsT") }) }),
             /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_chung11.Icon, { ve: "next", s: 16 })
           ] }) : null,
@@ -3398,7 +3398,11 @@
         M.hong ? /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "exp-note warn", role: "alert", children: [
           /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { className: "exp-ic", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_chung19.Icon, { ve: "info", s: 18 }) }),
           /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { children: X(M.hong) }),
-          import_app17.A.zaloNum() && M.hong !== "erLateEdit" ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("button", { type: "button", className: "btn btn-sm b-o", "data-er": "zalo", onClick: () => T2.zalo(nay()), children: X("erZalo") }) : null
+          import_app17.A.zaloNum() && M.hong !== "erLateEdit" ? /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("button", { type: "button", className: "btn btn-sm b-o", "data-er": "zalo", onClick: () => T2.zalo(nay()), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_chung19.Icon, { ve: "zalo", s: 16 }),
+            " ",
+            X("erZalo")
+          ] }) : null
         ] }) : null
       ] });
     };
@@ -9699,7 +9703,7 @@
       import_app47.A.mentorLimits && M && (M.total || M.unl || M.pend) ? /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "mq-pk [border-top:1px_solid_var(--line)] pt-2.5 flex flex-wrap items-center gap-y-1.5 gap-x-2.5 text-13", "data-tour-at": "mq-pk", children: [
         /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { className: "text-faint font-semibold", children: T("pkTitle") }),
         /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_html30.Html, { h: import_app47.A.mentorLimits() }),
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("button", { className: "ml-auto [background:none] [border:0] px-0 py-0.5 text-[color:var(--red,#d81f26)] font-semibold cursor-pointer hover:underline [transition:transform_.1s_ease-out,background-color_.12s,box-shadow_.1s,filter_.12s] active:[transform:scale(.95)]", "data-shop": "mentor", children: T("pkBuy") })
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("button", { className: "ml-auto [background:none] [border:0] px-0 py-0.5 text-[color:var(--red,#d81f26)] font-semibold cursor-pointer hover:underline [transition:transform_.1s_ease-out,background-color_.12s,box-shadow_.1s,filter_.12s] active:[transform:scale(.95)]", "data-shop": "mentor", children: import_app47.A.muaOn() ? T("pkBuy") : import_app47.A.uiTx("limBuy") })
       ] }) : null
     ] });
   }
@@ -9894,7 +9898,7 @@
     ), luat = (k) => String(import_app48.A.rule(k) || "").replace(/\{khoa\}/g, ten).replace(/\{kythi\}/g, c ? c.exam : "").replace(/\{ngay\}/g, goi && goi.end ? import_app48.A.fmtDate(goi.end) : "").replace(/\{n\}/g, String(Math.max(0, import_app48.A.rule("trialSes"))));
     return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(The4, { ten: luat(het ? "lockExpTitle" : khac ? "lockPartTitle" : "lockNoneTitle"), phu: luat(het ? "lockExpText" : khac ? "lockPartText" : "lockNoneText"), children: [
       het ? /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("button", { className: "btn b-r", "data-checkout": goi && goi.cid || khoa, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_chung52.Icon, { ve: "cart", s: 18 }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_chung52.IcMua, { s: 18, zalo: false }),
         " " + luat("lockExpBtn")
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("a", { className: "btn b-r", href: import_app48.A.url.goal(c && c.exam), children: luat("lockNoneBtn") }),
       /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(VeChang, { khoa })

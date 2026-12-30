@@ -1,7 +1,7 @@
 /* Điều chính sách nói tới thì app phải có (repo web docs/chinh-sach.md): ô đồng ý trước khi gửi đơn, đơn thật vào máy chủ (không còn mô phỏng), hợp đồng mở được,
    nút Đổi, bảo lưu, dừng gói, tối đa 3 thiết bị. Máy chủ = .gs THẬT chạy trong Node, chữ chính sách lấy từ repo web đặt cạnh (không có thì dùng bản mẫu).
    python3 scripts/may-chu.py & node scripts/chinh-sach-test.js   (~20 giây; SHOT=/tmp/x để lưu ảnh) */
-const fs = require('fs'), path = require('path'), { chromium } = require('./chu-thuong.js'), may = require('./may-chu-gia')(), O = 'http://localhost:8765/', SHOT = process.env.SHOT;
+const fs = require('fs'), path = require('path'), { chromium } = require('./chu-thuong.js').muaThu(), may = require('./may-chu-gia')(), O = 'http://localhost:8765/', SHOT = process.env.SHOT;
 let sai = 0; const check = (ok, n, x) => { if (!ok) sai++; console.log((ok ? 'ok   ' : 'FAIL ') + n + (ok ? '' : ' → ' + JSON.stringify(x).slice(0, 400))); };
 const W = path.join(__dirname, '../../itts-app-web-info/assets/data/chinh-sach.json'), mau = { date: '2027-01-01', versions: ['2027-01-01'], pages: ['thong-tin-doanh-nghiep', 'dieu-khoan-su-dung', 'chinh-sach-hoan-tien'].map((slug) => ({ slug, name: slug, h1: slug, html: '<p>Mẫu</p>' })) }, CS = fs.existsSync(W) ? fs.readFileSync(W, 'utf8') : JSON.stringify(mau);
 (async () => {

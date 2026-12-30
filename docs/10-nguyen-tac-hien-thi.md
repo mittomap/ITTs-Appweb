@@ -593,6 +593,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 
 - **Hai nút đứng cạnh nhau cao bằng nhau, thẳng hàng.** Không để một nút `btn`, một nút `btn-sm` trong cùng hàng. Kiểm: `NUT=1 node scripts/bo-cuc.js`.
 - **Nút mở Zalo luôn dùng `A.icon.zalo`** (web: `ic('zalo')`), không dùng bong bóng chat. Bong bóng chat để cho Hỏi Mentor.
+- **Nút mở Zalo màu xanh, nút tư vấn màu chính** (anh, 30/12/2026): `A.icon.zalo` là logo Zalo thật, `.btn` có logo này tự thành xanh nhờ `.btn:has(.ic-zl)` ở `app.css`, `site.css` (nút chính nền #0068FF, `b-o` nền xanh nhạt). Chỉ nút mở Zalo, nhắn Zalo dùng logo này. Nút Tư vấn lộ trình, Hỏi tư vấn viên, Liên hệ tư vấn viên theo màu nút chính (`b-r`, web `b-f`), biểu tượng `chat`. Dạng link chữ có logo thì logo xanh, chữ giữ màu chính. Không tự tô màu ở từng nút.
 - **"Bài", không phải "buổi" (anh chốt 23/12/2026).** Trong app, admin, web: "Bài 5", "24 bài", "bài học". "Buổi" chỉ dùng cho giờ gặp người thật (Mentor, học 1-1, lớp có giáo viên) và giờ trong ngày (buổi tối). Chỗ dễ lẫn với bài tập, bài nộp thì viết đủ "bài học".
 - **Chữ "Buổi" trong nội dung kéo từ OLMS giữ nguyên ở file dữ liệu**, lúc đóng gói `scripts/chu-bai.js` mới đổi thành "Bài học". Đừng sửa tay file dữ liệu: lần kéo sau sẽ tưởng bài đã đổi và mất tiến độ của học viên.
 - **Tư vấn và chỗ bán ghi số bài học, số đề thi thử và số giờ tối thiểu.**

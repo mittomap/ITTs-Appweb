@@ -118,6 +118,8 @@ export type MayDon = {
   needMore(O: Don): boolean;
   due(O: Don): number;
   askPay(O: Don): boolean;
+  lienHe(): boolean;
+  daChon: boolean;
   trong(O: Don): boolean;
   don(): DonCho;
   tuXong(): boolean;
