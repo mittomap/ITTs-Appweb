@@ -8,10 +8,10 @@ import { MayTuVan } from './may';
 function TuVan({ M }: { M: MayTuVan }) {
   useDuLieu();
   return (
-    <>
+    <div className="tv-trang">
       {G().intro ? <p className="gl-intro">{G().intro}</p> : null}
       <BoTuVan M={M} />
-    </>
+    </div>
   );
 }
 dangKy('goal', (ky) => ({

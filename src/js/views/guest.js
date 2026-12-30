@@ -68,7 +68,7 @@
     return X;
   }
   const save = (p, f) => { const S = GS().get(); GS().set(Object.assign(p, { gf: Object.assign({}, S.gf || {}, f || {}) })); };
-  const runAdd = (X, m) => GS().run(Object.assign({}, X.S, { exam: X.ex, goal: X.goal, plan: m ? 'mo:' + m : null })); /* kèm phần chọn thêm (Mentor, chấm bài): chỉ để tính tiền và đơn, số tuần trên màn vẫn từ runOf */
+  const runAdd = (X, m) => GS().run(Object.assign({}, X.S, { exam: X.ex, goal: X.goal, picks: [], plan: m ? 'mo:' + m : null })); /* đúng số tháng khách đang kéo: để tính tiền và đơn, số tuần trên màn vẫn từ runOf */
   const runOf = (X) => GS().run(Object.assign({}, X.S, { exam: X.ex, goal: X.goal, picks: null, plan: null }));
   const lbl = (list, v) => ((list || []).find((x) => String(x[0]) === String(v)) || [, v])[1];
   const nowLbl = (X) => lbl(X.LD, X.now) + (X.S.nowMode === 'test' && X.f.score ? ' · ' + X.f.score : '');
@@ -93,7 +93,7 @@
     if (X.hpd) L.push((X.now ? '+' : 'mình ') + U('zsHpd', 'mỗi ngày học được khoảng {v}', { v: hpdLbl(X.hpd) }));
     if (X.goal && X.now) { const R = runOf(X);
       if (R.cls) L.push(U('zsCls', 'mình muốn hỏi lịch lớp cấp tốc {lop}', { lop: X.ex + ' ' + (A.findCourse(R.cls.cid).target || X.goal) })); else if (X.paceOk && GS().paceTx(R, R.pace)) L.push(U('zmPace', 'mình muốn học với tốc độ {nhip}', { nhip: GS().paceTx(R, R.pace).V.ten }));
-      if (R.ok && R.courses.length && !R.cls /* lớp: tên lớp đã nói đủ */) { L.push(U('zsLegs', 'app gợi ý mình học chặng {chang}', { chang: [...new Set(R.courses.map((c) => c.id))].map((id) => stg(id)).join(', ') })); if (X.hpd) L.push('+' + U('zsWeeks', 'khoảng {tuan}', { tuan: A.lauR(R) })); /* cùng số tuần trên màn */ }
+      if (R.ok && R.courses.length && !R.cls /* lớp: tên lớp đã nói đủ */) { L.push(U('zsLegs', 'app gợi ý mình học chặng {chang}', { chang: [...new Set(R.courses.map((c) => c.id))].map((id) => stg(id)).join(', ') })); if (X.hpd) L.push('+' + U('zsWeeks', 'khoảng {tuan}', { tuan: A.lauR(R) })); /* cùng số tuần trên màn */ if (X.hpd && A.goalHead(R, G(), A.goalSoon(R)).fit === 'late') L.push(U('zsLate', 'app báo học như vậy thì chưa kịp ngày thi')); }
       const box = document.querySelector('.gx-mo'); if (box && box.dataset.ex === X.ex) { const m = moGet(X.ex, +box.dataset.gm || 0, box.dataset.sig), P = A.monthPlan && A.monthPlan(m, X.ex); if (P) L.push(U('zsMo', 'mình đang xem gói {thang} tháng, giá {gia}', { thang: m, gia: A.money(P.price) })); } }
     return { ask: U('zsExam', 'mình muốn thi {v}', { v: X.ex + (X.f.goal && X.goal ? ' ' + X.goal : '') }), lines: L };
   }

@@ -2,9 +2,9 @@ import type { ReactNode } from 'react';
 import { A } from '../nen/app';
 import { Icon } from '../nen/chung';
 import { Html } from '../nen/html';
-import { KhoiNguoiDay } from '../nen/kem1';
 import { veLai } from '../nen/man';
-import { G, KhaNangDat, KhuyenChonGoi, TheTocDo, coTheTocDo } from '../tu-van/chung';
+import { G, KhaNangDat, KhuyenChonGoi, LopCapToc, TheTocDo, coTheTocDo } from '../tu-van/chung';
+import { DanNguoiDay, KhungKetQua } from '../tu-van/khung';
 import { MayTuVan } from '../tu-van/may';
 import { HocPhiThang, K, NutZalo, U, type TrangThai } from './chung';
 import { chonTocDo, traLoi, type DiToi } from './HoiLoTrinh';
@@ -20,7 +20,7 @@ const NutTaoTaiKhoan = ({ cls, children }: { cls: string; children: ReactNode })
 export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
   const R = K().tinh(X),
     zalo = A.zaloNo(),
-    hoi = zalo ? <NutZalo chu={U('gfWhyZalo', 'Hỏi tư vấn viên qua Zalo')} /> : null;
+    hoi = zalo ? <NutZalo cls="btn b-zalo" chu={U('gfWhyZalo', 'Hỏi tư vấn viên qua Zalo')} /> : null;
   if (!R.ok)
     return (
       <div className="gx-res flex flex-col gap-4.5">
@@ -77,10 +77,15 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
   GIO.sort((a, b) => a - b);
   return (
     <div className="gx-res flex flex-col gap-4.5">
-      <div className="gx-resg grid grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] gap-4.5 [align-items:start] max-900:grid-cols-[1fr]">
-        <div className="gx-resl flex flex-col gap-3 min-w-0 max-900:contents">
-          <div className="gx-card gx-route bg-[color:var(--gxP)] [box-shadow:none]">
-            <div className="gx-eb">{U('gfResT', 'Lộ trình {kythi} {dau} của bạn', { kythi: R.exam, dau: R.goal })}</div>
+      <KhungKetQua
+        hai
+        tenGia={U('gxFeeT', 'Học phí')}
+        phan={[
+          {
+            id: 'kn',
+            ten: (G().text || {}).tabKn || 'Gợi ý',
+            than: (
+              <>
             {KN ? (
               <KhuyenChonGoi
                 K={KN}
@@ -92,6 +97,7 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
                   A.tuVan!.luu(MK.S);
                   veLai(nut);
                 }}
+                dan={<DanNguoiDay R={R} viSao={KN.nguoi && KN.nguoi.kind === 'buoi' ? KN.nguoi.s : ''} />}
                 hoanTac={
                   MK.S.undo
                     ? (nut) => {
@@ -103,6 +109,20 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
                 }
               />
             ) : null}
+            {ghi.map((n) => (
+              <p key={n} className="text-14 text-mute mx-0 mt-2 mb-0">
+                {n}
+              </p>
+            ))}
+              </>
+            ),
+          },
+          coThe || !(R.cls && HE.fit !== 'low')
+            ? {
+                id: 'td',
+                ten: (G().text || {}).tabTd || 'Tốc độ',
+                than: (
+                  <>
             {coThe ? (
               <TheTocDo
                 S={X.S}
@@ -115,6 +135,14 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
                 }}
               />
             ) : null}
+            <LopCapToc
+              R={R}
+              doi={(co, nut) => {
+                MK.lop(co);
+                A.tuVan!.luu(MK.S);
+                veLai(nut);
+              }}
+            />
             {/* lớp học theo lịch cố định, đổi giờ học không đổi số tuần */}
             {R.cls && HE.fit !== 'low' ? null : (
               <div className="gx-hpd flex flex-col gap-2 mx-0 mt-1.5 mb-3.5 text-14 text-mute">
@@ -128,11 +156,15 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
                 </div>
               </div>
             )}
-            <details className="gl-more mt-5 [border-top:1px_solid_var(--line)]">
-              <summary>
-                {(G().text || {}).moreT}
-                <Icon ve="down" s={18} />
-              </summary>
+                  </>
+                ),
+              }
+            : null,
+          {
+            id: 'ct',
+            ten: (G().text || {}).tabCt || 'Chi tiết',
+            than: (
+              <>
               <p className="gl-sub mx-0 mt-1 mb-0 text-17 font-semibold leading-[1.35]">{HE.sub}</p>
               <p className="gl-why">{R.cls ? SAY.hours : HE.big}</p>
               <ol className="gx-legs [list-style:none] mx-0 mt-0 mb-3 p-0 [&_li:first-child]:[border-top:0]">
@@ -158,34 +190,19 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
               </ol>
               <Html h={A.curCmp(R.speeds[0].cid)} />
               <KhaNangDat R={R} />
-            </details>
-            {ghi.map((n) => (
-              <p key={n} className="text-14 text-mute mx-0 mt-2 mb-0">
-                {n}
-              </p>
-            ))}
-          </div>
-          <div className="gx-after grid grid-cols-[1fr_1fr] gap-3 max-900:grid-cols-[1fr]">
-            <NutTaoTaiKhoan cls="gx-tile">
-              <span className="w-10 h-10 rounded-12 bg-card grid place-items-center text-redI flex-none">
-                <Icon ve="user" s={20} />
-              </span>
-              <span>
-                <b>{U('gfSaveLink', 'Tạo tài khoản miễn phí')}</b>
-                <small>{U('gfSaveHint', 'Lộ trình của bạn được giữ lại')}</small>
-              </span>
-              <Icon ve="next" s={16} />
-            </NutTaoTaiKhoan>
-          </div>
-        </div>
-        <div className="gx-card gx-buyc sticky top-[var(--dinh,84px)] max-900:static">
+              </>
+            ),
+          },
+        ]}
+        gia={
+          <>
           {R.cls ? (
             zalo ? (
               <NutZalo cls="btn b-r gx-cta gx-solid" chu={U('gfClsBtn', 'Hỏi lịch lớp qua Zalo')} />
             ) : null
           ) : null}
           {R.cls ? (
-            <div className="gx-cls mt-3.5">
+            <div className="gx-cls">
               <b>{[U('gfClsT', 'Lớp cấp tốc'), X.ex, R.goal].join(' ')}</b>
               <p className="muted">
                 {R.cls.fee
@@ -195,20 +212,16 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
             </div>
           ) : (
             <>
-              <HocPhiThang ex={R.exam} gm={gm} N={gm ? A.moNeedOf(R) : null} nhan={U('gxFeeT', 'Học phí')} dam gon={!!gm} phu={U('gxFeeNote', 'Chưa gồm lệ phí thi.')} R={K().tinhCaThem(X)} />
-              {/* tạm tắt mua: nút chính ở trên đã là Liên hệ tư vấn viên (tin gửi kèm lộ trình), không để thêm nút Zalo thứ hai trong thẻ */}
-              {zalo && A.muaOn() ? (
-                <NutZalo
-                  cls="btn b-link"
-                  chu={treHan ? U('gfLateZalo', 'Nhờ tư vấn viên tìm cách kịp ngày thi') : U('gxZalo', 'Hỏi thêm tư vấn viên qua Zalo')}
-                />
-              ) : null}
+              <HocPhiThang ex={R.exam} gm={gm} N={gm ? A.moNeedOf(R) : null} nhan={KN && KN.st === 'late' ? (G().text || {}).pickLate : U('gxFeeT', 'Học phí')} dam gon={!!gm} tre={!!KN && KN.st === 'late'} phu={U('gxFeeNote', 'Chưa gồm lệ phí thi.')} R={K().tinhCaThem(X)} />
+              {/* tạm tắt mua: nút chính đã là Liên hệ tư vấn viên, không bày hai lối cùng một việc */}
+              {zalo && A.muaOn() ? <NutZalo cls="btn b-zalo" chu={treHan ? U('gfLateZalo', 'Nhờ tư vấn viên tìm cách kịp ngày thi') : U('gxZalo', 'Hỏi thêm tư vấn viên qua Zalo')} /> : null}
             </>
           )}
-        </div>
-      </div>
-      {R.cls ? null : <KhoiNguoiDay theoBuoi ex={R.exam} daKiemTra={X.S.nowMode === 'test' && !!X.S.tested} />}
-      <p className="flex gap-4.5 flex-wrap justify-center text-14 m-0">
+          </>
+        }
+      />
+      <p className="tv-cuoi">
+        <NutTaoTaiKhoan cls="btn b-link">{U('gfSaveLink', 'Tạo tài khoản miễn phí') + ': ' + U('gfSaveHint', 'Lộ trình của bạn được giữ lại').replace(/^./, (c) => c.toLowerCase())}</NutTaoTaiKhoan>
         <button
           type="button"
           className="btn b-link"

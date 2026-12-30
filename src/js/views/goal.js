@@ -31,7 +31,7 @@
   /* Hỏi lại "đã có điểm chưa" ngay dưới các thẻ: bài kiểm tra ngắn của app không đo được Nghe, Nói, Viết nên học viên tự trả lời */
   const paceAsk = (S, R) => { const id = String(S.pAsk || '').split('@'); if (!id[0] || id[1] !== paceSig(S)) return null; const L = paceList(R), p = L.find((x) => x.id === id[0]); if (!p || !p.need) return null;
     return { id: p.id, V: Object.assign({ thuong: String((L.find((x) => x.id === 'mid') || {}).name || 'Bình thường') }, p.V) }; };
-  const paceSet = (S, id) => { S.pace = id; S.paceFor = paceSig(S); S.pAsk = ''; S.tk = Object.assign({}, S.tk, { pace: 1 }); S.picks = null; S.mmode = ''; S.plan = null;
+  const paceSet = (S, id) => { S.pace = id; S.paceFor = paceSig(S); S.pAsk = ''; S.tk = Object.assign({}, S.tk, { pace: 1 }); S.picks = []; S.mmode = ''; S.plan = null;
     /* Tốc độ có mức tối thiểu mỗi ngày (GOAL.paceMinH): đang chọn ít giờ hơn thì đưa lên đúng mức đó, ghi lại để màn nói cho học viên biết */
     const R = S.exam ? A.goalRun(ansOf(S)) : null, c = ((R && R.speeds) || []).find((x) => x.id === id); S.hpdUp = 0; if (c && c.chan > +S.hpd + 1e-9) { S.hpd = c.chan; S.hpdUp = c.chan; toProfile(S, 'hpd'); } };
   /* Chọn một thẻ: có đầu vào riêng thì hỏi trước, chưa đổi lộ trình. Trả true khi đã nhận */
@@ -122,7 +122,7 @@
         T.when ? (T.now || T.hpd ? '+' : 'mình ') + (S.whenMode === 'date' && S.date ? X('zmDay', { ngay: S.date.split('-').reverse().join('/') }) : S.whenMode === 'none' ? X('zsWhenNo') : X('zmWeeks', { tuan: A.goalWhenTx(R.W || S.when) })) : '',
         T.focus && FOC[R.focus] ? X('zmFocus', { cach: FOC[R.focus] }) : '',
         T.pace && S.paceFor === paceSig(S) && !R.cls && PACE[R.pace] ? X('zmPace', { nhip: PACE[R.pace] }) : '',
-        X('zsLegs', { chang: stgs(R.courses, R.nowFrom) }), '+' + X('zsWeeks', { tuan: A.lauR(R) }),
+        X('zsLegs', { chang: stgs(R.courses, R.nowFrom) }), '+' + X('zsWeeks', { tuan: A.lauR(R) }), !R.cls && A.goalHead(R, G(), A.goalSoon(R)).fit === 'late' ? X('zsLate') : '',
         R.cls ? (o ? (R.cls.fee ? X('zmFee', { gia: A.money(R.cls.fee) }) : '') : X('zmCls', { lop: lvl(R.cls.cid) }) + (R.cls.fee ? ', ' + price(R.cls.fee) : '')) : P.months && (S.plan || (R.focus !== 'class' && !A.COURSES.some((c) => c && c.owned && c.exam === R.exam))) ? (S.plan ? X('zsMo', { thang: P.months, gia: A.money(P.price) }) : '+' + X('zmPlan', { thang: P.months }) + ', ' + price(P.price)) : '',
         on ? '+' + X('zmAdd', { them: on }) : '', on && R.totalPrice ? '+' + X('zmTotal', { gia: A.money(R.totalPrice) }) : ''];
       A.zaloGo(topic, L, 'lo-trinh', o);
@@ -154,7 +154,7 @@
   A.goalState = {
     get: S0, saved: load, fit, paceList, paceAsk, paceTx, paceSig, pacePick: (S, R, id) => { const ok = pacePick(S, R, id); save(S); return ok; }, paceSet: (S, id) => { paceSet(S, id); save(S); },
     set: (p, quiet) => { /* quiet: chỉ mở sẵn trang chọn lộ trình, không ghi thành mục tiêu của học viên */ const S = Object.assign(S0(), p); if (p.exam && S.gf && S.gf.trong) S.gf = Object.assign({}, S.gf, { trong: 0 }); if (p.pace) S.paceFor = paceSig(S); S.tk = Object.assign({}, S.tk, p.goal ? { goal: 1 } : {}, p.now ? { now: 1 } : {}); if ('exam' in p && !p.now && 'now' in p) delete S.tk.now; if ('exam' in p && !p.goal && 'goal' in p) delete S.tk.goal; if ('exam' in p || 'goal' in p) { S.picks = null; S.mmode = ''; S.plan = null; } save(S); if (p.goal && !quiet) toProfile(S, 'goal'); return S; },
-    run: (S) => A.goalRun(ansOf(S)), khuyen: (S) => { const K = A.goalAdvise(ansOf(S), A.goalRun, G(), A.goalSoon()), M = K && K.nguoi && /^(buoi|kem)$/.test(K.nguoi.kind) && !(A.auth && A.auth.guest) && A.mentor ? A.mentor() : null; if (M && (M.left > 0 || M.uLeft > 0 || M.pend)) K.nguoi = { kind: 'note', s: (G().text || {})[A.appActive() ? 'knMtCo' : 'knMtHet'] || '' }; /* đang có Mentor thì không mời mua Mentor nữa */ if (K && K.nguoi && K.nguoi.btn && A.ordFor && A.ordFor(S.exam)) K.nguoi = null; /* đơn đang chờ xác nhận: không mời mua thêm */ return K; } /* lời khuyên chọn gói: A.goalAdvise ở goal-calc.js */,
+    run: (S) => A.nhoQuyen(() => A.goalRun(ansOf(S))), khuyen: (S) => { const K = A.nhoQuyen(() => A.goalAdvise(ansOf(S), A.goalRun, G(), A.goalSoon())), M = K && K.nguoi && /^(buoi|kem)$/.test(K.nguoi.kind) && !(A.auth && A.auth.guest) && A.mentor ? A.mentor() : null; if (M && (M.left > 0 || M.uLeft > 0 || M.pend)) K.nguoi = { kind: 'note', s: (G().text || {})[A.appActive() ? 'knMtCo' : 'knMtHet'] || '' }; /* đang có Mentor thì không mời mua Mentor nữa */ if (K && K.nguoi && K.nguoi.btn && A.ordFor && A.ordFor(S.exam)) K.nguoi = null; /* đơn đang chờ xác nhận: không mời mua thêm */ return K; } /* lời khuyên chọn gói: A.goalAdvise ở goal-calc.js */,
     ladder: (ex) => A.goalLadder(G(), A.goalData(), ex), goals: (ex) => A.goalGoals(G(), A.goalData(), ex), on: () => G().on !== false, testOn: () => (G().test || {}).on !== false
   };
 

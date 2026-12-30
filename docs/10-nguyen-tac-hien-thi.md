@@ -749,7 +749,7 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 6. **Ý dùng chung cho nhiều lựa chọn phải đúng với từng lựa chọn.** Không đúng thì tách về từng cột.
 7. **Khoảng cách nói lên quan hệ:** trong một nhóm hẹp hơn giữa hai nhóm, tiêu đề gần khối của nó hơn khối phía trước. Thẻ kết quả khác nền với ô lựa chọn.
 8. **Nút nằm cùng cột với thứ nó mua, nó mở.** Món chính phải nặng hơn món phụ.
-9. **Thẻ giá nằm trọn một màn** (anh, 30/12/2026, ảnh thẻ học phí ở trang Học phí: "tỉ lệ thẻ này quá bựa không chung 1 khung hình"). Máy tính: từ tiêu đề thẻ tới nút và dòng ghi chú thấy cùng lúc, tính theo phần trang còn lại sau thanh trình duyệt và thanh trên (máy 1366x768 chỉ còn khoảng 588px). Điện thoại: vừa mở trang đã thấy nút chính; thanh chọn, giá và nút nằm chung một màn. Thẻ cao quá thì cắt theo thứ tự này, không thu chữ nhỏ hơn 13px: Điện thoại nhỏ (360px, còn 580px cao) cũng phải thấy nút chính lúc vừa mở, đo bằng bài kiểm chứ không căn vừa khít một cỡ: khách chưa tư vấn thì giá và nút đứng trước, "Học phí gồm" ở cuối thẻ; đang có thanh số tháng thì Tổng cộng và nút bám đáy màn.
+9. **Thẻ giá nằm trọn một màn** (anh, 30/12/2026, ảnh thẻ học phí ở trang Học phí: "tỉ lệ thẻ này quá bựa không chung 1 khung hình"). Máy tính: từ tiêu đề thẻ tới nút và dòng ghi chú thấy cùng lúc, tính theo phần trang còn lại sau thanh trình duyệt và thanh trên (máy 1366x768 chỉ còn khoảng 588px). Điện thoại: vừa mở trang đã thấy nút chính; thanh chọn, giá và nút nằm chung một màn. Thẻ cao quá thì cắt theo thứ tự này, không thu chữ nhỏ hơn 13px: Điện thoại nhỏ (360px, còn 580px cao) cũng phải thấy nút chính lúc vừa mở, đo bằng bài kiểm chứ không căn vừa khít một cỡ: khách chưa tư vấn thì giá và nút đứng trước, "Học phí gồm" ở cuối thẻ; đang có thanh số tháng thì giá và nút bám đáy màn.
    - giá ghi một lần, ở dòng Tổng cộng ngay trên nút; chỉ khi có mua thêm món khác mới ghi riêng giá từng món;
    - điều đã có chỗ chọn ngay trên (kỳ thi) thì không ghi lại thành nhãn;
    - tên trang cỡ 24 tới 30px, câu phụ đứng cùng hàng;
@@ -801,3 +801,14 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 - **Điện thoại, máy tính bảng:** một cột. Bảng nghe thành một hàng gọn đứng yên; bài đọc, đề viết và phần làm là hai thẻ chuyển qua lại.
 - Đoạn nghe thi thử bị ngắt (tải lại trang, rời trang, mất mạng): nút nghe mở lại, ghi rõ bị ngắt, bấm là nghe tiếp từ giây đang dở. Không mất lượt, không cho nghe lại từ đầu, kỳ thi nào cũng vậy (`next/man/thi-thu/nghe-do.ts`).
 - Kiểm: `scripts/khung-de-test.js`, `nghe-do-test.js`, `ghim-test.js`, `cuon-test.js`.
+
+## 71. Màn tư vấn, màn giá phải vừa một khung hình (30/12/2026, anh: "các form tư vấn lộ trình quá bựa không có UX-UI trong 1 khung hình, hãy fit cho nó padding và kích cỡ nó khớp tỉ lệ 100% của màn hình bao gồm cả mobile")
+
+Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá xếp chồng một cột; kết quả của khách trên điện thoại dài hơn 2.000px, nút chính nằm tận cuối, khách không thấy giá cùng lúc với lời khuyên.
+
+- Đo ở trình duyệt 100%, sau khi trừ thanh trình duyệt: 1920x950, 1440x780, 1366x650, 390x664, 360x560. Khối phải nằm trọn trong màn, không cuộn.
+- Giá và nút chính luôn thấy, không bị bé nổi hay thanh dưới che. Giá ghi một lần.
+- Không ép bằng cách thu nhỏ chữ: chữ đọc từ 13px, nhãn phụ từ 12px. Thiếu chỗ thì chia thẻ (máy tính) hoặc chia bước (điện thoại), bỏ câu giải thích phụ trước.
+- Một màn một việc: Tư vấn trả lời "học thế nào, bao nhiêu tháng, app bao nhiêu tiền"; Mentor, Giáo viên 1-1 chọn ở Học phí.
+- Phần đọc thêm (thẻ Chi tiết) được cuộn, nút chính vẫn đứng yên trên điện thoại.
+- Kiểm: `node scripts/mot-khung-test.js`.
