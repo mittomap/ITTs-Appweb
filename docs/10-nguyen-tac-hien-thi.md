@@ -895,3 +895,12 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - **Ngoại lệ thứ hai của luật icon một màu** (ngoại lệ đầu: mục 67): hình minh họa từng bước lấy nhóm Flat Color Icons (`Fc...`) của react-icons, giấy phép MIT. Chỉ import đúng hình cần dùng, không import cả nhóm. Nút, menu, nhãn vẫn dùng `A.icon`.
 - Khối hẹp hơn 900px thì các thẻ xếp dọc, hình bên trái, chữ bên phải, bỏ mũi tên. Đo theo bề rộng khối, không theo màn hình, vì menu trái mở hay đóng làm khối đổi rộng.
 - Tên bước, chữ, dòng phụ sửa ở admin (`howSub`, `how1T` đến `how5T`, `how1` đến `how5`); số phút, số giây lấy từ cài đặt phòng Mentor, không gõ tay.
+
+## 80. Thẻ mời làm thử: biểu tượng, tên, một câu, chân thẻ có mũi tên (30/12/2026, Team academic gửi mẫu thẻ trên OLMS: "Thiết kế lại các thẻ học thử miễn phí này như olms")
+
+- Áp cho khối Học thử miễn phí ở Trang chủ (chưa mua), khối Bạn vẫn làm được (hết hạn). Tên khối nằm ngoài, mỗi lối một thẻ trắng riêng, không lồng ô xám trong một thẻ lớn.
+- Thẻ từ trên xuống: ô biểu tượng màu của mục (mục 67), tên, một câu mô tả, đường kẻ mảnh, chân thẻ có chữ hành động màu bé và mũi tên trong vòng tròn nhạt. Cả thẻ là một link. Rê chuột thì vòng tròn đậm lên, không đổi màu viền.
+- Câu mô tả nói điều app có thật. Số đề đếm từ đề đang mở của đúng kỳ thi mà trang đó mở ra, không gõ số tay.
+- Từ 860px trở xuống: mỗi thẻ một hàng, biểu tượng đứng cạnh tên cho gọn.
+- Hàng Module bên dưới giữ kiểu ô nhỏ: sáu mục, chỉ để tìm nhanh. Ô Hỏi Mentor của người hết hạn cũng giữ kiểu ô việc cần làm, vì chữ của nó đổi theo tình trạng (Mentor đã trả lời, phòng đang mở).
+- Kiểm: `scripts/loai-hv-test.js`.
