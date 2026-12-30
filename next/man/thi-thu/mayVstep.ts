@@ -167,8 +167,10 @@ export class MayVstep extends May {
       },
     });
   }
+  /* Xem lại sau khi nộp: đổi phần thì ở nguyên chỗ xem lại, không văng về bảng điểm đầu trang */
   private veDau() {
     this.ve();
+    if (this.daNop && A.rl.dauPhan()) return;
     scrollTo({ top: 0 });
   }
   batDau = () => {
@@ -389,15 +391,13 @@ export class MayVstep extends May {
     if (d.lgo != null) {
       D.tab = this.LI[+d.lgo].part! - 1;
       this.ve();
-      const e = this.goc!.querySelector(`[data-l^="${d.lgo}:"]`);
-      if (e) e.closest('.eq, .mk-sub')!.scrollIntoView({ block: 'center' });
+      A.rl.jump(this.goc!.querySelector('[data-rlwrap]'), d.lgo);
     } else if (d.rgo != null) {
       const p = this.RI[+d.rgo].pass!;
       if (p !== (D.tab || 0)) this.tinhGio();
       D.tab = p;
       this.ve();
-      const e = document.getElementById('rq' + d.rgo);
-      if (e) e.scrollIntoView({ block: 'center' });
+      A.rl.jump(this.goc!.querySelector('[data-rlwrap]'), d.rgo);
     }
   }
 }

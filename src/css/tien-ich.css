@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 59d47666efde7c03 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 05d4f0a2742f76ca */
 *,
 ::before,
 ::after {
@@ -52,14 +52,14 @@
 .top-\[calc\(100\%_\+_8px\)\] {
   top: calc(100% + 8px);
 }
+.top-\[calc\(var\(--rl-top\,60px\)_\+_var\(--ghim\,0px\)_\+_4px\)\] {
+  top: calc(var(--rl-top,60px) + var(--ghim,0px) + 4px);
+}
 .top-\[var\(--dinh\,84px\)\] {
   top: var(--dinh,84px);
 }
 .top-\[var\(--rl-top\,69px\)\] {
   top: var(--rl-top,69px);
-}
-.top-\[var\(--ts-top\,76px\)\] {
-  top: var(--ts-top,76px);
 }
 .-right-1 {
   right: calc(4px * -1);
@@ -4681,4 +4681,9 @@
 }
 .\[\&\[open\]\>summary\]\:mb-2\.5[open] > summary {
   margin-bottom: calc(4px * 2.5);
+}
+@media (max-height: 760px) {
+  .\[\@media\(max-height\:760px\)\]\:static {
+    position: static;
+  }
 }

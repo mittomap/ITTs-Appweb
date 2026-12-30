@@ -334,7 +334,9 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 - **Cách hiện:** đo bề ngang thật (máy tính, điện thoại, sidebar thu/mở, kéo rộng) rồi chỉ hiện số số vừa MỘT dòng. Số đang làm luôn thấy; còn cách mép 2 số (dãy hẹp: 1 số) thì trượt từng số: hiện số kế, ẩn số đã qua. Ở đầu hoặc cuối dãy chỉ còn một nút "…"; "…" không bao giờ chỉ che đúng một số (hiện thẳng số đó).
 - **Nút "…":** lật sang nhóm số trước / sau để xem, có `title` ghi số mục bị che. Vẽ lại trang mà số đang làm không đổi thì giữ chỗ đang xem; số đang làm đổi (hoặc nằm ngoài chỗ đang xem) thì kéo về quanh số đó. Bấm bằng bàn phím không mất ô chọn.
 - **Vẫn thấy cả phần:** khi có số bị ẩn, dải màu mảnh `.sq-strip` bên dưới hiện đủ mọi hoạt động (xanh đúng, hồng sai, đỏ đang làm); trình đọc màn hình nghe "Đang hiện hoạt động a–b trong n. Đúng x, sai y, chưa làm z" (chữ `sqShown`, `sqTally` trong Chữ trên app).
-- **Không áp dụng:** bảng số câu trong đề thi thử / luyện tập (`A.rl.nav`): đó là bảng soát bài trước khi nộp, học viên cần thấy cùng lúc mọi câu chưa làm / đã đánh dấu, nên giữ hiện đủ (số nhỏ 30px, đề dài nhất xuống 2 dòng). Danh sách hoạt động trong trình soạn là danh sách dọc, không phải dãy số.
+- **Thi thử, Luyện tập cũng dùng kiểu này** (anh 30/12/2026: "làm gọn lại danh sách trang, anh nhớ đã có thiết kế dạng này ở bài học"; trước đó hiện đủ mọi số, hai dòng). Thành phần chung `ThanhGhim` (`next/man/nen/thanh-ghim.tsx`): một thẻ gồm hàng phần thi (tên, số câu đã làm) và một dòng số câu của phần đang mở, số viền đậm là câu đang đọc, tự đổi khi cuộn (`A.rl.soi`). Việc soát bài trước khi nộp vẫn còn: nút "Đã làm 11/50" mở bảng đủ mọi phần, mọi câu, bấm số là tới câu đó; phần có câu đánh dấu mang chấm vàng.
+- Điện thoại, màn thấp: hàng phần thi gộp vào nút tên phần, thanh chỉ còn một hàng.
+- **Không áp dụng:** danh sách hoạt động trong trình soạn là danh sách dọc, không phải dãy số.
 
 ## 27. Làm lại là luyện thêm; học viên chọn giữ hay thay kết quả (17/12/2026, anh: "làm lại cho vui thôi, làm xong hỏi học viên có muốn thay kết quả lần trước không")
 
@@ -457,7 +459,7 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 
 ## 42. Màn hai cột: hai bên luôn đi cùng nhau (22/12/2026, anh: "bên trái lệch bên phải", "tick dính bên trái khi kéo")
 - Cột đề bài (bài đọc, bài nghe, hình, lý thuyết) dính theo khi cuộn, cao tối đa gần một màn; bài dài thì cuộn riêng bên trong. Cột ngắn cũng dính, cao vừa nội dung.
-- Thanh số câu dính trên cột câu hỏi, không nằm chung hàng với bài đọc.
+- Thanh số câu luôn đứng yên khi cuộn, kể cả trên điện thoại (anh 30/12/2026: "kéo xuống không bị mất"). Thi thử: nằm trên cả hai cột, hai cột bắt đầu cùng một mép dưới thanh. Luyện tập bài Đọc: nằm trên cột câu hỏi. Khối đứng yên khác trong màn (bài đọc, thẻ Bài đọc / Câu hỏi, ô tự phát) đặt theo `--rl-top` + `--ghim`, không viết cứng số px. Tất cả phần đứng yên cộng lại không quá 1/3 màn. Kiểm: `scripts/ghim-test.js`.
 - Bấm "Đoạn 3" thì chỉ cột trái cuộn tới và sáng đoạn đó, cột phải đứng yên.
 - Màn hẹp (một cột): hai thẻ "Bài đọc" / "Câu hỏi" dính trên đầu, mỗi thẻ nhớ chỗ đang xem để quay lại đúng câu.
 - Dùng khung có sẵn: `.q-body.has-side` (bài học), `.exam` + `.dinh-tren.rl-col-p` + `.rl-col-q` (Luyện tập, Thi thử). Không đặt `overflow:hidden` ở thẻ bọc ngoài vì sẽ mất dính. Kiểm: `node scripts/ux-test.js`.

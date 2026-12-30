@@ -162,8 +162,10 @@ export class MayNhieuPhan extends May {
       },
     });
   }
+  /* Xem lại sau khi nộp: đổi phần thì ở nguyên chỗ xem lại, không văng về bảng điểm đầu trang */
   private veDau() {
     this.ve();
+    if (this.daNop && A.rl.dauPhan()) return;
     scrollTo({ top: 0 });
   }
   batDau = () => {
