@@ -651,6 +651,7 @@ export interface AppCu {
   datTieuDe(t: string): void; /* tiêu đề thẻ trình duyệt; khách vào từ Google thì giữ tiêu đề RULES.seo */
   khung: (o: HTMLElement, v: Man, hash: string, moi: boolean) => void;
   mauMucQt(icon: string): string; /* như mauMuc, cho menu trang quản trị và Cổng Mentor (DISPLAY.navMauQt) */
+  mauNgay(d: number): { backgroundColor: string; color: string } | undefined; /* ô ngày trong tuần đang chọn (DISPLAY.ngayMau), 0 là Chủ nhật */
   mauMuc(icon: string): string; /* màu biểu tượng mục menu (DISPLAY.navMau), '' là theo màu chữ */
   menuCua(hash: string): { trai: MucMenu[]; duoi: MucMenu[]; them: boolean };
   tryStops(): { href: string; ten: string; loi: string; re: RegExp }[];
