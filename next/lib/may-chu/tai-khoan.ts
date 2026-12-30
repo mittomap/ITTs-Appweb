@@ -41,6 +41,11 @@ async function mo(c: Db, o: TK, p: P): Promise<{ e?: TraLoi; moi?: Partial<TK> }
   if (dev && !biet && p.dv === '1' && p.vao !== '1' && o.device_codes.length >= 3) return { e: loi('dev') }; /* tối đa 3 thiết bị, như tk.gs tkOpen: chỉ lần đăng nhập tay mới đẩy thiết bị lâu không lưu bài nhất ra; app bản cũ (không gửi dv) không chen vào danh sách */
   return dev && !biet && (p.vao === '1' || o.device_codes.length < 3) ? { moi: { device_codes: [...o.device_codes, dev].slice(-3) } } : {};
 }
+/* Hỏi Mentor: học viên gửi kèm số đăng nhập và dấu mật khẩu. Trả id tài khoản, '' là sai, null là app bản cũ chưa gửi. Chỉ đọc: không thêm thiết bị, không dùng mật khẩu tạm */
+export async function xacMinh(c: Db, p: P): Promise<string | null> {
+  const phone = soDT(p.phone); if (!phone || !dauBam(p.pk)) return null;
+  const o = await tim(c, phone); return o && !(await mo(c, o, p)).e ? o.id : '';
+}
 const ghi = async (c: Db, o: TK) => { await c.query('update accounts set password_hash=$2, temp_password_hash=$3, device_codes=$4, owned_courses_text=$5, revision=$6, updated_at=$7 where id=$1',
   [o.id, o.password_hash, o.temp_password_hash, o.device_codes, o.owned_courses_text, o.revision, o.updated_at]); };
 export const ghiHoSo = async (c: Db, id: string, name: string, hs: HoSo) => { await c.query(`insert into profiles (id, registered_name, ${COT_HO_SO.join(', ')}, updated_at) values ($1,$2,$3,$4,$5,$6,$7,$8,now())

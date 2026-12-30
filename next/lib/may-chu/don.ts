@@ -20,9 +20,12 @@ const doi = async (c: Db, o: any, m: Record<string, unknown>) => { const k = Obj
 /* Món app gửi lên: [{ k, id, cid, name, exam, months, n, price }]. Thiếu (app bản cũ), sai dạng, hay cộng lại ít hơn số tiền của đơn thì ghi một món theo câu chữ what */
 const LOAI: Record<string, string> = { app: 'course', mod: 'module', mentorM: 'mentor', mentorS: 'mentor', grade: 'grading' };
 type Mon = { item_type: string; item_code: string; course_code: string; name: string; exam: string; months: number; quantity: number; price: number };
+/* Món Mentor (md:5 ngày, mw:2 tuần, mm:3 tháng): tên phải ghi rõ Mentor và số lượng, vì nhân viên đọc tên món mà xác nhận tiền. Tên trong admin không ghi thì thêm vào. Như ordTen ở order.gs */
+const DV: Record<string, string> = { md: 'ngày', mw: 'tuần', mm: 'tháng' };
+export const tenMon = (k: unknown, id: unknown, ten: string) => { const m = /^(md|mw|mm):(\d{1,3})$/.exec(String(id || '')), u = m && /^mentor[SM]$/.test(String(k)) ? m[2] + ' ' + DV[m[1]] : ''; return u && ten && !(/mentor/i.test(ten) && new RegExp('(^|\\D)' + u + '(\\s|$|[.,)])').test(ten)) ? `${ten} (Mentor ${u})` : ten; };
 export const cacMon = (p: P, total: number): Mon[] => {
   const nguyen = (v: unknown, max: number) => { const n = Number(v || 0); return Number.isInteger(n) && n >= 0 && n <= max ? n : -1; }, v = json(p.items, 12000);
-  const L: Mon[] = Array.isArray(v) && v.length <= 40 ? v.map((x: any) => ({ item_type: LOAI[x?.k] || '', item_code: chu(x?.id, 40), course_code: chu(x?.cid, 40), name: chu(x?.name, 160), exam: chu(x?.exam, 20), months: nguyen(x?.months, 240), quantity: nguyen(x?.n || 1, 1000), price: nguyen(x?.price, TOI_DA) })) : [];
+  const L: Mon[] = Array.isArray(v) && v.length <= 40 ? v.map((x: any) => ({ item_type: LOAI[x?.k] || '', item_code: chu(x?.id, 40), course_code: chu(x?.cid, 40), name: tenMon(x?.k, x?.id, chu(x?.name, 140)), exam: chu(x?.exam, 20), months: nguyen(x?.months, 240), quantity: nguyen(x?.n || 1, 1000), price: nguyen(x?.price, TOI_DA) })) : [];
   return L.length && L.every((x) => x.item_type && x.name && x.months >= 0 && x.quantity > 0 && x.price >= 0) && L.reduce((t, x) => t + x.price, 0) >= total ? L : [{ item_type: 'other', item_code: '', course_code: '', name: chu(p.what, 400), exam: '', months: 0, quantity: 1, price: total }];
 };
 export const ghiMon = (c: Db, id: string, L: Mon[]) => c.query('insert into order_items (order_id, sort_order, item_type, item_code, course_code, name, exam, months, quantity, price) select $1, (x.stt - 1)::int, item_type, item_code, course_code, name, exam, months, quantity, price from rows from (json_to_recordset($2::json) as (item_type text, item_code text, course_code text, name text, exam text, months int, quantity int, price bigint)) with ordinality x(item_type, item_code, course_code, name, exam, months, quantity, price, stt)', [id, JSON.stringify(L)]);
@@ -55,7 +58,7 @@ export async function don(p: P): Promise<TraLoi> {
       const o = await lay(c, id); if (o) return o.token_hash === h ? { ok: true, o: choHocVien(o) } : loi('id');
       if (!/^0\d{9}$/.test(phone) || !(total > 0) || total > TOI_DA) return loi('bad');
       if ((await c.query("select count(*)::int n from orders where buyer_phone = $1 and status = 'wait'", [phone])).rows[0].n >= 20) return loi('many');
-      const r = await c.query('insert into orders (code, token_hash, total_amount, transfer_note, buyer_name, buyer_phone, buyer_email, terms_agreed_at) values ($1,$2,$3,$4,$5,$6,$7,$8) on conflict do nothing returning *', [id, h, total, chu(p.ref, 40), chu(p.name, 80), phone, chu(p.email, 120), Number(p.dongY) > 0 ? new Date() : null]);
+      const r = await c.query('insert into orders (code, token_hash, total_amount, transfer_note, buyer_name, buyer_phone, buyer_email, terms_agreed_at, account_id) values ($1,$2,$3,$4,$5,$6,$7,$8,(select id from accounts where login_phone = $9)) on conflict do nothing returning *', [id, h, total, chu(p.ref, 40), chu(p.name, 80), phone, chu(p.email, 120), Number(p.dongY) > 0 ? new Date() : null, String(p.acc || '').replace(/\D/g, '')]); /* account_id: tài khoản đang đăng nhập lúc đặt, có thể khác số người mua */
       if (!r.rows[0]) return loi('id'); const d = so(r.rows[0]); await ghiMon(c, d.id, cacMon(p, total)); await ghiTien(c, d); return { ok: true, o: choHocVien(d) };
     });
   }
@@ -63,6 +66,7 @@ export async function don(p: P): Promise<TraLoi> {
   return giaoDich('', async (c) => {
     let o = await lay(c, id); if (!o || o.token_hash !== h) return loi('id');
     if (act === 'drop' && o.status === 'wait') o = await doi(c, o, { status: 'off', processed_at: new Date(), processed_by: DOI }), await ghiTien(c, o);
+    if (act === 'get' && o.status === 'paid' && !o.opened_at) o = await doi(c, o, { opened_at: new Date() }); /* app thấy đơn đã nhận tiền là mở gói từ hôm nay: máy chủ tính hạn Mentor từ cùng ngày đó */
     /* Lần hai: học viên báo đã chuyển nốt phần còn thiếu */
     if (act === 'said' && o.status === 'wait' && (!o.payment_reported_at || (o.underpaid_at && o.payment_reported_at <= o.underpaid_at))) o = await doi(c, o, { payment_reported_at: new Date() });
     return { ok: true, o: choHocVien(o) };
@@ -82,6 +86,6 @@ async function quanTri(c: Db, act: string, p: P): Promise<TraLoi> {
   else if (act === 'refund') { /* bấm hai lần không cộng hai lần */
     if (o.status !== 'off') return loi('bad'); const g = o.received_amount || (o.refunded_amount ? 0 : tien(p.got ?? 0)); if (!g && o.refunded_amount) return { ok: true, o: choAdmin(o) }; if (g <= 0) return loi('bad');
     m = { refunded_amount: o.refunded_amount + g, refunded_at: now, refunded_by: by, received_amount: 0 }; hoan = g;
-  } else m = { status: 'wait', processed_at: null, processed_by: '', cancel_reason: '' };
+  } else m = { status: 'wait', opened_at: null, processed_at: null, processed_by: '', cancel_reason: '' };
   const n = await doi(c, o, m); await ghiTien(c, n, hoan); return { ok: true, o: choAdmin(n) };
 }

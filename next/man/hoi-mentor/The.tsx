@@ -95,7 +95,7 @@ function ChuaCoGoi({ m, R }: { m: MayMentor; R: Quyen }) {
         tour="mq-main"
         mood="think"
         ten={T('hanTitle', { n: R.left })}
-        phu={A.units().length ? T('hanText', { han: A.MENTOR_VALID }) : T('hanText0')}
+        phu={A.units().length ? T(R.thang ? 'hanTextM' : 'hanText', { han: A.MENTOR_VALID }) : T('hanText0')}
         nut={
           A.units().length ? (
             <button className="btn b-r" data-shop="app">

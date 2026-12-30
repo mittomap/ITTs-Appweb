@@ -28,18 +28,20 @@ export async function nhap(f: TepXuat): Promise<{ tab: string; sheet: number; pg
   if (!f?.tab || !f.prop) khongDuCho('File không đúng dạng xuatDuLieu tạo ra');
   return giaoDich('nhap', async (c) => {
     for (const b of new Set(Object.values(BANG))) if ((await c.query(`select 1 from ${b} limit 1`)).rows[0]) khongDuCho(`Bảng ${b} đã có dữ liệu. Chỉ nhập vào database mới tạo bảng, chưa ai dùng.`);
+    const tk = new Map<string, string>(); /* số đăng nhập → id: Sheet ghi số ở trường acc, database nối bằng id */
+    const noi = (o: any) => { const { acc, ...x } = o, id = tk.get(acc); return id ? { ...x, acc: id } : x; };
     for (const o of doc(f, 'Tai khoan')) {
       const data = o._r.slice(6).map((x: unknown) => String(x ?? '').replace(/^~/, '')).join('') || '{}'; try { JSON.parse(data); } catch { khongDuCho(`tài khoản đuôi ${String(o.phone).slice(-3)}: dữ liệu học không đọc được`); }
       const t = await tachHoSo(await bung(data));
       const id = (await c.query('insert into accounts (login_phone, password_hash, temp_password_hash, device_codes, owned_courses_text, revision, created_at, updated_at) values ($1,$2,$3,$4,$5,$6,$7,$8) returning id',
         [o.phone, await bamMatKhau(o.h), o.tmp && so(o.reset) > Date.now() - 864e5 ? await bamMatKhau(o.tmp) : '', o.devs || [], String(o._r[4] || '').replace(/^'/, ''), so(o.rev), luc(o.at), luc(o.up) || luc(o.at)])).rows[0].id;
-      await ghiHoc(c, id, t.data); await ghiHoSo(c, id, o.name || '', t.hs);
+      tk.set(o.phone, id); await ghiHoc(c, id, t.data); await ghiHoSo(c, id, o.name || '', t.hs);
       for (const g of o.cap || []) await cap(c, id, o.phone, g);
     }
     for (const r of f.tab['Cap cho tai khoan moi'] || []) { const p = String(r[0]).replace(/\D/g, ''); for (const g of JSON.parse(String(r[2] || '[]'))) await cap(c, null, p, g); }
     for (const o of doc(f, 'Don hang')) {
-      const d = soDon((await c.query('insert into orders (code, token_hash, status, total_amount, transfer_note, buyer_name, buyer_phone, buyer_email, received_amount, cancel_reason, refunded_amount, refunded_by, processed_by, created_at, payment_reported_at, underpaid_at, processed_at, refunded_at, terms_agreed_at) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19) returning *',
-      [o.id, o.h, o.st, o.total, o.ref || '', o.name || '', o.phone, o.email || '', so(o.got), o.why || '', so(o.refd), o.refBy || '', o.by || '', luc(o.at), luc(o.said), luc(o.lackAt), luc(o.doneAt), luc(o.refAt), luc(o.dongY)])).rows[0]);
+      const d = soDon((await c.query('insert into orders (code, token_hash, status, total_amount, transfer_note, buyer_name, buyer_phone, buyer_email, received_amount, cancel_reason, refunded_amount, refunded_by, processed_by, created_at, payment_reported_at, underpaid_at, processed_at, refunded_at, terms_agreed_at, opened_at, account_id) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21) returning *',
+      [o.id, o.h, o.st, o.total, o.ref || '', o.name || '', o.phone, o.email || '', so(o.got), o.why || '', so(o.refd), o.refBy || '', o.by || '', luc(o.at), luc(o.said), luc(o.lackAt), luc(o.doneAt), luc(o.refAt), luc(o.dongY), luc(o.openAt), tk.get(o.acc) || null])).rows[0]);
       await ghiMon(c, d.id, cacMon({ what: o.what || '', items: o.items ? JSON.stringify(o.items) : '' }, d.total_amount)); if (d.refunded_amount) await ghiTien(c, d, d.refunded_amount); await ghiTien(c, d);
     }
     for (const { _r, owner, ...o } of doc(f, 'Dang ky thi')) await c.query('insert into exam_registrations (code, learner_key, exam, status, id_number_encrypted, data, created_at, updated_at) values ($1,$2,$3,$4,$5,$6,$7,$8)', [o.id, owner, o.exam, o.status, maHoa(String(o.info.idNo || ''), 'thi:' + o.id), sach({ ...o, info: { ...o.info, idNo: '' } }), luc(o.at), luc(o.upd) || luc(o.at)]);
@@ -48,9 +50,9 @@ export async function nhap(f: TepXuat): Promise<{ tab: string; sheet: number; pg
     let moCoi = 0; for (const r of f.tab['Bai nop anh'] || []) { const m = /^(.+)-(\d)$/.exec(String(r[0])); if (!m || !bai.has(m[1])) { moCoi++; continue; } await c.query('update homework set images[$2::int + 1] = $3::bytea where code = $1', [m[1], +m[2], Buffer.from(r.slice(1).map((x) => String(x ?? '').slice(1)).join(''), 'base64')]); }
     for (const o of doc(f, 'Tro ly chua biet')) await c.query('insert into assistant_misses (code, question, miss_type, answer, learner_type, page, ask_count, last_asked_at) values ($1,$2,$3,$4,$5,$6,$7,$8)', [o.id, o.q, o.why, o.a || '', o.who || '', o.page || '', so(o.n) || 1, luc(o.at)]);
     for (const o of doc(f, 'Phan anh')) await c.query('insert into content_reports (code, status, data, created_at) values ($1,$2,$3,$4)', [o.id, o.status, sach(o), luc(o.at)]);
-    for (const o of doc(f, 'Mentor hang cho')) await c.query('insert into mentor_sessions (code, session_date, learner_key, status, room_code, data, created_at) values ($1,$2,$3,$4,$5,$6,$7)', [o.id, o.day, o.owner, o.status, o.room || '', sach(o), luc(o.at)]);
-    for (const o of doc(f, 'Mentor cau hoi')) await c.query('insert into mentor_questions (code, learner_key, status, data, created_at) values ($1,$2,$3,$4,$5)', [o.id, o.owner, o.status, sach(o), luc(o.at)]);
-    for (const o of doc(f, 'Mentor cong bu')) await c.query(CONG_BU, [o.id, o.owner, o.entry || '', sach(o), luc(o.at) && so(o.at)]);
+    for (const o of doc(f, 'Mentor hang cho')) await c.query('insert into mentor_sessions (code, session_date, learner_key, status, room_code, data, created_at, account_id) values ($1,$2,$3,$4,$5,$6,$7,$8)', [o.id, o.day, o.owner, o.status, o.room || '', sach(noi(o)), luc(o.at), tk.get(o.acc) || null]);
+    for (const o of doc(f, 'Mentor cau hoi')) await c.query('insert into mentor_questions (code, learner_key, status, data, created_at, account_id) values ($1,$2,$3,$4,$5,$6)', [o.id, o.owner, o.status, sach(noi(o)), luc(o.at), tk.get(o.acc) || null]);
+    for (const o of doc(f, 'Mentor cong bu')) await c.query(CONG_BU, [o.id, o.owner, o.entry || '', sach(noi(o)), luc(o.at) && so(o.at), tk.get(o.acc) || null]);
     for (const o of doc(f, 'Mentor su co')) await c.query('insert into mentor_issues (code, status, data, created_at) values ($1,$2,$3,$4)', [o.id, o.st, sach(o), luc(o.at)]);
     const cai = new Map(Object.entries(f.prop).filter(([, v]) => v)); await ghiKho(c, cai.keys(), cai);
     const ra = []; for (const [tab, b] of Object.entries(BANG)) ra.push({ tab, sheet: doc2(f, tab), pg: (await c.query(`select count(*)::int n from ${b}${LOC[tab] || ''}`)).rows[0].n });

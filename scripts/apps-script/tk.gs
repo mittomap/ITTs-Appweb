@@ -31,7 +31,7 @@ function tkFind(phone) {
   o._row = f.getRow(); o.what = String(r[4] || ''); o._data = r.slice(TK_COL).map(function (x) { return String(x).replace(/^~/, ''); }).join(''); return o;
 }
 function tkSave(o, data) {
-  var sh = tkSheet(), meta = { phone: o.phone, name: o.name, h: o.h, at: o.at, up: o.up, rev: o.rev, reset: o.reset || 0, tmp: o.tmp || '', tam: o.tam || 0, devs: o.devs || [], cap: o.cap || [] }, cells = [];
+  var sh = tkSheet(), meta = { phone: o.phone, name: o.name, h: o.h, at: o.at, up: o.up, rev: o.rev, reset: o.reset || 0, tmp: o.tmp || '', tam: o.tam || 0, devs: o.devs || [], cap: o.cap || [], mt: o.mt || { d: [], f: 0 } /* ngày Mentor đã dùng, câu hỏi thử đã gửi: chỉ mentor.gs mqDung ghi */ }, cells = [];
   /* Dấu ~ đầu ô: Sheet không hiểu nhầm thành công thức hay số */
   for (var i = 0; i < TK_MAX; i++) { var s = data.slice(i * TK_CUT, (i + 1) * TK_CUT); cells.push(s ? '~' + s : ''); }
   var row = ['ĐT ' + o.phone, mqTxt(o.name), mqTime(o.at), mqTime(o.up), mqTxt(o.what || ''), JSON.stringify(meta)].concat(cells);

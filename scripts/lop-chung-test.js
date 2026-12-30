@@ -25,6 +25,6 @@ for (const f of ['scripts/khung.js', 'next/thanh-phan/goi.tsx', 'scripts/guidebo
   if (!L.length || L.some((x) => !x.endsWith('family=Plus+Jakarta+Sans:wght@400;500;700;800'))) sai.push(`${f}: link tải phông phải là Plus Jakarta Sans nét 400;500;700;800`);
 }
 if (!/\*\{[^}]*word-spacing:\.07em/.test(doc('src/css/app.css'))) sai.push('app.css mất phần nới dấu cách của Plus Jakarta Sans');
-for (const d of ['src/js', 'src/js/views', 'src/css', 'src/admin', 'next/thanh-phan']) for (const f of fs.readdirSync(path.join(G, d))) if (/\.(js|css|tsx)$/.test(f) && /lexend/i.test(doc(d + '/' + f))) sai.push(`${d}/${f}: còn phông cũ Lexend`);
+for (const d of ['src/js', 'src/js/views', 'src/css', 'src/admin', 'next/thanh-phan', 'next/man/mentor']) for (const f of fs.readdirSync(path.join(G, d))) if (/\.(js|css|tsx?)$/.test(f) && /lexend/i.test(doc(d + '/' + f))) sai.push(`${d}/${f}: còn phông cũ Lexend`);
 if (css.length < 1e5) sai.push('không đọc được app.css');
 sai.forEach((x) => console.log('FAIL', x)); if (sai.length) process.exit(1); console.log('ok tên lớp chung');
