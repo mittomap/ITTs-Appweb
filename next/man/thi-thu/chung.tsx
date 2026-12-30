@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { A, type DeThi } from '../nen/app';
+import { A, chu, type DeThi } from '../nen/app';
 import { Be, Icon } from '../nen/chung';
 import { Html } from '../nen/html';
 import { BuocThi, GioLam, ONghe, ThanhDe, cot } from '../nen/lam-bai';
@@ -15,7 +15,7 @@ export function ThanhThi({
   nay,
   cachLam,
   con,
-  giua,
+  tong,
 }: {
   M: May;
   T: DeThi;
@@ -24,7 +24,7 @@ export function ThanhThi({
   nay: number;
   cachLam?: string; /* mã hướng dẫn cách làm phần đang mở (A.examHowOf) */
   con?: () => number;
-  giua?: ReactNode;
+  tong?: number; /* giây của cả phần, để vẽ vòng giờ */
 }) {
   const xong = nay >= ten.length,
     dang = nay >= 0 && !xong;
@@ -40,7 +40,7 @@ export function ThanhThi({
     >
       <BuocThi ten={ten} nay={nay} />
       {dang && cachLam && A.hintBtn ? <Html h={A.hintBtn(cachLam)} /> : null}
-      {dang && con ? <GioLam M={M} con={con} thap={120} /> : xong ? <span className="tag t-grn">Đã nộp bài</span> : giua}
+      {dang && con ? <GioLam M={M} con={con} thap={120} tong={tong} chu={chu('mkConLai', 'còn lại phần {ten}').replace('{ten}', ten[nay])} /> : xong ? <span className="tag t-grn">Đã nộp bài</span> : null}
     </ThanhDe>
   );
 }
