@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 048c44369fecb35b */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 83319b7252f42cf7 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -3868,7 +3868,7 @@
         }
       ),
       /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { id: "gx-mo-info", "aria-live": "polite", children: P ? /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "gx-moi flex justify-between gap-3 items-start mt-1", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "[&>p:not(.camp-l)]:inline [&>p]:mr-1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "[&>p]:inline [&>p]:mr-1", children: [
           /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { children: A.endLine(ex, m, gon3 && R0 ? A.moHet(R0, m, A.UI_TEXT.gxMoEnd, A.UI_TEXT.gxMoEndT) : U("gxMoEnd", "Học tới {ngay}.", { kythi: ex, ngay: A.moEnd(m).toLocaleDateString("vi-VN") })) }),
           /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("p", { className: "gx-fit", children: [
             gm && !gon3 ? A.moFit(m, N || { gm }) : null,

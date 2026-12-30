@@ -266,7 +266,7 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, phu, R: R0 }: { ex: str
       <div id="gx-mo-info" aria-live="polite">
         {P ? (
           <div className="gx-moi flex justify-between gap-3 items-start mt-1">
-            <div className="[&>p:not(.camp-l)]:inline [&>p]:mr-1">
+            <div className="[&>p]:inline [&>p]:mr-1">
               {/* tháng lịch, như hạn thật khi mua (checkout.js) */}
               <p>{A.endLine(ex, m, gon && R0 ? A.moHet(R0, m, A.UI_TEXT!.gxMoEnd, A.UI_TEXT!.gxMoEndT) : U('gxMoEnd', 'Học tới {ngay}.', { kythi: ex, ngay: A.moEnd(m).toLocaleDateString('vi-VN') }))}</p>
               <p className="gx-fit">

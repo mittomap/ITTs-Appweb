@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 1ac5197c899ba2e0 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 5be292d91fb8b484 */
 *,
 ::before,
 ::after {
@@ -5544,6 +5544,9 @@
 .\[\&\>p\]\:mr-1 > p {
   margin-right: 4px;
 }
+.\[\&\>p\]\:inline > p {
+  display: inline;
+}
 .\[\&\>p\]\:flex-\[1_1_320px\] > p {
   flex: 1 1 320px;
 }
@@ -5552,9 +5555,6 @@
 }
 .\[\&\>p\]\:text-ink2 > p {
   color: var(--ink2);
-}
-.\[\&\>p\:not\(\.camp-l\)\]\:inline > p:not(.camp-l) {
-  display: inline;
 }
 .\[\&\>section\]\:self-stretch > section {
   align-self: stretch;

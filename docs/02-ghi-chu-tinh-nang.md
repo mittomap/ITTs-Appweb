@@ -1883,5 +1883,5 @@ Anh yêu cầu gắn chân trang của web giới thiệu vào mọi trang con (
 - Trang Học phí của khách: tên trang nhỏ lại, câu phụ cùng hàng; giá chỉ ghi ở dòng Tổng cộng (có thêm Mentor mới ghi riêng giá gói app); "Học phí gồm" xuống hàng dưới thẻ khi đang có thanh chọn tháng; bỏ nhãn kỳ thi trùng với ô "Bạn thi gì?".
 - Dòng chữ đỏ mời nhắn Zalo đổi thành nút `btn b-zalo` (chữ: `gAsk`, sửa ở Chữ trên app). Thẻ Học phí ở kết quả tư vấn không còn nút Zalo thứ hai khi đang tắt mua.
 - Mục chọn thêm Mentor: chưa tích thì chưa hiện thanh số ngày.
-- Thẻ Mentor và Giáo viên 1-1: ô chọn nhóm cùng hàng tiêu đề, các ô chủ đề thấp hơn. Web dùng cùng cách bày.
+- Thẻ Mentor và Giáo viên 1-1: câu giới thiệu đứng cùng hàng tiêu đề, số buổi nên học đứng cạnh tên chủ đề, các ô chủ đề thấp hơn. Web dùng cùng cách bày.
 - Đo: `node scripts/can-doi-test.js the-gia`. Luật: docs/10 mục 66 luật 9.
