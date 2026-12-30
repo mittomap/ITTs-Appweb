@@ -280,13 +280,16 @@ function Nghe({ M }: P) {
             dang={M.dangNghe}
             xem={(g) => {
               const da = !!D.played[g],
-                dang = M.dangNghe === g;
+                dang = M.dangNghe === g,
+                nua = M.ngheDo(String(g));
               return {
-                khoa: da /* phòng thi phát một mạch: đang phát thì không dừng được, lỡ tay bấm cũng không mất lượt */,
-                xong: da,
+                khoa: da && !nua /* phòng thi phát một mạch: đang phát thì không dừng được, lỡ tay bấm cũng không mất lượt */,
+                xong: da && !nua,
                 chu: dang
                   ? chu("mkNgheDang", "Đang phát, bạn nghe kỹ nhé")
-                  : da
+                  : nua
+                    ? A.uiTx("tsCut")
+                    : da
                     ? chu("mkNgheXong", "Bạn đã nghe đoạn này")
                     : chu("mkNgheBam", "Bấm để nghe. Đoạn này chỉ phát một lần."),
               };

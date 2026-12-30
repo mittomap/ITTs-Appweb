@@ -123,6 +123,7 @@ node scripts/bam-test.js           # khi sửa màn học, nút, hộp thoại: 
 node scripts/cuon-test.js          # khung cao hơn màn hình vẫn đọc hết, có dấu báo, không che câu: 28 màn, 7 cỡ (~1 phút; smoke-test tự gọi; ANH=/thư/mục để chụp mọi màn)
 node scripts/ghim-test.js          # thanh phần thi, số câu đứng yên khi cuộn: mọi phần của đề VSTEP, APTIS, Luyện tập, 5 cỡ màn (~1 phút; smoke-test tự gọi)
 node scripts/khung-de-test.js      # khung màn làm đề (docs/10 mục 70): cột trái, bảng nghe theo câu đang đọc, chân thẻ, hai mép thẳng; VSTEP, APTIS, Luyện tập, 4 cỡ (~40 giây; smoke-test tự gọi)
+node scripts/nghe-do-test.js      # Thi thử: đang nghe mà tải lại trang, mất mạng thì nghe tiếp từ chỗ dở, không mất lượt, không nghe lại từ đầu (~20 giây; smoke-test tự gọi)
 node scripts/can-doi-test.js       # bố cục có trục, có khuôn (docs/10 mục 66): lệch trục, nhãn xa nút, thẻ rỗng, trộn canh lề; mọi màn, 2 cỡ (~1 phút; smoke-test tự gọi; ANH=/thư/mục chụp chỗ sai)
 node scripts/ngat-dong-test.js     # chữ xuống dòng: rớt lẻ, gãy cụm, xuống sớm, tràn; mọi màn, 4 cỡ (~2 phút; smoke-test tự gọi; GHI=file.json: ghi mọi chỗ)
 node scripts/ux-test.js            # việc chính ở màn đầu, không trang cụt, không mất bài dở (~20 giây; smoke-test tự gọi)
