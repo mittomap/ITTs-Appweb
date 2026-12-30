@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { A, chu, type DeThi } from '../nen/app';
-import { DauTrang, Icon, MoDau } from '../nen/chung';
+import { DauTrang, Icon } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
 import { NhomDe, NutSoSai, TabKho, TamKhoa, TheDe, diemCao, moKho } from '../luyen-tap/the-de';
@@ -72,10 +72,16 @@ function ThiThu({ ky, thieu }: { ky: string; thieu?: string }) {
       ds.filter((T) => T.src !== 'olms'),
       ky,
     );
-  /* Mở đầu: đúng một đề nên làm trước (đang thi dở, không thì đề đầu chưa làm của mục tiêu) */
+  /* Không có khối mở đầu (anh 30/12/2026: "bỏ phần tab tiêu đề này"): đề đang thi dở đứng đầu danh sách, không dở đề nào thì đề đầu chưa làm mang nhãn nhỏ Nên làm trước */
   const lam = [...giuDe, ...conDe, ...G.flatMap((g) => g.list)].filter((T) => A.guestCan('m', T.id)),
-    moi = lam.find((T) => dangO(T) >= 0) || lam.find((T) => diemCao(T.id, true) < 0) || lam[0],
-    dang = !!moi && dangO(moi) >= 0;
+    dangDo = lam.filter((T) => dangO(T) >= 0),
+    nen = dangDo.length || lam.length < 2 ? undefined : lam.find((T) => diemCao(T.id, true) < 0),
+    dau = dangDo[0] || nen;
+  /* it: số đề hiện sẵn; đề nên làm trước nằm sau nút Xem đủ thì kéo lên đầu nhóm */
+  const xep = (L: DeThi[], it = L.length) => {
+    const len = L.filter((T) => dangDo.includes(T) || (T === nen && L.indexOf(T) >= it));
+    return len.length ? [...len, ...L.filter((T) => !len.includes(T))] : L;
+  };
   /* Mỗi nhóm hiện vài đề đầu, bấm Xem đủ để mở hết: nhóm trọn vẹn là nhóm chính nên hiện nhiều hơn */
   const hep = matchMedia('(max-width: 700px)').matches;
   const the = (T: DeThi) => {
@@ -97,6 +103,7 @@ function ThiThu({ ky, thieu }: { ky: string; thieu?: string }) {
         }
         loai={A.testKinds(phan(T).map((x) => x.k))}
         dang={o >= 0}
+        goi={T === nen}
         tt={o >= 0 ? t('tcGoing') : A.testBest(b)}
         ten={T.title}
         ta={T.theme ? t('tcTheme', { chude: T.theme }) : ''}
@@ -122,7 +129,7 @@ function ThiThu({ ky, thieu }: { ky: string; thieu?: string }) {
         ten={ten}
         phu=""
         moTa={moTa}
-        ds={L}
+        ds={xep(L, it)}
         hien={het ? undefined : it}
         the={the}
         them={
@@ -135,25 +142,13 @@ function ThiThu({ ky, thieu }: { ky: string; thieu?: string }) {
       />
     ) : null;
   };
+  /* Đề cần làm tiếp nằm ở nhóm sau thì nhóm đó lên trước, khỏi phải kéo xuống tìm */
+  const conTruoc = !!dau && conDe.includes(dau),
+    nhomCon = nhomOlms('con', t('mkCon'), t('mkConS'), conDe, 3);
   return (
     <>
       <TabKho loai="m" ky={ky} thieu={thieu} />
-      {moi ? (
-        <MoDau
-          mood="think"
-          tren={t(dang ? 'hzTestGo' : 'hzTestK')}
-          ten={moi.title}
-          phu={[A.testKinds(phan(moi).map((x) => x.k)), moi.secs ? t('tcMins', { phut: phut(moi) }) : t('tcFull')].join(' · ')}
-          nut={
-            <a className="btn b-r" href={A.url.mock(moi.id)}>
-              {t(dang ? 'mixGo' : 'tcMock') + ' '}
-              <Icon ve="next" s={18} />
-            </a>
-          }
-        />
-      ) : (
-        <DauTrang ten={`Thi thử ${ky}`} phu={ds.length || tam ? undefined : chu('fmtNoteToeic', '')} />
-      )}
+      {ds.length ? null : <DauTrang ten={`Thi thử ${ky}`} phu={tam ? undefined : chu('fmtNoteToeic', '')} />}
       {tam ? <TamKhoa ky={ky} /> : ds.length ? <Html h={A.testNote(ky)} /> : null}
       <CauTrucDe key={ky} ky={ky} />
       {ds.length ? (
@@ -163,10 +158,11 @@ function ThiThu({ ky, thieu }: { ky: string; thieu?: string }) {
             <NutSoSai loai="m" ky={ky} tour="wrongbook" />
           </div>
           <div className={'grp-flow flex flex-wrap gap-y-6 gap-x-4 items-stretch' + (!olms.length && G.every((g) => g.list.length < 2) ? ' g1' : '')}>
+            {conTruoc ? nhomCon : null}
             {nhomOlms('giu', t('mkGiu'), t('mkGiuS'), giuDe, hep ? 4 : 9)}
-            {nhomOlms('con', t('mkCon'), t('mkConS'), conDe, 3)}
+            {conTruoc ? null : nhomCon}
             {G.map((g) => (
-              <NhomDe key={g.id} loai="m" ky={ky} ten={g.title} phu={g.sub} ds={g.list} the={the} />
+              <NhomDe key={g.id} loai="m" ky={ky} ten={g.title} phu={g.sub} ds={xep(g.list)} the={the} />
             ))}
           </div>
           <p className="muted mk-note text-13">
