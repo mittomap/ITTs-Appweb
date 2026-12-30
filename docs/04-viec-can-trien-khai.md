@@ -67,13 +67,13 @@ Anh dặn 28/12/2026: "nhớ lưu lại chỗ này để khi có đủ khung ch�
 |---|---|---|---|---|---|
 | VSTEP | A1 lên A2 | Bình thường | Đủ 36 bài | 36 | 108 |
 | VSTEP | A1 lên A2 | Nhanh | Đủ 24 bài | 24 | 96 |
-| VSTEP | A1 lên A2 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
+| VSTEP | A1 lên A2 | Cấp tốc | Đủ 12 bài | 12 | 60 |
 | VSTEP | A2 lên B1 | Bình thường | Đủ 36 bài | 36 | 108 |
 | VSTEP | A2 lên B1 | Nhanh | Đủ 27 bài | 27 | 108 |
-| VSTEP | A2 lên B1 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
+| VSTEP | A2 lên B1 | Cấp tốc | Đủ 12 bài | 12 | 60 |
 | VSTEP | B1 lên B2 | Bình thường | Đủ 36 bài | 36 | 108 |
 | VSTEP | B1 lên B2 | Nhanh | Đủ 30 bài | 30 | 120 |
-| VSTEP | B1 lên B2 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
+| VSTEP | B1 lên B2 | Cấp tốc | Đủ 15 bài | 15 | 75 |
 | APTIS | A1 lên A2 | Bình thường | Đủ 36 bài | 36 | 108 |
 | APTIS | A1 lên A2 | Nhanh | Đủ 24 bài | 24 | 96 |
 | APTIS | A1 lên A2 | Cấp tốc | Đủ 12 bài | 12 | 60 |
