@@ -5,7 +5,9 @@
 
 /* ================= Nhóm bảng ================= */
 /* Phiên bản cấu trúc đang chạy trên database thật ở Vercel. Lần đồng bộ nào có file next/bang/ mới thì đổi số này rồi chạy npm run so-do: cột của file mới hơn được đánh dấu "Vercel chưa có" */
-export const TREN_VERCEL = 18;
+export const TREN_VERCEL = 21;
+/* Lần đồng bộ gần nhất: từ bản nào, ngày nào. Trang sơ đồ kể và tô vàng các cột vừa thêm từ sau bản này; đổi cùng lúc với TREN_VERCEL */
+export const LAN_CUOI = { tu: 18, ngay: '31/12/2026', them: ['orders.status có thêm trạng thái revoked (trung tâm thu hồi gói)'] };
 export const NHOM = [
   { id: 'kho', ten: 'Kho bài học', mo: 'Khóa, bài học, từng câu hỏi trong bài', bang: ['courses', 'lessons', 'lesson_parts', 'questions', 'orphan_lessons'] },
   { id: 'de', ten: 'Kho đề từng kỳ thi', mo: 'Đề Luyện tập, đề Thi thử. Mỗi kỳ thi một bảng đề, một bảng câu hỏi', bang: ['vstep_tests', 'vstep_questions', 'aptis_tests', 'aptis_questions', 'toeic_tests', 'toeic_questions'] },
