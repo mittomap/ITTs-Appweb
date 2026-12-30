@@ -203,6 +203,7 @@
   /* Đưa thanh phần thi về ngay dưới thanh đầu bài: đầu phần vừa mở nằm trên cùng */
   rl.dauPhan = () => { const g = document.querySelector('.mk-ghim'), b = document.querySelector('.exam-bar'); if (!g || !g.parentElement) return false; toi = null; scrollTo({ top: scrollY + g.parentElement.getBoundingClientRect().top - (b ? b.getBoundingClientRect().height : 0) }); return true; };
   ['wheel', 'touchmove'].forEach((ev) => addEventListener(ev, () => { toi = null; }, { passive: true }));
+  addEventListener('pointerdown', (e) => { if (!(e.target.closest && e.target.closest('.mk-ghim'))) toi = null; }, { passive: true }); /* kéo thanh cuộn bằng chuột */
   addEventListener('keydown', (e) => { if (/^(Arrow|Page|Home|End| |Tab)/.test(e.key)) toi = null; });
   A.rlTop = topVar; /* màn học gọi ngay khi vẽ xong: gói màn tải chậm thì mốc 60ms bên dưới chạy trước khi có thanh đầu bài */
   ['scroll', 'resize'].forEach((ev) => addEventListener(ev, () => { if (!raf) raf = requestAnimationFrame(topVar); }, { passive: true }));

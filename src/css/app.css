@@ -1568,7 +1568,9 @@ html.itts-pv #adm-fab{display:none!important}
 .mk-ghim .mk-nav>[hidden]{display:none!important}
 .lesson .mk-ghim button.mk-q.mk-q.mk-q{flex:none;min-width:32px;height:32px;padding:0 6px;border-radius:9px;border-width:1.5px;font-size:13px;font-weight:700}
 .mk-ghim .mk-day .sq-more{flex:none;width:32px;height:32px}
-.mk-ghim button.mk-q[aria-current=step]:not(.fl){box-shadow:none;border-color:var(--ink);color:var(--ink)}.mk-ghim button.mk-q.fl[aria-current=step]{box-shadow:inset 0 0 0 1.5px var(--amb)}
+.lesson .mk-ghim button.mk-q.mk-q.fl{position:relative;box-shadow:none}.lesson .mk-ghim button.mk-q.mk-q.fl:not([aria-current=step]):not(.ok):not(.on){border-color:var(--line2);color:var(--ink)}
+.mk-ghim button.mk-q.fl::after{content:'';position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:#F5A524} /* đã đánh dấu: chấm vàng ở góc như thẻ phần, để viền đậm chỉ có một nghĩa là câu đang đọc */
+.lesson .mk-ghim button.mk-q.mk-q[aria-current=step]{box-shadow:none;border-color:var(--ink);color:var(--ink)}
 .mk-ghim .sq-strip i{height:4px}
 .mk-soat{position:absolute;left:0;right:0;top:calc(100% - 4px);z-index:2;display:flex;flex-wrap:wrap;align-content:flex-start;gap:14px 28px;padding:16px;max-height:calc(100vh * var(--vf, 1) - var(--rl-top,60px) - 130px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 14px 34px rgba(18,21,28,.16)}
 .mk-soat>.rl-leg{flex-basis:100%}
@@ -1580,6 +1582,7 @@ html.itts-pv #adm-fab{display:none!important}
 .rl-leg i.mk-q.good,.rl-leg i.mk-q.ok{border:1px solid var(--grn)}.rl-leg i.mk-q.some{border:1px solid #F5C26B}.rl-leg i.mk-q.bad{border:1px solid var(--bad)}
 .mk-q.fl{border-color:var(--amb);box-shadow:inset 0 0 0 1px var(--amb);color:var(--amb)}
 .mk-q.ok.fl{color:var(--grnI)}
+.mk-ghim .rl-leg i.mk-q.fl{width:9px;height:9px;border:0;border-radius:50%;background:#F5A524;box-shadow:none}
 .mk-q.fl.cur{box-shadow:inset 0 0 0 1px var(--amb),inset 0 -3px 0 var(--ink)}
 .mk-q.good{background:var(--grnT);border-color:transparent;color:var(--grnI)}
 .mk-q.some{background:var(--ambT);border-color:transparent;color:var(--amb)}
@@ -4055,14 +4058,15 @@ span.vt-cover,span.vt-hd{display:grid;place-items:center;font-size:56px;backgrou
 /* Thanh phần thi trên điện thoại, màn thấp: một hàng. Nút tên phần (bấm mở bảng đủ mọi phần, mọi câu), cạnh là dãy số trượt theo câu đang đọc */
 @media (max-width:759px),(max-height:520px){
   .mk-gk{grid-template-columns:auto minmax(0,1fr);gap:8px;padding:5px 8px}.mk-ghim{padding:6px 0;margin:-6px 0}
-  .mk-ghim.nhieu:not(.khong-so) .mk-tabs{display:none}.mk-ghim.nhieu .mk-day{grid-column:auto}.mk-ghim .mk-tong{order:-2;height:44px;max-width:44vw}
+  .mk-ghim.nhieu:not(.khong-so) .mk-tabs{display:none}.mk-ghim.nhieu .mk-day{grid-column:auto}.mk-ghim .mk-tong{order:-2;height:44px;max-width:32vw;padding:0 8px;gap:5px}
   .mk-ghim.nhieu .mk-tong b,.mk-ghim.nhieu .mk-tong .mk-t3{display:block}.mk-ghim.nhieu .mk-tong b{overflow:hidden;text-overflow:ellipsis}.mk-ghim.nhieu .mk-t1,.mk-ghim.nhieu .mk-t2,.mk-t1{display:none}
   .mk-ghim .mk-tabs button{height:44px}
-  .lesson .mk-ghim button.mk-q.mk-q.mk-q{min-width:40px;height:40px;font-size:14px}.mk-ghim .mk-day .sq-more{width:32px;height:40px}.mk-ghim .sq-strip{display:none}
+  .lesson .mk-ghim button.mk-q.mk-q.mk-q{min-width:35px;height:40px;font-size:14px}.mk-ghim .mk-day .sq-more{width:30px;height:40px}.mk-ghim .sq-strip{display:none}
   .mk-ghim .filters{overflow-x:auto}
 }
+@media (max-width:360px){.mock .exam-bar:has(.mk-steps):has(.timer){padding:3px 12px;gap:3px 8px}.mock .rl-tabs{padding:0 0 4px}.mk-ghim{padding:4px 0;margin:-4px 0}.mk-gk{padding:3px 6px}} /* máy rất nhỏ: phần đứng yên vẫn không quá 1/3 màn */
 @media (max-width:900px){.rl-exam .mk-ghim{top:calc(var(--rl-top,62px) + 58px);z-index:4}}
-@media (min-width:641px) and (max-width:860px) and (min-height:521px){.mock .exam-bar:has(.mk-steps):has(.timer) .rp-btn.bar{order:0}.mock .exam-bar:has(.mk-steps):has(.timer) .timer{margin-left:auto}.mock .exam-bar .mk-steps{flex:1 1 100%}}
+@media (min-width:641px) and (max-width:860px) and (min-height:521px){.mock .exam-bar:has(.mk-steps):has(.timer) .rp-btn.bar{order:0}.mock .exam-bar:has(.mk-steps):has(.timer) .timer{margin-left:auto}.mock .exam-bar:has(.mk-steps):has(.timer) .mk-steps{flex:1 1 60%;order:1}.mock .exam-bar:has(.mk-steps):has(.timer) .rp-btn.bar{order:2}}
 /* Thi thử trên điện thoại: thanh đầu bài hai hàng (tên đề, đồng hồ; các kỹ năng), chừa chỗ cho thanh số câu đứng yên bên dưới */
 @media (max-width:640px){
   .mock .exam-bar:has(.mk-steps):has(.timer){padding:6px 14px;gap:6px 8px}

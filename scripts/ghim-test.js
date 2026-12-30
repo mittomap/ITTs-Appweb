@@ -1,5 +1,5 @@
 /* Thanh phần thi, số câu đứng yên khi cuộn (anh 30/12/2026: "kéo xuống không bị mất ở trang thi thử", "làm gọn lại danh sách trang"; docs/10 mục 26, 42).
-   Mọi kỹ năng, mọi phần của một đề VSTEP, APTIS và màn Luyện tập Đọc, Nghe, 4 cỡ màn hình: cuộn xuống vẫn thấy, một dòng, không đè khối khác, không chiếm quá 1/3 màn;
+   Mọi kỹ năng, mọi phần của một đề VSTEP, APTIS và màn Luyện tập Đọc, Nghe, 5 cỡ màn hình: cuộn xuống vẫn thấy, một dòng, không đè khối khác, không chiếm quá 1/3 màn;
    số đang sáng theo câu đang đọc; bảng đủ mọi câu nhảy đúng câu ở phần khác; nộp xong đổi phần không văng về đầu trang.
    Chạy: python3 scripts/may-chu.py & node scripts/ghim-test.js (~40 giây; smoke-test.js tự gọi). */
 const { chromium } = require('./chu-thuong.js');
@@ -9,12 +9,12 @@ const do1 = () => {
   const H = (s) => [...document.querySelectorAll(s)].find((e) => e.offsetHeight), R = (e) => { if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom)]; };
   const so = [...document.querySelectorAll('.mk-day .mk-nav>*')].filter((e) => e.offsetHeight);
   return { bar: R(H('.exam-bar')), g: R(H('.mk-ghim')), rl: R(H('.rl-tabs')), rlS: H('.rl-tabs') ? getComputedStyle(H('.rl-tabs')).position : '', pas: R(H('.dinh-tren')), pasS: H('.dinh-tren') ? getComputedStyle(H('.dinh-tren')).position : '', cot: !!(H('.mk-ghim') && H('.mk-ghim').closest('.rl-col-q')),
-    dong: new Set(so.map((e) => Math.round(e.getBoundingClientRect().top + e.getBoundingClientRect().height / 2))).size, so: so.length, nay: document.querySelectorAll('.mk-day [aria-current=step]').length, thay: !document.querySelector('.mk-day [aria-current=step][hidden]'),
+    dong: new Set(so.map((e) => Math.round(e.getBoundingClientRect().top + e.getBoundingClientRect().height / 2))).size, so: so.length, tong: document.querySelectorAll('.mk-day .mk-q').length, nay: document.querySelectorAll('.mk-day [aria-current=step]').length, thay: !document.querySelector('.mk-day [aria-current=step][hidden]'),
     y: scrollY, het: scrollY + innerHeight > document.documentElement.scrollHeight - 4, tran: document.documentElement.scrollWidth - innerWidth, h: innerHeight };
 };
 (async () => {
   const b = await chromium.launch();
-  await Promise.all([[1440, 800], [768, 1024], [390, 844, 1], [844, 390, 1]].map(async ([w, h, dt]) => {
+  await Promise.all([[1440, 800], [768, 1024], [390, 844, 1], [844, 390, 1], [320, 640, 1]].map(async ([w, h, dt]) => {
     const c = await b.newContext({ viewport: { width: w, height: h }, isMobile: !!dt, hasTouch: !!dt }), p = await c.newPage(), N = `${w}x${h} `; p.on('pageerror', (e) => ok(false, N + 'lỗi JS', e.message));
     await p.route(/script\.google\.com|youtube|ytimg|olms/, (r) => r.abort()); await p.goto(B);
     await p.evaluate(() => { localStorage.clear(); sessionStorage.setItem('itts-login', 'demo'); localStorage.setItem('itts-tour-off', '1'); localStorage.setItem('itts-hints-seen', '["x"]'); });
@@ -22,7 +22,7 @@ const do1 = () => {
     const soat = async (t) => {
       await cuon(700); const r = await p.evaluate(do1); if (!r.g) { ok(false, t + 'có thanh ghim'); return; }
       const tren = r.cot && r.rl && r.rlS === 'sticky' ? r.rl[1] : r.bar[1]; ok(r.y < 60 || Math.abs(r.g[0] - tren) <= 10, t + 'cuộn xuống, thanh nằm ngay dưới thanh đầu bài', r);
-      ok(r.dong <= 1, t + 'số câu một dòng', r.dong); ok(!r.so || (r.nay === 1 && r.thay), t + 'có đúng một số đang sáng và nhìn thấy', [r.nay, r.thay]);
+      ok(r.dong <= 1, t + 'số câu một dòng', r.dong); ok(!r.so || r.h < 500 || r.so >= Math.min(r.tong, w < 360 ? 3 : 4), t + 'thấy đủ nhiều số', [r.so, r.tong]); ok(!r.so || (r.nay === 1 && r.thay), t + 'có đúng một số đang sáng và nhìn thấy', [r.nay, r.thay]);
       if (r.rl && !r.cot && r.rlS === 'sticky') ok(r.rl[0] >= r.g[1] - 10, t + 'thẻ Bài đọc, Câu hỏi không bị đè', r);
       if (r.pas && !r.cot && r.pasS === 'sticky' && !r.het) ok(r.pas[0] >= r.g[1] - 6 && r.pas[1] <= r.h + 1, t + 'bài đọc nằm trọn dưới thanh', r);
       ok(Math.max(r.g[1], r.rl ? r.rl[1] : 0) <= r.h * (h < 500 ? 0.5 : 0.34), t + 'phần đứng yên không chiếm quá 1/3 màn', r); ok(r.tran <= 1, t + 'không tràn ngang', r.tran);
