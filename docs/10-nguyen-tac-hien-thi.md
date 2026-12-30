@@ -890,3 +890,10 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Số chặng, dòng phụ theo mục tiêu thật của khách. Luyện đề trước khi thi không tính là một chặng học.
 - Hồng (`DISPLAY.tvMau.loTrinh`) đứng riêng, không trùng ba màu ô đang chọn (mục 77) và đỏ của nút chính.
 - Điện thoại đang hỏi thì không vẽ thẻ này, để câu hỏi vừa một khung hình; lộ trình hiện ở màn kết quả.
+
+## 79. Khối "hoạt động thế nào": thẻ bước, biểu tượng nhiều màu (31/12/2026, Team academic gửi mẫu cho Hỏi Mentor)
+
+- Năm bước là năm thẻ cùng khuôn, mỗi thẻ: biểu tượng nhiều màu ở góc trái, nhãn số 01 đến 05 mỗi số một màu ở góc phải, tên bước, hai ba câu ngắn. Giữa hai thẻ có mũi tên nhỏ. Tên bước nói rồi thì câu dưới không nhắc lại.
+- **Ngoại lệ thứ hai của luật icon một màu** (ngoại lệ đầu: mục 67): hình minh họa từng bước lấy nhóm Flat Color Icons (`Fc...`) của react-icons, giấy phép MIT. Chỉ import đúng hình cần dùng, không import cả nhóm. Nút, menu, nhãn vẫn dùng `A.icon`.
+- Khối hẹp hơn 900px thì các thẻ xếp dọc, hình bên trái, chữ bên phải, bỏ mũi tên. Đo theo bề rộng khối, không theo màn hình, vì menu trái mở hay đóng làm khối đổi rộng.
+- Tên bước, chữ, dòng phụ sửa ở admin (`howSub`, `how1T` đến `how5T`, `how1` đến `how5`); số phút, số giây lấy từ cài đặt phòng Mentor, không gõ tay.
