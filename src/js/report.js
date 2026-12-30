@@ -40,7 +40,7 @@
         ${o.ask ? `<label class="rp-f flex flex-col items-stretch self-stretch w-full gap-1.5 mb-2.5 text-14 font-semibold text-left [&_input]:max-w-35"><span>Câu số (nếu có)</span><input id="rp-q" inputmode="numeric" maxlength="6" autocomplete="off" value="${A.esc(last.q || '')}"></label>` : ''}
         <label class="rp-f flex flex-col items-stretch self-stretch w-full gap-1.5 mb-2.5 text-14 font-semibold text-left [&_input]:max-w-35"><span>Mô tả thêm (không bắt buộc)</span><textarea id="rp-t" rows="3" maxlength="600" placeholder="Ví dụ: đáp án đúng phải là C vì…">${A.esc(last.text || '')}</textarea></label>
         <p class="rp-note text-[12.5px] text-faint text-left">${A.esc(A.uiTx(A.zaloNum() ? 'rpNote' : 'rpNoteLocal'))}</p>`,
-      ok: A.zaloNum() ? A.esc(A.uiTx('rpSend')) : 'Lưu phản ánh', cancel: 'Hủy'
+      ok: A.zaloNum() ? A.icon.zalo(18) + ' ' + A.esc(A.uiTx('rpSend')) : 'Lưu phản ánh', cancel: 'Hủy'
     }).then((ok) => {
       if (!ok) return;
       /* hộp thoại đã đóng: dùng giá trị đã ghi lại trong lúc mở */

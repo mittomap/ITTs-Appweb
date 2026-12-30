@@ -1,5 +1,5 @@
 import { A, chu } from './app';
-import { Be, Icon } from './chung';
+import { Be, IcMua, Icon } from './chung';
 import { dangKy } from './man';
 
 /* Trang cần tài khoản mà khách mở (link Tiến độ, Hồ sơ, Đăng ký thi, Lộ trình...): một thẻ nói vì sao, nút Tạo tài khoản và Đăng nhập */
@@ -63,7 +63,7 @@ function DeKhoa({ ky, dang, ve }: { ky: string; dang: boolean; ve: string }) {
       </p>
       <div className="row" style={{ justifyContent: 'center', gap: 10 }}>
         <button type="button" className="btn b-r" data-testbuy={ky}>
-          <Icon ve="cart" s={18} />
+          <IcMua s={18} hoi={false} />
           {' ' + (het ? t('testLockExpB', 'Gia hạn khóa') : t('testLockB', 'Xem khóa {ky}'))}
         </button>
         <a className="btn b-o" href={ve}>

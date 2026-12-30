@@ -66,7 +66,7 @@ function DauTrangMentor({ mo }: { mo: boolean }) {
           <span className="text-faint font-semibold">{T('pkTitle')}</span>
           <Html h={A.mentorLimits()} />
           <button className="ml-auto [background:none] [border:0] px-0 py-0.5 text-[color:var(--red,#d81f26)] font-semibold cursor-pointer hover:underline [transition:transform_.1s_ease-out,background-color_.12s,box-shadow_.1s,filter_.12s] active:[transform:scale(.95)]" data-shop="mentor">
-            {T('pkBuy')}
+            {A.muaOn() ? T('pkBuy') : A.uiTx('limBuy')}
           </button>
         </div>
       ) : null}

@@ -64,10 +64,10 @@
   /* ---------- Học 1 kèm 1 (A.TUTOR; cách chọn gói, tính giá, khung hiện: A.k1* ở goal-calc.js) ---------- */
   A.k1Nho = {}; /* lựa chọn đang xem, giữ khi chuyển giữa Tư vấn, Học phí, cửa sổ Mua thêm */
   A.k1Coi = (ex, goal, lv) => { const N = A.k1Nho; return Object.assign({ goi: '', ai: '', n: 0 }, N, { ex, lv: lv || A.k1Muc(A.TUTOR || {}, ex, goal) }); };
-  A.k1O = (o) => Object.assign({ icon: A.icon.zalo(18) + ' ', dau: A.tamMark(A.TUTOR) }, o);
+  A.k1O = (o) => Object.assign({ icon: A.icon.chat(18) + ' ', dau: A.tamMark(A.TUTOR) }, o);
   A.k1Hoi = (S) => { const T = A.TUTOR || {}, C = S.thu ? S : A.k1Chon(T, S); if (!C || !A.zaloGo) return; const [ask, dong] = A.k1Tin(T, C); A.zaloGo('học 1 kèm 1', [dong], '', { ask }); };
   /* Dòng gói thử ở một chỗ: sau bài kiểm tra trình độ, sau bài Nói, Sổ câu sai. Không hợp mục tiêu, kỳ thi thì trống */
-  A.k1ThuO = (at, ex, goal) => { const T = A.TUTOR || {}, lv = A.k1Muc(T, ex, goal); return A.k1ThuHtml(T, A.k1Thu(T, at, ex, lv), ex, lv, { icon: A.icon.zalo(16) + ' ' }); };
+  A.k1ThuO = (at, ex, goal) => { const T = A.TUTOR || {}, lv = A.k1Muc(T, ex, goal); return A.k1ThuHtml(T, A.k1Thu(T, at, ex, lv), ex, lv, { icon: A.icon.chat(16) + ' ' }); };
   /* Điện thoại: chọn nhu cầu xong thì đưa thẻ gói vào tầm mắt */
   A.k1Cuon = (goc, v) => { if (!/^goi:/.test(v) || !matchMedia('(max-width:900px)').matches) return; const k = goc && goc.querySelector('.k1-k'); if (k) k.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-k1thu]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const [id, ex, lv] = b.dataset.k1thu.split('|'), T = A.TUTOR || {}, x0 = (T.thu || []).find((x) => x && x.id === id), x = x0 && A.k1Thu(T, x0.at, ex, lv); if (x) A.k1Hoi({ ex, lv, thu: x }); }, true);

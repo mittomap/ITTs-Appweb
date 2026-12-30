@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { A, chu, type Bai, type KhoaHoc } from '../nen/app';
-import { Be, Icon } from '../nen/chung';
+import { Be, IcMua, Icon } from '../nen/chung';
 import { dangKy, type Mo } from '../nen/man';
 
 /* Buổi chưa học được: chưa mua, gói hết hạn, đang chờ xác nhận chuyển khoản, bản dùng thử mở tới đây, hoặc bài đang soạn. Nói vì sao và đưa tới chỗ gỡ */
@@ -63,7 +63,7 @@ function ChuaMua({ khoa, c, ten }: { khoa: string; c?: KhoaHoc; ten: string }) {
     <The ten={luat(het ? 'lockExpTitle' : khac ? 'lockPartTitle' : 'lockNoneTitle')} phu={luat(het ? 'lockExpText' : khac ? 'lockPartText' : 'lockNoneText')}>
       {het ? (
         <button className="btn b-r" data-checkout={(goi && goi.cid) || khoa}>
-          <Icon ve="cart" s={18} />
+          <IcMua s={18} hoi={false} />
           {' ' + luat('lockExpBtn')}
         </button>
       ) : (

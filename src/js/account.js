@@ -377,7 +377,7 @@
   };
   /* Nút Hỏi Mentor trên ô Mentor đã bỏ (22/12/2026, người duyệt): Trang chủ có dòng Mentor (pages.js A.homeMentor) báo đang trực hay giờ mở lại */
   /* Từng loại thời hạn: App · Mentor theo tuần, tháng · Mentor theo ngày · Module */
-  const UT = (k, d) => esc(String((A.UI_TEXT || {})[k] || d));
+  const UT = (k, d) => esc(String(A.uiRaw(k) || d));
   const limits = () => {
     const a = A.account(), M = A.mentor(), mods = Object.keys(store.get().modules || {}).filter((k) => store.get().modules[k] && A.MODULES[k]);
     return [
@@ -419,7 +419,7 @@
       .concat(M.pend ? [['Mentor ' + M.pend + ' tháng', 'Chưa bắt đầu', 'Bạn bấm Bắt đầu Mentor khi cần', icon.chat(20)]] : [])
       .concat(M.buys.map((x) => [x.name, 'Mua ' + A.fmtDate(x.at), 'Còn ' + M.left + '/' + M.total + ' ngày', icon.mentor(20)]))
       .concat(Object.keys(mods).filter((k) => mods[k] && A.MODULES[k]).map((k) => ['Module ' + A.MODULES[k].name, 'Mua ' + A.fmtDate(mods[k]), a.left > 0 ? 'Đã sở hữu · dùng được khi có 1 khóa còn hạn' : a.items.length ? 'Tạm khóa · gia hạn 1 khóa để mở' : UT('limModNo', 'Dùng được khi có 1 khóa còn hạn'), icon.grid(20)]));
-    return `<section class="card pad stack" id="account"><div class="row"><h2 style="font-size:18px">${UT('accT', 'Tài khoản của bạn')}</h2>${a.active.length ? `<button class="btn btn-sm b-r" data-renew>${plusSvg(16)} Mua thêm</button>` : ''}</div>
+    return `<section class="card pad stack" id="account"><div class="row"><h2 style="font-size:18px">${UT('accT', 'Tài khoản của bạn')}</h2>${a.active.length ? `<button class="btn btn-sm b-r" data-renew>${plusSvg(16)} ${UT('limBuy', 'Mua thêm')}</button>` : ''}</div>
       ${A.expiryNote()}${limsGrid(own.length > 0)}${own.length ? `<details class="pf-sec [&>summary]:[list-style:none]"><summary class="hb-row"><span class="hb-tx"><b>${UT('accMore', 'Chi tiết từng gói đã mua')}</b></span>${icon.next(16)}</summary><div class="stack px-1 pt-3.5 pb-2.5">` : ''}${Object.keys(mods).length ? `<p class="m-0 text-[13.5px] text-ink2 bg-soft rounded-10 px-3 py-2 leading-[1.5]">${A.monthsOn() ? `Mỗi gói có thời hạn riêng, tính từ ngày mua${UT('termRuleOpen', ' (khóa đang mở dần thì tính từ ngày mở đủ bài)')}. Khi bạn mua thêm, số tháng mới được cộng tiếp vào thời hạn đang có.` : `Mỗi khóa lẻ có thời hạn riêng, tính từ ngày mua khóa đó${UT('termRuleOpen', ' (khóa đang mở dần thì tính từ ngày mở đủ bài)')}. Các khóa trong Trọn bộ dùng chung một thời hạn.`} Module đã mua là của bạn vĩnh viễn và dùng được khi bạn còn ít nhất 1 khóa còn hạn.</p>` : ''}
       <div class="flex flex-col gap-2">${own.map((x) => `<div class="acc-item flex items-center gap-3 px-3 py-2.5 rounded-12 border border-line max-520:flex-wrap"><span class="acc-ic" aria-hidden="true">${x[3]}</span><div><b>${esc(x[0])}</b><small>${x[1]}</small></div><span class="text-13 font-semibold text-ink2 whitespace-nowrap max-520:w-full max-520:pl-12.5 flex items-center gap-2 flex-wrap justify-end">${x[2]}${x[4] ? `<button class="btn btn-sm b-o acc-renew" data-renew="${x[4]}">Gia hạn</button>` : ''}</span></div>`).join('')}</div>${own.length ? '</div></details>' : ''}</section>`;
   };
@@ -483,6 +483,7 @@
     const a = A.account();
     const TB = TABS.filter((t) => t[0] !== 'kem1' || k1Ex().length);
     let cur = TB.some((t) => t[0] === tab) ? tab : 'app', mCap = A.mentorCap() /* Mentor không bán riêng: -1 chưa có gói app còn hạn, 0 còn dưới một tháng */, MODES = A.mentorModes().filter((m) => m[0] !== 'month' || mCap > 0), mmode = (MODES[0] || ['day'])[0], consult = false, errs = {};
+    const mua = A.muaOn(), cvOn = mua && A.consultOn(); /* tạm tắt mua trên app: nút cuối hộp là Liên hệ tư vấn viên, không cần lựa chọn Hỏi tư vấn trước */
     const CS = A.consultCfg(), pf = store.get().profile || {}, who = { name: pf.fullName || pf.name || '', phone: pf.phone || '', note: '' };
     const pickOf = { app: (A.coursePlans()[0] || {}).id, mentor: 'unit' /* theo ngày, tháng */ }, mqty = { day: 1, week: 1, month: 1 }, mPk = () => A.mentorPk(A.mentorIdOf(mmode, mmode === 'month' ? Math.min(mqty.month, Math.max(1, mCap)) : mqty[mmode]));
     /* Gói app: chọn một đơn vị (khóa lẻ hoặc cả Trọn bộ) để gia hạn, khóa lẻ còn có lựa chọn Nâng lên Trọn bộ */
@@ -512,7 +513,7 @@
       <span class="sh-tx"><b>${esc(o.name)}${o.hero || o.best ? A.bestMark() : ''}${A.tamMark(o)}</b><small>${A.priceSub(o)}</small></span>
       <span class="sh-price">${o.owned ? 'Đã có' : (o.was ? `<s class="co-was">${A.money(o.was)}</s>` : '') + A.money(o.price)}</span></label>`);
     /* Lựa chọn đầu danh sách ở mọi tab: chưa chọn gói, để lại số điện thoại cho trung tâm tư vấn */
-    const cOpt = () => (A.consultOn() ? `<label class="sh-opt sh-consult${consult ? ' on' : ''}"><input type="radio" name="sh-consult" value="1" ${consult ? 'checked' : ''}>
+    const cOpt = () => (cvOn ? `<label class="sh-opt sh-consult${consult ? ' on' : ''}"><input type="radio" name="sh-consult" value="1" ${consult ? 'checked' : ''}>
       <span class="sh-tx"><b>${esc(CS.title || 'Hỏi tư vấn trước')}</b><small>${esc(CS.sub || '')}</small></span><span class="sh-ic" aria-hidden="true">${icon.chat(20)}</span></label>` : '');
     const topic = () => (cur === 'app' ? 'Gia hạn ' + ((course() || {}).title || '') : cur === 'mentor' ? 'Gói Mentor' : 'Module');
     const cField = (k, label, attrs) => `<div class="field${errs[k] ? ' er-bad' : ''}"><label for="cs-${k}">${label}</label><input id="cs-${k}" data-cs="${k}" value="${esc(who[k])}" ${attrs}>${errs[k] ? `<small class="er-err">${esc(errs[k])}</small>` : ''}</div>`;
@@ -555,7 +556,7 @@
       list = cOpt() + list;
       if (consult) return `<div class="sh-list">${list}</div>${cForm()}`;
       const seg = cur === 'mentor' && mCap >= 0 ? A.mentorSeg(mmode, 'data-mmode', '', '', '', MODES) : '', tipB = cur === 'mentor' && mCap >= 0 && A.addonTipBtn ? A.addonTipBtn('') : '';
-      return `${tipB ? `<div class="sh-segi flex items-center gap-1.5">${seg}${tipB}</div>` : seg}<div class="sh-list">${list}</div><div class="sh-cart flex items-center justify-between gap-3 mt-1 px-3.5 py-3 rounded-14 bg-soft2 border border-line [&>b]:flex-none [&>b]:whitespace-nowrap [&>div]:min-w-0">${c ? `<div><span>${esc(c.name)}</span>${c.off ? `<small class="sh-off">Đã giảm ${A.money(c.off)}</small>` : ''}${c.end ? `<small>Hạn mới của ${esc(c.course || '')}: <b>${A.endTx(c)}</b></small>` : c.modRule ? `<small>Sở hữu vĩnh viễn · dùng được khi có 1 khóa còn hạn</small>` : ''}</div><b>${A.money(c.price)}</b>` : '<div><span class="muted">Chọn một mục để tiếp tục</span></div>'}</div>`;
+      return `${tipB ? `<div class="sh-segi flex items-center gap-1.5">${seg}${tipB}</div>` : seg}<div class="sh-list">${list}</div><div class="sh-cart flex items-center justify-between gap-3 mt-1 px-3.5 py-3 rounded-14 bg-soft2 border border-line [&>b]:flex-none [&>b]:whitespace-nowrap [&>div]:min-w-0">${c ? `<div><span>${esc(c.name)}</span>${c.off ? `<small class="sh-off">Đã giảm ${A.money(c.off)}</small>` : ''}${c.end ? `<small>Hạn mới của ${esc(c.course || '')}: <b>${A.endTx(c)}</b></small>` : c.modRule ? `<small>Sở hữu vĩnh viễn · dùng được khi có 1 khóa còn hạn</small>` : ''}</div><b>${A.money(c.price)}</b>` : `<div><span class="muted">${A.muaOn() ? 'Chọn một mục để tiếp tục' : UT('tvNone')}</span></div>`}</div>`;
     }
     /* Bố cục cố định: đo chiều cao lớn nhất của mọi tab / mọi lựa chọn (khóa gia hạn, Mentor theo ngày / tháng, tư vấn) một lần,
        giữ khung nội dung ở chiều cao đó, ô tổng tiền luôn nằm đáy khung, nên đổi tab hay đổi lựa chọn không làm hộp co giãn, nhảy */
@@ -563,7 +564,7 @@
     const measure = (el) => {
       const keep = { cur, mmode, consult, ccid }, H = [];
       const st = [['app', mmode, false], ...(mCap < 0 ? [['mentor', mmode, false]] : MODES.map((m) => ['mentor', m[0], false])), ['module', mmode, false], ['app', mmode, true]];
-      st.forEach(([t, m, c]) => (t === 'app' && !c ? (UN.length ? UN : [{}]).map((u) => u.key) : [ccid]).forEach((k) => { cur = t; mmode = m; consult = c && A.consultOn(); ccid = k; el.innerHTML = body(); H.push(el.scrollHeight); }));
+      st.forEach(([t, m, c]) => (t === 'app' && !c ? (UN.length ? UN : [{}]).map((u) => u.key) : [ccid]).forEach((k) => { cur = t; mmode = m; consult = c && cvOn; ccid = k; el.innerHTML = body(); H.push(el.scrollHeight); }));
       ({ cur, mmode, consult, ccid } = keep);
       el.style.minHeight = Math.min(Math.max(...H), Math.round(innerHeight / (A.zf ? A.zf() : 1) * 0.7)) + 'px'; fixed = true;
     };
@@ -573,7 +574,8 @@
       el.innerHTML = body();
       document.querySelectorAll('[data-shoptab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.shoptab === cur));
       const ok = document.querySelector('.dlg [data-dlg="1"]'), c = cart();
-      if (ok && cur === 'kem1') { ok.disabled = false; ok.innerHTML = A.icon.zalo(18) + ' ' + esc((A.TUTOR || {}).btn || ''); return; }
+      if (ok && cur === 'kem1') { ok.disabled = false; ok.innerHTML = A.icon.chat(18) + ' ' + esc((A.TUTOR || {}).btn || ''); return; }
+      if (ok && !mua) { ok.disabled = false; ok.innerHTML = A.icon.chat(18) + ' ' + esc(A.uiTx('tvBtn')); return; }
       if (ok) { ok.disabled = !consult && !c; const okT = consult ? (ZL ? CS.zaloBtn || 'Nhắn Zalo tư vấn' : CS.ok || 'Gửi yêu cầu tư vấn') : c ? 'Tiếp tục · ' + A.money(c.price) : 'Tiếp tục' /* màn sau còn xem lại đơn rồi mới trả tiền */; ok.innerHTML = (consult && ZL ? A.icon.zalo(18) + ' ' : '') + A.esc(okT); }
     };
     const onChange = (e) => {
@@ -607,7 +609,7 @@
       const P = store.get().profile; if (!P.fullName) P.fullName = nm; if (!P.phone) P.phone = ph; store.save();
       return A.dialog({ cls: 'dlg-sm', art: A.cam ? A.cam('win', 72) : '', title: esc(CS.doneTitle || 'Đã gửi yêu cầu tư vấn'), html: `<p class="muted">${esc(CS.doneText || '')}</p>`, ok: 'Đã hiểu' });
     }
-    const p = A.dialog({ cls: 'dlg-shop', title: cur === 'app' && UN.length ? 'Gia hạn' : 'Mua thêm', art: `<div class="cb-badge">${((u) => (u ? esc((u.bundle ? A.packTitle(u.bundle) : u.title) + ' · ' + (u.wait ? A.leftTx(u) : A.uiTx('hanCon', { n: u.left }))) : a.items.length ? 'Đã hết hạn' : 'Chưa có khóa'))(UN.filter((x) => x.left > 0 || x.wait).sort((x, y) => (y.key === ccid) - (x.key === ccid) || (x.wait ? 1 : 0) - (y.wait ? 1 : 0) || y.left - x.left)[0])}</div>`, html, ok: 'Thanh toán' });
+    const p = A.dialog({ cls: 'dlg-shop', title: cur === 'app' && UN.length ? 'Gia hạn' : mua ? 'Mua thêm' : esc(A.uiTx('tvShopT')), art: `<div class="cb-badge">${((u) => (u ? esc((u.bundle ? A.packTitle(u.bundle) : u.title) + ' · ' + (u.wait ? A.leftTx(u) : A.uiTx('hanCon', { n: u.left }))) : a.items.length ? 'Đã hết hạn' : 'Chưa có khóa'))(UN.filter((x) => x.left > 0 || x.wait).sort((x, y) => (y.key === ccid) - (x.key === ccid) || (x.wait ? 1 : 0) - (y.wait ? 1 : 0) || y.left - x.left)[0])}</div>`, html, ok: mua ? 'Thanh toán' : esc(A.uiTx('tvBtn')) });
     setTimeout(paint, 0);
     return p.then((ok) => {
       document.removeEventListener('change', onChange); document.removeEventListener('click', onClick, true); document.removeEventListener('input', onInput);
@@ -615,6 +617,7 @@
       if (ok && cur === 'kem1') return A.k1Hoi(k1S);
       if (ok && consult) return ZL ? (zArgs && A.zaloGo(...zArgs)) : sendConsult(); /* Zalo: khung tóm tắt + nút Mở Zalo (A.zaloGo) */
       const c = cart();
+      if (ok && !c && !mua) return A.muaHoi();
       if (ok && c) A.checkout(cur === 'app' ? { cid: course().cid, plan: pickOf.app }
         : cur === 'mentor' ? { gon: 1, mentor: mPk().id }
           : Object.assign(A.appActive() ? {} : { cid: A.modHostCourse() }, { mods: [...modSel].filter((id) => !A.modOwned(id)) })); /* chưa có khóa còn hạn: module đi cùng khóa trong một đơn */
@@ -627,7 +630,7 @@
      khóa của kỳ thi đang chọn, hoặc gia hạn khóa vừa hết hạn, và module đã tích). Đã sở hữu mà hết hạn: mở Gia hạn. */
   A.modCanBuy = () => !(A.auth && A.auth.guest) && A.appActive();
   A.modHostCourse = () => { const a = A.account(), last = a.items.slice().sort((x, y) => y.end - x.end)[0]; if (last && !(A.auth && A.auth.guest)) return last.cid; const ex = A.startExam ? A.startExam() : 'VSTEP'; return ((A.trialCourse && A.trialCourse(ex)) || A.findCourse(A.MAIN_COURSE) || {}).id; };
-  A.showModule = (id) => (A.modTam(id) ? A.modTamNote(id) : A.modOwned(id) && !A.appActive() ? A.showShop('app') : A.modCanBuy() ? A.showShop('module', id) : A.checkout({ cid: A.modHostCourse(), mods: [id] }));
+  A.showModule = (id) => (A.modTam(id) ? A.modTamNote(id) : A.modOwned(id) && !A.appActive() ? A.showShop('app') : A.modCanBuy() ? A.showShop('module', id) : A.muaOn() ? A.checkout({ cid: A.modHostCourse(), mods: [id] }) : A.muaHoi({ mods: [id] }));
   /* Mở thẳng cửa sổ Học 1 kèm 1 ở một gói (nút cạnh kết quả bài Viết, Nói) */
   A.k1Nut = (goi, chu) => `<button type="button" class="btn btn-sm b-o" data-k1mo="${A.esc(goi)}">${A.esc(chu)}</button>`;
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-k1mo]'); if (b) { e.preventDefault(); e.stopPropagation(); A.showShop('kem1', b.dataset.k1mo); } }, true);
