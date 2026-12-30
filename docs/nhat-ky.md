@@ -4,6 +4,9 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 30/12/2026
 
+- [app] **Khung mới cho màn làm đề Thi thử, Luyện tập** (anh duyệt bản mẫu): cột trái, thẻ hai cột, một bảng nghe chung, chân thẻ đứng yên; thanh số câu đứng yên khi cuộn. File nghe treo 12 giây thì trả lại lượt nghe. docs/10 mục 70, bài kiểm mới `khung-de-test.js`, `ghim-test.js`.
+- [app][web] **Bỏ thẻ chờ "Lộ trình của bạn hiện ở đây" cạnh form tư vấn** (Team academic yêu cầu): chưa chọn đủ thì form rộng cả khung, câu hỏi chia hai cột. docs/02 mục Bảng ba tốc độ.
+- [app][web] **Hàng số bài, bậc chặng bỏ hình bé, phần học xong tô xanh** (Team academic yêu cầu) ở Khóa học, trang khóa, Trang chủ, Tiến độ; mỗi tốc độ ghi số giờ tối thiểu mỗi ngày (1 / 1,5 / 2 giờ, số tạm chờ chốt), Tư vấn dùng cùng số. Bản thiết kế lại trang Khóa học đã bỏ, trang giữ như cũ. Dọn 5.208 mã chữ hỏng trong `chu-cu.js`. docs/02 mục Đường bài học.
 - [app][web] **Ẩn TOEIC khỏi mọi màn của khách, học viên, tài khoản demo và khỏi web** (anh yêu cầu, bài đang làm tiếp): chỉ ẩn, không xóa; đăng nhập bằng tài khoản quản trị vẫn thấy đủ. Danh sách chỗ ẩn, cách mở lại: docs/luong/hoc-toeic.md › Ẩn, mở lại cả kỳ thi TOEIC.
 - [app] **Mục con của Module khác ở menu trái có biểu tượng**, mỗi mục một màu, đúng hình và màu ở trang Module, Trang chủ (Team academic yêu cầu). docs/02 mục Mục con ở menu trái.
 - [app][web] **Module khác bỏ hết khóa** (Team academic yêu cầu): sáu module mở hết bài cho mọi người, kể cả khách và người hết hạn; không còn ổ khóa, bài thử, chỗ mua, ô Tạm khóa trong admin. Giá cũ còn trong dữ liệu, app không đọc. docs/02 mục Module khác.

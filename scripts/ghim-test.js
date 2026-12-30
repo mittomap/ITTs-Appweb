@@ -38,7 +38,7 @@ const do1 = () => {
       }
       /* Bảng đủ mọi câu: từ phần đầu nhảy tới câu cuối của phần cuối */
       await mo(0); await p.waitForSelector('.mk-tong'); await p.click('.mk-tong'); const cuoi = p.locator('.mk-soat button.mk-q').last(), so = await cuoi.textContent(); await cuoi.scrollIntoViewIfNeeded(); await cuoi.click(); await p.waitForTimeout(900);
-      const r = await p.evaluate(() => ({ nay: (document.querySelector('.mk-day [aria-current=step]') || {}).textContent, mo: !!document.querySelector('.mk-soat'), q: Math.round((document.querySelector('.rl-cur') || document.body).getBoundingClientRect().top), g: Math.round(document.querySelector('.mk-ghim').getBoundingClientRect().bottom) }));
+      const r = await p.evaluate(() => ({ nay: (document.querySelector('.mk-day [aria-current=step]') || {}).textContent, mo: !!document.querySelector('.mk-soat'), q: Math.round((document.querySelector('.rl-cur,.kd .qt-dd') || document.body).getBoundingClientRect().top), g: Math.round(document.querySelector('.mk-ghim').getBoundingClientRect().bottom) }));
       ok(r.nay === so && !r.mo, `${N}${ky}: bấm câu ${so} trong bảng, số đó sáng, bảng đóng lại`, r); ok(r.q >= r.g - 8 && r.q < h, `${N}${ky}: đầu câu ${so} không bị thanh che`, r);
       /* Nộp hết: đổi phần khi xem lại thì ở nguyên chỗ xem lại */
       if (ky === 'APTIS') { await mo(5); await p.waitForSelector('.mk-res .mk-ghim', { timeout: 25000 }); await cuon(9999); await p.locator('.mk-res .mk-ghim [data-tab="1"]').evaluate((e) => e.click()); await p.waitForTimeout(150); const x = await p.evaluate(do1); ok(x.y > 200 && x.g[0] < h / 2, N + 'xem lại: đổi phần không văng về đầu trang', x); }

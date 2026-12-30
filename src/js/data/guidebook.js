@@ -26,7 +26,7 @@
           I('Mỗi màn một câu', 'Bạn trả lời vài câu về kỳ thi, mức cần đạt, thời gian cần có chứng chỉ, trình độ hiện tại và giờ học mỗi ngày. Chưa chắc trình độ thì bạn làm bài kiểm tra ngắn ngay tại đó. Câu đã trả lời hiện thành nút nhỏ phía trên, bạn bấm vào để sửa. Trên máy tính, lộ trình hiện dần ở cột bên phải.', 'css:.gx-qcol'),
           I('Chưa chắc trình độ? Làm bài 10 câu', 'Ở câu hỏi về trình độ, bạn bấm Làm bài 10 câu và làm ngay tại đó. Đề được lấy ngẫu nhiên, không trùng đề bạn đã làm. Khi bạn làm xong, app tự điền trình độ ước lượng.', '2|css:.gx-test'),
           I('Lộ trình của bạn', 'Màn kết quả cho biết chương trình có bao nhiêu bài, khoảng bao nhiêu giờ và bạn học xong lúc nào. App chọn sẵn tốc độ và số tháng hợp với bạn. Bạn đổi tốc độ, kéo thanh trượt để đổi số tháng, chọn thêm Mentor rồi bấm nút chính bên dưới. Khối Mentor và Giáo viên 1-1 nằm ngay bên dưới.', '3|css:.gx-res'),
-          I('Học thử', 'Mục Học thử bắt đầu bằng một câu hỏi thật trong bài học. Phía dưới có Bài 1 của từng chặng, đề luyện, đề thi thử và các module để bạn làm thử.', '4|css:.gx-thero'),
+          I('Học thử', 'Bạn bấm Học ngay trên thẻ của từng chặng để vào Bài 1. Phía dưới có đề luyện, đề thi thử và các module để bạn làm thử.', '4|css:.gx-thero'),
           I('Xem app của một bạn đang học', 'Ở Học thử, bạn bấm Xem thử để dùng app như một học viên mẫu đang học: Trang chủ, sổ câu sai, kết quả thi thử, Hỏi Mentor. Thanh trên cùng ghi Bạn đang dùng thử. Bấm Thoát là về lại, phần bạn làm lúc dùng thử không được giữ.', '4|css:.gx-thu'),
           I('Đăng nhập', 'Nút này ở trên cùng bên phải. Nếu đã có tài khoản, bạn đăng nhập bằng số điện thoại và mật khẩu. Sau khi đăng nhập, lộ trình bạn đã tìm hiện ở đầu Trang chủ.', 'css:.chip-login'),
           I('Đăng nhập hoặc tạo tài khoản', 'Bạn chọn một trong hai thẻ để đăng nhập, hoặc tạo tài khoản mới bằng họ tên, số điện thoại và mật khẩu.', '5|css:.lg-seg')
@@ -34,8 +34,8 @@
       P(H, 'Bắt đầu', 'chon-be', 'Chọn bé học cùng bạn',
         'Lần đầu mở app, bạn chọn một bé đồng hành. Bé nhắc bạn học, chúc mừng khi bạn làm đúng và động viên khi bạn làm sai. Màu của app cũng đổi theo màu của bé.', [
           I('Ba bé, ba tính cách', 'Bé Cam nhây, hay đùa cho đỡ căng thẳng. Bé Đào ngọt ngào, khen từng tiến bộ nhỏ. Bé Dâu đanh đá, nói thẳng và nhắc liền khi bạn lười.', 'box:Bé Đào'),
-          I('Bấm để nghe bé tự giới thiệu', 'Bạn bấm vào từng bé để đọc lời tự giới thiệu và xem thử màu của bé trên app rồi hãy chọn.', 'text:Chọn Cam đi'),
-          I('Chốt lựa chọn', 'Bạn bấm nút Chọn ở cuối thẻ. Nếu muốn xem app trước, bạn bấm Để sau và app tạm chọn Bé Cam.', 'text:Chọn Bé Cam'),
+          I('Bấm để nghe bé tự giới thiệu', 'Bạn bấm vào từng bé để đọc lời tự giới thiệu và xem thử màu của bé trên app rồi hãy chọn.', 'text:Chọn Dâu'),
+          I('Chốt lựa chọn', 'Bạn bấm nút Chọn ở cuối thẻ. Nếu muốn xem app trước, bạn bấm Để sau và app tạm chọn Bé Dâu.', 'text:Chọn Bé Dâu'),
           I('Đổi bé bất cứ lúc nào', 'Ở Trang chủ, bấm Đổi bé cạnh lời bé nói, hoặc vào Hồ sơ, mục Bạn đồng hành. Tiến độ học không bị ảnh hưởng.', '2|buddy')
         ], 'Khi đổi bé, bạn không mất tiến độ hay danh hiệu.', '#/'),
       P(H, 'Bắt đầu', 'trang-chu', 'Trang chủ: mở app là biết hôm nay học gì',

@@ -122,6 +122,7 @@ node scripts/logic-test.js         # vào được, ra được, Back đúng, n�
 node scripts/bam-test.js           # khi sửa màn học, nút, hộp thoại: bấm nhanh hai lần không nhảy câu, nút chuyển trang đứng yên; mọi dạng câu, 7 khóa, máy tính + điện thoại (~2 phút; KHOA=vstep-b1 chạy một khóa; smoke-test tự gọi)
 node scripts/cuon-test.js          # khung cao hơn màn hình vẫn đọc hết, có dấu báo, không che câu: 28 màn, 7 cỡ (~1 phút; smoke-test tự gọi; ANH=/thư/mục để chụp mọi màn)
 node scripts/ghim-test.js          # thanh phần thi, số câu đứng yên khi cuộn: mọi phần của đề VSTEP, APTIS, Luyện tập, 5 cỡ màn (~1 phút; smoke-test tự gọi)
+node scripts/khung-de-test.js      # khung màn làm đề (docs/10 mục 70): cột trái, bảng nghe theo câu đang đọc, chân thẻ, hai mép thẳng; VSTEP, APTIS, Luyện tập, 4 cỡ (~40 giây; smoke-test tự gọi)
 node scripts/can-doi-test.js       # bố cục có trục, có khuôn (docs/10 mục 66): lệch trục, nhãn xa nút, thẻ rỗng, trộn canh lề; mọi màn, 2 cỡ (~1 phút; smoke-test tự gọi; ANH=/thư/mục chụp chỗ sai)
 node scripts/ngat-dong-test.js     # chữ xuống dòng: rớt lẻ, gãy cụm, xuống sớm, tràn; mọi màn, 4 cỡ (~2 phút; smoke-test tự gọi; GHI=file.json: ghi mọi chỗ)
 node scripts/ux-test.js            # việc chính ở màn đầu, không trang cụt, không mất bài dở (~20 giây; smoke-test tự gọi)
@@ -452,7 +453,7 @@ Video giới thiệu (từ 22/12/2026): bộ dựng nằm ở repo web, `video/`
 | Vào thẳng một trang khác trước Trang chủ (link chia sẻ) | Trang đó chạy tour ngắn của nó; tour chính chạy khi lần đầu về Trang chủ. |
 | Học viên bấm Bỏ qua tour chính khi chưa qua nửa | Hiểu là không muốn tour: tour các trang khác không tự chạy nữa (vẫn mở bằng nút dấu hỏi). Mẹo lần đầu vẫn hiện vì nhẹ và đúng lúc cần. |
 | Bỏ ngang: đóng tab, tải lại, bấm quay lại của trình duyệt giữa tour | Chưa tính là đã xem, lần sau vào trang chạy lại từ đầu; bị cắt ngang 2 lần thì thôi tự chạy. Xem hết hoặc tự đóng thì ghi đã xem. |
-| Màn chọn bé bấm “Để sau” | Giữ bé đang chọn (mặc định Bé Cam, hoặc bé vừa bấm xem thử). Đổi lại ở Trang chủ hoặc Hồ sơ. |
+| Màn chọn bé bấm “Để sau” | Giữ bé đang chọn (mặc định Bé Dâu, hoặc bé vừa bấm xem thử). Đổi lại ở Trang chủ hoặc Hồ sơ. |
 | Đổi kích thước, xoay màn hình giữa tour | Thẻ và vùng sáng tự đặt lại; chỗ chỉ biến mất thì thẻ ra giữa màn hình. |
 | Đổi thiết bị, trình duyệt | Trạng thái lưu trên trình duyệt nên máy mới xem lại một lần (khi có đăng nhập: lưu theo tài khoản, xem 04). |
 | Chỗ chỉ bị ẩn (menu Tiến độ trên điện thoại, danh sách bài học gập lại), chưa tải xong | Tour chạy sau khi trang vẽ xong 0,9 giây; bước không tìm thấy chỗ đang hiện thì bỏ qua bước đó. Chỗ nằm trong khung cuộn riêng thì cuộn khung đó trước. |

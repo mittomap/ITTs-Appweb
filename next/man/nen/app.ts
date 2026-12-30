@@ -69,6 +69,8 @@ export type TaiTroCu = {
   isTok(ma: string): boolean;
   link(ma?: string): string;
   leadLink(): string;
+  addTx(L: unknown): string;
+  coBuoi(L: unknown): boolean;
   units(g: { cids: string[]; pct: number }): DonViKhoa[];
   orNames(g: unknown): string;
   dmy(t?: number): string;
@@ -126,6 +128,7 @@ export type TraLoiTuVan = {
   pace?: string;
   pAsk?: string;
   paceFor?: string;
+  hpdUp?: number;
   focus?: string;
   picks?: string[] | null;
   plan?: string | null;
@@ -529,6 +532,7 @@ export interface Rl {
   nav(o: object[], x: { hint?: string; extra?: string }): string;
   say(o: { right: number; total: number; u?: string; skip: number; weak?: string; where?: string }): string;
   soi(ep?: boolean): void;
+  nay?: string; /* câu đang đọc; đổi thì document có sự kiện rl-cau */
   dauPhan(): boolean;
   jump(khung: Element | null, i: number | string): void;
   moBai(khung: Element | null, y: number): void;
