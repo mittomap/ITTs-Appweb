@@ -66,7 +66,7 @@ const linkChet = async (p, base, ds) => {
   for (const h of [...new Set(ds)]) {
     const kq = await p.evaluate(async (h) => {
       const A = window.App; if (!A._kiemLink) { A._kiemLink = 1; const cu = A.views.notFound; A.views.notFound = (...a) => { A._mat = 1; return cu(...a); }; }
-      A._mat = 0; A._skipGuard = true; location.hash = h; await new Promise((r) => setTimeout(r, 70)); return { mat: A._mat, co: !!document.querySelector('#view, #full') };
+      A._mat = 0; A._skipGuard = true; location.hash = h; await new Promise((r) => setTimeout(r, 70)); for (let i = 0; i < 40 && !A._mat && !document.querySelector('#view, #full'); i++) await new Promise((r) => setTimeout(r, 100)); /* gói bài học tải sau: chờ màn hiện, tối đa 4 giây */ return { mat: A._mat, co: !!document.querySelector('#view, #full') };
     }, h).catch(async () => { await p.waitForTimeout(300); await p.goto(base + 'index.html'); await p.waitForTimeout(500); return null; });
     if (!kq) { await p.goto('about:blank'); await p.goto(base + 'index.html' + h); await p.waitForTimeout(500); if (!(await p.$('#view, #full')) && /index\.html/.test(p.url())) chet.push(h + ' (không mở được)'); } else if (kq.mat || !kq.co) chet.push(h);
   } return chet.filter((h) => !CHO_SUA.includes(h.split(' ')[0]));

@@ -4048,3 +4048,11 @@ select:disabled{cursor:default}
 .oc-o[aria-disabled=true]{color:var(--mute);opacity:.6;cursor:default}
 .oc-nhom{padding:8px 12px 4px;font-size:13px;font-weight:600;color:var(--mute)}
 /* o-chon:cuoi */
+/* Nút mở Zalo màu xanh Zalo, nhận ra nhờ logo trong nút (A.icon.zalo). Nút hỏi, liên hệ tư vấn viên, tư vấn lộ trình theo màu nút chính, dùng A.icon.chat; dạng link chữ thì logo xanh, chữ giữ màu chính (anh, 30/12/2026) */
+.btn.btn.btn.btn:not(.b-link,.b-q):has(.ic-zl){background:#0068FF;color:#fff;border:0;box-shadow:0 4px 0 #0050C7}
+.btn.btn.btn.btn-sm:not(.b-link,.b-q):has(.ic-zl){box-shadow:0 3px 0 #0050C7}
+@media (hover:hover){.btn.btn.btn.btn:not(.b-link,.b-q):hover:not(:disabled):has(.ic-zl){background:#005BE0;color:#fff;filter:none}}
+.btn.btn.btn.btn:not(.b-link,.b-q):active:not(:disabled):has(.ic-zl){box-shadow:0 1px 0 #0050C7}
+.btn.btn.btn.btn.b-o.b-o:has(.ic-zl){background:#E5F0FF;color:#0057D6;box-shadow:none;border:1px solid #BFD9FF}
+@media (hover:hover){.btn.btn.btn.btn.b-o.b-o:hover:not(:disabled):has(.ic-zl){background:#D6E7FF;color:#0057D6}}
+.ic-zl{flex:none}

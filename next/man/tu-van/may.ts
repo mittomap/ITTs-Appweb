@@ -237,6 +237,9 @@ export class MayTuVan {
     if (R.cls) {
       const lop = TV().tenMuc(R.cls.cid);
       TV().hoi(R, 'Đăng ký lớp cấp tốc ' + lop, { ask: A.uiTx('zmClsAsk', { lop }) });
+    } else if (!A.muaOn()) {
+      const lo = `lộ trình ${R.exam} ${R.goal}`;
+      TV().hoi(R, lo, { ask: A.uiTx('tvAsk', { goi: lo }), end: A.uiTx('tvEnd') });
     } else {
       TV().vaoHoSo(this.S, 'buy');
       A.checkout(R.cart);
