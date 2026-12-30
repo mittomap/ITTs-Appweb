@@ -261,6 +261,7 @@
     'm-reports': { name: 'Menu: Phản ánh của học viên', side: 'right' },
     'm-hocvien': { name: 'Menu: Học viên', side: 'right' },
     'm-examregs': { name: 'Menu: Đăng ký thi', side: 'right' },
+    'hv-loc': { name: 'Học viên: Ô tìm và hàng nút lọc', srv: 1 }, /* chỉ có khi máy chủ trả danh sách: hoc-vien-test.js kiểm */
     'm-consults': { name: 'Menu: Yêu cầu tư vấn', side: 'right' },
     'm-RULES': { name: 'Menu: Quy tắc học', side: 'right' },
     'm-PAYMENT': { name: 'Menu: Thanh toán', side: 'right' },

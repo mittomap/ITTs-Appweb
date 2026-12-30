@@ -31,6 +31,7 @@ const lui = (n) => { const d = new Date(nay); d.setHours(0, 0, 0, 0); return +d 
   /* ---------- Danh sách ---------- */
   const q = await quanTri(1366, 900), dt = await quanTri(390, 844); await q.waitForSelector('[data-tour-at=hv-ds]');
   const dem = () => q.$$eval('[data-hv=loc]', (L) => Object.fromEntries(L.map((x) => [x.dataset.v, +x.querySelector('small').textContent])));
+  ok(await q.locator('[data-tour-at=hv-loc]').isVisible() && await dt.locator('[data-tour-at=hv-loc]').isVisible(), 'hướng dẫn trong admin có đủ chỗ để chỉ vào');
   ok(JSON.stringify(await dem()) === JSON.stringify({ tat: 5, co: 3, het: 1, chua: 1, khoa: 1 }), 'số trên từng nút lọc', await dem()); await anh(q, '01-danh-sach-mt'); await dt.waitForSelector('[data-tour-at=hv-ds]'); await anh(dt, '01-danh-sach-dt');
   for (const [k, ten] of [['het', 'Lê Hết Hạn'], ['chua', 'Phạm Chưa Mua'], ['khoa', 'Công Tằng']]) { await q.click(`[data-hv=loc][data-v=${k}]`); await q.waitForFunction((t) => { const L = document.querySelectorAll('[data-hv=mo]'); return L.length === 1 && document.querySelector('[data-tour-at=hv-ds]').innerText.includes(t); }, ten); ok(true, 'lọc ' + k); }
   await q.click('[data-hv=loc][data-v=tat]'); await q.fill('[data-hvq]', 'nguyen thi'); await q.waitForFunction(() => document.querySelectorAll('[data-hv=mo]').length === 1); ok(/Nguyễn Thị Lan/.test(await chu(q, '[data-tour-at=hv-ds]')), 'tìm tên không dấu'); ok(await q.evaluate(() => document.activeElement.id === 'hv-q'), 'tìm xong con trỏ vẫn ở ô tìm');
