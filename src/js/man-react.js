@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu f8c42dbe9e71e720 */
-=======
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 455db20e8ec28d71 */
->>>>>>> origin/main
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu fd3c8d3f725b5b49 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -2037,7 +2033,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: h })
       ] }, h)) }) : null : /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(DongKhaNang, { ten: T.app, n: O3.app }),
-        O3.names.length ? O3.plus > 0 ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(DongKhaNang, { ten: T.add, n: O3.all, on: true }) : O3.helps.map((h) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "gl-hint", children: h }, h)) : T.hint ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "gl-hint", children: T.hint }) : null,
+        O3.names.length ? O3.plus > 0 ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(DongKhaNang, { ten: T.add, n: O3.all, on: true }) : O3.helps.map((h) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "gl-hint", children: h }, h)) : null,
         /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "gl-hint", children: T.note })
       ] })
     ] });

@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu f8c42dbe9e71e720 */
-=======
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 455db20e8ec28d71 */
->>>>>>> origin/main
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu fd3c8d3f725b5b49 */
 "use strict";
 (() => {
   var __create = Object.create;
