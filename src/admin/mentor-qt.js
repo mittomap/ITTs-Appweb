@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu 7b8f82fe9f292811 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu e0c19b8e680f8a31 */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -977,7 +977,7 @@
       A.mq.tabSet("phong", S.mqZ.st ? "m" : "");
     }, 1e3);
     setInterval(() => {
-      if (!S.mqRing || !document.querySelector(".mqc-ring")) {
+      if (!S.mqRing || !document.querySelector(".mqc-bar")) {
         if (S.mqRing) S.mqRingOff = Date.now();
         S.mqRing = null;
         return;
@@ -2309,6 +2309,15 @@
     de.classList.remove("mq-docked");
     de.style.removeProperty("--mqdkpad");
   };
+  var mqDoThanh = () => {
+    const b = document.querySelector(".mqc-bar");
+    if (!b) return;
+    let h = b.offsetHeight;
+    b.querySelectorAll(".mqs-gone").forEach((x) => {
+      h -= x.offsetHeight + 12;
+    });
+    document.documentElement.style.setProperty("--mqbh", h + "px");
+  };
   function mqDock(force) {
     const el = S.mqZ.el, s = document.getElementById("mq-zslot");
     if (!el || !el.isConnected) {
@@ -2322,7 +2331,7 @@
     const was = el.classList.contains("mq-dock");
     let on = false;
     if (S.mqZ.st === "on" && s && el.parentNode === s && K.route === "mentorq") {
-      const r = s.getBoundingClientRect(), bb = document.querySelector(".mqc-bar"), top = bb ? Math.max(0, bb.getBoundingClientRect().bottom) : 0;
+      const r = s.getBoundingClientRect(), bb = document.querySelector(".qtr-top"), top = bb ? Math.max(0, bb.getBoundingClientRect().bottom) : 0;
       on = r.bottom < top + (was ? 140 : 100);
     }
     if (on && !was) {
@@ -2399,7 +2408,10 @@
       },
       { passive: true }
     );
-    addEventListener("resize", () => mqDock(true));
+    addEventListener("resize", () => {
+      mqDoThanh();
+      mqDock(true);
+    });
     setInterval(() => {
       if (S.mqZ.el || S.mqDockH || S.mqDockBar || document.documentElement.classList.contains("mq-docked")) mqDock();
     }, 1e3);
@@ -2549,6 +2561,7 @@
     mqTHint0,
     mqTime,
     mqDock,
+    mqDoThanh,
     zoomTai,
     mqSigNow,
     mqSS
