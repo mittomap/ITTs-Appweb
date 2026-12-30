@@ -26,6 +26,9 @@ const Muc = ({ href, ngoai, children }: { href: string; ngoai?: boolean; childre
     </a>
   </li>
 );
+/* Bỏ tên kỳ thi đang ẩn khỏi câu chữ: bỏ câu mở đầu bằng "TOEIC là", rồi bỏ tên trong chuỗi liệt kê. Mở lại kỳ thi thì câu gốc tự trở về */
+const boKy = (t: string, an: string[]) =>
+  an.reduce((x, k) => x.replace(new RegExp(`(^|\\. )${k} là [^.]*\\. ?`, 'g'), '$1').replace(new RegExp(`, ${k}\\b|\\b${k}, `, 'g'), ''), t);
 const gon = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
 /* Địa chỉ dài: chỉ xuống dòng sau @ hoặc /, không gãy giữa chữ */
@@ -66,7 +69,8 @@ export function ChanTrang() {
     C = A.contact(),
     w = goc() + '/',
     so = (s: string) => s.replace(/\D/g, ''),
-    KY = A.examList();
+    KY = A.examList(),
+    an = Object.keys(A.EXAMS).filter((k) => !KY.includes(k));
   return (
     <footer
       ref={o}
@@ -81,7 +85,7 @@ export function ChanTrang() {
         <div className="grid grid-cols-[minmax(0,1.1fr)_minmax(0,.95fr)_minmax(0,1.2fr)_minmax(0,.9fr)] gap-8 max-1023:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1fr)] max-759:grid-cols-[repeat(2,minmax(0,1fr))] max-759:gap-x-3.5 max-759:gap-y-4">
           <div className="max-1023:col-span-full">
             <img src="assets/logo-white.png" width="320" height="164" alt="The Tutors" loading="lazy" className="block h-14 w-auto mb-3" />
-            <p className="m-0">{D.about}</p>
+            <p className="m-0">{boKy(D.about, an)}</p>
           </div>
           <Cot ten={D.colCourses}>
             {D.exams
@@ -121,7 +125,7 @@ export function ChanTrang() {
         </div>
         <div className="mt-7 max-759:mt-4 pt-5 flex flex-col gap-1.5 text-13 [border-top:1px_solid_rgba(255,255,255,.14)] [&_p]:m-0">
           <p>{`© ${new Date().getFullYear()} ${C.company || 'The Tutors'}. ${D.biz}`}</p>
-          <p>{D.legal}</p>
+          <p>{boKy(D.legal, an)}</p>
         </div>
       </div>
     </footer>

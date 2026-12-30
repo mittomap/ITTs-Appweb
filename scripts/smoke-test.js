@@ -343,7 +343,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
   /* Trang quản trị: mở được, không trắng, không lỗi JS (cả bản chạy riêng như artifact quản trị: flag-standalone.js) */
   const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..'), ORIGIN = BASE.replace(/\/[^/]*$/, '/');
   for (const f of ['index.html', 'admin.html', 'mentor.html']) { /* mọi file nội bộ trang HTML trỏ tới phải có thật (tránh trang trắng vì file đóng gói đã xóa) */
-    const refs = [...fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/(?:src|href)="(?!https?:|#|data:)([^"?#]+)/g)].map((m) => m[1]);
+    const refs = [...fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/(?:src|href)="(?!https?:|#|data:|tel:|mailto:)([^"?#]+)/g)].map((m) => m[1]);
     const miss = refs.filter((r) => !fs.existsSync(path.join(ROOT, r)));
     check(!miss.length, `${f}: đủ ${refs.length} file được trỏ tới${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);
     /* Và phải nằm trong git (đã add): 16/12 một lần đẩy quên dist/, GitHub Pages trỏ tới file không có, admin báo chưa mở được */
