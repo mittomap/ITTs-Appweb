@@ -122,6 +122,7 @@ node scripts/logic-test.js         # vào được, ra được, Back đúng, n�
 node scripts/bam-test.js           # khi sửa màn học, nút, hộp thoại: bấm nhanh hai lần không nhảy câu, nút chuyển trang đứng yên; mọi dạng câu, 7 khóa, máy tính + điện thoại (~2 phút; KHOA=vstep-b1 chạy một khóa; smoke-test tự gọi)
 node scripts/cuon-test.js          # khung cao hơn màn hình vẫn đọc hết, có dấu báo, không che câu: 28 màn, 7 cỡ (~1 phút; smoke-test tự gọi; ANH=/thư/mục để chụp mọi màn)
 node scripts/ghim-test.js          # thanh phần thi, số câu đứng yên khi cuộn: mọi phần của đề VSTEP, APTIS, Luyện tập, 5 cỡ màn (~1 phút; smoke-test tự gọi)
+node scripts/can-doi-test.js       # bố cục có trục, có khuôn (docs/10 mục 66): lệch trục, nhãn xa nút, thẻ rỗng, trộn canh lề; mọi màn, 2 cỡ (~1 phút; smoke-test tự gọi; ANH=/thư/mục chụp chỗ sai)
 node scripts/ngat-dong-test.js     # chữ xuống dòng: rớt lẻ, gãy cụm, xuống sớm, tràn; mọi màn, 4 cỡ (~2 phút; smoke-test tự gọi; GHI=file.json: ghi mọi chỗ)
 node scripts/ux-test.js            # việc chính ở màn đầu, không trang cụt, không mất bài dở (~20 giây; smoke-test tự gọi)
 node scripts/muc-tieu-test.js      # khi sửa mục tiêu, trang chọn lộ trình, Lộ trình, nhóm đề (~10 giây)
