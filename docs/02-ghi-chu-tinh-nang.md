@@ -1833,12 +1833,12 @@ Anh duyệt 30/12/2026, thay cách bán Học 1 kèm 1 ngày 29/12. Kiểm: `nod
 - **Bạn quan tâm phần nào** (`goi`): 8 mục chỉ để khách biết hỏi được những gì, không giới hạn quyền. Công tắc Mentor, Giáo viên của từng mục là ai có dạy mục đó: Lên một bậc và Ôn nước rút chỉ Giáo viên (anh chốt 29/12). TOEIC không có Chấm chữa bài và Thi thử Nói. Câu riêng một kỳ thi (`[APTIS] ...`) hiện tên kỳ thi ở đầu.
 - **Bao gồm, Không bao gồm:** `co`, `khong` ở `A.MENTOR_UNITS.day / month` và `A.TUTOR`.
 - **Có cả hai gói app** (VSTEP và APTIS, TOEIC): cửa sổ Mua thêm có ô chọn kỳ thi, số tháng Mentor nhiều nhất tính theo hạn gói app của đúng cấp đó (`A.mentorCap(kỳ thi)`), đơn và tin Zalo ghi rõ cấp (`mentorEx`). Gói app còn dưới một tháng thì chỉ mua theo ngày và có câu nhắc gia hạn.
-- **Mục đầu mở sẵn** ở phần theo buổi để khách thấy một buổi học làm gì; khách chưa bấm thì tin Zalo không ghi mục nào (`tu` ở `A.k1Chon`). Dưới giá theo buổi có câu dừng giữa chừng và link chính sách hoàn học phí (`text.hoanB`, `hoanCs`).
+- **Mục quan tâm chọn được nhiều** (anh 30/12/2026): bấm thêm, bấm lại thì bỏ, bỏ hết cũng được. `S.goi` là các mã cách nhau dấu phẩy (trống = chọn sẵn mục đầu, `-` = không chọn mục nào); ô đỏ nào thì tin Zalo ghi mục đó (`gs` ở `A.k1Chon`). Phần giải thích mở mục bấm sau cùng. Biểu tượng từng mục: ô `icon`, sửa ở admin › Bảng giá › Mentor 1-1, Giáo viên 1-1. Dưới giá theo buổi có câu dừng giữa chừng và link chính sách hoàn học phí (`text.hoanB`, `hoanCs`).
 - **TOEIC** không ghi dòng Viết, Nói ở Mentor theo ngày, theo tháng: `co`, `khong` nhận nhãn `[VSTEP, APTIS]` đầu dòng.
 - **Khối Cách gặp Mentor** (`A.TUTOR.gap`): hiện khi xem Mentor theo ngày, theo tháng. Giờ trực và số phút mỗi lượt đọc từ `MENTOR_ROOM` (18:00 đến 20:00 mỗi ngày, mỗi lượt tối đa 10 phút), đổi ở admin › Mentor › Khung giờ & phòng thì chữ tự theo. `lastMins` 10: 10 phút cuối giờ không nhận thêm người.
 - **Hiện ở đâu:** trang Học cùng Mentor và trang Giáo viên 1-1 của khách (từ tối 30/12/2026, trước đó nằm chung ở Học phí); tab Mentor và Giáo viên 1-1 trong cửa sổ Mua thêm, Gia hạn. Không còn tab, mục Học 1 kèm 1 riêng. Khung và giá: hàm `A.k1*` cuối `goal-calc.js`, web dùng chung.
 - **Mua theo buổi:** nút Hỏi tư vấn viên soạn sẵn tin Zalo có người dạy, số buổi, giá. App không đếm buổi.
-- **Lời khuyên:** không tốc độ nào kịp ngày thi thì một cách là giữ giờ học và học thêm theo buổi với Giáo viên 1-1.
+- **Lời khuyên:** không tốc độ nào kịp ngày thi thì một cách là giữ giờ học và học thêm buổi với Giáo viên 1-1.
 - **Đã bỏ, đừng thêm lại:** App kèm Mentor (`GOAL.mCombo`, `A.comboPrice`), tab 1 kèm 1, giá Giáo viên theo B1, B2, gói 3 và 25 buổi. Bốn gói thử (`thu`) còn trong dữ liệu nhưng đang tắt. Đơn cũ vẫn mở được.
 - **Bản nháp admin cũ** tự bỏ khóa của cách bán cũ và nhận giờ trực, số phút mới; giá, giờ đã sửa tay thì giữ (`content.js`, `mo-ban.js`).
 
@@ -1936,6 +1936,7 @@ Anh: "hãy fit cho nó padding và kích cỡ nó khớp tỉ lệ 100% của m�
 - **Máy tính:** năm câu hỏi bên trái, kết quả bên phải, hai cột cùng nằm trong một màn. Màn thấp (dưới 700px) thì bỏ các câu giải thích phụ.
 - **Điện thoại:** form trong tài khoản hỏi từng câu, câu đã trả lời nằm trên thanh chip để bấm sửa; trả lời đủ thì sang kết quả, giá và nút đứng ở đáy màn hình.
 - **Màn hỏi từng câu của khách** (`khach/HoiLoTrinh.tsx`): cột phải chỉ có thẻ lộ trình hình thành dần. Đã bỏ hẳn khung điện thoại chạy clip, bé kèm lời và dòng chú thích dưới thẻ (anh, 30/12/2026: "hơi tốn hiệu năng"), nên màn này không tải ảnh, clip nào của app. Trang chủ khách vẫn giữ cụm đó.
+- **Thẻ Gợi ý theo mẫu anh gửi (31/12/2026):** nền xám nhạt cho mọi lời khuyên (bỏ nền vàng, xanh lá); mỗi cách có biểu tượng ở đầu (lịch: dời ngày thi, đồng hồ: thêm giờ, kim đo: đổi tốc độ, lớp chồng: đổi gói, người: Giáo viên 1-1), nhãn viên xanh nhạt ở cuối (số tháng, `knTutTag`). Biểu tượng: `A.knIcon` ở goal-calc.js, app và web chung. Màn kết quả của khách bỏ 5 vạch đỏ, đổi câu trả lời bằng hàng chip.
 - **Bỏ phần chọn Mentor, Giáo viên khỏi Tư vấn.** Còn một câu và nút Xem Mentor và Giáo viên 1-1: khách tới hai thẻ dẫn ở Học phí, người đã đăng nhập mở Mua thêm › Mentor. Giá ở Tư vấn chỉ là giá app. Lớp Cấp tốc (khi bật) vẫn chọn được trong thẻ Tốc độ.
 - **Chữ sửa trong admin:** Trang chọn lộ trình › Chữ (`tabKn`, `tabTd`, `tabGia`, `tabCt`, `danTx`, `danBtn`, `pickLate`), Chữ giao diện (`gfNextQ`).
 - **Kiểm:** `node scripts/mot-khung-test.js` (324 màn, 5 cỡ), smoke-test tự gọi.
