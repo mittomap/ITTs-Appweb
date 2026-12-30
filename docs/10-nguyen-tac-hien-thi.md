@@ -768,7 +768,8 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 - Trong một menu không có hai mục trùng màu. Chữ của mục giữ màu chung; vẫn là line icon nét 2, không thêm ô nền màu.
 - **Mục đang mở giữ màu riêng của biểu tượng**, nhận ra nhờ nền nhạt và chữ đậm màu bé (điện thoại: chữ đậm màu bé).
 - Màu phải đủ rõ trên nền trắng và nền mục đang mở (tương phản từ 3:1 trên nền trắng).
-- Thêm mục menu mới thì thêm một màu vào `DISPLAY.navMau` (khóa là tên icon) và một ô ở `KF['DISPLAY.navMau']` trong `admin.js`. Sửa màu: admin › Cỡ hiển thị. Kiểm: `scripts/mau-menu-test.js`.
+- Thêm mục menu mới thì thêm một màu vào `DISPLAY.navMau` (khóa là tên icon; ba kỳ thi dùng khóa vstep, aptis, toeic) và một ô ở `KF['DISPLAY.navMau']` trong `admin.js`. Sửa màu: admin › Cỡ hiển thị. Kiểm: `scripts/mau-menu-test.js`.
+- **Mục con cũng có biểu tượng** (30/12/2026, Team academic: "Thêm icon cho 2 Vstep, Aptis"): nhánh nào trong menu trái cũng vậy, để chữ thẳng hàng. Màu mục con khác mọi mục đang thấy trong menu.
 
 ## 68. Ô chọn xổ xuống: một kiểu cho mọi nơi, chữ không bị cắt (30/12/2026, Team academic gửi ảnh ô chọn chặng ở Tiến độ: "bị che mất chữ và các dropdown bị xấu")
 
