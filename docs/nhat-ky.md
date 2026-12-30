@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 30/12/2026
 
+- [app] Menu trái: bỏ mục Tất cả module, bấm Module khác là vào trang Module và mở các mục con. docs/02.
 - [app] **Đồng bộ lên app.thetutors.edu.vn** (Team academic yêu cầu): database tự chuyển bài VSTEP sang mã khóa mới, thêm bài mới, dọn 103 mục cũ, cùng 88 bài APTIS sót từ các lần nạp trước (làm APTIS Bình thường hiện 60 bài thay vì 36). docs/04 mục 14a, 14g.
 - [app] **Làm các đề xuất sau audit 18 chặng** (Team academic chọn): APTIS đủ 3, 4, 5 giờ mỗi bài; bài should, must, have to ở APTIS A1→A2; nhãn Học trước ở 6 khóa Cấp tốc; khoảng 290 bài mẫu Nói viết dài đủ giờ thi; cân độ dài lựa chọn 2.039 câu; đổi chỗ đề thi thử ở VSTEP A2→B1 Cấp tốc; thu lại một file nghe; vẽ hình cho 6 bộ thẻ. docs/02 mục cuối, docs/06, docs/10 mục 65.
 - [app] **Bộ kiểm trên GitHub hết bị cắt vì quá 90 phút**: 75 bài kiểm chia cho bốn máy chạy cùng lúc, đủ cả bốn mới tính là đạt; bài dài được tối đa 35 phút (trước 20, `smoke-test.js`, `mot-cau-test.js` bị cắt oan); lần đầu hỏng thì in lý do. Chi tiết: `scripts/kiem-nhanh.sh`, `ci.yml`. `mot-cau-test.js` quét ba khóa một lúc, từ 24 phút còn khoảng 11. Bảy bài chưa có kết quả đêm 29/12 chạy lại riêng đều đạt.
