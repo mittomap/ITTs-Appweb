@@ -10,13 +10,8 @@
     ['Bấm Lưu thay đổi (trình soạn tự lưu): thay đổi vào bản nháp, chỉ máy này thấy.', 'Bấm Lưu thay đổi (trình soạn tự lưu): thay đổi vào bản nháp, học viên chưa thấy.'],
     ['Mở Xuất bản & sao lưu, bấm Tải file xuất bản.', 'Mở Xuất bản & sao lưu, tích các mục muốn đưa lên.'],
     ['Gửi file cho người phụ trách kỹ thuật (tên ghi ngay ở trang đó) để đưa lên website.', 'Bấm Xuất bản. Khoảng một phút sau học viên mở app là thấy.'],
-    ['Bấm Đánh dấu đã xuất bản. Học viên thấy nội dung mới khi mở hoặc tải lại app.', 'Lỡ xuất bản sai: chọn bản cũ ở Các lần xuất bản gần đây, bấm Dùng lại.'],
-    ['Bước 2: Tải file xuất bản', 'Bước 2: Xuất bản'],
-    ['Bạn bấm Tải file xuất bản, gửi file cho người phụ trách kỹ thuật đưa lên website, xong thì bấm Đánh dấu đã xuất bản. Trước đó học viên vẫn thấy bản cũ.', 'Bạn tích các mục muốn đưa lên rồi bấm Xuất bản. Khoảng một phút sau học viên mở app là thấy.'],
-    ['Bản nháp chỉ nằm trong trình duyệt này nên bạn nên tải bản sao lưu sau mỗi buổi làm việc. Khi sang máy khác, bạn chọn Nhập từ file sao lưu.', 'Nháp bài học, đề nằm trên máy chủ. Nháp các mục khác chỉ nằm trong trình duyệt này nên bạn tải bản sao lưu trước khi đổi máy.'],
-    ['nội dung thành bản nháp và chỉ máy này thấy. Học viên thấy', 'nội dung thành bản nháp. Học viên thấy'],
-    ['Bản nháp và hồ sơ thi chỉ nằm trên trình duyệt đang dùng, và bạn xuất bản bằng cách tải file.', 'Những việc app chưa làm được, để bạn khỏi tìm.']
+    ['Bấm Đánh dấu đã xuất bản. Học viên thấy nội dung mới khi mở hoặc tải lại app.', 'Lỡ xuất bản sai: chọn bản cũ ở Các lần xuất bản gần đây, bấm Dùng lại.']
   ];
   var doi = function (v) { if (typeof v === 'string') { D.forEach(function (d) { v = v.split(d[0]).join(d[1]); }); return v; } if (v && typeof v === 'object') Object.keys(v).forEach(function (k) { v[k] = doi(v[k]); }); return v; };
-  ['ADMIN_TOUR', 'ADMIN_GUIDES', 'GUIDEBOOK'].forEach(function (k) { if (A[k]) A[k] = doi(A[k]); });
+  ['ADMIN_TOUR', 'ADMIN_GUIDES'].forEach(function (k) { if (A[k]) A[k] = doi(A[k]); });
 })(window.App);

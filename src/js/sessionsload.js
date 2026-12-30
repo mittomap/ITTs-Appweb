@@ -61,7 +61,7 @@
   };
   /* Gói cần cho một đường dẫn. Trang của khách, Tư vấn, Trang chủ, Khóa học, trang khóa, giỏ hàng: chỉ cần 'react' (màn React khác: 'react' và 'man'); buổi học cần thêm 'hoc' và nội dung khóa đó; mọi trang khác cần cả 'hoc', 'sau' */
   const NHE = /^#\/?$|^#\/(tu-van|hoc-thu|khoa-hoc|khoa-hoc\/[\w-]+|(chon-lo-trinh|kiem-tra-dau-vao)(\/[\w-]+)?|gio-hang|thanh-toan(\/.*)?)\/?$/;
-  const BIET = /^(khoa-hoc|luyen-tap|thi-thu|module|tien-do|ho-so|lo-trinh|so-tay|bai-giao|hoi-mentor|dang-ky-thi|cau-mau)$/;
+  const BIET = /^(khoa-hoc|luyen-tap|thi-thu|module|tien-do|ho-so|lo-trinh|bai-giao|hoi-mentor|dang-ky-thi|cau-mau)$/;
   A.goiCan = (h) => {
     if (A.adminMode && A.adminMode()) return Object.keys(G); /* Sửa trực tiếp: dò chữ trong mọi nội dung nên cần đủ */
     h = String(h || '#/').split('?')[0]; if (NHE.test(h) || (/^#\/module\/?$/.test(h) && A.auth && A.auth.guest)) return ['react']; /* khách mở #/module: trang Học thử */

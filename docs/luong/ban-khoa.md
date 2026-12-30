@@ -108,13 +108,13 @@ Lập 22/12/2026 sau lần sót popup Mua thêm còn nút 1/3/6/12 tháng. Đổ
 | 8 | Giỏ hàng `#/gio-hang` (trống: khách thấy Tư vấn lộ trình, Xem học phí) | `next/man/mua/GioHang.tsx` | bán theo tháng không thêm vào giỏ (đi qua trang chọn lộ trình) |
 | 9 | Trang Khóa học, thẻ mục tiêu (khối Tư vấn đạt mục tiêu mới trên cùng) | `next/man/khoa-hoc/the.tsx` `TheMucTieu` (Gia hạn thêm tháng → Mua thêm) | không còn thẻ gợi ý Trọn bộ |
 | 10 | Trang một khóa | `next/man/khoa-hoc/MotKhoa.tsx` `heroKhoa` (giá, `cdGoal`, `cdMonthBtn`) | "Từ X mỗi tháng", lối sang Tư vấn đạt mục tiêu |
-| 11 | Trang chủ khách, Học phí | `next/man/khach/TrangKhach.tsx`, `HocPhi.tsx` | chưa tư vấn: giá 1 tháng, học phí gồm gì, nút chính Tư vấn lộ trình, thanh trượt mở bằng Tự chọn số tháng; đã tư vấn: lựa chọn, lý do, nút Mua (docs/10 mục 47) |
+| 11 | Trang chủ khách, Học phí | `next/man/khach/TrangKhach.tsx`, `HocPhi.tsx` | chưa tư vấn: giá 1 tháng, học phí gồm gì, nút chính Tư vấn lộ trình, thanh trượt mở bằng Tự chọn số tháng; đã tư vấn: lựa chọn, thanh tháng, một dòng Tổng cộng, nút; Học phí gồm nằm dưới thẻ; nút Zalo phụ là `btn b-zalo` (docs/10 mục 47, 66 luật 9: thẻ giá nằm trọn một màn, đo bằng `can-doi-test.js the-gia`) |
 | 13 | Dải Early bird | `account.js` `A.earlyBanner`, `A.early` | chữ `EARLY.textMo`, nút mở trang chọn lộ trình |
 | 14 | Gợi ý nâng cấp | `account.js` `A.upsellFor`; thẻ `TheNangCap` ở `next/man/khoa-hoc/the.tsx` | tắt (null) |
 | 15 | Mentor mua ở trang riêng | `next/man/hoi-mentor/The.tsx` | không nhắc Trọn bộ |
 | 16 | Tài trợ thành viên | `next/man/tai-tro/`, `afi.js` (gói `mo:N`); dòng "voucher không áp dụng" và dòng nhắc chọn khóa (`A.afiNote`, `A.afiPickNote`) ở `goal.js`, `pages.js`, `checkout.js` | theo gói tháng; kỳ thi ngoài voucher giữ nguyên học phí |
 | 17 | Admin | `src/admin/admin.js` nhóm Trang chọn lộ trình › Bán theo tháng, Early bird, Được tư vấn trước, Đơn chuyển khoản | ô mới đủ nhãn |
-| 18 | Tour, Sổ tay | `settings.js` `A.TOUR` (courses), `data/guidebook.js` (khoa-hoc, thanh-toan) | chữ theo tên mới |
+| 18 | Tour | `settings.js` `A.TOUR` (courses) | chữ theo tên mới |
 | 19 | Web giới thiệu | repo web: `scripts/sync-from-app.js`, `render.js` (bảng giá, Early bird, nút Zalo) | đọc cùng ô của app |
 
 **Màn dùng sau khi mua, cũng là điểm chạm (bổ sung 23/12/2026):** Trang chủ (thẻ tài khoản), Hồ sơ (thời hạn, Chi tiết từng gói đã mua, Lịch sử mua), thẻ khóa ở Khóa học, dải gói ở Hỏi Mentor (`A.mentorLimits`), trang một đơn, nhãn đầu hộp Mua thêm, dữ liệu mẫu của tài khoản demo, Tour quản trị, thư viện trợ lý, voucher. `node scripts/nhom-viec-test.js` mở hết các màn này theo 10 vai và soi chữ cũ; bảng nối các nhóm việc: đầu `docs/checklist-dong-bo.md`.

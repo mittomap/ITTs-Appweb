@@ -49,8 +49,9 @@ export const NutZalo = ({ cls = 'btn b-r', chu, bam }: { cls?: string; chu: stri
 );
 
 /* Những gì khách đã chọn: dòng tóm tắt bấm để sửa (điện thoại: ngay dưới thanh tiến độ) */
-export function DaChon({ X, nay, bam }: { X: TrangThai; nay?: string; bam: (buoc: string, nut: Element) => void }) {
-  const L = K().daChon(X);
+/* bo: câu đã có chỗ chọn riêng ngay trên (kỳ thi ở trang Học phí) thì không ghi lại */
+export function DaChon({ X, nay, bam, bo }: { X: TrangThai; nay?: string; bam: (buoc: string, nut: Element) => void; bo?: string }) {
+  const L = K().daChon(X).filter(([k]) => k !== bo);
   if (!L.length) return null;
   return (
     <div className="gx-picks" aria-label={U('gxPicksL', 'Bạn đã chọn, bấm để sửa')}>
@@ -203,8 +204,8 @@ export function SanKhau({ c, loi, mat = 'win', co = 96 }: { c: Canh; loi?: strin
 
 /* ---------- Học phí theo tháng: thanh trượt 1–12 có nút − / +, thông tin ngay dưới (dùng ở kết quả tư vấn và trang Học phí) ----------
    gm: số tháng gợi ý (0: chưa có lộ trình); N: A.moNeedOf; R: lộ trình đang tính, có thì kèm khối Bạn muốn thêm gì không, lựa chọn lưu chung với form tư vấn
-   nên đi theo tới đăng ký, thanh toán. gon: đứng dưới khối lời khuyên (đã nói số tháng vừa, thiếu hay dư, mốc nào rẻ hơn), chỉ ghi học tới ngày nào */
-export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0, tre }: { ex: string; gm: number; N: NhuCauThang | null; nhan?: string; dam?: boolean; gon?: boolean; R?: KetQua; tre?: boolean /* chưa kịp ngày thi: số tháng này chỉ tới ngày thi */ }) {
+   nên đi theo tới đăng ký, thanh toán. Giá chỉ ghi một lần, cạnh nút chính (anh 30/12/2026, docs/10 mục 66, 71). phu: câu ghi nối dưới nút. gon: đứng dưới khối lời khuyên (đã nói số tháng vừa, thiếu hay dư, mốc nào rẻ hơn), chỉ ghi học tới ngày nào */
+export function HocPhiThang({ ex, gm, N, nhan, dam, gon, phu, R: R0, tre }: { ex: string; gm: number; N: NhuCauThang | null; nhan?: string; dam?: boolean; gon?: boolean; phu?: string; R?: KetQua; tre?: boolean /* chưa kịp ngày thi: số tháng này chỉ tới ngày thi */ }) {
   const ve = useDuLieu(),
     sig = String((N || {}).sig || ''),
     mx = Math.max(1, Math.round(+(G().mMax || 0) || 12)),
@@ -253,7 +254,7 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0, tre }: { ex: str
       <div id="gx-mo-info" aria-live="polite">
         {P ? (
           <div className="gx-moi flex justify-between gap-3 items-start mt-1">
-            <div>
+            <div className="[&>p]:inline [&>p]:mr-1">
               {/* tháng lịch, như hạn thật khi mua (checkout.js) */}
               <p>{A.endLine(ex, m, gon && R0 ? A.moHet(R0, m, A.UI_TEXT!.gxMoEnd, A.UI_TEXT!.gxMoEndT) : U('gxMoEnd', 'Học tới {ngay}.', { kythi: ex, ngay: A.moEnd(m).toLocaleDateString('vi-VN') }))}</p>
               <p className="gx-fit">
@@ -269,18 +270,14 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0, tre }: { ex: str
               </p>
               {((h) => (!gon || A.campLive(ex).length || (m === gm && !/camp-l trong/.test(h)) ? <Html h={h} /> : null))(A.campLine(m, ex, (x) => A.monthPlan(x, ex)!.price, 'gxmo', '', true, (N || { gm: undefined }).gm))}
             </div>
-            <div className="gx-mop text-right flex-none">
-              {gm ? null : <small>{U('gxMoSum', 'Tổng {thang} tháng', { thang: m })}</small>}
-              <Html h={A.campWas(m, ex, P.price)} />
-              <b>{A.money(P.price)}</b>
-            </div>
           </div>
         ) : null}
       </div>
       <div className="tv-mua mt-2">
         {/* điện thoại, màn kết quả tư vấn: giá đứng cạnh nút ở đáy màn hình */}
         {P ? (
-          <p className="tv-tien">
+          <p className="tv-tien gx-mop" id="gx-tot" aria-live="polite">
+            <Html h={A.campWas(m, ex, P.price)} />
             <b>{A.money(P.price)}</b>
             <small>{tre && gm && m <= gm ? ((G().text || {}).moLate || '{thang}').replace('{thang}', String(m)) : m + ' ' + U('gCcMonth', 'tháng')}</small>
           </p>
@@ -294,7 +291,7 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0, tre }: { ex: str
         {U('gxBuy', 'Mua {thang} tháng', { thang: m })}
       </button>
       </div>
-      <p className="gx-sm mt-2">{A.packNote(ex)}</p>
+      <p className="gx-sm mt-2">{[A.packNote(ex), phu].filter(Boolean).join(' ')}</p>
       {/* câu chung với trang thanh toán (UI_TEXT.noRefund) */}
       {hoan ? (
         <p className="gx-sm gx-norf">

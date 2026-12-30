@@ -97,6 +97,7 @@
     [/^#\/profile\/buddy$/, () => U.buddy()],
     [/^#\/ho-so\/dang-ky-thi$/, () => U.examRegs()],
     [/^#\/ho-so\/dang-ky-thi\/(.+)$/, (m) => '#/dang-ky-thi/' + m[1]],
+    [/^#\/(?:so-tay|huong-dan)(?:\/.*)?$/, () => '#/'], /* Sổ tay hướng dẫn bằng ảnh đã bỏ (anh 30/12/2026): link cũ về Trang chủ */
     [/^#\/exam-reg$/, () => U.examRegs()],
     [/^#\/exam-reg\/new$/, () => U.examRegNew()],
     [/^#\/exam-reg\/edit\/([\w-]+)$/, (m) => U.examRegEdit(m[1])],

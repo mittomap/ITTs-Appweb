@@ -734,45 +734,6 @@ export function guides() {
   );
 }
 
-export function sotay(book?: any, page?: any) {
-  const PV = (window as any).ITTS_PREVIEW_URL || 'index.html';
-  A.gbHref = (b?: any, p?: any) => '#/so-tay/' + b + (p ? '/' + encodeURIComponent(p) : '');
-  const L = Array.isArray(Qt.W.GUIDEBOOK) ? Qt.W.GUIDEBOOK : [],
-    i = L.findIndex((x?: any) => x && x.id === page);
-  return (
-    <>
-      <div className="qtr-ph">
-        <div>
-          <h1>Sổ tay bằng ảnh</h1>
-          <p className="qtr-mute">
-            Có hai cuốn sổ tay với ảnh chụp từng màn hình. Cuốn học viên hiện ở menu Sổ tay hướng dẫn của app, cuốn quản trị dành cho nhân sự. Bạn sửa chữ ở thẻ
-            Sửa nội dung.
-          </p>
-        </div>
-        <div className="qtr-ra">
-          <a className="qtr-btn ghost" href={i >= 0 ? Qt.enc('GUIDEBOOK', [i]) : Qt.enc('GUIDEBOOK', [])}>
-            <Html h={Qt.IC.edit} />
-            {chuoi` Sửa ${i >= 0 ? 'trang này' : 'nội dung'}`}
-          </a>
-        </div>
-      </div>
-      {A.gbHtml ? (
-        <Html
-          h={A.gbHtml({
-            books: ['quan-tri', 'hoc-vien'],
-            book: book || 'quan-tri',
-            page,
-            q: A.gbQ || '',
-            href: A.gbHref,
-            open: (p: any) => (p.book === 'quan-tri' ? p.open : p.open ? PV + p.open : ''),
-            print: (b: any) => 'huong-dan/index.html#' + b,
-          })}
-        />
-      ) : null}
-    </>
-  );
-}
-
 export function xbKhoi(n?: any, co?: boolean) {
   return (
     <section className="qtr-card" data-tour-at="pub-file">
