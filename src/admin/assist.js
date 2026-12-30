@@ -63,7 +63,7 @@
   A.troQt = { AUTO, C, CHIPS, GO, KIND, VARS, W, WHY, X, chipOf, cut, groups, key, lines, live, load, misses, preview, url, vals };
   A.admPages = Object.assign(A.admPages || {}, { assist: A.qtrMan.troLy, assistq: A.qtrMan.troLyHoi });
 
-  document.addEventListener('submit', (e) => { const k = e.target.dataset && e.target.dataset.asform; if (!k) return; e.preventDefault(); if (k === 'key') { const v = e.target.querySelector('input').value.trim(); if (!v) return; localStorage.setItem((A.mq && A.mq.AKEY) || 'itts-mq-key', v); X.sErr = ''; load(1); redraw(); return; } if (k === 'try') { X.test = e.target.querySelector('input').value; redraw(); const i = document.getElementById('as-t'); if (i) i.focus(); } else store(e.target); });
+  document.addEventListener('submit', (e) => { const k = e.target.dataset && e.target.dataset.asform; if (!k) return; e.preventDefault(); if (k === 'try') { X.test = e.target.querySelector('input').value; redraw(); const i = document.getElementById('as-t'); if (i) i.focus(); } else store(e.target); });
   document.addEventListener('input', (e) => { const t = e.target; if (t.id === 'as-a' && X.edit) { document.getElementById('as-pv').textContent = preview(t.value); return; } if (!(t.dataset && 'asq' in t.dataset)) return; X.q = t.value; const p = t.selectionStart; redraw(); const el = document.getElementById('asa-q'); if (el) { el.focus(); el.setSelectionRange(p, p); } });
   document.addEventListener('change', async (e) => {
     const t = e.target, D = t.dataset || {};

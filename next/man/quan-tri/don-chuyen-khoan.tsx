@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { Html } from '../nen/html';
-import { pwBox, qtrBusy } from './chung';
+import { qtrBusy, theLai } from './chung';
 import { form } from './form';
 import { table } from './o-nhap';
 import { A, chuoi, css, O, qua } from './nen';
@@ -50,24 +50,7 @@ export function page() {
     return (
       <>
         {head}
-        <section className="qtr-card" style={css('max-width:560px')}>
-          <h2>Nhập mật khẩu máy chủ để xem đơn</h2>
-          <p className="qtr-mute">
-            <Html h={Don.U().keyHint} />
-          </p>
-          <form data-odaform="key" className="qtr-ra">
-            <label className="vh" htmlFor="oda-key">
-              Mật khẩu máy chủ
-            </label>
-            {pwBox(<O id="oda-key" className="qtr-in" type="password" autoComplete="off" placeholder="Mật khẩu máy chủ" />, 'max-width:280px')}
-            <button className="qtr-btn pri">Mở</button>
-          </form>
-          {Don.X.err === 'key' ? (
-            <p className="mq-err" role="alert">
-              {Don.errText('key')}
-            </p>
-          ) : null}
-        </section>
+        {theLai('đơn', Don.X.err === 'key')}
       </>
     );
   if (!Don.X.list) {
