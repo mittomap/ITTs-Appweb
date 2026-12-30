@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 78ab261d810e4c35 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 2b61601776833e89 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -1897,7 +1897,7 @@
       " " + import_app9.A.uiTx("wsRedo", { n: M.count(dau2), b: dau2.no })
     ] }) : null;
     return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "stack ws-page", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+      nut ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
         import_chung9.DauTrang,
         {
           tour: "ws-head",
@@ -1906,7 +1906,7 @@
           phu: "Đây là những câu bạn đã làm sai trong các bài học, kèm đáp án và giải thích. Khi bạn làm lại đúng, câu đó sẽ chuyển sang Đã xong.",
           ben: nut
         }
-      ),
+      ) : null,
       /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_html5.Html, { h: import_app9.A.wrongTabs("l", cid) }),
       SS.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "ws-f", children: [["all", "Mọi bài học"], ...SS.map((S) => [S.id, "Bài " + S.no])].map(([k, t9]) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { className: "ws-chip", "data-mkf": `ses:${k}`, "aria-pressed": f.ses === k, children: t9 }, k)) }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "card pad", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_html5.Html, { h }) }),
@@ -2018,17 +2018,17 @@
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("small", { className: "text-12 leading-[1.3] text-mute", children: t2("tdGiua") })
         ] }),
         cung.map(({ i, phan: phan2, goc }) => {
-          if (phan2 < 0.08) return null;
-          const s = Math.sin(goc), c = Math.cos(goc), phai = s >= 0, x = 79 * s, y2 = -79 * c;
+          if (phan2 < 0.12 || phan2 === 1) return null;
+          const s = Math.sin(goc), c = Math.cos(goc), phai = s >= 0, giua = Math.abs(s) < 0.3, x = 79 * s, y2 = -79 * c;
           return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
             "div",
             {
               "data-phan": "",
-              className: "absolute w-max max-w-[92px] text-12 leading-[1.35] " + (phai ? "text-left" : "text-right"),
+              className: "absolute w-max max-w-[92px] text-12 leading-[1.35] " + (giua ? "text-center" : phai ? "text-left" : "text-right"),
               style: {
                 left: `calc(50% + ${(x + (phai ? 1 : -1)).toFixed(1)}px)`,
                 top: `calc(50% + ${y2.toFixed(1)}px)`,
-                transform: `translate(${phai ? "0" : "-100%"},${(-50 - 50 * c * Math.abs(c)).toFixed(0)}%)`
+                transform: `translate(${giua ? "-50%" : phai ? "0" : "-100%"},${(-50 - 50 * c * Math.abs(c)).toFixed(0)}%)`
               },
               "aria-hidden": "true",
               children: [
@@ -2116,7 +2116,7 @@
     ] }) });
   }
   function DiemKyNang({ ds }) {
-    const L = ds.map(([k, v], i) => ({ k, v, m: import_app10.A.skMeta(k), x: (i + 0.5) / ds.length * 100, y: 100 - v })), muc = (v) => v >= +(import_app10.A.rule("bdTot") || 80) ? t2("tdTot") : v >= +(import_app10.A.rule("bdKha") || 70) ? t2("tdKha") : "", duong = cong(L.map((o2) => [o2.x, o2.y])), dau2 = L[0].x, cuoi = L[L.length - 1].x;
+    const het = ds.map(([k, v], i) => ({ k, v, m: import_app10.A.skMeta(k), x: (i + 0.5) / ds.length * 100 })), L = het.flatMap((o2) => o2.v == null ? [] : [{ ...o2, v: o2.v, y: 100 - o2.v }]), muc = (v) => v >= +(import_app10.A.rule("bdTot") || 80) ? t2("tdTot") : v >= +(import_app10.A.rule("bdKha") || 70) ? t2("tdKha") : "", duong = cong(L.map((o2) => [o2.x, o2.y])), dau2 = L[0] ? L[0].x : 0, cuoi = L[L.length - 1] ? L[L.length - 1].x : 0;
     return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("section", { className: "card p-5 max-640:p-4", role: "img", "aria-label": L.map((o2) => `${o2.m.name} ${o2.v}/100`).join(", "), children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pt-7 pl-15 max-640:pl-6", children: [
       /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { "data-ve": "ky-nang", className: "relative h-52", children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
@@ -2132,7 +2132,7 @@
         ),
         L.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("svg", { className: "absolute inset-0 w-full h-full [mask-image:linear-gradient(#000,transparent)]", viewBox: "0 0 100 100", preserveAspectRatio: "none", "aria-hidden": "true", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("linearGradient", { id: "td-kn", x1: dau2, y1: "0", x2: cuoi, y2: "0", gradientUnits: "userSpaceOnUse", children: L.map((o2, i) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("stop", { offset: i / (L.length - 1), stopColor: o2.m.color }, o2.k)) }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("linearGradient", { id: "td-kn", x1: dau2, y1: "0", x2: cuoi, y2: "0", gradientUnits: "userSpaceOnUse", children: L.map((o2, i) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("stop", { offset: (o2.x - dau2) / (cuoi - dau2), stopColor: o2.m.color }, o2.k)) }),
             /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("path", { d: `${duong}L${cuoi} 100L${dau2} 100Z`, fill: "url(#td-kn)", opacity: ".3" })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("svg", { className: "absolute inset-0 w-full h-full overflow-visible", viewBox: "0 0 100 100", preserveAspectRatio: "none", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("path", { d: duong, fill: "none", stroke: "url(#td-kn)", strokeWidth: "3", vectorEffect: "non-scaling-stroke" }) })
@@ -2146,7 +2146,7 @@
           ] })
         ] }, o2.k))
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "flex pt-3", children: L.map((o2) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "flex-1 flex items-center justify-center gap-1.5 max-480:flex-col max-480:gap-0.5 text-14 max-640:text-13 text-ink2", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "flex pt-3", children: het.map((o2) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "flex-1 flex items-center justify-center gap-1.5 max-480:flex-col max-480:gap-0.5 text-14 max-640:text-13 text-ink2", children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("i", { className: "inline-flex", style: { color: o2.m.color }, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_chung10.Icon, { ve: o2.m.icon, s: 17 }) }),
         o2.m.name
       ] }, o2.k)) })
@@ -2158,7 +2158,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h2", { className: "m-0", children: ten }),
         phu || mau2 ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("p", { className: "m-0 mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-14 text-mute", children: [
           phu,
-          mau2 ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "tag t-gray", children: t2("tdMau") }) : null
+          mau2 ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "tag t-amb", children: t2("tdMau") }) : null
         ] }) : null
       ] }),
       ben
@@ -2167,14 +2167,14 @@
   function BieuDo({ cid, ky }) {
     const D = import_app10.A.tienDo.bieuDo(cid);
     if (!D) return null;
-    const coCore = ky === "APTIS" || import_app10.A.myExams(import_app10.A.examList()).includes("APTIS"), kn = D.kyNang.filter(([k]) => k === "core" ? coCore : ky !== "TOEIC" || k === "listening" || k === "reading"), B = D.baiHoc;
+    const coCore = ky === "APTIS" || import_app10.A.myExams(import_app10.A.examList()).includes("APTIS"), kn = D.kyNang.filter(([k]) => k === "core" ? coCore : ky !== "TOEIC" || k === "listening" || k === "reading"), B = D.baiHoc, tuan = D.diemTuan.slice(-8);
     return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "stack pg-sec gap-3 [container-type:inline-size]", "data-bdtd": "tong", children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Dau, { ten: t2("tdT"), phu: t2("tdS"), mau: D.mau }),
         /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "grid gap-3.5 grid-cols-[minmax(0,1fr)] [@container_(min-width:640px)]:grid-cols-[repeat(2,minmax(0,1fr))] [@container_(min-width:960px)]:grid-cols-[repeat(3,minmax(0,1fr))]", children: [
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(VongBai, { so: [B.xong, B.dang, B.chua] }),
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(CotNgay, { ds: D.phutNgay.ds, muc: D.phutNgay.mucTieu }),
-          D.diemTuan.length ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(DiemTuan, { ds: D.diemTuan }) : null
+          tuan.length ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(DiemTuan, { ds: tuan }) : null
         ] })
       ] }),
       kn.length ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "stack pg-sec gap-3", "data-bdtd": "ky-nang", children: [
@@ -2189,13 +2189,12 @@
               return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("li", { "data-kn": k, className: "card flex items-center gap-1.5 px-2.5 py-2 rounded-10 text-14 leading-[1.4] text-mute whitespace-nowrap max-480:flex-1 max-480:flex-col max-480:gap-0 max-480:text-12 max-480:px-1", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("i", { className: "inline-flex max-480:hidden", style: { color: m.color }, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_chung10.Icon, { ve: m.icon, s: 17 }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { className: "text-ink", children: m.name }),
-                v,
-                "/100"
+                v == null ? "–" : v + "/100"
               ] }, k);
             }) })
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(DiemKyNang, { ds: kn })
+        kn.some(([, v]) => v != null) ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(DiemKyNang, { ds: kn }) : null
       ] }) : null
     ] });
   }
@@ -2880,13 +2879,10 @@
     const { tasks, docs } = import_app14.A.baiGiao(), nhieu = new Set([...tasks, ...docs].map((r) => r.c.id)).size > 1;
     if (!tasks.length && !docs.length) {
       const cta = import_app14.A.heroCta();
-      return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_chung14.DauTrang, { ten: import_app14.A.uiTx("hbHwT") }),
-        /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "card empty", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_chung14.Be, { mood: "happy", s: 72 }),
-          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "muted", children: import_app14.A.uiTx("hbHwNone") }),
-          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("a", { className: "btn b-r", href: cta.href, children: cta.btn })
-        ] })
+      return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "card empty", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_chung14.Be, { mood: "happy", s: 72 }),
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "muted", children: import_app14.A.uiTx("hbHwNone") }),
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("a", { className: "btn b-r", href: cta.href, children: cta.btn })
       ] });
     }
     const dong = (r, ve3, ben) => /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("button", { type: "button", className: "hb-row", "data-hbhw": r.S.id, "data-hbt": r.t.id, onClick: () => mo(r), children: [
@@ -2905,22 +2901,19 @@
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "flex flex-col gap-1.5 w-full", children: L })
     ] }, ten) : null;
-    return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_chung14.DauTrang, { ten: import_app14.A.uiTx("hbHwT"), phu: import_app14.A.uiTx("hbHwS") }),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "card pad stack", children: [
-        NHOM.map(
-          ([g, ten]) => khoi(
-            import_app14.A.uiTx(ten),
-            tasks.filter((r) => g.includes(r.st[0])).sort((a, b) => g.indexOf(a.st[0]) - g.indexOf(b.st[0])).map(
-              (r) => dong(r, "pen", r.x && r.x.gat && r.x.sc != null ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("b", { className: "text-16 text-acI", children: `${H2.num(r.x.sc)}/${H2.num(r.x.max)}` }) : /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_html9.Html, { h: H2.tag(r.st) }))
-            )
+    return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "card pad stack", children: [
+      NHOM.map(
+        ([g, ten]) => khoi(
+          import_app14.A.uiTx(ten),
+          tasks.filter((r) => g.includes(r.st[0])).sort((a, b) => g.indexOf(a.st[0]) - g.indexOf(b.st[0])).map(
+            (r) => dong(r, "pen", r.x && r.x.gat && r.x.sc != null ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("b", { className: "text-16 text-acI", children: `${H2.num(r.x.sc)}/${H2.num(r.x.max)}` }) : /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_html9.Html, { h: H2.tag(r.st) }))
           )
-        ),
-        khoi(
-          H2.tx("docs"),
-          docs.map((r) => dong(r, "book", /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_html9.Html, { h: H2.tag(r.x ? ["", "grn", H2.tx("docGot")] : ["", "amb", H2.tx("docTodo")]) })))
         )
-      ] })
+      ),
+      khoi(
+        H2.tx("docs"),
+        docs.map((r) => dong(r, "book", /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_html9.Html, { h: H2.tag(r.x ? ["", "grn", H2.tx("docGot")] : ["", "amb", H2.tx("docTodo")]) })))
+      )
     ] });
   }
   (0, import_man13.dangKy)("homework", () => ({ title: import_app14.A.uiTx("hbHwT"), edit: () => "#/chu-giao-dien", than: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(BaiGiao, {}) }));
@@ -3889,7 +3882,6 @@
     const theDau = ky === "TOEIC", baiGiao = /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_html14.Html, { h: import_app21.A.mhwCard() }), chonKy = /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(TabKho, { loai: "p", ky, thieu });
     if (!caKy.length)
       return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_chung24.DauTrang, { ten: `Luyện tập ${ky}` }),
         chonKy,
         baiGiao,
         /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_html14.Html, { h: import_app21.A.testEmpty(ky, "luyện tập") })
@@ -6823,13 +6815,13 @@
     ] }, v);
     const conSai = (ky) => goc.filter((r) => r.st === "open" && (!ky || kyThi(r) === ky)).length;
     return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "stack ws-page", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+      con.length ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
         import_chung32.DauTrang,
         {
           tren: B.ten,
           ten: "Sổ câu sai",
           phu: `Câu sai khi ${B.phu}, kèm đáp án và giải thích. Làm lại đúng thì câu đó chuyển sang Đã xong.`,
-          ben: con.length ? /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(
+          ben: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(
             "button",
             {
               className: "btn b-r",
@@ -6845,9 +6837,9 @@
                 /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("i", { className: "ws-badge", children: con.length })
               ]
             }
-          ) : null
+          )
         }
-      ),
+      ) : null,
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_html20.Html, { h: import_app33.A.wrongTabs(b) }),
       !goc.length ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "card pad", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "ws-empty flex flex-col items-center text-center gap-1.5 px-0 py-3 text-mute text-14", children: [
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_chung32.Be, { mood: "happy", s: 64 }),
@@ -6990,7 +6982,7 @@
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_chung33.Icon, { ve: "next", s: 18 })
           ] })
         }
-      ) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_chung33.DauTrang, { ten: `Thi thử ${ky}`, phu: ds.length || tam ? void 0 : (0, import_app34.chu)("fmtNoteToeic", "") }),
+      ) : null,
       tam ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(TamKhoa, { ky }) : ds.length ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_html21.Html, { h: import_app34.A.testNote(ky) }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(CauTrucDe, { ky }, ky),
       ds.length ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [

@@ -3720,6 +3720,10 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .hz-g:not(.hz-r) .hz-tx{padding-bottom:20px}.hz-g:not(.hz-r) .hz-be{padding:8px 28px 0 0}.hz-g:not(.hz-r) .hz-be>.mascot{width:88px;height:88px;margin:0}
 .g-own1 .g-own-l .g-own-chg{position:relative}.g-own1 .g-own-l .g-own-chg::after{content:"";position:absolute;inset:-12px -6px}
 .hz-g.hz-rs .hz-be{padding:14px 28px 0 20px}
+/* Thẻ gọn không kèm bé (MoDau khongBe, anh 31/12/2026): một cột, cao theo chữ; thẻ mục tiêu chưa có đường bài thì nút sang bên phải cho khỏi trống */
+.hz-kb{grid-template-columns:minmax(0,1fr);min-height:0}.hz-kb .hz-tx{padding-right:28px}.hz-kb .hz-t,.hz-kb .hz-k{padding-right:0}
+@media (min-width:641px){.hz-g.hz-kb:not(.hz-r) .hz-tx{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-bottom:18px}.hz-g.hz-kb:not(.hz-r) .hz-a{grid-column:2;grid-row:1/span 2;margin:0}}
+@media (max-width:640px){.hz-kb .hz-tx{padding-right:18px}}
 .hz-g .hz-stair{gap:8px;grid-template-columns:repeat(var(--n),minmax(0,84px));min-width:calc(var(--n)*80px)}
 .hz-g .hz-stair .hz-sb{min-height:22px}
 .hz-g .hz-stair li>a,.hz-g .hz-stair .hz-sq{height:calc(38px + var(--i)*28px);border-radius:12px;padding-bottom:7px;font-size:16px}
