@@ -66,8 +66,9 @@ const moKhach = async (p) => { await p.goto(B); await p.waitForFunction(() => wi
         await (await p.$('section:has(>[data-bdc])')).screenshot({ path: `${ANH}/${mt}-${k.ten}-${tr}.png` });
       }
     }
-    if (k.trong) {
-      await p.locator('[data-bdhang] .gx-lc:has(.gx-lnh.dam) .btn >> visible=true').first().click(); await p.waitForTimeout(600);
+    if (k.trong) { /* util.js chặn bấm đúp cùng chỗ trong 0,4 giây: chờ như người thật */
+      await p.waitForTimeout(500);
+      await p.locator('[data-bdhang] .gx-lc:has(.gx-lnh.dam) .btn >> visible=true').first().click(); await p.waitForFunction(() => !/hoc-thu/.test(App.loc.hash), null, { timeout: 6000 }).catch(() => 0);
       const d = await p.evaluate(() => App.loc.hash); ok(/bai-1|buoi-1|bai\//.test(d), `${mt} ${k.ten}: Học ngay mở Bài 1`, d);
     }
     ok(!er.length, `${mt} ${k.ten}: lỗi JS`, er); await c.close();
