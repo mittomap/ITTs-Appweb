@@ -178,7 +178,7 @@
     /* Đầu câu nằm ngay dưới thanh đang dính (thanh số câu, thẻ Bài đọc / Câu hỏi, thanh nghe), không bị che */
     let y = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rl-top')) || 65;
     const R = el.getBoundingClientRect(); /* thanh ở cột bên cạnh (lời thoại dài) thì không che */
-    document.querySelectorAll('.mk-ghim,.rl-navw,.rl-tabs,.au-top,#ts-auto').forEach((b) => { const c = getComputedStyle(b), q = b.getBoundingClientRect(); if (c.position === 'sticky' && b.offsetHeight && q.left < R.right - 1 && q.right > R.left + 1) y = Math.max(y, (parseFloat(c.top) || 0) + b.offsetHeight); });
+    document.querySelectorAll('.mk-ghim,.rl-navw,.rl-tabs,.au-top,.kd-nghe,#ts-auto').forEach((b) => { const c = getComputedStyle(b), q = b.getBoundingClientRect(); if (c.position === 'sticky' && b.offsetHeight && q.left < R.right - 1 && q.right > R.left + 1) y = Math.max(y, (parseFloat(c.top) || 0) + b.offsetHeight); });
     el.style.scrollMarginTop = Math.round(y + 14) + 'px'; toi = String(i);
     el.scrollIntoView({ block: 'start', behavior: 'smooth' }); el.focus({ preventScroll: true });
   };
@@ -196,14 +196,16 @@
     const g = document.querySelector('.mk-ghim'), box = g && g.querySelector('[data-sqfit]'); if (!box) return;
     const its = [...box.querySelectorAll('[data-cq]')], w = g.closest('[data-rlwrap]') || (g.parentElement && (g.parentElement.querySelector('[data-rlwrap]') || g.parentElement)), cu = its.find((b) => b.getAttribute('aria-current') === 'step');
     let c = toi != null ? its.find((b) => b.dataset.cq === toi) : null;
-    if (!c && w) { const m = g.getBoundingClientRect().bottom + innerHeight / 3; let k = null; w.querySelectorAll('[data-rlq]').forEach((e) => { const r = e.getBoundingClientRect(); if (r.height && (k == null || r.top <= m)) k = e.dataset.rlq; }); if (k != null) c = its.find((b) => b.dataset.cq === k); }
-    c = c || cu || its[0]; if (!c || (c === cu && !ep)) return;
+    if (!c && w) { /* Gần cuối trang thì mốc trượt dần xuống đáy màn, để câu cuối (không lên tới đầu màn được) cũng tới lượt */
+      const S = document.documentElement, dai = S.scrollHeight - innerHeight, xa = Math.min(dai, innerHeight * 2 / 3), con = dai - scrollY, m = g.getBoundingClientRect().bottom + innerHeight / 3 + (xa > 40 && con < xa ? (1 - Math.max(0, con) / xa) * innerHeight * 2 / 3 : 0); let k = null; w.querySelectorAll('[data-rlq]').forEach((e) => { const r = e.getBoundingClientRect(); if (r.height && (k == null || r.top <= m)) k = e.dataset.rlq; }); if (k != null) c = its.find((b) => b.dataset.cq === k); }
+    c = c || cu || its[0]; if (!c) return; if (w) w.querySelectorAll('[data-rlq]').forEach((e) => { if (e.dataset.rlq === c.dataset.cq) e.dataset.nay = 1; else delete e.dataset.nay; }); /* Nghe: câu mà bảng nghe đang chỉ tới có nền nhạt */ if (rl.nay !== c.dataset.cq) { rl.nay = c.dataset.cq; document.dispatchEvent(new Event('rl-cau')); }
+    if (c === cu && !ep) return;
     its.forEach((b) => { if (b === c) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); A.sqFit(g);
   };
   /* Đưa thanh phần thi về ngay dưới thanh đầu bài: đầu phần vừa mở nằm trên cùng */
   rl.dauPhan = () => { const g = document.querySelector('.mk-ghim'), b = document.querySelector('.exam-bar'); if (!g || !g.parentElement) return false; toi = null; scrollTo({ top: scrollY + g.parentElement.getBoundingClientRect().top - (b ? b.getBoundingClientRect().height : 0) }); return true; };
   ['wheel', 'touchmove'].forEach((ev) => addEventListener(ev, () => { toi = null; }, { passive: true }));
-  addEventListener('pointerdown', (e) => { if (!(e.target.closest && e.target.closest('.mk-ghim'))) toi = null; }, { passive: true }); /* kéo thanh cuộn bằng chuột */
+  addEventListener('pointerdown', (e) => { const t = e.target.closest && e.target; if (!t || t.closest('.mk-ghim,.kd-nghe,.kd-chan')) return; const q = t.closest('.kd-chinh [data-rlq]'); toi = q ? q.dataset.rlq : null; if (q) setTimeout(() => rl.soi(), 250); }, { passive: true }); /* kéo thanh cuộn bằng chuột */
   addEventListener('keydown', (e) => { if (/^(Arrow|Page|Home|End| |Tab)/.test(e.key)) toi = null; });
   A.rlTop = topVar; /* màn học gọi ngay khi vẽ xong: gói màn tải chậm thì mốc 60ms bên dưới chạy trước khi có thanh đầu bài */
   ['scroll', 'resize'].forEach((ev) => addEventListener(ev, () => { if (!raf) raf = requestAnimationFrame(topVar); }, { passive: true }));

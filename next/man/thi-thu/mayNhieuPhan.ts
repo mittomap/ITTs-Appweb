@@ -416,7 +416,7 @@ export class MayNhieuPhan extends May {
       this.D.tab = +d.go;
       this.luu();
       this.ve();
-      return A.rl.jump(this.goc!.querySelector('.a2-sec'), d.gon!);
+      return A.rl.jump(this.goc!.querySelector('[data-rlwrap]'), d.gon!);
     }
     if (d.qa == null || d.qi == null) return;
     const x = this.cauQT(b);
