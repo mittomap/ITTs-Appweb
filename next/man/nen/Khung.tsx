@@ -1,6 +1,6 @@
 import { createRoot, type Root } from 'react-dom/client';
 import { flushSync } from 'react-dom';
-import type { MouseEvent } from 'react';
+import type { CSSProperties, MouseEvent } from 'react';
 import { A, chu as U, type Man, type MucMenu } from './app';
 import { Icon } from './chung';
 import { Html } from './html';
@@ -23,6 +23,8 @@ const SoBai = ({ n }: { n: number }) =>
       {n}
     </i>
   ) : null;
+/* Màu riêng của biểu tượng từng mục (A.mauMuc): CSS đọc biến --mi */
+const mau = (icon: string) => { const m = A.mauMuc(icon); return m ? ({ '--mi': m } as CSSProperties) : undefined; };
 /* Nhánh Luyện tập, Module khác ở menu trái: bấm hàng cha để mở, gập (data-navkho: app.js), hàng con mở từng kho, từng module */
 function Nhanh({ x }: { x: MucMenu }) {
   return (
@@ -35,6 +37,7 @@ function Nhanh({ x }: { x: MucMenu }) {
         aria-expanded={x.mo}
         aria-controls={x.mo ? 'nav-con-' + x.ma : undefined}
         aria-current={x.on ? 'true' : 'false'}
+        style={mau(x.icon)}
       >
         <Icon ve={x.icon} s={20} />
         <span>{x.ten}</span>
@@ -63,7 +66,7 @@ function Menu({ L, lop }: { L: MucMenu[]; lop: 'nav-a' | 'tab' | 'g-tn' }) {
         x.con ? (
           <Nhanh key={x.ten} x={x} />
         ) : (
-          <a key={x.ten + (x.lop || '')} className={lop + (x.lop ? ' ' + x.lop : '')} href={x.href} data-tour-at={x.tour} aria-label={x.ten} aria-current={x.on ? 'page' : 'false'}>
+          <a key={x.ten + (x.lop || '')} className={lop + (x.lop ? ' ' + x.lop : '')} href={x.href} data-tour-at={x.tour} aria-label={x.ten} aria-current={x.on ? 'page' : 'false'} style={mau(x.icon)}>
             <Icon ve={x.icon} s={lop === 'nav-a' ? 20 : 22} />
             <span>{lop === 'nav-a' ? x.ten : x.ngan}</span>
             <SoBai n={x.so} />
