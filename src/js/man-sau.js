@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 310345ef50710e10 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 536cbb2b5ce6273d */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -9476,7 +9476,7 @@
           tour: "mq-main",
           mood: "think",
           ten: T("hanTitle", { n: R.left }),
-          phu: import_app46.A.units().length ? T("hanText", { han: import_app46.A.MENTOR_VALID }) : T("hanText0"),
+          phu: import_app46.A.units().length ? T(R.thang ? "hanTextM" : "hanText", { han: import_app46.A.MENTOR_VALID }) : T("hanText0"),
           nut: import_app46.A.units().length ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("button", { className: "btn b-r", "data-shop": "app", children: T("hanBtn") }) : /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("a", { className: "btn b-r", href: "#/chon-lo-trinh", children: T("hanBtn0") })
         }
       );

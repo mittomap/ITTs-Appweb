@@ -23,7 +23,7 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 4 | Chốt giá | admin › Bán hàng › Bảng giá (giá 1 tháng mỗi kỳ thi, mức giảm mỗi tháng thêm, mức giảm tối đa, Early bird). |
 | 5 | Giáo viên soát đề do AI soạn | 4 đề Tổng hợp TOEIC, đề thi thử TOEIC số 1, 9 bài TOEIC bé giảng (cả giọng đọc trong video). |
 | 5b | Khóa bớt bài học mẫu TOEIC | 9 bài TOEIC đang đặt `free: '1'` (ai cũng học được) để anh xem. Trước khi bán: trang soạn bài, ô Ai được học, chỉ để Bài 1 mở. |
-| 6 | Mở admin › Tổng quan › **Sẵn sàng mở bán**, làm hết dòng đỏ rồi bật Đang bán thật | Từ lúc bật, trang quản trị app đăng nhập bằng **mật khẩu máy chủ** (`MENTOR_KEY`), `admin / 12345` hết dùng. Máy bật phải có sẵn mật khẩu đúng. |
+| 6 | Mở admin › Tổng quan › **Sẵn sàng mở bán**, làm hết dòng đỏ rồi bật Đang bán thật | Từ lúc bật, trang quản trị app đăng nhập bằng **mật khẩu máy chủ** (`MENTOR_KEY`), `admin / 12345` hết dùng. Máy bật phải có sẵn mật khẩu đúng. Xuất bản xong, mở lại trang này và xem dòng **Máy chủ kiểm gói Mentor** đã đạt: từ lúc đó tài khoản không có gói thì không xếp hàng gặp Mentor được, kể cả tài khoản mẫu của đội ngũ (cần thử thì cấp ngày Mentor ở Đơn chuyển khoản). |
 | 6b | Chặn dò mật khẩu, hạn của mật khẩu tạm trên bản Next.js | Chờ phương án của anh (28/12/2026). |
 | 7 | Phân người: ai xem đơn chuyển khoản, ai giữ Zalo, khung giờ nào | App chưa nhắn tin khi có đơn mới (docs/14 mục 5). Có giờ rồi thì ghi vào chữ "trong giờ làm việc" ở trang chuyển khoản (`coWait`). |
 | 8 | Quyết cách báo đơn mới tới điện thoại nhân viên | Đề xuất: bot Telegram gọi từ `order.gs`, không tốn tiền. Cần anh tạo bot và đồng ý. |
@@ -259,7 +259,7 @@ Còn phải làm:
 - Rớt kết nối: bản chạy thử dựa vào nhịp trang (Mentor 40 giây, học viên báo `here`). Bản chính thức nên dùng webhook Zoom (participant_joined/left) làm nguồn chính, nhịp trang làm dự phòng.
 - Thẻ Hôm nay ở Điều hành buổi (16/12/2026) lấy các lượt đã xong trong ngày của phòng đang trực từ `list` + `hist` mà máy chủ trả về. Bản chính thức: máy chủ trả đủ lượt trong ngày của chính Mentor đó (kể cả khi đổi phòng giữa ca), và cho Mentor sửa ghi chú lượt cũ có kiểm quyền (chỉ người đã gặp hoặc quản trị).
 
-- **Ẩn ô gợi ý ứng dụng của Zoom (17/12/2026):** nhận theo câu chữ (tiếng Việt, tiếng Anh). Zoom đổi câu ở bản SDK mới thì sửa `TIP_RX` trong `src/js/mentorq.js`.
+- **Ẩn ô gợi ý ứng dụng của Zoom (17/12/2026):** nhận theo câu chữ (tiếng Việt, tiếng Anh). Zoom đổi câu ở bản SDK mới thì sửa `TIP_RX` trong `next/man/mentor/zoom.ts`.
 - **Cài đặt Mentor đã lưu:** `callSecs` đổi mặc định 30 giây; nếu admin › Cài đặt Mentor đã lưu số khác thì số đã lưu vẫn được dùng.
 
 - **Video nổi góc màn khi cuộn (17/12/2026):** mới kiểm bằng Zoom giả lập. Khi có Zoom thật, thử trong lúc khung đang nổi: bảng Người tham gia › Thừa nhận, Trò chuyện, Cài đặt của Zoom có bị thu nhỏ hay bị cắt không (khung nổi dùng `transform:scale` + `overflow:hidden`); nếu bị, tự cho khung về chỗ cũ khi mở bảng. Nút trên thanh công cụ Zoom trong khung nổi nhỏ, trên điện thoại nên bấm khung để về rồi mới thao tác.

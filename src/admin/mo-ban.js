@@ -8,6 +8,9 @@
   /* Bản đang sửa (nháp), không phải bản học viên đang thấy: tải lại trang mà chưa xuất bản thì công tắc vẫn đúng */
   const sell = () => ((U().W || {}).RULES || {}).selling === true;
   const gg = () => ((U().W || {}).RULES || {}).googleOn === true;
+  let hoiLuc = 0;
+  const hoiBan = (ban) => { if (ban === 1 || Date.now() - hoiLuc < 30000 || !A.mq || !A.mq.api() || !localStorage.getItem(A.mq.AKEY)) return; hoiLuc = Date.now(); if (ban === 0) localStorage.removeItem('itts-mq-cfgsent');
+    setTimeout(() => { U().mqCfgSync(); A.mq.send('admin').then(() => { if (A.mq.net().ban !== ban) U().rerender(); }); }, 0); };
   const checks = () => {
     const W = U().W, P = W.PAYMENT || {}, C = W.CONTACT || {}, L = [], h = (k) => U().secHref(k);
     const api = has((W.AFI || {}).api) || has((W.MENTOR_ROOM || {}).api), bank = [!has(P.bankCode) && 'mã ngân hàng', !/^\d{6,20}$/.test(String(P.accountNo || '').replace(/\s/g, '')) && 'số tài khoản', !has(P.accountName) && 'tên chủ tài khoản'].filter(Boolean);
@@ -26,6 +29,10 @@
     /* Bản đang chạy còn mở cửa thử nghiệm không: chỉ báo điều đọc được từ dữ liệu */
     const seen = ((A.CONTENT_PUBLISHED || {}).RULES || {}).selling === true;
     L.push({ must: 1, ok: seen && sell(), t: 'Tài khoản mẫu', s: seen && sell() ? 'Đã khóa. Trang quản trị vào bằng mật khẩu máy chủ.' : sell() ? 'Bạn đã bật bán thật nhưng chưa xuất bản, nên tài khoản mẫu và mật khẩu mẫu ngoài app thật vẫn dùng được.' : 'Đang mở: ai biết mật khẩu mẫu cũng vào được, kể cả trang quản trị. Bật Đang bán thật rồi xuất bản thì app tự khóa.', go: h(sell() ? 'publish' : 'RULES') });
+    /* Bật bán thật rồi thì máy chủ phải tự kiểm gói Mentor (mentor.gs mqQuyen). Trang này tự gửi cài đặt lên, rồi hỏi lại máy chủ */
+    if (!seen && localStorage.getItem('itts-mq-tatban') === '1' && api) setTimeout(() => U().mqCfgSync(), 0); /* vừa xuất bản việc tắt bán thật: báo máy chủ thôi kiểm gói */
+    if (seen && api) { const ban = A.mq && A.mq.net ? A.mq.net().ban : 0; hoiBan(ban);
+      L.push({ must: 1, ok: ban === 1, t: 'Máy chủ kiểm gói Mentor', s: ban === 1 ? 'Đã bật. Chỉ tài khoản có gói mới xếp hàng gặp Mentor được.' : 'Máy chủ chưa kiểm. Bạn nhập mật khẩu máy chủ ở mục Mentor rồi mở lại trang này.', go: h('MENTOR_ROOM') }); }
     L.push({ ok: gg(), t: 'Hiện trên Google', s: gg() ? 'Đã bật. Xuất bản xong thì Google bắt đầu đọc app.' : 'Đang chặn từ lúc chạy thử. Khi chạy chính thức, bạn bật ở thẻ Hiện trên Google ngay trong trang này, rồi xuất bản.' });
     const tok = U().demoTok ? U().demoTok() : null;
     if (tok !== null) L.push({ must: 1, ok: !tok, t: 'Mã dùng thử của Cổng Mentor', s: tok ? 'Đang bật và hiện ngay ở màn đăng nhập, ai cũng vào được phòng thật. Tắt ở thẻ Tài khoản.' : 'Đã tắt.', go: h('mteam') });
@@ -57,7 +64,7 @@
     const v = [x.v[0] || '', x.v[1] || '']; v[+i] = t.value.trim(); R.seo = Object.assign({}, R.seo, { [k]: v }); if (U().saveKeys(['RULES']) < 0) { A.toast('Trình duyệt hết chỗ lưu nên chưa lưu được.', { type: 'err' }); return; }
     U().log('Sửa tiêu đề trên Google: ' + k); U().rerender(); });
   document.addEventListener('change', (e) => { const t = e.target; if (!t.dataset || t.dataset.mb !== 'on') return; const W = U().W, v = t.checked;
-    const set = () => { (W.RULES = W.RULES || {}).selling = v; A.RULES.selling = v; const n = U().saveKeys(['RULES']); if (n < 0) { A.toast('Trình duyệt hết chỗ lưu nên chưa lưu được.', { type: 'err' }); return; } U().log(v ? 'Bật chế độ bán thật' : 'Tắt chế độ bán thật'); U().rerender(); if (v && !gg()) return hoiGg(); A.toast(v ? 'Đã bật. Bạn xuất bản để học viên thấy.' : 'Đã tắt. Bạn xuất bản để học viên thấy.', 'ok'); };
+    const set = () => { (W.RULES = W.RULES || {}).selling = v; A.RULES.selling = v; const n = U().saveKeys(['RULES']); if (n < 0) { A.toast('Trình duyệt hết chỗ lưu nên chưa lưu được.', { type: 'err' }); return; } if (v) localStorage.removeItem('itts-mq-tatban'); else localStorage.setItem('itts-mq-tatban', '1'); U().log(v ? 'Bật chế độ bán thật' : 'Tắt chế độ bán thật'); U().rerender(); if (v && !gg()) return hoiGg(); A.toast(v ? 'Đã bật. Bạn xuất bản để học viên thấy.' : 'Đã tắt. Bạn xuất bản để học viên thấy.', 'ok'); };
     if (v) { /* từ lúc bật, trang quản trị đăng nhập bằng mật khẩu máy chủ: máy này phải có mật khẩu đúng rồi mới cho bật, để không tự khóa mình ở ngoài */
       const url = A.afi && A.afi.api ? A.afi.api() : '', k = localStorage.getItem((A.mq && A.mq.AKEY) || 'itts-mq-key') || ''; if (!url) return set();
       if (!k) { A.toast('Bạn nhập mật khẩu máy chủ ở mục Đơn chuyển khoản trước đã. Khi bán thật, trang này đăng nhập bằng mật khẩu đó.', { type: 'warn', long: true }); return U().rerender(); }

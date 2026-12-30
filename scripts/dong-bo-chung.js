@@ -41,7 +41,7 @@ const MAN = [
   [/luyen-tap/, ['../next/man/luyen-tap', 'js/views/practice.js', 'js/views/qbank.js']],
   [/thi-thu/, ['../next/man/thi-thu', 'js/views/mock.js', 'js/views/mock-a2.js']],
   [/thanh-toan|gio-hang/, ['../next/man/mua', 'js/views/checkout.js']],
-  [/hoi-mentor/, ['../next/man/hoi-mentor', 'js/views/mentor.js', 'js/mentorq.js']],
+  [/hoi-mentor/, ['../next/man/hoi-mentor', '../next/man/mentor']],
   [/module/, ['../next/man/module', 'js/views/modules.js', 'js/views/modules2.js']],
   [/dang-ky-thi/, ['../next/man/thi', 'js/views/examreg.js']],
   [/so-tay/, ['js/guidebook.js']],

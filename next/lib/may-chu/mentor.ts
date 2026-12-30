@@ -8,6 +8,8 @@
 import { createHmac, randomUUID } from 'node:crypto';
 import { db, giaoDich, type Db } from '../db';
 import { bam, chuNhan, laQuanTri, ngayVN, SAI_KHOA, type P, type TraLoi } from './chung';
+import { quyenMentor } from './quyen-mentor';
+import { xacMinh } from './tai-khoan';
 import { chuCa, CONG_BU, docKho, ghiDem, ghiKho } from './kho-mentor';
 
 export const MQ_ADM_ACT = /^mentor_(admin|cfg|pause|next|callto|remove|finish|answer|credit|host|live|roomset|turnnote|me|issue|team|teamset|issuedone|kick)$/;
@@ -36,6 +38,12 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
   };
 
   /* ---------- Hàng chờ, câu hỏi, cộng bù ---------- */
+  /* Quyền dùng Mentor khi đang bán thật (cfg.ban), như mqQuyen, mqQuyenTk ở mentor.gs. App bản cũ chưa gửi tài khoản thì nhờ tải lại trang */
+  async function mqQuyen(p, S, C, owner) {
+    const t = await xacMinh(c, p); if (t === null) return { e: 'Bạn tải lại trang rồi thử lại nhé.' };
+    return t ? mqQuyenTk(t, S, C, owner) : { e: 'tk' };
+  }
+  const mqQuyenTk = (acc, _S, C, owner) => quyenMentor(c, acc, owner, Math.max(1, +C.validMonths || 6), C.freeAsks == null ? 1 : +C.freeAsks || 0);
   const TRUOC = new Map(), lay = (r) => r.rows.map((x) => x.data);
   /* owner: học viên chỉ xem thì chỉ đọc câu hỏi, lịch sử của mình */
   async function mqLoad(owner = '') {
@@ -54,9 +62,9 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
   async function mqSave(S) {
     for (const [bang, L] of [['entries', [...S.list, ...S.hist]], ['asks', S.asks], ['credits', S.cred || []]]) for (const x of L) {
       const s = chuoi(x); if (TRUOC.get(x.id) === s) continue; TRUOC.set(x.id, s);
-      if (bang === 'entries') await c.query("insert into mentor_sessions (code, session_date, learner_key, status, room_code, data, created_at) values ($1,$2,$3,$4,$5,$6,to_timestamp($7::float8 / 1000)) on conflict (code) do update set session_date = excluded.session_date, status = excluded.status, room_code = excluded.room_code, data = excluded.data, created_at = excluded.created_at where mentor_sessions.status <> 'credit'", [x.id, x.day || S.day, x.owner, x.status, x.room || '', s, x.at]);
-      else if (bang === 'asks') await c.query('insert into mentor_questions (code, learner_key, status, data, created_at) values ($1,$2,$3,$4,to_timestamp($5::float8 / 1000)) on conflict (code) do update set status = excluded.status, data = excluded.data', [x.id, x.owner, x.status, s, x.at]);
-      else await c.query(CONG_BU, [x.id, x.owner, x.entry || '', s, x.at]);
+      if (bang === 'entries') await c.query("insert into mentor_sessions (code, session_date, learner_key, status, room_code, data, created_at, account_id) values ($1,$2,$3,$4,$5,$6,to_timestamp($7::float8 / 1000),(select id from accounts where id = $8::uuid)) on conflict (code) do update set account_id = excluded.account_id, session_date = excluded.session_date, status = excluded.status, room_code = excluded.room_code, data = excluded.data, created_at = excluded.created_at where mentor_sessions.status <> 'credit'", [x.id, x.day || S.day, x.owner, x.status, x.room || '', s, x.at, x.acc || null]);
+      else if (bang === 'asks') await c.query('insert into mentor_questions (code, learner_key, status, data, created_at, account_id) values ($1,$2,$3,$4,to_timestamp($5::float8 / 1000),(select id from accounts where id = $6::uuid)) on conflict (code) do update set account_id = excluded.account_id, status = excluded.status, data = excluded.data', [x.id, x.owner, x.status, s, x.at, x.acc || null]);
+      else await c.query(CONG_BU, [x.id, x.owner, x.entry || '', s, x.at, x.acc || null]);
     }
     const st = chuCa(S); if (st !== K0.get('mentor_state')) K.dat('mentor_state', st);
     await luu();
@@ -209,7 +217,7 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
   function mqToAsk(S, e, ch) {
     /* Học viên không ghi câu hỏi thì không có gì để trả lời: không tạo tin nhắn trống (app gửi kèm câu mặc định) */
     var tx = String(e.text || '').trim(); if (!(e.files || []).length && (!tx || tx === 'Em hỏi trực tiếp khi vào phòng.')) return;
-    var a = { id: 'h' + e.id, owner: e.owner, name: e.name, skill: e.skill, text: e.text, files: e.files || [], ctx: e.ctx || null, at: Date.now(), from: 'queue', status: 'new' };
+    var a = { id: 'h' + e.id, owner: e.owner, name: e.name, skill: e.skill, text: e.text, files: e.files || [], ctx: e.ctx || null, at: Date.now(), from: 'queue', status: 'new' }; if (e.acc) a.acc = e.acc;
     S.asks.push(a); ch[a.id] = a;
   }
   function mqBreakMs(C) { return Math.max(5, Math.min(600, +C.breakSecs || 30)) * 1000; }
@@ -267,7 +275,7 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
   /* Học viên chỉ thấy đầy đủ dòng của mình; người khác chỉ còn trạng thái, phòng, giờ (để đếm người chờ, ước tính giờ vào) */
   function mqView(S, owner, all) {
     /* Admin thấy sid (mã học viên rút gọn, để gộp các lượt của cùng một người); học viên không thấy ghi chú, đánh giá, nhãn riêng của Mentor */
-    var strip = function (x) { var o = JSON.parse(JSON.stringify(x)); var me = !!owner && o.owner === owner; if (all && o.owner) o.sid = String(o.owner).slice(0, 12); delete o.owner; if (!all) { delete o.note; delete o.rate; delete o.tags; delete o.zc; delete o.prof; } else { delete o.myNote; } /* ghi chú riêng của học viên: chỉ học viên thấy */ o.me = me; return o; };
+    var strip = function (x) { var o = JSON.parse(JSON.stringify(x)); var me = !!owner && o.owner === owner; if (all && o.owner) o.sid = String(o.owner).slice(0, 12); delete o.owner; delete o.acc; if (!all) { delete o.note; delete o.rate; delete o.tags; delete o.zc; delete o.prof; } else { delete o.myNote; } /* ghi chú riêng của học viên: chỉ học viên thấy */ o.me = me; return o; };
     var mine = function (x) { return all || (owner && x.owner === owner); };
     return {
       day: S.day,
@@ -284,7 +292,7 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
   /* ---------- Xử lý từng yêu cầu ---------- */
   async function mqHandle(p) {
     var act = String(p.action || '').replace(/^mentor_/, '');
-    var S = await mqLoad(), C = mqCfg(), ch = {}, res = { ok: true };
+    var S = await mqLoad(), C = mqCfg(), ch = {}, res = { ok: true }, Q = null; /* Q: quyền dùng Mentor của tài khoản đang gọi (quyen-mentor.ts), chỉ có khi đang bán thật */
     S.live = S.live || {}; MQ_LIVE = S.live;
     var LN0 = act === 'ping' ? mqLiveNow(C, Date.now()) : [];
     if (act === 'ping') return { ok: true, tok: mqDemoWho() ? mqDemo().tok : '', zoom: mqZoomReady(), key: K.doc('MENTOR_KEY').length >= 8, rooms: await mqRoomInfo(C), ready: mqRooms(C).map(function (r) { return r.id; }), live: LN0, now: Date.now() };
@@ -361,7 +369,7 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
       if (!pv || typeof pv !== 'object' || !(mine(pid) || (who && who.admin))) res = { ok: false, error: 'Phòng này không do máy bạn trực.' };
       else pv.pause = p.on === '1' ? Date.now() : 0;
     }
-    if (act === 'cfg') { var c = mqJson(p.cfg, 8500); if (!c) return { ok: false, error: 'cfg' }; K.dat('MENTOR_CFG', JSON.stringify(c)); C = mqCfg(); }
+    if (act === 'cfg') { var c = mqJson(p.cfg, 8500); if (!c) return { ok: false, error: 'cfg' }; if (C.ban && p.tatban !== '1') c.ban = 1; /* đã bật thì chỉ tắt được bằng công tắc Đang bán thật: nhiều bản admin cùng gửi cài đặt về đây, bản cũ không được tự mở cửa lại */ K.dat('MENTOR_CFG', JSON.stringify(c)); C = mqCfg(); }
     mqTick(S, C, ch);
     if (act === 'pause' && res.ok && p.on !== '1') mqCallNext(S, C, String(p.room || ''), ch); /* Bắt đầu tự động nhận: mời ngay người kế tiếp */
     var now = Date.now(), find = function (L, id) { return L.filter(function (x) { return x.id === id; })[0]; };
@@ -380,7 +388,10 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
         var max = +C.maxQueue || 0, n = S.list.filter(function (e) { return e.status === 'wait'; }).length;
         if (max && n >= max) res = { ok: false, error: 'Hàng chờ đã đủ ' + max + ' người. Bạn nhắn câu hỏi cho Mentor, hoặc thử lại sau ít phút nhé.' };
         else if (txt('text').length < 5) res = { ok: false, error: 'Câu hỏi quá ngắn.' };
-        else { var want = mqRooms(C).some(function (r) { return r.id === p.want; }) ? String(p.want) : ''; var e = { id: mqId(S, 'q'), rid: rid, day: S.day, owner: owner, cAt: +p.cAt || 0, cv: +p.cv || 0, name: txt('name', 80) || 'Học viên', skill: txt('skill', 60), text: txt('text'), files: mqFiles(p.files), ctx: mqJson(p.ctx), prof: mqJson(p.prof, 2500), want: want, kind: 'live', status: 'wait', at: now, calls: 0 }; S.list.push(e); ch[e.id] = e; res.id = e.id; }
+        else if (C.ban && (Q = await mqQuyen(p, S, C, owner)).e) res = { ok: false, error: Q.e };
+        else if (Q && !Q.vao) res = { ok: false, error: 'goi' };
+        else if (Q && S.list.some(function (z) { return z.acc === Q.acc && /^(wait|call|in)$/.test(z.status); })) res = { ok: false, error: 'Bạn đang trong hàng chờ rồi.' }; /* cùng tài khoản, máy khác */
+        else { var want = mqRooms(C).some(function (r) { return r.id === p.want; }) ? String(p.want) : ''; var e = { id: mqId(S, 'q'), rid: rid, day: S.day, owner: owner, cAt: +p.cAt || 0, cv: +p.cv || 0, name: txt('name', 80) || 'Học viên', skill: txt('skill', 60), text: txt('text'), files: mqFiles(p.files), ctx: mqJson(p.ctx), prof: mqJson(p.prof, 2500), want: want, kind: 'live', status: 'wait', at: now, calls: 0 }; if (Q) e.acc = Q.acc; S.list.push(e); ch[e.id] = e; res.id = e.id; }
       }
     } else if (act === 'mynote') { /* Ghi chú riêng của học viên trong lượt (anh 17/12/2026): lưu cùng lượt trên máy chủ, đổi máy hay xóa dữ liệu trình duyệt vẫn còn */
       var xn = find(S.list, p.id) || find(S.hist, p.id);
@@ -392,10 +403,14 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
     } else if (act === 'ask') {
       if (txt('text').length < 5) res = { ok: false, error: 'Câu hỏi quá ngắn.' };
       else if (S.asks.filter(function (x) { return x.owner === owner && x.status === 'new'; }).length >= 10) res = { ok: false, error: 'Bạn đang có 10 câu chờ Mentor trả lời. Mentor trả lời bớt rồi bạn hỏi tiếp nhé.' };
-      else { var a = { id: mqId(S, 'a'), rid: rid, owner: owner, cAt: +p.cAt || 0, cv: +p.cv || 0, name: txt('name', 80) || 'Học viên', skill: txt('skill', 60), text: txt('text'), files: mqFiles(p.files), ctx: mqJson(p.ctx), trial: p.trial === '1', at: now, from: /^(text|lesson)$/.test(p.from) ? p.from : 'text', status: 'new' }; S.asks.push(a); ch[a.id] = a; res.id = a.id; }
+      else if (C.ban && (Q = await mqQuyen(p, S, C, owner)).e) res = { ok: false, error: Q.e };
+      else if (Q && !Q.ok && Q.thu <= 0) res = { ok: false, error: 'thu' };
+      else { var a = { id: mqId(S, 'a'), rid: rid, owner: owner, cAt: +p.cAt || 0, cv: +p.cv || 0, name: txt('name', 80) || 'Học viên', skill: txt('skill', 60), text: txt('text'), files: mqFiles(p.files), ctx: mqJson(p.ctx), trial: Q ? !Q.ok : p.trial === '1', at: now, from: /^(text|lesson)$/.test(p.from) ? p.from : 'text', status: 'new' }; if (Q) { a.acc = Q.acc; } S.asks.push(a); ch[a.id] = a; res.id = a.id; }
     } else if (act === 'edit' || act === 'leave' || act === 'enter' || act === 'end' || act === 'move' || act === 'ticket' || act === 'hold') {
       var x = find(S.list, p.id);
       if (!x || x.owner !== owner) res = { ok: false, error: 'not_found' };
+      /* Đang bán thật: vé và lúc vào phòng phải là lượt của tài khoản có gói. Xem lại quyền mỗi lần vì đơn có thể vừa bị hủy sau lúc xếp hàng. Đã từng vào phòng trong lượt này (inAt) thì cho vào lại */
+      else if (C.ban && x.status === 'call' && !(x.acc && x.inAt) && /^(ticket|enter)$/.test(act) && ((Q = x.acc ? await mqQuyenTk(x.acc, S, C, owner) : await mqQuyen(p, S, C, owner)) || { e: 'tk' }) && (!Q || Q.e || !Q.vao)) res = { ok: false, error: Q ? Q.e || 'goi' : 'tk' };
       else if (act === 'edit' && (x.status === 'wait' || x.status === 'call')) { x.skill = txt('skill', 60); x.text = txt('text'); x.files = mqFiles(p.files); ch[x.id] = x; }
       else if (act === 'leave' && (x.status === 'wait' || x.status === 'call')) { x.status = 'left'; x.endAt = now; x.endWhy = 'self'; ch[x.id] = x; }
       else if (act === 'move') { /* đổi phòng một lần, xếp lại cuối hàng */
@@ -416,8 +431,8 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
       else if (act === 'hold') { if (x.status === 'call') { x.callAt = now; x.ackAt = now; ch[x.id] = x; } }
       else if (act === 'enter') {
         if (x.status !== 'call' && x.status !== 'in') res = { ok: false, error: 'Chưa tới lượt bạn hoặc lượt đã hết.' };
-        else if (x.status === 'call') { x.status = 'in'; x.inAt = x.inAt || now; x.used = +x.used || 0; x.tick = now; x.run = false; x.sSeen = now; x.sGone = 0; x.zMiss = 0; x.back = 0; x.usedSession = x.usedSession || p.session === '1'; ch[x.id] = x; }
-        else if (p.session === '1' && !x.usedSession) { x.usedSession = true; ch[x.id] = x; }
+        else if (x.status === 'call') { x.status = 'in'; x.inAt = x.inAt || now; x.used = +x.used || 0; x.tick = now; x.run = false; x.sSeen = now; x.sGone = 0; x.zMiss = 0; x.back = 0; if (C.ban) { if (Q) x.acc = Q.acc; if (!x.usedSession) { Q = Q || await mqQuyenTk(x.acc, S, C, owner); if (Q && Q.tru) { x.usedSession = true; x.uDay = mqDay(now); } } } else x.usedSession = x.usedSession || p.session === '1'; ch[x.id] = x; }
+        else if (!C.ban && p.session === '1' && !x.usedSession) { x.usedSession = true; ch[x.id] = x; }
       } else if (act === 'end' && x.status === 'in') { x.status = 'done'; x.endAt = now; x.endWhy = 'self'; ch[x.id] = x; }
     } else if (/^(askedit|askadd|withdraw|followup)$/.test(act)) {
       var q = find(S.asks, p.id);
@@ -427,7 +442,9 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
       else if (act === 'askadd' && q.status === 'new') { var c2 = mqCur(q); q.rid = rid; (c2.adds = c2.adds || []).push({ text: txt('text'), files: mqFiles(p.files), at: now }); ch[q.id] = q; }
       else if (act === 'withdraw' && q.status === 'new') { q.rid = rid; if (q.more && q.more.length && !q.more[q.more.length - 1].answer) { q.more.pop(); q.status = 'ans'; } else { q.status = 'off'; q.offAt = now; } ch[q.id] = q; }
       else if (act === 'followup' && q.status === 'ans' && (q.more || []).length >= 20) res = { ok: false, error: 'Câu này đã hỏi thêm nhiều lần. Bạn gửi thành câu hỏi mới nhé.' };
-      else if (act === 'followup' && q.status === 'ans') { q.rid = rid; (q.more = q.more || []).push({ text: txt('text'), files: mqFiles(p.files), at: now, trial: p.trial === '1' }); q.status = 'new'; q.seen = true; ch[q.id] = q; }
+      else if (act === 'followup' && q.status === 'ans' && C.ban && (Q = await mqQuyen(p, S, C, owner)).e) res = { ok: false, error: Q.e };
+      else if (act === 'followup' && q.status === 'ans' && Q && !Q.ok && Q.thu <= 0) res = { ok: false, error: 'thu' };
+      else if (act === 'followup' && q.status === 'ans') { q.rid = rid; (q.more = q.more || []).push({ text: txt('text'), files: mqFiles(p.files), at: now, trial: Q ? !Q.ok : p.trial === '1' }); if (Q) { q.acc = q.acc || Q.acc; } q.status = 'new'; q.seen = true; ch[q.id] = q; }
       else res = { ok: false, error: 'state' };
     } else if (act === 'seen') {
       S.asks.forEach(function (a) { if (a.owner === owner && a.status === 'ans' && !a.seen) { a.seen = true; ch[a.id] = a; } });
@@ -484,7 +501,7 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
     } else if (act === 'credit') { /* cộng bù: ghi nhận sai sót của một lượt, cộng lại buổi cho đúng học viên đó */
       var en = find(S.list, p.id) || find(S.hist, p.id);
       if (!en || !txt('why', 300) || !txt('by', 80)) res = { ok: false, error: 'Ghi lý do và người cộng.' };
-      else { var cr = { id: mqId(S, 'c'), owner: en.owner, entry: en.id, name: en.name, n: Math.max(1, Math.min(10, parseInt(p.n, 10) || 1)), why: txt('why', 300), by: txt('by', 80), at: now }; S.cred = S.cred || []; S.cred.push(cr); ch[cr.id] = cr; }
+      else { var cr = { id: mqId(S, 'c'), owner: en.owner, entry: en.id, name: en.name, n: Math.max(1, Math.min(10, parseInt(p.n, 10) || 1)), why: txt('why', 300), by: txt('by', 80), at: now }; if (en.acc) cr.acc = en.acc; S.cred = S.cred || []; S.cred.push(cr); ch[cr.id] = cr; }
     } else if (act === 'answer') {
       var aa = find(S.asks, p.id);
       if (!aa || aa.status === 'off' || !txt('text', 3000)) res = { ok: false, error: 'not_found' };
@@ -554,6 +571,7 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
     res.rooms = await mqRoomInfo(C);
     res.ready = mqRooms(C).map(function (r) { return r.id; });
     res.zoomReady = mqZoomReady();
+    if (admin) res.ban = C.ban ? 1 : 0; /* trang Sẵn sàng mở bán đọc: máy chủ đã kiểm gói chưa */
     return res;
   }
 

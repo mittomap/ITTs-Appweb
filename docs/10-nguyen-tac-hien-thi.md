@@ -258,7 +258,7 @@ Lỗi gốc: mọi thông báo là một dải đen giữa đáy màn, cùng m�
 - **Thẻ cố định (chỉ tin có nút bấm hoặc sticky), thời gian:** thường hiện ít nhất `DISPLAY.toastSecs` (admin › Cài đặt › Cỡ hiển thị), câu dài tự lâu hơn (~60ms/ký tự, tối đa 12 giây), lỗi lâu hơn 1,5 lần; `long: true` (quan trọng) hiện `DISPLAY.toastLongSecs`; `sticky: true` ở tới khi bấm đóng hoặc tình huống hết (vd. "Còn 1 phút nữa là hết lượt" đóng khi lượt kết thúc). Rê chuột, chạm, chọn bằng bàn phím vào thông báo thì dừng đếm. Mọi thông báo có nút đóng (X, chữ chú thích `UI_TEXT.toastClose`), Esc đóng cái mới nhất (khi không có hộp thoại mở). Lúc tour hay chế độ chỉ vào đang chạy (thông báo bị ẩn) thì chưa đếm giờ.
 - **Vị trí thẻ cố định:** máy tính góc trên phải, điện thoại trên cùng; luôn ngay dưới thanh trên cùng đang dính (thanh đầu trang app / admin, thanh làm bài `.exam-bar`; `tstPlace` trong util.js đo lại khi cuộn). Không che nút quay lại, giỏ, đồng hồ làm bài, thanh tab, nút chính cuối trang, Bé Cam, video nổi góc dưới (mục 13). Xếp chồng, cái mới ở trên, tối đa 3 (điện thoại 2); khi phải bỏ bớt thì bỏ cái hạng thấp nhất trước (lỗi > cảnh báo > tin quan trọng > thường), nên thông báo thường không đẩy mất lỗi hay cảnh báo. Cùng `key` (hoặc cùng chữ) thì thay chỗ nhau, không chồng hai cái giống nhau.
 - **Nút hành động** (`action: { label, fn }`) chỉ khi có việc làm ngay ở chỗ khác (vd. "Xem" khi Mentor giao bài luyện), chữ nút sửa được trong admin.
-- **Không dùng toast thay cho:** lỗi của form (hiện dưới form, mục 14), "đến lượt vào phòng" (hộp báo lớn + chuông, `mentorq.js`), trạng thái kéo dài (đồng hồ lượt, dải chuông gọi Mentor). Toast chỉ là lời nhắc thêm cho các chỗ đó.
+- **Không dùng toast thay cho:** lỗi của form (hiện dưới form, mục 14), "đến lượt vào phòng" (hộp báo lớn + chuông, `next/man/mentor/bao-luot.ts`), trạng thái kéo dài (đồng hồ lượt, dải chuông gọi Mentor). Toast chỉ là lời nhắc thêm cho các chỗ đó.
 - **Trình đọc màn hình:** chữ thông báo được ghi vào hai vùng đọc cố định (`#toast-live-assertive` cho `warn` / `err`, `#toast-live-polite` cho `ok` / `info`), có sẵn từ lần đầu, vì vùng live chèn mới cùng lúc với chữ thường không được đọc.
 
 ## 23. Nút bấm phải cho biết đã ăn (17/12/2026, anh: "người ta không biết bấm đã ăn hay chưa")
@@ -326,7 +326,7 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 - **Vì sao không gửi hết lên máy chủ:** Apps Script chậm, giới hạn lượt gọi; gửi mỗi lần gõ làm chậm cả hàng chờ. Nháp trên máy đủ cho F5, đóng nhầm tab, mất mạng; máy chủ chỉ nhận bản đáng giữ.
 - **Không đè bản mới hơn:** nháp ghi kèm "mốc" của bản đã lưu lúc bắt đầu sửa (giờ lưu ghi chú, nội dung + trạng thái phản hồi, mã băm nội dung admin). Mở lại mà mốc khác (đã sửa ở máy khác) thì bỏ nháp.
 - **Nói rõ:** khôi phục thì báo một dòng; ô có nháp ghi nhỏ "Nháp đã lưu trên máy này". Không hỏi "Rời khỏi trang?" trừ khi không cất được nháp.
-- Đang dùng: Cổng Mentor (ghi chú, bài về nhà, trả lời phản hồi: `mqNdKeep`, `mqAnsGet` trong `src/admin/admin.js`), trang quản trị (`admStash`), trình soạn (nháp riêng sẵn có).
+- Đang dùng: Cổng Mentor (ghi chú, bài về nhà, trả lời phản hồi: `mqNdKeep`, `mqAnsGet` trong `next/man/mentor/dieu-hanh/ghi-chu.ts`), trang quản trị (`admStash`), trình soạn (nháp riêng sẵn có).
 
 ## 26. Dãy số hoạt động dài: gọn một dòng, trượt theo số đang làm (17/12/2026, anh: "số trang nhiều thì ẩn bớt, bấm gần tới thì hiện tuần tự, ẩn cái đã qua, gọn trên 1 dòng")
 
