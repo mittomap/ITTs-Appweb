@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { A, chu, type KhoaHoc as Khoa } from '../nen/app';
 import { Icon, kieu, MoDau } from '../nen/chung';
 import { Html } from '../nen/html';
+import { mauChang } from '../nen/mau-chang';
 import { dangKy, useDuLieu, useGiuCho, useNghe } from '../nen/man';
 import { BoTuVan } from '../tu-van/BoTuVan';
 import { MayTuVan } from '../tu-van/may';
@@ -25,7 +26,6 @@ const boNho = () => {
 /* Xem thông tin từng chặng: mỗi kỳ thi một biểu đồ cột bậc thang, mỗi chặng một cột, cột cao dần theo trình độ (anh 30/12/2026, gửi mẫu các khóa IELTS).
    Ba tốc độ của một chặng cùng đích nên cùng một cột: thanh chọn tốc độ ở trên đổi thời gian, số bài và nơi cột dẫn tới.
    Thời gian: A.goalLegWeeks theo số giờ mỗi ngày của người xem, khớp dòng Thời lượng ở trang chặng */
-const MAU_COT = ['bg-[#9BD5FF]', 'bg-[#C9AEFF]', 'bg-[#FFA9CB]', 'bg-[#86DDCB]'];
 const nhanMuc = (c: Khoa) => {
   const b = c.exam === 'VSTEP' ? A.VSTEP_LEVELS.find((x) => x.level === c.target) : undefined;
   return b ? b.band : t('cBacDat', { muc: c.target || '' });
@@ -47,8 +47,8 @@ function CotChang({ goc, c, i, n, gio }: { goc: Khoa; c: Khoa; i: number; n: num
         <small className="text-14 text-ink2 max-480:text-13">{A.lauTx(tuan, 'con')}</small>
       </span>
       <span
-        className={'relative h-[var(--c)] max-480:h-[var(--cn)] flex flex-col items-start gap-1 rounded-t-14 rounded-b-4 p-2.5 transition-[filter] can-hover:group-hover:brightness-95 ' + (n > 3 ? 'max-480:p-1.5 ' : 'max-480:p-2 ') + MAU_COT[i % MAU_COT.length]}
-        style={kieu({ '--c': 124 + i * Math.min(52, Math.round(130 / Math.max(1, n - 1))) + 'px', '--cn': 120 + i * Math.min(38, Math.round(96 / Math.max(1, n - 1))) + 'px' })}
+        className={'relative h-[var(--c)] max-480:h-[var(--cn)] flex flex-col items-start gap-1 rounded-t-14 rounded-b-4 p-2.5 transition-[filter] can-hover:group-hover:brightness-95 ' + (n > 3 ? 'max-480:p-1.5 ' : 'max-480:p-2 ') + 'bg-[color:var(--mc)]'}
+        style={kieu({ '--mc': mauChang(i).cot, '--c': 124 + i * Math.min(52, Math.round(130 / Math.max(1, n - 1))) + 'px', '--cn': 120 + i * Math.min(38, Math.round(96 / Math.max(1, n - 1))) + 'px' })}
       >
         <span className="rounded-8 bg-card text-redI font-bold text-14 px-2 py-0.5 whitespace-nowrap max-480:text-13 max-480:px-1">{nhanMuc(goc)}</span>
         <span className="text-14 font-semibold mt-0.5 max-480:text-13">{`${c.sessions} ${A.sesW(c)}`}</span>
