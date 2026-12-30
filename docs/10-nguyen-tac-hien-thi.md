@@ -817,4 +817,4 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 
 - Hàng nút chọn (`.seg`: số phút, ngày học ở Lộ trình, Màu nhấn ở Hồ sơ, mức hiểu bài ở Cổng Mentor), hàng phần đề (`.mk-tabs`), các bước dùng thử (`.try-c`): ô đang chọn nền `var(--ac)`, chữ trắng. `--ac` theo màu bé (Bé Dâu là đỏ, Bé Cam là cam, Bé Đào là hồng đậm), đã tính sẵn để chữ trắng đọc rõ. Không dùng `var(--ink)` cho ô đang chọn.
 - Dải chuyển mục nền nhạt chữ đỏ (`.sh-seg`, `.filters`, menu trái) giữ như cũ.
-- Trang Lộ trình đến ngày thi và thẻ của trang này ở Trang chủ không kèm hình bé: góc màn đã có bé nổi. Chỉ giữ ở màn khóa (chưa có gói) và Nhà tiên tri, chỗ bé nói.
+- Trang Lộ trình đến ngày thi và thẻ của trang này ở Trang chủ không kèm hình bé: góc màn đã có bé nổi. Chỉ giữ ở màn khóa (chưa có gói) và lời của Nhà tiên tri, chỗ bé nói.

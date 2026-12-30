@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 804b3356bd4e7578 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 47c419ac3b242bac */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -2488,13 +2488,13 @@
     const luc = import_app11.A.tk && import_app11.A.tk.savedAt ? import_app11.A.tk.savedAt() : 0, d = new Date(luc || 0), hai = (n) => String(n).padStart(2, "0");
     return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(DauHoSo, { sua, doi: () => datSua(!sua) }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_html7.Html, { h: import_app11.A.tkNote ? import_app11.A.tkNote() : "" }),
       import_app11.A.auth && import_app11.A.auth.who === "demo" && import_app11.A.demoOwnAsk ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(KhoaMau, {}) : null,
       /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_html7.Html, { h: import_app11.A.ordCard ? import_app11.A.ordCard() : "" }),
       sua ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(FormThongTin, {}, lan) : null,
       /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_html7.Html, { h: import_app11.A.accountTable() }),
       /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_html7.Html, { h: import_app11.A.orderHistory ? import_app11.A.orderHistory() : "" }),
       /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_html7.Html, { h: import_app11.A.examRegCard ? import_app11.A.examRegCard() : "" }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_html7.Html, { h: import_app11.A.tkNote ? import_app11.A.tkNote() : "" }),
       /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "card pad stack", children: [
         /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h2", { style: tieuDe, children: import_app11.A.uiTx("pfMore") }),

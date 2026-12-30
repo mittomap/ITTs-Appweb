@@ -64,7 +64,6 @@ export function NhaTienTri() {
   if (o.wait || o.tre)
     return (
       <div className="po-wait col-span-full flex items-center gap-3 [border-top:1px_solid_var(--line)] pt-3.5 max-640:flex-wrap [&_p]:flex-1 [&_p]:m-0 [&_p]:text-15" data-tour-at="odds">
-        <Be mood="think" s={44} />
         <p>{o.wait ? A.uiTx('oddsNeed', { n: o.wait, dich: o.tg }) : A.uiTx('oddsLate', { n: o.tre })}</p>
         {o.wait ? (
           <a className="btn btn-sm b-o" href="#/luyen-tap">

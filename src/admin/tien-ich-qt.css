@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu dbc579cf62fdc839 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu f3d21fe2fb7818b8 */
 *,
 ::before,
 ::after {
@@ -933,9 +933,6 @@
 }
 .grid-cols-\[auto_minmax\(0\,1fr\)\] {
   grid-template-columns: auto minmax(0, 1fr);
-}
-.grid-cols-\[auto_minmax\(0\,1fr\)_auto\] {
-  grid-template-columns: auto minmax(0, 1fr) auto;
 }
 .grid-cols-\[minmax\(0\,\.95fr\)_minmax\(0\,1\.05fr\)\] {
   grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);

@@ -249,7 +249,6 @@ button.ses-h:hover{background:var(--soft2)}
 .passage p+p{margin-top:10px}
 .audio{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;flex-wrap:wrap}
 .audio .play{width:56px;height:56px;border-radius:50%;border:0;background:var(--ac);color:#fff;display:grid;place-items:center;box-shadow:0 4px 0 var(--acD);flex:none}
-.audio .play.on{background:var(--ink)}
 .audio .meta{flex:1 1 180px;font-size:14px;color:var(--mute)}
 .audio .meta b{display:block;color:var(--ink);font-size:15px}
 .transcript{font-size:14px;color:var(--ink2);background:var(--card);border:1px dashed var(--line2);border-radius:12px;padding:12px 14px;line-height:1.6}
@@ -354,7 +353,7 @@ button.ses-h:hover{background:var(--soft2)}
 .field input,.field select{height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:15px}
 .seg{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:12px;width:max-content;max-width:100%;flex-wrap:wrap}
 .seg button{height:40px;padding:0 16px;border-radius:9px;border:0;background:none;font-size:14px;font-weight:600;color:var(--mute)}
-.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button[aria-pressed=true]{box-shadow:0 1px 3px rgba(0,0,0,.12)}
 
 /* ---------- Thẻ bài tập kiểu Duolingo (theo ảnh mẫu) ---------- */
 .tag.up{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:5px 12px}
@@ -1442,7 +1441,6 @@ a.er-opt{text-decoration:none}
 .ws-f+.ws-f{margin-top:-4px}
 .ws-chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 .ws-chip i{font-style:normal;font-size:12px;color:var(--mute);font-weight:700}
-.ws-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
 .ws-chip[aria-pressed="true"] i{color:inherit;opacity:.75}
 .ws-card{border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .ws-card>summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
@@ -2269,7 +2267,7 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .b-dark:active:not(:disabled),.qtr-btn.pri:active:not(:disabled),.mq-z-b:active:not(:disabled){filter:brightness(.88)}
 .is-busy{cursor:progress}
 .is-spin{position:relative;color:transparent!important;--spin:var(--ink2)}.is-spin>*{opacity:0}
-.b-r.is-spin,.b-g.is-spin,.qtr-btn.pri.is-spin,.mq-z-b.is-spin{--spin:#fff}.b-dark.is-spin,.seg button[aria-pressed="true"].is-spin{--spin:var(--card)}
+.b-r.is-spin,.b-g.is-spin,.qtr-btn.pri.is-spin,.mq-z-b.is-spin,.seg button[aria-pressed="true"].is-spin{--spin:#fff}.b-dark.is-spin{--spin:var(--card)}
 .is-spin::after{content:'';position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border:2px solid var(--spin);border-right-color:transparent;border-radius:50%;animation:btnSpin .7s linear infinite}
 @keyframes btnSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.is-spin::after{animation-duration:2s}}

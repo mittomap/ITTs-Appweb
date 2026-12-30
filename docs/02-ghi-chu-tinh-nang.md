@@ -1583,7 +1583,7 @@ Tên theo biên bản họp 21/12/2026, anh duyệt áp dụng 23/12. Thay bộ 
 
 - **Đơn đang chờ xác nhận:** nút mua ở trang chặng đổi thành "Xem đơn đang chờ" (`A.buyMoBtn`, chữ `ordSee`), không mời trả tiền lần nữa. Chỉ tính đơn cùng kỳ thi (`A.ordFor`, hub.js); đơn Mentor, đơn kỳ thi khác thì giữ nút mua. Mở buổi còn khóa cũng nói đơn đang chờ. Vào màn thanh toán mới khi có đơn đang chờ thì thẻ đơn nằm trên cùng.
 - **Vào bằng mật khẩu tạm:** hộp đặt mật khẩu mới tự mở một lần cho mỗi tài khoản ngay sau khi đăng nhập (`A.tkNote`, dong-bo.js). Đóng hộp thì thẻ nhắc vẫn còn.
-- **Thanh "Lưu tiến độ lên tài khoản…"** (tài khoản tạo từ trước ngày có máy chủ): anh bỏ khỏi Trang chủ 30/12/2026, nay chỉ còn ở Hồ sơ (`A.tkNote(true)` là bản Trang chủ). Thẻ báo lưu lỗi, mật khẩu đã đổi, mật khẩu tạm vẫn hiện ở Trang chủ.
+- **Thanh "Lưu tiến độ lên tài khoản…"** (tài khoản tạo từ trước ngày có máy chủ): anh bỏ khỏi Trang chủ 30/12/2026, nay chỉ còn ở Hồ sơ, ngay dưới khối đầu trang (`A.tkNote(true)` là bản Trang chủ). Thẻ báo lưu lỗi, mật khẩu đã đổi, mật khẩu tạm vẫn hiện ở Trang chủ.
 - **Lịch học hôm nay** mở đúng phần đang học dở, cùng chỗ với nút Học tiếp (plan.js).
 - **Tranh của câu hỏi không tải được:** báo và có nút Tải lại (`.pic-loi`, util.js; chữ `picLoi`, `picTai`). Câu nhiều ô kiểu "Tranh 2, Tranh 3" xếp mỗi tranh một ô (`.qt-luoi`, qt.js).
 - **Cổng Mentor:** bấm Kết thúc ca luôn hỏi lại, kể cả khi không ai chờ, vì kết thúc ca là đăng xuất (`mEndAsk0`).
