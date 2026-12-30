@@ -1,7 +1,7 @@
 /* Kiểm các trang App Router trên bản đã build:
    1. Mọi trang: tiêu đề, mô tả, canonical, og đúng như trang tĩnh; đang chặn Google; không còn ITTS_GOC, document.write.
    2. Trình duyệt: mở thẳng từng nhóm trang, chuyển trang, Quay lại, hộp thoại; Next không tải lại trang, không đổi địa chỉ, không trả tiêu đề cũ.
-   Cần npm run build && npm run start (O=địa chỉ khác).   node scripts/kiem-trang.mjs   (~40 giây) */
+   Cần npm run build && npm run start (O=địa chỉ khác), database đã nạp bài (npm run bai -- nap).   node scripts/kiem-trang.mjs   (~40 giây) */
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -71,6 +71,6 @@ await Promise.all([[1895, 727], [1280, 800], [390, 844]].flatMap(([w, h]) => ['/
   await x.goto(O + '/version.json'); await x.evaluate((n) => { localStorage.setItem('itts-admin-draft', n); localStorage.setItem('itts-admin-unsaved', JSON.stringify({ at: Date.now(), v: { PRACTICE: [] }, b: { PRACTICE: 'x' } })); }, nhap); let ham = true; await x.route('**/bai/**', async (r) => { while (ham) await nghi(x, 100); r.continue().catch(() => {}); });
   await x.goto(O + '/admin/khoa-hoc/', { waitUntil: 'commit' }); la('chưa đăng nhập: ô đăng nhập hiện khi bài chưa tải xong', await x.waitForSelector('#adm-u', { timeout: 10000 }).then(() => true, () => false)); await nghi(x, 1500); la('màn đăng nhập không đụng nháp trên máy', (await mayGiu()) === nhap); await x.reload({ waitUntil: 'commit' }); await x.waitForSelector('#adm-u'); la('màn đăng nhập không đụng phần đang sửa chưa lưu', await x.evaluate(() => /PRACTICE/.test(localStorage.getItem('itts-admin-unsaved') || ''))); ham = false;
   await x.evaluate(() => localStorage.removeItem('itts-admin-draft')); await x.fill('#adm-u', 'admin'); await x.fill('#adm-p', '12345'); await x.keyboard.press('Enter'); await x.waitForSelector('.qtr-side'); const n = await x.evaluate(() => [location.pathname, App.adm.W.VSTEP_SESSIONS.length, App.adm.W.VSTEP_SESSIONS.concat(...Object.values(App.adm.W.COURSE_SESSIONS)).filter((s) => !(s.parts || []).length || !s.parts.some((q) => (q.pages || []).length)).length, App.adm.W.MOCKS.filter((m) => !(m.secs || m.L)).length]);
-  la('đăng nhập xong: đúng trang, đủ nội dung bài và đề', n[0] === '/admin/khoa-hoc/' && n[1] > 0 && !n[2] && !n[3], n); }
+  if (!n[1]) console.log('  Trang quản trị không có bài nào. Database của máy chủ này đã nạp bài chưa: npm run bai -- nap'); la('đăng nhập xong: đúng trang, đủ nội dung bài và đề', n[0] === '/admin/khoa-hoc/' && n[1] > 0 && !n[2] && !n[3], n); }
 la('không lỗi JavaScript, không lỗi nhận trang của React', !loi.length, loi.slice(0, 5));
 await b.close(); console.log(sai ? sai + ' lỗi' : 'đạt hết'); process.exit(sai ? 1 : 0);

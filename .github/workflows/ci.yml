@@ -263,7 +263,10 @@ jobs:
         timeout-minutes: 6
         run: |
           (cd .. && npm install --no-save playwright@1 && npx playwright install --with-deps chromium)
-          npm run kiem-trang
+          # Máy chủ thứ hai trên so_do_test: database đã nạp đủ bài như bản thật. itts_test trống bài sau các bài kiểm ở trên, trang quản trị mở ra không có gì để soi
+          URL_DATABASE=postgres://postgres:thu@localhost:5432/so_do_test MENTOR_KEY=khoa-kiem-12345 DATA_KEY=$(printf 'a1%.0s' $(seq 32)) npx next start -p 3101 > /tmp/next-du-bai.log 2>&1 &
+          for i in $(seq 30); do curl -sf -o /dev/null localhost:3101/ && break; sleep 1; done
+          O=http://localhost:3101 npm run kiem-trang
       - id: dat
         run: echo "dat=1" >> "$GITHUB_OUTPUT"
 
