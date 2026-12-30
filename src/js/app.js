@@ -14,13 +14,15 @@
     ['#/tien-do', 'Tiến độ', 'chart', /^#\/tien-do/],
     ['#/ho-so', 'Hồ sơ', 'user', /^#\/ho-so/]
   ];
-  /* Khách (chưa đăng nhập, anh 22/12/2026 "thiết kế lại toàn bộ phần chưa đăng nhập"): ba mục Tìm lộ trình (Trang chủ, views/guest.js),
-     Học thử (#/hoc-thu), Học phí (#/khoa-hoc bản khách). Tên sửa ở admin › Chữ trên app (gNav*) */
+  /* Khách (chưa đăng nhập, anh 22/12/2026 "thiết kế lại toàn bộ phần chưa đăng nhập"): năm mục Tư vấn lộ trình,
+     Học thử (#/hoc-thu), Học phí (#/khoa-hoc bản khách), Học cùng Mentor, Giáo viên 1-1 (anh 30/12/2026; ẩn khi tắt bán). Mục thứ năm trong hàng là tên ngắn ở thanh dưới điện thoại. Tên sửa ở admin › Chữ trên app (gNav*) */
   const GNAV = () => { const U = (k, d) => String((A.UI_TEXT || {})[k] || d); return [
-    ['#/tu-van', U('gNavFind', 'Tư vấn lộ trình'), 'sparkle', /^#\/(tu-van|chon-lo-trinh|kiem-tra-dau-vao)/], /* trang chủ khách (#/) là màn mở đầu, về bằng logo; tư vấn có đường dẫn riêng (22/12/2026, anh: "luôn bị kẹt ở đó, ko thể nào ra lại trang chủ") */
+    ['#/tu-van', U('gNavFind', 'Tư vấn lộ trình'), 'sparkle', /^#\/(tu-van|chon-lo-trinh|kiem-tra-dau-vao)/, U('gNavFindS', 'Tư vấn')], /* trang chủ khách (#/) là màn mở đầu, về bằng logo; tư vấn có đường dẫn riêng (22/12/2026, anh: "luôn bị kẹt ở đó, ko thể nào ra lại trang chủ") */
     ['#/hoc-thu', U('gNavTry', 'Học thử'), 'play', /^#\/(hoc-thu|luyen-tap|thi-thu|module)/],
-    ['#/khoa-hoc', U('gNavFee', 'Học phí'), 'wallet', /^#\/khoa-hoc/]
-  ]; };
+    ['#/khoa-hoc', U('gNavFee', 'Học phí'), 'wallet', /^#\/khoa-hoc/],
+    ['#/hoc-cung-mentor', U('gNavMen', 'Học cùng Mentor'), 'mentor', /^#\/hoc-cung-mentor/, U('gNavMenS', 'Mentor')],
+    ['#/giao-vien-1-1', U('gNavGv', 'Giáo viên 1-1'), 'cap', /^#\/giao-vien-1-1/, U('gNavGvS', 'Giáo viên')]
+  ].filter((n) => !A.NGUOI[n[0]] || A.nguoiKy(A.NGUOI[n[0]]).length); };
   /* Sơ đồ URL: xem src/js/routes.js (tạo link bằng A.url.*). Link cũ (#/learn/v1, #/exam-reg...) tự chuyển sang link mới. */
   const ID = A.routeIds, D = A.decURI;
   /* Câu mẫu: chưa biết câu thuộc khóa nào tới khi có mã, nên chờ nội dung khóa ở đây. Các trang khác chờ gói ở cho() bên dưới */
@@ -84,7 +86,7 @@
   /* Mục trên menu: khung React (next/man/nen/Khung.tsx) và khung chờ bên dưới cùng đọc ở đây.
      trai: menu trái máy tính; duoi: thanh dưới điện thoại (bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm, views/hub.js); them: trang đang mở nằm trong nút Thêm */
   const TOUR = { '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-  A.LOGO = 'assets/logo.png?v=1798647013';
+  A.LOGO = 'assets/logo.png?v=1798647896';
   /* Nhánh menu trái mở hay gập: nhớ lần bấm gần nhất. Chưa bấm lần nào thì Luyện tập mở sẵn, Module khác mở khi đang ở trang module (mở cả hai thì menu dài quá màn hình laptop) */
   const NHANH = { practice: 'itts-nav-kho', modules: 'itts-nav-mod' };
   const nhanhMo = (k, hash) => { let v = null; try { v = localStorage.getItem(NHANH[k]); } catch (e) { /* máy chặn lưu: theo mặc định */ } return v == null ? k === 'practice' || /^#\/module/.test(hash) : v !== '0'; };
@@ -113,7 +115,7 @@
     const M = A.menuCua(hash), brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo flex items-center justify-center w-full rounded-14 bg-transparent [box-shadow:none] px-1.5 py-1 [&_img]:block [&_img]:w-full [&_img]:max-w-45 [&_img]:h-auto"><img class="lg-light" src="${A.LOGO}" alt="The Tutors – You deserve better" width="160" height="82"></span></a>`;
     const mau = (x) => { const m = A.mauMuc(x.icon); return m ? ` style="--mi:${m}"` : ''; };
     const nhanh = (x) => `<div class="nav-cay" data-nhanh="${x.ma}"><button type="button" class="nav-a nav-cha${x.trong ? ' trong' : ''}" data-navkho="${x.ma}" aria-expanded="${x.mo}" aria-current="${x.on ? 'true' : 'false'}"${mau(x)}>${icon[x.icon](20)}<span>${A.esc(x.ten)}</span><i class="chev">${icon.down(16)}</i></button>${x.mo ? `<div class="nav-con">${x.con.map((c) => `<a class="nav-a nav-kho" href="${c.href}" aria-label="${A.esc(c.ngan)}" aria-current="${c.on ? 'page' : 'false'}"${c.icon ? ` style="--mi:${A.esc(c.mau)}"` : ''}>${c.icon ? icon[c.icon](17) : ''}<span>${A.esc(c.ten)}</span></a>`).join('')}</div>` : ''}</div>`;
-    const muc = (L, cls) => L.map((x) => x.con ? nhanh(x) : `<a class="${cls}${x.lop ? ' ' + x.lop : ''}" href="${x.href}" aria-label="${A.esc(x.ten)}" aria-current="${x.on ? 'page' : 'false'}"${mau(x)}>${icon[x.icon](cls === 'nav-a' ? 20 : 22)}<span>${A.esc(cls === 'nav-a' ? x.ten : x.ngan)}</span></a>`).join('');
+    const muc = (L, cls) => L.map((x) => x.con ? nhanh(x) : `<a class="${cls}${x.lop ? ' ' + x.lop : ''}" href="${x.href}" aria-label="${A.esc(x.ten)}" aria-current="${x.on ? 'page' : 'false'}"${mau(x)}>${icon[x.icon](cls === 'nav-a' ? 20 : 22)}${cls === 'g-tn' && x.ngan !== x.ten ? `<span class="g-dai">${A.esc(x.ten)}</span><span class="g-ngan">${A.esc(x.ngan)}</span>` /* thanh trên của khách: máy tính ghi đủ tên, máy tính bảng ghi tên ngắn */ : `<span>${A.esc(cls === 'nav-a' ? x.ten : x.ngan)}</span>`}</a>`).join('');
     return `<div class="shell"><aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px">${muc(M.trai, 'nav-a')}</nav></aside><div class="page"><header class="topbar [&_h1]:text-20 max-759:[&_h1]:hidden${v.bare ? ' b-top' : G0 ? ' g-top' : ''}">${brand}${G0 && !v.bare ? `<nav class="g-tnav flex gap-1 mr-auto ml-[clamp(8px,2vw,28px)] max-759:hidden" aria-label="Điều hướng khách">${muc(M.duoi, 'g-tn')}</nav>` : ''}<h1>${A.esc(v.title)}</h1><div class="stats">${G0 && !v.bare ? `<button type="button" class="chip-stat chip-btn chip-login cursor-pointer [&_span]:whitespace-nowrap" data-login="">${icon.user(18)}<span>${A.esc((A.UI_TEXT || {}).loginTitle || 'Đăng nhập')}</span></button>` : `<span class="chip-stat" style="visibility:hidden" aria-hidden="true">${icon.user(18)}</span>`}</div></header>
       <main class="content" id="view">${v.html()}</main></div><nav class="tabbar hidden max-759:flex max-759:fixed max-759:left-0 max-759:right-0 max-759:bottom-0 max-759:z-10 max-759:bg-card max-759:[border-top:1px_solid_var(--line)] max-759:px-1.5 max-759:pt-1.5 max-759:pb-[calc(6px_+_env(safe-area-inset-bottom))] [&_a]:relative max-759:[&_a]:min-w-0 max-759:[&_a]:leading-[1.2] max-759:[&_a]:text-center max-759:[&_a]:text-[10.5px]" aria-label="Điều hướng chính">${muc(M.duoi, 'tab')}${G0 ? '' : `<button type="button" class="tab" data-hub="more" aria-haspopup="dialog" aria-current="${M.them ? 'page' : 'false'}">${icon.more(22)}<span>${A.esc(A.uiTx('hbMore'))}</span></button>`}</nav></div>`;
   }
@@ -124,12 +126,14 @@
   /* Link cũ đổi ngay sang link mới (thay mục lịch sử, không thêm), để nút quay lại của trình duyệt không vấp vào link cũ */
   /* Đường dẫn h mở ra trang nào (hàm thuần; trợ lý bé dùng để biết đã tới đúng trang chưa) */
   A.canonOf = (h) => { const n = A.legacyHash(h) || h;
-    if (!G0 && /^#\/tu-van\/?$/.test(h)) return '#/khoa-hoc';
+    if (!G0 && (/^#\/tu-van\/?$/.test(h) || A.NGUOI[h.replace(/\/$/, '')])) return '#/khoa-hoc';
     if (!G0 && !(A.auth && A.auth.trial) && /^#\/hoc-thu\/?$/.test(h)) return '#/'; /* trang Học thử viết cho khách ("chưa cần tài khoản"): đã đăng nhập thì Trang chủ có khối học thử riêng */
     return n; };
   const canon = () => { const h = A.loc.hash || '#/', n = A.canonOf(h);
     /* Link Tư vấn lộ trình gửi cho khách mà người mở đã đăng nhập: sang tab Tư vấn đạt mục tiêu của trang Khóa học */
     if (!G0 && /^#\/tu-van\/?$/.test(h)) { try { sessionStorage.setItem('itts-courses-tab', 'goal|' + (A.COURSES.some((c) => c.owned) ? 1 : 0)); } catch (e) { /* bỏ qua */ } }
+    /* Link Học cùng Mentor, Giáo viên 1-1 mà người mở đã đăng nhập: mở bảng Mua thêm đúng tab */
+    const ng = !G0 && A.NGUOI[h.replace(/\/$/, '')]; if (ng) setTimeout(() => A.showShop(ng), 300);
     if (n !== h) { history.replaceState(null, '', n); return n; } return h; };
   /* Màn hình tự đổi trạng thái bên trong (vd. chuyển phần trong buổi học) thì cập nhật URL theo, không thêm mục lịch sử */
   const syncPath = () => {
@@ -196,6 +200,7 @@
     if (kt) { A.gfStartTest(kt[1] ? kt[1].toUpperCase() : ''); v = A.views.guestFind('ask'); history.replaceState(history.state, '', location.pathname + location.search + '#/tu-van'); }
     else if (G1 && /^#\/tu-van\/?$/.test(hash)) v = tuVanMo() ? A.views.guestFind('ask') : A.views.tryHub();
     else if (G1 && /^#\/khoa-hoc\/?$/.test(hash)) v = A.views.guestFee();
+    else if (G1 && A.NGUOI[hash.replace(/\/$/, '')]) { const ai = A.NGUOI[hash.replace(/\/$/, '')]; if (A.nguoiKy(ai).length) v = A.views.guestNguoi(ai); else { history.replaceState(history.state, '', location.pathname + location.search + '#/khoa-hoc'); v = A.views.guestFee(); } }
     else if (G1 && /^#\/module\/?$/.test(hash)) { v = A.views.tryHub(); gGo = 'g-mods'; history.replaceState(history.state, '', location.pathname + location.search + '#/hoc-thu'); }
     v = v || A.views.notFound();
     cur = v;
