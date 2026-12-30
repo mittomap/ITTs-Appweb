@@ -79,7 +79,7 @@ export function DanHaiTrang({ ex }: { ex: string }) {
         ? { h: '#/hoc-cung-mentor', t: U('gNavMen', 'Học cùng Mentor'), s: U('ndHM', 'Hỏi bài qua video khi vướng.'), mo: c, g: u ? U('ndHMg', '{gia} mỗi {dv}, cần có gói app', { gia: A.money(u.gia), dv: c === 'day' ? X.ngay : X.thang }) : '' }
         : null,
       A.nguoiKy('gv').length
-        ? { h: '#/giao-vien-1-1', t: U('gNavGv', 'Giáo viên 1-1'), mo: 'buoi', s: U('ndHG', 'Dạy riêng theo kế hoạch của bạn, không cần gói app.'), g: gv ? U('ndHGg', '1 buổi {gia}, học nhiều buổi giá thấp hơn', { gia: A.money(gv) }) : '' }
+        ? { h: '#/giao-vien-1-1', t: U('gNavGv', 'Giáo viên 1-1'), mo: 'buoi', s: U('ndHG', 'Dạy riêng theo kế hoạch của bạn, không cần gói app.'), g: gv ? U('ndHGg', '{gia} một buổi, học nhiều buổi giá thấp hơn', { gia: A.money(gv) }) : '' }
         : null,
     ].filter((x) => !!x);
   if (!the.length) return null;

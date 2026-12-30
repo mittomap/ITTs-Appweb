@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu c2747dfb0ed8303c */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 07275a348bd4c446 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -4902,7 +4902,7 @@
   function DanHaiTrang({ ex }) {
     const X2 = A.TUTOR.text || {}, cach = A.k1Cach(A.TUTOR, { ex, ai: "mentor" }), c = cach.includes("month") ? "month" : cach.includes("day") ? "day" : "", u = c ? A.k1Unit({ ex, ai: "mentor", cach: c }) : null, gv = A.k1Gia(A.TUTOR, "gv", 1), the = [
       A.nguoiKy("mentor").length ? { h: "#/hoc-cung-mentor", t: U("gNavMen", "Học cùng Mentor"), s: U("ndHM", "Hỏi bài qua video khi vướng."), mo: c, g: u ? U("ndHMg", "{gia} mỗi {dv}, cần có gói app", { gia: A.money(u.gia), dv: c === "day" ? X2.ngay : X2.thang }) : "" } : null,
-      A.nguoiKy("gv").length ? { h: "#/giao-vien-1-1", t: U("gNavGv", "Giáo viên 1-1"), mo: "buoi", s: U("ndHG", "Dạy riêng theo kế hoạch của bạn, không cần gói app."), g: gv ? U("ndHGg", "1 buổi {gia}, học nhiều buổi giá thấp hơn", { gia: A.money(gv) }) : "" } : null
+      A.nguoiKy("gv").length ? { h: "#/giao-vien-1-1", t: U("gNavGv", "Giáo viên 1-1"), mo: "buoi", s: U("ndHG", "Dạy riêng theo kế hoạch của bạn, không cần gói app."), g: gv ? U("ndHGg", "{gia} một buổi, học nhiều buổi giá thấp hơn", { gia: A.money(gv) }) : "" } : null
     ].filter((x) => !!x);
     if (!the.length) return null;
     return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("section", { className: "gx-sec", "data-tour-at": "mentor-giao-vien", children: [
