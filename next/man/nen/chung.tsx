@@ -230,3 +230,8 @@ export function CongTacDoc({ xong }: { xong?: () => void }) {
     </button>
   );
 }
+
+/** Đích của mọi con đường (Trang chủ, Lộ trình, Khóa học, Tiến độ): logo trung tâm. Lá cờ chỉ dành cho mốc giữa đường. `nen`: lót nền trắng khi đứng trên nền đậm */
+export function LogoDich({ s, nen }: { s: number; nen?: boolean }) {
+  return <img src="assets/favicon.png" width={s} height={s} alt="" className={'block flex-none' + (nen ? ' rounded-full bg-white p-px' : '')} />;
+}

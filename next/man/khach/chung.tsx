@@ -57,7 +57,7 @@ export function DaChon({ X, nay, bam, bo }: { X: TrangThai; nay?: string; bam: (
     <div className="gx-picks" aria-label={U('gxPicksL', 'Bạn đã chọn, bấm để sửa')}>
       {L.map(([k, v]) =>
         k === nay ? (
-          <span key={k} className="gx-pick on" aria-current="step">
+          <span key={k} className="gx-pick on" data-gxnay={k} aria-current="step">
             {v}
           </span>
         ) : (

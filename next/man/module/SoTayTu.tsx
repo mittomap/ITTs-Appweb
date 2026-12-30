@@ -180,7 +180,7 @@ function DanhSach({ L, khoa, danhDau }: { L: ChuTu[]; khoa: string; danhDau: Dan
         {P.rows.map((v) => (
           <div key={v.w} className={'v-row flex items-center gap-3.5 px-4.5 py-3 [border-bottom:1px_solid_var(--line)] last:[border-bottom:0] max-640:px-3.5 max-640:py-3 max-640:gap-2.5' + (T[v.w] ? ' known' : '')}>
             <button className="v-say" data-say={v.w} aria-label={'Nghe ' + v.w} onClick={() => A.tts.play(v.w)}>
-              <Icon ve="ear" s={18} />
+              <Icon ve="headphones" s={18} />
             </button>
             <div className="v-tx flex-1 flex flex-col min-w-0 [&_span]:text-14 [&_span]:text-ink2">
               <b>{v.w}</b>
@@ -263,7 +263,7 @@ function TheLat({
         </button>
         <span className="muted">{`${so + 1}/${L.length}`}</span>
         <button className="btn b-o" data-say={v.w} onClick={() => A.tts.play(v.w)}>
-          <Icon ve="ear" s={16} />
+          <Icon ve="headphones" s={16} />
           {' Nghe'}
         </button>
         <TocDoDoc />

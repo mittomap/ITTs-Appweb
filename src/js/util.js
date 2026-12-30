@@ -237,6 +237,8 @@ window.App = window.App || {};
   /* Màu biểu tượng một mục menu theo tên icon (DISPLAY.navMau, sửa ở admin › Cỡ hiển thị). Mục chỉ có ở menu khách, bảng Thêm thì mượn màu của mục không đứng cùng chỗ. Không có màu: trả '' và icon theo màu chữ */
   const MUON = { pen: 'home', check: 'home', help: 'guide', sparkle: 'home', play: 'timer', wallet: 'chart', cap: 'reg', chat: 'reg', phone: 'flag' };
   A.mauMuc = (ic) => { const m = ((A.DISPLAY || {}).navMau || {})[MUON[ic] || ic]; return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(m || '') ? m : ''; };
+  /* Ba màu ô đang chọn ở form tư vấn (DISPLAY.tvMau); thiếu hay sai mã màu thì dùng màu trong app.css */
+  A.applyTvMau = () => { const M = (A.DISPLAY || {}).tvMau || {}, st = document.documentElement.style; [['--tvM', M.mucTieu], ['--tvD', M.trinhDo], ['--tvG', M.thoiGian], ['--tvL', M.loTrinh]].forEach(([k, v]) => { if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v || '')) st.setProperty(k, v); else st.removeProperty(k); }); };
   /* Menu trang quản trị, Cổng Mentor (DISPLAY.navMauQt) */
   A.mauMucQt = (ic) => { const m = ((A.DISPLAY || {}).navMauQt || {})[ic]; return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(m || '') ? m : ''; };
   /* Hình của từng kỳ thi ở menu trái; màu: DISPLAY.navMau.vstep, aptis, toeic. Kỳ thi thêm sau dùng hình chung */
@@ -340,7 +342,7 @@ window.App = window.App || {};
     resize: (s = 18) => svg('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>', s),
     timer: (s = 18) => svg('<circle cx="12" cy="14" r="8"/><path d="M12 10v4l2.5 2M9 2h6M12 2v4M19 7l1.5-1.5"/>', s),
     clock: (s = 18) => svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', s),
-    ear: (s) => svg('<path d="M6 8.5a6 6 0 1 1 12 0c0 3.5-3 4.5-3 7.5a3 3 0 0 1-6 0"/><path d="M9 9a3 3 0 0 1 6 0"/>', s),
+    ear: (s = 18) => A.icon.headphones(s), // tên cũ (nháp admin, web còn lưu): cùng vẽ tai nghe, không dùng hình lỗ tai
     read: (s) => svg('<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>', s),
     cards: (s) => svg('<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/>', s),
     layers: (s = 18) => svg('<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/>', s),
@@ -356,6 +358,7 @@ window.App = window.App || {};
     redo: (s = 18) => svg('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>', s),
     circle: (s = 18) => svg('<circle cx="12" cy="12" r="8"/>', s),
     x: (s = 18) => svg('<path d="M18 6L6 18M6 6l12 12"/>', s),
+    map: (s = 18) => svg('<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20"/>', s),
     info: (s = 18) => svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>', s),
     alert: (s = 18) => svg('<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>', s),
     xCircle: (s = 18) => svg('<circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/>', s),
@@ -388,7 +391,6 @@ window.App = window.App || {};
     wallet: (s = 18) => svg('<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M21 9h-6a3 3 0 0 0 0 6h6z"/>', s),
     card: (s = 18) => svg('<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>', s),
     sachMo: (s = 20) => svg('<path d="M12 6.5C10.4 5 8 4.5 3 4.5v13.5c5 0 7.4.5 9 2 1.6-1.5 4-2 9-2V4.5c-5 0-7.4.5-9 2z"/><path d="M12 6.5V20"/>', s),
-    flagDich: (s = 24) => svg('<path d="M5 22V3"/><path d="M5 4c3-1.6 5 1.6 8 .6 2-.7 4-1.2 6-.6v10c-2-.6-4-.1-6 .6-3 1-5-2.2-8-.6z"/><path fill="currentColor" stroke="none" d="M5 4c1.7-.9 3.1-.3 4.6.2v3.400C8.1 7.1 6.7 6.5 5 7.400zM14.3 4.200c1.6-.5 3.1-.7 4.7-.2v3.400c-1.6-.5-3.1-.3-4.7.2zM9.6 7.600c1.5.5 3 .8 4.7 0v3.400c-1.7.8-3.2.5-4.7 0zM5 10.700c1.7-.9 3.1-.3 4.6.2v3.300c-1.5-.5-2.9-1-4.6-.2zM14.3 11c1.6-.5 3.1-.8 4.7-.3v3.300c-1.6-.4-3.1-.2-4.7.4z"/>', s),
     flag: (s = 18) => svg('<path d="M5 22V4"/><path d="M5 4h13l-2.5 4.5L18 13H5"/>', s),
     award: (s = 18) => svg('<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>', s),
     share: (s = 18) => svg('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>', s),
@@ -401,7 +403,7 @@ window.App = window.App || {};
   };
 
   A.skillMeta = {
-    listening: { name: 'Nghe', en: 'Listening', icon: 'ear', tag: 't-blu', color: '#1D4ED8', tint: 'var(--bluT)' },
+    listening: { name: 'Nghe', en: 'Listening', icon: 'headphones', tag: 't-blu', color: '#1D4ED8', tint: 'var(--bluT)' },
     reading: { name: 'Đọc', en: 'Reading', icon: 'read', tag: 't-pur', color: '#5B2DB3', tint: 'var(--purT)' },
     writing: { name: 'Viết', en: 'Writing', icon: 'pen', tag: 't-amb', color: '#975A00', tint: 'var(--ambT)' },
     speaking: { name: 'Nói', en: 'Speaking', icon: 'mic', tag: 't-red', color: '#E11D2A', tint: 'var(--redT)' }

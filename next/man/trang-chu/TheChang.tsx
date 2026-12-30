@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { A, type Bai, type KhoaHoc } from '../nen/app';
-import { Icon, kieu } from '../nen/chung';
+import { Icon, kieu, LogoDich } from '../nen/chung';
 import { Html } from '../nen/html';
 
 /* Thẻ chặng ở Trang chủ (anh gửi mẫu 30/12/2026): bên trái là việc học tiếp, bên phải là con đường uốn từ bài đang học tới đích.
@@ -232,11 +232,11 @@ function Duong({ H: H0, c, nay, link, muc, className }: { H: Hinh; c: KhoaHoc; n
         {sau.map(([i, x]) => o(i, dx(x.p), x.nhan))}
         <li className="absolute [transform:translate(-50%,-50%)]" style={kieu({ left: (H.dich[0] / H.w) * 100 + '%', top: (H.dich[1] / H.h) * 100 + '%' })}>
           <a
-            className={'grid place-items-center rounded-full no-underline ' + (to ? 'w-13 h-13 ' : 'w-10 h-10 ') + (het ? 'bg-grn text-white [box-shadow:0_0_0_3px_var(--card)]' : 'bg-card text-acI [box-shadow:0_0_0_2px_color-mix(in_srgb,var(--ac)_42%,var(--card))]')}
+            className={'grid place-items-center rounded-full no-underline ' + (to ? 'w-13 h-13 ' : 'w-10 h-10 ') + (het ? 'bg-card [box-shadow:0_0_0_3px_var(--grn)]' : 'bg-card [box-shadow:0_0_0_2px_color-mix(in_srgb,var(--ac)_42%,var(--card))]')}
             href={A.url.course(c.id)}
             aria-label={`${t(het ? 'thcXong' : 'thcDich')} ${muc}`}
           >
-            <Icon ve="flagDich" s={to ? 28 : 22} />
+            <LogoDich s={to ? 36 : 28} />
           </a>
           <span className="absolute left-1/2 bottom-full mb-2 [transform:translateX(-50%)] grid justify-items-center w-max whitespace-nowrap text-center leading-[1.3] pointer-events-none" aria-hidden="true">
             <small className="text-13 text-ink2">{t(het ? 'thcXong' : 'thcDich')}</small>

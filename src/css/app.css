@@ -977,7 +977,7 @@ html::-webkit-scrollbar{width:8px}html::-webkit-scrollbar-thumb{border:2px solid
 .sh-best svg{fill:currentColor;flex:none}
 .sh-seg{display:inline-flex;align-self:flex-start;gap:4px;padding:3px;border-radius:999px;border:1px solid var(--line2);background:var(--card)}
 .sh-seg button{padding:6px 14px;border:0;border-radius:999px;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--mute);cursor:pointer}
-.sh-seg button[aria-checked=true],.sh-seg button[role=tab][aria-selected=true]{background:var(--ac);color:#fff}.sh-seg button:is([aria-checked=true],[role=tab][aria-selected=true]) :is(small,i,svg,.muted){color:inherit}
+.sh-seg button[aria-checked=true],.sh-seg button[role=tab][aria-selected=true]{background:var(--oc,var(--ac));color:#fff}.sh-seg button:is([aria-checked=true],[role=tab][aria-selected=true]) :is(small,i,svg,.muted){color:inherit}
 .sh-opt.hero{padding:16px 14px;background:linear-gradient(135deg,var(--redT),var(--card))}
 .sh-opt.hero .sh-tx b{font-size:17px}
 .sh-opt.hero .sh-price{font-size:18px}
@@ -1358,7 +1358,7 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .nd-o[data-d=r]::before{left:50%}.nd-o[data-d=l]::before{right:50%}
 .nd-o[data-d=cr]::before,.nd-o[data-d=cl]::before{height:72px;width:calc(50% + 14px);box-sizing:border-box;background:none;border:4px solid color-mix(in srgb,var(--nd) 45%,var(--card))}
 .nd-o[data-d=cr]::before{left:50%;border-left:0;border-radius:0 36px 36px 0}.nd-o[data-d=cl]::before{right:50%;border-right:0;border-radius:36px 0 0 36px}
-.nd-o.dich>span[data-rdh]{background:var(--ink);color:var(--card)}
+.nd-o.dich>span[data-rdh]{background:var(--card);box-shadow:0 0 0 2px color-mix(in srgb,var(--nd) 45%,var(--card))}
 .nd-nh{position:absolute;z-index:1;top:46px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;line-height:1.3;color:var(--ink2);pointer-events:none}
 .nd-nh.trai{left:calc(50% - 22px);transform:none}.nd-nh.phai{left:auto;right:calc(50% - 22px);transform:none}
 .nd-nh b{padding:0 5px;border-radius:6px;background:var(--card);color:var(--ink)}
@@ -2462,7 +2462,7 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .gl-opts button{min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font:inherit;font-size:14.5px;font-weight:500;color:var(--mute);text-align:left;line-height:1.3;cursor:pointer}
 @media (max-width:480px){.gl-opts button{padding:8px 10px}}
 .gl-opts button small{display:block;font-size:12.5px;font-weight:400;color:var(--faint)}
-.gl-opts button[aria-checked=true]{background:var(--ac);border-color:transparent;color:#fff;font-weight:600}
+.gl-opts button[aria-checked=true]{background:var(--oc,var(--ac));border-color:transparent;color:#fff;font-weight:600}
 .gl-opts button[aria-checked=true] small{color:#fff}
 .gl-opts button:disabled{opacity:.4;cursor:not-allowed}
 /* Thẻ chọn giá trị của bộ câu hỏi tư vấn: lưới đều, cùng hàng cao bằng nhau (docs/10 mục thẻ cùng hàng) */
@@ -2869,20 +2869,19 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 .gx-picks{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
 .gx-pick{height:32px;padding:0 12px;border-radius:8px;border:0;background:var(--soft2);color:var(--ink2);font:500 13.5px/1 inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.gx-pick svg{opacity:.6}
 @media (hover:hover){.gx-pick:not(.on):hover{background:var(--soft);color:var(--ink)}}
-.gx-pick.on{background:var(--redT);color:var(--redI)}
+.gx-pick.on{background:color-mix(in srgb,var(--oc,var(--red)) 11%,var(--card));color:var(--oc,var(--redI))}
 @media (max-width:640px){.gx-picks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}.gx-picks::-webkit-scrollbar{display:none}.gx-pick{flex:none}} /* điện thoại: một hàng vuốt ngang, câu hỏi và nút Học thử không bị đẩy xuống */
 .gx-opts>button{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:12px 16px 12px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
 .gx-opts>button>span{flex:1;min-width:0}.gx-opts>button b{display:block;font-size:16.5px;font-weight:600}
 .gx-opts>button small{display:block;font-size:13.5px;color:var(--mute);margin-top:3px;line-height:1.4}
 .gx-opts>button>svg{flex:none;color:var(--faint)}
-.gx-opts>button[aria-checked=true]{background:var(--ac);border-color:transparent;color:#fff}.gx-opts>button[aria-checked=true] :is(b,small,span,i){color:inherit}
+.gx-opts>button[aria-checked=true]{background:var(--oc,var(--ac));border-color:transparent;color:#fff}.gx-opts>button[aria-checked=true] :is(b,small,span,i){color:inherit}
 .gx-opts>button[aria-checked=true]>svg{color:#fff}
-@media (hover:hover){.gx-opts>button[aria-checked=true]:hover{background:var(--acD)}}
+@media (hover:hover){.gx-opts>button[aria-checked=true]:hover{background:var(--oc,var(--acD))}}
 .gx-test{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border-radius:16px;border:0;background:var(--soft2);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
 .gx-test.rec{background:var(--redT)}
 .gx-test>span:nth-child(2){flex:1}.gx-test b{display:block;font-size:16.5px}.gx-test small{display:block;font-size:13.5px;color:var(--ink2);margin-top:3px;line-height:1.4}
 .gx-qcol .gf-test{padding:0}
-.gx-pv p{margin:0 0 16px;color:var(--ink2)}
 .gx-legs li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);font-size:15px}
 .gx-legs li>i{width:28px;height:28px;border-radius:50%;background:var(--redT);color:var(--redI);display:grid;place-items:center;font:700 13px/1 inherit}
 .gx-legs li>span{color:var(--mute);font-size:14px}
@@ -2916,7 +2915,7 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 @media (max-width:520px){.gx-tis{grid-template-columns:1fr}}
 /* Học phí */
 .gx-fhero .gx-sech{margin-bottom:12px}
-/* Vừa đăng nhập: thẻ lộ trình ở Trang chủ */.gx-pv0 .gx-bub{margin:10px 0 0}
+
 @media (max-width:759px){
   .gx-tis{grid-template-columns:1fr;gap:10px}
   .gx-ti .gx-thb{display:none}
@@ -3092,7 +3091,7 @@ a.ws-chip{text-decoration:none}
   .gx-thu{flex-direction:column;align-items:flex-start}.gx-thu .btn{width:100%;justify-content:center}}
 
 /* Màn mở đầu: thẻ Lộ trình của bạn (guest.js openView). Chọn là lộ trình đổi ngay; số tuần lớn, chặng, học phí; một nút chính */.gx-orow>span{font-size:13px;font-weight:600;color:var(--ink2)}
-.sh-seg.gx-osug>button[aria-checked="true"]{background:color-mix(in srgb,var(--bac,#D0182F) 6%,transparent);font-weight:600}.gx-fex b{font-size:15px}
+.sh-seg.gx-osug>button[aria-checked="true"]{background:color-mix(in srgb,var(--oc,var(--ac)) 8%,transparent);font-weight:600}.gx-fex b{font-size:15px}
 .gx-fex.gx-fex0{border-bottom:0;padding-bottom:0;margin-bottom:10px}
 
 /* ---------- Hình ảnh khách "sân khấu sản phẩm" (22/12/2026, Fable chấm thắng 45/60 so với bản cũ 36/60). Quy tắc: docs/10 mục 47.
@@ -3168,7 +3167,7 @@ html.gx-stg-in:not(:has(.as-box)) .tutor-fab.quiet{opacity:0;visibility:hidden;t
 .gx-opts3{gap:12px}.gx-ohang{gap:8px}.gx-ohang .gx-orow2>span{min-width:86px}.gx-ohang .gx-pills button{padding:6px 14px;font-size:14.5px}
 .btn.b-link.gx-ongay{min-height:0;padding:2px 0;font-size:13.5px}
 .gx-oroute .gx-oseg{display:flex;align-self:stretch;max-width:none;margin:0}.gx-oroute .gx-oseg>button{flex:1 1 auto;padding-inline:6px;font-size:14px;white-space:nowrap;justify-content:center}
-.gx-oseg:not(.gx-osug)>button[aria-checked=true]{background:var(--ac);color:#fff}
+.gx-oseg:not(.gx-osug)>button[aria-checked=true]{background:var(--oc,var(--ac));color:#fff}
 .gx-odoi{display:inline;min-height:0;padding:0;border:0;font:inherit;font-weight:600;cursor:pointer}
 .gx-ores2{gap:12px;padding:14px 16px 16px;border-radius:18px;box-shadow:0 14px 30px -22px rgba(90,40,20,.5),0 1px 3px rgba(90,40,20,.06)}
 .gx-owk b{font-size:clamp(28px,2.4vw,34px);line-height:1.05;letter-spacing:-.025em;white-space:nowrap}.gx-owk span{font-size:13.5px;color:var(--ink2)}
@@ -3399,7 +3398,7 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 
 /* Câu đã trả lời ở màn mở đầu: hàng gọn vẫn đủ lựa chọn, lựa chọn đang chọn nền đậm + dấu chọn (docs/10 mục 51) */
 .gx-pills button{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:15px;font-weight:700;color:var(--ink);background:var(--card);border:0;border-radius:999px;padding:8px 16px;cursor:pointer;box-shadow:0 6px 16px -12px rgba(60,30,12,.45);transition:background .15s,color .15s}
-.gx-pills button[aria-checked="true"]{background:var(--ac);color:#fff;box-shadow:0 3px 0 var(--acD)}
+.gx-pills button[aria-checked="true"]{background:var(--oc,var(--ac));color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--oc,var(--ac)) 78%,#000)}
 @media (hover:hover){.gx-pills button[aria-checked="false"]:hover{background:var(--soft2)}}
 
 
@@ -3663,7 +3662,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .gx-legs li>b .cur-b{display:block;margin-top:2px}
 .gx-opts~.cur-b,.gl-q .cur-b{margin-top:10px}
 /* Kết quả tư vấn (anh chọn 23/12/2026): số buổi trước, dòng chương trình cố định, 3 thẻ tốc độ. Chung cho tab Tư vấn (goal.js) và màn khách (guest.js) */
-.gl-cards.gl-moc button{align-items:center;text-align:center;padding:8px 6px}.gl-testc .gx-test-ic{width:40px;height:40px;background:var(--ac);color:#fff}.gl-paces h3{margin:0 0 10px;font-size:16px;font-weight:600}.gl-paces>div[role=radiogroup]{display:grid;gap:8px}
+.gl-cards.gl-moc button{align-items:center;text-align:center;padding:8px 6px}.gl-testc .gx-test-ic{width:40px;height:40px;background:var(--oc,var(--ac));color:#fff}.gl-paces h3{margin:0 0 10px;font-size:16px;font-weight:600}.gl-paces>div[role=radiogroup]{display:grid;gap:8px}
 .gl-paces button[role=radio]{width:100%;padding:14px 16px;border:0;border-radius:14px;background:var(--soft2);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .gl-paces button[role=radio][aria-checked=true]{background:var(--acT)}
 .gl-paces button[role=radio]:disabled{cursor:default;color:var(--faint)}
@@ -3739,7 +3738,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .hz-g .rd-n.soon>span{box-shadow:none}
 .hz-g .rd-n.cur>a{width:46px;height:46px;margin:-6px 0;font-size:19px;background:var(--ac);color:#fff;box-shadow:0 4px 0 var(--acD)}
 .hz-g .rd-n.end>span{width:min(100% + 14px,100px);height:auto;min-height:36px;padding:4px 2px;border-radius:12px;box-shadow:none}
-.hz-g .rd-n.end b{font-size:15px}.hz-g .rd-n.end b svg{width:15px;height:15px}.hz-g .rd-n.end small{font-size:11.5px;line-height:1.15}
+.hz-g .rd-n.end b{font-size:15px}.hz-g .rd-n.end b img{width:17px;height:17px}.hz-g .rd-n.end small{font-size:11.5px;line-height:1.15}
 .hz-g .rd-i{margin:0 16px 12px;padding:6px 8px 6px 14px;border-radius:12px}.hz-g .rd-i>span{gap:0}.hz-g .rd-i b{font-size:14px}
 .g-own1 .g-own-info{padding-top:12px;padding-bottom:12px;gap:10px}
 .hz-g .ex-chip{font-size:21px;padding:4px 16px;line-height:1.4}.hz-g:has(.ex-chip) .hz-k{font-size:16px}
@@ -3760,7 +3759,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .rs-n.on>a,.rs-n.on>span{background:var(--grn);box-shadow:0 0 0 2px var(--grn)}
 .rs-n.cur>a,.rs-n.cur>span{z-index:2;width:28px;height:28px;background:var(--ac);color:#fff;box-shadow:0 0 0 3px var(--card)}
 .rs-n.cur b{font-size:14px;font-weight:700;line-height:1}
-.rs-n.dich>span{width:22px;height:22px;background:var(--ink);color:var(--card);box-shadow:none}
+.rs-n.dich>span{width:24px;height:24px;background:var(--card);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ac) 30%,var(--card))}
 @media (hover:hover){.rs-n:not(.cur)>a:hover{transform:scale(1.35)}}
 /* Dải chấm giãn nhẹ (anh 24/12/2026): theo bề rộng của chính dải, không theo màn hình. Rộng: một hàng; dưới 600px chấm nhỏ lại; dưới 480px hai hàng */
 @container (min-width:480.02px){.rs-n[data-d=r]::before{left:50%;width:calc(100% + 8px)}.rs-n[data-d=l]::before{right:50%;width:calc(100% + 8px)}.rs-n[data-d=d]::before{top:50%;left:calc(50% - 2.5px);width:5px;height:calc(100% + 4px)}}
@@ -4259,4 +4258,14 @@ body:has(.mock .kd) .tutor-fab{display:none} /* đang thi: phòng thi không có
 @media (max-height:520px){.kd-chan{position:static}.audio.kd-nghe{padding:4px 12px}.kd-nghe .kd-be{display:none}.lesson .kd-nghe.kd-nghe .play{width:44px;height:44px;min-height:44px}} /* điện thoại xoay ngang: nhường chỗ cho câu hỏi */
 .tv-tien.gx-mop{text-align:left}.tv-tien.gx-mop small{text-align:left}
 .gx-mo .tv-mua .btn svg{flex:none}@media (max-width:480px){.gx-mo .tv-mua .btn svg{display:none}}
-/* Tư vấn từng câu: cột phải chỉ còn thẻ lộ trình (anh bỏ khung điện thoại, bé 30/12/2026 cho nhẹ máy), hàng chặng thưa ra cho cân với câu hỏi */.gx-pcol .gx-legs li{padding:20px 0;font-size:17px}.gx-pcol .gx-legs{margin-bottom:18px}.gx-pcol .gx-pv>.muted{margin:0}
+/* Ô đang chọn ở form tư vấn: ba nhóm câu, ba màu (docs/10 mục 77): mục tiêu, trình độ, thời gian. Màu sửa ở admin › Cỡ hiển thị (DISPLAY.tvMau, A.applyTvMau), đây là màu dự phòng */
+:root{--tvM:#1D4ED8;--tvD:#7C3AED;--tvG:#15803D;--tvL:#DB2777}
+:is([data-gq=exam],[data-gq=goal],[data-gf=exam],[data-gf=goal],[data-gxoex],[data-gxog],[data-tvcau="0"],[data-tvcau="1"],[data-gxstep=exam],[data-gxstep=goal],[data-gxnay=exam],[data-gxnay=goal]){--oc:var(--tvM)}
+:is([data-gq=now],[data-gq=nowMode],.gl-testc,[data-gf=now],[data-gxon],[data-gftest],[data-tvcau="2"],[data-gxstep=now],[data-gxnay=now]){--oc:var(--tvD)}
+:is([data-gq=whenPick],[data-gq=hpd],[data-gf=when],[data-gf=hpd],[data-gxoh],[data-tvcau="3"],[data-tvcau="4"],[data-gxstep=when],[data-gxstep=hpd],[data-gxnay=when],[data-gxnay=hpd]){--oc:var(--tvG)}
+.sh-seg.tv-the button[aria-checked=true]{background:var(--line);color:var(--ink)}
+.gx-test[data-gftest] .gx-test-ic{color:var(--oc)}
+/* Thẻ lộ trình cạnh câu hỏi tư vấn (docs/10 mục 78): vòng số đậm dần theo thứ tự chặng, nét đứt nối tới vòng sau */
+.lt-the{--lt:var(--tvL)}.lt-ic{color:var(--tvL)}.lt-nhan{background:color-mix(in srgb,var(--tvL) 11%,var(--card));color:color-mix(in srgb,var(--tvL) 86%,#000)}.lt-ghi{color:color-mix(in srgb,var(--tvL) 48%,#000)}
+.lt-c:nth-child(1){--lt:color-mix(in srgb,var(--tvL) 88%,#fff)}.lt-c:nth-child(3){--lt:color-mix(in srgb,var(--tvL) 84%,#000)}.lt-c:nth-child(n+4){--lt:color-mix(in srgb,var(--tvL) 68%,#000)}
+.lt-so{background:var(--lt)}.lt-c:not(:last-child)::before{content:"";position:absolute;left:18px;top:calc(50% + 22px);height:calc(100% + 12px - 44px);border-left:2px dashed color-mix(in srgb,var(--tvL) 60%,var(--card))}
