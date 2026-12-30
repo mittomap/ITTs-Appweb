@@ -4272,7 +4272,7 @@ body:has(.mock .kd) .tutor-fab{display:none} /* đang thi: phòng thi không có
 .lt-the{--lt:var(--tvL)}.lt-ic{color:var(--tvL)}.lt-nhan{background:color-mix(in srgb,var(--tvL) 11%,var(--card));color:color-mix(in srgb,var(--tvL) 86%,#000)}.lt-ghi{color:color-mix(in srgb,var(--tvL) 48%,#000)}
 .lt-c:nth-child(1){--lt:color-mix(in srgb,var(--tvL) 88%,#fff)}.lt-c:nth-child(3){--lt:color-mix(in srgb,var(--tvL) 84%,#000)}.lt-c:nth-child(n+4){--lt:color-mix(in srgb,var(--tvL) 68%,#000)}
 .lt-so{background:var(--lt)}.lt-c:not(:last-child)::before{content:"";position:absolute;left:18px;top:calc(50% + 22px);height:calc(100% + 12px - 44px);border-left:2px dashed color-mix(in srgb,var(--tvL) 60%,var(--card))}
-/* Trang Hỏi Mentor tông xanh dương (31/12/2026, anh gửi mẫu; docs/10 mục 81): chỉ trong trang này, đổi biến màu nhấn nên nút, nhãn, tab, ô đang chọn cùng đổi */
+/* Trang Hỏi Mentor tông xanh dương (31/12/2026, anh gửi mẫu; docs/10 mục 82): chỉ trong trang này, đổi biến màu nhấn nên nút, nhãn, tab, ô đang chọn cùng đổi */
 .mq-xanh{--ac:#1D4ED8;--acD:#1E40AF;--acT:#DEE9FF;--acI:#1E3A8A}
 .mq-xanh .btn.b-r{background:var(--ac);color:#fff;border-color:transparent;box-shadow:none}
 .mq-xanh .btn.b-r:hover:not(:disabled){background:var(--acD)}

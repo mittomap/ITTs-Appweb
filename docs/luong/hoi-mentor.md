@@ -7,7 +7,7 @@ Hàng chờ và phòng gặp Mentor qua Zoom, hai phía: học viên (`#/hoi-men
 | File | Việc |
 |---|---|
 | `next/man/mentor/` | Luật hàng chờ Hỏi Mentor qua Zoom, dùng chung app, admin, Cổng Mentor. TypeScript, từng file ở mục **Mã hàng chờ** bên dưới |
-| `next/man/hoi-mentor/` | Trang `#/hoi-mentor`, viết bằng React, tông xanh riêng (`.mq-xanh` ở `app.css`, docs/10 mục 81) (từng file làm gì: `next-postgres.md` mục Màn React) |
+| `next/man/hoi-mentor/` | Trang `#/hoi-mentor`, viết bằng React, tông xanh riêng (`.mq-xanh` ở `app.css`, docs/10 mục 82) (từng file làm gì: `next-postgres.md` mục Màn React) |
 | `next/man/mentor/hop-hoi.ts` | Hộp Hỏi Mentor câu này (`A.mentorAsk`), hộp sửa và hỏi thêm một câu, gửi câu hỏi, câu đang viết dở (`A.hoiMentor`) |
 | `views/pages.js` `A.homeMentorState`, `A.homeMentor` | Dòng Mentor ở Trang chủ (đang trực / giờ mở lại / gói hết / câu hỏi thử), chữ `hmM*` |
 | `tutor.js`, `bubble.js` | Bé nổi (đã đăng nhập thì ẩn) và Trợ giúp › Hỏi bé mở trợ lý bé (`tro-ly-be.md`; từ đó có nút sang Hỏi Mentor), bong bóng lời |
@@ -64,7 +64,7 @@ Thêm nút mới cho Mentor: đặt `data-a` bắt đầu bằng `mq`, `mp` ho�
 
 ## Docs và test
 
-- **docs/11** (ma trận tình huống hai phía, sửa cùng lần đẩy), docs/07 (đặc tả), docs/08 (nối Zoom), docs/10 mục 12, 24, 79, 81; docs/02 mục 15 đến 15d.
+- **docs/11** (ma trận tình huống hai phía, sửa cùng lần đẩy), docs/07 (đặc tả), docs/08 (nối Zoom), docs/10 mục 12, 24, 79, 82; docs/02 mục 15 đến 15d.
 - Chuông, câu gọi: `chuong.ts`, `bao-luot.ts` (`tabRing`, `dangVao`, `stopRing`), Cổng Mentor `dieu-hanh/tieng.ts` (`mqHush`). Chỉ một tab kêu, bấm Vào phòng là im ở mọi tab, mọi máy.
 - Trong app, phía học viên chỉ nói có phòng đang mở hay không, không nói ca trực (anh 24/12/2026). Riêng khối giới thiệu Cách gặp Mentor ở trang Học cùng Mentor của khách, Mua thêm và web thì ghi giờ trực, số phút mỗi lượt (anh 30/12/2026).
 - `node scripts/mentor-noi-test.js` (máy chủ chậm, mất mạng, thứ tự khối trên trang, chuông ở nhiều tab và hai máy, mã đăng nhập không mất khi màn vẽ lại, mất mạng không gọi dồn dập, ~2 phút).

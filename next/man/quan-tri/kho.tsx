@@ -1,4 +1,4 @@
-import { keyForm, qtrBusy } from './chung';
+import { nutLai, qtrBusy } from './chung';
 import { Html } from '../nen/html';
 import { A, chuoi, css, O, Qt, qua } from './nen';
 
@@ -41,8 +41,8 @@ function noi() {
   if (K.st === 'khoa')
     return (
       <>
-        <Note nhac>Nhập mật khẩu máy chủ để gửi nháp lên máy chủ. Chưa nhập thì phần bạn sửa chỉ nằm trên máy này.</Note>
-        {keyForm()}
+        <Note nhac>Đăng nhập lại bằng mật khẩu máy chủ để gửi nháp lên máy chủ. Trước đó thì phần bạn sửa chỉ nằm trên máy này.</Note>
+        {nutLai()}
       </>
     );
   if (K.st === 'trong') return <Note nhac>Máy chủ chưa có bài nào. Người phụ trách kỹ thuật chạy lệnh nạp bài một lần là có.</Note>;
