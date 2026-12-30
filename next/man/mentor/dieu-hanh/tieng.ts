@@ -140,7 +140,7 @@ export const mqAlert = (t: any, opt: any) => {
     if (!S.mqFlashT) {
       S.mqTitle0 = document.title;
       let k = 0;
-      S.mqFlashT = setInterval(() => {
+      S.mqFlashT = window.setInterval(() => {
         document.title = k++ % 2 ? S.mqTitle0 : '(!) ' + t;
         if (!document.hidden) {
           clearInterval(S.mqFlashT);

@@ -170,7 +170,7 @@ export const mqAutoSave = (e: any, now?: boolean) => {
     if (!D.dirty) mqNoteSt();
   };
   if (now) go();
-  else S.mqAutoT = setTimeout(go, 1500);
+  else S.mqAutoT = window.setTimeout(go, 1500);
 };
 export const mqStars = (n: number) => (n ? '★'.repeat(n) + '☆'.repeat(5 - n) : '');
 export const MQT = () => A.QTYPES || {};

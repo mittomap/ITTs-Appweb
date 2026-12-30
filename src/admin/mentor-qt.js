@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu b4f66adc9ee21d63 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu 53a33652847ed74d */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -435,7 +435,7 @@
       if (!D.dirty) mqNoteSt();
     };
     if (now) go2();
-    else S.mqAutoT = setTimeout(go2, 1500);
+    else S.mqAutoT = window.setTimeout(go2, 1500);
   };
   var mqStars = (n) => n ? "★".repeat(n) + "☆".repeat(5 - n) : "";
   var MQT = () => A.QTYPES || {};
@@ -786,7 +786,7 @@
       if (!S.mqFlashT) {
         S.mqTitle0 = document.title;
         let k = 0;
-        S.mqFlashT = setInterval(() => {
+        S.mqFlashT = window.setInterval(() => {
           document.title = k++ % 2 ? S.mqTitle0 : "(!) " + t;
           if (!document.hidden) {
             clearInterval(S.mqFlashT);

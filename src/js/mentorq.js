@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu b4f66adc9ee21d63 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu 53a33652847ed74d */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -400,7 +400,7 @@
         tipObs.observe(document.body, { childList: true, subtree: true });
       }
       if (!tipT)
-        tipT = setInterval(() => {
+        tipT = window.setInterval(() => {
           tipCheck(document.body);
           if (Date.now() > tipEnd) {
             clearInterval(tipT);
@@ -484,7 +484,7 @@
             let rzT = 0, lw = w;
             new ResizeObserver(() => {
               clearTimeout(rzT);
-              rzT = setTimeout(() => {
+              rzT = window.setTimeout(() => {
                 const w2 = cap();
                 if (Math.abs(w2 - lw) < 24) return;
                 lw = w2;
@@ -550,7 +550,7 @@
         let pT = 0;
         const kick = () => {
           clearTimeout(pT);
-          pT = setTimeout(() => {
+          pT = window.setTimeout(() => {
             if (zc === c0) poll(true);
           }, 300);
         };
@@ -624,7 +624,7 @@
           try {
             zc.on(ev, () => {
               clearTimeout(pinT.t);
-              pinT.t = setTimeout(pin, 400);
+              pinT.t = window.setTimeout(pin, 400);
               if (ev !== "user-updated") kick();
             });
           } catch (e) {
