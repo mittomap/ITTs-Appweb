@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 07275a348bd4c446 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 80da969978730a0e */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3668,12 +3668,12 @@
     const giu = (0, import_man18.useGiuCho)(), [loc0, datLoc0] = (0, import_react17.useState)(locCua[ky] || "all"), [mo2, datMo] = (0, import_react17.useState)([]), [gio2, datGio] = (0, import_react17.useState)(docGio);
     const datLoc = (k) => datLoc0(locCua[ky] = k);
     const caKy = import_app20.A.PRACTICE.filter((x) => import_app20.A.examOf(x) === ky), trich = caKy.some((x) => x._ol), trong = trich ? caKy.filter((x) => !x._ol) : caKy, tam = import_app20.A.deTam(ky), khach2 = !!(import_app20.A.auth && import_app20.A.auth.guest);
-    const tren = ky === "VSTEP", baiGiao = /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_html14.Html, { h: import_app20.A.mhwCard() }), chonKy = /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(TabKho, { loai: "p", ky, thieu });
+    const theDau = ky === "TOEIC", baiGiao = /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_html14.Html, { h: import_app20.A.mhwCard() }), chonKy = /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(TabKho, { loai: "p", ky, thieu });
     if (!caKy.length)
       return /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(import_jsx_runtime20.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_chung23.DauTrang, { ten: `Luyện tập ${ky}` }),
         chonKy,
-        tren ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_html14.Html, { h: import_app20.A.practiceTop(ky) }) : baiGiao,
+        baiGiao,
         /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_html14.Html, { h: import_app20.A.testEmpty(ky, "luyện tập") })
       ] });
     const chiTongHop = trong.every((x) => x.skill === "mixed"), KN = (ky === "APTIS" ? ["core"] : []).concat(Object.keys(import_app20.A.skillMeta), "mixed").filter((k) => trong.some((x) => x.skill === k)), loc2 = loc0 !== "all" && !KN.includes(loc0) ? "all" : loc0;
@@ -3757,7 +3757,7 @@
         g.id
       );
     };
-    const lam = (trich ? import_app20.A.dangLuyen(ky, true).flatMap((d) => d.ds) : G.flatMap((g) => g.list)).filter((x) => import_app20.A.guestCan("p", x.id)), moi2 = lam.find(dang) || lam.find((x) => !import_app20.A.testDone("p", x.id)) || lam[0];
+    const lam = theDau ? G.flatMap((g) => g.list).filter((x) => import_app20.A.guestCan("p", x.id)) : [], moi2 = lam.find(dang) || lam.find((x) => !import_app20.A.testDone("p", x.id)) || lam[0];
     const nut = (k, ten) => /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(
       "button",
       {
@@ -3775,22 +3775,20 @@
     );
     return /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(import_jsx_runtime20.Fragment, { children: [
       chonKy,
-      tren ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_html14.Html, { h: import_app20.A.practiceTop(ky) }) : /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(import_jsx_runtime20.Fragment, { children: [
-        baiGiao,
-        moi2 ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
-          import_chung23.MoDau,
-          {
-            mood: "hi",
-            tren: t3(dang(moi2) ? "hzTestGo" : "hzTestK"),
-            ten: moi2.title,
-            phu: [import_app20.A.skMeta(moi2.kn || moi2.skill).name, t3(moi2.skill === "mixed" ? "tcAbout" : "tcMins", { phut: moi2.mins })].join(" · "),
-            nut: /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("button", { className: "btn b-r", "data-start": moi2.id, onClick: () => vao(moi2), children: [
-              t3(dang(moi2) ? "mixGo" : "hzStart") + " ",
-              /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_chung23.Icon, { ve: "next", s: 18 })
-            ] })
-          }
-        ) : null
-      ] }),
+      baiGiao,
+      moi2 ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
+        import_chung23.MoDau,
+        {
+          mood: "hi",
+          tren: t3(dang(moi2) ? "hzTestGo" : "hzTestK"),
+          ten: moi2.title,
+          phu: [import_app20.A.skMeta(moi2.kn || moi2.skill).name, t3(moi2.skill === "mixed" ? "tcAbout" : "tcMins", { phut: moi2.mins })].join(" · "),
+          nut: /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("button", { className: "btn b-r", "data-start": moi2.id, onClick: () => vao(moi2), children: [
+            t3(dang(moi2) ? "mixGo" : "hzStart") + " ",
+            /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_chung23.Icon, { ve: "next", s: 18 })
+          ] })
+        }
+      ) : null,
       tam ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(TamKhoa, { ky }) : /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_html14.Html, { h: import_app20.A.testNote(ky) }),
       trich ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(TheoDang, { ky, batGio: (ma2) => gio2[ma2] === 1, datGio: datMotGio }, ky) : null,
       trich && trong.length ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("h2", { className: "sec-h", children: t3("ltKhac") }) : null,
