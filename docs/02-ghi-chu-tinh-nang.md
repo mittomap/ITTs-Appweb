@@ -1894,3 +1894,11 @@ Anh yêu cầu gắn chân trang của web giới thiệu vào mọi trang con (
 - **Chữ sửa một nơi:** Quản trị web › Chân trang, Chính sách. Web ghi ra `assets/data/chan-trang.json`, app đọc khi khách cuộn gần tới chân trang. Chưa đọc được thì hiện bản dự phòng `src/js/data/chan-trang.js`; web đổi chữ thì chạy `node scripts/chan-trang-chep.js` để chép lại.
 - **Số điện thoại, email, fanpage:** `A.CONTACT` (admin › Thông tin trung tâm). Cột Luyện thi chỉ có kỳ thi đang hiện (`A.examList`).
 - Điện thoại: đáy chân trang chừa chỗ thanh tab và bé nổi. Kiểu dáng: `.ct-foot` trong `app.css`.
+
+## Thẻ giá nằm trọn một màn (30/12/2026)
+
+- Trang Học phí của khách: tên trang nhỏ lại, câu phụ cùng hàng; giá chỉ ghi ở dòng Tổng cộng (có thêm Mentor mới ghi riêng giá gói app); "Học phí gồm" xuống hàng dưới thẻ khi đang có thanh chọn tháng; bỏ nhãn kỳ thi trùng với ô "Bạn thi gì?".
+- Dòng chữ đỏ mời nhắn Zalo đổi thành nút `btn b-zalo` (chữ: `gAsk`, sửa ở Chữ trên app). Thẻ Học phí ở kết quả tư vấn không còn nút Zalo thứ hai khi đang tắt mua.
+- Mục chọn thêm Mentor: chưa tích thì chưa hiện thanh số ngày.
+- Thẻ Mentor và Giáo viên 1-1: câu giới thiệu đứng cùng hàng tiêu đề, số buổi nên học đứng cạnh tên chủ đề, các ô chủ đề thấp hơn. Web dùng cùng cách bày.
+- Đo: `node scripts/can-doi-test.js the-gia`. Luật: docs/10 mục 66 luật 9.

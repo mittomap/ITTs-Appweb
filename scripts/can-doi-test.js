@@ -5,6 +5,8 @@
 const { chromium } = require('./chu-thuong.js').hienThu(), fs = require('fs'), path = require('path'), DO = require('./can-doi-do.js');
 const O = (process.env.BASE || 'http://localhost:8765/index.html').replace(/index\.html.*$/, ''), [ONLY, COO] = process.argv.slice(2), DAY = 864e5, ANH = process.env.ANH;
 const CO = { mt: [1366, 768], rong: [1920, 950], bang: [820, 1100] };
+/* Thẻ giá nằm trọn một màn (anh 30/12/2026: "tỉ lệ thẻ này quá bựa không chung 1 khung hình"). Cỡ là phần trang còn lại sau khi trừ thanh trình duyệt của máy 1366x768, 1440x900, màn 1920 và điện thoại */
+const CO_GIA = { 'máy 14 inch': [1366, 650], 'máy 1440': [1440, 790], 'màn rộng': [1920, 950], 'điện thoại': [390, 664] };
 const goi = (ids, ago) => ids.map((cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months: 6, bundle: cid.split('-')[0].toUpperCase(), price: 1, paid: 1 }));
 const khach = (exam, goal, now, W, hpd) => ({ khach: { exam, goal, now, nowMode: 'self', when: W, hpd, whenMode: 'range', gf: { goal: 1, now: 1, hpd: 1, when: 1 } } });
 const VA = ['vstep-a2', 'vstep-b1', 'vstep-b2', 'aptis-a2', 'aptis-b1', 'aptis-b2'];
@@ -30,11 +32,31 @@ const TH = new Map(); let man = 0, hong = 0;
     await p.goto('about:blank'); await p.goto(O + 'index.html'); await p.waitForTimeout(500); if (W && W.khach) { await p.evaluate((k) => App.goalState.set(k), W.khach); await p.reload(); await p.waitForTimeout(500); }
     for (const h of TRANG) { await p.evaluate((x) => { App._skipGuard = true; location.hash = x; }, h); await p.waitForTimeout(220); if (!p.url().startsWith(O)) { await p.goto(O + 'index.html'); continue; } await soi(p, ai, co, h); for (let i = 0; i < 3 && await p.$('.dlg-back'); i++) { await p.keyboard.press('Escape'); await p.waitForTimeout(80); } }
     await p.context().close(); };
+  /* Máy tính: cả thẻ từ tiêu đề tới ghi chú không cao hơn khoảng trống dưới thanh trên; trang Học phí vừa mở là thấy trọn thẻ. Điện thoại: vừa mở đã thấy nút chính, hộp giá (số lượng, giá, nút) gọn trong một màn. Giá gói không ghi hai lần */
+  const theGia = async (ai, k, cg) => { const [w, h] = CO_GIA[cg], dt = w < 760; CO.gia = CO_GIA[cg]; const p = await mo('gia');
+    const bao = (cho, ten) => { hong++; console.log(`LỖI thẻ giá không trọn một màn: ${ai}, ${cg}, ${cho}: ${ten}`); };
+    await p.goto(O + 'index.html'); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('itts-tour-off', '1'); sessionStorage.setItem('itts-login', ''); });
+    await p.goto('about:blank'); await p.goto(O + 'index.html'); await p.waitForTimeout(400); if (k) await p.evaluate((x) => App.goalState.set(x), k.khach);
+    const do1 = (s) => p.evaluate((s) => { const e = document.querySelector(s); if (!e) return null; const q = (x) => { const r = x.getBoundingClientRect(); return { t: r.top, b: r.bottom, h: r.height }; }, tb = document.querySelector('.tabbar'), nut = e.querySelector('[data-gxbuy], [data-gxask], [data-k1hoi], .btn.b-r');
+      return { ...q(e), tren: Math.max(0, ...[...document.querySelectorAll('header,.topbar,.gx-nav')].map(q).filter((r) => r.h && r.h < 120 && r.t <= 1).map((r) => r.b)), day: tb && tb.offsetHeight ? tb.getBoundingClientRect().top : innerHeight, nut: nut && q(nut).b, gia: (e.innerText.match(/[\d.]{5,}đ/g) || []) }; }, s);
+    const soiThe = async (cho, s, dau) => { man++; const r = await do1(s); if (!r) return bao(cho, 'không thấy ' + s);
+      if (!r.nut) bao(cho, 'thẻ không có nút chính'); const con = r.day - r.tren; if (r.h > con + 1) bao(cho, `cao ${Math.round(r.h)}px, màn còn ${Math.round(con)}px`);
+      if (dau && r.b > r.day + 1) bao(cho, `vừa mở trang đã bị cắt ${Math.round(r.b - r.day)}px ở đáy`); return r; };
+    const di = async (x) => { await p.goto('about:blank'); await p.goto(O + 'index.html#/' + x); await p.waitForTimeout(700); };
+    await di('khoa-hoc');
+    if (dt) { man++; const r = await do1('.gx-feeg2>.gx-card'); if (!r || !r.nut || r.nut > r.day) bao('Học phí', 'vừa mở chưa thấy nút chính'); } else await soiThe('Học phí', '.gx-feeg2>.gx-card', 1);
+    if (!k) { await p.click('[data-gxself]'); await p.waitForTimeout(300); if (!dt) await soiThe('Học phí, tự chọn số tháng', '.gx-feeg2>.gx-card'); }
+    { const r = await do1('.gx-feeg2 .gx-mo'); if (!r || r.gia.length !== 1) bao('Học phí', 'giá phải ghi đúng một lần, đang có: ' + (r ? r.gia.join(', ') : 'không thấy thanh số tháng')); }
+    const nhom = ['ai:mentor', 'cach:day', 'cach:month', 'cach:buoi', 'ai:gv']; for (const n of nhom) { const o = await p.$(`.k1-the [data-k1="${n}"]`); if (!o) { bao('Mentor và Giáo viên', 'không thấy ô ' + n); continue; } await o.click(); await p.waitForTimeout(150); if (n !== 'ai:mentor') await soiThe('Mentor và Giáo viên, ' + n, dt ? '.k1-the .k1-k' : '.k1-the'); }
+    if (k) { await di('tu-van'); if (!dt /* điện thoại: chờ thread Tư vấn bỏ khối chọn Mentor trong thẻ (30/12/2026) rồi đo nốt */) await soiThe('Tư vấn, thẻ Học phí', '.gx-buyc'); }
+    await p.context().close(); };
   const nhanSu = async (ai, tr, co) => { const p = await mo(co); await p.goto(O + tr); await p.evaluate(() => { sessionStorage.setItem('itts-login', 'admin'); localStorage.setItem('itts-mp-key', 'mentor-12345'); ['itts-tour-off', 'itts-admin-tour-off'].forEach((k) => localStorage.setItem(k, '1')); });
     await p.goto('about:blank'); await p.goto(O + tr); await p.waitForFunction(() => document.querySelectorAll('nav a[href^="#/"]').length > 3, null, { timeout: 10000 }).catch(() => {}); await p.waitForTimeout(300);
     const M = await p.$$eval('nav a[href^="#/"]', (a) => [...new Set(a.map((x) => x.getAttribute('href')))]); if (M.length < 4) { hong++; console.log('LỖI không mở được menu ' + ai); }
     for (const h of M) { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(200); await soi(p, ai, co, h); } await p.context().close(); };
   const V = []; for (const co of Object.keys(CO)) { if (COO && !COO.split(',').includes(co)) continue; Object.keys(NGUOI).forEach((a) => { if (!ONLY ? co !== 'bang' || ['khách VSTEP đã chọn', 'VSTEP'].includes(a) /* máy tính bảng: hai loại nhiều khối nhất */ : a === ONLY) V.push(() => hocVien(a, co)); }); [['admin', 'admin.html'], ['Cổng Mentor', 'mentor.html']].forEach(([a, tr]) => { if (!ONLY || a === ONLY) V.push(() => nhanSu(a, tr, co)); }); }
+  if (!ONLY && !COO) for (const cg of Object.keys(CO_GIA)) for (const [a, k] of [['khách', null], ['khách VSTEP đã chọn', NGUOI['khách VSTEP đã chọn']], ['khách VSTEP gấp', khach('VSTEP', 'B2', 'A2', 13, 1.5)], ['khách APTIS đã chọn', khach('APTIS', 'B1', 'A1', 26, 1)]]) V.push(() => theGia(a, k, cg));
+  if (ONLY === 'the-gia') { V.length = 0; for (const cg of Object.keys(CO_GIA)) for (const [a, k] of [['khách', null], ['khách VSTEP gấp', khach('VSTEP', 'B2', 'A2', 13, 1.5)], ['khách APTIS đã chọn', khach('APTIS', 'B1', 'A1', 26, 1)]]) V.push(() => theGia(a, k, cg)); }
   await Promise.all([0, 1, 2, 3, 4, 5].map(async () => { while (V.length) await V.shift()(); })); await b.close();
   const L = [...TH.values()], dem = {}; L.forEach((x) => { dem[x.loai] = (dem[x.loai] || 0) + 1; }); if (process.env.GHI) fs.writeFileSync(process.env.GHI, JSON.stringify(L, null, 1));
   L.slice(0, 60).forEach((x, i) => console.log(`LỖI ${i + 1} ${x.loai}: ${x.cho}\n      ${x.ten} "${x.chu}" · ${x.o.length} màn: ${x.o.slice(0, 3).join(' · ')}`));

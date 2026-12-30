@@ -55,7 +55,7 @@ node scripts/homework-test.js                            # khi đụng tài li�
 node scripts/assist-test.js && node scripts/assist-ui-test.js && node scripts/assist-nut-test.js && node scripts/assist-mo-test.js   # khi đụng trợ lý bé (assist*.js, hoi.gs) hoặc giá, chặng mà bé đọc (~2 phút); smoke-test tự gọi
 ./scripts/kiem-nhanh.sh                                  # chạy trọn bộ kiểm song song (~12 phút thay vì ~30), thay cho smoke-test.js; nhật ký /tmp/kiem/
 node scripts/bo-cuc-test.js                               # khi đụng bố cục, chỗ chọn, khối đầu trang (docs/14 mục 4); soi đủ mọi loại người dùng: bo-cuc.js; smoke-test tự gọi
-node scripts/can-doi-test.js                              # khi thêm khối, thẻ, cột, form: khối lệch trục, nhãn xa nút, thẻ rỗng ruột, trộn canh lề (docs/10 mục 66; ~1 phút); smoke-test tự gọi
+node scripts/can-doi-test.js                              # khi thêm khối, thẻ, đụng thẻ giá (chỉ thẻ giá: thêm the-gia), cột, form: khối lệch trục, nhãn xa nút, thẻ rỗng ruột, trộn canh lề (docs/10 mục 66; ~1 phút); smoke-test tự gọi
 node scripts/toc-do.js                                   # đo tốc độ như máy yếu, mạng 3G nhanh (~3 phút); chấm điểm 10 hạng mục theo docs/15-thang-cham.md
 node scripts/goi-test.js                                  # khi đụng gói tải trước, tải sau (chia-goi.js, sessionsload.js) hoặc thêm file JS (~2 phút); đo máy yếu, 3G: toc-do.js; smoke-test tự gọi
 node scripts/van-hanh-test.js                            # chuyện chạy đúng mà ngoài đời không ổn (docs/14): chặng bắt đầu, lời khuyên lộ trình, bán thật, ghi âm, lưu nháp; smoke-test tự gọi
