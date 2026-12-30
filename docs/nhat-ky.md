@@ -5,6 +5,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 ## 30/12/2026
 
 - [app][web] **Ẩn TOEIC khỏi mọi màn của khách, học viên, tài khoản demo và khỏi web** (anh yêu cầu, bài đang làm tiếp): chỉ ẩn, không xóa; đăng nhập bằng tài khoản quản trị vẫn thấy đủ. Danh sách chỗ ẩn, cách mở lại: docs/luong/hoc-toeic.md › Ẩn, mở lại cả kỳ thi TOEIC.
+- [app][web] **Luật bố cục có trục, có khuôn** (Team academic chê phần Học phí của web): docs/10 mục 66, bài đo `can-doi-test.js`, web `kiem-tra-can-doi.js`. Web: khối video thẳng mép với tiêu đề, nút Đăng ký học trên landing hết trống chữ ở máy tính bảng. Phần Học phí, Học 1 kèm 1 chờ thread gói Mentor thay, ghi ở `BO_QUA`.
 - [app] **Mentor theo tháng cũng phải đang có app** (Team academic chốt): trước đây gói tháng vẫn vào phòng được khi app hết hạn. docs/luong/hoi-mentor.md.
 - [app] **Hàng chờ Hỏi Mentor chuyển sang TypeScript** (Team academic yêu cầu): `mentorq.js`, `views/mentor.js` và phần Mentor của `admin.js` thành 24 file nhỏ ở `next/man/mentor/`, máy tự gói ra file nạp như cũ; cách dùng không đổi. docs/luong/hoi-mentor.md mục Mã hàng chờ.
 - [app] **Máy chủ tự kiểm gói Mentor** khi đã bật Đang bán thật, cả bản Google Sheet và bản Next.js; database lên phiên bản 19. docs/luong/hoi-mentor.md.
