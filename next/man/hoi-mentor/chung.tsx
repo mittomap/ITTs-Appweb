@@ -71,3 +71,6 @@ export function CauDam({ khoa, o, v, children }: { khoa: string; o: string; v?: 
     </>
   );
 }
+/* Hình minh họa ở khối đầu trang, khối mời mua (anh gửi 31/12/2026). Đổi hình ở admin › Mentor (heroImg), trống thì ẩn */
+export const HinhMentor = ({ className }: { className?: string }) =>
+  T('heroImg') ? <img src={A.tep(T('heroImg'))} alt="" width={560} height={345} decoding="async" className={'block h-auto ' + (className || '')} /> : null;

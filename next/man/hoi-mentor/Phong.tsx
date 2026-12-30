@@ -45,10 +45,11 @@ export function DongTrangThai() {
         {Q.late('') || !R.ok ? null : <span className="muted">{T('stLive')}</span>}
       </>
     );
+  const phu = R.cho ? '' : R.text || Q.freeLeft() > 0 ? T('stReopen') : R.ok ? T('stNone') : '';
   return (
     <>
-      <Nhan mau="t-amb" dongHo chu="stOff" />
-      <span className="muted">{R.text || Q.freeLeft() > 0 ? T('stReopen') : R.ok ? T('stNone') : ''}</span>
+      <Nhan mau="t-blu" dongHo chu="stOff" />
+      {phu ? <span className="muted">{phu}</span> : null}
     </>
   );
 }
@@ -128,7 +129,7 @@ function DangGap({ e }: { e: Luot }) {
           <b data-mq-myleft="">{mmss(Q.turnLeft(e))}</b>
         </div>
       ) : (
-        <span className="tag t-amb">{T('wcTag')}</span>
+        <span className="tag t-amb max-640:hidden">{T('wcTag')}</span>
       )}
     </article>
   );
@@ -164,12 +165,12 @@ function ThePhong({
         ? ['t-grn', T('rFree')]
         : x.status === 'call'
           ? ['t-amb', T(x.me ? 'rCallMe' : 'rCall')]
-          : ['t-red', x.me ? T('rBusyMe') : T('rBusy', { n: Math.max(1, Math.ceil((x.inAt! + Q.turnMs() - Date.now()) / 6e4)) })];
+          : ['t-amb', x.me ? T('rBusyMe') : T('rBusy', { n: Math.max(1, Math.ceil((x.inAt! + Q.turnMs() - Date.now()) / 6e4)) })];
   return (
     <article className={'mq-rc' + (open ? ' on' : '')}>
       <div className="mq-rc-top flex items-center gap-3 min-w-0">
-        <span className={'mq-rc-av relative w-12 h-12 flex-none rounded-[50%] grid place-items-center font-bold text-16 bg-soft text-ink2' + (L ? ' live' : '')} aria-hidden="true">
-          {L ? chuCai(L.by) : soPhong(r)}
+        <span className={'mq-rc-av relative w-12 h-12 flex-none rounded-[50%] grid place-items-center font-bold text-16 bg-acT text-acI' + (L ? ' live' : '')} aria-hidden="true">
+          {L ? chuCai(L.by) : soPhong(r).replace(/^\d$/, '0$&')}
         </span>
         <div className="mq-rc-id flex flex-col min-w-0">
           <b>{L ? L.by : Q.roomLabel(r)}</b>
@@ -228,12 +229,12 @@ export function CacPhong({ m }: { m: MayMentor }) {
       {ds.map((x) => (
         <ThePhong key={x.r.id} m={m} d={d} {...x} nhieu={nhieu} xepDuoc={xepDuoc} />
       ))}
-      <article className="mq-rc mq-qc justify-center bg-card [border-style:solid]">
+      <article className={'mq-rc mq-qc justify-center [border-style:solid] ' + (mo ? 'bg-card' : 'bg-soft2')}>
         <div className={'flex items-baseline gap-2 [&.off]:items-center [&.off]:gap-2.5 [&_b]:text-36 [&_b]:leading-none [&_span]:text-15 [&_span]:font-semibold [&_span]:text-ink2 max-640:[&_b]:text-30' + (mo ? '' : ' off')}>
           {mo ? (
             <b>{cho.length}</b>
           ) : (
-            <i className="grid place-items-center w-10 h-10 rounded-12 bg-soft2 text-mute not-italic flex-none" aria-hidden="true">
+            <i className="grid place-items-center w-10 h-10 rounded-12 text-ink2 not-italic flex-none" aria-hidden="true">
               <Icon ve="users" s={22} />
             </i>
           )}
