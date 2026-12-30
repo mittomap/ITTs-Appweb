@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { A } from '../nen/app';
-import { CuoiBai, DauTrang, Icon, LocDoKho, TocDoDoc } from '../nen/chung';
+import { CuoiBai, Icon, LocDoKho, TocDoDoc } from '../nen/chung';
 import { dangKy, di, tinhNgayHoc, useChan, useDuLieu } from '../nen/man';
 
 /* Shadowing: nghe câu mẫu, ghi âm nói theo, nghe lại. Bài: A.SHADOW; số câu "Giống rồi" cao nhất: store.shadowBest. Bản ghi chỉ ở trên máy, rời câu là xóa */
@@ -20,11 +20,6 @@ function DanhSach() {
   const [loc, setLoc] = useState('all');
   return (
     <div className="stack">
-      <DauTrang
-        tren="Module · Shadowing"
-        ten="Nghe, nói theo, nghe lại"
-        phu="Mỗi bài có 5 câu mẫu cho phần Nói. Bạn ghi âm nói theo rồi nghe lại để so sánh. Bản ghi âm chỉ ở trên máy của bạn."
-      />
       <LocDoKho ds={A.SHADOW} muc={(x) => x.lv} dang={loc} doi={setLoc} />
       <div className="luoi g-other">
         {A.SHADOW.map((x, i) => {
@@ -242,6 +237,7 @@ function LamBai({ so }: { so: number }) {
             <small>Phát mẫu rồi phát giọng bạn</small>
           </button>
         </div>
+        <p className="muted m-0 text-14">Bản ghi âm chỉ ở trên máy của bạn.</p>
         {ban ? (
           <div className="shd-rate [&_b]:text-14">
             <b>Bạn thấy giống mẫu chưa?</b>

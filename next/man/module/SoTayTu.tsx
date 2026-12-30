@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { A, type ChuTu } from '../nen/app';
-import { AnhKho, Be, DauTrang, Icon, kieu, TocDoDoc } from '../nen/chung';
+import { AnhKho, Be, Icon, kieu, TocDoDoc } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
 
@@ -58,16 +58,6 @@ function SoTayTu() {
   };
   return (
     <>
-      <DauTrang
-        dau={
-          <div className="vong-pt" style={kieu({ '--p': pct })}>
-            <span>{pct + '%'}</span>
-          </div>
-        }
-        tren="Từ vựng của bạn"
-        ten={`${k}/${het.length} từ đã thuộc`}
-        phu="Đây là từ trong các bài học và từ bạn thêm từ Bộ sưu tập từ vựng. Bạn bấm loa để nghe và đánh dấu từ đã thuộc để ôn phần còn lại."
-      />
       <div className="v-mode flex">
         <div className="sh-seg v-seg" role="tablist" aria-label="Cách xem">
           {[
