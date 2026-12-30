@@ -2381,7 +2381,7 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .lg-hint svg{flex:none;margin-top:2px;color:var(--mute)}
 .lg-wall .acts{justify-content:center}
 .pf-head .pf-acct{font-size:13px;margin:0 0 4px;overflow-wrap:anywhere}
-.pf-acts .b-link{color:var(--redI);height:40px;padding:0 10px}
+.pf-acts .b-link{color:#fff;height:40px;padding:0 10px}
 .pf-acts svg{flex:none}
 @media (max-width:759px){.pf-acts .b-o{flex:1}}
 /* Trang chủ của khách */
@@ -3319,7 +3319,7 @@ th .r-sai,th .r-dung{color:inherit;font-weight:inherit}
 @media (max-width:640px){
   .ph{padding:14px 16px;border-radius:20px}.card.empty>.mascot{width:96px;height:96px}.card.empty h2{font-size:22px}.po-wait>.btn{flex:1 1 100%;justify-content:center}
 }
-.pl-hero.card,.pf-head.card{background:color-mix(in srgb,var(--ac) 11%,var(--card));border-color:transparent;box-shadow:none;border-radius:22px}
+.pl-hero.card{background:color-mix(in srgb,var(--ac) 11%,var(--card));border-color:transparent;box-shadow:none;border-radius:22px}
 .pl-hero h2{font-size:clamp(24px,calc(2.6vw * var(--vf,1)),32px)}.pl-hero .pl-count,.pf-head .avatar{background:var(--card)}
 /* Màn làm bài trên điện thoại: câu hỏi phải có mặt ngay màn đầu, nên thanh trên một hàng, tên phần chỉ ghi một lần (ở nút mở nội dung khóa) */
 @media (max-width:640px){
@@ -3476,7 +3476,11 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 .rd-i .btn{flex:none}
 .rd-n.sel:not(.cur)>a{outline:3px solid var(--ink);outline-offset:2px}
 @media (max-width:759px){.tabbar button.tab{min-width:0;line-height:1.2;text-align:center}.tabbar a>span,.tabbar button.tab>span{max-width:100%;overflow-wrap:anywhere}}
-.card.pf-head{border:0;box-shadow:none;border-radius:28px;background:radial-gradient(620px 320px at 92% 10%,color-mix(in srgb,var(--ac) 30%,transparent) 0%,transparent 72%),color-mix(in srgb,var(--ac) 7%,var(--gxP))}
+/* Đầu Hồ sơ: nền màu nút chính, chữ trắng; nút màu trong trang này cũng nền đặc (anh 30/12/2026). --ac do buddy.js tính luôn đủ rõ với chữ trắng */
+.card.pf-head{border:0;box-shadow:none;border-radius:28px;background:var(--ac);color:#fff}
+.pf-head .muted{color:#fff}.pf-head :focus-visible{outline-color:#fff}
+#view:has(>.pf-head) .btn.b-r{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--acD)}
+@media (hover:hover){#view:has(>.pf-head) .btn.b-r:hover:not(:disabled){background:var(--acD)}}
 /* Kết quả bài kiểm tra trình độ ở Tư vấn (vòng chấm 1, 22/12/2026): nền nhạt, không viền màu */.gx-tres p.gx-sm{margin:0 0 10px}
 .gx-pick.on{cursor:default}
 /* Thanh toán: nút chính ở thanh dưới luôn đậm (vòng chấm 1: "Xác nhận đơn" nhạt như nút phụ); màn hẹp hoặc chữ phóng to thì nút xuống hàng riêng, không bị cắt */
