@@ -1,6 +1,6 @@
 /* Màn hình rộng (docs/10 mục 63): cả app phóng theo cửa sổ, hai lề bằng nhau, bé nổi không đè viền thẻ, màn nào cũng đầy như trên laptop; trang quản trị, Cổng Mentor phóng cùng.
    Cần máy chủ: python3 scripts/may-chu.py &   Chạy: node scripts/man-rong-test.js (~30 giây) */
-const { chromium } = require('./chu-thuong.js');
+const { chromium } = require('./chu-thuong.js').hienThu();
 const B = process.env.BASE || 'http://localhost:8765/index.html', G = B.replace(/[^/]*$/, '');
 let hong = 0; const ok = (x, t) => { console.log((x ? 'OK   ' : 'FAIL ') + t); if (!x) hong++; };
 /* [cửa sổ trang rộng, cao, cả trình duyệt rộng, cao, nội dung chiếm ít nhất bao nhiêu % vùng bên phải menu] */

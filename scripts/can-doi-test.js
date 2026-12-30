@@ -2,7 +2,7 @@
    Mở mọi trang của từng loại người dùng, admin, Cổng Mentor ở máy tính và máy tính bảng, đo bằng can-doi-do.js: khối lệch trục, nhãn xa nút, thẻ rỗng ruột, trộn canh lề.
    Đầu tiên thử thước đo trên trang mẫu dựng lại đúng màn anh chê (`kem` ở test/mau/bo-cuc.js): phải bắt đủ bốn lỗi; và trang mẫu đã xếp lại (`gon`): không được báo gì.
      python3 scripts/may-chu.py &  node scripts/can-doi-test.js [loại người dùng] [cỡ]     (~1 phút; smoke-test tự gọi). GHI=file.json ghi hết, ANH=/thư/mục chụp chỗ sai. */
-const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), DO = require('./can-doi-do.js');
+const { chromium } = require('./chu-thuong.js').hienThu(), fs = require('fs'), path = require('path'), DO = require('./can-doi-do.js');
 const O = (process.env.BASE || 'http://localhost:8765/index.html').replace(/index\.html.*$/, ''), [ONLY, COO] = process.argv.slice(2), DAY = 864e5, ANH = process.env.ANH;
 const CO = { mt: [1366, 768], rong: [1920, 950], bang: [820, 1100] };
 const goi = (ids, ago) => ids.map((cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months: 6, bundle: cid.split('-')[0].toUpperCase(), price: 1, paid: 1 }));

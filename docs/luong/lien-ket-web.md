@@ -19,7 +19,7 @@ Repo web: `itts-app-web-info`. Đọc file này khi đổi khóa, giá, route, c
 - **Chân trang** các trang khách của app lấy chữ từ web: `build.js` của web ghi `assets/data/chan-trang.json`, app đọc ở `next/man/nen/ChanTrang.tsx`. Web đổi chữ chân trang, tên trang chính sách thì chạy `node scripts/chan-trang-chep.js` để chép bản dự phòng.
 - Tài liệu, bài thầy giao (`docs/luong/bai-nop.md`): bài làm, ảnh, tên học viên được gửi tới máy chủ cho giáo viên chấm, nên Chính sách bảo mật của web phải nhắc.
 - Tài trợ thành viên: **web giữ danh sách mã, trang nhập mã, trang trưởng nhóm, quản trị**; app hỏi `https://thetutors.edu.vn/api/tai-tro` để mở khóa (`docs/luong/afi.md`). Đổi dạng trả lời, đường dẫn hay tham số thì sửa cả hai repo, đẩy web trước. Kiểu nút, thẻ, hộp thoại của trang trên web chép từ `src/css/app.css`.
-- Ẩn cả một kỳ thi: `EXAMS[kỳ thi].on === false` (admin app › Thông tin kỳ thi). `A.COURSES`, `A.PATHS` vẫn chứa đủ, nên web phải tự lọc theo `A.EXAMS[ex].on` khi đồng bộ (khóa, giá, trang kỳ thi, form).
+- Ẩn cả một kỳ thi: `EXAMS[kỳ thi].on === false` (admin app › Thông tin kỳ thi). `A.COURSES`, `A.PATHS` vẫn chứa đủ, nên `sync-from-app.js` tự lọc và ghi `examsOff`; web tự bỏ trang, menu, giá, form, đổi chữ chung, chuyển địa chỉ cũ về trang chủ. Script của web mở app bằng phiên quản trị nên phải đặt `itts-nhu-hv` để thấy như học viên. **TOEIC đang ẩn từ 30/12/2026**; các bước mở lại: `docs/luong/hoc-toeic.md` › Ẩn, mở lại cả kỳ thi TOEIC.
 
 **Bài kiểm tra trình độ trên web (22/12/2026):** web chép `GOAL.test.sets` (qua `sync-from-app.js`) và dùng `A.goalTestSets`, `A.goalTestLevel` trong `goal-calc.js`. Đổi đề, mốc xếp bậc ở app thì web tự theo sau lần đồng bộ; đổi tên hai hàm này thì báo thread web.
 

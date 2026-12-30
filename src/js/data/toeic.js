@@ -3,7 +3,7 @@
    Số buổi, thời lượng, lộ trình là bản đầu do app đề xuất, chờ trung tâm chốt; sửa ở admin › Nội dung học và Thông tin kỳ thi.
    Giá riêng của TOEIC: trường priceBy trong A.APP_PLANS (src/js/account.js), sửa ở admin › Bảng giá. */
 (function (A) {
-  A.EXAMS.TOEIC = { color: '#1D4ED8', full: 'Bài thi TOEIC Listening & Reading (Nghe và Đọc), thang 10–990 điểm, do ETS xây dựng', scored: true };
+  A.EXAMS.TOEIC = { color: '#1D4ED8', full: 'Bài thi TOEIC Listening & Reading (Nghe và Đọc), thang 10–990 điểm, do ETS xây dựng', scored: true, on: false, dot: 1 }; /* on: false = đang ẩn với khách, học viên (anh 30/12/2026); dot: đợt đặt công tắc, xem content.js. Mở lại: docs/luong/hoc-toeic.md mục Ẩn, mở lại */
   Object.assign(A.LEVEL_COLORS, { 450: '#0E7490', 550: '#15803D', 650: '#1D4ED8', 750: '#6D28D9' });
   const C = (lv, o) => Object.assign({ id: 'toeic-' + lv, exam: 'TOEIC', target: String(lv), title: 'TOEIC ' + lv, targetName: 'Mục tiêu ' + lv + '+', band: 'TOEIC Nghe và Đọc từ ' + lv + '/990', out: 'TOEIC ' + lv + '+', altOf: '', owned: false, content: false, format: 'video', cover: '', mins: 45, perWeek: 4, openDate: '' }, o);
   A.COURSES.forEach((c) => { if (c.openDate == null) c.openDate = ''; }); /* ô Ngày mở đủ bài có ở mọi khóa, để thêm kỳ thi khác vào RULES.termOpenEx là dùng được */
@@ -145,9 +145,11 @@
     { skill: 'reading', time: '75 phút', parts: 'Part 5 đến 7, 100 câu', what: 'Part 5: 30 câu điền từ. Part 6: 16 câu điền đoạn. Part 7: 54 câu đọc hiểu' }
   ];
   Object.values(A.EXAMS).forEach((E) => { if (E.on == null) E.on = true; });
-  /* Công tắc của kỳ thi (admin › Thông tin kỳ thi › Kỳ thi › Đang hiện trên app): tắt thì khóa, giá, gợi ý, bài mẫu của kỳ thi đó biến khỏi app và trang bán.
-     Người đã có khóa của kỳ thi vẫn học bình thường. Trang quản trị và khung xem trước (A.PV) luôn thấy đủ để soạn tiếp. */
-  A.examOff = (ex) => !window.ITTS_ADMIN && !A.PV && !!(A.EXAMS || {})[ex] && A.EXAMS[ex].on === false && !(A.COURSES || []).some((c) => c && c.exam === ex && c.owned);
+  /* Công tắc của kỳ thi (admin › Thông tin kỳ thi › Kỳ thi › Hiện trên app, trang bán): tắt thì khóa, đề, giá, gợi ý, chữ của kỳ thi đó biến khỏi app với khách, học viên, tài khoản demo,
+     kể cả người đang có khóa (dữ liệu giữ nguyên, bật lại là hiện). Đăng nhập app bằng tài khoản quản trị, trang quản trị và khung xem trước (A.PV) luôn thấy đủ (anh 30/12/2026).
+     Máy chụp ảnh (Sổ tay, web, video) đặt sessionStorage 'itts-nhu-hv' = '1' để thấy như học viên. */
+  A.xemDu = () => !!(window.ITTS_ADMIN || window.ITTS_HIEN_THU /* bài kiểm: chu-thuong.js hienThu() */ || A.PV || (A.auth && A.auth.isAdmin && !A.auth.nhuHv));
+  A.examOff = (ex) => ((A.EXAMS || {})[ex] || {}).on === false && !A.xemDu();
   A.shownCourses = () => (A.COURSES || []).filter((c) => c && !c.draft && !A.examOff(c.exam)); /* draft: chương trình tốc độ đang soạn */
   /* Danh sách kỳ thi theo thứ tự trong admin (COURSE_MAP.examOrder); code mới dùng hàm này, không viết cứng tên kỳ thi */
   A.examList = () => { const P = A.PATHS || {}, ord = String((A.COURSE_MAP || {}).examOrder || '').split(/[,\s]+/).filter((e) => P[e]); Object.keys(P).forEach((e) => { if (!ord.includes(e)) ord.push(e); }); return [...new Set(ord)].filter((e) => !A.examOff(e)); };
