@@ -118,26 +118,24 @@ function Nghe({
   ev: { text: string } | null;
   x: boolean;
 }) {
-  const g = M.chungNghe(q),
-    dang = M.dangNghe === i,
+  /* Đề Nghe: đoạn nghe nằm ở bảng nghe bên trái. Dạng khác lẫn vài câu nghe (Core...): nút nghe ngay trên câu */
+  const rieng = M.T.skill !== "listening",
     mo = c && M.hienLoi(q),
     loi = mo ? A.qt.scriptOf(q) : "";
   return (
     <>
-      <ONghe
-        ma={i}
-        dang={dang}
-        nhan={`Nghe đoạn ${i + 1}`}
-        ten={
-          g.length > 1
-            ? A.uiTx("auShared", { tu: g[0] + 1, den: g[g.length - 1] + 1 })
-            : `Đoạn ${i + 1}`
-        }
-        ben={A.tts.ok ? <Html h={A.tts.speedBtn()} /> : null}
-        bam={() => M.phat(i)}
-      >
-        {`Bấm để nghe${x || c || M.pm ? "" : A.examOf(M.T) === "APTIS" ? ", đi thi được nghe hai lần" : ", đi thi chỉ được nghe một lần"}.`}
-      </ONghe>
+      {rieng ? (
+        <ONghe
+          ma={i}
+          dang={M.dangNghe === i}
+          nhan={`Nghe đoạn ${i + 1}`}
+          ten={`Đoạn ${i + 1}`}
+          ben={A.tts.ok ? <Html h={A.tts.speedBtn()} /> : null}
+          bam={() => M.phat(i)}
+        >
+          Bấm để nghe.
+        </ONghe>
+      ) : null}
       {loi ? (
         <div className="transcript">
           <small>Lời thoại</small>
@@ -180,7 +178,13 @@ function GiaiThich({
   return <Html h={h} />;
 }
 /* Thanh số câu: đã làm, chưa làm, đánh dấu; sau khi chấm: đúng, sai, bỏ trống */
-export function ThanhSoCau({ M }: { M: MayDe }) {
+export function ThanhSoCau({
+  M,
+  dau,
+}: {
+  M: MayDe;
+  dau: Parameters<typeof ThanhGhim>[0]["dau"];
+}) {
   const Q = M.T.qs!,
     { done } = M,
     sai = done ? Q.filter((q, i) => !M.laDung(q, i)).length : 0,
@@ -204,6 +208,7 @@ export function ThanhSoCau({ M }: { M: MayDe }) {
       M={M}
       khoa={M.K}
       phan={so}
+      dau={dau}
       them={
         sai ? (
           <div className="filters rl-only" role="group" aria-label="Lọc câu">
