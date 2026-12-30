@@ -107,6 +107,7 @@ Chạy `scripts/float-audit.js`, xem các dòng CHỮ NHỎ, CHỒNG NHAU, CHE N
 > Ngoại lệ duy nhất: viền đỏ NHÁY vài lần cho lời nhắc học viên phải làm theo ngay (mục 28).
 Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không thread nào làm lại:
 - **Không dùng viền màu, vạch màu bên trái, hay bóng viền màu (`box-shadow: inset 4px 0 0 …`) để nhấn, đánh dấu thẻ đang chọn hay phân biệt trạng thái.** Viền thẻ luôn là `--line`, như mọi thẻ.
+  - Ngoại lệ (anh gửi mẫu hai lần, 30/12/2026): thẻ mũi tên của biểu đồ chặng ở Học thử, Học phí có viền mảnh 1px cùng tông nền, để thấy rõ hình mũi tên; mọi thẻ đều có như nhau, không dùng để báo trạng thái.
 - Muốn phân biệt thì dùng các cách sau: nền nhạt ở đầu thẻ hoặc cả dòng, chấm màu trên ảnh đại diện, nhãn chữ ("Đang trong phòng", "Lượt đã xong lúc 14:05"), chữ tên đổi màu.
   - Ví dụ: Điều hành buổi phân biệt lượt đang trong phòng (xanh lá) với lượt cũ đang xem lại (xanh dương) chỉ bằng nền đầu thẻ, chấm và dòng trạng thái.
 - **Được giữ (vì mang nghĩa, không phải để nhấn):**
@@ -770,8 +771,9 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 - **Mục đang mở giữ màu riêng của biểu tượng**, nhận ra nhờ nền nhạt và chữ đậm màu bé (điện thoại: chữ đậm màu bé).
 - Màu phải đủ rõ trên nền trắng và nền mục đang mở (tương phản từ 3:1 trên nền trắng).
 - Thêm mục menu mới thì thêm một màu vào `DISPLAY.navMau` (khóa là tên icon; ba kỳ thi dùng khóa vstep, aptis, toeic) và một ô ở `KF['DISPLAY.navMau']` trong `admin.js`. Sửa màu: admin › Cỡ hiển thị. Kiểm: `scripts/mau-menu-test.js`.
+- **Hộp Trợ giúp** (31/12/2026, Team academic: "thêm màu cho các icon thẻ gợi ý"): mỗi dòng một màu, Hỏi Mentor cùng màu với menu, Zalo giữ logo. Dòng mới thì truyền tên icon vào tham số cuối của `item` (`views/hub.js`), icon không có ở menu thì mượn màu qua `MUON` (`util.js`).
 - **Mục con cũng có biểu tượng** (30/12/2026, Team academic: "Thêm icon cho 2 Vstep, Aptis"): nhánh nào trong menu trái cũng vậy, để chữ thẳng hàng. Màu mục con khác mọi mục đang thấy trong menu.
-- **Menu trang quản trị, Cổng Mentor và Quản trị web cũng vậy** (30/12/2026, Team academic: "Thêm màu cho các icon trong admin"): mỗi mục, mỗi nhóm một màu, hai dòng đứng cạnh nhau phải khác hẳn nhau. Mục con trong nhóm không có biểu tượng. Mũi tên mở nhóm, Đăng xuất giữ màu chữ. App, Cổng Mentor: `DISPLAY.navMauQt` (`A.mauMucQt`, khóa là tên icon ở `SECTIONS`), sửa ở Cỡ hiển thị; thêm nhóm mới thì thêm một màu và một ô ở `KF['DISPLAY.navMauQt']`. Quản trị web: `GMAU` trong `assets/admin/admin.js` của repo web.
+- **Menu trang quản trị, Cổng Mentor và Quản trị web cũng vậy** (30/12/2026, Team academic: "Thêm màu cho các icon trong admin"): mỗi mục, mỗi nhóm một màu, hai dòng đứng cạnh nhau phải khác hẳn nhau. **Mục con trong nhóm cũng có biểu tượng** (31/12/2026, Team academic: "thêm icon cho các thẻ con còn thiếu"): hình khác nhau trong cùng nhóm, lấy màu của nhóm cha, cỡ 16 px. Mục mới phải khai `ic` (admin: `SECTIONS`, web: `icon`). Mũi tên mở nhóm, Đăng xuất giữ màu chữ. App, Cổng Mentor: `DISPLAY.navMauQt` (`A.mauMucQt`, khóa là tên icon ở `SECTIONS`), sửa ở Cỡ hiển thị; thêm nhóm mới thì thêm một màu và một ô ở `KF['DISPLAY.navMauQt']`. Quản trị web: `GMAU` trong `assets/admin/admin.js` của repo web.
 
 ## 68. Ô chọn xổ xuống: một kiểu cho mọi nơi, chữ không bị cắt (30/12/2026, Team academic gửi ảnh ô chọn chặng ở Tiến độ: "bị che mất chữ và các dropdown bị xấu")
 

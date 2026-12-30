@@ -152,7 +152,7 @@ const dangDung = (c: KhoaHoc, s: Bai | null | undefined, k: string): Nay | null 
   return { i: S.findIndex((x) => x.id === b.id), nhan: t(k), ten: (p && (p.title || p.name)) || b.title };
 };
 
-/* Kỳ thi mà #/luyen-tap, #/thi-thu mở ra khi vào từ đây (cùng cách chọn với moKho ở luyen-tap/the-de.tsx) */
+/* Kỳ thi đang theo (cùng cách chọn với moKho ở luyen-tap/the-de.tsx). Thẻ ghi tên kỳ thi nên link trỏ thẳng kho đề của kỳ thi đó */
 const kyMo = (D: { id: string }[]) => {
   const K = A.testExams(D),
     m = A.pickExam();
@@ -176,8 +176,8 @@ function DungThu() {
     const k = A.didSes(b1.id) ? 'fHomeE' : 'fHomeE0';
     L.push({ ve: 'book', k, s: k + 'S', g: k + 'G', href: A.url.lesson(b1.id), n: 1 });
   }
-  if (soP) L.push({ ve: 'test', k: owns ? 'fHomeAExp' : 'fHomeA', s: 'fHomeAS', g: 'fHomeAG', href: '#/luyen-tap', n: soP, ky: kyP });
-  if (soM) L.push({ ve: 'timer', k: owns ? 'fHomeBExp' : 'fHomeB', s: 'fHomeBS', g: 'fHomeBG', href: '#/thi-thu', n: soM, ky: kyM });
+  if (soP) L.push({ ve: 'test', k: owns ? 'fHomeAExp' : 'fHomeA', s: 'fHomeAS', g: 'fHomeAG', href: A.url.kho(kyP), n: soP, ky: kyP });
+  if (soM) L.push({ ve: 'timer', k: owns ? 'fHomeBExp' : 'fHomeB', s: 'fHomeBS', g: 'fHomeBG', href: A.url.khoThi(kyM), n: soM, ky: kyM });
   if (!owns && !coMentor && conCau) L.push({ ve: 'mentor', k: 'fHomeD', s: 'fHomeDS', g: 'fHomeDG', href: '#/hoi-mentor', n: conCau });
   if (!L.length) return null;
   const viet = (k: string, x: (typeof L)[0]) => t(k, { n: x.n, ky: x.ky || '', chang: H.c ? A.courseName(H.c) : '' });

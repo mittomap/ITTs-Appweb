@@ -8,7 +8,7 @@ import { BieuDoChang } from './BieuDoChang';
 import { XemAppMau } from './TrangKhach';
 
 /* Học thử (#/hoc-thu): đầu trang là clip app thật của kỳ thi đang xem và lối vào Bài 1 (anh 22/12/2026 chê thẻ làm thử một câu là "nhảm nhí"; docs/10 mục 49),
-   rồi Bài 1 từng chặng, đề luyện, thi thử, module */
+   rồi Lộ trình học (Bài 1 từng chặng), đề luyện, thi thử, module */
 const HET = 'itts-gx-mall';
 /* Ảnh chụp app thật (assets/gioi-thieu/). Đổi ảnh: admin › Chữ trên app, khóa gxImg_<tên> = đường dẫn ảnh */
 function O({ anh, ten, phu, href }: { anh: string; ten: string; phu: string; href: string }) {
@@ -102,7 +102,7 @@ function HocThu() {
         <section className="gx-sec" aria-labelledby="gt-ses-h">
           <div className="gx-sech flex items-end justify-between gap-4 flex-wrap">
             <h2 id="gt-ses-h" className="gx-h2">
-              {U('gtSesT', 'Bài 1 của từng chặng')}
+              {U('gtSesT', 'Lộ trình học')}
             </h2>
           </div>
           {hop.length || !tuVan ? null : (
@@ -193,20 +193,6 @@ function HocThu() {
           </button>
         ) : null}
       </div>
-      {tuVan ? (
-        <section className="bg-[color:var(--gxP)] text-ink [&_figcaption]:text-ink2 gx-bleed">
-          <div className="gx-in flex items-center justify-between gap-5 flex-wrap">
-            <div>
-              <h2 className="gx-h2">{U('gtHubFindT', 'Muốn biết mình cần học gì?')}</h2>
-              <p className="text-[length:clamp(15.5px,1.3vw,17.5px)] leading-[1.55] text-ink2 max-w-[600px] m-0">{U('gtHubFindS', 'Bạn trả lời vài câu, app gợi ý lộ trình và học phí.')}</p>
-            </div>
-            <a className="btn b-r gx-solid" href="#/tu-van">
-              {U('gtHubFind', 'Tư vấn lộ trình') + ' '}
-              <Icon ve="next" s={16} />
-            </a>
-          </div>
-        </section>
-      ) : null}
     </>
   );
 }

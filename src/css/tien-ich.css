@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 658e12ec69278fa7 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu d121e762123d90b1 */
 *,
 ::before,
 ::after {
@@ -1310,11 +1310,11 @@
 .bg-\[color\:var\(--gxP\)\] {
   background-color: var(--gxP);
 }
-.bg-\[color\:var\(--lc\)\] {
-  background-color: var(--lc);
-}
 .bg-\[color\:var\(--ld\)\] {
   background-color: var(--ld);
+}
+.bg-\[color\:var\(--ln\)\] {
+  background-color: var(--ln);
 }
 .bg-\[color\:var\(--mc\)\] {
   background-color: var(--mc);
@@ -1956,6 +1956,9 @@
 .text-\[color\:var\(--ld\)\] {
   color: var(--ld);
 }
+.text-\[color\:var\(--lx\)\] {
+  color: var(--lx);
+}
 .text-\[color\:var\(--mc\)\] {
   color: var(--mc);
 }
@@ -2247,11 +2250,34 @@
   content: var(--tw-content);
   z-index: calc(1 * -1);
 }
-.before\:bg-\[color\:var\(--lt\)\]::before {
+.before\:bg-\[color\:var\(--lv\)\]::before {
+  content: var(--tw-content);
+  background-color: var(--lv);
+}
+.before\:\[clip-path\:var\(--hd\)\]::before {
+  content: var(--tw-content);
+  clip-path: var(--hd);
+}
+.after\:absolute::after {
+  content: var(--tw-content);
+  position: absolute;
+}
+.after\:inset-px::after {
+  content: var(--tw-content);
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+  left: 1px;
+}
+.after\:-z-1::after {
+  content: var(--tw-content);
+  z-index: calc(1 * -1);
+}
+.after\:bg-\[color\:var\(--lt\)\]::after {
   content: var(--tw-content);
   background-color: var(--lt);
 }
-.before\:\[clip-path\:var\(--hd\)\]::before {
+.after\:\[clip-path\:var\(--hd\)\]::after {
   content: var(--tw-content);
   clip-path: var(--hd);
 }
@@ -2400,6 +2426,14 @@
     content: var(--tw-content);
     clip-path: var(--hn);
   }
+  .min-1001\:after\:right-\[-23px\]::after {
+    content: var(--tw-content);
+    right: -23px;
+  }
+  .min-1001\:after\:\[clip-path\:var\(--hn\)\]::after {
+    content: var(--tw-content);
+    clip-path: var(--hn);
+  }
 }
 @media (min-width: 1024px) {
   .min-1024\:block {
@@ -2513,6 +2547,10 @@
     content: var(--tw-content);
     bottom: calc(4px * -4);
   }
+  .max-1000\:after\:bottom-\[-15px\]::after {
+    content: var(--tw-content);
+    bottom: -15px;
+  }
 }
 @media (max-width: 900px) {
   .max-900\:static {
@@ -2574,14 +2612,18 @@
   .max-860\:m-0 {
     margin: 0px;
   }
-  .max-860\:mb-3 {
-    margin-bottom: calc(4px * 3);
+  .max-860\:mb-2\.5 {
+    margin-bottom: calc(4px * 2.5);
   }
   .max-860\:flex {
     display: flex;
   }
   .max-860\:hidden {
     display: none;
+  }
+  .max-860\:size-8 {
+    width: calc(4px * 8);
+    height: calc(4px * 8);
   }
   .max-860\:size-11 {
     width: calc(4px * 11);
@@ -2623,17 +2665,20 @@
   .max-860\:bg-card {
     background-color: var(--card);
   }
-  .max-860\:p-4 {
-    padding: calc(4px * 4);
-  }
   .max-860\:px-4 {
     padding-inline: calc(4px * 4);
   }
   .max-860\:py-3 {
     padding-block: calc(4px * 3);
   }
-  .max-860\:pt-2\.5 {
-    padding-top: calc(4px * 2.5);
+  .max-860\:pt-2 {
+    padding-top: calc(4px * 2);
+  }
+  .max-860\:pt-3\.5 {
+    padding-top: calc(4px * 3.5);
+  }
+  .max-860\:pb-2\.5 {
+    padding-bottom: calc(4px * 2.5);
   }
   .max-860\:text-left {
     text-align: left;
@@ -3760,9 +3805,6 @@
 }
 .\[\&_figcaption\]\:text-\[\#646B79\] figcaption {
   color: #646B79;
-}
-.\[\&_figcaption\]\:text-ink2 figcaption {
-  color: var(--ink2);
 }
 .\[\&_h1\]\:overflow-hidden h1 {
   overflow: hidden;

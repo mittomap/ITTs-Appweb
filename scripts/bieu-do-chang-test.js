@@ -20,7 +20,7 @@ const CO = [['mt', 1366, 900], ['hep', 1024, 768], ['bang', 820, 1100], ['dt', 3
 /* chạy trong trang */
 const doc = () => {
   const R = document.querySelector('[data-bdc]'), hien = (e) => e.offsetParent !== null, truc = R.querySelector('[data-bdc-truc]');
-  const the = (e) => { const g = getComputedStyle(e, '::before'), a = e.closest('a') || e.querySelector('a'); return { nen: g.backgroundColor, hinh: /polygon/.test(g.clipPath), nut: [...e.querySelectorAll('.btn')].filter(hien).length, href: !!a && !!a.getAttribute('href'), chu: e.innerText.replace(/\u00a0/g, ' '), cao: e.offsetHeight }; };
+  const the = (e) => { const g = getComputedStyle(e, '::after'), a = e.closest('a') || e.querySelector('a'); return { nen: g.backgroundColor, hinh: /polygon/.test(g.clipPath), nut: [...e.querySelectorAll('.btn')].filter(hien).length, href: !!a && !!a.getAttribute('href'), chu: e.innerText.replace(/\u00a0/g, ' '), cao: e.offsetHeight }; };
   return {
     hang: [...R.querySelectorAll('[data-bdhang]')].map((x) => ({ sp: x.dataset.bdhang, hien: hien(x), dau: x.querySelector('h3 + span').textContent.replace(/\u00a0/g, ' '), bai: +(x.querySelector('h3 + span b').textContent.match(/\d+/) || [])[0], the: [...x.querySelectorAll('.gx-lc')].map(the) })),
     trong: R.querySelectorAll('.gx-lnh.dam').length, truc: hien(truc) ? truc.innerText.replace(/\u200b/g, '').replace(/\u00a0/g, ' ') : '', chan: R.lastElementChild.textContent.replace(/\u00a0/g, ' '), tran: document.documentElement.scrollWidth - innerWidth,
