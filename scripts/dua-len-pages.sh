@@ -12,6 +12,8 @@ for lan in 1 2 3; do # có người vừa đưa trước thì lấy lại rồi 
   git fetch -q origin main "+refs/heads/$B:refs/remotes/origin/$B"
   c=$(git rev-parse "${1:-origin/main}^{commit}")
   git merge-base --is-ancestor "$c" origin/main || { echo "Commit ${c:0:8} chưa có trên main."; exit 1; }
+  # Commit còn dấu xung đột thì build.sh đã dừng, gói dist là bản cũ: đưa lên là mất việc người khác vừa đẩy (30/12/2026)
+  if git grep -lE '^(<<<<<<<|>>>>>>>) ' "$c" -- src next/man; then echo "Commit ${c:0:8} còn dấu xung đột ở file trên. Gỡ dấu, chạy build.sh, đẩy main rồi đưa lại."; exit 1; fi
   # Bản main đang nằm trên nhánh Pages: cha thứ hai của commit html ở đầu nhánh. Đầu nhánh không phải commit html (ai đó đẩy thẳng main sang) thì coi như chưa đưa
   dang=; [[ "$(git log -1 --format=%s "origin/$B")" == "$DAU"* ]] && dang=$(git rev-parse -q --verify "origin/$B^2" || true)
   if [ -n "$dang" ]; then

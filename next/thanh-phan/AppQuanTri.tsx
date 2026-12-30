@@ -2,7 +2,7 @@ import { V } from '../lib/trang';
 import { DauTrang, Font, Goi, Ma } from './goi';
 
 /* Màn chờ: chữ ở chính giữa màn hình. Kiểu viết ngay trong thẻ vì hiện trước khi CSS tới, và phải thoát lưới hai cột của #admin lúc CSS tới. Cổng Mentor bản tĩnh: CHO ở scripts/trang-goi.js, sửa cả hai */
-const CHO = 'position:fixed;inset:0;margin:auto;height:fit-content;padding:0 24px;text-align:center;font:600 17px/1.5 Lexend,system-ui,sans-serif;color:#5B6472';
+const CHO = 'position:fixed;inset:0;margin:auto;height:fit-content;padding:0 24px;text-align:center;font:600 17px/1.5 Plus Jakarta Sans,system-ui,sans-serif;color:#5B6472';
 
 /* Trang quản trị (mentor: Cổng Mentor). Các trang vẽ bằng ../man/quan-tri vào #admin.
    Quản trị: khach/kho.ts tải bản mới nhất từ database (khóa, bài, đề, nháp chung) rồi mới nạp mã; chưa đăng nhập thì hiện ô đăng nhập trước, gõ vào ô thì bài tải ngầm. Mã app, admin tải song song với bài (preload). Cổng Mentor chỉ cần nội dung đã xuất bản, lấy thẳng không qua bộ đệm (?moi) */

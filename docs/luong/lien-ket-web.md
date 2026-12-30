@@ -16,6 +16,7 @@ Repo web: `itts-app-web-info`. Đọc file này khi đổi khóa, giá, route, c
 - Kỳ thi mới (TOEIC): bên web nhiều chỗ cũng viết cứng VSTEP, APTIS; danh sách ở `docs/luong/trang-ban-hang.md` của repo web.
 - **Mentor và Giáo viên 1-1**: web chép nguyên `A.TUTOR`, `A.MENTOR_UNITS`, giờ trực và số phút mỗi lượt (`sync-from-app.js`) và `goal-calc.js`, in khối bằng `A.k1Html`; đổi gói, giá, chữ trong admin app thì web theo ở lần dựng sau. Kiểu dáng `.k1*` ở web là bản riêng trong CSS chung của repo web.
 - **7 trang chính sách** là nguồn chữ của hợp đồng trong app (`src/js/hop-dong.js` đọc `assets/data/chinh-sach.json` của web). App đổi giá theo buổi, giờ trực Mentor, tài khoản nhận tiền thì web tự lấy khi đồng bộ; đổi luật bán, số thiết bị, dữ liệu gửi đi thì sửa theo bảng ở repo web `docs/chinh-sach.md`.
+- **Chân trang** các trang khách của app lấy chữ từ web: `build.js` của web ghi `assets/data/chan-trang.json`, app đọc ở `next/man/nen/ChanTrang.tsx`. Web đổi chữ chân trang, tên trang chính sách thì chạy `node scripts/chan-trang-chep.js` để chép bản dự phòng.
 - Tài liệu, bài thầy giao (`docs/luong/bai-nop.md`): bài làm, ảnh, tên học viên được gửi tới máy chủ cho giáo viên chấm, nên Chính sách bảo mật của web phải nhắc.
 - Tài trợ thành viên: **web giữ danh sách mã, trang nhập mã, trang trưởng nhóm, quản trị**; app hỏi `https://thetutors.edu.vn/api/tai-tro` để mở khóa (`docs/luong/afi.md`). Đổi dạng trả lời, đường dẫn hay tham số thì sửa cả hai repo, đẩy web trước. Kiểu nút, thẻ, hộp thoại của trang trên web chép từ `src/css/app.css`.
 - Ẩn cả một kỳ thi: `EXAMS[kỳ thi].on === false` (admin app › Thông tin kỳ thi). `A.COURSES`, `A.PATHS` vẫn chứa đủ, nên web phải tự lọc theo `A.EXAMS[ex].on` khi đồng bộ (khóa, giá, trang kỳ thi, form).
@@ -29,7 +30,7 @@ Repo web: `itts-app-web-info`. Đọc file này khi đổi khóa, giá, route, c
 | Bên | Giữ ý tìm kiếm | Trang |
 |---|---|---|
 | Web `thetutors.edu.vn` | Mua khóa: luyện thi, khóa học, học phí, lộ trình, kiểm tra trình độ | `/`, `/vstep/`, `/aptis/`, `/toeic/` |
-| App `app.thetutors.edu.vn` | Làm ngay: học thử, đề luyện, thi thử, công cụ luyện (từ vựng, nghe chép), hướng dẫn dùng app | 10 trang (14 trang trong `RULES.seo`, trừ 4 module đang tạm khóa: `trang-tinh.js` tự bỏ) (`src/js/data/settings.js`; sửa chữ ở admin › Sẵn sàng mở bán) |
+| App `app.thetutors.edu.vn` | Làm ngay: học thử, đề luyện, thi thử, công cụ luyện (từ vựng, nghe chép), hướng dẫn dùng app | 14 trang trong `RULES.seo` (`src/js/data/settings.js`; sửa chữ ở admin › Sẵn sàng mở bán) |
 
 - Trang app trùng ý web thì khách vẫn mở được nhưng luôn noindex: Trang chủ khách, Tư vấn lộ trình, Học phí, trang khóa, Chọn lộ trình, Kiểm tra đầu vào. Trang cần đăng nhập, từng đề lẻ (đa số khóa, ít chữ) cũng noindex.
 - Tiêu đề, mô tả có cụm từ của web thì máy chủ tự không cho trang đó lên (`CUM` trong `next/lib/may-chu/google.ts` và `src/admin/mo-ban.js`, sửa thì sửa cả hai). Web thêm trang, đổi từ khóa thì xem lại bảng này và `CUM`.

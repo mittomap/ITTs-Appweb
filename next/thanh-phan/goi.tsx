@@ -11,7 +11,7 @@ const LAI = `(function(){var loi=0,dang=0,n=0;addEventListener('error',function(
 var t=setInterval(function(){if(window.ITTS_REACT)return clearInterval(t);if(!window.ITTS_CHO_REACT||dang||++n<(loi?1:32))return;dang=1;var s=document.createElement('script');s.src='/goi/react-g-${V}.js';s.onerror=function(){s.remove();dang=n=0;window.ITTS_CHO_REACT=null;window.App&&App.goiHong&&App.goiHong('react')};document.head.appendChild(s)},250)})()`;
 /* React nhận trang mà thấy lệch thì dựng lại cả trang, #app thành khung trống. Đặt lại đúng khung app đang chạy */
 const GIU_APP = `(function(){var g;new MutationObserver(function(){var a=document.querySelector('#app,#admin');if(!a||a===g)return;if(g&&!g.isConnected)a.replaceWith(g);else if(!g)g=a}).observe(document,{childList:true,subtree:true})})()`;
-const FONT = `(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap';document.head.appendChild(l)})()`;
+const FONT = `(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap';document.head.appendChild(l)})()`;
 /* Chuyển trang trong app, nút Quay lại do src/js/duong-dan.js giữ (dùng chung với bản GitHub Pages, chạy được khi mất mạng). Next chỉ lo trang mở đầu:
    không cho bộ chuyển trang của Next ghi đè history, và không để nó tải lại trang khi Quay lại một mục do app thêm. Gỡ đoạn này khi các màn chuyển sang <Link> */
 /* App đặt tiêu đề (document.title: thay nút chữ) trước khi Next nhận trang; lúc nhận, React sửa chữ hoặc chèn thẻ title lúc dựng: giữ tiêu đề app vừa đặt */
