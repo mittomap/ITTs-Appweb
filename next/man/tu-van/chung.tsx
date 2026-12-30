@@ -362,6 +362,11 @@ export function TheTocDo({ S: tl, R, gan, chon, dat }: { S: S; R: KetQua; gan: '
       ) : R.dangSp ? (
         <p className="gl-hint">{X.doiNhip}</p>
       ) : null}
+      {!hoi && tl.hpdUp && tl.hpdUp === +R.hpd && tl.pace === R.pace ? (
+        <p className="gl-hint" role="status">
+          {dien(X.paceUp, { toithieu: A.goalHm(tl.hpdUp) })}
+        </p>
+      ) : null}
       {hoi ? (
         <div className="gl-alt flex flex-wrap gap-3 items-center mt-4.5 px-3.5 py-3 rounded-14 bg-soft2 text-14 gl-pask" role="group" aria-label={X.paceAskT || ''}>
           <p>

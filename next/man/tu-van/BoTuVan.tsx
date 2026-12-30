@@ -409,7 +409,7 @@ function CacCau({ M, R, B, lam, cau, xong }: { M: MayTuVan; R: KetQua; B: Buoc; 
     [
       Q.hpd,
       <>
-        <Chon q="hpd" ds={gio.map((h): LuaChon => [h, A.goalHpdTx(h)])} nay={+(S.hpd || 0)} n={5} bam={tl('hpd')} />
+        <Chon q="hpd" ds={gio.map((h): LuaChon => [h, A.goalHpdTx(h)])} nay={+(S.hpd || 0)} n={gio.length > 5 ? 3 : 5} bam={tl('hpd')} />
         {H.hpd ? <small className="gl-hint tinh">{dien(H.hpd, { ngay: R.days })}</small> : null}
       </>,
     ],
@@ -724,7 +724,7 @@ export function BoTuVan({ M, nhan }: { M: MayTuVan; nhan?: () => void }) {
     ).filter((x) => x[1]);
   return (
     <>
-      <div className="tv-bo" data-cau={cau}>
+      <div className={'tv-bo' + (B.cho === 'chua-du' ? ' tv-hoi' : '')} data-cau={cau}>
         <div className="tv-dau">
           <div className="gx-steps flex gap-1.5">
             {CAU.map((k, i) => (i < cau || xong ? <button key={k} type="button" className={i <= cau ? 'on' : ''} data-tvcau={i} aria-label={A.uiTx('gxProgGo', { i: i + 1 })} onClick={() => toi(i)} /> : <i key={k} className={i <= cau ? 'on' : ''} />))}
@@ -738,8 +738,18 @@ export function BoTuVan({ M, nhan }: { M: MayTuVan; nhan?: () => void }) {
             ))}
           </div>
         </div>
-        <section className="card gl-qs" aria-label="Câu hỏi">
+        <section className={'card gl-qs' + (B.cho === 'chua-du' ? ' gl-cho' : '')} aria-label="Câu hỏi">
           <CacCau M={M} R={R} B={B} lam={lam} cau={cau} xong={traXong} />
+          {/* chưa đủ câu trả lời: không bày cột kết quả (anh 30/12/2026), form rộng cả khung, câu hỏi chia hai cột; cuối form nhắc còn thiếu câu nào */}
+          {B.cho === 'chua-du' ? (
+            <p className="gl-hint gl-con" role="status">
+              {B.biet.dich
+                ? X().waitNow || 'Bạn chọn trình độ hiện tại ở câu 3 nhé.'
+                : B.biet.nay
+                  ? X().waitGoal || 'Bạn chọn mức cần đạt ở câu 2 nhé.'
+                  : X().waitBoth || 'Bạn chọn mức cần đạt và trình độ hiện tại nhé.'}
+            </p>
+          ) : null}
           <div className="tv-di">
             {cau > 0 ? (
               <button type="button" className="btn btn-sm b-o" data-tvlui="" onClick={() => toi(cau - 1)}>
@@ -755,49 +765,39 @@ export function BoTuVan({ M, nhan }: { M: MayTuVan; nhan?: () => void }) {
             ) : null}
           </div>
         </section>
-        <section
-          className={'card gl-res' + (B.cho === 'kiem-tra' ? ' testing' : B.cho === 'chua-du' ? ' wait' : '')}
-          id="gl-res"
-          aria-live={B.cho === 'kiem-tra' ? undefined : 'polite'}
-        >
-          {B.cho === 'kiem-tra' ? (
-            <>
-              <div className="gl-tright max-1023:hidden">
-                <div className="gl-verdict flex gap-2.5 items-start justify-between flex-wrap">
-                  <h2>{T.title || 'Kiểm tra trình độ'}</h2>
+        {B.cho === 'chua-du' ? null : (
+          <section
+            className={'card gl-res' + (B.cho === 'kiem-tra' ? ' testing' : '')}
+            id="gl-res"
+            aria-live={B.cho === 'kiem-tra' ? undefined : 'polite'}
+          >
+            {B.cho === 'kiem-tra' ? (
+              <>
+                <div className="gl-tright max-1023:hidden">
+                  <div className="gl-verdict flex gap-2.5 items-start justify-between flex-wrap">
+                    <h2>{T.title || 'Kiểm tra trình độ'}</h2>
+                  </div>
+                  <KiemTra ex={R.exam} lam={lam} dung={(m) => lam(null, () => M.dungKetQua(m))} />
                 </div>
-                <KiemTra ex={R.exam} lam={lam} dung={(m) => lam(null, () => M.dungKetQua(m))} />
-              </div>
-              <p className="gl-why hidden max-1023:block">
-                {T.phoneNote ||
-                  'Bạn làm bài kiểm tra ở câu 3 phía trên, làm xong thì gợi ý lộ trình sẽ hiện ở đây. Nếu đã biết trình độ của mình, bạn bấm "Tự chọn" nhé.'}
-              </p>
-            </>
-          ) : B.cho === 'qua-ngay' ? (
-            <>
-              <div className="gl-verdict flex gap-2.5 items-start justify-between flex-wrap">
-                <h2>Ngày thi đã qua</h2>
-                <span className="tag t-amb">Chọn lại</span>
-              </div>
-              <p className="gl-why">Bạn chọn ngày thi sắp tới, hoặc chọn số tháng nếu chưa biết ngày.</p>
-            </>
-          ) : B.cho === 'chua-du' ? (
-            <div className="gl-wait min-h-85 flex flex-col items-center justify-center gap-2.5 text-center max-1023:min-h-55">
-              <Html h={A.cam('happy', 150)} />
-              <h2>{X().waitT || 'Lộ trình của bạn hiện ở đây'}</h2>
-              <p>
-                {B.biet.dich
-                  ? X().waitNow || 'Bạn chọn trình độ hiện tại ở câu 3 nhé.'
-                  : B.biet.nay
-                    ? X().waitGoal || 'Bạn chọn mức cần đạt ở câu 2 nhé.'
-                    : X().waitBoth || 'Bạn chọn mức cần đạt và trình độ hiện tại nhé.'}
-              </p>
-            </div>
-          ) : (
-            <KetQuaTuVan M={M} R={R} lam={lam} nhan={nhan || (() => M.nhan())} />
-          )}
-        </section>
+                <p className="gl-why hidden max-1023:block">
+                  {T.phoneNote ||
+                    'Bạn làm bài kiểm tra ở câu 3 phía trên, làm xong thì gợi ý lộ trình sẽ hiện ở đây. Nếu đã biết trình độ của mình, bạn bấm "Tự chọn" nhé.'}
+                </p>
+              </>
+            ) : B.cho === 'qua-ngay' ? (
+              <>
+                <div className="gl-verdict flex gap-2.5 items-start justify-between flex-wrap">
+                  <h2>Ngày thi đã qua</h2>
+                  <span className="tag t-amb">Chọn lại</span>
+                </div>
+                <p className="gl-why">Bạn chọn ngày thi sắp tới, hoặc chọn số tháng nếu chưa biết ngày.</p>
+              </>
+            ) : (
+              <KetQuaTuVan M={M} R={R} lam={lam} nhan={nhan || (() => M.nhan())} />
+            )}
+          </section>
+        )}
       </div>
-          </>
+    </>
   );
 }

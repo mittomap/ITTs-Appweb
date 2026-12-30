@@ -161,7 +161,7 @@ function MoDauKhach() {
   ) : R!.cls ? (
     <p className="m-0 text-15 text-ink2">{U('gxOpenCls', 'Cấp tốc là lớp có giáo viên. Tư vấn viên sẽ báo lịch học.')}</p>
   ) : (
-    <div className="gx-oout bg-[color-mix(in_srgb,var(--bac,#C2410C)_7%,var(--card))] rounded-16 px-4 py-3.5 flex flex-col gap-2.5" aria-live="polite">
+    <div className="gx-oout bg-[color-mix(in_srgb,var(--bac,#D0182F)_7%,var(--card))] rounded-16 px-4 py-3.5 flex flex-col gap-2.5" aria-live="polite">
       <div className="gx-owk flex flex-wrap flex-col items-start gap-0.5">
         <b>{U('gxOpenWk', '{tuan}', { tuan: A.lauR(R!) })}</b>
         <span>{U('gxOpenWkS', 'mỗi ngày học {gio}', { gio: gioTx })}</span>
@@ -290,12 +290,12 @@ export function XemAppMau({ id, muiTen }: { id?: string; muiTen?: boolean }) {
         <span>{U('tryOpenS', 'Tiến độ, bài hôm nay, Hỏi Mentor. Không cần tài khoản.')}</span>
       </div>
       {A.tryCan() ? (
-        <button type="button" className="btn b-r gx-solid" data-trystart="">
+        <button type="button" className="btn b-r gx-solid gx-do" data-trystart="">
           {U('tryCardBtn', 'Xem thử') + (muiTen ? ' ' : '')}
           {muiTen ? <Icon ve="next" s={16} /> : null}
         </button>
       ) : (
-        <a className="btn b-r gx-solid" href="#/hoc-thu">
+        <a className="btn b-r gx-solid gx-do" href="#/hoc-thu">
           {U('gxSkipTry', 'Học thử ngay')}
         </a>
       )}
