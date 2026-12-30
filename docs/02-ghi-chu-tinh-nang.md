@@ -1324,7 +1324,7 @@ Anh: "xem lại hệ thống link nhé, có dấu # hơi kỳ". App, trang quả
 
 Quy tắc: docs/10 mục 50. Cách soi: docs/14 mục 4. Bài kiểm: `bo-cuc-test.js`.
 
-- **Khối mở đầu `A.hz`** ở Trang chủ, trang khóa, Lộ trình, Tiến độ, Hỏi Mentor, Đăng ký thi...: nói việc tiếp theo của chính học viên, một nút chính. Con đường các chặng `DuongTo`, các bước trong bài học `DuongNho`.
+- **Khối mở đầu `A.hz`** ở Trang chủ (chỉ khi chưa có chặng), trang khóa, Lộ trình, Tiến độ, Hỏi Mentor, Đăng ký thi...: nói việc tiếp theo của chính học viên, một nút chính. Con đường các chặng `DuongTo`, các bước trong bài học `DuongNho`.
 - **Luyện tập, Thi thử:** hàng chọn kỳ thi (Luyện tập: tab kho đề, mục 3) lên trên cùng, đổi kỳ thi thì thanh lọc không xê dịch. **Luyện nhanh** vào thẳng câu 1, bỏ màn giới thiệu.
 - **Lộ trình:** hiện hôm nay và 7 ngày tới, phần còn lại gập trong "Xem toàn bộ lộ trình".
 - **Tư vấn đạt mục tiêu (`goal.js`):** chưa chọn mức cần đạt và trình độ thì không có cột kết quả, không hiện con số tính sẵn. Số tháng và phần thêm chuyển sang cột câu hỏi (câu 8, 9), cột kết quả chỉ để xem và mua. `A.goalNeed` không tính trình độ app tạm điền là của học viên. Chữ sửa ở admin › Tư vấn đạt mục tiêu (`waitNow`, `waitGoal`, `waitBoth`, `planTitle`, `addTitle`).
@@ -1380,7 +1380,7 @@ File: `next/man/bai-hoc/`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài ki�
 - **Lộ trình (`plan.js`):** lấy ngày thi, giờ học (`A.planMins`) từ câu trả lời lúc tư vấn, tính bằng số giờ mỗi bài của `A.GOAL`. Bài học dài chia theo phần cho đầy số phút mỗi ngày. Chỉ lưu khi bấm Lưu lộ trình. Ô mục tiêu chỉ có mức đang bán.
 - **Hàng số bài, bậc chặng không có hình bé (30/12/2026):** ở Khóa học, trang khóa, Trang chủ, Tiến độ: bài, chặng đã xong tô xanh lá; bài đang học là chấm to có số, chặng đang học nền cam nhạt. Hình bé to trang trí ở góc khối đầu trang vẫn giữ.
 - **Số giờ tối thiểu mỗi ngày của từng tốc độ (30/12/2026):** `GOAL.paceMinH`, đang để Bình thường 1, Nhanh 1,5, Cấp tốc 2 giờ (Claude chọn tạm, chờ Team academic chốt), sửa ở admin › Trang chọn lộ trình. Hiện "Ít nhất … mỗi ngày" ở ba ô tốc độ của trang khóa (`A.oTocDo`, chữ `spMin`), và ở Tư vấn trên app, web: chọn tốc độ cao hơn giờ đang đặt thì app nâng giờ lên mức tối thiểu và báo lại (`paceUp`). Bản thiết kế trang Khóa học gộp Lộ trình đã bỏ theo yêu cầu, Khóa học và Lộ trình vẫn là hai mục menu.
-- **Đường bài học (`src/js/duong-buoi.js`, 23/12/2026):** `DuongTo` là đường to trên thẻ khóa, `DuongNho` là đường nhỏ ở Trang chủ, trang chặng, Tiến độ (thay dải chấm rời). Cả hai có khung thông tin bài: số bài, trạng thái, tên, nội dung chính, thời lượng, số phần (`A.sesTip` ở pages.js). Máy tính rê chuột hoặc Tab là hiện, bấm là vào bài; điện thoại chạm lần đầu hiện khung kèm nút Mở bài học. Đường nhỏ chỉ chiếm một lần Tab, mũi tên đi qua từng bài học. Chữ ở UI_TEXT rdMore, rdMoreT, rdFold, rdOpen, fxG, fxV.
+- **Đường bài học (`src/js/duong-buoi.js`, 23/12/2026):** `DuongTo` là đường to trên thẻ khóa, `DuongNho` là đường nhỏ ở trang chặng, Tiến độ (Trang chủ từ 30/12/2026 dùng con đường uốn, mục Thẻ chặng ở Trang chủ) (thay dải chấm rời). Cả hai có khung thông tin bài: số bài, trạng thái, tên, nội dung chính, thời lượng, số phần (`A.sesTip` ở pages.js). Máy tính rê chuột hoặc Tab là hiện, bấm là vào bài; điện thoại chạm lần đầu hiện khung kèm nút Mở bài học. Đường nhỏ chỉ chiếm một lần Tab, mũi tên đi qua từng bài học. Chữ ở UI_TEXT rdMore, rdMoreT, rdFold, rdOpen, fxG, fxV.
 - **Nghỉ từ 3 ngày:** Trang chủ chào ngắn và mời Luyện nhanh 5 phút. **Qua ngày thi:** hỏi Đạt rồi / Chưa đạt (`profile.examRes`). **Hết hạn:** bé không rủ học, chỉ nhắc gia hạn.
 - **Luyện nhanh:** câu theo chặng đang học (`dailyPool` trong `qbank.js`); chưa mua khóa thì chỉ có đề B1 đang mở nên dùng câu B1. Lượt đang dở giữ trong ngày ở `itts-exam-nhanh-*`. Từ 70% mới khen, từ một nửa tới 70% nói trung tính.
 - **Theo tài khoản:** tour đã xem, bé, giờ học, mục tiêu, chặng bắt đầu gửi lên ngay khi đổi (`dong-bo.js`). Kiểm: `tk-test.js`, `van-hanh-test.js`.
@@ -1958,3 +1958,14 @@ Anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi 
 - Bỏ bước tour "Cần hỏi gì thì bấm vào mình"; bước Trợ giúp đã nói cách hỏi bé.
 - Admin › Cỡ hiển thị: `beAn` (tắt thì bé đứng sẵn như trước). Dữ liệu: thêm khóa `beAn` trong nội dung `DISPLAY`, không thêm bảng, cột.
 - Mã: `tutor.js` (`an`, `can`), `hub.js` (`helpSheet`), `.tutor-fab.an-be` ở `app.css`. Kiểm: `node scripts/be-an-test.js`.
+
+## Thẻ chặng ở Trang chủ (30/12/2026, Team academic gửi hình mẫu)
+
+- **Thay khối mở đầu có hình bé** khi đã biết học viên ở chặng nào (`next/man/trang-chu/TheChang.tsx`). Trái: lời chào, bài học tiếp, phần đang dở, thanh tiến độ kèm %, nút Học tiếp và nút phụ. Phải: con đường uốn từ bài đang học tới đích. Chưa chọn mục tiêu, chưa mua gì thì vẫn là khối có bé.
+- **Con đường chỉ vẽ một đoạn:** máy tính 9 chỗ phía trước, điện thoại 5 chỗ, thêm 1 đến 2 bài vừa học xong. Các bài kế tiếp đi liền nhau, chỗ lá cờ nhảy tới mốc kế tiếp, đoạn nhảy qua vài bài có dấu ba chấm, chỗ cuối luôn là bài cuối chặng. Còn tối đa hai bài thì bài đang học đứng gần đích, phía trước là đường đã đi.
+- **Mốc là bài kiểm tra có thật trong khóa** (tên bài bắt đầu bằng Mini Test, Full Mock, Kiểm tra..., danh sách ở UI_TEXT `thcTen`), ghi "Mốc 2 · Bài 11". Không gọi là "Chặng" vì chặng là A1 → A2.
+- **Màu:** bài xong và đoạn đã đi xanh lá, bài đang học theo màu bé. Học hết chặng thì cả đường xanh, đích ghi "Đã học hết".
+- **Nhãn trên bài đang đứng:** Đang học, Bài tiếp theo (chưa làm câu nào), Đang dừng (hết hạn), Học thử (chưa mua).
+- **Đổi bé** ở Hồ sơ, mục Bạn đồng hành. Chữ sửa ở admin › Chữ trên app (`thc*`).
+- **Vá kèm:** học hết chặng cuối thì app từng mời học lại chính chặng đó ở tốc độ khác từ Bài 1; nay chuyển sang kỳ thi còn lại, hết cả thì mời thi thử (`A.myCourse`). Nút phụ không còn mời bài cuối của kỳ thi đã học xong.
+- **Kiểm:** `node scripts/the-chang-test.js` (11 tình trạng, 4 cỡ màn), smoke-test tự gọi.
