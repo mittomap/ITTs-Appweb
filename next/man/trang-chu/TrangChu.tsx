@@ -158,7 +158,7 @@ const kyMo = (D: { id: string }[]) => {
     m = A.pickExam();
   return K.includes(m) ? m : K[0] || 'VSTEP';
 };
-/* Chưa có khóa còn hạn: các lối dùng thử, mỗi lối một thẻ (docs/10 mục 79). Hết câu hỏi thử hay đã có gói Mentor thì ẩn ô Mentor.
+/* Chưa có khóa còn hạn: các lối dùng thử, mỗi lối một thẻ (docs/10 mục 80). Hết câu hỏi thử hay đã có gói Mentor thì ẩn ô Mentor.
    Số đề đếm từ đề đang mở của kỳ thi mà trang Luyện tập, Thi thử sẽ mở ra; kỳ thi đó không mở đề nào thì ẩn thẻ */
 function DungThu() {
   const H = A.heroCta(),

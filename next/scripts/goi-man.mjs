@@ -17,10 +17,10 @@ const MENTOR = [['index.ts', '../src/js/mentorq.js', 'Hàng chờ Hỏi Mentor']
 const cay = (d) => readdirSync(d, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1)).flatMap((e) => (e.isDirectory() ? cay(path.join(d, e.name)) : [path.join(d, e.name)]));
 const bam = (L) => { const h = createHash('sha256'); L.forEach((x) => h.update(x + '\0')); return h.digest('hex').slice(0, 16); };
 const khoa = JSON.parse(readFileSync(path.join(N, 'package-lock.json'), 'utf8')).packages, ban = (x) => khoa['node_modules/' + x].version;
-const dNen = bam(['1', ban('react'), ban('react-dom'), ban('scheduler')]), dMan = bam([readFileSync(fileURLToPath(import.meta.url), 'utf8'), ban('esbuild'), ...cay(path.join(N, 'man')).flatMap((f) => [path.relative(N, f), readFileSync(f, 'utf8')])]);
+const dNen = bam(['1', ban('react'), ban('react-dom'), ban('scheduler')]), dMan = bam([readFileSync(fileURLToPath(import.meta.url), 'utf8'), ban('esbuild'), ban('react-icons'), ...cay(path.join(N, 'man')).flatMap((f) => [path.relative(N, f), readFileSync(f, 'utf8')])]);
 const dau = (f) => (existsSync(f) ? (readFileSync(f, 'utf8').slice(0, 400).match(/dấu ([0-9a-f]{16})/) || [])[1] : ''), cu = [dau(NEN) !== dNen && 'react-nen.js', (dau(MAN) !== dMan || dau(SAU) !== dMan || dau(QT) !== dMan || MENTOR.some((m) => dau(m[1]) !== dMan)) && 'man-react.js'].filter(Boolean);
 if (!cu.length) process.exit(0);
-if (process.argv.includes('--kiem') || !existsSync(path.join(N, 'node_modules/esbuild')) || !existsSync(path.join(N, 'node_modules/react-dom'))) {
+if (process.argv.includes('--kiem') || !existsSync(path.join(N, 'node_modules/esbuild')) || !existsSync(path.join(N, 'node_modules/react-dom')) || !existsSync(path.join(N, 'node_modules/react-icons'))) {
   console.error(`src/js/${cu.join(', src/js/')} cũ hơn mã trong next/man. Chạy: cd next && npm ci && node scripts/goi-man.mjs`); process.exit(1);
 }
 const { build } = await import('esbuild'), chung = { bundle: true, write: false, format: 'iife', target: 'es2019', charset: 'utf8', legalComments: 'none', logLevel: 'warning', absWorkingDir: N, define: { 'process.env.NODE_ENV': '"production"' } };
@@ -40,7 +40,7 @@ if (cu.includes('man-react.js')) {
   ghi(MAN, dMan, 'Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts', a.outputFiles[0].text);
   const muon = { name: 'man-chung', setup(b) { b.onResolve({ filter: /^\.\.?\// }, (x) => { const k = ten(path.resolve(x.resolveDir, x.path)); return CHUNG.includes(k) ? { path: k, namespace: 'chung' } : null; }); b.onLoad({ filter: /.*/, namespace: 'chung' }, (x) => ({ contents: `module.exports = window.ITTS_MAN[${JSON.stringify(x.path)}];` })); } };
   const c = await build({ ...chung, jsx: 'automatic', entryPoints: ['man/sau.ts'], plugins: [nen, muon] });
-  ghi(SAU, dMan, 'Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts', c.outputFiles[0].text);
+  ghi(SAU, dMan, 'Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT)', c.outputFiles[0].text);
   const q = await build({ ...chung, jsx: 'automatic', entryPoints: ['man/quan-tri/index.ts'], plugins: [nen, muon] });
   ghi(QT, dMan, 'Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri', q.outputFiles[0].text);
   for (const [vao, f, viec] of MENTOR) ghi(f, dMan, `${viec}, mã nguồn: next/man/mentor/${vao}`, (await build({ ...chung, entryPoints: ['man/mentor/' + vao] })).outputFiles[0].text);
