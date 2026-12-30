@@ -6,7 +6,7 @@ const { chromium } = require('./chu-thuong.js').hienThu(), fs = require('fs'), p
 const O = (process.env.BASE || 'http://localhost:8765/index.html').replace(/index\.html.*$/, ''), [ONLY, COO] = process.argv.slice(2), DAY = 864e5, ANH = process.env.ANH;
 const CO = { mt: [1366, 768], rong: [1920, 950], bang: [820, 1100] };
 /* Thẻ giá nằm trọn một màn (anh 30/12/2026: "tỉ lệ thẻ này quá bựa không chung 1 khung hình"). Cỡ là phần trang còn lại sau khi trừ thanh trình duyệt của máy 1366x768, 1440x900, màn 1920 và điện thoại */
-const CO_GIA = { 'máy 14 inch': [1366, 650], 'máy 1440': [1440, 790], 'màn rộng': [1920, 950], 'điện thoại': [390, 664], 'điện thoại nhỏ': [360, 580] };
+const CO_GIA = { 'máy 14 inch': [1366, 650], 'máy 1440': [1440, 790], 'màn rộng': [1920, 950], 'màn 1024': [1024, 768], 'điện thoại': [390, 664], 'điện thoại nhỏ': [360, 580] };
 const goi = (ids, ago) => ids.map((cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months: 6, bundle: cid.split('-')[0].toUpperCase(), price: 1, paid: 1 }));
 const khach = (exam, goal, now, W, hpd) => ({ khach: { exam, goal, now, nowMode: 'self', when: W, hpd, whenMode: 'range', gf: { goal: 1, now: 1, hpd: 1, when: 1 } } });
 const VA = ['vstep-a2', 'vstep-b1', 'vstep-b2', 'aptis-a2', 'aptis-b1', 'aptis-b2'];
@@ -50,7 +50,12 @@ const TH = new Map(); let man = 0, hong = 0;
     if (dt) { man++; const r = await do1('.gx-feeg2>.gx-card'); if (!r || !r.nut || r.nut > r.day) bao('Học phí', 'vừa mở chưa thấy nút chính'); await soiBam('Học phí'); } else await soiThe('Học phí', '.gx-feeg2>.gx-card', 1);
     if (!k) { await p.click('[data-gxself]'); await p.waitForTimeout(500); if (dt) await soiBam('Học phí, tự chọn số tháng'); else await soiThe('Học phí, tự chọn số tháng', '.gx-feeg2>.gx-card'); }
     { const r = await do1('.gx-feeg2 .gx-mo'); if (!r || r.gia.length !== 1) bao('Học phí', 'giá phải ghi đúng một lần, đang có: ' + (r ? r.gia.join(', ') : 'không thấy thanh số tháng')); }
-    const nhom = ['ai:mentor', 'cach:day', 'cach:month', 'cach:buoi', 'ai:gv']; for (const n of nhom) { const o = await p.$(`.k1-the [data-k1="${n}"]`); if (!o) { bao('Mentor và Giáo viên', 'không thấy ô ' + n); continue; } await o.click(); await p.waitForTimeout(150); if (n !== 'ai:mentor') await soiThe('Mentor và Giáo viên, ' + n, dt ? '.k1-the .k1-k' : '.k1-the'); }
+    /* Trang Học cùng Mentor, Giáo viên 1-1: từng cách mua đều trọn một màn; vừa mở đã thấy cả thẻ (máy tính) hoặc nút chính (điện thoại) */
+    for (const [tr, nhom] of [['hoc-cung-mentor', ['cach:day', 'cach:month', 'cach:buoi']], ['giao-vien-1-1', ['']]]) { await di(tr);
+      for (const n of nhom) { const o = n && await p.$(`.k1-the [data-k1="${n}"]`); if (n && !o) { bao(tr, 'không thấy ô ' + n); continue; } if (o) { await o.click(); await p.waitForTimeout(150); await p.evaluate(() => scrollTo(0, 0)); }
+        if (!dt) await soiThe(tr + ' ' + n, '.k1-the', 1); else { man++; const r = await do1('.k1-the'); if (!r || !r.nut || r.nut > r.day) bao(tr + ' ' + n, 'vừa mở chưa thấy nút chính' + (r && r.nut ? `, thiếu ${Math.round(r.nut - r.day)}px` : '')); } } }
+    /* Dải đầu trang và khối bên dưới chung mép trái (lệch 12 đến 24px ở màn 760 đến 1359, sửa 30/12/2026) */
+    for (const tr of ['khoa-hoc', 'hoc-cung-mentor', 'giao-vien-1-1', 'hoc-thu']) { await di(tr); const L = await p.evaluate(() => [...document.querySelectorAll('.gx-bleed:first-child h1, .gx-sec h2')].slice(0, 2).map((e) => Math.round(e.getBoundingClientRect().left))); if (L.length > 1 && Math.abs(L[0] - L[1]) > 1) bao(tr, `tiêu đề trang và khối dưới lệch mép trái ${L[0] - L[1]}px`); }
     if (k) { await di('tu-van'); await soiThe('Tư vấn, khung kết quả', '.tv-khung'); }
     await p.context().close(); };
   const nhanSu = async (ai, tr, co) => { const p = await mo(co); await p.goto(O + tr); await p.evaluate(() => { sessionStorage.setItem('itts-login', 'admin'); localStorage.setItem('itts-mp-key', 'mentor-12345'); ['itts-tour-off', 'itts-admin-tour-off'].forEach((k) => localStorage.setItem(k, '1')); });

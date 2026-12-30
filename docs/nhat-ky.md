@@ -4,10 +4,12 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 30/12/2026
 
+- [app] **Làm lại màn đầu trang khách theo mẫu anh gửi**: thẻ Tính toán lộ trình gom chỗ chọn, số tháng, học phí; bé to; khung điện thoại mới dùng chung mọi trang khách; có dòng giải thích khi ngày thi làm số tháng của gói khác lộ trình. docs/10 mục 74, kiểm `CHI=mo-dau mot-khung-test.js`.
+- [app] **Ẩn nút bé ở góc khi đã đăng nhập** (anh yêu cầu): bé chỉ hiện khi có lời cần nhắn (sai liền, xong bài, khóa sắp hết hạn, lâu chưa học) rồi tự ẩn; hỏi bé ở Trợ giúp › Hỏi bé. Khách giữ như cũ. docs/10 mục 73, bài kiểm mới `be-an-test.js`.
 - [app] **Mở app ở nhiều thẻ cùng lúc không còn đứng máy**: lần đầu mở trên một máy, thẻ này ghi khoảng 50 lượt thì thẻ kia vẽ lại đủ 50 lượt, kẹt 10 đến 30 giây; nay gom lại vẽ một lần. Xem trên app (tô sáng chữ) đợi trang tải xong mới tô. Đây là lý do `sua-truc-tiep.cjs` hay hỏng. Bài kiểm mới `hai-the-test.js`.
 - [app] **Đổi phòng, đổi tài khoản Zoom ngay trong admin** (Team academic yêu cầu): thẻ Phòng và tài khoản Zoom ở Mentor › Đang trực, kiểm với Zoom rồi mới lưu, có nút quay lại; database thêm cột `mentor_rooms.zoom_keys`. Sơ đồ database tô vàng cột Vercel chưa có. docs/08 mục đầu, docs/luong/hoi-mentor.md. Còn dở: chưa thử với Zoom thật.
 - [app][web] **Bỏ Sổ tay hướng dẫn bằng ảnh** (anh yêu cầu): xóa mã, ảnh, mục admin, bộ chụp; link cũ về Trang chủ; cách dùng từng trang chuyển sang trợ lý bé trả lời. docs/02 mục Sổ tay hướng dẫn bằng ảnh.
-- [app] **Trang Học viên trong admin** (Team academic duyệt): tìm tài khoản, xem gói và hạn, cấp, thu hồi, tạm khóa, mở thẳng từ Quản trị web. Database lên phiên bản 20. docs/02 mục cuối, bài kiểm `scripts/hoc-vien-test.js`.
+- [app] **Trang Học viên trong admin** (Team academic duyệt): mục riêng ở menu, danh sách tài khoản, xem lộ trình, tiến độ, gói và hạn, Mentor còn lại, cấp, thu hồi, tạm khóa, mở thẳng từ Quản trị web. Database lên phiên bản 20. docs/02 mục cuối, bài kiểm `scripts/hoc-vien-test.js`.
 - [app] **Khung mới cho màn làm đề Thi thử, Luyện tập** (anh duyệt bản mẫu): cột trái, thẻ hai cột, một bảng nghe chung, chân thẻ đứng yên; thanh số câu đứng yên khi cuộn. File nghe treo 12 giây thì trả lại lượt nghe. docs/10 mục 70, bài kiểm mới `khung-de-test.js`, `ghim-test.js`.
 - [app] **Thi thử: đang nghe mà tải lại trang, rời trang, mất mạng thì bấm nghe tiếp từ chỗ dở**, trước đây đề VSTEP mất luôn lượt đó. Không được nghe lại từ đầu. docs/10 mục 70, bài kiểm mới `nghe-do-test.js`.
 - [app][web] **Bỏ thẻ chờ "Lộ trình của bạn hiện ở đây" cạnh form tư vấn** (Team academic yêu cầu): chưa chọn đủ thì form rộng cả khung, câu hỏi chia hai cột. docs/02 mục Bảng ba tốc độ.

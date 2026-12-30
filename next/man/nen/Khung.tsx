@@ -67,7 +67,15 @@ function Menu({ L, lop }: { L: MucMenu[]; lop: 'nav-a' | 'tab' | 'g-tn' }) {
         ) : (
           <a key={x.ten + (x.lop || '')} className={lop + (x.lop ? ' ' + x.lop : '')} href={x.href} data-tour-at={x.tour} aria-label={x.ten} aria-current={x.on ? 'page' : 'false'} style={mauMuc(x.icon)}>
             <Icon ve={x.icon} s={lop === 'nav-a' ? 20 : 22} />
-            <span>{lop === 'nav-a' ? x.ten : x.ngan}</span>
+            {lop === 'g-tn' && x.ngan !== x.ten ? (
+              <>
+                {/* thanh trên của khách: máy tính ghi đủ tên, máy tính bảng ghi tên ngắn */}
+                <span className="g-dai">{x.ten}</span>
+                <span className="g-ngan">{x.ngan}</span>
+              </>
+            ) : (
+              <span>{lop === 'nav-a' ? x.ten : x.ngan}</span>
+            )}
             <SoBai n={x.so} />
           </a>
         ),

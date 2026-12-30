@@ -91,7 +91,16 @@ function tkHoc(data) {
   var D = {}; try { D = JSON.parse(data || '{}') || {}; if (D.z) D = JSON.parse(Utilities.ungzip(Utilities.newBlob(Utilities.base64Decode(D.z), 'application/x-gzip')).getDataAsString()) || {}; } catch (e) { return null; }
   var a = {}; try { a = JSON.parse((D.k || {})['itts-app-v1'] || '{}') || {}; } catch (e) { return null; }
   var B = a.lessons || {}, N = Object.keys(a.activity || {}).filter(function (d) { return +a.activity[d] > 0; }).sort();
-  return { account: a.account || null, mentor: a.mentor || null, afi: a.afi || null, orders: a.orders || [], xong: Object.keys(B).filter(function (k) { return B[k] && B[k].done; }).length, hoc: N.length ? N[N.length - 1] : '' };
+  return { account: a.account || null, mentor: a.mentor || null, afi: a.afi || null, orders: a.orders || [], xong: Object.keys(B).filter(function (k) { return B[k] && B[k].done; }).length, hoc: N.length ? N[N.length - 1] : '', lo: tkLo(a, (D.k || {})['itts-goal']) };
+}
+/* Phần lộ trình, tiến độ: đúng những khóa mà hàm của app cần để tự tính (src/admin/hoc-vien.js loTrinh). Không gửi thông tin cá nhân, không gửi bài viết, câu trả lời. Cùng danh sách với LO ở next/lib/may-chu/hoc-vien.ts */
+var TK_LO = { profile: ['goals', 'target', 'targetScore', 'starts', 'focus', 'examDate', 'doiTocDo', 'doiTocDoV'], plan: ['mins', 'wd'] }, TK_LO_BAI = ['done', 'did', 'last', 'parts'], TK_LO_GOAL = ['exam', 'goal', 'hpd', 'now', 'tested', 'tk', 'gf'];
+function tkLay(o, F) { var r = {}; F.forEach(function (f) { if (o && o[f] != null) r[f] = o[f]; }); return r; }
+function tkLo(a, goal) {
+  var B = a.lessons || {}, L = { lessons: {}, lastLesson: a.lastLesson || null, openSes: a.openSes || null, goal: null, pace: { s: ((a.pace || {}).s || []).filter(function (s) { return /^l:/.test(s.k) && !s.rd && s.d != null && !s.dx; }).map(function (s) { return { k: s.k, d: s.d, at: s.at }; }) }, tests: (a.tests || []).map(function (t) { return { id: t.id, title: t.title, skill: t.skill, score10: t.score10, date: t.date }; }) };
+  Object.keys(TK_LO).forEach(function (k) { L[k] = tkLay(a[k], TK_LO[k]); }); Object.keys(B).forEach(function (k) { L.lessons[k] = tkLay(B[k], TK_LO_BAI); });
+  try { var g = JSON.parse(goal || 'null'); L.goal = g ? tkLay(g, TK_LO_GOAL) : null; } catch (e) { /* bỏ qua */ }
+  return L;
 }
 function tkXem(phone) {
   if (!phone) return tkErr('bad'); var o = tkFind(phone);

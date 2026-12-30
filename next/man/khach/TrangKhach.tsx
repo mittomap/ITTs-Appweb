@@ -192,6 +192,14 @@ function MoDauKhach() {
             {U('gxOpenLateB', 'Đổi ngày thi')}
           </button>
         </p>
+      ) : R!.W && gm * 4.4 > RW + 4 ? (
+        /* có ngày thi thì gói gợi ý dư hơn lộ trình (A.goalCalc chừa thời gian ôn): nói lý do, không để 3 tháng đứng cạnh Học phí 4 tháng mà khách không hiểu (30/12/2026) */
+        <p className="m-0 text-[13.5px] leading-[1.4] text-ink2">
+          {U('gxOpenDu', 'Bạn thi sau {w}. Gói {thang} tháng chừa thêm thời gian ôn.', { w: A.goalWhenTx(R!.W), thang: gm })}{' '}
+          <button type="button" className="b-link gx-odoi" onClick={() => toiTuVan('when')}>
+            {U('gxOpenLateB', 'Đổi ngày thi')}
+          </button>
+        </p>
       ) : null}
     </div>
   );
@@ -272,7 +280,7 @@ function MoDauKhach() {
                 </div>
               </div>
             ) : (
-              <p className="gx-owait m-0 text-14 text-mute">{U('gxOpenWait', 'Chọn xong là thấy số tháng và học phí. Chưa cần tài khoản.')}</p>
+              <p className="gx-owait [text-wrap:balance] m-0 text-14 text-mute">{U('gxOpenWait', 'Chọn xong là thấy số tháng và học phí. Chưa cần tài khoản.')}</p>
             )}
           </div>
           {/* khách quay lại: Tư vấn đang dở hoặc đã xong. Chỉ khi khách đã trả lời ở Tư vấn câu mà thẻ không hỏi (ngày thi) */}

@@ -57,7 +57,7 @@ Ghi ngày 16/12/2026 theo yêu cầu của anh (khối đầu trang Luyện tậ
 - **1 tiêu đề, tối đa 1 dòng mô tả** (trên máy tính). Điện thoại được xuống 2–3 dòng. **Không ép gọn máy móc:** thông tin học viên cần biết trước khi bấm (luật thi như bài nghe chỉ phát 1 lần, cách bật bấm giờ) được giữ, thêm 1 dòng ghi chú `.ph-note` nếu cần. Trang trống thì nói rõ vì sao và làm gì tiếp (ví dụ Đăng ký thi chưa có hồ sơ giải thích các bước).
 - **Không có nhãn nhỏ lặp tên trang** (tên trang đã ở thanh trên cùng và menu). Nhãn nhỏ chỉ dùng khi thêm thông tin mới, ví dụ "Khóa VSTEP B1" ở Sổ câu sai, "Module · Shadowing" ở trang module con.
 - **Hướng dẫn phụ không dồn vào đầu trang:** đặt ở đúng chỗ dùng (nhãn và chú thích của nút, mẹo lần đầu, tour, trợ lý bé). Ví dụ cách bật bấm giờ ở Luyện tập nằm ở ô Bộ đếm trên từng thẻ đề, mẹo lần đầu và bước tour "Có bấm giờ hay không".
-- **Không kèm hình bé** (anh 30/12/2026, bỏ lần lượt ở Lộ trình, Bộ sưu tập từ vựng rồi mọi trang): góc màn đã có bé nổi. Bên trái chỉ đặt thứ có nghĩa: vòng %, ảnh chủ đề. Khối mở đầu lớn `.hz` vẫn có bé. Nút chính của trang (nếu có) nằm bên phải, điện thoại thì xuống hàng riêng.
+- **Không kèm hình bé** (anh 30/12/2026, bỏ lần lượt ở Lộ trình, Bộ sưu tập từ vựng rồi mọi trang): góc màn đã có bé nổi. Bên trái chỉ đặt thứ có nghĩa: vòng %, ảnh chủ đề. Khối mở đầu lớn `.hz` vẫn có bé. Trang Luyện tập (VSTEP, APTIS) không dùng khối này (anh 30/12/2026): danh sách bài lên ngay dưới hàng tab, không dựng lại thẻ mời khác. Nút chính của trang (nếu có) nằm bên phải, điện thoại thì xuống hàng riêng.
 - **Chiều cao tối đa:** 110px trên máy tính (1280), 160px trên điện thoại (390, khi có nút chính thì nút xuống hàng riêng). `scripts/smoke-test.js` kiểm mọi trang có `.ph`, và bắt buộc Luyện tập, Thi thử, Module khác, Đăng ký thi dùng `.ph`.
 - **Đang dùng `.ph`:** Luyện tập, Thi thử, Lộ trình (khi chưa đặt ngày thi), Module khác và các trang module con (Nhìn tranh, Shadowing, Câu mẫu, Luyện gõ, Nghe chép, Sổ tay từ vựng), Đăng ký thi, Sổ câu sai (khóa, Luyện tập, Thi thử).
 - **Khối đầu trang riêng vì có chức năng** (giữ kiểu riêng nhưng đã bớt đệm, bớt chữ): Trang chủ (lời chào, nút học tiếp, chọn bạn đồng hành; điện thoại 2 nút nằm một hàng, ô chọn bé gọn một dòng), trang một khóa (bỏ câu "Mỗi bài gồm 5 phần..." và hàng 4 nhãn kỹ năng vì đã có ở từng bài học), Danh hiệu (điện thoại không còn xếp giữa), Hỏi Mentor (đầu trang có ô gói Mentor).
@@ -619,7 +619,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 
 ## 54. Thành phần lớn phải tự co theo chỗ nó đứng, và nhiều kỳ thi phải nhìn ra ngay (23/12/2026, anh: "lỗi thiết kế hả???", "background giống nhau nên nhìn ko phân biệt được đâu là khoá nào")
 
-- Khối mở đầu lớn (`A.hz`) đo theo bề ngang của chính nó (CSS container `hz`), không theo bề ngang màn hình: đặt vào nửa cột (Luyện tập có Bài Mentor giao bên cạnh) thì tiêu đề nhỏ lại theo `cqi`, bé thu vào góc trên như trên điện thoại. Thành phần mới có chữ to hay hình lớn cũng làm vậy: không dùng `vw` cho cỡ chữ của thứ có thể bị đặt vào cột hẹp.
+- Khối mở đầu lớn (`A.hz`) đo theo bề ngang của chính nó (CSS container `hz`), không theo bề ngang màn hình: đặt vào nửa cột thì tiêu đề nhỏ lại theo `cqi`, bé thu vào góc trên như trên điện thoại. Thành phần mới có chữ to hay hình lớn cũng làm vậy: không dùng `vw` cho cỡ chữ của thứ có thể bị đặt vào cột hẹp.
 - Hai thẻ cạnh nhau cao bằng nhau thì thẻ nào cũng phải có nội dung đủ đầy: không để một thẻ cao vì chữ vỡ dòng, thẻ kia trống gần hết.
 - Học viên có từ 2 kỳ thi: mỗi kỳ thi một nền nhạt và họa tiết riêng theo màu kỳ thi (`A.EXAMS[ex].color`, sửa ở admin), tên kỳ thi là nhãn nền nhạt chữ màu kỳ thi ở đầu thẻ; khối thông tin đi kèm cùng màu. Một kỳ thi thì giữ nền theo màu bé. Không dùng viền màu.
 - **Màu thẻ khóa phải nhẹ hơn cả trang (anh 24/12/2026: "màu sắc của các block khóa học làm mờ nhạt các phần khác"):** nền thẻ gần trắng, màu kỳ thi chỉ đậm ở góc phải quanh bé, họa tiết cũng chỉ ở góc đó. Màu đậm nhất trong thẻ dành cho nút học. Bài đã học, bậc hiện tại dùng cam nhạt; nút phụ, ô bài chưa học nền trắng, viền xám. Khối lớn nằm nhiều cái trên một trang thì theo cách này, đừng tô kín nền.
@@ -809,7 +809,7 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Đo ở trình duyệt 100%, sau khi trừ thanh trình duyệt: 1920x950, 1440x780, 1366x650, 390x664, 360x560. Khối phải nằm trọn trong màn, không cuộn.
 - Giá và nút chính luôn thấy, không bị bé nổi hay thanh dưới che. Giá ghi một lần.
 - Không ép bằng cách thu nhỏ chữ: chữ đọc từ 13px, nhãn phụ từ 12px. Thiếu chỗ thì chia thẻ (máy tính) hoặc chia bước (điện thoại), bỏ câu giải thích phụ trước.
-- Một màn một việc: Tư vấn trả lời "học thế nào, bao nhiêu tháng, app bao nhiêu tiền"; Mentor, Giáo viên 1-1 chọn ở Học phí.
+- Một màn một việc: Tư vấn trả lời "học thế nào, bao nhiêu tháng, app bao nhiêu tiền"; Mentor, Giáo viên 1-1 chọn ở trang riêng (Học cùng Mentor, Giáo viên 1-1).
 - Phần đọc thêm (thẻ Chi tiết) được cuộn, nút chính vẫn đứng yên trên điện thoại.
 - Kiểm: `node scripts/mot-khung-test.js`.
 
@@ -819,13 +819,21 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Dải chuyển mục nền nhạt chữ đỏ (`.sh-seg`, `.filters`, menu trái) giữ như cũ.
 - Trang Lộ trình đến ngày thi và thẻ của trang này ở Trang chủ không kèm hình bé, như mọi khối đầu trang gọn (mục 7). Chỉ giữ ở màn khóa (chưa có gói) và lời của Nhà tiên tri, chỗ bé nói.
 
-## 73. Màn mở đầu của khách: một thẻ tính, một bé to, một khung máy (30/12/2026, anh gửi ảnh mẫu: "Thiết kế lại trang giới thiệu này")
+## 73. Đã đăng nhập thì bé không đứng sẵn ở góc (30/12/2026, anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi nào cần nhắn thì mới hiện lên")
+
+- Người đang học không cần một nút nổi trên mọi trang. Bé chỉ ra khi có lời đáng nói: việc vừa xảy ra, hạn khóa, lâu chưa học. Lời chào, lời tán gẫu không phải lý do để hiện.
+- Nói xong bé tự ẩn hẳn; đang rê chuột vào thì chờ đọc xong; lời nhắc hạn khóa, lâu chưa học nán lại 3 giây khi người học bấm hay cuộn. Bấm × chỉ đóng lời đó. Đang làm bài thì chỉ nói chuyện của bài, không bao giờ đứng một mình không lời. Bé ghé qua không làm trang nhảy, không chừa chỗ sẵn.
+- Ẩn một nút thì lối thay thế phải thấy ngay: Hỏi bé đứng đầu hộp Trợ giúp, nút Trợ giúp có trên thanh trên của mọi trang và trong bài học.
+- Khách chưa đăng nhập vẫn thấy bé, vì bé là trợ lý tư vấn (mục 34).
+- Kiểm: `node scripts/be-an-test.js`.
+
+## 74. Màn mở đầu của khách: một thẻ tính, một bé to, một khung máy (30/12/2026, anh gửi ảnh mẫu: "Thiết kế lại trang giới thiệu này")
 
 - Trái: tiêu đề hai dòng cân nhau, một câu dẫn, rồi MỘT thẻ "Tính toán lộ trình" chứa cả chỗ chọn (trên) và thẻ trắng kết quả (dưới: số tháng, các chặng, học phí, nút chính). Không để hàng chọn nằm trần trên nền. Link phụ "Tính theo ngày thi" ở đầu thẻ, không chen dưới nút chính.
 - Phải: hàng chọn bé đứng trên cùng, lời bé, bé to ở giữa có bốn biểu tượng việc trong app, khung máy ở mép phải. Bốn biểu tượng dùng biểu tượng và màu của menu (mục 67), chỉ để minh họa, không bấm.
 - Khung máy: viền titan, thanh trạng thái, vạch dưới nằm ngoài clip; màn bên trong luôn là clip app thật. Không vẽ thêm lịch, chuông hay nút app không có. Mọi trang khách dùng chung khung này (`DienThoai` ở `next/man/khach/chung.tsx`); thẻ thu nhỏ giữ khung cũ (mục 55).
 - Chọn từng câu thì tiêu đề, khung máy đứng yên (canh theo mép trên), thẻ chỉ dài xuống dưới. Màn máy tính thấp bỏ câu dẫn từ đầu, không đợi chọn xong mới bỏ.
-- Khách thi gấp: thẻ nói thẳng chưa kịp kèm nút Đổi ngày thi, lời bé cũng nói theo ngày thi, không để "5 tháng" đứng cạnh "2 tháng" mà không giải thích.
+- Khách thi gấp: thẻ nói thẳng chưa kịp kèm nút Đổi ngày thi, lời bé cũng nói theo ngày thi, không để "5 tháng" đứng cạnh "2 tháng" mà không giải thích. Có ngày thi mà gói dài hơn lộ trình (3 tháng học, gói 4 tháng) thì ghi lý do ngay dưới các chặng.
 - Clip lộ trình mở bằng việc hôm nay và 7 ngày học tới, đếm ngược ngày thi đến sau.
 - Vừa một khung hình như mục 71. Máy tính: trọn thẻ và khung máy, kể cả lộ trình bốn chặng, chặng cấp tốc tên dài, khách thi gấp có thêm một dòng. Điện thoại: giá và nút chính bám đáy màn khi thẻ còn trong tầm mắt.
 - Lộ trình dài hơn gói dài nhất (12 tháng) thì ghi "Học phí 12 tháng đầu", không để khách tưởng đó là tiền cả lộ trình.
