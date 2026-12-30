@@ -1,11 +1,11 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { A, chu, type Bai, type KhoaHoc } from '../nen/app';
 import { CauBe, Icon, mauMuc, MoDau } from '../nen/chung';
-import { DuongNho } from '../nen/duong';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu } from '../nen/man';
 import { TheKhoa } from '../khoa-hoc/the';
 import { TheLoTrinh } from '../lo-trinh/manh';
+import { TheChang, type Nay } from './TheChang';
 
 /* Trang chủ của người đã đăng nhập (khách: views/guest.js). Trên xuống: đơn chờ xác nhận, hỏi chặng bắt đầu, việc học tiếp, tài khoản, lộ trình hôm nay, việc cần làm, chặng đang học, module.
    Khối nào hiện với loại học viên nào: A.hien (src/js/loai-hv.js, docs/16) */
@@ -54,7 +54,7 @@ function HocTiep({ days }: { days: number | null }) {
           .flatMap((e) => (e === c.exam ? [] : A.goalLegs(e).L))
           .concat(A.COURSES)
           .map((x) => (x.owned && x.exam !== c.exam && A.courseAccess(x.id) === 'on' ? { c: x, s: A.nextSession(x.id) } : null))
-          .find((x) => x && x.s)
+          .find((x) => x && x.s && !A.sessionStats(x.s).done) /* kỳ thi kia đã học hết thì thôi mời */
       : null;
   let phu: ReactNode = null;
   if (nhanh) phu = [H.href, t('hzLesson', { n: s!.no })];
@@ -62,59 +62,75 @@ function HocTiep({ days }: { days: number | null }) {
   else if (khac && khac.s) phu = [A.url.lesson(khac.s.id), `${khac.c.exam}: Bài ${khac.s.no}`];
   else if (A.testExams(A.PRACTICE).length && H.href !== '#/luyen-tap') phu = ['#/luyen-tap', 'Luyện tập'];
   const P = phu as [string, string] | null,
-    muc = c ? A.stageRange(c) : '';
+    nay0 = c ? dangDung(c, s, H.renew ? 'thcDung' : H.mine ? (H.started ? 'thcNay' : 'thcTiep') : 'thcThu') : undefined,
+    loiChao = `${chao()}, ${st.profile.name || 'bạn'}`,
+    ten = s ? (
+      <>
+        {t('hzLesson', { n: s.no })}
+        <br />
+        {/* chữ một tiếng không đứng lẻ cuối dòng */}
+        {s.title.replace(/ (a|an|the|và|I) /gi, ' $1\u00a0')}
+      </>
+    ) : H.renew ? (
+      t('hzExpired')
+    ) : !owns && !H.mine ? (
+      t('heroNewT')
+    ) : (
+      c && nay0 === null ? t('hzAllDone') : chu('heroTitle', 'Hôm nay bạn học gì?')
+    ),
+    duoi =
+      (nhanh ? t('hzBack', { n: nghi }) : (s && H.started && H.mine && dangDo(s)) || H.note) +
+      (!nhanh && days != null && days >= 0 && H.mine && !owns ? t('heroDays', { n: days }) : '') +
+      '.',
+    nut = (
+      <>
+        {nhanh ? (
+          <a className="btn b-r" data-tour-at="resume" href="#/luyen-tap/luyen-nhanh">
+            {t('hzBack5') + ' '}
+            <Icon ve="next" s={18} />
+          </a>
+        ) : (
+          /* resume: bước tour nói về nút Học tiếp */
+          <a className="btn b-r" data-tour-at={s ? 'resume' : undefined} data-renew={H.renew || undefined} href={H.href}>
+            {(s ? t(H.started ? 'hzGoOn' : 'hzStart') : H.btn) + ' '}
+            <Icon ve="next" s={18} />
+          </a>
+        )}
+        {P ? (
+          <a className="btn b-o" href={P[0]}>
+            {P[1]}
+          </a>
+        ) : null}
+      </>
+    );
+  /* Đã biết đang ở chặng nào: thẻ chặng có con đường tới đích, không có hình bé (mẫu anh gửi 30/12/2026); đổi bé ở Hồ sơ */
+  if (c && A.sessionsOf(c.id).length)
+    return (
+      <TheChang
+        c={c}
+        chao={loiChao}
+        ten={ten}
+        phu={duoi}
+        nut={nut}
+        nay={nay0 || null}
+        link={H.mine || (owns && !H.renew) ? (x) => A.url.lesson(x.id) : undefined}
+        tien={owns}
+      />
+    );
+  /* Chưa có chặng nào để vẽ đường: khối mở đầu có bé */
   return (
     <MoDau
       tourBe="buddy"
       mood={H.renew ? 'think' : 'hi'}
       tren={
         <>
-          <span>{`${chao()}, ${st.profile.name || 'bạn'}`}</span>
+          <span>{loiChao}</span>
           <Html h={A.titles ? A.titles.chip() : ''} />
         </>
       }
-      ten={
-        s ? (
-          <>
-            {t('hzLesson', { n: s.no })}
-            <br />
-            {s.title}
-          </>
-        ) : H.renew ? (
-          t('hzExpired')
-        ) : !owns && !H.mine ? (
-          t('heroNewT')
-        ) : (
-          chu('heroTitle', 'Hôm nay bạn học gì?')
-        )
-      }
-      phu={
-        (nhanh ? t('hzBack', { n: nghi }) : (s && H.started && H.mine && dangDo(s)) || H.note) +
-        (!nhanh && days != null && days >= 0 && H.mine && !owns ? t('heroDays', { n: days }) : '') +
-        '.'
-      }
-      giua={c && H.mine ? <DuongNho c={c} cur={s} chu={A.courseDoneTx(c) + (muc ? ' chặng ' + muc : '')} /> : null}
-      nut={
-        <>
-          {nhanh ? (
-            <a className="btn b-r" data-tour-at="resume" href="#/luyen-tap/luyen-nhanh">
-              {t('hzBack5') + ' '}
-              <Icon ve="next" s={18} />
-            </a>
-          ) : (
-            /* resume: bước tour nói về nút Học tiếp */
-            <a className="btn b-r" data-tour-at={s ? 'resume' : undefined} data-renew={H.renew || undefined} href={H.href}>
-              {(s ? t(H.started ? 'hzGoOn' : 'hzStart') : H.btn) + ' '}
-              <Icon ve="next" s={18} />
-            </a>
-          )}
-          {P ? (
-            <a className="btn b-o" href={P[0]}>
-              {P[1]}
-            </a>
-          ) : null}
-        </>
-      }
+      ten={ten}
+      phu={duoi}
+      nut={nut}
       noi={
         <>
           {H.renew ? t('hzExpSay') : <CauBe kieu="hi" hat={new Date().getDate()} />}{' '}
@@ -126,6 +142,15 @@ function HocTiep({ days }: { days: number | null }) {
     />
   );
 }
+/* Bài đang đứng trên con đường; null: đã học hết chặng */
+const dangDung = (c: KhoaHoc, s: Bai | null | undefined, k: string): Nay | null => {
+  const S = A.sessionsOf(c.id),
+    b = s || S.find((x) => !A.sessionStats(x).done);
+  if (!b) return S.length < A.courseTotalN(c) ? { i: S.length, nhan: t('hzSoon'), ten: t('hzSoon') } : null;
+  const i = A.sesAt(b),
+    p = i >= 0 ? b.parts[i] : null;
+  return { i: S.findIndex((x) => x.id === b.id), nhan: t(k), ten: (p && (p.title || p.name)) || b.title };
+};
 
 /* Chưa có khóa còn hạn: bốn lối dùng thử. Hết câu hỏi thử hay đã có gói Mentor thì ẩn ô Mentor */
 function DungThu() {
