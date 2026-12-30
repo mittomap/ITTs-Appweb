@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu c134dc33f6ae0bf9 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu ff52725a2c6c8a55 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -767,7 +767,7 @@
     ] });
   }
   function mapView(key, path, obj) {
-    const ks = Object.keys(obj), vals = Object.values(obj), fixed = Qt.fixedKeys(key, path), ap = JSON.stringify(path);
+    const ks = Object.keys(obj).filter((k) => !(key === "EXAMS" && k === "dot")), vals = Object.values(obj), fixed = Qt.fixedKeys(key, path), ap = JSON.stringify(path);
     const scal = vals.every(Qt.isScalar), strList = vals.every((v) => Array.isArray(v) && v.every((x) => typeof x === "string"));
     const addK = fixed ? null : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "qtr-addkey flex gap-2 px-4 py-3 [border-top:1px_solid_var(--line)]", children: [
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(O, { className: "qtr-in", placeholder: "Khóa mới", "data-newkey": "", "aria-label": "Khóa mới" }),

@@ -27,14 +27,14 @@ function The({ id, hinh, nhan }: { id: MaModule; hinh: string; nhan: string }) {
   );
 }
 
-/* Hình và dòng chữ nhỏ trên thẻ; thứ tự thẻ theo A.modDs() */
-const HINH: Record<string, [string, string]> = {
-  vocab: ['cards', 'Hình · nghĩa · câu ví dụ'],
-  dict: ['headphones', 'Nghe · gõ · so đáp án'],
-  type: ['keyboard', '60 từ/phút'],
-  shadow: ['mic', 'Nghe · nói theo · nghe lại'],
-  phrase: ['quote', 'I look forward to…'],
-  pic: ['image', 'apple · dog · bicycle'],
+/* Dòng chữ nhỏ dưới hình trên thẻ; thứ tự thẻ theo A.modDs(), hình theo A.modHinh */
+const NHAN: Record<string, string> = {
+  vocab: 'Hình · nghĩa · câu ví dụ',
+  dict: 'Nghe · gõ · so đáp án',
+  type: '60 từ/phút',
+  shadow: 'Nghe · nói theo · nghe lại',
+  phrase: 'I look forward to…',
+  pic: 'apple · dog · bicycle',
 };
 
 function ModuleKhac() {
@@ -43,10 +43,9 @@ function ModuleKhac() {
     <>
       <MoDau mood="hi" tren="Module khác" ten={A.uiTx('modPageT')} phu={chu('modPageSub', 'Bạn chọn một module rồi vào học luôn.')} />
       <div className="mod-grid grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4">
-        {A.modDs().map((M) => {
-          const [hinh, nhan] = HINH[M.id] || ['grid', ''];
-          return <The key={M.id} id={M.id} hinh={hinh} nhan={nhan} />;
-        })}
+        {A.modDs().map((M) => (
+          <The key={M.id} id={M.id} hinh={A.modHinh(M.id)} nhan={NHAN[M.id] || ''} />
+        ))}
       </div>
     </>
   );
