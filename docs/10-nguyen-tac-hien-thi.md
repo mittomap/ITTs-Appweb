@@ -406,13 +406,11 @@ Trang danh mục (khóa học, gói, module...) luôn hiện đủ mục cho ng�
 - **Mỗi lần đổi chỗ bán, soát đủ 3 nhóm**: khách, tài khoản chưa mua, người đã mua (chỉ VSTEP, chỉ APTIS, cả hai, hết hạn). Một chỗ sửa cho khách thường cũng thiếu ở tài khoản chưa mua (vd ổ khóa bài học, kỳ thi mở sẵn ở Luyện tập).
 - **Không bán thứ người mua chưa dùng được; thứ thuộc khóa thì theo hạn khóa** (anh 18/12/2026; riêng module từ 30/12/2026 mở hết, không bán): đề luyện, thi thử là một phần của khóa nên hết hạn thì khóa theo (vẫn giữ và mở lại phần đã làm). Mỗi khi thêm sản phẩm hay quyền mới: hỏi "người mua lúc này có dùng được ngay không", "hết hạn thì cái gì còn, cái gì khóa", rồi soát mọi lối vào (danh sách, link thẳng, Kế hoạch, Luyện nhanh, thẻ ở Trang chủ, giỏ, thanh toán) cho cùng một luật.
 
-## 35. Họa tiết nền: giữ cho sinh động, nhưng không nằm sau chữ, nút (18/12/2026)
-Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa tiết lọt sau chữ, nút ở khung chào trên điện thoại), rồi "nền trơn làm chán quá" khi bỏ hẳn. Anh chọn phương án 2: họa tiết quanh bé.
-- Họa tiết LẶP (lát cam, tim, hạt dâu, chấm, sọc..., kể cả đặt bằng `::before`/`::after`) đặt theo **vùng**, không phủ cả khung: chỉ trải sau vùng hình minh họa / bé (ví dụ khung chào: `.bd-stage`, `.gta-side`), còn cột chữ, tiêu đề, nút chính để nền trơn (chuyển màu nhạt). Vùng thuần trang trí (ảnh bìa khóa `.c-cover`) và sọc báo trạng thái trong thanh dữ liệu (`.wk-bar i.few`, `.mqw-bar i.few`, `.ve-seg.fast .ve-bar`) vẫn được dùng.
-- Mọi thứ nằm trên vùng họa tiết phải có **nền đặc**: bóng thoại, thanh chọn (`.bd-seg` nền `--card`, không trong suốt), link có nền viên, hình bé có quầng nền thẻ phía sau. Thanh chọn nền bán trong suốt sẽ lộ họa tiết, coi là lỗi. Nếu trong vùng họa tiết có khối đặc lớn (thẻ học thử của khách), cho họa tiết mờ hẳn trước khối đó; đừng để họa tiết chỉ còn dải mép chạy quanh khối (thành viền hoa văn). Trên điện thoại cột bé xếp dọc gần kín bóng thoại, thanh chọn: họa tiết chỉ là một cụm nhỏ quanh hình bé (mask hình bầu dục), không trải theo cả cột (lỗi 18/12/2026: dải họa tiết mỏng chạy quanh thanh chọn bé và link "Xem phong cách từng bé").
-- Không trông vào "làm mờ dần (mask) cả khung": khung hẹp, trên điện thoại nội dung phủ kín nên họa tiết vẫn lọt sau chữ. Mask chỉ dùng để mép vùng họa tiết mềm (khoảng 40-70px).
-- Không bỏ hẳn họa tiết chỉ vì rối: nền trơn làm app chán (anh 18/12/2026). Sửa bằng cách dời họa tiết sang vùng không có chữ.
-- `--bdm` (họa tiết từng bé) khai báo trong `src/css/app.css`; web giới thiệu đọc qua `sync-from-app.js`. Áp dụng cả app, admin, Cổng Mentor và web giới thiệu. Khi audit, chụp cả điện thoại (360px), cả khách lẫn học viên.
+## 35. Nền sau bé để trơn, không rải họa tiết (30/12/2026, thay cách làm 18/12)
+Anh 30/12: "bỏ phông nền dâu tây phía sau cho tao". Trước đó (18/12) app rải hạt dâu, lát cam, tim quanh bé; nay bỏ hẳn cho cả ba bé, ở app và web giới thiệu. Đừng thêm lại.
+- Khối có bé: nền chuyển màu nhạt theo màu bé, không hình lặp phía sau. Muốn sinh động thì dùng bé, lời bé, ảnh app thật.
+- Còn giữ: chấm, sọc, ô lưới nhạt phân biệt VSTEP, APTIS, TOEIC ở thẻ khóa khi có từ hai kỳ thi (`--exm`), sọc báo trạng thái trong thanh dữ liệu, ảnh bìa khóa. Các hình lặp này đặt ở vùng không có chữ, nút; vật nằm trên phải có nền đặc.
+- Kiểm: `scripts/lop-chung-test.js` báo nếu `--bdm` quay lại `app.css`.
 
 ## 36. Gợi ý, mẹo phải đọc được khi xem lướt (22/12/2026, họp 21/12: "gợi ý quá mờ nhạt")
 - Chữ gợi ý, mẹo dành cho học viên: từ 15px, màu `--ink` hoặc `--ink2`, không dùng `--mute`, không viết hoa cả dòng. Bóng đèn `icon.bulb` màu `--amb`.
