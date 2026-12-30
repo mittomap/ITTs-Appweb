@@ -224,7 +224,7 @@ function LoTrinh() {
           <HoiKetQuaThi />
         ) : (
           <DauTrang
-            mood="hi"
+            dau={null}
             ten="Lộ trình đến ngày thi"
             phu={
               days === 0
@@ -242,7 +242,7 @@ function LoTrinh() {
     sau = q.ngay.slice(7);
   return (
     <>
-      <section className="pl-hero grid grid-cols-[auto_minmax(0,1fr)_auto] gap-5.5 items-center max-640:grid-cols-[1fr] max-640:gap-3.5 card pad">
+      <section className="pl-hero grid grid-cols-[auto_minmax(0,1fr)] gap-5.5 items-center max-640:grid-cols-[1fr] max-640:gap-3.5 card pad">
         <div className="pl-count flex flex-col items-center justify-center w-26 h-26 rounded-[50%] bg-acT text-acI no-underline text-center flex-none big">
           <b>{days}</b>
           <small>{'ngày đến ngày thi' + L.tenThi()}</small>
@@ -284,7 +284,6 @@ function LoTrinh() {
           ) : null}
           {q.gioBuoi ? <p className="muted text-14 mx-0 mt-1.5 mb-0">{t('plApp', { gio: L.gio(q.gioBuoi) })}</p> : null}
         </div>
-        <Be mood={q.sesOver ? 'think' : 'happy'} s={84} />
       </section>
       {q.hoiChang ? (
         <Html h={A.startAsk(q.ex0)} />
@@ -306,7 +305,6 @@ function LoTrinh() {
             <div className="eyebrow">{'Hôm nay · ' + L.ngan(L.parse(A.today()))}</div>
             <h2 style={{ fontSize: 20 }}>{xong ? 'Xong hết việc hôm nay rồi!' : `Việc hôm nay (${n}/${q.T.length})`}</h2>
           </div>
-          {xong ? <Be mood="happy" s={48} /> : null}
         </div>
         {q.nghiNay ? (
           <p className="muted">Hôm nay là ngày nghỉ theo lịch của bạn. Bạn làm Luyện nhanh 5 phút để giữ chuỗi ngày học nhé.</p>
