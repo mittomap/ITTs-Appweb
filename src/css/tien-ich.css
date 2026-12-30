@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu e9e45fef4e5aacac */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 1cdab1c2acc2b807 */
 *,
 ::before,
 ::after {
@@ -2466,6 +2466,12 @@
 .\[transition\:transform_\.15s\] {
   transition: transform .15s;
 }
+:is(:where(.group)[data-gon] .group-data-gon\:hidden) {
+  display: none;
+}
+:is(:where(.group)[data-gon] .group-data-gon\:inline) {
+  display: inline;
+}
 .before\:absolute::before {
   content: var(--tw-content);
   position: absolute;
@@ -3672,9 +3678,6 @@
   }
   .max-480\:hidden {
     display: none;
-  }
-  .max-480\:inline {
-    display: inline;
   }
   .max-480\:h-\[var\(--cn\)\] {
     height: var(--cn);

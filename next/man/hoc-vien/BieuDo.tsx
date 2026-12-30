@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { A } from '../nen/app';
 import { Icon } from '../nen/chung';
 
@@ -228,11 +228,32 @@ function DiemTuan({ ds }: { ds: [string, number][] }) {
     P = ds.map(([, v], i): Diem => [((i + 0.5) / ds.length) * 100, cao(v)]),
     gon = ds.length > 5 || Math.max(...V) >= 100 /* nhãn dài thì chỉ ghi số cho khỏi đè nhau */,
     mau = '#7C3AED',
-    duong = cong(P);
+    duong = cong(P),
+    khung = useRef<HTMLDivElement>(null);
+  /* Phông của máy to hay ô hẹp làm hai nhãn đè nhau thì bỏ chữ "điểm", chỉ ghi số: đo thật, không đoán theo bề rộng màn */
+  useLayoutEffect(() => {
+    const el = khung.current;
+    if (!el) return;
+    const do1 = () => {
+      el.removeAttribute('data-gon');
+      const R = [...el.querySelectorAll('[data-nhan]')].map((x) => x.getBoundingClientRect());
+      const de = R.some((a, i) => R.slice(i + 1).some((b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1));
+      el.toggleAttribute('data-gon', de);
+    };
+    do1();
+    const ro = new ResizeObserver(do1);
+    ro.observe(el);
+    document.fonts?.ready.then(do1);
+    document.fonts?.addEventListener?.('loadingdone', do1);
+    return () => {
+      ro.disconnect();
+      document.fonts?.removeEventListener?.('loadingdone', do1);
+    };
+  });
   return (
     <The ten={t('tdTuan')} rong>
       <div className="mt-auto pt-8 pl-7" role="img" aria-label={ds.map((d) => `${d[0]} ${t('tdDiem', { n: d[1] })}`).join(', ')}>
-        <div data-ve="tuan" className="relative" style={{ height: VE }}>
+        <div ref={khung} data-ve="tuan" className="group relative" style={{ height: VE }}>
           <Truc moc={moc} cao={cao} chu={(v) => v} />
           <svg className="absolute inset-0 w-full h-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <linearGradient id="td-tuan" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
@@ -248,8 +269,8 @@ function DiemTuan({ ds }: { ds: [string, number][] }) {
           </svg>
           {ds.map(([ten, v], i) => (
             <Nhan key={ten + i} tri={v} duoi={oDay(P, i)} x={P[i]![0]} y={P[i]![1]} mau={mau}>
-              {gon ? v : <span className="max-480:hidden">{t('tdDiem', { n: v })}</span>}
-              {gon ? null : <span className="hidden max-480:inline">{v}</span>}
+              {gon ? v : <span className="group-data-gon:hidden">{t('tdDiem', { n: v })}</span>}
+              {gon ? null : <span className="hidden group-data-gon:inline">{v}</span>}
             </Nhan>
           ))}
         </div>
@@ -351,8 +372,7 @@ export function BieuDo({ cid, ky }: { cid: string; ky: string }) {
   const D = A.tienDo.bieuDo(cid);
   if (!D) return null;
   /* Core là phần thi riêng của APTIS; TOEIC chỉ có Nghe, Đọc */
-  const coCore = ky === 'APTIS' || A.myExams(A.examList()).includes('APTIS'),
-    kn = D.kyNang.filter(([k]) => (k === 'core' ? coCore : ky !== 'TOEIC' || k === 'listening' || k === 'reading')),
+  const kn = D.kyNang.filter(([k]) => (k === 'core' ? ky === 'APTIS' : ky !== 'TOEIC' || k === 'listening' || k === 'reading')),
     B = D.baiHoc,
     tuan = D.diemTuan.slice(-8); /* nhiều hơn 8 tuần thì nhãn chật, chỉ vẽ 8 tuần gần nhất */
   return (

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 251bd3617582de34 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu c6603a0ba2028d74 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -1925,7 +1925,7 @@
   });
 
   // man/hoc-vien/TienDo.tsx
-  var import_react9 = __toESM(require_react());
+  var import_react10 = __toESM(require_react());
   var import_app11 = __toESM(require_app());
   var import_chung11 = __toESM(require_chung());
   var import_duong = __toESM(require_duong());
@@ -1934,6 +1934,7 @@
   var import_manh = __toESM(require_manh());
 
   // man/hoc-vien/BieuDo.tsx
+  var import_react9 = __toESM(require_react());
   var import_app10 = __toESM(require_app());
   var import_chung10 = __toESM(require_chung());
   var import_jsx_runtime10 = __toESM(require_jsx_runtime());
@@ -2092,9 +2093,30 @@
     /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("svg", { className: "absolute overflow-visible", width: "1", height: "1", style: { left: x + "%", top: y2 + "%" }, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("circle", { "data-tri": tri, r: "5", fill: "#fff", stroke: mau2, strokeWidth: "2.5" }) })
   ] });
   function DiemTuan({ ds }) {
-    const V = ds.map((d) => d[1]), day = Math.min(80, Math.max(0, Math.floor((Math.min(...V) - 5) / 10) * 10)), dinh = Math.min(100, Math.max(day + 20, Math.ceil(Math.max(...V) / 10) * 10)), buoc = dinh - day > 50 ? 20 : 10, moc = Array.from({ length: Math.floor((dinh - day) / buoc) + 1 }, (_, i) => day + i * buoc), cao = (v) => 100 - (v - day) / (dinh - day) * 100, P = ds.map(([, v], i) => [(i + 0.5) / ds.length * 100, cao(v)]), gon2 = ds.length > 5 || Math.max(...V) >= 100, mau2 = "#7C3AED", duong = cong(P);
+    const V = ds.map((d) => d[1]), day = Math.min(80, Math.max(0, Math.floor((Math.min(...V) - 5) / 10) * 10)), dinh = Math.min(100, Math.max(day + 20, Math.ceil(Math.max(...V) / 10) * 10)), buoc = dinh - day > 50 ? 20 : 10, moc = Array.from({ length: Math.floor((dinh - day) / buoc) + 1 }, (_, i) => day + i * buoc), cao = (v) => 100 - (v - day) / (dinh - day) * 100, P = ds.map(([, v], i) => [(i + 0.5) / ds.length * 100, cao(v)]), gon2 = ds.length > 5 || Math.max(...V) >= 100, mau2 = "#7C3AED", duong = cong(P), khung = (0, import_react9.useRef)(null);
+    (0, import_react9.useLayoutEffect)(() => {
+      var _a, _b, _c;
+      const el = khung.current;
+      if (!el) return;
+      const do1 = () => {
+        el.removeAttribute("data-gon");
+        const R = [...el.querySelectorAll("[data-nhan]")].map((x) => x.getBoundingClientRect());
+        const de = R.some((a, i) => R.slice(i + 1).some((b) => a.left < b.right + 2 && b.left < a.right + 2 && a.top < b.bottom && b.top < a.bottom));
+        el.toggleAttribute("data-gon", de);
+      };
+      do1();
+      const ro = new ResizeObserver(do1);
+      ro.observe(el);
+      (_a = document.fonts) == null ? void 0 : _a.ready.then(do1);
+      (_c = (_b = document.fonts) == null ? void 0 : _b.addEventListener) == null ? void 0 : _c.call(_b, "loadingdone", do1);
+      return () => {
+        var _a2, _b2;
+        ro.disconnect();
+        (_b2 = (_a2 = document.fonts) == null ? void 0 : _a2.removeEventListener) == null ? void 0 : _b2.call(_a2, "loadingdone", do1);
+      };
+    });
     return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(The2, { ten: t2("tdTuan"), rong: true, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "mt-auto pt-8 pl-7", role: "img", "aria-label": ds.map((d) => `${d[0]} ${t2("tdDiem", { n: d[1] })}`).join(", "), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { "data-ve": "tuan", className: "relative", style: { height: VE }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { ref: khung, "data-ve": "tuan", className: "group relative", style: { height: VE }, children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Truc, { moc, cao, chu: (v) => v }),
         /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("svg", { className: "absolute inset-0 w-full h-full overflow-visible", viewBox: "0 0 100 100", preserveAspectRatio: "none", "aria-hidden": "true", children: [
           /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("linearGradient", { id: "td-tuan", x1: "0", y1: "0", x2: "0", y2: "100", gradientUnits: "userSpaceOnUse", children: [
@@ -2107,8 +2129,8 @@
           ] }) : null
         ] }),
         ds.map(([ten, v], i) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(Nhan, { tri: v, duoi: oDay(P, i), x: P[i][0], y: P[i][1], mau: mau2, children: [
-          gon2 ? v : /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "max-480:hidden", children: t2("tdDiem", { n: v }) }),
-          gon2 ? null : /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "hidden max-480:inline", children: v })
+          gon2 ? v : /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "group-data-gon:hidden", children: t2("tdDiem", { n: v }) }),
+          gon2 ? null : /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "hidden group-data-gon:inline", children: v })
         ] }, ten + i))
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "flex pt-2.5", children: ds.map(([ten], i) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "flex-1 text-12 leading-[1.3] text-mute text-center whitespace-nowrap", children: ds.length > 6 && (ds.length - 1 - i) % 2 ? "" : ten }, ten + i)) })
@@ -2166,7 +2188,7 @@
   function BieuDo({ cid, ky }) {
     const D = import_app10.A.tienDo.bieuDo(cid);
     if (!D) return null;
-    const coCore = ky === "APTIS" || import_app10.A.myExams(import_app10.A.examList()).includes("APTIS"), kn = D.kyNang.filter(([k]) => k === "core" ? coCore : ky !== "TOEIC" || k === "listening" || k === "reading"), B = D.baiHoc, tuan = D.diemTuan.slice(-8);
+    const kn = D.kyNang.filter(([k]) => k === "core" ? ky === "APTIS" : ky !== "TOEIC" || k === "listening" || k === "reading"), B = D.baiHoc, tuan = D.diemTuan.slice(-8);
     return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "stack pg-sec gap-3 [container-type:inline-size]", "data-bdtd": "tong", children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Dau, { ten: t2("tdT"), phu: t2("tdS"), mau: D.mau }),
@@ -2293,7 +2315,7 @@
   }
   function TienDo() {
     (0, import_man10.useDuLieu)();
-    const giu = (0, import_man10.useGiuCho)(), [cid, datCid] = (0, import_react9.useState)(chonChang), owned = import_app11.A.tienDo.ky(), st = import_app11.A.store.get(), c = owned.find((x) => x.id === cid), tests = st.tests || [];
+    const giu = (0, import_man10.useGiuCho)(), [cid, datCid] = (0, import_react10.useState)(chonChang), owned = import_app11.A.tienDo.ky(), st = import_app11.A.store.get(), c = owned.find((x) => x.id === cid), tests = st.tests || [];
     const doi = (id, nut) => {
       sessionStorage.setItem(KHOA2, id);
       import_app11.A.pickExam((import_app11.A.findCourse(id) || { exam: "" }).exam);
@@ -2444,7 +2466,7 @@
   (0, import_man10.dangKy)("progress", () => ({ title: "Tiến độ học tập", edit: () => "#/quy-tac-hoc", than: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(TienDo, {}) }));
 
   // man/hoc-vien/HoSo.tsx
-  var import_react10 = __toESM(require_react());
+  var import_react11 = __toESM(require_react());
   var import_app12 = __toESM(require_app());
   var import_chung12 = __toESM(require_chung());
   var import_html7 = __toESM(require_html());
@@ -2463,8 +2485,8 @@
     ] });
   }
   function NutHaiLan({ act, ten, hoi: hoi2, lam }) {
-    const [cho, datCho] = (0, import_react10.useState)(false), [ban, datBan] = (0, import_react10.useState)(false);
-    (0, import_react10.useEffect)(() => {
+    const [cho, datCho] = (0, import_react11.useState)(false), [ban, datBan] = (0, import_react11.useState)(false);
+    (0, import_react11.useEffect)(() => {
       if (!cho || ban) return;
       const t9 = setTimeout(() => datCho(false), 6e3);
       return () => clearTimeout(t9);
@@ -2692,7 +2714,7 @@
   }
   function HoSo() {
     (0, import_man11.useDuLieu)();
-    const [sua, datSua] = (0, import_react10.useState)(() => /thong-tin$/.test(import_app12.A.loc.hash)), [lan, datLan] = (0, import_react10.useState)(0), [moBe] = (0, import_react10.useState)(() => /ban-dong-hanh/.test(import_app12.A.loc.hash));
+    const [sua, datSua] = (0, import_react11.useState)(() => /thong-tin$/.test(import_app12.A.loc.hash)), [lan, datLan] = (0, import_react11.useState)(0), [moBe] = (0, import_react11.useState)(() => /ban-dong-hanh/.test(import_app12.A.loc.hash));
     (0, import_man11.useNghe)("change", (e) => {
       const t9 = e.target, f = t9.dataset.f;
       if (!f) return;
@@ -2847,7 +2869,7 @@
   (0, import_man12.dangKy)("titles", () => ({ title: "Danh hiệu", crumb: [import_app13.A.url.profile(), "Hồ sơ"], edit: () => "#/danh-hieu-suu-tam", than: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(DanhHieu, {}) }));
 
   // man/hoc-vien/BaiGiao.tsx
-  var import_react11 = __toESM(require_react());
+  var import_react12 = __toESM(require_react());
   var import_app14 = __toESM(require_app());
   var import_chung14 = __toESM(require_chung());
   var import_html9 = __toESM(require_html());
@@ -2866,7 +2888,7 @@
   function BaiGiao() {
     (0, import_man13.useDuLieu)();
     const H2 = import_app14.A.hw;
-    (0, import_react11.useEffect)(() => {
+    (0, import_react12.useEffect)(() => {
       const h = setTimeout(() => H2.pull(true), 0);
       return () => clearTimeout(h);
     }, []);
@@ -2917,7 +2939,7 @@
   (0, import_man13.dangKy)("homework", () => ({ title: import_app14.A.uiTx("hbHwT"), edit: () => "#/chu-giao-dien", than: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(BaiGiao, {}) }));
 
   // man/thi/DangKyThi.tsx
-  var import_react12 = __toESM(require_react());
+  var import_react13 = __toESM(require_react());
   var import_app16 = __toESM(require_app());
   var import_chung16 = __toESM(require_chung());
   var import_html10 = __toESM(require_html());
@@ -2982,7 +3004,7 @@
   ] }) : null;
   function DangKyThi() {
     (0, import_man14.useDuLieu)();
-    (0, import_react12.useEffect)(() => import_app16.A.thi.pull(15e3), []);
+    (0, import_react13.useEffect)(() => import_app16.A.thi.pull(15e3), []);
     const T2 = import_app16.A.thi, L = import_app16.A.examRegs.all().slice().reverse(), xong = L.filter((r) => ["scored", "cancelled"].includes(r.status)), dang = L.filter((r) => !xong.includes(r)), nhap = T2.draftOf(T2.DK0), ten = "Đăng ký thi " + T2.exams().map((x) => x.exam).join(", "), nut = /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("a", { className: "btn b-r", href: import_app16.A.url.examRegNew(), children: nhap && nhap.F.exam ? X("erGoOn", { ky: nhap.F.exam }) : X("erNew") });
     return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(import_jsx_runtime16.Fragment, { children: [
       L.length ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(import_chung16.DauTrang, { cls: "er-hero", ten, phu: X("erSub"), ben: nut }) : /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(import_chung16.MoDau, { mood: "hi", ten, phu: X("erSub"), nut }),
@@ -3014,7 +3036,7 @@
   );
 
   // man/thi/MotDangKy.tsx
-  var import_react13 = __toESM(require_react());
+  var import_react14 = __toESM(require_react());
   var import_app17 = __toESM(require_app());
   var import_chung18 = __toESM(require_chung());
   var import_html11 = __toESM(require_html());
@@ -3024,7 +3046,7 @@
   function MotDangKy({ id }) {
     (0, import_man15.useDuLieu)();
     const ve3 = () => import_app17.A.rerenderView(), T2 = import_app17.A.thi, r = import_app17.A.examRegs.find(id);
-    (0, import_react13.useEffect)(() => T2.pull(15e3), [T2]);
+    (0, import_react14.useEffect)(() => T2.pull(15e3), [T2]);
     if (!r)
       return /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "card empty", children: [
         /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_chung18.Be, { mood: "sad", s: 80 }),
@@ -3137,7 +3159,7 @@
   }));
 
   // man/thi/FormThi.tsx
-  var import_react14 = __toESM(require_react());
+  var import_react15 = __toESM(require_react());
   var import_app18 = __toESM(require_app());
   var import_chung20 = __toESM(require_chung());
   var import_html12 = __toESM(require_html());
@@ -3233,7 +3255,7 @@
   ] });
   function FormThi({ cu }) {
     var _a;
-    const ve3 = (0, import_man16.useDuLieu)(), T2 = import_app18.A.thi, ref = (0, import_react14.useRef)(null), M = (_a = ref.current) != null ? _a : ref.current = moForm(cu), hen2 = (0, import_react14.useRef)(0);
+    const ve3 = (0, import_man16.useDuLieu)(), T2 = import_app18.A.thi, ref = (0, import_react15.useRef)(null), M = (_a = ref.current) != null ? _a : ref.current = moForm(cu), hen2 = (0, import_react15.useRef)(0);
     const { F: F2, step, loi: loi2 } = M, I = F2.info, KHOA4 = khoaNhap(cu), hoChieu = I.idType === "Hộ chiếu", coSo2 = !!cu && !!cu.info.idNo && I.idType === cu.info.idType, thang = F2.month && F2.month !== "none" ? F2.month : "";
     const ghi2 = () => {
       try {
@@ -3249,7 +3271,7 @@
       clearTimeout(hen2.current);
       localStorage.removeItem(KHOA4);
     };
-    (0, import_react14.useEffect)(
+    (0, import_react15.useEffect)(
       () => () => {
         clearTimeout(hen2.current);
         if (M.F.exam && M.dung && !M.xong) ghi2();
@@ -3549,8 +3571,8 @@
         nut
       );
     };
-    const toi = (0, import_react14.useRef)(0);
-    (0, import_react14.useLayoutEffect)(() => {
+    const toi = (0, import_react15.useRef)(0);
+    (0, import_react15.useLayoutEffect)(() => {
       var _a2;
       const viec = toi.current;
       toi.current = 0;
@@ -3621,20 +3643,20 @@
   });
 
   // man/luyen-tap/LuyenTap.tsx
-  var import_react17 = __toESM(require_react());
+  var import_react18 = __toESM(require_react());
   var import_app21 = __toESM(require_app());
   var import_chung24 = __toESM(require_chung());
   var import_html14 = __toESM(require_html());
   var import_man18 = __toESM(require_man());
 
   // man/luyen-tap/TheoDang.tsx
-  var import_react16 = __toESM(require_react());
+  var import_react17 = __toESM(require_react());
   var import_app20 = __toESM(require_app());
   var import_chung23 = __toESM(require_chung());
   var import_man17 = __toESM(require_man());
 
   // man/luyen-tap/the-de.tsx
-  var import_react15 = __toESM(require_react());
+  var import_react16 = __toESM(require_react());
   var import_app19 = __toESM(require_app());
   var import_chung22 = __toESM(require_chung());
   var import_html13 = __toESM(require_html());
@@ -3719,11 +3741,11 @@
   var vuaBam = false;
   function TabKho({ loai: loai2, ky, thieu }) {
     const L = TAB[loai2], ds = import_app19.A.testExams(L.de()), ten = import_app19.A.uiTx(L.ten, { kythi: ky });
-    (0, import_react15.useEffect)(() => {
+    (0, import_react16.useEffect)(() => {
       if (ds.length > 1) import_app19.A.datTieuDe(ten);
     }, [ten]);
-    const hang = (0, import_react15.useRef)(null);
-    (0, import_react15.useEffect)(() => {
+    const hang = (0, import_react16.useRef)(null);
+    (0, import_react16.useEffect)(() => {
       var _a, _b;
       if (!vuaBam) return;
       vuaBam = false;
@@ -3803,7 +3825,7 @@
     batGio,
     datGio
   }) {
-    const giu = (0, import_man17.useGiuCho)(), khach2 = !!(import_app20.A.auth && import_app20.A.auth.guest), [N, datN] = (0, import_react16.useState)(nho3[ky] || { mini: false, loc: "all" });
+    const giu = (0, import_man17.useGiuCho)(), khach2 = !!(import_app20.A.auth && import_app20.A.auth.guest), [N, datN] = (0, import_react17.useState)(nho3[ky] || { mini: false, loc: "all" });
     const dat = (x) => datN(nho3[ky] = { ...N, ...x });
     const D = import_app20.A.dangLuyen(ky, N.mini), KN = (ky === "APTIS" ? ["core"] : []).concat(Object.keys(import_app20.A.skillMeta)).filter((k) => D.some((d) => d.kn === k)), loc2 = N.loc !== "all" && KN.includes(N.loc) ? N.loc : "all", ds = D.filter((d) => loc2 === "all" || d.kn === loc2);
     const the = (d) => {
@@ -3875,7 +3897,7 @@
   var dau = (s) => s.split("**").map((x, i) => i % 2 ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: x }, i) : x);
   function LuyenTap({ ky, thieu }) {
     (0, import_man18.useDuLieu)();
-    const giu = (0, import_man18.useGiuCho)(), [loc0, datLoc0] = (0, import_react17.useState)(locCua[ky] || "all"), [mo2, datMo] = (0, import_react17.useState)([]), [gio2, datGio] = (0, import_react17.useState)(docGio);
+    const giu = (0, import_man18.useGiuCho)(), [loc0, datLoc0] = (0, import_react18.useState)(locCua[ky] || "all"), [mo2, datMo] = (0, import_react18.useState)([]), [gio2, datGio] = (0, import_react18.useState)(docGio);
     const datLoc = (k) => datLoc0(locCua[ky] = k);
     const caKy = import_app21.A.PRACTICE.filter((x) => import_app21.A.examOf(x) === ky), trich = caKy.some((x) => x._ol), trong = trich ? caKy.filter((x) => !x._ol) : caKy, tam = import_app21.A.deTam(ky), khach2 = !!(import_app21.A.auth && import_app21.A.auth.guest);
     const baiGiao = /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_html14.Html, { h: import_app21.A.mhwCard() }), chonKy = /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(TabKho, { loai: "p", ky, thieu });
@@ -4015,7 +4037,7 @@
   });
 
   // man/luyen-tap/MotDe.tsx
-  var import_react22 = __toESM(require_react());
+  var import_react23 = __toESM(require_react());
   var import_app31 = __toESM(require_app());
   var import_chung30 = __toESM(require_chung());
   var import_html18 = __toESM(require_html());
@@ -4027,12 +4049,12 @@
   var import_man20 = __toESM(require_man());
 
   // man/nen/khung-de.tsx
-  var import_react19 = __toESM(require_react());
+  var import_react20 = __toESM(require_react());
   var import_app23 = __toESM(require_app());
   var import_chung25 = __toESM(require_chung());
 
   // man/nen/may.tsx
-  var import_react18 = __toESM(require_react());
+  var import_react19 = __toESM(require_react());
   var import_react_dom = __toESM(require_react_dom());
   var import_app22 = __toESM(require_app());
   var import_man19 = __toESM(require_man());
@@ -4082,8 +4104,8 @@
     }
   };
   function useMay(M) {
-    const goc = (0, import_react18.useRef)(null), ve3 = (0, import_man19.useDuLieu)();
-    (0, import_react18.useLayoutEffect)(() => {
+    const goc = (0, import_react19.useRef)(null), ve3 = (0, import_man19.useDuLieu)();
+    (0, import_react19.useLayoutEffect)(() => {
       M.gan(goc.current, ve3);
       return () => M.go();
     }, [M, ve3]);
@@ -4102,8 +4124,8 @@
     };
   }
   function useNhip(M, k = "giay") {
-    const f = (0, import_react18.useReducer)((n) => n + 1, 0)[1];
-    (0, import_react18.useLayoutEffect)(() => M.nghe(k, f), [M, k, f]);
+    const f = (0, import_react19.useReducer)((n) => n + 1, 0)[1];
+    (0, import_react19.useLayoutEffect)(() => M.nghe(k, f), [M, k, f]);
   }
   function DongHo({
     M,
@@ -4118,7 +4140,7 @@
     return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { className: [cls, thap && thap(n) ? "low" : ""].filter(Boolean).join(" ") || void 0, id, role, children: import_app22.A.fmt(n) });
   }
   function KhungCau({ h, lan, ...x }) {
-    const ruot = (0, import_react18.useMemo)(() => ({ __html: h }), [h]);
+    const ruot = (0, import_react19.useMemo)(() => ({ __html: h }), [h]);
     return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { ...x, dangerouslySetInnerHTML: ruot }, lan);
   }
 
@@ -4357,8 +4379,8 @@
     ] });
   }
   function useCauNay() {
-    const [q, dat] = (0, import_react19.useState)(import_app23.A.rl.nay || null);
-    (0, import_react19.useLayoutEffect)(() => {
+    const [q, dat] = (0, import_react20.useState)(import_app23.A.rl.nay || null);
+    (0, import_react20.useLayoutEffect)(() => {
       const f = () => dat(import_app23.A.rl.nay || null);
       f();
       document.addEventListener("rl-cau", f);
@@ -4636,7 +4658,7 @@
   var import_html16 = __toESM(require_html());
 
   // man/nen/thanh-ghim.tsx
-  var import_react20 = __toESM(require_react());
+  var import_react21 = __toESM(require_react());
   var import_app25 = __toESM(require_app());
   var import_chung27 = __toESM(require_chung());
   var import_jsx_runtime25 = __toESM(require_jsx_runtime());
@@ -4716,7 +4738,7 @@
     dau: dau2
   }) {
     useNhip(M, "go");
-    const goc = (0, import_react20.useRef)(null), [soat, setSoat] = (0, import_react20.useState)(false), P = phan2(), L = (P[nay] || P[0]).so, het = P.flatMap((p2) => p2.so), nop = het.some((s) => s.dung != null), dem = (ds) => `${cong3(ds, (s) => nop ? s.dung || 0 : s.lam)}/${cong3(ds, y)}`, nhieu = P.length > 1, lat = (d, ten) => /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
+    const goc = (0, import_react21.useRef)(null), [soat, setSoat] = (0, import_react21.useState)(false), P = phan2(), L = (P[nay] || P[0]).so, het = P.flatMap((p2) => p2.so), nop = het.some((s) => s.dung != null), dem = (ds) => `${cong3(ds, (s) => nop ? s.dung || 0 : s.lam)}/${cong3(ds, y)}`, nhieu = P.length > 1, lat = (d, ten) => /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
       "button",
       {
         type: "button",
@@ -4728,11 +4750,11 @@
         children: "…"
       }
     );
-    (0, import_react20.useLayoutEffect)(() => {
+    (0, import_react21.useLayoutEffect)(() => {
       if (import_app25.A.rlTop) import_app25.A.rlTop();
       import_app25.A.rl.soi(true);
     });
-    (0, import_react20.useLayoutEffect)(() => {
+    (0, import_react21.useLayoutEffect)(() => {
       if (!soat) return;
       const ngoai = (e) => {
         if (!goc.current || !goc.current.contains(e.target))
@@ -5612,7 +5634,7 @@
   };
 
   // man/luyen-tap/TongHop.tsx
-  var import_react21 = __toESM(require_react());
+  var import_react22 = __toESM(require_react());
   var import_app29 = __toESM(require_app());
   var import_chung28 = __toESM(require_chung());
   var import_html17 = __toESM(require_html());
@@ -5620,8 +5642,8 @@
   var t5 = import_app29.A.uiTx;
   function Thanh({ H: H2 }) {
     useNhip(H2, "go");
-    const { P, B, at } = H2, day = (0, import_react21.useRef)(null);
-    (0, import_react21.useLayoutEffect)(() => {
+    const { P, B, at } = H2, day = (0, import_react22.useRef)(null);
+    (0, import_react22.useLayoutEffect)(() => {
       const n = day.current, on = n && n.querySelector(".mk-step.on");
       if (on) n.scrollLeft = on.offsetLeft - n.offsetLeft - 40;
     }, [at]);
@@ -6068,7 +6090,7 @@
   }
   function MotDe({ M, phan: phan2 }) {
     const khung = useMay(M);
-    (0, import_react22.useLayoutEffect)(() => import_app31.A.sn.after(khung.ref.current));
+    (0, import_react23.useLayoutEffect)(() => import_app31.A.sn.after(khung.ref.current));
     return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "lesson", ...khung, children: M.started ? /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
       phan2 ? phan2.tren : /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Thanh2, { M }),
       /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(LamBai4, { M, phan: phan2 }, M.lan)
@@ -6459,7 +6481,7 @@
   });
 
   // man/luyen-tap/SoCauSaiDe.tsx
-  var import_react23 = __toESM(require_react());
+  var import_react24 = __toESM(require_react());
   var import_app33 = __toESM(require_app());
   var import_chung32 = __toESM(require_chung());
   var import_html20 = __toESM(require_html());
@@ -6549,8 +6571,8 @@
   var ma = (V, r, viec) => (viec ? viec + "|" : "") + V.b + "|" + r.k;
   var NutKiemTra2 = ({ ma: ma2, co, bam }) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { className: "btn btn-sm " + (co ? "b-g" : "b-x"), "data-wbtry": ma2, disabled: !co, onClick: (e) => bam(e.currentTarget), children: "Kiểm tra" });
   function LamDang({ r, V }) {
-    const qx = import_app33.A.wbook.cauGoc(r), L = V.nho.lam[r.k] = V.nho.lam[r.k] || { v: null, kq: null }, s = L.s = L.s || import_app33.A.qt.fresh(qx), [lan, veCau] = (0, import_react23.useReducer)((n) => n + 1, 0), [, veNut] = (0, import_react23.useReducer)((n) => n + 1, 0), khung = (0, import_react23.useRef)(null), h = (0, import_react23.useMemo)(() => import_app33.A.qt.body(qx, s, { checked: false, qi: "" }), [qx, s, lan]);
-    (0, import_react23.useEffect)(() => () => import_app33.A.qt.stop(), []);
+    const qx = import_app33.A.wbook.cauGoc(r), L = V.nho.lam[r.k] = V.nho.lam[r.k] || { v: null, kq: null }, s = L.s = L.s || import_app33.A.qt.fresh(qx), [lan, veCau] = (0, import_react24.useReducer)((n) => n + 1, 0), [, veNut] = (0, import_react24.useReducer)((n) => n + 1, 0), khung = (0, import_react24.useRef)(null), h = (0, import_react24.useMemo)(() => import_app33.A.qt.body(qx, s, { checked: false, qi: "" }), [qx, s, lan]);
+    (0, import_react24.useEffect)(() => () => import_app33.A.qt.stop(), []);
     return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(
       "div",
       {
@@ -6591,7 +6613,7 @@
     );
   }
   function LamChu({ r, V }) {
-    const o2 = (0, import_react23.useRef)(null), nop = (nut) => {
+    const o2 = (0, import_react24.useRef)(null), nop = (nut) => {
       const go = o2.current.value;
       if (!go.trim()) return import_app33.A.toast("Gõ đáp án trước nhé.");
       const dung = import_app33.A.wbook.dungChu(r, go);
@@ -6731,7 +6753,7 @@
   }
   var docLoc = (b) => ({ src: "all", sk: "all", st: "open", ex: "all", ...JSON.parse(sessionStorage.getItem("itts-wb-" + b) || "{}") });
   function SoCauSaiDe({ b }) {
-    const ve3 = (0, import_man24.useDuLieu)(), giu = (0, import_man24.useGiuCho)(), B = SO[b], kho = import_app33.A.wbook.so(b), kyThi = import_app33.A.wbook.kyThi, [luu, datLuu] = (0, import_react23.useState)(() => docLoc(b)), [nho4] = (0, import_react23.useState)(() => ({ lam: {}, xem: {}, tatCa: false })), f = { ...luu };
+    const ve3 = (0, import_man24.useDuLieu)(), giu = (0, import_man24.useGiuCho)(), B = SO[b], kho = import_app33.A.wbook.so(b), kyThi = import_app33.A.wbook.kyThi, [luu, datLuu] = (0, import_react24.useState)(() => docLoc(b)), [nho4] = (0, import_react24.useState)(() => ({ lam: {}, xem: {}, tatCa: false })), f = { ...luu };
     const goc = Object.keys(kho).map((k) => ({ ...kho[k], k })), kys = [...new Set(goc.map(kyThi))].sort();
     if (f.ex !== "all" && (kys.length < 2 || !kys.includes(f.ex))) f.ex = "all";
     const all = goc.filter((r) => f.ex === "all" || kyThi(r) === f.ex).sort((x, y2) => (x.src_o || 0) - (y2.src_o || 0) || (x.o || 0) - (y2.o || 0)), des = [...new Map(all.map((r) => [r.src, r.src_t || ""])).entries()];
@@ -6865,7 +6887,7 @@
   });
 
   // man/thi-thu/ThiThu.tsx
-  var import_react24 = __toESM(require_react());
+  var import_react25 = __toESM(require_react());
   var import_app34 = __toESM(require_app());
   var import_chung33 = __toESM(require_chung());
   var import_html21 = __toESM(require_html());
@@ -6901,7 +6923,7 @@
   }
   function ThiThu({ ky, thieu }) {
     (0, import_man25.useDuLieu)();
-    const giu = (0, import_man25.useGiuCho)(), [mo2, datMo] = (0, import_react24.useState)([]), tam = import_app34.A.deTam(ky);
+    const giu = (0, import_man25.useGiuCho)(), [mo2, datMo] = (0, import_react25.useState)([]), tam = import_app34.A.deTam(ky);
     const ds = import_app34.A.MOCKS.filter((T2) => import_app34.A.examOf(T2) === ky), olms = ds.filter((T2) => T2.src === "olms"), giuDe = olms.filter(import_app34.A.deGiu), conDe = olms.filter((T2) => !import_app34.A.deGiu(T2)), G = import_app34.A.testGroups(
       ds.filter((T2) => T2.src !== "olms"),
       ky
@@ -9250,7 +9272,7 @@
   });
 
   // man/hoi-mentor/HoiMentor.tsx
-  var import_react31 = __toESM(require_react());
+  var import_react32 = __toESM(require_react());
   var import_app52 = __toESM(require_app());
   var import_chung55 = __toESM(require_chung());
   var import_html29 = __toESM(require_html());
@@ -9258,10 +9280,10 @@
   var import_man29 = __toESM(require_man());
 
   // node_modules/react-icons/lib/iconBase.mjs
-  var import_react26 = __toESM(require_react(), 1);
+  var import_react27 = __toESM(require_react(), 1);
 
   // node_modules/react-icons/lib/iconContext.mjs
-  var import_react25 = __toESM(require_react(), 1);
+  var import_react26 = __toESM(require_react(), 1);
   var DefaultContext = {
     color: void 0,
     size: void 0,
@@ -9269,7 +9291,7 @@
     style: void 0,
     attr: void 0
   };
-  var IconContext = import_react25.default.createContext && /* @__PURE__ */ import_react25.default.createContext(DefaultContext);
+  var IconContext = import_react26.default.createContext && /* @__PURE__ */ import_react26.default.createContext(DefaultContext);
 
   // node_modules/react-icons/lib/iconBase.mjs
   var _excluded = ["attr", "size", "title"];
@@ -9339,12 +9361,12 @@
     return ("string" === r ? String : Number)(t9);
   }
   function Tree2Element(tree) {
-    return tree && tree.map((node, i) => /* @__PURE__ */ import_react26.default.createElement(node.tag, _objectSpread({
+    return tree && tree.map((node, i) => /* @__PURE__ */ import_react27.default.createElement(node.tag, _objectSpread({
       key: i
     }, node.attr), Tree2Element(node.child)));
   }
   function GenIcon(data) {
-    return (props) => /* @__PURE__ */ import_react26.default.createElement(IconBase, _extends({
+    return (props) => /* @__PURE__ */ import_react27.default.createElement(IconBase, _extends({
       attr: _objectSpread({}, data.attr)
     }, props), Tree2Element(data.child));
   }
@@ -9355,7 +9377,7 @@
       var className;
       if (conf.className) className = conf.className;
       if (props.className) className = (className ? className + " " : "") + props.className;
-      return /* @__PURE__ */ import_react26.default.createElement("svg", _extends({
+      return /* @__PURE__ */ import_react27.default.createElement("svg", _extends({
         stroke: "currentColor",
         fill: "currentColor",
         strokeWidth: "0"
@@ -9367,9 +9389,9 @@
         height: computedSize,
         width: computedSize,
         xmlns: "http://www.w3.org/2000/svg"
-      }), title && /* @__PURE__ */ import_react26.default.createElement("title", null, title), props.children);
+      }), title && /* @__PURE__ */ import_react27.default.createElement("title", null, title), props.children);
     };
-    return IconContext !== void 0 ? /* @__PURE__ */ import_react26.default.createElement(IconContext.Consumer, null, (conf) => elem(conf)) : elem(DefaultContext);
+    return IconContext !== void 0 ? /* @__PURE__ */ import_react27.default.createElement(IconContext.Consumer, null, (conf) => elem(conf)) : elem(DefaultContext);
   }
 
   // node_modules/react-icons/fc/index.mjs
@@ -9395,7 +9417,7 @@
   var import_man27 = __toESM(require_man());
 
   // man/hoi-mentor/chung.tsx
-  var import_react27 = __toESM(require_react());
+  var import_react28 = __toESM(require_react());
   var import_app43 = __toESM(require_app());
   var import_chung39 = __toESM(require_chung());
   var import_jsx_runtime38 = __toESM(require_jsx_runtime());
@@ -9425,8 +9447,8 @@
   var sapHet = (e) => Q.turnLeft(e) <= (C().warnMins || 1) * 6e4;
   var coKyNang2 = (e) => !!e.skill && e.skill !== T("skillAny");
   function useMoiGiay() {
-    const ve3 = (0, import_react27.useReducer)((n) => n + 1, 0)[1];
-    (0, import_react27.useEffect)(() => Q.moiGiay(() => ve3()), []);
+    const ve3 = (0, import_react28.useReducer)((n) => n + 1, 0)[1];
+    (0, import_react28.useEffect)(() => Q.moiGiay(() => ve3()), []);
   }
   var DsTep = ({ ds }) => ds && ds.length ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { className: "mq-files flex flex-wrap gap-1.5", children: ds.map((f, i) => /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("span", { className: "mq-file", children: [
     /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(import_chung39.Icon, { ve: "clip", s: 13 }),
@@ -9601,13 +9623,13 @@
   }
 
   // man/hoi-mentor/LichSu.tsx
-  var import_react29 = __toESM(require_react());
+  var import_react30 = __toESM(require_react());
   var import_app47 = __toESM(require_app());
   var import_chung46 = __toESM(require_chung());
   var import_html27 = __toESM(require_html());
 
   // man/hoi-mentor/TrongPhong.tsx
-  var import_react28 = __toESM(require_react());
+  var import_react29 = __toESM(require_react());
   var import_app46 = __toESM(require_app());
   var import_chung44 = __toESM(require_chung());
   var import_html26 = __toESM(require_html());
@@ -9821,8 +9843,8 @@
     /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(DsTep, { ds: e.files })
   ] });
   function OGhiChu({ e }) {
-    const [go, dat] = (0, import_react28.useState)(null), ve3 = (0, import_react28.useReducer)((n) => n + 1, 0)[1];
-    (0, import_react28.useEffect)(() => ngheGhiChu(ve3), []);
+    const [go, dat] = (0, import_react29.useState)(null), ve3 = (0, import_react29.useReducer)((n) => n + 1, 0)[1];
+    (0, import_react29.useEffect)(() => ngheGhiChu(ve3), []);
     const st = trangThaiGhiChu(e.id);
     return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("label", { className: "vh", htmlFor: "mq-mynote", children: T("tlNote") }),
@@ -9846,8 +9868,8 @@
   }
   var NHO2 = {};
   function CongCu({ e }) {
-    const ve3 = (0, import_react28.useReducer)((n2) => n2 + 1, 0)[1], G = NHO2[e.id] = NHO2[e.id] || { the: Q.noQ(e.text) && !(e.files || []).length && !e.ctx ? "n" : "q", xem: 0 }, n = (e.docs || []).length + (e.hw && e.hw.t ? 1 : 0);
-    (0, import_react28.useLayoutEffect)(() => {
+    const ve3 = (0, import_react29.useReducer)((n2) => n2 + 1, 0)[1], G = NHO2[e.id] = NHO2[e.id] || { the: Q.noQ(e.text) && !(e.files || []).length && !e.ctx ? "n" : "q", xem: 0 }, n = (e.docs || []).length + (e.hw && e.hw.t ? 1 : 0);
+    (0, import_react29.useLayoutEffect)(() => {
       if (n > G.xem && G.the === "q" && !G.tuChuyen && !dienThoai()) Object.assign(G, { tuChuyen: true, the: "m" });
       if (G.the === "m" && G.xem !== n) {
         G.xem = n;
@@ -9894,8 +9916,8 @@
     /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("p", { children: T(chu22) })
   ] });
   function KhungZoom({ phong }) {
-    const cho = (0, import_react28.useRef)(null);
-    (0, import_react28.useLayoutEffect)(() => {
+    const cho = (0, import_react29.useRef)(null);
+    (0, import_react29.useLayoutEffect)(() => {
       if (Z.khung && Z.khung.parentNode !== cho.current) cho.current.appendChild(Z.khung);
     });
     return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { id: "mq-zslot", className: "mq-zslot", ref: cho, children: Z.noi ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(DangNoi, { phong, chu: "zConn" }) : Z.choDuyet ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(DangNoi, { phong, chu: "zHeld" }) : null });
@@ -10037,7 +10059,7 @@
     return n <= 0 ? "gToday" : n === 1 ? "gYest" : n < 7 ? "gWeek" : n < 30 ? "gMonth" : "gOld";
   };
   function LichSu2({ m, d, loc: loc2, doiLoc }) {
-    (0, import_react29.useEffect)(() => docLichSu(() => /^#\/hoi-mentor/.test(import_app47.A.loc.hash) && import_app47.A.rerenderView()));
+    (0, import_react30.useEffect)(() => docLichSu(() => /^#\/hoi-mentor/.test(import_app47.A.loc.hash) && import_app47.A.rerenderView()));
     const hoi2 = d.asks.filter((a) => a.me).map((a) => ({ t: a.at, k: "a" + a.id, ve: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(DongHoi, { m, a }) })), daCo2 = /* @__PURE__ */ new Set(), luot2 = d.list.concat(d.hist, luotCu()).filter((e) => {
       if (!e.me || !["done", "skip"].includes(e.status) || daCo2.has(e.id)) return false;
       daCo2.add(e.id);
@@ -10083,7 +10105,7 @@
             cu = g;
             return [
               dau2 ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("li", { className: "mq-hg eyebrow", children: T(g) }, g) : null,
-              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_react29.Fragment, { children: x.ve }, x.k)
+              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_react30.Fragment, { children: x.ve }, x.k)
             ];
           })
         ] }),
@@ -10667,7 +10689,7 @@
   var import_chung53 = __toESM(require_chung());
 
   // man/hoi-mentor/OCauHoi.tsx
-  var import_react30 = __toESM(require_react());
+  var import_react31 = __toESM(require_react());
   var import_app50 = __toESM(require_app());
   var import_chung51 = __toESM(require_chung());
   var import_html28 = __toESM(require_html());
@@ -10707,7 +10729,7 @@
     ] });
   }
   function DongY({ m }) {
-    const [vuaTich, dat] = (0, import_react30.useState)(false), co = Q.consent(), thieu = m.thieuDongY && !co;
+    const [vuaTich, dat] = (0, import_react31.useState)(false), co = Q.consent(), thieu = m.thieuDongY && !co;
     if (co && !vuaTich) return null;
     return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("label", { className: "er-chk mq-consent text-13 text-ink2 mt-0.5 [&_input]:w-4.5 [&_input]:h-4.5 [&_input]:mt-0.25 [&_a]:text-inherit [&_a]:underline" + (thieu ? " er-bad" : ""), children: [
@@ -10737,7 +10759,7 @@
   }
   var DongMic = () => /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_html28.Html, { h: Q.devBox({ tour: "mq-dev", act: (k) => `data-mqa="${{ allow: "devAllow", check: "devCheck", noti: "devNoti" }[k]}"` }) });
   function ODangGo({ m, truc }) {
-    const F2 = m.F, ve3 = (0, import_react30.useReducer)((n) => n + 1, 0)[1];
+    const F2 = m.F, ve3 = (0, import_react31.useReducer)((n) => n + 1, 0)[1];
     return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("div", { className: "field", children: [
       /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("label", { htmlFor: "mq-text", children: T(truc ? "fTextLive" : "fText") }),
       /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(
@@ -11105,7 +11127,7 @@
   // man/hoi-mentor/HoiMentor.tsx
   var import_jsx_runtime45 = __toESM(require_jsx_runtime());
   function DangTai() {
-    const [thu, dat] = (0, import_react31.useState)(false);
+    const [thu, dat] = (0, import_react32.useState)(false);
     return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("section", { className: "card empty mq-load", "data-tour-at": "mq-status", "aria-busy": "true", children: [
       /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_chung55.Be, { mood: "think", s: 72 }),
       Q.offline() ? /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
@@ -11207,9 +11229,9 @@
   }
   function HoiMentor() {
     (0, import_man29.useDuLieu)();
-    const [m] = (0, import_react31.useState)(() => new MayMentor()), [loc2, datLoc] = (0, import_react31.useState)("all"), giuCho = (0, import_man29.useGiuCho)(), [moSan] = (0, import_react31.useState)(() => !dienThoai()), bao2 = (0, import_react31.useRef)(""), d = Q.read(), e = Q.mine(d);
+    const [m] = (0, import_react32.useState)(() => new MayMentor()), [loc2, datLoc] = (0, import_react32.useState)("all"), giuCho = (0, import_man29.useGiuCho)(), [moSan] = (0, import_react32.useState)(() => !dienThoai()), bao2 = (0, import_react32.useRef)(""), d = Q.read(), e = Q.mine(d);
     (0, import_man29.useChan)(e && e.status === "in" ? T("guardIn") : null);
-    (0, import_react31.useEffect)(() => {
+    (0, import_react32.useEffect)(() => {
       guiLaiGhiChu();
       return m.vao();
     }, []);
@@ -11222,9 +11244,9 @@
     const cua = d.asks.filter((a) => a.me), moi2 = cua.filter((a) => a.status === "ans" && !a.seen).length;
     if (moi2) bao2.current = "Ans";
     else if (bao2.current !== "Ans") bao2.current = cua.some(Q.askLate) ? "Late" : "";
-    (0, import_react31.useLayoutEffect)(() => m.daVe(d));
+    (0, import_react32.useLayoutEffect)(() => m.daVe(d));
     const dangTai = Q.loading();
-    (0, import_react31.useEffect)(() => {
+    (0, import_react32.useEffect)(() => {
       if (moi2 && !dangTai) Q.seenAll();
     });
     if (dangTai) return /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(DangTai, {});
@@ -11272,7 +11294,7 @@
   (0, import_man29.dangKy)("mentor", () => ({ title: T("title"), edit: () => "#/khung-gio-mentor", than: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(HoiMentor, {}) }));
 
   // man/bai-hoc/BaiHoc.tsx
-  var import_react36 = __toESM(require_react());
+  var import_react37 = __toESM(require_react());
   var import_app62 = __toESM(require_app());
   var import_man31 = __toESM(require_man());
 
@@ -11350,7 +11372,7 @@
   });
 
   // man/bai-hoc/CauHoi.tsx
-  var import_react33 = __toESM(require_react());
+  var import_react34 = __toESM(require_react());
   var import_app58 = __toESM(require_app());
   var import_chung61 = __toESM(require_chung());
   var import_html32 = __toESM(require_html());
@@ -13078,7 +13100,7 @@
   }
 
   // man/bai-hoc/ThanCau.tsx
-  var import_react32 = __toESM(require_react());
+  var import_react33 = __toESM(require_react());
   var import_app56 = __toESM(require_app());
   var import_chung59 = __toESM(require_chung());
   var import_html30 = __toESM(require_html());
@@ -13097,9 +13119,9 @@
     }
   );
   function ONghe2({ M, q, doc: doc3, ten, children }) {
-    const { G } = M, o2 = (0, import_react32.useRef)(null), file = !children && import_app56.A.qt.isUrl(doc3), loi2 = file ? q.script || "" : doc3, khoa = !children && !G.checked && q.kind !== "speak" && import_app56.A.tts.ok && !G.showScript, hien = children ? !G.hideDlg : G.showScript;
+    const { G } = M, o2 = (0, import_react33.useRef)(null), file = !children && import_app56.A.qt.isUrl(doc3), loi2 = file ? q.script || "" : doc3, khoa = !children && !G.checked && q.kind !== "speak" && import_app56.A.tts.ok && !G.showScript, hien = children ? !G.hideDlg : G.showScript;
     const sau = !G.checked && ["fill", "open", "order"].includes(q.kind) && /nghe (để )?kiểm tra/i.test([q.p, q.s, q.instr].join(" "));
-    (0, import_react32.useLayoutEffect)(() => {
+    (0, import_react33.useLayoutEffect)(() => {
       const n = o2.current;
       if (file && !sau && !n.querySelector(".au-seek")) n.insertAdjacentHTML("beforeend", import_app56.A.tts.seekHTML(doc3));
     }, [file, doc3, sau]);
@@ -13362,8 +13384,8 @@
     /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(TuCham2, { M, q })
   ] });
   function KhungVideo({ M }) {
-    const o2 = (0, import_react32.useRef)(null), [be, doiBe] = (0, import_react32.useReducer)((n) => n + 1, 0);
-    (0, import_react32.useLayoutEffect)(() => {
+    const o2 = (0, import_react33.useRef)(null), [be, doiBe] = (0, import_react33.useReducer)((n) => n + 1, 0);
+    (0, import_react33.useLayoutEffect)(() => {
       M.gan1Video(o2.current);
       window.addEventListener("buddy:change", doiBe);
       return () => {
@@ -13726,7 +13748,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("button", { className: "nav", "data-act": "prev", "aria-label": (0, import_app58.chu)("lsPrevAria", "Câu trước"), disabled: nM === 1, onClick: M.truoc, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(MuiTrai, {}) }),
         /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("button", { className: "nav", "data-act": "next", "aria-label": (0, import_app58.chu)("lsNextAria", "Câu tiếp theo"), onClick: () => M.tiep(), children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_chung61.Icon, { ve: "next" }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_react33.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_react34.Fragment, { children: [
         meoTruoc.length ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Meo, { ds: meo }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "qb", children: [
           dt ? lai : /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "row", style: { alignItems: "flex-start" }, children: [
@@ -13783,12 +13805,12 @@
   }
 
   // man/bai-hoc/CuoiBai.tsx
-  var import_react34 = __toESM(require_react());
+  var import_react35 = __toESM(require_react());
   var import_app59 = __toESM(require_app());
   var import_chung62 = __toESM(require_chung());
   var import_jsx_runtime51 = __toESM(require_jsx_runtime());
   function BaiThayGiao({ M }) {
-    const [h] = (0, import_react34.useState)(() => import_app59.A.hw ? import_app59.A.hw.card(M.S) : "");
+    const [h] = (0, import_react35.useState)(() => import_app59.A.hw ? import_app59.A.hw.card(M.S) : "");
     return h ? /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(KhungCau, { style: { display: "contents" }, lan: 0, h }) : null;
   }
   function ConBaiNop({ M }) {
@@ -13868,7 +13890,7 @@
   }
 
   // man/bai-hoc/HetPhan.tsx
-  var import_react35 = __toESM(require_react());
+  var import_react36 = __toESM(require_react());
   var import_app60 = __toESM(require_app());
   var import_chung63 = __toESM(require_chung());
   var import_jsx_runtime52 = __toESM(require_jsx_runtime());
@@ -13931,7 +13953,7 @@
       const z = Object.values(ps.f1 || {}).reduce((x, y2) => [x[0] + y2[0], x[1] + y2[1]], [0, 0]);
       lanDau = z[1] ? z : [t9.ok, t9.n - chuaLam];
     }
-    (0, import_react35.useLayoutEffect)(() => {
+    (0, import_react36.useLayoutEffect)(() => {
       if ((!moi2 || daCo2) && (!lanDau || ps.first)) return;
       if (moi2 && !daCo2) (st.lsRank = st.lsRank || {})[hang] = ma2;
       if (lanDau && !ps.first) ps.first = lanDau;
@@ -14208,7 +14230,7 @@
   var import_jsx_runtime54 = __toESM(require_jsx_runtime());
   function BaiHoc({ M }) {
     const khung = useMay(M);
-    (0, import_react36.useLayoutEffect)(() => M.sauVe());
+    (0, import_react37.useLayoutEffect)(() => M.sauVe());
     return /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("div", { className: "lesson", ...khung, children: [
       /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(ThanhTren, { M }),
       /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("div", { className: "flex flex-wrap flex-1 max-860:[align-content:flex-start] max-640:[align-content:flex-start]", children: [
@@ -14264,7 +14286,7 @@
   });
 
   // man/tai-tro/TaiTro.tsx
-  var import_react37 = __toESM(require_react());
+  var import_react38 = __toESM(require_react());
   var import_app64 = __toESM(require_app());
   var import_chung65 = __toESM(require_chung());
   var import_html34 = __toESM(require_html());
@@ -14492,7 +14514,7 @@
     ] });
   }
   function SangWeb({ link, k }) {
-    (0, import_react37.useEffect)(() => {
+    (0, import_react38.useEffect)(() => {
       const t9 = setTimeout(() => {
         if (/^#\/[^/]+/.test(import_app64.A.loc.hash)) location.replace(link);
       }, 60);
@@ -14684,7 +14706,7 @@
     return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_html34.Html, { h: F.steps(tx("stMem"), L) });
   }
   function NhapMa({ M }) {
-    const [loi2, datLoi] = (0, import_react37.useState)(""), o2 = (0, import_react37.useRef)(null), sai = loi2 || (M && M.err === "code" ? tx("errCode") : "");
+    const [loi2, datLoi] = (0, import_react38.useState)(""), o2 = (0, import_react38.useRef)(null), sai = loi2 || (M && M.err === "code" ? tx("errCode") : "");
     F.askVh();
     const cu = khach() ? [] : Object.entries(F.mine()).filter(([, m]) => !m.off && !m.paid && m.pct < 100).sort((a, b) => b[1].at - a[1].at).slice(0, 2);
     const gui2 = (e) => {
