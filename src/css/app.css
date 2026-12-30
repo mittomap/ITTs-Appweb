@@ -4019,6 +4019,8 @@ span.vt-cover{display:grid;place-items:center;font-size:56px;background:var(--so
 @media (max-width:900px){.nc{grid-template-columns:minmax(0,1fr)}.nc-anh{display:none}}
 @media (max-width:759px){.vt-table .vt-pic{width:64px;height:64px}.nc-acts .btn{flex:1}.nc-cau{font-size:18px}}
 .nc .audio .meta{flex:1 1 120px}.nc-top{align-items:flex-start;flex-wrap:nowrap}
+/* Chữ viết tay của giáo viên ở phần giới thiệu trang Giáo viên 1-1 (GioiThieuGv.tsx tải phông này khi mở trang) */
+.chu-tay{font-family:'Patrick Hand','Comic Sans MS',cursive;letter-spacing:0}
 /* Mentor và Giáo viên (A.k1Html ở goal-calc.js): .k1-the thẻ trên trang, .k1-hop trong cửa sổ Mua thêm; .k1-ck hai cột Bao gồm, Không bao gồm; .k1-thu dòng gói thử (đang tắt). Web giới thiệu có bản kiểu riêng cùng tên lớp */
 .k1{display:flex;flex-direction:column;gap:18px;min-width:0}
 .k1-h h2,.k1-h h3{margin:0;font-size:22px}.k1-h p{margin:4px 0 0;color:var(--mute);font-size:15px}
@@ -4028,7 +4030,7 @@ span.vt-cover{display:grid;place-items:center;font-size:56px;background:var(--so
 .k1-g button[aria-checked=true]{background:var(--ac);color:#fff}.k1-g button[aria-checked=true] :is(b,small){color:#fff}.k1-g button[aria-checked=true] .k1-ic{background:rgba(255,255,255,.2);color:#fff}
 @media (hover:hover){.k1-g button:hover{background:var(--soft)}.k1-g button[aria-checked=true]:hover{background:var(--ac)}}
 .k1-k{border-radius:16px;background:var(--bg);padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0;scroll-margin-top:84px}.k1-k h3{margin:0;font-size:19px}.k1-k ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.55}
-.k1-p{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;margin-top:auto}.k1-p b{font-size:22px;white-space:nowrap}.k1-p span{color:var(--mute);font-size:14px}.k1-mua{display:flex;flex-direction:column;gap:14px;margin-top:auto}.k1-mua>.btn{width:100%;justify-content:center}.k1-mua>.btn.b-r,.btn.b-r[data-tvhoi],.dlg-shop .dlg-acts .btn.b-r{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--acD)}/* nút Liên hệ tư vấn viên đỏ sẵn, không chờ rê chuột (anh 30/12/2026) */
+.k1-p{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;margin-top:auto}.k1-p b{font-size:22px;white-space:nowrap}.k1-p span{color:var(--mute);font-size:14px}.k1-mua{display:flex;flex-direction:column;gap:14px;margin-top:auto}.k1-mua>.btn{width:100%;justify-content:center}.k1-mua>.btn.b-r,.btn.b-r[data-tvhoi],.btn.b-r[data-xuong-gia],.dlg-shop .dlg-acts .btn.b-r{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--acD)}/* nút Liên hệ tư vấn viên đỏ sẵn, không chờ rê chuột (anh 30/12/2026) */
 .k1-n{margin:0;font-size:13.5px;line-height:1.5;color:var(--mute)}.k1-m{display:flex;flex-direction:column;gap:8px}.k1-m>b{font-size:15px}
 .k1-thu{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.k1 .k1-thu{background:var(--bg);border:0}.k1-thu p{margin:3px 0 0;font-size:14.5px;color:var(--mute)}.k1-thu-r{display:flex;align-items:center;gap:14px;flex:none}.k1-thu-r>b{white-space:nowrap}
 .k1-tab{display:flex;flex-wrap:wrap;gap:10px 14px}.k1-tab:empty{display:none}.k1-can b{font-size:15px}.k1 .sh-mo{padding:0}.k1 .sh-mo .gl-sl{max-width:none}
@@ -4046,6 +4048,7 @@ span.vt-cover{display:grid;place-items:center;font-size:56px;background:var(--so
 /* Trang Học cùng Mentor, Giáo viên 1-1 trên điện thoại: giá và nút bám đáy khung giá nên vừa mở là thấy, dòng giải thích xuống dưới nút */
 @media (max-width:900px) and (min-height:500px){.k1-the .k1-mua{position:sticky;bottom:var(--tabh,0px);z-index:4;gap:8px;margin:0 -16px;padding:10px 16px;background:var(--bg)}.k1-the .k1-k>.k1-n{order:9}}
 @media (max-width:900px) and (max-height:620px){.k1-the .k1-k>h3{display:none}}
+[data-gioi]~[data-the-gia] .k1-the .k1-mua{position:static} /* trang Giáo viên 1-1: phần giới thiệu đã có nút xuống giá bám đáy, thẻ giá không cần nút bám nữa */
 @media (max-width:380px){.k1-the .gl-ticks{font-size:11px;letter-spacing:-.02em}}@media (max-width:340px){.k1-the .gl-ticks{font-size:10px}}
 @media (max-width:480px){.k1-the .k1-tab,.k1-the .k1-r,.k1-the .k1-r .sh-seg{width:100%}.k1-the .k1-r .sh-seg button{flex:1 1 0;min-width:0;padding-left:4px;padding-right:4px;white-space:nowrap}}
 
