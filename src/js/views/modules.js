@@ -4,11 +4,14 @@
   A.MODULE_PRICE = 300000;
   /* Thứ tự module, dùng chung cho menu trái, trang Module, Trang chủ, Học thử, web */
   const THU_TU = ['vocab', 'dict', 'type', 'shadow', 'phrase', 'pic'];
+  /* Biểu tượng từng module, dùng chung cho menu trái, trang Module, Trang chủ, Học thử; màu đi theo A.MODULES[].color */
+  const HINH = { vocab: 'cards', dict: 'headphones', type: 'keyboard', shadow: 'mic', phrase: 'quote', pic: 'image' };
+  A.modHinh = (id) => HINH[id] || 'grid';
   A.modDs = () => { const M = A.MODULES || {}; return THU_TU.concat(Object.keys(M).filter((k) => !THU_TU.includes(k))).map((k) => M[k]).filter(Boolean); };
   /* color, tint: mỗi module một màu, khác nhau và khác màu Luyện tập, Thi thử, Hỏi Mentor, Khóa học ở menu (DISPLAY.navMau) vì cùng đứng ở Trang chủ (docs/10 mục 67) */
   A.MODULES = {
-    vocab: { id: 'vocab', name: 'Bộ sưu tập từ vựng', unit: 'topic', href: '#/module/tu-vung', price: A.MODULE_PRICE, trial: 3, desc: 'Từ vựng theo topic có hình, phiên âm, nghĩa Anh, Việt và câu ví dụ.', menu: true, tips: ['{n} chủ đề xếp theo trình độ từ A1 tới C2', 'Mỗi từ có phiên âm, nghĩa, từ đồng nghĩa và câu ví dụ, hầu hết có hình', 'Bấm dấu cộng để lưu từ vào Sổ tay của bạn'], color: '#0D9488', tint: '#E0F5F2' },
-    type: { id: 'type', name: 'Luyện gõ nhanh', href: '#/module/luyen-go', price: A.MODULE_PRICE, trial: 3, menu: true, desc: 'Bạn nhìn câu mẫu và chép lại, app tính số từ mỗi phút.', tips: ['Gõ sai chữ nào thì chữ đó hiện màu vàng', 'Câu ngắn, đoạn văn và bài viết theo nội dung VSTEP', 'Hợp khi bạn thi trên máy mà gõ còn chậm'], color: '#15803D', tint: '#E6F5EB' },
+    vocab: { id: 'vocab', name: 'Bộ sưu tập từ vựng', unit: 'topic', href: '#/module/tu-vung', price: A.MODULE_PRICE, trial: 3, desc: 'Từ vựng theo topic có hình, phiên âm, nghĩa Anh, Việt và câu ví dụ.', menu: true, tips: ['{n} chủ đề xếp theo trình độ từ A1 tới C2', 'Mỗi từ có phiên âm, nghĩa, từ đồng nghĩa và câu ví dụ, hầu hết có hình', 'Bấm dấu cộng để lưu từ vào Sổ tay của bạn'], color: '#0E7490', tint: '#E0F2F7' },
+    type: { id: 'type', name: 'Luyện gõ nhanh', href: '#/module/luyen-go', price: A.MODULE_PRICE, trial: 3, menu: true, desc: 'Bạn nhìn câu mẫu và chép lại, app tính số từ mỗi phút.', tips: ['Gõ sai chữ nào thì chữ đó hiện màu vàng', 'Câu ngắn, đoạn văn và bài viết theo nội dung VSTEP', 'Hợp khi bạn thi trên máy mà gõ còn chậm'], color: '#4D7C0F', tint: '#EFF6E0' },
     dict: { id: 'dict', name: 'Nghe chép chính tả', href: '#/module/nghe-chep', price: A.MODULE_PRICE, trial: 3, menu: true, desc: 'Bạn nghe từng câu rồi gõ lại, app chỉ ra từ nào nghe sai.', tips: ['{n} bài gồm hội thoại giao tiếp và câu chuyện ngắn, đi từ dễ tới khó', 'Mỗi màn một câu, có bản dịch và từ mới sau khi kiểm tra', 'Chỉnh được tốc độ nghe, bí thì bấm Gợi ý từng từ'], color: '#BE185D', tint: '#FDECF4' },
     pic: { id: 'pic', name: 'Nhìn tranh gõ từ vựng', href: '#/module/nhin-tranh', price: A.MODULE_PRICE, trial: 2, menu: false, desc: 'Bạn nhìn hình và gõ đúng từ tiếng Anh.', tips: ['{n} bài, mỗi bài 8 hình cùng chủ đề', 'Bí thì bấm Gợi ý để mở từng chữ cái, bấm Nghe để nghe giọng máy đọc', 'Hợp khi bạn mới bắt đầu, còn ít từ'], color: '#8A6A00', tint: '#FBF3D6' }
   };
