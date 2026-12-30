@@ -4,7 +4,7 @@
   const { esc, icon } = A, U = (k, v) => A.uiTx(k, v);
   A.dangSoan = () => !!(A.PV || (A.adminMode && A.adminMode())); /* người soạn: xem được cả chặng chưa mở bán */
   /* Chặng có danh sách bài để xem (đã có trong tài khoản, chặng cho xem trước, người soạn); còn lại hiện thông tin chặng và lộ trình bài */
-  const coBai = A.coBai = (c) => A.courseHasLessons(c) && !!(c.owned || A.viaAlt(c.id) || c.content || A.dangSoan());
+  const coBai = A.coBai = (c) => A.courseHasLessons(c) && !!(c.owned || c.content || A.dangSoan() || A.courseAccess(c.id) !== 'none');
   /* Ô trình độ của chặng: ô vuông bo góc, viền chạy theo phần trăm đã học, học xong thì thành dấu tích (vòng tròn là của bài). Dùng ở trang khóa và cột bài màn học */
   A.oChang = (c, nay) => { const p = A.courseAccess(c.id) !== 'none' ? A.courseProgress(c) : 0, xong = p >= 100; return `<span class="o-ch [&.xong>span]:bg-grn [&.xong>span]:text-white${nay ? ' nay' : ''}${xong ? ' xong' : ''}" style="--p:${p}" aria-hidden="true"><span><small>${esc(c.exam)}</small><b>${xong ? icon.check(12) : ''}${esc(String(c.target || '').replace(/\+$/, ''))}</b></span></span>`; }; /* ghi đủ "VSTEP B1" (anh 24/12/2026) */
   /* Các chặng của khóa, từ thấp tới cao. Bản học nhanh (altOf) đứng sau chặng gốc, chỉ hiện khi đã có hoặc đã đủ chương trình. mo: mã chặng vào từ link, luôn có mặt */

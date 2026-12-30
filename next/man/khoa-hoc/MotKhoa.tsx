@@ -1,7 +1,7 @@
 import { NenTroi } from './tranh';
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { A, type KhoaHoc } from '../nen/app';
-import { Icon } from '../nen/chung';
+import { IcMua, Icon } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho, veLai } from '../nen/man';
 import { cua, doiPlan, KhoaLoTrinh, LichHoc } from '../lo-trinh/LoTrinh';
@@ -19,7 +19,7 @@ const t = A.uiTx,
   muot = (): ScrollBehavior => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
 /* Chưa mua, hết hạn: cả khóa, giá theo tháng hoặc Gia hạn */
-function DauCaKhoa({ ex, S, c0 }: { ex: string; S: KhoaHoc[]; c0: KhoaHoc }) {
+function DauCaKhoa({ ex, S, c0, bai }: { bai: number; ex: string; S: KhoaHoc[]; c0: KhoaHoc }) {
   const het = S.filter((c) => A.courseAccess(c.id) === 'exp'),
     P = S.filter((c) => !c.altOf),
     tu = (A.COURSE_INFO[(P[0] || c0).id] || {}).from,
@@ -36,7 +36,7 @@ function DauCaKhoa({ ex, S, c0 }: { ex: string; S: KhoaHoc[]; c0: KhoaHoc }) {
           ) : khach() ? null : (
             <span className="tag t-gray">Chưa mua</span>
           )}
-          <span className="tag t-gray">{t('ckSum', { n: P.length, bai: P.reduce((n, c) => n + A.courseTotalN(c), 0) })}</span>
+          <span className="tag t-gray">{t('ckSum', { n: P.length, bai })}</span>
         </div>
         <h2>
           {t('ckTitle', { kythi: ex })}
@@ -68,7 +68,8 @@ function DauCaKhoa({ ex, S, c0 }: { ex: string; S: KhoaHoc[]; c0: KhoaHoc }) {
 
 /* ---------- Danh sách bài của một chặng ---------- */
 /* Dài thì hiện từ bài ngay trước bài đang học tới 3 bài kế, hai đầu còn lại sau nút Xem đủ. Khách: bài học thử + 2 bài khóa + dòng +N (login.js) */
-function DanhSachBai({ c, du, doiDu, moKhoa }: { c: KhoaHoc; du: boolean; doiDu: (nut: Element) => void; moKhoa: (i: number) => void }) {
+/* thu: đang xem chặng khác chặng đang học, chưa đổi */
+function DanhSachBai({ c, du, doiDu, moKhoa, thu }: { thu: boolean; c: KhoaHoc; du: boolean; doiDu: (nut: Element) => void; moKhoa: (i: number) => void }) {
   const S = A.sessionsOf(c.id),
     UP = A.upcomingOf(c.id),
     G = khach(),
@@ -91,7 +92,7 @@ function DanhSachBai({ c, du, doiDu, moKhoa }: { c: KhoaHoc; du: boolean; doiDu:
     <div className="path">
       {a ? nut(t('ckPrev', { n: a })) : null}
       {(G ? gt.show : S.slice(a, b)).map((s) => (
-        <HangBai key={s.id} s={s} i={S.indexOf(s)} S={S} moKhoa={moKhoa} />
+        <HangBai key={s.id} s={s} i={S.indexOf(s)} S={S} moKhoa={moKhoa} thu={thu} />
       ))}
       {G ? <Html h={A.guestMore(gt.more + UP.length, 'bài học', ` data-checkout="${A.esc(c.id)}"`)} /> : null}
       {con ? nut(t('sesShowAll', { n: S.length + UP.length })) : null}
@@ -411,8 +412,8 @@ export function TrangKhoa({ ex0, mo0, tab0, xem, noi, duoi }: { ex0: string; mo0
         <>
           <Html h={A.cartBtn ? A.cartBtn(c) : ''} />
           <button className="btn btn-sm b-r" data-checkout={c.id}>
-            <Icon ve="cart" s={16} />
-            {' Mua khóa · ' + A.money((A.coursePlans()[0] || {}).price || 0)}
+            <IcMua s={16} />
+            {A.muaOn() ? ' Mua khóa · ' + A.money((A.coursePlans()[0] || {}).price || 0) : ' ' + A.uiTx('tvBtn')}
           </button>
         </>
       );
@@ -530,15 +531,13 @@ export function TrangKhoa({ ex0, mo0, tab0, xem, noi, duoi }: { ex0: string; mo0
       /* bài học thử còn chưa làm của chặng chưa có quyền học */
       thu = con(c) ? null : A.sessionsOf(c.id).find((s) => A.sessionOpen(c.id, s.id) && !A.sessionStats(s).done),
       sai = co && A.mistakes && !khach() ? A.mistakes.total(c.id) : -1,
-      nguon = A.nguonChang ? A.nguonChang(A.gocChang(c)) : '',
       muc = A.stageRange(A.gocChang(c)),
       doDang = !dang && nx && A.courseDoneN(c) > 0;
     return (
       <section className="kc-b card flex flex-col gap-3.5 px-5 pt-4 pb-5 max-640:px-2.5 max-640:pt-3 max-640:pb-3.5" id={'kc-b-' + c.id} data-kcb={c.id}>
         <div className="flex items-center gap-y-2 gap-x-3 flex-wrap">
           <h3 className="m-0 text-18 font-semibold flex-[1_1_260px] min-w-0">
-            {t('btList2', { chang: muc || c.target || '' }) + (G.length && A.tocDoCua(A.gocChang(c), c.id).filter((o) => o.c).length > 1 ? ', ' + tenTocDo(c) : '') + (nguon ? ' ' : '')}
-            <Html h={nguon} />
+            {t('btList2', { chang: muc || c.target || '' }) + (G.length && A.tocDoCua(A.gocChang(c), c.id).filter((o) => o.c).length > 1 ? ', ' + tenTocDo(c) : '')}
           </h3>
           {C && !dang ? <span className="tag t-gray">{t('btPreview')}</span> : null}
           <span className="kc-l flex items-center gap-y-1.5 gap-x-3.5 flex-wrap">
@@ -578,7 +577,7 @@ export function TrangKhoa({ ex0, mo0, tab0, xem, noi, duoi }: { ex0: string; mo0
             ) : null}
           </span>
         </div>
-        {!co || info[c.id] ? <ChiTietChang c={c} du={du} doiDu={doiDu} /> : <DanhSachBai c={c} du={du} doiDu={doiDu} moKhoa={moKhoa} />}
+        {!co || info[c.id] ? <ChiTietChang c={c} du={du} doiDu={doiDu} /> : <DanhSachBai c={c} du={du} doiDu={doiDu} moKhoa={moKhoa} thu={!!C && !dang} />}
       </section>
     );
   };
@@ -586,7 +585,7 @@ export function TrangKhoa({ ex0, mo0, tab0, xem, noi, duoi }: { ex0: string; mo0
     <>
       {!S.some((c) => c.owned) && A.afiNote ? <Html h={A.afiNote(ex)} /> : null}
       {TX.length > 1 ? <TabKhoa X={TX} ex={ex} doi={doiKhoa} /> : null}
-      {hoc ? null : <DauCaKhoa ex={ex} S={S} c0={M || S[0]} />}
+      {hoc ? null : <DauCaKhoa ex={ex} S={S} c0={M || S[0]} bai={G.reduce((n, g) => n + A.courseTotalN(A.findCourse(maCua(g)) || g), 0)} />}
       {banDo}
       {tabs.length > 1 ? (
         <div className="row c-tabs gap-2.5 flex-wrap">

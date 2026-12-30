@@ -4,6 +4,8 @@
 
 Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, giỏ hàng, thanh toán, Trang chủ của khách. Một nơi bán chung cho **mọi** kỳ thi (VSTEP, APTIS, TOEIC).
 
+> **Đang tạm tắt mua trên app (30/12/2026):** `A.PAYMENT.buyOn` tắt thì mọi nút mua thành Liên hệ tư vấn viên. Thêm nút mua mới thì hỏi `A.muaOn()` (React: `chuMua`, `IcMua` ở `next/man/nen/`), tắt thì gọi `A.muaHoi(gói)` ở `views/checkout.js`; màn thay giỏ hàng, thanh toán: `next/man/mua/LienHe.tsx`; chữ thay thế `UI_TEXT.tv_*`. Chi tiết: docs/02 mục "Tạm tắt mua trên app". Test: `node scripts/tat-mua-test.js`.
+
 > **Bán theo đầu ra (lên 22/12/2026):** trang chọn lộ trình theo mục tiêu, tab Theo mục tiêu ở trang Khóa học, bài Kiểm tra đầu vào. Chi tiết, mặc định và lý do: docs/02 mục "Chọn lộ trình theo mục tiêu".
 
 > **Đợt 2 (22/12/2026): bán theo tháng, chuyển khoản QR, bỏ tên khóa khi bán.** Bật `A.GOAL.mOn` (mặc định bật) thì không còn bán Khóa lẻ / Trọn bộ: một gói N tháng (`plan id 'mo:N'`, tên "Gói VSTEP và APTIS N tháng") mở mọi chặng của các kỳ thi trong gói (đợt 3); số tháng mua cộng sau hạn dài nhất đang có. Giá: `A.goalMonthPrice(G, n, exam, goal)` ở `goal-calc.js` (dữ liệu `GOAL.mPrice/mStep/mMaxOff/mMax/mMarks/mStart/mName/mSub`). Trang chọn lộ trình dùng thanh kéo số tháng; Mua thêm gom khóa đã có theo kỳ thi (`examUnits` trong `A.showShop`); tab "Mục tiêu của tôi" ở `#/khoa-hoc` là `TheMucTieu` (`next/man/khoa-hoc/the.tsx`); trang chủ khách thay khối Trọn bộ bằng bảng giá tháng (`moPlans`), ẩn nhóm khóa cấp tốc. Tắt `mOn` thì quay về cách bán cũ (giữ code cho đơn cũ).

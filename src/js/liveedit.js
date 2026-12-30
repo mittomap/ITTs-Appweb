@@ -14,7 +14,7 @@
   const phan = (p, i) => (p[i] === 'parts' && typeof p[i + 1] === 'number' ? '/phan-' + (p[i + 1] + 1) : '');
   const byId = (list, p, url) => { const x = p[0] != null && (A[list] || [])[p[0]]; return x && x.id ? url(x.id) : url(); };
   /* Chữ trên app: đoán màn theo đầu mã của ô; không nằm trong bảng thì mở Trang chủ */
-  const UI_AT = [[/^(gx|g[A-Z]|gt[A-Z]|guest[A-Z]|zalo|zs[A-Z])/, '#/tu-van'], [/^(gf|st[A-Z]|moFit|moTier)/, '#/chon-lo-trinh'], [/^(own|cIndex|tabs?[A-Z]|gCc|shop|cd[A-Z]|bt[A-Z]|exp[A-Z]|dur|map|stage|price|bundle|plExp)/, '#/khoa-hoc'],
+  const UI_AT = [[/^(tvBtn|tvT|tvS|tvPick|tvShopT|tvNone|tvCourses|tvAsk0?|tvEnd)$/, '#/thanh-toan'], [/^tv_/, (k) => A.editRoute('UI_TEXT', [k.slice(3)])], [/^(gx|g[A-Z]|gt[A-Z]|guest[A-Z]|zalo|zs[A-Z])/, '#/tu-van'], [/^(gf|st[A-Z]|moFit|moTier)/, '#/chon-lo-trinh'], [/^(own|cIndex|tabs?[A-Z]|gCc|shop|cd[A-Z]|bt[A-Z]|exp[A-Z]|dur|map|stage|price|bundle|plExp)/, '#/khoa-hoc'],
     [/^(tv|ls[A-Z]|lesson|qx|sn[A-Z]|pt[A-Z]|hw|cuon|au[A-Z])/, () => '#/khoa-hoc/' + MAIN() + '/buoi-1/phan-1'], [/^(wb|sesS|sesN|ck[A-Z])/, () => '#/khoa-hoc/' + MAIN()], [/^(mix|pr[IA]|practice|daily|grp|wkMore|spk|test|rp[A-Z])/, '#/luyen-tap'], [/^(tc|mk)/, '#/thi-thu'],
     [/^(pf|prof|acct|pass|logout|ohShow)/, '#/ho-so'], [/^(prog|wk|odds|po[A-Z]|hzNoScore|hzTry1)/, '#/tien-do'], [/^er[A-Z]/, '#/dang-ky-thi'], [/^mod[A-Z]/, '#/module'], [/^nc[A-Z]/, '#/module/nghe-chep'], [/^vt[A-Z]/, '#/module/tu-vung'], [/^hbHw/, '#/bai-giao'], [/^(cart|inBundle)/, '#/gio-hang'], [/^(co[A-Z]|ord|why|noRefund|swapNote|pgRangeOrders)/, '#/thanh-toan'], [/^cp[A-Z]/, '#/module/luyen-go']];
   A.EDIT_ROUTES = {
@@ -30,7 +30,7 @@
     APP_PLANS: '#/gio-hang', PROMOS: '#/thanh-toan', UPSELL: '#/khoa-hoc', EARLY: '#/', HOMEWORK: '#/khoa-hoc/toeic-450/buoi-1/tu-danh-gia', ASSIST: '#/', CONSULT: '#/khoa-hoc', MENTOR_ROOM: '#/hoi-mentor', MENTOR: '#/hoi-mentor', MENTOR_UNITS: '#/hoi-mentor', TUTOR: '#/khoa-hoc', CAMPS: '#/khoa-hoc',
     MODULE_PRICE: '#/module', MODULE_OFF: '#/module', MODULE_ALL: '#/module', MAIN_COURSE: '#/', BUDDIES: '#/ho-so/ban-dong-hanh', BUBBLES: '#/',
     EXAM_REG: '#/dang-ky-thi/moi', REG_PURPOSES: '#/dang-ky-thi/moi', RULES: '#/tien-do', DISPLAY: '#/ho-so', PAYMENT: '#/thanh-toan',
-    LESSON_RANKS: () => '#/khoa-hoc/' + MAIN(), COURSE_TITLES: '#/ho-so/danh-hieu', UI_TEXT: (p) => { const r = UI_AT.find((x) => x[0].test(p[0] || '')); return !r ? '#/' : typeof r[1] === 'function' ? r[1]() : r[1]; },
+    LESSON_RANKS: () => '#/khoa-hoc/' + MAIN(), COURSE_TITLES: '#/ho-so/danh-hieu', UI_TEXT: (p) => { const r = UI_AT.find((x) => x[0].test(p[0] || '')); return !r ? '#/' : typeof r[1] === 'function' ? r[1](p[0] || '') : r[1]; },
     TOUR: (p) => { const s = p[0] != null && (A.TOUR || [])[p[0]], g = s && (A.TOUR_PAGES || {})[s.page]; return g ? g.go() : '#/'; }, GUIDEBOOK: '#/so-tay', GUIDEBOOK_BOOKS: '#/so-tay', REPORT_REASONS: '#/luyen-tap', CONTACT: '#/ho-so',
     UI_EDITS: (p, v) => (v && v.at) || '#/'
   };

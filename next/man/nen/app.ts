@@ -786,6 +786,9 @@ export interface AppCu {
     removeAccount(): void;
   };
   UI_TEXT?: Record<string, string>;
+  uiRaw(k: string): string | undefined;
+  muaOn(): boolean;
+  muaHoi(gio?: unknown, ke?: string[]): void;
   uiTx(k: string, v?: Record<string, string | number>): string;
   csTx(t: string): string; /* câu có link chính sách, trả HTML an toàn */
   hoanTx(): string;
@@ -833,7 +836,6 @@ export interface AppCu {
   CHEP: BaiNghe[];
   khoSo(k: 'VTOPICS' | 'CHEP'): number;
   anhNho(u: string, w: number): string;
-  nguonKho?: (k: 'VTOPICS' | 'CHEP', x: Topic | BaiNghe) => string;
   vtopic(id: string): Topic | undefined;
   vocabList(): ChuTu[];
   copyTexts(): BaiChep[];
@@ -879,8 +881,6 @@ export interface AppCu {
   guestMore(n: number, dv: string, attr?: string, ky?: string, trong?: boolean): string;
   guestLockLine(mua: number, ky: string): string;
   notesBtns?: (s: Bai, cls: string) => string;
-  nguonBai?: (khoa: string, s: Bai) => string;
-  nguonChang?: (c: KhoaHoc) => string;
   hw?: {
     onNav?: () => void; /* kết quả chấm về: mục lục màn học vẽ lại mục cuối bài */
     name(s: Bai): string;
@@ -994,7 +994,7 @@ export interface AppCu {
     chang(khoa: string, tu?: string): string;
     cacChang(L: { id: string }[], tu?: string): string;
     tenMuc(khoa: string): string;
-    hoi(R: KetQua, chuDe: string, o?: { ask: string }): void;
+    hoi(R: KetQua, chuDe: string, o?: { ask: string; end?: string }): void;
     giaThang(thang: number, ky: string, dau: string): number;
     de: {
       co(ky: string): boolean;
@@ -1327,7 +1327,6 @@ export interface AppCu {
   testDone(loai: string, id: string): boolean;
   testKinds(k: string[]): string;
   testBest(d: number): string;
-  nguonDe?: (id: string) => string;
   practiceDraft(T: DeLuyen): { n: number; tot: number } | null;
   mixState(T: DeLuyen): { n: number; tot: number; on: boolean };
   mixPart(T: DeLuyen, i: number): DeLuyen;
@@ -1468,7 +1467,9 @@ declare global {
 }
 export const A = window.App;
 /* Chữ sửa được trong admin › Chữ trên app; d: câu dự phòng */
-export const chu = (k: string, d: string) => String((A.UI_TEXT || {})[k] || d);
+export const chu = (k: string, d: string) => String(A.uiRaw(k) || d);
+/* Nút mua: đang bật mua thì chữ mua, tạm tắt thì Liên hệ tư vấn viên (A.muaOn, admin › Bán hàng › Thanh toán) */
+export const chuMua = (mua: string) => (A.muaOn() ? mua : A.uiTx('tvBtn'));
 export const mmss = (s: number) => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 /* Câu đang mở đọc gì (src/js/doc-chon.js) */
 export type DocCau = { kieu: 'chon' | 'sau'; go?: boolean; sau: string; dap(x: unknown): { say: string; nho?: string } | null };

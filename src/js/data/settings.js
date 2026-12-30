@@ -14,7 +14,6 @@
     /* Tên học viên mẫu (anh 17/12/2026: "random theo mỗi máy"): mỗi trình duyệt bốc ngẫu nhiên một tên trong danh sách và giữ cố định trên máy đó (src/js/demo.js A.demoWho), để thử hàng chờ Mentor từ nhiều máy thấy nhiều học viên khác nhau. Bỏ khi chạy thật: docs/04 */
     demoNames: 'Nguyễn Minh Anh, Trần Gia Huy, Lê Thảo Vy, Phạm Quốc Bảo, Võ Ngọc Hân, Đặng Khánh Linh, Hoàng Đức Minh, Bùi Thu Trang, Ngô Tuấn Kiệt, Đỗ Bảo Ngọc, Huỳnh Anh Thư, Phan Nhật Nam',
     selling: false, /* Đang bán thật (admin › Tổng quan › Sẵn sàng mở bán, đọc bằng A.selling()): bỏ nút điền mẫu, tài khoản mẫu, mã giảm 100% */
-    nguonOn: true, /* Nhãn OLMS / Demo cạnh chặng, bài, đề (src/js/nguon.js) để đội mình kiểm nội dung; admin › Sẵn sàng mở bán. Bật Đang bán thật thì nhãn tự ẩn */
     googleOn: false, /* Cho Google hiện app (admin › Tổng quan › Sẵn sàng mở bán). Khác true thì mọi trang có noindex: chặn tới lúc mở bán vì đang giá tạm (23/12/2026). Bản Next đọc bản vừa xuất bản (next/lib/may-chu/google.ts), không cần build lại; bản GitHub Pages luôn chặn */
     /* Trang app được lên Google khi googleOn bật: [tiêu đề, mô tả], sửa ở admin › Sẵn sàng mở bán. CHỈ trang khách mở được, không cần đăng nhập, và KHÔNG trùng ý với web giới thiệu (anh 28/12/2026):
        web giữ từ khóa mua khóa (luyện thi, khóa học, học phí, lộ trình, kiểm tra trình độ), nên Trang chủ khách của app (cũng mời Luyện thi, Tư vấn lộ trình) không lên Google; app giữ từ khóa làm ngay (đề luyện, thi thử, học thử, công cụ luyện). Trang không có ở đây, hoặc để trống tiêu đề, luôn noindex. docs/luong/lien-ket-web.md */
@@ -89,6 +88,9 @@
   /* Thanh toán: tài khoản nhận tiền và các cách thanh toán. id của cách thanh toán là mã hệ thống (bank, momo, zalopay, vnpay), không đổi */
   /* Tài khoản công ty, giám đốc ghi 28/12/2026. Trang Giá và thanh toán trên web lấy tên ngân hàng, số tài khoản từ đây khi đồng bộ */
   A.PAYMENT = {
+    /* buyOn: học viên tự mua, đặt đơn, trả tiền trên app. Anh 30/12/2026: tạm tắt, mọi nút mua thành nút Liên hệ tư vấn viên (mở Zalo kèm gói đang chọn), giỏ hàng và màn thanh toán ẩn đi;
+       mã của các màn đó giữ nguyên, bật lại ở admin › Bán hàng › Thanh toán là chạy như cũ. Đơn đã báo chuyển khoản, biên nhận, voucher 0đ không bị ảnh hưởng. Đọc bằng A.muaOn(); web đọc theo khi đồng bộ */
+    buyOn: false,
     /* bankCode: mã ngân hàng VietQR (MB, VCB, TCB, ACB...). Đủ bankCode + accountNo + máy chủ và qrLive không tắt: QR quét được, đơn vào admin › Đơn chuyển khoản */
     bankName: 'Techcombank', bankCode: 'TCB', accountNo: '200088888', accountName: 'Công ty TNHH Dịch vụ Giáo dục The Tutors', refPrefix: 'TT', qrLive: true,
     methods: [
@@ -453,6 +455,7 @@
     ['hzTryOff', 'Chưa có gói, ngoài giờ trực: dòng phụ ({next} giờ mở lại)', 'Bạn gửi trước, Mentor đọc và trả lời trong app {next}.'],
     ['hanTitle', 'Còn ngày mà gói app hết hạn: tiêu đề ({n} = số ngày)', 'Bạn còn {n} ngày Mentor'],
     ['hanText', 'Còn ngày mà gói app hết hạn: dòng dưới ({han} = hạn dùng ngày Mentor)', 'Gói app của bạn đã hết hạn. Gia hạn app là dùng tiếp được, trong {han} tháng kể từ lúc mua.'],
+    ['hanTextM', 'Còn gói Mentor theo tháng mà gói app hết hạn: dòng dưới', 'Gói app của bạn đã hết hạn. Gia hạn app là dùng tiếp được, tới hết hạn gói Mentor.'],
     ['hanBtn', 'Còn ngày mà gói app hết hạn: nút', 'Gia hạn app'],
     ['hanText0', 'Còn ngày mà chưa từng có gói app: dòng dưới', 'Ngày Mentor dùng cùng gói app. Bạn có gói app là vào phòng được.'],
     ['hanBtn0', 'Còn ngày mà chưa từng có gói app: nút', 'Chọn lộ trình'],
@@ -598,6 +601,9 @@
     ['ctxRight', 'Ngữ cảnh câu hỏi: đáp án đúng', 'đáp án đúng'],
     ['ctxOpen', 'Cổng Mentor, dưới tin hỏi: nút mở đúng câu trong app', 'Mở câu này'],
     ['eQueued', 'Lỗi: đã trong hàng', 'Bạn đang trong hàng chờ rồi.'],
+    ['srvGoi', 'Lỗi: máy chủ kiểm thấy không còn gói Mentor', 'Tài khoản này chưa có gói Mentor hoặc đã dùng hết ngày. Bạn vừa thanh toán thì chờ trung tâm xác nhận đơn nhé.'],
+    ['srvThu', 'Lỗi: đã dùng hết câu hỏi thử miễn phí', 'Bạn đã dùng hết câu hỏi thử. Có gói Mentor thì hỏi tiếp được ngay.'],
+    ['srvTk', 'Lỗi: máy chủ chưa nhận ra tài khoản', 'Máy chủ chưa nhận ra tài khoản này. Bạn đăng xuất, đăng nhập lại rồi gửi lần nữa nhé.'],
     ['lateNo', 'Nhận lượt cuối: báo khi ca trực sắp kết thúc, hàng chờ đã đủ người · {next} = ca kế tiếp', 'Phòng Mentor sắp đóng và hàng chờ đã đủ người. Bạn quay lại {next} nhé, hoặc nhắn câu hỏi cho Mentor ngay bây giờ.'],
     ['lateOk', 'Nhận lượt cuối: báo khi vừa có chỗ trống (người bị từ chối trước được báo trước)', 'Có chỗ trống rồi, bạn vào hàng chờ gặp Mentor được ngay.'],
     ['eFull', 'Lỗi: hàng chờ đầy · {n}', 'Hàng chờ đã đủ {n} người. Bạn thử lại sau ít phút, hoặc nhắn câu hỏi cho Mentor nhé.'],
@@ -755,6 +761,12 @@
   A.UI_EDITS = { text: [], img: [] };
   /* Chữ trên giao diện: lời chào Trang chủ, nhãn gói nên chọn (trang mua, gia hạn) */
   A.UI_TEXT = {
+    /* Đang tắt mua trên app (PAYMENT.buyOn = false): nút liên hệ, màn thay giỏ hàng và thanh toán, tên cửa sổ chọn gói */
+    tvBtn: 'Liên hệ tư vấn viên', tvT: 'Liên hệ tư vấn viên để đăng ký', tvS: 'Bạn nhắn qua Zalo, tư vấn viên hướng dẫn bạn đăng ký và mở khóa học.', tvPick: 'Gói bạn đang chọn', tvShopT: 'Chọn gói', tvNone: 'Bạn chưa chọn gói nào', tvCourses: 'Xem khóa học', tvAsk: 'mình muốn đăng ký {goi}', tvAsk0: 'mình muốn đăng ký học trên app', tvEnd: 'Trung tâm hướng dẫn mình đăng ký nhé.',
+    /* Bản thay cho câu cùng tên (bỏ tv_) khi đang tắt mua */
+    tv_shopMoNoteX: 'Thời hạn mới tính từ ngày trung tâm mở lại gói.', tvVou: 'mình có mã voucher {ma}', tv_buyMo: 'Liên hệ tư vấn viên', tv_gxBuy: 'Liên hệ tư vấn viên', tv_gxBuyKem: 'Liên hệ tư vấn viên', tv_gfBuy: 'Liên hệ tư vấn viên', tv_gtBuy: 'Liên hệ · {gia}', tv_gtBuyWith: 'Liên hệ · {gia}', tv_modBuyWith: 'Liên hệ tư vấn viên', tv_limBuy: 'Thêm gói',
+    tv_gxFeeS: 'Học phí theo tháng. Trả một lần, hết hạn không tự trừ tiền.', tv_cdMonthK: 'Gói {goi}, tính theo tháng', tv_guestLockPaid: 'Mở khi có gói học', tv_guestMorePaid: '+{n} {dv} nữa, mở khi bạn có gói học', tv_modPriceWith: '/ module, cần có khóa', tv_cpLocked: '{n} bài mở khi có module',
+    tv_signupLead: 'Tạo tài khoản miễn phí để lưu tiến độ và hỏi Mentor.', tv_loginLead: 'Bạn đăng nhập để lưu tiến độ và hỏi Mentor.', tv_loginWhy_buy: 'Bạn đăng nhập hoặc tạo tài khoản để lưu lộ trình đang chọn.', tv_tryLockS: 'Các bài sau mở khi bạn có gói học. Bạn thoát dùng thử để tìm lộ trình hợp với mình.', tv_mtNoApp1S: 'Mentor dùng cùng gói app. Tư vấn viên thêm được Mentor cho cùng số tháng.',
     /* Lối đi chung: hộp Trợ giúp, hộp Thêm, Sổ câu sai, Bài thầy giao (views/hub.js) */
     /* Trang chủ, Lộ trình, Luyện nhanh (22/12/2026, người dùng thử) */
     plTight: 'Vừa kịp với {gio} mỗi ngày. Muốn có thêm thời gian ôn trước ngày thi thì học {them}.', kpMkPhan: 'Lần làm gần nhất chưa tới nửa đề nên chưa tính điểm', kpMk0: 'Chưa thi lần nào', offWait: 'Đang mất mạng. Có mạng lại là app tự vào tiếp.', oddsSoBo: 'Ước tính sơ bộ, làm một đề thi thử đủ phần để sát hơn.', oddsEst: 'Đây là ước tính, không phải cam kết.', oddsRe: 'Bé tính lại mỗi khi bạn làm bài.', plSave: 'Lưu lịch học', modPageT: 'Luyện thêm một phần bạn thích', plNoDate: 'Bạn chọn ngày thi nhé', plNoGoal: 'Bạn chọn mục tiêu nhé', plFromAsk: 'Tạm tính theo câu trả lời lúc tư vấn. Có ngày thi thật thì bạn sửa lại.',
@@ -788,7 +800,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     btUndo: 'Hoàn tác', btUndone: 'Đã trả lại như trước khi đổi', btBelow: '{tocdo} cần ít nhất {gio} mỗi ngày, lịch của bạn đang đặt {dat}.', btToStage: 'Đổi sang chặng {chang}', btToSpeed: 'Đổi tốc độ học chặng {chang}',
     btBeginT: 'Bắt đầu từ chặng {chang}', btCompare: 'So sánh', btIf: 'Nếu đổi', btRHours: 'Học mỗi ngày', btRLeft: 'Còn học',
     btRStage: 'Xong chặng khoảng', btRGoal: 'Tới mục tiêu khoảng', btRFrom: 'Vào học từ', btFit: 'Hợp với bạn nếu {ai}.', btFrom: 'Bắt đầu từ Bài {n}: {ten}',
-    btRaise: 'Tốc độ này cần ít nhất {gio} mỗi ngày. Lịch của bạn đang đặt {dat}, chuyển sang thì lịch lên {gio}.', btKept: '{n} bài đã học vẫn được giữ, đổi lại lúc nào cũng được.', btSkipS: 'Bạn sẽ bỏ qua chặng {chang}.', btLift: 'Mục tiêu của bạn lên theo: từ {cu} thành {daura}.', btLate: 'Học xong sau ngày thi khoảng {n}.', btLateDe: 'Học hết bài trước ngày thi, nhưng chưa đủ giờ làm đề thi thử.',
+    btRaise: 'Tốc độ này cần ít nhất {gio} mỗi ngày. Lịch của bạn đang đặt {dat}, chuyển sang thì lịch lên {gio}.', btKept: '{n} bài đã học vẫn được giữ, đổi lại lúc nào cũng được.', btSkipS: 'Bạn sẽ bỏ qua {n} bài chưa học của chặng {chang}.', btPeek: 'Xem bài', btLift: 'Mục tiêu của bạn lên theo: từ {cu} thành {daura}.', btLate: 'Học xong sau ngày thi khoảng {n}.', btLateDe: 'Học hết bài trước ngày thi, nhưng chưa đủ giờ làm đề thi thử.',
     btLateNo: 'Bạn nên chọn tốc độ cần ít giờ hơn, hoặc đổi ngày thi ở thẻ Lịch học.', btTerm: 'Khóa dùng tới ngày {ngay}, học xong cần thêm khoảng {n}.', btSwitch: 'Chuyển sang {chang}', btBegin: 'Học chặng {chang}', btKeep: 'Giữ chặng đang học',
     btKeepS: 'Không đổi', btReview: 'Bạn đã học xong chương trình này, vẫn mở lại bài bên dưới để ôn.', btPace: 'Lịch của bạn: {gio} mỗi ngày, {n} ngày mỗi tuần. Ngày xong chưa tính giờ làm đề', btPaceChg: 'Đổi nhịp học', btTill: 'Khóa dùng tới ngày {ngay}',
     btLichKhac: 'Lịch học đang xếp theo {kythi}', btLichTheo: 'Xếp lịch theo {kythi}', btLichKhacS: 'Lịch học đang xếp theo {kythi}. Xếp lại theo {moi} thì bài đã học vẫn được giữ.', btLichXem: 'Xem lịch {kythi}', btList2: 'Bài học chặng {chang}',
@@ -986,7 +998,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     inBundle: 'Đã gồm trong Trọn bộ',
     bundleInc: 'Gồm các khóa:',
     mkScoreNote: 'Điểm Nghe, Đọc có thể lệch đôi chút so với bảng chính thức. Viết và Nói, bạn tự chấm theo bài mẫu, hoặc học 1 kèm 1 để có người chấm và chữa.',
-    limMtName: 'Mentor theo ngày', limMtUsed: 'Đã dùng {n}/{tong} ngày', limMtNone: 'Chưa mua', limMtNoneSub: 'Gọi video với Mentor, mua theo ngày', ngOlms: 'OLMS', ngDemo: 'Demo', giaTam: 'Giá tạm',
+    limMtName: 'Mentor theo ngày', limMtUsed: 'Đã dùng {n}/{tong} ngày', limMtNone: 'Chưa mua', limMtNoneSub: 'Gọi video với Mentor, mua theo ngày', giaTam: 'Giá tạm',
     /* Mentor theo ngày, tháng, kèm gói app (28/12/2026); mốc tháng không đắt hơn; chiến dịch ưu đãi (ban.js, 23/12/2026) */
     moStar: 'Mốc giảm sâu', mtHow: 'Cách mua Mentor', k1ChamBtn: 'Xem gói Chấm chữa bài', mtDay: 'Theo ngày', mtDayU: 'ngày', mtWeek: 'Theo tuần', mtWeekU: 'tuần', mtMonth: 'Theo tháng', mtMix: 'Theo tuần, tháng', mtMonthU: 'tháng', mtQty: 'Số {dv} hỏi Mentor', mtLeft: 'Bạn đang còn {n} ngày Mentor.',
     mtKemSub: 'Cùng thời hạn với gói app. Ngày nào cũng gọi video hỏi bài được.', mtKemDoi: 'Gói app đổi sang {thang} tháng.', mtKemMoc: 'App kèm Mentor có các mốc {ds} tháng.', mtCap: 'Gói app của bạn còn đủ cho {n} tháng Mentor. Muốn dài hơn thì bạn gia hạn app trước.', mtCap0: 'Gói app của bạn còn dưới một tháng nên chỉ mua được Mentor theo ngày. Gia hạn app rồi thì mua được theo tháng.',
@@ -1073,7 +1085,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     { page: 'mock', at: 'wrongbook', title: 'Chữa câu sai', text: 'Các câu sai trong đề thi thử nằm ở đây, có kèm lời giải để bạn làm lại.', mood: 'ok', on: true },
     { page: 'titles', at: 'titles-wear', title: 'Danh hiệu đang đeo', text: 'Danh hiệu bạn chọn sẽ hiện cạnh tên ở Hồ sơ và Trang chủ. Muốn đổi, bạn bấm vào một danh hiệu đã đạt.', mood: 'win', on: true },
     { page: 'titles', at: 'titles-grid', title: 'Mở thêm danh hiệu', text: 'Mỗi thẻ ghi cách mở danh hiệu và bạn còn thiếu bao nhiêu.', mood: 'combo', on: true },
-    { page: 'mentor', at: 'mq-status', title: 'Gói Mentor của bạn', text: 'Ở đầu trang, bạn xem được gói Mentor của mình còn bao nhiêu ngày. Khi cần thêm, bạn bấm Mua thêm.', mood: 'hi', on: true },
+    { page: 'mentor', at: 'mq-status', title: 'Gói Mentor của bạn', text: 'Ở đầu trang, bạn xem được gói Mentor của mình còn bao nhiêu ngày. Khi cần thêm, bạn bấm nút ngay bên cạnh.', mood: 'hi', on: true },
     { page: 'mentor', at: 'mq-rooms', title: 'Phòng Mentor lúc này', text: 'Mỗi thẻ là một phòng, ghi tên Mentor và phải chờ khoảng bao lâu. Xếp hàng xong bạn cứ học tiếp, tới lượt app sẽ gọi.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-main', title: 'Ghi câu hỏi rồi xếp hàng', text: 'Chọn phòng rồi bấm Xếp hàng, tới lượt app đổ chuông gọi bạn. Chưa có phòng nào mở thì bấm Nhắn câu hỏi.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-dev', title: 'Cho phép mic, camera trước', text: 'Bấm Cho phép để app dùng mic, camera và báo khi tới lượt. Có dấu tích xanh là được.', mood: 'think', on: true },
@@ -1152,6 +1164,10 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
   A.passPct = () => Math.max(0, Math.min(100, A.rule('unlockPct')));
   A.pass = () => A.passPct() / 100;
   A.payInfo = () => Object.assign({}, DEF.PAYMENT, A.PAYMENT || {});
+  /* Học viên có tự mua trên app được không (PAYMENT.buyOn). window.ITTS_MUA_THU chỉ dành cho trình duyệt tự động: bộ kiểm vẫn thử được luồng mua khi đang tắt */
+  A.muaOn = () => A.payInfo().buyOn !== false || !!(typeof navigator !== 'undefined' && navigator.webdriver && window.ITTS_MUA_THU);
+  /* Chữ trên app: đang tắt mua thì câu nào có bản 'tv_<khóa>' dùng bản đó (admin › Chữ trên app, nhóm Khi tắt mua trên app). Mọi chỗ đọc UI_TEXT cho nút, câu về mua đi qua đây */
+  A.uiRaw = (k) => { const T = A.UI_TEXT || {}; return !A.muaOn() && T['tv_' + k] ? T['tv_' + k] : T[k]; };
   A.payMethods = () => { const L = (A.payInfo().methods || []).filter((m) => m && m.id && m.on !== false && (!A.selling() || m.id === 'bank')); /* bán thật: chỉ chuyển khoản QR là thu tiền thật, cổng khác chưa nối */ if (!L.length && A.selling()) return DEF.PAYMENT.methods.filter((m) => m.id === 'bank'); return L.length ? L : DEF.PAYMENT.methods; };
   A.contact = () => A.CONTACT || {};
   A.lessonRank = (r) => { const L = (A.LESSON_RANKS || []).filter((x) => x && x.title).slice().sort((a, b) => num(b.min, 0) - num(a.min, 0)); return L.find((x) => r * 100 >= num(x.min, 0)) || L[L.length - 1] || { title: 'Hoàn thành', desc: '' }; };

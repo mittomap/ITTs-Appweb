@@ -10,21 +10,10 @@ const t = A.uiTx,
 const phutCoDinh = (c?: KhoaHoc) => !!(c && +(c.mins || 0)); /* khóa ghi cố định thời lượng bài thì hàng bài không ghi số phút khác */
 
 /* i: thứ tự trong S; moKhoa: bấm bài chưa tới lượt */
-export function HangBai({ s, i, S, moKhoa }: { s: Bai; i: number; S: Bai[]; moKhoa: (i: number) => void }) {
+export function HangBai({ s, i, S, moKhoa, thu }: { thu?: boolean; s: Bai; i: number; S: Bai[]; moKhoa: (i: number) => void }) {
   const cid = A.courseOfSession(s.id),
-    c = A.findCourse(cid),
-    nguon = A.nguonBai ? A.nguonBai(cid, s) : ''; /* nhãn OLMS / Demo cho đội kiểm nội dung (nguon.js) */
-  const so = (
-    <>
-      {'Bài ' + s.no}
-      {nguon ? (
-        <>
-          {' '}
-          <Html h={nguon} />
-        </>
-      ) : null}
-    </>
-  );
+    c = A.findCourse(cid);
+  const so = 'Bài ' + s.no;
   /* Bài chưa mở theo gói (khách, tài khoản chưa mua, khóa hết hạn): ổ khóa chung (login.js), bấm là sang đơn mua khóa */
   if (!A.sessionOpen(cid, s.id))
     return (
@@ -67,7 +56,7 @@ export function HangBai({ s, i, S, moKhoa }: { s: Bai; i: number; S: Bai[]; moKh
   /* học xong mà còn bài chưa nộp: nói ngay ở danh sách, không để dấu tích xanh che mất */
   const H = A.hw && mo && (st.done || st.doneN >= st.total) ? A.hw.nav(s) : null,
     nx = A.nextSession(cid),
-    keTiep = mo && !st.done && !st.started && !!nx && nx.id === s.id; /* bài nên học tiếp: nhãn riêng để tìm thấy ngay trong danh sách dài */
+    keTiep = !thu && mo && !st.done && !st.started && !!nx && nx.id === s.id; /* bài nên học tiếp: nhãn riêng để tìm thấy ngay trong danh sách dài */
   const ruot = (
     <>
       <span className={'pring ' + tt} style={kieu({ '--p': mo ? st.prog : 0 })}>
@@ -83,10 +72,9 @@ export function HangBai({ s, i, S, moKhoa }: { s: Bai; i: number; S: Bai[]; moKh
       </span>
       <div className="tx">
         <span className="k">
-          {nguon ? so : null}
-          {(nguon ? '' : 'Bài ' + s.no) + (phutCoDinh(c) ? '' : ` · khoảng ${A.sesOwnMins(s)} phút`) + ' · ' + (s.parts.length ? s.parts.length + ' phần' : st.total + ' hoạt động')}
+          {so + (phutCoDinh(c) ? '' : ` · khoảng ${A.sesOwnMins(s)} phút`) + ' · ' + (s.parts.length ? s.parts.length + ' phần' : st.total + ' hoạt động')}
         </span>
-        {keTiep ? <span className="tag t-red sess-now ml-2 self-start">{t('sesNext')}</span> : null}
+        {keTiep ? <span className="tag t-red sess-now self-start">{t('sesNext')}</span> : null}
         <b>{s.title}</b>
         <small>
           {(s.focus || []).map((f, k) => (
@@ -125,8 +113,8 @@ export function HangBai({ s, i, S, moKhoa }: { s: Bai; i: number; S: Bai[]; moKh
       )}
       <div className="sess-side absolute right-5 top-[50%] [transform:translateY(-50%)] flex flex-col items-stretch gap-2 w-37.5 max-640:top-auto max-640:bottom-3.5 max-640:[transform:none] max-640:left-5 max-640:right-5 max-640:w-auto max-640:flex-row max-640:items-center max-640:flex-wrap">
         {mo ? (
-          <a className={`btn btn-sm ${tt === 'new' ? 'b-r' : 'b-o'}`} href={A.url.lesson(s.id)} tabIndex={-1}>
-            {tt === 'new' ? 'Bắt đầu' : tt === 'passed' || tt === 'done' ? 'Ôn lại' : 'Học tiếp'}
+          <a className={`btn btn-sm ${tt === 'new' && !thu ? 'b-r' : 'b-o'}`} href={A.url.lesson(s.id)} tabIndex={-1}>
+            {tt === 'new' ? (thu ? t('btPeek') : 'Bắt đầu') : tt === 'passed' || tt === 'done' ? 'Ôn lại' : 'Học tiếp'}
           </a>
         ) : (
           <button className="btn btn-sm b-o" data-locked={i} tabIndex={-1} onClick={() => moKhoa(i)}>

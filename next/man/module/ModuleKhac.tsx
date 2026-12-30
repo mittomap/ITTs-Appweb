@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { A, chu, type MaModule } from '../nen/app';
-import { Icon, kieu, linkKhoa, MoDau } from '../nen/chung';
+import { A, chu, chuMua, type MaModule } from '../nen/app';
+import { IcMua, Icon, kieu, linkKhoa, MoDau } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu } from '../nen/man';
 
@@ -72,9 +72,9 @@ function The({ id, so, hinh, nhan, thu }: { id: MaModule; so: number; hinh: stri
               {co ? 'Vào học' : 'Dùng thử'}
             </a>
             {!co ? (
-              <button className="btn b-o" data-buymod={id}>
-                <Icon ve="cart" s={16} />
-                {' Mua'}
+              <button className={A.muaOn() ? 'btn b-o' : 'btn b-o flex-1 px-3'} data-buymod={id}>
+                <IcMua s={16} />
+                {' ' + chuMua('Mua')}
               </button>
             ) : con ? null : tung ? (
               <button className="btn b-r" data-renew="">

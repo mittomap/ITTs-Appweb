@@ -5,6 +5,10 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 ## 30/12/2026
 
 - [app][web] **Trang Khóa học mới, gộp Lộ trình** (Team academic chọn): bậc thang chặng, xem trước và so sánh rồi mới đổi, có Hoàn tác; mỗi tốc độ ghi số giờ tối thiểu mỗi ngày (1 / 1,5 / 2 giờ, chờ chốt); thêm màu, tranh, làm lại phần thông tin chặng. Menu bỏ mục Lộ trình. docs/02 mục "Trang Khóa học: chặng, tốc độ, lịch học trên một trang".
+- [app] **Mentor theo tháng cũng phải đang có app** (Team academic chốt): trước đây gói tháng vẫn vào phòng được khi app hết hạn. docs/luong/hoi-mentor.md.
+- [app] **Hàng chờ Hỏi Mentor chuyển sang TypeScript** (Team academic yêu cầu): `mentorq.js`, `views/mentor.js` và phần Mentor của `admin.js` thành 24 file nhỏ ở `next/man/mentor/`, máy tự gói ra file nạp như cũ; cách dùng không đổi. docs/luong/hoi-mentor.md mục Mã hàng chờ.
+- [app] **Máy chủ tự kiểm gói Mentor** khi đã bật Đang bán thật, cả bản Google Sheet và bản Next.js; database lên phiên bản 19. docs/luong/hoi-mentor.md.
+- [app] **Đổi chặng, tốc độ chỗ nào cũng hiện bài; bỏ nhãn OLMS, Demo** (Team academic báo trang khóa Cấp tốc): demo và quản trị thiếu quyền ở 6 khóa Cấp tốc, đã sửa; ô tốc độ đang mở có nền màu; nhãn OLMS, Demo gỡ khỏi app, admin. Bài kiểm mới `doi-chang-test.js`. docs/02 mục Trang khóa, docs/06, docs/10 mục 59.
 - [app][web] **Rà bản đồ tri thức và liên kết trong docs** (Team academic yêu cầu): sửa các chỗ còn tả kiểu cũ (kiến trúc hai bản, html không còn trong git, VSTEP Cấp tốc đã đủ bài, database phiên bản 18 đã chạy thật, Mentor theo tuần đã tắt); `so-do-test.js` hai repo bắt thêm link chết và "docs/NN mục X" trỏ tới mục không còn.
 - [app] Menu trái: bỏ mục Tất cả module, bấm Module khác là vào trang Module và mở các mục con. docs/02.
 - [app] **Đồng bộ lên app.thetutors.edu.vn** (Team academic yêu cầu): database tự chuyển bài VSTEP sang mã khóa mới, thêm bài mới, dọn 103 mục cũ, cùng 88 bài APTIS sót từ các lần nạp trước (làm APTIS Bình thường hiện 60 bài thay vì 36). docs/04 mục 14a, 14g.

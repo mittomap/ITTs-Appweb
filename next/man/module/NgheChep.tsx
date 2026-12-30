@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { A, chu, mmss, type BaiNghe, type ChepDo } from '../nen/app';
-import { AnhKho, Be, DauTrang, Icon, KhungModule, NhanKho, NhanKhoa, TocDoDoc } from '../nen/chung';
+import { AnhKho, Be, DauTrang, Icon, KhungModule, NhanKhoa, TocDoDoc } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, di, tinhNgayHoc, useDuLieu, useGiuCho } from '../nen/man';
 
@@ -202,7 +202,6 @@ function TheBai({ x }: { x: BaiNghe }) {
           ) : (
             <span className="tag t-gray">{`${n} câu`}</span>
           )}
-          <NhanKho k="CHEP" x={x} />
         </div>
       </div>
     </a>
@@ -368,7 +367,6 @@ function LamBai({ x }: { x: BaiNghe }) {
           <div>
             <div className="eyebrow">
               {tenLoai(x) + ' '}
-              <NhanKho k="CHEP" x={x} />
             </div>
             <h2 className="nc-t">{x.title}</h2>
           </div>

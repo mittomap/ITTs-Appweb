@@ -60,6 +60,6 @@ export async function ghiKho(c: Db, ten: Iterable<string>, K: Map<string, string
 export const ghiDem = (c: Db, D: Map<string, string>, doiDem: Map<string, number>) => c.query("insert into mentor_rooms (code, zoom_cache) values ('*', $1) on conflict (code) do update set zoom_cache = coalesce(mentor_rooms.zoom_cache, '{}') || excluded.zoom_cache",
   [JSON.stringify(Object.fromEntries([...doiDem].map(([k, giay]) => [k, { v: giay ? D.get(k) : '', e: giay ? Date.now() + giay * 1000 : 0 }])))]);
 
-/* Một lần trung tâm cộng bù là một dòng mentor_sessions, status credit. $1 mã, $2 học viên, $3 mã lượt được bù hoặc trống, $4 nội dung, $5 lúc cộng (mili giây) */
-export const CONG_BU = `insert into mentor_sessions (code, session_date, learner_key, status, credited_session_id, data, created_at)
-  select $1, (t at time zone 'Asia/Ho_Chi_Minh')::date, $2, 'credit', (select id from mentor_sessions where code = $3 and status <> 'credit'), $4, t from to_timestamp($5::float8 / 1000) t on conflict (code) do update set data = excluded.data where mentor_sessions.status = 'credit'`;
+/* Một lần trung tâm cộng bù là một dòng mentor_sessions, status credit. $1 mã, $2 học viên, $3 mã lượt được bù hoặc trống, $4 nội dung, $5 lúc cộng (mili giây), $6 id tài khoản hoặc null */
+export const CONG_BU = `insert into mentor_sessions (code, session_date, learner_key, status, credited_session_id, data, created_at, account_id)
+  select $1, (t at time zone 'Asia/Ho_Chi_Minh')::date, $2, 'credit', (select id from mentor_sessions where code = $3 and status <> 'credit'), $4, t, (select id from accounts where id = $6::uuid) from to_timestamp($5::float8 / 1000) t on conflict (code) do update set data = excluded.data where mentor_sessions.status = 'credit'`;

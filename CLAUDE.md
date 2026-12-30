@@ -68,12 +68,14 @@ node scripts/so-cau-test.js                              # khi đụng cách đ�
 node scripts/meo-test.js                                 # khi đụng màn học (next/man/bai-hoc/), mẹo (lộ đáp án), Mini-test, đếm câu, nút Quay lại (dialog.js); smoke-test tự gọi
 node scripts/khuyen-nghi-test.js                         # khi đụng gợi ý tốc độ, số giờ ít nhất, câu chưa kịp (goal-calc.js: R.adv, A.goalSay): quét mọi tổ hợp, so app với web (~30 giây); smoke-test tự gọi
 node scripts/kem1-test.js                                # khi đụng Học 1 kèm 1 (A.TUTOR ở data/ban.js, hàm k1* ở goal-calc.js, kem1.tsx, tab 1 kèm 1): gói, giá, người dạy từng loại khách (~30 giây; ANH=/tmp/kem1 chụp từng ca); smoke-test tự gọi
+node scripts/quyen-mentor-test.js                         # khi đụng gói Mentor (A.mentor), mentor.gs mqQuyen, order.gs, tk.gs, quyen-mentor.ts: ca mẫu, máy chủ và app tính ngày như nhau (~10 giây); smoke-test tự gọi
 node scripts/ban-test.js                                 # khi đụng giá tháng, chiến dịch ưu đãi, gói Mentor, học 1-1, gói chung VSTEP + APTIS (goal-calc.js, ban.js, account.js, checkout.js, afi.js) (~20 giây); smoke-test tự gọi
 node scripts/ca-mau-test.js                               # khi đụng lời khuyên, con số ở phần tư vấn: 20 người thật có đáp án viết sẵn (docs/14 mục 9) (~25 giây; CHU=1 ANH=/tmp/ca in lời khuyên, chụp màn cho người duyệt); smoke-test tự gọi
 node scripts/goi-y-goi-test.js                           # khi đụng lời khuyên chọn gói, số tháng, App kèm Mentor (A.goalAdvise ở goal-calc.js): quét hơn 15.000 tổ hợp, so app với web (~20 giây); smoke-test tự gọi
 node scripts/tu-van-loai-test.js                        # khi đụng Tư vấn, lời khuyên, tốc độ chọn sẵn: 22 loại người dùng (khách, chưa mua, đang học, hết hạn, còn Mentor, TOEIC, đơn chờ...), BANG=1 in bảng app khuyên gì (~20 giây); smoke-test tự gọi
 node scripts/toc-do-test.js                              # khi đụng tốc độ học, chương trình từng tốc độ (toc-do.js, goal-calc.js, bảng ở admin); smoke-test tự gọi (~15 giây)
 node scripts/loai-hv-test.js                             # khi thêm, ẩn khối ở Trang chủ, menu, Hồ sơ, Luyện tập, Thi thử: 20 loại học viên (docs/16) (~45 giây); smoke-test tự gọi
+node scripts/tat-mua-test.js                             # khi thêm nút mua, đụng giỏ hàng, thanh toán, Mua thêm, công tắc A.PAYMENT.buyOn: đang tắt mua thì 11 loại người dùng không thấy nút mua nào (~1 phút); smoke-test tự gọi
 node scripts/kho-de-test.js                              # khi đụng trang Luyện tập, Thi thử, hàng tab ba kỳ thi (LuyenTap.tsx, ThiThu.tsx, the-de.tsx, A.testExams) (~1 phút); smoke-test tự gọi
 node scripts/nhom-viec-test.js                           # khi đổi cách bán, tên gọi, gói Mentor: mở mọi màn của 10 vai (kể cả màn sau khi mua, admin, Cổng Mentor), soi chữ cũ (~30 giây); smoke-test tự gọi
 node scripts/tester-that.js                              # đi trên app, web, máy chủ ĐANG CHẠY THẬT, chỉ đọc (~1 phút); GitHub tự chạy sau mỗi lần đẩy và 7:00 sáng
@@ -81,7 +83,8 @@ node scripts/tin-nhan-test.js                            # khi đụng tin viế
 node scripts/module-test.js                              # khi đụng 7 màn Module khác viết bằng React (next/man/module/, từ vựng, luyện gõ...) (~30 giây); smoke-test tự gọi
 node scripts/man-react-test.js                           # khi đụng Đăng ký thi, Tiến độ, Sổ câu sai, Hồ sơ, Lộ trình, Trang chủ, Khóa học, trang khóa, Luyện tập, Thi thử viết bằng React (next/man/) (~40 giây); smoke-test tự gọi
 node scripts/khoa-test.js                                # khi đụng trang khóa (next/man/khoa-hoc/MotKhoa.tsx, views/khoa.js), cột danh sách bài trong màn học, link tới một chặng (~30 giây); smoke-test tự gọi
-node scripts/nguon-test.js                               # khi sửa tay bài lấy từ OLMS, đụng nhãn OLMS / Demo (nguon.js) (~15 giây); smoke-test tự gọi
+node scripts/doi-chang-test.js                          # khi đụng quyền học, tài khoản demo, quản trị, ô tốc độ, hộp Đổi chặng, thêm chương trình tốc độ: 5 loại tài khoản, 18 chương trình VSTEP, APTIS đều phải hiện bài (~1 phút); smoke-test tự gọi
+node scripts/nguon-test.js                               # khi sửa tay bài lấy từ OLMS, tên bài theo OLMS (data/nguon.js); soi app không còn nhãn OLMS, Demo (~15 giây); smoke-test tự gọi
 node scripts/cao-the-test.js                             # khi đụng khối chặng ở trang Khóa học (next/man/khoa-hoc/Bac.tsx, tranh.tsx): chiều cao tối đa, nút học ngay màn đầu, đủ thành phần (~20 giây); smoke-test tự gọi
 node scripts/da-mua-test.js                              # khi đụng form tư vấn của người đã mua, hạn gói, khối mua thêm ở màn khách (goal-left.js, goal.js, guest.js) (~1 phút); smoke-test tự gọi
 node scripts/kip-test.js                                 # khi đụng kịp / chưa kịp, khả năng đạt (goal-calc.js, plan.js): Tư vấn, Lộ trình, Trang chủ phải nói giống nhau (~20 giây); smoke-test tự gọi
@@ -92,7 +95,7 @@ node scripts/dong-vai.js                                 # đóng vai người t
 node scripts/order-test.js                               # khi đụng chuyển khoản QR (checkout.js, order.gs, admin Đơn chuyển khoản): máy chủ giả + trình duyệt; smoke-test tự gọi
 node scripts/chinh-sach-test.js                          # khi đụng ô đồng ý, hợp đồng, đổi gói, bảo lưu, 3 thiết bị (hop-dong.js, checkout.js, dong-bo.js, tk.gs) (~20 giây, máy chủ giả); smoke-test tự gọi
 node scripts/mentor-e2e.js                               # khi đụng Hỏi Mentor / Cổng Mentor / mentor.gs: học viên + Mentor cùng lúc, máy chủ giả (~8 phút; smoke-test tự gọi khi có đổi phần Mentor, CI chạy riêng)
-node scripts/mentor-noi-test.js                          # khi đụng mentorq.js, mentor.js, mentor.gs: máy chủ chậm, mất mạng thì không được chạy hàng chờ mẫu; phòng Mentor luôn trên câu hỏi cũ (~1 phút); smoke-test tự gọi
+node scripts/mentor-noi-test.js                          # khi đụng next/man/mentor/, mentor.gs: máy chủ chậm, mất mạng thì không được chạy hàng chờ mẫu; phòng Mentor luôn trên câu hỏi cũ (~1 phút); smoke-test tự gọi
 node test/tich-hop/bam-het.cjs                            # bấm mọi kiểu nút, ô ở mọi màn của 7 vai: không lỗi JS, không màn trắng (~8 phút cả bộ, chỉ một vai: thêm tên vai và mt hoặc dt); kiem-nhanh tự gọi
 node test/tich-hop/sua-truc-tiep.cjs                      # khi đụng sửa trực tiếp trên app, thêm bước tour, kéo thả, nhập nhiều câu (~25 giây); kiem-nhanh tự gọi
 node test/tich-hop/don-hang.cjs                           # khi đụng admin Đơn chuyển khoản: thiếu tiền, hủy, hoàn, mở lại (~15 giây); kiem-nhanh tự gọi
@@ -102,7 +105,7 @@ node scripts/olms/hien-thi-test.js                       # khi đụng bài đ�
 
 Bản Next.js (`next/`): sửa `scripts/apps-script/*.gs` thì sửa cả `next/lib/may-chu/`, kiểm bằng `cd next && npm run kiem` (cần Postgres trống; gồm `kiem-bang`, `kiem-api`, `kiem-bai`); đụng trình soạn, kho bài, dạng câu thì thêm `npm run kiem-10-bai`; thêm bảng, cột, trường JSON thì `npm run so-do` (sơ đồ `docs/so-do-database/`). Đụng công thức, chấm bài, giá, hạn, mã hóa thì `npm run kiem-don-vi` (~20 giây, `test/don-vi/`), đụng máy chủ thì `npm run kiem-tich-hop` (`test/tich-hop/`). Lệnh: docs/luong/next-postgres.md.
 
-Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.html`, `mentor.html`, `404.html`, các thư mục trang tĩnh (`luyen-tap/`, `admin/`...) do máy dựng, không vào git; `version.json`, `dist/`, `huong-dan/`, `src/js/data/guidebook-shots.js`, `src/man-dau.json`, `src/js/man-react.js`, `src/js/man-sau.js`, `src/js/react-nen.js`, `src/admin/man-qt.js`, `src/css/tien-ich.css`, `src/admin/tien-ich-qt.css` (lớp Tailwind) (gói từ `next/man/`, các màn viết bằng React: docs/luong/next-postgres.md) là file SINH RA, không sửa tay.
+Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.html`, `mentor.html`, `404.html`, các thư mục trang tĩnh (`luyen-tap/`, `admin/`...) do máy dựng, không vào git; `version.json`, `dist/`, `huong-dan/`, `src/js/data/guidebook-shots.js`, `src/man-dau.json`, `src/js/man-react.js`, `src/js/man-sau.js`, `src/js/react-nen.js`, `src/admin/man-qt.js`, `src/js/mentorq.js`, `src/js/views/mentor.js`, `src/admin/mentor-qt.js`, `src/css/tien-ich.css`, `src/admin/tien-ich-qt.css` (lớp Tailwind) (gói từ `next/man/`, các màn viết bằng React: docs/luong/next-postgres.md) là file SINH RA, không sửa tay.
 
 ## Đẩy code (bắt buộc, theo quy trình của anh)
 

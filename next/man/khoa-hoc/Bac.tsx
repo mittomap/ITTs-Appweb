@@ -101,7 +101,7 @@ export function BacChang({ T, maCua, bam }: { T: TinhTrang; maCua: (g: KhoaHoc) 
                         : bai;
         const nen = thu
             ? 'bg-ink text-white [border-color:var(--ink)]'
-            : dang || (chon && !hoc)
+            : dang /* nền cam nhạt chỉ có nghĩa đang học (docs/10 mục 59) */
               ? 'bg-acT text-ink border-transparent'
               : nenBac(i) + ' text-ink border-transparent can-hover:hover:[filter:brightness(.97)]',
           mo2 = thu ? 'text-white' : 'text-mute',
@@ -196,7 +196,7 @@ function BaTocDo({ T, M, bam }: { T: TinhTrang; M: KhoaHoc; bam: (cid: string, n
               onClick={(e) => bam(c.id, e.currentTarget)}
               className={
                 'bt-o min-w-0 [font:inherit] text-left cursor-pointer border rounded-14 px-3.5 py-3 flex flex-col items-start gap-0.75 max-640:px-3 max-640:py-2.5 ' +
-                (den ? 'bg-ink text-white [border-color:var(--ink)]' : dang || chon ? 'bg-acT text-ink border-transparent' : 'bg-card text-ink border-line2 can-hover:hover:bg-soft')
+                (den ? 'bg-ink text-white [border-color:var(--ink)]' : dang ? 'bg-acT text-ink border-transparent' : chon ? 'bg-bluT text-ink border-transparent' : 'bg-card text-ink border-line2 can-hover:hover:bg-soft')
               }
             >
               <span className="flex flex-wrap items-center gap-y-1 gap-x-2 max-640:w-full">
@@ -350,6 +350,7 @@ export function ChiTiet({
       cu = !!C && A.gocChang(C) === g,
       iC = C ? G.indexOf(A.gocChang(C)) : -1,
       boQua = C && !cu && k > iC ? G.slice(iC, k).filter((x) => con(x) && !A.tocDoCua(x).some((o) => o.c && xongHet(o.c))) : [],
+      chay = (x: KhoaHoc) => (A.gocChang(C!) === x ? C! : A.theoTocDo(x, A.speedOf(C!))),
       nut = hocDuoc ? (
         <div className="flex gap-3 flex-wrap max-640:sticky max-640:bottom-17 max-640:z-2 max-640:flex-nowrap max-640:gap-2 max-640:bg-soft2 max-640:py-2 max-640:[&_.btn]:px-3 max-640:[&_.btn]:text-[14.5px] max-640:[&_.btn]:whitespace-normal max-640:[&_.btn]:leading-[1.25]">
           <button type="button" className="btn b-r max-640:flex-1" data-ckpick={mo} onClick={() => chuyen(M)}>
@@ -378,6 +379,12 @@ export function ChiTiet({
         <h3 className="m-0 text-18 font-semibold">
           {Y ? t(cu ? 'btToSpeed' : 'btToStage', { chang }) : hoi && hocDuoc ? t('btBeginT', { chang }) : t('ownStage', { chang })}
         </h3>
+        {hocDuoc && boQua.length ? (
+          <p className="m-0 flex gap-2 items-start text-15 text-amb bg-ambT px-3 py-2.5 rounded-12" data-btbo="">
+            <Icon ve="info" s={18} />
+            <span>{t('btSkipS', { chang: boQua.map(tenChang).join(' và '), n: boQua.reduce((n, x) => n + A.courseTotalN(chay(x)) - A.courseDoneN(chay(x)), 0) })}</span>
+          </p>
+        ) : null}
         <BaTocDo T={T} M={M} bam={bamTocDo} />
         {hocDuoc && Y ? (
           <table className="bt-ss w-full [table-layout:fixed] bg-card rounded-14 overflow-hidden text-15 [border-collapse:collapse] [&_th]:text-left [&_th]:align-top [&_td]:align-top [&_th]:px-4 [&_td]:px-4 [&_th]:py-2.25 [&_td]:py-2.25 [&_tr+tr>*]:[border-top:1px_solid_var(--soft)] max-640:text-14 max-640:[&_th]:px-2.5 max-640:[&_td]:px-2.5 max-359:text-13 max-359:[&_th]:px-1.5 max-359:[&_td]:px-1.5 max-640:[&_th]:py-2 max-640:[&_td]:py-2">
@@ -410,7 +417,6 @@ export function ChiTiet({
           {hocDuoc && !Y && nx ? <Dong ve="book">{t('btFrom', { n: nx.no, ten: nx.title })}</Dong> : null}
           {hocDuoc && X!.nangGio ? <Dong ve="clock">{t('btRaise', { tocdo: tenTocDo(M), gio: L.gio(X!.hoc), dat: L.gio(L.phut()) })}</Dong> : null}
           {hocDuoc && Y && A.courseDoneN(C!) ? <Dong ve="check">{t('btKept', { n: A.courseDoneN(C!) })}</Dong> : null}
-          {hocDuoc && boQua.length ? <Dong ve="next">{t('btSkipS', { chang: boQua.map(tenChang).join(' và ') })}</Dong> : null}
           {hocDuoc && A.startLift(ex, mo) ? <Dong ve="flag">{t('btLift', { cu: A.goalLegs(ex).goal, daura: A.startLift(ex, mo) })}</Dong> : null}
           {hocDuoc ? <CanhBao X={X!} dang={false} doiPhut={doiPhut} /> : null}
         </ul>

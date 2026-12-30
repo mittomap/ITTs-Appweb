@@ -10,10 +10,10 @@ import { fileURLToPath } from 'node:url';
 
 const N = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), R = path.join(N, '..'), DOC = (f) => readFileSync(f, 'utf8');
 const cay = (d) => readdirSync(d, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1)).flatMap((e) => (e.isDirectory() ? cay(path.join(d, e.name)) : [path.join(d, e.name)]));
-const VAO = path.join(R, 'src/css/tailwind.css'), QT = /next\/man\/quan-tri\/|src\/admin\//;
+const VAO = path.join(R, 'src/css/tailwind.css'), QT = /next\/man\/(quan-tri|mentor\/dieu-hanh)\/|src\/admin\//;
 /* Bỏ file sinh ra và nội dung bài học (không có lớp Tailwind, đọc chỉ tốn giờ) */
 const F = [...cay(path.join(N, 'man')), ...cay(path.join(R, 'src/js')), ...cay(path.join(R, 'src/admin'))].map((f) => f.split(path.sep).join('/'))
-  .filter((f) => /\.(tsx?|js)$/.test(f) && !/\/(man-react|man-sau|man-qt|react-nen)\.js$|\/src\/js\/data\//.test(f));
+  .filter((f) => /\.(tsx?|js)$/.test(f) && !/\/(man-react|man-sau|man-qt|mentor-qt|react-nen)\.js$|\/src\/js\/data\//.test(f));
 const RA = [[path.join(R, 'src/css/tien-ich.css'), F.filter((f) => !QT.test(f)), 'app học viên'], [path.join(R, 'src/admin/tien-ich-qt.css'), F, 'trang quản trị, Cổng Mentor']];
 const khoa = JSON.parse(DOC(path.join(N, 'package-lock.json'))).packages, ban = (x) => khoa['node_modules/' + x].version;
 /* Tên lớp viết tay trùng tên lớp Tailwind (.ring, .sticky...): không sinh, kẻo đổi giao diện chỗ đang dùng tên đó */

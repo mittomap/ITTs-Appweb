@@ -258,7 +258,7 @@ Lỗi gốc: mọi thông báo là một dải đen giữa đáy màn, cùng m�
 - **Thẻ cố định (chỉ tin có nút bấm hoặc sticky), thời gian:** thường hiện ít nhất `DISPLAY.toastSecs` (admin › Cài đặt › Cỡ hiển thị), câu dài tự lâu hơn (~60ms/ký tự, tối đa 12 giây), lỗi lâu hơn 1,5 lần; `long: true` (quan trọng) hiện `DISPLAY.toastLongSecs`; `sticky: true` ở tới khi bấm đóng hoặc tình huống hết (vd. "Còn 1 phút nữa là hết lượt" đóng khi lượt kết thúc). Rê chuột, chạm, chọn bằng bàn phím vào thông báo thì dừng đếm. Mọi thông báo có nút đóng (X, chữ chú thích `UI_TEXT.toastClose`), Esc đóng cái mới nhất (khi không có hộp thoại mở). Lúc tour hay chế độ chỉ vào đang chạy (thông báo bị ẩn) thì chưa đếm giờ.
 - **Vị trí thẻ cố định:** máy tính góc trên phải, điện thoại trên cùng; luôn ngay dưới thanh trên cùng đang dính (thanh đầu trang app / admin, thanh làm bài `.exam-bar`; `tstPlace` trong util.js đo lại khi cuộn). Không che nút quay lại, giỏ, đồng hồ làm bài, thanh tab, nút chính cuối trang, Bé Cam, video nổi góc dưới (mục 13). Xếp chồng, cái mới ở trên, tối đa 3 (điện thoại 2); khi phải bỏ bớt thì bỏ cái hạng thấp nhất trước (lỗi > cảnh báo > tin quan trọng > thường), nên thông báo thường không đẩy mất lỗi hay cảnh báo. Cùng `key` (hoặc cùng chữ) thì thay chỗ nhau, không chồng hai cái giống nhau.
 - **Nút hành động** (`action: { label, fn }`) chỉ khi có việc làm ngay ở chỗ khác (vd. "Xem" khi Mentor giao bài luyện), chữ nút sửa được trong admin.
-- **Không dùng toast thay cho:** lỗi của form (hiện dưới form, mục 14), "đến lượt vào phòng" (hộp báo lớn + chuông, `mentorq.js`), trạng thái kéo dài (đồng hồ lượt, dải chuông gọi Mentor). Toast chỉ là lời nhắc thêm cho các chỗ đó.
+- **Không dùng toast thay cho:** lỗi của form (hiện dưới form, mục 14), "đến lượt vào phòng" (hộp báo lớn + chuông, `next/man/mentor/bao-luot.ts`), trạng thái kéo dài (đồng hồ lượt, dải chuông gọi Mentor). Toast chỉ là lời nhắc thêm cho các chỗ đó.
 - **Trình đọc màn hình:** chữ thông báo được ghi vào hai vùng đọc cố định (`#toast-live-assertive` cho `warn` / `err`, `#toast-live-polite` cho `ok` / `info`), có sẵn từ lần đầu, vì vùng live chèn mới cùng lúc với chữ thường không được đọc.
 
 ## 23. Nút bấm phải cho biết đã ăn (17/12/2026, anh: "người ta không biết bấm đã ăn hay chưa")
@@ -326,7 +326,7 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 - **Vì sao không gửi hết lên máy chủ:** Apps Script chậm, giới hạn lượt gọi; gửi mỗi lần gõ làm chậm cả hàng chờ. Nháp trên máy đủ cho F5, đóng nhầm tab, mất mạng; máy chủ chỉ nhận bản đáng giữ.
 - **Không đè bản mới hơn:** nháp ghi kèm "mốc" của bản đã lưu lúc bắt đầu sửa (giờ lưu ghi chú, nội dung + trạng thái phản hồi, mã băm nội dung admin). Mở lại mà mốc khác (đã sửa ở máy khác) thì bỏ nháp.
 - **Nói rõ:** khôi phục thì báo một dòng; ô có nháp ghi nhỏ "Nháp đã lưu trên máy này". Không hỏi "Rời khỏi trang?" trừ khi không cất được nháp.
-- Đang dùng: Cổng Mentor (ghi chú, bài về nhà, trả lời phản hồi: `mqNdKeep`, `mqAnsGet` trong `src/admin/admin.js`), trang quản trị (`admStash`), trình soạn (nháp riêng sẵn có).
+- Đang dùng: Cổng Mentor (ghi chú, bài về nhà, trả lời phản hồi: `mqNdKeep`, `mqAnsGet` trong `next/man/mentor/dieu-hanh/ghi-chu.ts`), trang quản trị (`admStash`), trình soạn (nháp riêng sẵn có).
 
 ## 26. Dãy số hoạt động dài: gọn một dòng, trượt theo số đang làm (17/12/2026, anh: "số trang nhiều thì ẩn bớt, bấm gần tới thì hiện tuần tự, ẩn cái đã qua, gọn trên 1 dòng")
 
@@ -593,6 +593,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 
 - **Hai nút đứng cạnh nhau cao bằng nhau, thẳng hàng.** Không để một nút `btn`, một nút `btn-sm` trong cùng hàng. Kiểm: `NUT=1 node scripts/bo-cuc.js`.
 - **Nút mở Zalo luôn dùng `A.icon.zalo`** (web: `ic('zalo')`), không dùng bong bóng chat. Bong bóng chat để cho Hỏi Mentor.
+- **Nút mở Zalo màu xanh, nút tư vấn màu chính** (anh, 30/12/2026): `A.icon.zalo` là logo Zalo thật, `.btn` có logo này tự thành xanh nhờ `.btn:has(.ic-zl)` ở `app.css`, `site.css` (nút chính nền #0068FF, `b-o` nền xanh nhạt). Chỉ nút mở Zalo, nhắn Zalo dùng logo này. Nút Tư vấn lộ trình, Hỏi tư vấn viên, Liên hệ tư vấn viên theo màu nút chính (`b-r`, web `b-f`), biểu tượng `chat`. Dạng link chữ có logo thì logo xanh, chữ giữ màu chính. Không tự tô màu ở từng nút.
 - **"Bài", không phải "buổi" (anh chốt 23/12/2026).** Trong app, admin, web: "Bài 5", "24 bài", "bài học". "Buổi" chỉ dùng cho giờ gặp người thật (Mentor, học 1-1, lớp có giáo viên) và giờ trong ngày (buổi tối). Chỗ dễ lẫn với bài tập, bài nộp thì viết đủ "bài học".
 - **Chữ "Buổi" trong nội dung kéo từ OLMS giữ nguyên ở file dữ liệu**, lúc đóng gói `scripts/chu-bai.js` mới đổi thành "Bài học". Đừng sửa tay file dữ liệu: lần kéo sau sẽ tưởng bài đã đổi và mất tiến độ của học viên.
 - **Tư vấn và chỗ bán ghi số bài học, số đề thi thử và số giờ tối thiểu.**
@@ -665,6 +666,8 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Link trỏ tới phần nào thì mở và cuộn tới phần đó, phần khác thu lại. Mở phần khác thì địa chỉ đổi theo để gửi link được.
 - Việc chính ở đầu trang đứng yên, không đổi theo phần đang xem thử.
 - **Cây nhiều cấp phải nhìn ra cấp ngay** (anh, 24/12/2026: "chưa rõ ràng về cấp bậc"): cấp trên chữ to, đậm hơn cấp dưới, không bao giờ ngược lại; cấp dưới thụt vào trong khung của cấp trên; mỗi cấp một dấu riêng (chặng: ô vuông ghi trình độ `A.oChang`, bài: vòng tròn `.pring`, phần: ô số). Hàng nào thu gọn được thì đều có mũi tên, kể cả hàng đang mở. Nền cam nhạt chỉ có nghĩa "đang học", không dùng cho "đang mở". Không dùng vạch màu.
+- **Hàng ô chọn xổ nội dung bên dưới thì ô đang mở phải khác hẳn** (30/12/2026): nền hồng nhạt, chữ đỏ như `.sh-seg`; chỉ đổi chiều mũi tên là chưa đủ. Ô đang học nằm cùng hàng thì dùng chấm cam, nền trắng: hai nền nhạt gần màu cạnh nhau là không phân biệt được. Bấm ô nào thì bên dưới là việc làm được ngay (danh sách bài), không phải trang giới thiệu, trừ khi người đó chưa có quyền học.
+- **Một con số thời gian chỉ nói ở một chỗ:** câu giới thiệu không ghi "xong trong 4 tuần" khi ô Thời lượng đã tính theo giờ học của người xem.
 - **Các lựa chọn cùng loại thì luôn bày đủ, đứng cạnh nhau** (anh, 24/12/2026: "mỗi một nhịp là 1 chương trình khác nhau"): 3 tốc độ của một chặng là 3 ô ngang hàng, không để một tốc độ thành dòng lẻ. Lựa chọn chưa có thì ghi "Đang soạn", nền xám, không bấm. Chỗ nào bày ra để xem thì có luôn nút để chọn ngay tại đó.
 - **Bộ thẻ có hình thì mọi thẻ đều có hình** (24/12/2026): thiếu dù một thẻ thì cả bộ để chữ, không chèn hình đại diện chung chung vào chỗ thiếu. Thẻ cùng bộ cao bằng nhau.
 
@@ -689,7 +692,7 @@ Nút trong dải báo dùng đúng `.btn.btn-sm` kèm kiểu màu có thật (`b
 - `scripts/ngat-dong-test.js` đo mọi màn ở 5 cỡ; web: `scripts/kiem-tra-ngat-dong.js`. Chỗ cố ý để thì ghi vào `BO_QUA` kèm lý do.
 - **Từ ghép ở câu ngắn đi cùng nhau** (tiêu đề, nút, dòng phụ tới 120 chữ cái): "một / học viên thật", không "học / viên". Danh sách từ ở `GHEP` trong `ngat-dong.js`, thiếu thì thêm vào đó. Đoạn văn dài thì ngắt giữa từ là bình thường.
 - **Giữ cụm mà tốn thêm một dòng thì thôi giữ:** "Học Bài 4, phần 3 đến / 11: The waiting game" (2 dòng) hơn 3 dòng thừa chỗ. `ngat-dong.js` tự đo; bài kiểm báo "thêm dòng".
-- **Nhãn chen chữ (28/12/2026, anh gửi ảnh thẻ đề gãy "Đọ/c"):** hàng có chữ kèm nhãn thì chữ chỉ được xuống dòng giữa hai chữ (`min-width:min-content`, không `overflow-wrap:anywhere`), nhãn không co (`flex:none`). Hàng đầu thẻ đề chỉ có loại đề và điểm; nhãn OLMS / Demo của đội kiểm nội dung nằm ở dòng số liệu. Bài kiểm đo thêm "gãy chữ", "bóp nhãn", và bật nhãn này khi chạy (`itts-nhan`), vì mặc định trình duyệt tự động không vẽ nên trước đó không bài kiểm nào thấy lỗi.
+- **Nhãn chen chữ (28/12/2026, anh gửi ảnh thẻ đề gãy "Đọ/c"):** hàng có chữ kèm nhãn thì chữ chỉ được xuống dòng giữa hai chữ (`min-width:min-content`, không `overflow-wrap:anywhere`), nhãn không co (`flex:none`). Hàng đầu thẻ đề chỉ có loại đề và điểm. Bài kiểm đo thêm "gãy chữ", "bóp nhãn".
 
 ## 63. Màn hình rộng: phóng cả app cho đầy, hai lề bằng nhau (28/12/2026, anh gửi ảnh trang Thi thử: "quá trống trải", rồi ảnh trang khóa: "scale chuẩn thì nên đầy đặn thế này")
 

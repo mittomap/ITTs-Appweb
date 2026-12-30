@@ -16,7 +16,7 @@ const sb = { Date, PropertiesService: { getScriptProperties: () => ({ getPropert
   ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (s) => ({ s, setMimeType() { return this; } }) },
   Utilities: { Charset: { UTF_8: 1 }, DigestAlgorithm: { SHA_256: 1 }, sleep() {}, getUuid: () => crypto.randomUUID(), formatDate: (d) => new Date(d).toISOString(),
     computeDigest: (a, v) => [...crypto.createHash('sha256').update(v).digest()].map((b) => (b > 127 ? b - 256 : b)) }, UrlFetchApp: { fetch() { throw new Error('không gọi mạng'); } } };
-vm.createContext(sb); ['mentor.gs', 'afi.gs', 'order.gs', 'hoi.gs'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(__dirname, 'apps-script', f), 'utf8'), sb));
+vm.createContext(sb); ['mentor.gs', 'afi.gs', 'order.gs', 'hoi.gs', 'tk.gs'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(__dirname, 'apps-script', f), 'utf8'), sb));
 const gas = (p) => { try { const cam = require('./ten-cam.js')(p); if (cam) throw new Error('Google từ chối tên trường ' + cam); return sb.mentorRoute({ parameter: p }).s; } catch (e) { return JSON.stringify({ ok: false, error: String(e.message) }); } };
 const api = (act, p) => { const o = { action: 'mentor_ord_' + act }; Object.keys(p || {}).forEach((k) => { o[k] = String(p[k]); }); return JSON.parse(gas(o)); };
 const tok = () => crypto.randomBytes(16).toString('hex');
@@ -66,7 +66,7 @@ check(api('new', Object.assign({}, base, { id: 'ZZZ999', tok: tok() })).error ==
   let guiMon = null;
   const srv = http.createServer((q, r) => { let b = ''; q.on('data', (d) => { b += d; }); q.on('end', () => { const p = Object.fromEntries(new URLSearchParams(b)); if (p.items) guiMon = p; r.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }); r.end(gas(p)); }); }).listen(0);
   const API = 'http://localhost:' + srv.address().port + '/x';
-  const { chromium } = require('./chu-thuong.js'); const br = await chromium.launch(), ctx = await br.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage(), errs = [];
+  const { chromium } = require('./chu-thuong.js').muaThu(); const br = await chromium.launch(), ctx = await br.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage(), errs = [];
   p.on('pageerror', (e) => errs.push(e.message));
   await ctx.addInitScript((api) => { window.ITTS_TEST_API = api; }, API);
   await p.goto(ORIGIN + 'index.html#/'); await p.waitForTimeout(1200);
