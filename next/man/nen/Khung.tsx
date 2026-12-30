@@ -2,6 +2,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import type { CSSProperties, MouseEvent } from 'react';
 import { A, chu as U, type Man, type MucMenu } from './app';
+import { ChanTrang } from './ChanTrang';
 import { Icon } from './chung';
 import { Html } from './html';
 
@@ -247,6 +248,7 @@ function Khung({ v, hash, lan }: { v: Man; hash: string; lan: number }) {
         ) : (
           <main key={lan} className="content" id="view" data-re="" />
         )}
+        {khach && !v.cho ? <ChanTrang /> : null}
       </div>
       <nav className="tabbar hidden max-759:flex max-759:fixed max-759:left-0 max-759:right-0 max-759:bottom-0 max-759:z-10 max-759:bg-card max-759:[border-top:1px_solid_var(--line)] max-759:px-1.5 max-759:pt-1.5 max-759:pb-[calc(6px_+_env(safe-area-inset-bottom))] [&_a]:relative max-759:[&_a]:min-w-0 max-759:[&_a]:leading-[1.2] max-759:[&_a]:text-center max-759:[&_a]:text-[10.5px]" data-tour-at="nav" aria-label="Điều hướng chính">
         <Menu L={M.duoi} lop="tab" />

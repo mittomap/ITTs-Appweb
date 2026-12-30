@@ -1804,7 +1804,7 @@ Anh duyệt đăng 7 trang chính sách, app bổ sung những điều chính s�
 - **Đổi, bảo lưu, dừng gói** (`data-doigoi`): một dòng ở Hồ sơ, chọn một trong ba việc, app soạn sẵn tin Zalo có gói, mã đơn, số điện thoại. Nhân viên xử lý theo docs/03.
 - **Tối đa 3 thiết bị:** đăng nhập máy thứ tư thì máy lâu không lưu bài nhất đăng xuất ở lần đồng bộ kế tiếp, bài đã học vẫn nằm trên máy và tự gộp khi đăng nhập lại. Đang làm bài thì đợi xong. Máy chủ: `tkOpen` (`tk.gs`), `mo` (`tai-khoan.ts`).
 - Chữ sửa ở admin › Cài đặt › Chữ giao diện (`noRefund`, `swapNote`, `coAgree*`, `hd*`, `ds*`, `tkDev`, `termsUrl`, `refundUrl`).
-- **Dòng cuối trang khách** (`csChan`): tên công ty và link Thông tin doanh nghiệp, Điều khoản, Bảo mật, Hoàn tiền trên web.
+- **Chân trang của trung tâm** ở mọi trang khách: mục "Chân trang trung tâm ở trang khách" (thay dòng `csChan` cũ, 30/12/2026).
 
 ## Ba nhóm bán: App, Mentor, Giáo viên 1-1 (30/12/2026)
 
@@ -1868,3 +1868,12 @@ Trước đây chỉ app kiểm gói, máy chủ nhận mọi lượt xếp hàn
 - Đơn gửi kèm tài khoản đang đăng nhập, nên người khác trả tiền hộ vẫn đúng tài khoản. Tên món Mentor nhân viên thấy luôn có số ngày, số tháng.
 - Admin › Tổng quan › Sẵn sàng mở bán có dòng Máy chủ kiểm gói Mentor.
 - Chữ báo lỗi: admin › Mentor › chữ Hỏi Mentor, ba ô `srvGoi`, `srvThu`, `srvTk`.
+
+## Chân trang trung tâm ở trang khách (30/12/2026)
+
+Anh yêu cầu gắn chân trang của web giới thiệu vào mọi trang con (Tư vấn lộ trình, Học thử, Học phí...). Kiểm: `node scripts/chan-trang-test.js`.
+
+- **Ở đâu:** mọi trang khách xem khi chưa đăng nhập, do khung gắn một lần (`Khung.tsx` gọi `next/man/nen/ChanTrang.tsx`), trang mới tự có. Màn làm bài, thi và người đã đăng nhập (kể cả đang dùng thử) thì không có. Trang nhận voucher chạy ở web, có chân trang riêng cùng chữ (`tai-tro-dung.js` repo web).
+- **Chữ sửa một nơi:** Quản trị web › Chân trang, Chính sách. Web ghi ra `assets/data/chan-trang.json`, app đọc khi khách cuộn gần tới chân trang. Chưa đọc được thì hiện bản dự phòng `src/js/data/chan-trang.js`; web đổi chữ thì chạy `node scripts/chan-trang-chep.js` để chép lại.
+- **Số điện thoại, email, fanpage:** `A.CONTACT` (admin › Thông tin trung tâm). Cột Luyện thi chỉ có kỳ thi đang hiện (`A.examList`).
+- Điện thoại: đáy chân trang chừa chỗ thanh tab và bé nổi. Kiểu dáng: `.ct-foot` trong `app.css`.

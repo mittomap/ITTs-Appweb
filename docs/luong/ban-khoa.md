@@ -31,6 +31,8 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 > - App theo tháng; Mentor theo ngày, theo tháng, theo buổi (Mentor 1-1); Giáo viên 1-1 theo buổi, một giá. Đã bỏ: App kèm Mentor, tab Học 1 kèm 1, giá Giáo viên theo B1, B2, gói chấm 10 bài, buổi 90 phút.
 > - Chọn gói, giá, câu Zalo, khung hiện: hàm `A.k1*` cuối `goal-calc.js` (web chép nguyên file). Đừng viết lại cách tính ở chỗ khác.
 
+> **Chân trang của trung tâm** ở mọi trang khách (30/12/2026): `next/man/nen/ChanTrang.tsx`, docs/02 mục "Chân trang trung tâm ở trang khách". Kiểm: `node scripts/chan-trang-test.js`.
+
 ## Trang và hàm
 
 | Chỗ | Hàm | File |

@@ -1,6 +1,6 @@
 /* Xuất ảnh database có chú thích từng trường (docs/so-do-database/chu-thich.html): npm run so-do-anh -- <thư mục> [ghi-chu-rieng.json]. Mỗi nhóm bảng một hoặc hai ảnh, cùng ảnh khóa chính khóa ngoại và ảnh những điểm nên bàn.
    File thứ hai (không nằm trong repo): câu thay cho nhãn và điểm nên bàn, dạng { co: { 'bảng.cột': [loại, câu] }, ban: { số thứ tự: [...] } }.
-   Chạy sau npm run so-do. Cần Playwright (không có trong package.json, cài như ở CI) và mạng để tải phông Lexend. */
+   Chạy sau npm run so-do. Cần Playwright (không có trong package.json, cài như ở CI) và mạng để tải phông Plus Jakarta Sans. */
 import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
