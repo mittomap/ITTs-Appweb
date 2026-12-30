@@ -39,7 +39,7 @@ function DanhSach() {
   useDuLieu();
   return (
     <div className="stack">
-      <TenTrangKhach ten="Câu mẫu Writing" />
+      <TenTrangKhach ten={A.MODULES.phrase.name} />
       <div className="luoi g-other">
         {A.PHRASES.map((x, i) => {
           const b = diem()[x.id];
@@ -106,7 +106,7 @@ function MotNhom({ so }: { so: number }) {
               <div className="ph-act">
                 <span className="tag t-gray">{dung}</span>
                 <button className="nt-ib" data-say={mau} aria-label="Nghe câu" onClick={() => A.tts.play(mau)}>
-                  <Icon ve="ear" s={16} />
+                  <Icon ve="headphones" s={16} />
                 </button>
               </div>
             </li>

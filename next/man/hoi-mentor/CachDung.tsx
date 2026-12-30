@@ -5,7 +5,7 @@ import { Icon } from '../nen/chung';
 import { veLai } from '../nen/man';
 import { C, Q, T } from './chung';
 
-/* Khối "Hỏi Mentor hoạt động thế nào?" ở cuối trang: năm thẻ theo thứ tự, có mũi tên nối (mẫu Team academic gửi 31/12/2026, docs/10 mục 77).
+/* Khối "Hỏi Mentor hoạt động thế nào?" ở cuối trang: năm thẻ theo thứ tự, có mũi tên nối (mẫu Team academic gửi 31/12/2026, docs/10 mục 79).
    Biểu tượng nhiều màu: Flat Color Icons của icons8 (giấy phép MIT) lấy qua react-icons (MIT), chỉ gói đúng năm hình đang dùng.
    Khối hẹp (điện thoại, máy tính bảng, mở menu trái ở màn nhỏ) thì xếp dọc: hình bên trái, chữ bên phải. */
 const BUOC: { ve: IconType; so: string; chu: () => string }[] = [
