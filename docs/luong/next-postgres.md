@@ -215,11 +215,11 @@ Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `sc
 
 **Database phiên bản 18 (28/12/2026):** `orders.terms_agreed_at`, lúc khách đánh dấu đồng ý điều khoản khi gửi đơn, theo giờ máy chủ (Sheet: trường `dongY` của `order.gs`).
 
-**Database phiên bản 20 (30/12/2026):** `020_quan_ly_hoc_vien.sql` thêm trạng thái `revoked` cho `orders.status` (mỗi lần thu hồi gói là một đơn 0 đồng) và ba cột `accounts.locked_at`, `lock_reason`, `locked_by` (tạm khóa). Mã: `hoc-vien.ts`, `tai-khoan.ts`. Chưa chạy trên Vercel, tự chạy ở lần đồng bộ tới, xong thì thêm dấu vào `DAU`.
+**Database phiên bản 20 (30/12/2026):** `020_quan_ly_hoc_vien.sql` thêm trạng thái `revoked` cho `orders.status` (mỗi lần thu hồi gói là một đơn 0 đồng) và ba cột `accounts.locked_at`, `lock_reason`, `locked_by` (tạm khóa). Mã: `hoc-vien.ts`, `tai-khoan.ts`. Đã chạy trên Vercel 31/12/2026, dấu ở `DAU`.
 
-**Database phiên bản 19 (30/12/2026):** `019_quyen_mentor.sql` thêm `mentor_sessions.account_id`, `mentor_questions.account_id`, `orders.opened_at`, và ghi `orders.account_id` cho cả đơn mua, để máy chủ tự kiểm gói Mentor (`quyen-mentor.ts`, luật ở `hoi-mentor.md`). Chưa chạy trên Vercel, tự chạy ở lần đồng bộ tới, xong thì thêm dấu vào `DAU`.
+**Database phiên bản 19 (30/12/2026):** `019_quyen_mentor.sql` thêm `mentor_sessions.account_id`, `mentor_questions.account_id`, `orders.opened_at`, và ghi `orders.account_id` cho cả đơn mua, để máy chủ tự kiểm gói Mentor (`quyen-mentor.ts`, luật ở `hoi-mentor.md`). Đã chạy trên Vercel 31/12/2026, dấu ở `DAU`.
 
-**Database phiên bản 21 (30/12/2026):** `021_khoa_zoom.sql` thêm `mentor_rooms.zoom_keys` (dòng code `*`), 5 khóa Zoom và bộ cấu hình trước đó, mã hóa bằng DATA_KEY, để đổi được trong admin. Chưa chạy trên Vercel, tự chạy ở lần đồng bộ tới. Sơ đồ database tô nền vàng các cột Vercel chưa có: đồng bộ xong thì sửa `TREN_VERCEL` ở `docs/so-do-database/mo-ta.mjs` thành số bản vừa chạy rồi `npm run so-do`.
+**Database phiên bản 21 (30/12/2026):** `021_khoa_zoom.sql` thêm `mentor_rooms.zoom_keys` (dòng code `*`), 5 khóa Zoom và bộ cấu hình trước đó, mã hóa bằng DATA_KEY, để đổi được trong admin. Đã chạy trên Vercel 31/12/2026, dấu ở `DAU`. Mỗi lần đồng bộ có file bảng mới thì sửa `TREN_VERCEL`, `LAN_CUOI` ở `mo-ta.mjs` rồi `npm run so-do`: sơ đồ tô vàng các cột vừa thêm.
 
 ## Đề từng kỳ thi (phiên bản 17, 28/12/2026)
 
@@ -254,6 +254,7 @@ Anh chọn phương án 2: tách bảng `tests` theo kỳ thi, vì nhìn cột `
 - Chưa có cột `id`: `lesson_parts`, `content_packs` (khóa ghép), `content_drafts` (tên là khóa), `orphan_lessons` (không khóa). Chờ anh quyết.
 - **Phiên bản 8 tới 17 đã chạy trên Vercel tối 28/12/2026** (anh chọn không tạo bản lưu Neon). File 001 tới 017 không sửa nữa, dấu nằm ở `DAU` trong `next/scripts/kiem-bang.mjs`. Không Rollback Vercel về bản trước lần này: mã cũ không đọc được bảng mới. Lần sau đổi tên, bỏ cột cũng vậy: máy chủ báo lỗi từ lúc nâng cấp tới lúc bản mới lên; lệnh sau bước nâng cấp hỏng thì sửa rồi triển khai lại ngay.
 - **Phiên bản 18** (`018_dong_y_dieu_khoan.sql`, giờ học viên đồng ý điều khoản) đã chạy trên Vercel 29/12/2026, dấu đã có trong `DAU`. Lần đồng bộ 30/12/2026 không có file bảng mới.
+- **Phiên bản 19, 20, 21** chạy trên Vercel 04:34 ngày 31/12/2026, chỉ thêm 7 cột và một trạng thái của `orders.status`; không tạo bản lưu Neon. Đo sau khi máy chủ về cùng vùng với database: ô đăng nhập quản trị hiện sau 2,7 giây lần đầu, 1,4 giây lần sau (trước 26 và 4 giây); `/api/suc-khoe` 0,3 tới 0,7 giây.
 
 ## Tên bảng, tên cột (phiên bản 9, 28/12/2026)
 
