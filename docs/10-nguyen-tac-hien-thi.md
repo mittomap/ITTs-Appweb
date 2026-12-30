@@ -749,8 +749,15 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 6. **Ý dùng chung cho nhiều lựa chọn phải đúng với từng lựa chọn.** Không đúng thì tách về từng cột.
 7. **Khoảng cách nói lên quan hệ:** trong một nhóm hẹp hơn giữa hai nhóm, tiêu đề gần khối của nó hơn khối phía trước. Thẻ kết quả khác nền với ô lựa chọn.
 8. **Nút nằm cùng cột với thứ nó mua, nó mở.** Món chính phải nặng hơn món phụ.
+9. **Thẻ giá nằm trọn một màn** (anh, 30/12/2026, ảnh thẻ học phí ở trang Học phí: "tỉ lệ thẻ này quá bựa không chung 1 khung hình"). Máy tính: từ tiêu đề thẻ tới nút và dòng ghi chú thấy cùng lúc, tính theo phần trang còn lại sau thanh trình duyệt và thanh trên (máy 1366x768 chỉ còn khoảng 588px). Điện thoại: vừa mở trang đã thấy nút chính; thanh chọn, giá và nút nằm chung một màn. Thẻ cao quá thì cắt theo thứ tự này, không thu chữ nhỏ hơn 13px:
+   - giá ghi một lần, ở dòng Tổng cộng ngay trên nút; chỉ khi có mua thêm món khác mới ghi riêng giá từng món;
+   - điều đã có chỗ chọn ngay trên (kỳ thi) thì không ghi lại thành nhãn;
+   - tên trang cỡ 24 tới 30px, câu phụ đứng cùng hàng;
+   - danh sách "gồm gì" xuống hàng riêng dưới thẻ khi thẻ đang có thanh chọn;
+   - thanh chọn của món chưa tích thì chưa hiện; chú thích dấu ★ đứng cùng hàng với con số.
+   Một thẻ một nút chính. Nút mời nhắn Zalo đứng dưới dùng lớp `btn b-zalo` (nền xanh nhạt, logo Zalo, chữ xanh, rộng hết khung), không viết thành dòng chữ đỏ. Nút chính đã là Liên hệ tư vấn viên thì không thêm nút Zalo.
 
-**Máy đo:** `scripts/can-doi-test.js` (app, admin, Cổng Mentor), `scripts/kiem-tra-can-doi.js` (web), cùng thước `can-doi-do.js`, máy tính và máy tính bảng. Bắt được: khối lệch khỏi tiêu đề hay khối kề, bộ nút chọn xa nhãn hay không thẳng nhau, mảng trống lớn trong thẻ, dòng canh giữa nằm cùng thẻ với danh sách canh trái, nút không có chữ và hình. Bài của app mỗi lần chạy phải bắt đủ bốn lỗi đầu ở trang mẫu kém và không báo gì ở trang mẫu gọn. Chỗ cố ý để thì ghi `BO_QUA` kèm lý do.
+**Máy đo:** `scripts/can-doi-test.js` (app, admin, Cổng Mentor), `scripts/kiem-tra-can-doi.js` (web), cùng thước `can-doi-do.js`, máy tính và máy tính bảng. Bắt được: khối lệch khỏi tiêu đề hay khối kề, bộ nút chọn xa nhãn hay không thẳng nhau, mảng trống lớn trong thẻ, dòng canh giữa nằm cùng thẻ với danh sách canh trái, nút không có chữ và hình. Luật 9 có bài đo riêng `node scripts/can-doi-test.js the-gia` (khách chưa tư vấn, đã tư vấn, gấp; năm cách mua; bốn cỡ màn), web đo trong `kiem-tra-can-doi.js`. Bài của app mỗi lần chạy phải bắt đủ bốn lỗi đầu ở trang mẫu kém và không báo gì ở trang mẫu gọn. Chỗ cố ý để thì ghi `BO_QUA` kèm lý do.
 
 **Máy không thấy, người duyệt phải nhìn** (docs/14 mục 4): luật 2, 6, 7, 8; khối không có nền lệch trục; khối hẹp nằm trong một tấm nền lớn; hộp thoại; điện thoại; các lựa chọn khác lựa chọn mặc định. Nheo mắt nhìn ảnh cả phần: trong một cột, các khối cùng cấp chỉ có một mép trái; che hết chữ đi vẫn thấy khối nào là chính; đọc từng ý chung dưới từng giá xem có đúng không.
 

@@ -10,7 +10,8 @@ import { DaChon, HocPhiThang, K, OChang, SanKhau, ThanhKyThi, U, chonKy, toiTuVa
 /* Học phí của khách (#/khoa-hoc). Anh 23/12/2026: "chưa qua tư vấn lộ trình mà vào luôn chỗ học phí, nhìn như kiểu ko biết giá này là sao, tại sao mua luôn".
    Thẻ có 2 trạng thái theo kỳ thi đang xem:
    - chưa tư vấn: giá 1 tháng → học phí gồm gì → Tư vấn lộ trình (nút chính) → Tự chọn số tháng (mở thanh trượt, nút Mua viền nhẹ);
-   - đã tư vấn: lộ trình khách đã chọn (bấm sửa được) → thanh trượt đặt ở số tháng gợi ý kèm lý do → Mua (nút chính) → học phí gồm gì. */
+   - đã tư vấn: lộ trình khách đã chọn (bấm sửa được) → thanh trượt đặt ở số tháng gợi ý kèm lý do → Mua (nút chính).
+   Thẻ giá từ đầu tới ghi chú nằm trọn một màn máy tính (anh 30/12/2026, docs/10 mục 66): đang có thanh chọn tháng thì "Học phí gồm" xuống hàng riêng dưới thẻ. */
 const TU = 'itts-gx-self';
 const GOM = [
   ['gxGet1', 'Mọi chặng {goi}', '{kythi} có {so} chặng, từ {tu} tới {den}.'],
@@ -92,9 +93,9 @@ function HocPhi() {
     P1 = A.monthPlan(1, ex),
     eb = (A.UI_TEXT || {}).gxFeeEb;
   const cuaBan = daTuVan ? (
-    <div className="gx-mine mb-3.5 [&>b]:block [&>b]:text-17 [&>b]:mb-2">
+    <div className="gx-mine mb-3 [&>b]:block [&>b]:text-17 [&>b]:mb-1.5">
       <b>{U('gfResT', 'Lộ trình {kythi} {dau} của bạn', { kythi: ex, dau: X.goal })}</b>
-      <DaChon X={X} bam={toiTuVan} />
+      <DaChon X={X} bam={toiTuVan} bo={XS.length > 1 ? 'exam' : ''} />
     </div>
   ) : null;
   const moTu = (nut: Element) => {
@@ -116,16 +117,16 @@ function HocPhi() {
       <section className="gx-paper gx-bleed gx-fhero">
         <div className="gx-in">
           <div className="gx-sech flex items-end justify-between gap-4 flex-wrap">
-            <div>
+            <div className="min-[901px]:flex min-[901px]:flex-wrap min-[901px]:items-baseline min-[901px]:gap-x-4">
               {eb ? <div className="gx-eb">{eb}</div> : null}
-              <h1 className="gx-h1 text-[length:clamp(28px,3.6vw,46px)] leading-[1.1] tracking-[-.022em] mx-0 mt-1 mb-3.5">{U('gxFeeH', 'Học phí {kythi}', { kythi: ex })}</h1>
-              <p className="text-[length:clamp(15.5px,1.3vw,17.5px)] leading-[1.55] text-ink2 max-w-[600px] m-0">{U('gxFeeS', 'Mua theo tháng. Trả một lần, hết hạn không tự trừ tiền.')}</p>
+              <h1 className="gx-h1 text-[length:clamp(24px,2.4vw,30px)] leading-[1.2] tracking-[-.022em] mx-0 mt-0 mb-1">{U('gxFeeH', 'Học phí {kythi}', { kythi: ex })}</h1>
+              <p className="text-15 leading-[1.5] text-ink2 max-w-[600px] m-0">{U('gxFeeS', 'Trả một lần, hết hạn không tự trừ tiền.')}</p>
             </div>
           </div>
           <div className="gx-feeg grid grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] gap-4.5 [align-items:start] max-900:grid-cols-[1fr] gx-feeg2">
             <div className="gx-card">
               {XS.length > 1 ? (
-                <div className="gx-fex flex flex-wrap items-center gap-y-2 gap-x-3.5 mb-4 pb-3.5 [border-bottom:1px_solid_var(--line)]">
+                <div className="gx-fex flex flex-wrap items-center gap-y-2 gap-x-3.5 mb-3">
                   <b>{U('gExamQ', 'Bạn thi gì?')}</b>
                   <ThanhKyThi
                     XS={XS}
@@ -141,21 +142,19 @@ function HocPhi() {
                 <>
                   {cuaBan}
                   <HocPhiThang key={ex} ex={ex} gm={gm} N={NE} dam />
-                  <div className="h-0.25 bg-soft mx-0 my-4.5" />
-                  <HocPhiGom ex={ex} />
                 </>
               ) : (
                 <>
-                  {P1 ? (
-                    <p className="gx-one mx-0 mt-0 mb-3.5 text-ink2 text-15 [&_small]:block [&_small]:mt-1 [&_small]:text-[14.5px]">
+                  {P1 && !tu /* thanh số tháng đang mở thì giá nằm ở dòng Tổng cộng */ ? (
+                    <p className="gx-one mx-0 mt-0 mb-2 text-ink2 text-15 [&_small]:block [&_small]:mt-1 [&_small]:text-[14.5px]">
                       <b>{A.money(P1.price)}</b>
                       {' ' + U('moOne', 'cho 1 tháng')}
                     </p>
                   ) : null}
-                  <HocPhiGom ex={ex} />
+                  {tu ? null : <HocPhiGom ex={ex} />}
                   {cuaBan}
-                  <div className="gx-ask1 flex flex-col gap-2.5 mt-4 pt-4 [border-top:1px_solid_var(--line)] [&>p]:m-0 [&>p]:text-[14.5px] [&>p]:text-ink2">
-                    {daTuVan || !tuVan ? null : (
+                  <div className={(tu ? "" : "mt-3 pt-3 [border-top:1px_solid_var(--line)] ") + "gx-ask1 flex flex-col gap-2.5 [&>p]:m-0 [&>p]:text-[14.5px] [&>p]:text-ink2"}>
+                    {daTuVan || !tuVan || tu ? null : (
                       <p>
                         <b>{U('gxFeeNoT', 'Chưa biết cần mấy tháng?')}</b>
                         {' ' + U('gxFeeNoS', 'Bạn trả lời vài câu, app tính theo trình độ và ngày thi.')}
@@ -168,7 +167,7 @@ function HocPhi() {
                         </button>
                         <button
                           type="button"
-                          className={`btn ${tu ? 'b-link' : 'b-o'} gx-selfb`}
+                          className={`btn ${tu ? 'b-q' : 'b-o'} gx-selfb`}
                           data-gxself=""
                           aria-expanded={tu}
                           onClick={(e) => moTu(e.currentTarget)}
@@ -187,9 +186,10 @@ function HocPhi() {
               )}
               {A.zaloNo() && (A.muaOn() || !(tu || (daTuVan && gm))) ? (
                 <p className="gx-fzalo mx-0 mt-2.5 mb-0">
-                  <button type="button" className="btn b-link" data-gzalo="" onClick={() => hoiZalo(ex)}>
+                  {/* nút xanh nhạt có logo Zalo, cùng kiểu nút "Hoặc nhắn Zalo ngay" của form trên web (anh 30/12/2026) */}
+                  <button type="button" className="btn b-zalo" data-gzalo="" onClick={() => hoiZalo(ex)}>
                     <Icon ve="zalo" s={16} />
-                    {' ' + U('gAsk', 'Hỏi tư vấn viên qua Zalo')}
+                    {' ' + U('gAsk', 'Hoặc nhắn Zalo ngay')}
                   </button>
                 </p>
               ) : null}
@@ -198,6 +198,11 @@ function HocPhi() {
               <SanKhau c="so-cau-sai" co={80} />
             </aside>
           </div>
+          {(daTuVan && gm) || tu ? (
+            <div className="gx-gomd mt-4.5 [&_ul]:grid-cols-4 [&_ul]:gap-4.5 max-900:[&_ul]:grid-cols-1 max-900:[&_ul]:gap-2">
+              <HocPhiGom ex={ex} />
+            </div>
+          ) : null}
         </div>
       </section>
       <section className="gx-sec" aria-labelledby="gx-legs-h">

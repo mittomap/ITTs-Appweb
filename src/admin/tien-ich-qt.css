@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 3456fd05a40e4f96 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu c407cfa156ba7d01 */
 *,
 ::before,
 ::after {
@@ -198,9 +198,6 @@
 }
 .my-4 {
   margin-block: calc(4px * 4);
-}
-.my-4\.5 {
-  margin-block: calc(4px * 4.5);
 }
 .my-6 {
   margin-block: calc(4px * 6);
@@ -2036,6 +2033,9 @@
 .text-\[length\:clamp\(18px\,1\.6vw\,20px\)\] {
   font-size: clamp(18px, 1.6vw, 20px);
 }
+.text-\[length\:clamp\(24px\,2\.4vw\,30px\)\] {
+  font-size: clamp(24px, 2.4vw, 30px);
+}
 .text-\[length\:clamp\(24px\,2\.6vw\,34px\)\] {
   font-size: clamp(24px, 2.6vw, 34px);
 }
@@ -2583,6 +2583,20 @@
 @media (prefers-reduced-motion: reduce) {
   .motion-reduce\:\[transition\:none\] {
     transition: none;
+  }
+}
+@media (min-width: 901px) {
+  .min-\[901px\]\:flex {
+    display: flex;
+  }
+  .min-\[901px\]\:flex-wrap {
+    flex-wrap: wrap;
+  }
+  .min-\[901px\]\:items-baseline {
+    align-items: baseline;
+  }
+  .min-\[901px\]\:gap-x-4 {
+    column-gap: calc(4px * 4);
   }
 }
 @media (hover: hover) {
@@ -5204,8 +5218,22 @@
 .\[\&_ul\]\:mb-0 ul {
   margin-bottom: 0px;
 }
+.\[\&_ul\]\:grid-cols-4 ul {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.\[\&_ul\]\:gap-4\.5 ul {
+  gap: calc(4px * 4.5);
+}
 .\[\&_ul\]\:pl-5 ul {
   padding-left: calc(4px * 5);
+}
+@media (max-width: 900px) {
+  .max-900\:\[\&_ul\]\:grid-cols-1 ul {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .max-900\:\[\&_ul\]\:gap-2 ul {
+    gap: calc(4px * 2);
+  }
 }
 .\[\&\.off\]\:items-center.off {
   align-items: center;
@@ -5388,8 +5416,8 @@
     flex: none;
   }
 }
-.\[\&\>b\]\:mb-2 > b {
-  margin-bottom: calc(4px * 2);
+.\[\&\>b\]\:mb-1\.5 > b {
+  margin-bottom: calc(4px * 1.5);
 }
 .\[\&\>b\]\:block > b {
   display: block;
@@ -5525,6 +5553,9 @@
 .\[\&\>p\]\:m-0 > p {
   margin: 0px;
 }
+.\[\&\>p\]\:mr-1 > p {
+  margin-right: 4px;
+}
 .\[\&\>p\]\:flex-\[1_1_320px\] > p {
   flex: 1 1 320px;
 }
@@ -5533,6 +5564,9 @@
 }
 .\[\&\>p\]\:text-ink2 > p {
   color: var(--ink2);
+}
+.\[\&\>p\:not\(\.camp-l\)\]\:inline > p:not(.camp-l) {
+  display: inline;
 }
 .\[\&\>section\]\:self-stretch > section {
   align-self: stretch;

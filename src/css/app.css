@@ -2981,7 +2981,7 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 @media (max-width:900px){.gx-tis{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.gx-tis{grid-template-columns:1fr}}
 /* Học phí */
-.gx-fhero .gx-sech{margin-bottom:22px}
+.gx-fhero .gx-sech{margin-bottom:12px}
 /* Vừa đăng nhập: thẻ lộ trình ở Trang chủ */.gx-pv0 .gx-bub{margin:10px 0 0}
 @media (max-width:759px){
   .gx-tis{grid-template-columns:1fr;gap:10px}
@@ -3052,7 +3052,7 @@ a.ws-chip{text-decoration:none}
 .tabbar button.tab[aria-current=page]{color:var(--acI);font-weight:700}.hist a>b{display:inline-flex;align-items:center;justify-content:flex-end;gap:4px}
 .acc-card .acc-top{flex-wrap:nowrap}
 .mq-off>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ink2);padding:6px 0}.pf-sec>summary::-webkit-details-marker{display:none}.pf-sec>summary>svg:last-child{transition:transform .15s}.pf-sec[open]>summary>svg:last-child{transform:rotate(90deg)}
-.gx-fhero,.gx-thero{padding-top:clamp(18px,2.4vw,32px)}
+.gx-fhero,.gx-thero{padding-top:clamp(18px,2.4vw,32px)}.gx-fhero{padding-top:14px}
 /* ---------- Màn mở đầu khách (.gx-open, guest.js openView): bé là nhân vật chính, nền ấm theo màu bé đang chọn (--bacT), một câu thật làm ngay ---------- */
 .gx-open{background:linear-gradient(180deg,color-mix(in srgb,var(--bac,#C2410C) 16%,var(--card)) 0%,color-mix(in srgb,var(--bac,#C2410C) 5%,var(--gxP)) 100%);padding:clamp(20px,4vw,56px) 0 clamp(18px,3vw,32px);min-height:calc(88vh * var(--vf,1) - 64px);display:flex;flex-direction:column;justify-content:flex-start;padding-top:clamp(28px,7vh,88px);transition:background .35s}
 .gx-open>.gx-in{width:100%}
@@ -3202,10 +3202,10 @@ a.ws-chip{text-decoration:none}
 /* Học phí theo hình ảnh khách: thẻ giá bên trái, khung clip app thật + 4 ô "học được gì" bên phải; − + sát số tháng; nút Mua đặc */
 .gx-fhero{background:radial-gradient(1000px 420px at 90% 0%,color-mix(in srgb,var(--bac,#C2410C) 16%,transparent) 0%,transparent 62%),var(--gxP)}
 .gx-feeg.gx-feeg2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.gx-feeg2>.gx-card{border-radius:22px;box-shadow:0 24px 44px -26px rgba(60,30,12,.45),0 2px 6px rgba(60,30,12,.06)}.gx-one b{font-size:30px;line-height:1.15;color:var(--ink);margin-right:4px}
+.gx-feeg2>.gx-card,.gx-buyc{padding-block:16px}.gx-mo .gx-norf{margin-top:2px}.gx-tot .gx-mop s{display:inline;margin-right:8px}.gx-mine .gx-pick{padding:0 9px}.gx-feeg2>.gx-card{border-radius:22px;box-shadow:0 24px 44px -26px rgba(60,30,12,.45),0 2px 6px rgba(60,30,12,.06)}.gx-one b{font-size:30px;line-height:1.15;color:var(--ink);margin-right:4px}
 .gx-gets>b{font-size:15px}.gx-gets ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:7px}.gx-gets li{display:flex;gap:8px;font-size:14px;line-height:1.45;color:var(--ink2)}.gx-gets li svg{flex:none;margin-top:2px;color:var(--grn,#15803D)}.gx-gets li b{color:var(--ink)}.gx-ask1>p b{color:var(--ink)}.gx-ask1>.btn{justify-content:center}.gx-ask1>.gx-solid{padding-block:14px;font-size:16px}.gx-ask1>.b-link{align-self:center}
 .gx-mop small{display:block;font-size:13px;color:var(--mute);text-align:right}.gx-mine .gx-picks{margin-bottom:0}
-.gx-mo .gl-slh{display:flex;align-items:center;gap:10px}.gx-mo .gl-slv{font-size:20px;font-weight:700;min-width:5.2em;text-align:center}
+.gx-mo .gl-sl{position:relative}@media (min-width:380px){.gx-mo .gl-sao{position:absolute;right:0;top:12px;margin:0}}.gx-mo .gl-slh{display:flex;align-items:center;gap:10px}.gx-mo .gl-slv{font-size:20px;font-weight:700;min-width:5.2em;text-align:center}
 .gx-mo .gx-pm{width:36px;height:36px;border-radius:50%;flex:none}
 .gx-mo .gx-buy.gx-solid{width:100%;justify-content:center;padding-block:14px;font-size:16px}
 @media (max-width:900px){.gx-feeg.gx-feeg2{grid-template-columns:minmax(0,1fr)}}
@@ -4070,6 +4070,12 @@ span.vt-cover,span.vt-hd{display:grid;place-items:center;font-size:56px;backgrou
 .k1-hop .k1-t{grid-template-columns:1fr;gap:16px}.k1-hop .k1-ph{display:contents}.k1-hop .k1-ph .k1-ck,.k1-hop .k1-ph>.k1-n{order:1}.k1-hop .k1-k{order:-1}.k1-hop .k1-k{background:var(--soft2)}
 @media (max-width:900px){.k1-t{grid-template-columns:1fr}.k1-ph{display:contents}.k1-ph .k1-ck,.k1-ph>.k1-n{order:1}.k1-t .k1-k{order:-1}.k1-k{padding:16px}}
 @media (max-width:560px){.k1-ck{grid-template-columns:1fr}.k1-g button{padding:10px}.k1-g b{font-size:14.5px}.k1-thu{flex-direction:column;align-items:stretch}.k1-thu-r{justify-content:space-between}}
+/* Thẻ giá theo buổi nằm trọn một màn máy tính (docs/10 mục 66): nhóm mua đứng cùng hàng với tiêu đề, Bao gồm ít xuống dòng */
+@media (min-width:901px){.k1-the{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 22px}.k1-the>*{grid-column:1/-1}.k1-the>.k1-h{grid-column:1}.k1-the>.k1-h+.k1-tab{grid-column:2;align-self:center;justify-content:flex-end}.k1-t:has(.k1-g){gap:16px 22px}.k1-t:has(.k1-g) .k1-ck:has(.k1-co li:nth-child(3)){grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}.k1-t:has(.k1-g) .k1-ck li{line-height:1.4;padding-left:20px;font-size:13.5px}.k1-t:has(.k1-g) .k1-ph{gap:12px}.k1-t:has(.k1-g) .k1-l{gap:10px}.k1-g button{padding:8px 14px}}
+@media (min-width:901px){.k1 .gl-sl{position:relative}.k1 .gl-sao{position:absolute;right:0;top:4px;margin:0}}
+
+/* Nút mời nhắn Zalo đứng dưới nút chính: rộng hết khung, nền xanh nhạt, logo Zalo, chữ xanh; cùng kiểu nút "Hoặc nhắn Zalo ngay" ở form của web (anh 30/12/2026). Dùng: btn b-zalo kèm A.icon.zalo */
+.btn.btn.btn.btn.b-zalo.b-zalo{width:100%;justify-content:center;background:#E5F0FF;color:#0057D6;box-shadow:none;border:1px solid #BFD9FF}@media (hover:hover){.btn.btn.btn.btn.b-zalo.b-zalo:hover:not(:disabled){background:#D6E7FF;color:#0057D6}}
 
 /* o-chon:dau */
 /* ===== Ô chọn (<select>): mũi tên chung, danh sách xổ xuống do o-chon.js vẽ (docs/10 mục 68). web chép phần giữa hai dòng o-chon này vào site.css khi đồng bộ ===== */
@@ -4087,10 +4093,10 @@ select:disabled{cursor:default}
 .oc-nhom{padding:8px 12px 4px;font-size:13px;font-weight:600;color:var(--mute)}
 /* o-chon:cuoi */
 /* Nút mở Zalo màu xanh Zalo, nhận ra nhờ logo trong nút (A.icon.zalo). Nút hỏi, liên hệ tư vấn viên, tư vấn lộ trình theo màu nút chính, dùng A.icon.chat; dạng link chữ thì logo xanh, chữ giữ màu chính (anh, 30/12/2026) */
-.btn.btn.btn.btn:not(.b-link,.b-q):has(.ic-zl){background:#0068FF;color:#fff;border:0;box-shadow:0 4px 0 #0050C7}
-.btn.btn.btn.btn-sm:not(.b-link,.b-q):has(.ic-zl){box-shadow:0 3px 0 #0050C7}
-@media (hover:hover){.btn.btn.btn.btn:not(.b-link,.b-q):hover:not(:disabled):has(.ic-zl){background:#005BE0;color:#fff;filter:none}}
-.btn.btn.btn.btn:not(.b-link,.b-q):active:not(:disabled):has(.ic-zl){box-shadow:0 1px 0 #0050C7}
+.btn.btn.btn.btn:not(.b-link,.b-q,.b-zalo):has(.ic-zl){background:#0068FF;color:#fff;border:0;box-shadow:0 4px 0 #0050C7}
+.btn.btn.btn.btn-sm:not(.b-link,.b-q,.b-zalo):has(.ic-zl){box-shadow:0 3px 0 #0050C7}
+@media (hover:hover){.btn.btn.btn.btn:not(.b-link,.b-q,.b-zalo):hover:not(:disabled):has(.ic-zl){background:#005BE0;color:#fff;filter:none}}
+.btn.btn.btn.btn:not(.b-link,.b-q,.b-zalo):active:not(:disabled):has(.ic-zl){box-shadow:0 1px 0 #0050C7}
 .btn.btn.btn.btn.b-o.b-o:has(.ic-zl){background:#E5F0FF;color:#0057D6;box-shadow:none;border:1px solid #BFD9FF}
 @media (hover:hover){.btn.btn.btn.btn.b-o.b-o:hover:not(:disabled):has(.ic-zl){background:#D6E7FF;color:#0057D6}}
 .ic-zl{flex:none}
