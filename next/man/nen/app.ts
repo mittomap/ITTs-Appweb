@@ -1103,17 +1103,15 @@ export interface AppCu {
   mentorThanh(cach: string, tran?: number): { moc: number[]; chu(v: number): string; nhan: string; vach: [number, string][] } | null;
   tamMark(m: unknown): string;
   addonTipBtn?: (ky: string) => string;
-  /** Học 1 kèm 1 (goal-calc.js, ban.js): S { ex, lv, goi, ai, n } */
+  /** Mentor và Giáo viên (goal-calc.js, ban.js): S { ex, lv, ai, cach, goi, n, q } */
   k1On(T: unknown, ky: string): boolean;
   k1Coi(ky: string, dau?: string): Record<string, unknown>;
-  k1Bam(S: Record<string, unknown>, v: string): Record<string, unknown>;
+  k1Giu(S: Record<string, unknown>): Record<string, unknown>;
+  k1Nghe(goc: Element, lay: () => { S: Record<string, unknown>; o: unknown }, dat: (S: Record<string, unknown>) => void): () => void;
   k1Html(T: unknown, S: Record<string, unknown>, o: unknown): string;
   k1O(o: Record<string, unknown>): unknown;
-  k1Hoi(S: Record<string, unknown>): void;
-  k1Cuon(goc: Element | null, v: string): void;
   k1ThuO(cho: string, ky: string, dau?: string): string;
   k1Nut(goi: string, chu: string): string;
-  k1Nho: Record<string, unknown>;
   TUTOR?: unknown;
   curBtn(khoa: string): string;
   setFocus(ky: string): void;

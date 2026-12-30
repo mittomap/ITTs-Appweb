@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 3182b92f0faa6a03 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 40c086e7cca2d3eb */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -1815,29 +1815,19 @@
   // man/nen/kem1.tsx
   var import_react7 = __toESM(require_react());
   var import_jsx_runtime11 = __toESM(require_jsx_runtime());
-  function KhoiKem1({ ex, dau, daKiemTra }) {
+  function KhoiNguoiDay({ ex, dau, daKiemTra, theoBuoi }) {
     const goc2 = (0, import_react7.useRef)(null), [S, datS] = (0, import_react7.useState)(() => ({ cua: ex + "|" + (dau || ""), S: A.k1Coi(ex, dau) })), cua = ex + "|" + (dau || "");
-    const nay = S.cua === cua ? S.S : A.k1Coi(ex, dau);
-    if (!A.k1On(A.TUTOR, ex)) return null;
-    return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_jsx_runtime11.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
-      "section",
-      {
-        ref: goc2,
-        className: "k1 k1-the mt-4.5 p-5.5 rounded-18 bg-card border border-line max-900:p-4",
-        "data-tour-at": "hoc-1-1",
-        onClick: (e) => {
-          const b = e.target.closest("[data-k1],[data-k1hoi]");
-          if (!b) return;
-          const v = b.dataset.k1;
-          if (!v) return A.k1Hoi(nay);
-          const m = A.k1Bam(nay, v);
-          A.k1Nho = { goi: m.goi, ai: m.ai, n: m.n };
-          datS({ cua, S: m });
-          requestAnimationFrame(() => A.k1Cuon(goc2.current, v));
-        },
-        children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Html, { h: A.k1Html(A.TUTOR, nay, A.k1O({ h: "h2", nut: "btn b-r", kham: daKiemTra ? A.k1ThuO("kiem-tra", ex, dau) : "" })) })
-      }
-    ) });
+    const nay = S.cua === cua ? S.S : A.k1Coi(ex, dau), co = A.k1On(A.TUTOR, ex), o = A.k1O(Object.assign({ h: "h2", nut: "btn b-r", kham: daKiemTra ? A.k1ThuO("kiem-tra", ex, dau) : "" }, theoBuoi ? { cach: ["buoi"] } : {}));
+    const moi = (0, import_react7.useRef)({ S: nay, o, cua });
+    (0, import_react7.useEffect)(() => {
+      moi.current = { S: nay, o, cua };
+    });
+    (0, import_react7.useEffect)(
+      () => goc2.current ? A.k1Nghe(goc2.current, () => moi.current, (m) => datS({ cua: moi.current.cua, S: A.k1Giu(m) })) : void 0,
+      [co]
+    );
+    if (!co) return null;
+    return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("section", { ref: goc2, className: "k1 k1-the mt-4.5 p-5.5 rounded-18 bg-card border border-line max-900:p-4", "data-tour-at": "mentor-giao-vien", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Html, { h: A.k1Html(A.TUTOR, nay, o) }) });
   }
 
   // man/tu-van/chung.tsx
@@ -2632,7 +2622,7 @@
           }
         )
       ] }),
-      xong && !R.cls && !R.done ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(KhoiKem1, { ex: R.exam, dau: R.goal, daKiemTra: M.S.nowMode === "test" && !!M.S.tested }) : null
+      xong && !R.cls && !R.done ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(KhoiNguoiDay, { theoBuoi: true, ex: R.exam, dau: R.goal, daKiemTra: M.S.nowMode === "test" && !!M.S.tested }) : null
     ] });
   }
 
@@ -4006,7 +3996,7 @@
           ] })
         ] })
       ] }),
-      R.cls ? null : /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(KhoiKem1, { ex: R.exam, dau: R.goal, daKiemTra: X2.S.nowMode === "test" && !!X2.S.tested }),
+      R.cls ? null : /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(KhoiNguoiDay, { theoBuoi: true, ex: R.exam, dau: R.goal, daKiemTra: X2.S.nowMode === "test" && !!X2.S.tested }),
       /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { className: "flex gap-4.5 flex-wrap justify-center text-14 m-0", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
         "button",
         {
@@ -4966,7 +4956,7 @@
           );
         }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(KhoiKem1, { ex }),
+      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(KhoiNguoiDay, { ex }),
       /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("section", { className: "gx-sec", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("p", { className: "muted", children: [
         U("gHaveAcc", "Đã có tài khoản?") + " ",
         /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("button", { type: "button", className: "btn b-link", "data-login": "", children: U("loginBtn", "Đăng nhập") })

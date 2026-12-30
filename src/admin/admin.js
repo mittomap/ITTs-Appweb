@@ -271,7 +271,7 @@
     VTOPICS: { img: 'Ảnh bìa (đường dẫn ảnh, hoặc một emoji)', level: 'Trình độ', src: 'Nguồn (olms = lấy từ OLMS)', words: 'Các từ' },
     CHEP: { title: 'Tên bài', nhom: 'Loại bài', canh: 'Tình huống (bài giao tiếp)', img: 'Ảnh bìa (đường dẫn ảnh)', src: 'Nguồn (olms = lấy từ OLMS)', s: 'Các câu trong bài' },
     MODULES: { tam: 'Tạm khóa: thẻ còn hiện kèm ổ khóa, chưa vào học, chưa mua được', menu: 'Hiện ở menu trái, dưới Module khác (máy tính)', desc: 'Mô tả ngắn: thẻ module, dòng dưới tên ở chỗ mua', tips: 'Popup khi bấm nút chữ i ở chỗ mua: mỗi dòng một ý ({n} = tổng số bài)' },
-    'TUTOR.gia': { buoi: 'Số buổi', mentor: 'Mentor', b1: 'Giáo viên, mục tiêu B1', b2: 'Giáo viên, mục tiêu B2' },
+    'TUTOR.gia': { buoi: 'Số buổi', mentor: 'Mentor', gv: 'Giáo viên' },
     'TUTOR.goi': { buoi: 'Số buổi (nhiều mức thì cách nhau dấu phẩy)', mentor: 'Mentor dạy mục tiêu (B1, B2; trống = không dạy)', gv: 'Giáo viên dạy mục tiêu (B1, B2; trống = không dạy)' },
     'TUTOR.thu': { buoi: 'Số buổi', b1: 'Giá mục tiêu B1', b2: 'Giá mục tiêu B2 (0 = không mời)' },
     'TUTOR.text': { mentor: 'Tên người dạy: Mentor', gv: 'Tên người dạy: Giáo viên', buoi: 'Ô chọn số buổi · {n}', motLan: 'Câu báo mỗi người mua một lần', thuS1: 'Gói thử có một buổi · {phut}' },

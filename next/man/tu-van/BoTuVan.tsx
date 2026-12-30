@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { A } from '../nen/app';
 import { Icon } from '../nen/chung';
 import { Html } from '../nen/html';
-import { KhoiKem1 } from '../nen/kem1';
+import { KhoiNguoiDay } from '../nen/kem1';
 import { useDuLieu, veLai } from '../nen/man';
 import { CauSaiKiemTra, Chon, G, KhaNangDat, KhuyenChonGoi, MucThemNua, TheTocDo, ThanhKeo, coMucThem, coTheTocDo, dien, muot, so } from './chung';
 import type { KetQua, LoiKetQua, DauKetQua, LuaChon } from './kieu';
@@ -733,7 +733,7 @@ export function BoTuVan({ M, nhan }: { M: MayTuVan; nhan?: () => void }) {
           )}
         </section>
       </div>
-      {xong && !R.cls && !R.done ? <KhoiKem1 ex={R.exam} dau={R.goal} daKiemTra={M.S.nowMode === 'test' && !!M.S.tested} /> : null}
+      {xong && !R.cls && !R.done ? <KhoiNguoiDay theoBuoi ex={R.exam} dau={R.goal} daKiemTra={M.S.nowMode === 'test' && !!M.S.tested} /> : null}
     </>
   );
 }

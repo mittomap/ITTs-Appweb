@@ -668,8 +668,7 @@
   A.MENTOR_ROOM = {
     on: true,
     slots: [
-      { name: 'Ca sáng', from: '09:00', to: '12:00', on: true },
-      { name: 'Ca chiều tối', from: '15:00', to: '20:00', on: true }
+      { name: 'Ca tối', from: '18:00', to: '20:00', on: true } /* anh chốt 30/12/2026: thứ Hai đến Chủ nhật, 18:00 đến 20:00 */
     ],
     days: [1, 2, 3, 4, 5, 6, 0],
     rooms: [
@@ -685,7 +684,7 @@
     zoomTrim: true, /* thanh công cụ Zoom chỉ giữ mic và camera; ẩn chia sẻ, chat, phụ đề, phản ứng, ghi hình, AI, nút đổi bố cục... (rời phòng dùng nút của app) */
     hvVoice: 'nu', /* giọng câu gọi học viên: 'nu' (nữ) hoặc 'nam'. Câu gọi Mentor chọn Thầy/Cô và giọng trên thẻ từng Mentor (Tài khoản Mentor) */
     autoAV: true, /* Mentor: phòng không có học viên thì tự tắt mic, camera; có học viên được gọi hoặc vào phòng thì tự bật. Học viên: vào phòng tự bật mic, camera */ /* khung video Zoom rộng tối đa (px), căn giữa; khung chính là người kia, hình mình là ô nhỏ */
-    turnMins: 5,
+    turnMins: 10, /* anh chốt 30/12/2026 (trước là 5) */
     lastMins: 5, /* nhận lượt cuối: người mới chỉ vào hàng chờ khi còn kịp bắt đầu lượt trước giờ hết khung trực ít nhất ngần này phút */
     warnMins: 1,
     callSecs: 30, /* anh đổi 17/12/2026: mỗi lần gọi chờ 30 giây */

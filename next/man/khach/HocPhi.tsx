@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { A } from '../nen/app';
 import { Icon } from '../nen/chung';
 import { Html } from '../nen/html';
-import { KhoiKem1 } from '../nen/kem1';
+import { KhoiNguoiDay } from '../nen/kem1';
 import { dangKy, useDuLieu, useGiuCho, veLai } from '../nen/man';
 import { so } from '../tu-van/chung';
 import { DaChon, HocPhiThang, K, OChang, SanKhau, ThanhKyThi, U, chonKy, toiTuVan } from './chung';
@@ -236,7 +236,7 @@ function HocPhi() {
           })}
         </div>
       </section>
-      <KhoiKem1 ex={ex} />
+      <KhoiNguoiDay ex={ex} />
       <section className="gx-sec">
         <p className="muted">
           {U('gHaveAcc', 'Đã có tài khoản?') + ' '}

@@ -1,4 +1,4 @@
-/* Thành phần bán hàng dùng chung (23/12/2026): chọn Mentor theo ngày, tháng; dòng chiến dịch ưu đãi dưới thanh số tháng; Học 1 kèm 1.
+/* Thành phần bán hàng dùng chung (23/12/2026): chọn Mentor theo ngày, tháng; dòng chiến dịch ưu đãi dưới thanh số tháng; Mentor, Giáo viên theo buổi.
    Dữ liệu: data/ban.js. Dùng ở Mua thêm (account.js), Thanh toán (checkout.js), Tư vấn đạt mục tiêu (goal.js), Học phí khách (guest.js) */
 (function (A) {
   const esc = (x) => A.esc(x), U = (k, d, v) => String((A.UI_TEXT || {})[k] == null ? d : A.UI_TEXT[k]).replace(/\{(\w+)\}/g, (m, r) => (v && v[r] != null ? v[r] : m));
@@ -61,14 +61,26 @@
     const gia = P.length === 1 ? A.money(+P[0]) : P.map((p) => A.money(+p) + ' (' + G[p].join(', ') + ')').join(', ');
     return `<div class="exp-note bad eb-note" data-tour-at="early"><span class="exp-ic" aria-hidden="true">${A.icon.sparkle(20)}</span><p><b class="eb-l">${esc(c.name)}</b> <b>${esc(String(c.text || 'Mua {moc} tháng, mỗi tháng {gia}.').replace(/\{moc\}/g, ds).replace(/\{gia\}/g, gia))}</b><br><span class="muted">${esc(U('campUntil', 'Áp dụng {het}.', { het: A.campTo(c) }))}</span></p>${noBtn ? '' : `<a class="btn btn-sm b-r" href="${A.auth && A.auth.guest ? '#/khoa-hoc' : A.url.goal ? A.url.goal() : '#/khoa-hoc'}">${esc(U('campBtn', 'Xem học phí'))}</a>`}${A.adminMode && A.adminMode() ? `<span class="inline-flex items-center gap-1 px-2 py-0.75 rounded-8 bg-card border border-line text-ink2 normal-case tracking-[0] cursor-pointer" role="button" tabindex="0" data-admat="#/chien-dich" title="Sửa chiến dịch trong trình soạn">${A.icon.pen(13)} Sửa</span>` : ''}</div>`; };
 
-  /* ---------- Học 1 kèm 1 (A.TUTOR; cách chọn gói, tính giá, khung hiện: A.k1* ở goal-calc.js) ---------- */
+  /* ---------- Mentor và Giáo viên (A.TUTOR; cách chọn, tính giá, khung hiện: A.k1* ở goal-calc.js) ---------- */
   A.k1Nho = {}; /* lựa chọn đang xem, giữ khi chuyển giữa Tư vấn, Học phí, cửa sổ Mua thêm */
-  A.k1Coi = (ex, goal, lv) => { const N = A.k1Nho; return Object.assign({ goi: '', ai: '', n: 0 }, N, { ex, lv: lv || A.k1Muc(A.TUTOR || {}, ex, goal) }); };
-  A.k1O = (o) => Object.assign({ icon: A.icon.zalo(18) + ' ', dau: A.tamMark(A.TUTOR) }, o);
-  A.k1Hoi = (S) => { const T = A.TUTOR || {}, C = S.thu ? S : A.k1Chon(T, S); if (!C || !A.zaloGo) return; const [ask, dong] = A.k1Tin(T, C); A.zaloGo('học 1 kèm 1', [dong], '', { ask }); };
-  /* Dòng gói thử ở một chỗ: sau bài kiểm tra trình độ, sau bài Nói, Sổ câu sai. Không hợp mục tiêu, kỳ thi thì trống */
+  A.k1Coi = (ex, goal, lv) => { const N = A.k1Nho; return Object.assign({ ai: '', cach: '', goi: '', n: 0, q: 0 }, N, { ex, lv: lv || A.k1Muc(A.TUTOR || {}, ex, goal) }); };
+  A.k1Giu = (S) => { A.k1Nho = { ai: S.ai, cach: S.cach, goi: S.goi, n: S.n, q: S.q }; return S; };
+  /* Giá App kèm Mentor từng mốc tháng: khách, người chưa có gói app không mua riêng Mentor theo tháng */
+  /* Thanh trượt chung của app; kéo thì cả dòng chữ lẫn tổng tiền đổi theo (A.k1Keo) */
+  A.k1O = (o) => { const O = Object.assign({ icon: A.icon.zalo(18) + ' ', dau: A.tamMark(A.TUTOR), han: A.MENTOR_VALID, phong: A.MENTOR_ROOM }, o); O.thanh = (moc, n, chu, nhan, vach) => { A.glFmt.k1n = chu; return `<div class="sh-mo k1-sl">${A.glSlider('k1n', moc, n, chu, nhan, vach, null)}</div>`; }; return O; };
+  A.k1Hoi = (S, o) => { const T = A.TUTOR || {}, C = S.thu || S.g || S.ten ? S : A.k1Xong(T, S, o); if (!C || !A.zaloGo) return; const [ask, dong] = A.k1Tin(T, C); A.zaloGo(C.ten || (T.text || {})[C.ai] || T.title, [dong], '', { ask }); };
+  /* Dòng gói thử ở một chỗ (đang tắt). Không hợp mục tiêu, kỳ thi thì trống */
   A.k1ThuO = (at, ex, goal) => { const T = A.TUTOR || {}, lv = A.k1Muc(T, ex, goal); return A.k1ThuHtml(T, A.k1Thu(T, at, ex, lv), ex, lv, { icon: A.icon.zalo(16) + ' ' }); };
-  /* Điện thoại: chọn nhu cầu xong thì đưa thẻ gói vào tầm mắt */
-  A.k1Cuon = (goc, v) => { if (!/^goi:/.test(v) || !matchMedia('(max-width:900px)').matches) return; const k = goc && goc.querySelector('.k1-k'); if (k) k.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
-  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-k1thu]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const [id, ex, lv] = b.dataset.k1thu.split('|'), T = A.TUTOR || {}, x0 = (T.thu || []).find((x) => x && x.id === id), x = x0 && A.k1Thu(T, x0.at, ex, lv); if (x) A.k1Hoi({ ex, lv, thu: x }); }, true);
+  /* Bấm một mục: phần giải thích hiện dưới lưới, chưa thấy hết thì cuộn vừa đủ */
+  A.k1Cuon = (goc, v) => { if (!/^goi:/.test(v)) return; const k = goc && goc.querySelector('.k1-ct'); if (k && k.firstChild) k.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  /* Khối .k1 nằm trong goc: nghe bấm ô, kéo thanh. lay() trả { S, o }, dat(S) vẽ lại. Trả hàm gỡ */
+  A.k1Nghe = (goc, lay, dat) => {
+    const bam = (e) => { const b = e.target.closest && e.target.closest('[data-k1],[data-k1hoi]'); if (!b || !goc.contains(b)) return; e.preventDefault(); const { S, o } = lay(), v = b.dataset.k1; if (!v) return A.k1Hoi(S, o);
+      dat(A.k1Bam(Object.assign({}, S, (({ ai, cach }) => ({ ai, cach }))(A.k1Du(A.TUTOR, S, o))), v)); requestAnimationFrame(() => { const f = goc.querySelector(`[data-k1="${v}"]`); if (f) f.focus({ preventScroll: true }); A.k1Cuon(goc, v); }); };
+    const thanh = (e) => (e.target.dataset && e.target.dataset.gr === 'k1n' && goc.contains(e.target) ? +e.target.dataset.stops.split(',')[+e.target.value] : 0);
+    const keo = (e) => { const v = thanh(e); if (v) { const { S, o } = lay(); A.k1Keo(A.TUTOR, S, o, goc, v); } };
+    const tha = (e) => { const v = thanh(e); if (!v) return; const { S, o } = lay(); dat(A.k1Tha(A.TUTOR, S, o, v)); requestAnimationFrame(() => { const r = goc.querySelector('[data-gr="k1n"]'); if (r) r.focus({ preventScroll: true }); }); };
+    goc.addEventListener('click', bam); goc.addEventListener('input', keo); goc.addEventListener('change', tha);
+    return () => { goc.removeEventListener('click', bam); goc.removeEventListener('input', keo); goc.removeEventListener('change', tha); }; };
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-k1thu]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const C = A.k1Ma(A.TUTOR || {}, b.dataset.k1thu); if (C) A.k1Hoi(C); }, true);
 })(window.App);
