@@ -4,6 +4,7 @@ import { Be, Icon } from '../nen/chung';
 import { Html } from '../nen/html';
 import { TheDangNhap } from '../nen/TheChan';
 import { dangKy, useChan, useDuLieu, useGiuCho, useNghe, veLai } from '../nen/man';
+import { CachDung } from './CachDung';
 import { C, Q, T } from './chung';
 import { guiLaiGhiChu } from './ghi-chu';
 import { LichSu, type Loc } from './LichSu';
@@ -70,39 +71,6 @@ function DauTrangMentor({ mo }: { mo: boolean }) {
         </div>
       ) : null}
     </section>
-  );
-}
-function CachDung() {
-  return (
-    <details className="card pad mq-how">
-      <summary>
-        <b>{T('howTitle')}</b>
-      </summary>
-      <ol>
-        <li>{T('how1')}</li>
-        <li>{T('how2') + (Q.rooms().length > 1 ? ' ' + T('how2b') : '')}</li>
-        <li>{T('how3', { s: C().callSecs || 30, n: C().maxCalls || 2 })}</li>
-        <li>{T('how4', { n: C().turnMins || 5 })}</li>
-        <li>{T('how5')}</li>
-      </ol>
-      {Q.consent() ? (
-        <p className="muted mx-0 mt-3 mb-0 text-13 flex gap-2.5 items-center flex-wrap">
-          {T('cWhen', { d: A.fmtDate(Q.consentGet().at) })}{' '}
-          <button
-            type="button"
-            className="btn btn-sm b-o"
-            data-mqa="cOff"
-            onClick={(ev) => {
-              Q.consentSet(false);
-              A.toast(T('cOffDone'), 'ok');
-              veLai(ev.currentTarget);
-            }}
-          >
-            {T('cOff')}
-          </button>
-        </p>
-      ) : null}
-    </details>
   );
 }
 function BanMau({ m }: { m: MayMentor }) {

@@ -531,7 +531,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Cỡ chữ:** tiêu đề đầu trang `clamp(32px, 4.1vw, 52px)` (điện thoại 30px), tiêu đề mục `.gx-h2`, câu hỏi 18–20px đậm, chữ thường 15–18px. Con số kết quả (số tuần) là chữ lớn nhất trong thẻ: 44–60px, không xuống dòng.
 - **Câu hỏi là thẻ to** (`.gx-big`): chữ lớn là lựa chọn, dòng nhỏ là nghĩa; 3 thẻ một hàng (điện thoại 4 mức thành 2 cột). Câu đã trả lời thu thành chip có bút (`.gx-ans`), bấm là hỏi lại. Chọn ở trên, kết quả ở dưới (mục 46).
 - **Một điểm nhấn mỗi vùng:** nút chính nền đặc `.btn.b-r.gx-solid`, rộng hết thẻ kết quả; việc phụ là link (`b-link`) dòng riêng bên dưới. Nút Mua ở Học phí cũng đặc.
-- **Nền:** giấy ấm `--gxP` + quầng màu của bé ở góc phải trên (`radial-gradient` với `--bac`); thẻ trắng bo 22px, bóng mềm. Không viền màu, không dải nền tối (khung máy tối là khung video, được phép theo mục 45).
+- **Nền:** xám nhạt phẳng `--gxP` (= `--bg`, cùng nền phần đã đăng nhập), không quầng màu, không nền kem; trang không có khối đầu trang (Tư vấn, Liên hệ tư vấn viên...) thì cả trang nền này, thẻ trắng (anh 31/12/2026: "đổi lại khung background đằng sau màu xám nhạt ở tất cả các trang"); đổi bé không đổi màu nền; bóng thẻ màu xám trung tính; thẻ trắng bo 22px, bóng mềm. Không viền màu, không dải nền tối (khung máy tối là khung video, được phép theo mục 45).
 - **Cảnh app thật** (`stageOf(cảnh)` trong `guest.js`): cảnh cận dọc quay từ app thật bằng `node scripts/clip-khach.js` (Playwright 360×640, ra `assets/gioi-thieu/vd/<cảnh>.mp4` + `.webp` ảnh chờ, mỗi cảnh một khoảnh khắc: `be-cau` chọn sai bé giải thích, `video-hoi` video dừng hỏi, `so-cau-sai` làm lại câu sai, `lo-trinh` lộ trình tới ngày thi, `thi-thu-diem` điểm thi thử). Chữ trong khung phải đọc được ở cỡ thật; không thu nhỏ cả màn app vào khung. Mỗi trang một cảnh hợp việc của trang, màn mở đầu và Học phí không chung cảnh (mở đầu: cảnh đặc trưng nhất, không phải danh sách trắc nghiệm). Bé đứng cạnh khung và nói theo cảnh (`SAY` trong `guest.js`, chữ `gxSay_*`), bấm bé trên sân khấu là mở trợ lý; bé nổi ẩn khi sân khấu trong tầm mắt (`html.gx-stg-in`) trừ lúc bé đang nói. Clip chỉ chạy khi trong tầm mắt, tắt tiếng, lặp; giảm chuyển động, tiết kiệm dữ liệu, mạng 2G thì chỉ ảnh chờ. Đổi màn app có trong cảnh thì chạy lại `node scripts/clip-khach.js [tên cảnh]`. Không dùng hình vẽ minh họa thay cảnh app.
 - **Bé:** đứng DƯỚI khung máy, không đè lên clip; nói một câu theo bước khách đang ở (chưa chọn: mời chọn; xong: nói lộ trình). Đổi bé thì màu nhấn cả trang đổi. Chọn bé là một hàng chip nhỏ, không to hơn câu hỏi chính.
 - **Chuyển động:** thẻ kết quả trồi lên 0,45 giây, bé nhún nhẹ, thẻ nổi lên khi rê chuột; tất cả tắt khi `prefers-reduced-motion`.
@@ -544,7 +544,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Bấm là thấy đổi trong màn.** Phần đổi nằm quá dưới thì kéo nó lên gần chỗ chọn, đừng tự cuộn trang.
 - **Mở đầu trang học viên** dùng `A.hz({...})` (`util.js`, CSS `.hz`): một câu nói việc tiếp theo của chính người đó, một nút chính, bé đứng bên phải. Trang mà nội dung là danh sách để bấm ngay thì không cần khối nào (mục 7). Mỗi trang chỉ một trong hai.
 - **Con đường đã đi, còn đi** dùng `DuongTo`; các bước trong một bài dùng `DuongNho` (`next/man/nen/duong.tsx`). Bấm vào chặng là mở đúng bài đó. Xanh lá là đã học xong, chấm to có số hoặc nền cam nhạt là đang học; không đặt hình bé lên hàng số bài hay bậc chặng vì bé che chữ (Team academic góp ý 30/12/2026).
-- Cùng hệ hình ảnh với khách (mục 49): nút chính đặc màu có bóng dưới, nền giấy ấm, quầng màu của bé, chữ to ít bậc.
+- Cùng hệ hình ảnh với khách (mục 49): nút chính đặc màu có bóng dưới, nền xám nhạt (quầng màu chỉ nằm trong thẻ đầu trang), chữ to ít bậc.
 - **Trong admin:** việc cần làm và danh sách đứng đầu, phần kỹ thuật (máy chủ, mã, link) gập ở cuối. Cột đầu của bảng là tên người đọc hiểu, mã để cột cuối.
 - Kiểm bằng `node scripts/bo-cuc.js` và người chấm chỉ nhìn ảnh (docs/14 mục 4).
 
@@ -635,7 +635,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 
 ## 55. Ảnh thu nhỏ của màn app phải có khung và tiêu điểm (23/12/2026, anh: "thiếu khung nên nhìn hơi luộm thuộm, hoặc tiêu điểm của ảnh chưa chuẩn")
 
-- **Ảnh hay clip màn app nằm trong khung máy, trên nền riêng:** app dùng `.gx-thb > .gx-dev.ph` (điện thoại); web dùng `.gd-cut > .phone`. Nền `#EFEAE5`, để màn trắng của app không dính vào thẻ trắng.
+- **Ảnh hay clip màn app nằm trong khung máy, trên nền riêng:** app dùng `.gx-thb > .gx-dev.ph` (điện thoại); web dùng `.gd-cut > .phone`. Nền `#E4E7ED`, để màn trắng của app không dính vào thẻ trắng.
 - **Một ảnh một ý, nằm ở hai phần ba trên:** cuộn tới đúng chỗ cần khoe rồi mới chụp, ẩn nút nổi, thanh dưới, dòng phụ không giúp hiểu ảnh.
 - **Đuôi ảnh mờ dần từ khoảng 72%**, không cụt ngang chữ hay nút. Dùng `mask-image`, không dùng dải màu đè lên (hở vạch đen ở đáy).
 - **Cùng một hàng thì cùng tỉ lệ, cùng khung, cùng lề.** Ảnh phải đúng kỳ thi đang chọn.
@@ -888,3 +888,19 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Số chặng, dòng phụ theo mục tiêu thật của khách. Luyện đề trước khi thi không tính là một chặng học.
 - Hồng (`DISPLAY.tvMau.loTrinh`) đứng riêng, không trùng ba màu ô đang chọn (mục 77) và đỏ của nút chính.
 - Điện thoại đang hỏi thì không vẽ thẻ này, để câu hỏi vừa một khung hình; lộ trình hiện ở màn kết quả.
+
+## 79. Khối "hoạt động thế nào": thẻ bước, biểu tượng nhiều màu (31/12/2026, Team academic gửi mẫu cho Hỏi Mentor)
+
+- Năm bước là năm thẻ cùng khuôn, mỗi thẻ: biểu tượng nhiều màu ở góc trái, nhãn số 01 đến 05 mỗi số một màu ở góc phải, tên bước, hai ba câu ngắn. Giữa hai thẻ có mũi tên nhỏ. Tên bước nói rồi thì câu dưới không nhắc lại.
+- **Ngoại lệ thứ hai của luật icon một màu** (ngoại lệ đầu: mục 67): hình minh họa từng bước lấy nhóm Flat Color Icons (`Fc...`) của react-icons, giấy phép MIT. Chỉ import đúng hình cần dùng, không import cả nhóm. Nút, menu, nhãn vẫn dùng `A.icon`.
+- Khối hẹp hơn 900px thì các thẻ xếp dọc, hình bên trái, chữ bên phải, bỏ mũi tên. Đo theo bề rộng khối, không theo màn hình, vì menu trái mở hay đóng làm khối đổi rộng.
+- Tên bước, chữ, dòng phụ sửa ở admin (`howSub`, `how1T` đến `how5T`, `how1` đến `how5`); số phút, số giây lấy từ cài đặt phòng Mentor, không gõ tay.
+
+## 80. Thẻ mời làm thử: biểu tượng, tên, một câu, chân thẻ có mũi tên (30/12/2026, Team academic gửi mẫu thẻ trên OLMS: "Thiết kế lại các thẻ học thử miễn phí này như olms")
+
+- Áp cho khối Học thử miễn phí ở Trang chủ (chưa mua), khối Bạn vẫn làm được (hết hạn). Tên khối nằm ngoài, mỗi lối một thẻ trắng riêng, không lồng ô xám trong một thẻ lớn.
+- Thẻ từ trên xuống: ô biểu tượng màu của mục (mục 67), tên, một câu mô tả, đường kẻ mảnh, chân thẻ có chữ hành động màu bé và mũi tên trong vòng tròn nhạt. Cả thẻ là một link. Rê chuột thì vòng tròn đậm lên, không đổi màu viền.
+- Câu mô tả nói điều app có thật. Số đề đếm từ đề đang mở của đúng kỳ thi mà trang đó mở ra, không gõ số tay.
+- Từ 860px trở xuống: mỗi thẻ một hàng, biểu tượng đứng cạnh tên cho gọn.
+- Hàng Module bên dưới giữ kiểu ô nhỏ: sáu mục, chỉ để tìm nhanh. Ô Hỏi Mentor của người hết hạn cũng giữ kiểu ô việc cần làm, vì chữ của nó đổi theo tình trạng (Mentor đã trả lời, phòng đang mở).
+- Kiểm: `scripts/loai-hv-test.js`.
