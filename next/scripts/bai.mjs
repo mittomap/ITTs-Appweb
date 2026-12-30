@@ -42,7 +42,7 @@ try {
     if (co('--neu-co') && !existsSync(path.join(R, D, 'sessions-vstep-b1ft.js'))) { console.log('Mã nguồn không còn giữ bài, bài nằm trong database.'); process.exit(0); }
     const { M } = docFile(), moc = co('--sau-lay') ? JSON.parse(readFileSync(MOC, 'utf8')) : undefined, r = await T.napNguon(M, { blob: blob(), moc, bo: T.DE_BO });
     console.log(r.dau ? `Đã đưa vào database: ${dem(M)}.` : `Cập nhật ${r.doi.length} mục, ${r.giong} mục giống sẵn, giữ ${r.giu.length} mục đã sửa hoặc đã xóa trong admin.`); if (!r.dau) inL(r.doi); if (r.giu.length) { console.log('Khác bản trong mã nguồn, giữ theo admin:'); inL(r.giu); }
-    if (r.bo.length) console.log(`Dọn ${r.bo.length} đề demo đã thay bằng đề OLMS.`); if (r.boGiu.length) { console.log('Đề demo đã sửa trong admin, để lại:'); inL(r.boGiu, 200); }
+    if (r.bo.length) console.log(`Dọn ${r.bo.length} mục cũ đã bỏ khỏi mã nguồn (đề demo, bài đổi chỗ).`); if (r.boGiu.length) { console.log('Mục cũ đã sửa trong admin, để lại:'); inL(r.boGiu, 200); }
   } else if (viec === 'so') {
     const { M } = docFile(), B = await docDb(), L = soSanh(M, B); console.log('File    :', dem(M)); console.log('Database:', dem(B));
     if (L.length) { console.log(`✗ ${L.length} mục lệch:`); inL(L, 40); process.exitCode = 1; } else console.log(`✓ Khớp từng ký tự cả ${Object.keys(M).length} mục.`);
