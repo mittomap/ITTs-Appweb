@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 30/12/2026
 
+- [app] [web] **Thẻ lật từ vựng: xám khi chưa lật, cả thẻ xanh lá khi đã lật** (Team academic yêu cầu), bỏ nền hồng theo bé; Sổ tay của tôi và thẻ học thử trên web cùng kiểu. docs/10 mục 80.
 - [app] **Đích của mọi con đường là logo trung tâm** thay lá cờ (anh yêu cầu): Trang chủ, Lộ trình, Khóa học, Tiến độ. docs/10 mục 74.
 - [app] [web] **Bỏ họa tiết hạt dâu, lát cam, tim phía sau bé** ở mọi khối đầu trang (anh yêu cầu), nền trơn nhạt; bé giữ nguyên. docs/10 mục 35.
 - [app][web] **Biểu tượng cho mọi mục con trong menu quản trị, màu cho hộp Trợ giúp** (Team academic yêu cầu); trang quản trị mở sẵn tự lấy bản mới, trước đây phải tự tải lại mới thấy thay đổi. docs/02, docs/10 mục 67.

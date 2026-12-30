@@ -28,8 +28,6 @@
   /* topic: tên chủ đề hoặc 'Buổi n' */
   A.wordArt = (word, topic) => {
     const k = String(word || '').toLowerCase(), own = A.WORD_PIC[k] || vt()[k], T = A.TOPIC_ART[topic] || A.TOPIC_ART[String(topic || '').replace('Bài học', 'Buổi')] || DEF; /* bản nháp cũ ghi khóa "Buổi 1" */
-    return { pic: own || T[0], own: !!own, c1: T[1], c2: T[2] };
+    return { pic: own || T[0], own: !!own };
   };
-  /* Thuộc tính style + lớp cho mặt thẻ */
-  A.cardBg = (a) => `style="--fc1:${a.c1};--fc2:${a.c2}" data-pic="${a.pic}"`;
 })(window.App);

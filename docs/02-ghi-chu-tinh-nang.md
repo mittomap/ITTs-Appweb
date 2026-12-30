@@ -94,6 +94,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 ### 2. Flashcard và Sổ tay
 - **Mô tả:** Thẻ từ lật xem nghĩa trong bài học; Sổ tay của bài học (Sổ từ vựng, Sổ ngữ pháp) mở dạng ngăn bên phải. Bộ sưu tập từ vựng theo topic, Sổ tay từ cá nhân.
 - **File chính:** `src/js/views/notes.js`, `tools.js`, màn: `next/man/module/TuVung.tsx`, `SoTayTu.tsx`, hình `src/js/data/wordpics.js`, từ `src/js/data/vtopics.js`.
+- **Màu thẻ (31/12/2026):** chưa lật xám, lật rồi cả thẻ xanh lá, mọi bé như nhau (docs/10 mục 80). Bấm lại thì úp xuống về xám, vẫn tính là đã xem. Kiểm: `node scripts/the-lat-test.js`.
 - **Dữ liệu:** `S.vocab` (từ đã thuộc), `S.notebook` (Sổ tay), `sessionStorage['itts-vocab']` (bộ lọc).
 - **Giới hạn:** hình là emoji/SVG, chưa có ảnh; chưa có lặp lại ngắt quãng (SRS).
 

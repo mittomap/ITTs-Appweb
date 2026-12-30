@@ -895,3 +895,12 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - **Ngoại lệ thứ hai của luật icon một màu** (ngoại lệ đầu: mục 67): hình minh họa từng bước lấy nhóm Flat Color Icons (`Fc...`) của react-icons, giấy phép MIT. Chỉ import đúng hình cần dùng, không import cả nhóm. Nút, menu, nhãn vẫn dùng `A.icon`.
 - Khối hẹp hơn 900px thì các thẻ xếp dọc, hình bên trái, chữ bên phải, bỏ mũi tên. Đo theo bề rộng khối, không theo màn hình, vì menu trái mở hay đóng làm khối đổi rộng.
 - Tên bước, chữ, dòng phụ sửa ở admin (`howSub`, `how1T` đến `how5T`, `how1` đến `how5`); số phút, số giây lấy từ cài đặt phòng Mentor, không gõ tay.
+
+## 80. Thẻ lật từ vựng: xám là chưa lật, xanh lá là đã lật (31/12/2026, Team academic: "ban đầu màu xám nhấn vào đổi tông xanh")
+
+- Màu chỉ nói một điều: thẻ đã lật hay chưa. Chưa lật: cả thẻ nền xám nhạt, chữ mực. Lật rồi: cả thẻ sang xanh lá nhạt, từ và nghĩa màu xanh đậm. Lướt mắt là biết còn thẻ nào chưa xem.
+- Không đổi màu thẻ theo bé, theo chủ đề. Mọi thẻ lật dùng chung: thẻ trong bài học (`.fc`), thẻ lớn ở Sổ tay của tôi (`.vflash`), thẻ học thử trên web (`.gm-card`).
+- Ô "Xem nghĩa" nền trắng, rộng hết thẻ, sát đáy, cao bằng nhau ở mọi thẻ. Nghĩa hiện đúng trong ô đó, chỗ đã giữ sẵn nên lật thẻ không làm hàng cao lên.
+- Nghĩa ghi kèm câu dịch ("nghĩa · câu dịch") thì nghĩa đứng riêng, đậm; câu dịch chữ nhỏ bên dưới. Không để hai thứ thành một khối đậm. Dùng `NghiaThe` ở `next/man/nen/chung.tsx`.
+- Khung tranh nền trắng rộng hết thẻ, tranh nằm giữa.
+- Kiểm: `scripts/the-lat-test.js`.

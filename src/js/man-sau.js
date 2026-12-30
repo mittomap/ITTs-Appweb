@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 7fc616ca5210e9fa */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu b9503de9eb27d1f5 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -478,7 +478,6 @@
         "button",
         {
           className: "vflash relative w-[min(520px,100%)] h-65 [border:0] p-0 [background:none] [perspective:1000px] cursor-pointer [font:inherit] [&_b]:text-30 [&_b]:text-ink [&_small]:text-14 [&_small]:text-mute [&_em]:text-13 [&_em]:text-mute" + (lat ? " on" : "") + (hinh.own ? "" : " fc-topic"),
-          style: (0, import_chung3.kieu)({ "--fc1": hinh.c1, "--fc2": hinh.c2 }),
           "data-pic": hinh.pic,
           "data-flip": "",
           "aria-label": "Lật thẻ",
@@ -492,7 +491,7 @@
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("em", { children: "Bấm để xem nghĩa" })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "f-back", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: v.m }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.NghiaThe, { m: v.m }) }),
               v.ex ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: v.ex }) : null
             ] })
           ]
@@ -3883,7 +3882,7 @@
     tab,
     trai,
     chan,
-    kieu: kieu7,
+    kieu: kieu5,
     dau: dau2,
     ruot,
     tren,
@@ -3901,10 +3900,10 @@
           ruot || /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(
             "div",
             {
-              className: "kd-hai" + (trai ? "" : " mot") + (kieu7 === "nghe" ? " nghe" : kieu7 ? " deu" : ""),
+              className: "kd-hai" + (trai ? "" : " mot") + (kieu5 === "nghe" ? " nghe" : kieu5 ? " deu" : ""),
               children: [
                 trai,
-                /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "kd-phai rl-col-q" + (kieu7 === "tu-do" ? "" : " kd-cau"), children })
+                /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "kd-phai rl-col-q" + (kieu5 === "tu-do" ? "" : " kd-cau"), children })
               ]
             }
           ),
@@ -7635,7 +7634,7 @@
     /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_html22.Html, { h: import_app37.A.wbook.link("m", id) }),
     /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "muted", children: chu22 })
   ] }) : null;
-  var HangTab = ({ kieu: kieu7, ds, nay, mo: mo2 }) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "mk-tabs", children: ds.map((x) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { ...{ ["data-" + kieu7]: x.ma }, "aria-pressed": x.ma === nay, onClick: () => mo2(x.ma), children: x.ten }, x.ma)) });
+  var HangTab = ({ kieu: kieu5, ds, nay, mo: mo2 }) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "mk-tabs", children: ds.map((x) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { ...{ ["data-" + kieu5]: x.ma }, "aria-pressed": x.ma === nay, onClick: () => mo2(x.ma), children: x.ten }, x.ma)) });
 
   // man/thi-thu/BoCau.tsx
   var import_jsx_runtime33 = __toESM(require_jsx_runtime());
@@ -12928,8 +12927,7 @@
         return /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(
           "button",
           {
-            className: "fc flex flex-col items-start text-left rounded-14 border-2 border-line [box-shadow:0_3px_0_var(--line)] bg-card min-h-26 px-3.5 py-3 gap-1 max-600:min-h-0 max-600:p-2.5 fc-art" + (pic ? " fc-img" : duHinh ? "" : " fc-topic fc-chu") + (mo2 ? " on" : ""),
-            style: (0, import_chung58.kieu)({ "--fc1": art.c1, "--fc2": art.c2 }),
+            className: "fc flex flex-col items-start text-left rounded-14 border-2 min-h-26 px-3.5 py-3 gap-1 max-600:min-h-0 max-600:p-2.5 fc-art" + (pic ? " fc-img" : duHinh ? "" : " fc-topic fc-chu") + (mo2 ? " on" : ""),
             "data-pic": art.pic,
             "data-flip": i,
             "aria-pressed": mo2,
@@ -12942,7 +12940,10 @@
                 /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("bdi", { className: "r-ipa whitespace-nowrap", children: x }, k)
               ]) }) : null,
               w[2] ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(ViDu, { cau: w[2], tu: w[0] }) : null,
-              /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { children: mo2 ? w[1] : "Xem nghĩa" })
+              /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("span", { className: "fc-nghia", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("u", { children: mo2 ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_chung58.NghiaThe, { m: w[1] }) : "Xem nghĩa" }),
+                mo2 ? null : /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("u", { className: "cho", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(import_chung58.NghiaThe, { m: w[1] }) })
+              ] })
             ]
           },
           i
