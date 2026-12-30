@@ -665,6 +665,8 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Link trỏ tới phần nào thì mở và cuộn tới phần đó, phần khác thu lại. Mở phần khác thì địa chỉ đổi theo để gửi link được.
 - Việc chính ở đầu trang đứng yên, không đổi theo phần đang xem thử.
 - **Cây nhiều cấp phải nhìn ra cấp ngay** (anh, 24/12/2026: "chưa rõ ràng về cấp bậc"): cấp trên chữ to, đậm hơn cấp dưới, không bao giờ ngược lại; cấp dưới thụt vào trong khung của cấp trên; mỗi cấp một dấu riêng (chặng: ô vuông ghi trình độ `A.oChang`, bài: vòng tròn `.pring`, phần: ô số). Hàng nào thu gọn được thì đều có mũi tên, kể cả hàng đang mở. Nền cam nhạt chỉ có nghĩa "đang học", không dùng cho "đang mở". Không dùng vạch màu.
+- **Hàng ô chọn xổ nội dung bên dưới thì ô đang mở phải khác hẳn** (30/12/2026): nền hồng nhạt, chữ đỏ như `.sh-seg`; chỉ đổi chiều mũi tên là chưa đủ. Ô đang học nằm cùng hàng thì dùng chấm cam, nền trắng: hai nền nhạt gần màu cạnh nhau là không phân biệt được. Bấm ô nào thì bên dưới là việc làm được ngay (danh sách bài), không phải trang giới thiệu, trừ khi người đó chưa có quyền học.
+- **Một con số thời gian chỉ nói ở một chỗ:** câu giới thiệu không ghi "xong trong 4 tuần" khi ô Thời lượng đã tính theo giờ học của người xem.
 - **Các lựa chọn cùng loại thì luôn bày đủ, đứng cạnh nhau** (anh, 24/12/2026: "mỗi một nhịp là 1 chương trình khác nhau"): 3 tốc độ của một chặng là 3 ô ngang hàng, không để một tốc độ thành dòng lẻ. Lựa chọn chưa có thì ghi "Đang soạn", nền xám, không bấm. Chỗ nào bày ra để xem thì có luôn nút để chọn ngay tại đó.
 - **Bộ thẻ có hình thì mọi thẻ đều có hình** (24/12/2026): thiếu dù một thẻ thì cả bộ để chữ, không chèn hình đại diện chung chung vào chỗ thiếu. Thẻ cùng bộ cao bằng nhau.
 
@@ -689,7 +691,7 @@ Nút trong dải báo dùng đúng `.btn.btn-sm` kèm kiểu màu có thật (`b
 - `scripts/ngat-dong-test.js` đo mọi màn ở 5 cỡ; web: `scripts/kiem-tra-ngat-dong.js`. Chỗ cố ý để thì ghi vào `BO_QUA` kèm lý do.
 - **Từ ghép ở câu ngắn đi cùng nhau** (tiêu đề, nút, dòng phụ tới 120 chữ cái): "một / học viên thật", không "học / viên". Danh sách từ ở `GHEP` trong `ngat-dong.js`, thiếu thì thêm vào đó. Đoạn văn dài thì ngắt giữa từ là bình thường.
 - **Giữ cụm mà tốn thêm một dòng thì thôi giữ:** "Học Bài 4, phần 3 đến / 11: The waiting game" (2 dòng) hơn 3 dòng thừa chỗ. `ngat-dong.js` tự đo; bài kiểm báo "thêm dòng".
-- **Nhãn chen chữ (28/12/2026, anh gửi ảnh thẻ đề gãy "Đọ/c"):** hàng có chữ kèm nhãn thì chữ chỉ được xuống dòng giữa hai chữ (`min-width:min-content`, không `overflow-wrap:anywhere`), nhãn không co (`flex:none`). Hàng đầu thẻ đề chỉ có loại đề và điểm; nhãn OLMS / Demo của đội kiểm nội dung nằm ở dòng số liệu. Bài kiểm đo thêm "gãy chữ", "bóp nhãn", và bật nhãn này khi chạy (`itts-nhan`), vì mặc định trình duyệt tự động không vẽ nên trước đó không bài kiểm nào thấy lỗi.
+- **Nhãn chen chữ (28/12/2026, anh gửi ảnh thẻ đề gãy "Đọ/c"):** hàng có chữ kèm nhãn thì chữ chỉ được xuống dòng giữa hai chữ (`min-width:min-content`, không `overflow-wrap:anywhere`), nhãn không co (`flex:none`). Hàng đầu thẻ đề chỉ có loại đề và điểm. Bài kiểm đo thêm "gãy chữ", "bóp nhãn".
 
 ## 63. Màn hình rộng: phóng cả app cho đầy, hai lề bằng nhau (28/12/2026, anh gửi ảnh trang Thi thử: "quá trống trải", rồi ảnh trang khóa: "scale chuẩn thì nên đầy đặn thế này")
 

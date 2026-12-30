@@ -21,7 +21,5 @@ window.ITTS_MAY_CHU = location.origin + '/api/may-chu';
   } else { A.PRACTICE = []; A.MOCKS = []; }
   A.COURSE_SESSIONS = C; A.VSTEP_SESSIONS = V;
   A.VSTEP_UPCOMING = ((A.SYLLABUS || {})[(K || {}).chinh || 'vstep-b1'] || []).slice(V.length).map(function (x) { return { no: x[0], title: x[1], focus: x[2] }; });
-  /* Bài đã sửa trong admin: nhãn OLMS / Demo (nguon.js) */
-  A.BAI_SUA = (K && K.sua) || [];
   window.ITTS_BAI_BAN = K ? K.rev : 0; try { delete window.ITTS_BAI; delete window.ITTS_BAI_DU; } catch (e) { /* bỏ qua */ }
 })(window.App);
