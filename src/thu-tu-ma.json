@@ -54,6 +54,7 @@
   "src/js/data/toeic.js",
   "src/js/data/nguon.js",
   "src/js/data/examreg.js",
+  "src/js/data/tien-do-mau.js",
   "src/js/data/settings.js",
   "src/js/data/chu-cu.js",
   "src/js/data/goal.js",
