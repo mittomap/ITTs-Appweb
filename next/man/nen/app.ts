@@ -527,8 +527,10 @@ export interface Rl {
   passage(o: { key: string; title?: string; paras: string[]; html?: unknown }): string;
   html(doan: string[], dau: DanhDau[]): unknown;
   asked(doan: string[], hoi: string[]): string[];
-  nav(o: object[], x: { sticky?: boolean; hint?: string; extra?: string }): string;
+  nav(o: object[], x: { hint?: string; extra?: string }): string;
   say(o: { right: number; total: number; u?: string; skip: number; weak?: string; where?: string }): string;
+  soi(ep?: boolean): void;
+  dauPhan(): boolean;
   jump(khung: Element | null, i: number | string): void;
   moBai(khung: Element | null, y: number): void;
   paras(doan: string[], q: TimDoan): number[] | null;
@@ -640,6 +642,7 @@ export interface AppCu {
   LOGO: string;
   datTieuDe(t: string): void; /* tiêu đề thẻ trình duyệt; khách vào từ Google thì giữ tiêu đề RULES.seo */
   khung: (o: HTMLElement, v: Man, hash: string, moi: boolean) => void;
+  mauMuc(icon: string): string; /* màu biểu tượng mục menu (DISPLAY.navMau), '' là theo màu chữ */
   menuCua(hash: string): { trai: MucMenu[]; duoi: MucMenu[]; them: boolean };
   tryStops(): { href: string; ten: string; loi: string; re: RegExp }[];
   adminToggle?: () => string;

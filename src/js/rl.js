@@ -123,7 +123,7 @@
     const say = (c) => `Câu ${c.n}: ${c.res === 'good' ? 'đúng' : c.res === 'bad' ? 'sai' : c.res === 'some' ? 'đúng một phần' : c.res === 'skip' ? 'chưa làm' : c.ans ? 'đã làm' : 'chưa làm'}${c.fl ? ', đã đánh dấu' : ''}`;
     const leg = [['good', 'Đúng', cnt((c) => c.res === 'good', (c) => (c.res ? c.got : 0))], ['some', 'Đúng một phần', part ? (cells.some((c) => c.w > 1) ? ' ' : cnt((c) => c.res === 'some')) : 0], ['bad', 'Sai', cnt((c) => c.res === 'bad', (c) => (c.res ? c.did - c.got : 0))], ['skip', 'Chưa làm', cnt((c) => c.res === 'skip', (c) => (c.res ? c.w - c.did : 0))], ['ok', 'Đã làm', cnt((c) => c.ans && !c.res, (c) => (c.res ? 0 : c.did))], ['', 'Chưa làm', cnt((c) => !c.ans && !c.res, (c) => (c.res ? 0 : c.w - c.did))], ['fl', 'Đánh dấu', cnt((c) => c.fl)]]
       .filter((x) => x[2]).map((x) => `<span><i class="mk-q ${x[0]}"></i>${x[1]} ${x[2]}</span>`).join('');
-    return `<div class="rl-navw${o.sticky ? ' rl-sticky' : ''}"><div class="mk-nav flex flex-wrap gap-1.25" role="group" aria-label="Bảng câu hỏi">${cells.map((c) => `<button type="button" class="mk-q${c.ans ? ' ok' : ''}${c.fl ? ' fl' : ''}${c.res ? ' ' + c.res : ''}${c.cur ? ' cur' : ''}" ${c.attr} aria-label="${say(c)}" title="${say(c)}">${c.n}</button>`).join('')}</div><div class="rl-leg flex gap-3 flex-wrap items-center text-[12.5px] text-mute [&_span]:inline-flex [&_span]:items-center [&_span]:gap-1.25 [&_em]:not-italic [&_em]:text-faint">${leg}${o.hint ? `<em>${esc(o.hint)}</em>` : ''}</div>${o.extra || ''}</div>`;
+    return `<div class="rl-navw"><div class="mk-nav flex flex-wrap gap-1.25" role="group" aria-label="Bảng câu hỏi">${cells.map((c) => `<button type="button" class="mk-q${c.ans ? ' ok' : ''}${c.fl ? ' fl' : ''}${c.res ? ' ' + c.res : ''}${c.cur ? ' cur' : ''}" ${c.attr} aria-label="${say(c)}" title="${say(c)}">${c.n}</button>`).join('')}</div><div class="rl-leg flex gap-3 flex-wrap items-center text-[12.5px] text-mute [&_span]:inline-flex [&_span]:items-center [&_span]:gap-1.25 [&_em]:not-italic [&_em]:text-faint">${leg}${o.hint ? `<em>${esc(o.hint)}</em>` : ''}</div>${o.extra || ''}</div>`;
   };
   rl.flagBtn = (on, attr) => `<button type="button" class="rp-btn rl-flag" ${attr} aria-pressed="${!!on}" title="Đánh dấu để xem lại trước khi nộp">${icon.mark(14)}<span>${on ? 'Đã đánh dấu' : 'Đánh dấu'}</span></button>`;
 
@@ -178,13 +178,33 @@
     /* Đầu câu nằm ngay dưới thanh đang dính (thanh số câu, thẻ Bài đọc / Câu hỏi, thanh nghe), không bị che */
     let y = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rl-top')) || 65;
     const R = el.getBoundingClientRect(); /* thanh ở cột bên cạnh (lời thoại dài) thì không che */
-    document.querySelectorAll('.rl-navw,.rl-tabs,.au-top').forEach((b) => { const c = getComputedStyle(b), q = b.getBoundingClientRect(); if (c.position === 'sticky' && b.offsetHeight && q.left < R.right - 1 && q.right > R.left + 1) y = Math.max(y, (parseFloat(c.top) || 0) + b.offsetHeight); });
-    el.style.scrollMarginTop = Math.round(y + 14) + 'px';
+    document.querySelectorAll('.mk-ghim,.rl-navw,.rl-tabs,.au-top,#ts-auto').forEach((b) => { const c = getComputedStyle(b), q = b.getBoundingClientRect(); if (c.position === 'sticky' && b.offsetHeight && q.left < R.right - 1 && q.right > R.left + 1) y = Math.max(y, (parseFloat(c.top) || 0) + b.offsetHeight); });
+    el.style.scrollMarginTop = Math.round(y + 14) + 'px'; toi = String(i);
     el.scrollIntoView({ block: 'start', behavior: 'smooth' }); el.focus({ preventScroll: true });
   };
   /* Thanh số câu, tab Bài đọc / Câu hỏi dính ngay dưới thanh đầu bài (cao thấp tùy màn hình) */
-  let raf = 0, dangDo = null; const topVar = () => { raf = 0; const b = document.querySelector('.exam-bar') || document.querySelector('.l-top'); if (!b) return; document.documentElement.style.setProperty('--rl-top', b.offsetHeight + 'px'); if (doi && b !== dangDo) { doi.disconnect(); doi.observe(dangDo = b); } };
+  let raf = 0, dangDo = null, dangGhim = null, toi = null; const topVar = () => { raf = 0; caoGhim(); rl.soi(); const b = document.querySelector('.exam-bar') || document.querySelector('.l-top'); if (!b) return; document.documentElement.style.setProperty('--rl-top', b.offsetHeight + 'px'); if (doi && b !== dangDo) { if (dangDo) doi.unobserve(dangDo); doi.observe(dangDo = b); } };
   const doi = window.ResizeObserver ? new ResizeObserver(() => { if (!raf) raf = requestAnimationFrame(topVar); }) : null; /* thanh đổi chiều cao sau khi vẽ (phông chữ vừa tải xong nên tên bài xuống dòng): đo lại, không đợi tới lúc cuộn */
+  /* Thanh phần thi, số câu (next/man/nen/thanh-ghim.tsx): --ghim là chiều cao nó chiếm, để bài đọc, thẻ Bài đọc / Câu hỏi, ô tự phát đứng ngay dưới. Thanh nằm trong cột câu hỏi (Luyện tập, Đọc) thì không đẩy bài đọc */
+  function caoGhim() {
+    const g = document.querySelector('.mk-ghim'), v = g && !g.closest('.rl-col-q') ? g.offsetHeight + 'px' : '0px', S = document.documentElement.style;
+    if (S.getPropertyValue('--ghim') !== v) S.setProperty('--ghim', v);
+    if (doi && g && g !== dangGhim) { if (dangGhim) doi.unobserve(dangGhim); doi.observe(dangGhim = g); }
+  }
+  /* Câu đang đọc: câu cuối cùng có đầu đã lên tới 1/3 màn. Vừa bấm một số thì giữ đúng số đó tới khi người dùng tự cuộn (câu cuối đề không lên tới đầu màn được). ep: vừa vẽ lại, đo lại dãy số */
+  rl.soi = (ep) => {
+    const g = document.querySelector('.mk-ghim'), box = g && g.querySelector('[data-sqfit]'); if (!box) return;
+    const its = [...box.querySelectorAll('[data-cq]')], w = g.closest('[data-rlwrap]') || (g.parentElement && (g.parentElement.querySelector('[data-rlwrap]') || g.parentElement)), cu = its.find((b) => b.getAttribute('aria-current') === 'step');
+    let c = toi != null ? its.find((b) => b.dataset.cq === toi) : null;
+    if (!c && w) { const m = g.getBoundingClientRect().bottom + innerHeight / 3; let k = null; w.querySelectorAll('[data-rlq]').forEach((e) => { const r = e.getBoundingClientRect(); if (r.height && (k == null || r.top <= m)) k = e.dataset.rlq; }); if (k != null) c = its.find((b) => b.dataset.cq === k); }
+    c = c || cu || its[0]; if (!c || (c === cu && !ep)) return;
+    its.forEach((b) => { if (b === c) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); A.sqFit(g);
+  };
+  /* Đưa thanh phần thi về ngay dưới thanh đầu bài: đầu phần vừa mở nằm trên cùng */
+  rl.dauPhan = () => { const g = document.querySelector('.mk-ghim'), b = document.querySelector('.exam-bar'); if (!g || !g.parentElement) return false; toi = null; scrollTo({ top: scrollY + g.parentElement.getBoundingClientRect().top - (b ? b.getBoundingClientRect().height : 0) }); return true; };
+  ['wheel', 'touchmove'].forEach((ev) => addEventListener(ev, () => { toi = null; }, { passive: true }));
+  addEventListener('pointerdown', (e) => { if (!(e.target.closest && e.target.closest('.mk-ghim'))) toi = null; }, { passive: true }); /* kéo thanh cuộn bằng chuột */
+  addEventListener('keydown', (e) => { if (/^(Arrow|Page|Home|End| |Tab)/.test(e.key)) toi = null; });
   A.rlTop = topVar; /* màn học gọi ngay khi vẽ xong: gói màn tải chậm thì mốc 60ms bên dưới chạy trước khi có thanh đầu bài */
   ['scroll', 'resize'].forEach((ev) => addEventListener(ev, () => { if (!raf) raf = requestAnimationFrame(topVar); }, { passive: true }));
   addEventListener('hashchange', () => setTimeout(topVar, 60)); setTimeout(topVar, 300);

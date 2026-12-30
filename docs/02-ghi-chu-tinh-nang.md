@@ -144,7 +144,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 - **Mô tả:** dùng chung cho Luyện tập (Đọc, Nghe), Thi thử (B1–C1 và A2) và trang Đọc trong bài học; giữ đúng bố cục đề thật (bài đọc trái, câu hỏi phải).
   - **Đoạn liên quan sáng lên:** bấm (hoặc chọn phương án) ở một câu thì đoạn văn chứa đáp án được tô nền vàng, cột bài đọc tự cuộn tới; câu đang chọn có viền. Mỗi câu có nút nhỏ "Đoạn 2" / "Cả bài". **Chỉ bật khi làm không bấm giờ, khi xem lại sau nộp bài, và trong bài học**; làm có bộ đếm và đang thi thử thì tắt hẳn (không có nút, không tô).
   - **Bài nghe:** sau khi trả lời (không bấm giờ) hoặc khi xem lại thi thử, lời thoại hiện ra với câu chứa đáp án được tô; bấm câu hỏi thì chỗ tô của câu đó đậm lên.
-  - **Thanh số câu 1..N** dính trên cột câu hỏi: ô xanh = đã làm, ô trắng = chưa làm, viền cam = đánh dấu, gạch dưới = phần đang mở; có chú thích đếm từng loại. Sau khi nộp: xanh đúng, đỏ sai, nét đứt chưa làm. Bấm số thì nhảy tới câu (thi thử: chuyển đúng bài / phần rồi nhảy).
+  - **Thanh phần thi, số câu** (`ThanhGhim`, `next/man/nen/thanh-ghim.tsx`, từ 30/12/2026) đứng yên dưới thanh đầu bài khi cuộn, cả điện thoại: hàng phần thi kèm số câu đã làm, một dòng số câu của phần đang mở (nhiều câu thì trượt theo câu đang đọc). Ô xanh = đã làm, ô trắng = chưa làm, chấm vàng ở góc = đánh dấu, viền đậm = câu đang đọc. Sau khi nộp: xanh đúng, vàng đúng một phần, đỏ sai, nét đứt chưa làm. Nút "Đã làm a/b" mở bảng đủ mọi câu của mọi phần, bấm số thì nhảy tới câu (thi thử: chuyển đúng phần rồi nhảy). Xem lại sau khi nộp: đổi phần thì ở nguyên chỗ xem lại.
   - **Đánh dấu** (biểu tượng dấu trang, khác nút Phản ánh): đánh dấu câu muốn xem lại trước khi nộp, lưu cùng bài làm dở.
   - **Điện thoại (≤ 900px):** hai tab "Bài đọc / Câu hỏi" dính dưới thanh đầu bài, tab Câu hỏi có số câu đã làm; nút "Đoạn 2" chuyển sang tab Bài đọc và cuộn tới đoạn đó. Trang Đọc trong bài học không chia tab (mỗi trang một câu).
   - **Kết quả:** bé đồng hành (Cam / Đào / Dâu theo lựa chọn) nhận xét theo tỉ lệ đúng, nhắc câu bỏ trống và dạng câu (hoặc phần đề) sai nhiều nhất; mỗi câu có lời giải bé nói; Luyện tập có bộ lọc "Câu sai, bỏ trống".
@@ -246,6 +246,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 ### 14. Hồ sơ, thời hạn, cửa hàng
 > **Từ 22/12/2026 app bán theo mục tiêu và số tháng**, không còn khóa lẻ, Trọn bộ. Các dòng và bảng giá dưới đây về khóa lẻ, Trọn bộ chỉ đúng cho đơn cũ hoặc khi tắt Bán theo tháng. Cách bán đang chạy: mục "Trang Khóa học chỉ bán theo mục tiêu" ở cuối file và `docs/luong/ban-khoa.md`.
 
+- **Hồ sơ nền đỏ, chữ trắng (anh 30/12/2026):** thẻ đầu trang (`.card.pf-head`) và mọi nút màu trong trang (Thêm gói, Gia hạn, Chọn lộ trình, Đăng ký thi, Xem đăng ký) nền đặc màu nút chính `--ac`, chữ trắng; nút Cập nhật thông tin giữ nền trắng. Màu theo bé học viên chọn (Bé Dâu, màu The Tutors là đỏ). CSS: `#view:has(>.pf-head) .btn.b-r` ở `app.css`.
 - **Thẻ đầu Hồ sơ có Cập nhật thông tin và Đăng xuất (anh 22/12/2026: "làm gì mà đăng xuất để tận bên dưới cùng"):** `views.profile` (`pages.js`, class `pf-head`, `pf-acts`). Cập nhật thông tin mở form Thông tin học tập ngay dưới thẻ (bấm Xong để đóng, mỗi ô tự lưu khi rời ô); form và thẻ Tài khoản ở cuối trang đã bỏ, tên tài khoản hiện trong thẻ đầu. Đăng xuất luôn hỏi lại, còn bài Luyện tập làm dở trên tab thì nhắc thêm (`login.js`). Chữ: `profEditBtn`, `profEditDone`, `profEditNote`, `acctTitle`, `logoutDraft` (admin › Chữ trên app). Xóa tiến độ, xóa tài khoản vẫn ở cuối trang.
 - **Form Hồ sơ không vẽ lại trang khi lưu:** chỉ thay tên, mục tiêu ở thẻ đầu, để Tab sang ô sau hay bấm thẳng nút đều ăn. `#/ho-so/thong-tin` mở sẵn form.
 - **Bài Luyện tập làm dở tách theo tài khoản** (`auth.js` `mine`): đăng nhập tài khoản khác trên cùng tab không thấy đáp án của người trước; hộp Đăng xuất có link về đúng bài dở.
@@ -767,6 +768,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - Điện thoại và máy tính bảng dọc (dưới 1024px) giữ 100% để chữ không quá nhỏ.
 - Chỉnh trong admin: Cài đặt › Cỡ hiển thị (`A.DISPLAY.uiZoom`, 70 đến 110; 100 = cỡ gốc). Lưu xong, chuyển sang trang khác là thấy cỡ mới.
 - **Màn hình rộng (28/12/2026):** app học viên, trang khách, trang quản trị, Cổng Mentor phóng theo cửa sổ cho đầy; ở app hai lề bằng nhau, bé nổi không đè viền thẻ (cửa sổ dưới 1360px bé nhỏ lại, áp sát mép phải). Tắt ở admin › Cỡ hiển thị › Màn hình rộng (`uiFill`). docs/10 mục 63.
+- **Màu biểu tượng menu (30/12/2026):** mỗi mục một màu ở menu trái, thanh dưới điện thoại, bảng Thêm; 11 ô màu cũng ở trang Cỡ hiển thị (`A.DISPLAY.navMau`, `A.mauMuc`), docs/10 mục 67.
 - Người học phóng to trình duyệt thì chữ to lên như bình thường; thu nhỏ thì app vẫn giữ độ đầy.
 
 ## Bố cục admin mới (15/12/2026, menu thay lại 16/12/2026)
@@ -1027,7 +1029,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Vì sao:** anh gửi ảnh phần có 29 hoạt động, ô số 1–29 xuống hai dòng. Muốn: nhiều số thì ẩn bớt, gần tới thì hiện tuần tự, ẩn số đã qua, gọn một dòng. Nguyên tắc: docs/10 mục 26.
 - **Mô tả:** thẻ tiến trình phần (`DaySo` trong `next/man/bai-hoc/`) in đủ ô số, `A.sqFit` đo bề ngang rồi chỉ hiện số vừa một dòng (máy tính 1440: khoảng 16 số; điện thoại 390: 8 số; 320: 6 số), trượt theo hoạt động đang làm; nút "…" hai đầu để lật xem nhóm số trước/sau; dải màu mảnh bên dưới hiện đúng/sai của cả phần. Đổi cỡ cửa sổ, thu/mở mục lục thì tự đo lại (ResizeObserver). Thay cách cũ (luôn hiện số đầu, số cuối và 2 số quanh số đang làm, giữa là "…" tĩnh).
 - **Sửa trong admin:** Chữ trên app: `sqPrevAria`, `sqNextAria` (nhãn nút …), `sqShown`, `sqTally` (câu đọc cho trình đọc màn hình); tour bước "Tiến trình phần học" (TOUR) và Sổ tay đã ghi cách dùng nút ….
-- **Đã rà:** bảng số câu Thi thử, Luyện tập, đề APTIS (`A.rl.nav`) giữ hiện đủ vì là bảng soát bài trước khi nộp (docs/10 mục 26); Sổ câu sai dùng chia trang (mục trên); admin, trình soạn, Cổng Mentor không có dãy số kiểu này.
+- **Đã rà:** Thi thử, Luyện tập, đề APTIS từ 30/12/2026 cũng dùng dãy một dòng, bảng đủ mọi câu nằm sau nút "Đã làm a/b" (docs/10 mục 26); Sổ câu sai dùng chia trang (mục trên); admin, trình soạn, Cổng Mentor không có dãy số kiểu này.
 - **Người duyệt độc lập bắt được:** mất ô chọn bàn phím sau khi bấm "…", "…" có lúc chỉ che một số, màn cuối phần dãy nhảy về đầu, nút "…" khó nhận ra, theo dõi khung cũ không gỡ, trình đọc màn hình không biết đúng/sai của số bị ẩn. Đã sửa hết; còn để sau: dải màu khi phần trên 60 hoạt động sẽ rất mảnh.
 - **File:** `src/js/util.js` (`A.sqFit`), `next/man/bai-hoc/`, `src/css/app.css` (`.sq-more`, `.squares [hidden]`), `src/js/data/settings.js`, `src/js/data/guidebook.js`, `src/admin/admin.js`.
 
