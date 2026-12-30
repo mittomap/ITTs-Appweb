@@ -349,7 +349,7 @@ const SUA_DE = [
 ];
 /* trang không ghi lời dặn nhưng câu hỏi nằm trong đoạn nghe liền trước: khóa/buổi/phần/trang (đếm từ 0) */
 const NGHE_TIEP = ['vstep-b1ft/4/practice2/2', 'vstep-b1ft/5/listening/1', 'vstep-b1ft/7/listening/1', 'aptis-b1ft/1/practice7/1', 'aptis-b1ft/2/practice7/1'];
-/* Số 1 ở cuối dòng: app thay tranh OLMS chưa có bằng hình khác, bài đó mang nhãn Demo tới khi OLMS có tranh (dòng không còn khớp) */
+/* Số 1 ở cuối dòng: app thay tranh OLMS chưa có bằng hình khác, bài đó không tính là giống OLMS tới khi OLMS có tranh (dòng không còn khớp) */
 const SUA_CHU = [
   /* Bài giảng nằm chung màn với câu viết, câu nói sau nó (docs/10 mục 64): số "hoạt động N" của OLMS không còn khớp số câu học viên thấy, nên gọi bằng việc */
   ['vstep-b2ft/20', '- Hoạt động 2–6 là câu trích từ một bài Mock 1 (đề: cấm quảng cáo đồ ăn nhanh nhắm vào trẻ em). Hoạt động 7: áp dụng', '- 5 câu đầu trích từ một bài Mock 1 (đề: cấm quảng cáo đồ ăn nhanh nhắm vào trẻ em). Câu cuối: áp dụng'],

@@ -503,8 +503,7 @@ function MotKhoa({ id, theoKy, c0, noi }: { id: string; theoKy: boolean; c0: Kho
       dang = !!C && !hoi && co.some((c) => c.id === C.id),
       N = nhanChang(g),
       phu = hoc ? ghiChu(g) : '',
-      muc = A.stageRange(g),
-      nguon = A.nguonChang ? A.nguonChang(g) : '';
+      muc = A.stageRange(g);
     /* ô trình độ chạy theo tốc độ đang học, không thì tốc độ học được nhiều nhất */
     const vong = dang ? C! : co.slice().sort((a, b) => A.courseProgress(b) - A.courseProgress(a))[0];
     return (
@@ -513,8 +512,7 @@ function MotKhoa({ id, theoKy, c0, noi }: { id: string; theoKy: boolean; c0: Kho
           <Html h={A.oChang(vong, dang)} />
           <h3 className="kc-t flex-1 min-w-0 flex flex-col gap-0.25 m-0 [font:inherit] max-640:[&_small]:text-13 max-640:[&_b]:text-[16.5px]">
             <b>
-              {(muc ? t('ownStage', { chang: muc }) + (A.speedTx(g) ? ' ' + A.speedTx(g) : '') : A.courseName(g)) + (nguon ? ' ' : '')}
-              <Html h={nguon} />
+              {(muc ? t('ownStage', { chang: muc }) + (A.speedTx(g) ? ' ' + A.speedTx(g) : '') : A.courseName(g))}
             </b>
             {phu ? <small>{phu}</small> : null}
           </h3>

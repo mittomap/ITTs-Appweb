@@ -56,7 +56,6 @@ export function TheDe({
         {so.filter(Boolean).map((x, i) => (
           <span key={i}>{x}</span>
         ))}
-        <Html h={A.nguonDe ? A.nguonDe(id) : ''} /> {/* nhãn cho đội kiểm nội dung: không chen vào hàng đầu, chỗ đó để loại đề và điểm */}
         {xem ? (
           <a className="ml-auto text-ink underline [text-underline-offset:3px]" href={xem}>
             {A.uiTx('tcView')}

@@ -172,8 +172,6 @@ export function AnhKho({ u, w, cls, alt = '' }: { u: string; w: number; cls?: st
     />
   );
 }
-export const NhanKho = ({ k, x }: { k: 'VTOPICS' | 'CHEP'; x: Parameters<NonNullable<typeof A.nguonKho>>[1] }) =>
-  A.nguonKho ? <Html h={A.nguonKho(k, x)} /> : null;
 
 /* ---------- Module mua thêm ---------- */
 /* Bấm phần tử có data-buymod: views/modules.js mở hộp mua */

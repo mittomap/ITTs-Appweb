@@ -1,4 +1,4 @@
-/* Đo tốc độ như sinh viên máy yếu, mạng 3G nhanh (docs/15 mục 8): CPU chậm 4 lần, 1,6 Mb/giây, trễ 150 ms, bộ nhớ đệm trống.
+/* Đo tốc độ như sinh viên máy yếu, mạng 3G nhanh (docs/15-thang-cham.md): CPU chậm 4 lần, 1,6 Mb/giây, trễ 150 ms, bộ nhớ đệm trống.
    Chạy: node scripts/toc-do.js [địa chỉ gốc]   (mặc định http://localhost:8765/). Máy chủ thử không nén nên tự tính số giây tải theo dung lượng đã nén gzip.
    In: chữ đầu tiên hiện (FCP), khối lớn nhất (LCP), lúc bấm được (app chạy, trang thật hiện), bấm phản hồi chậm nhất. */
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');

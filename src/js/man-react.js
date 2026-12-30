@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 3182b92f0faa6a03 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 5a2ec1eeb4454a00 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -94,7 +94,6 @@
     LocDoKho: () => LocDoKho,
     LoiBe: () => LoiBe,
     MoDau: () => MoDau,
-    NhanKho: () => NhanKho,
     NhanKhoa: () => NhanKhoa,
     TenBe: () => TenBe,
     TocDoDoc: () => TocDoDoc,
@@ -420,7 +419,6 @@
       u
     );
   }
-  var NhanKho = ({ k, x }) => A.nguonKho ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Html, { h: A.nguonKho(k, x) }) : null;
   var NhanKhoa = () => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "tag t-gray mod-lock inline-flex items-center gap-1", children: [
     /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { ve: "lock", s: 12 }),
     " Mua để mở"
@@ -3057,14 +3055,8 @@
   var khach = () => !!(A.auth && A.auth.guest);
   var phutCoDinh = (c) => !!(c && +(c.mins || 0));
   function HangBai({ s, i, S, moKhoa }) {
-    const cid = A.courseOfSession(s.id), c = A.findCourse(cid), nguon = A.nguonBai ? A.nguonBai(cid, s) : "";
-    const so2 = /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, { children: [
-      "Bài " + s.no,
-      nguon ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, { children: [
-        " ",
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Html, { h: nguon })
-      ] }) : null
-    ] });
+    const cid = A.courseOfSession(s.id), c = A.findCourse(cid);
+    const so2 = "Bài " + s.no;
     if (!A.sessionOpen(cid, s.id))
       return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "sess-row relative", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "sess locked g-locked", ...{ [A.courseAccess(cid) === "exp" ? "data-shop" : "data-checkout"]: cid }, role: "button", tabIndex: 0, children: [
         /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "pring locked", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Icon, { ve: "lock", s: 16 }) }) }),
@@ -3092,11 +3084,8 @@
     const ruot = /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "pring " + tt, style: kieu2({ "--p": mo ? st.prog : 0 }), children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: !mo ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Icon, { ve: "lock", s: 16 }) : tt === "passed" || tt === "done" || st.prog >= 100 ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Icon, { ve: "check", s: 18 }) : st.prog + "%" }) }),
       /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "tx", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { className: "k", children: [
-          nguon ? so2 : null,
-          (nguon ? "" : "Bài " + s.no) + (phutCoDinh(c) ? "" : ` · khoảng ${A.sesOwnMins(s)} phút`) + " · " + (s.parts.length ? s.parts.length + " phần" : st.total + " hoạt động")
-        ] }),
-        keTiep2 ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "tag t-red sess-now ml-2 self-start", children: t5("sesNext") }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "k", children: so2 + (phutCoDinh(c) ? "" : ` · khoảng ${A.sesOwnMins(s)} phút`) + " · " + (s.parts.length ? s.parts.length + " phần" : st.total + " hoạt động") }),
+        keTiep2 ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "tag t-red sess-now self-start", children: t5("sesNext") }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("b", { children: s.title }),
         /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("small", { children: (s.focus || []).map((f, k) => /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_react10.Fragment, { children: [
           k ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("br", {}) : null,
@@ -3540,16 +3529,13 @@
       return v > Math.max(...R) ? t6("ownPast", { daura: G3.goal }) : v < Math.min(...R) ? t6("ownPre") : "";
     };
     const chang2 = (g) => {
-      const O3 = A.tocDoCua(g, id), co = O3.map((o) => o.c).filter(Boolean), m = co.find((c) => c.id === mo), dang = !!C && !hoi && co.some((c) => c.id === C.id), N = nhanChang(g), phu = hoc ? ghiChu(g) : "", muc = A.stageRange(g), nguon = A.nguonChang ? A.nguonChang(g) : "";
+      const O3 = A.tocDoCua(g, id), co = O3.map((o) => o.c).filter(Boolean), m = co.find((c) => c.id === mo), dang = !!C && !hoi && co.some((c) => c.id === C.id), N = nhanChang(g), phu = hoc ? ghiChu(g) : "", muc = A.stageRange(g);
       const vong = dang ? C : co.slice().sort((a, b) => A.courseProgress(b) - A.courseProgress(a))[0];
       return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("section", { className: `kc-s rounded-18 scroll-mt-18 bg-card [box-shadow:0_1px_0_var(--line2),0_0_0_1px_var(--line)]${m ? " mo" : ""}${dang ? " on" : ""}`, "data-ckid": g.id, children: [
         /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "kc-h", children: [
           /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(Html, { h: A.oChang(vong, dang) }),
           /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("h3", { className: "kc-t flex-1 min-w-0 flex flex-col gap-0.25 m-0 [font:inherit] max-640:[&_small]:text-13 max-640:[&_b]:text-[16.5px]", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("b", { children: [
-              (muc ? t6("ownStage", { chang: muc }) + (A.speedTx(g) ? " " + A.speedTx(g) : "") : A.courseName(g)) + (nguon ? " " : ""),
-              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(Html, { h: nguon })
-            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("b", { children: muc ? t6("ownStage", { chang: muc }) + (A.speedTx(g) ? " " + A.speedTx(g) : "") : A.courseName(g) }),
             phu ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("small", { children: phu }) : null
           ] }),
           N ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "tag " + N[0], children: N[1] }) : null
