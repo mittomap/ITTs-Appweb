@@ -3,6 +3,8 @@
 Sắp theo mức ưu tiên. **P0** = bắt buộc trước khi cho học viên thật dùng. **P1** = cần cho vận hành thương mại. **P2** = nâng chất lượng. **P3** = mở rộng.
 Cột "Chỗ gắn" chỉ file trong bản demo đang giữ phần việc tương ứng, để thay bằng API mà không phải đổi giao diện.
 
+- **Biểu đồ ở Tiến độ đang dùng số mẫu** (31/12/2026): chờ Team academic soạn cấu trúc dữ liệu, rồi thay `A.tienDo.bieuDo` (docs/luong/nen-chung.md, mục Biểu đồ Tiến độ). Phải xong trước khi mở bán.
+
 ## Mục lục
 - [Việc phải làm trước khi mở bán](#việc-phải-làm-trước-khi-mở-bán)
 - [Khung chương trình còn thiếu, phải đắp vào](#khung-chương-trình-còn-thiếu-phải-đắp-vào)

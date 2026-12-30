@@ -1332,7 +1332,7 @@ export interface AppCu {
   rule(k: string): unknown;
   wbSnap(q: CauQT, v: unknown): object;
   /* Phần tính của trang Tiến độ (views/pages.js) */
-  tienDo: { ky(): KhoaHoc[]; kyNang(S: Bai[]): Record<string, [number, number]>; link(t: BaiThi): string };
+  tienDo: { ky(): KhoaHoc[]; kyNang(S: Bai[]): Record<string, [number, number]>; link(t: BaiThi): string; bieuDo(cid?: string): SoBieuDo };
   pagerTop(id: string, dir?: string): void;
   /* Sổ câu sai (views/mistakes.js) */
   mistakes: {
@@ -1440,6 +1440,14 @@ export const A = window.App;
 /* Chữ sửa được trong admin › Chữ trên app; d: câu dự phòng */
 export const chu = (k: string, d: string) => String(A.uiRaw(k) || d);
 /* Nút mua: đang bật mua thì chữ mua, tạm tắt thì Liên hệ tư vấn viên (A.muaOn, admin › Bán hàng › Thanh toán) */
+/* Số liệu biểu đồ trang Tiến độ: hình dạng ở src/js/data/tien-do-mau.js */
+export type SoBieuDo = {
+  mau?: boolean;
+  baiHoc: { xong: number; dang: number; chua: number };
+  phutNgay: { mucTieu: number; ds: [string, number][] };
+  diemTuan: [string, number][];
+  kyNang: [string, number | null][]; /* null: chưa có điểm */
+};
 export const chuMua = (mua: string) => (A.muaOn() ? mua : A.uiTx('tvBtn'));
 export const mmss = (s: number) => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 /* Câu đang mở đọc gì (src/js/doc-chon.js) */

@@ -44,6 +44,7 @@ node scripts/man-rong-test.js                            # khi đụng cỡ hi�
 node scripts/hai-the-test.js                             # khi đụng store.js, việc ghi dữ liệu lúc mở app: ba thẻ mở cùng lúc không đứng máy, dữ liệu sang thẻ kia (~15 giây); smoke-test tự gọi
 node scripts/cuon-test.js                                # khi đụng khối đứng yên (sticky), khung cuộn, hộp thoại dài: 28 màn, 7 cỡ màn hình (~1 phút); smoke-test tự gọi
 node scripts/the-chang-test.js                           # khi đụng thẻ chặng, con đường ở Trang chủ (TheChang.tsx, A.heroCta, A.myCourse), tên bài kiểm tra (~30 giây); smoke-test tự gọi
+node scripts/bieu-do-tien-do-test.js                     # khi đụng biểu đồ đầu trang Tiến độ (BieuDo.tsx, tien-do-mau.js, A.tienDo.bieuDo): 6 ca số liệu, 5 cỡ màn, vẽ đúng trị số, nhãn không đè (~30 giây; ANH=/tmp/bd chụp từng ca); smoke-test tự gọi
 node scripts/duong-ngay-test.js                          # khi đụng Toàn bộ lộ trình (DuongNgay.tsx, khuc() ở plan.js, duong-buoi.js): 10 tình trạng học viên, 4 cỡ màn (~40 giây; ANH=/tmp/dn chụp từng ca); smoke-test tự gọi
 node scripts/khung-de-test.js                            # khi đụng khung màn làm đề Thi thử, Luyện tập (khung-de.tsx, kd- ở app.css: cột trái, bảng nghe, bảng nói, chân thẻ; docs/10 mục 70) (~40 giây); smoke-test tự gọi
 node scripts/nghe-do-test.js                             # khi đụng lượt nghe ở Thi thử (nghe-do.ts, phat ở mayVstep.ts, mayNhieuPhan.ts, A.tts.play): tải lại trang, mất mạng thì nghe tiếp, không thêm lượt (~20 giây); smoke-test tự gọi

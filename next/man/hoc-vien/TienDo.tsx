@@ -5,8 +5,9 @@ import { DuongNho } from '../nen/duong';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
 import { NhaTienTri } from '../lo-trinh/manh';
+import { BieuDo } from './BieuDo';
 
-/* Tiến độ: 1) khối mở đầu của chặng đang chọn, 2) Tổng quan (tỷ lệ đậu, thi thử, điểm luyện tập), 3) kỹ năng, 4) thói quen học, 5) lịch sử.
+/* Tiến độ: 0) hai khối biểu đồ (BieuDo.tsx, 30/12/2026), 1) khối mở đầu của chặng đang chọn, 2) Tổng quan (tỷ lệ đậu, thi thử, điểm luyện tập), 3) kỹ năng, 4) thói quen học, 5) lịch sử.
    Phần tính (chặng nào hiện, tỷ lệ đúng từng kỹ năng, link mở lại bài cũ): A.tienDo ở src/js/views/pages.js */
 const KHOA = 'itts-prog-c';
 /* Chặng đang xem: lần trước đã chọn, không thì chặng đang học của kỳ thi đang theo */
@@ -339,6 +340,7 @@ function TienDo() {
     s1 = A.sessionsOf(cid || A.myCourse() || A.MAIN_COURSE)[0];
   return (
     <>
+      <BieuDo cid={cid} ky={ky} />
       {hero}
       <section className="stack pg-sec gap-3">
         <div className="sec-h">
@@ -376,7 +378,7 @@ function TienDo() {
       </section>
       <section className="stack pg-sec gap-3">
         <div className="sec-h">
-          <h2>{A.uiTx('hzSkill')}</h2>
+          <h2>{A.uiTx('tdSk2')}</h2>
           {coDe ? (
             <a className="muted" style={{ fontSize: 14 }} href={A.url.kho(ky)}>
               Mở Luyện tập

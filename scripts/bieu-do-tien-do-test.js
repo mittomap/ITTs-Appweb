@@ -1,0 +1,42 @@
+/* Biểu đồ đầu trang Tiến độ (next/man/hoc-vien/BieuDo.tsx, docs/10 mục 81): chấm, cột nằm đúng trị số trên trục; phần trăm cộng lại đủ 100;
+   nhãn không đè trục, không đè nhau, không tràn thẻ; còn số mẫu thì có nhãn "Dữ liệu mẫu"; Core chỉ hiện với người học APTIS; người chưa học gì không thấy số mẫu.
+   Chạy: python3 scripts/may-chu.py & node scripts/bieu-do-tien-do-test.js   (~20 giây; ANH=/thư/mục để chụp từng ca; smoke-test.js tự gọi) */
+const { chromium } = require('./chu-thuong.js');
+const B = process.env.BASE || 'http://localhost:8765/index.html', ANH = process.env.ANH;
+let fail = 0; const say = (ok, t, x) => { if (!ok) fail++; console.log((ok ? 'OK  ' : 'LỖI ') + t + (ok || x == null ? '' : ': ' + JSON.stringify(x).slice(0, 500))); };
+const NGAY = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'CN'], ngay = (L, m) => ({ mucTieu: m, ds: L.map((v, i) => [NGAY[i], v]) }), tuan = (L) => L.map((v, i) => ['Tuần ' + (i + 1), v]), kn = (L) => ['core', 'listening', 'reading', 'writing', 'speaking'].map((k, i) => [k, L[i]]);
+/* pt: phần trăm viết sẵn; core: có Core không */
+const CA = {
+  mau: { pt: [33, 14, 53], core: 1 },
+  'mới học': { D: { baiHoc: { xong: 0, dang: 1, chua: 35 }, phutNgay: ngay([0, 0, 0, 0, 0, 0, 8], 30), diemTuan: tuan([40]), kyNang: kn([null, 50, null, null, 70]) }, pt: [0, 3, 97], core: 1 },
+  'học xong': { D: { baiHoc: { xong: 27, dang: 0, chua: 0 }, phutNgay: ngay([240, 180, 300, 95, 120, 415, 60], 90), diemTuan: tuan([100, 100, 100, 100, 100]), kyNang: kn([100, 100, 100, 100, 100]) }, pt: [100, 0, 0], core: 1 },
+  'lên xuống mạnh': { D: { baiHoc: { xong: 1, dang: 1, chua: 1 }, phutNgay: ngay([44, 43, 46, 40, 5, 0, 38], 45), diemTuan: tuan([50, 60, 20, 95, 30, 88, 10, 70, 60, 75]), kyNang: kn([10, 100, 0, 95, 50]) }, pt: [34, 33, 33], core: 1 },
+  'chỉ VSTEP': { L: ['vstep-b1'], pt: [33, 14, 53], core: 0 },
+  'chỉ APTIS': { L: ['aptis-b1'], pt: [33, 14, 53], core: 1 },
+};
+const vaoKhoa = (W) => { localStorage.clear(); localStorage.setItem('itts-tour-off', '1'); sessionStorage.clear(); sessionStorage.setItem('itts-login', W ? 'u1' : 'demo'); if (!W) return;
+  localStorage.setItem('itts-accounts', JSON.stringify([{ id: 'u1', name: 'Lan', phone: '0900000001', pw: 'x' }])); const items = W.L.map((cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - 20 * 864e5, months: 6, price: 1, paid: 1 }));
+  localStorage.setItem('itts-app-v1~uu1', JSON.stringify({ ownedCourses: W.L, tests: W.moi ? [] : [{ id: 'x', title: 'Đề', skill: 'reading', score10: 7, date: Date.now() }], profile: { name: 'Lan' }, account: { v2: 1, v3: 1, items } })); };
+const doc = () => { const R = (e) => e.getBoundingClientRect(), o = [], $ = (q, r = document) => [...r.querySelectorAll(q)], D = App.tienDo.bieuDo(''), S = $('[data-bdtd]'); if (S.length !== 2) return { thieu: 1 };
+  const cham = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2;
+  $('.card', S[0]).concat($('.card', S[1])).forEach((c) => { const k = R(c); $('*', c).forEach((n) => { const q = R(n); if (q.width && (q.right > k.right + 1 || q.left < k.left - 1 || q.top < k.top - 1 || q.bottom > k.bottom + 1)) o.push('tràn thẻ: ' + n.textContent.slice(0, 20)); }); });
+  /* trục: đọc hai mốc rồi đo chấm, cột bằng chính trục đang vẽ */
+  const truc = (box) => { const M = $('[data-moc]', box).map((e) => [+e.dataset.moc, R(e).top]), a = M[0], b = M[M.length - 1]; return { cua: (y) => a[0] + (y - a[1]) / (b[1] - a[1]) * (b[0] - a[0]), so: $('[data-moc] > span', box).map(R) }; };
+  $('[data-ve]').forEach((box) => { const T = truc(box), g = (T.cua(0) - T.cua(100)) / 100, N = $('[data-nhan]', box).map(R);
+    $('[data-tri]', box).forEach((e) => { const q = R(e), y = e.hasAttribute('data-cot') ? q.top : (q.top + q.bottom) / 2, v = T.cua(y); if (Math.abs(v - +e.dataset.tri) > Math.abs(g) * 1.6) o.push(`${box.dataset.ve}: ${e.dataset.tri} vẽ ở ${v.toFixed(1)}`); });
+    N.forEach((n, i) => { if (T.so.some((s) => cham(n, s))) o.push(box.dataset.ve + ': nhãn đè số trục'); N.slice(i + 1).forEach((m) => { if (cham(n, m)) o.push(box.dataset.ve + ': hai nhãn đè nhau'); }); });
+    const mt = box.querySelector('[data-muc]'); if (mt) $('[data-nhan]', box).forEach((e) => { const q = R(e), y = R(mt).top; if (!e.closest('[data-tri]') && y > q.top + 2 && y < q.bottom - 2) o.push('nhãn ' + e.textContent + ' đè vạch mục tiêu'); }); });
+  const V = $('[data-vong] [data-phan]').map(R); V.forEach((n, i) => V.slice(i + 1).forEach((m) => { if (cham(n, m)) o.push('nhãn vòng tròn đè nhau'); }));
+  return { loi: o, pt: document.querySelector('[data-vong]').getAttribute('aria-label').match(/\d+(?=%)/g).map(Number), core: !!$('[data-kn=core]').length, mau: S.every((s) => /Dữ liệu mẫu/.test(s.textContent)) === !!D.mau, ngang: document.documentElement.scrollWidth <= innerWidth, dau: S[0].compareDocumentPosition(document.querySelector('.hz')) === 4 }; };
+(async () => {
+  const b = await chromium.launch();
+  await Promise.all([[1440, 900], [1100, 800], [768, 1024], [390, 844], [360, 740]].map(async ([w, h]) => {
+    const dt = w < 700, c = await b.newContext({ viewport: { width: w, height: h }, isMobile: dt, hasTouch: dt, reducedMotion: 'reduce' }), p = await c.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.message)); await p.route(/^https?:\/\/(?!localhost)/, (r) => r.abort()); await p.goto(B);
+    const vao = async (W) => { await p.evaluate(vaoKhoa, W); await p.goto('about:blank'); await p.goto(B + '#/tien-do'); await p.waitForFunction(() => window.App && document.querySelector('#view .hz, #view .pg-sec')); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300); };
+    let truoc = null;
+    for (const [ten, C] of Object.entries(CA)) { const k = C.L ? ten : 'demo'; if (k !== truoc) await vao(C.L ? C : null); truoc = k; if (C.D) { await p.evaluate((D) => { App.tienDo.bieuDo = () => D; App.rerenderView(); }, C.D); await p.waitForTimeout(150); }
+      const r = await p.evaluate(doc); say(!r.thieu && !r.loi.length && r.pt.join() === C.pt.join() && r.core === !!C.core && r.mau && r.ngang && r.dau, `${w}px ${ten}: đúng trị số, nhãn không đè, đủ 100%`, r); if (ANH) await p.screenshot({ path: `${ANH}/${ten.replace(/ /g, '-')}-${w}.png`, fullPage: true }); }
+    await vao({ L: ['vstep-b1'], moi: 1 }); say(!(await p.locator('[data-bdtd]').count()), `${w}px chưa học gì: không thấy số mẫu`); say(!errs.length, `${w}px không lỗi JS`, errs); await c.close();
+  }));
+  await b.close(); console.log(fail ? `\n${fail} lỗi` : '\nBiểu đồ Tiến độ: đạt'); process.exit(fail ? 1 : 0);
+})();

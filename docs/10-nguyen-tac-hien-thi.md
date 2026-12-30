@@ -904,3 +904,12 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Từ 860px trở xuống: mỗi thẻ một hàng, biểu tượng đứng cạnh tên cho gọn.
 - Hàng Module bên dưới giữ kiểu ô nhỏ: sáu mục, chỉ để tìm nhanh. Ô Hỏi Mentor của người hết hạn cũng giữ kiểu ô việc cần làm, vì chữ của nó đổi theo tình trạng (Mentor đã trả lời, phòng đang mở).
 - Kiểm: `scripts/loai-hv-test.js`.
+
+## 81. Biểu đồ ở Tiến độ (31/12/2026, Team academic gửi hình mẫu: "Thiết kế giao diện tiến độ như hình")
+
+- Hai khối đầu trang: Thống kê & Biểu đồ tiến độ (vòng bài học, cột phút học theo ngày, đường điểm theo tuần) và Kỹ năng của bạn (hàng ô điểm, đường nối các kỹ năng). Phần cũ của trang giữ nguyên, xếp bên dưới.
+- **Chấm, cột phải nằm đúng trị số trên trục.** Phần trăm làm tròn mà cộng lại vẫn đủ 100. Hai biểu đồ điểm cùng một đơn vị: điểm trên 100.
+- Nhãn không đè số trục, không đè nhau, không đè vạch mục tiêu: số chạm vạch thì vào trong cột, cột thấp quá thì nhấc lên trên vạch. Màn hẹp thì nhãn chỉ còn con số.
+- Màu kỹ năng lấy ở `A.skMeta`, không đặt màu mới. Core chỉ hiện với người học APTIS. Kỹ năng chưa có điểm thì ghi "–", không vẽ thành 0.
+- Còn dùng số mẫu thì mỗi khối có nhãn "Dữ liệu mẫu". Người chưa học gì vẫn thấy lời mời học bài đầu, không thấy biểu đồ mẫu.
+- Kiểm: `scripts/bieu-do-tien-do-test.js`.
