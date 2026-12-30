@@ -964,7 +964,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     mapExp: 'Đã hết hạn', mapRenew: 'Gia hạn', /* thẻ khóa ở Trang chủ khách và tab Đã sở hữu (các chữ của sơ đồ lộ trình cũ đã gỡ 22/12/2026) */
     cdGoal: 'Chưa chắc khóa này có hợp không? Bấm để app tư vấn lộ trình và gói cho bạn', /* trang một khóa chưa mua: lối sang trang chọn lộ trình */
     shopNoCourse: 'Bạn chưa có lộ trình nào. Bạn chọn mục tiêu để xem nhé.', shopGoalBtn: 'Chọn lộ trình', shopGoalUp: 'Bạn muốn học lên mức cao hơn?', shopGoalLink: 'Tư vấn đạt mục tiêu mới', /* hộp Mua thêm, tab Gói app */
-    cIndexT: 'Xem thông tin từng chặng', cIndexS: 'Xem nội dung, số bài và mức đạt được của mỗi chặng', /* trang Khóa học: danh sách gọn dưới bộ câu hỏi Theo mục tiêu */
+    cIndexT: 'Xem thông tin từng chặng', cIndexS: 'Xem nội dung, số bài và mức đạt được của mỗi chặng', cBacTd: 'Tốc độ học', cBacGio: 'Thời gian tính khi bạn học {gio} mỗi ngày.', cBacIt: 'Tốc độ này nên học ít nhất {gio} mỗi ngày.', cBacDat: 'Đạt {muc}', /* trang Khóa học: biểu đồ cột từng chặng dưới bộ câu hỏi Theo mục tiêu. {gio}: số giờ, {muc}: trình độ */
     priceLe: '/ khóa · học trong {thang} tháng', priceLeOr: 'hoặc {gia} nếu học trong {thang} tháng', priceGoi: '/ cả lộ trình · học trong {thang} tháng', priceUp: 'trả thêm', /* chữ nhỏ sau giá: trả một lần, {thang} = thời hạn học */
     cartFee: 'Xem học phí', cartEmptyTitle: 'Bạn chưa chọn gói nào',
     cartEmptyText: 'Bạn chọn mục tiêu và số tháng muốn học trước, sau đó app sẽ mở đơn thanh toán cho bạn.',
@@ -1039,7 +1039,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     { page: 'courses', at: 'owned', title: 'Con đường tới mục tiêu', text: 'Mỗi ô là một bài. {be} đứng ở bài nên học tiếp, lá cờ là đầu ra. Bấm ô có dấu + để xem hết các bài.', mood: 'ok', on: true },
     { page: 'courses', at: 'early', title: 'Early bird', text: 'Dải này chỉ hiện khi có ưu đãi. Đồng hồ cho biết còn bao lâu.', mood: 'combo', on: true },
     { page: 'courses', at: 'goal-more', title: 'Gia hạn, chọn mục tiêu cao hơn', text: 'Gia hạn thêm tháng để học tiếp. Muốn lên mức cao hơn thì bấm Chọn mục tiêu cao hơn.', mood: 'combo', on: true },
-    { page: 'courses', at: 'cindex', title: 'Thông tin từng chặng', text: 'Danh sách này ghi nội dung và số bài của từng chặng.', mood: 'think', on: true },
+    { page: 'courses', at: 'cindex', title: 'Thông tin từng chặng', text: 'Mỗi cột là một chặng, cột cao dần theo trình độ. Bấm vào cột để xem nội dung chặng đó.', mood: 'think', on: true },
     { page: 'courses', at: 'reco', title: 'Khóa gợi ý', text: 'Khóa có nhãn Gợi ý là bước tiếp theo trong lộ trình của bạn. Bạn bấm tên khóa để xem các bài học.', mood: 'think', on: true },
 
     { page: 'course', at: 'stages', title: 'Mọi chặng ở một trang', text: 'Dưới mỗi chặng có 3 tốc độ học. Bạn bấm vào một tốc độ để xem các bài của nó.', mood: 'happy', on: true },

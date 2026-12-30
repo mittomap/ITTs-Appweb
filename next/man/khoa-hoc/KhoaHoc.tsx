@@ -22,38 +22,101 @@ const boNho = () => {
   }
 };
 
-/* Danh sách gọn từng chặng dưới bộ tư vấn: chỉ để xem thông tin */
-function DanhSachChang() {
-  const X = A.examList().filter((e) => A.COURSES.some((c) => c.exam === e));
-  if (!X.length) return null;
-  const dong = (c: Khoa) => {
-    const I = A.COURSE_INFO[c.id] || {};
-    return (
-      <a key={c.id} className="gl-ci" href={'#/khoa-hoc/' + c.id}>
-        <Html h={A.courseThumb(c, 36)} />
-        <span className="gl-cit">
-          <b>{A.courseName(c)}</b>
-          <small>
-            {[I.from && I.to ? `${I.from} → ${I.to}` : c.target || '', c.sessions ? c.sessions + ' bài học' : ''].filter(Boolean).join(' · ')}
-          </small>
+/* Xem thông tin từng chặng: mỗi kỳ thi một biểu đồ cột bậc thang, mỗi chặng một cột, cột cao dần theo trình độ (anh 30/12/2026, gửi mẫu các khóa IELTS).
+   Ba tốc độ của một chặng cùng đích nên cùng một cột: thanh chọn tốc độ ở trên đổi thời gian, số bài và nơi cột dẫn tới.
+   Thời gian: A.goalLegWeeks theo số giờ mỗi ngày của người xem, khớp dòng Thời lượng ở trang chặng */
+const MAU_COT = ['bg-[#9BD5FF]', 'bg-[#C9AEFF]', 'bg-[#FFA9CB]', 'bg-[#86DDCB]'];
+const nhanMuc = (c: Khoa) => {
+  const b = c.exam === 'VSTEP' ? A.VSTEP_LEVELS.find((x) => x.level === c.target) : undefined;
+  return b ? b.band : t('cBacDat', { muc: c.target || '' });
+};
+function CotChang({ goc, c, i, n, gio }: { goc: Khoa; c: Khoa; i: number; n: number; gio: number }) {
+  const q = A.courseAccess(c.id),
+    nay = c.owned && q !== 'exp' && A.myCourse() === c.id,
+    tt = nay ? t('ownOn') : q === 'exp' ? chu('mapExp', 'Đã hết hạn') : c.owned ? chu('tabOwned', 'Đã sở hữu') : '',
+    lop = A.curClass(c),
+    tuan = lop ? Math.ceil((c.sessions || 0) / lop.lop) : A.goalLegWeeks(c.id, gio);
+  return (
+    <a
+      href={'#/khoa-hoc/' + c.id}
+      data-bac={c.id}
+      className="group flex-1 min-w-0 flex flex-col text-ink no-underline rounded-14"
+    >
+      <span className="px-1 pb-1.5 flex flex-col">
+        <b className={'text-16 leading-[1.3] can-hover:group-hover:underline ' + (n > 3 ? 'max-480:text-13 max-480:whitespace-nowrap' : 'max-480:text-15')}>{A.stageRange(goc) || goc.target}</b>
+        <small className="text-14 text-ink2 max-480:text-13">{A.lauTx(tuan, 'con')}</small>
+      </span>
+      <span
+        className={'relative flex flex-col items-start gap-1 rounded-t-14 rounded-b-4 p-2.5 max-480:p-2 transition-[filter] can-hover:group-hover:brightness-95 ' + MAU_COT[i % MAU_COT.length]}
+        style={{ height: 124 + i * Math.min(52, Math.round(130 / Math.max(1, n - 1))) }}
+      >
+        <span className="rounded-8 bg-card text-redI font-bold text-14 px-2 py-0.5 whitespace-nowrap max-480:text-13 max-480:px-1.5">{nhanMuc(goc)}</span>
+        <span className="text-14 font-semibold mt-0.5 max-480:text-13">{`${c.sessions} ${A.sesW(c)}`}</span>
+        {tt ? (
+          <span className="text-13 font-semibold flex items-center gap-1 whitespace-nowrap">
+            {nay ? <i className="w-2 h-2 rounded-full bg-ac flex-none" aria-hidden="true" /> : q === 'exp' ? null : <span className="flex max-480:hidden"><Icon ve="check" s={13} /></span>}
+            {tt}
+          </span>
+        ) : null}
+        <span className="absolute right-2 bottom-2 flex" aria-hidden="true">
+          <Icon ve="next" s={16} />
         </span>
-        {c.owned ? <span className="tag t-grn">{chu('tabOwned', 'Đã sở hữu')}</span> : null}
-        <Icon ve="next" s={16} />
-      </a>
-    );
-  };
+      </span>
+    </a>
+  );
+}
+function DanhSachChang() {
+  const TD = ((A.GOAL as { paceOptions?: [string, string][] }).paceOptions || [['mid', 'Bình thường'], ['fast', 'Nhanh'], ['rush', 'Cấp tốc']]) as [string, string][],
+    dau = A.findCourse(A.myCourse()),
+    [sp, datSp] = useState(() => (dau && dau.owned ? A.speedOf(dau) : 'mid'));
+  const X = A.examList()
+    .map((e) => {
+      const P = A.pathOf(e),
+        thu = (c: Khoa) => (P.indexOf(c.id) < 0 ? 99 : P.indexOf(c.id));
+      const G = A.COURSES.filter((c) => c.exam === e && !c.draft && !c.altOf).sort((a, b) => thu(a) - thu(b));
+      return { e, G, nhieu: G.some((g) => A.tocDoCua(g).filter((x) => x.c).length > 1) };
+    })
+    .filter((x) => x.G.length);
+  if (!X.length) return null;
+  const gio = A.myHpd(),
+    vi = X.find((x) => x.nhieu),
+    cua = (g: Khoa) => (A.tocDoCua(g).find((x) => x.sp === sp) || { c: null }).c || g,
+    it = vi ? A.phutItNhat(cua(vi.G[0])) / 60 : 0,
+    gon = (h: number) => A.goalHm(h).replace(/(giờ \d+) phút$/, '$1');
   return (
     <details className="card gl-all mt-4.5 p-0 [&[open]_summary]:[border-bottom:1px_solid_var(--line)]" data-tour-at="cindex">
       <summary>
         {chu('cIndexT', 'Xem thông tin từng chặng')}
         <small>{chu('cIndexS', 'Xem nội dung, số bài và mức đạt được của mỗi chặng')}</small>
       </summary>
-      {X.map((e) => (
-        <div key={e} className="gl-cg px-5 pt-3 pb-4">
-          <h3>{e}</h3>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-2">{A.COURSES.filter((c) => c.exam === e && !c.draft).map(dong)}</div>
+      <div className="px-5 pt-4 pb-5 flex flex-col gap-5 max-480:px-3.5">
+        <div className="flex flex-col gap-2">
+          {vi ? (
+            <div className="sh-seg" role="radiogroup" aria-label={t('cBacTd')}>
+              {TD.map(([k, ten]) => (
+                <button key={k} type="button" role="radio" data-bacsp={k} aria-checked={k === sp} onClick={() => datSp(k)}>
+                  {ten}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          <p className="m-0 text-14 text-ink2" aria-live="polite">
+            {t('cBacGio', { gio: gon(gio) }) + (it > gio + 1e-9 ? ' ' + t('cBacIt', { gio: gon(it) }) : '')}
+          </p>
         </div>
-      ))}
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] gap-x-8 gap-y-7">
+          {X.map(({ e, G }) => (
+            <section key={e} className="min-w-0 max-w-[720px] flex flex-col gap-3" aria-label={e}>
+              <h3 className="m-0 text-16 font-bold">{e}</h3>
+              <div className="flex items-end gap-1 mt-auto">
+                {G.map((g, i) => (
+                  <CotChang key={g.id} goc={g} c={cua(g)} i={i} n={G.length} gio={gio} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
     </details>
   );
 }
