@@ -1358,7 +1358,7 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .nd-o[data-d=r]::before{left:50%}.nd-o[data-d=l]::before{right:50%}
 .nd-o[data-d=cr]::before,.nd-o[data-d=cl]::before{height:72px;width:calc(50% + 14px);box-sizing:border-box;background:none;border:4px solid color-mix(in srgb,var(--nd) 45%,var(--card))}
 .nd-o[data-d=cr]::before{left:50%;border-left:0;border-radius:0 36px 36px 0}.nd-o[data-d=cl]::before{right:50%;border-right:0;border-radius:36px 0 0 36px}
-.nd-o.dich>span[data-rdh]{background:var(--ink);color:var(--card)}
+.nd-o.dich>span[data-rdh]{background:var(--card);box-shadow:0 0 0 2px color-mix(in srgb,var(--nd) 45%,var(--card))}
 .nd-nh{position:absolute;z-index:1;top:46px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;line-height:1.3;color:var(--ink2);pointer-events:none}
 .nd-nh.trai{left:calc(50% - 22px);transform:none}.nd-nh.phai{left:auto;right:calc(50% - 22px);transform:none}
 .nd-nh b{padding:0 5px;border-radius:6px;background:var(--card);color:var(--ink)}
@@ -3366,7 +3366,6 @@ th .r-sai,th .r-dung{color:inherit;font-weight:inherit}
 .mk-intro .clk-acts .btn.b-r,.er-nav .btn.b-r{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--acD)}
 .pl-ph .ph0 i{background:var(--ac)}
 button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:pointer}
-.vt-hd{font-size:44px;line-height:1}
 /* Tư vấn đạt mục tiêu: mọi chỗ chọn ở cột câu hỏi, cột kết quả chỉ để xem (docs/10 mục 51) */
 .gl-res:has(.gl-verdict){background:radial-gradient(620px 340px at 95% 0%,color-mix(in srgb,var(--ac) 16%,transparent),transparent 70%),var(--card)}
 .gl-res .gl-verdict h2{font-size:clamp(22px,2.1vw,28px);line-height:1.2;letter-spacing:-.01em}
@@ -3740,7 +3739,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .hz-g .rd-n.soon>span{box-shadow:none}
 .hz-g .rd-n.cur>a{width:46px;height:46px;margin:-6px 0;font-size:19px;background:var(--ac);color:#fff;box-shadow:0 4px 0 var(--acD)}
 .hz-g .rd-n.end>span{width:min(100% + 14px,100px);height:auto;min-height:36px;padding:4px 2px;border-radius:12px;box-shadow:none}
-.hz-g .rd-n.end b{font-size:15px}.hz-g .rd-n.end b svg{width:15px;height:15px}.hz-g .rd-n.end small{font-size:11.5px;line-height:1.15}
+.hz-g .rd-n.end b{font-size:15px}.hz-g .rd-n.end b img{width:17px;height:17px}.hz-g .rd-n.end small{font-size:11.5px;line-height:1.15}
 .hz-g .rd-i{margin:0 16px 12px;padding:6px 8px 6px 14px;border-radius:12px}.hz-g .rd-i>span{gap:0}.hz-g .rd-i b{font-size:14px}
 .g-own1 .g-own-info{padding-top:12px;padding-bottom:12px;gap:10px}
 .hz-g .ex-chip{font-size:21px;padding:4px 16px;line-height:1.4}.hz-g:has(.ex-chip) .hz-k{font-size:16px}
@@ -3761,7 +3760,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .rs-n.on>a,.rs-n.on>span{background:var(--grn);box-shadow:0 0 0 2px var(--grn)}
 .rs-n.cur>a,.rs-n.cur>span{z-index:2;width:28px;height:28px;background:var(--ac);color:#fff;box-shadow:0 0 0 3px var(--card)}
 .rs-n.cur b{font-size:14px;font-weight:700;line-height:1}
-.rs-n.dich>span{width:22px;height:22px;background:var(--ink);color:var(--card);box-shadow:none}
+.rs-n.dich>span{width:24px;height:24px;background:var(--card);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ac) 30%,var(--card))}
 @media (hover:hover){.rs-n:not(.cur)>a:hover{transform:scale(1.35)}}
 /* Dải chấm giãn nhẹ (anh 24/12/2026): theo bề rộng của chính dải, không theo màn hình. Rộng: một hàng; dưới 600px chấm nhỏ lại; dưới 480px hai hàng */
 @container (min-width:480.02px){.rs-n[data-d=r]::before{left:50%;width:calc(100% + 8px)}.rs-n[data-d=l]::before{right:50%;width:calc(100% + 8px)}.rs-n[data-d=d]::before{top:50%;left:calc(50% - 2.5px);width:5px;height:calc(100% + 4px)}}
@@ -3990,7 +3989,7 @@ button.sp-o.mo{background:var(--redT);box-shadow:none}button.sp-o.mo .tag{backgr
 @media (max-width:359px){.hz-stair:has(li:nth-child(4)) .hz-tu{display:none}}
 @media (max-width:380px){.gm-row .f-open-g{grid-template-columns:minmax(0,1fr)}}
 /* Ảnh thật của topic, bài nghe chép (OLMS); Nghe chép chính tả từng câu (next/man/module/NgheChep.tsx); module tạm khóa. 28/12/2026 */.vt-cover{object-fit:cover}.vt-hd{width:64px;height:64px;border-radius:14px;object-fit:cover}
-span.vt-cover,span.vt-hd{display:grid;place-items:center;font-size:56px;background:var(--soft)}span.vt-hd{font-size:36px}
+span.vt-cover{display:grid;place-items:center;font-size:56px;background:var(--soft)}
 .vt-pic{object-fit:cover}.vt-table .c-img{width:96px}.vt-table .vt-pic{width:72px;height:72px}
 
 .vf-img{width:104px;height:104px;border-radius:16px;object-fit:cover}
@@ -4012,7 +4011,7 @@ span.vt-cover,span.vt-hd{display:grid;place-items:center;font-size:56px;backgrou
 .nc-acts{justify-content:space-between}.nc .nc-acts .b-r,.cp-res .cp-acts .b-r[data-nextt]{background:var(--ac);color:#fff}
 .nc-on{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}.nc-on li{display:flex;gap:12px;align-items:flex-start}.nc-on small{display:block;font-size:14px;margin-top:2px}.nc-on li>div{font-size:17px;line-height:1.6;min-width:0}
 @media (max-width:900px){.nc{grid-template-columns:minmax(0,1fr)}.nc-anh{display:none}}
-@media (max-width:759px){.vt-table .vt-pic{width:64px;height:64px}.vt-hd{width:52px;height:52px}.nc-acts .btn{flex:1}.nc-cau{font-size:18px}}
+@media (max-width:759px){.vt-table .vt-pic{width:64px;height:64px}.nc-acts .btn{flex:1}.nc-cau{font-size:18px}}
 .nc .audio .meta{flex:1 1 120px}.nc-top{align-items:flex-start;flex-wrap:nowrap}
 /* Mentor và Giáo viên (A.k1Html ở goal-calc.js): .k1-the thẻ trên trang, .k1-hop trong cửa sổ Mua thêm; .k1-ck hai cột Bao gồm, Không bao gồm; .k1-thu dòng gói thử (đang tắt). Web giới thiệu có bản kiểu riêng cùng tên lớp */
 .k1{display:flex;flex-direction:column;gap:18px;min-width:0}

@@ -1,6 +1,6 @@
 import { Fragment, useState } from 'react';
 import { A, chu, type Topic } from '../nen/app';
-import { AnhKho, DauTrang, Icon, TocDoDoc } from '../nen/chung';
+import { AnhKho, Icon, TocDoDoc, TenTrangKhach } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho, useLuoi } from '../nen/man';
 
@@ -39,16 +39,7 @@ function DanhSach() {
     P = A.pager('vtopics', ds, { per: luoi.per, key: loc + q, don: 'pgkChuDe' });
   return (
     <div className="stack vt">
-      <DauTrang
-        ten={`${A.VTOPICS.length} chủ đề từ vựng`}
-        phu={chu('vtS', 'Xếp từ A1 tới C2. Mỗi từ có phiên âm, nghĩa và câu ví dụ.')}
-        ben={
-          <a className="btn b-o" href="#/module/tu-vung/so-tay">
-            <Icon ve="cards" s={16} />
-            {' Sổ tay của tôi' + (luu ? ` (${luu})` : '')}
-          </a>
-        }
-      />
+      <TenTrangKhach ten="Bộ sưu tập từ vựng" />
       <div className="row v-tools gap-3 items-center">
         <div className="filters" role="group" aria-label="Trình độ">
           {['all', ...CAP].map((k) => {
@@ -61,14 +52,20 @@ function DanhSach() {
             ) : null;
           })}
         </div>
-        <input
-          className="v-search"
-          type="search"
-          placeholder={chu('vtFind', 'Tìm chủ đề hoặc từ')}
-          aria-label={chu('vtFind', 'Tìm chủ đề hoặc từ')}
-          value={tim}
-          onChange={(e) => setTim((timNho = e.target.value))}
-        />
+        <div className="row gap-2.5">
+          <input
+            className="v-search"
+            type="search"
+            placeholder={chu('vtFind', 'Tìm chủ đề hoặc từ')}
+            aria-label={chu('vtFind', 'Tìm chủ đề hoặc từ')}
+            value={tim}
+            onChange={(e) => setTim((timNho = e.target.value))}
+          />
+          <a className="btn b-o btn-sm" href="#/module/tu-vung/so-tay">
+            <Icon ve="cards" s={16} />
+            {' Sổ tay của tôi' + (luu ? ` (${luu})` : '')}
+          </a>
+        </div>
       </div>
       <div className="vt-grid grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5 max-759:grid-cols-[repeat(auto-fill,minmax(160px,1fr))] max-759:gap-3" data-pgl="vtopics" ref={luoi.ref}>
         {P.rows.map(({ t }) => {
@@ -80,7 +77,7 @@ function DanhSach() {
                 <AnhKho u={t.img} w={640} cls="vt-cover" />
                 {t.level ? <span className="vt-lvl absolute top-2.5 right-2.5 w-11 h-11 rounded-[50%] grid place-items-center font-extrabold text-15 text-redI max-759:w-9 max-759:h-9 max-759:text-13 max-759:top-2 max-759:right-2 bg-[color-mix(in_srgb,var(--card)_94%,transparent)] [border:0] [box-shadow:0_1px_4px_rgba(15,23,42,.18)]">{t.level}</span> : null}
               </div>
-              <div className="vt-body flex flex-col gap-1 px-4.5 pt-4 pb-4.5 flex-1 max-759:p-3 [&_h3]:text-19 [&_h3]:leading-[1.3] max-759:[&_h3]:text-16 [&_h3]:[text-wrap:balance]">
+              <div className="vt-body flex flex-col gap-1 px-4.5 pt-4 pb-4.5 flex-1 max-759:p-3 [&_h3]:text-19 [&_h3]:leading-[1.3] max-759:[&_h3]:text-16">
                 <h3>{t.name}</h3>
                 <div className="flex items-center gap-3 mt-auto pt-3.5 text-14 text-mute font-semibold">
                   <span className="flex-1 h-1.5 rounded-full bg-redT overflow-hidden [&_i]:block [&_i]:h-full [&_i]:bg-red [&_i]:rounded-full">
@@ -133,24 +130,17 @@ function MotTopic({ t }: { t: Topic }) {
   const trong = <span className="muted">–</span>;
   return (
     <div className="stack vt">
-      <DauTrang
-        dau={<AnhKho u={t.img} w={256} cls="vt-hd" />}
-        ten={
-          <>
-            {t.name + ' '}
-          </>
-        }
-        phu={`${t.level ? 'Trình độ ' + t.level + ' · ' : ''}${t.words.length} từ · Đã lưu ${n}/${t.words.length} vào sổ tay`}
-        ben={
-          <>
-            <TocDoDoc />
-            <a className="btn b-o" href="#/module/tu-vung/so-tay">
-              <Icon ve="cards" s={16} />
-              {' Sổ tay của tôi'}
-            </a>
-          </>
-        }
-      />
+      <TenTrangKhach ten={t.name} ve={['#/module/tu-vung', 'Bộ sưu tập từ vựng']} />
+      <div className="row v-tools gap-3 items-center">
+        <span className="text-14 font-semibold text-ink2">{`${t.level ? 'Trình độ ' + t.level + ' · ' : ''}Đã lưu ${n}/${t.words.length} từ vào sổ tay`}</span>
+        <div className="row gap-2.5">
+          <TocDoDoc />
+          <a className="btn b-o btn-sm" href="#/module/tu-vung/so-tay">
+            <Icon ve="cards" s={16} />
+            {' Sổ tay của tôi'}
+          </a>
+        </div>
+      </div>
       <div className="vt-table-wrap" tabIndex={0} aria-label="Bảng từ vựng">
         <table className="vt-table w-full [border-collapse:collapse] leading-[1.5] max-759:block min-w-[1180px] text-14 max-759:min-w-0 [&_td:last-child]:[border-right:0] max-759:[&_thead]:block max-759:[&_tbody]:flex max-759:[&_tbody]:flex-col max-759:[&_tbody]:gap-3 max-759:[&_td]:[border:0] max-759:[&_td]:p-0 max-759:[&_td]:text-left">
           <thead>

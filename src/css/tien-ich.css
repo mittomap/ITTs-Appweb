@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu e1536e6191bde3cd */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu d07b5c3831fadf80 */
 *,
 ::before,
 ::after {
@@ -1398,6 +1398,9 @@
 .p-\[clamp\(20px\,2\.4vw\,30px\)\] {
   padding: clamp(20px, 2.4vw, 30px);
 }
+.p-px {
+  padding: 1px;
+}
 .px-0 {
   padding-inline: 0px;
 }
@@ -2070,6 +2073,9 @@
 }
 .\[box-shadow\:0_0_0_3px_var\(--card\)\] {
   box-shadow: 0 0 0 3px var(--card);
+}
+.\[box-shadow\:0_0_0_3px_var\(--grn\)\] {
+  box-shadow: 0 0 0 3px var(--grn);
 }
 .\[box-shadow\:0_1px_0_var\(--line2\)\,0_0_0_1px_var\(--line\)\] {
   box-shadow: 0 1px 0 var(--line2), 0 0 0 1px var(--line);
@@ -3798,9 +3804,6 @@
 .\[\&_h3\]\:leading-\[1\.3\] h3 {
   --tw-leading: 1.3;
   line-height: 1.3;
-}
-.\[\&_h3\]\:\[text-wrap\:balance\] h3 {
-  text-wrap: balance;
 }
 .\[\&_h3\]\:text-\[color\:var\(--bc\)\] h3 {
   color: var(--bc);

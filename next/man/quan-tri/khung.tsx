@@ -15,7 +15,7 @@ const soNhap = () => {
   return K ? d.filter((k: string) => !K.laKho(k)).length + K.nhap().filter((x: any) => !x.u.startsWith('tt:')).length : d.length;
 };
 /* Màu riêng của biểu tượng từng mục menu (DISPLAY.navMauQt, docs/10 mục 67); admin.css đọc biến --mi */
-const mau = (ic: string) => {
+export const mau = (ic: string) => {
   const m = A.mauMucQt(ic);
   return m ? ({ '--mi': m } as CSSProperties) : undefined;
 };
@@ -26,6 +26,7 @@ export function nav() {
   return Qt.SECTIONS.filter((g?: any) => !g.hidden).map((g: any, gi: any) => {
     let nrSum: any = 0,
       chSum: any = 0;
+    const doc = !gi || g.items.filter(Qt.shown).length === 1; /* mục đứng thẳng ở menu, không nằm trong nhóm */
     const items = rong(
       g.items.filter(Qt.shown).map((s: any, iK: number) => {
         const mn = s.id === 'mentorq' && Qt.PORTAL && A.mq ? Qt.mpNavN() : null,
@@ -56,7 +57,7 @@ export function nav() {
         chSum += ch;
         return (
           <Fragment key={iK}>
-            <a href={Qt.secHref(s.id)} data-tour-at={chuoi`m-${s.id}`} className={chuoi`qtr-ni${on ? ' on' : ''}`} style={mau(s.ic || g.ic)} aria-current={on ? 'page' : undefined}>
+            <a href={Qt.secHref(s.id)} data-tour-at={chuoi`m-${s.id}`} className={chuoi`qtr-ni${on ? ' on' : ''}`} style={mau(doc ? s.ic || g.ic : g.ic)} aria-current={on ? 'page' : undefined}>
               <Html h={Qt.IC[s.ic || g.ic]} />
               <span>{s.name}</span>
               {ch ? <i className="qtr-dot" title="Có thay đổi chưa xuất bản" /> : null}
@@ -87,7 +88,7 @@ export function nav() {
         );
       }),
     );
-    if (!gi || g.items.filter(Qt.shown).length === 1)
+    if (doc)
       return (
         <div key={gi} className="qtr-g qtr-g0">
           {items}

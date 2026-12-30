@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 0bbb278214403856 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu baf2ee99faa029fa */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3743,14 +3743,14 @@
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h2", { children: "Đi nhanh tới" }),
         /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "qtr-quick grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4.5 mt-3 [&_h3]:text-[13.5px] [&_h3]:text-mute", children: [
           /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("h3", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("h3", { style: mau("dash"), children: [
               /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_html8.Html, { h: Qt.IC.edit }),
               " Việc hay gặp"
             ] }),
             Qt.VIEC().map((v, iK) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("a", { href: v[1], children: v[0] }, iK))
           ] }),
           Qt.SECTIONS.slice(1, -1).filter((g) => !g.hidden).map((g, iK) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("h3", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("h3", { style: mau(g.ic), children: [
               /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_html8.Html, { h: Qt.IC[g.ic] }),
               " ",
               g.g
@@ -4425,6 +4425,7 @@
     const dk = Qt.dirtyKeys(), drk = Qt.draftKeys();
     return Qt.SECTIONS.filter((g) => !g.hidden).map((g, gi) => {
       let nrSum = 0, chSum = 0;
+      const doc = !gi || g.items.filter(Qt.shown).length === 1;
       const items = rong(
         g.items.filter(Qt.shown).map((s, iK) => {
           const mn = s.id === "mentorq" && Qt.PORTAL && A.mq ? Qt.mpNavN() : null, nr = Qt.TODO[s.id] ? Qt.TODO[s.id]() + (s.id === "orders" ? Qt.TODO.refund() : 0) : mn ? mn.w : 0;
@@ -4451,7 +4452,7 @@
           nrSum += nr;
           chSum += ch;
           return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_react7.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("a", { href: Qt.secHref(s.id), "data-tour-at": chuoi`m-${s.id}`, className: chuoi`qtr-ni${on ? " on" : ""}`, style: mau(s.ic || g.ic), "aria-current": on ? "page" : void 0, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("a", { href: Qt.secHref(s.id), "data-tour-at": chuoi`m-${s.id}`, className: chuoi`qtr-ni${on ? " on" : ""}`, style: mau(doc ? s.ic || g.ic : g.ic), "aria-current": on ? "page" : void 0, children: [
               /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_html9.Html, { h: Qt.IC[s.ic || g.ic] }),
               /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: s.name }),
               ch ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("i", { className: "qtr-dot", title: "Có thay đổi chưa xuất bản" }) : null,
@@ -4475,7 +4476,7 @@
           ] }, iK);
         })
       );
-      if (!gi || g.items.filter(Qt.shown).length === 1)
+      if (doc)
         return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "qtr-g qtr-g0", children: items }, gi);
       const open = Qt.navOpenG(g);
       return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: chuoi`qtr-g${open ? " open" : ""}`, children: [
