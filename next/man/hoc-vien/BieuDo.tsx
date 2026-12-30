@@ -136,7 +136,7 @@ function VongBai({ so }: { so: [number, number, number] }) {
         {ten.map((x, i) => (
           <li key={i} className="flex items-center gap-1.5">
             <i className="w-2.5 h-2.5 rounded-full flex-none" style={{ background: M_BAI[i] }} />
-            {`${x} (${t('tdN', { n: so[i]! })})`}
+            <span>{`${x} (${t('tdN', { n: so[i]! })})`}</span>
           </li>
         ))}
       </ul>
@@ -381,7 +381,7 @@ export function BieuDo({ cid, ky }: { cid: string; ky: string }) {
                         <Icon ve={m.icon} s={17} />
                       </i>
                       <b className="text-ink">{m.name}</b>
-                      {v == null ? '–' : v + '/100'}
+                      <span>{v == null ? '–' : v + '/100'}</span>
                     </li>
                   );
                 })}

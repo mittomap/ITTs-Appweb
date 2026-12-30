@@ -2,6 +2,10 @@
 
 Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi tiết ở đâu, còn dở gì. Repo công khai: không ghi mật khẩu, số điện thoại, đường dẫn Quản trị web. Nội dung lấy từ OLMS có nhật ký riêng: `docs/olms-nhat-ky.md`.
 
+## 31/12/2026
+
+- [app] **Đồng bộ lên Vercel 04:34** (anh yêu cầu), database từ bản 18 lên 21. Trang sơ đồ database kể và tô vàng 7 cột vừa thêm. docs/luong/next-postgres.md.
+
 ## 30/12/2026
 
 - [app] **Tiếng báo đúng, sai luôn bật**, bỏ công tắc ở mục lục bài học và Hồ sơ (Team academic yêu cầu). docs/02 mục Tiếng báo đúng, sai.

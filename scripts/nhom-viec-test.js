@@ -23,7 +23,7 @@ const TRANG = Object.keys(JSON.parse(fs.readFileSync(__dirname + '/../src/dia-ch
 let sai = 0, man = 0; const LOI = new Map();
 const soi = (ai, h, chu) => { man++; if (GHI) { fs.mkdirSync(GHI, { recursive: true }); fs.appendFileSync(`${GHI}/${ai.replace(/[ ,]+/g, '-')}.txt`, `\n##### ${h}\n${chu.replace(/\n{2,}/g, '\n')}\n`); }
   /* mã HTML in ra thành chữ: hàm trả chuỗi HTML mà màn React quên bọc <Html> */ const ma = chu.split('\n~~ ')[0].match(/<\/?(div|span|button|p|svg|b|a|br)(\s[^>]*)?>/); if (ma) { const k = '[Mã HTML hiện thành chữ] ' + ma[0].slice(0, 60); if (!LOI.has(k)) LOI.set(k, []); LOI.get(k).push(`${ai} ${h}`); }
-  for (const N of C.NHOM) for (const x of C.chuCu(N, chu, ai)) { const k = `[${N.ten}] ${x}`; if (!LOI.has(k)) LOI.set(k, []); LOI.get(k).push(`${ai} ${h}`); } };
+  for (const N of C.NHOM) for (const x of C.chuCu(N, chu, `${ai} ${h}`)) { const k = `[${N.ten}] ${x}`; if (!LOI.has(k)) LOI.set(k, []); LOI.get(k).push(`${ai} ${h}`); } };
 /* Chữ người dùng thấy, kể cả hộp gấp và chú thích khi trỏ chuột */
 const doc = (p) => p.evaluate(() => { document.querySelectorAll('details').forEach((d) => { d.open = true; }); const B = document.body.innerText, T = [...document.querySelectorAll('[title],[aria-label],[placeholder]')].map((e) => ['title', 'aria-label', 'placeholder'].map((a) => e.getAttribute(a) || '').join(' ')).join('\n'); return B + '\n~~ ' + T; });
 (async () => {
