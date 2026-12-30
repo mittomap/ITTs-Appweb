@@ -198,7 +198,7 @@
     let c = toi != null ? its.find((b) => b.dataset.cq === toi) : null;
     if (!c && w) { /* Gần cuối trang thì mốc trượt dần xuống đáy màn, để câu cuối (không lên tới đầu màn được) cũng tới lượt */
       const S = document.documentElement, dai = S.scrollHeight - innerHeight, xa = Math.min(dai, innerHeight * 2 / 3), con = dai - scrollY, m = g.getBoundingClientRect().bottom + innerHeight / 3 + (xa > 40 && con < xa ? (1 - Math.max(0, con) / xa) * innerHeight * 2 / 3 : 0); let k = null; w.querySelectorAll('[data-rlq]').forEach((e) => { const r = e.getBoundingClientRect(); if (r.height && (k == null || r.top <= m)) k = e.dataset.rlq; }); if (k != null) c = its.find((b) => b.dataset.cq === k); }
-    c = c || cu || its[0]; if (!c) return; if (rl.nay !== c.dataset.cq) { rl.nay = c.dataset.cq; document.dispatchEvent(new Event('rl-cau')); }
+    c = c || cu || its[0]; if (!c) return; if (w) w.querySelectorAll('[data-rlq]').forEach((e) => { if (e.dataset.rlq === c.dataset.cq) e.dataset.nay = 1; else delete e.dataset.nay; }); /* Nghe: câu mà bảng nghe đang chỉ tới có nền nhạt */ if (rl.nay !== c.dataset.cq) { rl.nay = c.dataset.cq; document.dispatchEvent(new Event('rl-cau')); }
     if (c === cu && !ep) return;
     its.forEach((b) => { if (b === c) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); A.sqFit(g);
   };

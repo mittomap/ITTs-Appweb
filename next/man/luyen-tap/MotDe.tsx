@@ -270,7 +270,7 @@ function DeViet({ M, phan }: { M: MayDe; phan?: KhungPhan }) {
       duoi={done && phan ? phan.chan : null}
       chan={
         done ? undefined : (
-          <ChanDe chu={chu('mkTuLuu', 'Bài làm tự lưu')}>
+          <ChanDe>
             <button className="btn b-r" data-act="submit" onClick={() => M.hoiNop()}>
               {M.nhacNgan && M.ngan() ? A.uiTx('mixShort', { n, min: T.min! }) : phan ? chuNop(M) : 'Nộp bài'}
             </button>
@@ -337,7 +337,7 @@ function DeNoiLam({ M, phan }: { M: MayDe; phan?: KhungPhan }) {
       goc={{}}
       kieu="tu-do"
       trai={
-        <DeNoi key={'d' + M.stage} s={s} nhan={s.part} phu={`${s.prep ? 'Chuẩn bị ' + A.fmt(s.prep) : 'Trả lời ngay'} · Nói ${A.fmt(s.lim)}`}>
+        <DeNoi key={'d' + M.stage} s={s} nhan={s.part} phu={[s.prep ? 'Chuẩn bị ' + A.fmt(s.prep) : 'Trả lời ngay', 'Nói ' + A.fmt(s.lim)]}>
           {o ? <Html h={A.sn.html(o)} /> : null}
           <CauMau chu={s.sample} />
         </DeNoi>

@@ -434,6 +434,8 @@ window.App = window.App || {};
         el.onerror = bad;
         el.onended = () => { if (el._dead) return; delete this._pos[key]; this.speaking = false; this._a = null; onEnd && onEnd(); };
         this._a = el; this._cur = { text, onEnd, rate, exam }; this.speaking = true;
+        /* Mạng treo: file không báo lỗi mà cũng không chạy tiếp. Đứng yên 12 giây thì coi như hỏng, để màn thi trả lại lượt nghe, không kẹt ở đoạn đó */
+        if (el instanceof HTMLMediaElement) { let t0 = Date.now(), at = -1; const id = setInterval(() => { if (el._dead || el.ended) return clearInterval(id); if (el.currentTime !== at) { at = el.currentTime; t0 = Date.now(); } else if (Date.now() - t0 > 12000) { clearInterval(id); try { el.pause(); } catch (e) { /* bỏ qua */ } bad(); } }, 1000); }
         el.play().catch((e) => { if (e && e.name === 'AbortError') return; bad(); });
         return true;
       }

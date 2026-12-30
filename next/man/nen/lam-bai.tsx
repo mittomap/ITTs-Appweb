@@ -192,14 +192,22 @@ export const AnhDe = ({ src }: { src?: string }) =>
       <img src={A.anhNho(A.tep(src), 1080)} alt="" loading="lazy" />
     </div>
   ) : null;
-export function DeNoi({ s, nhan, phu, moRong, children }: { s: CauNoi; nhan?: string; phu?: string; moRong?: boolean; children?: ReactNode }) {
+/* Nhiều vế ngắn cạnh nhau (giờ chuẩn bị, giờ nói): hết chỗ thì xuống dòng nguyên cả vế, không để dấu chấm treo cuối dòng */
+export const CacVe = ({ ve }: { ve: (string | undefined)[] }) => (
+  <small className="flex flex-wrap gap-x-3 text-14 text-mute">
+    {ve.filter(Boolean).map((x, i) => (
+      <span key={i}>{x}</span>
+    ))}
+  </small>
+);
+export function DeNoi({ s, nhan, phu, moRong, children }: { s: CauNoi; nhan?: string; phu?: string[]; moRong?: boolean; children?: ReactNode }) {
   return (
     <section className="kd-trai kd-de noi">
       <div className="flex items-center gap-3">
         <Be mood="happy" s={60} />
         <div className="min-w-0">
-          <b className="block text-15 font-semibold leading-[1.3]">{nhan || (s.mind ? 'Chủ đề' : s.options ? 'Tình huống' : 'Giám khảo hỏi')}</b>
-          {phu ? <small className="text-14 text-mute">{phu}</small> : null}
+          <b className="block text-15 font-semibold leading-[1.3]">{(nhan || '').split(' · ').slice(0, 2).join(' · ') || (s.mind ? 'Chủ đề' : s.options ? 'Tình huống' : 'Giám khảo hỏi')}</b>
+          {phu ? <CacVe ve={[...(nhan || '').split(' · ').slice(2), ...phu]} /> : null}
         </div>
       </div>
       <h2 className="say m-0 text-21 font-semibold leading-[1.4] whitespace-pre-line">{s.q}</h2>

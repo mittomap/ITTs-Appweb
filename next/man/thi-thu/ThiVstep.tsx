@@ -139,6 +139,8 @@ function phanGhim(
 const PHAN_NGHE = ["Thông báo ngắn", "Hội thoại", "Bài nói"];
 const NHO: ("L" | "R" | "W" | "S")[] = ["L", "R", "W", "S"];
 /* Các phần của một kỹ năng, cho thanh số câu và cột trái */
+/* "Part 1 · Giao tiếp xã hội · Music" và "... · Free time" là một phần, hai chủ đề */
+const phanNoi = (p = "") => p.split(" · ")[0];
 function phanCua(M: MayVstep, k: XemLai): PhanGhim[] {
   const { D, T } = M;
   if (k === "L")
@@ -171,15 +173,15 @@ function phanCua(M: MayVstep, k: XemLai): PhanGhim[] {
         tien: { lam: n, tong: w.min, chu: `${n}/${w.min} từ` },
       };
     });
-  const nhom = [...new Set(T.S!.map((s) => s.part))];
+  const nhom = [...new Set(T.S!.map((s) => phanNoi(s.part)))];
   return nhom.map((p, i) => {
-    const L = T.S!.flatMap((s, j) => (s.part === p ? [j] : [])),
+    const L = T.S!.flatMap((s, j) => (phanNoi(s.part) === p ? [j] : [])),
       n = L.filter((j) => (D.noi || {})[j]).length;
     return {
       ma: i,
       so: [],
       ten: p,
-      dai: p,
+      dai: (T.S![L[0]].part || "").split(" · ").slice(0, 2).join(" · "),
       tien: { lam: n, tong: L.length, chu: `Đã nói ${n}/${L.length} câu` },
     };
   });
@@ -199,7 +201,7 @@ function Ben({ M, k }: P & { k: XemLai }) {
       phan={() => phanCua(M, k)}
       tab={
         k === "S"
-          ? [...new Set(T.S!.map((s) => s.part))].indexOf(T.S![D.st].part)
+          ? [...new Set(T.S!.map((s) => phanNoi(s.part)))].indexOf(phanNoi(T.S![D.st].part))
           : D.tab || 0
       }
       mo={k === "S" ? undefined : (i) => M.moTab(i)}
@@ -214,7 +216,7 @@ function Chan({ M, ten, so }: P & { ten: string; so: number }) {
   return (
     <ChanDe
       lui={o ? () => M.moTab(o - 1) : null}
-      chu={chu("mkTuLuu", "Bài làm tự lưu")}
+      chu={ten === "Viết" ? `Bài ${o + 1}/${so}` : chu("mkTuLuu", "Bài làm tự lưu")}
     >
       <button
         className={"btn " + (con ? "b-q" : "b-r")}
@@ -470,7 +472,7 @@ function Noi({ M }: P) {
           s={s}
           moRong
           nhan={s.part}
-          phu={`${s.prep ? "Chuẩn bị " + A.fmt(s.prep) : "Nói ngay, không có giờ chuẩn bị"} · Nói ${A.fmt(s.lim)}`}
+          phu={[s.prep ? "Chuẩn bị " + A.fmt(s.prep) : "Nói ngay, không có giờ chuẩn bị", "Nói " + A.fmt(s.lim)]}
         />
       }
       chan={

@@ -397,25 +397,26 @@ export function BangNghe({
       ds.find((x) => x.cau.some((c) => String(c) === q)) ||
       ds[0],
     on = d.g === dang,
+    khac = dang != null && !on /* đang phát đoạn của phần khác (vừa chuyển phần) */,
     { khoa, xong, chu: c } = xem(d.g);
   return (
     <section className="kd-trai kd-nghe audio" aria-label={d.nhan}>
       <BeNghe />
       <div className="kd-nghe-c" aria-live="polite">
         <b>{d.ten}</b>
-        <span>{c}</span>
+        <span>{khac ? chu("mkNgheKhac", "Đoạn ở phần trước đang phát, bạn đợi hết đoạn nhé") : c}</span>
       </div>
       <button
         type="button"
         className={"play" + (on ? " on" : "") + (xong && !on ? " xong" : "")}
         data-play={d.g}
-        disabled={khoa}
+        disabled={khoa || khac}
         aria-label={d.nhan}
         onClick={() => bam(d.g)}
       >
         <Icon ve={on ? (khoa ? "volume" : "stop") : xong ? "check" : "play"} s={28} />
       </button>
-      <SongAm chay={on} />
+      <SongAm chay={on || khac} />
       {them}
     </section>
   );

@@ -40,6 +40,15 @@ const doc = () => {
       await p.goto(B + '#/'); await p.waitForTimeout(80); await p.evaluate(([i, x]) => { const k = 'itts-mock-' + i, D = JSON.parse(localStorage[k]); D.sec = x; D.tab = 0; localStorage[k] = JSON.stringify(D); }, [id, KN.length]); await to('#/thi-thu/' + id, '.mk-res .kd');
       const x = await p.evaluate(doc); ok(!x.ben && !x.chan && x.tran <= 1, `${N}${ky} xem lại: không còn cột trái, chân thẻ`, x);
     }
+    if (w === 1440) {
+      /* Phần vừa có bài đọc vừa có đoạn nghe thì khung chưa có chỗ đặt bảng nghe: có đề như vậy phải làm thêm trước khi đăng */
+      const x = await p.evaluate(() => App.MOCKS.flatMap((T) => { let S = []; try { S = App.mockBuild(T) || []; } catch (e) { /* đề VSTEP không dựng theo kiểu này */ } return S[0] && S[0].parts ? S.flatMap((s) => s.parts.filter((P) => Array.isArray(P.text) && P.text.length && (P.audio || (P.items || []).some((q) => q.audio))).map((P) => T.id + ' ' + P.title)) : []; })); ok(!x.length, N + 'không có phần nào vừa bài đọc vừa đoạn nghe', x.slice(0, 5));
+      /* File nghe treo (mạng nghẽn, không báo lỗi): sau 12 giây trả lại lượt, bảng nghe không kẹt */
+      await to('#/thi-thu', '#view'); const id = await p.evaluate(() => App.MOCKS.find((m) => App.examOf(m) === 'VSTEP').id); await p.evaluate((i) => localStorage.removeItem('itts-mock-' + i), id); await to('#/thi-thu/' + id, '[data-act=start]'); await p.click('[data-act=start]'); await p.waitForSelector('.kd-nghe .play');
+      await p.evaluate(() => { HTMLMediaElement.prototype.play = function () { return new Promise(() => {}); }; App.tep = () => 'https://thu.invalid/a.mp3'; Object.defineProperty(HTMLMediaElement.prototype, 'src', { set() {}, get() { return ''; } }); const G = window.Audio; window.Audio = function () { return new G(); }; window.Audio.prototype = G.prototype; });
+      await p.click('.kd-nghe .play'); await p.waitForTimeout(300); ok(await p.isDisabled('.kd-nghe .play'), N + 'đang phát thì không bấm lại được'); await p.click('[data-ben="1"]'); await p.waitForTimeout(200); ok(/phần trước/.test(await p.innerText('.kd-nghe')), N + 'sang phần khác: bảng nghe báo đoạn cũ còn đang phát'); await p.click('[data-ben="0"]');
+      await p.waitForTimeout(13500); ok(!await p.isDisabled('.kd-nghe .play') && /một lần/.test(await p.innerText('.kd-nghe')), N + 'file nghe treo: trả lại lượt, bấm nghe lại được', await p.innerText('.kd-nghe'));
+    }
     for (const [ky, kn] of [['VSTEP', 'listening'], ['VSTEP', 'reading'], ['VSTEP', 'writing'], ['VSTEP', 'speaking'], ['APTIS', 'core'], ['APTIS', 'listening']]) {
       const u = await p.evaluate(([k, s]) => { const T = App.PRACTICE.find((x) => App.examOf(x) === k && x.skill === s); return App.url.exam(T.id, true); }, [ky, kn]); await to(u); const t = `${N}Luyện tập ${ky} ${kn}: `, r = await chung(t);
       ok(r.bai > 1, t + 'cột trái có danh sách bài', r.bai); if (kn === 'listening') ok(r.choi, t + 'có bảng nghe');

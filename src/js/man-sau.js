@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 75d11f10683175da */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 950f28120256cacf */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -4325,12 +4325,12 @@
     bam,
     them
   }) {
-    const q = useCauNay(), d = ds.find((x) => x.g === dang) || ds.find((x) => x.cau.some((c2) => String(c2) === q)) || ds[0], on = d.g === dang, { khoa, xong, chu: c } = xem2(d.g);
+    const q = useCauNay(), d = ds.find((x) => x.g === dang) || ds.find((x) => x.cau.some((c2) => String(c2) === q)) || ds[0], on = d.g === dang, khac = dang != null && !on, { khoa, xong, chu: c } = xem2(d.g);
     return /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("section", { className: "kd-trai kd-nghe audio", "aria-label": d.nhan, children: [
       /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(BeNghe, {}),
       /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "kd-nghe-c", "aria-live": "polite", children: [
         /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("b", { children: d.ten }),
-        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { children: c })
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { children: khac ? (0, import_app22.chu)("mkNgheKhac", "Đoạn ở phần trước đang phát, bạn đợi hết đoạn nhé") : c })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(
         "button",
@@ -4338,13 +4338,13 @@
           type: "button",
           className: "play" + (on ? " on" : "") + (xong && !on ? " xong" : ""),
           "data-play": d.g,
-          disabled: khoa,
+          disabled: khoa || khac,
           "aria-label": d.nhan,
           onClick: () => bam(d.g),
           children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(import_chung24.Icon, { ve: on ? khoa ? "volume" : "stop" : xong ? "check" : "play", s: 28 })
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(SongAm, { chay: on }),
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(SongAm, { chay: on || khac }),
       them
     ] });
   }
@@ -4509,13 +4509,14 @@
     children
   ] });
   var AnhDe = ({ src }) => src ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "pic pic-img", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("img", { src: import_app23.A.anhNho(import_app23.A.tep(src), 1080), alt: "", loading: "lazy" }) }) : null;
+  var CacVe = ({ ve: ve3 }) => /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("small", { className: "flex flex-wrap gap-x-3 text-14 text-mute", children: ve3.filter(Boolean).map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { children: x }, i)) });
   function DeNoi({ s, nhan, phu, moRong, children }) {
     return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("section", { className: "kd-trai kd-de noi", children: [
       /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "flex items-center gap-3", children: [
         /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_chung25.Be, { mood: "happy", s: 60 }),
         /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "min-w-0", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("b", { className: "block text-15 font-semibold leading-[1.3]", children: nhan || (s.mind ? "Chủ đề" : s.options ? "Tình huống" : "Giám khảo hỏi") }),
-          phu ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("small", { className: "text-14 text-mute", children: phu }) : null
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("b", { className: "block text-15 font-semibold leading-[1.3]", children: (nhan || "").split(" · ").slice(0, 2).join(" · ") || (s.mind ? "Chủ đề" : s.options ? "Tình huống" : "Giám khảo hỏi") }),
+          phu ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(CacVe, { ve: [...(nhan || "").split(" · ").slice(2), ...phu] }) : null
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h2", { className: "say m-0 text-21 font-semibold leading-[1.4] whitespace-pre-line", children: s.q }),
@@ -5918,7 +5919,7 @@
           done || pm && !phan2 ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(BaiMau, { chu: T2.sample, children: done && !phan2 ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { className: "btn b-o", "data-act": "again", onClick: M.lamLai, children: "Viết lại" }) : null }) : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "m-0 text-14 text-mute", children: phan2 ? import_app30.A.uiTx("mixSample") : "Bài mẫu sẽ hiện sau khi bạn nộp bài. Nếu muốn xem trước, bạn bỏ tích ô Bấm giờ nhé." })
         ] }),
         duoi: done && phan2 ? phan2.chan : null,
-        chan: done ? void 0 : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ChanDe, { chu: (0, import_app30.chu)("mkTuLuu", "Bài làm tự lưu"), children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { className: "btn b-r", "data-act": "submit", onClick: () => M.hoiNop(), children: M.nhacNgan && M.ngan() ? import_app30.A.uiTx("mixShort", { n, min: T2.min }) : phan2 ? chuNop(M) : "Nộp bài" }) }),
+        chan: done ? void 0 : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ChanDe, { children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { className: "btn b-r", "data-act": "submit", onClick: () => M.hoiNop(), children: M.nhacNgan && M.ngan() ? import_app30.A.uiTx("mixShort", { n, min: T2.min }) : phan2 ? chuNop(M) : "Nộp bài" }) }),
         children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(OViet, { n, min: T2.min, id: "wc", children: [
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("label", { htmlFor: "essay", className: "vh", children: "Bài viết" }),
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("textarea", { id: "essay", className: "write", placeholder: "Bắt đầu viết…", disabled: done, value: M.text, onChange: (e) => M.viet(e.target.value) })
@@ -5954,7 +5955,7 @@
         ben: phan2 ? void 0 : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Ben, { M }),
         goc: {},
         kieu: "tu-do",
-        trai: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(DeNoi, { s, nhan: s.part, phu: `${s.prep ? "Chuẩn bị " + import_app30.A.fmt(s.prep) : "Trả lời ngay"} · Nói ${import_app30.A.fmt(s.lim)}`, children: [
+        trai: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(DeNoi, { s, nhan: s.part, phu: [s.prep ? "Chuẩn bị " + import_app30.A.fmt(s.prep) : "Trả lời ngay", "Nói " + import_app30.A.fmt(s.lim)], children: [
           o2 ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_html19.Html, { h: import_app30.A.sn.html(o2) }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(CauMau, { chu: s.sample })
         ] }, "d" + M.stage),
@@ -8239,7 +8240,7 @@
             /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_chung35.Be, { mood: "happy", s: 60 }),
             /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "min-w-0", children: [
               /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("b", { className: "block text-15 font-semibold leading-[1.3]", children: P.raw.length > 1 ? `Câu ${i + 1}` : "Giám khảo hỏi" }),
-              /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("small", { className: "text-14 text-mute", children: `${it.prep ? "Chuẩn bị " + import_app38.A.fmt(it.prep) : "Nói ngay, không có giờ chuẩn bị"} · Nói ${import_app38.A.fmt(it.lim)}` })
+              /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(CacVe, { ve: [it.prep ? "Chuẩn bị " + import_app38.A.fmt(it.prep) : "Nói ngay, không có giờ chuẩn bị", "Nói " + import_app38.A.fmt(it.lim)] })
             ] })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h2", { className: "say m-0 text-19 font-semibold leading-[1.45] whitespace-pre-line", children: it.q }),
@@ -8339,10 +8340,15 @@
     if (P.type === "write") return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(VietBai, { ...x });
     return null;
   }
+  var tienViet = (M, i, P) => {
+    const n = import_app38.A.words(M.D.wt[i] || "");
+    return { lam: n, tong: P.min, chu: `${n}/${P.min} từ` };
+  };
   var phanGhim = (M, si) => M.SX[si].parts.map((P, i) => ({
     ma: i,
     ten: P.title,
     dai: P.title,
+    tien: P.type === "write" ? tienViet(M, i, P) : void 0,
     so: M.SX[si].qs.filter((q) => q.part === i).map((q) => ({
       n: soCau3(q),
       q: q.n,
@@ -8675,6 +8681,7 @@
   }
   var PHAN_NGHE = ["Thông báo ngắn", "Hội thoại", "Bài nói"];
   var NHO = ["L", "R", "W", "S"];
+  var phanNoi = (p2 = "") => p2.split(" · ")[0];
   function phanCua2(M, k) {
     const { D, T: T2 } = M;
     if (k === "L")
@@ -8705,14 +8712,14 @@
           tien: { lam: n, tong: w.min, chu: `${n}/${w.min} từ` }
         };
       });
-    const nhom2 = [...new Set(T2.S.map((s) => s.part))];
+    const nhom2 = [...new Set(T2.S.map((s) => phanNoi(s.part)))];
     return nhom2.map((p2, i) => {
-      const L = T2.S.flatMap((s, j) => s.part === p2 ? [j] : []), n = L.filter((j) => (D.noi || {})[j]).length;
+      const L = T2.S.flatMap((s, j) => phanNoi(s.part) === p2 ? [j] : []), n = L.filter((j) => (D.noi || {})[j]).length;
       return {
         ma: i,
         so: [],
         ten: p2,
-        dai: p2,
+        dai: (T2.S[L[0]].part || "").split(" · ").slice(0, 2).join(" · "),
         tien: { lam: n, tong: L.length, chu: `Đã nói ${n}/${L.length} câu` }
       };
     });
@@ -8728,7 +8735,7 @@
         ds: S.map((x) => ({ k: x.k, ten: x.name, phu: phutCau2(x) })),
         nay: NHO.indexOf(k),
         phan: () => phanCua2(M, k),
-        tab: k === "S" ? [...new Set(T2.S.map((s) => s.part))].indexOf(T2.S[D.st].part) : D.tab || 0,
+        tab: k === "S" ? [...new Set(T2.S.map((s) => phanNoi(s.part)))].indexOf(phanNoi(T2.S[D.st].part)) : D.tab || 0,
         mo: k === "S" ? void 0 : (i) => M.moTab(i)
       }
     );
@@ -8740,7 +8747,7 @@
       ChanDe,
       {
         lui: o2 ? () => M.moTab(o2 - 1) : null,
-        chu: (0, import_app39.chu)("mkTuLuu", "Bài làm tự lưu"),
+        chu: ten === "Viết" ? `Bài ${o2 + 1}/${so2}` : (0, import_app39.chu)("mkTuLuu", "Bài làm tự lưu"),
         children: [
           /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
             "button",
@@ -8959,7 +8966,7 @@
             s,
             moRong: true,
             nhan: s.part,
-            phu: `${s.prep ? "Chuẩn bị " + import_app39.A.fmt(s.prep) : "Nói ngay, không có giờ chuẩn bị"} · Nói ${import_app39.A.fmt(s.lim)}`
+            phu: [s.prep ? "Chuẩn bị " + import_app39.A.fmt(s.prep) : "Nói ngay, không có giờ chuẩn bị", "Nói " + import_app39.A.fmt(s.lim)]
           },
           "d" + D.st
         ),

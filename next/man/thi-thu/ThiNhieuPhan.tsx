@@ -4,6 +4,7 @@ import { Html } from "../nen/html";
 import {
   AnhDe,
   BaiMau,
+  CacVe,
   CauMau,
   NutDanhDau,
   PhuongAn,
@@ -500,9 +501,7 @@ function PhanNoi({ M, si, P }: PP) {
               <b className="block text-15 font-semibold leading-[1.3]">
                 {P.raw!.length > 1 ? `Câu ${i + 1}` : "Giám khảo hỏi"}
               </b>
-              <small className="text-14 text-mute">
-                {`${it.prep ? "Chuẩn bị " + A.fmt(it.prep) : "Nói ngay, không có giờ chuẩn bị"} · Nói ${A.fmt(it.lim)}`}
-              </small>
+              <CacVe ve={[it.prep ? "Chuẩn bị " + A.fmt(it.prep) : "Nói ngay, không có giờ chuẩn bị", "Nói " + A.fmt(it.lim)]} />
             </div>
           </div>
           <h2 className="say m-0 text-19 font-semibold leading-[1.45] whitespace-pre-line">
@@ -632,11 +631,16 @@ function RuotPhan(x: PP) {
 }
 
 /* ---------- Khung một kỹ năng ---------- */
+const tienViet = (M: MayNhieuPhan, i: number, P: PhanDe) => {
+  const n = A.words(M.D.wt[i] || "");
+  return { lam: n, tong: P.min!, chu: `${n}/${P.min} từ` };
+};
 const phanGhim = (M: MayNhieuPhan, si: number): PhanGhim[] =>
   M.SX[si].parts.map((P, i) => ({
     ma: i,
     ten: P.title,
     dai: P.title,
+    tien: P.type === "write" ? tienViet(M, i, P) : undefined,
     so: M.SX[si].qs
       .filter((q) => q.part === i)
       .map((q) => ({
