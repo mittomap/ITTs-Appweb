@@ -1622,7 +1622,8 @@ html[data-bd=cam]{--bdm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 html[data-bd=dao]{--bdm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 24c-7-4.5-8.5-9-5.8-11.3 2-1.8 4.6-.9 5.8 1 1.2-1.9 3.8-2.8 5.8-1 2.7 2.3 1.2 6.8-5.8 11.3z' fill='%23BE2366' opacity='.35'/%3E%3Ccircle cx='46' cy='46' r='2.6' fill='%23BE2366' opacity='.3'/%3E%3C/svg%3E")}
 html[data-bd=dau]{--bdm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%23D0182F' opacity='.38'%3E%3Cellipse cx='14' cy='14' rx='2' ry='3.2'/%3E%3Cellipse cx='46' cy='40' rx='2' ry='3.2'/%3E%3C/g%3E%3Cpath d='M40 12l4 3 4-3' fill='none' stroke='%232F9E44' stroke-width='2' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}
 
-.nav-a[aria-current=page] svg,.tabbar a[aria-current=page] svg{color:var(--acI)}
+/* Biểu tượng menu: mỗi mục một màu (--mi, A.mauMuc), mục đang mở giữ màu đó, nhận ra nhờ nền và chữ */
+.nav-a>svg,.tabbar a>svg,.hb-row>.hw-ic>svg{color:var(--mi,currentColor)}
 /* Khung chào Trang chủ: nền nhạt theo bé + họa tiết quanh vùng bé (docs/10 mục 35), bé lớn kèm lời thoại và thanh chọn bé */
 .bd-hero{background:linear-gradient(115deg,var(--card) 38%,color-mix(in srgb,var(--acT) 90%,var(--card)));border-color:color-mix(in srgb,var(--ac) 18%,var(--line));transition:background .3s,border-color .3s}
 .bd-hero>*{position:relative}

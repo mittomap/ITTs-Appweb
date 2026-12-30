@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu bcca4622baf36d20 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu d07d67af9aca1fa4 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -500,6 +500,10 @@
   var TEN_LOGO = "The Tutors – You deserve better";
   var Logo = () => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { className: "brand", href: "#/", "aria-label": TEN_LOGO + ", về trang chủ", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "brand-logo flex items-center justify-center w-full rounded-14 bg-transparent [box-shadow:none] px-1.5 py-1 [&_img]:block [&_img]:w-full [&_img]:max-w-45 [&_img]:h-auto", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("img", { className: "lg-light", src: A.LOGO, alt: TEN_LOGO, width: "160", height: "82" }) }) });
   var SoBai = ({ n }) => n ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("i", { className: "nav-n", title: A.uiTx("hwBadge", { n }), children: n }) : null;
+  var mau = (icon) => {
+    const m = A.mauMuc(icon);
+    return m ? { "--mi": m } : void 0;
+  };
   function Nhanh({ x }) {
     return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "nav-cay", "data-nhanh": x.ma, children: [
       /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
@@ -512,6 +516,7 @@
           "aria-expanded": x.mo,
           "aria-controls": x.mo ? "nav-con-" + x.ma : void 0,
           "aria-current": x.on ? "true" : "false",
+          style: mau(x.icon),
           children: [
             /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { ve: x.icon, s: 20 }),
             /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: x.ten }),
@@ -528,7 +533,7 @@
   }
   function Menu({ L: L3, lop }) {
     return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_jsx_runtime4.Fragment, { children: L3.map(
-      (x) => x.con ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Nhanh, { x }, x.ten) : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("a", { className: lop + (x.lop ? " " + x.lop : ""), href: x.href, "data-tour-at": x.tour, "aria-label": x.ten, "aria-current": x.on ? "page" : "false", children: [
+      (x) => x.con ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Nhanh, { x }, x.ten) : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("a", { className: lop + (x.lop ? " " + x.lop : ""), href: x.href, "data-tour-at": x.tour, "aria-label": x.ten, "aria-current": x.on ? "page" : "false", style: mau(x.icon), children: [
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { ve: x.icon, s: lop === "nav-a" ? 20 : 22 }),
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: lop === "nav-a" ? x.ten : x.ngan }),
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(SoBai, { n: x.so })
@@ -1491,7 +1496,7 @@
             return x.started || x.done;
           })
         ), G3 = own.length ? A.goalLegs(ex).L : [], xong = G3.length > 0 && G3.every(xongChang);
-        const [mau, nhan] = !own.length ? hoc ? ["t-gray", t2("khTry")] : [] : het ? ["t-red", t2("mapExp")] : xong ? ["t-grn", t2("ckDone")] : hoc ? ["kh-on", t2("ownOn")] : ["t-gray", t2("khNew")];
+        const [mau2, nhan] = !own.length ? hoc ? ["t-gray", t2("khTry")] : [] : het ? ["t-red", t2("mapExp")] : xong ? ["t-grn", t2("ckDone")] : hoc ? ["kh-on", t2("ownOn")] : ["t-gray", t2("khNew")];
         return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
           "a",
           {
@@ -1505,7 +1510,7 @@
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: t2("ckTitle", { kythi: ex }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("small", { children: t2("ckSum", { n: cs.length, bai: cs.reduce((n, c) => n + A.courseTotalN(c), 0) }) })
               ] }),
-              nhan ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "tag " + mau, children: nhan }) : null,
+              nhan ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "tag " + mau2, children: nhan }) : null,
               /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "kh-v flex-none flex items-center justify-center gap-1 min-h-9.5 pr-2.5 pl-3.5 py-0 rounded-12 text-[14.5px] font-bold text-[color:var(--ex)] bg-[color-mix(in_srgb,var(--ex)_10%,var(--card))]", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: t2("khGo") }),
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Icon, { ve: "next", s: 18 })
@@ -1559,7 +1564,7 @@
     ), xong = !het && !nx && cur.S.length > 0 && LG.every(xongChang), cho2 = het || hoi || nx ? null : A.hocCho(cur.c), keTiep2 = LG[iC + 1], bac = hoi ? null : bacCua(LG);
     const sap = !het && !!best && !best.wait && best.left <= 14;
     const tenDich = thay(chu("ownGoal", "Mục tiêu {kythi} {daura}"), { kythi: ex, daura: dich }), thi = A.store.get().profile.examDate;
-    const mau = (A.EXAMS[ex] || {}).color || "", nhieu = !!mau && new Set(A.COURSES.filter((c) => c && c.owned).map((c) => c.exam)).size > 1;
+    const mau2 = (A.EXAMS[ex] || {}).color || "", nhieu = !!mau2 && new Set(A.COURSES.filter((c) => c && c.owned).map((c) => c.exam)).size > 1;
     const FS = !het && !hoi && A.goalState && A.focusExam() === ex ? A.goalState.saved() : null, FR = FS && FS.exam === ex && String(FS.goal) === String(dich) && (FS.now || FS.tested) ? A.goalLeft(A.goalState.run(Object.assign(A.goalState.get(), { whenMode: "none" }))) : null;
     return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
       "section",
@@ -1567,7 +1572,7 @@
         className: "g-own1 stack" + (nhieu ? " ex-on" : ""),
         "data-tour-at": "owned",
         "data-ex": ex,
-        style: nhieu ? kieu2({ "--ex": mau }) : void 0,
+        style: nhieu ? kieu2({ "--ex": mau2 }) : void 0,
         children: [
           /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
             MoDau,
