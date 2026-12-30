@@ -64,7 +64,6 @@ export function NhaTienTri() {
   if (o.wait || o.tre)
     return (
       <div className="po-wait col-span-full flex items-center gap-3 [border-top:1px_solid_var(--line)] pt-3.5 max-640:flex-wrap [&_p]:flex-1 [&_p]:m-0 [&_p]:text-15" data-tour-at="odds">
-        <Be mood="think" s={44} />
         <p>{o.wait ? A.uiTx('oddsNeed', { n: o.wait, dich: o.tg }) : A.uiTx('oddsLate', { n: o.tre })}</p>
         {o.wait ? (
           <a className="btn btn-sm b-o" href="#/luyen-tap">
@@ -134,7 +133,6 @@ export function HoiKetQuaThi() {
   };
   return (
     <section className="card pad pl-cta flex items-center gap-4.5 flex-wrap [&>div]:flex-[1_1_280px] pl-ask" data-tour-at="today">
-      <Be mood={r === 'ok' ? 'win' : r ? 'hi' : 'think'} s={64} />
       <div>
         <h3>{A.uiTx(r === 'ok' ? 'exOkT' : r ? 'exNoT' : 'exAskT')}</h3>
         <p className="muted">{A.uiTx(r === 'ok' ? 'exOkS' : r ? 'exNoS' : 'exAskS')}</p>
@@ -164,7 +162,7 @@ export function HoiKetQuaThi() {
   );
 }
 
-/* Thẻ Lộ trình ở Trang chủ */
+/* Thẻ Lộ trình ở Trang chủ. Các thẻ ở chỗ này không kèm hình bé (anh 30/12/2026): góc màn đã có bé nổi */
 export function TheLoTrinh() {
   useDuLieu();
   const days = A.examDays();
@@ -174,7 +172,6 @@ export function TheLoTrinh() {
   if (days === 0)
     return (
       <section className="card pad pl-cta flex items-center gap-4.5 flex-wrap [&>div]:flex-[1_1_280px]" data-tour-at="today">
-        <Be mood="happy" s={64} />
         <div>
           <div className="eyebrow">Hôm nay thi</div>
           <h3>Chúc bạn thi thật tốt!</h3>
@@ -188,7 +185,6 @@ export function TheLoTrinh() {
     const han = L.hanTuVan();
     return (
       <section className="card pad pl-cta flex items-center gap-4.5 flex-wrap [&>div]:flex-[1_1_280px]" data-tour-at="today">
-        <Be mood="hi" s={64} />
         <div>
           {han ? null : <div className="eyebrow">Lộ trình đến ngày thi</div>}
           <h3>{han ? A.uiTx('plAskT', { ngay: L.dayDu(L.parse(han)) }) : 'Đặt ngày thi để có lộ trình học riêng'}</h3>

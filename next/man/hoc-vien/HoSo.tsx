@@ -326,13 +326,13 @@ function HoSo() {
   return (
     <>
       <DauHoSo sua={sua} doi={() => datSua(!sua)} />
+      <Html h={A.tkNote ? A.tkNote() : ''} />
       {A.auth && A.auth.who === 'demo' && A.demoOwnAsk ? <KhoaMau /> : null}
       <Html h={A.ordCard ? A.ordCard() : ''} />
       {sua ? <FormThongTin key={lan /* vừa xóa dữ liệu: nạp lại các ô */} /> : null}
       <Html h={A.accountTable()} />
       <Html h={A.orderHistory ? A.orderHistory() : ''} />
       <Html h={A.examRegCard ? A.examRegCard() : ''} />
-      <Html h={A.tkNote ? A.tkNote() : ''} />
       <section className="card pad stack">
         <div>
           <h2 style={tieuDe}>{A.uiTx('pfMore')}</h2>

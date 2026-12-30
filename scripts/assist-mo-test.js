@@ -8,7 +8,7 @@ const mo = async (b, who, file, opt) => {
   const c = await b.newContext(opt || { viewport: { width: 1366, height: 768 } }), p = await c.newPage(); p.setDefaultTimeout(10000);
   await p.route(/script\.google/, (r) => r.fulfill({ json: { ok: true, list: [] }, headers: { 'access-control-allow-origin': '*' } }));
   if (who === 'khách') await c.addInitScript(() => sessionStorage.setItem('itts-login', '')); p.on('pageerror', (e) => check(false, who + ' lỗi trang ' + e.message));
-  await p.goto(BASE + (file || 'dev.html') + '#/', { timeout: 40000 }); await p.waitForSelector('.tutor-cam:visible, .gx-stbe:visible', { timeout: 40000 }); if (who === 'chưa mua') await p.evaluate(() => { App.COURSES.forEach((c) => { c.owned = false; }); });
+  await p.goto(BASE + (file || 'dev.html') + '#/', { timeout: 40000 }); await p.waitForSelector('.tutor-cam', { state: 'attached', timeout: 40000 }); if (who === 'chưa mua') await p.evaluate(() => { App.COURSES.forEach((c) => { c.owned = false; }); });
   await p.evaluate(() => { window.cho = (ms) => new Promise((r) => setTimeout(r, ms));
     window.ve = async (h) => { App._skipGuard = true; App.loc.hash = h; for (let i = 0; i < 500 && (App.loc.hash !== App.shownHash() || App.curView().cho); i++) await cho(20); };
     window.bam = async (href) => { const r = await App.assistGoTo('link', { href }); return { ok: r.ok, here: !!r.here, why: r.why || '', stay: !!r.stay, moved: !!r.moved, say: r.stay ? '' : App.assistSay(r), hash: App.loc.hash }; }; });

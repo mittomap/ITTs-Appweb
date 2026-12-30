@@ -42,7 +42,7 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
   if (!caKy.length)
     return (
       <>
-        <DauTrang dau={null} ten={`Luyện tập ${ky}`} />
+        <DauTrang ten={`Luyện tập ${ky}`} />
         {chonKy}
         {tren ? <Html h={A.practiceTop(ky)} /> : baiGiao}
         <Html h={A.testEmpty(ky, 'luyện tập')} />

@@ -169,8 +169,9 @@
   const thoat = au.logout; au.logout = function () { if (!url() || !dirtyNow()) return thoat.call(au); A.toast(T('tkSaving', 'Đang lưu tiến độ…')); return Promise.race([sync(), new Promise((r) => setTimeout(r, 6000))]).then(() => 0, () => 0).then(() => { let d = ''; try { d = sessionStorage.getItem('itts-bye'); } catch (e) { /* bỏ qua */ } if (d !== 'dev' && d !== 'khoa') thoat.call(au); }); /* 'dev': lượt đồng bộ vừa đăng xuất máy này rồi */ };
 
   /* ---------- Thẻ nhắc ở Trang chủ, Hồ sơ: máy này chưa lưu được lên tài khoản, hoặc đang dùng mật khẩu tạm ---------- */
-  A.tkNote = () => {
-    const u = au.user(), m = meta(); if (!url() || !u) return ''; const esc = A.esc, icon = A.icon || {};
+  /* nha: Trang chủ không hiện lời mời lưu (anh 30/12/2026), tài khoản cũ lưu ở Hồ sơ; thẻ báo lỗi lưu, sai mật khẩu, mật khẩu tạm vẫn hiện cả hai nơi */
+  A.tkNote = (nha) => {
+    const u = au.user(), m = meta(); if (!url() || !u || (nha && !u.sk)) return ''; const esc = A.esc, icon = A.icon || {};
     const k = !u.sk ? ['tkNew', 'Lưu tiến độ lên tài khoản để học tiếp được trên máy khác.', 'tkNewBtn', 'Lưu'] : m.sai === u.sk ? ['tkPass', 'Mật khẩu của số này đã đổi ở máy khác. Máy này chưa lưu được tiến độ mới.', 'tkPassBtn', 'Nhập lại'] : m.loi ? ['tkSaveErr', 'Tiến độ mới đang nằm trên máy này, chưa lưu lên tài khoản được. Bạn nhắn trung tâm để được hỗ trợ.', '', ''] : m.tam ? ['tkTam', 'Bạn đang dùng mật khẩu tạm. Đổi ngay để còn vào được trên máy khác.', 'passT', 'Đổi mật khẩu'] : null;
     if (m.tam && k && k[0] === 'tkTam' && A.passDlg && sessionStorage.getItem('itts-tam') !== u.phone) setTimeout(() => { if (!au.user() || sessionStorage.getItem('itts-tam') === u.phone || document.querySelector('.dlg-back')) return; sessionStorage.setItem('itts-tam', u.phone); A.passDlg(true); }, 600); /* vào bằng mật khẩu tạm: mời đặt mật khẩu mới ngay */
     return k ? `<div class="exp-note warn" role="status"><span class="exp-ic" aria-hidden="true">${icon.lock ? icon.lock(20) : ''}</span><p>${esc(T(k[0], k[1]))}</p>${k[2] ? `<button type="button" class="btn btn-sm b-o" ${k[0] === 'tkTam' ? 'data-passdlg="tam"' : 'data-tkre'}>${esc(T(k[2], k[3]))}</button>` : ''}</div>` : '';

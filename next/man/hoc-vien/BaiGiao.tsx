@@ -36,7 +36,7 @@ function BaiGiao() {
     const cta = A.heroCta();
     return (
       <>
-        <DauTrang dau="" ten={A.uiTx('hbHwT')} />
+        <DauTrang ten={A.uiTx('hbHwT')} />
         <div className="card empty">
           <Be mood="happy" s={72} />
           <p className="muted">{A.uiTx('hbHwNone')}</p>

@@ -239,7 +239,7 @@ function TrangChu() {
       <Html h={A.afiPickNote ? A.afiPickNote() : ''} />
       {/* hết hạn hẳn: khối đầu trang đã có nút Gia hạn */}
       <Html h={owns && A.account().active.length ? A.expiryNote() : ''} />
-      <Html h={A.tkNote ? A.tkNote() : ''} />
+      <Html h={A.tkNote ? A.tkNote(true) : ''} />
       <Html h={owns || !A.hasAccount() ? '' : A.accountCard()} />
       {A.hien('thu') ? <DungThu /> : null}
       <Html h={A.earlyBanner()} />
