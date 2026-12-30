@@ -1,4 +1,4 @@
-/* Thành phần bán hàng dùng chung (23/12/2026): chọn Mentor theo ngày, tháng; dòng chiến dịch ưu đãi dưới thanh số tháng; Học 1 kèm 1.
+/* Thành phần bán hàng dùng chung (23/12/2026): chọn Mentor theo ngày, tháng; dòng chiến dịch ưu đãi dưới thanh số tháng; Mentor, Giáo viên theo buổi.
    Dữ liệu: data/ban.js. Dùng ở Mua thêm (account.js), Thanh toán (checkout.js), Tư vấn đạt mục tiêu (goal.js), Học phí khách (guest.js) */
 (function (A) {
   const esc = (x) => A.esc(x), U = (k, d, v) => String((A.UI_TEXT || {})[k] == null ? d : A.UI_TEXT[k]).replace(/\{(\w+)\}/g, (m, r) => (v && v[r] != null ? v[r] : m));
@@ -13,11 +13,15 @@
   A.mentorIdOf = (k, n) => KEY[k] + ':' + n;
   /* Mã gói cũ (trước 23/12/2026) trong đơn nháp, liên kết đã gửi: đổi sang mã mới */
   A.mentorId = (id, qty) => ({ mt1: 'md:' + Math.max(1, +qty || 1), mt5: 'md:5', mw1: 'mw:1', mw2: 'mw:2', mu1: 'mm:1', mu3: 'mm:3' }[id] || id || '');
-  /* Không bán riêng Mentor (anh 28/12/2026). A.mentorCap(): số tháng Mentor mua thêm nhiều nhất để không dài hơn gói app đang có (đã có Mentor còn hạn thì nối tiếp sau hạn đó). -1: không có gói app còn hạn; 0: app còn dưới một tháng, chỉ mua được theo ngày */
-  A.mentorCap = () => { if (!A.appActive()) return -1; const a = A.account(), mx = A.unitMax(unit('month') || {}), end = Math.max(0, ...a.active.map((x) => +x.end || 0)); if (a.active.some((x) => x.wait)) return mx; const M = A.mentor(), from = new Date(Math.max(new Date().setHours(0, 0, 0, 0), M.unl && M.uLeft > 0 ? +M.uEnd : 0)); let m = 0; while (m < mx && +A.mentorEnd(+from, m + 1) <= end) m++; return m; };
-  /* Mentor theo tháng mua cùng gói app n tháng: đi đúng số tháng của gói app, giá App kèm Mentor. n không có giá kèm (vd 5) thì lên mốc gần nhất: doi = số tháng gói app phải đổi sang */
-  A.mentorKem = (exam, n) => { const G = A.GOAL || {}, m = (A.monthsOn() && A.comboUp(G, exam, n)) || n, P = A.mentorPk('mm:' + m); if (!P) return undefined; const gia = A.comboMentor(G, unit('month'), exam, m);
-    return Object.assign({}, P, { price: gia, was: P.price > gia ? P.price : 0, doi: m !== n ? m : 0, sub: U('mtKemSub', 'Cùng thời hạn với gói app. Ngày nào cũng gọi video hỏi bài được.') }); };
+  /* Mentor bán theo cấp (gói app VSTEP và APTIS, gói app TOEIC): đơn Mentor thuộc cấp nào. ky trống thì lấy cấp có gói app còn hạn dài nhất */
+  A.mentorKy = (ky) => { if (ky) return ky; const L = A.account().active.map((x) => [x.wait ? Infinity : +x.end || 0, (A.findCourse(x.cid) || {}).exam]).filter((x) => x[1]).sort((a, b) => b[0] - a[0]); return (L[0] || [0, ''])[1] || ((A.targetField && A.targetField()) || {}).exam || 'VSTEP'; };
+  /* Gói app của cấp đó còn mấy ngày */
+  A.mentorConLai = (ky) => Math.max(0, ...A.account().active.filter((x) => A.packOf(A.mentorKy(ky)).includes((A.findCourse(x.cid) || {}).exam)).map((x) => +x.left || 0));
+  A.mentorCapTen = (ky) => A.packOf(A.mentorKy(ky)).join(' và ');
+  /* Mentor theo ngày, tháng cần có gói app còn hạn (anh chốt 30/12/2026). A.mentorCap(): số tháng Mentor mua thêm nhiều nhất để không dài hơn gói app đang có (đã có Mentor còn hạn thì nối tiếp sau hạn đó). -1: không có gói app còn hạn; 0: app còn dưới một tháng, chỉ mua được theo ngày */
+  A.mentorCap = (ky) => { if (!A.appActive()) return -1; const cap = A.packOf(A.mentorKy(ky)), a = A.account().active.filter((x) => cap.includes((A.findCourse(x.cid) || {}).exam)); if (!a.length) return -1; const mx = A.unitMax(unit('month') || {}), end = Math.max(0, ...a.map((x) => +x.end || 0)); if (a.some((x) => x.wait)) return mx; const M = A.mentor(), from = new Date(Math.max(new Date().setHours(0, 0, 0, 0), M.unl && M.uLeft > 0 ? +M.uEnd : 0)); let m = 0; while (m < mx && +A.mentorEnd(+from, m + 1) <= end) m++; return m; };
+  /* Mentor theo tháng mua cùng gói app n tháng: đi đúng số tháng của gói app, giá Mentor cộng thẳng vào giá app (anh 30/12/2026: bỏ gói App kèm Mentor) */
+  A.mentorKem = (exam, n) => { const P = A.mentorPk('mm:' + n); return P ? Object.assign({}, P, { sub: U('mtKemSub', 'Cùng thời hạn với gói app. Ngày nào cũng gọi video hỏi bài được.') }) : undefined; };
   /* Một gói Mentor theo mã "md:3" (3 ngày), "mw:2" (2 tuần), "mm:1" (1 tháng) */
   A.mentorPk = (id) => { const [p, q] = A.mentorId(id).split(':'), k = PRE[p], X = k && unit(k); if (!X || X.on === false || !(+X.price > 0)) return undefined;
     const n = Math.min(A.unitMax(X), Math.max(1, Math.round(+q) || 1)), f = (t) => String(t || '').replace(/\{n\}/g, n).replace(/\{hanMentor\}/g, A.MENTOR_VALID);
@@ -61,14 +65,25 @@
     const gia = P.length === 1 ? A.money(+P[0]) : P.map((p) => A.money(+p) + ' (' + G[p].join(', ') + ')').join(', ');
     return `<div class="exp-note bad eb-note" data-tour-at="early"><span class="exp-ic" aria-hidden="true">${A.icon.sparkle(20)}</span><p><b class="eb-l">${esc(c.name)}</b> <b>${esc(String(c.text || 'Mua {moc} tháng, mỗi tháng {gia}.').replace(/\{moc\}/g, ds).replace(/\{gia\}/g, gia))}</b><br><span class="muted">${esc(U('campUntil', 'Áp dụng {het}.', { het: A.campTo(c) }))}</span></p>${noBtn ? '' : `<a class="btn btn-sm b-r" href="${A.auth && A.auth.guest ? '#/khoa-hoc' : A.url.goal ? A.url.goal() : '#/khoa-hoc'}">${esc(U('campBtn', 'Xem học phí'))}</a>`}${A.adminMode && A.adminMode() ? `<span class="inline-flex items-center gap-1 px-2 py-0.75 rounded-8 bg-card border border-line text-ink2 normal-case tracking-[0] cursor-pointer" role="button" tabindex="0" data-admat="#/chien-dich" title="Sửa chiến dịch trong trình soạn">${A.icon.pen(13)} Sửa</span>` : ''}</div>`; };
 
-  /* ---------- Học 1 kèm 1 (A.TUTOR; cách chọn gói, tính giá, khung hiện: A.k1* ở goal-calc.js) ---------- */
+  /* ---------- Mentor và Giáo viên (A.TUTOR; cách chọn, tính giá, khung hiện: A.k1* ở goal-calc.js) ---------- */
   A.k1Nho = {}; /* lựa chọn đang xem, giữ khi chuyển giữa Tư vấn, Học phí, cửa sổ Mua thêm */
-  A.k1Coi = (ex, goal, lv) => { const N = A.k1Nho; return Object.assign({ goi: '', ai: '', n: 0 }, N, { ex, lv: lv || A.k1Muc(A.TUTOR || {}, ex, goal) }); };
-  A.k1O = (o) => Object.assign({ icon: A.icon.chat(18) + ' ', dau: A.tamMark(A.TUTOR) }, o);
-  A.k1Hoi = (S) => { const T = A.TUTOR || {}, C = S.thu ? S : A.k1Chon(T, S); if (!C || !A.zaloGo) return; const [ask, dong] = A.k1Tin(T, C); A.zaloGo('học 1 kèm 1', [dong], '', { ask }); };
-  /* Dòng gói thử ở một chỗ: sau bài kiểm tra trình độ, sau bài Nói, Sổ câu sai. Không hợp mục tiêu, kỳ thi thì trống */
-  A.k1ThuO = (at, ex, goal) => { const T = A.TUTOR || {}, lv = A.k1Muc(T, ex, goal); return A.k1ThuHtml(T, A.k1Thu(T, at, ex, lv), ex, lv, { icon: A.icon.chat(16) + ' ' }); };
-  /* Điện thoại: chọn nhu cầu xong thì đưa thẻ gói vào tầm mắt */
-  A.k1Cuon = (goc, v) => { if (!/^goi:/.test(v) || !matchMedia('(max-width:900px)').matches) return; const k = goc && goc.querySelector('.k1-k'); if (k) k.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
-  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-k1thu]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const [id, ex, lv] = b.dataset.k1thu.split('|'), T = A.TUTOR || {}, x0 = (T.thu || []).find((x) => x && x.id === id), x = x0 && A.k1Thu(T, x0.at, ex, lv); if (x) A.k1Hoi({ ex, lv, thu: x }); }, true);
+  A.k1Coi = (ex) => { const N = A.k1Nho; return Object.assign({ ai: '', cach: '', goi: '', n: 0, q: 0 }, N, { ex }); };
+  A.k1Giu = (S) => { A.k1Nho = { ai: S.ai, cach: S.cach, goi: S.goi, n: S.n, q: S.q }; return S; };
+  /* Thanh trượt chung của app; kéo thì cả dòng chữ lẫn tổng tiền đổi theo (A.k1Keo) */
+  A.k1O = (o) => { const O = Object.assign({ icon: A.icon.chat(18) + ' ', dau: A.tamMark(A.TUTOR), han: A.MENTOR_VALID, phong: A.MENTOR_ROOM, csH: A.uiTx('refundUrl') }, o); O.thanh = (moc, n, chu, nhan, vach) => { A.glFmt.k1n = chu; return `<div class="sh-mo k1-sl">${A.glSlider('k1n', moc, n, chu, nhan, vach, null)}</div>`; }; return O; };
+  A.k1Hoi = (S, o) => { const T = A.TUTOR || {}, C = S.thu || S.g || S.ten ? S : A.k1Xong(T, S, o); if (!C || !A.zaloGo) return; const [ask, dong] = A.k1Tin(T, C); A.zaloGo(C.ten || (T.text || {})[C.ai] || T.title, [dong], '', { ask }); };
+  /* Dòng gói thử ở một chỗ (đang tắt). Không hợp mục tiêu, kỳ thi thì trống */
+  A.k1ThuO = (at, ex) => { const T = A.TUTOR || {}; return A.k1ThuHtml(T, A.k1Thu(T, at, ex), ex, { icon: A.icon.chat(16) + ' ' }); };
+  /* Bấm một mục: phần giải thích hiện dưới lưới, chưa thấy hết thì cuộn vừa đủ */
+  A.k1Cuon = (goc, v) => { if (!/^goi:/.test(v)) return; const k = goc && goc.querySelector('.k1-ct'); if (k && k.firstChild) k.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  /* Khối .k1 nằm trong goc: nghe bấm ô, kéo thanh. lay() trả { S, o }, dat(S) vẽ lại. Trả hàm gỡ */
+  A.k1Nghe = (goc, lay, dat) => {
+    const bam = (e) => { const b = e.target.closest && e.target.closest('[data-k1],[data-k1hoi]'); if (!b || !goc.contains(b)) return; e.preventDefault(); const { S, o } = lay(), v = b.dataset.k1; if (!v) return A.k1Hoi(S, o);
+      dat(A.k1Bam(Object.assign({}, S, (({ ai, cach }) => ({ ai, cach }))(A.k1Du(A.TUTOR, S, o))), v)); requestAnimationFrame(() => { const f = goc.querySelector(`[data-k1="${v}"]`); if (f) f.focus({ preventScroll: true }); A.k1Cuon(goc, v); }); };
+    const thanh = (e) => (e.target.dataset && e.target.dataset.gr === 'k1n' && goc.contains(e.target) ? +e.target.dataset.stops.split(',')[+e.target.value] : 0);
+    const keo = (e) => { const v = thanh(e); if (v) { const { S, o } = lay(); A.k1Keo(A.TUTOR, S, o, goc, v); } };
+    const tha = (e) => { const v = thanh(e); if (!v) return; const { S, o } = lay(); dat(A.k1Tha(A.TUTOR, S, o, v)); requestAnimationFrame(() => { const r = goc.querySelector('[data-gr="k1n"]'); if (r) r.focus({ preventScroll: true }); }); };
+    goc.addEventListener('click', bam); goc.addEventListener('input', keo); goc.addEventListener('change', tha);
+    return () => { goc.removeEventListener('click', bam); goc.removeEventListener('input', keo); goc.removeEventListener('change', tha); }; };
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-k1thu]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const C = A.k1Ma(A.TUTOR || {}, b.dataset.k1thu); if (C) A.k1Hoi(C); }, true);
 })(window.App);

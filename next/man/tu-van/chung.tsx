@@ -466,10 +466,9 @@ export function MucThemNua({ S: tl, R, viec }: { S: S; R: KetQua; viec: ViecThem
                   {m ? m.name : a.name}
                   <Html h={A.tamMark(m)} />
                 </b>
-                <small>{m ? m.sub + (kem && kem.doi ? ' ' + A.uiTx('mtKemDoi', { thang: kem.doi }) : '') : a.desc}</small>
+                <small>{m ? m.sub : a.desc}</small>
               </span>
               <span className="sh-price">
-                {kem && kem.was ? <s className="co-was">{A.money(kem.was)}</s> : null}
                 {a.consult && !a.up ? 'Được tư vấn' : A.money(a.price)}
                 {a.up ? <small>{'lên ' + A.planName((A.APP_PLANS || []).find((p) => p.id === a.up), R.exam)}</small> : null}
               </span>

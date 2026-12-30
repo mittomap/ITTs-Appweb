@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { A } from '../nen/app';
 import { Icon } from '../nen/chung';
 import { Html } from '../nen/html';
-import { KhoiKem1 } from '../nen/kem1';
+import { KhoiNguoiDay } from '../nen/kem1';
 import { useDuLieu, veLai } from '../nen/man';
 import { CauSaiKiemTra, Chon, G, KhaNangDat, KhuyenChonGoi, MucThemNua, TheTocDo, ThanhKeo, coMucThem, coTheTocDo, dien, muot, so } from './chung';
 import type { KetQua, LoiKetQua, DauKetQua, LuaChon } from './kieu';
@@ -255,25 +255,22 @@ function SoThang({ M, R, lam, coLoiKhuyen }: { M: MayTuVan; R: KetQua; lam: Lam;
   ) : null;
   if (R.byMonth && !R.cls) {
     const MX = R.plans.length,
-      kem = R.kemMarks || null /* đang chọn App kèm Mentor: chỉ có các mốc bán kèm */,
-      MS = kem || Array.from({ length: MX }, (_, i) => i + 1),
+      MS = Array.from({ length: MX }, (_, i) => i + 1),
       m = P.months || R.needMonths,
       gia = (x: number) => TV().giaThang(x, R.exam, R.goal),
-      giaT = (x: number) => (kem ? A.comboPrice(G(), R.exam, x) : 0) || gia(x) /* số trên thanh: đang kèm Mentor thì là giá trọn gói App kèm Mentor */,
       E = P.early && A.early(),
-      uuDai = kem ? '' : A.campLine(m, R.exam, gia, 'months', R.goal, false, R.needMonths),
+      uuDai = A.campLine(m, R.exam, gia, 'months', R.goal, false, R.needMonths),
       hienUuDai = !!uuDai && (!coLoiKhuyen || A.campLive(R.exam).length > 0 || (m === R.sugMonths && !/camp-l trong/.test(uuDai))) /* mời đổi sang mốc rẻ hơn: khối lời khuyên đã nói, kèm nút */,
       N = A.moNeedOf(R);
     return (
       <>
         <ThanhKeo
-          key={kem ? 'kem' : 'app'}
           q="months"
           moc={MS}
           nay={m}
-          chu={(x) => x + ' tháng · ' + A.money(giaT(x))}
+          chu={(x) => x + ' tháng · ' + A.money(gia(x))}
           nhan="Số tháng học"
-          vach={A.moMarks(MS, 'tháng', !!kem)}
+          vach={A.moMarks(MS, 'tháng')}
           goiY={R.sugMonths}
           tha={(x) => lam(null, () => M.goi('mo:' + x))}
         />
@@ -282,7 +279,7 @@ function SoThang({ M, R, lam, coLoiKhuyen }: { M: MayTuVan; R: KetQua; lam: Lam;
           {coLoiKhuyen ? A.endLine(R.exam, m, A.moHet(R, m, A.UI_TEXT!.gxMoEnd, A.UI_TEXT!.gxMoEndT)) : A.moFit(m, N) || A.moTier()}
           {E ? <b>{` ${E.label}: giảm thêm ${E.moPct}% (${A.money(P.pre || 0)} còn ${A.money(P.price || 0)}).`}</b> : null}
         </p>
-        {kem ? <p className="gl-note">{A.uiTx('mtKemMoc', { ds: kem.join(', ') })}</p> : hienUuDai ? <Html h={uuDai} /> : null}
+        {hienUuDai ? <Html h={uuDai} /> : null}
         {nutToiUu}
       </>
     );
@@ -742,7 +739,7 @@ export function BoTuVan({ M, nhan }: { M: MayTuVan; nhan?: () => void }) {
           )}
         </section>
       </div>
-      {xong && !R.cls && !R.done ? <KhoiKem1 ex={R.exam} dau={R.goal} daKiemTra={M.S.nowMode === 'test' && !!M.S.tested} /> : null}
+      {xong && !R.cls && !R.done ? <KhoiNguoiDay theoBuoi ex={R.exam} daKiemTra={M.S.nowMode === 'test' && !!M.S.tested} /> : null}
     </>
   );
 }

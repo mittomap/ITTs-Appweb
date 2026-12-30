@@ -308,7 +308,7 @@ export function capCard() {
           {f('thang', 'Số tháng học (0 đến 36)', { type: 'number', min: '0', max: '36', inputMode: 'numeric', placeholder: '0' })}
           {f('ngay', 'Số ngày Mentor (0 đến 60)', { type: 'number', min: '0', max: '60', inputMode: 'numeric', placeholder: '0' })}
         </div>
-        <p className="qtr-hint">Học 1 kèm 1 không cấp ở đây. Số buổi đã học ghi ở bảng theo dõi của trung tâm.</p>
+        <p className="qtr-hint">Buổi Mentor 1-1, Giáo viên 1-1 không cấp ở đây. Số buổi đã học ghi ở bảng theo dõi của trung tâm.</p>
         {f('ly', 'Lý do (học viên đọc được)', { maxLength: 80, placeholder: 'Ví dụ: Đền bù lỗi video ngày 12/1' })}
         <div>
           <button className="qtr-btn pri">Xem tài khoản rồi cấp</button>
