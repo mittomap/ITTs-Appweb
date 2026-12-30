@@ -2,7 +2,9 @@
    price, trial là số của lần bán trước, giữ lại để còn dùng nếu bán lại; không màn nào đọc */
 (function (A) {
   A.MODULE_PRICE = 300000;
-  A.modDs = () => Object.values(A.MODULES || {});
+  /* Thứ tự module, dùng chung cho menu trái, trang Module, Trang chủ, Học thử, web */
+  const THU_TU = ['vocab', 'dict', 'type', 'shadow', 'phrase', 'pic'];
+  A.modDs = () => { const M = A.MODULES || {}; return THU_TU.concat(Object.keys(M).filter((k) => !THU_TU.includes(k))).map((k) => M[k]).filter(Boolean); };
   A.MODULES = {
     vocab: { id: 'vocab', name: 'Bộ sưu tập từ vựng', unit: 'topic', href: '#/module/tu-vung', price: A.MODULE_PRICE, trial: 3, desc: 'Từ vựng theo topic có hình, phiên âm, nghĩa Anh, Việt và câu ví dụ.', menu: true, tips: ['{n} chủ đề xếp theo trình độ từ A1 tới C2', 'Mỗi từ có phiên âm, nghĩa, từ đồng nghĩa và câu ví dụ, hầu hết có hình', 'Bấm dấu cộng để lưu từ vào Sổ tay của bạn'], color: '#C2410C', tint: '#FFF1E4' },
     type: { id: 'type', name: 'Luyện gõ nhanh', href: '#/module/luyen-go', price: A.MODULE_PRICE, trial: 3, menu: true, desc: 'Bạn nhìn câu mẫu và chép lại, app tính số từ mỗi phút.', tips: ['Gõ sai chữ nào thì chữ đó hiện màu vàng', 'Câu ngắn, đoạn văn và bài viết theo nội dung VSTEP', 'Hợp khi bạn thi trên máy mà gõ còn chậm'], color: '#1D4ED8', tint: '#E8F0FE' },

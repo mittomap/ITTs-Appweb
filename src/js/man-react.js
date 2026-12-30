@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 0830551b4821e54c */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu aca9ee78e49fdb89 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -4653,7 +4653,7 @@
     const XS = A.tuVan.kyThi(), ex = chonKy(XS), duong = A.pathOf(ex).map((id) => A.findCourse(A.startThay(id) || id)).filter((c) => !!c && A.courseHasLessons(c)).map((c) => c), hop = K().changHop(ex), L1 = K().baiDau(hop.length ? hop : duong.map((c) => c.id)), TC = A.tryCount(ex), lo = ex.toLowerCase(), mix = A.PRACTICE.find((t7) => t7 && t7.skill === "mixed" && A.guestCan("p", t7.id) && A.testExam("p", t7.id) === ex), MD = A.modDs();
     const module = A.gModsSection(
       het ? MD : MD.slice(0, 3),
-      U("gModsTry", "Thử ngay module luyện thêm"),
+      U("gModsTry", "Module luyện thêm"),
       U("gxModsS", "Bạn làm thử ngay trong thẻ, chưa cần tài khoản.")
     );
     return /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(import_jsx_runtime22.Fragment, { children: [

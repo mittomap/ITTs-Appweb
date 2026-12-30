@@ -49,7 +49,7 @@ function HocThu() {
     MD = A.modDs();
   const module = A.gModsSection(
     het ? MD : MD.slice(0, 3),
-    U('gModsTry', 'Thử ngay module luyện thêm'),
+    U('gModsTry', 'Module luyện thêm'),
     U('gxModsS', 'Bạn làm thử ngay trong thẻ, chưa cần tài khoản.'),
   );
   return (

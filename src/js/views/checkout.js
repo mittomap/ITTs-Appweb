@@ -362,7 +362,7 @@
       });
       const id = S.oid || 'DH' + at.toString(36).toUpperCase().slice(-6); /* một mã đơn: mã trong nội dung chuyển khoản cũng là mã ở màn xong (vòng chấm 1) */
       const order = { id, at, lines: O.lines.map((x) => ({ k: x.k, id: x.id, name: x.name, sub: x.sub, price: x.price, cid: x.cid || '', course: x.course || '', months: x.months || 0, endAt: x.endAt || x.mentorEnd || 0, waitTx: x.waitTx || '', renew: !!x.renew, bundle: x.bundle || '', cids: x.cids || [], mentorMonths: x.mentorMonths || 0, giftModule: x.giftModule || 0, giftMentor: x.giftMentor || 0 })),
-        sub: O.sub, promo: O.promo ? O.promo.code : '', promoOff: O.promoOff, total: O.total, pay: O.total > 0 ? S.pay : 'free', ref: REF(S.oid),
+        sub: O.sub, modOff: O.modOff || 0, modOffLabel: O.modOffLabel || '' /* đơn đặt lúc còn bán module */, promo: O.promo ? O.promo.code : '', promoOff: O.promoOff, total: O.total, pay: O.total > 0 ? S.pay : 'free', ref: REF(S.oid),
         buyer: { name: S.buyer.name.trim(), phone: S.buyer.phone.replace(/\s/g, ''), email: S.buyer.email.trim() }, status: 'paid', dongY: S.dongY || 0, oid: S.oid || '' };
       if (S.tok) putWaits(waits().filter((w) => w.oid !== S.oid));
       if (A.afi && O.lines.some((x) => x.afi)) A.afi.paid(O.lines, id);

@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 30/12/2026
 
+- [app][web] **Module khác bỏ hết khóa** (Team academic yêu cầu): sáu module mở hết bài cho mọi người, kể cả khách và người hết hạn; không còn ổ khóa, bài thử, chỗ mua, ô Tạm khóa trong admin. Giá cũ còn trong dữ liệu, app không đọc. docs/02 mục Module khác.
 - [app] **Mentor theo tháng cũng phải đang có app** (Team academic chốt): trước đây gói tháng vẫn vào phòng được khi app hết hạn. docs/luong/hoi-mentor.md.
 - [app] **Hàng chờ Hỏi Mentor chuyển sang TypeScript** (Team academic yêu cầu): `mentorq.js`, `views/mentor.js` và phần Mentor của `admin.js` thành 24 file nhỏ ở `next/man/mentor/`, máy tự gói ra file nạp như cũ; cách dùng không đổi. docs/luong/hoi-mentor.md mục Mã hàng chờ.
 - [app] **Máy chủ tự kiểm gói Mentor** khi đã bật Đang bán thật, cả bản Google Sheet và bản Next.js; database lên phiên bản 19. docs/luong/hoi-mentor.md.

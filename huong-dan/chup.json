@@ -12,7 +12,7 @@
  "lo-trinh": 1798618565,
  "tien-do": 1798618565,
  "nha-tien-tri": 1798618565,
- "ho-so": 1798618565,
+ "ho-so": 1798620784,
  "hoi-tutor": 1798618565,
  "luyen-tap": 1798618565,
  "bai-thay-giao": 1798618565,
@@ -26,7 +26,7 @@
  "de-tong-hop": 1798618565,
  "thi-thu": 1798618565,
  "vao-thi": 1798618565,
- "module": 1798618565,
+ "module": 1798620784,
  "tu-vung": 1798618565,
  "danh-hieu": 1798618565,
  "thanh-toan": 1798618565,
@@ -43,8 +43,8 @@
  "de-thi-thu": 1798618565,
  "sua-tren-app": 1798618565,
  "thong-tin-khoa": 1798618565,
- "sua-module": 1798618565,
- "doi-gia": 1798618565,
+ "sua-module": 1798620784,
+ "doi-gia": 1798620784,
  "ma-gioi-thieu": 1798618565,
  "uu-dai": 1798618565,
  "tai-khoan-nhan-tien": 1798618565,
@@ -62,5 +62,7 @@
  "sua-tour": 1798618565,
  "sao-luu": 1798618565,
  "nghe-chep": 1798618565,
- "lien-he-tu-van": 1798618565
+ "lien-he-tu-van": 1798618565,
+ "luyen-go": 1798620784,
+ "nhin-tranh": 1798620784
 }
