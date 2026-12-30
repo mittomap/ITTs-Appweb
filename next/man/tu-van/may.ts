@@ -1,5 +1,5 @@
 import { A } from '../nen/app';
-import { G, muot } from './chung';
+import { G } from './chung';
 import type { BaiKiemTra, DoiCau, KetQua, S } from './kieu';
 
 /* Trạng thái của form Tư vấn đạt mục tiêu: câu trả lời (S, lưu trên máy qua A.tuVan.luu) và việc của từng nút. Màn (BoTuVan.tsx) chỉ đọc rồi vẽ.
@@ -12,6 +12,7 @@ export class MayTuVan {
   S: S;
   constructor(ky?: string) {
     this.S = A.goalState!.get();
+    this.S.picks = []; /* Tư vấn chỉ tính giá app; Mentor xem ở Học phí (anh chọn 30/12/2026) */
     const e = ky && TV().kyThi().find((x) => x.toLowerCase() === ky.toLowerCase());
     if (e && e !== this.S.exam) {
       Object.assign(this.S, { exam: e, goal: TV().dich(e), now: '' });
@@ -20,7 +21,7 @@ export class MayTuVan {
   }
   /* Đổi câu trả lời thì phần thêm, số tháng tự chọn trước đó không còn đúng */
   private boChon() {
-    Object.assign(this.S, { picks: null, mmode: '', plan: null });
+    Object.assign(this.S, { picks: [], mmode: '', plan: null });
   }
   private daTraLoi(k: string) {
     this.S.tk = Object.assign({}, this.S.tk, { [k]: 1 });
@@ -108,7 +109,7 @@ export class MayTuVan {
   /* Lớp Cấp tốc có giáo viên: tích thì học theo lớp, bỏ tích thì về tốc độ app gợi ý */
   lop(co: boolean) {
     if (co) A.goalState!.paceSet(this.S, 'lop');
-    else Object.assign(this.S, { pace: '', paceFor: '', picks: null, plan: null });
+    else Object.assign(this.S, { pace: '', paceFor: '', picks: [], plan: null });
   }
   tocDo(id: string) {
     TV().chonTocDo(this.S, this.tinh(), id);
@@ -133,13 +134,6 @@ export class MayTuVan {
     this.daTraLoi('now');
     this.boChon();
     TV().de.daDung(this.S.exam);
-    setTimeout(() => {
-      if (innerWidth < 1024) this.toiKetQua();
-    }, 50);
-  }
-  toiKetQua() {
-    const x = document.getElementById('gl-res');
-    if (x) x.scrollIntoView({ behavior: muot(), block: 'start' });
   }
 
   /* ---------- Số tháng, phần chọn thêm ---------- */
@@ -190,27 +184,6 @@ export class MayTuVan {
   goi(ma: string) {
     this.S.plan = ma;
     this.S.undo = null;
-  }
-  xemCach(mode: string) {
-    this.S.mmode = mode;
-  }
-  themBot(id: string, co: boolean) {
-    const R = this.tinh(),
-      cung = (x: string) => ((G().addons || []).find((y) => y.id === x) || { grp: '' }).grp,
-      nhom = cung(id);
-    let L = R.picks.slice();
-    if (co) L = L.filter((x) => !nhom || cung(x) !== nhom).concat(id);
-    else L = L.filter((x) => x !== id);
-    this.S.picks = R.addons.map((x) => x.id).filter((x) => L.includes(x));
-    this.S.undo = null;
-  }
-  /* kéo số ngày, tuần, tháng Mentor là chọn luôn gói đó */
-  soLuong(a: { id: string; grp: string; mode: string }, n: number) {
-    const R = this.tinh();
-    this.S.mq = Object.assign({}, this.S.mq, { [a.id]: n });
-    this.S.mmode = a.mode;
-    this.S.undo = null;
-    this.S.picks = R.picks.filter((id) => (R.addons.find((x) => x.id === id) || { grp: undefined }).grp !== a.grp).concat(a.id);
   }
 
   /* ---------- Nhận lộ trình, mua, hỏi tư vấn viên ---------- */

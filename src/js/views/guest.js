@@ -68,7 +68,7 @@
     return X;
   }
   const save = (p, f) => { const S = GS().get(); GS().set(Object.assign(p, { gf: Object.assign({}, S.gf || {}, f || {}) })); };
-  const runAdd = (X, m) => GS().run(Object.assign({}, X.S, { exam: X.ex, goal: X.goal, plan: m ? 'mo:' + m : null })); /* kèm phần chọn thêm (Mentor, chấm bài): chỉ để tính tiền và đơn, số tuần trên màn vẫn từ runOf */
+  const runAdd = (X, m) => GS().run(Object.assign({}, X.S, { exam: X.ex, goal: X.goal, picks: [], plan: m ? 'mo:' + m : null })); /* đúng số tháng khách đang kéo: để tính tiền và đơn, số tuần trên màn vẫn từ runOf */
   const runOf = (X) => GS().run(Object.assign({}, X.S, { exam: X.ex, goal: X.goal, picks: null, plan: null }));
   const lbl = (list, v) => ((list || []).find((x) => String(x[0]) === String(v)) || [, v])[1];
   const nowLbl = (X) => lbl(X.LD, X.now) + (X.S.nowMode === 'test' && X.f.score ? ' · ' + X.f.score : '');

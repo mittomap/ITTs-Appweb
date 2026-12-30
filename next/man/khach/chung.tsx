@@ -2,10 +2,9 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { A, type KhoaHoc } from '../nen/app';
 import { Icon } from '../nen/chung';
 import { Html } from '../nen/html';
-import { useDuLieu, veLai } from '../nen/man';
-import { G, MucThemNua, ThanhKeo, coMucThem } from '../tu-van/chung';
+import { useDuLieu } from '../nen/man';
+import { G, ThanhKeo } from '../tu-van/chung';
 import type { KetQua, NhuCauThang } from '../tu-van/kieu';
-import { MayTuVan } from '../tu-van/may';
 
 /* Mảnh chung của các màn khách (chưa đăng nhập). Câu trả lời, phép tính, tin gửi tư vấn viên: A.khach (src/js/views/guest.js).
    U: chữ sửa trong admin › Chữ trên app (gf*, gx*, gt*), câu ở đây là dự phòng khi ô trống */
@@ -210,29 +209,19 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0 }: { ex: string; 
     sig = String((N || {}).sig || ''),
     mx = Math.max(1, Math.round(+(G().mMax || 0) || 12)),
     m = K().thang.nay(ex, gm, sig),
-    R = R0 && R0.ok && !R0.cls ? K().tinhCaThem(K().nay(), m) : R0 /* giá Mentor đi theo số tháng đang kéo */,
     ST = Array.from({ length: mx }, (_, k) => k + 1),
     P = A.monthPlan(m, ex),
-    X = G().text || {},
-    them = R && R.ok ? R.totalPrice - R.planPrice : 0,
     hoan = A.hoanTx();
   const dat = (v: number) => {
     K().thang.dat(ex, Math.min(mx, Math.max(1, v)), gm, sig);
     ve();
-  };
-  const doi = (nut: Element | null, f: (M: MayTuVan) => void) => {
-    const M = new MayTuVan();
-    f(M);
-    M.S.nhap = 1;
-    A.tuVan!.luu(M.S);
-    veLai(nut);
   };
   const mua = () => {
     /* chặng đầu của lộ trình khách vừa chọn (vòng chấm 2: chọn B1 lên B2 mà địa chỉ là aptis-a2) */
     const XB = K().nay(),
       RB = XB.ex === ex && XB.goal && XB.now ? K().tinhCaThem(XB, m) : null,
       cid = (RB && RB.ok && RB.courses.length && RB.courses[0].id) || A.pathOf(ex)[0];
-    const gio = Object.assign({}, R && !R.cls && coMucThem(R) && RB && RB.ok ? RB.cart : {}, { items: [{ cid, plan: 'mo:' + m }] });
+    const gio = { items: [{ cid, plan: 'mo:' + m }] };
     if (!A.muaOn()) {
       /* tạm tắt mua: nhắn tư vấn viên kèm gói đang chọn và những câu khách đã trả lời ở phần tư vấn */
       const T = XB.ex === ex && XB.goal ? K().tomTat(XB) : null,
@@ -288,36 +277,15 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0 }: { ex: string; 
           </div>
         ) : null}
       </div>
-      {R && R.ok && !R.cls && coMucThem(R) ? (
-        <div className="gx-add mx-0 mt-3.5 mb-1">
-          <h4>
-            {X.addTitle || 'Bạn muốn thêm gì không?'}
-            <Html h={A.addonTipBtn ? A.addonTipBtn(R.exam) : ''} />
-          </h4>
-          <MucThemNua
-            S={A.goalState!.get()}
-            R={R}
-            viec={{
-              che: (c, o) => doi(o, (M) => M.xemCach(c)),
-              tich: (id, co, o) => doi(o, (M) => M.themBot(id, co)),
-              keo: (a, n) => doi(null, (M) => M.soLuong(a, n)),
-              lop: (co, o) => doi(o, (M) => M.lop(co)),
-            }}
-          />
-        </div>
-      ) : null}
-      <div className="gx-tot [&:empty]:hidden flex justify-between items-center gap-3 mx-0 mt-2 mb-1 text-15 [&_small]:block [&_small]:text-13 [&_small]:text-faint [&_b]:text-20" id="gx-tot" data-add={them} aria-live="polite">
+      <div className="tv-mua mt-2">
+        {/* điện thoại, màn kết quả tư vấn: giá đứng cạnh nút ở đáy màn hình */}
         {P ? (
-          <>
-            <span>
-              {String(X.addAll || 'Tổng cộng')}
-              {them > 0 ? <small>{String(X.addSum || '').replace('{gia}', A.money(them))}</small> : null}
-            </span>
-            <b>{A.money(P.price + them)}</b>
-          </>
+          <p className="tv-tien">
+            <b>{A.money(P.price)}</b>
+            <small>{m + ' ' + U('gCcMonth', 'tháng')}</small>
+          </p>
         ) : null}
-      </div>
-      <button type="button" className={`btn ${dam ? 'b-r gx-solid' : 'b-o'} gx-buy mt-2`} data-gxbuy={m} onClick={mua}>
+      <button type="button" className={`btn ${dam ? 'b-r gx-solid' : 'b-o'} gx-buy`} data-gxbuy={m} onClick={mua}>
         {A.muaOn() ? null : (
           <>
             <Icon ve="chat" s={18} />{' '}
@@ -325,6 +293,7 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0 }: { ex: string; 
         )}
         {U('gxBuy', 'Mua {thang} tháng', { thang: m })}
       </button>
+      </div>
       <p className="gx-sm mt-2">{A.packNote(ex)}</p>
       {/* câu chung với trang thanh toán (UI_TEXT.noRefund) */}
       {hoan ? (

@@ -233,8 +233,6 @@ export function KhaNangDat({ R }: { R: KetQua }) {
                 </p>
               ))
             )
-          ) : T.hint ? (
-            <p className="gl-hint">{T.hint}</p>
           ) : null}
           <p className="gl-hint">{T.note}</p>
         </>
@@ -244,7 +242,7 @@ export function KhaNangDat({ R }: { R: KetQua }) {
 }
 
 /* Lời khuyên (anh 28/12/2026): nên học tốc độ nào, đăng ký mấy tháng, thêm gì; giờ học không đủ thì nêu các cách để chọn, buổi Khám trình độ là một cách. Số, chữ: A.goalAdvise (goal-calc.js), GOAL.text.kn*. Web dùng cùng hàm, cùng lớp gl-kn */
-export function KhuyenChonGoi({ K, doi, hoanTac }: { K: LoiKhuyen; doi: (d: DoiCau, nut: Element) => void; hoanTac?: ((nut: Element) => void) | null }) {
+export function KhuyenChonGoi({ K, doi, hoanTac, dan }: { K: LoiKhuyen; doi: (d: DoiCau, nut: Element) => void; hoanTac?: ((nut: Element) => void) | null; dan?: ReactNode }) {
   const X = G().text || {},
     N = K.nguoi,
     mot = N && N.kind === 'tutor' ? N : null;
@@ -290,16 +288,7 @@ export function KhuyenChonGoi({ K, doi, hoanTac }: { K: LoiKhuyen; doi: (d: DoiC
           </div>
         </>
       ) : null}
-      {N && !mot ? (
-        <div className="gl-kn-n mt-3.5 pt-3 [border-top:1px_solid_var(--line)] text-[14.5px] leading-[1.5] [&_p]:m-0">
-          <p>{N.s}</p>
-          {N.btn ? (
-            <button type="button" className="btn btn-sm b-o" data-knn={N.kind} onClick={(e) => doi(N.set!, e.currentTarget)}>
-              {N.btn}
-            </button>
-          ) : null}
-        </div>
-      ) : null}
+      {N && N.kind === 'note' ? <p className="tv-dan">{N.s}</p> : dan}
     </div>
   );
 }
@@ -419,82 +408,25 @@ export function CauSaiKiemTra({ ds, ans }: { ds: CauKiemTra[]; ans: Record<numbe
   );
 }
 
-/* Bạn muốn thêm gì không (anh 23/12/2026): cùng thành phần, tên, dòng lợi ích và giá với popup Gia hạn, tab Mentor (A.showShop). Tích vào mới tính tiền, bỏ tích được;
-   các gói Mentor chỉ chọn một. Đổi thanh Theo buổi / Theo tháng chỉ là xem, không tự đổi gói: gói đang chọn ở thẻ bên kia thì ghi ngay trên thanh.
-   Thứ tự cố định theo admin (GOAL.addons) */
-export type ViecThem = { lop?(co: boolean, nut: Element): void; che(mode: string, nut: Element): void; tich(id: string, co: boolean, nut: Element): void; keo(a: { id: string; grp: string; mode: string }, n: number): void };
-export const coMucThem = (R: KetQua) => R.addons.some((a) => !a.soon) || !!R.lop;
-export function MucThemNua({ S: tl, R, viec }: { S: S; R: KetQua; viec: ViecThem }) {
-  const thuTu = (G().addons || []).map((x) => x.id),
-    AD = R.addons.filter((a) => !a.soon).sort((x, y) => thuTu.indexOf(x.id) - thuTu.indexOf(y.id));
-  if (!AD.length && !R.lop) return null;
-  const TX = G().text || {},
-    LP = viec.lop ? R.lop : null; /* lớp Cấp tốc có giáo viên của chặng này: học theo lịch lớp, thay cho tự học trên app */
-  const MT = AD.filter((a) => a.mode),
-    dangOn = MT.find((a) => a.on),
-    cach = A.mentorModes().filter((m) => MT.some((a) => a.mode === m[0])) /* app còn dưới một tháng: không có Mentor theo tháng */,
-    md = cach.some((m) => m[0] === tl.mmode) ? tl.mmode : dangOn ? dangOn.mode : (cach[0] || [''])[0],
-    chon = (G().text || {}).addOn || 'đang chọn',
-    dang = AD.find((a) => a.mode === md);
+/* Lớp Cấp tốc có giáo viên của chặng này (nếu admin mở): học theo lịch lớp, thay cho tự học trên app */
+export function LopCapToc({ R, doi }: { R: KetQua; doi: (co: boolean, nut: Element) => void }) {
+  const LP = R.lop,
+    TX = G().text || {};
+  if (!LP) return null;
   return (
-    <>
-      {cach.length > 1 ? (
-        <div className="sh-seg gl-add-seg mx-0 mt-0 mb-2.5" role="radiogroup" aria-label={A.uiTx('mtHow')}>
-          {cach.map((m) => (
-            <button key={m[0]} type="button" role="radio" data-gmode={m[0]} aria-checked={m[0] === md} onClick={(e) => viec.che(m[0], e.currentTarget)}>
-              {dangOn && dangOn.mode === m[0] && m[0] !== md ? (
-                <i role="img" title={chon} aria-label={chon}>
-                  <Icon ve="check" s={14} />
-                </i>
-              ) : null}
-              {m[1]}
-            </button>
-          ))}
-        </div>
-      ) : null}
-      <div className="sh-list gl-adds" data-ga={(dang && dang.id) || ''}>
-        {AD.filter((a) => !a.mode || a.mode === md).map((a) => {
-          /* Mua cùng gói app: Mentor theo tháng bằng đúng số tháng của gói app nên không có thanh chọn; đã đủ hạn app thì chọn tới hết hạn */
-          const kem = a.mode === 'month' && R.plan && R.plan.months ? A.mentorKem(R.exam, R.plan.months) : undefined,
-            m = kem || (a.mid ? A.mentorPk(a.mid) : null),
-            T = m && !kem ? A.mentorThanh(a.mode, a.mode === 'month' ? R.mentorMax : 0) : null;
-          return [
-            <label key={a.id} className={'sh-opt gl-add max-560:flex-wrap' + (a.on ? ' on' : '')}>
-              <input type="checkbox" data-gadd={a.id} checked={a.on} onChange={(e) => viec.tich(a.id, e.currentTarget.checked, e.currentTarget)} />
-              <span className="sh-tx">
-                <b>
-                  {m ? m.name : a.name}
-                  <Html h={A.tamMark(m)} />
-                </b>
-                <small>{m ? m.sub : a.desc}</small>
-              </span>
-              <span className="sh-price">
-                {a.consult && !a.up ? 'Được tư vấn' : A.money(a.price)}
-                {a.up ? <small>{'lên ' + A.planName((A.APP_PLANS || []).find((p) => p.id === a.up), R.exam)}</small> : null}
-              </span>
-            </label>,
-            T ? (
-              <div key={a.id + ':n'} className="sh-mo px-3.5 pt-0.5 pb-2.5">
-                <ThanhKeo q="gmq" moc={T.moc} nay={Math.min(a.qty, T.moc.length)} chu={T.chu} nhan={T.nhan} vach={T.vach} tha={(v) => viec.keo(a, v)} />
-              </div>
-            ) : null,
-          ];
-        })}
-        {LP ? (
-          <label className={'sh-opt gl-add max-560:flex-wrap' + (R.pace === 'lop' ? ' on' : '')}>
-            <input type="checkbox" data-glop="" checked={R.pace === 'lop'} onChange={(e) => viec.lop!(e.currentTarget.checked, e.currentTarget)} />
-            <span className="sh-tx">
-              <b>{TX.lopT}</b>
-              <small>
-                {[dien(TX.lopS, { buoi: LP.sessions, tuan: A.lauTx(LP.weeks), phut: LP.selfMin }), ((G().paceNeed || {})[LP.cid] && dien(TX.paceNeedLine, { dauvao: G().paceNeed![LP.cid] }) + '.') || '']
-                  .filter(Boolean)
-                  .join(' ')}
-              </small>
-            </span>
-            <span className="sh-price">{LP.fee ? A.money(LP.fee) : 'Được tư vấn'}</span>
-          </label>
-        ) : null}
-      </div>
-    </>
+    <div className="sh-list mt-2.5">
+      <label className={'sh-opt gl-add max-560:flex-wrap' + (R.pace === 'lop' ? ' on' : '')}>
+        <input type="checkbox" data-glop="" checked={R.pace === 'lop'} onChange={(e) => doi(e.currentTarget.checked, e.currentTarget)} />
+        <span className="sh-tx">
+          <b>{TX.lopT}</b>
+          <small>
+            {[dien(TX.lopS, { buoi: LP.sessions, tuan: A.lauTx(LP.weeks), phut: LP.selfMin }), ((G().paceNeed || {})[LP.cid] && dien(TX.paceNeedLine, { dauvao: G().paceNeed![LP.cid] }) + '.') || '']
+              .filter(Boolean)
+              .join(' ')}
+          </small>
+        </span>
+        <span className="sh-price">{LP.fee ? A.money(LP.fee) : 'Được tư vấn'}</span>
+      </label>
+    </div>
   );
 }

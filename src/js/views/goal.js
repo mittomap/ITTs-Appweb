@@ -31,7 +31,7 @@
   /* Hỏi lại "đã có điểm chưa" ngay dưới các thẻ: bài kiểm tra ngắn của app không đo được Nghe, Nói, Viết nên học viên tự trả lời */
   const paceAsk = (S, R) => { const id = String(S.pAsk || '').split('@'); if (!id[0] || id[1] !== paceSig(S)) return null; const L = paceList(R), p = L.find((x) => x.id === id[0]); if (!p || !p.need) return null;
     return { id: p.id, V: Object.assign({ thuong: String((L.find((x) => x.id === 'mid') || {}).name || 'Bình thường') }, p.V) }; };
-  const paceSet = (S, id) => { S.pace = id; S.paceFor = paceSig(S); S.pAsk = ''; S.tk = Object.assign({}, S.tk, { pace: 1 }); S.picks = null; S.mmode = ''; S.plan = null; };
+  const paceSet = (S, id) => { S.pace = id; S.paceFor = paceSig(S); S.pAsk = ''; S.tk = Object.assign({}, S.tk, { pace: 1 }); S.picks = []; S.mmode = ''; S.plan = null; };
   /* Chọn một thẻ: có đầu vào riêng thì hỏi trước, chưa đổi lộ trình. Trả true khi đã nhận */
   const pacePick = (S, R, id) => { const p = paceList(R).find((x) => x.id === id); if (p && p.need && !(paceOf(S) === id)) { S.pAsk = id + '@' + paceSig(S); return false; } paceSet(S, id); return true; };
   const S0 = () => { const L = load(), pf = (A.store.get().profile || {}), x = Object.assign({ exam: '', goal: '', nowMode: 'self', now: '', tested: '', whenMode: 'range', when: 8, date: '', hpd: 1.5, pace: 'mid', focus: 'app', picks: null, plan: null, tk: {} }, L); if (!x.tk || typeof x.tk !== 'object') x.tk = {}; if (x.focus === 'class') x.focus = 'app'; /* lựa chọn cũ: lớp có giáo viên nay là tốc độ Cấp tốc */ /* tk: câu học viên đã tự chọn (tóm tắt gửi tư vấn chỉ ghi các câu này, không ghi mặc định) */

@@ -104,7 +104,7 @@ export function traLoi(k: string, v: string, nut: Element | null) {
 /* ---------- Các lựa chọn của một câu ---------- */
 function LuaChonTo({ k, ds, nay }: { k: string; ds: LuaChon[]; nay: string | number }) {
   return (
-    <div key={k} className="gx-opts grid gap-2.5 can-hover:[&>button:hover]:bg-soft2 [&>button:active]:[transform:translateY(1px)]" role="radiogroup">
+    <div key={k} data-so={ds.some((x) => x[2]) ? ds.length : ds.length > 2 ? 'gon' : 2} className="gx-opts grid gap-2.5 can-hover:[&>button:hover]:bg-soft2 [&>button:active]:[transform:translateY(1px)]" role="radiogroup">
       {ds.map(([v, ten, phu]) => (
         <button key={v} type="button" role="radio" data-gf={k} data-gv={v} aria-checked={String(nay) === String(v)} onClick={(e) => traLoi(k, String(v), e.currentTarget)}>
           <span>
@@ -129,9 +129,9 @@ function CauKyThi({ X }: { X: TrangThai }) {
           nay=""
         />
         <p className="text-[14.5px] text-mute mx-0 mt-3.5 mb-0">
-          {U('gfWhyHint', 'Mỗi nơi có yêu cầu riêng, bạn nên hỏi lại nơi nhận chứng chỉ.') + (A.zaloNo() ? ' ' : '')}
-          {A.zaloNo() ? <NutZalo cls="btn b-link" chu={U('gfWhyZalo', 'Hỏi tư vấn viên qua Zalo')} /> : null}
+          {U('gfWhyHint', 'Mỗi nơi có yêu cầu riêng, bạn nên hỏi lại nơi nhận chứng chỉ.')}
         </p>
+        {A.zaloNo() ? <NutZalo cls="btn b-zalo" chu={U('gfWhyZalo', 'Hỏi tư vấn viên qua Zalo')} /> : null}
         <div className="flex justify-between gap-2.5 mt-4.5">
           <button type="button" className="btn btn-sm b-o" data-gf="exam" data-gv="" onClick={(e) => traLoi('exam', '', e.currentTarget)}>
             <Icon ve="prev" s={14} />
@@ -419,9 +419,9 @@ function LoTrinhDan({ X }: { X: TrangThai }) {
 
 /* thoát tư vấn: câu trả lời vẫn giữ, trang chủ có nút Xem tiếp */
 const Thoat = () => (
-  <a className="btn btn-sm b-link gx-exit inline-flex items-center gap-1.5 mr-0 -ml-2 mt-0 mb-2 text-ink2 font-semibold" href="#/">
+  <a className="btn btn-sm b-link gx-exit inline-flex items-center gap-1.5 mr-0 -ml-2 mt-0 mb-2 text-ink2 font-semibold" href="#/" aria-label={U('gxExit', 'Về trang chủ')}>
     <Icon ve="x" s={14} />
-    {' ' + U('gxExit', 'Về trang chủ')}
+    <span>{' ' + U('gxExit', 'Về trang chủ')}</span>
   </a>
 );
 const NutBuoc = ({ b, i }: { b: string; i: number }) => (
@@ -517,7 +517,7 @@ function HoiLoTrinh() {
             </div>
           ) : null}
           {dau ? (
-            <p className="text-[14.5px] text-mute mx-0 mt-3.5 mb-0">
+            <p className="gx-dau text-[14.5px] text-mute mx-0 mt-3.5 mb-0">
               {U('gxSkip', 'Muốn xem trước?') + ' '}
               <a href="#/khoa-hoc">{U('gxSkipFee', 'Xem học phí')}</a>
             </p>
