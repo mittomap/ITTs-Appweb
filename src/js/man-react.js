@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 8c2c2fc9358abad6 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu b418b98345dd77f2 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -3740,7 +3740,6 @@
     return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
       MoDau,
       {
-        khongBe: true,
         cls: "hz-c" + (bac ? " hz-g hz-r hz-rs" : ""),
         hinh: bac ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(BacThang, { L: bac, dang: at, bam }) : null,
         tren: `${t8("ownOn")} · ${c.sessions} ${A.sesW(c)}, ${A.sesLen(c)}/${A.curClass(c) ? "buổi" : "bài học"}`,

@@ -2017,8 +2017,6 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-ans b{color:var(--grnI);font-size:13px}
 .mq-ans.mq-mynote{background:var(--soft)}.mq-ans.mq-mynote b{color:var(--ink2,var(--muted))} /* ghi chú của chính học viên: nền xám, khác lời dặn của Mentor (xanh) */
 .mq-docs a{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--grnI)}
-.mq-how ol{margin:10px 0 0 20px;display:flex;flex-direction:column;gap:6px;font-size:14px}
-.mq-how summary{cursor:pointer}
 .mq-callbar{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:12px;width:min(560px,calc(100% - 24px));padding:10px 12px 10px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .mq-cb-tx small{font-size:13px;color:var(--mute)}
 .mq-callbar .btn{flex:none}

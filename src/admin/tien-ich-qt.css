@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 6c18c658d85ca49f */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu aa9d84f6923be5eb */
 *,
 ::before,
 ::after {
@@ -79,6 +79,9 @@
 }
 .-right-1 {
   right: calc(4px * -1);
+}
+.-right-6 {
+  right: calc(4px * -6);
 }
 .right-0 {
   right: 0px;
@@ -161,8 +164,17 @@
 .order-first {
   order: -9999;
 }
+.col-span-2 {
+  grid-column: span 2 / span 2;
+}
 .col-span-full {
   grid-column: 1 / -1;
+}
+.col-start-2 {
+  grid-column-start: 2;
+}
+.row-span-2 {
+  grid-row: span 2 / span 2;
 }
 .\!m-0 {
   margin: 0px !important;
@@ -1010,6 +1022,9 @@
 .grid-cols-\[38px_minmax\(0\,1fr\)\] {
   grid-template-columns: 38px minmax(0, 1fr);
 }
+.grid-cols-\[40px_1fr_auto\] {
+  grid-template-columns: 40px 1fr auto;
+}
 .grid-cols-\[104px_minmax\(0\,1fr\)\] {
   grid-template-columns: 104px minmax(0, 1fr);
 }
@@ -1661,6 +1676,9 @@
 }
 .bg-line2 {
   background-color: var(--line2);
+}
+.bg-purT {
+  background-color: var(--purT);
 }
 .bg-red {
   background-color: var(--red);
@@ -2389,6 +2407,9 @@
 }
 .text-orgI {
   color: var(--orgI);
+}
+.text-pur {
+  color: var(--pur);
 }
 .text-red {
   color: var(--red);
@@ -5937,6 +5958,50 @@
 @container (min-width:600.02px) {
   .\[\@container_\(min-width\:600\.02px\)\]\:hidden {
     display: none;
+  }
+}
+@container (min-width:900px) {
+  .\[\@container_\(min-width\:900px\)\]\:col-span-2 {
+    grid-column: span 2 / span 2;
+  }
+  .\[\@container_\(min-width\:900px\)\]\:col-start-1 {
+    grid-column-start: 1;
+  }
+  .\[\@container_\(min-width\:900px\)\]\:col-start-2 {
+    grid-column-start: 2;
+  }
+  .\[\@container_\(min-width\:900px\)\]\:row-span-1 {
+    grid-row: span 1 / span 1;
+  }
+  .\[\@container_\(min-width\:900px\)\]\:row-span-3 {
+    grid-row: span 3 / span 3;
+  }
+  .\[\@container_\(min-width\:900px\)\]\:row-start-1 {
+    grid-row-start: 1;
+  }
+  .\[\@container_\(min-width\:900px\)\]\:row-start-2 {
+    grid-row-start: 2;
+  }
+  .\[\@container_\(min-width\:900px\)\]\:grid {
+    display: grid;
+  }
+  .\[\@container_\(min-width\:900px\)\]\:grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .\[\@container_\(min-width\:900px\)\]\:grid-cols-\[1fr_auto\] {
+    grid-template-columns: 1fr auto;
+  }
+  .\[\@container_\(min-width\:900px\)\]\:\[grid-template-rows\:subgrid\] {
+    grid-template-rows: subgrid;
+  }
+  .\[\@container_\(min-width\:900px\)\]\:items-start {
+    align-items: flex-start;
+  }
+  .\[\@container_\(min-width\:900px\)\]\:gap-6 {
+    gap: calc(4px * 6);
+  }
+  .\[\@container_\(min-width\:900px\)\]\:gap-y-2 {
+    row-gap: calc(4px * 2);
   }
 }
 @media (max-height: 760px) {
