@@ -14,7 +14,7 @@
   /* 16/12/2026 gộp admin Mentor: các bước này đã bỏ (admin không vào trực nữa), bản tour đã lưu trong admin cũng bỏ theo; bước RESET lấy lại chữ mới */
   A.ADMIN_TOUR_GONE = ['main:m-mteam', 'main:m-guide', 'main:m-sotay', 'main:dash-stats', 'main:m-courses', 'main:m-consults', 'main:m-mentorq', 'main:m-RULES', 'main:preview', 'main:dash-draft', 'mentorq:mqh-zoom', 'mentorq:mqh-shift', 'mentorq:mqh-rooms', 'mentorq:mqh-room', 'mentorq:mqh-next', 'mentorq:mqh-today', 'mentorq:mqh-student', 'mentorq:mqh-note', 'mentorq:mqh-ctl', 'mentorq:mqh-dev', 'mentorq:mq-wait', 'mentorq:mq-asks'];
   A.ADMIN_TOUR_RESET = ['mentorq:mq-server'];
-  A.ADMIN_TOUR_NEW = ['baitap', 'courses', 'course', 'modhub', 'mtiss', 'demo', 'edit:tabs', 'tourcfg:tabs', 'mteam', 'mentorq', 'mentorq:mq-server', 'mentorq:mq-turns', 'mentorq:mq-rooms', 'mentorcfg'];
+  A.ADMIN_TOUR_NEW = ['baitap', 'courses', 'course', 'modhub', 'mtiss', 'demo', 'edit:tabs', 'tourcfg:tabs', 'mteam', 'mentorq', 'mentorq:mq-server', 'mentorq:mq-zoom', 'mentorq:mq-turns', 'mentorq:mq-rooms', 'mentorcfg'];
   A.ADMIN_TOUR = [
     /* Tour chính: Tổng quan */
     S('main', 'center', 'Chào bạn, đây là trang quản trị', 'Mình chỉ nhanh 5 chỗ bạn dùng nhiều nhất nhé. Các trang khác có hướng dẫn riêng khi bạn mở lần đầu.', 'hi'),
@@ -129,7 +129,8 @@
     S('mteam', 'mt-list', 'Danh sách Mentor', 'Mỗi Mentor có một thẻ, gồm tên học viên nhìn thấy và mã đăng nhập. Khi Mentor nghỉ, bạn chọn Tạm khóa rồi bấm Lưu thay đổi.'),
     S('mteam', 'mt-code', 'Mã đăng nhập', 'Khi bạn bấm Tạo mã đăng nhập, app hiện mã và link để gửi cho Mentor. Bạn không xem lại mã được về sau. Nếu Mentor quên, bạn tạo mã mới và mã cũ sẽ ngừng dùng được ngay.', 'think'),
     S('mtiss', 'mt-issues', 'Sự cố Mentor báo', 'Khi Mentor báo sự cố ở Cổng Mentor, sự cố hiện ở đây kèm số đỏ trên menu. Xử lý xong, bạn bấm Đã xử lý. Sự cố cũ vẫn xem lại và mở lại được ở cuối trang.', 'hi'),
-    S('mentorq', 'mq-server', 'Mới: Nối máy chủ và Zoom', 'Ô này cho biết máy chủ đã kết nối chưa và Zoom đã sẵn sàng chưa. Bạn nhập mật khẩu máy chủ một lần trên máy này để xem các phòng, lưu tài khoản Mentor và cộng bù. Nếu một phòng chưa có Zoom, bạn bấm Nối phòng Zoom rồi dán số phòng, mật mã và link.', 'hi'),
+    S('mentorq', 'mq-server', 'Mới: Nối máy chủ và Zoom', 'Ô này cho biết máy chủ đã kết nối chưa và Zoom đã sẵn sàng chưa. Bạn nhập mật khẩu máy chủ một lần trên máy này để xem các phòng, lưu tài khoản Mentor và cộng bù.', 'hi'),
+    S('mentorq', 'mq-zoom', 'Mới: phòng và tài khoản Zoom', 'Bạn đổi phòng Zoom hoặc đổi cả tài khoản Zoom ngay tại đây. Dán lời mời Zoom vào ô đầu, app tự tách số phòng, mật mã và link. Máy chủ hỏi Zoom trước rồi mới lưu, đổi nhầm thì bấm Quay lại cấu hình trước.', 'think'),
     S('mentorq', 'mq-rooms', 'Mới: Mentor đang trực', 'Mỗi phòng có một dòng, ghi Mentor nào đang trực và đang làm gì. Nếu Mentor làm sai quy định, bạn bấm Mời ra và khóa. Mentor sẽ rời phòng ngay, học viên trở về đầu hàng chờ và tài khoản bị tạm khóa. Bạn mở lại ở thẻ Tài khoản.', 'think'),
     S('mentorq', 'mq-turns', 'Mới: lượt đã gặp và cộng bù', 'Với Mentor theo ngày, lượt đầu tiên trong ngày trừ 1 ngày. Nếu có sai sót như video lỗi, Mentor vắng hay trừ nhầm, bạn bấm Cộng bù và ghi lý do. Học viên được cộng lại ngày và thấy lý do trong app.', 'ok'),
     S('mentorcfg', 'mq-cfg', 'Mới: cài đặt Hỏi Mentor', 'Ở đây bạn sửa chữ trên nút Hỏi Mentor câu này (qBtn), gợi ý trong ô hỏi nhanh (qPh), lời mời mua gói (qBuy), số câu hỏi thử (freeAsks), hạn dùng ngày Mentor (validMonths), thời lượng mỗi lượt, số giây chờ và số lần gọi.', 'think'),
@@ -304,7 +305,7 @@
     'mqh-queue': { name: 'Điều hành buổi: thẻ Hàng chờ ở cột phải (khi có người chờ)', duty: 1 },
     'mqh-note': { name: 'Điều hành buổi: ghi chú lượt dưới khung video', duty: 1 },
     'mq-wait': { name: 'Điều hành buổi: bảng người đang chờ' },
-    'mq-server': { name: 'Điều hành buổi: máy chủ, Zoom, mật khẩu máy chủ' },
+    'mq-server': { name: 'Điều hành buổi: máy chủ, Zoom, mật khẩu máy chủ' }, 'mq-zoom': { name: 'Mentor đang trực: phòng và tài khoản Zoom' },
     'mq-turns': { name: 'Điều hành buổi: lượt đã gặp và cộng bù' },
     'mq-rooms': { name: 'Mentor › Đang trực: các phòng, mời ra và khóa' },
     'mq-sum': { name: 'Mentor › Đang trực: số người chờ, câu hỏi chờ' },

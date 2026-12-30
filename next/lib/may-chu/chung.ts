@@ -38,6 +38,7 @@ export async function dungMatKhau(s: string, luu: string) {
 /* Số giấy tờ: AES-256-GCM. DATA_KEY = 64 ký tự hex. Đổi khóa: đặt khóa mới vào DATA_KEY, khóa cũ vào DATA_KEY_CU (cách nhau dấu phẩy), bản cũ vẫn đọc được.
    Mất khóa là mất số giấy tờ: giữ một bản ở nơi an toàn ngoài Vercel */
 const khoaDl = (h: string) => { if (!/^[0-9a-f]{64}$/i.test(h)) throw new Error('DATA_KEY phải có 64 ký tự hex'); return Buffer.from(h, 'hex'); };
+export const coKhoaDl = () => /^[0-9a-f]{64}$/i.test(process.env.DATA_KEY || '');
 export const dauKhoa = () => dau(khoaDl(process.env.DATA_KEY || '')); /* 8 ký tự để so khóa ở hai nơi, không suy ngược ra khóa */
 const dau = (k: Buffer) => createHash('sha256').update(k).digest('hex').slice(0, 8);
 export function maHoa(s: string, gan: string) {

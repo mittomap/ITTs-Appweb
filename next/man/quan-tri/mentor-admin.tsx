@@ -281,20 +281,6 @@ export function mqServer() {
         ) : null}
         <span className="qtr-mute ml-auto text-[12.5px]">Mật khẩu, kết nối</span>
       </summary>
-      {A.mq.roomsOff().length && A.mq.api() ? (
-        <p>
-          {noi(
-            A.mq.roomsOff().map((r: any, iK: number) => <b key={iK}>{r.name || r.id}</b>),
-            ', ',
-          )}
-          {' chưa nối phòng Zoom nên học viên chưa thấy. '}
-          <span className="qtr-ra" style={css('display:inline-flex;justify-content:flex-start')}>
-            {A.mq.roomsOff().map((r: any, iK: number) => (
-              <button key={iK} className="qtr-btn sm" data-a="mqroomset" data-room={r.id}>{chuoi`Nối phòng Zoom cho ${r.name || r.id}`}</button>
-            ))}
-          </span>
-        </p>
-      ) : null}
       <div className="qtr-ra" style={css('justify-content:flex-start;flex-wrap:wrap')}>
         <label className="vh" htmlFor="mq-key">
           Mật khẩu máy chủ
@@ -312,6 +298,107 @@ export function mqServer() {
         đặt khung giờ, phòng, thời lượng lượt tự gửi lên máy chủ khi mở trang này.
       </p>
     </details>
+  );
+}
+
+/* Phòng và tài khoản Zoom: tình trạng do máy chủ hỏi Zoom, đổi ngay tại đây (zoom-cau-hinh.ts). Chỉ trang quản trị */
+export function mqZoomCard() {
+  if (!A.mq.api() || !localStorage.getItem(A.mq.AKEY) || A.mq.net().err === 'key') return null;
+  Qt.zoomTai();
+  const Z = Qt.ZCF,
+    ban = Qt.zcfBusy;
+  const the = (mau: string, t: string) => <span className={'tag' + (mau ? ' er-t-' + mau : '')}>{t}</span>;
+  const nut = (a: string, t: string, r?: any, cls = 'ghost') => (
+    <button className={chuoi`qtr-btn sm ${cls}`} data-a={a} data-room={r ? r.id : undefined} disabled={!!ban} aria-label={r ? t + ' ' + r.name : undefined}>
+      {t}
+    </button>
+  );
+  /* Một hàng: tên, đang dùng gì, tình trạng, nút. Điện thoại xếp hai tầng để không phải kéo ngang mới thấy nút */
+  const hang = (ten: any, chi: any, tt: any, nuts?: any) => (
+    <li
+      key={ten}
+      className="grid grid-cols-[240px_minmax(0,1fr)_200px_160px] items-center gap-x-4 gap-y-1.5 border-0 border-t border-solid border-line py-3 max-1100:grid-cols-[minmax(0,1fr)_auto]"
+    >
+      <b>{ten}</b>
+      <div className="max-1100:order-3 max-1100:col-span-2">{chi}</div>
+      <div className="max-1100:order-2">{tt}</div>
+      {nuts ? <div className="qtr-ra justify-end max-1100:order-4 max-1100:col-span-2 max-1100:justify-start">{nuts}</div> : null}
+    </li>
+  );
+  const phong = (r: any) =>
+    hang(
+      r.name,
+      r.set ? (
+        <>
+          {'Số phòng '}
+          <span className="whitespace-nowrap">{String(r.num).replace(/^(\d{3})(\d{3,4})(\d+)$/, '$1 $2 $3')}</span>
+          {r.host ? <div className="qtr-mute">{'Chủ phòng: ' + r.host}</div> : null}
+          {r.on ? null : <div className="qtr-mute">Phòng này đang tắt</div>}
+        </>
+      ) : (
+        <span className="qtr-mute">Học viên chưa thấy phòng này</span>
+      ),
+      !r.set
+        ? the('', 'Chưa nối')
+        : r.acct === 'other'
+          ? the('red', 'Không thuộc tài khoản này')
+          : r.pwOk === false || !r.pw
+            ? the('amb', r.pw ? 'Mật mã khác trên Zoom' : 'Chưa có mật mã')
+            : r.acct === 'ok'
+              ? the('grn', 'Đã nối')
+              : the('', 'Đã nhập, chưa kiểm được'),
+      <>
+        {nut('mqzroom', r.set ? 'Đổi phòng' : 'Nối phòng', r)}
+        {r.set ? nut('mqzgo', 'Gỡ', r, 'ghost danger') : null}
+      </>,
+    );
+  const khoa = (ten: string, k: any, viec: string) =>
+    hang(
+      ten,
+      <>
+        {k.set ? (
+          <>
+            {'Client ID '}
+            <span className="mono">{k.id}</span>
+          </>
+        ) : null}
+        <div className="qtr-mute">{viec}</div>
+        {k.miss && k.miss.length ? <div className="qtr-mute [overflow-wrap:anywhere]">{'Thiếu quyền: ' + k.miss.join(', ')}</div> : null}
+      </>,
+      !k.set
+        ? the('amb', 'Chưa có khóa')
+        : k.st === 'bad'
+          ? the('amb', 'Zoom chưa nhận khóa')
+          : k.miss && k.miss.length
+            ? the('amb', 'Thiếu quyền')
+            : k.st === 'ok'
+              ? the('grn', 'Zoom đã nhận')
+              : the('', 'Đã nhập, chưa kiểm được'),
+    );
+  return (
+    <section className="qtr-card" data-tour-at="mq-zoom">
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <h2 className="m-0">Phòng và tài khoản Zoom</h2>
+        <div className="qtr-ra max-640:justify-start">
+          {Z && Z.old ? nut('mqzlui', 'Quay lại cấu hình trước') : null}
+          {nut('mqzxem', 'Kiểm tra lại')}
+          {Z ? nut('mqztk', Z.sdk.set || Z.api.set ? 'Đổi tài khoản Zoom' : 'Nhập khóa Zoom') : null}
+        </div>
+      </div>
+      {ban ? qtrBusy(ban) : null}
+      {Qt.zcfErr && !ban ? (
+        <p className="mq-err" role="alert">
+          {Qt.zcfErr}
+        </p>
+      ) : null}
+      {Z ? (
+        <ul className="m-0 mt-3 list-none p-0">
+          {Z.rooms.map(phong)}
+          {khoa('App Meeting SDK', Z.sdk, 'Mở phòng Zoom ngay trong app')}
+          {khoa('App Server-to-Server OAuth', Z.api, 'Cho Mentor làm chủ phòng, tắt phòng chờ')}
+        </ul>
+      ) : null}
+    </section>
   );
 }
 
@@ -380,6 +467,7 @@ export function mqWatch() {
         </div>
       </div>
       {mqServer()}
+      {mqZoomCard()}
       {iss ? (
         <section className="qtr-card mqh-held" role="status">
           <p>

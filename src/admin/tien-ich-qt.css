@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 6d0c2ccd507c9f75 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 67b97a44c3590be1 */
 *,
 ::before,
 ::after {
@@ -931,6 +931,9 @@
 .scroll-mt-19 {
   scroll-margin-top: calc(4px * 19);
 }
+.list-none {
+  list-style-type: none;
+}
 .\[grid-auto-columns\:1fr\] {
   grid-auto-columns: 1fr;
 }
@@ -966,6 +969,9 @@
 }
 .grid-cols-\[170px_minmax\(0\,1fr\)\] {
   grid-template-columns: 170px minmax(0, 1fr);
+}
+.grid-cols-\[240px_minmax\(0\,1fr\)_200px_160px\] {
+  grid-template-columns: 240px minmax(0, 1fr) 200px 160px;
 }
 .grid-cols-\[270px_minmax\(0\,1fr\)\] {
   grid-template-columns: 270px minmax(0, 1fr);
@@ -1388,6 +1394,10 @@
   border-style: var(--tw-border-style);
   border-width: 1px;
 }
+.border-0 {
+  border-style: var(--tw-border-style);
+  border-width: 0px;
+}
 .border-2 {
   border-style: var(--tw-border-style);
   border-width: 2px;
@@ -1396,9 +1406,17 @@
   border-style: var(--tw-border-style);
   border-width: 1.5px;
 }
+.border-t {
+  border-top-style: var(--tw-border-style);
+  border-top-width: 1px;
+}
 .border-dashed {
   --tw-border-style: dashed;
   border-style: dashed;
+}
+.border-solid {
+  --tw-border-style: solid;
+  border-style: solid;
 }
 .\[border-style\:dashed\] {
   border-style: dashed;
@@ -2179,6 +2197,9 @@
   --tw-tracking: 1px;
   letter-spacing: 1px;
 }
+.\[overflow-wrap\:anywhere\] {
+  overflow-wrap: anywhere;
+}
 .wrap-anywhere {
   overflow-wrap: anywhere;
 }
@@ -2653,6 +2674,18 @@
   }
 }
 @media (max-width: 1100px) {
+  .max-1100\:order-2 {
+    order: 2;
+  }
+  .max-1100\:order-3 {
+    order: 3;
+  }
+  .max-1100\:order-4 {
+    order: 4;
+  }
+  .max-1100\:col-span-2 {
+    grid-column: span 2 / span 2;
+  }
   .max-1100\:block {
     display: block;
   }
@@ -2662,8 +2695,14 @@
   .max-1100\:grid-cols-\[1fr\] {
     grid-template-columns: 1fr;
   }
+  .max-1100\:grid-cols-\[minmax\(0\,1fr\)_auto\] {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
   .max-1100\:grid-cols-\[repeat\(2\,minmax\(0\,1fr\)\)\] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .max-1100\:justify-start {
+    justify-content: flex-start;
   }
 }
 @media (max-width: 1080px) {

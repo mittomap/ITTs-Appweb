@@ -2,19 +2,19 @@
 /* Hỏi Mentor (chuyển từ scripts/apps-script/mentor.gs, 24/12/2026). Luật hàng chờ, đồng hồ lượt, nhận lượt cuối ca giữ NGUYÊN VĂN bản Apps Script đã chạy thử:
    đổi luật ở một bên thì đổi bên kia, scripts/kiem-api.mjs so hai bên. Chỉ khác chỗ lưu:
    - lượt, câu hỏi, cộng bù, sự cố: bảng mentor_*; ca trực đang mở (S.live, S.late, S.off, S.day), cài đặt, danh sách Mentor, phòng Zoom: kho-mentor.ts;
-   - khóa bí mật (MENTOR_KEY, ZOOM_*): biến môi trường;
+   - MENTOR_KEY: biến môi trường; khóa ZOOM_*: mã hóa ở mentor_rooms.zoom_keys (admin đổi được), chưa có thì biến môi trường;
    - mọi yêu cầu phải ghi chạy lần lượt trong một giao dịch có khóa 'mentor'.
    Mỗi yêu cầu dựng một bộ hàm riêng (mentorMay) nên MQ_LIVE không lẫn giữa hai yêu cầu chạy cùng lúc. */
 import { createHmac, randomUUID } from 'node:crypto';
 import { db, giaoDich, type Db } from '../db';
-import { bam, chuNhan, laQuanTri, ngayVN, SAI_KHOA, type P, type TraLoi } from './chung';
+import { bam, chuNhan, coKhoaDl, laQuanTri, ngayVN, SAI_KHOA, type P, type TraLoi } from './chung';
 import { quyenMentor } from './quyen-mentor';
 import { xacMinh } from './tai-khoan';
 import { chuCa, CONG_BU, docKho, ghiDem, ghiKho } from './kho-mentor';
 
-export const MQ_ADM_ACT = /^mentor_(admin|cfg|pause|next|callto|remove|finish|answer|credit|host|live|roomset|turnnote|me|issue|team|teamset|issuedone|kick)$/;
+export const MQ_ADM_ACT = /^mentor_(admin|cfg|pause|next|callto|remove|finish|answer|credit|host|live|roomset|zoomget|zoomset|turnnote|me|issue|team|teamset|issuedone|kick)$/;
 var MQ_MIN = 60000;
-const BI_MAT = /^(MENTOR_KEY|ZOOM_)/;
+const BI_MAT = /^MENTOR_KEY$/, KHOA_ZOOM = /^ZOOM_/;
 const b64 = (s) => Buffer.from(s, 'utf8').toString('base64url');
 const mqDay = (t) => ngayVN(t);
 const mqWeekday = (t) => new Date(t + 7 * 3600e3).getUTCDay();
@@ -29,7 +29,7 @@ async function goi(url, o = {}) {
 async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
   /* Cài đặt và bản đệm đọc một lần đầu yêu cầu, ghi những dòng đã đổi ở cuối (luu) */
   const { K: K0, D: D0 } = await docKho(c), K1 = new Set(), D1 = new Map();
-  const K = { doc: (k) => String(BI_MAT.test(k) ? process.env[k] || '' : K0.get(k) ?? process.env[k] ?? ''), dat: (k, v) => { K0.set(k, String(v).replace(/\0/g, '')); K1.add(k); }, xoa: (k) => { K0.set(k, ''); K1.add(k); } };
+  const K = { doc: (k) => String(BI_MAT.test(k) ? process.env[k] || '' : KHOA_ZOOM.test(k) ? K0.get(k) || process.env[k] || '' : K0.get(k) ?? process.env[k] ?? ''), dat: (k, v) => { K0.set(k, String(v).replace(/\0/g, '')); K1.add(k); }, xoa: (k) => { K0.set(k, ''); K1.add(k); } };
   const D = { get: (k) => D0.get(k) || null, put: (k, v, s) => { D0.set(k, String(v)); D1.set(k, s); }, remove: (k) => { D0.set(k, ''); D1.set(k, 0); } }; /* 0 giây: hết hạn ngay */
   const luu = async () => {
     if (K1.size) await ghiKho(c, K1, K0);
@@ -302,7 +302,7 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
     if (admin && !who) return { ok: false, error: 'key' };
     /* Mentor (mã riêng): tên luôn là tên trong tài khoản, chỉ điều hành phòng được phân, không làm việc của quản trị */
     if (who && !who.admin) {
-      if (/^(cfg|roomset|credit|team|teamset|issuedone|kick)$/.test(act)) return { ok: false, error: 'Máy này đang lưu mã Mentor thay cho mật khẩu máy chủ nên chưa lưu được cài đặt. Nhập lại mật khẩu máy chủ ở mục Mentor.' };
+      if (/^(cfg|roomset|zoomget|zoomset|credit|team|teamset|issuedone|kick)$/.test(act)) return { ok: false, error: 'Máy này đang lưu mã Mentor thay cho mật khẩu máy chủ nên chưa lưu được cài đặt. Nhập lại mật khẩu máy chủ ở mục Mentor.' };
       p.by = who.t.name;
     }
     /* Không phân ca, không phân phòng: Mentor nào có mã cũng vào trực được phòng còn trống (mỗi phòng một Mentor) */
@@ -464,20 +464,13 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
         }
         tx0.noteBy = txt('by', 60) || tx0.noteBy || ''; tx0.noteAt = now; ch[tx0.id] = tx0;
       }
-    } else if (act === 'roomset') { /* Nối phòng Zoom từ admin (thay cho dán ROOM_<mã> tay vào Script Properties): số phòng|mật mã|link */
-      var rid = String(p.room || ''), okRoom = (C.rooms || []).some(function (r) { return r && r.id === rid; }), num = String(p.num || '').replace(/\D/g, ''), pw = String(p.pw || '').trim().slice(0, 40), url = String(p.url || '').trim();
-      if (!okRoom || !/^\w{1,20}$/.test(rid)) res = { ok: false, error: 'Không có phòng này trong Khung giờ & phòng Mentor.' };
-      else if (p.clear === '1') { K.xoa('ROOM_' + rid); D.remove('mq_rooms'); res.room = { id: rid, set: false }; }
-      else if (num.length < 9 || num.length > 12) res = { ok: false, error: 'Số phòng họp (Meeting ID) phải có 9–12 chữ số.' };
-      else if (url && !/^https:\/\/([\w-]+\.)*zoom\.us\//.test(url)) res = { ok: false, error: 'Link mời phải là link zoom.us.' };
-      else {
-        K.dat('ROOM_' + rid, [num, pw, url].join('|'));
-        D.remove('mq_rooms');
-        /* Kiểm phòng có thuộc tài khoản Zoom của trung tâm không (cần app Server-to-Server): khác tài khoản thì không vào được vai chủ trì */
-        var acct = '', tk = ''; try { tk = await mqApiToken(); } catch (e) { tk = ''; }
-        if (tk) { try { var mr = await goi('https://api.zoom.us/v2/meetings/' + num, { headers: { Authorization: 'Bearer ' + tk }, muteHttpExceptions: true }); acct = mr.getResponseCode() === 200 ? 'ok' : 'other'; if (acct === 'ok') { var mj = JSON.parse(mr.getContentText()); res.topic = String(mj.topic || '').slice(0, 60); } } catch (e) { acct = ''; } }
-        res.room = { id: rid, set: true, acct: acct };
-      }
+    } else if ((act === 'roomset' || act === 'zoomset') && !coKhoaDl()) { res = { ok: false, error: 'Máy chủ thiếu khóa mã hóa dữ liệu (DATA_KEY) nên chưa lưu được. Báo người kỹ thuật.' };
+    } else if (act === 'roomset') { /* Nối, đổi, gỡ phòng Zoom từ admin (lưu ROOM_<mã>: số phòng|mật mã|link) */
+      var rid = String(p.room || ''), rr = p.clear === '1' ? await mqZoomGo(rid, S, C) : await mqZoomSet({ rooms: JSON.stringify([{ id: rid, num: p.num, pw: p.pw, url: p.url }]) }, S, C);
+      if (!rr.ok) res = rr; else { res.room = rr.rooms[0]; if (rr.rooms[0].topic) res.topic = rr.rooms[0].topic; }
+    } else if (act === 'zoomset') { /* Đổi tài khoản Zoom (khóa và phòng, ghi một lượt) hoặc quay về bộ trước (undo=1) */
+      var zs = p.undo === '1' ? await mqZoomLui(S, C, +p.at || 0) : await mqZoomSet(p, S, C);
+      if (!zs.ok) res = zs; else res.zset = zs; /* tình trạng mới: admin hỏi lại bằng zoomget, không gọi Zoom thêm trong lúc giữ khóa */
     } else if (act === 'host') { /* Mentor mở phòng Zoom vai chủ trì ngay trong trang Điều hành Mentor: vé role 1 + ZAK của chủ phòng */
       var h0 = mqRooms(C).some(function (r) { return r.id === p.room; }) && !(who.open && (S.live[p.room] || {}).tid !== tid) ? mqZoom(p.room, 0) : null;
       if (who.open && (S.live[p.room] || {}).tid !== tid) res = { ok: false, error: 'Bạn chỉ mở được phòng mình đang trực.' };
@@ -613,6 +606,128 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
     c.put(k, out, out === 'off' ? 21600 : 60);
     return out;
   }
+  /* ---------- Cấu hình Zoom trong admin (30/12/2026, anh: "đổi phương án cấu hình lên admin") ----------
+     Bản này: khóa mã hóa ở mentor_rooms.zoom_keys (dòng '*', kho-mentor.ts), chưa đổi trong admin lần nào thì dùng biến môi trường. Trả về admin: có hay chưa, 4 ký tự cuối của mã ứng dụng, Zoom có nhận không. KHÔNG BAO GIỜ trả Secret, mật mã phòng, không ghi khóa vào nhật ký.
+     Mọi lần đổi kiểm xong hết mới ghi, ghi một lượt, bộ cũ cất ở ZOOM_OLD để quay về. Chép từ scripts/apps-script/mentor.gs, sửa một bên thì sửa bên kia */
+  var MQ_ZK = ['ZOOM_SDK_KEY', 'ZOOM_SDK_SECRET', 'ZOOM_API_ACCOUNT', 'ZOOM_API_ID', 'ZOOM_API_SECRET'];
+  var MQ_ZBAN = 'Đang có Mentor trực hoặc học viên đang gặp Mentor. Đợi kết thúc ca rồi đổi, để không ai bị rớt khỏi phòng.';
+  async function mqZGoi(url, o) { try { var r = await goi(url, o), j = {}; try { j = JSON.parse(r.getContentText() || '{}') || {}; } catch (e) { j = {}; } return { code: r.getResponseCode(), j: j }; } catch (e) { return { code: 0, j: {} }; } }
+  function mqZBasic(id, sec) { return { method: 'post', headers: { Authorization: 'Basic ' + Buffer.from(id + ':' + sec).toString('base64') } }; }
+  /* Thử ba mã Server-to-Server: { tok, sc: các quyền } hoặc { why } (net: chưa gọi được Zoom, không phải mã sai) */
+  async function mqZToken(acc, id, sec) {
+    var r = await mqZGoi('https://zoom.us/oauth/token?grant_type=account_credentials&account_id=' + encodeURIComponent(acc), mqZBasic(id, sec));
+    if (r.code === 200 && r.j.access_token) return { tok: r.j.access_token, sc: String(r.j.scope || '') };
+    if (!r.code || r.code >= 500 || r.code === 429) return { net: 1, why: 'Chưa gọi được Zoom để kiểm tra. Thử lại sau ít phút.' };
+    return { why: 'Zoom không nhận Account ID, Client ID, Client Secret này. Chép lại cả ba ở app Server-to-Server OAuth và xem app đã bấm Kích hoạt chưa.' };
+  }
+  /* Thử Client ID, Client Secret của Meeting SDK bằng một mã đăng nhập giả: Zoom chê mã giả là cặp khóa đúng, chê khóa là khóa sai, trả lời khác là chưa rõ */
+  async function mqZSdk(key, sec) {
+    var r = await mqZGoi('https://zoom.us/oauth/token?grant_type=authorization_code&code=kiemtra&redirect_uri=' + encodeURIComponent('https://zoom.us'), mqZBasic(key, sec)), e = String(r.j.error || '');
+    return e === 'invalid_grant' ? 'ok' : e === 'invalid_client' ? 'bad' : '';
+  }
+  /* Quyền còn thiếu của app Server-to-Server (nhận cả tên quyền kiểu cũ). Zoom không trả danh sách quyền thì coi như không biết */
+  function mqZThieu(sc) {
+    var L = String(sc || '').split(/[\s,]+/).filter(String), co = function (re) { return L.some(function (x) { return re.test(x); }); };
+    if (!L.length) return [];
+    return [['meeting:read:meeting:admin', /^meeting:(read:meeting|read|write|master)(:admin|:master)?$/], ['user:read:zak:admin', /^user:(read:zak|read:token|read|write|master)(:admin|:master)?$/], ['meeting:update:meeting:admin', /^meeting:(update:meeting|write|master)(:admin|:master)?$/]]
+      .filter(function (x) { return !co(x[1]); }).map(function (x) { return x[0]; });
+  }
+  /* Cuộc họp có thuộc tài khoản trung tâm không: ok, other (Zoom nói không có), '' (chưa hỏi được) */
+  async function mqZHop(tok, num) {
+    if (!tok) return { acct: '' };
+    var r = await mqZGoi('https://api.zoom.us/v2/meetings/' + num, { headers: { Authorization: 'Bearer ' + tok } });
+    if (r.code !== 200) return { acct: r.code === 404 ? 'other' : '' };
+    return { acct: 'ok', topic: String(r.j.topic || '').slice(0, 60), host: String(r.j.host_email || '').slice(0, 120), pw: String(r.j.password || ''), url: String(r.j.join_url || '') };
+  }
+  function mqZDuoi(s) { return s ? '…' + String(s).slice(-4) : ''; }
+  function mqZCu() { try { return JSON.parse(K.doc('ZOOM_OLD') || 'null'); } catch (e) { return null; } }
+  async function mqZoomXem(C) {
+    var sk = K.doc('ZOOM_SDK_KEY'), ss = K.doc('ZOOM_SDK_SECRET'), acc = K.doc('ZOOM_API_ACCOUNT'), id = K.doc('ZOOM_API_ID'), sec = K.doc('ZOOM_API_SECRET'), t = acc && id && sec ? await mqZToken(acc, id, sec) : {}, cu = mqZCu();
+    return {
+      old: cu ? cu.at : 0, oldKey: !!cu && Object.keys(cu.v || {}).some(function (k) { return /^ZOOM_/.test(k); }),
+      sdk: { set: !!(sk && ss), id: mqZDuoi(sk), st: sk && ss ? await mqZSdk(sk, ss) : '' },
+      api: { set: !!(acc && id && sec), id: mqZDuoi(id), acc: mqZDuoi(acc), st: t.tok ? 'ok' : t.why && !t.net ? 'bad' : '', miss: t.tok ? mqZThieu(t.sc) : [] },
+      rooms: await Promise.all((C.rooms || []).filter(function (r) { return r && r.id; }).map(async function (r) {
+        var R = K.doc('ROOM_' + r.id).split('|'), num = String(R[0] || '').replace(/\D/g, ''), h = num ? await mqZHop(t.tok, num) : {};
+        return { id: r.id, name: r.name || r.id, on: r.on !== false, set: !!num, num: num, pw: !!R[1], pwOk: h.acct === 'ok' && h.pw ? h.pw === (R[1] || '') : null, acct: h.acct || '', topic: h.topic || '', host: h.host || '' };
+      }))
+    };
+  }
+  /* Phòng đang dùng: có Mentor trực, học viên đang gọi / đang gặp. rid trống: mọi phòng */
+  function mqZBan(S, C, rid) {
+    var R = rid ? [rid] : (C.rooms || []).map(function (r) { return r && r.id; });
+    return R.some(function (id) { return mqLiveOn(id, Date.now()); }) || S.list.some(function (e) { return (e.status === 'in' || e.status === 'call') && (!rid || e.room === rid); });
+  }
+  /* Ghi một lượt và cất bộ cũ. moi: { tên: giá trị, trống là bỏ } */
+  function mqZGhi(moi) {
+    var v = {}, bo = ['mq_ztok', 'mq_rooms'];
+    Object.keys(moi).forEach(function (k) { v[k] = K.doc(k); [v[k], moi[k]].forEach(function (x) { if (/^ROOM_/.test(k) && x) bo.push('mq_nowr2_' + String(x).split('|')[0].replace(/\D/g, '')); }); });
+    Object.keys(moi).forEach(function (k) { if (moi[k]) K.dat(k, moi[k]); else K.xoa(k); });
+    if (Object.keys(moi).some(function (k) { return String(moi[k] || '') !== String(v[k] || ''); })) K.dat('ZOOM_OLD', JSON.stringify({ at: Date.now(), v: v })); /* lưu lại y như cũ thì giữ bộ trước */
+    bo.forEach(function (k) { D.remove(k); });
+  }
+  async function mqZoomGo(rid, S, C) {
+    if (!(C.rooms || []).some(function (r) { return r && r.id === rid; })) return { ok: false, error: 'Không có phòng này trong Khung giờ & phòng Mentor.' };
+    if (mqZBan(S, C, rid)) return { ok: false, error: MQ_ZBAN };
+    if (S.list.some(function (e) { return e.status === 'wait' && e.want === rid; })) return { ok: false, error: 'Đang có học viên chờ đúng phòng này. Đợi hết người chờ rồi gỡ.' };
+    var m = {}; m['ROOM_' + rid] = ''; mqZGhi(m); return { ok: true, rooms: [{ id: rid, set: false }] };
+  }
+  async function mqZoomLui(S, C, at) {
+    var cu = mqZCu(); if (!cu || !cu.v) return { ok: false, error: 'Chưa có bộ cấu hình trước để quay về.' };
+    if (at && at !== cu.at) return { ok: false, error: 'Cấu hình Zoom vừa được đổi. Đóng hộp này, xem lại rồi hãy quay lại.' };
+    if (mqZBan(S, C, '')) return { ok: false, error: MQ_ZBAN };
+    if (S.list.some(function (e) { return e.status === 'wait' && e.want && ('ROOM_' + e.want) in cu.v && !cu.v['ROOM_' + e.want]; })) return { ok: false, error: 'Đang có học viên chờ đúng phòng sắp gỡ. Đợi hết người chờ rồi quay lại.' };
+    mqZGhi(cu.v); return { ok: true, rooms: [] };
+  }
+  /* p: sdkId + sdkSec (cả hai), apiAcc + apiId + apiSec (cả ba), rooms = [{ id, num, pw, url }]. Phần nào trống thì giữ nguyên */
+  async function mqZoomSet(p, S, C) {
+    var L = function (m) { return { ok: false, error: m }; }, g = function (k) { return String(p[k] || '').trim(); }, moi = {}, ra = [], du = function (a) { return a.every(String); }, co = function (a) { return a.some(String); };
+    var sdk = [g('sdkId'), g('sdkSec')], api = [g('apiAcc'), g('apiId'), g('apiSec')], RM = mqJson(p.rooms, 4000), KH = /^[\w.-]{8,120}$/;
+    RM = Array.isArray(RM) ? RM.filter(function (r) { return r && r.id; }) : [];
+    if (co(sdk) && !du(sdk)) return L('App Meeting SDK cần đủ Client ID và Client Secret.');
+    if (co(api) && !du(api)) return L('App Server-to-Server OAuth cần đủ Account ID, Client ID và Client Secret.');
+    if (!co(sdk) && !co(api) && !RM.length) return L('Chưa nhập gì để đổi.');
+    if (sdk.concat(api).some(function (x) { return x && !KH.test(x); })) return L('Khóa Zoom chỉ gồm chữ, số, không có dấu cách. Chép lại từ Zoom Marketplace.');
+    if (sdk[0] && sdk[0] === (api[1] || K.doc('ZOOM_API_ID')) || api[1] && api[1] === (sdk[0] || K.doc('ZOOM_SDK_KEY'))) return L('Hai app Zoom khác nhau nên Client ID phải khác nhau. Kiểm lại xem có chép nhầm app không.');
+    if (co(sdk) || co(api) ? mqZBan(S, C, '') : RM.some(function (r) { return mqZBan(S, C, String(r.id)); })) return L(MQ_ZBAN);
+    var accCu = K.doc('ZOOM_API_ACCOUNT'), doiTk = !!api[0] && !!accCu && api[0] !== accCu;
+    if (doiTk && !co(sdk)) return L('Account ID này là tài khoản Zoom khác, nên cần nhập cả khóa app Meeting SDK của tài khoản đó.');
+    var t = {};
+    if (co(api)) { t = await mqZToken(api[0], api[1], api[2]); if (!t.tok) return L(t.why); MQ_ZK.slice(2).forEach(function (k, i) { moi[k] = api[i]; }); }
+    else if (accCu && K.doc('ZOOM_API_ID') && K.doc('ZOOM_API_SECRET')) t = await mqZToken(accCu, K.doc('ZOOM_API_ID'), K.doc('ZOOM_API_SECRET'));
+    var sst = ''; if (co(sdk)) { sst = await mqZSdk(sdk[0], sdk[1]); /* Chỉ chặn khi khóa đang chạy qua được phép thử này; không thì phép thử chưa chắc đúng với loại app của trung tâm: vẫn lưu, báo chưa kiểm được */
+      if (sst === 'bad' && await mqZSdk(K.doc('ZOOM_SDK_KEY'), K.doc('ZOOM_SDK_SECRET')) === 'ok') return L('Zoom không nhận Client ID, Client Secret của app Meeting SDK. Chép lại ở mục App Credentials.'); moi.ZOOM_SDK_KEY = sdk[0]; moi.ZOOM_SDK_SECRET = sdk[1]; }
+    for (var i = 0; i < RM.length; i++) {
+      var f = RM[i], id = String(f.id), cho = (C.rooms || []).filter(function (r) { return r && r.id === id; })[0], ten = cho ? (cho.name || id) + ': ' : '';
+      if (!cho || !/^\w{1,20}$/.test(id)) return L('Không có phòng này trong Khung giờ & phòng Mentor.');
+      var cu = K.doc('ROOM_' + id).split('|'), num = String(f.num || '').replace(/\D/g, ''), pw = String(f.pw || '').trim(), url = String(f.url || '').trim();
+      if (num.length < 9 || num.length > 12) return L(ten + 'số phòng họp (Meeting ID) phải có 9 đến 12 chữ số.');
+      if (pw.length > 40 || /[|\s]/.test(pw)) return L(ten + 'mật mã không đúng dạng của Zoom.');
+      if (url && !/^https:\/\/([\w-]+\.)*zoom\.us\/[^\s|]*$/.test(url)) return L(ten + 'link mời phải là link zoom.us.');
+      var h = await mqZHop(t.tok, num), giu = String(cu[0] || '').replace(/\D/g, '') === num;
+      if (h.acct === 'other') return L(ten + 'Zoom không thấy cuộc họp này trong tài khoản của trung tâm. Kiểm lại số phòng, hoặc tạo phòng bằng tài khoản Zoom của trung tâm.');
+      if (pw && h.pw && pw !== h.pw) return L(ten + 'mật mã khác với mật mã đang đặt trên Zoom. Chép lại, hoặc để trống để máy chủ tự lấy.');
+      if (!pw) pw = h.pw || (giu ? cu[1] || '' : ''); /* để trống: lấy từ Zoom, không được thì giữ mật mã cũ của đúng phòng đó */
+      if (!pw && h.acct !== 'ok') return L(ten + 'nhập mật mã phòng (Passcode).');
+      if (/\|/.test(pw)) return L(ten + 'mật mã trên Zoom có dấu |, đổi mật mã khác rồi thử lại.');
+      if (!url) url = giu && cu[2] ? cu[2] : String(h.url || '').replace(/[|\s]/g, '');
+      moi['ROOM_' + id] = [num, pw, url].concat(giu && cu[3] ? [cu[3]] : []).join('|');
+      ra.push({ id: id, set: true, acct: h.acct, topic: h.topic || '' });
+    }
+    /* Hai phòng trùng một cuộc họp thì hai Mentor vào chung một phòng */
+    var so = {}, trung = ''; (C.rooms || []).forEach(function (r) { if (!r || !r.id) return; var k = 'ROOM_' + r.id, n = String(k in moi ? moi[k] : K.doc(k)).split('|')[0].replace(/\D/g, ''); if (n && so[n]) trung = so[n] + ' và ' + (r.name || r.id); if (n) so[n] = r.name || r.id; });
+    if (trung && RM.length) return L(trung + ' đang dùng chung một số phòng họp. Mỗi phòng cần một cuộc họp riêng.');
+    /* Đổi khóa: phòng giữ nguyên mà không thuộc tài khoản mới thì chưa ghi gì, để không có lúc khóa mới đi với phòng cũ */
+    if (co(api)) {
+      var le = [];
+      for (const r of C.rooms || []) {
+        if (!r || !r.id || 'ROOM_' + r.id in moi) continue;
+        var n = K.doc('ROOM_' + r.id).split('|')[0].replace(/\D/g, ''), k = n ? (await mqZHop(t.tok, n)).acct : 'ok'; if (k === 'other' || (doiTk && k !== 'ok')) le.push(r);
+      }
+      if (le.length) return L(le.map(function (r) { return r.name || r.id; }).join(', ') + ' chưa thuộc tài khoản Zoom này. Nhập phòng mới cho ' + (le.length > 1 ? 'các phòng đó' : 'phòng đó') + ' ở phần Phòng rồi lưu cùng lúc.'); }
+    mqZGhi(moi);
+    return { ok: true, rooms: ra, sdk: sst, miss: co(api) ? mqZThieu(t.sc) : [] };
+  }
   function mqZoomReady() { return !!(K.doc('ZOOM_SDK_KEY') && K.doc('ZOOM_SDK_SECRET')); }
   async function mqApiToken() {
     var acc = K.doc('ZOOM_API_ACCOUNT'), id = K.doc('ZOOM_API_ID'), sec = K.doc('ZOOM_API_SECRET');
@@ -660,7 +775,7 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
     }
     if (D1.size) await luu();
   }
-  return { truocZoom, mqHandle, mqStateQuick, mqWho, luu, D1 };
+  return { truocZoom, mqHandle, mqStateQuick, mqWho, mqZoomXem: () => mqZoomXem(mqCfg()), luu, D1 };
 }
 
 /* Ai đang gọi: { admin: true } hoặc { admin: false, t: Mentor, demo } hoặc null. Bài nộp (bai.ts) dùng chung */
@@ -668,8 +783,10 @@ export async function mentorAi(c: Db, p: P) { return (await mentorMay(c)).mqWho(
 
 export async function mentor(p: P): Promise<TraLoi> {
   if (MQ_ADM_ACT.test(p.action) && !laQuanTri(p.key) && !(await mentorAi(db, p))) return SAI_KHOA;
+  /* Xem cấu hình Zoom: hỏi Zoom vài lần nên không giữ khóa chung */
+  if (p.action === 'mentor_zoomget') { const M = await mentorMay(db); return (await M.mqWho(p)).admin ? { ok: true, zcf: await M.mqZoomXem() } : { ok: false, error: 'Chỉ quản trị xem được cấu hình Zoom.' }; }
   if (p.action === 'mentor_ping') { const M = await mentorMay(db), r = await M.mqHandle(p); if (M.D1.size) await M.luu(); return r; }
   if (p.action === 'mentor_state') { const M = await mentorMay(db), r = await M.mqStateQuick(p); if (r) { if (M.D1.size) await M.luu(); return r; } }
-  const zak = new Map(); if (process.env.ZOOM_API_ID) await (await mentorMay(db, zak)).truocZoom(p);
+  const zak = new Map(); await (await mentorMay(db, zak)).truocZoom(p);
   return giaoDich('mentor', async (c) => (await mentorMay(c, zak)).mqHandle(p));
 }
