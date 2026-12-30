@@ -103,7 +103,7 @@ export function input(key?: any, path?: any, v?: any, k?: any, label?: any, ten?
   if (k === 'img' && key === 'MENTOR_ROOM')
     return (
       <div className="qtr-cover flex flex-col gap-2 w-full qtr-cv-sq" data-sq="1">
-        <div className="qtr-cv-prev h-24 max-w-90 rounded-12 overflow-hidden border border-line bg-soft2 grid place-items-center text-mute text-13 [&_img]:w-full [&_img]:h-full [&_img]:object-cover">{s ? <img src={s} alt="Ảnh phòng hiện tại" /> : <span>Chưa có ảnh: hiện số phòng</span>}</div>
+        <div className="qtr-cv-prev h-24 max-w-90 rounded-12 overflow-hidden border border-line bg-soft2 grid place-items-center text-mute text-13 [&_img]:w-full [&_img]:h-full [&_img]:object-cover">{s ? <img src={s} alt="Ảnh phòng hiện tại" /> : <span>Chưa có ảnh: hiện chữ viết tắt tên Mentor</span>}</div>
         <div className="qtr-cv-ctl flex gap-2 flex-wrap items-center">
           <O className="qtr-in" {...d} value={s.startsWith('data:') ? '' : s} placeholder="Dán link ảnh (https://…)" spellCheck={false} />
           <label className="qtr-btn ghost sm">

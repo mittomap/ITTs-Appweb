@@ -218,7 +218,7 @@
     /* 15/12/2026 anh hạ mỗi lượt từ 15 xuống 5 phút, 30/12/2026 chốt 10 phút và giờ trực 18:00–20:00: bản đã lưu còn số mặc định cũ thì đổi theo */
     if (k === 'MENTOR_ROOM' && !mv && isO(v) && (+v.turnMins === 15 || +v.turnMins === 5)) { v.turnMins = def.turnMins; if (+v.warnMins === 2) v.warnMins = 1; if (+v.lastMins === 5) v.lastMins = def.lastMins; }
     if (k === 'MENTOR_ROOM' && isO(v) && isA(v.slots) && v.slots.map((s) => `${(s || {}).from}-${(s || {}).to}`).join() === '09:00-12:00,15:00-20:00') v.slots = clone(def.slots); /* nội dung đã lưu trước khi có máy chủ: dùng link mặc định */
-    if (k === 'MENTOR_ROOM' && isA(v.rooms) && isA(def.rooms)) v.rooms.forEach((r) => { if (isO(r) && r.img == null) { const d0 = def.rooms.find((x) => x.id === r.id); if (d0 && d0.img) r.img = d0.img; } }); /* ảnh góc thẻ phòng (16/12/2026): phòng đã lưu trước đó lấy ảnh mặc định */
+    if (k === 'MENTOR_ROOM' && isA(v.rooms) && isA(def.rooms)) v.rooms.forEach((r) => { if (isO(r) && r.img == null) { const d0 = def.rooms.find((x) => x.id === r.id); if (d0 && d0.img) r.img = d0.img; } }); /* ảnh Mentor khi tắt camera (16/12/2026): phòng đã lưu trước đó lấy ảnh mặc định */
     /* 16/12/2026 anh chốt: phía học viên không nhắc Zoom, không dùng từ của nhân sự (giờ trực, ca trực). Chữ đã lưu còn các từ này mà chữ mặc định đã bỏ thì lấy chữ mặc định */
     { const OLDW = /Zoom|giờ trực|ca trực|Ca trực|đang trực|Mentor trực|hết ca|lịch trực/; const fixW = (o, d) => { if (isO(o) && isO(d)) Object.keys(d).forEach((r) => { if (typeof o[r] === 'string' && typeof d[r] === 'string' && OLDW.test(o[r]) && !OLDW.test(d[r])) o[r] = d[r]; }); };
       if (k === 'MENTOR_ROOM' && !mv && isO(def)) { fixW(v, def); fixW(v.text, def.text); } }

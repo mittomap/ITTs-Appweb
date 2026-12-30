@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu a68ac4a974ae28bc */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 91aa00c26403a622 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -397,7 +397,7 @@
       ] });
     if (k === "img" && key === "MENTOR_ROOM")
       return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "qtr-cover flex flex-col gap-2 w-full qtr-cv-sq", "data-sq": "1", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "qtr-cv-prev h-24 max-w-90 rounded-12 overflow-hidden border border-line bg-soft2 grid place-items-center text-mute text-13 [&_img]:w-full [&_img]:h-full [&_img]:object-cover", children: s ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("img", { src: s, alt: "Ảnh phòng hiện tại" }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: "Chưa có ảnh: hiện số phòng" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "qtr-cv-prev h-24 max-w-90 rounded-12 overflow-hidden border border-line bg-soft2 grid place-items-center text-mute text-13 [&_img]:w-full [&_img]:h-full [&_img]:object-cover", children: s ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("img", { src: s, alt: "Ảnh phòng hiện tại" }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: "Chưa có ảnh: hiện chữ viết tắt tên Mentor" }) }),
         /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "qtr-cv-ctl flex gap-2 flex-wrap items-center", children: [
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(O, { className: "qtr-in", ...d, value: s.startsWith("data:") ? "" : s, placeholder: "Dán link ảnh (https://…)", spellCheck: false }),
           /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { className: "qtr-btn ghost sm", children: [

@@ -112,6 +112,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
     {
       await p.goto('about:blank'); await p.goto(BASE + '#/'); await p.evaluate(() => { localStorage.setItem('itts-mq-force', 'open'); localStorage.removeItem('itts-mentor-q'); localStorage.setItem('itts-mq-consent', JSON.stringify({ at: Date.now(), v: 2 })); });
       await p.goto(BASE + '#/hoi-mentor'); await p.waitForTimeout(500);
+      check(await p.locator('.mq-rooms .mq-rc').count() && !(await p.locator('.mq-rooms .mq-rc img').count()), `${vp.width}px Hỏi Mentor: thẻ phòng không có ảnh nhân vật (anh bỏ 30/12/2026)`);
       const go = await p.locator('.mq-rc-go').count();
       if (go) { await p.locator('.mq-rc-go').first().click(); await p.waitForTimeout(600); if (await p.locator('.dlg-back [data-dlg="1"]').count()) { await p.click('.dlg-back [data-dlg="1"]'); await p.waitForTimeout(400); } }
       const inQ = await p.locator('.mq-mywait [data-mq-ahead]').count();

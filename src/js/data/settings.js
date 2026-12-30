@@ -681,7 +681,7 @@
     days: [1, 2, 3, 4, 5, 6, 0],
     rooms: [
       /* Mỗi phòng một Mentor. Phòng mở khi có Mentor bấm Bắt đầu ca trực ở admin › Điều hành buổi (trong hay ngoài khung giờ đều được) */
-      /* img: ảnh minh họa góc phải thẻ phòng (Mentor đeo tai nghe), xám khi chưa có Mentor trực; thay bằng ảnh thật của Mentor ở admin */
+      /* img: ảnh thay Mentor trong phòng gọi video khi Mentor tắt camera; thay bằng ảnh thật ở admin. Thẻ phòng ở trang Hỏi Mentor không hiện ảnh này (anh bỏ 30/12/2026) */
       { id: 'p1', name: 'Phòng 1', on: true, img: 'assets/mentor/mentor-1.png' },
       { id: 'p2', name: 'Phòng 2', on: true, img: 'assets/mentor/mentor-2.png' }
     ],

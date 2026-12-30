@@ -184,7 +184,7 @@ Anh mở Quản trị web ở tab thường không thấy nút Đăng nhập, tr
 
 ## 16. Nhãn cạnh ảnh nổi: chừa chỗ bằng độ rộng, không bằng đệm (16/12/2026)
 
-- Lỗi gặp: thẻ phòng ở Hỏi Mentor có ảnh Mentor nổi góc phải; nhãn "Đang gặp học viên khác · còn 4 phút" bị đặt thêm đệm phải 104px ngay trong viên nhãn, chữ không xuống dòng nên bị cắt thành "còn 4 phú" (cả máy tính lẫn điện thoại).
+- Lỗi gặp (ảnh này đã bỏ 30/12/2026, quy tắc vẫn giữ): thẻ phòng ở Hỏi Mentor có ảnh Mentor nổi góc phải; nhãn "Đang gặp học viên khác · còn 4 phút" bị đặt thêm đệm phải 104px ngay trong viên nhãn, chữ không xuống dòng nên bị cắt thành "còn 4 phú" (cả máy tính lẫn điện thoại).
 - Quy tắc: muốn nhãn (`.tag`) tránh ảnh hay nút nổi thì giới hạn `max-width` của nhãn, cho chữ xuống dòng (`white-space:normal`). Không cộng đệm chừa chỗ vào chính viên nhãn: đệm chỉ dùng cho khối chứa (dòng tên, đoạn chữ).
 - Đã rà: các nhãn trong thẻ phòng (đang trống, đang gọi, đang gặp, tạm nghỉ, đến lượt bạn), trang Hỏi Mentor (1280px và 390px) và Cổng Mentor (Tổng quan, Điều hành buổi, Học viên đã gặp, Báo sự cố, 1280px) bằng lượt kiểm tự động "chữ tràn khỏi khung": không còn chỗ nào tràn. Admin và Cổng Mentor không có nhãn nào đặt cạnh ảnh nổi. Các chữ cố ý cắt bằng dấu "…" (tên học viên dài ở Điều hành buổi) giữ nguyên.
 
