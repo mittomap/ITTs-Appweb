@@ -1,6 +1,7 @@
 import { A, type CauThi, type DeThi, type DongHoLam } from '../nen/app';
 import { May, dongHoiNop } from '../nen/may';
 import type { LuotNoi } from '../luyen-tap/may';
+import { hetDoan, nhoCho, type NgheDo } from './nghe-do';
 
 /* Máy làm một đề thi thử VSTEP bậc 3-5: Nghe → Đọc → Viết → Nói, đồng hồ từng phần, nghe một lần, nộp phần nào khóa phần đó, tự nộp khi hết giờ.
    Bài đang làm nằm ở localStorage "itts-mock-<mã đề>" (A.mockDraft) nên tải lại trang vẫn còn */
@@ -13,6 +14,7 @@ export type BaiThiVstep = {
   pL: Record<number, number>;
   pR: Record<number, number>;
   played: Record<string, 1>;
+  cut?: NgheDo; /* đoạn nghe dở: giây đã nghe tới */
   texts: string[];
   tab: number;
   st: number; /* câu Nói đang làm */
@@ -311,25 +313,34 @@ export class MayVstep extends May {
       L = this.T.L!;
     return A.qt.scriptOf(p === 'p1' ? this.LI.find((q) => q.g === g)! : (p === 'p2' ? L.p2 : L.p3)[+i]);
   }
+  /* Đoạn nghe dở (tải lại trang, rời trang, mất mạng giữa chừng): bấm là nghe tiếp */
+  ngheDo(g: string) {
+    return !this.daNop && this.dangNghe !== g && !!this.D.cut && g in this.D.cut;
+  }
   phat(g: string) {
-    const { D } = this;
+    const { D } = this,
+      tu = this.ngheDo(g) ? D.cut![g] : null;
     if (this.dangNghe === g) {
       A.tts.stop();
       this.dangNghe = null;
-    } else if (!D.played[g] || this.daNop) {
+    } else if (!D.played[g] || tu != null || this.daNop) {
       A.tts.stop();
+      const thi = !this.daNop,
+        cut = (D.cut = D.cut || {});
       const xong = () => {
         this.dangNghe = null;
-        /* file không mở được: trả lại lượt nghe */
-        if (A.tts.failed && !this.daNop) {
-          delete D.played[g];
+        if (thi) {
+          if (hetDoan(cut, g, !!A.tts.failed)) delete D.played[g];
           this.luu();
         }
         this.ve();
       };
       if (A.tts.play(this.loi(g), xong, A.tts.EXAM)) {
         this.dangNghe = g;
-        D.played[g] = 1;
+        if (thi) {
+          D.played[g] = 1;
+          nhoCho(cut, g, tu, () => this.dangNghe === g, this.luu);
+        }
         this.luu();
       } else A.toast('Trình duyệt này chưa hỗ trợ đọc to.');
     }

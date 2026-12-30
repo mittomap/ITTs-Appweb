@@ -52,6 +52,7 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | `rl.js` | Bài Đọc / Nghe dùng chung (đoạn liên quan, đánh dấu, `soi` biết câu đang đọc, đo `--rl-top`, `--ghim`) |
 | `ThanhGhim` (`next/man/nen/thanh-ghim.tsx`) | Thanh phần thi, số câu đứng yên ở Thi thử, Luyện tập; docs/10 mục 26, 42; kiểm `scripts/ghim-test.js` |
 | `KhungDe` (`next/man/nen/khung-de.tsx`), class `kd-` ở `app.css` | Khung màn làm đề Thi thử, Luyện tập: cột trái `CotThi`, `CotLuyen`, chân thẻ `ChanDe`, bảng nghe `BangNghe`, bảng nói `BangNoi`, ô viết `OViet`; docs/10 mục 70; kiểm `scripts/khung-de-test.js` |
+| `nhoCho`, `hetDoan` (`next/man/thi-thu/nghe-do.ts`), `D.cut` trong nháp bài thi | Đoạn nghe dở: giây đã nghe tới, để nghe tiếp mà không thêm lượt; kiểm `scripts/nghe-do-test.js` |
 | `cuon.js` | Khung cuộn, cột đứng yên cao hơn màn hình: dấu báo còn chữ, giữ chỗ đang đọc (dùng chung app, admin) |
 | `pace.js`, `timing.js`, `examclock.js` | Đo nhịp học, nhận xét thời gian, đồng hồ thi chống gian lận |
 | `sessionsload.js` | Tải sau các gói `dist/hoc`, `sau`, `de`, `bai-<khóa>` (docs/03 mục 3) |

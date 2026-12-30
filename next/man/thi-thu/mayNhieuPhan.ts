@@ -1,5 +1,6 @@
 import { A, type CauPhan, type CauQT, type DeThi, type DongHoLam, type LamQT, type PhanThi } from '../nen/app';
 import { May, dongHoiNop } from '../nen/may';
+import { hetDoan, nhoCho } from './nghe-do';
 
 /* Máy làm một đề nhiều phần: A2 (Đọc → Nghe → Viết), APTIS (Core → Đọc → Nghe → Viết → Nói), TOEIC (Nghe → Đọc).
    Đánh số câu, chấm, tự phát câu kế: A.mockBuild (views/mock-a2.js), A.mockSets (views/mock-sets.js) */
@@ -329,8 +330,7 @@ export class MayNhieuPhan extends May {
     const xong = () => {
       this.dangNghe = null;
       const hong = A.tts.failed;
-      if (hong && D.played[g] > 0 && nua == null) D.played[g]--;
-      if (!hong || nua == null) delete cut[g];
+      if (hetDoan(cut, g, !!hong) && D.played[g] > 0) D.played[g]--;
       this.luu();
       this.ve();
       if (hong || !this.dangThi(at)) return;
@@ -348,17 +348,7 @@ export class MayNhieuPhan extends May {
     if (!A.tts.play(this.loi(g), xong, A.tts.EXAM)) return A.toast('Trình duyệt này chưa hỗ trợ đọc to.');
     this.dangNghe = g;
     if (nua == null) D.played[g] = (D.played[g] || 0) + 1;
-    /* File nghe đang chạy mà tải lại trang, rời trang: nhớ đang nghe tới đâu để nghe tiếp, không mất lượt */
-    const el = A.tts._a;
-    if (el && !this.daNop) {
-      cut[g] = nua || 0;
-      if (nua) el.currentTime = nua;
-      el.ontimeupdate = () => {
-        if (this.dangNghe !== g || !(g in cut) || el.currentTime - cut[g] <= 0.5) return;
-        cut[g] = Math.floor(el.currentTime * 10) / 10;
-        this.luu();
-      };
-    }
+    if (!this.daNop) nhoCho(cut, g, nua, () => this.dangNghe === g, this.luu);
     this.luu();
   }
   private dangThi(at: number) {
