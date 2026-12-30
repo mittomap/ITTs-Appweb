@@ -2,7 +2,7 @@ import { khoXuat } from './kho';
 import { Fragment } from 'react';
 import { Html } from '../nen/html';
 import { crumbHtml, descHtml, lyDoLai, nutLai, qtrBusy } from './chung';
-import { nav } from './khung';
+import { mau, nav } from './khung';
 import { quick, table } from './o-nhap';
 import { A, Chon, chuoi, css, Muc, O, Qt, rong } from './nen';
 
@@ -598,7 +598,7 @@ export function dash() {
         <h2>Đi nhanh tới</h2>
         <div className="qtr-quick grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4.5 mt-3 [&_h3]:text-[13.5px] [&_h3]:text-mute">
           <div>
-            <h3>
+            <h3 style={mau('dash')}>
               <Html h={Qt.IC.edit} />
               {' Việc hay gặp'}
             </h3>
@@ -612,7 +612,7 @@ export function dash() {
             .filter((g?: any) => !g.hidden)
             .map((g: any, iK: number) => (
               <div key={iK}>
-                <h3>
+                <h3 style={mau(g.ic)}>
                   <Html h={Qt.IC[g.ic]} /> {g.g}
                 </h3>
                 {g.items.filter(Qt.shown).map((s: any, iK: number) => (

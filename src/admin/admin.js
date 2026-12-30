@@ -892,7 +892,7 @@
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('#qtr-content')) goDo = true; }, true);
   const ban = () => goDo || dirtyKeys().length || q || document.querySelector('dialog[open],.dlg,[role=dialog]') || (window.ITTS_KHO && window.ITTS_KHO.nhap && window.ITTS_KHO.nhap().length) || (PORTAL && A.mq && A.qtr.mpMyLive && A.qtr.mpMyLive());
   const banMoi = () => { if (!BAN || EMBED || !window.fetch || Date.now() - hoiLuc < 6e4) return; hoiLuc = Date.now();
-    fetch('version.json?t=' + hoiLuc, { cache: 'no-store' }).then((r) => r.json()).then((j) => { const v = String((j && j.v) || ''), k = 'itts-qt-ban-' + v; if (!v || v === BAN || ban() || sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); location.replace(location.pathname + '?r=' + Date.now() + location.hash); }).catch(() => { /* mất mạng: lần sau hỏi lại */ }); };
+    fetch('version.json?t=' + hoiLuc, { cache: 'no-store' }).then((r) => r.json()).then((j) => { const v = String((j && j.v) || ''), k = 'itts-qt-ban-' + v; if (!v || v === BAN || ban() || sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); location.replace(location.pathname + '?r=' + Date.now() + new URL(location.href).hash /* giữ nguyên địa chỉ đang mở */); }).catch(() => { /* mất mạng: lần sau hỏi lại */ }); };
   window.addEventListener('hashchange', () => { goDo = false; banMoi(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) banMoi(); });
   setTimeout(banMoi, 1500);
