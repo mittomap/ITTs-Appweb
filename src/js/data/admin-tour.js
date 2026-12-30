@@ -111,7 +111,7 @@
 
     /* Tour, mẹo, hướng dẫn quản trị */
     S('tourcfg', 'ed-row', 'Các bước hướng dẫn', 'Mỗi dòng là một bước, gồm trang, chỗ chỉ vào, tiêu đề và lời. Bạn tắt Đang dùng để ẩn bước, bấm mũi tên để đổi thứ tự. Lời nên dài 1–2 câu.', 'hi'),
-    S('tourcfg', 'tabs', 'Các thẻ', 'Mục này có hai thẻ là Trang quản trị và Cổng Mentor. Tour học viên nằm ở nhóm Hướng dẫn học viên. Bạn cũng sửa được chữ của Sổ tay bằng ảnh và Hướng dẫn sử dụng ở thẻ sửa của từng trang.', 'think'),
+    S('tourcfg', 'tabs', 'Các thẻ', 'Mục này có hai thẻ là Trang quản trị và Cổng Mentor. Tour học viên nằm ở nhóm Hướng dẫn học viên. Các việc ở trang Hướng dẫn sử dụng thì sửa ở thẻ Sửa sổ tay công việc của trang đó.', 'think'),
     S('tourcfg', 'ed-status', 'Xem thử ngay', 'Các nút Xem thử chạy hướng dẫn của trang đó như với người mới. Khi bạn sửa lời, người đã xem không phải xem lại. Khi bạn thêm bước ở chỗ mới, họ chỉ thấy bước mới.', 'think'),
 
     /* Bài học viên nộp */
@@ -241,7 +241,6 @@
     center: { name: 'Giữa màn hình (không chỉ vào đâu)' },
     custom: { name: 'Chỗ cụ thể trên trang (theo ô Bộ chọn, giữ nguyên)' },
     'm-guide': { name: 'Menu: Hướng dẫn sử dụng', side: 'right' },
-    'm-sotay': { name: 'Menu: Sổ tay bằng ảnh', side: 'right' },
     'gd-start': { name: 'Hướng dẫn sử dụng: nút xem lại tour' },
     'gd-limits': { name: 'Hướng dẫn sử dụng: Giới hạn hiện tại' },
     'gd-tasks': { name: 'Hướng dẫn sử dụng: danh sách việc' },
@@ -349,7 +348,7 @@
     course: { name: 'Một khóa học', re: /^#\/khoa-hoc\/[^/]+(\/de)?$/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1ft') },
     modhub: { name: 'Module (danh sách module)', re: R('module'), go: () => '#/module' },
     mtiss: { name: 'Sự cố Mentor báo', re: R('su-co-mentor'), go: () => '#/su-co-mentor' },
-    tourcfg: { name: 'Sửa tour, mẹo, hướng dẫn', re: /^#\/(tour-huong-dan|meo-lan-dau|huong-dan-quan-tri|so-tay-cong-viec|noi-dung-so-tay)$/, go: () => '#/huong-dan-quan-tri' },
+    tourcfg: { name: 'Sửa tour, mẹo, hướng dẫn', re: /^#\/(tour-huong-dan|meo-lan-dau|huong-dan-quan-tri|so-tay-cong-viec)$/, go: () => '#/huong-dan-quan-tri' },
     reports: { name: 'Phản ánh của học viên', re: R('phan-anh'), go: () => '#/phan-anh' },
     baitap: { name: 'Bài học viên nộp', re: R('bai-nop'), go: () => '#/bai-nop' },
     consults: { name: 'Yêu cầu tư vấn', re: R('yeu-cau-tu-van'), go: () => '#/yeu-cau-tu-van' },

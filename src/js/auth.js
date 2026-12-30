@@ -27,7 +27,7 @@
   const hash = (s) => { let h = 5381; for (const ch of String(s)) h = ((h << 5) + h + ch.charCodeAt(0)) | 0; return (h >>> 0).toString(36); };
   const find = (id) => BUILTIN[id] || accounts().find((a) => a.id === id) || null;
 
-  /* Trình duyệt tự động (Playwright: smoke test, chụp Sổ tay, web giới thiệu chụp ảnh app) chưa chọn phiên thì vào sẵn admin (học viên mẫu + nút Quản trị; web giới thiệu ẩn nút này khi chụp),
+  /* Trình duyệt tự động (Playwright: smoke test, web giới thiệu chụp ảnh app) chưa chọn phiên thì vào sẵn admin (học viên mẫu + nút Quản trị; web giới thiệu ẩn nút này khi chụp),
      để các kịch bản cũ vẫn thấy học viên mẫu. Muốn thử như khách: đặt sessionStorage 'itts-login' = '' trước khi mở trang. */
   /* Phiên demo chỉ sống trong một tab. 'itts-demo-tab' = 'hoi' (vừa đăng nhập, chưa chọn khóa) | 'xong'; không có = phiên cũ từ trước ngày đổi luật, phải đăng nhập lại.
      Trình duyệt mở lại tab vừa đóng thì trả lại cả sessionStorage, nên còn so giờ: tải lại trang thì trang mới bắt đầu tải TRƯỚC khi trang cũ rời đi, mở lại tab thì sau đó một lúc */

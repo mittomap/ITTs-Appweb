@@ -12,7 +12,7 @@ const WHO = {
 };
 let fail = 0; const say = (ok, t) => { if (!ok) fail++; if (!ok || !/^·/.test(t)) console.log((ok ? 'OK  ' : 'LỖI ') + t); return ok; };
 /* Mỗi khuôn đường dẫn chỉ đi một lần (buoi-1 và buoi-2 là một) */
-const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').replace(/(don-hang|so-tay|huong-dan|dang-cau|tong-hop|danh-hieu)\/.*/, '$1/*').replace(/tu-vung\/(?!so-tay).+/, 'tu-vung/*');
+const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').replace(/(don-hang|dang-cau|tong-hop|danh-hieu)\/.*/, '$1/*').replace(/tu-vung\/(?!so-tay).+/, 'tu-vung/*');
 
 (async () => {
   const b = await chromium.launch();

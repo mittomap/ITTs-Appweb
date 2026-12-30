@@ -100,7 +100,6 @@ Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src
 | `man/nen/Khung.tsx` | Khung app: menu trái, thanh trên, thanh dùng thử, thanh tab, chỗ đặt màn (`#view`, `#full`). `app.js` gọi `A.khung(ô, màn, địa chỉ, sang màn mới?)`; mục nào hiện trên menu, nhánh có mục con (Luyện tập, Module khác) tính ở `A.menuCua` (`app.js`). Gói React chưa tới thì `app.js` vẽ `khungCho`: menu bấm được, chưa có cụm nút bên phải |
 | `man/nen/TheChan.tsx`, `KhongThay.tsx`, `man/bai-hoc/ChuaMo.tsx` | Thẻ mời đăng nhập, đề đang khóa; không tìm thấy; bài đang khóa, bài đang soạn |
 | `man/tai-tro/*` | [afi] Trang nhập mã, nhận voucher |
-| `man/so-tay/SoTay.tsx` | Sổ tay hướng dẫn |
 | `man/module/*.tsx` | 7 màn Module khác |
 | `man/thi/*.tsx` | Đăng ký thi: danh sách, một đăng ký, biểu mẫu 3 bước. Dữ liệu, ngày tuần, máy chủ ở `A.thi` (`src/js/views/examreg.js`, admin dùng chung) |
 | `man/nen/duong.tsx` | Đường bài học: đường to, đường nhỏ, bậc thang. Khung thông tin bài vẫn ở `src/js/duong-buoi.js` |
@@ -121,7 +120,7 @@ Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src
 | `man/mentor/*` | Luật hàng chờ Hỏi Mentor, hộp hỏi, Điều hành buổi (TypeScript, không vẽ màn): gói thành `mentorq.js`, `views/mentor.js`, `mentor-qt.js`. Từng file: `hoi-mentor.md` mục Mã hàng chờ |
 | `man/quan-tri/*` | Trang quản trị và Cổng Mentor, gói riêng `src/admin/man-qt.js` (đầu vào `index.ts`), xem mục **Màn quản trị** bên dưới |
 
-**Đã chuyển (24/12/2026):** Module khác, Bộ sưu tập từ vựng, Sổ tay từ vựng, Luyện gõ nhanh và Nghe chép, Nhìn tranh, Shadowing, Câu mẫu Writing, Đăng ký thi (3 màn), Tiến độ, Sổ câu sai, Hồ sơ, Lộ trình, Trang chủ, Khóa học, trang khóa, Luyện tập (danh sách, làm đề, đề Tổng hợp, Luyện nhanh, Sổ câu sai), Thi thử (danh sách, VSTEP, A2, APTIS, TOEIC), Tư vấn, kiểm tra đầu vào, màn khách (Trang chủ, Tư vấn, Học thử, Học phí), giỏ hàng, thanh toán, biên nhận, Bộ sưu tập danh hiệu, Tài liệu và bài thầy giao, Hỏi Mentor, màn học (mọi khóa, cả TOEIC và link câu mẫu), trang nhận voucher tài trợ, thẻ mời đăng nhập, đề đang khóa, bài đang khóa, bài đang soạn, không tìm thấy, khung app: **mọi màn học viên**. Sổ tay hướng dẫn đã nằm trong màn React nhưng ruột còn là chuỗi `A.gbHtml` vì admin dùng chung, viết lại cùng lúc với admin. Trang chủ khách đời cũ (`guestHome`) đã bỏ.
+**Đã chuyển (24/12/2026):** Module khác, Bộ sưu tập từ vựng, Sổ tay từ vựng, Luyện gõ nhanh và Nghe chép, Nhìn tranh, Shadowing, Câu mẫu Writing, Đăng ký thi (3 màn), Tiến độ, Sổ câu sai, Hồ sơ, Lộ trình, Trang chủ, Khóa học, trang khóa, Luyện tập (danh sách, làm đề, đề Tổng hợp, Luyện nhanh, Sổ câu sai), Thi thử (danh sách, VSTEP, A2, APTIS, TOEIC), Tư vấn, kiểm tra đầu vào, màn khách (Trang chủ, Tư vấn, Học thử, Học phí), giỏ hàng, thanh toán, biên nhận, Bộ sưu tập danh hiệu, Tài liệu và bài thầy giao, Hỏi Mentor, màn học (mọi khóa, cả TOEIC và link câu mẫu), trang nhận voucher tài trợ, thẻ mời đăng nhập, đề đang khóa, bài đang khóa, bài đang soạn, không tìm thấy, khung app: **mọi màn học viên**. Trang chủ khách đời cũ (`guestHome`) đã bỏ.
 
 Màn khách cần gói `react`: lúc gói đang tải thì giữ màn có sẵn trong `index.html` (`src/man-dau.json`), khách bấm sớm thì app bấm giúp khi vẽ xong; tải lỗi mới hiện nút Thử lại (`app.js` `render`, `sessionsload.js` `A.goiCan`).
 
@@ -375,7 +374,7 @@ Project Vercel của app nối với một repo riêng tư chép từ repo này.
 3. `npm run nhap-sheet -- <file>`: đếm lại từng bảng, lệch thì không ghi gì. Xuất Sheet thêm một lần rồi chạy với `--so-sanh`, làm **trước khi trỏ tên miền**: liệt kê dòng thiếu và dòng Sheet sửa sau lần xuất đầu. Giờ sửa chỉ so được ở tài khoản, đơn, đăng ký thi, bài nộp; các phần khác chỉ thấy dòng mới. Có lệch thì tạo database trống khác rồi nhập lại từ file mới nhất. `docMa` ở `/api/suc-khoe` phải là true.
 4. Nhập lại nội dung đã xuất bản nếu có; đặt lại mật khẩu quản trị, khóa Zoom ở biến môi trường (không có trong file).
 5. Trỏ tên miền. `appUrl` trong Quản trị web đổi sang địa chỉ mới; chạy đồng bộ web. Bản GitHub Pages đặt `MENTOR_ROOM.api` sang `<địa chỉ mới>/api/may-chu` để ai mở link cũ vẫn dùng chung dữ liệu.
-6. Bỏ bài khỏi mã nguồn (mục Kho bài). Sửa theo: ảnh Sổ tay trang Xuất bản (chữ đã tự đổi ở bản Next: `next/khach/chu-xuat-ban.js`); `scripts/tester-that.js`; trang gom link; QR; docs/03.
+6. Bỏ bài khỏi mã nguồn (mục Kho bài). Sửa theo: câu hướng dẫn trang Xuất bản (chữ đã tự đổi ở bản Next: `next/khach/chu-xuat-ban.js`); `scripts/tester-that.js`; trang gom link; QR; docs/03.
 
 Dữ liệu nằm riêng trong từng trình duyệt (học thử, nháp admin, yêu cầu tư vấn) không theo sang tên miền mới. Tài khoản tạo bằng số điện thoại thì theo.
 

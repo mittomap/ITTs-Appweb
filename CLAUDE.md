@@ -1,6 +1,6 @@
 # CLAUDE.md: repo APP (mittomap/itts-appweb)
 
-> **LUÔN GIỮ (anh, 22/12/2026): đổi một nơi thì mọi nơi liên quan đổi theo trong cùng đợt** (app, admin, Cổng Mentor, web, Quản trị web, video, tour, Sổ tay, trợ lý bé, docs, sơ đồ tri thức, trang gom link, voucher và QR). Tra bảng "Đổi cái này, phải xem những nơi này" ở đầu [docs/checklist-dong-bo.md](docs/checklist-dong-bo.md), chạy `node scripts/dong-bo-test.js --chat`. Còn sót thì chưa báo xong.
+> **LUÔN GIỮ (anh, 22/12/2026): đổi một nơi thì mọi nơi liên quan đổi theo trong cùng đợt** (app, admin, Cổng Mentor, web, Quản trị web, video, tour, trợ lý bé, docs, sơ đồ tri thức, trang gom link, voucher và QR). Tra bảng "Đổi cái này, phải xem những nơi này" ở đầu [docs/checklist-dong-bo.md](docs/checklist-dong-bo.md), chạy `node scripts/dong-bo-test.js --chat`. Còn sót thì chưa báo xong.
 
 > **GitHub không gửi mail cho anh (anh dặn 23/12/2026):** lượt chạy hỏng vẫn xanh, lỗi ghi ở commit. Đẩy xong, đợi lượt chạy xong rồi tự đọc: `node scripts/bao-loi.js xem`; có ✗ của mình thì sửa. Không hủy tay lượt chạy, không tạo issue, bình luận, không để workflow mới đỏ.
 
@@ -38,7 +38,7 @@
 ./scripts/build.sh                                       # sau mọi sửa trong src/ (cần Node; tự git add dist/, dựng lại trang html của bản tĩnh)
 python3 scripts/may-chu.py & node scripts/smoke-test.js # BẮT BUỘC trước khi đẩy (Playwright, cổng 8765)
 node scripts/so-do-test.js --doi                           # MỌI LẦN ĐẨY: bản đồ tri thức, bảng "đổi cái này" có theo kịp code không, file vừa đổi phải đọc lại dòng nào (dưới 2 giây)
-node scripts/dong-bo-test.js --chat                      # TRƯỚC KHI BÁO XONG: tour, link chết, tên gọi cũ, sơ đồ, ảnh Sổ tay cũ; kèm phía web khi repo web đặt cạnh (~30 giây); smoke-test tự gọi (không --chat)
+node scripts/dong-bo-test.js --chat                      # TRƯỚC KHI BÁO XONG: tour, link chết, tên gọi cũ, sơ đồ, ảnh cũ; kèm phía web khi repo web đặt cạnh (~30 giây); smoke-test tự gọi (không --chat)
 node scripts/logic-test.js                               # khi đụng điều hướng, nút, con số (tiến độ, hạn, giá): 8 loại học viên + admin + Mentor (~1 phút); smoke-test tự gọi
 node scripts/man-rong-test.js                            # khi đụng cỡ hiển thị, lề trang, thanh trên, bé nổi (util.js applyUiZoom, .content, .topbar; docs/10 mục 63) (~30 giây); smoke-test tự gọi
 node scripts/cuon-test.js                                # khi đụng khối đứng yên (sticky), khung cuộn, hộp thoại dài: 28 màn, 7 cỡ màn hình (~1 phút); smoke-test tự gọi
@@ -52,10 +52,10 @@ node scripts/dang-ky-thi-test.js                         # khi đụng Đăng k�
 node scripts/tieng-test.js                               # khi đụng chỗ chấm từng câu, tiếng báo đúng sai (tieng.js) (~30 giây)
 node scripts/doc-chon-test.js                            # khi đụng đọc đáp án khi bấm chọn (doc-chon.js), ô đáp án, dạng câu mới (~30 giây); smoke-test tự gọi
 node scripts/homework-test.js                            # khi đụng tài liệu, bài thầy giao (homework.js, bai.gs, mentor.gs) (~1 phút, máy chủ giả)
-node scripts/assist-test.js && node scripts/assist-ui-test.js && node scripts/assist-nut-test.js && node scripts/assist-mo-test.js   # khi đụng trợ lý bé (assist*.js, hoi.gs) hoặc giá, chặng, Sổ tay mà bé đọc (~2 phút); smoke-test tự gọi
+node scripts/assist-test.js && node scripts/assist-ui-test.js && node scripts/assist-nut-test.js && node scripts/assist-mo-test.js   # khi đụng trợ lý bé (assist*.js, hoi.gs) hoặc giá, chặng mà bé đọc (~2 phút); smoke-test tự gọi
 ./scripts/kiem-nhanh.sh                                  # chạy trọn bộ kiểm song song (~12 phút thay vì ~30), thay cho smoke-test.js; nhật ký /tmp/kiem/
 node scripts/bo-cuc-test.js                               # khi đụng bố cục, chỗ chọn, khối đầu trang (docs/14 mục 4); soi đủ mọi loại người dùng: bo-cuc.js; smoke-test tự gọi
-node scripts/can-doi-test.js                              # khi thêm khối, thẻ, cột, form: khối lệch trục, nhãn xa nút, thẻ rỗng ruột, trộn canh lề (docs/10 mục 66; ~1 phút); smoke-test tự gọi
+node scripts/can-doi-test.js                              # khi thêm khối, thẻ, đụng thẻ giá (chỉ thẻ giá: thêm the-gia), cột, form: khối lệch trục, nhãn xa nút, thẻ rỗng ruột, trộn canh lề (docs/10 mục 66; ~1 phút); smoke-test tự gọi
 node scripts/toc-do.js                                   # đo tốc độ như máy yếu, mạng 3G nhanh (~3 phút); chấm điểm 10 hạng mục theo docs/15-thang-cham.md
 node scripts/goi-test.js                                  # khi đụng gói tải trước, tải sau (chia-goi.js, sessionsload.js) hoặc thêm file JS (~2 phút); đo máy yếu, 3G: toc-do.js; smoke-test tự gọi
 node scripts/van-hanh-test.js                            # chuyện chạy đúng mà ngoài đời không ổn (docs/14): chặng bắt đầu, lời khuyên lộ trình, bán thật, ghi âm, lưu nháp; smoke-test tự gọi
@@ -67,7 +67,7 @@ node scripts/kem-giang-test.js                            # khi đụng màn h�
 node scripts/mot-cau-test.js                              # NGUYÊN TẮC CỨNG: màn học luôn một câu mỗi màn (docs/10 mục 57), quét mọi bài mọi khóa (~12 phút; chỉ một khóa: thêm mã khóa); smoke-test tự gọi
 node scripts/tailwind-test.js                            # khi đụng className, class="...", CSS: lớp Tailwind gõ sai, trùng tên lớp viết tay, CSS sinh ra còn mới (docs/17; ~1 giây); smoke-test tự gọi
 node scripts/lop-chung-test.js                           # khi thêm lớp CSS: tên trạng thái (.cur, .on, .ok) không mang kiểu bố cục đứng một mình (dưới 1 giây); smoke-test tự gọi
-node scripts/bo-tim-test.js                               # khi đụng content.js (mở nháp cũ), lời bé, tour, Sổ tay: không còn chữ, ô nào về tim, XP (~5 giây); smoke-test tự gọi
+node scripts/bo-tim-test.js                               # khi đụng content.js (mở nháp cũ), lời bé, tour: không còn chữ, ô nào về tim, XP (~5 giây); smoke-test tự gọi
 node scripts/so-cau-test.js                              # khi đụng cách đếm câu, đầu phần, màn xong phần, cột bài (docs/10 mục 60): số câu cộng lại phải khớp, mọi khóa (~1 phút); smoke-test tự gọi
 node scripts/meo-test.js                                 # khi đụng màn học (next/man/bai-hoc/), mẹo (lộ đáp án), Mini-test, đếm câu, nút Quay lại (dialog.js); smoke-test tự gọi
 node scripts/khuyen-nghi-test.js                         # khi đụng gợi ý tốc độ, số giờ ít nhất, câu chưa kịp (goal-calc.js: R.adv, A.goalSay): quét mọi tổ hợp, so app với web (~30 giây); smoke-test tự gọi
@@ -114,7 +114,7 @@ node scripts/olms/hien-thi-test.js                       # khi đụng bài đ�
 
 Bản Next.js (`next/`): sửa `scripts/apps-script/*.gs` thì sửa cả `next/lib/may-chu/`, kiểm bằng `cd next && npm run kiem` (cần Postgres trống; gồm `kiem-bang`, `kiem-api`, `kiem-bai`); đụng trình soạn, kho bài, dạng câu thì thêm `npm run kiem-10-bai`; thêm bảng, cột, trường JSON thì `npm run so-do` (sơ đồ `docs/so-do-database/`). Đụng công thức, chấm bài, giá, hạn, mã hóa thì `npm run kiem-don-vi` (~20 giây, `test/don-vi/`), đụng máy chủ thì `npm run kiem-tich-hop` (`test/tich-hop/`). Lệnh: docs/luong/next-postgres.md.
 
-Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.html`, `mentor.html`, `404.html`, các thư mục trang tĩnh (`luyen-tap/`, `admin/`...) do máy dựng, không vào git; `version.json`, `dist/`, `huong-dan/`, `src/js/data/guidebook-shots.js`, `src/man-dau.json`, `src/js/man-react.js`, `src/js/man-sau.js`, `src/js/react-nen.js`, `src/admin/man-qt.js`, `src/js/mentorq.js`, `src/js/views/mentor.js`, `src/admin/mentor-qt.js`, `src/css/tien-ich.css`, `src/admin/tien-ich-qt.css` (lớp Tailwind) (gói từ `next/man/`, các màn viết bằng React: docs/luong/next-postgres.md) là file SINH RA, không sửa tay.
+Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.html`, `mentor.html`, `404.html`, các thư mục trang tĩnh (`luyen-tap/`, `admin/`...) do máy dựng, không vào git; `version.json`, `dist/`, `src/man-dau.json`, `src/js/man-react.js`, `src/js/man-sau.js`, `src/js/react-nen.js`, `src/admin/man-qt.js`, `src/js/mentorq.js`, `src/js/views/mentor.js`, `src/admin/mentor-qt.js`, `src/css/tien-ich.css`, `src/admin/tien-ich-qt.css` (lớp Tailwind) (gói từ `next/man/`, các màn viết bằng React: docs/luong/next-postgres.md) là file SINH RA, không sửa tay.
 
 ## Đẩy code (bắt buộc, theo quy trình của anh)
 
@@ -124,7 +124,7 @@ Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.htm
 1. `git fetch origin main && git merge origin/main` ngay trước khi đẩy (nhiều thread song song). Xung đột ở `version.json`, `dist/`, `tien-ich.css`, `tien-ich-qt.css`: lấy bản nào cũng được; **`src/thu-tu-ma.json` (thứ tự nạp mã, thêm file .js thì thêm dòng ở đây): giữ đủ dòng của cả hai bên**; file html báo "deleted in main": chọn xóa (`git rm`). Rồi chạy lại `build.sh` (tự dừng nếu rơi file, tự gỡ html lỡ quay lại git).
 2. `build.sh` → `smoke-test.js` → commit → `git push origin HEAD:main` rồi `scripts/dua-len-pages.sh` (dựng html, ghi vào nhánh `claude/project-thread-hwxu91` mà GitHub Pages chạy; **không đẩy thẳng main sang nhánh này, không pull hay gộp nhánh này về main**; CI `ci.yml` cũng tự đưa sau khi smoke qua). **Dừng ở đây: không tự lên Vercel** (anh chốt 28/12/2026). Chỉ khi anh nói "đồng bộ" hoặc "deploy" mới chạy `scripts/day-ban-chep.sh <địa chỉ repo bản chép> --day`; repo này là bản gốc, bản chép là repo mà project Vercel của app đang nối, địa chỉ nằm ở bộ nhớ dự án, không ghi vào repo công khai. Không mở PR.
 3. Đăng artifact app `LSCkJMtjztdv6jK8soFxGh` (và artifact admin `3hkMLTCkHBXALd3whKPkYc` nếu đổi admin) từ bản đã gộp main. Danh sách file: docs/03 mục 5.
-4. Cùng lần đẩy: cập nhật docs/ (02 tính năng, 03 vận hành, 04 việc dev còn làm), tour (`src/js/tour.js`, `TOUR` trong settings), Sổ tay nếu đổi giao diện; **bản đồ tri thức theo `so-do-test.js --doi` (và docs/00, file này nếu đổi luồng, file chung)**.
+4. Cùng lần đẩy: cập nhật docs/ (02 tính năng, 03 vận hành, 04 việc dev còn làm), tour (`src/js/tour.js`, `TOUR` trong settings); **bản đồ tri thức theo `so-do-test.js --doi` (và docs/00, file này nếu đổi luồng, file chung)**.
 5. Đổi tính năng / giao diện học viên → kiểm web giới thiệu có phải sửa theo không (repo web đọc `index.html` đã build của app, ảnh chụp; docs/luong/lien-ket-web.md). Báo cáo có mục "Web giới thiệu" và danh sách file docs/ đã sửa.
 
 **Hiệu quả trước, tiết kiệm sau (anh dặn 22/12/2026):**

@@ -8,7 +8,7 @@
       (data-ng: r, l, lr; app.css), trượt tới cuối thì mất. Thêm khung trượt ngang mới thì ghi vào A.NGANG; ngat-dong-test.js báo chỗ sót. */
 (function () {
   const A = (window.App = window.App || {});
-  A.CUON = '.passage,.l-panel,.side,.gb-toc,.dlg-back .dlg,.q-body.has-side>*,.exam .dinh-tren,.ws-ctx-b,.sn-read,.qtr-side,.nt-body,.mqs-today,.transcript,.mk-soat,.kd-de,.kd-ben';
+  A.CUON = '.passage,.l-panel,.side,.dlg-back .dlg,.q-body.has-side>*,.exam .dinh-tren,.ws-ctx-b,.sn-read,.qtr-side,.nt-body,.mqs-today,.transcript,.mk-soat,.kd-de,.kd-ben';
   A.TREO = '.q-body.has-side>.ls-gi,.ls-kem>.rl-col-q,.co-sum,.gl-res,.gx-pcol,.gx-buyc';
   A.NGANG = '.filters,.table-wrap,.vt-table-wrap,.acc-table-wrap,.er-steps,.er-wsteps,.g-ccs,.gm-grid,.mk-steps,.mk-nav:not([data-sqfit]),.mk-tabs,.gx-picks,.gx-g4,.try-r2,.qtr-scroll,.qtr-tabs,.st-tbl,.st-top,.st-tabs';
   const CHU = '.passage,.dlg-back .dlg,.q-body.has-side>*,.exam .dinh-tren,.ws-ctx-b,.sn-read,.transcript,.kd-de';

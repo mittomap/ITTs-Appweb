@@ -26,7 +26,7 @@
 | **Trợ lý bé**, bấm bé để hỏi, Thư viện kiến thức trợ lý, câu chưa trả lời được, `hoi.gs` (giữ cả phản ánh lỗi nội dung) | `docs/luong/tro-ly-be.md` |
 | Trang quản trị app, trình soạn, nhập Word / Excel, nháp, xuất bản, sửa trực tiếp | `docs/luong/quan-tri.md` |
 | Đăng ký thi: học viên gửi thông tin và tuần muốn thi, admin tìm lịch, chốt lịch | `docs/luong/dang-ky-thi.md` |
-| Khung app, menu, URL, đăng nhập, Trang chủ người đã mua, Hồ sơ, Tiến độ, bé, tour, Sổ tay, danh hiệu, **màn hình rộng, cỡ hiển thị** (luật: docs/10 mục 63), build, test, CI, **tìm một file để ở đâu** | `docs/luong/nen-chung.md` |
+| Khung app, menu, URL, đăng nhập, Trang chủ người đã mua, Hồ sơ, Tiến độ, bé, tour, danh hiệu, **màn hình rộng, cỡ hiển thị** (luật: docs/10 mục 63), build, test, CI, **tìm một file để ở đâu** | `docs/luong/nen-chung.md` |
 | **Bản Next.js + PostgreSQL** (`next/`): màn viết bằng React (`next/man/`), máy chủ, database (tài khoản, dữ liệu học, đơn, Mentor), **kho bài tập, đề từng kỳ thi**, nâng cấp database, sơ đồ database (`docs/so-do-database/`), chuyển hẳn khỏi GitHub Pages và Google Sheet | `docs/luong/next-postgres.md` |
 | Web giới thiệu có phải sửa theo không | `docs/luong/lien-ket-web.md` |
 
@@ -81,7 +81,7 @@ Docs riêng của luồng ghi ở cuối file luồng.
 |---|---|
 | **Trước khi báo xong mọi việc** | **docs/checklist-dong-bo.md** (Danh sách việc kèm theo: đổi X → làm kèm Y → kiểm bằng Z, mẫu báo cáo; web, fanpage ở file cùng tên của repo web) |
 | Mọi việc giao diện (app, admin, Cổng Mentor) | docs/10 (nguyên tắc), docs/09 (cách audit, `float-audit.js`) |
-| Viết, sửa chữ (app, admin, tour, Sổ tay) | **docs/12 (cách viết câu chữ, bảng câu cũ / câu mới)**, docs/10 mục 19 (giọng văn) + `docs/giong-van.md` của repo web; xong chạy `cau-chu-test.js`, `chu-cu.js` |
+| Viết, sửa chữ (app, admin, tour) | **docs/12 (cách viết câu chữ, bảng câu cũ / câu mới)**, docs/10 mục 19 (giọng văn) + `docs/giong-van.md` của repo web; xong chạy `cau-chu-test.js`, `chu-cu.js` |
 | Làm ô "Soạn bài trước khi nói" (đặc tả cho dev OLMS) | docs/13-soan-bai-truoc-khi-noi.md |
 | Chấm điểm giao diện, trải nghiệm theo 10 hạng mục | docs/15-thang-cham.md (thang, cách chấm, bảng điểm từng vòng); đóng vai: `scripts/dong-vai.js`, docs/14 |
 | Đổi một nhóm việc (giá, Mentor, hạn học, tên gọi...) thì màn nào phải theo | bảng đầu docs/checklist-dong-bo.md; `NHOM` trong `scripts/dong-bo-chung.js`; kiểm `scripts/nhom-viec-test.js` |
@@ -101,7 +101,7 @@ Docs riêng của luồng ghi ở cuối file luồng.
 
 Giao diện viết bằng lớp Tailwind, luật và chỗ còn CSS viết tay: `docs/17-tailwind.md`. Tiền tố dưới đây cho lớp viết tay và tên làm móc.
 
-`qt-` dạng câu hỏi, `qtr-` trang quản trị và Cổng Mentor, `st-` trình soạn, `tour-` `tp-` tour, `gb-` sổ tay ảnh. Tên trạng thái (`cur`, `on`, `ok`, `sel`...) không đặt kiểu bố cục đứng một mình, hộp mới dùng tên có đuôi riêng (`.cur-box`), kiểm bằng `scripts/lop-chung-test.js`. Không dùng `ad-`, `ads`, `banner`. Chi tiết: `docs/luong/quan-tri.md`.
+`qt-` dạng câu hỏi, `qtr-` trang quản trị và Cổng Mentor, `st-` trình soạn, `tour-` `tp-` tour. Tên trạng thái (`cur`, `on`, `ok`, `sel`...) không đặt kiểu bố cục đứng một mình, hộp mới dùng tên có đuôi riêng (`.cur-box`), kiểm bằng `scripts/lop-chung-test.js`. Không dùng `ad-`, `ads`, `banner`. Chi tiết: `docs/luong/quan-tri.md`.
 
 ## 8. Liên kết app ↔ web giới thiệu
 

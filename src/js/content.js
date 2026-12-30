@@ -8,7 +8,7 @@
     'MODULES', 'PIC_SETS', 'SHADOW', 'PHRASES', 'COPY_EXTRA',
     'APP_PLANS', 'PROMOS', 'UPSELL', 'EARLY', 'AFI', 'HOMEWORK', 'ASSIST', 'CONSULT', 'MENTOR_ROOM', 'MENTOR', 'MENTOR_UNITS', 'TUTOR', 'CAMPS', 'MODULE_PRICE', 'MODULE_OFF', 'MODULE_ALL', 'MAIN_COURSE',
     'BUDDIES', 'BUBBLES', 'EXAM_CENTERS', 'EXAM_REG',
-    'APTIS_FORMAT', 'TOEIC_FORMAT', 'RULES', 'DISPLAY', 'PAYMENT', 'LESSON_RANKS', 'COURSE_TITLES', 'UI_TEXT', 'UI_EDITS', 'TOUR', 'ADMIN_TOUR', 'MENTOR_TOUR', 'ADMIN_GUIDES', 'GUIDEBOOK', 'GUIDEBOOK_BOOKS', 'HINTS', 'DIFFS', 'REPORT_REASONS', 'REG_PURPOSES', 'CONTACT', 'GOAL'];
+    'APTIS_FORMAT', 'TOEIC_FORMAT', 'RULES', 'DISPLAY', 'PAYMENT', 'LESSON_RANKS', 'COURSE_TITLES', 'UI_TEXT', 'UI_EDITS', 'TOUR', 'ADMIN_TOUR', 'MENTOR_TOUR', 'ADMIN_GUIDES', 'HINTS', 'DIFFS', 'REPORT_REASONS', 'REG_PURPOSES', 'CONTACT', 'GOAL'];
   const clone = (v) => JSON.parse(JSON.stringify(v));
   A.CONTENT_KEYS = KEYS;
   /* Kiểm tra hình dạng dữ liệu trước khi áp: bản nháp/bản xuất bản hỏng (sửa tay, bản cũ) thì bỏ khóa đó, dùng nội dung gốc, không làm trắng trang */
@@ -24,8 +24,7 @@
       : isO(m.L) && isA(m.L.p1) && isA(m.L.p2) && isA(m.L.p3) && every(m.R, (r) => isO(r) && isA(r.qs) && isA(r.text)) && every(m.W, isO) && every(m.S, isO))),
     PRACTICE: (v) => every(v, (t) => isO(t) && typeof t.id === 'string' && typeof t.skill === 'string' && (t.skill !== 'mixed' || (every(t.blocks, (b) => isO(b) && typeof b.skill === 'string' && (b.qs ? isA(b.qs) : b.skill === 'writing' ? isA(b.checks) : isA(b.stages)))))),
     COURSES: (v) => every(v, (c) => isO(c) && typeof c.id === 'string'),
-    SYLLABUS: (v) => isO(v) && Object.values(v).every((rows) => every(rows, isA)),
-    GUIDEBOOK: (v) => every(v, (p) => isO(p) && typeof p.id === 'string' && isA(p.items))
+    SYLLABUS: (v) => isO(v) && Object.values(v).every((rows) => every(rows, isA))
   };
   const DEF0 = {}; KEYS.forEach((k) => { DEF0[k] = kind(A[k]); });
   /* Bản đóng gói (index.html, mentor.html): khóa nằm ở gói tải sau (scripts/chia-goi.js). Bản xuất bản, bản nháp áp lúc này được ghi lại ở GHI,
@@ -160,7 +159,9 @@
     /* 28/12/2026: bộ topic tự soạn cũ (demo) đã bỏ: bản lưu còn giữ nguyên bộ đó thì lấy bộ OLMS */
     if (k === 'VTOPICS' && isA(v) && v.length && !v.some((t) => t && t.src === 'olms') && v.some((t) => t && t.id === 'job')) return clone(A.VTOPICS || []);
     /* Trợ lý bé: câu, chữ, cách hỏi thêm sau thì tự có trong bản đã lưu (câu gốc không muốn dùng thì tắt, không xóa) */
-    if (k === 'ASSIST') { ['on', 'block', 'more', 'chipsGuest', 'chipsNew', 'chipsOwn', 'chipsExam'].forEach((r) => { if (v[r] == null) v[r] = clone(def[r]); }); ['text', 'guide', 'chipsAt', 'btn', 'open', 'pages', 'next'].forEach((r) => { v[r] = Object.assign(clone(def[r] || {}), isO(v[r]) ? v[r] : {}); }); const has = new Set((v.faq || []).map((f) => f && f.id)); v.faq = (v.faq || []).concat(clone((def.faq || []).filter((f) => !has.has(f.id)))); return v; }
+    if (k === 'ASSIST') { ['on', 'block', 'more', 'chipsGuest', 'chipsNew', 'chipsOwn', 'chipsExam'].forEach((r) => { if (v[r] == null) v[r] = clone(def[r]); }); ['text', 'chipsAt', 'btn', 'open', 'pages', 'next'].forEach((r) => { v[r] = Object.assign(clone(def[r] || {}), isO(v[r]) ? v[r] : {}); }); const has = new Set((v.faq || []).map((f) => f && f.id)); v.faq = (v.faq || []).concat(clone((def.faq || []).filter((f) => !has.has(f.id))));
+      /* 30/12/2026 bỏ Sổ tay bằng ảnh: cách hỏi về từng trang (ASSIST.guide) nằm luôn trong câu hd-... ở faq; cách hỏi đã tự thêm trong bản lưu cũ thì chép sang */
+      { const mo = isO(v.more) ? v.more : {}; v.faq.forEach((f) => { if (!f) return; if (typeof f.go === 'string' && /so-tay/.test(f.go)) f.go = f.go.split(',').map((x) => x.trim()).filter((x) => x && !/^(#\/)?so-tay(\/|$)/.test(x)).join(', '); if (!/^hd-/.test(f.id)) return; const g = [isO(v.guide) && v.guide[f.id.slice(3)], mo[f.id]].filter((x) => typeof x === 'string' && x).join('|'); delete mo[f.id]; if (g) f.k = [...new Set((f.k + '|' + g).split('|').map((x) => x.trim()).filter(Boolean))].join('|'); }); } delete v.guide; if (isO(v.btn)) delete v.btn.huongDan; if (isO(v.pages)) delete v.pages.huongDan; return v; }
     if ((k === 'AFI' || k === 'HOMEWORK') && isO(def.text)) { if (!isO(v.text)) v.text = {}; Object.keys(def.text).forEach((r) => { if (v.text[r] == null) v.text[r] = def.text[r]; }); }
     /* Trang chọn lộ trình: điền cả ô thiếu trong các nhóm con (câu hỏi, chữ, khả năng đạt, bài kiểm tra) khi nháp cũ thiếu ô mới */
     /* Câu giờ học đổi chữ 22/12/2026 (anh): nháp còn chữ cũ thì lấy chữ mới */
@@ -238,7 +239,7 @@
   /* 24/12/2026 (anh: bỏ tim trong bài học): nháp, bản xuất bản cũ còn ô số tim, câu chữ về tim thì bỏ. Câu nào bản gốc có câu cùng chỗ thì lấy câu gốc,
      không thì cắt đúng câu nói về tim; mục chỉ nói về tim thì bỏ cả mục. "Trái tim", "nhịp tim"... không đụng */
   const TIM = /(\d|\{tim\}|hết|hết sạch|mất|mất một|trừ|số|giữ|giữ được|hồi|còn|sắp hết|sạch|thẻ tiến trình và) tim(?![a-zà-ỹ])|^tim (và|còn|cuối|đầy|sẽ|đã)(?![a-zà-ỹ])|(^|[^a-z])xp(?![a-z])|điểm kinh nghiệm/i;
-  const TIM_K = ['RULES', 'UI_TEXT', 'BUDDIES', 'BUBBLES', 'TOUR', 'HINTS', 'ADMIN_TOUR', 'ADMIN_GUIDES', 'GUIDEBOOK', 'ASSIST'], TIM_O = ['hearts', 'lsHeart', 'lsHeartT', 'lsHeartFull', 'ptLost', 'lowHeart', 'cry', 'xp', 'dailyGoal', 'goalOptions'], GTIM = {};
+  const TIM_K = ['RULES', 'UI_TEXT', 'BUDDIES', 'BUBBLES', 'TOUR', 'HINTS', 'ADMIN_TOUR', 'ADMIN_GUIDES', 'ASSIST'], TIM_O = ['hearts', 'lsHeart', 'lsHeartT', 'lsHeartFull', 'ptLost', 'lowHeart', 'cry', 'xp', 'dailyGoal', 'goalOptions'], GTIM = {};
   TIM_K.forEach((k) => { if (A[k] !== undefined) GTIM[k] = clone(A[k]); });
   const boTim = (k, v) => {
     if (!TIM_K.includes(k) || !v || typeof v !== 'object') return v;
@@ -247,15 +248,18 @@
     const cat = (s) => (s.match(/[^.!?]+[.!?]*\s*/g) || []).filter((c) => !TIM.test(c)).join('').trim();
     const go = (x, d) => {
       if (typeof x === 'string') return !TIM.test(x) ? x : typeof d === 'string' && !TIM.test(d) ? d : cat(x) || BO;
-      if (k === 'GUIDEBOOK' && isA(x) && typeof x[0] === 'string' && x.length <= 3 && isA(d) && isA(d[0])) return !x.some((y) => TIM.test(y)) ? x : ((z) => (z ? clone(z) : BO))(d.find((z) => z[2] === x[2])); /* dòng Sổ tay: [tên, chữ, chỗ chỉ] */
-      if (isA(x)) return x.map((y, i) => { const m = ma(y); return go(y, !isA(d) ? undefined : k === 'GUIDEBOOK' && isA(y) ? d : m !== undefined ? d.find((z) => ma(z) === m) || trung(y, d) : d.length === x.length ? d[i] : undefined); }).filter((y) => y !== BO);
+      if (isA(x)) return x.map((y, i) => { const m = ma(y); return go(y, !isA(d) ? undefined : m !== undefined ? d.find((z) => ma(z) === m) || trung(y, d) : d.length === x.length ? d[i] : undefined); }).filter((y) => y !== BO);
       if (!isO(x)) return x;
       const o = {}; for (const r of Object.keys(x)) { if (TIM_O.includes(r) && (k !== 'ASSIST')) continue; const y = go(x[r], isO(d) ? d[r] : undefined); if (y === BO) { if (!d && ['title', 'text', 't', 'q', 'a'].includes(r)) return BO; o[r] = isO(d) && typeof d[r] === 'string' ? d[r] : ''; } else o[r] = y; } return o;
     };
     if (k === 'ASSIST') { v = clone(v); if (isA(v.faq)) v.faq = v.faq.filter((f) => !(f && f.id === 'het-tim')); const doi = (s) => (typeof s === 'string' ? s.replace(/(^|[,\s])het-tim(?=$|[,\s])/g, '$1hd-so-cau-sai') : isA(s) ? s.map(doi) : isO(s) ? Object.keys(s).reduce((o, r) => { o[r] = doi(s[r]); return o; }, {}) : s); ['pages', 'next', 'chipsAt', 'chipsGuest', 'chipsNew', 'chipsOwn', 'chipsExam'].forEach((r) => { if (v[r] !== undefined) v[r] = doi(v[r]); }); return v; }
     return go(v, GTIM[k]);
   };
-  A.contentFill = (k, v, def, mv) => { v = fill0(k, boTim(k, v), def, mv); const M = (A.CHU_CU || {})[k]; if (!M || !GOC[k] || !v || typeof v !== 'object') return v;
+  A.contentFill = (k, v, def, mv) => { v = fill0(k, boTim(k, v), def, mv);
+    /* 30/12/2026 bỏ Sổ tay bằng ảnh: bản lưu cũ còn tiêu đề trang, link tài liệu gửi trong phòng Mentor trỏ tới đó thì gỡ */
+    if (k === 'RULES' && v && v.seo && v.seo['so-tay']) { v = Object.assign({}, v, { seo: Object.assign({}, v.seo) }); delete v.seo['so-tay']; }
+    if (k === 'MENTOR_ROOM' && v && Array.isArray(v.docLib) && v.docLib.some((z) => z && /\/huong-dan\/|#?\/so-tay\//.test(z.u || ''))) v = Object.assign({}, v, { docLib: v.docLib.filter((z) => !(z && /\/huong-dan\/|#?\/so-tay\//.test(z.u || ''))) });
+    const M = (A.CHU_CU || {})[k]; if (!M || !GOC[k] || !v || typeof v !== 'object') return v;
     /* d: chữ mặc định đang dùng ở đúng ô đó. Chữ trùng mặc định của ô thì giữ (cùng một câu "Học phí" có thể là câu cũ của ô khác); biết ô thì chỉ đổi khi câu mới đúng là mặc định của ô.
        Không có bước này thì bấm Lưu một lần là vài ô nhảy sang chữ của ô khác, thanh "chưa lưu" không bao giờ tắt (audit 22/12/2026) */
     const N = moiTheoMa(k), idOf = (o) => o && typeof o === 'object' && (o.id || o.key), nhan = (d, r, x) => (Array.isArray(d) && idOf(x[r]) ? d.find((y) => idOf(y) === idOf(x[r])) : d && typeof d === 'object' ? d[r] : undefined);
