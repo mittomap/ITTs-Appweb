@@ -89,7 +89,7 @@
       const open = MIX0.filter((d) => d.free === '1' && has.has(d.exam) && !mx.some((t) => exT(t) === d.exam && 'free' in t)).map((d) => d.id);
       return (open.length ? v.map((t) => (t && open.includes(t.id) ? Object.assign({}, t, { free: '1' }) : t)) : v).concat(clone(MIX0.filter((t) => !has.has(t.exam)))); }
     /* 22/12/2026: kỳ thi, giá theo kỳ thi thêm sau (TOEIC): bản đã lưu thiếu thì lấy bản gốc, giữ mọi giá trị đã sửa */
-    if ((k === 'EXAMS' || k === 'PATHS' || k === 'LEVEL_COLORS') && isO(v) && isO(FILLP[k])) { v = Object.assign(clone(FILLP[k]), clone(v)); if (k === 'EXAMS') Object.keys(v).forEach((e) => { if (isO(v[e]) && v[e].on == null) v[e].on = true; }); return v; }
+    if ((k === 'EXAMS' || k === 'PATHS' || k === 'LEVEL_COLORS') && isO(v) && isO(FILLP[k])) { v = Object.assign(clone(FILLP[k]), clone(v)); if (k === 'EXAMS') Object.keys(v).forEach((e) => { if (!isO(v[e])) return; const d = isO(FILLP.EXAMS[e]) ? FILLP.EXAMS[e] : {}; if (v[e].on == null) v[e].on = d.on !== false; if (d.dot && v[e].dot !== d.dot) { v[e].on = d.on; v[e].dot = d.dot; } /* bản lưu từ trước ngày ẩn TOEIC (30/12/2026) còn ghi đang hiện: theo mặc định mới một lần, sau đó admin gạt thế nào thì theo thế ấy */ }); return v; }
     /* 22/12/2026: anh chốt chuyển khoản QR; bản đã lưu trước đó (chưa có qrLive) còn bật ví chưa nối cổng thì tắt */
     if (k === 'PAYMENT' && isO(v) && v.qrLive === undefined && Array.isArray(v.methods)) v = Object.assign(clone(v), { methods: v.methods.map((m) => (m && ['momo', 'zalopay', 'vnpay'].includes(m.id) ? Object.assign({}, m, { on: false }) : m)) });
     if (k === 'COURSE_MAP' && isO(v) && v.examOrder === 'VSTEP, APTIS') v = Object.assign(clone(v), { examOrder: def.examOrder });
