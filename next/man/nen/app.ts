@@ -37,6 +37,8 @@ export type KhoaHoc = {
   owned?: boolean;
   target?: string;
   short?: string;
+  title?: string;
+  fit?: string; /* chặng hợp với ai */
   targetName: string;
   band: string;
   sessions: number;
@@ -127,6 +129,7 @@ export type TraLoiTuVan = {
   pace?: string;
   pAsk?: string;
   paceFor?: string;
+  hpdUp?: number;
   focus?: string;
   picks?: string[] | null;
   plan?: string | null;
@@ -635,6 +638,24 @@ export type Man = {
   re: () => void;
 };
 export type MucMenu = { href: string; ten: string; ngan: string; icon: string; on: boolean; tour?: string; so: number; lop?: string; ma?: string /* mã nhánh: practice, modules */; con?: MucMenu[] /* nhánh mở, gập được */; tam?: string /* mã module đang tạm khóa: có ổ khóa */; mo?: boolean; trong?: boolean /* trang đang mở nằm trong nhánh */ };
+/* Học theo một mã khóa thì ra sao: src/js/views/khoa.js (A.xetChang) */
+export type XetChang = {
+  hoc: number;
+  itNhat: number;
+  nangGio: boolean;
+  treDe: boolean; /* đủ giờ học bài, thiếu giờ làm đề thi thử */
+  conN: number;
+  phut: number;
+  ngay: Date;
+  tong: number;
+  ngayDich: Date;
+  dich: string;
+  moc: Record<string, Date>;
+  khoa: Record<string, KhoaHoc>;
+  du(phut: number): boolean;
+  tre: number;
+  han: { ngay: number; n: number; cid: string } | null;
+};
 export interface AppCu {
   /* Khung app (src/js/app.js) */
   LOGO: string;
@@ -738,6 +759,7 @@ export interface AppCu {
     profile(): string;
     checkout(khoa?: string): string;
     write: (cach: string, bai?: string) => string;
+    placement?: (ky?: string) => string;
     mistakes(khoa: string): string;
     lesson(bai: string, phan?: number): string;
     course(ma: string): string;
@@ -907,6 +929,17 @@ export interface AppCu {
   gocChang<T extends KhoaHoc | undefined>(c: T): T;
   examStages(ky: string, mo?: string): KhoaHoc[];
   examCur(ky: string): KhoaHoc | null;
+  kyLich(): string;
+  ngayThi(ky: string): string;
+  phutCon(c: KhoaHoc): number;
+  phutItNhat(c: KhoaHoc): number;
+  theoTocDo(goc: KhoaHoc, sp: string): KhoaHoc;
+  xetChang(ky: string, khoa: string): XetChang;
+  tocDoGoiY(ky: string, goc: KhoaHoc): string;
+  chupChang(ky: string): { ex: string };
+  traChang(x: { ex: string }): void;
+  doiLich(ky: string): void;
+  startFrom(ky: string, any?: boolean): string;
   tocDoCua(goc: KhoaHoc, mo?: string): { sp: string; ten: string; c: KhoaHoc | null }[];
   oChang(c: KhoaHoc, nay: boolean): string;
   oTocDo(x: { sp: string; ten: string; c: KhoaHoc | null }, o: Record<string, unknown>): string;

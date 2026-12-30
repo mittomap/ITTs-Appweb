@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 3182b92f0faa6a03 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu ff0fca8fe80b5a15 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -6810,7 +6810,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
       ] });
     const rp = ["SYLLABUS", r.cid, r.si];
     const outline = row ? card(
-      "Trên trang Lộ trình (đến ngày thi)",
+      "Ở Khóa học, thẻ Lịch học",
       /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(import_jsx_runtime20.Fragment, { children: [
         text(rp.concat(1), "Chủ đề bài học", { wide: true }),
         text(rp.concat(2), "Mục tiêu bài học", { wide: true, area: true, rows: 2 }),

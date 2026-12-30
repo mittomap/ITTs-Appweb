@@ -101,8 +101,8 @@ Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src
 | `man/so-tay/SoTay.tsx` | Sổ tay hướng dẫn |
 | `man/module/*.tsx` | 7 màn Module khác |
 | `man/thi/*.tsx` | Đăng ký thi: danh sách, một đăng ký, biểu mẫu 3 bước. Dữ liệu, ngày tuần, máy chủ ở `A.thi` (`src/js/views/examreg.js`, admin dùng chung) |
-| `man/nen/duong.tsx` | Đường bài học: đường to, đường nhỏ, bậc thang. Khung thông tin bài vẫn ở `src/js/duong-buoi.js` |
-| `man/lo-trinh/*.tsx` | Lộ trình, thẻ Lộ trình ở Trang chủ, Nhà tiên tri. Lịch, số phút: `A.loTrinh` (`src/js/views/plan.js`) |
+| `man/nen/duong.tsx` | Đường bài học: `DuongNho`. Khung thông tin bài vẫn ở `src/js/duong-buoi.js` |
+| `man/lo-trinh/*.tsx` | Lịch học (thẻ trong trang Khóa học), thẻ Lộ trình ở Trang chủ, Nhà tiên tri. Lịch, số phút: `A.loTrinh` (`src/js/views/plan.js`) |
 | `man/trang-chu/TrangChu.tsx` | Trang chủ người đã đăng nhập (khách: `man/khach/TrangKhach.tsx`) |
 | `man/khoa-hoc/*.tsx` | Khóa học, trang khóa, thẻ khóa (`the.tsx`), danh sách bài và chi tiết chặng (`bai.tsx`). Phần tính: `src/js/views/khoa.js`, `account.js`. Bộ câu hỏi tư vấn: `man/tu-van/` |
 | `man/tu-van/*` | Tư vấn đạt mục tiêu (trang riêng, tab ở Khóa học), kiểm tra đầu vào. `BoTuVan.tsx` vẽ, `may.ts` giữ câu đang làm, `chung.tsx` có nút chọn `Chon` và thanh kéo `ThanhKeo`. Phần tính: `goal-calc.js`, câu trả lời: `src/js/views/goal.js` (`A.tuVan`, `A.goalState`) |

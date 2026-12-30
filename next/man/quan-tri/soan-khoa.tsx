@@ -280,7 +280,7 @@ export function courseMain() {
   const rp: any = ['SYLLABUS', r.cid, r.si];
   const outline = row
     ? card(
-        'Trên trang Lộ trình (đến ngày thi)',
+        'Ở Khóa học, thẻ Lịch học',
         <>
           {text(rp.concat(1), 'Chủ đề bài học', { wide: true })}
           {text(rp.concat(2), 'Mục tiêu bài học', { wide: true, area: true, rows: 2 })}

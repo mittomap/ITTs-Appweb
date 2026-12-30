@@ -82,7 +82,7 @@ node scripts/module-test.js                              # khi đụng 7 màn Mo
 node scripts/man-react-test.js                           # khi đụng Đăng ký thi, Tiến độ, Sổ câu sai, Hồ sơ, Lộ trình, Trang chủ, Khóa học, trang khóa, Luyện tập, Thi thử viết bằng React (next/man/) (~40 giây); smoke-test tự gọi
 node scripts/khoa-test.js                                # khi đụng trang khóa (next/man/khoa-hoc/MotKhoa.tsx, views/khoa.js), cột danh sách bài trong màn học, link tới một chặng (~30 giây); smoke-test tự gọi
 node scripts/nguon-test.js                               # khi sửa tay bài lấy từ OLMS, đụng nhãn OLMS / Demo (nguon.js) (~15 giây); smoke-test tự gọi
-node scripts/cao-the-test.js                             # khi đụng thẻ khóa ở trang Khóa học (TheMucTieu ở next/man/khoa-hoc/the.tsx, .g-own1, .hz-g): chiều cao tối đa, đủ thành phần (~20 giây); smoke-test tự gọi
+node scripts/cao-the-test.js                             # khi đụng khối chặng ở trang Khóa học (next/man/khoa-hoc/Bac.tsx, tranh.tsx): chiều cao tối đa, nút học ngay màn đầu, đủ thành phần (~20 giây); smoke-test tự gọi
 node scripts/da-mua-test.js                              # khi đụng form tư vấn của người đã mua, hạn gói, khối mua thêm ở màn khách (goal-left.js, goal.js, guest.js) (~1 phút); smoke-test tự gọi
 node scripts/kip-test.js                                 # khi đụng kịp / chưa kịp, khả năng đạt (goal-calc.js, plan.js): Tư vấn, Lộ trình, Trang chủ phải nói giống nhau (~20 giây); smoke-test tự gọi
 node scripts/sat-thang-test.js                           # khi đụng số tháng gợi ý, câu dưới thanh số tháng (goal-calc.js, A.moFit, goal-left.js) (~20 giây); smoke-test tự gọi

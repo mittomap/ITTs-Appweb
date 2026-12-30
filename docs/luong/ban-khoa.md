@@ -103,7 +103,7 @@ Lập 22/12/2026 sau lần sót popup Mua thêm còn nút 1/3/6/12 tháng. Đổ
 | 6 | Trang thanh toán, bước chọn gói | `next/man/mua/ChonGoi.tsx`, `views/checkout.js` `A.checkout` (nhánh `/^mo:/`) | thanh trượt `ThanhKeo` (`cos`) + câu `A.moFit`; giá gạch chỉ khi Early bird |
 | 7 | Tính tiền đơn | `views/checkout.js` `A.orderCalc` | mo: không trừ tiền khóa cũ; Early bird theo % |
 | 8 | Giỏ hàng `#/gio-hang` (trống: khách thấy Tư vấn lộ trình, Xem học phí) | `next/man/mua/GioHang.tsx` | bán theo tháng không thêm vào giỏ (đi qua trang chọn lộ trình) |
-| 9 | Trang Khóa học, thẻ mục tiêu (khối Tư vấn đạt mục tiêu mới trên cùng) | `next/man/khoa-hoc/the.tsx` `TheMucTieu` (Gia hạn thêm tháng → Mua thêm) | không còn thẻ gợi ý Trọn bộ |
+| 9 | Trang Khóa học, khối chặng (khối Tư vấn đạt mục tiêu mới trên cùng khi chưa có khóa, dưới cùng khi đã có) | `next/man/khoa-hoc/MotKhoa.tsx` (Gia hạn → Mua thêm) | không còn thẻ gợi ý Trọn bộ, thẻ mục tiêu to |
 | 10 | Trang một khóa | `next/man/khoa-hoc/MotKhoa.tsx` `heroKhoa` (giá, `cdGoal`, `cdMonthBtn`) | "Từ X mỗi tháng", lối sang Tư vấn đạt mục tiêu |
 | 11 | Trang chủ khách, Học phí | `next/man/khach/TrangKhach.tsx`, `HocPhi.tsx` | chưa tư vấn: giá 1 tháng, học phí gồm gì, nút chính Tư vấn lộ trình, thanh trượt mở bằng Tự chọn số tháng; đã tư vấn: lựa chọn, lý do, nút Mua (docs/10 mục 47) |
 | 13 | Dải Early bird | `account.js` `A.earlyBanner`, `A.early` | chữ `EARLY.textMo`, nút mở trang chọn lộ trình |

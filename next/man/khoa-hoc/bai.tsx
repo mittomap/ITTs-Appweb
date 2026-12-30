@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from 'react';
 import { A, type Bai, type KhoaHoc } from '../nen/app';
-import { Icon, kieu } from '../nen/chung';
+import { Be, Icon, kieu } from '../nen/chung';
+import { CayChang, Cham, DauMuc, nenBac, TrongTam } from './tranh';
 import { Html } from '../nen/html';
 
 /* Hàng một bài và phần thông tin của một chặng, trong trang khóa (MotKhoa.tsx). Quyền vào bài: A.sessionOpen, A.sessionUnlocked (src/js/views/pages.js) */
@@ -188,6 +189,7 @@ export function ChiTietChang({ c, du, doiDu }: { c: KhoaHoc; du: boolean; doiDu:
     return s && s.src === 'olms' && s.title ? ([x[0], s.title, x[2], x[3]] as typeof x) : x;
   });
   /* Chia giai đoạn theo mốc kiểm tra thật trong lộ trình (A.curStages); thu gọn: trọn giai đoạn đầu, dài quá thì 9 bài */
+  const chang = [...new Set(A.examStages(c.exam).map((x) => A.gocChang(x)))]; /* cây ở ô Học xong lớn theo thứ tự chặng, như bậc thang */
   const GD = A.curStages(S),
     nhieu = GD.length > 1,
     g1 = nhieu ? GD[0].items.length : 0,
@@ -256,16 +258,19 @@ export function ChiTietChang({ c, du, doiDu }: { c: KhoaHoc; du: boolean; doiDu:
   return (
     <>
       <section className="cd-facts grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-3">
-        <div>
+        <div className="bg-bluT">
+          <Cham ve="clock" mau="trang" />
           <small>Thời lượng</small>
           <ThoiLuong c={c} />
         </div>
-        <div>
+        <div className="bg-purT">
+          <Cham ve="flag" mau="trang" />
           <small>Đầu vào → đầu ra</small>
           <b>{`${I.from} → ${I.to}`}</b>
           <span>{`${c.targetName} · ${c.band}`}</span>
         </div>
-        <div>
+        <div className="bg-ambT">
+          <Cham ve="book" mau="trang" />
           <small>Học liệu</small>
           <b>{I.booksHead || 'Sách gốc và tài liệu của trung tâm'}</b>
           <span>{I.books}</span>
@@ -273,34 +278,44 @@ export function ChiTietChang({ c, du, doiDu }: { c: KhoaHoc; du: boolean; doiDu:
       </section>
       <div className="luoi grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))]">
         <section className="card pad">
-          <h3 className="cd-h">Chặng này dành cho ai</h3>
-          <p>{I.who}</p>
-          <h3 className="cd-h" style={{ marginTop: 16 }}>
+          <DauMuc ve="user" mau="troi">
+            Chặng này dành cho ai
+          </DauMuc>
+          <p className="mb-5">{I.who}</p>
+          <DauMuc ve="layers" mau="tim">
             Trọng tâm đào tạo
-          </h3>
-          <ul className="cd-ul m-0 pl-4.5 flex flex-col gap-1.5 text-14 text-ink2 [&.ok]:[list-style:none] [&.ok]:p-0 [&.ok_li]:flex [&.ok_li]:gap-2 [&.ok_li]:items-start">
-            {(I.focus || []).map((f, i) => (
-              <li key={i}>{f}</li>
-            ))}
-          </ul>
+          </DauMuc>
+          <TrongTam ds={I.focus || []} />
         </section>
-        <section className="card pad">
-          <h3 className="cd-h">Học xong, bạn có thể</h3>
-          <ul className="cd-ul m-0 pl-4.5 flex flex-col gap-1.5 text-14 text-ink2 [&.ok]:[list-style:none] [&.ok]:p-0 [&.ok_li]:flex [&.ok_li]:gap-2 [&.ok_li]:items-start ok">
+        <section className="relative overflow-hidden rounded-16 bg-grnT p-5 flex flex-col">
+          <DauMuc ve="award" mau="trang">
+            Học xong, bạn có thể
+          </DauMuc>
+          <ul className="cd-ul ok [list-style:none] m-0 p-0 flex flex-col gap-2.5 text-15 text-ink">
             {(I.can || []).map((f, i) => (
-              <li key={i}>
-                <Icon ve="check" s={16} />
+              <li key={i} className="flex gap-2.5 items-start">
+                <span className="flex-none grid place-items-center w-6 h-6 rounded-full bg-card">
+                  <Icon ve="check" s={14} />
+                </span>
                 <span>{f}</span>
               </li>
             ))}
           </ul>
+          <span className="mt-auto pt-4 self-end flex items-end gap-1" aria-hidden="true">
+            <span className="w-14 h-15">
+              <CayChang i={Math.max(0, chang.indexOf(A.gocChang(c)))} n={chang.length} />
+            </span>
+            <Be mood="cheer" s={72} />
+          </span>
         </section>
       </div>
       <section className="card pad">
-        <h3 className="cd-h">Kiểm tra và đánh giá</h3>
+        <DauMuc ve="test" mau="vang">
+          Kiểm tra và đánh giá
+        </DauMuc>
         <div className="cd-checks grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-2.5 [&_span]:text-14">
           {(I.checks || []).map((x, i) => (
-            <div key={i}>
+            <div key={i} className={nenBac(i)}>
               <b>{x[0]}</b>
               <span>{x[1]}</span>
             </div>

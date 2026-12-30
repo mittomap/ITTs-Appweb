@@ -162,7 +162,7 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | `khoa-test.js` | Trang khóa: đủ chặng, link vào đúng chặng, mở và thu gọn, Quay lại, quyền vào bài, cột bài trong màn học; 6 loại học viên, 2 cỡ màn |
 | `nguon-test.js` | Nhãn OLMS / Demo: bài mang nhãn OLMS đúng là bản công cụ kéo về, bài tự soạn không mang nhãn, tắt công tắc hoặc bán thật thì ẩn, ảnh tự chụp không có nhãn (~15 giây) |
 | `man-rong-test.js` | Màn hình rộng (docs/10 mục 63): 10 cỡ cửa sổ, 7 trang; hai lề bằng nhau, bé không đè viền, menu còn thẻ Tiếp tục học, trang quản trị và Cổng Mentor phóng cùng, phóng to thu nhỏ trình duyệt, tắt trong admin, kéo cửa sổ khi đang gõ. Địa chỉ: `BASE` |
-| `cao-the-test.js` | Thẻ khóa ở trang Khóa học: chiều cao tối đa ở 4 cỡ màn, đủ mọi thành phần, bé không đè nút |
+| `cao-the-test.js` | Trang Khóa học: khối chặng không cao trở lại ở 4 cỡ màn, nút Học tiếp nằm ngay màn đầu, đủ thành phần, bé không đè nút |
 | `da-mua-test.js` | Người đã mua đổi đầu ra, đổi VSTEP và APTIS: đủ hạn, thiếu, hết hạn, TOEIC mua riêng, mục tiêu chỉ đổi khi bấm nhận; khối mua thêm ở màn khách theo tới thanh toán |
 | `so-thang-test.js` | Màn kết quả tư vấn của khách: quét kỳ thi × đầu ra × trình độ × thời gian × giờ học; giờ trên nút = giờ dưới số tuần, tổng tuần chặng = số tuần, thanh tháng = câu dưới thanh = nút Mua = số gợi ý (kể cả khi trang Học phí còn nhớ số khác), kéo thì câu đổi theo, nút Về N tháng, không còn tiết kiệm / giá gạch. smoke-test tự gọi |
 | `pace-test.js` | Đo tốc độ học: chỉ tính thao tác thật, rời tab không tính, đứng yên bị loại, tải lại cộng tiếp, ghi mẫu khi học thật, nhắc làm vội / chậm ở một dạng, hệ số lộ trình, thẻ Tiến độ, trang admin Câu học viên hay vấp (số liệu thật, link cũ, số liệu mẫu khi chưa có dữ liệu) |
@@ -275,7 +275,7 @@ App học viên (tiếng Việt không dấu; tạo link bằng `A.url.*` trong 
 | URL | Trang |
 |---|---|
 | `#/` | Trang chủ |
-| `#/lo-trinh` | Lộ trình đến ngày thi |
+| `#/lo-trinh` | Trang Khóa học, mở thẻ Lịch học (trước 30/12/2026 là trang Lộ trình riêng) |
 | `#/khoa-hoc`, `#/khoa-hoc/<mã khóa>` | Danh sách khóa; trang khóa của kỳ thi, mở sẵn chặng trong mã (`vstep-b1`, `aptis-b2`...), mã kỳ thi (`aptis`) thì mở chặng đang học |
 | `#/khoa-hoc/<khóa>/buoi-<n>[/phan-<m>]`, `/tu-danh-gia` | Học bài học, phần, Tự đánh giá |
 | `#/khoa-hoc/<khóa>/so-cau-sai` | Sổ câu sai cả khóa |

@@ -158,7 +158,7 @@ function FormThongTin() {
           phu={
             A.hien('lotrinh') ? (
               <a className="text-13 font-semibold no-underline mt-0.5" href="#/lo-trinh">
-                Xem lộ trình đến ngày thi ›
+                Xem lịch học đến ngày thi ›
               </a>
             ) : null
           }

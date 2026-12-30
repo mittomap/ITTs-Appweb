@@ -1,72 +1,23 @@
-import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { NenTroi } from './tranh';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { A, type KhoaHoc } from '../nen/app';
-import { Icon, MoDau } from '../nen/chung';
-import { bacCua, BacThang, DuongNho } from '../nen/duong';
+import { Icon } from '../nen/chung';
 import { Html } from '../nen/html';
-import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
+import { dangKy, useDuLieu, useGiuCho, veLai } from '../nen/man';
+import { cua, doiPlan, KhoaLoTrinh, LichHoc } from '../lo-trinh/LoTrinh';
+import { BacChang, baiToi, ChiTiet, con, khach, tenChang, tenDu, tenTocDo, xongHet, type TinhTrang } from './Bac';
 import { ChiTietChang, HangBai } from './bai';
-import { xongChang } from './the';
 
-/* Trang khóa của một kỳ thi (anh 23/12/2026: "học APTIS thì vào 1 chỗ là xong"): mọi chặng nằm trên một trang, chặng đang học mở sẵn, chặng khác thu gọn, bấm là mở xem.
-   Địa chỉ: #/khoa-hoc/<mã chặng> mở trang này với đúng chặng đó và cuộn tới nơi; #/khoa-hoc/<kỳ thi> (vd /khoa-hoc/aptis) mở chặng đang học.
-   Mỗi chặng một thẻ, dưới tên chặng luôn có 3 ô tốc độ (anh chốt 24/12/2026); mỗi tốc độ là một khóa riêng (A.tocDoCua), bấm ô nào thì hiện bài của ô đó, địa chỉ đổi theo, không thêm mục lịch sử.
-   Khối đầu trang luôn nói về chặng ĐANG HỌC, không đổi theo chặng đang mở. Chưa mua, hết hạn: nói về cả khóa, kèm giá hoặc nút Gia hạn.
-   Phần tính: src/js/views/khoa.js (A.examStages, A.tocDoCua, A.coBai...). Chữ: admin › Chữ trên app (ck*). Kiểm: scripts/khoa-test.js */
+/* Trang Khóa học (anh chọn "Gộp thành một trang" 30/12/2026): khóa, chặng và lịch học ở một chỗ. Cùng một thành phần cho ba địa chỉ:
+   #/khoa-hoc (đã có khóa, bán theo tháng), #/khoa-hoc/<mã chặng hoặc kỳ thi>, #/lo-trinh (mở sẵn thẻ Lịch học).
+   Từ trên xuống: thẻ từng khóa (từ hai kỳ thi) → bậc thang các chặng, chi tiết chặng đang bấm, đổi chặng, tốc độ (Bac.tsx) → thẻ Bài học, Lịch học (../lo-trinh/LoTrinh.tsx), Cấu trúc đề, Thang điểm.
+   Bấm bậc chỉ là xem thử, địa chỉ đổi theo, không thêm mục lịch sử; bấm "Chuyển sang..." mới đổi chặng đang học, có Hoàn tác.
+   Chưa mua, hết hạn: khối giá hoặc Gia hạn ở trên, bậc thang để xem.
+   Phần tính: src/js/views/khoa.js. Chữ: admin › Chữ trên app (bt*, ck*). Kiểm: scripts/khoa-test.js */
 const t = A.uiTx,
-  khach = () => !!(A.auth && A.auth.guest),
-  con = (c: KhoaHoc) => A.courseAccess(c.id) === 'on',
+  L = A.loTrinh,
   muot = (): ScrollBehavior => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
-const tenTocDo = (c: KhoaHoc) => A.tenTocDo(A.speedOf(c));
-const baiToi = (c: KhoaHoc) => {
-  const n = A.coBai(c) ? A.nextSession(c.id) : null;
-  return n && !A.sessionStats(n).done ? n : null;
-};
-const TiepBai = ({ c, s, cls, co }: { c: string; s: { id: string; no: number }; cls: string; co: number }) => (
-  <a className={'btn ' + cls} data-tour-at={c || undefined} href={A.url.lesson(s.id)}>
-    {`${A.sessionStats(s as never).started ? 'Học tiếp' : 'Bắt đầu'} Bài ${s.no} `}
-    <Icon ve="next" s={co} />
-  </a>
-);
 
-/* ---------- Khối đầu trang ---------- */
-function DauDangHoc({ ex, c, bam }: { ex: string; c: KhoaHoc; bam: (c: KhoaHoc, e: MouseEvent) => void }) {
-  const nx = baiToi(c),
-    cho = nx ? null : A.hocCho(c) /* hết bài đang mở: học tiếp ở tốc độ khác trong lúc chờ */,
-    G = A.goalLegs(ex).L,
-    at = G.findIndex((x) => x.id === c.id),
-    bac = at >= 0 && G.length > 1 ? bacCua(G) : null; /* bậc thang các chặng tới mục tiêu, như thẻ ở trang Khóa học: bấm bậc nào thì mở chặng đó */
-  return (
-    <MoDau
-      cls={'hz-c' + (bac ? ' hz-g hz-r hz-rs' : '')}
-      hinh={bac ? <BacThang L={bac} dang={at} bam={bam} /> : null}
-      tren={`${t('ownOn')} · ${c.sessions} ${A.sesW(c)}, ${A.sesLen(c)}/${A.curClass(c) ? 'buổi' : 'bài học'}`}
-      ten={A.courseName(A.gocChang(c))}
-      phu={
-        <>
-          <span className="block font-semibold text-ink mb-0.5">{tenTocDo(c)}</span>
-          {`${c.targetName} · ${c.band}`}
-        </>
-      }
-      giua={
-        A.coBai(c) ? (
-          <>
-            <DuongNho c={c} cur={nx} chu={A.courseDoneTx(c)} khoa={!con(c)} />
-            <Html h={A.titles ? A.titles.hint(c.id) : ''} />
-          </>
-        ) : null
-      }
-      nut={
-        nx ? (
-          <TiepBai c="course-go" s={nx} cls="b-r" co={18} />
-        ) : cho ? (
-          <a className="btn b-r" href={'#/khoa-hoc/' + cho.id}>
-            {t('sesSoonAltGo', cho)}
-          </a>
-        ) : null
-      }
-    />
-  );
-}
 /* Chưa mua, hết hạn: cả khóa, giá theo tháng hoặc Gia hạn */
 function DauCaKhoa({ ex, S, c0 }: { ex: string; S: KhoaHoc[]; c0: KhoaHoc }) {
   const het = S.filter((c) => A.courseAccess(c.id) === 'exp'),
@@ -220,102 +171,213 @@ const ThangDiem = () => (
   </div>
 );
 
-/* ---------- Cuộn tới một chặng ---------- */
-const theCua = (cid: string) => {
-  const g = A.gocChang(A.findCourse(cid));
-  return g ? document.querySelector<HTMLElement>(`[data-ckid="${CSS.escape(g.id)}"]`) : null;
+/* ---------- Thẻ từng khóa đang có: chia đều bề ngang, lề chữ thẳng với khối bên dưới (anh 30/12/2026: bố trí dạng tab giấy chưa hợp lý) ---------- */
+/* Kỳ thi trong tài khoản: còn hạn trước, kỳ thi đang theo trước */
+export const kyDaCo = () => {
+  const m = A.COURSES.filter((c) => c.owned),
+    het = (e: string) => (m.some((c) => c.exam === e && con(c)) ? 0 : 1),
+    theo = A.focusExam() || A.kyLich(),
+    X = A.examList()
+      .concat(Object.keys(A.PATHS))
+      .filter((e, i, a) => a.indexOf(e) === i && m.some((c) => c.exam === e));
+  return X.sort((a, b) => het(a) - het(b) || +(b === theo) - +(a === theo));
 };
-/* Đưa hàng tên chặng lên ngay dưới thanh trên cùng */
-const toi = (cid: string, em?: boolean) => {
-  const e = theCua(cid),
-    bar = document.querySelector('.topbar');
-  if (e)
-    scrollTo({
-      top: Math.max(0, scrollY + e.getBoundingClientRect().top - (bar ? bar.getBoundingClientRect().bottom : 0) - 8),
-      behavior: em ? muot() : 'auto',
-    });
-};
-/* Phông chữ, ảnh tới muộn làm trang dài ngắn khác đi: trong 4 giây đầu canh lại cho đúng chỗ, học viên chạm hay cuộn thì thôi */
-const giuCuon = (cid: string, conDung: () => boolean) => {
-  if (!window.ResizeObserver) return;
-  const EV = ['wheel', 'touchstart', 'pointerdown', 'keydown'],
-    o = new ResizeObserver(() => (conDung() ? toi(cid) : thoi())),
-    thoi = () => {
-      o.disconnect();
-      EV.forEach((n) => removeEventListener(n, thoi, true));
-    };
-  EV.forEach((n) => addEventListener(n, thoi, { capture: true, passive: true }));
-  [document.body, document.querySelector('#view'), document.querySelector('.topbar')].forEach((e) => e && o.observe(e));
-  setTimeout(thoi, 4000);
-};
+/* Chưa chọn chặng nào, chưa học bài nào của kỳ thi trong gói tháng: hỏi ngay trên bậc thang */
+const chuaChon = (ex: string) =>
+  !khach() && A.startWhole(ex) && !A.startOf(ex) && !A.examStages(ex).some((c) => A.sessionsOf(c.id).some((s) => A.sessionStats(s).started || A.sessionStats(s).done));
 
-/* noi: chỗ ghi chặng đang mở để địa chỉ trang, nút Sửa của admin đọc theo */
-function MotKhoa({ id, theoKy, c0, noi }: { id: string; theoKy: boolean; c0: KhoaHoc; noi: { mo: string } }) {
+function TabKhoa({ X, ex, doi }: { X: string[]; ex: string; doi: (e: string, nut: Element) => void }) {
+  return (
+    <div
+      className="kh-tab grid grid-cols-[repeat(var(--n),minmax(0,1fr))] gap-3 max-640:gap-2"
+      style={{ '--n': X.length } as object}
+      role="tablist"
+      aria-label={t('btTabs')}
+      data-tour-at="kh-list"
+      onKeyDown={(e) => {
+        const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!k) return;
+        e.preventDefault();
+        const n = X[(X.indexOf(ex) + k + X.length) % X.length],
+          o = e.currentTarget.querySelector<HTMLElement>(`[data-kh="${n}"]`);
+        if (o) {
+          doi(n, o);
+          o.focus();
+        }
+      }}
+    >
+      {X.map((e) => {
+        const chon = e === ex,
+          own = A.COURSES.some((c) => c.exam === e && c.owned),
+          C = own && !chuaChon(e) ? A.examCur(e) : null,
+          het = own && !A.COURSES.some((c) => c.exam === e && c.owned && con(c));
+        return (
+          <a
+            key={e}
+            role="tab"
+            data-kh={e}
+            aria-selected={chon}
+            tabIndex={chon ? 0 : -1}
+            href={A.url.course(e.toLowerCase())}
+            onClick={(ev) => {
+              if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+              ev.preventDefault();
+              if (!chon) doi(e, ev.currentTarget);
+            }}
+            className={
+              'kt-c min-w-0 no-underline text-ink flex flex-col gap-1 rounded-16 border px-6 py-3.5 max-640:px-3.5 max-640:py-3 ' +
+              (chon ? 'bg-[#DCEBFF] border-transparent' : 'bg-card border-line can-hover:hover:bg-soft2')
+            }
+          >
+            <span className="flex items-center justify-between gap-2">
+              <b className="text-18 font-bold max-640:text-16">{e}</b>
+              {chon ? <span className="tag bg-card text-ink2 max-900:hidden">{t('btSeeing')}</span> : null}
+            </span>
+            {C && !het ? (
+              <>
+                <small className="flex justify-between gap-x-3 flex-wrap text-14 text-ink2 max-640:text-13">
+                  <span>{tenDu(C)}</span>
+                  <span className="max-640:text-mute">
+                    <span className="max-900:hidden">{t('btTabDone', { n: A.courseDoneN(C), tong: A.courseTotalN(C) })}</span>
+                    <span className="hidden max-900:inline">{`${A.courseDoneN(C)}/${A.courseTotalN(C)} bài`}</span>
+                  </span>
+                </small>
+                <span aria-hidden="true" className={'block h-1.5 rounded-full overflow-hidden mt-auto ' + (chon ? 'bg-card' : 'bg-soft')}>
+                  <span className="block h-full rounded-full bg-ac" style={{ width: (100 * A.courseDoneN(C)) / Math.max(1, A.courseTotalN(C)) + '%' }} />
+                </span>
+              </>
+            ) : (
+              <small className="text-14 text-mute max-640:text-13">{t(!own ? 'btTabNone' : het ? 'mapExp' : 'btTabNew')}</small>
+            )}
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
+/* noi: chỗ ghi khóa, chặng, thẻ đang mở để địa chỉ trang, nút Sửa của admin đọc theo */
+export type Noi = { ex: string; mo: string; tab: string };
+export function TrangKhoa({ ex0, mo0, tab0, xem, noi, duoi }: { ex0: string; mo0: string; tab0?: string; xem?: string /* mã trong địa chỉ, luôn có mặt trong danh sách chặng */; noi: Noi; duoi?: ReactNode }) {
   useDuLieu();
   const giu = useGiuCho(),
-    ex = c0.exam;
-  const [mo, datMo] = useState(c0.id),
-    [tab, datTab] = useState('all'),
+    [ex, datEx] = useState(ex0),
+    [moDat, datMo] = useState(mo0) /* '' = theo chặng đang học */,
+    [tabDat, datTab] = useState(tab0 || 'all'),
     [du, datDu] = useState(false),
     [info, datInfo] = useState<Record<string, boolean>>({}),
-    [hoiCu, datHoi] = useState(() => A.startNeed(ex));
-  const hoi = A.startNeed(ex);
-  /* vừa chọn chặng bắt đầu: mở chặng đó */
-  if (hoi !== hoiCu) {
-    datHoi(hoi);
-    if (hoiCu) datMo((A.examCur(ex) || c0).id);
-  }
-  const S = A.examStages(ex, id),
+    [hoan, datHoan] = useState<{ x: ReturnType<typeof A.chupChang>; id: string } | null>(null),
+    khung = useRef<HTMLElement>(null);
+  const S = A.examStages(ex, xem),
     hoc = S.some(con),
-    C = hoc ? A.examCur(ex) : null;
+    hoi = hoc && chuaChon(ex),
+    C = hoc && !hoi ? A.examCur(ex) : null,
+    G = [...new Set(S.map((c) => A.gocChang(c)))],
+    coMo = S.some((c) => c.id === moDat),
+    het = S.some((c) => c.owned) && !hoc,
+    mo = coMo ? moDat : C ? C.id : hoi ? '' : ((het && A.examCur(ex)) || (A.startThay(G[0].id) && A.findCourse(A.startThay(G[0].id))) || G[0]).id,
+    M = mo ? A.findCourse(mo)! : null,
+    dang = !!C && C.id === mo,
+    X = hoc && M && con(M) ? A.xetChang(ex, mo) : null,
+    kyLich = A.kyLich(),
+    coLich = hoc && !hoi && A.hien('lotrinh'),
+    FM = ex !== 'APTIS' ? A.examFormat(ex) || [] : [],
+    tabs = ([['all', t('ckTab')]] as [string, string][]).concat(
+      coLich ? [['lich', t('btTabLich')]] : [],
+      FM.length ? [['format', 'Cấu trúc đề']] : [],
+      ex === 'VSTEP' ? [['levels', 'Thang điểm']] : [],
+    ),
+    tab = tabs.some((x) => x[0] === tabDat) ? tabDat : 'all',
+    T: TinhTrang = { ex, S, C, hoi, hoc, mo, id: xem || '' };
 
-  const nay = useRef(mo);
   useLayoutEffect(() => {
-    nay.current = mo;
-    if (mo) noi.mo = mo;
+    Object.assign(noi, { ex, mo: dang ? '' : mo, tab });
     A.syncPath();
-  }, [mo]);
-  /* Vào bằng link của chặng khác chặng đang học: cuộn tới chặng đó. Bấm Quay lại thì app đã trả chỗ cuộn cũ, để yên */
-  useEffect(() => {
-    const dau = C ? C.id : (S[0] || { id: '' }).id;
-    if (mo === dau || (C && A.gocChang(C) === A.gocChang(A.findCourse(mo)!) && S[0] === A.gocChang(C)) || (hoi && theoKy)) return;
+  }, [ex, mo, tab, dang]);
+  /* Vào bằng link Lộ trình (Trang chủ, thông báo): đưa hàng thẻ lên sát thanh trên để thấy lịch ngay; bấm Quay lại thì app trả về chỗ cũ nên không cuộn */
+  useLayoutEffect(() => {
+    if (tab0 !== 'lich') return;
     const h = setTimeout(() => {
-      const e = theCua(mo);
-      if (scrollY > 4 || !e || (!C && e.getBoundingClientRect().top < innerHeight * 0.65)) return; /* chưa mua: chặng đã thấy trên màn thì giữ giá ở đầu trang */
-      toi(mo);
-      giuCuon(mo, () => nay.current === mo && !!document.querySelector('.kc-s.mo'));
-      e.classList.add('toi');
-      setTimeout(() => e.classList.remove('toi'), 1800);
-    }, 0);
+      const o = document.querySelector('.c-tabs'),
+        bar = document.querySelector('.topbar');
+      if (o && bar && scrollY < 5) scrollTo(0, Math.max(0, o.getBoundingClientRect().top - bar.getBoundingClientRect().height - 10));
+    }, 60);
     return () => clearTimeout(h);
   }, []);
+  /* Khối khác (nút Đổi ngày thi, link Đặt ngày thi) mở thẻ Lịch học */
+  useLayoutEffect(() => {
+    cua.lich = (ngay) => {
+      datTab('lich');
+      setTimeout(() => {
+        const o = document.getElementById('pl-set'),
+          i = document.getElementById('pl-date');
+        if (o) o.scrollIntoView({ block: o.offsetHeight > innerHeight - 160 ? 'start' : 'center', behavior: muot() });
+        if (ngay && i) i.focus({ preventScroll: true });
+      }, 60);
+    };
+    return () => {
+      cua.lich = null;
+    };
+  }, []);
 
-  /* Bấm ô tốc độ: đổi tốc độ trong cùng chặng thì hàng ô đứng yên, chỉ danh sách bài bên dưới đổi */
-  const moO = (cid: string, nut: Element) => {
-    const moi = mo !== cid,
-      cung = !!mo && A.gocChang(A.findCourse(mo)!) === A.gocChang(A.findCourse(cid)!);
+  /* Mã mở ra khi bấm một bậc: chặng đang học thì đúng khóa đang học; chặng khác thì cùng tốc độ đang theo; chưa chọn gì thì theo câu trả lời tư vấn, rồi tốc độ gợi ý */
+  const maCua = (g: KhoaHoc) => {
+    if (C && A.gocChang(C) === g) return C.id;
+    if (M && A.gocChang(M) === g) return mo;
+    if (!hoc || !con(g)) return A.startThay(g.id) || g.id;
+    if (C) return A.theoTocDo(g, A.speedOf(C)).id;
+    const f = A.startFrom(ex);
+    return (f && A.gocChang(A.findCourse(f)) === g && f) || A.tocDoGoiY(ex, g) || A.startThay(g.id) || g.id;
+  };
+  /* Điện thoại: khung chi tiết nằm dưới bậc thang, đưa bậc thang lên đầu màn để thấy ngay phần vừa đổi */
+  const lenDau = () => {
+    const o = document.querySelector('.kc-s'),
+      bar = document.querySelector('.topbar');
+    if (!o || !bar || innerWidth > 760) return;
+    const y = o.getBoundingClientRect().top - bar.getBoundingClientRect().bottom - 4;
+    if (y > 40) scrollTo({ top: scrollY + y, behavior: muot() });
+  };
+  const xemMa = (cid: string, nut: Element) => {
     giu(nut, () => {
-      datMo(moi ? cid : '');
+      datMo(C && C.id === cid ? '' : cid);
       datDu(false);
     });
-    if (moi && !cung) setTimeout(() => toi(cid, true), 0);
   };
-  /* Bậc thang: mở tại chỗ như bấm tên chặng, không thêm bước Quay lại. Đang ở thẻ khác hoặc mở thẻ trình duyệt mới thì đi như liên kết thường */
-  const bamBac = (c: KhoaHoc, e: MouseEvent) => {
-    const o = document.querySelector(`button[data-ck="${CSS.escape(c.id)}"]`);
-    if (!o || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault();
-    if (mo === c.id) toi(mo, true);
-    else moO(c.id, o);
-  };
-  /* Về khối đầu trang: chặng mới và nút Bắt đầu Bài 1 */
-  const chonHoc = (c: KhoaHoc) => {
+  const doiKhoa = (e: string, nut: Element) =>
+    giu(nut, () => {
+      datEx(e);
+      datMo('');
+      datDu(false);
+      datHoan(null);
+    });
+  const dauKhung = () =>
+    setTimeout(() => {
+      const o = khung.current,
+        bar = document.querySelector('.topbar');
+      if (o && bar && o.getBoundingClientRect().top < bar.getBoundingClientRect().bottom)
+        scrollTo({ top: Math.max(0, scrollY + o.getBoundingClientRect().top - bar.getBoundingClientRect().bottom - 12), behavior: muot() });
+    }, 0);
+  const chuyen = (c: KhoaHoc) => {
+    const x = A.chupChang(ex);
+    if (X && X.nangGio) L.P().mins = X.hoc;
     A.startGo(ex, c.id);
-    datMo(c.id);
+    datMo('');
     datDu(false);
-    datHoi(A.startNeed(ex));
+    datHoan(C ? { x, id: c.id } : null);
     A.rerenderView();
-    setTimeout(() => scrollTo({ top: 0, behavior: muot() }), 0);
+    dauKhung();
+  };
+  const hoanTac = () => {
+    A.traChang(hoan!.x);
+    datHoan(null);
+    datMo('');
+    A.rerenderView();
+    A.toast(t('btUndone'), 'ok');
+  };
+  const doiPhut = (m: number, nut: Element) => doiPlan({ mins: m }, nut);
+  const xepTheo = (nut: Element) => {
+    A.doiLich(ex);
+    veLai(nut);
   };
   const doiDu = (nut: Element) => giu(nut, () => datDu(!du));
   const moKhoa = (i: number) => {
@@ -334,27 +396,6 @@ function MotKhoa({ id, theoKy, c0, noi }: { id: string; theoKy: boolean; c0: Kho
     });
   };
 
-  /* ---------- Thân một chặng ---------- */
-  /* Mở chương trình khác chương trình đang học: một lần bấm là đổi chặng, tốc độ đang theo ngay tại đây (anh 24/12/2026: "chọn chặng để học, hiện giờ em để ở đâu???") */
-  const chon = (c: KhoaHoc): ReactNode => {
-    if (khach() || !C || (C.id === c.id && !hoi) || !con(c) || !A.coBai(c) || !A.startValid(ex, c.id) || A.courseDoneN(c) >= A.courseTotalN(c))
-      return null;
-    const cung = !hoi && A.gocChang(C).id === A.gocChang(c).id,
-      nang = A.startLift(ex, c.id);
-    return (
-      <div className="kc-ch flex items-center justify-between gap-y-2.5 gap-x-4 max-760:flex-col max-760:items-stretch [&_p]:m-0 [&_p]:text-ink2">
-        <p>
-          {(hoi
-            ? c.short || ''
-            : t(cung ? 'spNow' : 'stNow', { tocdo: tenTocDo(C).toLowerCase(), chang: A.stageRange(A.gocChang(C)) || C.target || '' })) +
-            (nang ? ' ' + t('stLift', { daura: nang }) : '')}
-        </p>
-        <button type="button" className="btn btn-sm b-r" data-ckpick={c.id} onClick={() => chonHoc(c)}>
-          {cung ? t('spPick') : t('stPick') + (c.altOf ? ', ' + tenTocDo(c).toLowerCase() : '')}
-        </button>
-      </div>
-    );
-  };
   /* Mua, gia hạn riêng một chặng: chỉ khi khối đầu trang không nói việc này (đang học chặng khác, hoặc bán theo khóa lẻ) */
   const nutMua = (c: KhoaHoc): ReactNode => {
     const ac = A.courseAccess(c.id);
@@ -375,190 +416,178 @@ function MotKhoa({ id, theoKy, c0, noi }: { id: string; theoKy: boolean; c0: Kho
           </button>
         </>
       );
-    if (hoc) {
-      const h = A.buyMoBtn(c, 'btn-sm b-o');
-      return h ? (
-        <Html h={h} />
-      ) : A.url.goal ? (
-        <a className="btn btn-sm b-o" href={A.url.goal(ex)}>
-          {t('cdMonthBtn')}
-        </a>
-      ) : null;
-    }
-    /* vào thẳng chặng ở dưới: khối giá đã cuộn khỏi màn nên có một lối chữ sang tư vấn. Hai chặng đầu vẫn thấy khối giá */
-    return S.filter((x) => !x.altOf).findIndex((x) => x.id === A.gocChang(c).id) > 1 ? (
-      <a className="btn b-link" href={A.url.goal(ex)}>
-        {t(khach() ? 'gNavFind' : 'cdMonthBtn')}
+    if (!hoc) return null; /* khối giá ở ngay trên */
+    const h = A.buyMoBtn(c, 'btn-sm b-o');
+    return h ? (
+      <Html h={h} />
+    ) : A.url.goal ? (
+      <a className="btn btn-sm b-o" href={A.url.goal(ex)}>
+        {t('cdMonthBtn')}
       </a>
     ) : null;
   };
+
+  /* ---------- Khối bản đồ chặng ---------- */
+  const GL = A.goalLegs(ex),
+    thi = hoc ? A.ngayThi(ex) : '',
+    conNgay = thi ? Math.round((+L.parse(thi) - +L.parse(A.today())) / 864e5) : 0,
+    dichXong = hoc && !!C && GL.L.length > 0 && GL.L.every(xongHet),
+    goi = A.account().items.filter((x) => S.some((c) => c.id === x.cid) && (x.left || 0) > 0).sort((a, b) => (b.left || 0) - (a.left || 0))[0],
+    mua = M ? nutMua(M) : null,
+    test = hoi && A.url.placement && A.goalState && A.goalState.testOn() ? A.url.placement(ex) : '';
+  const KX = khach() ? [] : kyDaCo(),
+    TX = KX.length && !KX.includes(ex) ? KX.concat(ex) : KX;
+  const banDo = (
+    <section ref={khung} className="bt relative z-1 card px-6 pt-5 pb-5.5 max-640:px-3.5 max-640:py-4" data-tour-at="owned" data-ex={ex}>
+      <NenTroi />
+      {hoc ? (
+        <div className="flex justify-between items-start gap-y-1.5 gap-x-6 flex-wrap mb-1 max-640:mb-3">
+          <div className="min-w-0">
+            <h2 className="m-0 text-22 font-bold flex items-baseline gap-y-0 gap-x-3 flex-wrap max-640:text-19">
+              {hoi ? t('stAskT', { kythi: ex }) : t(TX.length > 1 ? 'btTitleN' : 'btTitle', { kythi: ex, daura: (X && X.dich) || GL.goal })}
+              {hoi ? null : (
+                <a className="b-link text-14 font-semibold text-redI underline" href={A.url.goal ? A.url.goal(ex) : '#/khoa-hoc'} data-tour-at="goal-more">
+                  {t('ownGoalChg')}
+                </a>
+              )}
+            </h2>
+            {hoi ? (
+              <p className="m-0 text-ink2">{t('btAskS')}</p>
+            ) : dichXong && dang ? (
+              <p className="m-0 text-ink2">{t('btGoalDone')}</p>
+            ) : X && !xongHet(M!) ? (
+              <p className="m-0 text-ink2">
+                {(coLich && kyLich !== ex ? t('btEndDon', { gio: L.gio(X.hoc), kythi: ex }) : t(dang ? 'btEnd' : 'btEndIf')) + ' '}
+                <b className="text-ink whitespace-nowrap">{L.dayDu(X.ngayDich)}</b>
+              </p>
+            ) : null}
+          </div>
+          {!C ? null : thi ? (
+            <p className="m-0 text-right max-640:text-left">
+              <b>{t('btExam', { ngay: L.dayDu(L.parse(thi)) })}</b> <span className="block text-14 text-mute max-640:inline">{t('btExamIn', { n: conNgay })}</span>
+            </p>
+          ) : coLich && kyLich === ex ? (
+            <button type="button" className="btn btn-sm b-o" data-btthi="" onClick={() => cua.lich!(true)}>
+              {t('btExamSet')}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+      <BacChang
+        T={T}
+        maCua={maCua}
+        bam={(g, nut) => {
+          xemMa(maCua(g), nut);
+          setTimeout(lenDau, 0);
+        }}
+      />
+      {M ? (
+        <ChiTiet T={T} bamTocDo={xemMa} chuyen={chuyen} giuLai={(nut) => xemMa(C!.id, nut)} doiPhut={doiPhut} hoanTac={hoan && dang && hoan.id === mo ? hoanTac : null} mua={mua} />
+      ) : test ? (
+        <p className="m-0 mt-4 flex items-center gap-y-2 gap-x-3 flex-wrap text-ink2">
+          <span>{t('btTestQ')}</span>
+          <a className="btn btn-sm b-o" href={test}>
+            {t('btTest')}
+          </a>
+        </p>
+      ) : null}
+      {hoc && !hoi && C ? (
+        <div className="bt-nh flex items-center gap-y-1.5 gap-x-5 flex-wrap mt-3.5 text-14 text-ink2 [&>span]:flex [&>span]:items-center [&>span]:gap-x-2.5 [&>span]:flex-wrap [&_button]:text-14">
+          {coLich ? (
+            kyLich === ex ? (
+              <span>
+                {t('btPace', { gio: L.gio(L.phut()), n: L.P().wd.length })}
+                <button type="button" className="b-link font-semibold [background:none] [border:0] p-0 text-redI underline cursor-pointer min-h-8" data-btnhip="" onClick={() => cua.lich!()}>
+                  {t('btPaceChg')}
+                </button>
+              </span>
+            ) : (
+              <span>
+                {t('btLichKhac', { kythi: kyLich })}
+                <button type="button" className="b-link font-semibold [background:none] [border:0] p-0 text-redI underline cursor-pointer min-h-8" data-btlich={ex} onClick={(e) => xepTheo(e.currentTarget)}>
+                  {t('btLichTheo', { kythi: ex })}
+                </button>
+              </span>
+            )
+          ) : null}
+          {goi && goi.end && !(X && X.han) /* cảnh báo hạn ở trên đã có nút Gia hạn */ ? (
+            <span>
+              {t('btTill', { ngay: A.fmtDate(goi.end) }) + ((goi.left || 0) <= 14 ? ' · ' + t('ownLeft', { n: goi.left || 0 }) : '')}
+              <button type="button" className="b-link font-semibold [background:none] [border:0] p-0 text-redI underline cursor-pointer min-h-8" data-renew={goi.cid}>
+                {t('ownMore')}
+              </button>
+            </span>
+          ) : null}
+        </div>
+      ) : null}
+    </section>
+  );
+
+  /* ---------- Danh sách bài của chặng đang xem ---------- */
   const than = (c: KhoaHoc) => {
     const co = A.coBai(c),
-      dang = !!C && C.id === c.id,
       nx = con(c) ? baiToi(c) : null,
       /* bài học thử còn chưa làm của chặng chưa có quyền học */
       thu = con(c) ? null : A.sessionsOf(c.id).find((s) => A.sessionOpen(c.id, s.id) && !A.sessionStats(s).done),
       sai = co && A.mistakes && !khach() ? A.mistakes.total(c.id) : -1,
-      pick = chon(c),
-      lop = (A.GOAL.classes || []).find((x) => x && x.cid === c.id),
-      phi = lop && lop.fee && !c.owned ? t('spFee', { gia: A.money(lop.fee) }) : '';
-    const vao =
-        nx && !dang && !pick ? (
-          <TiepBai c="" s={nx} cls="btn-sm b-o" co={16} />
-        ) : thu ? (
-          <a className={`btn btn-sm ${hoc ? 'b-o' : 'b-r'}`} data-tour-at="course-go" href={A.url.lesson(thu.id)}>
-            {t('ckTry', { n: thu.no }) + ' '}
-            <Icon ve="next" s={16} />
-          </a>
-        ) : null,
-      mua = nutMua(c);
+      nguon = A.nguonChang ? A.nguonChang(A.gocChang(c)) : '',
+      muc = A.stageRange(A.gocChang(c)),
+      doDang = !dang && nx && A.courseDoneN(c) > 0;
     return (
-      <div className="kc-b flex flex-col gap-3.5 px-5 pt-3.5 pb-5 [border-top:1px_solid_var(--line)] max-640:px-2.5 max-640:pt-3 max-640:pb-3.5" id={'kc-b-' + c.id}>
-        <p className="m-0 text-ink2 hidden max-1100:block">
-          {dang && !hoi ? (
-            <>
-              <span className="tag t-red">{t('ownOn')}</span>{' '}
-            </>
-          ) : null}
-          {A.paceWhy(c)}
-        </p>
-        {pick}
-        {dang || pick ? null : <p className="m-0 text-ink2">{[c.short, phi].filter(Boolean).join(' ')}</p>}
-        {!dang && co && con(c) && A.courseDoneN(c) ? (
-          <>
-            <DuongNho c={c} cur={nx} chu="" anChu />
-            <Html h={A.titles ? A.titles.hint(c.id) : ''} />
-          </>
-        ) : null}
-        {vao || mua || co || sai >= 0 ? (
-          <div className="flex items-center gap-2.5 flex-wrap">
-            {vao}
-            {mua}
-            <span className="kc-l flex items-center gap-y-1.5 gap-x-3.5 flex-wrap ml-auto first:ml-0 max-640:ml-0">
-              {co ? (
-                <button
-                  type="button"
-                  className="btn b-link"
-                  data-ckinfo={c.id}
-                  aria-expanded={!!info[c.id]}
-                  onClick={(e) =>
-                    giu(e.currentTarget, () => {
-                      datInfo({ ...info, [c.id]: !info[c.id] });
-                      datDu(false);
-                    })
-                  }
-                >
-                  {t(info[c.id] ? 'ckBack' : 'ckInfo')}
-                </button>
-              ) : null}
-              {sai >= 0 ? (
-                <a className="btn btn-sm b-o ws-link" data-tour-at="wrongbook" href={A.url.mistakes(c.id)}>
-                  <Icon ve="redo" s={15} />
-                  {' Sổ câu sai' + (sai ? ' ' : '')}
-                  {sai ? <i>{sai}</i> : null}
-                </a>
-              ) : null}
-            </span>
-          </div>
-        ) : null}
-        {!co || info[c.id] ? <ChiTietChang c={c} du={du} doiDu={doiDu} /> : <DanhSachBai c={c} du={du} doiDu={doiDu} moKhoa={moKhoa} />}
-      </div>
-    );
-  };
-  /* Nhãn trong ô tốc độ: đang học, đã xong. Nhãn cả chặng: hết hạn, chưa mua, đang soạn */
-  const nhanO = (c: KhoaHoc): [string, string] | null =>
-    C && C.id === c.id && !hoi
-      ? ['t-red', t('ownOn')]
-      : con(c) && xongChang(c)
-        ? ['t-grn', t('ckDone')]
-        : !C && !hoi && !khach() && c.owned && A.startOf(ex) === c.id
-          ? ['t-gray', t('spFollow')]
-          : !A.courseHasLessons(c) && A.startThay(c.id)
-            ? ['t-gray', t('stageSoon')]
-            : null;
-  const nhanChang = (g: KhoaHoc): [string, string] | null => {
-    const ac = A.courseAccess(g.id);
-    return !A.courseHasLessons(g) && !A.viaAlt(g.id) && !A.startThay(g.id)
-      ? ['t-gray', t('stageSoon')]
-      : hoc && ac === 'exp'
-        ? ['t-red', t('mapExp')]
-        : hoc && ac === 'none'
-          ? ['t-gray', 'Chưa mua']
-          : null;
-  };
-  /* Dòng phụ của một chặng: trước mức bắt đầu, sau mục tiêu */
-  const ghiChu = (c: KhoaHoc) => {
-    const G = A.goalLegs(ex),
-      P = A.pathOf(ex),
-      rk = (x: KhoaHoc) => P.indexOf(x.altOf || x.id),
-      R = G.L.map(rk),
-      v = rk(c);
-    if (!R.length || v < 0 || G.L.some((x) => x.id === c.id || x.altOf === c.id)) return '';
-    return v > Math.max(...R) ? t('ownPast', { daura: G.goal }) : v < Math.min(...R) ? t('ownPre') : '';
-  };
-  const chang = (g: KhoaHoc) => {
-    const O = A.tocDoCua(g, id),
-      co = O.map((o) => o.c).filter(Boolean) as KhoaHoc[],
-      m = co.find((c) => c.id === mo),
-      dang = !!C && !hoi && co.some((c) => c.id === C.id),
-      N = nhanChang(g),
-      phu = hoc ? ghiChu(g) : '',
-      muc = A.stageRange(g),
-      nguon = A.nguonChang ? A.nguonChang(g) : '';
-    /* ô trình độ chạy theo tốc độ đang học, không thì tốc độ học được nhiều nhất */
-    const vong = dang ? C! : co.slice().sort((a, b) => A.courseProgress(b) - A.courseProgress(a))[0];
-    return (
-      <section key={g.id} className={`kc-s rounded-18 scroll-mt-18 bg-card [box-shadow:0_1px_0_var(--line2),0_0_0_1px_var(--line)]${m ? ' mo' : ''}${dang ? ' on' : ''}`} data-ckid={g.id}>
-        <div className="kc-h">
-          <Html h={A.oChang(vong, dang)} />
-          <h3 className="kc-t flex-1 min-w-0 flex flex-col gap-0.25 m-0 [font:inherit] max-640:[&_small]:text-13 max-640:[&_b]:text-[16.5px]">
-            <b>
-              {(muc ? t('ownStage', { chang: muc }) + (A.speedTx(g) ? ' ' + A.speedTx(g) : '') : A.courseName(g)) + (nguon ? ' ' : '')}
-              <Html h={nguon} />
-            </b>
-            {phu ? <small>{phu}</small> : null}
+      <section className="kc-b card flex flex-col gap-3.5 px-5 pt-4 pb-5 max-640:px-2.5 max-640:pt-3 max-640:pb-3.5" id={'kc-b-' + c.id} data-kcb={c.id}>
+        <div className="flex items-center gap-y-2 gap-x-3 flex-wrap">
+          <h3 className="m-0 text-18 font-semibold flex-[1_1_260px] min-w-0">
+            {t('btList2', { chang: muc || c.target || '' }) + (G.length && A.tocDoCua(A.gocChang(c), c.id).filter((o) => o.c).length > 1 ? ', ' + tenTocDo(c) : '') + (nguon ? ' ' : '')}
+            <Html h={nguon} />
           </h3>
-          {N ? <span className={'tag ' + N[0]}>{N[1]}</span> : null}
+          {C && !dang ? <span className="tag t-gray">{t('btPreview')}</span> : null}
+          <span className="kc-l flex items-center gap-y-1.5 gap-x-3.5 flex-wrap">
+            {thu ? (
+              <a className={`btn btn-sm ${hoc ? 'b-o' : 'b-r'}`} data-tour-at="course-go" href={A.url.lesson(thu.id)}>
+                {t('ckTry', { n: thu.no }) + ' '}
+                <Icon ve="next" s={16} />
+              </a>
+            ) : doDang ? (
+              <a className="btn btn-sm b-o" href={A.url.lesson(nx.id)}>
+                {t('btGoOn', { n: nx.no }) + ' '}
+                <Icon ve="next" s={16} />
+              </a>
+            ) : null}
+            {co ? (
+              <button
+                type="button"
+                className="btn b-link"
+                data-ckinfo={c.id}
+                aria-expanded={!!info[c.id]}
+                onClick={(e) =>
+                  giu(e.currentTarget, () => {
+                    datInfo({ ...info, [c.id]: !info[c.id] });
+                    datDu(false);
+                  })
+                }
+              >
+                {t(info[c.id] ? 'ckBack' : 'ckInfo')}
+              </button>
+            ) : null}
+            {sai >= 0 ? (
+              <a className="btn btn-sm b-o ws-link" data-tour-at="wrongbook" href={A.url.mistakes(c.id)}>
+                <Icon ve="redo" s={15} />
+                {' Sổ câu sai' + (sai ? ' ' : '')}
+                {sai ? <i>{sai}</i> : null}
+              </a>
+            ) : null}
+          </span>
         </div>
-        <div
-          className="sp-g"
-          role="group"
-          aria-label={t('spGroup', { chang: muc || g.target || '' })}
-          onClick={(e) => {
-            const b = (e.target as Element).closest<HTMLElement>('button[data-ck]');
-            if (b) moO(b.dataset.ck!, b);
-          }}
-        >
-          {O.map((o) => (
-            <Html
-              key={o.sp}
-              h={A.oTocDo(
-                o,
-                o.c
-                  ? {
-                      why: 1,
-                      nay: dang && C!.id === o.c.id,
-                      mo: mo === o.c.id,
-                      at: `data-ck="${A.esc(o.c.id)}"`,
-                      id: 'kc-b-' + A.esc(o.c.id),
-                      nhan: nhanO(o.c),
-                    }
-                  : { why: 1 },
-              )}
-            />
-          ))}
-        </div>
-        {m ? than(m) : null}
+        {!co || info[c.id] ? <ChiTietChang c={c} du={du} doiDu={doiDu} /> : <DanhSachBai c={c} du={du} doiDu={doiDu} moKhoa={moKhoa} />}
       </section>
     );
   };
-
-  const FM = ex !== 'APTIS' ? A.examFormat(ex) || [] : [],
-    tabs = [['all', t('ckTab')]].concat(FM.length ? [['format', 'Cấu trúc đề']] : [], ex === 'VSTEP' ? [['levels', 'Thang điểm']] : []);
   return (
     <>
       {!S.some((c) => c.owned) && A.afiNote ? <Html h={A.afiNote(ex)} /> : null}
-      {hoi ? <Html h={A.startAsk(ex, 1)} /> : C ? <DauDangHoc ex={ex} c={C} bam={bamBac} /> : <DauCaKhoa ex={ex} S={S} c0={c0} />}
+      {TX.length > 1 ? <TabKhoa X={TX} ex={ex} doi={doiKhoa} /> : null}
+      {hoc ? null : <DauCaKhoa ex={ex} S={S} c0={M || S[0]} />}
+      {banDo}
       {tabs.length > 1 ? (
         <div className="row c-tabs gap-2.5 flex-wrap">
           <div className="filters" role="group" aria-label="Mục" data-tour-at="course-tabs">
@@ -574,26 +603,60 @@ function MotKhoa({ id, theoKy, c0, noi }: { id: string; theoKy: boolean; c0: Kho
         <CauTrucDe ex={ex} />
       ) : tab === 'levels' ? (
         <ThangDiem />
-      ) : (
-        <div className="kc flex flex-col gap-3" data-tour-at="stages">
-          {[...new Set(S.map((c) => A.gocChang(c)))].map(chang)}
-        </div>
-      )}
+      ) : tab === 'lich' ? (
+        kyLich === ex ? (
+          <LichHoc trung={dang} />
+        ) : (
+          <section className="card pad flex items-center justify-between gap-y-3 gap-x-5 flex-wrap">
+            <p className="m-0">{t('btLichKhacS', { kythi: kyLich, moi: ex })}</p>
+            <span className="flex gap-2.5 flex-wrap">
+              <button type="button" className="btn b-r" data-btlich={ex} onClick={(e) => xepTheo(e.currentTarget)}>
+                {t('btLichTheo', { kythi: ex })}
+              </button>
+              {KX.includes(kyLich) ? (
+                <button type="button" className="btn b-o" onClick={(e) => doiKhoa(kyLich, e.currentTarget)}>
+                  {t('btLichXem', { kythi: kyLich })}
+                </button>
+              ) : null}
+            </span>
+          </section>
+        )
+      ) : M ? (
+        than(M)
+      ) : null}
+      {duoi}
     </>
   );
 }
+/* Địa chỉ theo chỗ đang xem. goc: địa chỉ của trang lúc xem chặng đang học */
+export const duongKhoa = (noi: Noi, goc: string) =>
+  noi.tab === 'lich' && noi.ex === A.kyLich()
+    ? '#/lo-trinh'
+    : noi.mo && noi.ex
+      ? A.url.course(noi.mo)
+      : noi.ex === (kyDaCo()[0] || noi.ex)
+        ? goc
+        : A.url.course(noi.ex.toLowerCase());
 
 dangKy('course', (id = '') => {
   const ky = A.examList().find((e) => e.toLowerCase() === id),
     PL = A.planned(),
     c0 = ky ? A.examCur(ky) || (PL && A.findCourse(PL.cid)) || A.trialCourse(ky) : A.findCourse(id);
   if (!c0 || (c0.altOf && !c0.owned && !A.curReady(c0) && !A.dangSoan())) return null;
-  const noi = { mo: c0.id };
+  const noi: Noi = { ex: c0.exam, mo: ky ? '' : id, tab: 'all' },
+    co = A.COURSES.some((c) => c.owned) && A.monthsOn();
   return {
-    title: t('ckTitle', { kythi: c0.exam }),
-    crumb: ['#/khoa-hoc', khach() ? t('gNavFee') : 'Khóa học'],
-    edit: () => '#/soan/khoa-hoc/' + noi.mo,
-    path: () => A.url.course(noi.mo),
-    than: <MotKhoa id={id} theoKy={!!ky} c0={c0} noi={noi} />,
+    title: co ? 'Khóa học' : t('ckTitle', { kythi: c0.exam }),
+    crumb: co ? undefined : ['#/khoa-hoc', khach() ? t('gNavFee') : 'Khóa học'],
+    edit: () => '#/soan/khoa-hoc/' + (noi.mo || (A.examCur(noi.ex) || c0).id),
+    path: () => (noi.ex !== c0.exam || noi.tab === 'lich' ? duongKhoa(noi, '#/khoa-hoc') : ky && !noi.mo ? A.url.course(id) : A.url.course(noi.mo || (A.examCur(noi.ex) || c0).id)),
+    than: <TrangKhoa ex0={c0.exam} mo0={ky ? '' : c0.id} xem={ky ? undefined : id} noi={noi} />,
   };
+});
+/* Link Lộ trình cũ, thẻ Lộ trình ở Trang chủ, thông báo: mở thẻ Lịch học */
+dangKy('plan', () => {
+  if (!A.hien('lotrinh')) return { title: t('btTabLich'), crumb: ['#/', 'Trang chủ'], edit: () => '#/chu-giao-dien', than: <KhoaLoTrinh /> };
+  const ex = A.kyLich(),
+    noi: Noi = { ex, mo: '', tab: 'lich' };
+  return { title: 'Khóa học', edit: () => '#/quy-tac-hoc', path: () => duongKhoa(noi, '#/khoa-hoc'), than: <TrangKhoa ex0={ex} mo0="" tab0="lich" noi={noi} /> };
 });

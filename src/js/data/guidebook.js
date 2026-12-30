@@ -46,7 +46,7 @@
           I('Việc hôm nay', 'App chia sẵn việc cần làm mỗi ngày cho tới ngày thi. Bạn bấm Làm ở từng việc, làm xong thì việc đó được đánh dấu. Muốn xem các ngày tới, bạn bấm Xem cả lộ trình.', 'today'),
           I('Nhà tiên tri', 'Bé đoán khả năng bạn đạt mục tiêu dựa vào điểm làm đề, tiến độ khóa và việc bạn học có đều không. Bấm Dựa vào gì? để xem từng phần.', 'odds'),
           I('Chọn bé đồng hành', 'Bạn đổi bé học cùng ngay tại đây. Màu của app sẽ đổi theo màu của bé.', 'buddy'),
-          I('Menu các khu', 'Menu có Khóa học, Lộ trình, Luyện tập, Thi thử, Module khác, Đăng ký thi, Tiến độ, Hồ sơ và Sổ tay hướng dẫn này. Trên máy tính, mục nào có mũi tên thì bạn bấm vào để mở các mục bên trong.', 'nav'),
+          I('Menu các khu', 'Menu có Khóa học, Luyện tập, Thi thử, Module khác, Đăng ký thi, Tiến độ, Hồ sơ và Sổ tay hướng dẫn này. Trên máy tính, mục nào có mũi tên thì bạn bấm vào để mở các mục bên trong.', 'nav'),
           I('Chuỗi ngày học', 'Ngọn lửa là số ngày bạn học liền nhau. Bạn bấm vào để xem lịch học.', 'stats'),
           I('Nút dấu hỏi', 'Trang nào cũng có nút này. Bạn bấm vào để xem lại hướng dẫn của trang, mở Sổ tay này, hoặc nhắn, gọi cho trung tâm.', 'help'),
           I('Hỏi bé', 'Muốn hỏi về khóa học, học phí hay cách dùng app, bạn bấm bé ở góc dưới.', 'tutor')
@@ -67,22 +67,24 @@
           I('Hồ sơ', 'Ở đây bạn xem mục tiêu, thời hạn khóa, đơn hàng, danh hiệu, đổi mật khẩu và chỉnh cài đặt.', 'profile')
         ], 'Bạn nên dùng tai nghe khi làm bài nghe và cho phép dùng micro khi luyện nói.', '#/'),
 
-      P(H, 'Khóa học và bài học', 'khoa-hoc', 'Trang Khóa học: mục tiêu của bạn và chọn lộ trình',
-        'Trang này có một thẻ cho kỳ thi bạn đang theo: lộ trình, kèm tiến độ và thời hạn. Khối Tư vấn đạt mục tiêu mới ở trên cùng giúp bạn chọn lộ trình mới. Bạn chỉ cần cho biết mức cần đạt, ngày thi và giờ học mỗi ngày, app sẽ khuyên tốc độ học và số tháng nên đăng ký.', [
-          I('Tư vấn đạt mục tiêu mới', 'Khi đã có khóa, thanh này luôn nằm trên cùng, cuộn trang vẫn thấy, kèm một câu gợi ý theo mục tiêu của bạn. Bấm nút trên thanh để mở bộ câu hỏi, bấm Về khóa đang học để quay lại. Nếu chưa có khóa, trang mở thẳng vào bộ tư vấn.', 'ctabs'),
-          I('Khóa học của bạn', 'Mỗi khóa bạn đang có hoặc đang học thử là một thẻ. Bấm vào thẻ để mở trang khóa, xem đủ các chặng và mọi bài học.', 'kh-list'),
-          I('Mục tiêu của bạn', 'Kỳ thi bạn đang theo có một thẻ, ghi mức bạn cần đạt, thời hạn, tiến độ và bài học nên học tiếp. Trên đường đi, mỗi ô là một bài, chọn một ô để xem bài đó học gì. Bấm ô có dấu + để xem hết các bài. Bạn bấm Học tiếp để vào bài, hoặc bấm vào từng chặng để xem kỹ hơn.', 'owned'),
-          I('Gia hạn, chọn mục tiêu cao hơn', 'Bấm Gia hạn thì số tháng mới được cộng vào thời hạn đang có. Dưới thanh trượt, app cho biết số tháng bạn chọn vừa, thiếu hay dư so với lộ trình của bạn. Gói VSTEP và APTIS cho bạn đổi mục tiêu lúc nào cũng được, bạn bấm Đổi mục tiêu để chọn lại.', 'goal-more'),
-          I('Tư vấn đạt mục tiêu', 'Bạn trả lời vài câu về kỳ thi, mức cần đạt, trình độ, ngày thi và giờ học mỗi ngày. App khuyên bạn nên học tốc độ nào, rồi so ba tốc độ: mỗi ngày cần học bao lâu, học bao lâu thì xong. Bạn đổi tốc độ lúc nào cũng được. Nếu chưa rõ trình độ, bạn làm bài kiểm tra ngay trong trang.', '2|goalplan'),
+      P(H, 'Khóa học và bài học', 'khoa-hoc', 'Trang Khóa học: các chặng, bài học, lịch học',
+        'Mỗi khóa bạn đang có là một tab. Trong tab có mục tiêu của bạn, bậc thang các chặng, danh sách bài học và lịch học đến ngày thi.', [
+          I('Khóa học của bạn', 'Bấm tên khóa để xem khóa đó. Dưới tên là chặng bạn đang học và số bài đã học.', 'kh-list'),
+          I('Mục tiêu và ngày thi', 'Đầu khung ghi mức bạn cần đạt, ngày thi và ngày học xong cả lộ trình. Muốn học lên mức khác, bạn bấm Đổi mục tiêu.', 'goal-more'),
+          I('Các chặng', 'Mỗi bậc là một chặng, bé đứng ở chặng bạn đang học, lá cờ là mục tiêu. Dưới mỗi bậc có ngày học xong.', 'stages'),
+          I('Đổi chặng, đổi tốc độ', 'Bấm một chặng khác, hoặc một ô tốc độ, để xem trước. App đặt chặng đang học và chặng mới cạnh nhau: còn bao nhiêu bài, mỗi ngày học ít nhất bao lâu, ngày nào xong. Bấm nút chuyển thì mới đổi. Bài đã học vẫn được giữ, và bạn có nút Hoàn tác.', 'owned'),
+          I('Lịch học', 'Thẻ Lịch học chia bài học, đề luyện và đề thi thử vào từng ngày tới hôm thi. Bạn đổi ngày thi và số phút học mỗi ngày ở đây.', 'course-tabs'),
+          I('Tư vấn đạt mục tiêu mới', 'Khối này nằm cuối trang. Bấm vào để chọn mục tiêu mới hoặc thêm kỳ thi khác. Nếu chưa có khóa, trang mở thẳng vào bộ tư vấn.', 'ctabs'),
+          I('Tư vấn đạt mục tiêu', 'Bạn trả lời vài câu về kỳ thi, mức cần đạt, trình độ, ngày thi và giờ học mỗi ngày. App khuyên bạn nên học tốc độ nào, rồi so ba tốc độ: mỗi ngày học ít nhất bao lâu, bao lâu thì xong. Bạn đổi tốc độ lúc nào cũng được. Nếu chưa rõ trình độ, bạn làm bài kiểm tra ngay trong trang.', '2|goalplan'),
           I('Đăng ký mấy tháng?', 'App chọn sẵn số tháng vừa với lộ trình, bạn kéo thanh để đổi. Mốc có dấu sao là mốc giảm sâu. Gói đang có đủ dùng thì phần này không hiện.'),
           I('Thêm để học hiệu quả hơn', 'Bạn chọn Mentor theo ngày hoặc theo tháng, rồi tích vào gói cần thêm. Không cần thì để trống. Bấm nút chữ i để xem mỗi gói làm được gì. Tổng tiền nằm ngay trên nút mua. Muốn hỏi trước khi mua, bạn bấm Nhắn Zalo tư vấn.', '2|text:Thêm để học hiệu quả hơn'),
           I('Thông tin từng khóa', 'Muốn xem nội dung, số bài và mức đạt được của một khóa, bạn mở danh sách này rồi bấm tên khóa.', '3|cindex')
         ], 'Nếu chưa rõ trình độ, bạn bấm Làm bài kiểm tra ở câu hỏi về trình độ hiện tại.', '#/khoa-hoc'),
       P(H, 'Khóa học và bài học', 'mot-khoa', 'Trang một khóa: các chặng và bài học',
-        'Mỗi kỳ thi có một trang khóa, gồm mọi chặng. Dưới mỗi chặng có 3 tốc độ học, mỗi tốc độ là một chương trình riêng. Bạn bấm vào tốc độ nào thì thấy bài của tốc độ đó, muốn chuyển sang thì bấm Học theo tốc độ này.', [
-          I('Chặng đang học', 'Đầu trang ghi chặng bạn đang học, số bài đã xong và nút vào bài tiếp theo.', 'course-go'),
-          I('Các chặng', 'Bấm tên một chặng để mở danh sách bài, bấm lần nữa để thu gọn. Chặng chưa tới bạn vẫn mở xem trước được. Trong chặng có nút Thông tin chặng nói rõ chặng dành cho ai, học xong làm được gì.', 'stages'),
-          I('Cấu trúc đề, Thang điểm', 'Có ở khóa VSTEP và TOEIC. Thẻ Cấu trúc đề, Thang điểm nói đề thi gồm những phần nào, chấm điểm ra sao.', 'course-tabs'),
+        'Mỗi kỳ thi có một trang khóa, gồm mọi chặng. Mỗi chặng có 3 tốc độ học, mỗi tốc độ là một chương trình riêng và cần số giờ học mỗi ngày khác nhau.', [
+          I('Chặng đang học', 'Dưới bậc thang là chặng bạn đang học, số bài đã xong, ngày học xong và nút vào bài tiếp theo.', 'course-go'),
+          I('Các chặng', 'Bấm một chặng để xem chặng đó dành cho ai, có bao nhiêu bài và danh sách bài học bên dưới. Chặng chưa tới bạn vẫn mở xem trước được.', 'stages'),
+          I('Bài học, Lịch học, Cấu trúc đề, Thang điểm', 'Thẻ Bài học là danh sách bài của chặng đang xem, thẻ Lịch học là việc từng ngày. Ở VSTEP và TOEIC có thêm thẻ Cấu trúc đề, Thang điểm nói đề thi gồm những phần nào, chấm điểm ra sao.', 'course-tabs'),
           I('Sổ câu sai của chặng', 'Mọi câu bạn làm sai trong chặng đều nằm ở đây. Số đỏ là số câu còn sai.', 'wrongbook'),
           I('Bài đã đạt', 'Dấu tích xanh nghĩa là bạn đã đạt mốc. Khi muốn làm lại, bạn bấm Ôn lại.', 'css:.sess-row:has(.sess.passed)'),
           I('Bài đang học', 'Vòng phần trăm cho biết bạn đã làm được bao nhiêu. Bạn bấm Học tiếp để vào bài.', 'css:.sess-row:has(.sess.doing)'),
@@ -252,8 +254,8 @@
           I('Câu mẫu Writing', 'Các câu mẫu cho thư và bài luận, kèm nghĩa và cách dùng. Học xong, bạn làm bài ghép câu.', '3|box:Mở thư')
         ], '', '#/module/nhin-tranh'), { on: false }),
 
-      P(H, 'Lộ trình và tiến độ', 'lo-trinh', 'Lộ trình đến ngày thi',
-        'Bạn đặt ngày thi và số phút học mỗi ngày, app sẽ xếp các bài còn lại, đề luyện và đề thi thử vào từng ngày.', [
+      P(H, 'Lộ trình và tiến độ', 'lo-trinh', 'Lịch học đến ngày thi',
+        'Lịch học là một thẻ trong trang Khóa học. Bạn đặt ngày thi và số phút học mỗi ngày, app sẽ xếp các bài còn lại, đề luyện và đề thi thử vào từng ngày.', [
           I('Ngày thi và mục tiêu', 'Ngày thi, trình độ mục tiêu, số bài và đề còn lại.', 'text:THI NGÀY'),
           I('Kịp hay quá dày', 'App cho biết lộ trình có kịp ngày thi không. Nếu lộ trình quá dày, bạn xem được còn bao nhiêu việc chưa xếp vừa và nên học thêm thế nào.', 'css:.pl-ok, .pl-warn'),
           I('Các giai đoạn', 'Học nền tảng, rồi thi thử và nước rút.', 'text:Học nền tảng'),

@@ -199,7 +199,7 @@ export function TheLoTrinh() {
           </p>
         </div>
         <a className="btn b-r" href="#/lo-trinh">
-          {(han ? A.uiTx('plAskBtn') : 'Lập lộ trình') + ' '}
+          {(han ? A.uiTx('plAskBtn') : 'Lập lịch học') + ' '}
           <Icon ve="next" s={16} />
         </a>
       </section>
@@ -211,7 +211,7 @@ export function TheLoTrinh() {
     tre = L.chuaKip();
   return (
     <section className="card pad pl-home grid grid-cols-[auto_minmax(0,1fr)] gap-5.5 [align-items:start] max-640:grid-cols-[1fr]" data-tour-at="today">
-      <a className="pl-count flex flex-col items-center justify-center w-26 h-26 rounded-[50%] bg-acT text-acI no-underline text-center flex-none" href="#/lo-trinh" aria-label={`${days} ngày đến ngày thi${ky}, xem lộ trình`}>
+      <a className="pl-count flex flex-col items-center justify-center w-26 h-26 rounded-[50%] bg-acT text-acI no-underline text-center flex-none" href="#/lo-trinh" aria-label={`${days} ngày đến ngày thi${ky}, xem lịch học`}>
         <b>{days}</b>
         <small>
           {'ngày đến '}
@@ -226,7 +226,7 @@ export function TheLoTrinh() {
             <h3>{n === T.length ? 'Xong hết việc hôm nay rồi!' : `Việc hôm nay (${n}/${T.length})`}</h3>
           </div>
           <a className="btn b-link" href="#/lo-trinh">
-            Xem cả lộ trình ›
+            Xem lịch học ›
           </a>
         </div>
         {tre ? (

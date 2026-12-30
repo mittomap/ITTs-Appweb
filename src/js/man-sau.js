@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 3182b92f0faa6a03 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu ff0fca8fe80b5a15 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -2497,7 +2497,7 @@
             nhan: "Ngày thi dự kiến",
             gt: p2.examDate,
             type: "date",
-            phu: import_app11.A.hien("lotrinh") ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { className: "text-13 font-semibold no-underline mt-0.5", href: "#/lo-trinh", children: "Xem lộ trình đến ngày thi ›" }) : null
+            phu: import_app11.A.hien("lotrinh") ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { className: "text-13 font-semibold no-underline mt-0.5", href: "#/lo-trinh", children: "Xem lịch học đến ngày thi ›" }) : null
           }
         )
       ] })

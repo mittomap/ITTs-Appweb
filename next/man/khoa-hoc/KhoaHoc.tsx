@@ -5,9 +5,10 @@ import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho, useNghe } from '../nen/man';
 import { BoTuVan } from '../tu-van/BoTuVan';
 import { MayTuVan } from '../tu-van/may';
-import { HangKhoa, MoiKyThi, TheKhoaGon, TheMucTieu, TheNangCap } from './the';
+import { duongKhoa, kyDaCo, TrangKhoa, type Noi } from './MotKhoa';
+import { HangKhoa, TheKhoaGon, TheNangCap } from './the';
 
-/* Trang Khóa học. Đã có khóa: các thẻ mục tiêu, trên cùng một khối mời Tư vấn đạt mục tiêu mới; bấm vào thì trang hiện bộ tư vấn, có nút quay về.
+/* Trang Khóa học. Đã có khóa: khóa, chặng, lịch học ở một chỗ (MotKhoa.tsx), dưới cùng một khối mời Tư vấn đạt mục tiêu mới; bấm vào thì trang hiện bộ tư vấn, có nút quay về.
    Chưa có khóa: mở thẳng bộ tư vấn (đó là việc chính của họ). Bộ tư vấn: ../tu-van/BoTuVan.tsx */
 const t = A.uiTx,
   KHOA = 'itts-courses-tab';
@@ -109,7 +110,7 @@ function moSan(ask: NonNullable<ReturnType<typeof A.goalAsk>>) {
   G.set({ nhap: 0, nhapK: k }, true);
 }
 
-function KhoaHoc({ noi }: { noi: { tab: string } }) {
+function KhoaHoc({ noi }: { noi: { tab: string; k: Noi } }) {
   useDuLieu();
   const giu = useGiuCho(),
     [tabDat, datTab] = useState(noi.tab),
@@ -157,18 +158,7 @@ function KhoaHoc({ noi }: { noi: { tab: string } }) {
     scrollTo(0, 0);
   };
 
-  const X = MO
-    ? A.examList()
-        .concat(Object.keys(A.PATHS))
-        .filter((e, i, L) => L.indexOf(e) === i && mine.some((c) => c.exam === e))
-        .sort((a, b) => het(a) - het(b)) /* khóa còn hạn đứng trước khóa hết hạn */
-    : [];
-  function het(e: string) {
-    return mine.some((c) => c.exam === e && A.courseAccess(c.id) === 'on') ? 0 : 1;
-  }
-  const theo = A.focusExam(), /* kỳ thi đang theo (vừa đổi mục tiêu sang) đứng trước */
-    theoTruoc = (x: string, y: string) => +(y === theo) - +(x === theo),
-    nhan = <Html h={A.afiPickNote ? A.afiPickNote() : ''} />,
+  const nhan = <Html h={A.afiPickNote ? A.afiPickNote() : ''} />,
     don = <Html h={A.ordCard ? A.ordCard() : ''} />;
 
   if (tab === 'goal') {
@@ -227,35 +217,29 @@ function KhoaHoc({ noi }: { noi: { tab: string } }) {
       </>
     );
   }
+  if (MO)
+    return (
+      <>
+        {nhan}
+        <Html h={A.earlyBanner()} />
+        {don}
+        <TrangKhoa ex0={kyDaCo()[0]} mo0="" noi={noi.k} duoi={<MoiTuVan mo={moTuVan} />} />
+      </>
+    );
+  /* bán theo khóa lẻ: mỗi khóa đã mua một thẻ */
   return (
     <>
       {nhan}
       {hai ? <MoiTuVan mo={moTuVan} /> : null}
-      {MO ? <HangKhoa X={A.xepKy(X.slice().sort(theoTruoc))} /> : null}
       <Html h={A.earlyBanner()} />
       {don}
       <Html h={A.startAskAll()} />
       <section className="stack">
         <div className="luoi g-own [&:has(.hz)]:grid-cols-[minmax(0,1fr)]">
-          {MO ? (
-            <>
-              {A.xepKy(
-                A.studyExams()
-                  .filter((e) => X.includes(e))
-                  .sort(theoTruoc),
-              ).map((e) => (
-                <TheMucTieu key={e} ex={e} />
-              ))}
-              <MoiKyThi X={X} />
-            </>
-          ) : (
-            <>
-              {mine.map((c) => (
-                <TheKhoaGon key={c.id} c={c} />
-              ))}
-              <TheNangCap />
-            </>
-          )}
+          {mine.map((c) => (
+            <TheKhoaGon key={c.id} c={c} />
+          ))}
+          <TheNangCap />
         </div>
       </section>
     </>
@@ -273,10 +257,11 @@ dangKy('courses', () => {
     if (tab) ghiLS({ ctab: tab });
     else tab = ls().ctab || '';
   }
-  const noi = { tab };
+  const noi = { tab, k: { ex: '', mo: '', tab: 'all' } as Noi };
   return {
     title: 'Khóa học',
     edit: () => (noi.tab === 'goal' ? '#/chon-lo-trinh' : '#/soan/khoa-hoc'),
+    path: () => (noi.tab === 'goal' || !noi.k.ex ? '#/khoa-hoc' : duongKhoa(noi.k, '#/khoa-hoc')),
     than: <KhoaHoc noi={noi} />,
   };
 });

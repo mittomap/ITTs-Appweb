@@ -111,7 +111,7 @@
   /* Tên khu vực của một link (dùng cho bong bóng lời nhắn...) */
   A.routeArea = (h) => {
     h = A.legacyHash(h) || h || '#/';
-    if (/^#\/?$/.test(h) || /^#\/lo-trinh/.test(h)) return 'home';
+    if (/^#\/?$/.test(h)) return 'home'; if (/^#\/lo-trinh/.test(h)) return 'course'; /* thẻ Lịch học của trang Khóa học */
     if (/^#\/khoa-hoc\/[\w-]+\/buoi-/.test(h)) return 'lesson';
     if (/^#\/khoa-hoc\/[\w-]+\/so-cau-sai/.test(h)) return 'mistakes';
     if (/^#\/khoa-hoc/.test(h)) return 'course';

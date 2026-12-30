@@ -2,14 +2,16 @@ import { useState, type ReactNode } from 'react';
 import { A, type NgayHoc, type NhapLoTrinh } from '../nen/app';
 import { Be, DauTrang, Icon } from '../nen/chung';
 import { Html } from '../nen/html';
-import { dangKy, useDuLieu, useGiuCho, useNghe, veLai } from '../nen/man';
+import { useDuLieu, useGiuCho, useNghe, veLai } from '../nen/man';
 import { HangViec, HoiKetQuaThi, LoViec } from './manh';
 
-/* Lộ trình đến ngày thi: đếm ngày, việc hôm nay, 7 ngày tới, cài đặt. Phần tính (chia việc, kịp hay chưa, gợi ý số phút): A.loTrinh ở src/js/views/plan.js */
+/* Thẻ Lịch học trong trang Khóa học (30/12/2026, anh chọn gộp trang Lộ trình vào đây; #/lo-trinh mở thẳng thẻ này, xem ../khoa-hoc/MotKhoa.tsx): việc hôm nay, 7 ngày tới, nhịp học, ngày thi. Phần tính (chia việc, kịp hay chưa, gợi ý số phút): A.loTrinh ở src/js/views/plan.js */
 const L = A.loTrinh,
   t = A.uiTx;
 const muot = (): ScrollBehavior => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
-const doiPlan = (o: { mins?: number; wd?: number[] }, nut: Element) => {
+/* Trang Khóa học đang mở thì đổi sang thẻ Lịch học, cuộn tới phần nhịp học; ngay: đặt con trỏ ở ô ngày thi */
+export const cua: { lich: ((ngay?: boolean) => void) | null } = { lich: null };
+export const doiPlan = (o: { mins?: number; wd?: number[] }, nut: Element) => {
   Object.assign(L.P(), o);
   A.store.save();
   veLai(nut);
@@ -20,8 +22,8 @@ const NutPhut = ({ m }: { m: number }) => (
   </button>
 );
 
-/* Kịp hay chưa, và làm gì để kịp */
-function TinhHinh({ q }: { q: ReturnType<typeof L.tongQuan> }) {
+/* Kịp hay chưa, và làm gì để kịp. gon: chỉ hiện khi chưa kịp (khung chặng đang học) */
+export function TinhHinh({ q, gon }: { q: ReturnType<typeof L.tongQuan>; gon?: boolean }) {
   const gio = L.gio(L.phut());
   if (q.hoiChang) return null;
   if (q.tight && q.up)
@@ -65,12 +67,7 @@ function TinhHinh({ q }: { q: ReturnType<typeof L.tongQuan> }) {
               type="button"
               className="btn btn-sm b-o"
               data-pdate=""
-              onClick={() => {
-                const i = document.getElementById('pl-date');
-                if (!i) return;
-                i.scrollIntoView({ block: 'center', behavior: muot() });
-                i.focus({ preventScroll: true });
-              }}
+              onClick={() => cua.lich && cua.lich(true)}
             >
               {t('plFixDate')}
             </button>
@@ -78,6 +75,7 @@ function TinhHinh({ q }: { q: ReturnType<typeof L.tongQuan> }) {
         </div>
       </div>
     );
+  if (gon) return null;
   return (
     <p className="pl-ok flex gap-2 items-start text-14 mt-2.5 text-grnI">
       <Icon ve={q.sapMo && A.icon.info ? 'info' : 'check'} s={15} />
@@ -161,13 +159,12 @@ function CaiDat({ dau }: { dau: boolean }) {
     L.luu(D);
     datD({});
     ve();
-    A.toast('Đã cập nhật lộ trình');
+    A.toast('Đã cập nhật lịch học');
     A.rerenderView();
-    setTimeout(() => scrollTo({ top: 0 }), 0);
   };
   return (
     <section className="card pad stack" id="pl-set">
-      <h2 style={{ fontSize: 18 }}>{dau ? 'Lập lộ trình của bạn' : 'Cài đặt lộ trình'}</h2>
+      <h2 style={{ fontSize: 18 }}>{dau ? 'Lập lịch học của bạn' : 'Nhịp học, ngày thi'}</h2>
       <div className="form">
         <div className="field">
           <label htmlFor="pl-date">{'Ngày thi' + (A.studyExams().length > 1 && T.exam ? ' ' + T.exam : '')}</label>
@@ -214,7 +211,8 @@ function CaiDat({ dau }: { dau: boolean }) {
   );
 }
 
-function LoTrinh() {
+/* trung: khối chặng ở trên đã có khung kịp hay chưa kịp */
+export function LichHoc({ trung }: { trung?: boolean }) {
   useDuLieu();
   const days = A.examDays();
   if (days == null || days <= 0)
@@ -225,7 +223,7 @@ function LoTrinh() {
         ) : (
           <DauTrang
             mood="hi"
-            ten="Lộ trình đến ngày thi"
+            ten="Lịch học đến ngày thi"
             phu={
               days === 0
                 ? 'Hôm nay là ngày thi, chúc bạn thi thật tốt! Nếu còn thi tiếp, bạn đặt ngày thi mới nhé.'
@@ -241,15 +239,12 @@ function LoTrinh() {
     xong = n === q.T.length,
     sau = q.ngay.slice(7);
   return (
-    <>
-      <section className="pl-hero grid grid-cols-[auto_minmax(0,1fr)_auto] gap-5.5 items-center max-640:grid-cols-[1fr] max-640:gap-3.5 card pad">
-        <div className="pl-count flex flex-col items-center justify-center w-26 h-26 rounded-[50%] bg-acT text-acI no-underline text-center flex-none big">
-          <b>{days}</b>
-          <small>{'ngày đến ngày thi' + L.tenThi()}</small>
-        </div>
+    <div className="pl-2 grid grid-cols-[minmax(0,1fr)_minmax(300px,360px)] gap-4 items-start max-1100:grid-cols-[minmax(0,1fr)]">
+      <div className="flex flex-col gap-4 min-w-0">
+      <section className="pl-hero card pad">
         <div className="pl-sum">
-          <div className="eyebrow">{`Thi ngày ${L.dayDu(q.exam)} · Mục tiêu ${q.muc}`}</div>
           <h2>{`Còn ${q.conBai} bài học${q.sapMo ? ` (thêm ${q.sapMo} bài sắp mở)` : ''}${q.conDe ? `, ${q.conDe} đề thi thử` : ''}`}</h2>
+          <p className="muted text-14 m-0 mt-0.5">{`${days} ngày đến ngày thi${L.tenThi()}`}</p>
           {q.khoaHet ? (
             <CanhHan
               ve={
@@ -273,7 +268,7 @@ function LoTrinh() {
                   {t('plLack', { ngay: A.fmtDate(q.hetHan.ngay), n: q.hetHan.n })}
                 </CanhHan>
               ) : null}
-              <TinhHinh q={q} />
+              {trung ? null : <TinhHinh q={q} />}
             </>
           )}
           {q.nhip ? (
@@ -284,7 +279,6 @@ function LoTrinh() {
           ) : null}
           {q.gioBuoi ? <p className="muted text-14 mx-0 mt-1.5 mb-0">{t('plApp', { gio: L.gio(q.gioBuoi) })}</p> : null}
         </div>
-        <Be mood={q.sesOver ? 'think' : 'happy'} s={84} />
       </section>
       {q.hoiChang ? (
         <Html h={A.startAsk(q.ex0)} />
@@ -329,18 +323,19 @@ function LoTrinh() {
       {sau.length ? (
         <details className="card pad pl-all [&_summary]:cursor-pointer">
           <summary>
-            <b>{`Xem toàn bộ lộ trình (${q.ngay.length} ngày học)`}</b>
+            <b>{`Xem toàn bộ lịch học (${q.ngay.length} ngày học)`}</b>
           </summary>
           <Tuan ds={sau} />
         </details>
       ) : null}
+      </div>
       <CaiDat key="sua" dau={false} />
-    </>
+    </div>
   );
 }
 
 /* Mở thẳng trang khi chưa có khóa còn hạn: nói vì sao, đưa đúng một nút */
-function KhoaLoTrinh() {
+export function KhoaLoTrinh() {
   useDuLieu();
   const het = A.loaiHV() === 'het',
     W = !het && A.ordSaid ? A.ordSaid() : null;
@@ -367,13 +362,3 @@ function KhoaLoTrinh() {
     </div>
   );
 }
-
-dangKy('plan', () => {
-  const mo = A.hien('lotrinh');
-  return {
-    title: 'Lộ trình đến ngày thi',
-    crumb: ['#/', 'Trang chủ'],
-    edit: () => (mo ? '#/quy-tac-hoc' : '#/chu-giao-dien'),
-    than: mo ? <LoTrinh /> : <KhoaLoTrinh />,
-  };
-});

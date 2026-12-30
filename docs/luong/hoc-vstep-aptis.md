@@ -10,7 +10,7 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 |---|---|---|
 | `#/khoa-hoc/<mã>/buoi-N[/phan-M\|/tu-danh-gia]` | `lesson` | React `next/man/bai-hoc/` (trạng thái, chấm, lưu: `may.ts`; + `notes.js` ngăn sổ tay) |
 | `#/khoa-hoc/<mã>/so-cau-sai` | `mistakes` | React `next/man/hoc-vien/SoCauSai.tsx`; thẻ câu, danh sách `views/mistakes.js` |
-| `#/lo-trinh` | `plan` | React `next/man/lo-trinh/LoTrinh.tsx`, thẻ và mảnh `manh.tsx`; lịch, số phút, Nhà tiên tri: `A.loTrinh` ở `views/plan.js` |
+| `#/lo-trinh` | `plan` | thẻ Lịch học của trang Khóa học (`TrangKhoa` ở `next/man/khoa-hoc/MotKhoa.tsx`); ruột thẻ `next/man/lo-trinh/LoTrinh.tsx` (`LichHoc`), mảnh `manh.tsx`; lịch, số phút, Nhà tiên tri: `A.loTrinh` ở `views/plan.js` |
 | Chặng bắt đầu, chọn chặng rồi tốc độ, hộp Đổi chặng, tốc độ | | `start-stage.js` (`A.startOf`, `A.startNeed`, `A.startAsk`, `A.startPick`, `A.startGo`, `A.startFast`: chặng tốc độ Nhanh) |
 | Ghi âm, nghe lại bài Nói (Luyện tập, Thi thử) | | `ghi-am.js` (`A.ghi`); bản ghi chỉ nằm trong phiên, không gửi đi |
 | `#/luyen-tap/kho-de-<vstep\|aptis\|toeic>` (`#/luyen-tap`: kho đang theo) | `practice` | Ba tab kỳ thi: `next/man/luyen-tap/LuyenTap.tsx`, theo dạng và đề mini: `TheoDang.tsx`, tab `TabKho` ở `the-de.tsx`; kiểm `scripts/kho-de-test.js` |
@@ -54,7 +54,7 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | `pace.js`, `timing.js`, `examclock.js` | Đo nhịp học, nhận xét thời gian, đồng hồ thi chống gian lận |
 | `sessionsload.js` | Tải sau các gói `dist/hoc`, `sau`, `de`, `bai-<khóa>` (docs/03 mục 3) |
 
-Trang khóa (mọi chặng của một kỳ thi, dưới mỗi chặng 3 ô tốc độ `A.tocDoCua`, `A.oTocDo`): React `next/man/khoa-hoc/MotKhoa.tsx`, phần tính `views/khoa.js`; các chặng khác trong cột bài của màn học: `stgRow` (`views/lesson.js`). Kiểm: `scripts/khoa-test.js`.
+Trang Khóa học (thẻ từng khóa, bậc thang chặng, xem trước rồi mới đổi, thẻ Bài học và Lịch học): React `next/man/khoa-hoc/MotKhoa.tsx` (trang), `Bac.tsx` (bậc thang, ba tốc độ, bảng so), `tranh.tsx` (cây, nền trời, màu), `bai.tsx` (hàng bài, thông tin chặng); phần tính `views/khoa.js` (`A.xetChang` ngày xong nếu học chặng này, `A.tocDoGoiY`, `A.chupChang`, `A.traChang` Hoàn tác, `A.kyLich`, `A.doiLich`); các chặng khác trong cột bài của màn học: `next/man/bai-hoc/MucLuc.tsx`. Kiểm: `scripts/khoa-test.js`, `cao-the-test.js`.
 
 Kỳ thi, khóa của một đề: `A.examOf`, `A.courseOfT` (`data/courses.js`). Bài học của khóa: `A.sessionsOf`, `A.findSession`, `A.courseHasLessons` (`data/vstep.js`). Quyền mở bài học: `A.courseAccess`, `A.sessionOpen`; kỳ thi được thấy: `A.myExams`, `A.startExam` (`views/pages.js`). Dạng trang trong bài học vẽ theo `q.kind` ở `views/lesson.js`.
 

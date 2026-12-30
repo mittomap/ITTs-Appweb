@@ -4,8 +4,7 @@
   const { icon, store } = A;
   const NAV = [
     ['#/', 'Trang chủ', 'home', /^#\/?$/],
-    ['#/khoa-hoc', 'Khóa học', 'book', /^#\/(khoa-hoc|chon-lo-trinh|kiem-tra-dau-vao)/],
-    ['#/lo-trinh', 'Lộ trình', 'flag', /^#\/lo-trinh/],
+    ['#/khoa-hoc', 'Khóa học', 'book', /^#\/(khoa-hoc|lo-trinh|chon-lo-trinh|kiem-tra-dau-vao)/], /* 30/12/2026: Lộ trình thành thẻ Lịch học trong trang Khóa học, #/lo-trinh mở thẳng thẻ đó */
     ['#/luyen-tap', 'Luyện tập', 'test', /^#\/luyen-tap/],
     ['#/thi-thu', 'Thi thử', 'timer', /^#\/thi-thu/],
     ['#/module', 'Module khác', 'grid', /^#\/module/, 'Module'],
@@ -74,7 +73,7 @@
   ];
   /* Trang cần tài khoản: khách chỉ thấy thẻ mời đăng nhập (anh 18/12/2026: khách chỉ thấy các gói và học thử) */
   const G0 = A.auth && A.auth.guest;
-  const GUEST_WALL = [[/^#\/tien-do/, 'Tiến độ', 'page'], [/^#\/ho-so/, 'Hồ sơ', 'page'], [/^#\/dang-ky-thi/, 'Đăng ký thi', 'page'], [/^#\/lo-trinh$/, 'Lộ trình', 'page'], [/^#\/(luyen-tap|thi-thu|khoa-hoc\/[\w-]+)\/so-cau-sai$/, 'Sổ câu sai', 'page'], [/^#\/bai-giao/, 'Bài thầy giao', 'page'], [/^#\/hoi-mentor/, 'Hỏi Mentor', 'mentor']];
+  const GUEST_WALL = [[/^#\/tien-do/, 'Tiến độ', 'page'], [/^#\/ho-so/, 'Hồ sơ', 'page'], [/^#\/dang-ky-thi/, 'Đăng ký thi', 'page'], [/^#\/lo-trinh$/, 'Lịch học', 'page'], [/^#\/(luyen-tap|thi-thu|khoa-hoc\/[\w-]+)\/so-cau-sai$/, 'Sổ câu sai', 'page'], [/^#\/bai-giao/, 'Bài thầy giao', 'page'], [/^#\/hoi-mentor/, 'Hỏi Mentor', 'mentor']];
   /* Tiêu đề thẻ trình duyệt. Khách vào thẳng từ Google (bản Next): giữ tiêu đề máy chủ đã ghi (RULES.seo), vì Google lấy tiêu đề sau khi app vẽ xong */
   const cat = (p) => p.replace(/\/+$/, '');
   A.datTieuDe = (t) => { const S = window.ITTS_TT; document.title = G0 && S && cat(location.pathname) === cat(S.p) ? S.t : t + ' · The Tutors'; };
@@ -86,7 +85,7 @@
   /* Mục trên menu: khung React (next/man/nen/Khung.tsx) và khung chờ bên dưới cùng đọc ở đây.
      trai: menu trái máy tính; duoi: thanh dưới điện thoại (bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm, views/hub.js); them: trang đang mở nằm trong nút Thêm */
   const TOUR = { '#/so-tay': 'guidebook', '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-  A.LOGO = 'assets/logo.png?v=1798612248';
+  A.LOGO = 'assets/logo.png?v=1798618502';
   /* Nhánh menu trái mở hay gập: nhớ lần bấm gần nhất. Chưa bấm lần nào thì Luyện tập mở sẵn, Module khác mở khi đang ở trang module (mở cả hai thì menu dài quá màn hình laptop) */
   const NHANH = { practice: 'itts-nav-kho', modules: 'itts-nav-mod' };
   const nhanhMo = (k, hash) => { let v = null; try { v = localStorage.getItem(NHANH[k]); } catch (e) { /* máy chặn lưu: theo mặc định */ } return v == null ? k === 'practice' || /^#\/module/.test(hash) : v !== '0'; };
@@ -100,7 +99,7 @@
   A.menuCua = (hash) => {
     const mOn = !G0 && !!A.mentor && !(A.MENTOR_ROOM && A.MENTOR_ROOM.on === false) && (() => { const M = A.mentor(); return (M.unl && M.uLeft > 0) || M.left > 0 || !!M.pend; })(); /* M.pend: Mentor tháng đã mua, chưa bấm Bắt đầu */
     const so = A.mhwList ? A.mhwList().filter((h) => !h.res).length : 0; /* bài Mentor giao chưa làm: số đỏ trên mục Luyện tập */
-    const hien = (n) => (n[0] !== '#/dang-ky-thi' || !A.examRegFor || A.examRegFor()) && (!A.hien || ((n[0] !== '#/lo-trinh' || A.hien('lotrinh')) && (n[0] !== '#/tien-do' || A.hien('tiendo')))); /* ai thấy mục nào: loai-hv.js */
+    const hien = (n) => (n[0] !== '#/dang-ky-thi' || !A.examRegFor || A.examRegFor()) && (!A.hien || (n[0] !== '#/tien-do' || A.hien('tiendo'))); /* ai thấy mục nào: loai-hv.js */
     const L = (!G0 ? NAV.filter(hien) : tuVanMo() ? GNAV() : GNAV().slice(1).map((n) => (n[0] === '#/hoc-thu' ? ['#/', n[1], n[2], /^#\/?$|^#\/(hoc-thu|luyen-tap|thi-thu|module|tu-van)/] : n))).map((n) => ({ href: hash.indexOf(n[0] + '/kho-de-') === 0 ? hash : n[0] /* đang ở một tab của Luyện tập, Thi thử: bấm lại không thêm lịch sử */, ten: n[1], ngan: n[4] || n[1], icon: n[2], on: n[3].test(hash), tour: TOUR[n[0]], so: n[0] === '#/luyen-tap' ? so : 0 }));
     /* Menu trái máy tính: mục Luyện tập là một nhánh mở, gập được, bên trong là từng kỳ thi (anh 28/12/2026), cùng danh sách và thứ tự với hàng tab trong trang (A.testExams).
        Mặc định mở, nhớ lần bấm gần nhất. Chỉ một kỳ thi thì vẫn là mục Luyện tập. Menu thu còn biểu tượng (dưới 1024px) và thanh dưới điện thoại không đủ chỗ: giữ một mục Luyện tập, đổi kho ở hàng tab (nav-gon, nav-cay: app.css) */
@@ -111,7 +110,7 @@
       return ds.map((M) => { const tam = !!M.tam && !(A.adminMode && A.adminMode()); return { href: M.href, ten: M.name, ngan: M.name + (tam ? ', ' + A.uiTx('modTam') : ''), icon: '', on: la(M), so: 0, tam: tam ? M.id : '' }; }); };
     const tach = () => L.flatMap((x) => { const k = x.tour, con = k === 'practice' ? tachKho(x) : k === 'modules' ? tachMod(x) : null; if (!con) return [x]; const mo = nhanhMo(k, hash);
       return [Object.assign({}, x, { lop: 'nav-gon' }), { href: '', ma: k, ten: k === 'practice' ? A.uiTx('navKho') : x.ten, ngan: x.ngan, icon: x.icon, on: x.on && (!mo || !con.some((c) => c.on)), trong: x.on, tour: k, so: x.so, mo, con }]; });
-    return { trai: G0 ? L : tach(), duoi: G0 ? L : L.filter((x) => !/^#\/(lo-trinh|tien-do|ho-so|so-tay|module|dang-ky-thi)$/.test(x.href) && (x.href !== '#/hoi-mentor' || mOn)), them: /^#\/(tien-do|ho-so|so-tay|module|dang-ky-thi|bai-giao|lo-trinh|danh-hieu)/.test(hash) || (!mOn && /^#\/hoi-mentor/.test(hash)) };
+    return { trai: G0 ? L : tach(), duoi: G0 ? L : L.filter((x) => !/^#\/(tien-do|ho-so|so-tay|module|dang-ky-thi)$/.test(x.href) && (x.href !== '#/hoi-mentor' || mOn)), them: /^#\/(tien-do|ho-so|so-tay|module|dang-ky-thi|bai-giao|danh-hieu)/.test(hash) || (!mOn && /^#\/hoi-mentor/.test(hash)) };
   };
   /* Khung chờ lúc gói React chưa tới: cùng lớp với khung thật nên không xê dịch, menu bấm được ngay; cụm nút bên phải để một ô trống giữ chiều cao, có thật khi khung React tới */
   function khungCho(v, hash) {
