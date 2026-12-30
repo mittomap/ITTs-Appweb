@@ -319,7 +319,7 @@ Anh chốt: coi như app đã ra mắt; vào app mà chưa đăng nhập là **k
 - **Dữ liệu:** câu hỏi nằm trong `localStorage['itts-mentor-q'].asks` (thêm `ctx`, `trial`, `from: 'lesson' | 'note'`), lượt hỏi thử đã dùng `S.mentorFree`.
 
 ### 15b. Hỏi Mentor qua Zoom (hàng chờ)
-- **Mô tả:** trang `#/hoi-mentor` (menu Hỏi Mentor trên máy tính; điện thoại: tab **Mentor** ở thanh dưới khi có gói Mentor dùng được, thay chỗ tab Đăng ký (Đăng ký thi vẫn mở ở Hồ sơ); chưa có gói thì mở bằng nút trên ô Mentor ở Trang chủ, Hồ sơ, từ 18/12/2026). Mỗi ngày có các khung giờ trực (mặc định 9:00–12:00, 15:00–20:00), mỗi phòng Zoom một Mentor (mặc định 2 phòng). Đầu trang hiện gói Mentor đang dùng (Mentor theo tuần, tháng còn bao nhiêu ngày, hết hạn ngày nào; Mentor theo ngày còn mấy buổi), cùng kiểu ô thời hạn ở Hồ sơ (`A.mentorLimits`). Học viên có gói Mentor ghi câu hỏi (không bắt buộc khi xếp hàng gặp Zoom, bắt buộc khi nhắn hỏi Mentor), đính kèm bài (nút nhỏ, tối đa 3 tệp), rồi bấm Xếp hàng; bấm Xếp hàng app tự hỏi quyền mic, camera, thông báo. Chọn kỹ năng ẩn mặc định, admin bật lại bằng `askSkill`. Ô mic/camera gọn 1 dòng: đủ quyền thì dòng tick, thiếu thì nút Cho phép, bị chặn thì cách bật lại và link Kiểm tra lại (hoặc hỏi thẳng từ bài học, mục 15). Màn chờ hiện vị trí và giờ vào phòng dự kiến; học viên học tiếp ở trang khác, đến lượt thì thanh báo hiện trên mọi trang (bíp, rung), có `callSecs` giây để vào, gọi `maxCalls` lần không vào thì chuyển người kế tiếp. Trong phòng có đồng hồ lượt (`turnMins` phút, báo trước `warnMins` phút), mic, camera, Rời phòng. Ngoài giờ trực (hoặc hết ca khi chưa tới lượt) thì thành tin nhắn hỏi Mentor, Mentor trả lời trong admin, học viên thấy ở mục Câu hỏi và các lượt của bạn. Câu hỏi còn **Chờ trả lời** thì học viên **Sửa**, **Bổ sung** (thêm chữ, đính kèm) hoặc **Rút lại** (có hỏi xác nhận); đã trả lời thì khóa sửa, thay bằng **Hỏi thêm**: câu hỏi nối tiếp nằm chung một chuỗi với câu trả lời, trở lại Chờ trả lời. Admin thấy dấu "Đã sửa lúc…", phần bổ sung và cả chuỗi; ô trả lời luôn trả lời phần mới nhất. Chưa có gói Mentor thì trang mời chọn gói.
+- **Mô tả:** trang `#/hoi-mentor` (menu Hỏi Mentor trên máy tính; điện thoại: tab **Mentor** ở thanh dưới khi có gói Mentor dùng được, thay chỗ tab Đăng ký (Đăng ký thi vẫn mở ở Hồ sơ); chưa có gói thì mở bằng nút trên ô Mentor ở Trang chủ, Hồ sơ, từ 18/12/2026). Mỗi ngày có các khung giờ trực (mặc định 18:00–20:00, mỗi ngày), mỗi phòng Zoom một Mentor (mặc định 2 phòng). Đầu trang hiện gói Mentor đang dùng (Mentor theo tuần, tháng còn bao nhiêu ngày, hết hạn ngày nào; Mentor theo ngày còn mấy buổi), cùng kiểu ô thời hạn ở Hồ sơ (`A.mentorLimits`). Học viên có gói Mentor ghi câu hỏi (không bắt buộc khi xếp hàng gặp Zoom, bắt buộc khi nhắn hỏi Mentor), đính kèm bài (nút nhỏ, tối đa 3 tệp), rồi bấm Xếp hàng; bấm Xếp hàng app tự hỏi quyền mic, camera, thông báo. Chọn kỹ năng ẩn mặc định, admin bật lại bằng `askSkill`. Ô mic/camera gọn 1 dòng: đủ quyền thì dòng tick, thiếu thì nút Cho phép, bị chặn thì cách bật lại và link Kiểm tra lại (hoặc hỏi thẳng từ bài học, mục 15). Màn chờ hiện vị trí và giờ vào phòng dự kiến; học viên học tiếp ở trang khác, đến lượt thì thanh báo hiện trên mọi trang (bíp, rung), có `callSecs` giây để vào, gọi `maxCalls` lần không vào thì chuyển người kế tiếp. Trong phòng có đồng hồ lượt (`turnMins` phút, báo trước `warnMins` phút), mic, camera, Rời phòng. Ngoài giờ trực (hoặc hết ca khi chưa tới lượt) thì thành tin nhắn hỏi Mentor, Mentor trả lời trong admin, học viên thấy ở mục Câu hỏi và các lượt của bạn. Câu hỏi còn **Chờ trả lời** thì học viên **Sửa**, **Bổ sung** (thêm chữ, đính kèm) hoặc **Rút lại** (có hỏi xác nhận); đã trả lời thì khóa sửa, thay bằng **Hỏi thêm**: câu hỏi nối tiếp nằm chung một chuỗi với câu trả lời, trở lại Chờ trả lời. Admin thấy dấu "Đã sửa lúc…", phần bổ sung và cả chuỗi; ô trả lời luôn trả lời phần mới nhất. Chưa có gói Mentor thì trang mời chọn gói.
   - **Chọn phòng (15/12/2026):** mỗi thẻ phòng hiện số người chọn phòng đó và giờ chờ dự kiến; thẻ tổng hiện số người chọn "Mentor nào rảnh trước" (trước 16/12 ghi "Mentor nào rảnh trước"). Ô ghi câu hỏi có nút chọn **Mentor nào rảnh trước** (mặc định, hàng chung) hoặc đích danh một phòng đang mở, kèm giờ chờ. Đang chờ thì bấm **Đổi phòng** được một lần, đổi xong xếp lại cuối hàng phòng mới (`A.mq.moveRoom`). Phòng chọn đích danh mà đóng thì người đó vào phòng nào trống trước.
   - **Chỉ 2 phòng (anh chốt 15/12/2026):** Phòng 1 (`p1`), Phòng 2 (`p2`). Bỏ Phòng đặc biệt và Phòng ngoài giờ; bản lưu cũ có `p3`, `p4` thì tự bỏ.
   - **Tên mentor = tên phòng Zoom:** không còn danh sách mentor (bỏ tên mẫu Cô Lan, Thầy Huy, bản lưu cũ tự bỏ). Đã nối máy chủ và Zoom thì tên phòng lấy theo tên cuộc họp Zoom; chưa nối thì tên phòng trong admin.
@@ -1613,14 +1613,13 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
   - VSTEP và APTIS: 149, 289, 399, 532, 665, 599, 699, 799, 799, 888, 977, 999 nghìn.
   - TOEIC: 179, 349, 479, 639, 799, 719, 839, 959, 959, 1.069, 1.179, 1.199 nghìn.
   - 5 tháng đắt hơn 6 tháng, 8 tháng bằng 9 tháng là CỐ Ý. Không sửa, không báo là lỗi. Khách chọn 5 tháng thì dưới thanh có câu mời đổi sang 6 tháng (`A.campBetter`, chữ `moBetter`, `moSame`).
-- **App kèm Mentor** (`GOAL.mCombo`): chỉ bán ở mốc 1, 3, 6, 9, 12 tháng, giá trọn gói. VSTEP và APTIS 590, 1.490, 2.490, 3.390, 4.290 nghìn; TOEIC 619, 1.560, 2.590, 3.530, 4.460 nghìn. Mốc để 0 thì không bán. Hàm: `A.comboPrice`, `A.comboMarks`, `A.comboUp`, `A.comboMentor`.
-- **Không bán riêng Mentor:** đang có gói app còn hạn thì mua thêm được Mentor theo buổi hoặc theo tháng. Chưa có app, hoặc app đã hết hạn, thì chỉ mua App kèm Mentor. Mentor theo tháng không dài hơn hạn gói app (`A.mentorCap`).
+- **App kèm Mentor**: đã bỏ 30/12/2026. Mua app và Mentor cùng lúc thì cộng giá thật của hai phần (mục cuối về ba nhóm bán).
+- **Mentor theo ngày, theo tháng cần có gói app còn hạn**, vì Mentor gỡ câu sai và bài ngắn trong app. Chưa có thì mua gói app cùng lúc. Mentor theo tháng không dài hơn hạn gói app (`A.mentorCap`). Mentor 1-1 và Giáo viên 1-1 không cần gói app.
   - Còn buổi mà app hết hạn: buổi vẫn giữ trong 6 tháng, gia hạn app là dùng tiếp (`A.mq.right().cho`; chữ `hanTitle`, `hanText`, `hanBtn`).
   - Từ 30/12/2026 (anh chốt: phải có app mới vào phần Mentor) gói Mentor theo tháng cũng vậy: app hết hạn thì chờ, gia hạn app là dùng tiếp tới hết hạn gói Mentor, không cộng bù thời gian chờ (chữ `hanTextM`).
-  - Người đang có app gia hạn app và Mentor cùng số tháng thì tính giá App kèm Mentor.
 - **Mentor** (`A.MENTOR_UNITS`, bảng `table`): theo buổi 1 tới 9, theo tháng 1 tới 12. Mentor theo tuần đang tắt.
-- **Học 1-1**: đã thay bằng Học 1 kèm 1, buổi 60 phút (mục cuối file này, 29/12/2026).
-- **Admin:** Bán hàng › Trang chọn lộ trình › Bảng giá theo tháng; Bán hàng › Bảng giá › Mentor; Bán hàng › Học 1-1. Bản nháp cũ mở ra thì tự nhận giá mới, giá đã sửa tay thì giữ (`content.js`).
+- **Học 1-1**: nay là Mentor 1-1 và Giáo viên 1-1 theo buổi, 60 phút (mục "Ba nhóm bán").
+- **Admin:** Bán hàng › Trang chọn lộ trình › Bảng giá theo tháng; Bán hàng › Bảng giá › Mentor; Bán hàng › Mentor 1-1, Giáo viên 1-1. Bản nháp cũ mở ra thì tự nhận giá mới, giá đã sửa tay thì giữ (`content.js`).
 
 ### Lời khuyên chọn gói (`A.goalAdvise`, `goal-calc.js`)
 
@@ -1631,12 +1630,11 @@ Anh dặn 28/12/2026: từ giờ học, tốc độ, ngày thi khách chọn, ph
 - **Chưa kịp ngày thi:** gói chỉ dài tới ngày thi. Mua dài hơn không giúp kịp, trừ khi khách dời ngày thi.
 - **Gói ngắn hơn lộ trình:** nói hết gói học được bao nhiêu phần trăm, mời chọn gói đủ. **Gói dài hơn mức cần:** nói dư bao lâu, mời gói vừa đủ.
 - **Mentor không thay được giờ học.** Sát ngày thi thì gợi ý 3 buổi, lộ trình từ 3 tháng thì gợi ý 4 buổi, thiếu giờ học nhiều thì không mời Mentor mà gợi ý buổi 1-1 đầu tiên để chọn phần cần ôn trước.
-- **Đang chọn App kèm Mentor dài hơn mức cần:** nếu gói app đủ dùng cộng vài buổi Mentor rẻ hơn thì nói ra.
 - Chữ sửa ở admin › Trang chọn lộ trình (`GOAL.text.kn...`), ngưỡng: `advLongWeeks` (26 tuần là khá dài), `advMaxH`, `advReview`.
 - Kiểm: `node scripts/goi-y-goi-test.js` quét hơn 15.000 tổ hợp, có so app với web.
 - Khung chọn khóa của tài khoản demo: chọn Học viên chưa mua khóa nào thì Mentor, module khóa lại, vì không bán riêng Mentor.
 - **Anh góp ý tối 28/12/2026 (ảnh chụp màn tư vấn), áp cho app, màn khách, web:**
-  - **Dấu ★ mốc giảm sâu** dưới mọi thanh chọn số tháng, số buổi: `GOAL.mStars` (tháng, dùng cả cho App kèm Mentor), `MENTOR_UNITS.*.stars`. Chú thích: chữ `moStar`. Hàm `A.starList`, `A.vachMoc`.
+  - **Dấu ★ mốc giảm sâu** dưới mọi thanh chọn số tháng, số buổi: `GOAL.mStars` (tháng), `MENTOR_UNITS.*.stars`. Chú thích: chữ `moStar`. Hàm `A.starList`, `A.vachMoc`.
   - **Bên phải mỗi cách** (`o.dk`, chữ `knDk...`): "tối thiểu 4 tháng"; đang còn hạn thì "gia hạn tối thiểu 2 tháng" hoặc "không cần gia hạn".
   - **Tốc độ chọn sẵn là thẻ App gợi ý:** `pace: 'auto'` trong `A.goalCalc`, đọc `adv.tu`. Học viên tự bấm thì giữ, tới khi đổi kỳ thi, mức cần đạt hoặc trình độ (`paceSig`). Đang học dở bản nào thì chọn bản đó. Lớp Cấp tốc, Mentor, 1-1 không bao giờ tự chọn. Tốc độ nào cũng trễ mà bản Bình thường chưa mở bài thì chọn bản đã mở.
   - **Thời gian ghi theo tháng**, làm tròn nửa tháng, dưới 4 tuần mới ghi tuần: `A.lauTx`, `A.lauNgay`, cả lộ trình thì `A.lauR(R)`. Phép tính bên trong vẫn theo ngày, tuần. Chữ dùng `{tuan}` tự có đơn vị, `A.dien` bỏ chữ "tuần" thừa của bản nháp cũ.
@@ -1678,7 +1676,7 @@ Anh dặn: khung tư vấn giúp khách chọn số tháng và phần mua thêm 
   - Giá gạch là giá thường thật của đúng số tháng đó (549.000đ, 955.000đ, 1.337.000đ), kèm ngày kết thúc. Không gạch "12 × 199.000đ" vì không ai trả giá đó.
   - Mã giảm giá không cộng dồn (trừ mã dùng thử giảm 100%). Người đang học gia hạn cũng được giá này. Đơn tạo trước giờ hết ưu đãi giữ giá trong thời gian giữ đơn. Hai điều đầu đổi được từng chiến dịch.
 - **Mentor theo ngày, tháng** (`A.MENTOR_UNITS`; theo tuần đã tắt, giá theo bảng 28/12/2026): giá đơn vị đầu và mức giảm cho mỗi đơn vị mua thêm. "Theo bài học" đổi thành "theo ngày" ở mọi chỗ vì app trừ theo ngày.
-- **Học 1-1**: đã thay bằng Học 1 kèm 1 (mục cuối file này, 29/12/2026).
+- **Học 1-1**: nay là Mentor 1-1 và Giáo viên 1-1 theo buổi (mục "Ba nhóm bán").
 - Có chiến dịch mà mốc ưu đãi dài hơn lại rẻ hơn số tháng lộ trình cần (vd cần 2 tháng 382.000đ, mốc 3 tháng 298.500đ) thì app và web gợi ý thẳng mốc đó, kèm câu "Lộ trình cần 2 tháng, giá 382.000đ. Gói 3 tháng đang ưu đãi còn 298.500đ." (`R.sugMonths`, chữ `campNeed`). Hết chiến dịch tự về đúng số tháng cần.
 - Kiểm: `scripts/ban-test.js` (giá, ngày đầu, ngày cuối, ngày sau chiến dịch, khóa giá đơn, gói chung, tài khoản cũ, gia hạn).
 
@@ -1809,19 +1807,26 @@ Anh duyệt đăng 7 trang chính sách, app bổ sung những điều chính s�
 - Chữ sửa ở admin › Cài đặt › Chữ giao diện (`noRefund`, `swapNote`, `coAgree*`, `hd*`, `ds*`, `tkDev`, `termsUrl`, `refundUrl`).
 - **Dòng cuối trang khách** (`csChan`): tên công ty và link Thông tin doanh nghiệp, Điều khoản, Bảo mật, Hoàn tiền trên web.
 
-## Học 1 kèm 1 và Mentor theo ngày (29/12/2026)
+## Ba nhóm bán: App, Mentor, Giáo viên 1-1 (30/12/2026)
 
-Anh duyệt 29/12/2026. App chỉ còn bán: app theo tháng, App kèm Mentor, Mentor theo ngày và theo tháng, Học 1 kèm 1 theo buổi 60 phút. Kiểm: `node scripts/kem1-test.js` (đáp án giá viết tay trong bài kiểm).
+Anh duyệt 30/12/2026, thay cách bán Học 1 kèm 1 ngày 29/12. Kiểm: `node scripts/kem1-test.js` (đáp án giá viết tay trong bài kiểm; `ANH=/tmp/kem1` chụp từng loại khách).
 
-- **Mentor theo ngày:** đổi tên từ "theo buổi", giá giữ nguyên. Hôm nào vào phòng Mentor thì trừ một ngày. "Buổi" chỉ dùng cho học 1 kèm 1 và lớp có giáo viên. Bản nháp admin, tên gói đã mua mang chữ cũ thì tự đổi.
-- **Dữ liệu** `A.TUTOR` (`data/ban.js`), sửa ở admin › Bán hàng › Học 1 kèm 1: `gia` giá theo số buổi (Mentor, Giáo viên B1, Giáo viên B2); `goi` 8 gói (Lên một bậc, Chữa kỹ năng yếu, Chấm chữa bài, Thi thử Nói, Phát âm rõ, Nói tự tin, Ôn nước rút, Lấy lại gốc); `thu` 4 gói thử (Khám trình độ, Thi Nói như thật, Vá 3 lỗi, Kèm tới ngày thi).
-- **Ai dạy gói nào:** ô Mentor, Giáo viên của từng gói ghi mục tiêu được dạy (`B1`, `B1, B2`, trống là không dạy). Mục tiêu B2 do Giáo viên dạy, riêng Phát âm rõ và Nói tự tin thì Mentor dạy được cả hai và lấy một giá (`giaB1`). TOEIC không hỏi mục tiêu B1, B2, không có gói Chấm chữa bài và Thi thử Nói.
-- **Câu riêng cho một kỳ thi:** gạch đầu dòng, dòng nhu cầu ghi `[APTIS] ...` thì chỉ hiện ở kỳ thi đó.
-- **Hiện ở đâu:** Tư vấn, kết quả tư vấn và Học phí của khách (`KhoiKem1`); tab 1 kèm 1 trong cửa sổ Mua thêm, Gia hạn. Gói thử: Khám trình độ sau bài kiểm tra trình độ, Thi Nói như thật ở kết quả thi thử có phần Nói, Vá 3 lỗi ở Sổ câu sai khi có từ 3 câu, Kèm tới ngày thi dưới gói Lên một bậc.
-- **Mua:** nút Hỏi tư vấn viên soạn sẵn tin Zalo có gói, số buổi, người dạy, giá. Chưa thanh toán trong app, app không đếm buổi. Mua được khi chưa có gói app.
-- **Lời khuyên:** không tốc độ nào kịp ngày thi thì một cách là học 1 kèm 1, bắt đầu bằng buổi Khám trình độ.
-- **Đã bỏ:** gói Chấm, chữa đề thi thử (10 bài) 2.000.000đ, buổi đầu tiên 350.000đ, `A.showCombo`, `A.tutorRows`, `A.tutorCard`. Đơn cũ có gói chấm vẫn mở được.
-
+- **App:** theo tháng, giá giữ nguyên.
+- **Mentor:** ba cách mua. Theo ngày và theo tháng (`A.MENTOR_UNITS`) cần có gói app còn hạn. Theo buổi gọi là **Mentor 1-1**, không cần gói app. Tên Mentor 1-1 chỉ dùng cho theo buổi.
+- **Giáo viên 1-1:** chỉ theo buổi, một giá cho mọi mục tiêu, không cần gói app.
+- **Theo buổi** (`A.TUTOR`, `data/ban.js`): kéo từ 1 tới 20 buổi (`max`), mỗi buổi 60 phút, dùng trong 6 tháng. Mốc giảm sâu 5, 10, 15, 20. `gia` là bảng giá theo mốc, hai cột `mentor`, `gv`; số buổi ở giữa lấy giá mỗi buổi của mốc dưới, không vượt giá mốc trên.
+- **Bán theo cấp** (anh nhắc 30/12/2026): VSTEP và APTIS chung một cấp (`GOAL.mPacks`), mua một lần hỏi được cả hai, không bắt chọn kỳ thi, không chia theo B1, B2. TOEIC là cấp riêng. Hỏi cấp bằng `A.k1Cap`, web nhận qua `T.packs`. Tin Zalo ghi tên cả cấp.
+- **Bạn quan tâm phần nào** (`goi`): 8 mục chỉ để khách biết hỏi được những gì, không giới hạn quyền. Công tắc Mentor, Giáo viên của từng mục là ai có dạy mục đó: Lên một bậc và Ôn nước rút chỉ Giáo viên (anh chốt 29/12). TOEIC không có Chấm chữa bài và Thi thử Nói. Câu riêng một kỳ thi (`[APTIS] ...`) hiện tên kỳ thi ở đầu.
+- **Bao gồm, Không bao gồm:** `co`, `khong` ở `A.MENTOR_UNITS.day / month` và `A.TUTOR`.
+- **Có cả hai gói app** (VSTEP và APTIS, TOEIC): cửa sổ Mua thêm có ô chọn kỳ thi, số tháng Mentor nhiều nhất tính theo hạn gói app của đúng cấp đó (`A.mentorCap(kỳ thi)`), đơn và tin Zalo ghi rõ cấp (`mentorEx`). Gói app còn dưới một tháng thì chỉ mua theo ngày và có câu nhắc gia hạn.
+- **Mục đầu mở sẵn** ở phần theo buổi để khách thấy một buổi học làm gì; khách chưa bấm thì tin Zalo không ghi mục nào (`tu` ở `A.k1Chon`). Dưới giá theo buổi có câu dừng giữa chừng và link chính sách hoàn học phí (`text.hoanB`, `hoanCs`).
+- **TOEIC** không ghi dòng Viết, Nói ở Mentor theo ngày, theo tháng: `co`, `khong` nhận nhãn `[VSTEP, APTIS]` đầu dòng.
+- **Khối Cách gặp Mentor** (`A.TUTOR.gap`): hiện khi xem Mentor theo ngày, theo tháng. Giờ trực và số phút mỗi lượt đọc từ `MENTOR_ROOM` (18:00 đến 20:00 mỗi ngày, mỗi lượt tối đa 10 phút), đổi ở admin › Mentor › Khung giờ & phòng thì chữ tự theo. `lastMins` 10: 10 phút cuối giờ không nhận thêm người.
+- **Hiện ở đâu:** Học phí của khách; tab Mentor và Giáo viên 1-1 trong cửa sổ Mua thêm, Gia hạn. Không còn tab, mục Học 1 kèm 1 riêng. Khung và giá: hàm `A.k1*` cuối `goal-calc.js`, web dùng chung.
+- **Mua theo buổi:** nút Hỏi tư vấn viên soạn sẵn tin Zalo có người dạy, số buổi, giá. App không đếm buổi.
+- **Lời khuyên:** không tốc độ nào kịp ngày thi thì một cách là giữ giờ học và học thêm theo buổi với Giáo viên 1-1.
+- **Đã bỏ, đừng thêm lại:** App kèm Mentor (`GOAL.mCombo`, `A.comboPrice`), tab 1 kèm 1, giá Giáo viên theo B1, B2, gói 3 và 25 buổi. Bốn gói thử (`thu`) còn trong dữ liệu nhưng đang tắt. Đơn cũ vẫn mở được.
+- **Bản nháp admin cũ** tự bỏ khóa của cách bán cũ và nhận giờ trực, số phút mới; giá, giờ đã sửa tay thì giữ (`content.js`, `mo-ban.js`).
 
 ## VSTEP Nhanh đủ 4 giờ mỗi bài (30/12/2026)
 
