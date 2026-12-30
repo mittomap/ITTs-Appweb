@@ -669,7 +669,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Link trỏ tới phần nào thì mở và cuộn tới phần đó, phần khác thu lại. Mở phần khác thì địa chỉ đổi theo để gửi link được.
 - Việc chính ở đầu trang đứng yên, không đổi theo phần đang xem thử.
 - **Cây nhiều cấp phải nhìn ra cấp ngay** (anh, 24/12/2026: "chưa rõ ràng về cấp bậc"): cấp trên chữ to, đậm hơn cấp dưới, không bao giờ ngược lại; cấp dưới thụt vào trong khung của cấp trên; mỗi cấp một dấu riêng (chặng: ô vuông ghi trình độ `A.oChang`, bài: vòng tròn `.pring`, phần: ô số). Hàng nào thu gọn được thì đều có mũi tên, kể cả hàng đang mở. Nền cam nhạt chỉ có nghĩa "đang học", không dùng cho "đang mở". Không dùng vạch màu.
-- **Hàng ô chọn xổ nội dung bên dưới thì ô đang mở phải khác hẳn** (30/12/2026): nền hồng nhạt, chữ đỏ như `.sh-seg`; chỉ đổi chiều mũi tên là chưa đủ. Ô đang học nằm cùng hàng thì dùng chấm cam, nền trắng: hai nền nhạt gần màu cạnh nhau là không phân biệt được. Bấm ô nào thì bên dưới là việc làm được ngay (danh sách bài), không phải trang giới thiệu, trừ khi người đó chưa có quyền học.
+- **Hàng ô chọn xổ nội dung bên dưới thì ô đang mở phải khác hẳn** (30/12/2026): nền hồng nhạt, chữ đỏ; chỉ đổi chiều mũi tên là chưa đủ. Ô đang học nằm cùng hàng thì dùng chấm cam, nền trắng: hai nền nhạt gần màu cạnh nhau là không phân biệt được. Bấm ô nào thì bên dưới là việc làm được ngay (danh sách bài), không phải trang giới thiệu, trừ khi người đó chưa có quyền học.
 - **Một con số thời gian chỉ nói ở một chỗ:** câu giới thiệu không ghi "xong trong 4 tuần" khi ô Thời lượng đã tính theo giờ học của người xem.
 - **Các lựa chọn cùng loại thì luôn bày đủ, đứng cạnh nhau** (anh, 24/12/2026: "mỗi một nhịp là 1 chương trình khác nhau"): 3 tốc độ của một chặng là 3 ô ngang hàng, không để một tốc độ thành dòng lẻ. Lựa chọn chưa có thì ghi "Đang soạn", nền xám, không bấm. Chỗ nào bày ra để xem thì có luôn nút để chọn ngay tại đó.
 - **Bộ thẻ có hình thì mọi thẻ đều có hình** (24/12/2026): thiếu dù một thẻ thì cả bộ để chữ, không chèn hình đại diện chung chung vào chỗ thiếu. Thẻ cùng bộ cao bằng nhau.
@@ -821,7 +821,10 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 ## 72. Ô đang chọn: nền đỏ, chữ trắng, không nền đen (30/12/2026, anh: "các nút active là màu đỏ chữ trắng")
 
 - Hàng nút chọn (`.seg`: số phút, ngày học ở Lộ trình, Màu nhấn ở Hồ sơ, mức hiểu bài ở Cổng Mentor), hàng phần đề (`.mk-tabs`), các bước dùng thử (`.try-c`): ô đang chọn nền `var(--ac)`, chữ trắng. `--ac` theo màu bé (Bé Dâu là đỏ, Bé Cam là cam, Bé Đào là hồng đậm), đã tính sẵn để chữ trắng đọc rõ. Không dùng `var(--ink)` cho ô đang chọn.
-- Dải chuyển mục nền nhạt chữ đỏ (`.sh-seg`, `.filters`, menu trái) giữ như cũ.
+- **Từ tối 30/12/2026 áp dụng thêm cho thanh chọn viên `.sh-seg`** (Theo ngày, Theo tháng, Theo buổi; tab ba kỳ thi), ô chọn ở Tư vấn (`.gl-opts`, `.gx-opts`; web: `.pl-lv`), các mục quan tâm ở Mentor, Giáo viên 1-1 (`.k1-g`): anh nhắc lại "hiển thị nút mặc định là màu đỏ". Chữ nhỏ, biểu tượng bên trong ô phải trắng theo. Nền nhạt chữ đỏ chỉ còn ở menu (menu trái, thanh đầu trang khách, thanh dưới điện thoại), `.filters`, và thẻ dài nhiều chữ có nút tròn (tốc độ học).
+- **Nút Liên hệ tư vấn viên ở thẻ giá đỏ sẵn**, không nhạt rồi rê chuột mới đỏ: điện thoại không có rê chuột.
+- **Thanh kéo**: phần đã kéo màu hồng (pha từ `--ac`, theo màu bé), quầng quanh núm hồng nhạt; không dùng đen. App `.gl-range`, web `.pl-range`.
+- **Chọn được nhiều mục thì mục nào cũng tắt bật được**, ô đỏ nào thì tin gửi đi ghi mục đó. Phần giải thích chỉ mở mục bấm sau cùng, chừa sẵn chỗ bằng mục dài nhất (máy tính) để bấm mục nào trang cũng đứng yên; điện thoại không tự cuộn. Rê chuột lên ô đang chọn không đổi màu, vì vừa bấm xong chuột còn nằm đó, hai ô cùng chọn sẽ khác màu nhau.
 - Trang Lộ trình đến ngày thi và thẻ của trang này ở Trang chủ không kèm hình bé, như mọi khối đầu trang gọn (mục 7). Chỉ giữ ở màn khóa (chưa có gói) và lời của Nhà tiên tri, chỗ bé nói.
 
 ## 73. Đã đăng nhập thì bé không đứng sẵn ở góc (30/12/2026, anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi nào cần nhắn thì mới hiện lên")
@@ -851,3 +854,13 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Vừa một khung hình như mục 71. Máy tính: trọn thẻ và khung máy, kể cả lộ trình bốn chặng, chặng cấp tốc tên dài, khách thi gấp có thêm một dòng. Điện thoại: giá và nút chính bám đáy màn khi thẻ còn trong tầm mắt.
 - Lộ trình dài hơn gói dài nhất (12 tháng) thì ghi "Học phí 12 tháng đầu", không để khách tưởng đó là tiền cả lộ trình.
 - Kiểm: `CHI=mo-dau node scripts/mot-khung-test.js` (~10 giây).
+
+## 76. Lịch dài thì vẽ thành đường các nút, chi tiết hiện khi rê chuột (30/12/2026, anh: "thiết kế lại lộ trình với số nút bằng với số ngày và hover vào nút ngày đó sẽ hiển thị chi tiết")
+
+- Gần hai trăm thẻ chữ thì không ai đọc. Một ngày một nút, nhìn là thấy dài bao nhiêu, đang ở đâu, chặng nào tới khi nào; việc của từng ngày chỉ hiện khi rê chuột, chạm, đi bằng phím mũi tên.
+- Số nút đúng bằng số ngày học ghi ở tiêu đề. Khúc chia theo chặng thật, không chia đều 25 ngày cho đẹp.
+- Còn bài chưa kịp xếp thì nói ngay cuối đường, không để tưởng đi hết đường là học đủ. Điện thoại gập khúc cuối thì vẫn ghi ngày thi.
+- "Ngày n" là ngày học thứ n trên app: nối tiếp các ngày đã học thật, nên bỏ một buổi thì số của các ngày sau lùi lại một.
+- Không vẽ ổ khóa ở ngày sau: các ngày đó không bị khóa, chỉ là chưa tới.
+- Đường luôn liền: hàng sau đi ngược lại, nối bằng khúc cong. Nhãn đứng gần nhau thì nhãn ít quan trọng nhường (ngày thi, hôm nay, cờ chặng, rồi mới tới ngày tháng).
+- Kiểm: `scripts/duong-ngay-test.js`.

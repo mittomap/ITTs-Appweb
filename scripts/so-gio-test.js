@@ -21,7 +21,7 @@ let bad = 0; const check = (ok, t, x) => { if (!ok) { bad++; console.log('LỖI 
       if (A.loc.hash === '#/lo-trinh') A.rerenderView(); else A.loc.hash = '#/lo-trinh';
       for (let k = 0; k < 100 && !xem(); k++) await new Promise((r) => setTimeout(r, 50));
       await new Promise((r) => setTimeout(r, 100)); xem();
-      const G = A.GOAL, wd = st.plan.wd.length, btn = [...h.querySelectorAll('.pl-day')].filter((e) => !/Thi thử/.test(e.textContent)) /* một phần thi thử dài 75 đến 100 phút, không cắt nhỏ */.map((e) => e.querySelector('.pl-dh small').textContent), toM = (t) => (+(t.match(/(\d+) giờ/) || [])[1] || 0) * 60 + (+(t.match(/(\d+) phút/) || [])[1] || 0);
+      const G = A.GOAL, wd = st.plan.wd.length, btn = [...h.querySelectorAll('.nd-o:not(.dich) > [data-rdh]')].map((e) => e.dataset.rdh).filter((x) => !/Thi thử/.test(x)) /* một phần thi thử dài 75 đến 100 phút, không cắt nhỏ */.map((x) => (x.match(/<p>.*<\/svg>(.*)<\/p>/) || [])[1] || ''), toM = (t) => (+(t.match(/(\d+) giờ/) || [])[1] || 0) * 60 + (+(t.match(/(\d+) phút/) || [])[1] || 0);
       const ph = [...h.querySelectorAll('.pl-ph .ph0 small')].map((e) => e.textContent)[0] || '', m = ph.match(/(\d\d)\/(\d\d) – \S+ (\d\d)\/(\d\d)/); let wk = 0;
       if (m) { const y = new Date().getFullYear(), a = new Date(y, m[2] - 1, m[1]); let b = new Date(y, m[4] - 1, m[3]); if (b < a) b = new Date(y + 1, m[4] - 1, m[3]); wk = (b - a) / 6048e5; }
       return { wd, dw: G.daysPerWeek, max: Math.max(0, ...btn.map(toM)), days: btn.length, wk: Math.round(wk * 10) / 10, tv: A.goalLegWeeks(cid, mins / 60), ph };
