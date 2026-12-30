@@ -29,6 +29,7 @@ const CU = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'admin-dr
     const key = A.auth ? A.auth.key('itts-app-v1') : 'itts-app-v1'; localStorage.setItem('itts-app-v1', JSON.stringify(cu)); A.store.reload(); const S = A.store.get();
     if (S.profile.name !== 'Lan') sai.push('không đọc được bản lưu ' + key); if (S.xp !== undefined) sai.push('còn S.xp'); if (A.store.streak() !== 7) sai.push('chuỗi ' + A.store.streak() + ', phải là 7');
     A.showStreak(); if (S.streakShield !== 1) sai.push('học 7 ngày liền phải có thêm 1 lượt giữ chuỗi: ' + S.streakShield); if (/XP/.test(document.body.innerText)) sai.push('lịch chuỗi còn chữ XP');
+    const dl = document.querySelector('.dlg-streak'), st = dl && getComputedStyle(dl.querySelector('.stk-stats')); if (!dl || /Chia sẻ/.test(dl.innerText)) sai.push('lịch chuỗi còn nút Chia sẻ'); if (!st || st.color !== 'rgb(255, 255, 255)' || !/^rgb\(/.test(st.backgroundColor)) sai.push('khung số chuỗi phải nền màu đặc, chữ trắng'); /* anh 30/12/2026 */
     A.store.markDay(); if (A.store.streak() !== 8) sai.push('làm bài hôm nay: chuỗi phải lên 8'); return sai; });
   kq.sai.push(...lech);
   await b.close(); console.log('Đã soi: ' + kq.K.join(', ')); kq.sai.forEach((x) => console.log('FAIL', x)); if (kq.sai.length) process.exit(1); console.log('ok bỏ tim');

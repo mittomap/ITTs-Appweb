@@ -300,8 +300,8 @@ Còn phải làm:
 - **Xóa hai trường demo và tắt nút điền mã nhanh:** xem dòng 15a3 ở bảng trên.
 - **OTP số điện thoại:** mã gắn với số người dùng tự khai lúc tạo tài khoản. Có OTP thì xác nhận đúng chủ số, hết cảnh gõ nhầm. Không dùng để cấm bán suất (anh cho phép, docs/luong/afi.md mục Luật).
 - **Xác nhận thanh toán từ cổng:** mức dưới 100% đang tin app báo "đã trả". Có cổng thật thì chỉ webhook được đặt `paidAt`.
-- **Hoa hồng trưởng nhóm:** đang tắt, chờ anh chốt %. Nối bước xác nhận chuyển khoản QR của đơn mua (admin app) với xác nhận đã nhận tiền ở Quản trị web (`recv`) để khỏi xác nhận hai lần.
-- **Chuyển khỏi Google Sheet** khi nhiều nhóm dùng cùng lúc: mỗi yêu cầu đọc cả ba tab, hợp với vài nghìn suất.
+- **Mã giảm một phần:** nối bước xác nhận chuyển khoản QR của đơn mua (admin app) với xác nhận đã nhận tiền ở Quản trị web (`recv`) để khỏi xác nhận hai lần. (Hoa hồng: anh bảo bỏ hẳn 30/12/2026.)
+- **Buổi Mentor 1-1, Giáo viên 1-1 tặng kèm:** app chỉ hiện tổng số buổi được tặng, chưa đếm buổi đã học; trung tâm tự theo dõi tới khi làm phần đếm buổi.
 - **Chính sách chờ anh chốt:** suất đã học rồi thu hồi có trả lại trần không; giới hạn một người dùng nhiều mã (hiện cộng dồn tháng); gia hạn theo học kỳ; thời gian giữ số điện thoại thành viên.
 - **Giờ làm việc của trung tâm (anh chốt 30/12/2026):** 9:00 đến 21:00, thứ Hai đến thứ Bảy, ô `CONTACT.hours` (admin › Liên hệ). Hiện ở chân trang app và web, câu giờ xác nhận đơn (`A.ordWhen`). Khác giờ trực Mentor (`MENTOR_ROOM.slots`).
 
