@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 30/12/2026
 
+- [app][web] **Ba nhóm bán: App, Mentor, Giáo viên 1-1** (anh duyệt): bỏ App kèm Mentor và mục Học 1 kèm 1; Mentor có theo ngày, tháng, buổi (Mentor 1-1); Giáo viên 1-1 một giá; giờ trực Mentor 18:00 đến 20:00, mỗi lượt tối đa 10 phút; chính sách hiệu lực 30/12/2026. docs/02 mục Ba nhóm bán.
 - [app] **Đổi chặng, tốc độ chỗ nào cũng hiện bài; bỏ nhãn OLMS, Demo** (Team academic báo trang khóa Cấp tốc): demo và quản trị thiếu quyền ở 6 khóa Cấp tốc, đã sửa; ô tốc độ đang mở có nền màu; nhãn OLMS, Demo gỡ khỏi app, admin. Bài kiểm mới `doi-chang-test.js`. docs/02 mục Trang khóa, docs/06, docs/10 mục 59.
 - [app][web] **Rà bản đồ tri thức và liên kết trong docs** (Team academic yêu cầu): sửa các chỗ còn tả kiểu cũ (kiến trúc hai bản, html không còn trong git, VSTEP Cấp tốc đã đủ bài, database phiên bản 18 đã chạy thật, Mentor theo tuần đã tắt); `so-do-test.js` hai repo bắt thêm link chết và "docs/NN mục X" trỏ tới mục không còn.
 - [app] Menu trái: bỏ mục Tất cả module, bấm Module khác là vào trang Module và mở các mục con. docs/02.

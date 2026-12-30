@@ -13,11 +13,10 @@
   A.mentorIdOf = (k, n) => KEY[k] + ':' + n;
   /* Mã gói cũ (trước 23/12/2026) trong đơn nháp, liên kết đã gửi: đổi sang mã mới */
   A.mentorId = (id, qty) => ({ mt1: 'md:' + Math.max(1, +qty || 1), mt5: 'md:5', mw1: 'mw:1', mw2: 'mw:2', mu1: 'mm:1', mu3: 'mm:3' }[id] || id || '');
-  /* Không bán riêng Mentor (anh 28/12/2026). A.mentorCap(): số tháng Mentor mua thêm nhiều nhất để không dài hơn gói app đang có (đã có Mentor còn hạn thì nối tiếp sau hạn đó). -1: không có gói app còn hạn; 0: app còn dưới một tháng, chỉ mua được theo ngày */
+  /* Mentor theo ngày, tháng cần có gói app còn hạn (anh chốt 30/12/2026). A.mentorCap(): số tháng Mentor mua thêm nhiều nhất để không dài hơn gói app đang có (đã có Mentor còn hạn thì nối tiếp sau hạn đó). -1: không có gói app còn hạn; 0: app còn dưới một tháng, chỉ mua được theo ngày */
   A.mentorCap = () => { if (!A.appActive()) return -1; const a = A.account(), mx = A.unitMax(unit('month') || {}), end = Math.max(0, ...a.active.map((x) => +x.end || 0)); if (a.active.some((x) => x.wait)) return mx; const M = A.mentor(), from = new Date(Math.max(new Date().setHours(0, 0, 0, 0), M.unl && M.uLeft > 0 ? +M.uEnd : 0)); let m = 0; while (m < mx && +A.mentorEnd(+from, m + 1) <= end) m++; return m; };
-  /* Mentor theo tháng mua cùng gói app n tháng: đi đúng số tháng của gói app, giá App kèm Mentor. n không có giá kèm (vd 5) thì lên mốc gần nhất: doi = số tháng gói app phải đổi sang */
-  A.mentorKem = (exam, n) => { const G = A.GOAL || {}, m = (A.monthsOn() && A.comboUp(G, exam, n)) || n, P = A.mentorPk('mm:' + m); if (!P) return undefined; const gia = A.comboMentor(G, unit('month'), exam, m);
-    return Object.assign({}, P, { price: gia, was: P.price > gia ? P.price : 0, doi: m !== n ? m : 0, sub: U('mtKemSub', 'Cùng thời hạn với gói app. Ngày nào cũng gọi video hỏi bài được.') }); };
+  /* Mentor theo tháng mua cùng gói app n tháng: đi đúng số tháng của gói app, giá Mentor cộng thẳng vào giá app (anh 30/12/2026: bỏ gói App kèm Mentor) */
+  A.mentorKem = (exam, n) => { const P = A.mentorPk('mm:' + n); return P ? Object.assign({}, P, { sub: U('mtKemSub', 'Cùng thời hạn với gói app. Ngày nào cũng gọi video hỏi bài được.') }) : undefined; };
   /* Một gói Mentor theo mã "md:3" (3 ngày), "mw:2" (2 tuần), "mm:1" (1 tháng) */
   A.mentorPk = (id) => { const [p, q] = A.mentorId(id).split(':'), k = PRE[p], X = k && unit(k); if (!X || X.on === false || !(+X.price > 0)) return undefined;
     const n = Math.min(A.unitMax(X), Math.max(1, Math.round(+q) || 1)), f = (t) => String(t || '').replace(/\{n\}/g, n).replace(/\{hanMentor\}/g, A.MENTOR_VALID);
@@ -63,14 +62,13 @@
 
   /* ---------- Mentor và Giáo viên (A.TUTOR; cách chọn, tính giá, khung hiện: A.k1* ở goal-calc.js) ---------- */
   A.k1Nho = {}; /* lựa chọn đang xem, giữ khi chuyển giữa Tư vấn, Học phí, cửa sổ Mua thêm */
-  A.k1Coi = (ex, goal, lv) => { const N = A.k1Nho; return Object.assign({ ai: '', cach: '', goi: '', n: 0, q: 0 }, N, { ex, lv: lv || A.k1Muc(A.TUTOR || {}, ex, goal) }); };
+  A.k1Coi = (ex) => { const N = A.k1Nho; return Object.assign({ ai: '', cach: '', goi: '', n: 0, q: 0 }, N, { ex }); };
   A.k1Giu = (S) => { A.k1Nho = { ai: S.ai, cach: S.cach, goi: S.goi, n: S.n, q: S.q }; return S; };
-  /* Giá App kèm Mentor từng mốc tháng: khách, người chưa có gói app không mua riêng Mentor theo tháng */
   /* Thanh trượt chung của app; kéo thì cả dòng chữ lẫn tổng tiền đổi theo (A.k1Keo) */
   A.k1O = (o) => { const O = Object.assign({ icon: A.icon.zalo(18) + ' ', dau: A.tamMark(A.TUTOR), han: A.MENTOR_VALID, phong: A.MENTOR_ROOM }, o); O.thanh = (moc, n, chu, nhan, vach) => { A.glFmt.k1n = chu; return `<div class="sh-mo k1-sl">${A.glSlider('k1n', moc, n, chu, nhan, vach, null)}</div>`; }; return O; };
   A.k1Hoi = (S, o) => { const T = A.TUTOR || {}, C = S.thu || S.g || S.ten ? S : A.k1Xong(T, S, o); if (!C || !A.zaloGo) return; const [ask, dong] = A.k1Tin(T, C); A.zaloGo(C.ten || (T.text || {})[C.ai] || T.title, [dong], '', { ask }); };
   /* Dòng gói thử ở một chỗ (đang tắt). Không hợp mục tiêu, kỳ thi thì trống */
-  A.k1ThuO = (at, ex, goal) => { const T = A.TUTOR || {}, lv = A.k1Muc(T, ex, goal); return A.k1ThuHtml(T, A.k1Thu(T, at, ex, lv), ex, lv, { icon: A.icon.zalo(16) + ' ' }); };
+  A.k1ThuO = (at, ex) => { const T = A.TUTOR || {}; return A.k1ThuHtml(T, A.k1Thu(T, at, ex), ex, { icon: A.icon.zalo(16) + ' ' }); };
   /* Bấm một mục: phần giải thích hiện dưới lưới, chưa thấy hết thì cuộn vừa đủ */
   A.k1Cuon = (goc, v) => { if (!/^goi:/.test(v)) return; const k = goc && goc.querySelector('.k1-ct'); if (k && k.firstChild) k.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   /* Khối .k1 nằm trong goc: nghe bấm ô, kéo thanh. lay() trả { S, o }, dat(S) vẽ lại. Trả hàm gỡ */

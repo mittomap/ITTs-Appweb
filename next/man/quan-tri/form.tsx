@@ -59,7 +59,7 @@ export function form(key: string, path: any[], v: any) {
       /* bộ giá trị nhỏ (vd Giá 1 tháng từng kỳ thi) ghi trong nhóm thì hiện ngay đầu thẻ, không để rơi xuống cuối trang */
       const nho = ks.map((k) => khoi.find((e) => e[0] === k && e[1] && !Array.isArray(e[1]) && donHet(e[1]))).filter((e): e is Muc => !!e);
       /* bảng giá từng tháng: kỳ thi thành cột, số tháng thành dòng */
-      const gia = key === 'GOAL' ? khoi.filter((e) => ['mTable', 'mCombo'].includes(String(e[0])) && ks.includes(e[0])) : [];
+      const gia = key === 'GOAL' ? khoi.filter((e) => e[0] === 'mTable' && ks.includes(e[0])) : [];
       khoi = khoi.filter((e) => !nho.includes(e) && !gia.includes(e));
       if (L.length)
         nhom.push(

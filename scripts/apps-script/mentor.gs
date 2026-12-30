@@ -101,7 +101,7 @@ function mqProp(k) { return PropertiesService.getScriptProperties().getProperty(
 function mqCfg() {
   var c = {};
   try { c = JSON.parse(mqProp('MENTOR_CFG') || '{}') || {}; } catch (e) { c = {}; }
-  if (!Array.isArray(c.slots)) c.slots = [{ name: 'Ca sáng', from: '09:00', to: '12:00' }, { name: 'Ca chiều tối', from: '15:00', to: '20:00' }];
+  if (!Array.isArray(c.slots)) c.slots = [{ name: 'Ca tối', from: '18:00', to: '20:00' }];
   if (!Array.isArray(c.rooms)) c.rooms = [{ id: 'p1', name: 'Phòng 1' }, { id: 'p2', name: 'Phòng 2' }];
   return c;
 }
@@ -204,7 +204,7 @@ function mqId(S, p) { return p + Utilities.getUuid().replace(/-/g, '').slice(0, 
 
 /* ---------- Luật theo thời gian (chạy mỗi lần có yêu cầu) ---------- */
 function mqTick(S, C, ch) {
-  var now = Date.now(), today = mqDay(now), T = Math.max(1, +C.turnMins || 5) * MQ_MIN;
+  var now = Date.now(), today = mqDay(now), T = Math.max(1, +C.turnMins || 10) * MQ_MIN;
   var callMs = Math.max(10, +C.callSecs || 30) * 1000, maxCalls = Math.max(1, +C.maxCalls || 2);
   /* Vừa đọc lại từ Sheet (bộ nhớ đệm bị Google xóa giữa ca): chờ nhịp của trang Mentor trong 1 phút rồi mới kết luận là hết Mentor trực, không giải tán hàng chờ */
   var grace = S.fresh && now - S.fresh < 60000 && !mqLiveNow(C, now).length; if (S.fresh && !grace) delete S.fresh;
@@ -251,7 +251,7 @@ function mqHoursEnd(C, t) {
 /* Số người còn nhận thêm được trước giờ hết ca (-1 = không giới hạn: ngoài khung giờ hoặc chưa đặt khung giờ) */
 function mqLateRoom(S, C, now) {
   var end = mqHoursEnd(C, now); if (!end) return -1;
-  var T = Math.max(1, +C.turnMins || 5) * MQ_MIN, cut = end - Math.max(0, C.lastMins == null ? +C.turnMins || 5 : +C.lastMins) * MQ_MIN;
+  var T = Math.max(1, +C.turnMins || 10) * MQ_MIN, cut = end - Math.max(0, C.lastMins == null ? +C.turnMins || 10 : +C.lastMins) * MQ_MIN;
   var R = mqLiveNow(C, now); if (!R.length) return -1;
   var free = R.map(function (id) { var x = S.list.filter(function (e) { return e.room === id && (e.status === 'in' || e.status === 'call'); })[0]; return !x ? now : x.status === 'in' ? Math.max(now, now + T - (+x.used || 0)) : now + T; });
   var add = function () { var k = 0; free.forEach(function (f, i) { if (f < free[k]) k = i; }); var st = free[k]; free[k] += T; return st; };

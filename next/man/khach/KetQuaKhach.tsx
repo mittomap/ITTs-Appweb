@@ -207,7 +207,7 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
           )}
         </div>
       </div>
-      {R.cls ? null : <KhoiNguoiDay theoBuoi ex={R.exam} dau={R.goal} daKiemTra={X.S.nowMode === 'test' && !!X.S.tested} />}
+      {R.cls ? null : <KhoiNguoiDay theoBuoi ex={R.exam} daKiemTra={X.S.nowMode === 'test' && !!X.S.tested} />}
       <p className="flex gap-4.5 flex-wrap justify-center text-14 m-0">
         <button
           type="button"

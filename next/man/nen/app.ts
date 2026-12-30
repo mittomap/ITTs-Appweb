@@ -1020,7 +1020,7 @@ export interface AppCu {
   moFit(thang: number, N: NhuCauThang | null): string;
   moTier(): string;
   moSug(N: NhuCauThang | null): number;
-  moMarks(moc: number[], dv?: string, het?: boolean): [number, string][];
+  moMarks(moc: number[], dv?: string): [number, string][];
   moEnd(thang: number, tu?: number): Date;
   moHet(R: unknown, thang: number, mau: string, mauTruoc: string): string;
   endLine(ky: string, thang: number, macDinh: string): string;
@@ -1091,23 +1091,21 @@ export interface AppCu {
   zaloAsk(o: { topic?: string; ask?: string; lines?: string[] }): void;
   mentorModes(): [string, string, string][];
   mentorPk(ma: string): { id: string; name: string; sub: string; price: number; n: number; tam?: unknown } | undefined;
-  /** Mentor mua cùng gói app: cùng số tháng, giá App kèm Mentor. doi: số tháng gói app phải đổi sang, 0 = giữ nguyên */
-  mentorKem(ky: string, thang: number): { id: string; name: string; sub: string; price: number; was: number; n: number; doi: number; tam?: unknown } | undefined;
+  /** Mentor mua cùng gói app: cùng số tháng với gói app */
+  mentorKem(ky: string, thang: number): { id: string; name: string; sub: string; price: number; n: number; tam?: unknown } | undefined;
   /** Số tháng Mentor mua thêm nhiều nhất theo hạn app: -1 không có gói app còn hạn, 0 còn dưới một tháng */
   mentorCap(): number;
-  comboMarks(G: unknown, ky: string): number[];
-  comboPrice(G: unknown, ky: string, thang: number): number;
   mentorThanh(cach: string, tran?: number): { moc: number[]; chu(v: number): string; nhan: string; vach: [number, string][] } | null;
   tamMark(m: unknown): string;
   addonTipBtn?: (ky: string) => string;
   /** Mentor và Giáo viên (goal-calc.js, ban.js): S { ex, lv, ai, cach, goi, n, q } */
   k1On(T: unknown, ky: string): boolean;
-  k1Coi(ky: string, dau?: string): Record<string, unknown>;
+  k1Coi(ky: string): Record<string, unknown>;
   k1Giu(S: Record<string, unknown>): Record<string, unknown>;
   k1Nghe(goc: Element, lay: () => { S: Record<string, unknown>; o: unknown }, dat: (S: Record<string, unknown>) => void): () => void;
   k1Html(T: unknown, S: Record<string, unknown>, o: unknown): string;
   k1O(o: Record<string, unknown>): unknown;
-  k1ThuO(cho: string, ky: string, dau?: string): string;
+  k1ThuO(cho: string, ky: string): string;
   k1Nut(goi: string, chu: string): string;
   TUTOR?: unknown;
   curBtn(khoa: string): string;

@@ -69,7 +69,7 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
   function mqCfg() {
     var c = {};
     try { c = JSON.parse(K.doc('MENTOR_CFG') || '{}') || {}; } catch (e) { c = {}; }
-    if (!Array.isArray(c.slots)) c.slots = [{ name: 'Ca sáng', from: '09:00', to: '12:00' }, { name: 'Ca chiều tối', from: '15:00', to: '20:00' }];
+    if (!Array.isArray(c.slots)) c.slots = [{ name: 'Ca tối', from: '18:00', to: '20:00' }];
     if (!Array.isArray(c.rooms)) c.rooms = [{ id: 'p1', name: 'Phòng 1' }, { id: 'p2', name: 'Phòng 2' }];
     return c;
   }
@@ -113,7 +113,7 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
 
   /* ---------- Luật theo thời gian (chạy mỗi lần có yêu cầu) ---------- */
   function mqTick(S, C, ch) {
-    var now = Date.now(), today = mqDay(now), T = Math.max(1, +C.turnMins || 5) * MQ_MIN;
+    var now = Date.now(), today = mqDay(now), T = Math.max(1, +C.turnMins || 10) * MQ_MIN;
     var callMs = Math.max(10, +C.callSecs || 30) * 1000, maxCalls = Math.max(1, +C.maxCalls || 2);
     if (S.day !== today) { /* qua ngày mới: phòng còn Mentor trực thì hàng chờ và lượt đang diễn ra giữ nguyên; không thì người còn chờ chuyển thành tin nhắn hỏi Mentor, lượt xong vào lịch sử */
       var goOn = !!mqNowSlot(C, now), keepL = [];
@@ -157,7 +157,7 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
   /* Số người còn nhận thêm được trước giờ hết ca (-1 = không giới hạn: ngoài khung giờ hoặc chưa đặt khung giờ) */
   function mqLateRoom(S, C, now) {
     var end = mqHoursEnd(C, now); if (!end) return -1;
-    var T = Math.max(1, +C.turnMins || 5) * MQ_MIN, cut = end - Math.max(0, C.lastMins == null ? +C.turnMins || 5 : +C.lastMins) * MQ_MIN;
+    var T = Math.max(1, +C.turnMins || 10) * MQ_MIN, cut = end - Math.max(0, C.lastMins == null ? +C.turnMins || 10 : +C.lastMins) * MQ_MIN;
     var R = mqLiveNow(C, now); if (!R.length) return -1;
     var free = R.map(function (id) { var x = S.list.filter(function (e) { return e.room === id && (e.status === 'in' || e.status === 'call'); })[0]; return !x ? now : x.status === 'in' ? Math.max(now, now + T - (+x.used || 0)) : now + T; });
     var add = function () { var k = 0; free.forEach(function (f, i) { if (f < free[k]) k = i; }); var st = free[k]; free[k] += T; return st; };

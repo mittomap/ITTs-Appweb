@@ -1,4 +1,4 @@
-/* Cách bán (23/12/2026): giá tháng, chiến dịch ưu đãi, App kèm Mentor, Mentor theo ngày / tháng, học 1-1, một học phí cho VSTEP và APTIS (GOAL.mPacks).
+/* Cách bán (23/12/2026): giá tháng, chiến dịch ưu đãi, Mentor theo ngày / tháng, học 1-1, một học phí cho VSTEP và APTIS (GOAL.mPacks).
    Chạy: python3 scripts/may-chu.py & node scripts/ban-test.js   (~20 giây; smoke-test.js tự gọi). Đụng goal-calc.js, ban.js, data/ban.js, account.js (gói chung), checkout.js, afi.js thì chạy bài này. */
 const { chromium } = require('./chu-thuong.js');
 const B = process.env.BASE || 'http://localhost:8765/index.html', DAY = 864e5; let fail = 0;
@@ -23,7 +23,6 @@ const MAU = [{ id: 'mau', on: true, name: 'Ưu đãi đầu năm', from: '2027-0
     async () => { const p = await open(null, { date: '2026-12-31T16:30:00Z' }); /* 23:30 ngày 31/12 giờ Việt Nam */
       const t = await gia(p, 'VSTEP'); ok(t.join() === [149, 289, 399, 532, 665, 599, 699, 799, 799, 888, 977, 999].map((x) => x * 1000).join(), 'giá 1 đến 12 tháng đúng bảng giá', t);
       ok(t.every((v, i) => !i || v >= t[i - 1] || i === 5), 'chỉ 5 tháng cao hơn 6 tháng (cố ý, anh 28/12/2026)', t);
-      const kem = await p.evaluate(() => ['VSTEP', 'APTIS', 'TOEIC'].map((e) => [App.comboMarks(App.GOAL, e).join(), [1, 3, 6, 9, 12].map((m) => App.comboPrice(App.GOAL, e, m) / 1000).join(), App.comboPrice(App.GOAL, e, 2) || 0])); ok(kem.every((k) => k[0] === '1,3,6,9,12' && !k[2]) && kem[0][1] === '590,1490,2490,3390,4290' && kem[1][1] === kem[0][1] && kem[2][1] === '619,1560,2590,3530,4460', 'App kèm Mentor: 5 mốc, đúng bảng giá', kem);
       ok(JSON.stringify(t) === JSON.stringify(await gia(p, 'APTIS')), 'VSTEP và APTIS cùng một bảng giá'); ok((await gia(p, 'TOEIC')).join() === [179, 349, 479, 639, 799, 719, 839, 959, 959, 1069, 1179, 1199].map((x) => x * 1000).join(), 'TOEIC giá riêng');
       ok(!(await p.evaluate(() => App.campBanner() || /ưu đãi/i.test(App.campLine(3, 'VSTEP', (m) => App.monthPlan(m, 'VSTEP').price, 'x')))), 'trước ngày bắt đầu: khách không thấy gì về chiến dịch');
       const m = await p.evaluate(() => ({ d: [1, 2, 3, 5, 10].map((n) => App.mentorPk('md:' + n).price), u: Object.keys(App.MENTOR_UNITS).map((k) => { const U = App.MENTOR_UNITS[k]; return Array.from({ length: App.unitMax(U) }, (_, i) => App.unitPrice(U, i + 1)); }), cu: ['mt1', 'mt5', 'mw2', 'mu3'].map((x) => (App.mentorPk(x) || {}).id) }));
