@@ -1287,7 +1287,6 @@ export interface AppCu {
   testGroups<T extends { id: string }>(L: T[], ky: string): { id: string; title: string; sub: string; list: T[] }[];
   testNote(ky: string): string;
   testEmpty(ky: string, viec: string): string;
-  practiceTop(ky: string): string;
   mhwCard(): string;
   wbook?: {
     note(so: 'p' | 'm', ma: string, dung: boolean, cau: () => object): void;

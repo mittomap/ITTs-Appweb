@@ -1054,13 +1054,6 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .pv.on{background:#E7F6EC;border-color:#BFE6CC}
 .pv button{width:28px;height:28px;border-radius:999px;border:0;background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer;font-weight:700}
 .pv.on .pv-add{background:#16A34A;color:#fff}
-.pr-top{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2.4fr);gap:16px}
-@media (max-width:900px){.pr-top{grid-template-columns:1fr}}
-.daily{display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:linear-gradient(135deg,color-mix(in srgb,#F97316 10%,var(--card)),var(--card) 60%)}
-.daily.done{background:linear-gradient(135deg,color-mix(in srgb,#1E9E57 12%,var(--card)),var(--card) 60%)}
-.daily h3{font-size:17px;margin:2px 0}
-.daily p{margin:0;font-size:13.5px}
-.daily .btn{align-self:flex-start}
 .weak .row b{font-size:15px}
 .wk-row{display:grid;grid-template-columns:minmax(150px,max-content) 1fr 40px;align-items:center;gap:8px;padding:5px 6px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:13.5px}
 .wk-row:hover{background:var(--soft)}
@@ -1173,11 +1166,7 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .acc-renew{height:30px;padding:0 12px;font-size:12.5px}
 .sh-for .sh-seg{display:flex}
 .sh-for .sh-seg button{flex:1;white-space:nowrap}
-.daily{padding:16px}
-.daily h3{font-size:15.5px}
-.daily .cam,.daily svg{flex:none}
 .wk-row span{white-space:nowrap}
-@media (max-width:1100px) and (min-width:901px){.pr-top{grid-template-columns:1fr}}
 /* Phản hồi: kết quả trung tính + câu của bé */
 .fb.fbs{flex-direction:column;align-items:stretch;gap:8px}
 .fbs-res{font-weight:700;font-size:15.5px}
@@ -2119,7 +2108,6 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mhw-i .btn{flex:none}
 .mhw-i.done{opacity:.85}
 .mq-hw .btn{margin-left:6px;vertical-align:middle}
-@media (max-width:560px){.mhw-i{flex-direction:column;align-items:stretch}.mhw-i .btn{justify-content:center}}
 /* Phòng chờ Zoom: lớp phủ của app thay chữ gốc của Zoom, đồng hồ lượt chưa chạy */
 .mq-zslot{position:relative}
 .mq-zheld{position:absolute;inset:0;z-index:1000;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:radial-gradient(38% 50% at 50% 42%,color-mix(in srgb,var(--bac,var(--ac)) 30%,transparent) 0%,transparent 100%),linear-gradient(180deg,#2A2D36,#1E2028);color:#fff}
@@ -2136,8 +2124,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-rc:not(.on):not(.mq-qc){background:var(--soft2);box-shadow:none}
 .mq-rc:not(.on):not(.mq-qc) .mq-rc-id b,.mq-rc:not(.on):not(.mq-qc) .mq-rc-av{color:var(--mute)}
 .mq-rc:not(.on):not(.mq-qc) .mq-rc-off{color:var(--faint,var(--mute))}
-/* Khối đầu Luyện tập (16/12/2026): Bài Mentor giao nằm thành dải ngang trọn hàng ở trên; Luyện nhanh và Điểm mạnh, yếu cùng hàng, cao bằng nhau; dòng dạng câu không bao giờ tràn, chưa đủ câu thì không hiện % */
-.pr-top>.mhw{grid-column:1/-1}
+/* Bài Mentor giao ở đầu Luyện tập; bảng Điểm mạnh, yếu ở Tiến độ: dòng dạng câu không bao giờ tràn, chưa đủ câu thì không hiện % */
 .mhw .mhw-l{margin-top:10px}
 .mhw-msg svg{flex:none;margin-top:2px;color:var(--mute)}
 .wk-row{grid-template-columns:minmax(0,1.7fr) minmax(40px,.8fr) 40px}
@@ -2146,21 +2133,8 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .wk-row>.wk-bar{white-space:normal}
 .weak{min-width:0}
 @media (max-width:560px){.wk-row{grid-template-columns:minmax(0,1fr) 72px 40px}}
-/* Luyện tập gọn (16/12/2026): Bài Mentor giao và Luyện nhanh cùng một hàng, thẻ ngang thấp; dòng gợi ý dạng nên luyện; thanh lọc nằm sát danh sách đề */
-.pr-top{grid-template-columns:1fr}
-.pr-top.has-hw{grid-template-columns:repeat(2,minmax(0,1fr))}
-.pr-top>.mhw{grid-column:auto}
-.pr-top .daily{flex-direction:row;align-items:center;gap:14px;padding:14px 16px}
-.pr-top .daily h3{font-size:15.5px;margin:2px 0}
-.pr-top .daily .btn{align-self:center;flex:none}
-.pr-top .mhw{padding:14px 16px}
-.pr-top .mhw .mhw-l{margin-top:8px}
-.pr-top .mhw-i{padding:8px 10px}
-.pr-tip{margin:2px 0 0}
+/* Luyện tập: thanh lọc nằm sát danh sách đề */
 #pr-filter{scroll-margin-top:80px}
-@media (max-width:900px){.pr-top.has-hw{grid-template-columns:1fr}}
-@media (max-width:560px){.pr-top .daily{flex-wrap:wrap}.pr-top .daily .btn{width:100%;justify-content:center}}
-@media (max-width:560px){.pr-top .mhw-i{flex-direction:row;align-items:center}.pr-top .mhw-i .btn{width:auto}.pr-top .daily{flex-wrap:nowrap;align-items:center}.pr-top .daily p{display:none}.pr-top .daily .btn{width:auto}.pr-top .daily .cam,.pr-top .daily>svg{width:36px;height:36px}}
 /* Khối đầu trang dùng chung (A.pageHead, docs/10 mục 7): gọn, 1 tiêu đề + tối đa 1 dòng mô tả. Smoke test giữ chiều cao: máy tính ≤ 110px, điện thoại ≤ 160px */
 .ph{display:flex;align-items:center;gap:14px;padding:14px 20px;flex-wrap:wrap}
 .ph>.vong-pt{flex:none;width:52px;height:52px}

@@ -148,16 +148,6 @@
         ${weakest || tryT ? `<p class="wk-hint mx-0 mt-2 mb-0 relative [width:fit-content] max-w-full pr-3.5 pl-10 py-2.5 rounded-12 bg-ambT text-ink text-15 leading-[1.5] [&_a]:font-semibold [&_a:not(.muted)]:text-acI">${icon.bulb(14)} <a href="${A.url.drill((weakest || tryT).t)}">${esc(U(weakest ? 'wkTip' : 'wkTry', { dang: A.QTYPES[(weakest || tryT).t].name }))}</a></p>` : ''}</section>`;
   };
 
-  /* Khối đầu trang Luyện tập (gọn, 16/12/2026): Bài Mentor giao + Luyện nhanh 5 phút cùng một hàng, dưới là một dòng gợi ý dạng nên luyện
-     (không đổi theo kỹ năng hay kỳ thi đang lọc để trang không nhảy), bấm là luyện ngay. Bảng điểm mạnh, yếu đầy đủ ở trang Tiến độ. ex: kỳ thi đang xem, khác VSTEP thì Luyện nhanh ghi rõ là câu VSTEP */
-  A.practiceTop = (ex) => {
-    const d = ST().daily[A.today()], U = A.uiTx, hwC = A.mhwCard ? A.mhwCard() : '';
-    const { weakest, tryT } = wkPick(A.weakTypes()), tip = weakest || tryT;
-    return `<div class="pr-top${hwC ? ' has-hw' : ''}">${hwC}
-      ${A.hz({ tour: 'daily', cls: d ? 'hz-done' : '', mood: d ? 'win' : 'hi', k: `<span>${esc(U('hzDaily'))}${ex && ex !== 'VSTEP' ? ' · ' + esc(U('topVstep')) : ''}</span>`, t: d ? esc(U('hzDailyDone', { r: d.r, n: d.n })) : esc(U(tip ? 'hzDailyT' : 'hzDailyT0')), s: tip && !(A.auth && A.auth.guest) ? '' : A.auth && A.auth.guest ? esc(U('dailyGuest')) : '',
-        cta: `<a class="btn ${d ? 'b-o' : 'b-r'}" href="#/luyen-tap/luyen-nhanh">${esc(U(d ? 'hzDailyMore' : 'hzStart'))} ${icon.next(18)}</a>`, more: tip ? `<a class="hz-tip" data-tour-at="pr-tip" href="${A.url.drill(tip.t)}">${icon.bulb(15)} ${esc(U(weakest ? 'wkTip' : 'wkTry', { dang: A.QTYPES[tip.t].name }))}</a>` : '' })}</div>`;
-  };
-
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   /* Mức câu của Luyện nhanh theo chặng đang học (chưa có khóa: theo trình độ trả lời lúc tư vấn): A1, A2 chỉ gặp câu A2; mới vào chặng B1 thì phần lớn là câu A2, rồi tới B1; không đưa câu cao hơn chặng */
   function dailyPool() {
