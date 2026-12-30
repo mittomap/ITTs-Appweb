@@ -44,6 +44,7 @@ node scripts/man-rong-test.js                            # khi đụng cỡ hi�
 node scripts/hai-the-test.js                             # khi đụng store.js, việc ghi dữ liệu lúc mở app: ba thẻ mở cùng lúc không đứng máy, dữ liệu sang thẻ kia (~15 giây); smoke-test tự gọi
 node scripts/cuon-test.js                                # khi đụng khối đứng yên (sticky), khung cuộn, hộp thoại dài: 28 màn, 7 cỡ màn hình (~1 phút); smoke-test tự gọi
 node scripts/the-chang-test.js                           # khi đụng thẻ chặng, con đường ở Trang chủ (TheChang.tsx, A.heroCta, A.myCourse), tên bài kiểm tra (~30 giây); smoke-test tự gọi
+node scripts/duong-ngay-test.js                          # khi đụng Toàn bộ lộ trình (DuongNgay.tsx, khuc() ở plan.js, duong-buoi.js): 10 tình trạng học viên, 4 cỡ màn (~40 giây; ANH=/tmp/dn chụp từng ca); smoke-test tự gọi
 node scripts/khung-de-test.js                            # khi đụng khung màn làm đề Thi thử, Luyện tập (khung-de.tsx, kd- ở app.css: cột trái, bảng nghe, bảng nói, chân thẻ; docs/10 mục 70) (~40 giây); smoke-test tự gọi
 node scripts/nghe-do-test.js                             # khi đụng lượt nghe ở Thi thử (nghe-do.ts, phat ở mayVstep.ts, mayNhieuPhan.ts, A.tts.play): tải lại trang, mất mạng thì nghe tiếp, không thêm lượt (~20 giây); smoke-test tự gọi
 node scripts/ghim-test.js                                # khi đụng thanh phần thi, số câu ở Thi thử, Luyện tập (thanh-ghim.tsx, --ghim, thanh đầu bài) (~1 phút); smoke-test tự gọi
@@ -84,7 +85,7 @@ node scripts/toc-do-test.js                              # khi đụng tốc đ�
 node scripts/loai-hv-test.js                             # khi thêm, ẩn khối ở Trang chủ, menu, Hồ sơ, Luyện tập, Thi thử: 20 loại học viên (docs/16) (~45 giây); smoke-test tự gọi
 node scripts/tat-mua-test.js                             # khi thêm nút mua, đụng giỏ hàng, thanh toán, Mua thêm, công tắc A.PAYMENT.buyOn: đang tắt mua thì 11 loại người dùng không thấy nút mua nào (~1 phút); smoke-test tự gọi
 node scripts/kho-de-test.js                              # khi đụng trang Luyện tập, Thi thử, hàng tab ba kỳ thi (LuyenTap.tsx, ThiThu.tsx, the-de.tsx, A.testExams) (~1 phút); smoke-test tự gọi
-node scripts/mau-menu-test.js                          # khi đụng mục menu trái, thanh dưới điện thoại, bảng Thêm, ô học thử và module ở Trang chủ: mỗi biểu tượng một màu (DISPLAY.navMau, MODULES.*.color, docs/10 mục 67) (~15 giây); smoke-test tự gọi
+node scripts/mau-menu-test.js                          # khi đụng mục menu trái, thanh dưới điện thoại, bảng Thêm, ô học thử và module ở Trang chủ, menu trang quản trị, Cổng Mentor: mỗi biểu tượng một màu (DISPLAY.navMau, MODULES.*.color, docs/10 mục 67) (~15 giây); smoke-test tự gọi
 node scripts/nhom-viec-test.js                           # khi đổi cách bán, tên gọi, gói Mentor: mở mọi màn của 10 vai (kể cả màn sau khi mua, admin, Cổng Mentor), soi chữ cũ (~30 giây); smoke-test tự gọi
 node scripts/tester-that.js                              # đi trên app, web, máy chủ ĐANG CHẠY THẬT, chỉ đọc (~1 phút); GitHub tự chạy sau mỗi lần đẩy và 7:00 sáng
 node scripts/tin-nhan-test.js                            # khi đụng tin viết sẵn gửi Zalo (A.zaloMsg, A.zaloGo) (~20 giây); smoke-test tự gọi

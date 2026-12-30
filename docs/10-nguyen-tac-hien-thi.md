@@ -771,6 +771,7 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 - Màu phải đủ rõ trên nền trắng và nền mục đang mở (tương phản từ 3:1 trên nền trắng).
 - Thêm mục menu mới thì thêm một màu vào `DISPLAY.navMau` (khóa là tên icon; ba kỳ thi dùng khóa vstep, aptis, toeic) và một ô ở `KF['DISPLAY.navMau']` trong `admin.js`. Sửa màu: admin › Cỡ hiển thị. Kiểm: `scripts/mau-menu-test.js`.
 - **Mục con cũng có biểu tượng** (30/12/2026, Team academic: "Thêm icon cho 2 Vstep, Aptis"): nhánh nào trong menu trái cũng vậy, để chữ thẳng hàng. Màu mục con khác mọi mục đang thấy trong menu.
+- **Menu trang quản trị, Cổng Mentor và Quản trị web cũng vậy** (30/12/2026, Team academic: "Thêm màu cho các icon trong admin"): mỗi mục, mỗi nhóm một màu, hai dòng đứng cạnh nhau phải khác hẳn nhau. Mục con trong nhóm không có biểu tượng. Mũi tên mở nhóm, Đăng xuất giữ màu chữ. App, Cổng Mentor: `DISPLAY.navMauQt` (`A.mauMucQt`, khóa là tên icon ở `SECTIONS`), sửa ở Cỡ hiển thị; thêm nhóm mới thì thêm một màu và một ô ở `KF['DISPLAY.navMauQt']`. Quản trị web: `GMAU` trong `assets/admin/admin.js` của repo web.
 
 ## 68. Ô chọn xổ xuống: một kiểu cho mọi nơi, chữ không bị cắt (30/12/2026, Team academic gửi ảnh ô chọn chặng ở Tiến độ: "bị che mất chữ và các dropdown bị xấu")
 
@@ -852,3 +853,13 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Vừa một khung hình như mục 71. Máy tính: trọn thẻ và khung máy, kể cả lộ trình bốn chặng, chặng cấp tốc tên dài, khách thi gấp có thêm một dòng. Điện thoại: giá và nút chính bám đáy màn khi thẻ còn trong tầm mắt.
 - Lộ trình dài hơn gói dài nhất (12 tháng) thì ghi "Học phí 12 tháng đầu", không để khách tưởng đó là tiền cả lộ trình.
 - Kiểm: `CHI=mo-dau node scripts/mot-khung-test.js` (~10 giây).
+
+## 76. Lịch dài thì vẽ thành đường các nút, chi tiết hiện khi rê chuột (30/12/2026, anh: "thiết kế lại lộ trình với số nút bằng với số ngày và hover vào nút ngày đó sẽ hiển thị chi tiết")
+
+- Gần hai trăm thẻ chữ thì không ai đọc. Một ngày một nút, nhìn là thấy dài bao nhiêu, đang ở đâu, chặng nào tới khi nào; việc của từng ngày chỉ hiện khi rê chuột, chạm, đi bằng phím mũi tên.
+- Số nút đúng bằng số ngày học ghi ở tiêu đề. Khúc chia theo chặng thật, không chia đều 25 ngày cho đẹp.
+- Còn bài chưa kịp xếp thì nói ngay cuối đường, không để tưởng đi hết đường là học đủ. Điện thoại gập khúc cuối thì vẫn ghi ngày thi.
+- "Ngày n" là ngày học thứ n trên app: nối tiếp các ngày đã học thật, nên bỏ một buổi thì số của các ngày sau lùi lại một.
+- Không vẽ ổ khóa ở ngày sau: các ngày đó không bị khóa, chỉ là chưa tới.
+- Đường luôn liền: hàng sau đi ngược lại, nối bằng khúc cong. Nhãn đứng gần nhau thì nhãn ít quan trọng nhường (ngày thi, hôm nay, cờ chặng, rồi mới tới ngày tháng).
+- Kiểm: `scripts/duong-ngay-test.js`.

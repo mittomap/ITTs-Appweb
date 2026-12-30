@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu d6d15eda4f8e440b */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu b1c2ff2773dee0fc */
 *,
 ::before,
 ::after {
@@ -2310,6 +2310,12 @@
   }
 }
 @media (hover: hover) {
+  .can-hover\:hidden {
+    display: none;
+  }
+  .can-hover\:inline {
+    display: inline;
+  }
   :is(:where(.group):hover .can-hover\:group-hover\:underline) {
     text-decoration-line: underline;
   }

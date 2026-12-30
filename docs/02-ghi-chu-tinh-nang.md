@@ -771,7 +771,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - Điện thoại và máy tính bảng dọc (dưới 1024px) giữ 100% để chữ không quá nhỏ.
 - Chỉnh trong admin: Cài đặt › Cỡ hiển thị (`A.DISPLAY.uiZoom`, 70 đến 110; 100 = cỡ gốc). Lưu xong, chuyển sang trang khác là thấy cỡ mới.
 - **Màn hình rộng (28/12/2026):** app học viên, trang khách, trang quản trị, Cổng Mentor phóng theo cửa sổ cho đầy; ở app hai lề bằng nhau, bé nổi không đè viền thẻ (cửa sổ dưới 1360px bé nhỏ lại, áp sát mép phải). Tắt ở admin › Cỡ hiển thị › Màn hình rộng (`uiFill`). docs/10 mục 63.
-- **Màu biểu tượng menu (30/12/2026):** mỗi mục một màu ở menu trái, thanh dưới điện thoại, bảng Thêm, các ô ở Trang chủ, mục con VSTEP, APTIS, TOEIC của Luyện tập (hình: `A.kyHinh` ở util.js); 15 ô màu cũng ở trang Cỡ hiển thị (`A.DISPLAY.navMau`, `A.mauMuc`), docs/10 mục 67.
+- **Màu biểu tượng menu (30/12/2026):** mỗi mục một màu ở menu trái, thanh dưới điện thoại, bảng Thêm, các ô ở Trang chủ, mục con VSTEP, APTIS, TOEIC của Luyện tập (hình: `A.kyHinh` ở util.js); 15 ô màu cũng ở trang Cỡ hiển thị (`A.DISPLAY.navMau`, `A.mauMuc`), docs/10 mục 67. Menu trang quản trị và Cổng Mentor có bộ màu riêng, 15 ô (`navMauQt`, `A.mauMucQt`).
 - Người học phóng to trình duyệt thì chữ to lên như bình thường; thu nhỏ thì app vẫn giữ độ đầy.
 
 ## Bố cục admin mới (15/12/2026, menu thay lại 16/12/2026)
@@ -1327,7 +1327,7 @@ Quy tắc: docs/10 mục 50. Cách soi: docs/14 mục 4. Bài kiểm: `bo-cuc-te
 
 - **Khối mở đầu `A.hz`** ở Trang chủ (chỉ khi chưa có chặng), trang khóa, Lộ trình, Tiến độ, Hỏi Mentor, Đăng ký thi...: nói việc tiếp theo của chính học viên, một nút chính. Con đường các chặng `DuongTo`, các bước trong bài học `DuongNho`.
 - **Luyện tập, Thi thử:** hàng chọn kỳ thi (Luyện tập: tab kho đề, mục 3) lên trên cùng, đổi kỳ thi thì thanh lọc không xê dịch. **Luyện nhanh** vào thẳng câu 1, bỏ màn giới thiệu.
-- **Lộ trình:** hiện hôm nay và 7 ngày tới, phần còn lại gập trong "Xem toàn bộ lộ trình".
+- **Lộ trình:** việc hôm nay, thẻ 7 ngày học tới, rồi **Toàn bộ lộ trình** (30/12/2026, thay lưới thẻ ngày): một con đường, mỗi ngày học đúng một nút, nút to ở mỗi 5 ngày kèm ngày tháng, hôm nay có vòng quanh, cuối đường là ngày thi. Chia khúc và đổi màu theo chặng thật, rồi Luyện đề (APTIS chưa có đề trong lịch thì ghi Ôn tập), Thi thử. Rê chuột (điện thoại: chạm) hiện thứ tự ngày, thứ, việc, tổng thời gian. Số thứ tự nối tiếp các ngày đã học (`store.activity`), hàng Đã học chỉ hiện các ngày gần nhất vừa một hàng. Cờ "Xong chặng" chỉ cắm khi mọi bài của chặng xếp kịp và đã mở. Điện thoại mở sẵn khúc đầu, các khúc sau bấm tên để mở. Chữ sửa ở admin (khóa `nd...`). Mã: `next/man/lo-trinh/DuongNgay.tsx`, phần tính `khuc()` ở `plan.js`, kiểm `scripts/duong-ngay-test.js`.
 - **Tư vấn đạt mục tiêu (`goal.js`):** chưa chọn mức cần đạt và trình độ thì không có cột kết quả, không hiện con số tính sẵn. Số tháng và phần thêm chuyển sang cột câu hỏi (câu 8, 9), cột kết quả chỉ để xem và mua. `A.goalNeed` không tính trình độ app tạm điền là của học viên. Chữ sửa ở admin › Tư vấn đạt mục tiêu (`waitNow`, `waitGoal`, `waitBoth`, `planTitle`, `addTitle`).
 - **Sửa lỗi trắng trang:** Luyện nhanh, Shadowing, Câu mẫu, Nhìn tranh bị trắng khi app vẽ lại khung giữa chừng (nhận danh hiệu, đồng bộ xong). `app.js` vẽ lại ruột sau khi vẽ khung.
 - **Quản trị:** Tổng quan đưa việc cần làm lên đầu; Tài khoản Mentor, Khung giờ & phòng đưa danh sách lên trước, phần kỹ thuật gập ở cuối; Chữ giao diện: ô nào chưa có tên thì hiện nhóm và câu gốc, không hiện mã.

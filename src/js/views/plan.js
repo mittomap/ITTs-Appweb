@@ -211,10 +211,22 @@
     const ph = [], coBai = legs().filter((id) => A.sessionsOf(id).length); /* chỉ kể chặng đã có buổi trong lịch */
     if (lastS >= 0) ph.push(['Học nền tảng', 0, lastS, coBai.length > 1 ? 'Các bài còn lại của ' + coBai.map(legName).join(', ') : 'Các bài còn lại của chặng']);
     const p2s = lastS + 1, p2e = firstM > 0 ? firstM - 1 : D.length - 1;
-    if (p2e >= p2s) ph.push(['Luyện đề theo kỹ năng', p2s, p2e, 'Ưu tiên kỹ năng đang yếu']);
+    if (p2e >= p2s) ph.push(D.slice(p2s, p2e + 1).some((o) => o.keys.some((k) => /^pr?:/.test(k))) ? ['Luyện đề theo kỹ năng', p2s, p2e, 'Ưu tiên kỹ năng đang yếu'] : ['Ôn tập', p2s, p2e, 'Ôn lại các bài đã học']); /* APTIS chưa xếp đề vào lịch: không ghi là luyện đề */
     if (firstM >= 0) ph.push(['Thi thử, nước rút', /* bài học xếp tới tận ngày cuối thì tính từ ngày có đề thi thử đầu tiên */ p2s < D.length ? Math.max(firstM, p2s) : firstM, D.length - 1, 'Thi thử đủ 4 kỹ năng, xem nhận xét về thời gian làm bài']);
     return ph.map((p) => ({ ten: p[0], dai: Math.max(1, p[2] - p[1] + 1), ngay: p[1] === p[2] ? short(D[p[1]].d) : short(D[p[1]].d) + ' – ' + short(D[p[2]].d), note: p[3] }));
   }
+
+  /* Toàn bộ lộ trình, mỗi ngày học một nút (next/man/lo-trinh/DuongNgay.tsx). D: ngày học từ hôm nay (nếu hôm nay là ngày học) tới trước ngày thi, over: việc không kịp xếp.
+     Chia khúc theo chặng có bài học, rồi tới luyện đề (hoặc ôn tập khi lịch không có đề), rồi thi thử. xong: chặng học hết bài trước ngày thi, chỉ khi đó mới cắm cờ.
+     qua: các ngày đã học thật (store.activity), để số thứ tự ngày nối tiếp chứ không về 1 mỗi sáng */
+  function khuc(D, over) {
+    const td = A.today(), qua = Object.keys(store.get().activity || {}).filter((k) => k < td).sort().map(parse);
+    const cua = D.map((o) => { const k = o.keys.find((x) => /^s:/.test(x)); return k ? A.courseOfSession(k.split(':')[1]) : ''; }), cuoi = cua.reduce((x, c, i) => (c ? i : x), -1), m1 = D.findIndex((o, i) => i > cuoi && o.keys.some((k) => /^m[12]:/.test(k))), coDe = D.some((o, i) => i > cuoi && (m1 < 0 || i < m1) && o.keys.some((k) => /^pr?:/.test(k)));
+    const thieu = new Set(over.filter((k) => /^s:/.test(k)).map((k) => A.courseOfSession(k.split(':')[1]))), out = []; let nay = cua.find(Boolean) || '';
+    D.forEach((o, i) => { if (cua[i]) nay = cua[i]; const ma = i <= cuoi ? nay : m1 >= 0 && i >= m1 ? 'thi' : coDe ? 'de' : 'on'; let k = out[out.length - 1]; if (!k || k.ma !== ma) out.push((k = { ma, tu: qua.length + i + 1, ngay: [] })); k.ngay.push(o); });
+    return { qua, khuc: out.map((k) => { const c = A.findCourse(k.ma), het = !!c && !thieu.has(c.id) && A.courseTotalN(c) <= A.sessionsOf(c.id).length && A.sessionsOf(c.id).every((s) => A.sessionOpen(c.id, s.id)); return { ma: k.ma, chang: c ? legName(c.id).replace('chặng ', '') : '', tu: k.tu, xong: het, ngay: k.ngay.map(vA) }; }) };
+  }
+  const vA = (o) => { const L = o.keys.map(task).filter(Boolean); return { d: o.d, rest: !!o.rest, phut: L.reduce((s, t) => s + t.mins, 0), L: L.filter((t) => t.kind !== 'quick') }; };
 
   /* Hạn thi học viên đã trả lời lúc tư vấn (ngày cụ thể, hoặc số tuần tính từ hôm nay); chưa trả lời thì trống */
   const askDate = () => { const S = A.goalState ? A.goalState.saved() : {}; if (!S || !S.exam) return ''; if (S.whenMode === 'date') return S.date > A.today() ? S.date : ''; return S.whenMode === 'range' && ((S.gf || {}).when || (S.tk || {}).when) && +S.when > 0 ? A.dayKey(addD(parse(S.whenAt || A.today()), +S.when * 7)) : ''; }; /* whenAt: ngày trả lời câu này, để ngày thi dự tính không trôi theo ngày mở app */
@@ -231,7 +243,7 @@
     const tight = st === 'tight', OP = st === 'ok' ? [] : MINS().sort((a, b) => a - b).filter((m) => m > minsOf(pl)).map((m) => [m, thu(m)]), up = OP.find((x) => x[1] >= (tight ? 3 : 2)) || (sesOver ? OP.find((x) => x[1]) : 0) || [0, 0];
     /* Khóa hết hạn trước ngày thi: báo từ bây giờ, không đợi tới lúc hết hạn */
     const uE = A.units().filter((u) => !u.wait && u.left > 0 && (u.exams || []).includes(ex0)).sort((a, b) => b.end - a.end)[0], thieu = uE ? Math.ceil((+exam - +uE.end) / 864e5) : 0;
-    const vA = (o) => { const L = o.keys.map(task).filter(Boolean); return { d: o.d, rest: !!o.rest, phut: L.reduce((s, t) => s + t.mins, 0), L: L.filter((t) => t.kind !== 'quick') }; }, f0 = fut.days[0], pf = A.pace ? A.pace.factor() : 1;
+    const f0 = fut.days[0], pf = A.pace ? A.pace.factor() : 1;
     return {
       T, exam, st, sesOver, ex0, tight,
       thieuGioDe: st === 'short',
@@ -245,7 +257,7 @@
       nhip: pf !== 1 ? { that: A.pace.mins(A.sesMins(my)), du: A.sesMins(my) } : null, /* thời lượng bài học đã chỉnh theo nhịp học thật (pace.js) */
       gioBuoi: A.lessonMins(my) <= SM(my) * 0.75 ? SM(my) : 0,
       muc: (A.targetField().label ? A.targetField().label + ' ' : '') + (legs().length ? A.goalLegs(A.findCourse(A.myCourse()).exam).goal : A.targetField().val),
-      ph: phases(pj), nghiNay: !pl.wd.includes(td.getDay()), ngay: fut.days.map(vA), truoc: f0 ? { d: f0.d, t: task(f0.keys.find((k) => k !== 'q') || 'q') } : null
+      ph: phases(pj), nghiNay: !pl.wd.includes(td.getDay()), ngay: fut.days.map(vA), duong: khuc((pl.wd.includes(td.getDay()) ? [{ d: td, keys: pl.tasks }] : []).concat(fut.days), fut.over), truoc: f0 ? { d: f0.d, t: task(f0.keys.find((k) => k !== 'q') || 'q') } : null
     };
   }
   /* D: những gì học viên chọn ở Cài đặt lộ trình mà chưa bấm Lưu; chỉ ghi khi bấm nút */

@@ -33,5 +33,13 @@ const tuongPhan = (a, b) => { const [x, y] = [sang(a), sang(b)].sort((m, n) => n
     (async () => { const p = await mo(390, 844, 'khoa-hoc/', 0); await chup(p, 'dt-khach'); soi(await doc(p, '.tabbar a.tab'), 'Khách, điện thoại', 2); })(),
     (async () => { if (ANH) return; const p = await mo(1440, 900, '', 1, 1), L = await doc(p, MUC); ok(L[0].mau === 'rgb(18, 52, 86)', 'Đổi màu Trang chủ trong admin: menu theo màu mới'); ok(L.every((x) => x.bien), 'Bản lưu thiếu màu các mục khác: tự lấy màu mặc định'); })()
   ]);
+  /* Trang quản trị, Cổng Mentor: mỗi mục, mỗi nhóm một màu (DISPLAY.navMauQt) */
+  if (!GOC.includes('8766')) await Promise.all([['admin', 1440, 'admin.html', 12], ['admin', 390, 'admin.html', 12], ['mentor', 1440, 'mentor.html', 6], ['mentor', 390, 'mentor.html', 6]].map(async ([ai, w, tr, so]) => {
+    const M = require('./may-chu-gia')(), c = await b.newContext({ viewport: { width: w, height: 900 }, isMobile: w < 760, hasTouch: w < 760, deviceScaleFactor: ANH ? 2 : 1 }); await M.noi(c);
+    await c.addInitScript(() => { try { localStorage.setItem('itts-admin-tour-off', '1'); localStorage.setItem('itts-admtour-state', JSON.stringify({ done: 1, off: 1 })); } catch (e) { /* trang trống */ } });
+    const p = await c.newPage(); await p.goto(GOC + tr); if (ai === 'mentor') { await p.fill('#mp-code', 'MT-THU-TEST-0001'); await p.press('#mp-code', 'Enter'); } await p.waitForSelector('.qtr-side', { state: 'attached' }); if (w < 760) await p.click('.qtr-menu'); await p.waitForTimeout(700); await chup(p, `${ai}-${w}`);
+    const L = await doc(p, '.qtr-g0>.qtr-ni,.qtr-gh'), t = `${ai === 'admin' ? 'Trang quản trị' : 'Cổng Mentor'} ${w}px`, rgb = (x) => x.mau.match(/\d+/g).slice(0, 3).join(','); soi(L, t, so); const gan = L.flatMap((a, i) => L.slice(i + 1).filter((b) => xa(rgb(a), rgb(b)) < .06).map((b) => a.ten + ' ~ ' + b.ten)); ok(!gan.length, `${t}: không màu nào gần giống nhau ` + gan.join('; '));
+    if (ai === 'admin' && w > 760) { await p.click('.qtr-gh'); await p.waitForTimeout(300); await chup(p, 'admin-mo-nhom'); }
+  }));
   await b.close(); console.log(sai ? `${sai} lỗi` : 'Đạt'); process.exit(sai ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
