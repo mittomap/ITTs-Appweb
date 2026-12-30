@@ -1,5 +1,5 @@
 import { useReducer, type CSSProperties, type ReactNode } from 'react';
-import { A, chu, type MaModule } from './app';
+import { A, chu, chuMua, type MaModule } from './app';
 import { Html } from './html';
 import { useDuLieu } from './man';
 
@@ -174,6 +174,8 @@ export function AnhKho({ u, w, cls, alt = '' }: { u: string; w: number; cls?: st
 }
 
 const linkKhoa = () => (A.url.goal ? A.url.goal(A.startExam()) : '#/khoa-hoc');
+/* Biểu tượng trước chữ mua: giỏ hàng, hoặc bong bóng chat khi nút đang là Liên hệ tư vấn viên (logo Zalo chỉ dành cho nút mở Zalo, anh 30/12/2026). hoi = false: nút không hỏi tư vấn viên thì bỏ biểu tượng */
+export const IcMua = ({ s, hoi = true }: { s: number; hoi?: boolean }) => (A.muaOn() ? <Icon ve="cart" s={s} /> : hoi ? <Icon ve="chat" s={s} /> : null);
 /* Thẻ kết quả cuối một bài */
 export function CuoiBai({ dung, moc, ten, giua, children }: { dung: number; moc: [string, string]; ten: string; giua?: ReactNode; children: ReactNode }) {
   return (

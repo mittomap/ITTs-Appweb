@@ -67,6 +67,7 @@
     S('rules', 'ed-status', 'Nhớ lưu', 'Sửa xong bấm Lưu thay đổi ở thanh dưới, mở app để thử rồi xuất bản.', 'win'),
 
     /* Thanh toán */
+    C('payment', F('PAYMENT', ['buyOn']), 'Cho học viên tự mua trên app', 'Tắt thì mọi nút mua thành nút Liên hệ tư vấn viên, giỏ hàng và màn thanh toán được ẩn. Bật lại thì các màn đó hiện như cũ.'),
     C('payment', F('PAYMENT', ['bankName']), 'Tài khoản nhận tiền', 'Bạn điền ngân hàng, số tài khoản và tên chủ tài khoản để bước chuyển khoản có mã VietQR quét được. Nếu để trống, app hiện thông tin liên hệ của trung tâm.', 'hi'),
     C('payment', F('PAYMENT', ['refPrefix']), 'Nội dung chuyển khoản', 'Tiền tố đứng trước mã đơn (vd. TT1234) để kế toán đối soát.'),
     C('payment', `.qtr-tbl-wrap[data-key="PAYMENT"]`, 'Cách thanh toán', 'Đây là các cách thanh toán học viên thấy. Bạn tắt Đang dùng để ẩn một cách, và bấm mũi tên để đổi thứ tự.', 'think'),
@@ -200,7 +201,7 @@
     G('Bán hàng', 'Cấp khóa cho học viên trả tiền ngoài app', 'Khi học viên đóng tiền gói app hoặc Mentor ngoài app, trung tâm đền bù, tặng học bổng.', [
       'Mở Việc cần xử lý › Đơn chuyển khoản, kéo xuống Cấp khóa, ngày Mentor cho học viên.', 'Nhập số điện thoại học viên, số tháng app hoặc số ngày Mentor đã thỏa thuận. Buổi học 1 kèm 1 không cấp ở đây, bạn ghi ở bảng theo dõi của trung tâm.', 'Bấm Xem tài khoản rồi cấp, đọc lại tên và gói sắp cấp, rồi bấm Cấp.', 'Học viên chưa có tài khoản thì vẫn cấp được. Dặn học viên tạo tài khoản bằng đúng số đó.', 'Lỡ gõ nhầm số: nhập lại số đó, bấm Xem tài khoản rồi cấp, bấm Thu lại. Học viên đã nhận thì không thu lại được.'], '#/don-chuyen-khoan', ''),
     G('Bán hàng', 'Cài tài khoản nhận tiền', 'Trước khi mở bán thật.', [
-      'Mở Bán hàng › Thanh toán.', 'Điền ngân hàng, số tài khoản, tên chủ tài khoản: app tự tạo mã VietQR có sẵn số tiền và nội dung.', 'Đặt tiền tố nội dung chuyển khoản và số phút giữ đơn.', 'MoMo, ZaloPay, VNPay đang tắt sẵn, chỉ bật khi đã nối cổng thật.', 'Khi học viên chuyển khoản xong, đơn hiện ở Việc cần xử lý › Đơn chuyển khoản. Bạn đối chiếu sao kê rồi bấm Xác nhận đã nhận tiền, tài khoản của học viên sẽ tự kích hoạt.', 'Lưu, xuất bản, rồi thử một đơn trên app.'], '#/thanh-toan', 'payment'),
+      'Mở Bán hàng › Thanh toán. Bật Cho học viên tự mua trên app nếu đang tắt.', 'Điền ngân hàng, số tài khoản, tên chủ tài khoản: app tự tạo mã VietQR có sẵn số tiền và nội dung.', 'Đặt tiền tố nội dung chuyển khoản và số phút giữ đơn.', 'MoMo, ZaloPay, VNPay đang tắt sẵn, chỉ bật khi đã nối cổng thật.', 'Khi học viên chuyển khoản xong, đơn hiện ở Việc cần xử lý › Đơn chuyển khoản. Bạn đối chiếu sao kê rồi bấm Xác nhận đã nhận tiền, tài khoản của học viên sẽ tự kích hoạt.', 'Lưu, xuất bản, rồi thử một đơn trên app.'], '#/thanh-toan', 'payment'),
     G('Học viên & kỳ thi', 'Xử lý phản ánh của học viên', 'Mỗi ngày, khi menu Phản ánh có số đỏ.', [
       'Mở Phản ánh của học viên (mặc định lọc Mới).', 'Đọc vị trí và mô tả, bấm Sửa câu này để mở đúng câu.', 'Lời phản ánh ghim ở đầu trình soạn. Sửa xong bấm Đã sửa ở đó; phản ánh không đúng thì về danh sách chọn Bỏ qua.', 'Nhớ tải file xuất bản để học viên thấy bản đã sửa.'], '#/phan-anh', 'reports'),
     G('Bán hàng', 'Gọi lại học viên cần tư vấn', 'Mỗi ngày, khi menu Yêu cầu tư vấn có số đỏ.', [

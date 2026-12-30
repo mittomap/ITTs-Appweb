@@ -4,7 +4,7 @@
    Thao tác bắt bằng một bộ nghe chung (data-gt), không vẽ lại trang. Chữ: admin › Chữ trên app (gt*). */
 (function (A) {
   const { esc, icon } = A;
-  const T = (k, d, v) => String((A.UI_TEXT || {})[k] || d).replace(/\{(\w+)\}/g, (m, x) => (v && v[x] != null ? v[x] : m));
+  const T = (k, d, v) => String(A.uiRaw(k) || d).replace(/\{(\w+)\}/g, (m, x) => (v && v[x] != null ? v[x] : m));
   const norm = (s) => String(s || '').toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
   const shuffle = (L) => { const o = [1, 3, 0, 2, 4, 5, 6, 7].filter((i) => i < L.length); return o.length === L.length ? o.map((i) => L[i]) : L.slice().reverse(); }; /* thứ tự xáo cố định, không trùng thứ tự đúng */
   /* Đánh dấu đã thử (dùng cho danh sách việc thử của khách, lưu trên máy, chuyển sang tài khoản khi đăng ký cùng dữ liệu khách) */

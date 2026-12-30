@@ -52,7 +52,7 @@ let fail = 0; const say = (ok, t) => { if (!ok) fail++; console.log((ok ? 'OK  '
     co(hoc || !home.plan, `Trang chủ ${hoc ? '' : 'không '}mời đặt lộ trình đến ngày thi`); if (hoc) co(home.plan === 1, 'Trang chủ có đúng một thẻ lộ trình');
     co(/Học thử miễn phí|Bạn vẫn làm được/.test(home.t) === !hoc, 'khối học thử chỉ hiện khi chưa có khóa còn hạn');
     co((home.mod === 1) === !hoc, 'module gọn một khối khi chưa có khóa còn hạn'); co(hoc || !/300\.000đ/.test(home.t), 'không bày giá module khi chưa có khóa còn hạn');
-    co(home.renew.includes('Mua thêm') === hoc, 'nút Mua thêm chỉ có khi còn khóa'); if (het) co(home.renew.length === 1 && /Gia hạn/.test(home.renew[0]), 'Trang chủ một nút Gia hạn: ' + home.renew.join(' | '));
+    co(home.renew.some((x) => /^(Mua thêm|Thêm gói)$/.test(x)) === hoc, 'nút Mua thêm chỉ có khi còn khóa'); if (het) co(home.renew.length === 1 && /Gia hạn/.test(home.renew[0]), 'Trang chủ một nút Gia hạn: ' + home.renew.join(' | '));
     if (moi) co(/Chọn lộ trình/.test(home.t) === !W.don && !home.renew.length, W.don ? 'đơn đang chờ thì mời học thử, không mời mua lần nữa' : 'nút chính là Chọn lộ trình, không có Gia hạn');
     if (/Mentor|module/.test(who) && moi) co((home.t.match(/Chọn lộ trình/g) || []).length === 1 && !/gia hạn/i.test(home.t), 'một nút Chọn lộ trình, không nhắc gia hạn khi chưa từng mua khóa');
     if (W.st && W.st.mentor) co(!/1 câu miễn phí/.test(home.t), 'đã có Mentor thì không mời hỏi thử 1 câu');

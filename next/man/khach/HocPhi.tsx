@@ -186,7 +186,7 @@ function HocPhi() {
                   </div>
                 </>
               )}
-              {A.zaloNo() ? (
+              {A.zaloNo() && (A.muaOn() || !(tu || (daTuVan && gm))) ? (
                 <p className="gx-fzalo mx-0 mt-2.5 mb-0">
                   <button type="button" className="btn b-link" data-gzalo="" onClick={() => hoiZalo(ex)}>
                     <Icon ve="zalo" s={16} />

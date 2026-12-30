@@ -357,7 +357,7 @@ function HoSo() {
           {A.account().items.length ? (
             <button type="button" className="hb-row" data-doigoi="">
               <span className="hw-ic" aria-hidden="true">
-                <Icon ve="cart" s={18} />
+                <Icon ve="redo" s={18} />
               </span>
               <span className="hb-tx">
                 <b>{A.uiTx('dsT')}</b>

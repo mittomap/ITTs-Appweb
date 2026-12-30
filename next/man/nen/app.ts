@@ -763,6 +763,9 @@ export interface AppCu {
     removeAccount(): void;
   };
   UI_TEXT?: Record<string, string>;
+  uiRaw(k: string): string | undefined;
+  muaOn(): boolean;
+  muaHoi(gio?: unknown, ke?: string[]): void;
   uiTx(k: string, v?: Record<string, string | number>): string;
   csTx(t: string): string; /* câu có link chính sách, trả HTML an toàn */
   hoanTx(): string;
@@ -948,7 +951,7 @@ export interface AppCu {
     chang(khoa: string, tu?: string): string;
     cacChang(L: { id: string }[], tu?: string): string;
     tenMuc(khoa: string): string;
-    hoi(R: KetQua, chuDe: string, o?: { ask: string }): void;
+    hoi(R: KetQua, chuDe: string, o?: { ask: string; end?: string }): void;
     giaThang(thang: number, ky: string, dau: string): number;
     de: {
       co(ky: string): boolean;
@@ -1418,7 +1421,9 @@ declare global {
 }
 export const A = window.App;
 /* Chữ sửa được trong admin › Chữ trên app; d: câu dự phòng */
-export const chu = (k: string, d: string) => String((A.UI_TEXT || {})[k] || d);
+export const chu = (k: string, d: string) => String(A.uiRaw(k) || d);
+/* Nút mua: đang bật mua thì chữ mua, tạm tắt thì Liên hệ tư vấn viên (A.muaOn, admin › Bán hàng › Thanh toán) */
+export const chuMua = (mua: string) => (A.muaOn() ? mua : A.uiTx('tvBtn'));
 export const mmss = (s: number) => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 /* Câu đang mở đọc gì (src/js/doc-chon.js) */
 export type DocCau = { kieu: 'chon' | 'sau'; go?: boolean; sau: string; dap(x: unknown): { say: string; nho?: string } | null };

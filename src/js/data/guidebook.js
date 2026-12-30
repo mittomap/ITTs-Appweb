@@ -25,7 +25,7 @@
           I('Lộ trình ngay ở màn đầu', 'Màn đầu có thẻ Lộ trình của bạn. Bạn chọn kỳ thi, mức cần đạt và mức đang có, bên dưới hiện các chặng, thời gian học và học phí. Giờ học mỗi ngày bạn đổi được ngay tại đó. Bé đồng hành đọc lộ trình cho bạn và mời học thử Bài 1. Muốn tính theo ngày thi, bạn bấm Tính theo ngày thi của bạn.', 'css:.gx-oroute'),
           I('Mỗi màn một câu', 'Bạn trả lời vài câu về kỳ thi, mức cần đạt, thời gian cần có chứng chỉ, trình độ hiện tại và giờ học mỗi ngày. Chưa chắc trình độ thì bạn làm bài kiểm tra ngắn ngay tại đó. Câu đã trả lời hiện thành nút nhỏ phía trên, bạn bấm vào để sửa. Trên máy tính, lộ trình hiện dần ở cột bên phải.', 'css:.gx-qcol'),
           I('Chưa chắc trình độ? Làm bài 10 câu', 'Ở câu hỏi về trình độ, bạn bấm Làm bài 10 câu và làm ngay tại đó. Đề được lấy ngẫu nhiên, không trùng đề bạn đã làm. Khi bạn làm xong, app tự điền trình độ ước lượng.', '2|css:.gx-test'),
-          I('Lộ trình của bạn', 'Màn kết quả cho biết chương trình có bao nhiêu bài, khoảng bao nhiêu giờ và bạn học xong lúc nào. App chọn sẵn tốc độ và số tháng hợp với bạn. Bạn đổi tốc độ, kéo thanh trượt để đổi số tháng, chọn thêm Mentor rồi bấm Mua. Khối Học 1 kèm 1 nằm ngay bên dưới.', '3|css:.gx-res'),
+          I('Lộ trình của bạn', 'Màn kết quả cho biết chương trình có bao nhiêu bài, khoảng bao nhiêu giờ và bạn học xong lúc nào. App chọn sẵn tốc độ và số tháng hợp với bạn. Bạn đổi tốc độ, kéo thanh trượt để đổi số tháng, chọn thêm Mentor rồi bấm nút chính bên dưới. Khối Học 1 kèm 1 nằm ngay bên dưới.', '3|css:.gx-res'),
           I('Học thử', 'Mục Học thử bắt đầu bằng một câu hỏi thật trong bài học. Phía dưới có Bài 1 của từng chặng, đề luyện, đề thi thử và các module để bạn làm thử.', '4|css:.gx-thero'),
           I('Xem app của một bạn đang học', 'Ở Học thử, bạn bấm Xem thử để dùng app như một học viên mẫu đang học: Trang chủ, sổ câu sai, kết quả thi thử, Hỏi Mentor. Thanh trên cùng ghi Bạn đang dùng thử. Bấm Thoát là về lại, phần bạn làm lúc dùng thử không được giữ.', '4|css:.gx-thu'),
           I('Đăng nhập', 'Nút này ở trên cùng bên phải. Nếu đã có tài khoản, bạn đăng nhập bằng số điện thoại và mật khẩu. Sau khi đăng nhập, lộ trình bạn đã tìm hiện ở đầu Trang chủ.', 'css:.chip-login'),
@@ -75,7 +75,7 @@
           I('Gia hạn, chọn mục tiêu cao hơn', 'Bấm Gia hạn thì số tháng mới được cộng vào thời hạn đang có. Dưới thanh trượt, app cho biết số tháng bạn chọn vừa, thiếu hay dư so với lộ trình của bạn. Gói VSTEP và APTIS cho bạn đổi mục tiêu lúc nào cũng được, bạn bấm Đổi mục tiêu để chọn lại.', 'goal-more'),
           I('Tư vấn đạt mục tiêu', 'Bạn trả lời vài câu về kỳ thi, mức cần đạt, trình độ, ngày thi và giờ học mỗi ngày. App khuyên bạn nên học tốc độ nào, rồi so ba tốc độ: mỗi ngày cần học bao lâu, học bao lâu thì xong. Bạn đổi tốc độ lúc nào cũng được. Nếu chưa rõ trình độ, bạn làm bài kiểm tra ngay trong trang.', '2|goalplan'),
           I('Đăng ký mấy tháng?', 'App chọn sẵn số tháng vừa với lộ trình, bạn kéo thanh để đổi. Mốc có dấu sao là mốc giảm sâu. Gói đang có đủ dùng thì phần này không hiện.'),
-          I('Thêm để học hiệu quả hơn', 'Bạn chọn Mentor theo ngày hoặc theo tháng, rồi tích vào gói cần thêm. Không cần thì để trống. Bấm nút chữ i để xem mỗi gói làm được gì. Tổng tiền nằm ngay trên nút mua. Muốn hỏi trước khi mua, bạn bấm Nhắn Zalo tư vấn.', '2|text:Thêm để học hiệu quả hơn'),
+          I('Thêm để học hiệu quả hơn', 'Bạn chọn Mentor theo ngày hoặc theo tháng, rồi tích vào gói cần thêm. Không cần thì để trống. Bấm nút chữ i để xem mỗi gói làm được gì. Tổng tiền nằm ngay bên dưới. Cần hỏi thêm, bạn nhắn tư vấn viên qua Zalo.', '2|text:Thêm để học hiệu quả hơn'),
           I('Thông tin từng khóa', 'Muốn xem nội dung, số bài và mức đạt được của một khóa, bạn mở danh sách này rồi bấm tên khóa.', '3|cindex')
         ], 'Nếu chưa rõ trình độ, bạn bấm Làm bài kiểm tra ở câu hỏi về trình độ hiện tại.', '#/khoa-hoc'),
       P(H, 'Khóa học và bài học', 'mot-khoa', 'Trang một khóa: các chặng và bài học',
@@ -272,7 +272,7 @@
           I('Lộ trình kịp trước ngày thi', 'Phần này cho biết các việc còn lại có xếp đủ trước ngày thi không.', 'text:Lộ trình kịp')
         ], 'Bạn cần làm ít nhất vài bài có chấm điểm thì bé mới đoán được. Lộ trình chưa kịp ngày thi thì bé mời bạn xếp lại trước.', '#/'),
 
-      P(H, 'Hồ sơ và mua khóa', 'ho-so', 'Hồ sơ của bạn',
+      P(H, 'Hồ sơ và khóa học', 'ho-so', 'Hồ sơ của bạn',
         'Bạn xem tên, mục tiêu, thời hạn các khóa, đơn hàng, và đổi mật khẩu, cài đặt ở đây.', [
           I('Tên và mục tiêu', 'Mục tiêu và tài khoản đang dùng.', 'css:.pf-head h2'),
           I('Cập nhật thông tin, Đăng xuất', 'Bấm Cập nhật thông tin để sửa tên, số điện thoại, email, mục tiêu và ngày thi ngay bên dưới. Nút Đăng xuất nằm bên cạnh.', 'css:.pf-acts'),
@@ -280,20 +280,27 @@
           I('Thời hạn', 'Mỗi khóa, gói Mentor còn bao nhiêu ngày.', 'text:Tài khoản của bạn'),
           I('Gia hạn', 'Thời hạn mới được cộng tiếp vào thời hạn cũ, gia hạn sớm không mất ngày nào.', 'text:Gia hạn')
         ], 'Thời hạn được tính từ ngày mua.', '#/ho-so'),
-      P(H, 'Hồ sơ và mua khóa', 'danh-hieu', 'Danh hiệu',
+      P(H, 'Hồ sơ và khóa học', 'danh-hieu', 'Danh hiệu',
         'Khi học xong một bài, xong khóa hay đạt điểm thi thử, bạn nhận được danh hiệu. Bạn chọn một danh hiệu để đeo cạnh tên.', [
           I('Danh hiệu đang đeo', 'Hiện cạnh tên bạn ở Hồ sơ và Trang chủ.', 'titles-wear'),
           I('Đã đạt', 'Bấm một danh hiệu đã đạt để đeo.', 'text:Đã đạt'),
           I('Chưa đạt', 'Mỗi thẻ ghi cách nhận danh hiệu và bạn còn cần bao nhiêu nữa.', 'titles-grid')
         ], 'Nhận danh hiệu mới, bạn có thể chia sẻ ảnh danh hiệu với bạn bè.', '#/ho-so/danh-hieu'),
-      P(H, 'Hồ sơ và mua khóa', 'thanh-toan', 'Mua khóa và thanh toán',
+      /* Đang tắt mua trên app (A.muaOn): Sổ tay hiện trang này, trang Mua khóa và thanh toán ẩn đi; bật lại thì ngược lại (guidebook.js đọc trường mua) */
+      Object.assign(P(H, 'Hồ sơ và khóa học', 'lien-he-tu-van', 'Đăng ký và gia hạn khóa học',
+        'Bạn chọn gói trên app rồi bấm Liên hệ tư vấn viên. App soạn sẵn tin nhắn có gói bạn chọn để gửi qua Zalo. Tư vấn viên hướng dẫn bạn đăng ký và mở khóa học.', [
+          I('Gói đang chọn', 'App hiện gói và học phí bạn vừa chọn. Chưa chọn gói nào thì bạn vẫn nhắn được, tư vấn viên sẽ hỏi thêm.'),
+          I('Liên hệ tư vấn viên', 'Bấm để xem tin nhắn app soạn sẵn, rồi bấm Mở Zalo, dán và gửi.', 'text:Liên hệ tư vấn viên'),
+          I('Gọi hotline', 'Bạn muốn hỏi nhanh thì gọi thẳng cho trung tâm.', 'text:Gọi hotline')
+        ], 'Bạn dùng một số điện thoại để nhắn tư vấn viên và để tạo tài khoản, khóa học được mở vào đúng số đó.', '#/thanh-toan'), { mua: 0 }),
+      Object.assign(P(H, 'Hồ sơ và khóa học', 'thanh-toan', 'Mua khóa và thanh toán',
         'Bạn xem gói tháng, nhập mã giới thiệu nếu có rồi chọn cách thanh toán. Khi chuyển khoản, bạn quét mã QR đã điền sẵn số tiền và nội dung. Khóa học tự mở sau khi trung tâm xác nhận đã nhận tiền.', [
           I('Gói tháng', 'Một học phí học được mọi đầu ra của VSTEP và APTIS trong số tháng đã chọn. TOEIC mua riêng.', 'text:Gói VSTEP và APTIS'),
           I('Người mua', 'Đây là thông tin tài khoản dùng cho đơn. Bạn bấm Sửa nếu cần đổi.', 'text:Người mua'),
           I('Mã giới thiệu', 'Nhập mã rồi bấm Áp dụng, tổng tiền giảm ngay.', 'text:Mã giới thiệu'),
           I('Cách thanh toán', 'Chuyển khoản bằng mã QR. Khi trung tâm chưa mở nhận tiền trên app, nút cuối trang là Nhắn tư vấn viên để đặt mua.'),
           I('Đơn hàng', 'Gói, hạn mới và tổng thanh toán.', 'text:Tổng thanh toán')
-        ], 'Sau khi bạn chuyển khoản, trung tâm kiểm tra và xác nhận đơn, rồi khóa học tự mở trong tài khoản của bạn.', '#/thanh-toan/vstep-a2'),
+        ], 'Sau khi bạn chuyển khoản, trung tâm kiểm tra và xác nhận đơn, rồi khóa học tự mở trong tài khoản của bạn.', '#/thanh-toan/vstep-a2'), { mua: 1 }),
 
       P(H, 'Đăng ký thi và hỗ trợ', 'dang-ky-thi', 'Đăng ký thi VSTEP, APTIS',
         'Bạn gửi thông tin và tuần muốn thi, trung tâm tìm lịch rồi liên hệ lại.', [
@@ -310,7 +317,7 @@
         ], 'Nếu thấy đề hoặc đáp án bị sai, bạn bấm Phản ánh ngay trên câu đó để trung tâm biết chính xác câu cần sửa.', '#/'),
       P(H, 'Đăng ký thi và hỗ trợ', 'hoi-mentor', 'Hỏi Mentor và gọi video với Mentor',
         'Khi có gói Mentor, bạn gọi video với Mentor ngay trong app khi có phòng đang mở. Bạn chỉ cần xếp hàng, và ghi trước câu hỏi nếu muốn.', [
-          I('Gói Mentor của bạn', 'Đầu trang cho biết gói Mentor của bạn còn bao nhiêu ngày. Khi cần thêm, bạn bấm Mua thêm.', 'mq-status'),
+          I('Gói Mentor của bạn', 'Đầu trang cho biết gói Mentor của bạn còn bao nhiêu ngày. Khi cần thêm, bạn bấm nút ngay bên cạnh.', 'mq-status'),
           I('Phòng Mentor lúc này', 'Ở đây, bạn biết Mentor nào đang sẵn sàng và ở phòng nào. Ảnh xám nghĩa là phòng chưa có Mentor. Mỗi phòng ghi rõ Mentor đang rảnh hay đang gặp học viên khác, có bao nhiêu người chờ và phải chờ khoảng bao lâu.', 'mq-rooms'),
           I('Ghi câu hỏi rồi xếp hàng', 'Bạn chọn Mentor nào rảnh trước, hoặc chọn phòng của Mentor muốn gặp, rồi bấm Xếp hàng. Nếu muốn Mentor chuẩn bị trước, bạn ghi câu hỏi và đính kèm bài. Lần đầu gửi, bạn cần tích ô đồng ý chia sẻ thông tin với Mentor. Trong lúc chờ, bạn được đổi phòng một lần.', 'mq-main'),
           I('Kiểm tra mic, camera', 'Dòng này cho biết mic, camera và thông báo đã dùng được chưa. Nếu chưa, bạn bấm Cho phép. Nếu bị chặn, bạn làm theo hướng dẫn hiện ngay ở đó.', 'mq-dev'),
@@ -425,6 +432,7 @@
         ], 'Tắt Đang mời nâng cấp để tạm ẩn thẻ.', '#/uu-dai-khoa-them'),
       P(Q, 'Bán hàng', 'tai-khoan-nhan-tien', 'Cài tài khoản nhận tiền',
         'Trước khi mở bán thật.', [
+          I('Cho học viên tự mua trên app', 'Tắt thì mọi nút mua thành nút Liên hệ tư vấn viên, giỏ hàng và màn thanh toán được ẩn. Học viên đóng tiền xong, bạn mở khóa ở Đơn chuyển khoản › Cấp khóa. Bật lại thì các màn mua hiện như cũ.', 'css:.qtr-f:has([data-p=\'PAYMENT:["buyOn"]\'])'),
           I('Tài khoản nhận tiền', 'Khi bạn điền đủ ngân hàng, số tài khoản và chủ tài khoản, app tự tạo mã VietQR có sẵn số tiền và nội dung.', 'css:.qtr-f:has([data-p=\'PAYMENT:["bankName"]\'])'),
           I('Nội dung chuyển khoản', 'Tiền tố trước mã đơn để kế toán đối soát.', 'css:.qtr-f:has([data-p=\'PAYMENT:["refPrefix"]\'])'),
           I('Cách thanh toán', 'Tắt Đang dùng để ẩn một cách, mũi tên để đổi thứ tự.', 'css:.qtr-tbl-wrap[data-key="PAYMENT"]')
