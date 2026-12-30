@@ -129,7 +129,7 @@
     S('mteam', 'mt-list', 'Danh sách Mentor', 'Mỗi Mentor có một thẻ, gồm tên học viên nhìn thấy và mã đăng nhập. Khi Mentor nghỉ, bạn chọn Tạm khóa rồi bấm Lưu thay đổi.'),
     S('mteam', 'mt-code', 'Mã đăng nhập', 'Khi bạn bấm Tạo mã đăng nhập, app hiện mã và link để gửi cho Mentor. Bạn không xem lại mã được về sau. Nếu Mentor quên, bạn tạo mã mới và mã cũ sẽ ngừng dùng được ngay.', 'think'),
     S('mtiss', 'mt-issues', 'Sự cố Mentor báo', 'Khi Mentor báo sự cố ở Cổng Mentor, sự cố hiện ở đây kèm số đỏ trên menu. Xử lý xong, bạn bấm Đã xử lý. Sự cố cũ vẫn xem lại và mở lại được ở cuối trang.', 'hi'),
-    S('mentorq', 'mq-server', 'Mới: Nối máy chủ và Zoom', 'Ô này cho biết máy chủ đã kết nối chưa và Zoom đã sẵn sàng chưa. Bạn nhập mật khẩu máy chủ một lần trên máy này để xem các phòng, lưu tài khoản Mentor và cộng bù.', 'hi'),
+    S('mentorq', 'mq-server', 'Mới: Nối máy chủ và Zoom', 'Ô này cho biết máy chủ đã kết nối chưa và Zoom đã sẵn sàng chưa. Đăng nhập trang quản trị bằng mật khẩu máy chủ thì xem được các phòng, lưu tài khoản Mentor và cộng bù.', 'hi'),
     S('mentorq', 'mq-zoom', 'Mới: phòng và tài khoản Zoom', 'Bạn đổi phòng Zoom hoặc đổi cả tài khoản Zoom ngay tại đây. Dán lời mời Zoom vào ô đầu, app tự tách số phòng, mật mã và link. Máy chủ hỏi Zoom trước rồi mới lưu, đổi nhầm thì bấm Quay lại cấu hình trước.', 'think'),
     S('mentorq', 'mq-rooms', 'Mới: Mentor đang trực', 'Mỗi phòng có một dòng, ghi Mentor nào đang trực và đang làm gì. Nếu Mentor làm sai quy định, bạn bấm Mời ra và khóa. Mentor sẽ rời phòng ngay, học viên trở về đầu hàng chờ và tài khoản bị tạm khóa. Bạn mở lại ở thẻ Tài khoản.', 'think'),
     S('mentorq', 'mq-turns', 'Mới: lượt đã gặp và cộng bù', 'Với Mentor theo ngày, lượt đầu tiên trong ngày trừ 1 ngày. Nếu có sai sót như video lỗi, Mentor vắng hay trừ nhầm, bạn bấm Cộng bù và ghi lý do. Học viên được cộng lại ngày và thấy lý do trong app.', 'ok'),
@@ -141,7 +141,7 @@
     S('hocvien', 'hv-loc', 'Danh sách học viên', 'Mọi tài khoản học viên nằm ở đây. Gõ số điện thoại hoặc tên để tìm, bấm vào một người để xem lộ trình, khóa đã mua, Mentor còn lại.', 'think'),
 
     /* Đăng ký thi */
-    S('examregs', 'er-filter', 'Đăng ký theo trạng thái', 'Nhập mật khẩu máy chủ xong là thấy danh sách. Mục Đang xử lý có mọi đăng ký chưa xong, đăng ký gấp nằm trên cùng. Bạn bấm Mở để xem thông tin và tuần học viên muốn thi.', 'hi'),
+    S('examregs', 'er-filter', 'Đăng ký theo trạng thái', 'Đăng nhập bằng mật khẩu máy chủ là thấy danh sách. Mục Đang xử lý có mọi đăng ký chưa xong, đăng ký gấp nằm trên cùng. Bạn bấm Mở để xem thông tin và tuần học viên muốn thi.', 'hi'),
     S('examregs', 'er-links', 'Tra lịch thi', 'Danh bạ đơn vị tổ chức thi có link tới trang lịch của từng nơi. Học viên không thấy danh bạ này.', 'think'),
     S('examreg', 'er-update', 'Cập nhật cho học viên', 'Tìm được lịch thì bạn chọn Chờ học viên chốt lịch, ghi nơi thi, ngày thi, lệ phí. Học viên bấm đồng ý trong app thì bạn đăng ký rồi chuyển sang Đã đăng ký thi.', 'hi'),
 
@@ -172,7 +172,7 @@
     G('Soạn nội dung', 'Gửi tài liệu, giao bài cuối bài học', 'Khi muốn học viên có tài liệu hoặc bài làm thêm sau một bài học. Dùng được cho mọi khóa.', [
       'Mở trình soạn, chọn khóa, chọn bài, kéo xuống thẻ Tài liệu gửi học viên và Bài giao cuối bài học.', 'Tài liệu: điền tên và link. Link Google Drive thì đặt quyền Bất kỳ ai có link đều xem được.', 'Bài giao: điền tên bài và yêu cầu, thêm link đề bài nếu có.', 'Lưu, xuất bản. Học viên thấy ở trang cuối bài học, mở tài liệu là được ghi Đã nhận.', 'Bài học viên nộp nằm ở mục Bài học viên nộp.'], '#/soan/khoa-hoc', 'soan'),
     G('Học viên & kỳ thi', 'Chấm bài học viên nộp', 'Mỗi ngày, khi menu Bài học viên nộp có số đỏ. Mentor có mã riêng chấm được ở Cổng Mentor.', [
-      'Mở Bài học viên nộp, thẻ Chờ chấm. Lần đầu nhập mật khẩu máy chủ.', 'Bấm Chấm bài: đọc bài, mở link hoặc ảnh, bấm vào ảnh để phóng to.', 'Nhập điểm, viết nhận xét. Cần học viên sửa thì bật Cho học viên sửa và nộp lại, lúc này điểm để trống cũng được.', 'Bấm Lưu điểm: học viên thấy điểm và nhận xét, không cần xuất bản.', 'Đổi thang điểm, sửa chữ trên thẻ: thẻ Chữ & thang điểm.'], '#/bai-nop', 'baitap'),
+      'Mở Bài học viên nộp, thẻ Chờ chấm.', 'Bấm Chấm bài: đọc bài, mở link hoặc ảnh, bấm vào ảnh để phóng to.', 'Nhập điểm, viết nhận xét. Cần học viên sửa thì bật Cho học viên sửa và nộp lại, lúc này điểm để trống cũng được.', 'Bấm Lưu điểm: học viên thấy điểm và nhận xét, không cần xuất bản.', 'Đổi thang điểm, sửa chữ trên thẻ: thẻ Chữ & thang điểm.'], '#/bai-nop', 'baitap'),
     G('Soạn nội dung', 'Dán nhanh cả bài từ handout Word, Excel', 'Khi đã có sẵn handout và muốn đưa vào app thay vì gõ từng câu.', [
       'Mở đúng bài học và phần trong trình soạn.', 'Bấm Nhập nhiều câu ở dưới dải câu.', 'Dán chữ từ Word, Excel, hoặc chọn file (Word, Excel, CSV, TXT).', 'App tách thành từng câu: xem lại, sửa câu tách sai, rồi bấm thêm.', 'Danh sách dài (từ vựng, phương án) còn có nút Dán nhiều dòng hoặc Dán từ Excel ngay trong ô.', 'Bấm nút lỗi trên cùng để chắc không còn câu thiếu đáp án.'], '#/soan/khoa-hoc', 'soan'),
     G('Soạn nội dung', 'Tạo bài học mới', 'Khi bài học trong lộ trình chưa có nội dung.', [
@@ -198,7 +198,7 @@
     G('Bán hàng', 'Đổi gợi ý học tiếp (khi bán lẻ khóa)', 'Chỉ dùng khi tắt Bán theo tháng. Khi đổi khóa gợi ý, chạy giảm thêm cho học viên nâng cấp, hoặc tạm ẩn thẻ nâng cấp.', [
       'Tắt Bán theo tháng thì mục này hiện ở menu: Bán hàng › Gợi ý học tiếp (khi bán lẻ khóa).', 'Khóa gợi ý: để trống là tự theo lộ trình, hoặc điền mã khóa trung tâm muốn gợi ý.', 'Giá nâng cấp tự tính: giá Trọn bộ trừ số học viên đã trả cho khóa lẻ cùng kỳ thi. Muốn giảm thêm thì điền Giảm thêm (đồng).', 'Có giảm thêm thì đặt số giờ đếm ngược (từ lần đầu học viên thấy) hoặc ngày kết thúc chung.', 'Sửa nhãn, lời mời, chữ trên nút nếu cần. Tắt Đang mời nâng cấp để ẩn thẻ.', 'Lưu, mở app xem trang Khóa học và trang thanh toán, rồi xuất bản.'], '#/uu-dai-khoa-them', 'upsell'),
     G('Bán hàng', 'Bật bán thật', 'Khi đã có số tài khoản, người trực đơn và giá đã chốt.', [
-      'Mở Tổng quan › Sẵn sàng mở bán, làm hết các dòng ghi Còn thiếu.', 'Nhập mật khẩu máy chủ ngay ở Tổng quan nếu máy này chưa có. Từ lúc bật, trang quản trị đăng nhập bằng mật khẩu đó.', 'Gạt Đang bán thật và Hiện trên Google, rồi xuất bản.', 'Tự mua thử một đơn nhỏ từ điện thoại, xác nhận đơn, xem khóa có mở không.'], '#/mo-ban', ''),
+      'Mở Tổng quan › Sẵn sàng mở bán, làm hết các dòng ghi Còn thiếu.', 'Đăng nhập bằng mật khẩu máy chủ. Từ lúc bật, trang quản trị chỉ nhận mật khẩu đó.', 'Gạt Đang bán thật và Hiện trên Google, rồi xuất bản.', 'Tự mua thử một đơn nhỏ từ điện thoại, xác nhận đơn, xem khóa có mở không.'], '#/mo-ban', ''),
     G('Bán hàng', 'Học viên quên mật khẩu', 'Khi học viên nhắn không đăng nhập được.', [
       'Chỉ làm khi tin nhắn tới từ đúng Zalo của số điện thoại đó.', 'Mở Học viên ở menu, tìm số điện thoại, bấm vào tên.', 'Bấm Cấp mật khẩu tạm ở mục Tài khoản, rồi bấm Chép tin nhắn rồi gửi cho học viên. Mật khẩu tạm chỉ dùng một lần, nhắc học viên vào ngay rồi đổi.', 'Khóa và tiến độ của học viên giữ nguyên.'], '#/hoc-vien', ''),
     G('Bán hàng', 'Cấp gói cho học viên trả tiền ngoài app', 'Khi học viên đóng tiền gói app hoặc Mentor ngoài app, trung tâm đền bù, tặng học bổng.', [
@@ -214,7 +214,7 @@
     G('Học viên & kỳ thi', 'Theo dõi Mentor đang trực', 'Trong ca trực (mặc định 18:00–20:00), khi cần xem các phòng.', [
       'Mentor trực, gọi video, ghi chú và trả lời tin nhắn hỏi ở Cổng Mentor (mentor.html), không ở trang quản trị.', 'Mở Mentor, thẻ Đang trực: mỗi phòng một dòng, Mentor nào đang trực và đang làm gì; trên bảng có số học viên chờ và tin nhắn hỏi chưa trả lời.', 'Mentor làm sai quy định thì bấm Mời ra và khóa: Mentor rời phòng ngay, học viên về đầu hàng chờ. Mở lại ở thẻ Tài khoản (bật Đang dùng, nghi lộ mã thì tạo mã mới).', 'Có sai sót (phòng lỗi, trừ nhầm) thì bấm Cộng bù ở bảng Lượt đã gặp.', 'Đổi khung giờ, số phòng, thời lượng mỗi lượt: thẻ Khung giờ & phòng, rồi xuất bản.'], '#/hang-cho-mentor', 'mentorq'),
     G('Học viên & kỳ thi', 'Xử lý đăng ký thi', 'Khi học viên gửi thông tin thi (menu có số đỏ).', [
-      'Mở Đăng ký thi, nhập mật khẩu máy chủ nếu máy này chưa nhập.', 'Bấm Mở ở đăng ký gấp trước, xem kỳ thi, tuần và nơi học viên muốn thi.', 'Gọi hoặc nhắn Zalo cho học viên, chuyển sang Đang tìm lịch.', 'Tìm được lịch thì chọn Chờ học viên chốt lịch, ghi nơi thi, ngày thi, lệ phí. Học viên bấm đồng ý trong app.', 'Bấm Chép để điền đơn, đăng ký với đơn vị thi, rồi chuyển sang Đã đăng ký thi. Ảnh giấy tờ thì xin học viên qua Zalo.', 'Có số báo danh, có điểm thì điền thêm.'], '#/ho-so-thi', 'examregs'),
+      'Mở Đăng ký thi.', 'Bấm Mở ở đăng ký gấp trước, xem kỳ thi, tuần và nơi học viên muốn thi.', 'Gọi hoặc nhắn Zalo cho học viên, chuyển sang Đang tìm lịch.', 'Tìm được lịch thì chọn Chờ học viên chốt lịch, ghi nơi thi, ngày thi, lệ phí. Học viên bấm đồng ý trong app.', 'Bấm Chép để điền đơn, đăng ký với đơn vị thi, rồi chuyển sang Đã đăng ký thi. Ảnh giấy tờ thì xin học viên qua Zalo.', 'Có số báo danh, có điểm thì điền thêm.'], '#/ho-so-thi', 'examregs'),
     G('Học viên & kỳ thi', 'Tra lịch thi của các đơn vị', 'Khi cần tìm đợt thi cho học viên.', [
       'Mở Kỳ thi › Đơn vị tổ chức thi, chọn đơn vị ở nơi học viên muốn thi.', 'Mở link nguồn để xem lịch mới nhất của đơn vị.', 'Lệ phí, địa chỉ, hạn nộp đổi thì sửa luôn và sửa Ngày cập nhật.'], '#/don-vi-thi', 'examregs'),
     G('Học viên & kỳ thi', 'Tìm câu nên sửa', 'Hằng tuần, để nâng chất lượng bài.', [
@@ -311,7 +311,7 @@
     'mqh-queue': { name: 'Điều hành buổi: thẻ Hàng chờ ở cột phải (khi có người chờ)', duty: 1 },
     'mqh-note': { name: 'Điều hành buổi: ghi chú lượt dưới khung video', duty: 1 },
     'mq-wait': { name: 'Điều hành buổi: bảng người đang chờ' },
-    'mq-server': { name: 'Điều hành buổi: máy chủ, Zoom, mật khẩu máy chủ' }, 'mq-zoom': { name: 'Mentor đang trực: phòng và tài khoản Zoom' },
+    'mq-server': { name: 'Điều hành buổi: máy chủ, Zoom' }, 'mq-zoom': { name: 'Mentor đang trực: phòng và tài khoản Zoom' },
     'mq-turns': { name: 'Điều hành buổi: lượt đã gặp và cộng bù' },
     'mq-rooms': { name: 'Mentor › Đang trực: các phòng, mời ra và khóa' },
     'mq-sum': { name: 'Mentor › Đang trực: số người chờ, câu hỏi chờ' },

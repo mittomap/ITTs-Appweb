@@ -39,7 +39,7 @@ export function mqZOpen(auto?: boolean) {
       if (!res || !res.zoom) {
         S.mqZ = {
           st: '',
-          err: res && res.error && res.error !== 'key' ? res.error : res && res.error === 'key' ? 'Sai mật khẩu máy chủ.' : 'Máy chủ chưa phản hồi.',
+          err: res && res.error && res.error !== 'key' ? res.error : res && res.error === 'key' ? 'Bạn đăng xuất rồi đăng nhập lại bằng mật khẩu máy chủ nhé.' : 'Máy chủ chưa phản hồi.',
         };
         return K.rerender();
       }

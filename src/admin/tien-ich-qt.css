@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 80d9612b45552986 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu bf000b4ef242b490 */
 *,
 ::before,
 ::after {
@@ -913,9 +913,6 @@
 }
 .flex-\[1_1_220px\] {
   flex: 1 1 220px;
-}
-.flex-\[1_1_260px\] {
-  flex: 1 1 260px;
 }
 .flex-\[1_1_auto\] {
   flex: 1 1 auto;

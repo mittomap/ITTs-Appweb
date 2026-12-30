@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu 92bb5190e44df810 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu 26e6b13925ce733a */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -146,7 +146,7 @@
       S.ZCF = r.zcf;
       S.zcfErr = "";
     } else
-      S.zcfErr = !r ? "Máy chủ chưa trả lời. Kiểm tra mạng rồi bấm Kiểm tra lại." : r.error === "uid" || r.error === "action" ? "Máy chủ chưa cập nhật bản mới nên chưa cấu hình Zoom ở đây được. Bấm Kiểm tra lại sau vài phút." : r.error === "key" ? "Sai mật khẩu máy chủ. Nhập lại ở ô phía trên." : r.error === "busy" ? "Máy chủ đang bận. Bấm Kiểm tra lại sau ít giây." : r.error || "Chưa đọc được cấu hình Zoom.";
+      S.zcfErr = !r ? "Máy chủ chưa trả lời. Kiểm tra mạng rồi bấm Kiểm tra lại." : r.error === "uid" || r.error === "action" ? "Máy chủ chưa cập nhật bản mới nên chưa cấu hình Zoom ở đây được. Bấm Kiểm tra lại sau vài phút." : r.error === "key" ? "Máy chủ không nhận lần đăng nhập này. Đăng nhập lại ở ô phía trên." : r.error === "busy" ? "Máy chủ đang bận. Bấm Kiểm tra lại sau ít giây." : r.error || "Chưa đọc được cấu hình Zoom.";
   };
   var zoomTai = (force) => {
     if (S.zcfBusy || !force && S.zcfAt) return;
@@ -206,7 +206,7 @@
             });
             return;
           }
-          hop(o1, V, r.error === "key" ? "Sai mật khẩu máy chủ. Nhập lại ở trang này rồi thử lại." : r.error === "busy" ? "Máy chủ đang bận, bấm lại sau ít giây." : r.error || "Chưa lưu được, thử lại sau.");
+          hop(o1, V, r.error === "key" ? "Máy chủ không nhận lần đăng nhập này. Đăng nhập lại rồi thử lại." : r.error === "busy" ? "Máy chủ đang bận, bấm lại sau ít giây." : r.error || "Chưa lưu được, thử lại sau.");
           return;
         }
         Object.keys(V).forEach((k) => delete V[k]);
@@ -1885,21 +1885,6 @@
         });
         return;
       }
-    }
-    if (a === "mqkey") {
-      const v = (K.root.querySelector("#mq-key") || {}).value || "";
-      if (v.length < 8) {
-        A.toast("Mật khẩu máy chủ cần ít nhất 8 ký tự");
-        return;
-      }
-      localStorage.setItem(A.mq.AKEY, v);
-      localStorage.removeItem("itts-mq-cfgsent");
-      A.mq.send("admin").then((r) => {
-        A.toast(r && r.ok ? "Đã lưu, máy chủ nhận mật khẩu" : "Máy chủ chưa nhận mật khẩu này, kiểm tra lại MENTOR_KEY");
-        mqCfgSync();
-        K.rerender();
-      });
-      return;
     }
     if (a === "mqping") {
       A.mq.send("ping").then((r) => {

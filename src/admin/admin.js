@@ -503,15 +503,12 @@
   const techWho = () => String(((W.CONTACT || {}).techWho) || '').trim();
   /* Phản ánh đọc từ máy chủ (phần Phản ánh của học viên bên dưới) */
   const RP = { list: null, at: 0, busy: false, err: '' };
-  /* Nhập mật khẩu máy chủ ngay tại chỗ (Tổng quan, Phản ánh): cùng form với trang Đơn chuyển khoản, src/admin/orders.js lưu và tải lại */
   /* Đóng kết quả tìm: bấm một kết quả nằm đúng ở trang đang mở thì địa chỉ không đổi, phải tự vẽ lại trang */
   const searchOff = () => { q = ''; const i = document.getElementById('qtr-q'); if (i) { i.value = ''; i.blur(); } setTimeout(() => { if (document.querySelector('.qtr-res')) { rerender(); scrollTo(0, 0); } }, 0); };
-  const keyWhy = () => 'Phần này có tên, số điện thoại và tiền của học viên nên cần thêm mật khẩu máy chủ, khác mật khẩu bạn vừa đăng nhập. Bạn nhập một lần, máy này nhớ cho mọi mục.';
-  const keyAsk = () => { const w = techWho(), z = A.zaloNum ? A.zaloNum() : ''; return w ? `Chưa có mật khẩu thì hỏi <b>${esc(w)}</b>.` : `Chưa có mật khẩu thì hỏi người quản lý trung tâm${z ? ` hoặc <a href="https://zalo.me/${esc(z)}" target="_blank" rel="noopener">nhắn Zalo trung tâm</a>` : ''}. Quản lý ghi tên người giữ mật khẩu ở <a href="${secHref('CONTACT')}">Thông tin trung tâm</a> để lần sau ai cũng biết.`; };
   /* Số việc đang chờ của từng mục (số đỏ ở menu, khối Đang chờ xử lý ở Tổng quan) */
   const TODO = { orders: () => (A.ordAdmin ? A.ordAdmin.waiting() : 0), refund: () => (A.ordAdmin ? A.ordAdmin.refunds().length : 0), consults: () => A.consults().filter((r) => r.status === 'new').length, baitap: () => (A.hwAdmin ? A.hwAdmin.waiting() : 0), reports: () => rpAll().filter((r) => r.status === 'new').length,
     examregs: () => (A.erAdmin ? A.erAdmin.waiting() : 0), mtiss: () => (typeof MS.TEAMISS !== 'undefined' ? MS.TEAMISS.filter((x) => x.st !== 'done').length : 0) };
-  /* Hàng chờ gặp Mentor và tin nhắn hỏi Mentor: đọc từ máy chủ, chỉ khi máy này đã nhập mật khẩu máy chủ */
+  /* Hàng chờ gặp Mentor và tin nhắn hỏi Mentor: đọc từ máy chủ, chỉ khi đã đăng nhập bằng mật khẩu máy chủ */
   const mqN = (k) => { if (PORTAL || !A.mq || !A.mq.api() || !localStorage.getItem(A.mq.AKEY)) return 0; const d = A.mq.read(false); return k === 'ask' ? d.asks.filter((x) => x.status === 'new').length : d.list.filter((x) => x.status === 'wait' || x.status === 'call').length; };
   const TODO_N = { mqWait: 'Học viên đang chờ gặp Mentor', mqAsk: 'Tin nhắn hỏi Mentor chưa trả lời', orders: 'Đơn chưa xác nhận tiền, đơn cần hoàn tiền', refund: 'Đơn hủy cần hoàn tiền', consults: 'Yêu cầu tư vấn mới', baitap: 'Bài đang chờ chấm', reports: 'Phản ánh mới', examregs: 'Đăng ký thi mới', mtiss: 'Sự cố Mentor báo chưa xử lý' };
   /* Bán theo tháng thì mục gợi ý, nâng cấp khóa lẻ không có tác dụng nên không hiện ở menu; tắt bán theo tháng là hiện lại */
@@ -686,7 +683,7 @@
   const XB = { list: null, err: '', busy: false };
   const xbGoi = (act, p) => { const body = JSON.stringify(Object.assign({ action: 'noi_dung_' + act, key: localStorage.getItem((A.mq && A.mq.AKEY) || 'itts-mq-key') || '' }, p)); if (new Blob([body]).size > 4.2e6) return Promise.resolve({ ok: false, error: 'big' }); /* máy chủ nhận tối đa 4,5 MB */ return fetch(window.ITTS_MAY_CHU, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }).then((r) => r.json()).catch(() => ({ ok: false, error: 'net' })); };
   const xbTai = () => { XB.busy = true; return xbGoi('list').then((r) => { XB.busy = false; XB.list = (r.ok && r.list) || []; XB.err = r.ok ? '' : r.error; if (route === 'publish') rerender(); }); };
-  const xbLoi = (e) => ({ key: 'Mật khẩu máy chủ chưa đúng, bạn nhập lại nhé.', new: 'Có người vừa xuất bản một bản mới hơn. Bạn tải lại trang để lấy bản đó rồi xuất bản lại. Bản nháp của bạn vẫn còn.', big: 'Nội dung đã sửa quá lớn nên máy chủ không nhận. Bạn báo người phụ trách kỹ thuật.', id: 'Không tìm thấy bản này.', busy: 'Máy chủ đang bận hoặc mật khẩu đã nhập sai nhiều lần. Bạn chờ 10 phút rồi thử lại.' }[e] || 'Chưa nối được máy chủ. Bạn thử lại nhé.');
+  const xbLoi = (e) => ({ key: 'Bạn đang vào bằng mật khẩu dùng chung, hoặc mật khẩu máy chủ đã đổi. Bạn đăng nhập lại bằng mật khẩu máy chủ rồi xuất bản.', new: 'Có người vừa xuất bản một bản mới hơn. Bạn tải lại trang để lấy bản đó rồi xuất bản lại. Bản nháp của bạn vẫn còn.', big: 'Nội dung đã sửa quá lớn nên máy chủ không nhận. Bạn báo người phụ trách kỹ thuật.', id: 'Không tìm thấy bản này.', busy: 'Máy chủ đang bận hoặc mật khẩu đã nhập sai nhiều lần. Bạn chờ 10 phút rồi thử lại.' }[e] || 'Chưa nối được máy chủ. Bạn thử lại nhé.');
   const xbLuc = (t) => new Date(t).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' }).replace('-', '/');
 
   /* ---------------- Phản ánh của học viên ---------------- */
@@ -786,11 +783,13 @@
   function qtrBusy(t) { return `<div class="co-busy flex items-center gap-2.5 qtr-busy text-mute text-14 font-semibold" role="status"><span class="co-spin" aria-hidden="true"></span><span>${esc(t)}</span></div>`; }
   /* Màn đăng nhập của cổng */
   /* Khung đăng nhập trang quản trị: cùng kiểu thẻ đăng nhập Cổng Mentor */
-  let ADMERR = '';
+  let ADMERR = ''; const admLai = () => sessionStorage.getItem('itts-ad-lai') === '1'; /* bấm Đăng nhập lại ở một trang cần dữ liệu học viên */
   root.addEventListener('submit', (e) => { const f = e.target.closest && e.target.closest('[data-admform]'); if (!f) return; e.preventDefault(); const v = (id) => (root.querySelector('#' + id) || {}).value || ''; const u0 = v('adm-u').trim().toLowerCase(), pw = v('adm-p').trim();
-    /* Đang bán thật: hỏi máy chủ, đúng thì máy này dùng luôn mật khẩu đó cho đơn, bài nộp, câu hỏi */
-    if (u0 === 'admin' && pw && A.auth.adminSafe()) { A.busyBtn(fetch(A.afi.api(), { method: 'POST', body: new URLSearchParams({ action: 'mentor_ord_list', key: pw }) }).then((r) => r.json()).catch(() => ({ error: 'net' })).then((r) => { /* mất mạng, hoặc địa chỉ máy chủ bị gõ sai: máy đã lưu đúng mật khẩu này vẫn vào được để sửa */ if (r.error === 'net' && pw === localStorage.getItem((A.mq && A.mq.AKEY) || 'itts-mq-key')) { A.auth.enterAdmin(); return; } if (r.ok) { localStorage.setItem((A.mq && A.mq.AKEY) || 'itts-mq-key', pw); A.auth.enterAdmin(); return; } ADMERR = r.error === 'key' ? 'Mật khẩu chưa đúng. App đang bán thật nên trang này dùng mật khẩu máy chủ.' : 'Chưa kết nối được máy chủ. Bạn thử lại nhé.'; render(); const i = root.querySelector('#adm-u'); if (i) i.value = u0; }), f.querySelector('button[type=submit], .qtr-btn')); return; }
-    const m = A.auth.login(v('adm-u'), v('adm-p'), { adminOnly: true }); if (m) { const u = v('adm-u'); ADMERR = m; render(); const i = root.querySelector('#adm-u'); if (i) i.value = u; const p = root.querySelector(/Mật khẩu/.test(m) ? '#adm-p' : '#adm-u'); if (p) p.focus(); } });
+    /* Mật khẩu máy chủ (từ 8 ký tự): máy chủ xác nhận, máy này nhớ để học viên, đơn, bài nộp, phản ánh mở thẳng, không trang nào hỏi lại. Đang bán thật thì chỉ còn cách này.
+       Mật khẩu dùng chung ai cũng biết (in trong mã): chỉ vào được phần soạn nội dung, và gỡ mật khẩu máy chủ đang nhớ trên máy */
+    if (u0 === 'admin' && pw && (A.auth.adminSafe() || (pw.length >= 8 && A.afi && A.afi.api && A.afi.api()))) { A.busyBtn(fetch(A.afi.api(), { method: 'POST', body: new URLSearchParams({ action: 'mentor_ord_list', key: pw }) }).then((r) => r.json()).catch(() => ({ error: 'net' })).then((r) => { /* mất mạng, hoặc địa chỉ máy chủ bị gõ sai: máy đã lưu đúng mật khẩu này vẫn vào được để sửa */ if (r.error === 'net' && pw === localStorage.getItem((A.mq && A.mq.AKEY) || 'itts-mq-key')) { A.auth.enterAdmin(); return; } if (r.ok) { localStorage.setItem((A.mq && A.mq.AKEY) || 'itts-mq-key', pw); localStorage.removeItem('itts-mq-cfgsent'); sessionStorage.removeItem('itts-ad-lai'); A.auth.enterAdmin(); return; } ADMERR = r.error === 'key' ? (A.auth.adminSafe() ? 'Mật khẩu chưa đúng. App đang bán thật nên trang này dùng mật khẩu máy chủ.' : 'Mật khẩu máy chủ chưa đúng.') : 'Chưa kết nối được máy chủ. Bạn thử lại nhé.'; render(); const i = root.querySelector('#adm-u'); if (i) i.value = u0; }), f.querySelector('button[type=submit], .qtr-btn')); return; }
+    if (admLai() && u0 === 'admin' && pw) { sessionStorage.removeItem('itts-ad-lai'); ADMERR = A.afi && A.afi.api && A.afi.api() ? 'Đây không phải mật khẩu máy chủ. Mật khẩu dùng chung chỉ vào được phần soạn nội dung, không xem được học viên. Chỉ cần soạn nội dung thì bạn bấm Đăng nhập thêm một lần.' : 'Chưa có địa chỉ máy chủ nên chưa kiểm được mật khẩu này. Bạn vào bằng mật khẩu dùng chung, điền địa chỉ ở mục Hỏi Mentor › Phòng hỏi Mentor.'; render(); const i = root.querySelector('#adm-u'); if (i) i.value = u0; const q = root.querySelector('#adm-p'); if (q) q.focus(); return; }
+    const m = A.auth.login(v('adm-u'), v('adm-p'), { adminOnly: true }); if (!m) localStorage.removeItem((A.mq && A.mq.AKEY) || 'itts-mq-key'); if (m) { const u = v('adm-u'); ADMERR = m; render(); const i = root.querySelector('#adm-u'); if (i) i.value = u; const p = root.querySelector(/Mật khẩu/.test(m) ? '#adm-p' : '#adm-u'); if (p) p.focus(); } });
   /* ---------------- Tìm kiếm toàn bộ ---------------- */
   /* Tên trang cũ (trước khi sắp lại menu theo việc, 16/12/2026) → trang mới, để người quen tên cũ vẫn tìm ra */
   const OLD_NAMES = { 'Bảng điều khiển': 'dash', 'Tour hướng dẫn': 'TOUR', 'Tour trang quản trị': 'ADMIN_TOUR', 'Hướng dẫn': 'guide', 'Nội dung cần xem lại': 'pace', 'Điều hành Mentor': 'mentorq', 'Điều hành buổi': 'mentorq', 'Mentor đang trực': 'mentorq', 'Giá Mentor': 'mentor', 'Giá module': 'modhub', 'Danh sách khóa': 'courses', 'Soạn khóa học': 'courses', 'Khóa học & đề': 'courses', 'Danh sách module': 'modhub', 'Thông tin module': 'MODULES', 'Gói học trên app': 'APP_PLANS', 'Chữ trên giao diện': 'uitext', 'Chữ & ảnh sửa trên app': 'UI_EDITS', 'Cài đặt Mentor': 'MENTOR_ROOM', 'Trợ giúp': 'guide', 'Tour Cổng Mentor': 'MENTOR_TOUR', 'Danh hiệu cuối phần': 'LESSON_RANKS', 'Báo sự cố của Mentor': 'mtiss' };
@@ -845,7 +844,7 @@
       return y0;
     }
     /* Trang quản trị bắt đăng nhập tài khoản quản trị (anh 18/12/2026, bản demo: src/js/auth.js, admin / 12345). Phiên theo từng tab */
-    if (A.auth && !A.auth.isAdmin) { A.qtrVe(root, M.admLogin()); document.title = 'Đăng nhập quản trị · The Tutors'; const f = root.querySelector('#adm-u'); if (f && !document.activeElement.closest('.mp-login')) f.focus(); return 0; }
+    if (A.auth && !A.auth.isAdmin) { A.qtrVe(root, M.admLogin()); document.title = 'Đăng nhập quản trị · The Tutors'; const f = root.querySelector(admLai() ? '#adm-p' : '#adm-u'); if (f && !document.activeElement.closest('.mp-login')) f.focus(); return 0; }
     if (/^#\/([se]\/|khoa-hoc\/\d+\/|module\/~|dieu-hanh-mentor|toc-do-hoc)/.test(A.loc.hash)) window.history.replaceState(null, '', toHash(h)); /* link cũ → link mới */
     const parts = h.slice(2).split('/'), tim = q.trim().length >= 2 && document.activeElement && document.activeElement.id === 'qtr-q';
     if (!tim) {
@@ -977,7 +976,7 @@
     isDraft: (k) => draftKeys().includes(k),
     appUrl: APP_URL,
     /* trang vẽ ở file riêng (orders.js, homework.js, assist.js...) */
-    navRedraw, secHref, pwBox, dtx, searchOff, keyIn: (er) => { if (window.ITTS_KHO && window.ITTS_KHO.st === 'khoa') return location.reload(); /* mở lại để lấy nháp chung trên máy chủ */ teamLoad(true); XB.list = null; XB.err = ''; rpLoad(true); if (A.erAdmin && er !== true) A.erAdmin.reset(); }, demoTok: () => (MS.teamSrc === 'srv' ? MS.TEAMDEMO.tok : null), /* mã dùng thử của Cổng Mentor trên máy chủ; null: chưa đọc được */ get keyHint() { return keyWhy() + ' ' + keyAsk(); }, techWho: () => techWho(), busy: qtrBusy, route: () => route
+    navRedraw, secHref, pwBox, dtx, searchOff, demoTok: () => (MS.teamSrc === 'srv' ? MS.TEAMDEMO.tok : null), /* mã dùng thử của Cổng Mentor trên máy chủ; null: chưa đọc được */ techWho: () => techWho(), busy: qtrBusy, route: () => route
   };
   /* Mục đang mở không còn (vừa hoàn tác hoặc xóa) thì lùi về mục cha gần nhất */
   const goExisting = () => { const h = toInternal(A.loc.hash); if (h.startsWith('e/')) { const parts = h.slice(2).split('/'), key = parts[0]; let path = dec(parts.slice(1)); while (path.length && get(key, path) === undefined) path = path.slice(0, -1); const to = enc(key, path); if (to !== A.loc.hash) { A.loc.hash = to; return; } } rerender(); };
@@ -992,7 +991,10 @@
     if (a === 'admtourreset') { localStorage.removeItem('itts-admtour-state'); A.toast('Đã đặt lại. Mỗi trang sẽ hiện hướng dẫn như lần đầu mở.'); rerender(); return; }
     if (a === 'admtour') { const pg = b.dataset.pg, P = (A.ADMIN_TOUR_PAGES || {})[pg]; if (!P || !A.tour) return; A.loc.hash = P.go(); setTimeout(() => A.tour(pg), 400); return; }
     /* Cổng Mentor */
-    if (a === 'admlogout') { if (!dirtyKeys().length) { A.auth.logout(); return; } A.dialog({ title: 'Đăng xuất?', html: '<p class="muted">Còn thay đổi chưa lưu. Đăng xuất là mất các thay đổi này.</p>', ok: 'Vẫn đăng xuất', cancel: 'Ở lại', cls: 'dlg-sm' }).then((ok) => { if (ok) { thoat = true; A.auth.logout(); } }); return; }
+    if (a === 'admlai') sessionStorage.setItem('itts-ad-lai', '1');
+    if (a === 'admlogout' || a === 'admlai') { if (!dirtyKeys().length) { A.auth.logout(); return; }
+      if (a === 'admlai') { A.dialog({ title: 'Lưu nháp trước khi đăng nhập lại?', html: '<p class="muted">Bạn còn thay đổi chưa lưu. Lưu nháp thì đăng nhập xong vẫn còn đủ.</p>', ok: 'Lưu rồi đăng nhập lại', cancel: 'Ở lại', cls: 'dlg-sm' }).then((ok) => { if (ok) save(); if (ok && !dirtyKeys().length) { thoat = true; A.auth.logout(); } else sessionStorage.removeItem('itts-ad-lai'); }); return; }
+      A.dialog({ title: 'Đăng xuất?', html: '<p class="muted">Còn thay đổi chưa lưu. Đăng xuất là mất các thay đổi này.</p>', ok: 'Vẫn đăng xuất', cancel: 'Ở lại', cls: 'dlg-sm' }).then((ok) => { if (ok) { thoat = true; A.auth.logout(); } else sessionStorage.removeItem('itts-ad-lai'); }); return; }
     if (a === 'csf') { csFilter = b.dataset.f; return rerender(); }
     if (a === 'csdel') { A.dialog({ title: 'Xóa yêu cầu này?', html: '<p class="muted">Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.saveConsults(A.consults().filter((x) => x.id !== b.dataset.id)); rerender(); } }); return; }
     if (a === 'rpreload') { rpLoad(true); return rerender(); }
@@ -1116,7 +1118,7 @@
     get, isMap, isScalar, keyLabel, laNgay, match, merged, modIds, modName, modTabs, mpNavN, mqMsg, mqN, navKeys, navOn, navOpenG, ngay, norm,
     paceSample, pat, readJSON, render, rerender, rpAll, rpApi, rpCourse, rpEdit, rpKey, rpLoad, same, secHref, secOfKey, shown, snaps, splitLabel,
     studioHash, summary, techWho, titleOf, tupleLabels, rpXong, xbLoi, xbLuc, xbTai,
-    get ADMERR() { return ADMERR; }, get DRAFT() { return DRAFT; }, get csFilter() { return csFilter; }, get dauThe() { return dauThe; }, get filt() { return filt; }, get q() { return q; }, get route() { return route; }, get rpFilter() { return rpFilter; },
+    get ADMERR() { return ADMERR; }, get admLai() { return admLai(); }, get DRAFT() { return DRAFT; }, get csFilter() { return csFilter; }, get dauThe() { return dauThe; }, get filt() { return filt; }, get q() { return q; }, get route() { return route; }, get rpFilter() { return rpFilter; },
   };
   Object.defineProperties(A.qtr, MT.cau); /* phần Mentor: next/man/mentor/dieu-hanh */
   render();

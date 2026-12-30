@@ -4,7 +4,7 @@ import { portalShell } from './mentor-cong';
 import { tabHead } from './trang';
 import { Fragment } from 'react';
 import { Html } from '../nen/html';
-import { pwBox } from './chung';
+import { hoiAi, pwBox } from './chung';
 import { search } from './trang';
 import { A, chuoi, O, Qt, rong } from './nen';
 
@@ -218,10 +218,14 @@ export function admLogin() {
         <img src="assets/logo.png" alt="The Tutors" className="mp-logo" width={320} height={164} />
         <div className="eyebrow">Dành cho nhân sự trung tâm</div>
         <h1>Trang quản trị</h1>
-        <p className="qtr-mute">Đăng nhập tài khoản quản trị để sửa nội dung, giá, Mentor và theo dõi học viên.</p>
+        <p className="qtr-mute">
+          {Qt.admLai
+            ? 'Dùng mật khẩu máy chủ để mở cả học viên, đơn chuyển khoản, bài nộp. Đăng nhập một lần, máy này nhớ.'
+            : 'Đăng nhập để sửa nội dung, giá, Mentor. Muốn xem học viên, đơn, bài nộp thì dùng mật khẩu máy chủ.'}
+        </p>
         <label className="qtr-f">
           <span>Tài khoản</span>
-          <O id="adm-u" className="qtr-in" autoComplete="username" spellCheck={false} />
+          <O id="adm-u" className="qtr-in" autoComplete="username" spellCheck={false} value={Qt.admLai ? 'admin' : ''} />
         </label>
         <label className="qtr-f">
           <span>Mật khẩu</span>
@@ -235,6 +239,7 @@ export function admLogin() {
         <button className="qtr-btn pri mp-go" type="submit">
           Đăng nhập
         </button>
+        {Qt.admLai || Qt.ADMERR ? <p className="qtr-mute mt-3">{hoiAi()}</p> : null}
       </form>
     </div>
   );
