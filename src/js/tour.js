@@ -18,7 +18,7 @@
     custom: { name: 'Chỗ chọn trên app (Sửa trực tiếp › Thêm bước tour)' },
     nav: { name: 'Menu chính (cả menu)', all: true, side: 'right' },
     resume: { name: 'Trang chủ: nút Học tiếp' },
-    buddy: { name: 'Trang chủ: chọn bé đồng hành' },
+    buddy: { name: 'Trang chủ: hình bé (người chưa có chặng học)' },
     today: { name: 'Trang chủ: Việc hôm nay' },
     odds: { name: 'Trang chủ: Nhà tiên tri (khả năng đạt)' },
     courses: { name: 'Menu: Khóa học', side: 'right' },
