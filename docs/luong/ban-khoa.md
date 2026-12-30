@@ -23,7 +23,7 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 > - **Mentor theo ngày, tháng** `A.MENTOR_UNITS`, **Mentor 1-1, Giáo viên 1-1** `A.TUTOR` (đợt 5 bên dưới), **Chiến dịch ưu đãi** `A.CAMPS`: dữ liệu `data/ban.js`, thành phần giao diện `ban.js`, công thức `goal-calc.js` (`A.unitPrice`, `A.campLive`, `A.goalMonthPrice(...).was / .camp`).
 
 > **Đợt 4 (28/12/2026): bảng giá mới, lời khuyên chọn gói.** Đầy đủ: docs/02 mục "Bảng giá 28/12/2026 và lời khuyên chọn gói".
-> - Giá app theo bảng `GOAL.mTable`, Mentor theo ngày, tháng cộng giá thật, cần có gói app còn hạn (Mentor 1-1, Giáo viên 1-1 thì không): `A.mentorCap()` (-1 chưa có app còn hạn, 0 còn dưới một tháng).
+> - Giá app theo bảng `GOAL.mTable`, Mentor theo ngày, tháng cộng giá thật, cần có gói app còn hạn (Mentor 1-1, Giáo viên 1-1 thì không): `A.mentorCap(kỳ thi)` tính theo từng cấp (-1 chưa có app còn hạn, 0 còn dưới một tháng).
 > - Lời khuyên: `A.goalAdvise(ans, run, G, soon)` ở `goal-calc.js`; app vẽ bằng `KhuyenChonGoi` (`next/man/tu-van/chung.tsx`), web `knPaint` (`site.js`). Kiểm: `node scripts/ca-mau-test.js` (18 người thật có đáp án viết sẵn, docs/14 mục 9; đổi lời khuyên hay luật chọn nhịp thì sửa ca trước), `node scripts/goi-y-goi-test.js`, `node scripts/ban-test.js`, `node scripts/tu-van-loai-test.js` (theo loại người dùng).
 > - Dấu ★: `GOAL.mStars`, `MENTOR_UNITS.*.stars`. Thời gian học ghi theo tháng: `A.lauTx / lauR / lauNgay`. Tốc độ chọn sẵn: `pace: 'auto'`.
 >

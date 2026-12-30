@@ -177,7 +177,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
         let M = A.mentor(); o.expire = M.left === 1 && M.expired === 5;
         st.mentor.buys = [{ name: 'Buổi Mentor định hướng (quà Trọn bộ VSTEP)', n: 1, at: Date.now(), price: 0, gift: 1 }]; R = A.mq.right(); o.gift = R.ok && !R.text && R.gift; app = false; R = A.mq.right(); o.hetApp = !R.ok && R.cho; app = true;
         st.mentor.buys = []; st.mentor.unl = { name: 'Mentor 1 tháng', months: 1, at: Date.now() - 5 * 864e5, price: 1 }; M = A.mentor(); R = A.mq.right(); o.thang = !!M.unl && R.ok && R.text; app = false; R = A.mq.right(); o.thangHetApp = !R.ok && !R.text && R.cho && R.left === M.uLeft && R.left > 0; app = true; st.mentor.unl = null; /* gói tháng cũng phải đang có app (30/12/2026) */
-        o.vn = A.mq.hm(Date.parse('2026-12-16T10:00:00+07:00')) === '10:00' && !!A.mq.hoursNow(Date.parse('2026-12-16T10:00:00+07:00')) /* khung giờ chỉ để ghi Trong giờ; phòng mở theo ca trực */;
+        o.vn = A.mq.hm(Date.parse('2026-12-16T10:00:00+07:00')) === '10:00' && !!A.mq.hoursNow(Date.parse('2026-12-16T18:30:00+07:00')) /* khung giờ chỉ để ghi Trong giờ; phòng mở theo ca trực */;
         const T0 = A.MENTOR_ROOM.text.hTitle; A.MENTOR_ROOM.text.hTitle = 'Chữ thử từ admin'; o.text = A.mq.tx('hTitle') === 'Chữ thử từ admin'; A.MENTOR_ROOM.text.hTitle = T0;
         A.appActive = aa; const k = JSON.parse(keep); st.mentor = k.m; st.mentorFree = k.f; A.RULES.demoAccount = k.d; A.store.save(); if (q0) localStorage.setItem('itts-mentor-q', q0); else localStorage.removeItem('itts-mentor-q');
         return o;
@@ -205,10 +205,10 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
       for (const t of ['app', 'mentor', 'module']) { await p.evaluate((x) => { window.App.showShop(x); }, t); await p.waitForTimeout(500); (await txt()).split('\n').filter((l) => BAD.test(l)).forEach((l) => bad.push('Mua thêm ' + t + ': ' + l.slice(0, 80)));
         if (t === 'app' && !(await p.$('.dlg .gl-range'))) bad.push('Mua thêm: chọn tháng không có thanh trượt'); await p.keyboard.press('Escape'); await p.waitForTimeout(250); }
       /* Giờ Early bird: giá trên thanh trượt Mua thêm phải bằng giá trên nút thanh toán (cùng A.orderCalc) */
-      { /* nút chữ i giải thích gói mua thêm: mở chồng lên hộp Mua thêm, đóng thì hộp Mua thêm còn nguyên, không sót {chỗ điền} */
-        await p.evaluate(() => { window.App.showShop('mentor'); }); await p.waitForTimeout(400); await p.click('.dlg-shop .tip-i'); await p.waitForTimeout(200);
+      { /* nút chữ i giải thích gói Mentor ở Tư vấn (hộp Mua thêm ghi thẳng Bao gồm, Không bao gồm từ 30/12/2026 nên không còn nút này): đóng thì về đúng trang, không sót {chỗ điền} */
+        await p.evaluate(() => { location.hash = '#/chon-lo-trinh/vstep'; }); await p.waitForSelector('.tip-i[data-adtip]'); await p.click('.tip-i[data-adtip]'); await p.waitForTimeout(200);
         const t = await p.evaluate(() => { const d = document.querySelector('.dlg-tip'), T = (e) => window.App.addonTips(e).list.map((x) => x.id); return { n: d ? d.querySelectorAll('li').length : 0, sot: d ? /[{}]/.test(d.textContent) : true, toeic: T('TOEIC').includes('mock'), vstep: T('VSTEP').includes('mock') }; });
-        await p.keyboard.press('Escape'); await p.waitForTimeout(200); const con = await p.evaluate(() => [document.querySelectorAll('.dlg-tip').length, document.querySelectorAll('.dlg-shop').length].join());
+        await p.keyboard.press('Escape'); await p.waitForTimeout(200); const con = await p.evaluate(() => [document.querySelectorAll('.dlg-tip').length, document.querySelectorAll('.tip-i[data-adtip]').length].join());
         check(t.n > 3 && !t.sot && !t.toeic && !t.vstep /* gói chấm 10 bài đã bỏ 29/12/2026 */ && con === '0,1', 'nút chữ i giải thích gói mua thêm ' + JSON.stringify(t) + ' ' + con); }
       { /* nút chữ i cuối từng module ở Mua thêm và Thanh toán (24/12/2026): đủ nút, mỗi module một nội dung, bấm không tích chọn, không sót {chỗ điền} */
         const loi = [], xem = async (noi, sel) => { const N = await p.evaluate((q) => ({ mod: Object.keys(window.App.MODULES).filter((k) => !window.App.MODULES[k].tam), nut: [...document.querySelectorAll(q + ' [data-modtip]')].map((b) => b.dataset.modtip), chon: document.querySelectorAll(q + ' input:checked').length }), sel);

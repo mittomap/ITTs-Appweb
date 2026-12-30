@@ -978,7 +978,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     upEarlyCard: '{label}, bạn nâng cấp với giá như người mới mua',
     inBundle: 'Đã gồm trong Trọn bộ',
     bundleInc: 'Gồm các khóa:',
-    mkScoreNote: 'Điểm Nghe, Đọc có thể lệch đôi chút so với bảng chính thức. Viết và Nói, bạn tự chấm theo bài mẫu, hoặc học theo buổi với Mentor, Giáo viên để có người chấm và chữa.',
+    mkScoreNote: 'Điểm Nghe, Đọc có thể lệch đôi chút so với bảng chính thức. Viết và Nói, bạn tự chấm theo bài mẫu. Muốn có người chấm và chữa, bạn học theo buổi với Mentor hoặc Giáo viên.',
     limMtName: 'Mentor theo ngày', limMtUsed: 'Đã dùng {n}/{tong} ngày', limMtNone: 'Chưa mua', limMtNoneSub: 'Gọi video với Mentor, mua theo ngày', giaTam: 'Giá tạm',
     /* Mentor theo ngày, tháng, kèm gói app (28/12/2026); mốc tháng không đắt hơn; chiến dịch ưu đãi (ban.js, 23/12/2026) */
     moStar: 'Mốc giảm sâu', mtHow: 'Cách mua Mentor', k1ChamBtn: 'Xem gói Chấm chữa bài', mtDay: 'Theo ngày', mtDayU: 'ngày', mtWeek: 'Theo tuần', mtWeekU: 'tuần', mtMonth: 'Theo tháng', mtMix: 'Theo tuần, tháng', mtMonthU: 'tháng', mtQty: 'Số {dv} hỏi Mentor', mtLeft: 'Bạn đang còn {n} ngày Mentor.',
