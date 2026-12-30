@@ -1616,6 +1616,7 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
 - **App kèm Mentor** (`GOAL.mCombo`): chỉ bán ở mốc 1, 3, 6, 9, 12 tháng, giá trọn gói. VSTEP và APTIS 590, 1.490, 2.490, 3.390, 4.290 nghìn; TOEIC 619, 1.560, 2.590, 3.530, 4.460 nghìn. Mốc để 0 thì không bán. Hàm: `A.comboPrice`, `A.comboMarks`, `A.comboUp`, `A.comboMentor`.
 - **Không bán riêng Mentor:** đang có gói app còn hạn thì mua thêm được Mentor theo buổi hoặc theo tháng. Chưa có app, hoặc app đã hết hạn, thì chỉ mua App kèm Mentor. Mentor theo tháng không dài hơn hạn gói app (`A.mentorCap`).
   - Còn buổi mà app hết hạn: buổi vẫn giữ trong 6 tháng, gia hạn app là dùng tiếp (`A.mq.right().cho`; chữ `hanTitle`, `hanText`, `hanBtn`).
+  - Từ 30/12/2026 (anh chốt: phải có app mới vào phần Mentor) gói Mentor theo tháng cũng vậy: app hết hạn thì chờ, gia hạn app là dùng tiếp tới hết hạn gói Mentor, không cộng bù thời gian chờ (chữ `hanTextM`).
   - Người đang có app gia hạn app và Mentor cùng số tháng thì tính giá App kèm Mentor.
 - **Mentor** (`A.MENTOR_UNITS`, bảng `table`): theo buổi 1 tới 9, theo tháng 1 tới 12. Mentor theo tuần đang tắt.
 - **Học 1-1**: đã thay bằng Học 1 kèm 1, buổi 60 phút (mục cuối file này, 29/12/2026).

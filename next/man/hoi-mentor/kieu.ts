@@ -59,7 +59,8 @@ export type Quyen = {
   ok?: boolean;
   text?: boolean;
   gift?: boolean;
-  cho?: boolean; /* còn buổi mà gói app hết hạn */
+  cho?: boolean; /* còn ngày, còn gói tháng Mentor mà gói app hết hạn */
+  thang?: boolean; /* gói Mentor theo tháng còn hạn, chưa xét app */
   pend?: number;
   left: number;
   unl?: number;

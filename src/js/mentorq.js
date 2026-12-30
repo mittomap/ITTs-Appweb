@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu 53a33652847ed74d */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu 1a988014059c9fbf */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -1045,14 +1045,15 @@
   );
   var right = () => {
     if (!A.mentor) return { ok: false };
-    const M = A.mentor(), unl = !!(M.unl && M.uLeft > 0), app = !A.appActive || A.appActive();
+    const M = A.mentor(), app = !A.appActive || A.appActive(), thang = !!(M.unl && M.uLeft > 0), unl = thang && app, cho = !app && (thang || M.left > 0);
     return {
       ok: unl || app && M.left > 0,
       text: unl || app && M.paidLeft > 0,
-      gift: !unl && M.paidLeft <= 0 && M.gLeft > 0,
-      cho: !unl && !app && M.left > 0,
+      gift: !thang && M.paidLeft <= 0 && M.gLeft > 0,
+      cho,
+      thang,
       unl,
-      left: M.left,
+      left: cho && thang ? M.uLeft : M.left,
       pend: M.pend,
       M
     };
@@ -1955,7 +1956,7 @@
         e.status = "in";
         e.inAt = Date.now();
         const R = right();
-        if (e.me && !R.unl && A.store) {
+        if (e.me && !R.thang && A.store) {
           const st = A.store.get();
           if (st.mentor && st.mentor.day !== today()) {
             st.mentor.used = (st.mentor.used || 0) + 1;

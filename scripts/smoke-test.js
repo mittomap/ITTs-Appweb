@@ -176,6 +176,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
         st.mentor.buys = [{ name: 'Combo', n: 5, at: Date.now() - 210 * 864e5, price: 540000 }, { name: 'Lẻ', n: 1, at: Date.now(), price: 120000 }]; st.mentor.used = 0;
         let M = A.mentor(); o.expire = M.left === 1 && M.expired === 5;
         st.mentor.buys = [{ name: 'Buổi Mentor định hướng (quà Trọn bộ VSTEP)', n: 1, at: Date.now(), price: 0, gift: 1 }]; R = A.mq.right(); o.gift = R.ok && !R.text && R.gift; app = false; R = A.mq.right(); o.hetApp = !R.ok && R.cho; app = true;
+        st.mentor.buys = []; st.mentor.unl = { name: 'Mentor 1 tháng', months: 1, at: Date.now() - 5 * 864e5, price: 1 }; M = A.mentor(); R = A.mq.right(); o.thang = !!M.unl && R.ok && R.text; app = false; R = A.mq.right(); o.thangHetApp = !R.ok && !R.text && R.cho && R.left === M.uLeft && R.left > 0; app = true; st.mentor.unl = null; /* gói tháng cũng phải đang có app (30/12/2026) */
         o.vn = A.mq.hm(Date.parse('2026-12-16T10:00:00+07:00')) === '10:00' && !!A.mq.hoursNow(Date.parse('2026-12-16T10:00:00+07:00')) /* khung giờ chỉ để ghi Trong giờ; phòng mở theo ca trực */;
         const T0 = A.MENTOR_ROOM.text.hTitle; A.MENTOR_ROOM.text.hTitle = 'Chữ thử từ admin'; o.text = A.mq.tx('hTitle') === 'Chữ thử từ admin'; A.MENTOR_ROOM.text.hTitle = T0;
         A.appActive = aa; const k = JSON.parse(keep); st.mentor = k.m; st.mentorFree = k.f; A.RULES.demoAccount = k.d; A.store.save(); if (q0) localStorage.setItem('itts-mentor-q', q0); else localStorage.removeItem('itts-mentor-q');

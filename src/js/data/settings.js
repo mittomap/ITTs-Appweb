@@ -452,6 +452,7 @@
     ['hzTryOff', 'Chưa có gói, ngoài giờ trực: dòng phụ ({next} giờ mở lại)', 'Bạn gửi trước, Mentor đọc và trả lời trong app {next}.'],
     ['hanTitle', 'Còn ngày mà gói app hết hạn: tiêu đề ({n} = số ngày)', 'Bạn còn {n} ngày Mentor'],
     ['hanText', 'Còn ngày mà gói app hết hạn: dòng dưới ({han} = hạn dùng ngày Mentor)', 'Gói app của bạn đã hết hạn. Gia hạn app là dùng tiếp được, trong {han} tháng kể từ lúc mua.'],
+    ['hanTextM', 'Còn gói Mentor theo tháng mà gói app hết hạn: dòng dưới', 'Gói app của bạn đã hết hạn. Gia hạn app là dùng tiếp được, tới hết hạn gói Mentor.'],
     ['hanBtn', 'Còn ngày mà gói app hết hạn: nút', 'Gia hạn app'],
     ['hanText0', 'Còn ngày mà chưa từng có gói app: dòng dưới', 'Ngày Mentor dùng cùng gói app. Bạn có gói app là vào phòng được.'],
     ['hanBtn0', 'Còn ngày mà chưa từng có gói app: nút', 'Chọn lộ trình'],

@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 30/12/2026
 
+- [app] **Mentor theo tháng cũng phải đang có app** (Team academic chốt): trước đây gói tháng vẫn vào phòng được khi app hết hạn. docs/luong/hoi-mentor.md.
 - [app] **Hàng chờ Hỏi Mentor chuyển sang TypeScript** (Team academic yêu cầu): `mentorq.js`, `views/mentor.js` và phần Mentor của `admin.js` thành 24 file nhỏ ở `next/man/mentor/`, máy tự gói ra file nạp như cũ; cách dùng không đổi. docs/luong/hoi-mentor.md mục Mã hàng chờ.
 - [app] **Máy chủ tự kiểm gói Mentor** khi đã bật Đang bán thật, cả bản Google Sheet và bản Next.js; database lên phiên bản 19. docs/luong/hoi-mentor.md.
 - [app] **Đổi chặng, tốc độ chỗ nào cũng hiện bài; bỏ nhãn OLMS, Demo** (Team academic báo trang khóa Cấp tốc): demo và quản trị thiếu quyền ở 6 khóa Cấp tốc, đã sửa; ô tốc độ đang mở có nền màu; nhãn OLMS, Demo gỡ khỏi app, admin. Bài kiểm mới `doi-chang-test.js`. docs/02 mục Trang khóa, docs/06, docs/10 mục 59.
