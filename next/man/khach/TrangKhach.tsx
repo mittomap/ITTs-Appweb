@@ -356,7 +356,7 @@ function TrongApp({ coToeic }: { coToeic: boolean }) {
           {DS.map((x) => (
             /* ô Video tương tác: sang Học thử đúng kỳ thi TOEIC */
             <a key={x.k} className="gx-showt flex flex-col bg-card rounded-20 overflow-hidden no-underline text-ink [box-shadow:0_12px_30px_-20px_rgba(60,30,12,.4)] [transition:transform_.15s] can-hover:hover:[transform:translateY(-3px)] [&>div:last-child]:px-4 [&>div:last-child]:pt-3.5 [&>div:last-child]:pb-4" href={x.href} data-gtex0={x.ky} onClick={x.ky ? () => A.setGuestExam(x.ky!) : undefined}>
-              <div className="gx-thb [--thB:#EFEAE5] grid [grid-template-rows:minmax(0,1fr)] overflow-hidden bg-[color:var(--thB)] aspect-[8/7] rounded-16 px-[8%] pt-4 pb-0">
+              <div className="gx-thb [--thB:#E4E7ED] grid [grid-template-rows:minmax(0,1fr)] overflow-hidden bg-[color:var(--thB)] aspect-[8/7] rounded-16 px-[8%] pt-4 pb-0">
                 <DienThoai c={x.c} nho />
               </div>
               <div>
@@ -382,10 +382,9 @@ function AiSoanBai() {
   return (
     <section className="gx-team gx-bleed" aria-labelledby="gx-team-h">
       <div className="gx-in">
-        <h2 id="gx-team-h" className="gx-h2">
-          {U('gxTeamH', 'Ai soạn bài trong app')}
+        <h2 id="gx-team-h" className="gx-h2 mb-4.5">
+          {U('gxTeamS', 'Bài học, đề luyện do đội ngũ IELTS The Tutors biên soạn')}
         </h2>
-        <p className="mx-0 mt-1 mb-4.5 text-mute text-15">{U('gxTeamS', 'Bài học, đề luyện do đội ngũ IELTS The Tutors biên soạn.')}</p>
         <div className="grid grid-cols-[repeat(4,minmax(0,1fr))] gap-4 max-1100:grid-cols-[repeat(2,minmax(0,1fr))] max-600:grid-cols-[1fr] max-600:gap-2.5">
           {GV.map(([anh, ten, vai, diem], i) => (
             <figure key={anh} className="gx-tm m-0 flex gap-3.5 items-center bg-card rounded-20 p-3.5 [box-shadow:0_12px_30px_-20px_rgba(60,30,12,.4)] [&_figcaption]:flex [&_figcaption]:flex-col [&_figcaption]:gap-0.75 [&_figcaption]:min-w-0 [&_b]:text-15 [&_b]:leading-[1.3] max-600:[&_img]:w-15 max-600:[&_img]:h-15">
