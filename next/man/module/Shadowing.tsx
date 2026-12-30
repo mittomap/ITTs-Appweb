@@ -20,7 +20,7 @@ function DanhSach() {
   const [loc, setLoc] = useState('all');
   return (
     <div className="stack">
-      <TenTrangKhach ten="Shadowing" />
+      <TenTrangKhach ten={A.MODULES.shadow.name} />
       <LocDoKho ds={A.SHADOW} muc={(x) => x.lv} dang={loc} doi={setLoc} />
       <div className="luoi g-other">
         {A.SHADOW.map((x, i) => {

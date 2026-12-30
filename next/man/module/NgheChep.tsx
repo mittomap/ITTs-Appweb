@@ -104,7 +104,7 @@ function DanhSach() {
     luot = H.flatMap(([, h]) => h);
   return (
     <>
-      <TenTrangKhach ten="Nghe chép chính tả" />
+      <TenTrangKhach ten={A.MODULES.dict.name} />
       {luot.length ? (
         <section className="cp-stats grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-2.5">
           <div>
@@ -174,8 +174,8 @@ function TheBai({ x }: { x: BaiNghe }) {
       <div className="relative aspect-[400/190] overflow-hidden bg-soft">
         <AnhKho u={x.img} w={640} cls="vt-cover" />
       </div>
-      <div className="vt-body flex flex-col gap-1 px-4.5 pt-4 pb-4.5 flex-1 max-759:p-3 [&_h3]:text-19 [&_h3]:leading-[1.3] max-759:[&_h3]:text-16">
-        <h3>{x.title}</h3>
+      <div className="vt-body flex flex-col gap-1 px-4.5 pt-4 pb-4.5 flex-1 max-759:p-3 [&_h3]:text-19 [&_h3]:leading-[1.3] max-759:[&_h3]:text-16 max-400:[&_h3]:text-15">
+        <h3>{x.title.replace(/ (\S{1,5})$/, '\u00a0$1') /* chữ cuối ngắn đi cùng chữ trước, không rớt lẻ */}</h3>
         <small>{tenLoai(x)}</small>
         <div className="nc-foot">
           {xong ? (

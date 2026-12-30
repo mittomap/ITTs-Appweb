@@ -52,5 +52,20 @@ const tuongPhan = (a, b) => { const [x, y] = [sang(a), sang(b)].sort((m, n) => n
   if (!GOC.includes('8766')) await Promise.all([0, 1].map(async (go) => { const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage(); let tai = 0, so = 'cu'; await p.route(/version\.json/, (r) => (so === 'cu' ? r.continue() : r.fulfill({ contentType: 'application/json', body: '{"v":"9999999999"}' })));
     await p.goto(GOC + 'admin.html#/bang-gia'); await p.waitForSelector('.qtr-gh'); await p.waitForTimeout(2500); p.on('load', () => tai++); so = 'moi'; await p.evaluate((x) => { const n = Date.now; Date.now = () => n() + 12e4; if (x) document.querySelector('#qtr-content').dispatchEvent(new Event('input', { bubbles: true })); document.dispatchEvent(new Event('visibilitychange')); }, go); await p.waitForTimeout(6000);
     ok(go ? tai === 0 : tai === 1 && /bang-gia/.test(p.url()), go ? 'Có bản mới, đang gõ dở: không tải lại' : `Có bản mới: trang quản trị tự tải lại một lần, đúng trang đang xem (${tai} lần)`); }));
+  /* Form tư vấn: ba nhóm câu, ba màu ô đang chọn, không màu nào là đỏ của nút chính, chữ trắng đọc rõ (docs/10 mục 77) */
+  if (!GOC.includes('8766')) await Promise.all([[1440, 1, 'chon-lo-trinh', '.tv-bo'], [390, 0, 'tu-van', '.gx-qcol'], [1440, 0, '', '.gx-pills']].map(async ([w, vai, tr, cho]) => {
+    const S = { exam: 'APTIS', goal: 'B1', now: 'A1', nowMode: 'self', whenMode: 'range', when: 13, hpd: 1, focus: 'app', tk: { exam: 1, goal: 1, now: 1, when: 1, hpd: 1 }, gf: { goal: 1, now: 1, when: 1, hpd: 1 } }, M = {}; let p, nut = '';
+    for (const buoc of tr === 'tu-van' ? ['exam', 'goal', 'now', 'when', 'hpd'] : ['']) {
+      const c = await b.newContext({ viewport: { width: w, height: 900 }, isMobile: w < 760, hasTouch: w < 760 }); p = await c.newPage();
+      await p.addInitScript(([S, vai, buoc]) => { localStorage.setItem('itts-tour-off', '1'); localStorage.setItem('itts-goal~khach', JSON.stringify(S)); localStorage.setItem('itts-goal~uu1', JSON.stringify(S)); sessionStorage.setItem('itts-login', vai ? 'u1' : ''); if (buoc) sessionStorage.setItem('itts-gf-step', buoc); if (vai) localStorage.setItem('itts-accounts', JSON.stringify([{ id: 'u1', name: 'Lan', phone: '0900000001' }])); }, [S, vai, buoc]);
+      await p.goto(GOC + (tr ? '#/' + tr : '')); await p.waitForSelector(cho); await p.waitForTimeout(500);
+      if (buoc) { const n = await p.$(`[data-gxstep=${buoc}]`); if (n) { await n.evaluate((x) => x.click()); await p.waitForTimeout(500); } }
+      const r = await p.evaluate(() => { const o = [...document.querySelectorAll('[role=radio][aria-checked=true]')].filter((e) => e.getClientRects().length).map((e) => { const d = e.dataset, k = d.gq || d.gf || (d.gxoex ? 'exam' : d.gxog ? 'goal' : d.gxon ? 'now' : d.gxoh ? 'hpd' : ''); return [k === 'whenPick' ? 'when' : k, getComputedStyle(e).backgroundColor, getComputedStyle(e).color]; }).filter((x) => x[0]), n = [...document.querySelectorAll('.b-r')].find((e) => e.getClientRects().length); return { o, n: n ? getComputedStyle(n).backgroundColor : '' }; });
+      r.o.forEach(([k, m, chu]) => { M[k] = [m, chu]; }); nut = r.n || nut;
+    }
+    const t = `Form tư vấn ${vai ? 'tài khoản' : tr ? 'khách' : 'màn mở đầu'} ${w}px`, m = (k) => (M[k] || [])[0], nhom = [m('exam'), m('now'), m('hpd')];
+    ok(nhom.every(Boolean) && new Set(nhom).size === 3 && m('goal') === m('exam') && (!tr || m('when') === m('hpd')), `${t}: đúng ba màu theo ba nhóm câu ${JSON.stringify(Object.fromEntries(Object.entries(M).map(([k, v]) => [k, v[0]])))}`);
+    ok((!!nut || w < 760) && !nhom.includes(nut), `${t}: không trùng màu nút chính`); ok(Object.values(M).every((x) => tuongPhan(x[1], x[0]) >= 4.5), `${t}: chữ trong ô đang chọn đọc rõ`);
+  }));
   await b.close(); console.log(sai ? `${sai} lỗi` : 'Đạt'); process.exit(sai ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
