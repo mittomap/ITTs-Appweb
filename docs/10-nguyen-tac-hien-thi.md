@@ -818,3 +818,13 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Hàng nút chọn (`.seg`: số phút, ngày học ở Lộ trình, Màu nhấn ở Hồ sơ, mức hiểu bài ở Cổng Mentor), hàng phần đề (`.mk-tabs`), các bước dùng thử (`.try-c`): ô đang chọn nền `var(--ac)`, chữ trắng. `--ac` theo màu bé (Bé Dâu là đỏ, Bé Cam là cam, Bé Đào là hồng đậm), đã tính sẵn để chữ trắng đọc rõ. Không dùng `var(--ink)` cho ô đang chọn.
 - Dải chuyển mục nền nhạt chữ đỏ (`.sh-seg`, `.filters`, menu trái) giữ như cũ.
 - Trang Lộ trình đến ngày thi và thẻ của trang này ở Trang chủ không kèm hình bé, như mọi khối đầu trang gọn (mục 7). Chỉ giữ ở màn khóa (chưa có gói) và lời của Nhà tiên tri, chỗ bé nói.
+
+## 73. Màn mở đầu của khách: một thẻ tính, một bé to, một khung máy (30/12/2026, anh gửi ảnh mẫu: "Thiết kế lại trang giới thiệu này")
+
+- Trái: tiêu đề hai dòng cân nhau, một câu dẫn, rồi MỘT thẻ "Tính toán lộ trình" chứa cả chỗ chọn (trên) và thẻ trắng kết quả (dưới: số tháng, các chặng, học phí, nút chính). Không để hàng chọn nằm trần trên nền. Link phụ "Tính theo ngày thi" ở đầu thẻ, không chen dưới nút chính.
+- Phải: hàng chọn bé đứng trên cùng, lời bé, bé to ở giữa có bốn biểu tượng việc trong app, khung máy ở mép phải. Bốn biểu tượng dùng biểu tượng và màu của menu (mục 67), chỉ để minh họa, không bấm.
+- Khung máy: viền titan, thanh trạng thái, vạch dưới nằm ngoài clip; màn bên trong luôn là clip app thật. Không vẽ thêm lịch, chuông hay nút app không có. Mọi trang khách dùng chung khung này (`DienThoai` ở `next/man/khach/chung.tsx`); thẻ thu nhỏ giữ khung cũ (mục 55).
+- Chọn từng câu thì tiêu đề, khung máy đứng yên (canh theo mép trên), thẻ chỉ dài xuống dưới.
+- Vừa một khung hình như mục 71. Máy tính: trọn thẻ và khung máy, kể cả lộ trình bốn chặng, chặng cấp tốc tên dài, khách thi gấp có thêm một dòng. Điện thoại: giá và nút chính bám đáy màn khi thẻ còn trong tầm mắt.
+- Lộ trình dài hơn gói dài nhất (12 tháng) thì ghi "Học phí 12 tháng đầu", không để khách tưởng đó là tiền cả lộ trình.
+- Kiểm: `CHI=mo-dau node scripts/mot-khung-test.js` (~10 giây).

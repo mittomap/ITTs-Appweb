@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 3d7086cda9fc9cb5 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu c2d7265546af61f2 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -4072,7 +4072,7 @@
   function TheTo({ k, ds, ten, bam }) {
     return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "gx-oq font-bold text-[length:clamp(18px,1.6vw,20px)] mx-0 mt-1 mb-0", children: ten }),
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "gx-big text-[length:clamp(40px,5vw,56px)] font-bold tracking-[-.03em] leading-none grid grid-cols-[repeat(3,minmax(0,1fr))] gap-3 max-759:gap-2 [&>button:focus-visible]:[outline:2px_solid_var(--ac)] [&>button:focus-visible]:[outline-offset:2px]" + (ds.length > 4 ? " n5" : ds.length > 3 ? " n4" : ""), role: "radiogroup", "aria-label": ten, children: ds.map((x) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("button", { type: "button", role: "radio", "aria-checked": "false", ...{ ["data-" + k]: x[0] }, onClick: (e) => bam(x[0], e.currentTarget), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "gx-big text-[length:clamp(40px,5vw,56px)] font-bold tracking-[-.03em] leading-none grid grid-cols-[repeat(3,minmax(0,1fr))] gap-3 max-759:gap-2 [&>button:focus-visible]:[outline:2px_solid_var(--ac)] [&>button:focus-visible]:[outline-offset:2px]" + (ds.length > 4 ? " n5" : ds.length > 3 ? " n4" : ds.length < 3 ? " n2" : ""), role: "radiogroup", "aria-label": ten, children: ds.map((x) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("button", { type: "button", role: "radio", "aria-checked": "false", ...{ ["data-" + k]: x[0] }, onClick: (e) => bam(x[0], e.currentTarget), children: [
         /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: x[1] }),
         x[2] ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: x[2] }) : null
       ] }, x[0])) })
@@ -4088,7 +4088,7 @@
     ] });
   }
   var gon2 = (t7) => {
-    const v = t7.replace(/^(Mới bắt đầu, |Khoảng |Đã có )/, "");
+    const v = t7.replace(/^(Mới bắt đầu, |Khoảng )/, "");
     return v.charAt(0).toUpperCase() + v.slice(1);
   };
   var khoangMuc = (e) => {
@@ -4202,7 +4202,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-oroute flex flex-col", children: [
           /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "flex flex-wrap items-baseline justify-between gap-x-3", children: [
             /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h2", { className: "m-0 text-17 font-bold leading-[1.3]", children: U("gxOpenCardT", "Tính toán lộ trình") }),
-            raLoTrinh && !X2.done ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { type: "button", className: "btn b-link gx-ongay", "data-gxroute": "", onClick: sangTuVan2, children: U("gxOpenMore", "Tính theo ngày thi của bạn") }) : null
+            raLoTrinh && !X2.done ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { type: "button", className: "btn b-link gx-ongay", "data-gxroute": "", onClick: sangTuVan2, children: U("gxOpenMore", "Tính theo ngày thi") }) : null
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-opts3 flex flex-col", children: [
             hang.length ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "gx-ohang flex flex-col", children: hang }) : null,
@@ -4212,13 +4212,13 @@
             lo,
             /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-otra" + (P ? " co-gia" : ""), children: [
               P ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-ofee flex justify-between items-baseline gap-x-3", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: U("gxOpenFee", "Học phí {thang} tháng", { thang: gm }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: RW > gm * 4.4 + 1 && !R.W ? U("gxOpenFeeMax", "Học phí {thang} tháng đầu", { thang: gm }) : U("gxOpenFee", "Học phí {thang} tháng", { thang: gm }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: A.money(P.price || 0) })
               ] }) : null,
               /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "gx-oacts", children: raLoTrinh ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("button", { type: "button", className: "btn b-r gx-solid", "data-gxgoi": "", onClick: () => xemGoi(hpd), children: [
                 U("gxOpenPack", "Xem gói gợi ý cho bạn") + " ",
                 /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { ve: "next", s: 16 })
-              ] }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { type: "button", className: "btn b-r gx-solid", "data-gxroute": "", onClick: sangTuVan2, children: U("gxOpenMore", "Tính theo ngày thi của bạn") }) })
+              ] }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { type: "button", className: "btn b-r gx-solid", "data-gxroute": "", onClick: sangTuVan2, children: U("gxOpenMore", "Tính theo ngày thi") }) })
             ] })
           ] }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "gx-owait m-0 text-14 text-mute", children: U("gxOpenWait", "Chưa cần tài khoản, khoảng 30 giây.") })
         ] }),

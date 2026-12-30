@@ -1,7 +1,7 @@
 /* TƯ VẤN LỘ TRÌNH VỪA MỘT KHUNG HÌNH (anh 30/12/2026: "không có UX-UI trong 1 khung hình, hãy fit cho nó padding và kích cỡ nó khớp tỉ lệ 100% của màn hình bao gồm cả mobile"; docs/10 mục 71).
    Cỡ đo = phần trang còn thấy sau khi trừ thanh trình duyệt, trình duyệt để 100%. Mỗi màn (từng câu hỏi, từng thẻ của kết quả, form trong tài khoản) phải nằm trọn từ đầu trang tới hết khối, không phải cuộn; giá và nút chính luôn thấy; chữ không dưới 13px (nhãn phụ 12px).
    Thẻ Chi tiết là phần đọc thêm: được cuộn, nhưng nút chính vẫn thấy trên điện thoại.
-   Chạy: python3 scripts/may-chu.py & node scripts/mot-khung-test.js [cỡ, vd 390x664]   (~1 phút). ANH=/tmp/khung chụp từng màn, BANG=1 in mọi số đo */
+   Chạy: python3 scripts/may-chu.py & node scripts/mot-khung-test.js [cỡ, vd 390x664]   (~1 phút). ANH=/tmp/khung chụp từng màn, BANG=1 in mọi số đo, CHI=mo-dau chỉ màn mở đầu của khách (~10 giây) */
 const { chromium } = require('./chu-thuong.js').hienThu(), fs = require('fs');
 const B = process.env.BASE || 'http://localhost:8765/index.html', ANH = process.env.ANH, BANG = process.env.BANG, ONLY = process.argv[2];
 const CO = [[1920, 950], [1440, 780], [1366, 650], [390, 664], [360, 560]];
@@ -42,6 +42,7 @@ const do1 = (p, sel) => p.evaluate((sel) => { scrollTo(0, 0); const hien = (e) =
       if (L.length) { loi++; console.log(`LỖI ${w}x${h}, màn mở đầu, ${ten}: ${L.join('; ')}`); } else if (BANG) console.log(`OK  ${w}x${h}, màn mở đầu, ${ten}`);
       if (ANH) await p.screenshot({ path: `${ANH}/${w}-mo-dau-${ten.replace(/[ ,:]+/g, '-')}.png` });
     }
+    if (process.env.CHI === 'mo-dau') { await c.close(); return; }
     for (const k of ['exam', 'goal', 'when', 'now', 'hpd']) { await nap(p, CA['chưa kịp'], 0, k); await soat('khách, câu ' + k, '.gx-qcol'); }
     for (const [ten, S] of Object.entries(CA)) { await nap(p, S, 0); await the('khách, ' + ten, '.tv-khung'); await nap(p, S, 1); await the('tài khoản, ' + ten, '.tv-khung,.gl-qs'); }
     /* người đã mua: tài khoản mẫu còn gói, có ngày thi đã đặt (người duyệt 30/12/2026) */

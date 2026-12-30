@@ -244,7 +244,10 @@ function MoDauKhach() {
                 <div className={'gx-otra' + (P ? ' co-gia' : '')}>
                   {P ? (
                     <div className="gx-ofee flex justify-between items-baseline gap-x-3">
-                      <span>{U('gxOpenFee', 'Học phí {thang} tháng', { thang: gm })}</span>
+                      <span>
+                        {/* gói dài nhất 12 tháng: lộ trình dài hơn thì nói rõ đây là học phí mấy tháng đầu */}
+                        {RW > gm * 4.4 + 1 && !R!.W ? U('gxOpenFeeMax', 'Học phí {thang} tháng đầu', { thang: gm }) : U('gxOpenFee', 'Học phí {thang} tháng', { thang: gm })}
+                      </span>
                       <b>{A.money(P.price || 0)}</b>
                     </div>
                   ) : null}
