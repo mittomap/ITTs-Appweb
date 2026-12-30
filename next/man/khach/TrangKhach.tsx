@@ -165,7 +165,7 @@ function MoDauKhach() {
   ) : (
     <div className="gx-oout flex flex-col gap-2.5" aria-live="polite">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-14 text-ink2">{U('gxOpenPlanT', 'Lộ trình dự kiến')}</span>
+        <span className="text-14 text-ink2 whitespace-nowrap">{U('gxOpenPlanT', 'Lộ trình dự kiến')}</span>
         <div className="gx-owk flex flex-col items-end gap-0.5 text-right">
           <b>{U('gxOpenWk', '{tuan}', { tuan: A.lauR(R!) })}</b>
           <span>{U('gxOpenWkS', 'mỗi ngày học {gio}', { gio: gioTx })}</span>
@@ -186,8 +186,11 @@ function MoDauKhach() {
         ) : null}
       </ol>
       {R!.W && RW > R!.W ? (
-        <p className="m-0 text-[13.5px] text-ink2">
-          {U('gxOpenLate', 'Bạn thi sau {w}. Gói gợi ý có cách học hợp với ngày thi này.', { w: A.goalWhenTx(R!.W!) })}
+        <p className="m-0 text-[13.5px] leading-[1.4] text-ink2">
+          {U('gxOpenLate', 'Bạn thi sau {w}, học {gio} mỗi ngày thì chưa kịp.', { w: A.goalWhenTx(R!.W!), gio: gioTx })}{' '}
+          <button type="button" className="b-link gx-odoi" onClick={() => toiTuVan('when')}>
+            {U('gxOpenLateB', 'Đổi ngày thi')}
+          </button>
         </p>
       ) : null}
     </div>
@@ -200,7 +203,9 @@ function MoDauKhach() {
   const V = { co: tenNay(now), dau: goal, tuan: R ? A.lauR(R) : '' },
     loi = !ex
       ? ''
-      : du && tuHoc
+      : du && tuHoc && R!.W && RW > R!.W
+        ? U('gxOpenSay3', 'Bạn thi sau {w} mà lộ trình này cần {tuan}. Bấm Xem gói gợi ý để coi cách học hợp hơn nha!', { ...V, w: A.goalWhenTx(R!.W) })
+        : du && tuHoc
         ? U('gxOpenSay2', 'Từ {co} lên {dau} mất khoảng {tuan}. Bấm Xem gói gợi ý để coi kỹ hơn nha!', V)
         : !goal
           ? U('gxOpenAsk2', 'Bạn cần đạt mức nào của {kythi}?', { kythi: ex })
@@ -216,7 +221,7 @@ function MoDauKhach() {
       <div className="gx-in gx-onen grid w-full">
         <div className="gx-ohost flex flex-col min-w-0">
           <h1 id="gx-open-h" className="gx-h1">
-            {U('gxOpenH', 'Học từng bài, có bé kèm từng câu')}
+            {U('gxOpenH', 'Học từng bài, có\u00a0bé kèm từng câu')}
           </h1>
           <p className="gx-olead text-ink2 leading-[1.5]">
             <span className="max-600:hidden">
@@ -267,7 +272,7 @@ function MoDauKhach() {
                 </div>
               </div>
             ) : (
-              <p className="gx-owait m-0 text-14 text-mute">{U('gxOpenWait', 'Chưa cần tài khoản, khoảng 30 giây.')}</p>
+              <p className="gx-owait m-0 text-14 text-mute">{U('gxOpenWait', 'Chọn xong là thấy số tháng và học phí. Chưa cần tài khoản.')}</p>
             )}
           </div>
           {/* khách quay lại: Tư vấn đang dở hoặc đã xong. Chỉ khi khách đã trả lời ở Tư vấn câu mà thẻ không hỏi (ngày thi) */}
@@ -284,7 +289,7 @@ function MoDauKhach() {
             c={raLoTrinh ? 'lo-trinh' : canhKy(ex)}
             loi={loi}
             mat={du && ok ? 'win' : 'ok'}
-            co={128}
+            co={150}
             tren={
               <div className="gx-opick">
                 <b>{U('gxOpenPick', 'Bạn đồng hành học tập')}</b>

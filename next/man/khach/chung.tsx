@@ -89,8 +89,8 @@ const LOI: Record<Canh, [number, string, string, string][]> = {
     [8.2, 'win', 'gxSay_vh3', 'Trả lời xong mới học tiếp, nhớ lâu hơn hẳn!'],
   ],
   'lo-trinh': [
-    [0, 'hi', 'gxSay_lt1', 'Có ngày thi, app chia việc tới đúng hôm đó.'],
-    [2.6, 'ok', 'gxSay_lt2', 'Mở app ra là biết hôm nay học gì.'],
+    [0, 'ok', 'gxSay_lt2', 'Mở app ra là biết hôm nay học gì.'],
+    [4, 'hi', 'gxSay_lt1', 'Có ngày thi, app chia việc tới đúng hôm đó.'],
   ],
   'thi-thu-diem': [
     [0, 'win', 'gxSay_tt1', 'Nộp bài thi thử là có điểm liền.'],

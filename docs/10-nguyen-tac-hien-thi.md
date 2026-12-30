@@ -824,7 +824,9 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Trái: tiêu đề hai dòng cân nhau, một câu dẫn, rồi MỘT thẻ "Tính toán lộ trình" chứa cả chỗ chọn (trên) và thẻ trắng kết quả (dưới: số tháng, các chặng, học phí, nút chính). Không để hàng chọn nằm trần trên nền. Link phụ "Tính theo ngày thi" ở đầu thẻ, không chen dưới nút chính.
 - Phải: hàng chọn bé đứng trên cùng, lời bé, bé to ở giữa có bốn biểu tượng việc trong app, khung máy ở mép phải. Bốn biểu tượng dùng biểu tượng và màu của menu (mục 67), chỉ để minh họa, không bấm.
 - Khung máy: viền titan, thanh trạng thái, vạch dưới nằm ngoài clip; màn bên trong luôn là clip app thật. Không vẽ thêm lịch, chuông hay nút app không có. Mọi trang khách dùng chung khung này (`DienThoai` ở `next/man/khach/chung.tsx`); thẻ thu nhỏ giữ khung cũ (mục 55).
-- Chọn từng câu thì tiêu đề, khung máy đứng yên (canh theo mép trên), thẻ chỉ dài xuống dưới.
+- Chọn từng câu thì tiêu đề, khung máy đứng yên (canh theo mép trên), thẻ chỉ dài xuống dưới. Màn máy tính thấp bỏ câu dẫn từ đầu, không đợi chọn xong mới bỏ.
+- Khách thi gấp: thẻ nói thẳng chưa kịp kèm nút Đổi ngày thi, lời bé cũng nói theo ngày thi, không để "5 tháng" đứng cạnh "2 tháng" mà không giải thích.
+- Clip lộ trình mở bằng việc hôm nay và 7 ngày học tới, đếm ngược ngày thi đến sau.
 - Vừa một khung hình như mục 71. Máy tính: trọn thẻ và khung máy, kể cả lộ trình bốn chặng, chặng cấp tốc tên dài, khách thi gấp có thêm một dòng. Điện thoại: giá và nút chính bám đáy màn khi thẻ còn trong tầm mắt.
 - Lộ trình dài hơn gói dài nhất (12 tháng) thì ghi "Học phí 12 tháng đầu", không để khách tưởng đó là tiền cả lộ trình.
 - Kiểm: `CHI=mo-dau node scripts/mot-khung-test.js` (~10 giây).

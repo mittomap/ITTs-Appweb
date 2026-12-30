@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu c2d7265546af61f2 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu db32a2f4159ea760 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -3709,8 +3709,8 @@
       [8.2, "win", "gxSay_vh3", "Trả lời xong mới học tiếp, nhớ lâu hơn hẳn!"]
     ],
     "lo-trinh": [
-      [0, "hi", "gxSay_lt1", "Có ngày thi, app chia việc tới đúng hôm đó."],
-      [2.6, "ok", "gxSay_lt2", "Mở app ra là biết hôm nay học gì."]
+      [0, "ok", "gxSay_lt2", "Mở app ra là biết hôm nay học gì."],
+      [4, "hi", "gxSay_lt1", "Có ngày thi, app chia việc tới đúng hôm đó."]
     ],
     "thi-thu-diem": [
       [0, "win", "gxSay_tt1", "Nộp bài thi thử là có điểm liền."],
@@ -4165,7 +4165,7 @@
     const gioTx = K().tenGio(hpd);
     const lo = !du ? null : !ids.length ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "m-0 text-15 text-ink2", children: U("gxOpenNoRoute", "Mức này cần tư vấn riêng. Bạn trả lời thêm vài câu để app tính kỹ hơn nhé.") }) : R.cls ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "m-0 text-15 text-ink2", children: U("gxOpenCls", "Cấp tốc là lớp có giáo viên. Tư vấn viên sẽ báo lịch học.") }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-oout flex flex-col gap-2.5", "aria-live": "polite", children: [
       /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "flex items-center justify-between gap-3", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "text-14 text-ink2", children: U("gxOpenPlanT", "Lộ trình dự kiến") }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "text-14 text-ink2 whitespace-nowrap", children: U("gxOpenPlanT", "Lộ trình dự kiến") }),
         /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-owk flex flex-col items-end gap-0.5 text-right", children: [
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: U("gxOpenWk", "{tuan}", { tuan: A.lauR(R) }) }),
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: U("gxOpenWkS", "mỗi ngày học {gio}", { gio: gioTx }) })
@@ -4181,20 +4181,24 @@
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: U("gfLegW", "khoảng {tuan}", { tuan: A.lauTx(tuan("mock"), "con") }) })
         ] }) : null
       ] }),
-      R.W && RW > R.W ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "m-0 text-[13.5px] text-ink2", children: U("gxOpenLate", "Bạn thi sau {w}. Gói gợi ý có cách học hợp với ngày thi này.", { w: A.goalWhenTx(R.W) }) }) : null
+      R.W && RW > R.W ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("p", { className: "m-0 text-[13.5px] leading-[1.4] text-ink2", children: [
+        U("gxOpenLate", "Bạn thi sau {w}, học {gio} mỗi ngày thì chưa kịp.", { w: A.goalWhenTx(R.W), gio: gioTx }),
+        " ",
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { type: "button", className: "b-link gx-odoi", onClick: () => toiTuVan("when"), children: U("gxOpenLateB", "Đổi ngày thi") })
+      ] }) : null
     ] });
     const sangTuVan2 = () => {
       const X1 = K().nay();
       K().datBuoc(X1.done ? "res" : X1.left[0]);
       A.loc.hash = "#/tu-van";
     };
-    const V = { co: tenNay(now), dau: goal, tuan: R ? A.lauR(R) : "" }, loi = !ex ? "" : du && tuHoc ? U("gxOpenSay2", "Từ {co} lên {dau} mất khoảng {tuan}. Bấm Xem gói gợi ý để coi kỹ hơn nha!", V) : !goal ? U("gxOpenAsk2", "Bạn cần đạt mức nào của {kythi}?", { kythi: ex }) : !now ? U("gxOpenAsk3", "Còn bây giờ bạn đang ở mức nào?") : U("gxOpenAsk4", "Mức này cần tư vấn kỹ hơn một chút nha."), hang = [];
+    const V = { co: tenNay(now), dau: goal, tuan: R ? A.lauR(R) : "" }, loi = !ex ? "" : du && tuHoc && R.W && RW > R.W ? U("gxOpenSay3", "Bạn thi sau {w} mà lộ trình này cần {tuan}. Bấm Xem gói gợi ý để coi cách học hợp hơn nha!", { ...V, w: A.goalWhenTx(R.W) }) : du && tuHoc ? U("gxOpenSay2", "Từ {co} lên {dau} mất khoảng {tuan}. Bấm Xem gói gợi ý để coi kỹ hơn nha!", V) : !goal ? U("gxOpenAsk2", "Bạn cần đạt mức nào của {kythi}?", { kythi: ex }) : !now ? U("gxOpenAsk3", "Còn bây giờ bạn đang ở mức nào?") : U("gxOpenAsk4", "Mức này cần tư vấn kỹ hơn một chút nha."), hang = [];
     if (XS.length > 1 && ex) hang.push(/* @__PURE__ */ (0, import_jsx_runtime21.jsx)(HangDaChon, { k: "gxoex", ds: XS.map((e) => [e, e]), ten: U("gxRowEx", "Kỳ thi"), nay: ex, bam: lam(chonKyThi) }, "ex"));
     if (goal && GL.length > 1) hang.push(/* @__PURE__ */ (0, import_jsx_runtime21.jsx)(HangDaChon, { k: "gxog", ds: GL.map((g) => [g[0], g[0]]), ten: U("gxRowGoal", "Mức cần đạt"), nay: goal, bam: lam(chonDauRa) }, "g"));
     if (now && NL.length > 1) hang.push(/* @__PURE__ */ (0, import_jsx_runtime21.jsx)(HangDaChon, { k: "gxon", ds: NL.map((x) => [x[0], x[2] || x[0]]), ten: U("gxRowNow", "Đang ở"), nay: now, bam: lam(chonDangO) }, "n"));
     return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("section", { className: "gx-open gx-bleed" + (du ? " is-done" : ""), "aria-labelledby": "gx-open-h", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-in gx-onen grid w-full", children: [
       /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-ohost flex flex-col min-w-0", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h1", { id: "gx-open-h", className: "gx-h1", children: U("gxOpenH", "Học từng bài, có bé kèm từng câu") }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h1", { id: "gx-open-h", className: "gx-h1", children: U("gxOpenH", "Học từng bài, có bé kèm từng câu") }),
         /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("p", { className: "gx-olead text-ink2 leading-[1.5]", children: [
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "max-600:hidden", children: U("gxOpenLead", "Bài học, đề thi thử, sổ câu sai trong một app. Chọn kỳ thi, mức cần đạt, mức đang có là biết bạn cần học bao lâu, hết bao nhiêu.") }),
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "hidden max-600:inline", children: U("gxOpenLeadM", "Bài học, thi thử, sổ câu sai trong một app.") })
@@ -4220,7 +4224,7 @@
                 /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { ve: "next", s: 16 })
               ] }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { type: "button", className: "btn b-r gx-solid", "data-gxroute": "", onClick: sangTuVan2, children: U("gxOpenMore", "Tính theo ngày thi") }) })
             ] })
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "gx-owait m-0 text-14 text-mute", children: U("gxOpenWait", "Chưa cần tài khoản, khoảng 30 giây.") })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "gx-owait m-0 text-14 text-mute", children: U("gxOpenWait", "Chọn xong là thấy số tháng và học phí. Chưa cần tài khoản.") })
         ] }),
         !du && X2.ex && (X2.done || f.when) ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "gx-ofoot mt-3 text-[14.5px]", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { type: "button", className: "btn b-link gx-ocont", "data-gxstep": X2.done ? "res" : X2.left[0], onClick: () => toiTuVan(X2.done ? "res" : X2.left[0]), children: X2.done ? U("gxOpenRes", "Xem lại lộ trình đầy đủ của bạn") : U("gxOpenCont", "Xem tiếp lộ trình của bạn") }) }) : null
       ] }),
@@ -4230,7 +4234,7 @@
           c: raLoTrinh ? "lo-trinh" : canhKy(ex),
           loi,
           mat: du && ok ? "win" : "ok",
-          co: 128,
+          co: 150,
           tren: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-opick", children: [
             /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: U("gxOpenPick", "Bạn đồng hành học tập") }),
             /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Html, { h: A.buddyChips("tran") })
