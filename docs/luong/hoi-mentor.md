@@ -6,13 +6,13 @@ Hàng chờ và phòng gặp Mentor qua Zoom, hai phía: học viên (`#/hoi-men
 
 | File | Việc |
 |---|---|
-| `mentorq.js` | Luật hàng chờ Hỏi Mentor qua Zoom (dùng chung app + admin + Cổng Mentor) |
+| `next/man/mentor/` | Luật hàng chờ Hỏi Mentor qua Zoom, dùng chung app, admin, Cổng Mentor. TypeScript, từng file ở mục **Mã hàng chờ** bên dưới |
 | `next/man/hoi-mentor/` | Trang `#/hoi-mentor`, viết bằng React (từng file làm gì: `next-postgres.md` mục Màn React) |
-| `views/mentor.js` | Hộp Hỏi Mentor câu này (`A.mentorAsk`), hộp sửa và hỏi thêm một câu, gửi câu hỏi, câu đang viết dở (`A.hoiMentor`) |
+| `next/man/mentor/hop-hoi.ts` | Hộp Hỏi Mentor câu này (`A.mentorAsk`), hộp sửa và hỏi thêm một câu, gửi câu hỏi, câu đang viết dở (`A.hoiMentor`) |
 | `views/pages.js` `A.homeMentorState`, `A.homeMentor` | Dòng Mentor ở Trang chủ (đang trực / giờ mở lại / gói hết / câu hỏi thử), chữ `hmM*` |
 | `tutor.js`, `bubble.js` | Bé nổi mở trợ lý bé (`tro-ly-be.md`; từ đó có nút sang Hỏi Mentor), bong bóng lời |
 | `next/man/quan-tri/mentor-*.tsx` | Phần vẽ của Cổng Mentor, Điều hành buổi, phân ca (React; luật ở `next-postgres.md` mục Màn quản trị) |
-| `src/admin/admin.js` | Dữ liệu, nút bấm của Cổng Mentor và mục Mentor trong admin; tìm hàm: `grep -noE "(const\|function\|let) mq[A-Za-z]+" src/admin/admin.js` (trong bảng `\|` là dấu gạch đứng). Chính: `mqHostBlock` (điều hành buổi), `mqStudent` (hồ sơ học viên), `mqWatch` (admin theo dõi), `mqDock` (khung gọi nổi), `mqGoLive`, `mqEndShift`, `mqShiftBox` (ca trực), `mqNoteSave` (ghi chú) |
+| `next/man/mentor/dieu-hanh/` | Dữ liệu, nút bấm của Điều hành buổi, Cổng Mentor, Tài khoản Mentor. `admin.js` chỉ còn menu, chọn trang và chuyển việc sang đây (`MT.bam`, `MT.khiGo`, `MT.khiDoi`) |
 | `src/admin/flag-mentor.js` | Bật chế độ Mentor (nguồn, sửa tay); `mentor.html` SINH RA từ `admin.html` khi build |
 | `scripts/apps-script/mentor.gs` | Máy chủ chạy thử trên Google Apps Script; workflow `apps-script.yml` tự đẩy lên |
 | `A.xemVideo('hoi-mentor', 'vdMentor')` ở đầu trang | Nút Xem cách hỏi Mentor. Đổi nút, đổi bước xếp hàng, nhắn hỏi thì sửa `video/canh/mentor-hang.json`, `mentor-nhan.json` ở repo web |
@@ -28,15 +28,36 @@ Giá và gói Mentor (`A.MENTOR_UNITS` theo ngày, tháng; ngày Mentor chỉ d�
 | `scripts/apps-script/mentor.gs` `mqTinh`, `mqQuyen`; `order.gs` `ordMon`, `ordMentor` | Luật ở bản Google Sheet |
 | `next/lib/may-chu/quyen-mentor.ts`, `mentor.ts`, `don.ts` `tenMon` | Cùng luật ở bản Next.js, đọc bằng SQL |
 | `src/js/account.js` `A.mentor` | Con số học viên nhìn thấy, phải bằng máy chủ |
-| `src/js/dong-bo.js` `A.tk.kem`, `mentorq.js` `LOI_GOI` | Gửi kèm tài khoản; chữ báo lỗi `srvGoi`, `srvThu`, `srvTk` sửa ở admin |
+| `src/js/dong-bo.js` `A.tk.kem`, `hang-cho.ts` `LOI_GOI` | Gửi kèm tài khoản; chữ báo lỗi `srvGoi`, `srvThu`, `srvTk` sửa ở admin |
 | `scripts/quyen-mentor-ca.js` | Ca mẫu dùng chung cho cả hai máy chủ. **Đổi cách bán Mentor (loại gói mới, mã món mới) thì sửa đủ năm dòng này rồi thêm ca** |
 
 > `mentorRoute` rẽ các action `mentor_afi_*` sang `afi.gs` (luồng [afi], nay chỉ chuyển tiếp sang máy chủ web): `docs/luong/afi.md`.
 
+## Mã hàng chờ (`next/man/mentor/`, TypeScript từ 30/12/2026)
+
+`node next/scripts/goi-man.mjs` (build.sh tự gọi) gói thành ba file SINH RA, nạp đúng chỗ cũ, dùng cho cả bản GitHub Pages và bản Next.js: `src/js/mentorq.js` (từ `index.ts`), `src/js/views/mentor.js` (từ `hop-hoi.ts`, gói tải sau), `src/admin/mentor-qt.js` (từ `dieu-hanh/quan-tri.ts`). Không sửa tay ba file này.
+
+| File | Việc |
+|---|---|
+| `kieu.ts`, `gio.ts` | Kiểu dữ liệu (lượt chờ, câu hỏi, trả lời của máy chủ); cài đặt, giờ, chữ sửa được |
+| `hang-cho.ts` | Luật hàng chờ, giờ trực, gọi máy chủ, `A.mq` |
+| `zoom.ts` | Phòng Zoom nhúng trong trang |
+| `thiet-bi.ts`, `chuong.ts`, `tab.ts` | Mic, camera, thông báo; tiếng chuông; nhiều tab cùng mở |
+| `bao-luot.ts` | Hộp báo đến lượt ở mọi trang của học viên |
+| `ghi-chu-cu.ts` | Chuyển ghi chú kiểu cũ |
+| `dieu-hanh/trang-thai.ts` | Biến chung `S`, phần mượn của `admin.js` (`K`) |
+| `dieu-hanh/phong.ts`, `khung-noi.ts` | Mở Zoom vai chủ trì (`mqZOpen`); khung gọi nổi (`mqDock`) |
+| `dieu-hanh/ca-truc.ts`, `nhip.ts`, `tieng.ts` | Vào trực, kết thúc ca (`mqGoLive`, `mqEndShift`); hỏi máy chủ mỗi giây; chuông gọi Mentor |
+| `dieu-hanh/ghi-chu.ts` | Ghi chú lượt, nháp gõ dở, giao bài (`mqNoteSave`, `mqNdKeep`) |
+| `dieu-hanh/cong.ts`, `doi-ngu.ts`, `cai-dat.ts` | Đăng nhập Cổng Mentor; Tài khoản Mentor; gửi cài đặt lên máy chủ (`mqCfgSync`) |
+| `dieu-hanh/bam.ts`, `go.ts` | Việc của nút (`data-a` bắt đầu bằng mq, mp, mt) và ô gõ |
+
+Thêm nút mới cho Mentor: đặt `data-a` bắt đầu bằng `mq`, `mp` hoặc `mt`, viết việc ở `bam.ts`. Thêm biến: khai ở `S`, màn React đọc được ngay qua `A.qtr`. Đặt tên biến trong hàm khác `S`, `K`, `A`.
+
 ## Docs và test
 
 - **docs/11** (ma trận tình huống hai phía, sửa cùng lần đẩy), docs/07 (đặc tả), docs/08 (nối Zoom), docs/10 mục 12, 24; docs/02 mục 15 đến 15d.
-- Chuông, câu gọi: `mentorq.js` (`tabRing`, `dangVao`, `stopRing`), Cổng Mentor `admin.js` (`mqHush`). Chỉ một tab kêu, bấm Vào phòng là im ở mọi tab, mọi máy.
+- Chuông, câu gọi: `chuong.ts`, `bao-luot.ts` (`tabRing`, `dangVao`, `stopRing`), Cổng Mentor `dieu-hanh/tieng.ts` (`mqHush`). Chỉ một tab kêu, bấm Vào phòng là im ở mọi tab, mọi máy.
 - Phía học viên chỉ nói có phòng đang mở hay không, không nói ca trực, giờ trực (anh 24/12/2026).
 - `node scripts/mentor-noi-test.js` (máy chủ chậm, mất mạng, thứ tự khối trên trang, chuông ở nhiều tab và hai máy, mã đăng nhập không mất khi màn vẽ lại, mất mạng không gọi dồn dập, ~2 phút).
 - `node scripts/mentor-e2e.js` (hai phía cùng lúc, khoảng 8 phút; smoke-test tự gọi khi có đổi phần Mentor).

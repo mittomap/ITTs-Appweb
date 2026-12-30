@@ -17,7 +17,7 @@ Stack đã chốt: **TypeScript, Next.js, Supabase, Vercel**.
 - Học viên: mã ngẫu nhiên `localStorage['itts-mq-uid']` (máy chủ chỉ lưu SHA-256 làm `owner`); chỉ thấy đủ dòng của mình, dòng người khác chỉ còn trạng thái, phòng, giờ (để đếm người chờ). Bản sao gần nhất: `localStorage['itts-mq-remote']`.
 - Action học viên: `state`, `join` (skill, text, files, ctx, want), `move` (đổi phòng 1 lần), `edit`, `leave`, `ticket` (vé Zoom, chỉ khi đang `call`/`in`), `enter` (session=1 nếu đã trừ buổi), `end`, `ask`, `askedit`, `askadd`, `withdraw`, `followup`, `seen`. Action Mentor (cần `key`): `admin`, `cfg` (cài đặt từ admin, lưu `MENTOR_CFG`), `next`, `callto`, `remove`, `finish`, `answer`, `credit`. `ping` không cần gì.
 - Mọi trả lời có `state` (list, asks, hist, cred), `open`, `rooms` (`{ p1: { topic } }` tên cuộc họp Zoom), `zoomReady`.
-- App hỏi lại 4 giây/lần ở trang Hỏi Mentor hoặc khi đang trong hàng, 30 giây/lần ở trang khác; admin 4 giây/lần ở trang Điều hành buổi. Thao tác đổi ngay trên màn hình rồi gửi lên, máy chủ trả bản chuẩn thay vào (`both()` trong `mentorq.js`).
+- App hỏi lại 4 giây/lần ở trang Hỏi Mentor hoặc khi đang trong hàng, 30 giây/lần ở trang khác; admin 4 giây/lần ở trang Điều hành buổi. Thao tác đổi ngay trên màn hình rồi gửi lên, máy chủ trả bản chuẩn thay vào (`both()` trong `hang-cho.ts`).
 - Vào phòng: mọi máy (cả điện thoại) tải Zoom Meeting SDK Component View từ source.zoom.us (`<zoomVer>`: `lib/vendor/*.min.js`, `zoom-meeting-embedded-<ver>.min.js`), nhúng vào `.mq-zslot`; Zoom báo đã vào thì `enter`, báo `Closed` thì `end`. Lỗi (tải SDK, chữ ký…): chỉ báo trong trang + Thử lại, lượt giữ nguyên. Từ 16/12/2026 không còn đường mở link mời hay app Zoom ngoài, vé không có link mời, khung video ẩn bảng thông tin cuộc họp. Chưa thử được trên mạng thật trong môi trường làm việc (chặn CDN Zoom): cần thử trên trang GitHub.
 - Giới hạn: chưa đăng nhập (gói Mentor, số buổi do app trên máy học viên tính); tệp chỉ lưu tên; Zoom không xác thực được webhook tới Apps Script (Apps Script trả qua chuyển hướng 302 và không đọc được header chữ ký), nên chưa nhận `meeting.participant_joined/left` trực tiếp từ Zoom; hạn mức Apps Script đủ vài chục học viên.
 - Thử máy chủ không cần Google: `scripts/apps-script/` chạy được bằng Node với bộ giả lập dịch vụ Apps Script (xem ghi chú trong `docs/03`).
@@ -27,15 +27,15 @@ Stack đã chốt: **TypeScript, Next.js, Supabase, Vercel**.
 | Phần | File | Ghi chú |
 |---|---|---|
 | Trang học viên `#/hoi-mentor` | `next/man/hoi-mentor/` | Giờ trực, các phòng, ô ghi câu hỏi (kỹ năng, câu hỏi, đính kèm, chép câu đã ghi khi học), vị trí trong hàng + giờ dự kiến, đến lượt (đếm ngược), phòng Zoom mô phỏng (đồng hồ lượt, mic, camera, rời phòng), tin nhắn hỏi Mentor + câu trả lời, lịch sử lượt |
-| Luật hàng chờ, dữ liệu | `src/js/mentorq.js` (`A.mq`) | Dùng chung cho app và admin. Lưu ở `localStorage['itts-mentor-q']` |
-| Hỏi Mentor câu này (trong bài học, Sổ câu sai, Tự đánh giá) | `A.mentorAsk` (`views/mentor.js`), nút `A.askBtn` (`report.js`) | Kèm ngữ cảnh `ctx` (`where`, `q`, `mine`, `right`), gửi chữ hoặc xếp hàng Zoom; chưa có gói: mời mua + `freeAsks` câu hỏi thử |
+| Luật hàng chờ, dữ liệu | `next/man/mentor/hang-cho.ts` (`A.mq`) | Dùng chung cho app và admin. Lưu ở `localStorage['itts-mentor-q']` |
+| Hỏi Mentor câu này (trong bài học, Sổ câu sai, Tự đánh giá) | `A.mentorAsk` (`next/man/mentor/hop-hoi.ts`), nút `A.askBtn` (`report.js`) | Kèm ngữ cảnh `ctx` (`where`, `q`, `mine`, `right`), gửi chữ hoặc xếp hàng Zoom; chưa có gói: mời mua + `freeAsks` câu hỏi thử |
 | Sửa, bổ sung, rút lại, hỏi thêm | `A.mq.editAsk`, `addTo`, `withdraw`, `followUp`, `threadHTML` | Chỉ khi câu còn Chờ trả lời (Hỏi thêm khi đã trả lời); câu trả lời đi vào phần mới nhất (`A.mq.cur`) |
-| Thanh báo đến lượt | `src/js/mentorq.js` (cuối file) | Hiện trên mọi trang, bíp + rung, nút Vào phòng |
-| Cổng Mentor › Điều hành buổi `mentor.html#/hang-cho-mentor` | `src/admin/admin.js` (`mentorQ`, PORTAL) | Phòng: người đang trong phòng, Mời người kế tiếp, Xong lượt, mời tiếp, Xong lượt, tạm nghỉ 30s, Tạm nghỉ 30s / Nhận lại ngay, Kết thúc ca; bảng người chờ; trả lời tin nhắn hỏi |
-| Admin › Mentor › Đang trực `#/hang-cho-mentor` | `src/admin/admin.js` (`mqWatch`) | Chỉ theo dõi: mỗi phòng một dòng (Mentor trực, tình trạng), nút Mời ra và khóa (act `kick`), số người chờ và câu hỏi chữ chưa trả lời, Lượt đã gặp và cộng bù |
+| Thanh báo đến lượt | `next/man/mentor/bao-luot.ts` | Hiện trên mọi trang, bíp + rung, nút Vào phòng |
+| Cổng Mentor › Điều hành buổi `mentor.html#/hang-cho-mentor` | `next/man/mentor/dieu-hanh/` | Phòng: người đang trong phòng, Mời người kế tiếp, Xong lượt, mời tiếp, Xong lượt, tạm nghỉ 30s, Tạm nghỉ 30s / Nhận lại ngay, Kết thúc ca; bảng người chờ; trả lời tin nhắn hỏi |
+| Admin › Mentor › Đang trực `#/hang-cho-mentor` | `next/man/quan-tri/`, `next/man/mentor/dieu-hanh/` | Chỉ theo dõi: mỗi phòng một dòng (Mentor trực, tình trạng), nút Mời ra và khóa (act `kick`), số người chờ và câu hỏi chữ chưa trả lời, Lượt đã gặp và cộng bù |
 | Admin › Mentor › Khung giờ & phòng `#/khung-gio-mentor` | `A.MENTOR_ROOM` (`src/js/data/settings.js`) | Khung giờ, ngày trực, phòng (Phòng 1, Phòng 2), thời lượng lượt, số giây chờ vào phòng, số lần gọi, số người tối đa, tự mời người kế tiếp, kỹ năng, chữ, `api` (máy chủ chạy thử), `zoomVer` |
 | Chọn phòng, đổi phòng, cộng bù | `A.mq.estimate(d, id, want)`, `roomStats`, `moveRoom`, `credit`, `bonus` | Học viên thấy số người chờ, giờ chờ từng phòng; admin cộng bù buổi kèm lý do, người cộng, giờ |
-| Hồ sơ, ghi chú, đánh giá nhanh, tài liệu | `A.mq.prof`, `turnNote`, `turnsOf` (mentorq.js), `mqStudent`, `mqNoteSave` (admin.js), hành động `turnnote` (mentor.gs) | Ghi chú, mức chấm, nhãn chỉ admin thấy; lời dặn và link tài liệu học viên thấy ở lượt đã gặp |
+| Hồ sơ, ghi chú, đánh giá nhanh, tài liệu | `A.mq.prof`, `turnNote`, `turnsOf` (`hang-cho.ts`), `mqNoteSave` (`dieu-hanh/ghi-chu.ts`), hành động `turnnote` (mentor.gs) | Ghi chú, mức chấm, nhãn chỉ admin thấy; lời dặn và link tài liệu học viên thấy ở lượt đã gặp |
 | Quyền dùng | `A.mq.right()` dựa trên `A.mentor()` (`src/js/account.js`) | Mentor theo tuần, tháng còn hạn, hoặc còn ngày Mentor |
 
 Bản demo có thanh "Bản demo: thử các tình huống" (xem như trong giờ / ngoài giờ, Mentor xong lượt mời người kế tiếp, làm lại hàng chờ) và 5 học viên mẫu. Tắt tài khoản mẫu (`RULES.demoAccount = false`) thì thanh và học viên mẫu ẩn.
@@ -68,7 +68,7 @@ Trạng thái một lượt (`entry.status`): `wait` (đang chờ) › `call` (�
 - Tạo một ứng dụng Meeting SDK (Zoom Marketplace, loại General app) **trong cùng tài khoản Zoom của trung tâm**. Theo quy định Zoom áp từ 2/3/2026, SDK vào cuộc họp **của chính tài khoản chủ ứng dụng** chỉ cần chữ ký JWT; vào cuộc họp của tài khoản khác mới cần thêm OBF/ZAK. Vì vậy các phòng phải thuộc tài khoản của trung tâm (xem [FAQ Zoom](https://developers.zoom.us/docs/meeting-sdk/obf-faq/)).
 - Bật phòng chờ (Waiting Room) của Zoom để chặn người lạ có link. Học viên không bao giờ thấy số phòng, mật khẩu: máy chủ chỉ trả về cho người đang ở trạng thái `call` của đúng phòng.
 - Chữ ký (JWT) ký ở máy chủ bằng SDK Secret (biến môi trường, không đưa xuống trình duyệt), `role = 0` (người tham gia), hạn ngắn (vd. 5 phút).
-- Chỗ nối trong code: `A.mq.zoom.join()` / `leave()` trong `src/js/mentorq.js` (có sẵn đoạn mẫu trong chú thích), gọi từ nút Vào phòng / Rời phòng ở `next/man/hoi-mentor/phong-zoom.ts`.
+- Chỗ nối trong code: `A.mq.zoom.join()` / `leave()` trong `next/man/mentor/zoom.ts` (có sẵn đoạn mẫu trong chú thích), gọi từ nút Vào phòng / Rời phòng ở `next/man/hoi-mentor/phong-zoom.ts`.
 - Khi học viên rời cuộc họp (sự kiện `connection-change` của SDK) hoặc mentor đưa học viên ra, gọi API kết thúc lượt. Có thể nghe webhook `meeting.participant_left` để chắc chắn.
 
 ## 4. Máy chủ (Next.js trên Vercel + Supabase)

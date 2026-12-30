@@ -94,7 +94,7 @@ node scripts/dong-vai.js                                 # đóng vai người t
 node scripts/order-test.js                               # khi đụng chuyển khoản QR (checkout.js, order.gs, admin Đơn chuyển khoản): máy chủ giả + trình duyệt; smoke-test tự gọi
 node scripts/chinh-sach-test.js                          # khi đụng ô đồng ý, hợp đồng, đổi gói, bảo lưu, 3 thiết bị (hop-dong.js, checkout.js, dong-bo.js, tk.gs) (~20 giây, máy chủ giả); smoke-test tự gọi
 node scripts/mentor-e2e.js                               # khi đụng Hỏi Mentor / Cổng Mentor / mentor.gs: học viên + Mentor cùng lúc, máy chủ giả (~8 phút; smoke-test tự gọi khi có đổi phần Mentor, CI chạy riêng)
-node scripts/mentor-noi-test.js                          # khi đụng mentorq.js, mentor.js, mentor.gs: máy chủ chậm, mất mạng thì không được chạy hàng chờ mẫu; phòng Mentor luôn trên câu hỏi cũ (~1 phút); smoke-test tự gọi
+node scripts/mentor-noi-test.js                          # khi đụng next/man/mentor/, mentor.gs: máy chủ chậm, mất mạng thì không được chạy hàng chờ mẫu; phòng Mentor luôn trên câu hỏi cũ (~1 phút); smoke-test tự gọi
 node test/tich-hop/bam-het.cjs                            # bấm mọi kiểu nút, ô ở mọi màn của 7 vai: không lỗi JS, không màn trắng (~8 phút cả bộ, chỉ một vai: thêm tên vai và mt hoặc dt); kiem-nhanh tự gọi
 node test/tich-hop/sua-truc-tiep.cjs                      # khi đụng sửa trực tiếp trên app, thêm bước tour, kéo thả, nhập nhiều câu (~25 giây); kiem-nhanh tự gọi
 node test/tich-hop/don-hang.cjs                           # khi đụng admin Đơn chuyển khoản: thiếu tiền, hủy, hoàn, mở lại (~15 giây); kiem-nhanh tự gọi
@@ -104,7 +104,7 @@ node scripts/olms/hien-thi-test.js                       # khi đụng bài đ�
 
 Bản Next.js (`next/`): sửa `scripts/apps-script/*.gs` thì sửa cả `next/lib/may-chu/`, kiểm bằng `cd next && npm run kiem` (cần Postgres trống; gồm `kiem-bang`, `kiem-api`, `kiem-bai`); đụng trình soạn, kho bài, dạng câu thì thêm `npm run kiem-10-bai`; thêm bảng, cột, trường JSON thì `npm run so-do` (sơ đồ `docs/so-do-database/`). Đụng công thức, chấm bài, giá, hạn, mã hóa thì `npm run kiem-don-vi` (~20 giây, `test/don-vi/`), đụng máy chủ thì `npm run kiem-tich-hop` (`test/tich-hop/`). Lệnh: docs/luong/next-postgres.md.
 
-Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.html`, `mentor.html`, `404.html`, các thư mục trang tĩnh (`luyen-tap/`, `admin/`...) do máy dựng, không vào git; `version.json`, `dist/`, `huong-dan/`, `src/js/data/guidebook-shots.js`, `src/man-dau.json`, `src/js/man-react.js`, `src/js/man-sau.js`, `src/js/react-nen.js`, `src/admin/man-qt.js`, `src/css/tien-ich.css`, `src/admin/tien-ich-qt.css` (lớp Tailwind) (gói từ `next/man/`, các màn viết bằng React: docs/luong/next-postgres.md) là file SINH RA, không sửa tay.
+Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.html`, `mentor.html`, `404.html`, các thư mục trang tĩnh (`luyen-tap/`, `admin/`...) do máy dựng, không vào git; `version.json`, `dist/`, `huong-dan/`, `src/js/data/guidebook-shots.js`, `src/man-dau.json`, `src/js/man-react.js`, `src/js/man-sau.js`, `src/js/react-nen.js`, `src/admin/man-qt.js`, `src/js/mentorq.js`, `src/js/views/mentor.js`, `src/admin/mentor-qt.js`, `src/css/tien-ich.css`, `src/admin/tien-ich-qt.css` (lớp Tailwind) (gói từ `next/man/`, các màn viết bằng React: docs/luong/next-postgres.md) là file SINH RA, không sửa tay.
 
 ## Đẩy code (bắt buộc, theo quy trình của anh)
 

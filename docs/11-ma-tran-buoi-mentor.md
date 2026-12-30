@@ -1,6 +1,6 @@
 # Ma trận trạng thái buổi Mentor (hai phía)
 
-> Nguồn chung cho mọi chữ, màu, chấm, nút, đồng hồ, thông báo của buổi Mentor qua Zoom: **Cổng Mentor › Điều hành buổi** (`src/admin/admin.js`, phần `mentorq`) và **app học viên › Hỏi Mentor** (`src/js/views/mentor.js`, `src/js/mentorq.js`), máy chủ `scripts/apps-script/mentor.gs`.
+> Nguồn chung cho mọi chữ, màu, chấm, nút, đồng hồ, thông báo của buổi Mentor qua Zoom: **Cổng Mentor › Điều hành buổi** (`next/man/mentor/dieu-hanh/`) và **app học viên › Hỏi Mentor** (`next/man/mentor/`, `next/man/hoi-mentor/`), máy chủ `scripts/apps-script/mentor.gs`.
 > Anh yêu cầu 17/12/2026: một bảng trạng thái duy nhất, mọi chỗ đọc từ đó, F5 bên nào cũng dựng lại đúng. Đổi hành vi nào thì sửa bảng này trong cùng lần đẩy. Bảng "trạng thái × sự kiện" của thông báo: docs/10 mục 24.
 
 ## 1. Nguồn trạng thái (ai quyết định cái gì)
