@@ -1,6 +1,6 @@
 import { memo, useEffect, useRef, useState, type ReactNode } from 'react';
 import { A, mmss, type BaiChep, type LuotChep } from '../nen/app';
-import { Be, Icon, LoiBe, TocDoDoc } from '../nen/chung';
+import { Be, Icon, LoiBe, TocDoDoc, TenTrangKhach } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, di, tinhNgayHoc, useChan, useDuLieu, useGiuCho } from '../nen/man';
 
@@ -38,6 +38,7 @@ function DanhSach() {
     L = bai.filter((x) => x.lv === muc);
   return (
     <>
+      <TenTrangKhach ten="Luyện gõ nhanh" />
       <TongKet bai={bai} />
       <div className="filters">
         {MUC.map(([m, t]) => (

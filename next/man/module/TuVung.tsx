@@ -1,6 +1,6 @@
 import { Fragment, useState } from 'react';
 import { A, chu, type Topic } from '../nen/app';
-import { AnhKho, Icon, TocDoDoc } from '../nen/chung';
+import { AnhKho, Icon, TocDoDoc, TenTrangKhach } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho, useLuoi } from '../nen/man';
 
@@ -39,6 +39,7 @@ function DanhSach() {
     P = A.pager('vtopics', ds, { per: luoi.per, key: loc + q, don: 'pgkChuDe' });
   return (
     <div className="stack vt">
+      <TenTrangKhach ten="Bộ sưu tập từ vựng" />
       <div className="row v-tools gap-3 items-center">
         <div className="filters" role="group" aria-label="Trình độ">
           {['all', ...CAP].map((k) => {
@@ -129,6 +130,7 @@ function MotTopic({ t }: { t: Topic }) {
   const trong = <span className="muted">–</span>;
   return (
     <div className="stack vt">
+      <TenTrangKhach ten={t.name} ve={['#/module/tu-vung', 'Bộ sưu tập từ vựng']} />
       <div className="row v-tools gap-3 items-center">
         <span className="text-14 font-semibold text-ink2">{`${t.level ? 'Trình độ ' + t.level + ' · ' : ''}Đã lưu ${n}/${t.words.length} từ vào sổ tay`}</span>
         <div className="row gap-2.5">

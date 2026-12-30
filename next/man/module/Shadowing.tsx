@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { A } from '../nen/app';
-import { CuoiBai, Icon, LocDoKho, TocDoDoc } from '../nen/chung';
+import { CuoiBai, Icon, LocDoKho, TocDoDoc, TenTrangKhach } from '../nen/chung';
 import { dangKy, di, tinhNgayHoc, useChan, useDuLieu } from '../nen/man';
 
 /* Shadowing: nghe câu mẫu, ghi âm nói theo, nghe lại. Bài: A.SHADOW; số câu "Giống rồi" cao nhất: store.shadowBest. Bản ghi chỉ ở trên máy, rời câu là xóa */
@@ -20,6 +20,7 @@ function DanhSach() {
   const [loc, setLoc] = useState('all');
   return (
     <div className="stack">
+      <TenTrangKhach ten="Shadowing" />
       <LocDoKho ds={A.SHADOW} muc={(x) => x.lv} dang={loc} doi={setLoc} />
       <div className="luoi g-other">
         {A.SHADOW.map((x, i) => {

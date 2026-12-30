@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { A } from '../nen/app';
-import { CuoiBai, Icon, KetQuaCau } from '../nen/chung';
+import { CuoiBai, Icon, KetQuaCau, TenTrangKhach } from '../nen/chung';
 import { dangKy, di, tinhNgayHoc, useChan, useDuLieu } from '../nen/man';
 
 /* Câu mẫu Writing: danh sách nhóm, xem 6 câu của nhóm, rồi ghép 4 câu bất kỳ. Dữ liệu: A.PHRASES; số câu ghép đúng cao nhất: store.phraseBest */
@@ -39,6 +39,7 @@ function DanhSach() {
   useDuLieu();
   return (
     <div className="stack">
+      <TenTrangKhach ten="Câu mẫu Writing" />
       <div className="luoi g-other">
         {A.PHRASES.map((x, i) => {
           const b = diem()[x.id];

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { A } from '../nen/app';
-import { CuoiBai, Icon, KetQuaCau, kieu, TocDoDoc } from '../nen/chung';
+import { CuoiBai, Icon, KetQuaCau, kieu, TocDoDoc, TenTrangKhach } from '../nen/chung';
 import { dangKy, di, tinhNgayHoc, useChan, useDuLieu } from '../nen/man';
 
 /* Nhìn tranh gõ từ vựng: danh sách bài, rồi 8 hình mỗi bài. Bài: A.PIC_SETS; điểm cao nhất: store.picBest */
@@ -15,6 +15,7 @@ function DanhSach() {
   useDuLieu();
   return (
     <div className="stack">
+      <TenTrangKhach ten="Nhìn tranh gõ từ vựng" />
       <div className="luoi g-other">
         {A.PIC_SETS.map((s, i) => {
           const b = diem()[s.id];

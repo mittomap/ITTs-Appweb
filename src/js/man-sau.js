@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 54a8f72e5ad596fd */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu a61e280edab103fb */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -164,6 +164,7 @@
     if (q) ds.sort((a, b) => Number(b.t.name.toLowerCase().includes(q)) - Number(a.t.name.toLowerCase().includes(q)));
     const luoi = (0, import_man2.useLuoi)(), P = import_app2.A.pager("vtopics", ds, { per: luoi.per, key: loc2 + q, don: "pgkChuDe" });
     return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "stack vt", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_chung2.TenTrangKhach, { ten: "Bộ sưu tập từ vựng" }),
       /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "row v-tools gap-3 items-center", children: [
         /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "filters", role: "group", "aria-label": "Trình độ", children: ["all", ...CAP].map((k) => {
           const n = k === "all" ? import_app2.A.VTOPICS.length : import_app2.A.VTOPICS.filter((t8) => t8.level === k).length;
@@ -234,6 +235,7 @@
     };
     const trong = /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "muted", children: "–" });
     return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "stack vt", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_chung2.TenTrangKhach, { ten: t8.name, ve: ["#/module/tu-vung", "Bộ sưu tập từ vựng"] }),
       /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "row v-tools gap-3 items-center", children: [
         /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-14 font-semibold text-ink2", children: `${t8.level ? "Trình độ " + t8.level + " · " : ""}Đã lưu ${n}/${t8.words.length} từ vào sổ tay` }),
         /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "row gap-2.5", children: [
@@ -349,6 +351,7 @@
       });
     };
     return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.TenTrangKhach, { ten: "Sổ tay từ vựng", ve: ["#/module/tu-vung", "Bộ sưu tập từ vựng"] }),
       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "v-mode flex", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "sh-seg v-seg", role: "tablist", "aria-label": "Cách xem", children: [
         ["list", "Danh sách"],
         ["cards", "Flashcard"]
@@ -557,6 +560,7 @@
     (0, import_man4.useDuLieu)();
     const [muc, setMuc] = (0, import_react3.useState)(() => sessionStorage.getItem(NHO_MUC) || "short"), giu = (0, import_man4.useGiuCho)(), bai = import_app4.A.copyTexts(), L = bai.filter((x) => x.lv === muc);
     return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_chung4.TenTrangKhach, { ten: "Luyện gõ nhanh" }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(TongKet, { bai }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "filters", children: MUC.map(([m, t8]) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
         "button",
@@ -910,6 +914,7 @@
   function DanhSach4() {
     const ve3 = (0, import_man5.useDuLieu)(), giu = (0, import_man5.useGiuCho)(), q = tim.trim().toLowerCase(), L = import_app5.A.CHEP.filter((x) => (loc === "all" || x.nhom === loc) && (!q || (x.title + " " + x.canh).toLowerCase().includes(q))), luoi = (0, import_man5.useLuoi)(), P = import_app5.A.pager("chep", L, { per: luoi.per, key: loc + q, don: "pgkBai" }), H2 = Object.entries(o("copyHist")).filter(([k]) => import_app5.A.CHEP.some((x) => "dict:" + x.id === k)), luot2 = H2.flatMap(([, h]) => h);
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_chung5.TenTrangKhach, { ten: "Nghe chép chính tả" }),
       luot2.length ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "cp-stats grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-2.5", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { children: "Bài đã chép" }),
@@ -1296,28 +1301,31 @@
   };
   function DanhSach5() {
     (0, import_man6.useDuLieu)();
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "stack", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "luoi g-other", children: import_app6.A.PIC_SETS.map((s, i) => {
-      const b = diem2()[s.id];
-      return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
-        "button",
-        {
-          className: "card pic-set",
-          "data-set": s.id,
-          onClick: () => (0, import_man6.di)(`${GOC}/${s.id}`),
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pic-row flex gap-2", children: s.words.slice(0, 4).map((w) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: w[0] }, w[1])) }),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "row", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: `Bài ${i + 1} · ${s.name}` }),
-              b != null ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "tag t-grn", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_chung6.Icon, { ve: "check", s: 12 }),
-                ` ${b}/8`
-              ] }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "tag t-gray", children: "8 từ" })
-            ] })
-          ]
-        },
-        s.id
-      );
-    }) }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "stack", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_chung6.TenTrangKhach, { ten: "Nhìn tranh gõ từ vựng" }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "luoi g-other", children: import_app6.A.PIC_SETS.map((s, i) => {
+        const b = diem2()[s.id];
+        return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
+          "button",
+          {
+            className: "card pic-set",
+            "data-set": s.id,
+            onClick: () => (0, import_man6.di)(`${GOC}/${s.id}`),
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pic-row flex gap-2", children: s.words.slice(0, 4).map((w) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: w[0] }, w[1])) }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "row", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: `Bài ${i + 1} · ${s.name}` }),
+                b != null ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "tag t-grn", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_chung6.Icon, { ve: "check", s: 12 }),
+                  ` ${b}/8`
+                ] }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "tag t-gray", children: "8 từ" })
+              ] })
+            ]
+          },
+          s.id
+        );
+      }) })
+    ] });
   }
   function LamBai2({ so: so2 }) {
     const bai = import_app6.A.PIC_SETS[so2], [cau, setCau] = (0, import_react5.useState)(0), [go, setGo] = (0, import_react5.useState)(""), [mo2, setMo] = (0, import_react5.useState)(0), [kq, setKq] = (0, import_react5.useState)([]), [ra, setRa] = (0, import_react5.useState)(null);
@@ -1475,6 +1483,7 @@
     (0, import_man7.useDuLieu)();
     const [loc2, setLoc] = (0, import_react6.useState)("all");
     return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "stack", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_chung7.TenTrangKhach, { ten: "Shadowing" }),
       /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_chung7.LocDoKho, { ds: import_app7.A.SHADOW, muc: (x) => x.lv, dang: loc2, doi: setLoc }),
       /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "luoi g-other", children: import_app7.A.SHADOW.map((x, i) => {
         if (!import_app7.A.diffOk(loc2, x.lv)) return null;
@@ -1720,29 +1729,32 @@
   });
   function DanhSach7() {
     (0, import_man8.useDuLieu)();
-    return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "stack", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "luoi g-other", children: import_app8.A.PHRASES.map((x, i) => {
-      const b = diem4()[x.id];
-      return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(
-        "button",
-        {
-          className: "card ph-set",
-          "data-go": `${GOC3}/${x.id}`,
-          onClick: () => (0, import_man8.di)(`${GOC3}/${x.id}`),
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "row", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "tag t-gray", children: x.use }),
-              b != null ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "tag t-grn", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_chung8.Icon, { ve: "check", s: 12 }),
-                ` Ghép đúng ${b}/4`
-              ] }) : /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "tag t-gray", children: "6 câu" })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("b", { children: `Nhóm ${i + 1} · ${x.name}` }),
-            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("small", { className: "muted", children: x.p[0][0] })
-          ]
-        },
-        x.id
-      );
-    }) }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "stack", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_chung8.TenTrangKhach, { ten: "Câu mẫu Writing" }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "luoi g-other", children: import_app8.A.PHRASES.map((x, i) => {
+        const b = diem4()[x.id];
+        return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(
+          "button",
+          {
+            className: "card ph-set",
+            "data-go": `${GOC3}/${x.id}`,
+            onClick: () => (0, import_man8.di)(`${GOC3}/${x.id}`),
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "row", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "tag t-gray", children: x.use }),
+                b != null ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "tag t-grn", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_chung8.Icon, { ve: "check", s: 12 }),
+                  ` Ghép đúng ${b}/4`
+                ] }) : /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "tag t-gray", children: "6 câu" })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("b", { children: `Nhóm ${i + 1} · ${x.name}` }),
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("small", { className: "muted", children: x.p[0][0] })
+            ]
+          },
+          x.id
+        );
+      }) })
+    ] });
   }
   function MotNhom({ so: so2 }) {
     const nhom2 = import_app8.A.PHRASES[so2], [de, setDe] = (0, import_react7.useState)(null), [luot2, setLuot] = (0, import_react7.useState)(0);

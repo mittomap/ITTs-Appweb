@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { A, type ChuTu } from '../nen/app';
-import { AnhKho, Be, Icon, kieu, TocDoDoc } from '../nen/chung';
+import { AnhKho, Be, Icon, kieu, TocDoDoc, TenTrangKhach } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
 
@@ -58,6 +58,7 @@ function SoTayTu() {
   };
   return (
     <>
+      <TenTrangKhach ten="Sổ tay từ vựng" ve={['#/module/tu-vung', 'Bộ sưu tập từ vựng']} />
       <div className="v-mode flex">
         <div className="sh-seg v-seg" role="tablist" aria-label="Cách xem">
           {[
