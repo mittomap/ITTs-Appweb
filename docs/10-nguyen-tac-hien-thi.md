@@ -53,11 +53,11 @@ Xem thêm mục 13 (nút nổi, thanh trên cùng). Theo [09](09-quy-trinh-audit
 
 ## 7. Khối đầu trang: gọn, không phí chỗ
 Ghi ngày 16/12/2026 theo yêu cầu của anh (khối đầu trang Luyện tập cao 229px, nhãn "Luyện tập" lặp tên trang, 2 đoạn mô tả, bé cam nằm tít bên phải, nửa thẻ trống).
-- **Một thành phần dùng chung:** `A.pageHead({ title, sub, eyebrow, mood, lead, aside, tour })` trong `src/js/util.js`, CSS `.ph` trong `src/css/app.css`. Trang mới cần khối đầu trang thì dùng nó, không tự làm kiểu riêng.
+- **Một thành phần dùng chung:** `A.pageHead({ title, sub, eyebrow, lead, aside, tour })` trong `src/js/util.js`, CSS `.ph` trong `src/css/app.css`. Trang mới cần khối đầu trang thì dùng nó, không tự làm kiểu riêng.
 - **1 tiêu đề, tối đa 1 dòng mô tả** (trên máy tính). Điện thoại được xuống 2–3 dòng. **Không ép gọn máy móc:** thông tin học viên cần biết trước khi bấm (luật thi như bài nghe chỉ phát 1 lần, cách bật bấm giờ) được giữ, thêm 1 dòng ghi chú `.ph-note` nếu cần. Trang trống thì nói rõ vì sao và làm gì tiếp (ví dụ Đăng ký thi chưa có hồ sơ giải thích các bước).
 - **Không có nhãn nhỏ lặp tên trang** (tên trang đã ở thanh trên cùng và menu). Nhãn nhỏ chỉ dùng khi thêm thông tin mới, ví dụ "Khóa VSTEP B1" ở Sổ câu sai, "Module · Shadowing" ở trang module con.
 - **Hướng dẫn phụ không dồn vào đầu trang:** đặt ở đúng chỗ dùng (nhãn và chú thích của nút, mẹo lần đầu, tour, trợ lý bé). Ví dụ cách bật bấm giờ ở Luyện tập nằm ở ô Bộ đếm trên từng thẻ đề, mẹo lần đầu và bước tour "Có bấm giờ hay không".
-- **Bé nhỏ bên trái** (52px máy tính, ẩn trên điện thoại), không đặt bé to ở góc phải làm trống nửa thẻ. Nút chính của trang (nếu có) nằm bên phải, điện thoại thì xuống hàng riêng.
+- **Không kèm hình bé** (anh 30/12/2026, bỏ lần lượt ở Lộ trình, Bộ sưu tập từ vựng rồi mọi trang): góc màn đã có bé nổi. Bên trái chỉ đặt thứ có nghĩa: vòng %, ảnh chủ đề. Khối mở đầu lớn `.hz` vẫn có bé. Nút chính của trang (nếu có) nằm bên phải, điện thoại thì xuống hàng riêng.
 - **Chiều cao tối đa:** 110px trên máy tính (1280), 160px trên điện thoại (390, khi có nút chính thì nút xuống hàng riêng). `scripts/smoke-test.js` kiểm mọi trang có `.ph`, và bắt buộc Luyện tập, Thi thử, Module khác, Đăng ký thi dùng `.ph`.
 - **Đang dùng `.ph`:** Luyện tập, Thi thử, Lộ trình (khi chưa đặt ngày thi), Module khác và các trang module con (Nhìn tranh, Shadowing, Câu mẫu, Luyện gõ, Nghe chép, Sổ tay từ vựng), Đăng ký thi, Sổ câu sai (khóa, Luyện tập, Thi thử).
 - **Khối đầu trang riêng vì có chức năng** (giữ kiểu riêng nhưng đã bớt đệm, bớt chữ): Trang chủ (lời chào, nút học tiếp, chọn bạn đồng hành; điện thoại 2 nút nằm một hàng, ô chọn bé gọn một dòng), trang một khóa (bỏ câu "Mỗi bài gồm 5 phần..." và hàng 4 nhãn kỹ năng vì đã có ở từng bài học), Danh hiệu (điện thoại không còn xếp giữa), Hỏi Mentor (đầu trang có ô gói Mentor).
@@ -812,3 +812,9 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Một màn một việc: Tư vấn trả lời "học thế nào, bao nhiêu tháng, app bao nhiêu tiền"; Mentor, Giáo viên 1-1 chọn ở Học phí.
 - Phần đọc thêm (thẻ Chi tiết) được cuộn, nút chính vẫn đứng yên trên điện thoại.
 - Kiểm: `node scripts/mot-khung-test.js`.
+
+## 72. Ô đang chọn: nền đỏ, chữ trắng, không nền đen (30/12/2026, anh: "các nút active là màu đỏ chữ trắng")
+
+- Hàng nút chọn (`.seg`: số phút, ngày học ở Lộ trình, Màu nhấn ở Hồ sơ, mức hiểu bài ở Cổng Mentor), hàng phần đề (`.mk-tabs`), các bước dùng thử (`.try-c`): ô đang chọn nền `var(--ac)`, chữ trắng. `--ac` theo màu bé (Bé Dâu là đỏ, Bé Cam là cam, Bé Đào là hồng đậm), đã tính sẵn để chữ trắng đọc rõ. Không dùng `var(--ink)` cho ô đang chọn.
+- Dải chuyển mục nền nhạt chữ đỏ (`.sh-seg`, `.filters`, menu trái) giữ như cũ.
+- Trang Lộ trình đến ngày thi và thẻ của trang này ở Trang chủ không kèm hình bé, như mọi khối đầu trang gọn (mục 7). Chỉ giữ ở màn khóa (chưa có gói) và lời của Nhà tiên tri, chỗ bé nói.
