@@ -22,6 +22,9 @@ let fail = 0; const check = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') +
       st.ownedCourses = A.pathOf(ex); A.setFocus(ex); A.startAdopt(ex, cid); st.profile.examDate = A.dayKey(new Date(Date.now() + 150 * 864e5)); A.store.save();
       return { cid, my: A.myCourse(), goal: A.targetField(ex).val, legs: A.goalLegs(ex).L.map((x) => x.id) }; }, [ex, goal, now, hpd]);
     let r = await mua('VSTEP', 'B1', 'A2', 1);
+    /* Tư vấn, Lộ trình tính nhanh: đếm số lần dựng lại danh sách gói chứ không đo giây, máy bận hay rảnh đều ra một số (30/12/2026: từng dựng lại hơn 16.000 lần, trang Tư vấn của người học VSTEP đứng hơn 2 giây) */
+    const lan = await p.evaluate(async () => { const A = App, goc = A.account, D = []; let n = 0; A.account = function () { n++; return goc.apply(this, arguments); }; for (const h of ['#/chon-lo-trinh/vstep', '#/', '#/lo-trinh']) { n = 0; location.hash = h; await new Promise((x) => setTimeout(x, 1500)); D.push([h, n]); } A.account = goc; return D; });
+    check(lan.every((x) => x[1] > 0 && x[1] < 3000), 'mở Tư vấn, Trang chủ, Lộ trình: không tính lại quyền học hàng nghìn lần', lan); if (process.env.BANG) console.log('     số lần dựng danh sách gói', JSON.stringify(lan));
     check(r.my === 'vstep-b1' && r.goal === 'B1' && r.legs.join() === 'vstep-b1', 'mua để đạt B1 từ A2: học chặng A2-B1, mục tiêu vẫn là B1', r);
     r = await mua('VSTEP', 'B2', 'A1', 1); check(r.my === 'vstep-a2' && r.legs[0] === 'vstep-a2' && r.goal === 'B2', 'mất gốc muốn B2: bắt đầu từ chặng A1-A2', r);
     r = await mua('VSTEP', 'B2', 'B1', 1); check(r.my === 'vstep-b2' && r.legs.join() === 'vstep-b2', 'đã có B1 muốn B2: không bắt học lại từ A2', r);

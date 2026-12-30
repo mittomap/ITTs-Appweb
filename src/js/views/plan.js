@@ -82,7 +82,8 @@
   const deCan = () => { const c = examOn(), G = A.GOAL || {}, ex = c ? c.exam : 'VSTEP'; if ((G.noMock || []).includes(ex)) return 0; const g = A.targetField(ex).val, n = g === 'B1' ? +G.mocksB1 : g === 'B2' ? +G.mocksB2 : +G.mocksOther, D = A.MOCKS.filter((T) => A.examOf(T) === ex && !T.secs), open = D.filter((T) => !tested(T.id) && (ex !== 'VSTEP' || A.guestCan('m', T.id))).length, left = Math.max(0, (isFinite(n) ? n : 3) - D.filter((T) => tested(T.id)).length); return ex === 'VSTEP' ? Math.min(open, left) : left; };
   /* Chia việc từ ngày start đến trước ngày thi. skip: các việc coi như đã xong (việc hôm nay khi xem các ngày sau). */
   /* opt: { mins, exam } để thử số phút, ngày thi khác mà không đổi lộ trình đã lưu */
-  function project(start, skip, opt) {
+  const project = (start, skip, opt) => A.nhoQuyen(() => xepLich(start, skip, opt));
+  function xepLich(start, skip, opt) {
     opt = opt || {};
     const pl = P(), exam = opt.exam ? new Date(opt.exam) : parse(prof().examDate), { days, rest } = A.goalStudy(Math.round((exam - start) / 864e5), pl.wd, start); /* cùng cách đếm ngày với Tư vấn (goal-calc.js) */
     const cap = Math.max(20, opt.mins || minsOf(pl));
@@ -133,7 +134,8 @@
   A.planSig = (ex) => { try { const c = examOn(), pl = P(), d = prof().examDate || ''; if (!c || !ex || c.exam !== ex || (A.auth && A.auth.guest)) return null; return { k: [A.today(), d, +pl.mins || 0, A.targetField(ex).val].join('|'), hpd: +pl.mins > 0 ? pl.mins / 60 : 0, date: d > A.today() ? d : '' }; } catch (e) { return null; } };
   const examOn = () => A.findCourse(A.myCourse() || '');
   /* Số liệu thật của học viên đang học, đưa vào goalCalc (ans.mine) để Tư vấn và Lộ trình tính cùng một đề bài */
-  A.goalMine = (ans) => { try { const c = examOn(); if (!c || !ans || (A.auth && A.auth.guest)) return null; const pl = P(), de = A.MOCKS.filter((T) => A.examOf(T) === ans.exam && !T.secs && tested(T.id)).length /* đề thi thử đã làm */; if (c.exam !== ans.exam) return { rate: pf(), de, wd: pl.wd.slice(), dpw: pl.wd.length || 6 }; /* hỏi kỳ thi khác: vẫn là người này, nên giữ nhịp học, số ngày học */ const r = { rate: pf(), de, wd: pl.wd.slice(), dpw: pl.wd.length || 6, goal: A.targetField(c.exam).val, legs: legs() };
+  A.goalMine = (ans) => { const r = A.nhoQuyen((nho) => { const k = 'mine ' + ((ans || {}).exam || ''); if (!nho.has(k)) nho.set(k, soLieu(ans)); return nho.get(k); }); return r && Object.assign({}, r); }; /* chỉ phụ thuộc kỳ thi đang hỏi: Tư vấn thử hơn chục phương án một lượt thì tính một lần */
+  const soLieu = (ans) => { try { const c = examOn(); if (!c || !ans || (A.auth && A.auth.guest)) return null; const pl = P(), de = A.MOCKS.filter((T) => A.examOf(T) === ans.exam && !T.secs && tested(T.id)).length /* đề thi thử đã làm */; if (c.exam !== ans.exam) return { rate: pf(), de, wd: pl.wd.slice(), dpw: pl.wd.length || 6 }; /* hỏi kỳ thi khác: vẫn là người này, nên giữ nhịp học, số ngày học */ const r = { rate: pf(), de, wd: pl.wd.slice(), dpw: pl.wd.length || 6, goal: A.targetField(c.exam).val, legs: legs() };
     if (!soonN() && MS().every((s) => A.sessionOpen(A.courseOfSession(s.id), s.id))) { const q = project(parse(A.today()), null, { exam: addD(parse(A.today()), 30), sum: 1 }); r.sesH = q.sesM / 60; r.mockH = (q.need - q.sesM) / 60; }
     return r; } catch (e) { return null; } };
   /* Khả năng đạt ở Tư vấn cho đúng mục tiêu VSTEP đang học: đúng số của Nhà tiên tri ở Trang chủ, tính lại phần thời gian theo giờ học, ngày thi đang chọn. Bài học còn chưa đủ giờ thì chưa đoán, như Trang chủ */
@@ -248,5 +250,5 @@
   }
   /* D: những gì học viên chọn ở Cài đặt lộ trình mà chưa bấm Lưu; chỉ ghi khi bấm nút */
   const luu = (D) => { const pl = P(); if (D.mins) pl.mins = D.mins; if (D.wd) pl.wd = D.wd; Object.keys(D).filter((k) => /^(examDate|target)/.test(k)).forEach((k) => A.setProfile(k, D[k])); store.save(); };
-  A.loTrinh = { P, viec: todayTasks, xong: isDone, lo, chuaKip, tienTri, danhDau, tongQuan, luu, phut: () => minsOf(P()), mucPhut: MINS, hanTuVan: askDate, tenThi, DOW, parse, ngan: short, dayDu: full, gio: hm };
+  A.loTrinh = { P, viec: todayTasks, xong: isDone, lo, chuaKip, tienTri, danhDau, tongQuan: () => A.nhoQuyen(tongQuan), luu, phut: () => minsOf(P()), mucPhut: MINS, hanTuVan: askDate, tenThi, DOW, parse, ngan: short, dayDu: full, gio: hm };
 })(window.App);
