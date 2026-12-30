@@ -24,9 +24,9 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | `#/module` | `more` | `next/man/module/ModuleKhac.tsx` (React); mục con ở menu trái: `tachMod` trong `app.js`, ô `MODULES.<mã>.menu` |
 | `#/module/tu-vung[/<topic>\|/so-tay]` | `vocab`, `vocabMine` | `next/man/module/TuVung.tsx`, `SoTayTu.tsx`; gom từ: `views/tools.js` |
 | `#/module/nghe-chep[/<bài>]` | `chep` | `next/man/module/NgheChep.tsx`; bài: `A.CHEP` |
-| `#/module/luyen-go[/<bài>]` (tạm khóa) | `write` | `next/man/module/LuyenGo.tsx`; kho bài `A.copyTexts`: `views/tools.js` |
-| `#/module/nhin-tranh[/<bộ>]` (tạm khóa) | `pic` | `next/man/module/NhinTranh.tsx`; `views/modules.js` (`A.PIC_SETS`, `A.MODULES`, `A.MODULE_PRICE`) |
-| `#/module/shadowing[/<mã>]`, `/cau-mau[/<mã>]` (tạm khóa: `MODULES.<mã>.tam`, `A.modBan`) | `shadow`, `phrases` | `next/man/module/Shadowing.tsx`, `CauMau.tsx`; nội dung: `views/modules2.js` |
+| `#/module/luyen-go[/<bài>]` | `write` | `next/man/module/LuyenGo.tsx`; kho bài `A.copyTexts`: `views/tools.js` |
+| `#/module/nhin-tranh[/<bộ>]` | `pic` | `next/man/module/NhinTranh.tsx`; `views/modules.js` (`A.PIC_SETS`, `A.MODULES`, `A.modDs`, `A.modSo`). Module mở hết cho mọi người, không khóa, không bán (30/12/2026) |
+| `#/module/shadowing[/<mã>]`, `/cau-mau[/<mã>]` | `shadow`, `phrases` | `next/man/module/Shadowing.tsx`, `CauMau.tsx`; nội dung: `views/modules2.js` |
 
 ## Lõi của luồng
 
@@ -51,7 +51,7 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | Loại phần `qt` (đánh số ở `views/mock-a2.js`, vẽ ở `TheQT` trong `next/man/thi-thu/ThiNhieuPhan.tsx`) | Dạng câu khác trong Thi thử APTIS. Chấm từng phần: docs/02 mục 5d, hàm `A.qt.points`, `A.resPts`, `A.setPts`; kiểm `scripts/cham-diem-test.js` |
 | `rl.js` | Bài Đọc / Nghe dùng chung (đoạn liên quan, đánh dấu, `soi` biết câu đang đọc, đo `--rl-top`, `--ghim`) |
 | `ThanhGhim` (`next/man/nen/thanh-ghim.tsx`) | Thanh phần thi, số câu đứng yên ở Thi thử, Luyện tập; docs/10 mục 26, 42; kiểm `scripts/ghim-test.js` |
-| `KhungDe` (`next/man/nen/khung-de.tsx`), class `kd-` ở `app.css` | Khung màn làm đề Thi thử, Luyện tập: cột trái `CotThi`, `CotLuyen`, chân thẻ `ChanDe`, bảng nghe `BangNghe`, bảng nói `BangNoi`, ô viết `OViet`; docs/10 mục 69; kiểm `scripts/khung-de-test.js` |
+| `KhungDe` (`next/man/nen/khung-de.tsx`), class `kd-` ở `app.css` | Khung màn làm đề Thi thử, Luyện tập: cột trái `CotThi`, `CotLuyen`, chân thẻ `ChanDe`, bảng nghe `BangNghe`, bảng nói `BangNoi`, ô viết `OViet`; docs/10 mục 70; kiểm `scripts/khung-de-test.js` |
 | `cuon.js` | Khung cuộn, cột đứng yên cao hơn màn hình: dấu báo còn chữ, giữ chỗ đang đọc (dùng chung app, admin) |
 | `pace.js`, `timing.js`, `examclock.js` | Đo nhịp học, nhận xét thời gian, đồng hồ thi chống gian lận |
 | `sessionsload.js` | Tải sau các gói `dist/hoc`, `sau`, `de`, `bai-<khóa>` (docs/03 mục 3) |

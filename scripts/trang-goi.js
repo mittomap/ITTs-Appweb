@@ -33,5 +33,5 @@ let mt = R('admin.html').replace('src/admin/flag.js', 'src/admin/flag-mentor.js'
 mt = cat(mt, /<script src="dist\/app-/, [tag('hv'), tag('hoc'), tag('sau'), tag('react')]);
 mt = cat(mt, /<script src="src\/admin\/(?!flag|guard)/, [tag('admin')]);
 /* Màn chờ ở chính giữa màn hình, như next/thanh-phan/AppQuanTri.tsx (CHO) */
-mt = mt.replace('<div id="admin">', '<div id="admin"><p style="position:fixed;inset:0;margin:auto;height:fit-content;padding:0 24px;text-align:center;font:600 17px/1.5 Lexend,system-ui,sans-serif;color:#5B6472" role="status">Đang mở Cổng Mentor…</p>');
+mt = mt.replace('<div id="admin">', '<div id="admin"><p style="position:fixed;inset:0;margin:auto;height:fit-content;padding:0 24px;text-align:center;font:600 17px/1.5 Plus Jakarta Sans,system-ui,sans-serif;color:#5B6472" role="status">Đang mở Cổng Mentor…</p>');
 fs.writeFileSync(path.join(GOC, 'mentor.html'), mt);

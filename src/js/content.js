@@ -152,9 +152,11 @@
     if (k === 'UPSELL' || k === 'EARLY' || k === 'AFI' || k === 'HOMEWORK' || k === 'CONSULT' || k === 'GOAL' || k === 'MENTOR_ROOM' || k === 'DISPLAY' || k === 'UI_TEXT' || k === 'COURSE_MAP' || k === 'PAYMENT') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = def[r]; });
     /* 24/12/2026: dòng giải thích trong popup nút chữ i của từng module; bản đã lưu trước đó chưa có thì lấy mặc định */
     if (k === 'MODULES' && isO(v) && isO(def)) Object.keys(def).forEach((r) => { if (!isO(v[r])) return; if (v[r].tips == null && isA(def[r].tips)) v[r].tips = clone(def[r].tips);
-      /* 28/12/2026: thêm công tắc Tạm khóa; Nghe chép, Bộ sưu tập từ vựng đổi sang nội dung OLMS nên câu giới thiệu cũ (bản lưu chưa có công tắc) lấy bản mới */
+      /* Bản lưu trước 28/12/2026 (chưa có công tắc Tạm khóa): câu giới thiệu Nghe chép, Bộ sưu tập từ vựng là của nội dung demo cũ, lấy bản mới. Công tắc đó bỏ từ 30/12/2026; bản trước 28/12 thì cả ô menu cũng chưa có */
+      if (v[r].tam == null && v[r].menu == null && (r === 'vocab' || r === 'dict')) { v[r].desc = def[r].desc; v[r].tips = clone(def[r].tips); }
+      const mauCu = { vocab: '#C2410C', type: '#1D4ED8', dict: '#9333EA', pic: '#0F766E', shadow: '#BE185D', phrase: '#4338CA' }[r]; if (mauCu && String(v[r].color).toUpperCase() === mauCu) { v[r].color = def[r].color; v[r].tint = def[r].tint; } /* 30/12/2026: màu module không trùng màu menu; màu tự chọn trong admin thì giữ */
       if (v[r].menu == null) v[r].menu = !!def[r].menu; /* 29/12/2026: mục con ở menu trái */
-      if (v[r].tam == null) { v[r].tam = !!def[r].tam; if (r === 'vocab' || r === 'dict') { v[r].desc = def[r].desc; v[r].tips = clone(def[r].tips); } } });
+      delete v[r].tam; });
     /* 28/12/2026: bộ topic tự soạn cũ (demo) đã bỏ: bản lưu còn giữ nguyên bộ đó thì lấy bộ OLMS */
     if (k === 'VTOPICS' && isA(v) && v.length && !v.some((t) => t && t.src === 'olms') && v.some((t) => t && t.id === 'job')) return clone(A.VTOPICS || []);
     /* Trợ lý bé: câu, chữ, cách hỏi thêm sau thì tự có trong bản đã lưu (câu gốc không muốn dùng thì tắt, không xóa) */

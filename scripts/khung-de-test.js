@@ -1,4 +1,4 @@
-/* Khung màn làm đề Thi thử, Luyện tập (next/man/nen/khung-de.tsx; anh duyệt 30/12/2026; docs/10 mục 69).
+/* Khung màn làm đề Thi thử, Luyện tập (next/man/nen/khung-de.tsx; anh duyệt 30/12/2026; docs/10 mục 70).
    Ca mẫu: 5 kỹ năng, 2 kỳ thi, làm bài và sau khi nộp, 4 cỡ màn hình. Soi: cột trái đúng số phần và chỉ có trên máy tính; bảng nghe đổi theo câu đang đọc;
    chân thẻ luôn trong màn; Quay lại, Phần tiếp tới đúng phần; cuộn hết thì câu cuối sáng; hai mép thẳng nhau; đang thi không có bé nổi.
    Chạy: python3 scripts/may-chu.py & node scripts/khung-de-test.js (~40 giây; smoke-test.js tự gọi). */
