@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu f1b82eb2c070fd36 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 54a8f72e5ad596fd */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3743,14 +3743,14 @@
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h2", { children: "Đi nhanh tới" }),
         /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "qtr-quick grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4.5 mt-3 [&_h3]:text-[13.5px] [&_h3]:text-mute", children: [
           /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("h3", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("h3", { style: mau("dash"), children: [
               /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_html8.Html, { h: Qt.IC.edit }),
               " Việc hay gặp"
             ] }),
             Qt.VIEC().map((v, iK) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("a", { href: v[1], children: v[0] }, iK))
           ] }),
           Qt.SECTIONS.slice(1, -1).filter((g) => !g.hidden).map((g, iK) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("h3", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("h3", { style: mau(g.ic), children: [
               /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_html8.Html, { h: Qt.IC[g.ic] }),
               " ",
               g.g

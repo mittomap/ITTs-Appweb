@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu f1b82eb2c070fd36 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 54a8f72e5ad596fd */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -184,7 +184,7 @@
               onChange: (e) => setTim(timNho = e.target.value)
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("a", { className: "btn b-o", href: "#/module/tu-vung/so-tay", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("a", { className: "btn b-o btn-sm", href: "#/module/tu-vung/so-tay", children: [
             /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_chung2.Icon, { ve: "cards", s: 16 }),
             " Sổ tay của tôi" + (luu ? ` (${luu})` : "")
           ] })
@@ -238,7 +238,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-14 font-semibold text-ink2", children: `${t8.level ? "Trình độ " + t8.level + " · " : ""}Đã lưu ${n}/${t8.words.length} từ vào sổ tay` }),
         /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "row gap-2.5", children: [
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_chung2.TocDoDoc, {}),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("a", { className: "btn b-o", href: "#/module/tu-vung/so-tay", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("a", { className: "btn b-o btn-sm", href: "#/module/tu-vung/so-tay", children: [
             /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_chung2.Icon, { ve: "cards", s: 16 }),
             " Sổ tay của tôi"
           ] })
