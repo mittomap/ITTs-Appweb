@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 30/12/2026
 
+- [app][web] **Bỏ Sổ tay hướng dẫn bằng ảnh** (anh yêu cầu): xóa mã, ảnh, mục admin, bộ chụp; link cũ về Trang chủ; cách dùng từng trang chuyển sang trợ lý bé trả lời. docs/02 mục Sổ tay hướng dẫn bằng ảnh.
 - [app] **Trang Học viên trong admin** (Team academic duyệt): tìm tài khoản, xem gói và hạn, cấp, thu hồi, tạm khóa, mở thẳng từ Quản trị web. Database lên phiên bản 20. docs/02 mục cuối, bài kiểm `scripts/hoc-vien-test.js`.
 - [app] **Khung mới cho màn làm đề Thi thử, Luyện tập** (anh duyệt bản mẫu): cột trái, thẻ hai cột, một bảng nghe chung, chân thẻ đứng yên; thanh số câu đứng yên khi cuộn. File nghe treo 12 giây thì trả lại lượt nghe. docs/10 mục 70, bài kiểm mới `khung-de-test.js`, `ghim-test.js`.
 - [app][web] **Bỏ thẻ chờ "Lộ trình của bạn hiện ở đây" cạnh form tư vấn** (Team academic yêu cầu): chưa chọn đủ thì form rộng cả khung, câu hỏi chia hai cột. docs/02 mục Bảng ba tốc độ.

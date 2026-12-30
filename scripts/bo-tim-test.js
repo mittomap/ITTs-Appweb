@@ -7,7 +7,7 @@ const CU = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'admin-dr
   const kq = await p.evaluate((CU) => {
     const A = window.App, c = (x) => JSON.parse(JSON.stringify(x)), TIM = /(?<!trái )(?<![\wÀ-ỹ])tim(?![\wÀ-ỹ])|(?<![\wÀ-ỹ])XP(?![\wÀ-ỹ])|kinh nghiệm \(XP\)|điểm kinh nghiệm/i, sai = [], ok = (x, t) => { if (!x) sai.push(t); };
     const soi = (k, v, o) => { if (typeof v === 'string') { if (TIM.test(v)) sai.push(o + ' ' + k + ': ' + v.slice(0, 120)); } else if (v && typeof v === 'object') Object.keys(v).forEach((r) => { if (['hearts', 'lowHeart', 'cry', 'ptLost', 'lsHeart', 'lsHeartT', 'lsHeartFull', 'xp', 'dailyGoal', 'goalOptions'].includes(r)) sai.push(o + ' ' + k + ' còn ô ' + r); soi(k + '.' + r, v[r], o); }); };
-    const K = ['RULES', 'UI_TEXT', 'BUDDIES', 'BUBBLES', 'TOUR', 'HINTS', 'ADMIN_TOUR', 'ADMIN_GUIDES', 'GUIDEBOOK', 'ASSIST'].filter((k) => A[k]);
+    const K = ['RULES', 'UI_TEXT', 'BUDDIES', 'BUBBLES', 'TOUR', 'HINTS', 'ADMIN_TOUR', 'ADMIN_GUIDES', 'ASSIST'].filter((k) => A[k]);
     K.forEach((k) => { soi(k, A[k], 'gốc'); if (CU[k]) soi(k, A.contentFill(k, c(CU[k]), undefined, 0), 'nháp 15/12'); });
     /* Nháp ngay trước hôm bỏ tim */
     const D = {}; K.forEach((k) => { D[k] = c(A[k]); });
@@ -15,12 +15,9 @@ const CU = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'admin-dr
     D.UI_TEXT.ptLost = 'Mất 1 tim.'; D.BUDDIES.cam.lines.cry = ['Hết sạch tim rồi!']; D.BUBBLES.cam.lowHeart = ['Còn 1 tim thôi!']; D.BUDDIES.cam.lines.ok.push('Câu anh tự viết, ôi trái tim');
     D.TOUR.find((x) => x.at === 'lesson-prog').text += ' Mỗi lần sai mất 1 tim.'; D.HINTS.push({ id: 'kind:rieng', name: 'Riêng', text: 'Câu anh tự viết. Sai thì mất 1 tim.', on: true });
     if (D.ADMIN_TOUR) D.ADMIN_TOUR.push({ page: 'rules', at: 'custom', sel: '.qtr-f:has([data-p=\'RULES:["hearts"]\'])', title: 'Số tim', text: 'Số lần được sai trong một phần trước khi phải làm lại.', on: true });
-    const so = (G) => G && G.find((x) => x.id === 'hoc-mot-buoi'), qt = D.GUIDEBOOK && D.GUIDEBOOK.find((x) => x.id === 'quy-tac-hoc');
-    if (D.GUIDEBOOK) { so(D.GUIDEBOOK).items.find((x) => x[2] === 'css:.qtop')[0] = 'Tim và combo'; qt.items.splice(1, 0, ['Số tim', 'Số lần được sai trong một phần.', 'css:.qtr-f:has([data-p=\'RULES:["hearts"]\'])']); }
     if (D.ASSIST) { D.ASSIST.faq.push({ id: 'het-tim', q: 'Hết tim thì sao?', a: '{tim} tim' }); D.ASSIST.pages.buoi = 'het-tim, mo-buoi'; }
     const R = {}; K.forEach((k) => { R[k] = A.contentFill(k, D[k], undefined, 1); soi(k, R[k], 'nháp mới'); });
     ok(R.BUDDIES.cam.lines.ok.includes('Câu anh tự viết, ôi trái tim'), 'mất câu tự viết của bé'); ok(R.HINTS.find((x) => x.id === 'kind:rieng').text === 'Câu anh tự viết.', 'mất phần câu tự viết ở lời nhắc');
-    if (R.GUIDEBOOK) ok(so(R.GUIDEBOOK).items.some((x) => x[0] === 'Combo') && R.GUIDEBOOK.every((x) => x.items.every((y) => y.length === 3)) && R.GUIDEBOOK.find((x) => x.id === 'quy-tac-hoc').items.length === qt.items.length - 1, 'dòng Sổ tay về tim');
     if (R.ASSIST) ok(R.ASSIST.pages.buoi === 'hd-so-cau-sai, mo-buoi', 'gợi ý trợ lý còn trỏ câu đã bỏ');
     K.forEach((k) => { const g = c(A[k]), f = A.contentFill(k, c(A[k]), undefined, 1); ok(JSON.stringify(f) === JSON.stringify(A.contentFill(k, f, undefined, 1)) && (!Array.isArray(g) || f.length >= g.length), k + ': mở lại bản gốc bị đổi'); });
     ok(R.UI_TEXT.rsBody === A.UI_TEXT.rsBody && R.TOUR.find((x) => x.at === 'stats').title === A.TOUR.find((x) => x.at === 'stats').title && R.BUBBLES.dau.profile.length === A.BUBBLES.dau.profile.length, 'câu có XP chưa đổi về câu mới');

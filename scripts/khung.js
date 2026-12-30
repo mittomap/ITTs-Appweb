@@ -3,8 +3,7 @@
      node scripts/khung.js            dựng lại đủ trang html cho bản dist/ đang có (vài giây, không cần cài gì). Vừa kéo repo về, chưa build thì chạy lệnh này trước khi mở app, chạy bài kiểm
      node scripts/khung.js --neu-cu   chỉ dựng khi chưa có hoặc cũ hơn version.json (may-chu.py, bộ kiểm, repo web gọi)
      node scripts/khung.js <V>        chỉ dựng dev.html, admin.html (build.sh gọi đầu tiên)
-   Thứ tự nạp mã: src/thu-tu-ma.json. dev.html chạy thẳng mã nguồn; admin.html: trang quản trị; index.html, mentor.html do trang-goi.js dựng từ hai trang này; trang con, 404.html: trang-tinh.js;
-   huong-dan/index.html: guidebook/in.js. */
+   Thứ tự nạp mã: src/thu-tu-ma.json. dev.html chạy thẳng mã nguồn; admin.html: trang quản trị; index.html, mentor.html do trang-goi.js dựng từ hai trang này; trang con, 404.html: trang-tinh.js. */
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..');
 const THU_TU = JSON.parse(fs.readFileSync(path.join(R, 'src/thu-tu-ma.json'), 'utf8'));
 const the = (V) => (f) => `<script src="${f}?v=${V}"></script>`;
@@ -75,9 +74,9 @@ if (require.main === module) {
     /* Bài đã chuyển hẳn vào database thì dist/ không còn trong git: phải build */
     if (!fs.existsSync(path.join(R, `dist/hv-${V}.js`))) { console.error(`Chưa có gói dist/hv-${V}.js, chạy ./scripts/build.sh`); process.exit(1); }
     const chay = (f, ...a) => require('child_process').execFileSync(process.execPath, [path.join(__dirname, f), ...a], { cwd: R, stdio: 'inherit' });
-    chay('trang-goi.js', V); chay('trang-tinh.js'); chay('guidebook/in.js');
+    chay('trang-goi.js', V); chay('trang-tinh.js');
     /* Trang đã bỏ khỏi app còn nằm lại trong máy: gỡ (chỉ file do trang-tinh.js sinh, không nằm trong git) */
-    let ls = ''; try { ls = require('child_process').execFileSync('git', ['ls-files', '-oi', '--exclude-standard', '--', '*/index.html', ':!next', ':!node_modules', ':!huong-dan'], { cwd: R, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { /* không có git */ }
+    let ls = ''; try { ls = require('child_process').execFileSync('git', ['ls-files', '-oi', '--exclude-standard', '--', '*/index.html', ':!next', ':!node_modules'], { cwd: R, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { /* không có git */ }
     const con = new Set(JSON.parse(fs.readFileSync(path.join(R, 'dist/trang-tinh.json'), 'utf8')));
     ls.split('\n').filter((f) => f && !con.has(f) && fs.readFileSync(path.join(R, f), 'utf8').includes('ITTS_GOC')).forEach((f) => fs.unlinkSync(path.join(R, f)));
   }

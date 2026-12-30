@@ -114,7 +114,7 @@ Lập 22/12/2026 sau lần sót popup Mua thêm còn nút 1/3/6/12 tháng. Đổ
 | 15 | Mentor mua ở trang riêng | `next/man/hoi-mentor/The.tsx` | không nhắc Trọn bộ |
 | 16 | Tài trợ thành viên | `next/man/tai-tro/`, `afi.js` (gói `mo:N`); dòng "voucher không áp dụng" và dòng nhắc chọn khóa (`A.afiNote`, `A.afiPickNote`) ở `goal.js`, `pages.js`, `checkout.js` | theo gói tháng; kỳ thi ngoài voucher giữ nguyên học phí |
 | 17 | Admin | `src/admin/admin.js` nhóm Trang chọn lộ trình › Bán theo tháng, Early bird, Được tư vấn trước, Đơn chuyển khoản | ô mới đủ nhãn |
-| 18 | Tour, Sổ tay | `settings.js` `A.TOUR` (courses), `data/guidebook.js` (khoa-hoc, thanh-toan) | chữ theo tên mới |
+| 18 | Tour | `settings.js` `A.TOUR` (courses) | chữ theo tên mới |
 | 19 | Web giới thiệu | repo web: `scripts/sync-from-app.js`, `render.js` (bảng giá, Early bird, nút Zalo) | đọc cùng ô của app |
 
 **Màn dùng sau khi mua, cũng là điểm chạm (bổ sung 23/12/2026):** Trang chủ (thẻ tài khoản), Hồ sơ (thời hạn, Chi tiết từng gói đã mua, Lịch sử mua), thẻ khóa ở Khóa học, dải gói ở Hỏi Mentor (`A.mentorLimits`), trang một đơn, nhãn đầu hộp Mua thêm, dữ liệu mẫu của tài khoản demo, Tour quản trị, thư viện trợ lý, voucher. `node scripts/nhom-viec-test.js` mở hết các màn này theo 10 vai và soi chữ cũ; bảng nối các nhóm việc: đầu `docs/checklist-dong-bo.md`.

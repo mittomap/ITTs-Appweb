@@ -1,6 +1,6 @@
 # Cách viết câu chữ (22/12/2026)
 
-> Anh: "rà lại cách hành văn toàn diện đi, đọc nhiều chỗ ghê thật sự". Áp cho mọi chữ trong app, trang quản trị, Cổng Mentor, tour, Sổ tay và web giới thiệu. Đọc cùng docs/10 mục 19 (giọng văn The Tutors). Bài học, câu hỏi đề thi không thuộc phạm vi này.
+> Anh: "rà lại cách hành văn toàn diện đi, đọc nhiều chỗ ghê thật sự". Áp cho mọi chữ trong app, trang quản trị, Cổng Mentor, tour và web giới thiệu. Đọc cùng docs/10 mục 19 (giọng văn The Tutors). Bài học, câu hỏi đề thi không thuộc phạm vi này.
 > Kiểm tự động: `node scripts/cau-chu-test.js` (smoke-test tự gọi), web: `node scripts/kiem-tra-cau-chu.js` (kiem-tra.js tự gọi). Thấy kiểu câu xấu mới thì sửa hết chỗ giống nó, rồi thêm một dòng vào `CAM` ở cả hai file.
 
 ## Trước khi gửi: đọc to từng câu

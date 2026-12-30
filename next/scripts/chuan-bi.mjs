@@ -1,5 +1,5 @@
 /* Gom mã giao diện từ ../src cho bản Next.js. Chạy trước next dev, next build. Mã giao diện chỉ có một bản ở ../src, dùng chung với bản tĩnh; ở đây không sửa gì trong đó.
-   Ra: public/goi/<gói>-<V>.js|css (cách chia gói: ../scripts/chia-goi.js), public/assets, public/huong-dan, public/sw.js, public/version.json,
+   Ra: public/goi/<gói>-<V>.js|css (cách chia gói: ../scripts/chia-goi.js), public/assets, public/sw.js, public/version.json,
        .goi/trang.json (tiêu đề, mô tả từng trang, màn mở đầu có sẵn), .goi/content-data.js (nội dung khi chưa xuất bản lần nào).
    Không đọc trang html nào: thứ tự nạp mã ở ../src/thu-tu-ma.json, thẻ chia sẻ ở ../scripts/trang-tinh.js, màn mở đầu và đoạn chạy sớm ở ../scripts/trang-goi.js. */
 import { execFileSync } from 'node:child_process';
@@ -27,7 +27,7 @@ const goiTs = (f) => buildSync({ entryPoints: [path.join(GOC, f)], bundle: true,
 goiKhung();
 
 /* Câu hướng dẫn xuất bản của bản tĩnh đổi sang cách của bản này; câu gốc đã sửa mà bảng đổi chưa theo thì dừng */
-const chuXb = readFileSync(path.join(GOC, 'khach/chu-xuat-ban.js'), 'utf8'), hdan = doc('src/js/data/admin-tour.js') + doc('src/js/data/guidebook.js');
+const chuXb = readFileSync(path.join(GOC, 'khach/chu-xuat-ban.js'), 'utf8'), hdan = doc('src/js/data/admin-tour.js');
 for (const m of chuXb.matchAll(/^ {4}\['([^']+)', '/gm)) if (!hdan.includes(m[1])) dung('khach/chu-xuat-ban.js còn câu cũ không có trong hướng dẫn: ' + m[1].slice(0, 80));
 
 /* Gói mã */
@@ -50,8 +50,7 @@ ghi(`co-qt-${V}.js`, nen(doc('src/admin/flag.js') + '\n;' + doc('src/admin/guard
 for (const [n, ...f] of [['app', 'src/css/app.css', 'src/css/tien-ich.css'], ['admin', 'src/admin/admin.css'], ['studio', 'src/admin/studio.css', 'src/admin/tien-ich-qt.css']]) ghi(`${n}-${V}.css`, nen(f.map(doc).join('\n'), 'css'));
 
 /* File tĩnh */
-for (const f of ['assets', 'huong-dan', 'sw.js']) if (existsSync(path.join(R, f))) cpSync(path.join(R, f), path.join(P, f), { recursive: true });
-writeFileSync(path.join(P, 'huong-dan/index.html'), createRequire(import.meta.url)('../../scripts/guidebook/in.js')());
+for (const f of ['assets', 'sw.js']) if (existsSync(path.join(R, f))) cpSync(path.join(R, f), path.join(P, f), { recursive: true });
 writeFileSync(path.join(P, 'version.json'), JSON.stringify({ v: V }) + '\n'); writeFileSync(path.join(G, 'content-data.js'), doc('content-data.js'));
 
 /* Trang: tiêu đề, mô tả, ảnh chia sẻ. Trang nào cho Google: lib/may-chu/google.ts */

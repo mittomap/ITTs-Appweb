@@ -12,8 +12,7 @@
     ['#/dang-ky-thi', 'Đăng ký thi', 'reg', /^#\/dang-ky-thi/, 'Đăng ký'],
     ['#/hoi-mentor', 'Hỏi Mentor', 'mentor', /^#\/hoi-mentor/, 'Mentor'],
     ['#/tien-do', 'Tiến độ', 'chart', /^#\/tien-do/],
-    ['#/ho-so', 'Hồ sơ', 'user', /^#\/ho-so/],
-    ['#/so-tay', 'Sổ tay hướng dẫn', 'guide', /^#\/so-tay/]
+    ['#/ho-so', 'Hồ sơ', 'user', /^#\/ho-so/]
   ];
   /* Khách (chưa đăng nhập, anh 22/12/2026 "thiết kế lại toàn bộ phần chưa đăng nhập"): ba mục Tìm lộ trình (Trang chủ, views/guest.js),
      Học thử (#/hoc-thu), Học phí (#/khoa-hoc bản khách). Tên sửa ở admin › Chữ trên app (gNav*) */
@@ -59,7 +58,6 @@
     [/^#\/module\/shadowing(?:\/([^/]+))?$/, (m) => A.views.shadow(m[1] && D(m[1]))],
     [/^#\/module\/cau-mau(?:\/([^/]+))?$/, (m) => A.views.phrases(m[1] && D(m[1]))],
     [/^#\/tien-do$/, () => A.views.progress()],
-    [/^#\/so-tay(?:\/([\w-]+))?$/, (m) => A.views.guidebook(m[1] && D(m[1]))],
     [/^#\/ho-so(?:\/(?:ban-dong-hanh|thong-tin))?$/, () => A.views.profile()],
     [/^#\/ho-so\/danh-hieu$/, () => A.views.titles()],
     [/^#\/gio-hang$/, () => A.views.cart()],
@@ -85,8 +83,8 @@
 
   /* Mục trên menu: khung React (next/man/nen/Khung.tsx) và khung chờ bên dưới cùng đọc ở đây.
      trai: menu trái máy tính; duoi: thanh dưới điện thoại (bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm, views/hub.js); them: trang đang mở nằm trong nút Thêm */
-  const TOUR = { '#/so-tay': 'guidebook', '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-  A.LOGO = 'assets/logo.png?v=1798630880';
+  const TOUR = { '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
+  A.LOGO = 'assets/logo.png?v=1798631056';
   /* Nhánh menu trái mở hay gập: nhớ lần bấm gần nhất. Chưa bấm lần nào thì Luyện tập mở sẵn, Module khác mở khi đang ở trang module (mở cả hai thì menu dài quá màn hình laptop) */
   const NHANH = { practice: 'itts-nav-kho', modules: 'itts-nav-mod' };
   const nhanhMo = (k, hash) => { let v = null; try { v = localStorage.getItem(NHANH[k]); } catch (e) { /* máy chặn lưu: theo mặc định */ } return v == null ? k === 'practice' || /^#\/module/.test(hash) : v !== '0'; };
@@ -108,7 +106,7 @@
       return ds.map((M) => ({ href: M.href, ten: M.name, ngan: M.name, icon: A.modHinh(M.id), mau: M.color, on: la(M), so: 0 })); };
     const tach = () => L.flatMap((x) => { const k = x.tour, con = k === 'practice' ? tachKho(x) : k === 'modules' ? tachMod(x) : null; if (!con) return [x]; const mo = nhanhMo(k, hash);
       return [Object.assign({}, x, { lop: 'nav-gon' }), { href: '', ma: k, ten: k === 'practice' ? A.uiTx('navKho') : x.ten, ngan: x.ngan, icon: x.icon, on: x.on && (!mo || !con.some((c) => c.on)), trong: x.on, tour: k, so: x.so, mo, con }]; });
-    return { trai: G0 ? L : tach(), duoi: G0 ? L : L.filter((x) => !/^#\/(lo-trinh|tien-do|ho-so|so-tay|module|dang-ky-thi)$/.test(x.href) && (x.href !== '#/hoi-mentor' || mOn)), them: /^#\/(tien-do|ho-so|so-tay|module|dang-ky-thi|bai-giao|lo-trinh|danh-hieu)/.test(hash) || (!mOn && /^#\/hoi-mentor/.test(hash)) };
+    return { trai: G0 ? L : tach(), duoi: G0 ? L : L.filter((x) => !/^#\/(lo-trinh|tien-do|ho-so|module|dang-ky-thi)$/.test(x.href) && (x.href !== '#/hoi-mentor' || mOn)), them: /^#\/(tien-do|ho-so|module|dang-ky-thi|bai-giao|lo-trinh|danh-hieu)/.test(hash) || (!mOn && /^#\/hoi-mentor/.test(hash)) };
   };
   /* Khung chờ lúc gói React chưa tới: cùng lớp với khung thật nên không xê dịch, menu bấm được ngay; cụm nút bên phải để một ô trống giữ chiều cao, có thật khi khung React tới */
   function khungCho(v, hash) {
@@ -203,7 +201,7 @@
     cur = v;
     A.datTieuDe(v.title);
     /* Hiệu ứng chuyển trang (18/12/2026, anh: "chuyển trang hơi kém"): chỉ khi sang màn khác (khác mẫu đường dẫn), không khi lần đầu mở app,
-       vẽ lại sau khi sửa nội dung (A.reroute) hay bấm chương / mục con trong cùng một màn (Sổ tay, Từ vựng...) */
+       vẽ lại sau khi sửa nội dung (A.reroute) hay bấm chương / mục con trong cùng một màn (Từ vựng...) */
     const anim = !A._noPageIn && lastRi !== null && ri !== lastRi;
     A._noPageIn = false; lastRi = ri;
     veKhung(v, hash, true);
