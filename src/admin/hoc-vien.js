@@ -1,4 +1,4 @@
-/* admin › Việc cần xử lý › Học viên (docs/luong/quan-tri.md): tìm tài khoản, xem gói và hạn, cấp, thu hồi, mật khẩu tạm, tạm khóa. Vẽ ở next/man/quan-tri/hoc-vien.tsx.
+/* admin › Học viên (docs/luong/quan-tri.md): danh sách tài khoản, xem lộ trình, gói và hạn, Mentor còn lại, cấp, thu hồi, mật khẩu tạm, tạm khóa. Vẽ ở next/man/quan-tri/hoc-vien.tsx.
    Máy chủ: tk.gs và next/lib/may-chu/hoc-vien.ts (ds, xem, khoa), act cap (cấp, thu, rút lại), act reset (mật khẩu tạm). Gói, hạn do app của học viên giữ và lưu lên, nên trang này nói theo lần lưu gần nhất;
    lệnh cấp, thu hồi có hiệu lực khi app của học viên mở và có mạng.
    Số điện thoại không nằm trong đường dẫn: máy nhớ ở sessionStorage. Quản trị web mở <admin app>/hoc-vien#sdt=09... (duong-dan.js cất số đó vào sessionStorage rồi gỡ khỏi địa chỉ). */
@@ -31,9 +31,19 @@
   const moLink = () => { try { const c = sessionStorage.getItem('itts-qt-mo'); if (c) sessionStorage.removeItem('itts-qt-mo'); return !!c && !!nho(); } catch (e) { return false; } };
 
   /* Tính gói, hạn bằng đúng hàm của app (A.units, A.mentor) trên dữ liệu học viên lưu lên, không viết phép tính thứ hai */
-  const muon = (hoc, bu, f) => { const S = A.store, g = [S.get, S.save, A.demoOwn, A.demoAdd, A.mq && A.mq.bonus], st = JSON.parse(JSON.stringify({ account: hoc.account || { v2: 1, v3: 1, items: [] }, mentor: hoc.mentor || { buys: [], used: 0, v2: 1 }, afi: hoc.afi || {}, profile: {} }));
+  const muon = (hoc, bu, f) => { const S = A.store, g = [S.get, S.save, A.demoOwn, A.demoAdd, A.mq && A.mq.bonus], st = JSON.parse(JSON.stringify(Object.assign({ account: hoc.account || { v2: 1, v3: 1, items: [] }, mentor: hoc.mentor || { buys: [], used: 0, v2: 1 }, afi: hoc.afi || {}, profile: {}, activity: {}, lessons: {}, tests: [] }, hoc.lo || {}))), kh = (A.COURSES || []).filter(Boolean), cu = kh.map((c) => c.owned), gs = A.goalState, gc = A.guestCan;
     S.get = () => st; S.save = () => {}; A.demoOwn = () => []; A.demoAdd = () => ({ mt: [] }); if (A.mq) A.mq.bonus = (tu) => (bu || []).filter((x) => !tu || x.at > tu).reduce((t, x) => t + x.n, 0);
-    try { return f(); } finally { S.get = g[0]; S.save = g[1]; A.demoOwn = g[2]; A.demoAdd = g[3]; if (A.mq) A.mq.bonus = g[4]; } };
+    A.goalState = st.goal ? { saved: () => st.goal } : undefined; /* câu trả lời tư vấn của học viên */
+    A.guestCan = (k, id) => { const t = (k === 'm' ? A.MOCKS : A.PRACTICE).find((x) => x && x.id === id); return !t || !(A.deTam && A.deTam(A.examOf(t))); }; /* login.js không nạp ở đây; lịch chỉ tính cho người còn hạn, tức mọi đề đều mở */
+    try { const its = A.account().items; kh.forEach((c) => { c.owned = A.coKhoa(c, its); }); return f(); } finally { kh.forEach((c, i) => { c.owned = cu[i]; }); A.goalState = gs; A.guestCan = gc; S.get = g[0]; S.save = g[1]; A.demoOwn = g[2]; A.demoAdd = g[3]; if (A.mq) A.mq.bonus = g[4]; } };
+  /* Lộ trình, tiến độ: gọi đúng các hàm trang Lộ trình, Khóa học của app dùng (A.goalLegs, A.courseDoneN, A.loTrinh), chạy trong muon(). null: máy chủ chưa gửi phần này */
+  const KIP = { ok: ['er-t-grn', 'Kịp ngày thi'], tight: ['er-t-amb', 'Vừa kịp ngày thi'], short: ['er-t-amb', 'Đủ giờ học bài, thiếu giờ làm đề'], late: ['er-t-red', 'Chưa kịp học hết bài'] };
+  const loTrinh = (H) => { if (!H.lo) return null; const cid = A.myCourse(), nay = A.findCourse(cid) || {}, L = A.loTrinh, thi = (H.lo.profile || {}).examDate || '', con = thi ? A.examDays() : null, de = H.lo.tests || [];
+    const ky = !cid ? [] : A.studyExams().map((ex) => { const G = A.goalLegs(ex), T = A.targetField(ex); /* ro: học viên đã tự chọn mục tiêu, chặng hoặc đã làm bài; chưa thì đây chỉ là mặc định của app, trang không được nói như đã chọn */
+      const ro = !!(T.mine || A.startOf(ex) || G.L.some((c) => A.sessionsOf(c.id).some((s) => A.didSes(s.id)))); return { ex, goal: T.mine || '', ro, hoi: A.startNeed(ex), chang: G.L.map((c) => ({ ten: A.changTen(c), xong: A.courseDoneN(c), tong: A.courseTotalN(c), nay: c.id === cid })) }; }).filter((k) => k.ro);
+    const on = !!cid && A.courseAccess(cid) === 'on', s = on && A.sessionsOf(cid).find((x) => !A.sessionStats(x).done), Q = con > 0 && on ? L.tongQuan() : null; /* chưa chọn chặng, còn bài sắp mở: app cũng chưa nói kịp hay không */
+    return { mua: !!cid, cid: cid ? A.changTen(nay) : '', on, ky, nay: nay.exam || '', bai: s ? `Bài ${s.no}: ${s.title}` : '', thi: thi ? A.fmtDate(thi + 'T00:00:00') : '', con, kip: Q && !Q.hoiChang && !Q.sapMo ? KIP[Q.st] : null, lich: `${L.gio(L.phut())} mỗi ngày, ${L.P().wd.length} ngày mỗi tuần`, tuChon: +(H.lo.plan || {}).mins > 0,
+      de: de.length, deCuoi: de[0] ? { t: de[0].title, d: de[0].score10, at: A.fmtDate(de[0].date) } : null }; };
   const ma = (c) => (A.afi && A.afi.show ? A.afi.show(c) : 'TV-' + c);
   const capGoi = (c) => (c.thu ? (c.thu.loai === 'mentor' ? 'gói Mentor' : 'Gói ' + A.packName(c.thu.kt)) : [+c.thang > 0 ? `${c.thang} tháng ${A.packName(c.kt)}` : '', +c.ngay > 0 ? `${c.ngay} ngày Mentor` : ''].filter(Boolean).join(', '));
   /* Suất cả lộ trình (lt) thì gọi tên gói, lẻ chặng mới kể từng chặng */
@@ -47,7 +57,7 @@
     (H.orders || []).forEach((o) => { if (!/^(TV|CAP)/.test(o.id) && !co.has(o.oid || o.id) && !o.demo) L.push({ at: +o.at, k: 'don', t: (o.lines || []).map((x) => x.name + (x.course ? ' ' + x.course : '')).join(', '), tien: +o.total || 0, ma: o.ref || o.id, st: 'paid', app: true, mt: (o.lines || []).some((x) => /^mentor/.test(x.k)) }); });
     Object.keys(H.afi || {}).forEach((c) => { const g = H.afi[c]; if (!g || !g.at) return; const add = (g.add || []).filter((x) => THEM[x.k] && +x.n > 0); L.push({ at: +g.at, k: 'afi', ma: ma(c), t: [+g.months > 0 && +g.pct >= 100 ? `${g.months} tháng ${tenCid(g)}` : +g.months > 0 ? `Tài trợ ${g.pct}% cho ${g.months} tháng` : ''].concat(add.map((x) => THEM[x.k](x.n))).filter(Boolean).join(', '), ly: [g.club, g.prog].filter(Boolean).join(', '), off: +g.off || 0, app: !!g.paid, mt: add.some((x) => /^m[dm]$/.test(x.k)), g }); });
     L.sort((a, b) => b.at - a.at);
-    const D = { ls: L, goi: [], buoi: [] }; if (!r.hoc) return D;
+    const D = { ls: L, goi: [], buoi: [], lt: null, mt: null }; if (!r.hoc) return D;
     /* Nguồn của gói đang có: những lần mở từ sau lần thu hồi gần nhất */
     const nguon = (k, dong) => [...new Set(L.filter((x) => x[k] && x.k !== 'thu' && !x.cho && !x.off && x.at > (dong || 0)).map((x) => (x.k === 'afi' ? `Mã tài trợ ${x.ma}` : x.k === 'cap' ? 'Trung tâm cấp' : 'Mua trên app')))];
     try { muon(H, r.bu, () => { const thuCho = (loai, ex) => L.find((x) => x.k === 'thu' && x.cho && (loai === 'mentor' ? x.mt : x.app && (r.cap.find((c) => c.id === x.id).thu || {}).kt && A.packOf(ex).includes(r.cap.find((c) => c.id === x.id).thu.kt)));
@@ -55,7 +65,9 @@
       const M = A.mentor(), cho = thuCho('mentor'), ng = nguon('mt', (H.mentor || {}).dong).concat(M.bonus > 0 ? ['Cộng bù'] : []);
       if (M.unl) D.goi.push({ k: 'mentor', t: 'Mentor theo tháng', het: M.uLeft <= 0, han: A.fmtDate(M.uEnd), con: M.uLeft, ng, cho });
       if (M.total > 0) D.goi.push({ k: 'mentor', t: 'Mentor theo ngày', het: M.left <= 0, han: M.left > 0 && M.nextExp ? A.fmtDate(M.nextExp) : '', ngay: [M.left, M.total], ng, cho });
-      if (!M.unl && !M.total && M.pend) D.goi.push({ k: 'mentor', t: `Mentor ${M.pend} tháng`, het: false, han: 'tính từ lúc học viên bấm bắt đầu', con: '', ng, cho }); });
+      if (!M.unl && !M.total && M.pend) D.goi.push({ k: 'mentor', t: `Mentor ${M.pend} tháng`, het: false, han: 'tính từ lúc học viên bấm bắt đầu', con: '', ng, cho });
+      D.mt = { ngay: M.left, han: M.left > 0 && M.nextExp ? A.fmtDate(M.nextExp) : '', thang: M.uLeft, thangHan: M.uLeft > 0 ? A.fmtDate(M.uEnd) : '', cho: M.pend };
+      try { D.lt = loTrinh(H); } catch (e) { console.warn('hoc-vien: lộ trình', e); } });
     } catch (e) { D.loi = 1; }
     D.goi.sort((a, b) => a.het - b.het);
     L.forEach((x) => { if (x.k === 'afi' && !x.off) (x.g.add || []).forEach((y) => { if (/^[mg]1$/.test(y.k) && +y.n > 0) D.buoi.push([THEM[y.k](y.n), x.ma]); }); });
@@ -104,7 +116,7 @@
   let hen = 0;
   document.addEventListener('input', (e) => { if (!(e.target.dataset && 'hvq' in e.target.dataset)) return; X.q = e.target.value; clearTimeout(hen); hen = setTimeout(() => tai(), 350); });
   document.addEventListener('submit', (e) => { if (e.target.dataset && e.target.dataset.odaform === 'key') { X.err = X.hvErr = ''; X.ds = X.hv = null; X.hvBusy = false; } }, true); /* orders.js lưu mật khẩu rồi vẽ lại trang */
-  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-hv]'); if (!b) return; const k = b.dataset.hv;
+  document.addEventListener('click', (e) => { const b = e.target.closest && (e.target.closest('[data-hv]') || (!String(getSelection()) && e.target.closest('[data-hvr]'))); if (!b) return; if (b.dataset.hvr) return mo(b.dataset.hvr); /* bấm đâu trong hàng cũng mở; đang bôi đen chép số thì thôi */ const k = b.dataset.hv;
     if (k === 'mo') { e.preventDefault(); mo(b.dataset.p); }
     else if (k === 'loc') { X.loc = b.dataset.v; redraw(); tai(); }
     else if (k === 'them') A.busyBtn(tai(true), b);

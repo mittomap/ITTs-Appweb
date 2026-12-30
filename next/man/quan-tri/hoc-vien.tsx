@@ -2,9 +2,17 @@ import { Html } from '../nen/html';
 import { crumbHtml, keyForm, qtrBusy } from './chung';
 import { A, chuoi, css, O, Qt, qua } from './nen';
 
-/* Học viên: danh sách tài khoản, trang một học viên. Dữ liệu và nút bấm: src/admin/hoc-vien.js */
+/* Trang Học viên (admin › Học viên). CHỈ GIAO DIỆN: dữ liệu, phép tính, nút bấm ở src/admin/hoc-vien.js (nút mang data-hv="tên việc").
+   hocVien(): danh sách tài khoản. hocVienXem(): một học viên, từ trên xuống: TomTat, LoTrinh, khóa đã mua và Mentor, Lịch sử, Tài khoản. Sửa xong chạy ./scripts/build.sh */
 const Hv = qua('hvQt');
 const mauTt: any = { co: ['er-t-grn', 'Đang có gói'], het: ['er-t-gray', 'Đã hết hạn'], chua: ['er-t-gray', 'Chưa có gói'], cu: ['er-t-gray', 'Chưa rõ hạn'] };
+/* Câu app lưu lên, vd "Gói VSTEP và APTIS đến 30/06/2027; Mentor 3 ngày": tách phần khóa và phần Mentor */
+const tach = (what: string, mentor: boolean) =>
+  (what || '')
+    .split('; ')
+    .filter((x) => x && /^Mentor/.test(x) === mentor)
+    .map((x) => (mentor ? x.replace(/^Mentor đến/, 'Mentor theo tháng đến') : x));
+const Dong = ({ ds, trong }: { ds: string[]; trong: string }) => (ds.length ? <>{ds.map((x) => <div key={x}>{x}</div>)}</> : <span className="qtr-mute">{trong}</span>);
 const Tag = ({ m, t }: { m: string; t: string }) => <span className={'tag ' + m}>{t}</span>;
 
 /* Chưa nhập mật khẩu, lỗi mạng, đang tải: dùng chung hai màn */
@@ -46,7 +54,7 @@ export function hocVien() {
       <div className="qtr-ph">
         <div>
           <h1>Học viên</h1>
-          <p className="qtr-mute">Tìm tài khoản để xem gói, cấp hoặc thu hồi gói, đặt lại mật khẩu. Mã tài trợ quản lý ở Quản trị web.</p>
+          <p className="qtr-mute">Bấm vào một học viên để xem lộ trình, khóa đã mua, Mentor còn lại.</p>
         </div>
         {Hv.key() && !X.err ? (
           <div className="qtr-ra">
@@ -81,7 +89,8 @@ export function hocVien() {
                 <thead>
                   <tr>
                     <th>Học viên</th>
-                    <th>Gói</th>
+                    <th>Khóa đã mua</th>
+                    <th>Mentor</th>
                     <th>Tình trạng</th>
                     <th>App lưu gần nhất</th>
                     <th />
@@ -89,13 +98,18 @@ export function hocVien() {
                 </thead>
                 <tbody>
                   {X.ds.map((r: any) => (
-                    <tr key={r.sdt}>
+                    <tr key={r.sdt} data-hvr={r.sdt} className="cursor-pointer hover:bg-bg">
                       <td>
                         <b>{r.ten || 'Chưa có tên'}</b>
                         <br />
                         <span className="qtr-mute">{r.sdt}</span>
                       </td>
-                      <td>{r.what ? r.what.split('; ').map((x: string) => <div key={x}>{x}</div>) : <span className="qtr-mute">Chưa có gói</span>}</td>
+                      <td>
+                        <Dong ds={tach(r.what, false)} trong="Chưa mua khóa" />
+                      </td>
+                      <td>
+                        <Dong ds={tach(r.what, true)} trong="Không có Mentor" />
+                      </td>
                       <td>
                         <span className="flex flex-wrap gap-1.5">
                           {r.khoa ? <Tag m="er-t-red" t="Tạm khóa" /> : <Tag m={mauTt[r.tt][0]} t={mauTt[r.tt][1]} />}
@@ -103,11 +117,14 @@ export function hocVien() {
                         </span>
                       </td>
                       <td>
-                        <span className="qtr-nowrap">{Hv.when(r.luu)}</span>
+                        <span className="qtr-nowrap">
+                          <span className="hidden max-700:inline">App lưu </span>
+                          {Hv.when(r.luu)}
+                        </span>
                       </td>
                       <td className="act">
-                        <button type="button" className="qtr-btn ghost sm" data-hv="mo" data-p={r.sdt} aria-label={chuoi`Mở tài khoản ${r.ten || r.sdt}`}>
-                          Mở
+                        <button type="button" className="qtr-btn ghost sm" data-hv="mo" data-p={r.sdt} aria-label={chuoi`Xem ${r.ten || r.sdt}`}>
+                          Xem
                         </button>
                       </td>
                     </tr>
@@ -145,6 +162,95 @@ export function hocVien() {
 const VIEC: any = { cap: 'Trung tâm cấp', thu: 'Thu hồi', don: 'Mua trên app', afi: 'Mã tài trợ' };
 const ST: any = { wait: ['er-t-amb', 'Chờ tiền'], paid: ['er-t-grn', 'Đã nhận tiền'], off: ['er-t-gray', 'Đã hủy'] };
 
+/* Bốn ô đầu trang: lộ trình, tiến độ, khóa, Mentor */
+function TomTat({ h }: { h: any }) {
+  const k = h.lt && h.lt.ky.find((x: any) => x.ex === h.lt.nay),
+    nay = k && k.chang.find((c: any) => c.nay),
+    app = h.goi.find((g: any) => g.k === 'app' && !g.het),
+    m = h.mt || {},
+    cong = (f: string) => k.chang.reduce((t: number, c: any) => t + c[f], 0),
+    O4 = [
+      ['Lộ trình', k ? [k.ex, k.goal].filter(Boolean).join(' ') : !h.lt ? 'Chưa rõ' : h.lt.mua ? 'Chưa chọn' : 'Chưa có', !k ? '' : !k.goal ? 'Chưa đặt mục tiêu' : h.lt.thi ? chuoi`Thi ${h.lt.thi}${h.lt.con > 0 ? '' : ', đã qua'}` : 'Chưa đặt ngày thi'],
+      ['Tiến độ', k ? chuoi`${cong('xong')}/${cong('tong')} bài${h.lt.ky.length > 1 ? ' ' + k.ex : ''}` : chuoi`${h.hoc ? h.hoc.xong : 0} bài`, nay && h.lt.on ? (k.hoi ? 'Chưa chọn chặng bắt đầu' : chuoi`Đang ở chặng ${nay.ten}`) : 'Số bài đã xong'],
+      ['Khóa đã mua', app ? (app.con ? chuoi`Còn ${app.con} ngày` : 'Chưa tính hạn') : h.goi.some((g: any) => g.k === 'app') ? 'Đã hết hạn' : 'Chưa mua', app ? app.t + (k && app.con && h.lt.con > app.con ? chuoi`, hết trước ngày thi ${h.lt.con - app.con} ngày` : '') : ''],
+      [
+        'Mentor còn lại',
+        m.thang > 0 ? 'Gói tháng' : m.ngay > 0 ? chuoi`${m.ngay} ngày` : m.cho ? chuoi`${m.cho} tháng` : 'Không có',
+        m.thang > 0 ? chuoi`Đến ${m.thangHan}, còn ${m.thang} ngày${m.ngay > 0 ? `. Có thêm ${m.ngay} ngày lẻ` : ''}` : m.ngay > 0 ? m.han ? chuoi`Dùng trước ${m.han}` : 'Ngày cộng bù, không có hạn' : m.cho ? 'Chưa bắt đầu tính hạn' : '',
+      ],
+    ];
+  return (
+    <div className="grid grid-cols-4 gap-3 max-900:grid-cols-2" data-tour-at="hv-tom">
+      {O4.map(([t, v, p]) => (
+        <div key={t} className="qtr-card !p-4 !m-0">
+          <div className="qtr-mute text-[13px]">{t}</div>
+          <b className="block text-[20px]">{v}</b>
+          {p ? <div className="qtr-mute text-[13px]">{p}</div> : null}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* Lộ trình: từng chặng của kỳ thi đang theo, ngày thi, giờ học */
+function LoTrinh({ h }: { h: any }) {
+  const l = h.lt,
+    kv = l
+      ? [
+          ['Bài học tiếp theo', !l.on ? 'Gói đã hết hạn' : l.ky.some((k: any) => k.ex === l.nay && k.hoi) ? 'Chưa chọn chặng bắt đầu' : l.bai || 'Đã học hết bài đang mở'],
+          ['Ngày thi', l.thi ? chuoi`${l.thi}${l.con > 0 ? `, còn ${l.con} ngày` : ', đã qua'}` : 'Chưa đặt'],
+          ['Giờ học', l.lich + (l.tuChon ? '' : ' (app gợi ý, học viên chưa chọn)')],
+          ['Đề đã làm', l.deCuoi ? chuoi`${l.de >= 50 ? 'Từ 50' : l.de} lượt, gần nhất ${l.deCuoi.t}${l.deCuoi.d != null ? ` được ${A.num1(l.deCuoi.d)}/10` : ''}, ${l.deCuoi.at}` : 'Chưa làm đề nào'],
+        ]
+      : [];
+  return (
+    <section className="qtr-card" data-tour-at="hv-lt">
+      <div className="qtr-ch">
+        <h2>Lộ trình</h2>
+        {l && l.kip ? <Tag m={l.kip[0]} t={(l.ky.length > 1 ? l.nay + ': ' : '') + l.kip[1]} /> : null}
+      </div>
+      {!l ? (
+        <p className="qtr-mute">{h.hoc && !h.hoc.lo ? 'Máy chủ chưa gửi phần lộ trình. Bạn bấm Tải lại sau ít phút.' : 'Chưa đọc được lộ trình của học viên này.'}</p>
+      ) : !l.ky.length ? (
+        <p className="qtr-mute">{l.mua ? 'Học viên chưa chọn mục tiêu, chưa học bài nào.' : 'Chưa mua khóa nào nên chưa có lộ trình.'}</p>
+      ) : (
+        <>
+          <div className="grid gap-4">
+            {l.ky.map((k: any) => (
+              <div key={k.ex}>
+                <b>{chuoi`${k.ex}${k.goal ? `, mục tiêu ${k.goal}` : ', chưa đặt mục tiêu'}`}</b>
+                {k.hoi ? <div className="qtr-mute">Học viên chưa chọn bắt đầu từ chặng nào.</div> : null}
+                <ul className="grid gap-2 mt-2 mb-0 p-0 list-none">
+                  {k.chang.map((c: any) => (
+                    <li key={c.ten} className="grid items-center gap-x-4 gap-y-1 grid-cols-[minmax(0,180px)_minmax(0,1fr)_auto] max-700:grid-cols-[minmax(0,1fr)_auto]">
+                      <span className={c.nay && l.on && !k.hoi ? 'font-semibold' : ''}>{chuoi`${c.ten}${c.nay && l.on && !k.hoi ? ' (đang học)' : ''}`}</span>
+                      <span className="h-2 rounded-full bg-line overflow-hidden max-700:order-3 max-700:col-span-2" aria-hidden="true">
+                        <span className="block h-full rounded-full bg-grn" style={{ width: (c.tong ? (c.xong / c.tong) * 100 : 0) + '%' }} />
+                      </span>
+                      <span className="qtr-nowrap">{chuoi`${c.xong}/${c.tong} bài`}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <Kv ds={kv} />
+        </>
+      )}
+    </section>
+  );
+}
+const Kv = ({ ds }: { ds: any[] }) => (
+  <dl className="grid gap-x-8 gap-y-3 mt-4 mb-0 [grid-template-columns:repeat(auto-fill,minmax(190px,1fr))]">
+    {ds.map(([t, v]: any) => (
+      <div key={t}>
+        <dt className="qtr-mute text-[13px]">{t}</dt>
+        <dd className="m-0 font-semibold">{v}</dd>
+      </div>
+    ))}
+  </dl>
+);
+
 export function hocVienXem() {
   Hv.moHv();
   const X = Hv.X,
@@ -176,7 +282,6 @@ export function hocVienXem() {
     ['Số đăng nhập', X.sdt],
     ['Tạo tài khoản', Hv.when(h.tao)],
     ['App lưu lên gần nhất', Hv.when(h.luu)],
-    ['Bài đã xong', h.hoc ? h.hoc.xong : 0],
     ['Ngày học gần nhất', h.hoc && h.hoc.hoc ? A.fmtDate(h.hoc.hoc + 'T00:00:00') : 'Chưa học'],
     ['Thiết bị đang đăng nhập', chuoi`${h.may} trên 3`],
   ];
@@ -213,10 +318,12 @@ export function hocVienXem() {
           </button>
         </div>
       ) : null}
+      {h.co && h.hoc && !h.loi ? <TomTat h={h} /> : null}
+      {h.co ? <LoTrinh h={h} /> : null}
       {h.co ? (
         <section className="qtr-card flush hv-the" data-tour-at="hv-goi">
           <div className="qtr-ch">
-            <h2>Gói đang có</h2>
+            <h2>Khóa đã mua và Mentor</h2>
           </div>
           {h.goi.length ? (
             <table className="qtr-tbl xep">
@@ -274,6 +381,7 @@ export function hocVienXem() {
           ) : (
             <p className="qtr-mute hv-trong">{h.hoc && !h.loi ? 'Chưa có gói nào.' : chuoi`Chưa đọc được dữ liệu trong app. Lần lưu gần nhất ghi: ${h.what || 'chưa có gói'}.`}</p>
           )}
+          {h.goi.length ? <p className="qtr-mute hv-trong pt-3 text-14">App chưa lưu số buổi Mentor 1-1, Giáo viên 1-1 đã học và còn lại. Bạn xem ở bảng theo dõi của trung tâm.</p> : null}
         </section>
       ) : null}
       <section className="qtr-card flush hv-the" data-tour-at="hv-ls">
@@ -307,7 +415,7 @@ export function hocVienXem() {
                     ) : null}
                   </td>
                   <td>
-                    {x.t}
+                    <div className="first-letter:uppercase">{x.t}</div>
                     {x.k === 'don' ? <div className="qtr-mute">{A.money(x.tien)}</div> : null}
                     {x.ly || (x.by && x.k !== 'don') ? <div className="qtr-mute">{[x.ly, x.by && x.k !== 'don' ? x.by : ''].filter(Boolean).join(' · ')}</div> : null}
                   </td>
@@ -338,14 +446,7 @@ export function hocVienXem() {
       {h.co ? (
         <section className="qtr-card" data-tour-at="hv-tk">
           <h2>Tài khoản</h2>
-          <dl className="grid gap-x-8 gap-y-3 mt-3 [grid-template-columns:repeat(auto-fill,minmax(190px,1fr))]">
-            {kv.map(([t, v]: any) => (
-              <div key={t}>
-                <dt className="qtr-mute text-[13px]">{t}</dt>
-                <dd className="m-0 font-semibold">{v}</dd>
-              </div>
-            ))}
-          </dl>
+          <Kv ds={kv} />
           <div className="flex flex-wrap gap-2 mt-4">
             <button type="button" className="qtr-btn ghost" data-hv="mk">
               Cấp mật khẩu tạm

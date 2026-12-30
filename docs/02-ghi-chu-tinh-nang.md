@@ -1886,9 +1886,12 @@ Trước đây chỉ app kiểm gói, máy chủ nhận mọi lượt xếp hàn
 
 Team academic duyệt: tìm tài khoản, xem gói và hạn, cấp, thu hồi gói, tạm khóa; nối hai chiều với tài trợ thành viên.
 
-- **Ở đâu:** admin › Việc cần xử lý › Học viên (`/admin/hoc-vien`). Hai thẻ Học viên quên mật khẩu và Cấp khóa ở trang Đơn chuyển khoản đã dời sang đây; mỗi đơn có nút Mở tài khoản.
-- **Danh sách:** tìm theo số hoặc tên (không cần dấu), lọc Đang có gói, Đã hết hạn, Chưa có gói, Đang tạm khóa. Số chưa có tài khoản thì mời cấp trước.
-- **Một học viên:** gói đang có (hạn, đến từ mua, trung tâm cấp hay mã tài trợ nào), lịch sử, thông tin tài khoản. Hạn tính bằng đúng `A.units`, `A.mentor` của app trên dữ liệu học viên lưu lên lần gần nhất.
+- **Ở đâu:** admin › Học viên, mục riêng ở menu chính (`/admin/hoc-vien`). Hai thẻ Học viên quên mật khẩu và Cấp khóa ở trang Đơn chuyển khoản đã dời sang đây; mỗi đơn có nút Mở tài khoản.
+- **Danh sách:** mở trang là thấy mọi tài khoản: khóa đã mua và hạn, Mentor, tình trạng, lần app lưu gần nhất; bấm đâu trong hàng cũng mở được. Tìm theo số hoặc tên (không cần dấu), lọc Đang có gói, Đã hết hạn, Chưa có gói, Đang tạm khóa. Số chưa có tài khoản thì mời cấp trước.
+- **Một học viên, đầu trang:** bốn ô Lộ trình (mục tiêu, ngày thi), Tiến độ, Khóa đã mua (hết trước ngày thi thì nói rõ mấy ngày), Mentor còn lại. Khối Lộ trình: từng chặng đã xong mấy bài, bài học tiếp theo, giờ học, đề đã làm, kịp hay chưa kịp. Các con số tính bằng chính hàm của app (`loTrinh` ở `src/admin/hoc-vien.js`), học viên chưa chọn gì thì ghi chưa chọn, không lấy mặc định của app.
+- **Máy chủ trả gì:** act xem có thêm `hoc.lo` (`tkLo` ở `tk.gs`, `phanLo` ở `hoc-vien.ts`): bài đã làm, mục tiêu, ngày thi, giờ học, điểm đề. Không gửi bài viết, câu trả lời, họ tên, email. Không thêm bảng, cột. Máy chủ Google chưa triển khai lại mã mới thì các ô này ghi Chưa rõ.
+- **Chỉnh giao diện:** chỉ sửa `next/man/quan-tri/hoc-vien.tsx` (và `.hv-` ở `src/admin/admin.css`), rồi chạy `./scripts/build.sh`.
+- **Gói, lịch sử:** gói đang có (hạn, đến từ mua, trung tâm cấp hay mã tài trợ nào), lịch sử, thông tin tài khoản. Hạn tính bằng đúng `A.units`, `A.mentor` của app trên dữ liệu học viên lưu lên lần gần nhất.
 - **Cấp gói:** cộng tháng, ngày Mentor. Học viên chưa nhận thì Rút lại được.
 - **Thu hồi:** đóng hẳn gói app hoặc mọi gói Mentor, bắt buộc ghi lý do, học viên đọc được. Gói app đóng khi app của học viên mở và có mạng; Mentor thì máy chủ chặn ngay khi đã bật Đang bán thật, kể cả người đang xếp hàng. Tiến độ giữ nguyên, app không tự hoàn tiền. Cấp nhầm số tháng thì thu hồi rồi cấp lại. Hai máy của một học viên gộp lại thì gói vẫn đóng (`dong`, xem `js/thu-hoi.js`).
 - **Tạm khóa:** không đăng nhập được, máy đang học thì đăng xuất ở lần kết nối tới; học viên thấy lý do. Gói, tiến độ còn nguyên, hạn vẫn tính tiếp.
