@@ -26,5 +26,7 @@ for (const f of ['scripts/khung.js', 'next/thanh-phan/goi.tsx']) {
 }
 for (const f of ['src/css/app.css', 'scripts/trang-tinh.js', 'src/js/hop-dong.js', 'scripts/be-giang/tai-lieu.js']) if (!/\*\{[^}]*word-spacing:\.07em/.test(doc(f))) sai.push(`${f}: mất phần nới dấu cách của Plus Jakarta Sans`);
 for (const d of ['src/js', 'src/js/views', 'src/css', 'src/admin', 'next/thanh-phan', 'next/man/mentor']) for (const f of fs.readdirSync(path.join(G, d))) if (/\.(js|css|tsx?)$/.test(f) && /lexend/i.test(doc(d + '/' + f))) sai.push(`${d}/${f}: còn phông cũ Lexend`);
+/* Nền sau bé để trơn: anh bỏ họa tiết hạt dâu, lát cam, tim (docs/10 mục 35) */
+if (css.includes('--bdm')) sai.push('app.css có lại họa tiết sau bé (--bdm)');
 if (css.length < 1e5) sai.push('không đọc được app.css');
 sai.forEach((x) => console.log('FAIL', x)); if (sai.length) process.exit(1); console.log('ok tên lớp chung');
