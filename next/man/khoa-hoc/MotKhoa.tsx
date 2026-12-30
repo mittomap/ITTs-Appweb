@@ -244,7 +244,7 @@ function TabKhoa({ X, ex, doi }: { X: string[]; ex: string; doi: (e: string, nut
                   </span>
                 </small>
                 <span aria-hidden="true" className={'block h-1.5 rounded-full overflow-hidden mt-auto ' + (chon ? 'bg-card' : 'bg-soft')}>
-                  <span className="block h-full rounded-full bg-ac" style={{ width: (100 * A.courseDoneN(C)) / Math.max(1, A.courseTotalN(C)) + '%' }} />
+                  <span className="block h-full rounded-full bg-grn" style={{ width: (100 * A.courseDoneN(C)) / Math.max(1, A.courseTotalN(C)) + '%' }} />
                 </span>
               </>
             ) : (

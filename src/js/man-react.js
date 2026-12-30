@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 867558375c807024 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu ef81c10d9545f23b */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -1156,16 +1156,13 @@
     });
     if (N > 40)
       return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "hz-st [container-type:inline-size] w-full max-w-[700px] flex flex-col gap-2", role: "img", "aria-label": chu2, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "bar", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("i", { style: { width: Math.round(d / N * 100) + "%" } }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "bar", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("i", { className: "bg-grn", style: { width: Math.round(d / N * 100) + "%" } }) }),
         duoi
       ] });
     return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "hz-st [container-type:inline-size] w-full max-w-[700px] flex flex-col gap-2", children: [
       /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("ol", { className: "rs", style: kieu2({ "--w": luoi(W), "--w2": luoi(W2) }), "aria-label": chu2, ref: ol, children: [...Array(n)].map((_, i) => {
         const s = S[i], nay = i === ci, tt = i === N ? "" : A.rdTen(s, i, nay);
-        const ruot = nay ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(import_jsx_runtime8.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Be, { mood: "hi", s: 28 }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("b", { children: s.no })
-        ] }) : null;
+        const ruot = nay ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("b", { children: s.no }) : null;
         return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ODuong, { cls: `rs-n${laXong(s) ? " on" : ""}${nay ? " cur" : ""}${i === N ? " dich" : ""}`, a: cho(i, W, n), b: cho(i, W2, n), children: i === N ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Icon, { ve: "flag", s: 12 }) }) : s && !khoa ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("a", { href: A.url.lesson(s.id), tabIndex: i === Math.max(0, ci) ? 0 : -1, "aria-label": tt, "data-rds": s.id, "aria-current": nay ? "step" : void 0, children: ruot }) : /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { "data-rds": s ? s.id : void 0, "data-rdt": s ? void 0 : tt, children: ruot }) }, i);
       }) }),
       duoi
@@ -2635,8 +2632,8 @@
     vang: "bg-ambT text-amb",
     trang: "bg-card text-ink2"
   };
-  var MAU_BAC = ["la", "troi", "tim", "vang"];
-  var nenBac = (i) => NEN[MAU_BAC[i % 4]].split(" ")[0];
+  var MAU_BAC = ["troi", "tim", "vang"];
+  var nenBac = (i, xong = false) => xong ? "bg-grnT" : NEN[MAU_BAC[i % 3]].split(" ")[0];
   var Cham = ({ ve, mau, s = 36 }) => /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { "aria-hidden": "true", className: "flex-none grid place-items-center rounded-full " + NEN[mau], style: { width: s, height: s }, children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Icon, { ve, s: Math.round(s * 0.55) }) });
   var DauMuc = ({ ve, mau, children }) => /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("h3", { className: "cd-h flex items-center gap-2.5", children: [
     /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Cham, { ve, mau }),
@@ -2646,7 +2643,7 @@
     return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("ul", { className: "cd-ul [list-style:none] m-0 p-0 flex flex-col gap-2 text-15 text-ink2", children: ds.map((f, i) => {
       const m = /^((?:Tuần|Bài|Tháng) [\d–-]+): (.+)$/.exec(f);
       return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("li", { className: "flex gap-2.5 items-start", children: [
-        m ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "flex-none rounded-8 px-2 py-0.5 text-13 font-semibold " + NEN[MAU_BAC[i % 4]], children: m[1] }) : /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "flex-none w-2 h-2 rounded-full bg-pur mt-2", "aria-hidden": "true" }),
+        m ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "flex-none rounded-8 px-2 py-0.5 text-13 font-semibold " + NEN[MAU_BAC[i % 3]], children: m[1] }) : /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "flex-none w-2 h-2 rounded-full bg-pur mt-2", "aria-hidden": "true" }),
         /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { children: m ? m[2].charAt(0).toUpperCase() + m[2].slice(1) : f })
       ] }, i);
     }) });
@@ -2690,13 +2687,12 @@
           children: G3.map((g, i) => {
             const P = A.tocDoCua(g, id).map((o) => o.c).filter(Boolean), dang = !!C && A.gocChang(C) === g, chon = i === iMo, thu = chon && hoc && (!C || C.id !== mo), da = P.some(xongHet), c = (dang ? thu ? M : C : X2 && X2.khoa[g.id]) || chon && M || A.findCourse(maCua(g)) || g, doDang = P.reduce((n, p) => n + A.courseDoneN(p), 0), sau = hoc && iDich >= 0 && i > iDich, bo = hoc && !da && !dang && iMo >= 0 && i < iMo, ngay = X2 && !da ? X2.moc[g.id] : null, bai = `${A.courseTotalN(c)} ${A.sesW(c)}`, toc = nhieuTocDo(c) && !nhieu ? hoa(ngan(c)) + ", " : "";
             const phu = hoc && !con(g) ? t4("btNone") : !hoc || hoi ? hoi ? g.fit || bai : doDang ? t4("btDid", { n: doDang }) : bai : da ? t4("btDone") : dang && !thu ? toc + `${A.courseDoneN(c)}/${bai}` : bo ? doDang ? t4("btDid", { n: doDang }) : t4("btSkip") : sau ? t4("btAfter") : X2 && X2.khoa[g.id] ? toc + bai : bai;
-            const nen = thu ? "bg-ink text-white [border-color:var(--ink)]" : dang ? "bg-acT text-ink border-transparent" : nenBac(i) + " text-ink border-transparent can-hover:hover:[filter:brightness(.97)]", mo2 = thu ? "text-white" : "text-mute", co = iDich === i && hoc && !hoi;
-            return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("li", { "data-ckid": g.id, className: "kc-s relative pt-13 max-640:pt-12" + (dang ? " on" : "") + (chon ? " mo" : ""), style: kieu2({ "--i": i }), children: [
-              dang ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "absolute top-0 left-4 max-640:left-1.5", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Be, { mood: "happy", s: nhieu ? 44 : 52 }) }) : null,
-              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "absolute top-1 right-3 w-11 h-12 max-640:right-1 max-640:top-4.5 max-640:w-7 max-640:h-7.5" + (dang || co ? " max-640:hidden" : ""), "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(CayChang, { i, n: G3.length }) }),
-              co ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { className: "absolute top-6 flex items-center gap-1.5 text-14 font-semibold max-640:text-12 max-640:gap-0.5 " + (dang ? "left-20 max-640:left-15" : "left-4 max-640:left-1"), children: [
+            const nen = thu ? "bg-ink text-white [border-color:var(--ink)]" : dang ? "bg-acT text-ink border-transparent" : nenBac(i, da) + " text-ink border-transparent can-hover:hover:[filter:brightness(.97)]", mo2 = thu ? "text-white" : "text-mute", co = iDich === i && hoc && !hoi;
+            return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("li", { "data-ckid": g.id, className: "kc-s relative pt-13 max-640:pt-10" + (dang ? " on" : "") + (chon ? " mo" : ""), style: kieu2({ "--i": i }), children: [
+              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "absolute top-1 right-3 w-11 h-12 max-640:right-1 max-640:top-2.5 max-640:w-7 max-640:h-7.5" + (co ? " max-640:hidden" : ""), "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(CayChang, { i, n: G3.length }) }),
+              co ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { className: "absolute top-6 left-4 flex items-center gap-1.5 text-14 font-semibold max-640:top-4 max-640:left-1 max-640:text-12 max-640:gap-0.5", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Icon, { ve: "flag", s: 16 }),
-                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: dang ? "max-640:hidden" : "", children: t4("btGoal") })
+                t4("btGoal")
               ] }) : null,
               /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
                 "button",
@@ -2709,7 +2705,10 @@
                   className: "w-full min-w-0 [font:inherit] text-left cursor-pointer border rounded-14 px-4 py-3.5 flex flex-col items-start gap-0.75 min-h-[calc(128px+var(--i)*24px)] max-640:min-h-[calc(118px+var(--i)*16px)] max-640:px-2 max-640:py-2.5 max-640:rounded-12 " + (nhieu ? "max-640:px-1.5 max-359:px-1 " : "") + nen,
                   children: [
                     /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("strong", { className: "font-bold leading-[1.2] whitespace-nowrap " + (nhieu ? "text-20 max-900:text-17 max-640:text-12 max-640:tracking-[-.02em] max-359:text-11 max-359:[word-spacing:-1.5px]" : "text-22 max-900:text-19 max-640:text-[15.5px] max-359:text-14"), children: tenChang(g) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "text-14 leading-[1.35] max-640:text-[12.5px] " + mo2, children: phu }),
+                    /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { className: "text-14 leading-[1.35] max-640:text-[12.5px] " + (da && !thu && !dang ? "text-grnI font-semibold flex items-center gap-1" : mo2), children: [
+                      da && !thu && !dang ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "max-640:hidden", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Icon, { ve: "check", s: 15 }) }) : null,
+                      phu
+                    ] }),
                     ngay ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { className: "text-15 font-semibold leading-[1.3] max-640:text-13", children: [
                       t4("btBy"),
                       " ",
@@ -3242,7 +3241,7 @@
                       /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { className: "hidden max-900:inline", children: `${A.courseDoneN(C)}/${A.courseTotalN(C)} bài` })
                     ] })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { "aria-hidden": "true", className: "block h-1.5 rounded-full overflow-hidden mt-auto " + (chon ? "bg-card" : "bg-soft"), children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { className: "block h-full rounded-full bg-ac", style: { width: 100 * A.courseDoneN(C) / Math.max(1, A.courseTotalN(C)) + "%" } }) })
+                  /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { "aria-hidden": "true", className: "block h-1.5 rounded-full overflow-hidden mt-auto " + (chon ? "bg-card" : "bg-soft"), children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { className: "block h-full rounded-full bg-grn", style: { width: 100 * A.courseDoneN(C) / Math.max(1, A.courseTotalN(C)) + "%" } }) })
                 ] }) : /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("small", { className: "text-14 text-mute max-640:text-13", children: t6(!own ? "btTabNone" : het ? "mapExp" : "btTabNew") })
               ]
             },

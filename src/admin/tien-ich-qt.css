@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 65f021f6a2130d7b */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 0baa03adec4e34b5 */
 *,
 ::before,
 ::after {
@@ -129,9 +129,6 @@
 }
 .left-4 {
   left: calc(4px * 4);
-}
-.left-20 {
-  left: calc(4px * 20);
 }
 .left-\[50\%\] {
   left: 50%;
@@ -3339,8 +3336,11 @@
   .max-640\:-inset-x-3\.5 {
     inset-inline: calc(4px * -3.5);
   }
-  .max-640\:top-4\.5 {
-    top: calc(4px * 4.5);
+  .max-640\:top-2\.5 {
+    top: calc(4px * 2.5);
+  }
+  .max-640\:top-4 {
+    top: calc(4px * 4);
   }
   .max-640\:top-auto {
     top: auto;
@@ -3360,14 +3360,8 @@
   .max-640\:left-1 {
     left: 4px;
   }
-  .max-640\:left-1\.5 {
-    left: calc(4px * 1.5);
-  }
   .max-640\:left-5 {
     left: calc(4px * 5);
-  }
-  .max-640\:left-15 {
-    left: calc(4px * 15);
   }
   .max-640\:z-2 {
     z-index: 2;
@@ -3621,8 +3615,8 @@
   .max-640\:pt-3 {
     padding-top: calc(4px * 3);
   }
-  .max-640\:pt-12 {
-    padding-top: calc(4px * 12);
+  .max-640\:pt-10 {
+    padding-top: calc(4px * 10);
   }
   .max-640\:pr-22 {
     padding-right: calc(4px * 22);

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { A, type Bai, type KhoaHoc } from './app';
-import { Be, Icon, kieu } from './chung';
+import { Icon, kieu } from './chung';
 import { useDuLieu } from './man';
 
 /* Đường bài học dùng chung: DuongNho (Trang chủ, trang Khóa học, Tiến độ). Bậc thang các chặng: khoa-hoc/Bac.tsx.
@@ -32,7 +32,7 @@ export function DuongNho({ c, cur, chu, anChu, khoa }: { c: KhoaHoc; cur?: Bai |
     W = cot(28),
     W2 = cot(14),
     ci = cur ? S.findIndex((x) => x.id === cur.id) : -1;
-  /* cột của bài đang học rộng hơn để bé không che bài bên cạnh */
+  /* cột của bài đang học rộng hơn vì chấm to hơn */
   const luoi = (w: number) => {
     const k = ci < 0 ? 0 : cho(ci, w, n).c,
       m = (x: number) => (x > 0 ? `repeat(${x},minmax(0,1fr)) ` : '');
@@ -49,7 +49,7 @@ export function DuongNho({ c, cur, chu, anChu, khoa }: { c: KhoaHoc; cur?: Bai |
     return (
       <div className="hz-st [container-type:inline-size] w-full max-w-[700px] flex flex-col gap-2" role="img" aria-label={chu}>
         <div className="bar">
-          <i style={{ width: Math.round((d / N) * 100) + '%' }} />
+          <i className="bg-grn" style={{ width: Math.round((d / N) * 100) + '%' }} />
         </div>
         {duoi}
       </div>
@@ -61,12 +61,7 @@ export function DuongNho({ c, cur, chu, anChu, khoa }: { c: KhoaHoc; cur?: Bai |
           const s = S[i],
             nay = i === ci,
             tt = i === N ? '' : A.rdTen(s, i, nay);
-          const ruot = nay ? (
-            <>
-              <Be mood="hi" s={28} />
-              <b>{s.no}</b>
-            </>
-          ) : null;
+          const ruot = nay ? <b>{s.no}</b> : null; /* bài đang học: chấm to có số; bài xong: xanh lá (anh 30/12/2026: bỏ hình bé, không che chữ) */
           return (
             <ODuong key={i} cls={`rs-n${laXong(s) ? ' on' : ''}${nay ? ' cur' : ''}${i === N ? ' dich' : ''}`} a={cho(i, W, n)} b={cho(i, W2, n)}>
               {i === N ? (

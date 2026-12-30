@@ -3664,20 +3664,20 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 .rs{list-style:none;margin:0;padding:6px 0;display:grid;grid-template-columns:var(--w);gap:4px 0}
 .rs-n{grid-row:var(--r);grid-column:var(--c);position:relative;display:grid;place-items:center;height:32px}
 .rs-n::before{content:"";position:absolute;z-index:0;height:5px;top:calc(50% - 2.5px);background:color-mix(in srgb,var(--ac) 18%,var(--card))}
-.rs-n.on::before{background:var(--ac)}
+.rs-n.on::before{background:var(--grn)}
 .rs-n>a,.rs-n>span{position:relative;z-index:1;width:12px;height:12px;border-radius:50%;background:var(--card);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 30%,var(--card));display:grid;place-items:center;color:var(--ink);text-decoration:none;transition:transform .12s}
 .rs-n>a::after,.rs-n>span[data-rds]::after{content:"";position:absolute;inset:-9px -4px}
 .rs-n.cur>a::after{display:none}
-.rs-n.on>a,.rs-n.on>span{background:var(--ac);box-shadow:0 0 0 2px var(--ac)}
-.rs-n.cur>a,.rs-n.cur>span{z-index:2;width:32px;height:32px;background:var(--card);box-shadow:0 3px 0 var(--acD)}
-.rs-n.cur b{position:absolute;right:-7px;top:-6px;min-width:18px;height:18px;padding:0 3px;border-radius:9px;background:var(--ink);color:var(--card);display:grid;place-items:center;font-size:11px;font-weight:800;line-height:1}
+.rs-n.on>a,.rs-n.on>span{background:var(--grn);box-shadow:0 0 0 2px var(--grn)}
+.rs-n.cur>a,.rs-n.cur>span{z-index:2;width:28px;height:28px;background:var(--ac);color:#fff;box-shadow:0 0 0 3px var(--card)}
+.rs-n.cur b{font-size:14px;font-weight:700;line-height:1}
 .rs-n.dich>span{width:22px;height:22px;background:var(--ink);color:var(--card);box-shadow:none}
 @media (hover:hover){.rs-n:not(.cur)>a:hover{transform:scale(1.35)}}
 /* Dải chấm giãn nhẹ (anh 24/12/2026): theo bề rộng của chính dải, không theo màn hình. Rộng: một hàng; dưới 600px chấm nhỏ lại; dưới 480px hai hàng */
 @container (min-width:480.02px){.rs-n[data-d=r]::before{left:50%;width:calc(100% + 8px)}.rs-n[data-d=l]::before{right:50%;width:calc(100% + 8px)}.rs-n[data-d=d]::before{top:50%;left:calc(50% - 2.5px);width:5px;height:calc(100% + 4px)}}
 @container (max-width:480px){.rs-n.dich>span{width:20px;height:20px}.rs{grid-template-columns:var(--w2)}.rs-n{grid-row:var(--r2);grid-column:var(--c2)}.rs-n[data-m=r]::before{left:50%;width:calc(100% + 8px)}.rs-n[data-m=l]::before{right:50%;width:calc(100% + 8px)}.rs-n[data-m=d]::before{top:50%;left:calc(50% - 2.5px);width:5px;height:calc(100% + 4px)}}
-@container (min-width:480.02px) and (max-width:600px){.rs-n:not(.cur):not(.dich)>a,.rs-n:not(.cur):not(.dich)>span{width:10px;height:10px;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ac) 30%,var(--card))}.rs-n.on:not(.cur):not(.dich)>a,.rs-n.on:not(.cur):not(.dich)>span{box-shadow:0 0 0 1.5px var(--ac)}}
-@container (max-width:300px){.rs-n:not(.cur):not(.dich)>a,.rs-n:not(.cur):not(.dich)>span{width:10px;height:10px;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ac) 30%,var(--card))}.rs-n.on:not(.cur):not(.dich)>a,.rs-n.on:not(.cur):not(.dich)>span{box-shadow:0 0 0 1.5px var(--ac)}}
+@container (min-width:480.02px) and (max-width:600px){.rs-n:not(.cur):not(.dich)>a,.rs-n:not(.cur):not(.dich)>span{width:10px;height:10px;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ac) 30%,var(--card))}.rs-n.on:not(.cur):not(.dich)>a,.rs-n.on:not(.cur):not(.dich)>span{box-shadow:0 0 0 1.5px var(--grn)}}
+@container (max-width:300px){.rs-n:not(.cur):not(.dich)>a,.rs-n:not(.cur):not(.dich)>span{width:10px;height:10px;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ac) 30%,var(--card))}.rs-n.on:not(.cur):not(.dich)>a,.rs-n.on:not(.cur):not(.dich)>span{box-shadow:0 0 0 1.5px var(--grn)}}
 /* Khung thông tin buổi (rê, Tab, chạm) */
 .rd-tip{position:fixed;z-index:60;width:max-content;max-width:min(270px,calc(100vw - 16px));padding:12px 14px;border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 10px 30px rgba(20,22,30,.2),0 2px 6px rgba(20,22,30,.1);font-size:14px;line-height:1.4;pointer-events:none}
 .rd-tip.cham{pointer-events:auto}.rd-tip.cham .btn{width:100%;margin-top:10px;justify-content:center}

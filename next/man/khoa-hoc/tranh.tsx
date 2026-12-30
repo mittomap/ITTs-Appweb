@@ -78,8 +78,9 @@ const NEN = {
 };
 export type Mau = keyof typeof NEN;
 /* Nền nhạt của từng bậc, theo thứ tự chặng */
-export const MAU_BAC: Mau[] = ['la', 'troi', 'tim', 'vang'];
-export const nenBac = (i: number) => NEN[MAU_BAC[i % 4]].split(' ')[0];
+/* Màu bậc chỉ để phân biệt; xanh lá dành riêng cho chặng đã học xong (anh 30/12/2026) */
+export const MAU_BAC: Mau[] = ['troi', 'tim', 'vang'];
+export const nenBac = (i: number, xong = false) => (xong ? 'bg-grnT' : NEN[MAU_BAC[i % 3]].split(' ')[0]);
 /* Hình trong ô tròn màu */
 export const Cham = ({ ve, mau, s = 36 }: { ve: string; mau: Mau; s?: number }) => (
   <span aria-hidden="true" className={'flex-none grid place-items-center rounded-full ' + NEN[mau]} style={{ width: s, height: s }}>
@@ -101,7 +102,7 @@ export function TrongTam({ ds }: { ds: string[] }) {
         const m = /^((?:Tuần|Bài|Tháng) [\d–-]+): (.+)$/.exec(f);
         return (
           <li key={i} className="flex gap-2.5 items-start">
-            {m ? <span className={'flex-none rounded-8 px-2 py-0.5 text-13 font-semibold ' + NEN[MAU_BAC[i % 4]]}>{m[1]}</span> : <span className="flex-none w-2 h-2 rounded-full bg-pur mt-2" aria-hidden="true" />}
+            {m ? <span className={'flex-none rounded-8 px-2 py-0.5 text-13 font-semibold ' + NEN[MAU_BAC[i % 3]]}>{m[1]}</span> : <span className="flex-none w-2 h-2 rounded-full bg-pur mt-2" aria-hidden="true" />}
             <span>{m ? m[2].charAt(0).toUpperCase() + m[2].slice(1) : f}</span>
           </li>
         );

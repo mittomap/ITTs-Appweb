@@ -1,7 +1,7 @@
 import { CayChang, Cham, Doi, nenBac, type Mau } from './tranh';
 import type { ReactNode } from 'react';
 import { A, type KhoaHoc, type XetChang } from '../nen/app';
-import { Be, Icon, kieu } from '../nen/chung';
+import { Icon, kieu } from '../nen/chung';
 import { Html } from '../nen/html';
 import { DuongNho } from '../nen/duong';
 import { TinhHinh } from '../lo-trinh/LoTrinh';
@@ -103,23 +103,18 @@ export function BacChang({ T, maCua, bam }: { T: TinhTrang; maCua: (g: KhoaHoc) 
             ? 'bg-ink text-white [border-color:var(--ink)]'
             : dang /* nền cam nhạt chỉ có nghĩa đang học (docs/10 mục 59) */
               ? 'bg-acT text-ink border-transparent'
-              : nenBac(i) + ' text-ink border-transparent can-hover:hover:[filter:brightness(.97)]',
+              : nenBac(i, da) + ' text-ink border-transparent can-hover:hover:[filter:brightness(.97)]',
           mo2 = thu ? 'text-white' : 'text-mute',
           co = iDich === i && hoc && !hoi;
         return (
-          <li key={g.id} data-ckid={g.id} className={'kc-s relative ' + 'pt-13 max-640:pt-12' + (dang ? ' on' : '') + (chon ? ' mo' : '')} style={kieu({ '--i': i })}>
-            {dang ? (
-              <span className="absolute top-0 left-4 max-640:left-1.5" aria-hidden="true">
-                <Be mood="happy" s={nhieu ? 44 : 52} />
-              </span>
-            ) : null}
-            <span className={'absolute top-1 right-3 w-11 h-12 max-640:right-1 max-640:top-4.5 max-640:w-7 max-640:h-7.5' + (dang || co ? ' max-640:hidden' : '')} aria-hidden="true">
+          <li key={g.id} data-ckid={g.id} className={'kc-s relative ' + 'pt-13 max-640:pt-10' + (dang ? ' on' : '') + (chon ? ' mo' : '')} style={kieu({ '--i': i })}>
+            <span className={'absolute top-1 right-3 w-11 h-12 max-640:right-1 max-640:top-2.5 max-640:w-7 max-640:h-7.5' + (co ? ' max-640:hidden' : '')} aria-hidden="true">
               <CayChang i={i} n={G.length} />
             </span>
             {co ? (
-              <span className={'absolute top-6 flex items-center gap-1.5 text-14 font-semibold max-640:text-12 max-640:gap-0.5 ' + (dang ? 'left-20 max-640:left-15' : 'left-4 max-640:left-1')}>
+              <span className="absolute top-6 left-4 flex items-center gap-1.5 text-14 font-semibold max-640:top-4 max-640:left-1 max-640:text-12 max-640:gap-0.5">
                 <Icon ve="flag" s={16} />
-                <span className={dang ? 'max-640:hidden' : ''}>{t('btGoal')}</span>
+                {t('btGoal')}
               </span>
             ) : null}
             <button
@@ -133,7 +128,10 @@ export function BacChang({ T, maCua, bam }: { T: TinhTrang; maCua: (g: KhoaHoc) 
               }
             >
               <strong className={'font-bold leading-[1.2] whitespace-nowrap ' + (nhieu ? 'text-20 max-900:text-17 max-640:text-12 max-640:tracking-[-.02em] max-359:text-11 max-359:[word-spacing:-1.5px]' : 'text-22 max-900:text-19 max-640:text-[15.5px] max-359:text-14')}>{tenChang(g)}</strong>
-              <span className={'text-14 leading-[1.35] max-640:text-[12.5px] ' + mo2}>{phu}</span>
+              <span className={'text-14 leading-[1.35] max-640:text-[12.5px] ' + (da && !thu && !dang ? 'text-grnI font-semibold flex items-center gap-1' : mo2)}>
+                {da && !thu && !dang ? <span className="max-640:hidden"><Icon ve="check" s={15} /></span> : null}
+                {phu}
+              </span>
               {ngay ? (
                 <span className="text-15 font-semibold leading-[1.3] max-640:text-13">
                   {t('btBy')} <span className="max-640:hidden">{t('btAbout')} </span>
