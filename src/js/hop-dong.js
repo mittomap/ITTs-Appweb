@@ -32,7 +32,7 @@
       const a = document.createElement('a'), u = URL.createObjectURL(new Blob([h], { type: 'text/html' })); a.href = u; a.download = ten + '.html'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
     } catch (e) { if (w) w.close(); A.toast(T('hdLoi'), { type: 'warn' }); }
   };
-  /* Đổi, bảo lưu, dừng gói: chọn một việc, app soạn sẵn tin gửi Zalo. Nhân viên làm ở admin › Đơn chuyển khoản › Cấp khóa (docs/03) */
+  /* Đổi, bảo lưu, dừng gói: chọn một việc, app soạn sẵn tin gửi Zalo. Nhân viên làm ở admin › Học viên (docs/03) */
   const moDoi = async () => {
     const V = [['doi', 'dsDoi'], ['luu', 'dsLuu'], ['dung', 'dsDung']], ic = A.icon.next(16);
     const v = await A.dialog({ title: esc(T('dsT')), cls: 'dlg-sm', html: `<div class="flex flex-col gap-1.5 w-full">${V.map(([k, t]) => `<button type="button" class="hb-row" data-dlg="${k}"><span class="hb-tx"><b>${esc(T(t))}</b><small>${esc(T(t + 'S'))}</small></span>${ic}</button>`).join('')}</div><p class="muted lg-small">${A.csTx(T('dsLink'))}</p>` });

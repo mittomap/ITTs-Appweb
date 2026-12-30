@@ -381,12 +381,12 @@ create table learning_records (
 -- ==================== Đơn hàng và thanh toán ====================
 -- Đơn mua, khóa trung tâm cấp, từng món trong đơn, từng lần thanh toán, thông báo của cổng thanh toán
 
--- Đơn mua, khóa trung tâm cấp. Học viên quét QR, nhân viên xác nhận đã nhận tiền. Mỗi lần trung tâm cấp khóa là một đơn 0 đồng, status granted, cấp được trước khi số đó có tài khoản.
+-- Đơn mua, khóa trung tâm cấp. Học viên quét QR, nhân viên xác nhận đã nhận tiền. Mỗi lần trung tâm cấp gói là một đơn 0 đồng, status granted, cấp được trước khi số đó có tài khoản. Mỗi lần thu hồi gói cũng là một đơn 0 đồng, status revoked.
 create table orders (
   id                  uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
   code                text not null,                           -- Mã đơn, không trùng. Đơn mua: nằm trong nội dung chuyển khoản. Đơn trung tâm cấp: mã lượt cấp do trang quản trị sinh
   token_hash          text not null,                           -- Mã riêng của đơn đã băm, để đúng người mua mới xem được. Đơn trung tâm cấp thì trống
-  status              text not null default 'wait',            -- wait chờ tiền, paid đã nhận, off đã hủy, granted trung tâm cấp
+  status              text not null default 'wait',            -- wait chờ tiền, paid đã nhận, off đã hủy, granted trung tâm cấp, revoked trung tâm thu hồi: món course thì đóng gói của kỳ thi đó, món mentor thì đóng mọi gói Mentor
   total_amount        bigint not null,                         -- Số tiền phải chuyển, đồng. Đơn trung tâm cấp là 0
   transfer_note       text not null default '',                -- Nội dung chuyển khoản
   buyer_name          text not null default '',                -- Tên người mua

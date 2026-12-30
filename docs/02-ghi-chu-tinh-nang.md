@@ -1300,7 +1300,7 @@ Anh: "ko có cần khuyến khích mua nhiều làm gì, vì mình tư vấn cá
 Quy trình: docs/14. Bài kiểm giữ lại: `van-hanh-test.js`, `tk-test.js`.
 
 - **Đổi máy không mất khóa, tiến độ.** Đăng nhập bằng số điện thoại ở máy nào cũng có đủ khóa, hạn, bài đã học, đơn đang chờ. Rời bài học, có đơn mới, đăng xuất là lưu; còn lại 10 phút một lần. Hai máy cùng học thì gộp: mỗi bên đổi một chuyện thì giữ cả hai. Hồ sơ đăng ký thi (CCCD), bản ghi âm, phản ánh không gửi lên.
-- **Quên mật khẩu.** Admin › Đơn chuyển khoản › Học viên quên mật khẩu: cấp mật khẩu tạm 6 số, chỉ dùng một lần (bản Google Sheet còn tự hết hạn sau 24 giờ, bản Next.js thì không), gửi vào đúng Zalo của số đó. Máy còn mật khẩu cũ thì thôi gửi, hiện thẻ Nhập lại.
+- **Quên mật khẩu.** Admin › Học viên, mở tài khoản, Cấp mật khẩu tạm: cấp mật khẩu tạm 6 số, chỉ dùng một lần (bản Google Sheet còn tự hết hạn sau 24 giờ, bản Next.js thì không), gửi vào đúng Zalo của số đó. Máy còn mật khẩu cũ thì thôi gửi, hiện thẻ Nhập lại.
 - **Chặng bắt đầu.** Chưa biết trình độ thì hỏi chặng rồi tốc độ trong một màn ở Trang chủ, Khóa học, Lộ trình; đổi lúc nào cũng được. Trang chủ, Lộ trình, Khóa học đọc chung `A.myCourse`.
 - **Lộ trình.** Chỉ khuyên điều bấm vào là kịp thật (app xếp thử rồi mới gợi ý). Báo trước khi khóa hết hạn trước ngày thi. Nghỉ nhiều ngày thì nói rõ số ngày.
 - **Luyện Nói, Thi thử phần Nói** nghe lại được bài vừa nói.
@@ -1722,7 +1722,7 @@ Anh dặn: khung tư vấn giúp khách chọn số tháng và phần mua thêm 
 - **Có cả gói tuần, tháng lẫn ngày lẻ:** ô ghi câu hỏi nói rõ ngày lẻ đang để dành và dùng trước ngày nào (`fUnl`, `fUnlDay`). Gọi video lúc đó không trừ ngày lẻ (`right().unl`).
 - **Cổng Mentor thấy mục tiêu học viên:** dòng đầu hồ sơ ghi kỳ thi, đầu ra, ngày thi, tốc độ (`prof().muc` trong mentorq.js, `mqStudent` trong admin.js; chữ `pGoal`, `pGoal0`, `pExam`, `pExam0`, `pPace`). Câu đồng ý chia sẻ thêm "mục tiêu, ngày thi" (`CONSENT_V` 2), nên ai đã tích ô cũ sẽ được hỏi lại một lần.
 - **Chữ cũ đã đổi:** `nrHow`, `nrPend`, `grText`, `aPend`, `aGift`, `aUnl`, `pTitle`, `pText`, `kMoreOut`, `how5`. Ngày được tặng, Mentor chưa bắt đầu chỉ còn ở đơn mua theo cách bán cũ nên giữ lại để đọc đơn đó.
-- **8 ngày Mentor kèm Học 1-1:** cấp ở Admin › Đơn chuyển khoản › Cấp khóa, ngày Mentor cho học viên (23/12/2026, `tk.gs` act `cap`). Hạn dùng của 8 ngày này còn chờ chốt: docs/04 dòng 8h.
+- **8 ngày Mentor kèm Học 1-1:** cấp ở Admin › Học viên, mở tài khoản, Cấp gói (23/12/2026, `tk.gs` act `cap`). Hạn dùng của 8 ngày này còn chờ chốt: docs/04 dòng 8h.
 - **Mentor tạm nghỉ:** mọi Mentor đang trực đều nghỉ thì đầu thẻ ghi "Mentor đang tạm nghỉ" (`stBreak`, `stBreakS`), ô Dự kiến ghi "Khi Mentor quay lại", không còn ghi "đang sẵn sàng" cạnh thẻ báo nghỉ. Điện thoại: phòng có Mentor đứng trước phòng trống.
 
 ## Trang khóa: mọi chặng của một kỳ thi trên một trang (23/12/2026)
@@ -1756,7 +1756,7 @@ Anh: "học APTIS, thì a vào 1 chỗ là xong, chặng chưa tới thì nó th
 - **Số đề thi thử:** Lộ trình xếp đúng số đề Tư vấn đã tính cho mục tiêu, trừ đề đã làm (`deCan`). Đề còn dư chỉ xếp khi có ngày trống.
 - Chữ sửa ở admin: `plShort`, `plLateS`, `plShortS`, `plTightS`, `plOkS` (Chữ giao diện); `plOverUpS`, `plOkAll`, `plOkTight`; `hoursRate`, `hoursDe`, `advMock`, `oddsMine`, `oddsLateMine` (chữ form tư vấn). Kiểm: `node scripts/kip-test.js`.
 
-- **Cấp khóa, ngày Mentor cho học viên (23/12/2026):** trước đây học 1-1 tặng 24 tháng app và 8 ngày Mentor nhưng admin không có chỗ cấp. Nay admin › Đơn chuyển khoản có ô cấp theo số điện thoại, xem tên và gói đang có trước khi cấp, ghi vào lịch sử mua của học viên. Chữ báo cho học viên sửa ở `settings.js` (`capGot`, `capApp`, `capMt`, `capLine`).
+- **Cấp khóa, ngày Mentor cho học viên (23/12/2026; từ 30/12 nằm ở trang Học viên, mục cuối file):** trước đây học 1-1 tặng 24 tháng app và 8 ngày Mentor nhưng admin không có chỗ cấp. Nay admin › Đơn chuyển khoản có ô cấp theo số điện thoại, xem tên và gói đang có trước khi cấp, ghi vào lịch sử mua của học viên. Chữ báo cho học viên sửa ở `settings.js` (`capGot`, `capApp`, `capMt`, `capLine`).
 - **Khóa hết hạn vẫn xem được bài đã nộp (23/12/2026):** trang Bài thầy giao giữ điểm, nhận xét; muốn nộp lại thì gia hạn.
 
 ## Chữ xuống dòng đúng chỗ (24/12/2026)
@@ -1858,7 +1858,7 @@ Team academic: "Tạm thời ẩn code và giao diện và các nút mua ngay, �
 - **Một công tắc:** `A.PAYMENT.buyOn` (admin › Bán hàng › Thanh toán › Cho học viên tự mua trên app), mặc định tắt. Mã giỏ hàng, thanh toán, QR giữ nguyên; bật công tắc là các màn đó hiện lại. Mã hỏi qua `A.muaOn()`.
 - **Khi tắt:** nút mua ở mọi chỗ (Tư vấn, Học phí, trang khóa, module, Mentor, Mua thêm, gia hạn, trang khách) thành Liên hệ tư vấn viên. Bấm vào thì `A.muaHoi(gói, dòng thêm)` mở khung tin Zalo có sẵn gói, tổng tiền, tài khoản. `#/gio-hang`, `#/thanh-toan` và link cũ tới một khóa mở màn Liên hệ tư vấn viên (`next/man/mua/LienHe.tsx`), giữ gói đã chọn trước đó.
 - **Vẫn chạy:** đơn đã báo chuyển khoản, biên nhận, mã kích hoạt, voucher tài trợ còn 0đ. Voucher còn phải trả thêm thì nhắn tư vấn viên.
-- **Mở khóa cho người đã đóng tiền:** admin › Đơn chuyển khoản › Cấp khóa.
+- **Mở khóa cho người đã đóng tiền:** admin › Học viên, mở tài khoản, bấm Cấp gói.
 - **Chữ:** `UI_TEXT.tv*` là chữ của màn liên hệ; `UI_TEXT.tv_<khóa>` thay cho `<khóa>` khi đang tắt (`A.uiRaw`). Sửa ở admin › Chữ giao diện, tìm "Tắt mua".
 - **Web:** `sync-from-app.js` ghi `buyOn` vào `app-data.json`; nút Mua N tháng, Đăng ký N tháng đổi theo.
 - **Kiểm:** `node scripts/tat-mua-test.js` (11 loại người dùng, đúng như người thật đang thấy). Bài kiểm luồng mua gọi `require('./chu-thuong.js').muaThu()` để bật riêng trong trình duyệt kiểm.
@@ -1872,6 +1872,20 @@ Trước đây chỉ app kiểm gói, máy chủ nhận mọi lượt xếp hàn
 - Admin › Tổng quan › Sẵn sàng mở bán có dòng Máy chủ kiểm gói Mentor.
 - Chữ báo lỗi: admin › Mentor › chữ Hỏi Mentor, ba ô `srvGoi`, `srvThu`, `srvTk`.
 
+## Trang Học viên trong admin (30/12/2026)
+
+Team academic duyệt: tìm tài khoản, xem gói và hạn, cấp, thu hồi gói, tạm khóa; nối hai chiều với tài trợ thành viên.
+
+- **Ở đâu:** admin › Việc cần xử lý › Học viên (`/admin/hoc-vien`). Hai thẻ Học viên quên mật khẩu và Cấp khóa ở trang Đơn chuyển khoản đã dời sang đây; mỗi đơn có nút Mở tài khoản.
+- **Danh sách:** tìm theo số hoặc tên (không cần dấu), lọc Đang có gói, Đã hết hạn, Chưa có gói, Đang tạm khóa. Số chưa có tài khoản thì mời cấp trước.
+- **Một học viên:** gói đang có (hạn, đến từ mua, trung tâm cấp hay mã tài trợ nào), lịch sử, thông tin tài khoản. Hạn tính bằng đúng `A.units`, `A.mentor` của app trên dữ liệu học viên lưu lên lần gần nhất.
+- **Cấp gói:** cộng tháng, ngày Mentor. Học viên chưa nhận thì Rút lại được.
+- **Thu hồi:** đóng hẳn gói app hoặc mọi gói Mentor, bắt buộc ghi lý do, học viên đọc được. Gói app đóng khi app của học viên mở và có mạng; Mentor thì máy chủ chặn ngay khi đã bật Đang bán thật, kể cả người đang xếp hàng. Tiến độ giữ nguyên, app không tự hoàn tiền. Cấp nhầm số tháng thì thu hồi rồi cấp lại. Hai máy của một học viên gộp lại thì gói vẫn đóng (`dong`, xem `js/thu-hoi.js`).
+- **Tạm khóa:** không đăng nhập được, máy đang học thì đăng xuất ở lần kết nối tới; học viên thấy lý do. Gói, tiến độ còn nguyên, hạn vẫn tính tiếp.
+- **Nối với tài trợ:** Quản trị web mở `<app>/admin/hoc-vien#sdt=<số>` là tới đúng người. Số được gỡ khỏi địa chỉ ngay và giữ qua bước đăng nhập.
+- **Chưa có:** đếm buổi Mentor 1-1, Giáo viên 1-1 đã học (docs/04).
+- **Chữ học viên đọc:** `UI_TEXT.thuGot`, `thuApp`, `thuMt`, `tkKhoa`, `tkKhoaRa` (admin › Chữ giao diện).
+- **Kiểm:** `node scripts/hoc-vien-test.js`.
 ## Chân trang trung tâm ở trang khách (30/12/2026)
 
 Anh yêu cầu gắn chân trang của web giới thiệu vào mọi trang con (Tư vấn lộ trình, Học thử, Học phí...). Kiểm: `node scripts/chan-trang-test.js`.
