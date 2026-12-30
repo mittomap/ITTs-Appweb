@@ -1357,7 +1357,7 @@ export interface AppCu {
   accountTable(): string;
   orderHistory?: () => string;
   examRegCard?: () => string;
-  tkNote?: () => string;
+  tkNote?: (nha?: boolean) => string;
   tk?: { savedAt?: () => number; sync?: () => Promise<unknown> };
   buddyCards(): string;
   buddyName(): string;

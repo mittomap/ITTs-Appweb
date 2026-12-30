@@ -53,7 +53,6 @@ function DauTrangMentor({ mo }: { mo: boolean }) {
   return (
     <section className="card pad stack mq-head" data-tour-at="mq-status">
       <div className="v-head flex items-center gap-4.5">
-        <Be mood="hi" s={72} />
         <div>
           <div className="eyebrow">{T('eyebrow')}</div>
           <h2 style={{ fontSize: 24 }}>{T('title')}</h2>

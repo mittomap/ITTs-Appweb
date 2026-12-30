@@ -16,9 +16,8 @@ export const mauMuc = (icon: string) => {
   return m ? kieu({ '--mi': m }) : undefined;
 };
 
-/* Khối đầu trang (A.pageHead) */
+/* Khối đầu trang (A.pageHead). Không kèm hình bé (anh 30/12/2026): góc màn đã có bé nổi. dau: vòng %, ảnh chủ đề */
 export function DauTrang({
-  mood = 'happy',
   dau,
   tren,
   ten,
@@ -27,7 +26,6 @@ export function DauTrang({
   cls,
   tour,
 }: {
-  mood?: string;
   dau?: ReactNode;
   tren?: string;
   ten: ReactNode;
@@ -38,7 +36,7 @@ export function DauTrang({
 }) {
   return (
     <section className={'card ph' + (cls ? ' ' + cls : '')} data-tour-at={tour}>
-      {dau !== undefined ? dau : <Be mood={mood} s={52} />}
+      {dau}
       <div className="ph-tx">
         {tren ? <div className="eyebrow">{tren}</div> : null}
         <h2 className="ph-t">{ten}</h2>

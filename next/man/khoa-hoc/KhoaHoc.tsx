@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { A, chu, type KhoaHoc as Khoa } from '../nen/app';
-import { Icon, MoDau } from '../nen/chung';
+import { Icon, kieu, MoDau } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho, useNghe } from '../nen/man';
 import { BoTuVan } from '../tu-van/BoTuVan';
@@ -43,19 +43,24 @@ function CotChang({ goc, c, i, n, gio }: { goc: Khoa; c: Khoa; i: number; n: num
       className="group flex-1 min-w-0 flex flex-col text-ink no-underline rounded-14"
     >
       <span className="px-1 pb-1.5 flex flex-col">
-        <b className={'text-16 leading-[1.3] can-hover:group-hover:underline ' + (n > 3 ? 'max-480:text-13 max-480:whitespace-nowrap' : 'max-480:text-15')}>{A.stageRange(goc) || goc.target}</b>
+        <b className={'text-16 leading-[1.3] can-hover:group-hover:underline ' + (n > 3 ? 'max-480:text-13' : 'max-480:text-15')}>{A.stageRange(goc) || goc.target}</b>
         <small className="text-14 text-ink2 max-480:text-13">{A.lauTx(tuan, 'con')}</small>
       </span>
       <span
-        className={'relative flex flex-col items-start gap-1 rounded-t-14 rounded-b-4 p-2.5 max-480:p-2 transition-[filter] can-hover:group-hover:brightness-95 ' + MAU_COT[i % MAU_COT.length]}
-        style={{ height: 124 + i * Math.min(52, Math.round(130 / Math.max(1, n - 1))) }}
+        className={'relative h-[var(--c)] max-480:h-[var(--cn)] flex flex-col items-start gap-1 rounded-t-14 rounded-b-4 p-2.5 transition-[filter] can-hover:group-hover:brightness-95 ' + (n > 3 ? 'max-480:p-1.5 ' : 'max-480:p-2 ') + MAU_COT[i % MAU_COT.length]}
+        style={kieu({ '--c': 124 + i * Math.min(52, Math.round(130 / Math.max(1, n - 1))) + 'px', '--cn': 120 + i * Math.min(38, Math.round(96 / Math.max(1, n - 1))) + 'px' })}
       >
-        <span className="rounded-8 bg-card text-redI font-bold text-14 px-2 py-0.5 whitespace-nowrap max-480:text-13 max-480:px-1.5">{nhanMuc(goc)}</span>
+        <span className="rounded-8 bg-card text-redI font-bold text-14 px-2 py-0.5 whitespace-nowrap max-480:text-13 max-480:px-1">{nhanMuc(goc)}</span>
         <span className="text-14 font-semibold mt-0.5 max-480:text-13">{`${c.sessions} ${A.sesW(c)}`}</span>
         {tt ? (
-          <span className="text-13 font-semibold flex items-center gap-1 whitespace-nowrap">
-            {nay ? <i className="w-2 h-2 rounded-full bg-ac flex-none" aria-hidden="true" /> : q === 'exp' ? null : <span className="flex max-480:hidden"><Icon ve="check" s={13} /></span>}
-            {tt}
+          <span
+            className={
+              'text-13 flex items-center gap-1 whitespace-nowrap ' +
+              (nay ? 'font-bold rounded-8 bg-card px-2 py-0.5 max-480:px-1.5' : q === 'exp' ? 'text-ink2' + (n > 3 ? ' max-480:whitespace-normal' : '') : 'font-semibold')
+            }
+          >
+            {nay ? <i className="w-2 h-2 rounded-full bg-ac flex-none" aria-hidden="true" /> : q === 'exp' ? null : <span className={n > 3 ? 'flex' : 'flex max-480:hidden'}><Icon ve="check" s={13} /></span>}
+            {n > 3 && q !== 'exp' ? <span className="max-480:sr-only">{tt}</span> : tt}
           </span>
         ) : null}
         <span className="absolute right-2 bottom-2 flex" aria-hidden="true">
@@ -78,10 +83,11 @@ function DanhSachChang() {
     })
     .filter((x) => x.G.length);
   if (!X.length) return null;
-  const gio = A.myHpd(),
+  const toi = A.myHpd(),
     vi = X.find((x) => x.nhieu),
     cua = (g: Khoa) => (A.tocDoCua(g).find((x) => x.sp === sp) || { c: null }).c || g,
     it = vi ? A.phutItNhat(cua(vi.G[0])) / 60 : 0,
+    gio = Math.max(toi, it),
     gon = (h: number) => A.goalHm(h).replace(/(giờ \d+) phút$/, '$1');
   return (
     <details className="card gl-all mt-4.5 p-0 [&[open]_summary]:[border-bottom:1px_solid_var(--line)]" data-tour-at="cindex">
@@ -92,6 +98,8 @@ function DanhSachChang() {
       <div className="px-5 pt-4 pb-5 flex flex-col gap-5 max-480:px-3.5">
         <div className="flex flex-col gap-2">
           {vi ? (
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <span className="text-14 font-semibold" aria-hidden="true">{t('cBacTd')}</span>
             <div className="sh-seg" role="radiogroup" aria-label={t('cBacTd')}>
               {TD.map(([k, ten]) => (
                 <button key={k} type="button" role="radio" data-bacsp={k} aria-checked={k === sp} onClick={() => datSp(k)}>
@@ -99,15 +107,19 @@ function DanhSachChang() {
                 </button>
               ))}
             </div>
+            </div>
           ) : null}
           <p className="m-0 text-14 text-ink2" aria-live="polite">
-            {t('cBacGio', { gio: gon(gio) }) + (it > gio + 1e-9 ? ' ' + t('cBacIt', { gio: gon(it) }) : '')}
+            {t(it > toi + 1e-9 ? 'cBacIt' : 'cBacGio', { gio: gon(gio) })}
           </p>
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] gap-x-8 gap-y-7">
           {X.map(({ e, G }) => (
             <section key={e} className="min-w-0 max-w-[720px] flex flex-col gap-3" aria-label={e}>
-              <h3 className="m-0 text-16 font-bold">{e}</h3>
+              <h3 className="m-0 text-16 font-bold">
+                {e}
+                {e === 'VSTEP' ? <small className="ml-2 text-13 font-normal text-ink2">{t('cBacThang')}</small> : null}
+              </h3>
               <div className="flex items-end gap-1 mt-auto">
                 {G.map((g, i) => (
                   <CotChang key={g.id} goc={g} c={cua(g)} i={i} n={G.length} gio={gio} />

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 81fa3863aaf459ed */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 64e51c3b83edf0d5 */
 *,
 ::before,
 ::after {
@@ -343,6 +343,9 @@
 .ml-1\.25 {
   margin-left: calc(4px * 1.25);
 }
+.ml-2 {
+  margin-left: calc(4px * 2);
+}
 .ml-4 {
   margin-left: calc(4px * 4);
 }
@@ -483,6 +486,9 @@
 }
 .h-\[calc\(var\(--th\)_-_var\(--td\)_-_var\(--tl\)_-_var\(--tb\)\)\] {
   height: calc(var(--th) - var(--td) - var(--tl) - var(--tb));
+}
+.h-\[var\(--c\)\] {
+  height: var(--c);
 }
 .h-\[var\(--tb\)\] {
   height: var(--tb);
@@ -942,9 +948,6 @@
 }
 .grid-cols-\[auto_minmax\(0\,1fr\)\] {
   grid-template-columns: auto minmax(0, 1fr);
-}
-.grid-cols-\[auto_minmax\(0\,1fr\)_auto\] {
-  grid-template-columns: auto minmax(0, 1fr) auto;
 }
 .grid-cols-\[minmax\(0\,\.95fr\)_minmax\(0\,1\.05fr\)\] {
   grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
@@ -3654,8 +3657,22 @@
   }
 }
 @media (max-width: 480px) {
+  .max-480\:sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
   .max-480\:hidden {
     display: none;
+  }
+  .max-480\:h-\[var\(--cn\)\] {
+    height: var(--cn);
   }
   .max-480\:flex-\[1_1_calc\(100\%_-_48px\)\] {
     flex: 1 1 calc(100% - 48px);
@@ -3669,11 +3686,17 @@
   .max-480\:gap-x-2 {
     column-gap: calc(4px * 2);
   }
+  .max-480\:p-1\.5 {
+    padding: calc(4px * 1.5);
+  }
   .max-480\:p-2 {
     padding: calc(4px * 2);
   }
   .max-480\:p-3\.5 {
     padding: calc(4px * 3.5);
+  }
+  .max-480\:px-1 {
+    padding-inline: 4px;
   }
   .max-480\:px-1\.5 {
     padding-inline: calc(4px * 1.5);
@@ -3696,8 +3719,8 @@
   .max-480\:text-\[14\.5px\] {
     font-size: 14.5px;
   }
-  .max-480\:whitespace-nowrap {
-    white-space: nowrap;
+  .max-480\:whitespace-normal {
+    white-space: normal;
   }
 }
 @media (max-width: 420px) {
