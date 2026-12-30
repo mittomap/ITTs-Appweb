@@ -513,7 +513,7 @@
   const keyAsk = () => { const w = techWho(), z = A.zaloNum ? A.zaloNum() : ''; return w ? `Chưa có mật khẩu thì hỏi <b>${esc(w)}</b>.` : `Chưa có mật khẩu thì hỏi người quản lý trung tâm${z ? ` hoặc <a href="https://zalo.me/${esc(z)}" target="_blank" rel="noopener">nhắn Zalo trung tâm</a>` : ''}. Quản lý ghi tên người giữ mật khẩu ở <a href="${secHref('CONTACT')}">Thông tin trung tâm</a> để lần sau ai cũng biết.`; };
   /* Số việc đang chờ của từng mục (số đỏ ở menu, khối Đang chờ xử lý ở Tổng quan) */
   const TODO = { orders: () => (A.ordAdmin ? A.ordAdmin.waiting() : 0), refund: () => (A.ordAdmin ? A.ordAdmin.refunds().length : 0), consults: () => A.consults().filter((r) => r.status === 'new').length, baitap: () => (A.hwAdmin ? A.hwAdmin.waiting() : 0), reports: () => rpAll().filter((r) => r.status === 'new').length,
-    examregs: () => (A.erAdmin ? A.erAdmin.waiting() : 0), mtiss: () => (typeof TEAMISS !== 'undefined' ? TEAMISS.filter((x) => x.st !== 'done').length : 0) };
+    examregs: () => (A.erAdmin ? A.erAdmin.waiting() : 0), mtiss: () => (typeof MS.TEAMISS !== 'undefined' ? MS.TEAMISS.filter((x) => x.st !== 'done').length : 0) };
   /* Hàng chờ gặp Mentor và tin nhắn hỏi Mentor: đọc từ máy chủ, chỉ khi máy này đã nhập mật khẩu máy chủ */
   const mqN = (k) => { if (PORTAL || !A.mq || !A.mq.api() || !localStorage.getItem(A.mq.AKEY)) return 0; const d = A.mq.read(false); return k === 'ask' ? d.asks.filter((x) => x.status === 'new').length : d.list.filter((x) => x.status === 'wait' || x.status === 'call').length; };
   const TODO_N = { mqWait: 'Học viên đang chờ gặp Mentor', mqAsk: 'Tin nhắn hỏi Mentor chưa trả lời', orders: 'Đơn chưa xác nhận tiền, đơn cần hoàn tiền', refund: 'Đơn hủy cần hoàn tiền', consults: 'Yêu cầu tư vấn mới', baitap: 'Bài đang chờ chấm', reports: 'Phản ánh mới', examregs: 'Đăng ký thi mới', mtiss: 'Sự cố Mentor báo chưa xử lý' };
@@ -771,166 +771,12 @@
   /* ---------------- Yêu cầu tư vấn (lựa chọn “Được tư vấn trước” trong hộp Mua thêm của app) ---------------- */
   const CST = [['new', 'Mới', 'red'], ['called', 'Đã liên hệ', 'amb'], ['won', 'Đã mua', 'grn'], ['lost', 'Chưa mua', '']];
   let csFilter = 'new';
-  /* ---------------- Điều hành buổi (Hỏi Mentor qua Zoom, src/js/mentorq.js) ----------------
-     Mentor xem ai đang trong phòng, ai đang chờ, mời người kế tiếp, trả lời tin nhắn hỏi Mentor. Dùng cài đặt đang sửa (W.MENTOR_ROOM). */
-  A.mqCfg = () => W.MENTOR_ROOM;
-  let mqAsk = 'new';
-  /* Chọn lại học viên đã gặp hôm nay (anh chọn phương án A, 16/12/2026): mqSel = id lượt đã xong đang xem lại ('' = lượt hiện tại);
-     mqNTab = thẻ đang mở của ô soạn (note Ghi chú riêng, tip Lời dặn học viên) */
-  let mqSel = '', mqNTab = 'note', mqQOpen = false;
-  const mqTHint0 = (() => { try { return !!localStorage.getItem('itts-mq-thint'); } catch (er) { return true; } })();
-  const mqTime = (t) => A.mq.when(t); /* "15:09" hôm nay, "15:09 14/12" ngày khác, theo giờ VN (giống trang Hỏi Mentor) */
-  const mqFiles = (L) => (L && L.length ? '<br>' + L.map((f) => `<span class="tag">${esc(f.name)}</span>`).join(' ') : '');
-  /* Máy chủ chạy thử (Apps Script): mật khẩu máy chủ lưu trên máy này; cài đặt hàng chờ gửi lên máy chủ khi đổi */
-  const MQ_CFG_KEYS = ['on', 'slots', 'days', 'rooms', 'turnMins', 'lastMins', 'callSecs', 'breakSecs', 'maxCalls', 'maxQueue', 'autoNext', 'freeAsks', 'validMonths'];
-  const mqCfgSync = () => {
-    if (PORTAL || !A.mq || !A.mq.api() || !localStorage.getItem(A.mq.AKEY)) return; /* Cổng Mentor không gửi cài đặt (việc của quản trị) */
-    const C = A.mq.cfg(), o = {}; MQ_CFG_KEYS.forEach((k) => { if (C[k] != null) o[k] = C[k]; });
-    const ban = ((A.CONTENT_PUBLISHED || {}).RULES || {}).selling === true, tat = !ban && localStorage.getItem('itts-mq-tatban') === '1'; if (ban) o.ban = 1; /* đã xuất bản Đang bán thật: máy chủ tự kiểm gói Mentor của từng tài khoản (mentor.gs mqQuyen) */
-    const j = JSON.stringify(o), sent = A.mq.api() + j;
-    if (!tat && localStorage.getItem('itts-mq-cfgsent') === sent) return;
-    A.mq.send('cfg', Object.assign({ cfg: j }, tat ? { tatban: '1' } : {})).then((r) => { if (r && r.ok) { localStorage.setItem('itts-mq-cfgsent', sent); if (tat) localStorage.removeItem('itts-mq-tatban'); } }); /* tatban: vừa tắt Đang bán thật ở máy này và đã xuất bản (mo-ban.js) */
-  };
-  let mqCredBy = (A.mq && localStorage.getItem(A.mq.BYK)) || '';
-  /* Lượt đã gặp (hôm nay và gần đây) + cộng bù: ghi nhận sai sót (Zoom lỗi, mentor vắng, trừ nhầm), cộng lại buổi cho học viên, ghi lý do, người cộng, giờ */
-  const mqAnsD = {}; /* Tin nhắn hỏi Mentor: câu trả lời đang gõ dở theo mã câu hỏi */
-  const MQ_WHY = { time: 'hết giờ lượt', self: 'học viên rời phòng', mentor: 'mentor kết thúc', nocall: 'gọi không vào', closed: 'hết ca', gone: 'học viên vắng quá lâu' };
-  /* ---------------- Ca trực trong Điều hành buổi: Zoom ngay trong trang (vai chủ trì khi máy chủ có app Server-to-Server OAuth), người đang trong phòng, đồng hồ lượt, mời / xong lượt / cộng bù ---------------- */
-  let mqHostRoom = '', mqZ = { st: '' }, mqSig = '', mqAdm = {}, mqOddSeen = '', mqSeenW = null;
-  /* Bíp ngắn khi có người lạ vào phòng chờ Zoom */
-  /* Âm thanh gọi thầy: một AudioContext dùng chung, mở khóa bằng lần bấm Vào trực (trình duyệt chỉ cho phát tiếng sau khi người dùng bấm).
-     mqSnd: '' chưa thử, 'ok' kêu được, 'block' trình duyệt đang chặn (hiện nút Bật âm thanh) */
-  let mqAC = null, mqSnd = '';
-  const mqAudio = () => { try { if (!mqAC) mqAC = new (window.AudioContext || window.webkitAudioContext)(); if (mqAC.state === 'suspended') mqAC.resume().catch(() => {}); } catch (e) { mqAC = null; } return mqAC; };
-  const mqTone = (c, f, at, len, vol) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(vol, at + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, at + len); o.connect(g); g.connect(c.destination); o.start(at); o.stop(at + len + 0.05); };
-  const mqBeep = (ring) => { const c = mqAudio(); if (!c || c.state !== 'running') { if (mqSnd !== 'block') { mqSnd = 'block'; setTimeout(rerender, 0); } return false; } const t = c.currentTime + 0.02; if (ring) [0, 0.45, 1.2, 1.65].forEach((d, i) => mqTone(c, i % 2 ? 660 : 880, t + d, 0.35, 0.18)); else mqTone(c, 880, t, 0.35, 0.1); return true; };
-  /* Gọi trong lúc bấm (Vào trực, Bật âm thanh): mở khóa âm thanh và giọng đọc, phát một tiếng ngắn rồi kiểm xem có kêu thật không */
-  /* Gọi thầy bằng file ghi âm (giọng người đọc tự nhiên, 16/12/2026) thay cho giọng máy đọc chữ: lần đầu có học viên chờ phát câu gọi
-     (mặc định assets/mentor/goi-thay.mp3, admin › Mentor › Khung giờ & phòng tải file khác lên được), các lần nhắc sau chỉ phát tiếng chuông */
-  const MQ_CHIME = 'assets/mentor/chuong.mp3', mqClip = {}; let mqOn = [], mqTieng = 0;
-  /* Câu gọi Mentor theo thẻ tài khoản (16/12/2026): Thầy/Cô, giọng nữ/nam. File: goi-thay, goi-co (+ -nam). callSound ở Cài đặt Mentor (nếu có) dùng chung cho mọi Mentor */
-  const mqVoiceFile = (m) => 'assets/mentor/goi-' + (m && m.xung === 'cô' ? 'co' : 'thay') + (m && m.voice === 'nam' ? '-nam' : '') + '.mp3';
-  const mqCallUrl = () => String(A.mq.cfg().callSound || '').trim() || mqVoiceFile(PORTAL ? ME : null);
-  const mqLoad = (url) => { const c = mqAudio(); if (!c) return Promise.reject(new Error('audio')); if (!mqClip[url]) mqClip[url] = fetch(url).then((r) => { if (!r.ok) throw new Error('http'); return r.arrayBuffer(); }).then((a) => new Promise((ok, no) => c.decodeAudioData(a, ok, no))).catch((e) => { delete mqClip[url]; throw e; }); return mqClip[url]; };
-  const mqPlay = (url) => { const c = mqAudio(); if (!c || c.state !== 'running') { if (mqSnd !== 'block') { mqSnd = 'block'; setTimeout(rerender, 0); } return false; } const T = mqTieng; mqLoad(url).then((b) => { if (T !== mqTieng) return; const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(); mqOn.push(s); s.onended = () => { mqOn = mqOn.filter((x) => x !== s); }; }).catch(() => mqBeep(true)); return true; };
-  /* Phòng Mentor đã mở, hoặc Mentor bấm Vào phòng: tắt câu gọi đang đọc dở, không để lọt vào mic của phòng (24/12/2026) */
-  const mqHush = () => { mqTieng++; mqOn.splice(0).forEach((x) => { try { x.stop(); } catch (e) { /* bỏ qua */ } }); };
-  const mqUnlock = () => { const c = mqAudio(); mqLoad(mqCallUrl()).catch(() => {}); mqLoad(MQ_CHIME).catch(() => {}); if (c) { try { mqTone(c, 880, c.currentTime + 0.02, 0.2, 0.08); } catch (e) { /* bỏ qua */ } } setTimeout(() => { const v = mqAC && mqAC.state === 'running' ? 'ok' : 'block'; if (v !== mqSnd) { mqSnd = v; rerender(); } }, 400); };
-  /* Chuông lặp lại gọi thầy: có học viên chờ mà thầy chưa vào phòng Mentor hoặc đang giải lao. Kêu ngay rồi mỗi 20 giây tới khi thầy thao tác */
-  const MQ_BOOT = Date.now();
-  let mqRing = null, mqRingAt = 0, mqRingN = 0, mqRingOff = 0, mqAutoZ = 0, mqIdleAt = 0;
-  /* Khối báo hết ca trong thanh ca trực (khối Ca trực gần mqGoLive tính trạng thái mỗi 5 giây) */
-  let mqShSt = null, mqShIdle = 0, mqIdleCd = 0;
-  function mqShKeep() { mqSS('keep', String(Date.now() + 30 * 60000)); mqShIdle = 0; mqIdleCd = 0; } /* Vẫn trực: 30 phút sau mới hỏi lại */
-  /* Không còn hỏi "Tải lại trang?" khi đang trực (anh 17/12/2026): tải lại thì app tự vào lại phòng Mentor, ghi chú và câu trả lời gõ dở tự lưu nháp trên máy */
-  /* Mentor đã bấm Vào phòng (Zoom đang mở) thì thôi đổ chuông nhắc, mở lỗi thì chuông nhắc lại (anh yêu cầu 17/12/2026) */
-  /* Mở Cổng Mentor ở hai tab: tab đang mở phòng báo nhịp, tab kia không đổ chuông và không tự mở thêm phòng thứ hai (hai Zoom một máy thì vọng tiếng) */
-  setInterval(() => { A.mq.tabSet('phong', mqZ.st ? 'm' : ''); }, 1000);
-  setInterval(() => { if (!mqRing || !document.querySelector('.mqc-ring')) { if (mqRing) mqRingOff = Date.now(); mqRing = null; return; } if (A.mq.tabOther('phong')) { mqHush(); return; } if (mqZ.st) { mqRingAt = Date.now() - 15000; return; } if (Date.now() - mqRingAt >= 20000) { mqRingAt = Date.now(); mqPlay(mqRingN++ || A.mq.cfg().speak === false ? MQ_CHIME : mqCallUrl()); if (document.hidden) { try { if (window.Notification && Notification.permission === 'granted') new Notification('Điều hành buổi', { body: mqRing, tag: 'ring', renotify: true }); } catch (e) { /* bỏ qua */ } } } }, 1000);
-  const mqZAttach = () => setTimeout(() => { const s = document.getElementById('mq-zslot'); if (s && mqZ.el && mqZ.el.parentNode !== s) s.appendChild(mqZ.el); }, 0);
-  /* Báo Mentor chắc chắn (trang có thể đang ở tab khác): chữ, bíp, nháy tiêu đề tab, thông báo trình duyệt */
-  let mqFlashT = 0, mqTitle0 = '';
-  /* Báo máy chủ: thầy đã vào phòng Mentor (zk: chỉ khi đó máy chủ mới gọi học viên), lượt nào đang thấy trong Zoom (zin), và danh sách có tin được không
-     (zr: chủ trì + Zoom đang nối; nối lại / không chủ trì thì máy chủ không tính vắng theo Zoom). Gọi ở mỗi lần vẽ VÀ vòng 1 giây, nên hộp thoại đang mở
-     (không vẽ lại) vẫn báo đúng ai còn trong phòng (QA 17/12/2026) */
-  const mqZkSync = (roomId, cur) => {
-    const ppl = mqZ.st === 'on' && mqZ.host ? A.mq.zoom.people() : [];
-    const cm = cur ? (cur.zc && A.mq.zoom.byCode(cur.zc, ppl)) || A.mq.zoom.match(cur.name, ppl) || ppl.find((u) => mqOkU[u.id] === cur.id) || null : null;
-    const cn = A.mq.zoom.conn ? A.mq.zoom.conn() : 'Connected', trust = mqZ.st === 'on' && mqZ.ok && mqZ.host && (!cn || cn === 'Connected');
-    A.mq.zxSet(mqZ.err ? roomId : ''); /* phòng mở lỗi: học viên đang chờ thấy Mentor đang sửa phòng */
-    A.mq.zkSet(mqZ.st === 'on' && mqZ.ok ? roomId : '', mqZ.host && cm && !cm.hold && cur ? [cur.id] : [], trust);
-    return { ppl, cm };
-  };
-  const mqAlert = (t, opt) => {
-    let r = null; if (!(opt && opt.noCard)) r = A.toast(t, { type: (opt && opt.type) || 'info', long: !!(opt && opt.long), sticky: !!(opt && opt.sticky), action: (opt && opt.action) || undefined, fixed: true, key: opt && opt.key ? opt.key : opt && opt.tag ? 'mq-' + opt.tag + '-' + t : undefined }); mqBeep(); /* không đọc tên bằng giọng máy: chỉ tiếng bíp và chữ */
-    if (document.hidden) {
-      try { if (window.Notification && Notification.permission === 'granted') new Notification('Điều hành buổi', { body: t, tag: (opt && opt.tag) || 'mq', renotify: true }); } catch (e) { /* bỏ qua */ }
-      if (!mqFlashT) { mqTitle0 = document.title; let k = 0; mqFlashT = setInterval(() => { document.title = k++ % 2 ? mqTitle0 : '(!) ' + t; if (!document.hidden) { clearInterval(mqFlashT); mqFlashT = 0; document.title = mqTitle0; } }, 1000); }
-    }
-    return r;
-  };
-  let mqNewT = '', mqNewIds = [], mqInSeen = null, mqOddT = {}, mqOkU = (() => { try { return JSON.parse(sessionStorage.getItem('itts-mq-oku') || '{}') || {}; } catch (e) { return {}; } })(), /* Đúng học viên (tên Zoom không khớp): giữ qua F5 */ mqLastIn = null, mqPrevSt = '', mqGoneTm = 0;
-  /* Đã bíp vắng 30 giây / đã bấm Chờ thêm cho lượt nào: giữ qua F5 (sessionStorage), không bíp lại, khối không bung lại (QA 17/12/2026) */
-  const mqSS = (k, v) => { try { if (v === undefined) return sessionStorage.getItem('itts-mq-' + k) || ''; if (v) sessionStorage.setItem('itts-mq-' + k, v); else sessionStorage.removeItem('itts-mq-' + k); } catch (e) { /* bỏ qua */ } return v || ''; };
-  let mqGoneWarned = mqSS('gwarn'), mqGoneWait = mqSS('gwait');
-  const mqGoneWarn = 30000; /* vắng bao lâu (tính từ lúc đã rời phòng) thì bật thẻ cảnh báo: bằng khoảng app học viên tự vào lại sau F5 */
-  const mqNm = (s) => String(s || '').replace(/\s*\(\d{3,8}\)\s*$/, ''); /* tên hiển thị trong Zoom kèm mã lượt "(8641)": chữ báo Mentor bỏ mã */
-  /* Trạng thái lượt hiện tại cho mentor (16/12/2026, anh hỏi): call = đang gọi, conn = học viên đã bấm Vào phòng / đang ở phòng chờ Zoom,
-     in = trong phòng, left = học viên đã rời Zoom (bấm Kết thúc hoặc thoát) mà máy chủ chưa báo xong lượt. mqWasIn: lượt nào đã từng thấy trong Zoom; mqCall0: callAt lúc mới gọi */
-  let mqPzLast = -1, mqPzManual = false, mqCurSt = '', mqCurId = '', mqWasIn = {}, mqCall0 = {}, mqLeftPoll = '', mqGoneAt = 0, mqFrz = null;
-  /* Trang Điều hành buổi. Chưa vào ca: một màn gọn với nút Vào trực (app tự vào phòng trống theo thứ tự). Đang trực: thanh trên (phòng, đồng hồ lượt, kết nối, nút lượt), hàng chờ bên trái, Zoom ở giữa, hồ sơ học viên bên phải */
-  /* Mở phòng Zoom vai chủ trì ngay trong trang (bấm Mở phòng Zoom, hoặc tự mở sau khi Vào trực) */
-  function mqZOpen(auto) {
-      const room = mqHostRoom, rr = A.mq.rooms().find((x) => x.id === room); mqZ = { st: 'joining', auto: auto === true }; rerender();
-      /* Kiểm mic, camera của Mentor trước (trình duyệt hỏi quyền ngay lúc bấm); mic bị chặn thì dừng và chỉ cách bật lại */
-      A.mq.devCheck().then((D) => (D.mic === 'block' ? null : A.mq.host(room))).then((res) => {
-        if (res === null && A.mq.dev().mic === 'block') { mqZ = { st: '', err: 'Mic đang bị chặn nên học viên không nghe được bạn. ' + A.mq.tx(A.mq.devHelp()) }; return rerender(); }
-        if (!res || !res.zoom) { mqZ = { st: '', err: (res && res.error && res.error !== 'key' ? res.error : res && res.error === 'key' ? 'Sai mật khẩu máy chủ.' : 'Máy chủ chưa phản hồi.') }; return rerender(); }
-        const el = document.createElement('div'); el.className = 'mqh-zhost'; el.setAttribute('data-keep', ''); mqZ = { st: 'on', el, host: !!res.zoom.zak, why: res.hostWhy || '', wr: res.wr || '', auto: !!mqZ.auto }; rerender();
-        setTimeout(() => A.mq.zoom.join(el, res.zoom, A.mq.myName(), () => { if (mqZ.el === el) { mqZ = { st: '' }; rerender(); } }, { img: (rr && rr.img) || '', mentor: A.mq.myName() })
-          .then(() => { if (mqZ.el === el) { mqZ.ok = true; rerender(); A.mq.poll(true); } })
-          .catch((err) => { const z = A.mq.zoom.why(err); el.remove(); mqZ = { st: '', err: (z.kind === 'notStarted' ? 'Máy chủ chưa vào được vai chủ trì, báo quản trị kiểm tra khóa Zoom API.' : z.kind === 'load' ? 'Máy này chưa tải được Zoom. Bạn kiểm tra mạng, tắt tiện ích chặn quảng cáo rồi bấm Thử lại.' : z.kind === 'sig' ? 'Zoom không nhận khóa của phòng. Bạn báo quản trị kiểm tra khóa Zoom.' : 'Zoom chưa mở được phòng. Bạn bấm Thử lại, vẫn lỗi thì báo sự cố.') + (z.code && z.kind !== 'load' ? ' (mã ' + z.code + ')' : '') }; rerender(); }), 60);
-      });
-  }
-  /* Cột phải Điều hành buổi đổi thứ tự thẻ (Hàng chờ lên đầu khi có người, Hôm nay xuống cuối; anh 17/12/2026): thẻ trượt về chỗ mới thay vì nhảy (FLIP),
-     thẻ mới hiện dần. Đo theo data-tour-at vì A.morph giữ nút theo vị trí. Người dùng chọn giảm chuyển động thì đổi chỗ ngay */
-  const mqFlip = (fn) => {
-    const Q = () => [...document.querySelectorAll('.mqs-side > section[data-tour-at]')], R0 = {}, K0 = new Map();
-    Q().forEach((x) => { R0[x.dataset.tourAt] = x.getBoundingClientRect().top; K0.set(x, x.dataset.tourAt); });
-    fn();
-    /* A.morph giữ nút theo vị trí: thẻ ở chỗ cũ đổi sang thẻ khác thì danh sách bên trong về đầu, không mang vị trí cuộn của thẻ trước */
-    Q().forEach((x) => { if (K0.has(x) && K0.get(x) !== x.dataset.tourAt) x.querySelectorAll('.mqs-today').forEach((u) => { u.scrollTop = 0; }); });
-    if (!Object.keys(R0).length || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-    Q().forEach((x) => { if (!x.animate) return; const t0 = R0[x.dataset.tourAt], t1 = x.getBoundingClientRect().top;
-      try { if (t0 == null) x.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' }); else if (Math.abs(t0 - t1) > 2) x.animate([{ transform: `translateY(${t0 - t1}px)` }, { transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.2,.7,.2,1)' }); } catch (e) { /* bỏ qua */ } });
-  };
-  /* Đồng hồ lượt mm:ss (âm = quá giờ) */
-  const mqClock = (ms) => { const s = ms >= 0 ? Math.ceil(ms / 1000) : Math.floor(-ms / 1000); /* làm tròn lên như đồng hồ học viên (mmss): hai bên cùng một số */ return (ms < 0 ? '+' : '') + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-  /* Bản nháp ghi chú theo lượt (giữ khi trang vẽ lại) */
-  const mqND = {};
-  /* Nháp gõ dở của Mentor (ghi chú, lời dặn, tài liệu của lượt; câu trả lời tin nhắn): ghi ngay vào máy này mỗi lần gõ, mỗi mục một khóa riêng
-     (nhiều tab không xóa nháp của nhau). Tải lại trang thì hiện lại, nhưng chỉ khi bản trên máy chủ chưa đổi kể từ lúc bắt đầu gõ (base), để nháp cũ
-     không đè ghi chú đã lưu ở máy khác. Lượt đang diễn ra: ghi chú còn tự gửi lên máy chủ như cũ (mqAutoSave). Gửi, lưu xong thì xóa nháp. docs/10 mục 25 "Tự lưu nháp" */
-  const MQ_DK = 'itts-mqd:', mqDkOk = {};
-  /* Mốc của nháp: nội dung ghi chú, lời dặn, mức hiểu đang có trên máy chủ (không dùng giờ lưu, vì mỗi lần tự lưu giờ đổi) */
-  const mqNb = (x) => String(x.note || '').trim() + '\u0001' + String(x.tip || '').trim() + '\u0001' + (+x.rate || 0);
-  /* Đăng xuất / mã bị thu hồi: xóa mọi nháp trên máy, Mentor sau dùng chung máy không thấy nháp của người trước */
-  const mqDkClear = () => { try { Object.keys(localStorage).forEach((k) => { if (k.startsWith(MQ_DK)) localStorage.removeItem(k); }); } catch (x) { /* bỏ qua */ } [mqND, mqAnsD, mqDkOk].forEach((o) => Object.keys(o).forEach((k) => delete o[k])); };
-  const dkGet = (k) => { try { return JSON.parse(localStorage.getItem(MQ_DK + k) || 'null'); } catch (e) { return null; } };
-  const dkSet = (k, o) => { try { if (o) localStorage.setItem(MQ_DK + k, JSON.stringify(Object.assign(o, { at: Date.now() }))); else localStorage.removeItem(MQ_DK + k); mqDkOk[k] = !!o; return true; } catch (e) { mqDkOk[k] = false; return false; } };
-  try { Object.keys(localStorage).forEach((k) => { if (!k.startsWith(MQ_DK)) return; let o = null; try { o = JSON.parse(localStorage.getItem(k)); } catch (e) { o = null; } if (!o || Date.now() - (+o.at || 0) > 3 * 864e5) localStorage.removeItem(k); }); } catch (e) { /* bỏ qua */ }
-  const mqNdKeep = () => Object.keys(mqND).forEach((id) => { const D = mqND[id]; if (!D || typeof D !== 'object' || !('note' in D)) return; const k = 'n:' + id; if (D.dirty) dkSet(k, { d: { note: D.note, tip: D.tip, rate: D.rate, tags: D.tags, docs: D.docs, hw: D.hw }, base: D.base }); else if (mqDkOk[k]) { dkSet(k, null); delete mqDkOk[k]; } });
-  const mqAnsBase = (a) => String((A.mq.cur(a) || {}).answer || '') + '|' + (a.status || '');
-  const mqAnsGet = (a) => { if (mqAnsD[a.id] == null) { const o = dkGet('a:' + a.id); if (o && o.base === mqAnsBase(a) && a.status !== 'off') { mqAnsD[a.id] = o.v; mqDkOk['a:' + a.id] = true; } else if (o) dkSet('a:' + a.id, null); } return mqAnsD[a.id] != null ? mqAnsD[a.id] : (A.mq.cur(a) || {}).answer || ''; };
-  addEventListener('pagehide', () => mqNdKeep());
-  document.addEventListener('visibilitychange', () => { if (document.hidden) mqNdKeep(); });
-  const mqDraft = (e) => {
-    if (mqND[e.id]) return mqND[e.id];
-    const D = mqND[e.id] = { note: e.note || '', tip: e.tip || '', rate: e.rate || 0, tags: (e.tags || []).slice(), docs: (e.docs || []).map((z) => Object.assign({}, z)), hw: e.hw ? Object.assign({}, e.hw) : null, dirty: false, base: mqNb(e) };
-    /* Nháp còn trên máy (tải lại trang giữa chừng) và máy chủ chưa có bản mới hơn: hiện lại; lượt đang diễn ra thì gửi lên như khi đang gõ */
-    const o = dkGet('n:' + e.id);
-    if (o && o.d && o.base === D.base && !same(o.d, { note: D.note, tip: D.tip, rate: D.rate, tags: D.tags, docs: D.docs, hw: D.hw })) { Object.assign(D, o.d, { dirty: true }); mqDkOk['n:' + e.id] = true; if (mqLive(e)) setTimeout(() => mqAutoSave(e), 0); } else if (o) dkSet('n:' + e.id, null);
-    return D;
-  };
-  /* auto: tự lưu, không đụng bài luyện chưa bấm Giao bài / Lưu bài đã sửa; link sai thì báo ở dòng trạng thái, không bật thông báo */
-  const mqNoteSave = (e, say, auto) => {
-    const D = mqDraft(e), docs = D.docs.map((z) => ({ t: String(z.t || '').trim(), u: String(z.u || '').trim() })).filter((z) => z.u);
-    const bad = docs.find((z) => !/^https:\/\//.test(z.u)); if (bad) { if (auto) D.bad = 1; else A.toast('Link tài liệu phải bắt đầu bằng https://'); return false; } D.bad = 0;
-    const hw = auto ? undefined : D.hw ? { t: D.hw.t, n: Math.max(1, Math.min(30, +D.hw.n || 10)), due: D.hw.due || '', msg: String(D.hw.msg || '').trim().slice(0, 300), b: D.hw.b == null ? null : D.hw.b, at: D.hw.at || Date.now() } : e.hw ? '' : undefined;
-    const base0 = D.base; A.mq.turnNote(e.id, Object.assign({ note: D.note.trim(), tip: D.tip.trim(), rate: D.rate || '', tags: D.tags, docs }, hw !== undefined ? { hw } : {}));
-    D.dirty = false; D.docs = docs; D.sent = (D.sent || 0) + 1; D.fail = 0; const nth = D.sent; D.wait = 1;
-    /* Máy chủ chưa nhận: giữ nháp trên máy, báo rõ, tự gửi lại sau 5 giây (lượt đã xong thì nút Lưu đỏ trở lại) */
-    A.mq.sent().then((ok) => { if (mqND[e.id] !== D || nth !== D.sent) return; D.wait = 0; if (ok) { mqNdKeep(); mqNoteSt(e, D); return; } D.dirty = true; D.fail = 1; D.base = base0; mqNdKeep(); mqNoteSt(e, D); A.toast('Chưa lưu được ghi chú của ' + (e.name || 'học viên') + '. Nháp vẫn giữ trên máy này.', { type: 'warn', key: 'mq-note' }); const x = A.mq.read(false).list.find((z) => z.id === e.id); if (x && mqLive(x)) setTimeout(() => { if (D.fail) mqAutoSave(x, true); }, 5000); else rerender(); });
-    D.base = mqNb(D); /* mốc mới = bản vừa gửi, nháp gõ tiếp sau đó vẫn hiện lại khi tải trang */
-    log('Ghi chú lượt Mentor của ' + (e.name || e.id)); if (say) A.toast(D.hw ? 'Đã lưu. Học viên thấy bài luyện được giao trong app' : D.tip || docs.length ? 'Đã lưu. Học viên thấy lời dặn và tài liệu trong app' : 'Đã lưu ghi chú'); return true;
-  };
-  /* Nút Lưu đổi theo trạng thái: chưa lưu = nút chính đỏ "Lưu"; đã lưu, chưa sửa gì = nút viền mờ "Đã lưu" (không còn nhãn đã lưu cạnh nút Lưu đỏ) */
-  /* Tự lưu (16/12/2026, anh: bớt nút): bấm mức hiểu, nhãn là lưu ngay; gõ ghi chú, lời dặn thì lưu sau 1,5 giây ngừng gõ. Chỉ còn dòng trạng thái nhỏ */
-  const mqLive = (e) => e.status === 'in' || e.status === 'call';
-  const mqNoteSt = () => { if (route === 'mentorq') rerender(); }; /* dòng Đang lưu, Đã lưu ở thẻ ghi chú: mqSaveBtn */
-  let mqAutoT = 0;
-  const mqAutoSave = (e, now) => { if (!mqLive(e)) return; /* lượt đã xong: chỉ lưu khi bấm Lưu */ clearTimeout(mqAutoT); const go = () => { const D = mqDraft(e); if (D.dirty && !mqNoteSave(e, false, true)) { if (D.bad) mqNoteSt(); return; } if (!D.dirty) mqNoteSt(); }; if (now) go(); else mqAutoT = setTimeout(go, 1500); };
-  const mqStars = (n) => (n ? '★'.repeat(n) + '☆'.repeat(5 - n) : '');
+  /* Phần Mentor (Điều hành buổi, Cổng Mentor, Tài khoản Mentor) viết bằng TypeScript ở next/man/mentor/dieu-hanh, đóng gói thành src/admin/mentor-qt.js.
+     MS là trạng thái chung; các get đọc trễ vì hàm nằm phía dưới file này */
+  const MT = A.qtrMentor({
+    W, same, readJSON, get route() { return route; }, get root() { return root; }, get render() { return render; }, get rerender() { return rerender; }, get navRedraw() { return navRedraw; },
+    get mpNavN() { return mpNavN; }, get secHref() { return secHref; }, get log() { return log; }, get markDirty() { return markDirty; },
+  }), { S: MS, mpLoad, mqFlip, mqZAttach, teamLoad} = MT;
   /* Điểm mạnh, yếu theo dạng câu của học viên (gửi kèm lượt, P.wt = [[dạng, đúng, số câu gần đây, đủ dữ liệu]]) và gợi ý cho Mentor */
   // Ô mật khẩu/mã có nút con mắt để xem lại (dùng chung cho admin và Cổng Mentor)
   const pwBox = (input, st) => `<span class="pw-box"${st ? ` style="${st}"` : ''}>${input}<button type="button" class="pw-eye" aria-label="Hiện mật khẩu" title="Hiện mật khẩu">${IC.eye}</button></span>`;
@@ -940,70 +786,6 @@
     const show = i.type === 'password'; i.type = show ? 'text' : 'password';
     const lb = show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'; b.innerHTML = show ? IC.eyeOff : IC.eye; b.setAttribute('aria-label', lb); b.title = lb; b.classList.toggle('on', show); i.focus();
   });
-  const MQT = () => A.QTYPES || {};
-  const mqTypeAvail = (t) => (A.allQs ? A.allQs().filter((x) => x.t === t).length : 0);
-  const mqWeakest = (P) => { const L = (P && P.wt) || []; return L.filter((w) => w[3] && w[2] && w[1] / w[2] < 0.8).sort((a, b) => a[1] / a[2] - b[1] / b[2])[0] || null; };
-  /* Gọn (16/12/2026): chỉ hiện các dạng đủ dữ liệu, yếu nhất trước, tối đa 4; các dạng chưa đủ gộp một dòng.
-     Gợi ý chỉ là chữ (nút giao bài nằm một chỗ ở thẻ Ghi chú, mục Gửi kèm) */
-  /* Giao bài luyện (gọn cho lúc đang gọi, 16/12/2026): chưa giao thì 1 chạm vào dạng yếu là giao luôn (lưu ngay, học viên thấy ngay);
-     đã giao thì chỉ một dòng tóm tắt kèm Sửa, Bỏ; bấm Sửa mới hiện các ô chọn dạng, số câu, hạn, lời dặn */
-  /* Hồ sơ học viên: tên bài làm gọn cho Mentor đọc lướt. "Reading mini test 2 (có bộ đếm)" → Đọc · Mini test 2; "Thi thử · Đề 1 (Nghe + Đọc)" → Thi thử · Đề 1 (Nghe + Đọc) */
-  const MQ_SK = { reading: 'Đọc', listening: 'Nghe', writing: 'Viết', speaking: 'Nói', mock: 'Thi thử' };
-  const mqTestLabel = (t) => {
-    let n = String(t.n || '').replace(/\s*\(có (?:bộ đếm|bấm giờ)\)/i, '').trim(), k = MQ_SK[t.k] || '';
-    const m = n.match(/^(thi thử[^·]*)·\s*/i); if (m) { k = m[1].trim().replace(/^thi thử/i, 'Thi thử'); n = n.slice(m[0].length); } /* giữ bậc: "Thi thử A2" */
-    const w = n.match(/^(reading|listening|writing|speaking)\s+/i); if (w) { k = k || MQ_SK[w[1].toLowerCase()]; n = n.slice(w[0].length); }
-    n = n.replace(/^thi thử\s*/i, '') || n; if (!k && /thi thử/i.test(String(t.n))) k = 'Thi thử';
-    return { k: k || 'Bài làm', n: n ? n[0].toUpperCase() + n.slice(1) : '' };
-  };
-  /* Câu hỏi học viên: có câu hỏi, tệp hay ngữ cảnh thì đóng khung; không ghi gì thì một dòng chữ phụ, không để ô trống chiếm chỗ.
-     Kỹ năng mặc định ("Câu hỏi") không nói thêm gì nên không hiện nhãn */
-  /* mode 'info': hồ sơ học viên (cột phải); mode 'form': ghi chú, giao bài, lời dặn, tài liệu (dưới khung video, anh chọn 16/12/2026) */
-  /* ================= Cổng Mentor (mentor.html, window.ITTS_PORTAL = 'mentor') và Tài khoản Mentor (admin) =================
-     Cổng Mentor: mỗi Mentor đăng nhập bằng mã riêng do quản trị tạo (máy chủ chỉ lưu bản băm) hoặc mã dùng thử, chỉ thấy việc của mình:
-     Tổng quan, Điều hành buổi, Học viên đã gặp, Báo sự cố. Không có mật khẩu quản trị, nối Zoom, cài đặt, cộng bù. */
-  const WD = ['CN', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
-  const vnDay = (t) => new Date((t || Date.now()) + 7 * 3600e3).toISOString().slice(0, 10);
-  let ME = null, MESTAT = null, MEISS = [], MEERR = '', mpBusy = false, mpQ = '', mpEdit = '', mpKind = '', mpAt = 0;
-  const DEMO_ME = { id: 'demo', name: 'Mentor mẫu', demo: true, rooms: [], shifts: [] };
-  /* Demo chỉ khi không có địa chỉ máy chủ hoặc máy chủ chưa có mã Hỏi Mentor; đang dò máy chủ thì chờ, không vội vào tài khoản mẫu */
-  const MP_T0 = Date.now(); let mpSlowT = 0;
-  const mpWait = () => !!(A.mq && A.mq.srv() === 'wait');
-  const mpDemo = () => !A.mq || !A.mq.url() || A.mq.srv() === 'no';
-  const canRoomP = () => true;
-  const mpInit = (n) => String(n || 'M').trim().split(/\s+/).slice(-2).map((w) => w[0]).join('').toUpperCase();
-  /* Tải tài khoản, thống kê, sự cố của Mentor đang đăng nhập (cổng) */
-  /* Bị quản trị Mời ra và khóa (hoặc đổi mã) giữa ca: máy chủ trả lỗi key, rời Zoom ngay và về màn đăng nhập kèm lời báo rõ */
-  /* Số đỏ trên menu tự cập nhật ở mọi trang của Cổng Mentor (dữ liệu vẫn được hỏi máy chủ mỗi giây), không chỉ khi đang mở Điều hành buổi */
-  if (PORTAL && A.mq) { let mpNavLast = ''; const f = () => { if (!ME) return; const x = mpNavN(), k = x.n + '|' + x.t; if (k !== mpNavLast) { mpNavLast = k; navRedraw(); } }; A.mq.onSync(f); setInterval(f, 2000); }
-  if (PORTAL && A.mq) A.mq.onLocked = () => { if (!ME || ME.demo) return; try { A.mq.zoom.leave(); } catch (e) { /* bỏ qua */ } if (mqZ.el) mqZ.el.remove(); mqZ = { st: '' }; mqHostRoom = ''; mqShiftClear(); localStorage.removeItem(A.mq.AKEY); ME = null; MEERR = A.mq.tx('mpTokLocked'); render(); };
-  let mpFail = 0; /* mất mạng: 5 giây mới thử lại một lần. Trước đây vẽ xong lại gọi, gọi hỏng lại vẽ, vài trăm lần mỗi giây */
-  const mpLoad = (force) => {
-    if (ME && ME.demo && !mpDemo() && !mpWait()) { ME = null; mpAt = 0; } /* máy chủ vừa trả lời: bỏ tài khoản mẫu */
-    if (mpBusy || (!force && Date.now() - mpAt < 60000 && ME)) return false;
-    if (mpWait() || (!force && Date.now() - mpFail < 5000)) return false;
-    /* Bản demo (chưa nối máy chủ): cũng qua thẻ nhập token như thật (anh 18/12/2026), nhận token dùng thử đặt ở admin › Tài khoản Mentor trên máy này */
-    if (mpDemo()) { const k = localStorage.getItem(A.mq.AKEY); if (!ME && k) { if (mpTok() && k === mpTok()) { ME = DEMO_ME; if (!localStorage.getItem(A.mq.BYK)) localStorage.setItem(A.mq.BYK, ME.name); } else { localStorage.removeItem(A.mq.AKEY); MEERR = A.mq.tx('mpTokBad'); } } return false; }
-    if (!localStorage.getItem(A.mq.AKEY)) return false;
-    mpBusy = true;
-    A.mq.send('me').then((r) => {
-      mpBusy = false; mpAt = Date.now();
-      if (r && r.ok && r.me) { ME = r.me; MESTAT = r.stats || null; MEISS = r.issues || []; MEERR = ''; localStorage.setItem(A.mq.BYK, ME.name); }
-      else if (r && r.error === 'key') { localStorage.removeItem(A.mq.AKEY); mqDkClear(); ME = null; MEERR = A.mq.tx('mpTokBad'); }
-      else if (!ME) { const cu = MEERR; MEERR = 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'; mpFail = Date.now(); setTimeout(() => mpLoad(), 5100); if (cu === MEERR && root.querySelector('#mp-code')) return; }
-      const was = document.querySelector('.mp-login, .mp-boot'); render(); if (was && ME && A.tourCheck) setTimeout(A.tourCheck, 200); /* vừa đăng nhập: chạy tour lần đầu */
-    });
-  };
-  /* Lượt của Mentor này (cổng) hoặc mọi lượt (bản demo) */
-  const mpTurns = () => { const d = A.mq.read(false); return d.list.concat(d.hist).filter((e) => ['done', 'skip'].includes(e.status) && (!ME || ME.demo || e.mt === ME.id)).sort((a, b) => (b.endAt || b.at) - (a.endAt || a.at)); };
-  const mpStatsNow = () => {
-    let S = MESTAT;
-    if (!S || (ME && ME.demo)) { S = { n: 0, m: 0, d: {}, rs: 0, rn: 0 }; mpTurns().filter((e) => e.status === 'done').forEach((e) => { S.n++; S.m += Math.round(((e.endAt || 0) - (e.inAt || e.endAt || 0)) / 6e4); const k = vnDay(e.endAt || e.at); S.d[k] = (S.d[k] || 0) + 1; if (e.rate) { S.rs += e.rate; S.rn++; } }); }
-    const sum = (n) => { let t = 0; for (let i = 0; i < n; i++) t += (S.d || {})[vnDay(Date.now() - i * 864e5)] || 0; return t; };
-    return { today: sum(1), w: sum(7), m30: sum(30), n: S.n || 0, mins: S.m || 0, avg: S.rn ? Math.round((S.rs / S.rn) * 10) / 10 : 0, rn: S.rn || 0 };
-  };
-  const mpRoomName = (id) => { const r = A.mq.rooms().concat(A.mq.roomsAll ? A.mq.roomsAll() : []).find((x) => x.id === id); return r ? A.mq.roomName(r) : id || 'Phòng nào cũng được'; };
-  const mpMyLive = () => A.mq.rooms().find((r) => { const L = A.mq.liveBy(r.id); return L && L.mine; });
 
   /* Chỉ báo đang tải dùng chung (cùng kiểu vòng quay co-spin của app: thanh toán, kiểm tra mic) thay cho nhãn chữ trơ (anh 17/12/2026: "thiết kế chưa đẹp") */
   function qtrBusy(t) { return `<div class="co-busy flex items-center gap-2.5 qtr-busy text-mute text-14 font-semibold" role="status"><span class="co-spin" aria-hidden="true"></span><span>${esc(t)}</span></div>`; }
@@ -1014,60 +796,6 @@
     /* Đang bán thật: hỏi máy chủ, đúng thì máy này dùng luôn mật khẩu đó cho đơn, bài nộp, câu hỏi */
     if (u0 === 'admin' && pw && A.auth.adminSafe()) { A.busyBtn(fetch(A.afi.api(), { method: 'POST', body: new URLSearchParams({ action: 'mentor_ord_list', key: pw }) }).then((r) => r.json()).catch(() => ({ error: 'net' })).then((r) => { /* mất mạng, hoặc địa chỉ máy chủ bị gõ sai: máy đã lưu đúng mật khẩu này vẫn vào được để sửa */ if (r.error === 'net' && pw === localStorage.getItem((A.mq && A.mq.AKEY) || 'itts-mq-key')) { A.auth.enterAdmin(); return; } if (r.ok) { localStorage.setItem((A.mq && A.mq.AKEY) || 'itts-mq-key', pw); A.auth.enterAdmin(); return; } ADMERR = r.error === 'key' ? 'Mật khẩu chưa đúng. App đang bán thật nên trang này dùng mật khẩu máy chủ.' : 'Chưa kết nối được máy chủ. Bạn thử lại nhé.'; render(); const i = root.querySelector('#adm-u'); if (i) i.value = u0; }), f.querySelector('button[type=submit], .qtr-btn')); return; }
     const m = A.auth.login(v('adm-u'), v('adm-p'), { adminOnly: true }); if (m) { const u = v('adm-u'); ADMERR = m; render(); const i = root.querySelector('#adm-u'); if (i) i.value = u; const p = root.querySelector(/Mật khẩu/.test(m) ? '#adm-p' : '#adm-u'); if (p) p.focus(); } });
-  /* Màn đăng nhập Cổng Mentor (anh 18/12/2026): chỉ nhập token, thẻ đăng nhập riêng cùng kiểu trang quản trị; dòng gợi ý token dùng thử dưới nút
-     (token lấy từ máy chủ qua ping, quản trị đặt ở admin › Tài khoản Mentor; chữ ở Cài đặt Mentor › Chữ, mpTok*) */
-  /* Token dùng thử: máy chủ trả qua ping; bản demo lấy bản đặt trên máy này. Bấm token là tự điền ô (gõ trên điện thoại dễ sai dấu -) */
-  const mpTok = () => (mpDemo() ? String(TEAMDEMO.tok || '') : String((A.mq.net() || {}).tok || ''));
-  root.addEventListener('submit', (e) => { const f = e.target.closest && e.target.closest('[data-mpform]'); if (!f) return; e.preventDefault(); mpTokGo(); });
-  const mpTokGo = () => { const v = String((root.querySelector('#mp-code') || {}).value || '').trim(); if (v.length < 8) { MEERR = A.mq.tx('mpTokShort'); render(); const i = root.querySelector('#mp-code'); if (i) { i.value = v; i.focus(); } return; } localStorage.setItem(A.mq.AKEY, v); MEERR = ''; mpLoad(true); render(); };
-
-  /* Tổng quan của Mentor: trạng thái lúc này, ca tới, số liệu, học viên gần đây, việc cần làm */
-  /* Học viên đã gặp: gom theo học viên, các lượt kèm đánh giá, ghi chú, lời dặn; sửa ghi chú tại chỗ */
-  /* Báo sự cố cho quản trị */
-  /* Đường kết nối gọn cho Điều hành buổi trong cổng (thay ô máy chủ, mật khẩu của admin) */
-
-  /* ---------------- Admin › Tài khoản Mentor ---------------- */
-  /* Token dùng thử của Cổng Mentor (anh 18/12/2026): một token cố định hiện ở dòng gợi ý dưới khung đăng nhập cổng, vào cổng với tên Mentor chọn ở đây.
-     Máy chủ giữ (MENTOR_DEMO, mentor.gs); bản demo giữ trên máy này. Mặc định mentor-12345 = MQ_DEMO_TOK của mentor.gs */
-  const TEAMDEMO0 = { tok: 'mentor-12345', id: '' };
-  let TEAMDEMO = Object.assign({}, TEAMDEMO0, readJSON('itts-mq-demo', null) || {}), demoDirty = false;
-  const mtTokErr = () => (TEAMDEMO.tok && TEAMDEMO.tok.length < 8 ? 'Mã cần ít nhất 8 ký tự.' : '');
-  let TEAM = null, teamSrc = '', TEAMISS = [], teamDirty = false, teamCodes = {}, teamBusy = false, teamAt = 0;
-  const teamLive = () => A.mq && A.mq.api() && A.mq.srv() === 'ok' && !!localStorage.getItem(A.mq.AKEY);
-  const teamSeed = (L) => { if (!Array.isArray(L) || L.length) return L; const S = ((A.MENTOR_ROOM || {}).team) || []; if (!S.length) return L; teamDirty = true; return S.map((m, i) => ({ id: 'm' + Date.now().toString(36) + i, name: m.name, on: true, rooms: [], shifts: [], hasCode: false })); };
-  const teamLoad = (force, soft) => { /* soft: tải ngầm mỗi phút, không vẽ lại trang đang gõ dở */
-    if (!A.mq) return;
-    if (!teamLive()) { if (!TEAM) { teamSrc = 'demo'; TEAM = teamSeed(readJSON('itts-mq-team', [])); TEAMISS = readJSON('itts-mp-issues', []); navRedraw(); } return; }
-    if (teamSrc === 'demo') { TEAM = null; teamDirty = false; teamCodes = {}; teamSrc = ''; } /* máy chủ vừa sẵn sàng: bỏ danh sách demo */
-    if (teamBusy || (!force && TEAM && Date.now() - teamAt < 120000)) return;
-    teamBusy = true; A.mq.send('team').then((r) => { teamBusy = false; teamAt = Date.now(); if (r && r.ok && r.team) { if (!teamDirty) { teamSrc = 'srv'; TEAM = teamSeed(r.team); if (r.demo) TEAMDEMO = { tok: String(r.demo.tok || ''), id: String(r.demo.id || '') }; } TEAMISS = r.issues || []; TEAMADM = r.adminStats; } navRedraw(); if (soft && (route !== 'mtiss' && route !== 'dash' || /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '') || document.querySelector('.dlg-back'))) return; if (route === 'mteam' || route === 'mentorq' || route === 'mtiss' || route === 'dash' || route === 'moban') rerender(); });
-  };
-  const teamSave = () => {
-    if (mtTokErr()) { A.toast(mtTokErr(), 'warn'); const i = root.querySelector('.mt-tok'); if (i) i.focus(); return Promise.resolve(false); }
-    if (!teamLive()) { TEAM.forEach((m) => { if (teamCodes[m.id]) m.hasCode = true; }); localStorage.setItem('itts-mq-team', JSON.stringify(TEAM)); localStorage.setItem('itts-mq-demo', JSON.stringify(TEAMDEMO)); teamDirty = false; demoDirty = false; teamCodes = {}; A.toast('Đã lưu trên máy này (bản demo)'); return Promise.resolve(true); }
-    const codes = teamCodes; return A.mq.send('teamset', Object.assign({ team: JSON.stringify(TEAM.map((m) => ({ id: m.id, name: m.name, on: m.on, k: m.k || 0, xung: m.xung || 'thầy', voice: m.voice || 'nu', rooms: [], shifts: [] }))), codes: JSON.stringify(codes) }, demoDirty ? { demo: JSON.stringify(TEAMDEMO) } : {})).then((r) => {
-      if (r && r.ok && r.team) { TEAM = r.team; demoDirty = false; if (r.demo) TEAMDEMO = { tok: String(r.demo.tok || ''), id: String(r.demo.id || '') }; TEAMISS = r.issues || TEAMISS; teamDirty = false; teamCodes = {}; log('Tài khoản Mentor: lưu danh sách Mentor'); A.toast('Đã lưu danh sách Mentor'); rerender(); return true; }
-      A.toast((r && r.error) || 'Chưa lưu được, thử lại'); return false; });
-  };
-  const newCode = () => { const a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', b = new Uint8Array(12); crypto.getRandomValues(b); const s = [...b].map((x) => a[x % a.length]).join(''); return 'MT-' + s.slice(0, 4) + '-' + s.slice(4, 8) + '-' + s.slice(8); };
-  const portalUrl = () => A.mq.cfg().portalUrl || (A.loc.clean ? A.loc.root + 'mentor/' : location.href.replace(/[^/]*([?#].*)?$/, '') + 'mentor.html');
-  /* Thẻ Token dùng thử: ô token + chọn tên Mentor; token trống = tắt (cổng ẩn dòng gợi ý) */
-
-  /* Khung trang của Cổng Mentor: menu 5 trang, thẻ người dùng (tên, trạng thái, đăng xuất), thanh trên gọn */
-  let mpSrvSeen = '', mpSrvOkAt = 0;
-  /* Hỏi máy chủ token dùng thử (dòng gợi ý dưới khung đăng nhập); lần đầu xong thì vẽ lại màn đăng nhập (không xóa token đang gõ) */
-  const mpPing = () => { const NN = A.mq.net(), first = typeof NN.tok !== 'string'; NN.pinging = true; NN.pingAt = Date.now();
-    A.mq.send('ping').then(() => { const N2 = A.mq.net(); N2.pinging = false; if (typeof N2.tok !== 'string') N2.tok = ''; if (first && !ME) { if (document.querySelector('.mp-login, .mp-boot')) render(); } }); };
-  setInterval(() => { if (!PORTAL && A.mq && route === 'mteam' && teamSrc === 'demo' && teamLive()) rerender(); }, 1500); /* admin › Tài khoản Mentor: máy chủ trả lời sau lần vẽ đầu */
-  setInterval(() => { if (!PORTAL || !A.mq) return; const s = A.mq.srv() + (ME ? 1 : 0); if (s !== mpSrvSeen) { mpSrvSeen = s; if (!(document.activeElement && document.activeElement.id === 'mp-code')) { mpLoad(); render(); } } if (ME && route === 'mhome' && !document.querySelector('.dlg-back')) { A.mq.poll(); }
-    /* Màn đăng nhập: hỏi máy chủ token dùng thử một lần (30 giây/lần nếu chưa được) */
-    const lg = !ME && document.querySelector('.mp-login, .mp-boot'), NN = A.mq.net();
-    if (NN.pinging && Date.now() - (NN.pingAt || 0) > 15000) NN.pinging = false; /* lần hỏi treo (mạng) thì cho hỏi lại */
-    if (lg && A.mq.api() && typeof NN.tok !== 'string' && Date.now() - (NN.pingAt || 0) > 30000 && !NN.pinging) mpPing(); }, 1500);
-  /* Admin › Mentor › Đang trực (16/12/2026, anh: "đã có trang mentor rồi, trang này chỉ cần 1 quyền là kick giảng viên ra không cho vào lại"):
-     chỉ theo dõi các phòng; Mentor điều hành lượt, ghi chú, trả lời tin nhắn hỏi ở Cổng Mentor. Một thao tác: Mời ra và khóa
-     (máy chủ act kick: đóng phòng, học viên đang gặp về đầu hàng chờ, tài khoản Mentor chuyển Tạm khóa). Giữ bảng Cộng bù vì chỉ quản trị làm */
-  let mqKicked = null;
   /* ---------------- Tìm kiếm toàn bộ ---------------- */
   /* Tên trang cũ (trước khi sắp lại menu theo việc, 16/12/2026) → trang mới, để người quen tên cũ vẫn tìm ra */
   const OLD_NAMES = { 'Bảng điều khiển': 'dash', 'Tour hướng dẫn': 'TOUR', 'Tour trang quản trị': 'ADMIN_TOUR', 'Hướng dẫn': 'guide', 'Nội dung cần xem lại': 'pace', 'Điều hành Mentor': 'mentorq', 'Điều hành buổi': 'mentorq', 'Mentor đang trực': 'mentorq', 'Giá Mentor': 'mentor', 'Giá module': 'pricing', 'Danh sách khóa': 'courses', 'Soạn khóa học': 'courses', 'Khóa học & đề': 'courses', 'Danh sách module': 'modhub', 'Thông tin module': 'MODULES', 'Gói học trên app': 'APP_PLANS', 'Chữ trên giao diện': 'uitext', 'Chữ & ảnh sửa trên app': 'UI_EDITS', 'Cài đặt Mentor': 'MENTOR_ROOM', 'Trợ giúp': 'guide', 'Tour Cổng Mentor': 'MENTOR_TOUR', 'Tên và lời mở đầu sổ tay': 'GUIDEBOOK_BOOKS', 'Danh hiệu cuối phần': 'LESSON_RANKS', 'Báo sự cố của Mentor': 'mtiss' };
@@ -1116,9 +844,9 @@
       const id0 = h.startsWith('s/') ? h.slice(2).split('/')[0] : '';
       if (!SEC[id0]) { A.loc.replace(secHref('mhome')); return 0; }
       route = id0; mpLoad();
-      const y0 = scrollY, ruot = ME ? (id0 === 'mhome' ? M.mpHome() : id0 === 'mentorq' ? M.mentorQ() : id0 === 'mstud' ? M.mpStud() : id0 === 'baitap' ? (A.hwAdmin ? A.hwAdmin.page() : '') : M.mpIssue()) : null, than = ME ? M.shell(...(ruotCu = [ruot])) : M.mpLogin();
+      const y0 = scrollY, ruot = MS.ME ? (id0 === 'mhome' ? M.mpHome() : id0 === 'mentorq' ? M.mentorQ() : id0 === 'mstud' ? M.mpStud() : id0 === 'baitap' ? (A.hwAdmin ? A.hwAdmin.page() : '') : M.mpIssue()) : null, than = MS.ME ? M.shell(...(ruotCu = [ruot])) : M.mpLogin();
       mqFlip(() => A.qtrVe(root, than));
-      document.title = (ME ? (mqMsg() ? 'Tin nhắn hỏi' : SEC[id0].name) + ' · ' : '') + 'Cổng Mentor · The Tutors';
+      document.title = (MS.ME ? (mqMsg() ? 'Tin nhắn hỏi' : SEC[id0].name) + ' · ' : '') + 'Cổng Mentor · The Tutors';
       return y0;
     }
     /* Trang quản trị bắt đăng nhập tài khoản quản trị (anh 18/12/2026, bản demo: src/js/auth.js, admin / 12345). Phiên theo từng tab */
@@ -1149,230 +877,13 @@
   }
   /* Trang Điều hành buổi: vẽ lại kiểu "chỉ sửa chỗ đổi" (A.morph) để khung Zoom và cả trang không nháy khi hàng chờ, lượt, ghi chú đổi */
   let mqSoft = false;
-  const rerender = () => { const y = scrollY; mqSoft = route === 'mentorq'; try { render(); } finally { mqSoft = false; } if (Math.abs(scrollY - y) > 1) scrollTo(0, y); };
+  const rerender = () => { const y = scrollY; MS.mqSoft = route === 'mentorq'; try { render(); } finally { MS.mqSoft = false; } if (Math.abs(scrollY - y) > 1) scrollTo(0, y); };
   /* Vào trực: máy chủ chọn phòng trống đầu tiên theo thứ tự; dùng cho nút Vào trực */
   /* Video treo theo khi cuộn (anh nhắc 17/12/2026, mất từ lần thiết kế màn gọi video 16/12): đang trong phòng mà cuộn khiến khung video
      ra khỏi màn (xuống ghi chú lượt, hồ sơ, hàng chờ), video thu nhỏ nổi ở góc phải dưới; bấm vào thì cuộn về khung. Chỗ cũ giữ nguyên chiều cao để trang không nhảy.
      Không đổi chỗ phần tử Zoom (chỉ đổi kiểu hiển thị), nên cuộc gọi không gián đoạn */
   /* Bản thử (Cổng Mentor demo): gắn một khung video giả để kiểm tra tự động việc khung nổi khi cuộn; tài khoản thật không gọi được. */
-  if (PORTAL) A.mqDemoHost = () => { if (!ME || !ME.demo || mqZ.st) return false; const el = document.createElement('div'); el.className = 'mqh-zhost'; el.setAttribute('data-keep', ''); el.innerHTML = '<div style="width:100%;aspect-ratio:16/9;background:#2A2D36"></div>'; mqZ = { st: 'on', el }; rerender(); mqZAttach(); return true; };
-  let mqDockRaf = 0, mqDockH = 0, mqDockBar = null;
-  /* Cỡ và chỗ của khung nổi do Mentor kéo (anh 17/12/2026: "cho phép kéo để zoom", mặc định to tới mép trái cột hồ sơ), nhớ trên máy này */
-  const MQDK = 'itts-mq-dock', mqDK = () => readJSON(MQDK, {});
-  /* Đặt cỡ, chỗ cho khung nổi: W bề ngang hiển thị (mặc định: máy tính rộng tới mép trái cột phải, điện thoại 62% màn), r/b cách mép phải/dưới.
-     Thanh kéo (mqDockBar) dính ngay trên khung, cùng bề ngang; các tay nắm góc, cạnh phủ đúng chỗ khung */
-  const mqDkBarH = () => (innerWidth > 900 ? 36 : 44);
-  function mqDockFit(el, o) {
-    const w0 = parseFloat(el.style.width) || el.offsetWidth || 640, h0 = el.offsetHeight || 360, D = Object.assign(mqDK(), o || {}), wide = innerWidth > 900;
-    /* Trang quản trị thu cỡ cả giao diện (Cỡ hiển thị, vd. 90%): đổi số đo trên màn sang đơn vị CSS của trang */
-    const sb = document.body.getBoundingClientRect(), z = document.body.offsetWidth && sb.width ? sb.width / document.body.offsetWidth : 1, vw = innerWidth / z, vh = innerHeight / z;
-    const side = wide && document.querySelector('.mqs-side'), sl = side ? side.getBoundingClientRect().left / z : 0;
-    const def = wide ? (sl > 200 ? vw - sl - 20 : 480) : vw * 0.62, barH = mqDkBarH();
-    const k = Math.max(0.2, Math.min(1.5, Math.max(200, Math.min(vw - 16, D.w || def)) / w0, (vh * (wide ? 0.8 : 0.6)) / h0, (vh - barH - 16) / h0));
-    const W = w0 * k, H = h0 * k, r = Math.max(8, Math.min(vw - W - 8, D.r != null ? D.r : wide ? 20 : 12)), b = Math.max(8, Math.min(vh - H - barH - 8, D.b != null ? D.b : wide ? 20 : 12));
-    el.style.setProperty('--dk', k.toFixed(3)); el.style.right = r + 'px'; el.style.bottom = b + 'px';
-    if (mqDockBar) Object.assign(mqDockBar.style, { right: r + 'px', bottom: b + 'px', width: Math.round(W) + 'px', height: Math.round(H + barH) + 'px' });
-    /* Chừa chỗ dưới nội dung (không đệm vào body: thanh menu trái dính theo khung trang, đệm body làm menu hụt giữa chừng khi cuộn tới cuối) */
-    const de = document.documentElement; de.classList.add('mq-docked'); de.style.setProperty('--mqdkpad', Math.round(H + b + barH + 24) + 'px');
-    return { W, H, r, b, w0, vw, vh, barH };
-  }
-  /* Khung nổi (anh 17/12/2026: "thường người ta chỉ cần để ở góc hoặc cạnh của video"): kéo thanh trên để di chuyển, kéo góc hoặc cạnh để đổi cỡ (giữ tỉ lệ),
-     điện thoại chụm hai ngón để đổi cỡ; nút Về khung trên thanh. Thanh và tay nắm nằm ngoài phần tử Zoom, đè lên trên nên Zoom không nuốt mất thao tác kéo */
-  const MQDH = ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'];
-  const mqDkSave = (o) => { if (o) try { localStorage.setItem(MQDK, JSON.stringify(Object.assign(mqDK(), o))); } catch (er) { /* bỏ qua */ } };
-  /* Đổi cỡ từ tay nắm h (n, s, e, w hoặc góc) với độ dời dx, dy tính từ lúc bấm (st): giữ nguyên cạnh đối diện */
-  function mqDkSize(st, h, dx, dy) {
-    const ar = st.H / st.W, c = [];
-    if (h.includes('e')) c.push(st.W + dx); if (h.includes('w')) c.push(st.W - dx);
-    if (h.includes('s')) c.push((st.H + dy) / ar); if (h.includes('n')) c.push((st.H - dy) / ar);
-    const w = Math.max(200, c.reduce((m, x) => (Math.abs(x - st.W) > Math.abs(m - st.W) ? x : m), st.W)), H2 = w * ar, o = { w };
-    o.r = h.includes('e') ? st.r - (w - st.W) : st.r;
-    o.b = h.includes('s') ? st.b - (H2 - st.H) : st.b;
-    return o;
-  }
-  function mqDockUi(on) {
-    if (!on) { if (mqDockBar) { mqDockBar.remove(); mqDockBar = null; } return; }
-    if (mqDockBar) return;
-    const I = A.icon || {}, T = (k) => esc(A.mq.tx(k)), rr = A.mq.rooms().find((x) => x.id === mqHostRoom);
-    mqDockBar = document.createElement('div'); mqDockBar.className = 'mq-dock-ui';
-    mqDockBar.innerHTML = `<div class="mq-dk-top pointer-events-auto absolute left-0 right-0 top-0 h-9 flex items-center gap-2 pr-1 pl-3 py-0 [border-radius:16px_16px_0_0] bg-[#2A2D36] text-[#C9CCD6] cursor-grab [touch-action:none] select-none focus-visible:[outline:2px_solid_#fff] focus-visible:[outline-offset:-2px] max-900:h-11" data-dk="move" tabindex="0" role="group" title="${T('mqDockMove')}" aria-label="${T('mqDockMove')}">${I.move ? I.move(15) : ''}<span class="flex-1 min-w-0 text-13 font-semibold text-[#E9EAF0] overflow-hidden text-ellipsis whitespace-nowrap">${esc(rr ? A.mq.roomName(rr) : '')}</span><button type="button" class="mq-dk-b" data-dk="back" title="${T('mqDockBack')}">${I.video ? I.video(16) : ''}<span>${T('mqDockBackS')}</span></button></div>`
-      + MQDH.map((h) => `<span class="mq-dk-h pointer-events-auto absolute [touch-action:none] z-1 ${h}" data-h="${h}" title="${T('mqDockSize')}" aria-hidden="true"></span>`).join('');
-    document.body.appendChild(mqDockBar);
-    mqDockBar.addEventListener('click', (e) => { if (!e.target.closest('[data-dk="back"]')) return; const s = document.getElementById('mq-zslot'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
-    mqDockBar.addEventListener('pointerdown', (e) => {
-      if (e.button || e.target.closest('[data-dk="back"]')) return;
-      const hd = e.target.closest('[data-h]'), mv = !hd && e.target.closest('[data-dk="move"]'), el = mqZ.el; if ((!hd && !mv) || !el) return;
-      e.preventDefault(); const tg = hd || mv; tg.setPointerCapture && tg.setPointerCapture(e.pointerId);
-      const st = mqDockFit(el), x0 = e.clientX, y0 = e.clientY, z = st.vw ? innerWidth / st.vw : 1; let last = null;
-      document.documentElement.classList.add('mq-dk-drag'); document.documentElement.style.setProperty('--mqdkcur', getComputedStyle(tg).cursor);
-      const move = (ev) => { const dx = (ev.clientX - x0) / z, dy = (ev.clientY - y0) / z;
-        const f = mqDockFit(el, hd ? mqDkSize(st, hd.dataset.h, dx, dy) : { r: st.r - dx, b: st.b - dy });
-        last = hd ? { w: Math.round(f.W), r: f.r, b: f.b } : { r: f.r, b: f.b }; };
-      const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); document.documentElement.classList.remove('mq-dk-drag'); mqDkSave(last); };
-      addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
-    });
-    /* Bàn phím trên thanh: mũi tên di chuyển, + / - đổi cỡ (Shift: bước lớn) */
-    mqDockBar.addEventListener('keydown', (e) => { const el = mqZ.el; if (!el || !e.target.closest('[data-dk="move"]') || e.target.closest('button')) return; const st = mqDockFit(el), d = e.shiftKey ? 40 : 12;
-      const o = ({ ArrowLeft: { r: st.r + d }, ArrowRight: { r: st.r - d }, ArrowUp: { b: st.b + d }, ArrowDown: { b: st.b - d }, '+': { w: st.W + d }, '=': { w: st.W + d }, '-': { w: st.W - d } })[e.key];
-      if (!o) return; e.preventDefault(); const f = mqDockFit(el, o); mqDkSave('w' in o ? { w: Math.round(f.W) } : { r: f.r, b: f.b }); });
-  }
-  /* Điện thoại, bàn di: chụm hoặc mở hai ngón trên khung nổi để đổi cỡ (giữ góc phải dưới) */
-  let mqPinch = null;
-  const mqInDock = (t) => t && t.closest && t.closest('.mq-dock,.mq-dock-ui');
-  const mqTDist = (ts) => Math.hypot(ts[0].clientX - ts[1].clientX, ts[0].clientY - ts[1].clientY);
-  /* Một ngón trên video vẫn cuộn trang, vuốt trong Zoom như thường; chỉ khi hai ngón thật sự chụm/mở (lệch hơn 8px) mới chặn và đổi cỡ khung */
-  document.addEventListener('touchstart', (e) => { if (e.touches.length !== 2 || !mqZ.el || !mqZ.el.classList.contains('mq-dock') || ![...e.touches].every((t) => mqInDock(t.target))) return; const st = mqDockFit(mqZ.el); mqPinch = { d0: mqTDist(e.touches), st, last: null, on: false }; }, { capture: true, passive: true });
-  document.addEventListener('touchmove', (e) => { if (!mqPinch || e.touches.length !== 2 || !mqZ.el) return; if (!mqPinch.on && Math.abs(mqTDist(e.touches) - mqPinch.d0) < 8) return; mqPinch.on = true; e.preventDefault(); e.stopPropagation(); const f = mqDockFit(mqZ.el, { w: Math.max(200, mqPinch.st.W * (mqTDist(e.touches) / mqPinch.d0)) }); mqPinch.last = { w: Math.round(f.W) }; }, { capture: true, passive: false });
-  const mqPinchEnd = (e) => { if (!mqPinch || e.touches.length >= 2) return; if (mqPinch.on) mqDkSave(mqPinch.last); mqPinch = null; };
-  document.addEventListener('touchend', mqPinchEnd, true); document.addEventListener('touchcancel', mqPinchEnd, true);
-  /* Lần làm mới trang (A.morph) xóa style của khung gốc, nên chiều cao giữ chỗ lưu ở mqDockH và đặt lại mỗi lần gọi */
-  const mqDkUnpad = () => { const de = document.documentElement; de.classList.remove('mq-docked'); de.style.removeProperty('--mqdkpad'); };
-  function mqDock(force) {
-    const el = mqZ.el, s = document.getElementById('mq-zslot'); if (!el || !el.isConnected) { if (mqDockH || document.documentElement.classList.contains('mq-docked')) { mqDkUnpad(); mqDockH = 0; } mqDockUi(false); return; }
-    const was = el.classList.contains('mq-dock');
-    let on = false;
-    if (mqZ.st === 'on' && s && el.parentNode === s && route === 'mentorq') { const r = s.getBoundingClientRect(), bb = document.querySelector('.mqc-bar'), top = bb ? Math.max(0, bb.getBoundingClientRect().bottom) : 0; on = r.bottom < top + (was ? 140 : 100); }
-    if (on && !was) { mqDockH = s.offsetHeight; el.style.width = el.offsetWidth + 'px'; }
-    if (on && s.style.minHeight !== mqDockH + 'px') s.style.minHeight = mqDockH + 'px';
-    if (on === was) { if (on && force) mqDockFit(el); return; }
-    if (!on) { if (s) s.style.minHeight = ''; ['width', 'right', 'bottom'].forEach((k) => el.style.removeProperty(k)); mqDkUnpad(); mqDockH = 0; }
-    el.classList.toggle('mq-dock', on); mqDockUi(on); if (on) mqDockFit(el);
-    if (on) { el.title = A.mq.tx('mqDockBack'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', A.mq.tx('mqDockBack')); }
-    else { el.removeAttribute('title'); el.removeAttribute('role'); el.removeAttribute('tabindex'); el.removeAttribute('aria-label'); }
-  }
-  addEventListener('scroll', () => { if (!mqDockRaf) mqDockRaf = requestAnimationFrame(() => { mqDockRaf = 0; mqDock(); }); }, { passive: true });
-  addEventListener('resize', () => mqDock(true));
-  setInterval(() => { if (mqZ.el || mqDockH || mqDockBar || document.documentElement.classList.contains('mq-docked')) mqDock(); }, 1000);
-  const mqDockGo = (e) => { const d = e.target.closest && e.target.closest('.mq-dock'); if (!d) return; const ui = e.target.closest('button,a,input,select,textarea,[role=button],[role=menuitem],[role=menu],[role=dialog],li'); if (ui && ui !== d) return; const s = document.getElementById('mq-zslot'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
-  document.addEventListener('click', mqDockGo, true);
-  document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('mq-dock')) { e.preventDefault(); mqDockGo(e); } });
-  /* Ca trực (anh hỏi 18/12/2026, chuyên gia vận hành góp ý): báo trước khi hết giờ, báo lúc hết giờ, tự kết thúc ca khi hết giờ mà phòng rảnh,
-     và lần mở lại sau khi máy chủ tự tắt phòng (đóng tab, máy ngủ, mất mạng quá 3 phút, MQ_LIVE_MS trong mentor.gs) thì nói rõ ca đã kết thúc.
-     itts-mq-was: lần cuối thấy mình đang trực; itts-mq-autoend: ca tự kết thúc vì lý do gì. Ngưỡng sửa ở admin › Khung giờ & phòng (endWarnMins, idleEndMins) */
-  let mqAutoWhy = '';
-  const mqShut = (t) => { try { if (t && t.close) t.close(); } catch (e) { /* bỏ qua */ } return null; };
-  /* Khóa riêng cho Cổng Mentor và trang quản trị (cùng máy không lẫn); lưu tên Mentor để máy chung không báo nhầm người */
-  const MQK = (k) => 'itts-mq-' + k + (PORTAL ? '-p' : '');
-  function mqLS(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); if (v) localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); } catch (e) { /* bỏ qua */ } return null; }
-  function mqShiftSeen(room) { if (mqLS(MQK('autoend'))) mqLS(MQK('autoend'), null); const w = mqLS(MQK('was')); if (!w || Date.now() - w.at > 15000) mqLS(MQK('was'), { room, at: Date.now(), by: A.mq.myName() }); }
-  function mqShiftMark(v) { mqLS(MQK('was'), null); mqLS(MQK('autoend'), v ? Object.assign({ by: A.mq.myName() }, v) : null); }
-  function mqShiftClear() { mqLS(MQK('was'), null); mqLS(MQK('autoend'), null); }
-  /* Dòng báo ca trước tự kết thúc: màn đăng nhập cổng (ghi tên Mentor), Tổng quan và màn Vào trực (chỉ của đúng tài khoản). Khai báo function để gọi được cả lúc vẽ lần đầu */
-  /* Chưa tới giờ trực chung: vẫn vào trực được, nhưng nói rõ để Mentor không ngồi chờ nhầm giờ */
-  /* Kết thúc ca ở Cổng Mentor (anh 18/12/2026): đăng xuất ngay, về thẻ đăng nhập token (máy chung không giữ phiên). Bản demo (chưa nối máy chủ) giữ tài khoản mẫu */
-  const mqOtOut = () => { if (!PORTAL || !ME) return false;
-    /* Còn tin nhắn hỏi chờ trả lời: ở lại để trả lời nốt, không bắt nhập mã lại */
-    const nA = A.mq.read(false).asks.filter((x) => x.status === 'new').length; if (nA) { A.toast(`Đã hết ca. Còn ${nA} tin nhắn chờ trả lời, trả lời xong bạn nhớ Đăng xuất.`, { type: 'info', long: true }); return false; }
-    localStorage.removeItem(A.mq.AKEY); mqDkClear(); ME = null; MESTAT = null; MEISS = []; MEERR = ''; if (mqByeN) { mqBye = Object.assign({ at: Date.now() }, mqByeN); mqByeN = null; } else A.toast(A.mq.tx('mpShiftOut'), 'ok'); render(); return true; };
-  /* Tổng kết ca: đếm ngay trước khi tắt phòng (tắt xong hàng chờ đã đổi) */
-  const mqByeSum = () => { if (!PORTAL || !ME) return; const d = A.mq.read(false), id = mqHostRoom || A.mq.hb(), r = A.mq.rooms().find((x) => x.id === id), dk = A.dayKey(new Date());
-    const met = mpTurns().filter((e) => e.status === 'done' && A.dayKey(new Date(e.endAt || e.at)) === dk).length + (d.list.some((e) => e.room === id && e.status === 'in') ? 1 : 0), W0 = r ? d.list.filter((e) => (e.status === 'wait' && A.mq.fits(e, r)) || (e.room === id && ['in', 'call'].includes(e.status))) : [] /* người đang trong lượt về lại hàng chờ */, no = W0.filter((e) => A.mq.noQ(e.text)).length, other = A.mq.liveNow().some((x) => x !== id);
-    mqByeN = { L: [met ? A.mq.tx('mByeMet', { n: met }) : A.mq.tx('mByeMet0')].concat(other ? (W0.length ? [A.mq.tx('mByeKeep', { n: W0.length })] : []) : [W0.length - no ? A.mq.tx('mByeAsk', { n: W0.length - no }) : '', no ? A.mq.tx('mByeInv', { n: no }) : '']).filter(Boolean) }; };
-  /* Bấm Kết thúc ca khi còn người chờ hoặc đang trong lượt: hỏi lại, nêu số người và họ sẽ ra sao (22/12/2026). Không còn ai cũng hỏi một câu: kết thúc ca là đăng xuất, bấm nhầm phải nhập lại mã (vòng chấm 10) */
-  let mqBye = null, mqByeN = null;
-  const mqEndAsk = () => {
-    const d = A.mq.read(false), id = mqHostRoom || A.mq.hb(), r = A.mq.rooms().find((x) => x.id === id); if (!r) return '';
-    const W0 = d.list.filter((e) => e.status === 'wait' && A.mq.fits(e, r)), n = W0.length, no = W0.filter((e) => A.mq.noQ(e.text)).length, cur = d.list.find((e) => e.room === id && ['in', 'call'].includes(e.status)), other = A.mq.liveNow().filter((x) => x !== id).length;
-    if (!n && !cur) return `<p>${esc(A.mq.tx('mEndAsk0'))}</p>`;
-    return [cur ? A.mq.tx('mEndAskIn', { name: mqNm(cur.name) }) : '', n ? A.mq.tx('mEndAskN', { n }) : '', n || other ? A.mq.tx(other ? 'mEndAskOther' : !no ? 'mEndAskMsg' : no === n ? 'mEndAskNo' : 'mEndAskMix') : ''].filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join('');
-  };
-  const mqEndTry = () => { const h = mqEndAsk(); if (!h) return mqEndGo(); A.dialog({ title: A.mq.tx('mEndAskT'), html: h, ok: esc(A.mq.tx('mEndBtn')), cancel: esc(A.mq.tx('mEndStay')), cls: 'dlg-sm' }).then((ok) => { if (ok) mqEndGo(); }); };
-  const mqEndGo = () => { const b = root.querySelector('[data-a="mqlive"]:not([data-on="1"])'); if (b) { b.dataset.sure = '1'; b.click(); } else mqEndShift(''); };
-  const mqEndShift = (why) => {
-    const lk = +localStorage.getItem('itts-mq-ending') || 0; if (Date.now() - lk < 10000) return; localStorage.setItem('itts-mq-ending', String(Date.now())); /* hai tab cùng máy: chỉ một tab kết thúc */
-    const b = root.querySelector('[data-a="mqlive"]:not([data-on="1"])'); mqAutoWhy = why || '';
-    if (b) return b.click();
-    /* đang ở trang khác của cổng: tắt phòng thẳng, không cần nút */
-    const w0 = mqAutoWhy; mqShiftMark(w0 ? { why: w0, at: Date.now() } : null); mqAutoWhy = '';
-    if (mqZ.st === 'on') { A.mq.zoom.leave(); if (mqZ.el) mqZ.el.remove(); mqZ = { st: '' }; }
-    mqByeSum(); A.mq.setLive(mqHostRoom || A.mq.hb(), false).then((res) => { if (res.ok && w0) mqAlert(A.mq.tx('mAutoIdle', { time: A.mq.hm(Date.now()), who: A.mq.tx('mAutoYou') }), { long: true, key: 'mq-autoend' }); else A.toast(res.ok ? 'Đã kết thúc ca: phòng tắt với học viên' : res.error || 'Chưa gửi được lên máy chủ, thử lại', res.ok ? 'ok' : { type: 'err', long: true }); if (res.ok && mqOtOut()) return; rerender(); });
-  };
-  /* Giờ hết ca: nối các khung giờ liền nhau hoặc cách nhau tối đa 15 phút thành một ca (ca 9-12 nối 12-15 không báo hết giờ lúc 12:00) */
-  const mqShiftEnd = (end) => { for (let i = 0; i < 12; i++) { let nx = 0; for (const g of [0, 5, 10, 15]) { const h2 = A.mq.hoursNow(end + g * 60000); if (h2 && h2.end > end) { nx = h2.end; break; } } if (!nx) break; end = nx; } return end; };
-  const mqMin = (v, d) => (v == null || v === '' || isNaN(+v) ? d : Math.max(0, +v)); /* 0 = tắt */
-  /* Báo hết ca nằm NGAY TRONG thanh ca trực của trang Điều hành (anh 18/12/2026: "mấy ai liếc lên góc đó để xem thông báo"), cùng kiểu khối vàng học viên vắng (.mqs-gone).
-     Đang ở trang Điều hành: chỉ bíp (và thông báo của máy khi tab ẩn), không thẻ góc. Đang ở trang khác của cổng: thẻ góc có nút, để không lỡ */
-  let mqHbBoot = false, mqEndK = '', mqShSig = '', mqShT = null;
-  const mqShSay = (t, act) => { mqShT = mqShut(mqShT); if (route === 'mentorq') mqAlert(t, { noCard: true }); else mqShT = mqAlert(t, { sticky: true, key: 'mq-shift', action: act }); };
-  const mqShSet = (st) => {
-    const sg = JSON.stringify(st); mqShSt = st; if (sg === mqShSig || route !== 'mentorq') { if (route !== 'mentorq') mqShSig = ''; return; }
-    /* đang mở hộp thoại hoặc đang gõ: chưa vẽ lại (giữ con trỏ), lần sau thử tiếp */
-    if (document.querySelector('.dlg-back') || (document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName))) return;
-    mqShSig = sg; rerender();
-  };
-  setInterval(() => {
-    if (!A.mq) return;
-    /* F5 hoặc mở cổng ở trang khác khi đang trực: nhận lại phòng của máy này một lần lúc máy chủ trả lời đầu tiên, để vẫn gửi nhịp (không thì phòng tự tắt sau 3 phút) */
-    if (!mqHbBoot && (!A.mq.api() || A.mq.srv() === 'ok') && (!PORTAL || ME)) { mqHbBoot = true; if (!A.mq.hb()) { const r0 = A.mq.rooms().find((x) => { const L = A.mq.liveBy(x.id); return L && L.mine; }); if (r0) A.mq.hbSet(r0.id); } }
-    if (route === 'mentorq') mqShT = mqShut(mqShT); /* đã ở trang Điều hành: khối trong thanh thay cho thẻ góc */
-    if (!A.mq.hb()) { mqShT = mqShut(mqShT); mqShIdle = 0; mqIdleCd = 0; mqEndK = ''; mqShSet(null); return; }
-    const C = A.mq.cfg(), now = Date.now(), H = A.mq.hoursNow(now), d = A.mq.read(false), room = A.mq.hb();
-    mqShiftSeen(room);
-    const waitN = d.list.filter((e) => e.status === 'wait' && (!e.want || e.want === room || !A.mq.liveOn(e.want))).length;
-    const inTurn = d.list.some((e) => e.room === room && ['call', 'in'].includes(e.status)), busy = inTurn || waitN > 0;
-    const W = (n) => (n ? A.mq.tx('mEndWait', { n }) : '');
-    const endAct = { label: A.mq.tx('mEndBtn'), fn: () => mqEndTry() };
-    if (H) {
-      const end = mqShiftEnd(H.end), wm = mqMin(C.endWarnMins, 10), cut = end - Math.max(0, C.lastMins == null ? +C.turnMins || 5 : +C.lastMins) * 60000;
-      mqSS('hend', String(end)); mqShIdle = 0; mqEndK = '';
-      if (!(wm && end - now <= wm * 60000 && end > now)) return mqShSet(null);
-      const o = { n: Math.max(1, Math.ceil((end - now) / 60000)), time: A.mq.hm(end), cut: A.mq.hm(cut), wait: W(waitN) }, txt = A.mq.tx(cut > now ? 'mEndSoon' : 'mEndSoonX', o);
-      if (mqSS('end10') !== String(end)) { mqSS('end10', String(end)); mqShSay(txt); }
-      return mqShSet({ k: 'soon', txt, tone: 'wait' });
-    }
-    const hend = +mqSS('hend'); if (!hend || now < hend || now - hend > 6 * 36e5) return mqShSet(null); /* chỉ sau khi vừa hết một khung giờ trực hôm nay */
-    const im = mqMin(C.idleEndMins, 5), CD = 60;
-    /* Hết giờ: khối đổi theo tình hình (đang trong lượt: không có nút; còn người chờ; rảnh) */
-    const kind = inTurn ? 'mEndInTurn' : waitN ? 'mEndNow' : im ? 'mEndEmpty' : 'mEndEmpty0', txt = A.mq.tx(kind, { time: A.mq.hm(hend), n: waitN, m: im });
-    if (mqEndK !== kind) { mqEndK = kind; mqShSay(txt, inTurn ? undefined : endAct); }
-    if (busy || !im || now < (+mqSS('keep') || 0)) { mqShIdle = 0; mqIdleCd = 0; return mqShSet({ k: kind, txt, tone: 'amb' }); } /* nút Kết thúc ca đã có ngay trên thanh: khối không lặp nút */
-    if (!mqShIdle) mqShIdle = now;
-    if (!mqIdleCd && now - mqShIdle >= im * 60000) { mqIdleCd = now + CD * 1000; mqShSay(A.mq.tx('mIdleEnd', { s: CD }), { label: A.mq.tx('mIdleKeep'), fn: mqShKeep }); }
-    if (mqIdleCd && now >= mqIdleCd) { mqIdleCd = 0; mqShIdle = 0; mqShT = mqShut(mqShT); mqShSet(null); return mqEndShift('idle'); }
-    mqShSet(mqIdleCd ? { k: 'idle', cd: mqIdleCd, keep: true, end: true, tone: 'amb' } : { k: kind, txt, tone: 'amb' });
-  }, 1000); /* mỗi giây: đếm ngược tới 0 là kết thúc ngay */
-  function mqGoLive(b) {
-    if (!A.mq.hoursNow()) mqSS('hend', ''); /* chủ động trực ngoài giờ: không tự kết thúc vì rảnh */
-    const nm = PORTAL ? (ME && ME.name) : (document.getElementById('mq-by') || {}).value, v = String(nm || '').trim();
-    if (!v) { A.toast('Nhập tên học viên thấy trước, vd. Thầy Danh', 'warn'); const f = document.getElementById('mq-by'); if (f) f.focus(); return; }
-    localStorage.setItem(A.mq.BYK, v.slice(0, 60));
-    try { if (window.Notification && Notification.permission === 'default') Notification.requestPermission(); } catch (e) { /* bỏ qua */ }
-    mqUnlock(); /* mở khóa âm thanh, giọng đọc bằng lần bấm này và kiểm có kêu thật không */
-    if (b) { b.disabled = true; b.dataset.tat = '1'; } /* từ Tổng quan của Mentor thì không có nút */
-    A.mq.setLive('auto', true).then((res) => {
-      if (!res.ok) { A.toast(/đều đã có Mentor/.test(res.error || '') ? A.mq.tx('mpFullShort') : res.error || 'Chưa gửi được lên máy chủ, thử lại', { type: /đều đã có Mentor/.test(res.error || '') ? 'warn' : 'err', long: true }); return rerender(); }
-      mqShiftMark(null); /* vào trực được rồi: bỏ dòng báo ca trước tự kết thúc */
-      mqHostRoom = res.room; mqInSeen = null; const rr = A.mq.rooms().find((x) => x.id === res.room);
-      A.toast('Bạn đang trực ' + (rr ? A.mq.roomLabel(rr) : res.room) + '. Học viên vào hàng được rồi', 'ok'); rerender();
-      /* Không mở phòng Mentor ngay: chỉ cần để trang mở. Có học viên vào hàng thì app đổ chuông và tự vào phòng Mentor. Hỏi quyền mic, camera ngay bây giờ cho lần mở sau nhanh */
-      if (A.mq.api()) A.mq.devCheck().then(() => rerender());
-    });
-  }
-  /* Điều hành buổi: chạy luật mỗi giây (gọi lại, hết lượt), đếm giây tại chỗ; vẽ lại khi hàng chờ đổi mà người dùng không đang gõ */
-  /* Dấu trạng thái trang Điều hành buổi: đổi thì vẽ lại (tính cả lúc vẽ, để kết quả hỏi máy chủ về trước khi đồng hồ chạy vẫn được vẽ) */
-  let mqPres = '';
-  function mqPresSig() { const d = A.mq.read(false); return JSON.stringify([mqZ.st === 'on' ? A.mq.zoom.people().map((u) => u.id + (u.hold ? 'h' : '')) : mqZ.st, d.list.filter((e) => e.status === 'in' || e.status === 'call').map((e) => e.id + e.status)]); }
-  /* Dấu để biết khi nào vẽ lại: phải có MỌI trường máy chủ mà thanh lượt đọc (run, pz, sGone của lượt đang trong phòng). Thiếu run/pz thì học viên vào lại mà thanh Mentor vẫn kẹt "chưa ở trong phòng, đồng hồ dừng" (bộ kiểm mentor-e2e bắt được 17/12/2026) */
-  function mqSigNow() { const N = A.mq.net(), d = A.mq.read(false); return JSON.stringify([A.mq.liveNow().map((id) => { const L = A.mq.liveBy(id) || {}; return id + (L.by || '') + (L.pause || ''); }).join(), d.list.map((e) => e.id + e.status + e.calls + (e.want || '') + (e.zc || '') + (e.noteAt || '') + (e.status === 'call' ? ':' + e.callAt + (+e.ackAt > 0 ? 'a' : '') : '') + (e.status === 'in' ? ':' + (e.run ? 1 : 0) + (e.pz || '') + (+e.sGone ? 'g' : '') : '')), (d.hist || []).map((e) => e.noteAt || 0).join(), d.asks.map((a) => a.status + (a.more || []).length + (a.adds || []).length), (d.cred || []).length, (d.hist || []).length, A.mq.nowSlot() ? 1 : 0, A.mq.srv(), mqZ.st === 'on' ? JSON.stringify(A.mq.zoom.people()) : mqZ.st, N.net, N.err, N.zoom, JSON.stringify(N.rooms || {})]); }
-  setInterval(() => {
-    if (!A.mq) return;
-    /* Đang trực mà mở trang khác của cổng / admin: vẫn gửi nhịp cho máy chủ, không thì phòng tự tắt sau 3 phút (MQ_LIVE_MS) */
-    if (route !== 'mentorq') { if (A.mq.hb()) { A.mq.poll(); A.mq.liveBeat(); } return; }
-    if (mqHostRoom && mqZ.st === 'on') mqZkSync(mqHostRoom, A.mq.read(false).list.find((e) => e.room === mqHostRoom && ['in', 'call'].includes(e.status)));
-    A.mq.poll(); A.mq.liveBeat();
-    const sg = mqSigNow();
-    const typing = document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName);
-    /* Đang gõ ghi chú: vẫn vẽ lại khi người trong Zoom / trạng thái lượt đổi (học viên vào lại, rời phòng). Trước đây chờ gõ xong nên trang kẹt "đã rời phòng" và máy chủ không biết học viên đã vào lại (đồng hồ hai bên lệch; anh báo 17/12/2026). A.morph giữ nguyên ô đang gõ */
-    const pres = mqPresSig();
-    if (mqSig && sg !== mqSig && (!typing || pres !== mqPres) && !document.querySelector('.dlg-back')) { mqSig = sg; mqPres = pres; rerender(); return; }
-    mqPres = pres;
-    mqSig = sg; const now = Date.now(), cs = +(A.mq.cfg().callSecs) || 30;
-    root.querySelectorAll('[data-mqbrk]').forEach((x) => { const l = A.mq.breakMs() - (now - +x.dataset.mqbrk); if (l <= 0) { x.removeAttribute('data-mqbrk'); setTimeout(rerender, 0); } else x.textContent = Math.ceil(l / 1000); });
-    root.querySelectorAll('[data-mqshcd]').forEach((x) => { x.textContent = Math.max(0, Math.ceil((+x.dataset.mqshcd - now) / 1000)); });
-    root.querySelectorAll('[data-mqaway]').forEach((x) => { x.textContent = mqClock(now - +x.dataset.mqaway); });
-    root.querySelectorAll('[data-mqcd]').forEach((x) => { x.textContent = Math.max(0, Math.ceil((cs * 1000 - (now - +x.dataset.mqcd)) / 1000)); });
-    root.querySelectorAll('[data-mqleft]').forEach((x) => { const e0 = A.mq.read(false).list.find((z) => z.id === x.dataset.mqleft); if (!e0 || (mqGoneAt && e0.id === mqCurId)) return; /* đang vắng: đồng hồ đứng, chỉ lần vẽ lại mới đổi */ const lf = A.mq.turnLeft(e0); x.textContent = mqClock(lf); const w = x.closest('.mqs-clock'); if (w) { w.classList.toggle('over', lf < 0); w.classList.toggle('warn', lf >= 0 && lf < (+A.mq.cfg().warnMins || 1) * 6e4); } });
-  }, 1000);
+  if (PORTAL) A.mqDemoHost = () => { if (!MS.ME || !MS.ME.demo || MS.mqZ.st) return false; const el = document.createElement('div'); el.className = 'mqh-zhost'; el.setAttribute('data-keep', ''); el.innerHTML = '<div style="width:100%;aspect-ratio:16/9;background:#2A2D36"></div>'; MS.mqZ = { st: 'on', el }; rerender(); mqZAttach(); return true; };
   /* Chuyển mục: menu trái giữ chỗ đang cuộn, vùng nội dung hiện dần như app (A.pageIn, util.js; 18/12/2026); đổi thẻ trong cùng khóa / module (thanh thẻ .qtr-tabs) thì không, để thanh thẻ đứng yên */
   window.addEventListener('hashchange', () => { document.body.classList.remove('qtr-open'); if (document.activeElement && document.activeElement.id === 'qtr-q') document.activeElement.blur(); q = ''; /* sang trang khác: ô tìm trống lại */ const sd = document.getElementById('qtr-side'), sdY = sd ? sd.scrollTop : 0, r0 = root.firstElementChild, tabs0 = !!root.querySelector('.qtr-tabs'); render(); scrollTo(0, 0); const sd2 = document.getElementById('qtr-side'); if (sd2 && sdY) sd2.scrollTop = sdY; if (A.pageIn && r0 && r0 !== root.firstElementChild && !(tabs0 && root.querySelector('.qtr-tabs'))) A.pageIn(document.getElementById('qtr-content'), !!hlText); if (hlText) { const t = norm(hlText); const el = [...document.querySelectorAll('.qtr-content input, .qtr-content textarea')].find((x) => norm(x.value).includes(t)); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('qtr-flash'); el.focus({ preventScroll: true }); } hlText = ''; } });
 
@@ -1385,17 +896,10 @@
     box.querySelectorAll('.qtr-card').forEach((c) => { let hit = 0; c.querySelectorAll('.qtr-f, tbody tr, .qtr-li').forEach((r) => { const ok = !n || norm(r.textContent + ' ' + [...r.querySelectorAll('input,textarea')].map((i) => i.value).join(' ')).includes(n); r.hidden = !ok; if (ok) hit++; }); c.hidden = !!n && !hit; if (hit) any = true; });
     const z = document.getElementById('qtr-loc-0'); if (z) z.hidden = any; };
   root.addEventListener('input', (e) => {
+    if (MT.khiGo(e)) return;
     if (e.target.id === 'qtr-loc') { locFind(e.target.value); return; }
-    if (e.target.dataset && e.target.dataset.mqans != null) mqAnsD[e.target.dataset.mqans] = e.target.value; /* câu trả lời gõ dở: giữ khi chuyển trang, vẽ lại */
-    if (e.target.dataset && e.target.dataset.mqans != null) { const id = e.target.dataset.mqans, a = (A.mq.read(false).asks || []).find((x) => x.id === id); if (a) dkSet('a:' + id, String(e.target.value).trim() && String(e.target.value).trim() !== String((A.mq.cur(a) || {}).answer || '').trim() ? { v: e.target.value, base: mqAnsBase(a) } : null); }
-    if (e.target.dataset && (e.target.dataset.mqn || e.target.dataset.mqhw)) setTimeout(mqNdKeep, 0);
     const t = e.target;
     if (t.id === 'qtr-q') { q = t.value; render(); return; }
-    if (t.dataset.mpq != null) { mpQ = t.value; render(); return; } /* đổi chữ tìm thì A.pager tự về trang 1 */
-    if (t.dataset.mtd === 'tok') { TEAMDEMO.tok = t.value.trim(); demoDirty = true; const w = root.querySelector('.mt-tokerr'); if (w) w.textContent = mtTokErr(); if (!teamDirty) { teamDirty = true; const sv = root.querySelector('[data-a="mtsave"]'); if (sv && sv.disabled) { sv.disabled = false; sv.dataset.tat = 'mo'; } } return; }
-    if (t.dataset.mt === 'name' && TEAM && TEAM[+t.dataset.i]) { TEAM[+t.dataset.i].name = t.value; if (!teamDirty) { teamDirty = true; const sv = root.querySelector('[data-a="mtsave"]'); if (sv && sv.disabled) { sv.disabled = false; sv.dataset.tat = 'mo'; } } return; }
-    if (t.dataset.mqhw && A.mq) { const e = A.mq.read(false).list.concat(A.mq.read(false).hist).find((z) => z.id === t.dataset.id); if (!e) return; const D = mqDraft(e); if (!D.hw) return; const k = t.dataset.mqhw; D.hw[k] = k === 'n' ? Math.max(1, Math.min(30, +t.value || 1)) : t.value; if (k === 't') { const w = ((e.prof || {}).wt || []).find((x) => x[0] === t.value); D.hw.b = w && w[3] && w[2] ? Math.round(w[1] / w[2] * 100) : null; } D.dirty = true; if (k === 't' || t.type === 'date') rerender(); return; }
-    if (t.dataset.mqn && A.mq) { const e = A.mq.read(false).list.concat(A.mq.read(false).hist).find((z) => z.id === t.dataset.id); if (!e) return; const D = mqDraft(e), k = t.dataset.mqn; if (k === 'note' || k === 'tip') D[k] = t.value; else { const z = D.docs[+t.dataset.i]; if (z) z[k === 'doc-t' ? 't' : 'u'] = t.value; } if (!D.dirty) { D.dirty = true; rerender(); } if (k === 'note') mqAutoSave(e); return; } /* Lời dặn, link: lưu khi rời ô (change), để học viên không thấy chữ đang gõ dở */
     if (t.dataset.filt != null) { filt[t.dataset.filt] = t.value; const pos = t.selectionStart, id = t.dataset.filt; rerender(); const el = [...document.querySelectorAll('[data-filt]')].find((x) => x.dataset.filt === id); if (el) { el.focus(); el.setSelectionRange(pos, pos); } return; }
     if (!t.dataset.p) return;
     const [key, path] = parseP(t.dataset.p), old = get(key, path);
@@ -1412,15 +916,8 @@
   /* Nhớ chỗ con trỏ để nút Chèn biến chèn đúng chỗ đang gõ */
   root.addEventListener('focusout', (e) => { const t = e.target; if (t.matches && t.matches('.qtr-in[data-p]') && t.selectionStart != null) { t.dataset.caret = t.selectionStart; t.dataset.caretEnd = t.selectionEnd; } });
   root.addEventListener('change', (e) => {
-    { const t = e.target; if (t && t.dataset && t.dataset.mqn && A.mq) { const ev = A.mq.read(false).list.concat(A.mq.read(false).hist).find((z) => z.id === t.dataset.id); if (ev) mqAutoSave(ev, true); } }
+    if (MT.khiDoi(e)) return;
     const t = e.target;
-    /* Ghi chú lượt: chèn mẫu lời dặn, thêm tài liệu từ thư viện */
-    if ((t.dataset.mqntpl != null || t.dataset.mqnlib != null) && A.mq && t.value !== '') { const ev = A.mq.read(false).list.concat(A.mq.read(false).hist).find((z) => z.id === t.dataset.id); if (!ev) return; const D = mqDraft(ev), C = A.mq.cfg(); if (t.dataset.mqntpl != null) { const s = String((C.noteTpl || [])[+t.value] || ''); D.tip = D.tip ? D.tip.replace(/\s+$/, '') + '\n' + s : s; } else if (t.value === 'link') D.docs.push({ t: '', u: '' }); else { const z = (C.docLib || [])[+t.value]; if (z && !D.docs.some((x) => x.u === z.u)) D.docs.push({ t: z.t || '', u: z.u || '' }); } D.dirty = true; if (t.value !== 'link') mqAutoSave(ev); return rerender(); }
-    /* Tài khoản Mentor */
-    if (t.dataset.mtd === 'on') { TEAMDEMO.tok = t.checked ? TEAMDEMO0.tok : ''; teamDirty = true; demoDirty = true; return rerender(); }
-    if (t.dataset.mtd === 'id') { TEAMDEMO.id = t.value; teamDirty = true; demoDirty = true; return rerender(); }
-    if (t.dataset.mt && TEAM) { const m = TEAM[+t.dataset.i]; if (!m) return; const k = t.dataset.mt; if (k === 'on') m.on = t.checked; else if (k === 'name') { m.name = t.value; return; } /* đã ghi lúc gõ; vẽ lại ở đây làm mất cú bấm nút ngay sau khi gõ tên */ else if (k === 'xung') m.xung = t.value === 'cô' ? 'cô' : 'thầy'; else if (k === 'voice') m.voice = t.value === 'nam' ? 'nam' : 'nu'; teamDirty = true; return rerender(); }
-    if (t.dataset.mqday != null) { const n = +t.dataset.mqday, D = (Array.isArray(W.MENTOR_ROOM.days) ? W.MENTOR_ROOM.days : []).map(Number).filter((x) => x !== n); if (t.checked) D.push(n); W.MENTOR_ROOM.days = [1, 2, 3, 4, 5, 6, 0].filter((x) => D.includes(x)); markDirty(); return; }
     if (t.dataset.cs) { const L = A.consults(), r = L.find((x) => x.id === t.dataset.cs); if (r) { r.status = t.value; A.saveConsults(L); log('Yêu cầu tư vấn của ' + (r.name || r.phone) + ' → ' + CST.find((x) => x[0] === t.value)[1]); rerender(); } return; }
     if (t.dataset.rp) { t.disabled = true; t.dataset.tat = '1'; rpSet(t.dataset.rp, t.value).then(() => rerender()); return; }
     if (t.dataset.snd != null && t.files && t.files[0]) {
@@ -1485,7 +982,7 @@
     isDraft: (k) => draftKeys().includes(k),
     appUrl: APP_URL,
     /* trang vẽ ở file riêng (orders.js, homework.js, assist.js...) */
-    navRedraw, secHref, pwBox, dtx, searchOff, keyIn: (er) => { if (window.ITTS_KHO && window.ITTS_KHO.st === 'khoa') return location.reload(); /* mở lại để lấy nháp chung trên máy chủ */ teamLoad(true); XB.list = null; XB.err = ''; rpLoad(true); if (A.erAdmin && er !== true) A.erAdmin.reset(); }, demoTok: () => (teamSrc === 'srv' ? TEAMDEMO.tok : null), /* mã dùng thử của Cổng Mentor trên máy chủ; null: chưa đọc được */ get keyHint() { return keyWhy() + ' ' + keyAsk(); }, techWho: () => techWho(), busy: qtrBusy, route: () => route
+    navRedraw, secHref, pwBox, dtx, searchOff, keyIn: (er) => { if (window.ITTS_KHO && window.ITTS_KHO.st === 'khoa') return location.reload(); /* mở lại để lấy nháp chung trên máy chủ */ teamLoad(true); XB.list = null; XB.err = ''; rpLoad(true); if (A.erAdmin && er !== true) A.erAdmin.reset(); }, demoTok: () => (MS.teamSrc === 'srv' ? MS.TEAMDEMO.tok : null), /* mã dùng thử của Cổng Mentor trên máy chủ; null: chưa đọc được */ get keyHint() { return keyWhy() + ' ' + keyAsk(); }, techWho: () => techWho(), busy: qtrBusy, route: () => route
   };
   /* Mục đang mở không còn (vừa hoàn tác hoặc xóa) thì lùi về mục cha gần nhất */
   const goExisting = () => { const h = toInternal(A.loc.hash); if (h.startsWith('e/')) { const parts = h.slice(2).split('/'), key = parts[0]; let path = dec(parts.slice(1)); while (path.length && get(key, path) === undefined) path = path.slice(0, -1); const to = enc(key, path); if (to !== A.loc.hash) { A.loc.hash = to; return; } } rerender(); };
@@ -1493,190 +990,14 @@
     { const g = e.target.closest('[data-pgr]'); if (g && !g.disabled) { const id = A.pagerGo(g), dir = g.dataset.pgd; rerender(); A.pagerTop(id, dir); return; } } /* thanh chia trang dùng chung (A.pager) */
     const b = e.target.closest('[data-a]'); if (!b || b.tagName === 'INPUT') return;
     const a = b.dataset.a;
+    if (/^(mq|mp|mt)/.test(a)) return MT.bam(a, b); /* nút của phần Mentor */
     if (a === 'menu') { document.body.classList.toggle('qtr-open'); return; }
     if (a === 'navg') { const g = SECTIONS.find((x) => x.g === b.dataset.g); if (!g) return; if (navOpenG(g)) { if (navOpen === g.g) navOpen = ''; if (navGroup(g)) navShut = g.g; } else { navOpen = g.g; navShut = ''; } try { sessionStorage.setItem('itts-adm-nav', navOpen); } catch (x) { /* riêng tư */ } navRedraw(); return; }
     if (a === 'save') return save();
     if (a === 'admtourreset') { localStorage.removeItem('itts-admtour-state'); A.toast('Đã đặt lại. Mỗi trang sẽ hiện hướng dẫn như lần đầu mở.'); rerender(); return; }
     if (a === 'admtour') { const pg = b.dataset.pg, P = (A.ADMIN_TOUR_PAGES || {})[pg]; if (!P || !A.tour) return; A.loc.hash = P.go(); setTimeout(() => A.tour(pg), 400); return; }
-    /* Tên người trong Zoom (bỏ mã lượt) cho chữ xác nhận cạnh nút vừa bấm */
-    const zNm = () => { if (b.dataset.name) return mqNm(b.dataset.name); const u = A.mq.zoom.people().find((x) => String(x.id) === String(b.dataset.uid)); return u ? mqNm(u.name) : ''; };
-    if (a === 'mqzadmit' && b.dataset.odd) { A.dialog({ title: 'Cho ' + esc(mqNm(b.dataset.name) || 'người này') + ' vào phòng?', html: '<p class="qtr-mute">Người này không có trong hàng chờ (tên không có mã lượt). Chỉ cho vào khi bạn chắc là học viên đang tới lượt.</p>', ok: 'Cho vào', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) A.mq.zoom.admit(+b.dataset.uid).then(() => { A.toast(A.mq.tx('zAdmitted', { name: zNm() }), 'ok'); setTimeout(rerender, 600); }).catch(() => A.toast('Chưa cho vào được', 'err')); }); return; }
-    if (a === 'mqzadmit') { A.mq.zoom.admit(+b.dataset.uid).then(() => { A.toast(A.mq.tx('zAdmitted', { name: zNm() }), 'ok'); setTimeout(rerender, 600); }).catch(() => A.toast('Chưa cho vào được', 'err')); return; }
-    if (a === 'mqzmute') { A.mq.zoom.mute(+b.dataset.uid).then(() => { A.toast(A.mq.tx('zMuted', { name: zNm() }), 'ok'); setTimeout(rerender, 600); }).catch(() => A.toast('Chưa tắt được mic', 'err')); return; }
-    if (a === 'mqzmuteall') { A.mq.zoom.muteAll().then(() => { A.toast(A.mq.tx('zMutedAll'), 'ok'); setTimeout(rerender, 600); }).catch(() => A.toast('Chưa tắt được mic', 'err')); return; }
-    if (a === 'mqzexpel') { A.dialog({ title: 'Mời ' + esc(mqNm(b.dataset.name) || 'người này') + ' ra khỏi cuộc họp?', html: '<p class="qtr-mute">Người này rời phòng ngay. Muốn kết thúc lượt trong hàng chờ thì bấm Xong lượt ở thẻ phòng.</p>', ok: 'Mời ra', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) A.mq.zoom.expel(+b.dataset.uid).then(() => { A.toast(A.mq.tx('zExpelled', { name: zNm() }), 'ok'); setTimeout(rerender, 600); }).catch(() => A.toast('Chưa mời ra được', 'err')); }); return; }
-    if (a === 'mqzleave') { A.mq.zoom.leave(); if (mqZ.el) mqZ.el.remove(); mqZ = { st: '' }; return rerender(); }
-    if (a === 'mpbye') { mqBye = null; render(); const i = root.querySelector('#mp-code'); if (i) i.focus(); return; }
-    if (a === 'mqshend') return mqEndTry();
-    if (a === 'mqshkeep') { mqShKeep(); mqShSet(null); A.toast(A.mq.tx('mKeepDone'), 'ok'); return; }
-    if (a === 'mqlive') {
-      if (b.dataset.on !== '1' && !mqAutoWhy && !b.dataset.sure && mqEndAsk()) return mqEndTry();
-      const on = b.dataset.on === '1', room = mqHostRoom, nm = PORTAL ? (ME && ME.name) : (document.getElementById('mq-by') || {}).value;
-      if (on) { const v = String(nm || '').trim(); if (!v) { A.toast('Nhập tên hiển thị của bạn trước, vd. Thầy Danh', 'warn'); const f = document.getElementById('mq-by'); if (f) f.focus(); return; } localStorage.setItem(A.mq.BYK, v.slice(0, 60)); }
-      const why = on ? '' : mqAutoWhy; if (!on) mqShiftMark(why ? { why, at: Date.now() } : null);
-      mqAutoWhy = '';
-      if (!on) { if (mqZ.st === 'on') { A.mq.zoom.leave(); if (mqZ.el) mqZ.el.remove(); mqZ = { st: '' }; } }
-      if (!on) mqByeSum(); A.mq.setLive(room, on).then((res) => { if (res.ok && why) mqAlert(A.mq.tx('mAutoIdle', { time: A.mq.hm(Date.now()), who: A.mq.tx('mAutoYou') }), { long: true, key: 'mq-autoend' }); /* tự kết thúc: báo cả khi đang ở tab khác */ else A.toast(res.ok ? (on ? 'Đã vào trực: phòng mở với học viên' : 'Đã kết thúc ca: phòng tắt với học viên') : res.error || 'Chưa gửi được lên máy chủ, thử lại', res.ok ? 'ok' : { type: 'err', long: true }); if (res.ok && !on && mqOtOut()) return; /* Cổng Mentor: xong ca là đăng xuất, về thẻ nhập mã */ rerender(); });
-      return;
-    }
-    if (a === 'mqzopen') { mqHush(); mqUnlock(); mqZOpen(false); return; }
-    if (a === 'mqsnd') { mqUnlock(); setTimeout(() => { if (mqSnd === 'ok') { A.toast('Đã bật âm thanh. App sẽ đổ chuông khi có học viên'); mqPlay(MQ_CHIME); } else A.toast('Trình duyệt vẫn chặn tiếng. Bấm biểu tượng cạnh địa chỉ trang, cho phép Âm thanh rồi thử lại'); }, 600); return; }
-    /* Vào trực: máy chủ chọn phòng trống đầu tiên; xin quyền thông báo (để báo khi đang ở tab khác) và tự mở Zoom */
-    if (a === 'mqgo') { mqGoLive(b); return; }
-    if (a === 'mpgo') { A.loc.hash = b.getAttribute('href').split('#').pop(); mqGoLive(null); return; } /* Tổng quan của Mentor: bấm một lần là vào trực, không phải bấm lại ở trang sau */
-
-    if (a === 'mqkick') {
-      const room = b.dataset.room, by = b.dataset.by || 'Mentor', rr = A.mq.rooms().find((x) => x.id === room);
-      A.dialog({ title: 'Mời ' + esc(by) + ' ra và khóa tài khoản?', html: `<p class="qtr-mute">${esc(by)} rời ${esc(rr ? A.mq.roomLabel(rr) : room)} ngay và không vào trực lại được. Học viên đang gặp về lại đầu hàng chờ, giữ nguyên thời gian còn lại.</p><p class="qtr-mute">Mã đăng nhập của ${esc(by)} hết vào được ngay, Cổng Mentor của người này tự đăng xuất. Nếu người này đang vào bằng mã dùng thử thì mã dùng thử cũng bị tắt. Mở lại sau: thẻ Tài khoản, bật Đang dùng cho ${esc(by)}; nghi lộ mã thì tạo mã mới.</p>`, ok: 'Mời ra và khóa', cancel: 'Thôi', cls: 'dlg-sm' }).then((ok) => {
-        if (!ok) return;
-        A.mq.kick(room).then((res) => {
-          if (!res || res.ok === false) { A.toast((res && res.error) || 'Chưa gửi được lên máy chủ, thử lại', 'err'); return; }
-          if (res.demo) { teamLoad(); const m = (TEAM || []).find((x) => x.name === by); if (m) { m.on = false; localStorage.setItem('itts-mq-team', JSON.stringify(TEAM)); } }
-          else teamLoad(true);
-          mqKicked = { by, at: Date.now() };
-          log('Mentor: mời ' + by + ' ra khỏi ' + (rr ? A.mq.roomLabel(rr) : room) + ' và khóa tài khoản');
-          if (!res.demo && !res.locked) mqKicked = null;
-          A.toast(res.demo || res.locked ? 'Đã mời ' + by + ' ra và khóa tài khoản' : res.byKey ? 'Đã đóng phòng. Người này vào bằng mật khẩu máy chủ nên không khóa được; muốn chặn thì nhờ người phụ trách kỹ thuật đổi mật khẩu đó' : 'Đã đóng phòng. ' + by + ' không có trong danh sách Tài khoản nên chưa khóa được'); rerender();
-        });
-      });
-      return;
-    }
-    if (a === 'mqzok') { const u = b.dataset.uid, c0 = A.mq.read(false).list.find((e) => e.room === mqHostRoom && ['in', 'call'].includes(e.status)); if (c0) { mqOkU[u] = c0.id; try { sessionStorage.setItem('itts-mq-oku', JSON.stringify(mqOkU)); } catch (e) { /* bỏ qua */ } } mqOddT[u + 'x'] = 1; A.toast('Đã đánh dấu là học viên, app không mời ra'); return rerender(); }
-    if (a === 'mqnext') { const e = A.mq.callNext(b.dataset.room); if (e) A.toast(A.mq.tx('tInvited', { next: mqNm(e.name) }), 'ok'); return rerender(); }
-    if (a === 'mqto') { const e = A.mq.callTo(b.dataset.id, b.dataset.room); if (e) A.toast(A.mq.tx('tInvited', { next: mqNm(e.name) }), 'ok'); return rerender(); }
-    if (a === 'mqdone') { const xs = A.mq.read(false).list.find((e) => e.room === b.dataset.room && e.status === 'in'); if (xs && mqND[xs.id] && mqND[xs.id].dirty) mqNoteSave(xs, false); }
-    if (a === 'mqdone') { if (mqZ.st === 'on' && mqZ.host) { const x0 = A.mq.read(false).list.find((e) => e.room === b.dataset.room && e.status === 'in'), fx = (L) => (x0.zc && A.mq.zoom.byCode(x0.zc, L)) || A.mq.zoom.match(x0.name, L), u0 = x0 ? fx(A.mq.zoom.people()) : null; /* Không mời ra ngay (Zoom sẽ báo học viên bị đuổi): app của học viên tự rời phòng và hiện popup kết thúc lượt. Sau 30 giây vẫn còn trong Zoom (vd. vào bằng app Zoom trên điện thoại) thì mới mời ra */ if (u0) { const uid0 = u0.id; setTimeout(() => { /* chỉ đúng người cũ theo id Zoom ghi lúc bấm (không tìm lại theo tên: dễ trúng người kế tiếp trùng tên), kể cả khi bị Zoom đẩy về phòng chờ; không bao giờ mời ra người đang khớp lượt hiện tại */ const u1 = A.mq.zoom.people().find((u) => u.id === uid0), c1 = A.mq.read(false).list.find((x) => x.room === b.dataset.room && ['in', 'call'].includes(x.status)); if (u1 && !(c1 && ((c1.zc && A.mq.zoom.byCode(c1.zc, [u1])) || mqOkU[u1.id] === c1.id))) A.mq.zoom.expel(u1.id).catch(() => {}); }, 30000); } } const xd = A.mq.read(false).list.find((x) => x.room === b.dataset.room && x.status === 'in'); const e = A.mq.finishRoom(b.dataset.room, !!b.dataset.next, !!b.dataset.brk, !!(xd && mqCurId === xd.id && mqCurSt === 'left')); /* lost: đóng lượt lúc học viên đang vắng, app học viên mở lại sẽ báo lượt gặp sự cố, mời xếp hàng lại */ /* xác nhận cạnh nút vừa bấm: xong lượt của ai, mời ai tiếp */ if (!b.dataset.brk && (xd || (b.dataset.next && e && e.name))) A.toast(A.mq.tx(b.dataset.next && e && e.name ? (xd ? 'tDoneNext' : 'tInvited') : 'tDone', { name: xd ? mqNm(xd.name) : '', next: e && e.name ? mqNm(e.name) : '' }), 'ok'); if (b.dataset.brk) A.toast(A.mq.tx('tBreak', { s: Math.round(A.mq.breakMs() / 1000) }), 'info'); return rerender(); }
-    if (a === 'mqgwait') { mqGoneWait = mqSS('gwait', b.dataset.id || ''); return rerender(); }
-    if (a === 'mqgend') { /* khối vắng: chỉ đóng đúng lượt này (lượt có thể đã đổi), không mời người kế tiếp; lưu ghi chú đang sửa dở */ const x1 = A.mq.read(false).list.find((z) => z.id === b.dataset.id && z.status === 'in'); if (x1) { if (mqND[x1.id] && mqND[x1.id].dirty) mqNoteSave(x1, false); A.mq.finishRoom(b.dataset.room, false, false, true); A.toast(A.mq.tx('tDone', { name: mqNm(x1.name) }), 'ok'); } mqGoneWait = mqSS('gwait', ''); return rerender(); }
-    if (a === 'mqskip') { const id = b.dataset.id, d0 = A.mq.read(false), x = d0.list.find((e) => e.id === id); A.mq.remove(id); if (x) A.mq.callNext(x.room); return rerender(); }
-    if (a === 'mqrm') { A.dialog({ title: 'Bỏ học viên khỏi hàng chờ?', html: '<p class="muted">Học viên thấy thông báo lượt đã bị bỏ và có thể xếp hàng lại.</p>', ok: 'Bỏ khỏi hàng', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.mq.remove(b.dataset.id); rerender(); } }); return; }
-    if (a === 'mqaf') { mqAsk = b.dataset.f; return rerender(); }
-    if (a === 'mqsel') { /* đổi học viên đang xem: ghi chú đang sửa dở của người trước được lưu luôn, không mất */
-      const nid = (root.querySelector('.mqs-note') || {}).dataset, d0 = A.mq.read(false), e0 = nid && d0.list.concat(d0.hist).find((z) => z.id === nid.mqnid);
-      const saved = !!(e0 && mqND[e0.id] && mqND[e0.id].dirty && mqNoteSave(e0, false));
-      /* Bấm một lượt: giữ nguyên chỗ dòng vừa bấm trên màn (trước đây thẻ hồ sơ, thẻ ghi chú đổi cỡ làm danh sách nhảy đi chỗ khác); lần đầu bấm thì tắt dòng gợi ý */
-      /* Neo: bấm dòng Hôm nay thì neo thẻ Hôm nay (giữ cả vị trí cuộn bên trong danh sách); bấm Về/Đóng thì neo khung video */
-      const rid = b.dataset.id || '', inList = b.classList.contains('mqs-trow');
-      const anc = () => root.querySelector(inList ? '.mqs-today' : '.mqh-z'), a0 = anc(), y0 = a0 ? a0.getBoundingClientRect().top : 0, ls0 = inList && a0 ? a0.scrollTop : 0;
-      try { localStorage.setItem('itts-mq-thint', '1'); } catch (er) { /* bỏ qua */ }
-      const same = rid === mqSel; mqSel = rid; rerender();
-      const a1 = anc();
-      if (a0 && a1) { if (inList) a1.scrollTop = ls0; let sc = a1.parentElement; while (sc && !(/(auto|scroll)/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight)) sc = sc.parentElement; (sc || document.scrollingElement).scrollTop += a1.getBoundingClientRect().top - y0; }
-      /* Bấm một lượt ở Hôm nay (anh 17/12/2026): bong bóng cạnh chỗ bấm "Xem hồ sơ bên dưới" + thẻ Hồ sơ nháy nền nhạt một lần cho thấy đã đổi.
-         Nháy bằng Element.animate (không đổi class, nên lần vẽ lại kế tiếp không cắt ngang) */
-      const sel = rid && A.mq.read(false).list.concat(A.mq.read(false).hist).find((z) => z.id === rid), selN = mqNm(sel ? sel.name : (root.querySelector('.mqs-trow.on b') || {}).textContent);
-      if (saved) A.toast(A.mq.tx('hSavedSee', { name: mqNm(e0.name), to: selN }), 'ok'); else if (inList && !same) A.toast(A.mq.tx('hSeeBelow', { name: selN }), 'info');
-      const st = inList && !same && root.querySelector('.mqs-st'), row = st && root.querySelector('.mqs-trow.on');
-      /* Một cột (điện thoại, máy hẹp): thẻ Hồ sơ nằm dưới, thường ngoài màn hình: cuộn tới rồi mới nháy */
-      if (st && st.getBoundingClientRect().top > innerHeight - 80) st.scrollIntoView({ block: 'start', behavior: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      if (st && st.animate && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { const tint = (row && getComputedStyle(row).getPropertyValue('--vt').trim()) || '#E8F1FD'; try { st.animate([{ backgroundColor: tint }, { backgroundColor: getComputedStyle(st).backgroundColor }], { duration: 1400, easing: 'ease-out' }); } catch (er) { /* bỏ qua */ } }
-      return; }
-    if (a === 'mqqopen') { mqQOpen = !mqQOpen; return rerender(); }
-    if (a === 'mqasks') { const t = document.querySelector('[data-tour-at="mq-asks"]'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-    if (a === 'mqntab') { mqNTab = b.dataset.t; return rerender(); }
     /* Cổng Mentor */
     if (a === 'admlogout') { if (!dirtyKeys().length) { A.auth.logout(); return; } A.dialog({ title: 'Đăng xuất?', html: '<p class="muted">Còn thay đổi chưa lưu. Đăng xuất là mất các thay đổi này.</p>', ok: 'Vẫn đăng xuất', cancel: 'Ở lại', cls: 'dlg-sm' }).then((ok) => { if (ok) { thoat = true; A.auth.logout(); } }); return; }
-    if (a === 'mqpause') { const on = b.dataset.on === '1'; if (!on) mqPzManual = true; b.disabled = true; b.dataset.tat = '1'; A.mq.setPause(b.dataset.room, on).then((res) => { A.toast(res.ok ? A.mq.tx(on ? 'tBreak' : 'tResume', { s: Math.round(A.mq.breakMs() / 1000) }) : res.error || 'Chưa gửi được, thử lại', res.ok ? 'info' : 'err'); rerender(); }); return; }
-    if (a === 'mqdev') { b.disabled = true; b.dataset.tat = '1'; A.mq.devCheck().then(() => rerender()); return; }
-    if (a === 'mtvoice') { const m = TEAM && TEAM[+b.dataset.i]; if (m) { try { new Audio(mqVoiceFile(m)).play().catch(() => {}); } catch (e) { /* bỏ qua */ } } return; }
-    if (a === 'mqnoti') { b.disabled = true; b.dataset.tat = '1'; A.mq.devNoti().then(() => rerender()); return; }
-    if (a === 'mptokfill') { const i = root.querySelector('#mp-code'); if (i) { i.value = mpTok(); i.focus(); } return; }
-    if (a === 'mplogout') { if (A.mq.hb()) { A.toast('Bạn đang trực. Kết thúc ca rồi mới đăng xuất được.', { type: 'warn', action: { label: 'Tới nút Kết thúc ca', fn: () => { A.loc.hash = secHref('mentorq'); } } }); return; } mqShiftClear(); localStorage.removeItem(A.mq.AKEY); mqDkClear(); ME = null; MESTAT = null; MEISS = []; return render(); }
-    if (a === 'mpedit') { mpEdit = mpEdit === b.dataset.id ? '' : b.dataset.id; return rerender(); }
-    if (a === 'mpkind') { mpKind = b.dataset.k; return rerender(); }
-    if (a === 'mpissue') {
-      const text = String((root.querySelector('#mp-itext') || {}).value || '').trim(), room = (root.querySelector('#mp-iroom') || {}).value || '';
-      if (text.length < 5) { A.toast('Ghi rõ chuyện gì xảy ra giúp quản trị nhé'); return; }
-      if (ME && ME.demo) { const L = readJSON('itts-mp-issues', []); L.push({ id: 'i' + Date.now().toString(36), at: Date.now(), by: ME.name, tid: 'demo', room, kind: mpKind, text, st: 'new' }); localStorage.setItem('itts-mp-issues', JSON.stringify(L.slice(-60))); A.toast('Đã gửi cho quản trị (bản demo)'); return rerender(); }
-      b.disabled = true; b.dataset.tat = '1'; A.mq.send('issue', { kind: mpKind, room, text }).then((r) => { if (r && r.ok) { A.toast('Đã gửi cho quản trị'); mpLoad(true); } else { b.disabled = false; A.toast((r && r.error) || 'Chưa gửi được, thử lại', 'err'); } }); return;
-    }
-    /* Admin › Tài khoản Mentor */
-    if (/^mt(add|del|code|room|shadd|shdel|save|copy|issdone)$/.test(a)) {
-      if (a === 'mtcopy') { (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.v) : Promise.reject()).then(() => A.toast('Đã chép'), () => A.toast('Chép không được, bôi đen để chép')); return; }
-      if (a === 'mtissdone') { const id = b.dataset.id, undo = !!b.dataset.undo, by0 = localStorage.getItem('itts-adm-ten') || ''; if (!undo && !by0 && !b.dataset.sure && A.ordAdmin) { A.ordAdmin.askMe('Đã xử lý sự cố này?', 'Sự cố chuyển xuống mục Sự cố đã xử lý, kèm giờ và tên bạn.', 'Đã xử lý').then((ok) => { if (ok) { b.dataset.sure = '1'; b.click(); } }); return; } if (!teamLive()) { TEAMISS.forEach((x) => { if (x.id === id) { x.st = undo ? 'new' : 'done'; x.doneBy = by0 || 'Quản trị'; x.doneAt = Date.now(); } }); localStorage.setItem('itts-mp-issues', JSON.stringify(TEAMISS)); navRedraw(); return rerender(); } A.mq.send('issuedone', Object.assign({ id, by: by0 || 'Quản trị' }, undo ? { undo: '1' } : {})).then((r) => { if (r && r.ok) { log(undo ? 'Mở lại sự cố Mentor báo' : 'Đánh dấu đã xử lý sự cố Mentor báo'); A.toast(undo ? 'Đã mở lại sự cố' : 'Đã xử lý. Xem lại ở mục Sự cố đã xử lý', 'ok'); teamLoad(true); } else A.toast((r && r.error) || 'Chưa lưu được'); }); return; }
-      if (!TEAM) return;
-      const i = +b.dataset.i, m = TEAM[i];
-      if (a === 'mtadd') { TEAM.push({ id: 'm' + Date.now().toString(36), name: '', on: true, rooms: [], shifts: [], hasCode: false }); teamDirty = true; rerender(); const ins = root.querySelectorAll('.mt-name'); if (ins.length) ins[ins.length - 1].focus(); return; }
-      if (a === 'mtsave') { if (TEAM.some((x) => !String(x.name || '').trim())) { A.toast('Nhập tên cho mọi Mentor trước khi lưu'); return; } teamSave(); return; }
-      if (!m) return;
-      if (a === 'mtdel') { A.dialog({ title: 'Xóa Mentor ' + esc(m.name || '') + '?', html: '<p class="qtr-mute">Mã đăng nhập của Mentor này hết dùng ngay sau khi Lưu. Lịch sử lượt và ghi chú vẫn giữ.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { TEAM.splice(i, 1); delete teamCodes[m.id]; teamDirty = true; rerender(); } }); return; }
-      if (a === 'mtcode') {
-        if (!String(m.name || '').trim()) { A.toast('Nhập tên Mentor trước'); return; }
-        const c = newCode(); teamCodes[m.id] = c; teamDirty = true;
-        teamSave().then((ok) => { if (!ok) return; const msg = 'Cổng Mentor: ' + portalUrl() + '\nMã đăng nhập: ' + c;
-          A.dialog({ title: 'Mã đăng nhập của ' + esc(m.name), html: `<p class="qtr-mute">Bạn gửi riêng cho ${esc(m.name)} qua Zalo hoặc email. Mã chỉ hiện một lần, nếu quên thì bạn tạo mã mới.</p><pre class="mt-code">${esc(msg)}</pre>`, ok: 'Chép và đóng', cancel: 'Đóng', cls: 'dlg-sm' }).then((cp) => { if (cp && navigator.clipboard) navigator.clipboard.writeText(msg).then(() => A.toast('Đã chép mã và link')); }); });
-        return;
-      }
-    }
-    if (a === 'mqkey') { const v = (root.querySelector('#mq-key') || {}).value || ''; if (v.length < 8) { A.toast('Mật khẩu máy chủ cần ít nhất 8 ký tự'); return; } localStorage.setItem(A.mq.AKEY, v); localStorage.removeItem('itts-mq-cfgsent'); A.mq.send('admin').then((r) => { A.toast(r && r.ok ? 'Đã lưu, máy chủ nhận mật khẩu' : 'Máy chủ chưa nhận mật khẩu này, kiểm tra lại MENTOR_KEY'); mqCfgSync(); rerender(); }); return; }
-    if (a === 'mqping') { A.mq.send('ping').then((r) => { A.toast(!r || !('zoom' in r) ? 'Máy chủ chưa trả lời như máy chủ Hỏi Mentor. Kiểm tra địa chỉ /exec, quyền truy cập "Bất kỳ ai", file mentor.gs và đã triển khai Phiên bản mới chưa' : 'Máy chủ trả lời. Zoom: ' + (r.zoom ? 'đã có khóa' : 'chưa có khóa') + ' · Mật khẩu máy chủ: ' + (r.key ? 'đã đặt' : 'chưa đặt') + (r.rooms ? ' · Phòng Zoom: ' + Object.keys(r.rooms).length : '')); rerender(); }); return; }
-    /* Ghi chú lượt: đánh giá nhanh, nhãn, tài liệu, lưu */
-    if (a === 'mqhw' || a === 'mqhwx') { /* Giao bài luyện theo dạng câu: mở khối với dạng yếu nhất (hoặc dạng bấm ở gợi ý), hạn 3 ngày */
-      const id = b.dataset.id, e = A.mq.read(false).list.concat(A.mq.read(false).hist).find((z) => z.id === id); if (!e) return;
-      const D = mqDraft(e);
-      if (a === 'mqhwx') { D.hw = null; D.hwEdit = false; if (e.hw) { mqNoteSave(e, false); A.toast('Đã bỏ bài luyện'); } rerender(); return; }
-      else { const W = mqWeakest(e.prof), t = b.dataset.t || (W && W[0]) || Object.keys(MQT())[0], w = ((e.prof || {}).wt || []).find((x) => x[0] === t), due = A.dayKey(new Date(Date.now() + 3 * 864e5));
-        D.hw = Object.assign({ n: Math.min(10, mqTypeAvail(t) || 10), due, msg: '' }, D.hw || {}, { t, b: w && w[3] && w[2] ? Math.round(w[1] / w[2] * 100) : null }); }
-      D.dirty = true; D.hwEdit = true; rerender(); return; /* không tự cuộn trang: thầy đang nhìn video */
-    }
-    /* Giao luôn (1 chạm từ dạng yếu, hoặc nút Giao bài / Lưu bài đã sửa): lưu ngay, học viên thấy ngay trong app */
-    if (a === 'mqhwgo' || a === 'mqhwedit') {
-      const id = b.dataset.id, e = A.mq.read(false).list.concat(A.mq.read(false).hist).find((z) => z.id === id); if (!e) return;
-      const D = mqDraft(e);
-      if (a === 'mqhwedit') { D.hwEdit = true; rerender(); return; }
-      if (b.dataset.t) { const t = b.dataset.t, w = ((e.prof || {}).wt || []).find((x) => x[0] === t); D.hw = { t, n: Math.min(10, mqTypeAvail(t) || 10), due: A.dayKey(new Date(Date.now() + 3 * 864e5)), msg: '', b: w && w[3] && w[2] ? Math.round(w[1] / w[2] * 100) : null }; }
-      if (!D.hw) return;
-      D.hwEdit = false; if (mqNoteSave(e, false)) A.toast('Đã giao ' + (+D.hw.n) + ' câu ' + ((MQT()[D.hw.t] || {}).name || D.hw.t) + '. Học viên thấy ngay trong app'); rerender(); return;
-    }
-    if (/^mqn(rate|tag|doc|docrm|save)$/.test(a)) setTimeout(mqNdKeep, 0);
-    if (/^mqn(rate|tag|doc|docrm|save)$/.test(a)) {
-      const id = b.dataset.id, e = A.mq.read(false).list.concat(A.mq.read(false).hist).find((z) => z.id === id); if (!e) return;
-      const D = mqDraft(e);
-      if (a === 'mqnrate') { D.rate = D.rate === +b.dataset.n ? 0 : +b.dataset.n; D.dirty = true; }
-      if (a === 'mqntag') { const g = b.dataset.tag; D.tags = D.tags.includes(g) ? D.tags.filter((z) => z !== g) : D.tags.concat(g); D.dirty = true; }
-      if (a === 'mqndoc') { D.docs.push({ t: '', u: '' }); D.dirty = true; }
-      if (a === 'mqndocrm') { D.docs.splice(+b.dataset.i, 1); D.dirty = true; }
-      if (a === 'mqnsave') mqNoteSave(e, true);
-      if (a === 'mqnrate' || a === 'mqntag' || a === 'mqndocrm') mqAutoSave(e, true);
-      return rerender();
-    }
-    if (a === 'mqroomset') {
-      const rid = b.dataset.room, r = A.mq.roomsAll ? A.mq.roomsAll().find((x) => x.id === rid) : null, V = { 'mqr-num': '', 'mqr-pw': '', 'mqr-url': '' };
-      const onIn = (ev) => { if (ev.target.id in V) V[ev.target.id] = ev.target.value; }; document.addEventListener('input', onIn);
-      A.dialog({ title: 'Nối phòng Zoom cho ' + esc((r && r.name) || rid), cls: 'dlg-sm', ok: 'Lưu', cancel: 'Hủy',
-        html: `<p class="muted">Chép từ cuộc họp Zoom của phòng này (tạo trong tài khoản Zoom của trung tâm). Lưu xong học viên thấy phòng ngay, không cần sửa Apps Script.</p>
-          <div class="stack" style="gap:10px;text-align:left"><label class="qtr-f"><span>Số phòng họp (Meeting ID)</span><input id="mqr-num" class="qtr-in" inputmode="numeric" placeholder="Ví dụ: 812 3456 7890"></label>
-          <label class="qtr-f"><span>Mật mã (Passcode)</span><input id="mqr-pw" class="qtr-in" autocomplete="off"></label>
-          <label class="qtr-f"><span>Link mời</span><input id="mqr-url" class="qtr-in" placeholder="https://us06web.zoom.us/j/..."></label></div>` })
-        .then((ok) => {
-          document.removeEventListener('input', onIn); if (!ok) return;
-          A.mq.roomSet(rid, { num: V['mqr-num'], pw: V['mqr-pw'], url: V['mqr-url'].trim() }).then((res) => {
-            if (!res || !res.ok) { A.toast((res && res.error) || 'Chưa lưu được, thử lại sau', 'err'); return; }
-            log('Nối phòng Zoom cho ' + rid); A.mq.poll(true);
-            A.toast(res.room && res.room.acct === 'other' ? 'Đã lưu. Lưu ý: phòng này không thuộc tài khoản Zoom của trung tâm nên Mentor chưa vào được vai chủ trì trong trang.' : 'Đã nối phòng Zoom, học viên thấy phòng này ngay');
-            setTimeout(rerender, 800);
-          });
-        });
-      return;
-    }
-    if (a === 'mqcred') {
-      const id = b.dataset.id, e = A.mq.read(false).list.concat(A.mq.read(false).hist).find((x) => x.id === id) || {}, V = { 'mqc-n': '1', 'mqc-why': '', 'mqc-by': mqCredBy };
-      const onIn = (ev) => { if (ev.target.id in V) V[ev.target.id] = ev.target.value; }; document.addEventListener('input', onIn);
-      A.dialog({ title: 'Cộng bù ngày Mentor cho ' + esc(e.name || 'học viên') + '?', cls: 'dlg-sm', ok: 'Cộng bù', cancel: 'Hủy',
-        html: `<p class="muted">Ghi nhận sai sót của lượt này (Zoom lỗi, mentor vắng, trừ nhầm...). Học viên được cộng lại ngày và thấy lý do trong trang Hỏi Mentor.</p>
-          <div class="stack" style="gap:10px;text-align:left"><label class="qtr-f"><span>Số buổi cộng</span><input id="mqc-n" class="qtr-in" type="number" min="1" max="10" value="1"></label>
-          <label class="qtr-f"><span>Lý do</span><textarea id="mqc-why" class="qtr-in" rows="2" placeholder="Ví dụ: Zoom rớt mạng, học viên chưa hỏi xong"></textarea></label>
-          <label class="qtr-f"><span>Người cộng</span><input id="mqc-by" class="qtr-in" value="${esc(mqCredBy)}" placeholder="Tên của bạn"></label></div>` })
-        .then((ok) => {
-          document.removeEventListener('input', onIn); const g = (k) => V[k] || '';
-          if (!ok) return; const why = g('mqc-why').trim(), by = g('mqc-by').trim();
-          if (!why || !by) { A.toast('Ghi lý do và người cộng để học viên và trung tâm đối chiếu', 'warn'); return; }
-          mqCredBy = by; localStorage.setItem(A.mq.BYK, by);
-          A.mq.credit(id, +g('mqc-n') || 1, why, by); log('Cộng bù ngày Mentor cho ' + (e.name || id)); A.toast('Đã cộng bù, học viên thấy trong trang Hỏi Mentor'); rerender();
-        });
-      return;
-    }
-    if (a === 'mqans') { const t = root.querySelector(`[data-mqans="${CSS.escape(b.dataset.id)}"]`), v = t ? t.value.trim() : ''; if (!v) { A.toast('Gõ câu trả lời trước khi gửi', 'warn'); return; } delete mqAnsD[b.dataset.id]; dkSet('a:' + b.dataset.id, null); A.mq.answer(b.dataset.id, v, 'Mentor'); log('Trả lời câu hỏi Mentor'); (A.mq.api() ? A.mq.sent() : Promise.resolve(true)).then((ok) => { A.toast(ok ? 'Đã gửi trả lời, học viên thấy ngay trong app' : 'Câu này chưa gửi được: có thể Mentor khác vừa trả lời rồi. Bạn xem lại danh sách nhé.', ok ? 'ok' : 'warn'); }); return rerender(); }
     if (a === 'csf') { csFilter = b.dataset.f; return rerender(); }
     if (a === 'csdel') { A.dialog({ title: 'Xóa yêu cầu này?', html: '<p class="muted">Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.saveConsults(A.consults().filter((x) => x.id !== b.dataset.id)); rerender(); } }); return; }
     if (a === 'rpreload') { rpLoad(true); return rerender(); }
@@ -1794,42 +1115,15 @@
   });
   /* Phần vẽ (next/man/quan-tri) đọc dữ liệu, nhãn và gọi việc qua A.qtr; biến có thể đổi thì đọc, ghi thẳng vào biến ở đây */
   A.qtr = {
-    APP_URL, CODES, CST, DATEK, DEF, EMBED, F, FGROUPS, IC, KEYS, KEY_HELP, KEY_NAME, KIND, LK, LONG, MOD_NOTE, MOD_TABS, MOVED, MP_T0, MQK, MQT,
-    MQ_BOOT, MQ_CHIME, MQ_WHY, OLD_NAMES, OPTNUM, PK, PORTAL, PUB, QUICK, RP, RST, SEC, SECTIONS, SKILL, STUDIO_KEYS, SVG, TAB_OF, TODO, TODO_N,
-    TOURISH, VIEC, W, WD, WIDE, XB, appHref, appTarget, base, canRoomP, count, courseList, courseName, crumbLabel, ctxOf, dirtyKeys, drName, draftKeys,
-    dtx, embCls, embTx, enc, enumOf, fid, fieldLabel, fixedKeys, get, isMap, isScalar, keyLabel, laNgay, match, merged, modIds, modName, modTabs,
-    mpInit, mpLoad, mpMyLive, mpNavN, mpRoomName, mpStatsNow, mpTok, mpTurns, mqAlert, mqAnsGet, mqCfgSync, mqClock, mqDkOk, mqDock, mqDraft,
-    mqFiles, mqGoneWarn, mqHush, mqLS, mqLive, mqMsg, mqN, mqNm, mqPlay, mqSS, mqShiftSeen, mqSigNow, mqStars, mqTHint0, mqTestLabel, mqTime,
-    mqTypeAvail, mqWeakest, mqZAttach, mqZOpen, mqZkSync, mtTokErr, navKeys, navOn, navOpenG, ngay, norm, paceSample, pat, portalUrl, readJSON, render,
-    rerender, rpAll, rpApi, rpCourse, rpEdit, rpKey, rpLoad, same, secHref, secOfKey, shown, snaps, splitLabel, studioHash, summary, teamLive, teamLoad,
-    techWho, titleOf, tupleLabels, vnDay, rpXong, xbLoi, xbLuc, xbTai,
-    get ADMERR() { return ADMERR; }, get DRAFT() { return DRAFT; }, get ME() { return ME; }, get MEERR() { return MEERR; },
-    get MEISS() { return MEISS; }, get TEAM() { return TEAM; }, get TEAMDEMO() { return TEAMDEMO; }, get TEAMISS() { return TEAMISS; },
-    get csFilter() { return csFilter; }, get dauThe() { return dauThe; }, get filt() { return filt; }, get mpBusy() { return mpBusy; },
-    get mpEdit() { return mpEdit; }, get mpKind() { return mpKind; }, set mpKind(v) { mpKind = v; }, get mpQ() { return mpQ; },
-    get mpSrvOkAt() { return mpSrvOkAt; }, set mpSrvOkAt(v) { mpSrvOkAt = v; }, get mqAdm() { return mqAdm; }, get mqAsk() { return mqAsk; },
-    get mqAutoZ() { return mqAutoZ; }, set mqAutoZ(v) { mqAutoZ = v; }, get mqBye() { return mqBye; },
-    get mqCall0() { return mqCall0; }, set mqCall0(v) { mqCall0 = v; }, get mqCurId() { return mqCurId; }, set mqCurId(v) { mqCurId = v; },
-    get mqCurSt() { return mqCurSt; }, set mqCurSt(v) { mqCurSt = v; }, get mqFrz() { return mqFrz; }, set mqFrz(v) { mqFrz = v; },
-    get mqGoneAt() { return mqGoneAt; }, set mqGoneAt(v) { mqGoneAt = v; }, get mqGoneTm() { return mqGoneTm; }, set mqGoneTm(v) { mqGoneTm = v; },
-    get mqGoneWait() { return mqGoneWait; }, set mqGoneWait(v) { mqGoneWait = v; },
-    get mqGoneWarned() { return mqGoneWarned; }, set mqGoneWarned(v) { mqGoneWarned = v; },
-    get mqHostRoom() { return mqHostRoom; }, set mqHostRoom(v) { mqHostRoom = v; },
-    get mqIdleAt() { return mqIdleAt; }, set mqIdleAt(v) { mqIdleAt = v; }, get mqInSeen() { return mqInSeen; }, set mqInSeen(v) { mqInSeen = v; },
-    get mqKicked() { return mqKicked; }, get mqLeftPoll() { return mqLeftPoll; }, set mqLeftPoll(v) { mqLeftPoll = v; },
-    get mqNTab() { return mqNTab; }, get mqNewIds() { return mqNewIds; }, set mqNewIds(v) { mqNewIds = v; },
-    get mqNewT() { return mqNewT; }, set mqNewT(v) { mqNewT = v; }, get mqOddSeen() { return mqOddSeen; }, set mqOddSeen(v) { mqOddSeen = v; },
-    get mqOddT() { return mqOddT; }, get mqOkU() { return mqOkU; }, get mqPzLast() { return mqPzLast; }, set mqPzLast(v) { mqPzLast = v; },
-    get mqPzManual() { return mqPzManual; }, set mqPzManual(v) { mqPzManual = v; }, get mqQOpen() { return mqQOpen; },
-    get mqRing() { return mqRing; }, set mqRing(v) { mqRing = v; }, get mqRingAt() { return mqRingAt; }, set mqRingAt(v) { mqRingAt = v; },
-    get mqRingN() { return mqRingN; }, set mqRingN(v) { mqRingN = v; }, get mqRingOff() { return mqRingOff; }, set mqRingOff(v) { mqRingOff = v; },
-    get mqSeenW() { return mqSeenW; }, set mqSeenW(v) { mqSeenW = v; }, get mqSel() { return mqSel; }, set mqSel(v) { mqSel = v; },
-    get mqShSt() { return mqShSt; }, get mqSig() { return mqSig; }, set mqSig(v) { mqSig = v; }, get mqSnd() { return mqSnd; },
-    get mqSoft() { return mqSoft; }, get mqWasIn() { return mqWasIn; }, set mqWasIn(v) { mqWasIn = v; },
-    get mqZ() { return mqZ; }, set mqZ(v) { mqZ = v; }, get q() { return q; }, get route() { return route; }, get rpFilter() { return rpFilter; },
-    get teamCodes() { return teamCodes; }, get teamDirty() { return teamDirty; },
-    get mqLastIn() { return mqLastIn; }, set mqLastIn(v) { mqLastIn = v; }, get mqPrevSt() { return mqPrevSt; }, set mqPrevSt(v) { mqPrevSt = v; }, get mpSlowT() { return mpSlowT; }, set mpSlowT(v) { mpSlowT = v; },
+    APP_URL, CODES, CST, DATEK, DEF, EMBED, F, FGROUPS, IC, KEYS, KEY_HELP, KEY_NAME, KIND, LK, LONG, MOD_NOTE, MOD_TABS, MOVED, OLD_NAMES, OPTNUM,
+    PK, PORTAL, PUB, QUICK, RP, RST, SEC, SECTIONS, SKILL, STUDIO_KEYS, SVG, TAB_OF, TODO, TODO_N, TOURISH, VIEC, W, WIDE, XB, appHref, appTarget,
+    base, count, courseList, courseName, crumbLabel, ctxOf, dirtyKeys, drName, draftKeys, dtx, embCls, embTx, enc, enumOf, fid, fieldLabel, fixedKeys,
+    get, isMap, isScalar, keyLabel, laNgay, match, merged, modIds, modName, modTabs, mpNavN, mqMsg, mqN, navKeys, navOn, navOpenG, ngay, norm,
+    paceSample, pat, readJSON, render, rerender, rpAll, rpApi, rpCourse, rpEdit, rpKey, rpLoad, same, secHref, secOfKey, shown, snaps, splitLabel,
+    studioHash, summary, techWho, titleOf, tupleLabels, rpXong, xbLoi, xbLuc, xbTai,
+    get ADMERR() { return ADMERR; }, get DRAFT() { return DRAFT; }, get csFilter() { return csFilter; }, get dauThe() { return dauThe; }, get filt() { return filt; }, get q() { return q; }, get route() { return route; }, get rpFilter() { return rpFilter; },
   };
+  Object.defineProperties(A.qtr, MT.cau); /* phần Mentor: next/man/mentor/dieu-hanh */
   render();
   /* Tổng quan tự cập nhật người chờ Mentor, tin nhắn, sự cố khi đang mở */
   /* Số đỏ trên menu tự cập nhật mỗi phút: sự cố Mentor báo, phản ánh (đơn chuyển khoản tự tải ở orders.js, hàng chờ Mentor theo nhịp máy chủ) */

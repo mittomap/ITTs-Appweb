@@ -11,7 +11,7 @@ export type Luot = {
   skill?: string;
   text: string;
   files?: Tep[];
-  ctx?: NguCanh;
+  ctx?: NguCanh | null;
   want?: string;
   moved?: boolean;
   back?: boolean;
@@ -45,7 +45,7 @@ export type CauHoi = {
   skill?: string;
   text: string;
   files?: Tep[];
-  ctx?: NguCanh;
+  ctx?: NguCanh | null;
   from?: string;
   trial?: boolean;
   more?: { answer?: string; trial?: boolean }[];
@@ -123,7 +123,7 @@ export type Mq = {
   nextTxt(): string;
   skipTx(e: Luot): string;
   cur(a: CauHoi): { text: string };
-  ctxHTML(c?: NguCanh): string;
+  ctxHTML(c?: NguCanh | null): string;
   threadHTML(a: CauHoi): string;
   /* mic, camera, thông báo */
   dev(): { mic?: string; cam?: string; noti?: string };

@@ -142,6 +142,7 @@
   "src/admin/guard.js",
   "src/admin/man-qt.js",
   "src/admin/kho.js",
+  "src/admin/mentor-qt.js",
   "src/admin/admin.js",
   "src/admin/homework.js",
   "src/admin/orders.js",
