@@ -214,7 +214,6 @@ export function ThanhGhim({
               {(nop ? chu("mkDung", "Đúng") : chu("mkLam", "Đã làm")) + " "}
             </span>
             <span className="mk-t2">{dem(het)}</span>
-            {nhieu ? <span className="mk-t3">{dem(L)}</span> : null}
             <Icon ve="down" s={16} />
           </button>
         ) : null}

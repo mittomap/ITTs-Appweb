@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu e2c71c83231e92c5 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu c4bbd0f2781007d5 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -4369,7 +4369,6 @@
                   nhieu ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("b", { children: typeof P[nay].ten === "string" ? P[nay].ten.split(" · ")[0] : P[nay].ten }) : null,
                   /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { className: "mk-t1", children: (nop ? (0, import_app23.chu)("mkDung", "Đúng") : (0, import_app23.chu)("mkLam", "Đã làm")) + " " }),
                   /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { className: "mk-t2", children: dem(het) }),
-                  nhieu ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { className: "mk-t3", children: dem(L) }) : null,
                   /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_chung25.Icon, { ve: "down", s: 16 })
                 ]
               }

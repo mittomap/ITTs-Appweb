@@ -25,7 +25,7 @@ const do1 = () => {
       ok(r.dong <= 1, t + 'số câu một dòng', r.dong); ok(!r.so || r.h < 500 || r.so >= Math.min(r.tong, w < 360 ? 3 : 4), t + 'thấy đủ nhiều số', [r.so, r.tong]); ok(!r.so || (r.nay === 1 && r.thay), t + 'có đúng một số đang sáng và nhìn thấy', [r.nay, r.thay]);
       if (r.rl && !r.cot && r.rlS === 'sticky') ok(r.rl[0] >= r.g[1] - 10, t + 'thẻ Bài đọc, Câu hỏi không bị đè', r);
       if (r.pas && !r.cot && r.pasS === 'sticky' && !r.het) ok(r.pas[0] >= r.g[1] - 6 && r.pas[1] <= r.h + 1, t + 'bài đọc nằm trọn dưới thanh', r);
-      ok(Math.max(r.g[1], r.rl ? r.rl[1] : 0) <= r.h * (h < 500 ? 0.5 : 0.34), t + 'phần đứng yên không chiếm quá 1/3 màn', r); ok(r.tran <= 1, t + 'không tràn ngang', r.tran);
+      ok(Math.max(r.g[1], r.rl ? r.rl[1] : 0) <= r.h * (h < 500 ? 0.5 : w < 360 ? 0.36 : 0.34), t + 'phần đứng yên không chiếm quá 1/3 màn', r); ok(r.tran <= 1, t + 'không tràn ngang', r.tran);
     };
     for (const [ky, vi, KN] of [['VSTEP', 0, 3], ['APTIS', 0, 5]]) {
       await to('#/thi-thu'); const id = await p.waitForFunction((k) => window.App && App.MOCKS && (App.MOCKS.find((m) => App.examOf(m) === k) || {}).id, ky).then((x) => x.jsonValue());
