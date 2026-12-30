@@ -147,6 +147,7 @@ function ThanhDungThu({ hash }: { hash: string }) {
   );
 }
 function NutGio() {
+  if (!A.muaOn()) return null; /* tạm tắt mua trên app: ẩn giỏ hàng */
   const n = A.cart.count();
   return (
     <a className="chip-stat chip-cart relative no-underline text-ink max-820:px-2.5 max-820:py-0" data-tour-at="cart" href={A.url.cart()} title="Giỏ hàng" aria-label={'Giỏ hàng' + (n ? `, ${n} khóa` : '')}>

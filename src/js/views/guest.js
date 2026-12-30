@@ -6,7 +6,7 @@
 (function (A) {
   if (window.ITTS_ADMIN) return;
   const { esc, icon, store } = A;
-  const U = (k, d, v) => A.dien((A.UI_TEXT || {})[k] || d, v);
+  const U = (k, d, v) => A.dien(A.uiRaw(k) || d, v);
   const G = () => A.GOAL || {};
   const GS = () => A.goalState;
   const stg = (id) => { const c = A.findCourse(id), I = (A.COURSE_INFO || {})[id]; return !c ? id : c.altOf && A.stageRange(c) ? A.stageRange(c) + ' ' + A.speedTx(c) /* cùng cách gọi với sau khi mua */ : I && I.from && I.to ? I.from + ' → ' + I.to : c.exam + ' ' + c.target; };

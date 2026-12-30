@@ -70,7 +70,7 @@
     add('hien-co', 'App có những gì', 'tính năng của app|app này là gì|giới thiệu app|the tutors là gì|app học những gì|app dạy gì|app có khóa nào|có những khóa nào|trung tâm dạy gì', `App luyện thi ${X.join(', ')} của ${A.CONTACT.brand}: học theo bài học, luyện tập theo kỹ năng và dạng câu, thi thử có bấm giờ, sổ câu sai, lộ trình đến ngày thi, module từ vựng và chính tả, Mentor là người thật giải đáp bài. Chạy trên trình duyệt, không cần cài.`, 'hoc-thu, lo-trinh-mt');
     Object.values(A.MODULES || {}).filter((m) => m.tam).forEach((m) => add('mod-tam-' + m.id, `Module ${m.name} dùng được chưa?`, `${m.name}|module ${m.name}|sao ${m.name} bị khóa|${m.name} mở chưa`, `Module ${m.name} đang tạm khóa để cập nhật nội dung nên chưa vào học và chưa mua được. Hiện bạn dùng được ${A.modBan().map((x) => x.name).join(', ')}.`, 'module'));
     /* Cách dùng từng trang: lấy từ Sổ tay học viên */
-    (A.GUIDEBOOK || []).filter((p) => p && p.on !== false && p.book === 'hoc-vien').forEach((p) => { const k = (S().guide || {})[p.id]; if (p.id === 'hoi-tutor' || p.id === 'thanh-toan') return; /* đã có câu soạn riêng */
+    (A.GUIDEBOOK || []).filter((p) => p && p.on !== false && p.book === 'hoc-vien').forEach((p) => { const k = (S().guide || {})[p.id]; if (p.id === 'hoi-tutor' || p.id === 'thanh-toan' || p.id === 'lien-he-tu-van') return; /* đã có câu soạn riêng */
       add('hd-' + p.id, p.title.replace(/^([^:]+):.*$/, '$1'), k || '', fill(p.lead, V), [/^#\//.test(p.open || '') ? '@' + p.open : '', '#' + p.id].join(',')); });
     return L;
   };

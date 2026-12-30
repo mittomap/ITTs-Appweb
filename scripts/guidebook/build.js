@@ -58,6 +58,7 @@ function findAt(spec) {
       await p.route(/script\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true}' }));
       p.on('pageerror', (e) => console.log(`  [${pg.id}] lỗi trang:`, e.message));
       await p.addInitScript(require('../ngay-chup.js'));
+      if (pg.mua === 1) await p.addInitScript(() => { window.ITTS_MUA_THU = 1; }); /* trang tả cách mua trên app: chụp như lúc cho mua (A.muaOn), dù đang tạm tắt */
       if (sh.ss) await p.addInitScript((o) => Object.entries(o).forEach(([a, b]) => sessionStorage.setItem(a, b)), sh.ss); /* vd { 'itts-login': '' } = chụp vai khách */
       if (sh.ls) { await p.goto(BASE + sh.app); await p.evaluate((o) => Object.entries(o).forEach(([a, b]) => localStorage.setItem(a, b)), sh.ls); }
       await p.goto(BASE + sh.app + (sh.query || '') + (sh.route || '')); await p.waitForTimeout(1300);

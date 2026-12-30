@@ -70,10 +70,10 @@
   A.k1Coi = (ex) => { const N = A.k1Nho; return Object.assign({ ai: '', cach: '', goi: '', n: 0, q: 0 }, N, { ex }); };
   A.k1Giu = (S) => { A.k1Nho = { ai: S.ai, cach: S.cach, goi: S.goi, n: S.n, q: S.q }; return S; };
   /* Thanh trượt chung của app; kéo thì cả dòng chữ lẫn tổng tiền đổi theo (A.k1Keo) */
-  A.k1O = (o) => { const O = Object.assign({ icon: A.icon.zalo(18) + ' ', dau: A.tamMark(A.TUTOR), han: A.MENTOR_VALID, phong: A.MENTOR_ROOM, csH: A.uiTx('refundUrl') }, o); O.thanh = (moc, n, chu, nhan, vach) => { A.glFmt.k1n = chu; return `<div class="sh-mo k1-sl">${A.glSlider('k1n', moc, n, chu, nhan, vach, null)}</div>`; }; return O; };
+  A.k1O = (o) => { const O = Object.assign({ icon: A.icon.chat(18) + ' ', dau: A.tamMark(A.TUTOR), han: A.MENTOR_VALID, phong: A.MENTOR_ROOM, csH: A.uiTx('refundUrl') }, o); O.thanh = (moc, n, chu, nhan, vach) => { A.glFmt.k1n = chu; return `<div class="sh-mo k1-sl">${A.glSlider('k1n', moc, n, chu, nhan, vach, null)}</div>`; }; return O; };
   A.k1Hoi = (S, o) => { const T = A.TUTOR || {}, C = S.thu || S.g || S.ten ? S : A.k1Xong(T, S, o); if (!C || !A.zaloGo) return; const [ask, dong] = A.k1Tin(T, C); A.zaloGo(C.ten || (T.text || {})[C.ai] || T.title, [dong], '', { ask }); };
   /* Dòng gói thử ở một chỗ (đang tắt). Không hợp mục tiêu, kỳ thi thì trống */
-  A.k1ThuO = (at, ex) => { const T = A.TUTOR || {}; return A.k1ThuHtml(T, A.k1Thu(T, at, ex), ex, { icon: A.icon.zalo(16) + ' ' }); };
+  A.k1ThuO = (at, ex) => { const T = A.TUTOR || {}; return A.k1ThuHtml(T, A.k1Thu(T, at, ex), ex, { icon: A.icon.chat(16) + ' ' }); };
   /* Bấm một mục: phần giải thích hiện dưới lưới, chưa thấy hết thì cuộn vừa đủ */
   A.k1Cuon = (goc, v) => { if (!/^goi:/.test(v)) return; const k = goc && goc.querySelector('.k1-ct'); if (k && k.firstChild) k.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   /* Khối .k1 nằm trong goc: nghe bấm ô, kéo thanh. lay() trả { S, o }, dat(S) vẽ lại. Trả hàm gỡ */

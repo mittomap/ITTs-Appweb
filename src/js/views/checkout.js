@@ -31,11 +31,21 @@
   const putDraft = (c) => { const st = store.get(); if (c && (c.items || []).length) st.coDraft = { items: c.items.map((x) => ({ cid: x.cid, plan: x.plan })), route: c.route, mentor: c.mentor || '', qty: c.qty || 1, mods: c.mods || [], at: Date.now() }; else delete st.coDraft; store.save(); };
   const draftAdd = (D) => ({ mentor: D.mentor || '', qty: D.qty || 1, mods: D.mods || [] }); /* phần mua thêm của đơn dở: gói Mentor, module */
   const getDraft = () => { const d = store.get().coDraft; return d && d.route && (d.items || []).length && Date.now() - (+d.at || 0) < 30 * 864e5 && d.items.every((x) => A.findCourse(x.cid)) ? d : null; };
+  /* Đơn chỉ gồm suất tài trợ và còn 0đ */
+  const voucher0 = (S) => (S.items || []).some((x) => /^afi:/.test(x.plan || '')) && A.orderCalc(Object.assign({ mentor: '', qty: 1, mods: [] }, S)).total <= 0;
+  const tenDon = (O) => O.lines.map((x) => A.lowF(x.name) + (x.course && !x.name.toLowerCase().includes(x.course.toLowerCase()) ? ' ' + x.course : '') + (x.ky ? ' ' + x.ky : '')).join(', ');
+  /* Tạm tắt mua trên app (A.muaOn): thay cho đơn hàng, nhắn tư vấn viên qua Zalo kèm gói đang chọn. ke: câu kể thêm (lộ trình khách vừa trả lời) */
+  A.muaHoi = (S, ke) => {
+    const O = A.orderCalc(Object.assign({ items: [], mentor: '', qty: 1, mods: [] }, S || {})), ten = tenDon(O), P = store.get().profile || {}, X = A.uiTx, vou = ((S && S.items) || []).map((x) => (/^afi:(.+)/.exec(x.plan || '') || [])[1]).find(Boolean);
+    A.zaloGo(ten ? 'đăng ký ' + ten : 'đăng ký học', (ke || []).concat(O.total > 0 ? X('zoSum', { tien: A.money(O.total) }) : '', vou ? X('tvVou', { ma: vou }) : '', accTx(P.fullName, P.phone)), 'app', { ask: ten ? X('tvAsk', { goi: ten }) : X('tvAsk0'), end: X('tvEnd') });
+  };
   A.checkout = (cart) => {
     const c = Object.assign({}, cart || {});
     /* Bán theo tháng: mọi nút mua một khóa (Mua ngay, giỏ, gói Khóa lẻ / Trọn bộ cũ) đưa sang trang chọn lộ trình của kỳ thi đó; chỉ gói 'mo:N' và suất tài trợ 'afi:' vào thẳng thanh toán */
     if (A.monthsOn && A.monthsOn() && A.url.goal) { const its = c.items || (c.cid ? [{ cid: c.cid, plan: c.plan || '' }] : []), bad = its.find((x) => !/^(mo|afi):/.test(x.plan || '')); if (bad) { A.loc.hash = A.url.goal((A.findCourse(bad.cid) || {}).exam); return; } }
     c.items = (c.items || (c.cid ? [{ cid: c.cid, plan: c.plan || '' }] : [])).map((x) => ({ cid: x.cid, plan: x.plan || P0(x.cid) }));
+    /* Đang tắt mua trên app: mở khung nhắn tư vấn viên kèm gói đang chọn. Voucher còn 0đ thì vẫn vào xác nhận để mở khóa */
+    if (!A.muaOn() && !voucher0(c)) return A.muaHoi(c);
     const one = c.items.length === 1 && !c.fromCart ? c.items[0].cid : '';
     c.route = A.url.checkout(one); c.who = (A.auth && A.auth.who) || ''; delete c.cid; delete c.plan;
     try { sessionStorage.setItem(KEY, JSON.stringify(c)); } catch (e) { /* bỏ qua */ }
@@ -63,7 +73,7 @@
     remove(cid) { store.get().cart = cartL().filter((x) => x.cid !== cid); store.save(); },
     setPlan(cid, plan) { const L = cartL(), x = L.find((y) => y.cid === cid); if (x) { x.plan = plan; syncBundle(L, cid, plan); store.save(); } }
   };
-  A.cartBtn = (c, small) => A.monthsOn && A.monthsOn() ? '' /* bán theo tháng: không bỏ giỏ từng khóa */ : A.cart.has(c.id)
+  A.cartBtn = (c, small) => !A.muaOn() || A.monthsOn && A.monthsOn() ? '' /* bán theo tháng: không bỏ giỏ từng khóa */ : A.cart.has(c.id)
     ? `<a class="btn ${small ? 'btn-sm ' : ''}b-o co-incart text-grnI" href="${A.url.cart()}" data-gocart>${icon.check(16)} Trong giỏ</a>`
     : `<button type="button" class="btn ${small ? 'btn-sm ' : ''}b-o" data-addcart="${c.id}" aria-label="Thêm ${esc(A.courseName(c))} vào giỏ">${icon.cart(16)} Thêm vào giỏ</button>`;
   document.addEventListener('click', (e) => {
@@ -84,7 +94,7 @@
      Thiếu một trong các thứ đó: nút mua mời khách nhắn tư vấn viên kèm đơn đang chọn. Trình duyệt tự động (bài kiểm, chụp ảnh) không được tạo đơn trên máy chủ thật: chỉ gọi máy chủ giả, hoặc khi đặt window.ITTS_TK_THU */
   const ACCT = () => String(A.payInfo().accountNo || '').replace(/\s+/g, '');
   const ordApi = () => { const u = A.afi && A.afi.api ? A.afi.api() : ''; return navigator.webdriver && !window.ITTS_TK_THU && /script\.google\.com/.test(u) ? '' : u; };
-  A.payLive = (pay) => { const B = A.payInfo(); return B.qrLive !== false && (pay || 'bank') === 'bank' && /^[A-Za-z0-9]{2,12}$/.test(String(B.bankCode || '').trim()) && /^\d{6,20}$/.test(ACCT()) && !!ordApi(); };
+  A.payLive = (pay) => { const B = A.payInfo(); return A.muaOn() && B.qrLive !== false && (pay || 'bank') === 'bank' && /^[A-Za-z0-9]{2,12}$/.test(String(B.bankCode || '').trim()) && /^\d{6,20}$/.test(ACCT()) && !!ordApi(); };
   const qrUrl = (total, ref) => { const B = A.payInfo(); return 'https://img.vietqr.io/image/' + encodeURIComponent(String(B.bankCode).trim()) + '-' + ACCT() + '-compact2.png?amount=' + Math.round(total) + '&addInfo=' + encodeURIComponent(ref) + '&accountName=' + encodeURIComponent(String(B.accountName || '').trim()); };
   const ordSend = (act, p) => {
     const u = ordApi(); if (!u) return Promise.resolve({ ok: false, error: 'net' });
@@ -224,8 +234,8 @@
     const goiApp = L.find((x) => x.k === 'app' && x.months > 0), coApp = !!goiApp || A.appActive();
     const MP0 = coApp ? A.mentorPk(A.mentorId(S.mentor, S.qty)) : undefined, kem = MP0 && MP0.unit === 'month' && goiApp ? A.mentorKem((A.findCourse(goiApp.cid) || {}).exam, goiApp.months) : null, tran = MP0 && MP0.unit === 'month' && !goiApp ? A.mentorCap(S.mentorEx) : 0, mTen = MP0 ? A.mentorCapTen(goiApp ? (A.findCourse(goiApp.cid) || {}).exam : S.mentorEx) : ''; /* Mentor của cấp nào: ghi rõ ở đơn */
     const MP = !MP0 || MP0.unit !== 'month' ? MP0 : goiApp ? kem : tran > 0 ? A.mentorPk('mm:' + Math.min(tran, MP0.n)) : undefined, MM = MP && MP.unit !== 'day' ? MP : null, MS = MP && MP.unit === 'day' ? MP : null;
-    if (MM && !combo) L.push({ k: 'mentorM', id: MM.id, name: MM.name, sub: mTen + '. ' + MM.sub, price: MM.price, full: 0, tam: MM.tam, months: MM.months, days: MM.days });
-    if (MS) L.push({ k: 'mentorS', id: MS.id, name: MS.name, sub: mTen + '. ' + MS.sub, price: MS.price, tam: MS.tam, n: MS.n });
+    if (MM && !combo) L.push({ k: 'mentorM', id: MM.id, ky: goiApp ? '' : mTen, name: MM.name, sub: mTen + '. ' + MM.sub, price: MM.price, full: 0, tam: MM.tam, months: MM.months, days: MM.days });
+    if (MS) L.push({ k: 'mentorS', id: MS.id, ky: goiApp ? '' : mTen, name: MS.name, sub: mTen + '. ' + MS.sub, price: MS.price, tam: MS.tam, n: MS.n });
     /* Module: module quà tặng của Trọn bộ (A.giftMods) giá 0đ trước; phần còn lại giảm theo số lượng, hoặc giá cả bộ module (A.MODULE_ALL) nếu mua đủ */
     const mods = (S.mods || []).filter((id) => A.MODULES[id] && !A.modTam(id) && !A.modOwned(id)), gifts = Math.min(mods.length, A.giftMods ? A.giftMods() : 0);
     mods.forEach((id, i) => L.push({ k: 'mod', id, name: 'Module ' + A.MODULES[id].name, sub: i < gifts ? 'Quà tặng của Trọn bộ' : A.uiTx('modKeep'), price: i < gifts ? 0 : A.MODULES[id].price, full: i < gifts ? A.MODULES[id].price : 0, gift: i < gifts }));
@@ -387,7 +397,7 @@
         /* Ưu đãi vừa bắt đầu hoặc vừa hết khi trang đang mở: báo số mới, không đổi giá lặng lẽ */
         { if (hien !== A.money(due(O))) { A.toast(A.uiTx('coPriceNew', { gia: A.money(due(O)) }), { type: 'warn' }); return true; } }
         if (O.total <= 0) { finish(); return; }
-        if (askPay(O)) { const names = O.lines.map((x) => A.lowF(x.name) + (x.course && !x.name.includes(x.course) ? ' ' + x.course : '')).join(', '); A.zaloGo('đặt mua ' + names, [A.uiTx('zoSum', { tien: A.money(O.total) }), accTx(S.buyer.name, S.buyer.phone)], 'app', { ask: A.uiTx('zoBuy', { goi: names }), end: A.uiTx('zoBuyEnd') }); return; }
+        if (askPay(O)) { const names = O.lines.map((x) => A.lowF(x.name) + (x.course && !x.name.toLowerCase().includes(x.course.toLowerCase()) ? ' ' + x.course : '')).join(', '); A.zaloGo('đặt mua ' + names, [A.uiTx('zoSum', { tien: A.money(O.total) }), accTx(S.buyer.name, S.buyer.phone)], 'app', { ask: A.uiTx('zoBuy', { goi: names }), end: A.uiTx('zoBuyEnd') }); return; }
         if (A.auth && A.auth.sample && !window.ITTS_TK_THU) { A.toast(A.uiTx('coMau'), { type: 'warn' }); return; } /* tài khoản mẫu ai cũng vào được: chuyển tiền ở đây là mất gói */
         S.oid = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join(''); /* mã đơn ngẫu nhiên 8 ký tự, bỏ chữ dễ nhầm (0/O, 1/I) */ S.oAt = S.lockAt = Date.now(); S.step = 2; delete S.tok; delete S.said;
         /* Chuyển khoản thật: gửi đơn về máy chủ trước, lỗi mạng thì ở lại bước chọn */
@@ -427,6 +437,8 @@
       get errs() { return errs; }, get busy() { return busy; }, get promoMsg() { return promoMsg; }, get promoBad() { return promoBad; }, get promoIn() { return promoIn; }, set promoIn(v) { promoIn = v; },
       set hien(v) { hien = v; }, /* số tiền đang hiện ở thanh đáy */
       showMods: (S.mods || []).length > 0,
+      /* Đang tắt mua trên app: màn này chỉ còn cho đơn đã báo chuyển khoản, đơn trung tâm vừa xác nhận hoặc đã ghi nhận tiền, và voucher 0đ; còn lại là màn Liên hệ tư vấn viên */
+      lienHe: () => !A.muaOn() && !(S.tok && (S.said || S.autoFinish || got() > 0 || isOff())) && !(!S.tok && voucher0(S)), daChon: !!saved,
       trong: (O) => S.step === 0 && !c && !O.lines.length && (!saved || S.fromCart),
       don: () => waits().find((w) => w.oid === S.oid) || {}, /* đơn chờ trên máy */
       /* Đơn vừa được trung tâm xác nhận (A.ordPoll mở lại trang này): tự ghi đơn */

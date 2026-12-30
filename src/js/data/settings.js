@@ -88,6 +88,9 @@
   /* Thanh toán: tài khoản nhận tiền và các cách thanh toán. id của cách thanh toán là mã hệ thống (bank, momo, zalopay, vnpay), không đổi */
   /* Tài khoản công ty, giám đốc ghi 28/12/2026. Trang Giá và thanh toán trên web lấy tên ngân hàng, số tài khoản từ đây khi đồng bộ */
   A.PAYMENT = {
+    /* buyOn: học viên tự mua, đặt đơn, trả tiền trên app. Anh 30/12/2026: tạm tắt, mọi nút mua thành nút Liên hệ tư vấn viên (mở Zalo kèm gói đang chọn), giỏ hàng và màn thanh toán ẩn đi;
+       mã của các màn đó giữ nguyên, bật lại ở admin › Bán hàng › Thanh toán là chạy như cũ. Đơn đã báo chuyển khoản, biên nhận, voucher 0đ không bị ảnh hưởng. Đọc bằng A.muaOn(); web đọc theo khi đồng bộ */
+    buyOn: false,
     /* bankCode: mã ngân hàng VietQR (MB, VCB, TCB, ACB...). Đủ bankCode + accountNo + máy chủ và qrLive không tắt: QR quét được, đơn vào admin › Đơn chuyển khoản */
     bankName: 'Techcombank', bankCode: 'TCB', accountNo: '200088888', accountName: 'Công ty TNHH Dịch vụ Giáo dục The Tutors', refPrefix: 'TT', qrLive: true,
     methods: [
@@ -757,6 +760,12 @@
   A.UI_EDITS = { text: [], img: [] };
   /* Chữ trên giao diện: lời chào Trang chủ, nhãn gói nên chọn (trang mua, gia hạn) */
   A.UI_TEXT = {
+    /* Đang tắt mua trên app (PAYMENT.buyOn = false): nút liên hệ, màn thay giỏ hàng và thanh toán, tên cửa sổ chọn gói */
+    tvBtn: 'Liên hệ tư vấn viên', tvT: 'Liên hệ tư vấn viên để đăng ký', tvS: 'Bạn nhắn qua Zalo, tư vấn viên hướng dẫn bạn đăng ký và mở khóa học.', tvPick: 'Gói bạn đang chọn', tvShopT: 'Chọn gói', tvNone: 'Bạn chưa chọn gói nào', tvCourses: 'Xem khóa học', tvAsk: 'mình muốn đăng ký {goi}', tvAsk0: 'mình muốn đăng ký học trên app', tvEnd: 'Trung tâm hướng dẫn mình đăng ký nhé.',
+    /* Bản thay cho câu cùng tên (bỏ tv_) khi đang tắt mua */
+    tv_shopMoNoteX: 'Thời hạn mới tính từ ngày trung tâm mở lại gói.', tvVou: 'mình có mã voucher {ma}', tv_buyMo: 'Liên hệ tư vấn viên', tv_gxBuy: 'Liên hệ tư vấn viên', tv_gxBuyKem: 'Liên hệ tư vấn viên', tv_gfBuy: 'Liên hệ tư vấn viên', tv_gtBuy: 'Liên hệ · {gia}', tv_gtBuyWith: 'Liên hệ · {gia}', tv_modBuyWith: 'Liên hệ tư vấn viên', tv_limBuy: 'Thêm gói',
+    tv_gxFeeS: 'Học phí theo tháng. Trả một lần, hết hạn không tự trừ tiền.', tv_cdMonthK: 'Gói {goi}, tính theo tháng', tv_guestLockPaid: 'Mở khi có gói học', tv_guestMorePaid: '+{n} {dv} nữa, mở khi bạn có gói học', tv_modPriceWith: '/ module, cần có khóa', tv_cpLocked: '{n} bài mở khi có module',
+    tv_signupLead: 'Tạo tài khoản miễn phí để lưu tiến độ và hỏi Mentor.', tv_loginLead: 'Bạn đăng nhập để lưu tiến độ và hỏi Mentor.', tv_loginWhy_buy: 'Bạn đăng nhập hoặc tạo tài khoản để lưu lộ trình đang chọn.', tv_tryLockS: 'Các bài sau mở khi bạn có gói học. Bạn thoát dùng thử để tìm lộ trình hợp với mình.', tv_mtNoApp1S: 'Mentor dùng cùng gói app. Tư vấn viên thêm được Mentor cho cùng số tháng.',
     /* Lối đi chung: hộp Trợ giúp, hộp Thêm, Sổ câu sai, Bài thầy giao (views/hub.js) */
     /* Trang chủ, Lộ trình, Luyện nhanh (22/12/2026, người dùng thử) */
     plTight: 'Vừa kịp với {gio} mỗi ngày. Muốn có thêm thời gian ôn trước ngày thi thì học {them}.', kpMkPhan: 'Lần làm gần nhất chưa tới nửa đề nên chưa tính điểm', kpMk0: 'Chưa thi lần nào', offWait: 'Đang mất mạng. Có mạng lại là app tự vào tiếp.', oddsSoBo: 'Ước tính sơ bộ, làm một đề thi thử đủ phần để sát hơn.', oddsEst: 'Đây là ước tính, không phải cam kết.', oddsRe: 'Bé tính lại mỗi khi bạn làm bài.', plSave: 'Lưu lộ trình', modPageT: 'Luyện thêm một phần bạn thích', plNoDate: 'Bạn chọn ngày thi nhé', plNoGoal: 'Bạn chọn mục tiêu nhé', plFromAsk: 'Tạm tính theo câu trả lời lúc tư vấn. Có ngày thi thật thì bạn sửa lại.',
@@ -1055,7 +1064,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     { page: 'mock', at: 'wrongbook', title: 'Chữa câu sai', text: 'Các câu sai trong đề thi thử nằm ở đây, có kèm lời giải để bạn làm lại.', mood: 'ok', on: true },
     { page: 'titles', at: 'titles-wear', title: 'Danh hiệu đang đeo', text: 'Danh hiệu bạn chọn sẽ hiện cạnh tên ở Hồ sơ và Trang chủ. Muốn đổi, bạn bấm vào một danh hiệu đã đạt.', mood: 'win', on: true },
     { page: 'titles', at: 'titles-grid', title: 'Mở thêm danh hiệu', text: 'Mỗi thẻ ghi cách mở danh hiệu và bạn còn thiếu bao nhiêu.', mood: 'combo', on: true },
-    { page: 'mentor', at: 'mq-status', title: 'Gói Mentor của bạn', text: 'Ở đầu trang, bạn xem được gói Mentor của mình còn bao nhiêu ngày. Khi cần thêm, bạn bấm Mua thêm.', mood: 'hi', on: true },
+    { page: 'mentor', at: 'mq-status', title: 'Gói Mentor của bạn', text: 'Ở đầu trang, bạn xem được gói Mentor của mình còn bao nhiêu ngày. Khi cần thêm, bạn bấm nút ngay bên cạnh.', mood: 'hi', on: true },
     { page: 'mentor', at: 'mq-rooms', title: 'Phòng Mentor lúc này', text: 'Mỗi thẻ là một phòng, ghi tên Mentor và phải chờ khoảng bao lâu. Xếp hàng xong bạn cứ học tiếp, tới lượt app sẽ gọi.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-main', title: 'Ghi câu hỏi rồi xếp hàng', text: 'Chọn phòng rồi bấm Xếp hàng, tới lượt app đổ chuông gọi bạn. Chưa có phòng nào mở thì bấm Nhắn câu hỏi.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-dev', title: 'Cho phép mic, camera trước', text: 'Bấm Cho phép để app dùng mic, camera và báo khi tới lượt. Có dấu tích xanh là được.', mood: 'think', on: true },
@@ -1134,6 +1143,10 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
   A.passPct = () => Math.max(0, Math.min(100, A.rule('unlockPct')));
   A.pass = () => A.passPct() / 100;
   A.payInfo = () => Object.assign({}, DEF.PAYMENT, A.PAYMENT || {});
+  /* Học viên có tự mua trên app được không (PAYMENT.buyOn). window.ITTS_MUA_THU chỉ dành cho trình duyệt tự động: bộ kiểm vẫn thử được luồng mua khi đang tắt */
+  A.muaOn = () => A.payInfo().buyOn !== false || !!(typeof navigator !== 'undefined' && navigator.webdriver && window.ITTS_MUA_THU);
+  /* Chữ trên app: đang tắt mua thì câu nào có bản 'tv_<khóa>' dùng bản đó (admin › Chữ trên app, nhóm Khi tắt mua trên app). Mọi chỗ đọc UI_TEXT cho nút, câu về mua đi qua đây */
+  A.uiRaw = (k) => { const T = A.UI_TEXT || {}; return !A.muaOn() && T['tv_' + k] ? T['tv_' + k] : T[k]; };
   A.payMethods = () => { const L = (A.payInfo().methods || []).filter((m) => m && m.id && m.on !== false && (!A.selling() || m.id === 'bank')); /* bán thật: chỉ chuyển khoản QR là thu tiền thật, cổng khác chưa nối */ if (!L.length && A.selling()) return DEF.PAYMENT.methods.filter((m) => m.id === 'bank'); return L.length ? L : DEF.PAYMENT.methods; };
   A.contact = () => A.CONTACT || {};
   A.lessonRank = (r) => { const L = (A.LESSON_RANKS || []).filter((x) => x && x.title).slice().sort((a, b) => num(b.min, 0) - num(a.min, 0)); return L.find((x) => r * 100 >= num(x.min, 0)) || L[L.length - 1] || { title: 'Hoàn thành', desc: '' }; };
