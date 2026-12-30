@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu d23ecb9cd8b40756 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 22edf8a78ccfa24b */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -183,6 +183,7 @@
     LogoDich: () => LogoDich,
     LoiBe: () => LoiBe,
     MoDau: () => MoDau,
+    NghiaThe: () => NghiaThe,
     TenBe: () => TenBe,
     TenTrangKhach: () => TenTrangKhach,
     TocDoDoc: () => TocDoDoc,
@@ -413,6 +414,13 @@
     return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Html, { h: A.cam(mood, s) });
   }
   var kieu2 = (o) => o;
+  function NghiaThe({ m }) {
+    const i = m.indexOf(" · ");
+    return i < 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_jsx_runtime4.Fragment, { children: m }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+      m.slice(0, i),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { className: "ng-dich", children: m.slice(i + 3) })
+    ] });
+  }
   var mauMuc = (icon) => {
     const m = A.mauMuc(icon);
     return m ? kieu2({ "--mi": m }) : void 0;

@@ -913,3 +913,12 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Ngoại lệ của mục 72, chỉ cho hàng chọn ngày trong tuần: Lộ trình và "Ngày trực trong tuần" ở admin. Hàng Thời gian học mỗi ngày vẫn đỏ.
 - Màu để một chỗ: `DISPLAY.ngayMau`, sửa ở admin › Cỡ hiển thị; `A.mauNgay` (`util.js`) đọc và tự chọn màu chữ. Hàng chọn ngày mới thì gọi hàm này, không gõ mã màu riêng.
 - Kiểm: `scripts/mau-menu-test.js` (đủ bảy màu khác nhau, chữ đọc rõ, bỏ chọn thì trắng lại).
+
+## 82. Thẻ lật từ vựng: xám là chưa lật, xanh lá là đã lật (31/12/2026, Team academic: "ban đầu màu xám nhấn vào đổi tông xanh")
+
+- Màu chỉ nói một điều: thẻ đã lật hay chưa. Chưa lật: cả thẻ nền xám nhạt, chữ mực. Lật rồi: cả thẻ sang xanh lá nhạt, từ và nghĩa màu xanh đậm. Lướt mắt là biết còn thẻ nào chưa xem.
+- Không đổi màu thẻ theo bé, theo chủ đề. Mọi thẻ lật dùng chung: thẻ trong bài học (`.fc`), thẻ lớn ở Sổ tay của tôi (`.vflash`), thẻ học thử trên web (`.gm-card`).
+- Ô "Xem nghĩa" nền trắng, rộng hết thẻ, sát đáy, cao bằng nhau ở mọi thẻ. Nghĩa hiện đúng trong ô đó, chỗ đã giữ sẵn nên lật thẻ không làm hàng cao lên.
+- Nghĩa ghi kèm câu dịch ("nghĩa · câu dịch") thì nghĩa đứng riêng, đậm; câu dịch chữ nhỏ bên dưới. Không để hai thứ thành một khối đậm. Dùng `NghiaThe` ở `next/man/nen/chung.tsx`.
+- Khung tranh nền trắng rộng hết thẻ, tranh nằm giữa.
+- Kiểm: `scripts/the-lat-test.js`.
