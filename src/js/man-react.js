@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 00b86374b523e780 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu c67096c1c536495c */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -4138,7 +4138,7 @@
     const L4 = K().daChon(X2).filter(([k]) => k !== bo);
     if (!L4.length) return null;
     return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "gx-picks", "aria-label": U("gxPicksL", "Bạn đã chọn, bấm để sửa"), children: L4.map(
-      ([k, v]) => k === nay ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "gx-pick on", "aria-current": "step", children: v }, k) : /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("button", { type: "button", className: "gx-pick", "data-gxstep": k, title: U("gxPickEdit", "Bấm để sửa"), onClick: (e2) => bam(k, e2.currentTarget), children: [
+      ([k, v]) => k === nay ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "gx-pick on", "data-gxnay": k, "aria-current": "step", children: v }, k) : /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("button", { type: "button", className: "gx-pick", "data-gxstep": k, title: U("gxPickEdit", "Bấm để sửa"), onClick: (e2) => bam(k, e2.currentTarget), children: [
         v,
         /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { ve: "pen", s: 12 })
       ] }, k)
@@ -5054,13 +5054,12 @@
       {
         ten: U("gfResT", "Lộ trình {kythi} {dau} của bạn", { kythi: X2.ex, dau: X2.goal || "" }).replace(/ {2,}/g, " "),
         nhan: U("gxLegN", "{so} chặng học", { so: so2 }),
-        L: L4.map(([id, w]) => ({
-          k: id,
-          mock: id === "mock",
-          ten: id === "mock" ? U("gfMockLeg", "Luyện đề trước khi thi") : U("gfLeg", "Chặng {ten}", { ten: K().chang(id) }),
-          phu: id === "mock" ? U("gxLegMock", "Làm quen đề và canh giờ") : phuChang(id),
-          lau: w ? U("gfLegW", "khoảng {tuan}", { tuan: A.lauTx(w, "con") }) : ""
-        })),
+        L: L4.map(([id, w]) => {
+          const lau = w ? U("gfLegW", "khoảng {tuan}", { tuan: A.lauTx(w, "con") }) : "";
+          if (id === "mock") return { k: id, mock: true, ten: U("gfMockLeg", "Luyện đề trước khi thi"), phu: U("gxLegMock", "Làm quen đề và canh giờ"), lau };
+          const t9 = K().chang(id), [, chang2, nhip] = /^(\S+ → \S+)\s+(.+)$/.exec(t9) || ["", t9, ""];
+          return { k: id, ten: U("gfLeg", "Chặng {ten}", { ten: chang2 }), phu: [phuChang(id), nhip].filter(Boolean).join(", "), lau };
+        }),
         ghi
       }
     );

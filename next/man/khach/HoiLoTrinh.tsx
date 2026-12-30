@@ -446,13 +446,14 @@ function LoTrinhDan({ X }: { X: TrangThai }) {
     <TheLoTrinh
       ten={U('gfResT', 'Lộ trình {kythi} {dau} của bạn', { kythi: X.ex, dau: X.goal || '' }).replace(/ {2,}/g, ' ')}
       nhan={U('gxLegN', '{so} chặng học', { so })}
-      L={L.map(([id, w]): ChangHien => ({
-        k: id,
-        mock: id === 'mock',
-        ten: id === 'mock' ? U('gfMockLeg', 'Luyện đề trước khi thi') : U('gfLeg', 'Chặng {ten}', { ten: K().chang(id) }),
-        phu: id === 'mock' ? U('gxLegMock', 'Làm quen đề và canh giờ') : phuChang(id),
-        lau: w ? U('gfLegW', 'khoảng {tuan}', { tuan: A.lauTx(w, 'con') }) : '',
-      }))}
+      L={L.map(([id, w]): ChangHien => {
+        const lau = w ? U('gfLegW', 'khoảng {tuan}', { tuan: A.lauTx(w, 'con') }) : '';
+        if (id === 'mock') return { k: id, mock: true, ten: U('gfMockLeg', 'Luyện đề trước khi thi'), phu: U('gxLegMock', 'Làm quen đề và canh giờ'), lau };
+        /* "B1 → B2 cấp tốc": tốc độ xuống dòng phụ để tên chặng luôn gọn một dòng */
+        const t = K().chang(id),
+          [, chang, nhip] = /^(\S+ → \S+)\s+(.+)$/.exec(t) || ['', t, ''];
+        return { k: id, ten: U('gfLeg', 'Chặng {ten}', { ten: chang }), phu: [phuChang(id), nhip].filter(Boolean).join(', '), lau };
+      })}
       ghi={ghi}
     />
   );

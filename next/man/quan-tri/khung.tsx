@@ -15,7 +15,7 @@ const soNhap = () => {
   return K ? d.filter((k: string) => !K.laKho(k)).length + K.nhap().filter((x: any) => !x.u.startsWith('tt:')).length : d.length;
 };
 /* Màu riêng của biểu tượng từng mục menu (DISPLAY.navMauQt, docs/10 mục 67); admin.css đọc biến --mi */
-const mau = (ic: string) => {
+export const mau = (ic: string) => {
   const m = A.mauMucQt(ic);
   return m ? ({ '--mi': m } as CSSProperties) : undefined;
 };

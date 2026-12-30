@@ -4261,9 +4261,9 @@ body:has(.mock .kd) .tutor-fab{display:none} /* đang thi: phòng thi không có
 .gx-mo .tv-mua .btn svg{flex:none}@media (max-width:480px){.gx-mo .tv-mua .btn svg{display:none}}
 /* Ô đang chọn ở form tư vấn: ba nhóm câu, ba màu (docs/10 mục 77): mục tiêu, trình độ, thời gian. Màu sửa ở admin › Cỡ hiển thị (DISPLAY.tvMau, A.applyTvMau), đây là màu dự phòng */
 :root{--tvM:#1D4ED8;--tvD:#7C3AED;--tvG:#15803D;--tvL:#DB2777}
-:is([data-gq=exam],[data-gq=goal],[data-gf=exam],[data-gf=goal],[data-gxoex],[data-gxog],[data-tvcau="0"],[data-tvcau="1"],[data-gxstep=exam],[data-gxstep=goal]){--oc:var(--tvM)}
-:is([data-gq=now],[data-gq=nowMode],.gl-testc,[data-gf=now],[data-gxon],[data-gftest],[data-tvcau="2"],[data-gxstep=now]){--oc:var(--tvD)}
-:is([data-gq=whenPick],[data-gq=hpd],[data-gf=when],[data-gf=hpd],[data-gxoh],[data-tvcau="3"],[data-tvcau="4"],[data-gxstep=when],[data-gxstep=hpd]){--oc:var(--tvG)}
+:is([data-gq=exam],[data-gq=goal],[data-gf=exam],[data-gf=goal],[data-gxoex],[data-gxog],[data-tvcau="0"],[data-tvcau="1"],[data-gxstep=exam],[data-gxstep=goal],[data-gxnay=exam],[data-gxnay=goal]){--oc:var(--tvM)}
+:is([data-gq=now],[data-gq=nowMode],.gl-testc,[data-gf=now],[data-gxon],[data-gftest],[data-tvcau="2"],[data-gxstep=now],[data-gxnay=now]){--oc:var(--tvD)}
+:is([data-gq=whenPick],[data-gq=hpd],[data-gf=when],[data-gf=hpd],[data-gxoh],[data-tvcau="3"],[data-tvcau="4"],[data-gxstep=when],[data-gxstep=hpd],[data-gxnay=when],[data-gxnay=hpd]){--oc:var(--tvG)}
 .sh-seg.tv-the button[aria-checked=true]{background:var(--line);color:var(--ink)}
 .gx-test[data-gftest] .gx-test-ic{color:var(--oc)}
 /* Thẻ lộ trình cạnh câu hỏi tư vấn (docs/10 mục 78): vòng số đậm dần theo thứ tự chặng, nét đứt nối tới vòng sau */
