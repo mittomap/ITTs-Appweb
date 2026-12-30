@@ -1,4 +1,4 @@
-/* Ô chọn (<select>) theo kiểu app (src/js/o-chon.js, docs/10 mục 66): mở, chọn, bàn phím, hộp thoại, điện thoại; chữ mục đang chọn không bị cắt.
+/* Ô chọn (<select>) theo kiểu app (src/js/o-chon.js, docs/10 mục 67): mở, chọn, bàn phím, hộp thoại, điện thoại; chữ mục đang chọn không bị cắt.
    Chạy: python3 scripts/may-chu.py & node scripts/o-chon-test.js  (~20 giây; smoke-test.js tự gọi). ANH=/tmp/thu-muc: chụp từng ca */
 const { chromium } = require('./chu-thuong.js'), fs = require('fs');
 const B = (process.env.BASE || 'http://localhost:8765/index.html').replace(/[^/]*$/, ''), ANH = process.env.ANH; let fail = 0;

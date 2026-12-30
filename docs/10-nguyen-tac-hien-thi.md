@@ -718,7 +718,41 @@ Nút trong dải báo dùng đúng `.btn.btn-sm` kèm kiểu màu có thật (`b
 - Lựa chọn sai viết dài ra vẫn phải sai rõ theo bài đọc, bài nghe, và không trùng ý với đáp án.
 - "Dài hơn hẳn" tính là dài hơn lựa chọn dài thứ nhì từ 20% và từ 5 ký tự. Câu trả lời một, hai từ ở trình độ A1 thì không ép.
 
-## 66. Ô chọn xổ xuống: một kiểu cho mọi nơi, chữ không bị cắt (30/12/2026, Team academic gửi ảnh ô chọn chặng ở Tiến độ: "bị che mất chữ và các dropdown bị xấu")
+## 66. Bố cục phải có trục, có khuôn (30/12/2026, anh gửi ảnh phần Học phí của web: "thiếu cân đối và thiếu tổ chức chặt như này, sau này không được áp dụng lại")
+
+**Vì sao màn đó kém** (đo ở cửa sổ 1184px; màn dựng lại là `kem` trong `test/mau/bo-cuc.js`, cùng nội dung xếp gọn là `gon`):
+
+| Thấy gì | Số đo | Vì sao khó chịu |
+|---|---|---|
+| Tiêu đề ở lề trái, thẻ giá lơ lửng ở giữa, thẻ dưới lại rộng hết khung | thẻ 640, thẻ 1136, hai bên thẻ giá trống 248 | Ba mép trái khác nhau, mắt không có đường để đi xuống; thẻ giá trông như dán thêm |
+| Gói app và Học 1 kèm 1 ngang hàng mà mỗi bên một kiểu | một bên thẻ nhỏ canh giữa, một bên bộ chọn hai cột | Không so được hai cách học, không biết cái nào là chính |
+| "Kỳ thi", "Mục tiêu của bạn" ở trái, nút tận mép phải | cách 324 và 370, hai bộ nút lệch nhau 132 | Mắt phải nhảy ngang từng hàng, dễ nối nhầm nhãn với nút |
+| Thẻ gói bên phải trống ruột | trống 137 trong thẻ cao 459 | Thẻ bị kéo dài cho bằng cột trái, giá rơi xa khỏi lời tả |
+| Giá canh giữa, danh sách ngay dưới canh trái, nút trải hết bề ngang | ba trục trong một thẻ | Không thấy cái gì thuộc về cái gì |
+| Một danh sách dùng chung cho hai giá | "mọi đầu ra VSTEP và APTIS" nằm dưới cả giá TOEIC | Sai với người học TOEIC |
+| Hai nút "Tư vấn lộ trình", "Tự chọn số tháng" nằm dưới hai giá | hai nút, hai giá, không cùng cột | Không biết nút nào mua cái nào |
+| Gói app là món chính lại là thẻ nhỏ không tên; Học 1 kèm 1 to gần gấp đôi, có tên | 640 và 1136 | Sức nặng ngược với ý muốn bán |
+| Tiêu đề "Học phí" xa thẻ của nó hơn khoảng cách giữa hai thẻ | xa khoảng gấp đôi | Tiêu đề như rời khỏi nội dung |
+| Thẻ kết quả cùng màu xám với các ô lựa chọn; ba câu hỏi mà hai kiểu đặt nhãn | | Không phân biệt được chỗ chọn với kết quả |
+
+Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai đặt khung cho cả phần trước.
+
+**Luật:**
+
+1. **Vẽ khung trước, đặt khối sau.** Mỗi phần có một mép trái và một bề rộng. Tiêu đề, thẻ, nút đều bám vào đó. Nội dung ít thì chia cột, hoặc để khối hẹp bám mép trái của phần; không thả giữa trang, cũng không kéo giãn một khối ít chữ cho đầy. Dòng chữ dài không quá khoảng 70 ký tự. Muốn canh giữa thì cả phần canh giữa, kể cả tiêu đề.
+2. **Khối cùng cấp thì cùng khuôn:** cùng bề rộng, cùng thứ tự (tên, giá, gồm gì, nút). Khối chính hơn thì nổi hơn bằng một điểm nhấn, không bằng một kiểu bố cục khác.
+3. **Nhãn đứng sát thứ nó gọi tên.** Nhãn ở trên hoặc ngay bên trái bộ nút; nhiều hàng thì cùng một kiểu đặt nhãn, các bộ nút thẳng mép trái với nhau (thêm mục 50, 51). Kiểu nhãn trái, nút tận mép phải chỉ hợp danh sách cài đặt có một công tắc mỗi hàng.
+4. **Thẻ cao theo nội dung.** Cột bên dài hơn thì thẻ ngắn đứng yên khi cuộn (sticky, theo mục 42), hoặc đưa thêm điều người đọc cần; không đẩy giá xuống đáy để lấp chỗ. Chỉ thẻ cùng loại đứng chung một hàng mới kéo cao bằng nhau, khi đó ghim nút ở đáy cho thẳng hàng là đúng.
+5. **Một thẻ một kiểu canh lề.** Có danh sách thì canh trái hết.
+6. **Ý dùng chung cho nhiều lựa chọn phải đúng với từng lựa chọn.** Không đúng thì tách về từng cột.
+7. **Khoảng cách nói lên quan hệ:** trong một nhóm hẹp hơn giữa hai nhóm, tiêu đề gần khối của nó hơn khối phía trước. Thẻ kết quả khác nền với ô lựa chọn.
+8. **Nút nằm cùng cột với thứ nó mua, nó mở.** Món chính phải nặng hơn món phụ.
+
+**Máy đo:** `scripts/can-doi-test.js` (app, admin, Cổng Mentor), `scripts/kiem-tra-can-doi.js` (web), cùng thước `can-doi-do.js`, máy tính và máy tính bảng. Bắt được: khối lệch khỏi tiêu đề hay khối kề, bộ nút chọn xa nhãn hay không thẳng nhau, mảng trống lớn trong thẻ, dòng canh giữa nằm cùng thẻ với danh sách canh trái, nút không có chữ và hình. Bài của app mỗi lần chạy phải bắt đủ bốn lỗi đầu ở trang mẫu kém và không báo gì ở trang mẫu gọn. Chỗ cố ý để thì ghi `BO_QUA` kèm lý do.
+
+**Máy không thấy, người duyệt phải nhìn** (docs/14 mục 4): luật 2, 6, 7, 8; khối không có nền lệch trục; khối hẹp nằm trong một tấm nền lớn; hộp thoại; điện thoại; các lựa chọn khác lựa chọn mặc định. Nheo mắt nhìn ảnh cả phần: trong một cột, các khối cùng cấp chỉ có một mép trái; che hết chữ đi vẫn thấy khối nào là chính; đọc từng ý chung dưới từng giá xem có đúng không.
+
+## 67. Ô chọn xổ xuống: một kiểu cho mọi nơi, chữ không bị cắt (30/12/2026, Team academic gửi ảnh ô chọn chặng ở Tiến độ: "bị che mất chữ và các dropdown bị xấu")
 
 - Cứ viết thẻ `<select>` bình thường. `src/js/o-chon.js` tự vẽ danh sách xổ xuống theo kiểu app (chuột, bàn phím) ở app, admin, Cổng Mentor, web, Quản trị web. Chạm tay thì để máy mở bảng chọn của máy. Không dựng kiểu danh sách riêng cho từng màn.
 - Mũi tên, chỗ chừa cho mũi tên nằm ở phần `o-chon` cuối `app.css`; lớp riêng của ô không đặt lại nền ảnh, đệm phải.
