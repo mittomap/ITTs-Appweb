@@ -15,7 +15,7 @@ function DanhSach() {
   useDuLieu();
   return (
     <div className="stack">
-      <TenTrangKhach ten="Nhìn tranh gõ từ vựng" />
+      <TenTrangKhach ten={A.MODULES.pic.name} />
       <div className="luoi g-other">
         {A.PIC_SETS.map((s, i) => {
           const b = diem()[s.id];

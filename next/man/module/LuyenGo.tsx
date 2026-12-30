@@ -38,7 +38,7 @@ function DanhSach() {
     L = bai.filter((x) => x.lv === muc);
   return (
     <>
-      <TenTrangKhach ten="Luyện gõ nhanh" />
+      <TenTrangKhach ten={A.MODULES.type.name} />
       <TongKet bai={bai} />
       <div className="filters">
         {MUC.map(([m, t]) => (
@@ -312,6 +312,12 @@ function ChepBai({ x }: { x: BaiChep }) {
           if ((e.ctrlKey || e.metaKey) && e.key === 'v') e.preventDefault();
         }}
       />
+      <p className="muted m-0 text-14">
+        {'Trong đoạn mẫu, chữ bạn gõ đúng có màu '}
+        <b className="text-grnI">xanh</b>
+        {', chữ sai có màu '}
+        <b className="text-[#8A4B00]">vàng</b>.
+      </p>
       <div id="cp-out">
         {xong ? <KetQua x={x} acc={xong.acc} giay={xong.giay} goiY={soGoiY} lamLai={lamLai} baiSau={baiSau} /> : null}
       </div>
