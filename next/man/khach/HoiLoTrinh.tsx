@@ -78,7 +78,13 @@ export function traLoi(k: string, v: string, nut: Element | null) {
     else luu({ exam: ex, goal: goal || '', now: '', tested: '', nowMode: 'self' }, { unsure: 0, goal: goal ? 1 : 0, now: 0 });
     A.setGuestExam(ex);
   }
-  if (k === 'goal') luu({ goal: v }, { goal: 1 });
+  if (k === 'goal') {
+    /* mức đang có bằng hay cao hơn mục tiêu mới: hỏi lại trình độ, không lặng lẽ tư vấn mức khác */
+    const LD = GS.ladder(X.ex),
+      bac = (m: string) => LD.findIndex((l) => l[0] === m);
+    if (X.now && bac(v) >= 0 && bac(X.now) >= bac(v)) luu({ goal: v, now: '', tested: '', nowMode: 'self' }, { goal: 1, now: 0, score: '' });
+    else luu({ goal: v }, { goal: 1 });
+  }
   if (k === 'when' && v === 'date') {
     luu({ whenMode: 'date' }, { wd: 1, when: 0 });
     K().datBuoc('when');
@@ -104,7 +110,7 @@ export function traLoi(k: string, v: string, nut: Element | null) {
 /* ---------- Các lựa chọn của một câu ---------- */
 function LuaChonTo({ k, ds, nay }: { k: string; ds: LuaChon[]; nay: string | number }) {
   return (
-    <div key={k} className="gx-opts grid gap-2.5 can-hover:[&>button:hover]:bg-soft2 [&>button:active]:[transform:translateY(1px)]" role="radiogroup">
+    <div key={k} data-so={ds.some((x) => x[2]) ? ds.length : ds.length > 2 ? 'gon' : 2} className="gx-opts grid gap-2.5 can-hover:[&>button:hover]:bg-soft2 [&>button:active]:[transform:translateY(1px)]" role="radiogroup">
       {ds.map(([v, ten, phu]) => (
         <button key={v} type="button" role="radio" data-gf={k} data-gv={v} aria-checked={String(nay) === String(v)} onClick={(e) => traLoi(k, String(v), e.currentTarget)}>
           <span>
@@ -129,9 +135,9 @@ function CauKyThi({ X }: { X: TrangThai }) {
           nay=""
         />
         <p className="text-[14.5px] text-mute mx-0 mt-3.5 mb-0">
-          {U('gfWhyHint', 'Mỗi nơi có yêu cầu riêng, bạn nên hỏi lại nơi nhận chứng chỉ.') + (A.zaloNo() ? ' ' : '')}
-          {A.zaloNo() ? <NutZalo cls="btn b-link" chu={U('gfWhyZalo', 'Hỏi tư vấn viên qua Zalo')} /> : null}
+          {U('gfWhyHint', 'Mỗi nơi có yêu cầu riêng, bạn nên hỏi lại nơi nhận chứng chỉ.')}
         </p>
+        {A.zaloNo() ? <NutZalo cls="btn b-zalo" chu={U('gfWhyZalo', 'Hỏi tư vấn viên qua Zalo')} /> : null}
         <div className="flex justify-between gap-2.5 mt-4.5">
           <button type="button" className="btn btn-sm b-o" data-gf="exam" data-gv="" onClick={(e) => traLoi('exam', '', e.currentTarget)}>
             <Icon ve="prev" s={14} />
@@ -304,6 +310,7 @@ function CauTrinhDo({ X }: { X: TrangThai }) {
   const n = K().de.soCau(X.ex),
     coDe = A.goalState!.testOn() && n > 0,
     daLam = X.S.nowMode === 'test' && !!X.S.tested,
+    bac = (m: string) => X.LD.findIndex((l) => l[0] === m) /* mức bằng hay cao hơn mục tiêu thì không chào, như form trong tài khoản */,
     phut = (G().test || {}).minutes || 5;
   return (
     <>
@@ -335,7 +342,7 @@ function CauTrinhDo({ X }: { X: TrangThai }) {
           <p className="text-14 text-mute mx-0 mt-4.5 mb-2.5 font-semibold">{U('gxOr', 'Hoặc bạn tự chọn')}</p>
         </>
       ) : null}
-      <LuaChonTo k="now" ds={X.LD.map((l): LuaChon => [l[0], l[1]])} nay={X.now} />
+      <LuaChonTo k="now" ds={X.LD.filter((l) => !X.goal || bac(X.goal) < 0 || bac(l[0]) < bac(X.goal)).map((l): LuaChon => [l[0], l[1]])} nay={X.now} />
       {daLam ? <p className="text-[14.5px] text-mute mx-0 mt-3.5 mb-0">{U('gfTestHint', 'Bài này chưa kiểm tra Nghe, Nói, Viết.')}</p> : null}
     </>
   );
@@ -419,9 +426,9 @@ function LoTrinhDan({ X }: { X: TrangThai }) {
 
 /* thoát tư vấn: câu trả lời vẫn giữ, trang chủ có nút Xem tiếp */
 const Thoat = () => (
-  <a className="btn btn-sm b-link gx-exit inline-flex items-center gap-1.5 mr-0 -ml-2 mt-0 mb-2 text-ink2 font-semibold" href="#/">
+  <a className="btn btn-sm b-link gx-exit inline-flex items-center gap-1.5 mr-0 -ml-2 mt-0 mb-2 text-ink2 font-semibold" href="#/" aria-label={U('gxExit', 'Về trang chủ')}>
     <Icon ve="x" s={14} />
-    {' ' + U('gxExit', 'Về trang chủ')}
+    <span>{' ' + U('gxExit', 'Về trang chủ')}</span>
   </a>
 );
 const NutBuoc = ({ b, i }: { b: string; i: number }) => (
@@ -517,7 +524,7 @@ function HoiLoTrinh() {
             </div>
           ) : null}
           {dau ? (
-            <p className="text-[14.5px] text-mute mx-0 mt-3.5 mb-0">
+            <p className="gx-dau text-[14.5px] text-mute mx-0 mt-3.5 mb-0">
               {U('gxSkip', 'Muốn xem trước?') + ' '}
               <a href="#/khoa-hoc">{U('gxSkipFee', 'Xem học phí')}</a>
             </p>

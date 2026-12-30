@@ -98,7 +98,7 @@ export type LoiKhuyen = {
   k: number;
   optT: string;
   opts: { set: DoiCau; t: string; s: string; dk: string; nang: boolean; d: number }[];
-  nguoi: { kind: 'buoi' | 'kem' | 'tutor'; s: string; t?: string; dk?: string; btn?: string; set?: DoiCau; key?: string } | null;
+  nguoi: { kind: 'buoi' | 'kem' | 'note' | 'tutor'; s: string; t?: string; dk?: string; btn?: string; set?: DoiCau; key?: string } | null;
 };
 export type KhaNang = {
   mode: 'pct' | 'help';
