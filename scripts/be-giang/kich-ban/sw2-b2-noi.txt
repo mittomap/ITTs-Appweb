@@ -4,9 +4,13 @@ video: be-sw2-b2-noi
 giảng viên: cam
 
 == n1 | Xem một câu trả lời đủ ý
+bảng: Câu 5 và câu 6
++v Đọc đề
++ {k:Trả lời}
+cam chào: Ở phần trước, bạn đã học cách tìm chủ đề và đếm vế của câu hỏi. Giờ chúng ta sẽ học cách trả lời câu 5 và câu 6 cho đủ ý.
 đề: quan
 soi: 3
-cam chào: Mình gặp lại đề về chỗ ăn uống. [[How many restaurants are near your home, and which one do you like best?]]
+cam: Mình dùng lại đề về chỗ ăn uống. [[How many restaurants are near your home, and which one do you like best?]]
 cam: Câu 5 này có hai vế, và bạn có 15 giây để nói. Nhiều bạn nói được một câu rồi im, trong khi vẫn còn hơn mười giây. Bạn nghe thử mình trả lời nhé.
 bảng: Câu trả lời mẫu
 + There are about ten restaurants near my home.
@@ -37,10 +41,16 @@ bảng: Ba câu, ba việc
 cam: Còn câu nói về bánh pizza và giá là chi tiết mình thêm vào. Đề không hỏi ý này, nhưng mình nói thêm để câu trả lời đủ dài.
 
 == n3 | Mở đầu bằng chữ của đề
+bảng: Cách trả lời
++v Xem câu trả lời mẫu
++ {k:Trả lời thẳng}
++ Thêm chi tiết
++ Ghép lại
+cam: Bạn vừa xem một bài trả lời mẫu gồm ba câu, và biết mỗi câu dùng để làm gì. Giờ chúng ta sẽ tập từng phần, bắt đầu từ câu trả lời thẳng.
 bảng: Mở đầu bằng chữ của đề
 + How often {k:do you drink coffee}?
 + {k:I drink coffee} twice a day.
-cam: Giờ mình tập nói câu trả lời thẳng. Ví dụ, đề hỏi [[How often do you drink coffee?]] Bạn dùng lại chữ của đề và bỏ chữ [[do.]] Đề hỏi [[you]] thì bạn trả lời bằng [[I,]] rồi thêm thông tin vào. [[I drink coffee twice a day.]]
+cam: Muốn trả lời thẳng, bạn mở đầu bằng chữ của đề. Ví dụ, đề hỏi [[How often do you drink coffee?]] Bạn dùng lại chữ của đề và bỏ chữ [[do.]] Đề hỏi [[you]] thì bạn trả lời bằng [[I,]] rồi thêm thông tin vào. [[I drink coffee twice a day.]]
 bảng: Giữ đúng thì của đề
 + How long {k:have you lived} in your town?
 + {k:I've lived} in my town for ten years.
@@ -74,10 +84,16 @@ bảng: Giữ lại have của đề
 cam: [[Good try! Let's look at it again.]] Bạn nhìn lại động từ của đề. Đề hỏi [[have you worked,]] bạn trả lời [[I have worked.]] Việc này kéo dài đến bây giờ, nên không dùng [[I work,]] cũng không dùng [[I worked.]]
 
 == n4 | Thêm một chi tiết
+bảng: Cách trả lời
++v Xem câu trả lời mẫu
++v Trả lời thẳng
++ {k:Thêm chi tiết}
++ Ghép lại
+cam: Vậy là bạn đã biết cách trả lời thẳng bằng chữ của đề. Giờ chúng ta sẽ học cách thêm chi tiết.
 bảng: Câu trả lời còn ngắn
 + How often do you drink coffee?
 + 1. I drink coffee twice a day.
-cam: Trả lời xong điều đề hỏi, bạn vẫn còn dư thời gian. Lúc này, bạn nói thêm chi tiết. Muốn đủ 15 giây, bạn cần khoảng ba câu. Có bốn cách để thêm. Mình thử cả bốn cách với câu này nhé. [[I drink coffee twice a day.]]
+cam: Trả lời xong điều đề hỏi, bạn vẫn còn dư thời gian. Muốn đủ 15 giây, bạn cần khoảng ba câu. Có bốn cách để thêm. Mình thử cả bốn cách với câu này nhé. [[I drink coffee twice a day.]]
 bảng: Cách 1 và cách 2
 + Lý do: I drink it {k:because} it helps me wake up.
 cam: Cách thứ nhất là nói lý do. [[I drink it because it helps me wake up.]]
@@ -109,7 +125,7 @@ cam: [[Good try!]] Bạn đếm lại cùng mình nhé. Mình cần khoảng ba 
 == n4m | Câu hỏi một vế thì trả lời thế nào
 bảng: Câu hỏi chỉ có một vế
 + How often do you drink coffee?
-cam: Nếu câu hỏi chỉ có một vế, chúng ta trả lời thẳng vào câu hỏi trước. Ví dụ, đề hỏi [[How often do you drink coffee?]] thì mình nói thế này.
+cam: Bạn vừa biết bốn cách thêm chi tiết, và biết câu hỏi một vế cần hai chi tiết. Giờ chúng ta làm thử trọn một câu trả lời. Nếu câu hỏi chỉ có một vế, chúng ta trả lời thẳng vào câu hỏi trước. Ví dụ, đề hỏi [[How often do you drink coffee?]] thì mình nói thế này.
 + 1. {k:I drink coffee} twice a day.
 cam: [[I drink coffee twice a day.]]
 bảng: Thêm hai chi tiết
@@ -144,10 +160,16 @@ bảng: Câu C nói tiếp đúng chuyện
 cam mừng: [[Exactly right!]] Bạn chọn đúng câu nói tiếp chuyện đi xe đạp. Câu này cho biết vì sao bạn đi xe đạp. Thêm một câu nữa là đủ ba câu. [[On weekends, I ride it around the lake with my friends.]]
 
 == n5 | Ghép lại cả câu trả lời
+bảng: Cách trả lời
++v Xem câu trả lời mẫu
++v Trả lời thẳng
++v Thêm chi tiết
++ {k:Ghép lại}
+cam: Bạn vừa tập xong câu trả lời thẳng và cách thêm chi tiết. Giờ chúng ta sẽ xem một câu trả lời ghép đủ các phần thì trông thế nào.
 bảng: Ghép lại cả câu trả lời
 + What kind of movies do you like,
 + {k:and} who do you usually watch them with?
-cam: Giờ mình ghép lại. [[What kind of movies do you like, and who do you usually watch them with?]]
+cam: Đề hỏi thế này. [[What kind of movies do you like, and who do you usually watch them with?]]
 cam nghĩ: Có ba câu trả lời. Bạn đếm vế trước, rồi chọn câu tốt nhất.
 
 == n5a | Câu A thiếu người xem cùng | no | Bạn chọn A
@@ -172,5 +194,5 @@ cam: [[You're close!]] Câu C nói rõ xem với ai, ở đâu, lúc nào. Nhưn
 bảng: Nhớ khi vào phòng thi
 + 3 giây: {k:đếm vế}
 + 15 giây: {k:trả lời thẳng}, {k:vế còn lại}, {k:chi tiết}
-cam tự tin: Khi vào phòng thi, bạn dùng 3 giây chuẩn bị để đếm xem câu hỏi có mấy vế. Nghe tiếng bíp thì bạn nói ngay. Bạn trả lời thẳng vào câu hỏi trước. Nếu còn một vế nữa thì bạn trả lời tiếp vế đó. Sau cùng, bạn thêm chi tiết cho đủ ba câu. Câu hỏi có hai vế thì thêm một chi tiết. Câu hỏi có một vế thì thêm hai chi tiết.
+cam tự tin: Vậy là bạn đã học xong cách trả lời câu 5 và câu 6. Khi vào phòng thi, bạn dùng 3 giây chuẩn bị để đếm xem câu hỏi có mấy vế. Nghe tiếng bíp thì bạn nói ngay. Bạn trả lời thẳng vào câu hỏi trước. Nếu còn một vế nữa thì bạn trả lời tiếp vế đó. Sau cùng, bạn thêm chi tiết cho đủ ba câu. Câu hỏi có hai vế thì thêm một chi tiết. Câu hỏi có một vế thì thêm hai chi tiết.
 cam chào: Giờ tới lượt bạn. [[Don't be afraid to give it a try!]] Nói sai cũng không sao. Bạn qua phần luyện tập và tự nói câu của mình nhé.

@@ -45,9 +45,14 @@ bảng: Thời gian (giây)
 cam: [[Good try! Let's look at it again.]] Sau mỗi câu hỏi, bạn đều có 3 giây chuẩn bị. Câu 5 và câu 6 nói 15 giây. Câu 7 nói 30 giây.
 
 == d3 | Tình huống: tìm chủ đề lớn
+bảng: Ba phần của đề
++v Lời hướng dẫn
++ {k:Tình huống}
++ Ba câu hỏi
+cam: Bạn vừa tìm hiểu xong lời hướng dẫn, và biết mỗi câu mình được nói bao nhiêu giây. Giờ chúng ta sẽ phân tích phần tình huống, để biết đề nói về chuyện gì.
 đề: tv
 soi: 2
-cam: Phần thứ hai là tình huống, có người đọc cho bạn nghe. [[Imagine that a Canadian marketing firm is doing research in your country.]] Người hỏi bạn là một công ty Canada, đang làm khảo sát ở nước mình.
+cam: Phần tình huống sẽ có người đọc cho bạn nghe. [[Imagine that a Canadian marketing firm is doing research in your country.]] Người hỏi bạn là một công ty Canada, đang làm khảo sát ở nước mình.
 cam: [[You have agreed to participate in a telephone interview about television viewing.]] Bạn đã đồng ý trả lời phỏng vấn qua điện thoại.
 tô: about television viewing
 cam vui: Đề này có chủ đề lớn là xem ti vi. Vì sao mình biết? Vì đề ghi [[about television viewing.]] Chủ đề thường nằm ở cuối tình huống, sau chữ [[about.]]
@@ -77,9 +82,14 @@ bảng: Nói cách nào? Về gì?
 cam: [[Good try!]] Đề có nói tới điện thoại, nhưng đó là cách hai người nói chuyện, chưa phải chủ đề. Bạn nhìn cuối tình huống: [[about places to eat.]] Chủ đề là chỗ ăn uống.
 
 == d4 | Từng câu hỏi: đề hỏi gì, mình trả lời gì
+bảng: Ba phần của đề
++v Lời hướng dẫn
++v Tình huống
++ {k:Ba câu hỏi}
+cam: Vậy là xong phần tình huống, bạn đã biết cách tìm chủ đề. Giờ chúng ta sẽ sang phần cuối của đề là ba câu hỏi, để biết mỗi câu cần mình nói gì.
 đề: tv
 soi: 3
-cam: Phần thứ ba là các câu hỏi. Mình quay lại đề về ti vi. Với mỗi câu, bạn tự hỏi: đề cần mình nói điều gì?
+cam: Mình quay lại đề về ti vi. Với mỗi câu, bạn tự hỏi: đề cần mình nói điều gì?
 tô: How often
 cam: Câu 5 hỏi thế này. [[How often do you watch television?]] [[How often]] là bao lâu một lần. Bạn cần nói mình xem thường xuyên tới mức nào, ví dụ mỗi ngày, hoặc hai lần một tuần.
 bảng: Câu 5, ví dụ trả lời
@@ -128,9 +138,13 @@ bảng: Đề hỏi loại thể thao
 cam: [[Good try!]] Câu C cũng nói chuyện chơi thể thao, nhưng [[with my brother]] chỉ cho biết bạn chơi với ai. Đề này hỏi [[What kinds of sports,]] nên bạn nói tên môn: [[I play tennis and badminton.]]
 
 == d4m | Đếm xem đề hỏi mấy điều
+bảng: Đọc câu hỏi
++v Đề hỏi gì
++ {k:Đề hỏi mấy điều}
+cam: Bạn vừa học cách nhận ra đề hỏi gì. Có đề chỉ hỏi một điều, có đề hỏi nhiều hơn. Vì vậy, giờ chúng ta sẽ tập đếm xem đề hỏi mấy điều.
 đề: quan
 soi: 3
-cam nghĩ: Bây giờ là câu 5 của đề về chỗ ăn uống. [[How many restaurants are near your home, and which one do you like best?]] Câu này hỏi bạn mấy điều?
+cam nghĩ: Đây là câu 5 của đề về chỗ ăn uống. [[How many restaurants are near your home, and which one do you like best?]] Câu này hỏi bạn mấy điều?
 
 == d4a | Câu này hỏi hai điều | ok | Bạn chọn đúng
 bảng: Câu này hỏi hai điều
@@ -156,7 +170,7 @@ cam: Đề hỏi hai điều thì mình trả lời hai câu. [[There are three 
 đề: quan
 soi: 3
 tô: and which one
-cam: Mỗi điều mà đề hỏi, chúng ta gọi là một vế. Câu này có hai vế, vì sau chữ [[and]] có thêm một câu hỏi nữa: [[which one.]]
+cam: Bạn vừa tập đếm xem đề hỏi mấy điều. Giờ chúng ta xem dấu hiệu nào giúp mình đếm nhanh. Mỗi điều mà đề hỏi, chúng ta gọi là một vế. Câu này có hai vế, vì sau chữ [[and]] có thêm một câu hỏi nữa: [[which one.]]
 soi: 5
 tô: Why?
 cam: Nếu cuối câu có chữ [[Why]] thì cũng là thêm một vế, và bạn phải nói thêm lý do.
@@ -187,5 +201,5 @@ cam: [[Good try!]] Câu 7 nhắc tới hai thứ nên dễ nhầm. Nhưng đề 
 bảng: Hai việc khi nghe đề
 + 1. Nghe tình huống: tìm {k:chủ đề}
 + 2. Nghe câu hỏi: hỏi gì, {k:mấy vế}
-cam tự tin: Vậy là bạn biết đọc đề rồi. Khi nghe tình huống, bạn tìm chủ đề. Khi nghe câu hỏi, bạn xem đề hỏi gì và có mấy vế.
-cam chào: Phần sau, mình học cách trả lời câu 5 và câu 6 cho đủ 15 giây nhé.
+cam tự tin: Vậy là bạn đã học xong cả ba phần của đề. Mình nhắc lại hai việc cần nhớ. Khi nghe tình huống, bạn tìm chủ đề. Khi nghe câu hỏi, bạn xem đề hỏi gì và có mấy vế.
+cam chào: Phần sau, chúng ta sẽ học cách trả lời câu 5 và câu 6 cho đủ 15 giây nhé.
