@@ -159,16 +159,11 @@ function DungThu() {
   );
 }
 
-/* Module chưa mua. Thẻ có ô làm thử ngay (gtry.js tự sửa thẳng trong thẻ): React chỉ đặt HTML một lần, vẽ lại trang không làm mất phần đang làm thử */
+/* Module luyện thêm (mở hết cho mọi người, 30/12/2026). Thẻ có ô làm thử ngay (gtry.js tự sửa thẳng trong thẻ): React chỉ đặt HTML một lần, vẽ lại trang không làm mất phần đang làm thử */
 function ModuleThem() {
-  const L = A.modBan().filter((M) => !A.modOwned(M.id)),
-    ac = A.account(),
+  const L = A.modDs(),
     ten = chu('mineMods', 'Module luyện thêm'),
-    gia = A.money(A.MODULE_PRICE || 0);
-  const phu =
-    !ac.endWait && ac.left > 0 && ac.left <= 30
-      ? t('mineModsHan', { gia, ngay: A.fmtDate(ac.end) })
-      : chu('mineModsSub', 'Bạn thử được ngay tại đây. Mỗi module giá {gia}, dùng được khi bạn có khóa học còn hạn.').replace('{gia}', gia);
+    phu = chu('mineModsSub', 'Bạn làm thử ngay tại đây, hoặc mở module để học đủ bài.');
   if (!L.length) return null;
   if (!A.hien('moduleThu')) return <Html h={A.gModsRow(L, ten)} />;
   const D = L.slice(0, 3);

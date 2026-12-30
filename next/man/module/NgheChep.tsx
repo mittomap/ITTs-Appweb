@@ -1,12 +1,11 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { A, chu, mmss, type BaiNghe, type ChepDo } from '../nen/app';
-import { AnhKho, Be, DauTrang, Icon, KhungModule, NhanKhoa, TocDoDoc } from '../nen/chung';
+import { AnhKho, Be, DauTrang, Icon, TocDoDoc } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, di, tinhNgayHoc, useDuLieu, useGiuCho } from '../nen/man';
 
 /* Nghe chép chính tả: nghe từng câu rồi gõ lại, mỗi màn một câu (kho A.CHEP lấy từ OLMS, scripts/olms/kho.js).
    Lưu: copyBest['dict:bài'] kết quả tốt nhất, copyHist['dict:bài'] 30 lượt gần nhất, chepDo[bài] bài đang làm dở */
-const khoaBai = (id: string) => A.modLocked('dict', A.CHEP.findIndex((x) => x.id === id));
 const o = <K extends 'copyBest' | 'copyHist' | 'chepDo'>(k: K) => {
   const s = A.store.get();
   return (s[k] = s[k] || {}) as NonNullable<(typeof s)[K]>;
@@ -97,7 +96,6 @@ const tenLoai = (x: BaiNghe) => (x.nhom === 'talk' ? chu('ncTalk', 'Giao tiếp'
 function DanhSach() {
   const ve = useDuLieu(),
     giu = useGiuCho(),
-    M = A.MODULES.dict,
     q = tim.trim().toLowerCase(),
     L = A.CHEP.filter((x) => (loc === 'all' || x.nhom === loc) && (!q || (x.title + ' ' + x.canh).toLowerCase().includes(q))),
     P = A.pager('chep', L, { per: 12, key: loc + q }),
@@ -109,7 +107,6 @@ function DanhSach() {
         ten={t('ncT', { n: A.CHEP.length })}
         phu={chu('ncS', 'Bạn nghe từng câu rồi gõ lại. App chỉ ra từ nghe sai, kèm bản dịch và từ mới.')}
       />
-      <KhungModule id="dict" thu={`${M.trial} bài đầu`} moi={`miễn phí. Mở khóa cả ${A.CHEP.length} bài với giá ${A.money(M.price)}.`} />
       {luot.length ? (
         <section className="cp-stats grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-2.5">
           <div>
@@ -169,22 +166,15 @@ function DanhSach() {
   );
 }
 function TheBai({ x }: { x: BaiNghe }) {
-  const khoa = khoaBai(x.id),
-    b = o('copyBest')['dict:' + x.id],
+  const b = o('copyBest')['dict:' + x.id],
     D = o('chepDo')[x.id],
     xong = D ? D.a.filter((a) => a && a[2]).length : 0,
     dang = !!D && D.a.some((a) => a && a[0]),
     n = x.s.length;
   return (
-    <a className={'vt-card flex flex-col rounded-18 bg-card border border-line overflow-hidden no-underline text-ink [box-shadow:0_6px_18px_rgba(15,23,42,.06)] [transition:transform_.15s,box-shadow_.15s] hover:[transform:translateY(-3px)] hover:[box-shadow:0_12px_26px_rgba(15,23,42,.1)]' + (khoa ? ' locked' : '')} href={A.url.write('dict', x.id)} data-buymod={khoa ? 'dict' : undefined} data-chep={x.id}>
+    <a className="vt-card flex flex-col rounded-18 bg-card border border-line overflow-hidden no-underline text-ink [box-shadow:0_6px_18px_rgba(15,23,42,.06)] [transition:transform_.15s,box-shadow_.15s] hover:[transform:translateY(-3px)] hover:[box-shadow:0_12px_26px_rgba(15,23,42,.1)]" href={A.url.write('dict', x.id)} data-chep={x.id}>
       <div className="relative aspect-[400/190] overflow-hidden bg-soft">
         <AnhKho u={x.img} w={640} cls="vt-cover" />
-        {khoa ? (
-          <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.25 px-2.5 py-1 rounded-full bg-[rgba(255,255,255,.92)] text-ink text-12 font-bold">
-            <Icon ve="lock" s={14} />
-            {' Mua để mở'}
-          </span>
-        ) : null}
       </div>
       <div className="vt-body flex flex-col gap-1 px-4.5 pt-4 pb-4.5 flex-1 max-759:p-3 [&_h3]:text-19 [&_h3]:leading-[1.3] max-759:[&_h3]:text-16">
         <h3>{x.title}</h3>
@@ -561,7 +551,7 @@ function KetQua({ x, D, kq, lamLai }: { x: BaiNghe; D: ChepDo; kq: { acc: number
             <button
               className="btn b-r"
               data-nextt=""
-              onClick={() => (khoaBai(ke.id) ? A.showModule('dict') : di(A.url.write('dict', ke.id)))}
+              onClick={() => di(A.url.write('dict', ke.id))}
             >
               {'Bài tiếp '}
               <Icon ve="next" s={16} />
@@ -606,11 +596,7 @@ function KetQua({ x, D, kq, lamLai }: { x: BaiNghe; D: ChepDo; kq: { acc: number
 }
 
 dangKy('chep', (id) => {
-  let x = id ? A.CHEP.find((y) => y.id === id) : undefined;
-  if (x && khoaBai(x.id)) {
-    A.lockedLink('dict');
-    x = undefined;
-  }
+  const x = id ? A.CHEP.find((y) => y.id === id) : undefined;
   return {
     title: x ? x.title : 'Nghe chép chính tả',
     crumb: (x ? [A.url.write('dict'), 'Nghe chép chính tả'] : ['#/module', 'Module khác']),
