@@ -681,9 +681,9 @@
     days: [1, 2, 3, 4, 5, 6, 0],
     rooms: [
       /* Mỗi phòng một Mentor. Phòng mở khi có Mentor bấm Bắt đầu ca trực ở admin › Điều hành buổi (trong hay ngoài khung giờ đều được) */
-      /* img: ảnh minh họa góc phải thẻ phòng (Mentor đeo tai nghe), xám khi chưa có Mentor trực; thay bằng ảnh thật của Mentor ở admin */
-      { id: 'p1', name: 'Phòng 1', on: true, img: 'assets/mentor/mentor-1.png' },
-      { id: 'p2', name: 'Phòng 2', on: true, img: 'assets/mentor/mentor-2.png' }
+      /* img: ảnh thay Mentor trong phòng gọi video khi Mentor tắt camera; trống thì hiện vòng chữ viết tắt tên. Chỉ tải ảnh thật của Mentor ở admin; hình nhân vật mẫu anh đã bỏ mọi nơi 30/12/2026 */
+      { id: 'p1', name: 'Phòng 1', on: true, img: '' },
+      { id: 'p2', name: 'Phòng 2', on: true, img: '' }
     ],
 
     api: 'https://script.google.com/macros/s/AKfycbyb1NDmhkjAStIghZ2erJeifrQPQtnjHZua6WvPskKqfblc41vWR8cm_XHBYREFnGvUlg/exec',
