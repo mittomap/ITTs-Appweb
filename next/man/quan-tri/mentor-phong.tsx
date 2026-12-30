@@ -338,27 +338,17 @@ export function mqHostBlock(d?: any) {
       </div>
     </div>
   );
-  const zoom =
-    demo && Qt.mqZ.st !== 'on' ? (
-      <div className="mqh-zslot mqh-zdemo">
-        {cur
-          ? cur.status === 'in'
-            ? zBe(cur, cur.name, 'Đang trong phòng')
-            : zBe(cur, cur.name, 'Đang gọi vào phòng', 1)
-          : zBe(null, 'Chưa có học viên trong phòng', pz >= 0 ? A.mq.tx('hBreak', { s: bS }) : 'Có học viên vào hàng, app đổ chuông và mở video ở đây')}
-      </div>
-    ) : Qt.mqZ.st === 'on' ? (
+  /* Khung phòng (zoom) đứng đầu trang; tình trạng chủ trì, nhắc phòng chờ, mic camera (zoomPhu) nằm dưới thanh điều khiển (anh 30/12/2026) */
+  const zoomPhu =
+    demo && Qt.mqZ.st !== 'on' ? null : Qt.mqZ.st === 'on' ? (
       <>
-        <div id="mq-zslot" className={chuoi`mqh-zslot${Qt.mqZ.ok ? ' ok' : ''}`}>
-          {Qt.mqZ.ok ? null : zBe(cur || null, cur ? cur.name : 'Phòng Mentor', 'Đang mở video', 1)}
-        </div>
-        <div className="flex items-center justify-between gap-2 flex-wrap mt-2">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
           {Qt.mqZ.host ? (
             <span className="tag er-t-grn">Bạn là chủ trì</span>
           ) : (
             <>
               <span className="tag er-t-amb">Bạn đang vào như người tham gia</span>{' '}
-              <span className="qtr-mute">
+              <span className="qtr-mute text-14 mr-auto">
                 {Qt.PORTAL
                   ? 'Báo quản trị kiểm tra kết nối phòng Mentor.'
                   : Qt.mqZ.why === 'noapi'
@@ -403,60 +393,74 @@ export function mqHostBlock(d?: any) {
         ) : null}
       </>
     ) : (
-      <>
-        <section className={chuoi`mqh-zslot mqh-zoff relative aspect-[16/9] min-h-90 p-0 max-640:aspect-[auto] max-640:min-h-0${pz >= 0 ? ' pz' : ''}${Qt.mqZ.err ? ' err' : ''}`}>
-          <div className={chuoi`mqh-zcall${Qt.mqZ.st === 'joining' ? ' wait' : ''}`} role={Qt.mqZ.st === 'joining' ? 'status' : undefined}>
-            {Qt.mqZ.st === 'joining' ? (
-              <div className="relative w-28 h-28 mb-3 grid place-items-center max-640:w-20 max-640:h-20" aria-hidden="true">
-                <i className="mqh-zc-ring" />
-                <i className="mqh-zc-ring" />
-                <i className="mqh-zc-ring" />
-                <span className="mqh-zc-pic relative z-1 w-28 h-28 rounded-[50%] grid place-items-center text-[38px] font-bold tracking-[.5px] overflow-hidden bg-[#3A3E4A] text-[#F3F4F6] [box-shadow:0_0_0_4px_rgba(255,255,255,.06),0_10px_30px_rgba(0,0,0,.4)] max-640:w-20 max-640:h-20 max-640:text-28">
-                  {zIni(A.mq.myName())}
-                </span>
-              </div>
-            ) : null}
-            <b>{Qt.mqZ.err ? 'Chưa mở được phòng Mentor' : Qt.mqZ.st === 'joining' ? 'Đang mở phòng Mentor' : 'Phòng Mentor'}</b>
-            <small>
-              {Qt.mqZ.err
-                ? Qt.mqZ.err
-                : Qt.mqZ.st === 'joining'
-                  ? 'Chờ một chút nhé'
-                  : pz >= 0
-                    ? A.mq.tx('hBreak', { s: bS })
-                    : next.length
-                      ? 'Có học viên đang chờ, app đang mở phòng cho bạn.'
-                      : 'Có học viên vào hàng, app đổ chuông và tự mở phòng.'}
-            </small>
-            {Qt.mqZ.st !== 'joining' ? (
-              <div className="mqh-zrow flex items-center gap-y-2.5 gap-x-4 flex-wrap mt-3.5">
-                {Qt.mqZ.err ? (
-                  <>
-                    <button className="qtr-btn pri" data-a="mqzopen">
-                      {A.icon && A.icon.video ? <Html h={A.icon.video(18)} /> : null}
-                      {' Thử lại'}
-                    </button>
-                    {Qt.PORTAL ? (
-                      <a className="qtr-btn ghost" href={Qt.secHref('missue')}>
-                        Báo sự cố
-                      </a>
-                    ) : null}
-                  </>
-                ) : null}
-              </div>
-            ) : null}
-            <div className="mqh-zc-bar">
-              {A.icon && A.icon.video ? <Html h={A.icon.video(15)} /> : null} {A.mq.roomLabel ? A.mq.roomLabel(r) : r.name || 'Phòng Mentor'}
+      <div className="mqh-zdev">{devLine}</div>
+    );
+  const zoom =
+    demo && Qt.mqZ.st !== 'on' ? (
+      <div className="mqh-zslot mqh-zdemo">
+        {cur
+          ? cur.status === 'in'
+            ? zBe(cur, cur.name, 'Đang trong phòng')
+            : zBe(cur, cur.name, 'Đang gọi vào phòng', 1)
+          : zBe(null, 'Chưa có học viên trong phòng', pz >= 0 ? A.mq.tx('hBreak', { s: bS }) : 'Có học viên vào hàng, app đổ chuông và mở video ở đây')}
+      </div>
+    ) : Qt.mqZ.st === 'on' ? (
+      <div id="mq-zslot" className={chuoi`mqh-zslot${Qt.mqZ.ok ? ' ok' : ''}`}>
+        {Qt.mqZ.ok ? null : zBe(cur || null, cur ? cur.name : 'Phòng Mentor', 'Đang mở video', 1)}
+      </div>
+    ) : (
+      <section className={chuoi`mqh-zslot mqh-zoff relative aspect-[16/9] min-h-90 p-0 max-640:aspect-[auto] max-640:min-h-0${pz >= 0 ? ' pz' : ''}${Qt.mqZ.err ? ' err' : ''}`}>
+        <div className={chuoi`mqh-zcall${Qt.mqZ.st === 'joining' ? ' wait' : ''}`} role={Qt.mqZ.err ? 'alert' : Qt.mqZ.st === 'joining' ? 'status' : undefined}>
+          {Qt.mqZ.st === 'joining' ? (
+            <div className="relative w-28 h-28 mb-3 grid place-items-center max-640:w-20 max-640:h-20" aria-hidden="true">
+              <i className="mqh-zc-ring" />
+              <i className="mqh-zc-ring" />
+              <i className="mqh-zc-ring" />
+              <span className="mqh-zc-pic relative z-1 w-28 h-28 rounded-[50%] grid place-items-center text-[38px] font-bold tracking-[.5px] overflow-hidden bg-[#3A3E4A] text-[#F3F4F6] [box-shadow:0_0_0_4px_rgba(255,255,255,.06),0_10px_30px_rgba(0,0,0,.4)] max-640:w-20 max-640:h-20 max-640:text-28">
+                {zIni(A.mq.myName())}
+              </span>
             </div>
+          ) : null}
+          <b>{Qt.mqZ.err ? 'Chưa mở được phòng Mentor' : Qt.mqZ.st === 'joining' ? 'Đang mở phòng Mentor' : 'Phòng Mentor'}</b>
+          <small>
+            {Qt.mqZ.err
+              ? (next.length ? chuoi`${next.length} học viên đang chờ, app chưa mời ai. ` : '') + Qt.mqZ.err
+              : Qt.mqZ.st === 'joining'
+                ? next.length
+                  ? chuoi`${next.length} học viên đang chờ`
+                  : 'Chờ một chút nhé'
+                : pz >= 0
+                  ? A.mq.tx('hBreak', { s: bS })
+                  : next.length
+                    ? 'Có học viên đang chờ, app đang mở phòng cho bạn.'
+                    : 'Có học viên vào hàng, app đổ chuông và tự mở phòng.'}
+          </small>
+          {Qt.mqZ.st !== 'joining' ? (
+            <div className="mqh-zrow flex items-center gap-y-2.5 gap-x-4 flex-wrap mt-3.5">
+              {Qt.mqZ.err ? (
+                <>
+                  <button className="qtr-btn pri" data-a="mqzopen">
+                    {A.icon && A.icon.video ? <Html h={A.icon.video(18)} /> : null}
+                    {' Thử lại'}
+                  </button>
+                  {Qt.PORTAL ? (
+                    <a className="qtr-btn ghost" href={Qt.secHref('missue')}>
+                      Báo sự cố
+                    </a>
+                  ) : null}
+                </>
+              ) : null}
+            </div>
+          ) : null}
+          <div className="mqh-zc-bar">
+            {A.icon && A.icon.video ? <Html h={A.icon.video(15)} /> : null} {A.mq.roomLabel ? A.mq.roomLabel(r) : r.name || 'Phòng Mentor'}
           </div>
-        </section>
-        <div className="mqh-zdev">{devLine}</div>
-      </>
+        </div>
+      </section>
     );
   if (Qt.mqZ.st === 'on') Qt.mqZAttach();
   setTimeout(() => {
-    const bb = document.querySelector<HTMLElement>('.mqc-bar');
-    if (bb) document.documentElement.style.setProperty('--mqbh', bb.offsetHeight + 'px');
+    Qt.mqDoThanh();
     Qt.mqDock();
   }, 0);
   const { ppl, cm } = Qt.mqZkSync(r.id, cur);
@@ -670,7 +674,7 @@ export function mqHostBlock(d?: any) {
   const goneBox = goneLong ? (
     <div className={chuoi`mqs-gone order-10 flex-[1_1_100%] flex items-center gap-3 flex-wrap px-3 py-2.5 rounded-12 bg-ambT text-ink${gW ? ' wait' : ''}`} role={gW ? 'status' : 'alert'}>
       <span className="mqs-gone-ic flex-none w-8 h-8 rounded-[50%] grid place-items-center bg-card text-amb" aria-hidden="true">
-        {A.icon && A.icon[gW ? 'timer' : 'alert'] ? A.icon[gW ? 'timer' : 'alert'](18) : '!'}
+        {A.icon && A.icon[gW ? 'timer' : 'alert'] ? <Html h={A.icon[gW ? 'timer' : 'alert'](18)} /> : '!'}
       </span>
       <span className="flex-[1_1_220px] min-w-0 flex flex-col gap-0.25 [&_b]:text-15 [&_small]:text-13 [&_small]:text-mute">
         <b>{A.mq.tx(gW ? 'goneWaitT' : 'goneT', { name: Qt.mqNm(cur.name) })}</b>
@@ -790,14 +794,15 @@ export function mqHostBlock(d?: any) {
       }, 0);
     }
   } else Qt.mqIdleAt = 0;
-  const ring = need ? (
+  /* Đang mở phòng hoặc mở lỗi thì khung phòng ngay trên đã nói và có nút Thử lại, không báo lần hai */
+  const ring = need && !Qt.mqZ.st && !Qt.mqZ.err ? (
     <div className="mqc-ring" role="alert">
       {A.icon && A.icon.bell ? <Html h={A.icon.bell(20)} /> : null}
       <span>
-        <b>{chuoi`${next.length} học viên đang chờ.`}</b> {Qt.mqZ.err ? 'Phòng Mentor chưa mở được nên app chưa mời ai.' : 'App đang mở phòng Mentor cho bạn.'}
+        <b>{chuoi`${next.length} học viên đang chờ.`}</b> App đang mở phòng Mentor cho bạn.
       </span>
-      <button className="qtr-btn pri" data-a="mqzopen" disabled={!!Qt.mqZ.st}>
-        {Qt.mqZ.st ? 'Đang mở…' : Qt.mqZ.err ? 'Thử lại' : 'Vào phòng Mentor'}
+      <button className="qtr-btn pri" data-a="mqzopen">
+        Vào phòng Mentor
       </button>
     </div>
   ) : null;
@@ -856,7 +861,7 @@ export function mqHostBlock(d?: any) {
     </>
   );
   const bar = (
-    <section className="mqc-bar sticky top-0 z-20 flex items-center gap-4 flex-wrap mx-0 mt-2 mb-0 px-4 py-3 border border-line rounded-16 bg-card [box-shadow:0_6px_24px_rgba(18,21,28,.06)] max-900:static" data-tour-at="mqh-room">
+    <section className={chuoi`mqc-bar sticky top-0 z-20 flex items-center gap-4 flex-wrap m-0 px-4 py-3 border border-line rounded-16 bg-card [box-shadow:0_6px_24px_rgba(18,21,28,.06)] max-900:static${cur && ok ? ' co-luot' : ''}`} data-tour-at="mqh-room">
       <div className="mqc-id flex items-center gap-2.5 min-w-0 flex-[1_1_220px]">
         <span className="mp-av" aria-hidden="true">
           {Qt.mpInit(L.by)}
@@ -1066,7 +1071,7 @@ export function mqHostBlock(d?: any) {
       })
       .join(' · ');
   const qstrip = (
-    <section className={chuoi`mqs-qs sticky top-[calc(var(--mqbh,88px)_+_8px)] z-15 border border-line rounded-14 bg-card px-3 py-2 [box-shadow:0_6px_18px_rgba(18,21,28,.06)] max-900:top-2${Qt.mqQOpen ? ' open' : ''}${next.length ? ' has' : ''}`} data-tour-at="mqh-next">
+    <section className={chuoi`mqs-qs border border-line rounded-16 bg-card px-4 py-2 [box-shadow:0_6px_18px_rgba(18,21,28,.06)]${Qt.mqQOpen ? ' open' : ''}${next.length ? ' has' : ''}`} data-tour-at="mqh-next">
       <div className="flex items-center gap-3 flex-wrap min-h-9 max-640:gap-2">
         {next.length || cur ? null : (
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
@@ -1187,36 +1192,31 @@ export function mqHostBlock(d?: any) {
     </div>
   );
   const idle =
-    !demo && !cur && !next.length && !zIn ? (
-      pz >= 0 ? (
-        <div className="mqc-ring idle pz" role="status">
-          {A.icon && A.icon.timer ? <Html h={A.icon.timer(20)} /> : null}
-          <span>{A.mq.tx('hBreak', { s: bS })}</span>
-        </div>
-      ) : (
-        <div className="mqc-ring idle" role="status">
-          {A.icon && A.icon.check ? <Html h={A.icon.check(20)} /> : null}
-          <span>
-            <b>Bạn đang trực.</b> {A.mq.tx('mOnDuty')}
-          </span>
-        </div>
-      )
+    !demo && !cur && !next.length && !zIn && pz < 0 ? (
+      <div className="mqc-ring idle" role="status">
+        {A.icon && A.icon.check ? <Html h={A.icon.check(20)} /> : null}
+        <span>
+          <b>Bạn đang trực.</b> {A.mq.tx('mOnDuty')}
+        </span>
+      </div>
     ) : null;
   return (
     <>
-      {bar}
-      {snd}
-      {ring}
-      {idle}
-      <div className="flex gap-5.5 items-start mt-4 max-900:flex-col">
-        <div className="mqs-main flex-[1_1_auto] min-w-0 max-900:static max-900:w-full">
-          <div className="mqh-z flex flex-col gap-3 min-w-0" data-tour-at="mqh-zoom">
-            {qstrip}
+      <div className="flex gap-5.5 items-start max-900:flex-col">
+        {/* Phòng Mentor đứng đầu; thanh điều khiển, dòng báo, Hàng chờ ngay dưới, cùng một cột nên cùng mép, cùng bề rộng (anh 30/12/2026) */}
+        <div className="mqs-main flex-[1_1_auto] min-w-0 flex flex-col gap-3 max-900:w-full">
+          <div className="mqh-z min-w-0" data-tour-at="mqh-zoom">
             {zoom}
-            {ctl}
           </div>
+          {snd}
+          {ring}
+          {bar}
+          {idle}
+          {qstrip}
+          {zoomPhu ? <section className="border border-line rounded-16 bg-card px-4 py-2.5">{zoomPhu}</section> : null}
+          {ctl}
           {sx ? (
-            <section className={chuoi`qtr-card mqs-notec mt-3.5 mqs-v mqs-v-${vk}`} data-tour-at="mqh-note">
+            <section className={chuoi`qtr-card mqs-notec m-0 mqs-v mqs-v-${vk}`} data-tour-at="mqh-note">
               {idh(sx, 1)}
               <Fragment key={sx.id}>{mqStudent(sx, '', 'form')}</Fragment>
             </section>
@@ -1879,13 +1879,15 @@ export function mentorQ() {
   const iss = !Qt.PORTAL ? Qt.TEAMISS.filter((x?: any) => x.st !== 'done').length : 0;
   return (
     <div className={chuoi`mq-all${Qt.mqMsg() ? chuoi` msg${A.mq.hb() ? ' duty' : ''}` : ''}`}>
-      <div className="qtr-ph mb-1">
+      {/* Đang trực: tên trang đã có ở thanh trên cùng, nhường chỗ cho Phòng Mentor */}
+      <div className={chuoi`qtr-ph mb-1${A.mq.hb() && !Qt.mqMsg() ? ' vh' : ''}`}>
         <div>
           <h1>{Qt.mqMsg() ? 'Tin nhắn hỏi' : 'Điều hành buổi'}</h1>
           {Qt.mqMsg() ? <p className="qtr-mute">Câu hỏi học viên nhắn. Bạn trả lời xong, học viên thấy ngay trong app.</p> : null}
         </div>
       </div>
-      {Qt.PORTAL ? mpConn() : mqServer()}
+      {/* Đang trực thì Phòng Mentor đứng đầu, báo mất kết nối nằm dưới (thanh điều khiển cũng báo) */}
+      {!Qt.PORTAL ? mqServer() : A.mq.hb() ? null : mpConn()}
       {iss ? (
         <section className="qtr-card mqh-held" role="status">
           <p>
@@ -1894,6 +1896,7 @@ export function mentorQ() {
         </section>
       ) : null}
       <div className="mqh-wrap">{host}</div>
+      {Qt.PORTAL && A.mq.hb() ? mpConn() : null}
       <div className="mq-askg">
         <h2 className="qtr-h2 text-18 mx-0 mt-5.5 mb-2.5 mq-asks-h scroll-mt-6">Tin nhắn hỏi Mentor</h2>
         <div className="qtr-chips" role="group" aria-label="Lọc câu hỏi">

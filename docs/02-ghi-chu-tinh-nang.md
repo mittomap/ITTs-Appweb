@@ -1899,6 +1899,16 @@ Anh yêu cầu gắn chân trang của web giới thiệu vào mọi trang con (
 - **Số điện thoại, email, fanpage:** `A.CONTACT` (admin › Thông tin trung tâm). Cột Luyện thi chỉ có kỳ thi đang hiện (`A.examList`).
 - Điện thoại: đáy chân trang chừa chỗ thanh tab và bé nổi. Kiểu dáng: `.ct-foot` trong `app.css`.
 
+## Điều hành buổi: Phòng Mentor đứng đầu trang (30/12/2026)
+
+Anh yêu cầu đưa Phòng Mentor lên vị trí đầu, các phần còn lại nằm dưới. Thay cách bày cũ (thanh điều khiển trên cùng, dải Hàng chờ trên video). Kiểm: `node scripts/dieu-hanh-test.js`.
+
+- **Thứ tự khi đang trực:** Phòng Mentor, dòng báo gấp nếu có (trình duyệt tắt tiếng, chuông gọi), thanh điều khiển (phòng, đồng hồ lượt, các nút), dòng Bạn đang trực, Hàng chờ, tình trạng chủ trì và mic camera, ghi chú lượt. Cả cột cùng mép, cùng bề rộng; cột phải (Hàng chờ, Hồ sơ, Hôm nay) bắt đầu ngang khung phòng.
+- **Vừa một màn:** khung phòng cao theo phần màn còn lại (`.mqs-main .mqh-zslot`, `--mqbh`), nên khung và mọi nút thấy ngay, không cuộn. Đang trực thì ẩn tên trang vì thanh trên cùng đã có.
+- **Cuộn xuống ghi chú:** máy tính thì thanh điều khiển dính mép trên, video nổi ở góc như trước. Dải Hàng chờ không còn dính.
+- **Điện thoại:** thanh điều khiển gọn lại (đang có lượt thì ẩn dòng tên phòng, trừ khi mất kết nối). Video không còn bị khung cắt mất phần dưới.
+- **Sửa kèm:** khối báo học viên vắng quá 30 giây trước đó in cả mã của biểu tượng ra màn, nay hiện đúng biểu tượng.
+
 ## Thẻ giá nằm trọn một màn (30/12/2026)
 
 - Trang Học phí của khách: tên trang nhỏ lại, câu phụ cùng hàng; giá chỉ ghi ở dòng Tổng cộng (có thêm Mentor mới ghi riêng giá gói app); "Học phí gồm" xuống hàng dưới thẻ khi đang có thanh chọn tháng; bỏ nhãn kỳ thi trùng với ô "Bạn thi gì?".

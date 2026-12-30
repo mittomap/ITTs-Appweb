@@ -20,8 +20,8 @@ import { mqFlip, mqZAttach, mqZkSync, mqClock, mqGoneWarn, mqNm, mqZOpen } from 
 import { MQT, mqAnsGet, mqDkOk, mqDraft, mqLive, mqStars, mqTestLabel, mqTypeAvail, mqWeakest, batDau as batDauGhiChu } from './ghi-chu';
 import { mpLoad, WD, MP_T0, canRoomP, mpInit, mpMyLive, mpRoomName, mpStatsNow, mpTok, mpTurns, vnDay, batDau as batDauCong } from './cong';
 import { teamLoad, mtTokErr, portalUrl, teamLive, batDau as batDauDoiNgu } from './doi-ngu';
+import { mqDock, mqDoThanh, batDau as batDauKhungNoi } from './khung-noi';
 import { zoomTai } from './zoom-cau-hinh';
-import { mqDock, batDau as batDauKhungNoi } from './khung-noi';
 import { MQK, mqLS, mqShiftSeen, batDau as batDauCaTruc } from './ca-truc';
 import { mqSigNow, batDau as batDauNhip } from './nhip';
 import { mqSS, K, S, type BoiCanh } from './trang-thai';
@@ -72,6 +72,7 @@ const HAM = {
   mqTHint0,
   mqTime,
   mqDock,
+  mqDoThanh,
   zoomTai,
   mqSigNow,
   mqSS,
