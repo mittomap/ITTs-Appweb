@@ -114,6 +114,7 @@ Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src
 | `man/bai-hoc/*` | Màn học một bài: `BaiHoc.tsx` ráp trang, `ThanhTren.tsx` thanh trên và dãy số câu, `MucLuc.tsx` cột bài, `CauHoi.tsx` thẻ câu hỏi, `ThanCau.tsx` thân câu theo từng dạng, `PhanHoi.tsx` hàng nút và nhận xét, `HetPhan.tsx`, `CuoiBai.tsx`. Đang ở câu nào, chấm, lưu, làm lại, bấm giờ, ghi âm: `may.ts` (`MayBaiHoc`), kiểu dữ liệu `kieu.ts`. Các dạng câu của `qt.js` và trình phát video tương tác `src/js/views/tvideo.js` vẫn tự vẽ trong khung React chừa sẵn. Chọn mẹo: `src/js/views/lesson.js` |
 | `man/luyen-tap/*` | Danh sách đề (`LuyenTap.tsx`, thẻ đề `the-de.tsx`), làm một đề (`MotDe.tsx`, `CauDe.tsx`, máy `may.ts`), đề Tổng hợp (`TongHop.tsx`, `mayTongHop.ts`), Luyện nhanh và luyện theo dạng (`LuyenNhanh.tsx`, chọn câu ở `qbank.js`), Sổ câu sai của đề (`SoCauSaiDe.tsx`, ghi câu ở `wbook.js`). Bài làm dở, bài đã nộp: `src/js/views/practice.js`, `mix.js` |
 | `man/thi-thu/*` | Chọn đề (`ThiThu.tsx`), mở một đề (`Thi.tsx`), đề VSTEP (`ThiVstep.tsx`, `mayVstep.ts`), đề nhiều phần A2, APTIS, TOEIC (`ThiNhieuPhan.tsx`, `BoCau.tsx`, `mayNhieuPhan.ts`). Đánh số câu, giờ từng phần, tự phát câu kế, điểm ước lượng: `src/js/views/mock.js`, `mock-a2.js`, `mock-sets.js` |
+| `man/mentor/*` | Luật hàng chờ Hỏi Mentor, hộp hỏi, Điều hành buổi (TypeScript, không vẽ màn): gói thành `mentorq.js`, `views/mentor.js`, `mentor-qt.js`. Từng file: `hoi-mentor.md` mục Mã hàng chờ |
 | `man/quan-tri/*` | Trang quản trị và Cổng Mentor, gói riêng `src/admin/man-qt.js` (đầu vào `index.ts`), xem mục **Màn quản trị** bên dưới |
 
 **Đã chuyển (24/12/2026):** Module khác, Bộ sưu tập từ vựng, Sổ tay từ vựng, Luyện gõ nhanh và Nghe chép, Nhìn tranh, Shadowing, Câu mẫu Writing, Đăng ký thi (3 màn), Tiến độ, Sổ câu sai, Hồ sơ, Lộ trình, Trang chủ, Khóa học, trang khóa, Luyện tập (danh sách, làm đề, đề Tổng hợp, Luyện nhanh, Sổ câu sai), Thi thử (danh sách, VSTEP, A2, APTIS, TOEIC), Tư vấn, kiểm tra đầu vào, màn khách (Trang chủ, Tư vấn, Học thử, Học phí), giỏ hàng, thanh toán, biên nhận, Bộ sưu tập danh hiệu, Tài liệu và bài thầy giao, Hỏi Mentor, màn học (mọi khóa, cả TOEIC và link câu mẫu), trang nhận voucher tài trợ, thẻ mời đăng nhập, đề đang khóa, bài đang khóa, bài đang soạn, không tìm thấy, khung app: **mọi màn học viên**. Sổ tay hướng dẫn đã nằm trong màn React nhưng ruột còn là chuỗi `A.gbHtml` vì admin dùng chung, viết lại cùng lúc với admin. Trang chủ khách đời cũ (`guestHome`) đã bỏ.
@@ -209,6 +210,8 @@ Lệnh `npm run bai -- ...` (cần `URL_DATABASE`):
 Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `scripts/olms/chay.sh`; OLMS có bài mới thì ghi thẳng vào database bằng `nap --sau-lay`.
 
 **Database phiên bản 18 (28/12/2026):** `orders.terms_agreed_at`, lúc khách đánh dấu đồng ý điều khoản khi gửi đơn, theo giờ máy chủ (Sheet: trường `dongY` của `order.gs`).
+
+**Database phiên bản 19 (30/12/2026):** `019_quyen_mentor.sql` thêm `mentor_sessions.account_id`, `mentor_questions.account_id`, `orders.opened_at`, và ghi `orders.account_id` cho cả đơn mua, để máy chủ tự kiểm gói Mentor (`quyen-mentor.ts`, luật ở `hoi-mentor.md`). Chưa chạy trên Vercel, tự chạy ở lần đồng bộ tới, xong thì thêm dấu vào `DAU`.
 
 ## Đề từng kỳ thi (phiên bản 17, 28/12/2026)
 

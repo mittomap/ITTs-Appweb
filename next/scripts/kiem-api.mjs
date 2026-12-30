@@ -291,6 +291,13 @@ await q("insert into exam_registrations (code, learner_key, exam, status, id_num
 const ds = await moi(th('list', { key: KEY })); dungLa('một hồ sơ không giải mã được: danh sách vẫn mở', ds.ok && ds.list.some((x) => x.id === 'thihong' && x.info.idNo === '' && !x.maLoi) && ds.list.some((x) => x.id === 'thimahoa' && /1$/.test(x.info.idNo)), JSON.stringify(ds.error));
 await moi(th('set', { key: KEY, id: 'thihong', status: 'finding' })); dungLa('sửa hồ sơ đó không làm mất bản mã hóa', (await q("select id_number_encrypted e from exam_registrations where code = 'thihong'"))[0].e === 'deadbeef.AA.AA.AA');
 
+/* Quyền dùng Mentor khi đang bán thật: ca mẫu chung với mã .gs (scripts/quyen-mentor-ca.js), thêm so phép tính hai bên */
+{ const Q = createRequire(import.meta.url)('../../scripts/quyen-mentor-ca.js'), { tinhQuyen, ngaySo } = await moTs("export { tinhQuyen, ngaySo } from './may-chu/quyen-mentor';", 'kiem-api-quyen');
+  for (const [ten, L, u, b, nay, da] of Q.CA) { const r = tinhQuyen(Q.goi(L), u, b, ngaySo(Q.D(nay)), 6); dungLa('quyền Mentor: ' + ten, JSON.stringify({ left: r.left, unl: r.unl }) === JSON.stringify(da), JSON.stringify(r)); }
+  await c.query("truncate mentor_sessions, mentor_questions; update mentor_rooms set current_shift = null, late_requests = null");
+  await Q.luong(moi, KEY, (v, t, x) => dungLa('quyền Mentor: ' + t, !!v, JSON.stringify(x)));
+  dungLa('lượt gặp, câu hỏi, đơn nối với tài khoản', (await q("select (select count(*) from mentor_sessions where account_id is not null)::int a, (select count(*) from mentor_questions where account_id is not null)::int b, (select count(*) from orders where account_id is not null and status = 'paid')::int c")).every((x) => x.a && x.b && x.c)); }
+
 await c.end();
 console.log(sai.length ? `\n${sai.length} chỗ lệch, ${dung} đúng.` : `\n✓ ${dung} phép so, không lệch.`);
 process.exit(sai.length ? 1 : 0);

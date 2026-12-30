@@ -1,5 +1,5 @@
 -- SINH RA bởi next/scripts/so-do.mjs (cd next && npm run so-do), không sửa tay, không chạy file này. Muốn đổi bảng thì thêm file trong next/bang.
--- Database app The Tutors, phiên bản 18: 31 bảng, 374 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
+-- Database app The Tutors, phiên bản 19: 31 bảng, 377 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
 
 -- ==================== Kho bài học ====================
 -- Khóa, bài học, từng câu hỏi trong bài
@@ -402,9 +402,10 @@ create table orders (
   underpaid_at        timestamptz,                             -- Lúc báo chuyển thiếu
   processed_at        timestamptz,                             -- Lúc xác nhận hoặc hủy. Đơn trung tâm cấp: lúc app của học viên nhận, trống là chưa nhận
   refunded_at         timestamptz,                             -- Lúc hoàn tiền
-  account_id          uuid,                                    -- FK. Của tài khoản nào. Hiện mới ghi cho đơn trung tâm cấp; trống là số đó chưa có tài khoản, tạo tài khoản thì tự điền
+  account_id          uuid,                                    -- FK. Của tài khoản nào. Đơn mua: tài khoản đang đăng nhập lúc đặt, trống là đơn trước 30/12/2026. Đơn trung tâm cấp: trống là số đó chưa có tài khoản, tạo tài khoản thì tự điền
   note                text not null default '',                -- Ghi chú của trung tâm. Đơn trung tâm cấp thì là lý do cấp
   terms_agreed_at     timestamptz,                             -- Lúc khách đánh dấu đồng ý điều khoản và chính sách hoàn tiền, theo giờ máy chủ. Đơn trung tâm cấp thì trống
+  opened_at           timestamptz,                             -- Lúc app học viên thấy đơn đã nhận tiền và mở gói. Hạn Mentor tính từ đây, trống thì từ processed_at
   CHECK ((status = ANY (ARRAY['wait'::text, 'paid'::text, 'off'::text, 'granted'::text]))),
   CHECK (
 CASE
@@ -579,11 +580,14 @@ create table mentor_sessions (
   data                jsonb not null,                          -- Lượt gặp: câu hỏi, đồng hồ lượt, nhận xét của Mentor. Lần cộng bù: số buổi, lý do, ai cộng
   created_at          timestamptz not null,                    -- Lúc xếp hàng, hoặc lúc cộng bù
   credited_session_id uuid,                                    -- FK. Lần cộng bù này bù cho lượt gặp nào. Trống là cộng tay, hoặc dòng này là lượt gặp
+  account_id          uuid,                                    -- FK. Của tài khoản nào, để máy chủ tính gói Mentor. Trống là lượt trước khi bật Đang bán thật
   CHECK (((status = 'credit'::text) OR (credited_session_id IS NULL))),
+  FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE SET NULL,
   FOREIGN KEY (credited_session_id) REFERENCES mentor_sessions(id) ON DELETE SET NULL,
   PRIMARY KEY (id),
   UNIQUE (code)
 );
+create index mentor_sessions_account_idx on mentor_sessions (account_id) WHERE (account_id IS NOT NULL);
 create index mentor_sessions_credit_created_at_idx on mentor_sessions (created_at DESC) WHERE (status = 'credit'::text);
 create index mentor_sessions_credited_session_id_idx on mentor_sessions (credited_session_id) WHERE (credited_session_id IS NOT NULL);
 create index mentor_sessions_learner_key_created_at_idx on mentor_sessions (learner_key, created_at DESC);
@@ -597,9 +601,12 @@ create table mentor_questions (
   status      text not null,                           -- new chờ trả lời, ans đã trả lời, off học viên rút lại
   data        jsonb not null,                          -- Câu hỏi, câu trả lời, câu hỏi thêm
   created_at  timestamptz not null,                    -- Lúc gửi
+  account_id  uuid,                                    -- FK. Của tài khoản nào, để máy chủ đếm câu hỏi thử. Trống là câu hỏi trước khi bật Đang bán thật
+  FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE SET NULL,
   PRIMARY KEY (id),
   UNIQUE (code)
 );
+create index mentor_questions_account_idx on mentor_questions (account_id) WHERE (account_id IS NOT NULL);
 create index mentor_questions_created_at_idx on mentor_questions (created_at DESC);
 create index mentor_questions_learner_key_created_at_idx on mentor_questions (learner_key, created_at DESC);
 create index mentor_questions_new_idx on mentor_questions (created_at) WHERE (status = 'new'::text);

@@ -44,7 +44,7 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 | `src/js/account.js` | Trang bán | Đọc qua hàm `A.*`; không chép lại cách tính giá |
 | `src/js/data/courses.js`, `roadmap.js` | Trang bán (cấu trúc trường) | Thêm khóa, lộ trình của kỳ thi mình; thêm trường mới thì báo luồng trang bán |
 | `src/js/data/settings.js`, `src/js/content.js` (`KEYS`, `SHAPE`) | Nền chung, quản trị | Thêm khóa mới có mặc định; không đổi khóa cũ |
-| `src/admin/admin.js` | Quản trị (phần `mq*` của Hỏi Mentor); phần vẽ ở `next/man/quan-tri/` | Thêm dòng `SECTIONS`; trang dài để ở file riêng |
+| `src/admin/admin.js` | Quản trị; phần vẽ ở `next/man/quan-tri/`, phần Mentor ở `next/man/mentor/dieu-hanh/` | Thêm dòng `SECTIONS`; trang dài để ở file riêng |
 | `src/css/app.css` | Nền chung | Chỉ cho thành phần dùng chung, kiểu theo ngữ cảnh, chuyển động: thêm một khối có chú thích tên luồng, tiền tố class riêng. Còn lại ghi lớp Tailwind tại chỗ (`docs/17-tailwind.md`) |
 | `src/css/tailwind.css` | Nền chung | Bảng màu, cỡ chữ, bo góc, mốc màn hình của Tailwind; thêm trị mới thì thêm một dòng |
 | `src/js/app.js`, `routes.js`, `src/thu-tu-ma.json` | Nền chung | Thêm route, `A.url.*`, thứ tự nạp mã |
@@ -66,7 +66,7 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 ## 5. Kiến trúc trong 6 dòng
 
 - **Hai bản cùng một mã giao diện.** Bản GitHub Pages + Google Sheet (đội ngũ test dùng, luôn theo `main`) và bản Next.js + PostgreSQL ở `next/`, chạy tại `https://app.thetutors.edu.vn` (chỉ mới khi anh nói "đồng bộ"). Cách đồng bộ, database: `docs/luong/next-postgres.md`.
-- Màn hình viết bằng React (`next/man/`, gói sẵn thành `man-react.js`, `man-sau.js`, `man-qt.js`), phần tính và dữ liệu là JS thuần ở `src/`. Dữ liệu học viên nằm ở `localStorage`, tài khoản tự đồng bộ lên máy chủ (`dong-bo.js`). Máy chủ (tài khoản, đơn, thi, bài nộp, Hỏi Mentor, trợ lý bé): bản GitHub Pages dùng Google Apps Script (`scripts/apps-script/*.gs`, link `/exec` ở `A.MENTOR_ROOM.api`), bản Next.js dùng `next/lib/may-chu/`; sửa một bên thì sửa cả bên kia. Cổng Mentor đăng nhập bằng token do quản trị tạo (hoặc token dùng thử, admin › Mentor › Tài khoản).
+- Màn hình viết bằng React (`next/man/`, gói sẵn thành `man-react.js`, `man-sau.js`, `man-qt.js`; hàng chờ Hỏi Mentor `next/man/mentor/` gói thành `mentorq.js`, `views/mentor.js`, `mentor-qt.js`), phần tính và dữ liệu là JS thuần ở `src/`. Dữ liệu học viên nằm ở `localStorage`, tài khoản tự đồng bộ lên máy chủ (`dong-bo.js`). Máy chủ (tài khoản, đơn, thi, bài nộp, Hỏi Mentor, trợ lý bé): bản GitHub Pages dùng Google Apps Script (`scripts/apps-script/*.gs`, link `/exec` ở `A.MENTOR_ROOM.api`), bản Next.js dùng `next/lib/may-chu/`; sửa một bên thì sửa cả bên kia. Cổng Mentor đăng nhập bằng token do quản trị tạo (hoặc token dùng thử, admin › Mentor › Tài khoản).
 - Mọi file JS là IIFE gắn vào `window.App` (viết tắt `A`). **`src/thu-tu-ma.json` là thứ tự nạp và thứ tự đóng gói** (dữ liệu trước `content.js`, `content.js` trước `app.js`).
 - `scripts/build.sh` gộp `src/` → `dist/app-<V>.js` (đủ, cho admin), `dist/hv-<V>.js` (gói đầu của app học viên) + các gói tải sau `hoc`, `sau`, `de`, `bai-<khóa>` (docs/03 mục 3), `dist/app-<V>.css`; ghi `version.json`; dựng trang html của bản tĩnh (`scripts/khung.js`, không vào git). Trang thật: `next/app/**/page.tsx`.
 - `admin.html` nạp bản đóng gói app (dữ liệu) + `src/admin/*`; `window.ITTS_ADMIN = true` (`src/admin/flag.js`) làm app học viên không tự chạy.

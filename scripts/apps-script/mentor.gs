@@ -303,7 +303,7 @@ function mqBack(e, ch) {
 function mqToAsk(S, e, ch) {
   /* Học viên không ghi câu hỏi thì không có gì để trả lời: không tạo tin nhắn trống (app gửi kèm câu mặc định) */
   var tx = String(e.text || '').trim(); if (!(e.files || []).length && (!tx || tx === 'Em hỏi trực tiếp khi vào phòng.')) return;
-  var a = { id: 'h' + e.id, owner: e.owner, name: e.name, skill: e.skill, text: e.text, files: e.files || [], ctx: e.ctx || null, at: Date.now(), from: 'queue', status: 'new' };
+  var a = { id: 'h' + e.id, owner: e.owner, name: e.name, skill: e.skill, text: e.text, files: e.files || [], ctx: e.ctx || null, at: Date.now(), from: 'queue', status: 'new' }; if (e.acc) a.acc = e.acc;
   S.asks.push(a); ch[a.id] = a;
 }
 function mqBreakMs(C) { return Math.max(5, Math.min(600, +C.breakSecs || 30)) * 1000; }
@@ -373,9 +373,49 @@ function mqIssueSave(x) {
 }
 function mqTeamView(m) { return { id: m.id, name: m.name, rooms: m.rooms || [], shifts: m.shifts || [], on: m.on !== false, hasCode: !!m.h, k: +m.k || 0, xung: m.xung === 'cô' ? 'cô' : 'thầy', voice: m.voice === 'nam' ? 'nam' : 'nu', open: m.open === true }; }
 /* Học viên chỉ thấy đầy đủ dòng của mình; người khác chỉ còn trạng thái, phòng, giờ (để đếm người chờ, ước tính giờ vào) */
+/* ---------- Quyền dùng Mentor, máy chủ tự tính (30/12/2026) ----------
+   Chỉ kiểm khi admin bật "Đang bán thật" (cfg.ban): trước đó đội ngũ thử bằng tài khoản mẫu và mã giảm 100%, máy chủ không có đơn để đối chiếu.
+   Nguồn: đơn đã xác nhận tiền có món Mentor (order.gs ordMentor), ngày trung tâm cấp (tk.gs o.cap), ngày cộng bù; trừ những ngày máy chủ đã ghi là dùng (tk.gs o.mt).
+   Dữ liệu app gửi lên trong gói đồng bộ không được tính. Không kiểm hạn gói app ở đây (suất tài trợ nằm ở máy chủ khác, chặn nhầm người đã trả tiền thì tệ hơn): app vẫn kiểm.
+   Cùng phép tính với A.mentor (src/js/account.js) và next/lib/may-chu/quyen-mentor.ts: đổi một nơi thì đổi cả ba. Kiểm: scripts/quyen-mentor-test.js, next/scripts/kiem-api.mjs */
+function mqNgaySo(t) { return Math.floor((+t + 252e5) / 864e5); } /* số thứ tự của ngày, giờ VN */
+function mqThemThang(n, m) { var d = new Date(n * 864e5), y = d.getUTCFullYear(), k = d.getUTCMonth() + m; return Date.UTC(y, k, Math.min(d.getUTCDate(), new Date(Date.UTC(y, k + 1, 0)).getUTCDate())) / 864e5; }
+/* L: [{ t: 'd' ngày | 'w' tuần | 'm' tháng, n, at }], dung: số ngày đã dùng, bu: ngày cộng bù, nay: hôm nay (mqNgaySo), han: ngày Mentor dùng trong mấy tháng */
+function mqTinh(L, dung, bu, nay, han) {
+  L = L.slice().sort(function (a, b) { return a.at - b.at; });
+  var u = dung, left = 0, U = null, het = function (x) { return mqThemThang(x.at, x.m) + x.d; };
+  L.forEach(function (x) {
+    var at = mqNgaySo(x.at);
+    if (x.t === 'd') { var take = Math.min(x.n, u); u -= take; if (mqThemThang(at, han) >= nay) left += x.n - take; return; }
+    if (!U || het(U) < at) U = { at: at, m: 0, d: 0 };
+    if (x.t === 'm') U.m += x.n; else U.d += x.n * 7;
+  });
+  return { left: left + Math.max(0, bu - u), unl: !!U && het(U) >= nay };
+}
+/* Tài khoản gửi kèm (số đăng nhập + dấu mật khẩu, như tk.gs). e: câu lỗi cho app; vao: được gặp Mentor; ok: có gói trả phí; tru: vào phòng thì trừ một ngày; thu: còn mấy câu hỏi thử */
+function mqQuyen(p, S, C, owner) {
+  var phone = tkPhone(p.phone); if (!phone || !tkMark(p.pk)) return { e: 'Bạn tải lại trang rồi thử lại nhé.' }; /* app bản cũ chưa gửi tài khoản */
+  var o = tkFind(phone); if (!o || tkOpen(o, p)) return { e: 'tk' };
+  return mqQuyenTk(phone, S, C, owner, o);
+}
+function mqQuyenTk(phone, S, C, owner, o) {
+  o = o || tkFind(phone); if (!o) return null;
+  var L = ordMentor(phone), M = o.mt || { d: [], f: 0 }, nay = mqDay(Date.now());
+  (o.cap || []).forEach(function (c) { if (+c.ngay > 0) L.push({ t: 'd', n: +c.ngay, at: +c.at }); });
+  var bu = mqRows(mqTab(MQ_TAB_C, MQ_HEAD_C), MQ_HEAD_C.length).filter(function (c) { return c.acc ? c.acc === phone : c.owner === owner; }).reduce(function (t, c) { return t + (+c.n || 0); }, 0);
+  var R = mqTinh(L, M.d.length, bu, mqNgaySo(Date.now()), Math.max(1, +C.validMonths || 6)), daTru = M.d.indexOf(nay) >= 0, ok = R.unl || R.left > 0;
+  return { o: o, acc: phone, ok: ok, vao: ok || daTru, tru: !R.unl && !daTru, thu: Math.max(0, (C.freeAsks == null ? 1 : +C.freeAsks || 0) - (+M.f || 0)) };
+}
+/* Ghi ngày đã dùng (day) hoặc cộng, trả lượt hỏi thử (f) vào dòng tài khoản */
+function mqDung(o, day, f) {
+  if (!o) return; var M = o.mt = o.mt || { d: [], f: 0 };
+  if (day && M.d.indexOf(day) < 0) M.d.push(day); if (f) M.f = Math.max(0, (+M.f || 0) + f);
+  tkSave(o, o._data);
+}
+
 function mqView(S, owner, all) {
   /* Admin thấy sid (mã học viên rút gọn, để gộp các lượt của cùng một người); học viên không thấy ghi chú, đánh giá, nhãn riêng của Mentor */
-  var strip = function (x) { var o = JSON.parse(JSON.stringify(x)); var me = !!owner && o.owner === owner; if (all && o.owner) o.sid = String(o.owner).slice(0, 12); delete o.owner; if (!all) { delete o.note; delete o.rate; delete o.tags; delete o.zc; delete o.prof; } else { delete o.myNote; } /* ghi chú riêng của học viên: chỉ học viên thấy */ o.me = me; return o; };
+  var strip = function (x) { var o = JSON.parse(JSON.stringify(x)); var me = !!owner && o.owner === owner; if (all && o.owner) o.sid = String(o.owner).slice(0, 12); delete o.owner; delete o.acc; if (!all) { delete o.note; delete o.rate; delete o.tags; delete o.zc; delete o.prof; } else { delete o.myNote; } /* ghi chú riêng của học viên: chỉ học viên thấy */ o.me = me; return o; };
   var mine = function (x) { return all || (owner && x.owner === owner); };
   return {
     day: S.day,
@@ -392,7 +432,7 @@ function mqCur(a) { return a.more && a.more.length ? a.more[a.more.length - 1] :
 /* ---------- Xử lý từng yêu cầu ---------- */
 function mqHandle(p) {
   var act = String(p.action || '').replace(/^mentor_/, '');
-  var S = mqLoad(), C = mqCfg(), ch = {}, res = { ok: true };
+  var S = mqLoad(), C = mqCfg(), ch = {}, res = { ok: true }, Q = null; /* Q: quyền dùng Mentor của tài khoản đang gọi (mqQuyen), chỉ có khi đang bán thật */
   S.live = S.live || {}; MQ_LIVE = S.live;
   var LN0 = act === 'ping' ? mqLiveNow(C, Date.now()) : [];
   if (act === 'ping') return { ok: true, tok: mqDemoWho() ? mqDemo().tok : '', zoom: mqZoomReady(), key: mqProp('MENTOR_KEY').length >= 8, rooms: mqRoomInfo(C), ready: mqRooms(C).map(function (r) { return r.id; }), live: LN0, now: Date.now() };
@@ -469,7 +509,7 @@ function mqHandle(p) {
     if (!pv || typeof pv !== 'object' || !(mine(pid) || (who && who.admin))) res = { ok: false, error: 'Phòng này không do máy bạn trực.' };
     else pv.pause = p.on === '1' ? Date.now() : 0;
   }
-  if (act === 'cfg') { var c = mqJson(p.cfg, 8500); if (!c) return { ok: false, error: 'cfg' }; PropertiesService.getScriptProperties().setProperty('MENTOR_CFG', JSON.stringify(c)); C = mqCfg(); }
+  if (act === 'cfg') { var c = mqJson(p.cfg, 8500); if (!c) return { ok: false, error: 'cfg' }; if (C.ban && p.tatban !== '1') c.ban = 1; /* đã bật thì chỉ tắt được bằng công tắc Đang bán thật: nhiều bản admin cùng gửi cài đặt về đây, bản cũ không được tự mở cửa lại */ PropertiesService.getScriptProperties().setProperty('MENTOR_CFG', JSON.stringify(c)); C = mqCfg(); }
   mqTick(S, C, ch);
   if (act === 'pause' && res.ok && p.on !== '1') mqCallNext(S, C, String(p.room || ''), ch); /* Bắt đầu tự động nhận: mời ngay người kế tiếp */
   var now = Date.now(), find = function (L, id) { return L.filter(function (x) { return x.id === id; })[0]; };
@@ -488,7 +528,10 @@ function mqHandle(p) {
       var max = +C.maxQueue || 0, n = S.list.filter(function (e) { return e.status === 'wait'; }).length;
       if (max && n >= max) res = { ok: false, error: 'Hàng chờ đã đủ ' + max + ' người. Bạn nhắn câu hỏi cho Mentor, hoặc thử lại sau ít phút nhé.' };
       else if (txt('text').length < 5) res = { ok: false, error: 'Câu hỏi quá ngắn.' };
-      else { var want = mqRooms(C).some(function (r) { return r.id === p.want; }) ? String(p.want) : ''; var e = { id: mqId(S, 'q'), rid: rid, day: S.day, owner: owner, cAt: +p.cAt || 0, cv: +p.cv || 0, name: txt('name', 80) || 'Học viên', skill: txt('skill', 60), text: txt('text'), files: mqFiles(p.files), ctx: mqJson(p.ctx), prof: mqJson(p.prof, 2500), want: want, kind: 'live', status: 'wait', at: now, calls: 0 }; S.list.push(e); ch[e.id] = e; res.id = e.id; }
+      else if (C.ban && (Q = mqQuyen(p, S, C, owner)).e) res = { ok: false, error: Q.e };
+      else if (Q && !Q.vao) res = { ok: false, error: 'goi' };
+      else if (Q && S.list.some(function (z) { return z.acc === Q.acc && /^(wait|call|in)$/.test(z.status); })) res = { ok: false, error: 'Bạn đang trong hàng chờ rồi.' }; /* cùng tài khoản, máy khác */
+      else { var want = mqRooms(C).some(function (r) { return r.id === p.want; }) ? String(p.want) : ''; var e = { id: mqId(S, 'q'), rid: rid, day: S.day, owner: owner, cAt: +p.cAt || 0, cv: +p.cv || 0, name: txt('name', 80) || 'Học viên', skill: txt('skill', 60), text: txt('text'), files: mqFiles(p.files), ctx: mqJson(p.ctx), prof: mqJson(p.prof, 2500), want: want, kind: 'live', status: 'wait', at: now, calls: 0 }; if (Q) e.acc = Q.acc; S.list.push(e); ch[e.id] = e; res.id = e.id; }
     }
   } else if (act === 'mynote') { /* Ghi chú riêng của học viên trong lượt (anh 17/12/2026): lưu cùng lượt trên máy chủ, đổi máy hay xóa dữ liệu trình duyệt vẫn còn */
     var xn = find(S.list, p.id) || find(S.hist, p.id);
@@ -500,10 +543,14 @@ function mqHandle(p) {
   } else if (act === 'ask') {
     if (txt('text').length < 5) res = { ok: false, error: 'Câu hỏi quá ngắn.' };
     else if (S.asks.filter(function (x) { return x.owner === owner && x.status === 'new'; }).length >= 10) res = { ok: false, error: 'Bạn đang có 10 câu chờ Mentor trả lời. Mentor trả lời bớt rồi bạn hỏi tiếp nhé.' };
-    else { var a = { id: mqId(S, 'a'), rid: rid, owner: owner, cAt: +p.cAt || 0, cv: +p.cv || 0, name: txt('name', 80) || 'Học viên', skill: txt('skill', 60), text: txt('text'), files: mqFiles(p.files), ctx: mqJson(p.ctx), trial: p.trial === '1', at: now, from: /^(text|lesson)$/.test(p.from) ? p.from : 'text', status: 'new' }; S.asks.push(a); ch[a.id] = a; res.id = a.id; }
+    else if (C.ban && (Q = mqQuyen(p, S, C, owner)).e) res = { ok: false, error: Q.e };
+    else if (Q && !Q.ok && Q.thu <= 0) res = { ok: false, error: 'thu' };
+    else { var a = { id: mqId(S, 'a'), rid: rid, owner: owner, cAt: +p.cAt || 0, cv: +p.cv || 0, name: txt('name', 80) || 'Học viên', skill: txt('skill', 60), text: txt('text'), files: mqFiles(p.files), ctx: mqJson(p.ctx), trial: Q ? !Q.ok : p.trial === '1', at: now, from: /^(text|lesson)$/.test(p.from) ? p.from : 'text', status: 'new' }; if (Q) { a.acc = Q.acc; if (a.trial) mqDung(Q.o, '', 1); } S.asks.push(a); ch[a.id] = a; res.id = a.id; }
   } else if (act === 'edit' || act === 'leave' || act === 'enter' || act === 'end' || act === 'move' || act === 'ticket' || act === 'hold') {
     var x = find(S.list, p.id);
     if (!x || x.owner !== owner) res = { ok: false, error: 'not_found' };
+    /* Đang bán thật: vé và lúc vào phòng phải là lượt của tài khoản có gói. Xem lại quyền mỗi lần vì đơn có thể vừa bị hủy sau lúc xếp hàng. Đã từng vào phòng trong lượt này (inAt) thì cho vào lại */
+    else if (C.ban && x.status === 'call' && !(x.acc && x.inAt) && /^(ticket|enter)$/.test(act) && ((Q = x.acc ? mqQuyenTk(x.acc, S, C, owner) : mqQuyen(p, S, C, owner)) || { e: 'tk' }) && (!Q || Q.e || !Q.vao)) res = { ok: false, error: Q ? Q.e || 'goi' : 'tk' };
     else if (act === 'edit' && (x.status === 'wait' || x.status === 'call')) { x.skill = txt('skill', 60); x.text = txt('text'); x.files = mqFiles(p.files); ch[x.id] = x; }
     else if (act === 'leave' && (x.status === 'wait' || x.status === 'call')) { x.status = 'left'; x.endAt = now; x.endWhy = 'self'; ch[x.id] = x; }
     else if (act === 'move') { /* đổi phòng một lần, xếp lại cuối hàng */
@@ -524,8 +571,8 @@ function mqHandle(p) {
     else if (act === 'hold') { if (x.status === 'call') { x.callAt = now; x.ackAt = now; ch[x.id] = x; } }
     else if (act === 'enter') {
       if (x.status !== 'call' && x.status !== 'in') res = { ok: false, error: 'Chưa tới lượt bạn hoặc lượt đã hết.' };
-      else if (x.status === 'call') { x.status = 'in'; x.inAt = x.inAt || now; x.used = +x.used || 0; x.tick = now; x.run = false; x.sSeen = now; x.sGone = 0; x.zMiss = 0; x.back = 0; x.usedSession = x.usedSession || p.session === '1'; ch[x.id] = x; }
-      else if (p.session === '1' && !x.usedSession) { x.usedSession = true; ch[x.id] = x; }
+      else if (x.status === 'call') { x.status = 'in'; x.inAt = x.inAt || now; x.used = +x.used || 0; x.tick = now; x.run = false; x.sSeen = now; x.sGone = 0; x.zMiss = 0; x.back = 0; if (C.ban) { if (Q) x.acc = Q.acc; if (!x.usedSession) { Q = Q || mqQuyenTk(x.acc, S, C, owner); if (Q && Q.tru) { x.usedSession = true; x.uDay = mqDay(now); mqDung(Q.o, x.uDay, 0); } } } else x.usedSession = x.usedSession || p.session === '1'; ch[x.id] = x; }
+      else if (!C.ban && p.session === '1' && !x.usedSession) { x.usedSession = true; ch[x.id] = x; }
     } else if (act === 'end' && x.status === 'in') { x.status = 'done'; x.endAt = now; x.endWhy = 'self'; ch[x.id] = x; }
   } else if (/^(askedit|askadd|withdraw|followup)$/.test(act)) {
     var q = find(S.asks, p.id);
@@ -533,9 +580,11 @@ function mqHandle(p) {
     else if (act === 'askedit' && q.status === 'new') { var c1 = mqCur(q); c1.text = txt('text'); c1.editedAt = now; ch[q.id] = q; }
     else if (act === 'askadd' && q.status === 'new' && (mqCur(q).adds || []).length >= 10) res = { ok: false, error: 'Câu này đã bổ sung 10 lần. Bạn chờ Mentor trả lời rồi hỏi thêm nhé.' };
     else if (act === 'askadd' && q.status === 'new') { var c2 = mqCur(q); q.rid = rid; (c2.adds = c2.adds || []).push({ text: txt('text'), files: mqFiles(p.files), at: now }); ch[q.id] = q; }
-    else if (act === 'withdraw' && q.status === 'new') { q.rid = rid; if (q.more && q.more.length && !q.more[q.more.length - 1].answer) { q.more.pop(); q.status = 'ans'; } else { q.status = 'off'; q.offAt = now; } ch[q.id] = q; }
+    else if (act === 'withdraw' && q.status === 'new') { q.rid = rid; var qThu = q.more && q.more.length ? q.more[q.more.length - 1] : q; if (qThu.trial && q.acc) mqDung(tkFind(q.acc), '', -1); if (q.more && q.more.length && !q.more[q.more.length - 1].answer) { q.more.pop(); q.status = 'ans'; } else { q.status = 'off'; q.offAt = now; } ch[q.id] = q; }
     else if (act === 'followup' && q.status === 'ans' && (q.more || []).length >= 20) res = { ok: false, error: 'Câu này đã hỏi thêm nhiều lần. Bạn gửi thành câu hỏi mới nhé.' };
-    else if (act === 'followup' && q.status === 'ans') { q.rid = rid; (q.more = q.more || []).push({ text: txt('text'), files: mqFiles(p.files), at: now, trial: p.trial === '1' }); q.status = 'new'; q.seen = true; ch[q.id] = q; }
+    else if (act === 'followup' && q.status === 'ans' && C.ban && (Q = mqQuyen(p, S, C, owner)).e) res = { ok: false, error: Q.e };
+    else if (act === 'followup' && q.status === 'ans' && Q && !Q.ok && Q.thu <= 0) res = { ok: false, error: 'thu' };
+    else if (act === 'followup' && q.status === 'ans') { q.rid = rid; (q.more = q.more || []).push({ text: txt('text'), files: mqFiles(p.files), at: now, trial: Q ? !Q.ok : p.trial === '1' }); if (Q) { q.acc = q.acc || Q.acc; if (!Q.ok) mqDung(Q.o, '', 1); } q.status = 'new'; q.seen = true; ch[q.id] = q; }
     else res = { ok: false, error: 'state' };
   } else if (act === 'seen') {
     S.asks.forEach(function (a) { if (a.owner === owner && a.status === 'ans' && !a.seen) { a.seen = true; ch[a.id] = a; } });
@@ -592,7 +641,7 @@ function mqHandle(p) {
   } else if (act === 'credit') { /* cộng bù: ghi nhận sai sót của một lượt, cộng lại buổi cho đúng học viên đó */
     var en = find(S.list, p.id) || find(S.hist, p.id);
     if (!en || !txt('why', 300) || !txt('by', 80)) res = { ok: false, error: 'Ghi lý do và người cộng.' };
-    else { var cr = { id: mqId(S, 'c'), owner: en.owner, entry: en.id, name: en.name, n: Math.max(1, Math.min(10, parseInt(p.n, 10) || 1)), why: txt('why', 300), by: txt('by', 80), at: now }; S.cred = S.cred || []; S.cred.push(cr); ch[cr.id] = cr; }
+    else { var cr = { id: mqId(S, 'c'), owner: en.owner, entry: en.id, name: en.name, n: Math.max(1, Math.min(10, parseInt(p.n, 10) || 1)), why: txt('why', 300), by: txt('by', 80), at: now }; if (en.acc) cr.acc = en.acc; S.cred = S.cred || []; S.cred.push(cr); ch[cr.id] = cr; }
   } else if (act === 'answer') {
     var aa = find(S.asks, p.id);
     if (!aa || aa.status === 'off' || !txt('text', 3000)) res = { ok: false, error: 'not_found' };
@@ -671,6 +720,7 @@ function mqRes(res, S, C, now, owner, admin) {
   res.rooms = mqRoomInfo(C);
   res.ready = mqRooms(C).map(function (r) { return r.id; });
   res.zoomReady = mqZoomReady();
+  if (admin) res.ban = C.ban ? 1 : 0; /* trang Sẵn sàng mở bán đọc: máy chủ đã kiểm gói chưa */
   return res;
 }
 

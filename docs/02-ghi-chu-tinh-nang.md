@@ -315,7 +315,7 @@ Anh chốt: coi như app đã ra mắt; vào app mà chưa đăng nhập là **k
   - Câu hỏi cũ: ghi chú "hỏi giáo viên" còn trong máy học viên (`S.lessons[id].notes`) được chuyển một lần thành tin nhắn hỏi gửi Mentor (nguồn "từ sổ hỏi giáo viên cũ"); dòng chỉ có vị trí mà chưa ghi gì thì bỏ.
 - **Admin:** câu hỏi hiện kèm khối ngữ cảnh, nguồn (từ nút trong bài, từ sổ cũ, từ hàng chờ khi hết ca) và nhãn "hỏi thử miễn phí". Chữ trên nút, gợi ý trong ô, lời mời mua gói, số câu hỏi thử sửa ở Mentor › Khung giờ & phòng (`qBtn`, `qPh`, `qBuy`, `freeAsks`).
 - **Tour:** bước mới `lesson:ask-mentor` (trong `A.TOUR_NEW`, tự chạy cả với học viên đã xem tour bài học, chạy khi nút hiện).
-- **File chính:** `src/js/report.js` (`A.askBtn`), `next/man/bai-hoc/`, `mistakes.js`, `wbook.js`, `views/mentor.js` (`A.mentorAsk`), `mentorq.js` (`ctx`, `freeLeft`, chuyển ghi chú cũ).
+- **File chính:** `src/js/report.js` (`A.askBtn`), `next/man/bai-hoc/`, `mistakes.js`, `wbook.js`, `next/man/mentor/hop-hoi.ts` (`A.mentorAsk`), `next/man/mentor/hang-cho.ts` (`ctx`, `freeLeft`, chuyển ghi chú cũ).
 - **Dữ liệu:** câu hỏi nằm trong `localStorage['itts-mentor-q'].asks` (thêm `ctx`, `trial`, `from: 'lesson' | 'note'`), lượt hỏi thử đã dùng `S.mentorFree`.
 
 ### 15b. Hỏi Mentor qua Zoom (hàng chờ)
@@ -328,7 +328,7 @@ Anh chốt: coi như app đã ra mắt; vào app mà chưa đăng nhập là **k
   - **Zoom thật (chạy thử):** khi admin điền `MENTOR_ROOM.api` (link Apps Script `/exec`), hàng chờ nằm ở máy chủ; bấm Vào phòng thì khung video nhúng ngay trong trang trên mọi máy (Zoom Meeting SDK, phiên bản `zoomVer`); lỗi thì báo trong trang + Thử lại (từ 16/12/2026 bỏ hẳn đường mở app Zoom, link Zoom). Cài đặt: [08 Hướng dẫn nối Zoom chạy thử](08-huong-dan-noi-zoom-chay-thu.md).
 - **Admin** *(từ 16/12/2026 admin chỉ theo dõi, xem mục "Gộp admin Mentor"; điều hành lượt ở Cổng Mentor)*: Mentor › **Điều hành buổi** (`#/hang-cho-mentor`: phòng, Mời người kế tiếp, Xong lượt, bảng người chờ, mời thẳng vào phòng trống, bỏ khỏi hàng, trả lời tin nhắn hỏi; menu có số đỏ = người chờ + câu hỏi chưa trả lời) và **Mentor › Khung giờ & phòng** (`#/khung-gio-mentor`, `A.MENTOR_ROOM`: khung giờ, ngày trực, phòng và giờ riêng của phòng, thời lượng, số giây chờ, số lần gọi, số người tối đa, tự mời người kế tiếp, kỹ năng, chữ, máy chủ chạy thử `api`, phiên bản Zoom `zoomVer`). Điều hành buổi có thêm: ô máy chủ (đã nối chưa, Zoom sẵn sàng chưa, mật khẩu máy chủ), cột Phòng chọn trong bảng người chờ (chỉ mời vào phòng hợp lệ), bảng Lượt đã gặp và cộng bù. Bật Sửa trực tiếp trên trang Hỏi Mentor mở thẳng phần cài đặt này.
 - **Bản demo:** thanh "Bản demo: thử các tình huống" (xem như trong giờ / ngoài giờ, Mentor xong lượt mời người kế tiếp, làm lại hàng chờ), 5 học viên mẫu, mentor mẫu tự mời người kế tiếp. Phòng Zoom là khung mô phỏng.
-- **File chính:** `next/man/hoi-mentor/`, `src/js/mentorq.js` (`A.mq`), `src/admin/admin.js` (`mentorQ`), cài đặt `src/js/data/settings.js` (`A.MENTOR_ROOM`), tour `page: 'mentor'`.
+- **File chính:** `next/man/hoi-mentor/`, `next/man/mentor/` (`A.mq`, Điều hành buổi), cài đặt `src/js/data/settings.js` (`A.MENTOR_ROOM`), tour `page: 'mentor'`.
 - **Dữ liệu:** `localStorage['itts-mentor-q']` (hàng chờ trong ngày, tin nhắn hỏi Mentor, lịch sử lượt, `cred` cộng bù), bản có máy chủ: `itts-mq-uid`, `itts-mq-remote`, admin `itts-mq-key`, `itts-mq-cfgsent`, `itts-mq-by`; `localStorage['itts-mq-force']` (nút xem như trong giờ / ngoài giờ của bản demo), `sessionStorage['itts-mq-draft']` (câu hỏi đang gõ), bài đã dùng cộng vào `S.mentor.used`.
 - **Giới hạn:** không điền máy chủ thì hàng chờ chỉ chung giữa app và admin trên cùng trình duyệt. Có máy chủ chạy thử (Apps Script) thì dùng chung thật nhưng chưa có đăng nhập; tệp đính kèm chỉ lưu tên. Bản chính thức: [Đặc tả Mentor Zoom](07-dac-ta-mentor-zoom.md).
 
@@ -634,7 +634,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 
 ## Sổ tay hướng dẫn bằng ảnh (14/12/2026)
 
-- **Mô tả:** thay video giới thiệu. Hai cuốn: **Sổ tay học viên** (8 chương, 30 trang: Bắt đầu, Khóa học và bài học, Luyện tập, Thi thử, Module khác, Lộ trình và tiến độ, Hồ sơ và mua khóa, Đăng ký thi và hỗ trợ) và **Sổ tay quản trị** (7 chương, 24 trang: Làm quen, Soạn nội dung, Bán hàng và thanh toán, Học viên và kỳ thi, Cài đặt app, Bạn đồng hành và hướng dẫn, Lưu và xuất bản). 97 ảnh chụp thật.
+- **Mô tả:** thay video giới thiệu. Hai cuốn: **Sổ tay học viên** (8 chương, 30 trang: Bắt đầu, Khóa học và bài học, Luyện tập, Thi thử, Module khác, Lộ trình và tiến độ, Hồ sơ và khóa học, Đăng ký thi và hỗ trợ) và **Sổ tay quản trị** (7 chương, 24 trang: Làm quen, Soạn nội dung, Bán hàng và thanh toán, Học viên và kỳ thi, Cài đặt app, Bạn đồng hành và hướng dẫn, Lưu và xuất bản). 97 ảnh chụp thật.
 - **Mỗi trang:** câu mở đầu, nút Mở màn hình này, ảnh máy tính (và điện thoại với cuốn học viên) có số tròn đỏ, lời giải thích đánh số, mẹo cuối trang (lời bé), nút trang trước/sau và Mục lục. Rê chuột hoặc chạm vào số thì sáng cả ô trên ảnh lẫn dòng giải thích; bấm ảnh để phóng to (Esc đóng).
 - **Tra cứu:** trang mục lục chia chương, đánh số 1.1, 1.2…; ô tìm kiếm (không cần dấu) tìm trong tên trang, lời mở đầu và từng dòng giải thích; trên màn hình rộng có mục lục bên trái.
 - **Ở đâu:** app: menu **Sổ tay hướng dẫn** (`#/so-tay`, `#/so-tay/<trang>`), điện thoại: thẻ Sổ tay hướng dẫn trong Hồ sơ; admin: **Hướng dẫn nhân sự › Sổ tay bằng ảnh** (`#/so-tay`, xem cả hai cuốn); bản in/PDF: `huong-dan/index.html`.
@@ -1616,6 +1616,7 @@ Yêu cầu của anh: mua VSTEP B1 rồi đổi qua APTIS cũng được, nhưng
 - **App kèm Mentor** (`GOAL.mCombo`): chỉ bán ở mốc 1, 3, 6, 9, 12 tháng, giá trọn gói. VSTEP và APTIS 590, 1.490, 2.490, 3.390, 4.290 nghìn; TOEIC 619, 1.560, 2.590, 3.530, 4.460 nghìn. Mốc để 0 thì không bán. Hàm: `A.comboPrice`, `A.comboMarks`, `A.comboUp`, `A.comboMentor`.
 - **Không bán riêng Mentor:** đang có gói app còn hạn thì mua thêm được Mentor theo buổi hoặc theo tháng. Chưa có app, hoặc app đã hết hạn, thì chỉ mua App kèm Mentor. Mentor theo tháng không dài hơn hạn gói app (`A.mentorCap`).
   - Còn buổi mà app hết hạn: buổi vẫn giữ trong 6 tháng, gia hạn app là dùng tiếp (`A.mq.right().cho`; chữ `hanTitle`, `hanText`, `hanBtn`).
+  - Từ 30/12/2026 (anh chốt: phải có app mới vào phần Mentor) gói Mentor theo tháng cũng vậy: app hết hạn thì chờ, gia hạn app là dùng tiếp tới hết hạn gói Mentor, không cộng bù thời gian chờ (chữ `hanTextM`).
   - Người đang có app gia hạn app và Mentor cùng số tháng thì tính giá App kèm Mentor.
 - **Mentor** (`A.MENTOR_UNITS`, bảng `table`): theo buổi 1 tới 9, theo tháng 1 tới 12. Mentor theo tuần đang tắt.
 - **Học 1-1**: đã thay bằng Học 1 kèm 1, buổi 60 phút (mục cuối file này, 29/12/2026).
@@ -1842,3 +1843,24 @@ Team academic chọn sau đợt audit 18 chặng.
 - **Đề thi thử ở VSTEP A2→B1 Cấp tốc:** đề có bài luận chỉ đứng sau bài dạy luận; Bài 9 và Bài 12 đổi đề cho nhau. Bài 11 thêm phần Đề hai quan điểm.
 - **Độ dài lựa chọn:** viết dài lựa chọn sai ở 2.039 câu của chặng B1, B2. Cách đo và giới hạn: docs/10 mục 65.
 
+## Tạm tắt mua trên app, nút Zalo màu xanh (30/12/2026)
+
+Team academic: "Tạm thời ẩn code và giao diện và các nút mua ngay, đặt hàng, giỏ hàng (không xóa code), thay các luồng thanh toán bằng nút liên hệ tư vấn viên".
+
+- **Một công tắc:** `A.PAYMENT.buyOn` (admin › Bán hàng › Thanh toán › Cho học viên tự mua trên app), mặc định tắt. Mã giỏ hàng, thanh toán, QR giữ nguyên; bật công tắc là các màn đó hiện lại. Mã hỏi qua `A.muaOn()`.
+- **Khi tắt:** nút mua ở mọi chỗ (Tư vấn, Học phí, trang khóa, module, Mentor, Mua thêm, gia hạn, trang khách) thành Liên hệ tư vấn viên. Bấm vào thì `A.muaHoi(gói, dòng thêm)` mở khung tin Zalo có sẵn gói, tổng tiền, tài khoản. `#/gio-hang`, `#/thanh-toan` và link cũ tới một khóa mở màn Liên hệ tư vấn viên (`next/man/mua/LienHe.tsx`), giữ gói đã chọn trước đó.
+- **Vẫn chạy:** đơn đã báo chuyển khoản, biên nhận, mã kích hoạt, voucher tài trợ còn 0đ. Voucher còn phải trả thêm thì nhắn tư vấn viên.
+- **Mở khóa cho người đã đóng tiền:** admin › Đơn chuyển khoản › Cấp khóa.
+- **Chữ:** `UI_TEXT.tv*` là chữ của màn liên hệ; `UI_TEXT.tv_<khóa>` thay cho `<khóa>` khi đang tắt (`A.uiRaw`). Sửa ở admin › Chữ giao diện, tìm "Tắt mua".
+- **Sổ tay:** trang có `mua: 0` chỉ hiện khi tắt, `mua: 1` chỉ hiện khi bật (`src/js/guidebook.js`).
+- **Web:** `sync-from-app.js` ghi `buyOn` vào `app-data.json`; nút Mua N tháng, Đăng ký N tháng đổi theo.
+- **Kiểm:** `node scripts/tat-mua-test.js` (11 loại người dùng, đúng như người thật đang thấy). Bài kiểm luồng mua gọi `require('./chu-thuong.js').muaThu()` để bật riêng trong trình duyệt kiểm.
+- **Nút Zalo:** logo Zalo thật (`A.icon.zalo`), nút mở Zalo có logo thì tự thành màu xanh; nút Liên hệ, Hỏi tư vấn viên giữ màu nút chính, biểu tượng `chat` (docs/10 mục 52b).
+
+## Máy chủ kiểm gói Mentor (30/12/2026)
+
+Trước đây chỉ app kiểm gói, máy chủ nhận mọi lượt xếp hàng. Nay cả hai máy chủ tự kiểm và tự trừ ngày khi đã xuất bản Đang bán thật. Luật và nơi sửa: `docs/luong/hoi-mentor.md`.
+
+- Đơn gửi kèm tài khoản đang đăng nhập, nên người khác trả tiền hộ vẫn đúng tài khoản. Tên món Mentor nhân viên thấy luôn có số ngày, số tháng.
+- Admin › Tổng quan › Sẵn sàng mở bán có dòng Máy chủ kiểm gói Mentor.
+- Chữ báo lỗi: admin › Mentor › chữ Hỏi Mentor, ba ô `srvGoi`, `srvThu`, `srvTk`.

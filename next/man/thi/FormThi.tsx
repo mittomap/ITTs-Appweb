@@ -444,7 +444,7 @@ function FormThi({ cu }: { cu: DangKy | null }) {
             <p>{X(M.hong)}</p>
             {A.zaloNum() && M.hong !== 'erLateEdit' ? (
               <button type="button" className="btn btn-sm b-o" data-er="zalo" onClick={() => T.zalo(nay())}>
-                {X('erZalo')}
+                <Icon ve="zalo" s={16} /> {X('erZalo')}
               </button>
             ) : null}
           </div>
