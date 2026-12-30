@@ -46,6 +46,18 @@ export function DauTrang({
     </section>
   );
 }
+/* Khách mở trang con trên máy tính: thanh trên cùng là menu khách, không có tên trang, nên trang tự ghi một dòng tên kèm nút quay lại (không phải thẻ). Điện thoại và người đã đăng nhập thấy tên ở thanh trên */
+export function TenTrangKhach({ ten, ve = ['#/module', 'Học thử'] }: { ten: string; ve?: [string, string] }) {
+  if (!A.auth?.guest) return null;
+  return (
+    <div className="ten-khach flex items-center gap-3 max-759:hidden">
+      <a className="ib" href={ve[0]} aria-label={'Quay lại ' + ve[1]}>
+        <Icon ve="back" />
+      </a>
+      <b className="text-22 leading-[1.3]">{ten}</b>
+    </div>
+  );
+}
 /* Khối mở đầu có bé lớn (A.hz). giua: đường bài học, vòng %...; nut: nút chính và nút phụ; hinh: thay bé (bậc thang); noi: lời bé; rong: phần chạy hết bề ngang khối */
 export function MoDau({
   mood = 'happy',

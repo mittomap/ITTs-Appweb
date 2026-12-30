@@ -1,5 +1,5 @@
 import { A, chu, type MaModule } from '../nen/app';
-import { Icon, kieu, MoDau } from '../nen/chung';
+import { Icon, kieu } from '../nen/chung';
 import { dangKy, useDuLieu } from '../nen/man';
 
 /* Trang Module khác: mỗi module một thẻ. Mọi module mở hết bài, không khóa, không bán riêng (anh 30/12/2026) */
@@ -40,14 +40,11 @@ const NHAN: Record<string, string> = {
 function ModuleKhac() {
   useDuLieu();
   return (
-    <>
-      <MoDau mood="hi" tren="Module khác" ten={A.uiTx('modPageT')} phu={chu('modPageSub', 'Bạn chọn một module rồi vào học luôn.')} />
-      <div className="mod-grid grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4">
-        {A.modDs().map((M) => (
-          <The key={M.id} id={M.id} hinh={A.modHinh(M.id)} nhan={NHAN[M.id] || ''} />
-        ))}
-      </div>
-    </>
+    <div className="mod-grid grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4">
+      {A.modDs().map((M) => (
+        <The key={M.id} id={M.id} hinh={A.modHinh(M.id)} nhan={NHAN[M.id] || ''} />
+      ))}
+    </div>
   );
 }
 dangKy('more', () => ({ title: 'Module khác', edit: () => '#/module', than: <ModuleKhac /> }));
