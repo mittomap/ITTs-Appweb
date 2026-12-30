@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu c4bbd0f2781007d5 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu a68ac4a974ae28bc */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -241,7 +241,7 @@
         const L = ks.map((k) => don.find((e) => e[0] === k)).filter((e) => !!e);
         L.forEach((e) => dung.add(e[0]));
         const nho = ks.map((k) => khoi.find((e) => e[0] === k && e[1] && !Array.isArray(e[1]) && donHet(e[1]))).filter((e) => !!e);
-        const gia = key === "GOAL" ? khoi.filter((e) => ["mTable", "mCombo"].includes(String(e[0])) && ks.includes(e[0])) : [];
+        const gia = key === "GOAL" ? khoi.filter((e) => e[0] === "mTable" && ks.includes(e[0])) : [];
         khoi = khoi.filter((e) => !nho.includes(e) && !gia.includes(e));
         if (L.length)
           nhom.push(
@@ -978,7 +978,7 @@
     const giaCu = (e) => A.goalMonthPrice(Qt.base("GOAL") || G, 1, e, null, 0).price;
     return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "qtr-card", children: [
       /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "qtr-ch", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { children: Qt.same([P, G.mTable, G.mCombo], [(Qt.base("GOAL") || {}).mPrice, (Qt.base("GOAL") || {}).mTable, (Qt.base("GOAL") || {}).mCombo]) ? "Giá đang bán: theo tháng" : "Giá theo tháng" }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { children: Qt.same([P, G.mTable], [(Qt.base("GOAL") || {}).mPrice, (Qt.base("GOAL") || {}).mTable]) ? "Giá đang bán: theo tháng" : "Giá theo tháng" }),
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { className: "qtr-btn pri", href: Qt.enc("GOAL", []), children: "Sửa giá theo tháng" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "qtr-stats", children: Object.keys(P).map((e, iK) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "qtr-stat", children: [
@@ -5246,7 +5246,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
           f("thang", "Số tháng học (0 đến 36)", { type: "number", min: "0", max: "36", inputMode: "numeric", placeholder: "0" }),
           f("ngay", "Số ngày Mentor (0 đến 60)", { type: "number", min: "0", max: "60", inputMode: "numeric", placeholder: "0" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-hint", children: "Học 1 kèm 1 không cấp ở đây. Số buổi đã học ghi ở bảng theo dõi của trung tâm." }),
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-hint", children: "Buổi Mentor 1-1, Giáo viên 1-1 không cấp ở đây. Số buổi đã học ghi ở bảng theo dõi của trung tâm." }),
         f("ly", "Lý do (học viên đọc được)", { maxLength: 80, placeholder: "Ví dụ: Đền bù lỗi video ngày 12/1" }),
         /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("button", { className: "qtr-btn pri", children: "Xem tài khoản rồi cấp" }) })
       ] })

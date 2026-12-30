@@ -561,19 +561,13 @@ function KetQua({ M }: P) {
       <div className="mk-note-row flex items-center gap-3 flex-wrap px-3.5 py-3 rounded-14 bg-card border border-line">
         <p className="muted mk-note text-13">
           {chu(
-            "mkScoreNote",
-            "Điểm Nghe và Đọc được quy đổi từ số câu đúng sang thang 10, nên có thể lệch một chút so với bảng quy đổi chính thức. Với phần Viết và Nói, bạn tự chấm theo tiêu chí và bài mẫu bên dưới, hoặc học 1 kèm 1 để có người chấm và chữa.",
+            'mkScoreNote',
+            'Điểm Nghe và Đọc được quy đổi từ số câu đúng sang thang 10, nên có thể lệch một chút so với bảng quy đổi chính thức. Với phần Viết và Nói, bạn tự chấm theo tiêu chí và bài mẫu bên dưới, hoặc học theo buổi với Mentor, Giáo viên để có người chấm và chữa.',
           )}
         </p>
-        <Html
-          h={
-            A.k1ThuO("bai-noi", "VSTEP", A.targetField("VSTEP").val)
-              ? ""
-              : A.k1Nut("cham-chua", A.uiTx("k1ChamBtn"))
-          }
-        />
+        <Html h={A.k1ThuO('bai-noi', 'VSTEP') ? '' : A.k1Nut('cham-chua', A.uiTx('k1ChamBtn'))} />
       </div>
-      <Html h={A.k1ThuO("bai-noi", "VSTEP", A.targetField("VSTEP").val)} />
+      <Html h={A.k1ThuO('bai-noi', 'VSTEP')} />
       <Html h={nhanXetGio(M)} />
       <VaoSoSai
         id={T.id}

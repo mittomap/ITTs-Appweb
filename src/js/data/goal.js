@@ -21,11 +21,10 @@
     whenWeeks: [4, 8, 13, 26],
     hpdOptions: [0.5, 1, 1.5, 2, 3], whenDate: 'Chọn ngày', whenNone: 'Chưa có lịch',
     /* Bán theo tháng (anh chốt 22/12/2026): học viên chọn số tháng, trang gợi ý số tháng đủ cho lộ trình.
-       BẢNG GIÁ (sale chốt, anh duyệt 28/12/2026): mTable = giá 1, 2, 3... tháng; mCombo = giá App kèm Mentor cùng số tháng, 0 = không bán mốc đó. 5 tháng cao hơn 6 tháng, 8 bằng 9 là CỐ Ý, không sửa; app tự mời mốc dài hơn khi không đắt hơn (A.campBetter).
+       BẢNG GIÁ (sale chốt, anh duyệt 28/12/2026): mTable = giá 1, 2, 3... tháng. 5 tháng cao hơn 6 tháng, 8 bằng 9 là CỐ Ý, không sửa; app tự mời mốc dài hơn khi không đắt hơn (A.campBetter).
        Ô nào trong bảng trống thì tính theo giá 1 tháng (mPrice), mỗi tháng thêm giảm thêm mStep %,
        tối đa mMaxOff %. mPrice theo kỳ thi; riêng một đầu ra thì thêm khóa "VSTEP B2". mOn false = quay về Khóa lẻ / Trọn bộ. Kỳ thi chung gói theo bảng của kỳ thi đứng đầu. Ưu đãi theo đợt: A.CAMPS (data/ban.js) */
     mOn: true, mTable: { VSTEP: [149000, 289000, 399000, 532000, 665000, 599000, 699000, 799000, 799000, 888000, 977000, 999000], TOEIC: [179000, 349000, 479000, 639000, 799000, 719000, 839000, 959000, 959000, 1069000, 1179000, 1199000] },
-    mCombo: { VSTEP: [590000, 0, 1490000, 0, 0, 2490000, 0, 0, 3390000, 0, 0, 4290000], TOEIC: [619000, 0, 1560000, 0, 0, 2590000, 0, 0, 3530000, 0, 0, 4460000] },
     mPrice: { VSTEP: 149000, APTIS: 149000, TOEIC: 179000 }, mStep: 4, mMaxOff: 45, mMax: 12, mMarks: '1, 3, 6, 9, 12', mStars: '3, 6, 9, 12' /* mốc giảm sâu, dấu ★ dưới thanh số tháng (bảng của sale; anh 28/12/2026) */, mStart: 1,
     mPacks: 'VSTEP, APTIS' /* các kỳ thi chung một học phí, một thời hạn; TOEIC đang mua riêng */, mName: 'Gói {goi} {thang} tháng', mSub: 'Học được mọi đầu ra trong {thang} tháng',
     /* 3 tốc độ theo biên bản họp 21/12/2026 (anh duyệt áp dụng 23/12). Chặng nào cũng đủ 3 tốc độ (anh 28/12/2026): có khóa altOf thì lấy số của khóa, chưa có thì lấy số tạm paceTam. Khóa nằm trong classes là lớp có giáo viên, bán thêm riêng.
@@ -65,7 +64,7 @@
     askUpPct: 70, /* thanh tư vấn ở trang Khóa học: học xong từ mức % này của mục tiêu đang theo mới hỏi học tiếp lên mức cao hơn */
     advMaxH: 2, advMinWeeks: 4, advRushWeeks: 8, advReview: 8 /* học xong mà còn không quá từng này tuần tới ngày thi thì gói phải dùng được tới ngày thi */, advLongWeeks: 26 /* chưa có ngày thi mà lộ trình dài hơn từng này tuần thì gợi ý rút ngắn */, /* khuyến nghị (hội đồng 23/12/2026): app gợi ý thoải mái tới 2 giờ mỗi ngày, trên mức đó nói rõ là nặng; còn dưới 4 tuần cho một chặng thì khuyên dời ngày thi */
     moRestCut: 3, /* gói tháng thiếu vài ngày so với số tuần lộ trình: được bớt nhiều nhất từng này ngày nghỉ rồi mới gợi ý thêm một tháng (cứ 3 tuần học bớt 1 ngày) */
-    mHpdMax: 4.5, /* giờ/ngày nhiều nhất app còn nêu thành một cách học (cần nhiều hơn thì chỉ khuyên dời ngày thi hoặc học 1-1) */
+    mHpdMax: 4.5, /* giờ/ngày nhiều nhất app còn nêu thành một cách học (cần nhiều hơn thì chỉ khuyên dời ngày thi hoặc học với Giáo viên) */
     mHpdCap: 3, /* giờ/ngày tối đa dùng để tính số tháng gợi ý (không lấy số giờ quá cao học viên nhập) */
     noMock: ['TOEIC'], /* kỳ thi chưa có đề Thi thử trên app: không tính, không hứa phần luyện đề */
     /* Khả năng đạt (A.goalOdds, anh 23/12/2026). SỐ TẠM, chưa có số liệu thật: tam bật thì có nhãn Số tạm, và khi Đang bán thật thì khối không hiện %. Có số thật: sửa base, gain từng gói rồi tắt tam */
@@ -75,7 +74,7 @@
        tips: các dòng trong popup nút chữ i (A.addonTips, web dùng chung), điền {phut} phút mỗi lượt, {han} tháng dùng ngày Mentor; tipT: tên hiện trong popup ở Mua thêm, Thanh toán (nơi có nhiều gói cùng loại).
        gain: điểm % cộng thêm; notFor: các kỳ thi không áp dụng (vd ['TOEIC']); cut: phần giờ tự học giảm (0.05 = 5%). bundlePlan: khi đang chọn Trọn bộ thì nâng lên gói này thay vì mua riêng */
     addons: [
-      /* Mentor theo ngày, tháng: thanh Theo ngày / Theo tháng. Mua cùng gói app thì Mentor theo tháng bằng đúng số tháng của gói app, giá App kèm Mentor (mCombo). Tên, dòng lợi ích, giá lấy từ A.MENTOR_UNITS nên không viết lại ở đây.
+      /* Mentor theo ngày, tháng: thanh Theo ngày / Theo tháng. Mua cùng gói app thì Mentor theo tháng bằng đúng số tháng của gói app. Tên, dòng lợi ích, giá lấy từ A.MENTOR_UNITS nên không viết lại ở đây.
          Cùng grp thì chỉ chọn được một. per: đủ per ngày (tuần, tháng) thì tính trọn gain, cut; {n} = số lượng */
       { id: 'mday', on: true, name: 'Mentor {n} ngày', buy: { unit: 'day', qty: 1 }, per: 5, gain: 3, cut: 0, grp: 'mt',
         tipT: 'Mentor theo ngày', tips: ['Gọi video với Mentor ngay trong app để hỏi chỗ chưa hiểu và chữa bài ngắn.', 'Hôm nào vào phòng mới trừ một ngày, hôm đó bạn gọi mấy lượt cũng được.', 'Dùng trong {han} tháng kể từ ngày mua, khi gói app còn hạn.', 'Hợp khi bạn tự học được, chỉ cần hỏi vài lần.'] },
@@ -104,8 +103,8 @@
       knHpd: 'Học {gio} mỗi ngày', knPace: 'Đổi sang tốc độ {ten}', knBoth: 'Tốc độ {ten}, học {gio} mỗi ngày', knMove: 'Dời ngày thi sang khoảng tháng {thang}', knMoveD: 'Dời ngày thi sang khoảng ngày {ngay}', knHpdP: 'Học {gio} mỗi ngày, tốc độ {ten}', knPlan: 'Chọn gói {thang} tháng',
       knRok: 'Học xong trước ngày thi khoảng {du}', knRtight: 'Học xong sát ngày thi', knRfree: 'Xong sau khoảng {tuan}', knRopen: 'Cần khoảng {tuan}', knRlate: 'Học được khoảng {k}%', knRexam: 'dùng được tới ngày thi', knRhpd: 'học {gio} mỗi ngày', knRpace: 'tốc độ {ten}', knHeavy: 'khá nặng',
       knDk: 'tối thiểu {thang} tháng', knDkNen: 'nên đăng ký {thang} tháng', knDkThem: 'gia hạn tối thiểu {thang} tháng', knDkThemNen: 'nên gia hạn {thang} tháng', knDkHon: 'hơn {thang} tháng', knDkGiu: 'giữ gói {thang} tháng', knDk0: 'không cần gia hạn', knDone: 'Đã đổi.', knUndo: 'Hoàn tác',
-      knTut: 'Vẫn học {co} mỗi ngày và học 1 kèm 1', lopT: 'Lớp trực tuyến có giáo viên', lopS: '{buoi} buổi trong {tuan}, tự học thêm {phut} phút mỗi ngày.', knTutS: 'Giáo viên hướng dẫn và chọn lọc lại chương trình cho phù hợp với bạn.', knTutGia: 'buổi khám trình độ {gia}', knHpdS: 'Đủ để học hết trước ngày thi', knCan: 'Chỉ cần khoảng {gio} mỗi ngày', cotCan: 'Cần mỗi ngày', cotLau: 'Xong sau',
-      knMtTight: 'Thời gian sát, vướng bài nào thì hỏi Mentor cho đỡ kẹt lâu.', knMtLong: 'Lộ trình dài, vướng bài nào thì hỏi Mentor. Vài ngày là đủ.', knMtBtn: 'Thêm {n} ngày Mentor, {gia}', knKem: 'Nếu mỗi tháng bạn chỉ hỏi vài ngày thì app {thang} tháng và {n} ngày Mentor là {gia}.', knKemBtn: 'Chọn cách này',
+      knTut: 'Vẫn học {co} mỗi ngày và học thêm theo buổi với Giáo viên 1-1', lopT: 'Lớp trực tuyến có giáo viên', lopS: '{buoi} buổi trong {tuan}, tự học thêm {phut} phút mỗi ngày.', knTutS: 'Giáo viên hướng dẫn và chọn lọc lại chương trình cho phù hợp với bạn.', knTutGia: '{n} buổi, {gia}', knHpdS: 'Đủ để học hết trước ngày thi', knCan: 'Chỉ cần khoảng {gio} mỗi ngày', cotCan: 'Cần mỗi ngày', cotLau: 'Xong sau',
+      knMtTight: 'Thời gian sát, vướng bài nào thì hỏi Mentor cho đỡ kẹt lâu.', knMtLong: 'Lộ trình dài, vướng bài nào thì hỏi Mentor. Vài ngày là đủ.', knMtBtn: 'Thêm {n} ngày Mentor, {gia}',
       /* Phần đầu kết quả, app và web dùng chung (A.goalHead): {buoi} số buổi, {tong} tổng số giờ, {tu} {den} trình độ, {ten} tốc độ, {co} giờ đang chọn, {tuan} số tuần học, {du} số tuần còn dư, {lop} buổi mỗi tuần của lớp. fit*: nhãn kịp hay không, ở kết quả và trên thẻ tốc độ */
       resBigLeft: 'Còn {bai} bài học{kem}, khoảng {tong} giờ', resBig: '{buoi} bài học{kem}, tối thiểu {tong} giờ', resKem: ', {de} đề thi thử', resBigCls: '{buoi} buổi với giáo viên, khoảng {tong} giờ', resSub: '{kythi} từ {tu} lên {den}', resSubNo: '{kythi} {den}', resPace: ', tốc độ {ten}', resSay: 'Học {co} mỗi ngày thì xong sau khoảng {tuan}.', resSayLeft: 'Học {co} mỗi ngày thì xong phần còn lại sau khoảng {tuan}.', resSayCls: 'Lớp học {lop} buổi mỗi tuần, xong sau {tuan} rồi luyện đề.',
       resDu: 'Bạn còn khoảng {du} để ôn trước ngày thi.', resDu0: 'Bạn học xong sát ngày thi nên gần như không còn thời gian ôn.', paceT: 'So các tốc độ học', paceT1: 'Tốc độ đang học', paceMore: 'Xem tốc độ khác',

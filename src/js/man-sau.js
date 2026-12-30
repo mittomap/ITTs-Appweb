@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu c4bbd0f2781007d5 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu a68ac4a974ae28bc */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -2098,7 +2098,7 @@
       /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_html6.Html, { h: import_app9.A.wrongTabs("l", cid) }),
       SS.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "ws-f", children: [["all", "Mọi bài học"], ...SS.map((S) => [S.id, "Bài " + S.no])].map(([k, t8]) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { className: "ws-chip", "data-mkf": `ses:${k}`, "aria-pressed": f.ses === k, children: t8 }, k)) }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "card pad", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_html6.Html, { h }) }),
-      open >= 3 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_html6.Html, { h: import_app9.A.k1ThuO("cau-sai", ky, import_app9.A.targetField(ky).val) }) : null
+      open >= 3 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_html6.Html, { h: import_app9.A.k1ThuO("cau-sai", ky) }) : null
     ] });
   }
   (0, import_man9.dangKy)("mistakes", (cid0) => {
@@ -8077,20 +8077,10 @@
       )) }),
       tuCham2 ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "mk-note-row flex items-center gap-3 flex-wrap px-3.5 py-3 rounded-14 bg-card border border-line", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "muted mk-note text-13", children: `Phần ${tuCham2} hãy tự đối chiếu với bài mẫu, hoặc học 1 kèm 1 để có người chấm và chữa.` }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
-            import_html25.Html,
-            {
-              h: import_app37.A.k1ThuO("bai-noi", import_app37.A.examOf(T2), import_app37.A.targetField(import_app37.A.examOf(T2)).val) ? "" : import_app37.A.k1Nut("cham-chua", import_app37.A.uiTx("k1ChamBtn"))
-            }
-          )
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "muted mk-note text-13", children: `Phần ${tuCham2} hãy tự đối chiếu với bài mẫu, hoặc học theo buổi với Mentor, Giáo viên để có người chấm và chữa.` }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(import_html25.Html, { h: import_app37.A.k1ThuO("bai-noi", import_app37.A.examOf(T2)) ? "" : import_app37.A.k1Nut("cham-chua", import_app37.A.uiTx("k1ChamBtn")) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
-          import_html25.Html,
-          {
-            h: import_app37.A.k1ThuO("bai-noi", import_app37.A.examOf(T2), import_app37.A.targetField(import_app37.A.examOf(T2)).val)
-          }
-        )
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(import_html25.Html, { h: import_app37.A.k1ThuO("bai-noi", import_app37.A.examOf(T2)) })
       ] }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
         VaoSoSai,
@@ -8604,16 +8594,11 @@
       /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "mk-note-row flex items-center gap-3 flex-wrap px-3.5 py-3 rounded-14 bg-card border border-line", children: [
         /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "muted mk-note text-13", children: (0, import_app38.chu)(
           "mkScoreNote",
-          "Điểm Nghe và Đọc được quy đổi từ số câu đúng sang thang 10, nên có thể lệch một chút so với bảng quy đổi chính thức. Với phần Viết và Nói, bạn tự chấm theo tiêu chí và bài mẫu bên dưới, hoặc học 1 kèm 1 để có người chấm và chữa."
+          "Điểm Nghe và Đọc được quy đổi từ số câu đúng sang thang 10, nên có thể lệch một chút so với bảng quy đổi chính thức. Với phần Viết và Nói, bạn tự chấm theo tiêu chí và bài mẫu bên dưới, hoặc học theo buổi với Mentor, Giáo viên để có người chấm và chữa."
         ) }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-          import_html26.Html,
-          {
-            h: import_app38.A.k1ThuO("bai-noi", "VSTEP", import_app38.A.targetField("VSTEP").val) ? "" : import_app38.A.k1Nut("cham-chua", import_app38.A.uiTx("k1ChamBtn"))
-          }
-        )
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_html26.Html, { h: import_app38.A.k1ThuO("bai-noi", "VSTEP") ? "" : import_app38.A.k1Nut("cham-chua", import_app38.A.uiTx("k1ChamBtn")) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_html26.Html, { h: import_app38.A.k1ThuO("bai-noi", "VSTEP", import_app38.A.targetField("VSTEP").val) }),
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_html26.Html, { h: import_app38.A.k1ThuO("bai-noi", "VSTEP") }),
       /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_html26.Html, { h: nhanXetGio(M) }),
       /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
         VaoSoSai,

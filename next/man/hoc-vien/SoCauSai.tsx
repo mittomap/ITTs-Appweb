@@ -69,7 +69,7 @@ function SoCauSai({ cid }: { cid: string }) {
       <div className="card pad">
         <Html h={h} />
       </div>
-      {open >= 3 ? <Html h={A.k1ThuO('cau-sai', ky, A.targetField(ky).val)} /> : null}
+      {open >= 3 ? <Html h={A.k1ThuO('cau-sai', ky)} /> : null}
     </div>
   );
 }
