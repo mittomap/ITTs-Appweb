@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 30/12/2026
 
+- [app][web] **Hàng số bài, bậc chặng bỏ hình bé, phần học xong tô xanh** (Team academic yêu cầu) ở Khóa học, trang khóa, Trang chủ, Tiến độ; mỗi tốc độ ghi số giờ tối thiểu mỗi ngày (1 / 1,5 / 2 giờ, số tạm chờ chốt), Tư vấn dùng cùng số. Bản thiết kế lại trang Khóa học đã bỏ, trang giữ như cũ. Dọn 5.208 mã chữ hỏng trong `chu-cu.js`. docs/02 mục Đường bài học.
 - [app] **Mentor theo tháng cũng phải đang có app** (Team academic chốt): trước đây gói tháng vẫn vào phòng được khi app hết hạn. docs/luong/hoi-mentor.md.
 - [app] **Hàng chờ Hỏi Mentor chuyển sang TypeScript** (Team academic yêu cầu): `mentorq.js`, `views/mentor.js` và phần Mentor của `admin.js` thành 24 file nhỏ ở `next/man/mentor/`, máy tự gói ra file nạp như cũ; cách dùng không đổi. docs/luong/hoi-mentor.md mục Mã hàng chờ.
 - [app] **Máy chủ tự kiểm gói Mentor** khi đã bật Đang bán thật, cả bản Google Sheet và bản Next.js; database lên phiên bản 19. docs/luong/hoi-mentor.md.

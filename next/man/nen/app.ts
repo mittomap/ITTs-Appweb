@@ -127,6 +127,7 @@ export type TraLoiTuVan = {
   pace?: string;
   pAsk?: string;
   paceFor?: string;
+  hpdUp?: number;
   focus?: string;
   picks?: string[] | null;
   plan?: string | null;

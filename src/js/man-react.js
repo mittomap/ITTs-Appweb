@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu ea4957f4645383d0 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu ae30ffa32f7491df */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -1193,10 +1193,7 @@
     const N = Math.max(tong || 0, S.length), M = 5, n = N + 1;
     const o = (i, hien) => {
       const s = S[i], nay = !!(s && cur && s.id === cur.id), xong = laXong(s), tt = A.rdTen(s, i, nay);
-      const ruot = nay ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(import_jsx_runtime8.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Be, { mood: "hi", s: 60 }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("b", { children: s.no })
-      ] }) : xong ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Icon, { ve: "check", s: 20 }) : s ? s.no : i + 1;
+      const ruot = nay ? s.no : xong ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Icon, { ve: "check", s: 20 }) : s ? s.no : i + 1;
       return [
         `rd-n${xong ? " on" : ""}${nay ? " cur" : ""}${s ? "" : " soon"}${hien && s && s.id === tro ? " sel" : ""}`,
         s ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("a", { href: link(s), "aria-label": tt, "data-rds": s.id, "aria-current": nay ? "step" : void 0, children: ruot }) : /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { "data-rdt": tt, children: ruot })
@@ -1286,16 +1283,13 @@
     });
     if (N > 40)
       return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "hz-st [container-type:inline-size] w-full max-w-[700px] flex flex-col gap-2", role: "img", "aria-label": chu2, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "bar", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("i", { style: { width: Math.round(d / N * 100) + "%" } }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "bar", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("i", { className: "bg-grn", style: { width: Math.round(d / N * 100) + "%" } }) }),
         duoi
       ] });
     return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "hz-st [container-type:inline-size] w-full max-w-[700px] flex flex-col gap-2", children: [
       /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("ol", { className: "rs", style: kieu2({ "--w": luoi(W), "--w2": luoi(W2) }), "aria-label": chu2, ref: ol, children: [...Array(n)].map((_, i) => {
         const s = S[i], nay = i === ci, tt = i === N ? "" : A.rdTen(s, i, nay);
-        const ruot = nay ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(import_jsx_runtime8.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Be, { mood: "hi", s: 28 }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("b", { children: s.no })
-        ] }) : null;
+        const ruot = nay ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("b", { children: s.no }) : null;
         return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ODuong, { cls: `rs-n${laXong(s) ? " on" : ""}${nay ? " cur" : ""}${i === N ? " dich" : ""}`, a: cho(i, W, n), b: cho(i, W2, n), children: i === N ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Icon, { ve: "flag", s: 12 }) }) : s && !khoa ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("a", { href: A.url.lesson(s.id), tabIndex: i === Math.max(0, ci) ? 0 : -1, "aria-label": tt, "data-rds": s.id, "aria-current": nay ? "step" : void 0, children: ruot }) : /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { "data-rds": s ? s.id : void 0, "data-rdt": s ? void 0 : tt, children: ruot }) }, i);
       }) }),
       duoi
@@ -1316,7 +1310,7 @@
       }))
     );
   }
-  function BacThang({ L: L3, dang, mood = "happy", bam }) {
+  function BacThang({ L: L3, dang, bam }) {
     return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("ol", { className: "hz-stair [list-style:none] m-0 p-0 grid grid-cols-[repeat(var(--n),minmax(0,104px))] [align-items:end] gap-2.5 min-w-[calc(var(--n)*96px)] max-759:w-full max-759:min-w-0 max-759:grid-cols-[repeat(var(--n),minmax(0,1fr))] max-759:gap-1.5 [&_li]:flex [&_li]:flex-col [&_li]:items-center max-759:[&_li]:items-stretch" + (L3.length < 3 ? " mot" : ""), style: kieu2({ "--n": L3.length }), children: L3.map((x, i) => {
       const cuoi = i === L3.length - 1, ten = x.k || x.t, k = ten.lastIndexOf(" → ") + 3, tip = x.c ? A.courseDoneTx(x.c) : "";
       const ruot = /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(import_jsx_runtime8.Fragment, { children: [
@@ -1326,11 +1320,8 @@
           ten.slice(k > 2 ? k : 0)
         ] })
       ] });
-      return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("li", { style: { "--i": i }, className: (i === dang ? "cur" : "") + (cuoi ? " dich" : "") + (x.p >= 100 ? " on" : ""), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "hz-sb", children: [
-          cuoi ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Icon, { ve: "flag", s: 26 }) : null,
-          i === dang ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Be, { mood, s: 120 }) : null
-        ] }),
+      return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("li", { style: { "--i": i }, className: (i === dang + 1 && !!x.c ? "cur" : "") + (cuoi ? " dich" : "") + (x.p >= 100 ? " on" : ""), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "hz-sb", children: cuoi ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Icon, { ve: "flag", s: 26 }) : null }),
         x.c ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
           "a",
           {
@@ -1580,7 +1571,7 @@
               ] }) : hoi ? null : tenDich,
               ten: het ? t2("hzExpired") : nx && !hoi ? `${t2("hzLesson", { n: nx.no })} · ${nx.title}` : xong ? t2("hzGoalDone", { muc: dich }) : cur.S.length && !hoi ? t2(A.upcomingOf(cur.c.id).length ? "hzOpenDone" : "hzAllDone") : tenDich,
               phu: het ? `${A.courseDoneTx(cur.c)}. ${t2("hzExpiredS")}` : hoi ? null : `${thay(chu("ownStage", "Chặng {chang}"), { chang: A.changTen(cur.c) })} · ${A.courseDoneTx(cur.c)}`,
-              hinh: bac ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(BacThang, { L: bac, dang: xong ? LG.length : iC, mood: het ? "think" : xong ? "cheer" : "happy" }) : null,
+              hinh: bac ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(BacThang, { L: bac, dang: xong ? LG.length : iC }) : null,
               rong: hoi ? null : /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
                 DuongTo,
                 {
@@ -2092,6 +2083,7 @@
         })
       ] }),
       gon2 ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", className: "b-link [border:0] px-0 py-2.5 min-h-11 [font-family:inherit] cursor-pointer underline [text-underline-offset:3px]", "data-gpmore": "", onClick: () => datMo(true), children: X2.paceMore }) : R.dangSp ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "gl-hint", children: X2.doiNhip }) : null,
+      !hoi && tl.hpdUp && tl.hpdUp === +R.hpd && tl.pace === R.pace ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "gl-hint", role: "status", children: dien(X2.paceUp, { toithieu: A.goalHm(tl.hpdUp) }) }) : null,
       hoi ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "gl-alt flex flex-wrap gap-3 items-center mt-4.5 px-3.5 py-3 rounded-14 bg-soft2 text-14 gl-pask", role: "group", "aria-label": X2.paceAskT || "", children: [
         /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("p", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { children: X2.paceAskT || "Bạn đã có điểm đủ mức này chưa?" }),

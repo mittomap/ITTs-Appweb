@@ -19,7 +19,7 @@
     },
     /* Nút mốc (anh chọn 23/12/2026, thay thanh kéo: ACA soạn 3 chương trình cố định, lịch của học viên chỉ để chọn 1 trong 3). whenWeeks: số tuần tới ngày thi, thêm Chọn ngày và Chưa có lịch; hpdOptions: số giờ mỗi ngày. App, màn khách, web dùng chung */
     whenWeeks: [4, 8, 13, 26],
-    hpdOptions: [0.5, 1, 1.5, 2, 3], whenDate: 'Chọn ngày', whenNone: 'Chưa có lịch',
+    hpdOptions: [0.5, 1, 1.5, 2, 2.5, 3], whenDate: 'Chọn ngày', whenNone: 'Chưa có lịch',
     /* Bán theo tháng (anh chốt 22/12/2026): học viên chọn số tháng, trang gợi ý số tháng đủ cho lộ trình.
        BẢNG GIÁ (sale chốt, anh duyệt 28/12/2026): mTable = giá 1, 2, 3... tháng; mCombo = giá App kèm Mentor cùng số tháng, 0 = không bán mốc đó. 5 tháng cao hơn 6 tháng, 8 bằng 9 là CỐ Ý, không sửa; app tự mời mốc dài hơn khi không đắt hơn (A.campBetter).
        Ô nào trong bảng trống thì tính theo giá 1 tháng (mPrice), mỗi tháng thêm giảm thêm mStep %,
@@ -36,6 +36,8 @@
     paceTam: { fast: 67, rush: 44 },
     /* Mỗi tốc độ hợp với nhu cầu nào (anh 23/12/2026). MỘT nguồn: thẻ chọn, hộp chương trình, màn kết quả, trợ lý bé, web đều đọc ở đây (A.paceWhy). Khóa có ô why riêng thì dùng câu của khóa, để câu nói đúng bài học đang có */
     paceWhy: { mid: 'Học chắc từ gốc, đủ lý thuyết và luyện tập', fast: 'Vừa ôn kiến thức, vừa luyện đề', rush: 'Sắp thi, tập trung luyện đề và mẹo làm bài' },
+    /* Mỗi ngày phải học ít nhất mấy giờ ở từng tốc độ (anh 30/12/2026: các tốc độ khác nhau ở chỗ này). SỐ TẠM Claude chọn, sửa ở admin. Dùng ở ô tốc độ trang khóa (A.phutItNhat), tư vấn app và web (goal-calc.js) */
+    paceMinH: { mid: 1, fast: 1.5, rush: 2 },
     paceNeed: { 'vstep-b2ct': 'điểm VSTEP hoặc thi thử từ 5.0, không kỹ năng nào dưới 4.0' },
     focusOptions: [['app', 'Tự học trên app', 'Bạn tự học theo lộ trình, chi phí thấp nhất'], ['addon', 'Học trên app, có Mentor kèm', 'Vướng bài thì vào phòng hỏi, cùng thời hạn với app']],
     /* Thang trình độ hiện tại của từng kỳ thi, từ thấp lên cao: [mã, tên]. Mã khớp trường target của khóa.
@@ -104,7 +106,7 @@
       knHpd: 'Học {gio} mỗi ngày', knPace: 'Đổi sang tốc độ {ten}', knBoth: 'Tốc độ {ten}, học {gio} mỗi ngày', knMove: 'Dời ngày thi sang khoảng tháng {thang}', knMoveD: 'Dời ngày thi sang khoảng ngày {ngay}', knHpdP: 'Học {gio} mỗi ngày, tốc độ {ten}', knPlan: 'Chọn gói {thang} tháng',
       knRok: 'Học xong trước ngày thi khoảng {du}', knRtight: 'Học xong sát ngày thi', knRfree: 'Xong sau khoảng {tuan}', knRopen: 'Cần khoảng {tuan}', knRlate: 'Học được khoảng {k}%', knRexam: 'dùng được tới ngày thi', knRhpd: 'học {gio} mỗi ngày', knRpace: 'tốc độ {ten}', knHeavy: 'khá nặng',
       knDk: 'tối thiểu {thang} tháng', knDkNen: 'nên đăng ký {thang} tháng', knDkThem: 'gia hạn tối thiểu {thang} tháng', knDkThemNen: 'nên gia hạn {thang} tháng', knDkHon: 'hơn {thang} tháng', knDkGiu: 'giữ gói {thang} tháng', knDk0: 'không cần gia hạn', knDone: 'Đã đổi.', knUndo: 'Hoàn tác',
-      knTut: 'Vẫn học {co} mỗi ngày và học 1 kèm 1', lopT: 'Lớp trực tuyến có giáo viên', lopS: '{buoi} buổi trong {tuan}, tự học thêm {phut} phút mỗi ngày.', knTutS: 'Giáo viên hướng dẫn và chọn lọc lại chương trình cho phù hợp với bạn.', knTutGia: 'buổi khám trình độ {gia}', knHpdS: 'Đủ để học hết trước ngày thi', knCan: 'Chỉ cần khoảng {gio} mỗi ngày', cotCan: 'Cần mỗi ngày', cotLau: 'Xong sau',
+      knTut: 'Vẫn học {co} mỗi ngày và học 1 kèm 1', lopT: 'Lớp trực tuyến có giáo viên', lopS: '{buoi} buổi trong {tuan}, tự học thêm {phut} phút mỗi ngày.', knTutS: 'Giáo viên hướng dẫn và chọn lọc lại chương trình cho phù hợp với bạn.', knTutGia: 'buổi khám trình độ {gia}', knHpdS: 'Đủ để học hết trước ngày thi', knMin: 'Tốc độ này nên học ít nhất {toithieu} mỗi ngày.', paceUp: 'Tốc độ này cần học ít nhất {toithieu} mỗi ngày nên app đã đổi số giờ học của bạn.', knCan: 'Chỉ cần khoảng {gio} mỗi ngày', cotCan: 'Ít nhất mỗi ngày', cotLau: 'Xong sau',
       knMtTight: 'Thời gian sát, vướng bài nào thì hỏi Mentor cho đỡ kẹt lâu.', knMtLong: 'Lộ trình dài, vướng bài nào thì hỏi Mentor. Vài ngày là đủ.', knMtBtn: 'Thêm {n} ngày Mentor, {gia}', knKem: 'Nếu mỗi tháng bạn chỉ hỏi vài ngày thì app {thang} tháng và {n} ngày Mentor là {gia}.', knKemBtn: 'Chọn cách này',
       /* Phần đầu kết quả, app và web dùng chung (A.goalHead): {buoi} số buổi, {tong} tổng số giờ, {tu} {den} trình độ, {ten} tốc độ, {co} giờ đang chọn, {tuan} số tuần học, {du} số tuần còn dư, {lop} buổi mỗi tuần của lớp. fit*: nhãn kịp hay không, ở kết quả và trên thẻ tốc độ */
       resBigLeft: 'Còn {bai} bài học{kem}, khoảng {tong} giờ', resBig: '{buoi} bài học{kem}, tối thiểu {tong} giờ', resKem: ', {de} đề thi thử', resBigCls: '{buoi} buổi với giáo viên, khoảng {tong} giờ', resSub: '{kythi} từ {tu} lên {den}', resSubNo: '{kythi} {den}', resPace: ', tốc độ {ten}', resSay: 'Học {co} mỗi ngày thì xong sau khoảng {tuan}.', resSayLeft: 'Học {co} mỗi ngày thì xong phần còn lại sau khoảng {tuan}.', resSayCls: 'Lớp học {lop} buổi mỗi tuần, xong sau {tuan} rồi luyện đề.',
@@ -114,7 +116,7 @@
       paceNeedLine: 'Cần {dauvao}', paceAskT: 'Bạn đã có điểm thi thật hoặc thi thử đủ mức này chưa?', paceAsk: 'App cần hỏi vì bài kiểm tra ngắn chưa đo được Nghe, Nói, Viết.', paceYes: 'Mình đủ điểm', paceNo: 'Chưa có điểm, học {thuong}', paceSugBtn: 'Xem tốc độ {ten}', paceName: 'Tốc độ {ten}',
       /* Khuyến nghị tốc độ và câu chưa kịp (A.goalSay, dùng chung app và web): {co} giờ đang chọn, {toithieu} giờ ít nhất, {con} còn lại, {tuan} cần học, {thang} tháng nên thi, {max} mức giờ cao nhất, {tong} tổng số giờ */
       advTag: 'App gợi ý', advSug: 'App gợi ý bạn học tốc độ {ten}.', advFree: 'Bạn chưa có ngày thi nên cứ học chắc từ gốc.', advOk: 'Bạn đủ thời gian học hết chương trình {nhip} trước ngày thi.',
-      advTight: 'Bạn vừa kịp học hết chương trình {nhip}, nên học đều và hạn chế nghỉ.', advFaster: 'Với {co} mỗi ngày, bạn không kịp học hết chương trình {thuong}.', advMore: 'Bạn cần học ít nhất {toithieu} mỗi ngày để học hết trước ngày thi.', advNeed: 'Tốc độ {nhip} cần đủ điểm đầu vào.', advNeedElse: 'Chưa đủ điểm đầu vào thì bạn học {thuong}, ít nhất {toithieu} mỗi ngày.',
+      advTight: 'Bạn vừa kịp học hết chương trình {nhip}, nên học đều và hạn chế nghỉ.', advFaster: 'Với {co} mỗi ngày, bạn không kịp học hết chương trình {thuong}.', advMin: 'Tốc độ {nhip} cần học ít nhất {toithieu} mỗi ngày.', advMore: 'Bạn cần học ít nhất {toithieu} mỗi ngày để học hết trước ngày thi.', advNeed: 'Tốc độ {nhip} cần đủ điểm đầu vào.', advNeedElse: 'Chưa đủ điểm đầu vào thì bạn học {thuong}, ít nhất {toithieu} mỗi ngày.',
       advOr: 'Hoặc bạn tự học {thuong}, ít nhất {toithieu} mỗi ngày.', advHeavy: 'Mức này khá nặng nếu bạn còn đi học, đi làm. Nếu dời được, bạn nên thi từ khoảng tháng {thang}.',
       advShort: 'Còn {con} thì khó lên kịp {dau}. Nếu dời được, bạn nên thi từ khoảng tháng {thang}. Không dời được thì bạn hỏi tư vấn viên nên ôn phần nào trước.',
       advNone: 'Còn {con} thì học {max} mỗi ngày cũng chưa hết chương trình. Nếu dời được, bạn nên thi từ khoảng tháng {thang}. Không dời được thì bạn hỏi tư vấn viên nên ôn phần nào trước.',
