@@ -54,7 +54,7 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | `pace.js`, `timing.js`, `examclock.js` | Đo nhịp học, nhận xét thời gian, đồng hồ thi chống gian lận |
 | `sessionsload.js` | Tải sau các gói `dist/hoc`, `sau`, `de`, `bai-<khóa>` (docs/03 mục 3) |
 
-Trang khóa (mọi chặng của một kỳ thi, dưới mỗi chặng 3 ô tốc độ `A.tocDoCua`, `A.oTocDo`): React `next/man/khoa-hoc/MotKhoa.tsx`, phần tính `views/khoa.js`; các chặng khác trong cột bài của màn học: `stgRow` (`views/lesson.js`). Kiểm: `scripts/khoa-test.js`.
+Trang khóa (mọi chặng của một kỳ thi, dưới mỗi chặng 3 ô tốc độ `A.tocDoCua`, `A.oTocDo`): React `next/man/khoa-hoc/MotKhoa.tsx`, phần tính `views/khoa.js`; các chặng khác trong cột bài của màn học: `stgRow` (`views/lesson.js`). Kiểm: `scripts/khoa-test.js`. Ô đang mở nền hồng nhạt chữ đỏ (cùng kiểu đang chọn ở hộp Đổi chặng), ô đang học có chấm cam (nền trắng khi không mở). Cấp tốc không nằm trong `A.PATHS`: tài khoản demo, quản trị có quyền nhờ `applyOwned` (`views/checkout.js`); thêm chương trình tốc độ mới thì chạy `scripts/doi-chang-test.js`.
 
 Kỳ thi, khóa của một đề: `A.examOf`, `A.courseOfT` (`data/courses.js`). Bài học của khóa: `A.sessionsOf`, `A.findSession`, `A.courseHasLessons` (`data/vstep.js`). Quyền mở bài học: `A.courseAccess`, `A.sessionOpen`; kỳ thi được thấy: `A.myExams`, `A.startExam` (`views/pages.js`). Dạng trang trong bài học vẽ theo `q.kind` ở `views/lesson.js`.
 
@@ -66,7 +66,7 @@ Kỳ thi, khóa của một đề: `A.examOf`, `A.courseOfT` (`data/courses.js`)
 | Nội dung bài học khóa phụ `A.COURSE_SESSIONS[<mã>]` (tải sau ở bản đóng gói) | `sessions-vstep-{a2,a2ft,a2ct,b1,b1ct,b2,b2ft,b2ct}.js`, `sessions-aptis-{a2,a2ft,a2ct,b1,b1ft,b1ct,b2,b2ft,b2ct}.js`. `vstep-{a2,b1,b2}` là 36 bài tự soạn (Bình thường, mã `-tc-`, tên bài ở `syllabus-vstep.js`), `vstep-{a2,b1,b2}ft` là 24, 27, 30 bài OLMS (Nhanh), `vstep-{a2,b1,b2}ct` là 12, 12, 15 bài trung tâm tự soạn (Cấp tốc). `aptis-{a2,b1,b2}` là 36 bài tự soạn (Bình thường), `aptis-{a2,b1,b2}ft` là 24 bài OLMS (Nhanh), `aptis-{a2,b1,b2}ct` là 12 bài tự học (Cấp tốc), docs/06. `vstep-ld` (Luyện đề) đã bỏ 17/12, `content.js` (`GONE`) tự lọc khỏi nháp cũ |
 | Đề luyện `A.PRACTICE` | VSTEP, APTIS: `src/js/de-luyen.js` tách từ đề thi thử OLMS lúc app chạy (docs/02 mục 3). TOEIC: `practice-mix.js` |
 | Đề thi thử `A.MOCKS` | `mock-olms-vstep.js`, `mock-olms-aptis.js` (sinh ra bởi `scripts/olms/de.js`, không sửa tay), `mock-toeic.js`. APTIS Core và Đọc Part 4 ghép từ `scripts/olms/aptis-bo-sung.json` qua `bo-sung.js` (nguồn Word trên Drive, đọc bằng `doc-drive-aptis.py`; docs/06). File nghe, ảnh ghi `~/<tên>`, địa chỉ gốc ở `UI_TEXT.deGoc`, đọc qua `A.tep` |
-| Nhãn OLMS / Demo cạnh chặng, bài, đề | `src/js/nguon.js`, danh sách `src/js/data/nguon.js` (máy ghi, không sửa tay), kèm tên bài chép vào A.SYLLABUS cho hộp chương trình, web; docs/06 |
+| Danh sách bài giống OLMS và tên bài theo OLMS (app không hiện nhãn OLMS, Demo từ 30/12/2026) | `src/js/data/nguon.js` (máy ghi, không sửa tay): tên bài chép vào A.SYLLABUS cho hộp chương trình, web; kiểm `scripts/nguon-test.js`; docs/06 |
 | Bài nghe chép `A.CHEP` | `chep.js` (máy ghi từ OLMS: `scripts/olms/kho.js`) |
 | File nghe Aptis tốc độ Bình thường (trung tâm tự tạo bằng Voice1) | `assets/aptis/<chặng>/bai-NN-<phần>-<câu>.mp3`, mono 64 kbps; gắn vào `audio` (bộ thẻ, lời thoại, bài đọc) hoặc `sampleAudio` (câu nói: nút Nghe bài mẫu hiện sau khi nói xong, `PhanHoi.tsx`) |
 | Ảnh, file nghe của OLMS | `assets/olms/`, sổ `scripts/olms/tep.json` (máy tải và nén: `scripts/olms/tep.js`, docs/06) |

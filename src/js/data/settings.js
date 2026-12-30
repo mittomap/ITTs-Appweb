@@ -14,7 +14,6 @@
     /* Tên học viên mẫu (anh 17/12/2026: "random theo mỗi máy"): mỗi trình duyệt bốc ngẫu nhiên một tên trong danh sách và giữ cố định trên máy đó (src/js/demo.js A.demoWho), để thử hàng chờ Mentor từ nhiều máy thấy nhiều học viên khác nhau. Bỏ khi chạy thật: docs/04 */
     demoNames: 'Nguyễn Minh Anh, Trần Gia Huy, Lê Thảo Vy, Phạm Quốc Bảo, Võ Ngọc Hân, Đặng Khánh Linh, Hoàng Đức Minh, Bùi Thu Trang, Ngô Tuấn Kiệt, Đỗ Bảo Ngọc, Huỳnh Anh Thư, Phan Nhật Nam',
     selling: false, /* Đang bán thật (admin › Tổng quan › Sẵn sàng mở bán, đọc bằng A.selling()): bỏ nút điền mẫu, tài khoản mẫu, mã giảm 100% */
-    nguonOn: true, /* Nhãn OLMS / Demo cạnh chặng, bài, đề (src/js/nguon.js) để đội mình kiểm nội dung; admin › Sẵn sàng mở bán. Bật Đang bán thật thì nhãn tự ẩn */
     googleOn: false, /* Cho Google hiện app (admin › Tổng quan › Sẵn sàng mở bán). Khác true thì mọi trang có noindex: chặn tới lúc mở bán vì đang giá tạm (23/12/2026). Bản Next đọc bản vừa xuất bản (next/lib/may-chu/google.ts), không cần build lại; bản GitHub Pages luôn chặn */
     /* Trang app được lên Google khi googleOn bật: [tiêu đề, mô tả], sửa ở admin › Sẵn sàng mở bán. CHỈ trang khách mở được, không cần đăng nhập, và KHÔNG trùng ý với web giới thiệu (anh 28/12/2026):
        web giữ từ khóa mua khóa (luyện thi, khóa học, học phí, lộ trình, kiểm tra trình độ), nên Trang chủ khách của app (cũng mời Luyện thi, Tư vấn lộ trình) không lên Google; app giữ từ khóa làm ngay (đề luyện, thi thử, học thử, công cụ luyện). Trang không có ở đây, hoặc để trống tiêu đề, luôn noindex. docs/luong/lien-ket-web.md */
@@ -968,7 +967,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     inBundle: 'Đã gồm trong Trọn bộ',
     bundleInc: 'Gồm các khóa:',
     mkScoreNote: 'Điểm Nghe, Đọc có thể lệch đôi chút so với bảng chính thức. Viết và Nói, bạn tự chấm theo bài mẫu, hoặc học 1 kèm 1 để có người chấm và chữa.',
-    limMtName: 'Mentor theo ngày', limMtUsed: 'Đã dùng {n}/{tong} ngày', limMtNone: 'Chưa mua', limMtNoneSub: 'Gọi video với Mentor, mua theo ngày', ngOlms: 'OLMS', ngDemo: 'Demo', giaTam: 'Giá tạm',
+    limMtName: 'Mentor theo ngày', limMtUsed: 'Đã dùng {n}/{tong} ngày', limMtNone: 'Chưa mua', limMtNoneSub: 'Gọi video với Mentor, mua theo ngày', giaTam: 'Giá tạm',
     /* Mentor theo ngày, tháng, kèm gói app (28/12/2026); mốc tháng không đắt hơn; chiến dịch ưu đãi (ban.js, 23/12/2026) */
     moStar: 'Mốc giảm sâu', mtHow: 'Cách mua Mentor', k1ChamBtn: 'Xem gói Chấm chữa bài', mtDay: 'Theo ngày', mtDayU: 'ngày', mtWeek: 'Theo tuần', mtWeekU: 'tuần', mtMonth: 'Theo tháng', mtMix: 'Theo tuần, tháng', mtMonthU: 'tháng', mtQty: 'Số {dv} hỏi Mentor', mtLeft: 'Bạn đang còn {n} ngày Mentor.',
     mtKemSub: 'Cùng thời hạn với gói app. Ngày nào cũng gọi video hỏi bài được.', mtKemDoi: 'Gói app đổi sang {thang} tháng.', mtKemMoc: 'App kèm Mentor có các mốc {ds} tháng.', mtCap: 'Gói app của bạn còn đủ cho {n} tháng Mentor. Muốn dài hơn thì bạn gia hạn app trước.', mtCap0: 'Gói app của bạn còn dưới một tháng nên chỉ mua được Mentor theo ngày. Gia hạn app rồi thì mua được theo tháng.',

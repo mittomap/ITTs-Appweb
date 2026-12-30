@@ -93,7 +93,7 @@ Ba bé Cam, Đào, Dâu giảng thay cho video kênh khác. Miệng khớp tiế
 
 ## Đề thi thử (`mock-toeic-1`)
 
-> Từ 28/12/2026 đề TOEIC ở Luyện tập, Thi thử **tạm khóa**, nhãn Demo (anh: "khóa tạm"). Mở lại: admin › Quy tắc học, ô `deTam`, bỏ chữ TOEIC.
+> Từ 28/12/2026 đề TOEIC ở Luyện tập, Thi thử **tạm khóa** (anh: "khóa tạm"). Mở lại: admin › Quy tắc học, ô `deTam`, bỏ chữ TOEIC.
 
 - Đủ 7 phần, 200 câu (6, 25, 39, 30, 30, 16, 54), Nghe 45 phút, Đọc 75 phút; phần Đọc đánh số từ 101 (`secs[].start`). The Tutors tự soạn, không lấy câu có bản quyền. Part 3, 4 dài 102 đến 129 từ một đoạn, giải thích có dẫn câu gốc và nói rõ vì sao đáp án dễ nhầm lại sai. Đổi lời thoại thì thu lại đoạn đó: `python3 scripts/be-giang/de-nghe.py p3-12`.
 - Mỗi đoạn nghe một lần. Nghe xong tự chờ (5 giây mỗi câu Part 1, 2; 8 giây mỗi câu ở bộ nghe nhiều câu) rồi phát đoạn kế, qua phần sau luôn; có Phát ngay, Tạm dừng, tắt được. File hỏng thì trả lại lượt nghe. Tải lại trang giữa lúc nghe thì bấm nghe tiếp từ chỗ dừng, không mất lượt (`D.cut` trong `mock-a2.js`, dùng cả cho đề APTIS có file nghe).
