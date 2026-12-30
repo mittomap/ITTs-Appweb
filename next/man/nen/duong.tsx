@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { A, type Bai, type KhoaHoc } from './app';
-import { Icon, kieu } from './chung';
+import { Icon, kieu, LogoDich } from './chung';
 import { useDuLieu } from './man';
 
 /* Đường bài học dùng chung: DuongTo (thẻ mục tiêu ở Khóa học), DuongNho (Trang chủ, trang khóa, Tiến độ), BacThang (bậc thang tới đầu ra).
@@ -96,7 +96,7 @@ export function DuongTo({
     'rd-n end',
     <span key="d">
       <b>
-        <Icon ve="flag" s={20} />
+        <LogoDich s={20} nen />
         {' ' + dich}
       </b>
       {duoiDich ? <small>{duoiDich}</small> : null}
@@ -238,7 +238,7 @@ export function DuongNho({ c, cur, chu, anChu, khoa }: { c: KhoaHoc; cur?: Bai |
             <ODuong key={i} cls={`rs-n${laXong(s) ? ' on' : ''}${nay ? ' cur' : ''}${i === N ? ' dich' : ''}`} a={cho(i, W, n)} b={cho(i, W2, n)}>
               {i === N ? (
                 <span aria-hidden="true">
-                  <Icon ve="flag" s={12} />
+                  <LogoDich s={18} />
                 </span>
               ) : s && !khoa ? (
                 <a href={A.url.lesson(s.id)} tabIndex={i === Math.max(0, ci) ? 0 : -1} aria-label={tt} data-rds={s.id} aria-current={nay ? 'step' : undefined}>
@@ -298,7 +298,7 @@ export function BacThang({ L, dang, bam }: { L: Bac[]; dang: number; bam?: (c: K
         return (
           <li key={i} style={{ '--i': i } as CSSProperties} className={(i === dang + 1 && !!x.c ? 'cur' : '') + (cuoi ? ' dich' : '') + (x.p >= 100 ? ' on' : '')}>
             <span className="hz-sb">
-              {cuoi ? <Icon ve="flag" s={26} /> : null}
+              {cuoi ? <LogoDich s={26} /> : null}
             </span>
             {x.c ? (
               <a

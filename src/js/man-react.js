@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu ed67011e07273e0e */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 33739fe73d647a1e */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -180,6 +180,7 @@
     Icon: () => Icon,
     KetQuaCau: () => KetQuaCau,
     LocDoKho: () => LocDoKho,
+    LogoDich: () => LogoDich,
     LoiBe: () => LoiBe,
     MoDau: () => MoDau,
     TenBe: () => TenBe,
@@ -566,6 +567,9 @@
       }
     );
   }
+  function LogoDich({ s, nen }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("img", { src: "assets/favicon.png", width: s, height: s, alt: "", className: "block flex-none" + (nen ? " rounded-full bg-white p-px" : "") });
+  }
 
   // man/nen/Khung.tsx
   var import_jsx_runtime5 = __toESM(require_jsx_runtime());
@@ -930,7 +934,7 @@
             ds.push({
               to: true,
               cls: "dich",
-              o: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { "data-rdh": `<small>${e(t("ndDich"))}</small><b>${e(L.dayDu(q.exam))}</b>`, role: "img", "aria-label": t("ndDich") + " " + L.dayDu(q.exam), children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Icon, { ve: "flag", s: 18 }) }),
+              o: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { "data-rdh": `<small>${e(t("ndDich"))}</small><b>${e(L.dayDu(q.exam))}</b>`, role: "img", "aria-label": t("ndDich") + " " + L.dayDu(q.exam), children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(LogoDich, { s: 24 }) }),
               nhan: t("ndDichN"),
               uu: 3
             });
@@ -951,7 +955,7 @@
             ] }),
             hien ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Duong, { ds, W, mau, ten }) : null,
             cuoi && !hien ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { className: "nd-cuoi flex items-center gap-2 mt-4 mb-0 text-15 font-bold", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Icon, { ve: "flag", s: 18 }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(LogoDich, { s: 24 }),
               t("ndDich") + " " + L.dayDu(q.exam)
             ] }) : null,
             thieu
@@ -1415,7 +1419,7 @@
       "rd-n end",
       /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("b", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Icon, { ve: "flag", s: 20 }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(LogoDich, { s: 20, nen: true }),
           " " + dich
         ] }),
         duoiDich ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("small", { children: duoiDich }) : null
@@ -1502,7 +1506,7 @@
       /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("ol", { className: "rs", style: kieu2({ "--w": luoi(W), "--w2": luoi(W2) }), "aria-label": chu2, ref: ol, children: [...Array(n)].map((_, i) => {
         const s = S[i], nay = i === ci, tt = i === N ? "" : A.rdTen(s, i, nay);
         const ruot = nay ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: s.no }) : null;
-        return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(ODuong, { cls: `rs-n${laXong(s) ? " on" : ""}${nay ? " cur" : ""}${i === N ? " dich" : ""}`, a: cho(i, W, n), b: cho(i, W2, n), children: i === N ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Icon, { ve: "flag", s: 12 }) }) : s && !khoa ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("a", { href: A.url.lesson(s.id), tabIndex: i === Math.max(0, ci) ? 0 : -1, "aria-label": tt, "data-rds": s.id, "aria-current": nay ? "step" : void 0, children: ruot }) : /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { "data-rds": s ? s.id : void 0, "data-rdt": s ? void 0 : tt, children: ruot }) }, i);
+        return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(ODuong, { cls: `rs-n${laXong(s) ? " on" : ""}${nay ? " cur" : ""}${i === N ? " dich" : ""}`, a: cho(i, W, n), b: cho(i, W2, n), children: i === N ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(LogoDich, { s: 18 }) }) : s && !khoa ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("a", { href: A.url.lesson(s.id), tabIndex: i === Math.max(0, ci) ? 0 : -1, "aria-label": tt, "data-rds": s.id, "aria-current": nay ? "step" : void 0, children: ruot }) : /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { "data-rds": s ? s.id : void 0, "data-rdt": s ? void 0 : tt, children: ruot }) }, i);
       }) }),
       duoi
     ] });
@@ -1533,7 +1537,7 @@
         ] })
       ] });
       return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("li", { style: { "--i": i }, className: (i === dang + 1 && !!x.c ? "cur" : "") + (cuoi ? " dich" : "") + (x.p >= 100 ? " on" : ""), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "hz-sb", children: cuoi ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Icon, { ve: "flag", s: 26 }) : null }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "hz-sb", children: cuoi ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(LogoDich, { s: 26 }) : null }),
         x.c ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
           "a",
           {
@@ -2001,10 +2005,10 @@
           /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
             "a",
             {
-              className: "grid place-items-center rounded-full no-underline " + (to ? "w-13 h-13 " : "w-10 h-10 ") + (het ? "bg-grn text-white [box-shadow:0_0_0_3px_var(--card)]" : "bg-card text-acI [box-shadow:0_0_0_2px_color-mix(in_srgb,var(--ac)_42%,var(--card))]"),
+              className: "grid place-items-center rounded-full no-underline " + (to ? "w-13 h-13 " : "w-10 h-10 ") + (het ? "bg-card [box-shadow:0_0_0_3px_var(--grn)]" : "bg-card [box-shadow:0_0_0_2px_color-mix(in_srgb,var(--ac)_42%,var(--card))]"),
               href: A.url.course(c.id),
               "aria-label": `${t4(het ? "thcXong" : "thcDich")} ${muc}`,
-              children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Icon, { ve: "flagDich", s: to ? 28 : 22 })
+              children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(LogoDich, { s: to ? 36 : 28 })
             }
           ),
           /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "absolute left-1/2 bottom-full mb-2 [transform:translateX(-50%)] grid justify-items-center w-max whitespace-nowrap text-center leading-[1.3] pointer-events-none", "aria-hidden": "true", children: [

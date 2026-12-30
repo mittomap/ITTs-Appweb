@@ -842,6 +842,7 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 
 - Hàng 36 chấm giống nhau không nói được gì khi xem lướt. Vẽ quanh chỗ đang đứng và cho thấy đích; con số đủ nằm ở thanh tiến độ.
 - Lá cờ chỉ đặt ở điểm có thật trong khóa (bài kiểm tra, đề thi thử), kèm số bài. Đoạn nhảy qua vài bài phải có dấu ba chấm, bài đứng trước đích phải là bài cuối chặng, để đường không trông ngắn hơn thật. "Chặng" chỉ dùng cho A1 → A2, mốc bên trong gọi là "Mốc".
+- **Đích của mọi con đường là logo trung tâm** (anh, 30/12/2026), dùng `LogoDich`; lá cờ chỉ dành cho mốc giữa đường. Logo luôn đứng trên nền trắng, không đổi màu logo, không đặt thẳng lên nền đậm.
 - Ô bài, nhãn, nút không đè nhau ở mọi tình trạng: mốc ngay sau bài đang học, còn một bài, bài cuối. Thêm tình trạng mới thì thêm ca vào bài kiểm.
 - Điện thoại: chữ và nút trước, con đường bên dưới, bớt chỗ, bỏ thẻ tên phần vì dòng phía trên đã ghi.
 - Kiểm: `scripts/the-chang-test.js`.

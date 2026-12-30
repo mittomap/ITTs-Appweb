@@ -1967,8 +1967,9 @@ Anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi 
 
 - **Thay khối mở đầu có hình bé** khi đã biết học viên ở chặng nào (`next/man/trang-chu/TheChang.tsx`). Trái: lời chào, bài học tiếp, phần đang dở, thanh tiến độ kèm %, nút Học tiếp và nút phụ. Phải: con đường uốn từ bài đang học tới đích. Chưa chọn mục tiêu, chưa mua gì thì vẫn là khối có bé.
 - **Con đường chỉ vẽ một đoạn:** máy tính 9 chỗ phía trước, điện thoại 5 chỗ, thêm 1 đến 2 bài vừa học xong. Các bài kế tiếp đi liền nhau, chỗ lá cờ nhảy tới mốc kế tiếp, đoạn nhảy qua vài bài có dấu ba chấm, chỗ cuối luôn là bài cuối chặng. Còn tối đa hai bài thì bài đang học đứng gần đích, phía trước là đường đã đi.
+- **Đích là logo trung tâm** (30/12/2026, anh: "đổi lá cờ Đích là icon logo của trung tâm"): `LogoDich` ở `next/man/nen/chung.tsx`, ảnh `assets/favicon.png`, dùng chung cho đích của thẻ chặng, Toàn bộ lộ trình (ngày thi), con đường và bậc thang ở Khóa học, đường chấm ở Tiến độ. Lá cờ chỉ còn ở các mốc.
 - **Mốc là bài kiểm tra có thật trong khóa** (tên bài bắt đầu bằng Mini Test, Full Mock, Kiểm tra..., danh sách ở UI_TEXT `thcTen`), ghi "Mốc 2 · Bài 11". Không gọi là "Chặng" vì chặng là A1 → A2.
-- **Màu:** bài xong và đoạn đã đi xanh lá, bài đang học theo màu bé. Học hết chặng thì cả đường xanh, đích ghi "Đã học hết".
+- **Màu:** bài xong và đoạn đã đi xanh lá, bài đang học theo màu bé. Học hết chặng thì cả đường xanh, đích ghi "Đã học hết", logo giữ màu đỏ trên nền trắng, viền xanh.
 - **Nhãn trên bài đang đứng:** Đang học, Bài tiếp theo (chưa làm câu nào), Đang dừng (hết hạn), Học thử (chưa mua).
 - **Đổi bé** ở Hồ sơ, mục Bạn đồng hành. Chữ sửa ở admin › Chữ trên app (`thc*`).
 - **Vá kèm:** học hết chặng cuối thì app từng mời học lại chính chặng đó ở tốc độ khác từ Bài 1; nay chuyển sang kỳ thi còn lại, hết cả thì mời thi thử (`A.myCourse`). Nút phụ không còn mời bài cuối của kỳ thi đã học xong.
