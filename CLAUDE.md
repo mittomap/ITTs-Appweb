@@ -60,7 +60,7 @@ node scripts/luyen-them-test.js                         # khi đụng phần luy
 node scripts/bam-test.js                                 # khi đụng màn học, nút, hộp thoại: bấm nhanh hai lần, nút đứng yên (mọi dạng câu, 7 khóa, ~2 phút); smoke-test tự gọi
 node scripts/nghe-chung-test.js                           # khi đụng màn học: các câu nghe chung một đoạn để chung một màn, chấm một lượt, lời thoại (docs/10 mục 57) (~30 giây); smoke-test tự gọi
 node scripts/kem-giang-test.js                            # khi đụng màn học, câu viết, nói, tự luận: bài giảng nằm cạnh ô làm bài, máy tính + điện thoại (docs/10 mục 64) (~30 giây); smoke-test tự gọi
-node scripts/mot-cau-test.js                              # NGUYÊN TẮC CỨNG: màn học luôn một câu mỗi màn (docs/10 mục 57), quét mọi bài mọi khóa (~5 phút; chỉ một khóa: thêm mã khóa); smoke-test tự gọi
+node scripts/mot-cau-test.js                              # NGUYÊN TẮC CỨNG: màn học luôn một câu mỗi màn (docs/10 mục 57), quét mọi bài mọi khóa (~12 phút; chỉ một khóa: thêm mã khóa); smoke-test tự gọi
 node scripts/tailwind-test.js                            # khi đụng className, class="...", CSS: lớp Tailwind gõ sai, trùng tên lớp viết tay, CSS sinh ra còn mới (docs/17; ~1 giây); smoke-test tự gọi
 node scripts/lop-chung-test.js                           # khi thêm lớp CSS: tên trạng thái (.cur, .on, .ok) không mang kiểu bố cục đứng một mình (dưới 1 giây); smoke-test tự gọi
 node scripts/bo-tim-test.js                               # khi đụng content.js (mở nháp cũ), lời bé, tour, Sổ tay: không còn chữ, ô nào về tim, XP (~5 giây); smoke-test tự gọi

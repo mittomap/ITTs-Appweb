@@ -1,7 +1,7 @@
 /* Màn học một câu mỗi màn (nguyên tắc cứng của anh, 23/12/2026; docs/10 mục 57); riêng các câu nghe chung một đoạn thì đủ cả nhóm trên một màn (anh chốt 29/12/2026, đi kỹ hơn: nghe-chung-test.js).
    Mở từng câu của mọi bài học, mọi khóa ngay trong trình duyệt: màn nào có từ 2 câu mà không phải nhóm nghe chung là trượt. Sau đó bấm thử như học viên ở bài đọc, bài nghe nhiều câu:
    chấm từng câu, thoát ra vào lại, làm lại câu sai, tiến độ cũ (trước 23/12) còn nguyên.
-   Chạy: python3 scripts/may-chu.py & node scripts/mot-cau-test.js [mã khóa] (~2 phút) */
+   Chạy: python3 scripts/may-chu.py & node scripts/mot-cau-test.js [mã khóa] (cả bộ khoảng 12 phút, một khóa 1 đến 2 phút) */
 const { chromium } = require('./chu-thuong.js');
 const B = (process.env.BASE || 'http://localhost:8765/') + 'dev.html#/', chi = process.argv[2];
 let bad = 0; const ok = (c, t, x) => { if (!c) { bad++; console.log('✗', t, x == null ? '' : JSON.stringify(x).slice(0, 400)); } else console.log('✓', t); };
@@ -11,9 +11,12 @@ let bad = 0; const ok = (c, t, x) => { if (!c) { bad++; console.log('✗', t, x 
   await p.goto(B); await p.waitForFunction(() => window.App && App.store && App.VSTEP_SESSIONS); await p.waitForTimeout(600); await sach();
   const khoa = await p.evaluate(() => [App.MAIN_COURSE].concat(Object.keys(App.COURSE_SESSIONS)).filter((c) => !(App.findCourse(c) || {}).draft));
   /* 1. Mọi câu của mọi bài */
-  for (const c of khoa) {
-    if (chi && !chi.split(',').includes(c)) continue; if (!await p.evaluate((c) => !!App.findCourse(c), c)) continue;
-    const r = await p.evaluate(async (c) => {
+  /* ba khóa một lúc, mỗi khóa một trình duyệt riêng: quét lần lượt mất 24 phút (30/12/2026), bộ kiểm trên GitHub bị cắt giữa chừng */
+  const hang = khoa.slice(), quet = async () => { const x = await (await b.newContext({ viewport: { width: 1280, height: 850 } })).newPage(); x.setDefaultTimeout(8000); x.on('pageerror', (e) => loi.push(e.message));
+  await x.goto(B, { timeout: 60000 }); await x.waitForFunction(() => window.App && App.store && App.VSTEP_SESSIONS, null, { timeout: 60000 }); await x.waitForTimeout(600); await x.evaluate(() => { const s = App.store.get(); s.lessons = {}; s.unlockAll = true; App.store.save(); });
+  for (let c; (c = hang.shift());) {
+    if (chi && !chi.split(',').includes(c)) continue; if (!await x.evaluate((c) => !!App.findCourse(c), c)) continue;
+    const r = await x.evaluate(async (c) => {
       App.courseAccess = () => 'on'; /* lớp Cấp tốc không nằm trong gói demo: mở để quét đủ mọi bài */
       const out = { man: 0, cau: 0, loi: [] }, S = App.sessionsOf(c), d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;top:0;width:1280px'; document.body.appendChild(d);
       const bam = (j) => d.querySelector(`[data-jump="${j}"]`).click();
@@ -35,6 +38,8 @@ let bad = 0; const ok = (c, t, x) => { if (!c) { bad++; console.log('✗', t, x 
     }, c);
     ok(!r.loi.length && r.man >= r.cau, `${c}: ${r.man} màn, mỗi màn một câu`, r.loi.slice(0, 5).concat(r.loi.length));
   }
+  await x.context().close(); };
+  await Promise.all([quet(), quet(), quet()]);
   /* 2. Bấm như học viên */
   for (const w of [1280, 390]) {
     const m = w < 500 ? 'điện thoại' : 'máy tính'; await p.setViewportSize({ width: w, height: 844 });
