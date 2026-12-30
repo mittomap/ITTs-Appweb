@@ -53,6 +53,17 @@ const CAP = (e) => (e === 'TOEIC' ? 'TOEIC' : 'VSTEP và APTIS'); /* một cấp
       const c0 = await coi(); ok(c0.chon === 'ky-nang' && c0.icon && c0.mau, `${T} ${e}: mục đầu chọn sẵn, mục nào cũng có biểu tượng, ô đang chọn và nút Liên hệ nền đỏ chữ trắng`, c0); const c1 = await bamM('ky-nang'); ok(!c1.chon && !c1.giai && /Bấm một mục/.test((await xem(p)).chu), `${T} ${e}: bấm lại thì bỏ chọn, còn lời chỉ dẫn`, c1);
       z = await zalo(p, '.k1 [data-k1hoi]'); ok(/Mình chọn 12 buổi/.test(z) && !/quan tâm/.test(z), `${T} ${e}: không chọn mục nào thì tin không ghi mục`, z); const y0 = (await coi()).y; await bamM('noi-tu-tin'); await bamM('ky-nang'); const c2 = await bamM('phat-am'); ok(c2.chon === 'ky-nang,phat-am,noi-tu-tin' && c2.giai === 'Phát âm rõ' && c2.mau, `${T} ${e}: chọn ba mục cùng lúc, giải thích mục bấm sau cùng`, c2); ok(c2.y === y0 && (dt || c2.cao === c0.cao), `${T} ${e}: chọn thêm mục thì trang không nhảy`, [c0, c2]); await bamM('noi-tu-tin'); await chup(p, `khach-${e}-buoi-${T}`, '.k1');
       z = await zalo(p, '.k1 [data-k1hoi]'); ok(/Mentor 1-1/.test(z) && /quan tâm: Chữa kỹ năng yếu, Phát âm rõ\. Mình chọn 12 buổi, giá 2\.040\.000đ/.test(z) && z.includes('Mentor 1-1, ' + CAP(e)), `${T} ${e}: tin Zalo Mentor 1-1 ghi cả cấp`, z);
+      if (e !== 'TOEIC') { await di(p, '#/giao-vien-1-1'); await p.waitForTimeout(500); /* phần giới thiệu trước thẻ giá: đủ sáu ý, nhãn Ví dụ minh họa, mũi tên tới dòng tô đỏ, nút đưa xuống thẻ giá, không lộ ký hiệu sửa bài */
+        const g = await p.evaluate(() => {
+          const G = document.querySelector('[data-gioi]'), K = document.querySelector('.k1'); if (!G || !K) return null;
+          const d = G.querySelector('[data-to]').getBoundingClientRect(), m = G.querySelector('[data-ten]').getBoundingClientRect();
+          return { y: G.querySelectorAll('ul li').length, chu: G.textContent, truoc: G.getBoundingClientRect().bottom <= K.getBoundingClientRect().top, ten: Math.abs(m.bottom - 8 - (d.top + d.bottom) / 2) };
+        });
+        ok(g && g.y === 6 && g.truoc && g.chu.includes('Ví dụ minh họa') && !/[\[\]{}>]/.test(g.chu) && g.ten < 6, `${T} ${e}: phần giới thiệu Giáo viên 1-1 sai: ${JSON.stringify(g).slice(0, 200)}`);
+        for (const b of await p.$$('[data-xuong-gia]')) if (await b.isVisible()) { await b.click(); break; }
+        await p.waitForTimeout(1100);
+        const y = await p.evaluate(() => [document.querySelector('.k1').getBoundingClientRect().top, document.querySelector('.k1 [data-k1hoi]').getBoundingClientRect().bottom, innerHeight].map(Math.round));
+        ok(y[0] > 40 && y[0] < 110 && y[1] <= y[2], `${T} ${e}: nút xuống giá không đưa tới thẻ giá, nút Liên hệ: ${y}`); }
       await di(p, '#/giao-vien-1-1'); await p.waitForTimeout(400); await keo(p, 20); k = await xem(p); ok(k.gia === '5.200.000đ' && !k.cach.length && !k.muc && k.goi.join() === (e === 'TOEIC' ? KO(GV) : GV).join(), `${T} ${e}: Giáo viên 1-1 chỉ theo buổi, một giá, không hỏi mục tiêu`, k); await chup(p, `khach-${e}-gv-${T}`, '.k1'); z = await zalo(p, '.k1 [data-k1hoi]'); ok(/Giáo viên 1-1/.test(z) && /20 buổi, giá 5\.200\.000đ/.test(z) && !/ B[12]\b/.test(z), `${T} ${e}: tin Zalo Giáo viên 1-1`, z);
       ok(!(await tran(p, '.k1')), `${T} ${e}: không tràn khung`); }
     await p.context().close(); }));

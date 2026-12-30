@@ -10,7 +10,7 @@ const CAM = [
   [/mua dài|mua nhiều tháng thì|càng nhiều tháng thì càng|(tháng|gói)[^.]{0,20} rẻ hơn|giá mỗi tháng giảm|mức giảm tăng/i, 'bỏ câu; nói giá một tháng, số tháng để app tính theo mục tiêu'],
   [/trả bấy nhiêu/i, 'gọi thẳng "Học phí"'],
   [/app (dẫn|hướng dẫn) (bạn )?từng bước|không phải tự mò/i, 'nói app làm gì: "Mở app là biết hôm nay học gì"'],
-  [/cá nhân hóa/i, 'nói cụ thể: "theo mục tiêu và ngày thi của bạn"'],
+  [/(?<!^Lộ trình )cá nhân hóa/i, /* tiêu đề "Lộ trình cá nhân hóa" ở trang Giáo viên 1-1 là chữ trong mẫu anh gửi 31/12/2026, có câu giải thích ngay dưới */ 'nói cụ thể: "theo mục tiêu và ngày thi của bạn"'],
   [/gói[^.]{0,24} mở (cả|mọi)/i, '"bạn học được cả lộ trình"'],
   [/gói[^.,]{0,16} học được (cả|mọi)/i, 'gói không tự học: "Với gói tháng, bạn học được cả lộ trình"'],
   [/vừa trình độ|nhịp vừa sức/i, '"hợp với trình độ", "học vừa sức"'],
