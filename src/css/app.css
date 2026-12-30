@@ -4027,6 +4027,7 @@ span.vt-cover,span.vt-hd{display:grid;place-items:center;font-size:56px;backgrou
 /* Trang Học cùng Mentor, Giáo viên 1-1 trên điện thoại: giá và nút bám đáy khung giá nên vừa mở là thấy, dòng giải thích xuống dưới nút */
 @media (max-width:900px) and (min-height:500px){.k1-the .k1-mua{position:sticky;bottom:var(--tabh,0px);z-index:4;gap:8px;margin:0 -16px;padding:10px 16px;background:var(--bg)}.k1-the .k1-k>.k1-n{order:9}}
 @media (max-width:900px) and (max-height:620px){.k1-the .k1-k>h3{display:none}}
+@media (max-width:380px){.k1-the .gl-ticks{font-size:11px;letter-spacing:-.02em}}@media (max-width:340px){.k1-the .gl-ticks{font-size:10px}}
 @media (max-width:480px){.k1-the .k1-tab,.k1-the .k1-r,.k1-the .k1-r .sh-seg{width:100%}.k1-the .k1-r .sh-seg button{flex:1 1 0;min-width:0;padding-left:4px;padding-right:4px;white-space:nowrap}}
 
 /* Nút mời nhắn Zalo đứng dưới nút chính: rộng hết khung, nền xanh nhạt, logo Zalo, chữ xanh; cùng kiểu nút "Hoặc nhắn Zalo ngay" ở form của web (anh 30/12/2026). Dùng: btn b-zalo kèm A.icon.zalo */

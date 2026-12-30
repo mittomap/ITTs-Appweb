@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 5b9b3aabe0a2793c */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu c2747dfb0ed8303c */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -4849,8 +4849,8 @@
   // man/nen/kem1.tsx
   var import_react18 = __toESM(require_react());
   var import_jsx_runtime24 = __toESM(require_jsx_runtime());
-  function KhoiNguoiDay({ ex, chi }) {
-    const goc3 = (0, import_react18.useRef)(null), [S, datS] = (0, import_react18.useState)(() => ({ cua: ex, S: A.k1Coi(ex) })), nay = Object.assign({}, S.cua === ex ? S.S : A.k1Coi(ex), { ai: chi }), o = A.k1O({ h: "", chi, nut: "btn b-r" }), moi = (0, import_react18.useRef)({ S: nay, o, ex });
+  function KhoiNguoiDay({ ex, chi, canApp }) {
+    const goc3 = (0, import_react18.useRef)(null), [S, datS] = (0, import_react18.useState)(() => ({ cua: ex, S: A.k1Coi(ex) })), nay = Object.assign({}, S.cua === ex ? S.S : A.k1Coi(ex), { ai: chi }), o = A.k1O({ h: "", chi, canApp, nut: "btn b-r" }), moi = (0, import_react18.useRef)({ S: nay, o, ex });
     (0, import_react18.useEffect)(() => {
       moi.current = { S: nay, o, ex };
     });
@@ -4870,13 +4870,13 @@
     const mt = ai === "mentor", kia = mt ? "gv" : "mentor", cach = mt ? A.k1Cach(A.TUTOR, { ex: kyCua(ai), ai }) : [], the = mt ? [
       { t: U("ndM1T", "Theo ngày"), s: U("ndM1S", "Hợp khi chỉ vướng bài vài hôm. Hôm nào vào phòng mới trừ một ngày."), k: "day" },
       { t: U("ndM2T", "Theo tháng"), s: U("ndM2S", "Hợp khi muốn hỏi bài thường xuyên. Ngày nào cũng vào phòng được."), k: "month" },
-      { t: U("ndM3T", "Theo buổi"), s: U("ndM3S", "Hợp khi cần chữa kỹ. Bạn hẹn giờ trước, Mentor dạy riêng bạn {phut} phút.", phut()), k: "buoi" }
+      { t: U("ndM3T", "Theo buổi"), s: U("ndM3S", "Hợp khi cần chữa kỹ một phần. Bạn hẹn giờ trước, Mentor kèm riêng bạn {phut} phút.", phut()), k: "buoi" }
     ].filter((x) => cach.includes(x.k)) : [
       { t: U("ndG1T", "Nhắn tư vấn viên"), s: U("ndG1S", "Bạn cho biết mục tiêu, ngày thi và giờ rảnh."), k: "" },
       { t: U("ndG2T", "Hẹn giờ học"), s: U("ndG2S", "Tư vấn viên xếp giáo viên và giờ học cho bạn."), k: "" },
       { t: U("ndG3T", "Học từng buổi"), s: U("ndG3S", "Giáo viên xem bạn mất điểm ở đâu, rồi dạy theo kế hoạch của riêng bạn."), k: "" }
     ], sang = (cls) => A.nguoiKy(kia).length ? /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("p", { className: "text-15 leading-[1.5] text-ink2 m-0 " + cls, children: [
-      (mt ? U("ndMQ", "Cần người dạy theo kế hoạch?") : U("ndGQ", "Chỉ cần hỏi bài khi vướng?")) + " ",
+      (mt ? U("ndMQ", "Cần người lập kế hoạch học cho bạn?") : U("ndGQ", "Chỉ cần hỏi bài khi vướng?")) + " ",
       /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("a", { className: "b-link whitespace-nowrap", href: mt ? "#/giao-vien-1-1" : "#/hoc-cung-mentor", children: mt ? U("ndMQb", "Xem Giáo viên 1-1") : U("ndGQb", "Xem Học cùng Mentor") })
     ] }) : null;
     return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(import_jsx_runtime25.Fragment, { children: [
@@ -4886,7 +4886,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { className: "text-15 leading-[1.5] text-ink2 m-0", children: mt ? U("ndMS", "Vướng bài thì gọi video hỏi Mentor, hoặc hẹn buổi học riêng.") : U("ndGS", "Giáo viên lập kế hoạch và dạy riêng bạn, mỗi buổi {phut} phút.", phut()) }),
           sang("max-759:hidden min-[1100px]:ml-auto")
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(KhoiNguoiDay, { ex: kyCua(ai), chi: ai }, ai),
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(KhoiNguoiDay, { ex: kyCua(ai), chi: ai, canApp: mt ? `${A.esc(U("ndMCan", "Cần có gói app còn hạn."))} <a class="b-link" href="#/khoa-hoc">${A.esc(U("ndMCanB", "Xem học phí"))}</a>` : "" }, ai),
         sang("min-[760px]:hidden")
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("section", { className: "gx-sec", children: [
@@ -4895,20 +4895,19 @@
           /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("b", { className: "text-17", children: mt ? x.t : `${i + 1}. ${x.t}` }),
           /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("span", { className: "text-15 leading-[1.5] text-ink2", children: x.s }),
           mt ? /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("span", { className: "mt-auto pt-1.5 text-14 font-semibold", children: x.k === "buoi" ? U("ndMKo", "Không cần gói app") : U("ndMApp", "Cần có gói app") }) : null
-        ] }, x.t)) }),
-        mt && cach.some((c) => c !== "buoi") ? /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { className: "mt-3 mb-0", children: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("a", { className: "b-link", href: "#/khoa-hoc", children: U("ndMFee", "Chưa có gói app? Xem học phí") }) }) : null
+        ] }, x.t)) })
       ] })
     ] });
   }
   function DanHaiTrang({ ex }) {
     const X2 = A.TUTOR.text || {}, cach = A.k1Cach(A.TUTOR, { ex, ai: "mentor" }), c = cach.includes("month") ? "month" : cach.includes("day") ? "day" : "", u = c ? A.k1Unit({ ex, ai: "mentor", cach: c }) : null, gv = A.k1Gia(A.TUTOR, "gv", 1), the = [
-      A.nguoiKy("mentor").length ? { h: "#/hoc-cung-mentor", t: U("gNavMen", "Học cùng Mentor"), s: U("ndHM", "Hỏi bài qua video khi vướng."), g: u ? U("ndHMg", "{gia} mỗi {dv}, cần có gói app", { gia: A.money(u.gia), dv: c === "day" ? X2.ngay : X2.thang }) : "" } : null,
-      A.nguoiKy("gv").length ? { h: "#/giao-vien-1-1", t: U("gNavGv", "Giáo viên 1-1"), s: U("ndHG", "Dạy riêng theo kế hoạch của bạn."), g: gv ? U("ndHGg", "{gia} một buổi, không cần gói app", { gia: A.money(gv) }) : "" } : null
+      A.nguoiKy("mentor").length ? { h: "#/hoc-cung-mentor", t: U("gNavMen", "Học cùng Mentor"), s: U("ndHM", "Hỏi bài qua video khi vướng."), mo: c, g: u ? U("ndHMg", "{gia} mỗi {dv}, cần có gói app", { gia: A.money(u.gia), dv: c === "day" ? X2.ngay : X2.thang }) : "" } : null,
+      A.nguoiKy("gv").length ? { h: "#/giao-vien-1-1", t: U("gNavGv", "Giáo viên 1-1"), mo: "buoi", s: U("ndHG", "Dạy riêng theo kế hoạch của bạn, không cần gói app."), g: gv ? U("ndHGg", "1 buổi {gia}, học nhiều buổi giá thấp hơn", { gia: A.money(gv) }) : "" } : null
     ].filter((x) => !!x);
     if (!the.length) return null;
     return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("section", { className: "gx-sec", "data-tour-at": "mentor-giao-vien", children: [
       /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("h2", { className: "gx-h2", children: U("ndHT", "Cần người kèm thêm?") }),
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "grid grid-cols-2 gap-4 max-759:grid-cols-1 max-759:gap-3", children: the.map((x) => /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("a", { href: x.h, "data-dan": x.h.slice(2), className: "rounded-18 bg-card border border-line p-4.5 flex flex-col gap-1 no-underline text-ink hover:bg-soft2 max-759:p-4", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "grid grid-cols-2 gap-4 max-759:grid-cols-1 max-759:gap-3", children: the.map((x) => /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("a", { href: x.h, onClick: () => void (x.mo && A.k1Giu(Object.assign(A.k1Coi(ex), { cach: x.mo }))), "data-dan": x.h.slice(2), className: "rounded-18 bg-card border border-line p-4.5 flex flex-col gap-1 no-underline text-ink hover:bg-soft2 max-759:p-4", children: [
         /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("b", { className: "text-19", children: x.t }),
         /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("span", { className: "text-15 leading-[1.5] text-ink2", children: x.s }),
         x.g ? /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("span", { className: "text-15 leading-[1.5] font-semibold", children: x.g }) : null,

@@ -19,7 +19,7 @@ function Trang({ ai }: { ai: Ai }) {
       ? [
           { t: U('ndM1T', 'Theo ngày'), s: U('ndM1S', 'Hợp khi chỉ vướng bài vài hôm. Hôm nào vào phòng mới trừ một ngày.'), k: 'day' },
           { t: U('ndM2T', 'Theo tháng'), s: U('ndM2S', 'Hợp khi muốn hỏi bài thường xuyên. Ngày nào cũng vào phòng được.'), k: 'month' },
-          { t: U('ndM3T', 'Theo buổi'), s: U('ndM3S', 'Hợp khi cần chữa kỹ. Bạn hẹn giờ trước, Mentor dạy riêng bạn {phut} phút.', phut()), k: 'buoi' },
+          { t: U('ndM3T', 'Theo buổi'), s: U('ndM3S', 'Hợp khi cần chữa kỹ một phần. Bạn hẹn giờ trước, Mentor kèm riêng bạn {phut} phút.', phut()), k: 'buoi' },
         ].filter((x) => cach.includes(x.k))
       : [
           { t: U('ndG1T', 'Nhắn tư vấn viên'), s: U('ndG1S', 'Bạn cho biết mục tiêu, ngày thi và giờ rảnh.'), k: '' },
@@ -29,7 +29,7 @@ function Trang({ ai }: { ai: Ai }) {
     sang = (cls: string) =>
       A.nguoiKy(kia).length ? (
         <p className={'text-15 leading-[1.5] text-ink2 m-0 ' + cls}>
-          {(mt ? U('ndMQ', 'Cần người dạy theo kế hoạch?') : U('ndGQ', 'Chỉ cần hỏi bài khi vướng?')) + ' '}
+          {(mt ? U('ndMQ', 'Cần người lập kế hoạch học cho bạn?') : U('ndGQ', 'Chỉ cần hỏi bài khi vướng?')) + ' '}
           <a className="b-link whitespace-nowrap" href={mt ? '#/giao-vien-1-1' : '#/hoc-cung-mentor'}>
             {mt ? U('ndMQb', 'Xem Giáo viên 1-1') : U('ndGQb', 'Xem Học cùng Mentor')}
           </a>
@@ -46,7 +46,7 @@ function Trang({ ai }: { ai: Ai }) {
             </p>
             {sang('max-759:hidden min-[1100px]:ml-auto')}
           </div>
-          <KhoiNguoiDay key={ai} ex={kyCua(ai)} chi={ai} />
+          <KhoiNguoiDay key={ai} ex={kyCua(ai)} chi={ai} canApp={mt ? `${A.esc(U('ndMCan', 'Cần có gói app còn hạn.'))} <a class="b-link" href="#/khoa-hoc">${A.esc(U('ndMCanB', 'Xem học phí'))}</a>` : ''} />
           {/* điện thoại: để dưới thẻ, cho giá và nút lên màn đầu */}
           {sang('min-[760px]:hidden')}
         </div>
@@ -62,13 +62,6 @@ function Trang({ ai }: { ai: Ai }) {
             </li>
           ))}
         </ol>
-        {mt && cach.some((c) => c !== 'buoi') ? (
-          <p className="mt-3 mb-0">
-            <a className="b-link" href="#/khoa-hoc">
-              {U('ndMFee', 'Chưa có gói app? Xem học phí')}
-            </a>
-          </p>
-        ) : null}
       </section>
     </>
   );
@@ -83,10 +76,10 @@ export function DanHaiTrang({ ex }: { ex: string }) {
     gv = A.k1Gia(A.TUTOR, 'gv', 1),
     the = [
       A.nguoiKy('mentor').length
-        ? { h: '#/hoc-cung-mentor', t: U('gNavMen', 'Học cùng Mentor'), s: U('ndHM', 'Hỏi bài qua video khi vướng.'), g: u ? U('ndHMg', '{gia} mỗi {dv}, cần có gói app', { gia: A.money(u.gia), dv: c === 'day' ? X.ngay : X.thang }) : '' }
+        ? { h: '#/hoc-cung-mentor', t: U('gNavMen', 'Học cùng Mentor'), s: U('ndHM', 'Hỏi bài qua video khi vướng.'), mo: c, g: u ? U('ndHMg', '{gia} mỗi {dv}, cần có gói app', { gia: A.money(u.gia), dv: c === 'day' ? X.ngay : X.thang }) : '' }
         : null,
       A.nguoiKy('gv').length
-        ? { h: '#/giao-vien-1-1', t: U('gNavGv', 'Giáo viên 1-1'), s: U('ndHG', 'Dạy riêng theo kế hoạch của bạn.'), g: gv ? U('ndHGg', '{gia} một buổi, không cần gói app', { gia: A.money(gv) }) : '' }
+        ? { h: '#/giao-vien-1-1', t: U('gNavGv', 'Giáo viên 1-1'), mo: 'buoi', s: U('ndHG', 'Dạy riêng theo kế hoạch của bạn, không cần gói app.'), g: gv ? U('ndHGg', '1 buổi {gia}, học nhiều buổi giá thấp hơn', { gia: A.money(gv) }) : '' }
         : null,
     ].filter((x) => !!x);
   if (!the.length) return null;
@@ -95,7 +88,7 @@ export function DanHaiTrang({ ex }: { ex: string }) {
       <h2 className="gx-h2">{U('ndHT', 'Cần người kèm thêm?')}</h2>
       <div className="grid grid-cols-2 gap-4 max-759:grid-cols-1 max-759:gap-3">
         {the.map((x) => (
-          <a key={x.h} href={x.h} data-dan={x.h.slice(2)} className="rounded-18 bg-card border border-line p-4.5 flex flex-col gap-1 no-underline text-ink hover:bg-soft2 max-759:p-4">
+          <a key={x.h} href={x.h} onClick={() => void (x.mo && A.k1Giu(Object.assign(A.k1Coi(ex), { cach: x.mo })))} data-dan={x.h.slice(2)} className="rounded-18 bg-card border border-line p-4.5 flex flex-col gap-1 no-underline text-ink hover:bg-soft2 max-759:p-4">
             <b className="text-19">{x.t}</b>
             <span className="text-15 leading-[1.5] text-ink2">{x.s}</span>
             {x.g ? <span className="text-15 leading-[1.5] font-semibold">{x.g}</span> : null}

@@ -86,7 +86,7 @@
   /* Mục trên menu: khung React (next/man/nen/Khung.tsx) và khung chờ bên dưới cùng đọc ở đây.
      trai: menu trái máy tính; duoi: thanh dưới điện thoại (bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm, views/hub.js); them: trang đang mở nằm trong nút Thêm */
   const TOUR = { '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-  A.LOGO = 'assets/logo.png?v=1798646048';
+  A.LOGO = 'assets/logo.png?v=1798646745';
   /* Nhánh menu trái mở hay gập: nhớ lần bấm gần nhất. Chưa bấm lần nào thì Luyện tập mở sẵn, Module khác mở khi đang ở trang module (mở cả hai thì menu dài quá màn hình laptop) */
   const NHANH = { practice: 'itts-nav-kho', modules: 'itts-nav-mod' };
   const nhanhMo = (k, hash) => { let v = null; try { v = localStorage.getItem(NHANH[k]); } catch (e) { /* máy chặn lưu: theo mặc định */ } return v == null ? k === 'practice' || /^#\/module/.test(hash) : v !== '0'; };
@@ -200,7 +200,7 @@
     if (kt) { A.gfStartTest(kt[1] ? kt[1].toUpperCase() : ''); v = A.views.guestFind('ask'); history.replaceState(history.state, '', location.pathname + location.search + '#/tu-van'); }
     else if (G1 && /^#\/tu-van\/?$/.test(hash)) v = tuVanMo() ? A.views.guestFind('ask') : A.views.tryHub();
     else if (G1 && /^#\/khoa-hoc\/?$/.test(hash)) v = A.views.guestFee();
-    else if (G1 && A.NGUOI[hash.replace(/\/$/, '')]) { const ai = A.NGUOI[hash.replace(/\/$/, '')]; v = A.nguoiKy(ai).length ? A.views.guestNguoi(ai) : A.views.guestFee(); }
+    else if (G1 && A.NGUOI[hash.replace(/\/$/, '')]) { const ai = A.NGUOI[hash.replace(/\/$/, '')]; if (A.nguoiKy(ai).length) v = A.views.guestNguoi(ai); else { history.replaceState(history.state, '', location.pathname + location.search + '#/khoa-hoc'); v = A.views.guestFee(); } }
     else if (G1 && /^#\/module\/?$/.test(hash)) { v = A.views.tryHub(); gGo = 'g-mods'; history.replaceState(history.state, '', location.pathname + location.search + '#/hoc-thu'); }
     v = v || A.views.notFound();
     cur = v;
