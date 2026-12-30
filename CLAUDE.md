@@ -85,7 +85,7 @@ node scripts/toc-do-test.js                              # khi đụng tốc đ�
 node scripts/loai-hv-test.js                             # khi thêm, ẩn khối ở Trang chủ, menu, Hồ sơ, Luyện tập, Thi thử: 20 loại học viên (docs/16) (~45 giây); smoke-test tự gọi
 node scripts/tat-mua-test.js                             # khi thêm nút mua, đụng giỏ hàng, thanh toán, Mua thêm, công tắc A.PAYMENT.buyOn: đang tắt mua thì 11 loại người dùng không thấy nút mua nào (~1 phút); smoke-test tự gọi
 node scripts/kho-de-test.js                              # khi đụng trang Luyện tập, Thi thử, hàng tab ba kỳ thi (LuyenTap.tsx, ThiThu.tsx, the-de.tsx, A.testExams) (~1 phút); smoke-test tự gọi
-node scripts/mau-menu-test.js                          # khi đụng mục menu trái, thanh dưới điện thoại, bảng Thêm, ô học thử và module ở Trang chủ: mỗi biểu tượng một màu (DISPLAY.navMau, MODULES.*.color, docs/10 mục 67) (~15 giây); smoke-test tự gọi
+node scripts/mau-menu-test.js                          # khi đụng mục menu trái, thanh dưới điện thoại, bảng Thêm, ô học thử và module ở Trang chủ, menu trang quản trị, Cổng Mentor: mỗi biểu tượng một màu (DISPLAY.navMau, MODULES.*.color, docs/10 mục 67) (~15 giây); smoke-test tự gọi
 node scripts/nhom-viec-test.js                           # khi đổi cách bán, tên gọi, gói Mentor: mở mọi màn của 10 vai (kể cả màn sau khi mua, admin, Cổng Mentor), soi chữ cũ (~30 giây); smoke-test tự gọi
 node scripts/tester-that.js                              # đi trên app, web, máy chủ ĐANG CHẠY THẬT, chỉ đọc (~1 phút); GitHub tự chạy sau mỗi lần đẩy và 7:00 sáng
 node scripts/tin-nhan-test.js                            # khi đụng tin viết sẵn gửi Zalo (A.zaloMsg, A.zaloGo) (~20 giây); smoke-test tự gọi
@@ -93,6 +93,7 @@ node scripts/module-test.js                              # khi đụng 7 màn Mo
 node scripts/man-react-test.js                           # khi đụng Đăng ký thi, Tiến độ, Sổ câu sai, Hồ sơ, Lộ trình, Trang chủ, Khóa học, trang khóa, Luyện tập, Thi thử viết bằng React (next/man/) (~40 giây); smoke-test tự gọi
 node scripts/be-an-test.js                               # khi đụng bé nổi, lời bé, hộp Trợ giúp (tutor.js, bubble.js, hub.js): đã đăng nhập thì bé ẩn, chỉ hiện khi có lời cần nhắn (docs/10 mục 73) (~30 giây; ANH=/tmp/be chụp từng ca); smoke-test tự gọi
 node scripts/o-chon-test.js                              # khi đụng ô chọn <select>, danh sách xổ xuống (o-chon.js, phần o-chon ở app.css; docs/10 mục 68) (~20 giây); smoke-test tự gọi
+node scripts/bieu-do-chang-test.js                       # khi đụng biểu đồ chặng ở Học thử, Học phí (BieuDoChang.tsx, mau-chang.ts), số giờ từng chặng (~40 giây; ANH=/tmp/bd chụp từng ca); smoke-test tự gọi
 node scripts/khoa-test.js                                # khi đụng trang khóa (next/man/khoa-hoc/MotKhoa.tsx, views/khoa.js), cột danh sách bài trong màn học, link tới một chặng (~30 giây); smoke-test tự gọi
 node scripts/doi-chang-test.js                          # khi đụng quyền học, tài khoản demo, quản trị, ô tốc độ, hộp Đổi chặng, thêm chương trình tốc độ: 5 loại tài khoản, 18 chương trình VSTEP, APTIS đều phải hiện bài (~1 phút); smoke-test tự gọi
 node scripts/nguon-test.js                               # khi sửa tay bài lấy từ OLMS, tên bài theo OLMS (data/nguon.js); soi app không còn nhãn OLMS, Demo (~15 giây); smoke-test tự gọi

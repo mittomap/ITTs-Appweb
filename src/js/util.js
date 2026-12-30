@@ -16,20 +16,27 @@ window.App = window.App || {};
   /* Điểm một chữ số lẻ, dấu phẩy: 7, 3,5 */
   A.num1 = (n) => String(Math.round((+n || 0) * 10) / 10).replace('.', ',');
   A.hz = (o) => `<section class="hz${o.cls ? ' ' + o.cls : ''}"${o.tour ? ` data-tour-at="${o.tour}"` : ''}><div class="hz-tx pr-0 pl-9 py-8 flex flex-col justify-center items-start gap-3 min-w-0 max-640:px-4.5 max-640:py-5 max-640:gap-2.5">${o.k ? `<div class="hz-k flex flex-wrap items-center gap-y-2 gap-x-2.5 font-bold text-15 text-acI max-640:pr-22 max-640:text-14">${o.k}</div>` : ''}<h2 class="hz-t [&_small]:[font-size:.62em] [&_small]:font-bold [&_small]:text-ink2">${o.t}</h2>${o.s ? `<p class="hz-s m-0 text-16 text-ink2 max-w-[100ch]">${o.s}</p>` : ''}${o.mid || ''}${o.cta || o.more ? `<div class="hz-a flex flex-wrap items-center gap-3 mt-1.5 max-640:w-full max-640:gap-2">${o.cta || ''}${o.more || ''}</div>` : ''}</div><div class="hz-be"${o.beTour ? ` data-tour-at="${o.beTour}"` : ''}>${o.say ? `<p class="hz-say relative self-center max-w-52.5 -mr-2.5 ml-0 mt-0 mb-15 px-4 py-3 rounded-18 [border-bottom-right-radius:4px] bg-card text-15 leading-[1.45] max-1100:hidden">${o.say}</p>` : ''}${o.art || A.cam(o.mood || 'happy', 180)}</div>${o.wide || ''}</section>`;
-  /* Chia trang dùng chung (docs/10 mục 20) cho mọi danh sách, bảng có thể dài: app học viên, trang quản trị, Cổng Mentor.
+  /* Danh sách dài dùng chung (docs/10 mục 20). Hai kiểu:
+     - App học viên: nút "Xem thêm" ở cuối, bấm thì các mục tiếp theo nối vào bên dưới (anh 30/12/2026). o.don: khóa UI_TEXT của đơn vị đếm (pgkBai, pgkCau, pgkTu...).
+     - Trang quản trị, Cổng Mentor (o.admin): thanh Trước, Sau, vì bảng cần số trang để tra.
      A.pager(id, list, { per, key, admin }) → { rows, html, page, pages }. id: tên danh sách, duy nhất trên trang; key: bộ lọc / ô tìm đang dùng,
      đổi bộ lọc thì về trang 1; admin: nút kiểu trang quản trị; per: số mục mỗi trang (mặc định DISPLAY.perPage / perPageAdmin, sửa ở admin › Cỡ hiển thị).
-     Ít hơn hoặc bằng 1 trang thì không hiện thanh chia trang. Nút mang data-pgr="id|trang" (không dùng data-pg: tên đó là của nút chạy tour): nơi gọi bắt bằng A.pagerGo(nút), vẽ lại, rồi A.pagerTop(id).
-     Vỏ danh sách đặt data-pgl="id" để bấm trang thì cuộn về đầu danh sách nếu đầu danh sách đã trôi khỏi màn hình. Chữ: UI_TEXT.pgPrev, pgNext, pgPage, pgRange. */
+     Ít hơn hoặc bằng 1 trang thì không hiện thanh chia trang. Nút mang data-pgr="id|trang" (không dùng data-pg: tên đó là của nút chạy tour). Quản trị: A.pagerGo(nút), vẽ lại, rồi A.pagerTop(id). App học viên: A.pagerThem(nút, hàm vẽ lại).
+     Vỏ danh sách đặt data-pgl="id" để bấm trang thì cuộn về đầu danh sách nếu đầu danh sách đã trôi khỏi màn hình. Chữ: UI_TEXT.pgPrev, pgNext, pgPage, pgRange; pgMore, pgMoreN, pgMoreAll. */
   const PG = {}, PGK = {}; /* PGK: trang đặt trước khi danh sách vẽ lần đầu, giữ nguyên bộ lọc */
   A.pagerPer = (admin) => { const D = A.DISPLAY || {}, n = Math.round(+(admin ? D.perPageAdmin : D.perPage)); return n >= 3 && n <= 200 ? n : admin ? 15 : 10; };
+  A.pagerLuoi = () => { const n = Math.round(+(A.DISPLAY || {}).perGrid); return n >= 4 && n <= 200 ? n : 20; };
   A.pager = (id, list, o = {}) => {
     list = list || []; const per = Math.max(1, +o.per || A.pagerPer(o.admin)), n = list.length, pages = Math.max(1, Math.ceil(n / per));
     const s = PG[id] || (PG[id] = { p: 0, k: o.key }); if (s.k === PGK) s.k = o.key; else if (s.k !== o.key) { s.p = 0; s.k = o.key; }
     s.p = Math.min(Math.max(0, s.p | 0), pages - 1);
-    const a = s.p * per, rows = list.slice(a, a + per);
+    const a = o.admin ? s.p * per : 0, rows = list.slice(a, (s.p + 1) * per);
     if (pages < 2) return { rows, html: '', page: s.p, pages, used: !!s.t };
     const T = A.UI_TEXT || {}, f = (t, v) => A.esc(t).replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m)), I = A.icon;
+    if (!o.admin) {
+      const het = rows.length >= n, dem = f(het ? T.pgMoreAll || 'Đã hiện hết {n} {k}' : T.pgMoreN || 'Đang hiện {a} trên {n} {k}', { a: rows.length, n, k: A.esc(T[o.don || 'pgkMuc'] || 'mục') });
+      return { rows, page: s.p, pages, used: !!s.t, html: `<div class="pgr-them flex flex-col items-center gap-2 pt-4" data-pgt="${A.esc(id)}">${het ? '' : `<button type="button" class="btn b-o pgr-btn min-w-44 justify-center" data-pgr="${A.esc(id)}|${s.p + 1}">${A.esc(T.pgMore || 'Xem thêm')}</button>`}<span class="pgr-p text-14 text-mute [outline:0]" tabindex="-1">${dem}</span></div>` };
+    }
     const bc = o.admin ? 'qtr-btn ghost sm' : 'btn b-o btn-sm';
     const btn = (to, dis, inner, lab) => /* lab: nhãn đọc cho trình đọc màn hình */ `<button type="button" class="${bc} pgr-btn" data-pgr="${A.esc(id)}|${to}" data-pgd="${to > s.p ? 1 : -1}" aria-label="${A.esc(lab)}"${dis ? ' disabled' : ''}>${inner}</button>`;
     const prev = o.prev || T.pgPrev || 'Trước', next = o.next || T.pgNext || 'Sau';
@@ -37,13 +44,31 @@ window.App = window.App || {};
     return { rows, html, page: s.p, pages, used: !!s.t }; /* used: người dùng đã bấm chuyển trang (vd. giữ khối <details> đang mở) */
   };
   A.pagerGo = (b) => { const v = String((b && b.dataset.pgr) || ''), i = v.lastIndexOf('|'), id = v.slice(0, i); if (PG[id]) { PG[id].p = +v.slice(i + 1) || 0; PG[id].t = 1; } return id; };
-  A.pagerReset = () => { Object.keys(PG).forEach((k) => delete PG[k]); }; /* app học viên: sang trang khác thì mọi danh sách về trang 1 */
+  /* App học viên sang trang khác: cất số mục đã mở của trang đang rời; quay lại (lui) thì trả đúng như cũ, vào mới thì danh sách mở từ đầu */
+  const PGM = {};
+  A.pagerDoi = (tu, den, lui) => {
+    if (tu != null) PGM[tu] = Object.fromEntries(Object.entries(PG).map(([k, s]) => [k, { ...s }]));
+    Object.keys(PG).forEach((k) => delete PG[k]);
+    if (lui && PGM[den]) Object.assign(PG, PGM[den]);
+  };
+  A.pagerMo = (h) => Object.values(PGM[h] || {}).some((s) => s.p > 0); /* trang h có danh sách đã bấm Xem thêm */
+  /* Bấm Xem thêm: nối tiếp bên dưới, màn đứng yên. Con trỏ bàn phím sang mục đầu tiên vừa hiện (nút cũ có thể đã mất), trình đọc màn hình nghe số mục mới */
+  A.pagerThem = (b, ve) => {
+    const id = A.pagerGo(b), vo = () => [...document.querySelectorAll('[data-pgl]')].find((x) => x.dataset.pgl === id), con = () => { const v = vo(), t = v && v.querySelector(':scope > table > tbody'); return v ? [...(t || v).children] : []; };
+    const n = con().length, y = scrollY; ve();
+    const giu = () => { if (Math.abs(scrollY - y) > 1) scrollTo(0, y); }; giu(); requestAnimationFrame(giu); /* trình duyệt có thể tự neo theo nút, đẩy màn chạy theo */
+    const moi = con()[n], F = 'a[href], button:not([disabled]), input, summary', d = moi && (moi.matches(F) ? moi : moi.querySelector(F)), nut = [...document.querySelectorAll('[data-pgr]')].find((x) => x.dataset.pgr.startsWith(id + '|'));
+    const pt = document.querySelector(`[data-pgt="${id}"]`), chu = pt && pt.querySelector('.pgr-p'), toi = d || nut || chu;
+    if (toi) toi.focus({ preventScroll: true });
+    if (chu) loaDoc(chu.textContent);
+  };
+  const loaDoc = (t) => { let lr = document.getElementById('pgr-live'); if (!lr) { lr = document.createElement('div'); lr.id = 'pgr-live'; lr.className = 'vh'; lr.setAttribute('aria-live', 'polite'); document.body.appendChild(lr); } lr.textContent = t; };
   A.pagerSet = (id, p) => { (PG[id] = PG[id] || { p: 0, k: PGK }).p = p; };
   /* Sau khi vẽ trang mới: đầu danh sách đã trôi lên khỏi màn hình (thanh chia trang ở cuối) thì cuộn về đầu danh sách, nằm ngay dưới thanh trên cùng */
   A.pagerTop = (id, dir) => {
     /* Giữ tiêu điểm bàn phím trên nút cùng chiều (hết trang thì nút còn lại) và báo trang mới cho trình đọc màn hình */
     const B = [...document.querySelectorAll('[data-pgr]')].filter((x) => x.dataset.pgr.slice(0, x.dataset.pgr.lastIndexOf('|')) === id), fb = B.find((x) => x.dataset.pgd === String(dir) && !x.disabled) || B.find((x) => !x.disabled);
-    if (fb) { fb.focus({ preventScroll: true }); const pp = fb.parentElement.querySelector('.pgr-p'); if (pp) { let lr = document.getElementById('pgr-live'); if (!lr) { lr = document.createElement('div'); lr.id = 'pgr-live'; lr.className = 'vh'; lr.setAttribute('aria-live', 'polite'); document.body.appendChild(lr); } lr.textContent = pp.textContent; } }
+    if (fb) { fb.focus({ preventScroll: true }); const pp = fb.parentElement.querySelector('.pgr-p'); if (pp) loaDoc(pp.textContent); }
     let el = [...document.querySelectorAll('[data-pgl]')].find((x) => x.dataset.pgl === id); if (!el) return;
     const pv = el.previousElementSibling; if (pv && pv.matches('h2, .qtr-h2, .sec-h, .qtr-chips, .filters, .ws-f')) el = pv; /* kèm tiêu đề / hàng lọc ngay trên danh sách */
     const bar = document.querySelector('.topbar, .qtr-top'), off = (bar && getComputedStyle(bar).position !== 'static' ? bar.getBoundingClientRect().bottom : 0) + 12;
@@ -212,6 +237,8 @@ window.App = window.App || {};
   /* Màu biểu tượng một mục menu theo tên icon (DISPLAY.navMau, sửa ở admin › Cỡ hiển thị). Mục chỉ có ở menu khách, bảng Thêm thì mượn màu của mục không đứng cùng chỗ. Không có màu: trả '' và icon theo màu chữ */
   const MUON = { pen: 'home', check: 'home', help: 'guide', sparkle: 'home', play: 'timer', wallet: 'chart', cap: 'reg' };
   A.mauMuc = (ic) => { const m = ((A.DISPLAY || {}).navMau || {})[MUON[ic] || ic]; return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(m || '') ? m : ''; };
+  /* Menu trang quản trị, Cổng Mentor (DISPLAY.navMauQt) */
+  A.mauMucQt = (ic) => { const m = ((A.DISPLAY || {}).navMauQt || {})[ic]; return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(m || '') ? m : ''; };
   /* Hình của từng kỳ thi ở menu trái; màu: DISPLAY.navMau.vstep, aptis, toeic. Kỳ thi thêm sau dùng hình chung */
   A.kyHinh = (e) => ({ VSTEP: 'award', APTIS: 'cap', TOEIC: 'bank' }[e] || 'layers');
   /* Cỡ hiển thị trên máy tính (admin: Cài đặt › Cỡ hiển thị, A.DISPLAY.uiZoom, mặc định 90%): thu cả giao diện như khi thu nhỏ trình duyệt,

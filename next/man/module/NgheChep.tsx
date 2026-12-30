@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { A, chu, mmss, type BaiNghe, type ChepDo } from '../nen/app';
 import { AnhKho, Be, DauTrang, Icon, TocDoDoc } from '../nen/chung';
 import { Html } from '../nen/html';
-import { dangKy, di, tinhNgayHoc, useDuLieu, useGiuCho } from '../nen/man';
+import { dangKy, di, tinhNgayHoc, useDuLieu, useGiuCho, useLuoi } from '../nen/man';
 
 /* Nghe chép chính tả: nghe từng câu rồi gõ lại, mỗi màn một câu (kho A.CHEP lấy từ OLMS, scripts/olms/kho.js).
    Lưu: copyBest['dict:bài'] kết quả tốt nhất, copyHist['dict:bài'] 30 lượt gần nhất, chepDo[bài] bài đang làm dở */
@@ -98,7 +98,8 @@ function DanhSach() {
     giu = useGiuCho(),
     q = tim.trim().toLowerCase(),
     L = A.CHEP.filter((x) => (loc === 'all' || x.nhom === loc) && (!q || (x.title + ' ' + x.canh).toLowerCase().includes(q))),
-    P = A.pager('chep', L, { per: 12, key: loc + q }),
+    luoi = useLuoi<HTMLDivElement>(),
+    P = A.pager('chep', L, { per: luoi.per, key: loc + q, don: 'pgkBai' }),
     H = Object.entries(o('copyHist')).filter(([k]) => A.CHEP.some((x) => 'dict:' + x.id === k)),
     luot = H.flatMap(([, h]) => h);
   return (
@@ -151,7 +152,7 @@ function DanhSach() {
         />
       </div>
       {L.length ? (
-        <div className="vt-grid grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5 max-759:grid-cols-[repeat(auto-fill,minmax(160px,1fr))] max-759:gap-3 nc-grid" data-pgl="chep">
+        <div className="vt-grid grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5 max-759:grid-cols-[repeat(auto-fill,minmax(160px,1fr))] max-759:gap-3 nc-grid" data-pgl="chep" ref={luoi.ref}>
           {P.rows.map((x) => (
             <TheBai key={x.id} x={x} />
           ))}

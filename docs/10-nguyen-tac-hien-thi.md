@@ -159,7 +159,7 @@ Lỗi gốc 16/12/2026: Bé Cam nổi đè đáp án, nút Nộp bài, nút Đã
 - **Màn làm bài** (bài học, đề, Thi thử đang làm, mọi màn câu hỏi trong Luyện tập, sổ câu sai): dưới 1024px Bé Cam ẩn hẳn. Hỏi Mentor vẫn có ở nút *Hỏi Mentor câu này* / *về bài này* trong màn. Từ 1024px bé thu nhỏ, nằm ngoài cột nội dung.
 - **Chừa đáy trang đúng bằng chỗ bé chiếm**: `tutor.js` đo `--fab-h` (0 khi bé ẩn, vd. trang thanh toán), `.content` và `#full` chừa `--fab-h + 12px` (điện thoại tối thiểu chỗ thanh tab). Cuộn hết trang thì không nút nào nằm dưới bé, và không thừa khoảng trắng ở trang không có bé.
 - **Thanh trên cùng trên điện thoại**: trang con thì nút quay lại thay chỗ logo, sau nó là tên trang (dài thì cắt "…", dưới 360px chỉ còn cho trình đọc màn hình). Không dùng `:has()` cho bố cục chính (máy cũ không hiểu), dùng class `has-crumb` do app.js gắn.
-- **Khách từ 760px** (anh 28/12/2026, trang Giỏ hàng): menu đã nằm trên thanh nên không hiện nút quay lại và đường dẫn kiểu "Học phí › Giỏ hàng". Logo, menu, nút Đăng nhập đứng yên một chỗ ở mọi trang, thẳng mép nội dung; 760 đến 859px thì menu canh giữa khoảng còn lại để nút giỏ không đè. Điện thoại vẫn có nút quay lại và tên trang; học viên đã đăng nhập (menu bên trái) giữ đường dẫn. Smoke tự so vị trí giữa các trang.
+- **Khách từ 760px** (anh 28/12/2026, trang Giỏ hàng): menu đã nằm trên thanh nên không hiện nút quay lại và đường dẫn kiểu "Học phí › Giỏ hàng". Logo, menu, nút Đăng nhập đứng yên một chỗ ở mọi trang, thẳng mép nội dung; 760 đến 859px thì menu canh giữa khoảng còn lại để nút giỏ không đè. Điện thoại vẫn có nút quay lại và tên trang; học viên đã đăng nhập (menu bên trái) giữ đường dẫn. Smoke tự so vị trí giữa các trang. Thêm mục vào thanh này thì đo ở 760, 800, 860, 1024, 1100px **cả khi có nút giỏ** (bật mua), vì nút giỏ chiếm thêm 52px: 30/12/2026 năm mục từng đè logo và nút Đăng nhập. Dưới 1100px dùng tên ngắn, dưới 860px thu chữ, logo và bỏ hình ở nút Đăng nhập; `smoke-test.js` đo các cỡ này.
 - Thêm thứ nổi mới (nút, thanh, bong bóng): phải nêu nó đè gì ở 320, 390, 768, 1023, 1280 và chừa chỗ theo cách trên.
 - Smoke (`scripts/smoke-test.js`) tự kiểm: nút quay lại không bị đè hay bị nén; Bé Cam không đè nút nào khi mở màn làm bài và khi cuộn hết trang; bài học và Thi thử đang làm ở 320, 768, 1023, 1280.
 
@@ -228,11 +228,14 @@ Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Ment
 - **Đợt 17/12 đã đổi (app):** Early bird `EARLY.title` "Chỉ {gio} giờ thôi, nhanh tay kẻo lỡ" → "Giá ưu đãi trong {gio} giờ" (cả `content-data.js`); 7 dòng chữ phòng Mentor trong `MENTOR_ROOM` (`rPause`, `rEtaPause`, `tPauseM`, `backText` và mô tả ô) từ "Thầy" sang "Mentor"; câu bé Đào "Lần sau chắc chắn đúng" → "Làm lại lần nữa là nhớ". Phần lớn chữ app (tour, trang học, thanh toán) đã đúng giọng, giữ nguyên.
 - **Khi audit:** tìm các cụm trên và "IELTS The Tutors" trong app, admin, Cổng Mentor, tour, web; đọc riêng tiêu đề và câu đầu từng trang.
 
-## 20. Danh sách, bảng dài: chia trang bằng một thành phần chung (17/12/2026, anh góp ý bảng "Lượt đã gặp gần đây" ở Cổng Mentor)
+## 20. Danh sách, bảng dài: học viên bấm Xem thêm, quản trị chia trang, chung một thành phần (17/12/2026; đổi 30/12/2026, anh: "Không phân trang theo trước sau như vậy bấm xem thêm bên dưới sẽ generate tiếp")
+
+- **App học viên: nút "Xem thêm" ở cuối danh sách**, không có Trước, Sau. Bấm thì mục tiếp theo nối vào bên dưới, màn đứng yên; dưới nút ghi "Đang hiện 20 trên 249 bài". Mở một mục rồi quay lại thì các mục đã mở và chỗ đang xem còn nguyên. Lọc, tìm luôn chạy trên toàn bộ danh sách, đổi lọc thì hiện lại từ đầu. Lưới thẻ dùng `useLuoi` để mỗi lần hiện luôn tròn hàng, ít nhất `DISPLAY.perGrid` = 20 thẻ. Bấm sang một trang khác rồi trở lại ngay cũng tính là quay lại, như chỗ cuộn. Áp ở: Nghe chép, Từ vựng, Sổ tay từ, Sổ câu sai, Tiến độ, lịch sử Hỏi Mentor, Lịch sử mua.
+- **Trang quản trị, Cổng Mentor: vẫn Trước, Sau** (`admin: true`): bảng để tra cứu, cần số trang. Các gạch đầu dòng dưới đây nói "trang" là cho hai nơi này.
 
 - **Khi nào:** mọi danh sách, bảng mà số mục tăng theo dữ liệu thật (lượt gặp, tin nhắn, phản ánh, yêu cầu tư vấn, hồ sơ thi, lịch sử, đơn hàng, câu sai, từ vựng, bảng nội dung trong admin) phải chia trang; không cắt cứng "40 mục gần nhất" rồi bỏ phần còn lại. Danh sách cố định ngắn (gói, phòng, khóa) không cần.
-- **Một thành phần duy nhất:** `A.pager(id, list, { admin, key, per })` trong `src/js/util.js`, CSS `.pgr` trong `app.css`. Không tự viết nút Trước/Sau riêng. Thanh nằm ngay dưới danh sách: trái "1–15 trong 37", phải Trước · Trang 1/3 · Sau; điện thoại căn giữa, hai dòng. Chỉ có 1 trang thì không hiện thanh.
-- **Số mục mỗi trang:** admin › Cài đặt › Cỡ hiển thị (`DISPLAY.perPage` = 10 cho app học viên, `perPageAdmin` = 15 cho trang quản trị và Cổng Mentor). Danh sách dòng thấp (Sổ tay từ vựng) được gấp đôi; lịch sử Hỏi Mentor giữ số riêng `histPer`. Chữ trên thanh sửa ở Chữ trên app (`pgPrev`, `pgNext`, `pgPage`, `pgRange`...).
+- **Một thành phần duy nhất:** `A.pager(id, list, { admin, key, per })` trong `src/js/util.js`, CSS `.pgr` trong `app.css`. Không tự viết nút Trước/Sau, Xem thêm riêng. Thanh ở quản trị nằm ngay dưới danh sách: trái "1–15 trong 37", phải Trước · Trang 1/3 · Sau; điện thoại căn giữa, hai dòng. Chỉ có 1 trang thì không hiện thanh.
+- **Số mục mỗi trang:** admin › Cài đặt › Cỡ hiển thị (`DISPLAY.perPage` = 10 mục mỗi lần hiện ở app học viên, `perPageAdmin` = 15 cho trang quản trị và Cổng Mentor). Danh sách dòng thấp (Sổ tay từ vựng) được gấp đôi; lịch sử Hỏi Mentor giữ số riêng `histPer`. Chữ trên thanh sửa ở Chữ trên app (`pgPrev`, `pgNext`, `pgPage`, `pgRange`...).
 - **Giữ bộ lọc, về trang 1 khi đổi lọc:** truyền bộ lọc / chữ tìm đang dùng vào `key`; đổi lọc là về trang 1, chuyển trang không đụng bộ lọc. Danh sách ngắn lại (xóa, đổi trạng thái) thì tự lùi về trang cuối còn lại.
 - **Không nhảy bố cục:** bấm chuyển trang thì đầu danh sách (kèm tiêu đề hoặc hàng lọc ngay trên, đánh dấu vỏ bằng `data-pgl="id"`) về sát dưới thanh trên cùng; tiêu điểm bàn phím ở lại nút cùng chiều. Chia theo nhóm hiển thị, không cắt đôi một nhóm (Lịch sử mua chia theo đơn).
 - **Danh sách tự làm mới** (Toàn bộ hàng chờ Mentor, anh chốt 17/12: học viên vào tuần tự nên cũng chia trang): lần vẽ lại tự động giữ trang đang xem; số thứ tự tính theo cả hàng, không theo trang.
@@ -403,13 +406,11 @@ Trang danh mục (khóa học, gói, module...) luôn hiện đủ mục cho ng�
 - **Mỗi lần đổi chỗ bán, soát đủ 3 nhóm**: khách, tài khoản chưa mua, người đã mua (chỉ VSTEP, chỉ APTIS, cả hai, hết hạn). Một chỗ sửa cho khách thường cũng thiếu ở tài khoản chưa mua (vd ổ khóa bài học, kỳ thi mở sẵn ở Luyện tập).
 - **Không bán thứ người mua chưa dùng được; thứ thuộc khóa thì theo hạn khóa** (anh 18/12/2026; riêng module từ 30/12/2026 mở hết, không bán): đề luyện, thi thử là một phần của khóa nên hết hạn thì khóa theo (vẫn giữ và mở lại phần đã làm). Mỗi khi thêm sản phẩm hay quyền mới: hỏi "người mua lúc này có dùng được ngay không", "hết hạn thì cái gì còn, cái gì khóa", rồi soát mọi lối vào (danh sách, link thẳng, Kế hoạch, Luyện nhanh, thẻ ở Trang chủ, giỏ, thanh toán) cho cùng một luật.
 
-## 35. Họa tiết nền: giữ cho sinh động, nhưng không nằm sau chữ, nút (18/12/2026)
-Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa tiết lọt sau chữ, nút ở khung chào trên điện thoại), rồi "nền trơn làm chán quá" khi bỏ hẳn. Anh chọn phương án 2: họa tiết quanh bé.
-- Họa tiết LẶP (lát cam, tim, hạt dâu, chấm, sọc..., kể cả đặt bằng `::before`/`::after`) đặt theo **vùng**, không phủ cả khung: chỉ trải sau vùng hình minh họa / bé (ví dụ khung chào: `.bd-stage`, `.gta-side`), còn cột chữ, tiêu đề, nút chính để nền trơn (chuyển màu nhạt). Vùng thuần trang trí (ảnh bìa khóa `.c-cover`) và sọc báo trạng thái trong thanh dữ liệu (`.wk-bar i.few`, `.mqw-bar i.few`, `.ve-seg.fast .ve-bar`) vẫn được dùng.
-- Mọi thứ nằm trên vùng họa tiết phải có **nền đặc**: bóng thoại, thanh chọn (`.bd-seg` nền `--card`, không trong suốt), link có nền viên, hình bé có quầng nền thẻ phía sau. Thanh chọn nền bán trong suốt sẽ lộ họa tiết, coi là lỗi. Nếu trong vùng họa tiết có khối đặc lớn (thẻ học thử của khách), cho họa tiết mờ hẳn trước khối đó; đừng để họa tiết chỉ còn dải mép chạy quanh khối (thành viền hoa văn). Trên điện thoại cột bé xếp dọc gần kín bóng thoại, thanh chọn: họa tiết chỉ là một cụm nhỏ quanh hình bé (mask hình bầu dục), không trải theo cả cột (lỗi 18/12/2026: dải họa tiết mỏng chạy quanh thanh chọn bé và link "Xem phong cách từng bé").
-- Không trông vào "làm mờ dần (mask) cả khung": khung hẹp, trên điện thoại nội dung phủ kín nên họa tiết vẫn lọt sau chữ. Mask chỉ dùng để mép vùng họa tiết mềm (khoảng 40-70px).
-- Không bỏ hẳn họa tiết chỉ vì rối: nền trơn làm app chán (anh 18/12/2026). Sửa bằng cách dời họa tiết sang vùng không có chữ.
-- `--bdm` (họa tiết từng bé) khai báo trong `src/css/app.css`; web giới thiệu đọc qua `sync-from-app.js`. Áp dụng cả app, admin, Cổng Mentor và web giới thiệu. Khi audit, chụp cả điện thoại (360px), cả khách lẫn học viên.
+## 35. Nền sau bé để trơn, không rải họa tiết (30/12/2026, thay cách làm 18/12)
+Anh 30/12: "bỏ phông nền dâu tây phía sau cho tao". Trước đó (18/12) app rải hạt dâu, lát cam, tim quanh bé; nay bỏ hẳn cho cả ba bé, ở app và web giới thiệu. Đừng thêm lại.
+- Khối có bé: nền chuyển màu nhạt theo màu bé, không hình lặp phía sau. Muốn sinh động thì dùng bé, lời bé, ảnh app thật.
+- Còn giữ: chấm, sọc, ô lưới nhạt phân biệt VSTEP, APTIS, TOEIC ở thẻ khóa khi có từ hai kỳ thi (`--exm`), sọc báo trạng thái trong thanh dữ liệu, ảnh bìa khóa. Các hình lặp này đặt ở vùng không có chữ, nút; vật nằm trên phải có nền đặc.
+- Kiểm: `scripts/lop-chung-test.js` báo nếu `--bdm` quay lại `app.css`.
 
 ## 36. Gợi ý, mẹo phải đọc được khi xem lướt (22/12/2026, họp 21/12: "gợi ý quá mờ nhạt")
 - Chữ gợi ý, mẹo dành cho học viên: từ 15px, màu `--ink` hoặc `--ink2`, không dùng `--mute`, không viết hoa cả dòng. Bóng đèn `icon.bulb` màu `--amb`.
@@ -770,6 +771,7 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 - Màu phải đủ rõ trên nền trắng và nền mục đang mở (tương phản từ 3:1 trên nền trắng).
 - Thêm mục menu mới thì thêm một màu vào `DISPLAY.navMau` (khóa là tên icon; ba kỳ thi dùng khóa vstep, aptis, toeic) và một ô ở `KF['DISPLAY.navMau']` trong `admin.js`. Sửa màu: admin › Cỡ hiển thị. Kiểm: `scripts/mau-menu-test.js`.
 - **Mục con cũng có biểu tượng** (30/12/2026, Team academic: "Thêm icon cho 2 Vstep, Aptis"): nhánh nào trong menu trái cũng vậy, để chữ thẳng hàng. Màu mục con khác mọi mục đang thấy trong menu.
+- **Menu trang quản trị, Cổng Mentor và Quản trị web cũng vậy** (30/12/2026, Team academic: "Thêm màu cho các icon trong admin"): mỗi mục, mỗi nhóm một màu, hai dòng đứng cạnh nhau phải khác hẳn nhau. Mục con trong nhóm không có biểu tượng. Mũi tên mở nhóm, Đăng xuất giữ màu chữ. App, Cổng Mentor: `DISPLAY.navMauQt` (`A.mauMucQt`, khóa là tên icon ở `SECTIONS`), sửa ở Cỡ hiển thị; thêm nhóm mới thì thêm một màu và một ô ở `KF['DISPLAY.navMauQt']`. Quản trị web: `GMAU` trong `assets/admin/admin.js` của repo web.
 
 ## 68. Ô chọn xổ xuống: một kiểu cho mọi nơi, chữ không bị cắt (30/12/2026, Team academic gửi ảnh ô chọn chặng ở Tiến độ: "bị che mất chữ và các dropdown bị xấu")
 
@@ -837,7 +839,19 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Điện thoại: chữ và nút trước, con đường bên dưới, bớt chỗ, bỏ thẻ tên phần vì dòng phía trên đã ghi.
 - Kiểm: `scripts/the-chang-test.js`.
 
-## 75. Lịch dài thì vẽ thành đường các nút, chi tiết hiện khi rê chuột (30/12/2026, anh: "thiết kế lại lộ trình với số nút bằng với số ngày và hover vào nút ngày đó sẽ hiển thị chi tiết")
+## 75. Màn mở đầu của khách: một thẻ tính, một bé to, một khung máy (30/12/2026, anh gửi ảnh mẫu: "Thiết kế lại trang giới thiệu này")
+
+- Trái: tiêu đề hai dòng cân nhau, một câu dẫn, rồi MỘT thẻ "Tính toán lộ trình" chứa cả chỗ chọn (trên) và thẻ trắng kết quả (dưới: số tháng, các chặng, học phí, nút chính). Không để hàng chọn nằm trần trên nền. Link phụ "Tính theo ngày thi" ở đầu thẻ, không chen dưới nút chính.
+- Phải: hàng chọn bé đứng trên cùng, lời bé, bé to ở giữa có bốn biểu tượng việc trong app, khung máy ở mép phải. Bốn biểu tượng dùng biểu tượng và màu của menu (mục 67), chỉ để minh họa, không bấm.
+- Khung máy: viền titan, thanh trạng thái, vạch dưới nằm ngoài clip; màn bên trong luôn là clip app thật. Không vẽ thêm lịch, chuông hay nút app không có. Mọi trang khách dùng chung khung này (`DienThoai` ở `next/man/khach/chung.tsx`); thẻ thu nhỏ giữ khung cũ (mục 55).
+- Chọn từng câu thì tiêu đề, khung máy đứng yên (canh theo mép trên), thẻ chỉ dài xuống dưới. Màn máy tính thấp bỏ câu dẫn từ đầu, không đợi chọn xong mới bỏ.
+- Khách thi gấp: thẻ nói thẳng chưa kịp kèm nút Đổi ngày thi, lời bé cũng nói theo ngày thi, không để "5 tháng" đứng cạnh "2 tháng" mà không giải thích. Có ngày thi mà gói dài hơn lộ trình (3 tháng học, gói 4 tháng) thì ghi lý do ngay dưới các chặng.
+- Clip lộ trình mở bằng việc hôm nay và 7 ngày học tới, đếm ngược ngày thi đến sau.
+- Vừa một khung hình như mục 71. Máy tính: trọn thẻ và khung máy, kể cả lộ trình bốn chặng, chặng cấp tốc tên dài, khách thi gấp có thêm một dòng. Điện thoại: giá và nút chính bám đáy màn khi thẻ còn trong tầm mắt.
+- Lộ trình dài hơn gói dài nhất (12 tháng) thì ghi "Học phí 12 tháng đầu", không để khách tưởng đó là tiền cả lộ trình.
+- Kiểm: `CHI=mo-dau node scripts/mot-khung-test.js` (~10 giây).
+
+## 76. Lịch dài thì vẽ thành đường các nút, chi tiết hiện khi rê chuột (30/12/2026, anh: "thiết kế lại lộ trình với số nút bằng với số ngày và hover vào nút ngày đó sẽ hiển thị chi tiết")
 
 - Gần hai trăm thẻ chữ thì không ai đọc. Một ngày một nút, nhìn là thấy dài bao nhiêu, đang ở đâu, chặng nào tới khi nào; việc của từng ngày chỉ hiện khi rê chuột, chạm, đi bằng phím mũi tên.
 - Số nút đúng bằng số ngày học ghi ở tiêu đề. Khúc chia theo chặng thật, không chia đều 25 ngày cho đẹp.

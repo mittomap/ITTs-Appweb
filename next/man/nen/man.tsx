@@ -1,11 +1,11 @@
-import { Component, createContext, useCallback, useContext, useLayoutEffect, useReducer, useRef, type ReactNode } from 'react';
+import { Component, createContext, useCallback, useContext, useLayoutEffect, useReducer, useRef, useState, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import { A, type Man } from './app';
 
 /* Nối màn React vào bảng đường dẫn của app (src/js/app.js). app.js gọi A.views.<tên>(tham số), nhận { title, crumb, guard... } rồi mount() vào #view.
    - Mỗi lần vào màn là một gốc React mới, rời màn thì gỡ: việc gì cần còn khi quay lại thì lưu ở A.store hoặc sessionStorage, không để trong useState.
-   - re(): app báo dữ liệu chung vừa đổi (A.rerenderView: mua xong, đồng bộ, đổi bé, bấm chia trang), màn vẽ lại, giữ nguyên trạng thái đang làm. */
+   - re(): app báo dữ liệu chung vừa đổi (A.rerenderView: mua xong, đồng bộ, đổi bé, bấm Xem thêm), màn vẽ lại, giữ nguyên trạng thái đang làm. */
 /* full: màn chiếm cả trang, không có khung app (đang làm đề, đang thi). bare: thanh trên chỉ có logo, không menu (nhập mã voucher) */
 export type Mo = { title: string; crumb?: [string, string]; edit?: () => string; path?: () => string; full?: boolean; bare?: boolean; none?: boolean; than: ReactNode };
 const vung = () => (document.getElementById('full') || document.getElementById('view'))!;
@@ -117,6 +117,20 @@ export function useNghe(loai: 'click' | 'change' | 'input', fn: (e: Event) => vo
 /* Bấm lọc, đổi tab: vẽ lại mà trang không nhảy */
 export function useGiuCho() {
   return useCallback((nut: Element, doi: () => void) => A.giuCho(nut, () => flushSync(doi)), []);
+}
+/* Lưới thẻ có nút Xem thêm: mỗi lần hiện ít nhất DISPLAY.perGrid thẻ và luôn tròn hàng, dù màn đang xếp mấy cột (2 cột: 20, 3 cột: 21, 5 cột: 20) */
+export function useLuoi<E extends HTMLElement>() {
+  const ref = useRef<E>(null),
+    [cot, datCot] = useState(4);
+  const dem = () => {
+    if (ref.current) datCot(getComputedStyle(ref.current).gridTemplateColumns.split(' ').length);
+  };
+  useLayoutEffect(dem);
+  useLayoutEffect(() => {
+    addEventListener('resize', dem);
+    return () => removeEventListener('resize', dem);
+  }, []);
+  return { ref, per: cot * Math.ceil(A.pagerLuoi() / cot) };
 }
 /* Vừa đổi dữ liệu chung bằng một nút nằm trong mảnh con: cả màn và số trên khung cùng vẽ lại, nút đứng yên */
 export const veLai = (nut: Element | null) => A.giuCho(nut, () => A.rerenderView());

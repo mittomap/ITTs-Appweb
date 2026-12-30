@@ -39,6 +39,7 @@ export type KhoaHoc = {
   targetName: string;
   band: string;
   sessions: number;
+  hours?: number; /* tổng giờ cả chặng */
   mins?: number;
   altOf?: string; /* bản học nhanh của chặng nào */
   draft?: boolean;
@@ -649,6 +650,7 @@ export interface AppCu {
   LOGO: string;
   datTieuDe(t: string): void; /* tiêu đề thẻ trình duyệt; khách vào từ Google thì giữ tiêu đề RULES.seo */
   khung: (o: HTMLElement, v: Man, hash: string, moi: boolean) => void;
+  mauMucQt(icon: string): string; /* như mauMuc, cho menu trang quản trị và Cổng Mentor (DISPLAY.navMauQt) */
   mauMuc(icon: string): string; /* màu biểu tượng mục menu (DISPLAY.navMau), '' là theo màu chữ */
   menuCua(hash: string): { trai: MucMenu[]; duoi: MucMenu[]; them: boolean };
   tryStops(): { href: string; ten: string; loi: string; re: RegExp }[];
@@ -771,15 +773,16 @@ export interface AppCu {
   buddyInfo(): { color: string };
   bName(): string;
   lineText(kieu: string, hat?: number, n?: number): string;
-  buddyChips(): string;
+  buddyChips(mode?: 'stage' | 'tran'): string;
   toast(t: string, o?: string | { type?: string; day?: 1; long?: boolean; key?: string }): void;
   toastClose(key: string): void;
   tieng(k: 'ok' | 'no' | 'some'): boolean;
   words(t: string): number;
   money(n: number): string;
   fmtDate(d: number | Date): string;
-  pager<T>(id: string, ds: T[], o?: { per?: number; key?: string; prev?: string; next?: string; pageT?: string }): { rows: T[]; html: string };
+  pager<T>(id: string, ds: T[], o?: { per?: number; key?: string; don?: string }): { rows: T[]; html: string };
   pagerPer(): number;
+  pagerLuoi(): number;
   DIFFS: [string, string][];
   diff(lv?: string): { key: string; name: string };
   diffOk(dangLoc: string, lv: string): boolean;

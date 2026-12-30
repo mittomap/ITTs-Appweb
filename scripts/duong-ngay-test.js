@@ -1,4 +1,4 @@
-/* Đường các ngày ở Lộ trình (next/man/lo-trinh/DuongNgay.tsx, docs/10 mục 75): 10 tình trạng học viên x 4 cỡ màn.
+/* Đường các ngày ở Lộ trình (next/man/lo-trinh/DuongNgay.tsx, docs/10 mục 76): 10 tình trạng học viên x 4 cỡ màn.
    Kiểm: số nút đúng bằng số ngày học, ngày tăng dần không sót không trùng, số thứ tự nối tiếp ngày đã học, khúc theo đúng chặng có bài, cờ chỉ cắm khi học hết chặng,
    nút kề nhau nằm cạnh nhau (đường liền), nhãn không đè nhau, không tràn, rê chuột hoặc chạm hiện đúng việc của ngày.
    Chạy: python3 scripts/may-chu.py & node scripts/duong-ngay-test.js   (~40 giây; ANH=/tmp/dn chụp từng ca; CA="tên ca" chạy một ca; smoke-test.js tự gọi). Không gọi máy chủ thật. */

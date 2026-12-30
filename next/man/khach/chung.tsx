@@ -89,8 +89,8 @@ const LOI: Record<Canh, [number, string, string, string][]> = {
     [8.2, 'win', 'gxSay_vh3', 'Trả lời xong mới học tiếp, nhớ lâu hơn hẳn!'],
   ],
   'lo-trinh': [
-    [0, 'hi', 'gxSay_lt1', 'Có ngày thi, app chia việc tới đúng hôm đó.'],
-    [2.6, 'ok', 'gxSay_lt2', 'Mở app ra là biết hôm nay học gì.'],
+    [0, 'ok', 'gxSay_lt2', 'Mở app ra là biết hôm nay học gì.'],
+    [4, 'hi', 'gxSay_lt1', 'Có ngày thi, app chia việc tới đúng hôm đó.'],
   ],
   'thi-thu-diem': [
     [0, 'win', 'gxSay_tt1', 'Nộp bài thi thử là có điểm liền.'],
@@ -119,7 +119,23 @@ export function DienThoai({ c, nho, luc }: { c: Canh; nho?: boolean; luc?: (giay
     return () => io.disconnect();
   }, [c]);
   return (
-    <div className={'gx-dev ph' + (nho ? ' sm' : '')}>
+    <div className={'gx-dev ph' + (nho ? ' sm' : '')} data-cv={c}>
+      {/* khung máy: thanh trạng thái nằm ngoài clip, không che màn app (thẻ thu nhỏ thì không có) */}
+      {nho ? null : (
+        <div className="gx-dtt" aria-hidden="true">
+          <span>9:41</span>
+          <i />
+          <svg width="44" height="12" viewBox="0 0 44 12" fill="currentColor">
+            <rect x="0" y="7" width="2.6" height="4" rx="1" />
+            <rect x="4" y="5" width="2.6" height="6" rx="1" />
+            <rect x="8" y="2.5" width="2.6" height="8.5" rx="1" />
+            <rect x="12" y="0" width="2.6" height="11" rx="1" />
+            <rect x="21.5" y="0.5" width="19" height="10.5" rx="3" fill="none" stroke="currentColor" opacity=".45" />
+            <rect x="23.2" y="2.2" width="15.6" height="7.1" rx="1.8" />
+            <rect x="41.5" y="4" width="1.6" height="3.6" rx=".8" opacity=".5" />
+          </svg>
+        </div>
+      )}
       {yen ? (
         <img src={po} alt="" loading="lazy" />
       ) : (
@@ -138,11 +154,15 @@ export function DienThoai({ c, nho, luc }: { c: Canh; nho?: boolean; luc?: (giay
           onTimeUpdate={luc ? (e) => luc(e.currentTarget.currentTime) : undefined}
         />
       )}
+      {nho ? null : <div className="gx-dhm" aria-hidden="true" />}
     </div>
   );
 }
-/* loi: câu cố định (vd lộ trình của khách), khi đó bé không đổi lời theo clip. Bấm bé: mở trợ lý, như bấm bé nổi */
-export function SanKhau({ c, loi, mat = 'win', co = 96 }: { c: Canh; loi?: string; mat?: string; co?: number }) {
+/* Biểu tượng quanh bé ở màn mở đầu: bốn việc app có thật (bài học, thi thử, sổ câu sai, tiến độ), cùng biểu tượng và màu với menu app */
+const QUANH = ['book', 'timer', 'redo', 'chart'];
+/* loi: câu cố định (vd lộ trình của khách), khi đó bé không đổi lời theo clip. Bấm bé: mở trợ lý, như bấm bé nổi.
+   tren, chan: chỉ màn mở đầu có (chọn bé đứng trên lời bé, dòng ghi dưới khung máy); có tren thì bé to, có biểu tượng quanh */
+export function SanKhau({ c, loi, mat = 'win', co = 96, tren, chan }: { c: Canh; loi?: string; mat?: string; co?: number; tren?: ReactNode; chan?: ReactNode }) {
   const L = LOI[c],
     goc = useRef<HTMLDivElement>(null),
     bong = useRef<HTMLDivElement>(null),
@@ -183,7 +203,8 @@ export function SanKhau({ c, loi, mat = 'win', co = 96 }: { c: Canh; loi?: strin
     b.classList.add('gx-pop');
   };
   return (
-    <div className="gx-stg grid grid-cols-[minmax(0,1fr)_auto] [align-items:end] gap-3.5 max-759:grid-cols-[minmax(0,1fr)_188px] max-759:gap-2" data-stg={c} data-fix={loi ? '1' : undefined} ref={goc}>
+    <div className={(tren ? 'gx-stto ' : '') + 'gx-stg grid grid-cols-[minmax(0,1fr)_auto] [align-items:end] gap-3.5 max-759:grid-cols-[minmax(0,1fr)_188px] max-759:gap-2'} data-stg={c} data-fix={loi ? '1' : undefined} ref={goc}>
+      {tren ? <div className="gx-stchon">{tren}</div> : null}
       <div className="gx-stbe flex flex-col items-end gap-1.5 pb-7 min-w-0 max-759:pb-3 cursor-pointer" onClick={() => A.assistOpen && A.assistOpen()}>
         <div className="gx-obub [&_p]:mx-0 [&_p]:mt-0.5 [&_p]:mb-0 gx-pop" aria-live="polite" ref={bong}>
           <TenBe />
@@ -195,9 +216,19 @@ export function SanKhau({ c, loi, mat = 'win', co = 96 }: { c: Canh; loi?: strin
               <Hinh mood={m} s={co} />
             </span>
           ))}
+          {tren
+            ? QUANH.map((ve) => (
+                <i key={ve} className="gx-oq4" aria-hidden="true" style={{ color: A.mauMuc(ve) || undefined }}>
+                  <Icon ve={ve} s={20} />
+                </i>
+              ))
+            : null}
         </div>
       </div>
-      <DienThoai c={c} luc={loi ? undefined : doi} />
+      <div className="gx-stdt">
+        <DienThoai c={c} luc={loi ? undefined : doi} />
+        {chan}
+      </div>
     </div>
   );
 }
@@ -298,64 +329,6 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, phu, R: R0, tre }: { ex
           <Html h={hoan} />
         </p>
       ) : null}
-    </div>
-  );
-}
-const gocCua = (c: KhoaHoc) => c.altOf || c.id;
-/* Mỗi thẻ chặng một màu sáng riêng (anh 30/12/2026): [nền thẻ, màu nút và nhãn]. Hai tốc độ của cùng một chặng đứng cạnh nhau nên lấy hai màu gần nhau.
-   Màu nút trên chữ trắng, chữ màu trên nền trắng đều từ 4.5:1 trở lên */
-const MAU_CHANG = [
-  ['#FFE6D1', '#B8480A'],
-  ['#FFF0B3', '#955600'],
-  ['#D8F5DE', '#15703A'],
-  ['#D6EDFF', '#0B5CAD'],
-  ['#E8E0FF', '#5B2DB3'],
-  ['#FFDFEB', '#B0245F'],
-];
-/* Lưới thẻ chặng: máy tính mỗi cột một chặng, mỗi hàng một tốc độ; máy tính bảng mỗi hàng một chặng; điện thoại một cột.
-   Các chặng không đủ số tốc độ như nhau thì xếp lần lượt */
-export function LuoiChang({ duong, children }: { duong: KhoaHoc[]; children: ReactNode }) {
-  const dem: Record<string, number> = {};
-  duong.forEach((c) => {
-    dem[gocCua(c)] = (dem[gocCua(c)] || 0) + 1;
-  });
-  const so = Object.values(dem),
-    deu = so.length > 1 && so.length < 5 && so.every((n) => n === so[0]);
-  return (
-    <div className={'gx-legc' + (deu ? ' cot' : '')} style={{ '--cot': so.length, '--hang': so[0] } as CSSProperties}>
-      {children}
-    </div>
-  );
-}
-/* Một chặng: tên chặng, tốc độ, nội dung, một nút. href: cả thẻ là một liên kết (nút chỉ là hình) */
-export function OChang({ c, i, hop, nho, chan, href }: { c: KhoaHoc; i: number; hop: boolean; nho: ReactNode; chan: ReactNode; href?: string }) {
-  const [nen, dam] = MAU_CHANG[i % MAU_CHANG.length]!,
-    co2 = A.COURSES.some((x) => x.altOf === gocCua(c)) /* chặng chỉ có một chương trình thì không ghi tốc độ */,
-    tocDo = co2 ? ((G().paceOptions || []).find((x) => x[0] === A.speedOf(c)) || [])[1] : '',
-    ruot = (
-      <>
-        <span className="flex flex-wrap items-center gap-1.5">
-          {tocDo ? <span className="gx-lnh">{U('gfLegSp', 'Tốc độ {ten}', { ten: tocDo })}</span> : null}
-          {hop ? (
-            <span className="gx-lnh dam">
-              <Icon ve="check" s={13} />
-              {U('gtFit', 'Trong lộ trình')}
-            </span>
-          ) : null}
-        </span>
-        <b className="text-22 leading-[1.25] font-bold">{U('gfLeg', 'Chặng {ten}', { ten: A.stageRange(c) || K().chang(c.id) })}</b>
-        {nho}
-        <span className="mt-auto pt-2.5 flex items-center gap-x-3 gap-y-2 flex-wrap">{chan}</span>
-      </>
-    ),
-    mau = { '--lt': nen, '--ld': dam } as CSSProperties;
-  return href ? (
-    <a className="gx-lc" style={mau} href={href}>
-      {ruot}
-    </a>
-  ) : (
-    <div className="gx-lc" style={mau}>
-      {ruot}
     </div>
   );
 }

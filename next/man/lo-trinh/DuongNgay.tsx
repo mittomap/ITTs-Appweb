@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { A, type NgayHoc, type TongQuanLoTrinh } from '../nen/app';
 import { Icon, kieu } from '../nen/chung';
 
-/* Toàn bộ lộ trình là một con đường, mỗi ngày học đúng một nút (anh gửi mẫu 30/12/2026, docs/10 mục 75).
+/* Toàn bộ lộ trình là một con đường, mỗi ngày học đúng một nút (anh gửi mẫu 30/12/2026, docs/10 mục 76).
    Chia khúc theo chặng thật của học viên: A.loTrinh khuc() ở src/js/views/plan.js. Rê chuột, chạm, đi bằng phím mũi tên thì hiện khung chi tiết của ngày: src/js/duong-buoi.js (data-rdh) */
 const L = A.loTrinh,
   t = A.uiTx,
