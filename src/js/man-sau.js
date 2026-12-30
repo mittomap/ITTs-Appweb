@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu c6603a0ba2028d74 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 07b1d085dbe822be */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -2101,7 +2101,7 @@
       const do1 = () => {
         el.removeAttribute("data-gon");
         const R = [...el.querySelectorAll("[data-nhan]")].map((x) => x.getBoundingClientRect());
-        const de = R.some((a, i) => R.slice(i + 1).some((b) => a.left < b.right + 2 && b.left < a.right + 2 && a.top < b.bottom && b.top < a.bottom));
+        const de = R.some((a, i) => R.slice(i + 1).some((b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1));
         el.toggleAttribute("data-gon", de);
       };
       do1();
