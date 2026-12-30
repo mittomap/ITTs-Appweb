@@ -166,9 +166,9 @@ export const zoomBam = (a: string, b: HTMLElement) => {
     });
   if (a === 'mqztk') {
     const lanDau = !(S.ZCF && (S.ZCF.sdk.set || S.ZCF.api.set));
-    const quyen = ['meeting:read:meeting:admin', 'user:read:zak:admin', 'meeting:update:meeting:admin'].map((q) => `<code class="block">${q}</code>`).join('');
+    const quyen = ['meeting:read:meeting:admin', 'user:read:zak:admin', 'meeting:update:meeting:admin'].map((q) => `<code class="mt-1 block">${q}</code>`).join('');
     const P = ((S.ZCF && S.ZCF.rooms) || []).filter((x: any) => x.set);
-    const khoi = (t: string, phu: string, trong: string) => `<section class="flex flex-col gap-2.5"><div><h3 class="m-0 text-base">${t}</h3><p class="muted m-0">${phu}</p></div>${trong}</section>`;
+    const khoi = (t: string, phu: string, trong: string) => `<section class="flex flex-col gap-2.5"><div><h3 class="m-0 text-[16px]">${t}</h3><p class="muted m-0">${phu}</p></div>${trong}</section>`;
     return hop({
       title: lanDau ? 'Nhập khóa Zoom' : 'Đổi tài khoản Zoom',
       cls: '',
