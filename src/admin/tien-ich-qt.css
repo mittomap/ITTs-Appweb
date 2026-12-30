@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu bd05afc31c11e8f4 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu cdbba02b3f8c844f */
 *,
 ::before,
 ::after {
@@ -3018,6 +3018,12 @@
   .max-759\:mx-3\.5 {
     margin-inline: calc(4px * 3.5);
   }
+  .max-759\:mt-4 {
+    margin-top: calc(4px * 4);
+  }
+  .max-759\:mb-1 {
+    margin-bottom: 4px;
+  }
   .max-759\:block {
     display: block;
   }
@@ -3056,9 +3062,6 @@
   }
   .max-759\:grid-cols-\[auto_1fr\] {
     grid-template-columns: auto 1fr;
-  }
-  .max-759\:grid-cols-\[minmax\(0\,\.72fr\)_minmax\(0\,1fr\)\] {
-    grid-template-columns: minmax(0, .72fr) minmax(0, 1fr);
   }
   .max-759\:grid-cols-\[minmax\(0\,1fr\)_188px\] {
     grid-template-columns: minmax(0, 1fr) 188px;
@@ -3108,8 +3111,8 @@
   .max-759\:gap-y-0\.5 {
     row-gap: calc(4px * 0.5);
   }
-  .max-759\:gap-y-6 {
-    row-gap: calc(4px * 6);
+  .max-759\:gap-y-4 {
+    row-gap: calc(4px * 4);
   }
   .max-759\:overflow-x-auto {
     overflow-x: auto;

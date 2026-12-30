@@ -1405,6 +1405,7 @@ export interface AppCu {
     website?: string;
     facebook?: string;
     facebook2?: string;
+    hours?: string;
     branches?: string[];
     company?: string;
   };

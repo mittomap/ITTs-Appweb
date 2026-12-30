@@ -617,10 +617,13 @@ button.ses-h:hover{background:var(--soft2)}
 .ct-foot a{color:#F1EAE4;text-decoration:none;overflow-wrap:anywhere}
 .ct-foot a:hover{color:#fff;text-decoration:underline}
 @media (max-width:759px){
-  .ct-foot{padding-bottom:max(calc(84px + env(safe-area-inset-bottom)),calc(var(--fab-h,0px) + 12px))}
-  .ct-foot li a{display:inline-block;padding-block:11px}
-  .ct-cs .ct-ds{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);column-gap:14px}
+  .ct-foot{padding-top:32px;padding-bottom:max(calc(84px + env(safe-area-inset-bottom)),calc(var(--fab-h,0px) + 12px))}
+  .ct-foot li a{display:inline-block;padding-block:11.5px}
+  .ct-cs .ct-ds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
 }
+@media (min-width:760px) and (max-width:1359px){.ct-in{padding-inline:52px}}
+@media (min-width:760px) and (max-width:1023px){.ct-in{padding-inline:40px}}
+@media (min-width:1360px){.ct-foot{padding-bottom:40px}} /* bé nằm ngoài cột chữ nên khỏi chừa chỗ */
 /* giá ưu đãi */
 .course-card .price{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line);margin-top:auto}
 .price .pr-l{display:flex;flex-direction:column;gap:4px}

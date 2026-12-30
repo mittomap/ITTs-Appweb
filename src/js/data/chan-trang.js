@@ -5,7 +5,7 @@
   A.CHAN_TRANG = {
     "about": "App tự học của The Tutors cho người luyện thi VSTEP, APTIS, TOEIC, học trên điện thoại hoặc máy tính.",
     "legal": "VSTEP là kỳ thi đánh giá năng lực tiếng Anh theo Khung 6 bậc dùng cho Việt Nam. APTIS là kỳ thi của Hội đồng Anh. TOEIC là bài thi của ETS. The Tutors là trung tâm luyện thi, không phải đơn vị tổ chức thi. Bài học và đề trong app do trung tâm soạn theo cấu trúc đề, không phải đề chính thức.",
-    "biz": "Mã số doanh nghiệp 0316357711, đăng ký lần đầu 01/07/2020, thay đổi lần 2 ngày 03/06/2026, Phòng Đăng ký kinh doanh, Sở Tài chính Thành phố Hồ Chí Minh. Trụ sở: Số 4 Trần Văn Giáp, phường Phú Thạnh, TP. HCM. Đại diện: Nguyễn Lê Minh Chí, Giám đốc.",
+    "biz": "Mã số doanh nghiệp, mã số thuế 0316357711, đăng ký lần đầu 01/07/2020, thay đổi lần 2 ngày 03/06/2026, Phòng Đăng ký kinh doanh, Sở Tài chính Thành phố Hồ Chí Minh. Trụ sở: Số 4 Trần Văn Giáp, phường Phú Thạnh, TP. HCM. Đại diện: Nguyễn Lê Minh Chí, Giám đốc.",
     "colCourses": "Luyện thi",
     "colContact": "Liên hệ",
     "colPolicy": "Chính sách",

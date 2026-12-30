@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu a1ecf08eb00472ef */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu c9d70d9a59988f04 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -94,7 +94,7 @@
   var tuWeb = null;
   var daXin = false;
   var Cot = ({ ten, cls = "", children }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: cls, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { className: "m-0 mb-3 text-16 font-semibold text-white", children: ten }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { className: "m-0 mb-3 text-16 font-semibold text-white max-759:mb-1", children: ten }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", { className: "ct-ds m-0 p-0 list-none flex flex-col gap-2.5 text-15 max-759:gap-0 max-759:text-14", children })
   ] });
   var Muc = ({ href, ngoai, children }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { href, ...ngoai ? { target: "_blank", rel: "noopener" } : {}, children }) });
@@ -126,30 +126,42 @@
       return () => io.disconnect();
     }, []);
     const D = { ...A.CHAN_TRANG, ...tuWeb }, C = A.contact(), w = goc() + "/", so2 = (s) => s.replace(/\D/g, ""), KY = A.examList();
-    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("footer", { ref: o, className: "ct-foot", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "ct-in", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "grid grid-cols-[minmax(0,1.1fr)_minmax(0,.95fr)_minmax(0,1.2fr)_minmax(0,.9fr)] gap-8 max-1023:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1fr)] max-759:grid-cols-[minmax(0,.72fr)_minmax(0,1fr)] max-759:gap-x-3.5 max-759:gap-y-6", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "max-1023:col-span-full", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", { src: "assets/logo-white.png", width: "320", height: "164", alt: "The Tutors", loading: "lazy", className: "block h-14 w-auto mb-3" }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "m-0", children: D.about })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Cot, { ten: D.colCourses, children: [
-          D.exams.filter((x) => KY.includes(x.ex)).map((x) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Muc, { href: `${w}${x.slug}/`, ngoai: true, children: x.name }, x.ex)),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Muc, { href: "#/hoc-thu", children: A.uiTx("gNavTry") }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Muc, { href: "#/khoa-hoc", children: A.uiTx("gNavFee") })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Cot, { ten: D.colContact, children: [
-          C.zalo ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Muc, { href: "https://zalo.me/" + so2(C.zalo), ngoai: true, children: "Zalo " + C.zalo }) : null,
-          C.hotline ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Muc, { href: "tel:" + so2(C.hotline), children: "Hotline " + C.hotline }) : null,
-          C.email ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Muc, { href: "mailto:" + C.email, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DiaChi, { t: C.email }) }) : null,
-          [C.website, C.facebook2, C.facebook].filter((u) => !!u).map((u) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Muc, { href: u, ngoai: true, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DiaChi, { t: gon(u) }) }, u))
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cot, { ten: D.colPolicy, cls: "ct-cs max-759:col-span-full", children: D.policies.map((x) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Muc, { href: `${w}${x.slug}/`, ngoai: true, children: x.name }, x.slug)) })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "mt-7 pt-5 flex flex-col gap-1.5 text-13 [border-top:1px_solid_rgba(255,255,255,.14)] [&_p]:m-0", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: `© ${(/* @__PURE__ */ new Date()).getFullYear()} ${C.company || "The Tutors"}. ${D.biz}` }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: D.legal })
-      ] })
-    ] }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+      "footer",
+      {
+        ref: o,
+        className: "ct-foot",
+        onClick: (e) => {
+          const a = e.target.closest('a[href^="#/"]');
+          if (a && a.getAttribute("href") === A.loc.hash) scrollTo({ top: 0, behavior: "smooth" });
+        },
+        children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "ct-in", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "grid grid-cols-[minmax(0,1.1fr)_minmax(0,.95fr)_minmax(0,1.2fr)_minmax(0,.9fr)] gap-8 max-1023:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1fr)] max-759:grid-cols-[repeat(2,minmax(0,1fr))] max-759:gap-x-3.5 max-759:gap-y-4", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "max-1023:col-span-full", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", { src: "assets/logo-white.png", width: "320", height: "164", alt: "The Tutors", loading: "lazy", className: "block h-14 w-auto mb-3" }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "m-0", children: D.about })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Cot, { ten: D.colCourses, children: [
+              D.exams.filter((x) => KY.includes(x.ex)).map((x) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Muc, { href: `${w}${x.slug}/`, ngoai: true, children: x.name }, x.ex)),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Muc, { href: "#/hoc-thu", children: A.uiTx("gNavTry") }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Muc, { href: "#/khoa-hoc", children: A.uiTx("gNavFee") })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Cot, { ten: D.colContact, children: [
+              C.zalo ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Muc, { href: "https://zalo.me/" + so2(C.zalo), ngoai: true, children: "Zalo " + C.zalo }) : null,
+              C.hotline ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Muc, { href: "tel:" + so2(C.hotline), children: "Hotline " + C.hotline }) : null,
+              C.email ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Muc, { href: "mailto:" + C.email, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DiaChi, { t: C.email }) }) : null,
+              C.hours ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: A.uiTx("ftHours", { gio: C.hours }) }) : null,
+              [C.website, C.facebook2, C.facebook].filter((u) => !!u).map((u) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Muc, { href: u, ngoai: true, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DiaChi, { t: gon(u) }) }, u))
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cot, { ten: D.colPolicy, cls: "ct-cs max-759:col-span-full", children: D.policies.map((x) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Muc, { href: `${w}${x.slug}/`, ngoai: true, children: x.name }, x.slug)) })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "mt-7 max-759:mt-4 pt-5 flex flex-col gap-1.5 text-13 [border-top:1px_solid_rgba(255,255,255,.14)] [&_p]:m-0", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: `© ${(/* @__PURE__ */ new Date()).getFullYear()} ${C.company || "The Tutors"}. ${D.biz}` }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: D.legal })
+          ] })
+        ] })
+      }
+    );
   }
 
   // man/nen/chung.tsx

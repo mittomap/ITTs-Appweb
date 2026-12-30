@@ -15,7 +15,7 @@ let tuWeb: Partial<typeof A.CHAN_TRANG> | null = null,
   daXin = false;
 const Cot = ({ ten, cls = '', children }: { ten: string; cls?: string; children: ReactNode }) => (
   <div className={cls}>
-    <h2 className="m-0 mb-3 text-16 font-semibold text-white">{ten}</h2>
+    <h2 className="m-0 mb-3 text-16 font-semibold text-white max-759:mb-1">{ten}</h2>
     <ul className="ct-ds m-0 p-0 list-none flex flex-col gap-2.5 text-15 max-759:gap-0 max-759:text-14">{children}</ul>
   </div>
 );
@@ -68,9 +68,17 @@ export function ChanTrang() {
     so = (s: string) => s.replace(/\D/g, ''),
     KY = A.examList();
   return (
-    <footer ref={o} className="ct-foot">
+    <footer
+      ref={o}
+      className="ct-foot"
+      onClick={(e) => {
+        /* bấm mục của chính trang đang xem: địa chỉ không đổi nên tự lên đầu trang */
+        const a = (e.target as Element).closest('a[href^="#/"]');
+        if (a && a.getAttribute('href') === A.loc.hash) scrollTo({ top: 0, behavior: 'smooth' });
+      }}
+    >
       <div className="ct-in">
-        <div className="grid grid-cols-[minmax(0,1.1fr)_minmax(0,.95fr)_minmax(0,1.2fr)_minmax(0,.9fr)] gap-8 max-1023:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1fr)] max-759:grid-cols-[minmax(0,.72fr)_minmax(0,1fr)] max-759:gap-x-3.5 max-759:gap-y-6">
+        <div className="grid grid-cols-[minmax(0,1.1fr)_minmax(0,.95fr)_minmax(0,1.2fr)_minmax(0,.9fr)] gap-8 max-1023:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1fr)] max-759:grid-cols-[repeat(2,minmax(0,1fr))] max-759:gap-x-3.5 max-759:gap-y-4">
           <div className="max-1023:col-span-full">
             <img src="assets/logo-white.png" width="320" height="164" alt="The Tutors" loading="lazy" className="block h-14 w-auto mb-3" />
             <p className="m-0">{D.about}</p>
@@ -96,6 +104,7 @@ export function ChanTrang() {
             {C.email ? <Muc href={'mailto:' + C.email}>
                 <DiaChi t={C.email} />
               </Muc> : null}
+            {C.hours ? <li>{A.uiTx('ftHours', { gio: C.hours })}</li> : null}
             {[C.website, C.facebook2, C.facebook].filter((u): u is string => !!u).map((u) => (
               <Muc key={u} href={u} ngoai>
                 <DiaChi t={gon(u)} />
@@ -110,7 +119,7 @@ export function ChanTrang() {
             ))}
           </Cot>
         </div>
-        <div className="mt-7 pt-5 flex flex-col gap-1.5 text-13 [border-top:1px_solid_rgba(255,255,255,.14)] [&_p]:m-0">
+        <div className="mt-7 max-759:mt-4 pt-5 flex flex-col gap-1.5 text-13 [border-top:1px_solid_rgba(255,255,255,.14)] [&_p]:m-0">
           <p>{`© ${new Date().getFullYear()} ${C.company || 'The Tutors'}. ${D.biz}`}</p>
           <p>{D.legal}</p>
         </div>
