@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu d9c6d68852e8aff6 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 8c2c2fc9358abad6 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -456,9 +456,11 @@
     rong,
     cls,
     tour,
-    tourBe
+    tourBe,
+    khongBe
   }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "hz" + (cls ? " " + cls : ""), "data-tour-at": tour, children: [
+    const trong = khongBe && !hinh2 && !noi;
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "hz" + (cls ? " " + cls : "") + (trong ? " hz-kb" : ""), "data-tour-at": tour, children: [
       /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "hz-tx pr-0 pl-9 py-8 flex flex-col justify-center items-start gap-3 min-w-0 max-640:px-4.5 max-640:py-5 max-640:gap-2.5", children: [
         tren ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "hz-k flex flex-wrap items-center gap-y-2 gap-x-2.5 font-bold text-15 text-acI max-640:pr-22 max-640:text-14", children: typeof tren === "string" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: tren }) : tren }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { className: "hz-t [&_small]:[font-size:.62em] [&_small]:font-bold [&_small]:text-ink2", children: ten }),
@@ -466,7 +468,7 @@
         giua2,
         nut ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "hz-a flex flex-wrap items-center gap-3 mt-1.5 max-640:w-full max-640:gap-2", children: nut }) : null
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "hz-be", "data-tour-at": tourBe, children: [
+      trong ? null : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "hz-be", "data-tour-at": tourBe, children: [
         noi ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "hz-say relative self-center max-w-52.5 -mr-2.5 ml-0 mt-0 mb-15 px-4 py-3 rounded-18 [border-bottom-right-radius:4px] bg-card text-15 leading-[1.45] max-1100:hidden", children: noi }) : null,
         hinh2 || /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Be, { mood, s: 180 })
       ] }),
@@ -1779,7 +1781,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
             MoDau,
             {
-              mood: het ? "think" : "happy",
+              khongBe: true,
               cls: "hz-g" + (hoi ? "" : " hz-r" + (het || LG.length > 3 ? "" : " hz-ngan")) + (bac ? " hz-rs" : ""),
               tren: nhieu ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, { children: [
                 /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "ex-chip inline-flex items-center px-3 py-0.75 rounded-full bg-[color-mix(in_srgb,var(--ex)_16%,#fff)] text-[color-mix(in_srgb,var(--ex)_70%,#000)] text-17 font-extrabold tracking-[.03em] leading-[1.5]", children: ex }),
@@ -3738,6 +3740,7 @@
     return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
       MoDau,
       {
+        khongBe: true,
         cls: "hz-c" + (bac ? " hz-g hz-r hz-rs" : ""),
         hinh: bac ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(BacThang, { L: bac, dang: at, bam }) : null,
         tren: `${t8("ownOn")} · ${c.sessions} ${A.sesW(c)}, ${A.sesLen(c)}/${A.curClass(c) ? "buổi" : "bài học"}`,
