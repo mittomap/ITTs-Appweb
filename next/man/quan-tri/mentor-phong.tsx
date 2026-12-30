@@ -260,7 +260,7 @@ export function mqHostBlock(d?: any) {
                   ? 'Chưa nối được máy chủ Mentor. Trang tự thử lại.'
                   : 'Đang kết nối máy chủ…'
                 : !demo && !key
-                  ? 'Nhập mật khẩu máy chủ ở trên để vào trực.'
+                  ? 'Đăng nhập lại ở trên để vào trực.'
                   : 'App tự vào phòng còn trống và mở phòng Mentor ngay trong trang.'}
         </p>
         {roomsList}

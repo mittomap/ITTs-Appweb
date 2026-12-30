@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { nutLai } from './chung';
 import { table } from './o-nhap';
 import { A, Chon, chuoi, css, Muc, O, OVan, rong, qua } from './nen';
 
@@ -298,7 +299,7 @@ export function pageQ() {
     !/^http/.test(Tro.url()) || Tro.X.sErr === 'action' || Tro.X.sErr === 'old'
       ? 'Đang chỉ thấy câu hỏi trên máy này. Câu của mọi học viên sẽ hiện khi máy chủ Hỏi Mentor được cập nhật bản mới (nhờ người phụ trách kỹ thuật, docs/08 mục cập nhật máy chủ).'
       : !Tro.key() || Tro.X.sErr === 'key'
-        ? 'Đang chỉ thấy câu hỏi trên máy này. Nhập mật khẩu quản trị Mentor để xem câu của mọi học viên.'
+        ? 'Đang chỉ thấy câu hỏi trên máy này. Đăng nhập lại bằng mật khẩu máy chủ để xem câu của mọi học viên.'
         : Tro.X.sErr
           ? 'Chưa tải được danh sách từ máy chủ, đang hiện câu trên máy này.'
           : '';
@@ -316,15 +317,7 @@ export function pageQ() {
         </p>
       ) : null}
       {/^http/.test(Tro.url()) && (!Tro.key() || Tro.X.sErr === 'key') ? (
-        <form className="qtr-card qtr-ra" data-asform="key">
-          <label className="vh" htmlFor="as-pw">
-            Mật khẩu quản trị Mentor
-          </label>
-          <O id="as-pw" className="qtr-in" type="password" autoComplete="off" placeholder="Mật khẩu quản trị Mentor" />
-          <button type="submit" className="qtr-btn">
-            Xem câu của mọi học viên
-          </button>
-        </form>
+        <p className="mb-3.5">{nutLai()}</p>
       ) : null}
       {Tro.X.edit ? (
         form()

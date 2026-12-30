@@ -1021,8 +1021,6 @@ export const send = (act: string, p?: Record<string, any> | null): Promise<TraLo
         if (!ADM && LOI_GOI[res.error!] && A.toast) A.toast(tx(LOI_GOI[res.error!]), { type: 'warn', long: true, key: 'mq-goi' });
         else if (/\s/.test(res.error || '') && A.toast && !/^(zoom|roomset)/.test(act)) A.toast(res.error, { type: 'err', long: true });
         else if (res.error === 'late' && A.toast) A.toast(tx('lateNo', { next: nextTxt() }), { type: 'warn', long: true, key: 'mq-late' });
-        else if (res.error === 'key' && A.toast && act !== 'state' && body.get('key') !== '')
-          A.toast('Mật khẩu máy chủ chưa đúng, bạn nhập lại nhé', { type: 'err', long: true });
       } else RS.err = '';
       return res;
     })
