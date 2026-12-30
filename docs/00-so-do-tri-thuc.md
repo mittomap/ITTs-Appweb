@@ -23,7 +23,7 @@
 | Hỏi Mentor, Zoom, Cổng Mentor, ca trực, `mentor.gs` | `docs/luong/hoi-mentor.md` |
 | **Tài trợ, affiliate, câu lạc bộ**: quản lý, lấy mã, trang nhập mã ở **repo web** `docs/luong/tai-tro.md`; phần app (tạo tài khoản, mở khóa bằng mã) | `docs/luong/afi.md` |
 | **Tài liệu thầy gửi, bài thầy giao**, nộp bài, chấm điểm cuối buổi, `bai.gs` | `docs/luong/bai-nop.md` |
-| **Trợ lý bé**, bấm bé để hỏi, Thư viện kiến thức trợ lý, câu chưa trả lời được, `hoi.gs` (giữ cả phản ánh lỗi nội dung) | `docs/luong/tro-ly-be.md` |
+| **Trợ lý bé**, bấm bé để hỏi (học viên: Trợ giúp › Hỏi bé), bé ẩn hiện lúc nào, Thư viện kiến thức trợ lý, câu chưa trả lời được, `hoi.gs` (giữ cả phản ánh lỗi nội dung) | `docs/luong/tro-ly-be.md` |
 | Trang quản trị app, trình soạn, nhập Word / Excel, nháp, xuất bản, sửa trực tiếp | `docs/luong/quan-tri.md` |
 | Đăng ký thi: học viên gửi thông tin và tuần muốn thi, admin tìm lịch, chốt lịch | `docs/luong/dang-ky-thi.md` |
 | Khung app, menu, URL, đăng nhập, Trang chủ người đã mua, Hồ sơ, Tiến độ, bé, tour, danh hiệu, **màn hình rộng, cỡ hiển thị** (luật: docs/10 mục 63), build, test, CI, **tìm một file để ở đâu** | `docs/luong/nen-chung.md` |
