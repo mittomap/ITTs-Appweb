@@ -1829,3 +1829,15 @@ Team academic chốt: cả 3 chặng của tốc độ Nhanh đủ 4 giờ tự 
 - Tư vấn đổi theo: gần ngày thi thì gợi ý Cấp tốc (60, 60, 75 giờ), vì Nhanh không còn là bản ít giờ nhất.
 - Lịch cập nhật từ OLMS bớt phần thêm ra trước khi so rồi gắn lại (`ganThem`). Khi OLMS thêm hoặc bớt phần chính, tiến độ của phần thêm dời theo đúng chỗ (`demo.js`).
 - Bản nháp admin còn ghi 120 phút mỗi bài thì `content.js` tự đổi sang số mới.
+
+## APTIS đủ 3, 4, 5 giờ mỗi bài, nhãn Học trước, lựa chọn cân độ dài (30/12/2026)
+
+Team academic chọn sau đợt audit 18 chặng.
+
+- **Đủ giờ:** cả 9 khóa APTIS thêm khoảng 970 phần có nhãn Luyện thêm (`them: 1`) ở cuối bài. Bình thường 180 phút mỗi bài, Nhanh 240, Cấp tốc 300. Giờ cả chặng (108, 96, 60) không đổi.
+- **Số phút hiện trên app** (`A.partMins` ở `views/pages.js`): khóa mà bài nào cũng đủ khung thì từng bài tính đúng bằng khung; bài OLMS dài hơn khung thì co lại, không kéo bài khác ngắn theo.
+- **Nhãn Học trước** (`truoc: 1` ở phần, chỉ khóa Cấp tốc): hiện ở mục lục bài và đầu phần (`NhanPhan`, `GhiTruoc`), kèm một dòng cho biết mấy phần, bao lâu. Phần có nhãn mở khi các phần có nhãn đứng trước đã đạt, không cần làm phần ở giữa; đạt hết thì bài sau mở (`A.truocMo` ở `views/pages.js`); dòng "Gợi ý: học xong phần ... trước" chỉ tới phần Học trước đầu tiên chưa đạt (`soTruoc` ở `may.ts`). Trên điện thoại, nhãn ghi luôn ở dòng nhỏ đầu màn (`ThanhTren.tsx`). Bật tắt từng phần: admin › Soạn bài, ô "Nhãn cho người ít thời gian". Chữ: `lsTruoc`, `lsTruocX`.
+- **should, must, have to** có bài riêng ở APTIS A1→A2, cả ba tốc độ.
+- **Đề thi thử ở VSTEP A2→B1 Cấp tốc:** đề có bài luận chỉ đứng sau bài dạy luận; Bài 9 và Bài 12 đổi đề cho nhau. Bài 11 thêm phần Đề hai quan điểm.
+- **Độ dài lựa chọn:** viết dài lựa chọn sai ở 2.039 câu của chặng B1, B2. Cách đo và giới hạn: docs/10 mục 65.
+

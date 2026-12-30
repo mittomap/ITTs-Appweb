@@ -160,7 +160,7 @@ export type TrangThaiKhach = {
   step: string;
 };
 export type BaiKhach = { ex: string; set: number; i: number; ans: Record<number, number>; perm: number[][] };
-export type Phan = { title?: string; name: string; mins?: number; them?: 1 /* phần luyện thêm */ };
+export type Phan = { title?: string; name: string; mins?: number; them?: 1 /* phần luyện thêm */; truoc?: 1 | '1' /* nên học trước khi ít thời gian (Cấp tốc) */ };
 export type Bai = { id: string; no: number; title: string; sub?: string; src?: string; focus?: [string, string][]; parts: Phan[] };
 export type BaiThi = {
   id: string;
@@ -837,6 +837,7 @@ export interface AppCu {
   };
   courseOfSession(bai: string): string;
   sessionOpen(khoa: string, bai: string): boolean;
+  truocMo(s: Bai, pi: number): boolean;
   sessionUnlocked(i: number, S: Bai[]): boolean;
   nextSession(khoa: string): Bai | null;
   openSession(bai: string, het: boolean): void;

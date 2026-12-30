@@ -328,11 +328,20 @@ export class MayBaiHoc extends May {
   truocPhan(s: BuoiHoc, pi: number) {
     return Math.min(pi, A.soChinh(s)) - 1;
   }
+  /* Số thứ tự phần ghi ở dòng "Gợi ý: học xong phần ... trước". Phần Học trước, và màn cuối bài có phần Học trước, chờ phần Học trước đầu tiên chưa đạt mốc (cùng luật A.truocMo) */
+  soTruoc(s: BuoiHoc, pi: number) {
+    if (pi >= s.parts.length || s.parts[pi].truoc) {
+      const i = s.parts.findIndex((p, k) => k < pi && !!p.truoc && this.diemCua(s, k) < this.PASS - EPS);
+      if (i >= 0) return i + 1;
+    }
+    return this.truocPhan(s, pi) + 1;
+  }
   /* Phần đã làm rồi thì không bao giờ hiện khóa, dù phần trước chưa đạt mốc */
   moKhoa(pi: number) {
     return (
       A.sesFree(this.S.id) ||
       pi === 0 ||
+      A.truocMo(this.S, pi) ||
       this.diem(this.truocPhan(this.S, pi)) >= this.PASS - EPS ||
       (pi < this.NP && A.phanCoBai(this.L.parts[pi])) ||
       (pi === this.NP && !!this.L.done)
@@ -349,7 +358,7 @@ export class MayBaiHoc extends May {
     return s.id === this.S.id
       ? this.moKhoa(pi)
       : Object.keys(A.bestRes((this.baiCua(s).parts || {})[pi])).length > 0 ||
-          (A.sessionUnlocked(si, this.SS) && (A.sesFree(s.id) || pi === 0 || this.diemCua(s, this.truocPhan(s, pi)) >= this.PASS - EPS));
+          (A.sessionUnlocked(si, this.SS) && (A.sesFree(s.id) || pi === 0 || A.truocMo(s, pi) || this.diemCua(s, this.truocPhan(s, pi)) >= this.PASS - EPS));
   }
 
   /* ---------- Bài làm: nháp, kết quả đã chấm ---------- */
@@ -972,7 +981,7 @@ export class MayBaiHoc extends May {
         store.save();
         A.loc.hash = A.url.lesson(s.id, pi);
       };
-    if (!this.phanMo(s, si, pi)) return this.moTruoc(s.id, 'Bài ' + s.no, A.sessionUnlocked(si, this.SS) ? 'phần ' + pi : 'Bài ' + si, di);
+    if (!this.phanMo(s, si, pi)) return this.moTruoc(s.id, 'Bài ' + s.no, A.sessionUnlocked(si, this.SS) ? 'phần ' + this.soTruoc(s, pi) : 'Bài ' + si, di);
     di();
   }
   /* Bài chưa tới lượt của chặng khác */

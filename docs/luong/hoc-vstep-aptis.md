@@ -43,6 +43,7 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | Một câu mỗi màn (NGUYÊN TẮC CỨNG, docs/10 mục 57) | `next/man/bai-hoc/may.ts`: `si`, `keCau`, `ttCau`; `util.js`: `A.nhieuCau`, `A.soMan`, `A.manXong`, `A.sttMan`; kiểm `scripts/mot-cau-test.js` |
 | Các câu nghe chung một đoạn: chung một màn, chấm một lượt, lời thoại (docs/10 mục 57) | `util.js`: `A.gomNghe`; `may.ts`: `gom`, `nhom`, `xongNhom`, `napNhom`; `qt.js` › `passage()` (`_gom`, `thoai`); kiểm `scripts/nghe-chung-test.js` |
 | Phần luyện thêm (`them: 1`): cuối bài, có nhãn, không chặn bài sau | `A.soChinh` ở `util.js`; kiểm `scripts/luyen-them-test.js` |
+| Nhãn Học trước (`truoc: 1`, khóa Cấp tốc) và dòng "Ít thời gian thì học..." | `NhanPhan` ở `next/man/bai-hoc/ThanhTren.tsx`, `GhiTruoc` ở `MucLuc.tsx`; ô chọn ở `next/man/quan-tri/soan-khoa.tsx`; chữ `lsTruoc`, `lsTruocX`; kiểm `scripts/luyen-them-test.js` |
 | Cấp tốc VSTEP mở theo gói tháng, tự học (không còn lớp bán riêng); chưa chọn tốc độ thì không tự đưa vào Cấp tốc | `GOAL.classes` để trống, `A.goalLegs` ở `views/pages.js`; kiểm `scripts/cap-toc-goi-thang-test.js` |
 | Bài giảng nằm cạnh câu viết, nói, tự luận (docs/10 mục 64) | `util.js`: `A.kemGiang`, `A.gopGiang`; `may.ts`: `kem`, `cacMan`, `toi`, `coNhap`; `CotGiang` ở `ThanCau.tsx`; `.ls-kem` ở `app.css`; kiểm `scripts/kem-giang-test.js` |
 | `qt-them.js` | 8 dạng thêm theo OLMS (`tn, lm, tb, lb, seq, mw, pic, rd`), cắm vào `qt.js` qua `A.qt.ext`, class `qx-`; soạn ở `src/admin/qt-them.js`; kiểm `scripts/qt-them-test.js`. Thêm dạng mới thì thêm vào file này |

@@ -459,6 +459,10 @@ export function courseMain() {
       />
       <div id="st-pmore" className="pt-1" hidden>
         {list(pp.concat('tips'), 'Mẹo của phần', { area: true, add: 'Thêm mẹo' })}
+        {sel(pp.concat('truoc'), 'Nhãn cho người ít thời gian', [
+          ['', 'Không gắn'],
+          ['1', 'Học trước'],
+        ])}
         {sel(pp.concat('doc'), 'Đọc đáp án khi học viên bấm chọn', [
           ['', 'Tự động theo loại phần'],
           ['co', 'Luôn bật ở phần này'],

@@ -35,6 +35,11 @@ export const LoaiPhan = ({ p }: { p: PhanHoc }) => {
   const t = A.partType(p);
   return t ? <em className={'ptype not-italic inline-flex items-center px-2 py-0.25 rounded-full text-12 font-bold tracking-[.02em] normal-case [vertical-align:1px] ml-1 text-[color:var(--pc)] bg-[color:var(--pb)] pt-' + loaiPhan(p)}>{t}</em> : null;
 };
+/* Nhãn riêng của phần: Học trước (truoc: 1, khóa Cấp tốc, sửa ở Soạn bài › Mẹo & việc khác) hoặc Luyện thêm (them: 1) */
+export const NhanPhan = ({ p }: { p: PhanHoc }) => {
+  const k = p.them ? 'them' : p.truoc ? 'truoc' : '';
+  return k ? <em className={'ptype not-italic inline-flex items-center px-2 py-0.25 rounded-full text-12 font-bold tracking-[.02em] normal-case [vertical-align:1px] ml-1 text-[color:var(--pc)] bg-[color:var(--pb)] pt-' + k}>{A.uiTx(k === 'them' ? 'lsThem' : 'lsTruoc')}</em> : null;
+};
 /* Phần gồm mấy màn: cùng số với dãy ô và số n ở đầu thẻ câu hỏi */
 export const soCauPhan = (p: PhanHoc) => p.pages.reduce((t, q) => t + A.soMan(q, p), 0) + (p.pages.every((q) => q.kind === 'tvideo') ? ' video' : ' câu');
 /* Phần có câu không chấm điểm (thẻ từ, nói, viết, bài giảng): "đúng a/b câu chấm điểm", kèm dòng nói mấy câu còn lại là gì (docs/10 mục 60) */
@@ -93,7 +98,7 @@ function NutSo({ M }: { M: MayBaiHoc }) {
 export function ThanhTren({ M }: { M: MayBaiHoc }) {
   const { S, L, NP, CID } = M,
     st = A.sessionStats(S) /* cùng một số với thẻ buổi ở trang Khóa học, Trang chủ */,
-    loai = M.cuoiBai ? '' : A.partType(M.phan);
+    loai = M.cuoiBai ? '' : [A.partType(M.phan), M.phan.them ? A.uiTx('lsThem') : M.phan.truoc ? A.uiTx('lsTruoc') : ''].filter(Boolean).join(' · ');
   return (
     <header className="l-top">
       <div className="l">
@@ -150,6 +155,7 @@ export function DaySo({ M }: { M: MayBaiHoc }) {
         <span className="prog-k flex items-center gap-2.5 flex-wrap">
           <span className="tag up">{`Bài ${S.no} · Phần ${L.part + 1}`}</span>
           <LoaiPhan p={p} />
+          <NhanPhan p={p} />
           <span className="muted">{soCauPhan(p) + (kc.n ? ' · ' + A.uiTx('kcDau', { n: kc.k! }) : '')}</span>
         </span>
         <b>{p.title}</b>

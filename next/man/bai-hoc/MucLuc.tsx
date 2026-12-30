@@ -4,7 +4,7 @@ import { CongTacDoc, Icon, kieu } from '../nen/chung';
 import { Html } from '../nen/html';
 import { useNhip } from '../nen/may';
 import { EPS, type MayBaiHoc } from './may';
-import { cauCham, LoaiPhan, MuiXuong, soCauPhan, tenCuoi } from './ThanhTren';
+import { cauCham, LoaiPhan, MuiXuong, NhanPhan, soCauPhan, tenCuoi } from './ThanhTren';
 import type { BuoiHoc } from './kieu';
 
 const t = A.uiTx;
@@ -52,7 +52,7 @@ function DongPhan({ M, s, si, pi }: { M: MayBaiHoc; s: BuoiHoc; si: number; pi: 
         <span className="text-12 font-bold tracking-[.4px] uppercase text-mute">
           {`Phần ${pi + 1} `}
           <LoaiPhan p={p} />
-          {p.them ? <em className="ptype not-italic inline-flex items-center px-2 py-0.25 rounded-full text-12 font-bold tracking-[.02em] normal-case [vertical-align:1px] ml-1 text-[color:var(--pc)] bg-[color:var(--pb)] pt-them">{A.uiTx('lsThem')}</em> : null}
+          <NhanPhan p={p} />
         </span>
         <span className="t">
           <b>{p.title}</b>
@@ -62,7 +62,7 @@ function DongPhan({ M, s, si, pi }: { M: MayBaiHoc; s: BuoiHoc; si: number; pi: 
             <i key={gi} className={!mo ? '' : res[gi] === true ? 'ok' : A.ptOf(res[gi], pt[gi]) > 0 ? 'some' : res[gi] === false ? 'no' : ''} />
           ))}
         </span>
-        <span className="m">{mo ? dong : <ChuaToi truoc={'phần ' + (M.truocPhan(s, pi) + 1)} />}</span>
+        <span className="m">{mo ? dong : <ChuaToi truoc={'phần ' + M.soTruoc(s, pi)} />}</span>
       </span>
     </button>
   );
@@ -97,7 +97,7 @@ function MucCuoi({ M }: { M: MayBaiHoc }) {
         </span>
         <span className="m">
           {!mo ? (
-            <ChuaToi truoc={'phần ' + (M.truocPhan(S, NP) + 1)} />
+            <ChuaToi truoc={'phần ' + M.soTruoc(S, NP)} />
           ) : H ? (
             <>
               <span className={'tag er-t-' + H.c}>{H.t}</span>
@@ -113,6 +113,12 @@ function MucCuoi({ M }: { M: MayBaiHoc }) {
     </button>
   );
 }
+/* Khóa Cấp tốc: ít thời gian thì học phần nào trước. Tổng phút cộng từ số phút ghi ở từng phần */
+function GhiTruoc({ s }: { s: BuoiHoc }) {
+  const L = s.parts.filter((p) => p.truoc);
+  return L.length ? <p className="ls-truoc m-0 px-4 py-2.5 text-13 leading-[1.45] text-mute">{t('lsTruocX', { n: L.length, gio: gioPhut(L.reduce((x, p) => x + (p.mins || 0), 0)) })}</p> : null;
+}
+const gioPhut = (m: number) => [m >= 60 ? Math.floor(m / 60) + ' giờ' : '', m % 60 ? (m % 60) + ' phút' : ''].filter(Boolean).join(' ');
 function DongBai({ M, s, si }: { M: MayBaiHoc; s: BuoiHoc; si: number }) {
   const day = s.id === M.S.id,
     mo = A.sessionUnlocked(si, M.SS) || day,
@@ -149,6 +155,7 @@ function DongBai({ M, s, si }: { M: MayBaiHoc; s: BuoiHoc; si: number }) {
       </button>
       {xo ? (
         <div className="parts">
+          <GhiTruoc s={s} />
           {s.parts.map((_, pi) => (
             <DongPhan key={pi} M={M} s={s} si={si} pi={pi} />
           ))}
