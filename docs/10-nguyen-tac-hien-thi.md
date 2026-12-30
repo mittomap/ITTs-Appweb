@@ -107,6 +107,7 @@ Chạy `scripts/float-audit.js`, xem các dòng CHỮ NHỎ, CHỒNG NHAU, CHE N
 > Ngoại lệ duy nhất: viền đỏ NHÁY vài lần cho lời nhắc học viên phải làm theo ngay (mục 28).
 Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không thread nào làm lại:
 - **Không dùng viền màu, vạch màu bên trái, hay bóng viền màu (`box-shadow: inset 4px 0 0 …`) để nhấn, đánh dấu thẻ đang chọn hay phân biệt trạng thái.** Viền thẻ luôn là `--line`, như mọi thẻ.
+  - Ngoại lệ (anh gửi mẫu hai lần, 30/12/2026): thẻ mũi tên của biểu đồ chặng ở Học thử, Học phí có viền mảnh 1px cùng tông nền, để thấy rõ hình mũi tên; mọi thẻ đều có như nhau, không dùng để báo trạng thái.
 - Muốn phân biệt thì dùng các cách sau: nền nhạt ở đầu thẻ hoặc cả dòng, chấm màu trên ảnh đại diện, nhãn chữ ("Đang trong phòng", "Lượt đã xong lúc 14:05"), chữ tên đổi màu.
   - Ví dụ: Điều hành buổi phân biệt lượt đang trong phòng (xanh lá) với lượt cũ đang xem lại (xanh dương) chỉ bằng nền đầu thẻ, chấm và dòng trạng thái.
 - **Được giữ (vì mang nghĩa, không phải để nhấn):**
@@ -669,7 +670,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Link trỏ tới phần nào thì mở và cuộn tới phần đó, phần khác thu lại. Mở phần khác thì địa chỉ đổi theo để gửi link được.
 - Việc chính ở đầu trang đứng yên, không đổi theo phần đang xem thử.
 - **Cây nhiều cấp phải nhìn ra cấp ngay** (anh, 24/12/2026: "chưa rõ ràng về cấp bậc"): cấp trên chữ to, đậm hơn cấp dưới, không bao giờ ngược lại; cấp dưới thụt vào trong khung của cấp trên; mỗi cấp một dấu riêng (chặng: ô vuông ghi trình độ `A.oChang`, bài: vòng tròn `.pring`, phần: ô số). Hàng nào thu gọn được thì đều có mũi tên, kể cả hàng đang mở. Nền cam nhạt chỉ có nghĩa "đang học", không dùng cho "đang mở". Không dùng vạch màu.
-- **Hàng ô chọn xổ nội dung bên dưới thì ô đang mở phải khác hẳn** (30/12/2026): nền hồng nhạt, chữ đỏ như `.sh-seg`; chỉ đổi chiều mũi tên là chưa đủ. Ô đang học nằm cùng hàng thì dùng chấm cam, nền trắng: hai nền nhạt gần màu cạnh nhau là không phân biệt được. Bấm ô nào thì bên dưới là việc làm được ngay (danh sách bài), không phải trang giới thiệu, trừ khi người đó chưa có quyền học.
+- **Hàng ô chọn xổ nội dung bên dưới thì ô đang mở phải khác hẳn** (30/12/2026): nền hồng nhạt, chữ đỏ; chỉ đổi chiều mũi tên là chưa đủ. Ô đang học nằm cùng hàng thì dùng chấm cam, nền trắng: hai nền nhạt gần màu cạnh nhau là không phân biệt được. Bấm ô nào thì bên dưới là việc làm được ngay (danh sách bài), không phải trang giới thiệu, trừ khi người đó chưa có quyền học.
 - **Một con số thời gian chỉ nói ở một chỗ:** câu giới thiệu không ghi "xong trong 4 tuần" khi ô Thời lượng đã tính theo giờ học của người xem.
 - **Các lựa chọn cùng loại thì luôn bày đủ, đứng cạnh nhau** (anh, 24/12/2026: "mỗi một nhịp là 1 chương trình khác nhau"): 3 tốc độ của một chặng là 3 ô ngang hàng, không để một tốc độ thành dòng lẻ. Lựa chọn chưa có thì ghi "Đang soạn", nền xám, không bấm. Chỗ nào bày ra để xem thì có luôn nút để chọn ngay tại đó.
 - **Bộ thẻ có hình thì mọi thẻ đều có hình** (24/12/2026): thiếu dù một thẻ thì cả bộ để chữ, không chèn hình đại diện chung chung vào chỗ thiếu. Thẻ cùng bộ cao bằng nhau.
@@ -770,8 +771,9 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 - **Mục đang mở giữ màu riêng của biểu tượng**, nhận ra nhờ nền nhạt và chữ đậm màu bé (điện thoại: chữ đậm màu bé).
 - Màu phải đủ rõ trên nền trắng và nền mục đang mở (tương phản từ 3:1 trên nền trắng).
 - Thêm mục menu mới thì thêm một màu vào `DISPLAY.navMau` (khóa là tên icon; ba kỳ thi dùng khóa vstep, aptis, toeic) và một ô ở `KF['DISPLAY.navMau']` trong `admin.js`. Sửa màu: admin › Cỡ hiển thị. Kiểm: `scripts/mau-menu-test.js`.
+- **Hộp Trợ giúp** (31/12/2026, Team academic: "thêm màu cho các icon thẻ gợi ý"): mỗi dòng một màu, Hỏi Mentor cùng màu với menu, Zalo giữ logo. Dòng mới thì truyền tên icon vào tham số cuối của `item` (`views/hub.js`), icon không có ở menu thì mượn màu qua `MUON` (`util.js`).
 - **Mục con cũng có biểu tượng** (30/12/2026, Team academic: "Thêm icon cho 2 Vstep, Aptis"): nhánh nào trong menu trái cũng vậy, để chữ thẳng hàng. Màu mục con khác mọi mục đang thấy trong menu.
-- **Menu trang quản trị, Cổng Mentor và Quản trị web cũng vậy** (30/12/2026, Team academic: "Thêm màu cho các icon trong admin"): mỗi mục, mỗi nhóm một màu, hai dòng đứng cạnh nhau phải khác hẳn nhau. Mục con trong nhóm không có biểu tượng. Mũi tên mở nhóm, Đăng xuất giữ màu chữ. App, Cổng Mentor: `DISPLAY.navMauQt` (`A.mauMucQt`, khóa là tên icon ở `SECTIONS`), sửa ở Cỡ hiển thị; thêm nhóm mới thì thêm một màu và một ô ở `KF['DISPLAY.navMauQt']`. Quản trị web: `GMAU` trong `assets/admin/admin.js` của repo web.
+- **Menu trang quản trị, Cổng Mentor và Quản trị web cũng vậy** (30/12/2026, Team academic: "Thêm màu cho các icon trong admin"): mỗi mục, mỗi nhóm một màu, hai dòng đứng cạnh nhau phải khác hẳn nhau. **Mục con trong nhóm cũng có biểu tượng** (31/12/2026, Team academic: "thêm icon cho các thẻ con còn thiếu"): hình khác nhau trong cùng nhóm, lấy màu của nhóm cha, cỡ 16 px. Mục mới phải khai `ic` (admin: `SECTIONS`, web: `icon`). Mũi tên mở nhóm, Đăng xuất giữ màu chữ. App, Cổng Mentor: `DISPLAY.navMauQt` (`A.mauMucQt`, khóa là tên icon ở `SECTIONS`), sửa ở Cỡ hiển thị; thêm nhóm mới thì thêm một màu và một ô ở `KF['DISPLAY.navMauQt']`. Quản trị web: `GMAU` trong `assets/admin/admin.js` của repo web.
 
 ## 68. Ô chọn xổ xuống: một kiểu cho mọi nơi, chữ không bị cắt (30/12/2026, Team academic gửi ảnh ô chọn chặng ở Tiến độ: "bị che mất chữ và các dropdown bị xấu")
 
@@ -814,13 +816,17 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Không ép bằng cách thu nhỏ chữ: chữ đọc từ 13px, nhãn phụ từ 12px. Thiếu chỗ thì chia thẻ (máy tính) hoặc chia bước (điện thoại), bỏ câu giải thích phụ trước.
 - Một màn một việc: Tư vấn trả lời "học thế nào, bao nhiêu tháng, app bao nhiêu tiền"; Mentor, Giáo viên 1-1 chọn ở trang riêng (Học cùng Mentor, Giáo viên 1-1).
 - Phần đọc thêm (thẻ Chi tiết) được cuộn, nút chính vẫn đứng yên trên điện thoại.
+- Thẻ lời khuyên: nền xám nhạt, mỗi cách một dòng gồm biểu tượng, tên cách, nhãn viên xanh nhạt, mũi tên (mẫu anh gửi 31/12/2026). Không dùng nền vàng cho lời khuyên.
 - Màn hỏi từng câu không đặt clip app: khách đang trả lời, clip chỉ làm nặng máy (anh, 30/12/2026). Clip dành cho trang giới thiệu. Bài kiểm chặn việc tải clip ở màn này.
 - Kiểm: `node scripts/mot-khung-test.js`.
 
 ## 72. Ô đang chọn: nền đỏ, chữ trắng, không nền đen (30/12/2026, anh: "các nút active là màu đỏ chữ trắng")
 
 - Hàng nút chọn (`.seg`: số phút, ngày học ở Lộ trình, Màu nhấn ở Hồ sơ, mức hiểu bài ở Cổng Mentor), hàng phần đề (`.mk-tabs`), các bước dùng thử (`.try-c`): ô đang chọn nền `var(--ac)`, chữ trắng. `--ac` theo màu bé (Bé Dâu là đỏ, Bé Cam là cam, Bé Đào là hồng đậm), đã tính sẵn để chữ trắng đọc rõ. Không dùng `var(--ink)` cho ô đang chọn.
-- Dải chuyển mục nền nhạt chữ đỏ (`.sh-seg`, `.filters`, menu trái) giữ như cũ.
+- **Từ tối 30/12/2026 áp dụng thêm cho thanh chọn viên `.sh-seg`** (Theo ngày, Theo tháng, Theo buổi; tab ba kỳ thi), ô chọn ở Tư vấn (`.gl-opts`, `.gx-opts`; web: `.pl-lv`), các mục quan tâm ở Mentor, Giáo viên 1-1 (`.k1-g`): anh nhắc lại "hiển thị nút mặc định là màu đỏ". Chữ nhỏ, biểu tượng bên trong ô phải trắng theo. Nền nhạt chữ đỏ chỉ còn ở menu (menu trái, thanh đầu trang khách, thanh dưới điện thoại), `.filters`, và thẻ dài nhiều chữ có nút tròn (tốc độ học).
+- **Nút Liên hệ tư vấn viên ở thẻ giá đỏ sẵn**, không nhạt rồi rê chuột mới đỏ: điện thoại không có rê chuột.
+- **Thanh kéo**: phần đã kéo màu hồng (pha từ `--ac`, theo màu bé), quầng quanh núm hồng nhạt; không dùng đen. App `.gl-range`, web `.pl-range`.
+- **Chọn được nhiều mục thì mục nào cũng tắt bật được**, ô đỏ nào thì tin gửi đi ghi mục đó. Phần giải thích chỉ mở mục bấm sau cùng, chừa sẵn chỗ bằng mục dài nhất (máy tính) để bấm mục nào trang cũng đứng yên; điện thoại không tự cuộn. Rê chuột lên ô đang chọn không đổi màu, vì vừa bấm xong chuột còn nằm đó, hai ô cùng chọn sẽ khác màu nhau.
 - Trang Lộ trình đến ngày thi và thẻ của trang này ở Trang chủ không kèm hình bé, như mọi khối đầu trang gọn (mục 7). Chỉ giữ ở màn khóa (chưa có gói) và lời của Nhà tiên tri, chỗ bé nói.
 
 ## 73. Đã đăng nhập thì bé không đứng sẵn ở góc (30/12/2026, anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi nào cần nhắn thì mới hiện lên")

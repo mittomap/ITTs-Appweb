@@ -257,8 +257,10 @@ export function KhuyenChonGoi({ K, doi, hoanTac, dan }: { K: LoiKhuyen; doi: (d:
   const X = G().text || {},
     N = K.nguoi,
     mot = N && N.kind === 'tutor' ? N : null;
-  const than = (o: { t?: string; s: string; dk?: string }) => (
+  /* Biểu tượng, chữ, nhãn viên (số tháng, học kèm), mũi tên: mẫu anh gửi 31/12/2026 */
+  const than = (o: { t?: string; s: string; dk?: string; ic?: string }) => (
     <>
+      <Html h={A.knIcon(o.ic || '')} />
       <span>
         <b>{o.t}</b>
         <small>{o.s}</small>
@@ -268,7 +270,7 @@ export function KhuyenChonGoi({ K, doi, hoanTac, dan }: { K: LoiKhuyen; doi: (d:
     </>
   );
   return (
-    <div className={'gl-kn p-4 rounded-16 bg-soft2 max-480:p-3.5 ' + K.tone} data-kn={K.st}>
+    <div className={'gl-kn p-4 rounded-16 bg-soft2 max-480:p-3.5'} data-kn={K.st}>
       <div className="gl-verdict flex gap-2.5 items-start justify-between flex-wrap">
         <h2>{K.t}</h2>
       </div>
@@ -294,7 +296,7 @@ export function KhuyenChonGoi({ K, doi, hoanTac, dan }: { K: LoiKhuyen; doi: (d:
             {mot ? (
               <button type="button" data-knn="tutor" data-tvgv="" onClick={() => moNguoiDay(true)}>
                 {/* không ghi giá: Tư vấn chỉ có giá app */}
-                {than({ t: mot.t, s: mot.s })}
+                {than({ t: mot.t, s: mot.s, dk: mot.tag, ic: mot.ic })}
               </button>
             ) : null}
           </div>
