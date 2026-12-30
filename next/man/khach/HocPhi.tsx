@@ -17,7 +17,7 @@ const GOM = [
   ['gxGet1', 'Mọi chặng {goi}', '{kythi} có {so} chặng, từ {tu} tới {den}.'],
   ['gxGet2', 'Đề luyện, đề thi thử', 'Đủ các phần, có bấm giờ.'],
   ['gxGet3', 'Sổ câu sai', 'Câu nào sai, app gom lại cho bạn ôn.'],
-  ['gxGet4', 'Bé kèm từng câu', 'Bí chỗ nào, bấm bé để hỏi.'],
+  ['gxGet4', 'Bé kèm từng câu', 'Bí chỗ nào, mở Trợ giúp để hỏi bé.'],
 ];
 function HocPhiGom({ ex }: { ex: string }) {
   const L = A.pathOf(ex)

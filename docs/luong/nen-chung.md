@@ -48,7 +48,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, build,
 | `duong-buoi.js` | Khung thông tin bài `.rd-tip` khi rê, chạm, dùng bàn phím trên đường bài học. Đường vẽ bằng React ở `next/man/nen/duong.tsx`: `DuongTo` (thẻ khóa, mở ra thu lại), `DuongNho` (đường nhỏ), `BacThang` (bậc tới đầu ra) |
 | `store.js` | Tiến độ học trong `localStorage 'itts-app-v1'`. Mở nhiều thẻ: thẻ kia ghi thì dữ liệu nhận ngay, màn gom lại vẽ một lần (`veLai`, đợi 150 ms); kiểm `hai-the-test.js` |
 | `tour.js` | Tour hướng dẫn, mẹo lần đầu (dữ liệu `A.TOUR` trong `data/settings.js`, `A.ADMIN_TOUR` trong `data/admin-tour.js`) |
-| `buddy.js`, `bubble.js`, `tutor.js` | Ba bé (`A.BUDDIES`), bong bóng lời bé (`A.BUBBLES`), bé nổi mở trợ lý bé (`tro-ly-be.md`) |
+| `buddy.js`, `bubble.js`, `tutor.js` | Ba bé (`A.BUDDIES`), bong bóng lời bé (`A.BUBBLES`), bé nổi mở trợ lý bé (`tro-ly-be.md`); đã đăng nhập thì bé ẩn, chỉ hiện khi có lời cần nhắn (`DISPLAY.beAn`, docs/10 mục 73, test `be-an-test.js`) |
 | `tieng.js` | Tiếng báo đúng, sai khi chấm từng câu: `A.tieng('ok'\|'some'\|'no')`, công tắc `A.tiengSw()`; admin › Quy tắc học (`ansSound`, `ansVol`). Màn mới có chấm từng câu thì gọi hàm này; Thi thử, bài kiểm tra trình độ thì không. Kiểm: `scripts/tieng-test.js` |
 | `doc-chon.js` | Đọc đáp án khi bấm chọn trong màn học: `A.docChon.cau(phần, câu)` trả câu này đọc gì, lúc nào; công tắc `CongTacDoc` (`next/man/nen/chung.tsx`); admin › Quy tắc học (`docChon`...`docAm`), trình soạn khóa (`doc` của phần). Luyện tập, Thi thử không gọi. Kiểm: `scripts/doc-chon-test.js`. Chi tiết docs/02 |
 | `titles.js`, `streak.js` | Danh hiệu (có Chia sẻ ảnh), lịch chuỗi ngày (lửa đỏ, khung số màu `--ac` chữ trắng, không có nút chia sẻ), khối 7 ngày ở Tiến độ |

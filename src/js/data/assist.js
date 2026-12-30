@@ -31,7 +31,7 @@
       tooLong: 'Gói dài nhất là {thangMax} tháng.',
       more: 'Bạn muốn biết thêm gì về {ky} nè?',
       askExam: 'Bạn muốn xem của kỳ thi nào?',
-      bye: 'Không có gì đâu. Khi nào cần, bạn cứ bấm mình nha.'
+      bye: 'Không có gì đâu. Khi nào cần, bạn cứ hỏi mình nha.'
     },
     /* Chữ trên nút dưới câu trả lời · {ky} = kỳ thi đang nói tới, {chang} = tên chặng */
     btn: { gia: 'Xem học phí {ky}', 'lo-trinh-mt': 'Chọn lộ trình {ky}', 'hoc-thu': 'Học thử {ky}', chang: 'Xem {chang}', 'luyen-tap': 'Luyện tập {ky}', 'thi-thu': 'Thi thử {ky}', login: 'Đăng nhập', trang: 'Mở trang này' },

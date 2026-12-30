@@ -2414,6 +2414,9 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .g-plan-i small{display:block;font-size:12px;color:var(--mute)}.g-plan-i b{font-size:14px}
 .g-cc-more{font-size:14px;font-weight:600;white-space:nowrap}
 .tutor-fab.g-off{display:none}
+/* Đã đăng nhập: bé ẩn hẳn, chỉ hiện cùng lời nhắn (tutor.js an(), docs/10 mục 73). Điện thoại: đứng trên thanh dưới, thanh dưới không phải chừa chỗ */
+.tutor-fab.an-be.quiet{display:none}
+@media (min-width:760px) and (max-width:1359px){.tutor-fab.an-be{right:12px}.tutor-fab.an-be .tutor-cam,.tutor-fab.an-be.in-lesson .tutor-cam{width:48px;height:48px;border-radius:50%}}
 .g-cc .pr-tb{color:var(--mute);font-weight:500}
 .g-cc .up-cd,.g-cc .pr-offer{display:none}
 .g-cc-note a{font-weight:600}
@@ -3088,7 +3091,7 @@ a.ws-chip{text-decoration:none}
 .q-body.has-side:has(>.au-top:first-child) .rl-navw{box-shadow:none}.q-body.has-side:has(>.au-top:first-child) .rl-navw::after{display:none}}
 @media (min-width:760px){.shell:not(:has(.g-top)) .gx-bleed{margin-inline:0;border-radius:20px}} /* có menu trái: dải tràn viền không chui dưới menu */
 @media (min-width:640px) and (max-width:860px) and (max-height:520px){.exam-bar{padding-block:6px}.exam-bar .mk-steps{order:0;width:auto;flex:0 1 auto;margin-left:auto}.exam-bar .rp-btn.bar span{display:none}} /* điện thoại xoay ngang: thanh đầu bài thi một hàng */
-@media (max-width:1023px){body:has(.tutor-fab) .gl-mini{margin-right:60px}} /* bé nổi ở góc phải: thanh kết quả chừa chỗ, không bị che chữ Xem gợi ý */
+@media (max-width:1023px){body:has(.tutor-fab:not(.an-be)) .gl-mini{margin-right:60px}} /* bé nổi ở góc phải: thanh kết quả chừa chỗ, không bị che chữ Xem gợi ý */
 @media (min-width:760px) and (max-width:1023px){.g-top .g-tn{padding-inline:8px;white-space:nowrap}.g-dai{display:none}.g-ngan{display:inline}}
 @media (min-width:901px){.exam .dinh-tren{--tru:100px}.mk-read .dinh-tren,.rl-exam .dinh-tren{--tru:184px}.mock .exam .dinh-tren.dinh-tren{--tru:calc(var(--rl-top,60px) + var(--ghim,0px) + 32px)}.exam .dinh-tren,.exam .dinh-tren .passage{max-height:min(calc(100vh * var(--vf, 1) - var(--tru)),var(--cao,9999px))}} /* --cao: cuon.js, phần màn còn thấy khi cột chưa dính */
 /* Màn hẹp: lộ trình → nút Học thử + học phí → 2 lối tiếp (nút chính không bị đẩy xuống dưới) */
@@ -3335,8 +3338,9 @@ th .r-sai,th .r-dung{color:inherit;font-weight:inherit}
   .rd-n>a,.rd-n>span{width:44px;height:44px;font-size:16px}.rd-n.cur>a{width:54px;height:54px}
   .rd-n.end>span{padding:6px 4px}.rd-n.end b{gap:4px;font-size:16px;line-height:1.2}
   /* Bé nổi nằm trong thanh dưới, không đè nội dung */
-  body:has(.tutor-fab:not(.g-off)) .tabbar{padding-right:62px}
+  body:has(.tutor-fab:not(.g-off):not(.an-be)) .tabbar{padding-right:62px}
   .tutor-fab{right:8px;bottom:calc(9px + env(safe-area-inset-bottom));z-index:41}.tutor-fab .tutor-cam{width:48px;height:48px;border-radius:50%;opacity:1;box-shadow:none}
+  .tutor-fab.an-be{right:12px;bottom:calc(var(--tabh,68px) + 10px)}.tutor-fab.an-be .tutor-cam{box-shadow:0 6px 18px rgba(20,24,32,.18),0 0 0 1px var(--line)}
   body:has(.tutor-fab) .gl-mini{margin-right:0}
 }
 @media (max-width:640px){
