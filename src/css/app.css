@@ -1,7 +1,7 @@
 /* =========================================================
    ITTs English — giao diện web app
    Màu & chữ theo thiết kế "Buổi 1 - All About You":
-   trắng, đỏ thương hiệu #E11D2A, xanh luyện tập #1E9E57, font Lexend
+   trắng, đỏ thương hiệu #E11D2A, xanh luyện tập #1E9E57, font Plus Jakarta Sans
    ========================================================= */
 :root{
   color-scheme:only light; /* anh 22/12/2026: luôn nền sáng, không theo chế độ tối của máy (docs/10 mục 45) */
@@ -17,10 +17,12 @@
   --shadow:0 1px 2px rgba(18,21,28,.06),0 2px 8px rgba(18,21,28,.05);
 }
 
-*{box-sizing:border-box;min-width:0}
+/* Plus Jakarta Sans (30/12/2026): dấu cách của phông chỉ .17em, chữ tiếng Việt nhìn dính nhau nên nới .07em. Đặt ở * chứ không ở body: em phải tính theo cỡ chữ từng khối, và nút, ô nhập không kế thừa.
+   Phông chỉ tải nét 500, 700, 800: chỗ ghi 400 trình duyệt tự lấy nét 500, chỗ ghi 600 lấy nét 700. Nét của phông này mảnh hơn phông cũ một bậc, để nguyên thì chữ nhỏ mờ, tiêu đề chìm (docs/10 mục 69) */
+*{box-sizing:border-box;min-width:0;word-spacing:.07em}
 /* --vf: bù cho vh/vw khi thu cỡ hiển thị bằng zoom (A.applyUiZoom trong util.js); 1 khi không thu */
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Lexend',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;text-rendering:optimizeLegibility;-webkit-font-smoothing:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;text-rendering:optimizeLegibility;-webkit-font-smoothing:auto}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}button:disabled{cursor:default}
 a{color:var(--ac)}
@@ -609,6 +611,21 @@ button.ses-h:hover{background:var(--soft2)}
    Điện thoại luôn chừa ít nhất chỗ thanh tab dưới cùng. */
 .content,#full{padding-bottom:max(40px,calc(var(--fab-h,0px) + 12px))}
 @media (max-width:759px){.content{padding-bottom:max(calc(84px + env(safe-area-inset-bottom)),calc(var(--fab-h,0px) + 12px))}} /* #full (buổi học, Thi thử) không có thanh tab: chỉ chừa chỗ bé */
+/* Chân trang của trung tâm ở trang khách (next/man/nen/ChanTrang.tsx), màu như chân trang web giới thiệu. Có chân trang thì phần chừa chỗ thanh tab, bé nổi chuyển xuống đáy chân trang */
+.shell:has(.ct-foot) .content{padding-bottom:clamp(36px,5vw,64px)}
+.shell:has(.ct-foot) .content:has(>.gx-bleed:last-child){padding-bottom:0} /* dải nền tràn viền ở cuối trang nối liền chân trang */
+.ct-foot{background:#211B18;color:#D8CFC8;font-size:15px;line-height:1.5;padding-block:clamp(44px,5vw,72px) max(32px,calc(var(--fab-h,0px) + 12px))}
+.ct-in{max-width:1200px;margin:0 auto;padding-inline:clamp(16px,calc(3vw * var(--vf, 1)),32px)}
+.ct-foot a{color:#F1EAE4;text-decoration:none;overflow-wrap:anywhere}
+.ct-foot a:hover{color:#fff;text-decoration:underline}
+@media (max-width:759px){
+  .ct-foot{padding-top:32px;padding-bottom:max(calc(84px + env(safe-area-inset-bottom)),calc(var(--fab-h,0px) + 12px))}
+  .ct-foot li a{display:inline-block;padding-block:11.5px}
+  .ct-cs .ct-ds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+}
+@media (min-width:760px) and (max-width:1359px){.ct-in{padding-inline:52px}}
+@media (min-width:760px) and (max-width:1023px){.ct-in{padding-inline:40px}}
+@media (min-width:1360px){.ct-foot{padding-bottom:40px}} /* bé nằm ngoài cột chữ nên khỏi chừa chỗ */
 /* giá ưu đãi */
 .course-card .price{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line);margin-top:auto}
 .price .pr-l{display:flex;flex-direction:column;gap:4px}
@@ -1409,7 +1426,6 @@ a.er-opt{text-decoration:none}
 .er-chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer}
 .er-chk input{width:20px;height:20px;flex:none;margin-top:2px}
 .er-chk.er-bad span{color:var(--redI)}
-.cs-chan{text-align:center;text-wrap:balance;margin:20px 0 0;line-height:1.8}.cs-chan a{color:inherit;white-space:nowrap}
 .co-agree .er-err{margin:4px 0 0 34px}
 .er-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px 20px}
 .er-kv div{display:flex;flex-direction:column;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
@@ -3610,7 +3626,9 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 
 /* Trang chủ, Tiến độ vòng chấm 2 (23/12/2026) */
 .od-w h2{font-size:18px;margin:0}.od-w .od-a{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
-.hz .pg-csel{display:block;max-width:calc(100% - 84px)}.pg-csel select{height:44px;padding:0 34px 0 12px;width:auto;min-width:248px;font-weight:700;max-width:100%;margin:0}
+/* Ô chọn chặng ở Tiến độ: rộng đủ tên dài nhất kèm tốc độ. Không đặt max-width theo % ở nhãn: khung ngoài co theo ô, trừ % làm ô hẹp hơn chữ (30/12/2026) */
+.hz .pg-csel{display:block;min-width:0;max-width:100%}.pg-csel select{height:44px;padding:0 12px;width:auto;min-width:248px;font-weight:700;max-width:100%;margin:0}
+@media (max-width:640px){.hz:has(.pg-csel) .hz-be>.mascot{display:none}.hz:has(.pg-csel) .hz-k{padding-right:0;width:100%}.hz:has(.pg-csel) .pg-csel,.pg-csel select{width:100%}}@media (max-width:380px){.pg-csel select{font-size:13px;padding-left:10px}} /* điện thoại: ô chọn chiếm trọn hàng, bé lớn nhường chỗ (bé vẫn đứng trên đường bài) */
 .hz-stair b{white-space:nowrap}.hz-stair li>a b{font-size:14px;padding:2px 7px}
 /* Màn thấp: menu và thẻ Tiếp tục học gọn lại từng nấc, vẫn đủ tên khóa, bài và nút học tiếp; chỉ màn quá thấp (het) mới ẩn thẻ */
 [data-cao~=thap] .side-course{padding:10px 14px;gap:3px;flex:none}[data-cao~=thap] .side-course .sc-t,[data-cao~=thap] .side-course .bar,[data-cao~=lun] .side-course small,[data-cao~=het] .side-course{display:none}
@@ -4067,6 +4085,21 @@ span.vt-cover,span.vt-hd{display:grid;place-items:center;font-size:56px;backgrou
 @media (max-width:900px){.k1-t{grid-template-columns:1fr}.k1-ph{display:contents}.k1-ph .k1-ck,.k1-ph>.k1-n{order:1}.k1-t .k1-k{order:-1}.k1-k{padding:16px}}
 @media (max-width:560px){.k1-ck{grid-template-columns:1fr}.k1-g button{padding:10px}.k1-g b{font-size:14.5px}.k1-thu{flex-direction:column;align-items:stretch}.k1-thu-r{justify-content:space-between}}
 
+/* o-chon:dau */
+/* ===== Ô chọn (<select>): mũi tên chung, danh sách xổ xuống do o-chon.js vẽ (docs/10 mục 68). web chép phần giữa hai dòng o-chon này vào site.css khi đồng bộ ===== */
+select:not([multiple],[data-goc]){-webkit-appearance:none;appearance:none;cursor:pointer;text-overflow:ellipsis;padding-right:36px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235B6472' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 11px center!important;background-size:18px!important}
+select:disabled{cursor:default}
+.oc-doc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.oc-ds{position:fixed;z-index:1200;overflow:auto;overscroll-behavior:contain;width:max-content;padding:6px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 14px 40px rgba(18,21,28,.16);font-size:15px;line-height:1.4;text-align:left}
+.oc-o{position:relative;padding:9px 38px 9px 12px;border-radius:9px;font-weight:500;cursor:pointer;overflow-wrap:anywhere}
+.oc-o.tro{background:var(--soft)}
+.oc-o.cho{color:var(--mute)}
+.oc-o[aria-selected=true]:not(.cho){background:var(--acT,var(--redT));color:var(--acI,var(--redI));font-weight:600}
+.oc-o[aria-selected=true]:not(.cho).tro{background:color-mix(in srgb,var(--ac,var(--red)) 16%,var(--card))}
+.oc-o[aria-selected=true]:not(.cho)::after{content:"";position:absolute;right:14px;top:50%;width:6px;height:11px;margin-top:-8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.oc-o[aria-disabled=true]{color:var(--mute);opacity:.6;cursor:default}
+.oc-nhom{padding:8px 12px 4px;font-size:13px;font-weight:600;color:var(--mute)}
+/* o-chon:cuoi */
 /* Nút mở Zalo màu xanh Zalo, nhận ra nhờ logo trong nút (A.icon.zalo). Nút hỏi, liên hệ tư vấn viên, tư vấn lộ trình theo màu nút chính, dùng A.icon.chat; dạng link chữ thì logo xanh, chữ giữ màu chính (anh, 30/12/2026) */
 .btn.btn.btn.btn:not(.b-link,.b-q):has(.ic-zl){background:#0068FF;color:#fff;border:0;box-shadow:0 4px 0 #0050C7}
 .btn.btn.btn.btn-sm:not(.b-link,.b-q):has(.ic-zl){box-shadow:0 3px 0 #0050C7}
