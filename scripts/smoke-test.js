@@ -112,6 +112,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
     {
       await p.goto('about:blank'); await p.goto(BASE + '#/'); await p.evaluate(() => { localStorage.setItem('itts-mq-force', 'open'); localStorage.removeItem('itts-mentor-q'); localStorage.setItem('itts-mq-consent', JSON.stringify({ at: Date.now(), v: 2 })); });
       await p.goto(BASE + '#/hoi-mentor'); await p.waitForTimeout(500);
+      check(await p.locator('.mq-rooms .mq-rc').count() && !(await p.locator('.mq-rooms .mq-rc img').count()), `${vp.width}px Hỏi Mentor: thẻ phòng không có ảnh nhân vật (anh bỏ 30/12/2026)`);
       const go = await p.locator('.mq-rc-go').count();
       if (go) { await p.locator('.mq-rc-go').first().click(); await p.waitForTimeout(600); if (await p.locator('.dlg-back [data-dlg="1"]').count()) { await p.click('.dlg-back [data-dlg="1"]'); await p.waitForTimeout(400); } }
       const inQ = await p.locator('.mq-mywait [data-mq-ahead]').count();
@@ -494,6 +495,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
     for (let i = 0; i < 3 && await p.locator('.tour, .tour-pop, .dlg-back').count(); i++) { await p.keyboard.press('Escape'); await p.waitForTimeout(200); }
     const go = p.locator('[data-a="mqgo"]'); if (await go.count()) { await go.first().click(); await p.waitForTimeout(1500); }
     check(await go.count() > 0 || await p.locator('#mq-zslot, .mqh-zslot').count() > 0, `${vp.width}px Cổng Mentor › Điều hành buổi: có nút Vào trực hoặc khung video`);
+    check(!(await p.locator('img[src*="assets/mentor/"]').count()) && !(await p.evaluate(() => window.App.MENTOR_ROOM.rooms.some((r) => /assets\/mentor/.test(r.img || '')))), `${vp.width}px Cổng Mentor: không còn hình nhân vật Mentor (anh bỏ 30/12/2026)`);
     const hosted = await p.evaluate(() => window.App.mqDemoHost && window.App.mqDemoHost()); await p.waitForTimeout(600);
     await p.addStyleTag({ content: '.mqs-main::after{content:"";display:block;height:1800px}' });
     const top0 = await p.evaluate(() => !!document.querySelector('.mq-dock'));
