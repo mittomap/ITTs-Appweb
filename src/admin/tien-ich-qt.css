@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 451064915d6dd2d5 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu b8eb60a0ee2c1ead */
 *,
 ::before,
 ::after {
@@ -897,6 +897,12 @@
 }
 .\[grid-template-columns\:repeat\(auto-fill\,minmax\(190px\,1fr\)\)\] {
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+.grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .grid-cols-4 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2557,6 +2563,11 @@
     transition: none;
   }
 }
+@media (min-width: 760px) {
+  .min-\[760px\]\:hidden {
+    display: none;
+  }
+}
 @media (min-width: 901px) {
   .min-\[901px\]\:flex {
     display: flex;
@@ -2569,6 +2580,11 @@
   }
   .min-\[901px\]\:gap-x-4 {
     column-gap: calc(4px * 4);
+  }
+}
+@media (min-width: 1100px) {
+  .min-\[1100px\]\:ml-auto {
+    margin-left: auto;
   }
 }
 @media (hover: hover) {
@@ -2747,6 +2763,9 @@
   .max-900\:scroll-mt-35 {
     scroll-margin-top: calc(4px * 35);
   }
+  .max-900\:grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
   .max-900\:grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2767,6 +2786,9 @@
   }
   .max-900\:\[justify-content\:stretch\] {
     justify-content: stretch;
+  }
+  .max-900\:gap-3 {
+    gap: calc(4px * 3);
   }
   .max-900\:p-4 {
     padding: calc(4px * 4);
@@ -2990,6 +3012,9 @@
   .max-759\:\[scrollbar-width\:none\] {
     scrollbar-width: none;
   }
+  .max-759\:grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
   .max-759\:grid-cols-\[1fr\] {
     grid-template-columns: 1fr;
   }
@@ -3061,6 +3086,9 @@
   }
   .max-759\:p-3 {
     padding: calc(4px * 3);
+  }
+  .max-759\:p-4 {
+    padding: calc(4px * 4);
   }
   .max-759\:p-4\.5 {
     padding: calc(4px * 4.5);

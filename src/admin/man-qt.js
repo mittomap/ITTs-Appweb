@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 6200804c21f118e3 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 12c577a3955cd38c */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -5231,7 +5231,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
   var import_jsx_runtime15 = __toESM(require_jsx_runtime());
   var Hv = qua("hvQt");
   var mauTt = { co: ["er-t-grn", "Đang có gói"], het: ["er-t-gray", "Đã hết hạn"], chua: ["er-t-gray", "Chưa có gói"], cu: ["er-t-gray", "Chưa rõ hạn"] };
-  var tach = (what, mentor) => (what || "").split("; ").filter((x) => x && /^Mentor/.test(x) === mentor).map((x) => mentor ? x.replace(/^Mentor đến/, "Gói tháng đến").replace(/^Mentor /, "") : x);
+  var tach = (what, mentor) => (what || "").split("; ").filter((x) => x && /^Mentor/.test(x) === mentor).map((x) => mentor ? x.replace(/^Mentor đến/, "Mentor theo tháng đến") : x);
   var Dong = ({ ds, trong }) => ds.length ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_jsx_runtime15.Fragment, { children: ds.map((x) => /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { children: x }, x)) }) : /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "qtr-mute", children: trong });
   var Tag = ({ m, t }) => /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "tag " + m, children: t });
   function cho(err, xong) {

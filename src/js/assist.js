@@ -141,7 +141,7 @@
       else if (k === 'go' && m) open(b.dataset.g, m, b.dataset.ex);
       else if (k === 'exam' && m) { const g = b.dataset.g, own = !guest() && /^(luyen-tap|thi-thu)$/.test(g) ? A.testExams(g === 'thi-thu' ? A.MOCKS : A.PRACTICE) : A.examList(); if (own.length === 1) return open(g, m, own[0]); L.push({ t: T('askExam'), exams: own, for: g, end: 1 }); save(); paint(); }
       else if (k === 'login') { shut(); A.loginDlg('', 'login'); }
-      else if (k === 'shop-mentor') { shut(); A.showShop('mentor'); }
+      else if (k === 'shop-mentor' || k === 'shop-gv') { shut(); A.showShop(k.slice(5)); }
       else if (k === 'mentor') { const Q = L.filter((x) => x.me).slice(-1)[0], v = A.curView && A.curView(); shut(); A.mentorAsk({ where: A.mq.tx('fabWhere', { page: (v && v.title) || '' }), title: A.mq.tx('fabTitle'), q: Q ? Q.t : '' }); }
       else if (k === 'none' && m) { A.assistMiss(m.q, 'chon', (m.pick || []).join(',')); m.pick = null; m.t = T('unsure'); m.go = ['zalo']; save(); paint(); }
       else if (k === 'bad' && m) { A.assistMiss(m.q, 'sai', m.id); m.id = ''; L.push({ t: T('badDone'), go: ['zalo'].concat(guest() ? [] : ['mentor']) }); save(); paint(); const x = el.querySelector('.as-log'); x.scrollTop = x.scrollHeight; }
