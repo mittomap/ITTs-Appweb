@@ -201,7 +201,7 @@ function CaiDat({ dau }: { dau: boolean }) {
         <span className="text-14 font-semibold text-ink2">Ngày học trong tuần</span>
         <div className="seg [&_button]:min-w-12" role="group" aria-label="Ngày học trong tuần">
           {[1, 2, 3, 4, 5, 6, 0].map((d) => (
-            <button key={d} data-dwd={d} aria-pressed={wd.includes(d)} onClick={(e) => doiNgay(d, e.currentTarget)}>
+            <button key={d} data-dwd={d} aria-pressed={wd.includes(d)} style={wd.includes(d) ? A.mauNgay(d) : undefined} onClick={(e) => doiNgay(d, e.currentTarget)}>
               {L.DOW[d]}
             </button>
           ))}

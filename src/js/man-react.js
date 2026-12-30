@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 4ecd5925b19c7d11 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu d23ecb9cd8b40756 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -1264,7 +1264,7 @@
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "field", children: [
         /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "text-14 font-semibold text-ink2", children: "Ngày học trong tuần" }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "seg [&_button]:min-w-12", role: "group", "aria-label": "Ngày học trong tuần", children: [1, 2, 3, 4, 5, 6, 0].map((d) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { "data-dwd": d, "aria-pressed": wd.includes(d), onClick: (e2) => doiNgay(d, e2.currentTarget), children: L3.DOW[d] }, d)) })
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "seg [&_button]:min-w-12", role: "group", "aria-label": "Ngày học trong tuần", children: [1, 2, 3, 4, 5, 6, 0].map((d) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { "data-dwd": d, "aria-pressed": wd.includes(d), style: wd.includes(d) ? A.mauNgay(d) : void 0, onClick: (e2) => doiNgay(d, e2.currentTarget), children: L3.DOW[d] }, d)) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { type: "button", className: "btn b-r", "data-plsave": "", disabled: !dau && !Object.keys(D).length, onClick: luu, children: t2("plSave") }) })
     ] });
