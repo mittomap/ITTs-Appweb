@@ -119,7 +119,7 @@
     const W = 1080, cv = document.createElement('canvas'); cv.width = cv.height = W;
     const g = cv.getContext('2d'), F = (w, s) => `${w} ${s}px Plus Jakarta Sans, system-ui, sans-serif`;
     try { await Promise.all([400, 700].map((w) => document.fonts.load(F(w, 34), 'aệđ' + t.title + t.desc))); } catch (e) { /* chưa tải được phông: vẽ bằng phông của máy */ }
-    g.wordSpacing = '.07em'; /* canvas không theo CSS (docs/10 mục 66) */
+    g.wordSpacing = '.07em'; /* canvas không theo CSS (docs/10 mục 67) */
     const grd = g.createLinearGradient(0, 0, 0, W); grd.addColorStop(0, t.color || '#FFE08A'); grd.addColorStop(1, '#FFFFFF');
     g.fillStyle = grd; g.fillRect(0, 0, W, W);
     for (let k = 0; k < 40; k++) { g.fillStyle = ['#E11D2A', '#1E9E57', '#F5B301', '#1D4ED8'][k % 4]; g.save(); g.translate((k * 137) % W, (k * 89) % 380 + 20); g.rotate(k); g.fillRect(-7, -11, 14, 22); g.restore(); }

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 10b153e187634e6e */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 1c5ff54111e8ddfa */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -5072,7 +5072,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
       !String(P.accountNo || "").trim() && "Số tài khoản",
       !Don.api() && "địa chỉ máy chủ"
     ].filter(Boolean);
-    return P.qrLive === false ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-help", children: 'Đang tắt "Nhận tiền thật" ở Bán hàng › Thanh toán: nút mua của học viên đang mời nhắn tư vấn viên, chưa có đơn mới ở đây.' }) : miss.length ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-help", children: chuoi`Còn thiếu ${miss.join(", ")} (Bán hàng › Thanh toán) nên nút mua của học viên đang mời nhắn tư vấn viên. Điền đủ thì QR quét được và đơn về đây.` }) : null;
+    return P.buyOn !== true ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-help", children: "Đang tắt mua trên app (Bán hàng › Thanh toán): học viên bấm nút Liên hệ tư vấn viên nên không có đơn mới ở đây. Học viên đóng tiền xong thì bạn mở khóa ở Cấp khóa bên dưới." }) : P.qrLive === false ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-help", children: 'Đang tắt "Nhận tiền thật" ở Bán hàng › Thanh toán: nút mua của học viên đang mời nhắn tư vấn viên, chưa có đơn mới ở đây.' }) : miss.length ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-help", children: chuoi`Còn thiếu ${miss.join(", ")} (Bán hàng › Thanh toán) nên nút mua của học viên đang mời nhắn tư vấn viên. Điền đủ thì QR quét được và đơn về đây.` }) : null;
   }
   function page3() {
     const head2 = /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [

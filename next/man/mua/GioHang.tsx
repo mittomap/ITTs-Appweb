@@ -1,6 +1,7 @@
 import { A, chu } from '../nen/app';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, veLai } from '../nen/man';
+import { LienHe } from './LienHe';
 import { DongKhoa, DongTien, HoanTien, T14, T18, ViSao } from './chung';
 
 /* Giỏ hàng (#/gio-hang): đơn chọn dở thì mời làm tiếp; bán theo tháng thì giỏ luôn trống (không bỏ giỏ từng khóa) */
@@ -122,9 +123,17 @@ function GioHang() {
     </>
   );
 }
+const donDo = () => {
+  const D = A.mua.donDo();
+  return D ? { D, O: A.mua.tinhDo(D) } : null;
+};
+const lienHe = () => {
+  const d = donDo();
+  return <LienHe gio={d && d.D} D={d && d.O} />;
+};
 dangKy('cart', () => ({
-  title: 'Giỏ hàng',
+  title: A.muaOn() ? 'Giỏ hàng' : A.uiTx('tvBtn'),
   edit: () => '#/goi-app',
   crumb: [A.url.courses(), A.shopName()],
-  than: <GioHang />,
+  than: A.muaOn() ? <GioHang /> : lienHe(),
 }));

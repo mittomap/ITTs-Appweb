@@ -18,7 +18,7 @@ for (const f of ['src/css/app.css', 'src/admin/admin.css', 'src/admin/studio.css
   }
 }
 if (chung < 5) sai.push('app.css mất quy tắc thanh cuộn chung');
-/* Phông chữ (docs/10 mục 66): Plus Jakarta Sans ở cả ba chỗ tải, không quay lại phông cũ, không tải nét 400, 600, giữ phần nới dấu cách */
+/* Phông chữ (docs/10 mục 67): Plus Jakarta Sans ở cả ba chỗ tải, không quay lại phông cũ, không tải nét 400, 600, giữ phần nới dấu cách */
 const doc = (f) => fs.readFileSync(path.join(G, f), 'utf8');
 for (const f of ['scripts/khung.js', 'next/thanh-phan/goi.tsx', 'scripts/guidebook/template.html']) {
   const L = doc(f).match(/fonts\.googleapis\.com\/css2\?[^"'&]*/g) || [];

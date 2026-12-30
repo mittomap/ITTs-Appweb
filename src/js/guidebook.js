@@ -7,7 +7,7 @@
   /* Chỗ đánh số lưu trước 16/12/2026 còn tiền tố ad- (nay qtr-, docs/10 mục 15) */
   const mk = (at) => (typeof at === 'string' ? at.replace(/\bad-(?=[a-zA-Z0-9])/g, 'qtr-') : at);
   const esc = A.esc, ic = A.icon;
-  const GB = () => ({ books: Array.isArray(A.GUIDEBOOK_BOOKS) ? A.GUIDEBOOK_BOOKS : [], pages: (Array.isArray(A.GUIDEBOOK) ? A.GUIDEBOOK : []).filter((p) => !(p && p.id === 'dang-ky-thi' && !window.ITTS_ADMIN && A.examRegFor && !A.examRegFor()) && !(p && p.id === 'video-toeic' && A.examOff && A.examOff('TOEIC'))) });
+  const GB = () => ({ books: Array.isArray(A.GUIDEBOOK_BOOKS) ? A.GUIDEBOOK_BOOKS : [], pages: (Array.isArray(A.GUIDEBOOK) ? A.GUIDEBOOK : []).filter((p) => !(p && p.id === 'dang-ky-thi' && !window.ITTS_ADMIN && A.examRegFor && !A.examRegFor()) && !(p && p.mua != null && !window.ITTS_ADMIN && !!p.mua !== A.muaOn()) /* mua: 1 = trang chỉ có khi cho mua trên app, 0 = chỉ có khi đang tắt */ && !(p && p.id === 'video-toeic' && A.examOff && A.examOff('TOEIC'))) });
   const fill = (s) => String(s == null ? '' : s).replace(/\{pct\}/g, (A.RULES || {}).unlockPct || 90).replace(/\{be\}/g, A.bName ? A.bName() : 'Bé Cam');
   A.gbBook = (id) => (GB().books || []).find((b) => b.id === id);
   A.gbPages = (book) => (GB().pages || []).filter((p) => p && p.on !== false && p.book === book && p.id);
@@ -19,7 +19,7 @@
     return out;
   };
   const shots = (p) => (A.GUIDEBOOK_SHOTS || {})[p.id] || [];
-  const items = (p) => (p.items || []).map((it, i) => ({ n: i + 1, title: fill(Array.isArray(it) ? it[0] : it.title), text: fill(Array.isArray(it) ? it[1] : it.text), at: (Array.isArray(it) ? it[2] : it.at) || '' }));
+  const items = (p) => (p.items || []).filter((it) => A.muaOn() || (Array.isArray(it) ? it[2] : it.at) !== 'cart' /* tạm tắt mua: không có giỏ hàng */).map((it, i) => ({ n: i + 1, title: fill(Array.isArray(it) ? it[0] : it.title), text: fill(Array.isArray(it) ? it[1] : it.text), at: (Array.isArray(it) ? it[2] : it.at) || '' }));
   const IMG = () => window.ITTS_GB_IMG || '';
 
   const fig = (f, p, its) => {
