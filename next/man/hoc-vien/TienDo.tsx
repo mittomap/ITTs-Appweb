@@ -113,7 +113,7 @@ function diem(t: BaiThi): ReactNode {
   );
 }
 function LichSu({ ds }: { ds: BaiThi[] }) {
-  const PT = A.pager('tests', ds);
+  const PT = A.pager('tests', ds, { don: 'pgkLuot' });
   return (
     <section className="card pad stack pg-sec gap-3">
       <div className="row">

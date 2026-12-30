@@ -180,9 +180,9 @@ function SoTayTu() {
 
 type DanhDau = (w: string, nut: Element) => void;
 function DanhSach({ L, khoa, danhDau }: { L: ChuTu[]; khoa: string; danhDau: DanhDau }) {
-  useDuLieu(); /* bấm chuyển trang: app.js đổi trang rồi báo vẽ lại */
-  const P = A.pager('vocab', L, { per: A.pagerPer() * 2, key: khoa }),
-    T = thuoc(); /* dòng từ thấp nên mỗi trang gấp đôi số mục */
+  useDuLieu(); /* bấm Xem thêm: app.js mở thêm rồi báo vẽ lại */
+  const P = A.pager('vocab', L, { per: A.pagerPer() * 2, key: khoa, don: 'pgkTu' }),
+    T = thuoc(); /* dòng từ thấp nên mỗi lần hiện gấp đôi số mục */
   return (
     <>
       <div className="card p-0 overflow-hidden" data-pgl="vocab">

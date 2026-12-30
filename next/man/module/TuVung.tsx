@@ -2,7 +2,7 @@ import { Fragment, useState } from 'react';
 import { A, chu, type Topic } from '../nen/app';
 import { AnhKho, DauTrang, Icon, TocDoDoc } from '../nen/chung';
 import { Html } from '../nen/html';
-import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
+import { dangKy, useDuLieu, useGiuCho, useLuoi } from '../nen/man';
 
 /* Bộ sưu tập từ vựng: lưới topic và bảng từ của một topic. Sổ tay của tôi: store.notebook[từ] = id topic */
 const so = () => {
@@ -35,7 +35,8 @@ function DanhSach() {
     khop = (t: Topic) => t.name.toLowerCase().includes(q) || t.words.some((w) => w[0]!.toLowerCase().startsWith(q) || (q.length > 1 && w[5]!.toLowerCase().includes(q))),
     ds = A.VTOPICS.map((t, i) => ({ t, i })).filter(({ t }) => (loc === 'all' || t.level === loc) && (!q || khop(t)));
   if (q) ds.sort((a, b) => Number(b.t.name.toLowerCase().includes(q)) - Number(a.t.name.toLowerCase().includes(q))); /* trùng tên chủ đề đứng trước */
-  const P = A.pager('vtopics', ds, { per: 12, key: loc + q });
+  const luoi = useLuoi<HTMLDivElement>(),
+    P = A.pager('vtopics', ds, { per: luoi.per, key: loc + q, don: 'pgkChuDe' });
   return (
     <div className="stack vt">
       <DauTrang
@@ -69,7 +70,7 @@ function DanhSach() {
           onChange={(e) => setTim((timNho = e.target.value))}
         />
       </div>
-      <div className="vt-grid grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5 max-759:grid-cols-[repeat(auto-fill,minmax(160px,1fr))] max-759:gap-3" data-pgl="vtopics">
+      <div className="vt-grid grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5 max-759:grid-cols-[repeat(auto-fill,minmax(160px,1fr))] max-759:gap-3" data-pgl="vtopics" ref={luoi.ref}>
         {P.rows.map(({ t }) => {
           const n = t.words.filter((w) => so()[w[0]!]).length,
             N = t.words.length;
