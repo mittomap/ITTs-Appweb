@@ -12,6 +12,7 @@ import * as trang from './trang';
 import { page as baiNop } from './bai-nop';
 import { page as dangKyThi } from './dang-ky-thi';
 import { page as don } from './don-chuyen-khoan';
+import { hocVien, hocVienXem } from './hoc-vien';
 import { page as moBan } from './mo-ban';
 import { soan, soanBang, soanChuyen, soanDan, soanHop, soanLoi, soanNhap } from './soan';
 import { soanDanDoan, soanLayMoc, soanVideo } from './soan-video';
@@ -19,6 +20,8 @@ import { page as troLy, pageQ as troLyHoi } from './tro-ly';
 
 A.qtrMan = {
   ...trang,
+  hocVien,
+  hocVienXem,
   FPREVIEW,
   editPage,
   multiPage,

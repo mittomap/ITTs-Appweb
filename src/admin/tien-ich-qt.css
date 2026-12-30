@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu dc86495acdb4866f */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 620dd2070cdeaecb */
 *,
 ::before,
 ::after {
@@ -918,6 +918,9 @@
 }
 .\[grid-auto-flow\:column\] {
   grid-auto-flow: column;
+}
+.\[grid-template-columns\:repeat\(auto-fill\,minmax\(190px\,1fr\)\)\] {
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
 }
 .grid-cols-\[1\.4fr_\.6fr_1fr\] {
   grid-template-columns: 1.4fr .6fr 1fr;
@@ -1979,6 +1982,9 @@
 }
 .text-\[13\.5px\] {
   font-size: 13.5px;
+}
+.text-\[13px\] {
+  font-size: 13px;
 }
 .text-\[14\.5px\] {
   font-size: 14.5px;

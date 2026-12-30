@@ -15,13 +15,13 @@ const luc = (t: unknown) => (Number(t) > 0 ? new Date(Number(t)) : null), so = (
 const COT: Record<string, number> = { 'Tai khoan': 5, 'Cap cho tai khoan moi': 2, 'Don hang': 11, 'Dang ky thi': 10, 'Bai nop': 11, 'Tro ly chua biet': 7, 'Phan anh': 9, 'Mentor hang cho': 13, 'Mentor cau hoi': 11, 'Mentor cong bu': 7, 'Mentor su co': 8 };
 const BANG: Record<string, string> = { 'Tai khoan': 'accounts', 'Don hang': 'orders', 'Dang ky thi': 'exam_registrations', 'Bai nop': 'homework', 'Tro ly chua biet': 'assistant_misses', 'Phan anh': 'content_reports', 'Mentor hang cho': 'mentor_sessions', 'Mentor cau hoi': 'mentor_questions', 'Mentor cong bu': 'mentor_sessions', 'Mentor su co': 'mentor_issues' };
 /* Bảng chứa hai loại dòng: tab nào đếm loại nấy */
-const LOC: Record<string, string> = { 'Don hang': " where status <> 'granted'", 'Mentor hang cho': " where status <> 'credit'", 'Mentor cong bu': " where status = 'credit'" };
+const LOC: Record<string, string> = { 'Don hang': " where status not in ('granted', 'revoked')", 'Mentor hang cho': " where status <> 'credit'", 'Mentor cong bu': " where status = 'credit'" };
 const khongDuCho = (e: string) => { throw new Error(e); };
 
 export function doc(f: TepXuat, tab: string): any[] {
   return (f.tab[tab] || []).flatMap((r, i) => { const s = r[COT[tab]]; if (r.every((x) => x === '' || x == null)) return []; try { return [{ ...JSON.parse(String(s)), _r: r }]; } catch { return khongDuCho(`tab "${tab}" dòng ${i + 2}: cột dữ liệu không đọc được`); } });
 }
-const cap = async (c: Db, tk: string | null, phone: string, g: any) => { if (!tk && g.nhan) khongDuCho(`Lượt cấp ${g.id} ghi đã nhận mà số đó chưa có tài khoản`); if (!(await ghiCap(c, tk, phone, { id: g.id, kt: g.kt || '', thang: so(g.thang), ngay: so(g.ngay), ly: g.ly || '', by: g.by || '', at: luc(g.at), nhan: luc(g.nhan) }))) khongDuCho(`Mã lượt cấp ${g.id} bị trùng`); };
+const cap = async (c: Db, tk: string | null, phone: string, g: any) => { if (!tk && g.nhan) khongDuCho(`Lượt cấp ${g.id} ghi đã nhận mà số đó chưa có tài khoản`); if (!(await ghiCap(c, tk, phone, { id: g.id, kt: g.kt || '', thang: so(g.thang), ngay: so(g.ngay), ly: g.ly || '', by: g.by || '', at: luc(g.at), nhan: luc(g.nhan), ...(g.thu ? { thu: g.thu } : {}) }))) khongDuCho(`Mã lượt cấp ${g.id} bị trùng`); };
 const sach = (o: any) => { const { _r, ...x } = o; return JSON.stringify(x, (_k, v) => (typeof v === 'string' ? v.replace(/\0/g, '') : v)); };
 
 export async function nhap(f: TepXuat): Promise<{ tab: string; sheet: number; pg: number }[]> {
@@ -33,8 +33,8 @@ export async function nhap(f: TepXuat): Promise<{ tab: string; sheet: number; pg
     for (const o of doc(f, 'Tai khoan')) {
       const data = o._r.slice(6).map((x: unknown) => String(x ?? '').replace(/^~/, '')).join('') || '{}'; try { JSON.parse(data); } catch { khongDuCho(`tài khoản đuôi ${String(o.phone).slice(-3)}: dữ liệu học không đọc được`); }
       const t = await tachHoSo(await bung(data));
-      const id = (await c.query('insert into accounts (login_phone, password_hash, temp_password_hash, device_codes, owned_courses_text, revision, created_at, updated_at) values ($1,$2,$3,$4,$5,$6,$7,$8) returning id',
-        [o.phone, await bamMatKhau(o.h), o.tmp && so(o.reset) > Date.now() - 864e5 ? await bamMatKhau(o.tmp) : '', o.devs || [], String(o._r[4] || '').replace(/^'/, ''), so(o.rev), luc(o.at), luc(o.up) || luc(o.at)])).rows[0].id;
+      const id = (await c.query('insert into accounts (login_phone, password_hash, temp_password_hash, device_codes, owned_courses_text, revision, created_at, updated_at, locked_at, lock_reason, locked_by) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) returning id',
+        [o.phone, await bamMatKhau(o.h), o.tmp && so(o.reset) > Date.now() - 864e5 ? await bamMatKhau(o.tmp) : '', o.devs || [], String(o._r[4] || '').replace(/^'/, ''), so(o.rev), luc(o.at), luc(o.up) || luc(o.at), o.khoa ? luc(o.khoa.at) : null, o.khoa ? o.khoa.ly || '' : '', o.khoa ? o.khoa.by || '' : ''])).rows[0].id;
       tk.set(o.phone, id); await ghiHoc(c, id, t.data); await ghiHoSo(c, id, o.name || '', t.hs);
       for (const g of o.cap || []) await cap(c, id, o.phone, g);
     }

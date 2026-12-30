@@ -3,7 +3,7 @@ import { Html } from '../nen/html';
 import { pwBox, qtrBusy } from './chung';
 import { form } from './form';
 import { table } from './o-nhap';
-import { A, Chon, chuoi, css, Muc, O, qua } from './nen';
+import { A, chuoi, css, O, qua } from './nen';
 
 /* Đơn chuyển khoản. Dữ liệu và nút bấm: src/admin/orders.js */
 const Don = qua('donQt');
@@ -16,7 +16,7 @@ export function setup() {
       !Don.api() && 'địa chỉ máy chủ',
     ].filter(Boolean);
   return P.buyOn !== true ? (
-    <p className="qtr-help">Đang tắt mua trên app (Bán hàng › Thanh toán): học viên bấm nút Liên hệ tư vấn viên nên không có đơn mới ở đây. Học viên đóng tiền xong thì bạn mở khóa ở Cấp khóa bên dưới.</p>
+    <p className="qtr-help">Đang tắt mua trên app (Bán hàng › Thanh toán): học viên bấm nút Liên hệ tư vấn viên nên không có đơn mới ở đây. Học viên đóng tiền xong thì bạn cấp gói ở trang Học viên.</p>
   ) : P.qrLive === false ? (
     <p className="qtr-help">Đang tắt "Nhận tiền thật" ở Bán hàng › Thanh toán: nút mua của học viên đang mời nhắn tư vấn viên, chưa có đơn mới ở đây.</p>
   ) : miss.length ? (
@@ -198,6 +198,9 @@ export function page() {
           {o.phone ? (
             <>
               {' '}
+              <button type="button" className="qtr-btn ghost sm" data-hv="mo" data-p={o.acc || o.phone}>
+                Mở tài khoản
+              </button>{' '}
               <button type="button" className="qtr-btn ghost sm" data-oda="zalo" data-id={o.id}>
                 {A.icon && A.icon.zalo ? (
                   <>
@@ -259,61 +262,10 @@ export function page() {
           </p>
         </section>
       )}
-      <section className="qtr-card" style={css('max-width:560px')}>
-        <h2>Học viên quên mật khẩu</h2>
-        <p className="qtr-mute">
-          Hỏi đúng tên và đơn đã mua trước khi đặt lại. App cấp mật khẩu tạm 6 số, chỉ dùng một lần. Chỉ gửi vào đúng số Zalo của tài khoản đó.
-        </p>
-        <form data-odaform="reset" className="qtr-ra">
-          <label className="vh" htmlFor="oda-ph">
-            Số điện thoại học viên
-          </label>
-          <O id="oda-ph" className="qtr-in" type="tel" inputMode="numeric" placeholder="Số điện thoại học viên" style={css('max-width:240px')} />
-          <button className="qtr-btn ghost">Đặt lại mật khẩu</button>
-        </form>
-      </section>
-      {capCard()}
-    </>
-  );
-}
-
-export function capCard() {
-  const K = Don.kyGoi(),
-    f = (k?: any, t?: any, a?: any) => (
-      <label className="qtr-f">
-        <span>{t}</span>
-        <O className="qtr-in" data-odacap={k} value={Don.CAP[k]} {...a} />
-      </label>
-    );
-  return (
-    <section className="qtr-card" style={css('max-width:560px')}>
-      <h2>Cấp khóa, ngày Mentor cho học viên</h2>
-      <p className="qtr-mute">
-        Dùng khi học viên đóng tiền ngoài app (học 1-1), được đền bù hoặc học bổng. App của học viên tự mở khi vào lại. Chưa có tài khoản thì cấp trước, học
-        viên tạo tài khoản bằng đúng số này là nhận.
+      <p className="qtr-help">
+        {'Học viên quên mật khẩu, hoặc đóng tiền ngoài app: bạn làm ở '}
+        <a href={Don.U().secHref('hocvien')}>trang Học viên</a>.
       </p>
-      <form data-odaform="cap" className="oda-cap grid gap-3 mt-3">
-        {f('phone', 'Số điện thoại tài khoản', { type: 'tel', inputMode: 'numeric', placeholder: '09...' })}
-        <label className="qtr-f">
-          <span>Khóa học</span>
-          <Chon className="qtr-in" data-odacap="kt">
-            {K.map((x: any, iK: number) => (
-              <Muc key={iK} value={x} selected={!!((Don.CAP.kt || K[0]) === x)}>
-                {A.packName(x)}
-              </Muc>
-            ))}
-          </Chon>
-        </label>
-        <div className="grid grid-cols-[1fr_1fr] gap-3 [align-items:end]">
-          {f('thang', 'Số tháng học (0 đến 36)', { type: 'number', min: '0', max: '36', inputMode: 'numeric', placeholder: '0' })}
-          {f('ngay', 'Số ngày Mentor (0 đến 60)', { type: 'number', min: '0', max: '60', inputMode: 'numeric', placeholder: '0' })}
-        </div>
-        <p className="qtr-hint">Buổi Mentor 1-1, Giáo viên 1-1 không cấp ở đây. Số buổi đã học ghi ở bảng theo dõi của trung tâm.</p>
-        {f('ly', 'Lý do (học viên đọc được)', { maxLength: 80, placeholder: 'Ví dụ: Đền bù lỗi video ngày 12/1' })}
-        <div>
-          <button className="qtr-btn pri">Xem tài khoản rồi cấp</button>
-        </div>
-      </form>
-    </section>
+    </>
   );
 }

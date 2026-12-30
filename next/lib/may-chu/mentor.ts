@@ -409,8 +409,8 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
     } else if (act === 'edit' || act === 'leave' || act === 'enter' || act === 'end' || act === 'move' || act === 'ticket' || act === 'hold') {
       var x = find(S.list, p.id);
       if (!x || x.owner !== owner) res = { ok: false, error: 'not_found' };
-      /* Đang bán thật: vé và lúc vào phòng phải là lượt của tài khoản có gói. Xem lại quyền mỗi lần vì đơn có thể vừa bị hủy sau lúc xếp hàng. Đã từng vào phòng trong lượt này (inAt) thì cho vào lại */
-      else if (C.ban && x.status === 'call' && !(x.acc && x.inAt) && /^(ticket|enter)$/.test(act) && ((Q = x.acc ? await mqQuyenTk(x.acc, S, C, owner) : await mqQuyen(p, S, C, owner)) || { e: 'tk' }) && (!Q || Q.e || !Q.vao)) res = { ok: false, error: Q ? Q.e || 'goi' : 'tk' };
+      /* Đang bán thật: vé và lúc vào phòng phải là lượt của tài khoản có gói. Xem lại quyền mỗi lần vì đơn có thể vừa bị hủy sau lúc xếp hàng. Đã từng vào phòng trong lượt này (inAt), sau lần thu hồi gần nhất, thì cho vào lại */
+      else if (C.ban && x.status === 'call' && /^(ticket|enter)$/.test(act) && ((Q = x.acc ? await mqQuyenTk(x.acc, S, C, owner) : await mqQuyen(p, S, C, owner)) || { e: 'tk' }) && (!Q || Q.e || !(Q.vao || (x.acc && +x.inAt > Q.T)))) res = { ok: false, error: Q ? Q.e || 'goi' : 'tk' };
       else if (act === 'edit' && (x.status === 'wait' || x.status === 'call')) { x.skill = txt('skill', 60); x.text = txt('text'); x.files = mqFiles(p.files); ch[x.id] = x; }
       else if (act === 'leave' && (x.status === 'wait' || x.status === 'call')) { x.status = 'left'; x.endAt = now; x.endWhy = 'self'; ch[x.id] = x; }
       else if (act === 'move') { /* đổi phòng một lần, xếp lại cuối hàng */
@@ -431,7 +431,7 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
       else if (act === 'hold') { if (x.status === 'call') { x.callAt = now; x.ackAt = now; ch[x.id] = x; } }
       else if (act === 'enter') {
         if (x.status !== 'call' && x.status !== 'in') res = { ok: false, error: 'Chưa tới lượt bạn hoặc lượt đã hết.' };
-        else if (x.status === 'call') { x.status = 'in'; x.inAt = x.inAt || now; x.used = +x.used || 0; x.tick = now; x.run = false; x.sSeen = now; x.sGone = 0; x.zMiss = 0; x.back = 0; if (C.ban) { if (Q) x.acc = Q.acc; if (!x.usedSession) { Q = Q || await mqQuyenTk(x.acc, S, C, owner); if (Q && Q.tru) { x.usedSession = true; x.uDay = mqDay(now); } } } else x.usedSession = x.usedSession || p.session === '1'; ch[x.id] = x; }
+        else if (x.status === 'call') { x.status = 'in'; x.inAt = x.inAt || now; x.used = +x.used || 0; x.tick = now; x.run = false; x.sSeen = now; x.sGone = 0; x.zMiss = 0; x.back = 0; if (C.ban) { if (Q) x.acc = Q.acc; if (!x.usedSession || (Q && Q.T > (+x.uAt || +x.inAt)) /* đã thu hồi rồi cấp lại */) { Q = Q || await mqQuyenTk(x.acc, S, C, owner); if (Q && Q.tru) { x.usedSession = true; x.uDay = mqDay(now); x.uAt = now; } } } else x.usedSession = x.usedSession || p.session === '1'; ch[x.id] = x; }
         else if (!C.ban && p.session === '1' && !x.usedSession) { x.usedSession = true; ch[x.id] = x; }
       } else if (act === 'end' && x.status === 'in') { x.status = 'done'; x.endAt = now; x.endWhy = 'self'; ch[x.id] = x; }
     } else if (/^(askedit|askadd|withdraw|followup)$/.test(act)) {
