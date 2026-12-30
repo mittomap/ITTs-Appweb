@@ -3,6 +3,7 @@
  "app": [
   "src/js/duong-dan.js",
   "src/js/ngat-dong.js",
+  "src/js/o-chon.js",
   "src/js/auth.js",
   "src/js/pv.js",
   "src/js/util.js",
@@ -62,6 +63,7 @@
   "src/js/data/homework.js",
   "src/js/data/assist.js",
   "src/js/data/admin-tour.js",
+  "src/js/data/chan-trang.js",
   "src/js/data/guidebook.js",
   "src/js/data/guidebook-shots.js",
   "src/js/data/mock-olms-vstep.js",

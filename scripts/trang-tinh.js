@@ -53,7 +53,7 @@ const boot = (goc, trang) => `<script>
   }).catch(function () { document.body.innerHTML = '<main><h1>Chưa mở được trang</h1><p>Kiểm tra mạng rồi thử lại.</p><a href="">Tải lại</a></main>'; });
 })();
 </script>`;
-const CSS = '<style>:root{color-scheme:only light}body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.6 Lexend,system-ui,sans-serif;color:#1f2430;background:#faf8f6;text-align:center}main{padding:24px}h1{font-size:22px;margin:0 0 6px}p{margin:0 0 18px;color:#5d6472}a{display:inline-block;padding:11px 20px;border-radius:999px;background:#b3202c;color:#fff;text-decoration:none;font-weight:600}</style>';
+const CSS = '<style>:root{color-scheme:only light}*{word-spacing:.07em}body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.6 Plus Jakarta Sans,system-ui,sans-serif;color:#1f2430;background:#faf8f6;text-align:center}main{padding:24px}h1{font-size:22px;margin:0 0 6px}p{margin:0 0 18px;color:#5d6472}a{display:inline-block;padding:11px 20px;border-radius:999px;background:#b3202c;color:#fff;text-decoration:none;font-weight:600}</style>';
 const dau = (p, x) => ({ t: p && !x.du ? x.t + ' · The Tutors' : x.t, d: (x.d || D.moTa).replace('{kythi}', KY), a: D.anh + (x.a || 'og-trang-chu.jpg'), c: p ? p + '/' : '' });
 /* Tiêu đề, mô tả, ảnh chia sẻ, địa chỉ chuẩn từng trang: bản Next lấy thẳng từ đây (next/scripts/chuan-bi.mjs), không đọc file html nào */
 module.exports = { seo, trang: Object.fromEntries(Object.entries(P).map(([p, x]) => [p, dau(p, x)])) };

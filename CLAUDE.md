@@ -86,6 +86,7 @@ node scripts/tester-that.js                              # đi trên app, web, m
 node scripts/tin-nhan-test.js                            # khi đụng tin viết sẵn gửi Zalo (A.zaloMsg, A.zaloGo) (~20 giây); smoke-test tự gọi
 node scripts/module-test.js                              # khi đụng 7 màn Module khác viết bằng React (next/man/module/, từ vựng, luyện gõ...) (~30 giây); smoke-test tự gọi
 node scripts/man-react-test.js                           # khi đụng Đăng ký thi, Tiến độ, Sổ câu sai, Hồ sơ, Lộ trình, Trang chủ, Khóa học, trang khóa, Luyện tập, Thi thử viết bằng React (next/man/) (~40 giây); smoke-test tự gọi
+node scripts/o-chon-test.js                              # khi đụng ô chọn <select>, danh sách xổ xuống (o-chon.js, phần o-chon ở app.css; docs/10 mục 68) (~20 giây); smoke-test tự gọi
 node scripts/khoa-test.js                                # khi đụng trang khóa (next/man/khoa-hoc/MotKhoa.tsx, views/khoa.js), cột danh sách bài trong màn học, link tới một chặng (~30 giây); smoke-test tự gọi
 node scripts/doi-chang-test.js                          # khi đụng quyền học, tài khoản demo, quản trị, ô tốc độ, hộp Đổi chặng, thêm chương trình tốc độ: 5 loại tài khoản, 18 chương trình VSTEP, APTIS đều phải hiện bài (~1 phút); smoke-test tự gọi
 node scripts/nguon-test.js                               # khi sửa tay bài lấy từ OLMS, tên bài theo OLMS (data/nguon.js); soi app không còn nhãn OLMS, Demo (~15 giây); smoke-test tự gọi
@@ -96,6 +97,7 @@ node scripts/sat-thang-test.js                           # khi đụng số thá
 node scripts/so-gio-test.js                              # khi đụng số phút, số buổi, số tuần (A.partMins, plan.js, goal-calc.js): tư vấn, trang chặng, Lộ trình phải khớp (~20 giây); smoke-test tự gọi
 node scripts/tk-test.js                                  # khi đụng tài khoản, đăng nhập, đồng bộ (auth.js, login.js, dong-bo.js, tk.gs); smoke-test tự gọi
 node scripts/dong-vai.js                                 # đóng vai người thật từng bước, nhiều người chung một máy chủ giả (cách dùng: đầu file, docs/14 mục 3)
+node scripts/chan-trang-test.js                         # khi đụng khung trang khách (Khung.tsx), chân trang (ChanTrang.tsx, data/chan-trang.js), hoặc web đổi chữ chân trang (~25 giây); smoke-test tự gọi
 node scripts/order-test.js                               # khi đụng chuyển khoản QR (checkout.js, order.gs, admin Đơn chuyển khoản): máy chủ giả + trình duyệt; smoke-test tự gọi
 node scripts/chinh-sach-test.js                          # khi đụng ô đồng ý, hợp đồng, đổi gói, bảo lưu, 3 thiết bị (hop-dong.js, checkout.js, dong-bo.js, tk.gs) (~20 giây, máy chủ giả); smoke-test tự gọi
 node scripts/mentor-e2e.js                               # khi đụng Hỏi Mentor / Cổng Mentor / mentor.gs: học viên + Mentor cùng lúc, máy chủ giả (~8 phút; smoke-test tự gọi khi có đổi phần Mentor, CI chạy riêng)

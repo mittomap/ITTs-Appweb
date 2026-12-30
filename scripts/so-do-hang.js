@@ -12,7 +12,7 @@ const HANG = {
   'Mentor': /mentor|^src\/js\/(tutor|ban)\.js$|^src\/js\/data\/ban\.js$/i,
   'Tài khoản, đăng nhập': /^src\/js\/(auth|login|dong-bo|demo|store)\.js$|\/tk\.gs$|^next\/lib\/may-chu\/(tai-khoan|ho-so|hoc|google)\.ts$|^next\/man\/hoc-vien\/HoSo/,
   'Tên gọi, cách bán': /^src\/js\/data\/(settings|goal|guidebook|admin-tour|assist|courses|chu-cu)\.js$|^scripts\/dong-bo-chung\.js$/,
-  'Màn hình, nút, bố cục': /^next\/man\/(?!quan-tri\/)|^src\/css\/|^src\/js\/(app|util|tour|bubble|buddy|dialog|art|art-toeic|cuon|duong-buoi|navgrip|ngat-dong|titles|streak|tieng|doc-chon|guidebook|xem-video|report)\.js$|^src\/js\/views\/(hub|pages|notes)\.js$/,
+  'Màn hình, nút, bố cục': /^next\/man\/(?!quan-tri\/)|^src\/css\/|^src\/js\/(app|util|tour|bubble|buddy|dialog|art|art-toeic|cuon|duong-buoi|navgrip|ngat-dong|o-chon|titles|streak|tieng|doc-chon|guidebook|xem-video|report)\.js$|^src\/js\/views\/(hub|pages|notes)\.js$/,
   'Thêm khối, thẻ, cột, form; đổi cách bày một phần': /^next\/man\/|^src\/css\/|^src\/admin\/(admin|studio)\.css$/,
   'Màn hình rộng, máy tính bảng, lề, cỡ hiển thị': /^src\/css\/|^src\/js\/(util|bubble|navgrip)\.js$|^src\/admin\/(admin|studio)\.css$|^next\/man\/nen\/Khung/,
   'Trang quản trị, Cổng Mentor': /^src\/admin\/(?!man-qt)|^next\/man\/quan-tri\/|^src\/js\/data\/admin-tour\.js$|^src\/js\/(adminmode|liveedit|pv)\.js$/,
@@ -26,7 +26,7 @@ const HANG = {
   'Database': /^next\/bang\/|^next\/lib\/(db|may-chu\/(kho|de-thi|nhap|noi-dung|kho-mentor))|^next\/scripts\/(so-do|tach-|bai|tao-bang|nhap-sheet)|^docs\/so-do-database\/.*\.mjs$/,
   'Nút liên hệ, form, landing, sự kiện đo lường, SEO': /^src\/dia-chi\.json$|^src\/admin\/mo-ban\.js$|^next\/lib\/may-chu\/google\.ts$|^next\/app\/(robots|sitemap)/,
   'Chính sách, điều khoản, thanh toán': /^src\/js\/hop-dong\.js$|^src\/js\/views\/checkout\.js$|^next\/man\/mua\/|\/(tk|order)\.gs$|^next\/lib\/may-chu\/(tai-khoan|don)\.ts$/,
-  'Liên hệ': /^src\/js\/data\/settings\.js$/,
+  'Liên hệ': /^src\/js\/data\/(settings|chan-trang)\.js$|ChanTrang\.tsx$|chan-trang-/,
   'Tính năng thêm, bỏ': /^src\/js\/data\/settings\.js$|^src\/admin\/(admin|mo-ban)\.js$|^src\/thu-tu-ma\.json$/
 };
 /* Phần nền: không kéo theo màn nào cụ thể */
