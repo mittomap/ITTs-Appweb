@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 34cb28f7318be853 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu f0138d7a83e52966 */
 *,
 ::before,
 ::after {
@@ -361,9 +361,6 @@
 .h-7 {
   height: calc(4px * 7);
 }
-.h-7\.5 {
-  height: calc(4px * 7.5);
-}
 .h-8 {
   height: calc(4px * 8);
 }
@@ -516,9 +513,6 @@
 }
 .w-7 {
   width: calc(4px * 7);
-}
-.w-7\.5 {
-  width: calc(4px * 7.5);
 }
 .w-8 {
   width: calc(4px * 8);
@@ -846,9 +840,6 @@
 }
 .grid-cols-\[repeat\(auto-fill\,minmax\(240px\,1fr\)\)\] {
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-}
-.grid-cols-\[repeat\(auto-fill\,minmax\(250px\,1fr\)\)\] {
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
 }
 .grid-cols-\[repeat\(auto-fill\,minmax\(260px\,1fr\)\)\] {
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -1211,11 +1202,11 @@
 .bg-\[color-mix\(in_srgb\,var\(--ac\)_11\%\,var\(--card\)\)\] {
     background-color: color-mix(in srgb, var(--ac) 11%, var(--card));
 }
-.bg-\[color-mix\(in_srgb\,var\(--bac\,\#C2410C\)_7\%\,var\(--card\)\)\] {
-    background-color: color-mix(in srgb, var(--bac,#C2410C) 7%, var(--card));
+.bg-\[color-mix\(in_srgb\,var\(--bac\,\#D0182F\)_7\%\,var\(--card\)\)\] {
+    background-color: color-mix(in srgb, var(--bac,#D0182F) 7%, var(--card));
 }
-.bg-\[color-mix\(in_srgb\,var\(--bac\,\#C2410C\)_10\%\,var\(--card\)\)\] {
-    background-color: color-mix(in srgb, var(--bac,#C2410C) 10%, var(--card));
+.bg-\[color-mix\(in_srgb\,var\(--bac\,\#D0182F\)_10\%\,var\(--card\)\)\] {
+    background-color: color-mix(in srgb, var(--bac,#D0182F) 10%, var(--card));
 }
 .bg-\[color-mix\(in_srgb\,var\(--bad\)_16\%\,transparent\)\] {
     background-color: color-mix(in srgb, var(--bad) 16%, transparent);
@@ -1243,6 +1234,9 @@
 }
 .bg-\[color\:var\(--bac\,\#C2410C\)\] {
   background-color: var(--bac,#C2410C);
+}
+.bg-\[color\:var\(--bac\,\#D0182F\)\] {
+  background-color: var(--bac,#D0182F);
 }
 .bg-\[color\:var\(--bfw\)\] {
   background-color: var(--bfw);
@@ -1747,6 +1741,10 @@
   --tw-leading: 1.8;
   line-height: 1.8;
 }
+.leading-\[1\.25\] {
+  --tw-leading: 1.25;
+  line-height: 1.25;
+}
 .leading-\[1\.35\] {
   --tw-leading: 1.35;
   line-height: 1.35;
@@ -1895,6 +1893,9 @@
 }
 .text-\[color\:var\(--grnI\,\#15803d\)\] {
   color: var(--grnI,#15803d);
+}
+.text-\[color\:var\(--ld\)\] {
+  color: var(--ld);
 }
 .text-\[color\:var\(--mc\)\] {
   color: var(--mc);
@@ -3191,15 +3192,6 @@
 }
 .\[\&_a\]\:relative a {
   position: relative;
-}
-.\[\&_a\]\:inline-flex a {
-  display: inline-flex;
-}
-.\[\&_a\]\:items-center a {
-  align-items: center;
-}
-.\[\&_a\]\:gap-1 a {
-  gap: 4px;
 }
 .\[\&_a\]\:font-semibold a {
   --tw-font-weight: 600;

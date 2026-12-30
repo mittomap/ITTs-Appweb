@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 043871a5c0e5d966 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 134fbfb34f485483 */
 *,
 ::before,
 ::after {
@@ -436,9 +436,6 @@
 .h-7 {
   height: calc(4px * 7);
 }
-.h-7\.5 {
-  height: calc(4px * 7.5);
-}
 .h-8 {
   height: calc(4px * 8);
 }
@@ -639,9 +636,6 @@
 }
 .w-7 {
   width: calc(4px * 7);
-}
-.w-7\.5 {
-  width: calc(4px * 7.5);
 }
 .w-8 {
   width: calc(4px * 8);
@@ -1487,11 +1481,11 @@
 .bg-\[color-mix\(in_srgb\,var\(--ac\)_11\%\,var\(--card\)\)\] {
     background-color: color-mix(in srgb, var(--ac) 11%, var(--card));
 }
-.bg-\[color-mix\(in_srgb\,var\(--bac\,\#C2410C\)_7\%\,var\(--card\)\)\] {
-    background-color: color-mix(in srgb, var(--bac,#C2410C) 7%, var(--card));
+.bg-\[color-mix\(in_srgb\,var\(--bac\,\#D0182F\)_7\%\,var\(--card\)\)\] {
+    background-color: color-mix(in srgb, var(--bac,#D0182F) 7%, var(--card));
 }
-.bg-\[color-mix\(in_srgb\,var\(--bac\,\#C2410C\)_10\%\,var\(--card\)\)\] {
-    background-color: color-mix(in srgb, var(--bac,#C2410C) 10%, var(--card));
+.bg-\[color-mix\(in_srgb\,var\(--bac\,\#D0182F\)_10\%\,var\(--card\)\)\] {
+    background-color: color-mix(in srgb, var(--bac,#D0182F) 10%, var(--card));
 }
 .bg-\[color-mix\(in_srgb\,var\(--bad\)_16\%\,transparent\)\] {
     background-color: color-mix(in srgb, var(--bad) 16%, transparent);
@@ -1519,6 +1513,9 @@
 }
 .bg-\[color\:var\(--bac\,\#C2410C\)\] {
   background-color: var(--bac,#C2410C);
+}
+.bg-\[color\:var\(--bac\,\#D0182F\)\] {
+  background-color: var(--bac,#D0182F);
 }
 .bg-\[color\:var\(--bfw\)\] {
   background-color: var(--bfw);
@@ -2080,6 +2077,10 @@
   --tw-leading: 1.8;
   line-height: 1.8;
 }
+.leading-\[1\.25\] {
+  --tw-leading: 1.25;
+  line-height: 1.25;
+}
 .leading-\[1\.35\] {
   --tw-leading: 1.35;
   line-height: 1.35;
@@ -2259,6 +2260,9 @@
 }
 .text-\[color\:var\(--ink2\,\#5b5f6b\)\] {
   color: var(--ink2,#5b5f6b);
+}
+.text-\[color\:var\(--ld\)\] {
+  color: var(--ld);
 }
 .text-\[color\:var\(--mc\)\] {
   color: var(--mc);
@@ -3757,15 +3761,6 @@
 .\[\&_a\]\:relative a {
   position: relative;
 }
-.\[\&_a\]\:inline-flex a {
-  display: inline-flex;
-}
-.\[\&_a\]\:items-center a {
-  align-items: center;
-}
-.\[\&_a\]\:gap-1 a {
-  gap: 4px;
-}
 .\[\&_a\]\:font-semibold a {
   --tw-font-weight: 600;
   font-weight: 600;
@@ -4355,17 +4350,11 @@
 .\[\&_img\]\:h-8\.5 img {
   height: calc(4px * 8.5);
 }
-.\[\&_img\]\:h-\[92\%\] img {
-  height: 92%;
-}
 .\[\&_img\]\:h-auto img {
   height: auto;
 }
 .\[\&_img\]\:h-full img {
   height: 100%;
-}
-.\[\&_img\]\:w-\[92\%\] img {
-  width: 92%;
 }
 .\[\&_img\]\:w-full img {
   width: 100%;
@@ -4373,14 +4362,8 @@
 .\[\&_img\]\:max-w-45 img {
   max-width: calc(4px * 45);
 }
-.\[\&_img\]\:object-contain img {
-  object-fit: contain;
-}
 .\[\&_img\]\:object-cover img {
   object-fit: cover;
-}
-.\[\&_img\]\:\[object-position\:bottom\] img {
-  object-position: bottom;
 }
 @media (max-width: 700px) {
   .max-700\:\[\&_img\]\:hidden img {

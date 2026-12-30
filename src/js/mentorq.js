@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu 937d91299f722cfd */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu 4a4b5dbb5dd01f1f */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -446,7 +446,7 @@
         }
       },
       /* el: khung chứa; t: vé; onEnd: Zoom báo đã rời phòng hoặc phòng đóng */
-      /* opt: { img: ảnh minh họa phòng, mentor: tên Mentor } để vẽ ô Mentor bằng ảnh phòng khi tắt camera */
+      /* opt: { img: ảnh thật của Mentor (có thể trống), mentor: tên Mentor } để vẽ ô Mentor khi tắt camera */
       join: (el, t, name, onEnd, opt) => load2().then(async () => {
         AV = { img: opt && opt.img || "", mentor: opt && opt.mentor || "" };
         try {

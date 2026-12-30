@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 937d91299f722cfd */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 4a4b5dbb5dd01f1f */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -9707,8 +9707,7 @@
   }) {
     const x = d.list.find((e) => e.room === r.id && ["in", "call"].includes(e.status)), L = Q.liveBy(r.id), nghi = !x && !!L && !!L.pause;
     const [mau2, chu18] = !open ? ["t-gray", T("rLiveTag")] : nghi ? ["t-amb", T("rPause")] : !x ? ["t-grn", T("rFree")] : x.status === "call" ? ["t-amb", T(x.me ? "rCallMe" : "rCall")] : ["t-red", x.me ? T("rBusyMe") : T("rBusy", { n: Math.max(1, Math.ceil((x.inAt + Q.turnMs() - Date.now()) / 6e4)) })];
-    return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("article", { className: "mq-rc" + (open ? " on" : "") + (r.img ? " has-pic" : ""), children: [
-      r.img ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("img", { className: "mq-rc-pic" + (open ? "" : " off"), src: r.img, alt: "", loading: "lazy", "aria-hidden": "true" }) : null,
+    return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("article", { className: "mq-rc" + (open ? " on" : ""), children: [
       /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "mq-rc-top flex items-center gap-3 min-w-0", children: [
         /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "mq-rc-av relative w-12 h-12 flex-none rounded-[50%] grid place-items-center font-bold text-16 bg-soft text-ink2" + (L ? " live" : ""), "aria-hidden": "true", children: L ? chuCai(L.by) : soPhong(r) }),
         /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "mq-rc-id flex flex-col min-w-0", children: [
