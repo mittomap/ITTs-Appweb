@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 81dc44069e77e090 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 251bd3617582de34 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -2044,7 +2044,7 @@
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("ul", { className: "list-none m-0 p-0 mt-auto flex flex-wrap justify-center gap-x-4 gap-y-1 text-13 text-ink2", children: ten.map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("li", { className: "flex items-center gap-1.5", children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("i", { className: "w-2.5 h-2.5 rounded-full flex-none", style: { background: M_BAI[i] } }),
-        `${x} (${t2("tdN", { n: so2[i] })})`
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: `${x} (${t2("tdN", { n: so2[i] })})` })
       ] }, i)) })
     ] });
   }
@@ -2188,7 +2188,7 @@
               return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("li", { "data-kn": k, className: "card flex items-center gap-1.5 px-2.5 py-2 rounded-10 text-14 leading-[1.4] text-mute whitespace-nowrap max-480:flex-1 max-480:flex-col max-480:gap-0 max-480:text-12 max-480:px-1", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("i", { className: "inline-flex max-480:hidden", style: { color: m.color }, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_chung10.Icon, { ve: m.icon, s: 17 }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { className: "text-ink", children: m.name }),
-                v == null ? "–" : v + "/100"
+                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: v == null ? "–" : v + "/100" })
               ] }, k);
             }) })
           }
