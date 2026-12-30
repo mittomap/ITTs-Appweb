@@ -54,7 +54,7 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 | `scripts/apps-script/mentor.gs` | Hỏi Mentor | Luồng [bán khóa] giữ đoạn rẽ `mentor_ord_` (đơn chuyển khoản, `order.gs`), luồng bài nộp giữ hai đoạn rẽ `mentor_bai_` (`bai.gs`), luồng trợ lý bé giữ đoạn rẽ `mentor_hoi_` (`hoi.gs`). Luồng [afi] chỉ giữ hai đoạn rẽ `mentor_afi_` trong `mentorRoute`; `afi.gs` nay chỉ chuyển tiếp sang web |
 | `scripts/smoke-test.js` | Nền chung | Thêm bước của luồng mình |
 | `scripts/dong-bo-chung.js`, `scripts/so-do-hang.js` | Nền chung | Đổi tên gọi thì thêm dòng vào `TEN_CU`, thêm màn thì thêm dòng vào `MAN`; thêm file nguồn thì nối vào hàng của nó trong `so-do-hang.js` |
-| `index.html`, `mentor.html`, `version.json`, `dist/` | Không ai: SINH RA | Xung đột thì lấy bản nào cũng được rồi chạy lại `build.sh` |
+| `version.json`, `dist/`, `src/css/tien-ich.css`, `src/admin/tien-ich-qt.css` | Không ai: SINH RA | Xung đột thì lấy bản nào cũng được rồi chạy lại `build.sh`. Trang html không nằm trong git: báo "deleted in main" thì `git rm` |
 
 ## 4. Quy ước giữa các luồng
 
@@ -65,8 +65,8 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 
 ## 5. Kiến trúc trong 6 dòng
 
-- `next/` là bản Next.js + PostgreSQL dùng chung `src/`, đã chạy trên Vercel để thử từ 27/12/2026, đội ngũ vẫn dùng bản GitHub Pages; phần dưới tả bản đang chạy.
-- HTML + JS thuần, không bundler module. App học chưa có máy chủ riêng: dữ liệu học viên ở `localStorage`, tài khoản tự tạo thì đồng bộ thêm lên Google Sheet (`dong-bo.js`, `tk.gs`). Ngoại lệ khác: Hỏi Mentor gọi máy chủ chạy thử trên Google Apps Script (`scripts/apps-script/mentor.gs`, link `/exec` ở `A.MENTOR_ROOM.api`); Cổng Mentor đăng nhập bằng token do quản trị tạo (hoặc token dùng thử, admin › Mentor › Tài khoản).
+- **Hai bản cùng một mã giao diện.** Bản GitHub Pages + Google Sheet (đội ngũ test dùng, luôn theo `main`) và bản Next.js + PostgreSQL ở `next/`, chạy tại `https://app.thetutors.edu.vn` (chỉ mới khi anh nói "đồng bộ"). Cách đồng bộ, database: `docs/luong/next-postgres.md`.
+- Màn hình viết bằng React (`next/man/`, gói sẵn thành `man-react.js`, `man-sau.js`, `man-qt.js`), phần tính và dữ liệu là JS thuần ở `src/`. Dữ liệu học viên nằm ở `localStorage`, tài khoản tự đồng bộ lên máy chủ (`dong-bo.js`). Máy chủ (tài khoản, đơn, thi, bài nộp, Hỏi Mentor, trợ lý bé): bản GitHub Pages dùng Google Apps Script (`scripts/apps-script/*.gs`, link `/exec` ở `A.MENTOR_ROOM.api`), bản Next.js dùng `next/lib/may-chu/`; sửa một bên thì sửa cả bên kia. Cổng Mentor đăng nhập bằng token do quản trị tạo (hoặc token dùng thử, admin › Mentor › Tài khoản).
 - Mọi file JS là IIFE gắn vào `window.App` (viết tắt `A`). **`src/thu-tu-ma.json` là thứ tự nạp và thứ tự đóng gói** (dữ liệu trước `content.js`, `content.js` trước `app.js`).
 - `scripts/build.sh` gộp `src/` → `dist/app-<V>.js` (đủ, cho admin), `dist/hv-<V>.js` (gói đầu của app học viên) + các gói tải sau `hoc`, `sau`, `de`, `bai-<khóa>` (docs/03 mục 3), `dist/app-<V>.css`; ghi `version.json`; dựng trang html của bản tĩnh (`scripts/khung.js`, không vào git). Trang thật: `next/app/**/page.tsx`.
 - `admin.html` nạp bản đóng gói app (dữ liệu) + `src/admin/*`; `window.ITTS_ADMIN = true` (`src/admin/flag.js`) làm app học viên không tự chạy.
@@ -109,6 +109,6 @@ Dữ liệu chảy **app → web**: web đọc `index.html` **đã build** của
 
 ## 9. Ngoài repo
 
-- Nơi chạy: GitHub Pages `https://mittomap.github.io/ITTs-Appweb/` (nhánh `claude/project-thread-hwxu91`, đưa lên bằng `scripts/dua-len-pages.sh`), artifact app `LSCkJMtjztdv6jK8soFxGh`, artifact admin `3hkMLTCkHBXALd3whKPkYc`.
+- Nơi chạy: GitHub Pages `https://mittomap.github.io/ITTs-Appweb/` (nhánh `claude/project-thread-hwxu91`, đưa lên bằng `scripts/dua-len-pages.sh`); `https://app.thetutors.edu.vn` (Vercel, bản Next.js, chưa mở cho khách, đang chặn Google); artifact app `LSCkJMtjztdv6jK8soFxGh`, artifact admin `3hkMLTCkHBXALd3whKPkYc`.
 - Thư mục dự án dùng chung `/mnt/project-files/`: ảnh chụp, báo cáo audit, đề xuất (mỗi việc một thư mục con). Bảng theo dõi App, Web, Fanpage: `/mnt/project-files/bang-theo-doi/` (cách cập nhật: `CACH-CAP-NHAT.md`).
 - Fanpage ([page]) không có repo: làm qua Graph API (page `1480702765125621`, `2099160833665158`), tư liệu ở `/mnt/project-files/fanpage-tuan-thu/`; việc kèm theo của fanpage: `docs/checklist-dong-bo.md` mục C của repo web.

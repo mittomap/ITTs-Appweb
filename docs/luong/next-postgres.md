@@ -2,7 +2,7 @@
 
 > Luồng của repo [app]. Bảng chọn luồng: `docs/00-so-do-tri-thuc.md`. Đổi file, lệnh chính thì sửa file này cùng lần đẩy.
 
-Thư mục `next/` là app học viên, trang quản trị, Cổng Mentor và máy chủ chạy trên **Next.js**, dữ liệu trong **PostgreSQL** (anh yêu cầu 24/12/2026). Thay cho GitHub Pages + Google Apps Script + Google Sheet khi anh quyết chuyển hẳn. **Đã chạy trên Vercel để thử** từ 27/12/2026 (https://itts-alpha.vercel.app, database Neon). Đội ngũ vẫn dùng bản cũ, hai bản cùng một mã giao diện.
+Thư mục `next/` là app học viên, trang quản trị, Cổng Mentor và máy chủ chạy trên **Next.js**, dữ liệu trong **PostgreSQL** (anh yêu cầu 24/12/2026). Thay cho GitHub Pages + Google Apps Script + Google Sheet khi anh quyết chuyển hẳn. **Đã chạy trên Vercel để thử** từ 27/12/2026, nay ở https://app.thetutors.edu.vn (database Neon, phiên bản 18, đồng bộ gần nhất 30/12/2026). Đội ngũ vẫn dùng bản cũ, hai bản cùng một mã giao diện.
 
 ## Đã đổi gì, chưa đổi gì
 
@@ -242,7 +242,7 @@ Anh chọn phương án 2: tách bảng `tests` theo kỳ thi, vì nhìn cột `
 - Xuất bản lại một bài, một đề thì `id` của bài, đề giữ nguyên; `id` của câu thì đổi.
 - Chưa có cột `id`: `lesson_parts`, `content_packs` (khóa ghép), `content_drafts` (tên là khóa), `orphan_lessons` (không khóa). Chờ anh quyết.
 - **Phiên bản 8 tới 17 đã chạy trên Vercel tối 28/12/2026** (anh chọn không tạo bản lưu Neon). File 001 tới 017 không sửa nữa, dấu nằm ở `DAU` trong `next/scripts/kiem-bang.mjs`. Không Rollback Vercel về bản trước lần này: mã cũ không đọc được bảng mới. Lần sau đổi tên, bỏ cột cũng vậy: máy chủ báo lỗi từ lúc nâng cấp tới lúc bản mới lên; lệnh sau bước nâng cấp hỏng thì sửa rồi triển khai lại ngay.
-- **Phiên bản 18** (`018_dong_y_dieu_khoan.sql`, giờ học viên đồng ý điều khoản) có ở `main`, chưa chạy trên Vercel: tự chạy ở lần đồng bộ tới, xong thì thêm dấu vào `DAU`.
+- **Phiên bản 18** (`018_dong_y_dieu_khoan.sql`, giờ học viên đồng ý điều khoản) đã chạy trên Vercel 29/12/2026, dấu đã có trong `DAU`. Lần đồng bộ 30/12/2026 không có file bảng mới.
 
 ## Tên bảng, tên cột (phiên bản 9, 28/12/2026)
 
