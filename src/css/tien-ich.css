@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu eeec855dd7c761a6 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu d6d15eda4f8e440b */
 *,
 ::before,
 ::after {
@@ -226,9 +226,6 @@
 }
 .mt-7 {
   margin-top: calc(4px * 7);
-}
-.mt-\[clamp\(18px\,3vw\,36px\)\] {
-  margin-top: clamp(18px, 3vw, 36px);
 }
 .mt-auto {
   margin-top: auto;
@@ -644,17 +641,11 @@
 .max-w-200 {
   max-width: calc(4px * 200);
 }
-.max-w-\[32em\] {
-  max-width: 32em;
-}
 .max-w-\[100ch\] {
   max-width: 100ch;
 }
 .max-w-\[420px\] {
   max-width: 420px;
-}
-.max-w-\[440px\] {
-  max-width: 440px;
 }
 .max-w-\[520px\] {
   max-width: 520px;
@@ -854,9 +845,6 @@
 .grid-cols-\[minmax\(0\,1fr\)_auto\] {
   grid-template-columns: minmax(0, 1fr) auto;
 }
-.grid-cols-\[minmax\(0\,1fr\)_minmax\(0\,1\.02fr\)\] {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
-}
 .grid-cols-\[minmax\(0\,1fr\)_minmax\(0\,1fr\)\] {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
@@ -1054,9 +1042,6 @@
 }
 .gap-\[clamp\(24px\,4vw\,56px\)\] {
   gap: clamp(24px, 4vw, 56px);
-}
-.gap-\[clamp\(24px\,4vw\,64px\)\] {
-  gap: clamp(24px, 4vw, 64px);
 }
 .gap-x-2 {
   column-gap: calc(4px * 2);
@@ -1266,9 +1251,6 @@
 .bg-\[color-mix\(in_srgb\,var\(--ac\)_9\%\,var\(--card\)\)\] {
     background-color: color-mix(in srgb, var(--ac) 9%, var(--card));
 }
-.bg-\[color-mix\(in_srgb\,var\(--bac\,\#D0182F\)_7\%\,var\(--card\)\)\] {
-    background-color: color-mix(in srgb, var(--bac,#D0182F) 7%, var(--card));
-}
 .bg-\[color-mix\(in_srgb\,var\(--bac\,\#D0182F\)_10\%\,var\(--card\)\)\] {
     background-color: color-mix(in srgb, var(--bac,#D0182F) 10%, var(--card));
 }
@@ -1304,9 +1286,6 @@
 }
 .bg-\[color\:var\(--bfw\)\] {
   background-color: var(--bfw);
-}
-.bg-\[color\:var\(--bg2\,\#F6F4F1\)\] {
-  background-color: var(--bg2,#F6F4F1);
 }
 .bg-\[color\:var\(--bt\)\] {
   background-color: var(--bt);
@@ -1415,9 +1394,6 @@
 }
 .p-5\.5 {
   padding: calc(4px * 5.5);
-}
-.p-\[clamp\(18px\,2vw\,24px\)\] {
-  padding: clamp(18px, 2vw, 24px);
 }
 .p-\[clamp\(20px\,2\.4vw\,30px\)\] {
   padding: clamp(20px, 2.4vw, 30px);
@@ -1760,9 +1736,6 @@
 }
 .text-\[length\:clamp\(15\.5px\,1\.3vw\,17\.5px\)\] {
   font-size: clamp(15.5px, 1.3vw, 17.5px);
-}
-.text-\[length\:clamp\(16px\,1\.35vw\,18px\)\] {
-  font-size: clamp(16px, 1.35vw, 18px);
 }
 .text-\[length\:clamp\(18px\,1\.6vw\,20px\)\] {
   font-size: clamp(18px, 1.6vw, 20px);
@@ -2118,9 +2091,6 @@
 }
 .\[box-shadow\:0_12px_32px_rgba\(0\,0\,0\,\.16\)\] {
   box-shadow: 0 12px 32px rgba(0, 0, 0, .16);
-}
-.\[box-shadow\:0_24px_44px_-26px_rgba\(60\,30\,12\,\.45\)\,0_2px_6px_rgba\(60\,30\,12\,\.06\)\] {
-  box-shadow: 0 24px 44px -26px rgba(60, 30, 12, .45), 0 2px 6px rgba(60, 30, 12, .06);
 }
 .\[box-shadow\:inset_0_0_0_2px_var\(--line2\)\] {
   box-shadow: inset 0 0 0 2px var(--line2);
@@ -2546,9 +2516,6 @@
   .max-900\:grid-cols-\[1fr\] {
     grid-template-columns: 1fr;
   }
-  .max-900\:grid-cols-\[minmax\(0\,1fr\)\] {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .max-900\:grid-cols-\[repeat\(2\,minmax\(0\,1fr\)\)\] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2800,14 +2767,8 @@
   .max-759\:gap-4\.5 {
     gap: calc(4px * 4.5);
   }
-  .max-759\:gap-x-3 {
-    column-gap: calc(4px * 3);
-  }
   .max-759\:gap-x-3\.5 {
     column-gap: calc(4px * 3.5);
-  }
-  .max-759\:gap-y-0\.5 {
-    row-gap: calc(4px * 0.5);
   }
   .max-759\:gap-y-4 {
     row-gap: calc(4px * 4);
