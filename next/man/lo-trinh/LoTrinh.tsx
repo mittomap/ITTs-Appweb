@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { A, type NgayHoc, type NhapLoTrinh } from '../nen/app';
-import { Be, DauTrang, Icon } from '../nen/chung';
+import { Be, Icon } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho, useNghe, veLai } from '../nen/man';
 import { DuongNgay } from './DuongNgay';
@@ -169,6 +169,7 @@ function CaiDat({ dau }: { dau: boolean }) {
   return (
     <section className="card pad stack" id="pl-set">
       <h2 style={{ fontSize: 18 }}>{dau ? 'Lập lộ trình của bạn' : 'Cài đặt lộ trình'}</h2>
+      {dau && A.examDays() === 0 ? <p>Hôm nay là ngày thi, chúc bạn thi thật tốt! Nếu còn thi tiếp, bạn đặt ngày thi mới nhé.</p> : null}
       <div className="form">
         <div className="field">
           <label htmlFor="pl-date">{'Ngày thi' + (A.studyExams().length > 1 && T.exam ? ' ' + T.exam : '')}</label>
@@ -221,18 +222,8 @@ function LoTrinh() {
   if (days == null || days <= 0)
     return (
       <>
-        {days != null && days < 0 ? (
-          <HoiKetQuaThi />
-        ) : (
-          <DauTrang
-            ten="Lộ trình đến ngày thi"
-            phu={
-              days === 0
-                ? 'Hôm nay là ngày thi, chúc bạn thi thật tốt! Nếu còn thi tiếp, bạn đặt ngày thi mới nhé.'
-                : 'Bạn chọn ngày thi, app sẽ chia sẵn việc cần làm mỗi ngày. Nếu bạn lỡ một hôm, việc hôm đó được dời sang hôm sau.'
-            }
-          />
-        )}
+        {/* Không thẻ tiêu đề (anh 30/12/2026: "Bỏ tab đầu lộ trình đến ngày"; docs/10 mục 7): vào là thấy ô chọn ngày thi */}
+        {days != null && days < 0 ? <HoiKetQuaThi /> : null}
         <CaiDat key="dau" dau />
       </>
     );

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 65b19b572587f7b2 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 7be109113c2fce1a */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -1237,6 +1237,7 @@
     };
     return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "card pad stack", id: "pl-set", children: [
       /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h2", { style: { fontSize: 18 }, children: dau ? "Lập lộ trình của bạn" : "Cài đặt lộ trình" }),
+      dau && A.examDays() === 0 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: "Hôm nay là ngày thi, chúc bạn thi thật tốt! Nếu còn thi tiếp, bạn đặt ngày thi mới nhé." }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "form", children: [
         /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "field", children: [
           /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("label", { htmlFor: "pl-date", children: "Ngày thi" + (A.studyExams().length > 1 && T.exam ? " " + T.exam : "") }),
@@ -1271,13 +1272,7 @@
     const days = A.examDays();
     if (days == null || days <= 0)
       return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
-        days != null && days < 0 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(HoiKetQuaThi, {}) : /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
-          DauTrang,
-          {
-            ten: "Lộ trình đến ngày thi",
-            phu: days === 0 ? "Hôm nay là ngày thi, chúc bạn thi thật tốt! Nếu còn thi tiếp, bạn đặt ngày thi mới nhé." : "Bạn chọn ngày thi, app sẽ chia sẵn việc cần làm mỗi ngày. Nếu bạn lỡ một hôm, việc hôm đó được dời sang hôm sau."
-          }
-        ),
+        days != null && days < 0 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(HoiKetQuaThi, {}) : null,
         /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(CaiDat, { dau: true }, "dau")
       ] });
     const q = L3.tongQuan(), n = q.T.filter(L3.xong).length, xong2 = n === q.T.length;

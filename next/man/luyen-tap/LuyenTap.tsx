@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { A, type DeLuyen } from '../nen/app';
-import { Be, DauTrang, Icon, MoDau } from '../nen/chung';
+import { Be, Icon, MoDau } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
 import { TheoDang, quenTheoDang } from './TheoDang';
@@ -42,7 +42,6 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
   if (!caKy.length)
     return (
       <>
-        <DauTrang ten={`Luyện tập ${ky}`} />
         {chonKy}
         {baiGiao}
         <Html h={A.testEmpty(ky, 'luyện tập')} />
