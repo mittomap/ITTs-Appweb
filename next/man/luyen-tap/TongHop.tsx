@@ -215,7 +215,7 @@ export function TongHop({ H }: { H: MayTongHop }) {
             tren: (
               <>
                 <Thanh H={H} />
-                <div className={'mx-h' + (b.passage || b.skill === 'writing' ? '' : ' max-w-[calc(820px_+_2*clamp(16px,calc(3vw_*_var(--vf,1)),32px))]')}>
+                <div className="mx-h">
                   <h2>{`${t('mixPartNo', { n: at + 1, tong: B.length })} · ${b.title || H.tenKyNang(at)}`}</h2>
                   {b.note ? <p className="muted">{b.note}</p> : null}
                 </div>

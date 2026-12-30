@@ -4,13 +4,12 @@ import {
   BaiMau,
   DeNoi,
   NutDanhDau,
-  ONghe,
   PhuongAn,
   ThanhNoi,
-  cot,
   khungDoc,
   theCau,
 } from "../nen/lam-bai";
+import { BangNghe, ChanDe, CotThi, KhungDe, OViet, type DoanNgheDe } from "../nen/khung-de";
 import { useMay } from "../nen/may";
 import { ThanhGhim, type PhanGhim } from "../nen/thanh-ghim";
 import {
@@ -68,7 +67,7 @@ function MotCau({
           )}
         </div>
       </div>
-      {k === "L" && q.part === 1 ? (
+      {k === "L" && q.part === 1 && daNop ? (
         <DoanNghe M={M} g={q.g!} ten={"Đoạn " + (i + 1)} />
       ) : null}
       <PhuongAn
@@ -89,59 +88,40 @@ function MotCau({
     </>
   );
 }
+/* Xem lại sau khi nộp: nghe lại, lời thoại ngay trên câu hỏi. Đang thi thì đoạn nghe nằm ở bảng nghe bên trái (BangNghe) */
 function DoanNghe({ M, g, ten }: P & { g: string; ten: string }) {
-  const dang = M.dangNghe === g,
-    da = !!M.D.played[g],
-    phat = (x: string) => M.phat(x);
-  if (M.daNop) {
-    const loi = M.thoai(g),
-      cau = loi ? "" : (M.LI.find((q) => q.g === g) || {}).ev,
-      dau = M.LI.map((q, i) =>
-        q.g === g ? { n: i, text: A.rl.evText(loi, q.ex, q.ev) } : null,
-      ).filter((x) => x && x.text);
-    return (
-      <NgheLai
-        g={g}
-        dang={dang}
-        ten={ten}
-        mo
-        phat={phat}
-        chuMo={cau ? A.uiTx("mkEv") : undefined}
-      >
-        {cau ? <p>{cau}</p> : <Html h={A.markIn(loi, dau)} />}
-      </NgheLai>
-    );
-  }
+  const loi = M.thoai(g),
+    cau = loi ? "" : (M.LI.find((q) => q.g === g) || {}).ev,
+    dau = M.LI.map((q, i) =>
+      q.g === g ? { n: i, text: A.rl.evText(loi, q.ex, q.ev) } : null,
+    ).filter((x) => x && x.text);
   return (
-    <ONghe
-      ma={g}
-      dang={dang}
-      khoa={da && !dang}
-      nhan={"Nghe " + ten}
+    <NgheLai
+      g={g}
+      dang={M.dangNghe === g}
       ten={ten}
-      bam={() => phat(g)}
+      mo
+      phat={(x: string) => M.phat(x)}
+      chuMo={cau ? A.uiTx("mkEv") : undefined}
     >
-      {dang
-        ? "Đang phát…"
-        : da
-          ? "Bạn đã nghe đoạn này. Khi thi, mỗi đoạn chỉ phát một lần."
-          : "Bấm để nghe. Đoạn này chỉ phát một lần."}
-    </ONghe>
+      {cau ? <p>{cau}</p> : <Html h={A.markIn(loi, dau)} />}
+    </NgheLai>
   );
 }
 /* Các phần của bài Nghe, Đọc và số câu của từng phần. phan: câu thuộc phần thứ mấy (từ 0) */
 function phanGhim(
   M: MayVstep,
   k: "L" | "R",
-  ten: string[],
+  ten: [string, string][],
   phan: (q: CauThi) => number,
 ): PhanGhim[] {
   const { D, daNop } = M,
     p = k === "L" ? D.pL : D.pR,
     L = k === "L" ? M.LI : M.RI;
-  return ten.map((t, ma) => ({
+  return ten.map(([t, dai], ma) => ({
     ma,
     ten: t,
+    dai,
     so: L.flatMap((q, i) =>
       phan(q) === ma
         ? {
@@ -156,16 +136,86 @@ function phanGhim(
     ),
   }));
 }
-function Chan({
-  M,
-  ten,
-  k,
-  con,
-}: P & { ten: string; k: "L" | "R"; con: boolean }) {
-  if (M.daNop) return null;
+const PHAN_NGHE = ["Thông báo ngắn", "Hội thoại", "Bài nói"];
+const NHO: ("L" | "R" | "W" | "S")[] = ["L", "R", "W", "S"];
+/* Các phần của một kỹ năng, cho thanh số câu và cột trái */
+function phanCua(M: MayVstep, k: XemLai): PhanGhim[] {
+  const { D, T } = M;
+  if (k === "L")
+    return phanGhim(
+      M,
+      "L",
+      PHAN_NGHE.map((x, i) => [`Part ${i + 1} · ${x}`, x]),
+      (q) => q.part! - 1,
+    );
+  if (k === "R")
+    return phanGhim(
+      M,
+      "R",
+      T.R!.map((x, i) => [`Bài ${i + 1}`, x.title || `Bài ${i + 1}`]),
+      (q) => q.pass!,
+    );
+  if (k === "W")
+    return T.W!.map((w, i) => {
+      const n = A.words(D.texts[i]);
+      return {
+        ma: i,
+        so: [],
+        ten: (
+          <>
+            {w.task + " "}
+            <small data-wn={i}>{`${n}/${w.min} từ`}</small>
+          </>
+        ),
+        dai: w.task,
+        tien: { lam: n, tong: w.min, chu: `${n}/${w.min} từ` },
+      };
+    });
+  const nhom = [...new Set(T.S!.map((s) => s.part))];
+  return nhom.map((p, i) => {
+    const L = T.S!.flatMap((s, j) => (s.part === p ? [j] : [])),
+      n = L.filter((j) => (D.noi || {})[j]).length;
+    return {
+      ma: i,
+      so: [],
+      ten: p,
+      dai: p,
+      tien: { lam: n, tong: L.length, chu: `Đã nói ${n}/${L.length} câu` },
+    };
+  });
+}
+const phutCau = (x: MayVstep["S"][number]) =>
+  x.k === "speaking"
+    ? "khoảng 12 phút · 3 phần"
+    : `${x.mins} phút · ${x.k === "writing" ? "2 bài" : x.n + " câu"}`;
+function Ben({ M, k }: P & { k: XemLai }) {
+  const { D, T, S } = M;
   return (
-    <div className="mk-foot flex gap-2.5 items-center justify-end flex-wrap px-0 py-1.5">
-      <span className="muted">{`Đã làm ${Object.keys(k === "L" ? M.D.pL : M.D.pR).length}/${(k === "L" ? M.LI : M.RI).length} câu`}</span>
+    <CotThi
+      M={M}
+      phu={`${S.length} kỹ năng, ${S.reduce((t, x) => t + (x.mins || 12), 0)} phút`}
+      ds={S.map((x) => ({ k: x.k, ten: x.name, phu: phutCau(x) }))}
+      nay={NHO.indexOf(k)}
+      phan={() => phanCua(M, k)}
+      tab={
+        k === "S"
+          ? [...new Set(T.S!.map((s) => s.part))].indexOf(T.S![D.st].part)
+          : D.tab || 0
+      }
+      mo={k === "S" ? undefined : (i) => M.moTab(i)}
+    />
+  );
+}
+/* Quay lại, Nộp bài, Phần tiếp. Còn phần sau thì Nộp bài nhẹ hơn */
+function Chan({ M, ten, so }: P & { ten: string; so: number }) {
+  if (M.daNop) return null;
+  const o = M.D.tab || 0,
+    con = o < so - 1;
+  return (
+    <ChanDe
+      lui={o ? () => M.moTab(o - 1) : null}
+      chu={chu("mkTuLuu", "Bài làm tự lưu")}
+    >
       <button
         className={"btn " + (con ? "b-q" : "b-r")}
         data-act="submitsec"
@@ -177,74 +227,107 @@ function Chan({
         <button
           className="btn b-r"
           data-act="nexttab"
-          onClick={() => M.moTab((M.D.tab || 0) + 1)}
+          onClick={() => M.moTab(o + 1)}
         >
-          Phần tiếp ›
+          {chu("mkTiep", "Phần tiếp ›")}
         </button>
       ) : null}
-    </div>
+    </ChanDe>
   );
 }
 function Nghe({ M }: P) {
-  const { LI, KL, T } = M,
-    o = M.D.tab || 0,
-    so = o + 1;
+  const { LI, KL, T, D, daNop } = M,
+    o = D.tab || 0,
+    so = o + 1,
+    nhom = so === 2 ? T.L!.p2 : T.L!.p3,
+    ds: DoanNgheDe[] =
+      so === 1
+        ? LI.flatMap((q, i) =>
+            q.part === 1
+              ? [{ g: q.g!, ten: "Đoạn " + (i + 1), nhan: "Nghe Đoạn " + (i + 1), cau: [i] }]
+              : [],
+          )
+        : nhom.map((c, ci) => {
+            const g = `p${so}-${ci}`;
+            return {
+              g,
+              ten: c.title,
+              nhan: "Nghe " + c.title,
+              cau: LI.flatMap((q, i) => (q.g === g ? [i] : [])),
+            };
+          });
   return (
-    <div className="exam" style={cot(860)} {...khungDoc(KL)}>
-      <div className="stack">
+    <KhungDe
+      ben={M.daNop ? undefined : <Ben M={M} k="L" />}
+      goc={khungDoc(KL)}
+      kieu="nghe"
+      thanh={
         <ThanhGhim
           M={M}
           khoa={`${KL}:${o}`}
-          phan={() =>
-            phanGhim(
-              M,
-              "L",
-              [
-                "Part 1 · Thông báo ngắn",
-                "Part 2 · Hội thoại",
-                "Part 3 · Bài nói",
-              ],
-              (q) => q.part! - 1,
-            )
-          }
+          phan={() => phanCua(M, "L")}
           nay={o}
           mo={(i) => M.moTab(i)}
+          dau={{ k: "listening", nhan: `Nghe · Phần ${so}`, ten: PHAN_NGHE[o], phu: chu("mkNghe1", "Mỗi đoạn nghe một lần") }}
         />
-        {so === 1
-          ? LI.map((q, i) =>
-              q.part === 1 ? (
-                <article
-                  key={i}
-                  className={"card eq" + A.rl.cur(KL, i)}
-                  {...theCau(i)}
-                >
-                  <MotCau M={M} q={q} i={i} k="L" />
-                </article>
-              ) : null,
-            )
-          : (so === 2 ? T.L!.p2 : T.L!.p3).map((c, ci) => {
-              const g = `p${so}-${ci}`;
-              return (
-                <article key={g} className="card eq">
-                  <div className="eyebrow">{c.title}</div>
-                  <DoanNghe M={M} g={g} ten={c.title} />
-                  {LI.map((q, i) =>
-                    q.g === g ? (
-                      <div
-                        key={i}
-                        className={"mk-sub" + A.rl.cur(KL, i)}
-                        {...theCau(i)}
-                      >
-                        <MotCau M={M} q={q} i={i} k="L" />
-                      </div>
-                    ) : null,
-                  )}
-                </article>
-              );
-            })}
-        <Chan M={M} ten="Nghe" k="L" con={o < 2} />
-      </div>
-    </div>
+      }
+      trai={
+        daNop ? undefined : (
+          <BangNghe
+            ds={ds}
+            dang={M.dangNghe}
+            xem={(g) => {
+              const da = !!D.played[g],
+                dang = M.dangNghe === g;
+              return {
+                khoa: da /* phòng thi phát một mạch: đang phát thì không dừng được, lỡ tay bấm cũng không mất lượt */,
+                xong: da,
+                chu: dang
+                  ? chu("mkNgheDang", "Đang phát, bạn nghe kỹ nhé")
+                  : da
+                    ? chu("mkNgheXong", "Bạn đã nghe đoạn này")
+                    : chu("mkNgheBam", "Bấm để nghe. Đoạn này chỉ phát một lần."),
+              };
+            }}
+            bam={(g) => M.phat(String(g))}
+          />
+        )
+      }
+      chan={<Chan M={M} ten="Nghe" so={3} />}
+    >
+      {so === 1
+        ? LI.map((q, i) =>
+            q.part === 1 ? (
+              <article
+                key={i}
+                className={"card eq" + A.rl.cur(KL, i)}
+                {...theCau(i)}
+              >
+                <MotCau M={M} q={q} i={i} k="L" />
+              </article>
+            ) : null,
+          )
+        : nhom.map((c, ci) => {
+            const g = `p${so}-${ci}`;
+            return (
+              <article key={g} className="card eq">
+                <b className="text-15 font-semibold">{c.title}</b>
+                {daNop ? <DoanNghe M={M} g={g} ten={c.title} /> : null}
+                {LI.map((q, i) =>
+                  q.g === g ? (
+                    <div
+                      key={i}
+                      className={"mk-sub" + A.rl.cur(KL, i)}
+                      {...theCau(i)}
+                    >
+                      <MotCau M={M} q={q} i={i} k="L" />
+                    </div>
+                  ) : null,
+                )}
+              </article>
+            );
+          })}
+    </KhungDe>
   );
 }
 function Doc({ M }: P) {
@@ -252,139 +335,94 @@ function Doc({ M }: P) {
     p = D.tab || 0,
     Pg = T.R![p],
     /* Đang thi: không gợi ý đoạn (giống phòng thi). Xem lại sau khi nộp: bấm câu hỏi thì đoạn chứa đáp án sáng lên */
-    K = `m:${T.id}:r${p}`;
+    K = `m:${T.id}:r${p}`,
+    n = RI.filter((q) => q.pass === p).length;
   return (
-    <div className="stack mk-read max-w-[1280px] mx-auto my-0 w-full px-[clamp(16px,calc(3vw_*_var(--vf,1)),32px)] pt-5 pb-24">
-      <ThanhGhim
-        M={M}
-        khoa={K}
-        phan={() =>
-          phanGhim(
-            M,
-            "R",
-            T.R!.map((x, i) => `Bài ${i + 1}`),
-            (q) => q.pass!,
-          )
-        }
-        nay={p}
-        mo={(i) => M.moTab(i)}
-      />
-      <div className="exam" {...khungDoc(K)}>
+    <KhungDe
+      ben={M.daNop ? undefined : <Ben M={M} k="R" />}
+      goc={khungDoc(K)}
+      thanh={
+        <ThanhGhim
+          M={M}
+          khoa={K}
+          phan={() => phanCua(M, "R")}
+          nay={p}
+          mo={(i) => M.moTab(i)}
+          dau={{ k: "reading", nhan: `Đọc · Bài ${p + 1}`, ten: Pg.title, phu: `${n} câu về một bài đọc` }}
+        />
+      }
+      tab={
         <Html
           h={A.rl.tabs(
             K,
             RI.filter((q, i) => q.pass === p && D.pR[i] != null).length,
-            RI.filter((q) => q.pass === p).length,
+            n,
           )}
         />
-        <div className="dinh-tren rl-col-p">
+      }
+      trai={
+        <div className="kd-trai kd-bai dinh-tren rl-col-p">
           <Html h={A.rl.passage({ key: K, title: Pg.title, paras: Pg.text })} />
         </div>
-        <div className="stack rl-col-q">
-          {RI.map((q, i) => {
-            if (q.pass !== p) return null;
-            const hl = daNop
-              ? A.rl.paras(Pg.text, {
-                  para: q.para,
-                  q: q.q,
-                  ex: q.ex,
-                  ev: q.ev,
-                })
-              : null;
-            return (
-              <article
-                key={i}
-                className={"card eq" + A.rl.cur(K, i)}
-                id={"rq" + i}
-                {...theCau(i, hl)}
-              >
-                <MotCau M={M} q={q} i={i} k="R" hl={hl} />
-              </article>
-            );
-          })}
-          <Chan M={M} ten="Đọc" k="R" con={p < T.R!.length - 1} />
-        </div>
-      </div>
-    </div>
+      }
+      chan={<Chan M={M} ten="Đọc" so={T.R!.length} />}
+    >
+      {RI.map((q, i) => {
+        if (q.pass !== p) return null;
+        const hl = daNop
+          ? A.rl.paras(Pg.text, {
+              para: q.para,
+              q: q.q,
+              ex: q.ex,
+              ev: q.ev,
+            })
+          : null;
+        return (
+          <article
+            key={i}
+            className={"card eq" + A.rl.cur(K, i)}
+            id={"rq" + i}
+            {...theCau(i, hl)}
+          >
+            <MotCau M={M} q={q} i={i} k="R" hl={hl} />
+          </article>
+        );
+      })}
+    </KhungDe>
   );
 }
 function Viet({ M }: P) {
   const { D, T, daNop } = M,
     o = D.tab || 0,
     W = T.W![o],
-    n = A.words(D.texts[o]);
+    n = A.words(D.texts[o]),
+    K = `m:${T.id}:w${o}`;
+  if (!daNop) A.rl.start(K, "p");
   return (
-    <div className="stack">
-      <ThanhGhim
-        M={M}
-        khoa={"viet" + o}
-        nay={o}
-        mo={(i) => M.moTab(i)}
-        phan={() =>
-          T.W!.map((w, i) => ({
-            ma: i,
-            so: [],
-            ten: (
-              <>
-                {`${w.task} · ${w.min}+ từ (`}
-                <span data-wn={i}>{A.words(D.texts[i])}</span>
-                {" từ)"}
-              </>
-            ),
-          }))
-        }
-      />
-      <div className="exam ex-write">
-        <div className="stack">
-          <div className="card pad stack">
-            <div className="eyebrow">{`${W.task} · gợi ý ${W.mins} phút · chiếm ${o ? "2/3" : "1/3"} điểm Viết`}</div>
-            <p
-              style={{ fontSize: 17, lineHeight: 1.6, whiteSpace: "pre-line" }}
-            >
-              {W.prompt}
-            </p>
-          </div>
-          <label htmlFor="essay" className="vh">
-            Bài viết
-          </label>
-          <textarea
-            id="essay"
-            className="write"
-            style={{ minHeight: 340 }}
-            placeholder="Bắt đầu viết…"
-            disabled={daNop}
-            value={D.texts[o]}
-            onChange={(e) => M.viet(e.target.value)}
-          />
-          <div className="row">
-            <span className={"wc" + (n >= W.min ? " ok" : "")} id="wc">
-              {`${n} / ${W.min} từ`}
-            </span>
-            {daNop ? null : (
-              <span className="row" style={{ gap: 8 }}>
-                {o === 0 ? (
-                  <button
-                    className="btn b-o"
-                    data-act="nexttab"
-                    onClick={() => M.moTab(1)}
-                  >
-                    Task 2 ›
-                  </button>
-                ) : null}
-                <button
-                  className="btn b-r"
-                  data-act="submitsec"
-                  onClick={M.nopPhan}
-                >
-                  Nộp bài Viết
-                </button>
-              </span>
-            )}
-          </div>
-        </div>
-        <div className="stack dinh-tren">
-          <div className="card pad stack">
-            <b>Tiêu chí chấm</b>
+    <KhungDe
+      ben={M.daNop ? undefined : <Ben M={M} k="W" />}
+      goc={khungDoc(K)}
+      kieu="tu-do"
+      thanh={
+        <ThanhGhim
+          M={M}
+          khoa={"viet" + o}
+          nay={o}
+          mo={(i) => M.moTab(i)}
+          phan={() => phanCua(M, "W")}
+          dau={{ k: "writing", nhan: `Viết · Bài ${o + 1}`, ten: W.task, phu: `Gợi ý ${W.mins} phút, chiếm ${o ? "2/3" : "1/3"} điểm Viết` }}
+        />
+      }
+      tab={
+        <Html
+          h={A.rl.tabs(K, 0, 0, chu("mkDeBai", "Đề bài"), chu("mkBaiViet", "Bài viết"))}
+        />
+      }
+      trai={
+        <section className="kd-trai kd-de rl-col-p">
+          <p className="de">{W.prompt}</p>
+          <div className="flex flex-col gap-1.5">
+            <b className="text-15 font-semibold">Tiêu chí chấm</b>
             <ul className="mk-ul">
               {W.checks.map((c, i) => (
                 <li key={i}>{c}</li>
@@ -394,49 +432,67 @@ function Viet({ M }: P) {
           {daNop ? (
             <BaiMau chu={W.sample} />
           ) : (
-            <div className="card pad muted" style={{ fontSize: 14 }}>
+            <p className="m-0 text-14 text-mute">
               Bài mẫu hiện sau khi nộp toàn bộ bài thi.
-            </div>
+            </p>
           )}
-        </div>
-      </div>
-    </div>
+        </section>
+      }
+      chan={<Chan M={M} ten="Viết" so={T.W!.length} />}
+    >
+      <OViet n={n} min={W.min} id="wc">
+        <label htmlFor="essay" className="vh">
+          Bài viết
+        </label>
+        <textarea
+          id="essay"
+          className="write"
+          placeholder="Bắt đầu viết…"
+          disabled={daNop}
+          value={D.texts[o]}
+          onChange={(e) => M.viet(e.target.value)}
+        />
+      </OViet>
+    </KhungDe>
   );
 }
 function Noi({ M }: P) {
   const { D, T } = M,
     s = T.S![D.st];
   return (
-    <div className="exam" style={cot(820)}>
-      <div
-        className="card px-7 py-6 flex flex-col gap-4 max-600:p-4.5"
-        key={D.st}
-      >
-        <div className="q-head flex justify-between items-center gap-3 flex-wrap">
-          <span className="tag t-red">{s.part}</span>
-          <span className="muted" style={{ fontSize: 14 }}>
-            {`${s.prep ? "Chuẩn bị " + A.fmt(s.prep) : "Nói ngay, không có giờ chuẩn bị"} · Nói ${A.fmt(s.lim)}`}
-          </span>
-        </div>
-        <DeNoi s={s} moRong />
-        <ThanhNoi
-          M={M}
-          sp={() => M.sp}
-          chuanBi={() => s.prep || 0}
-          lim={s.lim}
+    <KhungDe
+      ben={M.daNop ? undefined : <Ben M={M} k="S" />}
+      goc={{}}
+      kieu="tu-do"
+      trai={
+        <DeNoi
+          key={"d" + D.st}
+          s={s}
+          moRong
+          nhan={s.part}
+          phu={`${s.prep ? "Chuẩn bị " + A.fmt(s.prep) : "Nói ngay, không có giờ chuẩn bị"} · Nói ${A.fmt(s.lim)}`}
         />
+      }
+      chan={
+        <ChanDe chu={`Câu ${D.st + 1}/${T.S!.length}`}>
+          <button className="btn b-r" data-act="snext" onClick={M.cauNoiSau}>
+            {D.st === T.S!.length - 1 ? "Nộp bài thi" : "Câu tiếp ›"}
+          </button>
+        </ChanDe>
+      }
+    >
+      <ThanhNoi
+        key={"n" + D.st}
+        M={M}
+        sp={() => M.sp}
+        chuanBi={() => s.prep || 0}
+        lim={s.lim}
+      >
         {M.sp && M.sp.phase === "end" ? (
           <Html h={A.ghi.html(M.gk(D.st))} />
         ) : null}
-        <div className="q-foot flex justify-between items-center gap-3 flex-wrap">
-          <span />
-          <span className="mid">{`${D.st + 1}/${T.S!.length}`}</span>
-          <button className="btn b-r" data-act="snext" onClick={M.cauNoiSau}>
-            {D.st === T.S!.length - 1 ? "Nộp bài thi" : "Tiếp →"}
-          </button>
-        </div>
-      </div>
-    </div>
+      </ThanhNoi>
+    </KhungDe>
   );
 }
 /* Nhận xét thời gian làm bài (timing.js) */
@@ -544,7 +600,7 @@ function KetQua({ M }: P) {
         </div>
       </section>
       <Html h={A.clk.note(A.clk.sum(D.clk))} />
-      <div className="mk-scores grid grid-cols-[repeat(auto-fill,minmax(170px,1fr))] gap-3">
+      <div className="mk-scores grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-3">
         <ODiem k="listening" so={diem(M.diemL())}>
           <small>{`${dL}/${LI.length} câu đúng`}</small>
         </ODiem>
@@ -624,11 +680,7 @@ export function ThiVstep({ M }: P) {
         nay={s}
         cachLam={S[s] && A.examHowOf ? A.examHowOf(S[s].k) : ""}
         con={s < 3 ? () => D.left[s] : undefined}
-        giua={
-          s === 3 ? (
-            <span className="tag t-red">{`Nói ${D.st + 1}/${T.S!.length}`}</span>
-          ) : null
-        }
+        tong={S[s] ? S[s].mins * 60 : 0}
       />
       {s === -1 ? (
         <TruocThi
@@ -636,13 +688,7 @@ export function ThiVstep({ M }: P) {
           phu={
             T.theme && !T.src ? `Chủ đề xuyên suốt: ${T.theme}` : t("mkIntro")
           }
-          phan={S.map((x) => ({
-            k: x.k,
-            chu:
-              x.k === "speaking"
-                ? "khoảng 12 phút · 3 phần"
-                : `${x.mins} phút · ${x.k === "writing" ? "2 bài" : x.n + " câu"}`,
-          }))}
+          phan={S.map((x) => ({ k: x.k, chu: phutCau(x) }))}
           luuY={LUU_Y}
           batDau={M.batDau}
         />

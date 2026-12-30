@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
 import { A } from './app';
-import { Icon } from './chung';
+import { Be, Icon } from './chung';
 import { Html } from './html';
 import { useChan } from './man';
-import { DongHo, useNhip, type May } from './may';
+import { BangNoi } from './khung-de';
+import { useNhip, type May } from './may';
 
 /* Mảnh dùng chung của màn làm đề luyện và thi thử */
 /* Thẻ câu hỏi: thuộc tính cho A.rl (rl.js) biết câu nào, liên quan đoạn nào. list null: không gợi ý (đang thi) */
@@ -129,11 +130,21 @@ export function ThanhDe({
   );
 }
 /* Đồng hồ trên thanh đầu bài */
-export function GioLam({ M, con, thap }: { M: May; con: () => number; thap: number }) {
+export function GioLam({ M, con, thap, tong, chu: c }: { M: May; con: () => number; thap: number; tong?: number /* giây của cả phần: có thì máy tính hiện vòng giờ */; chu?: string }) {
   useNhip(M);
   return (
     <div className={'timer' + (con() <= thap ? ' low' : '')} role="timer">
-      <Icon ve="clock" s={20} /> <span id="tleft">{A.fmt(con())}</span>
+      <Icon ve="clock" s={20} />{' '}
+      {tong ? (
+        <svg className="vong" viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="18" cy="18" r="15" pathLength="1" />
+          <circle cx="18" cy="18" r="15" pathLength="1" strokeDasharray={`${Math.min(1, con() / tong)} 1`} />
+        </svg>
+      ) : null}
+      <span>
+        <span id="tleft">{A.fmt(con())}</span>
+        {c ? <small>{c}</small> : null}
+      </span>
     </div>
   );
 }
@@ -181,67 +192,70 @@ export const AnhDe = ({ src }: { src?: string }) =>
       <img src={A.anhNho(A.tep(src), 1080)} alt="" loading="lazy" />
     </div>
   ) : null;
-export function DeNoi({ s, moRong }: { s: CauNoi; moRong?: boolean }) {
+export function DeNoi({ s, nhan, phu, moRong, children }: { s: CauNoi; nhan?: string; phu?: string; moRong?: boolean; children?: ReactNode }) {
   return (
-    <div className="border border-line rounded-14 bg-soft2 p-7 flex flex-col gap-5 max-600:p-4">
-      <div className="ask">
-        <span className="bub">
-          <Icon ve="chat" />
-        </span>
-        <span className="who">{s.mind ? 'Chủ đề' : s.options ? 'Tình huống' : 'Giám khảo hỏi'}</span>
-        <div className="say" style={{ whiteSpace: 'pre-line' }}>{`“${s.q}”`}</div>
-        <AnhDe src={s.img} />
-        {s.options ? (
-          <>
-            <div className="options3 grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-2.5 w-full max-w-[720px]">
-              {s.options.map((o, i) => (
-                <div key={i}>
-                  <b>{i + 1 + '.'}</b>
-                  {' ' + o}
-                </div>
-              ))}
-            </div>
-            <p className="muted" style={{ fontSize: 14 }}>
-              Bạn chọn giải pháp tốt nhất, giải thích lý do chọn và lý do không chọn hai giải pháp còn lại.
-            </p>
-          </>
-        ) : null}
-        {s.mind ? (
-          <div className="mind">
-            <div className="mind-h">Gợi ý triển khai</div>
-            {s.mind.map((x, i) => (
-              <div key={i} className="n">
-                <span>{i + 1}</span>
-                {x}
-              </div>
-            ))}
-          </div>
-        ) : null}
-        {s.mind && s.follow && moRong ? (
-          <div className="mk-follow w-full max-w-[720px] text-left text-14 px-3.5 py-2.5 rounded-12 bg-card border border-dashed border-line2">
-            <b>Câu hỏi mở rộng (giám khảo có thể hỏi thêm)</b>
-            <ul>
-              {s.follow.map((f, i) => (
-                <li key={i}>{f}</li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
+    <section className="kd-trai kd-de noi">
+      <div className="flex items-center gap-3">
+        <Be mood="happy" s={60} />
+        <div className="min-w-0">
+          <b className="block text-15 font-semibold leading-[1.3]">{nhan || (s.mind ? 'Chủ đề' : s.options ? 'Tình huống' : 'Giám khảo hỏi')}</b>
+          {phu ? <small className="text-14 text-mute">{phu}</small> : null}
+        </div>
       </div>
-    </div>
+      <h2 className="say m-0 text-21 font-semibold leading-[1.4] whitespace-pre-line">{s.q}</h2>
+      <AnhDe src={s.img} />
+      {s.options ? (
+        <>
+          <ol className="m-0 p-0 list-none flex flex-col gap-2">
+            {s.options.map((o, i) => (
+              <li key={i} className="flex gap-2.5 px-3.5 py-2.5 rounded-12 bg-card text-15">
+                <b>{i + 1 + '.'}</b>
+                {o}
+              </li>
+            ))}
+          </ol>
+          <p className="m-0 text-14 text-ink2">Bạn chọn giải pháp tốt nhất, giải thích lý do chọn và lý do không chọn hai giải pháp còn lại.</p>
+        </>
+      ) : null}
+      {s.mind ? (
+        <div className="flex flex-col gap-2">
+          <b className="text-14 font-semibold">Gợi ý triển khai</b>
+          <ol className="m-0 p-0 list-none flex flex-col gap-2">
+            {s.mind.map((x, i) => (
+              <li key={i} className="px-3.5 py-2.5 rounded-12 bg-card text-15">
+                {x}
+              </li>
+            ))}
+          </ol>
+        </div>
+      ) : null}
+      {s.mind && s.follow && moRong ? (
+        <div className="text-14">
+          <b>Câu hỏi mở rộng (giám khảo có thể hỏi thêm)</b>
+          <ul className="mk-ul">
+            {s.follow.map((f, i) => (
+              <li key={i}>{f}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      {children}
+    </section>
   );
 }
-/* Thanh nói theo đồng hồ của đề luyện một kỹ năng và đề thi VSTEP. chuanBi: số giây chuẩn bị còn áp dụng (0: nói luôn) */
+/* Bảng nói theo đồng hồ của đề luyện một kỹ năng và đề thi VSTEP. chuanBi: số giây chuẩn bị còn áp dụng (0: nói luôn) */
 export function ThanhNoi({
   M,
   sp,
   chuanBi,
   lim,
+  children,
 }: {
   M: May & { noi: () => void };
   sp: () => { phase: string; time: number; cut?: 1 } | null;
   chuanBi: () => number;
   lim: number;
+  children?: ReactNode;
 }) {
   useNhip(M, 'go');
   const x = sp(),
@@ -259,17 +273,22 @@ export function ThanhNoi({
         ? 'Đang tính giờ nói…'
         : ph === 'end'
           ? x!.cut
-            ? 'Đã dừng. Bạn bấm Tiếp để sang câu sau.'
-            : 'Hết giờ rồi! Bạn bấm Tiếp để sang câu sau.'
+            ? 'Đã dừng. Bạn bấm nút bên dưới để sang câu sau.'
+            : 'Hết giờ rồi! Bạn bấm nút bên dưới để sang câu sau.'
           : 'Bấm để bắt đầu.';
   return (
-    <div className="rec">
-      <button className={'btn btn-sm ' + (ph === 'speak' ? 'b-dark' : 'b-r')} data-act="spk" onClick={M.noi}>
-        <Icon ve="mic" />
-        {' ' + nut}
-      </button>
-      <span className="hint">{nhac}</span>
-      <DongHo M={M} id="sclock" cls="clock" con={giay} thap={(n) => !!sp() && n <= 5} />
-    </div>
+    <BangNoi
+      M={M}
+      id="sclock"
+      con={giay}
+      tong={ph === 'prep' ? cb || (x ? x.time : 0) : lim}
+      pha={ph === 'prep' ? (x ? 'chuan-bi' : 'cho') : ph === 'speak' ? 'noi' : ph === 'end' ? 'xong' : 'cho'}
+      nut={nut}
+      nhac={nhac}
+      bam={M.noi}
+      ma={{ 'data-act': 'spk' }}
+    >
+      {children}
+    </BangNoi>
   );
 }

@@ -24,7 +24,13 @@ export type SoCau = {
     | "skip"; /* kết quả riêng của câu (Luyện tập không bấm giờ chấm từng câu); trống thì suy từ dung */
   co?: boolean; /* đánh dấu */
 };
-export type PhanGhim = { ma: number; ten: ReactNode; so: SoCau[] };
+export type PhanGhim = {
+  ma: number;
+  ten: ReactNode;
+  so: SoCau[];
+  dai?: string; /* tên đầy đủ của phần, ghi ở cột trái và đầu thanh trên máy tính */
+  tien?: { lam: number; tong: number; chu: string }; /* phần không có số câu (Viết, Nói) */
+};
 
 const y = (s: SoCau) => s.y || 1;
 const cong = (L: SoCau[], f: (s: SoCau) => number) =>
@@ -125,6 +131,7 @@ export function ThanhGhim({
   nay = 0,
   mo,
   them,
+  dau,
 }: {
   M: May;
   khoa: string;
@@ -132,6 +139,7 @@ export function ThanhGhim({
   nay?: number;
   mo?: (i: number) => void;
   them?: ReactNode;
+  dau?: { k: string; nhan: string; ten: string; phu?: string }; /* máy tính: đang ở phần nào (màn có cột trái thì hàng phần thi ẩn đi) */
 }) {
   useNhip(M, "go");
   const goc = useRef<HTMLDivElement>(null),
@@ -199,7 +207,16 @@ export function ThanhGhim({
       }
       ref={goc}
     >
-      <div className="mk-gk card">
+      <div className={"mk-gk card" + (dau ? " co-dau" : "")}>
+        {dau ? (
+          <div className="mk-dau">
+            <span>
+              <i style={{ background: A.skMeta(dau.k).tint, color: A.skMeta(dau.k).color }}>{dau.nhan}</i>
+              {dau.phu ? <small>{dau.phu}</small> : null}
+            </span>
+            <b title={dau.ten}>{dau.ten}</b>
+          </div>
+        ) : null}
         {nhieu ? <div className="mk-tabs">{P.map(the)}</div> : null}
         {het.length ? (
           <button
