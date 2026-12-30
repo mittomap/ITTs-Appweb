@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 6ab3488d550dc3de */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu afcdb3c1cfbb0cee */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -3907,7 +3907,7 @@
     const [nen, dam] = MAU_CHANG[i % MAU_CHANG.length], co2 = A.COURSES.some((x) => x.altOf === gocCua(c)), tocDo = co2 ? ((G().paceOptions || []).find((x) => x[0] === A.speedOf(c)) || [])[1] : "", ruot = /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("span", { className: "flex flex-wrap items-center gap-1.5", children: [
         tocDo ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "gx-lnh", children: U("gfLegSp", "Tốc độ {ten}", { ten: tocDo }) }) : null,
-        hop ? /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("span", { className: "gx-lnh", children: [
+        hop ? /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("span", { className: "gx-lnh dam", children: [
           /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Icon, { ve: "check", s: 13 }),
           U("gtFit", "Trong lộ trình")
         ] }) : null
@@ -4756,7 +4756,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "gx-sech flex items-end justify-between gap-4 flex-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("h2", { id: "gt-ses-h", className: "gx-h2", children: U("gtSesT", "Bài 1 của từng chặng") }) }),
         hop.length || !tuVan ? null : /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("p", { className: "muted", children: [
           U("gtWhich", "Chưa biết nên bắt đầu từ chặng nào?") + " ",
-          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("a", { href: "#/tu-van", children: U("gtWhichA", "Trả lời vài câu để biết") })
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("a", { className: "inline-block", href: "#/tu-van", children: U("gtWhichA", "Trả lời vài câu để biết") })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(LuoiChang, { duong, children: duong.map((c, i) => {
           const s = A.sessionsOf(c.id)[0], xong = A.sessionStats(s).done;
@@ -4767,7 +4767,10 @@
               i,
               hop: hop.includes(c.id),
               href: A.url.lesson(s.id),
-              nho: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { className: "text-15 leading-[1.45] text-ink2", children: U("gtSes1", "Bài 1: {ten}", { ten: s.title || "" }) }),
+              nho: /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(import_jsx_runtime22.Fragment, { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { className: "text-15 leading-[1.45] text-ink2", children: U("gtSes1", "Bài 1: {ten}", { ten: s.title || "" }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("small", { children: U("gtSesN", "Cả chặng {n} bài", { n: c.sessions }) })
+              ] }),
               chan: /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(import_jsx_runtime22.Fragment, { children: [
                 /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("span", { className: "btn gx-lnut", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Icon, { ve: "play", s: 14 }),

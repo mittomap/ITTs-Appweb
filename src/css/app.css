@@ -2941,7 +2941,7 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 .gx-stage{background:var(--card);border-radius:22px;box-shadow:0 30px 60px -28px rgba(60,30,12,.45),0 2px 6px rgba(60,30,12,.06);padding:clamp(18px,2.4vw,26px)}
 .gx-legc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
 @media (min-width:620px){.gx-legc.cot{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1000px){.gx-legc.cot{grid-template-columns:repeat(var(--cot),minmax(0,1fr));grid-template-rows:repeat(var(--hang),1fr);grid-auto-flow:column}}
+@media (min-width:1000px){.gx-legc.cot{grid-template-columns:repeat(var(--cot),minmax(0,1fr));grid-template-rows:repeat(var(--hang),auto);grid-auto-flow:column}}
 /* --lt nền thẻ, --ld màu nút: chung.tsx MAU_CHANG */
 .gx-lc{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:20px;background:var(--lt,var(--soft2));color:var(--ink);text-decoration:none}
 .gx-lc small{color:var(--ink2);font-size:14px;line-height:1.45}
