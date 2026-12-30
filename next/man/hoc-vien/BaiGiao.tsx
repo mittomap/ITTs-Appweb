@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { A, type DongGiao } from '../nen/app';
-import { Be, DauTrang, Icon } from '../nen/chung';
+import { Be, Icon } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu } from '../nen/man';
 
@@ -35,16 +35,13 @@ function BaiGiao() {
   if (!tasks.length && !docs.length) {
     const cta = A.heroCta();
     return (
-      <>
-        <DauTrang ten={A.uiTx('hbHwT')} />
-        <div className="card empty">
-          <Be mood="happy" s={72} />
-          <p className="muted">{A.uiTx('hbHwNone')}</p>
-          <a className="btn b-r" href={cta.href}>
-            {cta.btn}
-          </a>
-        </div>
-      </>
+      <div className="card empty">
+        <Be mood="happy" s={72} />
+        <p className="muted">{A.uiTx('hbHwNone')}</p>
+        <a className="btn b-r" href={cta.href}>
+          {cta.btn}
+        </a>
+      </div>
     );
   }
   const dong = (r: DongGiao, ve: string, ben: ReactNode) => (
@@ -70,26 +67,23 @@ function BaiGiao() {
         </section>
       ) : null;
   return (
-    <>
-      <DauTrang ten={A.uiTx('hbHwT')} phu={A.uiTx('hbHwS')} />
-      <div className="card pad stack">
-        {NHOM.map(([g, ten]) =>
-          khoi(
-            A.uiTx(ten),
-            tasks
-              .filter((r) => g.includes(r.st![0]))
-              .sort((a, b) => g.indexOf(a.st![0]) - g.indexOf(b.st![0]))
-              .map((r) =>
-                dong(r, 'pen', r.x && r.x.gat && r.x.sc != null ? <b className="text-16 text-acI">{`${H.num(r.x.sc)}/${H.num(r.x.max!)}`}</b> : <Html h={H.tag(r.st!)} />),
-              ),
-          ),
-        )}
-        {khoi(
-          H.tx('docs'),
-          docs.map((r) => dong(r, 'book', <Html h={H.tag(r.x ? ['', 'grn', H.tx('docGot')] : ['', 'amb', H.tx('docTodo')])} />)),
-        )}
-      </div>
-    </>
+    <div className="card pad stack">
+      {NHOM.map(([g, ten]) =>
+        khoi(
+          A.uiTx(ten),
+          tasks
+            .filter((r) => g.includes(r.st![0]))
+            .sort((a, b) => g.indexOf(a.st![0]) - g.indexOf(b.st![0]))
+            .map((r) =>
+              dong(r, 'pen', r.x && r.x.gat && r.x.sc != null ? <b className="text-16 text-acI">{`${H.num(r.x.sc)}/${H.num(r.x.max!)}`}</b> : <Html h={H.tag(r.st!)} />),
+            ),
+        ),
+      )}
+      {khoi(
+        H.tx('docs'),
+        docs.map((r) => dong(r, 'book', <Html h={H.tag(r.x ? ['', 'grn', H.tx('docGot')] : ['', 'amb', H.tx('docTodo')])} />)),
+      )}
+    </div>
   );
 }
 dangKy('homework', () => ({ title: A.uiTx('hbHwT'), edit: () => '#/chu-giao-dien', than: <BaiGiao /> }));

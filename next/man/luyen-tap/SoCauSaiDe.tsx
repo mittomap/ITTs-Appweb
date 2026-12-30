@@ -475,12 +475,13 @@ function SoCauSaiDe({ b }: { b: So }) {
   const conSai = (ky?: string) => goc.filter((r) => r.st === 'open' && (!ky || kyThi(r) === ky)).length;
   return (
     <div className="stack ws-page">
-      <DauTrang
-        tren={B.ten}
-        ten="Sổ câu sai"
-        phu={`Câu sai khi ${B.phu}, kèm đáp án và giải thích. Làm lại đúng thì câu đó chuyển sang Đã xong.`}
-        ben={
-          con.length ? (
+      {/* Thẻ đầu trang có vì nút Làm lại; hết câu cần làm lại thì bỏ thẻ (docs/10 mục 7) */}
+      {con.length ? (
+        <DauTrang
+          tren={B.ten}
+          ten="Sổ câu sai"
+          phu={`Câu sai khi ${B.phu}, kèm đáp án và giải thích. Làm lại đúng thì câu đó chuyển sang Đã xong.`}
+          ben={
             <button
               className="btn b-r"
               data-wb={`fix|${b}|`}
@@ -496,9 +497,9 @@ function SoCauSaiDe({ b }: { b: So }) {
               {nho.tatCa ? ' Thôi làm lại ' : ' Làm lại câu sai '}
               <i className="ws-badge">{con.length}</i>
             </button>
-          ) : null
-        }
-      />
+          }
+        />
+      ) : null}
       <Html h={A.wrongTabs(b)} />
       {!goc.length ? (
         <div className="card pad">
