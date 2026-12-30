@@ -141,7 +141,6 @@ function DongBai({ M, s, si }: { M: MayBaiHoc; s: BuoiHoc; si: number }) {
                 <em className="now-pill">Đang học</em>
               </>
             ) : null}
-            {A.nguonBai ? <Html h={' ' + A.nguonBai(M.CID, s)} /> : null}
           </span>
           <span className="t">{s.title}</span>
           <span className="m">{s.parts.length + ' phần' + (M.khoa.mins ? '' : ` · ${s.mins} phút`)}</span>
@@ -184,7 +183,7 @@ function DongChang({ M, c, trong }: { M: MayBaiHoc; c: KhoaHoc; trong: ReactNode
     theo = (nay ? M.khoa : co.slice().sort((a, b) => A.courseDoneN(b) - A.courseDoneN(a))[0]) || c,
     xem = co.find((x) => x.id === M.xemTocDo[c.id]) || theo,
     day = xem.id === CID,
-    phu = [mo || !theo.altOf ? '' : A.tenTocDo(A.speedOf(theo)), nay && !mo ? t('ckAt', { n: M.S.no }) : A.courseDoneTx(theo)].filter(Boolean).join(' · '),
+    phu = [mo || !theo.altOf ? '' : A.tenTocDo(A.speedOf(theo)), nay && !mo ? t('ckAt', { n: M.S.no }) : A.courseDoneTx(mo ? xem : theo)].filter(Boolean).join(' · '),
     bai = mo && !day ? A.sessionsOf(xem.id) : [];
   return (
     <section className={'stg' + (mo ? ' mo' : '') + (nay ? ' on' : '')}>
@@ -200,7 +199,6 @@ function DongChang({ M, c, trong }: { M: MayBaiHoc; c: KhoaHoc; trong: ReactNode
         <span className="flex-1 min-w-0">
           <b>
             {tenChang(c)}
-            {A.nguonChang ? <Html h={' ' + A.nguonChang(theo)} /> : null}
           </b>
           <small>{phu}</small>
         </span>
@@ -246,7 +244,6 @@ function DongChang({ M, c, trong }: { M: MayBaiHoc; c: KhoaHoc; trong: ReactNode
                 <i>{xong ? <Icon ve="check" s={15} /> : s.no}</i>
                 <span>
                   {s.title}
-                  {A.nguonBai ? <Html h={' ' + A.nguonBai(xem.id, s)} /> : null}
                 </span>
               </a>
             ) : (

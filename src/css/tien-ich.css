@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 2b41878439987f29 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 3df017154c8e01b7 */
 *,
 ::before,
 ::after {
@@ -285,9 +285,6 @@
 }
 .ml-1\.5 {
   margin-left: calc(4px * 1.5);
-}
-.ml-2 {
-  margin-left: calc(4px * 2);
 }
 .ml-4 {
   margin-left: calc(4px * 4);

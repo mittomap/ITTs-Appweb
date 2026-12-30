@@ -20,4 +20,4 @@ Bộ tài liệu cho đội phát triển tiếp nhận bản demo app luyện t
 | 17 | [Tailwind CSS](17-tailwind.md) | Cách viết kiểu dáng: khi nào dùng lớp Tailwind, khi nào CSS viết tay, máy dựng thế nào |
 | 6 | [Nội dung mẫu các khóa](06-noi-dung-mau-cac-khoa.md) | Nguồn, khuôn, file dữ liệu của nội dung buổi học từng khóa VSTEP / APTIS, cách kiểm tra, danh sách chỗ giáo viên cần soát |
 
-Tóm tắt một dòng: **app chạy hoàn toàn trên trình duyệt** (HTML + JS thuần, dữ liệu trong `localStorage`), **chưa có máy chủ riêng**; tài khoản, đơn chuyển khoản, Hỏi Mentor, bài nộp chạy tạm qua Google Apps Script. Toàn bộ giao diện học viên và trang quản trị đã có; phần còn thiếu chủ yếu là backend.
+Tóm tắt một dòng: **app có hai bản cùng một mã giao diện**: bản GitHub Pages (đội ngũ test dùng, máy chủ tạm bằng Google Apps Script + Sheet) và bản **Next.js + PostgreSQL** ở app.thetutors.edu.vn (thay hẳn bản kia khi chốt ngày chuyển, [luong/next-postgres.md](luong/next-postgres.md)). Việc còn lại: [04](04-viec-can-trien-khai.md).

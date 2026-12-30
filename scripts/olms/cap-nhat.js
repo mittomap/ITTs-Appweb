@@ -135,7 +135,7 @@ function merge({ gen, repo, moc, fixed, err, nguon: nguon0 }) {
   require('./sua-cau-moi.js').BUOI.forEach(([k, x, y]) => { const [c, no] = k.split('/'), L = out.repo[c] || [], i = L.findIndex((s) => s.no === +no && s.src === 'olms'); if (i < 0) return; const s = L[i], o = { title: s.title, sub: s.sub, focus: s.focus, self: s.self }; if (typeof x === 'object' && x) { L[i] = { ...s, ...x }; return; } if (x === null) { if (!s.focus.some((f) => f[0] === y[0])) L[i] = { ...s, focus: s.focus.concat([y]) }; return; } const t = JSON.stringify(o); if (t.includes(x) && !t.includes(y)) L[i] = { ...s, ...JSON.parse(t.split(x).join(y)) }; });
   if (deMoi.length) cur.forEach((t) => { if (!gen.P.some((x) => x.id === t.id)) giu.push(`Đề luyện “${t.title}”: không còn trên OLMS, app vẫn giữ`); });
   /* Tên bài học luôn theo đúng tên buổi trên OLMS (anh dặn 24/12/2026: để tên tự đặt thì nhìn hai bên tưởng hai khóa khác nhau). Buổi app tự soạn, OLMS chưa có thì giữ tên của app.
-     Đồng thời xếp nhãn OLMS / Demo (src/js/nguon.js): bài chỉ được nhãn OLMS khi đủ phần, đúng thứ tự, cùng tên và từng phần đúng là bản dựng từ nội dung OLMS lúc này; lệch hay chưa so được thì là Demo */
+     Đồng thời ghi danh sách bài giống OLMS (src/js/data/nguon.js, app không hiện): bài chỉ có tên khi đủ phần, đúng thứ tự, cùng tên và từng phần đúng là bản dựng từ nội dung OLMS lúc này; lệch hay chưa so được thì không */
   const nguon = { bai: {}, de: [] }, lech = Object.keys((nguon0 || {}).bai || {}).filter((c) => !G[c]).map((c) => `${c}: lần này không thấy khóa trên OLMS`); /* khóa, đề lần này không so được thì về Demo */
   Object.keys(G).forEach((c) => {
     const L = out.repo[c]; if (!L) return; let n = 0; nguon.bai[c] = [];
@@ -209,12 +209,12 @@ R.giu = [...(gen.chua || []), ...new Set(R.giu)];
   R.moc.giu = con;
 }
 ganThem(R.repo); ganThem(cu.R);
-if (JSON.stringify(R.nguon) !== JSON.stringify(A.NGUON)) R.doi.push('Nhãn OLMS / Demo: xếp lại theo lần so này'); /* nhãn đổi cũng phải build */
+if (JSON.stringify(R.nguon) !== JSON.stringify(A.NGUON)) R.doi.push('Danh sách bài giống OLMS: xếp lại theo lần so này'); /* tên bài trong hộp chương trình đi theo file này nên cũng phải build */
 R.moc.giuBam = H(R.giu);
 if (process.env.OLMS_IDX) R.moc.idx = process.env.OLMS_IDX;
 const md = ['', R.doi.length ? `**Đã đưa vào app (${R.doi.length}):**` : '**Không có gì mới để đưa vào app.**', ...R.doi.map((x) => '- ' + x), '', ...(R.giu.length ? [`**Đang giữ lại, cần xem trên OLMS (${R.giu.length}):**`, ...R.giu.map((x) => '- ' + x)] : ['Không có bài nào bị giữ lại.']), ''].join('\n');
 console.log(md);
-console.log(`Nhãn OLMS: ${Object.keys(R.nguon.bai).map((c) => c + ' ' + R.nguon.bai[c].length).join(', ')}, đề luyện ${R.nguon.de.length}` + (R.lech.length ? '\nChưa được nhãn OLMS:\n- ' + R.lech.join('\n- ') : ''));
+console.log(`Bài giống OLMS: ${Object.keys(R.nguon.bai).map((c) => c + ' ' + R.nguon.bai[c].length).join(', ')}, đề luyện ${R.nguon.de.length}` + (R.lech.length ? '\nChưa giống OLMS:\n- ' + R.lech.join('\n- ') : ''));
 const BAO = arg('--bao'); if (BAO) fs.writeFileSync(BAO, md);
 /* Cầu chì: gần nửa số bài đổi trong một lượt thì nhiều khả năng tài khoản đọc được ít hơn (vd bị ẩn đáp án), không phải học thuật sửa. Đúng là sửa thật thì chạy với DOI_NHIEU=1 */
 const TONG = Object.values(moc.buoi).flat().length;
