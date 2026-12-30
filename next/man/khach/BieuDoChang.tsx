@@ -5,7 +5,7 @@ import { mauChang } from '../nen/mau-chang';
 import { G } from '../tu-van/chung';
 import { K, U } from './chung';
 
-/* Biểu đồ chặng ở Học thử (Bài 1 của từng chặng) và Học phí (Các chặng), theo mẫu anh gửi 30/12/2026.
+/* Biểu đồ chặng ở Học thử (Lộ trình học) và Học phí (Các chặng), theo mẫu anh gửi 30/12/2026.
    Máy tính: mỗi tốc độ một hàng thẻ mũi tên nối nhau, trục mốc trình độ nằm giữa, thời gian của hàng trên ghi trên trục, của hàng dưới ghi dưới trục.
    Từ 1000px trở xuống: chọn tốc độ rồi xem các chặng xếp dọc, mũi tên chỉ xuống, thời gian ghi trong thẻ. */
 type Diem = [number, number, number, number]; /* x%, xpx, y%, ypx */
@@ -88,8 +88,8 @@ export function BieuDoChang({ duong, hop, the }: { duong: KhoaHoc[]; hop: string
   if (!hang[0] || !chang.length) return null;
   const Moc = ({ i, chu }: { i: number; chu: string }) => (
     <span
-      className="flex-none min-w-11 h-9 px-2 grid place-items-center rounded-10 text-16 font-bold bg-[color:var(--lc)] text-[color:var(--ld)]"
-      style={kieu({ '--lc': mauChang(i).nen[1], '--ld': mauChang(i).dam })}
+      className="flex-none min-w-11 h-9 px-2 grid place-items-center rounded-10 text-16 font-bold bg-[color:var(--ln)] text-[color:var(--lx)]"
+      style={kieu({ '--ln': mauChang(i).nhan, '--lx': mauChang(i).chu })}
     >
       {chu}
     </span>
@@ -102,7 +102,7 @@ export function BieuDoChang({ duong, hop, the }: { duong: KhoaHoc[]; hop: string
         return (
           <div key={id} className="flex items-center gap-2.5 min-w-0">
             <Moc i={i} chu={moc[i]![0] || ''} />
-            <span className="flex-1 min-w-0 flex flex-col items-center gap-1 text-14 leading-[1.4] text-ink2 text-center" style={kieu({ '--ld': mauChang(i).dam })}>
+            <span className="flex-1 min-w-0 flex flex-col items-center gap-1 text-14 leading-[1.4] text-ink2 text-center" style={kieu({ '--ld': mauChang(i).nut[0] })}>
               {hang.length > 1 ? <span>{dong(L.slice(0, 1))}&#8203;</span> : null}
               <span className="relative self-stretch h-0.5 rounded-full bg-[color:var(--ld)] opacity-45" aria-hidden="true">
                 <i className="absolute right-0 top-1/2 w-2 h-2 -mt-1 [border-top:2px_solid_var(--ld)] [border-right:2px_solid_var(--ld)] rotate-45" />
@@ -146,10 +146,12 @@ export function BieuDoChang({ duong, hop, the }: { duong: KhoaHoc[]; hop: string
                   dau = vt === 0,
                   cuoi = vt === h.L.length - 1,
                   lop =
-                    'relative isolate flex flex-col gap-1.5 p-5 text-ink no-underline before:absolute before:-z-1 before:inset-0 before:bg-[color:var(--lt)] before:[clip-path:var(--hd)] min-1001:before:[clip-path:var(--hn)] ' +
+                    'relative isolate flex flex-col gap-1.5 p-5 text-ink no-underline before:absolute before:-z-1 before:inset-0 before:bg-[color:var(--lv)] before:[clip-path:var(--hd)] min-1001:before:[clip-path:var(--hn)] ' +
+                    /* lớp nền thụt vào 1px, chừa lớp dưới thành viền mảnh */
+                    'after:absolute after:-z-1 after:inset-px after:bg-[color:var(--lt)] after:[clip-path:var(--hd)] min-1001:after:[clip-path:var(--hn)] ' +
                     (dau ? '' : 'max-1000:pt-8 min-1001:pl-11 ') +
-                    (cuoi ? '' : 'max-1000:before:-bottom-4 min-1001:before:-right-6 '),
-                  mau = kieu({ '--lt': M.nen[hi ? 1 : 0], '--ld': M.dam, '--hd': hinh(dau, cuoi, true), '--hn': hinh(dau, cuoi, false) }),
+                    (cuoi ? '' : 'max-1000:before:-bottom-4 max-1000:after:bottom-[-15px] min-1001:before:-right-6 min-1001:after:right-[-23px] '),
+                  mau = kieu({ '--lt': M.nen[hi ? 1 : 0], '--ld': M.nut[hi ? 1 : 0], '--ln': M.nhan, '--lv': M.vien, '--lx': M.chu, '--hd': hinh(dau, cuoi, true), '--hn': hinh(dau, cuoi, false) }),
                   trongThe = (
                     <>
                       <span className={'flex flex-wrap items-center gap-1.5' + (hop.includes(c.id) ? '' : ' max-1000:hidden') + (h.ten || hop.includes(c.id) ? '' : ' hidden')}>
@@ -162,7 +164,7 @@ export function BieuDoChang({ duong, hop, the }: { duong: KhoaHoc[]; hop: string
                         ) : null}
                       </span>
                       <span className="flex items-center gap-2">
-                        <b className="text-22 leading-[1.25] font-bold">{U('gfLeg', 'Chặng {ten}', { ten: A.stageRange(c) || K().chang(c.id) })}</b>
+                        <b className="text-22 leading-[1.25] font-bold text-[color:var(--lx)]">{U('gfLeg', 'Chặng {ten}', { ten: A.stageRange(c) || K().chang(c.id) })}</b>
                         {chang.length < 4 ? <Huong /> : null}
                       </span>
                       <small className="text-14 leading-[1.45] text-ink2">

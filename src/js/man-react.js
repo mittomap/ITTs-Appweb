@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 3b6517c9dc471aa2 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu ed085b8498bd1058 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -2233,10 +2233,10 @@
 
   // man/nen/mau-chang.ts
   var MAU_TRINH_DO = [
-    { cot: "#9BD5FF", nen: ["#E1F2FF", "#C3E5FF"], dam: "#0B5CAD" },
-    { cot: "#C9AEFF", nen: ["#EFE8FF", "#DCCEFF"], dam: "#5B2DB3" },
-    { cot: "#FFA9CB", nen: ["#FFE7F0", "#FFCDE0"], dam: "#A81D56" },
-    { cot: "#86DDCB", nen: ["#DFF7F1", "#BDEBE0"], dam: "#0B6A58" }
+    { cot: "#9ADDAE", nen: ["#EBF6EE", "#E3F3E4"], nut: ["#13843C", "#166F33"], nhan: "#CEEBD5", vien: "#B5DDBF", chu: "#135F35" },
+    { cot: "#FFA9CB", nen: ["#FFF0F7", "#FFEAF3"], nut: ["#DE2074", "#DE2074"], nhan: "#FDD5E6", vien: "#F6B9D3", chu: "#A32158" },
+    { cot: "#A3C8FF", nen: ["#EDF6FF", "#DFF0FE"], nut: ["#1D4ED8", "#0277B5"], nhan: "#D0E4FC", vien: "#B2D1F2", chu: "#1D3693" },
+    { cot: "#C9AEFF", nen: ["#F4EFFF", "#EAE1FF"], nut: ["#6B3BC9", "#5B2DB3"], nhan: "#E1D5FF", vien: "#CDBBF5", chu: "#4A2496" }
   ];
   var mauChang = (i) => MAU_TRINH_DO[i % MAU_TRINH_DO.length];
 
@@ -5173,8 +5173,8 @@
     const Moc = ({ i, chu: chu2 }) => /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
       "span",
       {
-        className: "flex-none min-w-11 h-9 px-2 grid place-items-center rounded-10 text-16 font-bold bg-[color:var(--lc)] text-[color:var(--ld)]",
-        style: kieu2({ "--lc": mauChang(i).nen[1], "--ld": mauChang(i).dam }),
+        className: "flex-none min-w-11 h-9 px-2 grid place-items-center rounded-10 text-16 font-bold bg-[color:var(--ln)] text-[color:var(--lx)]",
+        style: kieu2({ "--ln": mauChang(i).nhan, "--lx": mauChang(i).chu }),
         children: chu2
       }
     );
@@ -5182,7 +5182,7 @@
       const L4 = hang.map((h) => ({ h, c: h.L.find((c) => goc3(c) === id) })).filter((x) => x.c), dong = (X2) => X2.map(({ h, c }) => h.ten ? U("bdLau", "{ten}: {lau}", { ten: h.ten, lau: lau(h, c) }) : lau(h, c)).join(" · ");
       return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "flex items-center gap-2.5 min-w-0", children: [
         /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Moc, { i, chu: moc[i][0] || "" }),
-        /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("span", { className: "flex-1 min-w-0 flex flex-col items-center gap-1 text-14 leading-[1.4] text-ink2 text-center", style: kieu2({ "--ld": mauChang(i).dam }), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("span", { className: "flex-1 min-w-0 flex flex-col items-center gap-1 text-14 leading-[1.4] text-ink2 text-center", style: kieu2({ "--ld": mauChang(i).nut[0] }), children: [
           hang.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("span", { children: [
             dong(L4.slice(0, 1)),
             "​"
@@ -5208,7 +5208,7 @@
             ] })
           ] }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "grid gap-x-2.5 gap-y-2 max-1000:grid-cols-[minmax(0,1fr)]! gx-bd", style: cot, children: h.L.map((c, vt) => {
-            const i = chang2.indexOf(goc3(c)), M = mauChang(i), { ruot, chan: chan2, href } = the(c), dau = vt === 0, cuoi = vt === h.L.length - 1, lop = "relative isolate flex flex-col gap-1.5 p-5 text-ink no-underline before:absolute before:-z-1 before:inset-0 before:bg-[color:var(--lt)] before:[clip-path:var(--hd)] min-1001:before:[clip-path:var(--hn)] " + (dau ? "" : "max-1000:pt-8 min-1001:pl-11 ") + (cuoi ? "" : "max-1000:before:-bottom-4 min-1001:before:-right-6 "), mau = kieu2({ "--lt": M.nen[hi ? 1 : 0], "--ld": M.dam, "--hd": hinh(dau, cuoi, true), "--hn": hinh(dau, cuoi, false) }), trongThe = /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(import_jsx_runtime25.Fragment, { children: [
+            const i = chang2.indexOf(goc3(c)), M = mauChang(i), { ruot, chan: chan2, href } = the(c), dau = vt === 0, cuoi = vt === h.L.length - 1, lop = "relative isolate flex flex-col gap-1.5 p-5 text-ink no-underline before:absolute before:-z-1 before:inset-0 before:bg-[color:var(--lv)] before:[clip-path:var(--hd)] min-1001:before:[clip-path:var(--hn)] after:absolute after:-z-1 after:inset-px after:bg-[color:var(--lt)] after:[clip-path:var(--hd)] min-1001:after:[clip-path:var(--hn)] " + (dau ? "" : "max-1000:pt-8 min-1001:pl-11 ") + (cuoi ? "" : "max-1000:before:-bottom-4 max-1000:after:bottom-[-15px] min-1001:before:-right-6 min-1001:after:right-[-23px] "), mau = kieu2({ "--lt": M.nen[hi ? 1 : 0], "--ld": M.nut[hi ? 1 : 0], "--ln": M.nhan, "--lv": M.vien, "--lx": M.chu, "--hd": hinh(dau, cuoi, true), "--hn": hinh(dau, cuoi, false) }), trongThe = /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(import_jsx_runtime25.Fragment, { children: [
               /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("span", { className: "flex flex-wrap items-center gap-1.5" + (hop.includes(c.id) ? "" : " max-1000:hidden") + (h.ten || hop.includes(c.id) ? "" : " hidden"), children: [
                 h.ten ? /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("span", { className: "gx-lnh max-1000:hidden", children: U("gfLegSp", "Tốc độ {ten}", { ten: h.ten }) }) : null,
                 hop.includes(c.id) ? /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("span", { className: "gx-lnh dam", children: [
@@ -5217,7 +5217,7 @@
                 ] }) : null
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("span", { className: "flex items-center gap-2", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("b", { className: "text-22 leading-[1.25] font-bold", children: U("gfLeg", "Chặng {ten}", { ten: A.stageRange(c) || K().chang(c.id) }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("b", { className: "text-22 leading-[1.25] font-bold text-[color:var(--lx)]", children: U("gfLeg", "Chặng {ten}", { ten: A.stageRange(c) || K().chang(c.id) }) }),
                 chang2.length < 4 ? /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Huong, {}) : null
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("small", { className: "text-14 leading-[1.45] text-ink2", children: [
@@ -5295,7 +5295,7 @@
       ] }) }),
       A.tryCan() ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("section", { className: "gx-sec", "aria-labelledby": "gt-thu-h", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(XemAppMau, { id: "gt-thu-h", muiTen: true }) }) : null,
       duong.length ? /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("section", { className: "gx-sec", "aria-labelledby": "gt-ses-h", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "gx-sech flex items-end justify-between gap-4 flex-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("h2", { id: "gt-ses-h", className: "gx-h2", children: U("gtSesT", "Bài 1 của từng chặng") }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "gx-sech flex items-end justify-between gap-4 flex-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("h2", { id: "gt-ses-h", className: "gx-h2", children: U("gtSesT", "Lộ trình học") }) }),
         hop.length || !tuVan ? null : /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("p", { className: "muted", children: [
           U("gtWhich", "Chưa biết nên bắt đầu từ chặng nào?") + " ",
           /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("a", { className: "inline-block", href: "#/tu-van", children: U("gtWhichA", "Trả lời vài câu để biết") })
@@ -5378,17 +5378,7 @@
             children: U("gxModsMore", "Xem thêm {n} module", { n: MD.length - 3 })
           }
         ) : null
-      ] }),
-      tuVan ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("section", { className: "bg-[color:var(--gxP)] text-ink [&_figcaption]:text-ink2 gx-bleed", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "gx-in flex items-center justify-between gap-5 flex-wrap", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("h2", { className: "gx-h2", children: U("gtHubFindT", "Muốn biết mình cần học gì?") }),
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("p", { className: "text-[length:clamp(15.5px,1.3vw,17.5px)] leading-[1.55] text-ink2 max-w-[600px] m-0", children: U("gtHubFindS", "Bạn trả lời vài câu, app gợi ý lộ trình và học phí.") })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("a", { className: "btn b-r gx-solid", href: "#/tu-van", children: [
-          U("gtHubFind", "Tư vấn lộ trình") + " ",
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Icon, { ve: "next", s: 16 })
-        ] })
-      ] }) }) : null
+      ] })
     ] });
   }
   dangKy("tryHub", () => ({ title: U("gxTryTitle", "Học thử"), edit: () => "#/chu-giao-dien", than: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(HocThu, {}) }));

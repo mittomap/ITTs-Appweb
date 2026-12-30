@@ -107,6 +107,7 @@ Chạy `scripts/float-audit.js`, xem các dòng CHỮ NHỎ, CHỒNG NHAU, CHE N
 > Ngoại lệ duy nhất: viền đỏ NHÁY vài lần cho lời nhắc học viên phải làm theo ngay (mục 28).
 Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không thread nào làm lại:
 - **Không dùng viền màu, vạch màu bên trái, hay bóng viền màu (`box-shadow: inset 4px 0 0 …`) để nhấn, đánh dấu thẻ đang chọn hay phân biệt trạng thái.** Viền thẻ luôn là `--line`, như mọi thẻ.
+  - Ngoại lệ (anh gửi mẫu hai lần, 30/12/2026): thẻ mũi tên của biểu đồ chặng ở Học thử, Học phí có viền mảnh 1px cùng tông nền, để thấy rõ hình mũi tên; mọi thẻ đều có như nhau, không dùng để báo trạng thái.
 - Muốn phân biệt thì dùng các cách sau: nền nhạt ở đầu thẻ hoặc cả dòng, chấm màu trên ảnh đại diện, nhãn chữ ("Đang trong phòng", "Lượt đã xong lúc 14:05"), chữ tên đổi màu.
   - Ví dụ: Điều hành buổi phân biệt lượt đang trong phòng (xanh lá) với lượt cũ đang xem lại (xanh dương) chỉ bằng nền đầu thẻ, chấm và dòng trạng thái.
 - **Được giữ (vì mang nghĩa, không phải để nhấn):**

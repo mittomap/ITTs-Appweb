@@ -2900,8 +2900,8 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 /* Trải nghiệm */
 .gx-bleed:first-child{margin-top:-8px}
 .gx-stage{background:var(--card);border-radius:22px;box-shadow:0 30px 60px -28px rgba(60,30,12,.45),0 2px 6px rgba(60,30,12,.06);padding:clamp(18px,2.4vw,26px)}
-/* Biểu đồ chặng: next/man/khach/BieuDoChang.tsx. --lt nền thẻ, --ld màu nút (nen/mau-chang.ts) */
-.gx-lnh{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:99px;background:var(--card);color:var(--ld,var(--ink));font-size:13px;font-weight:600;line-height:1.35}
+/* Biểu đồ chặng: next/man/khach/BieuDoChang.tsx. --lt nền thẻ, --lv viền, --ld nút, --ln nền nhãn, --lx tên chặng (nen/mau-chang.ts) */
+.gx-lnh{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:99px;background:var(--ln,var(--card));color:var(--lx,var(--ink));font-size:13px;font-weight:600;line-height:1.35}
 .gx-lnh.dam{background:var(--ld,var(--ink));color:#fff}
 .btn.gx-lnut{background:var(--ld,var(--ac));color:#fff;border:0}.btn.gx-lnut.nhe{background:var(--card);color:var(--ld,var(--ink))}
 @media (hover:hover){a.gx-lc:hover .gx-lnut,a.gx-lnut:hover{filter:brightness(1.12)}.btn.gx-lnut.nhe:hover{filter:none;background:color-mix(in srgb,var(--card) 70%,transparent)}}
