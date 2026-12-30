@@ -2,7 +2,7 @@
    người đã đăng nhập, màn làm bài thì không có; bản dự phòng khớp web khi repo web đặt cạnh.
    python3 scripts/may-chu.py & node scripts/chan-trang-test.js   (~25 giây) */
 const { chromium } = require('playwright'), path = require('path');
-const G = (process.env.BASE || 'http://localhost:8765/').replace(/[^/]*$/, ''), KHACH = ['', 'tu-van/', 'hoc-thu/', 'khoa-hoc/', 'khoa-hoc/vstep-b1ft/', 'chon-lo-trinh/vstep/', 'luyen-tap/', 'thi-thu/', 'ho-so/', 'so-tay/', 'gio-hang/', 'khong-co-trang/'];
+const G = (process.env.BASE || 'http://localhost:8765/').replace(/[^/]*$/, ''), KHACH = ['', 'tu-van/', 'hoc-thu/', 'khoa-hoc/', 'khoa-hoc/vstep-b1ft/', 'chon-lo-trinh/vstep/', 'luyen-tap/', 'thi-thu/', 'ho-so/', 'gio-hang/', 'khong-co-trang/'];
 let sai = 0; const ok = (d, m, c) => { if (!d) sai++; console.log((d ? '  ✓ ' : '  ✗ ') + m + (d || c === undefined ? '' : ' → ' + JSON.stringify(c).slice(0, 300))); };
 (async () => {
   const b = await chromium.launch();

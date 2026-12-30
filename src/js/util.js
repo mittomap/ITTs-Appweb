@@ -265,7 +265,7 @@ window.App = window.App || {};
      Dùng Web Animations (không dùng class) để A.morph vẽ lại giữa chừng không cắt hiệu ứng. Dùng chung cho app (app.js), trang quản trị và Cổng Mentor (admin.js) */
   A.pageIn = (el, flat) => {
     if (!el || !el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (flat || el.id === 'full' || el.querySelector('.mq-callbar, .gb-grip, .gb-fig.zoom')) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+    if (flat || el.id === 'full' || el.querySelector('.mq-callbar')) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
     else el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.7,.2,1)' });
   };
   A.morph = (el, html) => {

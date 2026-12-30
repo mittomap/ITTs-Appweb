@@ -17,6 +17,9 @@
   const RQ = ['ve']; /* tham số thuộc về một trang (vé tài trợ): nằm trong khóa, sang trang khác thì bỏ */
   const JUNK = ['v', 'r']; /* số chống bộ nhớ đệm lúc tải lại, xong việc thì gỡ khỏi địa chỉ */
   const ONCE = /^(ky|dau|nen|tuan|gio|utm_\w+|fbclid|gclid|zarsrc)$/; /* tham số từ web, quảng cáo: chỉ có nghĩa ở trang đầu tiên, sang trang khác thì bỏ để địa chỉ gọn. Đọc muộn thì dùng A.loc.vao */
+  /* Quản trị web mở <admin app>/hoc-vien#sdt=09...: cất số vào sessionStorage cho src/admin/hoc-vien.js (còn nguyên qua bước đăng nhập), gỡ khỏi địa chỉ */
+  const sdt = () => { const m = window.ITTS_ADMIN && /^#sdt=(0\d{9})$/.exec(L.hash); if (m) try { sessionStorage.setItem('itts-qt-sdt', m[1]); sessionStorage.setItem('itts-qt-mo', '1'); } catch (e) { /* bỏ qua */ } return !!m; };
+  sdt();
   const vao = L.search, full = (p) => L.origin + root + p;
   const has = (s) => typeof s === 'string' && s.indexOf(SEP) >= 0;
   const cut = (s) => s.slice(s.indexOf(SEP));
@@ -56,6 +59,7 @@
 
   /* Nghe trước mọi file khác */
   window.addEventListener('hashchange', (e) => {
+    if (sdt()) { tidy(); last = ''; window.dispatchEvent(new Event('itts-sdt')); }
     if (!has(L.hash)) { if (e.isTrusted) e.stopImmediatePropagation(); return; } /* sự kiện do fire() hoặc màn nào tự phát: cho qua */
     const k = norm(read()), same = k === norm(last); tidy(!same); last = read(); if (same) e.stopImmediatePropagation();
   }, true);

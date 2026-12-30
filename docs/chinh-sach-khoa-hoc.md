@@ -17,7 +17,7 @@
 | Chữ riêng của web về khóa (dòng mục tiêu, mô tả thẻ khóa, FAQ, SEO) | repo web `src/noi-dung.json` (`exams.VSTEP.courses`, `exams.*.faq`, `seo*`); Quản trị web | web |
 | Bài fanpage nhắc khóa, bài học, giá | Facebook (bài hẹn giờ) | fanpage; kiểm bằng repo web `node scripts/kiem-tra-fanpage.js` |
 
-Tour, Sổ tay chỉ giới thiệu cách dùng, không ghi số bài, giá hay điều kiện lên khóa (đã tìm ngày 17/12/2026).
+Tour chỉ giới thiệu cách dùng, không ghi số bài, giá hay điều kiện lên khóa (đã tìm ngày 17/12/2026).
 
 ## 2. Các bản chính sách
 

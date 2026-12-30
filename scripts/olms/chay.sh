@@ -57,7 +57,7 @@ for lan in 1 2 3; do
   if [ "$DOI" != 0 ]; then
     node scripts/check-sessions.js > "$TMP/kt.log" || { grep -v "^  !" "$TMP/kt.log" | tail -30 | tee -a "$SUM"; hong "Nội dung mới không qua bài kiểm buổi học (danh sách ở trên)."; }
     ./scripts/build.sh > "$TMP/build.log" 2>&1 || { tail -15 "$TMP/build.log"; hong "Build lỗi."; }
-    git add src assets/olms dist version.json huong-dan
+    git add src assets/olms dist version.json
     if [ -z "$SRV" ]; then python3 scripts/may-chu.py >/dev/null 2>&1 & SRV=$!; sleep 1; fi
     # chạy song song (~30 phút): kiểm tuần tự mất 45 phút, main có bản mới giữa chừng phải làm lại là quá giờ
     LAI=1 ./scripts/kiem-nhanh.sh > "$TMP/smoke.log" 2>&1 || { grep -E "FAIL|LỖI" "$TMP/smoke.log" | head -20 | tee -a "$SUM"; hong "Kiểm tự động không đạt (danh sách ở trên)."; }

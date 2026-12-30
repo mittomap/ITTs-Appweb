@@ -18,7 +18,7 @@ let loi = 0; const kiem = (ok, t) => { console.log((ok ? 'ok    ' : 'FAIL  ') + 
       localStorage.setItem('itts-accounts', JSON.stringify([{ id: 'bc1', name: 'Lan', phone: '0900000001', pw: 'x' }]));
       localStorage.setItem('itts-app-v1~ubc1', JSON.stringify({ ownedCourses: ['vstep-b1'], course: 'vstep-b1', invoices: [{ name: 'vstep-b1', cid: 'vstep-b1', kind: 'Khóa học', at: Date.now() - 864e6, months: 6, price: 1, paid: 1 }] })); });
     await p.reload(); await p.waitForTimeout(600); const trang = [];
-    for (const h of ['#/', '#/khoa-hoc', '#/lo-trinh', '#/tien-do', '#/luyen-tap', '#/luyen-tap/nhanh', '#/thi-thu', '#/module', '#/module/shadowing', '#/module/cau-mau', '#/module/tranh', '#/module/tu-vung', '#/so-tay', '#/ho-so', '#/hoi-mentor']) {
+    for (const h of ['#/', '#/khoa-hoc', '#/lo-trinh', '#/tien-do', '#/luyen-tap', '#/luyen-tap/nhanh', '#/thi-thu', '#/module', '#/module/shadowing', '#/module/cau-mau', '#/module/tranh', '#/module/tu-vung', '#/ho-so', '#/hoi-mentor']) {
       await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(350);
       const n = await p.evaluate(() => { const v = () => (document.getElementById('view') || document.body).innerText.trim().length, a = v(); App.rerenderView(); return [a, v()]; });
       if (n[0] > 40 && n[1] < n[0] * 0.5) trang.push(`${h} ${n[0]} còn ${n[1]} chữ`);

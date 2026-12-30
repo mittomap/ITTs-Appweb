@@ -32,6 +32,13 @@ const doc = () => {
         const [ten, phan, nghe] = KN[s], t = `${N}${ky} ${ten}: `;
         if (s) { await p.goto(B + '#/'); await p.waitForTimeout(80); await p.evaluate(([i, x]) => { const k = 'itts-mock-' + i, D = JSON.parse(localStorage[k]); D.sec = x; D.tab = 0; D.st = 0; localStorage[k] = JSON.stringify(D); }, [id, s]); await to('#/thi-thu/' + id); }
         const r = await chung(t, 1); if (phan) ok(r.phan === phan, t + `cột trái có ${phan} phần`, r.phan); ok(!!r.choi === !!nghe, t + (nghe ? 'có bảng nghe' : 'không có bảng nghe'), r.choi);
+        if (ky === 'APTIS' && ten === 'Đọc') { /* "cupboard" từng gãy thành "cupboa / rd": đổ bộ đáp án có từ dài nhất của mọi đề vào câu đầu, không từ nào được gãy */
+          const x = await p.evaluate(() => { const L = []; App.MOCKS.forEach((T) => { try { (App.mockBuild(T) || []).forEach((S) => (S.parts || []).forEach((P) => (P.qs || []).forEach((q) => { const o = Array.isArray(q) ? q[0] : q.opts; if (P.type === 'cloze' && Array.isArray(o) && o.length === 3 && o.every((v) => !/\s/.test(v))) L.push(o); }))); } catch (e) { /* đề VSTEP không dựng theo kiểu này */ } });
+            const dai = L.sort((m, n) => n.join('').length - m.join('').length)[0], O = [...document.querySelectorAll('.a2-opts')].find((e) => e.getClientRects().length); if (!dai || !O) return { so: L.length, o: !!O };
+            const S = [...O.querySelectorAll('.opt')].map((e) => [...e.querySelectorAll('span')].pop()); S.forEach((e, i) => { e.textContent = dai[i]; });
+            return { so: L.length, dai, gay: S.filter((e) => { const g = document.createRange(); g.selectNodeContents(e); return new Set([...g.getClientRects()].map((q) => Math.round(q.top))).size > 1; }).map((e) => e.textContent), tran: O.scrollWidth - O.clientWidth }; });
+          ok(x.so > 100 && !x.gay.length && x.tran <= 1, t + 'từ dài nhất ở ô chọn không gãy giữa chữ, không tràn', x);
+        }
         if (nghe) { const a = r.nghe; await p.evaluate(() => { document.querySelectorAll('.mk-day .mk-q')[2].click(); }); await p.waitForTimeout(900); const x = await p.evaluate(doc); ok(x.nghe !== a && x.nghe.includes(ky === 'VSTEP' ? 'Đoạn 3' : 'Câu 3'), t + 'sang câu 3 thì bảng nghe là đoạn của câu 3', x.nghe); }
         if (r.cuoi && !await p.locator('.rl-tabs').isVisible()) { await p.evaluate(() => { dispatchEvent(new Event('wheel')); scrollTo(0, 1e6); }); await p.waitForTimeout(300); const x = await p.evaluate(doc), dai = await p.evaluate(() => document.documentElement.scrollHeight - innerHeight); ok(dai <= 40 || x.nay === x.cuoi, t + 'cuộn hết phần thì số câu cuối sáng', [x.nay, x.cuoi]); }
         if (ten === 'Nói' && !dt) ok(r.nut && r.nut.b <= r.h, t + 'thấy nút thu ngay', r.nut);

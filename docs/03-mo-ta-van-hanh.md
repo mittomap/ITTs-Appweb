@@ -10,7 +10,7 @@
 7. [Sơ đồ URL](#7-sơ-đồ-url)
 8. [Cấu trúc dữ liệu (localStorage)](#8-cấu-trúc-dữ-liệu-localstorage)
 9. [Xử lý sự cố: cache, trang trắng](#9-xử-lý-sự-cố-cache-trang-trắng)
-10. [Video giới thiệu app, Sổ tay hướng dẫn bằng ảnh](#10-video-giới-thiệu-app-sổ-tay-hướng-dẫn-bằng-ảnh)
+10. [Video giới thiệu app](#10-video-giới-thiệu-app)
 11. [Tour hướng dẫn và mẹo lần đầu](#11-tour-hướng-dẫn-và-mẹo-lần-đầu-logic-giữ-đồng-bộ-khi-sửa-app)
 12. [Hướng dẫn trang quản trị](#12-hướng-dẫn-trang-quản-trị-giữ-đồng-bộ-khi-sửa-admin)
 
@@ -32,8 +32,7 @@ src/js/               Lõi: util, routes, store, content, examclock, timing, bud
 src/js/data/          Nội dung: courses, roadmap, vstep, practice*, extra, mock1-5, vtopics, wordpics, the-hinh, examreg
 src/js/views/         Các trang: pages, lesson, practice, qbank, mock, mock-a2, mistakes, wbook, notes, plan, tools, modules*, examreg (màn viết bằng React: next/man/)
 src/admin/            admin.js, studio.js (trình soạn), toeic.js (soạn video tương tác), qt-them.js (soạn 8 dạng câu thêm theo OLMS), kho.js (Kho bài tập, chỉ bản Next.js), guard.js, flag.js, flag-standalone.js, css
-scripts/              build.sh, các script kiểm thử Playwright, guidebook/ (dựng Sổ tay hướng dẫn bằng ảnh)
-huong-dan/            Sổ tay hướng dẫn bằng ảnh (SINH RA bởi scripts/guidebook/build.js)
+scripts/              build.sh, các script kiểm thử Playwright
 docs/                 Tài liệu bàn giao này
 ```
 
@@ -65,7 +64,7 @@ Script làm:
    |---|---|---|
    | `hv-<V>.js` | Khung app, Trang chủ, trang khách, Khóa học, giỏ hàng; khung bài học (tên, số trang, loại trang), khung đề (thông tin trên thẻ) | Ngay |
    | `hoc-<V>.js` | Mã học một bài, video tương tác | Ngay sau trang đầu, hoặc khi mở link bài học |
-   | `sau-<V>.js` | Mã Luyện tập, Thi thử, Hỏi Mentor, Sổ tay, trợ lý bé... | Sau `hoc` |
+   | `sau-<V>.js` | Mã Luyện tập, Thi thử, Hỏi Mentor, trợ lý bé... | Sau `hoc` |
    | `man-<V>.js` | Các màn viết bằng React khác (`next/man/sau.ts`: Module khác, Tiến độ, Sổ câu sai, Hồ sơ, Đăng ký thi), chạy sau `react` | Tải ngầm sau `react`, hoặc khi mở màn cần tới |
    | `react-<V>.js` | React, Trang chủ, Khóa học, trang khóa, Lộ trình (`next/man/index.ts`) | Đã đăng nhập mà mở Trang chủ, Khóa học, Lộ trình...: nạp ngay từ đầu. Khách: tải ngầm sau `sau`, hoặc khi mở trang khóa |
    | `bai-<khóa>-<V>.js` | Nội dung bài học của một khóa | Khóa đang học (khách: khóa học thử) tải ngầm; khóa khác khi mở, hoặc tải ngầm nếu mạng 4G |
@@ -92,11 +91,12 @@ node scripts/url-test.js           # khi sửa URL / điều hướng
 node scripts/mentor-e2e.js         # khi sửa Hỏi Mentor / Cổng Mentor / mentor.gs: học viên + Mentor cùng lúc, máy chủ giả, Zoom giả (~8 phút; smoke-test tự gọi khi có đổi phần Mentor)
 node scripts/afi-test.js           # khi sửa mở khóa bằng mã tài trợ, thanh toán, mentor.gs (~1 phút, máy chủ web giả)
 node scripts/homework-test.js      # khi sửa tài liệu, bài thầy giao, mentor.gs: học viên, admin, Cổng Mentor, máy chủ giả (~1 phút)
-node scripts/assist-test.js          # khi sửa trợ lý bé, giá, chặng, Sổ tay: chấm bằng bộ câu hỏi mẫu, trả lời sai phải bằng 0 (~5 giây)
+node scripts/assist-test.js          # khi sửa trợ lý bé, giá, chặng: chấm bằng bộ câu hỏi mẫu, trả lời sai phải bằng 0 (~5 giây)
 node scripts/assist-ui-test.js       # khung chat trợ lý bé + máy chủ hoi.gs giả (~20 giây)
 node scripts/assist-nut-test.js      # mọi nút của trợ lý bé mở đúng kỳ thi, đúng đầu ra và có câu báo (VSTEP, APTIS, TOEIC × khách, học viên, chưa mua × máy tính, iPhone; ~1 phút, --loi chỉ in lỗi)
 node scripts/assist-mo-test.js       # mọi nút mở trang của trợ lý bé báo đúng sự thật: mở được, đang ở sẵn, đang khóa, cần đăng nhập, mạng chậm, mất mạng (~40 giây, cần build trước; --loi chỉ in lỗi)
 ./scripts/kiem-nhanh.sh             # trọn bộ kiểm, chạy song song (GitHub cũng chạy bằng lệnh này, LAI=1: bài hỏng tự chạy lại một lần; chia bốn máy bằng PHAN=1/4 đến 4/4; LIET=1 chỉ in danh sách bài)
+node scripts/hoc-vien-test.js      # trang Học viên ở admin: cấp, thu hồi, tạm khóa, hai máy, link từ Quản trị web (~40 giây)
 node scripts/tk-test.js            # tài khoản, đăng nhập, đồng bộ nhiều máy (tk.gs thật trong Node)
 node scripts/bo-cuc-test.js        # chỗ chọn trước kết quả, không ở góc, không trắng trang (docs/14 mục 4); bản đủ: bo-cuc.js; smoke-test tự gọi
 node scripts/van-hanh-test.js      # chuyện ngoài đời (docs/14)
@@ -141,7 +141,7 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | Script | Kiểm tra |
 |---|---|
 | `adblock-lists.js` | Làm mới `scripts/fixtures/adblock-generic.txt` (quy tắc ẩn chung của các danh sách chặn quảng cáo) cho smoke test. Chạy vài tháng một lần, cần mạng. |
-| `dong-bo-test.js` | Đổi một nơi thì mọi nơi đổi theo: tour và hướng dẫn admin chỉ vào chỗ còn thật, link chết trong app (đã đăng nhập và khách), tên gọi cũ ở tour, Sổ tay, trợ lý bé, link sang web, sơ đồ tri thức nhắc file không còn, ảnh Sổ tay cũ hơn màn hình (`huong-dan/chup.json` ghi lúc chụp). Repo web đặt cạnh thì soi luôn phía web. `--chat`: chạy trước khi báo xong, ảnh cũ và số liệu web lệch cũng tính là lỗi. Phần chung (tên cũ, màn nào do file nào vẽ): `dong-bo-chung.js`. smoke-test tự gọi |
+| `dong-bo-test.js` | Đổi một nơi thì mọi nơi đổi theo: tour và hướng dẫn admin chỉ vào chỗ còn thật, link chết trong app (đã đăng nhập và khách), tên gọi cũ ở tour, trợ lý bé, link sang web, sơ đồ tri thức nhắc file không còn, ảnh, clip phần khách cũ hơn màn hình (`assets/gioi-thieu/chup.json` ghi lúc chụp). Repo web đặt cạnh thì soi luôn phía web. `--chat`: chạy trước khi báo xong, ảnh cũ và số liệu web lệch cũng tính là lỗi. Phần chung (tên cũ, màn nào do file nào vẽ): `dong-bo-chung.js`. smoke-test tự gọi |
 | `smoke-test.js` | Mở các trang chính ở 1280px và 390px không lỗi JS; không nút/khung nào bị tiện ích chặn quảng cáo ẩn (14.644 quy tắc EasyList, ABPVN, AdGuard, Fanboy, uBlock; docs/10 mục 15); chơi một lượt Luyện nhanh (màn chờ Bắt đầu/Hủy, chơi lại từ đầu); `index.html`, `admin.html` trỏ tới file có thật; trang quản trị (cả bản chạy riêng `flag-standalone.js`) không trắng, không hiện bảng lỗi |
 | `mentor-noi-test.js` | Hỏi Mentor khi máy chủ chậm, đứt mạng: không hiện hàng chờ mẫu, xếp hàng thì Mentor thấy đúng một người; phòng Mentor luôn trên câu hỏi cũ (~1 phút) |
 | `mentor-e2e.js` | Buổi Mentor hai phía (docs/11 mục 5), luôn chạy như lúc 10:00 sáng giờ VN để không lệch theo giờ CI (`CLOCK=11:48` để thử sát giờ hết ca): xếp hàng, gọi 1/2 2/2, bỏ lượt, vào phòng, F5 mỗi bên, đóng tab rồi mở lại, mất mạng, Chờ thêm, Xong lượt (cờ lost), giải lao 30 giây, rời hàng, Kết thúc ca (tự đăng xuất về thẻ token) rồi F5; đăng nhập bằng token dùng thử, token riêng, token sai; so chữ, đồng hồ, chấm, nút hai bên; mọi thông báo Mentor là bong bóng; camera Mentor tự tắt khi hết lượt. Chạy `mentor.gs` thật trong Node, không gọi máy chủ thật. CI chạy ở job riêng |
@@ -269,7 +269,7 @@ Thay nội dung lớn bằng code (thêm bài mới): khóa chính (B1) thêm m�
 - **Đổi tên miền:** sửa `goc` trong `src/dia-chi.json` rồi build. Tiêu đề, mô tả khi chia sẻ cũng ở file này.
 - **Chặn hay cho Google hiện app:** `RULES.googleOn` (admin › Sẵn sàng mở bán › Hiện trên Google, đang tắt từ 23/12/2026). Chỉ có tác dụng ở bản chính `app.thetutors.edu.vn` (`chinh` trong `src/dia-chi.json`), **xuất bản là đổi ngay, không build lại** (`next/lib/may-chu/google.ts`, `next/app/api/google-lai/route.ts`). Bản GitHub Pages luôn `noindex`.
   - Tắt: mọi trang `noindex,follow`; `/robots.txt` cấm thêm bot AI, bot dò SEO (loại không theo noindex); không có sitemap. Google, Bing không bị cấm ở `robots.txt`: không vào đọc được thì không thấy noindex. Facebook, Zalo vẫn đọc được thẻ chia sẻ.
-  - Bật: chỉ các trang trong `RULES.seo` lên Google, có `/sitemap.xml`, mọi bot được vào. Trang khác vẫn noindex. Quản trị, Cổng Mentor, `/api/`, `/huong-dan/` và địa chỉ `*.vercel.app` luôn chặn bằng `X-Robots-Tag`.
+  - Bật: chỉ các trang trong `RULES.seo` lên Google, có `/sitemap.xml`, mọi bot được vào. Trang khác vẫn noindex. Quản trị, Cổng Mentor, `/api/` và địa chỉ `*.vercel.app` luôn chặn bằng `X-Robots-Tag`.
   - Kiểm: `node scripts/link-test.js` (danh sách trang), `cd next && npm run build && npm run kiem-google` (bật, tắt thật với Postgres thử).
 - **Vẫn còn #:** artifact trên claude.ai, khung xem trước trong trang quản trị, `dev.html` (không đổi được địa chỉ ở đó).
 - **Chạy trong máy:** `python3 scripts/may-chu.py` thay cho `http.server` (biết trả `404.html` như GitHub Pages). Thêm trang mới: thêm route ở `app.js`, thêm dòng tiêu đề vào `src/dia-chi.json`.
@@ -320,7 +320,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `qstat`, `qseen`, `daily`, `pvocab` | Ngân hàng câu, Luyện nhanh |
 | `plan` | Lộ trình đến ngày thi |
 | `pace` | Đo tốc độ học: `s` mẫu đo, `nudge` lần nhắc gần nhất (`pace.js`) |
-| `vocab`, `notebook` | Từ đã thuộc, Sổ tay |
+| `vocab`, `notebook` | Từ đã thuộc |
 | `modules`, `copyBest`, `copyHist`, `picBest`, `shadowBest`, `phraseBest` | Kết quả các module (`modules` là quyền của lần bán trước, không còn dùng) |
 | `account`, `mentor`, `mentorFree` | Thời hạn, gói đã mua (dữ liệu mẫu), Mentor, số câu hỏi Mentor dùng thử đã gửi |
 | `orders`, `cart`, `ownedCourses`, `buyer`, `gradePacks` | Giỏ hàng; đơn mua qua trang thanh toán (lịch sử mua, biên nhận), khóa đã mua, thông tin người mua lần trước, lượt chấm bài đã mua. `sessionStorage itts-checkout`: giỏ đang thanh toán |
@@ -371,10 +371,11 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 - Mentor theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 buổi. Có sai sót (Zoom lỗi, mentor vắng, trừ nhầm): Điều hành buổi › Lượt đã gặp và cộng bù › Cộng bù, ghi lý do và người cộng.
 - **Máy chủ Apps Script tự triển khai, không giao việc này cho anh hay dev:** mỗi lần đẩy main có `scripts/apps-script/mentor.gs` mới, GitHub Action `.github/workflows/apps-script.yml` tự gộp vào dự án Apps Script và triển khai lại đúng bản của link /exec (xem docs/08 mục tự cập nhật). Thread chỉ cần đẩy main rồi xem lượt chạy Action (`gh api repos/mittomap/ITTs-Appweb/actions/workflows/apps-script.yml/runs`) báo success và log có "Cập nhật mentor.gs". Thử logic máy chủ không cần Google: chạy mentor.gs trong Node với bộ giả lập (dòng dưới).
 - **Tài khoản học viên (22/12/2026):** `scripts/apps-script/tk.gs`, tab Sheet "Tai khoan", mỗi số một dòng. Đừng sửa tay cột Thông tin và các cột Dữ liệu. Xóa một học viên theo yêu cầu: xóa cả dòng đó, rồi nhờ học viên bấm Gỡ tài khoản trên máy.
-- **Học viên nhắn đổi gói, bảo lưu, dừng gói (28/12/2026):** tin Zalo có sẵn mã đơn, số điện thoại. Đối chiếu điều kiện ở trang Chính sách hoàn tiền và Cung cấp dịch vụ trên web, trả lời trong 3 ngày làm việc. Đổi gói: Cấp khóa kỳ thi mới, thu hoặc bù phần chênh. Bảo lưu: khi học viên quay lại thì Cấp khóa bù tháng, ghi lý do "Bảo lưu". Hoàn tiền: ghi ở đơn (Đã hoàn), chuyển ngày 10 hoặc 25. App chưa tự đóng quyền học của gói đã hoàn (docs/04 dòng 8d2).
+- **Học viên nhắn đổi gói, bảo lưu, dừng gói (28/12/2026):** tin Zalo có sẵn mã đơn, số điện thoại. Đối chiếu điều kiện ở trang Chính sách hoàn tiền và Cung cấp dịch vụ trên web, trả lời trong 3 ngày làm việc. Làm ở admin › Học viên, mở tài khoản đó. Đổi gói: Cấp gói kỳ thi mới, thu hoặc bù phần chênh. Bảo lưu: khi học viên quay lại thì Cấp gói bù tháng, ghi lý do "Bảo lưu". Hoàn tiền: ghi ở đơn (Đã hoàn), chuyển ngày 10 hoặc 25. Hoàn xong thì Thu hồi gói ở trang Học viên, app không tự đóng.
 - **Mentor 1-1, Giáo viên 1-1 theo buổi (30/12/2026):** khách kéo số buổi trên app hoặc web, bấm Hỏi tư vấn viên thì tin Zalo ghi sẵn người dạy, số buổi, giá. Tư vấn viên nhận tiền, xếp lịch, ghi vào Google Sheet của trung tâm: ngày mua, số buổi đã học, ngày hết hạn (6 tháng). Học viên báo dời trước 24 giờ thì không trừ buổi. Hoàn tiền, đổi người dạy: tính theo ví dụ ở trang Chính sách hoàn tiền. Giá sửa ở admin › Bán hàng › Mentor 1-1, Giáo viên 1-1.
 - **Mentor theo ngày, theo tháng:** người mua phải có gói app còn hạn. Giờ trực 18:00 đến 20:00, thứ Hai đến Chủ nhật, mỗi lượt tối đa 10 phút; đổi ở admin › Mentor › Khung giờ & phòng, chữ trên app tự theo, web theo ở lần đồng bộ sau và chính sách trên web cũng đọc số này.
-- **Cấp khóa, ngày Mentor ngoài app (23/12/2026):** admin › Đơn chuyển khoản › Cấp khóa, ngày Mentor cho học viên. Dùng cho khóa đóng tiền ngoài app, đền bù, học bổng (buổi Mentor 1-1, Giáo viên 1-1 không cấp ở đây, xem mục trên). Cần mật khẩu máy chủ. App học viên tự nhận khi mở hoặc quay lại app. Số chưa có tài khoản thì cấp trước, lưu ở tab "Cap cho tai khoan moi" (bản PostgreSQL: một đơn 0 đồng trong bảng `orders`). Thu lại được khi học viên chưa nhận (bấm Xem tài khoản rồi cấp, bấm Thu lại). Cần dán `tk.gs` bản mới lên máy chủ dev nếu dev chạy máy chủ riêng.
+- **Cấp khóa, ngày Mentor ngoài app (23/12/2026):** admin › Học viên, tìm số, Mở, Cấp gói. Dùng cho khóa đóng tiền ngoài app, đền bù, học bổng (buổi Mentor 1-1, Giáo viên 1-1 không cấp ở đây, xem mục trên). Cần mật khẩu máy chủ. App học viên tự nhận khi mở hoặc quay lại app. Số chưa có tài khoản thì cấp trước, lưu ở tab "Cap cho tai khoan moi" (bản PostgreSQL: một đơn 0 đồng trong bảng `orders`). Học viên chưa nhận thì bấm Rút lại ở Lịch sử; đã nhận thì Thu hồi. Cần dán `tk.gs` bản mới lên máy chủ dev nếu dev chạy máy chủ riêng.
+- **Thu hồi gói, tạm khóa (30/12/2026):** admin › Học viên. Thu hồi khi đã hoàn tiền hoặc cấp nhầm. Tạm khóa khi tài khoản vi phạm điều khoản. Cả hai phải ghi lý do vì học viên đọc được. Gói từ mã tài trợ thì thu hồi suất ở Quản trị web để trả lại số suất cho câu lạc bộ. Máy chủ dev chạy riêng thì dán lại `tk.gs`, `mentor.gs`, `order.gs`.
 - **Đơn chuyển khoản QR (22/12/2026):** máy chủ là `scripts/apps-script/order.gs` (cùng dự án Apps Script với `mentor.gs`, tab Sheet "Don hang", workflow tự đưa lên). Bật: admin › Bán hàng › Thanh toán điền Mã ngân hàng (mã VietQR, vd `VCB`, `MB`), Số tài khoản, Tên chủ tài khoản; link máy chủ Mentor đã có. Hằng ngày: admin › Việc cần xử lý › Đơn chuyển khoản (mật khẩu máy chủ) → đối chiếu sao kê đúng **số tiền và nội dung** (mã đơn) → **Đã nhận tiền**; chuyển nhầm, thiếu tiền → **Hủy đơn** rồi liên hệ học viên. Đơn đã xác nhận không hủy được (app học viên đã mở khóa). Học viên đổi máy trước khi được xác nhận: nhận mã đơn qua Zalo, nhân viên mở bằng mã kích hoạt như cũ. Kiểm: `node scripts/order-test.js`.
 - **Đơn đã báo chuyển (vòng chấm 1, 22/12/2026):** học viên bấm "Tôi đã chuyển khoản" thì app gửi `said`; Sheet "Don hang" ghi "Chờ tiền", đơn chỉ mới mở QR ghi "Mở QR, chưa báo đã chuyển" (vẫn đối chiếu được nếu học viên chuyển mà quên bấm). App tự hủy đơn mở QR quá 1 ngày chưa báo chuyển, và đơn có gói đã mở bằng đường khác (Sheet ghi người hủy "Học viên đổi đơn"). **Đổi `order.gs` thì phải triển khai lại Apps Script** (docs/04); chưa triển khai thì app vẫn chạy, chỉ admin chưa thấy giờ báo chuyển.
 - **Hoàn tiền, phản ánh (vòng chấm 3, 22/12/2026):** đơn hủy đã nhận tiền thì bấm Đã hoàn tiền, đơn giữ số tiền, giờ, tên. Phản ánh học viên gửi nằm ở tab Sheet "Phan anh" (`hoi.gs`), mọi máy quản trị có mật khẩu máy chủ thấy chung. Hai phần này cần Apps Script bản mới (`order.gs`, `hoi.gs`, `mentor.gs`; workflow tự đưa lên khi vào `main`); máy chủ bản cũ thì app quay về cách trước và nói rõ trên màn hình.
@@ -415,7 +416,7 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 - Đăng xuất (23/12/2026, anh báo bấm xong không thấy gì): `auth.js` `go('')` đưa về trang chủ khách `#/` thay vì tải lại trang đang đứng (Hồ sơ chỉ còn thẻ mời đăng nhập), cờ `sessionStorage 'itts-bye'` để `login.js` báo một dòng `UI_TEXT.logoutDone`. Trang quản trị, Cổng Mentor, Quản trị web vẫn về khung đăng nhập của chúng.
 - Tài khoản `demo` chọn kỳ thi đang sở hữu (23/12/2026): khung bắt buộc sau mỗi lần đăng nhập, dòng Đổi trong Hồ sơ; lưu `localStorage 'itts-demo-own'` (mảng kỳ thi, chung cho mọi tab trên máy), Mentor chọn kèm ở `'itts-demo-add'`, dấu phiên `sessionStorage 'itts-demo-tab'` (`hoi` = chưa chọn, `xong`; thiếu dấu này thì phiên demo không còn giá trị), giờ rời trang `itts-demo-out` (quay lại sau hơn 3 giây, tức mở lại tab đã đóng hoặc đi trang khác rồi về, thì phải đăng nhập lại). `itts-login-last` không bao giờ ghi `demo`. Trình duyệt tự động (Playwright) đặt thẳng `itts-login = demo` thì không cần dấu. Muốn xem lại từ đầu: xóa `itts-demo-own` thì lần sau mặc định đủ ba kỳ thi. Chi tiết: docs/02 mục Tài khoản mẫu.
 - Trang quản trị (`window.ITTS_ADMIN`) không tách dữ liệu; cổng Mentor giữ đăng nhập mã riêng.
-- **Kiểm thử tự động**: trình duyệt tự động (`navigator.webdriver`) chưa chọn tài khoản thì mặc định `admin`, để các bộ kiểm cũ, script chụp ảnh Sổ tay và script chụp ảnh, quay clip của web giới thiệu giữ nguyên dữ liệu mẫu. Muốn thử vai khách: `addInitScript(() => sessionStorage.setItem('itts-login', ''))` (smoke-test có sẵn bộ kiểm khách, đăng nhập, admin.html).
+- **Kiểm thử tự động**: trình duyệt tự động (`navigator.webdriver`) chưa chọn tài khoản thì mặc định `admin`, để các bộ kiểm cũ và script chụp ảnh, quay clip của web giới thiệu giữ nguyên dữ liệu mẫu. Muốn thử vai khách: `addInitScript(() => sessionStorage.setItem('itts-login', ''))` (smoke-test có sẵn bộ kiểm khách, đăng nhập, admin.html).
 
 ## 9. Xử lý sự cố: cache, trang trắng
 
@@ -430,14 +431,9 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 | `index.html` trỏ file không tồn tại | Quên commit `dist/` | `smoke-test.js` kiểm tra mục này; build lại và commit `dist/` |
 | Ở artifact không đọc được dữ liệu của Pages | Mỗi nguồn (origin) một `localStorage` | Hành vi đúng, không phải lỗi |
 
-## 10. Video giới thiệu app, Sổ tay hướng dẫn bằng ảnh
+## 10. Video giới thiệu app
 
-**Video đang tạm dừng** theo yêu cầu, thay bằng **Sổ tay hướng dẫn bằng ảnh** (menu Sổ tay hướng dẫn trong app, Hướng dẫn nhân sự › Sổ tay bằng ảnh trong admin, bản in `huong-dan/`). Chi tiết ở [scripts/guidebook/README.md](../scripts/guidebook/README.md).
-
-- Chữ sửa trong admin (Hướng dẫn nhân sự › Sổ tay bằng ảnh › thẻ Sửa nội dung), xuất bản như nội dung khác.
-- **Ảnh không tự cập nhật.** Sau mỗi đợt đổi giao diện: `node scripts/guidebook/build.js` (cần server ở cổng 8765), kiểm dòng "không thấy", chạy smoke test, đẩy cả `huong-dan/` và `src/js/data/guidebook-shots.js`.
-- **Cảnh app trên các trang khách** (`assets/gioi-thieu/vd/*.mp4`, `.webp`) cũng không tự cập nhật: đổi màn học, lộ trình, thi thử, sổ câu sai thì chạy `node scripts/clip-khach.js` (tất cả) hoặc `node scripts/clip-khach.js be-cau` (một cảnh), cần server ở cổng 8765 và ffmpeg; xem lại ảnh chờ rồi đẩy cả `.mp4` lẫn `.webp`. Ảnh tĩnh ở trang Học thử: `node scripts/anh-khach.js` (tất cả) hoặc kèm tên ảnh. Từ 23/12/2026 `anh-khach.js`, `clip-khach.js` ghi lúc chụp vào `assets/gioi-thieu/chup.json`; `dong-bo-test.js` báo khi màn đã sửa mà ảnh, clip còn cũ. Quay xong phải mở ảnh chờ ra xem: kịch bản cũ có thể bấm vào hộp thoại mới.
-- Khi đăng artifact app/admin phải kèm `huong-dan/img/*` (ảnh dùng trong trang sổ tay).
+- **Cảnh app trên các trang khách** (`assets/gioi-thieu/vd/*.mp4`, `.webp`) không tự cập nhật: đổi màn học, lộ trình, thi thử, sổ câu sai thì chạy `node scripts/clip-khach.js` (tất cả) hoặc `node scripts/clip-khach.js be-cau` (một cảnh), cần server ở cổng 8765 và ffmpeg; xem lại ảnh chờ rồi đẩy cả `.mp4` lẫn `.webp`. Ảnh tĩnh ở trang Học thử: `node scripts/anh-khach.js` (tất cả) hoặc kèm tên ảnh. Từ 23/12/2026 `anh-khach.js`, `clip-khach.js` ghi lúc chụp vào `assets/gioi-thieu/chup.json`; `dong-bo-test.js` báo khi màn đã sửa mà ảnh, clip còn cũ. Quay xong phải mở ảnh chờ ra xem: kịch bản cũ có thể bấm vào hộp thoại mới.
 
 Video giới thiệu (từ 22/12/2026): bộ dựng nằm ở repo web, `video/` và `scripts/video/`, tự quay lại cảnh bị đổi mỗi đêm từ `main` của repo này. Cách thêm video, sửa cảnh: `docs/video.md` của repo web. Bộ cũ `scripts/demo-video/` đã bỏ.
 

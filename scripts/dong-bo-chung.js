@@ -44,7 +44,6 @@ const MAN = [
   [/hoi-mentor/, ['../next/man/hoi-mentor', '../next/man/mentor']],
   [/module/, ['../next/man/module', 'js/views/modules.js', 'js/views/modules2.js']],
   [/dang-ky-thi/, ['../next/man/thi', 'js/views/examreg.js']],
-  [/so-tay/, ['js/guidebook.js']],
   [/bai-giao/, ['../next/man/hoc-vien/BaiGiao.tsx', 'js/homework.js']],
   [/^#\/$/, ['../next/man/trang-chu', 'js/views/pages.js', 'js/buddy.js']]
 ];

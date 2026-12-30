@@ -25,7 +25,7 @@ for lan in 1 2 3; do # có người vừa đưa trước thì lấy lại rồi 
   git worktree remove --force "$T/w" 2>/dev/null || true
   git worktree add -q --detach --no-checkout "$T/w" "$c"
   ( cd "$T/w"; git read-tree "$c"; git checkout-index -aq; node scripts/khung.js; git add -f index.html '*/index.html' admin.html mentor.html 404.html dev.html )
-  t=$(git -C "$T/w" write-tree); for f in index.html admin.html mentor.html 404.html thi-thu/index.html huong-dan/index.html; do git cat-file -e "$t:$f" 2>/dev/null || { echo "Chưa dựng được $f"; exit 1; }; done
+  t=$(git -C "$T/w" write-tree); for f in index.html admin.html mentor.html 404.html thi-thu/index.html; do git cat-file -e "$t:$f" 2>/dev/null || { echo "Chưa dựng được $f"; exit 1; }; done
   m=$(git commit-tree "$t" -p "origin/$B" -p "$c" -m "$DAU ${c:0:8}: $(git log -1 --format=%s "$c")")
   [ "${XEM:-}" = 1 ] && { echo "Xem trước: $m"; exit 0; }
   if git push -q origin "$m:refs/heads/$B" 2>"$T/loi"; then echo "Đã đưa ${c:0:8} sang $B"; exit 0; fi

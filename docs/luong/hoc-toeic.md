@@ -120,9 +120,9 @@ Thêm điểm chạm nhanh ở trang soạn: mở video, xem tới chỗ cần h
 | Trang quản trị, trình soạn, khung xem trước | Đủ như cũ |
 
 - **Hàm:** `A.examOff(ex)` (đã tính người đang xem), `A.shownCourses()`; `A.examList()`, `A.findCourse()` đã tự lọc. Không lọc thẳng `A.COURSES`. Màn mới có liệt kê kỳ thi thì đi qua các hàm này.
-- **Những chỗ đang theo công tắc, app:** Trang chủ khách, Tư vấn, Học phí, Học thử, Kiểm tra trình độ, Khóa học, trang khóa, màn học, Lộ trình, Tiến độ, Sổ câu sai, Luyện tập, Thi thử, giỏ hàng, thanh toán, Mua thêm, Hồ sơ, danh hiệu, Hỏi Mentor, Đăng ký thi, hộp chọn khóa của tài khoản demo, tour, Sổ tay (trang `video-toeic`, cả bản in `huong-dan/`), trợ lý bé (hỏi TOEIC thì trả lời app chưa có, `noExam`), link vào thẳng, tiêu đề và mô tả trang (`src/dia-chi.json`, `scripts/trang-tinh.js`).
+- **Những chỗ đang theo công tắc, app:** Trang chủ khách, Tư vấn, Học phí, Học thử, Kiểm tra trình độ, Khóa học, trang khóa, màn học, Lộ trình, Tiến độ, Sổ câu sai, Luyện tập, Thi thử, giỏ hàng, thanh toán, Mua thêm, Hồ sơ, danh hiệu, Hỏi Mentor, Đăng ký thi, hộp chọn khóa của tài khoản demo, tour, trợ lý bé (hỏi TOEIC thì trả lời app chưa có, `noExam`), link vào thẳng, tiêu đề và mô tả trang (`src/dia-chi.json`, `scripts/trang-tinh.js`).
 - **Web:** `examsOff` trong `src/app-data.json`; danh sách chỗ ở repo web `docs/luong/trang-ban-hang.md` › Ẩn, mở lại một kỳ thi.
-- **Máy chụp ảnh** mở app bằng phiên quản trị nên phải đặt `sessionStorage['itts-nhu-hv'] = '1'` để thấy như học viên (`scripts/guidebook/build.js`, các script của web).
+- **Máy chụp ảnh** mở app bằng phiên quản trị nên phải đặt `sessionStorage['itts-nhu-hv'] = '1'` để thấy như học viên (các script của web).
 - **Bài kiểm có vai học viên TOEIC** dùng `.hienThu()` của `scripts/chu-thuong.js` (đặt `window.ITTS_HIEN_THU`) để vẫn kiểm được phần TOEIC trong lúc ẩn. Mở lại thì để nguyên, không phải gỡ.
 - Câu trả lời tư vấn đã lưu trên máy mà chọn TOEIC thì chuyển về VSTEP, mở lại không tự khôi phục (khách chọn lại vài câu).
 - Suất tài trợ câu lạc bộ của khóa đang ẩn không mở được: thu hồi hoặc bật lại kỳ thi.
