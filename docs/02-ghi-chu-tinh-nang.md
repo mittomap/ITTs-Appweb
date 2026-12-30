@@ -771,7 +771,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - Điện thoại và máy tính bảng dọc (dưới 1024px) giữ 100% để chữ không quá nhỏ.
 - Chỉnh trong admin: Cài đặt › Cỡ hiển thị (`A.DISPLAY.uiZoom`, 70 đến 110; 100 = cỡ gốc). Lưu xong, chuyển sang trang khác là thấy cỡ mới.
 - **Màn hình rộng (28/12/2026):** app học viên, trang khách, trang quản trị, Cổng Mentor phóng theo cửa sổ cho đầy; ở app hai lề bằng nhau, bé nổi không đè viền thẻ (cửa sổ dưới 1360px bé nhỏ lại, áp sát mép phải). Tắt ở admin › Cỡ hiển thị › Màn hình rộng (`uiFill`). docs/10 mục 63.
-- **Màu biểu tượng menu (30/12/2026):** mỗi mục một màu ở menu trái, thanh dưới điện thoại, bảng Thêm, các ô ở Trang chủ; 12 ô màu cũng ở trang Cỡ hiển thị (`A.DISPLAY.navMau`, `A.mauMuc`), docs/10 mục 67.
+- **Màu biểu tượng menu (30/12/2026):** mỗi mục một màu ở menu trái, thanh dưới điện thoại, bảng Thêm, các ô ở Trang chủ, mục con VSTEP, APTIS, TOEIC của Luyện tập (hình: `A.kyHinh` ở util.js); 15 ô màu cũng ở trang Cỡ hiển thị (`A.DISPLAY.navMau`, `A.mauMuc`), docs/10 mục 67.
 - Người học phóng to trình duyệt thì chữ to lên như bình thường; thu nhỏ thì app vẫn giữ độ đầy.
 
 ## Bố cục admin mới (15/12/2026, menu thay lại 16/12/2026)
@@ -1935,6 +1935,7 @@ Anh: "hãy fit cho nó padding và kích cỡ nó khớp tỉ lệ 100% của m�
 - **Khung chung** `next/man/tu-van/khung.tsx` (`KhungKetQua`): kết quả tư vấn chia thành thẻ Gợi ý, Tốc độ, Chi tiết (điện thoại thêm Học phí), giá và nút chính luôn thấy. Dùng cho form trong tài khoản (`BoTuVan.tsx`) và kết quả của khách (`khach/KetQuaKhach.tsx`).
 - **Máy tính:** năm câu hỏi bên trái, kết quả bên phải, hai cột cùng nằm trong một màn. Màn thấp (dưới 700px) thì bỏ các câu giải thích phụ.
 - **Điện thoại:** form trong tài khoản hỏi từng câu, câu đã trả lời nằm trên thanh chip để bấm sửa; trả lời đủ thì sang kết quả, giá và nút đứng ở đáy màn hình.
+- **Màn hỏi từng câu của khách** (`khach/HoiLoTrinh.tsx`): cột phải chỉ có thẻ lộ trình hình thành dần. Đã bỏ hẳn khung điện thoại chạy clip, bé kèm lời và dòng chú thích dưới thẻ (anh, 30/12/2026: "hơi tốn hiệu năng"), nên màn này không tải ảnh, clip nào của app. Trang chủ khách vẫn giữ cụm đó.
 - **Bỏ phần chọn Mentor, Giáo viên khỏi Tư vấn.** Còn một câu và nút Xem Mentor và Giáo viên 1-1: khách tới hai thẻ dẫn ở Học phí, người đã đăng nhập mở Mua thêm › Mentor. Giá ở Tư vấn chỉ là giá app. Lớp Cấp tốc (khi bật) vẫn chọn được trong thẻ Tốc độ.
 - **Chữ sửa trong admin:** Trang chọn lộ trình › Chữ (`tabKn`, `tabTd`, `tabGia`, `tabCt`, `danTx`, `danBtn`, `pickLate`), Chữ giao diện (`gfNextQ`).
 - **Kiểm:** `node scripts/mot-khung-test.js` (324 màn, 5 cỡ), smoke-test tự gọi.

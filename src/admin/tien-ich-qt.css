@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 062254ebc1a82ff2 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu ce6498c6c563dc2f */
 *,
 ::before,
 ::after {
@@ -4283,9 +4283,6 @@
 .\[\&_em\]\:not-italic em {
   font-style: normal;
 }
-.\[\&_figcaption\]\:mt-2 figcaption {
-  margin-top: calc(4px * 2);
-}
 .\[\&_figcaption\]\:flex figcaption {
   display: flex;
 }
@@ -4301,17 +4298,11 @@
 .\[\&_figcaption\]\:text-12 figcaption {
   font-size: 12px;
 }
-.\[\&_figcaption\]\:text-13 figcaption {
-  font-size: 13px;
-}
 .\[\&_figcaption\]\:text-\[\#646B79\] figcaption {
   color: #646B79;
 }
 .\[\&_figcaption\]\:text-ink2 figcaption {
   color: var(--ink2);
-}
-.\[\&_figcaption\]\:text-mute figcaption {
-  color: var(--mute);
 }
 .\[\&_footer\]\:justify-end footer {
   justify-content: flex-end;

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 76396afe0f0a9418 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu e4a73d964c962d63 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -584,7 +584,7 @@
           ]
         }
       ),
-      x.mo ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "nav-con", id: "nav-con-" + x.ma, role: "group", "aria-label": x.ten, children: x.con.map((c) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("a", { className: "nav-a nav-kho", href: c.href, "aria-label": c.ngan, "aria-current": c.on ? "page" : "false", style: c.icon ? { "--mi": c.mau } : void 0, children: [
+      x.mo ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "nav-con", id: "nav-con-" + x.ma, role: "group", "aria-label": x.ten, children: x.con.map((c) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("a", { className: "nav-a nav-kho", href: c.href, "aria-label": c.ngan, "aria-current": c.on ? "page" : "false", style: c.mau ? { "--mi": c.mau } : void 0, children: [
         c.icon ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { ve: c.icon, s: 17 }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: c.ten })
       ] }, c.href)) }) : null
@@ -4944,13 +4944,7 @@
             /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("a", { href: "#/khoa-hoc", children: U("gxSkipFee", "Xem học phí") })
           ] }) : null
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("aside", { className: "gx-pcol sticky top-[var(--dinh,84px)] max-900:hidden", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(LoTrinhDan, { X: X2 }),
-          X2.testing ? null : /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("figure", { className: "gx-pclip mx-0 mt-4 mb-0 max-900:hidden [&_figcaption]:text-13 [&_figcaption]:text-mute [&_figcaption]:mt-2", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(SanKhau, { c: "lo-trinh", co: 64 }),
-            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("figcaption", { children: U("gxTvCap", "Trả lời xong, lộ trình của bạn nằm trong app như thế này.") })
-          ] })
-        ] })
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("aside", { className: "gx-pcol sticky top-[var(--dinh,84px)] max-900:hidden", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(LoTrinhDan, { X: X2 }) })
       ] })
     ] });
   }
