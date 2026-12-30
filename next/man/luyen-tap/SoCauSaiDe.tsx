@@ -476,7 +476,6 @@ function SoCauSaiDe({ b }: { b: So }) {
   return (
     <div className="stack ws-page">
       <DauTrang
-        mood="think"
         tren={B.ten}
         ten="Sổ câu sai"
         phu={`Câu sai khi ${B.phu}, kèm đáp án và giải thích. Làm lại đúng thì câu đó chuyển sang Đã xong.`}

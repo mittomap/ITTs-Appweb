@@ -50,7 +50,6 @@ function SoCauSai({ cid }: { cid: string }) {
     <div className="stack ws-page">
       <DauTrang
         tour="ws-head"
-        mood="think"
         tren={A.courseName(A.findCourse(cid))}
         ten="Sổ câu sai"
         phu="Đây là những câu bạn đã làm sai trong các bài học, kèm đáp án và giải thích. Khi bạn làm lại đúng, câu đó sẽ chuyển sang Đã xong."

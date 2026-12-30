@@ -224,7 +224,6 @@ function LoTrinh() {
           <HoiKetQuaThi />
         ) : (
           <DauTrang
-            dau={null}
             ten="Lộ trình đến ngày thi"
             phu={
               days === 0

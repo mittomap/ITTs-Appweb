@@ -2163,25 +2163,25 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 @media (max-width:560px){.pr-top .mhw-i{flex-direction:row;align-items:center}.pr-top .mhw-i .btn{width:auto}.pr-top .daily{flex-wrap:nowrap;align-items:center}.pr-top .daily p{display:none}.pr-top .daily .btn{width:auto}.pr-top .daily .cam,.pr-top .daily>svg{width:36px;height:36px}}
 /* Khối đầu trang dùng chung (A.pageHead, docs/10 mục 7): gọn, 1 tiêu đề + tối đa 1 dòng mô tả. Smoke test giữ chiều cao: máy tính ≤ 110px, điện thoại ≤ 160px */
 .ph{display:flex;align-items:center;gap:14px;padding:14px 20px;flex-wrap:wrap}
-.ph>.mascot,.ph>.vong-pt{flex:none;width:52px;height:52px}
+.ph>.vong-pt{flex:none;width:52px;height:52px}
 .ph>.vong-pt>span{width:42px!important;height:42px!important;font-size:13px}
 .ph-tx{flex:1 1 320px;min-width:0}
 .ph-tx .eyebrow{margin-bottom:2px}
 .ph-t{font-size:clamp(20px,calc(2.2vw * var(--vf, 1)),24px);margin:0;line-height:1.25}
 .ph-sub{color:var(--mute);margin:3px 0 0;font-size:14.5px;line-height:1.45;max-width:110ch}
 .ph-aside{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
-@media (max-width:640px){.ph{padding:12px 14px;gap:10px 12px;align-items:flex-start}.ph>.mascot{display:none}.ph>.vong-pt{width:40px;height:40px}.ph>.vong-pt>span{width:32px!important;height:32px!important;font-size:12px}.ph-tx{flex-basis:0}.ph-sub{font-size:14px}.ph-aside{flex:1 1 100%;margin-left:0}.ph-aside>.btn{flex:1 1 auto;justify-content:center}}
+@media (max-width:640px){.ph{padding:12px 14px;gap:10px 12px;align-items:flex-start}.ph>.vong-pt{width:40px;height:40px}.ph>.vong-pt>span{width:32px!important;height:32px!important;font-size:12px}.ph-tx{flex-basis:0}.ph-sub{font-size:14px}.ph-aside{flex:1 1 100%;margin-left:0}.ph-aside>.btn{flex:1 1 auto;justify-content:center}}
 /* Đợt thu gọn 16/12 (docs/10 mục 7): các khối đầu trang riêng (trang chủ, trang một khóa, danh hiệu, Hỏi Mentor) bớt đệm và bớt chiều cao */
 .course-hero{padding:18px 24px;gap:18px}
 .course-hero h2{margin-top:8px}
 .hero.tt-hero{padding:18px 24px}
-.mq-head .v-head{gap:14px}.mq-head .v-head>.mascot{width:52px;height:52px}.mq-head .v-head h2{font-size:clamp(20px,calc(2.2vw * var(--vf, 1)),24px)!important;margin:0}.mq-head .v-head p{margin-top:3px}
+.mq-head .v-head{gap:14px}.mq-head .v-head h2{font-size:clamp(20px,calc(2.2vw * var(--vf, 1)),24px)!important;margin:0}.mq-head .v-head p{margin-top:3px}
 @media (max-width:640px){
   .course-hero{padding:14px 16px;gap:10px}.course-hero h2{font-size:22px}.course-hero p{font-size:14.5px}
   .hero.bd-hero{padding:16px;gap:12px}.bd-hero h2{font-size:22px}.bd-hero p{margin-top:4px;font-size:14.5px}
   .bd-hero .acts{margin-top:12px;flex-wrap:nowrap;gap:8px}.bd-hero .acts>.btn{flex:1 1 0;padding-left:10px;padding-right:10px;white-space:nowrap}
   .hero.bd-hero .bd-stage-top .mascot{width:52px;height:52px}.bd-stage{gap:6px}.bd-row-stage .bd-chip{flex-direction:row;gap:6px;padding:4px 6px}.bd-row-stage .bd-chip small{display:none}.bd-row-stage .bd-chip .mascot{width:26px;height:26px}
-  .mq-head .v-head{gap:12px;align-items:flex-start}.mq-head .v-head>.mascot{width:40px;height:40px}
+  .mq-head .v-head{gap:12px;align-items:flex-start}
 }
 /* Trang Tiến độ (sắp lại 16/12/2026): Tổng quan → Cần luyện thêm → Thói quen → Lịch sử; khối đôi cạnh nhau trên máy tính */
 .pg-sec>.sec-h{flex-wrap:wrap;gap:8px 12px}
@@ -3265,7 +3265,6 @@ th .r-sai,th .r-dung{color:inherit;font-weight:inherit}
 }
 /* Khối đầu trang nhỏ (A.pageHead), trang trống, thẻ mua: cùng nền màu bé, cùng nút đặc với A.hz */
 .ph{background:color-mix(in srgb,var(--ac) 11%,var(--card));border-color:transparent;box-shadow:none;border-radius:22px;padding:16px 24px}
-.ph>.mascot{width:68px;height:68px}
 .ph-t{font-size:clamp(22px,calc(2.4vw * var(--vf,1)),28px);letter-spacing:-.01em}.ph-sub{color:var(--ink2)}
 .course-hero,.mq-head{background:color-mix(in srgb,var(--ac) 11%,var(--card));border-color:transparent;box-shadow:none}
 .ph-aside>.btn.b-r,.course-hero .acts>.btn.b-r,.card.empty .btn.b-r{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--acD)}

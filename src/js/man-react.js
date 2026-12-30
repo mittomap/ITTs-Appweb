@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 47c419ac3b242bac */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 4d213c7e329cad03 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -401,7 +401,6 @@
     return m ? kieu2({ "--mi": m }) : void 0;
   };
   function DauTrang({
-    mood = "happy",
     dau,
     tren,
     ten,
@@ -411,7 +410,7 @@
     tour
   }) {
     return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "card ph" + (cls ? " " + cls : ""), "data-tour-at": tour, children: [
-      dau !== void 0 ? dau : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Be, { mood, s: 52 }),
+      dau,
       /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "ph-tx", children: [
         tren ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "eyebrow", children: tren }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { className: "ph-t", children: ten }),
@@ -1095,7 +1094,6 @@
         days != null && days < 0 ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(HoiKetQuaThi, {}) : /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
           DauTrang,
           {
-            dau: null,
             ten: "Lộ trình đến ngày thi",
             phu: days === 0 ? "Hôm nay là ngày thi, chúc bạn thi thật tốt! Nếu còn thi tiếp, bạn đặt ngày thi mới nhé." : "Bạn chọn ngày thi, app sẽ chia sẵn việc cần làm mỗi ngày. Nếu bạn lỡ một hôm, việc hôm đó được dời sang hôm sau."
           }
