@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { A, type ChuTu } from '../nen/app';
-import { AnhKho, Be, DauTrang, Icon, kieu, TocDoDoc } from '../nen/chung';
+import { AnhKho, Be, Icon, kieu, TocDoDoc, TenTrangKhach } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
 
@@ -58,16 +58,7 @@ function SoTayTu() {
   };
   return (
     <>
-      <DauTrang
-        dau={
-          <div className="vong-pt" style={kieu({ '--p': pct })}>
-            <span>{pct + '%'}</span>
-          </div>
-        }
-        tren="Từ vựng của bạn"
-        ten={`${k}/${het.length} từ đã thuộc`}
-        phu="Đây là từ trong các bài học và từ bạn thêm từ Bộ sưu tập từ vựng. Bạn bấm loa để nghe và đánh dấu từ đã thuộc để ôn phần còn lại."
-      />
+      <TenTrangKhach ten="Sổ tay từ vựng" ve={['#/module/tu-vung', 'Bộ sưu tập từ vựng']} />
       <div className="v-mode flex">
         <div className="sh-seg v-seg" role="tablist" aria-label="Cách xem">
           {[
@@ -189,7 +180,7 @@ function DanhSach({ L, khoa, danhDau }: { L: ChuTu[]; khoa: string; danhDau: Dan
         {P.rows.map((v) => (
           <div key={v.w} className={'v-row flex items-center gap-3.5 px-4.5 py-3 [border-bottom:1px_solid_var(--line)] last:[border-bottom:0] max-640:px-3.5 max-640:py-3 max-640:gap-2.5' + (T[v.w] ? ' known' : '')}>
             <button className="v-say" data-say={v.w} aria-label={'Nghe ' + v.w} onClick={() => A.tts.play(v.w)}>
-              <Icon ve="ear" s={18} />
+              <Icon ve="headphones" s={18} />
             </button>
             <div className="v-tx flex-1 flex flex-col min-w-0 [&_span]:text-14 [&_span]:text-ink2">
               <b>{v.w}</b>
@@ -272,7 +263,7 @@ function TheLat({
         </button>
         <span className="muted">{`${so + 1}/${L.length}`}</span>
         <button className="btn b-o" data-say={v.w} onClick={() => A.tts.play(v.w)}>
-          <Icon ve="ear" s={16} />
+          <Icon ve="headphones" s={16} />
           {' Nghe'}
         </button>
         <TocDoDoc />

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { A } from '../nen/app';
-import { CuoiBai, DauTrang, Icon, KetQuaCau, kieu, TocDoDoc } from '../nen/chung';
+import { CuoiBai, Icon, KetQuaCau, kieu, TocDoDoc, TenTrangKhach } from '../nen/chung';
 import { dangKy, di, tinhNgayHoc, useChan, useDuLieu } from '../nen/man';
 
 /* Nhìn tranh gõ từ vựng: danh sách bài, rồi 8 hình mỗi bài. Bài: A.PIC_SETS; điểm cao nhất: store.picBest */
@@ -15,11 +15,7 @@ function DanhSach() {
   useDuLieu();
   return (
     <div className="stack">
-      <DauTrang
-        tren="Module · Nhìn tranh gõ từ vựng"
-        ten="Nhìn hình, gõ đúng từ tiếng Anh"
-        phu="Mỗi bài có 8 từ cùng chủ đề, bạn gõ xong thì bấm Enter. Nếu chưa nhớ ra, bạn bấm Gợi ý để mở từng chữ cái."
-      />
+      <TenTrangKhach ten={A.MODULES.pic.name} />
       <div className="luoi g-other">
         {A.PIC_SETS.map((s, i) => {
           const b = diem()[s.id];
@@ -204,7 +200,7 @@ function LamBai({ so }: { so: number }) {
                 {' Gợi ý'}
               </button>
               <button className="btn b-o" data-act="say" onClick={() => A.tts.play(dap, null)}>
-                <Icon ve="ear" s={16} />
+                <Icon ve="headphones" s={16} />
                 {' Nghe'}
               </button>
               <TocDoDoc />

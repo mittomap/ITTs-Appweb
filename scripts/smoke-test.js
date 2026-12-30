@@ -27,7 +27,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
       if (vp.width > 1000) check(!skew.length, `${vp.width}px ${r}: nút đáy thẻ cùng hàng thẳng nhau${skew.length ? ': ' + skew.join(' ; ') : ''}`);
       /* Khối đầu trang gọn (docs/10 mục 7): trang dùng A.pageHead (.ph) thì khối này không cao quá 110px trên máy tính, 160px trên điện thoại,
          và những trang chính dưới đây phải dùng nó (không tự làm khối đầu trang kiểu riêng, to, có nhãn lặp tên trang) */
-      const PH_PAGES = [/* Luyện tập không có khối đầu trang (anh 30/12/2026) */ '#/thi-thu', '#/module', '#/dang-ky-thi', '#/ho-so/dang-ky-thi'];
+      const PH_PAGES = [/* Luyện tập, Module khác và các trang con không có khối đầu trang (anh 30/12/2026) */ '#/thi-thu', '#/dang-ky-thi', '#/ho-so/dang-ky-thi'];
       const ph = await p.evaluate(() => [...document.querySelectorAll('#app .ph')].filter((e) => e.getClientRects().length).map((e) => Math.round(e.getBoundingClientRect().height)));
       const phMax = vp.width > 1000 ? 110 : 160; /* điện thoại: có nút chính thì nút xuống hàng riêng */
       if (PH_PAGES.includes(r)) { const hz = await p.locator('#view > * .hz:visible, #view > .hz:visible, #view .hz-c:visible').count(); check(ph.length + (ph.length ? 0 : hz) === 1, `${vp.width}px ${r}: có đúng 1 khối đầu trang dùng chung (.ph hoặc khối mở đầu .hz), có ${ph.length} .ph, ${hz} .hz`); };
@@ -631,7 +631,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
       await p.click('[data-gf="goal"][aria-checked="true"]'); await p.waitForTimeout(300); check(!!(await p.$('.gx-res')), `${vp.width}px khách: sửa câu 2 khi đã trả lời đủ thì về thẳng kết quả (vòng chấm 2)`);
       await p.locator('.gx-pick[data-gxstep="exam"]:visible, .gx-steps button[data-gxstep="exam"]:visible').first().click(); await p.waitForTimeout(300); check(!!(await p.$('[data-gf="exam"]')), `${vp.width}px khách: bấm thẻ đã chọn (kỳ thi) về đúng câu đó`);
       await p.click('[data-gf="exam"][data-gv="VSTEP"]'); await p.waitForTimeout(550) /* dưới 0,4 giây ở cùng chỗ là bấm đúp, app bỏ qua (util.js) */; if (!(await p.$('[data-gf="goal"][data-gv="B1"]'))) { await p.locator('.gx-steps button[data-gxstep="goal"]:visible, .gx-pick[data-gxstep="goal"]:visible').first().click(); await p.waitForTimeout(300); } await p.click('[data-gf="goal"][data-gv="B1"]'); await p.waitForTimeout(300);
-      check(await p.evaluate(() => { const L = [...document.querySelectorAll('.gx-pv .gx-legs b')].map((x) => x.textContent); return (L.length || innerWidth < 901 /* điện thoại: đang hỏi thì không vẽ khối xem trước, để vừa một khung hình */) && !L.some((t) => /B1\s*→\s*B2/.test(t)); }), `${vp.width}px khách: đầu ra VSTEP B1 không hiện chặng B1 → B2`);
+      check(await p.evaluate(() => { const L = [...document.querySelectorAll('.lt-the .lt-c b')].map((x) => x.textContent); return (L.length || innerWidth < 901 /* điện thoại: đang hỏi thì không vẽ khối xem trước, để vừa một khung hình */) && !L.some((t) => /B1\s*→\s*B2/.test(t)); }), `${vp.width}px khách: đầu ra VSTEP B1 không hiện chặng B1 → B2`);
       await p.locator('.gx-pick[data-gxstep="exam"]:visible, .gx-steps button[data-gxstep="exam"]:visible').first().click(); await p.waitForTimeout(300); await p.click('[data-gf="exam"][data-gv="APTIS"]'); await p.waitForTimeout(300); /* trả lại APTIS cho các bước sau */
     } else check(false, `${vp.width}px khách: chưa tới màn kết quả để thử quay lại`);
     await p.close(); }
