@@ -86,7 +86,7 @@ const Q = require('../src/js/qt.js');
       if (await p.locator('.rl-tabs [data-rltab=q]').isVisible()) await p.click('.rl-tabs [data-rltab=q]'); /* điện thoại mở ở thẻ Bài đọc */
       await p.waitForSelector('select[data-qin=lm]'); for (const [i, v] of [[0, '0'], [1, '1'], [2, '3']]) await p.locator('select[data-qin=lm]').nth(i).selectOption(v);
       await p.click('[data-pchk="0"]'); ok(await p.locator('.fb.some').count() === 1 && /2\/3 ý/.test(await p.innerText('.fb.some')), N + 'câu đúng một phần báo 2/3 ý');
-      await p.click('[data-q="1:0"]'); await p.click('[data-act=submit]'); const t = await p.innerText('.rl-score'); ok(/3\/4 ý/.test(t) && /7[.,]5/.test(t), N + 'điểm = ý đúng / tổng ý', t);
+      await p.waitForTimeout(900); /* điện thoại đang cuộn mượt tới lời giải, bấm ngay lúc đó là trượt */ await p.click('[data-q="1:0"]'); await p.click('[data-act=submit]'); const t = await p.innerText('.rl-score'); ok(/3\/4 ý/.test(t) && /7[.,]5/.test(t), N + 'điểm = ý đúng / tổng ý', t);
       await shot(p, 'luyen-tap-' + w);
       await p.evaluate(() => { location.hash = App.url.practiceWrong(); }); await p.waitForSelector('.ws-page'); await p.locator('.ws-page button', { hasText: /^\s*Đề thử\s*$/ }).first().click(); /* nhiều câu sai thì sổ chia trang: lọc đúng đề thử */
       const cd = p.locator('.ws-card', { hasText: 'Đề thử · ' }).first(); ok(/Đúng 2\/3 ý/.test(await cd.innerText()), N + 'sổ câu sai ghi Đúng 2/3 ý');
