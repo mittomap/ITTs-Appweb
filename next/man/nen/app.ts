@@ -278,6 +278,9 @@ export type DuLieu = {
 export type Viec = { key: string; kind: string; ic: string; title: string; mins: number; href: string; note?: string; manual?: boolean };
 export type NhapLoTrinh = { mins?: number; wd?: number[]; examDate?: string; goi?: 1; [target: `target:${string}`]: string };
 export type NgayHoc = { d: Date; rest: boolean; phut: number; L: Viec[] };
+/* ma: mã chặng, hoặc de (luyện đề), thi (thi thử), on (ôn tập). tu: số thứ tự của ngày đầu khúc */
+export type KhucLoTrinh = { ma: string; chang: string; tu: number; xong: boolean; ngay: NgayHoc[] };
+export type DuongLoTrinh = { qua: Date[]; khuc: KhucLoTrinh[] };
 export type TongQuanLoTrinh = {
   T: Viec[];
   exam: Date;
@@ -305,6 +308,7 @@ export type TongQuanLoTrinh = {
   ph: { ten: string; dai: number; ngay: string; note: string }[];
   nghiNay: boolean;
   ngay: NgayHoc[];
+  duong: DuongLoTrinh;
   truoc: { d: Date; t: Viec | null } | null;
 };
 export type TienTri = {
