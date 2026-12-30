@@ -363,7 +363,7 @@ function TienDo() {
               <button className="card kpi kpi-btn" data-streak="">
                 <small>
                   {'Chuỗi ngày học '}
-                  <span className="inline-flex [vertical-align:-2px]" style={{ color: 'var(--org)' }}>
+                  <span className="inline-flex [vertical-align:-2px]" style={{ color: 'var(--red)' }}>
                     <Icon ve="flame" s={14} />
                   </span>
                 </small>
