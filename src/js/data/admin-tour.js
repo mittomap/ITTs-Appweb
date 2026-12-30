@@ -277,7 +277,6 @@
     'dash-todo': { name: 'Tổng quan: Đang chờ xử lý' },
     'dash-stats': { name: 'Tổng quan: các ô số liệu' },
     'dash-draft': { name: 'Tổng quan: Thay đổi chưa xuất bản' },
-    'dash-quick': { name: 'Tổng quan: Đi nhanh tới' },
     'ed-form': { name: 'Trang sửa: vùng các ô nhập' },
     'ed-status': { name: 'Trang sửa: nhãn trạng thái (gốc, nháp, đã xuất bản)' },
     'st-tabs': { name: 'Trình soạn: 3 khu Khóa học, Luyện tập, Thi thử' },
