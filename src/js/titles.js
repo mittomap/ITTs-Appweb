@@ -117,7 +117,7 @@
   /* Ảnh chia sẻ 1080×1080: vẽ bằng canvas, chia sẻ qua bảng chia sẻ của máy (điện thoại), không được thì tải ảnh về */
   async function shareImg(t) {
     const W = 1080, cv = document.createElement('canvas'); cv.width = cv.height = W;
-    const g = cv.getContext('2d'), F = (w, s) => `${w} ${s}px Lexend, system-ui, sans-serif`;
+    const g = cv.getContext('2d'), F = (w, s) => `${w} ${s}px Plus Jakarta Sans, system-ui, sans-serif`;
     const grd = g.createLinearGradient(0, 0, 0, W); grd.addColorStop(0, t.color || '#FFE08A'); grd.addColorStop(1, '#FFFFFF');
     g.fillStyle = grd; g.fillRect(0, 0, W, W);
     for (let k = 0; k < 40; k++) { g.fillStyle = ['#E11D2A', '#1E9E57', '#F5B301', '#1D4ED8'][k % 4]; g.save(); g.translate((k * 137) % W, (k * 89) % 380 + 20); g.rotate(k); g.fillRect(-7, -11, 14, 22); g.restore(); }

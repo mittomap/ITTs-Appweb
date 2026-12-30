@@ -716,3 +716,12 @@ Nút trong dải báo dùng đúng `.btn.btn-sm` kèm kiểu màu có thật (`b
 - Đáp án đúng không được nổi lên vì dài. Soạn câu mới thì ít nhất một lựa chọn sai dài bằng hoặc hơn đáp án đúng, thêm chi tiết cụ thể, không thêm chữ rỗng.
 - Lựa chọn sai viết dài ra vẫn phải sai rõ theo bài đọc, bài nghe, và không trùng ý với đáp án.
 - "Dài hơn hẳn" tính là dài hơn lựa chọn dài thứ nhì từ 20% và từ 5 ký tự. Câu trả lời một, hai từ ở trình độ A1 thì không ép.
+
+## 66. Phông chữ: Plus Jakarta Sans (30/12/2026, Team academic: "dùng phông chữ Plus Jakarta Sans cho toàn bộ app")
+
+- App, admin, Cổng Mentor, Sổ tay in, hợp đồng in, tài liệu PDF của bài TOEIC dùng một phông. Không ghi tên phông ở từng khối: mọi thứ kế thừa từ `body` trong `src/css/app.css`. Phông tải ở ba chỗ, đổi thì đổi cả ba: `scripts/khung.js` (bản tĩnh), `next/thanh-phan/goi.tsx` (bản Next), `scripts/guidebook/template.html` (Sổ tay in).
+- Phông này có dấu cách rất hẹp (.17em, phông cũ .28em) nên `*` trong `app.css` nới `word-spacing:.07em`. Không gỡ, chữ tiếng Việt sẽ dính nhau.
+- Chỉ tải nét 400, 500, 700, 800. Chỗ ghi 600 trình duyệt tự lấy nét 700, cố ý: nét 600 của phông này mảnh hơn phông cũ khoảng 20%, tiêu đề và nút nhìn chìm. Không thêm 600 vào link tải phông.
+- Phông không có ký hiệu phiên âm (ɪ, ʃ, ˈ...), máy tự lấy phông của máy cho phần này, như phông cũ.
+- `scripts/lop-chung-test.js` báo lỗi nếu tên phông cũ quay lại, link tải phông có nét 600, hoặc mất phần nới dấu cách.
+- Video bé giảng bài TOEIC trong `assets/toeic/be-*.mp4` quay trước ngày này nên chữ trên bảng còn phông cũ; dựng lại bằng `scripts/be-giang/dung.js` thì ra phông mới.

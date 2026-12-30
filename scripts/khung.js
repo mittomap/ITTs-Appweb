@@ -26,8 +26,8 @@ const dev = (V) => `<!DOCTYPE html>
 <meta name="claude:search" content="Web app học tiếng Anh The Tutors với các khóa VSTEP và APTIS. Người học chọn khóa, đi từng trang bài học có một tương tác mỗi trang, làm bài tập kiểu trò chơi với combo, chuỗi ngày học và linh vật quả cam, luyện đề 4 kỹ năng có đồng hồ. Giao diện trắng đỏ, có danh sách bài mở khóa khi đạt 90%.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="src/css/app.css?v=${V}">
 <link rel="stylesheet" href="src/css/tien-ich.css?v=${V}">
 </head>
@@ -51,7 +51,7 @@ const admin = (V) => { const [co, giu, ...L] = THU_TU.quanTri; return `<!DOCTYPE
 <link rel="icon" type="image/png" href="assets/favicon.png?v=${V}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="dist/app-${V}.css?v=${V}">
 <link rel="stylesheet" href="src/admin/admin.css?v=${V}">
 <link rel="stylesheet" href="src/admin/studio.css?v=${V}">

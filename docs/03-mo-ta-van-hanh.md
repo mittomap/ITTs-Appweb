@@ -508,6 +508,6 @@ Cùng bộ máy với tour học viên (mục 11): cùng quy tắc tự chạy l
 - **Lần đầu** (chưa có `titles`, kể cả dữ liệu mẫu): ghi nhận lặng lẽ những cái đã đủ, đeo cái cuối cùng, không bật chúc mừng.
 - **Đổi mã `id`** của một danh hiệu làm học viên mất ngày nhận (vẫn tự đạt lại nếu đủ điều kiện, và sẽ được chúc mừng lại).
 - **Gợi ý trên thẻ khóa:** khóa đã sở hữu, đã học từ `RULES.titleHint`% số bài (mặc định 80) thì hiện "Còn n bài nữa là nhận danh hiệu ...", chọn danh hiệu theo khóa gần nhất chưa nhận.
-- **Chia sẻ ảnh:** vẽ ảnh 1080×1080 bằng canvas (font Lexend của trang), điện thoại có bảng chia sẻ thì chia sẻ file, máy tính thì tải ảnh `danh-hieu-<mã>.png`.
+- **Chia sẻ ảnh:** vẽ ảnh 1080×1080 bằng canvas (font Plus Jakarta Sans của trang), điện thoại có bảng chia sẻ thì chia sẻ file, máy tính thì tải ảnh `danh-hieu-<mã>.png`.
 - **Sửa trên app:** bật Sửa trực tiếp, ở trang Danh hiệu bấm **Sửa trang này** (mở admin `#/danh-hieu-suu-tam`); khi bật Sửa trực tiếp, thẻ danh hiệu chưa đạt cũng bấm được để xem trước màn nhận danh hiệu.
 - **Tour:** trang `titles` (2 bước, `titles-wear`, `titles-grid`); smoke test kiểm chỗ chỉ ở `#/ho-so/danh-hieu`.

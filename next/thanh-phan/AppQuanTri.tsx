@@ -8,7 +8,7 @@ export function AppQuanTri({ mentor }: { mentor?: boolean }) {
     <>
       <DauTrang />
       <Ma js="document.body.className='qtr'" />
-      <div id="admin" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: `<p style="margin:40vh 0 0;text-align:center;font:600 17px/1.5 Lexend,system-ui,sans-serif;color:#5B6472" role="status">Đang mở ${mentor ? 'Cổng Mentor' : 'trang quản trị'}…</p>` }} />
+      <div id="admin" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: `<p style="margin:40vh 0 0;text-align:center;font:600 17px/1.5 Plus Jakarta Sans,system-ui,sans-serif;color:#5B6472" role="status">Đang mở ${mentor ? 'Cổng Mentor' : 'trang quản trị'}…</p>` }} />
       <noscript>Cần bật JavaScript để dùng trang quản trị.</noscript>
       <Font />
       <Goi ten={mentor ? 'co-mentor' : 'co-qt'} />
