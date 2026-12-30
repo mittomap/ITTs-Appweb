@@ -1,5 +1,5 @@
 import { Html } from '../nen/html';
-import { pwBox, qtrBusy } from './chung';
+import { qtrBusy, theLai } from './chung';
 import { form } from './form';
 import { search } from './trang';
 import { A, chuoi, css, O, OVan, rong, qua } from './nen';
@@ -8,27 +8,7 @@ import { A, chuoi, css, O, OVan, rong, qua } from './nen';
 const Bai = qua('baiQt');
 
 export function gate() {
-  if (!Bai.PORTAL && (!Bai.key() || Bai.X.err === 'key'))
-    return (
-      <section className="qtr-card" style={css('max-width:560px')}>
-        <h2>Nhập mật khẩu máy chủ để xem bài nộp</h2>
-        <p className="qtr-mute">
-          <Html h={Bai.U().keyHint} />
-        </p>
-        <form data-hwaform="key" className="qtr-ra">
-          <label className="vh" htmlFor="hwa-key">
-            Mật khẩu máy chủ
-          </label>
-          {pwBox(<O id="hwa-key" className="qtr-in" type="password" autoComplete="off" placeholder="Mật khẩu máy chủ" />, 'max-width:280px')}
-          <button className="qtr-btn pri">Mở</button>
-        </form>
-        {Bai.X.err === 'key' ? (
-          <p className="mq-err" role="alert">
-            Mật khẩu chưa đúng.
-          </p>
-        ) : null}
-      </section>
-    );
+  if (!Bai.PORTAL && (!Bai.key() || Bai.X.err === 'key')) return theLai('bài nộp', Bai.X.err === 'key');
   if (Bai.X.list) return null;
   Bai.load();
   return Bai.X.err ? (

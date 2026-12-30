@@ -1,7 +1,7 @@
 import { khoXuat } from './kho';
 import { Fragment } from 'react';
 import { Html } from '../nen/html';
-import { crumbHtml, descHtml, keyAsk, keyForm, qtrBusy } from './chung';
+import { crumbHtml, descHtml, lyDoLai, nutLai, qtrBusy } from './chung';
 import { nav } from './khung';
 import { quick, table } from './o-nhap';
 import { A, Chon, chuoi, css, Muc, O, Qt, rong } from './nen';
@@ -459,15 +459,9 @@ export function todoCard() {
             {A.icon && A.icon.info ? <Html h={A.icon.info(18)} /> : null}
           </span>
           <p>
-            {O.bad ? (
-              <>
-                <b>Mật khẩu máy chủ chưa đúng, bạn nhập lại nhé.</b>{' '}
-              </>
-            ) : null}
-            {'Nhập mật khẩu máy chủ để máy này thấy đơn chuyển khoản, phản ánh, bài nộp và câu hỏi Mentor. '}
-            {keyAsk()}
+            {lyDoLai(O.bad)} Đăng nhập lại bằng mật khẩu máy chủ để thấy đơn chuyển khoản, phản ánh, bài nộp và câu hỏi Mentor.
           </p>
-          {keyForm()}
+          {nutLai()}
         </div>
       ) : null}
     </section>
@@ -718,7 +712,7 @@ export function xbKhoi(n?: any, co?: boolean) {
       ) : (
         <p>Học viên thấy nội dung mới sau khoảng một phút, khi mở hoặc tải lại app.</p>
       )}
-      {Qt.XB.err === 'key' ? keyForm() : null}
+      {Qt.XB.err === 'key' ? nutLai() : null}
       {co ? khoXuat() : null}
       {n || (Qt.XB.err && Qt.XB.err !== 'key') ? (
         <div className="qtr-row">
@@ -963,15 +957,9 @@ export function rpNote() {
           <Html h={A.icon.info(18)} />
         </span>
         <p>
-          {S.bad ? (
-            <>
-              <b>Mật khẩu máy chủ chưa đúng, bạn nhập lại nhé.</b>{' '}
-            </>
-          ) : null}
-          {'Danh sách bên dưới mới chỉ có phản ánh trên máy này. Nhập mật khẩu máy chủ để thấy phản ánh học viên gửi từ máy của họ. '}
-          {keyAsk()}
+          Danh sách bên dưới mới chỉ có phản ánh trên máy này. {lyDoLai(S.bad)} Đăng nhập lại bằng mật khẩu máy chủ để thấy phản ánh gửi từ máy học viên.
         </p>
-        {keyForm()}
+        {nutLai()}
       </div>
     );
   if (!Qt.rpApi() || !Qt.RP.err) return Qt.RP.busy ? qtrBusy('Đang tải phản ánh…') : null;
@@ -1631,8 +1619,10 @@ export function search() {
           <p className="qtr-mute">
             {A.ordAdmin && A.ordAdmin.state().need && !Qt.PORTAL ? (
               <>
-                {'Chưa tìm trong đơn chuyển khoản vì máy này chưa nhập mật khẩu máy chủ. '}
-                <a href={Qt.secHref('orders')}>Nhập mật khẩu</a>
+                {'Chưa tìm trong đơn chuyển khoản, bạn đang vào bằng mật khẩu dùng chung. '}
+                <button type="button" className="qtr-btn ghost sm" data-a="admlai">
+                  Đăng nhập lại
+                </button>
                 <br />
               </>
             ) : null}

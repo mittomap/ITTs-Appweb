@@ -15,8 +15,8 @@
     return fetch(u, { method: 'POST', body }).then((r) => r.json()).catch(() => ({ ok: false, error: 'net' }));
   };
   const load = (force) => { if (!key() || X.busy || (!force && Date.now() - X.at < 20000)) return Promise.resolve();
-    X.busy = true; return send('list').then((r) => { X.busy = false; X.at = Date.now(); if (r.ok) { X.list = r.list; X.err = ''; } else X.err = r.error || 'net'; redraw(); if (r.ok && U() && U().navRedraw) { U().navRedraw(); } if (U() && U().route() === 'dash' && (document.activeElement || {}).id !== 'oda-key') U().rerender(); }); };
-  const errText = (e) => (e === 'key' ? 'Mật khẩu máy chủ chưa đúng.' : e === 'noapi' ? 'Chưa có địa chỉ máy chủ (mục Hỏi Mentor › Máy chủ). Đơn chuyển khoản cần máy chủ để nhận đơn.' : e === 'action' ? 'Máy chủ chưa có phần đơn chuyển khoản. Thử lại sau ít phút.' : e === 'bad' ? 'Máy chủ không nhận thao tác này. Bấm Tải lại rồi xem lại đơn.' : e === 'paid' ? 'Đơn đã nhận tiền thì không hủy được. Bấm Bỏ xác nhận trước nếu nhập nhầm.' : 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi bấm Thử lại.');
+    X.busy = true; return send('list').then((r) => { X.busy = false; X.at = Date.now(); if (r.ok) { X.list = r.list; X.err = ''; } else X.err = r.error || 'net'; redraw(); if (r.ok && U() && U().navRedraw) { U().navRedraw(); } if (U() && U().route() === 'dash') U().rerender(); }); };
+  const errText = (e) => (e === 'key' ? 'Bạn đang vào bằng mật khẩu dùng chung, hoặc mật khẩu máy chủ đã đổi. Bạn đăng xuất rồi đăng nhập lại bằng mật khẩu máy chủ.' : e === 'noapi' ? 'Chưa có địa chỉ máy chủ (mục Hỏi Mentor › Máy chủ). Đơn chuyển khoản cần máy chủ để nhận đơn.' : e === 'action' ? 'Máy chủ chưa có phần đơn chuyển khoản. Thử lại sau ít phút.' : e === 'bad' ? 'Máy chủ không nhận thao tác này. Bấm Tải lại rồi xem lại đơn.' : e === 'paid' ? 'Đơn đã nhận tiền thì không hủy được. Bấm Bỏ xác nhận trước nếu nhập nhầm.' : 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi bấm Thử lại.');
   const ST = { wait: ['er-t-amb', 'Chưa xác nhận tiền'], paid: ['er-t-grn', 'Đã nhận tiền'], off: ['', 'Đã hủy'] };
   const FIL = [['wait', 'Chưa xác nhận'], ['paid', 'Đã nhận tiền'], ['off', 'Đã hủy'], ['due', 'Cần hoàn tiền'], ['all', 'Tất cả']];
   /* Đơn đã hủy mà khách đã chuyển tiền, chưa bấm Đã hoàn tiền */
@@ -38,8 +38,8 @@
   /* Phần vẽ ở next/man/quan-tri đọc dữ liệu qua đây */
   A.donQt = { B, FIL, ST, U, X, api, due, errText, gotOf, hit, inF, key, lack, load, when };
   A.admPages = Object.assign(A.admPages || {}, { orders: A.qtrMan.don });
-  /* Số đơn chờ tiền ở menu, Tổng quan; danh sách cho ô tìm trên cùng (admin.js). Máy này đã nhập mật khẩu thì tự tải khi mở trang quản trị */
-  A.ordAdmin = { /* need: máy chưa nhập mật khẩu; busy: chưa có số mới; at: lúc cập nhật; fresh: Tổng quan mở ra là tải ngay (bản cũ hơn 10 giây) */
+  /* Số đơn chờ tiền ở menu, Tổng quan; danh sách cho ô tìm trên cùng (admin.js). Đã đăng nhập bằng mật khẩu máy chủ thì tự tải khi mở trang quản trị */
+  A.ordAdmin = { /* need: cần đăng nhập lại; busy: chưa có số mới; at: lúc cập nhật; fresh: Tổng quan mở ra là tải ngay (bản cũ hơn 10 giây) */
     askMe: (...z) => askMe(...z), state: () => ({ bad: !!key() && X.err === 'key', need: !!api() && (!key() || X.err === 'key'), busy: !!key() && !!api() && (X.busy || (!X.list && !X.err)), err: key() && X.err && X.err !== 'key' ? errText(X.err) : '', at: X.at }), fresh: () => { if (key() && api() && Date.now() - X.at > 10000) load(true); },
     waiting: () => (X.list || []).filter((o) => o.st === 'wait').length, refunds: () => (X.list || []).filter(due), gotOf, list: () => X.list || [], hit };
   document.addEventListener('click', (e) => { const g = e.target.closest && e.target.closest('[data-ordf]'); if (g) { X.f = g.dataset.ordf; X.q = ''; return; } const a = e.target.closest && e.target.closest('[data-ordq]'); if (a) { X.q = a.dataset.ordq; X.f = 'all'; if (U() && U().searchOff) U().searchOff(); } }, true); /* bấm một đơn ở kết quả tìm: mở trang đã lọc đúng đơn */
@@ -89,7 +89,6 @@
     askMe('Hủy đơn này?', html, 'Hủy đơn', 'Giữ đơn').then((ok) => { document.removeEventListener('input', f); document.removeEventListener('click', full, true); if (!ok) return; const g = num();
       if (g > 100000000) { A.toast('Số tiền này lớn quá, bạn xem lại nhé.', { type: 'warn' }); return; }
       act(b, 'off', o.id, g ? 'Đã hủy đơn, cần hoàn ' + A.money(g) : 'Đã hủy đơn', { why: y.trim(), got: g }).then(() => { const x = X.list.find((z) => z.id === o.id); if (x && x.st === 'off' && (+x.got || 0) !== g) return gotSet(x, g, 'Đã ghi cần hoàn ' + A.money(g)); /* máy chủ bản cũ chưa nhận số tiền cùng lúc hủy */ }); }); };
-  document.addEventListener('submit', (e) => { if (!(e.target.dataset && e.target.dataset.odaform)) return; e.preventDefault(); localStorage.setItem(KEY(), e.target.querySelector('input').value.trim()); X.err = ''; X.list = null; if (document.activeElement) document.activeElement.blur(); if (on()) redraw(); else { load(true).then(() => { if (U()) U().rerender(); }); U().rerender(); } if (U().keyIn) U().keyIn(); });
   document.addEventListener('input', (e) => { if (!(e.target.dataset && 'odaq' in e.target.dataset)) return; X.q = e.target.value; if (X.q.trim() && X.f !== 'all' && X.list && !X.list.some((o) => inF(o, X.f) && hit(o, X.q)) && X.list.some((o) => hit(o, X.q))) X.f = 'all'; /* đơn nằm ở mục khác: chuyển sang Tất cả */ const pos = e.target.selectionStart; redraw(); const el = document.getElementById('oda-q'); if (el) { el.focus(); el.setSelectionRange(pos, pos); } });
   document.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('[data-oda]'); if (!b) return; const k = b.dataset.oda, id = b.dataset.id, o = X.list && X.list.find((x) => x.id === id);

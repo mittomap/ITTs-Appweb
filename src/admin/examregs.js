@@ -17,7 +17,7 @@
   const load = (force) => { if (!key() || !api() || X.busy || (!force && Date.now() - X.at < 20000)) return Promise.resolve();
     X.busy = true; return send('list').then((r) => { X.busy = false; X.at = Date.now(); const was = JSON.stringify(X.list) + X.err; if (r.ok) { X.list = r.list; X.err = ''; } else X.err = r.error || 'net';
       if (JSON.stringify(X.list) + X.err === was) return; redraw(); if (U() && U().navRedraw) U().navRedraw(); if (U() && U().route() === 'dash' && !/^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName)) U().rerender(); }); };
-  const errText = (e) => ({ key: 'Mật khẩu máy chủ chưa đúng.', noapi: 'Chưa có địa chỉ máy chủ (mục Hỏi Mentor › Máy chủ).', action: 'Máy chủ chưa có phần đăng ký thi. Thử lại sau ít phút.', id: 'Học viên đã xóa đăng ký này.', date: 'Đã đăng ký thi thì cần có nơi thi và ngày thi.', data: 'Máy chủ không nhận thông tin này. Bấm Tải lại rồi thử lại.' }[e] || 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi thử lại.');
+  const errText = (e) => ({ key: 'Bạn đang vào bằng mật khẩu dùng chung, hoặc mật khẩu máy chủ đã đổi. Bạn đăng xuất rồi đăng nhập lại bằng mật khẩu máy chủ.', noapi: 'Chưa có địa chỉ máy chủ (mục Hỏi Mentor › Máy chủ).', action: 'Máy chủ chưa có phần đăng ký thi. Thử lại sau ít phút.', id: 'Học viên đã xóa đăng ký này.', date: 'Đã đăng ký thi thì cần có nơi thi và ngày thi.', data: 'Máy chủ không nhận thông tin này. Bấm Tải lại rồi thử lại.' }[e] || 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi thử lại.');
   const local = () => A.examRegs.all().filter((r) => !r.srv).map((r) => Object.assign(r, { local: 1 }));
   /* Việc gấp lên đầu, rồi tới người gửi trước */
   const list = () => (X.list || []).concat(local()).sort((a, b) => (A.regSoon(b) && WAIT.includes(b.status) ? 1 : 0) - (A.regSoon(a) && WAIT.includes(a.status) ? 1 : 0) || (OPEN.includes(b.status) ? 1 : 0) - (OPEN.includes(a.status) ? 1 : 0) || (OPEN.includes(a.status) ? a.at - b.at : b.upd - a.upd));
@@ -70,7 +70,6 @@
     if (D.erf && on()) { if (!X.ed || X.ed.id !== X.id) X.ed = { id: X.id, v: {} }; X.ed.v[D.erf] = e.target.value; if (D.erf === 'status') { if (X.ed.v.msg == null) X.ed.v.msg = ''; /* lời nhắn cũ nói về trạng thái cũ */ U().rerender(); } }
     if ('erwho' in D) { try { localStorage.setItem(WK, e.target.value.trim()); } catch (x) { /* đầy */ } }
     if ('eraq' in D) { X.q = e.target.value; const p = e.target.selectionStart; U().rerender(); const i = document.getElementById('era-q'); if (i) { i.focus(); i.setSelectionRange(p, p); } } });
-  document.addEventListener('submit', (e) => { if (!(e.target.dataset && e.target.dataset.eraform)) return; e.preventDefault(); localStorage.setItem(KEY(), e.target.querySelector('input').value.trim()); if (document.activeElement) document.activeElement.blur(); X.err = ''; X.list = null; load(true).then(() => { if (!X.err && U().keyIn) U().keyIn(true); }); U().rerender(); });
   if (!window.ITTS_PORTAL) { setTimeout(() => load(), 1600); setInterval(() => { if (!document.hidden) load(); }, 60000); }
   if (on()) U().rerender(); /* mở thẳng địa chỉ này: admin.js vẽ trước khi file này tải xong */
 })(window.App);
