@@ -1,6 +1,6 @@
 import { memo, useEffect, useRef, useState, type ReactNode } from 'react';
 import { A, mmss, type BaiChep, type LuotChep } from '../nen/app';
-import { Be, DauTrang, Icon, KhungModule, LoiBe, NhanKhoa, TocDoDoc } from '../nen/chung';
+import { Be, DauTrang, Icon, LoiBe, TocDoDoc } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, di, tinhNgayHoc, useChan, useDuLieu, useGiuCho } from '../nen/man';
 
@@ -23,11 +23,6 @@ const lichSu = () => {
 };
 const tocDo = (text: string, giay: number) => Math.round((A.words(text) / Math.max(giay, 1)) * 60);
 const cungMuc = (lv: string) => A.copyTexts().filter((x) => x.lv === lv);
-const biKhoa = (x: BaiChep) =>
-  A.modLocked(
-    'type',
-    cungMuc(x.lv).findIndex((y) => y.id === x.id),
-  );
 const demDung = (T: string, U: string) => {
   let n = 0;
   for (let i = 0; i < T.length && i < U.length; i++) if (U[i] === T[i]) n++;
@@ -39,11 +34,8 @@ function DanhSach() {
   useDuLieu();
   const [muc, setMuc] = useState<string>(() => sessionStorage.getItem(NHO_MUC) || 'short'),
     giu = useGiuCho(),
-    id = 'type',
-    bai = A.copyTexts();
-  const L = bai.filter((x) => x.lv === muc),
-    khoa = L.filter((_, i) => A.modLocked(id, i)),
-    mo = L.filter((_, i) => !A.modLocked(id, i));
+    bai = A.copyTexts(),
+    L = bai.filter((x) => x.lv === muc);
   return (
     <>
       <DauTrang
@@ -77,35 +69,11 @@ function DanhSach() {
           </button>
         ))}
       </div>
-      <KhungModule
-        id={id}
-        thu={`${A.MODULES[id].trial} bài đầu`}
-        moi={`mỗi mức miễn phí. Mở khóa toàn bộ với giá ${A.money(A.MODULES[id].price)}.`}
-      />
       <div className="luoi g-other">
-        {mo.map((x) => (
+        {L.map((x) => (
           <TheBai key={x.id} x={x} />
         ))}
       </div>
-      {khoa.length ? (
-        <details className="card pad cp-lock mt-4 [&>summary]:cursor-pointer [&>summary]:min-h-7">
-          <summary>
-            <b>{A.uiTx('cpLocked', { n: khoa.length })}</b>
-          </summary>
-          <div className="luoi g-other">
-            {khoa.slice(0, 30).map((x) => (
-              <button key={x.id} className="card cp-item locked" data-buymod={id}>
-                <span className="row">
-                  <b>{x.title}</b>
-                  <NhanKhoa />
-                </span>
-                <small className="muted">{x.sub}</small>
-                <p>{x.text.slice(0, 60) + '…'}</p>
-              </button>
-            ))}
-          </div>
-        </details>
-      ) : null}
     </>
   );
 }
@@ -283,8 +251,7 @@ function ChepBai({ x }: { x: BaiChep }) {
   const baiSau = () => {
     const L = cungMuc(x.lv),
       y = L[(L.findIndex((z) => z.id === x.id) + 1) % L.length];
-    if (biKhoa(y)) A.showModule('type');
-    else di(A.url.write('copy', y.id));
+    di(A.url.write('copy', y.id));
   };
 
   return (
@@ -480,11 +447,7 @@ function SoVoiTruoc({ L }: { L: LuotChep[] }) {
 }
 
 dangKy('write', (id) => {
-  let x = id ? A.copyTexts().find((y) => y.id === id) : undefined;
-  if (x && biKhoa(x)) {
-    A.lockedLink('type');
-    x = undefined;
-  }
+  const x = id ? A.copyTexts().find((y) => y.id === id) : undefined;
   return {
     title: 'Luyện gõ nhanh',
     crumb: ['#/module', 'Module khác'],

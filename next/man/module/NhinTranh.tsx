@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { A } from '../nen/app';
-import { CuoiBai, DauTrang, Icon, KetQuaCau, KhungModule, kieu, NhanKhoa, TocDoDoc } from '../nen/chung';
+import { CuoiBai, DauTrang, Icon, KetQuaCau, kieu, TocDoDoc } from '../nen/chung';
 import { dangKy, di, tinhNgayHoc, useChan, useDuLieu } from '../nen/man';
 
 /* Nhìn tranh gõ từ vựng: danh sách bài, rồi 8 hình mỗi bài. Bài: A.PIC_SETS; điểm cao nhất: store.picBest */
@@ -20,20 +20,15 @@ function DanhSach() {
         ten="Nhìn hình, gõ đúng từ tiếng Anh"
         phu="Mỗi bài có 8 từ cùng chủ đề, bạn gõ xong thì bấm Enter. Nếu chưa nhớ ra, bạn bấm Gợi ý để mở từng chữ cái."
       />
-      <KhungModule
-        id="pic"
-        thu={`${A.MODULES.pic.trial} bài đầu`}
-        moi={`miễn phí. Mở khóa cả ${A.PIC_SETS.length} bài với giá ${A.money(A.MODULES.pic.price)}.`}
-      />
       <div className="luoi g-other">
         {A.PIC_SETS.map((s, i) => {
-          const khoa = A.modLocked('pic', i),
-            b = diem()[s.id];
+          const b = diem()[s.id];
           return (
             <button
               key={s.id}
-              className={'card pic-set' + (khoa ? ' locked' : '')}
-              {...(khoa ? { 'data-buymod': 'pic' } : { 'data-set': s.id, onClick: () => di(`${GOC}/${s.id}`) })}
+              className="card pic-set"
+              data-set={s.id}
+              onClick={() => di(`${GOC}/${s.id}`)}
             >
               <span className="pic-row flex gap-2">
                 {s.words.slice(0, 4).map((w) => (
@@ -42,9 +37,7 @@ function DanhSach() {
               </span>
               <span className="row">
                 <b>{`Bài ${i + 1} · ${s.name}`}</b>
-                {khoa ? (
-                  <NhanKhoa />
-                ) : b != null ? (
+                {b != null ? (
                   <span className="tag t-grn">
                     <Icon ve="check" s={12} />
                     {` ${b}/8`}
@@ -110,8 +103,7 @@ function LamBai({ so }: { so: number }) {
     setKq([]);
   };
   const baiSau = () => {
-    if (A.modLocked('pic', so + 1)) A.showModule('pic');
-    else di(`${GOC}/${A.PIC_SETS[so + 1].id}`);
+    di(`${GOC}/${A.PIC_SETS[so + 1].id}`);
   };
 
   if (het) {
@@ -228,11 +220,7 @@ function LamBai({ so }: { so: number }) {
 }
 
 dangKy('pic', (id) => {
-  let so = id ? A.PIC_SETS.findIndex((s) => s.id === id) : -1;
-  if (so >= 0 && A.modLocked('pic', so)) {
-    A.lockedLink('pic');
-    so = -1;
-  }
+  const so = id ? A.PIC_SETS.findIndex((s) => s.id === id) : -1;
   return {
     title: 'Nhìn tranh gõ từ vựng',
     crumb: ['#/module', 'Module khác'],

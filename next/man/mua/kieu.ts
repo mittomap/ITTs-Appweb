@@ -37,7 +37,6 @@ export type Dong = {
   extD?: number;
   mentorMonths?: number;
   giftMentor?: number;
-  giftModule?: number;
 };
 export type Don = {
   lines: Dong[];
@@ -87,7 +86,6 @@ export type MayDon = {
     mentor: string;
     qty: number;
     grade: boolean;
-    mods: string[];
     pay: string;
     step: number;
     route: string;
@@ -112,7 +110,6 @@ export type MayDon = {
   readonly promoBad: boolean;
   promoIn: string;
   hien: string;
-  showMods: boolean;
   isOff(): boolean;
   livePay(): boolean;
   got(): number;
@@ -138,6 +135,5 @@ export type MayDon = {
   cachMentor(k: string): Lam;
   soMentor(k: string, n: number): Lam;
   mentor(id: string): Lam;
-  module(id: string, on: boolean): Lam;
   cachTra(id: string): Lam;
 };

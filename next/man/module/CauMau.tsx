@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { A } from '../nen/app';
-import { CuoiBai, DauTrang, Icon, KetQuaCau, KhungModule, NhanKhoa } from '../nen/chung';
+import { CuoiBai, DauTrang, Icon, KetQuaCau } from '../nen/chung';
 import { dangKy, di, tinhNgayHoc, useChan, useDuLieu } from '../nen/man';
 
 /* Câu mẫu Writing: danh sách nhóm, xem 6 câu của nhóm, rồi ghép 4 câu bất kỳ. Dữ liệu: A.PHRASES; số câu ghép đúng cao nhất: store.phraseBest */
@@ -44,26 +44,19 @@ function DanhSach() {
         ten="Câu mẫu nên biết cho thư và bài luận"
         phu={`${A.PHRASES.length} nhóm, mỗi nhóm có 6 câu mẫu kèm nghĩa và cách dùng. Học xong, bạn làm bài ghép câu để nhớ lâu hơn.`}
       />
-      <KhungModule
-        id="phrase"
-        thu={`${A.MODULES.phrase.trial} nhóm đầu`}
-        moi={`miễn phí. Mở khóa cả ${A.PHRASES.length} nhóm với giá ${A.money(A.MODULES.phrase.price)}.`}
-      />
       <div className="luoi g-other">
         {A.PHRASES.map((x, i) => {
-          const khoa = A.modLocked('phrase', i),
-            b = diem()[x.id];
+          const b = diem()[x.id];
           return (
             <button
               key={x.id}
-              className={'card ph-set' + (khoa ? ' locked' : '')}
-              {...(khoa ? { 'data-buymod': 'phrase' } : { 'data-go': `${GOC}/${x.id}`, onClick: () => di(`${GOC}/${x.id}`) })}
+              className="card ph-set"
+              data-go={`${GOC}/${x.id}`}
+              onClick={() => di(`${GOC}/${x.id}`)}
             >
               <span className="row">
                 <span className="tag t-gray">{x.use}</span>
-                {khoa ? (
-                  <NhanKhoa />
-                ) : b != null ? (
+                {b != null ? (
                   <span className="tag t-grn">
                     <Icon ve="check" s={12} />
                     {` Ghép đúng ${b}/4`}
@@ -145,8 +138,7 @@ function GhepCau({ de, so, xem, lamLai }: { de: Cau[]; so: number; xem: () => vo
   if (i >= de.length) {
     const sau = so + 1,
       baiSau = () => {
-        if (A.modLocked('phrase', sau)) A.showModule('phrase');
-        else di(`${GOC}/${A.PHRASES[sau].id}`);
+        di(`${GOC}/${A.PHRASES[sau].id}`);
       };
     return (
       <CuoiBai dung={dung} ten={`Ghép đúng ${dung}/4 câu`} moc={dung >= 3 ? ['win', 'win'] : dung >= 2 ? ['ok', 'ok'] : ['meh', 'meh']}>
@@ -249,12 +241,8 @@ function GhepCau({ de, so, xem, lamLai }: { de: Cau[]; so: number; xem: () => vo
 }
 
 dangKy('phrases', (id) => {
-  let so = id ? A.PHRASES.findIndex((x) => x.id === id) : -1;
+  const so = id ? A.PHRASES.findIndex((x) => x.id === id) : -1;
   if (id && so < 0) return null;
-  if (id && A.modLocked('phrase', so)) {
-    A.lockedLink('phrase');
-    so = -1;
-  }
   return so < 0
     ? { title: 'Câu mẫu Writing', crumb: ['#/module', 'Module khác'], edit: () => '#/cau-mau', than: <DanhSach /> }
     : { title: 'Câu mẫu · ' + A.PHRASES[so].name, crumb: [GOC, 'Câu mẫu Writing'], edit: () => '#/cau-mau', than: <MotNhom so={so} /> };

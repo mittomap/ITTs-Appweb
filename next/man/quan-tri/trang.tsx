@@ -40,7 +40,7 @@ export function modHub() {
       <div className="qtr-ph">
         <div>
           <h1>Module</h1>
-          {descHtml(Qt.SEC.modhub.desc + ' Mức giảm khi mua từ 2 module và giá cả bộ được sửa ở Bán hàng › Bảng giá › Module.')}
+          {descHtml(Qt.SEC.modhub.desc)}
         </div>
       </div>
       <div className="qtr-mods" data-tour-at="mod-list">
@@ -50,16 +50,12 @@ export function modHub() {
           return (
             <a key={iK} className="qtr-card qtr-link qtr-mod h-full" href={Qt.modTabs(id)[0][1]}>
               <div>
-                <h3>
-                  {m.name || id} {m.tam ? <span className="tag t-gray">Tạm khóa</span> : null}
-                </h3>
+                <h3>{m.name || id}</h3>
                 <p className="qtr-mute">
                   {String(m.desc || '').slice(0, 110)}
                   {String(m.desc || '').length > 110 ? '…' : ''}
                 </p>
                 <p className="flex flex-wrap gap-y-1 gap-x-3 mx-0 mt-2 mb-0 text-13 text-mute [&_span:empty]:hidden">
-                  <span>{m.price != null ? (A.money ? A.money(m.price) : m.price) : ''}</span>
-                  <span>{chuoi`Dùng thử ${m.trial != null ? m.trial : 0} ${m.unit || 'bài'}`}</span>
                   {t.map(([l, s]: any, iK: number) => (cnt(s) ? <span key={iK}>{chuoi`${l}: ${cnt(s)}`}</span> : null))}
                 </p>
               </div>
@@ -69,7 +65,7 @@ export function modHub() {
         })}
       </div>
       <p className="qtr-help">
-        Bạn tự sửa được nội dung, giá và số bài dùng thử ở trang của từng module. Khi cần thêm module mới, bạn nhờ người phụ trách kỹ thuật.
+        Bạn tự sửa được nội dung, tên và mô tả ở trang của từng module. Học viên vào học được mọi module. Khi cần thêm module mới, bạn nhờ người phụ trách kỹ thuật.
       </p>
     </>
   );

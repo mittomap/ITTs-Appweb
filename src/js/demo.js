@@ -1,5 +1,5 @@
 /* Dữ liệu mẫu cho bản demo: người dùng hiện tại có sẵn đủ dữ liệu để xem toàn bộ vận hành app
-   (tiến độ khóa, câu sai, kết quả luyện tập và thi thử, chuỗi ngày học, nhịp học, đơn mua, module, sổ tay từ,
+   (tiến độ khóa, câu sai, kết quả luyện tập và thi thử, chuỗi ngày học, nhịp học, sổ tay từ,
    phản ánh gửi trang quản trị, lộ trình đến ngày thi).
    - Bật/tắt bằng công tắc "Tài khoản mẫu" (admin › Cài đặt › Tài khoản mẫu, khóa RULES.demoAccount).
    - Tự làm mới mỗi ngày: lần đầu mở app trong ngày (hoặc quay lại tab khi đã sang ngày mới), toàn bộ tiến độ trên máy
@@ -19,8 +19,8 @@
   const on = () => A.rule('demoAccount') !== false && !off();
   const REV = 1; /* đợt thay nội dung buổi (xem cuối file) */
   const own = () => (A.demoOwn ? A.demoOwn() : ['VSTEP']);
-  const kem = () => { const d = A.demoAdd ? A.demoAdd() : { mt: [], mods: [] }; return '|' + d.mt.join('.') + '|' + d.mods.join('.'); };
-  const stamp = () => A.today() + '#' + VER + '#' + own().join('.') + kem(); /* đổi khóa, Mentor, module đang sở hữu (popup demo, Hồ sơ) thì dựng lại từ đầu */
+  const kem = () => { const d = A.demoAdd ? A.demoAdd() : { mt: [] }; return '|' + d.mt.join('.'); };
+  const stamp = () => A.today() + '#' + VER + '#' + own().join('.') + kem(); /* đổi khóa, Mentor đang sở hữu (popup demo, Hồ sơ) thì dựng lại từ đầu */
   const d0 = (n) => { const x = new Date(); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() + n); return x; };
   /* Người xem thử đã làm bài thì hôm sau giữ nguyên bài họ làm (vòng chấm 8: mở lại thấy mất điểm, mất bài nộp). Đổi khóa, đổi bản app hoặc quá 14 ngày mới dựng lại */
   const cu = () => { const S = store.get(), a = String(S.demo || '').split('#'), b = stamp().split('#'); if (S.demo === stamp()) return false;
@@ -174,18 +174,9 @@
     S0.daily = S0.daily || {}; S0.daily[key(-1)] = { r: 4, n: 5 };
   }
 
-  /* ---------- Đơn mua, module, sổ tay ---------- */
-  function seedShop(S0) {
+  /* ---------- Khóa mẫu, sổ tay ---------- */
+  function seedShop() {
     A.account(); A.mentor(); /* khóa mẫu và Mentor mẫu, tính theo hôm nay */
-    const t = at(-20, 10, 12), L = A.demoAdd().mods.map((id) => A.MODULES[id]).filter((M) => M && !M.tam); /* module theo cột Mua thêm của khung chọn demo */
-    if (L.length) {
-      const sum = L.reduce((n, M) => n + M.price, 0), het = L.length === A.modBan().length && A.modAllGia() ? Math.max(0, sum - A.modAllGia()) : 0, off = Math.max(het, L.length > 1 ? Math.round(sum * (A.MODULE_OFF || 0)) : 0); /* mức giảm mua nhiều module như ở Thanh toán (checkout.js) */
-      S0.modules = {}; L.forEach((M) => { S0.modules[M.id] = t; });
-      S0.orders = [{ id: 'DHDEMO1', at: t, lines: L.map((M) => ({ k: 'mod', id: M.id, name: 'Module ' + M.name, sub: 'Sở hữu vĩnh viễn', price: M.price, cid: '', course: '', months: 0, endAt: 0, renew: false })),
-        sub: sum, modOff: off, promo: '', promoOff: 0, total: sum - off, pay: 'momo', ref: (A.payInfo().refPrefix || 'TT') + 'DEMO1',
-        buyer: { name: S0.profile.fullName, phone: S0.profile.phone, email: S0.profile.email }, status: 'paid', demo: true }];
-      S0.buyer = S0.orders[0].buyer;
-    }
   }
   function seedNote(S0) {
     const VT = (A.VTOPICS || [])[0];
@@ -284,22 +275,20 @@
   A.demoOwnAsk = (must) => {
     if (!A.auth || A.auth.who !== 'demo' || !A.dialog) return;
     const tx = (k) => A.uiTx(k, {}), esc = A.esc, ON = ['VSTEP', 'APTIS', 'TOEIC'].filter((x) => ((A.EXAMS || {})[x] || {}).on !== false), nhom = (x) => ON.filter((y) => A.packSame(x, y)), EX = ON.filter((x) => nhom(x)[0] === x) /* mỗi gói một thẻ: VSTEP và APTIS chung */, cur = own(), kem0 = kem();
-    const MT = A.mentorModes().map((m) => m[0]), MD = A.modBan().map((M) => M.id), DA = A.demoAdd();
-    let mt = must ? [] : DA.mt.slice(), md = must ? [] : DA.mods.filter((x) => MD.includes(x)), pick = must ? [] : cur.length ? EX.filter((x) => nhom(x).some((y) => cur.includes(y))) : [MOI];
+    const MT = A.mentorModes().map((m) => m[0]), DA = A.demoAdd();
+    let mt = must ? [] : DA.mt.slice(), pick = must ? [] : cur.length ? EX.filter((x) => nhom(x).some((y) => cur.includes(y))) : [MOI];
     const mau = (x) => { const c = String(((A.EXAMS || {})[x] || {}).color || ''); return /^#[0-9a-f]{3,8}$/i.test(c) ? c : 'var(--ink2)'; };
     const card = (x) => `<button type="button" class="card pad er-opt do-opt" data-doex="${x}" style="--ex:${mau(x)}" aria-pressed="${pick.includes(x)}"><span class="do-ck absolute top-[50%] right-3.5 [transform:translateY(-50%)] w-6.5 h-6.5 rounded-[50%] grid place-items-center bg-white [box-shadow:inset_0_0_0_2px_var(--line2)] text-transparent" aria-hidden="true">${A.icon.check(16)}</span><b>${x === MOI ? esc(tx('demoOwnMoiT')) : esc(A.packName(x))}</b><span class="muted">${esc(x === MOI ? tx('demoOwnMoi') : nhom(x).map((y) => (nhom(x).length > 1 ? y + ': ' : '') + tx('demoOwn' + y).replace(/^./, (c) => (nhom(x).length > 1 ? c.toLowerCase() : c))).join('. '))}</span></button>`;
-    /* Cột Mua thêm: không bắt buộc, chọn được nhiều. Mentor, module chỉ bán khi có khóa (28/12/2026): chọn "chưa mua khóa" thì khóa lại, giữ dấu chọn để đổi ý */
+    /* Cột Mua thêm: không bắt buộc, chọn được nhiều. Mentor chỉ bán khi có khóa (28/12/2026): chọn "chưa mua khóa" thì khóa lại, giữ dấu chọn để đổi ý */
     const o1 = (k, id, ten) => `<button type="button" class="card do-kem" data-do${k}="${esc(id)}" aria-pressed="false"><span class="do-ck absolute top-[50%] right-3.5 [transform:translateY(-50%)] w-6.5 h-6.5 rounded-[50%] grid place-items-center bg-white [box-shadow:inset_0_0_0_2px_var(--line2)] text-transparent" aria-hidden="true">${A.icon.check(12)}</span><span>${esc(ten)}</span></button>`;
-    const cot2 = `<section class="flex flex-col gap-2.5 min-w-0 [&_h3]:text-16 [&_h3]:m-0" aria-labelledby="do-h2"><h3 id="do-h2">${esc(tx('demoAddT'))}</h3>${MT.length ? `<div class="do-g" role="group" aria-label="${esc(tx('demoAddMt'))}"><div class="do-gh flex justify-between items-center gap-2.5 min-h-8"><b class="do-gt">${esc(tx('demoAddMt'))}</b><span class="muted do-no text-14" hidden>${esc(tx('demoAddNo'))}</span></div><div class="do-mt grid grid-cols-[repeat(3,1fr)] gap-2">${MT.map((k) => o1('mt', k, tx('demoAdd_' + k))).join('')}</div></div>` : ''}${MD.length ? `<div class="do-g" role="group" aria-label="${esc(tx('demoAddMd'))}"><div class="do-gh flex justify-between items-center gap-2.5 min-h-8"><b class="do-gt">${esc(tx('demoAddMd'))}</b><button type="button" class="b-link" data-domall></button><span class="muted do-no text-14" hidden>${esc(tx('demoAddNo'))}</span></div><div class="grid grid-cols-[1fr_1fr] gap-2">${MD.map((k) => o1('md', k, A.MODULES[k].name)).join('')}</div></div>` : ''}</section>`;
+    const cot2 = `<section class="flex flex-col gap-2.5 min-w-0 [&_h3]:text-16 [&_h3]:m-0" aria-labelledby="do-h2"><h3 id="do-h2">${esc(tx('demoAddT'))}</h3>${MT.length ? `<div class="do-g" role="group" aria-label="${esc(tx('demoAddMt'))}"><div class="do-gh flex justify-between items-center gap-2.5 min-h-8"><b class="do-gt">${esc(tx('demoAddMt'))}</b><span class="muted do-no text-14" hidden>${esc(tx('demoAddNo'))}</span></div><div class="do-mt grid grid-cols-[repeat(3,1fr)] gap-2">${MT.map((k) => o1('mt', k, tx('demoAdd_' + k))).join('')}</div></div>` : ''}</section>`;
     const ve = () => { const D = document.querySelector('.dlg-do'); if (!D) return; const moi = pick.includes(MOI);
       D.querySelectorAll('[data-domt]').forEach((c) => { c.disabled = moi; c.setAttribute('aria-pressed', !moi && mt.includes(c.dataset.domt)); });
-      D.querySelectorAll('[data-domd]').forEach((c) => { c.disabled = moi; c.setAttribute('aria-pressed', !moi && md.includes(c.dataset.domd)); });
-      const a = D.querySelector('[data-domall]'); if (a) { a.hidden = moi; a.textContent = md.length === MD.length ? tx('demoAddNone') : A.uiTx('demoAddAll', { n: MD.length }); }
       D.querySelectorAll('.do-no').forEach((p) => { p.hidden = !moi; }); };
     const nut = () => { ve(); const ok = document.querySelector('.dlg-do [data-dlg="1"]'); if (ok) ok.disabled = !pick.length; };
     const doi1 = (L, x) => (L.includes(x) ? L.filter((y) => y !== x) : L.concat(x));
-    const tg = (e) => { const c = e.target.closest && e.target.closest('.dlg-do [data-domt],.dlg-do [data-domd],.dlg-do [data-domall]');
-      if (c) { if (c.disabled) return; if (c.dataset.domt) mt = doi1(mt, c.dataset.domt); else if (c.dataset.domd) md = doi1(md, c.dataset.domd); else md = md.length === MD.length ? [] : MD.slice(); return ve(); }
+    const tg = (e) => { const c = e.target.closest && e.target.closest('.dlg-do [data-domt]');
+      if (c) { if (c.disabled) return; mt = doi1(mt, c.dataset.domt); return ve(); }
       const b = e.target.closest && e.target.closest('[data-doex]'); if (!b) return; const x = b.dataset.doex;
       pick = pick.includes(x) ? pick.filter((y) => y !== x) : x === MOI ? [MOI] : pick.filter((y) => y !== MOI).concat(x);
       document.querySelectorAll('.dlg-do [data-doex]').forEach((c) => c.setAttribute('aria-pressed', pick.includes(c.dataset.doex))); nut(); };
@@ -312,7 +301,7 @@
       if (r !== true || !pick.length) return; /* mở từ Hồ sơ rồi đóng: giữ lựa chọn đang có */
       const L = [].concat(...pick.filter((x) => x !== MOI).map(nhom));
       A.demoOwnSet(L.concat(L.length ? (A.demoOwnSaved() || []).filter((x) => !ON.includes(x)) : [])); /* giữ kỳ thi admin đang tắt, bật lại thì có lại */
-      A.demoAddSet({ mt: L.length ? mt : [], mods: L.length ? md : [] });
+      A.demoAddSet({ mt: L.length ? mt : [] });
       A.demoWaitEnd();
       /* Khung hỏi "sở hữu khóa nào" thì vào app phải đúng như vậy: đổi lựa chọn, hoặc lần trước đã mua thử thêm khóa, thì dựng lại từ đầu, bỏ cả câu trả lời tư vấn và bài làm dở */
       const S = store.get(), doi = own().join('.') !== cur.join('.') || kem() !== kem0, muaThu = must && ((S.orders || []).some((o) => !o.demo) || (S.ownedCourses || []).length || ((S.account || {}).items || []).some((x) => !x.demo));

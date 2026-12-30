@@ -292,46 +292,6 @@ function ThemMentor({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
   );
 }
 
-function Module({ M, bam }: { M: MayDon; bam: Bam }) {
-  return (
-    <section className="stack">
-      <div>
-        <h2 style={T18}>Module</h2>
-        <p className="muted" style={T14}>
-          {(A.giftMods() ? `Bạn có ${A.giftMods()} module quà tặng: module đầu tiên giá 0đ. ` : '') +
-            `Khi mua từ 2 module, bạn được giảm ${Math.round((A.MODULE_OFF || 0) * 100)}% tổng.` +
-            (A.appActive() ? '' : ' ' + chu('coModWith', 'Bạn cần có khóa học còn hạn để dùng module, nên module được mua cùng khóa ở trên.'))}
-        </p>
-      </div>
-      <div className="sh-list">
-        {A.modBan().map((m) => {
-          const co = A.modOwned(m.id),
-            t = A.uiTx('modTipBtn', { ten: m.name });
-          return (
-            <div key={m.id} className="sh-optw relative">
-              <O
-                vuong
-                ten="co-mod"
-                id={m.id}
-                name={m.name}
-                sub={co ? 'Bạn đã sở hữu' : <Html h={A.modSub(m)} />}
-                gia={co ? 'Đã có' : A.money(m.price)}
-                tat={co}
-                on={M.S.mods.includes(m.id)}
-                chon={(on, nut) => bam(() => M.module(m.id, on), nut)}
-              />
-              <button type="button" className="tip-i" data-modtip={m.id} aria-haspopup="dialog" aria-label={t} title={t}>
-                <Icon ve="info" s={20} />
-              </button>
-            </div>
-          );
-        })}
-      </div>
-      <Html h={A.modRuleBox()} />
-    </section>
-  );
-}
-
 export function ChonGoi({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
   const S = M.S,
     L = S.items;
@@ -356,7 +316,7 @@ export function ChonGoi({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
       </section>
     );
   /* Vào từ hộp Mua thêm với gói Mentor đã chọn: chỉ hiện gói đó, muốn đổi thì mở danh sách */
-  if (S.gon && D.lines.length && !L.length && !S.mods.length && S.mentor)
+  if (S.gon && D.lines.length && !L.length && S.mentor)
     return (
       <section className="stack co-gon">
         <div className="flex items-start justify-between gap-4">
@@ -382,7 +342,6 @@ export function ChonGoi({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
     <>
       {khoa}
       <ThemMentor M={M} D={D} bam={bam} />
-      {M.showMods ? <Module M={M} bam={bam} /> : null}
       {M.errs.cart ? <p className="er-err">{M.errs.cart}</p> : null}
     </>
   );
