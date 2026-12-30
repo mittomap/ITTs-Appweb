@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu c67096c1c536495c */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu d26ad64bc436442d */
 "use strict";
 (() => {
   // man/mentor/gio.ts

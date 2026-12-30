@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 55f548cb93cfb262 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu bdf1ab94b95bad1e */
 *,
 ::before,
 ::after {
@@ -1392,6 +1392,9 @@
 .p-\[clamp\(18px\,2vw\,26px\)\] {
   padding: clamp(18px, 2vw, 26px);
 }
+.p-px {
+  padding: 1px;
+}
 .px-0 {
   padding-inline: 0px;
 }
@@ -2064,6 +2067,9 @@
 }
 .\[box-shadow\:0_0_0_3px_var\(--card\)\] {
   box-shadow: 0 0 0 3px var(--card);
+}
+.\[box-shadow\:0_0_0_3px_var\(--grn\)\] {
+  box-shadow: 0 0 0 3px var(--grn);
 }
 .\[box-shadow\:0_1px_0_var\(--line2\)\,0_0_0_1px_var\(--line\)\] {
   box-shadow: 0 1px 0 var(--line2), 0 0 0 1px var(--line);

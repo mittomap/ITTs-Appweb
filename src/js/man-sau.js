@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu c67096c1c536495c */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu d26ad64bc436442d */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -135,10 +135,7 @@
   };
   function ModuleKhac() {
     (0, import_man.useDuLieu)();
-    return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_chung.MoDau, { mood: "hi", tren: "Module khác", ten: import_app.A.uiTx("modPageT"), phu: (0, import_app.chu)("modPageSub", "Bạn chọn một module rồi vào học luôn.") }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "mod-grid grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4", children: import_app.A.modDs().map((M) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(The, { id: M.id, hinh: import_app.A.modHinh(M.id), nhan: NHAN[M.id] || "" }, M.id)) })
-    ] });
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "mod-grid grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4", children: import_app.A.modDs().map((M) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(The, { id: M.id, hinh: import_app.A.modHinh(M.id), nhan: NHAN[M.id] || "" }, M.id)) });
   }
   (0, import_man.dangKy)("more", () => ({ title: "Module khác", edit: () => "#/module", than: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ModuleKhac, {}) }));
 
@@ -167,17 +164,7 @@
     if (q) ds.sort((a, b) => Number(b.t.name.toLowerCase().includes(q)) - Number(a.t.name.toLowerCase().includes(q)));
     const luoi = (0, import_man2.useLuoi)(), P = import_app2.A.pager("vtopics", ds, { per: luoi.per, key: loc2 + q, don: "pgkChuDe" });
     return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "stack vt", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-        import_chung2.DauTrang,
-        {
-          ten: `${import_app2.A.VTOPICS.length} chủ đề từ vựng`,
-          phu: (0, import_app2.chu)("vtS", "Xếp từ A1 tới C2. Mỗi từ có phiên âm, nghĩa và câu ví dụ."),
-          ben: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("a", { className: "btn b-o", href: "#/module/tu-vung/so-tay", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_chung2.Icon, { ve: "cards", s: 16 }),
-            " Sổ tay của tôi" + (luu ? ` (${luu})` : "")
-          ] })
-        }
-      ),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_chung2.TenTrangKhach, { ten: "Bộ sưu tập từ vựng" }),
       /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "row v-tools gap-3 items-center", children: [
         /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "filters", role: "group", "aria-label": "Trình độ", children: ["all", ...CAP].map((k) => {
           const n = k === "all" ? import_app2.A.VTOPICS.length : import_app2.A.VTOPICS.filter((t8) => t8.level === k).length;
@@ -186,17 +173,23 @@
             /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { children: n })
           ] }, k) : null;
         }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-          "input",
-          {
-            className: "v-search",
-            type: "search",
-            placeholder: (0, import_app2.chu)("vtFind", "Tìm chủ đề hoặc từ"),
-            "aria-label": (0, import_app2.chu)("vtFind", "Tìm chủ đề hoặc từ"),
-            value: tim2,
-            onChange: (e) => setTim(timNho = e.target.value)
-          }
-        )
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "row gap-2.5", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+            "input",
+            {
+              className: "v-search",
+              type: "search",
+              placeholder: (0, import_app2.chu)("vtFind", "Tìm chủ đề hoặc từ"),
+              "aria-label": (0, import_app2.chu)("vtFind", "Tìm chủ đề hoặc từ"),
+              value: tim2,
+              onChange: (e) => setTim(timNho = e.target.value)
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("a", { className: "btn b-o btn-sm", href: "#/module/tu-vung/so-tay", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_chung2.Icon, { ve: "cards", s: 16 }),
+            " Sổ tay của tôi" + (luu ? ` (${luu})` : "")
+          ] })
+        ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "vt-grid grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5 max-759:grid-cols-[repeat(auto-fill,minmax(160px,1fr))] max-759:gap-3", "data-pgl": "vtopics", ref: luoi.ref, children: P.rows.map(({ t: t8 }) => {
         const n = t8.words.filter((w) => so()[w[0]]).length, N = t8.words.length;
@@ -242,21 +235,17 @@
     };
     const trong = /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "muted", children: "–" });
     return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "stack vt", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-        import_chung2.DauTrang,
-        {
-          dau: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_chung2.AnhKho, { u: t8.img, w: 256, cls: "vt-hd" }),
-          ten: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_jsx_runtime2.Fragment, { children: t8.name + " " }),
-          phu: `${t8.level ? "Trình độ " + t8.level + " · " : ""}${t8.words.length} từ · Đã lưu ${n}/${t8.words.length} vào sổ tay`,
-          ben: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_chung2.TocDoDoc, {}),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("a", { className: "btn b-o", href: "#/module/tu-vung/so-tay", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_chung2.Icon, { ve: "cards", s: 16 }),
-              " Sổ tay của tôi"
-            ] })
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_chung2.TenTrangKhach, { ten: t8.name, ve: ["#/module/tu-vung", "Bộ sưu tập từ vựng"] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "row v-tools gap-3 items-center", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "text-14 font-semibold text-ink2", children: `${t8.level ? "Trình độ " + t8.level + " · " : ""}Đã lưu ${n}/${t8.words.length} từ vào sổ tay` }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "row gap-2.5", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_chung2.TocDoDoc, {}),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("a", { className: "btn b-o btn-sm", href: "#/module/tu-vung/so-tay", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_chung2.Icon, { ve: "cards", s: 16 }),
+            " Sổ tay của tôi"
           ] })
-        }
-      ),
+        ] })
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "vt-table-wrap", tabIndex: 0, "aria-label": "Bảng từ vựng", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("table", { className: "vt-table w-full [border-collapse:collapse] leading-[1.5] max-759:block min-w-[1180px] text-14 max-759:min-w-0 [&_td:last-child]:[border-right:0] max-759:[&_thead]:block max-759:[&_tbody]:flex max-759:[&_tbody]:flex-col max-759:[&_tbody]:gap-3 max-759:[&_td]:[border:0] max-759:[&_td]:p-0 max-759:[&_td]:text-left", children: [
         /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("tr", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { className: "c-add", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
@@ -362,15 +351,7 @@
       });
     };
     return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-        import_chung3.DauTrang,
-        {
-          dau: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "vong-pt", style: (0, import_chung3.kieu)({ "--p": pct }), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: pct + "%" }) }),
-          tren: "Từ vựng của bạn",
-          ten: `${k}/${het.length} từ đã thuộc`,
-          phu: "Đây là từ trong các bài học và từ bạn thêm từ Bộ sưu tập từ vựng. Bạn bấm loa để nghe và đánh dấu từ đã thuộc để ôn phần còn lại."
-        }
-      ),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.TenTrangKhach, { ten: "Sổ tay từ vựng", ve: ["#/module/tu-vung", "Bộ sưu tập từ vựng"] }),
       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "v-mode flex", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "sh-seg v-seg", role: "tablist", "aria-label": "Cách xem", children: [
         ["list", "Danh sách"],
         ["cards", "Flashcard"]
@@ -579,20 +560,7 @@
     (0, import_man4.useDuLieu)();
     const [muc, setMuc] = (0, import_react3.useState)(() => sessionStorage.getItem(NHO_MUC) || "short"), giu = (0, import_man4.useGiuCho)(), bai = import_app4.A.copyTexts(), L = bai.filter((x) => x.lv === muc);
     return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-        import_chung4.DauTrang,
-        {
-          tren: "Module · Luyện gõ nhanh",
-          ten: "Chép lại câu mẫu thật nhanh, thật chuẩn",
-          phu: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-            "Chữ bạn gõ đúng có màu ",
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { style: { color: "var(--grnI)" }, children: "xanh" }),
-            ", chữ sai có màu ",
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { className: "text-[#8A4B00]", children: "vàng" }),
-            ". Đồng hồ chạy khi bạn bắt đầu gõ."
-          ] })
-        }
-      ),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_chung4.TenTrangKhach, { ten: "Luyện gõ nhanh" }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(TongKet, { bai }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "filters", children: MUC.map(([m, t8]) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
         "button",
@@ -787,7 +755,7 @@
           ref: o2,
           className: "cp-in",
           rows: x.lv === "short" ? 2 : x.lv === "para" ? 5 : 9,
-          placeholder: "Gõ lại đoạn mẫu ở đây...",
+          placeholder: "Gõ lại đoạn mẫu ở đây, đồng hồ chạy khi bạn bắt đầu gõ",
           spellCheck: false,
           autoComplete: "off",
           autoCapitalize: "off",
@@ -946,13 +914,7 @@
   function DanhSach4() {
     const ve3 = (0, import_man5.useDuLieu)(), giu = (0, import_man5.useGiuCho)(), q = tim.trim().toLowerCase(), L = import_app5.A.CHEP.filter((x) => (loc === "all" || x.nhom === loc) && (!q || (x.title + " " + x.canh).toLowerCase().includes(q))), luoi = (0, import_man5.useLuoi)(), P = import_app5.A.pager("chep", L, { per: luoi.per, key: loc + q, don: "pgkBai" }), H2 = Object.entries(o("copyHist")).filter(([k]) => import_app5.A.CHEP.some((x) => "dict:" + x.id === k)), luot2 = H2.flatMap(([, h]) => h);
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-        import_chung5.DauTrang,
-        {
-          ten: t("ncT", { n: import_app5.A.CHEP.length }),
-          phu: (0, import_app5.chu)("ncS", "Bạn nghe từng câu rồi gõ lại. App chỉ ra từ nghe sai, kèm bản dịch và từ mới.")
-        }
-      ),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_chung5.TenTrangKhach, { ten: "Nghe chép chính tả" }),
       luot2.length ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "cp-stats grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-2.5", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { children: "Bài đã chép" }),
@@ -1340,14 +1302,7 @@
   function DanhSach5() {
     (0, import_man6.useDuLieu)();
     return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "stack", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
-        import_chung6.DauTrang,
-        {
-          tren: "Module · Nhìn tranh gõ từ vựng",
-          ten: "Nhìn hình, gõ đúng từ tiếng Anh",
-          phu: "Mỗi bài có 8 từ cùng chủ đề, bạn gõ xong thì bấm Enter. Nếu chưa nhớ ra, bạn bấm Gợi ý để mở từng chữ cái."
-        }
-      ),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_chung6.TenTrangKhach, { ten: "Nhìn tranh gõ từ vựng" }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "luoi g-other", children: import_app6.A.PIC_SETS.map((s, i) => {
         const b = diem2()[s.id];
         return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
@@ -1528,14 +1483,7 @@
     (0, import_man7.useDuLieu)();
     const [loc2, setLoc] = (0, import_react6.useState)("all");
     return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "stack", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
-        import_chung7.DauTrang,
-        {
-          tren: "Module · Shadowing",
-          ten: "Nghe, nói theo, nghe lại",
-          phu: "Mỗi bài có 5 câu mẫu cho phần Nói. Bạn ghi âm nói theo rồi nghe lại để so sánh. Bản ghi âm chỉ ở trên máy của bạn."
-        }
-      ),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_chung7.TenTrangKhach, { ten: "Shadowing" }),
       /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_chung7.LocDoKho, { ds: import_app7.A.SHADOW, muc: (x) => x.lv, dang: loc2, doi: setLoc }),
       /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "luoi g-other", children: import_app7.A.SHADOW.map((x, i) => {
         if (!import_app7.A.diffOk(loc2, x.lv)) return null;
@@ -1720,6 +1668,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { children: "Phát mẫu rồi phát giọng bạn" })
         ] })
       ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "muted m-0 text-14", children: "Bản ghi âm chỉ ở trên máy của bạn." }),
       ban ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "shd-rate [&_b]:text-14", children: [
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("b", { children: "Bạn thấy giống mẫu chưa?" }),
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "chips", children: ["Chưa giống", "Gần giống", "Giống rồi"].map((x, k) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
@@ -1781,14 +1730,7 @@
   function DanhSach7() {
     (0, import_man8.useDuLieu)();
     return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "stack", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
-        import_chung8.DauTrang,
-        {
-          tren: "Module · Câu mẫu Writing",
-          ten: "Câu mẫu nên biết cho thư và bài luận",
-          phu: `${import_app8.A.PHRASES.length} nhóm, mỗi nhóm có 6 câu mẫu kèm nghĩa và cách dùng. Học xong, bạn làm bài ghép câu để nhớ lâu hơn.`
-        }
-      ),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_chung8.TenTrangKhach, { ten: "Câu mẫu Writing" }),
       /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "luoi g-other", children: import_app8.A.PHRASES.map((x, i) => {
         const b = diem4()[x.id];
         return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(
