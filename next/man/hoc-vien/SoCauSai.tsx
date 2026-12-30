@@ -75,6 +75,7 @@ function SoCauSai({ cid }: { cid: string }) {
 }
 dangKy('mistakes', (cid0) => {
   const cid = cid0 || A.MAIN_COURSE;
+  if (!A.findCourse(cid)) return null; /* mã khóa sai, hoặc kỳ thi đang ẩn */
   return {
     title: 'Sổ câu sai',
     crumb: ['#/khoa-hoc/' + cid, A.courseName(A.findCourse(cid))],

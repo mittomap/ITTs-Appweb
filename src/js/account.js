@@ -75,7 +75,7 @@
      packOf: các kỳ thi đang mở trong gói; packKey: mã gói (kỳ thi đứng đầu); packName "VSTEP và APTIS"; packTitle "Gói VSTEP và APTIS"; packPath: mọi chặng của gói; packNote: câu gói gồm gì, kỳ thi nào mua riêng */
   A.packKey = (exam) => A.goalPack(A.GOAL, exam)[0];
   A.packSame = (a, b) => !!a && !!b && A.packKey(a) === A.packKey(b);
-  A.packOf = (exam) => A.goalPack(A.GOAL, exam).filter((e) => e === exam || (((A.EXAMS || {})[e] || {}).on !== false && A.pathOf(e).length));
+  A.packOf = (exam) => A.goalPack(A.GOAL, exam).filter((e) => e === exam || (!A.examOff(e) && A.pathOf(e).length));
   const vaTen = (L) => (L.length > 1 ? L.slice(0, -1).join(', ') + ' và ' + L[L.length - 1] : L[0] || '');
   A.packName = (exam) => vaTen(A.packOf(exam));
   A.packTitle = (exam) => (A.monthsOn() ? A.uiTx('packT', { goi: A.packName(exam) }) : 'Trọn bộ ' + exam);
@@ -285,7 +285,7 @@
       const mo = x.months + (x.ext || 0), TI = mo ? A.termInfo(x.cid || CID[x.name], x.bundle, x.at, x.bundle && st.account.items.filter((i) => i.bundle === x.bundle).map((i) => i.cid)) : { start: x.at, wait: false }, end = new Date(+(A.moAdd || addM)(TI.start, mo) + (+x.extD || 0) * DAY), left = mo || +x.extD > 0 ? leftOf(end, TI.wait ? TI.start : now) : 0 /* 0 tháng: suất đã thu hồi */, total = Math.round((end - TI.start) / DAY);
       return Object.assign({}, x, { start: TI.start, wait: TI.wait, known: TI.known, cid: x.cid || CID[x.name], short: ((c) => c && A.stageRange(c) ? A.courseName(c) : x.name.replace(/^Khóa /, ''))(A.findCourse(x.cid || CID[x.name])), end, left, total, pct: Math.round(left / Math.max(total, 1) * 100) });
     };
-    const items = st.account.items.slice().sort((a, b) => a.at - b.at).map(see);
+    const an = (x) => A.examOff(((A.COURSES || []).find((c) => c && c.id === (x.cid || CID[x.name])) || {}).exam), items = st.account.items.filter((x) => !an(x)) /* kỳ thi đang ẩn: không hiện, dữ liệu giữ nguyên */.sort((a, b) => a.at - b.at).map(see);
     /* Gói chung: ai có gói của một kỳ thi trong nhóm thì có mọi chặng của cả nhóm, một hạn (lấy hạn dài nhất). Tài khoản mua một kỳ thi từ trước cũng vậy. Phần thêm chỉ tính lúc đọc, không ghi vào dữ liệu,
        nên thu hồi suất tài trợ hay đổi GOAL.mPacks thì tự đúng theo. Chặng mua lẻ ngày trước chưa có gói thì giữ nguyên, mua gói tháng là mở hết */
     [...new Set(items.filter((x) => x.bundle).map((x) => A.packKey(x.bundle)))].forEach((K) => { const EX = A.packOf(K); if (EX.length < 2) return;
@@ -366,6 +366,7 @@
     const a = A.account();
     if (!a.items.length && A.afiPickNote && A.afiPickNote()) return A.afiPickNote();
     if (!a.items.length && A.ordSaid && A.ordSaid()) return ''; /* đơn đang chờ xác nhận: đã có thẻ đơn, không nói "chưa mua" */
+    if (!a.items.length && (store.get().account.items || []).length) return `<div class="exp-note"><span class="exp-ic" aria-hidden="true">${icon.book(20)}</span><p>${UT('expAn', '')}</p></div>`; /* chỉ có khóa của kỳ thi đang ẩn: đừng nói chưa mua */
     if (!a.items.length) return `<div class="exp-note warn"><span class="exp-ic" aria-hidden="true">${icon.book(20)}</span><p>${UT('expNone', 'Bạn chưa mua khóa nào.')}</p><a class="btn btn-sm b-r" href="${A.url.goal ? A.url.goal(A.startExam()) : '#/khoa-hoc'}">${UT('heroPickBtn', 'Chọn lộ trình')}</a></div>`;
     if (!a.active.length) return `<div class="exp-note bad"><span class="exp-ic" aria-hidden="true">${icon.lock(20)}</span><p>Tất cả khóa học của bạn đã hết hạn.</p><button class="btn btn-sm b-r" data-renew="${a.items[a.items.length - 1].cid}">Gia hạn</button></div>`;
     return A.units().filter((u) => !u.wait && u.left > 0 && u.left <= 14).map((c) => `<div class="exp-note warn"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p><b>${esc(c.short)}</b>: thời hạn học còn <b>${c.left} ngày</b> (hết hạn ${A.fmtDate(c.end)}).</p><button class="btn btn-sm b-r" data-renew="${c.cid}">Gia hạn</button></div>`).join('');

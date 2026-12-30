@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 94fad4114496e2a9 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu e1124d2acf3a23e3 */
 *,
 ::before,
 ::after {
@@ -2038,6 +2038,9 @@
 }
 .text-\[16\.5px\] {
   font-size: 16.5px;
+}
+.text-\[16px\] {
+  font-size: 16px;
 }
 .text-\[38px\] {
   font-size: 38px;

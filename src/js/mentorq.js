@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu b1c943a631c2fe60 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu de4671042f638921 */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -1474,7 +1474,7 @@
       const v = p[k];
       if (v != null) body.set(k, typeof v === "object" ? JSON.stringify(v) : String(v));
     });
-    const seq = ++SEQ.n, rd = /^(state|admin|ping|ticket|host|me|team|hold|myhist|mynote)$/.test(act);
+    const seq = ++SEQ.n, rd = /^(state|admin|ping|ticket|host|me|team|hold|myhist|mynote|zoomget)$/.test(act);
     if (!rd) SEQ.mut = seq;
     RS.busy = (RS.busy || 0) + 1;
     const ac2 = window.AbortController ? new AbortController() : null, acT = ac2 ? setTimeout(() => ac2.abort(), 2e4) : 0;
@@ -1528,7 +1528,7 @@
       if (res && res.ok === false) {
         RS.err = res.error;
         if (!ADM && LOI_GOI[res.error] && A.toast) A.toast(tx(LOI_GOI[res.error]), { type: "warn", long: true, key: "mq-goi" });
-        else if (/\s/.test(res.error || "") && A.toast) A.toast(res.error, { type: "err", long: true });
+        else if (/\s/.test(res.error || "") && A.toast && !/^(zoom|roomset)/.test(act)) A.toast(res.error, { type: "err", long: true });
         else if (res.error === "late" && A.toast) A.toast(tx("lateNo", { next: nextTxt() }), { type: "warn", long: true, key: "mq-late" });
         else if (res.error === "key" && A.toast && act !== "state" && body.get("key") !== "")
           A.toast("Mật khẩu máy chủ chưa đúng, bạn nhập lại nhé", { type: "err", long: true });
@@ -1978,6 +1978,9 @@
     host: (room) => api() ? send("host", { room }) : Promise.resolve(null),
     /* Nối phòng Zoom cho một phòng (máy chủ lưu ROOM_<mã>): f = {num, pw, url} hoặc {clear: '1'} */
     roomSet: (room, f) => api() ? send("roomset", Object.assign({ room }, f)) : Promise.resolve(null),
+    /* Cấu hình Zoom ở admin: xem tình trạng (không có khóa nào trong câu trả lời); đổi khóa, phòng một lượt; undo: về bộ trước */
+    zoomGet: () => api() ? send("zoomget") : Promise.resolve(null),
+    zoomSet: (f) => api() ? send("zoomset", f) : Promise.resolve(null),
     ready: () => Array.isArray(RS.ready) ? RS.ready.slice() : null,
     ticket: (id) => api() ? send("ticket", { id }).then((r) => r && r.zoom || null) : Promise.resolve(null),
     /* Trung tâm cộng bù ngày cho học viên khi có sai sót (lỗi Zoom, mentor vắng, trừ nhầm): ghi lý do, người cộng, giờ. entry: mã lượt liên quan */

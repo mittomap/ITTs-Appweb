@@ -2,7 +2,7 @@
    theo mọi đường dẫn tìm thấy, bấm thử mỗi kiểu nút, điền mỗi kiểu ô một lần, kể cả nút nằm trong hộp thoại vừa mở.
    Hỏng khi: có lỗi JavaScript, hoặc bấm xong màn thành trắng. Máy chủ là mã .gs thật chạy trong Node (scripts/may-chu-gia.js), không gọi mạng thật.
      python3 scripts/may-chu.py &  node test/tich-hop/bam-het.cjs [vai] [dt]        (~4 phút; dt: chỉ màn điện thoại, mt: chỉ máy tính; GHI=1 in từng chỗ đã bấm) */
-const { chromium } = require('../../scripts/chu-thuong.js'), fs = require('fs'), path = require('path'), maySV = require('../../scripts/may-chu-gia.js');
+const { chromium } = require('../../scripts/chu-thuong.js').hienThu(), fs = require('fs'), path = require('path'), maySV = require('../../scripts/may-chu-gia.js');
 const O = (process.env.BASE || 'http://localhost:8765/index.html').replace(/index\.html.*$/, ''), [ONLY, COO] = process.argv.slice(2), DAY = 864e5;
 const VA = ['vstep-a2', 'vstep-b1', 'vstep-b2', 'aptis-a2', 'aptis-b1', 'aptis-b2'], TO = ['toeic-450', 'toeic-550', 'toeic-650', 'toeic-750'];
 const goi = (ids, ago) => ids.map((cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months: 6, bundle: cid.split('-')[0].toUpperCase(), price: 1, paid: 1 }));
